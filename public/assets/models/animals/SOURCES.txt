@@ -1,3 +1,13 @@
 dog_doberman.glb       Animals/Dog 1 - Rigged Doberman   rig kept (31 bones), rest pose, withers 0.62 m, 1K coat (tools/v2/animals/build_dogs.py)
 dog_doberman_red.jpg   coat recolor of the same texture (tools/v2/animals/dog_variants.py)
 dog_doberman_blue.jpg  coat recolor of the same texture
+iguana.glb: the user's download Models/_Inbox/iguana.zip (source/iguananew.glb, rigged green iguana; no license file in
+the zip, user-supplied for the game). Pose of action frame 1 baked, 1.3 m long, textures 1024 JPEG, meshes lod0 (5.7k tris)
+and lod1 (1.1k tris). Built by tools/v2/wildlife/build_iguana.sh.
+seagull.glb: the user's download ~/Downloads/seagull.zip (unpacked to Models/_Inbox/seagull_nov25/seagull/: source/seagull.glb,
+rigged gull, 20 bones, one flap action, 1024 color map; no license file in the zip, user-supplied for the game). Shape key
+baked, 0.62 m bill to tail, meshes lod0 (5.6k tris) and lod1 (1.4k), actions flap (the source's) plus perch and sit (wings
+folded, posed here). Built by tools/v2/wildlife/build_seagulls.sh.
+seagull_hover.glb: the user's download ~/Downloads/seagull-v1.zip (Models/_Inbox/seagull_nov25/seagull-v1/: source/base.fbx,
+static, wings raised, legs down, 4-6K maps; no license file in the zip). Maps rewired by name, alpha maps merged, WebP at
+2048, feet and body decimated, lod0 (28k tris) and lod1 (7k). Built by tools/v2/wildlife/build_seagulls.sh.
