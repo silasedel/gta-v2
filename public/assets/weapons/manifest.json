@@ -35,7 +35,7 @@
     ]
    },
    "parts": {},
-   "bytes": 352308
+   "bytes": 4398316
   },
   "h2_slim": {
    "src": "Handgun 2 - Slim Black Pistol",
@@ -71,7 +71,7 @@
     ]
    },
    "parts": {},
-   "bytes": 493672
+   "bytes": 5472656
   },
   "h3_chrome": {
    "src": "Handgun 3 - Chrome-Finish Service Pistol",
@@ -107,7 +107,7 @@
     ]
    },
    "parts": {},
-   "bytes": 516280
+   "bytes": 14362756
   },
   "h4_compact": {
    "src": "Handgun 4 - Compact Black-Slide Pistol",
@@ -143,7 +143,7 @@
     ]
    },
    "parts": {},
-   "bytes": 573008
+   "bytes": 16131208
   },
   "h5_grey": {
    "src": "Handgun 5 - Untextured Grey Pistol With Magazine",
@@ -179,7 +179,7 @@
     ]
    },
    "parts": {},
-   "bytes": 1211500
+   "bytes": 7578148
   },
   "h6_heavy": {
    "src": "Handgun 6 - Heavy Black Pistol With Loose Rounds",
@@ -242,7 +242,7 @@
      ]
     }
    },
-   "bytes": 690776
+   "bytes": 12856720
   },
   "h7_service": {
    "src": "Handgun 7 - Black Polymer Service Pistol",
@@ -292,7 +292,7 @@
      ]
     }
    },
-   "bytes": 374276
+   "bytes": 4886848
   },
   "smg1": {
    "src": "Submachine Gun 1 - Black Machine Pistol With Perforated Barrel",
@@ -333,7 +333,7 @@
     ]
    },
    "parts": {},
-   "bytes": 730580
+   "bytes": 12859888
   },
   "smg2": {
    "src": "Submachine Gun 2 - Compact Black Machine Pistol",
@@ -374,7 +374,7 @@
     ]
    },
    "parts": {},
-   "bytes": 768472
+   "bytes": 5657740
   },
   "mg1": {
    "src": "Machine Gun 1 - Black Belt-Fed Machine Gun",
@@ -415,7 +415,7 @@
     ]
    },
    "parts": {},
-   "bytes": 1483336
+   "bytes": 10997844
   },
   "r1_tactical": {
    "src": "Rifle 1 - Scoped Tactical Rifle",
@@ -456,7 +456,7 @@
     ]
    },
    "parts": {},
-   "bytes": 2013808
+   "bytes": 40348900
   },
   "r2_wood": {
    "src": "Rifle 2 - Wood-Stock Assault Rifle",
@@ -497,7 +497,7 @@
     ]
    },
    "parts": {},
-   "bytes": 764400
+   "bytes": 9398456
   },
   "r3_slim": {
    "src": "Rifle 3 - Dark Wood Slim Assault Rifle",
@@ -538,7 +538,7 @@
     ]
    },
    "parts": {},
-   "bytes": 588708
+   "bytes": 7442212
   },
   "r4_modern": {
    "src": "Rifle 4 - Plain Grey Modern Assault Rifle",
@@ -579,7 +579,7 @@
     ]
    },
    "parts": {},
-   "bytes": 1447940
+   "bytes": 17019116
   },
   "r5_blue": {
    "src": "Rifle 5 - Blue-Stock Modern Assault Rifle",
@@ -620,7 +620,7 @@
     ]
    },
    "parts": {},
-   "bytes": 1675272
+   "bytes": 14673448
   },
   "r6_battle": {
    "src": "Rifle 6 - Plain Grey Scoped Battle Rifle",
@@ -661,7 +661,7 @@
     ]
    },
    "parts": {},
-   "bytes": 2035804
+   "bytes": 34393940
   },
   "r7_sniper": {
    "src": "Rifle 7 - Black Bolt-Action Sniper Rifle",
@@ -702,7 +702,7 @@
     ]
    },
    "parts": {},
-   "bytes": 819976
+   "bytes": 10969576
   },
   "bat1_white": {
    "src": "Baseball Bat 1 - Plain White Baseball Bat",
@@ -728,7 +728,7 @@
     ]
    },
    "parts": {},
-   "bytes": 224712
+   "bytes": 6810224
   },
   "bat2_tape": {
    "src": "Baseball Bat 2 - Light Wood Bat With Grip Tape",
@@ -754,7 +754,7 @@
     ]
    },
    "parts": {},
-   "bytes": 48016
+   "bytes": 677904
   },
   "bat3_dark": {
    "src": "Baseball Bat 3 - Dark Worn Wooden Bat",
@@ -780,7 +780,7 @@
     ]
    },
    "parts": {},
-   "bytes": 300592
+   "bytes": 7620356
   },
   "bat4_nails": {
    "src": "Baseball Bat 4 - Nail-Studded Wooden Bat",
@@ -806,7 +806,7 @@
     ]
    },
    "parts": {},
-   "bytes": 819616
+   "bytes": 14327240
   },
   "crow1_red": {
    "src": "Crowbar 1 - Red Painted Crowbar",
@@ -832,7 +832,7 @@
     ]
    },
    "parts": {},
-   "bytes": 58800
+   "bytes": 1932376
   },
   "crow2_small": {
    "src": "Crowbar 2 - Small Black Crowbar",
@@ -858,7 +858,7 @@
     ]
    },
    "parts": {},
-   "bytes": 126012
+   "bytes": 7834564
   },
   "crow3_black": {
    "src": "Crowbar 3 - Glossy Black Crowbar",
@@ -884,7 +884,7 @@
     ]
    },
    "parts": {},
-   "bytes": 271220
+   "bytes": 5792252
   },
   "machete": {
    "src": "Machete 1 - Worn Machete With Black Handle",
@@ -910,7 +910,321 @@
     ]
    },
    "parts": {},
-   "bytes": 623716
+   "bytes": 12175664
+  },
+  "shotgun1": {
+   "src": "Shotgun 1 - Wood-Stock Pump-Action Shotgun",
+   "tris": 10684,
+   "length": 1.06,
+   "bbox": {
+    "min": [
+     -0.0216,
+     -0.0885,
+     -0.26
+    ],
+    "max": [
+     0.0216,
+     0.0885,
+     0.8
+    ]
+   },
+   "points": {
+    "muzzle": [
+     -0.0,
+     0.0763,
+     0.8
+    ],
+    "eject": [
+     -0.015,
+     0.07,
+     0.18
+    ],
+    "sight": [
+     0.0,
+     0.088,
+     0.15
+    ],
+    "lgrip": [
+     0.0,
+     0.048,
+     0.395
+    ]
+   },
+   "parts": {
+    "pump": {
+     "tris": 1316,
+     "min": [
+      -0.0216,
+      0.0252,
+      0.2009
+     ],
+     "max": [
+      0.0216,
+      0.0718,
+      0.5053
+     ]
+    }
+   },
+   "bytes": 9051548
+  },
+  "revolver1": {
+   "src": "Revolver 1 - Blued Six-Inch Revolver",
+   "tris": 6316,
+   "length": 0.3,
+   "bbox": {
+    "min": [
+     -0.0231,
+     -0.0457,
+     -0.051
+    ],
+    "max": [
+     0.0231,
+     0.1277,
+     0.249
+    ]
+   },
+   "points": {
+    "muzzle": [
+     0.0001,
+     0.101,
+     0.249
+    ],
+    "eject": [
+     0.02,
+     0.081,
+     0.099
+    ],
+    "sight": [
+     0.0,
+     0.121,
+     0.036
+    ]
+   },
+   "parts": {
+    "cylinder": {
+     "tris": 2224,
+     "min": [
+      -0.0231,
+      0.0509,
+      0.0599
+     ],
+     "max": [
+      0.0231,
+      0.1077,
+      0.1707
+     ]
+    },
+    "hammer": {
+     "tris": 460,
+     "min": [
+      -0.0058,
+      0.0708,
+      0.0134
+     ],
+     "max": [
+      0.006,
+      0.1107,
+      0.0624
+     ]
+    }
+   },
+   "bytes": 15415884
+  },
+  "sawnoff1": {
+   "src": "Shotgun 2 - Sawed-Off Double-Barrel Shotgun",
+   "tris": 11999,
+   "length": 0.52,
+   "bbox": {
+    "min": [
+     -0.0325,
+     -0.0236,
+     -0.07
+    ],
+    "max": [
+     0.0325,
+     0.0977,
+     0.45
+    ]
+   },
+   "points": {
+    "muzzle": [
+     -0.0,
+     0.0706,
+     0.45
+    ],
+    "eject": [
+     -0.01,
+     0.067,
+     0.11
+    ],
+    "sight": [
+     0.0,
+     0.087,
+     0.09
+    ],
+    "lgrip": [
+     0.0,
+     0.032,
+     0.28
+    ]
+   },
+   "parts": {},
+   "bytes": 15886708
+  },
+  "switchblade1": {
+   "src": "Knife 1 - Black Stiletto Switchblade",
+   "tris": 3507,
+   "length": 0.23,
+   "bbox": {
+    "min": [
+     -0.0095,
+     -0.0196,
+     -0.064
+    ],
+    "max": [
+     0.0095,
+     0.0196,
+     0.166
+    ]
+   },
+   "points": {
+    "muzzle": [
+     -0.0014,
+     -0.0002,
+     0.166
+    ]
+   },
+   "parts": {},
+   "bytes": 4618284
+  },
+  "h8_apx": {
+   "src": "Handgun 8 - Green Compact Tactical Pistol",
+   "tris": 9000,
+   "length": 0.19,
+   "bbox": {
+    "min": [
+     -0.0162,
+     -0.0507,
+     -0.033
+    ],
+    "max": [
+     0.0162,
+     0.0807,
+     0.157
+    ]
+   },
+   "points": {
+    "muzzle": [
+     -0.0001,
+     0.0598,
+     0.157
+    ],
+    "eject": [
+     -0.011,
+     0.07,
+     0.042
+    ],
+    "sight": [
+     0.0,
+     0.079,
+     -0.018
+    ]
+   },
+   "parts": {},
+   "bytes": 3944420
+  },
+  "r8_ak": {
+   "src": "Rifle 8 - Black Polymer Assault Rifle",
+   "tris": 13999,
+   "length": 0.94,
+   "bbox": {
+    "min": [
+     -0.0431,
+     -0.1015,
+     -0.28
+    ],
+    "max": [
+     0.0431,
+     0.1615,
+     0.66
+    ]
+   },
+   "points": {
+    "muzzle": [
+     0.02,
+     0.1089,
+     0.66
+    ],
+    "eject": [
+     -0.03,
+     0.105,
+     0.17
+    ],
+    "sight": [
+     0.0,
+     0.14,
+     0.19
+    ],
+    "lgrip": [
+     0.0,
+     0.065,
+     0.34
+    ]
+   },
+   "parts": {},
+   "bytes": 9725240
+  },
+  "molotov1": {
+   "src": "Molotov 1 - Lager Bottle With Rag Wick",
+   "tris": 5000,
+   "length": 0.3,
+   "bbox": {
+    "min": [
+     -0.0408,
+     -0.0382,
+     -0.09
+    ],
+    "max": [
+     0.0408,
+     0.0382,
+     0.21
+    ]
+   },
+   "points": {
+    "muzzle": [
+     0.0031,
+     -0.0016,
+     0.21
+    ]
+   },
+   "parts": {},
+   "bytes": 5457040
+  },
+  "bottle1": {
+   "src": "Bottle 1 - Clear Glass Bottle",
+   "tris": 3000,
+   "length": 0.25,
+   "bbox": {
+    "min": [
+     -0.0326,
+     -0.0326,
+     -0.045
+    ],
+    "max": [
+     0.0326,
+     0.0326,
+     0.205
+    ]
+   },
+   "points": {
+    "muzzle": [
+     0.0002,
+     -0.0,
+     0.205
+    ]
+   },
+   "parts": {},
+   "bytes": 474980
   }
  }
 }

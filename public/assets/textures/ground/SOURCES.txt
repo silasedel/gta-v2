@@ -27,3 +27,4 @@ grass_cards.png (2048 RGBA atlas, color bled under transparent texels):
   Textures/Grass Cards 3 .../Plate 1-3.png (dense dry grass strips)
   Textures/Grass Cards 4 .../Rostlinka 07c Color + Alpha (wild grass clumps), Rostlinka12 2k Color + Alpha (weed sprigs)
   Textures/Grass Cards 1 .../Grass{,1,2,3} Mat Color + Alpha (single blades), Grass Cards 2 .../Grass Blades Color.png (RGBA blade, its alpha)
+drivedirt_col.jpg, drivedirt_nrm.jpg (Nov 20, Nico's drive): Models/Textures/Dirt 1 - Pale Gray Gravelly Dirt (Dirt Color, Dirt Normal DX with green flipped for GL), 4096 -> 2048
