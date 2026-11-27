@@ -13,8 +13,8 @@ sign_set1.glb        Signs/Sign Set 1 - Prohibition Signs                       
 sign_set5.glb        Signs/Sign Set 5 - Regulation Signs                                        ONE WAY (L/R), PASS WITH CARE, RIGHT TURN ONLY plates + the
                                                                                                 perforated U-channel post (SPEED LIMIT plates reuse the NO
                                                                                                 PARKING plate with a repainted face, original art, in code)
-lamp_single.glb      Roads/Road 7 - Lamp-Lined Two-Lane Road (curved davit street lamp)         one arm of the twin lamp, scene paving removed, x1.35 (8.6 m)
-lamp_twin.glb        Roads/Road 7 - Lamp-Lined Two-Lane Road                                    twin-arm median lamp, x1.35
+lamp_single.glb      Street Lamps/Street Lamp Set 1 - Eight Black Cast Pole Lamps (polySurface102)  curved single arm on a square cast base, 7.6 m (Nov 22: replaced the Road 7 davit lamp; tools/v2/streets/build_lamps.sh)
+lamp_twin.glb        Street Lamps/Street Lamp Set 1 - Eight Black Cast Pole Lamps (polySurface109)  twin-arm median lamp, 7.6 m (Nov 22, same script)
 lamp_arm.glb         Roads/Road 7 - Lamp-Lined Two-Lane Road                                    the davit arm + luminaire only (bolted onto utility poles)
 upole_gear.glb       Roads/Road 7 - Lamp-Lined Two-Lane Road (utility pole)                     pole, cross-arm, insulators, transformer can; 137k -> 5k tris
 lantern_post.glb     Street Lamps/Street Lamp 1 - Wooden Post With Hanging Lantern             4.6 m
@@ -42,3 +42,4 @@ umbrella_beach1.glb  Beach Stuff/Umbrella 1 - Colorful Beach Umbrella           
 umbrella_beach2.glb  Beach Stuff/Umbrella 2 - Classic Beach Umbrella                           r4-library: sunbathers' umbrellas
 picnic_table.glb     Furniture/Picnic Table 1 - Dark Weathered Wooden Picnic Table             r4-library: 10k -> 3k tris, 4K -> 1K
 cap.glb              Hats/Cap 1 - Two Plain Baseball Caps                                      r4-library: one cap, geometry only (colored per NPC)
+fuel_canopy.glb      Gas Stations/Gas Station 1 - Canopy Station With Convenience Store And Props   carlife: pump canopy cut from buildings/gas_station.glb (tools/v2/garage/fuel_canopy.py)
