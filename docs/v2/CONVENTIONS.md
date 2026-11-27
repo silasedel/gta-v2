@@ -45,6 +45,44 @@ Write code the way shipped game codebases read, not dense one-liners:
 - **Shop slots:** `city.storefronts` / `city.storefrontsNear(x, z, r)`: ground-floor shop lots with `{x, z, kind, street,
   facing, building}` (door on the street side, `facing` toward the street). Interiors attach to these (interior id =
   storefront id). Synthetic ground-floor shops (`synthShopsNear`) fill commercial streets.
+- **Reservations (Nov 20)** `game.reserve` (`src/world/reserve.js`, pure, importable from the city builder): any system that
+  places something by hand registers its ground so the city's library building models stay off it:
+  `reserve.add({ x, z, r } | { x, z, hw, hd, ry }, tag, mode)`, `reserve.addBuilding(buildingId, tag, mode)`,
+  `hit(rect, pad)`, `hitBuilding(b, pad)`, `stats()` (counts per tag). A library model within 1 m of a reservation is not
+  drawn and gets no collider; the lot stays open ground (as it looked Nov 17-20), procedural buildings are untouched.
+  Library models whose rectangle reaches into a road or the building next door are left out the same way (tag
+  `road` / `building`). Skips are logged (`[buildings] library models skipped {...}`) and in
+  `__libBuildings.stats().skipped`. `src/world/reserve.v2.js` (order 1) registers the layout set pieces and the fixed story
+  sets at once (with the story-used storefronts of story2 / story3 and the robbery block), and polls metro entrances and town
+  plans every 2 s. Every other storefront interior whose building is a library model is re-hosted on it
+  (`src/world/interiors/engine.js` rehost: the lot record moves to the model's street door at ground level, one store per
+  model, a door gap in the model's collider; `game.interiorsRehost = { done, skipped }`, `?rehost=0` = off). Register early: a late
+  reservation hides the model at once, its collider goes on the tile's next collider build.
+  Library models are culled per model (non-tower classes past 350 m, and outside the game camera's view); `?libcull2=0` =
+  old cell culling, `?libcull=1` = the Nov 17-20 bug (library group hidden by tile culling) for A/B.
+- **Strip-mall kit (Nov 21, the user's target style for storefronts going forward)** `src/world/stripmall/`: a worn
+  two-story 1980s Florida strip mall in place of a map building, with a storefront interior hosted in its middle bay.
+  `kit.js buildStripMall(game, site)`: stucco envelope (streaked beige, splash dirt), second-floor walkway on a slab whose
+  front edge is the sign fascia (box signs, lit at night), blue steel railing, corner columns, dirty concrete soffit with
+  conduit / boxes / lights, numbered doors and windows upstairs (window ACs, hanging plant), terracotta barrel-tile mansard
+  (real ribs, hips, ridge caps, deep overhang), dark-framed side bays (blinds, posters, notices, OPEN neon), and a poured
+  lot: raised walk with a curb-cut landing at the hosted door, ramp flares with handrails, yellow pipe bollards, old asphalt
+  with faded stalls out over a concrete apron, wheel stops, cracks, oil, puddle, weeds, litter; library props (bin,
+  planter + palm, crossarm poles with lamp arm, window AC, potted plant) and sagging wires / service drops. Pieces:
+  `geo.js` (per-material accumulator in the site frame, meter-mapped UVs, `wall()` with holes), `materials.js` (shared
+  set; textures baked from Models/Textures by `tools/v2/strip/build_textures.py` into `public/assets/textures/stripmall/`),
+  `signs.js` (canvas prints, original brand names only). A new site = one entry in `sites.js` (frame, footprint, host
+  opening, bays, units, signs, lot numbers, props, street-prop reserve rects); `stripmall.v2.js` (order 2) reserves the
+  host building with mode `'replace'` (`reserve.replaces(id)`: tilebuild draws no shell, shop front or collider for it),
+  reserves the lot in `lots.reserve` (no city street props there), flags the hosted storefront (`sf.hostSigns`: the
+  interior skips its fascia / blade sign; `sf.shellAwning`: no awning or shutter; `sf.hostFront`: glass-front style) and
+  builds the mall when the camera is within 900 m. Optional per site: `roofStair` (steel stair from the walkway's end to
+  the roof), `fireEscape` (side fire escape from the roof), `overpass` (`overpass.js`: a scenery elevated highway, box-girder
+  deck ~11 m up, straddle bents with per-bent column spots, flush footings, colliding columns), `cafe` (`cafe.js`: a
+  one-story cafe hosting the storefront across the street); a site with `enabled: false` is skipped. Site 1: MONEYSHIFT
+  Payday Loans (storefront 882, robbery block). `?downtown=1` = the downtown site instead (storefront 1418 on NE 2nd Ave,
+  overpass, CAFE CUBANO; work in progress, the mission stays on 21st St: docs/v2/briefs/resume_nov20/stripmall.md).
+  `game.stripMall.info()`, `?strip=0` = off. Shots: `tools/v2/strip/shots.mjs` (`docs/v2/shots/strip_nov21/`).
 - **Set pieces:** `layout.json` `setpieces`: `nico_house` (Key Largo, Pelican Point Ln, layout spot x -836, z 5272, heading 0.91; the built house stands at about x -1008, z 5174 after the r10 turn and shifts,
   lot ring, spawnX/Z in the yard), `keys_sign` (start of the Overseas Highway), `keys_bar` (Key Largo strip).
 - **Key Largo by hand (keys pass, Nov 17):** Nico's yard and street corner are explicit data in
@@ -54,10 +92,16 @@ Write code the way shipped game codebases read, not dense one-liners:
   `HAND_R` around the house; Nico's lot is `lots.reserve`d (no scatter). Converted dock / prop models:
   `public/assets/models/docks|keys/` (tools/v2/keys/build_models.sh), loaded by `nicoHouse/models.js`. Shots in house-local
   cameras: `node tools/v2/keys/shots.mjs --set X [--spots tools/v2/keys/spots_refs.json] [--ab "&keys=0"]`; `?keys=0` = before.
+  Front-door view (Nov 20, `docs/v2/plan/nico_house/front_door_south_view_TARGET.webp`): the front road, yard surface, white
+  lot-line fence, board fence, boats and puddles are part `r14_57_frontroad.js` (data `FRONT_ROAD`, `FRONT_YARD`, `FENCE`,
+  `PRIVACY_FENCE`, `BOATS` in `yard.data.js`); the cottages across that road are cleared (`keysStreet.data.js` `CLEARED_LOTS`,
+  `?keyslots=all` = back) and Nico's `PLANTING` grows a jungle there. Rounds: `sh tools/v2/keys/frontdoor/run.sh f<N> --only
+  door,top[,views] [--extra tools/v2/keys/frontdoor/side_views.json]` (stairs, hoop, dock, spawn-crane views; `--alt` camera
+  variants), `topgrid.py f<N>` overlays the yard frame G grid on the top view.
 - **School:** `layout.json` setpiece `school` (~(457, -1354), Edgewater, 179 m from the Edgewater police substation) for
   the user's mission `docs/v2/plan/MISSION_SCHOOL_ABANDONED_CLASSROOM.md` (stage 2 builds the school, stage 4 the mission).
 - **Robbery block (intro v2 flashback, Nov 19):** 21st St between Washington and Euclid Ave, Miami Beach. Store types that
-  claim single lots: `payday` (Sunshine Payday Loans, storefront 882, `src/world/interiors/types/payday.js`; `store.heist`
+  claim single lots: `payday` (MoneyShift Payday Loans, storefront 882, `src/world/interiors/types/payday.js`; `store.heist`
   = store-local staging points) and `cafe_robbery` (Cafe Colada, storefront 1028, `types/robberyCafe.js`). Block frame,
   spots, the mission-only escape route (fire escape, plank bridges, stair house) and the red CAFE awning:
   `src/story/sets/robberyBlock.js`. `game.interiorsV2.pin(storefrontId, on)` keeps a lot's interior among the three
@@ -160,6 +204,26 @@ Write code the way shipped game codebases read, not dense one-liners:
   `game.npc.spawnPosed`). `?gl7=0` off, `?gl7parts=water,moss` subset. Shots: `tools/v2/everglades/shots.mjs`, `check.mjs`.
   r7b: the user's Nov 18 downloads (bald cypress + its moss, great blue heron, RV trailer, oil drums, junk car, flatbed, mossy
   stone) are aged / regraded by `tools/v2/everglades/age_tex.py` and converted by `build_models.sh` (`X=` / `A=` section).
+  Nov 20: about 2 in 5 bank gators hold their ground and lunge when the player is within ~5 m (22 damage on foot through
+  `game.gameplay.G.damagePlayer`, `animalAttack` event), then slide into the water.
+- **Keys coast wildlife (Nov 20):** `src/world/wildlife/keysWildlife.v2.js` (order 161, `game.keysWildlife = { stats,
+  flushNear, near }`, `?keyswild=0` off) in the Keys rectangle x -5700..-300, z 4400..7300: brown pelicans and laughing gulls
+  (procedural meshes, `seabirds.js`) on the shore and floating off it, taking off away from the player; pelican lines and
+  wheeling gulls overhead; green iguanas (the user's model, `public/assets/models/animals/iguana.glb`, lod0 / lod1, built by
+  `tools/v2/wildlife/build_iguana.sh`) that run off and dive into nearby water. Deterministic 60 m cells within 260 m,
+  instanced, vertex-shader animation. The old `wildlife.v2.js.off` (procedural species kit) stays off.
+- **Seagulls (Nov 25, the user's two seagull downloads; the only flying birds, herons unchanged):**
+  `src/world/wildlife/gulls.v2.js` (order 162, `game.gulls = { stats, flushNear, spawnFlock, spawnBird, placeGroup }`,
+  `?gulls=0` off, also off with `?seabirds=1`). Models `public/assets/models/animals/seagull.glb` (rigged: lod0 / lod1,
+  actions flap / perch / sit) and `seagull_hover.glb` (static, wings up, legs down), built by
+  `tools/v2/wildlife/build_seagulls.sh` from `Models/_Inbox/seagull_nov25/`. `gullModel.js` bakes the actions into a
+  vertex-animation texture at load: one draw per pose and LOD, no skeletons. Perched groups on beaches / seawalls /
+  marina docks and rafts off the shore (60 m cells within 220 m, settled on the collider surface within 70 m) take off
+  when the player comes near (farther for fast vehicles, to the side of their path) and come back later; circling flocks
+  over the coast outside the glades; a few follow the player's boat. Flying gulls look ahead for boats (measured mesh box,
+  boat motion included) and for anything solid (Rapier ray) and swerve; a contact with the drawn boat mesh or a surface
+  makes them tumble onto the deck (ride along, get up, fly off), into the water (splash) or onto the ground. Event
+  `gullHit { x, y, z, boat }`; gunfire (`shot`) flushes them. Shots: `node tools/v2/wildlife/gulls_shots.mjs`.
 
 ## 3. Rendering rules (stage 1)
 - Locked 1080p-class internal resolution; TAA in every preset; no film grain. Any screen-space dither must use the
@@ -272,6 +336,24 @@ stations, models), `src/gameplay/wantedCore.js` (six-star state machine, pure), 
   `units`, `cars`, `blocks`, `stations`, `hardReset()`, `perf` `{ ms, idle }`, `arrest` (below), `comms.shout(unit|null, text,
   { who, priority })`, `response.stats` `{ helis, heliOn, spikes }`.
 - `game.police.arrest`: `setSurrender(bool)` (hands up; H on foot), `surrendered`, `holdFire()`, `startJail(info)`.
+  The booking scene (`arrest.js`): BUSTED, mugshot front and profile, a night in the holding cell (`police/holdingCell.js`,
+  a set-kit cell with the user's prison bunk and toilet-sink, built 140 m over the precinct while the mugshots run; Space
+  / Enter skips the night), release at 7:00 at the precinct with the bail fee and the weapons taken.
+- Police AI v2 (Nov 20): pursuit roles per car (`tail`, `pit` 3+, `cut` = routes to a road point 60-110 m ahead and stops
+  across it, 2+, `box` = rolling block in front of him, 4+), stopped-car box-in, roadblocks 3+; `game.police.tactics`
+  counts `{ pit, cutoff, rollingBlock, boxIn, roadblocks, lkpCalls, military, soldiers }`. The first car at the last known
+  position in a search radios it (`atLastKnown`). `game.police.visionCones()` = `[{ x, z, heading, half, range, kind }]`,
+  drawn on the radar while the stars flash. Dead officers ragdoll; `game.police.carHitCop(u, v, kmh, dir)` (vehicles.js
+  swept hit test, the player's car only). Military (`police/military.js`, `game.police.military`): at 5 stars 2 olive
+  Humvees (`humvee1`) with 4 soldiers each (the user's `military` people), 4 at 6 stars, a Humvee in roadblocks at 5+;
+  the model and soldiers load at 4 stars; event `police:military { level }`. Test:
+  `node src/gameplay/police/tests/chase.mjs chase|extra|respawn` (shots and reports in `docs/v2/shots/police_nov20/`).
+- Respawn (`police/respawn.js`, `game.police.respawn`): death -> nearest of 24 hospitals, busted -> nearest station, at the
+  front doors facing out. The buildings are `police/civic.js`: one lot per site from `police/civicSites.js` (generated by
+  `tools/v2/police/civic_sites.py` from the map build: a standalone building or an empty lot facing a road), re-checked at
+  run time (reservations, water, roads, storefronts, interiors, streamed colliders) or searched; reserved as
+  `civic:<kind>:<name>` and built within 520 m. Hospital: lettering, roof cross, EMERGENCY canopy, ambulance bay, parking,
+  blue H sign; station: POLICE lettering, seal, steps, flagpole, fenced lot with cruisers.
 - Events: `wantedChange` `{ level, before, reason }`, `wanted:phase` `{ phase, before }`, `wanted:report`, `wanted:escaped`
   `{ peak, bounty }`, `wanted:manhunt` `{ bounty }` (6 stars), `wanted:callIgnored`, `crime:reported`, `police:radio`
   `{ speaker, text, code, priority }`, `police:shout` `{ who, text }`, `police:stop` (1-star stop), `police:tased`,
@@ -298,6 +380,13 @@ stations, models), `src/gameplay/wantedCore.js` (six-star state machine, pure), 
   (same bone texture and material, buckets per person + LOD); `?farlod=0` = LOD2 everywhere.
 - Women's secondary motion (Nov 19b): `src/npc/people/jiggle.js` (Mari's spring model and painted weights from
   `src/player/mari/jiggle.js`), women of the user's people within 12 m at LOD0, at most 6; `?npcjiggle=0` off.
+  `paintWeights(mesh, albedo, frameRoot)` measures in the character root's frame: pass the root for anything built
+  while it already stands in the world (Mari, Nov 21: world-space positions left every weight at 0, no jiggle at all).
+- Mari's body (Nov 21, `src/player/mari/index.js` assets): `pose` (relaxed shoulder line: clavicle lift 0.27, arms out
+  0.25), `jiggle.strength` 1.25, `hands` for her finger-less scanned hands: `roll` (hand axes turned about the forearm,
+  `root.userData.handRoll`) and `grip` (`root.userData.gripAdjust`, `{ pistol: [along, palm, thumb, pitch] }`), read by
+  `src/gameplay/gunHold.js` for any character root that sets them. Hero foot IK (`nicoTripo/footIK.js`) pulls a leg back
+  from counters / walls its stride would reach into (`stats.clear`, `?footclear=0` off). Shots: `docs/v2/shots/mari_nov21/`.
 - Places (roles -> where they spawn, `src/npc/people/cast.js placesFor`): street, residential, keys, rural, farm, dock,
   fishing, port, work, industrial, business, nightlife, bar, tourist, beach, beach_walk, swim, sport, park, rough,
   shop_staff, shop_guest, kitchen, hotel_staff, security, medic, lifeguard, police, police_swat, police_detective.
@@ -305,8 +394,22 @@ stations, models), `src/gameplay/wantedCore.js` (six-star state machine, pure), 
   `game.npc.createCop({ pos })` (police model hook, SWAT armor at 4+ stars), `game.npc.spawnPosed({ place: 'cashier' |
   'kitchen' | 'bar' | 'hotel' | 'security' | 'lifeguard' | 'dock' | 'medic' | 'farm' | ..., pos, rot, pose })` (staff),
   `game.npc.cast` (people list, `stats()`, role posts: lifeguards on the sand by day, fishermen at moorings).
+- Solid staged people (Nov 21, `src/npc/arch/stagedBody.js`): every `spawnPosed` handle gets the crowd's kinematic capsule
+  (0.28 m radius), so the player's controller is blocked by guards, inmates and other staged people. Query-only (no contact
+  with cars / ragdolls), off while seated / lying / kneeling, parented to a vehicle, hidden, or moved faster than 2.5 m/s
+  (scripted runners), and never switched on around the player. `h.solidOff = true` or `spawnPosed({ solid: false })` opts out;
+  `?solidnpc=0` = off. Scripted walkers stop when the player stands in their path (`intro2Prison.js walker`). Inside the
+  metro the sealed collider filter (`metro.v2.js filter`) passes every kinematic body, so the station guards block too. Test: `node tools/v2/story/guard_block_test.mjs`.
+- Shop interiors, entry framing (Nov 21, `interact.js faceIntoRoom`): coming in through the street door with the camera looking
+  out turns the camera into the room. Prop audit: `node tools/v2/interiors/prop_audit.mjs` (fixture colliders vs the walls;
+  `build.js ctx.fixtureFrom`). Trash cans by the storefront stand at `S.z1 - 0.54` (bulkhead inner face is 0.222 m inside).
   A character with `c.human.person === true` is one of the user's people; `c.personMeta` is its index row.
 - Rules: the same person never twice within 320 m (the crowd radius); per spawn height +-3 % and a slight tint; no added glasses/bags.
+- Security guards (Nov 20): p201-p207 (Tripo, `places` security + metro_security, bouncers p202 / p205 also nightlife,
+  index field `tags`), 25k / 8k / 1.2k tris (people.json `"lods"`), 2K max textures. Stray earpiece rods were cut with
+  `tools/v2/metro/clean_guard.py` (`guards_clean.json`). Turnstile GLBs + station style kit for the metro:
+  `public/assets/models/metro/`, hand-off `docs/v2/briefs/metro_assets_nov20.md`. `build_index.py` rewrites rows from
+  stale meta: append new rows to the committed index instead of regenerating it.
 - Groups (r7, Nov 18-19): `src/npc/people/groups.js` (themes friends / seniors / teens / workers / business / family /
   night; `groupMate(theme, first, person, slot)`). `game.npc.createPed({ ..., cand })` and `cast.farPerson(..., cand)` take a
   filter on index rows. `game.peds.groups` / `groupStats` / `clearWhy` (why a member spot was refused), `game.peds._crowd(c,
@@ -316,13 +419,35 @@ stations, models), `src/gameplay/wantedCore.js` (six-star state machine, pure), 
   only for what the player did.
 - Walking: `src/npc/walk.js obstacleSteer` (trunks, poles: static ray ahead), `carYield` (on roads without a sidewalk they
   step to the verge for an approaching car; `updateCarList` once a frame in peds.update).
-- Smart peds (Nov 19, `?pedsmart=0` = before): building footprints for people come from the map rings rasterized per
-  data tile (`src/npc/bldMask.js`, `game.peds._nav.inBuilding(x, z)`, `.bld.segmentFree/lastFree`); edge sides whose
-  lane runs through buildings are closed (`_nav.sideOpen(edge, side)`), corner routes never cut through a building or the
-  road and cross streets only at real junctions (3+ streets, not driveways / service lanes). At the curb both tiers wait
-  in `walk.js crossWait` (walk phase at a light + no moving car over the crossing line within the time to cross,
-  `crossingClear`), then cross without stopping. Crowd walkers window-shop at their destination half of the time.
-  Audit: `node tools/v2/npcs/ped-audit.mjs --hour 12 --tag after [--q "&pedsmart=0"] [--prof]`.
+- People clips (Nov 21): captured takes come from `src/npc/arch/mocap.data.js` (Mixamo) and `mocap_ual.data.js`
+  (Quaternius UAL 1 / 2, CC0, baked by `tools/v2/npcs/bake_ual.mjs` from the git-ignored `Models/_Incoming_nov21_anims/`).
+  Styles / poses: fold_arms, phone_talk, rail_lean, rail_call, talk_idle, dance_ual, push, sit_enter / sit_idle /
+  sit_talk / sit_exit, climb_up, plus the hand-made guard set (cross_arms, clasp_belt, radio_check) and grapple base
+  (shove, shoved, grab, tackle, tackled) and sit_down / stand_up. One-shots (character.js ONE_SHOT) play once and hold
+  their last frame. Flags: `?armfit=0`, `?ualhits=0`, `?ualgetup=0`, `?ualknock=0`, `?ualswim=0`, `?sitclips=0`.
+  NPC swimmers use the captured crawl `swim_ual` (root on the surface at sea - 0.05, hips 10 cm under it).
+  **Player swim with the same take (for the player / combat agent; player code, not changed by the NPC agent):** in
+  `src/player/characterModel.js buildClipsFor(B, g, sources, procClips)`, after the procClips loop, add
+  `try { const F = makeFrames({ bones: B.rig.bones, root: B.rig.root }); const c = bindClip({ bones: B.rig.bones,
+  root: B.rig.root }, F, canonicalClips().swim_ual, hipH); if (c) C.swim = c; } catch (e) {}`, hipH = the
+  Hips bone's world height in the rest pose (`B.rig.bones.Hips.getWorldPosition(v).y`, as src/npc/people/lib.js passes it),
+  with `import { canonicalClips, makeFrames, bindClip } from '../npc/arch/anim.js'` (cache canonicalClips() once).
+  The player's root already sits at the surface while swimming (main.js: SEA - 0.05), the same as the NPCs, so no
+  offset change; drop the root tilt blend (L.tilt) if the crawl then dips at the start of a swim.
+- Daily schedules (Nov 20 r3, `src/npc/mind.js scheduleMix / scheduleAct`, `?sched=0` = before): five hourly curves
+  (commute, shop, night, beach, local) mixed per place type set `streetDensity` (crowd target and near-tier count) and
+  what people out there do (commuters brisk, shoppers go into shops, nightlife in pairs, sunbathers only 8:00-18:30).
+  Shots and counts: `node tools/v2/npcs/schedule-shots.mjs`.
+- Smart peds (Nov 19, on by default since Nov 20 r3, `?pedsmart=0` = off): building footprints for people come
+  from the map rings rasterized per data tile (`src/npc/bldMask.js`, `game.peds._nav.inBuilding(x, z)`,
+  `.bld.segmentFree/lastFree`); edge sides whose lane runs through buildings are closed (`_nav.sideOpen(edge, side)`),
+  corner routes never cut through a building or the road and cross streets only at real junctions (3+ streets, not
+  driveways / service lanes). At the curb both tiers wait in `walk.js crossWait` (walk phase at a light + no moving
+  car over the crossing line within the time to cross, `crossingClear`), then cross without stopping. Crowd walkers
+  window-shop at their destination half of the time. A lane target on a carriageway steps out from the curb (up to
+  3 m, `nav.push`), else the walker turns back. Audits: `node tools/v2/npcs/smart-ab.mjs` (A/B: road, building,
+  cost), `tools/v2/npcs/keys-road-diag.mjs --towns 1`, `node tools/v2/npcs/ped-audit.mjs --hour 12 --tag after
+  [--q "&pedsmart=0"] [--prof]`.
 - Beach towels: `src/npc/beachTowel.js makeTowel / drapeTowel / makeBeachThings` (terry scan textures in
   `public/assets/npc/towel/`); the towel is re-laid under the settled body (head to heels). `?lowerlegs=0` = old leg pose.
 - Footsteps: `game.footSurfaceAt(x, y, z)` (`src/player/footSurface.v2.js`): `userData.surface` tags,
@@ -337,6 +462,21 @@ stations, models), `src/gameplay/wantedCore.js` (six-star state machine, pure), 
   `game.mapBlips`), `say(game, who, text, ms, color)` (bottom-center subtitle line), `pill(owner, html, warn)` (top-center
   timer / status), `payCash` / `earnCash` (wallet + register sound), `findShore(game, x, z, opts)`, `loadGLB(path)` + `fit()`.
   Prompts use `help(game, owner, html)` from `src/jobs/kit.js` (never clobbers another owner's text).
+- **World prompts (user, Nov 21): every "press a key to do X" prompt sits on the thing itself**, never in a corner box.
+  `game.prompts` (`src/ui/worldPrompt.js`, made by the HUD): a small white circle with the key in bold black, the action word
+  to its right in white with a soft shadow, rows stacked for several actions, one prompt at a time (priority, then nearest),
+  0.15 s fade, clamped to the screen edge, hidden when a static collider stands between the camera and the anchor.
+  `game.prompts.set(owner, { at, rows: [{ key: 'E', label: 'Open', hold: 0..1, hot, done }], priority, occlude, offset,
+  frame })` / `set(owner, null)`; `at` = Vector3 | [x, y, z] | {x, y, z} | Object3D | function | `'player'`. `hold` draws a
+  progress ring, `hot` turns the circle red (tackle dodge window), mouse keys show a mouse icon, a controller in use shows
+  its pad button (`game.bindings.promptKey(code)`). Legacy text still works: `game.hud.help(text, at)`, kit
+  `help(game, owner, html, at)`, `G.setHelp(txt, at)`, story `ctx.help(text, at)` parse `Press <b>E</b> to open`,
+  `[E] Sit`, `E  Pay cash` into rows on `at`; without `at` the rows sit beside the player (audit:
+  `__prompts.unanchored`) and any plain text around them ("Aim at the cashier") stays in the top-left line with no keys.
+  `at` may also be `{ anchor, hold }` (hold 0..1 fills the ring of a "Hold E" row) or `'player'` (Nico's own action:
+  hands up, flooded car). Story `worldHint()` key tags route here too. Always pass the anchor for new prompts; in normal
+  play `__prompts.unanchored` stays empty. Shots:
+  `node tools/v2/prompts/shots.mjs` (`docs/v2/shots/prompts_nov21/`).
 - `src/activities/crew.js` `createCrew(game, { peds, name, knife, noticeR, mug, onEnd(outcome) })`: a hostile group that
   notices you, taunts, tries to mug you (E hands over up to 35 % of your cash, max $400), and fights as a group (a knife
   carrier cuts for 7). Outcomes: paid | beaten (they drop $40-150) | fled | calm | lost. Used by the subway and the gangs.
@@ -347,6 +487,18 @@ stations, models), `src/gameplay/wantedCore.js` (six-star state machine, pure), 
   `skin(boat)`, `locate(siteId)`. Every `jetski` in `game.boatSystem` is re-skinned with the code-built PWC
   (`jetski/model.js`, exposes `b.visual.parts.wheel` so the player seat solver poses the rider; `rider.js` then puts his feet
   in the footwells) and gets a rooster tail + turn spray through `boatSystem.wake.spray`. `?jetski=0` off.
+- **Southline metro** `game.metro` (`src/world/metro/metro.v2.js`, Nov 20 walk-in rework; `?metro=old` = the r2 prompt +
+  fade metro in `metro.old.js`, `?metro=0` off). Entrances are placed mid-block on a dry sidewalk (never water, bridges or
+  within 24 m of a corner); the street meshes are cut over each stairwell by a shader patch (`streetCut.js`), so the stair
+  is walked down for real into a ticket concourse (`station.js` `CONC`) and on to an island platform. While the player is
+  inside, `game.playerColliderFilter` limits his collision to metro colliders (main.js also skips the water probe, the
+  "fell below ground" pop-up and the camera floor clamp then). Fares (`fare.js`): ticket machines ([E], single $3, day
+  $10, 30-day $60, annual $450; items `southline_*`, passes with game-minute expiry in the save slice `metroFare`,
+  `game.metroFare`), tripod turnstiles (scan, red light, real arm colliders, [Space] vault). Guards (`guards.js`): see a
+  vault -> walk up -> grab ([E] comply / Space x6 break free / [F] fight) -> baton -> taser + radio (`game.wanted.set`);
+  `game.grapple` is called when present. Doors re-open for anyone in a doorway (`holdForDoorway`, per-train `tr.hold`).
+  Track bays (`tracks.js`): half-height edge gates, [Space] jump down, [E] climb up; trains horn, brake (`brakeK`) and
+  hit (`game.ragdoll.hit('player', ..., { kind: 'train', lethal: true })` + a `hit` event with `normal` for the gore, section 4f). Tests: `tools/v2/metro/nov20.mjs`, `tools/v2/metro/fare_nov20.mjs`.
 - **Subway life** `game.subwayLife` (`subway/subwayLife.v2.js`), on top of `game.metro` (read-only use of its `mode`, `here`,
   `root`, `stations`): every arrival on a platform spawns the station's regulars (`SUBWAY_CAST`): hobos at a camp end
   (cardboard, bags, burning drum), one who asks for change (E $5) and may get pushy, and a chance of a crew at the other end
@@ -359,6 +511,18 @@ stations, models), `src/gameplay/wantedCore.js` (six-star state machine, pure), 
 - **Yacht party** `game.yachtParty` (`yacht/yachtParty.v2.js`, yacht = `yacht/partyYacht.def.js` built with the yacht kit):
   private pier + "Midnight Tide" moored stern-to at `YACHT_PARTY` (South Beach bay side, Sunset Harbour, ~(2060, 372)). Status `outside | guest | staff |
   sneak | banned`; ways in: look the part (wardrobe score: dress shoes, gold watch, long pants, smart shirt), "on the list"
+- **Southline metro** `game.metro` (`src/world/metro/metro.v2.js`, Nov 20 walk-in rework; `?metro=old` = the r2 prompt +
+  fade metro in `metro.old.js`, `?metro=0` off). Entrances are placed mid-block on a dry sidewalk (never water, bridges or
+  within 24 m of a corner); the street meshes are cut over each stairwell by a shader patch (`streetCut.js`), so the stair
+  is walked down for real into a ticket concourse (`station.js` `CONC`) and on to an island platform. While the player is
+  inside, `game.playerColliderFilter` limits his collision to metro colliders (main.js also skips the water probe, the
+  "fell below ground" pop-up and the camera floor clamp then). Fares (`fare.js`): ticket machines ([E], single $3, day
+  $10, 30-day $60, annual $450; items `southline_*`, passes with game-minute expiry in the save slice `metroFare`,
+  `game.metroFare`), tripod turnstiles (scan, red light, real arm colliders, [Space] vault). Guards (`guards.js`): see a
+  vault -> walk up -> grab ([E] comply / Space x6 break free / [F] fight) -> baton -> taser + radio (`game.wanted.set`);
+  `game.grapple` is called when present. Doors re-open for anyone in a doorway (`holdForDoorway`, per-train `tr.hold`).
+  Track bays (`tracks.js`): half-height edge gates, [Space] jump down, [E] climb up; trains horn, brake (`brakeK`) and
+  hit (`game.playerRagdoll.trigger('car', { lethal })`). Tests: `tools/v2/metro/nov20.mjs`, `tools/v2/metro/fare_nov20.mjs`.
   gamble, bribe ($250 cash), staff uniform (valet / security / delivery disguise), or E at the stern ladder from the water.
   Suspicion (sneaking near the deck guard, pickpocketing) -> spotted -> the guard throws you overboard (banned 4 min); hit
   security -> fight + `crime trespass`. API: `admit(how)`, `spot(why)`, `throwOut()`, `talkToBouncer()`, `looks()`, `state`.
@@ -381,10 +545,99 @@ stations, models), `src/gameplay/wantedCore.js` (six-star state machine, pure), 
   it played; one at a time). `game.audio.missionPassed({ title: 'Mission Passed', sub })` also shows the big title card;
   `game.passed.play({ title, sub })` is the same. Missions call it on success; `jobEnd` (ok), `activityEnd` (success),
   `turfFightEnd` (won) and `businessBought` already trigger it.
+- **Radio stations** (`src/audio/radio.js`, `public/assets/audio/music/index.json`): Brisa 98.4, Neon Coast 101.9, Low Tide
+  89.3, Pulse 104.7 and Deep Water 96.1, mixing the owner's songs (`music/user/`, radio copies at -16 LUFS made by
+  `tools/v2/radio/encode_user_songs.sh`; stations by `tools/v2/radio/build_stations.py`) with the CC BY tracks. A shared
+  wall-clock schedule ("live"), consecutive tracks overlap by `crossfade` s (index.json, 4) with an equal-power crossfade
+  between two `<audio>` decks. The originals in `club_licensed/`, `theme/`, `cutscene/` keep their own uses.
 - **Menu music** (`src/audio/loadingMusic.js`): the Sleepwalking loop (`music/theme/loading_loop.flac`, sample-accurate
   loop) plays from the boot loading screen through the title, the menus and the second loading screen as one continuous
   loop, and fades at the reveal. `start()` while it plays only takes it over (no restart). The theme no longer plays on the
   title. Setting `menuMusic` (Audio) turns it off.
+
+## 4f. Ragdolls, breaking bones, blood (Nov 20, `game.ragdoll`, `game.gore`)
+- **`game.ragdoll.hit(target, impulse, point, opts)`** (`src/npc/ragdollApi.js`): the one way to throw a person. `target` =
+  a ped (`game.peds.list`), a police unit (`game.police.units`), `'player'`, or a bare character (`{ getBone, root, model }`,
+  then pause its animation yourself). `impulse` N s world, `point` world (nearest body part takes it). `opts`: `kind`
+  (`'car' | 'train' | 'fall' | 'explosion' | 'melee' | 'throw' | 'bullet'`), `vel` whole-body m/s (car speed at the bumper, a
+  throw), `lethal` (default: health <= 0), `damage` (health taken first; officers through `police.damageCop`, the player
+  through `G.damagePlayer`), `strength` 0..1, `spin`, `part` (`'uArmL'`, `'thighR'`, ...), `break: ['lArmR']` (break now:
+  arm-bars), `breaks: false` (unbreakable), `toughness` (break threshold scale). Someone already down takes the impulse; a
+  frozen corpse wakes up again. Officers only ragdoll when they die (police rule). Returns the ragdoll or null.
+  Also `breakBone(target, part)`, `injuries(target)` -> `{ armL, armR, legL, legR, neck, spine }`, `heal(target)`,
+  `canFire(weaponKey, cls)`, `stats()` (summed: `breaks, maxOver, overSteps, maxStretch, nan, blowups`).
+  Subway (train hit): `game.ragdoll.hit(ped, { x: vx * 22, y: 30, z: vz * 22 }, chestPoint, { kind: 'train', vel: { x: vx
+  * 0.9, y: 1.5, z: vz * 0.9 }, lethal: true, damage: 500 })` with `v` the train velocity (m/s). Police / cars: as for a car,
+  `vel` = 0.8 x car velocity plus `y` up to 3 m/s, impulse 6 x car velocity, `kind: 'car'`.
+  **Note for the subway agent (ae3d9ee679bb0f0b5):** the metro has no train-contact hook to attach to, so it is not wired
+  yet. In `src/world/metro/tracks.js` `hit(tr, car)` please replace `game.playerRagdoll.trigger('car', {...})` with
+  `game.ragdoll.hit('player', impulse, point, { kind: 'train', vel, spin: 3, lethal: true })` (same `vel` / `impulse` /
+  `point`), and call the same for any rider or NPC a train reaches (`game.ragdoll.hit(ped, ...)`). `kind: 'train'` gives
+  the heavy-impact solver settings, train-sized breaks and the pool; your `hit` event (`kind: 'train'`) already gets
+  blood from `game.gore`. Add `normal` (toward the train) to that event for a correctly oriented wound.
+- **Kids and teens** (`isMinor(character, owner)` in `src/npc/ragdoll.js`, the jiggle's rule: `human.age` 'kid' / 'teen'
+  or `human.years` < 18, or `identity.ageGroup`): they can be thrown, but never get wounds, blood, pools or broken bones.
+  Gore and the ragdoll API check it on every path (a spray right after a minor's hit event is dropped too).
+- **Anatomy** (`src/npc/ragdoll.js`): 16 parts (hands on wrists), hinge elbows / knees, cone + twist shoulders / hips,
+  limited spine, neck, wrists and ankles (`LIMITS`). A joint driven into a limit faster than `BREAK[joint].thr` rad/s (a
+  bumper at 50+ km/h, a long fall, a train; a knock-down is 5 - 10) breaks: that side opens by `BREAK.open` (a limited
+  hyperextension), the muscle goes limp, `boneBreak` `{ character, owner, part, joint, limb, point, lethal }` fires with
+  a bone-snap sound. Broken neck = dead. Survivors limp (peds slower, the player cannot run) and drop what the broken arm
+  held; the player cannot fire two-handed guns with a broken arm (heals in 2 minutes or on death). A limit guard keeps
+  every joint inside its current range. Ragdoll landings emit `bodyfall` `{ position, surface, speed }`.
+- **`game.gore`** (`src/fx/gore.js`): `wound(target, point, normal, kind)` (`'bullet' | 'rifle' | 'shotgun' | 'exit' |
+  'knife' | 'abrasion' | 'bruise'`; a wound mask in the body shader, 8 per character, bone-attached), `spray(point, dir,
+  amount)`, `splat(point, normal, size, kind)`, `exitSplat(point, dir)`, `pool(target | point, size)` (starts as the body comes to rest, spreads over ~20 s from the lowest wound),
+  `smear(vehicle, point, dir)`, `boneSnap(point, opts)`, `clear(target)`, `level()`. It listens to `hit` itself (wounds,
+  exit wounds and wall spatter for rifles / shotguns / head shots, car smears and the body-hit thud), so callers that
+  emit `hit` with `point`, `normal` (toward the shooter), `kind`, `weapon`, `zone` (and `vehicle` for car hits) get
+  blood for free. `gunfx` blood sprays and blood decals go through it. Pools: dead ragdolls with wounds or a violent
+  impact. Pooled, capped (192 world decals, 24 car smears, 512 drops) with fade-out.
+- **Setting** `gore` (Settings > Game > Content: `full` / `reduced` / `off`, default full): reduced = less spray, small
+  wounds with no hole, no splatter on walls, small pools; off = no blood at all and a dull thud instead of the crack.
+- Sounds (combat bank, real recordings since Nov 20 night, `docs/v2/reports/sfx_nov20b.md`; the synthesized stand-ins of
+  `tools/v2/gore/synth-gore-sfx.mjs` are gone): `bone_snap` (limbs), `bone_crack` (spine / ribs / hips / neck),
+  `body_car_hit`, and the wet ones through `goreSound()` in gore.js: `blood_spatter` (heavy exit wounds), `gore_squish`
+  (knife wounds, open fractures, cars past 35 km/h), `gore_rip` (cars past 80 km/h, trains), `gore_scream` (rarely, a
+  man surviving a broken arm or leg; 25 s apart). Gore 'off' plays none of them, 'reduced' plays them at half level and
+  never the rip or the scream. `play('fatal_hit')` (core/audio.js, `combat:hit_fatal`, 0.9 s apart, low-passed when gore
+  is off) is the heavy layer under killing blows (fists / melee), cars past 45 km/h, trains and landings at 15+ m/s.
+  Ragdoll landings (`bodyfall`) scale with `speed`; on `metal` (a car roof) a `vehicles:metal_impact` rings under them.
+- Other sound hooks from that batch: heavy fist swings / punches (`swing_heavy`, `punch_hard`: the weapons.js combo rule,
+  mirrored in core/audio.js), grapple (`punch_light` grab / shove, `punch_heavy` knees, `punch_hard` tackles), suppressed
+  shots `play('gun_suppressed', { cls })`, `car_explosion` `{ big }` (vehicles over 6.2 m: `explosion_big`), late
+  `debris_metal`, `step_metal_stairs` (metal underfoot on stairs or 1 m+ above the terrain), the `bed_industrial` drone
+  (metro: `game.metro.cameraInside`; the industrial zone; the prison scenes), positional `water_lap` (nearest water cell
+  within 22 m, `updateWaterLap` in core/audio.js).
+- Test: `tools/v2/ragdoll/bench_nov20.mjs` (bench page `src/npc/bench/ragdoll_nov20.html`), shots and numbers in
+  `docs/v2/shots/ragdoll_nov20/`.
+
+## 4e. Cars you keep: garage, security, fuel, trunks (Nov 20, `src/vehicles/ownership/`, `game.ownership`)
+- **Garage** (`garage.js`): two bays under and beside Nico's house (`BAYS_YARD`, yard frame). In a car in the zone, E opens
+  the garage menu: park (the car joins `game.garage`, the core-systems registry, `how: 'stolen'` for a taken car), pull a
+  GPS tracker, swap the plates ($250 cash; clears a stolen report). Registry cars are streamed back by this module (async
+  `spawnParked`, `game.garage.adopt(id, v)`; the registry's own streaming is off) and saved with the property slice. A car
+  the player took and left in the open is reported stolen (`v.reportedStolen`, `record.hot`) after 90 s, or 25 s out of
+  sight; a police unit that sees Nico in it adds one star. Blips: garage and personal vehicle (`kind: 'car:*'`).
+- **Security** (`security.js`): `tierOf(v)` by model year and price: none (pre-2000, under $26k, police / service /
+  Nico's), `alarm` ($26k+), `tracker` ($85k+, always locked when parked). A locked car broken into blares (warble, flashing
+  lamps, `honk` reactions, a witness may call it in after 4 s). A tracker arms when the engine runs; after 75 s of driving it
+  pings (one star) unless pulled at the garage. Events: `vehicle:alarm`, `vehicle:trackerPing`, `vehicle:reportedStolen`,
+  `vehicle:recognized`.
+- **Fuel** (`fuel.js`, `stations.js`): `v.fuel` / `v.fuelCap` (liters, or kWh when `v.ev`); about 34 km per tank, a warning
+  at 15 %, an empty car limps (throttle in coughs). Stations: any placed library `gas_station` model (its pump islands),
+  and, since the current map build places none, the map's fuel sites (`miamiData.sites`, use 'fuel'): a pump canopy cut
+  from that model (`street/fuel_canopy.glb`, `tools/v2/garage/fuel_canopy.py`) between the site and its street. Each
+  station has two code-built EV charger posts (no charger model in `Models/`); a free charger at bay 2. A canopy stands
+  square to its street on a poured concrete forecourt (`stationPad.js`: slab to the curb, curbs, driveway cut, joints,
+  oil and tire grime); trees, grass and street props inside it (+2 m) are zero-scaled at placement and again when
+  streamed fields refill, and the area goes into `game.placement.occupancy`. Race start flags keep out of stations. Hold E beside
+  a pump / charger; paid at the end (cash or card). HUD fuel ring in `hud.js`. Events: `vehicle:lowFuel`,
+  `vehicle:outOfFuel`, `vehicle:refueled`.
+- **Trunk** (`trunk.js`): on foot at the back of a car, E opens the trunk (weapons with their ammo, inventory items).
+  Kept on the registry record (`trunkWeapons`) and in the inventory container `trunk:<record id>`.
+- Test: `node tools/v2/garage/carlife-test.mjs --part garage|security|fuel` (shots `docs/v2/shots/garage_nov20/`).
+  `?carlife=0` turns it all off.
 
 ## 5. Notes for later stages
 - Stage 1 status, open items and measured fps: `docs/v2/briefs/STATUS_stage1.md`.

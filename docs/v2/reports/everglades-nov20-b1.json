@@ -1,0 +1,523 @@
+{
+ "set": "b1",
+ "when": "2026-11-20T23:35:07.733Z",
+ "shots": {
+  "river_low": {
+   "post": {
+    "x": -2396.5925826289067,
+    "z": -1025.881904510252,
+    "h": 0.39269908169872414,
+    "run": 20,
+    "w": 40,
+    "s": 19.6
+   },
+   "perf": {
+    "avgMs": 57.48,
+    "p95Ms": 211.3,
+    "calls": 490,
+    "tris": 9466966,
+    "gl": {
+     "active": true,
+     "ms": 0.154,
+     "maxMs": 40.5,
+     "springs": {
+      "ferns": 342,
+      "ssr": true,
+      "buildMs": 14
+     },
+     "tower": {
+      "built": false,
+      "at": null
+     },
+     "flocks": {
+      "flocks": 3,
+      "birds": 17
+     },
+     "airboats": {
+      "boats": 1,
+      "spawned": 2,
+      "jacked": 0
+     },
+     "cypress": {
+      "trees": 7665,
+      "near": 41,
+      "cells": 71,
+      "oaks": 430,
+      "mid": 794,
+      "shadow": 76
+     },
+     "moss": {
+      "trees": 51,
+      "curtains": 1626
+     },
+     "snags": {
+      "snags": 112,
+      "knees": 180
+     },
+     "wildlife": {
+      "gators": 15,
+      "birds": 34,
+      "flying": 3,
+      "cells": 80
+     },
+     "mist": {
+      "puffs": 0,
+      "amount": 0
+     },
+     "camps": {
+      "sites": 5,
+      "built": 1,
+      "people": 1,
+      "boats": 0,
+      "find": [
+       "gator_gus ok -1654,-899 dW 16",
+       "stilt_south ok -2595,-420 dW 28",
+       "tarp_north ok -2463,-1470 dW 32",
+       "stilt_west ok -2865,-967 dW 12",
+       "island ok -2439,-996 dW 16"
+      ]
+     }
+    }
+   }
+  },
+  "chase": {
+   "post": {
+    "speed": 10.8,
+    "wp": 0
+   },
+   "perf": {
+    "avgMs": 47.1,
+    "p95Ms": 61.4,
+    "calls": 523,
+    "tris": 12399684,
+    "gl": {
+     "active": true,
+     "ms": 0.286,
+     "maxMs": 40.5,
+     "springs": {
+      "ferns": 430,
+      "ssr": true,
+      "buildMs": 39.60000000242144
+     },
+     "tower": {
+      "built": false,
+      "at": null
+     },
+     "flocks": {
+      "flocks": 3,
+      "birds": 17
+     },
+     "airboats": {
+      "boats": 2,
+      "spawned": 3,
+      "jacked": 0
+     },
+     "cypress": {
+      "trees": 7665,
+      "near": 34,
+      "cells": 73,
+      "oaks": 433,
+      "mid": 799,
+      "shadow": 44
+     },
+     "moss": {
+      "trees": 46,
+      "curtains": 1378
+     },
+     "snags": {
+      "snags": 115,
+      "knees": 180
+     },
+     "wildlife": {
+      "gators": 16,
+      "birds": 36,
+      "flying": 3,
+      "cells": 85
+     },
+     "mist": {
+      "puffs": 0,
+      "amount": 0
+     },
+     "camps": {
+      "sites": 5,
+      "built": 1,
+      "people": 1,
+      "boats": 0,
+      "find": [
+       "gator_gus ok -1654,-899 dW 16",
+       "stilt_south ok -2595,-420 dW 28",
+       "tarp_north ok -2463,-1470 dW 32",
+       "stilt_west ok -2865,-967 dW 12",
+       "island ok -2439,-996 dW 16"
+      ]
+     }
+    }
+   }
+  },
+  "jack": {
+   "post": {
+    "had": true,
+    "ev": false,
+    "driverAfter": false,
+    "inBoat": true,
+    "ai": false
+   },
+   "perf": {
+    "avgMs": 44.96,
+    "p95Ms": 63.3,
+    "calls": 481,
+    "tris": 8263848,
+    "gl": {
+     "active": true,
+     "ms": 0.093,
+     "maxMs": 40.5,
+     "springs": {
+      "ferns": 348,
+      "ssr": true,
+      "buildMs": 54.80000000167638
+     },
+     "tower": {
+      "built": false,
+      "at": null
+     },
+     "flocks": {
+      "flocks": 3,
+      "birds": 20
+     },
+     "airboats": {
+      "boats": 2,
+      "spawned": 3,
+      "jacked": 0
+     },
+     "cypress": {
+      "trees": 7665,
+      "near": 33,
+      "cells": 73,
+      "oaks": 398,
+      "mid": 729,
+      "shadow": 72
+     },
+     "moss": {
+      "trees": 51,
+      "curtains": 1626
+     },
+     "snags": {
+      "snags": 115,
+      "knees": 180
+     },
+     "wildlife": {
+      "gators": 16,
+      "birds": 39,
+      "flying": 2,
+      "cells": 86
+     },
+     "mist": {
+      "puffs": 0,
+      "amount": 0
+     },
+     "camps": {
+      "sites": 5,
+      "built": 1,
+      "people": 1,
+      "boats": 0,
+      "find": [
+       "gator_gus ok -1654,-899 dW 16",
+       "stilt_south ok -2595,-420 dW 28",
+       "tarp_north ok -2463,-1470 dW 32",
+       "stilt_west ok -2865,-967 dW 12",
+       "island ok -2439,-996 dW 16"
+      ]
+     }
+    }
+   }
+  },
+  "tower": {
+   "post": {
+    "x": -1860.263764273819,
+    "z": -693.2032775149461,
+    "gus": {
+     "x": -1654,
+     "z": -899
+    }
+   },
+   "perf": {
+    "avgMs": 30.23,
+    "p95Ms": 47.5,
+    "calls": 418,
+    "tris": 4407891,
+    "gl": {
+     "active": true,
+     "ms": 0.08,
+     "maxMs": 40.5,
+     "springs": {
+      "ferns": 134,
+      "ssr": true,
+      "buildMs": 59.80000000167638
+     },
+     "tower": {
+      "built": true,
+      "at": [
+       -1860,
+       -693
+      ]
+     },
+     "flocks": {
+      "flocks": 3,
+      "birds": 25
+     },
+     "airboats": {
+      "boats": 1,
+      "spawned": 4,
+      "jacked": 0
+     },
+     "cypress": {
+      "trees": 7335,
+      "near": 21,
+      "cells": 78,
+      "oaks": 298,
+      "mid": 351,
+      "shadow": 12
+     },
+     "moss": {
+      "trees": 29,
+      "curtains": 1218
+     },
+     "snags": {
+      "snags": 111,
+      "knees": 142
+     },
+     "wildlife": {
+      "gators": 18,
+      "birds": 37,
+      "flying": 3,
+      "cells": 93
+     },
+     "mist": {
+      "puffs": 0,
+      "amount": 0
+     },
+     "camps": {
+      "sites": 5,
+      "built": 2,
+      "people": 0,
+      "boats": 3,
+      "find": [
+       "gator_gus ok -1654,-899 dW 16",
+       "stilt_south ok -2595,-420 dW 28",
+       "tarp_north ok -2463,-1470 dW 32",
+       "stilt_west ok -2865,-967 dW 12",
+       "island ok -2439,-996 dW 16"
+      ]
+     }
+    }
+   }
+  },
+  "tour": {
+   "post": {
+    "ok": true,
+    "m0": 320,
+    "m1": 275,
+    "st": {
+     "phase": "ride",
+     "t": 15.2,
+     "wp": 1,
+     "route": 19,
+     "cine": true,
+     "site": {
+      "x": -1654,
+      "z": -899
+     },
+     "ticket": [
+      -1636.1,
+      0.4,
+      -910.6
+     ]
+    },
+    "sites": null
+   },
+   "perf": {
+    "avgMs": 34.54,
+    "p95Ms": 48.4,
+    "calls": 486,
+    "tris": 5454186,
+    "gl": {
+     "active": true,
+     "ms": 0.229,
+     "maxMs": 40.5,
+     "springs": {
+      "ferns": 314,
+      "ssr": true,
+      "buildMs": 96.7000000057742
+     },
+     "tower": {
+      "built": true,
+      "at": [
+       -1860,
+       -693
+      ]
+     },
+     "flocks": {
+      "flocks": 3,
+      "birds": 17
+     },
+     "airboats": {
+      "boats": 0,
+      "spawned": 6,
+      "jacked": 0
+     },
+     "cypress": {
+      "trees": 6620,
+      "near": 13,
+      "cells": 79,
+      "oaks": 25,
+      "mid": 7,
+      "shadow": 39
+     },
+     "moss": {
+      "trees": 74,
+      "curtains": 1597
+     },
+     "snags": {
+      "snags": 78,
+      "knees": 111
+     },
+     "wildlife": {
+      "gators": 11,
+      "birds": 37,
+      "flying": 4,
+      "cells": 90
+     },
+     "mist": {
+      "puffs": 0,
+      "amount": 0
+     },
+     "camps": {
+      "sites": 5,
+      "built": 2,
+      "people": 2,
+      "boats": 3,
+      "find": [
+       "gator_gus ok -1654,-899 dW 16",
+       "stilt_south ok -2595,-420 dW 28",
+       "tarp_north ok -2463,-1470 dW 32",
+       "stilt_west ok -2865,-967 dW 12",
+       "island ok -2439,-996 dW 16"
+      ]
+     }
+    }
+   }
+  },
+  "tour_side": {
+   "post": {
+    "before": {
+     "phase": "ride",
+     "t": 26.6,
+     "wp": 1,
+     "route": 19,
+     "cine": false,
+     "site": {
+      "x": -1654,
+      "z": -899
+     },
+     "ticket": [
+      -1636.1,
+      0.4,
+      -910.6
+     ]
+    },
+    "after": {
+     "phase": "idle",
+     "t": 27.2,
+     "wp": 0,
+     "route": 0,
+     "cine": false,
+     "site": {
+      "x": -1654,
+      "z": -899
+     },
+     "ticket": [
+      -1636.1,
+      0.4,
+      -910.6
+     ]
+    },
+    "pos": [
+     -1638,
+     0,
+     -910
+    ]
+   },
+   "perf": {
+    "avgMs": 30.34,
+    "p95Ms": 29.5,
+    "calls": 406,
+    "tris": 7026112,
+    "gl": {
+     "active": true,
+     "ms": 0.065,
+     "maxMs": 40.5,
+     "springs": {
+      "ferns": 317,
+      "ssr": true,
+      "buildMs": 107.800000006333
+     },
+     "tower": {
+      "built": true,
+      "at": [
+       -1860,
+       -693
+      ]
+     },
+     "flocks": {
+      "flocks": 3,
+      "birds": 26
+     },
+     "airboats": {
+      "boats": 0,
+      "spawned": 6,
+      "jacked": 0
+     },
+     "cypress": {
+      "trees": 6657,
+      "near": 18,
+      "cells": 79,
+      "oaks": 298,
+      "mid": 667,
+      "shadow": 44
+     },
+     "moss": {
+      "trees": 75,
+      "curtains": 1491
+     },
+     "snags": {
+      "snags": 80,
+      "knees": 111
+     },
+     "wildlife": {
+      "gators": 11,
+      "birds": 37,
+      "flying": 3,
+      "cells": 92
+     },
+     "mist": {
+      "puffs": 0,
+      "amount": 0
+     },
+     "camps": {
+      "sites": 5,
+      "built": 2,
+      "people": 2,
+      "boats": 3,
+      "find": [
+       "gator_gus ok -1654,-899 dW 16",
+       "stilt_south ok -2595,-420 dW 28",
+       "tarp_north ok -2463,-1470 dW 32",
+       "stilt_west ok -2865,-967 dW 12",
+       "island ok -2439,-996 dW 16"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

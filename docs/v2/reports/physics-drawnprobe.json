@@ -1,0 +1,144 @@
+[
+ {
+  "x": 2400.6,
+  "z": 628.6,
+  "drawn": [
+   {
+    "y": 3.27,
+    "name": "?<>"
+   },
+   {
+    "y": 0.15,
+    "name": "?<chunk-mid-3,0>"
+   },
+   {
+    "y": 0.15,
+    "name": "?<tile-near-12,3>"
+   },
+   {
+    "y": -0.02,
+    "name": "terrain-lod<chunk-mid-3,0>"
+   }
+  ],
+  "physUnderDrawn": 0.15,
+  "touchBelowDrawn": [],
+  "buildingsWithin6m": []
+ },
+ {
+  "x": 2388.4,
+  "z": 608.7,
+  "drawn": [
+   {
+    "y": 10.4,
+    "name": "?<chunk-mid-2,0>"
+   },
+   {
+    "y": 10.4,
+    "name": "facades<tile-near-11,3>"
+   },
+   {
+    "y": 4.72,
+    "name": "?<chunk-mid-2,0>"
+   },
+   {
+    "y": 4.72,
+    "name": "facades<tile-near-11,3>"
+   }
+  ],
+  "physUnderDrawn": 10.4,
+  "touchBelowDrawn": [
+   6
+  ],
+  "buildingsWithin6m": [
+   {
+    "kind": "building",
+    "id": 10367,
+    "h": 10.4,
+    "minH": 0,
+    "passage": false
+   }
+  ]
+ },
+ {
+  "x": -921,
+  "z": 5295,
+  "drawn": [
+   {
+    "y": -0.02,
+    "name": "terrain<tile-near--5,26>"
+   },
+   {
+    "y": -0.05,
+    "name": "terrain-lod<chunk-mid--2,6>"
+   },
+   {
+    "y": -0.05,
+    "name": "?<miami-land-base>"
+   },
+   {
+    "y": -0.12,
+    "name": "ocean<>"
+   }
+  ],
+  "physUnderDrawn": 0,
+  "touchBelowDrawn": [
+   7
+  ],
+  "buildingsWithin6m": []
+ },
+ {
+  "x": -2340,
+  "z": 2791,
+  "drawn": [
+   {
+    "y": 1.77,
+    "name": "conc<elevated_-12_13>"
+   },
+   {
+    "y": 1.17,
+    "name": "asph<elevated_-12_13>"
+   },
+   {
+    "y": 1.11,
+    "name": "?<chunk-mid--3,3>"
+   },
+   {
+    "y": -0.02,
+    "name": "terrain-lod<chunk-mid--3,3>"
+   }
+  ],
+  "physUnderDrawn": 1.75,
+  "touchBelowDrawn": [
+   9,
+   6
+  ],
+  "buildingsWithin6m": []
+ },
+ {
+  "x": -840,
+  "z": 4750,
+  "drawn": [
+   {
+    "y": 1.35,
+    "name": "?<vegField_hibiscus>"
+   },
+   {
+    "y": 1.07,
+    "name": "?<vegField_hibiscus>"
+   },
+   {
+    "y": 1.01,
+    "name": "?<vegField_hibiscus>"
+   },
+   {
+    "y": 1,
+    "name": "?<vegField_hibiscus>"
+   }
+  ],
+  "physUnderDrawn": 0,
+  "touchBelowDrawn": [
+   2
+  ],
+  "buildingsWithin6m": []
+ }
+]

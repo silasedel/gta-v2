@@ -1,0 +1,54 @@
+{
+  "set": "gp15",
+  "when": "2026-11-17T11:05:01.628Z",
+  "runs": {
+    "default": {
+      "naples_graze": {
+        "perf": {
+          "avgMs": 81.71,
+          "p50": 70.2,
+          "calls": 597,
+          "tris": 5414610,
+          "gm": {
+            "ms": 1.1,
+            "n": 35,
+            "cars": 50
+          }
+        },
+        "extra": "[[{\"d\":2.34,\"chain\":[\"conc\",\"elevated_-24_-1\",\"tile-near--24,-1\",\"miami-city\",\"Scene\"],\"mat\":\"elevated-concrete\",\"side\":0,\"color\":\"ffffff\",\"y\":4.66,\"nDotView\":-0.58},{\"d\":2.6,\"chain\":[\"Mesh\",\"chunk-mid--6,-1\",\"miami-city\",\"Scene\"],\"mat\":\"M.far\",\"side\":0,\"color\":\"ffffff\",\"y\":4.65,\"nDotView\":-0.6},{\"d\":73.78,\"chain\":[\"ocean\",\"Scene\"],\"mat\":\"PortSolanaOcean\",\"side\":0,\"y\":-0.12,\"nDotView\":-0.07},{\"d\":996.14,\"chain\":[\"sky\",\"Scene\"],\"mat\":\"PortSolanaSky\",\"side\":1,\"y\":-61.87,\"nDotView\":1}],[{\"d\":1.86,\"chain\":[\"conc\",\"elevated_-24_-1\",\"tile-near--24,-1\",\"miami-city\",\"Scene\"],\"mat\":\"elevated-concrete\",\"side\":0,\"color\":\"ffffff\",\"y\":4.47,\"nDotView\":-0.73},{\"d\":2.17,\"chain\":[\"Mesh\",\"chunk-mid--6,-1\",\"miami-city\",\"Scene\"],\"mat\":\"M.far\",\"side\":0,\"color\":\"ffffff\",\"y\":4.41,\"nDotView\":-0.71},{\"d\":25.97,\"chain\":[\"ocean\",\"Scene\"],\"mat\":\"PortSolanaOcean\",\"side\":0,\"y\":-0.12,\"nDotView\":-0.19},{\"d\":52.26,\"chain\":[\"seabed\",\"Scene\"],\"mat\":\"MeshStandardMaterial\",\"side\":0,\"color\":\"ffffff\",\"y\":-5.12,\"nDotView\":-0.2}]]"
+      },
+      "downtown_close": {
+        "perf": {
+          "avgMs": 104.32,
+          "p50": 99.6,
+          "calls": 584,
+          "tris": 6071745,
+          "gm": {
+            "ms": 3.6,
+            "n": 74,
+            "cars": 57
+          }
+        },
+        "extra": null
+      },
+      "resid_close": {
+        "perf": {
+          "avgMs": 11785.5,
+          "p50": 11785.5,
+          "calls": 366,
+          "tris": 4461818,
+          "gm": {
+            "ms": 5.8,
+            "n": 132,
+            "cars": 50
+          }
+        },
+        "extra": null
+      }
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico",
+    "ERR THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\n\nMaterial Name: PortSolanaOcean\nMaterial Type: ShaderMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:436: 'uLookV' : undeclared identifier\nERROR: 0:436: 'x' :  field selection requires structure, vector, or interface block on left hand side\nERROR: 0:436: 'uLookV' : undeclared identifier\nERROR: 0:436: 'x' :  field selection requires structure, vector, or interface block on left hand side\n\n  431: \t\t\tfloat f"
+  ]
+}

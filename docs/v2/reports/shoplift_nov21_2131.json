@@ -1,0 +1,36 @@
+{
+  "stores": [
+    {
+      "id": 2131,
+      "type": "gas-convenience",
+      "carrying": true,
+      "ev": [
+        {
+          "n": "crime",
+          "type": "shoplift",
+          "witnessed": false
+        },
+        {
+          "n": "shop-evidence",
+          "type": "witness",
+          "source": "clerk"
+        },
+        {
+          "n": "shop-evidence",
+          "type": "camera",
+          "source": "cctv"
+        },
+        {
+          "n": "shoplift:noticed",
+          "type": "clerk",
+          "by": "clerk"
+        }
+      ],
+      "inside": false,
+      "unpaid": 0,
+      "alarm": false,
+      "errors": []
+    }
+  ],
+  "errors": []
+}

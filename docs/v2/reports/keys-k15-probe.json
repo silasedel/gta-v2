@@ -1,0 +1,443 @@
+[
+ [
+  "?/?/?/?/?#0 | MeshStandardMaterial | size 0.7x0.65x0.6 y 0.05",
+  1,
+  [
+   "@-7,28"
+  ]
+ ],
+ [
+  "?/?/?/?/?#1 | MeshStandardMaterial | size 0.7x0.65x0.6 y 0.05",
+  1,
+  [
+   "@-6.5,26.5"
+  ]
+ ],
+ [
+  "?/?/?/?/?#2 | MeshStandardMaterial | size 0.7x0.65x0.6 y 0.05",
+  2,
+  [
+   "@-4.5,29",
+   "@-4,29"
+  ]
+ ],
+ [
+  "?/?/?/?/?#3 | MeshStandardMaterial | size 0.7x0.65x0.6 y 0.05",
+  2,
+  [
+   "@-4,27.5",
+   "@-3.5,27.5"
+  ]
+ ],
+ [
+  "?/? | MeshStandardMaterial | size 0.9x0.50x0.6 y 0.00",
+  2,
+  [
+   "@-16,20.5",
+   "@-15.5,21"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_ext/plants:leaflets#745 | plants:leaflet | size 0.6x0.69x0.3 y 1.47",
+  1,
+  [
+   "@5,20.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_ext/plants:leaflets#747 | plants:leaflet | size 0.6x0.67x0.4 y 1.47",
+  1,
+  [
+   "@5,20.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_ext/plants:leaflets#753 | plants:leaflet | size 0.5x0.59x0.2 y 1.42",
+  1,
+  [
+   "@4.5,20"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#139 | MeshStandardMaterial | size 0.5x0.31x0.5 y 0.05",
+  1,
+  [
+   "@3.5,8"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#165 | MeshStandardMaterial | size 0.6x0.35x0.6 y 0.05",
+  1,
+  [
+   "@7.5,8"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#166 | MeshStandardMaterial | size 0.6x0.34x0.6 y 0.05",
+  2,
+  [
+   "@0.5,8",
+   "@1,8"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#169 | MeshStandardMaterial | size 0.5x0.32x0.4 y 0.05",
+  1,
+  [
+   "@6.5,8.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#170 | MeshStandardMaterial | size 0.5x0.34x0.4 y 0.05",
+  1,
+  [
+   "@0.5,8"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#171 | MeshStandardMaterial | size 0.6x0.34x0.6 y 0.05",
+  1,
+  [
+   "@6,8.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#181 | MeshStandardMaterial | size 0.5x0.32x0.4 y 0.05",
+  1,
+  [
+   "@1.5,8"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#182 | MeshStandardMaterial | size 0.4x0.36x0.5 y 0.05",
+  1,
+  [
+   "@3.5,8"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#183 | MeshStandardMaterial | size 0.4x0.35x0.5 y 0.05",
+  1,
+  [
+   "@6.5,8.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#189 | MeshStandardMaterial | size 0.5x0.33x0.4 y 0.05",
+  1,
+  [
+   "@7.5,8"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#192 | MeshStandardMaterial | size 0.5x0.30x0.5 y 0.05",
+  1,
+  [
+   "@3.5,8.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#194 | MeshStandardMaterial | size 0.6x0.32x0.5 y 0.05",
+  1,
+  [
+   "@7.5,8.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#195 | MeshStandardMaterial | size 0.5x0.35x0.6 y 0.05",
+  1,
+  [
+   "@3,8.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#201 | MeshStandardMaterial | size 0.6x0.32x0.6 y 0.05",
+  2,
+  [
+   "@4.5,8",
+   "@4.5,8.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#211 | MeshStandardMaterial | size 0.5x0.32x0.4 y 0.05",
+  1,
+  [
+   "@1,8.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#215 | MeshStandardMaterial | size 0.6x0.32x0.5 y 0.05",
+  1,
+  [
+   "@2.5,8.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#218 | MeshStandardMaterial | size 0.6x0.33x0.6 y 0.05",
+  1,
+  [
+   "@2.5,8.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#227 | MeshStandardMaterial | size 0.5x0.32x0.4 y 0.05",
+  1,
+  [
+   "@-0.5,8.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#228 | MeshStandardMaterial | size 0.6x0.31x0.5 y 0.05",
+  1,
+  [
+   "@5,8.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#230 | MeshStandardMaterial | size 0.6x0.35x0.5 y 0.05",
+  2,
+  [
+   "@7,8",
+   "@7,8.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#239 | MeshStandardMaterial | size 0.6x0.33x0.6 y 0.05",
+  1,
+  [
+   "@5.5,8"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#247 | MeshStandardMaterial | size 0.6x0.34x0.6 y 0.05",
+  2,
+  [
+   "@2,8",
+   "@2,8.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#427 | MeshStandardMaterial | size 0.5x0.35x0.5 y 0.05",
+  1,
+  [
+   "@-10.5,8"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#429 | MeshStandardMaterial | size 0.5x0.38x0.6 y 0.05",
+  2,
+  [
+   "@-12.5,8.5",
+   "@-12,8.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#434 | MeshStandardMaterial | size 0.5x0.32x0.5 y 0.05",
+  1,
+  [
+   "@-8.5,9.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#436 | MeshStandardMaterial | size 0.5x0.30x0.4 y 0.05",
+  1,
+  [
+   "@-9.5,10"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#438 | MeshStandardMaterial | size 0.6x0.36x0.6 y 0.05",
+  1,
+  [
+   "@-9,10.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#439 | MeshStandardMaterial | size 0.6x0.34x0.5 y 0.05",
+  1,
+  [
+   "@-11.5,10.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#445 | MeshStandardMaterial | size 0.6x0.34x0.5 y 0.05",
+  2,
+  [
+   "@-9,12",
+   "@-8.5,12"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#446 | MeshStandardMaterial | size 0.7x0.42x0.7 y 0.05",
+  3,
+  [
+   "@-10.5,12",
+   "@-10.5,12.5",
+   "@-10,12.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#449 | MeshStandardMaterial | size 0.5x0.30x0.5 y 0.05",
+  1,
+  [
+   "@-8.5,13"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#451 | MeshStandardMaterial | size 0.4x0.35x0.5 y 0.05",
+  1,
+  [
+   "@-9,13.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#459 | MeshStandardMaterial | size 0.6x0.36x0.6 y 0.05",
+  2,
+  [
+   "@-9.5,15",
+   "@-9.5,15.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#468 | MeshStandardMaterial | size 0.6x0.34x0.6 y 0.05",
+  1,
+  [
+   "@-11,17"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#476 | MeshStandardMaterial | size 0.6x0.43x0.7 y 0.05",
+  1,
+  [
+   "@-12,19"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#477 | MeshStandardMaterial | size 0.7x0.41x0.7 y 0.05",
+  3,
+  [
+   "@-13,19",
+   "@-13,19.5",
+   "@-12.5,19.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#478 | MeshStandardMaterial | size 0.6x0.44x0.5 y 0.05",
+  2,
+  [
+   "@-14.5,19.5",
+   "@-14,19.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#482 | MeshStandardMaterial | size 0.7x0.45x0.6 y 0.05",
+  2,
+  [
+   "@-13,20",
+   "@-13,20.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#491 | MeshStandardMaterial | size 0.6x0.41x0.7 y 0.05",
+  1,
+  [
+   "@-15,22"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#495 | MeshStandardMaterial | size 0.6x0.36x0.6 y 0.05",
+  1,
+  [
+   "@-14,23"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#496 | MeshStandardMaterial | size 0.6x0.31x0.5 y 0.05",
+  1,
+  [
+   "@-15,23.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#498 | MeshStandardMaterial | size 0.6x0.33x0.5 y 0.05",
+  1,
+  [
+   "@-14,24"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#500 | MeshStandardMaterial | size 0.7x0.39x0.6 y 0.05",
+  2,
+  [
+   "@-14.5,24",
+   "@-14.5,24.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#502 | MeshStandardMaterial | size 0.6x0.36x0.6 y 0.05",
+  2,
+  [
+   "@-15,24.5",
+   "@-15,25"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#507 | MeshStandardMaterial | size 0.5x0.34x0.6 y 0.05",
+  1,
+  [
+   "@-16.5,26"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#509 | MeshStandardMaterial | size 0.7x0.44x0.5 y 0.05",
+  1,
+  [
+   "@-15.5,26"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#511 | MeshStandardMaterial | size 0.6x0.31x0.5 y 0.05",
+  2,
+  [
+   "@-15,26.5",
+   "@-14.5,26.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#517 | MeshStandardMaterial | size 0.5x0.30x0.5 y 0.05",
+  1,
+  [
+   "@-15,28"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#522 | MeshStandardMaterial | size 0.5x0.32x0.5 y 0.05",
+  1,
+  [
+   "@-20,29"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#524 | MeshStandardMaterial | size 0.6x0.34x0.5 y 0.05",
+  2,
+  [
+   "@-17,29",
+   "@-17,29.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#594 | MeshStandardMaterial | size 0.6x0.32x0.5 y 0.05",
+  2,
+  [
+   "@8,10",
+   "@8,10.5"
+  ]
+ ],
+ [
+  "?/nicoHouse/nh_detail/weeds#595 | MeshStandardMaterial | size 0.5x0.41x0.6 y 0.05",
+  1,
+  [
+   "@8.5,10.5"
+  ]
+ ]
+]

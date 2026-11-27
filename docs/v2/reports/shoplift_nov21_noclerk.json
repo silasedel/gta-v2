@@ -1,0 +1,31 @@
+{
+  "stores": [
+    {
+      "id": 1509,
+      "type": "liquor",
+      "carrying": true,
+      "ev": [
+        {
+          "n": "crime",
+          "type": "shoplift",
+          "witnessed": false
+        },
+        {
+          "n": "shop-evidence",
+          "type": "camera",
+          "source": "cctv"
+        },
+        {
+          "n": "shoplift:noticed",
+          "type": "camera",
+          "by": "camera"
+        }
+      ],
+      "inside": false,
+      "unpaid": 0,
+      "alarm": true,
+      "errors": []
+    }
+  ],
+  "errors": []
+}

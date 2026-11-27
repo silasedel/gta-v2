@@ -1,0 +1,380 @@
+<title>Southline Build Tracker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: a night-drive HUD. Big overall meter, stat strip, section bars, then a shot reel. Dark by design. */
+:root {
+  --bg: #0d0b14;
+  --panel: #16131f;
+  --line: #2a2438;
+  --fg: #efeaf7;
+  --muted: #a39cb5;
+  --accent: #b98cff;
+  --accent-2: #ff7ab8;
+  --good: #6ee7a8;
+  --warn: #ffcf6b;
+  --idle: #5e5873;
+  --display: "Oswald", "Arial Narrow", sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.5 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 28px; }
+header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; }
+.eyebrow { font: 600 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 700 clamp(36px, 6vw, 64px)/1 var(--display); margin: 10px 0 8px; text-wrap: balance; letter-spacing: 0.01em; text-transform: uppercase; }
+.sub { color: var(--muted); max-width: 60ch; margin: 0; }
+.big { text-align: right; }
+.big .pct { font: 700 clamp(64px, 10vw, 116px)/0.95 var(--display); letter-spacing: 0;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.big .lbl { font: 600 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.meter { height: 14px; border-radius: 8px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.meter > i { display: block; height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+.stat b { display: block; font: 600 clamp(22px, 3vw, 30px)/1.1 var(--display); letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 13px; }
+h2 { font: 600 24px/1.1 var(--display); margin: 0 0 12px; letter-spacing: 0.03em; text-transform: uppercase; }
+.sections { display: grid; gap: 10px; }
+.sec { display: grid; grid-template-columns: minmax(0, 1fr) 56px; gap: 6px 14px; align-items: center; }
+.sec .name { font-weight: 600; }
+.sec .name small { color: var(--muted); font-weight: 400; margin-left: 6px; }
+.sec .num { font: 600 17px var(--display); letter-spacing: 0.02em; text-align: right; font-variant-numeric: tabular-nums; }
+.sec .meter { grid-column: 1 / -1; height: 8px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; }
+.items { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.items li { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.chip { font: 700 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 5px 7px; border-radius: 6px; text-align: center; }
+.chip.done { color: var(--bg); background: var(--good); }
+.chip.work { color: var(--bg); background: var(--warn); }
+.chip.next { color: var(--muted); background: transparent; box-shadow: inset 0 0 0 1px var(--idle); }
+.reel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.shot { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.shot img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.shot figcaption { padding: 9px 12px 11px; font-size: 13px; color: var(--muted); }
+.shot figcaption b { color: var(--fg); font-weight: 600; display: block; }
+.shot.wide { grid-column: span 2; }
+footer { color: var(--muted); font: 500 12px/1.5 var(--mono); }
+/* user: only the 4 newest screenshots (newest first in the markup), in an even 2 x 2 grid */
+.reel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.reel .shot.wide { grid-column: auto; }
+.reel .shot:nth-child(n + 5) { display: none; }
+@media (max-width: 820px) {
+  header, .cols { grid-template-columns: minmax(0, 1fr); }
+  .big { text-align: left; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reel { grid-template-columns: minmax(0, 1fr); }
+  .shot.wide { grid-column: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .meter > i { transition: width .9s cubic-bezier(.2,.8,.2,1); }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Southline · the big update</div>
+      <h1>Build tracker</h1>
+      <p class="sub">How much of the big update plan is done, what the agents are working on right now, and the best new shots from the game.</p>
+    </div>
+    <div class="big">
+      <div class="pct" id="overall">0%</div>
+      <div class="lbl">of the finish list done</div>
+    </div>
+  </header>
+
+  <div class="meter" aria-hidden="true"><i id="overallBar" style="width:0"></i></div>
+
+  <div class="stats">
+    <div class="stat"><b>724,762</b><span>lines of code</span></div>
+    <div class="stat"><b>38,015</b><span>files</span></div>
+    <div class="stat"><b>498</b><span>commits since last night</span></div>
+    <div class="stat"><b>7</b><span>agents working now</span></div>
+  </div>
+
+  <section>
+    <h2>Sections</h2>
+    <div class="sections" id="sections"></div>
+  </section>
+
+  <div class="cols">
+    <section>
+      <h2>Recent shots</h2>
+      <div class="reel">
+        <figure class="shot"><img src="shots/pistol_grip.jpg" alt="Nico's pistol grip seated in his fist"><figcaption><b>Wrist fix</b>The pistol sits in the fist, the wrist bends at the wrist</figcaption></figure>
+        <figure class="shot"><img src="shots/pistol_front.jpg" alt="Nico aiming a pistol two-handed, front view"><figcaption><b>Two-hand aim</b>Support hand cups the shooting fist</figcaption></figure>
+        <figure class="shot"><img src="shots/suv_wheels.jpg" alt="SUV with clean all-terrain tires"><figcaption><b>Wheels fixed</b>No more shredded tires on the 4Runner</figcaption></figure>
+        <figure class="shot"><img src="shots/prompt_car.jpg" alt="Small white F circle with Enter next to a pickup truck door"><figcaption><b>New prompts</b>Key circle and action right on the thing</figcaption></figure>
+        <figure class="shot"><img src="shots/prompt_talk.jpg" alt="Talk to Ruben prompt over a man on a downtown sidewalk"><figcaption><b>Talk to anyone</b>Prompt on the person, voiced lines</figcaption></figure>
+        <figure class="shot"><img src="shots/prompt_hotwire.jpg" alt="Hold H to hotwire prompt with a progress ring on a truck"><figcaption><b>Hold actions</b>A progress ring around the key</figcaption></figure>
+        <figure class="shot"><img src="shots/tower_view.jpg" alt="View over Everglades water from the lookout tower"><figcaption><b>The lookout</b>Climb up, clear view over the water</figcaption></figure>
+        <figure class="shot"><img src="shots/strip_mall.jpg" alt="Weathered two-story strip mall with MoneyShift payday loans signs"><figcaption><b>MoneyShift</b>Your strip-mall concept, built in game</figcaption></figure>
+        <figure class="shot"><img src="shots/floor_safe.jpg" alt="Nico at the open floor safe with a stack of cash"><figcaption><b>Floor safe</b>E puts a stack in, R takes one out</figcaption></figure>
+        <figure class="shot"><img src="shots/glades_tower.jpg" alt="Observation tower above the Everglades water"><figcaption><b>Lookout tower</b>Your observation tower on the airboat route</figcaption></figure>
+        <figure class="shot"><img src="shots/prison_bunks.jpg" alt="Inmates lying on their prison bunks"><figcaption><b>Prison cell</b>Inmates lie back on their bunks, hand behind the head</figcaption></figure>
+        <figure class="shot"><img src="shots/pool_table.jpg" alt="Bar with the 8 ft pool table and racked balls"><figcaption><b>Pool table</b>Your 8 ft table in the bars</figcaption></figure>
+        <figure class="shot"><img src="shots/beer_taps.jpg" alt="Bar counter with three stainless beer tap towers"><figcaption><b>Beer taps</b>Web-sourced tap towers on the bars</figcaption></figure>
+        <figure class="shot"><img src="shots/lobby_sofa.jpg" alt="Hotel lobby with a brown leather chesterfield sofa"><figcaption><b>Hotel lobby</b>Your chesterfield sofa in the luxury lobby</figcaption></figure>
+        <figure class="shot"><img src="shots/barber_pole.jpg" alt="Barber shop with the turning barber pole"><figcaption><b>Barber pole</b>Stripes turning outside every barber</figcaption></figure>
+        <figure class="shot"><img src="shots/barber_chair.jpg" alt="Barber shop with the hydraulic barber chairs"><figcaption><b>Your models</b>Hydraulic barber chairs at every station</figcaption></figure>
+        <figure class="shot"><img src="shots/fan_bedroom.jpg" alt="Ceiling fan in Nico's bedroom"><figcaption><b>Ceiling fans</b>Your fans in bars, porches, payday and Nico's house</figcaption></figure>
+        <figure class="shot"><img src="shots/fan_cafe.jpg" alt="Cafe interior with the user's ceiling fan"><figcaption><b>Cafe</b>Your ceiling fan model in the cafes</figcaption></figure>
+        <figure class="shot"><img src="shots/boat_seat.jpg" alt="Nico seated at the police boat helm"><figcaption><b>Boat seating</b>Facing forward, hands on the helm, no more twisting</figcaption></figure>
+        <figure class="shot"><img src="shots/school_guard.jpg" alt="School night guard with flashlight in a courtyard"><figcaption><b>Hall Pass</b>New school sneak-in: night guard with a flashlight beam</figcaption></figure>
+        <figure class="shot"><img src="shots/continue_menu.jpg" alt="Title menu with Continue showing day, place and cash"><figcaption><b>Continue</b>Autosave and Continue on the title screen</figcaption></figure>
+        <figure class="shot"><img src="shots/pastry_case.jpg" alt="Cafe pastry display case from the model library"><figcaption><b>Library props</b>Pastry case and 19 more swapped to your models</figcaption></figure>
+        <figure class="shot"><img src="shots/glades_tea.jpg" alt="Everglades cypress swamp with dark tea-brown water"><figcaption><b>Swamp water</b>Tea-brown Everglades water is now the default</figcaption></figure>
+        <figure class="shot"><img src="shots/smoke_release.jpg" alt="Nico released on the police station steps"><figcaption><b>Busted</b>Released on the station steps: bail paid, weapons taken, car impounded</figcaption></figure>
+        <figure class="shot"><img src="shots/smoke_ride.jpg" alt="Subway car interior during a real-time ride"><figcaption><b>Train ride</b>Morning smoke test: sit, ride one stop in real time, stand</figcaption></figure>
+        <figure class="shot"><img src="shots/smoke_casino.jpg" alt="Nico in the casino staff corridor"><figcaption><b>Casino job</b>Morning smoke test: the whole job plays through</figcaption></figure>
+        <figure class="shot"><img src="shots/yacht_party.jpg" alt="Yacht party at dusk with guests, hot tub and string lights"><figcaption><b>Yacht party</b>Surprise cutscene: adult guests, DJ, dusk and string lights</figcaption></figure>
+        <figure class="shot"><img src="shots/night_skyline.jpg" alt="Brickell skyline at night with varied lit windows"><figcaption><b>Night skyline</b>Window-by-window lighting instead of white blocks</figcaption></figure>
+        <figure class="shot"><img src="shots/guards_rigged.jpg" alt="Seven security guards with arms crossed, front and side close-ups"><figcaption><b>Guards re-rigged</b>Smooth joints, arms rest on the chest instead of sinking in</figcaption></figure>
+        <figure class="shot"><img src="shots/gas_forecourt.jpg" alt="Gas station canopy on a poured concrete forecourt"><figcaption><b>Gas station</b>Poured forecourt, pumps on the slab, canopy lined up with the road</figcaption></figure>
+        <figure class="shot"><img src="shots/xhair_target.jpg" alt="Nico aiming a pistol, crosshair red on a man in the airport concourse"><figcaption><b>Aim decides the hit</b>Bullets land where the crosshair is, 97.5%</figcaption></figure>
+        <figure class="shot"><img src="shots/guards_walk.jpg" alt="Security guards in navy uniforms walking on a downtown sidewalk"><figcaption><b>New security guards</b>Seven models, rigged and walking</figcaption></figure>
+        <figure class="shot"><img src="shots/guard_cleanup.jpg" alt="Before and after renders of a guard's head with a stray gray hook removed"><figcaption><b>Cleaned up by hand</b>The stray hook behind the head is gone</figcaption></figure>
+        <figure class="shot"><img src="shots/roadblock.jpg" alt="Two police cruisers and a barrier blocking a downtown street at night"><figcaption><b>Roadblocks</b>Spike strips and box-ins at three stars</figcaption></figure>
+        <figure class="shot"><img src="shots/heli.jpg" alt="Police helicopter searchlight sweeping between downtown towers at night"><figcaption><b>Police helicopter</b>Searchlight hunts you between the towers</figcaption></figure>
+        <figure class="shot"><img src="shots/metro_vault.jpg" alt="Nico vaulting a subway turnstile as a guard shouts"><figcaption><b>Jumping the turnstile</b>The guard sees it and comes for you</figcaption></figure>
+        <figure class="shot"><img src="shots/metro_tracks.jpg" alt="Nico walking on the subway tracks below the platform"><figcaption><b>Down on the tracks</b>Climb back up before the train comes</figcaption></figure>
+        <figure class="shot"><img src="shots/metro_machine2.jpg" alt="Two red Southline ticket vending machines against a tiled station wall"><figcaption><b>Real ticket machines</b>Buy a single ride or a day pass before the gates</figcaption></figure>
+        <figure class="shot"><img src="shots/metro_guard_grab.jpg" alt="A security guard holding Nico by the arms at the turnstiles"><figcaption><b>Caught jumping the gate</b>Comply, break free or fight back</figcaption></figure>
+        <figure class="shot"><img src="shots/metro_ride2.jpg" alt="Nico walking through a subway car past seated riders"><figcaption><b>Street to Little Havana</b>Stairs, ticket, gate, train, off again</figcaption></figure>
+        <figure class="shot"><img src="shots/swim_shelf.jpg" alt="Nico swimming in clear turquoise water off South Beach"><figcaption><b>Swimming fixed</b>Wade in on a sandy shelf, then swim</figcaption></figure>
+        <figure class="shot"><img src="shots/metro_ride.jpg" alt="Nico standing inside a moving subway car with riders seated and standing"><figcaption><b>Riding the subway</b>Walk on, stand or sit, riders move with the train</figcaption></figure>
+        <figure class="shot"><img src="shots/gas_station.jpg" alt="Gas station canopy with pumps and EV chargers on a concrete pad"><figcaption><b>Gas stations and EV chargers</b>Hold E to fill up, pay at the end</figcaption></figure>
+        <figure class="shot"><img src="shots/metro_turnstile.jpg" alt="Nico walking through tripod turnstiles in the subway station"><figcaption><b>Subway turnstiles</b>Scan your ticket, or jump them and face the guard</figcaption></figure>
+        <figure class="shot"><img src="shots/metro_tickets.jpg" alt="Two ticket machines with a route map and a station guard"><figcaption><b>Ticket machines</b>Single, day, 30-day or yearly pass, printed ticket</figcaption></figure>
+        <figure class="shot"><img src="shots/metro_entrance2.jpg" alt="Downtown subway entrance on a sidewalk with a canopy and sign"><figcaption><b>Walk-in subway</b>Street entrance, walk down, no loading screen</figcaption></figure>
+        <figure class="shot"><img src="shots/marathon_plaza.jpg" alt="Marathon strip plaza with a parking lot, pharmacy and barber shop"><figcaption><b>Marathon is a town now</b>Strip plazas, parking lots, gas station, pier</figcaption></figure>
+        <figure class="shot"><img src="shots/grapple_hold.jpg" alt="A woman grabbing Nico by the collar while he mashes G to break free"><figcaption><b>Grab and break free</b>Hold G to grab, mash to escape</figcaption></figure>
+        <figure class="shot"><img src="shots/grapple_tackle.jpg" alt="Nico diving into a sprint tackle on a man on the sidewalk"><figcaption><b>Sprint tackle</b>Sprint + G, real hit check on the body</figcaption></figure>
+        <figure class="shot"><img src="shots/jail_mugshot.jpg" alt="Nico's police mugshot against a height chart"><figcaption><b>Busted: the jail scene</b>Mugshot, booking, release outside the station</figcaption></figure>
+        <figure class="shot"><img src="shots/gator.jpg" alt="Turquoise Everglades river with sawgrass, ferns and a gator on the bank"><figcaption><b>Wildlife back on</b>Gators, egrets, pelicans, iguanas</figcaption></figure>
+        <figure class="shot"><img src="shots/garage_alarm.jpg" alt="Breaking into a car with the alarm going and witnesses calling it in"><figcaption><b>Car alarms</b>Break in, the alarm blares, witnesses call it in</figcaption></figure>
+        <figure class="shot"><img src="shots/garage_bay.jpg" alt="Parking a stolen car in the garage under Nico's house"><figcaption><b>Garage at Nico's</b>Park under the house; trackers warn you</figcaption></figure>
+        <figure class="shot"><img src="shots/garage_trunk.jpg" alt="Trunk menu storing weapons in the car"><figcaption><b>Trunk storage</b>Stash weapons in your car</figcaption></figure>
+        <figure class="shot"><img src="shots/metro_stairs.jpg" alt="Nico walking down real subway stairs with handrails"><figcaption><b>Subway stairs</b>Real steps and handrails, walking down</figcaption></figure>
+        <figure class="shot"><img src="shots/metro_kiosk.jpg" alt="Subway entrance kiosk on a downtown sidewalk"><figcaption><b>Walk-in subway</b>Street entrance, no teleport</figcaption></figure>
+        <figure class="shot"><img src="shots/metro_platform.jpg" alt="Long subway platform with a train waiting"><figcaption><b>Subway platform</b>Tiles, columns, the train at the platform</figcaption></figure>
+        <figure class="shot"><img src="shots/wake.jpg" alt="Airboat wake before and after: flat white V before, soft foam after"><figcaption><b>Airboat wake</b>Before vs after: soft foam, no white slab</figcaption></figure>
+        <figure class="shot"><img src="shots/tour.jpg" alt="Everglades river and tour before and after"><figcaption><b>Everglades tour</b>Dock found in 7 s instead of 2 min</figcaption></figure>
+        <figure class="shot"><img src="shots/casino.jpg" alt="Contact sheet of the casino mission"><figcaption><b>New mission: the casino</b>One job, fire alarm or jackpot distraction</figcaption></figure>
+        <figure class="shot"><img src="shots/necklace.jpg" alt="Contact sheet of the necklace mission for Mari"><figcaption><b>New mission: a necklace for Mari</b>Pricey or cheap, she reacts</figcaption></figure>
+        <figure class="shot"><img src="shots/moonshine.jpg" alt="Contact sheet of the moonshine airboat job"><figcaption><b>New job: moonshine run</b>Airboat job in the Everglades</figcaption></figure>
+        <figure class="shot"><img src="shots/names.jpg" alt="Settings with the male and female lead name fields"><figcaption><b>Rename the leads</b>Settings → Game, changes all on-screen text</figcaption></figure>
+        <figure class="shot"><img src="shots/ui_wasted.jpg" alt="Your WASTED screen over the game"><figcaption><b>Your WASTED screen</b>Full screen, corner to corner</figcaption></figure>
+        <figure class="shot"><img src="shots/ui_busted.jpg" alt="Your BUSTED band over the game"><figcaption><b>Your BUSTED screen</b>Edge to edge, fee underneath</figcaption></figure>
+        <figure class="shot"><img src="shots/ui_passed.jpg" alt="Your Mission Passed band over the game"><figcaption><b>Your Mission Passed screen</b>Mission name and payout underneath</figcaption></figure>
+        <figure class="shot"><img src="shots/explosion.jpg" alt="Car exploding in a fireball with debris and black smoke"><figcaption><b>Car explosion</b>Fireball, debris and smoke, 0.3 s in</figcaption></figure>
+        <figure class="shot"><img src="shots/carfire.jpg" alt="Car engine on fire with black smoke before exploding"><figcaption><b>Engine fire</b>Burns for a few seconds, then blows</figcaption></figure>
+        <figure class="shot"><img src="shots/explosion_night.jpg" alt="Car explosion at night lighting up the street"><figcaption><b>Night explosion</b>The flash lights up the whole street</figcaption></figure>
+        <figure class="shot"><img src="shots/flowers.jpg" alt="Contact sheet of the flowers mission for Mari"><figcaption><b>New mission: flowers for Mari</b>Pick a bouquet at the stand and bring it to her</figcaption></figure>
+        <figure class="shot"><img src="shots/seat_car.jpg" alt="Cutaway of Nico seated in a coupe with hands on the wheel"><figcaption><b>Seating check</b>Cutaway: Nico in the seat, hands on the wheel</figcaption></figure>
+        <figure class="shot"><img src="shots/seat_boat.jpg" alt="Nico at the helm of a boat on waves"><figcaption><b>Boat helm</b>Sitting level at the helm on waves</figcaption></figure>
+        <figure class="shot"><img src="shots/dolores.jpg" alt="Close-up of Dolores in the prison cell"><figcaption><b>Dolores</b>Cell cutscene, re-shot in the new cell</figcaption></figure>
+        <figure class="shot"><img src="shots/night.jpg" alt="Before and after: Nico on a night sidewalk, black silhouette before, lit by the storefront after"><figcaption><b>Night fixed</b>Before vs after: no more black silhouette</figcaption></figure>
+        <figure class="shot"><img src="shots/cell4.jpg" alt="Four-bed prison cell with dust drifting in the window light"><figcaption><b>Four-bed cell</b>Beds on the left wall, dust back in the light</figcaption></figure>
+        <figure class="shot"><img src="shots/cell_lying.jpg" alt="Inmate lying naturally on her back on a bunk"><figcaption><b>Inmate resting</b>Lying naturally on her back, knee up</figcaption></figure>
+        <figure class="shot"><img src="shots/npc_brickell.jpg" alt="A group of business people talking outside a Brickell storefront"><figcaption><b>Brickell crowd</b>Business people grouped together, rich area</figcaption></figure>
+        <figure class="shot"><img src="shots/npc_keys.jpg" alt="Rugged locals talking on a Keys town street"><figcaption><b>Keys locals</b>Rugged types together in a Keys town</figcaption></figure>
+        <figure class="shot wide"><img src="shots/nicodock.jpg" alt="Nico's crew at the pier with the center-console boat in clear Keys water"><figcaption><b>The switch to Nico</b>Crew on the pier before the smuggling run</figcaption></figure>
+        <figure class="shot wide"><img src="shots/seaplane.jpg" alt="Floatplane lifting off the swamp water through spray"><figcaption><b>Seaplane liftoff</b>New: intro plays straight through, no pass screens</figcaption></figure>
+        <figure class="shot"><img src="shots/homenight.jpg" alt="Nico's stilt house at dusk with porch lights on"><figcaption><b>Home at night</b>End of the intro, porch lights and window glow</figcaption></figure>
+        <figure class="shot"><img src="shots/cafe.jpg" alt="Cafe Colada at night in the robbery flashback"><figcaption><b>Café at night</b>Robbery flashback, real scene sound now</figcaption></figure>
+        <figure class="shot wide"><img src="shots/prison_corridor.jpg" alt="Prison cell block corridor with steel doors and cameras"><figcaption><b>Prison cell block</b>Built from your downloaded prison models</figcaption></figure>
+        <figure class="shot"><img src="shots/cell_door.jpg" alt="Riveted steel cell door"><figcaption><b>Cell door</b>Barred window, food hatch, rivets</figcaption></figure>
+        <figure class="shot"><img src="shots/everglades.jpg" alt="Everglades spring river with moss-draped cypress"><figcaption><b>Everglades</b>Turquoise spring water and moss</figcaption></figure>
+        <figure class="shot"><img src="shots/tower.jpg" alt="Wooden observation tower in the Everglades"><figcaption><b>Lookout tower</b>Airboat tour stop</figcaption></figure>
+        <figure class="shot"><img src="shots/nico.jpg" alt="Nico in full color at his house"><figcaption><b>Nico, no silhouette</b>Texture fix, full color</figcaption></figure>
+        <figure class="shot wide"><img src="shots/house.jpg" alt="Nico's house front-door view with the gravel driveway, truck and orange car"><figcaption><b>Nico's driveway</b>Round 24: truck left, orange car backed in, low fence</figcaption></figure>
+        <figure class="shot"><img src="shots/dock.jpg" alt="Nico's dock seen from the water"><figcaption><b>New dock</b>Along the canal wall, then out to the platform</figcaption></figure>
+        <figure class="shot wide"><img src="shots/grille.jpg" alt="Before and after of the truck grille noise"><figcaption><b>Truck grille</b>Crawling black noise gone, before vs after</figcaption></figure>
+        <figure class="shot wide"><img src="shots/cars.jpg" alt="Before and after of the re-exported cars with holes fixed"><figcaption><b>Car holes fixed</b>suv10, truck2 and truck5 re-exported</figcaption></figure>
+        <figure class="shot"><img src="shots/dayroom.jpg" alt="Prison dayroom with a steel table"><figcaption><b>Dayroom</b>Table, stools, steel double door</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Checklist</h2>
+      <ul class="items" id="items"></ul>
+    </section>
+  </div>
+
+  <footer id="foot">Updated Nov 21, 4:11 PM MST · percentages are counted from the to-do list (done = 1, in progress = ½)</footer>
+</div>
+
+<script>
+// Each section's items, from docs/v2/briefs/TODO_NEXT.md. status: done | work | next
+const SECTIONS = [
+  { name: "Fixes and polish", note: "Phase A", items: [
+    ["Hold-H hotwire with fill bar", "done"],
+    ["Jiggle per woman (size and clothing)", "done"],
+    ["Cutscene loading gate + walk-up to Dolores", "done"],
+    ["Prison rebuilt with your models", "done"],
+    ["Stutters and memory (GC fix)", "done"],
+    ["Mari's armpits (clean from every angle)", "done"],
+    ["Bigger 4-bunk cell, beds on the left wall", "done"],
+    ["Cell: natural lying inmates, dust back in the light", "done"],
+    ["Realistic shadows for everyone, palm tree fixes", "done"],
+    ["Engine fire, then realistic explosions", "done"],
+    ["Your WASTED, BUSTED and Mission Passed screens", "done"],
+    ["Settings: rename the two main characters", "done"],
+    ["Your 29 sound effects, mixed and looped in", "done"],
+    ["Seaplane trim blue instead of red", "done"],
+    ["Driveway, truck, orange car, fence, dock", "done"],
+    ["Night lighting: lamps and shops light people", "done"],
+    ["Sharper image, grass color variation, palm heights", "done"],
+    ["Truck grille noise", "done"],
+    ["Car holes in suv10 / truck2 / truck5", "done"],
+    ["Jagged headlights and grilles on every car (fleet re-export)", "done"],
+    ["Shops, robbery, masks, shoe and gun store", "done"],
+    ["Intro: no pass screens, straight into cutscene, real SFX", "done"],
+    ["Seating in every vehicle (boats facing forward, roofs fixed)", "done"],
+    ["Cell: caged ceiling lights, ceiling a foot higher", "done"],
+    ["NPC groups, area casting, animations (19 new clips)", "done"],
+    ["Walk-in subway", "done"],
+    ["Swimming, splashes, buoyancy", "done"],
+    ["Everglades look, airboat tour, stealing airboats", "done"],
+    ["Everglades airboat wake, tour dock found fast", "done"],
+    ["Everglades speed (17 ms median in tests)", "done"],
+  ]},
+  { name: "Story works end to end", note: "Phase B", items: [
+    ["14-mission intro passes in one run", "done"],
+    ["Intro re-check with loading gate (14/14 pass)", "done"],
+    ["8 post-intro missions written", "done"],
+    ["8 missions played through and fixed (8 of 8 passing)", "done"],
+    ["Intro + missions in one session", "done"],
+    ["Free-roam unlock, autosave, Continue", "done"],
+  ]},
+  { name: "New missions", note: "Phase C", items: [
+    ["Casino mission", "done"],
+    ["Mari errands: necklace, flowers", "done"],
+    ["School sneak-in mission (Hall Pass)", "done"],
+    ["Air force base missions (Clean Sweep, The Tracker)", "done"],
+    ["Swamp missions (moonshine run)", "done"],
+    ["Small money jobs and car theft orders", "done"],
+  ]},
+  { name: "Rest of the big update", note: "Phase D", items: [
+    ["Grab, tackle, throw, break free", "done"],
+    ["Ragdoll with real joint limits, blood, bone breaks", "done"],
+    ["Subway tickets, turnstiles, jumping them, guards", "done"],
+    ["Death and busted respawn rules (nearest hospital / station)", "done"],
+    ["Combat hitboxes and movement reliability", "done"],
+    ["Better police, military, jail", "done"],
+    ["Garage, keep stolen cars, reported stolen", "done"],
+    ["Smart pedestrians with schedules", "done"],
+    ["Radio with your songs", "done"],
+    ["Marathon town, map labels", "done"],
+    ["Wildlife (gators, egrets, iguana)", "done"],
+    ["Garage, alarms, trackers, fuel, trunk", "done"],
+    ["Fish Audio voices wired into the game", "done"],
+    ["Intro voices: 112 lines in 17 voices (street bank generating)", "done"],
+  ]},
+  { name: "Overnight polish", note: "Nov 20-21", items: [
+    ["Sit on the train, real-time ride", "done"],
+    ["Clean crosshair, no hit markers, visual-only recoil", "done"],
+    ["Guns gripped in the hand (fingers, handguard)", "done"],
+    ["All 209 people re-rigged, no creases", "done"],
+    ["Body contact: no limbs through walls, cars, people", "done"],
+    ["Your songs cut on the beat for the cutscenes", "done"],
+    ["Surprise big-moment cutscenes, no area-entry cutscenes", "done"],
+    ["Cinematic grade, dark rural nights, lit windows", "done"],
+    ["Real hospitals and police stations", "done"],
+    ["Car paint, plates and badges cleaned up", "done"],
+    ["Player swim crawl (now the default)", "done"],
+    ["Police tackle a fleeing player (dodge, break free)", "done"],
+    ["Your downloaded models: fans, lockers, barber, pool table, sofa, EXIT, batons", "work"],
+    ["Floor safe stash in the bedroom (a stack at a time)", "done"],
+    ["Strip-mall style for the payday loans place (moving downtown by the overpass)", "work"],
+    ["39 more animations from the web (CMU mocap, Quaternius)", "done"],
+    ["Guns seated in the hand, natural wrists (pistol done; rifle, shotgun, cops left)", "work"],
+    ["4Runner wheels and crossover windshield fixed", "done"],
+    ["Prison bunk poses on the mattress", "done"],
+    ["Key prompts on the object: white circle + action", "done"],
+    ["Full voice bank: 16,415 clips, 10 h of speech", "done"],
+    ["Lookout tower: climbable, clear view", "done"],
+    ["Locked 60 FPS in the app (now 13-21; CPU fixes underway)", "work"],
+    ["Trailer kit for the sponsor video", "work"],
+    ["Car lights only on the real lamps (night sweep)", "work"],
+    ["Shoplifting: clerk sees you, camera alarm, no crash", "done"],
+    ["Cutscene songs at your new marks", "done"],
+    ["Crash fix: shader storms, GPU and audio leaks", "done"],
+    ["Robbery: aim, he hands over cash, E to grab", "done"],
+    ["No cutscene-loading noises", "done"],
+    ["Guards and story people solid, no walking through", "done"],
+    ["Payday loans and shop prop fixes", "done"],
+    ["Mari shoulders, jiggle, gun in hand", "done"],
+    ["20 props swapped to your library models", "done"],
+  ]},
+  { name: "Full audit: still to build", note: "Nov 21 audit", items: [
+    ["Multiplayer and proximity voice", "next"],
+    ["School mission day route (hide until after hours, alarm)", "next"],
+    ["Hand-detail pass on every real-Miami district", "work"],
+    ["One shared placement and ground-snap system", "next"],
+    ["More interiors: stairs, upper floors, banks, houses", "next"],
+    ["About 35 more car models (needs your downloads)", "next"],
+    ["Fences, bushes and plants that bend and break", "next"],
+    ["Boat races", "next"],
+    ["Fast travel by taxi", "next"],
+    ["Non-lethal takedowns everywhere", "work"],
+    ["Gym, drive-through, flyable airliners", "next"],
+    ["Walk-in police station and jail", "next"],
+    ["KTX2 compressed textures", "next"],
+    ["Fire alarm as a system in any building", "work"],
+    ["Escort, chase and collection jobs", "next"],
+    ["More air base and swamp missions", "next"],
+    ["Street events with choices; jail break-out choice", "next"],
+    ["Door choices: knock, pick, kick", "next"],
+    ["Side jobs from NPC conversations", "next"],
+    ["NPC foot sliding to zero", "work"],
+    ["Police motorcycles and K9", "next"],
+    ["Opening car doors and full carjack", "next"],
+    ["Overnight QA leftovers, teleport placeholder ground", "work"],
+    ["One material look for all imported models", "next"],
+    ["No identical cars or people near each other", "next"],
+    ["Keys overpass as one continuous bridge", "next"],
+    ["Nico's house interior checked in game", "next"],
+    ["Plane polish: fly the jet, landing, engine audio", "work"],
+    ["Model studio editor", "next"],
+    ["Unrun in-game checks (door glass, ramps, hovering cars)", "next"],
+    ["Small fixes: boats beaching, stop signs, jet ski buying, shop polish", "work"],
+  ]},
+];
+const score = (s) => (s === "done" ? 1 : s === "work" ? 0.5 : 0);
+const pct = (items) => Math.round((100 * items.reduce((a, [, s]) => a + score(s), 0)) / items.length);
+
+const secEl = document.getElementById("sections");
+const all = [];
+for (const sec of SECTIONS) {
+  const p = pct(sec.items);
+  all.push(...sec.items);
+  const row = document.createElement("div");
+  row.className = "sec";
+  row.innerHTML = `<div class="name">${sec.name}<small>${sec.note}</small></div><div class="num">${p}%</div><div class="meter"><i style="width:${p}%"></i></div>`;
+  secEl.appendChild(row);
+}
+const overall = pct(all);
+document.getElementById("overall").textContent = overall + "%";
+requestAnimationFrame(() => { document.getElementById("overallBar").style.width = overall + "%"; });
+
+const label = { done: "Done", work: "Working", next: "Next" };
+const order = { work: 0, done: 1, next: 2 };
+const list = document.getElementById("items");
+for (const [name, s] of [...all].sort((a, b) => order[a[1]] - order[b[1]])) {
+  const li = document.createElement("li");
+  li.innerHTML = `<span class="chip ${s}">${label[s]}</span><span>${name}</span>`;
+  list.appendChild(li);
+}
+</script>

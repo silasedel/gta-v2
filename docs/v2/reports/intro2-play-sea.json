@@ -1,0 +1,81 @@
+{
+ "when": "2026-11-20T03:31:24.465Z",
+ "args": {
+  "from": "intro2.seaplane",
+  "shots": true,
+  "tag": "sea",
+  "max": "1000"
+ },
+ "missions": {
+  "intro2.seaplane": {
+   "steps": [
+    "board",
+    "takeoff",
+    "fly",
+    "land",
+    "taxi",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 507568,
+   "ms": 195518
+  },
+  "intro2.seaplane.paid": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.home": {
+   "steps": [
+    "night",
+    "free"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 710410,
+   "ms": 38608
+  },
+  "intro2.home.night": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [
+  "docs/v2/shots/intro2/intro2.seaplane_0_board.png",
+  "docs/v2/shots/intro2/intro2.seaplane_1_takeoff.png",
+  "docs/v2/shots/intro2/intro2.seaplane_2_fly.png",
+  "docs/v2/shots/intro2/intro2.seaplane_3_land.png",
+  "docs/v2/shots/intro2/intro2.seaplane_4_taxi.png",
+  "docs/v2/shots/intro2/intro2.seaplane.paid.png",
+  "docs/v2/shots/intro2/intro2.seaplane.paid_b.png",
+  "docs/v2/shots/intro2/intro2.home.night.png"
+ ],
+ "ok": false,
+ "state": {
+  "done": true,
+  "freeRoam": true,
+  "finished": [
+   "intro2.opening",
+   "intro2.prisonCell",
+   "intro2.prisonWalk",
+   "intro2.counselor1",
+   "intro2.robbery",
+   "intro2.escape",
+   "intro2.arrest",
+   "intro2.counselor2",
+   "intro2.switchNico",
+   "intro2.smuggling",
+   "intro2.packages",
+   "intro2.swamp",
+   "intro2.seaplane",
+   "intro2.home"
+  ],
+  "locked": false,
+  "active": "nico"
+ },
+ "seconds": 757
+}

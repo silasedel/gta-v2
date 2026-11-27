@@ -1,0 +1,401 @@
+{
+ "set": "groups2",
+ "when": "2026-11-17T06:32:12.641Z",
+ "places": {
+  "downtown": {
+   "base": {
+    "med": 20.6,
+    "p95": 23.3,
+    "avg": 20.71,
+    "renderMs": 12.5,
+    "shadowMs": 0.5,
+    "gpuMs": 21.26,
+    "work": 19.42,
+    "calls": 1160,
+    "progSw": 311,
+    "sys": {
+     "render": 12.34,
+     "world.step": 1.39,
+     "peds": 0.7,
+     "interiors": 0.62,
+     "audio": 0.59,
+     "upd:anon#13": 0.57,
+     "fixed:vehiclesFixed": 0.43,
+     "upd:update": 0.4,
+     "hud": 0.36
+    },
+    "q": "high",
+    "tris": 5829953,
+    "pending": 0,
+    "groups": [
+     [
+      "Group:",
+      570,
+      3.18,
+      2,
+      0
+     ],
+     [
+      "city [inst]",
+      202,
+      1.35,
+      0.9,
+      0
+     ],
+     [
+      "city",
+      170,
+      0.78,
+      0.1,
+      0
+     ],
+     [
+      "character-player [skin]",
+      36,
+      0.36,
+      6.4,
+      0.1
+     ],
+     [
+      "keysBar",
+      28,
+      0.26,
+      0,
+      0
+     ],
+     [
+      "towns",
+      16,
+      0.22,
+      0,
+      0
+     ],
+     [
+      "countryside [inst]",
+      30,
+      0.18,
+      0,
+      0
+     ],
+     [
+      "Group: [inst]",
+      82,
+      0.15,
+      0.6,
+      0.01
+     ],
+     [
+      "character-ped [skin]",
+      2.9,
+      0.07,
+      5.6,
+      0.05
+     ],
+     [
+      "Mesh: [inst]",
+      7,
+      0.08,
+      0,
+      0
+     ],
+     [
+      "npc-beach_crop_f [skin]",
+      3.4,
+      0.05,
+      1.5,
+      0.02
+     ],
+     [
+      "detached",
+      20,
+      0.07,
+      0,
+      0
+     ],
+     [
+      "character-player",
+      7,
+      0.06,
+      2,
+      0.01
+     ],
+     [
+      "Mesh:",
+      4,
+      0.03,
+      0,
+      0
+     ],
+     [
+      "npc-beach_elder_f [skin]",
+      2,
+      0.03,
+      0,
+      0
+     ],
+     [
+      "npc-beach_crop_f",
+      2.4,
+      0.02,
+      0.5,
+      0.01
+     ],
+     [
+      "Points:",
+      6,
+      0.03,
+      0,
+      0
+     ],
+     [
+      "sky",
+      1,
+      0.02,
+      0,
+      0
+     ],
+     [
+      "npc-beach_elder_f",
+      4,
+      0.02,
+      0,
+      0
+     ],
+     [
+      "Group: [skin]",
+      2,
+      0.02,
+      0,
+      0
+     ],
+     [
+      "reg-limit-50 [inst]",
+      1,
+      0.02,
+      0,
+      0
+     ],
+     [
+      "npc-crowd [inst]",
+      1,
+      0.02,
+      0,
+      0
+     ],
+     [
+      "npc-club_printshirt_m [skin]",
+      1,
+      0.02,
+      0,
+      0
+     ],
+     [
+      "ocean",
+      1,
+      0.01,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "spawn": {
+   "base": {
+    "med": 19.5,
+    "p95": 27.3,
+    "avg": 20.68,
+    "renderMs": 11.7,
+    "shadowMs": 0.58,
+    "gpuMs": 11.9,
+    "work": 17.23,
+    "calls": 728,
+    "progSw": 224,
+    "sys": {
+     "render": 10.87,
+     "world.step": 1.27,
+     "peds": 0.95,
+     "audio": 0.62,
+     "upd:anon#13": 0.48,
+     "fixed:vehiclesFixed": 0.42,
+     "upd:update": 0.26
+    },
+    "q": "high",
+    "tris": 4419548,
+    "pending": 0,
+    "groups": [
+     [
+      "nicoHouse",
+      167,
+      1.59,
+      0.6,
+      0
+     ],
+     [
+      "city [inst]",
+      156,
+      1.42,
+      0.9,
+      0
+     ],
+     [
+      "city",
+      154,
+      0.67,
+      0.1,
+      0
+     ],
+     [
+      "character-player [skin]",
+      36,
+      0.45,
+      6.4,
+      0.13
+     ],
+     [
+      "countryside [inst]",
+      76,
+      0.43,
+      0.2,
+      0
+     ],
+     [
+      "Group:cc21",
+      43,
+      0.28,
+      0,
+      0
+     ],
+     [
+      "Group:cc42",
+      40,
+      0.27,
+      0,
+      0
+     ],
+     [
+      "nicoHouse [inst]",
+      15,
+      0.23,
+      0,
+      0
+     ],
+     [
+      "houses [inst]",
+      31,
+      0.19,
+      0,
+      0
+     ],
+     [
+      "houses",
+      17,
+      0.19,
+      0.1,
+      0
+     ],
+     [
+      "Mesh: [inst]",
+      7,
+      0.13,
+      0,
+      0
+     ],
+     [
+      "character-player",
+      7,
+      0.08,
+      2,
+      0.01
+     ],
+     [
+      "detached",
+      20.2,
+      0.08,
+      0,
+      0
+     ],
+     [
+      "sky",
+      1,
+      0.03,
+      0,
+      0
+     ],
+     [
+      "vegField_mangrove [inst]",
+      5,
+      0.03,
+      0,
+      0
+     ],
+     [
+      "Line:",
+      9,
+      0.03,
+      0,
+      0
+     ],
+     [
+      "Points:",
+      6,
+      0.03,
+      0,
+      0
+     ],
+     [
+      "Group:",
+      1,
+      0.01,
+      4.1,
+      0.02
+     ],
+     [
+      "ocean",
+      1,
+      0.02,
+      0,
+      0
+     ],
+     [
+      "vegField_hibiscus [inst]",
+      2,
+      0.02,
+      0,
+      0
+     ],
+     [
+      "npc-crowd [inst]",
+      1,
+      0.02,
+      0,
+      0
+     ],
+     [
+      "dressing-spawn-street",
+      1,
+      0.02,
+      0,
+      0
+     ],
+     [
+      "Mesh:",
+      3,
+      0.02,
+      0,
+      0
+     ],
+     [
+      "Group: [inst]",
+      0,
+      0,
+      2,
+      0.02
+     ]
+    ]
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

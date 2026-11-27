@@ -1,0 +1,218 @@
+{
+ "tag": "g6",
+ "weapons": {
+  "rifle": {
+   "info": {
+    "model": true,
+    "lib": "r4_modern",
+    "hold": "long",
+    "verts": 253
+   },
+   "states": {
+    "idle": {
+     "state": "idle",
+     "clip": {
+      "stockInShoulder": 0.024,
+      "upperArmR": 0
+     },
+     "support": false,
+     "frames": 66
+    },
+    "walk": {
+     "state": "walk",
+     "clip": {
+      "stockInShoulder": 0.062,
+      "upperArmR": 0.027,
+      "torso": 0.031
+     },
+     "support": false,
+     "frames": 66
+    },
+    "run": {
+     "state": "run",
+     "clip": {
+      "stockInShoulder": 0.06,
+      "upperArmR": 0.014,
+      "torso": 0.027
+     },
+     "support": false,
+     "frames": 67
+    },
+    "aim": {
+     "state": "aim",
+     "clip": {
+      "stockInShoulder": 0.026,
+      "upperArmR": 0.031
+     },
+     "support": true,
+     "frames": 66,
+     "supportErr": 0.201
+    },
+    "walkAim": {
+     "state": "walkAim",
+     "clip": {
+      "stockInShoulder": 0.059,
+      "upperArmR": 0.056,
+      "torso": 0.04
+     },
+     "support": true,
+     "frames": 67,
+     "supportErr": 0.214
+    },
+    "aimTurn": {
+     "state": "aimTurn",
+     "clip": {
+      "stockInShoulder": 0.085,
+      "upperArmR": 0.058,
+      "torso": 0.103
+     },
+     "support": true,
+     "frames": 67,
+     "supportErr": 0.28
+    },
+    "fire": {
+     "state": "fire",
+     "clip": {
+      "stockInShoulder": 0.018,
+      "upperArmR": 0.038
+     },
+     "support": true,
+     "frames": 62,
+     "supportErr": 0.053
+    },
+    "auto": {
+     "state": "auto",
+     "clip": {
+      "stockInShoulder": 0.018,
+      "upperArmR": 0.039
+     },
+     "support": true,
+     "frames": 66,
+     "supportErr": 0.052
+    },
+    "reload": {
+     "state": "reload",
+     "clip": {
+      "stockInShoulder": 0.023,
+      "upperArmR": 0.025,
+      "forearmR": 0.004
+     },
+     "support": false,
+     "frames": 133
+    }
+   },
+   "worstClip": {
+    "stockInShoulder": 0.085,
+    "upperArmR": 0.058,
+    "torso": 0.103,
+    "forearmR": 0.004
+   },
+   "worstSupport": 0.28
+  },
+  "shotgun": {
+   "info": {
+    "model": true,
+    "hold": "long",
+    "verts": 1926
+   },
+   "states": {
+    "idle": {
+     "state": "idle",
+     "clip": {
+      "stockInShoulder": 0.001,
+      "upperArmR": 0.02,
+      "torso": 0.019,
+      "forearmR": 0.029
+     },
+     "support": false,
+     "frames": 67
+    },
+    "walk": {
+     "state": "walk",
+     "clip": {
+      "torso": 0.04,
+      "stockInShoulder": 0.052,
+      "upperArmR": 0.049,
+      "forearmR": 0.032
+     },
+     "support": false,
+     "frames": 67
+    },
+    "run": {
+     "state": "run",
+     "clip": {
+      "torso": 0.041,
+      "stockInShoulder": 0.053,
+      "upperArmR": 0.045,
+      "forearmR": 0.033
+     },
+     "support": false,
+     "frames": 66
+    },
+    "aim": {
+     "state": "aim",
+     "clip": {
+      "torso": 0.063,
+      "stockInShoulder": 0.047,
+      "upperArmR": 0.005,
+      "forearmR": 0.042
+     },
+     "support": true,
+     "frames": 66,
+     "supportErr": 0.111
+    },
+    "walkAim": {
+     "state": "walkAim",
+     "clip": {
+      "stockInShoulder": 0.053,
+      "torso": 0.061,
+      "forearmR": 0.041,
+      "upperArmR": 0.015
+     },
+     "support": true,
+     "frames": 67,
+     "supportErr": 0.298
+    },
+    "aimTurn": {
+     "state": "aimTurn",
+     "clip": {
+      "stockInShoulder": 0.073,
+      "forearmR": 0.044,
+      "torso": 0.103
+     },
+     "support": true,
+     "frames": 66,
+     "supportErr": 0.371
+    },
+    "fire": {
+     "state": "fire",
+     "clip": {
+      "forearmR": 0.033
+     },
+     "support": true,
+     "frames": 2,
+     "supportErr": 0.108
+    },
+    "reload": {
+     "state": "reload",
+     "clip": {
+      "stockInShoulder": 0.011,
+      "forearmR": 0.034,
+      "forearmL": 0.006
+     },
+     "support": false,
+     "frames": 132
+    }
+   },
+   "worstClip": {
+    "stockInShoulder": 0.073,
+    "upperArmR": 0.049,
+    "torso": 0.103,
+    "forearmR": 0.044,
+    "forearmL": 0.006
+   },
+   "worstSupport": 0.371
+  }
+ },
+ "consoleErrors": []
+}

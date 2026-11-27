@@ -1,0 +1,114 @@
+{
+ "when": "2026-11-20T23:03:40.991Z",
+ "args": {
+  "shots": true,
+  "missions": "story2.hardware,story2.pastDue,story2.deepWater",
+  "tag": "s1",
+  "per": "200",
+  "max": "560"
+ },
+ "missions": {
+  "story2.hardware": {
+   "steps": [
+    "call",
+    "drive",
+    "inside",
+    "counter",
+    "deal",
+    "leave",
+    "ambush",
+    "fight",
+    "lou"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "lou"
+   ],
+   "start": 62009,
+   "seconds": 84,
+   "errors": []
+  },
+  "story2.pastDue": {
+   "steps": [
+    "brief",
+    "drive",
+    "walt",
+    "meet",
+    "how",
+    "chase",
+    "cut",
+    "return",
+    "back"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "lean",
+    "all"
+   ],
+   "start": 150774,
+   "seconds": 77,
+   "errors": []
+  },
+  "story2.deepWater": {
+   "steps": [
+    "brief",
+    "board",
+    "out",
+    "dive",
+    "surface",
+    "home",
+    "dock"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 234161,
+   "seconds": 73,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.call_a.png",
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.call_b.png",
+  "docs/v2/shots/missions_nov20/hardware/01_drive.png",
+  "docs/v2/shots/missions_nov20/hardware/02_inside.png",
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.counter_a.png",
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.counter_b.png",
+  "docs/v2/shots/missions_nov20/hardware/04_deal.png",
+  "docs/v2/shots/missions_nov20/hardware/05_leave.png",
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.ambush_a.png",
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.ambush_b.png",
+  "docs/v2/shots/missions_nov20/hardware/07_fight.png",
+  "docs/v2/shots/missions_nov20/hardware/08_lou.png",
+  "docs/v2/shots/missions_nov20/pastDue/s2.pastDue.brief_a.png",
+  "docs/v2/shots/missions_nov20/pastDue/s2.pastDue.brief_b.png",
+  "docs/v2/shots/missions_nov20/pastDue/01_drive.png",
+  "docs/v2/shots/missions_nov20/pastDue/02_walt.png",
+  "docs/v2/shots/missions_nov20/pastDue/s2.pastDue.walt_a.png",
+  "docs/v2/shots/missions_nov20/pastDue/s2.pastDue.walt_b.png",
+  "docs/v2/shots/missions_nov20/pastDue/04_how.png",
+  "docs/v2/shots/missions_nov20/pastDue/05_chase.png",
+  "docs/v2/shots/missions_nov20/pastDue/s2.pastDue.caught_a.png",
+  "docs/v2/shots/missions_nov20/pastDue/s2.pastDue.caught_b.png",
+  "docs/v2/shots/missions_nov20/pastDue/06_cut.png",
+  "docs/v2/shots/missions_nov20/pastDue/07_return.png",
+  "docs/v2/shots/missions_nov20/pastDue/s2.pastDue.back_a.png",
+  "docs/v2/shots/missions_nov20/pastDue/s2.pastDue.back_b.png",
+  "docs/v2/shots/missions_nov20/deepWater/s2.deepWater.brief_a.png",
+  "docs/v2/shots/missions_nov20/deepWater/s2.deepWater.brief_b.png",
+  "docs/v2/shots/missions_nov20/deepWater/01_board.png",
+  "docs/v2/shots/missions_nov20/deepWater/02_out.png",
+  "docs/v2/shots/missions_nov20/deepWater/03_dive.png",
+  "docs/v2/shots/missions_nov20/deepWater/04_surface.png",
+  "docs/v2/shots/missions_nov20/deepWater/05_home.png",
+  "docs/v2/shots/missions_nov20/deepWater/s2.deepWater.dock_a.png",
+  "docs/v2/shots/missions_nov20/deepWater/s2.deepWater.dock_b.png"
+ ],
+ "ok": true,
+ "forced": [],
+ "seconds": 310
+}

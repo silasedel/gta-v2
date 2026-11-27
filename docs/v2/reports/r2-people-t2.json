@@ -1,0 +1,538 @@
+{
+ "set": "t2",
+ "cars": {
+  "conv1": {
+   "r": {
+    "key": "conv1",
+    "seats": 2,
+    "who": [
+     "p19 Man In Vest And Rolled Sleeves",
+     "p74 Maintenance Worker In Grey Uniform"
+    ]
+   },
+   "fit": [
+    {
+     "seat": "driver",
+     "crownToRoof": -0.26,
+     "hipErr": 0.12,
+     "lhand": [
+      0.64,
+      1.03,
+      0.29
+     ],
+     "rhand": [
+      0.13,
+      1.03,
+      0.29
+     ],
+     "feetY": [
+      0.29,
+      0.29
+     ],
+     "heelY": 0.22,
+     "recl": 0,
+     "sink": 0,
+     "chin": 0,
+     "wheel": [
+      0.38,
+      0.89,
+      0.31
+     ]
+    },
+    {
+     "seat": "front",
+     "crownToRoof": -0.182,
+     "hipErr": 0,
+     "lhand": [
+      -0.2,
+      0.71,
+      -0.01
+     ],
+     "rhand": [
+      -0.56,
+      0.71,
+      -0.01
+     ],
+     "feetY": [
+      0.29,
+      0.29
+     ],
+     "heelY": 0.22,
+     "recl": 0,
+     "sink": 0,
+     "chin": 0,
+     "wheel": null
+    }
+   ]
+  },
+  "sedan3": {
+   "r": {
+    "key": "sedan3",
+    "seats": 2,
+    "who": [
+     "p18 Heavyset Man In Grey Work Shirt",
+     "p50 Blonde Woman In Olive Tank And Denim Shorts"
+    ]
+   },
+   "fit": [
+    {
+     "seat": "driver",
+     "crownToRoof": 0.008,
+     "hipErr": 0.12,
+     "lhand": [
+      0.62,
+      1.01,
+      0.19
+     ],
+     "rhand": [
+      0.11,
+      1.01,
+      0.19
+     ],
+     "feetY": [
+      0.25,
+      0.25
+     ],
+     "heelY": 0.17,
+     "recl": 0,
+     "sink": 0,
+     "chin": 0,
+     "wheel": [
+      0.37,
+      0.87,
+      0.21
+     ]
+    },
+    {
+     "seat": "front",
+     "crownToRoof": -0.008,
+     "hipErr": 0,
+     "lhand": [
+      -0.24,
+      0.67,
+      -0.03
+     ],
+     "rhand": [
+      -0.53,
+      0.7,
+      -0.06
+     ],
+     "feetY": [
+      0.24,
+      0.24
+     ],
+     "heelY": 0.17,
+     "recl": 0,
+     "sink": 0,
+     "chin": 0,
+     "wheel": null
+    }
+   ]
+  },
+  "truck9": {
+   "r": {
+    "key": "truck9",
+    "seats": 5,
+    "who": [
+     "p50 Blonde Woman In Olive Tank And Denim Shorts",
+     "p13 Teen In Black Hoodie"
+    ]
+   },
+   "fit": [
+    {
+     "seat": "driver",
+     "crownToRoof": -0.054,
+     "hipErr": 0.126,
+     "lhand": [
+      0.61,
+      1.47,
+      0.59
+     ],
+     "rhand": [
+      0.23,
+      1.47,
+      0.55
+     ],
+     "feetY": [
+      0.57,
+      0.57
+     ],
+     "heelY": 0.49,
+     "recl": 8,
+     "sink": 0.04,
+     "chin": 12,
+     "wheel": [
+      0.42,
+      1.35,
+      0.68
+     ]
+    },
+    {
+     "seat": "front",
+     "crownToRoof": -0.084,
+     "hipErr": 0.04,
+     "lhand": [
+      -0.25,
+      1.16,
+      0.3
+     ],
+     "rhand": [
+      -0.51,
+      1.17,
+      0.3
+     ],
+     "feetY": [
+      0.57,
+      0.57
+     ],
+     "heelY": 0.49,
+     "recl": 8,
+     "sink": 0.04,
+     "chin": 12,
+     "wheel": null
+    }
+   ]
+  },
+  "suv2": {
+   "r": {
+    "key": "suv2",
+    "seats": 5,
+    "who": [
+     "p59 Man In Blue Shirt And Dark Trousers",
+     "p45 Teen In Grey Tee And Cargo Shorts"
+    ]
+   },
+   "fit": [
+    {
+     "seat": "driver",
+     "crownToRoof": -0.089,
+     "hipErr": 0.126,
+     "lhand": [
+      0.6,
+      1.39,
+      0.08
+     ],
+     "rhand": [
+      0.17,
+      1.39,
+      0.11
+     ],
+     "feetY": [
+      0.75,
+      0.75
+     ],
+     "heelY": 0.68,
+     "recl": 8,
+     "sink": 0.04,
+     "chin": 12,
+     "wheel": [
+      0.39,
+      1.25,
+      0.2
+     ]
+    },
+    {
+     "seat": "front",
+     "crownToRoof": -0.015,
+     "hipErr": 0.031,
+     "lhand": [
+      -0.24,
+      1.12,
+      -0.19
+     ],
+     "rhand": [
+      -0.52,
+      1.09,
+      -0.16
+     ],
+     "feetY": [
+      0.75,
+      0.75
+     ],
+     "heelY": 0.68,
+     "recl": 8,
+     "sink": 0.030813457324565086,
+     "chin": 0,
+     "wheel": null
+    }
+   ]
+  },
+  "hatch1": {
+   "r": {
+    "key": "hatch1",
+    "seats": 5,
+    "who": [
+     "p06 Woman In Navy Scrubs",
+     "p13 Teen In Black Hoodie"
+    ]
+   },
+   "fit": [
+    {
+     "seat": "driver",
+     "crownToRoof": -0.022,
+     "hipErr": 0.124,
+     "lhand": [
+      0.61,
+      0.97,
+      0.21
+     ],
+     "rhand": [
+      0.18,
+      0.97,
+      0.2
+     ],
+     "feetY": [
+      0.36,
+      0.36
+     ],
+     "heelY": 0.29,
+     "recl": 8,
+     "sink": 0.03176642356343895,
+     "chin": 0,
+     "wheel": [
+      0.4,
+      0.83,
+      0.31
+     ]
+    },
+    {
+     "seat": "front",
+     "crownToRoof": -0.051,
+     "hipErr": 0.04,
+     "lhand": [
+      -0.27,
+      0.7,
+      -0.01
+     ],
+     "rhand": [
+      -0.52,
+      0.71,
+      -0.02
+     ],
+     "feetY": [
+      0.37,
+      0.37
+     ],
+     "heelY": 0.29,
+     "recl": 8,
+     "sink": 0.04,
+     "chin": 12,
+     "wheel": null
+    }
+   ]
+  },
+  "coupe2": {
+   "r": {
+    "key": "coupe2",
+    "seats": 5,
+    "who": [
+     "p14 Man In Dark Suit And Tie",
+     "p45 Teen In Grey Tee And Cargo Shorts"
+    ]
+   },
+   "fit": [
+    {
+     "seat": "driver",
+     "crownToRoof": -0.075,
+     "hipErr": 0.126,
+     "lhand": [
+      0.67,
+      1.1,
+      0.08
+     ],
+     "rhand": [
+      0.15,
+      1.1,
+      0.08
+     ],
+     "feetY": [
+      0.36,
+      0.36
+     ],
+     "heelY": 0.28,
+     "recl": 8,
+     "sink": 0.04,
+     "chin": 12,
+     "wheel": [
+      0.41,
+      0.96,
+      0.14
+     ]
+    },
+    {
+     "seat": "front",
+     "crownToRoof": -0.017,
+     "hipErr": 0.009,
+     "lhand": [
+      -0.27,
+      0.75,
+      -0.23
+     ],
+     "rhand": [
+      -0.55,
+      0.72,
+      -0.2
+     ],
+     "feetY": [
+      0.35,
+      0.35
+     ],
+     "heelY": 0.28,
+     "recl": 8,
+     "sink": 0.009023137379804869,
+     "chin": 0,
+     "wheel": null
+    }
+   ]
+  },
+  "van1": {
+   "r": {
+    "key": "van1",
+    "seats": 2,
+    "who": [
+     "p36 Man In Open White Shirt And Black Trousers",
+     "p45 Teen In Grey Tee And Cargo Shorts"
+    ]
+   },
+   "fit": [
+    {
+     "seat": "driver",
+     "crownToRoof": 0.035,
+     "hipErr": 0.12,
+     "lhand": [
+      0.6,
+      1.68,
+      1.1
+     ],
+     "rhand": [
+      0.16,
+      1.68,
+      1.1
+     ],
+     "feetY": [
+      0.67,
+      0.67
+     ],
+     "heelY": 0.59,
+     "recl": 0,
+     "sink": 0,
+     "chin": 0,
+     "wheel": [
+      0.38,
+      1.5,
+      1.27
+     ]
+    },
+    {
+     "seat": "front",
+     "crownToRoof": 0.2,
+     "hipErr": 0,
+     "lhand": [
+      -0.24,
+      1.37,
+      0.71
+     ],
+     "rhand": [
+      -0.51,
+      1.33,
+      0.73
+     ],
+     "feetY": [
+      0.67,
+      0.67
+     ],
+     "heelY": 0.59,
+     "recl": 0,
+     "sink": 0,
+     "chin": 0,
+     "wheel": null
+    }
+   ]
+  },
+  "super4": {
+   "r": {
+    "key": "super4",
+    "seats": 5,
+    "who": [
+     "p65 Woman In Navy Polo And Khakis",
+     "p59 Man In Blue Shirt And Dark Trousers"
+    ]
+   },
+   "fit": [
+    {
+     "seat": "driver",
+     "crownToRoof": -0.059,
+     "hipErr": 0.126,
+     "lhand": [
+      0.58,
+      0.93,
+      0.28
+     ],
+     "rhand": [
+      0.18,
+      0.93,
+      0.28
+     ],
+     "feetY": [
+      0.18,
+      0.18
+     ],
+     "heelY": 0.11,
+     "recl": 8,
+     "sink": 0.04,
+     "chin": 12,
+     "wheel": [
+      0.38,
+      0.82,
+      0.32
+     ]
+    },
+    {
+     "seat": "front",
+     "crownToRoof": -0.094,
+     "hipErr": 0.04,
+     "lhand": [
+      -0.26,
+      0.57,
+      0.08
+     ],
+     "rhand": [
+      -0.54,
+      0.54,
+      0.11
+     ],
+     "feetY": [
+      0.19,
+      0.19
+     ],
+     "heelY": 0.11,
+     "recl": 8,
+     "sink": 0.04,
+     "chin": 12,
+     "wheel": null
+    }
+   ]
+  }
+ },
+ "crowd": {
+  "stats": {
+   "buckets": 53,
+   "baked": 53,
+   "inst": 14,
+   "shown": 14
+  },
+  "count": 14,
+  "people": {
+   "posts": [],
+   "total": 97,
+   "loaded": 48,
+   "queued": 0,
+   "live": 62,
+   "visible": 34,
+   "hi": 4,
+   "lodMax": 8
+  }
+ },
+ "warn": "0",
+ "errors": []
+}

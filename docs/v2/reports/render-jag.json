@@ -1,0 +1,119 @@
+{
+ "tag": "jag",
+ "hour": 11,
+ "size": [
+  1280,
+  720
+ ],
+ "modes": [
+  [
+   "old",
+   "game.renderR2=false"
+  ],
+  [
+   "new",
+   "game.renderR2=true;game.renderSharp=0.3"
+  ],
+  [
+   "s0",
+   "game.renderR2=true;game.renderSharp=0"
+  ]
+ ],
+ "spots": {
+  "deck": {
+   "old": {
+    "mad": 2.386,
+    "hot": 10.012,
+    "spatial": 21.195,
+    "tsr": 0.1126
+   },
+   "new": {
+    "mad": 0.911,
+    "hot": 2.038,
+    "spatial": 20.946,
+    "tsr": 0.0435
+   },
+   "s0": {
+    "mad": 0.819,
+    "hot": 1.747,
+    "spatial": 19.836,
+    "tsr": 0.0413
+   }
+  },
+  "shot12": {
+   "old": {
+    "mad": 1.418,
+    "hot": 5.43,
+    "spatial": 10.61,
+    "tsr": 0.1336
+   },
+   "new": {
+    "mad": 2.047,
+    "hot": 5.654,
+    "spatial": 10.522,
+    "tsr": 0.1946
+   },
+   "s0": {
+    "mad": 0.424,
+    "hot": 0.857,
+    "spatial": 8.924,
+    "tsr": 0.0475
+   }
+  },
+  "street": {
+   "old": {
+    "mad": 1.522,
+    "hot": 5.574,
+    "spatial": 11.085,
+    "tsr": 0.1373
+   },
+   "new": {
+    "mad": 0.492,
+    "hot": 1.055,
+    "spatial": 10.884,
+    "tsr": 0.0452
+   },
+   "s0": {
+    "mad": 0.484,
+    "hot": 0.966,
+    "spatial": 10.405,
+    "tsr": 0.0465
+   }
+  }
+ },
+ "perf": {},
+ "errors": [],
+ "quality": "{\"q\":\"high\",\"look\":{\"sharpen\":0.3,\"taa\":\"always\",\"taaSharpen\":0.3,\"scaleMin\":1,\"scaleMax\":1,\"msaa\":4},\"pr\":1,\"internal\":[1280,720],\"dpr\":1}",
+ "coplanarShot12": [
+  {
+   "a": "tile-near--6,17<miami-city",
+   "b": "tile-near--6,16<miami-city",
+   "axis": "y",
+   "gap": 0,
+   "po": [
+    "-2/-6",
+    "-2/-6"
+   ],
+   "at": [
+    -1112.6,
+    0.1,
+    3495.6
+   ]
+  },
+  {
+   "a": "Mesh",
+   "b": "Mesh",
+   "axis": "y",
+   "gap": 0,
+   "po": [
+    "",
+    ""
+   ],
+   "at": [
+    -1120.1,
+    0,
+    3421.2
+   ]
+  }
+ ]
+}

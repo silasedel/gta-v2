@@ -1,0 +1,1452 @@
+{
+ "set": "after",
+ "when": "2026-11-17T17:05:41.260Z",
+ "q": "",
+ "picks": {
+  "mixed_curb": {
+   "id": 1431,
+   "x": -4774,
+   "z": 368.1,
+   "score": 0.991,
+   "probe": {
+    "node": 1431,
+    "deg": 4,
+    "kinds": [
+     "tertiary",
+     "tertiary",
+     "tertiary",
+     "tertiary"
+    ],
+    "sw": [
+     2.2,
+     2.2,
+     2.2,
+     0
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "fillet",
+     "fillet"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 0,
+    "step": 0,
+    "samples": 5970,
+    "tris": 89503,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [],
+     "step": []
+    },
+    "ms": 1799
+   }
+  },
+  "trunk_cross": {
+   "id": 703,
+   "x": 2321,
+   "z": -1460.2,
+   "score": 0.983,
+   "probe": {
+    "node": 703,
+    "deg": 3,
+    "kinds": [
+     "trunk",
+     "tertiary",
+     "primary"
+    ],
+    "sw": [
+     0,
+     0,
+     0
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "line"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 0,
+    "step": 0,
+    "samples": 3834,
+    "tris": 261991,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [],
+     "step": []
+    },
+    "ms": 4260
+   }
+  },
+  "rural_T": {
+   "id": 703,
+   "x": 2321,
+   "z": -1460.2,
+   "score": 0.983,
+   "probe": {
+    "node": 703,
+    "deg": 3,
+    "kinds": [
+     "trunk",
+     "tertiary",
+     "primary"
+    ],
+    "sw": [
+     0,
+     0,
+     0
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "line"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 0,
+    "step": 0,
+    "samples": 3834,
+    "tris": 196864,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [],
+     "step": []
+    },
+    "ms": 6228
+   }
+  },
+  "urban3_signal": {
+   "id": 226,
+   "x": -1642.6,
+   "z": -3329.4,
+   "score": 0.986,
+   "probe": {
+    "node": 226,
+    "deg": 3,
+    "kinds": [
+     "primary",
+     "primary",
+     "tertiary"
+    ],
+    "sw": [
+     3,
+     3,
+     3
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "line"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 65,
+    "step": 0,
+    "samples": 4056,
+    "tris": 68996,
+    "pairs": {
+     "M.panels | M.sidewalk": 65
+    },
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [
+      [
+       -1642.61,
+       -3309.59,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -1642.69,
+       -3309.82,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -1642.77,
+       -3310.06,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -1642.85,
+       -3310.3,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -1642.93,
+       -3310.53,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -1642.97,
+       -3310.66,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -1643.14,
+       -3310.56,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -1643.09,
+       -3310.88,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -1643.22,
+       -3311.1,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -1643.34,
+       -3311.31,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -1643.46,
+       -3311.53,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -1643.59,
+       -3311.75,
+       0.15,
+       "M.panels | M.sidewalk"
+      ]
+     ],
+     "step": []
+    },
+    "ms": 2459
+   }
+  },
+  "skew_open": {
+   "id": 611,
+   "x": 2129.3,
+   "z": -1797.6,
+   "score": 1.3154300803023173,
+   "probe": {
+    "node": 611,
+    "deg": 6,
+    "kinds": [
+     "tertiary",
+     "tertiary",
+     "secondary",
+     "secondary",
+     "secondary",
+     "tertiary"
+    ],
+    "sw": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "fillet",
+     "fillet",
+     "fillet",
+     "fillet"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 0,
+    "step": 0,
+    "samples": 8940,
+    "tris": 248705,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [],
+     "step": []
+    },
+    "ms": 2819
+   }
+  },
+  "rural4": {
+   "id": 1875,
+   "x": -2703,
+   "z": 1941.3,
+   "score": 0.875,
+   "probe": {
+    "node": 1875,
+    "deg": 4,
+    "kinds": [
+     "trunk",
+     "secondary",
+     "secondary",
+     "trunk"
+    ],
+    "sw": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "fillet",
+     "fillet"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 0,
+    "step": 0,
+    "samples": 5466,
+    "tris": 2796,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [],
+     "step": []
+    },
+    "ms": 1888
+   }
+  },
+  "road_end_open": {
+   "id": 2088,
+   "x": -1012,
+   "z": 3432,
+   "score": 0.968,
+   "probe": {
+    "node": 2088,
+    "deg": 1,
+    "kinds": [
+     "tertiary"
+    ],
+    "sw": [
+     0
+    ],
+    "corners": null,
+    "raised": 0,
+    "notch": 0,
+    "zfight": 0,
+    "step": 0,
+    "samples": 0,
+    "tris": 36985,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [],
+     "step": []
+    },
+    "ms": 2128
+   }
+  },
+  "gore_nose": {
+   "id": 61,
+   "x": 334,
+   "z": -5006,
+   "score": 0.421,
+   "probe": {
+    "node": 61,
+    "deg": 4,
+    "kinds": [
+     "residential",
+     "residential",
+     "trunk",
+     "secondary"
+    ],
+    "sw": [
+     3,
+     2.2,
+     0,
+     2.2
+    ],
+    "corners": [
+     "line",
+     "gore",
+     "fillet",
+     "fillet"
+    ],
+    "raised": 1,
+    "notch": 5,
+    "zfight": 0,
+    "step": 2,
+    "samples": 5724,
+    "tris": 211492,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [
+      [
+       329.08,
+       -5001.05,
+       0.15,
+       "return:fillet:M.sidewalk"
+      ]
+     ],
+     "notch": [
+      [
+       331.78,
+       -4999.66,
+       -0.02,
+       "return:fillet"
+      ],
+      [
+       330.89,
+       -5000.31,
+       -0.02,
+       "return:fillet"
+      ],
+      [
+       329.89,
+       -5000.79,
+       -0.02,
+       "return:fillet"
+      ],
+      [
+       274.7,
+       -5008.02,
+       -0.05,
+       "leg"
+      ],
+      [
+       281.26,
+       -5016.47,
+       -0.05,
+       "leg"
+      ]
+     ],
+     "zfight": [],
+     "step": [
+      [
+       291.86,
+       -5014.82,
+       0.66,
+       "leg"
+      ],
+      [
+       291.62,
+       -5014.85,
+       0.15,
+       "leg"
+      ]
+     ]
+    },
+    "ms": 6120
+   }
+  },
+  "close_cluster": {
+   "id": 2134,
+   "x": -762.3,
+   "z": 4896.8,
+   "score": 0.974,
+   "probe": {
+    "node": 2134,
+    "deg": 3,
+    "kinds": [
+     "trunk",
+     "trunk",
+     "residential"
+    ],
+    "sw": [
+     0,
+     0,
+     2.2
+    ],
+    "corners": [
+     "fillet",
+     "line",
+     "fillet"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 0,
+    "step": 0,
+    "samples": 2544,
+    "tris": 166333,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [],
+     "step": []
+    },
+    "ms": 3446
+   }
+  },
+  "tile_seam": {
+   "id": 1088,
+   "x": 2397.6,
+   "z": -333.1,
+   "score": 0.968,
+   "probe": {
+    "node": 1088,
+    "deg": 4,
+    "kinds": [
+     "secondary",
+     "secondary",
+     "secondary",
+     "secondary"
+    ],
+    "sw": [
+     3,
+     3,
+     3,
+     3
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "fillet",
+     "fillet"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 0,
+    "step": 0,
+    "samples": 6024,
+    "tris": 159001,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [],
+     "step": []
+    },
+    "ms": 4308
+   }
+  },
+  "allway_stop": {
+   "id": 272,
+   "x": -1753.4,
+   "z": -3135,
+   "score": 0.992,
+   "probe": {
+    "node": 272,
+    "deg": 4,
+    "kinds": [
+     "tertiary",
+     "tertiary",
+     "tertiary",
+     "tertiary"
+    ],
+    "sw": [
+     2.2,
+     2.2,
+     2.2,
+     2.2
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "fillet",
+     "fillet"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 0,
+    "step": 0,
+    "samples": 5820,
+    "tris": 149335,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [],
+     "step": []
+    },
+    "ms": 1166
+   }
+  },
+  "town4": {
+   "id": 272,
+   "x": -1753.4,
+   "z": -3135,
+   "score": 0.992,
+   "probe": {
+    "node": 272,
+    "deg": 4,
+    "kinds": [
+     "tertiary",
+     "tertiary",
+     "tertiary",
+     "tertiary"
+    ],
+    "sw": [
+     2.2,
+     2.2,
+     2.2,
+     2.2
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "fillet",
+     "fillet"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 0,
+    "step": 0,
+    "samples": 5820,
+    "tris": 233257,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [],
+     "step": []
+    },
+    "ms": 1490
+   }
+  },
+  "deg5": {
+   "id": 611,
+   "x": 2129.3,
+   "z": -1797.6,
+   "score": 0.971,
+   "probe": {
+    "node": 611,
+    "deg": 6,
+    "kinds": [
+     "tertiary",
+     "tertiary",
+     "secondary",
+     "secondary",
+     "secondary",
+     "tertiary"
+    ],
+    "sw": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "fillet",
+     "fillet",
+     "fillet",
+     "fillet"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 0,
+    "step": 0,
+    "samples": 8940,
+    "tris": 282258,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [],
+     "step": []
+    },
+    "ms": 3009
+   }
+  },
+  "urban4_signal": {
+   "id": 862,
+   "x": 617.1,
+   "z": -934.6,
+   "score": 0.982,
+   "probe": {
+    "node": 862,
+    "deg": 4,
+    "kinds": [
+     "secondary",
+     "secondary",
+     "secondary",
+     "primary"
+    ],
+    "sw": [
+     3.4,
+     3.4,
+     3.4,
+     3.4
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "fillet",
+     "fillet"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 0,
+    "step": 2,
+    "samples": 5412,
+    "tris": 110959,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [],
+     "step": [
+      [
+       593.58,
+       -936.45,
+       1.051,
+       "leg"
+      ],
+      [
+       591.9,
+       -936.95,
+       0.15,
+       "leg"
+      ]
+     ]
+    },
+    "ms": 2895
+   }
+  },
+  "skew_curbed": {
+   "id": 438,
+   "x": -4474.2,
+   "z": -2651,
+   "score": 1.1679999789265758,
+   "probe": {
+    "node": 438,
+    "deg": 3,
+    "kinds": [
+     "primary",
+     "tertiary",
+     "primary"
+    ],
+    "sw": [
+     3,
+     2.2,
+     3
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "line"
+    ],
+    "raised": 0,
+    "notch": 2,
+    "zfight": 1,
+    "step": 1,
+    "samples": 1968,
+    "tris": 12840,
+    "pairs": {
+     "M.panels | M.sidewalk": 1
+    },
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [
+      [
+       -4459.44,
+       -2634.74,
+       -0.02,
+       "return:fillet"
+      ],
+      [
+       -4468.17,
+       -2633.82,
+       -0.02,
+       "return:fillet"
+      ]
+     ],
+     "zfight": [
+      [
+       -4444.89,
+       -2635.34,
+       0.15,
+       "M.panels | M.sidewalk"
+      ]
+     ],
+     "step": [
+      [
+       -4448.75,
+       -2638.03,
+       0.13,
+       "leg"
+      ]
+     ]
+    },
+    "ms": 2982
+   }
+  },
+  "downtown4_signal": {
+   "id": 1477,
+   "x": 428.1,
+   "z": 419.8,
+   "score": 0.997,
+   "probe": {
+    "node": 1477,
+    "deg": 4,
+    "kinds": [
+     "secondary",
+     "secondary",
+     "primary",
+     "secondary"
+    ],
+    "sw": [
+     3.4,
+     3.4,
+     3.4,
+     3.4
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "fillet",
+     "fillet"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 0,
+    "step": 0,
+    "samples": 6282,
+    "tris": 40564,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [],
+     "step": []
+    },
+    "ms": 7282
+   }
+  },
+  "beach_grid": {
+   "id": 1473,
+   "x": 2306.5,
+   "z": 395.7,
+   "score": 0.953,
+   "probe": {
+    "node": 1473,
+    "deg": 4,
+    "kinds": [
+     "secondary",
+     "secondary",
+     "secondary",
+     "secondary"
+    ],
+    "sw": [
+     3.2,
+     3.2,
+     3.2,
+     3.2
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "fillet",
+     "fillet"
+    ],
+    "raised": 0,
+    "notch": 8,
+    "zfight": 0,
+    "step": 0,
+    "samples": 5364,
+    "tris": 89131,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [
+      [
+       2302.92,
+       406.43,
+       -0.02,
+       "return:fillet"
+      ],
+      [
+       2302.6,
+       405.35,
+       -0.02,
+       "return:fillet"
+      ],
+      [
+       2302.08,
+       404.36,
+       -0.02,
+       "return:fillet"
+      ],
+      [
+       2301.4,
+       403.47,
+       -0.02,
+       "return:fillet"
+      ],
+      [
+       2300.57,
+       402.72,
+       -0.02,
+       "return:fillet"
+      ],
+      [
+       2299.61,
+       402.14,
+       -0.02,
+       "return:fillet"
+      ],
+      [
+       2298.57,
+       401.73,
+       -0.02,
+       "return:fillet"
+      ],
+      [
+       2297.47,
+       401.52,
+       -0.02,
+       "return:fillet"
+      ]
+     ],
+     "zfight": [],
+     "step": []
+    },
+    "ms": 8865
+   }
+  },
+  "culdesac": {
+   "id": 2161,
+   "x": -846,
+   "z": 4840.8,
+   "score": 0.521,
+   "probe": {
+    "node": 2161,
+    "deg": 1,
+    "kinds": [
+     "residential"
+    ],
+    "sw": [
+     2.2
+    ],
+    "corners": null,
+    "raised": 0,
+    "notch": 0,
+    "zfight": 54,
+    "step": 0,
+    "samples": 1386,
+    "tris": 496429,
+    "pairs": {
+     "ground:pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | terrain": 20,
+     "ground:pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | land-base": 34
+    },
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [
+      [
+       -849.07,
+       4838.26,
+       -0.02,
+       "ground:pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | terrain"
+      ],
+      [
+       -848.94,
+       4838.04,
+       -0.018,
+       "ground:pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | terrain"
+      ],
+      [
+       -848.29,
+       4836.98,
+       -0.017,
+       "ground:pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | terrain"
+      ],
+      [
+       -848.16,
+       4836.76,
+       -0.018,
+       "ground:pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | terrain"
+      ],
+      [
+       -848.03,
+       4836.55,
+       -0.018,
+       "ground:pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | terrain"
+      ],
+      [
+       -847.9,
+       4836.34,
+       -0.019,
+       "ground:pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | terrain"
+      ],
+      [
+       -847.77,
+       4836.12,
+       -0.02,
+       "ground:pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | terrain"
+      ],
+      [
+       -847.64,
+       4835.91,
+       -0.019,
+       "ground:pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | terrain"
+      ],
+      [
+       -847.51,
+       4835.7,
+       -0.019,
+       "ground:pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | terrain"
+      ],
+      [
+       -847.38,
+       4835.48,
+       -0.018,
+       "ground:pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | terrain"
+      ],
+      [
+       -846.73,
+       4834.41,
+       -0.017,
+       "ground:pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | terrain"
+      ],
+      [
+       -846.6,
+       4834.2,
+       -0.019,
+       "ground:pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | terrain"
+      ]
+     ],
+     "step": []
+    },
+    "ms": 8063
+   }
+  },
+  "primary_resid": {
+   "id": 1908,
+   "x": -587.8,
+   "z": 2193.9,
+   "score": 0.988,
+   "probe": {
+    "node": 1908,
+    "deg": 3,
+    "kinds": [
+     "residential",
+     "residential",
+     "primary"
+    ],
+    "sw": [
+     3,
+     3,
+     3
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "line"
+    ],
+    "raised": 0,
+    "notch": 2,
+    "zfight": 68,
+    "step": 0,
+    "samples": 4152,
+    "tris": 110698,
+    "pairs": {
+     "M.panels | M.sidewalk": 68
+    },
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [
+      [
+       -588.76,
+       2186.8,
+       -0.02,
+       "return:fillet"
+      ],
+      [
+       -570.95,
+       2192.41,
+       0.084,
+       "return:fillet"
+      ]
+     ],
+     "zfight": [
+      [
+       -567.44,
+       2186.75,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -567.65,
+       2186.88,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -567.86,
+       2187.02,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -568.07,
+       2187.15,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -568.28,
+       2187.29,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -568.37,
+       2187.35,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -568.23,
+       2187.49,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -568.55,
+       2187.52,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -568.74,
+       2187.69,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -568.92,
+       2187.86,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -569.1,
+       2188.03,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -569.28,
+       2188.2,
+       0.15,
+       "M.panels | M.sidewalk"
+      ]
+     ],
+     "step": []
+    },
+    "ms": 1217
+   }
+  },
+  "resid_T": {
+   "id": 1883,
+   "x": 1581.2,
+   "z": 2002,
+   "score": 0.963,
+   "probe": {
+    "node": 1883,
+    "deg": 3,
+    "kinds": [
+     "residential",
+     "residential",
+     "residential"
+    ],
+    "sw": [
+     2.2,
+     2.2,
+     2.2
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "fillet"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 0,
+    "step": 0,
+    "samples": 4104,
+    "tris": 36997,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [],
+     "step": []
+    },
+    "ms": 1153
+   }
+  },
+  "keys_lane": {
+   "id": 2159,
+   "x": -801.8,
+   "z": 4867.5,
+   "score": 0.999,
+   "probe": {
+    "node": 2159,
+    "deg": 4,
+    "kinds": [
+     "residential",
+     "residential",
+     "residential",
+     "residential"
+    ],
+    "sw": [
+     2.2,
+     0,
+     2.2,
+     2.2
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "fillet",
+     "fillet"
+    ],
+    "raised": 12,
+    "notch": 0,
+    "zfight": 97,
+    "step": 0,
+    "samples": 4956,
+    "tris": 162824,
+    "pairs": {
+     "pbr:shell_floor_01:2.6:0:0:0:::1.4:1 | terrain": 85,
+     "land-base | pbr:concrete_wall_008:1.6:0:0:0:::2.3:1": 12
+    },
+    "worst": [],
+    "at": {
+     "raised": [
+      [
+       -805.95,
+       4842.26,
+       0.392,
+       "leg:wood"
+      ],
+      [
+       -805.69,
+       4841.97,
+       0.206,
+       "leg:wood"
+      ],
+      [
+       -805.98,
+       4842.01,
+       0.392,
+       "leg:wood"
+      ],
+      [
+       -805.72,
+       4841.72,
+       0.206,
+       "leg:wood"
+      ],
+      [
+       -806.02,
+       4841.76,
+       0.392,
+       "leg:wood"
+      ],
+      [
+       -805.75,
+       4841.49,
+       0.206,
+       "leg:wood"
+      ],
+      [
+       -806.05,
+       4841.53,
+       0.392,
+       "leg:wood"
+      ],
+      [
+       -806.08,
+       4841.28,
+       0.206,
+       "leg:wood"
+      ],
+      [
+       -799.55,
+       4887.45,
+       0.583,
+       "leg:MeshStandardMaterial"
+      ],
+      [
+       -799.57,
+       4887.56,
+       0.582,
+       "leg:MeshStandardMaterial"
+      ],
+      [
+       -799.61,
+       4887.81,
+       0.58,
+       "leg:MeshStandardMaterial"
+      ],
+      [
+       -799.31,
+       4887.86,
+       0.581,
+       "leg:MeshStandardMaterial"
+      ]
+     ],
+     "notch": [],
+     "zfight": [
+      [
+       -805.85,
+       4845.98,
+       -0.02,
+       "pbr:shell_floor_01:2.6:0:0:0:::1.4:1 | terrain"
+      ],
+      [
+       -806.05,
+       4846,
+       -0.02,
+       "pbr:shell_floor_01:2.6:0:0:0:::1.4:1 | terrain"
+      ],
+      [
+       -806.45,
+       4846.06,
+       -0.02,
+       "pbr:shell_floor_01:2.6:0:0:0:::1.4:1 | terrain"
+      ],
+      [
+       -805.19,
+       4845.64,
+       -0.02,
+       "pbr:shell_floor_01:2.6:0:0:0:::1.4:1 | terrain"
+      ],
+      [
+       -805.49,
+       4845.68,
+       -0.02,
+       "pbr:shell_floor_01:2.6:0:0:0:::1.4:1 | terrain"
+      ],
+      [
+       -805.69,
+       4845.7,
+       -0.02,
+       "pbr:shell_floor_01:2.6:0:0:0:::1.4:1 | terrain"
+      ],
+      [
+       -805.88,
+       4845.73,
+       -0.02,
+       "pbr:shell_floor_01:2.6:0:0:0:::1.4:1 | terrain"
+      ],
+      [
+       -806.08,
+       4845.76,
+       -0.02,
+       "pbr:shell_floor_01:2.6:0:0:0:::1.4:1 | terrain"
+      ],
+      [
+       -806.48,
+       4845.81,
+       -0.02,
+       "pbr:shell_floor_01:2.6:0:0:0:::1.4:1 | terrain"
+      ],
+      [
+       -805.22,
+       4845.4,
+       -0.02,
+       "pbr:shell_floor_01:2.6:0:0:0:::1.4:1 | terrain"
+      ],
+      [
+       -805.52,
+       4845.44,
+       -0.02,
+       "pbr:shell_floor_01:2.6:0:0:0:::1.4:1 | terrain"
+      ],
+      [
+       -805.72,
+       4845.47,
+       -0.02,
+       "pbr:shell_floor_01:2.6:0:0:0:::1.4:1 | terrain"
+      ]
+     ],
+     "step": []
+    },
+    "ms": 6069
+   }
+  },
+  "median_crossing": {
+   "id": 2129,
+   "x": -757.3,
+   "z": 4872.5,
+   "score": 0.169,
+   "probe": {
+    "node": 2129,
+    "deg": 3,
+    "kinds": [
+     "trunk",
+     "trunk",
+     "trunk"
+    ],
+    "sw": [
+     0,
+     0,
+     0
+    ],
+    "corners": [
+     "gore",
+     "line",
+     "line"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 0,
+    "step": 0,
+    "samples": 2646,
+    "tris": 88553,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [],
+     "step": []
+    },
+    "ms": 6626
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

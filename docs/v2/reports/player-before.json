@@ -1,0 +1,57 @@
+{
+  "set": "before",
+  "when": "2026-11-17T07:53:03.801Z",
+  "shots": {
+    "front": {
+      "pos": [
+        -864.68,
+        0.04,
+        4836.81
+      ],
+      "speed": 0,
+      "lod": 1,
+      "model": "old",
+      "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+      "disguise": null
+    },
+    "side": {
+      "pos": [
+        -864.68,
+        0.04,
+        4836.81
+      ],
+      "speed": 0,
+      "lod": 1,
+      "model": "old",
+      "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+      "disguise": null
+    },
+    "face": {
+      "pos": [
+        -864.68,
+        0.04,
+        4836.81
+      ],
+      "speed": 0,
+      "lod": 1,
+      "model": "old",
+      "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+      "disguise": null
+    },
+    "walk": {
+      "pos": [
+        -861.6,
+        0.04,
+        4836.81
+      ],
+      "speed": 1.69,
+      "lod": 1,
+      "model": "old",
+      "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+      "disguise": null
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

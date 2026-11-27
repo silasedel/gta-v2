@@ -1,0 +1,990 @@
+{
+ "tag": "ab3",
+ "hour": 11,
+ "size": [
+  1600,
+  900
+ ],
+ "modes": [
+  [
+   "old",
+   "game.renderR2=false;game.renderVPFix=false;window.__rAnisoSet(0)"
+  ],
+  [
+   "oldvp",
+   "game.renderR2=false;game.renderVPFix=true;window.__rAnisoSet(0)"
+  ],
+  [
+   "new",
+   "game.renderR2=true;game.renderVPFix=false;window.__rAnisoSet(8)"
+  ],
+  [
+   "newna",
+   "game.renderR2=true;window.__rAnisoSet(0)"
+  ]
+ ],
+ "spots": {
+  "deck": {
+   "old": {
+    "mad": 2.394,
+    "hot": 9.84,
+    "spatial": 20.257,
+    "tsr": 0.1182
+   },
+   "oldvp": {
+    "mad": 1.808,
+    "hot": 6.507,
+    "spatial": 19.832,
+    "tsr": 0.0912
+   },
+   "new": {
+    "mad": 4.035,
+    "hot": 19.276,
+    "spatial": 22.469,
+    "tsr": 0.1796
+   },
+   "newna": {
+    "mad": 4.072,
+    "hot": 19.381,
+    "spatial": 22.443,
+    "tsr": 0.1814
+   }
+  },
+  "conv": {
+   "old": {
+    "mad": 1.577,
+    "hot": 5.309,
+    "spatial": 14.699,
+    "tsr": 0.1073
+   },
+   "oldvp": {
+    "mad": 1.437,
+    "hot": 4.736,
+    "spatial": 14.729,
+    "tsr": 0.0976
+   },
+   "new": {
+    "mad": 3.176,
+    "hot": 13.461,
+    "spatial": 16.394,
+    "tsr": 0.1937
+   },
+   "newna": {
+    "mad": 3.265,
+    "hot": 13.927,
+    "spatial": 16.373,
+    "tsr": 0.1994
+   }
+  },
+  "shot12": {
+   "old": {
+    "mad": 1.125,
+    "hot": 4.286,
+    "spatial": 9.057,
+    "tsr": 0.1242
+   },
+   "oldvp": {
+    "mad": 1.198,
+    "hot": 4.597,
+    "spatial": 9.161,
+    "tsr": 0.1308
+   },
+   "new": {
+    "mad": 2.192,
+    "hot": 8.102,
+    "spatial": 10.923,
+    "tsr": 0.2007
+   },
+   "newna": {
+    "mad": 2.169,
+    "hot": 7.717,
+    "spatial": 10.85,
+    "tsr": 0.1999
+   }
+  },
+  "street": {
+   "old": {
+    "mad": 1.272,
+    "hot": 4.881,
+    "spatial": 9.801,
+    "tsr": 0.1298
+   },
+   "oldvp": {
+    "mad": 1.288,
+    "hot": 4.931,
+    "spatial": 9.658,
+    "tsr": 0.1334
+   },
+   "new": {
+    "mad": 2.283,
+    "hot": 8.524,
+    "spatial": 11.853,
+    "tsr": 0.1926
+   },
+   "newna": {
+    "mad": 2.44,
+    "hot": 9.155,
+    "spatial": 11.6,
+    "tsr": 0.2103
+   }
+  }
+ },
+ "perf": {
+  "old": [
+   {
+    "med": 38.3,
+    "p95": 55.3,
+    "gpu": 71.43,
+    "render": 26.1,
+    "calls": 935
+   },
+   {
+    "med": 29.8,
+    "p95": 39.3,
+    "gpu": 22.47,
+    "render": 19.4,
+    "calls": 946
+   },
+   {
+    "med": 30.6,
+    "p95": 36.5,
+    "gpu": 37.09,
+    "render": 19.7,
+    "calls": 993
+   }
+  ],
+  "oldvp": [
+   {
+    "med": 37,
+    "p95": 54.8,
+    "gpu": 64.24,
+    "render": 21.2,
+    "calls": 941
+   },
+   {
+    "med": 28.2,
+    "p95": 33.8,
+    "gpu": 20.56,
+    "render": 18.5,
+    "calls": 969
+   },
+   {
+    "med": 33.6,
+    "p95": 47,
+    "gpu": 23.28,
+    "render": 21.7,
+    "calls": 993
+   }
+  ],
+  "new": [
+   {
+    "med": 29.6,
+    "p95": 37.6,
+    "gpu": 22.51,
+    "render": 19.7,
+    "calls": 967
+   },
+   {
+    "med": 29.4,
+    "p95": 45.7,
+    "gpu": 26.2,
+    "render": 19.7,
+    "calls": 991
+   },
+   {
+    "med": 32.5,
+    "p95": 43.5,
+    "gpu": 31.91,
+    "render": 21.7,
+    "calls": 1040
+   }
+  ],
+  "newna": [
+   {
+    "med": 28.3,
+    "p95": 42.8,
+    "gpu": 20.87,
+    "render": 18.5,
+    "calls": 988
+   },
+   {
+    "med": 26.3,
+    "p95": 33.9,
+    "gpu": 30.91,
+    "render": 17.2,
+    "calls": 977
+   },
+   {
+    "med": 30.7,
+    "p95": 36.8,
+    "gpu": 25.97,
+    "render": 20.3,
+    "calls": 1012
+   }
+  ]
+ },
+ "errors": [],
+ "quality": "{\"q\":\"high\",\"look\":{\"sharpen\":0.3,\"taa\":\"always\",\"taaSharpen\":0.3,\"scaleMin\":1,\"scaleMax\":1,\"msaa\":2},\"pr\":1,\"internal\":[1600,900],\"dpr\":1}",
+ "inventory": [
+  {
+   "mat": "car-glass",
+   "tech": [
+    "blend"
+   ],
+   "n": 44,
+   "inst": 0,
+   "minD": 6,
+   "where": "",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "car-lamp",
+   "tech": [
+    "alphaTest0.35",
+    "polyOff-1/-2"
+   ],
+   "n": 47,
+   "inst": 0,
+   "minD": 6,
+   "where": "",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "MeshBasicMaterial",
+   "tech": [
+    "blend",
+    "polyOff-4/-4"
+   ],
+   "n": 49,
+   "inst": 0,
+   "minD": 6,
+   "where": "",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "glass:0:1",
+   "tech": [
+    "blend"
+   ],
+   "n": 3,
+   "inst": 0,
+   "minD": 6,
+   "where": "nicoHouse/nh_ext/ext:glass:0:1",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "MeshStandardMaterial",
+   "tech": [
+    "blend"
+   ],
+   "n": 3,
+   "inst": 0,
+   "minD": 9,
+   "where": "miami-city/library-buildings/rough-fence-mesh",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "M.trunk",
+   "tech": [
+    "veg-LOD-dither"
+   ],
+   "n": 6,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/vegPalm:bayA/veg_coconut",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "M.frond",
+   "tech": [
+    "veg-LOD-dither",
+    "A2C",
+    "alphaTest0.42"
+   ],
+   "n": 6,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/vegPalm:bayA/veg_coconut",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "plants:grape",
+   "tech": [
+    "A2C",
+    "alphaTest0.5"
+   ],
+   "n": 1,
+   "inst": 4126,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/plants:seaGrape",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "plants:card",
+   "tech": [
+    "A2C",
+    "alphaTest0.5"
+   ],
+   "n": 3,
+   "inst": 91304,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/plants:leaves",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "screen",
+   "tech": [
+    "blend"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:screen",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "frost",
+   "tech": [
+    "blend+zw"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:frost",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "art:fb_stain",
+   "tech": [
+    "blend",
+    "polyOff-2/0"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:art:fb_stain",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "boombox_speakers",
+   "tech": [
+    "alphaTest0.5"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:boombox_speakers",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "plants:grass",
+   "tech": [
+    "A2C",
+    "alphaTest0.5"
+   ],
+   "n": 2,
+   "inst": 1167,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/plants:grass",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "art:cp_atlas",
+   "tech": [
+    "alphaTest0.5"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/detail:art:cp_atlas",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "art:cp_castnet",
+   "tech": [
+    "blend"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/detail:art:cp_castnet",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "keys:matted",
+   "tech": [
+    "blend",
+    "polyOff-3/-6"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/site:keys:matted",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "keys:leaves",
+   "tech": [
+    "blend",
+    "polyOff-3/-6"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/site:keys:leaves",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "keys:ruts",
+   "tech": [
+    "blend",
+    "polyOff-3/-6"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/site:keys:ruts",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "keys:puddle",
+   "tech": [
+    "blend",
+    "polyOff-4/-8"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/site:keys:puddle",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "keys:mud",
+   "tech": [
+    "blend",
+    "polyOff-3/-6"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/site:keys:mud",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "keys:puddleCorner",
+   "tech": [
+    "blend",
+    "polyOff-4/-8"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/site:keys:puddleCorner",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "keys:wetgutter",
+   "tech": [
+    "blend",
+    "polyOff-3/-6"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/site:keys:wetgutter",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "car-glass-dusty",
+   "tech": [
+    "blend"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 12,
+   "where": "",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "ShaderMaterial",
+   "tech": [
+    "blend"
+   ],
+   "n": 6,
+   "inst": 0,
+   "minD": 20,
+   "where": "weapon-pistol/lib-h7_service/body/slide",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "MeshBasicMaterial",
+   "tech": [
+    "blend",
+    "polyOff-2/-2"
+   ],
+   "n": 8,
+   "inst": 0,
+   "minD": 20,
+   "where": "",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "house:digits",
+   "tech": [
+    "alphaTest0.5"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 36,
+   "where": "houses/houses:near:house:digits",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "house:oil",
+   "tech": [
+    "blend",
+    "polyOff-2/-4"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 36,
+   "where": "houses/houses:near:house:oil",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "house:chain",
+   "tech": [
+    "A2C",
+    "alphaTest0.4"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 36,
+   "where": "houses/houses:near:house:chain",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Glass",
+   "tech": [
+    "alphaTest0.5"
+   ],
+   "n": 2,
+   "inst": 1,
+   "minD": 41,
+   "where": "nicoHouse/nh_site/nh_dockFrame/keysDockBoats",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "MeshStandardMaterial",
+   "tech": [
+    "blend",
+    "polyOff-2/0"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 66,
+   "where": "weapon-grenade",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "PortSolanaOcean",
+   "tech": [
+    "blend+zw",
+    "polyOff2/6"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 78,
+   "where": "ocean",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "PortSolanaOcean:transmit",
+   "tech": [
+    "blend",
+    "polyOff2/6"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 78,
+   "where": "ocean/ocean:transmit",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "MeshStandardMaterial",
+   "tech": [
+    "alphaTest0.02",
+    "blend",
+    "polyOff-3/-3"
+   ],
+   "n": 8,
+   "inst": 0,
+   "minD": 90,
+   "where": "cc21/decal",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "MeshPhysicalMaterial",
+   "tech": [
+    "blend"
+   ],
+   "n": 3,
+   "inst": 0,
+   "minD": 97,
+   "where": "cc21/glass",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "MeshBasicMaterial",
+   "tech": [
+    "blend"
+   ],
+   "n": 2,
+   "inst": 48,
+   "minD": 143,
+   "where": "",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "MeshStandardMaterial",
+   "tech": [
+    "blend",
+    "polyOff-4/0"
+   ],
+   "n": 2,
+   "inst": 0,
+   "minD": 219,
+   "where": "",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "house:breeze",
+   "tech": [
+    "A2C",
+    "alphaTest0.5"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 253,
+   "where": "houses/houses:tile:-5_25:1:house:breeze",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "ShaderMaterial",
+   "tech": [
+    "blend",
+    "polyOff-2/-2"
+   ],
+   "n": 2,
+   "inst": 102,
+   "minD": 4911,
+   "where": "lamp-pools",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "ShaderMaterial",
+   "tech": [
+    "blend",
+    "polyOff-4/-4"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 4911,
+   "where": "fx-decals",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "MeshStandardMaterial",
+   "tech": [
+    "veg-LOD-dither",
+    "A2C",
+    "alphaTest0.42"
+   ],
+   "n": 283,
+   "inst": 2754,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "MeshStandardMaterial",
+   "tech": [
+    "veg-LOD-dither"
+   ],
+   "n": 183,
+   "inst": 3160,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "M.pool",
+   "tech": [
+    "blend"
+   ],
+   "n": 1,
+   "inst": 32,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "MeshStandardMaterial",
+   "tech": [
+    "veg-LOD-dither",
+    "A2C",
+    "alphaTest0.5"
+   ],
+   "n": 99,
+   "inst": 2089,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "MeshStandardMaterial",
+   "tech": [
+    "veg-LOD-dither",
+    "A2C",
+    "alphaTest0.38"
+   ],
+   "n": 7,
+   "inst": 165,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "MeshLambertMaterial",
+   "tech": [
+    "blend",
+    "polyOff-4/-4"
+   ],
+   "n": 1,
+   "inst": 420,
+   "minD": 4911,
+   "where": "",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "groundGrass:green",
+   "tech": [
+    "A2C",
+    "alphaTest0.42"
+   ],
+   "n": 2,
+   "inst": 301,
+   "minD": 4911,
+   "where": "groundGrass/groundGrass:green",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "groundGrass:dry",
+   "tech": [
+    "A2C",
+    "alphaTest0.42"
+   ],
+   "n": 2,
+   "inst": 288,
+   "minD": 4911,
+   "where": "groundGrass/groundGrass:dry",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "npcCrowd",
+   "tech": [
+    "fade-dither"
+   ],
+   "n": 1,
+   "inst": 68,
+   "minD": 4911,
+   "where": "npc-crowd",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "npcCrowdBlob",
+   "tech": [
+    "blend",
+    "polyOff-2/-2"
+   ],
+   "n": 1,
+   "inst": 68,
+   "minD": 4911,
+   "where": "npc-crowd-blobs",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "MeshStandardMaterial",
+   "tech": [
+    "blend",
+    "polyOff-2/-4"
+   ],
+   "n": 1,
+   "inst": 112,
+   "minD": 4911,
+   "where": "vegCollars",
+   "side": 0,
+   "skinned": false
+  }
+ ],
+ "aniso": {
+  "max": 16,
+  "out": {
+   "aniso4": {
+    "n": 278,
+    "ex": [
+     "MeshStandardMaterial.map",
+     "MeshStandardMaterial.map",
+     "MeshStandardMaterial.map",
+     "MeshStandardMaterial.map",
+     "MeshStandardMaterial.map",
+     "MeshStandardMaterial.map"
+    ]
+   },
+   "aniso8": {
+    "n": 304,
+    "ex": [
+     "Jetway.map",
+     "Jetway.normalMap",
+     "Jetway.roughnessMap",
+     "airliner_far.map",
+     "Roof.map",
+     "Roof.normalMap"
+    ]
+   },
+   "aniso16": {
+    "n": 80,
+    "ex": [
+     "land-base.map",
+     "M.junction.map",
+     "M.junction.normalMap",
+     "M.junction.roughnessMap",
+     "M.wood.map",
+     "M.wood.normalMap"
+    ]
+   },
+   "aniso1": {
+    "n": 165,
+    "ex": [
+     "Sign Faces.normalMap",
+     "Sign Faces.roughnessMap",
+     "Sign Faces.normalMap",
+     "Sign Faces.roughnessMap",
+     "MeshStandardMaterial.normalMap",
+     "MeshStandardMaterial.normalMap"
+    ]
+   },
+   "aniso1 NOMIP minNearest": {
+    "n": 6,
+    "ex": [
+     "shops:rooms.map",
+     "MeshStandardMaterial.map",
+     "MeshStandardMaterial.map",
+     "MeshStandardMaterial.map",
+     "MeshStandardMaterial.map",
+     "house:shopGlass.map"
+    ]
+   }
+  }
+ },
+ "coplanarDeck": [
+  {
+   "a": "tile-near--5,24<miami-city",
+   "b": "tile-near--5,23<miami-city",
+   "axis": "y",
+   "gap": 0,
+   "po": [
+    "-2/-6",
+    "-2/-6"
+   ],
+   "at": [
+    -890.1,
+    0.1,
+    4893.4
+   ]
+  }
+ ],
+ "coplanarConv": [],
+ "coplanarShot12": [
+  {
+   "a": "tile-near--6,17<miami-city",
+   "b": "tile-near--6,16<miami-city",
+   "axis": "y",
+   "gap": 0,
+   "po": [
+    "-2/-6",
+    "-2/-6"
+   ],
+   "at": [
+    -1112.6,
+    0.1,
+    3495.6
+   ]
+  },
+  {
+   "a": "Mesh",
+   "b": "Mesh",
+   "axis": "y",
+   "gap": 0,
+   "po": [
+    "",
+    ""
+   ],
+   "at": [
+    -1120.1,
+    0,
+    3421.2
+   ]
+  }
+ ]
+}

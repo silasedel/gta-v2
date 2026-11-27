@@ -1,0 +1,74 @@
+{
+  "set": "greenA",
+  "when": "2026-11-17T03:02:08.995Z",
+  "shots": {
+    "glade_ped": {
+      "avgMs": 59.4,
+      "p95Ms": 78.3,
+      "fps": 16.8,
+      "calls": 347,
+      "tris": 4040423,
+      "pr": 1,
+      "pos": [
+        -3746,
+        0,
+        400
+      ]
+    },
+    "glade_air": {
+      "avgMs": 28.07,
+      "p95Ms": 33.8,
+      "fps": 35.6,
+      "calls": 389,
+      "tris": 3441039,
+      "pr": 1,
+      "pos": [
+        -3746,
+        0,
+        400
+      ]
+    },
+    "hammock_ped": {
+      "avgMs": 35.01,
+      "p95Ms": 62.6,
+      "fps": 28.6,
+      "calls": 247,
+      "tris": 3378691,
+      "pr": 1,
+      "pos": [
+        -3746,
+        0,
+        1420
+      ]
+    },
+    "swampw_ped": {
+      "avgMs": 55.45,
+      "p95Ms": 87.5,
+      "fps": 18,
+      "calls": 322,
+      "tris": 3980005,
+      "pr": 1,
+      "pos": [
+        -3626,
+        0,
+        400
+      ]
+    },
+    "swampw_air": {
+      "avgMs": 42.89,
+      "p95Ms": 81.6,
+      "fps": 23.3,
+      "calls": 384,
+      "tris": 3313854,
+      "pr": 1,
+      "pos": [
+        -3626,
+        0,
+        400
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5211/favicon.ico"
+  ]
+}

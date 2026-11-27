@@ -1,0 +1,87 @@
+{
+  "set": "m3d",
+  "when": "2026-11-17T01:23:52.278Z",
+  "shots": {
+    "causeway": {
+      "avgMs": 20.11,
+      "p95Ms": 27.9,
+      "fps": 49.7,
+      "calls": 290,
+      "tris": 2534057,
+      "pr": 1,
+      "pos": [
+        -829.7,
+        0,
+        5279.3
+      ]
+    },
+    "brickell": {
+      "avgMs": 16.67,
+      "p95Ms": 19.7,
+      "fps": 60,
+      "calls": 452,
+      "tris": 4152930,
+      "pr": 1,
+      "pos": [
+        -829.7,
+        0,
+        5279.3
+      ]
+    },
+    "rural": {
+      "avgMs": 16.67,
+      "p95Ms": 19.3,
+      "fps": 60,
+      "calls": 289,
+      "tris": 5104968,
+      "pr": 1,
+      "pos": [
+        -829.7,
+        0,
+        5279.3
+      ]
+    },
+    "swamp": {
+      "avgMs": 18.66,
+      "p95Ms": 19.2,
+      "fps": 53.6,
+      "calls": 464,
+      "tris": 4411912,
+      "pr": 1,
+      "pos": [
+        -829.7,
+        0,
+        5279.3
+      ]
+    },
+    "clewiston": {
+      "avgMs": 20.55,
+      "p95Ms": 28.7,
+      "fps": 48.7,
+      "calls": 517,
+      "tris": 4263843,
+      "pr": 1,
+      "pos": [
+        -829.7,
+        0,
+        5279.3
+      ]
+    },
+    "keywest": {
+      "avgMs": 18.19,
+      "p95Ms": 21.5,
+      "fps": 55,
+      "calls": 280,
+      "tris": 4422564,
+      "pr": 1,
+      "pos": [
+        -829.7,
+        0,
+        5279.3
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

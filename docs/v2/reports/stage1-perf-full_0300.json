@@ -1,0 +1,326 @@
+{
+ "set": "full_0300",
+ "when": "2026-11-17T07:21:15.307Z",
+ "places": {
+  "spawn": {
+   "base": {
+    "med": 30,
+    "p95": 36.4,
+    "avg": 30.23,
+    "renderMs": 16.9,
+    "shadowMs": 0.92,
+    "gpuMs": 38.88,
+    "work": 29.97,
+    "calls": 801,
+    "progSw": 229,
+    "sys": {
+     "render": 17.58,
+     "world.step": 3.37,
+     "peds": 1.59,
+     "audio": 0.96,
+     "upd:anon#14": 0.82,
+     "fixed:vehiclesFixed": 0.8,
+     "upd:update": 0.46,
+     "hud": 0.32,
+     "fixed:playerFixed": 0.29,
+     "upd:unstuckTick": 0.23,
+     "upd:anon#2": 0.23,
+     "upd:anon#31": 0.22
+    },
+    "q": "high",
+    "tris": 4557747,
+    "pending": 0
+   }
+  },
+  "downtown": {
+   "base": {
+    "med": 35.8,
+    "p95": 44.9,
+    "avg": 36.06,
+    "renderMs": 18.8,
+    "shadowMs": 1,
+    "gpuMs": 34,
+    "work": 35.37,
+    "calls": 660,
+    "progSw": 220,
+    "sys": {
+     "render": 18.53,
+     "world.step": 4.52,
+     "fixed:vehiclesFixed": 1.59,
+     "peds": 1.48,
+     "audio": 1.17,
+     "interiors": 1.07,
+     "upd:anon#14": 0.84,
+     "upd:update": 0.67,
+     "hud": 0.66,
+     "fixed:playerFixed": 0.41,
+     "upd:unstuckTick": 0.35,
+     "upd:anon#2": 0.26,
+     "upd:anon#31": 0.2
+    },
+    "q": "high",
+    "tris": 5300745,
+    "pending": 0
+   }
+  },
+  "clewiston": {
+   "base": {
+    "med": 33.7,
+    "p95": 37.9,
+    "avg": 33.62,
+    "renderMs": 19.5,
+    "shadowMs": 0.8,
+    "gpuMs": 13.25,
+    "work": 33.09,
+    "calls": 788,
+    "progSw": 182,
+    "sys": {
+     "render": 20.06,
+     "world.step": 4.42,
+     "upd:anon#14": 1.4,
+     "peds": 1.28,
+     "fixed:vehiclesFixed": 1.23,
+     "audio": 1.06,
+     "upd:update": 0.63,
+     "fixed:playerFixed": 0.54,
+     "hud": 0.39,
+     "upd:unstuckTick": 0.3,
+     "upd:anon#2": 0.29
+    },
+    "q": "high",
+    "tris": 5466301,
+    "pending": 0
+   }
+  },
+  "beach": {
+   "base": {
+    "med": 40.4,
+    "p95": 47.5,
+    "avg": 40.84,
+    "renderMs": 19.1,
+    "shadowMs": 1.4,
+    "gpuMs": 40.71,
+    "work": 41.6,
+    "calls": 602,
+    "progSw": 223,
+    "sys": {
+     "render": 17.54,
+     "world.step": 4.67,
+     "peds": 2.09,
+     "fixed:vehiclesFixed": 1.79,
+     "interiors": 1.26,
+     "audio": 1.15,
+     "upd:anon#14": 1.09,
+     "upd:update": 0.65,
+     "hud": 0.58,
+     "upd:unstuckTick": 0.4,
+     "fixed:playerFixed": 0.32,
+     "upd:anon#31": 0.31,
+     "upd:anon#2": 0.2
+    },
+    "q": "high",
+    "tris": 4672197,
+    "pending": 0
+   }
+  },
+  "keywest": {
+   "base": {
+    "med": 31.5,
+    "p95": 42.1,
+    "avg": 32.56,
+    "renderMs": 15.3,
+    "shadowMs": 0.59,
+    "gpuMs": 71.54,
+    "work": 30.61,
+    "calls": 332,
+    "progSw": 146,
+    "sys": {
+     "render": 15.51,
+     "world.step": 3.72,
+     "fixed:vehiclesFixed": 1.58,
+     "upd:anon#14": 1.17,
+     "audio": 1.13,
+     "upd:update": 0.83,
+     "upd:anon#31": 0.62,
+     "peds": 0.53,
+     "fixed:playerFixed": 0.46,
+     "hud": 0.27,
+     "upd:anon#2": 0.24,
+     "upd:unstuckTick": 0.24
+    },
+    "q": "high",
+    "tris": 3426905,
+    "pending": 0
+   }
+  }
+ },
+ "drive": {
+  "frames": 1402,
+  "med": 31,
+  "p95": 39.6,
+  "p99": 50.7,
+  "max": 394.5,
+  "over25": 1342,
+  "over50": 15,
+  "avg": 31.99,
+  "spikes": [
+   {
+    "t": 250.1,
+    "gap": 383,
+    "work": 38,
+    "top": [
+     "render 11.5",
+     "world.step 8.0",
+     "upd:anon#14 3.9",
+     "fixed:vehiclesFixed 3.8"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 429
+   },
+   {
+    "t": 221.4,
+    "gap": 150,
+    "work": 45,
+    "top": [
+     "render 14.6",
+     "world.step 7.1",
+     "fixed:vehiclesFixed 4.2",
+     "upd:anon#14 3.7",
+     "upd:anon#2 3.5"
+    ],
+    "newPrograms": 0,
+    "newTextures": 1,
+    "newGeometries": 1,
+    "calls": 703
+   },
+   {
+    "t": 222.2,
+    "gap": 133,
+    "work": 48,
+    "top": [
+     "render 13.5",
+     "upd:anon#2 10.2",
+     "world.step 9.3",
+     "fixed:vehiclesFixed 4.9"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 495
+   },
+   {
+    "t": 221.3,
+    "gap": 100,
+    "work": 163,
+    "top": [
+     "render 134.7",
+     "world.step 7.4",
+     "upd:anon#2 4.8",
+     "fixed:vehiclesFixed 4.2",
+     "upd:update 2.2"
+    ],
+    "newPrograms": 0,
+    "newTextures": 6,
+    "newGeometries": 82,
+    "calls": 929
+   },
+   {
+    "t": 222.1,
+    "gap": 33,
+    "work": 128,
+    "top": [
+     "render 106.5",
+     "world.step 3.9",
+     "upd:anon#2 3.5",
+     "fixed:vehiclesFixed 2.2"
+    ],
+    "newPrograms": 0,
+    "newTextures": 1,
+    "newGeometries": 0,
+    "calls": 562
+   },
+   {
+    "t": 250,
+    "gap": 33,
+    "work": 393,
+    "top": [
+     "render 372.7",
+     "interiors 5.1",
+     "world.step 3.3",
+     "hud 2.2"
+    ],
+    "newPrograms": 1,
+    "newTextures": 2,
+    "newGeometries": 22,
+    "calls": 412
+   }
+  ],
+  "longTasks": [
+   {
+    "t": 216.2,
+    "ms": 636,
+    "src": "unknown"
+   },
+   {
+    "t": 236.5,
+    "ms": 461,
+    "src": "unknown"
+   },
+   {
+    "t": 297.1,
+    "ms": 394,
+    "src": "unknown"
+   },
+   {
+    "t": 237.2,
+    "ms": 313,
+    "src": "unknown"
+   },
+   {
+    "t": 251.6,
+    "ms": 194,
+    "src": "unknown"
+   },
+   {
+    "t": 251.4,
+    "ms": 170,
+    "src": "unknown"
+   },
+   {
+    "t": 268.4,
+    "ms": 165,
+    "src": "unknown"
+   },
+   {
+    "t": 251.2,
+    "ms": 158,
+    "src": "unknown"
+   }
+  ],
+  "upd": [
+   "function groundMaskTick(dt) { _inst.update(dt, globalThis.game); }",
+   "function stream(dt) {\n    tick -= dt; if (tick > 0) return; tick = 0.2;\n    const cx = camera.position.x, cz = camera.position.z; let built = 0;\n    for (const ",
+   "(dt) => {\n    zT -= dt; if (zT > 0) return; zT = 4;\n    const pp = game.player?.position; if (!pp) return;\n    const h = (((game.timeOfDay ?? 14) % 24) + 24) % "
+  ],
+  "newPrograms": [
+   " | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,uv,fal",
+   "house:shopGlass | physical,STANDARD,,highp,srgb,306,256,uv,false,false,false,false,false,false,false,false,f",
+   "house:shopGlass | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,"
+  ],
+  "tiles": 416,
+  "phys": {
+   "spikes": [],
+   "created": 3528,
+   "createdTris": 296974,
+   "removed": 1573,
+   "lastCreated": 3528,
+   "lastTris": 296974,
+   "lastRemoved": 1573
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

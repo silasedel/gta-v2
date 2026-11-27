@@ -1,0 +1,511 @@
+{
+ "set": "c0500_on",
+ "when": "2026-11-17T12:53:35.979Z",
+ "places": {
+  "spawn": {
+   "reversed_tonight": {
+    "off": {
+     "med": 62.2,
+     "p95": 126,
+     "avg": 66.87,
+     "renderMs": 30.7,
+     "shadowMs": 1.42,
+     "gpuMs": 38.1,
+     "work": 58.85,
+     "calls": 918,
+     "progSw": 260,
+     "sys": {
+      "render": 29.22,
+      "world.step": 9.19,
+      "upd:anon#2": 5.67,
+      "fixed:vehiclesFixed": 2.68,
+      "peds": 1.71,
+      "upd:anon#17": 1.03,
+      "audio": 0.85,
+      "upd:unstuckTick": 0.8,
+      "fixed:playerFixed": 0.67,
+      "upd:update": 0.64,
+      "hud": 0.45,
+      "fixed:boatsFixed": 0.39,
+      "upd:groundMaskTick": 0.33,
+      "upd:anon#39": 0.32
+     },
+     "q": "high",
+     "tris": 7126680,
+     "pending": 169
+    },
+    "on": {
+     "med": 76.1,
+     "p95": 146.9,
+     "avg": 81.62,
+     "renderMs": 33.7,
+     "shadowMs": 1.5,
+     "gpuMs": 33.19,
+     "work": 71.58,
+     "calls": 916,
+     "progSw": 676,
+     "sys": {
+      "render": 33.29,
+      "world.step": 11.83,
+      "fixed:vehiclesFixed": 7.4,
+      "upd:anon#2": 4.99,
+      "peds": 2.03,
+      "upd:anon#17": 1.09,
+      "audio": 1.02,
+      "upd:update": 0.88,
+      "fixed:playerFixed": 0.84,
+      "upd:unstuckTick": 0.84,
+      "fixed:boatsFixed": 0.56,
+      "hud": 0.45,
+      "upd:groundMaskTick": 0.42,
+      "upd:anon#39": 0.3
+     },
+     "q": "high",
+     "tris": 7128065,
+     "pending": 153
+    }
+   }
+  },
+  "downtown": {
+   "reversed_tonight": {
+    "off": {
+     "med": 70.6,
+     "p95": 236.3,
+     "avg": 94.46,
+     "renderMs": 24.9,
+     "shadowMs": 1.07,
+     "gpuMs": 79.73,
+     "work": 98.7,
+     "calls": 676,
+     "progSw": 248,
+     "sys": {
+      "render": 27.16,
+      "world.step": 17.31,
+      "upd:anon#2": 16.18,
+      "fixed:vehiclesFixed": 8.68,
+      "gameplay": 3.45,
+      "peds": 2.36,
+      "upd:update": 1.29,
+      "audio": 1.21,
+      "upd:unstuckTick": 0.92,
+      "upd:anon#17": 0.91,
+      "upd:groundMaskTick": 0.9,
+      "hud": 0.87,
+      "fixed:playerFixed": 0.84,
+      "upd:anon#10": 0.67
+     },
+     "q": "high",
+     "tris": 9038773,
+     "pending": 214
+    },
+    "on": {
+     "med": 78.7,
+     "p95": 465.1,
+     "avg": 117.07,
+     "renderMs": 33.6,
+     "shadowMs": 1.09,
+     "gpuMs": 38.96,
+     "work": 117.9,
+     "calls": 950,
+     "progSw": 616,
+     "sys": {
+      "upd:anon#2": 40.74,
+      "render": 32.43,
+      "world.step": 13.77,
+      "fixed:vehiclesFixed": 11.68,
+      "upd:groundMaskTick": 3.76,
+      "peds": 2.37,
+      "fixed:playerFixed": 1.2,
+      "upd:update": 1.17,
+      "audio": 1.16,
+      "upd:unstuckTick": 0.91,
+      "upd:anon#17": 0.83,
+      "hud": 0.76,
+      "interiors": 0.7,
+      "gameplay": 0.65
+     },
+     "q": "high",
+     "tris": 9634912,
+     "pending": 214
+    }
+   }
+  },
+  "keylargo": {
+   "reversed_tonight": {
+    "off": {
+     "med": 33.2,
+     "p95": 42.2,
+     "avg": 34.35,
+     "renderMs": 19.9,
+     "shadowMs": 0.39,
+     "gpuMs": 18.54,
+     "work": 32.52,
+     "calls": 379,
+     "progSw": 168,
+     "sys": {
+      "render": 16.75,
+      "world.step": 3.01,
+      "audio": 0.79,
+      "upd:anon#17": 0.78,
+      "peds": 0.78,
+      "upd:update": 0.47,
+      "upd:anon#39": 0.4,
+      "hud": 0.22,
+      "upd:anon#2": 0.2
+     },
+     "q": "high",
+     "tris": 2949413,
+     "pending": 0
+    },
+    "on": {
+     "med": 35.5,
+     "p95": 52.5,
+     "avg": 39.08,
+     "renderMs": 21.8,
+     "shadowMs": 0.39,
+     "gpuMs": 37.39,
+     "work": 34.92,
+     "calls": 379,
+     "progSw": 423,
+     "sys": {
+      "render": 21.38,
+      "world.step": 4.69,
+      "audio": 1.02,
+      "upd:anon#17": 0.93,
+      "peds": 0.92,
+      "fixed:vehiclesFixed": 0.79,
+      "upd:anon#39": 0.48,
+      "hud": 0.46,
+      "upd:update": 0.46,
+      "fixed:boatsFixed": 0.24,
+      "upd:anon#2": 0.24
+     },
+     "q": "high",
+     "tris": 2854527,
+     "pending": 0
+    }
+   }
+  }
+ },
+ "drive": {
+  "frames": 130,
+  "med": 142.5,
+  "p95": 440.9,
+  "p99": 609.1,
+  "max": 703.9,
+  "over25": 130,
+  "over50": 125,
+  "avg": 177.49,
+  "spikes": [
+   {
+    "t": 293.8,
+    "gap": 7116,
+    "work": 465,
+    "top": [
+     "world.step 244.7",
+     "upd:anon#2 177.2",
+     "render 20.2",
+     "upd:anon#17 3.9",
+     "fixed:vehiclesFixed 3.2",
+     "upd:unstuckTick 2.2"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 10,
+    "calls": 472
+   },
+   {
+    "t": 294.8,
+    "gap": 700,
+    "work": 252,
+    "top": [
+     "upd:anon#2 127.7",
+     "world.step 79.6",
+     "render 18.8",
+     "upd:anon#17 7.3",
+     "fixed:vehiclesFixed 3.5",
+     "upd:unstuckTick 2.2"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 471
+   },
+   {
+    "t": 294.5,
+    "gap": 600,
+    "work": 220,
+    "top": [
+     "world.step 170.8",
+     "render 17.9",
+     "upd:anon#2 7.3",
+     "upd:anon#17 7.2",
+     "fixed:vehiclesFixed 4.5"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 13,
+    "calls": 475
+   },
+   {
+    "t": 294.9,
+    "gap": 600,
+    "work": 189,
+    "top": [
+     "upd:anon#2 114.3",
+     "world.step 36.8",
+     "render 16.2",
+     "upd:anon#17 7.2",
+     "fixed:vehiclesFixed 3.3"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 511
+   },
+   {
+    "t": 294.7,
+    "gap": 567,
+    "work": 702,
+    "top": [
+     "render 469.7",
+     "world.step 115.9",
+     "upd:groundMaskTick 84.6",
+     "fixed:vehiclesFixed 10.3",
+     "upd:anon#17 7.9",
+     "upd:anon#2 4.1"
+    ],
+    "newPrograms": 0,
+    "newTextures": 1,
+    "newGeometries": 17,
+    "calls": 584
+   },
+   {
+    "t": 293.9,
+    "gap": 483,
+    "work": 280,
+    "top": [
+     "world.step 238.9",
+     "render 16.0",
+     "upd:anon#2 4.5",
+     "fixed:vehiclesFixed 4.1",
+     "upd:anon#17 3.4",
+     "upd:update 2.8"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 484
+   },
+   {
+    "t": 300.8,
+    "gap": 483,
+    "work": 267,
+    "top": [
+     "upd:anon#2 215.5",
+     "render 22.5",
+     "world.step 13.8",
+     "upd:anon#17 3.2",
+     "fixed:vehiclesFixed 2.5"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 2,
+    "calls": 565
+   },
+   {
+    "t": 303.2,
+    "gap": 450,
+    "work": 71,
+    "top": [
+     "render 23.2",
+     "world.step 16.0",
+     "upd:anon#2 5.5",
+     "fixed:vehiclesFixed 4.9",
+     "upd:anon#17 4.5",
+     "upd:groundMaskTick 2.6"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 560
+   },
+   {
+    "t": 296.6,
+    "gap": 417,
+    "work": 112,
+    "top": [
+     "world.step 71.9",
+     "render 14.8",
+     "upd:anon#2 5.4",
+     "upd:anon#17 3.8",
+     "fixed:vehiclesFixed 3.2",
+     "upd:unstuckTick 2.2"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 509
+   },
+   {
+    "t": 301.5,
+    "gap": 417,
+    "work": 59,
+    "top": [
+     "render 24.2",
+     "world.step 13.5",
+     "upd:anon#2 4.2",
+     "upd:anon#17 3.5",
+     "fixed:vehiclesFixed 2.8"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 625
+   },
+   {
+    "t": 294.3,
+    "gap": 383,
+    "work": 385,
+    "top": [
+     "world.step 343.6",
+     "render 14.5",
+     "upd:anon#17 6.8",
+     "fixed:vehiclesFixed 4.8",
+     "upd:anon#2 4.4"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 471
+   },
+   {
+    "t": 294.4,
+    "gap": 383,
+    "work": 597,
+    "top": [
+     "upd:anon#2 304.0",
+     "world.step 246.3",
+     "render 19.0",
+     "upd:anon#17 7.3",
+     "fixed:vehiclesFixed 5.4",
+     "upd:unstuckTick 2.2"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 2,
+    "calls": 460
+   }
+  ],
+  "longTasks": [
+   {
+    "t": 694.3,
+    "ms": 306,
+    "src": "unknown"
+   },
+   {
+    "t": 693.5,
+    "ms": 246,
+    "src": "unknown"
+   },
+   {
+    "t": 697.9,
+    "ms": 226,
+    "src": "unknown"
+   },
+   {
+    "t": 697.3,
+    "ms": 222,
+    "src": "unknown"
+   },
+   {
+    "t": 698.1,
+    "ms": 221,
+    "src": "unknown"
+   },
+   {
+    "t": 694.6,
+    "ms": 213,
+    "src": "unknown"
+   },
+   {
+    "t": 693.7,
+    "ms": 181,
+    "src": "unknown"
+   },
+   {
+    "t": 695.5,
+    "ms": 178,
+    "src": "unknown"
+   }
+  ],
+  "upd": [
+   "function groundMaskTick(dt) { _inst.update(dt, globalThis.game); }",
+   "function tick() {\n    const now = performance.now();\n    const ms = now - lastNow;\n    lastNow = now;\n    if (!autoRun || !game.ready || game.ui?.paused || docu",
+   "function housesTick(dt) {\n    try {\n      const h = game.timeOfDay ?? 12; hk.uNight.value = h >= 19.2 || h < 5.4 ? 1 : h > 17.8 ? (h - 17.8) / 1.4 : h < 6.6 ? ("
+  ],
+  "newPrograms": [
+   "Bus Stop Material | physical,STANDARD,,highp,srgb,306,256,uv,false,false,false,false,uv,false,false,uv,uv,fals",
+   "Bus Stop Material | physical,STANDARD,,highp,srgb,306,256,uv,false,false,false,false,uv,false,false,uv,uv,fals",
+   " | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,uv,fal",
+   "Material | physical,STANDARD,,highp,srgb,306,256,uv,false,false,false,false,uv,false,false,uv,uv,fals",
+   "Material | physical,STANDARD,,highp,srgb,306,256,uv,false,false,false,false,uv,false,false,uv,uv,fals",
+   "Window Glass | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,",
+   "Misc | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,uv,",
+   " | physical,STANDARD,,highp,srgb-linear,306,256,false,false,false,false,false,false,false,fal",
+   "Window Glass | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,",
+   "Misc | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,uv,",
+   " | physical,STANDARD,,highp,srgb-linear,306,256,false,false,false,false,false,false,false,fal",
+   "Air Conditioning | physical,STANDARD,,highp,srgb-linear,306,256,false,false,false,false,false,false,false,fal",
+   "GunStoresign | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,fal",
+   "Air Conditioning | physical,STANDARD,,highp,srgb-linear,306,256,false,false,false,false,false,false,false,fal",
+   "EletricBox | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,uv,",
+   "Windows | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,uv,",
+   "GunStoresign | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,fal",
+   " | physical,STANDARD,,highp,srgb-linear,306,256,false,false,false,false,false,false,false,fal",
+   "GunStoresign | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,fal",
+   "GunStoresign | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,fal",
+   "GunStoresign | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,fal"
+  ],
+  "syncCompiles": [
+   "plants:leaflet",
+   "plants:grape",
+   "plants:card",
+   "?",
+   "plants:grass",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "facade-far",
+   "M.parking",
+   "shops:rooms",
+   "M.shopGlass",
+   "M.shopGlass",
+   "?",
+   "unspecified",
+   "?",
+   "?",
+   "M.panels",
+   "M.neon",
+   "?",
+   "flat",
+   "M.metal",
+   "?"
+  ],
+  "precompile": {
+   "queued": 378,
+   "compiled": 481,
+   "ms": 2605.200001001358,
+   "errors": 0,
+   "textures": 660,
+   "held": 26
+  },
+  "tiles": 368
+ },
+ "errors": [],
+ "shaderErrors": []
+}

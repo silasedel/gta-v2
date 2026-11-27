@@ -1,0 +1,42 @@
+{
+  "set": "r4before",
+  "when": "2026-11-18T15:45:20.563Z",
+  "shots": {
+    "bridge": {
+      "avgMs": 22.33,
+      "p95Ms": 41.9,
+      "calls": 132,
+      "tris": 257986
+    },
+    "bridge2": {
+      "avgMs": 20.33,
+      "p95Ms": 24.2,
+      "calls": 935,
+      "tris": 4746951
+    },
+    "seaplane": {
+      "avgMs": 33.23,
+      "p95Ms": 59.5,
+      "calls": 549,
+      "tris": 1393945
+    },
+    "drive": {
+      "avgMs": 22.65,
+      "p95Ms": 29.2,
+      "calls": 674,
+      "tris": 4943478
+    },
+    "nicoDrive": {
+      "avgMs": 28.37,
+      "p95Ms": 38.4,
+      "calls": 976,
+      "tris": 7320826
+    },
+    "nicoTop": {
+      "avgMs": 28.92,
+      "p95Ms": 37.1,
+      "calls": 873,
+      "tris": 6378054
+    }
+  }
+}

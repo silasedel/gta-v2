@@ -1,0 +1,32 @@
+{
+ "downtown_aerial": {
+  "gt12": 3.771,
+  "gt30": 2.255,
+  "mean": 2.056
+ },
+ "downtown_close": {
+  "gt12": 30.596,
+  "gt30": 27.188,
+  "mean": 25.131
+ },
+ "highway_aerial": {
+  "gt12": 8.267,
+  "gt30": 5.1,
+  "mean": 6.514
+ },
+ "homestead_walk": {
+  "gt12": 4.224,
+  "gt30": 1.371,
+  "mean": 2.58
+ },
+ "resid_close_rain": {
+  "gt12": 0.664,
+  "gt30": 0.31,
+  "mean": 1.202
+ },
+ "rural_graze": {
+  "gt12": 2.007,
+  "gt30": 0.422,
+  "mean": 2.068
+ }
+}

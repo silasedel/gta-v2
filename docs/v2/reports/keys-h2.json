@@ -1,0 +1,45 @@
+{
+  "set": "h2",
+  "when": "2026-11-17T12:55:34.276Z",
+  "shots": {
+    "h_homestead": {
+      "avgMs": 2661,
+      "p95Ms": 2661,
+      "calls": 828,
+      "tris": 6748814
+    },
+    "h_home_n": {
+      "avgMs": 97.17,
+      "p95Ms": 110.1,
+      "calls": 1276,
+      "tris": 10064002
+    },
+    "h_home_e": {
+      "avgMs": 81.98,
+      "p95Ms": 107.8,
+      "calls": 1039,
+      "tris": 11147434
+    },
+    "h_homestead_ab": {
+      "avgMs": 97.95,
+      "p95Ms": 223.6,
+      "calls": 1116,
+      "tris": 8169913
+    },
+    "h_home_n_ab": {
+      "avgMs": 94.77,
+      "p95Ms": 233.7,
+      "calls": 1323,
+      "tris": 10195639
+    },
+    "h_home_e_ab": {
+      "avgMs": 80.73,
+      "p95Ms": 97.5,
+      "calls": 1083,
+      "tris": 11278665
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

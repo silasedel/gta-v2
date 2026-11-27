@@ -1,0 +1,32 @@
+diff --git a/src/world/miami/city.js b/src/world/miami/city.js
+index 6a0429a0..91015454 100644
+--- a/src/world/miami/city.js
++++ b/src/world/miami/city.js
+@@ -365,7 +365,26 @@ export async function createMiamiCity(game, opts = {}) {
+       if (nt.x >= 0.0 && nt.y >= 0.0 && nt.x < ${NM}.0 && nt.y < ${NM}.0) { int k = int(nt.y) * ${NM} + int(nt.x); if (uNearMask[k] > 0.5) discard; }`,
+       );
+   };
+-  terrainOpts.nearCut = nearCut;
++  // world_nov19b (user: "harsh edges" / triangles in the canals and along beaches): the coarse terrain LOD was cut per
++  // triangle (aTile = the tile of its centroid), so a big LOD triangle with its centroid outside the near tiles still drew
++  // inside them. Over water the near terrain has no triangles (open water is left to the seabed), so these LOD triangles
++  // showed through the water as large pale wedges and trapezoids with straight edges. The terrain cut is now per fragment
++  // (the tile under each pixel), the exact square the near terrain covers. ?nov19b=0 = old.
++  const TILE_SZ = data?.tileSize || 200;
++  const nearCutTerrain = (sh) => {
++    nearCut(sh);
++    sh.vertexShader = 'varying vec2 vNcW;\n' + sh.vertexShader.replace(
++      '#include <project_vertex>',
++      `#include <project_vertex>
++      vNcW = cameraPosition.xz + (transpose(mat3(viewMatrix)) * mvPosition.xyz).xz;`,
++    );
++    sh.fragmentShader = 'varying vec2 vNcW;\n' + sh.fragmentShader.replace(
++      'vec2 nt = floor(vTile + 0.5) - uNearOrigin;',
++      'vec2 nt = floor(vNcW / ' + TILE_SZ.toFixed(1) + ') - uNearOrigin;',
++    );
++  };
++  const NC_FRAG = !(typeof location !== 'undefined' && /[?&]nov19b=0\b/.test(location.search));
++  terrainOpts.nearCut = NC_FRAG ? nearCutTerrain : nearCut;
+   M.far.onBeforeCompile = nearCut;
+   if (M.farGlass) M.farGlass.onBeforeCompile = nearCut;
+   // mid/far buildings use the near facade material (same window grid, glass, wall sets, night lights) plus the near-tile cut

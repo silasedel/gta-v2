@@ -1,0 +1,22 @@
+{
+  "set": "spawnfix",
+  "when": "2026-11-17T13:26:16.419Z",
+  "shots": {
+    "spawn": {
+      "avgMs": 27.35,
+      "p95Ms": 53.6,
+      "fps": 36.6,
+      "calls": 1001,
+      "tris": 8059951,
+      "pr": 1,
+      "pos": [
+        -867.1,
+        0,
+        4834.4
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+ "name": "drivers",
+ "when": "2026-11-17T14:43:50.262Z",
+ "out": [
+  {
+   "r": 1
+  },
+  {
+   "log": "car0",
+   "r": "sedan10 {\"x\":0.38,\"y\":0.72,\"z\":-0.1}"
+  },
+  {
+   "log": "car1",
+   "r": "none"
+  },
+  {
+   "log": "car2",
+   "r": "none"
+  },
+  {
+   "log": "car3",
+   "r": "none"
+  },
+  {
+   "log": "car4",
+   "r": "none"
+  },
+  {
+   "log": "car5",
+   "r": "none"
+  },
+  {
+   "log": "car6",
+   "r": "none"
+  },
+  {
+   "log": "car7",
+   "r": "none"
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,44 @@
+{
+ "set": "i2",
+ "when": "2026-11-17T22:26:01.221Z",
+ "runs": {
+  "A": {
+   "u_planter_12h5": {
+    "avgMs": 60.95,
+    "p95Ms": 80.4,
+    "calls": 900,
+    "tris": 8464609
+   },
+   "u_hedge_12h5": {
+    "avgMs": 73.74,
+    "p95Ms": 84.4,
+    "calls": 918,
+    "tris": 8730413
+   },
+   "mw_downtown": {
+    "avgMs": 86.51,
+    "p95Ms": 194.9,
+    "calls": 763,
+    "tris": 7870088
+   },
+   "mw_everglades": {
+    "avgMs": 61.21,
+    "p95Ms": 141.4,
+    "calls": 338,
+    "tris": 8531785
+   },
+   "mw_southbeach": {
+    "avgMs": 93.74,
+    "p95Ms": 217.3,
+    "calls": 456,
+    "tris": 3818062
+   },
+   "park_eye": {
+    "avgMs": 70.33,
+    "p95Ms": 82.2,
+    "calls": 1100,
+    "tris": 14064719
+   }
+  }
+ }
+}

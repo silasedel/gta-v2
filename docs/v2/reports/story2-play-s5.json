@@ -1,0 +1,123 @@
+{
+ "when": "2026-11-20T23:35:34.697Z",
+ "args": {
+  "shots": true,
+  "missions": "story2.wheelman,story2.insideWoman,story2.hardware",
+  "tag": "s5",
+  "per": "280",
+  "max": "590"
+ },
+ "missions": {
+  "story2.wheelman": {
+   "steps": [
+    "brief",
+    "car",
+    "position",
+    "wait",
+    "out",
+    "how",
+    "swap",
+    "lose",
+    "drop",
+    "end"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "swap"
+   ],
+   "start": 75607,
+   "seconds": 116,
+   "errors": []
+  },
+  "story2.insideWoman": {
+   "steps": [
+    "brief",
+    "drive",
+    "guard",
+    "play",
+    "book",
+    "switch",
+    "pickup",
+    "aboard",
+    "lose",
+    "vale",
+    "end"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "charm"
+   ],
+   "start": 197297,
+   "seconds": 117,
+   "errors": []
+  },
+  "story2.hardware": {
+   "steps": [
+    "call",
+    "drive",
+    "inside",
+    "counter",
+    "deal",
+    "leave",
+    "ambush",
+    "fight",
+    "lou"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "lou"
+   ],
+   "start": 319962,
+   "seconds": 75,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [
+  "docs/v2/shots/missions_nov20/wheelman/s2.wheelman.brief_a.png",
+  "docs/v2/shots/missions_nov20/wheelman/s2.wheelman.brief_b.png",
+  "docs/v2/shots/missions_nov20/wheelman/01_car.png",
+  "docs/v2/shots/missions_nov20/wheelman/02_position.png",
+  "docs/v2/shots/missions_nov20/wheelman/03_wait.png",
+  "docs/v2/shots/missions_nov20/wheelman/s2.wheelman.out_a.png",
+  "docs/v2/shots/missions_nov20/wheelman/s2.wheelman.out_b.png",
+  "docs/v2/shots/missions_nov20/wheelman/05_how.png",
+  "docs/v2/shots/missions_nov20/wheelman/06_swap.png",
+  "docs/v2/shots/missions_nov20/wheelman/07_lose.png",
+  "docs/v2/shots/missions_nov20/wheelman/08_drop.png",
+  "docs/v2/shots/missions_nov20/wheelman/s2.wheelman.drop_a.png",
+  "docs/v2/shots/missions_nov20/wheelman/s2.wheelman.drop_b.png",
+  "docs/v2/shots/missions_nov20/insideWoman/s2.inside.brief_a.png",
+  "docs/v2/shots/missions_nov20/insideWoman/s2.inside.brief_b.png",
+  "docs/v2/shots/missions_nov20/insideWoman/01_drive.png",
+  "docs/v2/shots/missions_nov20/insideWoman/02_guard.png",
+  "docs/v2/shots/missions_nov20/insideWoman/03_play.png",
+  "docs/v2/shots/missions_nov20/insideWoman/04_book.png",
+  "docs/v2/shots/missions_nov20/insideWoman/05_switch.png",
+  "docs/v2/shots/missions_nov20/insideWoman/06_pickup.png",
+  "docs/v2/shots/missions_nov20/insideWoman/07_aboard.png",
+  "docs/v2/shots/missions_nov20/insideWoman/08_lose.png",
+  "docs/v2/shots/missions_nov20/insideWoman/09_vale.png",
+  "docs/v2/shots/missions_nov20/insideWoman/s2.inside.end_a.png",
+  "docs/v2/shots/missions_nov20/insideWoman/s2.inside.end_b.png",
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.call_a.png",
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.call_b.png",
+  "docs/v2/shots/missions_nov20/hardware/01_drive.png",
+  "docs/v2/shots/missions_nov20/hardware/02_inside.png",
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.counter_a.png",
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.counter_b.png",
+  "docs/v2/shots/missions_nov20/hardware/04_deal.png",
+  "docs/v2/shots/missions_nov20/hardware/05_leave.png",
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.ambush_a.png",
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.ambush_b.png",
+  "docs/v2/shots/missions_nov20/hardware/07_fight.png",
+  "docs/v2/shots/missions_nov20/hardware/08_lou.png"
+ ],
+ "ok": true,
+ "forced": [],
+ "seconds": 398
+}

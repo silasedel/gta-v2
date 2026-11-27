@@ -1,0 +1,85 @@
+{
+ "when": "2026-11-22T00:09:45.505Z",
+ "args": {
+  "missions": "story2.tailLights,story2.wheelman,story2.cleanSweep,story2.nightRun",
+  "tag": "qa22e",
+  "max": "620"
+ },
+ "missions": {
+  "story2.tailLights": {
+   "steps": [
+    "brief",
+    "how",
+    "car",
+    "chase",
+    "drop",
+    "bag",
+    "out"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 95826,
+   "seconds": 88,
+   "errors": []
+  },
+  "story2.wheelman": {
+   "steps": [
+    "brief",
+    "car",
+    "position",
+    "wait",
+    "out",
+    "how",
+    "swap",
+    "lose",
+    "drop",
+    "end"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 186686,
+   "seconds": 100,
+   "errors": []
+  },
+  "story2.cleanSweep": {
+   "steps": [
+    "brief",
+    "way",
+    "in",
+    "desk",
+    "out",
+    "clear"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 289893,
+   "seconds": 51,
+   "errors": []
+  },
+  "story2.nightRun": {
+   "steps": [
+    "brief",
+    "board",
+    "cross",
+    "patrol",
+    "drop",
+    "ines"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 343752,
+   "seconds": 33,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "ok": true,
+ "forced": [],
+ "seconds": 377
+}

@@ -1,0 +1,265 @@
+{
+ "set": "off1",
+ "q": "&relief=0",
+ "places": {
+  "-863.8,4823.2": {
+   "inst": 6554,
+   "float": 1351,
+   "sink": 972,
+   "worst": [
+    [
+     "miami-city",
+     -823.1,
+     4848.9,
+     -0.19
+    ],
+    [
+     "miami-city",
+     -829.7,
+     4854.9,
+     -0.19
+    ],
+    [
+     "miami-city",
+     -823.1,
+     4848.9,
+     -0.19
+    ],
+    [
+     "miami-city",
+     -829.7,
+     4854.9,
+     -0.19
+    ],
+    [
+     "miami-city",
+     -823.1,
+     4848.9,
+     -0.19
+    ],
+    [
+     "miami-city",
+     -829.7,
+     4854.9,
+     -0.19
+    ],
+    [
+     "miami-city",
+     -823.1,
+     4848.9,
+     -0.19
+    ],
+    [
+     "miami-city",
+     -829.7,
+     4854.9,
+     -0.19
+    ],
+    [
+     "miami-city",
+     -823.1,
+     4848.9,
+     -0.19
+    ],
+    [
+     "miami-city",
+     -829.7,
+     4854.9,
+     -0.19
+    ],
+    [
+     "miami-city",
+     -823.1,
+     4848.9,
+     -0.19
+    ],
+    [
+     "miami-city",
+     -829.7,
+     4854.9,
+     -0.19
+    ]
+   ],
+   "byName": {
+    "miami-city": {
+     "n": 89,
+     "f": 0,
+     "s": 31
+    },
+    "?": {
+     "n": 99,
+     "f": 0,
+     "s": 99
+    },
+    "reg-stop": {
+     "n": 3,
+     "f": 0,
+     "s": 3
+    },
+    "reg-limit-25": {
+     "n": 2,
+     "f": 0,
+     "s": 2
+    },
+    "nh_ext": {
+     "n": 252,
+     "f": 10,
+     "s": 240
+    },
+    "plants:leaflets": {
+     "n": 84,
+     "f": 30,
+     "s": 6
+    },
+    "plants:seaGrape": {
+     "n": 44,
+     "f": 26,
+     "s": 1
+    },
+    "plants:leaves": {
+     "n": 281,
+     "f": 222,
+     "s": 43
+    },
+    "weeds": {
+     "n": 345,
+     "f": 0,
+     "s": 32
+    },
+    "sidingNails": {
+     "n": 206,
+     "f": 182,
+     "s": 24
+    },
+    "roofScrews": {
+     "n": 182,
+     "f": 147,
+     "s": 33
+    },
+    "plants:flowers": {
+     "n": 296,
+     "f": 49,
+     "s": 27
+    },
+    "plants:straps": {
+     "n": 635,
+     "f": 553,
+     "s": 0
+    },
+    "plants:grass": {
+     "n": 466,
+     "f": 0,
+     "s": 48
+    },
+    "plants:palmetto": {
+     "n": 144,
+     "f": 132,
+     "s": 6
+    },
+    "keysRiprap:Rock Moss Set 01": {
+     "n": 60,
+     "f": 0,
+     "s": 60
+    },
+    "keysStops": {
+     "n": 1,
+     "f": 0,
+     "s": 1
+    },
+    "keysYard:TrashCan(Blue)": {
+     "n": 4,
+     "f": 0,
+     "s": 4
+    },
+    "keysYard:Rock Moss Set 01": {
+     "n": 15,
+     "f": 0,
+     "s": 15
+    },
+    "keysLots:Boat Hull": {
+     "n": 3,
+     "f": 0,
+     "s": 3
+    },
+    "lot-props:Mailbox Body": {
+     "n": 16,
+     "f": 0,
+     "s": 16
+    },
+    "lot-props:Bin Body": {
+     "n": 6,
+     "f": 0,
+     "s": 6
+    },
+    "lot-props:Body": {
+     "n": 1,
+     "f": 0,
+     "s": 1
+    },
+    "lot-props:TrashCan(Grey)": {
+     "n": 30,
+     "f": 0,
+     "s": 30
+    },
+    "vegField_coconut": {
+     "n": 20,
+     "f": 0,
+     "s": 4
+    },
+    "countryside": {
+     "n": 3174,
+     "f": 0,
+     "s": 237
+    }
+   },
+   "cars": [
+    -0.753,
+    -0.612,
+    -0.727,
+    -0.944,
+    -1.027,
+    -0.695,
+    -1.027,
+    -0.86,
+    -0.996,
+    -0.736,
+    -0.945,
+    -1.228,
+    -0.612,
+    -0.695,
+    -1.204,
+    -1.018,
+    -1.396,
+    -0.996,
+    -0.734,
+    -1.228,
+    -0.734,
+    -0.996,
+    -0.781,
+    -1.228,
+    -0.996
+   ],
+   "carOff": 15,
+   "carMed": -0.945,
+   "feet": [
+    0,
+    null,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "feetBad": 0
+  }
+ },
+ "reliefStats": null,
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

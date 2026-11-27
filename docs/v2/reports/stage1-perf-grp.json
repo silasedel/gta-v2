@@ -1,0 +1,37 @@
+{
+ "set": "grp",
+ "when": "2026-11-17T06:35:01.362Z",
+ "places": {
+  "downtown": {
+   "after": "[{\"pos\":[411,0,-122],\"ud\":\"{}\",\"geo\":{\"PlaneGeometry\":4,\"BufferGeometry\":42,\"BoxGeometry\":8},\"samples\":[[\"PlaneGeometry:2\",\"141414\",\"\",\"\",[0,0,0]],[\"BufferGeometry:18\",\"ffffff\",\"map\",\"\",[0,0.5,0]],[\"BufferGeometry:32\",\"ffffff\",\"map\",\"\",[-1.3,0.3,0]],[\"BufferGeometry:6\",\"ffffff\",\"map\",\"\",[0.8,0.3,0]],[\"BufferGeometry:22\",\"ffffff\",\"map\",\"\",[-1.3,0.1,0]],[\"BufferGeometry:6\",\"ffffff\",\"map\",\"\",[0.8,0.1,0]]],\"parentScene\":true,\"ctor\":\"Group\",\"vis\":true},{\"pos\":[463,0,-99],\"ud\":\"{}\",\"geo\":{\"BufferGeometry\":32,\"PlaneGeometry\":3,\"BoxGeometry\":8},\"samples\":[[\"BufferGeometry:2\",\"ffffff\",\"map\",\"\",[0,0,0]],[\"BufferGeometry:12\",\"f2f0ea\",\"\",\"\",[0,0,0]],[\"BufferGeometry:36\",\"ffffff\",\"\",\"\",[0,0,0]],[\"BufferGeometry:6\",\"ffffff\",\"map\",\"\",[0,0,0]],[\"BufferGeometry:24\",\"e76f51\",\"\",\"\",[0,0,0]],[\"BufferGeometry:12\",\"23262b\",\"\",\"\",[0,0,0]]],\"parentScene\":true,\"ctor\":\"Group\",\"vis\":true},{\"pos\":[411,0,-81],\"ud\":\"{}\",\"geo\":{\"PlaneGeometry\":1,\"BufferGeometry\":249},\"samples\":[[\"PlaneGeometry:2\",\"000000\",\"map\",\"\",[0,0,7.6]],[\"BufferGeometry:12\",\"d8cfbc\",\"\",\"\",[0,0,0]],[\"BufferGeometry:72\",\"b8babc\",\"\",\"\",[0,0,0]],[\"BufferGeometry:12\",\"2a2c2e\",\"\",\"\",[0,0,0]],[\"BufferGeometry:12\",\"cfe3e6\",\"\",\"\",[0,0,0]],[\"BufferGeometry:4\",\"ffffff\",\"map\",\"\",[0,0,0]]],\"parentScene\":true,\"ctor\":\"Group\",\"vis\":true},{\"pos\":[432,0,-127],\"ud\":\"{}\",\"geo\":{\"PlaneGeometry\":1,\"BufferGeometry\":259},\"samples\":[[\"PlaneGeometry:2\",\"000000\",\"map\",\"\",[0,0,7.6]],[\"BufferGeometry:12\",\"c9cac4\",\"\",\"\",[0,0,0]],[\"BufferGeometry:72\",\"b8babc\",\"\",\"\",[0,0,0]],[\"BufferGeometry:12\",\"2a2c2e\",\"\",\"\",[0,0,0]],[\"BufferGeometry:12\",\"cfe3e6\",\"\",\"\",[0,0,0]],[\"BufferGeometry:4\",\"ffffff\",\"map\",\"\",[0,0,0]]],\"parentScene\":true,\"ctor\":\"Group\",\"vis\":true},{\"pos\":[386,0,-80],\"ud\":\"{}\",\"geo\":{\"PlaneGeometry\":1,\"BufferGeometry\":252},\"samples\":[[\"PlaneGeometry:2\",\"000000\",\"map\",\"\",[0,0,7.6]],[\"BufferGeometry:12\",\"d4cdc1\",\"\",\"\",[0,0,0]],[\"BufferGeometry:72\",\"b8babc\",\"\",\"\",[0,0,0]],[\"BufferGeometry:12\",\"2a2c2e\",\"\",\"\",[0,0,0]],[\"BufferGeometry:12\",\"cfe3e6\",\"\",\"\",[0,0,0]],[\"BufferGeometry:4\",\"ffffff\",\"map\",\"\",[0,0,0]]],\"parentScene\":true,\"ctor\":\"Group\",\"vis\":true}]",
+   "base": {
+    "med": 24.1,
+    "p95": 31.8,
+    "avg": 25.29,
+    "renderMs": 15.1,
+    "shadowMs": 0.55,
+    "gpuMs": 16.76,
+    "work": 23.95,
+    "calls": 1180,
+    "progSw": 318,
+    "sys": {
+     "render": 16.32,
+     "world.step": 1.51,
+     "fixed:vehiclesFixed": 0.71,
+     "peds": 0.67,
+     "interiors": 0.66,
+     "audio": 0.58,
+     "upd:anon#13": 0.56,
+     "upd:update": 0.46,
+     "hud": 0.36
+    },
+    "q": "high",
+    "tris": 5850527,
+    "pending": 0
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

@@ -1,0 +1,1377 @@
+{
+ "when": "2026-11-26T04:41:49.942Z",
+ "args": {
+  "port": "5219",
+  "tag": "qa_nov25_mari1",
+  "missions": "intro2.opening,intro2.prisonCell,intro2.prisonWalk,intro2.counselor1",
+  "watch": "999",
+  "max": "1500"
+ },
+ "missions": {
+  "intro2.opening": {
+   "steps": [
+    "meet"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 63544,
+   "heapMB": 2911,
+   "atStart": {
+    "heapMB": 2911,
+    "geo": 1054,
+    "tex": 999,
+    "sceneKids": 348,
+    "updaters": 109
+   },
+   "ms": 100410,
+   "atPass": {
+    "heapMB": 3565,
+    "geo": 1627,
+    "tex": 1905,
+    "sceneKids": 314,
+    "updaters": 112
+   }
+  },
+  "opening.meet": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.prisonCell": {
+   "steps": [
+    "talk",
+    "dolores",
+    "out"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 165909,
+   "heapMB": 3601,
+   "atStart": {
+    "heapMB": 3601,
+    "geo": 1631,
+    "tex": 1913,
+    "sceneKids": 314,
+    "updaters": 112
+   },
+   "ms": 51280,
+   "atPass": {
+    "heapMB": 4149,
+    "geo": 1786,
+    "tex": 2030,
+    "sceneKids": 315,
+    "updaters": 112
+   }
+  },
+  "prisonCell.dolores": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.prisonWalk": {
+   "steps": [
+    "follow",
+    "door"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 218987,
+   "heapMB": 4141,
+   "atStart": {
+    "heapMB": 4141,
+    "geo": 1791,
+    "tex": 2036,
+    "sceneKids": 315,
+    "updaters": 112
+   },
+   "ms": 31585,
+   "atPass": {
+    "heapMB": 3739,
+    "geo": 1785,
+    "tex": 1725,
+    "sceneKids": 316,
+    "updaters": 112
+   }
+  },
+  "prisonWalk.door": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.counselor1": {
+   "steps": [
+    "interview"
+   ],
+   "passed": false,
+   "fails": 0,
+   "start": 250723,
+   "heapMB": 3748,
+   "atStart": {
+    "heapMB": 3748,
+    "geo": 1785,
+    "tex": 1724,
+    "sceneKids": 316,
+    "updaters": 112
+   }
+  },
+  "counselor1.interview": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "memory": [
+  {
+   "s": 120,
+   "m": "opening.meet",
+   "heapMB": 3418,
+   "geo": 1711,
+   "tex": 1643,
+   "calls": 437,
+   "kids": 409,
+   "upd": 117
+  },
+  {
+   "s": 154,
+   "m": "opening.meet",
+   "heapMB": 3525,
+   "geo": 1628,
+   "tex": 1906,
+   "calls": 117,
+   "kids": 331,
+   "upd": 117
+  },
+  {
+   "s": 186,
+   "m": "prisonCell.dolores",
+   "heapMB": 3930,
+   "geo": 1722,
+   "tex": 1992,
+   "calls": 135,
+   "kids": 318,
+   "upd": 114
+  },
+  {
+   "s": 215,
+   "m": "intro2.prisonCell",
+   "heapMB": 4128,
+   "geo": 1785,
+   "tex": 2039,
+   "calls": 307,
+   "kids": 320,
+   "upd": 113
+  },
+  {
+   "s": 247,
+   "m": "prisonWalk.door",
+   "heapMB": 3703,
+   "geo": 1785,
+   "tex": 1742,
+   "calls": 200,
+   "kids": 320,
+   "upd": 113
+  },
+  {
+   "s": 277,
+   "m": "counselor1.interview",
+   "heapMB": 3397,
+   "geo": 1644,
+   "tex": 1395,
+   "calls": 120,
+   "kids": 315,
+   "upd": 110
+  },
+  {
+   "s": 306,
+   "heapMB": 3419,
+   "geo": 1644,
+   "tex": 1031,
+   "calls": 161,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 334,
+   "heapMB": 3339,
+   "geo": 1630,
+   "tex": 928,
+   "calls": 159,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 363,
+   "heapMB": 3506,
+   "geo": 1621,
+   "tex": 549,
+   "calls": 158,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 391,
+   "heapMB": 3465,
+   "geo": 1622,
+   "tex": 417,
+   "calls": 158,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 420,
+   "heapMB": 3665,
+   "geo": 1622,
+   "tex": 357,
+   "calls": 159,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 448,
+   "heapMB": 3853,
+   "geo": 1607,
+   "tex": 309,
+   "calls": 180,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 477,
+   "heapMB": 3300,
+   "geo": 1607,
+   "tex": 299,
+   "calls": 159,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 506,
+   "heapMB": 3384,
+   "geo": 1607,
+   "tex": 296,
+   "calls": 160,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 534,
+   "heapMB": 3404,
+   "geo": 1593,
+   "tex": 296,
+   "calls": 158,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 563,
+   "heapMB": 3572,
+   "geo": 1593,
+   "tex": 299,
+   "calls": 157,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 591,
+   "heapMB": 3706,
+   "geo": 1593,
+   "tex": 296,
+   "calls": 157,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 620,
+   "heapMB": 3273,
+   "geo": 1579,
+   "tex": 303,
+   "calls": 145,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 648,
+   "heapMB": 3333,
+   "geo": 1579,
+   "tex": 296,
+   "calls": 153,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 677,
+   "heapMB": 3517,
+   "geo": 1577,
+   "tex": 297,
+   "calls": 155,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 705,
+   "heapMB": 3660,
+   "geo": 1577,
+   "tex": 297,
+   "calls": 154,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 734,
+   "heapMB": 3375,
+   "geo": 1575,
+   "tex": 296,
+   "calls": 153,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 762,
+   "heapMB": 3402,
+   "geo": 1572,
+   "tex": 297,
+   "calls": 154,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 791,
+   "heapMB": 3329,
+   "geo": 1572,
+   "tex": 296,
+   "calls": 154,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 819,
+   "heapMB": 3537,
+   "geo": 1572,
+   "tex": 298,
+   "calls": 154,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 848,
+   "heapMB": 3666,
+   "geo": 1572,
+   "tex": 299,
+   "calls": 154,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 876,
+   "heapMB": 3345,
+   "geo": 1572,
+   "tex": 297,
+   "calls": 155,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 905,
+   "heapMB": 3298,
+   "geo": 1572,
+   "tex": 298,
+   "calls": 153,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 933,
+   "heapMB": 3519,
+   "geo": 1572,
+   "tex": 299,
+   "calls": 153,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 962,
+   "heapMB": 3465,
+   "geo": 1572,
+   "tex": 297,
+   "calls": 153,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 990,
+   "heapMB": 3389,
+   "geo": 1572,
+   "tex": 296,
+   "calls": 154,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 1018,
+   "heapMB": 3315,
+   "geo": 1572,
+   "tex": 300,
+   "calls": 154,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 1047,
+   "heapMB": 3463,
+   "geo": 1572,
+   "tex": 298,
+   "calls": 153,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 1075,
+   "heapMB": 3645,
+   "geo": 1572,
+   "tex": 298,
+   "calls": 155,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 1104,
+   "heapMB": 3327,
+   "geo": 1572,
+   "tex": 299,
+   "calls": 154,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 1132,
+   "heapMB": 3468,
+   "geo": 1572,
+   "tex": 294,
+   "calls": 155,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 1161,
+   "heapMB": 3409,
+   "geo": 1572,
+   "tex": 296,
+   "calls": 154,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 1189,
+   "heapMB": 3317,
+   "geo": 1572,
+   "tex": 297,
+   "calls": 153,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 1218,
+   "heapMB": 3482,
+   "geo": 1572,
+   "tex": 296,
+   "calls": 154,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 1246,
+   "heapMB": 3690,
+   "geo": 1569,
+   "tex": 292,
+   "calls": 155,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 1275,
+   "heapMB": 3455,
+   "geo": 1569,
+   "tex": 298,
+   "calls": 154,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 1303,
+   "heapMB": 3380,
+   "geo": 1569,
+   "tex": 298,
+   "calls": 154,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 1332,
+   "heapMB": 3536,
+   "geo": 1569,
+   "tex": 299,
+   "calls": 153,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 1360,
+   "heapMB": 3292,
+   "geo": 1569,
+   "tex": 298,
+   "calls": 153,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 1389,
+   "heapMB": 3467,
+   "geo": 1569,
+   "tex": 297,
+   "calls": 155,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 1417,
+   "heapMB": 3397,
+   "geo": 1569,
+   "tex": 298,
+   "calls": 155,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 1445,
+   "heapMB": 3560,
+   "geo": 1569,
+   "tex": 295,
+   "calls": 154,
+   "kids": 315,
+   "upd": 109
+  },
+  {
+   "s": 1474,
+   "heapMB": 3319,
+   "geo": 1569,
+   "tex": 296,
+   "calls": 153,
+   "kids": 315,
+   "upd": 109
+  }
+ ],
+ "ok": false,
+ "state": {
+  "forced": [],
+  "done": false,
+  "freeRoam": false,
+  "finished": [
+   "intro2.opening",
+   "intro2.prisonCell",
+   "intro2.prisonWalk"
+  ],
+  "locked": false,
+  "active": "mari"
+ },
+ "music": [
+  {
+   "cue": "intro_meeting_brown_plains",
+   "cs": "opening.meet",
+   "cst": 0.1,
+   "m": "intro2.opening",
+   "step": "meet"
+  },
+  {
+   "cue": "jail_ashes_of_a_melody",
+   "cs": "opening.meet",
+   "cst": 40.9,
+   "m": "intro2.opening",
+   "step": "meet"
+  },
+  {
+   "cue": "jail_ashes_of_a_melody",
+   "cs": "prisonCell.dolores",
+   "cst": 0,
+   "m": "intro2.prisonCell",
+   "step": "dolores"
+  },
+  {
+   "cue": "jail_ashes_of_a_melody",
+   "cs": "prisonWalk.door",
+   "cst": 0,
+   "m": "intro2.prisonWalk",
+   "step": "door"
+  },
+  {
+   "cue": "jail_ashes_of_a_melody",
+   "cs": "counselor1.interview",
+   "cst": 0,
+   "m": null,
+   "step": null
+  }
+ ],
+ "voice": [
+  {
+   "cs": "opening.meet",
+   "cst": 3.22,
+   "who": "Nico",
+   "text": "That’s not your car.",
+   "d": 1.36,
+   "t": 102575,
+   "lag": 55,
+   "played": 1.36,
+   "cut": false
+  },
+  {
+   "cs": "opening.meet",
+   "cst": 5.42,
+   "who": "Mari",
+   "text": "It’s not yours either.",
+   "d": 1.51,
+   "t": 104771,
+   "lag": 103,
+   "played": 1.51,
+   "cut": false
+  },
+  {
+   "cs": "opening.meet",
+   "cst": 7.52,
+   "who": "Nico",
+   "text": "I’ve been sitting on it two hours. The guy who w",
+   "d": 4.11,
+   "t": 106875,
+   "lag": 468,
+   "played": 5.02,
+   "cut": false
+  },
+  {
+   "cs": "opening.meet",
+   "cst": 13.02,
+   "who": "Mari",
+   "text": "Then you picked a bad night.",
+   "d": 1.62,
+   "t": 112367,
+   "lag": 1388,
+   "played": 1.61,
+   "cut": false
+  },
+  {
+   "cs": "opening.meet",
+   "cst": 14.3,
+   "who": "Mari",
+   "text": "Cops are running plates up on Seventh.",
+   "d": 2.26,
+   "t": 113647,
+   "lag": 134,
+   "played": 2.34,
+   "cut": false
+  },
+  {
+   "cs": "opening.meet",
+   "cst": 18.06,
+   "who": "Nico",
+   "text": "So we’ve got a minute. Maybe.",
+   "d": 2.58,
+   "t": 117410,
+   "lag": 141,
+   "played": 2.79,
+   "cut": false
+  },
+  {
+   "cs": "opening.meet",
+   "cst": 20.99,
+   "who": "Mari",
+   "text": "Then get in, or get out of my way.",
+   "d": 2.78,
+   "t": 120344,
+   "lag": 181,
+   "played": 2.78,
+   "cut": false
+  },
+  {
+   "cs": "opening.meet",
+   "cst": 24.4,
+   "who": "Nico",
+   "text": "You drive like you talk?",
+   "d": 1.67,
+   "t": 123753,
+   "lag": 78,
+   "played": 1.65,
+   "cut": false
+  },
+  {
+   "cs": "opening.meet",
+   "cst": 26.39,
+   "who": "Mari",
+   "text": "Worse.",
+   "d": 0.76,
+   "t": 125745,
+   "lag": 80,
+   "played": 0.77,
+   "cut": false
+  },
+  {
+   "cs": "opening.meet",
+   "cst": 28.6,
+   "who": "Nico",
+   "text": "Nico.",
+   "d": 0.81,
+   "t": 127949,
+   "lag": 135,
+   "played": 0.83,
+   "cut": false
+  },
+  {
+   "cs": "opening.meet",
+   "cst": 29.98,
+   "who": "Mari",
+   "text": "Didn’t ask.",
+   "d": 1.33,
+   "t": 129334,
+   "lag": 98,
+   "played": 1.32,
+   "cut": false
+  },
+  {
+   "cs": "opening.meet",
+   "cst": 32.6,
+   "who": "Mari",
+   "text": "...Mari. Get in.",
+   "d": 2.13,
+   "t": 131954,
+   "lag": 143,
+   "played": 2.11,
+   "cut": false
+  },
+  {
+   "cs": "prisonCell.dolores",
+   "cst": 0.6,
+   "who": "Dolores",
+   "text": "You’re pacing again.",
+   "d": 1.24,
+   "t": 186465,
+   "lag": 29,
+   "played": 1.24,
+   "cut": false
+  },
+  {
+   "cs": "prisonCell.dolores",
+   "cst": 2.7,
+   "who": "Mari",
+   "text": "Couldn’t sleep.",
+   "d": 0.96,
+   "t": 188564,
+   "lag": 9,
+   "played": 0.95,
+   "cut": false
+  },
+  {
+   "cs": "prisonCell.dolores",
+   "cst": 5.4,
+   "who": "Dolores",
+   "text": "Big day. Counselor’s seeing people for the board",
+   "d": 3.51,
+   "t": 191267,
+   "lag": 25,
+   "played": 3.46,
+   "cut": false
+  },
+  {
+   "cs": "prisonCell.dolores",
+   "cst": 9.07,
+   "who": "Mari",
+   "text": "She’ll want the robbery again. Every detail.",
+   "d": 3.62,
+   "t": 194930,
+   "lag": 26,
+   "played": 3.61,
+   "cut": false
+  },
+  {
+   "cs": "prisonCell.dolores",
+   "cst": 12.83,
+   "who": "Dolores",
+   "text": "Then give it to her. Sorry, learned my lesson, g",
+   "d": 4.71,
+   "t": 198696,
+   "lag": 29,
+   "played": 4.66,
+   "cut": false
+  },
+  {
+   "cs": "prisonCell.dolores",
+   "cst": 17.7,
+   "who": "Mari",
+   "text": "And if I don’t have a plan?",
+   "d": 1.39,
+   "t": 203564,
+   "lag": 9,
+   "played": 1.55,
+   "cut": false
+  },
+  {
+   "cs": "prisonCell.dolores",
+   "cst": 19.58,
+   "who": "Dolores",
+   "text": "Baby, nobody does. You just say it like you mean",
+   "d": 3.58,
+   "t": 205447,
+   "lag": 20,
+   "played": 3.59,
+   "cut": false
+  },
+  {
+   "cs": "prisonCell.dolores",
+   "cst": 23.32,
+   "who": "Officer Pratt",
+   "text": "Four-one-one-two-seven. On your feet.",
+   "d": 2.51,
+   "t": 209180,
+   "lag": 20,
+   "played": 2.52,
+   "cut": false
+  },
+  {
+   "cs": "prisonCell.dolores",
+   "cst": 25.98,
+   "who": "Officer Pratt",
+   "text": "Counselor’s waiting. Let’s go.",
+   "d": 1.77,
+   "t": 211845,
+   "lag": 9,
+   "played": 1.78,
+   "cut": false
+  },
+  {
+   "cs": null,
+   "cst": null,
+   "who": "Dolores",
+   "text": "Go on. Don’t keep the lady waiting.",
+   "d": 2.69,
+   "t": 214418,
+   "lag": 5,
+   "played": 2.68,
+   "cut": false
+  },
+  {
+   "cs": null,
+   "cst": null,
+   "who": "Officer Pratt",
+   "text": "Hands where I can see them. Walk the line.",
+   "d": 2.24,
+   "t": 223509,
+   "lag": 70,
+   "played": 2.24,
+   "cut": false
+  },
+  {
+   "cs": null,
+   "cst": null,
+   "who": "Tina",
+   "text": "Bring us back a real coffee, Mari.",
+   "d": 1.87,
+   "t": 225904,
+   "lag": 15,
+   "played": 1.89,
+   "cut": false
+  },
+  {
+   "cs": null,
+   "cst": null,
+   "who": "Keisha",
+   "text": "Look who got called up to see the counselor.",
+   "d": 2.38,
+   "t": 232296,
+   "lag": 10,
+   "played": 2.38,
+   "cut": false
+  },
+  {
+   "cs": "prisonWalk.door",
+   "cst": 0.41,
+   "who": "Officer Pratt",
+   "text": "In. Ten minutes, then I walk you back.",
+   "d": 2.75,
+   "t": 245310,
+   "lag": 11,
+   "played": 2.75,
+   "cut": false
+  },
+  {
+   "cs": "prisonWalk.door",
+   "cst": 3.32,
+   "who": "Mari",
+   "text": "Ten minutes. Sure.",
+   "d": 2.19,
+   "t": 248214,
+   "lag": 40,
+   "played": 2.2,
+   "cut": false
+  },
+  {
+   "cs": "counselor1.interview",
+   "cst": 0.81,
+   "who": "Ms. Harlow",
+   "text": "Sit down, Mari. You’re my first one this morning",
+   "d": 2.36,
+   "t": 253943,
+   "lag": 10,
+   "played": 2.8,
+   "cut": false
+  },
+  {
+   "cs": "counselor1.interview",
+   "cst": 5.91,
+   "who": "Ms. Harlow",
+   "text": "The board meets on the twelfth. With good time, ",
+   "d": 3.61,
+   "t": 259044,
+   "lag": 20,
+   "played": 4.1,
+   "cut": false
+  },
+  {
+   "cs": "counselor1.interview",
+   "cst": 10.21,
+   "who": "Ms. Harlow",
+   "text": "Months early.",
+   "d": 0.98,
+   "t": 263344,
+   "lag": 7,
+   "played": 0.9,
+   "cut": false
+  },
+  {
+   "cs": "counselor1.interview",
+   "cst": 13.41,
+   "who": "Mari",
+   "text": "But.",
+   "d": 0.58,
+   "t": 266542,
+   "lag": 6,
+   "played": 0.57,
+   "cut": false
+  },
+  {
+   "cs": "counselor1.interview",
+   "cst": 15.01,
+   "who": "Ms. Harlow",
+   "text": "They’ll read your arrest report out loud. Then t",
+   "d": 3.37,
+   "t": 268141,
+   "lag": 10,
+   "played": 3.44,
+   "cut": false
+  },
+  {
+   "cs": "counselor1.interview",
+   "cst": 18.81,
+   "who": "Mari",
+   "text": "I know what the report says.",
+   "d": 1.95,
+   "t": 271944,
+   "lag": 9,
+   "played": 1.95,
+   "cut": false
+  },
+  {
+   "cs": "counselor1.interview",
+   "cst": 20.91,
+   "who": "Ms. Harlow",
+   "text": "I don’t want the report. I want it from you. Sta",
+   "d": 3.81,
+   "t": 274043,
+   "lag": 30,
+   "played": 4.76,
+   "cut": false
+  },
+  {
+   "cs": "counselor1.interview",
+   "cst": 25.61,
+   "who": "Mari",
+   "text": "It was hot. I’d been up all night doing the math",
+   "d": 5.83,
+   "t": 278742,
+   "lag": 11,
+   "played": 5.83,
+   "cut": false
+  },
+  {
+   "cs": "counselor1.interview",
+   "cst": 31.59,
+   "who": "Ms. Harlow",
+   "text": "And the loan place?",
+   "d": 0.98,
+   "t": 284727,
+   "lag": 7,
+   "played": 0.98,
+   "cut": false
+  },
+  {
+   "cs": "counselor1.interview",
+   "cst": 33.39,
+   "who": "Mari",
+   "text": "Across from the coffee shop. I passed it every d",
+   "d": 4.21,
+   "t": 286524,
+   "lag": 11,
+   "played": 4.13,
+   "cut": false
+  },
+  {
+   "cs": "counselor1.interview",
+   "cst": 37.74,
+   "who": "Mari",
+   "text": "That morning I didn’t walk past.",
+   "d": 2.18,
+   "t": 290877,
+   "lag": 8,
+   "played": 2.17,
+   "cut": false
+  }
+ ],
+ "lint": [],
+ "ready": [
+  {
+   "label": "mission:intro2.opening",
+   "t": 77559,
+   "waits": {
+    "persons": 0,
+    "assets": 9033,
+    "gpu": 2966,
+    "frames": 1704
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 2,
+   "compile": "done",
+   "uploaded": 104,
+   "pace": {
+    "ok": false,
+    "ms": 1550,
+    "worst": 235
+   },
+   "ms": 13702,
+   "timedOut": false,
+   "ok": false,
+   "n": 1
+  },
+  {
+   "label": "cutscene:opening.meet",
+   "t": 91834,
+   "waits": {
+    "persons": 0,
+    "assets": 7026,
+    "gpu": 77,
+    "frames": 414
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 7,
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 316,
+    "worst": 33
+   },
+   "ms": 7516,
+   "timedOut": false,
+   "ok": true,
+   "n": 2,
+   "after": {
+    "newPrograms": 1,
+    "newTextures": 24,
+    "warmedTiles": 0,
+    "frames": 69,
+    "p50": 28,
+    "max": 49,
+    "over50": 0
+   }
+  },
+  {
+   "label": "mission:intro2.prisonCell",
+   "t": 164891,
+   "waits": {
+    "persons": 0,
+    "assets": 1941,
+    "gpu": 2,
+    "frames": 2424
+   },
+   "missing": [],
+   "pinned": [
+    "p196",
+    "p197",
+    "p199"
+   ],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": false,
+    "ms": 1557,
+    "worst": 328
+   },
+   "ms": 4367,
+   "timedOut": false,
+   "ok": false,
+   "n": 3
+  },
+  {
+   "label": "mission:intro2.prisonCell",
+   "t": 168709,
+   "waits": {
+    "persons": 0,
+    "assets": 7066,
+    "gpu": 558,
+    "frames": 221
+   },
+   "missing": [],
+   "pinned": [
+    "p196",
+    "p197",
+    "p199"
+   ],
+   "hiResLate": [
+    "p197",
+    "p199"
+   ],
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 47,
+   "pace": {
+    "ok": true,
+    "ms": 174,
+    "worst": 24
+   },
+   "ms": 7846,
+   "timedOut": false,
+   "ok": true,
+   "n": 4,
+   "after": {
+    "newPrograms": 2,
+    "newTextures": 0,
+    "warmedTiles": 0,
+    "frames": 117,
+    "p50": 17,
+    "max": 43,
+    "over50": 0
+   }
+  },
+  {
+   "label": "cutscene:prisonCell.dolores",
+   "t": 178491,
+   "waits": {
+    "persons": 0,
+    "assets": 7022,
+    "gpu": 115,
+    "frames": 234
+   },
+   "missing": [],
+   "pinned": [
+    "p196",
+    "p197",
+    "p199"
+   ],
+   "hiResLate": [
+    "p197",
+    "p199"
+   ],
+   "streamLate": 4,
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 175,
+    "worst": 26
+   },
+   "ms": 7371,
+   "timedOut": false,
+   "ok": true,
+   "n": 5,
+   "after": {
+    "newPrograms": 3,
+    "newTextures": -1,
+    "warmedTiles": 0,
+    "frames": 118,
+    "p50": 17,
+    "max": 50,
+    "over50": 0
+   }
+  },
+  {
+   "label": "mission:intro2.prisonWalk",
+   "t": 217851,
+   "waits": {
+    "persons": 0,
+    "assets": 1588,
+    "gpu": 2,
+    "frames": 2744
+   },
+   "missing": [],
+   "pinned": [
+    "p195",
+    "p198"
+   ],
+   "hiResLate": [
+    "p195"
+   ],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": false,
+    "ms": 2410,
+    "worst": 1408
+   },
+   "ms": 4335,
+   "timedOut": false,
+   "ok": false,
+   "n": 6
+  },
+  {
+   "label": "mission:intro2.prisonWalk",
+   "t": 220793,
+   "waits": {
+    "persons": 0,
+    "assets": 2129,
+    "gpu": 278,
+    "frames": 307
+   },
+   "missing": [],
+   "pinned": [
+    "p195",
+    "p198"
+   ],
+   "hiResLate": [
+    "p198"
+   ],
+   "compile": "done",
+   "uploaded": 26,
+   "pace": {
+    "ok": true,
+    "ms": 219,
+    "worst": 32
+   },
+   "ms": 2714,
+   "timedOut": false,
+   "ok": true,
+   "n": 7,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": -5,
+    "warmedTiles": 0,
+    "frames": 118,
+    "p50": 17,
+    "max": 26,
+    "over50": 0
+   }
+  },
+  {
+   "label": "cutscene:prisonWalk.door",
+   "t": 244651,
+   "waits": {
+    "persons": 0,
+    "assets": 0,
+    "gpu": 25,
+    "frames": 223
+   },
+   "missing": [],
+   "pinned": [
+    "p195"
+   ],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 182,
+    "worst": 19
+   },
+   "ms": 248,
+   "timedOut": false,
+   "ok": true,
+   "n": 8,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 5,
+    "warmedTiles": 0,
+    "frames": 119,
+    "p50": 17,
+    "max": 22,
+    "over50": 0
+   }
+  },
+  {
+   "label": "mission:intro2.counselor1",
+   "t": 251224,
+   "waits": {
+    "persons": 0,
+    "assets": 627,
+    "gpu": 26,
+    "frames": 225
+   },
+   "missing": [],
+   "pinned": [
+    "p194"
+   ],
+   "textureSample": [
+    "_Texture",
+    "_Texture",
+    "_Texture"
+   ],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 189,
+    "worst": 19
+   },
+   "ms": 879,
+   "timedOut": false,
+   "ok": true,
+   "n": 9
+  },
+  {
+   "label": "cutscene:counselor1.interview",
+   "t": 252628,
+   "waits": {
+    "persons": 0,
+    "assets": 256,
+    "gpu": 30,
+    "frames": 221
+   },
+   "missing": [],
+   "pinned": [
+    "p194"
+   ],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 24,
+   "pace": {
+    "ok": true,
+    "ms": 180,
+    "worst": 19
+   },
+   "ms": 507,
+   "timedOut": false,
+   "ok": true,
+   "n": 10,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": -1,
+    "warmedTiles": 0,
+    "frames": 120,
+    "p50": 17,
+    "max": 25,
+    "over50": 0
+   }
+  }
+ ],
+ "seconds": 1500
+}

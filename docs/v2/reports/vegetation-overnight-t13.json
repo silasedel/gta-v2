@@ -1,0 +1,63 @@
+{
+ "set": "t13",
+ "when": "2026-11-17T11:53:41.573Z",
+ "runs": {
+  "A": {
+   "rural_road": {
+    "avgMs": 76.07,
+    "p95Ms": 97.6,
+    "calls": 734,
+    "tris": 6768184,
+    "csDraws": 240,
+    "csGenAvg": 0.78,
+    "csGenMax": 72.9,
+    "csRebucket": 1.61,
+    "audit": "{\"trees\":607,\"floating\":4,\"onRoad\":0,\"solid\":0,\"crowded\":11,\"ex\":[[\"float\",\"mangrove\",-1474.7,-2203.2,0.13],[\"float\",\"mangrove\",-1476.1,-2206.6,0.06],[\"float\",\"mangrove\",-1474.9,-2200.3,0.19],[\"float\",\"mangrove\",-1483.4,-2190,0.04]]}"
+   },
+   "rural_air": {
+    "avgMs": 84.18,
+    "p95Ms": 117.6,
+    "calls": 859,
+    "tris": 6724079,
+    "csDraws": 227,
+    "csGenAvg": 0.79,
+    "csGenMax": 72.9,
+    "csRebucket": 1.77,
+    "audit": "{\"trees\":599,\"floating\":4,\"onRoad\":0,\"solid\":0,\"crowded\":12,\"ex\":[[\"float\",\"mangrove\",-1474.7,-2203.2,0.13],[\"float\",\"mangrove\",-1476.1,-2206.6,0.06],[\"float\",\"mangrove\",-1474.9,-2200.3,0.19],[\"float\",\"mangrove\",-1483.4,-2190,0.04]]}"
+   },
+   "mangrove_close": {
+    "avgMs": 36.19,
+    "p95Ms": 43.8,
+    "calls": 347,
+    "tris": 5402722,
+    "csDraws": 108,
+    "csGenAvg": 0.77,
+    "csGenMax": 72.9,
+    "csRebucket": 1.7,
+    "audit": "{\"trees\":294,\"floating\":0,\"onRoad\":0,\"solid\":0,\"crowded\":16,\"ex\":[]}"
+   },
+   "mangrove_air": {
+    "avgMs": 62.66,
+    "p95Ms": 95.5,
+    "calls": 326,
+    "tris": 4361969,
+    "csDraws": 140,
+    "csGenAvg": 0.75,
+    "csGenMax": 72.9,
+    "csRebucket": 1.94,
+    "audit": "{\"trees\":227,\"floating\":0,\"onRoad\":0,\"solid\":0,\"crowded\":7,\"ex\":[]}"
+   },
+   "homestead_street": {
+    "avgMs": 74.48,
+    "p95Ms": 94.8,
+    "calls": 828,
+    "tris": 8197648,
+    "csDraws": 226,
+    "csGenAvg": 0.68,
+    "csGenMax": 72.9,
+    "csRebucket": 1.98,
+    "audit": "{\"trees\":589,\"floating\":0,\"onRoad\":0,\"solid\":0,\"crowded\":17,\"ex\":[]}"
+   }
+  }
+ }
+}

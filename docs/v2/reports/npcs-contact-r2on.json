@@ -1,0 +1,108 @@
+{
+ "tag": "r2on",
+ "variants": {
+  "default": {
+   "downtown": {
+    "frames": 126,
+    "checks": 6380,
+    "inside": 0,
+    "pedHits": 0,
+    "playerHits": 0,
+    "pushes": 0,
+    "insidePer1k": 0,
+    "pedHitsPer1k": 0,
+    "worst": [],
+    "near": 23,
+    "fps": 23
+   },
+   "brickell": {
+    "frames": 179,
+    "checks": 12530,
+    "inside": 0,
+    "pedHits": 692,
+    "playerHits": 0,
+    "pushes": 361,
+    "insidePer1k": 0,
+    "pedHitsPer1k": 55.23,
+    "worst": [],
+    "near": 23,
+    "fps": 25
+   },
+   "keys": {
+    "frames": 164,
+    "checks": 5155,
+    "inside": 86,
+    "pedHits": 0,
+    "playerHits": 0,
+    "pushes": 39,
+    "insidePer1k": 16.68,
+    "pedHitsPer1k": 0,
+    "worst": [
+     [
+      -1116,
+      5492,
+      "walk",
+      "Head"
+     ],
+     [
+      -1115,
+      5492,
+      "walk",
+      "Head"
+     ],
+     [
+      -1115,
+      5492,
+      "walk",
+      "Head"
+     ],
+     [
+      -1115,
+      5492,
+      "walk",
+      "Head"
+     ],
+     [
+      -1115,
+      5492,
+      "walk",
+      "Head"
+     ],
+     [
+      -1115,
+      5493,
+      "walk",
+      "RightHand"
+     ],
+     [
+      -1115,
+      5493,
+      "walk",
+      "Head"
+     ],
+     [
+      -1115,
+      5493,
+      "walk",
+      "RightHand"
+     ],
+     [
+      -1115,
+      5493,
+      "walk",
+      "RightForeArm"
+     ],
+     [
+      -1115,
+      5493,
+      "walk",
+      "Head"
+     ]
+    ],
+    "near": 22,
+    "fps": 30
+   }
+  }
+ },
+ "consoleErrors": []
+}

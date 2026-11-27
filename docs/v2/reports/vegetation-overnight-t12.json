@@ -1,0 +1,30 @@
+{
+ "set": "t12",
+ "when": "2026-11-17T11:26:18.866Z",
+ "runs": {
+  "A": {
+   "airport_air": {
+    "avgMs": 41.41,
+    "p95Ms": 56.5,
+    "calls": 418,
+    "tris": 2405128,
+    "csDraws": 38,
+    "csGenAvg": 0.4,
+    "csGenMax": 12.8,
+    "csRebucket": 0.6,
+    "audit": "{\"trees\":19,\"floating\":0,\"onRoad\":0,\"solid\":0,\"crowded\":0,\"ex\":[]}"
+   },
+   "airport_front": {
+    "avgMs": 37.15,
+    "p95Ms": 40.5,
+    "calls": 376,
+    "tris": 4048425,
+    "csDraws": 41,
+    "csGenAvg": 0.41,
+    "csGenMax": 12.8,
+    "csRebucket": 0.61,
+    "audit": "{\"trees\":19,\"floating\":0,\"onRoad\":0,\"solid\":0,\"crowded\":0,\"ex\":[]}"
+   }
+  }
+ }
+}

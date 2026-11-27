@@ -1,0 +1,62 @@
+{
+ "set": "b1",
+ "when": "2026-11-17T15:32:03.772Z",
+ "runs": {
+  "A": {
+   "nico_top": {
+    "avgMs": 152.21,
+    "p95Ms": 204.8,
+    "calls": 948,
+    "tris": 5822404
+   },
+   "nico_deck": {
+    "avgMs": 16249,
+    "p95Ms": 16249,
+    "calls": 839,
+    "tris": 7789131
+   },
+   "nico_street": {
+    "avgMs": 36.78,
+    "p95Ms": 46.8,
+    "calls": 799,
+    "tris": 7610309
+   },
+   "nico_mass": {
+    "avgMs": 37.87,
+    "p95Ms": 45.7,
+    "calls": 969,
+    "tris": 8207983
+   },
+   "palms_row": {
+    "avgMs": 36.6,
+    "p95Ms": 57.9,
+    "calls": 617,
+    "tris": 4647595
+   },
+   "b_bush_round": {
+    "avgMs": 37.16,
+    "p95Ms": 46.2,
+    "calls": 763,
+    "tris": 5279934
+   },
+   "b_shade_tree": {
+    "avgMs": 68.88,
+    "p95Ms": 141.2,
+    "calls": 670,
+    "tris": 5377778
+   },
+   "res_lawn": {
+    "avgMs": 42.18,
+    "p95Ms": 59,
+    "calls": 1073,
+    "tris": 9604479
+   },
+   "res_lawn_air": {
+    "avgMs": 52.88,
+    "p95Ms": 64.8,
+    "calls": 1157,
+    "tris": 9634639
+   }
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "when": "2026-11-22T02:30:01.006Z",
+ "args": {
+  "missions": "story3.casino",
+  "pick": "jackpot",
+  "tag": "qa22b",
+  "max": "500"
+ },
+ "missions": {
+  "story3.casino": {
+   "steps": [
+    "brief",
+    "enter",
+    "case",
+    "empty",
+    "staff",
+    "vault",
+    "fill",
+    "filling",
+    "dock",
+    "car",
+    "lose",
+    "lockup",
+    "end"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 69577,
+   "seconds": 156,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "ok": true,
+ "forced": [],
+ "seconds": 227
+}

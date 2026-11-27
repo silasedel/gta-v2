@@ -1,0 +1,48 @@
+{
+  "set": "bldperf_off",
+  "when": "2026-11-17T03:37:16.134Z",
+  "shots": {
+    "dt_play": {
+      "avgMs": 44.27,
+      "p95Ms": 57.6,
+      "fps": 22.6,
+      "calls": 489,
+      "tris": 3860396,
+      "pr": 1,
+      "pos": [
+        407.5,
+        0.1,
+        -109.7
+      ]
+    },
+    "beach_play": {
+      "avgMs": 54.09,
+      "p95Ms": 78.9,
+      "fps": 18.5,
+      "calls": 572,
+      "tris": 3169171,
+      "pr": 1,
+      "pos": [
+        2331.4,
+        1.1,
+        -660.1
+      ]
+    },
+    "clew_play": {
+      "avgMs": 48.82,
+      "p95Ms": 72.9,
+      "fps": 20.5,
+      "calls": 606,
+      "tris": 3666640,
+      "pr": 1,
+      "pos": [
+        -1540,
+        0.1,
+        -2805
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

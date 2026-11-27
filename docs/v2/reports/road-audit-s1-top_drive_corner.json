@@ -1,0 +1,111 @@
+{
+ "set": "s1",
+ "when": "2026-11-17T03:37:57.929Z",
+ "junctions": {
+  "resT": {
+   "node": 5,
+   "x": -2057,
+   "z": -6347.700000000001,
+   "zone": "residential",
+   "dist": "Okeechobee",
+   "kinds": "tertiary,tertiary,tertiary",
+   "views": {
+    "top": {
+     "avgMs": 39.54,
+     "med": 37.2,
+     "calls": 347,
+     "tris": 3357576,
+     "nearTiles": 9,
+     "meshesPerTile": 6.3
+    },
+    "drive": {
+     "avgMs": 54.02,
+     "med": 50.8,
+     "calls": 673,
+     "tris": 4503468,
+     "nearTiles": 10,
+     "meshesPerTile": 5.8
+    },
+    "corner": {
+     "avgMs": 50.61,
+     "med": 47.2,
+     "calls": 586,
+     "tris": 4131850,
+     "nearTiles": 10,
+     "meshesPerTile": 5.8
+    }
+   }
+  },
+  "keysLane": {
+   "node": 2133,
+   "x": -652.6,
+   "z": 5162.6,
+   "zone": "residential",
+   "dist": "Key Largo",
+   "kinds": "residential,residential,residential",
+   "views": {
+    "top": {
+     "avgMs": 19.17,
+     "med": 18.6,
+     "calls": 258,
+     "tris": 3230862,
+     "nearTiles": 9,
+     "meshesPerTile": 7.1
+    },
+    "drive": {
+     "avgMs": 17.61,
+     "med": 17.1,
+     "calls": 809,
+     "tris": 4260400,
+     "nearTiles": 10,
+     "meshesPerTile": 6.4
+    },
+    "corner": {
+     "avgMs": 16.62,
+     "med": 16.8,
+     "calls": 356,
+     "tris": 3312596,
+     "nearTiles": 10,
+     "meshesPerTile": 6.4
+    }
+   }
+  },
+  "urbanT": {
+   "node": 146,
+   "x": -5514.6,
+   "z": -3967.4,
+   "zone": "commercial",
+   "dist": "Fort Myers",
+   "kinds": "primary,tertiary,tertiary",
+   "views": {
+    "top": {
+     "avgMs": 16.69,
+     "med": 16.9,
+     "calls": 270,
+     "tris": 3007491,
+     "nearTiles": 10,
+     "meshesPerTile": 6.9
+    },
+    "drive": {
+     "avgMs": 16.69,
+     "med": 16.7,
+     "calls": 497,
+     "tris": 3226876,
+     "nearTiles": 10,
+     "meshesPerTile": 6.9
+    },
+    "corner": {
+     "avgMs": 16.63,
+     "med": 16.4,
+     "calls": 358,
+     "tris": 3215862,
+     "nearTiles": 10,
+     "meshesPerTile": 6.9
+    }
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

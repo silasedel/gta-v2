@@ -1,0 +1,82 @@
+{
+ "set": "h1",
+ "when": "2026-11-17T21:48:35.681Z",
+ "runs": {
+  "A": {
+   "u_planter_12h5": {
+    "avgMs": 115.52,
+    "p95Ms": 171.9,
+    "calls": 952,
+    "tris": 9458158
+   },
+   "u_frond_12h5": {
+    "avgMs": 47.88,
+    "p95Ms": 63.2,
+    "calls": 867,
+    "tris": 8924632
+   },
+   "u_hedge_12h5": {
+    "avgMs": 52.61,
+    "p95Ms": 71.7,
+    "calls": 878,
+    "tris": 8248573
+   },
+   "u_planter_16": {
+    "avgMs": 54.71,
+    "p95Ms": 66.6,
+    "calls": 959,
+    "tris": 9365765
+   },
+   "u_frond_16": {
+    "avgMs": 58.22,
+    "p95Ms": 69,
+    "calls": 886,
+    "tris": 9233552
+   },
+   "t_trunks": {
+    "avgMs": 58.27,
+    "p95Ms": 68.7,
+    "calls": 1205,
+    "tris": 9481665
+   }
+  },
+  "B": {
+   "u_planter_12h5": {
+    "avgMs": 128.44,
+    "p95Ms": 411.8,
+    "calls": 846,
+    "tris": 8292643
+   },
+   "u_frond_12h5": {
+    "avgMs": 50.5,
+    "p95Ms": 64.2,
+    "calls": 878,
+    "tris": 8828260
+   },
+   "u_hedge_12h5": {
+    "avgMs": 43.28,
+    "p95Ms": 60.9,
+    "calls": 888,
+    "tris": 8426523
+   },
+   "u_planter_16": {
+    "avgMs": 42.89,
+    "p95Ms": 58,
+    "calls": 929,
+    "tris": 8883266
+   },
+   "u_frond_16": {
+    "avgMs": 38.47,
+    "p95Ms": 48.9,
+    "calls": 807,
+    "tris": 8370603
+   },
+   "t_trunks": {
+    "avgMs": 55.39,
+    "p95Ms": 71.9,
+    "calls": 1052,
+    "tris": 9179820
+   }
+  }
+ }
+}

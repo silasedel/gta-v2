@@ -1,0 +1,8 @@
+{
+ "tolM": 16.0,
+ "recall": 0.9721,
+ "precision": 0.984,
+ "mapRoadPx": 35313,
+ "gameRoadPx": 42507,
+ "build": "b20261116-181732/"
+}

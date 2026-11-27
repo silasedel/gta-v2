@@ -1,0 +1,223 @@
+{
+ "perCall": {
+  "peds": 145758,
+  "people": 77672,
+  "calls": 148,
+  "pedsMedian": 133712,
+  "pedsP90": 158740,
+  "peopleMedian": 40660,
+  "peopleP90": 147456
+ },
+ "live": {
+  "near": 34,
+  "crowd": 94
+ },
+ "top": [
+  [
+   "peds | update src/npc/arch/character.js:557",
+   10705260
+  ],
+  [
+   "other | update src/npc/arch/character.js:557",
+   5840428
+  ],
+  [
+   "other | update src/npc/arch/character.js:557 <- _update",
+   5492028
+  ],
+  [
+   "peds | update src/npc/arch/character.js:557 <- _update",
+   1745868
+  ],
+  [
+   "crowd | updateCrowd src/npc/people.v2.js:1750",
+   1563340
+  ],
+  [
+   "peds | update src/npc/peds.js:2899",
+   1462696
+  ],
+  [
+   "other | sandPoint src/npc/peds.js:834 <- nearestEdge",
+   1369000
+  ],
+  [
+   "peds | fillSpace src/npc/peds.js:2749",
+   1249068
+  ],
+  [
+   "crowd | bakePerson src/npc/people/farCrowd.js:175 <- _update",
+   1191720
+  ],
+  [
+   "other | ch.update src/npc/seat.js:1042 <- update",
+   1024772
+  ],
+  [
+   "other | promUpdate src/npc/arch/arch.v2.js:338",
+   836352
+  ],
+  [
+   "crowd | laneOff src/npc/peds.js:306 <- nearestEdge",
+   824628
+  ],
+  [
+   "peds | sandPoint src/npc/peds.js:834 <- nearestEdge",
+   804504
+  ],
+  [
+   "crowd | (anon) src/npc/people/farCrowd.js:269 <- _bindAction",
+   803948
+  ],
+  [
+   "crowd | navStep src/npc/peds.js:615",
+   757056
+  ],
+  [
+   "other | ch.update src/npc/seat.js:1042 <- _update",
+   713796
+  ],
+  [
+   "other | shareClips src/npc/people/lib.js:169 <- generateUUID",
+   640808
+  ],
+  [
+   "crowd | bakePerson src/npc/people/farCrowd.js:175 <- keys",
+   546184
+  ],
+  [
+   "other | update src/npc/arch/character.js:557 <- slerpFlat",
+   545904
+  ],
+  [
+   "other | (anon) src/npc/people.v2.js:2091",
+   535588
+  ],
+  [
+   "other | (anon) src/npc/people/lib.js:80 <- calculateInverses",
+   519884
+  ],
+  [
+   "other | ch.update src/npc/seat.js:1042 <- getObjectByProperty",
+   502512
+  ],
+  [
+   "peds | fillSpace src/npc/peds.js:2749 <- set",
+   456560
+  ],
+  [
+   "other | J.update src/npc/people/jiggle.js:166 <- S.step",
+   455268
+  ],
+  [
+   "other | scene.onBeforeRender src/npc/talk.js:722 <- cullPools",
+   443596
+  ],
+  [
+   "other | (anon) src/npc/people/cast.js:455",
+   360684
+  ],
+  [
+   "other | createDriver src/npc/people/cast.js:594",
+   348884
+  ],
+  [
+   "other | pickStrict src/npc/people/cast.js:396",
+   313384
+  ],
+  [
+   "other | shareClips src/npc/people/lib.js:169",
+   309748
+  ],
+  [
+   "other | shareClips src/npc/people/lib.js:169 <- map",
+   300340
+  ],
+  [
+   "other | scene.onBeforeRender src/npc/talk.js:722 <- fit",
+   299904
+  ],
+  [
+   "peds | navStep src/npc/peds.js:615",
+   266772
+  ],
+  [
+   "crowd | (anon) src/npc/people/farCrowd.js:269 <- exec",
+   266764
+  ],
+  [
+   "other | nearestTalkable src/npc/talk.js:755",
+   266244
+  ],
+  [
+   "peds | separate src/npc/peds.js:2558",
+   254804
+  ],
+  [
+   "other | ch.update src/npc/seat.js:1042 <- bone",
+   247140
+  ],
+  [
+   "other | ch.update src/npc/seat.js:1042 <- (anon)",
+   243084
+  ],
+  [
+   "crowd | relod src/npc/people/farCrowd.js:587",
+   218364
+  ],
+  [
+   "other | ch.update src/npc/seat.js:1042 <- applyBoneTransform",
+   215268
+  ],
+  [
+   "other | sandPoint src/npc/peds.js:834 <- hypot",
+   207036
+  ],
+  [
+   "other | createDriver src/npc/people/cast.js:594 <- add",
+   201000
+  ],
+  [
+   "other | lookOf src/npc/people/casting.js:259",
+   200620
+  ],
+  [
+   "other | ch.update src/npc/seat.js:1042 <- sort",
+   191264
+  ],
+  [
+   "peds | update src/npc/arch/character.js:557 <- slerpFlat",
+   189528
+  ],
+  [
+   "crowd | (anon) src/npc/people/farCrowd.js:269 <- InterpolantFactoryMethodLinear",
+   155040
+  ],
+  [
+   "crowd | updateCrowd src/npc/people.v2.js:1750 <- hypot",
+   149352
+  ],
+  [
+   "other | scene.onBeforeRender src/npc/talk.js:722",
+   146828
+  ],
+  [
+   "other | (anon) src/npc/people/lib.js:177 <- slice",
+   143300
+  ],
+  [
+   "other | scene.onBeforeRender src/npc/talk.js:722 <- hide",
+   139196
+  ],
+  [
+   "other | ch.update src/npc/seat.js:1042 <- _Vector3",
+   136512
+  ]
+ ],
+ "tierBytesPerSecond": {
+  "peds": 3144599,
+  "crowd": 1335593,
+  "other": 4465423
+ },
+ "npcBytes": 53673692
+}

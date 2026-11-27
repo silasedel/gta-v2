@@ -13,7 +13,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../..',
+);
 const SHOTS = path.join(ROOT, 'docs/v2/shots/desktop');
 const mode = process.argv[2];
 const argv = process.argv.slice(3);
@@ -84,8 +87,12 @@ function childPid(parentPid, match) {
 async function connectPage(port, urlPrefix, seconds) {
   for (let i = 0; i < seconds * 4; i++) {
     try {
-      const list = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
-      const pg = list.find((t) => t.type === 'page' && t.url.startsWith(urlPrefix));
+      const list = await (
+        await fetch(`http://127.0.0.1:${port}/json/list`)
+      ).json();
+      const pg = list.find(
+        (t) => t.type === 'page' && t.url.startsWith(urlPrefix),
+      );
       if (pg) {
         const ws = new WebSocket(pg.webSocketDebuggerUrl);
         await new Promise((res, rej) => {
@@ -115,7 +122,11 @@ function cdpApi(ws) {
     }
     if (d.method === 'Runtime.exceptionThrown') {
       errors.push(
-        'EXC ' + String(d.params.exceptionDetails?.exception?.description || '').slice(0, 300),
+        'EXC ' +
+          String(d.params.exceptionDetails?.exception?.description || '').slice(
+            0,
+            300,
+          ),
       );
     }
   };
@@ -136,7 +147,9 @@ function cdpApi(ws) {
       });
       if (r.result?.exceptionDetails) {
         throw new Error(
-          String(r.result.exceptionDetails.exception?.description || 'eval failed').slice(0, 400),
+          String(
+            r.result.exceptionDetails.exception?.description || 'eval failed',
+          ).slice(0, 400),
         );
       }
       return r.result?.result?.value;
@@ -237,7 +250,8 @@ async function key(b, code, down) {
     type: down ? 'keyDown' : 'keyUp',
     code,
     key: code === 'ShiftLeft' ? 'Shift' : k,
-    windowsVirtualKeyCode: code === 'ShiftLeft' ? 16 : k.toUpperCase().charCodeAt(0),
+    windowsVirtualKeyCode:
+      code === 'ShiftLeft' ? 16 : k.toUpperCase().charCodeAt(0),
   });
 }
 
@@ -266,9 +280,13 @@ async function protocol(b, label, rootPidFn) {
     })(),
     webgpu: !!navigator.gpu,
   })`);
-  await b.eval(`dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter', key: 'Enter' })); 1`);
+  await b.eval(
+    `dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter', key: 'Enter' })); 1`,
+  );
   await sleep(500);
-  await b.eval(`dispatchEvent(new KeyboardEvent('keyup', { code: 'Enter', key: 'Enter' })); 1`);
+  await b.eval(
+    `dispatchEvent(new KeyboardEvent('keyup', { code: 'Enter', key: 'Enter' })); 1`,
+  );
   await b.eval(INSTALL_RECORDER);
   await sleep(1500);
   // Driven runs have no real pointer lock, so the HUD's lock-loss pause would hold the game on the
@@ -311,11 +329,16 @@ async function protocol(b, label, rootPidFn) {
   await key(b, 'KeyW', true);
   while (Date.now() < moveEnd) {
     const elapsed = Date.now() - moveStart;
-    const want = Math.min(route.length - 1, Math.floor((elapsed / half) * route.length));
+    const want = Math.min(
+      route.length - 1,
+      Math.floor((elapsed / half) * route.length),
+    );
     if (want !== leg) {
       leg = want;
       const [x, z] = route[leg];
-      await b.eval(`game.teleport(${x}, null, ${z}, ${(leg * 1.3).toFixed(2)}); 1`);
+      await b.eval(
+        `game.teleport(${x}, null, ${z}, ${(leg * 1.3).toFixed(2)}); 1`,
+      );
     }
     await key(b, 'ShiftLeft', true);
     await sleep(3000);
@@ -356,7 +379,10 @@ async function protocol(b, label, rootPidFn) {
 }
 
 function save(res) {
-  const out = path.join(ROOT, `docs/v2/reports/desktop-measure-${res.mode}.json`);
+  const out = path.join(
+    ROOT,
+    `docs/v2/reports/desktop-measure-${res.mode}.json`,
+  );
   fs.writeFileSync(out, JSON.stringify(res, null, 1));
   const brief = {
     mode: res.mode,
@@ -373,7 +399,10 @@ function save(res) {
 if (mode === 'app') {
   const bin = opt(
     'bin',
-    path.join(ROOT, 'desktop/dist/mac-arm64/Southline.app/Contents/MacOS/Southline'),
+    path.join(
+      ROOT,
+      'desktop/dist/mac-arm64/Southline.app/Contents/MacOS/Southline',
+    ),
   );
   const port = Number(opt('port', '9411'));
   if (port <= 9400 || port === 9222 || port === 9333) {
@@ -418,19 +447,22 @@ if (mode === 'app') {
 } else if (mode === 'chrome') {
   const { withBrowser } = await import(path.join(ROOT, 'tools/v2/browser.mjs'));
   const url = opt('url', 'http://127.0.0.1:5311/?mute');
-  await withBrowser({ width: WIDTH, height: HEIGHT, maxSeconds: MINUTES * 60 + 400 }, async (b) => {
-    const rootPid = () => childPid(process.pid, 'Google Chrome');
-    // Same pixel density as the app on this Retina Mac.
-    await b.send('Emulation.setDeviceMetricsOverride', {
-      width: WIDTH,
-      height: HEIGHT,
-      deviceScaleFactor: 2,
-      mobile: false,
-    });
-    await b.goto(url);
-    const res = await protocol(b, 'chrome', rootPid);
-    save(res);
-  });
+  await withBrowser(
+    { width: WIDTH, height: HEIGHT, maxSeconds: MINUTES * 60 + 400 },
+    async (b) => {
+      const rootPid = () => childPid(process.pid, 'Google Chrome');
+      // Same pixel density as the app on this Retina Mac.
+      await b.send('Emulation.setDeviceMetricsOverride', {
+        width: WIDTH,
+        height: HEIGHT,
+        deviceScaleFactor: 2,
+        mobile: false,
+      });
+      await b.goto(url);
+      const res = await protocol(b, 'chrome', rootPid);
+      save(res);
+    },
+  );
 } else {
   console.log('usage: measure.mjs app|chrome [--minutes 5]');
   process.exit(1);

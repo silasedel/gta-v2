@@ -1,0 +1,29 @@
+{
+ "tag": "new",
+ "q": "",
+ "at": [
+  0,
+  1760
+ ],
+ "street": {
+  "ms": 98.6,
+  "calls": 602,
+  "tris": 4759527,
+  "vegInst": 3639,
+  "farInst": 0
+ },
+ "street2": {
+  "ms": 68,
+  "calls": 561,
+  "tris": 4824953,
+  "vegInst": 4189,
+  "farInst": 0
+ },
+ "lookback": {
+  "ms": 75.2,
+  "calls": 766,
+  "tris": 7428150,
+  "vegInst": 1934,
+  "farInst": 1160
+ }
+}

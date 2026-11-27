@@ -1,0 +1,1382 @@
+{
+ "set": "before_prof",
+ "when": "2026-11-17T06:45:23.638Z",
+ "profSelf": [
+  "  7460 ms  onFirstUse deps/chunk-UG26MVNH.js:12196",
+  "  6108 ms  texSubImage2D deps/chunk-UG26MVNH.js:14247",
+  "  1223 ms  at miami/data.js:43",
+  "   845 ms  WebGLProgram.isReady deps/chunk-UG26MVNH.js:12254",
+  "   748 ms  createElevated miami/elevated.js:14",
+  "   723 ms  vid body/body.js:89",
+  "   708 ms  buildNetwork elevated/network.js:26",
+  "   637 ms  (garbage collector) :0",
+  "   561 ms  tileHeight arch/materials.js:43",
+  "   518 ms  solveChain elevated/network.js:254",
+  "   500 ms  loadArray city/pbr.js:58",
+  "   482 ms  texSubImage3D deps/chunk-UG26MVNH.js:14254",
+  "   360 ms  pixels city/pbr.js:51",
+  "   355 ms  multiplyMatrices deps/chunk-UG26MVNH.js:3768",
+  "   352 ms  sliverLand miami/data.js:127",
+  "   348 ms  valueNoise arch/materials.js:83",
+  "   340 ms  v body/body.js:73",
+  "   327 ms  (anon) arch/materials.js:82",
+  "   322 ms  getX deps/chunk-UG26MVNH.js:6283",
+  "   305 ms  grimeTexture model/materials.js:13",
+  "   290 ms  replaceLightNums deps/chunk-UG26MVNH.js:11777",
+  "   290 ms  WebGLShader deps/chunk-UG26MVNH.js:11644",
+  "   276 ms  getZ deps/chunk-UG26MVNH.js:6303",
+  "   274 ms  mergeBucketsGen houses/houses.v2.js:41",
+  "   259 ms  grid body/body.js:84",
+  "   246 ms  fromBufferAttribute deps/chunk-UG26MVNH.js:2789",
+  "   234 ms  m vegetation/textures.js:22",
+  "   218 ms  getY deps/chunk-UG26MVNH.js:6293",
+  "   200 ms  nearestSeg miami/data.js:276",
+  "   190 ms  geo nicoHouse/kit.js:337",
+  "   188 ms  vnoise signs/util.js:34",
+  "   158 ms  barkAtlas vegetation/textures.js:94",
+  "   155 ms  normalFromHeight boats/materials.js:23",
+  "   155 ms  (anon) boats/materials.js:18",
+  "   152 ms  grab city/pbr.js:100",
+  "   147 ms  Float32BufferAttribute deps/chunk-UG26MVNH.js:6496",
+  "   145 ms  applyBoneTransform deps/chunk-UG26MVNH.js:19278",
+  "   144 ms  convertBufferAttribute deps/chunk-UG26MVNH.js:6901",
+  "   135 ms  applyMatrix4 deps/chunk-UG26MVNH.js:2549",
+  "   134 ms  fbm vegetation/textures.js:26"
+ ],
+ "profIncl": [
+  " 11135 ms  boot src/main.js:54",
+  " 10739 ms  WebGLRenderer.render deps/chunk-UG26MVNH.js:17646",
+  " 10097 ms  renderScene deps/chunk-UG26MVNH.js:17791",
+  " 10096 ms  renderObjects deps/chunk-UG26MVNH.js:17870",
+  " 10091 ms  renderObject deps/chunk-UG26MVNH.js:17883",
+  " 10076 ms  WebGLRenderer.renderBufferDirect deps/chunk-UG26MVNH.js:17454",
+  "  9973 ms  setProgram deps/chunk-UG26MVNH.js:17990",
+  "  8551 ms  createVehicles vehicles/vehicles.js:27",
+  "  8351 ms  createMiamiCity miami/city.js:30",
+  "  7562 ms  WebGLProgram.getUniforms deps/chunk-UG26MVNH.js:12240",
+  "  7557 ms  onFirstUse deps/chunk-UG26MVNH.js:12196",
+  "  7334 ms  r.render render/detailCull.v2.js:43",
+  "  7306 ms  renderImpl render/post.js:628",
+  "  7306 ms  render render/post.js:623",
+  "  7306 ms  post.render menu/cinema.js:189",
+  "  7303 ms  render deps/three_addons_postprocessing_EffectComposer__js.js:128",
+  "  7211 ms  renderPass.render render/post.js:68",
+  "  7211 ms  rp.render menu/cinema.js:149",
+  "  7199 ms  render deps/three_addons_postprocessing_RenderPass__js.js:22",
+  "  6613 ms  uploadTexture deps/chunk-UG26MVNH.js:14969",
+  "  6146 ms  setTexture2D deps/chunk-UG26MVNH.js:14845",
+  "  6108 ms  texSubImage2D deps/chunk-UG26MVNH.js:14247",
+  "  5027 ms  traverse deps/chunk-UG26MVNH.js:4740",
+  "  4765 ms  WebGLRenderer.initTexture deps/chunk-UG26MVNH.js:18520",
+  "  3915 ms  prebuild vehicles/carModel2.js:278",
+  "  3778 ms  warmup vehicles/vehicles.js:1812",
+  "  3651 ms  buildBodyGeo body/body.js:511",
+  "  3626 ms  (anon) vehicles/vehicles.js:1831",
+  "  3038 ms  createElevated miami/elevated.js:14",
+  "  2264 ms  pump render/perfGuards.v2.js:307",
+  "  2251 ms  frame src/main.js:826",
+  "  2250 ms  buildNetwork elevated/network.js:26",
+  "  1933 ms  upload deps/chunk-UG26MVNH.js:11627",
+  "  1756 ms  surfCode miami/data.js:162",
+  "  1697 ms  (anon) vegetation/vegetation.v2.js:64",
+  "  1482 ms  update vegetation/countryside.js:368",
+  "  1459 ms  work vegetation/countryside.js:325",
+  "  1414 ms  update npc/peds.js:766",
+  "  1386 ms  setValueT1 deps/chunk-UG26MVNH.js:11291",
+  "  1365 ms  getChar npc/peds.js:263",
+  "  1357 ms  makeBodyMaterial arch/materials.js:141",
+  "  1357 ms  createNpc arch/character.js:53",
+  "  1357 ms  createPed arch/arch.v2.js:67",
+  "  1353 ms  microAtlas arch/materials.js:103",
+  "  1347 ms  grid body/body.js:84",
+  "  1343 ms  tileHeight arch/materials.js:43",
+  "  1289 ms  buildNicoHouse nicoHouse/index.js:20",
+  "  1223 ms  at miami/data.js:43",
+  "  1182 ms  createMaterials miami/materials.js:40",
+  "  1122 ms  getProgram deps/chunk-UG26MVNH.js:17901",
+  "  1111 ms  loadArray city/pbr.js:58",
+  "  1106 ms  sliverLand miami/data.js:127",
+  "  1063 ms  isWater miami/data.js:400",
+  "   975 ms  buildCar vehicles/carModel2.js:130",
+  "   944 ms  buildClipsFor player/characterModel.js:215",
+  "   941 ms  retarget player/characterModel.js:90",
+  "   939 ms  makeVegMaterial vegetation/materials.js:156",
+  "   934 ms  sharedVegMaterials vegetation/materials.js:179",
+  "   932 ms  safe src/main.js:49",
+  "   932 ms  createVehicle vehicles/vehicles.js:221",
+  "   926 ms  gridOf vegetation/countryside.js:271",
+  "   891 ms  genShrubs vegetation/countryside.js:280",
+  "   888 ms  vid body/body.js:89",
+  "   873 ms  acquireProgram deps/chunk-UG26MVNH.js:12764",
+  "   863 ms  WebGLProgram deps/chunk-UG26MVNH.js:11903",
+  "   860 ms  barkAtlas vegetation/textures.js:94",
+  "   852 ms  checkMaterialsReady deps/chunk-UG26MVNH.js:17605",
+  "   850 ms  (anon) deps/chunk-UG26MVNH.js:17606",
+  "   845 ms  WebGLProgram.isReady deps/chunk-UG26MVNH.js:12254",
+  "   797 ms  preloadCharacters player/characterModel.js:450",
+  "   789 ms  WebGLRenderer.compile deps/chunk-UG26MVNH.js:17555",
+  "   774 ms  (anon) deps/chunk-UG26MVNH.js:17580",
+  "   772 ms  prepareMaterial deps/chunk-UG26MVNH.js:17542",
+  "   766 ms  swimDepthAt miami/data.js:196",
+  "   766 ms  seabedDepthAt miami/data.js:922",
+  "   766 ms  seabed elevated/network.js:30",
+  "   764 ms  minDepthAt miami/data.js:183",
+  "   739 ms  fromBufferAttribute deps/chunk-UG26MVNH.js:2789",
+  "   723 ms  getVertexPosition deps/chunk-UG26MVNH.js:19236",
+  "   706 ms  update miami/stream.js:44",
+  "   662 ms  createInteriors interiors/index.js:11",
+  "   642 ms  wheelGeometry body/wheel.js:48",
+  "   637 ms  (garbage collector) :0",
+  "   635 ms  barkSample vegetation/textures.js:31",
+  "   612 ms  solveChain elevated/network.js:254",
+  "   589 ms  initV2 keysSign/keysSign.v2.js:42",
+  "   588 ms  addCabin body/body.js:1113",
+  "   579 ms  projectObject deps/chunk-UG26MVNH.js:17733",
+  "   579 ms  buildKeysSign keysSign/keysSign.js:83",
+  "   578 ms  applyMatrix4 deps/chunk-UG26MVNH.js:6572",
+  "   561 ms  ensureHuman player/characterModel.js:282",
+  "   559 ms  applyBoneTransform deps/chunk-UG26MVNH.js:19278",
+  "   556 ms  (anon) player/characterModel.js:116",
+  "   531 ms  fbm vegetation/textures.js:26",
+  "   526 ms  update vehicles/boats.js:882",
+  "   526 ms  updateAll vehicles/vehicles.js:1859",
+  "   522 ms  buildBoatSteps boats/catalog.js:40",
+  "   522 ms  upgradeStep vehicles/boats.js:328",
+  "   517 ms  addSides body/body.js:1026",
+  "   517 ms  materials keysSign/keysSign.js:47",
+  "   515 ms  surface keysSign/keysSign.js:32",
+  "   492 ms  heightAt terrain/terrain.js:181",
+  "   490 ms  RoundedBoxGeometry deps/three_addons_geometries_RoundedBoxGeometry__js.js:25",
+  "   485 ms  setTexture2DArray deps/chunk-UG26MVNH.js:14861",
+  "   485 ms  setValueT2DArray1 deps/chunk-UG26MVNH.js:11325",
+  "   482 ms  texSubImage3D deps/chunk-UG26MVNH.js:14254",
+  "   465 ms  wheelGeos model/wheels.js:157",
+  "   462 ms  trySpecials vehicles/vehicles.js:1182",
+  "   457 ms  rbox body/body.js:503",
+  "   452 ms  initV2 houses/houses.v2.js:22",
+  "   441 ms  loadOne vegetation/models.js:63",
+  "   441 ms  biomeOf vegetation/countryside.js:70",
+  "   439 ms  bakeImpostor vegetation/field.js:18",
+  "   439 ms  initV2 dressing/dressing.v2.js:42",
+  "   436 ms  (anon) houses/houses.v2.js:97",
+  "   436 ms  addCluster houses/houses.v2.js:90",
+  "   432 ms  cellular arch/materials.js:93",
+  "   413 ms  placeTrees vegetation/countryside.js:89",
+  "   409 ms  buildRimGeo model/wheels.js:109",
+  "   408 ms  mergeClusterGen houses/houses.v2.js:72"
+ ],
+ "wallMs": 45153,
+ "readyMs": 41582,
+ "stages": [
+  [
+   "rapier",
+   668,
+   17
+  ],
+  [
+   "env",
+   766,
+   65
+  ],
+  [
+   "miami",
+   831,
+   11705
+  ],
+  [
+   "chars",
+   12535,
+   1859
+  ],
+  [
+   "playerModel",
+   14395,
+   66
+  ],
+  [
+   "vehicles",
+   14461,
+   6870
+  ],
+  [
+   "peds",
+   21332,
+   1
+  ],
+  [
+   "interiors",
+   21333,
+   913
+  ],
+  [
+   "gameplay",
+   22246,
+   320
+  ],
+  [
+   "hud",
+   22565,
+   14
+  ],
+  [
+   "post",
+   22580,
+   8
+  ],
+  [
+   "v2:./audio/passed.v2.js",
+   22589,
+   83
+  ],
+  [
+   "v2:./design/design.v2.js",
+   22672,
+   247
+  ],
+  [
+   "v2:./fx/fire.v2.js",
+   22919,
+   16
+  ],
+  [
+   "v2:./fx/footprints.v2.js",
+   22935,
+   8
+  ],
+  [
+   "v2:./gameplay/business/business.v2.js",
+   22944,
+   7
+  ],
+  [
+   "v2:./gameplay/gangs/gangs.v2.js",
+   22951,
+   12
+  ],
+  [
+   "v2:./jobs/jobs.v2.js",
+   22963,
+   6
+  ],
+  [
+   "v2:./net/mp.v2.js",
+   22969,
+   3
+  ],
+  [
+   "v2:./npc/arch/arch.v2.js",
+   22972,
+   21
+  ],
+  [
+   "v2:./npc/people.v2.js",
+   22992,
+   29
+  ],
+  [
+   "v2:./player/nico.v2.js",
+   23021,
+   4
+  ],
+  [
+   "v2:./render/contextGuard.v2.js",
+   23025,
+   2
+  ],
+  [
+   "v2:./render/detailCull.v2.js",
+   23027,
+   2
+  ],
+  [
+   "v2:./render/drawOrder.v2.js",
+   23030,
+   2
+  ],
+  [
+   "v2:./render/perfGuards.v2.js",
+   23032,
+   4
+  ],
+  [
+   "v2:./render/quality.v2.js",
+   23036,
+   4
+  ],
+  [
+   "v2:./render/warmup.v2.js",
+   23039,
+   2
+  ],
+  [
+   "v2:./systems/systems.v2.js",
+   23041,
+   38
+  ],
+  [
+   "v2:./ui/menu/frontend.v2.js",
+   23079,
+   51
+  ],
+  [
+   "v2:./ui/menu/intros.v2.js",
+   23130,
+   7
+  ],
+  [
+   "v2:./vehicles/envlink.v2.js",
+   23137,
+   1
+  ],
+  [
+   "v2:./vehicles/hero/hero.v2.js",
+   23138,
+   1
+  ],
+  [
+   "v2:./world/dressing/dressing.v2.js",
+   23140,
+   11
+  ],
+  [
+   "v2:./world/env/weather.v2.js",
+   23150,
+   6
+  ],
+  [
+   "v2:./world/ground/beach.v2.js",
+   23157,
+   2
+  ],
+  [
+   "v2:./world/ground/sand.v2.js",
+   23159,
+   2
+  ],
+  [
+   "v2:./world/setpieces/houses/houses.v2.js",
+   23161,
+   22
+  ],
+  [
+   "v2:./world/setpieces/keysBar/keysBar.v2.js",
+   23183,
+   35
+  ],
+  [
+   "v2:./world/setpieces/keysSign/keysSign.v2.js",
+   23218,
+   11
+  ],
+  [
+   "v2:./world/setpieces/nicoHouse/nicoHouse.v2.js",
+   23229,
+   149
+  ],
+  [
+   "v2:./world/setpieces/towns/towns.v2.js",
+   23379,
+   24
+  ],
+  [
+   "v2:./world/signs/regulatory.v2.js",
+   23403,
+   4
+  ],
+  [
+   "v2:./world/signs/signs.v2.js",
+   23406,
+   4
+  ],
+  [
+   "v2:./world/vegetation/vegetation.v2.js",
+   23410,
+   3
+  ],
+  [
+   "init:render/detailCull.v2.js",
+   23414,
+   0
+  ],
+  [
+   "init:render/perfGuards.v2.js",
+   23414,
+   2
+  ],
+  [
+   "init:render/contextGuard.v2.js",
+   23416,
+   0
+  ],
+  [
+   "init:render/drawOrder.v2.js",
+   23417,
+   0
+  ],
+  [
+   "init:systems/systems.v2.js",
+   23417,
+   8
+  ],
+  [
+   "init:render/quality.v2.js",
+   23425,
+   2
+  ],
+  [
+   "init:world/env/weather.v2.js",
+   23427,
+   3
+  ],
+  [
+   "init:design/design.v2.js",
+   23429,
+   0
+  ],
+  [
+   "init:player/nico.v2.js",
+   23430,
+   39
+  ],
+  [
+   "init:world/ground/sand.v2.js",
+   23469,
+   0
+  ],
+  [
+   "init:world/signs/signs.v2.js",
+   23469,
+   8
+  ],
+  [
+   "init:world/vegetation/vegetation.v2.js",
+   23477,
+   0
+  ],
+  [
+   "init:world/signs/regulatory.v2.js",
+   23477,
+   27
+  ],
+  [
+   "init:world/ground/beach.v2.js",
+   23504,
+   0
+  ],
+  [
+   "init:world/setpieces/nicoHouse/nicoHouse.v2.js",
+   23505,
+   1036
+  ],
+  [
+   "init:world/dressing/dressing.v2.js",
+   24541,
+   325
+  ],
+  [
+   "init:world/setpieces/keysSign/keysSign.v2.js",
+   24865,
+   616
+  ],
+  [
+   "init:world/setpieces/keysBar/keysBar.v2.js",
+   25481,
+   342
+  ],
+  [
+   "init:world/setpieces/houses/houses.v2.js",
+   25823,
+   173
+  ],
+  [
+   "init:world/setpieces/towns/towns.v2.js",
+   25996,
+   137
+  ],
+  [
+   "init:fx/footprints.v2.js",
+   26132,
+   1
+  ],
+  [
+   "init:npc/arch/arch.v2.js",
+   26133,
+   3
+  ],
+  [
+   "init:audio/passed.v2.js",
+   26136,
+   0
+  ],
+  [
+   "init:gameplay/gangs/gangs.v2.js",
+   26136,
+   4
+  ],
+  [
+   "init:npc/people.v2.js",
+   26140,
+   3
+  ],
+  [
+   "init:vehicles/hero/hero.v2.js",
+   26143,
+   5
+  ],
+  [
+   "init:gameplay/business/business.v2.js",
+   26147,
+   2
+  ],
+  [
+   "init:jobs/jobs.v2.js",
+   26149,
+   1
+  ],
+  [
+   "init:fx/fire.v2.js",
+   26150,
+   1
+  ],
+  [
+   "init:net/mp.v2.js",
+   26150,
+   0
+  ],
+  [
+   "init:vehicles/envlink.v2.js",
+   26150,
+   0
+  ],
+  [
+   "init:render/warmup.v2.js",
+   26150,
+   22
+  ],
+  [
+   "init:ui/menu/frontend.v2.js",
+   26172,
+   3
+  ],
+  [
+   "init:ui/menu/intros.v2.js",
+   26175,
+   0
+  ],
+  [
+   "shaders+warmup",
+   26175,
+   15407
+  ]
+ ],
+ "long": [
+  [
+   774,
+   56
+  ],
+  [
+   1035,
+   873
+  ],
+  [
+   1979,
+   147
+  ],
+  [
+   2359,
+   95
+  ],
+  [
+   2476,
+   65
+  ],
+  [
+   3631,
+   2116
+  ],
+  [
+   5837,
+   63
+  ],
+  [
+   5901,
+   64
+  ],
+  [
+   5967,
+   55
+  ],
+  [
+   6112,
+   182
+  ],
+  [
+   6298,
+   51
+  ],
+  [
+   6465,
+   65
+  ],
+  [
+   6539,
+   5660
+  ],
+  [
+   12203,
+   72
+  ],
+  [
+   12279,
+   77
+  ],
+  [
+   12358,
+   100
+  ],
+  [
+   12461,
+   75
+  ],
+  [
+   12641,
+   414
+  ],
+  [
+   13093,
+   196
+  ],
+  [
+   13339,
+   199
+  ],
+  [
+   14213,
+   387
+  ],
+  [
+   14613,
+   59
+  ],
+  [
+   14674,
+   56
+  ],
+  [
+   14731,
+   58
+  ],
+  [
+   14837,
+   50
+  ],
+  [
+   16093,
+   51
+  ],
+  [
+   16202,
+   53
+  ],
+  [
+   16259,
+   54
+  ],
+  [
+   16745,
+   77
+  ],
+  [
+   16876,
+   54
+  ],
+  [
+   16936,
+   53
+  ],
+  [
+   16994,
+   54
+  ],
+  [
+   17053,
+   53
+  ],
+  [
+   17111,
+   52
+  ],
+  [
+   17168,
+   59
+  ],
+  [
+   17886,
+   3752
+  ],
+  [
+   21831,
+   758
+  ],
+  [
+   23414,
+   91
+  ],
+  [
+   23510,
+   310
+  ],
+  [
+   23926,
+   939
+  ],
+  [
+   24866,
+   93
+  ],
+  [
+   24974,
+   70
+  ],
+  [
+   25066,
+   415
+  ],
+  [
+   25484,
+   512
+  ],
+  [
+   26147,
+   354
+  ],
+  [
+   26577,
+   326
+  ],
+  [
+   26926,
+   52
+  ],
+  [
+   26979,
+   3618
+  ],
+  [
+   30615,
+   2656
+  ],
+  [
+   33346,
+   1943
+  ],
+  [
+   35298,
+   1070
+  ],
+  [
+   36388,
+   144
+  ],
+  [
+   36536,
+   210
+  ],
+  [
+   36757,
+   142
+  ],
+  [
+   36946,
+   129
+  ],
+  [
+   37086,
+   103
+  ],
+  [
+   37201,
+   117
+  ],
+  [
+   37366,
+   110
+  ],
+  [
+   37487,
+   142
+  ],
+  [
+   37641,
+   124
+  ],
+  [
+   37775,
+   172
+  ],
+  [
+   37959,
+   172
+  ],
+  [
+   38132,
+   113
+  ],
+  [
+   38251,
+   143
+  ],
+  [
+   38406,
+   115
+  ],
+  [
+   38567,
+   128
+  ],
+  [
+   38706,
+   171
+  ],
+  [
+   38889,
+   134
+  ],
+  [
+   39033,
+   242
+  ],
+  [
+   39290,
+   110
+  ],
+  [
+   39408,
+   88
+  ],
+  [
+   39497,
+   103
+  ],
+  [
+   39626,
+   178
+  ],
+  [
+   39815,
+   127
+  ],
+  [
+   39953,
+   130
+  ],
+  [
+   40095,
+   111
+  ],
+  [
+   40217,
+   108
+  ],
+  [
+   40329,
+   88
+  ],
+  [
+   40419,
+   132
+  ],
+  [
+   40595,
+   263
+  ],
+  [
+   40870,
+   130
+  ],
+  [
+   41011,
+   98
+  ],
+  [
+   41121,
+   460
+  ],
+  [
+   41582,
+   385
+  ],
+  [
+   41986,
+   2743
+  ],
+  [
+   44823,
+   1756
+  ],
+  [
+   46589,
+   76
+  ],
+  [
+   46713,
+   718
+  ],
+  [
+   47433,
+   117
+  ],
+  [
+   47552,
+   102
+  ],
+  [
+   47659,
+   72
+  ],
+  [
+   47732,
+   89
+  ],
+  [
+   47834,
+   230
+  ]
+ ],
+ "loaf": [
+  {
+   "t": 1023,
+   "ms": 930,
+   "block": 824,
+   "scripts": [
+    [
+     873,
+     "onImageLoad",
+     "deps/chunk-UG26MVNH.js:1042312"
+    ]
+   ]
+  },
+  {
+   "t": 1974,
+   "ms": 154,
+   "block": 98,
+   "scripts": [
+    [
+     146,
+     "Promise.resolve",
+     "city/pbr.js:1022"
+    ]
+   ]
+  },
+  {
+   "t": 3623,
+   "ms": 2125,
+   "block": 2067,
+   "scripts": [
+    [
+     2116,
+     "import.then",
+     "miami/city.js:7729"
+    ]
+   ]
+  },
+  {
+   "t": 6107,
+   "ms": 188,
+   "block": 133,
+   "scripts": [
+    [
+     182,
+     "Promise.resolve",
+     "deps/chunk-UG26MVNH.js:1107184"
+    ]
+   ]
+  },
+  {
+   "t": 6534,
+   "ms": 5667,
+   "block": 5611,
+   "scripts": [
+    [
+     5661,
+     "Promise.resolve",
+     "deps/chunk-UG26MVNH.js:1107184"
+    ]
+   ]
+  },
+  {
+   "t": 12640,
+   "ms": 416,
+   "block": 365,
+   "scripts": [
+    [
+     414,
+     "Promise.resolve",
+     "deps/chunk-UG26MVNH.js:1107184"
+    ]
+   ]
+  },
+  {
+   "t": 13090,
+   "ms": 201,
+   "block": 147,
+   "scripts": [
+    [
+     196,
+     "Promise.resolve",
+     "deps/chunk-UG26MVNH.js:1107184"
+    ]
+   ]
+  },
+  {
+   "t": 13324,
+   "ms": 215,
+   "block": 150,
+   "scripts": [
+    [
+     200,
+     "Worker.onmessage",
+     "deps/chunk-BBPSIX35.js:6250"
+    ]
+   ]
+  },
+  {
+   "t": 14212,
+   "ms": 399,
+   "block": 340,
+   "scripts": [
+    [
+     388,
+     "IMG[src=\"/assets/characters/nico/tex/head_hair.webp\"].onload",
+     "nico/index.js:2750"
+    ]
+   ]
+  },
+  {
+   "t": 17883,
+   "ms": 3757,
+   "block": 3704,
+   "scripts": [
+    [
+     3753,
+     "TimerHandler:setTimeout",
+     ":-1"
+    ]
+   ]
+  },
+  {
+   "t": 21823,
+   "ms": 807,
+   "block": 742,
+   "scripts": [
+    [
+     757,
+     "import.then",
+     "interiors/index.js:1999"
+    ]
+   ]
+  },
+  {
+   "t": 22658,
+   "ms": 455,
+   "block": 0,
+   "scripts": []
+  },
+  {
+   "t": 23509,
+   "ms": 341,
+   "block": 262,
+   "scripts": [
+    [
+     311,
+     "Response.json.then",
+     "nicoHouse/nicoHouse.v2.js:957"
+    ]
+   ]
+  },
+  {
+   "t": 23922,
+   "ms": 1046,
+   "block": 934,
+   "scripts": [
+    [
+     939,
+     "Promise.resolve",
+     "deps/chunk-UG26MVNH.js:1107184"
+    ]
+   ]
+  },
+  {
+   "t": 25055,
+   "ms": 427,
+   "block": 366,
+   "scripts": [
+    [
+     416,
+     "onImageLoad",
+     "deps/chunk-UG26MVNH.js:1042312"
+    ]
+   ]
+  },
+  {
+   "t": 25483,
+   "ms": 647,
+   "block": 464,
+   "scripts": [
+    [
+     512,
+     "Response.json.then",
+     "keysBar/keysBar.v2.js:5131"
+    ]
+   ]
+  },
+  {
+   "t": 26144,
+   "ms": 372,
+   "block": 317,
+   "scripts": [
+    [
+     354,
+     "import.then",
+     "hero/hero.v2.js:324"
+    ],
+    [
+     12,
+     "pump",
+     "render/perfGuards.v2.js:9677"
+    ]
+   ]
+  },
+  {
+   "t": 26575,
+   "ms": 329,
+   "block": 277,
+   "scripts": [
+    [
+     326,
+     "Response.arrayBuffer.then",
+     "deps/chunk-UG26MVNH.js:1036934"
+    ]
+   ]
+  },
+  {
+   "t": 26905,
+   "ms": 6366,
+   "block": 6226,
+   "scripts": [
+    [
+     3618,
+     "checkMaterialsReady",
+     "deps/chunk-UG26MVNH.js:748817"
+    ],
+    [
+     2655,
+     "pump",
+     "render/perfGuards.v2.js:9677"
+    ],
+    [
+     52,
+     "Worker.onmessage",
+     "deps/chunk-BBPSIX35.js:6250"
+    ]
+   ]
+  },
+  {
+   "t": 33271,
+   "ms": 2019,
+   "block": 1894,
+   "scripts": [
+    [
+     1943,
+     "pump",
+     "render/perfGuards.v2.js:9677"
+    ]
+   ]
+  },
+  {
+   "t": 35290,
+   "ms": 1077,
+   "block": 1020,
+   "scripts": [
+    [
+     1069,
+     "pump",
+     "render/perfGuards.v2.js:9677"
+    ]
+   ]
+  },
+  {
+   "t": 36368,
+   "ms": 167,
+   "block": 96,
+   "scripts": [
+    [
+     145,
+     "Worker.onmessage",
+     "deps/chunk-BBPSIX35.js:6250"
+    ]
+   ]
+  },
+  {
+   "t": 36535,
+   "ms": 212,
+   "block": 162,
+   "scripts": [
+    [
+     211,
+     "checkMaterialsReady",
+     "deps/chunk-UG26MVNH.js:748817"
+    ]
+   ]
+  },
+  {
+   "t": 37480,
+   "ms": 150,
+   "block": 93,
+   "scripts": [
+    [
+     142,
+     "checkMaterialsReady",
+     "deps/chunk-UG26MVNH.js:748817"
+    ]
+   ]
+  },
+  {
+   "t": 37774,
+   "ms": 174,
+   "block": 123,
+   "scripts": [
+    [
+     173,
+     "checkMaterialsReady",
+     "deps/chunk-UG26MVNH.js:748817"
+    ]
+   ]
+  },
+  {
+   "t": 37950,
+   "ms": 182,
+   "block": 123,
+   "scripts": [
+    [
+     173,
+     "checkMaterialsReady",
+     "deps/chunk-UG26MVNH.js:748817"
+    ]
+   ]
+  },
+  {
+   "t": 38705,
+   "ms": 173,
+   "block": 122,
+   "scripts": [
+    [
+     171,
+     "checkMaterialsReady",
+     "deps/chunk-UG26MVNH.js:748817"
+    ]
+   ]
+  },
+  {
+   "t": 39028,
+   "ms": 249,
+   "block": 193,
+   "scripts": [
+    [
+     242,
+     "checkMaterialsReady",
+     "deps/chunk-UG26MVNH.js:748817"
+    ]
+   ]
+  },
+  {
+   "t": 39626,
+   "ms": 179,
+   "block": 129,
+   "scripts": [
+    [
+     178,
+     "checkMaterialsReady",
+     "deps/chunk-UG26MVNH.js:748817"
+    ]
+   ]
+  },
+  {
+   "t": 40594,
+   "ms": 265,
+   "block": 214,
+   "scripts": [
+    [
+     264,
+     "checkMaterialsReady",
+     "deps/chunk-UG26MVNH.js:748817"
+    ]
+   ]
+  },
+  {
+   "t": 41112,
+   "ms": 855,
+   "block": 795,
+   "scripts": [
+    [
+     461,
+     "checkMaterialsReady",
+     "deps/chunk-UG26MVNH.js:748817"
+    ],
+    [
+     382,
+     "pump",
+     "render/perfGuards.v2.js:9677"
+    ]
+   ]
+  },
+  {
+   "t": 41968,
+   "ms": 2760,
+   "block": 2695,
+   "scripts": [
+    [
+     2741,
+     "pump",
+     "render/perfGuards.v2.js:9677"
+    ]
+   ]
+  },
+  {
+   "t": 44729,
+   "ms": 1850,
+   "block": 1732,
+   "scripts": [
+    [
+     1755,
+     "pump",
+     "render/perfGuards.v2.js:9677"
+    ]
+   ]
+  },
+  {
+   "t": 46666,
+   "ms": 764,
+   "block": 701,
+   "scripts": [
+    [
+     717,
+     "pump",
+     "render/perfGuards.v2.js:9677"
+    ],
+    [
+     34,
+     "Worker.onmessage",
+     "deps/chunk-BBPSIX35.js:6250"
+    ]
+   ]
+  }
+ ],
+ "loadingBar": {
+  "frames": 502,
+  "gapsOver200": 20,
+  "worstGap": 6366,
+  "sumOver200": 27633
+ },
+ "errors": []
+}

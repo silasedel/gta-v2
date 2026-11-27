@@ -1,0 +1,13 @@
+{
+ "part": "persist",
+ "when": "2026-11-21T02:21:22.883Z",
+ "checks": {
+  "stored with the shotgun in its trunk": "ok",
+  "after reload: the stored car respawns in its bay": "ok",
+  "after reload: the trunk still holds the shotgun": "ok"
+ },
+ "shots": [
+  "docs/v2/shots/garage_nov20/persist_08_after_reload.png"
+ ],
+ "errors": []
+}

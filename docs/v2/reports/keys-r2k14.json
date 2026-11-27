@@ -1,0 +1,45 @@
+{
+  "set": "r2k14",
+  "when": "2026-11-17T15:32:20.458Z",
+  "shots": {
+    "r0b_deck": {
+      "avgMs": 39.53,
+      "p95Ms": 52.8,
+      "calls": 843,
+      "tris": 7791032
+    },
+    "planter": {
+      "avgMs": 43.14,
+      "p95Ms": 58.9,
+      "calls": 793,
+      "tris": 7512982
+    },
+    "hWhite": {
+      "avgMs": 33.89,
+      "p95Ms": 49.3,
+      "calls": 728,
+      "tris": 7358180
+    },
+    "shutterL": {
+      "avgMs": 37.96,
+      "p95Ms": 44.9,
+      "calls": 672,
+      "tris": 6684086
+    },
+    "top": {
+      "avgMs": 36.09,
+      "p95Ms": 45.3,
+      "calls": 697,
+      "tris": 5683669
+    },
+    "r0_deck_rain": {
+      "avgMs": 839.4,
+      "p95Ms": 2417.2,
+      "calls": 865,
+      "tris": 7797341
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

@@ -1,0 +1,542 @@
+{
+ "set": "rcnew",
+ "when": "2026-11-17T20:57:23.472Z",
+ "q": "",
+ "picks": {
+  "sr916_a": {
+   "id": 2078,
+   "x": -1103.6,
+   "z": 3438.5,
+   "score": 1,
+   "probe": {
+    "node": 2078,
+    "deg": 4,
+    "kinds": [
+     "primary",
+     "tertiary",
+     "tertiary",
+     "trunk"
+    ],
+    "sw": [
+     3,
+     2.2,
+     0,
+     3
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "fillet",
+     "fillet"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 0,
+    "step": 0,
+    "samples": 5322,
+    "tris": 173729,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [],
+     "step": []
+    },
+    "gutterN": 222,
+    "gutterHit": 221,
+    "gutter": 1,
+    "ms": 1661
+   }
+  },
+  "sr916_b": {
+   "id": 2089,
+   "x": -1109.6,
+   "z": 3498.4,
+   "score": 1,
+   "probe": {
+    "node": 2089,
+    "deg": 3,
+    "kinds": [
+     "trunk",
+     "tertiary",
+     "trunk"
+    ],
+    "sw": [
+     3,
+     3,
+     3
+    ],
+    "corners": [
+     "line",
+     "fillet",
+     "fillet"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 0,
+    "step": 0,
+    "samples": 4374,
+    "tris": 57002,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [],
+     "step": []
+    },
+    "gutterN": 238,
+    "gutterHit": 237,
+    "gutter": 1,
+    "ms": 3335
+   }
+  },
+  "sr916_c": {
+   "id": 2098,
+   "x": -1116,
+   "z": 3575.6,
+   "score": 1,
+   "probe": {
+    "node": 2098,
+    "deg": 3,
+    "kinds": [
+     "trunk",
+     "tertiary",
+     "trunk"
+    ],
+    "sw": [
+     3,
+     3,
+     3
+    ],
+    "corners": [
+     "fillet",
+     "line",
+     "fillet"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 1,
+    "step": 0,
+    "samples": 4626,
+    "tris": 65661,
+    "pairs": {
+     "M.panels | M.sidewalk": 1
+    },
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [
+      [
+       -1127.16,
+       3589.55,
+       0.15,
+       "M.panels | M.sidewalk"
+      ]
+     ],
+     "step": []
+    },
+    "gutterN": 238,
+    "gutterHit": 238,
+    "gutter": 1,
+    "ms": 3068
+   }
+  },
+  "allway_stop": {
+   "id": 272,
+   "x": -1753.4,
+   "z": -3135,
+   "score": 0.992,
+   "probe": {
+    "node": 272,
+    "deg": 4,
+    "kinds": [
+     "tertiary",
+     "tertiary",
+     "tertiary",
+     "tertiary"
+    ],
+    "sw": [
+     2.2,
+     2.2,
+     2.2,
+     2.2
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "fillet",
+     "fillet"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 0,
+    "step": 0,
+    "samples": 5820,
+    "tris": 115822,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [],
+     "step": []
+    },
+    "gutterN": 340,
+    "gutterHit": 338,
+    "gutter": 0.99,
+    "ms": 2752
+   }
+  },
+  "urban3_signal": {
+   "id": 226,
+   "x": -1642.6,
+   "z": -3329.4,
+   "score": 0.986,
+   "probe": {
+    "node": 226,
+    "deg": 3,
+    "kinds": [
+     "primary",
+     "primary",
+     "tertiary"
+    ],
+    "sw": [
+     3,
+     3,
+     3
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "line"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 2,
+    "step": 0,
+    "samples": 4056,
+    "tris": 12079,
+    "pairs": {
+     "M.panels | M.sidewalk": 2
+    },
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [
+      [
+       -1631.9,
+       -3326.78,
+       0.15,
+       "M.panels | M.sidewalk"
+      ],
+      [
+       -1631.7,
+       -3326.44,
+       0.15,
+       "M.panels | M.sidewalk"
+      ]
+     ],
+     "step": []
+    },
+    "gutterN": 204,
+    "gutterHit": 202,
+    "gutter": 0.99,
+    "ms": 3220
+   }
+  },
+  "mixed_curb": {
+   "id": 1431,
+   "x": -4774,
+   "z": 368.1,
+   "score": 0.991,
+   "probe": {
+    "node": 1431,
+    "deg": 4,
+    "kinds": [
+     "tertiary",
+     "tertiary",
+     "tertiary",
+     "tertiary"
+    ],
+    "sw": [
+     2.2,
+     2.2,
+     2.2,
+     0
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "fillet",
+     "fillet"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 0,
+    "step": 0,
+    "samples": 5970,
+    "tris": 64005,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [],
+     "step": []
+    },
+    "gutterN": 154,
+    "gutterHit": 154,
+    "gutter": 1,
+    "ms": 798
+   }
+  },
+  "town4": {
+   "id": 272,
+   "x": -1753.4,
+   "z": -3135,
+   "score": 0.992,
+   "probe": {
+    "node": 272,
+    "deg": 4,
+    "kinds": [
+     "tertiary",
+     "tertiary",
+     "tertiary",
+     "tertiary"
+    ],
+    "sw": [
+     2.2,
+     2.2,
+     2.2,
+     2.2
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "fillet",
+     "fillet"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 0,
+    "step": 0,
+    "samples": 5820,
+    "tris": 78348,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [],
+     "step": []
+    },
+    "gutterN": 340,
+    "gutterHit": 338,
+    "gutter": 0.99,
+    "ms": 2673
+   }
+  },
+  "resid_T": {
+   "id": 1883,
+   "x": 1581.2,
+   "z": 2002,
+   "score": 0.963,
+   "probe": {
+    "node": 1883,
+    "deg": 3,
+    "kinds": [
+     "residential",
+     "residential",
+     "residential"
+    ],
+    "sw": [
+     2.2,
+     2.2,
+     2.2
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "fillet"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 0,
+    "step": 0,
+    "samples": 4104,
+    "tris": 44670,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [],
+     "step": []
+    },
+    "gutterN": 136,
+    "gutterHit": 135,
+    "gutter": 0.99,
+    "ms": 988
+   }
+  },
+  "primary_resid": {
+   "id": 1908,
+   "x": -587.8,
+   "z": 2193.9,
+   "score": 0.988,
+   "probe": {
+    "node": 1908,
+    "deg": 3,
+    "kinds": [
+     "residential",
+     "residential",
+     "primary"
+    ],
+    "sw": [
+     3,
+     3,
+     3
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "line"
+    ],
+    "raised": 0,
+    "notch": 5,
+    "zfight": 0,
+    "step": 0,
+    "samples": 4152,
+    "tris": 129089,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [
+      [
+       -588.76,
+       2186.8,
+       -0.02,
+       "return:fillet"
+      ],
+      [
+       -587.34,
+       2187.28,
+       -0.02,
+       "return:fillet"
+      ],
+      [
+       -586.59,
+       2187.32,
+       -0.02,
+       "return:fillet"
+      ],
+      [
+       -585.85,
+       2187.22,
+       -0.02,
+       "return:fillet"
+      ],
+      [
+       -570.95,
+       2192.41,
+       0.084,
+       "return:fillet"
+      ]
+     ],
+     "zfight": [],
+     "step": []
+    },
+    "gutterN": 188,
+    "gutterHit": 186,
+    "gutter": 0.99,
+    "ms": 2172
+   }
+  },
+  "skew_curbed": {
+   "id": 438,
+   "x": -4474.2,
+   "z": -2651,
+   "score": 1.1679999789265758,
+   "probe": {
+    "node": 438,
+    "deg": 3,
+    "kinds": [
+     "primary",
+     "tertiary",
+     "primary"
+    ],
+    "sw": [
+     3,
+     2.2,
+     3
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "line"
+    ],
+    "raised": 0,
+    "notch": 3,
+    "zfight": 1,
+    "step": 1,
+    "samples": 1968,
+    "tris": 9366,
+    "pairs": {
+     "M.panels | M.sidewalk": 1
+    },
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [
+      [
+       -4459.44,
+       -2634.74,
+       -0.02,
+       "return:fillet"
+      ],
+      [
+       -4461.97,
+       -2636.81,
+       -0.02,
+       "return:fillet"
+      ],
+      [
+       -4468.17,
+       -2633.82,
+       -0.02,
+       "return:fillet"
+      ]
+     ],
+     "zfight": [
+      [
+       -4444.89,
+       -2635.34,
+       0.15,
+       "M.panels | M.sidewalk"
+      ]
+     ],
+     "step": [
+      [
+       -4448.75,
+       -2638.03,
+       0.13,
+       "leg"
+      ]
+     ]
+    },
+    "gutterN": 188,
+    "gutterHit": 186,
+    "gutter": 0.99,
+    "ms": 3567
+   }
+  }
+ },
+ "errors": [
+  "EXC TypeError: Cannot read properties of undefined (reading 'isReady')\n    at http://127.0.0.1:5200/node_modules/.vite/deps/chunk-UG26MVNH.js?v=77720bb7:17609:25\n    at Set.forEach (<anonymous>)\n    at checkMaterialsReady (http://127.0.0.1:5200/node_modules/.vite/deps/chunk-UG26MVNH.js?v=77720bb7:17606:22)"
+ ]
+}

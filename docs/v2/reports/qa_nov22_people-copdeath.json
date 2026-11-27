@@ -1,0 +1,8 @@
+{
+ "steps": {
+  "go": "{\"readyS\":24.55,\"timedOut\":false}",
+  "star5": 5,
+  "log": "{\"lvl\":5,\"hist\":[{\"t\":18.2,\"level\":5,\"before\":0,\"reason\":\"set\"}],\"dead\":0,\"cd\":[]}"
+ },
+ "errors": []
+}

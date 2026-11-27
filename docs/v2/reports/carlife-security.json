@@ -1,0 +1,19 @@
+{
+ "part": "security",
+ "when": "2026-11-21T02:48:37.570Z",
+ "checks": {
+  "expensive car: tracker tier, spawned locked": "ok",
+  "tracker countdown chip while driving": "ok",
+  "tracker ping adds a star": "ok",
+  "ping notice": "ok",
+  "garage menu offers to pull the tracker": "ok",
+  "tracker pulled": "ok",
+  "old car: no alarm or tracker": "ok"
+ },
+ "shots": [
+  "docs/v2/shots/garage_nov20/security_01_tracker_countdown.png",
+  "docs/v2/shots/garage_nov20/security_02_tracker_ping_star.png",
+  "docs/v2/shots/garage_nov20/security_03_garage_pull_tracker.png"
+ ],
+ "errors": []
+}

@@ -1,0 +1,130 @@
+{
+ "-1140,5536": {
+  "audit": {
+   "seconds": 19.7,
+   "walkersAvg": 52,
+   "walkersMax": 59,
+   "roadPct": 0,
+   "crossingPct": 2.34,
+   "fieldPct": 0,
+   "overlapPairsAvg": 0.028,
+   "bad": []
+  },
+  "near": [],
+  "nearN": 0
+ },
+ "-1008,5188": {
+  "audit": {
+   "seconds": 20,
+   "walkersAvg": 65,
+   "walkersMax": 68,
+   "roadPct": 0.1,
+   "crossingPct": 1.67,
+   "fieldPct": 0,
+   "overlapPairsAvg": 0.026,
+   "bad": []
+  },
+  "near": [],
+  "nearN": 0
+ },
+ "-1084,5553": {
+  "audit": {
+   "seconds": 20,
+   "walkersAvg": 71,
+   "walkersMax": 72,
+   "roadPct": 0.13,
+   "crossingPct": 1.49,
+   "fieldPct": 0,
+   "overlapPairsAvg": 0.038,
+   "bad": [
+    {
+     "k": "road",
+     "tier": "near",
+     "mode": "nav",
+     "x": -1041,
+     "z": 5411,
+     "kind": "residential",
+     "w": 6.5,
+     "sw": 3,
+     "off": 4.8,
+     "path": true
+    },
+    {
+     "k": "road",
+     "tier": "near",
+     "mode": "nav",
+     "x": -1041,
+     "z": 5411,
+     "kind": "residential",
+     "w": 6.5,
+     "sw": 3,
+     "off": 4.8,
+     "path": true
+    },
+    {
+     "k": "road",
+     "tier": "near",
+     "mode": "nav",
+     "x": -1041,
+     "z": 5411,
+     "kind": "residential",
+     "w": 6.5,
+     "sw": 3,
+     "off": 4.8,
+     "path": true
+    }
+   ]
+  },
+  "near": [
+   {
+    "id": 7,
+    "act": "walk",
+    "follow": false,
+    "nav": true,
+    "kind": "residential",
+    "w": 6.5,
+    "sw": 3,
+    "lane": 0.52,
+    "off": 4.78,
+    "path": true,
+    "dest": false,
+    "aside": false,
+    "x": -1041,
+    "z": 5411
+   },
+   {
+    "id": 7,
+    "act": "walk",
+    "follow": false,
+    "nav": true,
+    "kind": "residential",
+    "w": 6.5,
+    "sw": 3,
+    "lane": 0.54,
+    "off": 4.78,
+    "path": true,
+    "dest": false,
+    "aside": false,
+    "x": -1041,
+    "z": 5411
+   },
+   {
+    "id": 7,
+    "act": "walk",
+    "follow": false,
+    "nav": true,
+    "kind": "residential",
+    "w": 6.5,
+    "sw": 3,
+    "lane": 0.57,
+    "off": 4.78,
+    "path": true,
+    "dest": false,
+    "aside": false,
+    "x": -1041,
+    "z": 5412
+   }
+  ],
+  "nearN": 3
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "set": "d1",
+ "when": "2026-11-17T19:51:47.585Z",
+ "runs": {
+  "A": {
+   "keys_street2": {
+    "avgMs": 31.75,
+    "p95Ms": 37.6,
+    "calls": 662,
+    "tris": 7420253
+   },
+   "park_eye": {
+    "avgMs": 30.38,
+    "p95Ms": 37.6,
+    "calls": 638,
+    "tris": 7797185
+   },
+   "rural_eye": {
+    "avgMs": 31.61,
+    "p95Ms": 42.6,
+    "calls": 751,
+    "tris": 8805920
+   },
+   "nico_deck": {
+    "avgMs": 38.59,
+    "p95Ms": 51.9,
+    "calls": 852,
+    "tris": 8723287
+   }
+  },
+  "B": {
+   "keys_street2": {
+    "avgMs": 34.27,
+    "p95Ms": 57.1,
+    "calls": 629,
+    "tris": 7168111
+   },
+   "park_eye": {
+    "avgMs": 48.03,
+    "p95Ms": 65.6,
+    "calls": 648,
+    "tris": 7770551
+   },
+   "rural_eye": {
+    "avgMs": 36.41,
+    "p95Ms": 42.3,
+    "calls": 758,
+    "tris": 8596939
+   },
+   "nico_deck": {
+    "avgMs": 43.72,
+    "p95Ms": 53.1,
+    "calls": 796,
+    "tris": 8156629
+   }
+  }
+ }
+}

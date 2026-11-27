@@ -10,10 +10,21 @@
 //   --ps-test-profile      use the separate "Port Solana Test" profile (implied by --ps-size)
 const fs = require('node:fs');
 const path = require('node:path');
-const { app, BrowserWindow, Menu, screen, session, shell, crashReporter } = require('electron');
+const {
+  app,
+  BrowserWindow,
+  Menu,
+  screen,
+  session,
+  shell,
+  crashReporter,
+  ipcMain,
+} = require('electron');
 const log = require('./log.cjs');
 const protocolMod = require('./protocol.cjs');
 const crashGuard = require('./crashGuard.cjs');
+const voiceSmart = require('./voice/smart.cjs');
+const saveFiles = require('./saves.cjs');
 
 function argValue(name) {
   const prefix = `--${name}=`;
@@ -42,17 +53,31 @@ sw.appendSwitch('enable-unsafe-webgpu');
 sw.appendSwitch('disable-background-timer-throttling');
 sw.appendSwitch('disable-renderer-backgrounding');
 sw.appendSwitch('disable-backgrounding-occluded-windows');
-sw.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
+// --ps-disable-features=A,B / --ps-enable-features=A,B: extra Chromium features for measurement runs (one switch each:
+// Chromium reads only the last --disable-features).
+sw.appendSwitch(
+  'disable-features',
+  ['CalculateNativeWinOcclusion', argValue('ps-disable-features') || '']
+    .filter(Boolean)
+    .join(','),
+);
+if (argValue('ps-enable-features'))
+  sw.appendSwitch('enable-features', argValue('ps-enable-features'));
 // No autoplay gate for game audio.
 sw.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 // perf (Nov 19): the game allocates ~100 MB/s while streaming the city, and garbage collection took ~45 % of the main
 // thread downtown (CPU profile). A bigger young generation means fewer, cheaper scavenges and fewer objects promoted
 // into the old heap (which then needs slow full collections).
-// Large V8 heap for the renderer (the browser tab caps lower).
+// Memory pass (Nov 19): ONE js-flags switch (the renderer reads only the last one). The old-space cap is 4 GB (was 8 GB):
+// the game's live JS heap is ~0.4 GB; a cap far above the machine's free memory only let a leak take the whole Mac down.
 // --ps-js-flags="..." adds V8 flags for measurement runs (A/B of GC settings with the in-game benchmark).
 sw.appendSwitch(
   'js-flags',
-  ['--max-old-space-size=8192', '--max-semi-space-size=64', argValue('ps-js-flags') || '']
+  [
+    '--max-old-space-size=4096',
+    '--max-semi-space-size=64',
+    argValue('ps-js-flags') || '',
+  ]
     .join(' ')
     .trim(),
 );
@@ -65,12 +90,15 @@ app.setName('Southline');
 // Measurement runs (--ps-size) use their own profile, so they never share the single-instance lock,
 // window state, saves or logs with the player's copy of the app.
 const benchLabel = argValue('ps-bench'); // built-in benchmark (src/perf/bench.v2.js): --ps-bench=<label> [--ps-bench-out=<file.json>] [--ps-bench-stay]
-const testProfile = !!argValue('ps-size') || hasArg('ps-test-profile') || !!benchLabel;
+const testProfile =
+  !!argValue('ps-size') || hasArg('ps-test-profile') || !!benchLabel;
 if (testProfile) {
   // --ps-profile=<name>: a separate test profile (own single-instance lock and logs), so two measurement runs (A/B
   // builds) can run side by side
   const prof = argValue('ps-profile');
-  const dir = prof ? 'Port Solana Test ' + String(prof).replace(/[^\w-]/g, '') : 'Port Solana Test';
+  const dir = prof
+    ? 'Port Solana Test ' + String(prof).replace(/[^\w-]/g, '')
+    : 'Port Solana Test';
   app.setPath('userData', path.join(app.getPath('appData'), dir));
 } else {
   // renamed to Southline: keep the saves, settings and window state where earlier builds put them
@@ -104,7 +132,9 @@ function webRoot() {
 function startUrl() {
   let q = argValue('ps-query');
   if (benchLabel) {
-    q = [q, `bench=${encodeURIComponent(benchLabel)}`, 'nomenu'].filter(Boolean).join('&');
+    q = [q, `bench=${encodeURIComponent(benchLabel)}`, 'nomenu']
+      .filter(Boolean)
+      .join('&');
   }
   const base = `${protocolMod.ORIGIN}/index.html`;
   if (!q) {
@@ -152,8 +182,10 @@ function usableBounds(b) {
   }
   const display = screen.getDisplayMatching(b);
   const area = display.workArea;
-  const insideX = b.x >= area.x - 40 && b.x + b.width <= area.x + area.width + 40;
-  const insideY = b.y >= area.y - 40 && b.y + b.height <= area.y + area.height + 40;
+  const insideX =
+    b.x >= area.x - 40 && b.x + b.width <= area.x + area.width + 40;
+  const insideY =
+    b.y >= area.y - 40 && b.y + b.height <= area.y + area.height + 40;
   if (!insideX || !insideY) {
     return null;
   }
@@ -229,17 +261,30 @@ function lockDown(ses) {
     'clipboard-sanitized-write',
     'persistent-storage',
   ]);
-  ses.setPermissionRequestHandler((wc, permission, cb) => {
-    cb(allowed.has(permission));
+  // smart mode push-to-talk may use the microphone (never the camera)
+  const micOnly = (types) =>
+    Array.isArray(types) &&
+    types.length > 0 &&
+    types.every((t) => t === 'audio');
+  ses.setPermissionRequestHandler((wc, permission, cb, details) => {
+    cb(
+      allowed.has(permission) ||
+        (permission === 'media' && micOnly(details?.mediaTypes)),
+    );
   });
-  ses.setPermissionCheckHandler((wc, permission) => allowed.has(permission));
+  ses.setPermissionCheckHandler(
+    (wc, permission, origin, details) =>
+      allowed.has(permission) ||
+      (permission === 'media' && details?.mediaType === 'audio'),
+  );
   // Only the game's own files may load. The one exception is the game's web fonts (index.html links
   // Google Fonts); Chromium's HTTP cache keeps them, so later launches work offline too.
   ses.webRequest.onBeforeRequest((details, cb) => {
     const u = details.url;
     const font =
       details.method === 'GET' &&
-      (u.startsWith('https://fonts.googleapis.com/') || u.startsWith('https://fonts.gstatic.com/'));
+      (u.startsWith('https://fonts.googleapis.com/') ||
+        u.startsWith('https://fonts.gstatic.com/'));
     const ok =
       u.startsWith(protocolMod.ORIGIN + '/') ||
       font ||
@@ -343,7 +388,9 @@ function createWindow() {
       if (!win || win.isDestroyed()) {
         return;
       }
-      wc.executeJavaScript('dispatchEvent(new Event("resize")); 1').catch(() => {});
+      wc.executeJavaScript('dispatchEvent(new Event("resize")); 1').catch(
+        () => {},
+      );
     }, 250);
   };
   win.on('resize', nudgeResize);
@@ -413,7 +460,9 @@ function watchBench(wc) {
     }
     let rep = null;
     try {
-      rep = await wc.executeJavaScript('window.__benchDone ? window.__benchReport : null');
+      rep = await wc.executeJavaScript(
+        'window.__benchDone ? window.__benchReport : null',
+      );
     } catch (e) {
       return;
     }
@@ -461,8 +510,29 @@ function startMemorySampler() {
   setInterval(() => {
     try {
       const metrics = app.getAppMetrics();
-      const parts = metrics.map((m) => `${m.type}:${Math.round(m.memory.workingSetSize / 1024)}MB`);
+      const parts = metrics.map(
+        (m) => `${m.type}:${Math.round(m.memory.workingSetSize / 1024)}MB`,
+      );
       log.info('memory ' + parts.join(' '));
+    } catch (e) {
+      // ignore
+    }
+    // crash pass (Nov 21): what the game was doing next to the process numbers, so the next crash report names the
+    // mission, the interior and whether the JS heap, the shader programs or the GPU objects were growing
+    try {
+      const wc = win && !win.isDestroyed() ? win.webContents : null;
+      if (wc && !wc.isCrashed()) {
+        const probe = wc.executeJavaScript(
+          `(() => { const g = window.game; if (!g || !g.renderer) return null; const i = g.renderer.info; return 'heap ' + Math.round(performance.memory.usedJSHeapSize / 1048576) + 'MB prog ' + (i.programs ? i.programs.length : '?') + ' geo ' + i.memory.geometries + ' tex ' + i.memory.textures + ' calls ' + i.render.calls + ' fps ' + Math.round(g.perf?.fps || 0) + ' mission ' + (g.story?.active?.def?.id || '-') + ' inside ' + (g.interiors?.current?.name || '-') + ' lost ' + g.renderer.getContext().isContextLost(); })()`,
+          true,
+        );
+        const timeout = new Promise((res) =>
+          setTimeout(() => res('no answer in 10s'), 10000).unref(),
+        );
+        Promise.race([probe, timeout])
+          .then((s) => s && log.info('game ' + s))
+          .catch(() => {});
+      }
     } catch (e) {
       // ignore
     }
@@ -489,6 +559,14 @@ app.whenReady().then(async () => {
   }
   protocolMod.handle(root);
   lockDown(session.defaultSession);
+  // smart mode (live NPC talk): Fish Audio + Claude calls with keys that never reach the page
+  voiceSmart.install({
+    ipcMain,
+    log: { warn: (m) => log.info(m) },
+    origin: protocolMod.ORIGIN,
+  });
+  // save records mirrored to <userData>/saves (saves.cjs, src/systems/storage.js)
+  saveFiles.install({ ipcMain, app, log });
   buildMenu();
   // About panel and (unpackaged dev runs) the Dock icon carry the Southline brand
   try {
@@ -515,7 +593,10 @@ app.whenReady().then(async () => {
         (d) => `${d.vendorId}:${d.deviceId}${d.active ? '*' : ''}`,
       );
       log.info(
-        'gpu ' + JSON.stringify(app.getGPUFeatureStatus()) + ' devices ' + devices.join(','),
+        'gpu ' +
+          JSON.stringify(app.getGPUFeatureStatus()) +
+          ' devices ' +
+          devices.join(','),
       );
     } catch (e) {
       log.info('gpu info unavailable');

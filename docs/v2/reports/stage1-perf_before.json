@@ -1,0 +1,100 @@
+{
+  "set": "perf_before",
+  "when": "2026-11-17T05:37:04.378Z",
+  "shots": {
+    "spawn": {
+      "avgMs": 70.18,
+      "p95Ms": 83.2,
+      "fps": 14.2,
+      "calls": 748,
+      "tris": 4537162,
+      "pr": 1,
+      "pos": [
+        -866.4,
+        0,
+        4831.8
+      ]
+    },
+    "spawnNight": {
+      "avgMs": 60.96,
+      "p95Ms": 89.6,
+      "fps": 16.4,
+      "calls": 800,
+      "tris": 4628460,
+      "pr": 1,
+      "pos": [
+        -866.4,
+        0,
+        4831.8
+      ]
+    },
+    "downtown": {
+      "avgMs": 41.33,
+      "p95Ms": 51.7,
+      "fps": 24.2,
+      "calls": 674,
+      "tris": 5128390,
+      "pr": 1,
+      "pos": [
+        407,
+        0.1,
+        -110
+      ]
+    },
+    "downtownNight": {
+      "avgMs": 39.18,
+      "p95Ms": 50.2,
+      "fps": 25.5,
+      "calls": 664,
+      "tris": 5162319,
+      "pr": 1,
+      "pos": [
+        407,
+        0.1,
+        -110
+      ]
+    },
+    "clewiston": {
+      "avgMs": 38.04,
+      "p95Ms": 52.1,
+      "fps": 26.3,
+      "calls": 722,
+      "tris": 4966703,
+      "pr": 1,
+      "pos": [
+        -1540,
+        0.1,
+        -2805
+      ]
+    },
+    "beach": {
+      "avgMs": 54.59,
+      "p95Ms": 63.1,
+      "fps": 18.3,
+      "calls": 619,
+      "tris": 4838958,
+      "pr": 1,
+      "pos": [
+        2331.4,
+        1.1,
+        -660.1
+      ]
+    },
+    "keywest": {
+      "avgMs": 41.77,
+      "p95Ms": 63.3,
+      "fps": 23.9,
+      "calls": 241,
+      "tris": 2994604,
+      "pr": 1,
+      "pos": [
+        -4894.5,
+        0,
+        5940.3
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

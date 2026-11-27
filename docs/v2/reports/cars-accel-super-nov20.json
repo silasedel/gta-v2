@@ -1,0 +1,67 @@
+[
+ {
+  "key": "super3",
+  "t100": 2.97,
+  "target": 3,
+  "t160": 5.35,
+  "top": 329,
+  "targetTop": 330,
+  "brake100": 43.9,
+  "dev": 0,
+  "force": 13141,
+  "mass": 1475,
+  "drive": "rwd"
+ },
+ {
+  "key": "super4",
+  "t100": 3.18,
+  "target": 3.2,
+  "t160": 5.7,
+  "top": 229,
+  "targetTop": 296,
+  "brake100": 40.1,
+  "dev": 120.8,
+  "force": 12294,
+  "mass": 1450,
+  "drive": "rwd"
+ },
+ {
+  "key": "super5",
+  "t100": 2.4,
+  "target": 2.4,
+  "t160": 4.28,
+  "top": 413,
+  "targetTop": 420,
+  "brake100": 31.9,
+  "dev": 0,
+  "force": 21404,
+  "mass": 1995,
+  "drive": "awd"
+ },
+ {
+  "key": "super6",
+  "t100": 4.92,
+  "target": 4.9,
+  "t160": 9.13,
+  "top": 274,
+  "targetTop": 295,
+  "brake100": 44.1,
+  "dev": 0,
+  "force": 8053,
+  "mass": 1490,
+  "drive": "rwd"
+ },
+ {
+  "key": "conv2",
+  "t100": 3,
+  "target": 3,
+  "t160": 5.45,
+  "top": 307,
+  "targetTop": 312,
+  "brake100": 34.1,
+  "dev": 0,
+  "force": 15073,
+  "mass": 1680,
+  "drive": "rwd"
+ }
+]

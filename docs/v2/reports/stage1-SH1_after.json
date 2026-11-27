@@ -1,0 +1,231 @@
+{
+  "set": "SH1_after",
+  "when": "2026-11-17T11:07:17.422Z",
+  "shots": {
+    "ftm_clothes_day": {
+      "avgMs": 101.76,
+      "p95Ms": 155.7,
+      "fps": 9.8,
+      "calls": 883,
+      "tris": 6676853,
+      "pr": 1,
+      "pos": [
+        -4893.7,
+        0,
+        -3947.9
+      ]
+    },
+    "ftm_clothes_night": {
+      "avgMs": 69.39,
+      "p95Ms": 88.9,
+      "fps": 14.4,
+      "calls": 877,
+      "tris": 6923887,
+      "pr": 1,
+      "pos": [
+        -4893.7,
+        0,
+        -3947.9
+      ]
+    },
+    "ftm_rest_day": {
+      "avgMs": 51.85,
+      "p95Ms": 70.2,
+      "fps": 19.3,
+      "calls": 896,
+      "tris": 6936936,
+      "pr": 1,
+      "pos": [
+        -5118.3,
+        0,
+        -3772
+      ]
+    },
+    "ftm_rest_night": {
+      "avgMs": 61.84,
+      "p95Ms": 86.8,
+      "fps": 16.2,
+      "calls": 913,
+      "tris": 7229658,
+      "pr": 1,
+      "pos": [
+        -5118.3,
+        0,
+        -3772
+      ]
+    },
+    "ftm_pharm_day": {
+      "avgMs": 57.09,
+      "p95Ms": 89,
+      "fps": 17.5,
+      "calls": 793,
+      "tris": 9105399,
+      "pr": 1,
+      "pos": [
+        -5428.9,
+        0,
+        -3953.3
+      ]
+    },
+    "ftm_pharm_night": {
+      "avgMs": 74.76,
+      "p95Ms": 111,
+      "fps": 13.4,
+      "calls": 782,
+      "tris": 8949800,
+      "pr": 1,
+      "pos": [
+        -5428.9,
+        0,
+        -3953.3
+      ]
+    },
+    "hia_clothes_day": {
+      "avgMs": 98.52,
+      "p95Ms": 122.3,
+      "fps": 10.2,
+      "calls": 950,
+      "tris": 7349758,
+      "pr": 1,
+      "pos": [
+        -152.6,
+        0,
+        -5243.5
+      ]
+    },
+    "hia_clothes_night": {
+      "avgMs": 95.22,
+      "p95Ms": 105.2,
+      "fps": 10.5,
+      "calls": 992,
+      "tris": 7649581,
+      "pr": 1,
+      "pos": [
+        -152.6,
+        0,
+        -5243.5
+      ]
+    },
+    "cyp_clothes_day": {
+      "avgMs": 128.99,
+      "p95Ms": 160,
+      "fps": 7.8,
+      "calls": 779,
+      "tris": 7973819,
+      "pr": 1,
+      "pos": [
+        -1755.7,
+        0,
+        -6160.5
+      ]
+    },
+    "cyp_clothes_night": {
+      "avgMs": 111.24,
+      "p95Ms": 129.7,
+      "fps": 9,
+      "calls": 784,
+      "tris": 8445057,
+      "pr": 1,
+      "pos": [
+        -1755.7,
+        0,
+        -6160.5
+      ]
+    },
+    "clew_salon_day": {
+      "avgMs": 101.35,
+      "p95Ms": 134.6,
+      "fps": 9.9,
+      "calls": 935,
+      "tris": 8276620,
+      "pr": 1,
+      "pos": [
+        -1524.1,
+        0,
+        -3391.4
+      ]
+    },
+    "clew_salon_night": {
+      "avgMs": 185.12,
+      "p95Ms": 374.1,
+      "fps": 5.4,
+      "calls": 916,
+      "tris": 8273509,
+      "pr": 1,
+      "pos": [
+        -1524.1,
+        0,
+        -3391.4
+      ]
+    },
+    "ftm_wide": {
+      "avgMs": 80.3,
+      "p95Ms": 100.1,
+      "fps": 12.5,
+      "calls": 1049,
+      "tris": 7075434,
+      "pr": 1,
+      "pos": [
+        -4893.7,
+        0,
+        -3947.9
+      ]
+    },
+    "ftm_close": {
+      "avgMs": 93.22,
+      "p95Ms": 129,
+      "fps": 10.7,
+      "calls": 787,
+      "tris": 7970032,
+      "pr": 1,
+      "pos": [
+        -4893.7,
+        0,
+        -3947.9
+      ]
+    },
+    "dt_block_day": {
+      "avgMs": 173.91,
+      "p95Ms": 309.5,
+      "fps": 5.8,
+      "calls": 1175,
+      "tris": 9443083,
+      "pr": 1,
+      "pos": [
+        425.4,
+        0.1,
+        -159.6
+      ]
+    },
+    "dt_shop_day": {
+      "avgMs": 132.33,
+      "p95Ms": 277.8,
+      "fps": 7.6,
+      "calls": 753,
+      "tris": 10780594,
+      "pr": 1,
+      "pos": [
+        425.4,
+        0.1,
+        -159.6
+      ]
+    },
+    "dt_shop_night": {
+      "avgMs": 115.13,
+      "p95Ms": 140.6,
+      "fps": 8.7,
+      "calls": 782,
+      "tris": 12218043,
+      "pr": 1,
+      "pos": [
+        425.3,
+        0.1,
+        -159.7
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico",
+    "ERR THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\n\nMaterial Name: PortSolanaOcean\nMaterial Type: ShaderMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:436: 'uLookV' : undeclared identifier\nERROR: 0:436: 'x' :  field selection requires structure, vector, or interface block on left hand side\nERROR: 0:436: 'uLookV' : undeclared identifier\nERROR: 0:436: 'x' :  field selection requires structure, vector, or interface block on left hand side\n\n  431: \t\t\tfloat f"
+  ]
+}

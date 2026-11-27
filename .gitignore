@@ -23,3 +23,6 @@ __pycache__/
 # stage 1 map v3 staging (rebuild with tools/v2/map3/run.sh)
 tools/v2/map3/out/miami/
 tools/v2/map3/out/work/
+
+# trailer capture frames and per-shot clips (tools/v2/trailer/capture.mjs)
+docs/v2/trailer/frames/

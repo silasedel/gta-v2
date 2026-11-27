@@ -1,0 +1,25 @@
+{
+  "set": "s7",
+  "when": "2026-11-17T15:09:43.529Z",
+  "shots": {
+    "shore6_top": {
+      "avgMs": 30.37,
+      "calls": 142
+    },
+    "shore6_low": {
+      "avgMs": 37.93,
+      "calls": 472
+    },
+    "shore7": {
+      "avgMs": 37.05,
+      "calls": 418
+    },
+    "beach_air": {
+      "avgMs": 46.54,
+      "calls": 581
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

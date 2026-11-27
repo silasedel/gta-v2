@@ -1,0 +1,9 @@
+{
+ "steps": {
+  "go": "{\"readyS\":20.27,\"timedOut\":false}",
+  "panic": "{\"seated\":1}",
+  "states": "[\"flee\"]",
+  "states2": "[\"flee\"]"
+ },
+ "errors": []
+}

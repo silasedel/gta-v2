@@ -1,0 +1,54 @@
+{
+ "when": "2026-11-21T09:30:35.821Z",
+ "args": {
+  "missions": "story3.necklace,story3.flowers",
+  "tag": "nov21-check"
+ },
+ "missions": {
+  "story3.necklace": {
+   "steps": [
+    "enter",
+    "greet",
+    "counter",
+    "pick",
+    "wrap",
+    "leave",
+    "mari",
+    "give"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "emerald",
+    "solid"
+   ],
+   "start": 63845,
+   "seconds": 59,
+   "errors": []
+  },
+  "story3.flowers": {
+   "steps": [
+    "stand",
+    "greet",
+    "pick",
+    "wrap",
+    "mari",
+    "give"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "white"
+   ],
+   "start": 126358,
+   "seconds": 30,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "ok": true,
+ "forced": [],
+ "seconds": 157
+}

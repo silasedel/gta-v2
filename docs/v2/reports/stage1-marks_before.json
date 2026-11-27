@@ -1,0 +1,74 @@
+{
+  "set": "marks_before",
+  "when": "2026-11-17T04:38:27.366Z",
+  "shots": {
+    "j1209top": {
+      "avgMs": 18.68,
+      "p95Ms": 25.6,
+      "fps": 53.5,
+      "calls": 194,
+      "tris": 3153153,
+      "pr": 1,
+      "pos": [
+        -866.4,
+        0,
+        4831.8
+      ]
+    },
+    "j913top": {
+      "avgMs": 17.76,
+      "p95Ms": 22.5,
+      "fps": 56.3,
+      "calls": 192,
+      "tris": 2685264,
+      "pr": 1,
+      "pos": [
+        -866.4,
+        0,
+        4831.8
+      ]
+    },
+    "j1083top": {
+      "avgMs": 16.91,
+      "p95Ms": 20.3,
+      "fps": 59.1,
+      "calls": 196,
+      "tris": 2761483,
+      "pr": 1,
+      "pos": [
+        -866.4,
+        0,
+        4831.8
+      ]
+    },
+    "j1838top": {
+      "avgMs": 18.32,
+      "p95Ms": 23.4,
+      "fps": 54.6,
+      "calls": 183,
+      "tris": 3396583,
+      "pr": 1,
+      "pos": [
+        -866.4,
+        0,
+        4831.8
+      ]
+    },
+    "j1835top": {
+      "avgMs": 16.63,
+      "p95Ms": 19.2,
+      "fps": 60.1,
+      "calls": 207,
+      "tris": 3146411,
+      "pr": 1,
+      "pos": [
+        -866.4,
+        0,
+        4831.8
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

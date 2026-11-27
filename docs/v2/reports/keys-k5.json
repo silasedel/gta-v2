@@ -1,0 +1,63 @@
+{
+  "set": "k5",
+  "when": "2026-11-17T09:01:09.169Z",
+  "shots": {
+    "r0_deck": {
+      "avgMs": 43.9,
+      "p95Ms": 58.6,
+      "calls": 780,
+      "tris": 5250022
+    },
+    "r0_deck_dusk": {
+      "avgMs": 100.23,
+      "p95Ms": 149.1,
+      "calls": 776,
+      "tris": 4873246
+    },
+    "r0_deck_rain": {
+      "avgMs": 42.21,
+      "p95Ms": 56.8,
+      "calls": 713,
+      "tris": 4808941
+    },
+    "r1_front": {
+      "avgMs": 48.82,
+      "p95Ms": 67,
+      "calls": 775,
+      "tris": 4845263
+    },
+    "r2_back": {
+      "avgMs": 71.95,
+      "p95Ms": 124.3,
+      "calls": 821,
+      "tris": 4272705
+    },
+    "r3_side": {
+      "avgMs": 63.92,
+      "p95Ms": 106.8,
+      "calls": 903,
+      "tris": 5276990
+    },
+    "r4_stairs": {
+      "avgMs": 52.68,
+      "p95Ms": 69.7,
+      "calls": 813,
+      "tris": 4850445
+    },
+    "r5_aerial": {
+      "avgMs": 52.67,
+      "p95Ms": 61.4,
+      "calls": 867,
+      "tris": 4461690
+    },
+    "r0b_deck": {
+      "avgMs": 45.91,
+      "p95Ms": 63.3,
+      "calls": 803,
+      "tris": 5218016
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

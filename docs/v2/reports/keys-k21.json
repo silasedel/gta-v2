@@ -1,0 +1,27 @@
+{
+  "set": "k21",
+  "when": "2026-11-17T12:29:18.436Z",
+  "shots": {
+    "r0b_deck": {
+      "avgMs": 79.82,
+      "p95Ms": 137.8,
+      "calls": 756,
+      "tris": 5231908
+    },
+    "r1_front": {
+      "avgMs": 59.02,
+      "p95Ms": 96.7,
+      "calls": 627,
+      "tris": 4654201
+    },
+    "r3_side": {
+      "avgMs": 28043.3,
+      "p95Ms": 28043.3,
+      "calls": 796,
+      "tris": 5395265
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

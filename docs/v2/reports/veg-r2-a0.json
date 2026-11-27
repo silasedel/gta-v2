@@ -1,0 +1,56 @@
+{
+ "set": "a0",
+ "when": "2026-11-17T14:27:29.242Z",
+ "runs": {
+  "A": {
+   "nico_deck": {
+    "avgMs": 35.61,
+    "p95Ms": 47.6,
+    "calls": 972,
+    "tris": 8096070
+   },
+   "sr916": {
+    "avgMs": 27.83,
+    "p95Ms": 40.1,
+    "calls": 770,
+    "tris": 5699860
+   },
+   "sr955": {
+    "avgMs": 27.82,
+    "p95Ms": 28.4,
+    "calls": 836,
+    "tris": 8447153
+   },
+   "bench_air": {
+    "avgMs": 20.91,
+    "p95Ms": 27.7,
+    "calls": 557,
+    "tris": 4674278
+   },
+   "b_bush_round": {
+    "avgMs": 26.96,
+    "p95Ms": 31.1,
+    "calls": 984,
+    "tris": 6157014
+   },
+   "b_poinciana": {
+    "avgMs": 25.45,
+    "p95Ms": 33.6,
+    "calls": 994,
+    "tris": 6193733
+   },
+   "b_coconut_palm": {
+    "avgMs": 23.48,
+    "p95Ms": 32.6,
+    "calls": 536,
+    "tris": 5449540
+   },
+   "b_royal_palm": {
+    "avgMs": 27.34,
+    "p95Ms": 36.6,
+    "calls": 768,
+    "tris": 5847429
+   }
+  }
+ }
+}

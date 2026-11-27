@@ -1,0 +1,21 @@
+{
+  "set": "r2k5",
+  "when": "2026-11-17T14:56:31.139Z",
+  "shots": {
+    "planter": {
+      "avgMs": 40.69,
+      "p95Ms": 56.4,
+      "calls": 780,
+      "tris": 7630988
+    },
+    "r0b_deck": {
+      "avgMs": 39.75,
+      "p95Ms": 62.7,
+      "calls": 831,
+      "tris": 7614065
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

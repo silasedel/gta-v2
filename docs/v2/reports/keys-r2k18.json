@@ -1,0 +1,29 @@
+{
+  "set": "r2k18",
+  "when": "2026-11-17T17:24:25.902Z",
+  "shots": {
+    "r0b_deck": {
+      "avgMs": 70.62,
+      "p95Ms": 122.6,
+      "calls": 880,
+      "tris": 8729167
+    },
+    "r0_deck_rain": {
+      "avgMs": 78.51,
+      "p95Ms": 103.1,
+      "calls": 904,
+      "tris": 8897644
+    },
+    "stops": {
+      "avgMs": 12377.4,
+      "p95Ms": 12377.4,
+      "calls": 862,
+      "tris": 8753781
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico",
+    "ERR THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\n\nMaterial Name: car-paint\nMaterial Type: MeshPhysicalMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1831: '+' : wrong operand types - no operation '+' exists that takes a left-hand operand of type 'highp 3-component vector of float' and a right operand of type 'highp 2-component vector of float' (or there is no acceptable conversion)\n\n  1826: \tclearcoatMapN.xy *= clearcoatNormalScale;\n  1827: \tclearcoatN",
+    "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: car-paint\nMaterial Type: MeshPhysicalMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1833: '+' : wrong operand types - no operation '+' exists that takes a left-hand operand of type 'highp 3-component vector of float' and a right operand of type 'highp 2-component vector of float' (or there is no acceptable conversion)\n\n  1828: \tclearcoatMapN.xy *= clearcoatNormalScale;\n  1829: \tclearco"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "set": "bldn",
+  "when": "2026-11-17T02:56:05.422Z",
+  "shots": {
+    "n7": {
+      "avgMs": 70.15,
+      "p95Ms": 97.6,
+      "fps": 14.3,
+      "calls": 253,
+      "tris": 2193026,
+      "pr": 1,
+      "pos": [
+        -829.7,
+        0,
+        5279.3
+      ]
+    },
+    "n8": {
+      "avgMs": 59.67,
+      "p95Ms": 182.1,
+      "fps": 16.8,
+      "calls": 244,
+      "tris": 2130214,
+      "pr": 1,
+      "pos": [
+        -829.7,
+        0,
+        5279.3
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

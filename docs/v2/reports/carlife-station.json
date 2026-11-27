@@ -1,0 +1,18 @@
+{
+ "part": "station",
+ "when": "2026-11-21T11:38:33.746Z",
+ "checks": {
+  "no trees or poles left under the canopy (+2 m)": "ok",
+  "no stray marker at the station": "ok",
+  "all three fuel sites have a station": "FAIL site:13039,site:13064",
+  "Esc closes the menu without pausing": "ok"
+ },
+ "shots": [
+  "docs/v2/shots/garage_nov20/station_01_eye_from_street.png",
+  "docs/v2/shots/garage_nov20/station_02_eye_pump_lane.png",
+  "docs/v2/shots/garage_nov20/station_03_eye_back_corner.png",
+  "docs/v2/shots/garage_nov20/station_04_eye_night_street.png",
+  "docs/v2/shots/garage_nov20/station_05_eye_night_lane.png"
+ ],
+ "errors": []
+}

@@ -1,0 +1,873 @@
+{
+ "when": "2026-11-26T05:27:49.073Z",
+ "runs": [
+  {
+   "line": [
+    -1796,
+    4990,
+    -1796,
+    4860
+   ],
+   "firstLand": 100.5,
+   "peak": 20.2,
+   "stop": {
+    "t": 1795671019818,
+    "along": 94,
+    "side": 0,
+    "v": -3.6,
+    "beached": false,
+    "bowWater": true,
+    "inBoat": true
+   },
+   "last": {
+    "t": 1795671026308,
+    "along": 98.7,
+    "side": 0,
+    "v": -1.3,
+    "beached": false,
+    "bowWater": true,
+    "inBoat": true
+   },
+   "bowAtStop": 98,
+   "gapToLand": 2.5,
+   "aground": 0,
+   "rows": [
+    {
+     "t": 1795671010386,
+     "along": 0.3,
+     "side": 0,
+     "v": 2.3,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671010962,
+     "along": 2.6,
+     "side": 0,
+     "v": 6.2,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671011540,
+     "along": 6.4,
+     "side": 0,
+     "v": 9.3,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671012106,
+     "along": 12.5,
+     "side": 0,
+     "v": 12.4,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671012653,
+     "along": 19.6,
+     "side": 0,
+     "v": 14.7,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671013189,
+     "along": 25,
+     "side": 0,
+     "v": 16,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671013718,
+     "along": 30.2,
+     "side": 0,
+     "v": 16.9,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671014382,
+     "along": 36.9,
+     "side": 0,
+     "v": 17.8,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671015000,
+     "along": 43.9,
+     "side": 0,
+     "v": 18.6,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671015571,
+     "along": 48.3,
+     "side": 0,
+     "v": 18.9,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671016131,
+     "along": 54,
+     "side": 0,
+     "v": 19.1,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671016807,
+     "along": 60.4,
+     "side": 0,
+     "v": 19.3,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671017358,
+     "along": 67.9,
+     "side": 0,
+     "v": 19.6,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671018058,
+     "along": 77.1,
+     "side": 0,
+     "v": 19.9,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671018880,
+     "along": 86.7,
+     "side": 0,
+     "v": 20.1,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671019499,
+     "along": 94.8,
+     "side": 0,
+     "v": 20.2,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671020083,
+     "along": 93.5,
+     "side": 0,
+     "v": -1.6,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671020681,
+     "along": 93.6,
+     "side": 0,
+     "v": 1.9,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671021200,
+     "along": 94.6,
+     "side": 0,
+     "v": -0.8,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671021721,
+     "along": 94.6,
+     "side": 0,
+     "v": 0,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671022455,
+     "along": 94.7,
+     "side": 0,
+     "v": 0.3,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671022995,
+     "along": 94.8,
+     "side": 0,
+     "v": 0.2,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671023605,
+     "along": 94.8,
+     "side": 0,
+     "v": -0.1,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671024139,
+     "along": 94.9,
+     "side": 0,
+     "v": 0.1,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671024658,
+     "along": 95,
+     "side": 0,
+     "v": 0.3,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671025349,
+     "along": 95.9,
+     "side": 0,
+     "v": 3.8,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671025964,
+     "along": 98.5,
+     "side": 0,
+     "v": 7,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    }
+   ],
+   "still": "docs/v2/shots/showcase_nov25/qa/boatshore_1.jpg"
+  },
+  {
+   "line": [
+    -920,
+    5608,
+    -990,
+    5523
+   ],
+   "firstLand": 98.5,
+   "peak": 20.1,
+   "stop": {
+    "t": 1795671050458,
+    "along": 104.6,
+    "side": -0.2,
+    "v": 6.8,
+    "beached": false,
+    "bowWater": false,
+    "inBoat": true
+   },
+   "last": {
+    "t": 1795671053541,
+    "along": 105.5,
+    "side": -0.2,
+    "v": 0,
+    "beached": true,
+    "bowWater": false,
+    "inBoat": true
+   },
+   "bowAtStop": 108.6,
+   "gapToLand": -10.1,
+   "aground": 2,
+   "rows": [
+    {
+     "t": 1795671037813,
+     "along": 0.2,
+     "side": 0,
+     "v": 1.6,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671038384,
+     "along": 1.5,
+     "side": 0,
+     "v": 4.7,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671039050,
+     "along": 3.5,
+     "side": 0,
+     "v": 7.1,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671039596,
+     "along": 6.4,
+     "side": 0,
+     "v": 9.4,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671040158,
+     "along": 10.7,
+     "side": 0,
+     "v": 11.6,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671040675,
+     "along": 15.8,
+     "side": 0,
+     "v": 13.6,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671041271,
+     "along": 21,
+     "side": -0.1,
+     "v": 15,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671041961,
+     "along": 26.8,
+     "side": -0.1,
+     "v": 16.2,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671042499,
+     "along": 31.3,
+     "side": -0.1,
+     "v": 17,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671043052,
+     "along": 37.7,
+     "side": -0.1,
+     "v": 17.8,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671043655,
+     "along": 43.7,
+     "side": -0.1,
+     "v": 18.3,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671044186,
+     "along": 49.3,
+     "side": -0.1,
+     "v": 18.7,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671044820,
+     "along": 54.3,
+     "side": -0.1,
+     "v": 19,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671045416,
+     "along": 60.1,
+     "side": -0.1,
+     "v": 19.3,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671045951,
+     "along": 65.3,
+     "side": -0.1,
+     "v": 19.5,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671046547,
+     "along": 70.2,
+     "side": -0.1,
+     "v": 19.7,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671047186,
+     "along": 76.5,
+     "side": -0.1,
+     "v": 19.8,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671047742,
+     "along": 81.8,
+     "side": -0.1,
+     "v": 19.9,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671048298,
+     "along": 87.1,
+     "side": -0.1,
+     "v": 20,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671048827,
+     "along": 91.8,
+     "side": -0.1,
+     "v": 20.1,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671049424,
+     "along": 97.8,
+     "side": -0.1,
+     "v": 20.1,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671050189,
+     "along": 103.2,
+     "side": -0.1,
+     "v": 11.2,
+     "beached": false,
+     "bowWater": false,
+     "inBoat": true
+    },
+    {
+     "t": 1795671050798,
+     "along": 105.4,
+     "side": -0.2,
+     "v": 3.4,
+     "beached": true,
+     "bowWater": false,
+     "inBoat": true
+    },
+    {
+     "t": 1795671051320,
+     "along": 105.5,
+     "side": -0.2,
+     "v": 0,
+     "beached": true,
+     "bowWater": false,
+     "inBoat": true
+    },
+    {
+     "t": 1795671051857,
+     "along": 105.5,
+     "side": -0.2,
+     "v": 0,
+     "beached": true,
+     "bowWater": false,
+     "inBoat": true
+    },
+    {
+     "t": 1795671052406,
+     "along": 105.5,
+     "side": -0.2,
+     "v": 0,
+     "beached": true,
+     "bowWater": false,
+     "inBoat": true
+    },
+    {
+     "t": 1795671052925,
+     "along": 105.5,
+     "side": -0.2,
+     "v": 0,
+     "beached": true,
+     "bowWater": false,
+     "inBoat": true
+    },
+    {
+     "t": 1795671053541,
+     "along": 105.5,
+     "side": -0.2,
+     "v": 0,
+     "beached": true,
+     "bowWater": false,
+     "inBoat": true
+    }
+   ],
+   "still": "docs/v2/shots/showcase_nov25/qa/boatshore_2.jpg"
+  },
+  {
+   "line": [
+    -1365,
+    5254,
+    -1409,
+    5200
+   ],
+   "firstLand": 68.5,
+   "peak": 20.6,
+   "stop": null,
+   "last": {
+    "t": 1795671080788,
+    "along": 292.4,
+    "side": 3,
+    "v": 20.3,
+    "beached": false,
+    "bowWater": true,
+    "inBoat": true
+   },
+   "bowAtStop": null,
+   "gapToLand": null,
+   "aground": 0,
+   "rows": [
+    {
+     "t": 1795671064957,
+     "along": 0.2,
+     "side": 0,
+     "v": 1.9,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671065479,
+     "along": 2.5,
+     "side": -0.1,
+     "v": 6.2,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671066011,
+     "along": 6.6,
+     "side": -0.1,
+     "v": 9.6,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671066527,
+     "along": 12.4,
+     "side": 0,
+     "v": 12.6,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671067043,
+     "along": 19.6,
+     "side": 0,
+     "v": 14.9,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671067573,
+     "along": 28.1,
+     "side": 0,
+     "v": 16.7,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671068094,
+     "along": 37,
+     "side": 0.1,
+     "v": 17.8,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671068602,
+     "along": 46.4,
+     "side": 0,
+     "v": 18.6,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671069107,
+     "along": 56.3,
+     "side": 0,
+     "v": 19.3,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671069625,
+     "along": 66,
+     "side": 0,
+     "v": 19.6,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671070145,
+     "along": 76.2,
+     "side": 0.1,
+     "v": 19.7,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671070702,
+     "along": 87.1,
+     "side": 0.1,
+     "v": 19.8,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671071225,
+     "along": 97.7,
+     "side": 0.2,
+     "v": 20,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671071740,
+     "along": 108.1,
+     "side": 0.4,
+     "v": 20.2,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671072270,
+     "along": 118.5,
+     "side": 0.5,
+     "v": 20.2,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671072775,
+     "along": 128.9,
+     "side": 0.6,
+     "v": 20.2,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671073292,
+     "along": 139.3,
+     "side": 0.7,
+     "v": 20.3,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671073807,
+     "along": 149.8,
+     "side": 0.8,
+     "v": 20.4,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671074334,
+     "along": 160.4,
+     "side": 0.9,
+     "v": 20.3,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671074852,
+     "along": 170.9,
+     "side": 1,
+     "v": 20.3,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671075357,
+     "along": 181.4,
+     "side": 1.1,
+     "v": 20.4,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671075887,
+     "along": 192,
+     "side": 1.3,
+     "v": 20.6,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671076403,
+     "along": 202.6,
+     "side": 1.5,
+     "v": 20.5,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671076906,
+     "along": 212.9,
+     "side": 1.7,
+     "v": 20.5,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671077420,
+     "along": 223.5,
+     "side": 1.9,
+     "v": 20.6,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671077923,
+     "along": 233.5,
+     "side": 2.1,
+     "v": 20.6,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671078437,
+     "along": 244.1,
+     "side": 2.3,
+     "v": 20.5,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671078954,
+     "along": 255,
+     "side": 2.5,
+     "v": 20.4,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671079458,
+     "along": 265.6,
+     "side": 2.7,
+     "v": 20.5,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671080026,
+     "along": 276.5,
+     "side": 2.8,
+     "v": 20.5,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    },
+    {
+     "t": 1795671080536,
+     "along": 287.4,
+     "side": 3,
+     "v": 20.3,
+     "beached": false,
+     "bowWater": true,
+     "inBoat": true
+    }
+   ],
+   "still": "docs/v2/shots/showcase_nov25/qa/boatshore_3.jpg"
+  }
+ ]
+}

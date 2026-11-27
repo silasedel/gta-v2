@@ -1,0 +1,238 @@
+{
+ "tag": "after",
+ "when": "2026-11-22T23:22:02.789Z",
+ "probe": {
+  "active": {
+   "id": "nico",
+   "name": "Nico"
+  },
+  "chars": [
+   {
+    "id": "nico",
+    "name": "Nico",
+    "role": "Partner",
+    "active": true,
+    "follow": false,
+    "place": "Key Largo",
+    "pos": {
+     "x": -1008.0953997518073,
+     "y": 0.6229005455970764,
+     "z": 5185.018553438904
+    }
+   },
+   {
+    "id": "mari",
+    "name": "Mari",
+    "role": "Partner",
+    "active": false,
+    "follow": false,
+    "place": "Key Largo",
+    "pos": {
+     "x": -1164.4,
+     "y": 0.05,
+     "z": 5472.8
+    }
+   }
+  ],
+  "mariDebug": {
+   "id": "mari",
+   "mode": "idle",
+   "seat": null,
+   "dist": 327.4893724131281,
+   "target": false,
+   "shots": 0
+  },
+  "player": [
+   -9.83,
+   -0.04,
+   4.03
+  ],
+  "playerWorld": [
+   -1008.1,
+   0.62,
+   5185.02
+  ],
+  "inVehicle": false,
+  "vehicles": [
+   {
+    "key": "coupe3",
+    "at": [
+     -35.52,
+     -0.03,
+     34.56
+    ],
+    "locked": true,
+    "util": null
+   },
+   {
+    "key": "coupe5",
+    "at": [
+     -42.39,
+     0.04,
+     36.03
+    ],
+    "locked": false,
+    "util": null
+   },
+   {
+    "key": "van1",
+    "at": [
+     -58.74,
+     0.04,
+     7.11
+    ],
+    "locked": true,
+    "util": null
+   },
+   {
+    "key": "suv15",
+    "at": [
+     34.83,
+     -0.01,
+     27.12
+    ],
+    "locked": true,
+    "util": null
+   },
+   {
+    "key": "suv8",
+    "at": [
+     -78.72,
+     -0.03,
+     40.58
+    ],
+    "locked": true,
+    "util": null
+   },
+   {
+    "key": "truck9",
+    "at": [
+     -12.75,
+     0.82,
+     3.9
+    ],
+    "locked": false,
+    "util": null
+   },
+   {
+    "key": "ute1",
+    "at": [
+     -22.8,
+     0.62,
+     7.2
+    ],
+    "locked": false,
+    "util": null
+   },
+   {
+    "key": "truck2",
+    "at": [
+     -8.27,
+     0.84,
+     12.9
+    ],
+    "locked": true,
+    "util": null
+   },
+   {
+    "key": "atv1",
+    "at": [
+     6,
+     0.66,
+     6.81
+    ],
+    "locked": false,
+    "util": "Nico's yard, beside the pickup"
+   },
+   {
+    "key": "utv2",
+    "at": [
+     2.59,
+     0.69,
+     9.78
+    ],
+    "locked": false,
+    "util": "Nico's yard, toward the street"
+   },
+   {
+    "key": "van5",
+    "at": [
+     -84.86,
+     0.07,
+     14.38
+    ],
+    "locked": false,
+    "util": null
+   },
+   {
+    "key": "suv14",
+    "at": [
+     -81.49,
+     0.16,
+     10.32
+    ],
+    "locked": false,
+    "util": null
+   },
+   {
+    "key": "suv12",
+    "at": [
+     18.43,
+     0.19,
+     59.35
+    ],
+    "locked": false,
+    "util": null
+   },
+   {
+    "key": "van6",
+    "at": [
+     6.45,
+     0.08,
+     39.7
+    ],
+    "locked": false,
+    "util": null
+   },
+   {
+    "key": "suv3",
+    "at": [
+     20.46,
+     0.16,
+     65.97
+    ],
+    "locked": false,
+    "util": null
+   },
+   {
+    "key": "suv7",
+    "at": [
+     6.75,
+     0.07,
+     52.46
+    ],
+    "locked": false,
+    "util": null
+   }
+  ],
+  "utilPlaced": []
+ },
+ "drive": {
+  "atv1": {
+   "entered": true,
+   "moved": 6.9,
+   "exited": true
+  },
+  "utv2": {
+   "entered": true,
+   "moved": 7.2,
+   "exited": true
+  }
+ },
+ "eval": "{\"cover\":[{\"n\":\"sky\",\"m\":\"PortSolanaSky\",\"t\":\"Mesh\",\"ro\":-1000,\"v\":true,\"y\":[-997.24,1002.76],\"w\":2000,\"hit\":\"111\",\"par\":\"\"},{\"n\":\"terrain\",\"m\":\"terrain\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[-1.23,-0.02],\"w\":124,\"hit\":\"001\",\"par\":\"tile-near--6,25\"},{\"n\":\"tile-batch:terrain\",\"m\":\"terrain\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[-1.35,0],\"w\":1236,\"hit\":\"111\",\"par\":\"miami-city\"},{\"n\":\"tile-batch:M.junction\",\"m\":\"M.junction\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[0,0.05],\"w\":1206,\"hit\":\"111\",\"par\":\"miami-city\"},{\"n\":\"tile-batch:M.parking\",\"m\":\"M.parking\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[0,0.03],\"w\":1177,\"hit\":\"111\",\"par\":\"miami-city\"},{\"n\":\"tile-batch:M.wood\",\"m\":\"M.wood\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[0,0.3],\"w\":1101,\"hit\":\"111\",\"par\":\"miami-city\"},{\"n\":\"tile-batch:roadLane\",\"m\":\"roadLane\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[0,0.05],\"w\":1215,\"hit\":\"111\",\"par\":\"miami-city\"},{\"n\":\"tile-batch:M.markings\",\"m\":\"M.markings\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[0,6.06],\"w\":1166,\"hit\":\"111\",\"par\":\"miami-city\"},{\"n\":\"tile-batch:roadLines\",\"m\":\"roadLines\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[0,0.06],\"w\":1207,\"hit\":\"111\",\"par\":\"miami-city\"},{\"n\":\"tile-batch:M.sidewalk\",\"m\":\"M.sidewalk\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[-0.03,0.15],\"w\":1208,\"hit\":\"111\",\"par\":\"miami-city\"},{\"n\":\"tile-batch:shops:rooms\",\"m\":\"shops:rooms\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[0,3.25],\"w\":1169,\"hit\":\"111\",\"par\":\"miami-city\"},{\"n\":\"tile-batch:terrain\",\"m\":\"terrain\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[-1.35,0],\"w\":1200,\"hit\":\"111\",\"par\":\"miami-city\"},{\"n\":\"tile-batch:M.panels\",\"m\":\"M.panels\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[0,0.15],\"w\":1200,\"hit\":\"111\",\"par\":\"miami-city\"},{\"n\":\"tile-batch:M.sidewalk\",\"m\":\"M.sidewalk\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[-0.03,0.15],\"w\":1204,\"hit\":\"111\",\"par\":\"miami-city\"},{\"n\":\"\",\"m\":\"M.far\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[-0.24,6.85],\"w\":543,\"hit\":\"111\",\"par\":\"chunk-mid--2,6\"},{\"n\":\"\",\"m\":\"facade-far\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[0,12.84],\"w\":522,\"hit\":\"111\",\"par\":\"chunk-mid--2,6\"},{\"n\":\"terrain-lod\",\"m\":\"terrain-lod\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[-0.55,-0.02],\"w\":624,\"hit\":\"111\",\"par\":\"chunk-mid--2,6\"},{\"n\":\"terrain-lod\",\"m\":\"terrain-lod\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[-0.55,-0.02],\"w\":576,\"hit\":\"111\",\"par\":\"chunk-far--2,6\"},{\"n\":\"terrain\",\"m\":\"terrain\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[-1.23,-0.02],\"w\":200,\"hit\":\"110\",\"par\":\"tile-near--5,25\"},{\"n\":\"seabed\",\"m\":\"\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[-6.77,0.01],\"w\":240,\"hit\":\"111\",\"par\":\"\"},{\"n\":\"\",\"m\":\"\",\"t\":\"Mesh\",\"ro\":1,\"v\":true,\"y\":[0,0.76],\"w\":1031,\"hit\":\"111\",\"par\":\"\"},{\"n\":\"r12canalWater\",\"m\":\"r12canalWater\",\"t\":\"Mesh\",\"ro\":61,\"v\":true,\"y\":[-0.11,-0.11],\"w\":37,\"hit\":\"111\",\"par\":\"r4_ext_site_h\"},{\"n\":\"r8water\",\"m\":\"r8water\",\"t\":\"Mesh\",\"ro\":61,\"v\":true,\"y\":[-0.11,0.06],\"w\":66,\"hit\":\"111\",\"par\":\"r4_ext_site_h\"},{\"n\":\"r8waterFeather\",\"m\":\"r8waterFeather\",\"t\":\"Mesh\",\"ro\":62,\"v\":true,\"y\":[-0.11,-0.11],\"w\":68,\"hit\":\"101\",\"par\":\"r4_ext_site_h\"},{\"n\":\"r8canalIn:wood:m\",\"m\":\"wood:m\",\"t\":\"Mesh\",\"ro\":61,\"v\":true,\"y\":[-2.72,0.95],\"w\":37,\"hit\":\"111\",\"par\":\"r4_ext_site_h\"},{\"n\":\"r8wat:wood:m\",\"m\":\"wood:m\",\"t\":\"Mesh\",\"ro\":61,\"v\":true,\"y\":[-5.36,2.98],\"w\":85,\"hit\":\"111\",\"par\":\"r4_ext_site_h\"},{\"n\":\"r8wat:wood\",\"m\":\"wood\",\"t\":\"Mesh\",\"ro\":61,\"v\":true,\"y\":[-0.24,0.97],\"w\":84,\"hit\":\"111\",\"par\":\"r4_ext_site_h\"},{\"n\":\"r8wat:paint:a:0.55:0.85:1:0\",\"m\":\"paint:a:0.55:0.85:1:0\",\"t\":\"Mesh\",\"ro\":61,\"v\":true,\"y\":[-0.31,1.86],\"w\":54,\"hit\":\"110\",\"par\":\"r4_ext_site_h\"},{\"n\":\"plants:stems\",\"m\":\"plants:stem\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[0.36,3.22],\"w\":41,\"hit\":\"010\",\"par\":\"nh_ext\"},{\"n\":\"r8watD:fin:steel\",\"m\":\"fin:steel\",\"t\":\"Mesh\",\"ro\":61,\"v\":true,\"y\":[-1.22,2.09],\"w\":63,\"hit\":\"111\",\"par\":\"r4_detail_site_h\"},{\"n\":\"r8watD:art:r8chain\",\"m\":\"art:r8chain\",\"t\":\"Mesh\",\"ro\":61,\"v\":true,\"y\":[0.92,2.02],\"w\":37,\"hit\":\"111\",\"par\":\"r4_detail_site_h\"},{\"n\":\"nh_frontyard\",\"m\":\"ground:nicoFrontYard\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[-5.11,0.86],\"w\":63,\"hit\":\"110\",\"par\":\"nh_site\"},{\"n\":\"site:ground:pbr:shell_floor_01:3.2:0:0:0:::1.5:1::0.85::0.55\",\"m\":\"ground:pbr:shell_floor_01:3.2:0:0:0:::1.5:1::0.85::0.55\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[-5.44,0.85],\"w\":84,\"hit\":\"111\",\"par\":\"nh_site\"},{\"n\":\"site:keys:matted\",\"m\":\"keys:matted\",\"t\":\"Mesh\",\"ro\":2,\"v\":true,\"y\":[-0.22,0.86],\"w\":49,\"hit\":\"010\",\"par\":\"nh_site\"},{\"n\":\"site:keys:leaves\",\"m\":\"keys:leaves\",\"t\":\"Mesh\",\"ro\":2,\"v\":true,\"y\":[-0.05,0.88],\"w\":51,\"hit\":\"110\",\"par\":\"nh_site\"},{\"n\":\"dressing-spawn-street\",\"m\":\"dressing-props\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[-0.02,10.52],\"w\":285,\"hit\":\"111\",\"par\":\"\"},{\"n\":\"dressing-breakables\",\"m\":\"dressing-props\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[0,1.65],\"w\":294,\"hit\":\"110\",\"par\":\"\"},{\"n\":\"houses:spawn:1:pbr:concrete_wall_008:1.6:0:0:0:14871030::2.3:1:0.4:0.7::\",\"m\":\"pbr:concrete_wall_008:1.6:0:0:0:14871030::2.3:1:0.4:0.7::\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[-0.05,4.03],\"w\":257,\"hit\":\"010\",\"par\":\"\"},{\"n\":\"houses:spawn:1:paint:a:0.22:0.72:1:0\",\"m\":\"paint:a:0.22:0.72:1:0\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[-0.02,9.48],\"w\":301,\"hit\":\"111\",\"par\":\"\"},{\"n\":\"houses:spawn:1:house:window\",\"m\":\"house:window\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[0.28,5.6],\"w\":297,\"hit\":\"110\",\"par\":\"\"},{\"n\":\"houses:spawn:1:wood\",\"m\":\"wood\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[-0.3,9.68],\"w\":302,\"hit\":\"111\",\"par\":\"\"},{\"n\":\"houses:spawn:1:fin:metalPaint\",\"m\":\"fin:metalPaint\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[0,6.83],\"w\":294,\"hit\":\"110\",\"par\":\"\"},{\"n\":\"houses:spawn:1:fin:plastic\",\"m\":\"fin:plastic\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[0.01,4.29],\"w\":298,\"hit\":\"110\",\"par\":\"\"},{\"n\":\"houses:spawn:1:tin\",\"m\":\"tin\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[3.16,9.82],\"w\":302,\"hit\":\"111\",\"par\":\"\"},{\"n\":\"houses:spawn:2:paint:a:0.22:0.72:1:0\",\"m\":\"paint:a:0.22:0.72:1:0\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[0.02,9.48],\"w\":301,\"hit\":\"111\",\"par\":\"\"},{\"n\":\"houses:spawn:2:house:window\",\"m\":\"house:window\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[1.17,5.63],\"w\":297,\"hit\":\"110\",\"par\":\"\"},{\"n\":\"houses:spawn:2:wood\",\"m\":\"wood\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[0.03,9.68],\"w\":302,\"hit\":\"111\",\"par\":\"\"},{\"n\":\"houses:spawn:2:tin\",\"m\":\"tin\",\"t\":\"Mesh\",\"ro\":0,\"v\":true,\"y\":[3.16,9.69],\"w\":302,\"hit\":\"111\",\"par\":\"\"},{\"n\":\"\",\"m\":\"\",\"t\":\"Mesh\",\"ro\":1,\"v\":false,\"y\":[0.59,0.82],\"w\":24,\"hit\":\"010\",\"par\":\"\"},{\"n\":\"\",\"m\":\"\",\"t\":\"Mesh\",\"ro\":1,\"v\":false,\"y\":[0.59,0.73],\"w\":23,\"hit\":\"110\",\"par\":\"\"}],\"camL\":[8.610730139905172,2.1016615642241403,-1.0398678875963014],\"st\":{\"cut\":4,\"cutTris\":191,\"seabed\":2,\"noPark\":31}}",
+ "errors": [
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: Part 03\nMaterial Type: MeshPhysicalMaterial\n\nProgram Info Log: Vertex shader is not compiled.\nVERTEX\n\nERROR: 0:612: 'instanceMatrix' : undeclared identifier\nERROR: 0:613: 'instanceMatrix' : undeclared identifier\nERROR: 0:614: 'instanceMatrix' : undeclared identifier\n\n  607: \t#ifdef USE_INSTANCING\n  608: \t\tworldPosition = instanceMatrix * worldPosition;\n  609: \t#endif\n  610: \tworldPosition = modelMatrix * worldPosition;",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: lambert1\nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Vertex shader is not compiled.\nVERTEX\n\nERROR: 0:620: 'instanceMatrix' : undeclared identifier\nERROR: 0:621: 'instanceMatrix' : undeclared identifier\nERROR: 0:622: 'instanceMatrix' : undeclared identifier\n\n  615: \t#ifdef USE_INSTANCING\n  616: \t\tworldPosition = instanceMatrix * worldPosition;\n  617: \t#endif\n  618: \tworldPosition = modelMatrix * worldPosition",
+  "ERR THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\n\nMaterial Name: Material.002\nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Vertex shader is not compiled.\nVERTEX\n\nERROR: 0:611: 'instanceMatrix' : undeclared identifier\nERROR: 0:612: 'instanceMatrix' : undeclared identifier\nERROR: 0:613: 'instanceMatrix' : undeclared identifier\n\n  606: \t#ifdef USE_INSTANCING\n  607: \t\tworldPosition = instanceMatrix * worldPosition;\n  608: \t#endif\n  609: \tworldPosition = modelMatrix * worldPositio"
+ ]
+}

@@ -1,0 +1,101 @@
+{
+  "updated": "Nov 23, 10:05 am",
+  "stats": [
+    {
+      "value": "715,609",
+      "label": "lines of code"
+    },
+    {
+      "value": "40,278",
+      "label": "asset files"
+    },
+    {
+      "value": "46",
+      "label": "missions"
+    },
+    {
+      "value": "329",
+      "label": "AI agents deployed"
+    }
+  ],
+  "chunks": [
+    {
+      "name": "New city missions, side jobs, street events, jail",
+      "note": "Done: 6 missions + 3 job givers pass in one full run, street events, walk-in jail with break-out, staggered phone texts, precinct lobby",
+      "pct": 100,
+      "weight": 18
+    },
+    {
+      "name": "New water, swamp and air missions",
+      "note": "Done: 3 boat races, Gator Country, Borrowed Wings (steal a jet or Humvee), Island Hop (seaplane cargo), all voiced, AI boats bump, Key West error fixed",
+      "pct": 100,
+      "weight": 14
+    },
+    {
+      "name": "Checking and fixing every existing mission",
+      "note": "Done: all ~30 existing missions pass, choice cards replaced by actions or the talk wheel, mission cars follow roads, your gun models, jet ski buying, hats fit Mari, shoe sign",
+      "pct": 100,
+      "weight": 20
+    },
+    {
+      "name": "Frame rate (toward 60 fps)",
+      "note": "Clean Mac app benchmark vs yesterday: downtown 75 \u2192 34 ms per frame, Everglades 47 \u2192 24 ms, chase 75 \u2192 42 ms, interiors 57 \u2192 32 ms (about twice as smooth)",
+      "pct": 100,
+      "weight": 20
+    },
+    {
+      "name": "Airboat cage, swamp water, house collisions",
+      "note": "Done: wire fan cage, dry hull, tea-brown calm swamp water with reflections, short V wake, exact colliders at Nico's house, floating parked cars fixed, EV charger removed",
+      "pct": 100,
+      "weight": 8
+    },
+    {
+      "name": "Car lights by age and model",
+      "note": "Done: lights by car age (sealed beam, halogen, xenon, LED), auto lights, high beams, brake/reverse/third brake light, signals, hazards, dash glow, dome light, realistic road beams",
+      "pct": 100,
+      "weight": 8
+    },
+    {
+      "name": "Florida plates on every car",
+      "note": "Done: all 63 cars have one Florida plate on the rear, none on the front; 95% standard Florida, temp tags on new cars, commercial on work trucks, OFFICIAL on police; plates lit at night",
+      "pct": 100,
+      "weight": 6
+    },
+    {
+      "name": "Final build, play check, launch",
+      "note": "Done: Mac app with Florida plates built, benchmarked, play-checked and launched",
+      "pct": 100,
+      "weight": 16
+    },
+    {
+      "name": "True 60 fps",
+      "note": "Built app: Everglades 60 fps, downtown / Brickell / interiors ~40 fps, chase ~30, Keys and night ~20 (heaviest scenes); plant merging still to do",
+      "pct": 80,
+      "weight": 30
+    },
+    {
+      "name": "Your elevator models, straight ocean bridge, more of your models",
+      "note": "Done: your elevator models in lobbies (checked in game), straight ocean bridge + 13 others, your office chair, old safe and cash stacks in shops; the rest of the boxy props need models you don't have yet",
+      "pct": 100,
+      "weight": 10
+    },
+    {
+      "name": "Your play-test fixes (house, Mari, ATV, canal, dock, fence, boats)",
+      "note": "Done: Free Roam as Nico, ATV and mule, canal full of water with no seam, gentle swell, straight dock, fence, boat floating and wakes, police catching you, Skip mission, song, audio cut-outs, jiggle",
+      "pct": 100,
+      "weight": 10
+    },
+    {
+      "name": "Full QA sweep",
+      "note": "Intro 11 fixed (incl. black swamp), cops and NPCs 7 fixed, stores 14 fixed, roads and air 6 fixed; leftovers listed in docs/v2/reports/qa_nov22_*.md",
+      "pct": 100,
+      "weight": 15
+    },
+    {
+      "name": "Intro and play-test polish round",
+      "note": "Loading Story screen, cinematic rain opening, talking mouths, new voices, prison escape attempt, BUSTED screen, police tase not shoot, fire-escape cutscene, your street lamps, realistic falls, knock-over chairs, Mari's arms, one-line subtitles, no title cards",
+      "pct": 100,
+      "weight": 15
+    }
+  ]
+}

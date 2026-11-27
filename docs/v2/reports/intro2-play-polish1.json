@@ -1,0 +1,1856 @@
+{
+ "when": "2026-11-24T22:07:58.682Z",
+ "args": {
+  "pershot": true,
+  "ext": "jpg",
+  "shotdir": "/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot",
+  "tag": "polish1",
+  "to": "intro2.counselor2"
+ },
+ "missions": {
+  "intro2.opening": {
+   "steps": [
+    "meet"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 95183,
+   "heapMB": 3079,
+   "atStart": {
+    "heapMB": 3079,
+    "geo": 1090,
+    "tex": 1125,
+    "sceneKids": 333,
+    "updaters": 108
+   },
+   "ms": 159375,
+   "atPass": {
+    "heapMB": 3250,
+    "geo": 1832,
+    "tex": 2101,
+    "sceneKids": 284,
+    "updaters": 111
+   }
+  },
+  "opening.meet": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.prisonCell": {
+   "steps": [
+    "talk",
+    "dolores",
+    "out"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 254714,
+   "heapMB": 3258,
+   "atStart": {
+    "heapMB": 3258,
+    "geo": 1832,
+    "tex": 2100,
+    "sceneKids": 284,
+    "updaters": 111
+   },
+   "ms": 59664,
+   "atPass": {
+    "heapMB": 3286,
+    "geo": 1832,
+    "tex": 1508,
+    "sceneKids": 284,
+    "updaters": 111
+   }
+  },
+  "prisonCell.dolores": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.prisonWalk": {
+   "steps": [
+    "follow",
+    "door"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 314537,
+   "heapMB": 3293,
+   "atStart": {
+    "heapMB": 3293,
+    "geo": 1832,
+    "tex": 1508,
+    "sceneKids": 284,
+    "updaters": 111
+   },
+   "ms": 36883,
+   "atPass": {
+    "heapMB": 3183,
+    "geo": 1788,
+    "tex": 812,
+    "sceneKids": 284,
+    "updaters": 111
+   }
+  },
+  "prisonWalk.door": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.counselor1": {
+   "steps": [
+    "interview"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 351571,
+   "heapMB": 3190,
+   "atStart": {
+    "heapMB": 3190,
+    "geo": 1788,
+    "tex": 812,
+    "sceneKids": 284,
+    "updaters": 111
+   },
+   "ms": 78011,
+   "atPass": {
+    "heapMB": 3682,
+    "geo": 1781,
+    "tex": 486,
+    "sceneKids": 284,
+    "updaters": 111
+   }
+  },
+  "counselor1.interview": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.robbery": {
+   "steps": [
+    "cafe",
+    "enter",
+    "aim",
+    "take",
+    "grab",
+    "out",
+    "police"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 429736,
+   "heapMB": 3138,
+   "atStart": {
+    "heapMB": 3138,
+    "geo": 1781,
+    "tex": 486,
+    "sceneKids": 284,
+    "updaters": 111
+   },
+   "ms": 114807,
+   "atPass": {
+    "heapMB": 3912,
+    "geo": 2821,
+    "tex": 1467,
+    "sceneKids": 406,
+    "updaters": 108
+   }
+  },
+  "robbery.cafe": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "robbery.police": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.escape": {
+   "steps": [
+    "alley",
+    "climb",
+    "roofs",
+    "roofDoor",
+    "down",
+    "lose"
+   ],
+   "passed": false,
+   "fails": 0,
+   "start": 544779,
+   "heapMB": 3905,
+   "atStart": {
+    "heapMB": 3905,
+    "geo": 2823,
+    "tex": 1475,
+    "sceneKids": 406,
+    "updaters": 108
+   }
+  },
+  "escape.climb": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.arrest": {
+   "steps": [
+    "arrest"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 597439,
+   "heapMB": 4082,
+   "atStart": {
+    "heapMB": 4082,
+    "geo": 3057,
+    "tex": 1679,
+    "sceneKids": 417,
+    "updaters": 108
+   },
+   "ms": 79817,
+   "atPass": {
+    "heapMB": 3501,
+    "geo": 2919,
+    "tex": 1802,
+    "sceneKids": 414,
+    "updaters": 108
+   }
+  },
+  "arrest.cafe": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.counselor2": {
+   "steps": [
+    "aftermath"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 677432,
+   "heapMB": 3524,
+   "atStart": {
+    "heapMB": 3524,
+    "geo": 2921,
+    "tex": 1807,
+    "sceneKids": 415,
+    "updaters": 108
+   },
+   "ms": 93675,
+   "atPass": {
+    "heapMB": 4162,
+    "geo": 2326,
+    "tex": 1681,
+    "sceneKids": 309,
+    "updaters": 109
+   }
+  },
+  "counselor2.aftermath": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.switchNico": {
+   "steps": [],
+   "passed": false,
+   "fails": 0,
+   "start": 771257,
+   "heapMB": 4171,
+   "atStart": {
+    "heapMB": 4171,
+    "geo": 2326,
+    "tex": 1687,
+    "sceneKids": 309,
+    "updaters": 109
+   }
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/opening.meet_s0.jpg",
+   "cam": [
+    -767.1,
+    0.6,
+    -225.3
+   ],
+   "sub": null,
+   "actors": [],
+   "camTight": 0,
+   "ms": 5,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/opening.meet_s1.jpg",
+   "cam": [
+    -766.2,
+    1.8,
+    -233.4
+   ],
+   "sub": null,
+   "actors": [],
+   "camTight": 0,
+   "ms": 5,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/opening.meet_s2.jpg",
+   "cam": [
+    -763.2,
+    1.7,
+    -234.4
+   ],
+   "sub": null,
+   "actors": [],
+   "camTight": 0,
+   "ms": 15,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/opening.meet_s3.jpg",
+   "cam": [
+    -764.9,
+    1.6,
+    -234.4
+   ],
+   "sub": "MariThen get in, or get out of my way.",
+   "actors": [],
+   "camTight": 0,
+   "ms": 5,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/opening.meet_s4.jpg",
+   "cam": [
+    -760,
+    2,
+    -232.3
+   ],
+   "sub": null,
+   "actors": [],
+   "camTight": 0,
+   "ms": 5,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/opening.meet_s5.jpg",
+   "cam": [
+    -764.4,
+    1.7,
+    -234
+   ],
+   "sub": null,
+   "actors": [],
+   "camTight": 0,
+   "ms": 4,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/opening.meet_s6.jpg",
+   "cam": [
+    -769.6,
+    4.3,
+    -218.7
+   ],
+   "sub": null,
+   "actors": [],
+   "camTight": 0,
+   "ms": 4,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/opening.meet_s7.jpg",
+   "cam": [
+    -7052.6,
+    301.7,
+    1499.3
+   ],
+   "sub": null,
+   "actors": [],
+   "camTight": 0,
+   "ms": 6,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/opening.meet_s8.jpg",
+   "cam": [
+    -7051.9,
+    301.7,
+    1499.4
+   ],
+   "sub": null,
+   "actors": [],
+   "camTight": 0,
+   "ms": 6,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/opening.meet_s9.jpg",
+   "cam": [
+    -7044.5,
+    301.6,
+    1500.4
+   ],
+   "sub": null,
+   "actors": [],
+   "camTight": 0,
+   "ms": 5,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/opening.meet_s10.jpg",
+   "cam": [
+    -7047,
+    301,
+    1502.5
+   ],
+   "sub": null,
+   "actors": [],
+   "camTight": 0,
+   "ms": 13,
+   "props": []
+  },
+  "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/intro2.prisonCell_0_talk.jpg",
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/prisonCell.dolores_s0.jpg",
+   "cam": [
+    -7048.1,
+    301.6,
+    1504.1
+   ],
+   "sub": null,
+   "actors": [],
+   "camTight": 0,
+   "ms": 5,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/prisonCell.dolores_s1.jpg",
+   "cam": [
+    -7047.3,
+    301.4,
+    1504.9
+   ],
+   "sub": null,
+   "actors": [],
+   "camTight": 0,
+   "ms": 6,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/prisonCell.dolores_s2.jpg",
+   "cam": [
+    -7046.4,
+    301.3,
+    1505.8
+   ],
+   "sub": null,
+   "actors": [],
+   "camTight": 0,
+   "ms": 6,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/prisonCell.dolores_s3.jpg",
+   "cam": [
+    -7046.8,
+    301.6,
+    1505.7
+   ],
+   "sub": "Officer PrattFour-one-one-two-seven. On your feet.",
+   "actors": [],
+   "camTight": 0,
+   "ms": 8,
+   "props": []
+  },
+  "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/intro2.prisonCell_2_out.jpg",
+  "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/intro2.prisonWalk_0_follow.jpg",
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/prisonWalk.door_s0.jpg",
+   "cam": [
+    -7023.4,
+    301.7,
+    1499.2
+   ],
+   "sub": null,
+   "actors": [],
+   "camTight": 0,
+   "ms": 9,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/counselor1.interview_s0.jpg",
+   "cam": [
+    -7019.2,
+    301.7,
+    1501.8
+   ],
+   "sub": null,
+   "actors": [],
+   "camTight": 0,
+   "ms": 15,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/counselor1.interview_s1.jpg",
+   "cam": [
+    -7018.4,
+    301.3,
+    1500.2
+   ],
+   "sub": null,
+   "actors": [],
+   "camTight": 0,
+   "ms": 21,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/counselor1.interview_s2.jpg",
+   "cam": [
+    -7015.2,
+    301.3,
+    1499.7
+   ],
+   "sub": "Ms. HarlowThey’ll read your arrest report out loud. Then they’ll look at you.",
+   "actors": [],
+   "camTight": 1,
+   "ms": 24,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/counselor1.interview_s3.jpg",
+   "cam": [
+    -7018.4,
+    301.3,
+    1500.2
+   ],
+   "sub": "Ms. HarlowI don’t want the report. I want it from you. Start with that morning.",
+   "actors": [],
+   "camTight": 0,
+   "ms": 28,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/counselor1.interview_s4.jpg",
+   "cam": [
+    -7015.2,
+    301.3,
+    1499.7
+   ],
+   "sub": "MariIt was hot. I’d been up all night doing the math on rent. It didn’t work.",
+   "actors": [],
+   "camTight": 1,
+   "ms": 24,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/counselor1.interview_s5.jpg",
+   "cam": [
+    -7016.1,
+    301.2,
+    1499.6
+   ],
+   "sub": "MariAcross from the coffee shop. I passed it every day.",
+   "actors": [],
+   "camTight": 0,
+   "ms": 21,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/robbery.cafe_s0.jpg",
+   "cam": [
+    2414,
+    1.3,
+    -753.4
+   ],
+   "sub": "MariRent was due Monday. Twelve hundred, and the car note on top.",
+   "actors": [],
+   "camTight": 0,
+   "ms": 13,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/robbery.cafe_s1.jpg",
+   "cam": [
+    2419.9,
+    1.8,
+    -747.5
+   ],
+   "sub": "MariEleven dollars in my account. I just spent four on coffee.",
+   "actors": [],
+   "camTight": 0,
+   "ms": 10,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/robbery.cafe_s2.jpg",
+   "cam": [
+    2419.6,
+    1.8,
+    -744.5
+   ],
+   "sub": "MariMoneyShift. Three hundred percent interest.",
+   "actors": [],
+   "camTight": 0,
+   "ms": 33,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/robbery.cafe_s3.jpg",
+   "cam": [
+    2418.2,
+    1.8,
+    -747
+   ],
+   "sub": "MariFair’s fair.",
+   "actors": [],
+   "camTight": 0,
+   "ms": 17,
+   "props": []
+  },
+  "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/intro2.robbery_1_enter.jpg",
+  "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/intro2.robbery_2_aim.jpg",
+  "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/intro2.robbery_3_take.jpg",
+  "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/intro2.robbery_4_grab.jpg",
+  "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/intro2.robbery_5_out.jpg",
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/robbery.police_s0.jpg",
+   "cam": [
+    2414.3,
+    0.7,
+    -757.7
+   ],
+   "sub": null,
+   "actors": [],
+   "camTight": 0,
+   "ms": 14,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/robbery.police_s1.jpg",
+   "cam": [
+    2418.8,
+    1.5,
+    -760.2
+   ],
+   "sub": null,
+   "actors": [],
+   "camTight": 0,
+   "ms": 19,
+   "props": []
+  },
+  "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/intro2.escape_0_alley.jpg",
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/escape.climb_s0.jpg",
+   "cam": [
+    2427.4,
+    1.3,
+    -762.7
+   ],
+   "sub": "PoliceShe’s going up the fire escape!",
+   "actors": [],
+   "camTight": 0,
+   "ms": 10,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/escape.climb_s1.jpg",
+   "cam": [
+    2429.1,
+    12.3,
+    -761.2
+   ],
+   "sub": null,
+   "actors": [],
+   "camTight": 0,
+   "ms": 12,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/escape.climb_s2.jpg",
+   "cam": [
+    2437.2,
+    10.6,
+    -769.3
+   ],
+   "sub": "MariDon’t look down.",
+   "actors": [],
+   "camTight": 0,
+   "ms": 19,
+   "props": []
+  },
+  "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/intro2.escape_2_roofs.jpg",
+  "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/intro2.escape_3_roofDoor.jpg",
+  "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/intro2.escape_4_down.jpg",
+  "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/intro2.escape_5_lose.jpg",
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/arrest.cafe_s0.jpg",
+   "cam": [
+    2420.2,
+    1.5,
+    -757.4
+   ],
+   "sub": "MariOkay. You did it. Just walk.",
+   "actors": [
+    {
+     "name": "officerF",
+     "y": 0.15,
+     "dy": 0.1,
+     "tpose": false,
+     "dist": 7.9
+    },
+    {
+     "name": "officerM",
+     "y": 0.15,
+     "dy": 0.1,
+     "tpose": false,
+     "dist": 6
+    }
+   ],
+   "camTight": 0,
+   "ms": 24,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/arrest.cafe_s1.jpg",
+   "cam": [
+    2420.2,
+    1.4,
+    -749.2
+   ],
+   "sub": null,
+   "actors": [
+    {
+     "name": "officerF",
+     "y": 0.15,
+     "dy": 0.1,
+     "tpose": false,
+     "dist": 5.4
+    },
+    {
+     "name": "officerM",
+     "y": 0.15,
+     "dy": 0.1,
+     "tpose": false,
+     "dist": 4.3
+    }
+   ],
+   "camTight": 0,
+   "ms": 11,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/arrest.cafe_s2.jpg",
+   "cam": [
+    2418.2,
+    1.8,
+    -748.5
+   ],
+   "sub": "Officer ReyesPolice! Drop the bag! Hands where I can see them!",
+   "actors": [
+    {
+     "name": "officerF",
+     "y": 0.15,
+     "dy": 0,
+     "tpose": false,
+     "dist": 2.9
+    },
+    {
+     "name": "officerM",
+     "y": 0.15,
+     "dy": 0,
+     "tpose": false,
+     "dist": 3
+    }
+   ],
+   "camTight": 0,
+   "ms": 14,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/arrest.cafe_s3.jpg",
+   "cam": [
+    2422.1,
+    0.8,
+    -747.8
+   ],
+   "sub": null,
+   "actors": [
+    {
+     "name": "officerF",
+     "y": 0.15,
+     "dy": 0,
+     "tpose": false,
+     "dist": 4.1
+    },
+    {
+     "name": "officerM",
+     "y": 0.15,
+     "dy": 0,
+     "tpose": false,
+     "dist": 3.1
+    }
+   ],
+   "camTight": 0,
+   "ms": 18,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/arrest.cafe_s4.jpg",
+   "cam": [
+    2419,
+    1.6,
+    -749.2
+   ],
+   "sub": null,
+   "actors": [
+    {
+     "name": "officerF",
+     "y": 0.15,
+     "dy": 0,
+     "tpose": false,
+     "dist": 3.5
+    },
+    {
+     "name": "officerM",
+     "y": 0.15,
+     "dy": 0,
+     "tpose": false,
+     "dist": 3.3
+    }
+   ],
+   "camTight": 0,
+   "ms": 15,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/arrest.cafe_s5.jpg",
+   "cam": [
+    2417.2,
+    2.2,
+    -744.8
+   ],
+   "sub": null,
+   "actors": [
+    {
+     "name": "officerF",
+     "y": 0.15,
+     "dy": 0,
+     "tpose": false,
+     "dist": 1.9
+    },
+    {
+     "name": "officerM",
+     "y": 0.15,
+     "dy": 0,
+     "tpose": false,
+     "dist": 2.9
+    }
+   ],
+   "camTight": 0,
+   "ms": 47,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/arrest.cafe_s6.jpg",
+   "cam": [
+    2414.1,
+    2.8,
+    -756.2
+   ],
+   "sub": null,
+   "actors": [
+    {
+     "name": "officerF",
+     "y": 0.15,
+     "dy": 0,
+     "tpose": false,
+     "dist": 11.6
+    },
+    {
+     "name": "officerM",
+     "y": 0.15,
+     "dy": 0,
+     "tpose": false,
+     "dist": 11.7
+    }
+   ],
+   "camTight": 0,
+   "ms": 19,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/counselor2.aftermath_s0.jpg",
+   "cam": [
+    -7016.2,
+    301.2,
+    1499.7
+   ],
+   "sub": "MariPink. I was pink for a week. You can’t wash that stuff off.",
+   "actors": [],
+   "camTight": 0,
+   "ms": 15,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/counselor2.aftermath_s1.jpg",
+   "cam": [
+    -7018.5,
+    301.3,
+    1500.2
+   ],
+   "sub": "Ms. HarlowArmed robbery. You took the plea: six years, with the gun.",
+   "actors": [],
+   "camTight": 0,
+   "ms": 14,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/counselor2.aftermath_s2.jpg",
+   "cam": [
+    -7015.2,
+    301.3,
+    1499.7
+   ],
+   "sub": "MariI know. I wrote him. He didn’t write back.",
+   "actors": [],
+   "camTight": 1,
+   "ms": 12,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/counselor2.aftermath_s3.jpg",
+   "cam": [
+    -7018.3,
+    301.3,
+    1500.2
+   ],
+   "sub": "MariA real job. A dive shop in Key Largo hires people like me.",
+   "actors": [],
+   "camTight": 0,
+   "ms": 14,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/counselor2.aftermath_s4.jpg",
+   "cam": [
+    -7015.2,
+    301.3,
+    1499.7
+   ],
+   "sub": null,
+   "actors": [],
+   "camTight": 1,
+   "ms": 11,
+   "props": []
+  },
+  {
+   "f": "../../../../../../private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/pershot/counselor2.aftermath_s5.jpg",
+   "cam": [
+    -7019.2,
+    301.7,
+    1501.8
+   ],
+   "sub": "Ms. HarlowKeep your record clean in here. I’ll write the letter.",
+   "actors": [],
+   "camTight": 0,
+   "ms": 9,
+   "props": []
+  }
+ ],
+ "memory": [
+  {
+   "s": 159,
+   "m": "opening.meet",
+   "heapMB": 3392,
+   "geo": 1697,
+   "tex": 1765,
+   "calls": 471,
+   "kids": 362,
+   "upd": 116
+  },
+  {
+   "s": 190,
+   "m": "opening.meet",
+   "heapMB": 3696,
+   "geo": 1879,
+   "tex": 2023,
+   "calls": 482,
+   "kids": 362,
+   "upd": 116
+  },
+  {
+   "s": 224,
+   "m": "opening.meet",
+   "heapMB": 3334,
+   "geo": 1797,
+   "tex": 2035,
+   "calls": 313,
+   "kids": 301,
+   "upd": 116
+  },
+  {
+   "s": 253,
+   "m": "opening.meet",
+   "heapMB": 3236,
+   "geo": 1826,
+   "tex": 2098,
+   "calls": 105,
+   "kids": 301,
+   "upd": 116
+  },
+  {
+   "s": 283,
+   "m": "prisonCell.dolores",
+   "heapMB": 3275,
+   "geo": 1838,
+   "tex": 1590,
+   "calls": 104,
+   "kids": 287,
+   "upd": 113
+  },
+  {
+   "s": 311,
+   "m": "intro2.prisonCell",
+   "heapMB": 3274,
+   "geo": 1832,
+   "tex": 1516,
+   "calls": 295,
+   "kids": 289,
+   "upd": 112
+  },
+  {
+   "s": 343,
+   "m": "prisonWalk.door",
+   "heapMB": 3355,
+   "geo": 1788,
+   "tex": 1386,
+   "calls": 216,
+   "kids": 288,
+   "upd": 113
+  },
+  {
+   "s": 373,
+   "m": "counselor1.interview",
+   "heapMB": 3227,
+   "geo": 1790,
+   "tex": 709,
+   "calls": 158,
+   "kids": 285,
+   "upd": 112
+  },
+  {
+   "s": 402,
+   "m": "counselor1.interview",
+   "heapMB": 3498,
+   "geo": 1789,
+   "tex": 612,
+   "calls": 153,
+   "kids": 285,
+   "upd": 112
+  },
+  {
+   "s": 432,
+   "m": "intro2.robbery",
+   "heapMB": 3386,
+   "geo": 1928,
+   "tex": 675,
+   "calls": 434,
+   "kids": 330,
+   "upd": 111
+  },
+  {
+   "s": 470,
+   "m": "robbery.cafe",
+   "heapMB": 3604,
+   "geo": 2375,
+   "tex": 1176,
+   "calls": 606,
+   "kids": 394,
+   "upd": 112
+  },
+  {
+   "s": 505,
+   "m": "intro2.robbery",
+   "heapMB": 3451,
+   "geo": 2702,
+   "tex": 1353,
+   "calls": 843,
+   "kids": 414,
+   "upd": 111
+  },
+  {
+   "s": 540,
+   "m": "robbery.police",
+   "heapMB": 3855,
+   "geo": 2809,
+   "tex": 1478,
+   "calls": 699,
+   "kids": 423,
+   "upd": 115
+  },
+  {
+   "s": 576,
+   "m": "intro2.escape",
+   "heapMB": 3829,
+   "geo": 3254,
+   "tex": 1710,
+   "calls": 672,
+   "kids": 433,
+   "upd": 114
+  },
+  {
+   "s": 608,
+   "m": "arrest.cafe",
+   "heapMB": 3490,
+   "geo": 2954,
+   "tex": 1853,
+   "calls": 765,
+   "kids": 428,
+   "upd": 114
+  },
+  {
+   "s": 639,
+   "m": "arrest.cafe",
+   "heapMB": 3601,
+   "geo": 2933,
+   "tex": 1808,
+   "calls": 735,
+   "kids": 428,
+   "upd": 116
+  },
+  {
+   "s": 671,
+   "m": "arrest.cafe",
+   "heapMB": 3709,
+   "geo": 2934,
+   "tex": 1810,
+   "calls": 633,
+   "kids": 428,
+   "upd": 116
+  },
+  {
+   "s": 700,
+   "m": "counselor2.aftermath",
+   "heapMB": 3592,
+   "geo": 2407,
+   "tex": 1560,
+   "calls": 93,
+   "kids": 310,
+   "upd": 110
+  },
+  {
+   "s": 728,
+   "m": "counselor2.aftermath",
+   "heapMB": 3780,
+   "geo": 2416,
+   "tex": 1571,
+   "calls": 113,
+   "kids": 310,
+   "upd": 110
+  },
+  {
+   "s": 757,
+   "m": "counselor2.aftermath",
+   "heapMB": 4024,
+   "geo": 2387,
+   "tex": 1701,
+   "calls": 112,
+   "kids": 310,
+   "upd": 110
+  }
+ ],
+ "ok": true,
+ "state": {
+  "forced": [],
+  "done": false,
+  "freeRoam": false,
+  "finished": [
+   "intro2.opening",
+   "intro2.prisonCell",
+   "intro2.prisonWalk",
+   "intro2.counselor1",
+   "intro2.robbery",
+   "intro2.escape",
+   "intro2.arrest",
+   "intro2.counselor2"
+  ],
+  "locked": true,
+  "active": "nico"
+ },
+ "music": [
+  {
+   "cue": "open_street",
+   "cs": "opening.meet",
+   "cst": 0,
+   "m": "intro2.opening",
+   "step": "meet"
+  },
+  {
+   "cue": "intro_meeting_brown_plains",
+   "cs": "opening.meet",
+   "cst": 22.2,
+   "m": "intro2.opening",
+   "step": "meet"
+  },
+  {
+   "cue": "jail_ashes_of_a_melody",
+   "cs": "opening.meet",
+   "cst": 39.7,
+   "m": "intro2.opening",
+   "step": "meet"
+  },
+  {
+   "cue": "counselor_ashes",
+   "cs": "counselor1.interview",
+   "cst": 0,
+   "m": "intro2.counselor1",
+   "step": "interview"
+  },
+  {
+   "cue": "intro_robbery_pulse_pressure",
+   "cs": "robbery.cafe",
+   "cst": 6.2,
+   "m": "intro2.robbery",
+   "step": "cafe"
+  },
+  {
+   "cue": "chase",
+   "cs": "robbery.police",
+   "cst": 0,
+   "m": "intro2.robbery",
+   "step": "police"
+  },
+  {
+   "cue": "chase",
+   "cs": "escape.climb",
+   "cst": 0,
+   "m": "intro2.escape",
+   "step": "climb"
+  },
+  {
+   "cue": "arrest",
+   "cs": "arrest.cafe",
+   "cst": 5.3,
+   "m": "intro2.arrest",
+   "step": "arrest"
+  },
+  {
+   "cue": "counselor2",
+   "cs": "counselor2.aftermath",
+   "cst": 0,
+   "m": "intro2.counselor2",
+   "step": "aftermath"
+  }
+ ],
+ "lint": [
+  {
+   "cs": "counselor2.aftermath",
+   "at": 4.6,
+   "who": "Mari",
+   "text": "Two thousand one hundred dollars. All of it ruined.",
+   "issues": [
+    "18 chars/s on screen (2.8 s)"
+   ]
+  }
+ ],
+ "ready": [
+  {
+   "label": "mission:intro2.opening",
+   "t": 110594,
+   "waits": {
+    "persons": 0,
+    "assets": 7247,
+    "gpu": 11182,
+    "frames": 641
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 103,
+   "pace": {
+    "ok": false,
+    "ms": 319,
+    "worst": 120
+   },
+   "ms": 19070,
+   "timedOut": false,
+   "ok": false,
+   "n": 1
+  },
+  {
+   "label": "cutscene:opening.meet",
+   "t": 130211,
+   "waits": {
+    "persons": 0,
+    "assets": 7057,
+    "gpu": 209,
+    "frames": 354
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 272,
+    "worst": 28
+   },
+   "ms": 7621,
+   "timedOut": false,
+   "ok": true,
+   "n": 2,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 15,
+    "warmedTiles": 0,
+    "frames": 77,
+    "p50": 21,
+    "max": 88,
+    "over50": 5
+   }
+  },
+  {
+   "label": "mission:intro2.prisonCell",
+   "t": 255223,
+   "waits": {
+    "persons": 0,
+    "assets": 1566,
+    "gpu": 27,
+    "frames": 223
+   },
+   "missing": [],
+   "pinned": [
+    "p196",
+    "p197",
+    "p199"
+   ],
+   "textureSample": [
+    "_Texture",
+    "_Texture",
+    "_Texture"
+   ],
+   "hiResLate": [
+    "p196"
+   ],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 182,
+    "worst": 21
+   },
+   "ms": 1816,
+   "timedOut": false,
+   "ok": true,
+   "n": 3,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": -385,
+    "warmedTiles": 0,
+    "frames": 120,
+    "p50": 17,
+    "max": 25,
+    "over50": 0
+   }
+  },
+  {
+   "label": "cutscene:prisonCell.dolores",
+   "t": 260287,
+   "waits": {
+    "persons": 0,
+    "assets": 1519,
+    "gpu": 26,
+    "frames": 223
+   },
+   "missing": [],
+   "pinned": [
+    "p196",
+    "p197",
+    "p199"
+   ],
+   "hiResLate": [
+    "p196"
+   ],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 184,
+    "worst": 21
+   },
+   "ms": 1769,
+   "timedOut": false,
+   "ok": true,
+   "n": 4,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": -4,
+    "warmedTiles": 0,
+    "frames": 120,
+    "p50": 17,
+    "max": 26,
+    "over50": 0
+   }
+  },
+  {
+   "label": "mission:intro2.prisonWalk",
+   "t": 315040,
+   "waits": {
+    "persons": 0,
+    "assets": 1568,
+    "gpu": 49,
+    "frames": 238
+   },
+   "missing": [],
+   "pinned": [
+    "p195",
+    "p198"
+   ],
+   "textureSample": [
+    "_Texture",
+    "_Texture",
+    "_Texture"
+   ],
+   "hiResLate": [
+    "p195"
+   ],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 184,
+    "worst": 22
+   },
+   "ms": 1855,
+   "timedOut": false,
+   "ok": true,
+   "n": 5,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": -57,
+    "warmedTiles": 0,
+    "frames": 115,
+    "p50": 17,
+    "max": 28,
+    "over50": 0
+   }
+  },
+  {
+   "label": "cutscene:prisonWalk.door",
+   "t": 339434,
+   "waits": {
+    "persons": 0,
+    "assets": 1585,
+    "gpu": 67,
+    "frames": 239
+   },
+   "missing": [],
+   "pinned": [
+    "p195"
+   ],
+   "hiResLate": [
+    "p195"
+   ],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 182,
+    "worst": 25
+   },
+   "ms": 1891,
+   "timedOut": false,
+   "ok": true,
+   "n": 6,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": -6,
+    "warmedTiles": 0,
+    "frames": 102,
+    "p50": 18,
+    "max": 34,
+    "over50": 0
+   }
+  },
+  {
+   "label": "mission:intro2.counselor1",
+   "t": 352077,
+   "waits": {
+    "persons": 0,
+    "assets": 684,
+    "gpu": 32,
+    "frames": 249
+   },
+   "missing": [],
+   "pinned": [
+    "p194"
+   ],
+   "textureSample": [
+    "_Texture",
+    "_Texture",
+    "_Texture"
+   ],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 198,
+    "worst": 29
+   },
+   "ms": 965,
+   "timedOut": false,
+   "ok": true,
+   "n": 7
+  },
+  {
+   "label": "cutscene:counselor1.interview",
+   "t": 353528,
+   "waits": {
+    "persons": 0,
+    "assets": 1,
+    "gpu": 48,
+    "frames": 275
+   },
+   "missing": [],
+   "pinned": [
+    "p194"
+   ],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 219,
+    "worst": 23
+   },
+   "ms": 324,
+   "timedOut": false,
+   "ok": true,
+   "n": 8,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 0,
+    "warmedTiles": 0,
+    "frames": 112,
+    "p50": 17,
+    "max": 24,
+    "over50": 0
+   }
+  },
+  {
+   "label": "mission:intro2.robbery",
+   "t": 442585,
+   "waits": {
+    "persons": 0,
+    "assets": 7110,
+    "gpu": 414,
+    "frames": 1663
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 14,
+   "pace": {
+    "ok": false,
+    "ms": 1534,
+    "worst": 119
+   },
+   "ms": 9187,
+   "timedOut": false,
+   "ok": false,
+   "n": 9
+  },
+  {
+   "label": "cutscene:robbery.cafe",
+   "t": 452300,
+   "waits": {
+    "persons": 0,
+    "assets": 7117,
+    "gpu": 4,
+    "frames": 496
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 4,
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 393,
+    "worst": 39
+   },
+   "ms": 7617,
+   "timedOut": false,
+   "ok": true,
+   "n": 10,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 1,
+    "warmedTiles": 0,
+    "frames": 42,
+    "p50": 28,
+    "max": 629,
+    "over50": 3
+   }
+  },
+  {
+   "label": "cutscene:robbery.police",
+   "t": 524721,
+   "waits": {
+    "persons": 0,
+    "assets": 7066,
+    "gpu": 79,
+    "frames": 866
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 1,
+   "pace": {
+    "ok": true,
+    "ms": 763,
+    "worst": 43
+   },
+   "ms": 8010,
+   "timedOut": false,
+   "ok": true,
+   "n": 11,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": -5,
+    "warmedTiles": 0,
+    "frames": 46,
+    "p50": 40,
+    "max": 93,
+    "over50": 6
+   }
+  },
+  {
+   "label": "mission:intro2.escape",
+   "t": 545959,
+   "waits": {
+    "persons": 0,
+    "assets": 0,
+    "gpu": 14,
+    "frames": 497
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 2,
+   "pace": {
+    "ok": true,
+    "ms": 379,
+    "worst": 42
+   },
+   "ms": 511,
+   "timedOut": false,
+   "ok": true,
+   "n": 12,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": -2,
+    "warmedTiles": 0,
+    "frames": 59,
+    "p50": 33,
+    "max": 46,
+    "over50": 0
+   }
+  },
+  {
+   "label": "cutscene:escape.climb",
+   "t": 549229,
+   "waits": {
+    "persons": 0,
+    "assets": 0,
+    "gpu": 5,
+    "frames": 1596
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": false,
+    "ms": 1470,
+    "worst": 244
+   },
+   "ms": 1602,
+   "timedOut": false,
+   "ok": false,
+   "n": 13,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 22,
+    "warmedTiles": 0,
+    "frames": 53,
+    "p50": 34,
+    "max": 95,
+    "over50": 3
+   }
+  },
+  {
+   "label": "mission:intro2.arrest",
+   "t": 598365,
+   "waits": {
+    "persons": 0,
+    "assets": 7098,
+    "gpu": 98,
+    "frames": 366
+   },
+   "missing": [],
+   "pinned": [],
+   "textureSample": [
+    "Planter Square M Planter Square Color",
+    "Planter Square M Planter Square Normal",
+    "Barrier M Barrier Metallic-Planter Square M Planter Square Roughness",
+    "Metal Normal"
+   ],
+   "hiResLate": [],
+   "texturesStalled": 5,
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 1,
+   "pace": {
+    "ok": true,
+    "ms": 287,
+    "worst": 31
+   },
+   "ms": 7562,
+   "timedOut": false,
+   "ok": true,
+   "n": 14
+  },
+  {
+   "label": "cutscene:arrest.cafe",
+   "t": 606405,
+   "waits": {
+    "persons": 0,
+    "assets": 7091,
+    "gpu": 8,
+    "frames": 421
+   },
+   "missing": [],
+   "pinned": [
+    "p73",
+    "p63"
+   ],
+   "textureSample": [
+    "Planter Square M Planter Square Color",
+    "Planter Square M Planter Square Normal",
+    "Barrier M Barrier Metallic-Planter Square M Planter Square Roughness",
+    "Metal Normal"
+   ],
+   "hiResLate": [
+    "p73",
+    "p63"
+   ],
+   "texturesStalled": 8,
+   "streamLate": 7,
+   "compile": "done",
+   "uploaded": 1,
+   "pace": {
+    "ok": true,
+    "ms": 329,
+    "worst": 35
+   },
+   "ms": 7520,
+   "timedOut": false,
+   "ok": true,
+   "n": 15,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 5,
+    "warmedTiles": 0,
+    "frames": 61,
+    "p50": 31,
+    "max": 51,
+    "over50": 1
+   }
+  },
+  {
+   "label": "mission:intro2.counselor2",
+   "t": 678364,
+   "waits": {
+    "persons": 0,
+    "assets": 7041,
+    "gpu": 18,
+    "frames": 215
+   },
+   "missing": [],
+   "pinned": [
+    "p194"
+   ],
+   "textureSample": [
+    "Planter Square M Planter Square Color",
+    "Planter Square M Planter Square Normal",
+    "Barrier M Barrier Metallic-Planter Square M Planter Square Roughness",
+    "Metal Normal"
+   ],
+   "hiResLate": [],
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 7,
+   "pace": {
+    "ok": true,
+    "ms": 182,
+    "worst": 19
+   },
+   "ms": 7274,
+   "timedOut": false,
+   "ok": true,
+   "n": 16
+  },
+  {
+   "label": "cutscene:counselor2.aftermath",
+   "t": 686090,
+   "waits": {
+    "persons": 0,
+    "assets": 5918,
+    "gpu": 9,
+    "frames": 219
+   },
+   "missing": [],
+   "pinned": [
+    "p194"
+   ],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 177,
+    "worst": 18
+   },
+   "ms": 6146,
+   "timedOut": false,
+   "ok": true,
+   "n": 17,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 0,
+    "warmedTiles": 0,
+    "frames": 119,
+    "p50": 17,
+    "max": 23,
+    "over50": 0
+   }
+  }
+ ],
+ "seconds": 772
+}

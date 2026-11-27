@@ -1,0 +1,24 @@
+{
+  "set": "t4",
+  "when": "2026-11-17T08:07:09.623Z",
+  "log": {
+    "helpers:eval": "helpers3 ok",
+    "dt_go:eval": 1,
+    "dt_go": "{\"work\":[{\"kind\":\"work\",\"x\":533.28,\"y\":0,\"z\":-63.26},{\"kind\":\"work\",\"x\":535.06,\"y\":0,\"z\":-64.53},{\"kind\":\"work\",\"x\":536.26,\"y\":0,\"z\":-64.89},{\"kind\":\"work\",\"x\":539.26,\"y\":0,\"z\":-64.93},{\"kind\":\"work\",\"x\":539.28,\"y\":0,\"z\":-63.33},{\"kind\":\"work\",\"x\":542.26,\"y\":0,\"z\":-64.96},{\"kind\":\"work\",\"x\":543.46,\"y\":0,\"z\":-64.63},{\"kind\":\"work\",\"x\":214.08,\"y\":0,\"z\":-59.26},{\"kind\":\"work\",\"x\":212.87,\"y\":0,\"z\":-59.58},{\"kind\":\"work\",\"x\":351.76,\"y\":0.15,\"z\":84.6},{\"kind\":\"work\",\"x\":427.33,\"y\":0,\"z\":-311.37},{\"kind\":\"work\",\"x\":243.58,\"y\":0,\"z\":-230.17}],\"shelter\":[{\"kind\":\"shelter\",\"x\":423.64,\"y\":0.15,\"z\":-260.61},{\"kind\":\"shelter\",\"x\":399.08,\"y\":0.15,\"z\":-344.11},{\"kind\":\"shelter\",\"x\":356.1,\"y\":0.15,\"z\":-389.52},{\"kind\":\"shelter\",\"x\":466.32,\"y\":0.15,\"z\":186.28}],\"hyd\":0,\"bin\":92,\"bench\":85,\"meter\":46}",
+    "downtown:eval": "{\"edge\":1738,\"kind\":\"trunk\",\"name\":\"State Road 1042\",\"width\":19,\"at\":[402.8,-131]}",
+    "busstop:eval": "[431.6,-256.4]",
+    "work1:eval": "[{\"kind\":\"work\",\"x\":533.28,\"y\":0,\"z\":-63.26},[538.8,-71.6]]",
+    "havana_go:eval": 1,
+    "havana:eval": "{\"edge\":1818,\"kind\":\"secondary\",\"name\":\"SW 10th Ave\",\"width\":10,\"at\":[-674.8,-53.5]}",
+    "homestead_go:eval": 1,
+    "homestead_lot:eval": "{\"owner\":\"house:map:13033\",\"items\":[[\"mailbox_post\",-879.1,4711.2,0],[\"cart\",-880.6,4707.6,4],[\"cart\",-880.9,4706.8,6]]}",
+    "homestead_lot2:eval": "{\"owner\":\"house:map:13035\",\"items\":[[\"mailbox_post\",-872.9,4747.6,6],[\"cart\",-873.7,4743.9,9],[\"cart\",-873.9,4742.8,6]]}",
+    "hy_setup:eval": 1,
+    "hydrant:eval": "no hydrant",
+    "hy_go:eval": "no car",
+    "hy_b": "{\"brk\":{\"items\":100,\"broken\":5,\"debris\":0},\"spray\":0}"
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

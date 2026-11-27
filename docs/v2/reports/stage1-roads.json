@@ -1,0 +1,48 @@
+{
+  "set": "roads",
+  "when": "2026-11-17T03:04:01.917Z",
+  "shots": {
+    "ramp_urban4": {
+      "avgMs": 151.79,
+      "p95Ms": 290.7,
+      "fps": 6.6,
+      "calls": 615,
+      "tris": 4769602,
+      "pr": 1,
+      "pos": [
+        297,
+        0.1,
+        -300
+      ]
+    },
+    "plaza_dt": {
+      "avgMs": 48.42,
+      "p95Ms": 85.1,
+      "fps": 20.7,
+      "calls": 396,
+      "tris": 4831788,
+      "pr": 1,
+      "pos": [
+        297,
+        0.1,
+        -300
+      ]
+    },
+    "ramp_urbanT": {
+      "avgMs": 48.69,
+      "p95Ms": 68.7,
+      "fps": 20.5,
+      "calls": 398,
+      "tris": 4349221,
+      "pr": 1,
+      "pos": [
+        -5515,
+        0.1,
+        -3930
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

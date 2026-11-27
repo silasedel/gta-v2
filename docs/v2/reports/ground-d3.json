@@ -1,0 +1,14 @@
+{
+  "set": "d3",
+  "when": "2026-11-17T20:59:13.143Z",
+  "shots": {
+    "shore6_top": {
+      "avgMs": 48.63,
+      "calls": 407
+    },
+    "beach_air": {
+      "avgMs": 55.68,
+      "calls": 915
+    }
+  }
+}

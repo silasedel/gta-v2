@@ -1,0 +1,61 @@
+{
+  "set": "gkA",
+  "when": "2026-11-17T03:32:22.782Z",
+  "shots": {
+    "mara_air": {
+      "avgMs": 33.06,
+      "p95Ms": 51,
+      "fps": 30.2,
+      "calls": 306,
+      "tris": 3385084,
+      "pr": 1,
+      "pos": [
+        -2783,
+        0,
+        6600
+      ]
+    },
+    "kw_ped": {
+      "avgMs": 29.47,
+      "p95Ms": 43.7,
+      "fps": 33.9,
+      "calls": 233,
+      "tris": 2819947,
+      "pr": 1,
+      "pos": [
+        -4895,
+        0,
+        5940
+      ]
+    },
+    "kw_drv": {
+      "avgMs": 22.34,
+      "p95Ms": 27.9,
+      "fps": 44.8,
+      "calls": 239,
+      "tris": 2522052,
+      "pr": 1,
+      "pos": [
+        -4895,
+        0,
+        5940
+      ]
+    },
+    "kw_air": {
+      "avgMs": 20.68,
+      "p95Ms": 26.2,
+      "fps": 48.4,
+      "calls": 298,
+      "tris": 2670220,
+      "pr": 1,
+      "pos": [
+        -4895,
+        0,
+        5940
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5211/favicon.ico"
+  ]
+}

@@ -1,0 +1,193 @@
+{
+ "pts": [
+  {
+   "x": -895,
+   "z": 4806,
+   "hits": [
+    {
+     "y": -0.314,
+     "shape": 7,
+     "tag": null,
+     "body": "static",
+     "n": 1,
+     "handle": 3.501293059515e-312
+    },
+    {
+     "y": -8,
+     "shape": 1,
+     "tag": null,
+     "body": "static",
+     "n": 1,
+     "handle": 2.57e-322
+    }
+   ],
+   "ground": -5.12,
+   "water": true,
+   "terrain": -0.4280229355281207,
+   "seabed": 5,
+   "sea": -0.12,
+   "surface": "water",
+   "swim": {
+    "swimming": false,
+    "y": -8,
+    "grounded": true
+   }
+  },
+  {
+   "x": -903,
+   "z": 4828,
+   "hits": [
+    {
+     "y": 0,
+     "shape": 6,
+     "tag": null,
+     "body": "static",
+     "n": 1,
+     "handle": 2.6e-322
+    },
+    {
+     "y": -8,
+     "shape": 1,
+     "tag": null,
+     "body": "static",
+     "n": 1,
+     "handle": 2.57e-322
+    }
+   ],
+   "ground": 0,
+   "water": false,
+   "terrain": -0.03379750241325001,
+   "seabed": 0,
+   "sea": -0.12,
+   "surface": "grass_short",
+   "swim": {
+    "swimming": false,
+    "y": 0,
+    "grounded": true
+   }
+  },
+  {
+   "x": -866,
+   "z": 4808,
+   "hits": [
+    {
+     "y": 0,
+     "shape": 6,
+     "tag": null,
+     "body": "static",
+     "n": 1,
+     "handle": 2.6e-322
+    },
+    {
+     "y": -0.35,
+     "shape": 7,
+     "tag": null,
+     "body": "static",
+     "n": 1,
+     "handle": 9.103361947663e-312
+    },
+    {
+     "y": -8,
+     "shape": 1,
+     "tag": null,
+     "body": "static",
+     "n": 1,
+     "handle": 2.57e-322
+    }
+   ],
+   "ground": 0,
+   "water": false,
+   "terrain": -0.02,
+   "seabed": 1.8,
+   "sea": -0.12,
+   "surface": "grass_short",
+   "swim": {
+    "swimming": false,
+    "y": 0,
+    "grounded": true
+   }
+  },
+  {
+   "x": -921,
+   "z": 5296,
+   "hits": [
+    {
+     "y": 0,
+     "shape": 6,
+     "tag": null,
+     "body": "static",
+     "n": 1,
+     "handle": 2.1877776612876e-311
+    },
+    {
+     "y": -0.35,
+     "shape": 7,
+     "tag": null,
+     "body": "static",
+     "n": 1,
+     "handle": 3.115089821579e-311
+    },
+    {
+     "y": -8,
+     "shape": 1,
+     "tag": null,
+     "body": "static",
+     "n": 1,
+     "handle": 2.57e-322
+    }
+   ],
+   "ground": 0,
+   "water": false,
+   "terrain": -0.02,
+   "seabed": 0.45,
+   "sea": -0.12,
+   "surface": "grass_short",
+   "swim": {
+    "swimming": false,
+    "y": 0,
+    "grounded": true
+   }
+  },
+  {
+   "x": -2349,
+   "z": 2658,
+   "hits": [
+    {
+     "y": 0,
+     "shape": 6,
+     "tag": null,
+     "body": "static",
+     "n": 1,
+     "handle": 4.500753072686e-311
+    },
+    {
+     "y": -0.35,
+     "shape": 7,
+     "tag": null,
+     "body": "static",
+     "n": 1,
+     "handle": 4.971836138674e-311
+    },
+    {
+     "y": -8,
+     "shape": 1,
+     "tag": null,
+     "body": "static",
+     "n": 1,
+     "handle": 2.57e-322
+    }
+   ],
+   "ground": 0,
+   "water": false,
+   "terrain": -0.02,
+   "seabed": 0,
+   "sea": -0.12,
+   "surface": "grass_short",
+   "swim": {
+    "swimming": false,
+    "y": 0,
+    "grounded": true
+   }
+  }
+ ]
+}

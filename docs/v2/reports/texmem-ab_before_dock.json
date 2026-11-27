@@ -1,0 +1,80 @@
+{
+ "set": "ab_before_dock",
+ "when": "2026-11-26T06:11:42.655Z",
+ "samples": [
+  {
+   "texMB": 6218,
+   "rgbaMB": 6218,
+   "compMB": 0,
+   "nRgba": 1104,
+   "nComp": 0,
+   "offGpuMB": 2460,
+   "riTex": 1720,
+   "janitorGpu": 1736,
+   "ktx2Drop": null,
+   "big": [
+    [
+     106.7,
+     "map 5120x4096 character-ped/base002"
+    ],
+    [
+     85.3,
+     "map 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "normalMap 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "map 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "map 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "normalMap 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "map 4096x4096 character-ped/base002_1"
+    ],
+    [
+     85.3,
+     "map 4096x4096 nicoHouse/geo_metal_1"
+    ],
+    [
+     85.3,
+     "normalMap 4096x4096 nicoHouse/geo_metal_3"
+    ],
+    [
+     85.3,
+     "roughnessMap 4096x4096 nicoHouse/geo_metal_3"
+    ],
+    [
+     85.3,
+     "metalnessMap 4096x4096 nicoHouse/geo_metal_3"
+    ],
+    [
+     85.3,
+     "map 4096x4096 nicoHouse/Cylinder001_Cylinder004"
+    ]
+   ],
+   "v8MB": 344,
+   "abMB": 2274,
+   "frames": {
+    "fps": 56.9,
+    "avgMs": 17.6,
+    "p95Ms": 16.7,
+    "maxMs": 466.6
+   },
+   "fp": {
+    "gpu": 14131,
+    "ren": 8294
+   },
+   "stop": "dock"
+  }
+ ]
+}

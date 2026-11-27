@@ -1,0 +1,48 @@
+{
+  "set": "R1",
+  "when": "2026-11-17T11:30:43.076Z",
+  "shots": {
+    "havana_st": {
+      "avgMs": 30.73,
+      "p95Ms": 188.8,
+      "fps": 32.5,
+      "calls": 118,
+      "tris": 2142969,
+      "pr": 1,
+      "pos": [
+        -679.3,
+        -1.1,
+        -83.2
+      ]
+    },
+    "dt_st": {
+      "avgMs": 86.41,
+      "p95Ms": 253.5,
+      "fps": 11.6,
+      "calls": 658,
+      "tris": 8147411,
+      "pr": 1,
+      "pos": [
+        428.8,
+        0.1,
+        -156.6
+      ]
+    },
+    "overtown_st": {
+      "avgMs": 47.92,
+      "p95Ms": 54.3,
+      "fps": 20.9,
+      "calls": 805,
+      "tris": 10261970,
+      "pr": 1,
+      "pos": [
+        -17.1,
+        0,
+        -711.8
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+ "set": "nullrt",
+ "when": "2026-11-17T07:18:58.509Z",
+ "places": {
+  "spawn": {
+   "after": "{\"renders\":{\"rt | game.scene | game.camera | at RenderPass.render (node_modules/.vite/deps/three_addons_postprocessing_RenderPass__js.j\":74,\"rt | Scene:1 | OrthographicCamera | at renderPass.render (src/render/post.js:79:11)\":74,\"rt | Mesh:0 | OrthographicCamera | at FullScreenQuad.render (node_modules/.vite/deps/chunk-Y6Z7NOYN.js?v=dfc89375:42:14)\":1184,\"rt | Scene:1 | OrthographicCamera | at Object.render (src/render/post.js:448:11)\":74,\"rt | Scene:1 | OrthographicCamera | at Object.render (src/render/post.js:452:11)\":74,\"CANVAS | Mesh:0 | OrthographicCamera | at FullScreenQuad.render (node_modules/.vite/deps/chunk-Y6Z7NOYN.js?v=dfc89375:42:14)\":74,\"rt | Scene:11 | OrthographicCamera | at renderCascade (src/world/ground/surfaceMask.js?t=1794899218450:111:121)\":10,\"rt | Scene:1 | OrthographicCamera | at renderCascade (src/world/ground/surfaceMask.js?t=1794899218450:113:143)\":10,\"rt | Scene:1 | OrthographicCamera | at renderCascade (src/world/ground/surfaceMask.js?t=1794899218450:114:141)\":10,\"rt | Scene:2 | PerspectiveCamera | at CubeCamera.update (node_modules/.vite/deps/chunk-UG26MVNH.js?v=dfc89375:7834:14)\":1,\"rt | Scene:2 | PerspectiveCamera | at CubeCamera.update (node_modules/.vite/deps/chunk-UG26MVNH.js?v=dfc89375:7836:14)\":1,\"rt | Scene:2 | PerspectiveCamera | at CubeCamera.update (node_modules/.vite/deps/chunk-UG26MVNH.js?v=dfc89375:7838:14)\":1,\"rt | Scene:2 | PerspectiveCamera | at CubeCamera.update (node_modules/.vite/deps/chunk-UG26MVNH.js?v=dfc89375:7840:14)\":1,\"rt | Scene:2 | PerspectiveCamera | at CubeCamera.update (node_modules/.vite/deps/chunk-UG26MVNH.js?v=dfc89375:7842:14)\":1,\"rt | Scene:2 | PerspectiveCamera | at CubeCamera.update (node_modules/.vite/deps/chunk-UG26MVNH.js?v=dfc89375:7845:14)\":1,\"rt | Mesh:0 | OrthographicCamera | at PMREMGenerator._textureToCubeUV (node_modules/.vite/deps/chunk-UG26MVNH.js?v=dfc89375:1\":1,\"rt | Mesh:0 | OrthographicCamera | at PMREMGenerator._halfBlur (node_modules/.vite/deps/chunk-UG26MVNH.js?v=dfc89375:10255:14\":16},\"srgbPrograms\":[\"PortSolanaSky\",\"CubemapToCubeUV\",\"SphericalGaussianBlur\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"sand:fine\",\"sand:fine\",\"sand:fine\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]}",
+   "base": {
+    "med": 63.7,
+    "p95": 75.9,
+    "avg": 61.29,
+    "renderMs": 13.6,
+    "shadowMs": 1.02,
+    "gpuMs": 63.43,
+    "work": 25.8,
+    "calls": 767,
+    "progSw": 239,
+    "sys": {
+     "render": 13.58,
+     "world.step": 3.48,
+     "peds": 1.24,
+     "fixed:vehiclesFixed": 1.17,
+     "upd:anon#14": 0.66,
+     "audio": 0.59,
+     "fixed:playerFixed": 0.34,
+     "upd:unstuckTick": 0.32,
+     "upd:update": 0.3,
+     "hud": 0.29,
+     "upd:anon#2": 0.26,
+     "fixed:boatsFixed": 0.22
+    },
+    "q": "high",
+    "tris": 4408192,
+    "pending": 0
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

@@ -1,0 +1,151 @@
+{
+  "set": "gp10",
+  "when": "2026-11-17T09:11:45.668Z",
+  "runs": {
+    "default": {
+      "park_aerial": {
+        "perf": {
+          "avgMs": 363.73,
+          "p50": 355.2,
+          "calls": 548,
+          "tris": 6845330,
+          "gm": {
+            "ms": 1.4,
+            "n": 28,
+            "cars": 55
+          }
+        },
+        "extra": null
+      },
+      "beach_aerial": {
+        "perf": {
+          "avgMs": 44.86,
+          "p50": 43.9,
+          "calls": 492,
+          "tris": 3265874,
+          "gm": {
+            "ms": 2,
+            "n": 36,
+            "cars": 53
+          }
+        },
+        "extra": null
+      },
+      "cypress_aerial": {
+        "perf": {
+          "avgMs": 31.86,
+          "p50": 31.4,
+          "calls": 277,
+          "tris": 6469340,
+          "gm": {
+            "ms": 1,
+            "n": 7,
+            "cars": 53
+          }
+        },
+        "extra": null
+      },
+      "farm_aerial": {
+        "perf": {
+          "avgMs": 39.1,
+          "p50": 39.5,
+          "calls": 446,
+          "tris": 4537281,
+          "gm": {
+            "ms": 1.2,
+            "n": 22,
+            "cars": 54
+          }
+        },
+        "extra": null
+      },
+      "everglades_aerial": {
+        "perf": {
+          "avgMs": 31.69,
+          "p50": 31.6,
+          "calls": 224,
+          "tris": 3791019,
+          "gm": {
+            "ms": 0.9,
+            "n": 10,
+            "cars": 50
+          }
+        },
+        "extra": null
+      },
+      "airport_aerial": {
+        "perf": {
+          "avgMs": 29.23,
+          "p50": 28.9,
+          "calls": 154,
+          "tris": 2994705,
+          "gm": {
+            "ms": 1.5,
+            "n": 29,
+            "cars": 52
+          }
+        },
+        "extra": null
+      },
+      "airport_graze": {
+        "perf": {
+          "avgMs": 30.4,
+          "p50": 30,
+          "calls": 292,
+          "tris": 3939028,
+          "gm": {
+            "ms": 1.5,
+            "n": 29,
+            "cars": 52
+          }
+        },
+        "extra": null
+      },
+      "cityLots_aerial": {
+        "perf": {
+          "avgMs": 33.83,
+          "p50": 32.7,
+          "calls": 374,
+          "tris": 7151940,
+          "gm": {
+            "ms": 1.3,
+            "n": 42,
+            "cars": 53
+          }
+        },
+        "extra": null
+      },
+      "naples_graze": {
+        "perf": {
+          "avgMs": 73.01,
+          "p50": 72.1,
+          "calls": 463,
+          "tris": 4651764,
+          "gm": {
+            "ms": 1.3,
+            "n": 26,
+            "cars": 51
+          }
+        },
+        "extra": null
+      },
+      "marathon_aerial": {
+        "perf": {
+          "avgMs": 41.43,
+          "p50": 41.4,
+          "calls": 271,
+          "tris": 2945424,
+          "gm": {
+            "ms": 0.7,
+            "n": 6,
+            "cars": 51
+          }
+        },
+        "extra": null
+      }
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

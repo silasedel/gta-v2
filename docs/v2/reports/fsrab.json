@@ -1,0 +1,38 @@
+{
+ "A_old": {
+  "frameMs": 53.45,
+  "cpuMs": 65.25,
+  "gpuMs": null,
+  "internal": [
+   2240,
+   1400
+  ],
+  "scale": 0.7407407407407407,
+  "fsr": false,
+  "frames": 141
+ },
+ "B_fsr": {
+  "frameMs": 41.87,
+  "cpuMs": 49.9,
+  "gpuMs": null,
+  "internal": [
+   1814.3999999999999,
+   1134
+  ],
+  "scale": 1,
+  "fsr": false,
+  "frames": 185
+ },
+ "C_bilinear": {
+  "frameMs": 53.47,
+  "cpuMs": 63.37,
+  "gpuMs": null,
+  "internal": [
+   1814.3999999999999,
+   1134
+  ],
+  "scale": 1,
+  "fsr": false,
+  "frames": 141
+ }
+}

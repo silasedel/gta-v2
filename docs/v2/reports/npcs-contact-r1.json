@@ -1,0 +1,123 @@
+{
+ "tag": "r1",
+ "variants": {
+  "&limbs=0": {
+   "downtown": {
+    "frames": 79,
+    "checks": 330,
+    "inside": 20,
+    "pedHits": 0,
+    "playerHits": 0,
+    "pushes": 0,
+    "insidePer1k": 60.61,
+    "pedHitsPer1k": 0,
+    "worst": [
+     [
+      383,
+      -148,
+      "walk",
+      "RightHand"
+     ],
+     [
+      383,
+      -148,
+      "walk",
+      "RightForeArm"
+     ],
+     [
+      383,
+      -148,
+      "walk",
+      "RightHand"
+     ],
+     [
+      383,
+      -148,
+      "walk",
+      "RightForeArm"
+     ],
+     [
+      383,
+      -148,
+      "walk",
+      "Head"
+     ],
+     [
+      383,
+      -148,
+      "walk",
+      "RightHand"
+     ],
+     [
+      383,
+      -148,
+      "walk",
+      "RightForeArm"
+     ],
+     [
+      383,
+      -148,
+      "walk",
+      "Head"
+     ],
+     [
+      384,
+      -148,
+      "walk",
+      "RightHand"
+     ],
+     [
+      383,
+      -148,
+      "walk",
+      "RightForeArm"
+     ]
+    ],
+    "near": 23,
+    "fps": 22
+   },
+   "brickell": {
+    "frames": 106,
+    "checks": 0,
+    "inside": 0,
+    "pedHits": 0,
+    "playerHits": 0,
+    "pushes": 0,
+    "insidePer1k": 0,
+    "pedHitsPer1k": 0,
+    "worst": [],
+    "near": 23,
+    "fps": 22
+   }
+  },
+  "default": {
+   "downtown": {
+    "frames": 95,
+    "checks": 0,
+    "inside": 0,
+    "pedHits": 0,
+    "playerHits": 0,
+    "pushes": 0,
+    "insidePer1k": 0,
+    "pedHitsPer1k": 0,
+    "worst": [],
+    "near": 23,
+    "fps": 24
+   },
+   "brickell": {
+    "frames": 225,
+    "checks": 0,
+    "inside": 0,
+    "pedHits": 0,
+    "playerHits": 0,
+    "pushes": 0,
+    "insidePer1k": 0,
+    "pedHitsPer1k": 0,
+    "worst": [],
+    "near": 23,
+    "fps": 37
+   }
+  }
+ },
+ "consoleErrors": []
+}

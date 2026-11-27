@@ -1,0 +1,46 @@
+{
+ "set": "e2",
+ "when": "2026-11-17T20:56:23.690Z",
+ "runs": {
+  "A": {
+   "nico_deck": {
+    "avgMs": 47.29,
+    "p95Ms": 60.3,
+    "calls": 981,
+    "tris": 9758246
+   },
+   "nico_street": {
+    "avgMs": 34.61,
+    "p95Ms": 46,
+    "calls": 2012,
+    "tris": 24377144
+   },
+   "nico_eastleg": {
+    "avgMs": 42.9,
+    "p95Ms": 60.4,
+    "calls": 941,
+    "tris": 9295416
+   }
+  },
+  "B": {
+   "nico_deck": {
+    "avgMs": 33.59,
+    "p95Ms": 56.3,
+    "calls": 875,
+    "tris": 8604365
+   },
+   "nico_street": {
+    "avgMs": 35.66,
+    "p95Ms": 45.3,
+    "calls": 790,
+    "tris": 8287946
+   },
+   "nico_eastleg": {
+    "avgMs": 133.82,
+    "p95Ms": 1829.5,
+    "calls": 791,
+    "tris": 7423249
+   }
+  }
+ }
+}

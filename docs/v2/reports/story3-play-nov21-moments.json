@@ -1,0 +1,63 @@
+{
+ "when": "2026-11-21T07:14:46.366Z",
+ "args": {
+  "missions": "story3.casino",
+  "shots": true,
+  "watch": "14",
+  "tag": "nov21-moments"
+ },
+ "missions": {
+  "story3.casino": {
+   "steps": [
+    "brief",
+    "enter",
+    "case",
+    "choice",
+    "alarm",
+    "rig",
+    "staff",
+    "vault",
+    "fill",
+    "filling",
+    "dock",
+    "car",
+    "lose",
+    "lockup",
+    "end"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "alarm"
+   ],
+   "start": 54099,
+   "seconds": 166,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [
+  "docs/v2/shots/missions_nov20/story3_casino/s3.casino.brief_a.png",
+  "docs/v2/shots/missions_nov20/story3_casino/s3.casino.brief_b.png",
+  "docs/v2/shots/missions_nov20/story3_casino/01_enter.png",
+  "docs/v2/shots/missions_nov20/story3_casino/02_case.png",
+  "docs/v2/shots/missions_nov20/story3_casino/03_choice.png",
+  "docs/v2/shots/missions_nov20/story3_casino/04_alarm.png",
+  "docs/v2/shots/missions_nov20/story3_casino/06_staff.png",
+  "docs/v2/shots/missions_nov20/story3_casino/07_vault.png",
+  "docs/v2/shots/missions_nov20/story3_casino/08_fill.png",
+  "docs/v2/shots/missions_nov20/story3_casino/09_filling.png",
+  "docs/v2/shots/missions_nov20/story3_casino/10_dock.png",
+  "docs/v2/shots/missions_nov20/story3_casino/11_car.png",
+  "docs/v2/shots/missions_nov20/story3_casino/moment.casinoLoud_a.png",
+  "docs/v2/shots/missions_nov20/story3_casino/12_lose.png",
+  "docs/v2/shots/missions_nov20/story3_casino/moment.casinoGetaway_a.png",
+  "docs/v2/shots/missions_nov20/story3_casino/13_lockup.png",
+  "docs/v2/shots/missions_nov20/story3_casino/s3.casino.end_a.png",
+  "docs/v2/shots/missions_nov20/story3_casino/s3.casino.end_b.png"
+ ],
+ "ok": true,
+ "forced": [],
+ "seconds": 224
+}

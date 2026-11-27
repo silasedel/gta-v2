@@ -1,0 +1,46 @@
+{
+ "q": "",
+ "samples": [
+  {
+   "camFromSpawn": 1,
+   "pending": 240,
+   "nearTiles300": 7,
+   "nearMissing300": 0,
+   "colMissing200": 0,
+   "idleMs": 3207,
+   "fps": 18.8,
+   "t": 0
+  },
+  {
+   "camFromSpawn": 2,
+   "pending": 227,
+   "nearTiles300": 7,
+   "nearMissing300": 0,
+   "colMissing200": 0,
+   "idleMs": 3207,
+   "fps": 16,
+   "t": 10
+  },
+  {
+   "camFromSpawn": 2,
+   "pending": 171,
+   "nearTiles300": 7,
+   "nearMissing300": 0,
+   "colMissing200": 0,
+   "idleMs": 3207,
+   "fps": 16.1,
+   "t": 20
+  },
+  {
+   "camFromSpawn": 2,
+   "pending": 103,
+   "nearTiles300": 7,
+   "nearMissing300": 0,
+   "colMissing200": 0,
+   "idleMs": 3207,
+   "fps": 18.4,
+   "t": 35
+  }
+ ],
+ "errors": []
+}

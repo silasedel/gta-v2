@@ -1,0 +1,56 @@
+{
+ "set": "t2",
+ "when": "2026-11-17T07:28:48.433Z",
+ "runs": {
+  "A": {
+   "keys_yard": {
+    "avgMs": 17.25,
+    "p95Ms": 20.4,
+    "calls": 415,
+    "tris": 2898554
+   },
+   "keys_air": {
+    "avgMs": 75.82,
+    "p95Ms": 258.1,
+    "calls": 419,
+    "tris": 2964790
+   },
+   "keys_street": {
+    "avgMs": 16.56,
+    "p95Ms": 19.2,
+    "calls": 162,
+    "tris": 2506269
+   },
+   "keys_shore": {
+    "avgMs": 23.56,
+    "p95Ms": 44.5,
+    "calls": 279,
+    "tris": 3245124
+   },
+   "downtown": {
+    "avgMs": 60.71,
+    "p95Ms": 84,
+    "calls": 869,
+    "tris": 8609700
+   },
+   "beach": {
+    "avgMs": 33.06,
+    "p95Ms": 39.8,
+    "calls": 713,
+    "tris": 3278509
+   },
+   "everglades": {
+    "avgMs": 25.25,
+    "p95Ms": 33.4,
+    "calls": 299,
+    "tris": 7614306
+   },
+   "homestead": {
+    "avgMs": 48.74,
+    "p95Ms": 65.7,
+    "calls": 785,
+    "tris": 5548366
+   }
+  }
+ }
+}

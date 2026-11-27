@@ -1,0 +1,18 @@
+{
+  "set": "t9",
+  "when": "2026-11-17T09:10:03.420Z",
+  "log": {
+    "helpers:eval": "helpers3 ok",
+    "sb_go:eval": 1,
+    "sb_go": "{\"cafe\":[{\"kind\":\"cafe\",\"x\":2433.92,\"y\":0.15,\"z\":615.19},{\"kind\":\"cafe\",\"x\":2437.71,\"y\":0.15,\"z\":614.94},{\"kind\":\"cafe\",\"x\":2507.64,\"y\":0.15,\"z\":589.22}],\"umb\":55,\"chairs\":182}",
+    "cafe1:eval": "[2430.9,620.3]",
+    "cafe2:eval": "[2536.8,597.4]",
+    "dt_go:eval": 1,
+    "spray:eval": "{\"kind\":\"hydrant\",\"x\":385.71,\"y\":0.15,\"z\":-127.06}",
+    "bench:eval": "[448.8,-102.6]",
+    "bin:eval": "[477.5,-127.5]"
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

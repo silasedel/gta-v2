@@ -1,0 +1,484 @@
+{
+ "when": "2026-11-22T00:56:03.705Z",
+ "args": {
+  "from": "intro2.arrest",
+  "to": "intro2.smuggling",
+  "tag": "qa22b",
+  "max": "720"
+ },
+ "missions": {
+  "intro2.arrest": {
+   "steps": [
+    "arrest"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 92153,
+   "heapMB": 2839,
+   "atStart": {
+    "heapMB": 2839,
+    "geo": 1252,
+    "tex": 1045,
+    "sceneKids": 321,
+    "updaters": 104
+   },
+   "ms": 46852,
+   "atPass": {
+    "heapMB": 3574,
+    "geo": 2263,
+    "tex": 1886,
+    "sceneKids": 387,
+    "updaters": 104
+   }
+  },
+  "arrest.cafe": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.counselor2": {
+   "steps": [
+    "aftermath"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 139341,
+   "heapMB": 3588,
+   "atStart": {
+    "heapMB": 3588,
+    "geo": 2263,
+    "tex": 1894,
+    "sceneKids": 387,
+    "updaters": 104
+   },
+   "ms": 13763,
+   "atPass": {
+    "heapMB": 3783,
+    "geo": 2082,
+    "tex": 1968,
+    "sceneKids": 294,
+    "updaters": 105
+   }
+  },
+  "counselor2.aftermath": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.switchNico": {
+   "steps": [
+    "dock",
+    "board"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 153263,
+   "heapMB": 3790,
+   "atStart": {
+    "heapMB": 3790,
+    "geo": 2082,
+    "tex": 1962,
+    "sceneKids": 294,
+    "updaters": 105
+   },
+   "ms": 32730,
+   "atPass": {
+    "heapMB": 3660,
+    "geo": 2129,
+    "tex": 2021,
+    "sceneKids": 380,
+    "updaters": 106
+   }
+  },
+  "intro2.switchNico.dock": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.smuggling": {
+   "steps": [
+    "chase",
+    "follow",
+    "away"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 186316,
+   "heapMB": 3688,
+   "atStart": {
+    "heapMB": 3688,
+    "geo": 2129,
+    "tex": 2023,
+    "sceneKids": 380,
+    "updaters": 106
+   },
+   "ms": 52255,
+   "atPass": {
+    "heapMB": 3642,
+    "geo": 2046,
+    "tex": 2165,
+    "sceneKids": 313,
+    "updaters": 104
+   }
+  },
+  "intro2.smuggling.chase": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.packages": {
+   "steps": [],
+   "passed": false,
+   "fails": 0,
+   "start": 238733,
+   "heapMB": 3656,
+   "atStart": {
+    "heapMB": 3656,
+    "geo": 2046,
+    "tex": 2166,
+    "sceneKids": 313,
+    "updaters": 104
+   }
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "memory": [
+  {
+   "s": 149,
+   "m": "counselor2.aftermath",
+   "heapMB": 3723,
+   "geo": 2079,
+   "tex": 1952,
+   "calls": 94,
+   "kids": 295,
+   "upd": 105
+  },
+  {
+   "s": 193,
+   "m": "intro2.smuggling.chase",
+   "heapMB": 3766,
+   "geo": 2159,
+   "tex": 2045,
+   "calls": 269,
+   "kids": 379,
+   "upd": 108
+  },
+  {
+   "s": 235,
+   "m": "intro2.smuggling",
+   "heapMB": 3588,
+   "geo": 2101,
+   "tex": 2138,
+   "calls": 281,
+   "kids": 321,
+   "upd": 106
+  }
+ ],
+ "ok": true,
+ "state": {
+  "forced": [],
+  "done": false,
+  "freeRoam": false,
+  "finished": [
+   "intro2.opening",
+   "intro2.prisonCell",
+   "intro2.prisonWalk",
+   "intro2.counselor1",
+   "intro2.robbery",
+   "intro2.escape",
+   "intro2.arrest",
+   "intro2.counselor2",
+   "intro2.switchNico",
+   "intro2.smuggling"
+  ],
+  "locked": true,
+  "active": "nico"
+ },
+ "music": [
+  {
+   "cue": "counselor2",
+   "cs": "counselor2.aftermath",
+   "cst": 0,
+   "m": "intro2.counselor2",
+   "step": "aftermath"
+  },
+  {
+   "cue": "intro_boat_dragonfly",
+   "cs": "intro2.switchNico.dock",
+   "cst": 0,
+   "m": "intro2.switchNico",
+   "step": "dock"
+  },
+  {
+   "cue": "smuggle",
+   "cs": "intro2.smuggling.chase",
+   "cst": 0,
+   "m": "intro2.smuggling",
+   "step": "chase"
+  }
+ ],
+ "lint": [
+  {
+   "cs": "counselor2.aftermath",
+   "at": 4.6,
+   "who": "Mari",
+   "text": "Two thousand one hundred dollars. All of it ruined.",
+   "issues": [
+    "18 chars/s on screen (2.8 s)"
+   ]
+  }
+ ],
+ "ready": [
+  {
+   "label": "mission:intro2.arrest",
+   "t": 112898,
+   "waits": {
+    "persons": 0,
+    "assets": 7058,
+    "gpu": 3722,
+    "frames": 1824
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 22,
+   "pace": {
+    "ok": false,
+    "ms": 1534,
+    "worst": 148
+   },
+   "ms": 12603,
+   "timedOut": false,
+   "ok": false,
+   "n": 1
+  },
+  {
+   "label": "cutscene:arrest.cafe",
+   "t": 126073,
+   "waits": {
+    "persons": 0,
+    "assets": 5713,
+    "gpu": 19,
+    "frames": 1764
+   },
+   "missing": [],
+   "pinned": [
+    "p73",
+    "p63"
+   ],
+   "hiResLate": [
+    "p73",
+    "p63"
+   ],
+   "compile": "done",
+   "uploaded": 4,
+   "pace": {
+    "ok": false,
+    "ms": 1515,
+    "worst": 105
+   },
+   "ms": 7497,
+   "timedOut": false,
+   "ok": false,
+   "n": 2,
+   "after": {
+    "newPrograms": 4,
+    "newTextures": 20,
+    "warmedTiles": 5,
+    "frames": 23,
+    "p50": 79,
+    "max": 133,
+    "over50": 23
+   }
+  },
+  {
+   "label": "mission:intro2.counselor2",
+   "t": 142165,
+   "waits": {
+    "persons": 0,
+    "assets": 2505,
+    "gpu": 945,
+    "frames": 1722
+   },
+   "missing": [],
+   "pinned": [
+    "p194"
+   ],
+   "hiResLate": [
+    "p194"
+   ],
+   "compile": "done",
+   "uploaded": 18,
+   "pace": {
+    "ok": false,
+    "ms": 1544,
+    "worst": 323
+   },
+   "ms": 5172,
+   "timedOut": false,
+   "ok": false,
+   "n": 3
+  },
+  {
+   "label": "cutscene:counselor2.aftermath",
+   "t": 147902,
+   "waits": {
+    "persons": 0,
+    "assets": 0,
+    "gpu": 18,
+    "frames": 1023
+   },
+   "missing": [],
+   "pinned": [
+    "p194"
+   ],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 901,
+    "worst": 114
+   },
+   "ms": 1042,
+   "timedOut": false,
+   "ok": true,
+   "n": 4,
+   "after": {
+    "newPrograms": 1,
+    "newTextures": 12,
+    "warmedTiles": 7,
+    "frames": 84,
+    "p50": 22,
+    "max": 95,
+    "over50": 2
+   }
+  },
+  {
+   "label": "mission:intro2.switchNico",
+   "t": 160533,
+   "waits": {
+    "persons": 0,
+    "assets": 0,
+    "gpu": 603,
+    "frames": 1893
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 39,
+   "pace": {
+    "ok": false,
+    "ms": 1521,
+    "worst": 151
+   },
+   "ms": 2496,
+   "timedOut": false,
+   "ok": false,
+   "n": 5
+  },
+  {
+   "label": "cutscene:intro2.switchNico.dock",
+   "t": 165186,
+   "waits": {
+    "persons": 0,
+    "assets": 7340,
+    "gpu": 585,
+    "frames": 2075
+   },
+   "missing": [],
+   "pinned": [
+    "p162",
+    "p159"
+   ],
+   "hiResLate": [
+    "p162",
+    "p159"
+   ],
+   "streamLate": 10,
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": false,
+    "ms": 1564,
+    "worst": 149
+   },
+   "ms": 10001,
+   "timedOut": false,
+   "ok": false,
+   "n": 6,
+   "after": {
+    "newPrograms": 2,
+    "newTextures": 1,
+    "warmedTiles": 25,
+    "frames": 18,
+    "p50": 92,
+    "max": 282,
+    "over50": 18
+   }
+  },
+  {
+   "label": "mission:intro2.smuggling",
+   "t": 187292,
+   "waits": {
+    "persons": 0,
+    "assets": 0,
+    "gpu": 162,
+    "frames": 1818
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 18,
+   "pace": {
+    "ok": false,
+    "ms": 1534,
+    "worst": 215
+   },
+   "ms": 1980,
+   "timedOut": false,
+   "ok": false,
+   "n": 7
+  },
+  {
+   "label": "cutscene:intro2.smuggling.chase",
+   "t": 189273,
+   "waits": {
+    "persons": 0,
+    "assets": 0,
+    "gpu": 17,
+    "frames": 1870
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": false,
+    "ms": 1569,
+    "worst": 166
+   },
+   "ms": 1887,
+   "timedOut": false,
+   "ok": false,
+   "n": 8,
+   "after": {
+    "newPrograms": 1,
+    "newTextures": 1,
+    "warmedTiles": 2,
+    "frames": 23,
+    "p50": 73,
+    "max": 184,
+    "over50": 23
+   }
+  }
+ ],
+ "seconds": 240
+}

@@ -1,0 +1,104 @@
+{
+ "set": "a7",
+ "when": "2026-11-17T15:12:38.118Z",
+ "runs": {
+  "A": {
+   "nico_deck": {
+    "avgMs": 28.35,
+    "p95Ms": 55.1,
+    "calls": 128,
+    "tris": 1464655
+   },
+   "nico_street": {
+    "avgMs": 32.07,
+    "p95Ms": 46.9,
+    "calls": 70,
+    "tris": 385543
+   },
+   "nico_mass": {
+    "avgMs": 25.96,
+    "p95Ms": 40.5,
+    "calls": 123,
+    "tris": 1163819
+   },
+   "nico_left": {
+    "avgMs": 27.82,
+    "p95Ms": 45,
+    "calls": 146,
+    "tris": 1394095
+   },
+   "nico_air": {
+    "avgMs": 27.78,
+    "p95Ms": 35.4,
+    "calls": 155,
+    "tris": 1095557
+   },
+   "res_lawn": {
+    "avgMs": 39.31,
+    "p95Ms": 108.8,
+    "calls": 89,
+    "tris": 348067
+   },
+   "res_lawn_air": {
+    "avgMs": 20.5,
+    "p95Ms": 29.9,
+    "calls": 88,
+    "tris": 182295
+   }
+  },
+  "B": {
+   "nico_deck": {
+    "avgMs": 29.71,
+    "p95Ms": 45.4,
+    "calls": 119,
+    "tris": 1168462
+   },
+   "nico_street": {
+    "avgMs": 32.81,
+    "p95Ms": 49.4,
+    "calls": 153,
+    "tris": 1323704
+   },
+   "nico_mass": {
+    "avgMs": 22.03,
+    "p95Ms": 34.6,
+    "calls": 114,
+    "tris": 948514
+   },
+   "nico_left": {
+    "avgMs": 28.89,
+    "p95Ms": 39.5,
+    "calls": 144,
+    "tris": 1394126
+   },
+   "nico_air": {
+    "avgMs": 29.95,
+    "p95Ms": 72.8,
+    "calls": 155,
+    "tris": 1095557
+   },
+   "res_lawn": {
+    "avgMs": 24.57,
+    "p95Ms": 37.5,
+    "calls": 89,
+    "tris": 348067
+   },
+   "res_lawn_air": {
+    "avgMs": 22.02,
+    "p95Ms": 33.6,
+    "calls": 88,
+    "tris": 182295
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://127.0.0.1:5200/src/world/ground/surfaceMask.js?t=1794928368764",
+  "ERR [miami] failed TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5200/src/world/miami/city.js?t=1794928357997",
+  "ERR [v2:./world/vegetation/vegetation.v2.js] failed TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5200/src/world/vegetation/vegetation.v2.js?t=1794928357997",
+  "ERR [v2:./world/signs/signs.v2.js] init failed TypeError: Cannot read properties of undefined (reading 'map')\n    at planSigns (http://127.0.0.1:5200/src/world/signs/plan.js:53:27)\n    at Module.initV2 (http://127.0.0.1:5200/src/world/signs/signs.v2.js:15:16)\n    at boot (http://127.0.0.1:5200/src/main.js:759:21)",
+  "ERR [v2:./world/dressing/dressing.v2.js] init failed Error: world-dressing: no city data\n    at Module.initV2 (http://127.0.0.1:5200/src/world/dressing/dressing.v2.js?t=1794927187400:50:29)\n    at boot (http://127.0.0.1:5200/src/main.js:759:21)",
+  "ERR [v2:./world/setpieces/keysSign/keysSign.v2.js] init failed TypeError: G.pointAt is not a function\n    at snapToRoad (http://127.0.0.1:5200/src/world/setpieces/keysSign/keysSign.v2.js:35:17)\n    at Module.initV2 (http://127.0.0.1:5200/src/world/setpieces/keysSign/keysSign.v2.js:47:26)\n    at async boot (http://127.0.0.1:5200/src/main.js:759:13)",
+  "ERR [miami] failed TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5200/src/world/miami/city.js?t=1794928428317",
+  "ERR [v2:./world/vegetation/vegetation.v2.js] failed TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5200/src/world/vegetation/vegetation.v2.js?t=1794928368764"
+ ]
+}

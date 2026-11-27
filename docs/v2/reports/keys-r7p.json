@@ -1,0 +1,153 @@
+{
+  "set": "r7p",
+  "when": "2026-11-19T05:31:32.705Z",
+  "shots": {
+    "s01_roof": {
+      "avgMs": 82.09,
+      "p95Ms": 106.7,
+      "calls": 949,
+      "tris": 5103679
+    },
+    "s02_low": {
+      "avgMs": 70.01,
+      "p95Ms": 92.6,
+      "calls": 810,
+      "tris": 5085189
+    },
+    "s08_water": {
+      "avgMs": 85.08,
+      "p95Ms": 120.9,
+      "calls": 895,
+      "tris": 4087377
+    },
+    "s10_side": {
+      "avgMs": 57.73,
+      "p95Ms": 81.3,
+      "calls": 466,
+      "tris": 4642129
+    },
+    "s00_deck": {
+      "avgMs": 50.7,
+      "p95Ms": 71.6,
+      "calls": 687,
+      "tris": 4295895
+    },
+    "s1_street": {
+      "avgMs": 36.85,
+      "p95Ms": 62,
+      "calls": 484,
+      "tris": 4356084
+    },
+    "s2_back": {
+      "avgMs": 27.85,
+      "p95Ms": 35.6,
+      "calls": 930,
+      "tris": 4037904
+    },
+    "s3_side": {
+      "avgMs": 27.81,
+      "p95Ms": 42.6,
+      "calls": 463,
+      "tris": 2587665
+    },
+    "s4_stairs": {
+      "avgMs": 26.63,
+      "p95Ms": 41.1,
+      "calls": 638,
+      "tris": 3560991
+    },
+    "sb3_backdeck": {
+      "avgMs": 27.33,
+      "p95Ms": 51.1,
+      "calls": 314,
+      "tris": 3523436
+    },
+    "sTop": {
+      "avgMs": 45.3,
+      "p95Ms": 73.1,
+      "calls": 595,
+      "tris": 2435257
+    },
+    "s06_living": {
+      "avgMs": 62.76,
+      "p95Ms": 111.6,
+      "calls": 1529,
+      "tris": 8821101
+    },
+    "s14_north": {
+      "avgMs": 47.63,
+      "p95Ms": 108.6,
+      "calls": 616,
+      "tris": 2914609
+    },
+    "s11_drive": {
+      "avgMs": 93.49,
+      "p95Ms": 150.6,
+      "calls": 537,
+      "tris": 2726356
+    },
+    "s12_night": {
+      "avgMs": 43.13,
+      "p95Ms": 70,
+      "calls": 575,
+      "tris": 3308787
+    },
+    "s13_under": {
+      "avgMs": 19.96,
+      "p95Ms": 24.6,
+      "calls": 422,
+      "tris": 2708058
+    },
+    "s15_living": {
+      "avgMs": 59.95,
+      "p95Ms": 94.1,
+      "calls": 435,
+      "tris": 2761743
+    },
+    "s16_kitchen": {
+      "avgMs": 42.47,
+      "p95Ms": 76.7,
+      "calls": 797,
+      "tris": 5280694
+    },
+    "s17_water": {
+      "avgMs": 48.22,
+      "p95Ms": 77.8,
+      "calls": 948,
+      "tris": 4184550
+    },
+    "s18_slider": {
+      "avgMs": 58.86,
+      "p95Ms": 93,
+      "calls": 445,
+      "tris": 2608439
+    },
+    "s19_gym": {
+      "avgMs": 31.05,
+      "p95Ms": 54.5,
+      "calls": 419,
+      "tris": 2379946
+    },
+    "xJunk": {
+      "avgMs": 38.76,
+      "p95Ms": 75.7,
+      "calls": 425,
+      "tris": 4454560
+    },
+    "xDock": {
+      "avgMs": 42.59,
+      "p95Ms": 71.1,
+      "calls": 398,
+      "tris": 1770211
+    },
+    "xWindow": {
+      "avgMs": 40.18,
+      "p95Ms": 62.2,
+      "calls": 458,
+      "tris": 2639672
+    }
+  },
+  "errors": [
+    "ERR [nicoHouse] part \"50_plants\" failed TypeError: Cannot read properties of undefined (reading 'at')\n    at Object.build (http://127.0.0.1:5200/src/world/setpieces/nicoHouse/parts/50_plants.js?t=1795066262283:402:26)\n    at buildNicoHouse (http://127.0.0.1:5200/src/world/setpieces/nicoHouse/index.js?t=1795066286103:35:19)\n    at async Module.initV2 (http://127.0.0.1:5200/src/world/setpieces/nicoHouse/nicoHouse.v2.js?t=1795066286103:87:17)\n    at async boot (http://127.0.0.1:5200/src/main.js:853:13)"
+  ]
+}

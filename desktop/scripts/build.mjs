@@ -10,7 +10,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../..',
+);
 const args = new Set(process.argv.slice(2));
 
 function run(cmd, cmdArgs) {
@@ -43,7 +46,11 @@ if (!args.has('--skip-web')) {
 }
 
 const platformFlag =
-  process.platform === 'darwin' ? '--mac' : process.platform === 'win32' ? '--win' : '--linux';
+  process.platform === 'darwin'
+    ? '--mac'
+    : process.platform === 'win32'
+      ? '--win'
+      : '--linux';
 const builderArgs = [
   '-n',
   '10',
@@ -65,7 +72,9 @@ if (process.platform !== 'darwin') {
 const dist = path.join(ROOT, 'desktop/dist');
 const macDir = fs
   .readdirSync(dist)
-  .find((d) => /^mac/.test(d) && fs.existsSync(path.join(dist, d, 'Southline.app')));
+  .find(
+    (d) => /^mac/.test(d) && fs.existsSync(path.join(dist, d, 'Southline.app')),
+  );
 if (!macDir) {
   console.error('no Southline.app found in desktop/dist');
   process.exit(1);

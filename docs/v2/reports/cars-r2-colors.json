@@ -1,0 +1,49 @@
+{
+ "name": "colors",
+ "when": "2026-11-17T20:51:49.412Z",
+ "out": [
+  {
+   "r": 1
+  },
+  {
+   "r": 1
+  },
+  {
+   "r": 51
+  },
+  {
+   "r": 53
+  },
+  {
+   "r": 1
+  },
+  {
+   "r": 53
+  },
+  {
+   "r": 53
+  },
+  {
+   "r": 1
+  },
+  {
+   "r": 53
+  },
+  {
+   "r": 53
+  },
+  {
+   "r": 1
+  },
+  {
+   "r": 61
+  },
+  {
+   "r": 61
+  },
+  {
+   "log": "hist",
+   "r": "{\"n\":61,\"offTable\":17,\"pct\":{\"white\":21.3,\"black\":13.1,\"blue\":11.5,\"factory:earth\":11.5,\"gray\":9.8,\"silver\":8.2,\"factory:white\":8.2,\"red\":3.3,\"loud\":3.3,\"factory:red\":3.3,\"factory:orange\":3.3,\"factory:blue\":1.6,\"earth\":1.6},\"finish\":{\"gloss\":33,\"metallic\":23,\"pearl\":4,\"solid\":1},\"factory\":{\"coupe5\":\"factory:blue\",\"sedan5\":\"factory:earth\",\"suv14\":\"factory:earth\",\"hatch1\":\"factory:white\",\"van5\":\"factory:earth\",\"suv3\":\"factory:earth\",\"sedan1\":\"factory:red\",\"suv12\":\"factory:earth\",\"sedan7\":\"factory:earth\",\"truck9\":\"factory:white\",\"coupe4\":\"factory:earth\",\"taxi1\":\"factory:orange\"}}"
+  }
+ ]
+}

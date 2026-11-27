@@ -1,0 +1,1146 @@
+{
+ "when": "2026-11-26T05:19:47.255Z",
+ "args": {
+  "port": "5219",
+  "fire": "60",
+  "fly": "0",
+  "profile": true,
+  "tag": "prof"
+ },
+ "samples": [
+  {
+   "fps": 26,
+   "maxms": 183,
+   "heapMB": 4132,
+   "geo": 1248,
+   "tex": 1289,
+   "programs": 1078,
+   "newPrograms": {
+    "PortSolanaSky": 3,
+    "CubemapToCubeUV": 1,
+    "SphericalGaussianBlur": 2,
+    "?": 361,
+    "M.asphalt": 3,
+    "M.sidewalk": 8,
+    "M.roof": 3,
+    "sand:fine": 6,
+    "M.grass": 3,
+    "M.land": 3,
+    "M.wood": 8,
+    "M.office": 3,
+    "M.glass": 3,
+    "M.shop": 3,
+    "M.warehouse": 3,
+    "M.trim": 3,
+    "M.metal": 3,
+    "M.markings": 8,
+    "M.neon": 3,
+    "M.far": 8,
+    "M.lampHead": 3,
+    "M.pool": 3,
+    "M.beacon": 5,
+    "M.farGlass": 3,
+    "M.sandPhoto": 3,
+    "M.trunk": 4,
+    "M.frond": 4,
+    "M.shaft": 3,
+    "M.graffiti": 3,
+    "M.parking": 8,
+    "M.promenade": 3,
+    "M.leaf": 3,
+    "M.guardrail": 5,
+    "M.shopGlass": 10,
+    "M.poolWater": 3,
+    "M.facade": 5,
+    "roadLines": 8,
+    "M.shoulder": 3,
+    "roadDecals": 5,
+    "roadLane": 8,
+    "house:shopGlass": 4,
+    "facade-far": 6,
+    "terrain": 9,
+    "terrain-lod": 9,
+    "flora-bark": 3,
+    "flora-blades": 3,
+    "flora-fruit": 3,
+    "painted_wooden_bench": 3,
+    "Fire Hydrant": 5,
+    "Fire Hydrant 2": 3,
+    "Metal": 8,
+    "Wood Slice": 3,
+    "Body": 10,
+    "Bin Body": 5,
+    "TrashCan(Grey)": 7,
+    "Wooden Planks": 3,
+    "Glass Main": 6,
+    "Glass Green": 6,
+    "Bus Stop Material": 6,
+    "Material": 15,
+    "Park Meter": 3,
+    "Doors": 3,
+    "Base": 3,
+    "LIGHT": 3,
+    "Glass": 7,
+    "Color 009 1": 5,
+    "Alumunium Seamed": 5,
+    "Material11": 5,
+    "flat": 3,
+    "Can Red Cola Baked": 5,
+    "Cup Sleeve Back": 3,
+    "Black metal": 6,
+    "Part 02": 6,
+    "sig-pole": 5,
+    "sig-head": 5,
+    "sig-lens-lens_r": 5,
+    "sig-lens-lens_a": 5,
+    "sig-lens-lens_g": 5,
+    "sig-lens-ped_walk": 5,
+    "sig-lens-ped_dont": 5,
+    "M.junction": 5,
+    "shop-signs": 5,
+    "shops:rooms": 5,
+    "M.panels": 5,
+    "car-paint": 3,
+    "car-trim": 3,
+    "car-glass": 7,
+    "car-lamp": 3,
+    "car-wheel": 3,
+    "car-plate": 1,
+    "car-far": 3,
+    "PortSolanaOcean": 3,
+    "PortSolanaOcean:transmit": 3,
+    "land-base": 2,
+    "Sign Faces": 2,
+    "tree-grate": 2,
+    "cover-mh_storm": 2,
+    "cover-valve": 2,
+    "elevated-concrete": 2,
+    "skin": 2,
+    "atlasC": 2,
+    "nicoTripo": 5,
+    "pbr:concrete_wall_008:1.6:0:0:0:14871030::2.3:1:0.4:0.7::": 5,
+    "paint:a:0.22:0.72:1:0": 3,
+    "house:window": 3,
+    "house:shingle": 3,
+    "wood": 4,
+    "pbr:concrete_wall_008:1.4:0:0:0:::2.25:1::0.7::": 3,
+    "fin:metalPaint": 3,
+    "tin": 4,
+    "house:breeze": 3,
+    "house:chain": 3,
+    "h8_apx_pistola005": 1,
+    "Light": 1,
+    "h4_compact_P1": 1,
+    "speed-limit": 1,
+    "r12canalWater": 1,
+    "r8water": 1,
+    "r8waterFeather": 1,
+    "wood:m": 1,
+    "fin:steel": 2,
+    "pbr:sand_01:5:0:0:0:::0.8:1::::": 1,
+    "paint:a:0.55:0.85:1:0": 1,
+    "art:r8keepoff": 1,
+    "pbr:scuffed_cement:2.2:0:0:0:12374783::3.4:1::::": 2,
+    "r10padDirt": 1,
+    "glass:0:1": 3,
+    "paint:a:0.15:0.72:0.6:0": 1,
+    "fin:chrome": 1,
+    "pbr:plywood:1.2:0:0:0::::1::::": 1,
+    "paint:a:0.6:0.9:1:0": 1,
+    "fin:matte": 1,
+    "paint:b:0.45:0.92:1.2:0": 1,
+    "paint:a:0.55:0.93:1:0": 1,
+    "pbr:scuffed_cement:0.45:0:0:0:12567496::2.6:1:0.35:1.4::": 1,
+    "paint:a:0.4:0.6:0.5:0": 1,
+    "paint:a:0.2:0.8:0.6:0": 1,
+    "plants:bark_brown_02": 1,
+    "plants:stem": 1,
+    "plants:leaflet": 2,
+    "plants:grape": 2,
+    "plants:card": 2,
+    "wood:d|int": 1,
+    "fin:chrome|int": 1,
+    "fin:metalPaint|int": 1,
+    "glass:0:1|int": 2,
+    "art:r8mesh|int": 1,
+    "pbr:bark_brown_02:0.3:0:0:0::::0::::|int": 1,
+    "pbr:concrete_wall_008:1.6:0:0:0:14871030::2.3:1:0.4:0.7::|in": 1,
+    "fin:matte|int": 1,
+    "pbr:wood_table_worn:0.6:0:0:0:::3.2:1:0.15::0.5:|int": 1,
+    "em:16773328:r8bulb2|int": 1,
+    "Wicker chair": 1,
+    "tv_table": 1,
+    "tv_46": 1,
+    "coffee_table": 1,
+    "lamp_base": 1,
+    "mat_metal": 1,
+    "mat_wood": 1,
+    "Ceramic": 1,
+    "paint:a:0:0.5:1:0|int": 1,
+    "paint:a:0.08:0.6:0.6:0|int": 1,
+    "paint:a:0.05:0.8:0.5:0|int": 1,
+    "paint:a:0.15:0.55:0.5:0|int": 1,
+    "pbr:fabric_leather_01:0.2:0:0:0:::1.8:1:::0.7:|int": 1,
+    "Blades": 1,
+    "potted_plant_04": 2,
+    "Part 01": 2,
+    "Banyo Seti Atlas": 1,
+    "Material.001": 6,
+    "monstera_pot_0": 1,
+    "art:r8chain": 3,
+    "pbr:wool_boucle:0.05:0:0:0::::0::::": 1,
+    "paint:a:0.3:0.7:0.4:0": 1,
+    "Hull Paint": 1,
+    "r8bulbGlass": 1,
+    "paint:a:0:0.5:1:0": 1,
+    "metertex": 1,
+    "propane_small": 1,
+    "flower_urn_0": 1,
+    "croton_garden": 1,
+    "plants:grass": 2,
+    "wood:nicoPrivacyFence": 1,
+    "Solid White 5": 1,
+    "Hull Decal": 1,
+    "tropical_shrub_0": 2,
+    "tropical_shrub_1": 2,
+    "ground:nicoFrontYard": 1,
+    "ground:pbr:shell_floor_01:3.2:0:0:0:::1.5:1::0.85::0.55": 1,
+    "paint:b:0.32:0.72:1:0": 1,
+    "keys:matted": 1,
+    "paint:b:0.25:0.72:1:0": 1,
+    "Rock Moss Set 01": 1,
+    "groundGrass:green": 2,
+    "Mailbox Body": 1,
+    "dressing-props": 1,
+    "Wooden Picnic Table Bottom": 1,
+    "Dumpster Tex": 1,
+    "brickell-props": 1,
+    "brickell-glass": 1,
+    "brickell-glow": 1,
+    "keysBar:gravel": 1,
+    "keysBar:block": 1,
+    "keysBar:wood": 1,
+    "keysBar:lattice": 1,
+    "keysBar:pane": 2,
+    "keysBar:tin": 1,
+    "npcPeopleBlob": 1,
+    "contactShadow": 1,
+    "gl7Lily": 1,
+    "gl7CypSpray": 1,
+    "gl7Moss": 1,
+    "gl7Mist": 3,
+    "PortSolanaCloudShadowMap": 1,
+    "PortSolanaContactAO": 1,
+    "PortSolanaContactAOResolve": 1,
+    "unspecified": 1,
+    "SouthlineTAA3": 1,
+    "OutputShader": 2,
+    "PortSolanaGrade": 2,
+    "American Alligator": 1,
+    "Skin": 2,
+    "cypreschauve_bark_D": 6,
+    "CypresChauve_mousse_D": 3,
+    "cypreschauve_needles_D": 3,
+    "Mossybark02": 3,
+    "Oak Leaf": 3,
+    "psShadowDepth 2|0|0|0": 1,
+    "electrictex": 1,
+    "house:digits": 2,
+    "house:oil": 2,
+    "head": 1,
+    "Material.005": 6,
+    "Material.006": 2,
+    "pbr:coral_stone_wall:1.2:0:0:0:::1.6:1::0.85::": 1,
+    "house:bulb": 1,
+    "house:brick": 1,
+    "boatHullMask": 1,
+    "SouthlineVelocity": 3,
+    "Color_M08": 1,
+    "Part 03": 1,
+    "smg2_Material90": 1,
+    "psShadowDepth 2|0|1|0": 1,
+    "M.trunkDepth": 1,
+    "M.frondDepth": 1,
+    "lambert1": 1,
+    "InitialShadingGroup": 1,
+    "Transparent NONE": 1,
+    "SouthlineSunShaftsMarch": 1,
+    "SouthlineSunShafts": 1,
+    "personBody": 3,
+    "gladesWater": 1,
+    "gl7SwampFilm": 1,
+    "material00": 1,
+    "LiveryTail": 1,
+    "far-proxy": 1,
+    "Material.002": 2,
+    "GearStrut": 1,
+    "Default Floor": 1,
+    "Light Bulb": 2,
+    "Walnut": 1,
+    "SignMain": 4,
+    "jsHullPaint": 1,
+    "AirTower01MAT": 2,
+    "Gltfnode01Mtl": 2,
+    "Gltfnode111Mtl": 1,
+    "Gltfnode121Mtl": 2,
+    "hull": 3,
+    "cage": 3,
+    "decal": 2,
+    "Livery": 1,
+    "Part1Mtl.001": 2,
+    "Wire": 1,
+    "skinS": 1,
+    "Material 0": 1,
+    "Material 2": 1,
+    "Material 3": 2,
+    "Material 35": 2,
+    "npcPeopleFar": 1
+   },
+   "newKeys": [
+    "PortSolanaSky | 0,1,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,1,135168,srgb,onBeforeCompile() {\n  }",
+    "CubemapToCubeUV | 2,3,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,1,0,srgb,onBeforeCompile() {\n  }",
+    "SphericalGaussianBlur | 2,4,n,20,CUBEUV_TEXEL_WIDTH,0.002976190476190476,CUBEUV_TEXEL_HEIGHT,0.00390625,CUBEUV_MAX_MIP,6.0,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,0,0,0,0,0,0,0,0,0,0,0,",
+    " | physical,STANDARD,,VEG_AO,,VEG_R2MIP,,VEG_R2IMP,,highp,srgb-linear,false,,uv,false,false,false,false,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,2177,131074,srgb,veg-bark-ao"
+   ],
+   "calls": 437,
+   "tris": 5187225,
+   "objs": 7091,
+   "meshes": 4010,
+   "lights": 40,
+   "lit": {
+    "DirectionalLight+sh": 3,
+    "HemisphereLight": 1,
+    "PointLight": 21,
+    "SpotLight": 4,
+    "DirectionalLight": 1
+   },
+   "kids": 321,
+   "upd": 110,
+   "gl": {
+    "links": 1099,
+    "linkMs": 4
+   },
+   "audio": {
+    "html": 2,
+    "createGain": 102,
+    "createBufferSource": 23,
+    "createBiquadFilter": 17,
+    "createConvolver": 1,
+    "createPanner": 19,
+    "createOscillator": 22,
+    "createStereoPanner": 1
+   },
+   "inPlane": false,
+   "veh": null,
+   "y": -0.1,
+   "weapon": "pistol",
+   "clip": 15,
+   "m": "intro2.swamp#4",
+   "crewAlive": 2,
+   "t": 93,
+   "phase": "before"
+  },
+  {
+   "fps": 15.9,
+   "maxms": 200,
+   "heapMB": 4284,
+   "geo": 1409,
+   "tex": 1324,
+   "programs": 1137,
+   "newPrograms": {
+    "cypreschauve_bark_D": 3,
+    "Transparent NONE": 1,
+    "Material #65": 1,
+    "?": 1,
+    "decal": 1,
+    "Rock Moss Set 01": 1,
+    "Part 01": 1,
+    "croton_garden": 1,
+    "S_trim": 1,
+    "Material.001": 1,
+    "monstera_pot_0": 1,
+    "mat_metal": 1,
+    "mat_wood": 1,
+    "Material": 5,
+    "Fire Hydrant": 1,
+    "Fire Hydrant 2": 1,
+    "Metal": 2,
+    "Body": 2,
+    "Wooden Planks": 1,
+    "Glass Green": 2,
+    "Bus Stop Material": 2,
+    "Color 009 1": 1,
+    "Alumunium Seamed": 1,
+    "Material11": 1,
+    "hull": 1,
+    "TrashCan(Grey)": 1,
+    "Can Red Cola Baked": 1,
+    "Black metal": 1,
+    "Part 02": 2,
+    "sig-pole": 1,
+    "sig-head": 1,
+    "sig-lens-lens_r": 1,
+    "sig-lens-lens_a": 1,
+    "sig-lens-lens_g": 1,
+    "sig-lens-ped_walk": 1,
+    "sig-lens-ped_dont": 1,
+    "pbr:concrete_wall_008:1.6:1:0:0:14871030::2.3:1:0.4:0.7::": 1,
+    "paint:a:0.1:0.6:0.5:0": 1,
+    "paint:a:0.1:0.6:0.5:0|int": 1,
+    "Skin": 1,
+    "Material.005": 2,
+    "Material.006": 1,
+    "Part 03": 1,
+    "lambert1": 1,
+    "h3_chrome_9m2": 1,
+    "Planter Square": 1,
+    "Woods": 1,
+    "r5_blue_bake": 1
+   },
+   "newKeys": [
+    "cypreschauve_bark_D | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,2209,1027,srgb,onBeforeCompile() {\n  }",
+    "Transparent NONE | physical,STANDARD,,highp,srgb-linear,306,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,33,3075,srgb,onBeforeCompile() {\n  }",
+    "Material #65 | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,39,132099,srgb,libbld7-w-0lm",
+    " | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,1057,3075,srgb,onBeforeCompile() {\n  }"
+   ],
+   "calls": 438,
+   "tris": 5526036,
+   "objs": 7285,
+   "meshes": 4135,
+   "lights": 40,
+   "lit": {
+    "DirectionalLight+sh": 3,
+    "HemisphereLight": 1,
+    "PointLight": 21,
+    "SpotLight": 4,
+    "DirectionalLight": 1
+   },
+   "kids": 323,
+   "upd": 110,
+   "gl": {
+    "links": 1160,
+    "linkMs": 5
+   },
+   "audio": {
+    "html": 2,
+    "createGain": 2567,
+    "createBufferSource": 1027,
+    "createBiquadFilter": 387,
+    "createConvolver": 1,
+    "createPanner": 1039,
+    "createOscillator": 96,
+    "createStereoPanner": 4
+   },
+   "inPlane": false,
+   "veh": "aircraft",
+   "y": 1.3,
+   "weapon": "microsmg",
+   "clip": 15,
+   "m": "intro2.swamp#4",
+   "crewAlive": 2,
+   "t": 149,
+   "phase": "fire"
+  },
+  {
+   "fps": 16.9,
+   "maxms": 67,
+   "heapMB": 4366,
+   "geo": 1244,
+   "tex": 1335,
+   "programs": 1143,
+   "newPrograms": {
+    "r6_battle_bake": 1,
+    "mg1_Bullet": 1,
+    "Material.001": 1,
+    "Material 0": 1,
+    "Material 3": 2,
+    "Material 35": 2,
+    "Material #65": 1
+   },
+   "newKeys": [
+    "r6_battle_bake | physical,STANDARD,,highp,srgb-linear,306,256,uv1,false,false,false,false,uv1,false,false,uv1,uv1,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,8353,134147,srgb,onBeforeCompile() {\n  }",
+    "mg1_Bullet | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,uv,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,2081,134147,srgb,onBeforeCompile() {\n  }",
+    "Material.001 | physical,STANDARD,,highp,srgb-linear,306,256,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,3105,134147,srgb,onBeforeCompile() {\n  }",
+    "Material 0 | physical,STANDARD,,highp,srgb-linear,306,256,false,false,false,false,false,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,2209,134147,srgb,onBeforeCompile() {\n  }"
+   ],
+   "calls": 434,
+   "tris": 5401559,
+   "objs": 7285,
+   "meshes": 4135,
+   "lights": 40,
+   "lit": {
+    "DirectionalLight+sh": 3,
+    "HemisphereLight": 1,
+    "PointLight": 21,
+    "SpotLight": 4,
+    "DirectionalLight": 1
+   },
+   "kids": 323,
+   "upd": 110,
+   "gl": {
+    "links": 1169,
+    "linkMs": 5
+   },
+   "audio": {
+    "html": 2,
+    "createGain": 3125,
+    "createBufferSource": 1254,
+    "createBiquadFilter": 469,
+    "createConvolver": 1,
+    "createPanner": 1271,
+    "createOscillator": 113,
+    "createStereoPanner": 4
+   },
+   "inPlane": false,
+   "veh": "aircraft",
+   "y": 1.3,
+   "weapon": "microsmg",
+   "clip": 28,
+   "m": "intro2.swamp#4",
+   "crewAlive": 2,
+   "t": 160,
+   "phase": "fire"
+  },
+  {
+   "fps": 16.4,
+   "maxms": 67,
+   "heapMB": 4246,
+   "geo": 1238,
+   "tex": 1335,
+   "programs": 1125,
+   "newPrograms": {},
+   "newKeys": [],
+   "calls": 435,
+   "tris": 5515886,
+   "objs": 7285,
+   "meshes": 4135,
+   "lights": 40,
+   "lit": {
+    "DirectionalLight+sh": 3,
+    "HemisphereLight": 1,
+    "PointLight": 21,
+    "SpotLight": 4,
+    "DirectionalLight": 1
+   },
+   "kids": 323,
+   "upd": 110,
+   "gl": {
+    "links": 1169,
+    "linkMs": 5
+   },
+   "audio": {
+    "html": 2,
+    "createGain": 3793,
+    "createBufferSource": 1520,
+    "createBiquadFilter": 564,
+    "createConvolver": 1,
+    "createPanner": 1546,
+    "createOscillator": 145,
+    "createStereoPanner": 4
+   },
+   "inPlane": false,
+   "veh": "aircraft",
+   "y": 1.3,
+   "weapon": "microsmg",
+   "clip": 28,
+   "m": "intro2.swamp#4",
+   "crewAlive": 2,
+   "t": 172,
+   "phase": "fire"
+  },
+  {
+   "fps": 16.9,
+   "maxms": 83,
+   "heapMB": 4333,
+   "geo": 1239,
+   "tex": 1336,
+   "programs": 1125,
+   "newPrograms": {},
+   "newKeys": [],
+   "calls": 438,
+   "tris": 5527394,
+   "objs": 7285,
+   "meshes": 4135,
+   "lights": 40,
+   "lit": {
+    "DirectionalLight+sh": 3,
+    "HemisphereLight": 1,
+    "PointLight": 21,
+    "SpotLight": 4,
+    "DirectionalLight": 1
+   },
+   "kids": 323,
+   "upd": 110,
+   "gl": {
+    "links": 1169,
+    "linkMs": 5
+   },
+   "audio": {
+    "html": 2,
+    "createGain": 4443,
+    "createBufferSource": 1790,
+    "createBiquadFilter": 665,
+    "createConvolver": 1,
+    "createPanner": 1817,
+    "createOscillator": 157,
+    "createStereoPanner": 6
+   },
+   "inPlane": false,
+   "veh": "aircraft",
+   "y": 1.3,
+   "weapon": "microsmg",
+   "clip": 27,
+   "m": "intro2.swamp#4",
+   "crewAlive": 2,
+   "t": 184,
+   "phase": "fire"
+  },
+  {
+   "fps": 17.4,
+   "maxms": 83,
+   "heapMB": 4419,
+   "geo": 1240,
+   "tex": 1333,
+   "programs": 1125,
+   "newPrograms": {},
+   "newKeys": [],
+   "calls": 435,
+   "tris": 5402063,
+   "objs": 7286,
+   "meshes": 4136,
+   "lights": 40,
+   "lit": {
+    "DirectionalLight+sh": 3,
+    "HemisphereLight": 1,
+    "PointLight": 21,
+    "SpotLight": 4,
+    "DirectionalLight": 1
+   },
+   "kids": 323,
+   "upd": 110,
+   "gl": {
+    "links": 1169,
+    "linkMs": 5
+   },
+   "audio": {
+    "html": 2,
+    "createGain": 5036,
+    "createBufferSource": 2031,
+    "createBiquadFilter": 752,
+    "createConvolver": 1,
+    "createPanner": 2063,
+    "createOscillator": 176,
+    "createStereoPanner": 6
+   },
+   "inPlane": false,
+   "veh": "aircraft",
+   "y": 1.3,
+   "weapon": "microsmg",
+   "clip": 5,
+   "m": "intro2.swamp#4",
+   "crewAlive": 2,
+   "t": 196,
+   "phase": "fire"
+  },
+  {
+   "fps": 21.5,
+   "maxms": 67,
+   "heapMB": 4492,
+   "geo": 1242,
+   "tex": 631,
+   "programs": 1125,
+   "newPrograms": {},
+   "newKeys": [],
+   "calls": 442,
+   "tris": 5464908,
+   "objs": 7286,
+   "meshes": 4136,
+   "lights": 40,
+   "lit": {
+    "DirectionalLight+sh": 3,
+    "HemisphereLight": 1,
+    "PointLight": 21,
+    "SpotLight": 4,
+    "DirectionalLight": 1
+   },
+   "kids": 323,
+   "upd": 110,
+   "gl": {
+    "links": 1169,
+    "linkMs": 5
+   },
+   "audio": {
+    "html": 2,
+    "createGain": 5582,
+    "createBufferSource": 2252,
+    "createBiquadFilter": 834,
+    "createConvolver": 1,
+    "createPanner": 2289,
+    "createOscillator": 193,
+    "createStereoPanner": 6
+   },
+   "inPlane": false,
+   "veh": "aircraft",
+   "y": 1.3,
+   "weapon": "microsmg",
+   "clip": 19,
+   "m": "intro2.swamp#4",
+   "crewAlive": 2,
+   "t": 207,
+   "phase": "fire"
+  },
+  {
+   "fps": 21.7,
+   "maxms": 67,
+   "heapMB": 4530,
+   "geo": 1242,
+   "tex": 635,
+   "programs": 1125,
+   "newPrograms": {},
+   "newKeys": [],
+   "calls": 444,
+   "tris": 5590197,
+   "objs": 7286,
+   "meshes": 4136,
+   "lights": 40,
+   "lit": {
+    "DirectionalLight+sh": 3,
+    "HemisphereLight": 1,
+    "PointLight": 21,
+    "SpotLight": 4,
+    "DirectionalLight": 1
+   },
+   "kids": 323,
+   "upd": 110,
+   "gl": {
+    "links": 1169,
+    "linkMs": 5
+   },
+   "audio": {
+    "html": 2,
+    "createGain": 5608,
+    "createBufferSource": 2263,
+    "createBiquadFilter": 838,
+    "createConvolver": 1,
+    "createPanner": 2300,
+    "createOscillator": 193,
+    "createStereoPanner": 6
+   },
+   "inPlane": false,
+   "veh": "aircraft",
+   "y": 1.3,
+   "weapon": "microsmg",
+   "clip": 15,
+   "m": "intro2.swamp#4",
+   "crewAlive": 2,
+   "t": 209,
+   "phase": "after"
+  }
+ ],
+ "errors": [],
+ "crashed": false,
+ "profileTotal": [
+  [
+   41332,
+   "(root) :0"
+  ],
+  [
+   16515,
+   "pump render/perfGuards.v2.js:531"
+  ],
+  [
+   16420,
+   "frame src/main.js:2455"
+  ],
+  [
+   11456,
+   "(idle) :0"
+  ],
+  [
+   9076,
+   "renderer.<computed> render/texCpuDrop.v2.js:671"
+  ],
+  [
+   8733,
+   "post.render render/precompile.v2.js:311"
+  ],
+  [
+   8733,
+   "post.render render/perfHud.v2.js:61"
+  ],
+  [
+   8733,
+   "post.render menu/cinema.js:300"
+  ],
+  [
+   8730,
+   "post.render perf/gpuFence.v2.js:47"
+  ],
+  [
+   8724,
+   "render render/post.js:2023"
+  ],
+  [
+   8718,
+   "renderImpl render/post.js:2038"
+  ],
+  [
+   8672,
+   "render render/texJanitor.v2.js:132"
+  ],
+  [
+   8669,
+   "r.render render/detailCull.v2.js:63"
+  ],
+  [
+   8657,
+   "render deps/three_addons_postprocessing_EffectComposer__js.js:128"
+  ],
+  [
+   8654,
+   "WebGLRenderer.render deps/chunk-UG26MVNH.js:17646"
+  ],
+  [
+   8302,
+   "scenePass render/post.js:153"
+  ],
+  [
+   8302,
+   "renderPass.render render/post.js:145"
+  ],
+  [
+   8302,
+   "rp.render menu/cinema.js:230"
+  ],
+  [
+   8253,
+   "render deps/three_addons_postprocessing_RenderPass__js.js:22"
+  ],
+  [
+   6561,
+   "onFirstUse deps/chunk-UG26MVNH.js:12196"
+  ],
+  [
+   6439,
+   "WebGLProgram.getUniforms deps/chunk-UG26MVNH.js:12240"
+  ],
+  [
+   6439,
+   "tick perf/shaderGate.v2.js:357"
+  ],
+  [
+   5427,
+   "getProgramInfoLog :0"
+  ],
+  [
+   4861,
+   "renderScene deps/chunk-UG26MVNH.js:17791"
+  ],
+  [
+   4836,
+   "renderObjects deps/chunk-UG26MVNH.js:17870"
+  ],
+  [
+   4741,
+   "renderObject deps/chunk-UG26MVNH.js:17883"
+  ],
+  [
+   4405,
+   "r.renderBufferDirect render/gpuJanitor.v2.js:123"
+  ],
+  [
+   4282,
+   "r.renderBufferDirect perf/shaderGate.v2.js:84"
+  ],
+  [
+   4246,
+   "r.renderBufferDirect render/emptySkip.v2.js:17"
+  ],
+  [
+   4166,
+   "WebGLRenderer.renderBufferDirect deps/chunk-UG26MVNH.js:17454"
+  ],
+  [
+   4007,
+   "scan render/texCpuDrop.v2.js:617"
+  ],
+  [
+   4007,
+   "(anon) render/texCpuDrop.v2.js:725"
+  ],
+  [
+   3977,
+   "createImageBitmap :0"
+  ],
+  [
+   3977,
+   "createImageBitmap render/texCpuDrop.v2.js:87"
+  ],
+  [
+   3915,
+   "encodedBytes render/texCpuDrop.v2.js:488"
+  ],
+  [
+   3915,
+   "encodeCanvas render/texCpuDrop.v2.js:526"
+  ],
+  [
+   3249,
+   "proto.<computed> physics/rapierSafe.js:185"
+  ],
+  [
+   3187,
+   "w.step perf/physicsGuard.v2.js:144"
+  ],
+  [
+   3178,
+   "step deps/@dimforge_rapier3d-compat.js:4374"
+  ],
+  [
+   2985,
+   "setProgram deps/chunk-UG26MVNH.js:17990"
+  ],
+  [
+   2135,
+   "step deps/@dimforge_rapier3d-compat.js:3996"
+  ],
+  [
+   2132,
+   "step deps/@dimforge_rapier3d-compat.js:1672"
+  ],
+  [
+   2129,
+   "js-to-wasm:iiiiiiiiiii: wasm/0057e15e:1"
+  ],
+  [
+   2126,
+   "wasm-function[26] wasm/0057e15e:1"
+  ],
+  [
+   2126,
+   "wasm-function[554] wasm/0057e15e:1"
+  ],
+  [
+   2083,
+   "wasm-function[728] wasm/0057e15e:1"
+  ],
+  [
+   2046,
+   "wasm-function[27] wasm/0057e15e:1"
+  ],
+  [
+   1615,
+   "updateMatrixWorld perf/matrixSkip.v2.js:18"
+  ],
+  [
+   1514,
+   "projectObject deps/chunk-UG26MVNH.js:17733"
+  ],
+  [
+   1135,
+   "getShaderInfoLog :0"
+  ],
+  [
+   1110,
+   "(program) :0"
+  ],
+  [
+   1074,
+   "js-to-wasm:ii: wasm/0057e15e:1"
+  ],
+  [
+   1068,
+   "wasm-function[1204] wasm/0057e15e:1"
+  ],
+  [
+   1043,
+   "update deps/@dimforge_rapier3d-compat.js:1761"
+  ],
+  [
+   850,
+   "wasm-function[102] wasm/0057e15e:1"
+  ],
+  [
+   624,
+   "setValue deps/chunk-UG26MVNH.js:11574"
+  ],
+  [
+   590,
+   "update player/seat.js:446"
+  ],
+  [
+   584,
+   "ch.update npc/seat.js:1160"
+  ],
+  [
+   462,
+   "tick render/precompile.v2.js:392"
+  ],
+  [
+   453,
+   "multiplyMatrices deps/chunk-UG26MVNH.js:3768"
+  ]
+ ],
+ "profile": [
+  [
+   11456,
+   "(idle) :0"
+  ],
+  [
+   5427,
+   "getProgramInfoLog :0"
+  ],
+  [
+   3977,
+   "createImageBitmap :0"
+  ],
+  [
+   2022,
+   "wasm-function[27] wasm/0057e15e:1"
+  ],
+  [
+   1254,
+   "updateMatrixWorld perf/matrixSkip.v2.js:18"
+  ],
+  [
+   1135,
+   "getShaderInfoLog :0"
+  ],
+  [
+   1110,
+   "(program) :0"
+  ],
+  [
+   835,
+   "projectObject deps/chunk-UG26MVNH.js:17733"
+  ],
+  [
+   673,
+   "WebGLRenderer.renderBufferDirect deps/chunk-UG26MVNH.js:17454"
+  ],
+  [
+   590,
+   "setProgram deps/chunk-UG26MVNH.js:17990"
+  ],
+  [
+   453,
+   "multiplyMatrices deps/chunk-UG26MVNH.js:3768"
+  ],
+  [
+   349,
+   "wasm-function[487] wasm/0057e15e:1"
+  ],
+  [
+   300,
+   "setValue deps/chunk-UG26MVNH.js:11574"
+  ],
+  [
+   263,
+   "wasm-function[102] wasm/0057e15e:1"
+  ],
+  [
+   245,
+   "updateWorldMatrix deps/chunk-UG26MVNH.js:4785"
+  ],
+  [
+   229,
+   "renderObject deps/chunk-UG26MVNH.js:17883"
+  ],
+  [
+   217,
+   "update deps/chunk-UG26MVNH.js:10968"
+  ],
+  [
+   217,
+   "setValueV3f deps/chunk-UG26MVNH.js:11109"
+  ],
+  [
+   211,
+   "reweight player/wristFix.js:104"
+  ],
+  [
+   196,
+   "traverseVisible deps/chunk-UG26MVNH.js:4747"
+  ],
+  [
+   168,
+   "(garbage collector) :0"
+  ],
+  [
+   165,
+   "intersectsObject deps/chunk-UG26MVNH.js:8105"
+  ],
+  [
+   165,
+   "uniform3f :0"
+  ],
+  [
+   156,
+   "sliverLand miami/data.js:233"
+  ],
+  [
+   150,
+   "bindVertexArray :0"
+  ],
+  [
+   147,
+   "frame src/main.js:2455"
+  ],
+  [
+   144,
+   "refreshMaterialUniforms deps/chunk-UG26MVNH.js:16581"
+  ],
+  [
+   141,
+   "wasm-function[1765] wasm/0057e15e:1"
+  ],
+  [
+   135,
+   "copyArray deps/chunk-UG26MVNH.js:11073"
+  ],
+  [
+   135,
+   "refreshUniformsCommon deps/chunk-UG26MVNH.js:16624"
+  ],
+  [
+   128,
+   "getParameters deps/chunk-UG26MVNH.js:12372"
+  ],
+  [
+   122,
+   "r.renderBufferDirect render/gpuJanitor.v2.js:123"
+  ],
+  [
+   122,
+   "update miami/stream.js:151"
+  ],
+  [
+   119,
+   "s.isInside interiors/engine.js:392"
+  ],
+  [
+   116,
+   "traverse deps/chunk-UG26MVNH.js:4740"
+  ],
+  [
+   113,
+   "wasm-function[146] wasm/0057e15e:1"
+  ],
+  [
+   104,
+   "arraysEqual deps/chunk-UG26MVNH.js:11066"
+  ],
+  [
+   104,
+   "getProgram deps/chunk-UG26MVNH.js:17901"
+  ],
+  [
+   104,
+   "texSubImage2D :0"
+  ],
+  [
+   101,
+   "drawMinimap ui/hud.js:1539"
+  ]
+ ]
+}

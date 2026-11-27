@@ -1,0 +1,17 @@
+{
+  "set": "s3",
+  "when": "2026-11-17T14:54:44.760Z",
+  "shots": {
+    "beach_air": {
+      "avgMs": 54.01,
+      "calls": 807
+    },
+    "beach_low": {
+      "avgMs": 42.31,
+      "calls": 689
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

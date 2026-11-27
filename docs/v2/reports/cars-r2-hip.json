@@ -1,0 +1,11 @@
+{
+ "name": "hip",
+ "when": "2026-11-17T14:42:16.182Z",
+ "out": [
+  {
+   "log": "hip",
+   "r": "{\"mixamorigHips\":[-0.002,0.138,-0.042],\"mixamorigLeftUpLeg\":[0.112,0.095,-0.059],\"mixamorigLeftLeg\":[0.108,0.056,0.32],\"mixamorigLeftFoot\":[0.062,-0.386,0.396],\"mixamorigRightUpLeg\":[-0.112,0.094,-0.059],\"mixamorigRightFoot\":[-0.061,-0.392,0.352],\"mixamorigHead\":[0.002,0.703,-0.101],\"key\":\"truck2\",\"anchor\":[0.4,0.86,0.5],\"rootPos\":[0.4,0.74,0.7],\"scale\":1}"
+  }
+ ],
+ "errors": []
+}

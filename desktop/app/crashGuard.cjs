@@ -126,8 +126,12 @@ function attach(win, startUrl) {
   };
 
   wc.on('render-process-gone', (event, details) => {
-    const memory = process.getSystemMemoryInfo ? process.getSystemMemoryInfo() : null;
-    const free = memory ? ` systemFreeMB=${Math.round(memory.free / 1024)}` : '';
+    const memory = process.getSystemMemoryInfo
+      ? process.getSystemMemoryInfo()
+      : null;
+    const free = memory
+      ? ` systemFreeMB=${Math.round(memory.free / 1024)}`
+      : '';
     const what = `renderer gone: reason=${details.reason} exitCode=${details.exitCode}${free}`;
     if (details.reason === 'clean-exit') {
       log.info(what);
@@ -157,7 +161,9 @@ function attach(win, startUrl) {
   });
 
   wc.on('unresponsive', () => {
-    log.crash(`renderer unresponsive; will restart if still hung after ${HANG_SECONDS}s`);
+    log.crash(
+      `renderer unresponsive; will restart if still hung after ${HANG_SECONDS}s`,
+    );
     clearTimeout(hangTimer);
     hangTimer = setTimeout(() => {
       if (win.isDestroyed()) {

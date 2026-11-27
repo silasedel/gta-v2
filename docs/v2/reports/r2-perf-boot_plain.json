@@ -1,0 +1,464 @@
+{
+ "set": "boot_plain",
+ "q": true,
+ "when": "2026-11-17T22:53:58.922Z",
+ "v2failed": "[]",
+ "trace": [
+  {
+   "tier": null,
+   "gpuClass": "good",
+   "preset": "high",
+   "reason": "",
+   "dyn": {
+    "on": false,
+    "active": false,
+    "scale": 1,
+    "min": 0.85,
+    "max": 1,
+    "targetMs": 16.7,
+    "stats": {
+     "downs": 0,
+     "ups": 0,
+     "blocked": 0,
+     "cpuBound": false,
+     "gpuTrusted": false,
+     "p90": 0,
+     "lastChange": 0
+    }
+   },
+   "renderScale": 1,
+   "internal": [
+    1920,
+    1080
+   ],
+   "lodBias": {
+    "on": false,
+    "k": 1
+   },
+   "gpuFrameMs": null,
+   "fps": 9.8,
+   "work": 102.4
+  },
+  {
+   "tier": null,
+   "gpuClass": "good",
+   "preset": "high",
+   "reason": "",
+   "dyn": {
+    "on": false,
+    "active": false,
+    "scale": 1,
+    "min": 0.85,
+    "max": 1,
+    "targetMs": 16.7,
+    "stats": {
+     "downs": 0,
+     "ups": 0,
+     "blocked": 0,
+     "cpuBound": false,
+     "gpuTrusted": false,
+     "p90": 0,
+     "lastChange": 0
+    }
+   },
+   "renderScale": 1,
+   "internal": [
+    1920,
+    1080
+   ],
+   "lodBias": {
+    "on": false,
+    "k": 1
+   },
+   "gpuFrameMs": null,
+   "fps": 10,
+   "work": 102.6
+  },
+  {
+   "tier": null,
+   "gpuClass": "good",
+   "preset": "high",
+   "reason": "",
+   "dyn": {
+    "on": false,
+    "active": false,
+    "scale": 1,
+    "min": 0.85,
+    "max": 1,
+    "targetMs": 16.7,
+    "stats": {
+     "downs": 0,
+     "ups": 0,
+     "blocked": 0,
+     "cpuBound": false,
+     "gpuTrusted": false,
+     "p90": 0,
+     "lastChange": 0
+    }
+   },
+   "renderScale": 1,
+   "internal": [
+    1920,
+    1080
+   ],
+   "lodBias": {
+    "on": false,
+    "k": 1
+   },
+   "gpuFrameMs": null,
+   "fps": 10,
+   "work": 104.3
+  },
+  {
+   "tier": null,
+   "gpuClass": "good",
+   "preset": "high",
+   "reason": "",
+   "dyn": {
+    "on": false,
+    "active": false,
+    "scale": 1,
+    "min": 0.85,
+    "max": 1,
+    "targetMs": 16.7,
+    "stats": {
+     "downs": 0,
+     "ups": 0,
+     "blocked": 0,
+     "cpuBound": false,
+     "gpuTrusted": false,
+     "p90": 0,
+     "lastChange": 0
+    }
+   },
+   "renderScale": 1,
+   "internal": [
+    1920,
+    1080
+   ],
+   "lodBias": {
+    "on": false,
+    "k": 1
+   },
+   "gpuFrameMs": null,
+   "fps": 10.1,
+   "work": 101.6
+  },
+  {
+   "tier": null,
+   "gpuClass": "good",
+   "preset": "high",
+   "reason": "",
+   "dyn": {
+    "on": false,
+    "active": false,
+    "scale": 1,
+    "min": 0.85,
+    "max": 1,
+    "targetMs": 16.7,
+    "stats": {
+     "downs": 0,
+     "ups": 0,
+     "blocked": 0,
+     "cpuBound": false,
+     "gpuTrusted": false,
+     "p90": 0,
+     "lastChange": 0
+    }
+   },
+   "renderScale": 1,
+   "internal": [
+    1920,
+    1080
+   ],
+   "lodBias": {
+    "on": false,
+    "k": 1
+   },
+   "gpuFrameMs": null,
+   "fps": 10.3,
+   "work": 102.7
+  },
+  {
+   "tier": null,
+   "gpuClass": "good",
+   "preset": "high",
+   "reason": "",
+   "dyn": {
+    "on": false,
+    "active": false,
+    "scale": 1,
+    "min": 0.85,
+    "max": 1,
+    "targetMs": 16.7,
+    "stats": {
+     "downs": 0,
+     "ups": 0,
+     "blocked": 0,
+     "cpuBound": false,
+     "gpuTrusted": false,
+     "p90": 0,
+     "lastChange": 0
+    }
+   },
+   "renderScale": 1,
+   "internal": [
+    1920,
+    1080
+   ],
+   "lodBias": {
+    "on": false,
+    "k": 1
+   },
+   "gpuFrameMs": null,
+   "fps": 10.3,
+   "work": 105.3
+  },
+  {
+   "tier": null,
+   "gpuClass": "good",
+   "preset": "high",
+   "reason": "",
+   "dyn": {
+    "on": false,
+    "active": false,
+    "scale": 1,
+    "min": 0.85,
+    "max": 1,
+    "targetMs": 16.7,
+    "stats": {
+     "downs": 0,
+     "ups": 0,
+     "blocked": 0,
+     "cpuBound": false,
+     "gpuTrusted": false,
+     "p90": 0,
+     "lastChange": 0
+    }
+   },
+   "renderScale": 1,
+   "internal": [
+    1920,
+    1080
+   ],
+   "lodBias": {
+    "on": false,
+    "k": 1
+   },
+   "gpuFrameMs": null,
+   "fps": 10.8,
+   "work": 140.8
+  },
+  {
+   "tier": null,
+   "gpuClass": "good",
+   "preset": "high",
+   "reason": "",
+   "dyn": {
+    "on": false,
+    "active": false,
+    "scale": 1,
+    "min": 0.85,
+    "max": 1,
+    "targetMs": 16.7,
+    "stats": {
+     "downs": 0,
+     "ups": 0,
+     "blocked": 0,
+     "cpuBound": false,
+     "gpuTrusted": false,
+     "p90": 0,
+     "lastChange": 0
+    }
+   },
+   "renderScale": 1,
+   "internal": [
+    1920,
+    1080
+   ],
+   "lodBias": {
+    "on": false,
+    "k": 1
+   },
+   "gpuFrameMs": null,
+   "fps": 10.9,
+   "work": 165.6
+  },
+  {
+   "tier": null,
+   "gpuClass": "good",
+   "preset": "high",
+   "reason": "",
+   "dyn": {
+    "on": false,
+    "active": false,
+    "scale": 1,
+    "min": 0.85,
+    "max": 1,
+    "targetMs": 16.7,
+    "stats": {
+     "downs": 0,
+     "ups": 0,
+     "blocked": 0,
+     "cpuBound": false,
+     "gpuTrusted": false,
+     "p90": 0,
+     "lastChange": 0
+    }
+   },
+   "renderScale": 1,
+   "internal": [
+    1920,
+    1080
+   ],
+   "lodBias": {
+    "on": false,
+    "k": 1
+   },
+   "gpuFrameMs": null,
+   "fps": 10,
+   "work": 159.2
+  },
+  {
+   "tier": null,
+   "gpuClass": "good",
+   "preset": "high",
+   "reason": "",
+   "dyn": {
+    "on": false,
+    "active": false,
+    "scale": 1,
+    "min": 0.85,
+    "max": 1,
+    "targetMs": 16.7,
+    "stats": {
+     "downs": 0,
+     "ups": 0,
+     "blocked": 0,
+     "cpuBound": false,
+     "gpuTrusted": false,
+     "p90": 0,
+     "lastChange": 0
+    }
+   },
+   "renderScale": 1,
+   "internal": [
+    1920,
+    1080
+   ],
+   "lodBias": {
+    "on": false,
+    "k": 1
+   },
+   "gpuFrameMs": null,
+   "fps": 10.6,
+   "work": 135.7
+  },
+  {
+   "tier": null,
+   "gpuClass": "good",
+   "preset": "high",
+   "reason": "",
+   "dyn": {
+    "on": false,
+    "active": false,
+    "scale": 1,
+    "min": 0.85,
+    "max": 1,
+    "targetMs": 16.7,
+    "stats": {
+     "downs": 0,
+     "ups": 0,
+     "blocked": 0,
+     "cpuBound": false,
+     "gpuTrusted": false,
+     "p90": 0,
+     "lastChange": 0
+    }
+   },
+   "renderScale": 1,
+   "internal": [
+    1920,
+    1080
+   ],
+   "lodBias": {
+    "on": false,
+    "k": 1
+   },
+   "gpuFrameMs": null,
+   "fps": 14.8,
+   "work": 97.2
+  },
+  {
+   "tier": null,
+   "gpuClass": "good",
+   "preset": "high",
+   "reason": "",
+   "dyn": {
+    "on": false,
+    "active": false,
+    "scale": 1,
+    "min": 0.85,
+    "max": 1,
+    "targetMs": 16.7,
+    "stats": {
+     "downs": 0,
+     "ups": 0,
+     "blocked": 0,
+     "cpuBound": false,
+     "gpuTrusted": false,
+     "p90": 0,
+     "lastChange": 0
+    }
+   },
+   "renderScale": 1,
+   "internal": [
+    1920,
+    1080
+   ],
+   "lodBias": {
+    "on": false,
+    "k": 1
+   },
+   "gpuFrameMs": null,
+   "fps": 13.6,
+   "work": 82.3
+  }
+ ],
+ "final": {
+  "tier": null,
+  "gpuClass": "good",
+  "preset": "high",
+  "reason": "",
+  "dyn": {
+   "on": false,
+   "active": false,
+   "scale": 1,
+   "min": 0.85,
+   "max": 1,
+   "targetMs": 16.7,
+   "stats": {
+    "downs": 0,
+    "ups": 0,
+    "blocked": 0,
+    "cpuBound": false,
+    "gpuTrusted": false,
+    "p90": 0,
+    "lastChange": 0
+   }
+  },
+  "renderScale": 1,
+  "internal": [
+   1920,
+   1080
+  ],
+  "lodBias": {
+   "on": false,
+   "k": 1
+  },
+  "gpuFrameMs": null,
+  "fps": 13.6,
+  "work": 82.3
+ },
+ "errors": []
+}

@@ -1,0 +1,90 @@
+{
+  "set": "r7f",
+  "when": "2026-11-19T04:02:58.227Z",
+  "shots": {
+    "s01_roof": {
+      "avgMs": 126.79,
+      "p95Ms": 301.3,
+      "calls": 1345,
+      "tris": 9269474
+    },
+    "s02_low": {
+      "avgMs": 89.53,
+      "p95Ms": 199.3,
+      "calls": 1109,
+      "tris": 9842409
+    },
+    "s08_water": {
+      "avgMs": 91.08,
+      "p95Ms": 144.2,
+      "calls": 1270,
+      "tris": 7384811
+    },
+    "s10_side": {
+      "avgMs": 83.13,
+      "p95Ms": 162,
+      "calls": 867,
+      "tris": 9229012
+    },
+    "s00_deck": {
+      "avgMs": 77.28,
+      "p95Ms": 127.9,
+      "calls": 1081,
+      "tris": 9085914
+    },
+    "s1_street": {
+      "avgMs": 66.74,
+      "p95Ms": 126.5,
+      "calls": 795,
+      "tris": 9037981
+    },
+    "s2_back": {
+      "avgMs": 87.54,
+      "p95Ms": 167.9,
+      "calls": 1284,
+      "tris": 7801661
+    },
+    "s3_side": {
+      "avgMs": 42489.7,
+      "p95Ms": 42489.7,
+      "calls": 688,
+      "tris": 6311110
+    },
+    "s4_stairs": {
+      "avgMs": 61.51,
+      "p95Ms": 79.9,
+      "calls": 904,
+      "tris": 7804846
+    },
+    "sb3_backdeck": {
+      "avgMs": 66.3,
+      "p95Ms": 128.2,
+      "calls": 596,
+      "tris": 5315025
+    },
+    "sTop": {
+      "avgMs": 55.15,
+      "p95Ms": 69.8,
+      "calls": 762,
+      "tris": 4346086
+    },
+    "xJunk": {
+      "avgMs": 58.56,
+      "p95Ms": 82.4,
+      "calls": 675,
+      "tris": 6717610
+    },
+    "xDock": {
+      "avgMs": 64.95,
+      "p95Ms": 195.3,
+      "calls": 727,
+      "tris": 4703963
+    },
+    "xWindow": {
+      "avgMs": 58.35,
+      "p95Ms": 79.2,
+      "calls": 662,
+      "tris": 5978628
+    }
+  }
+}

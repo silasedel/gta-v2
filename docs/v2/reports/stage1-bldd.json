@@ -1,0 +1,35 @@
+{
+  "set": "bldd",
+  "when": "2026-11-17T03:45:01.986Z",
+  "shots": {
+    "brick_air": {
+      "avgMs": 34.22,
+      "p95Ms": 53.4,
+      "fps": 29.2,
+      "calls": 290,
+      "tris": 2099146,
+      "pr": 1,
+      "pos": [
+        -829.7,
+        0,
+        5279.3
+      ]
+    },
+    "dt_st": {
+      "avgMs": 29.52,
+      "p95Ms": 37.5,
+      "fps": 33.9,
+      "calls": 658,
+      "tris": 1952169,
+      "pr": 1,
+      "pos": [
+        400.4,
+        0,
+        -143.3
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

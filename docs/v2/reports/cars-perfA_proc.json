@@ -1,0 +1,673 @@
+{
+ "set": "perfA_proc",
+ "when": "2026-11-17T09:57:03.873Z",
+ "spots": {
+  "perf_downtown": {
+   "perf": {
+    "avgMs": 67.93,
+    "p95Ms": 119,
+    "calls": 669,
+    "tris": 7455173
+   },
+   "fleet": null,
+   "cars": [
+    {
+     "up": 1,
+     "key": "kestrel_line",
+     "glb": false,
+     "cls": "sedan",
+     "d": 75,
+     "ai": false,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": true
+    },
+    {
+     "up": 1,
+     "key": "halcyon_vesta",
+     "glb": false,
+     "cls": "sedan",
+     "d": 107,
+     "ai": false,
+     "ghost": false,
+     "frozen": true,
+     "lod": 2,
+     "wheelErr": [
+      -0.054,
+      -0.054,
+      -0.053,
+      -0.053
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "aurelia_sov",
+     "glb": false,
+     "cls": "sedan",
+     "d": 97,
+     "ai": false,
+     "ghost": false,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": true
+    },
+    {
+     "up": 1,
+     "key": "cayo_max",
+     "glb": false,
+     "cls": "suv",
+     "d": 105,
+     "ai": false,
+     "ghost": false,
+     "frozen": true,
+     "lod": 2,
+     "wheelErr": [
+      0.003,
+      0.003,
+      0.003,
+      0.003
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "osprey_mid",
+     "glb": false,
+     "cls": "sedan",
+     "d": 109,
+     "ai": false,
+     "ghost": false,
+     "frozen": true,
+     "lod": 2,
+     "wheelErr": [
+      -0.001,
+      -0.001,
+      -0.001,
+      -0.001
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "tarpon_go",
+     "glb": false,
+     "cls": "compact",
+     "d": 63,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "corvo_shuttle",
+     "glb": false,
+     "cls": "van",
+     "d": 60,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "suv",
+     "glb": false,
+     "cls": "suv",
+     "d": 110,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      -0.069,
+      -0.069,
+      -0.075,
+      -0.075
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "suv",
+     "glb": false,
+     "cls": "suv",
+     "d": 91,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      -0.129,
+      -0.14,
+      -0.181,
+      -0.183
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "police_suv",
+     "glb": false,
+     "cls": "police",
+     "d": 58,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "luxury",
+     "glb": false,
+     "cls": "sedan",
+     "d": 103,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      -0.075,
+      -0.075,
+      -0.052,
+      -0.052
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "compact",
+     "glb": false,
+     "cls": "compact",
+     "d": 89,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      -0.067,
+      -0.066,
+      -0.056,
+      -0.055
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "mirabel_dot",
+     "glb": false,
+     "cls": "compact",
+     "d": 43,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "halcyon_e",
+     "glb": false,
+     "cls": "sedan",
+     "d": 80,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "halcyon_vesta",
+     "glb": false,
+     "cls": "sedan",
+     "d": 85,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 0.76,
+     "key": "marlin_hatch",
+     "glb": false,
+     "cls": "compact",
+     "d": 55,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0.143,
+      0.408,
+      1.793,
+      2.126
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "taxi_xl",
+     "glb": false,
+     "cls": "taxi",
+     "d": 56,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0.001,
+      0.001
+     ],
+     "sleeping": false
+    }
+   ],
+   "wheel": {
+    "worstAbs": 0.408,
+    "meanAbs": 0.015,
+    "n": 38
+   },
+   "counts": {
+    "kestrel_line": 1,
+    "halcyon_vesta": 2,
+    "aurelia_sov": 1,
+    "cayo_max": 1,
+    "osprey_mid": 1,
+    "tarpon_go": 1,
+    "corvo_shuttle": 1,
+    "suv": 2,
+    "police_suv": 1,
+    "luxury": 1,
+    "compact": 1,
+    "mirabel_dot": 1,
+    "halcyon_e": 1,
+    "marlin_hatch": 1,
+    "taxi_xl": 1
+   },
+   "tilted": [
+    "marlin_hatch:ai:0.76"
+   ],
+   "glbShare": 0
+  },
+  "perf_brickell": {
+   "perf": {
+    "avgMs": 34.77,
+    "p95Ms": 47,
+    "calls": 545,
+    "tris": 5812499
+   },
+   "fleet": null,
+   "cars": [
+    {
+     "up": 1,
+     "key": "halcyon_vesta",
+     "glb": false,
+     "cls": "sedan",
+     "d": 85,
+     "ai": false,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": true
+    },
+    {
+     "up": 1,
+     "key": "kestrel_line_h",
+     "glb": false,
+     "cls": "compact",
+     "d": 117,
+     "ai": false,
+     "ghost": false,
+     "frozen": true,
+     "lod": 2,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "aurelia_sov",
+     "glb": false,
+     "cls": "sedan",
+     "d": 114,
+     "ai": false,
+     "ghost": false,
+     "frozen": true,
+     "lod": 2,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "corvo_shuttle",
+     "glb": false,
+     "cls": "van",
+     "d": 93,
+     "ai": false,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": true
+    },
+    {
+     "up": 1,
+     "key": "suv",
+     "glb": false,
+     "cls": "suv",
+     "d": 82,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      -0.174,
+      -0.185,
+      -0.369,
+      -0.381
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "aurelia_sov",
+     "glb": false,
+     "cls": "sedan",
+     "d": 93,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      -0.041,
+      -0.045,
+      -0.053,
+      -0.058
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "taxi",
+     "glb": false,
+     "cls": "taxi",
+     "d": 90,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "police_suv",
+     "glb": false,
+     "cls": "police",
+     "d": 77,
+     "ai": false,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": true
+    },
+    {
+     "up": 1,
+     "key": "sedan",
+     "glb": false,
+     "cls": "sedan",
+     "d": 55,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "compact",
+     "glb": false,
+     "cls": "compact",
+     "d": 88,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      -0.059,
+      -0.059,
+      -0.064,
+      -0.064
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "mirabel_dot",
+     "glb": false,
+     "cls": "compact",
+     "d": 89,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      -0.059,
+      -0.059,
+      -0.056,
+      -0.056
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "osprey_mid",
+     "glb": false,
+     "cls": "sedan",
+     "d": 114,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      -0.073,
+      -0.073,
+      -0.05,
+      -0.05
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "halcyon_e",
+     "glb": false,
+     "cls": "sedan",
+     "d": 113,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      -0.077,
+      -0.077,
+      -0.049,
+      -0.049
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "tarpon_go",
+     "glb": false,
+     "cls": "compact",
+     "d": 91,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "marlin_hatch",
+     "glb": false,
+     "cls": "compact",
+     "d": 95,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      -0.069,
+      -0.069,
+      -0.052,
+      -0.052
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "taxi_xl",
+     "glb": false,
+     "cls": "taxi",
+     "d": 88,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      -0.061,
+      -0.061,
+      -0.067,
+      -0.067
+     ],
+     "sleeping": false
+    }
+   ],
+   "wheel": {
+    "worstAbs": 0.381,
+    "meanAbs": 0.04,
+    "n": 28
+   },
+   "counts": {
+    "halcyon_vesta": 1,
+    "kestrel_line_h": 1,
+    "aurelia_sov": 2,
+    "corvo_shuttle": 1,
+    "suv": 1,
+    "taxi": 1,
+    "police_suv": 1,
+    "sedan": 1,
+    "compact": 1,
+    "mirabel_dot": 1,
+    "osprey_mid": 1,
+    "halcyon_e": 1,
+    "tarpon_go": 1,
+    "marlin_hatch": 1,
+    "taxi_xl": 1
+   },
+   "tilted": [],
+   "glbShare": 0
+  }
+ },
+ "errors": []
+}

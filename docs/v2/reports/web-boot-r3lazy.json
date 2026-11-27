@@ -1,0 +1,132 @@
+{
+ "set": "r3lazy",
+ "url": "http://127.0.0.1:5231/gta6/?mute&menu=1",
+ "when": "2026-11-18T06:58:45.321Z",
+ "throttle": {
+  "mbps": 50,
+  "latencyMs": 20,
+  "upMbps": 20
+ },
+ "visits": [
+  {
+   "label": "first",
+   "wallMs": 603303,
+   "marks": {
+    "fcp": 88
+   },
+   "pressedAt": null,
+   "sum": {
+    "fcp": {
+     "ms": 88,
+     "requests": 3,
+     "bytes": 34072
+    }
+   },
+   "all": {
+    "requests": 6,
+    "bytes": 679646
+   },
+   "sw": false,
+   "streamerPending": null,
+   "errors404": [
+    "404 /gta6/assets/index-B8-kzWaJ.js"
+   ],
+   "consoleErrors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5231/gta6/assets/index-B8-kzWaJ.js"
+   ],
+   "critTitle": [],
+   "critControl": [
+    "   0.51 MiB     32-   163 ms /gta6/assets/ui/keyart_loading.webp",
+    "   0.09 MiB     66-   116 ms /gta6/assets/fonts/ArchivoBlack-Regular.ttf",
+    "   0.03 MiB     32-    64 ms /gta6/assets/index-CygmwmBR.css",
+    "   0.02 MiB    118-   144 ms /gta6/favicon.ico",
+    "   0.00 MiB      0-    33 ms /gta6/?mute&menu=1",
+    "   0.00 MiB     32-    53 ms /gta6/assets/index-B8-kzWaJ.js"
+   ],
+   "dirsControl": [
+    "   0.51 MiB /gta6/assets/ui",
+    "   0.09 MiB /gta6/assets/fonts",
+    "   0.03 MiB /gta6/assets/index-CygmwmBR.css",
+    "   0.02 MiB /gta6/favicon.ico",
+    "   0.00 MiB /gta6/",
+    "   0.00 MiB /gta6/assets/index-B8-kzWaJ.js"
+   ],
+   "stages": [],
+   "requests": [
+    {
+     "url": "/gta6/?mute&menu=1",
+     "type": "Document",
+     "status": 200,
+     "bytes": 2188,
+     "len": 0,
+     "enc": "gzip",
+     "start": 0,
+     "end": 33,
+     "sw": false,
+     "disk": false
+    },
+    {
+     "url": "/gta6/assets/ui/keyart_loading.webp",
+     "type": "Image",
+     "status": 200,
+     "bytes": 538067,
+     "len": 537736,
+     "enc": "",
+     "start": 32,
+     "end": 163,
+     "sw": false,
+     "disk": false
+    },
+    {
+     "url": "/gta6/assets/index-B8-kzWaJ.js",
+     "type": "Script",
+     "status": 404,
+     "bytes": 0,
+     "len": 0,
+     "enc": "",
+     "start": 32,
+     "end": 53,
+     "sw": false,
+     "disk": false,
+     "failed": "net::ERR_ABORTED"
+    },
+    {
+     "url": "/gta6/assets/index-CygmwmBR.css",
+     "type": "Stylesheet",
+     "status": 200,
+     "bytes": 31884,
+     "len": 0,
+     "enc": "gzip",
+     "start": 32,
+     "end": 64,
+     "sw": false,
+     "disk": false
+    },
+    {
+     "url": "/gta6/assets/fonts/ArchivoBlack-Regular.ttf",
+     "type": "Font",
+     "status": 200,
+     "bytes": 91316,
+     "len": 90988,
+     "enc": "",
+     "start": 66,
+     "end": 116,
+     "sw": false,
+     "disk": false
+    },
+    {
+     "url": "/gta6/favicon.ico",
+     "type": "Other",
+     "status": 200,
+     "bytes": 16191,
+     "len": 15860,
+     "enc": "",
+     "start": 118,
+     "end": 144,
+     "sw": false,
+     "disk": false
+    }
+   ]
+  }
+ ]
+}

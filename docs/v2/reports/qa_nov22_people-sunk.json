@@ -1,0 +1,13 @@
+{
+ "steps": {
+  "a:go": "{\"readyS\":26.79,\"timedOut\":false}",
+  "a:probe": "{\"n\":18,\"sink\":[],\"float\":[]}",
+  "a:shot": "[[\"approach\",1.15],[\"approach\",1.15],[\"talk\",1.15],[\"approach\",1.15],[\"approach\",1.15]]",
+  "unaim": 1,
+  "b:go": "{\"readyS\":5.52,\"timedOut\":false}",
+  "b:probe": "{\"n\":20,\"sink\":[],\"float\":[]}",
+  "c:go": "{\"readyS\":5.62,\"timedOut\":false}",
+  "c:probe": "{\"n\":22,\"sink\":[],\"float\":[]}"
+ },
+ "errors": []
+}

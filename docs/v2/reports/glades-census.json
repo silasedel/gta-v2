@@ -1,0 +1,427 @@
+{
+ "set": "census",
+ "q": "",
+ "run": [],
+ "profiles": [],
+ "ab": {
+  "det": {
+   "cs": [
+    [
+     "cs:gc:tall#0:L0",
+     [
+      132,
+      4574,
+      604
+     ]
+    ],
+    [
+     "cs:gc:tall#1:L0",
+     [
+      132,
+      4344,
+      573
+     ]
+    ],
+    [
+     "cs:tree:mangrove#0:L1",
+     [
+      4011,
+      39,
+      156
+     ]
+    ],
+    [
+     "cs:tree:mangrove#0:L0",
+     [
+      13984,
+      9,
+      126
+     ]
+    ],
+    [
+     "cs:shrub:reeds#0:L1",
+     [
+      2454,
+      34,
+      83
+     ]
+    ],
+    [
+     "cs:shrub:fernM#1:L0",
+     [
+      8404,
+      5,
+      42
+     ]
+    ],
+    [
+     "cs:shrub:reeds#0:L0",
+     [
+      2454,
+      12,
+      29
+     ]
+    ],
+    [
+     "cs:shrub:tuft#0:L1",
+     [
+      374,
+      74,
+      28
+     ]
+    ],
+    [
+     "cs:shrub:tuft#1:L1",
+     [
+      374,
+      66,
+      25
+     ]
+    ],
+    [
+     "cs:shrub:reeds#1:L1",
+     [
+      348,
+      43,
+      15
+     ]
+    ],
+    [
+     "cs:shrub:fern#0:L0",
+     [
+      2384,
+      6,
+      14
+     ]
+    ],
+    [
+     "cs:shrub:moss#0:L0",
+     [
+      1800,
+      8,
+      14
+     ]
+    ],
+    [
+     "cs:shrub:tuft#1:L0",
+     [
+      1400,
+      7,
+      10
+     ]
+    ],
+    [
+     "cs:shrub:reeds#2:L1",
+     [
+      221,
+      47,
+      10
+     ]
+    ],
+    [
+     "cs:shrub:fernM#1:L1",
+     [
+      1841,
+      5,
+      9
+     ]
+    ],
+    [
+     "cs:gcn:fill#2:L0",
+     [
+      18,
+      507,
+      9
+     ]
+    ],
+    [
+     "cs:gcn:fill#3:L0",
+     [
+      18,
+      481,
+      9
+     ]
+    ],
+    [
+     "cs:gcn:fill#1:L0",
+     [
+      18,
+      522,
+      9
+     ]
+    ],
+    [
+     "cs:shrub:tuft#0:L0",
+     [
+      1400,
+      6,
+      8
+     ]
+    ],
+    [
+     "cs:gcn:fill#0:L0",
+     [
+      18,
+      467,
+      8
+     ]
+    ],
+    [
+     "cs:shrub:fern#1:L0",
+     [
+      2248,
+      3,
+      7
+     ]
+    ],
+    [
+     "cs:tree:gumbo#1:L0",
+     [
+      6180,
+      1,
+      6
+     ]
+    ],
+    [
+     "cs:shrub:reeds#1:L0",
+     [
+      348,
+      16,
+      6
+     ]
+    ],
+    [
+     "cs:tree:sabal#0:L0",
+     [
+      1792,
+      3,
+      5
+     ]
+    ],
+    [
+     "cs:shrub:fern#2:L0",
+     [
+      784,
+      7,
+      5
+     ]
+    ]
+   ],
+   "cars": [
+    [
+     13259,
+     6362
+    ],
+    [
+     13222,
+     6365
+    ],
+    [
+     23244,
+     6369
+    ],
+    [
+     229119,
+     6374
+    ],
+    [
+     18246,
+     6376
+    ],
+    [
+     56758,
+     6384
+    ],
+    [
+     25305,
+     6386
+    ],
+    [
+     23770,
+     6411
+    ],
+    [
+     22189,
+     6423
+    ],
+    [
+     24286,
+     6427
+    ],
+    [
+     23265,
+     6444
+    ],
+    [
+     6634,
+     6461
+    ],
+    [
+     1995,
+     6461
+    ],
+    [
+     1013,
+     6461
+    ],
+    [
+     3,
+     6461
+    ],
+    [
+     6,
+     6461
+    ],
+    [
+     23244,
+     6486
+    ],
+    [
+     14765,
+     6487
+    ],
+    [
+     24760,
+     6496
+    ],
+    [
+     22430,
+     6507
+    ],
+    [
+     6634,
+     6511
+    ],
+    [
+     1995,
+     6511
+    ],
+    [
+     1013,
+     6511
+    ],
+    [
+     3,
+     6511
+    ],
+    [
+     6,
+     6511
+    ],
+    [
+     22189,
+     6540
+    ]
+   ],
+   "fern": {
+    "gl7Fern": [
+     1400,
+     373
+    ]
+   },
+   "carTrisK": 599
+  },
+  "base": [
+   {
+    "ms": 19.5,
+    "gpu": 32.9,
+    "calls": 703,
+    "trisK": 12498
+   },
+   {
+    "ms": 20.7,
+    "gpu": 32.7,
+    "calls": 538,
+    "trisK": 9308
+   }
+  ],
+  "countryside": {
+   "ms": 18.3,
+   "gpu": 25.3,
+   "calls": 394,
+   "trisK": 6492
+  },
+  "cypModel1": {
+   "ms": 20.2,
+   "gpu": 35.5,
+   "calls": 494,
+   "trisK": 8066
+  },
+  "cypModel0": {
+   "ms": 20.1,
+   "gpu": 37.5,
+   "calls": 500,
+   "trisK": 8880
+  },
+  "cypCards": {
+   "ms": 19.7,
+   "gpu": 35,
+   "calls": 506,
+   "trisK": 8666
+  },
+  "oaks": {
+   "ms": 20.6,
+   "gpu": 31,
+   "calls": 513,
+   "trisK": 8555
+  },
+  "moss": {
+   "ms": 21.2,
+   "gpu": 35,
+   "calls": 514,
+   "trisK": 8537
+  },
+  "ferns": {
+   "ms": 21.5,
+   "gpu": 37.2,
+   "calls": 523,
+   "trisK": 8612
+  },
+  "snags": {
+   "ms": 22.2,
+   "gpu": 39.4,
+   "calls": 517,
+   "trisK": 9086
+  },
+  "wildlife": {
+   "ms": 23.4,
+   "gpu": 38.2,
+   "calls": 517,
+   "trisK": 9131
+  },
+  "dynShadow": {
+   "ms": 22.2,
+   "gpu": 33.8,
+   "calls": 520,
+   "trisK": 9134
+  },
+  "ssr": {
+   "ms": 19.6,
+   "gpu": 33.1,
+   "calls": 538,
+   "trisK": 9309
+  },
+  "big": [
+   "cs:gc:tall#0:L0<countryside>:604k",
+   "cs:gc:tall#1:L0<countryside>:573k",
+   "gl7Fern<>:522k",
+   "?<car-far>:521k",
+   "cs:tree:mangrove#0:L0<countryside>:450k",
+   "cs:tree:mangrove#0:L1<countryside>:429k",
+   "gl7CypModel1_cypreschauve_bark_D<>:410k",
+   "gl7CypModel1_cypreschauve_needles_D<>:361k",
+   "tile-batch:M.far<miami-city>:341k",
+   "tile-batch:terrain-lod<miami-city>:272k",
+   "gl7Oak0_Mossybark02<>:257k",
+   "gl7Oak1_Mossybark02<>:254k",
+   "gl7CypFar2<>:133k",
+   "gl7CypFar3<>:124k",
+   "gl7CypFar0<>:122k",
+   "gl7CypFar1<>:113k",
+   "hull_1<hull>:100k",
+   "gl7CypModel1_CypresChauve_mousse_D<>:98k",
+   "LOD0_body<Armature>:96k",
+   "cs:shrub:reeds#0:L1<countryside>:83k"
+  ]
+ }
+}

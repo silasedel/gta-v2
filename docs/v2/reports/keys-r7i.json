@@ -1,0 +1,126 @@
+{
+  "set": "r7i",
+  "when": "2026-11-19T04:51:11.031Z",
+  "shots": {
+    "s01_roof": {
+      "avgMs": 93.3,
+      "p95Ms": 172.2,
+      "calls": 913,
+      "tris": 4983856
+    },
+    "s02_low": {
+      "avgMs": 83.61,
+      "p95Ms": 125,
+      "calls": 816,
+      "tris": 5862313
+    },
+    "s08_water": {
+      "avgMs": 78.98,
+      "p95Ms": 119.1,
+      "calls": 884,
+      "tris": 4179158
+    },
+    "s10_side": {
+      "avgMs": 55.94,
+      "p95Ms": 88.8,
+      "calls": 454,
+      "tris": 4897815
+    },
+    "s00_deck": {
+      "avgMs": 153.86,
+      "p95Ms": 182.2,
+      "calls": 759,
+      "tris": 4916705
+    },
+    "s1_street": {
+      "avgMs": 132.15,
+      "p95Ms": 201.6,
+      "calls": 512,
+      "tris": 5304025
+    },
+    "s2_back": {
+      "avgMs": 68.26,
+      "p95Ms": 101.1,
+      "calls": 949,
+      "tris": 4507560
+    },
+    "s3_side": {
+      "avgMs": 74.56,
+      "p95Ms": 139.6,
+      "calls": 501,
+      "tris": 3476977
+    },
+    "s4_stairs": {
+      "avgMs": 59.83,
+      "p95Ms": 99.3,
+      "calls": 655,
+      "tris": 4138187
+    },
+    "sb3_backdeck": {
+      "avgMs": 124.44,
+      "p95Ms": 195.5,
+      "calls": 342,
+      "tris": 4476623
+    },
+    "sTop": {
+      "avgMs": 86.7,
+      "p95Ms": 161.8,
+      "calls": 626,
+      "tris": 2807763
+    },
+    "s06_living": {
+      "avgMs": 109.34,
+      "p95Ms": 181.1,
+      "calls": 937,
+      "tris": 5293904
+    },
+    "s14_north": {
+      "avgMs": 218.19,
+      "p95Ms": 266.2,
+      "calls": 571,
+      "tris": 3911170
+    },
+    "s11_drive": {
+      "avgMs": 66.52,
+      "p95Ms": 101.1,
+      "calls": 566,
+      "tris": 3802495
+    },
+    "s12_night": {
+      "avgMs": 68.5,
+      "p95Ms": 125.6,
+      "calls": 560,
+      "tris": 3768383
+    },
+    "s13_under": {
+      "avgMs": 58.67,
+      "p95Ms": 104.5,
+      "calls": 402,
+      "tris": 3017237
+    },
+    "s15_living": {
+      "avgMs": 73.52,
+      "p95Ms": 120.2,
+      "calls": 502,
+      "tris": 3252998
+    },
+    "xJunk": {
+      "avgMs": 64.3,
+      "p95Ms": 92.8,
+      "calls": 421,
+      "tris": 4889971
+    },
+    "xDock": {
+      "avgMs": 52.06,
+      "p95Ms": 83.7,
+      "calls": 382,
+      "tris": 1861582
+    },
+    "xWindow": {
+      "avgMs": 152,
+      "p95Ms": 214.8,
+      "calls": 420,
+      "tris": 2896503
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "set": "k20",
+  "when": "2026-11-17T11:52:58.417Z",
+  "shots": {
+    "lane_dusk": {
+      "avgMs": 77.95,
+      "p95Ms": 90.9,
+      "calls": 1058,
+      "tris": 8800064
+    },
+    "lane_day": {
+      "avgMs": 87.06,
+      "p95Ms": 104.3,
+      "calls": 965,
+      "tris": 8451320
+    },
+    "dump_s": {
+      "avgMs": 57.55,
+      "p95Ms": 67.2,
+      "calls": 818,
+      "tris": 7135638
+    },
+    "r0b_deck": {
+      "avgMs": 54.86,
+      "p95Ms": 63.1,
+      "calls": 948,
+      "tris": 7980226
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

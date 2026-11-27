@@ -1,0 +1,40 @@
+{
+ "when": "2026-11-20T22:38:18.964Z",
+ "args": {
+  "missions": "story2.insideWoman",
+  "tag": "iw",
+  "per": "420",
+  "max": "540"
+ },
+ "missions": {
+  "story2.insideWoman": {
+   "steps": [
+    "brief",
+    "drive",
+    "guard",
+    "play",
+    "book",
+    "switch",
+    "pickup",
+    "aboard",
+    "lose",
+    "vale",
+    "end"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "charm"
+   ],
+   "start": 68616,
+   "seconds": 133,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "ok": true,
+ "forced": [],
+ "seconds": 202
+}

@@ -1,0 +1,30 @@
+{
+ "steps": {
+  "weather": 1,
+  "go dt": "{\"readyS\":14.14,\"timedOut\":false}",
+  "eye": 0.05,
+  "sky fresh": "{\"t\":11.635135833333289,\"skyVis\":true,\"bg\":false,\"bad\":[],\"exp\":1.0752000000000002,\"fog\":[0.2768,0.4714,0.8066,0.0001],\"under\":0,\"indoor\":0,\"envExp\":0.96,\"zen\":[0.021,0.126,0.516],\"skyExp\":0.4571934411610198,\"night\":0,\"sun\":[0.23,0.878,-0.42]}",
+  "night": 1,
+  "sky night": "{\"t\":22.0441641666666,\"skyVis\":true,\"bg\":false,\"bad\":[],\"exp\":1.624,\"fog\":[0.009,0.0144,0.036,0.0006],\"under\":0,\"indoor\":0,\"envExp\":1.45,\"zen\":[0.004,0.008,0.024],\"skyExp\":0.55,\"night\":1,\"sun\":[-0.775,-0.495,-0.394]}",
+  "back to day": 1,
+  "sky day 3s": "{\"t\":11.524443333333345,\"skyVis\":true,\"bg\":false,\"bad\":[],\"exp\":1.0752000000000002,\"fog\":[0.2774,0.4717,0.8063,0.0001],\"under\":0,\"indoor\":0,\"envExp\":0.96,\"zen\":[0.021,0.126,0.516],\"skyExp\":0.4578210143194133,\"night\":0,\"sun\":[0.258,0.867,-0.426]}",
+  "sky day 12s": "{\"t\":11.599857500000045,\"skyVis\":true,\"bg\":false,\"bad\":[],\"exp\":1.0752000000000002,\"fog\":[0.277,0.4715,0.8065,0.0001],\"under\":0,\"indoor\":0,\"envExp\":0.96,\"zen\":[0.021,0.126,0.516],\"skyExp\":0.457387501916915,\"night\":0,\"sun\":[0.239,0.874,-0.422]}",
+  "wrap": 1,
+  "sky after wrap": "{\"t\":23.979581666666625,\"skyVis\":true,\"bg\":false,\"bad\":[],\"exp\":1.624,\"fog\":[0.009,0.0144,0.036,0.0006],\"under\":0,\"indoor\":0,\"envExp\":1.45,\"zen\":[0.004,0.008,0.024],\"skyExp\":0.55,\"night\":1,\"sun\":[-0.2,-0.889,-0.413]}",
+  "morning": 1,
+  "sky morning": "{\"t\":9.063330000000041,\"skyVis\":true,\"bg\":false,\"bad\":[],\"exp\":1.0752000000000002,\"fog\":[0.3004,0.4832,0.7948,0.0002],\"under\":0,\"indoor\":0,\"envExp\":0.96,\"zen\":[0.025,0.129,0.503],\"skyExp\":0.4822454173885309,\"night\":0,\"sun\":[0.807,0.452,-0.379]}",
+  "free": 1,
+  "go hosp dt": "{\"readyS\":1.15,\"timedOut\":false}",
+  "hosp dt player": "{\"P\":[731.9,0.12,-358.1],\"feet\":0.11999988555908203}",
+  "hosp dt top": "{\"gy\":0,\"water\":false,\"zone\":\"downtown\",\"surf\":\"concrete\"}",
+  "hosp dt layers": "{\"mats\":{\"land-base\":477,\"PortSolanaOcean@ocean\":477,\"PortSolanaOcean:transmit@ocean:transmit\":477,\"MeshStandardMaterial@seabed\":476,\"MeshStandardMaterial\":292,\"car-trim\":5,\"MeshBasicMaterial\":7},\"pairs\":{\"PortSolanaOcean:transmit@ocean:transmit | PortSolanaOcean@ocean\":477,\"MeshBasicMaterial | MeshStandardMaterial\":6}}",
+  "go hosp bk": "{\"readyS\":2.32,\"timedOut\":false}",
+  "hosp bk player": 1,
+  "hosp bk top": "{\"gy\":0,\"water\":false,\"zone\":\"business\",\"surf\":\"concrete\"}",
+  "go grass": "{\"readyS\":1.12,\"timedOut\":false}",
+  "grass look": 1,
+  "grass data": "{\"onRoad\":{\"n\":34,\"list\":{\"lamp-pools / ShaderMaterial\":{\"n\":4,\"at\":[[435.1,-179.8],[429,-167.6],[450,-143]]},\"miami-city / cover-inlet\":{\"n\":2,\"at\":[[427.6,-165.6],[436.8,-166]]},\"miami-city / cover-mh_sewer\":{\"n\":2,\"at\":[[433.2,-178],[432.5,-144.8]]},\"miami-city / cover-valve\":{\"n\":1,\"at\":[[434.2,-166]]},\"groundGrass:green<groundGrass / groundGrass:green\":{\"n\":21,\"at\":[[435.7,-176.3],[430.8,-170.1],[430.6,-169.3]]},\"groundGrass:dry<groundGrass / groundGrass:dry\":{\"n\":4,\"at\":[[436.3,-168.9],[436.6,-181.8],[447.6,-143.3]]}}},\"edge\":{\"dist\":1.318620780364271,\"w\":10,\"kind\":\"secondary\"},\"surf\":\"asphalt\",\"gm\":{\"near\":21,\"far\":116,\"cells\":1809,\"ms\":0.30000000074505806,\"builds\":12}}",
+  "free2": 1
+ },
+ "errors": []
+}

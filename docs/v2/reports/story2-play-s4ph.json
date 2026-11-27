@@ -1,0 +1,55 @@
+{
+ "when": "2026-11-21T00:18:36.060Z",
+ "args": {
+  "missions": "story4.pearl,story4.hal",
+  "shots": true,
+  "max": "560",
+  "per": "300",
+  "tag": "s4ph"
+ },
+ "missions": {
+  "story4.pearl": {
+   "steps": [
+    "brief",
+    "pickup",
+    "drive",
+    "repo",
+    "lot",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 59950,
+   "seconds": 56,
+   "errors": []
+  },
+  "story4.hal": {
+   "steps": [
+    "board",
+    "run",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 122054,
+   "seconds": 19,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [
+  "docs/v2/shots/missions_nov20/pearl/00_brief.png",
+  "docs/v2/shots/missions_nov20/pearl/03_repo.png",
+  "docs/v2/shots/missions_nov20/pearl/04_lot.png",
+  "docs/v2/shots/missions_nov20/pearl/05_paid.png",
+  "docs/v2/shots/missions_nov20/hal/00_board.png",
+  "docs/v2/shots/missions_nov20/hal/01_run.png",
+  "docs/v2/shots/missions_nov20/hal/02_paid.png"
+ ],
+ "ok": true,
+ "forced": [],
+ "seconds": 145
+}

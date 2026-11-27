@@ -1,0 +1,147 @@
+{
+ "when": "2026-11-22T02:37:52.960Z",
+ "args": {
+  "missions": "intro2.prisonWalk",
+  "tag": "qa22pw",
+  "max": "400"
+ },
+ "missions": {
+  "intro2.prisonWalk": {
+   "steps": [
+    "follow",
+    "door"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 65420,
+   "heapMB": 2841,
+   "atStart": {
+    "heapMB": 2841,
+    "geo": 1323,
+    "tex": 1068,
+    "sceneKids": 318,
+    "updaters": 104
+   },
+   "ms": 38404,
+   "atPass": {
+    "heapMB": 3369,
+    "geo": 1517,
+    "tex": 1645,
+    "sceneKids": 284,
+    "updaters": 107
+   }
+  },
+  "prisonWalk.door": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "memory": [
+  {
+   "s": 102,
+   "m": "prisonWalk.door",
+   "heapMB": 3318,
+   "geo": 1517,
+   "tex": 1657,
+   "calls": 153,
+   "kids": 288,
+   "upd": 109
+  }
+ ],
+ "ok": true,
+ "state": {
+  "forced": [],
+  "done": false,
+  "freeRoam": false,
+  "finished": [
+   "intro2.opening",
+   "intro2.prisonCell",
+   "intro2.prisonWalk"
+  ],
+  "locked": true,
+  "active": "mari"
+ },
+ "music": [],
+ "lint": [],
+ "ready": [
+  {
+   "label": "mission:intro2.prisonWalk",
+   "t": 70640,
+   "waits": {
+    "persons": 0,
+    "assets": 4943,
+    "gpu": 769,
+    "frames": 1835
+   },
+   "missing": [],
+   "pinned": [
+    "p195",
+    "p198"
+   ],
+   "hiResLate": [
+    "p195",
+    "p198"
+   ],
+   "compile": "done",
+   "uploaded": 8,
+   "pace": {
+    "ok": false,
+    "ms": 1520,
+    "worst": 207
+   },
+   "ms": 7547,
+   "timedOut": false,
+   "ok": false,
+   "n": 1,
+   "after": {
+    "newPrograms": 7,
+    "newTextures": 13,
+    "warmedTiles": 6,
+    "frames": 60,
+    "p50": 20,
+    "max": 285,
+    "over50": 6
+   }
+  },
+  {
+   "label": "cutscene:prisonWalk.door",
+   "t": 99591,
+   "waits": {
+    "persons": 0,
+    "assets": 1,
+    "gpu": 33,
+    "frames": 230
+   },
+   "missing": [],
+   "pinned": [
+    "p195"
+   ],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 183,
+    "worst": 21
+   },
+   "ms": 263,
+   "timedOut": false,
+   "ok": true,
+   "n": 2,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 0,
+    "warmedTiles": 0,
+    "frames": 117,
+    "p50": 16,
+    "max": 43,
+    "over50": 0
+   }
+  }
+ ],
+ "seconds": 105
+}

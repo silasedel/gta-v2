@@ -1,0 +1,81 @@
+{
+  "set": "gp13",
+  "when": "2026-11-17T10:38:09.360Z",
+  "runs": {
+    "default": {
+      "keys_side": {
+        "perf": {
+          "avgMs": 65.05,
+          "p50": 62.7,
+          "calls": 863,
+          "tris": 5729056,
+          "gm": {
+            "ms": 2,
+            "n": 32,
+            "cars": 49
+          }
+        },
+        "extra": null
+      },
+      "keys2_side": {
+        "perf": {
+          "avgMs": 48.48,
+          "p50": 48.9,
+          "calls": 1032,
+          "tris": 5296241,
+          "gm": {
+            "ms": 1.1,
+            "n": 31,
+            "cars": 49
+          }
+        },
+        "extra": null
+      },
+      "keys2_close": {
+        "perf": {
+          "avgMs": 4612.9,
+          "p50": 4612.9,
+          "calls": 854,
+          "tris": 5106330,
+          "gm": {
+            "ms": 1.3,
+            "n": 31,
+            "cars": 48
+          }
+        },
+        "extra": null
+      },
+      "keys_graze": {
+        "perf": {
+          "avgMs": 51.74,
+          "p50": 47.5,
+          "calls": 888,
+          "tris": 5403386,
+          "gm": {
+            "ms": 1.2,
+            "n": 31,
+            "cars": 47
+          }
+        },
+        "extra": null
+      },
+      "keys_aerial": {
+        "perf": {
+          "avgMs": 52.8,
+          "p50": 52.4,
+          "calls": 918,
+          "tris": 5526582,
+          "gm": {
+            "ms": 1.9,
+            "n": 30,
+            "cars": 47
+          }
+        },
+        "extra": null
+      }
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

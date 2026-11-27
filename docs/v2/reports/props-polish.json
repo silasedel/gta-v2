@@ -1,0 +1,17 @@
+{
+  "set": "polish",
+  "when": "2026-11-17T09:57:06.024Z",
+  "log": {
+    "helpers:eval": "helpers3 ok",
+    "dt_go:eval": 1,
+    "site_air:eval": "[499.1,65.1,83]",
+    "site_gate:eval": "[364.8,103.5]",
+    "stop:eval": "{\"s\":[-862.5,4875.4],\"ol\":4.4,\"dyn\":{\"items\":136,\"bodies\":76,\"awake\":1,\"knocked\":0,\"bent\":0,\"pushes\":58,\"syncMs\":0.1}}",
+    "stop_cfg:eval": 1,
+    "stop_drive:eval": "{\"car\":[-863.1,4893.5],\"dist\":18.1}",
+    "stop_b": "{\"items\":150,\"bodies\":84,\"awake\":2,\"knocked\":2,\"bent\":0,\"pushes\":63,\"syncMs\":0}"
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

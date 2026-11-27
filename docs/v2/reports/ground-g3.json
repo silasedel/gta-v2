@@ -1,0 +1,24 @@
+{
+  "set": "g3",
+  "when": "2026-11-17T19:01:44.833Z",
+  "shots": {
+    "beach_low": {
+      "avgMs": 43.38,
+      "calls": 545
+    },
+    "beach_air": {
+      "avgMs": 37.65,
+      "calls": 516
+    },
+    "rural": {
+      "avgMs": 62.53,
+      "calls": 831
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico",
+    "ERR [vehicles] failed ReferenceError: Cannot access 'noPark' before initialization\n    at parkChecked (http://127.0.0.1:5200/src/vehicles/vehicles.js?t=1794941914324:1357:22)\n    at createVehicles (http://127.0.0.1:5200/src/vehicles/vehicles.js?t=1794941914324:1336:49)\n    at async safe (http://127.0.0.1:5200/src/main.js:54:16)\n    at async boot (http://127.0.0.1:5200/src/main.js:135:19)",
+    "LOG Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://127.0.0.1:5200/src/world/setpieces/nicoHouse/parts/05_site.js?t=1794940635913",
+    "ERR [v2:./world/setpieces/nicoHouse/nicoHouse.v2.js] failed TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5200/src/world/setpieces/nicoHouse/nicoHouse.v2.js?t=1794940635913"
+  ]
+}

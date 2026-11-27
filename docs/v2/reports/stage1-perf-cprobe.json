@@ -1,0 +1,35 @@
+{
+ "set": "cprobe",
+ "when": "2026-11-17T06:51:34.222Z",
+ "places": {
+  "spawn": {
+   "after": "{\"ext\":true,\"noWait\":{\"n\":10,\"created\":10,\"createMs\":8.7,\"readyWaitMs\":0,\"firstUseMs\":28.4},\"wait\":{\"n\":10,\"created\":10,\"createMs\":8.5,\"readyWaitMs\":63,\"firstUseMs\":0},\"wait2\":{\"n\":10,\"created\":10,\"createMs\":9.2,\"readyWaitMs\":42.4,\"firstUseMs\":0},\"noWait2\":{\"n\":10,\"created\":10,\"createMs\":8.6,\"readyWaitMs\":0,\"firstUseMs\":25.1}}",
+   "base": {
+    "med": 17.1,
+    "p95": 21.2,
+    "avg": 17.17,
+    "renderMs": 9.7,
+    "shadowMs": 0.62,
+    "gpuMs": 18.42,
+    "work": 16.87,
+    "calls": 764,
+    "progSw": 220,
+    "sys": {
+     "render": 9.78,
+     "world.step": 1.51,
+     "peds": 1.14,
+     "upd:anon#13": 0.57,
+     "audio": 0.55,
+     "fixed:vehiclesFixed": 0.47,
+     "upd:update": 0.35
+    },
+    "q": "high",
+    "tris": 4081457,
+    "pending": 0
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

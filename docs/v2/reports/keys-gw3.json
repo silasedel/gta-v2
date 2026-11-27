@@ -1,0 +1,33 @@
+{
+  "set": "gw3",
+  "when": "2026-11-17T09:56:04.258Z",
+  "shots": {
+    "docktop": {
+      "avgMs": 45.31,
+      "p95Ms": 56.5,
+      "calls": 476,
+      "tris": 4092985
+    },
+    "dock": {
+      "avgMs": 56.92,
+      "p95Ms": 83.6,
+      "calls": 507,
+      "tris": 4091720
+    },
+    "dockland": {
+      "avgMs": 42.83,
+      "p95Ms": 53.4,
+      "calls": 580,
+      "tris": 4672318
+    },
+    "front": {
+      "avgMs": 59.74,
+      "p95Ms": 79.9,
+      "calls": 943,
+      "tris": 6224262
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

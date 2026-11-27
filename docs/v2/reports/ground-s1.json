@@ -1,0 +1,29 @@
+{
+  "set": "s1",
+  "when": "2026-11-17T14:42:24.551Z",
+  "shots": {
+    "beach_car": {
+      "avgMs": 33.92,
+      "calls": 660
+    },
+    "beach_low": {
+      "avgMs": 39.91,
+      "calls": 643
+    },
+    "beach_air": {
+      "avgMs": 42.36,
+      "calls": 857
+    },
+    "sand_chase": {
+      "avgMs": 42.27,
+      "calls": 655
+    },
+    "keys_e": {
+      "avgMs": 6197.5,
+      "calls": 406
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

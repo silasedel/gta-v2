@@ -1,0 +1,630 @@
+{
+ "set": "perfC_proc",
+ "when": "2026-11-17T10:09:02.704Z",
+ "spots": {
+  "perf_downtown": {
+   "perf": {
+    "avgMs": 49.24,
+    "p95Ms": 61.1,
+    "calls": 663,
+    "tris": 7694634
+   },
+   "fleet": null,
+   "cars": [
+    {
+     "up": 1,
+     "key": "atlas_step",
+     "glb": false,
+     "cls": "truck",
+     "d": 111,
+     "ai": false,
+     "ghost": false,
+     "frozen": true,
+     "lod": 1,
+     "wheelErr": [
+      -0.001,
+      -0.001,
+      -0.001,
+      -0.001
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "pico_spider",
+     "glb": false,
+     "cls": "sports",
+     "d": 106,
+     "ai": false,
+     "ghost": false,
+     "frozen": true,
+     "lod": 2,
+     "wheelErr": [
+      -0.051,
+      -0.051,
+      -0.051,
+      -0.051
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "muscle",
+     "glb": false,
+     "cls": "muscle",
+     "d": 88,
+     "ai": false,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": true
+    },
+    {
+     "up": 1,
+     "key": "ridgeback_3500",
+     "glb": false,
+     "cls": "pickup",
+     "d": 76,
+     "ai": false,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": true
+    },
+    {
+     "up": 1,
+     "key": "marlin_cab",
+     "glb": false,
+     "cls": "sports",
+     "d": 73,
+     "ai": false,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": true
+    },
+    {
+     "up": 1,
+     "key": "halcyon_e",
+     "glb": false,
+     "cls": "sedan",
+     "d": 105,
+     "ai": false,
+     "ghost": false,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": true
+    },
+    {
+     "up": 1,
+     "key": "aurelia_sov",
+     "glb": false,
+     "cls": "sedan",
+     "d": 97,
+     "ai": false,
+     "ghost": false,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": true
+    },
+    {
+     "up": 1,
+     "key": "solano_corsa",
+     "glb": false,
+     "cls": "sports",
+     "d": 84,
+     "ai": false,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": true
+    },
+    {
+     "up": 1,
+     "key": "suv",
+     "glb": false,
+     "cls": "suv",
+     "d": 66,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      -0.155,
+      -0.048,
+      -0.234,
+      -0.127
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "tarpon_go",
+     "glb": false,
+     "cls": "compact",
+     "d": 54,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "atlas_step",
+     "glb": false,
+     "cls": "truck",
+     "d": 38,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 0,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "ridgeback_mid",
+     "glb": false,
+     "cls": "pickup",
+     "d": 73,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "ridgeback_dune",
+     "glb": false,
+     "cls": "suv",
+     "d": 114,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      -0.062,
+      -0.062,
+      -0.055,
+      -0.055
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "aurelia_sov",
+     "glb": false,
+     "cls": "sedan",
+     "d": 74,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0.001,
+      0.001,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "ridgeback_3500",
+     "glb": false,
+     "cls": "pickup",
+     "d": 71,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "aurelia_gt",
+     "glb": false,
+     "cls": "sports",
+     "d": 106,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      -0.053,
+      -0.052,
+      -0.063,
+      -0.062
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "halcyon_e",
+     "glb": false,
+     "cls": "sedan",
+     "d": 61,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    }
+   ],
+   "wheel": {
+    "worstAbs": 0.234,
+    "meanAbs": 0.011,
+    "n": 52
+   },
+   "counts": {
+    "atlas_step": 2,
+    "pico_spider": 1,
+    "muscle": 1,
+    "ridgeback_3500": 2,
+    "marlin_cab": 1,
+    "halcyon_e": 2,
+    "aurelia_sov": 2,
+    "solano_corsa": 1,
+    "suv": 1,
+    "tarpon_go": 1,
+    "ridgeback_mid": 1,
+    "ridgeback_dune": 1,
+    "aurelia_gt": 1
+   },
+   "tilted": [],
+   "glbShare": 0
+  },
+  "perf_brickell": {
+   "perf": {
+    "avgMs": 73.02,
+    "p95Ms": 84.6,
+    "calls": 528,
+    "tris": 5807880
+   },
+   "fleet": null,
+   "cars": [
+    {
+     "up": 1,
+     "key": "atlas_step",
+     "glb": false,
+     "cls": "truck",
+     "d": 93,
+     "ai": false,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": true
+    },
+    {
+     "up": 1,
+     "key": "sedan",
+     "glb": false,
+     "cls": "sedan",
+     "d": 85,
+     "ai": false,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": true
+    },
+    {
+     "up": 1,
+     "key": "pico_spider",
+     "glb": false,
+     "cls": "sports",
+     "d": 118,
+     "ai": false,
+     "ghost": false,
+     "frozen": true,
+     "lod": 2,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "marlin_cab",
+     "glb": false,
+     "cls": "sports",
+     "d": 112,
+     "ai": false,
+     "ghost": false,
+     "frozen": true,
+     "lod": 2,
+     "wheelErr": [
+      -0.001,
+      -0.001,
+      -0.001,
+      -0.001
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "osprey_mid",
+     "glb": false,
+     "cls": "sedan",
+     "d": 87,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      -0.122,
+      -0.103,
+      -0.122,
+      -0.122
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "suv",
+     "glb": false,
+     "cls": "suv",
+     "d": 89,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      -0.062,
+      -0.062,
+      -0.068,
+      -0.068
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "mirabel_dot",
+     "glb": false,
+     "cls": "compact",
+     "d": 57,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "van",
+     "glb": false,
+     "cls": "van",
+     "d": 114,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      -0.05,
+      -0.05,
+      -0.07,
+      -0.07
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "atlas_step",
+     "glb": false,
+     "cls": "truck",
+     "d": 75,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "ridgeback_mid",
+     "glb": false,
+     "cls": "pickup",
+     "d": 33,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 0,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "ridgeback_dune",
+     "glb": false,
+     "cls": "suv",
+     "d": 81,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      -0.001,
+      -0.007,
+      0.001,
+      -0.005
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "suv",
+     "glb": false,
+     "cls": "suv",
+     "d": 87,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      -0.081,
+      -0.081,
+      -0.046,
+      -0.046
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "ridgeback_3500",
+     "glb": false,
+     "cls": "pickup",
+     "d": 91,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      -0.066,
+      -0.066,
+      -0.06,
+      -0.06
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "halcyon_e",
+     "glb": false,
+     "cls": "sedan",
+     "d": 104,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    }
+   ],
+   "wheel": {
+    "worstAbs": 0.007,
+    "meanAbs": 0.001,
+    "n": 28
+   },
+   "counts": {
+    "atlas_step": 2,
+    "sedan": 1,
+    "pico_spider": 1,
+    "marlin_cab": 1,
+    "osprey_mid": 1,
+    "suv": 2,
+    "mirabel_dot": 1,
+    "van": 1,
+    "ridgeback_mid": 1,
+    "ridgeback_dune": 1,
+    "ridgeback_3500": 1,
+    "halcyon_e": 1
+   },
+   "tilted": [],
+   "glbShare": 0
+  }
+ },
+ "errors": []
+}

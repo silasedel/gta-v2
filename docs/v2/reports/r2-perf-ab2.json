@@ -1,0 +1,523 @@
+{
+ "set": "ab2",
+ "when": "2026-11-17T22:47:41.602Z",
+ "preset": "high",
+ "places": {
+  "downtown": {
+   "counts": {
+    "gpu": "null",
+    "timerExt": false,
+    "programs": 733,
+    "texturesLive": 1031,
+    "geometriesLive": 1246,
+    "sceneTextures": 884,
+    "texMB": 3016,
+    "texBySize": {
+     "512": [
+      278,
+      218
+     ],
+     "1k": [
+      330,
+      1490
+     ],
+     "small": [
+      232,
+      4
+     ],
+     "2k": [
+      38,
+      672
+     ],
+     "4k+": [
+      6,
+      458
+     ]
+    },
+    "texBiggest": [
+     [
+      "humans/atlasS.jpg",
+      "5120x4096",
+      107
+     ],
+     [
+      "humans/atlasC.webp",
+      "4096x4096",
+      85
+     ],
+     [
+      "nico_tripo/albedo.webp",
+      "4096x4096",
+      85
+     ],
+     [
+      "nico_tripo/normal.webp",
+      "4096x4096",
+      85
+     ],
+     [
+      "signs/keys_welcome_color.jpg",
+      "4096x2304",
+      48
+     ],
+     [
+      "signs/keys_welcome_normal.jpg",
+      "4096x2304",
+      48
+     ],
+     [
+      "",
+      "2048x3072",
+      32
+     ],
+     [
+      "",
+      "2048x2048",
+      21
+     ],
+     [
+      "",
+      "2048x2048",
+      21
+     ],
+     [
+      "",
+      "2048x2048",
+      21
+     ],
+     [
+      "",
+      "2048x2048",
+      21
+     ],
+     [
+      "",
+      "2048x2048",
+      21
+     ]
+    ],
+    "sceneGeometries": 11490,
+    "geoMB": 571,
+    "postRTsMB": 127,
+    "shadowMaps": {
+     "n": 1,
+     "MB": 16
+    },
+    "meshes": 3632,
+    "visibleMeshes": 1658,
+    "instanced": 1160,
+    "instances": 59866,
+    "skinned": 51,
+    "skinnedVisible": 1,
+    "castShadow": 872,
+    "transparent": 156,
+    "points": 11,
+    "lines": 2,
+    "lights": 38,
+    "objects": 6102,
+    "materials": 1934,
+    "bodies": {
+     "total": 136,
+     "colliders": 1048,
+     "dynamic": 42,
+     "active": 42,
+     "sleeping": 0,
+     "kinematic": 20,
+     "fixed": 74
+    },
+    "peds": 1,
+    "crowd": 0,
+    "vehicles": 44,
+    "tiles": 428,
+    "pending": 0,
+    "jsHeapMB": 3076
+   },
+   "gpuSync": {
+    "wall": {
+     "0:RenderPass": 0,
+     "2:ContactAO": 0,
+     "4:unspecified": 0,
+     "6:TAA": 0,
+     "7:Object": 0,
+     "8:Bloom": 0,
+     "10:OutputShader": 0,
+     "12:Grade": 0,
+     "TOTAL": 0,
+     "frames": 150
+    },
+    "cpu": {
+     "0:RenderPass": 0,
+     "2:ContactAO": 0,
+     "4:unspecified": 0,
+     "6:TAA": 0,
+     "7:Object": 0,
+     "8:Bloom": 0,
+     "10:OutputShader": 0,
+     "12:Grade": 0,
+     "TOTALcpu": 0.1,
+     "TOTAL": 0,
+     "frames": 150
+    },
+    "gpu": {
+     "0:RenderPass": 0,
+     "2:ContactAO": 0,
+     "4:unspecified": 0,
+     "6:TAA": 0,
+     "7:Object": 0,
+     "8:Bloom": 0,
+     "10:OutputShader": 0,
+     "12:Grade": 0,
+     "TOTAL": 0
+    }
+   },
+   "farCrowd": {
+    "off": {
+     "med": 16.7,
+     "work": 1.23,
+     "render": 0,
+     "calls": 0,
+     "tris": 0,
+     "gpu": 0,
+     "gpuScene": 0,
+     "shadow": 0
+    },
+    "on": {
+     "med": 16.7,
+     "work": 1.24,
+     "render": 0,
+     "calls": 0,
+     "tris": 0,
+     "gpu": 0,
+     "gpuScene": 0,
+     "shadow": 0
+    }
+   },
+   "tileCull": {
+    "off": {
+     "med": 16.7,
+     "work": 1.16,
+     "render": 0,
+     "calls": 0,
+     "tris": 0,
+     "gpu": 0,
+     "gpuScene": 0,
+     "shadow": 0
+    },
+    "on": {
+     "med": 16.7,
+     "work": 1.19,
+     "render": 0,
+     "calls": 0,
+     "tris": 0,
+     "gpu": 0,
+     "gpuScene": 0,
+     "shadow": 0
+    }
+   },
+   "freeze": {
+    "off": {
+     "med": 16.7,
+     "work": 1.09,
+     "render": 0,
+     "calls": 0,
+     "tris": 0,
+     "gpu": 0,
+     "gpuScene": 0,
+     "shadow": 0
+    },
+    "on": {
+     "med": 16.7,
+     "work": 1.08,
+     "render": 0,
+     "calls": 0,
+     "tris": 0,
+     "gpu": 0,
+     "gpuScene": 0,
+     "shadow": 0
+    }
+   },
+   "aeOff": {
+    "off": {
+     "med": 16.7,
+     "work": 1.15,
+     "render": 0,
+     "calls": 0,
+     "tris": 0,
+     "gpu": 0,
+     "gpuScene": 0,
+     "shadow": 0
+    },
+    "on": {
+     "med": 16.6,
+     "work": 1.1,
+     "render": 0,
+     "calls": 0,
+     "tris": 0,
+     "gpu": 0,
+     "gpuScene": 0,
+     "shadow": 0
+    }
+   }
+  },
+  "spawn": {
+   "counts": {
+    "gpu": "null",
+    "timerExt": false,
+    "programs": 992,
+    "texturesLive": 1241,
+    "geometriesLive": 1246,
+    "sceneTextures": 884,
+    "texMB": 3016,
+    "texBySize": {
+     "512": [
+      278,
+      218
+     ],
+     "1k": [
+      330,
+      1490
+     ],
+     "small": [
+      232,
+      4
+     ],
+     "2k": [
+      38,
+      672
+     ],
+     "4k+": [
+      6,
+      458
+     ]
+    },
+    "texBiggest": [
+     [
+      "humans/atlasS.jpg",
+      "5120x4096",
+      107
+     ],
+     [
+      "humans/atlasC.webp",
+      "4096x4096",
+      85
+     ],
+     [
+      "nico_tripo/albedo.webp",
+      "4096x4096",
+      85
+     ],
+     [
+      "nico_tripo/normal.webp",
+      "4096x4096",
+      85
+     ],
+     [
+      "signs/keys_welcome_color.jpg",
+      "4096x2304",
+      48
+     ],
+     [
+      "signs/keys_welcome_normal.jpg",
+      "4096x2304",
+      48
+     ],
+     [
+      "",
+      "2048x3072",
+      32
+     ],
+     [
+      "",
+      "2048x2048",
+      21
+     ],
+     [
+      "",
+      "2048x2048",
+      21
+     ],
+     [
+      "",
+      "2048x2048",
+      21
+     ],
+     [
+      "",
+      "2048x2048",
+      21
+     ],
+     [
+      "",
+      "2048x2048",
+      21
+     ]
+    ],
+    "sceneGeometries": 11490,
+    "geoMB": 571,
+    "postRTsMB": 127,
+    "shadowMaps": {
+     "n": 1,
+     "MB": 16
+    },
+    "meshes": 3632,
+    "visibleMeshes": 1658,
+    "instanced": 1160,
+    "instances": 59866,
+    "skinned": 51,
+    "skinnedVisible": 1,
+    "castShadow": 872,
+    "transparent": 156,
+    "points": 11,
+    "lines": 2,
+    "lights": 38,
+    "objects": 6102,
+    "materials": 1934,
+    "bodies": {
+     "total": 136,
+     "colliders": 1048,
+     "dynamic": 42,
+     "active": 42,
+     "sleeping": 0,
+     "kinematic": 20,
+     "fixed": 74
+    },
+    "peds": 1,
+    "crowd": 0,
+    "vehicles": 44,
+    "tiles": 428,
+    "pending": 0,
+    "jsHeapMB": 2716
+   },
+   "gpuSync": {
+    "wall": {
+     "0:RenderPass": 0,
+     "2:ContactAO": 0,
+     "4:unspecified": 0,
+     "6:TAA": 0,
+     "7:Object": 0,
+     "8:Bloom": 0,
+     "10:OutputShader": 0,
+     "12:Grade": 0,
+     "TOTAL": 0,
+     "frames": 151
+    },
+    "cpu": {
+     "0:RenderPass": 0,
+     "2:ContactAO": 0,
+     "4:unspecified": 0,
+     "6:TAA": 0,
+     "7:Object": 0,
+     "8:Bloom": 0,
+     "10:OutputShader": 0,
+     "12:Grade": 0,
+     "TOTALcpu": 0.1,
+     "TOTAL": 0,
+     "frames": 151
+    },
+    "gpu": {
+     "0:RenderPass": 0,
+     "2:ContactAO": 0,
+     "4:unspecified": 0,
+     "6:TAA": 0,
+     "7:Object": 0,
+     "8:Bloom": 0,
+     "10:OutputShader": 0,
+     "12:Grade": 0,
+     "TOTAL": 0
+    }
+   },
+   "farCrowd": {
+    "off": {
+     "med": 16.7,
+     "work": 1.2,
+     "render": 0,
+     "calls": 0,
+     "tris": 0,
+     "gpu": 0,
+     "gpuScene": 0,
+     "shadow": 0
+    },
+    "on": {
+     "med": 16.6,
+     "work": 1.15,
+     "render": 0,
+     "calls": 0,
+     "tris": 0,
+     "gpu": 0,
+     "gpuScene": 0,
+     "shadow": 0
+    }
+   },
+   "tileCull": {
+    "off": {
+     "med": 16.6,
+     "work": 1.15,
+     "render": 0,
+     "calls": 0,
+     "tris": 0,
+     "gpu": 0,
+     "gpuScene": 0,
+     "shadow": 0
+    },
+    "on": {
+     "med": 16.7,
+     "work": 1.2,
+     "render": 0,
+     "calls": 0,
+     "tris": 0,
+     "gpu": 0,
+     "gpuScene": 0,
+     "shadow": 0
+    }
+   },
+   "freeze": {
+    "off": {
+     "med": 16.7,
+     "work": 1.14,
+     "render": 0,
+     "calls": 0,
+     "tris": 0,
+     "gpu": 0,
+     "gpuScene": 0,
+     "shadow": 0
+    },
+    "on": {
+     "med": 16.7,
+     "work": 1.19,
+     "render": 0,
+     "calls": 0,
+     "tris": 0,
+     "gpu": 0,
+     "gpuScene": 0,
+     "shadow": 0
+    }
+   },
+   "aeOff": {
+    "off": {
+     "med": 16.7,
+     "work": 0.99,
+     "render": 0,
+     "calls": 0,
+     "tris": 0,
+     "gpu": 0,
+     "gpuScene": 0,
+     "shadow": 0
+    },
+    "on": {
+     "med": 16.7,
+     "work": 1.03,
+     "render": 0,
+     "calls": 0,
+     "tris": 0,
+     "gpu": 0,
+     "gpuScene": 0,
+     "shadow": 0
+    }
+   }
+  }
+ },
+ "boot": "{\"ready\":null,\"gpu\":\"null\"}",
+ "errors": [
+  "ERR [gpu] WebGL context lost"
+ ]
+}

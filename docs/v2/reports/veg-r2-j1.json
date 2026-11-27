@@ -1,0 +1,32 @@
+{
+ "set": "j1",
+ "when": "2026-11-17T22:37:35.018Z",
+ "runs": {
+  "A": {
+   "hd_poinciana": {
+    "avgMs": 68.65,
+    "p95Ms": 134.5,
+    "calls": 929,
+    "tris": 9027342
+   },
+   "nico_deck": {
+    "avgMs": 72.38,
+    "p95Ms": 84.7,
+    "calls": 989,
+    "tris": 10084220
+   },
+   "nico_street": {
+    "avgMs": 66.54,
+    "p95Ms": 88,
+    "calls": 929,
+    "tris": 10560549
+   },
+   "keys_air": {
+    "avgMs": 66.1,
+    "p95Ms": 113.2,
+    "calls": 1309,
+    "tris": 9463123
+   }
+  }
+ }
+}

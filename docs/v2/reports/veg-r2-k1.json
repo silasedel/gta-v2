@@ -1,0 +1,68 @@
+{
+ "set": "k1",
+ "when": "2026-11-18T00:22:33.639Z",
+ "runs": {
+  "A": {
+   "m_spawn": {
+    "avgMs": 37.92,
+    "p95Ms": 49.3,
+    "calls": 914,
+    "tris": 8294961
+   },
+   "m_street": {
+    "avgMs": 33.44,
+    "p95Ms": 51.4,
+    "calls": 938,
+    "tris": 9120220
+   },
+   "m_crown": {
+    "avgMs": 30.22,
+    "p95Ms": 40.1,
+    "calls": 969,
+    "tris": 8823696
+   }
+  },
+  "B": {
+   "m_spawn": {
+    "avgMs": 61.96,
+    "p95Ms": 192.1,
+    "calls": 910,
+    "tris": 7913425
+   },
+   "m_street": {
+    "avgMs": 46.41,
+    "p95Ms": 59.4,
+    "calls": 1087,
+    "tris": 9178484
+   },
+   "m_crown": {
+    "avgMs": 74.6,
+    "p95Ms": 258.7,
+    "calls": 1099,
+    "tris": 9001592
+   }
+  }
+ },
+ "errors": [
+  "ERR THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1682: 'float' : unexpected token after conditional expression\nERROR: 0:1685: 'l0' : undeclared identifier\nERROR: 0:1686: 'l0' : undeclared identifier\n\n  1677:     {\n  1678: #ifdef VEG_VGRADE\n  1679:       vec3 c = diffuseColor.rgb * vVegGrade;\n  1680: #else\n  1681:       vec3 c = diffuseColor.rgb * uGrade.rgb;\n> 16",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1681: 'float' : unexpected token after conditional expression\nERROR: 0:1684: 'l0' : undeclared identifier\nERROR: 0:1685: 'l0' : undeclared identifier\n\n  1676:     {\n  1677: #ifdef VEG_VGRADE\n  1678:       vec3 c = diffuseColor.rgb * vVegGrade;\n  1679: #else\n  1680:       vec3 c = diffuseColor.rgb * uGrade.rgb;\n>",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1683: 'float' : unexpected token after conditional expression\nERROR: 0:1686: 'l0' : undeclared identifier\nERROR: 0:1687: 'l0' : undeclared identifier\n\n  1678:     {\n  1679: #ifdef VEG_VGRADE\n  1680:       vec3 c = diffuseColor.rgb * vVegGrade;\n  1681: #else\n  1682:       vec3 c = diffuseColor.rgb * uGrade.rgb;\n>",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1680: 'float' : unexpected token after conditional expression\nERROR: 0:1683: 'l0' : undeclared identifier\nERROR: 0:1684: 'l0' : undeclared identifier\n\n  1675:     {\n  1676: #ifdef VEG_VGRADE\n  1677:       vec3 c = diffuseColor.rgb * vVegGrade;\n  1678: #else\n  1679:       vec3 c = diffuseColor.rgb * uGrade.rgb;\n>",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1684: 'float' : unexpected token after conditional expression\nERROR: 0:1687: 'l0' : undeclared identifier\nERROR: 0:1688: 'l0' : undeclared identifier\n\n  1679:     {\n  1680: #ifdef VEG_VGRADE\n  1681:       vec3 c = diffuseColor.rgb * vVegGrade;\n  1682: #else\n  1683:       vec3 c = diffuseColor.rgb * uGrade.rgb;\n>",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1682: 'float' : unexpected token after conditional expression\nERROR: 0:1685: 'l0' : undeclared identifier\nERROR: 0:1686: 'l0' : undeclared identifier\n\n  1677:     {\n  1678: #ifdef VEG_VGRADE\n  1679:       vec3 c = diffuseColor.rgb * vVegGrade;\n  1680: #else\n  1681:       vec3 c = diffuseColor.rgb * uGrade.rgb;\n>",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1695: 'float' : unexpected token after conditional expression\nERROR: 0:1698: 'l0' : undeclared identifier\nERROR: 0:1699: 'l0' : undeclared identifier\n\n  1690:     {\n  1691: #ifdef VEG_VGRADE\n  1692:       vec3 c = diffuseColor.rgb * vVegGrade;\n  1693: #else\n  1694:       vec3 c = diffuseColor.rgb * uGrade.rgb;\n>",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1693: 'float' : unexpected token after conditional expression\nERROR: 0:1696: 'l0' : undeclared identifier\nERROR: 0:1697: 'l0' : undeclared identifier\n\n  1688:     {\n  1689: #ifdef VEG_VGRADE\n  1690:       vec3 c = diffuseColor.rgb * vVegGrade;\n  1691: #else\n  1692:       vec3 c = diffuseColor.rgb * uGrade.rgb;\n>",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1696: 'float' : unexpected token after conditional expression\nERROR: 0:1699: 'l0' : undeclared identifier\nERROR: 0:1700: 'l0' : undeclared identifier\n\n  1691:     {\n  1692: #ifdef VEG_VGRADE\n  1693:       vec3 c = diffuseColor.rgb * vVegGrade;\n  1694: #else\n  1695:       vec3 c = diffuseColor.rgb * uGrade.rgb;\n>",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1703: 'float' : unexpected token after conditional expression\nERROR: 0:1706: 'l0' : undeclared identifier\nERROR: 0:1707: 'l0' : undeclared identifier\n\n  1698:     {\n  1699: #ifdef VEG_VGRADE\n  1700:       vec3 c = diffuseColor.rgb * vVegGrade;\n  1701: #else\n  1702:       vec3 c = diffuseColor.rgb * uGrade.rgb;\n>",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: M.frond\nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1691: 'float' : unexpected token after conditional expression\nERROR: 0:1694: 'l0' : undeclared identifier\nERROR: 0:1695: 'l0' : undeclared identifier\n\n  1686:     {\n  1687: #ifdef VEG_VGRADE\n  1688:       vec3 c = diffuseColor.rgb * vVegGrade;\n  1689: #else\n  1690:       vec3 c = diffuseColor.rgb * uGrade",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1704: 'float' : unexpected token after conditional expression\nERROR: 0:1707: 'l0' : undeclared identifier\nERROR: 0:1708: 'l0' : undeclared identifier\n\n  1699:     {\n  1700: #ifdef VEG_VGRADE\n  1701:       vec3 c = diffuseColor.rgb * vVegGrade;\n  1702: #else\n  1703:       vec3 c = diffuseColor.rgb * uGrade.rgb;\n>",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1694: 'float' : unexpected token after conditional expression\nERROR: 0:1697: 'l0' : undeclared identifier\nERROR: 0:1698: 'l0' : undeclared identifier\n\n  1689:     {\n  1690: #ifdef VEG_VGRADE\n  1691:       vec3 c = diffuseColor.rgb * vVegGrade;\n  1692: #else\n  1693:       vec3 c = diffuseColor.rgb * uGrade.rgb;\n>",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1690: 'float' : unexpected token after conditional expression\nERROR: 0:1693: 'l0' : undeclared identifier\nERROR: 0:1694: 'l0' : undeclared identifier\n\n  1685:     {\n  1686: #ifdef VEG_VGRADE\n  1687:       vec3 c = diffuseColor.rgb * vVegGrade;\n  1688: #else\n  1689:       vec3 c = diffuseColor.rgb * uGrade.rgb;\n>",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1691: 'float' : unexpected token after conditional expression\nERROR: 0:1694: 'l0' : undeclared identifier\nERROR: 0:1695: 'l0' : undeclared identifier\n\n  1686:     {\n  1687: #ifdef VEG_VGRADE\n  1688:       vec3 c = diffuseColor.rgb * vVegGrade;\n  1689: #else\n  1690:       vec3 c = diffuseColor.rgb * uGrade.rgb;\n>",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: M.trunk\nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1693: 'float' : unexpected token after conditional expression\nERROR: 0:1696: 'l0' : undeclared identifier\nERROR: 0:1697: 'l0' : undeclared identifier\n\n  1688:     {\n  1689: #ifdef VEG_VGRADE\n  1690:       vec3 c = diffuseColor.rgb * vVegGrade;\n  1691: #else\n  1692:       vec3 c = diffuseColor.rgb * uGrade",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: MeshDepthMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:433: 'float' : unexpected token after conditional expression\nERROR: 0:436: 'l0' : undeclared identifier\nERROR: 0:437: 'l0' : undeclared identifier\n\n  428:     {\n  429: #ifdef VEG_VGRADE\n  430:       vec3 c = diffuseColor.rgb * vVegGrade;\n  431: #else\n  432:       vec3 c = diffuseColor.rgb * uGrade.rgb;\n> 433: #endi",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: MeshDepthMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:434: 'float' : unexpected token after conditional expression\nERROR: 0:437: 'l0' : undeclared identifier\nERROR: 0:438: 'l0' : undeclared identifier\n\n  429:     {\n  430: #ifdef VEG_VGRADE\n  431:       vec3 c = diffuseColor.rgb * vVegGrade;\n  432: #else\n  433:       vec3 c = diffuseColor.rgb * uGrade.rgb;\n> 434: #endi",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: \nMaterial Type: MeshDepthMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:432: 'float' : unexpected token after conditional expression\nERROR: 0:435: 'l0' : undeclared identifier\nERROR: 0:436: 'l0' : undeclared identifier\n\n  427:     {\n  428: #ifdef VEG_VGRADE\n  429:       vec3 c = diffuseColor.rgb * vVegGrade;\n  430: #else\n  431:       vec3 c = diffuseColor.rgb * uGrade.rgb;\n> 432: #endi",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: M.trunkDepth\nMaterial Type: MeshDepthMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:430: 'float' : unexpected token after conditional expression\nERROR: 0:433: 'l0' : undeclared identifier\nERROR: 0:434: 'l0' : undeclared identifier\n\n  425:     {\n  426: #ifdef VEG_VGRADE\n  427:       vec3 c = diffuseColor.rgb * vVegGrade;\n  428: #else\n  429:       vec3 c = diffuseColor.rgb * uGrade.rgb;\n"
+ ]
+}

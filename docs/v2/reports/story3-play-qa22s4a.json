@@ -1,0 +1,78 @@
+{
+ "when": "2026-11-22T01:07:43.442Z",
+ "args": {
+  "missions": "story2.tailLights,story4.pearl,story4.hal,story4.tito",
+  "tag": "qa22s4a",
+  "max": "620"
+ },
+ "missions": {
+  "story2.tailLights": {
+   "steps": [
+    "brief",
+    "how",
+    "car",
+    "chase"
+   ],
+   "passed": false,
+   "fails": 0,
+   "choices": [],
+   "start": 85327,
+   "errors": [],
+   "result": "stuck"
+  },
+  "story4.pearl": {
+   "steps": [
+    "brief",
+    "pickup",
+    "drive",
+    "repo",
+    "lot",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 449622,
+   "seconds": 19,
+   "errors": []
+  },
+  "story4.hal": {
+   "steps": [
+    "board",
+    "run",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 471580,
+   "seconds": 16,
+   "errors": []
+  },
+  "story4.tito": {
+   "steps": [
+    "car",
+    "race",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 489766,
+   "seconds": 71,
+   "errors": []
+  }
+ },
+ "fails": [
+  {
+   "id": "story2.tailLights",
+   "reason": "mission time limit",
+   "handled": true
+  }
+ ],
+ "errors": [],
+ "shots": [],
+ "ok": false,
+ "forced": [],
+ "seconds": 561
+}

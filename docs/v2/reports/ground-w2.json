@@ -1,0 +1,21 @@
+{
+  "set": "w2",
+  "when": "2026-11-17T20:44:27.483Z",
+  "shots": {
+    "beach_air": {
+      "avgMs": 51.91,
+      "calls": 891
+    },
+    "shore6_top": {
+      "avgMs": 31.36,
+      "calls": 402
+    },
+    "shore6_low": {
+      "avgMs": 30.36,
+      "calls": 764
+    }
+  },
+  "errors": [
+    "ERR ReferenceError: phTime is not defined\n    at Object.update (http://127.0.0.1:5200/src/ui/hud.js?t=1794948280262:1358:47)\n    at Object.frame [as cb] (http://127.0.0.1:5200/src/main.js:1089:60)\n    at pump (http://127.0.0.1:5200/src/render/perfGuards.v2.js?t=1794945496345:322:13)"
+  ]
+}

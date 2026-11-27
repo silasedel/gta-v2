@@ -1,0 +1,58 @@
+{
+  "set": "g1",
+  "when": "2026-11-17T17:26:18.659Z",
+  "shots": {
+    "yard_front": {
+      "avgMs": 59.82,
+      "calls": 982
+    },
+    "yard_drive": {
+      "avgMs": 79.71,
+      "calls": 1017
+    },
+    "yard_rain": {
+      "avgMs": 54.5,
+      "calls": 1064
+    },
+    "yard_air": {
+      "avgMs": 51.9,
+      "calls": 958
+    },
+    "shore6_top": {
+      "avgMs": 33.88,
+      "calls": 360
+    },
+    "shore6_low": {
+      "avgMs": 42.49,
+      "calls": 732
+    },
+    "beach_air": {
+      "avgMs": 46.92,
+      "calls": 791
+    },
+    "beach_low": {
+      "avgMs": 40.61,
+      "calls": 646
+    },
+    "shore7": {
+      "avgMs": 57.73,
+      "calls": 626
+    },
+    "rural": {
+      "avgMs": 52.64,
+      "calls": 849
+    },
+    "rural_air": {
+      "avgMs": 424.77,
+      "calls": 835
+    },
+    "rural_rain": {
+      "avgMs": 46.35,
+      "calls": 792
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico",
+    "EXC TypeError: Cannot read properties of undefined (reading 'isReady')\n    at http://127.0.0.1:5200/node_modules/.vite/deps/chunk-UG26MVNH.js?v=dfc89375:17609:25\n    at Set.forEach (<anonymous>)\n    at checkMaterialsReady (http://127.0.0.1:5200/node_modules/.vite/deps/chunk-UG26MVNH.js?v=dfc89375:17606:22)"
+  ]
+}

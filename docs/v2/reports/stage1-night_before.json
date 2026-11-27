@@ -1,0 +1,22 @@
+{
+  "set": "night_before",
+  "when": "2026-11-17T06:59:33.785Z",
+  "shots": {
+    "house": {
+      "avgMs": 16.66,
+      "p95Ms": 18.6,
+      "fps": 60,
+      "calls": 169,
+      "tris": 2526657,
+      "pr": 1,
+      "pos": [
+        -836,
+        -1.4,
+        5272
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

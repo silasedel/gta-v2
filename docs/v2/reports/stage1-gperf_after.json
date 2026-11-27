@@ -1,0 +1,74 @@
+{
+  "set": "gperf_after",
+  "when": "2026-11-17T06:05:42.854Z",
+  "shots": {
+    "clewiston": {
+      "avgMs": 29.94,
+      "p95Ms": 37.6,
+      "fps": 33.4,
+      "calls": 698,
+      "tris": 4045562,
+      "pr": 1,
+      "pos": [
+        -1540,
+        0.1,
+        -2805
+      ]
+    },
+    "keys_spawn": {
+      "avgMs": 35.03,
+      "p95Ms": 42.4,
+      "fps": 28.5,
+      "calls": 689,
+      "tris": 4029641,
+      "pr": 1,
+      "pos": [
+        -866.4,
+        0,
+        4831.8
+      ]
+    },
+    "park_dt": {
+      "avgMs": 35.13,
+      "p95Ms": 43.1,
+      "fps": 28.5,
+      "calls": 410,
+      "tris": 3367129,
+      "pr": 1,
+      "pos": [
+        600,
+        0,
+        210
+      ]
+    },
+    "glades": {
+      "avgMs": 29.47,
+      "p95Ms": 36.6,
+      "fps": 33.9,
+      "calls": 491,
+      "tris": 3789128,
+      "pr": 1,
+      "pos": [
+        -2386,
+        0.1,
+        2660
+      ]
+    },
+    "mbeach": {
+      "avgMs": 42.03,
+      "p95Ms": 61.4,
+      "fps": 23.8,
+      "calls": 624,
+      "tris": 4401403,
+      "pr": 1,
+      "pos": [
+        2420,
+        0.1,
+        -500
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

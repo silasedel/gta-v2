@@ -1,0 +1,336 @@
+{
+ "when": "2026-11-26T04:29:33.658Z",
+ "q": "",
+ "heapMB": 3219,
+ "heapAfterGcMB": 2988,
+ "usageMB": {
+  "usedSize": 301,
+  "totalSize": 319,
+  "embedderHeapUsedSize": 36,
+  "backingStorageSize": 2683
+ },
+ "topSites": [
+  [
+   "prepareMaterial deps/chunk-UG26MVNH.js:17542 < getProgram deps/chunk-UG26MVNH.js:17901 < getUniforms deps/chunk-UG26MVNH.js:12753 < cloneUniforms deps/chunk-UG26MVNH.js:7375",
+   15
+  ],
+  [
+   "createMiamiCity miami/city.js:36 < next :0 < buildNetworkSteps elevated/network.js:70 < add elevated/network.js:43",
+   10
+  ],
+  [
+   "(root) :0 < (anon) deps/chunk-63UPJPEN.js:2311 < Bone deps/chunk-UG26MVNH.js:19297 < _Object3D deps/chunk-UG26MVNH.js:4469",
+   10
+  ],
+  [
+   "(root) :0 < (V8 API) :0",
+   8
+  ],
+  [
+   "createMiamiCity miami/city.js:36 < createElevated miami/elevated.js:16 < createBuilder elevated/build.js:79 < push :0",
+   6
+  ],
+  [
+   "getProgram deps/chunk-UG26MVNH.js:17901 < getUniforms deps/chunk-UG26MVNH.js:12753 < cloneUniforms deps/chunk-UG26MVNH.js:7375 < clone deps/chunk-UG26MVNH.js:971",
+   6
+  ],
+  [
+   "(root) :0 < loadMiamiData miami/data.js:146",
+   6
+  ],
+  [
+   "(root) :0 < createMiamiCity miami/city.js:36 < next :0 < buildNetworkSteps elevated/network.js:70",
+   5
+  ],
+  [
+   "flatMap :0 < (anon) miami/city.js:616 < map :0 < (anon) miami/city.js:617",
+   4
+  ],
+  [
+   "r.renderBufferDirect render/emptySkip.v2.js:17 < WebGLRenderer.renderBufferDirect deps/chunk-UG26MVNH.js:17454 < setup deps/chunk-UG26MVNH.js:9251 < getBindingState deps/chunk-UG26MVNH.js:9280",
+   4
+  ],
+  [
+   "(root) :0 < (anon) deps/chunk-UG26MVNH.js:25893 < (anon) deps/chunk-63UPJPEN.js:158 < parse deps/chunk-63UPJPEN.js:193",
+   4
+  ],
+  [
+   "(root) :0 < loadMiamiData miami/data.js:146 < map :0 < (anon) miami/data.js:1300",
+   4
+  ],
+  [
+   "shoreDist terrain/terrain.js:573 < surfCode miami/data.js:363 < isIslet miami/data.js:294 < set :0",
+   4
+  ],
+  [
+   "isWater vegetation/vegetation.v2.js:1045 < (anon) miami/city.js:642 < sliverLand miami/data.js:233 < set :0",
+   4
+  ],
+  [
+   "getProgram deps/chunk-UG26MVNH.js:17901 < acquireProgram deps/chunk-UG26MVNH.js:12764 < WebGLProgram deps/chunk-UG26MVNH.js:11903 < join :0",
+   3
+  ],
+  [
+   "buildBuildingSliced miami/tilebuild.js:9548 < buildBuilding miami/tilebuild.js:3003 < facStyle miami/tilebuild.js:2415 < buildingStyle city/families.js:177",
+   3
+  ],
+  [
+   "(root) :0 < createMiamiCity miami/city.js:36 < createElevated miami/elevated.js:16 < createBuilder elevated/build.js:79",
+   3
+  ],
+  [
+   "createMiamiCity miami/city.js:36 < createDataProvider miami/dataProvider.js:23 < forEach :0 < (anon) miami/dataProvider.js:69",
+   3
+  ],
+  [
+   "createInteriors interiors/index.js:13 < createEngine interiors/engine.js:51 < ingest interiors/engine.js:451 < addStore interiors/engine.js:292",
+   3
+  ],
+  [
+   "WebGLProgram.getUniforms deps/chunk-UG26MVNH.js:12240 < onFirstUse deps/chunk-UG26MVNH.js:12196 < WebGLUniforms deps/chunk-UG26MVNH.js:11610 < parseUniform deps/chunk-UG26MVNH.js:11587",
+   3
+  ],
+  [
+   "boot src/main.js:175 < initV2 signs/regulatory.v2.js:35 < atJunction signs/regulatory.v2.js:99 < buildJunction miami/roadgeo.js:96",
+   2
+  ],
+  [
+   "createEngine interiors/engine.js:51 < ingest interiors/engine.js:451 < fit legacy/fitlots.js:236 < fitOne legacy/fitlots.js:162",
+   2
+  ],
+  [
+   "(anon) :0 < unlockAllBodies npc/library.js:204 < shareClips npc/library.js:142 < map :0",
+   2
+  ],
+  [
+   "dg deps/@dimforge_rapier3d-compat.js:5042 < qg deps/@dimforge_rapier3d-compat.js:4984 < Promise :0 < (anon) deps/@dimforge_rapier3d-compat.js:4985",
+   2
+  ],
+  [
+   "(root) :0 < loadMiamiData miami/data.js:146 < map :0 < (anon) miami/data.js:1304",
+   2
+  ],
+  [
+   "createVehicles vehicles/vehicles.js:85 < prebuild vehicles/carModel2.js:807 < buildBodyGeo body/body.js:1437 < build body/body.js:290",
+   2
+  ],
+  [
+   "next :0 < buildNetworkSteps elevated/network.js:70 < add elevated/network.js:43 < set :0",
+   2
+  ],
+  [
+   "inland env/waves.js:425 < city.isWater nicoHouse/canal.js:411 < surfCode miami/data.js:363 < set :0",
+   2
+  ],
+  [
+   "polyL miami/data.js:1298 < map :0 < (anon) miami/data.js:1299 < ring miami/data.js:1293",
+   2
+  ],
+  [
+   "createEngine interiors/engine.js:51 < ingest interiors/engine.js:451 < addStore interiors/engine.js:292 < baseProfile interiors/variation.js:76",
+   2
+  ],
+  [
+   "(root) :0 < loadMiamiData miami/data.js:146 < map :0 < (anon) miami/data.js:1212",
+   2
+  ],
+  [
+   "build parts/50_plants.js:13 < buttonwood parts/50_plants.js:2717 < leaf parts/50_plants.js:289 < add parts/50_plants.js:229",
+   2
+  ],
+  [
+   "(root) :0 < next :0 < (anon) arch/mocap_ual.data.js:1",
+   1
+  ],
+  [
+   "mapBounds ui/hud.js:815 < bounds ui/mapRender.js:1641 < build ui/mapRender.js:370 < filter :0",
+   1
+  ],
+  [
+   "(root) :0 < loadMiamiData miami/data.js:146 < Float32Array :0",
+   1
+  ],
+  [
+   "buildNicoHouse nicoHouse/index.js:45 < build parts/50_plants.js:13 < seaGrape parts/50_plants.js:1664 < geo parts/50_plants.js:171",
+   1
+  ],
+  [
+   "grow parts/50_plants.js:1611 < grow parts/50_plants.js:1611 < grow parts/50_plants.js:1611 < tube parts/50_plants.js:112",
+   1
+  ],
+  [
+   "(anon) deps/chunk-UG26MVNH.js:17580 < prepareMaterial deps/chunk-UG26MVNH.js:17542 < getProgram deps/chunk-UG26MVNH.js:17901 < get :0",
+   1
+  ],
+  [
+   "copy deps/chunk-UG26MVNH.js:4979 < copy deps/chunk-UG26MVNH.js:4979 < Bone deps/chunk-UG26MVNH.js:19297 < _Object3D deps/chunk-UG26MVNH.js:4469",
+   1
+  ],
+  [
+   "mergeClusterGen houses/houses.v2.js:365 < lotOccupancy houses/houses.v2.js:277 < add ground/occupancy.js:34 < cellsOf ground/occupancy.js:16",
+   1
+  ],
+  [
+   "createInteriors interiors/index.js:13 < createInteriors legacy/manager.js:102 < ingest legacy/manager.js:448 < addStorefront legacy/manager.js:173",
+   1
+  ],
+  [
+   "ingest interiors/engine.js:451 < fit legacy/fitlots.js:236 < fitOne legacy/fitlots.js:162 < add legacy/fitlots.js:100",
+   1
+  ],
+  [
+   "upload deps/chunk-UG26MVNH.js:11627 < setValue deps/chunk-UG26MVNH.js:11574 < setValue deps/chunk-UG26MVNH.js:11574 < setValueV3f deps/chunk-UG26MVNH.js:11109",
+   1
+  ],
+  [
+   "safe src/main.js:150 < game.interiors.safe.list src/main.js:374 < createInteriors interiors/index.js:13 < createLotFitter legacy/fitlots.js:116",
+   1
+  ],
+  [
+   "buildClipsFor player/characterModel.js:533 < retarget player/characterModel.js:205 < map :0 < (anon) player/characterModel.js:234",
+   1
+  ],
+  [
+   "buildRoadNet vehicles/roadnet.js:7 < fromGraph vehicles/roadnet.js:17 < map :0 < (anon) vehicles/roadnet.js:38",
+   1
+  ],
+  [
+   "ingest interiors/engine.js:451 < addStore interiors/engine.js:292 < baseProfile interiors/variation.js:76 < rng kit/util.js:18",
+   1
+  ],
+  [
+   "measure service/livery.js:452 < traverse deps/chunk-UG26MVNH.js:4740 < traverse deps/chunk-UG26MVNH.js:4740 < (anon) service/livery.js:457",
+   1
+  ],
+  [
+   "vm vegetation/models.js:1094 < makeVegMaterial vegetation/materials.js:498 < MeshStandardMaterial deps/chunk-UG26MVNH.js:24219 < Material deps/chunk-UG26MVNH.js:5700",
+   1
+  ],
+  [
+   "(anon) :0 < (anon) people/lib.js:335 < shareClips people/lib.js:181 < map :0",
+   1
+  ]
+ ],
+ "topFiles": [
+  [
+   "deps/chunk-UG26MVNH.js",
+   78
+  ],
+  [
+   "",
+   56
+  ],
+  [
+   "elevated/network.js",
+   16
+  ],
+  [
+   "miami/data.js",
+   16
+  ],
+  [
+   "deps/chunk-63UPJPEN.js",
+   8
+  ],
+  [
+   "legacy/fitlots.js",
+   6
+  ],
+  [
+   "miami/city.js",
+   6
+  ],
+  [
+   "parts/50_plants.js",
+   5
+  ],
+  [
+   "miami/roadgeo.js",
+   5
+  ],
+  [
+   "miami/tilebuild.js",
+   4
+  ],
+  [
+   "elevated/build.js",
+   4
+  ],
+  [
+   "city/families.js",
+   4
+  ],
+  [
+   "player/characterModel.js",
+   3
+  ],
+  [
+   "interiors/engine.js",
+   3
+  ],
+  [
+   "miami/dataProvider.js",
+   3
+  ],
+  [
+   "ui/mapRender.js",
+   3
+  ],
+  [
+   "vehicles/roadnet.js",
+   2
+  ],
+  [
+   "kit/util.js",
+   2
+  ],
+  [
+   "body/body.js",
+   2
+  ],
+  [
+   "deps/@dimforge_rapier3d-compat.js",
+   2
+  ],
+  [
+   "glb/glbCar.js",
+   2
+  ],
+  [
+   "interiors/variation.js",
+   2
+  ],
+  [
+   "arch/mocap_ual.data.js",
+   1
+  ],
+  [
+   "nicoHouse/kit.js",
+   1
+  ],
+  [
+   "ground/occupancy.js",
+   1
+  ],
+  [
+   "legacy/manager.js",
+   1
+  ],
+  [
+   "deps/chunk-BBPSIX35.js",
+   1
+  ],
+  [
+   "arch/anim.js",
+   1
+  ],
+  [
+   "service/livery.js",
+   1
+  ],
+  [
+   "miami/tileBatch.js",
+   1
+  ]
+ ]
+}

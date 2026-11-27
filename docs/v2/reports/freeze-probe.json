@@ -1,0 +1,963 @@
+{
+ "secs": 60,
+ "perfEnd": "{\"fps\":31.15067475375788,\"calls\":176,\"tris\":422845,\"geo\":2962,\"tex\":1662}",
+ "driveStart": 30152,
+ "gapsOver60": 502,
+ "gapsOver120": 190,
+ "worstGaps": [
+  [
+   91618,
+   1933
+  ],
+  [
+   7855,
+   983
+  ],
+  [
+   805,
+   283
+  ],
+  [
+   27871,
+   283
+  ],
+  [
+   28437,
+   283
+  ],
+  [
+   58370,
+   283
+  ],
+  [
+   41254,
+   267
+  ],
+  [
+   8472,
+   250
+  ],
+  [
+   26487,
+   250
+  ],
+  [
+   30537,
+   250
+  ],
+  [
+   35387,
+   250
+  ],
+  [
+   59670,
+   250
+  ],
+  [
+   61736,
+   250
+  ],
+  [
+   339,
+   233
+  ],
+  [
+   3155,
+   233
+  ]
+ ],
+ "longTasks": 513,
+ "loaf": [
+  {
+   "t": 75,
+   "dur": 269,
+   "block": 178,
+   "render": 226,
+   "scripts": [
+    {
+     "d": 226,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 529,
+   "dur": 277,
+   "block": 227,
+   "render": 57,
+   "scripts": [
+    {
+     "d": 220,
+     "f": "probe",
+     "u": "deps/chunk-UG26MVNH.js?v=7265e919",
+     "gc": 0
+    },
+    {
+     "d": 57,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 969,
+   "dur": 132,
+   "block": 40,
+   "render": 56,
+   "scripts": [
+    {
+     "d": 55,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    },
+    {
+     "d": 35,
+     "f": "Worker.onmessage",
+     "u": "deps/chunk-BBPSIX35.js?v=7265e919",
+     "gc": 0
+    },
+    {
+     "d": 30,
+     "f": "probe",
+     "u": "deps/chunk-UG26MVNH.js?v=7265e919",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 1356,
+   "dur": 219,
+   "block": 169,
+   "render": 63,
+   "scripts": [
+    {
+     "d": 155,
+     "f": "probe",
+     "u": "deps/chunk-UG26MVNH.js?v=7265e919",
+     "gc": 0
+    },
+    {
+     "d": 63,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 1575,
+   "dur": 129,
+   "block": 60,
+   "render": 85,
+   "scripts": [
+    {
+     "d": 85,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    },
+    {
+     "d": 24,
+     "f": "Worker.onmessage",
+     "u": "deps/chunk-BBPSIX35.js?v=7265e919",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 2144,
+   "dur": 140,
+   "block": 89,
+   "render": 52,
+   "scripts": [
+    {
+     "d": 86,
+     "f": "probe",
+     "u": "deps/chunk-UG26MVNH.js?v=7265e919",
+     "gc": 0
+    },
+    {
+     "d": 52,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 2472,
+   "dur": 167,
+   "block": 117,
+   "render": 57,
+   "scripts": [
+    {
+     "d": 109,
+     "f": "probe",
+     "u": "deps/chunk-UG26MVNH.js?v=7265e919",
+     "gc": 0
+    },
+    {
+     "d": 57,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 2811,
+   "dur": 125,
+   "block": 74,
+   "render": 121,
+   "scripts": [
+    {
+     "d": 121,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 2936,
+   "dur": 232,
+   "block": 182,
+   "render": 56,
+   "scripts": [
+    {
+     "d": 176,
+     "f": "probe",
+     "u": "deps/chunk-UG26MVNH.js?v=7265e919",
+     "gc": 0
+    },
+    {
+     "d": 56,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 3375,
+   "dur": 191,
+   "block": 141,
+   "render": 41,
+   "scripts": [
+    {
+     "d": 149,
+     "f": "probe",
+     "u": "deps/chunk-UG26MVNH.js?v=7265e919",
+     "gc": 0
+    },
+    {
+     "d": 41,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 3688,
+   "dur": 157,
+   "block": 107,
+   "render": 39,
+   "scripts": [
+    {
+     "d": 118,
+     "f": "probe",
+     "u": "deps/chunk-UG26MVNH.js?v=7265e919",
+     "gc": 0
+    },
+    {
+     "d": 39,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 4092,
+   "dur": 199,
+   "block": 149,
+   "render": 199,
+   "scripts": [
+    {
+     "d": 198,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 4875,
+   "dur": 157,
+   "block": 107,
+   "render": 157,
+   "scripts": [
+    {
+     "d": 157,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 5318,
+   "dur": 249,
+   "block": 199,
+   "render": 53,
+   "scripts": [
+    {
+     "d": 196,
+     "f": "probe",
+     "u": "deps/chunk-UG26MVNH.js?v=7265e919",
+     "gc": 0
+    },
+    {
+     "d": 53,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 5711,
+   "dur": 135,
+   "block": 84,
+   "render": 51,
+   "scripts": [
+    {
+     "d": 83,
+     "f": "probe",
+     "u": "deps/chunk-UG26MVNH.js?v=7265e919",
+     "gc": 0
+    },
+    {
+     "d": 51,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 6106,
+   "dur": 181,
+   "block": 130,
+   "render": 45,
+   "scripts": [
+    {
+     "d": 136,
+     "f": "probe",
+     "u": "deps/chunk-UG26MVNH.js?v=7265e919",
+     "gc": 0
+    },
+    {
+     "d": 44,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 6507,
+   "dur": 133,
+   "block": 83,
+   "render": 40,
+   "scripts": [
+    {
+     "d": 92,
+     "f": "probe",
+     "u": "deps/chunk-UG26MVNH.js?v=7265e919",
+     "gc": 0
+    },
+    {
+     "d": 40,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 6880,
+   "dur": 981,
+   "block": 931,
+   "render": 779,
+   "scripts": [
+    {
+     "d": 779,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    },
+    {
+     "d": 202,
+     "f": "probe",
+     "u": "deps/chunk-UG26MVNH.js?v=7265e919",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 7946,
+   "dur": 166,
+   "block": 116,
+   "render": 35,
+   "scripts": [
+    {
+     "d": 130,
+     "f": "probe",
+     "u": "deps/chunk-UG26MVNH.js?v=7265e919",
+     "gc": 0
+    },
+    {
+     "d": 35,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 8226,
+   "dur": 248,
+   "block": 196,
+   "render": 246,
+   "scripts": [
+    {
+     "d": 246,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 8728,
+   "dur": 202,
+   "block": 151,
+   "render": 30,
+   "scripts": [
+    {
+     "d": 172,
+     "f": "probe",
+     "u": "deps/chunk-UG26MVNH.js?v=7265e919",
+     "gc": 0
+    },
+    {
+     "d": 30,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 9065,
+   "dur": 213,
+   "block": 163,
+   "render": 39,
+   "scripts": [
+    {
+     "d": 175,
+     "f": "probe",
+     "u": "deps/chunk-UG26MVNH.js?v=7265e919",
+     "gc": 0
+    },
+    {
+     "d": 38,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 9938,
+   "dur": 263,
+   "block": 212,
+   "render": 37,
+   "scripts": [
+    {
+     "d": 225,
+     "f": "probe",
+     "u": "deps/chunk-UG26MVNH.js?v=7265e919",
+     "gc": 0
+    },
+    {
+     "d": 37,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 10395,
+   "dur": 200,
+   "block": 150,
+   "render": 27,
+   "scripts": [
+    {
+     "d": 172,
+     "f": "probe",
+     "u": "deps/chunk-UG26MVNH.js?v=7265e919",
+     "gc": 0
+    },
+    {
+     "d": 27,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    }
+   ]
+  },
+  {
+   "t": 10760,
+   "dur": 254,
+   "block": 204,
+   "render": 38,
+   "scripts": [
+    {
+     "d": 216,
+     "f": "probe",
+     "u": "deps/chunk-UG26MVNH.js?v=7265e919",
+     "gc": 0
+    },
+    {
+     "d": 38,
+     "f": "pump",
+     "u": "render/perfGuards.v2.js?t=1795060827374",
+     "gc": 0
+    }
+   ]
+  }
+ ],
+ "heap": [
+  [
+   3,
+   2925,
+   3061
+  ],
+  [
+   6,
+   2950,
+   3048
+  ],
+  [
+   9,
+   3055,
+   3125
+  ],
+  [
+   12,
+   3008,
+   3090
+  ],
+  [
+   15,
+   3129,
+   3190
+  ],
+  [
+   18,
+   3011,
+   3114
+  ],
+  [
+   21,
+   2973,
+   3069
+  ],
+  [
+   24,
+   3073,
+   3148
+  ],
+  [
+   27,
+   3050,
+   3140
+  ],
+  [
+   30,
+   2979,
+   3076
+  ],
+  [
+   33,
+   3003,
+   3076
+  ],
+  [
+   36,
+   3001,
+   3102
+  ],
+  [
+   39,
+   3020,
+   3102
+  ],
+  [
+   42,
+   3040,
+   3126
+  ],
+  [
+   45,
+   3136,
+   3201
+  ],
+  [
+   48,
+   3185,
+   3246
+  ],
+  [
+   51,
+   3068,
+   3181
+  ],
+  [
+   54,
+   3047,
+   3126
+  ],
+  [
+   57,
+   3045,
+   3124
+  ],
+  [
+   60,
+   3096,
+   3162
+  ],
+  [
+   63,
+   3021,
+   3110
+  ],
+  [
+   66,
+   3000,
+   3098
+  ],
+  [
+   69,
+   3058,
+   3119
+  ],
+  [
+   72,
+   3076,
+   3127
+  ],
+  [
+   75,
+   2978,
+   3074
+  ],
+  [
+   78,
+   3026,
+   3119
+  ],
+  [
+   81,
+   3011,
+   3091
+  ],
+  [
+   84,
+   3029,
+   3101
+  ],
+  [
+   87,
+   3028,
+   3109
+  ]
+ ],
+ "stillGaps": 175,
+ "alloc": {
+  "totalMB": 9724,
+  "top": [
+   [
+    "box nicoHouse/kit.js:296",
+    1733.5
+   ],
+   [
+    "replace :-1",
+    823.8
+   ],
+   [
+    "setValueV3f deps/chunk-UG26MVNH.js?v=7265e919:11108",
+    595.6
+   ],
+   [
+    "next :-1",
+    411
+   ],
+   [
+    "push :-1",
+    306.3
+   ],
+   [
+    "getParameters deps/chunk-UG26MVNH.js?v=7265e919:12371",
+    219.5
+   ],
+   [
+    "update miami/stream.js:57",
+    212.9
+   ],
+   [
+    "hypot :-1",
+    206.6
+   ],
+   [
+    "work vegetation/countryside.js?t=1795060923302:494",
+    177.2
+   ],
+   [
+    "I3.wbg.__wbg_call_b3ca7c6051f9bec1 deps/@dimforge_rapier3d-compat.js?v=7265e919:2598",
+    175.1
+   ],
+   [
+    "register :-1",
+    175.1
+   ],
+   [
+    "geo nicoHouse/kit.js:348",
+    171.7
+   ],
+   [
+    "stepJob vegetation/lawn.js:79",
+    157.3
+   ],
+   [
+    "sliverLand miami/data.js?t=1795065340163:132",
+    119.5
+   ],
+   [
+    "s.isInside interiors/engine.js?t=1795064524606:50",
+    113.2
+   ],
+   [
+    "setValueV4f deps/chunk-UG26MVNH.js?v=7265e919:11130",
+    112.2
+   ],
+   [
+    "layerAt terrain/terrain.js:148",
+    111.2
+   ],
+   [
+    "heightAt terrain/terrain.js:193",
+    92.3
+   ],
+   [
+    "setValueM4 deps/chunk-UG26MVNH.js?v=7265e919:11174",
+    90.2
+   ],
+   [
+    "translation deps/@dimforge_rapier3d-compat.js?v=7265e919:2807",
+    87
+   ],
+   [
+    "tri nicoHouse/kit.js:333",
+    84.3
+   ],
+   [
+    "set :-1",
+    79.5
+   ],
+   [
+    "updateMusic core/audio.js?t=1795059207908:1731",
+    76.5
+   ],
+   [
+    "aiDrive vehicles/vehicles.js?t=1795066191048:975",
+    73.4
+   ],
+   [
+    "cellInfo ground/grass.v2.js:84",
+    68.2
+   ]
+  ],
+  "via": [
+   [
+    "box nicoHouse/kit.js:296  <=  opening houses/generator.js:257 < B2 houses/generator.js:259 < box houses/generator.js:87",
+    446
+   ],
+   [
+    "setValueV3f deps/chunk-UG26MVNH.js?v=7265e919:11108  <=  setProgram deps/chunk-UG26MVNH.js?v=7265e919:17989 < setValue deps/chunk-UG26MVNH.js?v=7265e919:11573 < setValue deps/chunk-UG26MVNH.js?v=7265e919:11573",
+    422.6
+   ],
+   [
+    "replace :-1  <=  getProgram deps/chunk-UG26MVNH.js?v=7265e919:17900 < WebGLProgram deps/chunk-UG26MVNH.js?v=7265e919:11902 < replaceLightNums deps/chunk-UG26MVNH.js?v=7265e919:11776",
+    313
+   ],
+   [
+    "update miami/stream.js:57  <=  frame src/main.js:1031 < (anon) miami/city.js?t=1795066729660:307 < update miami/city.js?t=1795066729660:259",
+    212.9
+   ],
+   [
+    "getParameters deps/chunk-UG26MVNH.js?v=7265e919:12371  <=  WebGLRenderer.renderBufferDirect deps/chunk-UG26MVNH.js?v=7265e919:17453 < setProgram deps/chunk-UG26MVNH.js?v=7265e919:17989 < getProgram deps/chunk-UG26MVNH.js?v=7265e919:17900",
+    197.4
+   ],
+   [
+    "replace :-1  <=  prepareMaterial deps/chunk-UG26MVNH.js?v=7265e919:17541 < getProgram deps/chunk-UG26MVNH.js?v=7265e919:17900 < (anon) vegetation/materials.js:339",
+    189.5
+   ],
+   [
+    "work vegetation/countryside.js?t=1795060923302:494  <=  frame src/main.js:1031 < (anon) vegetation/vegetation.v2.js?t=1795060923302:201 < update vegetation/countryside.js?t=1795060923302:546",
+    177.2
+   ],
+   [
+    "box nicoHouse/kit.js:296  <=  solid houses/generator.js:217 < emit houses/generator.js:224 < box houses/generator.js:87",
+    162.8
+   ],
+   [
+    "setValueV3f deps/chunk-UG26MVNH.js?v=7265e919:11108  <=  renderObject deps/chunk-UG26MVNH.js?v=7265e919:17882 < WebGLRenderer.renderBufferDirect deps/chunk-UG26MVNH.js?v=7265e919:17453 < setProgram deps/chunk-UG26MVNH.js?v=7265e919:17989",
+    158.3
+   ],
+   [
+    "stepJob vegetation/lawn.js:79  <=  (anon) miami/city.js?t=1795066729660:307 < update miami/city.js?t=1795066729660:259 < update vegetation/lawn.js:225",
+    157.3
+   ],
+   [
+    "box nicoHouse/kit.js:296  <=  buildHouseGen houses/generator.js:72 < roof houses/generator.js:405 < roofPlane houses/generator.js:489",
+    155.7
+   ],
+   [
+    "box nicoHouse/kit.js:296  <=  buildHouseGen houses/generator.js:72 < vboard houses/generator.js:239 < box houses/generator.js:87",
+    136.4
+   ],
+   [
+    "box nicoHouse/kit.js:296  <=  porch houses/generator.js:522 < railing houses/generator.js:590 < box houses/generator.js:87",
+    127.7
+   ],
+   [
+    "replace :-1  <=  compile render/perfGuards.v2.js?t=1795060827374:311 < getProgram deps/chunk-UG26MVNH.js?v=7265e919:17900 < (anon) vegetation/materials.js:339",
+    90.6
+   ],
+   [
+    "box nicoHouse/kit.js:296  <=  buildHouseGen houses/generator.js:72 < lap houses/generator.js:230 < box houses/generator.js:87",
+    90.5
+   ],
+   [
+    "next :-1  <=  gridGen terrain/terrain.js:219 < heightAt terrain/terrain.js:193 < sliverLand miami/data.js?t=1795065340163:132",
+    88.1
+   ],
+   [
+    "box nicoHouse/kit.js:296  <=  yard houses/generator.js:662 < fence houses/generator.js:715 < box houses/generator.js:87",
+    83.8
+   ],
+   [
+    "box nicoHouse/kit.js:296  <=  buildHouseGen houses/generator.js:72 < porch houses/generator.js:522 < box houses/generator.js:87",
+    73.1
+   ],
+   [
+    "replace :-1  <=  getProgram deps/chunk-UG26MVNH.js?v=7265e919:17900 < WebGLProgram deps/chunk-UG26MVNH.js?v=7265e919:11902 < replaceClippingPlaneNums deps/chunk-UG26MVNH.js?v=7265e919:11780",
+    67.3
+   ],
+   [
+    "I3.wbg.__wbg_call_b3ca7c6051f9bec1 deps/@dimforge_rapier3d-compat.js?v=7265e919:2598  <=  parkedSpot vehicles/vehicles.js?t=1795066191048:112 < spotFree vehicles/vehicles.js?t=1795066191048:48 < intersectionWithShape deps/@dimforge_rapier3d-compat.js?v=7265e919:1788",
+    62.9
+   ],
+   [
+    "replace :-1  <=  getProgram deps/chunk-UG26MVNH.js?v=7265e919:17900 < WebGLProgram deps/chunk-UG26MVNH.js?v=7265e919:11902 < unrollLoops deps/chunk-UG26MVNH.js?v=7265e919:11802",
+    60.3
+   ],
+   [
+    "box nicoHouse/kit.js:296  <=  buildHouseGen houses/generator.js:72 < porch houses/generator.js:522 < roofPlane houses/generator.js:489",
+    55.9
+   ],
+   [
+    "I3.wbg.__wbg_call_b3ca7c6051f9bec1 deps/@dimforge_rapier3d-compat.js?v=7265e919:2598  <=  intersectionWithShape deps/@dimforge_rapier3d-compat.js?v=7265e919:4025 < intersectionWithShape deps/@dimforge_rapier3d-compat.js?v=7265e919:1788 < js-to-wasm:iiiiiiiiiiididi: wasm/0057e15e:0",
+    53.5
+   ],
+   [
+    "box nicoHouse/kit.js:296  <=  buildHouseGen houses/generator.js:72 < roof houses/generator.js:405 < box houses/generator.js:87",
+    48.5
+   ],
+   [
+    "box nicoHouse/kit.js:296  <=  next :-1 < buildHouseGen houses/generator.js:72 < box houses/generator.js:87",
+    43.7
+   ],
+   [
+    "geo nicoHouse/kit.js:348  <=  next :-1 < buildHouseGen houses/generator.js:72 < cyl nicoHouse/kit.js:368",
+    43.3
+   ],
+   [
+    "replace :-1  <=  getProgram deps/chunk-UG26MVNH.js?v=7265e919:17900 < WebGLProgram deps/chunk-UG26MVNH.js?v=7265e919:11902 < resolveIncludes deps/chunk-UG26MVNH.js?v=7265e919:11784",
+    43.2
+   ],
+   [
+    "next :-1  <=  gridOf vegetation/countryside.js?t=1795060923302:414 < heightAt terrain/terrain.js:193 < sliverLand miami/data.js?t=1795065340163:132",
+    43
+   ],
+   [
+    "hypot :-1  <=  (anon) vegetation/vegetation.v2.js?t=1795060923302:201 < update vegetation/countryside.js?t=1795060923302:546 < work vegetation/countryside.js?t=1795060923302:494",
+    43
+   ],
+   [
+    "box nicoHouse/kit.js:296  <=  roof houses/generator.js:405 < vboard houses/generator.js:239 < box houses/generator.js:87",
+    42.2
+   ],
+   [
+    "next :-1  <=  next :-1 < gridGen terrain/terrain.js:219 < shoreDist terrain/terrain.js:210",
+    41.9
+   ],
+   [
+    "box nicoHouse/kit.js:296  <=  glass houses/generator.js:260 < B2 houses/generator.js:259 < box houses/generator.js:87",
+    40.9
+   ],
+   [
+    "push :-1  <=  v.vert miami/tilebuild.js?t=1795062194737:526 < b.vert miami/tilebuild.js?t=1795062194737:70 < vert render/perfGuards.v2.js?t=1795060827374:77",
+    40.6
+   ],
+   [
+    "sliverLand miami/data.js?t=1795065340163:132  <=  next :-1 < gridGen terrain/terrain.js:219 < heightAt terrain/terrain.js:193",
+    39.8
+   ],
+   [
+    "box nicoHouse/kit.js:296  <=  buildHouseGen houses/generator.js:72 < extras houses/generator.js:637 < box houses/generator.js:87",
+    37.7
+   ],
+   [
+    "hypot :-1  <=  groundGrassTick ground/grass.v2.js:140 < gather ground/grass.v2.js:115 < cellInfo ground/grass.v2.js:84",
+    35.7
+   ],
+   [
+    "I3.wbg.__wbg_call_b3ca7c6051f9bec1 deps/@dimforge_rapier3d-compat.js?v=7265e919:2598  <=  spotFree vehicles/vehicles.js?t=1795066191048:48 < intersectionWithShape deps/@dimforge_rapier3d-compat.js?v=7265e919:1788 < js-to-wasm:iiiiiiiiiiididi: wasm/0057e15e:0",
+    31.5
+   ],
+   [
+    "next :-1  <=  placeTrees vegetation/countryside.js?t=1795060923302:137 < isWater vegetation/vegetation.v2.js?t=1795060923302:221 < sliverLand miami/data.js?t=1795065340163:132",
+    31.5
+   ],
+   [
+    "next :-1  <=  next :-1 < fillLandFromWater env/shoreFill.js:13 < sliverLand miami/data.js?t=1795065340163:132",
+    31.5
+   ],
+   [
+    "box nicoHouse/kit.js:296  <=  next :-1 < buildHouseGen houses/generator.js:72 < strut nicoHouse/kit.js:373",
+    30.6
+   ]
+  ]
+ }
+}

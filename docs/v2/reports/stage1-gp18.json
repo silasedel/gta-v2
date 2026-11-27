@@ -1,0 +1,95 @@
+{
+  "set": "gp18",
+  "when": "2026-11-17T12:18:10.981Z",
+  "runs": {
+    "default": {
+      "weedsA": {
+        "perf": {
+          "avgMs": 42.03,
+          "p50": 25.7,
+          "calls": 185,
+          "tris": 2334355,
+          "gm": {
+            "ms": 0.5,
+            "n": 7,
+            "cars": 48
+          }
+        },
+        "extra": "0"
+      },
+      "weeds": {
+        "perf": {
+          "avgMs": 45.56,
+          "p50": 28.1,
+          "calls": 168,
+          "tris": 2270372,
+          "gm": {
+            "ms": 0.5,
+            "n": 7,
+            "cars": 49
+          }
+        },
+        "extra": "[null,0]"
+      },
+      "weeds2A": {
+        "perf": {
+          "avgMs": 59.5,
+          "p50": 45.5,
+          "calls": 363,
+          "tris": 5036125,
+          "gm": {
+            "ms": 3.7,
+            "n": 90,
+            "cars": 50
+          }
+        },
+        "extra": "361"
+      },
+      "weeds2": {
+        "perf": {
+          "avgMs": 99.55,
+          "p50": 58.7,
+          "calls": 576,
+          "tris": 7066680,
+          "gm": {
+            "ms": 2.6,
+            "n": 50,
+            "cars": 52
+          }
+        },
+        "extra": "[[-666.0255649743177,-70.81115545326968,0.0006439148697276073,0.9999997926867987],361]"
+      },
+      "naples_graze": {
+        "perf": {
+          "avgMs": 40.52,
+          "p50": 39.4,
+          "calls": 655,
+          "tris": 5682406,
+          "gm": {
+            "ms": 1,
+            "n": 35,
+            "cars": 48
+          }
+        },
+        "extra": "[[{\"d\":2.34,\"chain\":[\"conc\",\"elevated_-24_-1\",\"tile-near--24,-1\",\"miami-city\",\"Scene\"],\"mat\":\"elevated-concrete\",\"side\":0,\"color\":\"ffffff\",\"y\":4.66,\"nDotView\":-0.58},{\"d\":2.6,\"chain\":[\"Mesh\",\"chunk-mid--6,-1\",\"miami-city\",\"Scene\"],\"mat\":\"M.far\",\"side\":0,\"color\":\"ffffff\",\"y\":4.65,\"nDotView\":-0.6},{\"d\":73.78,\"chain\":[\"ocean\",\"Scene\"],\"mat\":\"PortSolanaOcean\",\"side\":0,\"y\":-0.12,\"nDotView\":-0.07},{\"d\":996.14,\"chain\":[\"sky\",\"Scene\"],\"mat\":\"PortSolanaSky\",\"side\":1,\"y\":-61.87,\"nDotView\":1}],[{\"d\":1.86,\"chain\":[\"conc\",\"elevated_-24_-1\",\"tile-near--24,-1\",\"miami-city\",\"Scene\"],\"mat\":\"elevated-concrete\",\"side\":0,\"color\":\"ffffff\",\"y\":4.47,\"nDotView\":-0.73},{\"d\":2.17,\"chain\":[\"Mesh\",\"chunk-mid--6,-1\",\"miami-city\",\"Scene\"],\"mat\":\"M.far\",\"side\":0,\"color\":\"ffffff\",\"y\":4.41,\"nDotView\":-0.71},{\"d\":25.97,\"chain\":[\"ocean\",\"Scene\"],\"mat\":\"PortSolanaOcean\",\"side\":0,\"y\":-0.12,\"nDotView\":-0.19},{\"d\":52.26,\"chain\":[\"seabed\",\"Scene\"],\"mat\":\"MeshStandardMaterial\",\"side\":0,\"color\":\"ffffff\",\"y\":-5.12,\"nDotView\":-0.2}]]"
+      },
+      "everglades_graze": {
+        "perf": {
+          "avgMs": 40.7,
+          "p50": 34.7,
+          "calls": 482,
+          "tris": 5996956,
+          "gm": {
+            "ms": 0.4,
+            "n": 16,
+            "cars": 49
+          }
+        },
+        "extra": null
+      }
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

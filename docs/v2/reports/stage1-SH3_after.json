@@ -1,0 +1,126 @@
+{
+  "set": "SH3_after",
+  "when": "2026-11-17T12:04:30.493Z",
+  "shots": {
+    "ftm_wide": {
+      "avgMs": 25.95,
+      "p95Ms": 99.5,
+      "fps": 38.5,
+      "calls": 287,
+      "tris": 3673300,
+      "pr": 1,
+      "pos": [
+        -4893.7,
+        -1.5,
+        -3947.9
+      ]
+    },
+    "ftm_clothes_night": {
+      "avgMs": 100.16,
+      "p95Ms": 119.7,
+      "fps": 10,
+      "calls": 887,
+      "tris": 6681587,
+      "pr": 1,
+      "pos": [
+        -4893.7,
+        0,
+        -3947.9
+      ]
+    },
+    "ftm_close": {
+      "avgMs": 94.42,
+      "p95Ms": 109.7,
+      "fps": 10.6,
+      "calls": 815,
+      "tris": 7283987,
+      "pr": 1,
+      "pos": [
+        -4893.7,
+        0,
+        -3947.9
+      ]
+    },
+    "hia_clothes_night": {
+      "avgMs": 63.42,
+      "p95Ms": 73.5,
+      "fps": 15.8,
+      "calls": 1000,
+      "tris": 7551707,
+      "pr": 1,
+      "pos": [
+        -152.2,
+        0,
+        -5243.2
+      ]
+    },
+    "cyp_clothes_night": {
+      "avgMs": 62.79,
+      "p95Ms": 86.8,
+      "fps": 15.9,
+      "calls": 618,
+      "tris": 7917672,
+      "pr": 1,
+      "pos": [
+        -130.6,
+        0,
+        -5274.7
+      ]
+    },
+    "dt_block_day": {
+      "avgMs": 229.17,
+      "p95Ms": 520.5,
+      "fps": 4.4,
+      "calls": 1132,
+      "tris": 8532429,
+      "pr": 1,
+      "pos": [
+        425.4,
+        0.1,
+        -159.6
+      ]
+    },
+    "dt_shop_day": {
+      "avgMs": 105.13,
+      "p95Ms": 263.1,
+      "fps": 9.5,
+      "calls": 1100,
+      "tris": 13122608,
+      "pr": 1,
+      "pos": [
+        425.4,
+        0.1,
+        -159.6
+      ]
+    },
+    "dt_shop_night": {
+      "avgMs": 216.94,
+      "p95Ms": 482.8,
+      "fps": 4.6,
+      "calls": 758,
+      "tris": 10545595,
+      "pr": 1,
+      "pos": [
+        456.7,
+        0.1,
+        -153.2
+      ]
+    },
+    "clew_salon_day": {
+      "avgMs": 237.62,
+      "p95Ms": 588.3,
+      "fps": 4.2,
+      "calls": 944,
+      "tris": 7666388,
+      "pr": 1,
+      "pos": [
+        -1524.1,
+        0,
+        -3391.4
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

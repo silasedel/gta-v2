@@ -1,0 +1,427 @@
+{
+ "tag": "vault2",
+ "areas": {},
+ "vault": [
+  {
+   "name": "box 0.6 m",
+   "tries": 4,
+   "vaults": 4,
+   "climbs": 0,
+   "oldProbeOk": 4,
+   "atPress": [
+    {
+     "face": 0.77,
+     "grounded": true,
+     "speed": 4.2,
+     "script": false,
+     "probe": true,
+     "far": true,
+     "heading": 0,
+     "buffered": 0,
+     "refused": 0
+    },
+    {
+     "face": 1.19,
+     "grounded": true,
+     "speed": 4.2,
+     "script": false,
+     "probe": true,
+     "far": true,
+     "heading": 0,
+     "buffered": 0,
+     "refused": 0
+    },
+    {
+     "face": 0.79,
+     "grounded": true,
+     "speed": 4.2,
+     "script": false,
+     "probe": true,
+     "far": true,
+     "heading": 0.6,
+     "buffered": 0,
+     "refused": 0
+    },
+    {
+     "face": 1.15,
+     "grounded": true,
+     "speed": 4.2,
+     "script": false,
+     "probe": true,
+     "far": true,
+     "heading": 0.6,
+     "buffered": 0,
+     "refused": 0
+    }
+   ],
+   "list": [
+    {
+     "ang": 0,
+     "pressAt": 0.5,
+     "ok": true,
+     "refused": 0
+    },
+    {
+     "ang": 0,
+     "pressAt": 0.9,
+     "ok": true,
+     "refused": 0
+    },
+    {
+     "ang": 0.6,
+     "pressAt": 0.5,
+     "ok": true,
+     "refused": 0
+    },
+    {
+     "ang": 0.6,
+     "pressAt": 0.9,
+     "ok": true,
+     "refused": 0
+    }
+   ]
+  },
+  {
+   "name": "box 0.9 m",
+   "tries": 4,
+   "vaults": 4,
+   "climbs": 0,
+   "oldProbeOk": 4,
+   "atPress": [
+    {
+     "face": 0.77,
+     "grounded": true,
+     "speed": 4.2,
+     "script": false,
+     "probe": true,
+     "far": true,
+     "heading": 0,
+     "buffered": 0,
+     "refused": 0
+    },
+    {
+     "face": 1.19,
+     "grounded": true,
+     "speed": 4.2,
+     "script": false,
+     "probe": true,
+     "far": true,
+     "heading": 0,
+     "buffered": 0,
+     "refused": 0
+    },
+    {
+     "face": 0.79,
+     "grounded": true,
+     "speed": 4.2,
+     "script": false,
+     "probe": true,
+     "far": true,
+     "heading": 0.6,
+     "buffered": 0,
+     "refused": 0
+    },
+    {
+     "face": 1.14,
+     "grounded": true,
+     "speed": 4.2,
+     "script": false,
+     "probe": true,
+     "far": true,
+     "heading": 0.6,
+     "buffered": 0,
+     "refused": 0
+    }
+   ],
+   "list": [
+    {
+     "ang": 0,
+     "pressAt": 0.5,
+     "ok": true,
+     "refused": 0
+    },
+    {
+     "ang": 0,
+     "pressAt": 0.9,
+     "ok": true,
+     "refused": 0
+    },
+    {
+     "ang": 0.6,
+     "pressAt": 0.5,
+     "ok": true,
+     "refused": 0
+    },
+    {
+     "ang": 0.6,
+     "pressAt": 0.9,
+     "ok": true,
+     "refused": 0
+    }
+   ]
+  },
+  {
+   "name": "wall 1.15 m",
+   "tries": 4,
+   "vaults": 4,
+   "climbs": 0,
+   "oldProbeOk": 4,
+   "atPress": [
+    {
+     "face": 0.74,
+     "grounded": true,
+     "speed": 4.2,
+     "script": false,
+     "probe": true,
+     "far": true,
+     "heading": 0,
+     "buffered": 0,
+     "refused": 0
+    },
+    {
+     "face": 1.17,
+     "grounded": true,
+     "speed": 4.2,
+     "script": false,
+     "probe": true,
+     "far": true,
+     "heading": 0,
+     "buffered": 0,
+     "refused": 0
+    },
+    {
+     "face": 0.78,
+     "grounded": true,
+     "speed": 4.2,
+     "script": false,
+     "probe": true,
+     "far": true,
+     "heading": 0.6,
+     "buffered": 0,
+     "refused": 0
+    },
+    {
+     "face": 1.13,
+     "grounded": true,
+     "speed": 4.2,
+     "script": false,
+     "probe": true,
+     "far": true,
+     "heading": 0.6,
+     "buffered": 0,
+     "refused": 0
+    }
+   ],
+   "list": [
+    {
+     "ang": 0,
+     "pressAt": 0.5,
+     "ok": true,
+     "refused": 0
+    },
+    {
+     "ang": 0,
+     "pressAt": 0.9,
+     "ok": true,
+     "refused": 0
+    },
+    {
+     "ang": 0.6,
+     "pressAt": 0.5,
+     "ok": true,
+     "refused": 0
+    },
+    {
+     "ang": 0.6,
+     "pressAt": 0.9,
+     "ok": true,
+     "refused": 0
+    }
+   ]
+  },
+  {
+   "name": "fence 4 cm",
+   "tries": 4,
+   "vaults": 4,
+   "climbs": 0,
+   "oldProbeOk": 0,
+   "atPress": [
+    {
+     "face": 0.74,
+     "grounded": true,
+     "speed": 4.2,
+     "script": false,
+     "probe": true,
+     "far": true,
+     "heading": 0,
+     "buffered": 0,
+     "refused": 0
+    },
+    {
+     "face": 1.16,
+     "grounded": true,
+     "speed": 4.2,
+     "script": false,
+     "probe": true,
+     "far": true,
+     "heading": 0,
+     "buffered": 0,
+     "refused": 0
+    },
+    {
+     "face": 0.73,
+     "grounded": true,
+     "speed": 4.2,
+     "script": false,
+     "probe": true,
+     "far": true,
+     "heading": 0.6,
+     "buffered": 0,
+     "refused": 0
+    },
+    {
+     "face": 1.15,
+     "grounded": true,
+     "speed": 4.2,
+     "script": false,
+     "probe": true,
+     "far": true,
+     "heading": 0.6,
+     "buffered": 0,
+     "refused": 0
+    }
+   ],
+   "list": [
+    {
+     "ang": 0,
+     "pressAt": 0.5,
+     "ok": true,
+     "refused": 0
+    },
+    {
+     "ang": 0,
+     "pressAt": 0.9,
+     "ok": true,
+     "refused": 0
+    },
+    {
+     "ang": 0.6,
+     "pressAt": 0.5,
+     "ok": true,
+     "refused": 0
+    },
+    {
+     "ang": 0.6,
+     "pressAt": 0.9,
+     "ok": true,
+     "refused": 0
+    }
+   ]
+  },
+  {
+   "name": "railing (bars)",
+   "tries": 4,
+   "vaults": 4,
+   "climbs": 0,
+   "oldProbeOk": 0,
+   "atPress": [
+    {
+     "face": 0.73,
+     "grounded": true,
+     "speed": 4.2,
+     "script": false,
+     "probe": true,
+     "far": true,
+     "heading": 0,
+     "buffered": 0,
+     "refused": 0
+    },
+    {
+     "face": 1.15,
+     "grounded": true,
+     "speed": 4.2,
+     "script": false,
+     "probe": true,
+     "far": true,
+     "heading": 0,
+     "buffered": 0,
+     "refused": 0
+    },
+    {
+     "face": 0.8,
+     "grounded": true,
+     "speed": 4.2,
+     "script": false,
+     "probe": true,
+     "far": true,
+     "heading": 0.6,
+     "buffered": 0,
+     "refused": 0
+    },
+    {
+     "face": 1.15,
+     "grounded": true,
+     "speed": 4.2,
+     "script": false,
+     "probe": true,
+     "far": true,
+     "heading": 0.6,
+     "buffered": 0,
+     "refused": 0
+    }
+   ],
+   "list": [
+    {
+     "ang": 0,
+     "pressAt": 0.5,
+     "ok": true,
+     "refused": 0
+    },
+    {
+     "ang": 0,
+     "pressAt": 0.9,
+     "ok": true,
+     "refused": 0
+    },
+    {
+     "ang": 0.6,
+     "pressAt": 0.5,
+     "ok": true,
+     "refused": 0
+    },
+    {
+     "ang": 0.6,
+     "pressAt": 0.9,
+     "ok": true,
+     "refused": 0
+    }
+   ]
+  },
+  {
+   "name": "flat ground (expect 0)",
+   "tries": 4,
+   "vaults": 0
+  },
+  {
+   "name": "parked car side (expect no roof)",
+   "tries": 3,
+   "roof": 0,
+   "vaults": 0
+  }
+ ],
+ "summary": {
+  "curbRuns": 0,
+  "curbReached": 0,
+  "curbStuckSecs": 0,
+  "curbSlowSecs": 0,
+  "fellThroughFrames": 0,
+  "slideAlongSpeed": null,
+  "slideSnagFrames": 0,
+  "slideThrough": 0,
+  "cameraInsideFrames": 0,
+  "cameraWallBetweenFrames": 0,
+  "cameraFrames": 0,
+  "vault": "20/20",
+  "consoleErrors": 0
+ }
+}

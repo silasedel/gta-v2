@@ -1,0 +1,14 @@
+{
+  "set": "dbg",
+  "when": "2026-11-17T07:39:13.214Z",
+  "log": {
+    "helpers:eval": "helpers2 ok",
+    "spawn": "[[\"hydrant_b\",4,512,512,4,4194304,142.5,512,true],[\"hydrant_a\",6,512,512,6,6291456,118.3,512,true],[\"bin_wheel\",8,512,512,8,8388608,118.6,1024,true],[\"cart\",10,512,512,10,10485760,95.1,512,true],[\"bin_metal\",4,512,512,4,4194304,101,1024,true],[\"bench_wood\",4,512,512,4,4194304,123.9,1024,true],[\"upole_gear\",4,512,512,4,4194304,115.5,512,true],[\"mailbox_post\",8,512,512,8,8388608,150.5,512,true]]",
+    "close1:eval": "{\"owner\":\"dressing:31732\",\"items\":[[\"mailbox_post\",-857.4,4892.5,6],[\"cart\",-839.9,4893.1,5],[\"cart\",-839.4,4893.8,6]]}",
+    "close2:eval": "{\"owner\":\"dressing:31284\",\"items\":[[\"mailbox_post\",-803.6,4811.2,7],[\"bin_wheel\",-804.3,4805.8,3],[\"cart\",-804.1,4806.7,8]]}",
+    "close2": "glerr 0"
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

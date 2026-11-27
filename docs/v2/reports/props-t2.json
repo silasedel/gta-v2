@@ -1,0 +1,19 @@
+{
+  "set": "t2",
+  "when": "2026-11-17T07:35:19.980Z",
+  "log": {
+    "helpers:eval": "helpers2 ok",
+    "lot0:eval": "{\"owner\":\"house:map:13039\",\"items\":[[\"mailbox_post\",-860.6,4784,1]]}",
+    "lot1:eval": "{\"owner\":\"dressing:31732\",\"items\":[[\"mailbox_post\",-857.4,4892.5,6],[\"cart\",-839.9,4893.1,5],[\"cart\",-839.4,4893.8,6]]}",
+    "lot2:eval": "{\"owner\":\"dressing:31284\",\"items\":[[\"mailbox_post\",-803.6,4811.2,7],[\"bin_wheel\",-804.3,4805.8,3],[\"cart\",-804.1,4806.7,8]]}",
+    "lot3:eval": "{\"owner\":\"dressing:31505\",\"items\":[[\"mailbox_post\",-798.9,4839.3,3],[\"cart\",-799.2,4833.8,4],[\"cart\",-799.1,4834.7,3]]}",
+    "lot4:eval": "{\"owner\":\"house:map:13042\",\"items\":[[\"mailbox_post\",-798.3,4835.5,7],[\"cart\",-797.4,4839.2,4],[\"cart\",-797.3,4840.3,3]]}",
+    "push_setup:eval": "{\"rec\":[\"bin\",\"push\",-839.89,4893.15],\"car\":true,\"start\":[-831.7,4907.1],\"h\":-2.61}",
+    "push_go:eval": "{\"car\":[-831.7,4907.1],\"dist\":16.1}",
+    "push_a": "{\"items\":134,\"bodies\":81,\"awake\":2,\"knocked\":1,\"bent\":0,\"pushes\":26,\"syncMs\":0}",
+    "push_d": "{\"s\":{\"items\":134,\"bodies\":81,\"awake\":0,\"knocked\":1,\"bent\":0,\"pushes\":26,\"syncMs\":0.1},\"rec\":[-839.89,4893.77,true]}"
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

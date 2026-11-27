@@ -1,0 +1,21 @@
+{
+  "set": "k19",
+  "when": "2026-11-17T11:23:46.314Z",
+  "shots": {
+    "dump_n": {
+      "avgMs": 56.16,
+      "p95Ms": 91.9,
+      "calls": 764,
+      "tris": 7575635
+    },
+    "dump_s": {
+      "avgMs": 67.45,
+      "p95Ms": 104.6,
+      "calls": 903,
+      "tris": 7761234
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

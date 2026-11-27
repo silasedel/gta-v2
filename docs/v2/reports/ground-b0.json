@@ -1,0 +1,34 @@
+{
+  "set": "b0",
+  "when": "2026-11-17T14:29:17.097Z",
+  "shots": {
+    "shore_w": {
+      "avgMs": 32.6,
+      "calls": 822
+    },
+    "shore_air": {
+      "avgMs": 43.11,
+      "calls": 864
+    },
+    "shore_n": {
+      "avgMs": 26.85,
+      "calls": 652
+    },
+    "car_grass": {
+      "avgMs": 26.83,
+      "calls": 597
+    },
+    "car_grass_top": {
+      "avgMs": 29.82,
+      "calls": 386
+    },
+    "car_sand": {
+      "avgMs": 33.41,
+      "calls": 571
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico",
+    "EXC TypeError: Cannot read properties of undefined (reading 'isReady')\n    at http://127.0.0.1:5200/node_modules/.vite/deps/chunk-UG26MVNH.js?v=dfc89375:17609:25\n    at Set.forEach (<anonymous>)\n    at checkMaterialsReady (http://127.0.0.1:5200/node_modules/.vite/deps/chunk-UG26MVNH.js?v=dfc89375:17606:22)"
+  ]
+}

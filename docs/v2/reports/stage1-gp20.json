@@ -1,0 +1,39 @@
+{
+  "set": "gp20",
+  "when": "2026-11-17T12:59:57.548Z",
+  "runs": {
+    "default": {
+      "weedsA": {
+        "perf": {
+          "avgMs": 94.61,
+          "p50": 81.8,
+          "calls": 518,
+          "tris": 6424044,
+          "gm": {
+            "ms": 3.8,
+            "n": 102,
+            "cars": 57
+          }
+        },
+        "extra": "267"
+      },
+      "weeds": {
+        "perf": {
+          "avgMs": 91.07,
+          "p50": 49.4,
+          "calls": 520,
+          "tris": 8178760,
+          "gm": {
+            "ms": 2.8,
+            "n": 71,
+            "cars": 56
+          }
+        },
+        "extra": "[[385.7866084248432,-146.9520029202571,0.1944897223925793,0.9809045559500972],267]"
+      }
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

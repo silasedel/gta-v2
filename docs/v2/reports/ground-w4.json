@@ -1,0 +1,14 @@
+{
+  "set": "w4",
+  "when": "2026-11-17T22:31:10.965Z",
+  "shots": {
+    "beach_air": {
+      "avgMs": 55.94,
+      "calls": 907
+    },
+    "shore6_low": {
+      "avgMs": 62.19,
+      "calls": 787
+    }
+  }
+}

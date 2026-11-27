@@ -1,0 +1,130 @@
+{
+ "set": "a3",
+ "when": "2026-11-17T14:42:14.942Z",
+ "runs": {
+  "A": {
+   "bench_air": {
+    "avgMs": 33.24,
+    "p95Ms": 42.8,
+    "calls": 657,
+    "tris": 3883165
+   },
+   "palms_row": {
+    "avgMs": 32.64,
+    "p95Ms": 55.1,
+    "calls": 631,
+    "tris": 3795862
+   },
+   "palms_row_back": {
+    "avgMs": 42.63,
+    "p95Ms": 78.6,
+    "calls": 911,
+    "tris": 6383418
+   },
+   "trees_row": {
+    "avgMs": 26.67,
+    "p95Ms": 39.3,
+    "calls": 511,
+    "tris": 3598847
+   },
+   "b_poinciana": {
+    "avgMs": 36.16,
+    "p95Ms": 47.5,
+    "calls": 1099,
+    "tris": 4984337
+   },
+   "b_bush_round": {
+    "avgMs": 39.33,
+    "p95Ms": 54.3,
+    "calls": 788,
+    "tris": 4488539
+   },
+   "b_shade_tree": {
+    "avgMs": 34.82,
+    "p95Ms": 43.5,
+    "calls": 694,
+    "tris": 4513326
+   },
+   "b_royal_crown": {
+    "avgMs": 28.18,
+    "p95Ms": 39.8,
+    "calls": 552,
+    "tris": 3968775
+   },
+   "b_coconut_crown": {
+    "avgMs": 56.13,
+    "p95Ms": 139.2,
+    "calls": 602,
+    "tris": 3944847
+   },
+   "b_hibiscus": {
+    "avgMs": 22.49,
+    "p95Ms": 30.4,
+    "calls": 672,
+    "tris": 4410313
+   }
+  },
+  "B": {
+   "bench_air": {
+    "avgMs": 43.26,
+    "p95Ms": 139.3,
+    "calls": 607,
+    "tris": 3670511
+   },
+   "palms_row": {
+    "avgMs": 20.33,
+    "p95Ms": 29.6,
+    "calls": 613,
+    "tris": 3644472
+   },
+   "palms_row_back": {
+    "avgMs": 44.9,
+    "p95Ms": 135,
+    "calls": 869,
+    "tris": 6188900
+   },
+   "trees_row": {
+    "avgMs": 34,
+    "p95Ms": 74.2,
+    "calls": 509,
+    "tris": 3416962
+   },
+   "b_poinciana": {
+    "avgMs": 23.58,
+    "p95Ms": 28.8,
+    "calls": 1119,
+    "tris": 4775015
+   },
+   "b_bush_round": {
+    "avgMs": 30.93,
+    "p95Ms": 54.7,
+    "calls": 830,
+    "tris": 4457918
+   },
+   "b_shade_tree": {
+    "avgMs": 33.61,
+    "p95Ms": 57.4,
+    "calls": 730,
+    "tris": 4491191
+   },
+   "b_royal_crown": {
+    "avgMs": 24.65,
+    "p95Ms": 31.2,
+    "calls": 556,
+    "tris": 3851771
+   },
+   "b_coconut_crown": {
+    "avgMs": 25.45,
+    "p95Ms": 35.2,
+    "calls": 594,
+    "tris": 3788257
+   },
+   "b_hibiscus": {
+    "avgMs": 25.25,
+    "p95Ms": 32.4,
+    "calls": 677,
+    "tris": 4238304
+   }
+  }
+ }
+}

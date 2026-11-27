@@ -1,0 +1,100 @@
+{
+  "set": "final_dev",
+  "when": "2026-11-17T13:22:34.978Z",
+  "shots": {
+    "spawn": {
+      "avgMs": 36.68,
+      "p95Ms": 65.1,
+      "fps": 27.3,
+      "calls": 931,
+      "tris": 7148834,
+      "pr": 1,
+      "pos": [
+        -866.9,
+        0,
+        4832.2
+      ]
+    },
+    "deck": {
+      "avgMs": 34.21,
+      "p95Ms": 41.2,
+      "fps": 29.2,
+      "calls": 1038,
+      "tris": 7934415,
+      "pr": 1,
+      "pos": [
+        -866.1,
+        0,
+        4836.4
+      ]
+    },
+    "street": {
+      "avgMs": 43.06,
+      "p95Ms": 58.1,
+      "fps": 23.2,
+      "calls": 1104,
+      "tris": 8308731,
+      "pr": 1,
+      "pos": [
+        -866.1,
+        0,
+        4836.4
+      ]
+    },
+    "downtown": {
+      "avgMs": 23.16,
+      "p95Ms": 26.9,
+      "fps": 43.2,
+      "calls": 641,
+      "tris": 10000509,
+      "pr": 1,
+      "pos": [
+        407,
+        0.1,
+        -110
+      ]
+    },
+    "beach": {
+      "avgMs": 23.08,
+      "p95Ms": 74.4,
+      "fps": 43.3,
+      "calls": 356,
+      "tris": 4174730,
+      "pr": 1,
+      "pos": [
+        2398.5,
+        0,
+        660.3
+      ]
+    },
+    "glades": {
+      "avgMs": 16.67,
+      "p95Ms": 18.4,
+      "fps": 60,
+      "calls": 285,
+      "tris": 2804933,
+      "pr": 1,
+      "pos": [
+        -2200,
+        -1.4,
+        -1100
+      ]
+    },
+    "night": {
+      "avgMs": 24.72,
+      "p95Ms": 41.8,
+      "fps": 40.5,
+      "calls": 708,
+      "tris": 4946955,
+      "pr": 1,
+      "pos": [
+        -866.1,
+        0,
+        4836.4
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

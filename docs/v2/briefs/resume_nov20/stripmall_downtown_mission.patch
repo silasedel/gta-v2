@@ -1,0 +1,993 @@
+diff --git a/src/story/missions/intro2.escape.js b/src/story/missions/intro2.escape.js
+index e12cdcd18..1a5e93197 100644
+--- a/src/story/missions/intro2.escape.js
++++ b/src/story/missions/intro2.escape.js
+@@ -1,11 +1,17 @@
+-// Intro v2, step 3b (storyboard panel 6, ESCAPE): dusk, two stars, patrol cars outside the payday shop. Mari runs to
+-// the alley, climbs the fire escape, crosses three roofs (AC units, parapets, plank bridges over the gaps), goes down
+-// through the narrow stair house between two buildings, comes out in the service alley, loses the police in the
+-// streets (the stars drop) and heads back toward the coffee shop. Then intro2.arrest.
+-// The route (fire escape, planks, stair house, rooftop units) is built for this mission only and disposed with it:
+-// src/story/sets/robberyBlock.js buildEscapeRoute.
++// Intro v2, step 3b (storyboard panel 6, ESCAPE): dusk, two stars, patrol cars outside the payday shop. Mari runs up
++// the strip mall's west stair, along the second-floor walkway, up the steel roof stair at its east end, across the roof
++// (AC units, a pipe run), down the fire escape on the west side, loses the police under the overpass (the stars drop)
++// and heads back toward the coffee shop. Then intro2.arrest. (Downtown since Nov 21; the stairs and the fire escape are
++// the strip mall's own, src/world/stripmall/kit.js; the rooftop clutter is the mission's: robberyBlock buildEscapeRoute.)
+ import { defineMission } from '../runner.js';
+-import { buildEscapeRoute, dressRoute, spot, P } from '../sets/robberyBlock.js';
++import {
++  buildEscapeRoute,
++  dressRoute,
++  spot,
++  P,
++  ROOF_Y,
++  WALKWAY_Y,
++} from '../sets/robberyBlock.js';
+ import {
+   flashbackSetup,
+   arm,
+@@ -16,8 +22,8 @@ import {
+ } from './lib/intro2Robbery.js';
+ import { playMoment, clearShot } from '../moments.js';
+ 
+-const ROOF_A = 9.1;
+-const ROOF_C = 8.2;
++const ROOF_A = ROOF_Y;
++const ROOF_C = ROOF_Y;
+ 
+ // a block spot with a height (the objective ring floats on the roof)
+ const high = (name, y) => ({ ...spot(name), y });
+@@ -65,9 +71,11 @@ function slipperyTick(ctx) {
+     if (A.cuff) {
+       if (A.cuff.u) A.cuff.u.cuffing = false;
+       A.cuff = null;
+-      const sc = game.player.script;
+-      if (sc && (sc.surrender || sc.stun)) game.player.script = null;
+     }
++    // a taser hit is shrugged off too (downtown the walkway and the stairs are in the patrols' sight: a stun there once
++    // left her lying on the walkway for good)
++    const sc = game.player.script;
++    if (sc && (sc.surrender || sc.stun)) game.player.script = null;
+   };
+   game.updaters.push(tick);
+   ctx.track(tick, () => {
+@@ -151,9 +159,8 @@ export default defineMission({
+   title: 'Over the Rooftops',
+   giver: 'Mari',
+   intro: true,
+-  // out on the sidewalk facing east along it toward the alley (the camera behind her has the open sidewalk, not the
+-  // shop front)
+-  start: { marker: false, teleport: true, at: () => P(0.6, 8.4, Math.PI / 2) },
++  // out in the lot facing west along the walk toward the stair (the camera behind her has the open lot, not the shop front)
++  start: { marker: false, teleport: true, at: () => P(0.6, 8.4, -Math.PI / 2) },
+   end: { at: () => spot('cafeDoor') },
+   fail: {
+     leftArea: {
+@@ -171,25 +178,31 @@ export default defineMission({
+     await scene(ctx);
+     if (fromStep < 4) {
+       alarm(ctx);
+-      await policeCar(ctx, 'cop1', -6, 12.2, Math.PI / 2 - 0.25);
++      await policeCar(ctx, 'cop1', -3, 14.2, Math.PI / 2 - 0.25);
+       await policeCar(ctx, 'cop2', 15, 13.8, -Math.PI / 2);
+     }
+   },
+   steps: [
+     {
+       id: 'fireEscape',
+-      text: 'Climb the fire escape in the alley.',
++      text: 'Get up on the roof.',
+       enter(ctx) {
+-        ctx.say('Police', 'She’s running! East side!', 2200);
++        ctx.say('Police', 'She’s running! West side!', 2200);
+       },
+       trigger: (ctx) =>
+         above(ctx, ROOF_A - 0.6) && ctx.dist(spot('roofTop')) < 5,
+-      waypoint: () => spot('stairFoot'),
++      // up the west stair, east along the walkway, up the roof stair at its far end
++      waypoint: (ctx) => {
++        const y = ctx.game.player.position.y;
++        if (y > WALKWAY_Y + 1.5) return high('roofTop', ROOF_A);
++        if (y > WALKWAY_Y - 0.6) return high('roofStairFoot', WALKWAY_Y);
++        return spot('stairFoot');
++      },
+       auto: (ctx) => hop(ctx, 'roofTop', ROOF_A + 0.15),
+     },
+     {
+       id: 'roofs',
+-      text: 'Cross the rooftops.',
++      text: 'Cross the roof.',
+       checkpoint: { at: () => high('roofTop', ROOF_A + 0.1) },
+       async enter(ctx) {
+         if (roofFilmed) return;
+@@ -198,36 +211,19 @@ export default defineMission({
+       },
+       trigger: (ctx) =>
+         above(ctx, ROOF_C - 0.6) && ctx.dist(spot('roof3')) < 3.2,
+-      waypoint: (ctx) => {
+-        // the next roof along: No. 5955, the plank, No. 5957, the plank, No. 5956
+-        const pp = ctx.game.player.position;
+-        const onFirst =
+-          pp.y > ROOF_A - 0.4 &&
+-          ctx.dist(spot('roof1')) < 20 &&
+-          ctx.data.leg !== 2;
+-        if (onFirst && ctx.dist(spot('roof1')) > 2.5)
+-          return high('roof1', ROOF_A);
+-        ctx.data.leg =
+-          ctx.dist(spot('roof2')) < 3 || ctx.data.leg === 2 ? 2 : 1;
+-        return ctx.data.leg === 2 ? high('roof3', ROOF_C) : high('roof2', 7.4);
+-      },
+-      // across the planks in two hops: the middle roof, then the last one
+-      auto(ctx) {
+-        if (ctx.dist(spot('roof2')) > 3 && ctx.data.leg !== 2) {
+-          hop(ctx, 'roof2', 7.55);
+-          ctx.data.leg = 2;
+-        } else {
+-          hop(ctx, 'roof3', ROOF_C + 0.15);
+-        }
+-      },
++      waypoint: (ctx) =>
++        ctx.dist(spot('roof1')) > 2.5 && ctx.data.leg !== 2
++          ? high('roof1', ROOF_A)
++          : ((ctx.data.leg = 2), high('roof3', ROOF_C)),
++      auto: (ctx) => hop(ctx, 'roof3', ROOF_C + 0.15),
+     },
+     {
+       id: 'roofDoor',
+-      text: 'Take the roof door down.',
++      text: 'Get on the fire escape.',
+       trigger: (ctx) =>
+         above(ctx, ROOF_C - 0.6) && ctx.dist(spot('bulkhead')) < 1.8,
+       waypoint: () => high('bulkhead', ROOF_C),
+-      // the door sits between the stair house's walls: a full-size ring cut through them
++      // the fire escape's top landing, past the west eave
+       ringRadius: 1.0,
+       auto: (ctx) => hop(ctx, 'bulkhead', ROOF_C + 0.15),
+     },
+@@ -241,7 +237,7 @@ export default defineMission({
+     },
+     {
+       id: 'lose',
+-      text: 'Lose the police.',
++      text: 'Lose the police under the overpass.',
+       checkpoint: { at: () => spot('towerOut') },
+       enter(ctx) {
+         ctx.data.unseen = 0;
+@@ -250,8 +246,8 @@ export default defineMission({
+       },
+       onTick: searchTick,
+       until: (ctx) => (ctx.game.wanted?.level || 0) === 0,
+-      waypoint: false,
+-      // out of sight down the alley toward Euclid Ave; the search runs its own course (searchTick)
++      waypoint: () => spot('alleyEast'), // up the cross street under the overpass, out of the patrols' sight
++      // out of sight under the overpass; the search runs its own course (searchTick)
+       auto(ctx) {
+         if (ctx.dist(spot('alleyEast')) > 4) hop(ctx, 'alleyEast', null);
+       },
+diff --git a/src/story/missions/intro2.robbery.js b/src/story/missions/intro2.robbery.js
+index fae754139..79f3654a1 100644
+--- a/src/story/missions/intro2.robbery.js
++++ b/src/story/missions/intro2.robbery.js
+@@ -472,7 +472,7 @@ export default defineMission({
+       async enter(ctx) {
+         alarm(ctx);
+         ctx.say(CASHIER, 'Help! She’s got the money!', 2200);
+-        await policeCar(ctx, 'cop1', -6, 12.2, Math.PI / 2 - 0.25);
++        await policeCar(ctx, 'cop1', -3, 14.2, Math.PI / 2 - 0.25);
+         await policeCar(ctx, 'cop2', 15, 13.8, -Math.PI / 2);
+       },
+       trigger: {
+diff --git a/src/story/missions/lib/intro2Robbery.js b/src/story/missions/lib/intro2Robbery.js
+index b5c517a73..f789faf55 100644
+--- a/src/story/missions/lib/intro2Robbery.js
++++ b/src/story/missions/lib/intro2Robbery.js
+@@ -19,8 +19,6 @@ import {
+   storeBuilt,
+   findStore,
+   dressShop,
+-  dressCafe,
+-  buildCafeAwning,
+ } from '../../sets/robberyBlock.js';
+ import {
+   makeCashBag,
+@@ -166,14 +164,7 @@ export async function dressBlock(ctx, o = { cafe: true, shop: false }) {
+   const game = ctx.game;
+   const jobs = [];
+   shopfrontLight(ctx);
+-  if (o.cafe) {
+-    const cafe = findStore(game, CAFE_LOT);
+-    if (cafe) {
+-      const aw = buildCafeAwning(game, cafe);
+-      ctx.track(aw, () => aw.dispose());
+-    }
+-    jobs.push(dressCafe(game).then((d) => ctx.track(d, () => d.dispose())));
+-  }
++  // (the cafe's red awning, sign and tables are its building's own now: src/world/stripmall/cafe.js)
+   if (o.shop) {
+     jobs.push(
+       dressShop(game, findStore(game, SHOP_LOT)).then((d) =>
+diff --git a/src/story/sets/robberyBlock.js b/src/story/sets/robberyBlock.js
+index 3c03d6412..5940be5aa 100644
+--- a/src/story/sets/robberyBlock.js
++++ b/src/story/sets/robberyBlock.js
+@@ -1,24 +1,30 @@
+-// The robbery block of the intro v2 flashback (storyboard panels 5-7): 21st St between Washington Ave and Euclid Ave,
+-// Miami Beach. MoneyShift Payday Loans (storefront 882, types/payday.js) on the north side, Cafe Colada with the red CAFE
+-// awning (storefront 1028, types/robberyCafe.js) straight across the street, low flat-roofed walk-ups all round.
++// The robbery block of the intro v2 flashback (storyboard panels 5-7), downtown on NE 2nd Ave (Nov 21, user: "the money
++// robbery scene should be placed more like downtown ... a huge overpass bridge type scenario"). MoneyShift Payday Loans
++// (storefront 1418, types/payday.js) in the strip mall on the north side (src/world/stripmall, site 'moneyshift'), Cafe
++// Cubano with the red awning (storefront 1408, types/robberyCafe.js, the one-story cafe of src/world/stripmall/cafe.js)
++// straight across the street, the elevated highway (the strip mall's overpass set piece) over the cross street just
++// past the strip mall's west end.
+ //
+-// The escape route (panel 6) is built here for the escape mission only and disposed with it:
+-//   payday door -> east along the sidewalk -> steel fire escape up the alley wall of No. 5955 (9.1 m roof)
+-//   -> across that roof -> plank bridge down to No. 5957 (7.4 m) -> plank bridge up to No. 5956 (8.2 m)
+-//   -> roof door of the narrow stair house filling the alley between No. 5954 and No. 5956 -> stairs down inside it
+-//   -> street door into the service alley -> east to Euclid Ave -> streets -> back to the cafe.
+-// Every stair flight is 34-37 degrees (the player climbs up to 50, slides from 40), every walkway at least 0.9 m wide.
++// The escape route (panel 6) runs over the strip mall itself (its stairs are permanent, part of the building):
++//   payday door -> west along the walk -> the concrete-and-steel stair up the west side wall -> along the second-floor
++//   walkway -> the steel roof stair at its east end -> catwalk over the mansard -> across the roof -> catwalk over the
++//   west mansard -> fire escape (two flights) down the west side into the yard -> under the overpass -> back to the cafe.
++// Every stair flight is 33-36 degrees (the player climbs up to 50, slides from 40), every walkway at least 0.9 m wide.
++// The mission adds only the rooftop clutter (AC units, vents) it is played around: buildEscapeRoute.
+ //
+-// Positions use the block frame: origin = the payday shop's center, heading = the block's facing (0.0995 rad, the
+-// buildings are turned 5.7 degrees off the grid). u = meters east along 21st St, v = meters toward the street (south).
++// Positions use the block frame: origin = the payday shop's center, heading = the shop's facing. u = meters along the
++// facade (east, toward the roof stair), v = meters toward the street.
+ import * as THREE from 'three';
+ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+ 
+-export const SHOP_LOT = 882;
+-export const CAFE_LOT = 1028;
++export const SHOP_LOT = 1418;
++export const CAFE_LOT = 1408;
+ 
+-export const FRAME = { x: 2416.4, z: -769.9, heading: 0.0995 };
++export const FRAME = { x: 507.71, z: -534.37, heading: -1.676 };
++// the strip mall's roof deck (kit.js: wallTop 7.15 + 0.2 + mansard rise 1.5) and second-floor walkway
++export const ROOF_Y = 8.85;
++export const WALKWAY_Y = 4.25;
+ const COS = Math.cos(FRAME.heading);
+ const SIN = Math.sin(FRAME.heading);
+ 
+@@ -41,22 +47,21 @@ export const FACE = {
+ 
+ // the places the missions use (block frame; P() turns them into world points)
+ export const SPOTS = {
+-  cafeDoor: [0.2, 25.4, Math.PI], // on the cafe's sidewalk, facing the street (north)
+-  cafeTable: [-2.6, 24.6, Math.PI],
+-  shopDoorOut: [0, 6.6, Math.PI], // sidewalk outside the payday shop, facing the door
+-  street: [4, 15], // middle of 21st St in front of the shop
+-  alleyA: [11.8, 6.2], // mouth of the alley the fire escape stands in
+-  stairFoot: [13.5, 4.6],
+-  roofTop: [17.5, 3.6], // on the roof of No. 5955 by the fire escape
+-  roof1: [30, 0], // east side of that roof, at the first plank
+-  roof2: [47, -2.5], // on No. 5957
+-  roof3: [44, -12.5], // on No. 5956
+-  bulkhead: [39.6, -10.5], // in front of the stair house's roof door
+-  towerFoot: [34.7, -11.6], // inside, at the foot of the stairs
+-  towerOut: [34.7, -7.6], // in the service alley outside the stair house's street door
+-  alleyEast: [60, -7.4], // alley mouth on Euclid Ave
+-  euclid: [66, 2],
+-  loop: [66, 26], // Euclid Ave at 21st St, south corner
++  cafeDoor: [0.4, 24.4, Math.PI], // on the cafe's sidewalk under its awning, facing the street (north)
++  cafeTable: [-3.0, 22.8, Math.PI],
++  shopDoorOut: [0, 6.6, Math.PI], // on the curb-cut landing outside the payday shop, facing the door
++  street: [4, 15], // middle of NE 2nd Ave in front of the shop
++  stairFoot: [-9.7, -2.4], // foot of the strip mall's west stair
++  landing: [-9.7, 6.0], // its top landing, at the walkway's west end
++  roofStairFoot: [10.4, 6.0], // the landing at the walkway's east end, foot of the roof stair
++  roofTop: [7.6, -2.4], // on the roof deck, off the roof stair's catwalk
++  roof1: [0, -6], // the middle of the roof
++  roof2: [-5, -10],
++  roof3: [-7.6, -8.45], // the west edge of the roof, at the catwalk to the fire escape
++  bulkhead: [-11.0, -8.6], // the fire escape's top landing (past the west eave)
++  towerOut: [-11.7, -8.0], // in the side yard at the foot of the fire escape
++  alleyEast: [-21.5, -46], // up the cross street under the overpass, out of sight of the patrol cars
++  underpass: [-21.5, 14], // under the overpass where it crosses NE 2nd Ave
+ };
+ 
+ export function spot(name) {
+@@ -422,150 +427,6 @@ function materials() {
+ }
+ 
+ // ---------------------------------------------------------------- pieces
+-// a straight stair flight from (u, v0, y0) to (u, v1, y1): treads, stringers, handrails, one ramp collider under it
+-function flight(kit, M, u, w, v0, y0, v1, y1, o = {}) {
+-  const run = Math.abs(v1 - v0);
+-  const rise = y1 - y0;
+-  const dir = Math.sign(v1 - v0);
+-  const n = Math.max(2, Math.round(Math.abs(rise) / 0.19));
+-  const len = Math.sqrt(run * run + rise * rise);
+-  // pitch about u: a box's local +z runs along +v; climbing toward +v means a negative pitch
+-  const pitch = -Math.atan2(rise, run) * dir;
+-  const vm = (v0 + v1) / 2;
+-  const ym = (y0 + y1) / 2;
+-  for (let i = 0; i < n; i++) {
+-    const t = (i + 0.5) / n;
+-    const tv = v0 + (v1 - v0) * t;
+-    const ty = y0 + rise * ((i + 1) / n);
+-    kit.box(M.grate, u, ty - 0.02, tv, w - 0.08, 0.035, (run / n) * 1.05);
+-  }
+-  for (const s of [-1, 1]) {
+-    kit.box(M.steel, u + s * (w / 2 - 0.03), ym - 0.08, vm, 0.05, 0.22, len, {
+-      pitch,
+-    });
+-    if (
+-      o.rails !== false &&
+-      (o.rails === undefined || o.rails === s || o.rails === 2)
+-    ) {
+-      kit.box(M.steel, u + s * (w / 2 - 0.02), ym + 0.95, vm, 0.04, 0.04, len, {
+-        pitch,
+-      });
+-      for (let k = 0; k <= 3; k++) {
+-        const t = k / 3;
+-        kit.box(
+-          M.steel,
+-          u + s * (w / 2 - 0.02),
+-          y0 + rise * t + 0.48,
+-          v0 + (v1 - v0) * t,
+-          0.03,
+-          0.95,
+-          0.03,
+-        );
+-      }
+-    }
+-  }
+-  // the walking surface: one thin ramp slab just under the tread tops
+-  kit.collider(u, ym - 0.06, vm, w, 0.12, len + 0.1, {
+-    pitch,
+-    surface: 'metal',
+-  });
+-}
+-
+-// a flat platform (landing, walkway) with an optional rail along some edges
+-function landing(kit, M, u0, u1, v0, v1, y, o = {}) {
+-  const u = (u0 + u1) / 2;
+-  const v = (v0 + v1) / 2;
+-  kit.box(M.grate, u, y - 0.03, v, u1 - u0, 0.06, v1 - v0, {
+-    collide: true,
+-    surface: 'metal',
+-  });
+-  kit.box(M.steel, u, y - 0.12, v, u1 - u0, 0.1, 0.06);
+-  for (const e of o.rails || []) {
+-    const along = e === 'u0' || e === 'u1';
+-    const eu = e === 'u0' ? u0 : e === 'u1' ? u1 : u;
+-    const ev = e === 'v0' ? v0 : e === 'v1' ? v1 : v;
+-    const w = along ? 0.04 : u1 - u0;
+-    const d = along ? v1 - v0 : 0.04;
+-    kit.box(M.steel, eu, y + 1.0, ev, w, 0.04, d);
+-    kit.box(M.steel, eu, y + 0.5, ev, w, 0.03, d);
+-    kit.collider(eu, y + 0.55, ev, Math.max(w, 0.08), 1.1, Math.max(d, 0.08));
+-    const n = Math.max(1, Math.round((along ? d : w) / 1.2));
+-    for (let k = 0; k <= n; k++) {
+-      const t = k / n;
+-      const pu = along ? eu : u0 + (u1 - u0) * t;
+-      const pv = along ? v0 + (v1 - v0) * t : ev;
+-      kit.box(M.steel, pu, y + 0.5, pv, 0.04, 1.0, 0.04);
+-    }
+-  }
+-}
+-
+-// a scaffold plank bridge between two roofs (two boards side by side, cleats, a ramp collider)
+-function plankBridge(kit, M, a, b) {
+-  const du = b[0] - a[0];
+-  const dv = b[1] - a[1];
+-  const dy = b[2] - a[2];
+-  const flat = Math.sqrt(du * du + dv * dv);
+-  const len = Math.sqrt(flat * flat + dy * dy);
+-  const yaw = Math.atan2(du, dv);
+-  const pitch = -Math.atan2(dy, flat);
+-  const um = (a[0] + b[0]) / 2;
+-  const vm = (a[1] + b[1]) / 2;
+-  const ym = (a[2] + b[2]) / 2 + 0.05;
+-  const cu = Math.cos(yaw);
+-  const cv = -Math.sin(yaw);
+-  for (const s of [-0.24, 0.24]) {
+-    kit.box(M.plank, um + cu * s, ym, vm + cv * s, 0.46, 0.05, len, {
+-      yaw,
+-      pitch,
+-    });
+-  }
+-  for (let k = 0; k < 4; k++) {
+-    const t = 0.15 + (k / 3) * 0.7;
+-    kit.box(
+-      M.plank,
+-      a[0] + du * t,
+-      a[2] + dy * t + 0.09,
+-      a[1] + dv * t,
+-      0.9,
+-      0.03,
+-      0.06,
+-      {
+-        yaw,
+-        pitch,
+-      },
+-    );
+-  }
+-  kit.collider(um, ym - 0.02, vm, 0.95, 0.1, len + 0.6, {
+-    yaw,
+-    pitch,
+-    surface: 'wood',
+-  });
+-}
+-
+-// a flat irregular patch (puddle, tar patch) lying on a surface at height y; r = mean radius (m)
+-function blob(kit, mat, u, v, y, r, seed = 1, stretch = 1) {
+-  let k = seed * 9301 + 49297;
+-  const rnd = () => {
+-    k = (k * 9301 + 49297) % 233280;
+-    return k / 233280;
+-  };
+-  const shape = new THREE.Shape();
+-  const n = 14;
+-  for (let i = 0; i <= n; i++) {
+-    const a = (i / n) * Math.PI * 2;
+-    const rr = r * (0.7 + rnd() * 0.45);
+-    const x = Math.cos(a) * rr * stretch;
+-    const z = Math.sin(a) * rr;
+-    if (i === 0) shape.moveTo(x, z);
+-    else shape.lineTo(x, z);
+-  }
+-  const g = new THREE.ShapeGeometry(shape, 2);
+-  g.rotateX(Math.PI / 2);
+-  kit.add(mat, g, u, y + 0.012, v, { yaw: rnd() * Math.PI });
+-}
+-
+-// a rooftop AC condenser: rounded enamel cabinet with louvered sides, a round fan grille on top, rubber feet on a
+-// galvanized curb, the refrigerant lines running off into the roof; collider for the cabinet
+ function acUnit(kit, M, u, v, y, ry = 0) {
+   const body = new RoundedBoxGeometry(1.1, 0.9, 0.8, 3, 0.05);
+   kit.add(M.acBody, body, u, y + 0.53, v, { yaw: ry });
+@@ -610,297 +471,21 @@ export function buildEscapeRoute(game) {
+   const kit = makeKit(game);
+   const group = new THREE.Group();
+   group.name = 'intro2:escapeRoute';
+-  const g0 = 0.15; // sidewalk / alley level
+-
+-  // 1. fire escape on the west wall of No. 5955 (alley u 9.34 .. 14.29): two flights and a walkway to the roof
+-  const roofA = 9.1;
+-  const mid = (g0 + roofA) / 2;
+-  flight(kit, M, 13.6, 1.15, 4.4, g0, -1.6, mid, { rails: -1 });
+-  landing(kit, M, 11.3, 14.2, -2.9, -1.6, mid, { rails: ['u0', 'v0'] });
+-  flight(kit, M, 12.0, 1.15, -1.6, mid, 4.4, roofA, { rails: -1 });
+-  landing(kit, M, 11.3, 12.6, 4.4, 5.3, roofA, { rails: ['u0', 'v1'] });
+-  landing(kit, M, 12.6, 14.6, 3.3, 5.3, roofA, { rails: ['v1'] });
+-  // wall brackets that carry it
+-  for (const v of [-2.2, 1.0, 4.8]) {
+-    kit.box(M.steel, 14.1, mid - 0.4, v, 0.3, 0.08, 0.08);
+-    kit.box(M.steel, 14.1, roofA - 0.4, v, 0.3, 0.08, 0.08);
+-  }
+-  // a drop ladder hanging from the first landing (look only)
+-  kit.box(M.steel, 11.5, mid - 1.6, -2.3, 0.04, 2.6, 0.04);
+-  kit.box(M.steel, 11.5, mid - 1.6, -2.8, 0.04, 2.6, 0.04);
+-
+-  // 2. rooftop clutter on the route (AC units the player runs between) and the plank bridges
+-  acUnit(kit, M, 20.5, -2.6, roofA, 0.2);
+-  acUnit(kit, M, 26.0, 2.2, roofA, -0.1);
+-  acUnit(kit, M, 29.0, -3.4, roofA, 0);
+-  const roofB = 7.4;
+-  const roofC = 8.2;
+-  plankBridge(kit, M, [32.6, 0.2, roofA], [39.0, 0.2, roofB]);
+-  acUnit(kit, M, 44.0, 2.4, roofB, 0.3);
+-  acUnit(kit, M, 52.0, -1.0, roofB, 0);
+-  plankBridge(kit, M, [47.0, -4.2, roofB], [47.0, -10.4, roofC]);
+-  acUnit(kit, M, 50.5, -15.0, roofC, 0.1);
+-  // the roofs held the afternoon rain: puddles in the low spots, tar patches over old cracks
+-  const wet = [
+-    [22.5, 1.0, roofA, 1.1],
+-    [27.5, -1.6, roofA, 0.7],
+-    [31.0, 2.6, roofA, 0.9],
+-    [42.0, -1.0, roofB, 1.2],
+-    [49.5, 2.8, roofB, 0.6],
+-    [46.0, -14.0, roofC, 0.9],
+-    [41.5, -16.5, roofC, 0.6],
+-  ];
+-  wet.forEach(([u, v, y, r], i) => blob(kit, M.puddle, u, v, y, r, i + 3, 1.4));
+-  const patches = [
+-    [18.5, -1.5, roofA, 0.8],
+-    [24.0, 3.2, roofA, 0.6],
+-    [53.5, 1.5, roofB, 0.9],
+-    [44.5, -17.0, roofC, 0.7],
+-  ];
+-  patches.forEach(([u, v, y, r], i) =>
+-    blob(kit, M.tar, u, v, y, r, i + 11, 2.2),
+-  );
+-  // the alleys: puddles on the broken concrete
+-  for (const [u, v, r] of [
+-    [11.8, 2.5, 0.8],
+-    [10.4, -3.6, 0.6],
+-    [40.0, -7.2, 0.9],
+-    [52.0, -6.8, 0.7],
+-  ]) {
+-    blob(kit, M.puddle, u, v, g0, r, Math.round(u * 7), 1.6);
+-  }
+-
+-  // 3. the stair house filling the alley between No. 5954 and No. 5956 (u 33.4 .. 38.25, v -19.39 .. -9.72)
+-  const T = { u0: 33.4, u1: 38.25, v0: -19.39, v1: -9.72, top: roofC };
+-  const wt = 0.22;
+-  const wallH = T.top - g0;
+-  const wy = g0 + wallH / 2;
+-  // south wall (street door at u 34.0 .. 35.4, 2.1 m high)
+-  const dU0 = 34.0;
+-  const dU1 = 35.4;
+-  const doorH = 2.15;
+-  kit.box(M.wall, (T.u0 + dU0) / 2, wy, T.v1 - wt / 2, dU0 - T.u0, wallH, wt, {
++  // the stairs, walkway, roof stair, catwalks and fire escape are the strip mall's own (src/world/stripmall/kit.js);
++  // the mission adds the rooftop clutter she runs between: AC units on curbs and a pipe run to step over
++  const y = ROOF_Y;
++  acUnit(kit, M, 4.6, -5.4, y, 0.2);
++  acUnit(kit, M, 0.8, -8.2, y, -0.1);
++  acUnit(kit, M, -2.6, -4.2, y, 0);
++  acUnit(kit, M, 1.6, -13.0, y, 0.3);
++  acUnit(kit, M, -5.8, -12.4, y, 0);
++  kit.box(M.steel, -1.0, y + 0.18, -10.6, 7.5, 0.12, 0.12, {
+     collide: true,
++    surface: 'metal',
+   });
+-  kit.box(M.wall, (dU1 + T.u1) / 2, wy, T.v1 - wt / 2, T.u1 - dU1, wallH, wt, {
+-    collide: true,
+-  });
+-  kit.box(
+-    M.wall,
+-    (dU0 + dU1) / 2,
+-    (g0 + doorH + T.top) / 2,
+-    T.v1 - wt / 2,
+-    dU1 - dU0,
+-    T.top - g0 - doorH,
+-    wt,
+-    { collide: true },
+-  );
+-  // north wall, east and west walls (the neighbors' walls are right behind them)
+-  kit.box(
+-    M.wall,
+-    (T.u0 + T.u1) / 2,
+-    wy,
+-    T.v0 + wt / 2,
+-    T.u1 - T.u0,
+-    wallH,
+-    wt,
+-    { collide: true },
+-  );
+-  kit.box(
+-    M.inner,
+-    T.u0 + wt / 2,
+-    wy,
+-    (T.v0 + T.v1) / 2,
+-    wt,
+-    wallH,
+-    T.v1 - T.v0,
+-    { collide: true },
+-  );
+-  kit.box(
+-    M.inner,
+-    T.u1 - wt / 2,
+-    wy,
+-    (T.v0 + T.v1) / 2,
+-    wt,
+-    wallH,
+-    T.v1 - T.v0,
+-    { collide: true },
+-  );
+-  // the open street door leaf, a light over it, a small sign
+-  kit.box(M.door, dU0 + 0.05, g0 + doorH / 2, T.v1 + 0.45, 0.05, doorH, 0.9);
+-  kit.box(
+-    M.dark,
+-    (dU0 + dU1) / 2,
+-    g0 + doorH + 0.05,
+-    T.v1 + 0.01,
+-    dU1 - dU0 + 0.2,
+-    0.1,
+-    0.06,
+-  );
+-  kit.box(
+-    M.bulb,
+-    (dU0 + dU1) / 2,
+-    g0 + doorH + 0.35,
+-    T.v1 + 0.08,
+-    0.16,
+-    0.1,
+-    0.08,
+-  );
+-  // street-side windows (dark glass, one per floor)
+-  for (const y of [3.6, 6.3]) {
+-    kit.box(M.glass, 36.8, y, T.v1 + 0.005, 0.9, 1.1, 0.02);
+-    kit.box(M.steel, 36.8, y - 0.6, T.v1 + 0.04, 1.0, 0.05, 0.08);
+-  }
+-  // stairs inside: F1 from the roof door down to a landing at mid height, F2 down to the street door
+-  const tMid = (g0 + T.top) / 2;
+-  const fU1 = 37.35; // F1 along the east wall
+-  const fU2 = 34.7; // F2 along the west wall, ends at the street door
+-  flight(kit, M, fU1, 1.25, -11.2, T.top, -17.2, tMid, { rails: -1 });
+-  landing(kit, M, T.u0 + wt, T.u1 - wt, -19.17, -17.2, tMid, {});
+-  flight(kit, M, fU2, 1.25, -17.2, tMid, -11.2, g0, { rails: 1 });
+-  // the floor under the stairs (concrete) and a rail between the flights
+-  kit.box(
+-    M.inner,
+-    (T.u0 + T.u1) / 2,
+-    g0 - 0.04,
+-    (T.v0 + T.v1) / 2,
+-    T.u1 - T.u0,
+-    0.08,
+-    T.v1 - T.v0,
+-  );
+-  // roof slab with the stair opening over F1 (u fU1 +- 0.7, v -9.94 .. -17.2)
+-  const oU0 = fU1 - 0.7;
+-  const oV0 = -17.2;
+-  const slabY = T.top - 0.1;
+-  kit.box(
+-    M.roof,
+-    (T.u0 + oU0) / 2,
+-    slabY,
+-    (T.v0 + T.v1) / 2,
+-    oU0 - T.u0,
+-    0.2,
+-    T.v1 - T.v0,
+-    {
+-      collide: true,
+-    },
+-  );
+-  kit.box(
+-    M.roof,
+-    (oU0 + T.u1) / 2,
+-    slabY,
+-    (T.v0 + oV0) / 2,
+-    T.u1 - oU0,
+-    0.2,
+-    oV0 - T.v0,
+-    {
+-      collide: true,
+-    },
+-  );
+-  // the roof bulkhead (stair house on the roof) around the opening, its door facing east toward No. 5956
+-  const bH = 2.4;
+-  const bY = T.top + bH / 2;
+-  const bU0 = oU0 - 0.15;
+-  const bV0 = oV0 - 0.15;
+-  const bV1 = T.v1;
+-  const bdV0 = -11.4; // door in the east face, v -11.4 .. -10.2
+-  const bdV1 = -10.2;
+-  kit.box(M.wall, bU0, bY, (bV0 + bV1) / 2, wt, bH, bV1 - bV0, {
+-    collide: true,
+-  });
+-  kit.box(M.wall, (bU0 + T.u1) / 2, bY, bV0, T.u1 - bU0, bH, wt, {
+-    collide: true,
+-  });
+-  kit.box(M.wall, (bU0 + T.u1) / 2, bY, bV1 - wt / 2, T.u1 - bU0, bH, wt, {
+-    collide: true,
+-  });
+-  kit.box(M.wall, T.u1, bY, (bV0 + bdV0) / 2, wt, bH, bdV0 - bV0, {
+-    collide: true,
+-  });
+-  kit.box(M.wall, T.u1, bY, (bdV1 + bV1) / 2, wt, bH, bV1 - bdV1, {
+-    collide: true,
+-  });
+-  kit.box(
+-    M.wall,
+-    T.u1,
+-    T.top + 2.2 + (bH - 2.2) / 2,
+-    (bdV0 + bdV1) / 2,
+-    wt,
+-    bH - 2.2,
+-    bdV1 - bdV0,
+-  );
+-  kit.box(
+-    M.roof,
+-    (bU0 + T.u1) / 2,
+-    T.top + bH + 0.08,
+-    (bV0 + bV1) / 2,
+-    T.u1 - bU0 + 0.3,
+-    0.16,
+-    bV1 - bV0 + 0.3,
+-  );
+-  kit.box(M.door, T.u1 + 0.5, T.top + 1.05, bdV0 + 0.05, 0.9, 2.1, 0.05, {
+-    yaw: 0.6,
+-  });
+-  kit.box(M.bulb, T.u1 + 0.15, T.top + 2.3, (bdV0 + bdV1) / 2, 0.08, 0.1, 0.16);
+-  // bulkhead details: a sheet-metal hood over the door, a rounded coping round the roof edge, a vent stack with its
+-  // rain cap and a conduit run down to a meter box beside the door
+-  const bulk = (u0, u1, v0, v1) => [
+-    (u0 + u1) / 2,
+-    (v0 + v1) / 2,
+-    u1 - u0,
+-    v1 - v0,
+-  ];
+-  const rb = (mat, u, y, v, w, h, d, r) =>
+-    kit.add(mat, new RoundedBoxGeometry(w, h, d, 3, r), u, y, v);
+-  rb(
+-    M.steel,
+-    T.u1 + 0.32,
+-    T.top + 2.28,
+-    (bdV0 + bdV1) / 2,
+-    0.6,
+-    0.05,
+-    bdV1 - bdV0 + 0.5,
+-    0.02,
+-  );
+-  {
+-    const [cu, cv, cw, cd] = bulk(
+-      bU0 - 0.18,
+-      T.u1 + 0.18,
+-      bV0 - 0.18,
+-      bV1 + 0.18,
+-    );
+-    for (const [u, v, w, d] of [
+-      [cu, bV0 - 0.13, cw, 0.1],
+-      [cu, bV1 + 0.13, cw, 0.1],
+-      [bU0 - 0.13, cv, 0.1, cd],
+-      [T.u1 + 0.13, cv, 0.1, cd],
+-    ]) {
+-      rb(M.steel, u, T.top + bH + 0.12, v, w, 0.12, d, 0.03);
+-    }
+-  }
+-  const vent = new THREE.CylinderGeometry(0.09, 0.09, 1.1, 16);
+-  kit.add(M.steel, vent, bU0 + 0.6, T.top + bH + 0.7, bV0 + 0.8);
+-  const capG = new THREE.ConeGeometry(0.2, 0.16, 16);
+-  kit.add(M.steel, capG, bU0 + 0.6, T.top + bH + 1.36, bV0 + 0.8);
+-  rb(M.steel, T.u1 + 0.07, T.top + 1.3, bdV1 + 0.55, 0.14, 0.38, 0.3, 0.02);
+-  kit.add(
+-    M.steel,
+-    new THREE.CylinderGeometry(0.016, 0.016, bH - 1.5, 8),
+-    T.u1 + 0.05,
+-    T.top + 1.5 + (bH - 1.5) / 2,
+-    bdV1 + 0.55,
+-  );
+-  // a landing at the top of F1 inside the bulkhead door (the door sill sits at roof level)
+-  landing(kit, M, oU0, T.u1 - wt, -11.2, -9.94, T.top, {});
+-  // the stairwell bulbs
+-  kit.box(M.bulb, 36.0, tMid + 2.3, -18.6, 0.12, 0.12, 0.12);
+-  kit.box(M.bulb, 36.0, T.top + 2.2, -12.0, 0.12, 0.12, 0.12);
++  for (const u of [-4, -1, 2])
++    kit.box(M.steel, u, y + 0.07, -10.6, 0.1, 0.14, 0.3);
+   kit.build(group);
+-
+-  // one real light in the stairwell (dark inside otherwise), warm
+-  const light = new THREE.PointLight('#ffcf8a', 7, 9, 2);
+-  const lp = P(36.0, -15.0);
+-  light.position.set(lp.x, tMid + 1.6, lp.z);
+-  group.add(light);
+   game.scene.add(group);
+   return {
+     group,
+@@ -1074,23 +659,22 @@ export function buildCafeAwning(game, store) {
+ // (public/assets/models/mission, tools/v2/mission/props_cfg.py): roof vent covers, a gas meter with its pipe run on the
+ // alley wall, dumpsters in the service alley, a camera over the fire escape. Clones share geometry with the prop cache.
+ const DRESSING = [
+-  { id: 'roof_vents', at: [24.2, -3.4], y: 9.1, ry: 0.1, box: [1.6, 0.1, 0.5] },
+   {
+     id: 'roof_vents',
+-    at: [52.5, -12.6],
+-    y: 8.2,
+-    ry: Math.PI / 2,
++    at: [2.5, -3.8],
++    y: ROOF_Y,
++    ry: 0.1,
+     box: [1.6, 0.1, 0.5],
+   },
+-  { id: 'gas_meter', at: [9.6, -3.2], y: 0.15, ry: Math.PI / 2 },
+   {
+-    id: 'dumpster',
+-    at: [47.5, -5.55],
+-    y: 0.15,
+-    ry: Math.PI,
+-    box: [3.8, 1.35, 1.5],
++    id: 'roof_vents',
++    at: [-3.5, -13.5],
++    y: ROOF_Y,
++    ry: Math.PI / 2,
++    box: [1.6, 0.1, 0.5],
+   },
+-  { id: 'security_cam', at: [14.1, 5.3], y: 3.2, ry: -Math.PI / 2 },
++  { id: 'dumpster', at: [4, -19.4], y: 0.15, ry: 0, box: [3.8, 1.35, 1.5] },
++  { id: 'security_cam', at: [9.1, 4.0], y: 3.4, ry: -Math.PI / 2 },
+ ];
+ 
+ export async function dressRoute(game) {
+diff --git a/src/world/interiors/types/payday.js b/src/world/interiors/types/payday.js
+index 873f0366b..66f2566c0 100644
+--- a/src/world/interiors/types/payday.js
++++ b/src/world/interiors/types/payday.js
+@@ -37,9 +37,9 @@ function rbox(G, mat, x, y0, z, sx, sy, sz, r = 0.015, ry = 0) {
+ }
+ 
+ // storefront ids (spots.json) this type claims, with the name on the fascia
+-// (the robbery block on 21st St, Miami Beach: src/story/sets/robberyBlock.js)
++// (the robbery block downtown on NE 2nd Ave, in the strip mall: src/story/sets/robberyBlock.js, src/world/stripmall)
+ export const PAYDAY_LOTS = {
+-  882: { name: 'MoneyShift Payday Loans' },
++  1418: { name: 'MoneyShift Payday Loans' },
+ };
+ 
+ const GREEN = '#127a3e';
+diff --git a/src/world/interiors/types/robberyCafe.js b/src/world/interiors/types/robberyCafe.js
+index 956df1eac..85f39ff25 100644
+--- a/src/world/interiors/types/robberyCafe.js
++++ b/src/world/interiors/types/robberyCafe.js
+@@ -1,12 +1,12 @@
+ // Store type: the cafe of the intro v2 robbery flashback (storyboard panel 7). It is the regular cafe type (types/cafe.js)
+-// on one lot, always the Cuban ventanita variant, named Cafe Colada, with a red awning where the facade draws its own.
+-// (On this lot the city shell hangs the awning; the robbery missions cover it with the red one lettered CAFE:
+-// src/story/sets/robberyBlock.js buildCafeAwning.) Claims only the lot ids in ROBBERY_CAFE_LOTS.
++// on one lot, always the Cuban ventanita variant, named Cafe Cubano. Its building is the one-story cafe of
++// src/world/stripmall/cafe.js (red awning, CAFE CUBANO sign, tables outside), which also carries the awning and the sign
++// (sf.shellAwning / sf.hostSigns). Claims only the lot ids in ROBBERY_CAFE_LOTS.
+ import { registerStoreType, getStoreType } from '../registry.js';
+ 
+-// storefront id (spots.json) -> name. Across 21st St from the payday-loan shop (types/payday.js PAYDAY_LOTS).
++// storefront id (spots.json) -> name. Across NE 2nd Ave from the payday-loan shop (types/payday.js PAYDAY_LOTS).
+ export const ROBBERY_CAFE_LOTS = {
+-  1028: { name: 'Café Colada' },
++  1408: { name: 'Café Cubano' },
+ };
+ 
+ const RED = '#b3202a';
+diff --git a/tools/v2/story/intro2-robbery-test.mjs b/tools/v2/story/intro2-robbery-test.mjs
+index a9acdcc43..6f2620769 100644
+--- a/tools/v2/story/intro2-robbery-test.mjs
++++ b/tools/v2/story/intro2-robbery-test.mjs
+@@ -5,8 +5,9 @@
+ //        [--q "&foo=1"] [--w 1600 --h 900] [--live <sess dir>] [--slow 3]
+ // --slow: cutscenes run this many times slower while filmed (a loaded machine takes seconds per screenshot)
+ // The player is driven by script from inside the page (held keys, the camera turned toward the next point): she really
+-// walks into the shop, aims (scripted right mouse), presses E, mashes Space, runs the fire escape, the plank bridges and
+-// the stair house, and walks back to the cafe. Reports each mission's result, console errors and whether everything the
++// walks into the shop, aims (scripted right mouse), presses E, mashes Space, runs up the strip mall's stair, along the
++// walkway, up the roof stair, across the roof, down the fire escape, loses the police under the overpass and walks back
++// to the cafe (downtown since Nov 21). Reports each mission's result, console errors and whether everything the
+ // missions built (route, awning, bag, actors, police cars) is gone afterwards.
+ // --live <dir>: instead of a new browser, run in a live session (tools/v2/render/sess.mjs --dir <dir>).
+ import fs from 'node:fs';
+@@ -59,6 +60,24 @@ const DRIVER = `(async () => {
+         let best = 1e9;
+         let stuckT = performance.now();
+         for (;;) {
++          // a cutscene / moment is playing: the camera is not hers, so do not steer by it (wait it out)
++          if (game.story?.cutscenes?.active) {
++            D.key('KeyW', false);
++            await new Promise((r) => setTimeout(r, 200));
++            D.key('KeyW', true);
++            stuckT = performance.now();
++            continue;
++          }
++          // grabbed or tackled by an officer: mash G to break free, like a player would (the escape is skill-based)
++          if ((game.grapple?.grabbed || game.grapple?.tackled) && performance.now() - (D.grabT0 ||= performance.now()) < 25000) {
++            D.key('KeyG', true);
++            await new Promise((r) => setTimeout(r, 40));
++            D.key('KeyG', false);
++            await new Promise((r) => setTimeout(r, 40));
++            stuckT = performance.now();
++            continue;
++          }
++          if (!(game.grapple?.grabbed || game.grapple?.tackled)) D.grabT0 = 0;
+           const dx = w.x - P.position.x;
+           const dz = w.z - P.position.z;
+           const d = Math.sqrt(dx * dx + dz * dz);
+@@ -302,72 +321,83 @@ async function run(b) {
+     );
+     await b.sleep(3500);
+     await shot('p6_start_police');
++    // downtown route (Nov 21): west along the walk, around to the foot of the strip mall's west stair, up it
++    // (onto the curb-cut landing and along the raised walk: the lot's stalls have parked cars in them)
+     await walk([
+-      [8, 7],
+-      [12.5, 6.4],
+-      [13.6, 5.0],
++      [0.2, 6.2],
++      [-8.4, 6.0],
++      [-10.95, 6.0],
++      [-10.95, -3.0],
++      [-9.7, -3.0],
+     ]);
+-    await shot('p6_fire_escape');
++    await shot('p6_west_stair');
+     await walk([
+-      [13.6, -1.0],
+-      [12.6, -2.3],
+-      [12.0, -1.2],
+-      [12.0, 4.6],
+-      [13.5, 4.4],
+-      [17.5, 3.5],
++      [-9.7, 4.4],
++      [-9.7, 6.0],
++      [-8.4, 6.0],
++    ]);
++    // along the second-floor walkway to its east end, up the roof stair, over the catwalk onto the roof
++    await walk([
++      [0, 6.0],
++      [8.6, 6.0],
++      [10.4, 6.0],
++      [10.65, 5.2],
++    ]);
++    await shot('p6_walkway');
++    await walk([
++      [10.65, -1.9],
++      [10.65, -2.45],
++      [9.4, -2.45],
++      [7.6, -2.45],
+     ]);
+     await b.sleep(400);
+     await shot('p6_on_the_roof');
+     await walk([
+-      [24, 0.4],
+-      [30, 0.2],
++      [6, -3],
++      [2.6, -6.3],
+     ]);
+     await shot('p6_roofs_ac_units');
+-    await walk([[33.5, 0.2]]);
+-    await shot('p6_plank');
+     await walk([
+-      [39.5, 0.2],
+-      [47, -3.5],
+-      [47, -11.0],
+-      [41, -10.7],
++      [-4.5, -7.2],
++      [-7.6, -8.45],
++      [-8.6, -8.45],
++      [-10.4, -8.45],
++      [-11.0, -8.6],
+     ]);
+-    await shot('p6_roof_door');
++    await shot('p6_fire_escape');
+     await walk([
+-      [37.4, -10.7],
+-      [37.35, -12],
+-      [37.35, -14.2],
++      [-10.45, -9.1],
++      [-10.45, -15.6],
++      [-11.1, -16.2],
++      [-11.65, -15.4],
+     ]);
+-    // halfway down: the camera ahead of her, looking back up the flight (her and the stairs, not the wall)
++    // halfway down: the camera ahead of her, looking back up the flight
+     await ev(
+       `(() => { const P = game.player; game.cameraYaw = P.heading; game.cameraPitch = -0.05; return true; })()`,
+     );
+     await b.sleep(1200);
+-    await shot('p6_stair_house');
+-    await walk([[37.35, -16.4]]);
++    await shot('p6_fire_escape_down');
+     await walk([
+-      [37.35, -17.6],
+-      [35.5, -18.3],
+-      [34.7, -17.0],
+-      [34.7, -11.0],
+-      [34.7, -8.0],
++      [-11.65, -9.2],
++      [-11.7, -8.0],
+     ]);
+-    await shot('p6_service_alley');
++    await shot('p6_side_yard');
+     await walk([
+-      [45, -7.4],
+-      [60, -7.4],
+-      [64, -2],
++      [-16, -10],
++      [-19.5, -30],
++      [-19.5, -46],
+     ]);
+-    // lose the police: keep moving away down Euclid Ave until the stars are gone
++    // lose the police: out of sight up the cross street under the overpass until the stars are gone
+     for (let i = 0; i < 90 && (await step()) < 5; i++) {
+       if (i === 6) await shot('p6_stars_flashing');
+       await b.sleep(1000);
+     }
+     await shot('p6_lost_them');
+     await walk([
+-      [64.5, 10],
+-      [63, 21],
+-      [40, 23.5],
+-      [10, 24],
++      [-19.5, -20],
++      [-18, 8],
++      [-16, 15],
++      [-8, 22],
+       [0.4, 24.4],
+     ]);
+     report.missions[id] = (await waitEvent('mission:pass', id, 60))

@@ -1,0 +1,36 @@
+{
+ "set": "a9",
+ "when": "2026-11-17T15:22:53.167Z",
+ "runs": {
+  "A": {
+   "nico_top": {
+    "avgMs": 40.98,
+    "p95Ms": 59.4,
+    "calls": 152,
+    "tris": 723868
+   },
+   "palms_row": {
+    "avgMs": 33.06,
+    "p95Ms": 59.8,
+    "calls": 91,
+    "tris": 301363
+   },
+   "b_bush_round": {
+    "avgMs": 33.84,
+    "p95Ms": 55.2,
+    "calls": 53,
+    "tris": 268584
+   },
+   "b_shade_tree": {
+    "avgMs": 31.27,
+    "p95Ms": 42.4,
+    "calls": 90,
+    "tris": 235943
+   }
+  }
+ },
+ "errors": [
+  "ERR [v2:./world/signs/signs.v2.js] init failed TypeError: Cannot read properties of undefined (reading 'map')\n    at planSigns (http://127.0.0.1:5200/src/world/signs/plan.js:53:27)\n    at Module.initV2 (http://127.0.0.1:5200/src/world/signs/signs.v2.js:15:16)\n    at boot (http://127.0.0.1:5200/src/main.js:759:21)",
+  "ERR [v2:./world/dressing/dressing.v2.js] init failed Error: world-dressing: no city data\n    at Module.initV2 (http://127.0.0.1:5200/src/world/dressing/dressing.v2.js?t=1794927187400:50:29)\n    at boot (http://127.0.0.1:5200/src/main.js:759:21)"
+ ]
+}

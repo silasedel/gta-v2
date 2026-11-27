@@ -1,0 +1,87 @@
+{
+ "tag": "r3",
+ "r": 90,
+ "variants": {
+  "&footsync=0": {
+   "downtown": {
+    "n": 0,
+    "why": {
+     "footSwitch": 15,
+     "notWalkingNear": 151,
+     "dt": 6
+    },
+    "hooked": 23,
+    "states": {
+     "walk": 5,
+     "bench": 6,
+     "talk": 12
+    },
+    "walkNear": 5
+   },
+   "brickell": {
+    "n": 29,
+    "people": 1,
+    "slideMs": 0.268,
+    "slideP90": 0.386,
+    "slideShare": 0.25,
+    "ratio": 1.073,
+    "ratioP10": 0.901,
+    "ratioP90": 1.263,
+    "fps": 19,
+    "why": {
+     "notWalkingNear": 611,
+     "footSwitch": 34,
+     "dt": 23,
+     "bodySpeed": 136
+    },
+    "states": {
+     "talk": 13,
+     "walk": 7,
+     "bench": 3
+    },
+    "walkNear": 7
+   }
+  },
+  "default": {
+   "downtown": {
+    "n": 0,
+    "why": {
+     "notWalkingNear": 54,
+     "footSwitch": 15,
+     "dt": 3
+    },
+    "hooked": 20,
+    "states": {
+     "talk": 11,
+     "walk": 8,
+     "bench": 1
+    },
+    "walkNear": 8
+   },
+   "brickell": {
+    "n": 17,
+    "people": 1,
+    "slideMs": 0.316,
+    "slideP90": 0.375,
+    "slideShare": 0.211,
+    "ratio": 0.956,
+    "ratioP10": 0.767,
+    "ratioP90": 1.032,
+    "fps": 13,
+    "why": {
+     "notWalkingNear": 642,
+     "footSwitch": 29,
+     "dt": 13,
+     "lifted": 3
+    },
+    "states": {
+     "talk": 10,
+     "walk": 6,
+     "watch": 1,
+     "bench": 6
+    },
+    "walkNear": 6
+   }
+  }
+ }
+}

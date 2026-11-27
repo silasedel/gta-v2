@@ -1,0 +1,30 @@
+{
+ "name": "sand",
+ "when": "2026-11-17T16:46:07.394Z",
+ "out": [
+  {
+   "r": 1
+  },
+  {
+   "log": "spot",
+   "r": "{\"best\":{\"x\":-458.2144187240621,\"z\":4785.898690180687},\"d\":411,\"kinds\":{\"grass_short\":2408,\"concrete\":517,\"asphalt\":347,\"water\":3275,\"wood\":7,\"sand\":3}}"
+  },
+  {
+   "r": "conv1 soft 0.995592379908254"
+  },
+  {
+   "log": "probe",
+   "r": "{\"soft\":1,\"wheels\":[{\"tireBottom\":-0.035,\"phys\":0,\"hits\":[{\"y\":-0.022,\"name\":\"terrain-lod\",\"mat\":\"terrain-lod\",\"transparent\":false,\"depthWrite\":true,\"alphaTest\":0,\"ro\":0,\"opacity\":1,\"blending\":1,\"alphaHash\":false,\"side\":0},{\"y\":-0.027,\"name\":\"terrain\",\"mat\":\"terrain\",\"transparent\":false,\"depthWrite\":true,\"alphaTest\":0,\"ro\":0,\"opacity\":1,\"blending\":1,\"alphaHash\":false,\"side\":0},{\"y\":-0.05,\"name\":\"Mesh\",\"mat\":\"land-base\",\"transparent\":false,\"depthWrite\":true,\"alphaTest\":0,\"ro\":0,\"opacity\":1,\"blending\":1,\"alphaHash\":false,\"side\":0},{\"y\":-0.12,\"name\":\"ocean\",\"mat\":\"PortSolanaOcean\",\"transparent\":true,\"depthWrite\":true,\"alphaTest\":0,\"ro\":-5,\"opacity\":1,\"blending\":1,\"alphaHash\":false,\"side\":0}]},{\"tireBottom\":-0.035,\"phys\":0,\"hits\":[{\"y\":-0.022,\"name\":\"terrain-lod\",\"mat\":\"terrain-lod\",\"transparent\":false,\"depthWrite\":true,\"alphaTest\":0,\"ro\":0,\"opacity\":1,\"blending\":1,\"alphaHash\":false,\"side\":0},{\"y\":-0.029,\"name\":\"terrain\",\"mat\":\"terrain\",\"transparent\":false,\"depthWrite\":true,\"alphaTest\":0,\"ro\":0,\"opacity\":1,\"blending\":1,\"alphaHash\":false,\"side\":0},{\"y\":-0.05,\"name\":\"Mesh\",\"mat\":\"land-base\",\"transparent\":false,\"depthWrite\":true,\"alphaTest\":0,\"ro\":0,\"opacity\":1,\"blending\":1,\"alphaHash\":false,\"side\":0},{\"y\":-0.12,\"name\":\"ocean\",\"mat\":\"PortSolanaOcean\",\"transparent\":true,\"depthWrite\":true,\"alphaTest\":0,\"ro\":-5,\"opacity\":1,\"blending\":1,\"alphaHash\":false,\"side\":0}]},{\"tireBottom\":-0.035,\"phys\":0,\"hits\":[{\"y\":-0.02,\"name\":\"terrain\",\"mat\":\"terrain\",\"transparent\":false,\"depthWrite\":true,\"alphaTest\":0,\"ro\":0,\"opacity\":1,\"blending\":1,\"alphaHash\":false,\"side\":0},{\"y\":-0.02,\"name\":\"terrain-lod\",\"mat\":\"terrain-lod\",\"transparent\":false,\"depthWrite\":true,\"alphaTest\":0,\"ro\":0,\"opacity\":1,\"blending\":1,\"alphaHash\":false,\"side\":0},{\"y\":-0.05,\"name\":\"Mesh\",\"mat\":\"land-base\",\"transparent\":false,\"depthWrite\":true,\"alphaTest\":0,\"ro\":0,\"opacity\":1,\"blending\":1,\"alphaHash\":false,\"side\":0},{\"y\":-0.12,\"name\":\"ocean\",\"mat\":\"PortSolanaOcean\",\"transparent\":true,\"depthWrite\":true,\"alphaTest\":0,\"ro\":-5,\"opacity\":1,\"blending\":1,\"alphaHash\":false,\"side\":0}]},{\"tireBottom\":-0.035,\"phys\":0,\"hits\":[{\"y\":-0.021,\"name\":\"terrain-lod\",\"mat\":\"terrain-lod\",\"transparent\":false,\"depthWrite\":true,\"alphaTest\":0,\"ro\":0,\"opacity\":1,\"blending\":1,\"alphaHash\":false,\"side\":0},{\"y\":-0.021,\"name\":\"terrain\",\"mat\":\"terrain\",\"transparent\":false,\"depthWrite\":true,\"alphaTest\":0,\"ro\":0,\"opacity\":1,\"blending\":1,\"alphaHash\":false,\"side\":0},{\"y\":-0.05,\"name\":\"Mesh\",\"mat\":\"land-base\",\"transparent\":false,\"depthWrite\":true,\"alphaTest\":0,\"ro\":0,\"opacity\":1,\"blending\":1,\"alphaHash\":false,\"side\":0},{\"y\":-0.12,\"name\":\"ocean\",\"mat\":\"PortSolanaOcean\",\"transparent\":true,\"depthWrite\":true,\"alphaTest\":0,\"ro\":-5,\"opacity\":1,\"blending\":1,\"alphaHash\":false,\"side\":0}]}]}"
+  },
+  {
+   "r": 1
+  },
+  {
+   "r": 1
+  },
+  {
+   "r": 1
+  }
+ ],
+ "errors": []
+}

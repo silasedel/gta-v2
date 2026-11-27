@@ -1,0 +1,69 @@
+{
+ "-3.5,-20.8": [
+  "?/nicoHouse/nh_ext/plants:limbs | plants:bark_brown_02 | size 52.5x5.09x50.3 y -0.21",
+  "?/nicoHouse/nh_ext/plants:stems | plants:stem | size 51.9x5.18x50.5 y -0.26",
+  "?/nicoHouse/nh_ext/ext:fin:rubber | fin:rubber | size 97.6x8.45x108.5 y 0.04",
+  "?/nicoHouse/nh_detail/detail:fin:matte | fin:matte | size 51.4x4.87x49.6 y -0.03",
+  "?/nicoHouse/nh_detail/detail:keys:shell | keys:shell | size 61.2x0.17x53.6 y -0.02",
+  "?/nicoHouse/nh_site/site:pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | size 90.8x0.18x91.2 y -0.10",
+  "?/nicoHouse/nh_site/site:fin:steel | fin:steel | size 46.7x4.83x47.0 y -1.61",
+  "?/nicoHouse/nh_site/site:keys:chainlink | keys:chainlink | size 44.5x1.20x45.8 y 0.06",
+  "?/nicoHouse/nh_site/site:wood | wood | size 67.2x11.20x50.3 y -1.56",
+  "?/houses/?/houses:near:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1 | pbr:concrete_wall_008:1.6:0:0:0:::2.3:1 | size 74.0x3.08x64.7 y -0.05",
+  "?/houses/?/houses:near:paint:a:0.22:0.72:1:0 | paint:a:0.22:0.72:1:0 | size 76.1x7.67x63.9 y 0.00",
+  "?/houses/?/houses:near:house:window | house:window | size 71.5x3.84x58.9 y 1.43",
+  "?/houses/?/houses:near:fin:metalPaint | fin:metalPaint | size 79.3x7.30x61.3 y -0.00",
+  "?/houses/?/houses:near:fin:plastic | fin:plastic | size 78.7x4.36x58.3 y 0.01",
+  "?/houses/?/houses:near:wood | wood | size 75.7x8.09x63.2 y -0.30",
+  "?/houses/?/houses:near:pbr:shell_floor_01:2.6:0:0:0:::1.4:1 | pbr:shell_floor_01:2.6:0:0:0:::1.4:1 | size 69.1x0.03x69.0 y -0.02"
+ ],
+ "-11.6,-22.9": [
+  "?/nicoHouse/nh_ext/ext:fin:rubber | fin:rubber | size 97.6x8.45x108.5 y 0.04",
+  "?/nicoHouse/nh_detail/detail:keys:shell | keys:shell | size 61.2x0.17x53.6 y -0.02",
+  "?/nicoHouse/nh_site/site:pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | size 90.8x0.18x91.2 y -0.10",
+  "?/nicoHouse/nh_site/site:fin:steel | fin:steel | size 46.7x4.83x47.0 y -1.61",
+  "?/nicoHouse/nh_site/site:keys:chainlink | keys:chainlink | size 44.5x1.20x45.8 y 0.06",
+  "?/nicoHouse/nh_site/site:wood | wood | size 67.2x11.20x50.3 y -1.56"
+ ],
+ "-8,-24": [
+  "?/nicoHouse/nh_ext/ext:fin:rubber | fin:rubber | size 97.6x8.45x108.5 y 0.04",
+  "?/nicoHouse/nh_detail/detail:keys:shell | keys:shell | size 61.2x0.17x53.6 y -0.02",
+  "?/nicoHouse/nh_site/site:pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | size 90.8x0.18x91.2 y -0.10",
+  "?/nicoHouse/nh_site/site:fin:steel | fin:steel | size 46.7x4.83x47.0 y -1.61",
+  "?/nicoHouse/nh_site/site:keys:chainlink | keys:chainlink | size 44.5x1.20x45.8 y 0.06",
+  "?/nicoHouse/nh_site/site:wood | wood | size 67.2x11.20x50.3 y -1.56",
+  "?/houses/?/houses:near:paint:a:0.22:0.72:1:0 | paint:a:0.22:0.72:1:0 | size 76.1x7.67x63.9 y 0.00",
+  "?/houses/?/houses:near:fin:metalPaint | fin:metalPaint | size 79.3x7.30x61.3 y -0.00",
+  "?/houses/?/houses:near:wood | wood | size 75.7x8.09x63.2 y -0.30",
+  "?/houses/?/houses:near:pbr:shell_floor_01:2.6:0:0:0:::1.4:1 | pbr:shell_floor_01:2.6:0:0:0:::1.4:1 | size 69.1x0.03x69.0 y -0.02"
+ ],
+ "-16,-21": [
+  "?/nicoHouse/nh_ext/ext:fin:rubber | fin:rubber | size 97.6x8.45x108.5 y 0.04",
+  "?/nicoHouse/nh_detail/detail:keys:shell | keys:shell | size 61.2x0.17x53.6 y -0.02",
+  "?/nicoHouse/nh_site/site:pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | size 90.8x0.18x91.2 y -0.10",
+  "?/nicoHouse/nh_site/site:fin:steel | fin:steel | size 46.7x4.83x47.0 y -1.61",
+  "?/nicoHouse/nh_site/site:keys:chainlink | keys:chainlink | size 44.5x1.20x45.8 y 0.06",
+  "?/nicoHouse/nh_site/site:wood | wood | size 67.2x11.20x50.3 y -1.56",
+  "?/countryside/?#213 | MeshStandardMaterial | size 1.1x0.26x1.1 y -0.08"
+ ],
+ "16,-11.8": [
+  "?/nicoHouse/nh_detail/detail:keys:shell | keys:shell | size 61.2x0.17x53.6 y -0.02",
+  "?/nicoHouse/nh_site/site:pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | size 90.8x0.18x91.2 y -0.10",
+  "?/nicoHouse/nh_site/site:fin:steel | fin:steel | size 46.7x4.83x47.0 y -1.61",
+  "?/nicoHouse/nh_site/site:keys:chainlink | keys:chainlink | size 44.5x1.20x45.8 y 0.06",
+  "?/nicoHouse/nh_site/site:wood | wood | size 67.2x11.20x50.3 y -1.56",
+  "?/houses/?/houses:near:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1 | pbr:concrete_wall_008:1.6:0:0:0:::2.3:1 | size 74.0x3.08x64.7 y -0.05",
+  "?/houses/?/houses:near:paint:a:0.22:0.72:1:0 | paint:a:0.22:0.72:1:0 | size 76.1x7.67x63.9 y 0.00",
+  "?/houses/?/houses:near:house:window | house:window | size 71.5x3.84x58.9 y 1.43",
+  "?/houses/?/houses:near:fin:metalPaint | fin:metalPaint | size 79.3x7.30x61.3 y -0.00",
+  "?/houses/?/houses:near:wood | wood | size 75.7x8.09x63.2 y -0.30",
+  "?/houses/?/houses:near:pbr:shell_floor_01:2.6:0:0:0:::1.4:1 | pbr:shell_floor_01:2.6:0:0:0:::1.4:1 | size 69.1x0.03x69.0 y -0.02"
+ ],
+ "13.3,-29.5": [
+  "?/nicoHouse/nh_site/site:pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | pbr:shell_floor_01:2.6:0:0:0:::1.5:1 | size 90.8x0.18x91.2 y -0.10",
+  "?/nicoHouse/nh_site/site:fin:steel | fin:steel | size 46.7x4.83x47.0 y -1.61",
+  "?/nicoHouse/nh_site/site:keys:chainlink | keys:chainlink | size 44.5x1.20x45.8 y 0.06",
+  "?/nicoHouse/nh_site/site:wood | wood | size 67.2x11.20x50.3 y -1.56",
+  "?/houses/?/houses:near:pbr:shell_floor_01:2.6:0:0:0:::1.4:1 | pbr:shell_floor_01:2.6:0:0:0:::1.4:1 | size 69.1x0.03x69.0 y -0.02"
+ ]
+}

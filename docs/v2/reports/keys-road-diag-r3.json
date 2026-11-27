@@ -1,0 +1,209 @@
+{
+ "-1140,5536": {
+  "audit": {
+   "seconds": 14.6,
+   "walkersAvg": 50,
+   "walkersMax": 50,
+   "roadPct": 0.45,
+   "crossingPct": 1.82,
+   "fieldPct": 0,
+   "bldPct": 0,
+   "overlapPairsAvg": 0,
+   "bad": []
+  },
+  "near": [
+   {
+    "id": 12,
+    "act": "walk",
+    "follow": false,
+    "nav": true,
+    "kind": "residential",
+    "w": 6.5,
+    "sw": 3,
+    "lane": 0.51,
+    "off": 4.73,
+    "path": false,
+    "dest": true,
+    "aside": false,
+    "x": -1266,
+    "z": 5543
+   },
+   {
+    "id": 12,
+    "act": "walk",
+    "follow": false,
+    "nav": true,
+    "kind": "residential",
+    "w": 6.5,
+    "sw": 3,
+    "lane": 0.52,
+    "off": 4.76,
+    "path": false,
+    "dest": true,
+    "aside": false,
+    "x": -1266,
+    "z": 5543
+   }
+  ],
+  "nearN": 2,
+  "district": "Key Largo"
+ },
+ "-1008,5188": {
+  "audit": {
+   "seconds": 17.2,
+   "walkersAvg": 62,
+   "walkersMax": 63,
+   "roadPct": 0.28,
+   "crossingPct": 2.21,
+   "fieldPct": 0,
+   "bldPct": 0,
+   "overlapPairsAvg": 0.041,
+   "bad": [
+    {
+     "k": "road",
+     "tier": "near",
+     "mode": "nav",
+     "x": -930,
+     "z": 5243,
+     "kind": "residential",
+     "w": 6.5,
+     "sw": 2.2,
+     "off": 4.6,
+     "path": false
+    }
+   ]
+  },
+  "near": [
+   {
+    "id": 16,
+    "act": "dog",
+    "follow": false,
+    "nav": true,
+    "kind": "residential",
+    "w": 6.5,
+    "sw": 2.2,
+    "lane": 0.15,
+    "off": 3.89,
+    "path": false,
+    "dest": false,
+    "aside": false,
+    "x": -931,
+    "z": 5243
+   },
+   {
+    "id": 16,
+    "act": "dog",
+    "follow": false,
+    "nav": true,
+    "kind": "residential",
+    "w": 6.5,
+    "sw": 2.2,
+    "lane": 0.15,
+    "off": 4.88,
+    "path": false,
+    "dest": false,
+    "aside": false,
+    "x": -930,
+    "z": 5243
+   },
+   {
+    "id": 16,
+    "act": "dog",
+    "follow": false,
+    "nav": true,
+    "kind": "residential",
+    "w": 6.5,
+    "sw": 2.2,
+    "lane": 0.15,
+    "off": 4.63,
+    "path": false,
+    "dest": false,
+    "aside": false,
+    "x": -930,
+    "z": 5243
+   }
+  ],
+  "nearN": 3,
+  "district": "Key Largo"
+ },
+ "-1084,5553": {
+  "audit": {
+   "seconds": 1.4,
+   "walkersAvg": 49,
+   "walkersMax": 50,
+   "roadPct": 0,
+   "crossingPct": 0.93,
+   "fieldPct": 0,
+   "bldPct": 0,
+   "overlapPairsAvg": 0,
+   "bad": []
+  },
+  "near": [],
+  "nearN": 0,
+  "district": "Key Largo"
+ },
+ "-2783,6600": {
+  "audit": {
+   "seconds": 17.2,
+   "walkersAvg": 0,
+   "walkersMax": 0,
+   "roadPct": 0,
+   "crossingPct": 0,
+   "fieldPct": 0,
+   "bldPct": 0,
+   "overlapPairsAvg": 0,
+   "bad": []
+  },
+  "near": [],
+  "nearN": 0,
+  "district": "Marathon"
+ },
+ "-4895,5940": {
+  "audit": {
+   "seconds": 14.4,
+   "walkersAvg": 0,
+   "walkersMax": 0,
+   "roadPct": 0,
+   "crossingPct": 0,
+   "fieldPct": 0,
+   "bldPct": 0,
+   "overlapPairsAvg": 0,
+   "bad": []
+  },
+  "near": [],
+  "nearN": 0,
+  "district": "Key West"
+ },
+ "-4840,6040": {
+  "audit": {
+   "seconds": 18.1,
+   "walkersAvg": 0,
+   "walkersMax": 0,
+   "roadPct": 0,
+   "crossingPct": 0,
+   "fieldPct": 0,
+   "bldPct": 0,
+   "overlapPairsAvg": 0,
+   "bad": []
+  },
+  "near": [],
+  "nearN": 0,
+  "district": "Key West"
+ },
+ "-2700,6560": {
+  "audit": {
+   "seconds": 18.1,
+   "walkersAvg": 0,
+   "walkersMax": 0,
+   "roadPct": 0,
+   "crossingPct": 0,
+   "fieldPct": 0,
+   "bldPct": 0,
+   "overlapPairsAvg": 0,
+   "bad": []
+  },
+  "near": [],
+  "nearN": 0,
+  "district": "Marathon"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "tag": "cost",
+ "hour": 11,
+ "size": [
+  1280,
+  720
+ ],
+ "modes": [
+  [
+   "new",
+   "game.renderR2=true"
+  ],
+  [
+   "cross",
+   "game.renderR2=true;game.renderTaaCross=true"
+  ]
+ ],
+ "spots": {
+  "deck": {
+   "new": {
+    "mad": 0.91,
+    "hot": 2.104,
+    "spatial": 19.901,
+    "tsr": 0.0457
+   },
+   "cross": {
+    "mad": 1.177,
+    "hot": 3.088,
+    "spatial": 20.16,
+    "tsr": 0.0584
+   }
+  }
+ },
+ "perf": {},
+ "errors": [],
+ "quality": "{\"q\":\"high\",\"look\":{\"sharpen\":0.3,\"taa\":\"always\",\"taaSharpen\":0.3,\"scaleMin\":1,\"scaleMax\":1,\"msaa\":4},\"pr\":1,\"internal\":[1280,720],\"dpr\":1}"
+}

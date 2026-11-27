@@ -1,0 +1,3239 @@
+{
+ "when": "2026-11-26T04:48:52.074Z",
+ "samples": [
+  {
+   "t": 0,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 0,
+   "plane": {
+    "x": -1584.5,
+    "z": 5426.7,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 5
+   },
+   "boat": {
+    "x": -1557.3,
+    "z": 5476.3,
+    "y": -0.02,
+    "h": -2.65,
+    "pitch": 0,
+    "roll": 0,
+    "v": 14,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 26,
+   "dh": 0.02,
+   "tD": 26,
+   "sea": -0.12
+  },
+  {
+   "t": 0.3,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 0,
+   "plane": {
+    "x": -1586.1,
+    "z": 5423.7,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 5
+   },
+   "boat": {
+    "x": -1559.2,
+    "z": 5472.7,
+    "y": -0.11,
+    "h": -2.65,
+    "pitch": -1.4,
+    "roll": 0,
+    "v": 15,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 22,
+   "dh": 0.02,
+   "tD": 22,
+   "sea": -0.12
+  },
+  {
+   "t": 0.57,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 0,
+   "plane": {
+    "x": -1587.5,
+    "z": 5421,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 5
+   },
+   "boat": {
+    "x": -1560.9,
+    "z": 5469.5,
+    "y": -0.11,
+    "h": -2.65,
+    "pitch": -3.8,
+    "roll": 0,
+    "v": 15.7,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 18,
+   "dh": 0.02,
+   "tD": 18,
+   "sea": -0.12
+  },
+  {
+   "t": 0.85,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 0,
+   "plane": {
+    "x": -1589.2,
+    "z": 5417.9,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 5
+   },
+   "boat": {
+    "x": -1562.4,
+    "z": 5466.7,
+    "y": -0.05,
+    "h": -2.65,
+    "pitch": -5.6,
+    "roll": 0,
+    "v": 16.3,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 15,
+   "dh": 0.03,
+   "tD": 15,
+   "sea": -0.12
+  },
+  {
+   "t": 1.13,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 0,
+   "plane": {
+    "x": -1590.1,
+    "z": 5416.2,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 5
+   },
+   "boat": {
+    "x": -1563.7,
+    "z": 5464.2,
+    "y": -0.02,
+    "h": -2.65,
+    "pitch": -6.7,
+    "roll": 0,
+    "v": 16.8,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 12,
+   "dh": 0.04,
+   "tD": 12,
+   "sea": -0.12
+  },
+  {
+   "t": 1.4,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 0,
+   "plane": {
+    "x": -1592.1,
+    "z": 5412.5,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 5
+   },
+   "boat": {
+    "x": -1566,
+    "z": 5459.9,
+    "y": 0.02,
+    "h": -2.65,
+    "pitch": -7.4,
+    "roll": 0,
+    "v": 17.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 7,
+   "dh": 0.06,
+   "tD": 7,
+   "sea": -0.12
+  },
+  {
+   "t": 1.68,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 1,
+   "plane": {
+    "x": -1593.7,
+    "z": 5409.7,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 5
+   },
+   "boat": {
+    "x": -1568.3,
+    "z": 5455.7,
+    "y": 0.08,
+    "h": -2.65,
+    "pitch": -7.3,
+    "roll": 0,
+    "v": 18,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.01,
+   "tD": 53,
+   "sea": -0.12
+  },
+  {
+   "t": 2,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 1,
+   "plane": {
+    "x": -1595,
+    "z": 5407.2,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 5
+   },
+   "boat": {
+    "x": -1570.1,
+    "z": 5452.3,
+    "y": 0.12,
+    "h": -2.65,
+    "pitch": -6.9,
+    "roll": 0,
+    "v": 18.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.01,
+   "tD": 51,
+   "sea": -0.12
+  },
+  {
+   "t": 2.26,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 1,
+   "plane": {
+    "x": -1597.2,
+    "z": 5403,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 5
+   },
+   "boat": {
+    "x": -1572.6,
+    "z": 5447.6,
+    "y": 0.12,
+    "h": -2.65,
+    "pitch": -6.3,
+    "roll": 0,
+    "v": 18.8,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.01,
+   "tD": 51,
+   "sea": -0.12
+  },
+  {
+   "t": 2.52,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 1,
+   "plane": {
+    "x": -1598.9,
+    "z": 5399.9,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 5
+   },
+   "boat": {
+    "x": -1574.6,
+    "z": 5444,
+    "y": 0.12,
+    "h": -2.65,
+    "pitch": -6,
+    "roll": 0,
+    "v": 19,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.01,
+   "tD": 50,
+   "sea": -0.12
+  },
+  {
+   "t": 2.8,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 1,
+   "plane": {
+    "x": -1600.8,
+    "z": 5396.4,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 5
+   },
+   "boat": {
+    "x": -1576.4,
+    "z": 5440.6,
+    "y": 0.1,
+    "h": -2.65,
+    "pitch": -5.7,
+    "roll": 0,
+    "v": 19.2,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.01,
+   "tD": 51,
+   "sea": -0.12
+  },
+  {
+   "t": 3.06,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 1,
+   "plane": {
+    "x": -1602.6,
+    "z": 5393.1,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 5
+   },
+   "boat": {
+    "x": -1578.1,
+    "z": 5437.5,
+    "y": 0.08,
+    "h": -2.65,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 19.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.01,
+   "tD": 51,
+   "sea": -0.12
+  },
+  {
+   "t": 3.33,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 1,
+   "plane": {
+    "x": -1604.1,
+    "z": 5390.4,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 5
+   },
+   "boat": {
+    "x": -1579.9,
+    "z": 5434.1,
+    "y": 0.11,
+    "h": -2.65,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 19.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.01,
+   "tD": 50,
+   "sea": -0.12
+  },
+  {
+   "t": 3.6,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 1,
+   "plane": {
+    "x": -1606.5,
+    "z": 5386,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 5
+   },
+   "boat": {
+    "x": -1581.6,
+    "z": 5430.9,
+    "y": 0.18,
+    "h": -2.65,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 19.6,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.01,
+   "tD": 51,
+   "sea": -0.12
+  },
+  {
+   "t": 3.87,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 1,
+   "plane": {
+    "x": -1608.2,
+    "z": 5382.9,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 5
+   },
+   "boat": {
+    "x": -1583.1,
+    "z": 5428,
+    "y": 0.26,
+    "h": -2.65,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 19.7,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.01,
+   "tD": 52,
+   "sea": -0.12
+  },
+  {
+   "t": 4.23,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 1,
+   "plane": {
+    "x": -1610.3,
+    "z": 5378.9,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 4
+   },
+   "boat": {
+    "x": -1585.6,
+    "z": 5423.4,
+    "y": 0.33,
+    "h": -2.65,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 19.8,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.01,
+   "tD": 51,
+   "sea": -0.12
+  },
+  {
+   "t": 4.56,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 1,
+   "plane": {
+    "x": -1612.6,
+    "z": 5374.6,
+    "y": 10.7,
+    "h": -2.644,
+    "left": 4
+   },
+   "boat": {
+    "x": -1588,
+    "z": 5419,
+    "y": 0.32,
+    "h": -2.65,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 19.9,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.01,
+   "tD": 51,
+   "sea": -0.12
+  },
+  {
+   "t": 4.81,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 1,
+   "plane": {
+    "x": -1615.2,
+    "z": 5370,
+    "y": 10.7,
+    "h": -2.644,
+    "left": 4
+   },
+   "boat": {
+    "x": -1590.4,
+    "z": 5414.6,
+    "y": 0.26,
+    "h": -2.65,
+    "pitch": -5.4,
+    "roll": 0,
+    "v": 20.1,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.02,
+   "tD": 51,
+   "sea": -0.12
+  },
+  {
+   "t": 5.07,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 1,
+   "plane": {
+    "x": -1616.9,
+    "z": 5366.7,
+    "y": 10.7,
+    "h": -2.644,
+    "left": 4
+   },
+   "boat": {
+    "x": -1591.9,
+    "z": 5411.7,
+    "y": 0.24,
+    "h": -2.65,
+    "pitch": -5.4,
+    "roll": 0,
+    "v": 20.1,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.02,
+   "tD": 51,
+   "sea": -0.12
+  },
+  {
+   "t": 5.33,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 1,
+   "plane": {
+    "x": -1619.1,
+    "z": 5362.8,
+    "y": 10.7,
+    "h": -2.644,
+    "left": 4
+   },
+   "boat": {
+    "x": -1594.5,
+    "z": 5407,
+    "y": 0.28,
+    "h": -2.65,
+    "pitch": -5.4,
+    "roll": 0,
+    "v": 20.2,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.02,
+   "tD": 51,
+   "sea": -0.12
+  },
+  {
+   "t": 5.6,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 1,
+   "plane": {
+    "x": -1621.2,
+    "z": 5358.9,
+    "y": 10.7,
+    "h": -2.644,
+    "left": 4
+   },
+   "boat": {
+    "x": -1596.9,
+    "z": 5402.5,
+    "y": 0.33,
+    "h": -2.65,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 20.2,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 41,
+   "dh": 0.02,
+   "tD": 41,
+   "sea": -0.12
+  },
+  {
+   "t": 5.88,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 1,
+   "plane": {
+    "x": -1623.3,
+    "z": 5355,
+    "y": 10.7,
+    "h": -2.644,
+    "left": 4
+   },
+   "boat": {
+    "x": -1599.4,
+    "z": 5397.8,
+    "y": 0.33,
+    "h": -2.65,
+    "pitch": -5.4,
+    "roll": 0,
+    "v": 20.3,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 35,
+   "dh": 0.02,
+   "tD": 35,
+   "sea": -0.12
+  },
+  {
+   "t": 6.16,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 1,
+   "plane": {
+    "x": -1625,
+    "z": 5351.9,
+    "y": 10.7,
+    "h": -2.644,
+    "left": 4
+   },
+   "boat": {
+    "x": -1601.4,
+    "z": 5394.2,
+    "y": 0.28,
+    "h": -2.65,
+    "pitch": -5.3,
+    "roll": 0,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 31,
+   "dh": 0.02,
+   "tD": 31,
+   "sea": -0.12
+  },
+  {
+   "t": 6.42,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 1,
+   "plane": {
+    "x": -1627.8,
+    "z": 5346.7,
+    "y": 10.7,
+    "h": -2.644,
+    "left": 4
+   },
+   "boat": {
+    "x": -1604,
+    "z": 5389.4,
+    "y": 0.16,
+    "h": -2.65,
+    "pitch": -5,
+    "roll": 0,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 26,
+   "dh": 0.03,
+   "tD": 26,
+   "sea": -0.12
+  },
+  {
+   "t": 6.71,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 1,
+   "plane": {
+    "x": -1630.3,
+    "z": 5342.1,
+    "y": 10.7,
+    "h": -2.644,
+    "left": 4
+   },
+   "boat": {
+    "x": -1606.7,
+    "z": 5384.3,
+    "y": 0.11,
+    "h": -2.65,
+    "pitch": -5.1,
+    "roll": 0,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 20,
+   "dh": 0.04,
+   "tD": 20,
+   "sea": -0.12
+  },
+  {
+   "t": 6.98,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 1,
+   "plane": {
+    "x": -1632.8,
+    "z": 5337.5,
+    "y": 10.7,
+    "h": -2.644,
+    "left": 4
+   },
+   "boat": {
+    "x": -1609.3,
+    "z": 5379.5,
+    "y": 0.14,
+    "h": -2.65,
+    "pitch": -5.3,
+    "roll": 0,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 14,
+   "dh": 0.05,
+   "tD": 14,
+   "sea": -0.12
+  },
+  {
+   "t": 7.26,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 1,
+   "plane": {
+    "x": -1634.4,
+    "z": 5334.5,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 4
+   },
+   "boat": {
+    "x": -1611.1,
+    "z": 5376.2,
+    "y": 0.19,
+    "h": -2.65,
+    "pitch": -5.4,
+    "roll": 0,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 11,
+   "dh": 0.07,
+   "tD": 11,
+   "sea": -0.12
+  },
+  {
+   "t": 7.52,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 2,
+   "plane": {
+    "x": -1637.6,
+    "z": 5328.6,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 4
+   },
+   "boat": {
+    "x": -1613.7,
+    "z": 5371.4,
+    "y": 0.28,
+    "h": -2.65,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.02,
+   "tD": 49,
+   "sea": -0.12
+  },
+  {
+   "t": 7.78,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 2,
+   "plane": {
+    "x": -1640.2,
+    "z": 5323.9,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 4
+   },
+   "boat": {
+    "x": -1616.2,
+    "z": 5366.6,
+    "y": 0.32,
+    "h": -2.65,
+    "pitch": -5.6,
+    "roll": 0,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.02,
+   "tD": 49,
+   "sea": -0.12
+  },
+  {
+   "t": 8.06,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 2,
+   "plane": {
+    "x": -1642.1,
+    "z": 5320.3,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 4
+   },
+   "boat": {
+    "x": -1617.5,
+    "z": 5364.2,
+    "y": 0.33,
+    "h": -2.65,
+    "pitch": -5.6,
+    "roll": 0,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.02,
+   "tD": 50,
+   "sea": -0.12
+  },
+  {
+   "t": 8.34,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 2,
+   "plane": {
+    "x": -1644.2,
+    "z": 5316.5,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 4
+   },
+   "boat": {
+    "x": -1619.6,
+    "z": 5360.3,
+    "y": 0.3,
+    "h": -2.65,
+    "pitch": -5.6,
+    "roll": 0,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.02,
+   "tD": 50,
+   "sea": -0.12
+  },
+  {
+   "t": 8.59,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 2,
+   "plane": {
+    "x": -1647.4,
+    "z": 5310.5,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 4
+   },
+   "boat": {
+    "x": -1622.2,
+    "z": 5355.5,
+    "y": 0.24,
+    "h": -2.65,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.02,
+   "tD": 52,
+   "sea": -0.12
+  },
+  {
+   "t": 8.94,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 2,
+   "plane": {
+    "x": -1649.6,
+    "z": 5306.4,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 4
+   },
+   "boat": {
+    "x": -1623.9,
+    "z": 5352.2,
+    "y": 0.24,
+    "h": -2.65,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 20.3,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.02,
+   "tD": 53,
+   "sea": -0.12
+  },
+  {
+   "t": 9.2,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 2,
+   "plane": {
+    "x": -1652.5,
+    "z": 5301.1,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 4
+   },
+   "boat": {
+    "x": -1626.3,
+    "z": 5347.7,
+    "y": 0.29,
+    "h": -2.65,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 20.3,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.02,
+   "tD": 53,
+   "sea": -0.12
+  },
+  {
+   "t": 9.46,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 2,
+   "plane": {
+    "x": -1654.6,
+    "z": 5297.3,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 4
+   },
+   "boat": {
+    "x": -1627.9,
+    "z": 5344.7,
+    "y": 0.32,
+    "h": -2.65,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 20.3,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.02,
+   "tD": 54,
+   "sea": -0.12
+  },
+  {
+   "t": 9.73,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 2,
+   "plane": {
+    "x": -1656.8,
+    "z": 5293.2,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 3
+   },
+   "boat": {
+    "x": -1629.7,
+    "z": 5341.4,
+    "y": 0.34,
+    "h": -2.65,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.02,
+   "tD": 55,
+   "sea": -0.12
+  },
+  {
+   "t": 9.99,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 2,
+   "plane": {
+    "x": -1658.8,
+    "z": 5289.6,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 3
+   },
+   "boat": {
+    "x": -1632.1,
+    "z": 5336.9,
+    "y": 0.29,
+    "h": -2.65,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.02,
+   "tD": 54,
+   "sea": -0.12
+  },
+  {
+   "t": 10.25,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 2,
+   "plane": {
+    "x": -1661.2,
+    "z": 5285,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 3
+   },
+   "boat": {
+    "x": -1634.8,
+    "z": 5331.8,
+    "y": 0.16,
+    "h": -2.65,
+    "pitch": -5.3,
+    "roll": 0,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.02,
+   "tD": 54,
+   "sea": -0.12
+  },
+  {
+   "t": 10.51,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 2,
+   "plane": {
+    "x": -1663.1,
+    "z": 5281.5,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 3
+   },
+   "boat": {
+    "x": -1636.4,
+    "z": 5328.8,
+    "y": 0.1,
+    "h": -2.65,
+    "pitch": -5.2,
+    "roll": 0,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.02,
+   "tD": 54,
+   "sea": -0.12
+  },
+  {
+   "t": 10.79,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 2,
+   "plane": {
+    "x": -1665.3,
+    "z": 5277.5,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 3
+   },
+   "boat": {
+    "x": -1638.9,
+    "z": 5324,
+    "y": 0.08,
+    "h": -2.65,
+    "pitch": -5.3,
+    "roll": 0,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.02,
+   "tD": 53,
+   "sea": -0.12
+  },
+  {
+   "t": 11.07,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 2,
+   "plane": {
+    "x": -1667.8,
+    "z": 5272.9,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 3
+   },
+   "boat": {
+    "x": -1641.4,
+    "z": 5319.5,
+    "y": 0.09,
+    "h": -2.65,
+    "pitch": -5.4,
+    "roll": 0,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 43,
+   "dh": 0.03,
+   "tD": 43,
+   "sea": -0.12
+  },
+  {
+   "t": 11.4,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 2,
+   "plane": {
+    "x": -1670,
+    "z": 5268.8,
+    "y": 10.7,
+    "h": -2.647,
+    "left": 3
+   },
+   "boat": {
+    "x": -1643.6,
+    "z": 5315.3,
+    "y": 0.13,
+    "h": -2.65,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 38,
+   "dh": 0.03,
+   "tD": 38,
+   "sea": -0.12
+  },
+  {
+   "t": 11.76,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 2,
+   "plane": {
+    "x": -1672.5,
+    "z": 5264.1,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 3
+   },
+   "boat": {
+    "x": -1645.5,
+    "z": 5311.7,
+    "y": 0.13,
+    "h": -2.65,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 34,
+   "dh": 0.04,
+   "tD": 34,
+   "sea": -0.12
+  },
+  {
+   "t": 12.04,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 2,
+   "plane": {
+    "x": -1675.5,
+    "z": 5258.6,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 3
+   },
+   "boat": {
+    "x": -1648.1,
+    "z": 5306.9,
+    "y": 0.07,
+    "h": -2.65,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 29,
+   "dh": 0.04,
+   "tD": 29,
+   "sea": -0.12
+  },
+  {
+   "t": 12.31,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 2,
+   "plane": {
+    "x": -1677.7,
+    "z": 5254.5,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 3
+   },
+   "boat": {
+    "x": -1650.8,
+    "z": 5301.8,
+    "y": 0.02,
+    "h": -2.65,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 23,
+   "dh": 0.06,
+   "tD": 23,
+   "sea": -0.12
+  },
+  {
+   "t": 12.58,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 2,
+   "plane": {
+    "x": -1679.8,
+    "z": 5250.7,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 3
+   },
+   "boat": {
+    "x": -1653.2,
+    "z": 5297.3,
+    "y": 0.04,
+    "h": -2.65,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 20.3,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 18,
+   "dh": 0.07,
+   "tD": 18,
+   "sea": -0.12
+  },
+  {
+   "t": 12.85,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 2,
+   "plane": {
+    "x": -1682.2,
+    "z": 5246.1,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 3
+   },
+   "boat": {
+    "x": -1655.9,
+    "z": 5292.2,
+    "y": 0.12,
+    "h": -2.65,
+    "pitch": -5.6,
+    "roll": 0,
+    "v": 20.3,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 12,
+   "dh": 0.11,
+   "tD": 12,
+   "sea": -0.12
+  },
+  {
+   "t": 13.16,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 2,
+   "plane": {
+    "x": -1683.9,
+    "z": 5243.1,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 3
+   },
+   "boat": {
+    "x": -1657.8,
+    "z": 5288.6,
+    "y": 0.17,
+    "h": -2.637,
+    "pitch": -5.6,
+    "roll": -1.8,
+    "v": 20.3,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 8,
+   "dh": 0.16,
+   "tD": 8,
+   "sea": -0.12
+  },
+  {
+   "t": 13.42,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 3,
+   "plane": {
+    "x": -1686.6,
+    "z": 5238,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 3
+   },
+   "boat": {
+    "x": -1660.2,
+    "z": 5284.2,
+    "y": 0.22,
+    "h": -2.576,
+    "pitch": -5.4,
+    "roll": -8.2,
+    "v": 20.2,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": -0.05,
+   "tD": 53,
+   "sea": -0.12
+  },
+  {
+   "t": 13.73,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 3,
+   "plane": {
+    "x": -1688.5,
+    "z": 5234.5,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 3
+   },
+   "boat": {
+    "x": -1662.1,
+    "z": 5280.9,
+    "y": 0.23,
+    "h": -2.519,
+    "pitch": -5.2,
+    "roll": -11.3,
+    "v": 20.2,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": -0.1,
+   "tD": 53,
+   "sea": -0.12
+  },
+  {
+   "t": 14.02,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 3,
+   "plane": {
+    "x": -1691.8,
+    "z": 5228.4,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 3
+   },
+   "boat": {
+    "x": -1665.1,
+    "z": 5275.6,
+    "y": 0.12,
+    "h": -2.49,
+    "pitch": -4.8,
+    "roll": -3.1,
+    "v": 20.3,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": -0.14,
+   "tD": 54,
+   "sea": -0.12
+  },
+  {
+   "t": 14.27,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 3,
+   "plane": {
+    "x": -1694.1,
+    "z": 5224.2,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 3
+   },
+   "boat": {
+    "x": -1667.7,
+    "z": 5271.3,
+    "y": 0.01,
+    "h": -2.544,
+    "pitch": -4.6,
+    "roll": 8.6,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": -0.09,
+   "tD": 54,
+   "sea": -0.12
+  },
+  {
+   "t": 14.58,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 3,
+   "plane": {
+    "x": -1695.7,
+    "z": 5221.1,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 3
+   },
+   "boat": {
+    "x": -1669.8,
+    "z": 5267.7,
+    "y": -0.01,
+    "h": -2.61,
+    "pitch": -4.5,
+    "roll": 13.9,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": -0.02,
+   "tD": 53,
+   "sea": -0.12
+  },
+  {
+   "t": 14.84,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 3,
+   "plane": {
+    "x": -1698.8,
+    "z": 5215.5,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 3
+   },
+   "boat": {
+    "x": -1672.8,
+    "z": 5262.8,
+    "y": -0.01,
+    "h": -2.691,
+    "pitch": -4.5,
+    "roll": 11.5,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.05,
+   "tD": 54,
+   "sea": -0.12
+  },
+  {
+   "t": 15.18,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 3,
+   "plane": {
+    "x": -1700.9,
+    "z": 5211.7,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 3
+   },
+   "boat": {
+    "x": -1675.4,
+    "z": 5258.4,
+    "y": -0.01,
+    "h": -2.721,
+    "pitch": -5,
+    "roll": 4.2,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.08,
+   "tD": 53,
+   "sea": -0.12
+  },
+  {
+   "t": 15.45,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 3,
+   "plane": {
+    "x": -1703.9,
+    "z": 5206,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 2
+   },
+   "boat": {
+    "x": -1678.2,
+    "z": 5253.3,
+    "y": -0.01,
+    "h": -2.735,
+    "pitch": -5.4,
+    "roll": -0.3,
+    "v": 20.3,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.09,
+   "tD": 54,
+   "sea": -0.12
+  },
+  {
+   "t": 15.74,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 3,
+   "plane": {
+    "x": -1706.4,
+    "z": 5201.5,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 2
+   },
+   "boat": {
+    "x": -1680.9,
+    "z": 5248.2,
+    "y": 0.06,
+    "h": -2.717,
+    "pitch": -5.7,
+    "roll": -3.9,
+    "v": 20.3,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.07,
+   "tD": 53,
+   "sea": -0.12
+  },
+  {
+   "t": 16.03,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 3,
+   "plane": {
+    "x": -1709,
+    "z": 5196.6,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 2
+   },
+   "boat": {
+    "x": -1683.7,
+    "z": 5242.8,
+    "y": 0.1,
+    "h": -2.656,
+    "pitch": -5.5,
+    "roll": -7.8,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.02,
+   "tD": 53,
+   "sea": -0.12
+  },
+  {
+   "t": 16.31,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 3,
+   "plane": {
+    "x": -1711.5,
+    "z": 5192,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 2
+   },
+   "boat": {
+    "x": -1686.2,
+    "z": 5238,
+    "y": 0.08,
+    "h": -2.632,
+    "pitch": -5.4,
+    "roll": -4,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": -0.01,
+   "tD": 52,
+   "sea": -0.12
+  },
+  {
+   "t": 16.57,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 3,
+   "plane": {
+    "x": -1714.1,
+    "z": 5187.2,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 2
+   },
+   "boat": {
+    "x": -1688.7,
+    "z": 5233.2,
+    "y": 0.03,
+    "h": -2.624,
+    "pitch": -5.4,
+    "roll": -0.4,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 41,
+   "dh": -0.01,
+   "tD": 41,
+   "sea": -0.12
+  },
+  {
+   "t": 16.85,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 3,
+   "plane": {
+    "x": -1716.5,
+    "z": 5182.8,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 2
+   },
+   "boat": {
+    "x": -1691.2,
+    "z": 5228.4,
+    "y": 0.06,
+    "h": -2.619,
+    "pitch": -5.5,
+    "roll": 0.5,
+    "v": 20.3,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 36,
+   "dh": -0.01,
+   "tD": 36,
+   "sea": -0.12
+  },
+  {
+   "t": 17.12,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 3,
+   "plane": {
+    "x": -1719,
+    "z": 5178.2,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 2
+   },
+   "boat": {
+    "x": -1693.8,
+    "z": 5223.6,
+    "y": 0.11,
+    "h": -2.617,
+    "pitch": -5.5,
+    "roll": 0.2,
+    "v": 20.3,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 30,
+   "dh": -0.01,
+   "tD": 30,
+   "sea": -0.12
+  },
+  {
+   "t": 17.39,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 3,
+   "plane": {
+    "x": -1721.7,
+    "z": 5173.2,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 2
+   },
+   "boat": {
+    "x": -1696.5,
+    "z": 5218.5,
+    "y": 0.14,
+    "h": -2.616,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 24,
+   "dh": -0.01,
+   "tD": 24,
+   "sea": -0.12
+  },
+  {
+   "t": 17.66,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 3,
+   "plane": {
+    "x": -1724.3,
+    "z": 5168.3,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 2
+   },
+   "boat": {
+    "x": -1699.2,
+    "z": 5213.7,
+    "y": 0.09,
+    "h": -2.615,
+    "pitch": -5.3,
+    "roll": -0.1,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 19,
+   "dh": 0,
+   "tD": 19,
+   "sea": -0.12
+  },
+  {
+   "t": 17.93,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 3,
+   "plane": {
+    "x": -1726.9,
+    "z": 5163.5,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 2
+   },
+   "boat": {
+    "x": -1701.8,
+    "z": 5208.9,
+    "y": 0,
+    "h": -2.615,
+    "pitch": -5.2,
+    "roll": 0,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 14,
+   "dh": 0,
+   "tD": 14,
+   "sea": -0.12
+  },
+  {
+   "t": 18.21,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 3,
+   "plane": {
+    "x": -1729.3,
+    "z": 5159.1,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 2
+   },
+   "boat": {
+    "x": -1704.3,
+    "z": 5204.4,
+    "y": -0.05,
+    "h": -2.615,
+    "pitch": -5.3,
+    "roll": 0,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 8,
+   "dh": 0.02,
+   "tD": 8,
+   "sea": -0.12
+  },
+  {
+   "t": 18.47,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 4,
+   "plane": {
+    "x": -1732.1,
+    "z": 5153.8,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 2
+   },
+   "boat": {
+    "x": -1706.8,
+    "z": 5200,
+    "y": -0.07,
+    "h": -2.615,
+    "pitch": -5.3,
+    "roll": 0,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": -0.02,
+   "tD": 53,
+   "sea": -0.12
+  },
+  {
+   "t": 18.76,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 4,
+   "plane": {
+    "x": -1734.5,
+    "z": 5149.5,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 2
+   },
+   "boat": {
+    "x": -1708.6,
+    "z": 5196.7,
+    "y": -0.06,
+    "h": -2.615,
+    "pitch": -5.4,
+    "roll": 0,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": -0.03,
+   "tD": 54,
+   "sea": -0.12
+  },
+  {
+   "t": 19.01,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 4,
+   "plane": {
+    "x": -1737.3,
+    "z": 5144.3,
+    "y": 10.7,
+    "h": -2.646,
+    "left": 2
+   },
+   "boat": {
+    "x": -1711.3,
+    "z": 5192,
+    "y": -0.03,
+    "h": -2.615,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": -0.03,
+   "tD": 54,
+   "sea": -0.12
+  },
+  {
+   "t": 19.36,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 4,
+   "plane": {
+    "x": -1739.4,
+    "z": 5140.4,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 2
+   },
+   "boat": {
+    "x": -1713.7,
+    "z": 5187.8,
+    "y": 0.05,
+    "h": -2.615,
+    "pitch": -5.6,
+    "roll": 0,
+    "v": 20.3,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": -0.03,
+   "tD": 54,
+   "sea": -0.12
+  },
+  {
+   "t": 19.63,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 4,
+   "plane": {
+    "x": -1742.8,
+    "z": 5134.1,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 2
+   },
+   "boat": {
+    "x": -1716.5,
+    "z": 5182.8,
+    "y": 0.14,
+    "h": -2.615,
+    "pitch": -5.6,
+    "roll": 0,
+    "v": 20.3,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": -0.03,
+   "tD": 55,
+   "sea": -0.12
+  },
+  {
+   "t": 19.98,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 4,
+   "plane": {
+    "x": -1745,
+    "z": 5130,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 2
+   },
+   "boat": {
+    "x": -1719,
+    "z": 5178.4,
+    "y": 0.17,
+    "h": -2.615,
+    "pitch": -5.6,
+    "roll": 0,
+    "v": 20.3,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": -0.03,
+   "tD": 55,
+   "sea": -0.12
+  },
+  {
+   "t": 20.24,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 4,
+   "plane": {
+    "x": -1747.2,
+    "z": 5125.9,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 1
+   },
+   "boat": {
+    "x": -1720.9,
+    "z": 5175.1,
+    "y": 0.16,
+    "h": -2.615,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": -0.03,
+   "tD": 56,
+   "sea": -0.12
+  },
+  {
+   "t": 20.7,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 4,
+   "plane": {
+    "x": -1751.9,
+    "z": 5117.4,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 1
+   },
+   "boat": {
+    "x": -1725.1,
+    "z": 5167.7,
+    "y": 0.01,
+    "h": -2.615,
+    "pitch": -5.3,
+    "roll": 0,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": -0.04,
+   "tD": 57,
+   "sea": -0.12
+  },
+  {
+   "t": 20.97,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 4,
+   "plane": {
+    "x": -1753.7,
+    "z": 5114,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 1
+   },
+   "boat": {
+    "x": -1726.8,
+    "z": 5164.8,
+    "y": -0.01,
+    "h": -2.615,
+    "pitch": -5.2,
+    "roll": 0,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": -0.04,
+   "tD": 57,
+   "sea": -0.12
+  },
+  {
+   "t": 21.23,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 4,
+   "plane": {
+    "x": -1755.9,
+    "z": 5109.9,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 1
+   },
+   "boat": {
+    "x": -1729.4,
+    "z": 5160.3,
+    "y": -0.02,
+    "h": -2.615,
+    "pitch": -5.3,
+    "roll": 0,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": -0.04,
+   "tD": 57,
+   "sea": -0.12
+  },
+  {
+   "t": 21.51,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 4,
+   "plane": {
+    "x": -1758.3,
+    "z": 5105.4,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 1
+   },
+   "boat": {
+    "x": -1732.3,
+    "z": 5155.3,
+    "y": 0,
+    "h": -2.615,
+    "pitch": -5.4,
+    "roll": 0,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 47,
+   "dh": -0.05,
+   "tD": 47,
+   "sea": -0.12
+  },
+  {
+   "t": 21.77,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 4,
+   "plane": {
+    "x": -1760.6,
+    "z": 5101.3,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 1
+   },
+   "boat": {
+    "x": -1734.3,
+    "z": 5151.8,
+    "y": 0,
+    "h": -2.615,
+    "pitch": -5.4,
+    "roll": 0,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 43,
+   "dh": -0.05,
+   "tD": 43,
+   "sea": -0.12
+  },
+  {
+   "t": 22.04,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 4,
+   "plane": {
+    "x": -1762.6,
+    "z": 5097.5,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 1
+   },
+   "boat": {
+    "x": -1736.9,
+    "z": 5147.3,
+    "y": 0,
+    "h": -2.615,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 38,
+   "dh": -0.06,
+   "tD": 38,
+   "sea": -0.12
+  },
+  {
+   "t": 22.3,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 4,
+   "plane": {
+    "x": -1764.8,
+    "z": 5093.4,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 1
+   },
+   "boat": {
+    "x": -1739.4,
+    "z": 5142.9,
+    "y": 0.02,
+    "h": -2.615,
+    "pitch": -5.5,
+    "roll": 0,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 33,
+   "dh": -0.07,
+   "tD": 33,
+   "sea": -0.12
+  },
+  {
+   "t": 22.57,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 4,
+   "plane": {
+    "x": -1767.1,
+    "z": 5089.2,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 1
+   },
+   "boat": {
+    "x": -1742.2,
+    "z": 5138.2,
+    "y": 0.01,
+    "h": -2.615,
+    "pitch": -5.6,
+    "roll": 0,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 28,
+   "dh": -0.08,
+   "tD": 28,
+   "sea": -0.12
+  },
+  {
+   "t": 22.83,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 4,
+   "plane": {
+    "x": -1768.7,
+    "z": 5086.2,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 1
+   },
+   "boat": {
+    "x": -1743.5,
+    "z": 5135.8,
+    "y": 0.02,
+    "h": -2.615,
+    "pitch": -5.6,
+    "roll": 0,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 25,
+   "dh": -0.09,
+   "tD": 25,
+   "sea": -0.12
+  },
+  {
+   "t": 23.11,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 4,
+   "plane": {
+    "x": -1771.7,
+    "z": 5080.7,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 1
+   },
+   "boat": {
+    "x": -1746.4,
+    "z": 5130.8,
+    "y": 0.03,
+    "h": -2.636,
+    "pitch": -5.6,
+    "roll": 2.9,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 19,
+   "dh": -0.09,
+   "tD": 19,
+   "sea": -0.12
+  },
+  {
+   "t": 23.37,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 4,
+   "plane": {
+    "x": -1773.3,
+    "z": 5077.9,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 1
+   },
+   "boat": {
+    "x": -1748.4,
+    "z": 5127.2,
+    "y": 0.04,
+    "h": -2.688,
+    "pitch": -5.4,
+    "roll": 8.2,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 15,
+   "dh": -0.07,
+   "tD": 15,
+   "sea": -0.12
+  },
+  {
+   "t": 23.68,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 4,
+   "plane": {
+    "x": -1775.4,
+    "z": 5074,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 1
+   },
+   "boat": {
+    "x": -1750.3,
+    "z": 5123.6,
+    "y": 0.07,
+    "h": -2.75,
+    "pitch": -5.2,
+    "roll": 11.3,
+    "v": 20.3,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 11,
+   "dh": -0.04,
+   "tD": 11,
+   "sea": -0.12
+  },
+  {
+   "t": 23.96,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 5,
+   "plane": {
+    "x": -1778.3,
+    "z": 5068.6,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 1
+   },
+   "boat": {
+    "x": -1752.8,
+    "z": 5118.8,
+    "y": 0.11,
+    "h": -2.796,
+    "pitch": -5.1,
+    "roll": 6.9,
+    "v": 20.3,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.12,
+   "tD": 56,
+   "sea": -0.12
+  },
+  {
+   "t": 24.28,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 5,
+   "plane": {
+    "x": -1780,
+    "z": 5065.4,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 1
+   },
+   "boat": {
+    "x": -1754.6,
+    "z": 5115.2,
+    "y": 0.12,
+    "h": -2.801,
+    "pitch": -5.2,
+    "roll": 1.2,
+    "v": 20.3,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.13,
+   "tD": 56,
+   "sea": -0.12
+  },
+  {
+   "t": 24.56,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 5,
+   "plane": {
+    "x": -1782.1,
+    "z": 5061.6,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 1
+   },
+   "boat": {
+    "x": -1756.1,
+    "z": 5112.1,
+    "y": 0.13,
+    "h": -2.776,
+    "pitch": -5.2,
+    "roll": -4.9,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.11,
+   "tD": 57,
+   "sea": -0.12
+  },
+  {
+   "t": 24.88,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 5,
+   "plane": {
+    "x": -1785.1,
+    "z": 5056,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 1
+   },
+   "boat": {
+    "x": -1758.6,
+    "z": 5106.9,
+    "y": 0.08,
+    "h": -2.693,
+    "pitch": -4.8,
+    "roll": -12.7,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0.03,
+   "tD": 57,
+   "sea": -0.12
+  },
+  {
+   "t": 25.17,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 5,
+   "plane": {
+    "x": -1787.7,
+    "z": 5051.3,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 1
+   },
+   "boat": {
+    "x": -1760.8,
+    "z": 5102.2,
+    "y": -0.01,
+    "h": -2.616,
+    "pitch": -4.3,
+    "roll": -12.6,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": -0.04,
+   "tD": 58,
+   "sea": -0.12
+  },
+  {
+   "t": 25.44,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 5,
+   "plane": {
+    "x": -1789.6,
+    "z": 5047.6,
+    "y": 10.7,
+    "h": -2.645,
+    "left": 1
+   },
+   "boat": {
+    "x": -1762.8,
+    "z": 5098.2,
+    "y": -0.07,
+    "h": -2.579,
+    "pitch": -4.4,
+    "roll": -6.8,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": -0.07,
+   "tD": 57,
+   "sea": -0.12
+  },
+  {
+   "t": 25.72,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 5,
+   "plane": {
+    "x": -1791.7,
+    "z": 5043.7,
+    "y": 10.9,
+    "h": -2.645,
+    "left": 0
+   },
+   "boat": {
+    "x": -1765.5,
+    "z": 5093.1,
+    "y": -0.08,
+    "h": -2.56,
+    "pitch": -4.9,
+    "roll": -0.7,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": -0.09,
+   "tD": 56,
+   "sea": -0.12
+  },
+  {
+   "t": 26.01,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 5,
+   "plane": {
+    "x": -1794.2,
+    "z": 5039.2,
+    "y": 12,
+    "h": -2.645,
+    "left": 0
+   },
+   "boat": {
+    "x": -1768.1,
+    "z": 5088.3,
+    "y": 0,
+    "h": -2.57,
+    "pitch": -5.3,
+    "roll": 3.2,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": -0.08,
+   "tD": 56,
+   "sea": -0.12
+  },
+  {
+   "t": 26.34,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 5,
+   "plane": {
+    "x": -1797.1,
+    "z": 5033.8,
+    "y": 13.2,
+    "h": -2.645,
+    "left": 0
+   },
+   "boat": {
+    "x": -1771.1,
+    "z": 5082.9,
+    "y": 0.09,
+    "h": -2.624,
+    "pitch": -5.4,
+    "roll": 7.3,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": -0.03,
+   "tD": 56,
+   "sea": -0.12
+  },
+  {
+   "t": 26.61,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 5,
+   "plane": {
+    "x": -1800.8,
+    "z": 5027.1,
+    "y": 14.5,
+    "h": -2.645,
+    "left": 0
+   },
+   "boat": {
+    "x": -1773.7,
+    "z": 5078.2,
+    "y": 0.12,
+    "h": -2.646,
+    "pitch": -5.5,
+    "roll": 3.8,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": -0.01,
+   "tD": 58,
+   "sea": -0.12
+  },
+  {
+   "t": 26.88,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 5,
+   "plane": {
+    "x": -1803.7,
+    "z": 5021.7,
+    "y": 15.5,
+    "h": -2.645,
+    "left": 0
+   },
+   "boat": {
+    "x": -1776.1,
+    "z": 5074,
+    "y": 0.1,
+    "h": -2.652,
+    "pitch": -5.6,
+    "roll": 0.7,
+    "v": 20.4,
+    "sub": 0
+   },
+   "bowWater": true,
+   "dh": 0,
+   "tD": 59,
+   "sea": -0.12
+  },
+  {
+   "t": 27.15,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 5,
+   "plane": {
+    "x": -1807.2,
+    "z": 5015.3,
+    "y": 16.7,
+    "h": -2.645,
+    "left": 0
+   },
+   "boat": {
+    "x": -1778.6,
+    "z": 5069.5,
+    "y": 0.09,
+    "h": -2.656,
+    "pitch": -5.6,
+    "roll": -0.4,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 42,
+   "dh": -0.01,
+   "tD": 42,
+   "sea": -0.12
+  },
+  {
+   "t": 27.41,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 5,
+   "plane": {
+    "x": -1810.3,
+    "z": 5009.4,
+    "y": 17.6,
+    "h": -2.645,
+    "left": 0
+   },
+   "boat": {
+    "x": -1780.9,
+    "z": 5065.4,
+    "y": 0.09,
+    "h": -2.658,
+    "pitch": -5.5,
+    "roll": -0.3,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 37,
+   "dh": -0.01,
+   "tD": 37,
+   "sea": -0.12
+  },
+  {
+   "t": 27.67,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 5,
+   "plane": {
+    "x": -1814,
+    "z": 5002.6,
+    "y": 18.7,
+    "h": -2.645,
+    "left": 0
+   },
+   "boat": {
+    "x": -1782.5,
+    "z": 5062.4,
+    "y": 0.08,
+    "h": -2.659,
+    "pitch": -5.5,
+    "roll": -0.1,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 33,
+   "dh": -0.01,
+   "tD": 33,
+   "sea": -0.12
+  },
+  {
+   "t": 27.96,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 5,
+   "plane": {
+    "x": -1817.8,
+    "z": 4995.6,
+    "y": 19.7,
+    "h": -2.645,
+    "left": 0
+   },
+   "boat": {
+    "x": -1785.1,
+    "z": 5057.6,
+    "y": 0.1,
+    "h": -2.66,
+    "pitch": -5.4,
+    "roll": 0,
+    "v": 20.5,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 28,
+   "dh": -0.01,
+   "tD": 28,
+   "sea": -0.12
+  },
+  {
+   "t": 28.25,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 5,
+   "plane": {
+    "x": -1821.8,
+    "z": 4988.3,
+    "y": 20.8,
+    "h": -2.645,
+    "left": 0
+   },
+   "boat": {
+    "x": -1787.6,
+    "z": 5053.1,
+    "y": 0.09,
+    "h": -2.66,
+    "pitch": -5.3,
+    "roll": 0,
+    "v": 20.6,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 23,
+   "dh": -0.02,
+   "tD": 23,
+   "sea": -0.12
+  },
+  {
+   "t": 28.52,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 5,
+   "plane": {
+    "x": -1825.8,
+    "z": 4980.8,
+    "y": 21.9,
+    "h": -2.645,
+    "left": 0
+   },
+   "boat": {
+    "x": -1789.4,
+    "z": 5049.7,
+    "y": 0.08,
+    "h": -2.66,
+    "pitch": -5.2,
+    "roll": 0,
+    "v": 20.6,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 19,
+   "dh": -0.03,
+   "tD": 19,
+   "sea": -0.12
+  },
+  {
+   "t": 28.78,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 5,
+   "plane": {
+    "x": -1830,
+    "z": 4973.2,
+    "y": 22.9,
+    "h": -2.645,
+    "left": 0
+   },
+   "boat": {
+    "x": -1791.4,
+    "z": 5046.1,
+    "y": 0.07,
+    "h": -2.66,
+    "pitch": -5.2,
+    "roll": 0,
+    "v": 20.6,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 15,
+   "dh": -0.04,
+   "tD": 15,
+   "sea": -0.12
+  },
+  {
+   "t": 29.04,
+   "cs": null,
+   "m": "intro2.smuggling",
+   "step": "follow",
+   "inBoat": true,
+   "got": 5,
+   "plane": {
+    "x": -1833.2,
+    "z": 4967.3,
+    "y": 23.7,
+    "h": -2.645,
+    "left": 0
+   },
+   "boat": {
+    "x": -1793.2,
+    "z": 5042.8,
+    "y": 0.03,
+    "h": -2.66,
+    "pitch": -5.2,
+    "roll": 0,
+    "v": 20.6,
+    "sub": 0
+   },
+   "bowWater": true,
+   "baleD": 11,
+   "dh": -0.06,
+   "tD": 11,
+   "sea": -0.12
+  }
+ ],
+ "stops": [],
+ "shots": [
+  "docs/v2/shots/showcase_nov25/qa/nico_smuggling_chase_cs.jpg",
+  "docs/v2/shots/showcase_nov25/qa/nico_run_20s.jpg",
+  "docs/v2/shots/showcase_nov25/qa/nico_shore_0.jpg",
+  "docs/v2/shots/showcase_nov25/qa/nico_shore_1.jpg",
+  "docs/v2/shots/showcase_nov25/qa/nico_shore_2.jpg"
+ ],
+ "chaseShot": true,
+ "done": {
+  "seconds": 29,
+  "got": 6
+ },
+ "shore": [
+  {
+   "h": 3.14,
+   "shore": {
+    "x": -1796,
+    "z": 4889
+   },
+   "start": {
+    "x": -1796,
+    "z": 4959
+   },
+   "stoppedAt": 45.9,
+   "firstLand": {
+    "t": 69.5,
+    "gy": 0
+   },
+   "bowGap": 20.1,
+   "v": -2.6
+  },
+  {
+   "h": 3.83,
+   "shore": {
+    "x": -1409,
+    "z": 5200
+   },
+   "start": {
+    "x": -1365,
+    "z": 5254
+   },
+   "stoppedAt": -0.2,
+   "firstLand": {
+    "t": 68.5,
+    "gy": 0
+   },
+   "bowGap": 65.2,
+   "v": 0
+  },
+  {
+   "h": 3.83,
+   "shore": {
+    "x": -984,
+    "z": 5531
+   },
+   "start": {
+    "x": -939,
+    "z": 5585
+   },
+   "stoppedAt": 74.1,
+   "firstLand": {
+    "t": 69.5,
+    "gy": 0
+   },
+   "bowGap": -8.1,
+   "v": 0
+  }
+ ],
+ "map": {
+  "drawn": 56,
+  "phantom": [
+   {
+    "layer": "land",
+    "at": [
+     -4079,
+     5464
+    ],
+    "size": [
+     139,
+     53
+    ],
+    "wet": 1
+   },
+   {
+    "layer": "land",
+    "at": [
+     -3963,
+     5744
+    ],
+    "size": [
+     106,
+     166
+    ],
+    "wet": 0.95
+   },
+   {
+    "layer": "land",
+    "at": [
+     -3661,
+     6081
+    ],
+    "size": [
+     92,
+     106
+    ],
+    "wet": 1
+   },
+   {
+    "layer": "land",
+    "at": [
+     -2145,
+     5372
+    ],
+    "size": [
+     86,
+     191
+    ],
+    "wet": 1
+   },
+   {
+    "layer": "land",
+    "at": [
+     -1423,
+     6239
+    ],
+    "size": [
+     16,
+     11
+    ],
+    "wet": 1
+   }
+  ]
+ },
+ "music": [
+  {
+   "cue": "intro_boat_dragonfly_b",
+   "cs": "intro2.smuggling.chase",
+   "cst": 0
+  },
+  {
+   "cue": "intro_glades_golden_bloom",
+   "cs": "intro2.packages.radio",
+   "cst": 0
+  }
+ ],
+ "errors": [],
+ "summary": {
+  "samples": 104,
+  "planeHeadingSpreadDeg": 0.2,
+  "planeSpeed": [
+   "10.5",
+   "27.9"
+  ],
+  "boatPitch": [
+   -7.4,
+   0
+  ],
+  "boatRoll": [
+   -12.7,
+   13.9
+  ],
+  "boatYMinusSea": [
+   0.01,
+   0.46
+  ],
+  "maxSubmerged": 0,
+  "hardStops": 0,
+  "done": {
+   "seconds": 29,
+   "got": 6
+  }
+ }
+}

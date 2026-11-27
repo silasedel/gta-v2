@@ -1,0 +1,391 @@
+diff --git a/src/vehicles/boats.js b/src/vehicles/boats.js
+index 8aff6840b..aa7e680bf 100644
+--- a/src/vehicles/boats.js
++++ b/src/vehicles/boats.js
+@@ -8,7 +8,8 @@ import {
+   loadModels,
+   buildBoatSteps,
+ } from './boats/catalog.js';
+-import { createWakeFx } from './boats/wakefx.js';
++import { createWakeFx, BOAT_FX_V2 } from './boats/wakefx.js';
++import { addHullMask } from './boats/hullmask.js';
+ import { hullSamples, hydroStep, HULL_MU } from './boats/hydro.js';
+ import {
+   AIRBOAT_SPEC,
+@@ -631,7 +632,7 @@ function buildBoatMesh(key, color) {
+     return me;
+   };
+   const hullMat = paint(color);
+-  add(G.hull.topsides, hullMat);
++  add(G.hull.topsides, hullMat).name = 'hull'; // the hull water mask cuts its outline from this skin
+   add(G.hull.bottom, m.under);
+   add(G.hull.deck, m.deck, false);
+   for (const k in G.parts)
+@@ -758,13 +759,7 @@ export function createBoats(game, opts = {}) {
+   const boats = [];
+   const QF = RAPIER.QueryFilterFlags;
+   const foam = createSkids(scene, 900);
+-  let wake = null;
+-  try {
+-    if (!opts.sim) wake = createWakeFx(scene);
+-  } catch (e) {
+-    console.warn('[boats] wake fx', e);
+-    wake = null;
+-  }
++  let wake = null; // created once the shared waves exist (the foam rides the swell)
+   let fleetReady = false,
+     fleetFailed = false;
+   const upgradeQ = [];
+@@ -814,6 +809,12 @@ export function createBoats(game, opts = {}) {
+       W = null;
+     }
+   }
++  try {
++    if (!opts.sim) wake = createWakeFx(scene, { waves: W });
++  } catch (e) {
++    console.warn('[boats] wake fx', e);
++    wake = null;
++  }
+   const boatPhys = () => game.physics?.boatphys ?? BOATPHYS_Q ?? 2; // v2 on (booted clean: water-drive-after.json); ?boatphys=1 = v1
+   // r2-water: freshwater shading inland (canals, glades lakes, sloughs): tannin water over peat instead of tropical sea over
+   // white sand (the milky gray sheet the user saw); patches r2-ground's ocean passes; ?fresh=0 = off
+@@ -1232,6 +1233,13 @@ export function createBoats(game, opts = {}) {
+     if (NEWKEY[key] && !opts.sim && !fleetFailed) {
+       b.mesh.visible = false;
+       upgradeQ.push(b);
++    } else if (!t.airboat && !opts.sim) {
++      // (the airboat's GLB visual carries its own lid; the V2 fleet gets one when its visual is swapped in)
++      try {
++        addHullMask(b.mesh, t, `v1:${key}`);
++      } catch (e) {
++        console.warn('[boats] hull mask', e);
++      }
+     }
+     boats.push(b);
+     return b;
+@@ -1242,6 +1250,11 @@ export function createBoats(game, opts = {}) {
+     b.mesh.add(nb.root);
+     b.mesh.visible = true;
+     b.visual = nb;
++    try {
++      addHullMask(b.mesh, b.spec, `v2:${NEWKEY[b.typeKey]}`);
++    } catch (e) {
++      console.warn('[boats] hull mask', e);
++    }
+     b.name = `${nb.id.builder.name} ${nb.def.name}${nb.id.name ? ` "${nb.id.name}"` : ''}`;
+     b.model.brand = nb.id.builder.name;
+     b.model.name = nb.def.name;
+@@ -1848,6 +1861,107 @@ export function createBoats(game, opts = {}) {
+     const u = clamp((x - a) / (b2 - a), 0, 1);
+     return u * u * (3 - 2 * u);
+   };
++  // the drawn water height (the swell only once the ocean draws it; a flat sea before that)
++  const drawnWaterY = (x, z) =>
++    SEA + (W && W.shaderOn && !W.off ? W.heightAt(x, z) : 0);
++  // Nov 22 (user: "make the water splashing and wakes look way better"): spray and foam on open water, scaled by speed and
++  // hull size. White wash right behind the transom (breaks up in ~4 s), Kelvin bow-wave arms spreading at ~19 deg, bow
++  // spray sheets off both shoulders (the root moves aft as the hull climbs onto plane), a sheet off the outside chine in a
++  // hard turn or a skid, a rooster tail at speed. All pooled GPU particles / ring-buffered foam (2 draws). ?boatfx=0 = old.
++  const _fx = { spread: 0, wave: 0 };
++  function emitWaterFx(b, t, tr, lv, sp, vS, k, sx, sz, air, time) {
++    const size = clamp(t.W / 2.6, 0.45, 1.5);
++    const vmax = t.vmax / 3.6;
++    _fx.spread = Math.min(7, 0.34 * sp);
++    _fx.wave = W && !W.off ? W.atten(sx, sz) : 0;
++    wake.addWake(
++      b,
++      sx,
++      SEA + 0.035,
++      sz,
++      _r.x,
++      _r.z,
++      t.W * (air ? 0.22 + 0.1 * k : 0.26 + 0.2 * k),
++      Math.min(1, 0.42 + sp / 20),
++      Math.min(1, sp / 14),
++      time,
++      _fx,
++    );
++    wake.source(
++      b,
++      tr.x,
++      tr.z,
++      time,
++      Math.min(0.22, 0.02 * sp) * Math.min(1.5, t.mass / 2500),
++    );
++    // bow spray sheets off both shoulders
++    if (sp > 3.5) {
++      const plane = b.planingF || 0;
++      _w.set(0, 0, t.L * (air ? 0.4 : 0.3 - 0.16 * plane)).applyQuaternion(_q);
++      const bx = tr.x + _w.x;
++      const bz = tr.z + _w.z;
++      const by = drawnWaterY(bx, bz) + 0.06;
++      const n = Math.max(2, Math.round((3 + 11 * k) * (0.6 + 0.4 * size)));
++      const half = t.W * (0.32 + 0.12 * plane);
++      const out = 1.6 + sp * 0.16;
++      for (const sd of [1, -1])
++        wake.burst(
++          n,
++          bx + _r.x * sd * half,
++          by,
++          bz + _r.z * sd * half,
++          _f.x * sp * 0.45 + _r.x * sd * out,
++          (1.1 + sp * 0.09) * (0.7 + 0.3 * size),
++          _f.z * sp * 0.45 + _r.z * sd * out,
++          2.2,
++          (0.08 + t.W * 0.018) * (0.7 + 0.6 * k),
++          0.55 + 0.3 * k,
++          time,
++        );
++    }
++    // hard turn / skid: the outside chine throws a curtain of water (the airboat has its own below)
++    const slide = Math.abs(vS);
++    const turn = Math.abs(b.steerF || 0) * clamp((sp - 5) / 10, 0, 1);
++    if (!air && (turn > 0.35 || slide > 1.6) && sp > 5) {
++      const sd = slide > 0.4 ? Math.sign(vS) : -Math.sign(b.steerF || 1);
++      const str = clamp(slide / 3 + turn * 0.8, 0, 1.4);
++      _w.set(0, 0, -t.L * 0.08).applyQuaternion(_q);
++      const cx = tr.x + _w.x + _r.x * sd * t.W * 0.5;
++      const cz = tr.z + _w.z + _r.z * sd * t.W * 0.5;
++      const out = 2 + slide * 0.8 + sp * 0.08;
++      wake.burst(
++        Math.round((4 + 10 * str) * (0.6 + 0.4 * size)),
++        cx,
++        drawnWaterY(cx, cz) + 0.05,
++        cz,
++        _r.x * sd * out + lv.x * 0.55,
++        (1.6 + sp * 0.07 + slide * 0.3) * (0.7 + 0.3 * size),
++        _r.z * sd * out + lv.z * 0.55,
++        2.6,
++        (0.14 + t.W * 0.025) * (0.8 + 0.4 * str),
++        0.75,
++        time,
++      );
++    }
++    // rooster tail / prop wash thrown up behind the transom at speed
++    if (!air && sp > vmax * 0.45) {
++      const rk = clamp((sp - vmax * 0.45) / (vmax * 0.4), 0, 1);
++      const jet = !!t.jet;
++      wake.burst(
++        Math.round(1 + rk * (jet ? 4 : 3)),
++        sx,
++        drawnWaterY(sx, sz) + 0.08,
++        sz,
++        lv.x * 0.55 - _f.x * 1.5,
++        (jet ? 3.2 : 2.2) + sp * 0.07 * rk,
++        lv.z * 0.55 - _f.z * 1.5,
++        1.2,
++        0.2 + t.W * 0.03,
++        0.8,
++        time,
++      );
++    }
++  }
+   function boatTick2(b, dt, time) {
+     const body = b.body,
+       t = b.spec;
+@@ -2118,7 +2232,9 @@ export function createBoats(game, opts = {}) {
+             ? (glades()?.levelAt(sx, sz) ?? SEA) + 0.01
+             : SEA + 0.035;
+       if (wake) {
+-        if (water) {
++        if (water && BOAT_FX_V2)
++          emitWaterFx(b, t, tr, lv, sp, vS, k, sx, sz, air, time);
++        else if (water) {
+           // nov20 (user target: an airboat throwing a big white wake): the flat airboat hull churns a wide white wash
+           // and pushes a full bow wave; the arms grow with speed for every hull
+           wake.addWake(
+@@ -3427,7 +3543,32 @@ export function createBoats(game, opts = {}) {
+         if (b._vy != null && b._vy < -1.6 && vy > b._vy + 1.2 && sp > 5) {
+           b.slam = Math.min(1, -b._vy / 5);
+           game.emit?.('boatSlam', { vehicle: b, strength: b.slam });
+-          if (wake) {
++          if (wake && BOAT_FX_V2) {
++            // Nov 22: a slam / landing throws a ring of water off both bow shoulders and a burst ahead, sized by the hull
++            const f = b.heading,
++              fx = Math.sin(f),
++              fz = Math.cos(f);
++            const L = b.spec.L,
++              Wd = b.spec.W,
++              n = Math.round((6 + L * 1.6) * (0.5 + b.slam));
++            for (const sd of [1, -1]) {
++              const px = tr.x + fx * L * 0.15 + fz * sd * Wd * 0.5;
++              const pz = tr.z + fz * L * 0.15 - fx * sd * Wd * 0.5;
++              wake.burst(
++                n,
++                px,
++                drawnWaterY(px, pz) + 0.05,
++                pz,
++                fx * sp * 0.35 + fz * sd * (2.5 + 2.5 * b.slam),
++                2.5 + 4 * b.slam,
++                fz * sp * 0.35 - fx * sd * (2.5 + 2.5 * b.slam),
++                3,
++                0.22 + Wd * 0.04,
++                1.0,
++                time,
++              );
++            }
++          } else if (wake) {
+             const f = b.heading,
+               fx = Math.sin(f),
+               fz = Math.cos(f);
+diff --git a/src/vehicles/boats/wakefx.js b/src/vehicles/boats/wakefx.js
+index 03156b745..54f559e4d 100644
+--- a/src/vehicles/boats/wakefx.js
++++ b/src/vehicles/boats/wakefx.js
+@@ -7,18 +7,28 @@ import * as THREE from 'three';
+ // speed) and the arms 9 s. Now the wash is churned foam that breaks up within ~2.5 s right behind the hull and the two
+ // bow-wave arms are thin lines that fade within ~20 m; alpha tops out lower. ?longwake=1 = old.
+ const LONG_WAKE = /[?&]longwake=1\b/.test(globalThis.location?.search || '');
+-const WASH_LIFE = LONG_WAKE ? 13 : 2.6;
+-const ARM_LIFE = LONG_WAKE ? 9 : 4.2;
+-const ARM_GAIN = LONG_WAKE ? 1 : 1.7;
+-const A_MAX = LONG_WAKE ? 0.62 : 0.45;
++// Nov 22 (user: "make the water splashing and wakes look way better, right now it's almost non-existent"): the foam rode
++// a flat plane at sea level, so the swell drawn around a boat in open water swallowed most of it. Now every foam vertex
++// rides the same Gerstner swell the ocean draws (waves.js GLSL, faded by the shore / inland calm sampled at emission),
++// the white trail behind the hull is denser and lives a little longer before it breaks up, and the two bow-wave arms
++// run outward at the Kelvin angle (lateral speed ~ 0.34 x boat speed) and fade out wide. ?boatfx=0 = the morning look.
++const FX_OLD = /[?&]boatfx=0\b/.test(globalThis.location?.search || '');
++const WASH_LIFE = LONG_WAKE ? 13 : FX_OLD ? 2.6 : 4.2;
++const ARM_LIFE = LONG_WAKE ? 9 : FX_OLD ? 4.2 : 7.5;
++const ARM_GAIN = LONG_WAKE ? 1 : FX_OLD ? 1.7 : 1.35;
++const A_MAX = LONG_WAKE ? 0.62 : FX_OLD ? 0.45 : 0.6;
++export const BOAT_FX_V2 = !FX_OLD && !LONG_WAKE;
+ 
+ export function createWakeFx(scene, opts = {}) {
++  const waves = opts.waves || null; // shared swell (src/world/env/waves.js): the foam rides it
++  const waveGlsl = waves?.glsl && BOAT_FX_V2;
+   const MAXQ = opts.quads || 3600,
+-    MAXP = opts.particles || 3200;
++    MAXP = opts.particles || 4800;
+   // ---------------- foam ribbons: each quad = 4 verts {center xyz, dir xz * side, birth, w0, kind/strength}
+   const pos = new Float32Array(MAXQ * 4 * 3),
+     dir = new Float32Array(MAXQ * 4 * 2),
+     dat = new Float32Array(MAXQ * 4 * 4),
++    ext = new Float32Array(MAXQ * 4 * 2),
+     idx = new Uint32Array(MAXQ * 6);
+   for (let i = 0; i < MAXQ; i++) {
+     const a = i * 4;
+@@ -29,17 +39,24 @@ export function createWakeFx(scene, opts = {}) {
+       THREE.DynamicDrawUsage,
+     ),
+     aDir = new THREE.BufferAttribute(dir, 2).setUsage(THREE.DynamicDrawUsage),
+-    aDat = new THREE.BufferAttribute(dat, 4).setUsage(THREE.DynamicDrawUsage);
++    aDat = new THREE.BufferAttribute(dat, 4).setUsage(THREE.DynamicDrawUsage),
++    aExt = new THREE.BufferAttribute(ext, 2).setUsage(THREE.DynamicDrawUsage);
+   g.setAttribute('position', aPos);
+   g.setAttribute('adir', aDir);
+   g.setAttribute('adat', aDat);
++  g.setAttribute('aext', aExt); // x: arm spread speed (m/s), y: swell weight at the sample (0 calm .. 1 open sea)
+   g.setIndex(new THREE.BufferAttribute(idx, 1));
+   g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6);
+   const uni = {
+     uTime: { value: 0 },
+     uTint: { value: new THREE.Color(0.93, 0.97, 1.0) },
+     uNight: { value: 0 },
++    uFoamWave: { value: 0 },
+   };
++  if (waveGlsl) {
++    for (const k of ['uWaveA', 'uWaveB', 'uWaveTime', 'uWaveOn'])
++      uni[k] = waves.uniforms[k];
++  }
+   const mat = new THREE.ShaderMaterial({
+     transparent: true,
+     depthWrite: false,
+@@ -47,13 +64,17 @@ export function createWakeFx(scene, opts = {}) {
+     polygonOffsetFactor: -2,
+     polygonOffsetUnits: -2,
+     uniforms: uni,
+-    vertexShader: `attribute vec2 adir; attribute vec4 adat; uniform float uTime; varying float vAge; varying float vLife; varying float vKind; varying float vStr; varying vec2 vW; varying float vSide; varying vec2 vD;
++    vertexShader: `${waveGlsl ? waves.glsl : ''}
++      attribute vec2 adir; attribute vec4 adat; attribute vec2 aext; uniform float uTime; uniform float uFoamWave; varying float vAge; varying float vLife; varying float vKind; varying float vStr; varying vec2 vW; varying float vSide; varying vec2 vD;
+       void main(){ float age = max(0.0, uTime - adat.x); vAge = age; vKind = adat.z; vStr = adat.w; vLife = adat.z < 0.5 ? ${WASH_LIFE.toFixed(1)} : ${ARM_LIFE.toFixed(1)};
+         float sgn = sign(adat.y); float w0 = abs(adat.y);
+-        float spread = adat.z < 0.5 ? 0.22 * age : 2.1 * age * exp(-age * 0.05);   // wash widens slowly; arms run outward
++        float armV = ${BOAT_FX_V2 ? 'max(aext.x, 0.8)' : '2.1'};
++        float spread = adat.z < 0.5 ? ${BOAT_FX_V2 ? '0.3' : '0.22'} * age : armV * age * exp(-age * 0.05);   // wash widens slowly; arms run outward (Kelvin)
+         float halfW = adat.z < 0.5 ? w0 + spread : 0.0;
+         vec3 p = position; vec2 off = adir * (adat.z < 0.5 ? sgn * halfW : (spread + w0) + sgn * (0.35 + 0.1 * age));
+-        p.xz += off; vSide = sgn; vW = p.xz - floor(cameraPosition.xz / 512.0) * 512.0; vD = normalize(adir + vec2(1e-5, 0.0));
++        p.xz += off;
++        ${waveGlsl ? 'if ( uFoamWave > 0.5 && aext.y > 0.001 ) { vec3 wn; p.y += waveDisp( p.xz, 140.0, 0.0, wn ).y * aext.y; }' : ''}
++        vSide = sgn; vW = p.xz - floor(cameraPosition.xz / 512.0) * 512.0; vD = normalize(adir + vec2(1e-5, 0.0));
+         gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); }`,
+     // nov20 (user target: a white, torn airboat wake): foam is streaks along the track (noise stretched along the
+     // wake), dense and white only right behind the hull, thinning to lace at the wash's sides and with age, milky
+@@ -74,9 +95,16 @@ export function createWakeFx(scene, opts = {}) {
+         float prof = vKind < 0.5 ? core * mix(0.6, 1.0, young) + lace * 0.45 * (1.0 - young) : smoothstep(1.0, 0.15, s) * 0.8;
+         // e1: the young core passed the threshold almost everywhere and read as a flat white slab; it now stays
+         // torn (higher threshold, wider ramp) and tops out semi-transparent
+-        float th = mix(0.46, 0.76, sqrt(t)) - young * 0.04;
++        float th = mix(${BOAT_FX_V2 ? '0.4, 0.74' : '0.46, 0.76'}, sqrt(t)) - young * ${BOAT_FX_V2 ? '0.07' : '0.04'};
+         float a = smoothstep(th, th + 0.2, streak) * prof * fade * vStr * mix(0.62, 0.4, t) * born;
+-        float milk = young * vStr * prof * 0.09 * streak * born;
++        ${
++          BOAT_FX_V2
++            ? `// big torn patches: the trail breaks up into islands of foam as it ages; the V arms into broken lace
++        float tear = n(vec2(q.x * 0.45, q.y * 0.11) + 7.3);
++        a *= vKind < 0.5 ? mix(1.0, smoothstep(0.32, 0.68, tear), clamp(0.45 + t * 1.2, 0.0, 1.0)) : smoothstep(0.3, 0.7, n(vec2(q.x * 0.6, q.y * 0.3) + 3.1));`
++            : ''
++        }
++        float milk = young * vStr * prof * ${BOAT_FX_V2 ? '0.2' : '0.09'} * streak * born;
+         a += milk;
+         a *= vKind > 0.5 ? ${ARM_GAIN.toFixed(2)} : 1.0; // Nov 22: the V lines read on dark swamp water
+         if (a < 0.01) discard;
+@@ -87,6 +115,8 @@ export function createWakeFx(scene, opts = {}) {
+   mesh.frustumCulled = false;
+   mesh.renderOrder = 1;
+   scene.add(mesh);
++  let curSpread = 2.1,
++    curWave = 0;
+   let qHead = 0,
+     qCount = 0,
+     qDirty = false;
+@@ -135,11 +165,16 @@ export function createWakeFx(scene, opts = {}) {
+       dat[(v + k) * 4 + 1] = Math.max(0.001, p[5]) * S[k];
+       dat[(v + k) * 4 + 2] = kind;
+       dat[(v + k) * 4 + 3] = str;
++      ext[(v + k) * 2] = curSpread;
++      ext[(v + k) * 2 + 1] = curWave;
+     }
+     qDirty = true;
+   }
+   // add a wake sample at the stern. (rx, rz) = unit vector to port. w = half width of the wash, str 0..1, arms: bow-wave strength
+-  function addWake(key, x, y, z, rx, rz, w, str, arms, time) {
++  // ex (optional): { spread: arm speed outward m/s, wave: swell weight 0..1 at this spot }
++  function addWake(key, x, y, z, rx, rz, w, str, arms, time, ex = null) {
++    curSpread = ex?.spread ?? 2.1;
++    curWave = ex?.wave ?? 0;
+     const L = last.get(key);
+     if (L && time - L.t < 1.2 && Math.hypot(x - L.x, z - L.z) < 12) {
+       quad(
+@@ -234,9 +269,9 @@ export function createWakeFx(scene, opts = {}) {
+     },
+     vertexShader: `attribute vec3 avel; attribute vec3 adat; uniform float uTime; uniform float uSea; uniform float uScale; varying float vA;
+       void main(){ float age = uTime - adat.x; float life = adat.z; vec3 p = position + avel * age * exp(-age * 0.35) + vec3(0.0, -4.9 * age * age, 0.0);
+-        float t = clamp(age / life, 0.0, 1.0); vA = (age < 0.0 || age > life || p.y < uSea - 0.05) ? 0.0 : (1.0 - t) * 0.42;
+-        vec4 mv = viewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mv; gl_PointSize = min(48.0, adat.y * (1.0 + 1.6 * t) * uScale / max(0.5, -mv.z)); }`,
+-    fragmentShader: `uniform float uNight; varying float vA; void main(){ vec2 c = gl_PointCoord - 0.5; float d = dot(c, c) * 4.0; float a = vA * smoothstep(1.0, 0.1, d); if (a < 0.01) discard; gl_FragColor = vec4(vec3(0.95, 0.98, 1.0) * mix(1.0, 0.4, uNight), a); }`,
++        float t = clamp(age / life, 0.0, 1.0); float floorY = ${BOAT_FX_V2 ? 'position.y - 0.3' : 'uSea - 0.05'}; vA = (age < 0.0 || age > life || p.y < floorY) ? 0.0 : (1.0 - t) * ${BOAT_FX_V2 ? '0.48' : '0.42'};
++        vec4 mv = viewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mv; gl_PointSize = min(${BOAT_FX_V2 ? '56.0' : '48.0'}, adat.y * (1.0 + 1.6 * t) * uScale / max(0.5, -mv.z)); }`,
++    fragmentShader: `uniform float uNight; varying float vA; void main(){ vec2 c = gl_PointCoord - 0.5; float d = dot(c, c) * 4.0; float a = vA * ${BOAT_FX_V2 ? 'exp(-d * 2.6) * (1.0 - smoothstep(0.7, 1.0, d))' : 'smoothstep(1.0, 0.1, d)'}; if (a < 0.01) discard; gl_FragColor = vec4(vec3(0.95, 0.98, 1.0) * mix(1.0, 0.4, uNight), a); }`,
+   });
+   const pts = new THREE.Points(pg, pmat);
+   pts.frustumCulled = false;
+@@ -276,10 +311,15 @@ export function createWakeFx(scene, opts = {}) {
+   function update(time, night, sea, viewH) {
+     uni.uTime.value = time;
+     uni.uNight.value = night ? 1 : 0;
++    uni.uFoamWave.value = waves?.shaderOn ? 1 : 0;
+     pmat.uniforms.uSea.value = sea;
+     if (viewH) pmat.uniforms.uScale.value = viewH * 0.55;
+     if (qDirty) {
+-      aPos.needsUpdate = aDir.needsUpdate = aDat.needsUpdate = true;
++      aPos.needsUpdate =
++        aDir.needsUpdate =
++        aDat.needsUpdate =
++        aExt.needsUpdate =
++          true;
+       qDirty = false;
+       g.setDrawRange(0, qCount * 6);
+     }

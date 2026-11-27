@@ -1,0 +1,156 @@
+{
+ "tag": "r3",
+ "variants": {
+  "default": {
+   "downtown": {
+    "frames": 111,
+    "checks": 7180,
+    "inside": 89,
+    "pedHits": 0,
+    "playerHits": 0,
+    "pushes": 74,
+    "insidePer1k": 12.4,
+    "pedHitsPer1k": 0,
+    "worst": [
+     [
+      436,
+      -127,
+      "talk",
+      "LeftHand"
+     ],
+     [
+      436,
+      -127,
+      "talk",
+      "LeftForeArm"
+     ],
+     [
+      385,
+      -118,
+      "flee",
+      "RightHand"
+     ],
+     [
+      385,
+      -118,
+      "flee",
+      "Head"
+     ],
+     [
+      382,
+      -120,
+      "flee",
+      "RightForeArm"
+     ],
+     [
+      384,
+      -118,
+      "film",
+      "LeftHand"
+     ],
+     [
+      384,
+      -118,
+      "film",
+      "LeftHand"
+     ],
+     [
+      384,
+      -118,
+      "film",
+      "RightHand"
+     ],
+     [
+      385,
+      -118,
+      "approach",
+      "RightHand"
+     ],
+     [
+      414,
+      -123,
+      "call",
+      "LeftHand"
+     ]
+    ],
+    "near": 23,
+    "fps": 18
+   },
+   "keys": {
+    "frames": 194,
+    "checks": 645,
+    "inside": 27,
+    "pedHits": 0,
+    "playerHits": 0,
+    "pushes": 17,
+    "insidePer1k": 41.86,
+    "pedHitsPer1k": 0,
+    "worst": [
+     [
+      -1155,
+      5548,
+      "walk",
+      "LeftHand"
+     ],
+     [
+      -1155,
+      5548,
+      "walk",
+      "RightForeArm"
+     ],
+     [
+      -1155,
+      5548,
+      "walk",
+      "LeftForeArm"
+     ],
+     [
+      -1155,
+      5548,
+      "walk",
+      "LeftForeArm"
+     ],
+     [
+      -1154,
+      5547,
+      "walk",
+      "RightHand"
+     ],
+     [
+      -1155,
+      5547,
+      "walk",
+      "Head"
+     ],
+     [
+      -1155,
+      5547,
+      "walk",
+      "LeftHand"
+     ],
+     [
+      -1154,
+      5547,
+      "walk",
+      "RightHand"
+     ],
+     [
+      -1155,
+      5547,
+      "walk",
+      "LeftForeArm"
+     ],
+     [
+      -1155,
+      5547,
+      "walk",
+      "Head"
+     ]
+    ],
+    "near": 28,
+    "fps": 24
+   }
+  }
+ },
+ "consoleErrors": []
+}

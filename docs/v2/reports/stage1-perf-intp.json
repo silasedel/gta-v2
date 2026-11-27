@@ -1,0 +1,41 @@
+{
+ "set": "intp",
+ "when": "2026-11-17T07:11:35.730Z",
+ "places": {
+  "downtown": {
+   "after": "[{\"name\":\"Tidewell Market\",\"pos\":[411,-81],\"facing\":0.01,\"W\":8.5,\"D\":9.75,\"meshes\":210,\"vis\":209,\"inst\":40,\"mats\":186,\"attrs\":{\"normal,position,uv\":46,\"bk0,bk1,bk2,normal,position,uv\":164},\"anim\":5,\"doors\":5,\"front\":[\"gh\",\"fascia\",\"glazed\",\"zl\",\"bulk\",\"dh\"],\"ready\":true,\"matNames\":[\"MeshBasicMaterial:\",\"MeshStandardMaterial:\"]},{\"name\":\"El Rápido\",\"pos\":[386,-80],\"facing\":0.01,\"W\":8.5,\"D\":9.75,\"meshes\":214,\"vis\":213,\"inst\":39,\"mats\":187,\"attrs\":{\"normal,position,uv\":47,\"bk0,bk1,bk2,normal,position,uv\":167},\"anim\":6,\"doors\":5,\"front\":[\"gh\",\"fascia\",\"glazed\",\"zl\",\"bulk\",\"dh\"],\"ready\":true,\"matNames\":[\"MeshBasicMaterial:\",\"MeshStandardMaterial:\"]},{\"name\":\"Conch Stop\",\"pos\":[432,-127],\"facing\":-2.95,\"W\":8.5,\"D\":9.75,\"meshes\":220,\"vis\":219,\"inst\":40,\"mats\":194,\"attrs\":{\"normal,position,uv\":47,\"bk0,bk1,bk2,normal,position,uv\":173},\"anim\":6,\"doors\":5,\"front\":[\"gh\",\"fascia\",\"glazed\",\"zl\",\"bulk\",\"dh\"],\"ready\":true,\"matNames\":[\"MeshBasicMaterial:\",\"MeshStandardMaterial:\"]}]",
+   "base": {
+    "med": 47.1,
+    "p95": 52.5,
+    "avg": 46.92,
+    "renderMs": 20.6,
+    "shadowMs": 0.9,
+    "gpuMs": 40.75,
+    "work": 50.88,
+    "calls": 1122,
+    "progSw": 304,
+    "sys": {
+     "render": 21.09,
+     "world.step": 13.96,
+     "upd:anon#2": 4.06,
+     "fixed:vehiclesFixed": 1.83,
+     "peds": 1.25,
+     "interiors": 0.92,
+     "audio": 0.91,
+     "upd:anon#14": 0.75,
+     "upd:update": 0.69,
+     "hud": 0.61,
+     "upd:unstuckTick": 0.47,
+     "fixed:playerFixed": 0.46
+    },
+    "q": "high",
+    "tris": 5400241,
+    "pending": 136
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico",
+  "ERR THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\n\nMaterial Name: terrain\nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1662: '?:' : ternary operator is not allowed for structures in ESSL 1.0 and webgl\n\n  1657:         vec4 gmn = gmNear(wp);\n  1658:         float gmA = gmn.r, gmP = gmn.g, gmNr = max(gmA, gmP * 0.75);\n  1659:         if (gmNr > 0.015) {\n  1660:           float keys = smoothstep(4150.0, 4500.0, wp.y);\n  1661:  "
+ ]
+}

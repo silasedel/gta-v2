@@ -1,0 +1,284 @@
+{
+  "steps": {
+    "menuFresh": [
+      {
+        "id": "continue",
+        "disabled": true,
+        "hero": false,
+        "desc": "No autosave yet"
+      },
+      {
+        "id": "play",
+        "disabled": false,
+        "hero": true,
+        "desc": "Start the story in the Keys"
+      },
+      {
+        "id": "freeroam",
+        "disabled": false,
+        "hero": false,
+        "desc": "Spawn at Nico’s house with the whole map open"
+      },
+      {
+        "id": "multiplayer",
+        "disabled": false,
+        "hero": false,
+        "desc": "Play with friends"
+      },
+      {
+        "id": "settings",
+        "disabled": false,
+        "hero": false,
+        "desc": "Graphics, audio, controls, display"
+      },
+      {
+        "id": "credits",
+        "disabled": false,
+        "hero": false,
+        "desc": "Who made this, and what with"
+      }
+    ],
+    "unlock": {
+      "locked": false,
+      "card": true,
+      "next": "story2.hardware",
+      "waypoint": false,
+      "log": [
+        {
+          "t": 10,
+          "kind": "unlockCard",
+          "next": "story2.hardware"
+        },
+        {
+          "t": 10.2,
+          "kind": "saved",
+          "reason": "menu:freeroam"
+        }
+      ]
+    },
+    "mission": {
+      "id": "story2.hardware",
+      "running": true,
+      "done": true,
+      "whileWanted": {
+        "pending": "mission:story2.hardware",
+        "why": "wanted",
+        "lastSave": 1795452170517
+      },
+      "after": {
+        "pending": null,
+        "lastSave": 1795452206914,
+        "kind": "auto"
+      },
+      "log": [
+        {
+          "t": 10,
+          "kind": "unlockCard",
+          "next": "story2.hardware"
+        },
+        {
+          "t": 10.2,
+          "kind": "saved",
+          "reason": "menu:freeroam"
+        },
+        {
+          "t": 41.9,
+          "kind": "deferred",
+          "why": "wanted",
+          "reason": "mission:story2.hardware"
+        },
+        {
+          "t": 45.4,
+          "kind": "saved",
+          "reason": "mission:story2.hardware (deferred)"
+        }
+      ]
+    },
+    "dev": {
+      "refused": {
+        "ok": false,
+        "reason": "dev"
+      },
+      "exit": false,
+      "unchanged": true
+    },
+    "safehouse": {
+      "saved": true,
+      "log": [
+        {
+          "t": 46.2,
+          "kind": "refused",
+          "why": "dev",
+          "reason": "test:dev"
+        },
+        {
+          "t": 49,
+          "kind": "safehouse",
+          "id": "nicoHouse"
+        },
+        {
+          "t": 49.6,
+          "kind": "saved",
+          "reason": "safehouse:nicoHouse"
+        }
+      ]
+    },
+    "saved": {
+      "cash": 5321,
+      "bank": 680,
+      "inventory": [
+        "fist",
+        "pistol",
+        "shotgun"
+      ],
+      "ammo": {
+        "pistol": 192,
+        "shotgun": 14
+      },
+      "weapon": "pistol",
+      "cars": [
+        "Test Pickup@garage"
+      ],
+      "pos": [
+        -1008,
+        5185
+      ],
+      "day": 1,
+      "hour": 13.8,
+      "stat": 7,
+      "done": [
+        "intro2.arrest",
+        "intro2.counselor1",
+        "intro2.counselor2",
+        "intro2.escape",
+        "intro2.home",
+        "intro2.opening",
+        "intro2.packages",
+        "intro2.prisonCell",
+        "intro2.prisonWalk",
+        "intro2.robbery",
+        "intro2.seaplane",
+        "intro2.smuggling",
+        "intro2.swamp",
+        "intro2.switchNico",
+        "story2.hardware"
+      ],
+      "freeRoam": true,
+      "locked": false
+    },
+    "menuAfter": [
+      {
+        "id": "continue",
+        "disabled": false,
+        "hero": true,
+        "desc": "Day 1 · Key Largo · $5,321 · Nov 23 9:43 AM"
+      },
+      {
+        "id": "play",
+        "disabled": false,
+        "hero": false,
+        "desc": "The next story mission"
+      },
+      {
+        "id": "freeroam",
+        "disabled": false,
+        "hero": false,
+        "desc": "Spawn at Nico’s house with the whole map open"
+      },
+      {
+        "id": "restart",
+        "disabled": false,
+        "hero": false,
+        "desc": "Erase your progress and begin again"
+      },
+      {
+        "id": "multiplayer",
+        "disabled": false,
+        "hero": false,
+        "desc": "Play with friends"
+      },
+      {
+        "id": "settings",
+        "disabled": false,
+        "hero": false,
+        "desc": "Graphics, audio, controls, display"
+      },
+      {
+        "id": "credits",
+        "disabled": false,
+        "hero": false,
+        "desc": "Who made this, and what with"
+      }
+    ],
+    "loaded": {
+      "cash": 5321,
+      "bank": 680,
+      "inventory": [
+        "fist",
+        "pistol",
+        "shotgun"
+      ],
+      "ammo": {
+        "pistol": 192,
+        "shotgun": 14
+      },
+      "weapon": "pistol",
+      "cars": [
+        "Test Pickup@garage"
+      ],
+      "pos": [
+        -1008,
+        5185
+      ],
+      "day": 1,
+      "hour": 13.8,
+      "stat": 7,
+      "done": [
+        "intro2.arrest",
+        "intro2.counselor1",
+        "intro2.counselor2",
+        "intro2.escape",
+        "intro2.home",
+        "intro2.opening",
+        "intro2.packages",
+        "intro2.prisonCell",
+        "intro2.prisonWalk",
+        "intro2.robbery",
+        "intro2.seaplane",
+        "intro2.smuggling",
+        "intro2.swamp",
+        "intro2.switchNico",
+        "story2.hardware"
+      ],
+      "freeRoam": true,
+      "locked": false
+    }
+  },
+  "errors": [],
+  "ok": true,
+  "compare": {
+    "cash": true,
+    "bank": true,
+    "inventory": true,
+    "ammo": true,
+    "weapon": true,
+    "cars": true,
+    "pos": true,
+    "day": true,
+    "hour": true,
+    "stat": true,
+    "done": true,
+    "freeRoam": true,
+    "locked": true
+  },
+  "checks": {
+    "continueGreyedWhenNone": true,
+    "continueLiveAfterSave": true,
+    "freeRoamOpen": true,
+    "deferredWhileWanted": true,
+    "savedOnceClear": true,
+    "devRefused": true,
+    "safehouse": true,
+    "stateMatches": true
+  }
+}

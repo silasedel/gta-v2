@@ -1,0 +1,137 @@
+{
+ "set": "ab_int",
+ "when": "2026-11-17T07:15:04.004Z",
+ "places": {
+  "downtown": {
+   "after": "{\"culled\":3}",
+   "interiorCull": {
+    "off": {
+     "med": 54.4,
+     "p95": 59.4,
+     "avg": 54.19,
+     "renderMs": 27.8,
+     "shadowMs": 1.33,
+     "gpuMs": 38.8,
+     "work": 52.93,
+     "calls": 1137,
+     "progSw": 302,
+     "sys": {
+      "render": 27.96,
+      "world.step": 6.64,
+      "upd:anon#2": 4.59,
+      "peds": 1.47,
+      "interiors": 1.33,
+      "fixed:vehiclesFixed": 1.26,
+      "audio": 0.97,
+      "upd:anon#14": 0.9,
+      "hud": 0.75,
+      "upd:update": 0.74,
+      "fixed:playerFixed": 0.6,
+      "upd:unstuckTick": 0.58,
+      "upd:anon#28": 0.23,
+      "env": 0.23
+     },
+     "q": "high",
+     "tris": 5830011,
+     "pending": 29
+    },
+    "on": {
+     "med": 43.6,
+     "p95": 49.6,
+     "avg": 43.88,
+     "renderMs": 19.6,
+     "shadowMs": 1.35,
+     "gpuMs": 31.39,
+     "work": 43.09,
+     "calls": 592,
+     "progSw": 205,
+     "sys": {
+      "render": 20.86,
+      "world.step": 5.86,
+      "upd:anon#2": 3.3,
+      "peds": 1.45,
+      "interiors": 1.28,
+      "fixed:vehiclesFixed": 1.05,
+      "upd:anon#14": 1.03,
+      "audio": 1.02,
+      "hud": 0.79,
+      "upd:update": 0.7,
+      "fixed:playerFixed": 0.51,
+      "upd:unstuckTick": 0.47,
+      "upd:anon#28": 0.24
+     },
+     "q": "high",
+     "tris": 4629441,
+     "pending": 0
+    }
+   }
+  },
+  "beach": {
+   "after": "{\"culled\":0}",
+   "interiorCull": {
+    "off": {
+     "med": 39.2,
+     "p95": 45,
+     "avg": 38.91,
+     "renderMs": 20.9,
+     "shadowMs": 1.33,
+     "gpuMs": 15.11,
+     "work": 38.6,
+     "calls": 853,
+     "progSw": 258,
+     "sys": {
+      "render": 20.84,
+      "world.step": 4.22,
+      "peds": 2.32,
+      "interiors": 1.2,
+      "audio": 0.96,
+      "upd:anon#14": 0.78,
+      "fixed:vehiclesFixed": 0.66,
+      "hud": 0.6,
+      "upd:update": 0.49,
+      "upd:unstuckTick": 0.42,
+      "fixed:playerFixed": 0.31,
+      "upd:anon#2": 0.29,
+      "upd:anon#28": 0.26
+     },
+     "q": "high",
+     "tris": 5536435,
+     "pending": 0
+    },
+    "on": {
+     "med": 37.4,
+     "p95": 42,
+     "avg": 37.13,
+     "renderMs": 17.8,
+     "shadowMs": 1.35,
+     "gpuMs": 14.97,
+     "work": 36.17,
+     "calls": 588,
+     "progSw": 217,
+     "sys": {
+      "render": 16.03,
+      "world.step": 3.91,
+      "peds": 2.01,
+      "interiors": 1.04,
+      "audio": 0.82,
+      "fixed:vehiclesFixed": 0.79,
+      "upd:anon#14": 0.72,
+      "hud": 0.58,
+      "upd:update": 0.42,
+      "upd:unstuckTick": 0.36,
+      "fixed:playerFixed": 0.27,
+      "upd:anon#2": 0.25,
+      "upd:anon#28": 0.25
+     },
+     "q": "high",
+     "tris": 4699493,
+     "pending": 0
+    }
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico",
+  "ERR THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\n\nMaterial Name: roadDecals\nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1591: 'mapTransform' : undeclared identifier\n\n  1586: \tvec3 totalEmissiveRadiance = emissive;\n  1587: #if defined( USE_LOGDEPTHBUF )\n  1588: \tgl_FragDepth = vIsPerspective == 0.0 ? gl_FragCoord.z : log2( vFragDepth ) * logDepthBufFC * 0.5;\n  1589: #endif\n  1590: \t#ifdef USE_MAP\n> 1591:         diffuseColo"
+ ]
+}

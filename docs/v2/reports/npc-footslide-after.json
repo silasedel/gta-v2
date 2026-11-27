@@ -1,0 +1,49 @@
+{
+ "tag": "after",
+ "r": 90,
+ "variants": {
+  "default": {
+   "downtown": {
+    "n": 0,
+    "why": {
+     "notWalkingNear": 319,
+     "footSwitch": 10,
+     "dt": 8
+    },
+    "hooked": 24,
+    "states": {
+     "walk": 9,
+     "lean": 1,
+     "bench": 6,
+     "talk": 8
+    },
+    "walkNear": 9
+   },
+   "brickell": {
+    "n": 336,
+    "people": 6,
+    "slideMs": 0.225,
+    "slideP90": 0.536,
+    "slideShare": 0.159,
+    "ratio": 0.966,
+    "ratioP10": 0.759,
+    "ratioP90": 1.052,
+    "fps": 28,
+    "why": {
+     "notWalkingNear": 901,
+     "footSwitch": 125,
+     "bodySpeed": 129,
+     "lifted": 11,
+     "dt": 6
+    },
+    "states": {
+     "talk": 7,
+     "walk": 9,
+     "bench": 6,
+     "watch": 1
+    },
+    "walkNear": 7
+   }
+  }
+ }
+}

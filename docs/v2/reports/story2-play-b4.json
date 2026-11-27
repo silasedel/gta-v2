@@ -1,0 +1,75 @@
+{
+ "when": "2026-11-20T22:15:04.883Z",
+ "args": {
+  "missions": "story2.insideWoman,story2.cleanSweep,story2.nightRun",
+  "tag": "b4",
+  "per": "170",
+  "max": "540"
+ },
+ "missions": {
+  "story2.insideWoman": {
+   "steps": [
+    "brief",
+    "drive",
+    "guard",
+    "play"
+   ],
+   "passed": false,
+   "fails": 0,
+   "choices": [
+    "charm"
+   ],
+   "start": 189174,
+   "errors": [],
+   "result": "stuck"
+  },
+  "story2.cleanSweep": {
+   "steps": [
+    "brief",
+    "way",
+    "in",
+    "desk",
+    "out",
+    "clear"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "fence"
+   ],
+   "start": 365416,
+   "seconds": 105,
+   "errors": []
+  },
+  "story2.nightRun": {
+   "steps": [
+    "brief",
+    "board",
+    "cross",
+    "patrol",
+    "drop",
+    "ines"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "dark"
+   ],
+   "start": 473914,
+   "seconds": 56,
+   "errors": []
+  }
+ },
+ "fails": [
+  {
+   "id": "story2.insideWoman",
+   "reason": "mission time limit",
+   "handled": true
+  }
+ ],
+ "errors": [],
+ "shots": [],
+ "ok": false,
+ "forced": [],
+ "seconds": 531
+}

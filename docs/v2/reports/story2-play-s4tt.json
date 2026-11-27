@@ -1,0 +1,56 @@
+{
+ "when": "2026-11-21T00:18:36.061Z",
+ "args": {
+  "missions": "story4.tito,story4.tracker",
+  "shots": true,
+  "max": "560",
+  "per": "300",
+  "tag": "s4tt"
+ },
+ "missions": {
+  "story4.tito": {
+   "steps": [
+    "car",
+    "race",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 89019,
+   "seconds": 68,
+   "errors": []
+  },
+  "story4.tracker": {
+   "steps": [
+    "brief",
+    "in",
+    "plant",
+    "out",
+    "clear"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 227050,
+   "seconds": 0,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [
+  "docs/v2/shots/missions_nov20/tito/00_car.png",
+  "docs/v2/shots/missions_nov20/tito/01_race.png",
+  "docs/v2/shots/missions_nov20/tito/02_paid.png",
+  "docs/v2/shots/missions_nov20/tracker/s4.tracker.brief_a.png",
+  "docs/v2/shots/missions_nov20/tracker/s4.tracker.brief_b.png",
+  "docs/v2/shots/missions_nov20/tracker/01_in.png",
+  "docs/v2/shots/missions_nov20/tracker/02_plant.png",
+  "docs/v2/shots/missions_nov20/tracker/03_out.png",
+  "docs/v2/shots/missions_nov20/tracker/04_clear.png"
+ ],
+ "ok": true,
+ "forced": [],
+ "seconds": 234
+}

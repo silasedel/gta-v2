@@ -1,0 +1,230 @@
+{
+ "set": "profile2",
+ "q": "",
+ "run": [
+  {
+   "med": 44.2,
+   "p95": 98.4,
+   "calls": 261,
+   "tris": 3779,
+   "programs": 1017,
+   "gpu": 28.2,
+   "cpu": "render:20.0 upd:anon#2:8.1 env:3.2 upd:anon#70:3.1 upd:anon#38:2.6 upd:housesTick:2.3",
+   "gl": 3.055
+  },
+  {
+   "med": 43,
+   "p95": 100.3,
+   "calls": 244,
+   "tris": 3423,
+   "programs": 1028,
+   "gpu": 45.9,
+   "cpu": "render:12.1 upd:anon#2:7.5 world.step:3.9 upd:anon#70:2.6 env:2.5 upd:anon#38:2.4",
+   "gl": 2.551
+  },
+  {
+   "med": 38.5,
+   "p95": 354.2,
+   "calls": 252,
+   "tris": 3422,
+   "programs": 1028,
+   "gpu": 39.1,
+   "cpu": "render:23.9 upd:anon#2:7.7 world.step:4.2 upd:anon#38:2.5 env:2.4 upd:anon#70:2.1",
+   "gl": 2.095
+  },
+  {
+   "med": 36.1,
+   "p95": 69.9,
+   "calls": 252,
+   "tris": 3574,
+   "programs": 1028,
+   "gpu": 50.6,
+   "cpu": "render:11.5 upd:anon#2:4.8 world.step:4.5 env:2.8 upd:anon#38:2.6 upd:anon#36:1.0",
+   "gl": 0.679
+  },
+  {
+   "med": 38.6,
+   "p95": 170.9,
+   "calls": 271,
+   "tris": 3973,
+   "programs": 1028,
+   "gpu": 96.2,
+   "cpu": "render:11.0 upd:anon#2:4.6 world.step:4.6 upd:anon#38:2.6 upd:update:1.4 env:1.2",
+   "gl": 0.49
+  },
+  {
+   "med": 37.8,
+   "p95": 91.5,
+   "calls": 430,
+   "tris": 6382,
+   "programs": 1028,
+   "gpu": 92.2,
+   "cpu": "render:12.6 world.step:5.0 upd:anon#2:4.5 upd:anon#38:2.6 upd:anon#36:1.0 upd:unstuckTick:0.9",
+   "gl": 0.285
+  },
+  {
+   "med": 40.9,
+   "p95": 189.2,
+   "calls": 286,
+   "tris": 4561,
+   "programs": 1029,
+   "gpu": 121.9,
+   "cpu": "render:10.8 world.step:4.5 upd:anon#2:3.5 upd:anon#38:2.4 upd:update:2.0 upd:anon#36:1.1",
+   "gl": 0.426
+  },
+  {
+   "med": 41,
+   "p95": 298,
+   "calls": 359,
+   "tris": 6139,
+   "programs": 1029,
+   "gpu": 88.4,
+   "cpu": "render:10.9 world.step:4.3 upd:anon#38:2.4 upd:anon#2:2.2 upd:anon#36:1.1 upd:unstuckTick:1.1",
+   "gl": 0.288
+  },
+  {
+   "med": 33.7,
+   "p95": 161.4,
+   "calls": 299,
+   "tris": 5467,
+   "programs": 1030,
+   "gpu": 87.6,
+   "cpu": "render:11.0 world.step:4.6 upd:anon#38:2.4 upd:anon#2:1.0 upd:unstuckTick:0.9 upd:anon#36:0.9",
+   "gl": 0.354
+  },
+  {
+   "med": 34.6,
+   "p95": 172.1,
+   "calls": 306,
+   "tris": 5524,
+   "programs": 1030,
+   "gpu": 104.2,
+   "cpu": "render:11.3 world.step:4.7 upd:anon#38:2.4 upd:anon#36:1.7 upd:update:1.2 upd:unstuckTick:1.1",
+   "gl": 0.404
+  }
+ ],
+ "profiles": [
+  {
+   "base": {
+    "ms": 33.8,
+    "calls": 310,
+    "tris": 5517852
+   },
+   "ssr": {
+    "ms": 35,
+    "calls": 307,
+    "tris": 5533353
+   },
+   "cypress": {
+    "ms": 34.9,
+    "calls": 280,
+    "tris": 4661063
+   },
+   "oaks": {
+    "ms": 28.2,
+    "calls": 303,
+    "tris": 4966401
+   },
+   "moss": {
+    "ms": 25.2,
+    "calls": 279,
+    "tris": 4952385
+   },
+   "ferns": {
+    "ms": 26.5,
+    "calls": 328,
+    "tris": 5893132
+   },
+   "flocks": {
+    "ms": 26.7,
+    "calls": 272,
+    "tris": 3916699
+   },
+   "wildlife": {
+    "ms": 26.6,
+    "calls": 271,
+    "tris": 3432429
+   },
+   "snags": {
+    "ms": 25.8,
+    "calls": 288,
+    "tris": 3708839
+   },
+   "shadowsOff": {
+    "ms": 4345,
+    "calls": 296,
+    "tris": 3640170
+   },
+   "trisBy": [
+    "?:2292k",
+    "gl:1564k",
+    "countryside:1300k",
+    "car-far:597k",
+    "base:392k",
+    "r:364k",
+    "tile-batch:M.far:350k",
+    "chunk-mid--:310k",
+    "tile-batch:terrain-lod:306k",
+    "chunk-far-:300k",
+    "chunk-far--:277k",
+    "terrain-lod:223k",
+    "LOD:184k",
+    "miami-city:124k"
+   ],
+   "cpu": [
+    "render:469.05",
+    "world.step:3.95",
+    "upd:anon#38:2.14",
+    "upd:anon#2:1.88",
+    "upd:update:1.27",
+    "upd:anon#36:0.95",
+    "upd:unstuckTick:0.68",
+    "fixed:boatsFixed:0.45"
+   ]
+  }
+ ],
+ "passes": {
+  "main": {
+   "trisK": 5659,
+   "draws": 318,
+   "top": [
+    "countryside:2302k",
+    "gl:2094k",
+    "tile-batch:M.far:332k",
+    "tile-batch:terrain-lod:291k",
+    "LOD:137k",
+    "hull:90k",
+    "chunk-mid--:83k",
+    "?:55k"
+   ]
+  },
+  "shadow:OrthographicCamera:2048": {
+   "trisK": 114,
+   "draws": 2,
+   "top": [
+    "LOD:114k"
+   ]
+  },
+  "shadow:OrthographicCamera:4096": {
+   "trisK": 336,
+   "draws": 14,
+   "top": [
+    "countryside:256k",
+    "gl:60k",
+    "reg-stop:5k",
+    "?:3k",
+    "reg-sign-posts:3k",
+    "metal:2k",
+    "matte:2k",
+    "reg-limit-:2k"
+   ]
+  }
+ },
+ "summary": {
+  "medMs": 38.6,
+  "p95Ms": 44.2,
+  "calls": 296,
+  "trisK": 4624
+ },
+ "errors": []
+}

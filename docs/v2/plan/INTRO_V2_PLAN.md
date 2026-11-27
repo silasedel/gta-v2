@@ -48,7 +48,7 @@ floating props, no clipping, faces lit.
      camp, enter the shack, untie the associate, escape through the remaining enemies. Optional: recover stolen cash
      from a trailer. Reach the seaplane at the far dock.
 6. **Seaplane escape (playable)**
-   - Panel 12: a white and red floatplane takes off from the water, spray behind it, palms and stilt houses on the shore.
+   - Panel 12: a white and blue floatplane takes off from the water, spray behind it, palms and stilt houses on the shore.
      Board, take off, fly back across the islands to the employer's marina, land on the water, reach the dock.
    - Cutscene: the job is done; transition to Nico's house.
 7. **Free-roam unlock**: the house is the first home base; the game is fully free and normal from here.
@@ -74,5 +74,6 @@ associates, poachers (people p172-p193), bush/seaplane pilots, the Everglades sw
 firstJob, oceanSmuggling, swampRescue, seaplaneEscape, freeRoamUnlock; reuse the smuggling, swamp and seaplane parts),
 `docs/v2/plan/STORY_INTRO_SCRIPT.md` (old script), `game.characters` (Mari switch, calls).
 
-While the new intro is in progress, Play keeps going to free roam (`?intro=1` in src/ui/menu/frontend.v2.js runs the
-intro). Flip the default only when the whole chain plays start to finish without errors.
+Play starts the intro (flipped Nov 20 after the whole 14-mission chain passed in one session, report
+`docs/v2/reports/intro2-play-chain4.json`); `?intro=0` in src/ui/menu/frontend.v2.js = Play goes to free roam as before,
+and Free Roam always skips the intro. End-to-end test: `tools/v2/story/intro2_play.mjs` (`--shots`, `--web <build>`).

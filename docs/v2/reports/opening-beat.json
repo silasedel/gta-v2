@@ -1,0 +1,78 @@
+{
+ "cuts": [
+  {
+   "shot": 0,
+   "cst": 0,
+   "cue": null,
+   "trackT": null
+  },
+  {
+   "shot": 1,
+   "cst": 6.64,
+   "cue": "intro_meeting_brown_plains",
+   "trackT": 5.46
+  },
+  {
+   "shot": 2,
+   "cst": 13.38,
+   "cue": "intro_meeting_brown_plains",
+   "trackT": 12.31
+  },
+  {
+   "shot": 3,
+   "cst": 18.8,
+   "cue": "intro_meeting_brown_plains",
+   "trackT": 17.9
+  },
+  {
+   "shot": 4,
+   "cst": 23.74,
+   "cue": "intro_meeting_brown_plains",
+   "trackT": 22.55
+  },
+  {
+   "shot": 5,
+   "cst": 29.69,
+   "cue": "intro_meeting_brown_plains",
+   "trackT": 28.52
+  },
+  {
+   "shot": 6,
+   "cst": 33.91,
+   "cue": "intro_meeting_brown_plains",
+   "trackT": 32.73
+  },
+  {
+   "shot": 7,
+   "cst": 40.46,
+   "cue": "intro_meeting_brown_plains",
+   "trackT": 39.49
+  },
+  {
+   "shot": 8,
+   "cst": 43.22,
+   "cue": "jail_ashes_of_a_melody",
+   "trackT": 0
+  }
+ ],
+ "cues": [
+  {
+   "cue": "intro_meeting_brown_plains",
+   "cs": "opening.meet",
+   "cst": 1.12
+  },
+  {
+   "cue": "jail_ashes_of_a_melody",
+   "cs": "opening.meet",
+   "cst": 40.88
+  }
+ ],
+ "q": "",
+ "twoShot": {
+  "shot": 4,
+  "cst": 23.74,
+  "cue": "intro_meeting_brown_plains",
+  "trackT": 22.55
+ },
+ "beatOffset": 0.19
+}

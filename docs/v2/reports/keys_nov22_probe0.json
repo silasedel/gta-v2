@@ -1,0 +1,201 @@
+{
+ "tag": "probe0",
+ "when": "2026-11-22T17:21:57.857Z",
+ "probe": {
+  "active": {
+   "id": "nico",
+   "name": "Nico"
+  },
+  "chars": [
+   {
+    "id": "nico",
+    "name": "Nico",
+    "role": "Partner",
+    "active": true,
+    "follow": false,
+    "place": "Key Largo",
+    "pos": {
+     "x": -1008.0958269980074,
+     "y": 0.6228927969932556,
+     "z": 5185.018553437902
+    }
+   },
+   {
+    "id": "mari",
+    "name": "Mari",
+    "role": "Partner",
+    "active": false,
+    "follow": false,
+    "place": "Key Largo",
+    "pos": {
+     "x": -1164.4,
+     "y": 0.05,
+     "z": 5472.8
+    }
+   }
+  ],
+  "mariDebug": {
+   "id": "mari",
+   "mode": "idle",
+   "seat": null,
+   "dist": 327.48916849754113,
+   "target": false,
+   "shots": 0
+  },
+  "player": [
+   -9.83,
+   -0.04,
+   4.03
+  ],
+  "playerWorld": [
+   -1008.1,
+   0.62,
+   5185.02
+  ],
+  "inVehicle": false,
+  "vehicles": [
+   {
+    "key": "Halcyon Vesper Coupe #1",
+    "at": [
+     -43.95,
+     -0.01,
+     37.81
+    ],
+    "locked": true,
+    "util": null
+   },
+   {
+    "key": "Brava Bayline 65 #2",
+    "at": [
+     -34.2,
+     -0.04,
+     33.06
+    ],
+    "locked": false,
+    "util": null
+   },
+   {
+    "key": "Corvo Cargo LWB #7",
+    "at": [
+     -58.74,
+     0.04,
+     7.11
+    ],
+    "locked": true,
+    "util": null
+   },
+   {
+    "key": "Marlin Grand Ridge #8",
+    "at": [
+     34.83,
+     -0.01,
+     27.12
+    ],
+    "locked": true,
+    "util": null
+   },
+   {
+    "key": "Mirabel Pebble 5 #9",
+    "at": [
+     -78.72,
+     -0.05,
+     40.58
+    ],
+    "locked": true,
+    "util": null
+   },
+   {
+    "key": "Ridgeback Sandhawk TR #10",
+    "at": [
+     -12.75,
+     0.82,
+     3.9
+    ],
+    "locked": false,
+    "util": null
+   },
+   {
+    "key": "Brava Caballero SS #11",
+    "at": [
+     -22.8,
+     0.62,
+     7.2
+    ],
+    "locked": false,
+    "util": null
+   },
+   {
+    "key": "Ridgeback 2500 HD #12",
+    "at": [
+     -8.27,
+     0.84,
+     12.9
+    ],
+    "locked": true,
+    "util": null
+   },
+   {
+    "key": "Ridgeback Scrub 1000 #13",
+    "at": [
+     5.5,
+     0.66,
+     8
+    ],
+    "locked": false,
+    "util": "Nico's yard, beside the pickup"
+   },
+   {
+    "key": "Ridgeback Dart 900 #14",
+    "at": [
+     7.88,
+     0.77,
+     12.95
+    ],
+    "locked": false,
+    "util": "Nico's yard, toward the street"
+   },
+   {
+    "key": "Mirabel Crest #25",
+    "at": [
+     -78.54,
+     0.08,
+     7.9
+    ],
+    "locked": false,
+    "util": null
+   },
+   {
+    "key": "Ridgeback Outrider 2 #27",
+    "at": [
+     -83.09,
+     0.19,
+     12.16
+    ],
+    "locked": false,
+    "util": null
+   },
+   {
+    "key": "Atlas Packer FL #28",
+    "at": [
+     14.52,
+     0.26,
+     46.6
+    ],
+    "locked": false,
+    "util": null
+   },
+   {
+    "key": "Ridgeback Trail 4 #34",
+    "at": [
+     21.21,
+     0.16,
+     68.33
+    ],
+    "locked": false,
+    "util": null
+   }
+  ],
+  "utilPlaced": []
+ },
+ "errors": []
+}

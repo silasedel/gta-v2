@@ -1,0 +1,24 @@
+{
+ "part": "fuel",
+ "when": "2026-11-21T11:40:39.514Z",
+ "checks": {
+  "Nico's truck starts with a full tank": "ok",
+  "driving burns fuel": "ok",
+  "low fuel warning": "ok",
+  "empty: out-of-gas notice": "ok",
+  "empty: the car only limps (< 35 km/h)": "ok",
+  "HUD fuel ring shows empty": "ok",
+  "charger prompt for the EV in bay 2": "ok",
+  "charging chip": "ok",
+  "EV charged to full": "ok",
+  "pump fills the tank": "ok",
+  "fuel paid for": "ok"
+ },
+ "shots": [
+  "docs/v2/shots/garage_nov20/fuel_01_out_of_fuel_hud.png",
+  "docs/v2/shots/garage_nov20/fuel_02_ev_charging.png",
+  "docs/v2/shots/garage_nov20/fuel_03a_station_overview.png",
+  "docs/v2/shots/garage_nov20/fuel_03_gas_pump.png"
+ ],
+ "errors": []
+}

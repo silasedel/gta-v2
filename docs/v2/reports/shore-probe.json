@@ -1,0 +1,765 @@
+{
+ "when": "2026-11-26T05:20:37.052Z",
+ "lines": [
+  {
+   "line": [
+    -1796,
+    4960,
+    -1796,
+    4880
+   ],
+   "sea": -0.12,
+   "rows": [
+    {
+     "t": 0,
+     "water": true,
+     "gy": -5.12,
+     "colY": -8,
+     "shape": 1,
+     "tag": null,
+     "handle": 2.57e-322
+    },
+    {
+     "t": 2,
+     "water": true,
+     "gy": -5.12,
+     "colY": -5.13,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.491763041241e-311
+    },
+    {
+     "t": 4,
+     "water": true,
+     "gy": -5.12,
+     "colY": -5.14,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.491763041241e-311
+    },
+    {
+     "t": 6,
+     "water": true,
+     "gy": -5.12,
+     "colY": -5.15,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.491763041241e-311
+    },
+    {
+     "t": 8,
+     "water": true,
+     "gy": -5.12,
+     "colY": -5.13,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.491763041241e-311
+    },
+    {
+     "t": 10,
+     "water": true,
+     "gy": -5.12,
+     "colY": -5.11,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.491763041241e-311
+    },
+    {
+     "t": 12,
+     "water": true,
+     "gy": -5.12,
+     "colY": -8,
+     "shape": 1,
+     "tag": null,
+     "handle": 2.57e-322
+    },
+    {
+     "t": 14,
+     "water": true,
+     "gy": -5.12,
+     "colY": -8,
+     "shape": 1,
+     "tag": null,
+     "handle": 2.57e-322
+    },
+    {
+     "t": 16,
+     "water": true,
+     "gy": -5.12,
+     "colY": -8,
+     "shape": 1,
+     "tag": null,
+     "handle": 2.57e-322
+    },
+    {
+     "t": 18,
+     "water": true,
+     "gy": -5.12,
+     "colY": -8,
+     "shape": 1,
+     "tag": null,
+     "handle": 2.57e-322
+    },
+    {
+     "t": 20,
+     "water": true,
+     "gy": -5.12,
+     "colY": -5.09,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.491763041241e-311
+    },
+    {
+     "t": 22,
+     "water": true,
+     "gy": -5.12,
+     "colY": -5.11,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.491763041241e-311
+    },
+    {
+     "t": 24,
+     "water": true,
+     "gy": -5.12,
+     "colY": -5.13,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.491763041241e-311
+    },
+    {
+     "t": 26,
+     "water": true,
+     "gy": -5.12,
+     "colY": -8,
+     "shape": 1,
+     "tag": null,
+     "handle": 2.57e-322
+    },
+    {
+     "t": 28,
+     "water": true,
+     "gy": -5.12,
+     "colY": -8,
+     "shape": 1,
+     "tag": null,
+     "handle": 2.57e-322
+    },
+    {
+     "t": 30,
+     "water": true,
+     "gy": -5.12,
+     "colY": -8,
+     "shape": 1,
+     "tag": null,
+     "handle": 2.57e-322
+    },
+    {
+     "t": 32,
+     "water": true,
+     "gy": -5.12,
+     "colY": -8,
+     "shape": 1,
+     "tag": null,
+     "handle": 2.57e-322
+    },
+    {
+     "t": 34,
+     "water": true,
+     "gy": -4.29,
+     "colY": -4.2,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.491763041241e-311
+    },
+    {
+     "t": 36,
+     "water": true,
+     "gy": -4.29,
+     "colY": -3.81,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.491763041241e-311
+    },
+    {
+     "t": 38,
+     "water": true,
+     "gy": -4.29,
+     "colY": -3.47,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.491763041241e-311
+    },
+    {
+     "t": 40,
+     "water": true,
+     "gy": -4.29,
+     "colY": -3.21,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.491763041241e-311
+    },
+    {
+     "t": 42,
+     "water": true,
+     "gy": -3.45,
+     "colY": -2.94,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.491763041241e-311
+    },
+    {
+     "t": 44,
+     "water": true,
+     "gy": -3.45,
+     "colY": -2.67,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.491763041241e-311
+    },
+    {
+     "t": 46,
+     "water": true,
+     "gy": -3.45,
+     "colY": -2.43,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.491763041241e-311
+    },
+    {
+     "t": 48,
+     "water": true,
+     "gy": -3.45,
+     "colY": -2.32,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.491763041241e-311
+    },
+    {
+     "t": 50,
+     "water": true,
+     "gy": -2.62,
+     "colY": -8,
+     "shape": 1,
+     "tag": null,
+     "handle": 2.57e-322
+    },
+    {
+     "t": 52,
+     "water": true,
+     "gy": -2.62,
+     "colY": -1.92,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.491763041241e-311
+    },
+    {
+     "t": 54,
+     "water": true,
+     "gy": -2.62,
+     "colY": -1.57,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.491763041241e-311
+    },
+    {
+     "t": 56,
+     "water": true,
+     "gy": -2.62,
+     "colY": -1.42,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.491763041241e-311
+    },
+    {
+     "t": 58,
+     "water": true,
+     "gy": -1.79,
+     "colY": -8,
+     "shape": 1,
+     "tag": null,
+     "handle": 2.57e-322
+    },
+    {
+     "t": 60,
+     "water": true,
+     "gy": -1.79,
+     "colY": -1.25,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.491763041241e-311
+    },
+    {
+     "t": 62,
+     "water": true,
+     "gy": -1.79,
+     "colY": -1.17,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.491763041241e-311
+    },
+    {
+     "t": 64,
+     "water": true,
+     "gy": -1.79,
+     "colY": -0.95,
+     "shape": 6,
+     "tag": null,
+     "handle": 9.76118064457e-313
+    },
+    {
+     "t": 66,
+     "water": true,
+     "gy": -0.95,
+     "colY": -0.52,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.491763041241e-311
+    },
+    {
+     "t": 68,
+     "water": true,
+     "gy": -0.95,
+     "colY": -0.24,
+     "shape": 6,
+     "tag": null,
+     "handle": 9.76118064457e-313
+    },
+    {
+     "t": 70,
+     "water": true,
+     "gy": -0.95,
+     "colY": -0.05,
+     "shape": 6,
+     "tag": null,
+     "handle": 9.7611806446e-313
+    },
+    {
+     "t": 72,
+     "water": false,
+     "gy": 0,
+     "colY": -0.05,
+     "shape": 6,
+     "tag": null,
+     "handle": 9.7611806446e-313
+    },
+    {
+     "t": 74,
+     "water": false,
+     "gy": 0,
+     "colY": -0.05,
+     "shape": 6,
+     "tag": null,
+     "handle": 9.7611806446e-313
+    },
+    {
+     "t": 76,
+     "water": false,
+     "gy": 0,
+     "colY": -0.05,
+     "shape": 6,
+     "tag": null,
+     "handle": 9.7611806446e-313
+    },
+    {
+     "t": 78,
+     "water": false,
+     "gy": 0,
+     "colY": -0.05,
+     "shape": 6,
+     "tag": null,
+     "handle": 9.7611806446e-313
+    },
+    {
+     "t": 80,
+     "water": false,
+     "gy": 0,
+     "colY": -0.05,
+     "shape": 6,
+     "tag": null,
+     "handle": 9.7611806446e-313
+    }
+   ]
+  },
+  {
+   "line": [
+    -939,
+    5585,
+    -990,
+    5523
+   ],
+   "sea": -0.12,
+   "rows": [
+    {
+     "t": 0,
+     "water": true,
+     "gy": -5.12,
+     "colY": -5.09,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 2,
+     "water": true,
+     "gy": -5.12,
+     "colY": -5.1,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 4,
+     "water": true,
+     "gy": -5.12,
+     "colY": -5.13,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 6,
+     "water": true,
+     "gy": -5.12,
+     "colY": -5.14,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 8,
+     "water": true,
+     "gy": -5.12,
+     "colY": -5.13,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 10,
+     "water": true,
+     "gy": -5.12,
+     "colY": -5.11,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 12,
+     "water": true,
+     "gy": -5.12,
+     "colY": -5.09,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 14,
+     "water": true,
+     "gy": -5.12,
+     "colY": -5.09,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 16,
+     "water": true,
+     "gy": -5.12,
+     "colY": -5.1,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 18,
+     "water": true,
+     "gy": -5.12,
+     "colY": -5.12,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 20,
+     "water": true,
+     "gy": -5.12,
+     "colY": -5.14,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 22,
+     "water": true,
+     "gy": -5.12,
+     "colY": -5.14,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 24,
+     "water": true,
+     "gy": -5.12,
+     "colY": -5.11,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 26,
+     "water": true,
+     "gy": -5.12,
+     "colY": -5.07,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 28,
+     "water": true,
+     "gy": -5.12,
+     "colY": -4.97,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 30,
+     "water": true,
+     "gy": -5.12,
+     "colY": -4.78,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 32,
+     "water": true,
+     "gy": -5.12,
+     "colY": -4.46,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 34,
+     "water": true,
+     "gy": -5.12,
+     "colY": -4.08,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 36,
+     "water": true,
+     "gy": -5.12,
+     "colY": -3.68,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 38,
+     "water": true,
+     "gy": -5.12,
+     "colY": -3.31,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 40,
+     "water": true,
+     "gy": -5.12,
+     "colY": -2.96,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 42,
+     "water": true,
+     "gy": -5.12,
+     "colY": -2.66,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 44,
+     "water": true,
+     "gy": -5.12,
+     "colY": -2.39,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 46,
+     "water": true,
+     "gy": -5.12,
+     "colY": -2.16,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 48,
+     "water": true,
+     "gy": -5.12,
+     "colY": -1.95,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 50,
+     "water": true,
+     "gy": -5.12,
+     "colY": -1.77,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 52,
+     "water": true,
+     "gy": -5.12,
+     "colY": -1.62,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 54,
+     "water": true,
+     "gy": -5.12,
+     "colY": -1.49,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 56,
+     "water": true,
+     "gy": -5.12,
+     "colY": -1.29,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 58,
+     "water": true,
+     "gy": -5.12,
+     "colY": -0.97,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 60,
+     "water": true,
+     "gy": -5.12,
+     "colY": -0.52,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 62,
+     "water": true,
+     "gy": -5.12,
+     "colY": -0.52,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 64,
+     "water": true,
+     "gy": -5.12,
+     "colY": -0.5,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 66,
+     "water": true,
+     "gy": -5.12,
+     "colY": -0.45,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 68,
+     "water": true,
+     "gy": -5.12,
+     "colY": -0.38,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 70,
+     "water": false,
+     "gy": 0,
+     "colY": -0.3,
+     "shape": 7,
+     "tag": null,
+     "handle": 1.723060582456e-311
+    },
+    {
+     "t": 72,
+     "water": false,
+     "gy": 0,
+     "colY": -0.05,
+     "shape": 6,
+     "tag": null,
+     "handle": 1.689108650629e-311
+    },
+    {
+     "t": 74,
+     "water": false,
+     "gy": 0,
+     "colY": -0.05,
+     "shape": 6,
+     "tag": null,
+     "handle": 1.689108650629e-311
+    },
+    {
+     "t": 76,
+     "water": false,
+     "gy": 0,
+     "colY": -0.05,
+     "shape": 6,
+     "tag": null,
+     "handle": 1.689108650629e-311
+    },
+    {
+     "t": 78,
+     "water": false,
+     "gy": 0,
+     "colY": -0.05,
+     "shape": 6,
+     "tag": null,
+     "handle": 1.689108650629e-311
+    },
+    {
+     "t": 80,
+     "water": false,
+     "gy": 0.15,
+     "colY": -0.05,
+     "shape": 6,
+     "tag": null,
+     "handle": 1.689108650629e-311
+    }
+   ]
+  }
+ ]
+}

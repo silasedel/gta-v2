@@ -1,0 +1,1066 @@
+{
+  "set": "w6",
+  "gaits": [
+    "walk",
+    "jog"
+  ],
+  "when": "2026-11-17T09:12:46.228Z",
+  "courses": {
+    "house_walk": {
+      "start": [
+        -871.6264413505318,
+        4839.220897506388
+      ],
+      "pts": [
+        {
+          "x": -873.7164472457009,
+          "z": 4838.041119833198
+        },
+        {
+          "x": -875.9806202988008,
+          "z": 4836.763027353908
+        },
+        {
+          "x": -875.4890462683048,
+          "z": 4835.892191564254
+        },
+        {
+          "x": -874.4567408042634,
+          "z": 4834.063436405981
+        },
+        {
+          "x": -874.6842978597581,
+          "z": 4833.245990513891
+        },
+        {
+          "x": -881.4768170190579,
+          "z": 4829.411713076023
+        },
+        {
+          "x": -875.1846694287099,
+          "z": 4818.265014968454
+        },
+        {
+          "x": -877.1005081659482,
+          "z": 4817.183552101363
+        },
+        {
+          "x": -877.6412395994938,
+          "z": 4818.141471469982
+        },
+        {
+          "x": -879.5583783184279,
+          "z": 4821.537731049632
+        },
+        {
+          "x": -880.2143545361301,
+          "z": 4819.444958916358
+        },
+        {
+          "x": -883.6976976947453,
+          "z": 4817.478662794374
+        },
+        {
+          "x": -886.2231214847415,
+          "z": 4816.0530981059355
+        },
+        {
+          "x": -893.6252256967988,
+          "z": 4811.8747188467205
+        }
+      ],
+      "done": true,
+      "reached": 14,
+      "of": 14,
+      "frames": 501,
+      "dist": 52.7,
+      "plantedSamples": 712,
+      "footErrMean": 0.0069,
+      "footErrP50": 0.0024,
+      "footErrP95": 0.0315,
+      "footErrMax": 0.0789,
+      "floatFrames": 38,
+      "sinkFrames": 2,
+      "stairSamples": 178,
+      "stuckSecs": 0.05,
+      "stuckMax": 0.05,
+      "capsuleGroundErrMax": 0.212,
+      "slideP50": 0.198,
+      "slideP90": 1.122,
+      "slideN": 398,
+      "airFrames": 0,
+      "yRange": [
+        0.04,
+        3.05
+      ]
+    },
+    "curb_walk": {
+      "start": [
+        496.8261463640125,
+        -599.9272408831449
+      ],
+      "pts": [
+        {
+          "x": 495.8523049350562,
+          "z": -600.1544695592587
+        },
+        {
+          "x": 489.5223356468404,
+          "z": -601.6314559539979
+        },
+        {
+          "x": 495.8523049350562,
+          "z": -600.1544695592587
+        },
+        {
+          "x": 489.5223356468404,
+          "z": -601.6314559539979
+        }
+      ],
+      "step": 0.15,
+      "done": "stuck",
+      "stuckAt": [
+        496.83,
+        0.05,
+        -599.93
+      ],
+      "stuckLocal": [
+        5398.1,
+        0.01,
+        -1473.45
+      ],
+      "reached": 0,
+      "of": 4,
+      "frames": 49,
+      "dist": 0,
+      "plantedSamples": 98,
+      "footErrMean": 0.0031,
+      "footErrP50": 0.005,
+      "footErrP95": 0.0052,
+      "footErrMax": 0.0052,
+      "floatFrames": 0,
+      "sinkFrames": 0,
+      "stairSamples": 0,
+      "stuckSecs": 3.05,
+      "stuckMax": 3.05,
+      "capsuleGroundErrMax": 0.05,
+      "slideP50": null,
+      "slideP90": null,
+      "slideN": 0,
+      "airFrames": 0,
+      "yRange": [
+        0.05,
+        0.05
+      ]
+    },
+    "slope_walk": {
+      "start": [
+        -220.2476267990676,
+        3175.867793156834
+      ],
+      "pts": [
+        {
+          "x": -292.7131954747188,
+          "z": 3172.20462071042
+        },
+        {
+          "x": -222.24507633059733,
+          "z": 3175.7668210369607
+        }
+      ],
+      "grade": "bridge ramp Main St 0.077",
+      "done": true,
+      "stuckAt": [
+        496.83,
+        0.05,
+        -599.93
+      ],
+      "stuckLocal": [
+        5398.1,
+        0.01,
+        -1473.45
+      ],
+      "reached": 2,
+      "of": 2,
+      "frames": 2446,
+      "dist": 144.2,
+      "plantedSamples": 1402,
+      "footErrMean": 0.0032,
+      "footErrP50": 0.0016,
+      "footErrP95": 0.0043,
+      "footErrMax": 0.135,
+      "floatFrames": 0,
+      "sinkFrames": 21,
+      "stairSamples": 0,
+      "stuckSecs": 0.75,
+      "stuckMax": 0.7,
+      "capsuleGroundErrMax": 0.215,
+      "slideP50": 0.251,
+      "slideP90": 1.394,
+      "slideN": 1091,
+      "airFrames": 0,
+      "yRange": [
+        -1.49,
+        0.02
+      ]
+    },
+    "house_jog": {
+      "start": [
+        -871.6264413505318,
+        4839.220897506388
+      ],
+      "pts": [
+        {
+          "x": -873.7164472457009,
+          "z": 4838.041119833198
+        },
+        {
+          "x": -875.9806202988008,
+          "z": 4836.763027353908
+        },
+        {
+          "x": -875.4890462683048,
+          "z": 4835.892191564254
+        },
+        {
+          "x": -874.4567408042634,
+          "z": 4834.063436405981
+        },
+        {
+          "x": -874.6842978597581,
+          "z": 4833.245990513891
+        },
+        {
+          "x": -881.4768170190579,
+          "z": 4829.411713076023
+        },
+        {
+          "x": -875.1846694287099,
+          "z": 4818.265014968454
+        },
+        {
+          "x": -877.1005081659482,
+          "z": 4817.183552101363
+        },
+        {
+          "x": -877.6412395994938,
+          "z": 4818.141471469982
+        },
+        {
+          "x": -879.5583783184279,
+          "z": 4821.537731049632
+        },
+        {
+          "x": -880.2143545361301,
+          "z": 4819.444958916358
+        },
+        {
+          "x": -883.6976976947453,
+          "z": 4817.478662794374
+        },
+        {
+          "x": -886.2231214847415,
+          "z": 4816.0530981059355
+        },
+        {
+          "x": -893.6252256967988,
+          "z": 4811.8747188467205
+        }
+      ],
+      "done": true,
+      "stuckAt": [
+        496.83,
+        0.05,
+        -599.93
+      ],
+      "stuckLocal": [
+        5398.1,
+        0.01,
+        -1473.45
+      ],
+      "reached": 14,
+      "of": 14,
+      "frames": 212,
+      "dist": 59.3,
+      "plantedSamples": 100,
+      "footErrMean": 0.0097,
+      "footErrP50": 0.0042,
+      "footErrP95": 0.0388,
+      "footErrMax": 0.0676,
+      "floatFrames": 12,
+      "sinkFrames": 1,
+      "stairSamples": 19,
+      "stuckSecs": 0.05,
+      "stuckMax": 0.05,
+      "capsuleGroundErrMax": 0.371,
+      "slideP50": 1.278,
+      "slideP90": 4.228,
+      "slideN": 34,
+      "airFrames": 8,
+      "yRange": [
+        0.04,
+        3.38
+      ]
+    },
+    "curb_jog": {
+      "start": [
+        496.8261463640125,
+        -599.9272408831449
+      ],
+      "pts": [
+        {
+          "x": 495.8523049350562,
+          "z": -600.1544695592587
+        },
+        {
+          "x": 489.5223356468404,
+          "z": -601.6314559539979
+        },
+        {
+          "x": 495.8523049350562,
+          "z": -600.1544695592587
+        },
+        {
+          "x": 489.5223356468404,
+          "z": -601.6314559539979
+        }
+      ],
+      "step": 0.15,
+      "done": true,
+      "stuckAt": [
+        496.83,
+        0.05,
+        -599.93
+      ],
+      "stuckLocal": [
+        5398.1,
+        0.01,
+        -1473.45
+      ],
+      "reached": 4,
+      "of": 4,
+      "frames": 86,
+      "dist": 28.5,
+      "plantedSamples": 63,
+      "footErrMean": 0.0033,
+      "footErrP50": 0.0028,
+      "footErrP95": 0.0078,
+      "footErrMax": 0.0105,
+      "floatFrames": 0,
+      "sinkFrames": 0,
+      "stairSamples": 0,
+      "stuckSecs": 0.07,
+      "stuckMax": 0.07,
+      "capsuleGroundErrMax": 0.12,
+      "slideP50": 1.062,
+      "slideP90": 2.971,
+      "slideN": 49,
+      "airFrames": 0,
+      "yRange": [
+        0,
+        0.15
+      ]
+    },
+    "slope_jog": {
+      "start": [
+        -220.2476267990676,
+        3175.867793156834
+      ],
+      "pts": [
+        {
+          "x": -292.7131954747188,
+          "z": 3172.20462071042
+        },
+        {
+          "x": -222.24507633059733,
+          "z": 3175.7668210369607
+        }
+      ],
+      "grade": "bridge ramp Main St 0.077",
+      "done": true,
+      "stuckAt": [
+        496.83,
+        0.05,
+        -599.93
+      ],
+      "stuckLocal": [
+        5398.1,
+        0.01,
+        -1473.45
+      ],
+      "reached": 2,
+      "of": 2,
+      "frames": 1052,
+      "dist": 145.5,
+      "plantedSamples": 158,
+      "footErrMean": 0.0153,
+      "footErrP50": 0.0036,
+      "footErrP95": 0.1159,
+      "footErrMax": 0.1561,
+      "floatFrames": 0,
+      "sinkFrames": 19,
+      "stairSamples": 0,
+      "stuckSecs": 0.7,
+      "stuckMax": 0.67,
+      "capsuleGroundErrMax": 0.479,
+      "slideP50": 1.887,
+      "slideP90": 5.495,
+      "slideN": 52,
+      "airFrames": 0,
+      "yRange": [
+        -1.55,
+        0.02
+      ]
+    }
+  },
+  "shots": {
+    "shots": {
+      "front": {
+        "pos": [
+          -864.56,
+          0.04,
+          4831.02
+        ],
+        "speed": 0,
+        "lod": 0,
+        "foot": {
+          "err": [
+            0.0015894184878139372,
+            0.0012815146777966357
+          ],
+          "off": [
+            4.768371586472142e-8,
+            4.768371586472142e-8
+          ],
+          "plant": [
+            1,
+            1
+          ],
+          "lift": [
+            -0.020832216696166493,
+            -0.020205883880728463
+          ],
+          "stair": [
+            false,
+            false
+          ],
+          "slide": [
+            0.0028663083671421415,
+            0.002429453148949342
+          ],
+          "pelvis": 0,
+          "active": true
+        },
+        "model": "tripo",
+        "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+        "disguise": null
+      },
+      "side": {
+        "pos": [
+          -864.54,
+          0.04,
+          4831.02
+        ],
+        "speed": 0,
+        "lod": 0,
+        "foot": {
+          "err": [
+            0.0015650191837270552,
+            0.001349388842771991
+          ],
+          "off": [
+            4.768371586472142e-8,
+            4.768371586472142e-8
+          ],
+          "plant": [
+            1,
+            1
+          ],
+          "lift": [
+            -0.020698232548518068,
+            -0.020840293703746342
+          ],
+          "stair": [
+            false,
+            false
+          ],
+          "slide": [
+            0.0005242527952843537,
+            0.0007967967346704699
+          ],
+          "pelvis": 0,
+          "active": true
+        },
+        "model": "tripo",
+        "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+        "disguise": null
+      },
+      "back": {
+        "pos": [
+          -864.54,
+          0.04,
+          4831.02
+        ],
+        "speed": 0,
+        "lod": 0,
+        "foot": {
+          "err": [
+            0.0015699455167323337,
+            0.001339188167078731
+          ],
+          "off": [
+            4.768371586472142e-8,
+            4.768371586472142e-8
+          ],
+          "plant": [
+            1,
+            1
+          ],
+          "lift": [
+            -0.02080065748249297,
+            -0.020855118273122426
+          ],
+          "stair": [
+            false,
+            false
+          ],
+          "slide": [
+            0.0014195988375903744,
+            0.0008517143494668633
+          ],
+          "pelvis": 0,
+          "active": true
+        },
+        "model": "tripo",
+        "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+        "disguise": null
+      },
+      "q34": {
+        "pos": [
+          -864.54,
+          0.04,
+          4831.02
+        ],
+        "speed": 0,
+        "lod": 0,
+        "foot": {
+          "err": [
+            0.001568461393783492,
+            0.0013033705398312126
+          ],
+          "off": [
+            4.768371586472142e-8,
+            4.768371586472142e-8
+          ],
+          "plant": [
+            1,
+            1
+          ],
+          "lift": [
+            -0.02090748471432895,
+            -0.02058590053231546
+          ],
+          "stair": [
+            false,
+            false
+          ],
+          "slide": [
+            0.000526957487657422,
+            0.0007897780608743699
+          ],
+          "pelvis": 0,
+          "active": true
+        },
+        "model": "tripo",
+        "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+        "disguise": null
+      },
+      "face": {
+        "pos": [
+          -864.54,
+          0.04,
+          4831.02
+        ],
+        "speed": 0,
+        "lod": 0,
+        "foot": {
+          "err": [
+            0.001565454969777197,
+            0.001329454798230885
+          ],
+          "off": [
+            4.768371586472142e-8,
+            4.768371586472142e-8
+          ],
+          "plant": [
+            1,
+            1
+          ],
+          "lift": [
+            -0.02095569481035716,
+            -0.020787277119076873
+          ],
+          "stair": [
+            false,
+            false
+          ],
+          "slide": [
+            0.0010424218339540076,
+            0.0006275811934606445
+          ],
+          "pelvis": 0,
+          "active": true
+        },
+        "model": "tripo",
+        "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+        "disguise": null
+      },
+      "feet": {
+        "pos": [
+          -864.54,
+          0.04,
+          4831.02
+        ],
+        "speed": 0,
+        "lod": 0,
+        "foot": {
+          "err": [
+            0.0015852385068530414,
+            0.0013049852747885962
+          ],
+          "off": [
+            4.768371586472142e-8,
+            4.768371586472142e-8
+          ],
+          "plant": [
+            1,
+            1
+          ],
+          "lift": [
+            -0.02067169354411748,
+            -0.02026904017980312
+          ],
+          "stair": [
+            false,
+            false
+          ],
+          "slide": [
+            0.001440943439962902,
+            0.0008034909366667549
+          ],
+          "pelvis": 0,
+          "active": true
+        },
+        "model": "tripo",
+        "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+        "disguise": null
+      },
+      "walk": {
+        "pos": [
+          -864.53,
+          0.04,
+          4826.91
+        ],
+        "speed": 1.68,
+        "lod": 0,
+        "foot": {
+          "err": [
+            0.0017087785081646295,
+            0.0022872992189136993
+          ],
+          "off": [
+            4.7683713678042916e-8,
+            4.7683713678042916e-8
+          ],
+          "plant": [
+            0.9999840899380051,
+            0.8458934791926722
+          ],
+          "lift": [
+            -0.018192920633878014,
+            0.018454233441753128
+          ],
+          "stair": [
+            false,
+            false
+          ],
+          "slide": [
+            0.4271827124167906,
+            0.8201297422083736
+          ],
+          "pelvis": -0.013163877217320204,
+          "active": true
+        },
+        "model": "tripo",
+        "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+        "disguise": null
+      },
+      "run": {
+        "pos": [
+          -864.72,
+          0,
+          4815.06
+        ],
+        "speed": 4.18,
+        "lod": 0,
+        "foot": {
+          "err": [
+            0.1769566155795992,
+            0.00870758244200078
+          ],
+          "off": [
+            -9.008374849615025e-8,
+            -8.45708590107953e-8
+          ],
+          "plant": [
+            0.23568340663900106,
+            0.6017820813622046
+          ],
+          "lift": [
+            0.19063522658733692,
+            0.023757418614859024
+          ],
+          "stair": [
+            false,
+            false
+          ],
+          "slide": [
+            4.910137790265023,
+            3.6709159876898245
+          ],
+          "pelvis": -0.015095713068119885,
+          "active": true
+        },
+        "model": "tripo",
+        "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+        "disguise": null
+      },
+      "sprint": {
+        "pos": [
+          -865.28,
+          0,
+          4783.39
+        ],
+        "speed": 7.18,
+        "lod": 0,
+        "foot": {
+          "err": [
+            -0.003721003510279373,
+            0.2128947423213565
+          ],
+          "off": [
+            0.0000012878371726429884,
+            0.0000012735249267972037
+          ],
+          "plant": [
+            0.6557076659829543,
+            0.1998578818949301
+          ],
+          "lift": [
+            -0.012132160564925889,
+            0.22498630132595115
+          ],
+          "stair": [
+            false,
+            false
+          ],
+          "slide": [
+            1.6262988551414286,
+            12.20652759631004
+          ],
+          "pelvis": -0.015528470770429719,
+          "active": true
+        },
+        "model": "tripo",
+        "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+        "disguise": null
+      },
+      "hitzones": {
+        "pos": [
+          -865.35,
+          0.05,
+          4766.74
+        ],
+        "speed": 0,
+        "lod": 0,
+        "foot": {
+          "err": [
+            0.0015771481118620895,
+            0.0013211794367681134
+          ],
+          "off": [
+            -1.1920928910669204e-8,
+            -1.1920928910669204e-8
+          ],
+          "plant": [
+            1,
+            1
+          ],
+          "lift": [
+            -0.020521127098655723,
+            -0.020356068862685168
+          ],
+          "stair": [
+            false,
+            false
+          ],
+          "slide": [
+            0.0007465617428659203,
+            0.0011032312672011521
+          ],
+          "pelvis": 0,
+          "active": true
+        },
+        "model": "tripo",
+        "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+        "disguise": null
+      },
+      "hitzones_side": {
+        "pos": [
+          -865.35,
+          0.05,
+          4766.74
+        ],
+        "speed": 0,
+        "lod": 0,
+        "foot": {
+          "err": [
+            0.0015678925660067844,
+            0.0013414144360618316
+          ],
+          "off": [
+            -1.1920928910669204e-8,
+            -1.1920928910669204e-8
+          ],
+          "plant": [
+            1,
+            1
+          ],
+          "lift": [
+            -0.02077102432919562,
+            -0.02087632734246181
+          ],
+          "stair": [
+            false,
+            false
+          ],
+          "slide": [
+            0.0006821336114110869,
+            0.0008194017950608119
+          ],
+          "pelvis": 0,
+          "active": true
+        },
+        "model": "tripo",
+        "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+        "disguise": null
+      },
+      "aim": {
+        "pos": [
+          -865.35,
+          0.05,
+          4766.74
+        ],
+        "speed": 0,
+        "lod": 0,
+        "foot": {
+          "err": [
+            0.001565846831893404,
+            0.0013303243089262812
+          ],
+          "off": [
+            -1.1920928910669204e-8,
+            -1.1920928910669204e-8
+          ],
+          "plant": [
+            1,
+            1
+          ],
+          "lift": [
+            -0.020952863129141092,
+            -0.020797475800667313
+          ],
+          "stair": [
+            false,
+            false
+          ],
+          "slide": [
+            0.0008047204171721189,
+            0.0003303013854845633
+          ],
+          "pelvis": 0,
+          "active": true
+        },
+        "model": "tripo",
+        "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+        "disguise": null
+      },
+      "aim_q": {
+        "pos": [
+          -865.35,
+          0.05,
+          4766.74
+        ],
+        "speed": 0,
+        "lod": 0,
+        "foot": {
+          "err": [
+            0.0015786066691886244,
+            0.0013288285671321023
+          ],
+          "off": [
+            -1.1920928910669204e-8,
+            -1.1920928910669204e-8
+          ],
+          "plant": [
+            1,
+            1
+          ],
+          "lift": [
+            -0.020592535804407758,
+            -0.020515774706938997
+          ],
+          "stair": [
+            false,
+            false
+          ],
+          "slide": [
+            0.0005310810809138298,
+            0.001651849814885428
+          ],
+          "pelvis": 0,
+          "active": true
+        },
+        "model": "tripo",
+        "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+        "disguise": null
+      },
+      "disguise": {
+        "pos": [
+          -865.35,
+          0.05,
+          4766.74
+        ],
+        "speed": 0,
+        "lod": 0,
+        "foot": {
+          "err": [
+            0.001571518998238798,
+            0.0012997653316668065
+          ],
+          "off": [
+            -1.1920928910669204e-8,
+            -1.1920928910669204e-8
+          ],
+          "plant": [
+            1,
+            1
+          ],
+          "lift": [
+            -0.020923144952618145,
+            -0.020535270499458195
+          ],
+          "stair": [
+            false,
+            false
+          ],
+          "slide": [
+            0.0009285545061704239,
+            0.0019101387346434039
+          ],
+          "pelvis": 0,
+          "active": true
+        },
+        "model": "tripo",
+        "desc": "male, red uniform shirt over a white tee, navy shorts, black sneakers",
+        "disguise": "lifeguard"
+      },
+      "car": {
+        "pos": [
+          -875.75,
+          0.81,
+          4767.76
+        ],
+        "speed": 0,
+        "lod": 0,
+        "foot": {
+          "err": [
+            0.001577319430961753,
+            0.0013262074826143402
+          ],
+          "off": [
+            -1.1920928910669204e-8,
+            -1.1920928910669204e-8
+          ],
+          "plant": [
+            1,
+            1
+          ],
+          "lift": [
+            -0.02053960062461465,
+            -0.02041921708459022
+          ],
+          "stair": [
+            false,
+            false
+          ],
+          "slide": [
+            0.0003153896627430041,
+            0.001066807753535151
+          ],
+          "pelvis": 0,
+          "active": false
+        },
+        "model": "tripo",
+        "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+        "disguise": null
+      },
+      "ragdoll": {
+        "pos": [
+          -875.44,
+          0,
+          4769.78
+        ],
+        "speed": 0,
+        "lod": 0,
+        "foot": {
+          "err": [
+            0.0017666788985978607,
+            0.0015204093727661744
+          ],
+          "off": [
+            4.1832915963586955e-8,
+            4.1832915963586955e-8
+          ],
+          "plant": [
+            1,
+            1
+          ],
+          "lift": [
+            -0.024252643996703918,
+            -0.02406686895770566
+          ],
+          "stair": [
+            false,
+            false
+          ],
+          "slide": [
+            0.022377948695174146,
+            0.0195045606522005
+          ],
+          "pelvis": 0,
+          "active": true
+        },
+        "model": "tripo",
+        "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+        "disguise": null
+      }
+    },
+    "errors": [
+      "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+    ]
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

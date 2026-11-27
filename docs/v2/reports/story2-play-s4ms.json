@@ -1,0 +1,44 @@
+{
+ "when": "2026-11-21T00:42:05.422Z",
+ "args": {
+  "missions": "story4.moonshine",
+  "shots": true,
+  "max": "560",
+  "per": "450",
+  "tag": "s4ms"
+ },
+ "missions": {
+  "story4.moonshine": {
+   "steps": [
+    "brief",
+    "board",
+    "island",
+    "load",
+    "back",
+    "run",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 53862,
+   "seconds": 42,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [
+  "docs/v2/shots/missions_nov20/moonshine/s4.moonshine.brief_a.png",
+  "docs/v2/shots/missions_nov20/moonshine/s4.moonshine.brief_b.png",
+  "docs/v2/shots/missions_nov20/moonshine/01_board.png",
+  "docs/v2/shots/missions_nov20/moonshine/02_island.png",
+  "docs/v2/shots/missions_nov20/moonshine/03_load.png",
+  "docs/v2/shots/missions_nov20/moonshine/04_back.png",
+  "docs/v2/shots/missions_nov20/moonshine/05_run.png",
+  "docs/v2/shots/missions_nov20/moonshine/06_paid.png"
+ ],
+ "ok": true,
+ "forced": [],
+ "seconds": 99
+}

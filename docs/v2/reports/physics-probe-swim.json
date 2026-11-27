@@ -1,0 +1,39 @@
+{
+ "pts": [
+  {
+   "x": -895,
+   "z": 4806,
+   "hits": [
+    {
+     "y": -0.314,
+     "shape": 7,
+     "tag": null,
+     "body": "static",
+     "n": 1,
+     "handle": 5.41108927136e-312
+    },
+    {
+     "y": -8,
+     "shape": 1,
+     "tag": null,
+     "body": "static",
+     "n": 1,
+     "handle": 2.57e-322
+    }
+   ],
+   "ground": -5.12,
+   "water": true,
+   "terrain": -0.4280229355281207,
+   "seabed": 5,
+   "sea": -0.12,
+   "surface": "water",
+   "src": [],
+   "colsReady": true,
+   "swim": {
+    "swimming": false,
+    "y": -8,
+    "grounded": true
+   }
+  }
+ ]
+}

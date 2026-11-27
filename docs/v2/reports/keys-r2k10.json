@@ -1,0 +1,56 @@
+{
+  "set": "r2k10",
+  "when": "2026-11-17T15:14:37.892Z",
+  "shots": {
+    "r0b_deck": {
+      "avgMs": 25.85,
+      "p95Ms": 38.3,
+      "calls": 127,
+      "tris": 1318459
+    },
+    "top": {
+      "avgMs": 26.63,
+      "p95Ms": 42.1,
+      "calls": 179,
+      "tris": 889735
+    },
+    "r0_deck_rain": {
+      "avgMs": 36.4,
+      "p95Ms": 56,
+      "calls": 121,
+      "tris": 1103158
+    },
+    "planter": {
+      "avgMs": 24.76,
+      "p95Ms": 39.6,
+      "calls": 112,
+      "tris": 1235333
+    },
+    "hWhite": {
+      "avgMs": 4040.5,
+      "p95Ms": 4040.5,
+      "calls": 138,
+      "tris": 1436249
+    },
+    "hBlue": {
+      "avgMs": 181.47,
+      "p95Ms": 1746.7,
+      "calls": 175,
+      "tris": 1226547
+    },
+    "hWhiteFar": {
+      "avgMs": 49.04,
+      "p95Ms": 88.9,
+      "calls": 75,
+      "tris": 677726
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico",
+    "LOG Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://127.0.0.1:5200/src/world/ground/surfaceMask.js?t=1794928368764",
+    "ERR [miami] failed TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5200/src/world/miami/city.js?t=1794928428317",
+    "ERR [v2:./world/signs/signs.v2.js] init failed TypeError: Cannot read properties of undefined (reading 'map')\n    at planSigns (http://127.0.0.1:5200/src/world/signs/plan.js:53:27)\n    at Module.initV2 (http://127.0.0.1:5200/src/world/signs/signs.v2.js:15:16)\n    at boot (http://127.0.0.1:5200/src/main.js:759:21)",
+    "ERR [v2:./world/dressing/dressing.v2.js] init failed Error: world-dressing: no city data\n    at Module.initV2 (http://127.0.0.1:5200/src/world/dressing/dressing.v2.js?t=1794927187400:50:29)\n    at boot (http://127.0.0.1:5200/src/main.js:759:21)",
+    "ERR [v2:./world/setpieces/keysSign/keysSign.v2.js] init failed TypeError: G.pointAt is not a function\n    at snapToRoad (http://127.0.0.1:5200/src/world/setpieces/keysSign/keysSign.v2.js:35:17)\n    at Module.initV2 (http://127.0.0.1:5200/src/world/setpieces/keysSign/keysSign.v2.js:47:26)\n    at async boot (http://127.0.0.1:5200/src/main.js:759:13)"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "set": "r2k7",
+  "when": "2026-11-17T15:02:33.618Z",
+  "shots": {
+    "orange": {
+      "avgMs": 44.01,
+      "p95Ms": 73.4,
+      "calls": 1079,
+      "tris": 7278126
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

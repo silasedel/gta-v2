@@ -1,0 +1,81 @@
+{
+  "set": "gp14",
+  "when": "2026-11-17T10:45:45.351Z",
+  "runs": {
+    "default": {
+      "naples_graze": {
+        "perf": {
+          "avgMs": 58.4,
+          "p50": 56.1,
+          "calls": 592,
+          "tris": 5557923,
+          "gm": {
+            "ms": 1.3,
+            "n": 35,
+            "cars": 49
+          }
+        },
+        "extra": "[[{\"d\":2.34,\"chain\":[\"conc\",\"elevated_-24_-1\",\"tile-near--24,-1\",\"miami-city\",\"Scene\"],\"mat\":\"elevated-concrete\",\"side\":0,\"color\":\"ffffff\",\"y\":4.66,\"nDotView\":-0.58},{\"d\":2.6,\"chain\":[\"Mesh\",\"chunk-mid--6,-1\",\"miami-city\",\"Scene\"],\"mat\":\"M.far\",\"side\":0,\"color\":\"ffffff\",\"y\":4.65,\"nDotView\":-0.6},{\"d\":73.78,\"chain\":[\"ocean\",\"Scene\"],\"mat\":\"PortSolanaOcean\",\"side\":0,\"y\":-0.12,\"nDotView\":-0.07},{\"d\":996.14,\"chain\":[\"sky\",\"Scene\"],\"mat\":\"PortSolanaSky\",\"side\":1,\"y\":-61.87,\"nDotView\":1}],[{\"d\":1.86,\"chain\":[\"conc\",\"elevated_-24_-1\",\"tile-near--24,-1\",\"miami-city\",\"Scene\"],\"mat\":\"elevated-concrete\",\"side\":0,\"color\":\"ffffff\",\"y\":4.47,\"nDotView\":-0.73},{\"d\":2.17,\"chain\":[\"Mesh\",\"chunk-mid--6,-1\",\"miami-city\",\"Scene\"],\"mat\":\"M.far\",\"side\":0,\"color\":\"ffffff\",\"y\":4.41,\"nDotView\":-0.71},{\"d\":25.97,\"chain\":[\"ocean\",\"Scene\"],\"mat\":\"PortSolanaOcean\",\"side\":0,\"y\":-0.12,\"nDotView\":-0.19},{\"d\":52.26,\"chain\":[\"seabed\",\"Scene\"],\"mat\":\"MeshStandardMaterial\",\"side\":0,\"color\":\"ffffff\",\"y\":-5.12,\"nDotView\":-0.2}]]"
+      },
+      "naples_aerial": {
+        "perf": {
+          "avgMs": 28133.9,
+          "p50": 28133.9,
+          "calls": 410,
+          "tris": 4630738,
+          "gm": {
+            "ms": 3.1,
+            "n": 41,
+            "cars": 50
+          }
+        },
+        "extra": null
+      },
+      "glades_far": {
+        "perf": {
+          "avgMs": 28.62,
+          "p50": 28.1,
+          "calls": 344,
+          "tris": 826407,
+          "gm": {
+            "ms": 0.8,
+            "n": 15,
+            "cars": 49
+          }
+        },
+        "extra": null
+      },
+      "keys_far": {
+        "perf": {
+          "avgMs": 30.87,
+          "p50": 29.1,
+          "calls": 680,
+          "tris": 1933783,
+          "gm": {
+            "ms": 0.7,
+            "n": 18,
+            "cars": 41
+          }
+        },
+        "extra": null
+      },
+      "glades_low": {
+        "perf": {
+          "avgMs": 34.97,
+          "p50": 32.6,
+          "calls": 384,
+          "tris": 5402412,
+          "gm": {
+            "ms": 0.8,
+            "n": 15,
+            "cars": 42
+          }
+        },
+        "extra": null
+      }
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

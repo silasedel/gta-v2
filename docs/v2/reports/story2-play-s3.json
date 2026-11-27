@@ -1,0 +1,103 @@
+{
+ "when": "2026-11-20T23:20:31.792Z",
+ "args": {
+  "shots": true,
+  "missions": "story2.cleanSweep,story2.nightRun,story2.hardware",
+  "tag": "s3",
+  "per": "260",
+  "max": "580"
+ },
+ "missions": {
+  "story2.cleanSweep": {
+   "steps": [
+    "brief",
+    "way",
+    "in",
+    "desk",
+    "out",
+    "clear"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "fence"
+   ],
+   "start": 63501,
+   "seconds": 63,
+   "errors": []
+  },
+  "story2.nightRun": {
+   "steps": [
+    "brief",
+    "board",
+    "cross",
+    "patrol",
+    "drop",
+    "ines"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "dark"
+   ],
+   "start": 131785,
+   "seconds": 44,
+   "errors": []
+  },
+  "story2.hardware": {
+   "steps": [
+    "call",
+    "drive",
+    "inside",
+    "counter",
+    "deal",
+    "leave",
+    "ambush",
+    "fight",
+    "lou"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "lou"
+   ],
+   "start": 182445,
+   "seconds": 75,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [
+  "docs/v2/shots/missions_nov20/cleanSweep/s2.sweep.brief_a.png",
+  "docs/v2/shots/missions_nov20/cleanSweep/s2.sweep.brief_b.png",
+  "docs/v2/shots/missions_nov20/cleanSweep/01_way.png",
+  "docs/v2/shots/missions_nov20/cleanSweep/02_in.png",
+  "docs/v2/shots/missions_nov20/cleanSweep/03_desk.png",
+  "docs/v2/shots/missions_nov20/cleanSweep/04_out.png",
+  "docs/v2/shots/missions_nov20/cleanSweep/05_clear.png",
+  "docs/v2/shots/missions_nov20/nightRun/s2.nightRun.brief_a.png",
+  "docs/v2/shots/missions_nov20/nightRun/s2.nightRun.brief_b.png",
+  "docs/v2/shots/missions_nov20/nightRun/01_board.png",
+  "docs/v2/shots/missions_nov20/nightRun/02_cross.png",
+  "docs/v2/shots/missions_nov20/nightRun/03_patrol.png",
+  "docs/v2/shots/missions_nov20/nightRun/04_drop.png",
+  "docs/v2/shots/missions_nov20/nightRun/s2.nightRun.ines_a.png",
+  "docs/v2/shots/missions_nov20/nightRun/s2.nightRun.ines_b.png",
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.call_a.png",
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.call_b.png",
+  "docs/v2/shots/missions_nov20/hardware/01_drive.png",
+  "docs/v2/shots/missions_nov20/hardware/02_inside.png",
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.counter_a.png",
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.counter_b.png",
+  "docs/v2/shots/missions_nov20/hardware/04_deal.png",
+  "docs/v2/shots/missions_nov20/hardware/05_leave.png",
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.ambush_a.png",
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.ambush_b.png",
+  "docs/v2/shots/missions_nov20/hardware/07_fight.png",
+  "docs/v2/shots/missions_nov20/hardware/08_lou.png"
+ ],
+ "ok": true,
+ "forced": [],
+ "seconds": 260
+}

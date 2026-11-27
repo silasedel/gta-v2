@@ -767,5 +767,291 @@
   "type": "impulse_response",
   "normalize": true,
   "note": "ir_street_03 is mono; others stereo"
+ },
+ "prop_flyby": {
+  "files": [
+   "prop_flyby_01.ogg",
+   "prop_flyby_02.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   0.994,
+   0.999
+  ],
+  "lufs": [
+   -18.9,
+   -19.0
+  ],
+  "target": -19,
+  "measure": "max-100ms",
+  "stereo": false,
+  "type": "oneshot",
+  "source": "Pixabay (Pixabay Content License), see CREDITS.md: sfx nov20"
+ },
+ "jet_takeoff": {
+  "files": [
+   "jet_takeoff_01.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   0.995
+  ],
+  "lufs": [
+   -19.0
+  ],
+  "target": -19,
+  "measure": "max-100ms",
+  "stereo": false,
+  "type": "oneshot",
+  "source": "Pixabay (Pixabay Content License), see CREDITS.md: sfx nov20"
+ },
+ "jet_flyby": {
+  "files": [
+   "jet_flyby_01.ogg",
+   "jet_flyby_02.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   0.997,
+   1.009
+  ],
+  "lufs": [
+   -19.0,
+   -19.1
+  ],
+  "target": -19,
+  "measure": "max-100ms",
+  "stereo": false,
+  "type": "oneshot",
+  "source": "Pixabay (Pixabay Content License), see CREDITS.md: sfx nov20"
+ },
+ "prison_buzzer": {
+  "files": [
+   "prison_buzzer_01.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   1.012
+  ],
+  "lufs": [
+   -18.1
+  ],
+  "target": -18,
+  "measure": "max-100ms",
+  "stereo": false,
+  "type": "oneshot",
+  "source": "Pixabay (Pixabay Content License), see CREDITS.md: sfx nov20"
+ },
+ "prison_buzzer_long": {
+  "files": [
+   "prison_buzzer_02.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   1.004
+  ],
+  "lufs": [
+   -18.0
+  ],
+  "target": -18,
+  "measure": "max-100ms",
+  "stereo": false,
+  "type": "oneshot",
+  "source": "Pixabay (Pixabay Content License), see CREDITS.md: sfx nov20"
+ },
+ "lock_turn": {
+  "files": [
+   "lock_turn_01.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   0.998
+  ],
+  "lufs": [
+   -19.0
+  ],
+  "target": -19,
+  "measure": "max-100ms",
+  "stereo": false,
+  "type": "oneshot",
+  "source": "Pixabay (Pixabay Content License), see CREDITS.md: sfx nov20"
+ },
+ "cell_door_unlatch": {
+  "files": [
+   "cell_door_unlatch_01.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   0.996
+  ],
+  "lufs": [
+   -19.0
+  ],
+  "target": -19,
+  "measure": "max-100ms",
+  "stereo": false,
+  "type": "oneshot",
+  "source": "Pixabay (Pixabay Content License), see CREDITS.md: sfx nov20"
+ },
+ "cell_door_slam": {
+  "files": [
+   "cell_door_slam_01.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   1.001
+  ],
+  "lufs": [
+   -15.0
+  ],
+  "target": -15,
+  "measure": "max-100ms",
+  "stereo": false,
+  "type": "oneshot",
+  "source": "Pixabay (Pixabay Content License), see CREDITS.md: sfx nov20"
+ },
+ "keys_jingle": {
+  "files": [
+   "keys_jingle_01.ogg",
+   "keys_jingle_02.ogg",
+   "keys_jingle_03.ogg",
+   "keys_jingle_04.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   1.011,
+   1.005,
+   1.009,
+   1.0
+  ],
+  "lufs": [
+   -22.1,
+   -22.0,
+   -22.1,
+   -22.0
+  ],
+  "target": -22,
+  "measure": "max-100ms",
+  "stereo": false,
+  "type": "oneshot",
+  "source": "Pixabay (Pixabay Content License), see CREDITS.md: sfx nov20"
+ },
+ "keys_shake": {
+  "files": [
+   "keys_shake_01.ogg",
+   "keys_shake_02.ogg",
+   "keys_shake_03.ogg",
+   "keys_shake_04.ogg",
+   "keys_shake_05.ogg",
+   "keys_shake_06.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   0.991,
+   0.998,
+   1.008,
+   0.999,
+   1.006,
+   1.009
+  ],
+  "lufs": [
+   -21.9,
+   -22.0,
+   -22.1,
+   -22.0,
+   -22.1,
+   -22.1
+  ],
+  "target": -22,
+  "measure": "max-100ms",
+  "stereo": false,
+  "type": "oneshot",
+  "source": "Pixabay (Pixabay Content License), see CREDITS.md: sfx nov20"
+ },
+ "bed_swamp_night": {
+  "files": [
+   "bed_swamp_night_01.ogg"
+  ],
+  "loop": true,
+  "gain": 1,
+  "norm": [
+   0.999
+  ],
+  "lufs": [
+   -23.0
+  ],
+  "target": -23,
+  "measure": "integrated",
+  "stereo": true,
+  "type": "bed",
+  "source": "Pixabay (Pixabay Content License), see CREDITS.md: sfx nov20",
+  "loopNote": "seamless loop cut by waveform / level match, equal-power cross-fade 1.5 s"
+ },
+ "bed_swamp_frogs": {
+  "files": [
+   "bed_swamp_frogs_01.ogg"
+  ],
+  "loop": true,
+  "gain": 1,
+  "norm": [
+   1.0
+  ],
+  "lufs": [
+   -23.0
+  ],
+  "target": -23,
+  "measure": "integrated",
+  "stereo": true,
+  "type": "bed",
+  "source": "Pixabay (Pixabay Content License), see CREDITS.md: sfx nov20",
+  "loopNote": "seamless loop cut by waveform / level match, equal-power cross-fade 0.8 s"
+ },
+ "bed_industrial": {
+  "files": [
+   "bed_industrial_01.ogg"
+  ],
+  "loop": true,
+  "gain": 1,
+  "norm": [
+   1.001
+  ],
+  "lufs": [
+   -23.0
+  ],
+  "target": -23,
+  "measure": "integrated",
+  "stereo": true,
+  "type": "bed",
+  "source": "the user's Nov 20 (night) downloads, see CREDITS.md: sfx nov20b",
+  "loopNote": "seamless loop cut by waveform / level match, equal-power cross-fade 1.5 s"
+ },
+ "water_lap": {
+  "files": [
+   "water_lap_01.ogg"
+  ],
+  "loop": true,
+  "gain": 1,
+  "norm": [
+   1.005
+  ],
+  "lufs": [
+   -20.0
+  ],
+  "target": -20,
+  "measure": "integrated",
+  "stereo": false,
+  "type": "positional_loop",
+  "source": "the user's Nov 20 (night) downloads, see CREDITS.md: sfx nov20b",
+  "loopNote": "seamless loop cut by waveform / level match, equal-power cross-fade 0.8 s"
  }
 }

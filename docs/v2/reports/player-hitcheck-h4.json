@@ -1,0 +1,156 @@
+[
+  {
+    "name": "player",
+    "meshes": 3,
+    "front": {
+      "rays": 3116,
+      "bodyRays": 1110,
+      "hitWhenAimedAtBody": 0.995,
+      "hitWhenAimedPastBody": 189,
+      "falseHitShare": 0.146,
+      "zones": {
+        "leg": 404,
+        "arm": 245,
+        "torso": 389,
+        "head": 67
+      }
+    },
+    "side": {
+      "rays": 3116,
+      "bodyRays": 648,
+      "hitWhenAimedAtBody": 0.981,
+      "hitWhenAimedPastBody": 97,
+      "falseHitShare": 0.132,
+      "zones": {
+        "leg": 257,
+        "arm": 171,
+        "torso": 142,
+        "head": 66
+      }
+    }
+  },
+  {
+    "name": "npc:h17_casual_f",
+    "person": false,
+    "meshes": 4,
+    "front": {
+      "rays": 3116,
+      "bodyRays": 944,
+      "hitWhenAimedAtBody": 0.956,
+      "hitWhenAimedPastBody": 223,
+      "falseHitShare": 0.198,
+      "zones": {
+        "leg": 379,
+        "torso": 275,
+        "arm": 171,
+        "head": 77
+      }
+    },
+    "side": {
+      "rays": 3116,
+      "bodyRays": 710,
+      "hitWhenAimedAtBody": 0.938,
+      "hitWhenAimedPastBody": 175,
+      "falseHitShare": 0.208,
+      "zones": {
+        "leg": 308,
+        "torso": 145,
+        "arm": 151,
+        "head": 62
+      }
+    }
+  },
+  {
+    "name": "npc:p23",
+    "person": true,
+    "meshes": 3,
+    "front": {
+      "rays": 3116,
+      "bodyRays": 639,
+      "hitWhenAimedAtBody": 0.978,
+      "hitWhenAimedPastBody": 187,
+      "falseHitShare": 0.23,
+      "zones": {
+        "leg": 257,
+        "torso": 219,
+        "arm": 91,
+        "head": 58
+      }
+    },
+    "side": {
+      "rays": 3116,
+      "bodyRays": 534,
+      "hitWhenAimedAtBody": 0.955,
+      "hitWhenAimedPastBody": 129,
+      "falseHitShare": 0.202,
+      "zones": {
+        "leg": 285,
+        "torso": 75,
+        "arm": 89,
+        "head": 61
+      }
+    }
+  },
+  {
+    "name": "npc:beach_crop_f",
+    "person": false,
+    "meshes": 5,
+    "front": {
+      "rays": 3116,
+      "bodyRays": 650,
+      "hitWhenAimedAtBody": 0.968,
+      "hitWhenAimedPastBody": 233,
+      "falseHitShare": 0.27,
+      "zones": {
+        "leg": 270,
+        "torso": 195,
+        "arm": 114,
+        "head": 50
+      }
+    },
+    "side": {
+      "rays": 3116,
+      "bodyRays": 535,
+      "hitWhenAimedAtBody": 0.942,
+      "hitWhenAimedPastBody": 186,
+      "falseHitShare": 0.27,
+      "zones": {
+        "leg": 248,
+        "arm": 138,
+        "torso": 77,
+        "head": 41
+      }
+    }
+  },
+  {
+    "name": "npc:beach_elder_f",
+    "person": false,
+    "meshes": 5,
+    "front": {
+      "rays": 3116,
+      "bodyRays": 735,
+      "hitWhenAimedAtBody": 0.99,
+      "hitWhenAimedPastBody": 230,
+      "falseHitShare": 0.24,
+      "zones": {
+        "leg": 291,
+        "arm": 130,
+        "torso": 248,
+        "head": 59
+      }
+    },
+    "side": {
+      "rays": 3116,
+      "bodyRays": 575,
+      "hitWhenAimedAtBody": 0.965,
+      "hitWhenAimedPastBody": 189,
+      "falseHitShare": 0.254,
+      "zones": {
+        "leg": 309,
+        "torso": 103,
+        "arm": 85,
+        "head": 58
+      }
+    }
+  }
+]

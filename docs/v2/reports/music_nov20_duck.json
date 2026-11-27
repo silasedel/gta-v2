@@ -1,0 +1,288 @@
+{
+ "opening": [],
+ "scenes": {},
+ "radio": null,
+ "stings": {},
+ "bust": [],
+ "death": [],
+ "fail": [],
+ "errors": [],
+ "duck": [
+  {
+   "cst": null,
+   "cue": null,
+   "duck": 1,
+   "rms": -120
+  },
+  {
+   "cst": 0,
+   "cue": null,
+   "duck": 1,
+   "rms": -120
+  },
+  {
+   "cst": 0.5,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -33.1
+  },
+  {
+   "cst": 1,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -32.1
+  },
+  {
+   "cst": 1.5,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -29.5
+  },
+  {
+   "cst": 2,
+   "cue": "counselor_ashes",
+   "duck": 0.5,
+   "rms": -36
+  },
+  {
+   "cst": 2.6,
+   "cue": "counselor_ashes",
+   "duck": 0.5,
+   "rms": -40.5
+  },
+  {
+   "cst": 3.1,
+   "cue": "counselor_ashes",
+   "duck": 0.5,
+   "rms": -37.8
+  },
+  {
+   "cst": 3.6,
+   "cue": "counselor_ashes",
+   "duck": 0.5,
+   "rms": -35.9
+  },
+  {
+   "cst": 4.1,
+   "cue": "counselor_ashes",
+   "duck": 0.5,
+   "rms": -38.7
+  },
+  {
+   "cst": 4.7,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -32.1
+  },
+  {
+   "cst": 5.2,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -32.7
+  },
+  {
+   "cst": 5.7,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -35.2
+  },
+  {
+   "cst": 6.2,
+   "cue": "counselor_ashes",
+   "duck": 0.5,
+   "rms": -37.4
+  },
+  {
+   "cst": 6.7,
+   "cue": "counselor_ashes",
+   "duck": 0.5,
+   "rms": -36.1
+  },
+  {
+   "cst": 7.2,
+   "cue": "counselor_ashes",
+   "duck": 0.5,
+   "rms": -37.8
+  },
+  {
+   "cst": 7.7,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -36.5
+  },
+  {
+   "cst": 8.3,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -35.9
+  },
+  {
+   "cst": 8.8,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -30.9
+  },
+  {
+   "cst": 9.3,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -30.1
+  },
+  {
+   "cst": 9.8,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -30.6
+  },
+  {
+   "cst": 10.3,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -33.5
+  },
+  {
+   "cst": 11,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -30.4
+  },
+  {
+   "cst": 11.5,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -30.6
+  },
+  {
+   "cst": 12,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -33.2
+  },
+  {
+   "cst": 12.6,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -29.8
+  },
+  {
+   "cst": 13.1,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -30.2
+  },
+  {
+   "cst": 13.6,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -33.5
+  },
+  {
+   "cst": 14.1,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -34.9
+  },
+  {
+   "cst": 14.6,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -32.6
+  },
+  {
+   "cst": 15.2,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -31.8
+  },
+  {
+   "cst": 15.7,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -31.1
+  },
+  {
+   "cst": 16.2,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -34.2
+  },
+  {
+   "cst": 16.7,
+   "cue": "counselor_ashes",
+   "duck": 1,
+   "rms": -33.7
+  },
+  {
+   "cst": 17.4,
+   "cue": "intro_meeting_brown_plains",
+   "duck": 1,
+   "rms": -29.5
+  },
+  {
+   "cst": 17.9,
+   "cue": "intro_meeting_brown_plains",
+   "duck": 1,
+   "rms": -31.1
+  },
+  {
+   "cst": 18.4,
+   "cue": "intro_meeting_brown_plains",
+   "duck": 1,
+   "rms": -28.4
+  },
+  {
+   "cst": 19,
+   "cue": "intro_meeting_brown_plains",
+   "duck": 1,
+   "rms": -27.6
+  },
+  {
+   "cst": 19.7,
+   "cue": "intro_meeting_brown_plains",
+   "duck": 1,
+   "rms": -28.4
+  },
+  {
+   "cst": 20,
+   "cue": "intro_meeting_brown_plains",
+   "duck": 1,
+   "rms": -33.7
+  },
+  {
+   "cst": null,
+   "cue": null,
+   "duck": 1,
+   "rms": -35.2
+  },
+  {
+   "cst": null,
+   "cue": null,
+   "duck": 1,
+   "rms": -57.7
+  },
+  {
+   "cst": null,
+   "cue": null,
+   "duck": 1,
+   "rms": -120
+  },
+  {
+   "cst": null,
+   "cue": null,
+   "duck": 1,
+   "rms": -120
+  },
+  {
+   "cst": null,
+   "cue": null,
+   "duck": 1,
+   "rms": -120
+  },
+  {
+   "cst": null,
+   "cue": null,
+   "duck": 1,
+   "rms": -120
+  }
+ ]
+}

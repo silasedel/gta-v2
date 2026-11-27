@@ -1,0 +1,59 @@
+{
+  "set": "t5",
+  "when": "2026-11-17T12:49:24.087Z",
+  "shots": {
+    "car_truck": {
+      "pos": [
+        -863.42,
+        0.85,
+        4832.83
+      ],
+      "speed": 0,
+      "lod": 0,
+      "foot": {
+        "err": [
+          0.0015769589053715519,
+          0.001331943455023278
+        ],
+        "off": [
+          -7.152557368605983e-8,
+          -7.152557368605983e-8
+        ],
+        "plant": [
+          1,
+          1
+        ],
+        "lift": [
+          -0.020769625747964638,
+          -0.020720715224344703
+        ],
+        "flat": [
+          0.05008203849869291,
+          0.04741310780074128
+        ],
+        "stair": [
+          false,
+          false
+        ],
+        "slide": [
+          0.00042137012163502753,
+          0.0001439039989030422
+        ],
+        "pelvis": 0,
+        "active": false
+      },
+      "model": "tripo",
+      "vaultStats": {
+        "vaults": 0,
+        "climbs": 0,
+        "refused": 0
+      },
+      "stamina": 100,
+      "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+      "disguise": null
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

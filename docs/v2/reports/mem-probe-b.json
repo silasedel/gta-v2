@@ -1,0 +1,221 @@
+{
+ "wasm": [
+  0,
+  14
+ ],
+ "sceneGeometryMB": 402,
+ "sceneGeometries": 2708,
+ "instancesMB": 27,
+ "textureCpuMB": 109,
+ "textures": 1219,
+ "heapMB": 2483,
+ "sites": [
+  [
+   240,
+   2054,
+   "worker blob:http://127.0.0.1:5219/d0b49e2b-63b7-418b-8fb0-280d9869ca4e"
+  ],
+  [
+   151,
+   1,
+   "src/world/terrain/groundtex.js:35:17 < loadGroundArrays (src/world/terrain/groundtex.js:102:5)"
+  ],
+  [
+   101,
+   1,
+   "loadArray (src/world/city/pbr.js:84:16) < loadWallArray (src/world/city/facade.js:235:13)"
+  ],
+  [
+   101,
+   1,
+   "loadArray (src/world/city/pbr.js:85:13) < loadWallArray (src/world/city/facade.js:235:13)"
+  ],
+  [
+   69,
+   209,
+   "worker blob:http://127.0.0.1:5219/9f4e9064-c037-44c6-9f7b-249e02f86537"
+  ],
+  [
+   38,
+   1,
+   "src/world/terrain/groundtex.js:36:13 < loadGroundArrays (src/world/terrain/groundtex.js:102:5)"
+  ],
+  [
+   23,
+   20,
+   "FBatch._grow (src/world/city/geo.js:106:38) < FBatch.vertRaw (src/world/city/geo.js:147:30)"
+  ],
+  [
+   17,
+   1,
+   "loadArray (src/world/city/pbr.js:84:16) < src/world/city/propmat.js:133:25"
+  ],
+  [
+   17,
+   1,
+   "loadArray (src/world/city/pbr.js:85:13) < src/world/city/propmat.js:133:25"
+  ],
+  [
+   13,
+   20,
+   "impostorMips (src/world/vegetation/models.js:709:11) < compactImpostor (src/world/vegetation/models.js:796:13)"
+  ],
+  [
+   10,
+   1,
+   "r.renderBufferDirect (src/render/emptySkip.v2.js:36:17) < r.renderBufferDirect (src/perf/shaderGate.v2.js:205:17)"
+  ],
+  [
+   7,
+   13,
+   "fetch .? "
+  ],
+  [
+   7,
+   10,
+   "Object.construct (<anonymous>:110:92) < node_modules/.vite/deps/chunk-63UPJPEN.js:1683:19"
+  ],
+  [
+   4,
+   7,
+   "partsOf (src/world/vegetation/models.js:434:11) < buildOne (src/world/vegetation/models.js:1071:14)"
+  ],
+  [
+   4,
+   7,
+   "partsOf (src/world/vegetation/models.js:435:11) < buildOne (src/world/vegetation/models.js:1071:14)"
+  ],
+  [
+   3,
+   1,
+   "fillLandFromWater (src/world/env/shoreFill.js:48:9) < buildShore (src/world/env/ocean.js:566:14)"
+  ],
+  [
+   3,
+   1,
+   "landMask (src/ui/mapRender.js:230:11) < shoreBuild (src/ui/mapRender.js:643:18)"
+  ],
+  [
+   3,
+   8,
+   "src/world/everglades/cypress.js:291:17 < src/world/everglades/cypress.js:290:7"
+  ],
+  [
+   3,
+   8,
+   "src/world/everglades/cypress.js:292:13 < src/world/everglades/cypress.js:290:7"
+  ],
+  [
+   3,
+   2,
+   "FBatch.attach (src/world/city/facade.js:292:12) < FBatch.build (src/world/city/facade.js:302:10)"
+  ],
+  [
+   2,
+   3,
+   "merge (src/world/setpieces/towns/towns.v2.js:173:19) < build (src/world/setpieces/towns/towns.v2.js:335:14)"
+  ],
+  [
+   2,
+   3,
+   "merge (src/world/setpieces/towns/towns.v2.js:174:15) < build (src/world/setpieces/towns/towns.v2.js:335:14)"
+  ],
+  [
+   2,
+   3,
+   "merge (src/world/setpieces/towns/towns.v2.js:176:15) < build (src/world/setpieces/towns/towns.v2.js:335:14)"
+  ],
+  [
+   2,
+   6,
+   "src/world/everglades/cypress.js:415:22 < src/world/everglades/cypress.js:387:33"
+  ],
+  [
+   2,
+   1,
+   "microAtlasSteps (src/npc/arch/materials.js:233:16) < Module.prewarmMicroAtlas (src/npc/arch/materials.js:222:13)"
+  ],
+  [
+   2,
+   6,
+   "merge (src/vehicles/model/body/wheel.js:67:13) < wheelGeometry (src/vehicles/model/body/wheel.js:123:14)"
+  ],
+  [
+   2,
+   1,
+   "buildShore (src/world/env/ocean.js:518:18) < Object.update (src/world/env/ocean.js:961:32)"
+  ],
+  [
+   2,
+   2,
+   "loadCol (src/world/miami/bldmodels.js:1408:22)"
+  ],
+  [
+   2,
+   4,
+   "src/world/everglades/cypress.js:460:20 < src/world/everglades/cypress.js:442:31"
+  ],
+  [
+   2,
+   1,
+   "rowGrid (src/world/miami/data.js:47:15) < src/world/miami/data.js:200:41"
+  ],
+  [
+   1,
+   2,
+   "merge (src/world/setpieces/towns/towns.v2.js:175:14) < build (src/world/setpieces/towns/towns.v2.js:335:14)"
+  ],
+  [
+   1,
+   2,
+   "mergeParts (src/world/vegetation/models.js:999:13) < buildOne (src/world/vegetation/models.js:1111:20)"
+  ],
+  [
+   1,
+   4,
+   "src/world/vegetation/collar.js:159:17 < createCollars (src/world/vegetation/collar.js:158:27)"
+  ],
+  [
+   1,
+   1,
+   "createLampSystem (src/world/env/lamps.js:340:17) < createEnvironment (src/world/environment.js:315:17)"
+  ],
+  [
+   1,
+   3,
+   "mergeBucketsGen (src/world/setpieces/houses/houses.v2.js:134:19) < mergeBuckets (src/world/setpieces/houses/houses.v2.js:117:27)"
+  ],
+  [
+   1,
+   3,
+   "mergeBucketsGen (src/world/setpieces/houses/houses.v2.js:135:15) < mergeBuckets (src/world/setpieces/houses/houses.v2.js:117:27)"
+  ],
+  [
+   1,
+   3,
+   "mergeBucketsGen (src/world/setpieces/houses/houses.v2.js:137:15) < mergeBuckets (src/world/setpieces/houses/houses.v2.js:117:27)"
+  ],
+  [
+   1,
+   3,
+   "shadowProxy (src/world/everglades/cypress.js:368:16) < src/world/everglades/cypress.js:423:26"
+  ],
+  [
+   1,
+   1,
+   "buildFar (src/world/ground/surfaceMask.js:258:32) < Object.update (src/world/ground/surfaceMask.js:591:24)"
+  ],
+  [
+   1,
+   1,
+   "fetch .bin assets/miami/b20261119-010725"
+  ]
+ ],
+ "usageMB": {
+  "usedSize": 308,
+  "totalSize": 331,
+  "embedderHeapUsedSize": 36,
+  "backingStorageSize": 2164
+ },
+ "errors": []
+}

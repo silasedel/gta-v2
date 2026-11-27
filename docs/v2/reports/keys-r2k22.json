@@ -1,0 +1,32 @@
+{
+  "set": "r2k22",
+  "when": "2026-11-17T20:10:00.094Z",
+  "shots": {
+    "r0b_deck": {
+      "avgMs": 82,
+      "p95Ms": 109.4,
+      "calls": 257,
+      "tris": 3803682
+    },
+    "r0_deck_rain": {
+      "avgMs": 77.27,
+      "p95Ms": 87.3,
+      "calls": 258,
+      "tris": 3803683
+    },
+    "spawncam": {
+      "avgMs": 110.86,
+      "p95Ms": 122.5,
+      "calls": 247,
+      "tris": 3689200
+    }
+  },
+  "errors": [
+    "ERR [miami] failed ReferenceError: y is not defined\n    at placeTrees (http://127.0.0.1:5200/src/world/vegetation/countryside.js?t=1794946318285:161:27)\n    at Object.scatter (http://127.0.0.1:5200/src/world/terrain/flora.js?t=1794946318285:131:7)\n    at scatter.next (<anonymous>)\n    at floraInto (http://127.0.0.1:5200/src/world/miami/tilebuild.js?t=1794946064351:75:18)\n    at floraInto.next (<anonymous>)\n    at ensureProps (http://127.0.0.1:5200/src/world/miami/tilebuild.js?t=1794946064351:2417:22",
+    "ERR [v2:./world/signs/signs.v2.js] init failed TypeError: Cannot read properties of undefined (reading 'map')\n    at planSigns (http://127.0.0.1:5200/src/world/signs/plan.js:53:27)\n    at Module.initV2 (http://127.0.0.1:5200/src/world/signs/signs.v2.js:15:16)\n    at boot (http://127.0.0.1:5200/src/main.js:759:21)",
+    "ERR [v2:./world/setpieces/keysSign/keysSign.v2.js] init failed TypeError: G.pointAt is not a function\n    at snapToRoad (http://127.0.0.1:5200/src/world/setpieces/keysSign/keysSign.v2.js:35:17)\n    at Module.initV2 (http://127.0.0.1:5200/src/world/setpieces/keysSign/keysSign.v2.js:47:26)\n    at async boot (http://127.0.0.1:5200/src/main.js:759:13)",
+    "ERR ReferenceError: y is not defined\n    at placeTrees (http://127.0.0.1:5200/src/world/vegetation/countryside.js?t=1794946318285:161:27)\n    at Object.scatter (http://127.0.0.1:5200/src/world/terrain/flora.js?t=1794946318285:131:7)\n    at scatter.next (<anonymous>)\n    at floraInto (http://127.0.0.1:5200/src/world/miami/tilebuild.js?t=1794946064351:75:18)\n    at floraInto.next (<anonymous>)\n    at ensureProps (http://127.0.0.1:5200/src/world/miami/tilebuild.js?t=1794946064351:2417:225)\n    at next ",
+    "ERR ReferenceError: y is not defined\n    at placeTrees (http://127.0.0.1:5200/src/world/vegetation/countryside.js?t=1794946318285:161:27)\n    at Object.scatter (http://127.0.0.1:5200/src/world/terrain/flora.js?t=1794946318285:131:7)\n    at scatter.next (<anonymous>)\n    at floraInto (http://127.0.0.1:5200/src/world/miami/tilebuild.js?t=1794946064351:75:18)\n    at floraInto.next (<anonymous>)\n    at ensureProps (http://127.0.0.1:5200/src/world/miami/tilebuild.js?t=1794946064351:2417:225)\n    at ensur",
+    "ERR ReferenceError: y is not defined\n    at placeTrees (http://127.0.0.1:5200/src/world/vegetation/countryside.js?t=1794946318285:161:27)\n    at Object.scatter (http://127.0.0.1:5200/src/world/terrain/flora.js?t=1794946318285:131:7)\n    at scatter.next (<anonymous>)\n    at floraInto (http://127.0.0.1:5200/src/world/miami/tilebuild.js?t=1794946064351:75:18)\n    at floraInto.next (<anonymous>)\n    at buildNear (http://127.0.0.1:5200/src/world/miami/tilebuild.js?t=1794946064351:3216:32)\n    at next (<a"
+  ]
+}

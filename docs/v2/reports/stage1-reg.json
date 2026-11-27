@@ -1,0 +1,48 @@
+{
+  "set": "reg",
+  "when": "2026-11-17T01:30:55.428Z",
+  "shots": {
+    "stop": {
+      "avgMs": 34.27,
+      "p95Ms": 72.7,
+      "fps": 29.2,
+      "calls": 607,
+      "tris": 3961592,
+      "pr": 1,
+      "pos": [
+        -1540.5,
+        0,
+        -2805.3
+      ]
+    },
+    "limit": {
+      "avgMs": 25.07,
+      "p95Ms": 31.8,
+      "fps": 39.9,
+      "calls": 692,
+      "tris": 4186352,
+      "pr": 1,
+      "pos": [
+        -1540,
+        0.1,
+        -2805
+      ]
+    },
+    "dt_signal": {
+      "avgMs": 30.02,
+      "p95Ms": 39.8,
+      "fps": 33.3,
+      "calls": 201,
+      "tris": 3716020,
+      "pr": 1,
+      "pos": [
+        407,
+        0,
+        -110
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

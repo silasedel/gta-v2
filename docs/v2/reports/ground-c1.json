@@ -1,0 +1,25 @@
+{
+  "set": "c1",
+  "when": "2026-11-17T14:35:02.090Z",
+  "shots": {
+    "grass_top": {
+      "avgMs": 66.74,
+      "calls": 467
+    },
+    "grass_chase": {
+      "avgMs": 47.6,
+      "calls": 673
+    },
+    "grass_drive": {
+      "avgMs": 45.23,
+      "calls": 637
+    },
+    "sand_chase": {
+      "avgMs": 33.69,
+      "calls": 612
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

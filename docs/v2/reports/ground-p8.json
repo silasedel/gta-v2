@@ -1,0 +1,414 @@
+{
+  "set": "p8",
+  "when": "2026-11-17T19:56:34.113Z",
+  "shots": {
+    "shore6_pick": {
+      "avgMs": 33.8,
+      "calls": 744
+    },
+    "rural_pick": {
+      "avgMs": 44.43,
+      "calls": 904
+    }
+  },
+  "picks": {
+    "shore6_pick": [
+      [
+        920,
+        495,
+        [
+          {
+            "d": 9.2,
+            "p": [
+              -1016.34,
+              0.15,
+              4966.36
+            ],
+            "mat": "M.guardrail",
+            "type": "Mesh",
+            "chain": "Mesh<tile-near--6,24<miami-city<Scene"
+          },
+          {
+            "d": 10.9,
+            "p": [
+              -1017.67,
+              -0.12,
+              4967.34
+            ],
+            "mat": "PortSolanaOcean:transmit",
+            "type": "Mesh",
+            "chain": "ocean:transmit<ocean<Scene"
+          },
+          {
+            "d": 12,
+            "p": [
+              -1018.59,
+              -0.3,
+              4968.01
+            ],
+            "mat": "",
+            "type": "Mesh",
+            "chain": "seabed<Scene"
+          }
+        ]
+      ],
+      [
+        1100,
+        480,
+        [
+          {
+            "d": 7.4,
+            "p": [
+              -1015.71,
+              0.63,
+              4963.96
+            ],
+            "mat": "M.guardrail",
+            "type": "Mesh",
+            "chain": "Mesh<tile-near--6,24<miami-city<Scene"
+          },
+          {
+            "d": 13.1,
+            "p": [
+              -1020.86,
+              -0.12,
+              4966.22
+            ],
+            "mat": "PortSolanaOcean:transmit",
+            "type": "Mesh",
+            "chain": "ocean:transmit<ocean<Scene"
+          },
+          {
+            "d": 14.9,
+            "p": [
+              -1022.55,
+              -0.37,
+              4966.97
+            ],
+            "mat": "",
+            "type": "Mesh",
+            "chain": "seabed<Scene"
+          }
+        ]
+      ],
+      [
+        1120,
+        505,
+        [
+          {
+            "d": 8.1,
+            "p": [
+              -1016.35,
+              0.31,
+              4964.03
+            ],
+            "mat": "M.guardrail",
+            "type": "Mesh",
+            "chain": "Mesh<tile-near--6,24<miami-city<Scene"
+          },
+          {
+            "d": 10.8,
+            "p": [
+              -1018.83,
+              -0.12,
+              4965.06
+            ],
+            "mat": "PortSolanaOcean:transmit",
+            "type": "Mesh",
+            "chain": "ocean:transmit<ocean<Scene"
+          },
+          {
+            "d": 12.2,
+            "p": [
+              -1020.1,
+              -0.34,
+              4965.58
+            ],
+            "mat": "",
+            "type": "Mesh",
+            "chain": "seabed<Scene"
+          }
+        ]
+      ],
+      [
+        905,
+        490,
+        [
+          {
+            "d": 11.3,
+            "p": [
+              -1017.89,
+              -0.12,
+              4967.76
+            ],
+            "mat": "PortSolanaOcean:transmit",
+            "type": "Mesh",
+            "chain": "ocean:transmit<ocean<Scene"
+          },
+          {
+            "d": 12.5,
+            "p": [
+              -1018.82,
+              -0.3,
+              4968.47
+            ],
+            "mat": "",
+            "type": "Mesh",
+            "chain": "seabed<Scene"
+          },
+          {
+            "d": 13.1,
+            "p": [
+              -1019.3,
+              -0.39,
+              4968.84
+            ],
+            "mat": "terrain-lod",
+            "type": "Mesh",
+            "chain": "terrain-lod<chunk-mid--2,6<miami-city<Scene"
+          }
+        ]
+      ]
+    ],
+    "rural_pick": [
+      [
+        180,
+        740,
+        [
+          {
+            "d": 5.7,
+            "p": [
+              -855.27,
+              -0.02,
+              3331.17
+            ],
+            "mat": "terrain-lod",
+            "type": "Mesh",
+            "chain": "terrain-lod<chunk-mid--2,4<miami-city<Scene"
+          },
+          {
+            "d": 5.7,
+            "p": [
+              -855.27,
+              -0.02,
+              3331.17
+            ],
+            "mat": "terrain",
+            "type": "Mesh",
+            "chain": "terrain<tile-near--5,16<miami-city<Scene"
+          },
+          {
+            "d": 5.8,
+            "p": [
+              -855.36,
+              -0.05,
+              3331.19
+            ],
+            "mat": "land-base",
+            "type": "Mesh",
+            "chain": "Mesh<miami-land-base<miami-city<Scene"
+          }
+        ]
+      ],
+      [
+        700,
+        700,
+        [
+          {
+            "d": 5.2,
+            "p": [
+              -854.55,
+              -0.02,
+              3328.42
+            ],
+            "mat": "terrain-lod",
+            "type": "Mesh",
+            "chain": "terrain-lod<chunk-mid--2,4<miami-city<Scene"
+          },
+          {
+            "d": 5.2,
+            "p": [
+              -854.55,
+              -0.02,
+              3328.42
+            ],
+            "mat": "terrain",
+            "type": "Mesh",
+            "chain": "terrain<tile-near--5,16<miami-city<Scene"
+          },
+          {
+            "d": 5.2,
+            "p": [
+              -854.63,
+              -0.05,
+              3328.4
+            ],
+            "mat": "land-base",
+            "type": "Mesh",
+            "chain": "Mesh<miami-land-base<miami-city<Scene"
+          }
+        ]
+      ],
+      [
+        840,
+        760,
+        [
+          {
+            "d": 4.4,
+            "p": [
+              -853.44,
+              -0.02,
+              3328.05
+            ],
+            "mat": "terrain-lod",
+            "type": "Mesh",
+            "chain": "terrain-lod<chunk-mid--2,4<miami-city<Scene"
+          },
+          {
+            "d": 4.4,
+            "p": [
+              -853.44,
+              -0.02,
+              3328.05
+            ],
+            "mat": "terrain",
+            "type": "Mesh",
+            "chain": "terrain<tile-near--5,16<miami-city<Scene"
+          },
+          {
+            "d": 4.4,
+            "p": [
+              -853.49,
+              -0.05,
+              3328.02
+            ],
+            "mat": "land-base",
+            "type": "Mesh",
+            "chain": "Mesh<miami-land-base<miami-city<Scene"
+          }
+        ]
+      ],
+      [
+        1300,
+        720,
+        [
+          {
+            "d": 5.6,
+            "p": [
+              -852.69,
+              -0.02,
+              3325.39
+            ],
+            "mat": "terrain-lod",
+            "type": "Mesh",
+            "chain": "terrain-lod<chunk-mid--2,4<miami-city<Scene"
+          },
+          {
+            "d": 5.6,
+            "p": [
+              -852.69,
+              -0.02,
+              3325.39
+            ],
+            "mat": "terrain",
+            "type": "Mesh",
+            "chain": "terrain<tile-near--5,16<miami-city<Scene"
+          },
+          {
+            "d": 5.7,
+            "p": [
+              -852.73,
+              -0.05,
+              3325.31
+            ],
+            "mat": "land-base",
+            "type": "Mesh",
+            "chain": "Mesh<miami-land-base<miami-city<Scene"
+          }
+        ]
+      ],
+      [
+        1000,
+        820,
+        [
+          {
+            "d": 3.9,
+            "p": [
+              -852.61,
+              -0.02,
+              3327.71
+            ],
+            "mat": "terrain-lod",
+            "type": "Mesh",
+            "chain": "terrain-lod<chunk-mid--2,4<miami-city<Scene"
+          },
+          {
+            "d": 3.9,
+            "p": [
+              -852.61,
+              -0.02,
+              3327.71
+            ],
+            "mat": "terrain",
+            "type": "Mesh",
+            "chain": "terrain<tile-near--5,16<miami-city<Scene"
+          },
+          {
+            "d": 4,
+            "p": [
+              -852.65,
+              -0.05,
+              3327.67
+            ],
+            "mat": "land-base",
+            "type": "Mesh",
+            "chain": "Mesh<miami-land-base<miami-city<Scene"
+          }
+        ]
+      ],
+      [
+        560,
+        860,
+        [
+          {
+            "d": 3.7,
+            "p": [
+              -853.16,
+              -0.02,
+              3329.5
+            ],
+            "mat": "terrain-lod",
+            "type": "Mesh",
+            "chain": "terrain-lod<chunk-mid--2,4<miami-city<Scene"
+          },
+          {
+            "d": 3.7,
+            "p": [
+              -853.16,
+              -0.02,
+              3329.5
+            ],
+            "mat": "terrain",
+            "type": "Mesh",
+            "chain": "terrain<tile-near--5,16<miami-city<Scene"
+          },
+          {
+            "d": 3.7,
+            "p": [
+              -853.21,
+              -0.05,
+              3329.49
+            ],
+            "mat": "land-base",
+            "type": "Mesh",
+            "chain": "Mesh<miami-land-base<miami-city<Scene"
+          }
+        ]
+      ]
+    ]
+  },
+  "errors": [
+    "ERR THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\n\nMaterial Name: PortSolanaOcean:transmit\nMaterial Type: ShaderMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:419: 'wDS' : redefinition\n\n  414:         float NdH = max( dot( N, H ), 0.0 );\n  415:         vec3 glit = lightColor * ( pow( NdH, 1200.0 ) * 18.0 + pow( NdH, 160.0 ) * 0.35 + pow( NdH, 36.0 ) * 0.02 * lowSun ) * Fn * 4.0 * sunUp;\n  416:         vec3 addC = refl * Fn + ( 1.0 - Fn ) * ( inS + bedFa",
+    "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: PortSolanaOcean\nMaterial Type: ShaderMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:419: 'wDS' : redefinition\n\n  414:         float NdH = max( dot( N, H ), 0.0 );\n  415:         vec3 glit = lightColor * ( pow( NdH, 1200.0 ) * 18.0 + pow( NdH, 160.0 ) * 0.35 + pow( NdH, 36.0 ) * 0.02 * lowSun ) * Fn * 4.0 * sunUp;\n  416:         vec3 addC = refl * Fn + ( 1.0 - Fn ) * ( inS + bedFake ) +"
+  ]
+}

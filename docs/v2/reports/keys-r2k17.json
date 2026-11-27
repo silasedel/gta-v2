@@ -1,0 +1,39 @@
+{
+  "set": "r2k17",
+  "when": "2026-11-17T17:21:57.281Z",
+  "shots": {
+    "r0b_deck": {
+      "avgMs": 45.66,
+      "p95Ms": 57.2,
+      "calls": 896,
+      "tris": 8062120
+    },
+    "r0_deck_rain": {
+      "avgMs": 52.5,
+      "p95Ms": 81.9,
+      "calls": 851,
+      "tris": 7614019
+    },
+    "r6_yard_rain": {
+      "avgMs": 66.89,
+      "p95Ms": 102.7,
+      "calls": 1055,
+      "tris": 8857652
+    },
+    "top": {
+      "avgMs": 44.16,
+      "p95Ms": 57.2,
+      "calls": 768,
+      "tris": 5826827
+    },
+    "stops": {
+      "avgMs": 41.37,
+      "p95Ms": 55.1,
+      "calls": 790,
+      "tris": 7920980
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

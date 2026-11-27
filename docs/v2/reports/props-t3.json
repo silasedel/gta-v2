@@ -1,0 +1,17 @@
+{
+  "set": "t3",
+  "when": "2026-11-17T07:42:28.869Z",
+  "log": {
+    "helpers:eval": "helpers3 ok",
+    "cfg:eval": 1,
+    "push_setup:eval": "{\"rec\":[\"bin\",-837.53,4838.69],\"road\":[\"Pelican Point Ln\",5],\"car\":true,\"start\":[-824,4848]}",
+    "push_go:eval": "{\"car\":[-823.8,4847.4],\"dist\":16.2}",
+    "push_d": "{\"s\":{\"items\":135,\"bodies\":85,\"awake\":0,\"knocked\":1,\"bent\":0,\"pushes\":13,\"syncMs\":0},\"rec\":[-837.53,4838.69]}",
+    "walk_setup:eval": "{\"wrec\":[-883.64,4855.42],\"h\":-2.76}",
+    "walk_go": "{\"s\":{\"items\":149,\"bodies\":91,\"awake\":1,\"knocked\":1,\"bent\":0,\"pushes\":17,\"syncMs\":0},\"w\":[-883.64,4855.42],\"awake\":true}",
+    "walk_end": "{\"s\":{\"items\":149,\"bodies\":91,\"awake\":1,\"knocked\":1,\"bent\":0,\"pushes\":17,\"syncMs\":0.2},\"w\":[-883.64,4855.42]}"
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

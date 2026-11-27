@@ -40,6 +40,8 @@ module.exports = {
       CFBundleName: 'Southline',
       CFBundleDisplayName: 'Southline',
       NSHumanReadableCopyright: 'Southline',
+      // smart mode: hold K to talk to people in the game
+      NSMicrophoneUsageDescription: 'Southline listens while you hold the talk key, so people in the game can answer you.',
       NSHighResolutionCapable: true,
       LSMinimumSystemVersion: '12.0',
       // Prefer the discrete GPU on dual-GPU Macs.

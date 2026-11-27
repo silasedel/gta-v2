@@ -1,0 +1,77 @@
+{
+ "set": "t1",
+ "when": "2026-11-17T02:14:35.436Z",
+ "junctions": {
+  "resT": {
+   "node": 3,
+   "x": -2176.8,
+   "z": -6347,
+   "zone": "residential",
+   "dist": "Okeechobee",
+   "kinds": "tertiary,tertiary,tertiary",
+   "views": {
+    "top": {
+     "avgMs": 30.74,
+     "med": 29.3,
+     "calls": 315,
+     "tris": 3253819,
+     "nearTiles": 9,
+     "meshesPerTile": 5.7
+    },
+    "drive": {
+     "avgMs": 41.29,
+     "med": 41,
+     "calls": 712,
+     "tris": 4333171,
+     "nearTiles": 12,
+     "meshesPerTile": 5
+    },
+    "corner": {
+     "avgMs": 40.07,
+     "med": 40.4,
+     "calls": 623,
+     "tris": 4078656,
+     "nearTiles": 12,
+     "meshesPerTile": 5
+    }
+   }
+  },
+  "urban4": {
+   "node": 1063,
+   "x": 297,
+   "z": -338.70000000000005,
+   "zone": "downtown",
+   "dist": "Downtown",
+   "kinds": "secondary,secondary,secondary,secondary",
+   "views": {
+    "top": {
+     "avgMs": 34.1,
+     "med": 33.8,
+     "calls": 577,
+     "tris": 4503998,
+     "nearTiles": 11,
+     "meshesPerTile": 11
+    },
+    "drive": {
+     "avgMs": 39.26,
+     "med": 38.5,
+     "calls": 750,
+     "tris": 4591720,
+     "nearTiles": 11,
+     "meshesPerTile": 10.6
+    },
+    "corner": {
+     "avgMs": 32.3,
+     "med": 30.6,
+     "calls": 352,
+     "tris": 4081817,
+     "nearTiles": 11,
+     "meshesPerTile": 10.6
+    }
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "pts": [
+  {
+   "x": 410,
+   "z": -157,
+   "hits": [],
+   "ground": 0.15,
+   "water": false,
+   "terrain": -0.02,
+   "seabed": 0,
+   "sea": -0.12,
+   "surface": "pavers",
+   "src": [],
+   "colsReady": true
+  },
+  {
+   "x": 449,
+   "z": -176,
+   "hits": [],
+   "ground": 0.15,
+   "water": false,
+   "terrain": -0.02,
+   "seabed": 0,
+   "sea": -0.12,
+   "surface": "concrete",
+   "src": [],
+   "colsReady": true
+  },
+  {
+   "x": 499,
+   "z": -156,
+   "hits": [],
+   "ground": 0.15,
+   "water": false,
+   "terrain": -0.02,
+   "seabed": 0,
+   "sea": -0.12,
+   "surface": "pavers",
+   "src": [
+    {
+     "kind": "building",
+     "id": 7940,
+     "h": 155.9,
+     "minH": 0,
+     "passage": false
+    }
+   ],
+   "colsReady": true
+  }
+ ]
+}

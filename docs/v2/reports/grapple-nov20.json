@@ -1,0 +1,39 @@
+{
+  "cases": {
+    "tackle": {
+      "speedAtPress": 6.27,
+      "distAtPress": 2.09,
+      "playerUp": 6.284,
+      "pedUp": 7.764,
+      "log": [
+        "tackle:true",
+        "tackle"
+      ]
+    },
+    "npc": {
+      "ok": true,
+      "stateAfterLunge": "hold",
+      "final": "escaped",
+      "presses": 15,
+      "seconds": 4.13
+    },
+    "npcfar": {
+      "handle": false
+    },
+    "timeout": {
+      "state": "takedown",
+      "seconds": 3.41,
+      "prag": "rag"
+    }
+  },
+  "errors": [],
+  "stats": {
+    "grabs": 0,
+    "misses": 1,
+    "throws": 0,
+    "shoves": 0,
+    "tackles": 1,
+    "tackleHits": 1,
+    "escapes": 1
+  }
+}

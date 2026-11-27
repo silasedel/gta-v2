@@ -1,0 +1,117 @@
+{
+ "when": "2026-11-22T02:40:51.811Z",
+ "args": {
+  "port": "5237",
+  "tag": "qa22",
+  "max": "1200"
+ },
+ "missions": {
+  "story5.raceBay": {
+   "steps": [
+    "brief",
+    "grid",
+    "countdown",
+    "race",
+    "cooldown"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 65251,
+   "seconds": 54,
+   "errors": []
+  },
+  "story5.raceKeys": {
+   "steps": [
+    "brief",
+    "grid",
+    "countdown",
+    "race",
+    "cooldown"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 121837,
+   "seconds": 50,
+   "errors": []
+  },
+  "story5.raceGlades": {
+   "steps": [
+    "brief",
+    "grid",
+    "countdown",
+    "race",
+    "cooldown"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 174605,
+   "seconds": 58,
+   "errors": []
+  },
+  "story5.gatorCountry": {
+   "steps": [
+    "brief",
+    "board",
+    "cross",
+    "land",
+    "ashore",
+    "scout",
+    "photo_cages",
+    "photo_skins",
+    "photo_boss",
+    "fight",
+    "leave",
+    "call"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 235732,
+   "seconds": 55,
+   "errors": []
+  },
+  "story5.borrowedWings": {
+   "steps": [
+    "brief",
+    "steal",
+    "fly",
+    "drive",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 294122,
+   "seconds": 24,
+   "errors": []
+  },
+  "story5.islandHop": {
+   "steps": [
+    "brief",
+    "board",
+    "fly0",
+    "taxi0",
+    "fly1",
+    "taxi1",
+    "fly2",
+    "taxi2",
+    "call"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 321209,
+   "seconds": 42,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "ok": true,
+ "forced": [],
+ "seconds": 364
+}

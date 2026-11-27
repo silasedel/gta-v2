@@ -1,0 +1,245 @@
+{
+ "set": "ab2",
+ "when": "2026-11-17T04:44:49.007Z",
+ "places": {
+  "spawn": {
+   "drawOrder": {
+    "off": {
+     "med": 33.9,
+     "p95": 41.8,
+     "avg": 33.95,
+     "renderMs": 17.6,
+     "shadowMs": 0.89,
+     "gpuMs": 33.87,
+     "work": 32.16,
+     "calls": 737,
+     "progSw": 308,
+     "sys": {
+      "render": 13.8,
+      "world.step": 2.14,
+      "fixed:vehiclesFixed": 1.24,
+      "peds": 1.22,
+      "upd:anon#13": 0.69,
+      "audio": 0.6,
+      "upd:update": 0.31,
+      "upd:anon#1": 0.3,
+      "hud": 0.29,
+      "fixed:playerFixed": 0.22
+     },
+     "q": "high",
+     "tris": 4090681,
+     "pending": 0
+    },
+    "on": {
+     "med": 30.1,
+     "p95": 40.5,
+     "avg": 30.6,
+     "renderMs": 16.1,
+     "shadowMs": 0.94,
+     "gpuMs": 35.19,
+     "work": 30.76,
+     "calls": 737,
+     "progSw": 211,
+     "sys": {
+      "render": 13.81,
+      "world.step": 2.38,
+      "fixed:vehiclesFixed": 1.61,
+      "peds": 1.3,
+      "upd:anon#13": 0.7,
+      "audio": 0.68,
+      "upd:update": 0.35,
+      "upd:anon#1": 0.35,
+      "hud": 0.27,
+      "fixed:playerFixed": 0.26
+     },
+     "q": "high",
+     "tris": 4381897,
+     "pending": 0
+    }
+   },
+   "parkSleep": {
+    "off": {
+     "med": 26.8,
+     "p95": 42,
+     "avg": 30.4,
+     "renderMs": 14.4,
+     "shadowMs": 0.87,
+     "gpuMs": 30.52,
+     "work": 28.42,
+     "calls": 733,
+     "progSw": 308,
+     "sys": {
+      "render": 13.7,
+      "world.step": 2.22,
+      "fixed:vehiclesFixed": 1.43,
+      "peds": 1.4,
+      "upd:anon#13": 0.71,
+      "audio": 0.7,
+      "upd:anon#1": 0.43,
+      "upd:update": 0.31,
+      "hud": 0.26,
+      "fixed:playerFixed": 0.24
+     },
+     "q": "high",
+     "tris": 4089111,
+     "pending": 0
+    },
+    "on": {
+     "med": 35.2,
+     "p95": 44.9,
+     "avg": 34.09,
+     "renderMs": 16.5,
+     "shadowMs": 0.86,
+     "gpuMs": 34.36,
+     "work": 28.6,
+     "calls": 733,
+     "progSw": 306,
+     "sys": {
+      "render": 18.16,
+      "world.step": 3.9,
+      "fixed:vehiclesFixed": 2.51,
+      "peds": 1.7,
+      "upd:anon#13": 0.84,
+      "audio": 0.82,
+      "upd:anon#1": 0.49,
+      "upd:update": 0.42,
+      "hud": 0.4,
+      "fixed:playerFixed": 0.37,
+      "upd:unstuckTick": 0.27,
+      "fixed:boatsFixed": 0.26,
+      "upd:anon#27": 0.22
+     },
+     "q": "high",
+     "tris": 4379971,
+     "pending": 0
+    }
+   }
+  },
+  "downtown": {
+   "drawOrder": {
+    "off": {
+     "med": 47,
+     "p95": 73.6,
+     "avg": 50.05,
+     "renderMs": 13.8,
+     "shadowMs": 0.74,
+     "gpuMs": 45.14,
+     "work": 29.39,
+     "calls": 675,
+     "progSw": 292,
+     "sys": {
+      "render": 15.8,
+      "world.step": 3.14,
+      "fixed:vehiclesFixed": 1.83,
+      "peds": 1.1,
+      "audio": 0.81,
+      "upd:update": 0.7,
+      "interiors": 0.67,
+      "upd:anon#13": 0.64,
+      "hud": 0.58,
+      "gameplay": 0.45,
+      "upd:anon#1": 0.36,
+      "fixed:playerFixed": 0.3,
+      "upd:unstuckTick": 0.23
+     },
+     "q": "high",
+     "tris": 4934344,
+     "pending": 0
+    },
+    "on": {
+     "med": 50.6,
+     "p95": 68.5,
+     "avg": 52.09,
+     "renderMs": 14.1,
+     "shadowMs": 0.79,
+     "gpuMs": 42.76,
+     "work": 36.81,
+     "calls": 679,
+     "progSw": 226,
+     "sys": {
+      "render": 14.89,
+      "world.step": 4.11,
+      "fixed:vehiclesFixed": 2.3,
+      "peds": 1.08,
+      "audio": 0.79,
+      "upd:update": 0.76,
+      "interiors": 0.69,
+      "upd:anon#13": 0.63,
+      "hud": 0.61,
+      "upd:unstuckTick": 0.37,
+      "fixed:playerFixed": 0.37,
+      "upd:anon#1": 0.36,
+      "gameplay": 0.36
+     },
+     "q": "high",
+     "tris": 4985095,
+     "pending": 0
+    }
+   },
+   "parkSleep": {
+    "off": {
+     "med": 35.7,
+     "p95": 46.8,
+     "avg": 36.57,
+     "renderMs": 18.7,
+     "shadowMs": 0.97,
+     "gpuMs": 35.73,
+     "work": 35.46,
+     "calls": 697,
+     "progSw": 304,
+     "sys": {
+      "render": 17.63,
+      "world.step": 4.09,
+      "fixed:vehiclesFixed": 1.8,
+      "peds": 1.3,
+      "audio": 0.89,
+      "interiors": 0.79,
+      "upd:anon#13": 0.74,
+      "upd:update": 0.66,
+      "hud": 0.63,
+      "gameplay": 0.51,
+      "upd:anon#1": 0.43,
+      "fixed:playerFixed": 0.34,
+      "upd:unstuckTick": 0.28,
+      "upd:anon#27": 0.2
+     },
+     "q": "high",
+     "tris": 4655095,
+     "pending": 0
+    },
+    "on": {
+     "med": 35.3,
+     "p95": 43,
+     "avg": 34.97,
+     "renderMs": 18.3,
+     "shadowMs": 0.89,
+     "gpuMs": 35.11,
+     "work": 33.35,
+     "calls": 691,
+     "progSw": 297,
+     "sys": {
+      "render": 17.21,
+      "world.step": 4.31,
+      "fixed:vehiclesFixed": 1.93,
+      "peds": 1.28,
+      "audio": 0.85,
+      "interiors": 0.77,
+      "upd:anon#13": 0.71,
+      "upd:update": 0.68,
+      "hud": 0.67,
+      "gameplay": 0.49,
+      "upd:anon#1": 0.43,
+      "fixed:playerFixed": 0.34,
+      "upd:unstuckTick": 0.28
+     },
+     "q": "high",
+     "tris": 4907261,
+     "pending": 0
+    }
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

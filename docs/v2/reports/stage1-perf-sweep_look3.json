@@ -1,0 +1,134 @@
+{
+ "set": "sweep_look3",
+ "when": "2026-11-17T12:17:08.681Z",
+ "places": {
+  "spawn": {
+   "base": {
+    "med": 52.2,
+    "p95": 75.2,
+    "avg": 50.53,
+    "renderMs": 20.8,
+    "shadowMs": 0.95,
+    "gpuMs": 38.06,
+    "work": 45.72,
+    "calls": 619,
+    "progSw": 149,
+    "sys": {
+     "render": 20.81,
+     "world.step": 7.04,
+     "upd:anon#2": 4.24,
+     "peds": 2.45,
+     "fixed:vehiclesFixed": 1.21,
+     "audio": 0.97,
+     "upd:anon#17": 0.96,
+     "fixed:playerFixed": 0.86,
+     "fixed:boatsFixed": 0.7,
+     "upd:unstuckTick": 0.61,
+     "upd:update": 0.58,
+     "hud": 0.38,
+     "upd:anon#39": 0.3,
+     "upd:groundMaskTick": 0.29
+    },
+    "q": "high",
+    "tris": 5620020,
+    "pending": 348
+   }
+  },
+  "downtown": {
+   "base": {
+    "med": 643.6,
+    "p95": 643.6,
+    "avg": 643.6,
+    "renderMs": 36,
+    "shadowMs": 3.6,
+    "gpuMs": 58.94,
+    "work": 559.76,
+    "calls": 888,
+    "progSw": 363,
+    "sys": {
+     "world.step": 486.09,
+     "render": 27.4,
+     "fixed:playerFixed": 14.14,
+     "fixed:vehiclesFixed": 7.51,
+     "upd:anon#2": 6.19,
+     "peds": 1.98,
+     "interiors": 1.59,
+     "upd:update": 1.54,
+     "hud": 1.52,
+     "audio": 1.27,
+     "upd:groundMaskTick": 1.08,
+     "upd:anon#17": 0.96,
+     "fixed:ragdollFixed": 0.5,
+     "env": 0.34
+    },
+    "q": "high",
+    "tris": 7599272,
+    "pending": 428
+   }
+  },
+  "keylargo": {
+   "base": {
+    "med": 36.7,
+    "p95": 44.3,
+    "avg": 37.48,
+    "renderMs": 20.8,
+    "shadowMs": 0.34,
+    "gpuMs": 17.04,
+    "work": 35.8,
+    "calls": 349,
+    "progSw": 161,
+    "sys": {
+     "render": 20.9,
+     "world.step": 5.49,
+     "audio": 1.3,
+     "peds": 0.99,
+     "upd:anon#17": 0.94,
+     "fixed:vehiclesFixed": 0.75,
+     "upd:anon#39": 0.61,
+     "upd:update": 0.53,
+     "fixed:boatsFixed": 0.34,
+     "hud": 0.31,
+     "upd:anon#2": 0.26,
+     "interiors": 0.21
+    },
+    "q": "high",
+    "tris": 2852615,
+    "pending": 0
+   }
+  },
+  "airport": {
+   "base": {
+    "med": 38.6,
+    "p95": 154,
+    "avg": 51.47,
+    "renderMs": 21.7,
+    "shadowMs": 0.57,
+    "gpuMs": 120.03,
+    "work": 55.29,
+    "calls": 457,
+    "progSw": 177,
+    "sys": {
+     "render": 25.4,
+     "world.step": 4.83,
+     "fixed:vehiclesFixed": 4.74,
+     "audio": 3.39,
+     "upd:update": 2.71,
+     "upd:anon#17": 2.35,
+     "upd:anon#39": 1.74,
+     "hud": 1.6,
+     "upd:groundMaskTick": 1.09,
+     "upd:anon#2": 0.97,
+     "peds": 0.72,
+     "fixed:playerFixed": 0.69,
+     "upd:unstuckTick": 0.54,
+     "upd:arrivalIntros": 0.37
+    },
+    "q": "high",
+    "tris": 4818126,
+    "pending": 0
+   }
+  }
+ },
+ "errors": [],
+ "shaderErrors": []
+}

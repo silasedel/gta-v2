@@ -1,0 +1,262 @@
+{
+ "sedan2": {
+  "maxTiltDeg": 2.5,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.279,
+  "moveSink": -0.002,
+  "samples": 354,
+  "aiShare": 0.67
+ },
+ "conv1": {
+  "maxTiltDeg": 0.2,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0,
+  "moveSink": 0,
+  "samples": 236,
+  "aiShare": 0
+ },
+ "sedan4": {
+  "maxTiltDeg": 0.1,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0,
+  "moveSink": 0,
+  "samples": 118,
+  "aiShare": 0
+ },
+ "sedan6": {
+  "maxTiltDeg": 0.1,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0,
+  "moveSink": 0,
+  "samples": 118,
+  "aiShare": 0
+ },
+ "sedan10": {
+  "maxTiltDeg": 0.2,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0,
+  "moveSink": 0,
+  "samples": 354,
+  "aiShare": 0
+ },
+ "suv15": {
+  "maxTiltDeg": 11.5,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0,
+  "moveSink": 0,
+  "samples": 118,
+  "aiShare": 0
+ },
+ "truck2": {
+  "maxTiltDeg": 12.4,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.382,
+  "moveSink": -0.001,
+  "samples": 826,
+  "aiShare": 0.14
+ },
+ "suv12": {
+  "maxTiltDeg": 23.6,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.43,
+  "moveSink": -0.037,
+  "samples": 472,
+  "aiShare": 0.5
+ },
+ "hatch2": {
+  "maxTiltDeg": 1,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0,
+  "moveSink": 0,
+  "samples": 590,
+  "aiShare": 0.4
+ },
+ "sedan5": {
+  "maxTiltDeg": 0.3,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0,
+  "moveSink": 0,
+  "samples": 236,
+  "aiShare": 0
+ },
+ "suv8": {
+  "maxTiltDeg": 2.7,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.295,
+  "moveSink": -0.003,
+  "samples": 590,
+  "aiShare": 0.6
+ },
+ "van5": {
+  "maxTiltDeg": 1.6,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.332,
+  "moveSink": -0.007,
+  "samples": 590,
+  "aiShare": 0.4
+ },
+ "sedan8": {
+  "maxTiltDeg": 1,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.318,
+  "moveSink": -0.001,
+  "samples": 118,
+  "aiShare": 1
+ },
+ "suv14": {
+  "maxTiltDeg": 2.2,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.001,
+  "moveSink": -0.001,
+  "samples": 118,
+  "aiShare": 1
+ },
+ "sedan1": {
+  "maxTiltDeg": 1,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.001,
+  "moveSink": -0.001,
+  "samples": 118,
+  "aiShare": 1
+ },
+ "suv4": {
+  "maxTiltDeg": 1.8,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.004,
+  "moveSink": -0.002,
+  "samples": 236,
+  "aiShare": 0.5
+ },
+ "suv6": {
+  "maxTiltDeg": 1.6,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.001,
+  "moveSink": -0.001,
+  "samples": 118,
+  "aiShare": 1
+ },
+ "suv10": {
+  "maxTiltDeg": 2.3,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0,
+  "moveSink": -0.012,
+  "samples": 118,
+  "aiShare": 1
+ },
+ "sedan3": {
+  "maxTiltDeg": 0.1,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0,
+  "moveSink": 0,
+  "samples": 236,
+  "aiShare": 0
+ },
+ "hatch1": {
+  "maxTiltDeg": 1.2,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.001,
+  "moveSink": -0.001,
+  "samples": 236,
+  "aiShare": 0.5
+ },
+ "suv3": {
+  "maxTiltDeg": 0.7,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0,
+  "moveSink": -0.002,
+  "samples": 236,
+  "aiShare": 0.5
+ },
+ "sedan7": {
+  "maxTiltDeg": 1,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.001,
+  "moveSink": -0.001,
+  "samples": 118,
+  "aiShare": 1
+ },
+ "suv2": {
+  "maxTiltDeg": 0.2,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0,
+  "moveSink": 0,
+  "samples": 118,
+  "aiShare": 0
+ },
+ "coupe2": {
+  "maxTiltDeg": 2.6,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.311,
+  "moveSink": -0.001,
+  "samples": 236,
+  "aiShare": 0.5
+ },
+ "police1": {
+  "maxTiltDeg": 3.3,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.587,
+  "moveSink": -0.007,
+  "samples": 118,
+  "aiShare": 1
+ },
+ "taxi1": {
+  "maxTiltDeg": 1.6,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.308,
+  "moveSink": -0.002,
+  "samples": 118,
+  "aiShare": 1
+ }
+}

@@ -1,0 +1,41 @@
+{
+  "set": "r2k13",
+  "when": "2026-11-17T15:26:48.226Z",
+  "shots": {
+    "r0b_deck": {
+      "avgMs": 31.5,
+      "p95Ms": 50.1,
+      "calls": 114,
+      "tris": 1016482
+    },
+    "planter": {
+      "avgMs": 31.1,
+      "p95Ms": 41.4,
+      "calls": 102,
+      "tris": 927400
+    },
+    "hWhite": {
+      "avgMs": 27.52,
+      "p95Ms": 37.8,
+      "calls": 79,
+      "tris": 460874
+    },
+    "shutterL": {
+      "avgMs": 29.18,
+      "p95Ms": 39.6,
+      "calls": 59,
+      "tris": 328050
+    },
+    "nicoBlinds": {
+      "avgMs": 5947.2,
+      "p95Ms": 5947.2,
+      "calls": 249,
+      "tris": 1539228
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico",
+    "ERR [v2:./world/signs/signs.v2.js] init failed TypeError: Cannot read properties of undefined (reading 'map')\n    at planSigns (http://127.0.0.1:5200/src/world/signs/plan.js:53:27)\n    at Module.initV2 (http://127.0.0.1:5200/src/world/signs/signs.v2.js:15:16)\n    at boot (http://127.0.0.1:5200/src/main.js:759:21)",
+    "ERR [v2:./world/dressing/dressing.v2.js] init failed Error: world-dressing: no city data\n    at Module.initV2 (http://127.0.0.1:5200/src/world/dressing/dressing.v2.js?t=1794927187400:50:29)\n    at boot (http://127.0.0.1:5200/src/main.js:759:21)"
+  ]
+}

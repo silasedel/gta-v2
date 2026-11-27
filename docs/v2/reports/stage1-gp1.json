@@ -1,0 +1,62 @@
+{
+  "set": "gp1",
+  "when": "2026-11-17T07:13:38.793Z",
+  "shots": {
+    "keys_close": {
+      "avgMs": 37.01,
+      "p95Ms": 45.7,
+      "fps": 27,
+      "calls": 719,
+      "tris": 3826419,
+      "pr": 1,
+      "pos": [
+        -813.6,
+        0.1,
+        4858.6
+      ]
+    },
+    "keys_side": {
+      "avgMs": 96.97,
+      "p95Ms": 43.9,
+      "fps": 10.3,
+      "calls": 706,
+      "tris": 4217287,
+      "pr": 1,
+      "pos": [
+        -822.3,
+        0,
+        4860.8
+      ]
+    },
+    "keys_aerial": {
+      "avgMs": 33.24,
+      "p95Ms": 44.5,
+      "fps": 30.1,
+      "calls": 620,
+      "tris": 3484784,
+      "pr": 1,
+      "pos": [
+        -816.3,
+        0,
+        4887.9
+      ]
+    },
+    "keys2_side": {
+      "avgMs": 40.01,
+      "p95Ms": 69.3,
+      "fps": 25,
+      "calls": 802,
+      "tris": 4185610,
+      "pr": 1,
+      "pos": [
+        -937.5,
+        0,
+        4883.1
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico",
+    "ERR THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\n\nMaterial Name: roadDecals\nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1569: 'mapTransform' : undeclared identifier\n\n  1564: \tvec3 totalEmissiveRadiance = emissive;\n  1565: #if defined( USE_LOGDEPTHBUF )\n  1566: \tgl_FragDepth = vIsPerspective == 0.0 ? gl_FragCoord.z : log2( vFragDepth ) * logDepthBufFC * 0.5;\n  1567: #endif\n  1568: \t#ifdef USE_MAP\n> 1569:         diffuseColo"
+  ]
+}

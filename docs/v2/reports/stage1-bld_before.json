@@ -1,0 +1,152 @@
+{
+  "set": "bld_before",
+  "when": "2026-11-17T01:55:17.406Z",
+  "shots": {
+    "dt_play": {
+      "avgMs": 28.3,
+      "p95Ms": 37.6,
+      "fps": 35.3,
+      "calls": 538,
+      "tris": 3701966,
+      "pr": 1,
+      "pos": [
+        407,
+        0,
+        -110
+      ]
+    },
+    "beach_play": {
+      "avgMs": 26.7,
+      "p95Ms": 32.9,
+      "fps": 37.5,
+      "calls": 479,
+      "tris": 3562032,
+      "pr": 1,
+      "pos": [
+        2332,
+        0,
+        -660
+      ]
+    },
+    "clew_play": {
+      "avgMs": 29.62,
+      "p95Ms": 35.4,
+      "fps": 33.8,
+      "calls": 653,
+      "tris": 4826712,
+      "pr": 1,
+      "pos": [
+        -1540,
+        0,
+        -2805
+      ]
+    },
+    "dt_air": {
+      "avgMs": 20.6,
+      "p95Ms": 25,
+      "fps": 48.5,
+      "calls": 252,
+      "tris": 1226362,
+      "pr": 1,
+      "pos": [
+        -1540,
+        0.1,
+        -2805
+      ]
+    },
+    "brick_air": {
+      "avgMs": 21.13,
+      "p95Ms": 25.4,
+      "fps": 47.3,
+      "calls": 227,
+      "tris": 1433650,
+      "pr": 1,
+      "pos": [
+        -1540,
+        0.1,
+        -2805
+      ]
+    },
+    "brick_st": {
+      "avgMs": 20.87,
+      "p95Ms": 24.8,
+      "fps": 47.9,
+      "calls": 354,
+      "tris": 3662990,
+      "pr": 1,
+      "pos": [
+        -1540,
+        0.1,
+        -2805
+      ]
+    },
+    "beach_air": {
+      "avgMs": 22.99,
+      "p95Ms": 28.2,
+      "fps": 43.5,
+      "calls": 289,
+      "tris": 1315588,
+      "pr": 1,
+      "pos": [
+        -1540,
+        0,
+        -2805
+      ]
+    },
+    "clew_air": {
+      "avgMs": 31,
+      "p95Ms": 39.3,
+      "fps": 32.3,
+      "calls": 523,
+      "tris": 3267712,
+      "pr": 1,
+      "pos": [
+        -1540,
+        0.1,
+        -2805
+      ]
+    },
+    "port_air": {
+      "avgMs": 26.75,
+      "p95Ms": 32.8,
+      "fps": 37.4,
+      "calls": 287,
+      "tris": 1608554,
+      "pr": 1,
+      "pos": [
+        -1540,
+        0.1,
+        -2805
+      ]
+    },
+    "dt_night": {
+      "avgMs": 33.77,
+      "p95Ms": 64.7,
+      "fps": 29.6,
+      "calls": 261,
+      "tris": 1177764,
+      "pr": 1,
+      "pos": [
+        -1540,
+        0,
+        -2805
+      ]
+    },
+    "beach_night": {
+      "avgMs": 32.25,
+      "p95Ms": 39,
+      "fps": 31,
+      "calls": 411,
+      "tris": 3108436,
+      "pr": 1,
+      "pos": [
+        2332.5,
+        0,
+        -659.7
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

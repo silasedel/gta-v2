@@ -1,0 +1,96 @@
+{
+ "set": "gpu1",
+ "when": "2026-11-17T04:22:53.691Z",
+ "places": {
+  "spawn": {
+   "base": {
+    "med": 40.9,
+    "p95": 46.6,
+    "avg": 40.93,
+    "renderMs": 19.3,
+    "shadowMs": 1.28,
+    "gpuMs": 46.36,
+    "work": 39.9,
+    "calls": 739,
+    "sys": {
+     "render": 19.32,
+     "world.step": 4.6,
+     "fixed:vehiclesFixed": 3.6,
+     "peds": 2.26,
+     "upd:anon#13": 1.01,
+     "gameplay": 0.99,
+     "audio": 0.99,
+     "upd:update": 0.71,
+     "upd:anon#1": 0.52,
+     "fixed:playerFixed": 0.48,
+     "upd:unstuckTick": 0.43,
+     "hud": 0.41,
+     "fixed:boatsFixed": 0.29,
+     "upd:anon#27": 0.26
+    },
+    "q": "high",
+    "tris": 4004019,
+    "pending": 0
+   },
+   "gpuPasses": {
+    "shadow": 0.61,
+    "0:RenderPass": 59.42,
+    "10:PortSolanaGrade": 11.89,
+    "8:OutputShader": 12.2,
+    "6:_UnrealBloomPass": 215.49,
+    "5:ObjectTAA": 39.55,
+    "3:unspecified": 19.64,
+    "2:PortSolanaContactAO": 19.85,
+    "scene": 44.94,
+    "TOTAL": 367.35,
+    "frames": 96
+   }
+  },
+  "downtown": {
+   "base": {
+    "med": 41.5,
+    "p95": 59.9,
+    "avg": 43.33,
+    "renderMs": 19.5,
+    "shadowMs": 1.17,
+    "gpuMs": 74.68,
+    "work": 38.89,
+    "calls": 625,
+    "sys": {
+     "render": 19.76,
+     "world.step": 4.88,
+     "peds": 1.81,
+     "fixed:vehiclesFixed": 1.21,
+     "interiors": 1.16,
+     "audio": 1.12,
+     "upd:anon#13": 0.86,
+     "hud": 0.75,
+     "upd:update": 0.71,
+     "upd:anon#1": 0.52,
+     "fixed:playerFixed": 0.47,
+     "upd:unstuckTick": 0.44,
+     "upd:anon#27": 0.21
+    },
+    "q": "high",
+    "tris": 4641053,
+    "pending": 0
+   },
+   "gpuPasses": {
+    "shadow": 0.66,
+    "0:RenderPass": 71.1,
+    "scene": 128.63,
+    "10:PortSolanaGrade": 11.87,
+    "8:OutputShader": 11.78,
+    "6:_UnrealBloomPass": 201.26,
+    "5:ObjectTAA": 32.35,
+    "3:unspecified": 16.52,
+    "2:PortSolanaContactAO": 17.95,
+    "TOTAL": 359.81,
+    "frames": 104
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

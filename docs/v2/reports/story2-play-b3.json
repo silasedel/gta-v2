@@ -1,0 +1,75 @@
+{
+ "when": "2026-11-20T22:06:55.258Z",
+ "args": {
+  "missions": "story2.deepWater,story2.tailLights,story2.wheelman",
+  "tag": "b3",
+  "per": "170",
+  "max": "540"
+ },
+ "missions": {
+  "story2.deepWater": {
+   "steps": [
+    "brief",
+    "board",
+    "out",
+    "dive",
+    "surface",
+    "home",
+    "dock"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 53543,
+   "seconds": 39,
+   "errors": []
+  },
+  "story2.tailLights": {
+   "steps": [
+    "brief",
+    "how",
+    "car",
+    "chase",
+    "drop",
+    "bag",
+    "out"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "tail"
+   ],
+   "start": 95751,
+   "seconds": 63,
+   "errors": []
+  },
+  "story2.wheelman": {
+   "steps": [
+    "brief",
+    "car",
+    "position",
+    "wait",
+    "out",
+    "how",
+    "swap",
+    "lose",
+    "drop",
+    "end"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "swap"
+   ],
+   "start": 161468,
+   "seconds": 75,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "ok": true,
+ "forced": [],
+ "seconds": 237
+}

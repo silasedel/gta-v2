@@ -1,0 +1,110 @@
+{
+ "set": "after",
+ "q": "",
+ "run": [],
+ "profiles": [],
+ "ab": {
+  "base": [
+   {
+    "ms": 43.1,
+    "gpu": 28.6,
+    "calls": 615,
+    "trisK": 12259
+   },
+   {
+    "ms": 35.6,
+    "gpu": 24.6,
+    "calls": 436,
+    "trisK": 8808
+   }
+  ],
+  "countryside": {
+   "ms": 36.6,
+   "gpu": 24.4,
+   "calls": 366,
+   "trisK": 6481
+  },
+  "cypModel1": {
+   "ms": 35.5,
+   "gpu": 27.2,
+   "calls": 457,
+   "trisK": 7911
+  },
+  "cypModel0": {
+   "ms": 34.8,
+   "gpu": 28.5,
+   "calls": 462,
+   "trisK": 8777
+  },
+  "cypCards": {
+   "ms": 28.5,
+   "gpu": 32.1,
+   "calls": 452,
+   "trisK": 8297
+  },
+  "oaks": {
+   "ms": 29.6,
+   "gpu": 27.3,
+   "calls": 623,
+   "trisK": 11416
+  },
+  "moss": {
+   "ms": 37.2,
+   "gpu": 32.4,
+   "calls": 464,
+   "trisK": 8294
+  },
+  "ferns": {
+   "ms": 31.5,
+   "gpu": 21.1,
+   "calls": 417,
+   "trisK": 8101
+  },
+  "snags": {
+   "ms": 25.8,
+   "gpu": 21.1,
+   "calls": 419,
+   "trisK": 8660
+  },
+  "wildlife": {
+   "ms": 33,
+   "gpu": 21.2,
+   "calls": 425,
+   "trisK": 8638
+  },
+  "dynShadow": {
+   "ms": 25.7,
+   "gpu": 24.8,
+   "calls": 436,
+   "trisK": 8779
+  },
+  "ssr": {
+   "ms": 28.2,
+   "gpu": 25.1,
+   "calls": 437,
+   "trisK": 8781
+  },
+  "big": [
+   "?<countryside>:2240k",
+   "?<car-far>:680k",
+   "gl7Fern<>:482k",
+   "gl7CypModel1_cypreschauve_bark_D<>:414k",
+   "gl7CypModel1_cypreschauve_needles_D<>:365k",
+   "tile-batch:M.far<miami-city>:306k",
+   "tile-batch:terrain-lod<miami-city>:273k",
+   "gl7Oak0_Mossybark02<>:264k",
+   "gl7Oak1_Mossybark02<>:263k",
+   "gl7CypFar2<>:132k",
+   "gl7CypFar3<>:125k",
+   "gl7CypFar0<>:122k",
+   "gl7CypFar1<>:113k",
+   "gl7CypModel1_CypresChauve_mousse_D<>:99k",
+   "LOD0_body<Armature>:96k",
+   "?<chunk-mid--2,-1>:82k",
+   "gl7OakShadow_Mossybark02<>:69k",
+   "gl7Oak1_Oak Leaf<>:67k",
+   "?<chunk-far-0,-1>:67k",
+   "gl7CypModel0_cypreschauve_bark_D<>:64k"
+  ]
+ }
+}

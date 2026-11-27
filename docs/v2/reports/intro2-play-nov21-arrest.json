@@ -1,0 +1,372 @@
+{
+ "when": "2026-11-21T09:10:57.908Z",
+ "args": {
+  "pershot": true,
+  "slow": "2",
+  "ext": "jpg",
+  "shotdir": "docs/v2/shots/story_nov21/after",
+  "tag": "nov21-arrest",
+  "missions": "intro2.arrest",
+  "max": "900"
+ },
+ "missions": {
+  "intro2.arrest": {
+   "steps": [
+    "arrest"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 57752,
+   "heapMB": 3043,
+   "atStart": {
+    "heapMB": 3043,
+    "geo": 1357,
+    "tex": 1125,
+    "sceneKids": 318,
+    "updaters": 98
+   },
+   "ms": 76407,
+   "atPass": {
+    "heapMB": 3977,
+    "geo": 2312,
+    "tex": 2140,
+    "sceneKids": 385,
+    "updaters": 98
+   }
+  },
+  "arrest.cafe": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.counselor2": {
+   "steps": [],
+   "passed": false,
+   "fails": 0,
+   "start": 134318,
+   "heapMB": 3959,
+   "atStart": {
+    "heapMB": 3959,
+    "geo": 2312,
+    "tex": 2142,
+    "sceneKids": 387,
+    "updaters": 98
+   }
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [
+  {
+   "f": "docs/v2/shots/story_nov21/after/arrest.cafe_s0.jpg",
+   "cam": [
+    2420.2,
+    1.5,
+    -757.4
+   ],
+   "sub": "MariOkay. You did it. Just walk.",
+   "actors": [
+    {
+     "name": "officerF",
+     "y": 0.15,
+     "dy": 0.1,
+     "tpose": false,
+     "dist": 7.9
+    },
+    {
+     "name": "officerM",
+     "y": 0.15,
+     "dy": 0.1,
+     "tpose": false,
+     "dist": 6
+    }
+   ],
+   "camTight": 0,
+   "ms": 9,
+   "props": []
+  },
+  {
+   "f": "docs/v2/shots/story_nov21/after/arrest.cafe_s1.jpg",
+   "cam": [
+    2420.2,
+    1.4,
+    -749.2
+   ],
+   "sub": "MariNo, no, no!",
+   "actors": [
+    {
+     "name": "officerF",
+     "y": 0.15,
+     "dy": 0.1,
+     "tpose": false,
+     "dist": 5.4
+    },
+    {
+     "name": "officerM",
+     "y": 0.15,
+     "dy": 0.1,
+     "tpose": false,
+     "dist": 4.3
+    }
+   ],
+   "camTight": 0,
+   "ms": 5,
+   "props": []
+  },
+  {
+   "f": "docs/v2/shots/story_nov21/after/arrest.cafe_s2.jpg",
+   "cam": [
+    2418.2,
+    1.8,
+    -748.5
+   ],
+   "sub": "Officer ReyesPolice! Drop the bag! Hands where I can see them!",
+   "actors": [
+    {
+     "name": "officerF",
+     "y": 0.15,
+     "dy": 0,
+     "tpose": false,
+     "dist": 2.9
+    },
+    {
+     "name": "officerM",
+     "y": 0.15,
+     "dy": 0,
+     "tpose": false,
+     "dist": 3
+    }
+   ],
+   "camTight": 0,
+   "ms": 16,
+   "props": []
+  },
+  {
+   "f": "docs/v2/shots/story_nov21/after/arrest.cafe_s3.jpg",
+   "cam": [
+    2422.2,
+    0.8,
+    -747.9
+   ],
+   "sub": null,
+   "actors": [
+    {
+     "name": "officerF",
+     "y": 0.15,
+     "dy": 0,
+     "tpose": false,
+     "dist": 4.1
+    },
+    {
+     "name": "officerM",
+     "y": 0.15,
+     "dy": 0,
+     "tpose": false,
+     "dist": 3.2
+    }
+   ],
+   "camTight": 0,
+   "ms": 17,
+   "props": []
+  },
+  {
+   "f": "docs/v2/shots/story_nov21/after/arrest.cafe_s4.jpg",
+   "cam": [
+    2419,
+    1.6,
+    -749.2
+   ],
+   "sub": null,
+   "actors": [
+    {
+     "name": "officerF",
+     "y": 0.15,
+     "dy": 0,
+     "tpose": false,
+     "dist": 3.5
+    },
+    {
+     "name": "officerM",
+     "y": 0.15,
+     "dy": 0,
+     "tpose": false,
+     "dist": 3.3
+    }
+   ],
+   "camTight": 0,
+   "ms": 13,
+   "props": []
+  },
+  {
+   "f": "docs/v2/shots/story_nov21/after/arrest.cafe_s5.jpg",
+   "cam": [
+    2417.2,
+    2.2,
+    -744.8
+   ],
+   "sub": null,
+   "actors": [
+    {
+     "name": "officerF",
+     "y": 0.15,
+     "dy": 0,
+     "tpose": false,
+     "dist": 1.9
+    },
+    {
+     "name": "officerM",
+     "y": 0.15,
+     "dy": 0,
+     "tpose": false,
+     "dist": 2.9
+    }
+   ],
+   "camTight": 0,
+   "ms": 36,
+   "props": []
+  },
+  {
+   "f": "docs/v2/shots/story_nov21/after/arrest.cafe_s6.jpg",
+   "cam": [
+    2414.2,
+    2.7,
+    -756.1
+   ],
+   "sub": null,
+   "actors": [
+    {
+     "name": "officerF",
+     "y": 0.15,
+     "dy": 0,
+     "tpose": false,
+     "dist": 11.5
+    },
+    {
+     "name": "officerM",
+     "y": 0.15,
+     "dy": 0,
+     "tpose": false,
+     "dist": 11.6
+    }
+   ],
+   "camTight": 0,
+   "ms": 11,
+   "props": []
+  }
+ ],
+ "memory": [
+  {
+   "s": 91,
+   "m": "arrest.cafe",
+   "heapMB": 3668,
+   "geo": 2157,
+   "tex": 1819,
+   "calls": 586,
+   "kids": 399,
+   "upd": 104
+  },
+  {
+   "s": 124,
+   "m": "arrest.cafe",
+   "heapMB": 3916,
+   "geo": 2282,
+   "tex": 2060,
+   "calls": 734,
+   "kids": 399,
+   "upd": 104
+  }
+ ],
+ "ok": true,
+ "state": {
+  "forced": [],
+  "done": false,
+  "freeRoam": false,
+  "finished": [
+   "intro2.opening",
+   "intro2.prisonCell",
+   "intro2.prisonWalk",
+   "intro2.counselor1",
+   "intro2.robbery",
+   "intro2.escape",
+   "intro2.arrest"
+  ],
+  "locked": true,
+  "active": "mari"
+ },
+ "music": [
+  {
+   "cue": "arrest",
+   "cs": "arrest.cafe",
+   "cst": 5.5,
+   "m": "intro2.arrest",
+   "step": "arrest"
+  }
+ ],
+ "lint": [],
+ "ready": [
+  {
+   "label": "mission:intro2.arrest",
+   "t": 63169,
+   "waits": {
+    "persons": 0,
+    "assets": 3468,
+    "gpu": 722,
+    "frames": 473
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 22,
+   "pace": {
+    "ok": true,
+    "ms": 360,
+    "worst": 39
+   },
+   "ms": 4662,
+   "timedOut": false,
+   "ok": true,
+   "n": 1
+  },
+  {
+   "label": "cutscene:arrest.cafe",
+   "t": 68331,
+   "waits": {
+    "persons": 0,
+    "assets": 1637,
+    "gpu": 11,
+    "frames": 630
+   },
+   "missing": [],
+   "pinned": [
+    "p73",
+    "p63"
+   ],
+   "hiResLate": [
+    "p73",
+    "p63"
+   ],
+   "compile": "done",
+   "uploaded": 7,
+   "pace": {
+    "ok": true,
+    "ms": 528,
+    "worst": 45
+   },
+   "ms": 2278,
+   "timedOut": false,
+   "ok": true,
+   "n": 2,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 32,
+    "warmedTiles": 1,
+    "frames": 60,
+    "p50": 30,
+    "max": 111,
+    "over50": 5
+   }
+  }
+ ],
+ "seconds": 136
+}

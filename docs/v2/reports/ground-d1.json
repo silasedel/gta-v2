@@ -1,0 +1,13 @@
+{
+  "set": "d1",
+  "when": "2026-11-17T14:49:54.613Z",
+  "shots": {
+    "beach_air": {
+      "avgMs": 36.51,
+      "calls": 845
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

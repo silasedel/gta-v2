@@ -1,0 +1,281 @@
+{
+ "set": "d2",
+ "when": "2026-11-17T05:48:23.756Z",
+ "junctions": {
+  "gore": {
+   "node": 12,
+   "x": -419.95624534226147,
+   "z": -6073.5142744633595,
+   "zone": "",
+   "dist": "",
+   "kinds": "trunk,tertiary,secondary,secondary",
+   "views": {
+    "top": {
+     "avgMs": 20.01,
+     "med": 19.8,
+     "calls": 210,
+     "tris": 2808489,
+     "nearTiles": 9,
+     "meshesPerTile": 6
+    },
+    "drive": {
+     "avgMs": 21.92,
+     "med": 22.2,
+     "calls": 354,
+     "tris": 3419722,
+     "nearTiles": 10,
+     "meshesPerTile": 6.1
+    },
+    "close": {
+     "avgMs": 23.93,
+     "med": 23.6,
+     "calls": 381,
+     "tris": 3267190,
+     "nearTiles": 10,
+     "meshesPerTile": 6.1
+    }
+   }
+  },
+  "urban4": {
+   "node": 1063,
+   "x": 297,
+   "z": -338.70000000000005,
+   "zone": "downtown",
+   "dist": "Downtown",
+   "kinds": "secondary,secondary,secondary,secondary",
+   "views": {
+    "top": {
+     "avgMs": 30.57,
+     "med": 30.6,
+     "calls": 887,
+     "tris": 5748631,
+     "nearTiles": 11,
+     "meshesPerTile": 13.5
+    },
+    "drive": {
+     "avgMs": 36.4,
+     "med": 34.4,
+     "calls": 1198,
+     "tris": 6216071,
+     "nearTiles": 11,
+     "meshesPerTile": 13.2
+    },
+    "close": {
+     "avgMs": 43.7,
+     "med": 43.4,
+     "calls": 1197,
+     "tris": 6137992,
+     "nearTiles": 11,
+     "meshesPerTile": 13.2
+    }
+   }
+  },
+  "urbanT": {
+   "node": 146,
+   "x": -5514.6,
+   "z": -3967.4,
+   "zone": "commercial",
+   "dist": "Fort Myers",
+   "kinds": "primary,tertiary,tertiary",
+   "views": {
+    "top": {
+     "avgMs": 20.79,
+     "med": 20.2,
+     "calls": 294,
+     "tris": 2959115,
+     "nearTiles": 10,
+     "meshesPerTile": 7.9
+    },
+    "drive": {
+     "avgMs": 23.63,
+     "med": 22,
+     "calls": 503,
+     "tris": 3722421,
+     "nearTiles": 10,
+     "meshesPerTile": 7.9
+    },
+    "close": {
+     "avgMs": 23.44,
+     "med": 22.8,
+     "calls": 457,
+     "tris": 3604013,
+     "nearTiles": 10,
+     "meshesPerTile": 7.9
+    }
+   }
+  },
+  "keysLane": {
+   "node": 2134,
+   "x": -762.3000000000001,
+   "z": 4896.8,
+   "zone": "residential",
+   "dist": "Key Largo",
+   "kinds": "residential,residential,residential",
+   "views": {
+    "top": {
+     "avgMs": 23.69,
+     "med": 21.5,
+     "calls": 369,
+     "tris": 3134223,
+     "nearTiles": 10,
+     "meshesPerTile": 7.2
+    },
+    "drive": {
+     "avgMs": 29.66,
+     "med": 27.7,
+     "calls": 660,
+     "tris": 3668277,
+     "nearTiles": 10,
+     "meshesPerTile": 7.2
+    },
+    "close": {
+     "avgMs": 29.62,
+     "med": 30.7,
+     "calls": 675,
+     "tris": 3626927,
+     "nearTiles": 10,
+     "meshesPerTile": 7.2
+    }
+   }
+  },
+  "town": {
+   "node": 450,
+   "x": -1334.6000000000001,
+   "z": -2493.4,
+   "zone": "commercial",
+   "dist": "Clewiston",
+   "kinds": "trunk,tertiary,trunk",
+   "views": {
+    "top": {
+     "avgMs": 28.77,
+     "med": 28.6,
+     "calls": 320,
+     "tris": 3079431,
+     "nearTiles": 9,
+     "meshesPerTile": 9.2
+    },
+    "drive": {
+     "avgMs": 32.14,
+     "med": 29.4,
+     "calls": 868,
+     "tris": 4519549,
+     "nearTiles": 9,
+     "meshesPerTile": 9.2
+    },
+    "close": {
+     "avgMs": 29.78,
+     "med": 29.5,
+     "calls": 872,
+     "tris": 3822355,
+     "nearTiles": 9,
+     "meshesPerTile": 9.2
+    }
+   }
+  },
+  "res4": {
+   "node": 215,
+   "x": -1394.1000000000001,
+   "z": -3378.4,
+   "zone": "residential",
+   "dist": "Clewiston",
+   "kinds": "tertiary,tertiary,tertiary,tertiary",
+   "views": {
+    "top": {
+     "avgMs": 26.91,
+     "med": 26.9,
+     "calls": 303,
+     "tris": 2666535,
+     "nearTiles": 12,
+     "meshesPerTile": 7.8
+    },
+    "drive": {
+     "avgMs": 30.08,
+     "med": 29.8,
+     "calls": 684,
+     "tris": 4199561,
+     "nearTiles": 12,
+     "meshesPerTile": 7.8
+    },
+    "close": {
+     "avgMs": 34.12,
+     "med": 33.5,
+     "calls": 719,
+     "tris": 4259746,
+     "nearTiles": 12,
+     "meshesPerTile": 7.8
+    }
+   }
+  },
+  "highway": {
+   "node": 587,
+   "x": -1429.3000000000002,
+   "z": -1551,
+   "zone": "rural",
+   "dist": "Big Cypress",
+   "kinds": "trunk,tertiary,trunk",
+   "views": {
+    "top": {
+     "avgMs": 21.98,
+     "med": 21.8,
+     "calls": 214,
+     "tris": 3045545,
+     "nearTiles": 9,
+     "meshesPerTile": 5
+    },
+    "drive": {
+     "avgMs": 21.81,
+     "med": 21.6,
+     "calls": 380,
+     "tris": 4602317,
+     "nearTiles": 11,
+     "meshesPerTile": 4.3
+    },
+    "close": {
+     "avgMs": 21.09,
+     "med": 21.2,
+     "calls": 329,
+     "tris": 4208735,
+     "nearTiles": 12,
+     "meshesPerTile": 4
+    }
+   }
+  },
+  "five": {
+   "node": 1510,
+   "x": -436.70000000000005,
+   "z": 557.1,
+   "zone": "commercial",
+   "dist": "Little Havana",
+   "kinds": "primary,secondary,secondary,secondary,tertiary,secondary,tertiary",
+   "views": {
+    "top": {
+     "avgMs": 23.92,
+     "med": 24.5,
+     "calls": 240,
+     "tris": 2648348,
+     "nearTiles": 10,
+     "meshesPerTile": 11.9
+    },
+    "drive": {
+     "avgMs": 29.29,
+     "med": 29.8,
+     "calls": 513,
+     "tris": 3988643,
+     "nearTiles": 10,
+     "meshesPerTile": 11.9
+    },
+    "close": {
+     "avgMs": 27.54,
+     "med": 27.2,
+     "calls": 542,
+     "tris": 3809161,
+     "nearTiles": 10,
+     "meshesPerTile": 11.9
+    }
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "q": "&noidlestream",
+ "samples": [
+  {
+   "pending": 453,
+   "nearTiles300": 7,
+   "nearMissing300": 6,
+   "colMissing200": 0,
+   "idleMs": 0,
+   "fps": 17.3,
+   "t": 0
+  },
+  {
+   "pending": 434,
+   "nearTiles300": 7,
+   "nearMissing300": 0,
+   "colMissing200": 0,
+   "idleMs": 0,
+   "fps": 20.1,
+   "t": 10
+  },
+  {
+   "pending": 367,
+   "nearTiles300": 7,
+   "nearMissing300": 0,
+   "colMissing200": 0,
+   "idleMs": 0,
+   "fps": 18.9,
+   "t": 20
+  },
+  {
+   "pending": 312,
+   "nearTiles300": 7,
+   "nearMissing300": 0,
+   "colMissing200": 0,
+   "idleMs": 0,
+   "fps": 15.3,
+   "t": 35
+  }
+ ],
+ "errors": []
+}

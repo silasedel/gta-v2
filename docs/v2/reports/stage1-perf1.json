@@ -1,0 +1,61 @@
+{
+  "set": "perf1",
+  "when": "2026-11-17T01:33:55.875Z",
+  "shots": {
+    "spawn": {
+      "avgMs": 34.22,
+      "p95Ms": 44.7,
+      "fps": 29.2,
+      "calls": 868,
+      "tris": 5271540,
+      "pr": 1,
+      "pos": [
+        -829.7,
+        0,
+        5279.3
+      ]
+    },
+    "downtown": {
+      "avgMs": 21.33,
+      "p95Ms": 24.8,
+      "fps": 46.9,
+      "calls": 597,
+      "tris": 4041067,
+      "pr": 1,
+      "pos": [
+        407.5,
+        0,
+        -109.7
+      ]
+    },
+    "clewiston": {
+      "avgMs": 24.41,
+      "p95Ms": 31.3,
+      "fps": 41,
+      "calls": 623,
+      "tris": 5060008,
+      "pr": 1,
+      "pos": [
+        -1539.5,
+        0.1,
+        -2804.7
+      ]
+    },
+    "beach": {
+      "avgMs": 19.05,
+      "p95Ms": 21.7,
+      "fps": 52.5,
+      "calls": 617,
+      "tris": 3560875,
+      "pr": 1,
+      "pos": [
+        2420.5,
+        0,
+        -499.7
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

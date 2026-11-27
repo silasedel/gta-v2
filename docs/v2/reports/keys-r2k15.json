@@ -1,0 +1,33 @@
+{
+  "set": "r2k15",
+  "when": "2026-11-17T15:41:18.701Z",
+  "shots": {
+    "r0b_deck": {
+      "avgMs": 68.88,
+      "p95Ms": 87,
+      "calls": 945,
+      "tris": 8094550
+    },
+    "planter": {
+      "avgMs": 65.3,
+      "p95Ms": 81.2,
+      "calls": 898,
+      "tris": 8467207
+    },
+    "r6_yard_rain": {
+      "avgMs": 85.17,
+      "p95Ms": 110,
+      "calls": 872,
+      "tris": 8487778
+    },
+    "spawnview": {
+      "avgMs": 76.17,
+      "p95Ms": 150.6,
+      "calls": 791,
+      "tris": 8047027
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

@@ -1,0 +1,2103 @@
+{
+ "segs": {
+  "keys": {
+   "cpu": {
+    "secs": 34.9,
+    "unit": "ms per second",
+    "self": [
+     [
+      "updateMatrixWorld matrixSkip.v2-DzretIoY.js:9",
+      57.85
+     ],
+     [
+      "wasm-function[27] 0057e15e:1",
+      56.98
+     ],
+     [
+      "(program) :0",
+      45.66
+     ],
+     [
+      "projectObject index-Bk9VjMIw.js:17848",
+      35.28
+     ],
+     [
+      "multiplyMatrices index-Bk9VjMIw.js:3883",
+      26.54
+     ],
+     [
+      "WebGLRenderer.renderBufferDirect index-Bk9VjMIw.js:17569",
+      25.87
+     ],
+     [
+      "createImageBitmap :0",
+      24.52
+     ],
+     [
+      "sliverLand data-BcyifuAT.js:392",
+      14.48
+     ],
+     [
+      "setValue index-Bk9VjMIw.js:11689",
+      13.86
+     ],
+     [
+      "upload index-Bk9VjMIw.js:11742",
+      13.19
+     ],
+     [
+      "heightAt index-Bk9VjMIw.js:98078",
+      12.83
+     ],
+     [
+      "isIslet data-BcyifuAT.js:442",
+      12.17
+     ],
+     [
+      "setProgram index-Bk9VjMIw.js:18105",
+      11.35
+     ],
+     [
+      "wasm-function[487] 0057e15e:1",
+      10.91
+     ],
+     [
+      "traverseVisible index-Bk9VjMIw.js:4862",
+      10.78
+     ],
+     [
+      "getBufferSubData :0",
+      10.19
+     ],
+     [
+      "update arch.v2-Byp7mZZs.js:949",
+      9.46
+     ],
+     [
+      "renderObject index-Bk9VjMIw.js:17998",
+      9.4
+     ],
+     [
+      "bindVertexArray :0",
+      8.86
+     ],
+     [
+      "traverse index-Bk9VjMIw.js:4855",
+      8.75
+     ],
+     [
+      "setValueV3f index-Bk9VjMIw.js:11224",
+      8.65
+     ],
+     [
+      "renderObject index-Bk9VjMIw.js:13743",
+      8.01
+     ],
+     [
+      "refreshMaterialUniforms index-Bk9VjMIw.js:16696",
+      7.51
+     ],
+     [
+      "fromBufferAttribute index-Bk9VjMIw.js:2904",
+      7.3
+     ],
+     [
+      "update index-Bk9VjMIw.js:10822",
+      7.16
+     ],
+     [
+      "refreshUniformsCommon index-Bk9VjMIw.js:16739",
+      6.71
+     ],
+     [
+      "needsUpdate index-Bk9VjMIw.js:9436",
+      6.52
+     ],
+     [
+      "updateWorldMatrix index-Bk9VjMIw.js:4900",
+      6.44
+     ],
+     [
+      "uniform3f :0",
+      6.34
+     ],
+     [
+      "(garbage collector) :0",
+      6.24
+     ],
+     [
+      "WebGLRenderer.render index-Bk9VjMIw.js:17761",
+      6.21
+     ],
+     [
+      "arraysEqual index-Bk9VjMIw.js:11181",
+      5.98
+     ],
+     [
+      "frame2 index-Bk9VjMIw.js:224990",
+      5.65
+     ],
+     [
+      "wasm-function[102] 0057e15e:1",
+      5.6
+     ],
+     [
+      "intersectsObject index-Bk9VjMIw.js:8220",
+      5.53
+     ],
+     [
+      "copyArray index-Bk9VjMIw.js:11188",
+      5.43
+     ],
+     [
+      "wasm-function[146] 0057e15e:1",
+      5.34
+     ],
+     [
+      "markUniformsLightsNeedsUpdate index-Bk9VjMIw.js:18301",
+      5.33
+     ],
+     [
+      "getParameters index-Bk9VjMIw.js:12487",
+      5.24
+     ],
+     [
+      "isPocket data-BcyifuAT.js:471",
+      5.12
+     ],
+     [
+      "update index-Bk9VjMIw.js:121629",
+      4.93
+     ],
+     [
+      "getProgram index-Bk9VjMIw.js:18016",
+      4.92
+     ],
+     [
+      "toArray perfGuards.v2-C04anFBJ.js:617",
+      4.65
+     ],
+     [
+      "r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      4.55
+     ],
+     [
+      "r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9",
+      4.27
+     ],
+     [
+      "texSubImage2D :0",
+      4.26
+     ],
+     [
+      "compressedTexSubImage2D :0",
+      4.26
+     ],
+     [
+      "at data-BcyifuAT.js:267",
+      4.07
+     ],
+     [
+      "surfCode data-BcyifuAT.js:497",
+      4.06
+     ],
+     [
+      "bindTexture index-Bk9VjMIw.js:14317",
+      4.02
+     ],
+     [
+      "renderObjects index-Bk9VjMIw.js:17985",
+      4.02
+     ],
+     [
+      "bufferSubData :0",
+      4.01
+     ],
+     [
+      "wasm-function[218] 0057e15e:1",
+      3.89
+     ],
+     [
+      "reweight index-Bk9VjMIw.js:60878",
+      3.46
+     ],
+     [
+      "flatten index-Bk9VjMIw.js:11163",
+      3.45
+     ],
+     [
+      "update index-Bk9VjMIw.js:11083",
+      3.39
+     ],
+     [
+      "setValueV1f index-Bk9VjMIw.js:11204",
+      3.33
+     ],
+     [
+      "getProgramParameter :0",
+      3.19
+     ],
+     [
+      "Blob :0",
+      3.16
+     ],
+     [
+      "update index-Bk9VjMIw.js:8394",
+      3.15
+     ],
+     [
+      "layerAt index-Bk9VjMIw.js:98013",
+      3.13
+     ],
+     [
+      "setValueM4 index-Bk9VjMIw.js:11290",
+      3.09
+     ],
+     [
+      "wasm-function[1765] 0057e15e:1",
+      3.02
+     ],
+     [
+      "sort index-Bk9VjMIw.js:13034",
+      2.98
+     ],
+     [
+      "sample index-Bk9VjMIw.js:96328",
+      2.86
+     ],
+     [
+      "proto.intersectsObject detailCull.v2-D26JF5wh.js:20",
+      2.83
+     ],
+     [
+      "cullPools city-DFxrLf36.js:11795",
+      2.83
+     ],
+     [
+      "setFromRotationMatrix index-Bk9VjMIw.js:4423",
+      2.8
+     ],
+     [
+      "getObjectByProperty index-Bk9VjMIw.js:4815",
+      2.74
+     ],
+     [
+      "bindTexture :0",
+      2.73
+     ]
+    ],
+    "callers": [
+     [
+      "wasm-function[27] 0057e15e:1 <= js-to-wasm:iiiiiiiiiii: :0 < step index-Bk9VjMIw.js:35164 < step index-Bk9VjMIw.js:37474",
+      49.2
+     ],
+     [
+      "(program) :0 <= ",
+      45.66
+     ],
+     [
+      "projectObject index-Bk9VjMIw.js:17848 <= r.render detailCull.v2-D26JF5wh.js:42 < renderer.<computed> index-Bk9VjMIw.js:32444 < render index-Bk9VjMIw.js:32597",
+      35.2
+     ],
+     [
+      "WebGLRenderer.renderBufferDirect index-Bk9VjMIw.js:17569 <= r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      25.85
+     ],
+     [
+      "updateMatrixWorld matrixSkip.v2-DzretIoY.js:9 <= updateMatrixWorld matrixSkip.v2-DzretIoY.js:9 < updateMatrixWorld matrixSkip.v2-DzretIoY.js:9 < updateMatrixWorld matrixSkip.v2-DzretIoY.js:9",
+      23.89
+     ],
+     [
+      "createImageBitmap :0 <= createImageBitmap2 index-Bk9VjMIw.js:31927 < encodeCanvas index-Bk9VjMIw.js:32298",
+      23.11
+     ],
+     [
+      "multiplyMatrices index-Bk9VjMIw.js:3883 <= updateMatrixWorld matrixSkip.v2-DzretIoY.js:9 < updateMatrixWorld matrixSkip.v2-DzretIoY.js:9 < updateMatrixWorld matrixSkip.v2-DzretIoY.js:9",
+      19.9
+     ],
+     [
+      "setValue index-Bk9VjMIw.js:11689 <= r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      13.79
+     ],
+     [
+      "upload index-Bk9VjMIw.js:11742 <= r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      13.19
+     ],
+     [
+      "updateMatrixWorld matrixSkip.v2-DzretIoY.js:9 <= updateMatrixWorld matrixSkip.v2-DzretIoY.js:9 < r.render detailCull.v2-D26JF5wh.js:42 < renderer.<computed> index-Bk9VjMIw.js:32444",
+      12.07
+     ],
+     [
+      "setProgram index-Bk9VjMIw.js:18105 <= r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      11.34
+     ],
+     [
+      "updateMatrixWorld matrixSkip.v2-DzretIoY.js:9 <= updateMatrixWorld matrixSkip.v2-DzretIoY.js:9 < updateMatrixWorld matrixSkip.v2-DzretIoY.js:9 < r.render detailCull.v2-D26JF5wh.js:42",
+      11
+     ],
+     [
+      "traverseVisible index-Bk9VjMIw.js:4862 <= compile perfGuards.v2-C04anFBJ.js:361 < renderer.<computed> index-Bk9VjMIw.js:32444 < r.compile shaderGate.v2-DluYyEoF.js:145",
+      10.56
+     ],
+     [
+      "getBufferSubData :0 <= ",
+      10.19
+     ],
+     [
+      "heightAt index-Bk9VjMIw.js:98078 <= T2.heightAt nicoHouse.v2-CidybDLU.js:48216 < shoreWet city-DFxrLf36.js:23198 < buildColliders city-DFxrLf36.js:23072",
+      10.17
+     ],
+     [
+      "renderObject index-Bk9VjMIw.js:17998 <= r.render detailCull.v2-D26JF5wh.js:42 < renderer.<computed> index-Bk9VjMIw.js:32444 < render index-Bk9VjMIw.js:32597",
+      9.39
+     ],
+     [
+      "bindVertexArray :0 <= r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      8.86
+     ],
+     [
+      "setValueV3f index-Bk9VjMIw.js:11224 <= r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      8.55
+     ],
+     [
+      "renderObject index-Bk9VjMIw.js:13743 <= sm.render index-Bk9VjMIw.js:41808 < sm.render detailCull.v2-D26JF5wh.js:53 < sm.render tileCull.v2-BLCBEz5u.js:99",
+      7.95
+     ],
+     [
+      "wasm-function[27] 0057e15e:1 <= js-to-wasm:iiiiiiiiii:i 0057e15e:1 < step index-Bk9VjMIw.js:35164 < step index-Bk9VjMIw.js:37474",
+      7.78
+     ],
+     [
+      "wasm-function[487] 0057e15e:1 <= js-to-wasm:ii: 0057e15e:1 < update index-Bk9VjMIw.js:35253 < step index-Bk9VjMIw.js:37852",
+      7.69
+     ],
+     [
+      "updateMatrixWorld matrixSkip.v2-DzretIoY.js:9 <= r.render detailCull.v2-D26JF5wh.js:42 < renderer.<computed> index-Bk9VjMIw.js:32444 < render index-Bk9VjMIw.js:32597",
+      7.55
+     ],
+     [
+      "refreshMaterialUniforms index-Bk9VjMIw.js:16696 <= r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      7.5
+     ],
+     [
+      "update arch.v2-Byp7mZZs.js:949 <= update index-Bk9VjMIw.js:121629 < frame2 index-Bk9VjMIw.js:224990 < pump perfGuards.v2-C04anFBJ.js:436",
+      7.22
+     ],
+     [
+      "update index-Bk9VjMIw.js:10822 <= r.render detailCull.v2-D26JF5wh.js:42 < renderer.<computed> index-Bk9VjMIw.js:32444 < render index-Bk9VjMIw.js:32597",
+      6.96
+     ],
+     [
+      "refreshUniformsCommon index-Bk9VjMIw.js:16739 <= r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      6.71
+     ],
+     [
+      "needsUpdate index-Bk9VjMIw.js:9436 <= r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      6.52
+     ],
+     [
+      "uniform3f :0 <= r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      6.34
+     ],
+     [
+      "(garbage collector) :0 <= ",
+      6.24
+     ],
+     [
+      "WebGLRenderer.render index-Bk9VjMIw.js:17761 <= r.render detailCull.v2-D26JF5wh.js:42 < renderer.<computed> index-Bk9VjMIw.js:32444 < render index-Bk9VjMIw.js:32597",
+      6.2
+     ],
+     [
+      "arraysEqual index-Bk9VjMIw.js:11181 <= r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      5.98
+     ],
+     [
+      "frame2 index-Bk9VjMIw.js:224990 <= pump perfGuards.v2-C04anFBJ.js:436",
+      5.64
+     ],
+     [
+      "copyArray index-Bk9VjMIw.js:11188 <= r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      5.43
+     ],
+     [
+      "markUniformsLightsNeedsUpdate index-Bk9VjMIw.js:18301 <= r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      5.31
+     ],
+     [
+      "intersectsObject index-Bk9VjMIw.js:8220 <= proto.intersectsObject detailCull.v2-D26JF5wh.js:20 < r.render detailCull.v2-D26JF5wh.js:42 < renderer.<computed> index-Bk9VjMIw.js:32444",
+      5.19
+     ],
+     [
+      "isIslet data-BcyifuAT.js:442 <= heightAt index-Bk9VjMIw.js:98078 < T2.heightAt nicoHouse.v2-CidybDLU.js:48216 < shoreWet city-DFxrLf36.js:23198",
+      5.07
+     ],
+     [
+      "update index-Bk9VjMIw.js:121629 <= frame2 index-Bk9VjMIw.js:224990 < pump perfGuards.v2-C04anFBJ.js:436",
+      4.91
+     ],
+     [
+      "getParameters index-Bk9VjMIw.js:12487 <= r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      4.64
+     ],
+     [
+      "r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102 <= r.render detailCull.v2-D26JF5wh.js:42 < renderer.<computed> index-Bk9VjMIw.js:32444 < render index-Bk9VjMIw.js:32597",
+      4.39
+     ],
+     [
+      "r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 <= r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102 < r.render detailCull.v2-D26JF5wh.js:42",
+      4.14
+     ],
+     [
+      "bindTexture index-Bk9VjMIw.js:14317 <= bindTexture index-Bk9VjMIw.js:32610 < r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31",
+      4.02
+     ],
+     [
+      "renderObjects index-Bk9VjMIw.js:17985 <= r.render detailCull.v2-D26JF5wh.js:42 < renderer.<computed> index-Bk9VjMIw.js:32444 < render index-Bk9VjMIw.js:32597",
+      4.02
+     ],
+     [
+      "bufferSubData :0 <= r.render detailCull.v2-D26JF5wh.js:42 < renderer.<computed> index-Bk9VjMIw.js:32444 < render index-Bk9VjMIw.js:32597",
+      3.94
+     ],
+     [
+      "wasm-function[102] 0057e15e:1 <= js-to-wasm:ii: 0057e15e:1 < update index-Bk9VjMIw.js:35253 < step index-Bk9VjMIw.js:37852",
+      3.73
+     ],
+     [
+      "getProgram index-Bk9VjMIw.js:18016 <= r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      3.71
+     ],
+     [
+      "compressedTexSubImage2D :0 <= renderer.<computed> index-Bk9VjMIw.js:32444 < readCompressedTextureAsync gpuTexRead-B6_pBh31.js:67 < deferForMeans calibrate-B3U2su0L.js:1207",
+      3.59
+     ],
+     [
+      "reweight index-Bk9VjMIw.js:60878 <= fixWrists index-Bk9VjMIw.js:60935",
+      3.46
+     ],
+     [
+      "flatten index-Bk9VjMIw.js:11163 <= r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      3.45
+     ],
+     [
+      "texSubImage2D :0 <= state.<computed> index-Bk9VjMIw.js:32467 < r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31",
+      3.33
+     ],
+     [
+      "update index-Bk9VjMIw.js:11083 <= r.render detailCull.v2-D26JF5wh.js:42 < renderer.<computed> index-Bk9VjMIw.js:32444 < render index-Bk9VjMIw.js:32597",
+      3.3
+     ],
+     [
+      "setValueV1f index-Bk9VjMIw.js:11204 <= r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      3.13
+     ],
+     [
+      "getProgramParameter :0 <= r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      3.11
+     ],
+     [
+      "setValueM4 index-Bk9VjMIw.js:11290 <= r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      3.06
+     ],
+     [
+      "sort index-Bk9VjMIw.js:13034 <= list.sort drawOrder.v2-8Vwa5TZY.js:53 < r.render detailCull.v2-D26JF5wh.js:42 < renderer.<computed> index-Bk9VjMIw.js:32444",
+      2.96
+     ],
+     [
+      "cullPools city-DFxrLf36.js:11795 <= scene.onBeforeRender city-DFxrLf36.js:26707 < scene.onBeforeRender index-Bk9VjMIw.js:178357 < scene.onBeforeRender index-Bk9VjMIw.js:191556",
+      2.81
+     ],
+     [
+      "wasm-function[218] 0057e15e:1 <= castRay index-Bk9VjMIw.js:35256 < castRay index-Bk9VjMIw.js:37960 < proto.<computed> index-Bk9VjMIw.js:222839",
+      2.76
+     ],
+     [
+      "sample index-Bk9VjMIw.js:96328 <= surface index-Bk9VjMIw.js:99606 < hydroStep index-Bk9VjMIw.js:95634 < boatTick2 index-Bk9VjMIw.js:100449",
+      2.73
+     ],
+     [
+      "bindTexture :0 <= bindTexture index-Bk9VjMIw.js:32610 < r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31",
+      2.73
+     ],
+     [
+      "sliverLand data-BcyifuAT.js:392 <= surfCode data-BcyifuAT.js:497 < isWater data-BcyifuAT.js:908 < isWaterQ city-DFxrLf36.js:26123",
+      2.72
+     ],
+     [
+      "traverse index-Bk9VjMIw.js:4855 <= rebuild vegetation.v2-Gq5a8tKq.js:636 < update vegetation.v2-Gq5a8tKq.js:725 < vegetationTick vegetation.v2-Gq5a8tKq.js:1494",
+      2.72
+     ],
+     [
+      "update index-Bk9VjMIw.js:8394 <= r.render detailCull.v2-D26JF5wh.js:42 < renderer.<computed> index-Bk9VjMIw.js:32444 < render index-Bk9VjMIw.js:32597",
+      2.67
+     ],
+     [
+      "proto.intersectsObject detailCull.v2-D26JF5wh.js:20 <= r.render detailCull.v2-D26JF5wh.js:42 < renderer.<computed> index-Bk9VjMIw.js:32444 < render index-Bk9VjMIw.js:32597",
+      2.6
+     ],
+     [
+      "at data-BcyifuAT.js:267 <= surfCode data-BcyifuAT.js:497 < isWater data-BcyifuAT.js:908 < isWaterQ city-DFxrLf36.js:26123",
+      2.54
+     ],
+     [
+      "setTexture2D index-Bk9VjMIw.js:14960 <= r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      2.46
+     ],
+     [
+      "inner index-Bk9VjMIw.js:178371 <= update index-Bk9VjMIw.js:178313 < update index-Bk9VjMIw.js:186099 < frame2 index-Bk9VjMIw.js:224990",
+      2.43
+     ],
+     [
+      "s2.isInside index-Bk9VjMIw.js:177916 <= isIndoorScan index-Bk9VjMIw.js:144929 < isIndoor index-Bk9VjMIw.js:144920 < update index-Bk9VjMIw.js:149287",
+      2.3
+     ],
+     [
+      "uniformMatrix4fv :0 <= r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      2.22
+     ],
+     [
+      "setValueV4f index-Bk9VjMIw.js:11246 <= r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9 < r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      2.11
+     ],
+     [
+      "toArray perfGuards.v2-C04anFBJ.js:617 <= r.render detailCull.v2-D26JF5wh.js:42 < renderer.<computed> index-Bk9VjMIw.js:32444 < render index-Bk9VjMIw.js:32597",
+      2.01
+     ],
+     [
+      "Blob :0 <= parse index-Bk9VjMIw.js:66101",
+      1.98
+     ]
+    ],
+    "total": [
+     [
+      "(root) :0",
+      1000
+     ],
+     [
+      "pump perfGuards.v2-C04anFBJ.js:436",
+      863.61
+     ],
+     [
+      "frame2 index-Bk9VjMIw.js:224990",
+      860.32
+     ],
+     [
+      "renderer.<computed> index-Bk9VjMIw.js:32444",
+      436.98
+     ],
+     [
+      "post.render cinema-Be1F32ta.js:261",
+      424.05
+     ],
+     [
+      "post.render perfHud.v2-kztAiSM1.js:44",
+      424.01
+     ],
+     [
+      "post.render precompile.v2-BbNEC9ND.js:238",
+      423.97
+     ],
+     [
+      "post.render gpuFence.v2-DCKFSemT.js:27",
+      417.8
+     ],
+     [
+      "render index-Bk9VjMIw.js:142537",
+      417.76
+     ],
+     [
+      "renderImpl index-Bk9VjMIw.js:142552",
+      417.54
+     ],
+     [
+      "render index-Bk9VjMIw.js:137551",
+      415.93
+     ],
+     [
+      "render index-Bk9VjMIw.js:32597",
+      415.21
+     ],
+     [
+      "r.render detailCull.v2-D26JF5wh.js:42",
+      415.08
+     ],
+     [
+      "WebGLRenderer.render index-Bk9VjMIw.js:17761",
+      414.76
+     ],
+     [
+      "rp.render cinema-Be1F32ta.js:196",
+      399.56
+     ],
+     [
+      "scenePass index-Bk9VjMIw.js:140861",
+      399.52
+     ],
+     [
+      "renderPass.render index-Bk9VjMIw.js:140853",
+      399.51
+     ],
+     [
+      "render index-Bk9VjMIw.js:137632",
+      398.32
+     ],
+     [
+      "renderScene index-Bk9VjMIw.js:17906",
+      226.6
+     ],
+     [
+      "renderObjects index-Bk9VjMIw.js:17985",
+      226.13
+     ],
+     [
+      "renderObject index-Bk9VjMIw.js:17998",
+      221.79
+     ],
+     [
+      "r.renderBufferDirect gpuJanitor.v2-C4R_PEtH.js:102",
+      213.6
+     ],
+     [
+      "r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31",
+      209.09
+     ],
+     [
+      "r.renderBufferDirect emptySkip.v2-D_TlFANi.js:9",
+      205.97
+     ],
+     [
+      "WebGLRenderer.renderBufferDirect index-Bk9VjMIw.js:17569",
+      201.43
+     ],
+     [
+      "setProgram index-Bk9VjMIw.js:18105",
+      147.05
+     ],
+     [
+      "proto.<computed> index-Bk9VjMIw.js:222839",
+      105.72
+     ],
+     [
+      "cityUpdate city-DFxrLf36.js:26688",
+      90.31
+     ],
+     [
+      "update city-DFxrLf36.js:26535",
+      90.22
+     ],
+     [
+      "w.step physicsGuard.v2-B7axROwt.js:116",
+      86.58
+     ],
+     [
+      "update city-DFxrLf36.js:4291",
+      86.53
+     ],
+     [
+      "step index-Bk9VjMIw.js:37852",
+      86.25
+     ],
+     [
+      "runJobs city-DFxrLf36.js:4520",
+      83.19
+     ],
+     [
+      "updateMatrixWorld matrixSkip.v2-DzretIoY.js:9",
+      79.84
+     ],
+     [
+      "upload index-Bk9VjMIw.js:11742",
+      76.79
+     ],
+     [
+      "projectObject index-Bk9VjMIw.js:17848",
+      72.34
+     ],
+     [
+      "step index-Bk9VjMIw.js:37474",
+      65.79
+     ],
+     [
+      "step index-Bk9VjMIw.js:35164",
+      65.72
+     ],
+     [
+      "wasm-function[554] 0057e15e:1",
+      65.59
+     ],
+     [
+      "wasm-function[26] 0057e15e:1",
+      65.53
+     ],
+     [
+      "wasm-function[728] 0057e15e:1",
+      61.82
+     ],
+     [
+      "wasm-function[27] 0057e15e:1",
+      58.41
+     ],
+     [
+      "js-to-wasm:iiiiiiiiiii: :0",
+      55.13
+     ],
+     [
+      "batched city-DFxrLf36.js:11731",
+      45.85
+     ],
+     [
+      "(program) :0",
+      45.66
+     ],
+     [
+      "buildNear city-DFxrLf36.js:21769",
+      43.6
+     ],
+     [
+      "buildColliders city-DFxrLf36.js:23072",
+      36.21
+     ],
+     [
+      "update index-Bk9VjMIw.js:121629",
+      34.62
+     ],
+     [
+      "js-to-wasm:ii: 0057e15e:1",
+      28.77
+     ],
+     [
+      "vegetationTick vegetation.v2-Gq5a8tKq.js:1494",
+      28.24
+     ],
+     [
+      "wasm-function[1204] 0057e15e:1",
+      28.08
+     ],
+     [
+      "setValue index-Bk9VjMIw.js:11689",
+      27.87
+     ],
+     [
+      "multiplyMatrices index-Bk9VjMIw.js:3883",
+      26.54
+     ],
+     [
+      "update index-Bk9VjMIw.js:35253",
+      24.79
+     ],
+     [
+      "createImageBitmap2 index-Bk9VjMIw.js:31927",
+      24.57
+     ],
+     [
+      "createImageBitmap :0",
+      24.52
+     ],
+     [
+      "update index-Bk9VjMIw.js:11083",
+      24.49
+     ],
+     [
+      "heightAt index-Bk9VjMIw.js:98078",
+      23.4
+     ],
+     [
+      "encodeCanvas index-Bk9VjMIw.js:32298",
+      23.22
+     ],
+     [
+      "setTexture2D index-Bk9VjMIw.js:14960",
+      22.45
+     ],
+     [
+      "traverse index-Bk9VjMIw.js:4855",
+      22.25
+     ],
+     [
+      "wasm-function[102] 0057e15e:1",
+      20.8
+     ],
+     [
+      "setup index-Bk9VjMIw.js:9366",
+      20.61
+     ],
+     [
+      "sm.render tileCull.v2-BLCBEz5u.js:99",
+      20.46
+     ],
+     [
+      "sm.render index-Bk9VjMIw.js:41808",
+      20.24
+     ],
+     [
+      "sm.render detailCull.v2-D26JF5wh.js:53",
+      20.24
+     ],
+     [
+      "refreshMaterialUniforms index-Bk9VjMIw.js:16696",
+      19.69
+     ],
+     [
+      "WebGLShadowMap.render index-Bk9VjMIw.js:13600",
+      19.19
+     ],
+     [
+      "T2.heightAt nicoHouse.v2-CidybDLU.js:48216",
+      18.65
+     ],
+     [
+      "renderObject index-Bk9VjMIw.js:13743",
+      18.44
+     ]
+    ],
+    "long": [
+     {
+      "ms": 130,
+      "top": [
+       [
+        "createImageBitmap :0",
+        129
+       ],
+       [
+        "createImageBitmap2 index-Bk9VjMIw.js:31927",
+        129
+       ],
+       [
+        "encodeCanvas index-Bk9VjMIw.js:32298",
+        129
+       ],
+       [
+        "compileForGame index-Bk9VjMIw.js:70615",
+        1
+       ],
+       [
+        "expand precompile.v2-BbNEC9ND.js:176",
+        1
+       ],
+       [
+        "tick precompile.v2-BbNEC9ND.js:305",
+        1
+       ],
+       [
+        "WebGLRenderer.compile index-Bk9VjMIw.js:17670",
+        1
+       ],
+       [
+        "compile perfGuards.v2-C04anFBJ.js:361",
+        1
+       ],
+       [
+        "renderer.<computed> index-Bk9VjMIw.js:32444",
+        1
+       ],
+       [
+        "r.compile shaderGate.v2-DluYyEoF.js:145",
+        1
+       ],
+       [
+        "r.compile gpuJanitor.v2-C4R_PEtH.js:148",
+        1
+       ],
+       [
+        "get alphaTest index-Bk9VjMIw.js:5865",
+        0
+       ],
+       [
+        "getParameters index-Bk9VjMIw.js:12487",
+        0
+       ],
+       [
+        "getProgram index-Bk9VjMIw.js:18016",
+        0
+       ]
+      ]
+     },
+     {
+      "ms": 126,
+      "top": [
+       [
+        "createImageBitmap :0",
+        107
+       ],
+       [
+        "createImageBitmap2 index-Bk9VjMIw.js:31927",
+        107
+       ],
+       [
+        "encodeCanvas index-Bk9VjMIw.js:32298",
+        107
+       ],
+       [
+        "WebGLRenderer.render index-Bk9VjMIw.js:17761",
+        9
+       ],
+       [
+        "r.render detailCull.v2-D26JF5wh.js:42",
+        9
+       ],
+       [
+        "renderer.<computed> index-Bk9VjMIw.js:32444",
+        9
+       ],
+       [
+        "render index-Bk9VjMIw.js:32597",
+        9
+       ],
+       [
+        "render index-Bk9VjMIw.js:137551",
+        9
+       ],
+       [
+        "renderImpl index-Bk9VjMIw.js:142552",
+        9
+       ],
+       [
+        "render index-Bk9VjMIw.js:142537",
+        9
+       ],
+       [
+        "post.render gpuFence.v2-DCKFSemT.js:27",
+        9
+       ],
+       [
+        "post.render precompile.v2-BbNEC9ND.js:238",
+        9
+       ],
+       [
+        "post.render perfHud.v2-kztAiSM1.js:44",
+        9
+       ],
+       [
+        "post.render cinema-Be1F32ta.js:261",
+        9
+       ]
+      ]
+     },
+     {
+      "ms": 113,
+      "top": [
+       [
+        "renderer.<computed> index-Bk9VjMIw.js:32444",
+        100
+       ],
+       [
+        "WebGLRenderer.render index-Bk9VjMIw.js:17761",
+        98
+       ],
+       [
+        "r.render detailCull.v2-D26JF5wh.js:42",
+        98
+       ],
+       [
+        "render index-Bk9VjMIw.js:32597",
+        98
+       ],
+       [
+        "render index-Bk9VjMIw.js:137551",
+        98
+       ],
+       [
+        "renderImpl index-Bk9VjMIw.js:142552",
+        98
+       ],
+       [
+        "render index-Bk9VjMIw.js:142537",
+        98
+       ],
+       [
+        "post.render gpuFence.v2-DCKFSemT.js:27",
+        98
+       ],
+       [
+        "post.render precompile.v2-BbNEC9ND.js:238",
+        98
+       ],
+       [
+        "post.render perfHud.v2-kztAiSM1.js:44",
+        98
+       ],
+       [
+        "post.render cinema-Be1F32ta.js:261",
+        98
+       ],
+       [
+        "render index-Bk9VjMIw.js:137632",
+        98
+       ],
+       [
+        "scenePass index-Bk9VjMIw.js:140861",
+        98
+       ],
+       [
+        "renderPass.render index-Bk9VjMIw.js:140853",
+        98
+       ]
+      ]
+     },
+     {
+      "ms": 98,
+      "top": [
+       [
+        "createImageBitmap :0",
+        82
+       ],
+       [
+        "createImageBitmap2 index-Bk9VjMIw.js:31927",
+        82
+       ],
+       [
+        "encodeCanvas index-Bk9VjMIw.js:32298",
+        82
+       ],
+       [
+        "post.render precompile.v2-BbNEC9ND.js:238",
+        12
+       ],
+       [
+        "post.render perfHud.v2-kztAiSM1.js:44",
+        12
+       ],
+       [
+        "post.render cinema-Be1F32ta.js:261",
+        12
+       ],
+       [
+        "renderer.<computed> index-Bk9VjMIw.js:32444",
+        11
+       ],
+       [
+        "renderImpl index-Bk9VjMIw.js:142552",
+        11
+       ],
+       [
+        "render index-Bk9VjMIw.js:142537",
+        11
+       ],
+       [
+        "post.render gpuFence.v2-DCKFSemT.js:27",
+        11
+       ],
+       [
+        "WebGLRenderer.render index-Bk9VjMIw.js:17761",
+        10
+       ],
+       [
+        "r.render detailCull.v2-D26JF5wh.js:42",
+        10
+       ],
+       [
+        "render index-Bk9VjMIw.js:32597",
+        10
+       ],
+       [
+        "render index-Bk9VjMIw.js:137551",
+        10
+       ]
+      ]
+     },
+     {
+      "ms": 82,
+      "top": [
+       [
+        "renderer.<computed> index-Bk9VjMIw.js:32444",
+        67
+       ],
+       [
+        "post.render precompile.v2-BbNEC9ND.js:238",
+        67
+       ],
+       [
+        "post.render perfHud.v2-kztAiSM1.js:44",
+        67
+       ],
+       [
+        "post.render cinema-Be1F32ta.js:261",
+        67
+       ],
+       [
+        "WebGLRenderer.render index-Bk9VjMIw.js:17761",
+        66
+       ],
+       [
+        "r.render detailCull.v2-D26JF5wh.js:42",
+        66
+       ],
+       [
+        "render index-Bk9VjMIw.js:32597",
+        66
+       ],
+       [
+        "render index-Bk9VjMIw.js:137551",
+        66
+       ],
+       [
+        "renderImpl index-Bk9VjMIw.js:142552",
+        66
+       ],
+       [
+        "render index-Bk9VjMIw.js:142537",
+        66
+       ],
+       [
+        "post.render gpuFence.v2-DCKFSemT.js:27",
+        66
+       ],
+       [
+        "scenePass index-Bk9VjMIw.js:140861",
+        66
+       ],
+       [
+        "renderPass.render index-Bk9VjMIw.js:140853",
+        66
+       ],
+       [
+        "rp.render cinema-Be1F32ta.js:196",
+        66
+       ]
+      ]
+     },
+     {
+      "ms": 81,
+      "top": [
+       [
+        "renderer.<computed> index-Bk9VjMIw.js:32444",
+        44
+       ],
+       [
+        "WebGLRenderer.render index-Bk9VjMIw.js:17761",
+        44
+       ],
+       [
+        "r.render detailCull.v2-D26JF5wh.js:42",
+        44
+       ],
+       [
+        "render index-Bk9VjMIw.js:32597",
+        44
+       ],
+       [
+        "render index-Bk9VjMIw.js:137551",
+        44
+       ],
+       [
+        "renderImpl index-Bk9VjMIw.js:142552",
+        44
+       ],
+       [
+        "render index-Bk9VjMIw.js:142537",
+        44
+       ],
+       [
+        "post.render gpuFence.v2-DCKFSemT.js:27",
+        44
+       ],
+       [
+        "post.render precompile.v2-BbNEC9ND.js:238",
+        44
+       ],
+       [
+        "post.render perfHud.v2-kztAiSM1.js:44",
+        44
+       ],
+       [
+        "post.render cinema-Be1F32ta.js:261",
+        44
+       ],
+       [
+        "render index-Bk9VjMIw.js:137632",
+        43
+       ],
+       [
+        "scenePass index-Bk9VjMIw.js:140861",
+        43
+       ],
+       [
+        "renderPass.render index-Bk9VjMIw.js:140853",
+        43
+       ]
+      ]
+     },
+     {
+      "ms": 80,
+      "top": [
+       [
+        "renderImpl index-Bk9VjMIw.js:142552",
+        32
+       ],
+       [
+        "render index-Bk9VjMIw.js:142537",
+        32
+       ],
+       [
+        "post.render gpuFence.v2-DCKFSemT.js:27",
+        32
+       ],
+       [
+        "post.render precompile.v2-BbNEC9ND.js:238",
+        32
+       ],
+       [
+        "post.render perfHud.v2-kztAiSM1.js:44",
+        32
+       ],
+       [
+        "post.render cinema-Be1F32ta.js:261",
+        32
+       ],
+       [
+        "renderer.<computed> index-Bk9VjMIw.js:32444",
+        32
+       ],
+       [
+        "render index-Bk9VjMIw.js:137551",
+        32
+       ],
+       [
+        "WebGLRenderer.render index-Bk9VjMIw.js:17761",
+        31
+       ],
+       [
+        "r.render detailCull.v2-D26JF5wh.js:42",
+        31
+       ],
+       [
+        "render index-Bk9VjMIw.js:32597",
+        31
+       ],
+       [
+        "render index-Bk9VjMIw.js:137632",
+        31
+       ],
+       [
+        "scenePass index-Bk9VjMIw.js:140861",
+        31
+       ],
+       [
+        "renderPass.render index-Bk9VjMIw.js:140853",
+        31
+       ]
+      ]
+     },
+     {
+      "ms": 78,
+      "top": [
+       [
+        "update index-Bk9VjMIw.js:121629",
+        63
+       ],
+       [
+        "probeFurniture index-Bk9VjMIw.js:115090",
+        62
+       ],
+       [
+        "sitOnFurniture index-Bk9VjMIw.js:115176",
+        62
+       ],
+       [
+        "traverse index-Bk9VjMIw.js:4855",
+        59
+       ],
+       [
+        "nearMeshes index-Bk9VjMIw.js:114923",
+        59
+       ],
+       [
+        "computeBoundingSphere index-Bk9VjMIw.js:6813",
+        52
+       ],
+       [
+        "fromBufferAttribute index-Bk9VjMIw.js:2904",
+        40
+       ],
+       [
+        "update city-DFxrLf36.js:4291",
+        3
+       ],
+       [
+        "update city-DFxrLf36.js:26535",
+        3
+       ],
+       [
+        "cityUpdate city-DFxrLf36.js:26688",
+        3
+       ],
+       [
+        "buildNear city-DFxrLf36.js:21769",
+        3
+       ],
+       [
+        "batched city-DFxrLf36.js:11731",
+        3
+       ],
+       [
+        "runJobs city-DFxrLf36.js:4520",
+        3
+       ],
+       [
+        "proto.<computed> index-Bk9VjMIw.js:222839",
+        3
+       ]
+      ]
+     },
+     {
+      "ms": 74,
+      "top": [
+       [
+        "renderer.<computed> index-Bk9VjMIw.js:32444",
+        39
+       ],
+       [
+        "readCompressedTextureAsync gpuTexRead-B6_pBh31.js:67",
+        25
+       ],
+       [
+        "deferForMeans calibrate-B3U2su0L.js:1207",
+        25
+       ],
+       [
+        "calibrate calibrate-B3U2su0L.js:1027",
+        25
+       ],
+       [
+        "variantMat city-DFxrLf36.js:7482",
+        25
+       ],
+       [
+        "setTexture2D index-Bk9VjMIw.js:14960",
+        25
+       ],
+       [
+        "uploadTexture index-Bk9VjMIw.js:15084",
+        24
+       ],
+       [
+        "WebGLRenderer.initTexture index-Bk9VjMIw.js:18635",
+        24
+       ],
+       [
+        "compressedTexSubImage2D :0",
+        24
+       ],
+       [
+        "applyMatrix4 index-Bk9VjMIw.js:6687",
+        14
+       ],
+       [
+        "WebGLRenderer.render index-Bk9VjMIw.js:17761",
+        11
+       ],
+       [
+        "r.render detailCull.v2-D26JF5wh.js:42",
+        11
+       ],
+       [
+        "render index-Bk9VjMIw.js:32597",
+        11
+       ],
+       [
+        "render index-Bk9VjMIw.js:137551",
+        11
+       ]
+      ]
+     },
+     {
+      "ms": 68,
+      "top": [
+       [
+        "renderImpl index-Bk9VjMIw.js:142552",
+        41
+       ],
+       [
+        "render index-Bk9VjMIw.js:142537",
+        41
+       ],
+       [
+        "post.render gpuFence.v2-DCKFSemT.js:27",
+        41
+       ],
+       [
+        "post.render precompile.v2-BbNEC9ND.js:238",
+        41
+       ],
+       [
+        "post.render perfHud.v2-kztAiSM1.js:44",
+        41
+       ],
+       [
+        "post.render cinema-Be1F32ta.js:261",
+        41
+       ],
+       [
+        "render index-Bk9VjMIw.js:137551",
+        40
+       ],
+       [
+        "WebGLRenderer.render index-Bk9VjMIw.js:17761",
+        40
+       ],
+       [
+        "r.render detailCull.v2-D26JF5wh.js:42",
+        40
+       ],
+       [
+        "renderer.<computed> index-Bk9VjMIw.js:32444",
+        40
+       ],
+       [
+        "render index-Bk9VjMIw.js:32597",
+        40
+       ],
+       [
+        "render index-Bk9VjMIw.js:137632",
+        40
+       ],
+       [
+        "scenePass index-Bk9VjMIw.js:140861",
+        40
+       ],
+       [
+        "renderPass.render index-Bk9VjMIw.js:140853",
+        40
+       ]
+      ]
+     },
+     {
+      "ms": 65,
+      "top": [
+       [
+        "render index-Bk9VjMIw.js:137551",
+        50
+       ],
+       [
+        "renderImpl index-Bk9VjMIw.js:142552",
+        50
+       ],
+       [
+        "render index-Bk9VjMIw.js:142537",
+        50
+       ],
+       [
+        "post.render gpuFence.v2-DCKFSemT.js:27",
+        50
+       ],
+       [
+        "post.render precompile.v2-BbNEC9ND.js:238",
+        50
+       ],
+       [
+        "post.render perfHud.v2-kztAiSM1.js:44",
+        50
+       ],
+       [
+        "post.render cinema-Be1F32ta.js:261",
+        50
+       ],
+       [
+        "WebGLRenderer.render index-Bk9VjMIw.js:17761",
+        48
+       ],
+       [
+        "r.render detailCull.v2-D26JF5wh.js:42",
+        48
+       ],
+       [
+        "renderer.<computed> index-Bk9VjMIw.js:32444",
+        48
+       ],
+       [
+        "render index-Bk9VjMIw.js:32597",
+        48
+       ],
+       [
+        "render index-Bk9VjMIw.js:137632",
+        48
+       ],
+       [
+        "scenePass index-Bk9VjMIw.js:140861",
+        48
+       ],
+       [
+        "renderPass.render index-Bk9VjMIw.js:140853",
+        48
+       ]
+      ]
+     },
+     {
+      "ms": 62,
+      "top": [
+       [
+        "post.render precompile.v2-BbNEC9ND.js:238",
+        20
+       ],
+       [
+        "post.render perfHud.v2-kztAiSM1.js:44",
+        20
+       ],
+       [
+        "post.render cinema-Be1F32ta.js:261",
+        20
+       ],
+       [
+        "renderer.<computed> index-Bk9VjMIw.js:32444",
+        20
+       ],
+       [
+        "renderImpl index-Bk9VjMIw.js:142552",
+        18
+       ],
+       [
+        "render index-Bk9VjMIw.js:142537",
+        18
+       ],
+       [
+        "post.render gpuFence.v2-DCKFSemT.js:27",
+        18
+       ],
+       [
+        "WebGLRenderer.render index-Bk9VjMIw.js:17761",
+        17
+       ],
+       [
+        "r.render detailCull.v2-D26JF5wh.js:42",
+        17
+       ],
+       [
+        "render index-Bk9VjMIw.js:32597",
+        17
+       ],
+       [
+        "render index-Bk9VjMIw.js:137551",
+        17
+       ],
+       [
+        "render index-Bk9VjMIw.js:137632",
+        17
+       ],
+       [
+        "scenePass index-Bk9VjMIw.js:140861",
+        17
+       ],
+       [
+        "renderPass.render index-Bk9VjMIw.js:140853",
+        17
+       ]
+      ]
+     },
+     {
+      "ms": 61,
+      "top": [
+       [
+        "renderer.<computed> index-Bk9VjMIw.js:32444",
+        24
+       ],
+       [
+        "render index-Bk9VjMIw.js:137551",
+        23
+       ],
+       [
+        "renderImpl index-Bk9VjMIw.js:142552",
+        23
+       ],
+       [
+        "render index-Bk9VjMIw.js:142537",
+        23
+       ],
+       [
+        "post.render gpuFence.v2-DCKFSemT.js:27",
+        23
+       ],
+       [
+        "post.render precompile.v2-BbNEC9ND.js:238",
+        23
+       ],
+       [
+        "post.render perfHud.v2-kztAiSM1.js:44",
+        23
+       ],
+       [
+        "post.render cinema-Be1F32ta.js:261",
+        23
+       ],
+       [
+        "WebGLRenderer.render index-Bk9VjMIw.js:17761",
+        23
+       ],
+       [
+        "r.render detailCull.v2-D26JF5wh.js:42",
+        23
+       ],
+       [
+        "render index-Bk9VjMIw.js:32597",
+        23
+       ],
+       [
+        "render index-Bk9VjMIw.js:137632",
+        22
+       ],
+       [
+        "scenePass index-Bk9VjMIw.js:140861",
+        22
+       ],
+       [
+        "renderPass.render index-Bk9VjMIw.js:140853",
+        22
+       ]
+      ]
+     },
+     {
+      "ms": 58,
+      "top": [
+       [
+        "renderer.<computed> index-Bk9VjMIw.js:32444",
+        25
+       ],
+       [
+        "WebGLRenderer.render index-Bk9VjMIw.js:17761",
+        22
+       ],
+       [
+        "r.render detailCull.v2-D26JF5wh.js:42",
+        22
+       ],
+       [
+        "render index-Bk9VjMIw.js:32597",
+        22
+       ],
+       [
+        "renderImpl index-Bk9VjMIw.js:142552",
+        22
+       ],
+       [
+        "render index-Bk9VjMIw.js:142537",
+        22
+       ],
+       [
+        "post.render gpuFence.v2-DCKFSemT.js:27",
+        22
+       ],
+       [
+        "post.render precompile.v2-BbNEC9ND.js:238",
+        22
+       ],
+       [
+        "post.render perfHud.v2-kztAiSM1.js:44",
+        22
+       ],
+       [
+        "post.render cinema-Be1F32ta.js:261",
+        22
+       ],
+       [
+        "render index-Bk9VjMIw.js:137551",
+        22
+       ],
+       [
+        "render index-Bk9VjMIw.js:137632",
+        21
+       ],
+       [
+        "scenePass index-Bk9VjMIw.js:140861",
+        21
+       ],
+       [
+        "renderPass.render index-Bk9VjMIw.js:140853",
+        21
+       ]
+      ]
+     },
+     {
+      "ms": 57,
+      "top": [
+       [
+        "WebGLRenderer.render index-Bk9VjMIw.js:17761",
+        21
+       ],
+       [
+        "r.render detailCull.v2-D26JF5wh.js:42",
+        21
+       ],
+       [
+        "renderer.<computed> index-Bk9VjMIw.js:32444",
+        21
+       ],
+       [
+        "render index-Bk9VjMIw.js:32597",
+        21
+       ],
+       [
+        "render index-Bk9VjMIw.js:137551",
+        21
+       ],
+       [
+        "renderImpl index-Bk9VjMIw.js:142552",
+        21
+       ],
+       [
+        "render index-Bk9VjMIw.js:142537",
+        21
+       ],
+       [
+        "post.render gpuFence.v2-DCKFSemT.js:27",
+        21
+       ],
+       [
+        "post.render precompile.v2-BbNEC9ND.js:238",
+        21
+       ],
+       [
+        "post.render perfHud.v2-kztAiSM1.js:44",
+        21
+       ],
+       [
+        "post.render cinema-Be1F32ta.js:261",
+        21
+       ],
+       [
+        "render index-Bk9VjMIw.js:137632",
+        21
+       ],
+       [
+        "scenePass index-Bk9VjMIw.js:140861",
+        21
+       ],
+       [
+        "renderPass.render index-Bk9VjMIw.js:140853",
+        21
+       ]
+      ]
+     }
+    ]
+   },
+   "alloc": {
+    "totalMB": 6544,
+    "unit": "MB per second",
+    "top": [
+     [
+      "heightAt index-Bk9VjMIw.js:98078",
+      15.51
+     ],
+     [
+      "setValueV3f index-Bk9VjMIw.js:11224",
+      12.92
+     ],
+     [
+      "fromBufferAttribute index-Bk9VjMIw.js:2904",
+      10.29
+     ],
+     [
+      "box kit-C68fOsR0.js:622",
+      6.21
+     ],
+     [
+      "cell city-DFxrLf36.js:21720",
+      5.07
+     ],
+     [
+      "layerAt index-Bk9VjMIw.js:98013",
+      4.77
+     ],
+     [
+      "next :0",
+      3.5
+     ],
+     [
+      "vtx index-Bk9VjMIw.js:98159",
+      3.47
+     ],
+     [
+      "getParameters index-Bk9VjMIw.js:12487",
+      3.42
+     ],
+     [
+      "setValueM4 index-Bk9VjMIw.js:11290",
+      3.21
+     ],
+     [
+      "replace :0",
+      2.48
+     ],
+     [
+      "buildColliders city-DFxrLf36.js:23072",
+      2.34
+     ],
+     [
+      "hypot :0",
+      2.21
+     ],
+     [
+      "fromBufferAttribute index-Bk9VjMIw.js:1958",
+      2.2
+     ],
+     [
+      "tri index-Bk9VjMIw.js:98167",
+      2.05
+     ],
+     [
+      "join :0",
+      1.86
+     ],
+     [
+      "stepJob city-DFxrLf36.js:25158",
+      1.85
+     ],
+     [
+      "push :0",
+      1.76
+     ],
+     [
+      "I3.wbg.__wbg_call_b3ca7c6051f9bec1 index-Bk9VjMIw.js:36091",
+      1.69
+     ],
+     [
+      "fillPoly city-DFxrLf36.js:5502",
+      1.67
+     ],
+     [
+      "(anon) city-DFxrLf36.js:5677",
+      1.66
+     ],
+     [
+      "evaluate index-Bk9VjMIw.js:25058",
+      1.62
+     ],
+     [
+      "setValueV4f index-Bk9VjMIw.js:11246",
+      1.55
+     ],
+     [
+      "I3.wbg.__wbindgen_object_drop_ref index-Bk9VjMIw.js:36080",
+      1.5
+     ],
+     [
+      "quadUp city-DFxrLf36.js:5453",
+      1.42
+     ],
+     [
+      "shoreDist index-Bk9VjMIw.js:98100",
+      1.38
+     ],
+     [
+      "register :0",
+      1.33
+     ],
+     [
+      "updateMusic index-Bk9VjMIw.js:148791",
+      1.29
+     ],
+     [
+      "genGround models-ywi3t0TH.js:1954",
+      1.28
+     ],
+     [
+      "buildPlane index-Bk9VjMIw.js:7437",
+      1.25
+     ],
+     [
+      "ribbon city-DFxrLf36.js:5421",
+      1.25
+     ],
+     [
+      "sample index-Bk9VjMIw.js:96328",
+      1.13
+     ],
+     [
+      "push city-DFxrLf36.js:10159",
+      1.13
+     ],
+     [
+      "blockedAt vegetation.v2-Gq5a8tKq.js:954",
+      1.09
+     ],
+     [
+      "setValue index-Bk9VjMIw.js:11689",
+      1.03
+     ],
+     [
+      "curbLine city-DFxrLf36.js:5644",
+      1
+     ],
+     [
+      "gridGen index-Bk9VjMIw.js:98122",
+      0.96
+     ],
+     [
+      "set :0",
+      0.93
+     ],
+     [
+      "grounded vegetation.v2-Gq5a8tKq.js:972",
+      0.93
+     ],
+     [
+      "gather grass.v2-CP0ASGE6.js:267",
+      0.89
+     ]
+    ],
+    "via": [
+     [
+      "setValueV3f index-Bk9VjMIw.js:11224 <= setProgram index-Bk9VjMIw.js:18105 < setValue index-Bk9VjMIw.js:11689 < setValue index-Bk9VjMIw.js:11689",
+      9.84
+     ],
+     [
+      "heightAt index-Bk9VjMIw.js:98078 <= buildColliders city-DFxrLf36.js:23072 < shoreWet city-DFxrLf36.js:23198 < T2.heightAt nicoHouse.v2-CidybDLU.js:48216",
+      9.12
+     ],
+     [
+      "cell city-DFxrLf36.js:21720 <= batched city-DFxrLf36.js:11731 < buildNear city-DFxrLf36.js:21769 < shoreSand city-DFxrLf36.js:21695",
+      5.07
+     ],
+     [
+      "getParameters index-Bk9VjMIw.js:12487 <= WebGLRenderer.renderBufferDirect index-Bk9VjMIw.js:17569 < setProgram index-Bk9VjMIw.js:18105 < getProgram index-Bk9VjMIw.js:18016",
+      3.1
+     ],
+     [
+      "setValueM4 index-Bk9VjMIw.js:11290 <= r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < WebGLRenderer.renderBufferDirect index-Bk9VjMIw.js:17569 < setProgram index-Bk9VjMIw.js:18105",
+      3.02
+     ],
+     [
+      "heightAt index-Bk9VjMIw.js:98078 <= runJobs city-DFxrLf36.js:4520 < buildColliders city-DFxrLf36.js:23072 < T2.heightAt nicoHouse.v2-CidybDLU.js:48216",
+      2.98
+     ],
+     [
+      "vtx index-Bk9VjMIw.js:98159 <= buildNear city-DFxrLf36.js:21769 < gridGen index-Bk9VjMIw.js:98122 < tri index-Bk9VjMIw.js:98167",
+      2.83
+     ],
+     [
+      "layerAt index-Bk9VjMIw.js:98013 <= buildNear city-DFxrLf36.js:21769 < floraInto city-DFxrLf36.js:10437 < scatter flora-Bx2Bm_sm.js:489",
+      2.46
+     ],
+     [
+      "setValueV3f index-Bk9VjMIw.js:11224 <= r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < WebGLRenderer.renderBufferDirect index-Bk9VjMIw.js:17569 < setProgram index-Bk9VjMIw.js:18105",
+      2.44
+     ],
+     [
+      "buildColliders city-DFxrLf36.js:23072 <= update city-DFxrLf36.js:26535 < update city-DFxrLf36.js:4291 < runJobs city-DFxrLf36.js:4520",
+      2.31
+     ],
+     [
+      "fromBufferAttribute index-Bk9VjMIw.js:1958 <= (anon) index-Bk9VjMIw.js:45185 < normalizeSkinWeights index-Bk9VjMIw.js:19369",
+      2.18
+     ],
+     [
+      "tri index-Bk9VjMIw.js:98167 <= batched city-DFxrLf36.js:11731 < buildNear city-DFxrLf36.js:21769 < gridGen index-Bk9VjMIw.js:98122",
+      2.04
+     ],
+     [
+      "fromBufferAttribute index-Bk9VjMIw.js:2904 <= traverse index-Bk9VjMIw.js:4855 < (anon) index-Bk9VjMIw.js:114926 < computeBoundingSphere index-Bk9VjMIw.js:6813",
+      2.02
+     ],
+     [
+      "next :0 <= buildNear city-DFxrLf36.js:21769 < shoreSand city-DFxrLf36.js:21695 < cell city-DFxrLf36.js:21720",
+      1.88
+     ],
+     [
+      "stepJob city-DFxrLf36.js:25158 <= cityUpdate city-DFxrLf36.js:26688 < update city-DFxrLf36.js:26535 < update city-DFxrLf36.js:25488",
+      1.82
+     ],
+     [
+      "join :0 <= WebGLRenderer.renderBufferDirect index-Bk9VjMIw.js:17569 < setProgram index-Bk9VjMIw.js:18105 < getProgram index-Bk9VjMIw.js:18016",
+      1.64
+     ],
+     [
+      "setValueV4f index-Bk9VjMIw.js:11246 <= r.renderBufferDirect shaderGate.v2-DluYyEoF.js:31 < WebGLRenderer.renderBufferDirect index-Bk9VjMIw.js:17569 < setProgram index-Bk9VjMIw.js:18105",
+      1.45
+     ],
+     [
+      "shoreDist index-Bk9VjMIw.js:98100 <= batched city-DFxrLf36.js:11731 < buildNear city-DFxrLf36.js:21769 < gridGen index-Bk9VjMIw.js:98122",
+      1.38
+     ],
+     [
+      "(anon) city-DFxrLf36.js:5677 <= buildRoads city-DFxrLf36.js:16135 < curbAlong city-DFxrLf36.js:15675 < curbLine city-DFxrLf36.js:5644",
+      1.38
+     ],
+     [
+      "replace :0 <= getProgram index-Bk9VjMIw.js:18016 < WebGLProgram index-Bk9VjMIw.js:12018 < replaceLightNums index-Bk9VjMIw.js:11892",
+      1.34
+     ],
+     [
+      "updateMusic index-Bk9VjMIw.js:148791 <= pump perfGuards.v2-C04anFBJ.js:436 < frame2 index-Bk9VjMIw.js:224990 < update index-Bk9VjMIw.js:149287",
+      1.29
+     ],
+     [
+      "heightAt index-Bk9VjMIw.js:98078 <= groundGrassTick grass.v2-CP0ASGE6.js:323 < gather grass.v2-CP0ASGE6.js:267 < cellInfo grass.v2-CP0ASGE6.js:175",
+      1.29
+     ],
+     [
+      "genGround models-ywi3t0TH.js:1954 <= vegetationTick vegetation.v2-Gq5a8tKq.js:1494 < update models-ywi3t0TH.js:2303 < work models-ywi3t0TH.js:2118",
+      1.28
+     ],
+     [
+      "buildPlane index-Bk9VjMIw.js:7437 <= (anon) index-Bk9VjMIw.js:92231 < RoundedBoxGeometry index-Bk9VjMIw.js:70743 < BoxGeometry index-Bk9VjMIw.js:7406",
+      1.2
+     ],
+     [
+      "box kit-C68fOsR0.js:622 <= opening houses.v2-E09sL5ZE.js:973 < B2 houses.v2-E09sL5ZE.js:975 < box houses.v2-E09sL5ZE.js:411",
+      1.18
+     ],
+     [
+      "I3.wbg.__wbg_call_b3ca7c6051f9bec1 index-Bk9VjMIw.js:36091 <= intersectionWithShape index-Bk9VjMIw.js:37504 < intersectionWithShape index-Bk9VjMIw.js:35281 < js-to-wasm:iiiiiiiiiiididi: 0057e15e:1",
+      1.18
+     ],
+     [
+      "heightAt index-Bk9VjMIw.js:98078 <= batched city-DFxrLf36.js:11731 < buildNear city-DFxrLf36.js:21769 < gridGen index-Bk9VjMIw.js:98122",
+      1.16
+     ],
+     [
+      "fillPoly city-DFxrLf36.js:5502 <= runJobs city-DFxrLf36.js:4520 < buildColliders city-DFxrLf36.js:23072 < buildRoads city-DFxrLf36.js:16135",
+      1.14
+     ],
+     [
+      "fromBufferAttribute index-Bk9VjMIw.js:2904 <= toObject3D index-Bk9VjMIw.js:92523 < geometries index-Bk9VjMIw.js:92488 < computeBoundingSphere index-Bk9VjMIw.js:6813",
+      1.13
+     ],
+     [
+      "fromBufferAttribute index-Bk9VjMIw.js:2904 <= build index-Bk9VjMIw.js:48525 < computeBoundingBox index-Bk9VjMIw.js:6775 < setFromBufferAttribute index-Bk9VjMIw.js:2951",
+      1.11
+     ],
+     [
+      "sample index-Bk9VjMIw.js:96328 <= boatTick2 index-Bk9VjMIw.js:100449 < hydroStep index-Bk9VjMIw.js:95634 < surface index-Bk9VjMIw.js:99606",
+      1.11
+     ],
+     [
+      "I3.wbg.__wbindgen_object_drop_ref index-Bk9VjMIw.js:36080 <= intersectionWithShape index-Bk9VjMIw.js:37504 < intersectionWithShape index-Bk9VjMIw.js:35281 < js-to-wasm:iiiiiiiiiiididi: 0057e15e:1",
+      1.06
+     ],
+     [
+      "setValue index-Bk9VjMIw.js:11689 <= WebGLRenderer.renderBufferDirect index-Bk9VjMIw.js:17569 < setProgram index-Bk9VjMIw.js:18105 < setValue index-Bk9VjMIw.js:11689",
+      0.99
+     ],
+     [
+      "layerAt index-Bk9VjMIw.js:98013 <= batched city-DFxrLf36.js:11731 < buildNear city-DFxrLf36.js:21769 < gridGen index-Bk9VjMIw.js:98122",
+      0.96
+     ],
+     [
+      "gridGen index-Bk9VjMIw.js:98122 <= runJobs city-DFxrLf36.js:4520 < batched city-DFxrLf36.js:11731 < buildNear city-DFxrLf36.js:21769",
+      0.92
+     ],
+     [
+      "grounded vegetation.v2-Gq5a8tKq.js:972 <= frame2 index-Bk9VjMIw.js:224990 < vegetationTick vegetation.v2-Gq5a8tKq.js:1494 < placedItems vegetation.v2-Gq5a8tKq.js:1477",
+      0.9
+     ],
+     [
+      "gather grass.v2-CP0ASGE6.js:267 <= pump perfGuards.v2-C04anFBJ.js:436 < frame2 index-Bk9VjMIw.js:224990 < groundGrassTick grass.v2-CP0ASGE6.js:323",
+      0.89
+     ],
+     [
+      "box kit-C68fOsR0.js:622 <= solid houses.v2-E09sL5ZE.js:848 < emit houses.v2-E09sL5ZE.js:861 < box houses.v2-E09sL5ZE.js:411",
+      0.87
+     ],
+     [
+      "evaluate index-Bk9VjMIw.js:25058 <= bakePerson farCrowd-DnYG-Gsm.js:222 < update index-Bk9VjMIw.js:29734 < _update index-Bk9VjMIw.js:29254",
+      0.87
+     ],
+     [
+      "inner index-Bk9VjMIw.js:178371 <= pump perfGuards.v2-C04anFBJ.js:436 < frame2 index-Bk9VjMIw.js:224990 < update index-Bk9VjMIw.js:186099",
+      0.85
+     ]
+    ]
+   }
+  }
+ },
+ "mem": "{\"heapMB\":2604,\"totalMB\":2789,\"geo\":{\"geometries\":2750,\"textures\":2102}}",
+ "updaters": "[[0,\"\",\"(dt) => {\\n      var _a2, _b2;\\n      acc += dt || 0.016;\\n      if (acc < 0.2) return;\\n      acc = 0;\\n      const c = (_a2\"],[1,\"groundMaskTick\",\"function groundMaskTick(dt) {\\n      _inst.update(dt, globalThis.game);\\n    }\"],[2,\"cityUpdate\",\"function cityUpdate(dt) {\\n    city.update(dt);\\n  }\"],[3,\"update\",\"function update() {\\n    var _a;\\n    const p = (_a = game.player) == null ? void 0 : _a.position;\\n    if (!p || !city.sea\"],[4,\"update\",\"function update(dt) {\\n    var _a, _b, _c, _d, _e2, _f;\\n    for (let i = debris.length - 1; i >= 0; i--) {\\n      const d \"],[5,\"update\",\"function update(dt) {\\n    if (!live.length) return;\\n    dt = Math.min(dt, 0.05);\\n    for (let k = live.length - 1; k >= \"],[6,\"update\",\"function update(dt) {\\n    var _a3, _b3, _c3, _d4, _e3, _f4, _g3, _h3, _i2, _j2, _k3, _l3, _m6, _n4;\\n    if (api.paused) \"],[7,\"update\",\"function update(dt) {\\n    var _a4, _b4, _c4, _d5, _e4, _f6, _g3, _h3, _i2, _j2, _k3, _l3, _m6, _n4, _o3, _p4, _q5, _r3, \"],[8,\"\",\"() => {\\n    var _a5;\\n    if (((_a5 = WEAP[P3.weapon]) == null ? void 0 : _a5.melee) && !P3.state.inVehicle) P3.state.pun\"],[9,\"\",\"(dt) => {\\n    try {\\n      staffTick(dt);\\n      tick(dt);\\n    } catch (e2) {\\n      console.warn(\\\"[jail] tick\\\", e2);\\n    }\"],[10,\"civicFlags\",\"function civicFlags(dt) {\\n    for (const f2 of flagMixers) {\\n      if (!f2.o.parent)\\n        flagMixers.delete(f2);\\n    \"],[11,\"update\",\"function update(dt) {\\n    var _a4;\\n    t2 -= dt;\\n    if (t2 > 0) return;\\n    t2 = 1;\\n    const p2 = (_a4 = game.player) \"],[12,\"\",\"() => tryCall(\\\"impoundTick\\\", impoundTick)\"],[13,\"\",\"(dt) => {\\n    solverSweepT -= dt;\\n    if (solverSweepT <= 0) {\\n      solverSweepT = 0.5;\\n      try {\\n        sweepKinema\"],[14,\"\",\"(dt) => {\\n    var _a4, _b4;\\n    carHitCd -= dt;\\n    if (P3.state.inVehicle || carHitCd > 0 || game.ui.dead) return;\\n    \"],[15,\"teleBoost\",\"function teleBoost() {\\n    var _a4, _b4, _c4, _d5;\\n    if (!teleHold) return;\\n    try {\\n      (_b4 = (_a4 = game.city) =\"],[16,\"\",\"(dt) => {\\n    if ((t -= dt) > 0) return;\\n    t = 2;\\n    poll();\\n  }\"],[17,\"\",\"(dt) => {\\n    var _a2, _b2, _c, _d, _e;\\n    for (const h of state.built.values()) (_a2 = h.update) == null ? void 0 : _a\"],[18,\"detailCullGov\",\"function detailCullGov() {\\n    if (!gov.on || !cfg.on) return;\\n    const now = performance.now(), d = gov.last ? Math.mi\"],[19,\"detailCullTick\",\"function detailCullTick() {\\n    const cam = game.camera;\\n    cam.getWorldPosition(camPos);\\n    const h = game.renderer.d\"],[20,\"systemsTick\",\"function systemsTick(dt) {\\n    try {\\n      sys.update(dt);\\n    } catch (e) {\\n      console.error(\\\"[systems] update\\\", e);\"],[21,\"shrubScan\",\"function shrubScan(dt) {\\n    if ((t -= dt) <= 0) {\\n      t = 1;\\n      try {\\n        scan();\\n      } catch (e) {\\n      }\\n\"],[22,\"tick\",\"function tick(dt) {\\n    var _a3, _b3, _c2, _d2, _e3, _f, _g, _h;\\n    const src = (_a3 = game.vegetation) == null ? void \"],[23,\"tick\",\"function tick(dt) {\\n    var _a3, _b3, _c2;\\n    const src = ((_a3 = game.vegetation) == null ? void 0 : _a3.rocksNear) ||\"],[24,\"bushRustle\",\"function bushRustle(dt) {\\n    var _a3, _b3, _c3;\\n    if ((rustleT -= dt) > 0) return;\\n    rustleT = 0.12;\\n    const v = \"],[25,\"impactJolt\",\"function impactJolt(dt) {\\n    if (jolt.t <= 0 || !game.camera) return;\\n    jolt.t -= dt;\\n    const k = Math.max(0, jolt.\"],[26,\"parkedClearanceWatch\",\"function parkedClearanceWatch() {\\n    var _a3;\\n    if (!watch.size) return;\\n    const now = ((_a3 = game.clock) == null \"],[27,\"tick\",\"function tick(dt) {\\n    var _a2, _b2, _c2, _d, _e, _f;\\n    if (!state.on) return;\\n    const cam = game.camera;\\n    if (!\"],[28,\"tick\",\"function tick() {\\n    var _a2, _b;\\n    const now = performance.now();\\n    const ms = now - lastNow;\\n    lastNow = now;\\n \"],[29,\"lodBiasTick\",\"function lodBiasTick() {\\n    var _a2, _b2;\\n    const s = ((_a2 = game.perf60) == null ? void 0 : _a2.lod) ? 1 : Math.max\"],[30,\"weatherTick\",\"function weatherTick(dt) {\\n    try {\\n      tick(dt);\\n    } catch (e) {\\n      if (!W._err2) {\\n        W._err2 = true;\\n   \"],[31,\"tileCullTick\",\"function tileCullTick(dt) {\\n    clock += dt;\\n  }\"],[32,\"instVaoTick\",\"function instVaoTick(dt) {\\n    if (LEAKFIX && (pruneT += dt || 0) > 2) {\\n      pruneT = 0;\\n      try {\\n        for (cons\"],[33,\"goreUpdate\",\"function goreUpdate(dt) {\\n      update(dt);\\n    }\"],[34,\"playerRagdoll\",\"function playerRagdoll(dt) {\\n    var _a2, _b2, _c, _d;\\n    try {\\n      sys.update(dt);\\n    } catch (e) {\\n      console.w\"],[35,\"ragdollInjuries\",\"function ragdollInjuries(dt) {\\n      tickInjured();\\n    }\"],[36,\"waterInteract\",\"function waterInteract(dt) {\\n    var _a2, _b;\\n    if (!sim) return;\\n    const t0 = performance.now();\\n    try {\\n      pl\"],[37,\"charactersTick\",\"function charactersTick(dt) {\\n    var _a2, _b2, _c2;\\n    if ((_a2 = game.ui) == null ? void 0 : _a2.title) return;\\n    t\"],[38,\"floor30Gov\",\"function floor30Gov() {\\n    const now = performance.now();\\n    const ms = last ? now - last : 0;\\n    last = now;\\n    if \"],[39,\"stream\",\"function stream(dt) {\\n    var _a2;\\n    tick -= dt;\\n    if (tick > 0) return;\\n    tick = 0.2;\\n    const cx = camera.posit\"],[40,\"vegetationTick\",\"function vegetationTick(dt) {\\n    var _a2, _b, _c, _d, _e, _f, _g, _h, _i, _j;\\n    let _gt = GPROF ? performance.now() :\"],[41,\"\",\"(dt) => {\\n        tick(dt);\\n      }\"],[42,\"\",\"() => {\\n      try {\\n        step();\\n      } catch (e) {\\n      }\\n    }\"],[43,\"\",\"(dt) => {\\n    t += dt;\\n    sand.sandTime.value = t;\\n    if (stats.done) return;\\n    const t0 = performance.now();\\n    wh\"],[44,\"footSurfaceScan\",\"function footSurfaceScan() {\\n    scanStep();\\n  }\"],[45,\"nicoCanal\",\"function nicoCanal(dt) {\\n    var _a2;\\n    if (!dredgeSet) dredgeSet = setDredge();\\n    fixSeabed();\\n    if ((scanT -= dt\"],[46,\"nicoHouseTick\",\"function nicoHouseTick(dt) {\\n    var _a2, _b2, _c2, _d2;\\n    env.timeOfDay = game.timeOfDay;\\n    env.camera.copy(game.ca\"],[47,\"nicoSkiff\",\"function nicoSkiff(dt) {\\n    if (!boat) {\\n      if ((t -= dt) > 0 || tries > 120) return;\\n      t = 1;\\n      tries++;\\n  \"],[48,\"groundGrassTick\",\"function groundGrassTick(dt) {\\n    if (!game.camera) return;\\n    t += dt || 0.016;\\n    const cp = game.camera.position, \"],[49,\"\",\"() => {\\n    const h = game.timeOfDay ?? 12;\\n    shared.uEmis.value = h < 6.3 || h > 19.2 ? 1 : 0;\\n  }\"],[50,\"\",\"(dt) => {\\n    if (landMat && stats.landBase || landTries >= 8) return;\\n    landPoll += dt;\\n    if (landPoll > landWait) \"],[51,\"\",\"() => {\\n      const cam = game.camera;\\n      if (cam)\\n        group.visible = Math.hypot(cam.position.x - c.x, cam.posit\"],[52,\"\",\"(dt) => {\\n    var _a2;\\n    const P = game.player.position;\\n    if (P.distanceToSquared(ks.group.position) > 500 * 500) r\"],[53,\"\",\"() => {\\n    var _a2;\\n    if (!planted) plant();\\n    if (!paved && pavingReady()) {\\n      paved = true;\\n      const cells\"],[54,\"\",\"(dt) => {\\n    var _a2, _b2, _c2, _d2, _e2;\\n    const P = (_a2 = game.player) == null ? void 0 : _a2.position;\\n    if (!P\"],[55,\"housesTick\",\"function housesTick(dt) {\\n    var _a2;\\n    try {\\n      const h = game.timeOfDay ?? 12;\\n      hk.uNight.value = h >= 19.2\"],[56,\"\",\"() => {\\n    const h = game.timeOfDay ?? 12;\\n    stripShared.uEmis.value = h < 6.3 || h > 19.2 ? 1 : 0;\\n  }\"],[57,\"townsTick\",\"function townsTick() {\\n    var _a3, _b2, _c2, _d2;\\n    try {\\n      const cam = game.camera.position, P = ((_a3 = game.pl\"],[58,\"\",\"(dt) => {\\n    var _a2, _b, _c, _d, _e, _f;\\n    t += dt;\\n    const P = (_a2 = game.player) == null ? void 0 : _a2.positio\"],[59,\"\",\"() => {\\n    const b = warmQ[0];\\n    if (!b) return;\\n    const r = game.renderer;\\n    const t = [b.tex.a, b.tex.n, b.tex.\"],[60,\"\",\"(dt) => {\\n    var _a3;\\n    hiT -= dt;\\n    if (hiT > 0) return;\\n    hiT = 0.4;\\n    const t = now();\\n    const cam = (_a3 \"],[61,\"\",\"(dt) => {\\n      lt -= dt;\\n      if (lt > 0) return;\\n      lt = 5;\\n      if (enable()) SHADOW_PROXY.on = true;\\n    }\"],[62,\"\",\"(dt) => {\\n    var _a3, _b3, _c2, _d2, _e2, _f2, _g2;\\n    for (const p of posts)\\n      p.c.update(dt, {\\n        speed: 0,\"],[63,\"\",\"(dt) => {\\n    var _a3, _b3;\\n    zT -= dt;\\n    if (zT > 0) return;\\n    zT = 4;\\n    const pp = (_a3 = game.player) == null\"],[64,\"\",\"(dt) => {\\n    var _a3, _b3, _c2;\\n    zT -= dt;\\n    if (zT > 0) return;\\n    zT = 4;\\n    if (cast) return;\\n    const pp = \"],[65,\"\",\"(dt) => {\\n    for (const h of staged) {\\n      try {\\n        h.character.update(dt, {\\n          speed: h.speed || 0,\\n    \"],[66,\"\",\"(dt) => {\\n    try {\\n      promUpdate(Math.min(dt, 0.1));\\n    } catch (e) {\\n      console.warn(\\\"[npc] promenade\\\", e);\\n   \"],[67,\"grappleTick\",\"function grappleTick(dt) {\\n    try {\\n      E.tick(dt);\\n      if (S.tackled) tackledTick(dt);\\n      else if (S.grabbed) g\"],[68,\"\",\"(dt) => {\\n    var _a2, _b2, _c2;\\n    const t0 = performance.now();\\n    try {\\n      sense(dt);\\n    } catch (e) {\\n    }\\n  \"],[69,\"businessTick\",\"function businessTick(dt) {\\n    var _a2, _b2;\\n    if (!(dt > 0) || ((_a2 = game.ui) == null ? void 0 : _a2.paused)) retu\"],[70,\"\",\"(dt) => {\\n    const c = game.playerCharacter;\\n    if (c && c !== lastChar) {\\n      lastChar = c;\\n      dressT = 0.5;\\n   \"],[71,\"jobsTick\",\"function jobsTick(dt) {\\n    var _a2, _b2, _c2, _d2, _e, _f;\\n    if (!(dt > 0) || ((_a2 = game.ui) == null ? void 0 : _a2\"],[72,\"\",\"() => {\\n    var _a2, _b2, _c, _d, _e, _f, _g, _h, _i, _j;\\n    if (!shelf) {\\n      if ((_b2 = (_a2 = game.nicoHouse) == n\"],[73,\"update\",\"function update(dt) {\\n    var _a2, _b, _c;\\n    hideT -= dt;\\n    if (hideT <= 0) {\\n      hideT = 2;\\n      try {\\n        h\"],[74,\"\",\"(dt) => {\\n    var _a3, _b2, _c2;\\n    const cam = (_a3 = game.camera) == null ? void 0 : _a3.position;\\n    if (!cam) retu\"],[75,\"\",\"(dt) => {\\n    var _a2, _b, _c, _d, _e2, _f;\\n    const t0 = performance.now();\\n    const cam = (_a2 = game.camera) == nul\"],[76,\"\",\"(dt) => {\\n    var _a2, _b2;\\n    const t0 = performance.now();\\n    const cam = (_a2 = game.camera) == null ? void 0 : _a2\"],[77,\"update\",\"function update(dt) {\\n    var _a2, _b2, _c2;\\n    const t0 = performance.now();\\n    dt = Math.min(dt || 0.016, 0.1);\\n    \"],[78,\"metroTick\",\"function metroTick(dt) {\\n    var _a2, _b, _c, _d;\\n    let _mt = MPROF ? performance.now() : 0;\\n    try {\\n      const P =\"],[79,\"activityHubTick\",\"function activityHubTick(dt) {\\n    var _a3, _b3, _c3, _d4, _e3;\\n    if (!(dt > 0)) return;\\n    const pp = (_a3 = game.pl\"],[80,\"jetskiTick\",\"function jetskiTick(dt) {\\n    var _a2;\\n    if (!(dt > 0) || ((_a2 = game.ui) == null ? void 0 : _a2.paused)) return;\\n   \"],[81,\"update\",\"function update(dt) {\\n    var _a2, _b2, _c2, _d, _e, _f, _g, _h, _i, _j, _k, _l;\\n    const P = game.player, pp = P == nu\"],[82,\"\",\"(dt) => {\\n    if (!(dt > 0) || R.phase === \\\"idle\\\") return;\\n    try {\\n      tick(dt);\\n    } catch (e) {\\n      console.err\"],[83,\"subwayLifeTick\",\"function subwayLifeTick(dt) {\\n    var _a, _b, _c;\\n    if (!(dt > 0)) return;\\n    const m = M();\\n    if (!m) return;\\n    \"],[84,\"metroBoardsTick\",\"function metroBoardsTick(dt) {\\n    var _a, _b, _c, _d, _e;\\n    const m = M();\\n    if (((_a = game.ui) == null ? void 0 :\"],[85,\"heliPadStream\",\"function heliPadStream() {\\n    const pp = P == null ? void 0 : P.position;\\n    if (!pp || pad.state !== \\\"idle\\\") return;\\n\"],[86,\"\",\"(dt) => {\\n    var _a2, _b2;\\n    const pp = playerPos();\\n    if (!pp) return;\\n    cartT -= dt;\\n    gT -= dt;\\n    tT -= dt\"],[87,\"ambientTick\",\"function ambientTick(dt) {\\n    var _a, _b, _c, _d, _e, _f, _g, _h;\\n    if (!(dt > 0) || ((_a = game.ui) == null ? void 0\"],[88,\"carLife\",\"function carLife(dt) {\\n    var _a2;\\n    if (!(dt > 0) || ((_a2 = game.ui) == null ? void 0 : _a2.paused)) return;\\n    fo\"],[89,\"\",\"() => {\\n    const s = game.scene;\\n    if (s) syncEnv(s.environment);\\n  }\"],[90,\"\",\"() => {\\n    var _a;\\n    const st = (_a = game.player) == null ? void 0 : _a.state;\\n    if ((st == null ? void 0 : st.inV\"],[91,\"freeRoamTick\",\"function freeRoamTick(dt) {\\n    var _a4;\\n    try {\\n      if (!((_a4 = game.save) == null ? void 0 : _a4.__freeRoamWrappe\"],[92,\"storyTick\",\"function storyTick(dt) {\\n    runner2.update(dt);\\n    story.markers.update(dt);\\n    soundscape.update(dt);\\n  }\"],[93,\"shaderGateCompile\",\"function shaderGateCompile() {\\n    if (!queue.length) return;\\n    batch.length = 0;\\n    for (let i = 0; i < queue.length\"],[94,\"scoreTick\",\"function scoreTick() {\\n    var _a2, _b2, _c2, _d2, _e2, _f2, _g2;\\n    const a = A();\\n    const ctx = a == null ? void 0 \"],[95,\"\",\"(dt) => {\\n    now = performance.now();\\n    acc += dt;\\n    if (acc >= SCAN_EVERY_S) {\\n      acc = 0;\\n      try {\\n        \"],[96,\"\",\"(dt) => voice.update(dt)\"],[97,\"perfHudTick\",\"function perfHudTick() {\\n    var _a, _b, _c, _d, _e, _f, _g;\\n    const now = performance.now();\\n    const ms = now - las\"],[98,\"update\",\"function update(dt) {\\n    var _a2, _b2, _c;\\n    t += dt;\\n    const want = /* @__PURE__ */ new Map();\\n    const add = (ro\"],[99,\"farProxyTick\",\"function farProxyTick(dt) {\\n    if (!cfg.on) {\\n      for (const st of units.values())\\n        for (const c of st.cells) \"],[100,\"arrivalIntros\",\"function arrivalIntros(dt) {\\n    var _a3, _b2, _c, _d, _e, _f;\\n    if (playing || ((_a3 = game.ui) == null ? void 0 : _a\"],[101,\"benchDriveClock\",\"function benchDriveClock(dt) {\\n    if (drive) {\\n      drive.s += dt * drive.speed;\\n      if (drive.v) drive.v.benchSpeed\"],[102,\"errandRing\",\"function errandRing(dt) {\\n    var _a3, _b2, _c2, _d2, _e2;\\n    const S2 = game.story;\\n    const busy2 = S2.active || ((_\"],[103,\"porchFansTick\",\"function porchFansTick(dt) {\\n    var _a2;\\n    if (!pieces || !items.length) return;\\n    const cam = (_a2 = game.camera) \"],[104,\"perfTick\",\"function perfTick(dt) {\\n    var _a4, _b4;\\n    perfS.acc += dt;\\n    perfS.frames++;\\n    perfS.worst = Math.max(perfS.wors\"],[105,\"breathTick\",\"function breathTick(dt) {\\n    var _a4, _b4;\\n    const st = P3.state, v2 = st.vehicle;\\n    const under2 = st.inVehicle ? \"],[106,\"unstuckTick\",\"function unstuckTick(dt) {\\n    var _a4, _b4;\\n    const st = P3.state;\\n    if (game.ui.weaponWheel && !game.input.down(\\\"T\"],[107,\"\",\"() => {\\n    if (Number.isFinite(P3.health)) lastHealth = P3.health;\\n    else {\\n      console.warn(\\\"[player] health was N\"],[108,\"casinoTowerTick\",\"function casinoTowerTick(dt) {\\n    var _a;\\n    t += dt;\\n    if (t < 0.5) return;\\n    t = 0;\\n    const p = (_a = game.pla\"],[109,\"schoolTick\",\"function schoolTick(dt) {\\n    var _a3;\\n    t += dt;\\n    if (t < 0.5) return;\\n    t = 0;\\n    const p = (_a3 = game.player\"]]"
+}

@@ -1,5 +1,5 @@
 {
- "license": "All songs: Kevin MacLeod (incompetech.com), CC BY 4.0, see CREDITS.md",
+ "license": "Kevin MacLeod (incompetech.com), CC BY 4.0, and the project owner's licensed songs (music/user/); see CREDITS.md",
  "target": -16,
  "stations": [
   {
@@ -37,6 +37,15 @@
      "gainDb": -4.04,
      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Pamgaea.mp3",
      "license": "CC BY 4.0"
+    },
+    {
+     "file": "user/frigga_do_you_really_wanna_be_in_love.ogg",
+     "title": "Do You Really Wanna Be in Love (Instrumental)",
+     "artist": "Frigga",
+     "dur": 227.15,
+     "lufs": -16.0,
+     "license": "Epidemic Sound, licensed by the project owner",
+     "user": true
     },
     {
      "file": "latin/latin_industries.ogg",
@@ -117,6 +126,15 @@
      "license": "CC BY 4.0"
     },
     {
+     "file": "user/port_solana_theme.ogg",
+     "title": "Port Solana Theme",
+     "artist": "Southline",
+     "dur": 137.07,
+     "lufs": -15.9,
+     "license": "Written for the game by a friend of the project owner, used with permission",
+     "user": true
+    },
+    {
      "file": "neon/stringed_disco.ogg",
      "title": "Stringed Disco",
      "artist": "Kevin MacLeod",
@@ -145,6 +163,15 @@
      "gainDb": -2.04,
      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Raving%20Energy.mp3",
      "license": "CC BY 4.0"
+    },
+    {
+     "file": "user/club_song_6_funky_fun.ogg",
+     "title": "Club Song 6 (Funky, Fun)",
+     "artist": "Epidemic Sound",
+     "dur": 144.38,
+     "lufs": -16.0,
+     "license": "Epidemic Sound, licensed by the project owner",
+     "user": true
     },
     {
      "file": "neon/hyperfun.ogg",
@@ -225,6 +252,15 @@
      "license": "CC BY 4.0"
     },
     {
+     "file": "user/mindme_sleepwalking.ogg",
+     "title": "Sleepwalking (Instrumental)",
+     "artist": "Mindme",
+     "dur": 135.62,
+     "lufs": -16.0,
+     "license": "Epidemic Sound, licensed by the project owner",
+     "user": true
+    },
+    {
      "file": "lowtide/backed_vibes_clean.ogg",
      "title": "Backed Vibes Clean",
      "artist": "Kevin MacLeod",
@@ -285,6 +321,153 @@
      "license": "CC BY 4.0"
     }
    ]
+  },
+  {
+   "id": "pulse",
+   "name": "Pulse 104.7",
+   "genre": "Club and EDM after dark",
+   "color": "#e8336d",
+   "tracks": [
+    {
+     "file": "user/club_song_10_dark_edm.ogg",
+     "title": "Club Song 10 (Dark, EDM)",
+     "artist": "Epidemic Sound",
+     "dur": 390.37,
+     "lufs": -15.9,
+     "license": "Epidemic Sound, licensed by the project owner",
+     "user": true
+    },
+    {
+     "file": "user/club_song_1_fast_dark.ogg",
+     "title": "Club Song 1 (Fast, Dark)",
+     "artist": "Epidemic Sound",
+     "dur": 148.63,
+     "lufs": -15.9,
+     "license": "Epidemic Sound, licensed by the project owner",
+     "user": true
+    },
+    {
+     "file": "neon/chase_pulse.ogg",
+     "title": "Chase Pulse",
+     "artist": "Kevin MacLeod",
+     "dur": 116.75,
+     "lufsIn": -18.7,
+     "gainDb": -1.17,
+     "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Chase%20Pulse.mp3",
+     "license": "CC BY 4.0"
+    },
+    {
+     "file": "user/club_song_7_intense_deep_electric.ogg",
+     "title": "Club Song 7 (Intense, Electric)",
+     "artist": "Epidemic Sound",
+     "dur": 175.96,
+     "lufs": -16.0,
+     "license": "Epidemic Sound, licensed by the project owner",
+     "user": true
+    },
+    {
+     "file": "user/club_song_2_dark_grimey.ogg",
+     "title": "Club Song 2 (Dark, Grimey)",
+     "artist": "Epidemic Sound",
+     "dur": 180.19,
+     "lufs": -15.9,
+     "license": "Epidemic Sound, licensed by the project owner",
+     "user": true
+    },
+    {
+     "file": "neon/cyborg_ninja.ogg",
+     "title": "Cyborg Ninja",
+     "artist": "Kevin MacLeod",
+     "dur": 180.07,
+     "lufsIn": -9.2,
+     "gainDb": -6.84,
+     "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cyborg%20Ninja.mp3",
+     "license": "CC BY 4.0"
+    },
+    {
+     "file": "user/club_song_11_hard_dubstep.ogg",
+     "title": "Club Song 11 (Hard, Dubstep)",
+     "artist": "Epidemic Sound",
+     "dur": 199.38,
+     "lufs": -16.0,
+     "license": "Epidemic Sound, licensed by the project owner",
+     "user": true
+    }
+   ]
+  },
+  {
+   "id": "deepwater",
+   "name": "Deep Water 96.1",
+   "genre": "Deep house by the bay",
+   "color": "#2ec4b6",
+   "tracks": [
+    {
+     "file": "user/club_song_3_deep_euphoric.ogg",
+     "title": "Club Song 3 (Deep, Euphoric)",
+     "artist": "Epidemic Sound",
+     "dur": 195.26,
+     "lufs": -16.0,
+     "license": "Epidemic Sound, licensed by the project owner",
+     "user": true
+    },
+    {
+     "file": "user/club_song_5_deep_modern.ogg",
+     "title": "Club Song 5 (Deep, Modern)",
+     "artist": "Epidemic Sound",
+     "dur": 186.64,
+     "lufs": -16.0,
+     "license": "Epidemic Sound, licensed by the project owner",
+     "user": true
+    },
+    {
+     "file": "lowtide/chill_wave.ogg",
+     "title": "Chill Wave",
+     "artist": "Kevin MacLeod",
+     "dur": 240.07,
+     "lufsIn": -12.0,
+     "gainDb": -3.98,
+     "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Chill%20Wave.mp3",
+     "license": "CC BY 4.0"
+    },
+    {
+     "file": "user/club_song_8_deep_simple.ogg",
+     "title": "Club Song 8 (Deep, Simple)",
+     "artist": "Epidemic Sound",
+     "dur": 182.78,
+     "lufs": -15.9,
+     "license": "Epidemic Sound, licensed by the project owner",
+     "user": true
+    },
+    {
+     "file": "user/club_song_4_groovy_deep.ogg",
+     "title": "Club Song 4 (Groovy, Deep)",
+     "artist": "Epidemic Sound",
+     "dur": 138.71,
+     "lufs": -15.9,
+     "license": "Epidemic Sound, licensed by the project owner",
+     "user": true
+    },
+    {
+     "file": "lowtide/dream_culture.ogg",
+     "title": "Dream Culture",
+     "artist": "Kevin MacLeod",
+     "dur": 214.37,
+     "lufsIn": -17.3,
+     "gainDb": -0.66,
+     "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dream%20Culture.mp3",
+     "license": "CC BY 4.0"
+    },
+    {
+     "file": "user/club_song_9_simple_disco.ogg",
+     "title": "Club Song 9 (Simple, Disco)",
+     "artist": "Epidemic Sound",
+     "dur": 138.55,
+     "lufs": -16.0,
+     "license": "Epidemic Sound, licensed by the project owner",
+     "user": true
+    }
+   ]
   }
- ]
+ ],
+ "crossfade": 4
 }

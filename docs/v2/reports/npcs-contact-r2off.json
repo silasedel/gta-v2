@@ -1,0 +1,230 @@
+{
+ "tag": "r2off",
+ "variants": {
+  "&limbs=0": {
+   "downtown": {
+    "frames": 185,
+    "checks": 5435,
+    "inside": 28,
+    "pedHits": 0,
+    "playerHits": 0,
+    "pushes": 0,
+    "insidePer1k": 5.15,
+    "pedHitsPer1k": 0,
+    "worst": [
+     [
+      357,
+      -182,
+      "walk",
+      "RightHand"
+     ],
+     [
+      357,
+      -182,
+      "walk",
+      "RightHand"
+     ],
+     [
+      357,
+      -182,
+      "walk",
+      "RightForeArm"
+     ],
+     [
+      357,
+      -182,
+      "walk",
+      "RightHand"
+     ],
+     [
+      357,
+      -182,
+      "walk",
+      "RightForeArm"
+     ],
+     [
+      357,
+      -182,
+      "walk",
+      "RightHand"
+     ],
+     [
+      357,
+      -182,
+      "walk",
+      "RightForeArm"
+     ],
+     [
+      357,
+      -182,
+      "walk",
+      "RightHand"
+     ],
+     [
+      357,
+      -182,
+      "walk",
+      "RightForeArm"
+     ],
+     [
+      357,
+      -182,
+      "walk",
+      "RightHand"
+     ]
+    ],
+    "near": 23,
+    "fps": 24
+   },
+   "brickell": {
+    "frames": 200,
+    "checks": 6000,
+    "inside": 14,
+    "pedHits": 0,
+    "playerHits": 0,
+    "pushes": 0,
+    "insidePer1k": 2.33,
+    "pedHitsPer1k": 0,
+    "worst": [
+     [
+      -55,
+      1733,
+      "flee",
+      "RightHand"
+     ],
+     [
+      -55,
+      1733,
+      "flee",
+      "RightForeArm"
+     ],
+     [
+      -54,
+      1733,
+      "flee",
+      "RightHand"
+     ],
+     [
+      -55,
+      1733,
+      "flee",
+      "RightForeArm"
+     ],
+     [
+      -55,
+      1733,
+      "flee",
+      "Head"
+     ],
+     [
+      -54,
+      1733,
+      "flee",
+      "RightForeArm"
+     ],
+     [
+      -49,
+      1734,
+      "flee",
+      "RightHand"
+     ],
+     [
+      -49,
+      1734,
+      "flee",
+      "RightForeArm"
+     ],
+     [
+      -49,
+      1734,
+      "flee",
+      "RightHand"
+     ],
+     [
+      -49,
+      1734,
+      "flee",
+      "RightForeArm"
+     ]
+    ],
+    "near": 23,
+    "fps": 32
+   },
+   "keys": {
+    "frames": 162,
+    "checks": 4880,
+    "inside": 442,
+    "pedHits": 0,
+    "playerHits": 0,
+    "pushes": 0,
+    "insidePer1k": 90.57,
+    "pedHitsPer1k": 0,
+    "worst": [
+     [
+      -1147,
+      5521,
+      "walk",
+      "LeftHand"
+     ],
+     [
+      -1147,
+      5521,
+      "walk",
+      "RightHand"
+     ],
+     [
+      -1147,
+      5521,
+      "walk",
+      "LeftForeArm"
+     ],
+     [
+      -1148,
+      5521,
+      "walk",
+      "RightForeArm"
+     ],
+     [
+      -1147,
+      5521,
+      "walk",
+      "Head"
+     ],
+     [
+      -1147,
+      5521,
+      "walk",
+      "LeftHand"
+     ],
+     [
+      -1147,
+      5521,
+      "walk",
+      "RightHand"
+     ],
+     [
+      -1147,
+      5521,
+      "walk",
+      "LeftForeArm"
+     ],
+     [
+      -1148,
+      5521,
+      "walk",
+      "RightForeArm"
+     ],
+     [
+      -1147,
+      5521,
+      "walk",
+      "Head"
+     ]
+    ],
+    "near": 22,
+    "fps": 31
+   }
+  }
+ },
+ "consoleErrors": []
+}

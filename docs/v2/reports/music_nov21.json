@@ -1,0 +1,1928 @@
+{
+ "opening": [],
+ "scenes": {},
+ "radio": null,
+ "stings": {},
+ "bust": [],
+ "death": [],
+ "fail": [],
+ "errors": [],
+ "nov21": {
+  "counselor1": [
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -17.4
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -17.8
+   },
+   {
+    "cst": 0.1,
+    "cue": "counselor_ashes",
+    "ct": 0,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -17.5
+   },
+   {
+    "cst": 0.7,
+    "cue": "counselor_ashes",
+    "ct": 0.21,
+    "rms": -33.7,
+    "pk": -24.4,
+    "mix_pk": -13
+   },
+   {
+    "cst": 1.3,
+    "cue": "counselor_ashes",
+    "ct": 0.84,
+    "rms": -32,
+    "pk": -22.3,
+    "mix_pk": -12
+   },
+   {
+    "cst": 1.9,
+    "cue": "counselor_ashes",
+    "ct": 1.48,
+    "rms": -31.1,
+    "pk": -22.1,
+    "mix_pk": -13.6
+   },
+   {
+    "cst": 2.6,
+    "cue": "counselor_ashes",
+    "ct": 2.1,
+    "rms": -35.9,
+    "pk": -26.1,
+    "mix_pk": -13.9
+   },
+   {
+    "cst": 3.1,
+    "cue": "counselor_ashes",
+    "ct": 2.63,
+    "rms": -32.3,
+    "pk": -22.3,
+    "mix_pk": -13.3
+   },
+   {
+    "cst": 3.7,
+    "cue": "counselor_ashes",
+    "ct": 3.17,
+    "rms": -29.2,
+    "pk": -20.9,
+    "mix_pk": -12.3
+   },
+   {
+    "cst": 4.3,
+    "cue": "counselor_ashes",
+    "ct": 3.76,
+    "rms": -32.2,
+    "pk": -23.2,
+    "mix_pk": -12.6
+   },
+   {
+    "cst": 4.8,
+    "cue": "counselor_ashes",
+    "ct": 4.29,
+    "rms": -33.3,
+    "pk": -24.6,
+    "mix_pk": -12.9
+   },
+   {
+    "cst": 5.5,
+    "cue": "counselor_ashes",
+    "ct": 5.02,
+    "rms": -33,
+    "pk": -24.1,
+    "mix_pk": -14.2
+   },
+   {
+    "cst": 6.1,
+    "cue": "counselor_ashes",
+    "ct": 5.62,
+    "rms": -32.9,
+    "pk": -23.9,
+    "mix_pk": -11.9
+   },
+   {
+    "cst": 6.7,
+    "cue": "counselor_ashes",
+    "ct": 6.21,
+    "rms": -29.3,
+    "pk": -19.3,
+    "mix_pk": -11.7
+   },
+   {
+    "cst": 7.3,
+    "cue": "counselor_ashes",
+    "ct": 6.81,
+    "rms": -33.3,
+    "pk": -22.7,
+    "mix_pk": -13.4
+   },
+   {
+    "cst": 7.8,
+    "cue": "counselor_ashes",
+    "ct": 7.35,
+    "rms": -32,
+    "pk": -20.9,
+    "mix_pk": -14.2
+   },
+   {
+    "cst": 8.4,
+    "cue": "counselor_ashes",
+    "ct": 7.95,
+    "rms": -30,
+    "pk": -20.2,
+    "mix_pk": -9.7
+   },
+   {
+    "cst": 9,
+    "cue": "counselor_ashes",
+    "ct": 8.57,
+    "rms": -30.6,
+    "pk": -22.7,
+    "mix_pk": -6.6
+   },
+   {
+    "cst": 9.6,
+    "cue": "counselor_ashes",
+    "ct": 9.15,
+    "rms": -29.5,
+    "pk": -22.2,
+    "mix_pk": -12.4
+   },
+   {
+    "cst": 10.2,
+    "cue": "counselor_ashes",
+    "ct": 9.66,
+    "rms": -31.6,
+    "pk": -24.3,
+    "mix_pk": -12.8
+   },
+   {
+    "cst": 10.7,
+    "cue": "counselor_ashes",
+    "ct": 10.17,
+    "rms": -34.2,
+    "pk": -26.2,
+    "mix_pk": -13.6
+   },
+   {
+    "cst": 11.2,
+    "cue": "counselor_ashes",
+    "ct": 10.71,
+    "rms": -32,
+    "pk": -24.4,
+    "mix_pk": -11.9
+   },
+   {
+    "cst": 11.8,
+    "cue": "counselor_ashes",
+    "ct": 11.27,
+    "rms": -31.7,
+    "pk": -22.4,
+    "mix_pk": -14.6
+   },
+   {
+    "cst": 12.3,
+    "cue": "counselor_ashes",
+    "ct": 11.84,
+    "rms": -33.9,
+    "pk": -24.1,
+    "mix_pk": -11.9
+   },
+   {
+    "cst": 12.8,
+    "cue": "counselor_ashes",
+    "ct": 12.35,
+    "rms": -28.2,
+    "pk": -18.7,
+    "mix_pk": -9.1
+   },
+   {
+    "cst": 13.4,
+    "cue": "counselor_ashes",
+    "ct": 12.89,
+    "rms": -30,
+    "pk": -21.2,
+    "mix_pk": -11.3
+   },
+   {
+    "cst": 13.9,
+    "cue": "counselor_ashes",
+    "ct": 13.45,
+    "rms": -32.9,
+    "pk": -24.8,
+    "mix_pk": -11.6
+   },
+   {
+    "cst": 14.5,
+    "cue": "counselor_ashes",
+    "ct": 13.98,
+    "rms": -34,
+    "pk": -25.7,
+    "mix_pk": -12.5
+   },
+   {
+    "cst": 15,
+    "cue": "counselor_ashes",
+    "ct": 14.51,
+    "rms": -32.9,
+    "pk": -24.7,
+    "mix_pk": -12.3
+   },
+   {
+    "cst": 15.6,
+    "cue": "counselor_ashes",
+    "ct": 15.05,
+    "rms": -29,
+    "pk": -20.7,
+    "mix_pk": -11.3
+   },
+   {
+    "cst": 16.1,
+    "cue": "counselor_ashes",
+    "ct": 15.57,
+    "rms": -31.7,
+    "pk": -21.9,
+    "mix_pk": -12.2
+   },
+   {
+    "cst": 16.6,
+    "cue": "counselor_ashes",
+    "ct": 16.1,
+    "rms": -33.5,
+    "pk": -22.9,
+    "mix_pk": -13.8
+   },
+   {
+    "cst": 17.2,
+    "cue": "counselor_ashes",
+    "ct": 16.64,
+    "rms": -32,
+    "pk": -23.6,
+    "mix_pk": -11.8
+   },
+   {
+    "cst": 17.7,
+    "cue": "intro_meeting_brown_plains",
+    "ct": 0.08,
+    "rms": -33.3,
+    "pk": -25.3,
+    "mix_pk": -12.5
+   },
+   {
+    "cst": 18.2,
+    "cue": "intro_meeting_brown_plains",
+    "ct": 0.62,
+    "rms": -28.7,
+    "pk": -19.6,
+    "mix_pk": -10.4
+   },
+   {
+    "cst": 18.8,
+    "cue": "intro_meeting_brown_plains",
+    "ct": 1.14,
+    "rms": -28.2,
+    "pk": -20.7,
+    "mix_pk": -11.2
+   },
+   {
+    "cst": 19.3,
+    "cue": "intro_meeting_brown_plains",
+    "ct": 1.7,
+    "rms": -36,
+    "pk": -25.3,
+    "mix_pk": -13.8
+   },
+   {
+    "cst": 19.8,
+    "cue": "intro_meeting_brown_plains",
+    "ct": 2.21,
+    "rms": -36.5,
+    "pk": -26.7,
+    "mix_pk": -14.6
+   },
+   {
+    "cst": 20.1,
+    "cue": "intro_meeting_brown_plains",
+    "ct": 2.73,
+    "rms": -34.7,
+    "pk": -25.7,
+    "mix_pk": -14.8
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -33.7,
+    "pk": -24.3,
+    "mix_pk": -13.7
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -38.1,
+    "pk": -30.4,
+    "mix_pk": -14.8
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -17.2
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -17.2
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -18.6
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -17.9
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -16
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -17.2
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -16.8
+   }
+  ],
+  "robbery": [
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -19.5
+   },
+   {
+    "cst": 0.1,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -17.8
+   },
+   {
+    "cst": 0.7,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -16.6
+   },
+   {
+    "cst": 1.2,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -18.1
+   },
+   {
+    "cst": 1.7,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -17.5
+   },
+   {
+    "cst": 2.3,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -14.4
+   },
+   {
+    "cst": 2.9,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -17
+   },
+   {
+    "cst": 3.5,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -16.2
+   },
+   {
+    "cst": 4,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -11.9
+   },
+   {
+    "cst": 4.7,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -18.2
+   },
+   {
+    "cst": 5.3,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -16.2
+   },
+   {
+    "cst": 5.8,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -14.9
+   },
+   {
+    "cst": 6.3,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 0,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -14.9
+   },
+   {
+    "cst": 6.9,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 0.48,
+    "rms": -24.8,
+    "pk": -16.6,
+    "mix_pk": -8.6
+   },
+   {
+    "cst": 7.4,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 1.02,
+    "rms": -20.9,
+    "pk": -13.4,
+    "mix_pk": -6.9
+   },
+   {
+    "cst": 8,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 1.57,
+    "rms": -22.5,
+    "pk": -13.8,
+    "mix_pk": -6.3
+   },
+   {
+    "cst": 8.5,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 2.1,
+    "rms": -24.5,
+    "pk": -18,
+    "mix_pk": -9
+   },
+   {
+    "cst": 9.1,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 2.63,
+    "rms": -23.8,
+    "pk": -16.6,
+    "mix_pk": -7.7
+   },
+   {
+    "cst": 9.6,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 3.14,
+    "rms": -21.4,
+    "pk": -13.6,
+    "mix_pk": -7.1
+   },
+   {
+    "cst": 10.1,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 3.67,
+    "rms": -23.7,
+    "pk": -17.9,
+    "mix_pk": -8.6
+   },
+   {
+    "cst": 10.7,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 4.22,
+    "rms": -24.5,
+    "pk": -16.7,
+    "mix_pk": -9.1
+   },
+   {
+    "cst": 11.2,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 4.78,
+    "rms": -23.4,
+    "pk": -16.4,
+    "mix_pk": -9.1
+   },
+   {
+    "cst": 11.7,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 5.29,
+    "rms": -22.1,
+    "pk": -16.2,
+    "mix_pk": -7.8
+   },
+   {
+    "cst": 12,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 5.85,
+    "rms": -26.8,
+    "pk": -19.7,
+    "mix_pk": -9.9
+   },
+   {
+    "cst": null,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 6.41,
+    "rms": -23.6,
+    "pk": -16.2,
+    "mix_pk": -8.3
+   },
+   {
+    "cst": null,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 6.93,
+    "rms": -21.1,
+    "pk": -13.4,
+    "mix_pk": -6.6
+   },
+   {
+    "cst": null,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 7.48,
+    "rms": -22.3,
+    "pk": -15.1,
+    "mix_pk": -7.7
+   },
+   {
+    "cst": null,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 7.98,
+    "rms": -24.1,
+    "pk": -17.1,
+    "mix_pk": -8.7
+   },
+   {
+    "cst": null,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 8.54,
+    "rms": -25.4,
+    "pk": -16.7,
+    "mix_pk": -8.4
+   },
+   {
+    "cst": null,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 9.1,
+    "rms": -23.2,
+    "pk": -15.8,
+    "mix_pk": -7.7
+   },
+   {
+    "cst": null,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 9.66,
+    "rms": -19.4,
+    "pk": -12.1,
+    "mix_pk": -5.8
+   },
+   {
+    "cst": null,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 10.2,
+    "rms": -24,
+    "pk": -17.1,
+    "mix_pk": -10
+   },
+   {
+    "cst": null,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 10.71,
+    "rms": -22.5,
+    "pk": -15.3,
+    "mix_pk": -7.9
+   },
+   {
+    "cst": null,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 11.25,
+    "rms": -23.9,
+    "pk": -16,
+    "mix_pk": -9.7
+   },
+   {
+    "cst": null,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 11.8,
+    "rms": -24.4,
+    "pk": -11.1,
+    "mix_pk": -4.6
+   },
+   {
+    "cst": null,
+    "cue": "intro_robbery_pulse_pressure",
+    "ct": 12.33,
+    "rms": -30.2,
+    "pk": -21.7,
+    "mix_pk": -13.3
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -16.2
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -17.2
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -15.8
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -15.7
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -16.3
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -17.4
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -17.3
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -15.2
+   }
+  ],
+  "dock": [
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -15.4
+   },
+   {
+    "cst": 0.2,
+    "cue": "intro_boat_dragonfly",
+    "ct": 0.1,
+    "rms": -99.1,
+    "pk": -85.3,
+    "mix_pk": -14.7
+   },
+   {
+    "cst": 0.7,
+    "cue": "intro_boat_dragonfly",
+    "ct": 0.63,
+    "rms": -25.2,
+    "pk": -14.9,
+    "mix_pk": -7.6
+   },
+   {
+    "cst": 1.3,
+    "cue": "intro_boat_dragonfly",
+    "ct": 1.17,
+    "rms": -27.8,
+    "pk": -19.5,
+    "mix_pk": -10.4
+   },
+   {
+    "cst": 1.8,
+    "cue": "intro_boat_dragonfly",
+    "ct": 1.74,
+    "rms": -24.6,
+    "pk": -15,
+    "mix_pk": -6.2
+   },
+   {
+    "cst": 2.5,
+    "cue": "intro_boat_dragonfly",
+    "ct": 2.45,
+    "rms": -26.4,
+    "pk": -17,
+    "mix_pk": -8.6
+   },
+   {
+    "cst": 3.1,
+    "cue": "intro_boat_dragonfly",
+    "ct": 2.97,
+    "rms": -35.2,
+    "pk": -25.6,
+    "mix_pk": -14.7
+   },
+   {
+    "cst": 3.6,
+    "cue": "intro_boat_dragonfly",
+    "ct": 3.54,
+    "rms": -30.4,
+    "pk": -23.6,
+    "mix_pk": -13.4
+   },
+   {
+    "cst": 4.2,
+    "cue": "intro_boat_dragonfly",
+    "ct": 4.09,
+    "rms": -22.9,
+    "pk": -13,
+    "mix_pk": -7.9
+   },
+   {
+    "cst": 4.7,
+    "cue": "intro_boat_dragonfly",
+    "ct": 4.64,
+    "rms": -38,
+    "pk": -26.6,
+    "mix_pk": -15
+   },
+   {
+    "cst": 5.3,
+    "cue": "intro_boat_dragonfly",
+    "ct": 5.16,
+    "rms": -27.5,
+    "pk": -19.8,
+    "mix_pk": -10.8
+   },
+   {
+    "cst": 5.8,
+    "cue": "intro_boat_dragonfly",
+    "ct": 5.74,
+    "rms": -25.6,
+    "pk": -15.5,
+    "mix_pk": -7.1
+   },
+   {
+    "cst": 6.4,
+    "cue": "intro_boat_dragonfly",
+    "ct": 6.34,
+    "rms": -24.1,
+    "pk": -13.1,
+    "mix_pk": -6.9
+   },
+   {
+    "cst": 7,
+    "cue": "intro_boat_dragonfly",
+    "ct": 6.91,
+    "rms": -33.1,
+    "pk": -21.1,
+    "mix_pk": -11.9
+   },
+   {
+    "cst": 7.5,
+    "cue": "intro_boat_dragonfly",
+    "ct": 7.44,
+    "rms": -26.5,
+    "pk": -16.1,
+    "mix_pk": -8.4
+   },
+   {
+    "cst": 8,
+    "cue": "intro_boat_dragonfly",
+    "ct": 7.98,
+    "rms": -32,
+    "pk": -22.2,
+    "mix_pk": -12.1
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 8.5,
+    "rms": -26.9,
+    "pk": -16.6,
+    "mix_pk": -9.4
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 9,
+    "rms": -24.8,
+    "pk": -12.7,
+    "mix_pk": -6.2
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 9.53,
+    "rms": -28.5,
+    "pk": -19.9,
+    "mix_pk": -12.6
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 10.06,
+    "rms": -22.9,
+    "pk": -13.7,
+    "mix_pk": -6.6
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 10.59,
+    "rms": -28.3,
+    "pk": -18.7,
+    "mix_pk": -9
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 11.1,
+    "rms": -26.8,
+    "pk": -17,
+    "mix_pk": -9.8
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 11.62,
+    "rms": -30.9,
+    "pk": -19.4,
+    "mix_pk": -11.2
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 12.14,
+    "rms": -25.8,
+    "pk": -15.9,
+    "mix_pk": -8.1
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 12.68,
+    "rms": -25.3,
+    "pk": -13.9,
+    "mix_pk": -7.4
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 13.19,
+    "rms": -26.5,
+    "pk": -17.3,
+    "mix_pk": -10.5
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 13.73,
+    "rms": -23.5,
+    "pk": -12.5,
+    "mix_pk": -6.6
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 14.28,
+    "rms": -30.4,
+    "pk": -21.3,
+    "mix_pk": -11.1
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 15,
+    "rms": -28.2,
+    "pk": -12.5,
+    "mix_pk": -12.8
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 15.57,
+    "rms": -28.9,
+    "pk": -19.3,
+    "mix_pk": -10.2
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 16.08,
+    "rms": -24.4,
+    "pk": -13.7,
+    "mix_pk": -6.5
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 16.77,
+    "rms": -25.2,
+    "pk": -14.8,
+    "mix_pk": -8.2
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 17.32,
+    "rms": -30,
+    "pk": -15.1,
+    "mix_pk": -12.5
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 17.98,
+    "rms": -25.9,
+    "pk": -13.1,
+    "mix_pk": -9.4
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 18.52,
+    "rms": -25.6,
+    "pk": -17,
+    "mix_pk": -9.3
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 19.15,
+    "rms": -25.7,
+    "pk": -14.6,
+    "mix_pk": -11.1
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 19.92,
+    "rms": -22.7,
+    "pk": -13.8,
+    "mix_pk": -7.1
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 20.58,
+    "rms": -26.3,
+    "pk": -16.7,
+    "mix_pk": -9.5
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 21.16,
+    "rms": -25.6,
+    "pk": -15.9,
+    "mix_pk": -8.5
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 21.75,
+    "rms": -24.6,
+    "pk": -13.3,
+    "mix_pk": -7.1
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 22.29,
+    "rms": -24.9,
+    "pk": -15.9,
+    "mix_pk": -8.8
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 22.83,
+    "rms": -25.5,
+    "pk": -14.8,
+    "mix_pk": -8.2
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 23.37,
+    "rms": -22.8,
+    "pk": -13.1,
+    "mix_pk": -7.3
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 23.92,
+    "rms": -27.3,
+    "pk": -17.7,
+    "mix_pk": -10.6
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 24.54,
+    "rms": -26.3,
+    "pk": -14.5,
+    "mix_pk": -7.8
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 25.09,
+    "rms": -26.1,
+    "pk": -15.2,
+    "mix_pk": -8.2
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 25.72,
+    "rms": -24.6,
+    "pk": -15.2,
+    "mix_pk": -8
+   },
+   {
+    "cst": null,
+    "cue": "intro_boat_dragonfly",
+    "ct": 26.26,
+    "rms": -52.8,
+    "pk": -37.3,
+    "mix_pk": -18.7
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -15.1
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -15.5
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -18.3
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -14.7
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -16.9
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -18.3
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -15.5
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -14.6
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -12.5
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -16.6
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -16.9
+   },
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -16
+   }
+  ],
+  "rescue": [
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -16.1
+   },
+   {
+    "cst": 0,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -19.6
+   },
+   {
+    "cst": 0.5,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -16.5
+   },
+   {
+    "cst": 1,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -15.5
+   },
+   {
+    "cst": 1.6,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -17.3
+   },
+   {
+    "cst": 2.1,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -16
+   },
+   {
+    "cst": 2.6,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -15
+   },
+   {
+    "cst": 3.2,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -17.2
+   },
+   {
+    "cst": 3.7,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -16.1
+   },
+   {
+    "cst": 4.2,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -17.9
+   },
+   {
+    "cst": 4.8,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -17.7
+   },
+   {
+    "cst": 5.3,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -18.3
+   },
+   {
+    "cst": 5.8,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -17.2
+   },
+   {
+    "cst": 6.4,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -15.7
+   },
+   {
+    "cst": 6.9,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -15.7
+   },
+   {
+    "cst": 7.4,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -12.8
+   },
+   {
+    "cst": 8,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -16.3
+   },
+   {
+    "cst": 8.5,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -14
+   },
+   {
+    "cst": 9,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -17
+   },
+   {
+    "cst": 9.6,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -15.5
+   },
+   {
+    "cst": 10.1,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 0.26,
+    "rms": -25.3,
+    "pk": -12.7,
+    "mix_pk": -6.6
+   },
+   {
+    "cst": 10.6,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 0.77,
+    "rms": -25.2,
+    "pk": -15.9,
+    "mix_pk": -7.5
+   },
+   {
+    "cst": 11.1,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 1.28,
+    "rms": -22.7,
+    "pk": -11.5,
+    "mix_pk": -5.1
+   },
+   {
+    "cst": 11.7,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 1.81,
+    "rms": -24.5,
+    "pk": -16.7,
+    "mix_pk": -8.9
+   },
+   {
+    "cst": 12.1,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 2.34,
+    "rms": -24.8,
+    "pk": -15.6,
+    "mix_pk": -8.1
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 2.86,
+    "rms": -25.3,
+    "pk": -16.9,
+    "mix_pk": -5
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 3.38,
+    "rms": -24.2,
+    "pk": -14.5,
+    "mix_pk": -4.4
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 3.9,
+    "rms": -26.1,
+    "pk": -16.5,
+    "mix_pk": -5.9
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 4.43,
+    "rms": -24.1,
+    "pk": -14.3,
+    "mix_pk": -6.8
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 4.95,
+    "rms": -27,
+    "pk": -19.5,
+    "mix_pk": -9.1
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 5.46,
+    "rms": -26.8,
+    "pk": -18.4,
+    "mix_pk": -10.2
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 5.97,
+    "rms": -27.3,
+    "pk": -18,
+    "mix_pk": -9.8
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 6.49,
+    "rms": -26.2,
+    "pk": -17.8,
+    "mix_pk": -9.8
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 7,
+    "rms": -27.5,
+    "pk": -19.4,
+    "mix_pk": -11
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 7.5,
+    "rms": -25.7,
+    "pk": -15.6,
+    "mix_pk": -8.6
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 8.03,
+    "rms": -26.3,
+    "pk": -17.9,
+    "mix_pk": -8.8
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 8.54,
+    "rms": -24.5,
+    "pk": -14.1,
+    "mix_pk": -7.4
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 9.07,
+    "rms": -25.9,
+    "pk": -17.5,
+    "mix_pk": -9.2
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 9.58,
+    "rms": -23.4,
+    "pk": -15.4,
+    "mix_pk": -8.3
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 10.09,
+    "rms": -23.9,
+    "pk": -16.7,
+    "mix_pk": -8.9
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 10.62,
+    "rms": -25.4,
+    "pk": -19.3,
+    "mix_pk": -10.4
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 11.14,
+    "rms": -26.7,
+    "pk": -17.4,
+    "mix_pk": -10.5
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 11.66,
+    "rms": -24.6,
+    "pk": -16.7,
+    "mix_pk": -9
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 12.19,
+    "rms": -24.7,
+    "pk": -16.3,
+    "mix_pk": -9
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 12.7,
+    "rms": -25.7,
+    "pk": -15.2,
+    "mix_pk": -6.9
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 13.23,
+    "rms": -27.2,
+    "pk": -18.6,
+    "mix_pk": -9.2
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 13.74,
+    "rms": -26.4,
+    "pk": -18.5,
+    "mix_pk": -10.3
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 14.28,
+    "rms": -26.6,
+    "pk": -18.3,
+    "mix_pk": -10.1
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 14.79,
+    "rms": -25.7,
+    "pk": -18,
+    "mix_pk": -8.6
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 15.31,
+    "rms": -26.3,
+    "pk": -17.2,
+    "mix_pk": -10
+   },
+   {
+    "cst": null,
+    "cue": "intro_swamp_2nd_street_shuffle",
+    "ct": 15.83,
+    "rms": -25.3,
+    "pk": -13.6,
+    "mix_pk": -6.1
+   },
+   {
+    "cst": null,
+    "cue": "rescue",
+    "ct": 0.07,
+    "rms": -32,
+    "pk": -20,
+    "mix_pk": -13.8
+   },
+   {
+    "cst": null,
+    "cue": "rescue",
+    "ct": 0.58,
+    "rms": -77.9,
+    "pk": -68.2,
+    "mix_pk": -15.3
+   },
+   {
+    "cst": null,
+    "cue": "rescue",
+    "ct": 1.09,
+    "rms": -62.1,
+    "pk": -50.9,
+    "mix_pk": -14
+   },
+   {
+    "cst": null,
+    "cue": "rescue",
+    "ct": 1.61,
+    "rms": -41.7,
+    "pk": -30.6,
+    "mix_pk": -13.5
+   },
+   {
+    "cst": null,
+    "cue": "rescue",
+    "ct": 2.14,
+    "rms": -29.6,
+    "pk": -22.7,
+    "mix_pk": -10.1
+   },
+   {
+    "cst": null,
+    "cue": "rescue",
+    "ct": 2.67,
+    "rms": -36.8,
+    "pk": -28.4,
+    "mix_pk": -11.5
+   },
+   {
+    "cst": null,
+    "cue": "rescue",
+    "ct": 3.2,
+    "rms": -33.7,
+    "pk": -23.3,
+    "mix_pk": -12.3
+   },
+   {
+    "cst": null,
+    "cue": "rescue",
+    "ct": 3.71,
+    "rms": -39.4,
+    "pk": -29.4,
+    "mix_pk": -15
+   },
+   {
+    "cst": null,
+    "cue": "rescue",
+    "ct": 4.23,
+    "rms": -43.2,
+    "pk": -34,
+    "mix_pk": -14.9
+   },
+   {
+    "cst": null,
+    "cue": "rescue",
+    "ct": 4.74,
+    "rms": -26.4,
+    "pk": -17.9,
+    "mix_pk": -8.7
+   },
+   {
+    "cst": null,
+    "cue": "rescue",
+    "ct": 5.24,
+    "rms": -33.8,
+    "pk": -26.6,
+    "mix_pk": -12.9
+   },
+   {
+    "cst": null,
+    "cue": "rescue",
+    "ct": 5.75,
+    "rms": -28.2,
+    "pk": -19,
+    "mix_pk": -11.9
+   },
+   {
+    "cst": null,
+    "cue": "rescue",
+    "ct": 6.25,
+    "rms": -34.9,
+    "pk": -27,
+    "mix_pk": -14.7
+   }
+  ],
+  "yacht": [
+   {
+    "cst": null,
+    "cue": null,
+    "ct": null,
+    "rms": -120,
+    "pk": -180,
+    "mix_pk": -16.9
+   },
+   {
+    "cst": 0.1,
+    "cue": "yacht_arrival_frigga",
+    "ct": 0.03,
+    "rms": -56,
+    "pk": -36.7,
+    "mix_pk": -12.8
+   },
+   {
+    "cst": 0.6,
+    "cue": "yacht_arrival_frigga",
+    "ct": 0.54,
+    "rms": -21.4,
+    "pk": -12.4,
+    "mix_pk": -6.5
+   },
+   {
+    "cst": 1.1,
+    "cue": "yacht_arrival_frigga",
+    "ct": 1.05,
+    "rms": -35.5,
+    "pk": -26.4,
+    "mix_pk": -16.2
+   },
+   {
+    "cst": 1.7,
+    "cue": "yacht_arrival_frigga",
+    "ct": 1.57,
+    "rms": -21,
+    "pk": -9.9,
+    "mix_pk": -4.8
+   },
+   {
+    "cst": 2.2,
+    "cue": "yacht_arrival_frigga",
+    "ct": 2.11,
+    "rms": -45.2,
+    "pk": -32.8,
+    "mix_pk": -17.1
+   },
+   {
+    "cst": 2.7,
+    "cue": "yacht_arrival_frigga",
+    "ct": 2.63,
+    "rms": -16.5,
+    "pk": -10.1,
+    "mix_pk": -4.8
+   },
+   {
+    "cst": 3.3,
+    "cue": "yacht_arrival_frigga",
+    "ct": 3.14,
+    "rms": -22.7,
+    "pk": -13.5,
+    "mix_pk": -7.6
+   },
+   {
+    "cst": 3.8,
+    "cue": "yacht_arrival_frigga",
+    "ct": 3.67,
+    "rms": -19.1,
+    "pk": -10,
+    "mix_pk": -4.2
+   },
+   {
+    "cst": 4.3,
+    "cue": "yacht_arrival_frigga",
+    "ct": 4.18,
+    "rms": -22.7,
+    "pk": -15.3,
+    "mix_pk": -7.7
+   },
+   {
+    "cst": 4.8,
+    "cue": "yacht_arrival_frigga",
+    "ct": 4.69,
+    "rms": -27.1,
+    "pk": -17.7,
+    "mix_pk": -10
+   },
+   {
+    "cst": 5.3,
+    "cue": "yacht_arrival_frigga",
+    "ct": 5.22,
+    "rms": -25.4,
+    "pk": -17.8,
+    "mix_pk": -9.3
+   },
+   {
+    "cst": 5.8,
+    "cue": "yacht_arrival_frigga",
+    "ct": 5.74,
+    "rms": -26.2,
+    "pk": -17.1,
+    "mix_pk": -8.7
+   },
+   {
+    "cst": 6,
+    "cue": "yacht_arrival_frigga",
+    "ct": 6.25,
+    "rms": -23.3,
+    "pk": -12.2,
+    "mix_pk": -6.3
+   },
+   {
+    "cst": null,
+    "cue": "yacht_arrival_frigga",
+    "ct": 6.75,
+    "rms": -25.4,
+    "pk": -17.4,
+    "mix_pk": -9.3
+   },
+   {
+    "cst": null,
+    "cue": "yacht_arrival_frigga",
+    "ct": 7.26,
+    "rms": -22.8,
+    "pk": -13.8,
+    "mix_pk": -7.2
+   }
+  ],
+  "casino": [
+   "epic_golden_bloom",
+   "epic_golden_bloom",
+   "epic_golden_bloom",
+   "epic_golden_bloom",
+   "epic_golden_bloom",
+   "epic_golden_bloom",
+   "epic_golden_bloom",
+   "epic_golden_bloom",
+   "epic_golden_bloom",
+   "epic_success_flying_to_the_summit",
+   "epic_success_flying_to_the_summit",
+   "epic_success_flying_to_the_summit",
+   "epic_success_flying_to_the_summit"
+  ],
+  "jail": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "jail_ashes_of_a_melody",
+   "jail_ashes_of_a_melody",
+   "jail_ashes_of_a_melody",
+   "jail_ashes_of_a_melody",
+   "jail_ashes_of_a_melody",
+   "jail_ashes_of_a_melody",
+   "jail_ashes_of_a_melody",
+   "jail_ashes_of_a_melody",
+   "jail_ashes_of_a_melody",
+   "jail_ashes_of_a_melody"
+  ],
+  "loaded": [
+   "/assets/audio/music/score/sting_fail.ogg",
+   "/assets/audio/music/score/sting_busted.ogg",
+   "/assets/audio/music/score/sting_hospital.ogg",
+   "/assets/audio/music/cutscene/counselor_ashes.ogg",
+   "/assets/audio/music/cutscene/intro_meeting_brown_plains.ogg",
+   "/assets/audio/music/cutscene/intro_robbery_pulse_pressure.ogg",
+   "/assets/audio/music/cutscene/intro_boat_dragonfly.ogg",
+   "/assets/audio/music/cutscene/intro_swamp_2nd_street_shuffle.ogg",
+   "/assets/audio/music/cutscene/rescue.ogg",
+   "/assets/audio/music/score/yacht_arrival_frigga.ogg",
+   "/assets/audio/music/score/epic_golden_bloom.ogg",
+   "/assets/audio/music/score/epic_success_flying_to_the_summit.ogg",
+   "/assets/audio/music/score/brief_a.ogg",
+   "/assets/audio/music/score/jail_ashes_of_a_melody.ogg",
+   "/assets/audio/music/score/jail_ashes_of_a_melody.ogg",
+   "/assets/audio/music/score/jail_ashes_of_a_melody.ogg"
+  ],
+  "errors": []
+ }
+}

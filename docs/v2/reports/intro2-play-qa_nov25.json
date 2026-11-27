@@ -1,0 +1,761 @@
+{
+ "when": "2026-11-26T04:23:22.416Z",
+ "args": {
+  "port": "5219",
+  "tag": "qa_nov25",
+  "max": "2600"
+ },
+ "missions": {
+  "intro2.opening": {
+   "steps": [
+    "meet"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 60628,
+   "heapMB": 2908,
+   "atStart": {
+    "heapMB": 2908,
+    "geo": 1088,
+    "tex": 1017,
+    "sceneKids": 354,
+    "updaters": 108
+   },
+   "ms": 35259,
+   "atPass": {
+    "heapMB": 3207,
+    "geo": 1466,
+    "tex": 1467,
+    "sceneKids": 320,
+    "updaters": 111
+   }
+  },
+  "opening.meet": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.prisonCell": {
+   "steps": [
+    "talk",
+    "dolores",
+    "out"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 96586,
+   "heapMB": 3205,
+   "atStart": {
+    "heapMB": 3205,
+    "geo": 1426,
+    "tex": 1475,
+    "sceneKids": 320,
+    "updaters": 111
+   },
+   "ms": 25869,
+   "atPass": {
+    "heapMB": 3128,
+    "geo": 1479,
+    "tex": 1598,
+    "sceneKids": 314,
+    "updaters": 111
+   }
+  },
+  "prisonCell.dolores": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.prisonWalk": {
+   "steps": [
+    "follow",
+    "door"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 122620,
+   "heapMB": 3112,
+   "atStart": {
+    "heapMB": 3112,
+    "geo": 1479,
+    "tex": 1598,
+    "sceneKids": 314,
+    "updaters": 111
+   },
+   "ms": 34996,
+   "atPass": {
+    "heapMB": 3292,
+    "geo": 1330,
+    "tex": 1650,
+    "sceneKids": 314,
+    "updaters": 111
+   }
+  },
+  "prisonWalk.door": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.counselor1": {
+   "steps": [
+    "interview"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 157781,
+   "heapMB": 3300,
+   "atStart": {
+    "heapMB": 3300,
+    "geo": 1330,
+    "tex": 1650,
+    "sceneKids": 314,
+    "updaters": 111
+   },
+   "ms": 6298,
+   "atPass": {
+    "heapMB": 3330,
+    "geo": 1332,
+    "tex": 1655,
+    "sceneKids": 314,
+    "updaters": 111
+   }
+  },
+  "counselor1.interview": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.robbery": {
+   "steps": [
+    "cafe",
+    "enter",
+    "aim",
+    "take",
+    "grab",
+    "out",
+    "police"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 164240,
+   "heapMB": 3348,
+   "atStart": {
+    "heapMB": 3348,
+    "geo": 1332,
+    "tex": 1655,
+    "sceneKids": 314,
+    "updaters": 111
+   },
+   "ms": 69445,
+   "atPass": {
+    "heapMB": 4145,
+    "geo": 2290,
+    "tex": 1721,
+    "sceneKids": 431,
+    "updaters": 108
+   }
+  },
+  "robbery.cafe": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "robbery.police": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.escape": {
+   "steps": [
+    "roofs",
+    "roofDoor",
+    "down"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 233893,
+   "heapMB": 4158,
+   "atStart": {
+    "heapMB": 4158,
+    "geo": 2291,
+    "tex": 1727,
+    "sceneKids": 433,
+    "updaters": 108
+   },
+   "ms": 12433,
+   "atPass": {
+    "heapMB": 3544,
+    "geo": 2699,
+    "tex": 1875,
+    "sceneKids": 444,
+    "updaters": 108
+   }
+  },
+  "escape.caught": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "memory": [
+  {
+   "s": 106,
+   "m": "intro2.prisonCell",
+   "heapMB": 3301,
+   "geo": 1400,
+   "tex": 1534,
+   "calls": 120,
+   "kids": 317,
+   "upd": 112
+  },
+  {
+   "s": 137,
+   "m": "intro2.prisonWalk",
+   "heapMB": 3176,
+   "geo": 1481,
+   "tex": 1641,
+   "calls": 303,
+   "kids": 318,
+   "upd": 111
+  },
+  {
+   "s": 166,
+   "m": "intro2.robbery",
+   "heapMB": 3584,
+   "geo": 1476,
+   "tex": 1670,
+   "calls": 397,
+   "kids": 350,
+   "upd": 111
+  },
+  {
+   "s": 202,
+   "m": "intro2.robbery",
+   "heapMB": 3833,
+   "geo": 2148,
+   "tex": 2131,
+   "calls": 869,
+   "kids": 441,
+   "upd": 111
+  },
+  {
+   "s": 233,
+   "m": "robbery.police",
+   "heapMB": 4134,
+   "geo": 2293,
+   "tex": 1685,
+   "calls": 561,
+   "kids": 448,
+   "upd": 115
+  },
+  {
+   "s": 264,
+   "heapMB": 3750,
+   "geo": 2531,
+   "tex": 1801,
+   "calls": 545,
+   "kids": 440,
+   "upd": 108
+  }
+ ],
+ "ok": false,
+ "state": {
+  "forced": [],
+  "done": false,
+  "freeRoam": false,
+  "finished": [
+   "intro2.opening",
+   "intro2.prisonCell",
+   "intro2.prisonWalk",
+   "intro2.counselor1",
+   "intro2.robbery",
+   "intro2.escape"
+  ],
+  "locked": false,
+  "active": "mari"
+ },
+ "music": [
+  {
+   "cue": "intro_meeting_brown_plains",
+   "cs": "opening.meet",
+   "cst": 0.2,
+   "m": "intro2.opening",
+   "step": "meet"
+  },
+  {
+   "cue": "jail_ashes_of_a_melody",
+   "cs": "prisonCell.dolores",
+   "cst": 0,
+   "m": "intro2.prisonCell",
+   "step": "dolores"
+  },
+  {
+   "cue": "jail_ashes_of_a_melody",
+   "cs": "counselor1.interview",
+   "cst": 0,
+   "m": "intro2.counselor1",
+   "step": "interview"
+  },
+  {
+   "cue": "intro_robbery_pulse_pressure",
+   "cs": "robbery.cafe",
+   "cst": 0,
+   "m": "intro2.robbery",
+   "step": "cafe"
+  },
+  {
+   "cue": "chase",
+   "cs": "robbery.police",
+   "cst": 0,
+   "m": "intro2.robbery",
+   "step": "police"
+  },
+  {
+   "cue": "jail_ashes_of_a_melody",
+   "cs": null,
+   "cst": null,
+   "m": null,
+   "step": null
+  }
+ ],
+ "lint": [],
+ "ready": [
+  {
+   "label": "mission:intro2.opening",
+   "t": 73001,
+   "waits": {
+    "persons": 0,
+    "assets": 7112,
+    "gpu": 2788,
+    "frames": 846
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 104,
+   "pace": {
+    "ok": true,
+    "ms": 585,
+    "worst": 180
+   },
+   "ms": 10745,
+   "timedOut": false,
+   "ok": true,
+   "n": 1
+  },
+  {
+   "label": "cutscene:opening.meet",
+   "t": 84301,
+   "waits": {
+    "persons": 0,
+    "assets": 7100,
+    "gpu": 50,
+    "frames": 320
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 7,
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 268,
+    "worst": 30
+   },
+   "ms": 7469,
+   "timedOut": false,
+   "ok": true,
+   "n": 2,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 12,
+    "warmedTiles": 0,
+    "frames": 70,
+    "p50": 22,
+    "max": 183,
+    "over50": 6
+   }
+  },
+  {
+   "label": "mission:intro2.prisonCell",
+   "t": 97112,
+   "waits": {
+    "persons": 0,
+    "assets": 7037,
+    "gpu": 54,
+    "frames": 466
+   },
+   "missing": [],
+   "pinned": [
+    "p196",
+    "p197",
+    "p199"
+   ],
+   "hiResLate": [],
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 415,
+    "worst": 86
+   },
+   "ms": 7557,
+   "timedOut": false,
+   "ok": true,
+   "n": 3,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 10,
+    "warmedTiles": 0,
+    "frames": 106,
+    "p50": 16,
+    "max": 91,
+    "over50": 4
+   }
+  },
+  {
+   "label": "cutscene:prisonCell.dolores",
+   "t": 106948,
+   "waits": {
+    "persons": 0,
+    "assets": 7088,
+    "gpu": 27,
+    "frames": 220
+   },
+   "missing": [],
+   "pinned": [
+    "p196",
+    "p197",
+    "p199"
+   ],
+   "hiResLate": [],
+   "streamLate": 4,
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 181,
+    "worst": 21
+   },
+   "ms": 7335,
+   "timedOut": false,
+   "ok": true,
+   "n": 4,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 5,
+    "warmedTiles": 0,
+    "frames": 118,
+    "p50": 16,
+    "max": 45,
+    "over50": 0
+   }
+  },
+  {
+   "label": "mission:intro2.prisonWalk",
+   "t": 123133,
+   "waits": {
+    "persons": 0,
+    "assets": 7016,
+    "gpu": 26,
+    "frames": 223
+   },
+   "missing": [],
+   "pinned": [
+    "p195",
+    "p198"
+   ],
+   "hiResLate": [
+    "p195"
+   ],
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 185,
+    "worst": 19
+   },
+   "ms": 7266,
+   "timedOut": false,
+   "ok": true,
+   "n": 5,
+   "after": {
+    "newPrograms": 4,
+    "newTextures": 12,
+    "warmedTiles": 0,
+    "frames": 101,
+    "p50": 17,
+    "max": 125,
+    "over50": 3
+   }
+  },
+  {
+   "label": "cutscene:prisonWalk.door",
+   "t": 151864,
+   "waits": {
+    "persons": 0,
+    "assets": 1518,
+    "gpu": 32,
+    "frames": 216
+   },
+   "missing": [],
+   "pinned": [
+    "p195"
+   ],
+   "hiResLate": [
+    "p195"
+   ],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 171,
+    "worst": 21
+   },
+   "ms": 1767,
+   "timedOut": false,
+   "ok": true,
+   "n": 6,
+   "after": {
+    "newPrograms": 5,
+    "newTextures": 0,
+    "warmedTiles": 0,
+    "frames": 118,
+    "p50": 16,
+    "max": 60,
+    "over50": 1
+   }
+  },
+  {
+   "label": "mission:intro2.counselor1",
+   "t": 158313,
+   "waits": {
+    "persons": 0,
+    "assets": 633,
+    "gpu": 28,
+    "frames": 224
+   },
+   "missing": [],
+   "pinned": [
+    "p194"
+   ],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 172,
+    "worst": 18
+   },
+   "ms": 885,
+   "timedOut": false,
+   "ok": true,
+   "n": 7
+  },
+  {
+   "label": "cutscene:counselor1.interview",
+   "t": 159666,
+   "waits": {
+    "persons": 0,
+    "assets": 0,
+    "gpu": 30,
+    "frames": 238
+   },
+   "missing": [],
+   "pinned": [
+    "p194"
+   ],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 198,
+    "worst": 35
+   },
+   "ms": 269,
+   "timedOut": false,
+   "ok": true,
+   "n": 8,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 0,
+    "warmedTiles": 0,
+    "frames": 116,
+    "p50": 16,
+    "max": 51,
+    "over50": 1
+   }
+  },
+  {
+   "label": "mission:intro2.robbery",
+   "t": 175656,
+   "waits": {
+    "persons": 0,
+    "assets": 7131,
+    "gpu": 464,
+    "frames": 449
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 16,
+   "pace": {
+    "ok": true,
+    "ms": 344,
+    "worst": 36
+   },
+   "ms": 8044,
+   "timedOut": false,
+   "ok": true,
+   "n": 9
+  },
+  {
+   "label": "cutscene:robbery.cafe",
+   "t": 184763,
+   "waits": {
+    "persons": 0,
+    "assets": 7052,
+    "gpu": 3,
+    "frames": 1642
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 4,
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": false,
+    "ms": 1529,
+    "worst": 57
+   },
+   "ms": 8697,
+   "timedOut": false,
+   "ok": false,
+   "n": 10,
+   "after": {
+    "newPrograms": -4,
+    "newTextures": 5,
+    "warmedTiles": 0,
+    "frames": 47,
+    "p50": 41,
+    "max": 64,
+    "over50": 2
+   }
+  },
+  {
+   "label": "cutscene:robbery.police",
+   "t": 221168,
+   "waits": {
+    "persons": 0,
+    "assets": 7027,
+    "gpu": 78,
+    "frames": 982
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 1,
+   "pace": {
+    "ok": true,
+    "ms": 874,
+    "worst": 47
+   },
+   "ms": 8086,
+   "timedOut": false,
+   "ok": true,
+   "n": 11,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": -77,
+    "warmedTiles": 0,
+    "frames": 58,
+    "p50": 33,
+    "max": 48,
+    "over50": 0
+   }
+  },
+  {
+   "label": "mission:intro2.escape",
+   "t": 235269,
+   "waits": {
+    "persons": 0,
+    "assets": 0,
+    "gpu": 336,
+    "frames": 1235
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 2,
+   "pace": {
+    "ok": true,
+    "ms": 1147,
+    "worst": 366
+   },
+   "ms": 1572,
+   "timedOut": false,
+   "ok": true,
+   "n": 12,
+   "after": {
+    "newPrograms": 7,
+    "newTextures": -4,
+    "warmedTiles": 0,
+    "frames": 43,
+    "p50": 39,
+    "max": 210,
+    "over50": 6
+   }
+  },
+  {
+   "label": "cutscene:escape.caught",
+   "t": 245897,
+   "waits": {
+    "persons": 0,
+    "assets": 1579,
+    "gpu": 77,
+    "frames": 427
+   },
+   "missing": [
+    "stream@2449,-777"
+   ],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 3,
+   "pace": {
+    "ok": false,
+    "ms": 329,
+    "worst": 85
+   },
+   "ms": 2083,
+   "timedOut": true,
+   "ok": false,
+   "n": 13,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": -50,
+    "warmedTiles": 0,
+    "frames": 59,
+    "p50": 30,
+    "max": 146,
+    "over50": 2
+   }
+  }
+ ],
+ "seconds": 279
+}

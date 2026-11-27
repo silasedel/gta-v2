@@ -1,0 +1,693 @@
+{
+ "tag": "w4c",
+ "at": [
+  2332,
+  -660
+ ],
+ "samples": [
+  {
+   "t": 0,
+   "along": 8,
+   "x": 2786,
+   "z": -660,
+   "feet": -0.4,
+   "water": true,
+   "ground": -2.62,
+   "seabed": -0.4,
+   "swim": false,
+   "depth": 0.28,
+   "sea": -0.12,
+   "hit": {
+    "y": -0.4,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "t": 1.1,
+   "along": 8,
+   "x": 2786,
+   "z": -660,
+   "feet": -0.4,
+   "water": true,
+   "ground": -2.62,
+   "seabed": -0.4,
+   "swim": false,
+   "depth": 0.28,
+   "sea": -0.12,
+   "hit": {
+    "y": -0.4,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "t": 1.5,
+   "along": 8,
+   "x": 2786,
+   "z": -660,
+   "feet": -0.4,
+   "water": true,
+   "ground": -2.62,
+   "seabed": -0.4,
+   "swim": false,
+   "depth": 0.28,
+   "sea": -0.12,
+   "hit": {
+    "y": -0.4,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "t": 2,
+   "along": 8,
+   "x": 2786,
+   "z": -660,
+   "feet": -0.4,
+   "water": true,
+   "ground": -2.62,
+   "seabed": -0.4,
+   "swim": false,
+   "depth": 0.28,
+   "sea": -0.12,
+   "hit": {
+    "y": -0.4,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "t": 2.5,
+   "along": 8,
+   "x": 2786,
+   "z": -660,
+   "feet": -0.4,
+   "water": true,
+   "ground": -2.62,
+   "seabed": -0.4,
+   "swim": false,
+   "depth": 0.28,
+   "sea": -0.12,
+   "hit": {
+    "y": -0.4,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "t": 2.9,
+   "along": 8,
+   "x": 2786,
+   "z": -660,
+   "feet": -0.4,
+   "water": true,
+   "ground": -2.62,
+   "seabed": -0.4,
+   "swim": false,
+   "depth": 0.28,
+   "sea": -0.12,
+   "hit": {
+    "y": -0.4,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "t": 3.3,
+   "along": 8,
+   "x": 2786,
+   "z": -660,
+   "feet": -0.4,
+   "water": true,
+   "ground": -2.62,
+   "seabed": -0.4,
+   "swim": false,
+   "depth": 0.28,
+   "sea": -0.12,
+   "hit": {
+    "y": -0.4,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "t": 4.1,
+   "along": 8,
+   "x": 2786,
+   "z": -660,
+   "feet": -0.4,
+   "water": true,
+   "ground": -2.62,
+   "seabed": -0.4,
+   "swim": false,
+   "depth": 0.28,
+   "sea": -0.12,
+   "hit": {
+    "y": -0.4,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "t": 4.5,
+   "along": 8,
+   "x": 2786,
+   "z": -660,
+   "feet": -0.4,
+   "water": true,
+   "ground": -2.62,
+   "seabed": -0.4,
+   "swim": false,
+   "depth": 0.28,
+   "sea": -0.12,
+   "hit": {
+    "y": -0.4,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "t": 5,
+   "along": 8,
+   "x": 2786,
+   "z": -660,
+   "feet": -0.4,
+   "water": true,
+   "ground": -2.62,
+   "seabed": -0.4,
+   "swim": false,
+   "depth": 0.28,
+   "sea": -0.12,
+   "hit": {
+    "y": -0.4,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "t": 5.4,
+   "along": 8,
+   "x": 2786,
+   "z": -660,
+   "feet": -0.4,
+   "water": true,
+   "ground": -2.62,
+   "seabed": -0.4,
+   "swim": false,
+   "depth": 0.28,
+   "sea": -0.12,
+   "hit": {
+    "y": -0.4,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "t": 5.9,
+   "along": 8,
+   "x": 2786,
+   "z": -660,
+   "feet": -0.4,
+   "water": true,
+   "ground": -2.62,
+   "seabed": -0.4,
+   "swim": false,
+   "depth": 0.28,
+   "sea": -0.12,
+   "hit": {
+    "y": -0.4,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "t": 6.4,
+   "along": 8,
+   "x": 2786,
+   "z": -660,
+   "feet": -0.4,
+   "water": true,
+   "ground": -2.62,
+   "seabed": -0.4,
+   "swim": false,
+   "depth": 0.28,
+   "sea": -0.12,
+   "hit": {
+    "y": -0.4,
+    "shape": 7,
+    "tag": null
+   }
+  }
+ ],
+ "shots": [
+  "docs/v2/shots/water-walk/w4c_0.jpg",
+  "docs/v2/shots/water-walk/w4c_1.jpg",
+  "docs/v2/shots/water-walk/w4c_2.jpg"
+ ],
+ "line": {
+  "r": 446,
+  "an": 1.5707963267948966,
+  "x": 2778,
+  "z": -660
+ },
+ "start": [
+  2786,
+  -660
+ ],
+ "profile": [
+  {
+   "s": -4,
+   "water": false,
+   "ground": 0,
+   "seabed": -0.35,
+   "terr": -0.02,
+   "surf": "grass_short",
+   "hit": {
+    "y": 0,
+    "shape": 6,
+    "tag": null
+   }
+  },
+  {
+   "s": -2,
+   "water": false,
+   "ground": 0,
+   "seabed": -0.35,
+   "terr": -0.1,
+   "surf": "concrete",
+   "hit": {
+    "y": 0,
+    "shape": 6,
+    "tag": null
+   }
+  },
+  {
+   "s": 0,
+   "water": true,
+   "ground": -1.92,
+   "seabed": -0.33,
+   "terr": -0.43,
+   "surf": "water",
+   "hit": {
+    "y": 0,
+    "shape": 6,
+    "tag": null
+   }
+  },
+  {
+   "s": 2,
+   "water": true,
+   "ground": -2.62,
+   "seabed": -0.34,
+   "terr": -0.43,
+   "surf": "water",
+   "hit": {
+    "y": -0.34,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "s": 4,
+   "water": true,
+   "ground": -2.62,
+   "seabed": -0.3,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -0.3,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "s": 6,
+   "water": true,
+   "ground": -2.62,
+   "seabed": -0.33,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -0.33,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "s": 8,
+   "water": true,
+   "ground": -2.62,
+   "seabed": -0.4,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -0.4,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "s": 10,
+   "water": true,
+   "ground": -3.45,
+   "seabed": -0.41,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -8,
+    "shape": 1,
+    "tag": null
+   }
+  },
+  {
+   "s": 12,
+   "water": true,
+   "ground": -3.45,
+   "seabed": -0.55,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -8,
+    "shape": 1,
+    "tag": null
+   }
+  },
+  {
+   "s": 14,
+   "water": true,
+   "ground": -3.45,
+   "seabed": -0.69,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -8,
+    "shape": 1,
+    "tag": null
+   }
+  },
+  {
+   "s": 16,
+   "water": true,
+   "ground": -3.45,
+   "seabed": -0.8,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -8,
+    "shape": 1,
+    "tag": null
+   }
+  },
+  {
+   "s": 18,
+   "water": true,
+   "ground": -3.45,
+   "seabed": -0.76,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -0.76,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "s": 20,
+   "water": true,
+   "ground": -3.45,
+   "seabed": -0.8,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -0.8,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "s": 22,
+   "water": true,
+   "ground": -4.29,
+   "seabed": -1.01,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -1.01,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "s": 24,
+   "water": true,
+   "ground": -4.29,
+   "seabed": -1.18,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -8,
+    "shape": 1,
+    "tag": null
+   }
+  },
+  {
+   "s": 26,
+   "water": true,
+   "ground": -4.29,
+   "seabed": -1.22,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -8,
+    "shape": 1,
+    "tag": null
+   }
+  },
+  {
+   "s": 28,
+   "water": true,
+   "ground": -4.29,
+   "seabed": -1.19,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -8,
+    "shape": 1,
+    "tag": null
+   }
+  },
+  {
+   "s": 30,
+   "water": true,
+   "ground": -5.12,
+   "seabed": -1.45,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -8,
+    "shape": 1,
+    "tag": null
+   }
+  },
+  {
+   "s": 32,
+   "water": true,
+   "ground": -5.12,
+   "seabed": -1.49,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -1.49,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "s": 34,
+   "water": true,
+   "ground": -5.12,
+   "seabed": -1.51,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -1.51,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "s": 36,
+   "water": true,
+   "ground": -5.12,
+   "seabed": -1.56,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -1.56,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "s": 38,
+   "water": true,
+   "ground": -5.12,
+   "seabed": -1.63,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -1.63,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "s": 40,
+   "water": true,
+   "ground": -5.12,
+   "seabed": -1.72,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -1.72,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "s": 42,
+   "water": true,
+   "ground": -5.12,
+   "seabed": -1.79,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -8,
+    "shape": 1,
+    "tag": null
+   }
+  },
+  {
+   "s": 44,
+   "water": true,
+   "ground": -5.12,
+   "seabed": -2.06,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -8,
+    "shape": 1,
+    "tag": null
+   }
+  },
+  {
+   "s": 46,
+   "water": true,
+   "ground": -5.12,
+   "seabed": -2.14,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -8,
+    "shape": 1,
+    "tag": null
+   }
+  },
+  {
+   "s": 48,
+   "water": true,
+   "ground": -5.12,
+   "seabed": -2.12,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -2.12,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "s": 50,
+   "water": true,
+   "ground": -5.12,
+   "seabed": -2.32,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -2.32,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "s": 52,
+   "water": true,
+   "ground": -5.12,
+   "seabed": -2.57,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -2.57,
+    "shape": 7,
+    "tag": null
+   }
+  },
+  {
+   "s": 54,
+   "water": true,
+   "ground": -5.12,
+   "seabed": -2.81,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -8,
+    "shape": 1,
+    "tag": null
+   }
+  },
+  {
+   "s": 56,
+   "water": true,
+   "ground": -5.12,
+   "seabed": -2.91,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -8,
+    "shape": 1,
+    "tag": null
+   }
+  },
+  {
+   "s": 58,
+   "water": true,
+   "ground": -5.12,
+   "seabed": -3.08,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -8,
+    "shape": 1,
+    "tag": null
+   }
+  },
+  {
+   "s": 60,
+   "water": true,
+   "ground": -5.12,
+   "seabed": -3.2,
+   "terr": -0.55,
+   "surf": "water",
+   "hit": {
+    "y": -8,
+    "shape": 1,
+    "tag": null
+   }
+  }
+ ],
+ "errors": [],
+ "waterWalk": 0,
+ "maxAlong": 8,
+ "swam": false
+}

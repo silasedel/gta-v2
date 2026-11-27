@@ -1,0 +1,773 @@
+{
+ "tag": "final1",
+ "weapons": {
+  "pistol": {
+   "info": {
+    "model": true,
+    "lib": "h7_service",
+    "hold": "pistol",
+    "verts": 319
+   },
+   "states": {
+    "idle": {
+     "state": "idle",
+     "clip": {},
+     "support": false,
+     "frames": 66
+    },
+    "walk": {
+     "state": "walk",
+     "clip": {},
+     "support": false,
+     "frames": 66
+    },
+    "run": {
+     "state": "run",
+     "clip": {},
+     "support": false,
+     "frames": 66
+    },
+    "aim": {
+     "state": "aim",
+     "clip": {},
+     "support": true,
+     "frames": 66
+    },
+    "walkAim": {
+     "state": "walkAim",
+     "clip": {},
+     "support": true,
+     "frames": 66
+    },
+    "aimTurn": {
+     "state": "aimTurn",
+     "clip": {},
+     "support": true,
+     "frames": 66
+    },
+    "fire": {
+     "state": "fire",
+     "clip": {},
+     "support": true,
+     "frames": 63
+    },
+    "reload": {
+     "state": "reload",
+     "clip": {},
+     "support": false,
+     "frames": 133
+    }
+   },
+   "worstClip": {},
+   "worstSupport": 0
+  },
+  "compactpistol": {
+   "info": {
+    "model": true,
+    "lib": "h1_compact",
+    "hold": "pistol",
+    "verts": 152
+   },
+   "states": {
+    "idle": {
+     "state": "idle",
+     "clip": {},
+     "support": false,
+     "frames": 66
+    },
+    "walk": {
+     "state": "walk",
+     "clip": {},
+     "support": false,
+     "frames": 66
+    },
+    "run": {
+     "state": "run",
+     "clip": {},
+     "support": false,
+     "frames": 66
+    },
+    "aim": {
+     "state": "aim",
+     "clip": {},
+     "support": true,
+     "frames": 66
+    },
+    "walkAim": {
+     "state": "walkAim",
+     "clip": {
+      "forearmR": 0.011
+     },
+     "support": true,
+     "frames": 66
+    },
+    "aimTurn": {
+     "state": "aimTurn",
+     "clip": {
+      "forearmR": 0.012
+     },
+     "support": true,
+     "frames": 67
+    },
+    "fire": {
+     "state": "fire",
+     "clip": {},
+     "support": true,
+     "frames": 66
+    },
+    "reload": {
+     "state": "reload",
+     "clip": {
+      "forearmL": 0.002
+     },
+     "support": false,
+     "frames": 133
+    }
+   },
+   "worstClip": {
+    "forearmR": 0.012,
+    "forearmL": 0.002
+   },
+   "worstSupport": 0
+  },
+  "slimpistol": {
+   "info": {
+    "model": true,
+    "lib": "h2_slim",
+    "hold": "pistol",
+    "verts": 151
+   },
+   "states": {
+    "idle": {
+     "state": "idle",
+     "clip": {},
+     "support": false,
+     "frames": 67
+    },
+    "walk": {
+     "state": "walk",
+     "clip": {},
+     "support": false,
+     "frames": 66
+    },
+    "run": {
+     "state": "run",
+     "clip": {},
+     "support": false,
+     "frames": 67
+    },
+    "aim": {
+     "state": "aim",
+     "clip": {},
+     "support": true,
+     "frames": 66
+    },
+    "walkAim": {
+     "state": "walkAim",
+     "clip": {},
+     "support": true,
+     "frames": 66
+    },
+    "aimTurn": {
+     "state": "aimTurn",
+     "clip": {},
+     "support": true,
+     "frames": 66
+    },
+    "fire": {
+     "state": "fire",
+     "clip": {},
+     "support": true,
+     "frames": 67
+    },
+    "reload": {
+     "state": "reload",
+     "clip": {},
+     "support": false,
+     "frames": 133
+    }
+   },
+   "worstClip": {},
+   "worstSupport": 0
+  },
+  "snspistol": {
+   "info": {
+    "model": true,
+    "lib": "h4_compact",
+    "hold": "pistol",
+    "verts": 307
+   },
+   "states": {
+    "idle": {
+     "state": "idle",
+     "clip": {},
+     "support": false,
+     "frames": 67
+    },
+    "walk": {
+     "state": "walk",
+     "clip": {
+      "forearmR": 0.022
+     },
+     "support": false,
+     "frames": 66
+    },
+    "run": {
+     "state": "run",
+     "clip": {
+      "forearmR": 0.016
+     },
+     "support": false,
+     "frames": 66
+    },
+    "aim": {
+     "state": "aim",
+     "clip": {},
+     "support": true,
+     "frames": 66
+    },
+    "walkAim": {
+     "state": "walkAim",
+     "clip": {
+      "forearmR": 0.001
+     },
+     "support": true,
+     "frames": 66
+    },
+    "aimTurn": {
+     "state": "aimTurn",
+     "clip": {
+      "forearmR": 0.002
+     },
+     "support": true,
+     "frames": 67
+    },
+    "fire": {
+     "state": "fire",
+     "clip": {},
+     "support": true,
+     "frames": 54
+    },
+    "reload": {
+     "state": "reload",
+     "clip": {},
+     "support": false,
+     "frames": 133
+    }
+   },
+   "worstClip": {
+    "forearmR": 0.022
+   },
+   "worstSupport": 0
+  },
+  "chromepistol": {
+   "info": {
+    "model": true,
+    "lib": "h3_chrome",
+    "hold": "pistol",
+    "verts": 311
+   },
+   "states": {
+    "idle": {
+     "state": "idle",
+     "clip": {},
+     "support": false,
+     "frames": 67
+    },
+    "walk": {
+     "state": "walk",
+     "clip": {},
+     "support": false,
+     "frames": 67
+    },
+    "run": {
+     "state": "run",
+     "clip": {},
+     "support": false,
+     "frames": 66
+    },
+    "aim": {
+     "state": "aim",
+     "clip": {},
+     "support": true,
+     "frames": 66
+    },
+    "walkAim": {
+     "state": "walkAim",
+     "clip": {
+      "forearmR": 0.01
+     },
+     "support": true,
+     "frames": 66
+    },
+    "aimTurn": {
+     "state": "aimTurn",
+     "clip": {
+      "forearmR": 0.012
+     },
+     "support": true,
+     "frames": 67
+    },
+    "fire": {
+     "state": "fire",
+     "clip": {},
+     "support": true,
+     "frames": 66
+    },
+    "reload": {
+     "state": "reload",
+     "clip": {
+      "forearmL": 0.002
+     },
+     "support": false,
+     "frames": 133
+    }
+   },
+   "worstClip": {
+    "forearmR": 0.012,
+    "forearmL": 0.002
+   },
+   "worstSupport": 0
+  },
+  "tacpistol": {
+   "info": {
+    "model": true,
+    "lib": "h5_grey",
+    "hold": "pistol",
+    "verts": 151
+   },
+   "states": {
+    "idle": {
+     "state": "idle",
+     "clip": {},
+     "support": false,
+     "frames": 66
+    },
+    "walk": {
+     "state": "walk",
+     "clip": {},
+     "support": false,
+     "frames": 66
+    },
+    "run": {
+     "state": "run",
+     "clip": {},
+     "support": false,
+     "frames": 66
+    },
+    "aim": {
+     "state": "aim",
+     "clip": {},
+     "support": true,
+     "frames": 66
+    },
+    "walkAim": {
+     "state": "walkAim",
+     "clip": {},
+     "support": true,
+     "frames": 66
+    },
+    "aimTurn": {
+     "state": "aimTurn",
+     "clip": {},
+     "support": true,
+     "frames": 66
+    },
+    "fire": {
+     "state": "fire",
+     "clip": {},
+     "support": true,
+     "frames": 66
+    },
+    "reload": {
+     "state": "reload",
+     "clip": {},
+     "support": false,
+     "frames": 133
+    }
+   },
+   "worstClip": {},
+   "worstSupport": 0
+  },
+  "heavypistol": {
+   "info": {
+    "model": true,
+    "lib": "h6_heavy",
+    "hold": "pistol",
+    "verts": 622
+   },
+   "states": {
+    "idle": {
+     "state": "idle",
+     "clip": {},
+     "support": false,
+     "frames": 67
+    },
+    "walk": {
+     "state": "walk",
+     "clip": {
+      "forearmR": 0.027
+     },
+     "support": false,
+     "frames": 66
+    },
+    "run": {
+     "state": "run",
+     "clip": {},
+     "support": false,
+     "frames": 66
+    },
+    "aim": {
+     "state": "aim",
+     "clip": {},
+     "support": true,
+     "frames": 66
+    },
+    "walkAim": {
+     "state": "walkAim",
+     "clip": {
+      "forearmR": 0.009
+     },
+     "support": true,
+     "frames": 66
+    },
+    "aimTurn": {
+     "state": "aimTurn",
+     "clip": {
+      "forearmR": 0.01
+     },
+     "support": true,
+     "frames": 66
+    },
+    "fire": {
+     "state": "fire",
+     "clip": {},
+     "support": true,
+     "frames": 66
+    },
+    "reload": {
+     "state": "reload",
+     "clip": {},
+     "support": false,
+     "frames": 132
+    }
+   },
+   "worstClip": {
+    "forearmR": 0.027
+   },
+   "worstSupport": 0
+  },
+  "revolver": {
+   "info": {
+    "model": true,
+    "hold": "pistol",
+    "verts": 1938
+   },
+   "states": {
+    "idle": {
+     "state": "idle",
+     "clip": {},
+     "support": false,
+     "frames": 67
+    },
+    "walk": {
+     "state": "walk",
+     "clip": {},
+     "support": false,
+     "frames": 66
+    },
+    "run": {
+     "state": "run",
+     "clip": {},
+     "support": false,
+     "frames": 66
+    },
+    "aim": {
+     "state": "aim",
+     "clip": {},
+     "support": true,
+     "frames": 66
+    },
+    "walkAim": {
+     "state": "walkAim",
+     "clip": {},
+     "support": true,
+     "frames": 66
+    },
+    "aimTurn": {
+     "state": "aimTurn",
+     "clip": {},
+     "support": true,
+     "frames": 67
+    },
+    "fire": {
+     "state": "fire",
+     "clip": {},
+     "support": true,
+     "frames": 15
+    },
+    "reload": {
+     "state": "reload",
+     "clip": {},
+     "support": false,
+     "frames": 132
+    }
+   },
+   "worstClip": {},
+   "worstSupport": 0
+  },
+  "microsmg": {
+   "info": {
+    "model": true,
+    "lib": "smg2",
+    "hold": "pistol",
+    "verts": 151
+   },
+   "states": {
+    "idle": {
+     "state": "idle",
+     "clip": {},
+     "support": false,
+     "frames": 66
+    },
+    "walk": {
+     "state": "walk",
+     "clip": {
+      "upperArmR": 0.06,
+      "forearmR": 0.006,
+      "torso": 0.017
+     },
+     "support": false,
+     "frames": 66
+    },
+    "run": {
+     "state": "run",
+     "clip": {
+      "torso": 0.015,
+      "upperArmR": 0.005,
+      "forearmR": 0.006
+     },
+     "support": false,
+     "frames": 67
+    },
+    "aim": {
+     "state": "aim",
+     "clip": {},
+     "support": true,
+     "frames": 66,
+     "supportErr": 0.316
+    },
+    "walkAim": {
+     "state": "walkAim",
+     "clip": {
+      "torso": 0.027,
+      "head": 0.022,
+      "forearmR": 0
+     },
+     "support": true,
+     "frames": 66,
+     "supportErr": 0.313
+    },
+    "aimTurn": {
+     "state": "aimTurn",
+     "clip": {
+      "forearmR": 0.004
+     },
+     "support": true,
+     "frames": 67,
+     "supportErr": 0.282
+    },
+    "fire": {
+     "state": "fire",
+     "clip": {},
+     "support": true,
+     "frames": 58,
+     "supportErr": 0.128
+    },
+    "auto": {
+     "state": "auto",
+     "clip": {},
+     "support": true,
+     "frames": 66,
+     "supportErr": 0.125
+    },
+    "reload": {
+     "state": "reload",
+     "clip": {
+      "torso": 0.068
+     },
+     "support": false,
+     "frames": 132
+    }
+   },
+   "worstClip": {
+    "upperArmR": 0.06,
+    "forearmR": 0.006,
+    "torso": 0.068,
+    "head": 0.022
+   },
+   "worstSupport": 0.316
+  },
+  "smg": {
+   "info": {
+    "model": true,
+    "lib": "smg1",
+    "hold": "pistol",
+    "verts": 152
+   },
+   "states": {
+    "idle": {
+     "state": "idle",
+     "clip": {},
+     "support": false,
+     "frames": 66
+    },
+    "walk": {
+     "state": "walk",
+     "clip": {},
+     "support": false,
+     "frames": 67
+    },
+    "run": {
+     "state": "run",
+     "clip": {},
+     "support": false,
+     "frames": 67
+    },
+    "aim": {
+     "state": "aim",
+     "clip": {},
+     "support": true,
+     "frames": 66,
+     "supportErr": 0.131
+    },
+    "walkAim": {
+     "state": "walkAim",
+     "clip": {},
+     "support": true,
+     "frames": 67,
+     "supportErr": 0.299
+    },
+    "aimTurn": {
+     "state": "aimTurn",
+     "clip": {},
+     "support": true,
+     "frames": 67,
+     "supportErr": 0.252
+    },
+    "fire": {
+     "state": "fire",
+     "clip": {},
+     "support": true,
+     "frames": 66,
+     "supportErr": 0.099
+    },
+    "auto": {
+     "state": "auto",
+     "clip": {},
+     "support": true,
+     "frames": 66,
+     "supportErr": 0.1
+    },
+    "reload": {
+     "state": "reload",
+     "clip": {},
+     "support": false,
+     "frames": 132
+    }
+   },
+   "worstClip": {},
+   "worstSupport": 0.299
+  },
+  "knife": {
+   "info": {
+    "model": true,
+    "hold": "melee",
+    "verts": 666
+   },
+   "states": {
+    "idle": {
+     "state": "idle",
+     "clip": {},
+     "support": false,
+     "frames": 67
+    },
+    "walk": {
+     "state": "walk",
+     "clip": {},
+     "support": false,
+     "frames": 67
+    },
+    "run": {
+     "state": "run",
+     "clip": {},
+     "support": false,
+     "frames": 66
+    }
+   },
+   "worstClip": {},
+   "worstSupport": 0
+  },
+  "bat": {
+   "info": {
+    "model": true,
+    "lib": "bat2_tape",
+    "hold": "melee",
+    "verts": 167
+   },
+   "states": {
+    "idle": {
+     "state": "idle",
+     "clip": {},
+     "support": false,
+     "frames": 67
+    },
+    "walk": {
+     "state": "walk",
+     "clip": {},
+     "support": false,
+     "frames": 67
+    },
+    "run": {
+     "state": "run",
+     "clip": {},
+     "support": false,
+     "frames": 66
+    }
+   },
+   "worstClip": {},
+   "worstSupport": 0
+  },
+  "nailbat": {
+   "info": {
+    "model": true,
+    "lib": "bat4_nails",
+    "hold": "melee",
+    "verts": 304
+   },
+   "states": {
+    "idle": {
+     "state": "idle",
+     "clip": {},
+     "support": false,
+     "frames": 67
+    },
+    "walk": {
+     "state": "walk",
+     "clip": {},
+     "support": false,
+     "frames": 66
+    },
+    "run": {
+     "state": "run",
+     "clip": {},
+     "support": false,
+     "frames": 66
+    }
+   },
+   "worstClip": {},
+   "worstSupport": 0
+  }
+ },
+ "consoleErrors": []
+}

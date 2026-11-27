@@ -1,0 +1,15 @@
+{
+  "set": "t8",
+  "when": "2026-11-17T08:58:16.358Z",
+  "log": {
+    "helpers:eval": "helpers3 ok",
+    "deck11:eval": 1,
+    "lot0_18:eval": "{\"owner\":\"house:keys:pp_yellow\",\"items\":[[\"mailbox_post\",-837.6,4834.9,0],[\"cart\",-837.3,4838.7,5],[\"cart\",-837.3,4839.7,6]]}",
+    "lot1_11:eval": "{\"owner\":\"house:keys:pp_blue\",\"items\":[[\"mailbox_post\",-850.5,4801.7,5],[\"bin_wheel\",-851.8,4798.2,1],[\"cart\",-852.1,4797.1,8]]}",
+    "lot2_11:eval": "{\"owner\":\"house:map:13039\",\"items\":[[\"mailbox_post\",-860.6,4784,0]]}",
+    "street_air:eval": 1
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

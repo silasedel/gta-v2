@@ -1,0 +1,18 @@
+{
+  "set": "r2k25ro",
+  "when": "2026-11-17T20:29:28.209Z",
+  "shots": {
+    "rolloff": {
+      "avgMs": 55.82,
+      "p95Ms": 106.5,
+      "calls": 862,
+      "tris": 9192366
+    },
+    "rolloffTop": {
+      "avgMs": 53.5,
+      "p95Ms": 77.7,
+      "calls": 705,
+      "tris": 8834254
+    }
+  }
+}

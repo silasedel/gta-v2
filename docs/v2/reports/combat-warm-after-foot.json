@@ -1,0 +1,2892 @@
+{
+ "when": "2026-11-26T06:51:41.354Z",
+ "args": {
+  "port": "5220",
+  "fire": "90",
+  "mode": "foot",
+  "prod": true,
+  "tag": "after-foot"
+ },
+ "counts": [
+  {
+   "programs": 1037,
+   "textures": 1270,
+   "geometries": 1316,
+   "heapMB": 4987,
+   "maxms": 483,
+   "over100": 47,
+   "newProgs": 142,
+   "inPlane": false,
+   "weapon": "pistol",
+   "crewAlive": 3,
+   "gore": {
+    "wounds": 0,
+    "patched": 0,
+    "warmed": 0
+   },
+   "gate": {
+    "queued": 40,
+    "variants": 39
+   },
+   "texDrop": {
+    "drops": 432,
+    "reloads": 0,
+    "canvasDrops": 65,
+    "combatSkips": 16
+   },
+   "phase": "settled",
+   "t": 78
+  },
+  {
+   "programs": 1037,
+   "textures": 1257,
+   "geometries": 1350,
+   "heapMB": 5149,
+   "maxms": 67,
+   "over100": 0,
+   "newProgs": 142,
+   "inPlane": false,
+   "weapon": "microsmg",
+   "crewAlive": 3,
+   "gore": {
+    "wounds": 0,
+    "patched": 0,
+    "warmed": 0
+   },
+   "gate": {
+    "queued": 40,
+    "variants": 39
+   },
+   "texDrop": {
+    "drops": 559,
+    "reloads": 0,
+    "canvasDrops": 73,
+    "combatSkips": 16
+   },
+   "phase": "boarded",
+   "t": 86
+  },
+  {
+   "programs": 1059,
+   "textures": 1340,
+   "geometries": 1655,
+   "heapMB": 5064,
+   "maxms": 67,
+   "over100": 0,
+   "newProgs": 164,
+   "inPlane": false,
+   "weapon": "microsmg",
+   "crewAlive": 0,
+   "gore": {
+    "wounds": 26,
+    "patched": 3,
+    "warmed": 3
+   },
+   "gate": {
+    "queued": 45,
+    "variants": 44
+   },
+   "texDrop": {
+    "drops": 559,
+    "reloads": 0,
+    "canvasDrops": 73,
+    "combatSkips": 31
+   },
+   "phase": "fire",
+   "t": 101
+  },
+  {
+   "programs": 1086,
+   "textures": 1342,
+   "geometries": 1663,
+   "heapMB": 4458,
+   "maxms": 67,
+   "over100": 0,
+   "newProgs": 191,
+   "inPlane": false,
+   "weapon": "microsmg",
+   "crewAlive": 0,
+   "gore": {
+    "wounds": 26,
+    "patched": 3,
+    "warmed": 3
+   },
+   "gate": {
+    "queued": 45,
+    "variants": 44
+   },
+   "texDrop": {
+    "drops": 559,
+    "reloads": 0,
+    "canvasDrops": 73,
+    "combatSkips": 46
+   },
+   "phase": "fire",
+   "t": 116
+  },
+  {
+   "programs": 1096,
+   "textures": 1342,
+   "geometries": 1665,
+   "heapMB": 4496,
+   "maxms": 67,
+   "over100": 0,
+   "newProgs": 201,
+   "inPlane": false,
+   "weapon": "microsmg",
+   "crewAlive": 0,
+   "gore": {
+    "wounds": 26,
+    "patched": 3,
+    "warmed": 3
+   },
+   "gate": {
+    "queued": 45,
+    "variants": 44
+   },
+   "texDrop": {
+    "drops": 559,
+    "reloads": 0,
+    "canvasDrops": 73,
+    "combatSkips": 61
+   },
+   "phase": "fire",
+   "t": 131
+  },
+  {
+   "programs": 1093,
+   "textures": 1342,
+   "geometries": 1506,
+   "heapMB": 3137,
+   "maxms": 67,
+   "over100": 0,
+   "newProgs": 201,
+   "inPlane": false,
+   "weapon": "microsmg",
+   "crewAlive": 0,
+   "gore": {
+    "wounds": 26,
+    "patched": 3,
+    "warmed": 3
+   },
+   "gate": {
+    "queued": 45,
+    "variants": 44
+   },
+   "texDrop": {
+    "drops": 559,
+    "reloads": 0,
+    "canvasDrops": 73,
+    "combatSkips": 76
+   },
+   "phase": "fire",
+   "t": 146
+  },
+  {
+   "programs": 1077,
+   "textures": 1343,
+   "geometries": 1502,
+   "heapMB": 3075,
+   "maxms": 67,
+   "over100": 0,
+   "newProgs": 201,
+   "inPlane": false,
+   "weapon": "microsmg",
+   "crewAlive": 0,
+   "gore": {
+    "wounds": 26,
+    "patched": 3,
+    "warmed": 3
+   },
+   "gate": {
+    "queued": 45,
+    "variants": 44
+   },
+   "texDrop": {
+    "drops": 559,
+    "reloads": 0,
+    "canvasDrops": 73,
+    "combatSkips": 91
+   },
+   "phase": "fire",
+   "t": 161
+  },
+  {
+   "programs": 1077,
+   "textures": 1344,
+   "geometries": 1503,
+   "heapMB": 3102,
+   "maxms": 67,
+   "over100": 0,
+   "newProgs": 201,
+   "inPlane": false,
+   "weapon": "microsmg",
+   "crewAlive": 0,
+   "gore": {
+    "wounds": 26,
+    "patched": 3,
+    "warmed": 3
+   },
+   "gate": {
+    "queued": 45,
+    "variants": 44
+   },
+   "texDrop": {
+    "drops": 559,
+    "reloads": 0,
+    "canvasDrops": 73,
+    "combatSkips": 106
+   },
+   "phase": "fire",
+   "t": 176
+  }
+ ],
+ "crashed": false,
+ "bootPrograms": 872,
+ "warmup": "{\"guns\":22,\"shot\":true,\"effects\":true,\"car\":true,\"restoredAt\":51529.10000002384,\"errors\":[]}",
+ "combatWarm": "null",
+ "board": "ok foot false",
+ "settleFrames": {
+  "n": 686,
+  "max": 483.40000000000146,
+  "over50": 106,
+  "over100": 47,
+  "over250": 1,
+  "over1000": 0,
+  "long": [
+   {
+    "ms": 483,
+    "t": -0.1,
+    "phase": "title"
+   },
+   {
+    "ms": 150,
+    "t": 0,
+    "phase": "title"
+   },
+   {
+    "ms": 183,
+    "t": 0.3,
+    "phase": "title"
+   },
+   {
+    "ms": 183,
+    "t": 0.5,
+    "phase": "title"
+   },
+   {
+    "ms": 233,
+    "t": 0.7,
+    "phase": "title"
+   },
+   {
+    "ms": 167,
+    "t": 0.9,
+    "phase": "title"
+   },
+   {
+    "ms": 217,
+    "t": 1.2,
+    "phase": "title"
+   },
+   {
+    "ms": 167,
+    "t": 1.3,
+    "phase": "title"
+   },
+   {
+    "ms": 183,
+    "t": 1.5,
+    "phase": "title"
+   },
+   {
+    "ms": 133,
+    "t": 1.6,
+    "phase": "title"
+   },
+   {
+    "ms": 133,
+    "t": 1.8,
+    "phase": "title"
+   },
+   {
+    "ms": 133,
+    "t": 1.9,
+    "phase": "title"
+   },
+   {
+    "ms": 150,
+    "t": 2.2,
+    "phase": "title"
+   },
+   {
+    "ms": 233,
+    "t": 2.4,
+    "phase": "title"
+   },
+   {
+    "ms": 133,
+    "t": 3.3,
+    "phase": "title"
+   },
+   {
+    "ms": 133,
+    "t": 3.8,
+    "phase": "story"
+   },
+   {
+    "ms": 133,
+    "t": 4.1,
+    "phase": "story"
+   },
+   {
+    "ms": 117,
+    "t": 4.2,
+    "phase": "story"
+   },
+   {
+    "ms": 250,
+    "t": 4.4,
+    "phase": "story"
+   },
+   {
+    "ms": 100,
+    "t": 4.7,
+    "phase": "story"
+   },
+   {
+    "ms": 100,
+    "t": 5.1,
+    "phase": "story"
+   },
+   {
+    "ms": 150,
+    "t": 5.3,
+    "phase": "story"
+   },
+   {
+    "ms": 133,
+    "t": 5.4,
+    "phase": "story"
+   },
+   {
+    "ms": 167,
+    "t": 6,
+    "phase": "story"
+   },
+   {
+    "ms": 183,
+    "t": 6.2,
+    "phase": "story"
+   },
+   {
+    "ms": 133,
+    "t": 6.3,
+    "phase": "story"
+   },
+   {
+    "ms": 200,
+    "t": 7.9,
+    "phase": "story"
+   },
+   {
+    "ms": 183,
+    "t": 8.3,
+    "phase": "story"
+   },
+   {
+    "ms": 167,
+    "t": 8.4,
+    "phase": "story"
+   },
+   {
+    "ms": 233,
+    "t": 11.6,
+    "phase": "story"
+   },
+   {
+    "ms": 150,
+    "t": 12.4,
+    "phase": "story"
+   },
+   {
+    "ms": 117,
+    "t": 12.5,
+    "phase": "story"
+   },
+   {
+    "ms": 133,
+    "t": 12.7,
+    "phase": "story"
+   },
+   {
+    "ms": 117,
+    "t": 12.8,
+    "phase": "story"
+   },
+   {
+    "ms": 133,
+    "t": 12.9,
+    "phase": "story"
+   },
+   {
+    "ms": 117,
+    "t": 13,
+    "phase": "story"
+   },
+   {
+    "ms": 117,
+    "t": 13.2,
+    "phase": "story"
+   },
+   {
+    "ms": 117,
+    "t": 13.3,
+    "phase": "story"
+   },
+   {
+    "ms": 117,
+    "t": 13.4,
+    "phase": "story"
+   },
+   {
+    "ms": 133,
+    "t": 13.5,
+    "phase": "story"
+   },
+   {
+    "ms": 133,
+    "t": 13.7,
+    "phase": "story"
+   },
+   {
+    "ms": 117,
+    "t": 13.9,
+    "phase": "story"
+   },
+   {
+    "ms": 150,
+    "t": 15.6,
+    "phase": "story"
+   },
+   {
+    "ms": 117,
+    "t": 16.7,
+    "phase": "story"
+   },
+   {
+    "ms": 117,
+    "t": 22.7,
+    "phase": "story"
+   },
+   {
+    "ms": 133,
+    "t": 22.8,
+    "phase": "story"
+   },
+   {
+    "ms": 117,
+    "t": 22.9,
+    "phase": "story"
+   }
+  ]
+ },
+ "fightFrames": {
+  "n": 5176,
+  "max": 66.69999999999709,
+  "over50": 4,
+  "over100": 0,
+  "over250": 0,
+  "over1000": 0,
+  "long": []
+ },
+ "progs": [
+  {
+   "diff": null,
+   "t": 0.1,
+   "phase": "title",
+   "name": "Black metal",
+   "kind": "physical,STANDARD",
+   "tail": ",,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,161,134147,srgb,nh:plain:i",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 0.1,
+   "phase": "title",
+   "name": "Wicker chair",
+   "kind": "physical,STANDARD",
+   "tail": ",,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,161,134147,srgb,nh:plain:i",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 1.1,
+   "phase": "title",
+   "name": "Metal",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,7,0,0,0,161,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16)"
+  },
+  {
+   "diff": null,
+   "t": 1.1,
+   "phase": "title",
+   "name": "Woods",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,7,0,0,0,161,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16)"
+  },
+  {
+   "diff": null,
+   "t": 1.1,
+   "phase": "title",
+   "name": "Planter Square",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,7,0,0,0,161,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 1.7,
+   "phase": "title",
+   "name": "fern_0",
+   "kind": "physical,STANDARD",
+   "tail": "3,0,0,0,0,2,0,0,0,0,1059,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": [
+    [
+     52,
+     "nhPlant",
+     "nhPlant|gm20"
+    ]
+   ],
+   "t": 1.8,
+   "phase": "title",
+   "name": "?",
+   "kind": "depth,highp",
+   "tail": ",6,4,0,1,0,3,0,0,0,0,2,0,0,0,3201,7,142336,srgb,nhPlant|gm20",
+   "inFrame": true,
+   "at": "r.renderBufferDirect (render/emptySkip.v2.js:36:17) < r.renderBufferDirect (perf/shaderGate.v2.js:205:17) < r.renderBufferDirect (render/gpuJanitor.v2.js:138:17)"
+  },
+  {
+   "diff": [
+    [
+     52,
+     "nhPlantT",
+     "nhPlantT|gm20"
+    ]
+   ],
+   "t": 1.8,
+   "phase": "title",
+   "name": "?",
+   "kind": "depth,highp",
+   "tail": ",0,1,0,3,0,0,0,0,2,0,0,0,3201,1031,142336,srgb,nhPlantT|gm20",
+   "inFrame": true,
+   "at": "r.renderBufferDirect (render/emptySkip.v2.js:36:17) < r.renderBufferDirect (perf/shaderGate.v2.js:205:17) < r.renderBufferDirect (render/gpuJanitor.v2.js:138:17)"
+  },
+  {
+   "diff": null,
+   "t": 1.9,
+   "phase": "title",
+   "name": "tropical_shrub_0",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,0,0,0,0,163,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 2,
+   "phase": "title",
+   "name": "house:chain",
+   "kind": "physical,STANDARD",
+   "tail": "MAIN + '#include <project_vertex>',\n        );\n    }|lotHide",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 2,
+   "phase": "title",
+   "name": "GB_Trailer",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,0,0,0,0,161,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 2,
+   "phase": "title",
+   "name": "material02",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,7,0,0,0,33,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": ""
+  },
+  {
+   "diff": null,
+   "t": 2,
+   "phase": "title",
+   "name": "LiveryTail",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,7,0,0,0,33,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": ""
+  },
+  {
+   "diff": null,
+   "t": 2,
+   "phase": "title",
+   "name": "?",
+   "kind": "93,94",
+   "tail": ",1,0,3,0,0,0,0,2,0,0,0,0,1,1025,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 2,
+   "phase": "title",
+   "name": "Part 01",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,39,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 2.4,
+   "phase": "title",
+   "name": "head",
+   "kind": "physical,STANDARD",
+   "tail": ",4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,1059,134147,srgb,gull-hover",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 2.5,
+   "phase": "title",
+   "name": "Part 01",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,0,0,0,0,167,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 2.5,
+   "phase": "title",
+   "name": "Rock Moss Set 01",
+   "kind": "physical,STANDARD",
+   "tail": "6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,167,134147,srgb,keys:limestone",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": [
+    [
+     3,
+     "srgb",
+     "srgb-linear"
+    ]
+   ],
+   "t": 2.5,
+   "phase": "title",
+   "name": "?",
+   "kind": "93,94",
+   "tail": ",1,0,3,0,0,0,0,2,0,0,0,0,1,1025,srgb,onBeforeCompile() {\n  }",
+   "inFrame": true,
+   "at": "r.renderBufferDirect (render/emptySkip.v2.js:36:17) < r.renderBufferDirect (perf/shaderGate.v2.js:205:17) < r.renderBufferDirect (render/gpuJanitor.v2.js:138:17)"
+  },
+  {
+   "diff": null,
+   "t": 2.8,
+   "phase": "title",
+   "name": "sink_steel",
+   "kind": "physical,STANDARD",
+   "tail": ",,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,161,134147,srgb,nh:plain:i",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 3.5,
+   "phase": "story",
+   "name": "skinS",
+   "kind": "physical,STANDARD",
+   "tail": "3,0,0,0,0,2,0,0,0,0,6177,134179,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": [
+    [
+     50,
+     "2048",
+     "133120"
+    ]
+   ],
+   "t": 4.2,
+   "phase": "story",
+   "name": "?",
+   "kind": "basic,highp",
+   "tail": ",0,0,0,0,0,0,2,0,0,0,0,1,133120,srgb,onBeforeCompile() {\n  }",
+   "inFrame": true,
+   "at": "r.renderBufferDirect (render/emptySkip.v2.js:36:17) < r.renderBufferDirect (perf/shaderGate.v2.js:205:17) < r.renderBufferDirect (render/gpuJanitor.v2.js:138:17)"
+  },
+  {
+   "diff": [
+    [
+     49,
+     "1",
+     "2049"
+    ]
+   ],
+   "t": 4.2,
+   "phase": "story",
+   "name": "?",
+   "kind": "basic,highp",
+   "tail": "0,0,0,0,0,2,0,0,0,0,2049,133120,srgb,onBeforeCompile() {\n  }",
+   "inFrame": true,
+   "at": "r.renderBufferDirect (render/emptySkip.v2.js:36:17) < r.renderBufferDirect (perf/shaderGate.v2.js:205:17) < r.renderBufferDirect (render/gpuJanitor.v2.js:138:17)"
+  },
+  {
+   "diff": null,
+   "t": 4.2,
+   "phase": "story",
+   "name": "SouthlineSunShaftsMarch",
+   "kind": "58,95",
+   "tail": ",0,0,0,0,0,0,2,0,0,0,0,1,131072,srgb,onBeforeCompile() {\n  }",
+   "inFrame": true,
+   "at": "r.renderBufferDirect (render/emptySkip.v2.js:36:17) < r.renderBufferDirect (perf/shaderGate.v2.js:205:17) < r.renderBufferDirect (render/gpuJanitor.v2.js:138:17)"
+  },
+  {
+   "diff": null,
+   "t": 4.2,
+   "phase": "story",
+   "name": "SouthlineSunShafts",
+   "kind": "62,95",
+   "tail": ",0,0,0,0,0,0,2,0,0,0,0,1,131072,srgb,onBeforeCompile() {\n  }",
+   "inFrame": true,
+   "at": "r.renderBufferDirect (render/emptySkip.v2.js:36:17) < r.renderBufferDirect (perf/shaderGate.v2.js:205:17) < r.renderBufferDirect (render/gpuJanitor.v2.js:138:17)"
+  },
+  {
+   "diff": null,
+   "t": 4.6,
+   "phase": "story",
+   "name": "gladesWater",
+   "kind": "physical,STANDARD",
+   "tail": ",6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,6305,1027,srgb,r2water-glades",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 4.7,
+   "phase": "story",
+   "name": "terrain",
+   "kind": "physical,STANDARD",
+   "tail": ",0,3,0,0,0,0,2,7,0,0,0,33,132099,srgb,ps-ground2-near|gmedge",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 4.9,
+   "phase": "story",
+   "name": "Livery",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,7,0,0,0,161,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": ""
+  },
+  {
+   "diff": null,
+   "t": 4.9,
+   "phase": "story",
+   "name": "Window",
+   "kind": "physical,STANDARD",
+   "tail": "1,0,3,0,0,0,0,2,7,0,0,0,33,3075,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": ""
+  },
+  {
+   "diff": null,
+   "t": 4.9,
+   "phase": "story",
+   "name": "Lav",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,7,0,0,0,33,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": ""
+  },
+  {
+   "diff": null,
+   "t": 5.1,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,7,0,0,0,161,132099,srgb,airport-pave-forecourt",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 5.1,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": "0,1,0,3,0,0,0,0,2,7,0,0,0,161,132099,srgb,airport-pave-apron",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 5.1,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": ",0,3,0,0,0,0,2,7,0,0,0,161,132099,srgb,airport-pave-shoulder",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 5.1,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": "1,0,3,0,0,0,0,2,7,0,0,0,161,132099,srgb,airport-pave-taxiway",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 5.2,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": "0,1,0,3,0,0,0,0,2,7,0,0,0,161,132099,srgb,airport-pave-blast",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 5.2,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": ",1,0,3,0,0,0,0,2,7,0,0,0,161,132099,srgb,airport-pave-runway",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 5.3,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": "4,6,4,0,1,0,3,0,0,0,0,2,7,0,0,0,33,132099,srgb,airport-paint",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 5.3,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": "1,0,3,0,0,0,0,2,7,0,0,0,1057,132099,srgb,airport-paint-glyph",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 5.4,
+   "phase": "story",
+   "name": "Glass",
+   "kind": "physical,STANDARD",
+   "tail": "3,0,0,0,0,2,0,0,0,0,1185,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 5.4,
+   "phase": "story",
+   "name": "?",
+   "kind": "96,97",
+   "tail": ",1,0,3,0,0,0,0,2,0,0,0,0,1,1025,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 5.4,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,7,0,0,0,35,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 5.4,
+   "phase": "story",
+   "name": "?",
+   "kind": "62,98",
+   "tail": ",1,0,3,0,0,0,0,2,0,0,0,0,1,1025,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 5.4,
+   "phase": "story",
+   "name": "terrain-lod",
+   "kind": "physical,STANDARD",
+   "tail": "3,0,0,0,0,2,7,0,0,0,524321,132099,srgb,ps-ground2-lod|gmedge",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 5.5,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,33,132131,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 5.6,
+   "phase": "story",
+   "name": "tv_table",
+   "kind": "physical,STANDARD",
+   "tail": "0,,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,33,134147,srgb,nh:plain:i",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 5.6,
+   "phase": "story",
+   "name": "coffee_table",
+   "kind": "physical,STANDARD",
+   "tail": "0,,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,33,134147,srgb,nh:plain:i",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 5.6,
+   "phase": "story",
+   "name": "gl7SwampFilm",
+   "kind": "physical,STANDARD",
+   "tail": ",6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,6305,1027,srgb,gl7-swamp-film",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": [
+    [
+     3,
+     "srgb",
+     "srgb-linear"
+    ]
+   ],
+   "t": 5.8,
+   "phase": "story",
+   "name": "?",
+   "kind": "96,97",
+   "tail": ",1,0,3,0,0,0,0,2,0,0,0,0,1,1025,srgb,onBeforeCompile() {\n  }",
+   "inFrame": true,
+   "at": "r.renderBufferDirect (render/emptySkip.v2.js:36:17) < r.renderBufferDirect (perf/shaderGate.v2.js:205:17) < r.renderBufferDirect (render/gpuJanitor.v2.js:138:17)"
+  },
+  {
+   "diff": null,
+   "t": 6.2,
+   "phase": "story",
+   "name": "Material.001",
+   "kind": "physical,STANDARD",
+   "tail": "0,,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,33,134147,srgb,nh:plain:i",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 6.3,
+   "phase": "story",
+   "name": "M.far",
+   "kind": "physical,STANDARD",
+   "tail": "int(nt.x); if (uNearMask[k] > 0.5) discard; }`,\n      );\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 6.6,
+   "phase": "story",
+   "name": "?",
+   "kind": "sprite,highp",
+   "tail": ",1,0,3,0,0,0,0,2,0,0,0,0,1,1027,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 6.8,
+   "phase": "story",
+   "name": "monstera_pot_0",
+   "kind": "physical,STANDARD",
+   "tail": ",4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,1185,134147,srgb,nh:plain:i",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 6.8,
+   "phase": "story",
+   "name": "lamp_base",
+   "kind": "physical,STANDARD",
+   "tail": ",,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,161,134147,srgb,nh:plain:i",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 6.9,
+   "phase": "story",
+   "name": "Meshpart1Mtl",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,7,0,0,0,33,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": ""
+  },
+  {
+   "diff": null,
+   "t": 6.9,
+   "phase": "story",
+   "name": "Union10Mtl",
+   "kind": "physical,STANDARD",
+   "tail": "1,0,3,0,0,0,0,2,7,0,0,0,33,3075,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": ""
+  },
+  {
+   "diff": null,
+   "t": 6.9,
+   "phase": "story",
+   "name": "Union20Mtl",
+   "kind": "physical,STANDARD",
+   "tail": "1,0,3,0,0,0,0,2,7,0,0,0,33,3075,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": ""
+  },
+  {
+   "diff": null,
+   "t": 6.9,
+   "phase": "story",
+   "name": "Part1Mtl.001",
+   "kind": "physical,STANDARD",
+   "tail": ",0,3,0,0,0,0,2,7,0,0,0,161,3075,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": ""
+  },
+  {
+   "diff": null,
+   "t": 7.2,
+   "phase": "story",
+   "name": "Material.001",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,33,134179,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 7.3,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,7,0,0,0,33,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 7.3,
+   "phase": "story",
+   "name": "Walnut",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,7,0,0,0,33,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": ""
+  },
+  {
+   "diff": null,
+   "t": 7.3,
+   "phase": "story",
+   "name": "SignMain",
+   "kind": "physical,STANDARD",
+   "tail": ",0,3,0,0,0,0,2,7,0,0,0,161,3075,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16)"
+  },
+  {
+   "diff": null,
+   "t": 7.3,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,7,0,0,0,33,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 8,
+   "phase": "story",
+   "name": "AirTower01MAT",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,7,0,0,0,161,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 8,
+   "phase": "story",
+   "name": "mat_metal",
+   "kind": "physical,STANDARD",
+   "tail": ",4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,8225,134147,srgb,nh:plain:i",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 8,
+   "phase": "story",
+   "name": "mat_wood",
+   "kind": "physical,STANDARD",
+   "tail": ",4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,8353,134147,srgb,nh:plain:i",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 8.5,
+   "phase": "story",
+   "name": "Material",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,0,0,0,0,167,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 8.5,
+   "phase": "story",
+   "name": "far-proxy",
+   "kind": "physical,STANDARD",
+   "tail": ",,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,2081,132099,srgb,far-proxy",
+   "inFrame": false,
+   "at": "Object.traverse (perf/shaderGate.v2.js:320:46) < WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 8.6,
+   "phase": "story",
+   "name": "cypreschauve_bark_D",
+   "kind": "physical,STANDARD",
+   "tail": "de ? 'h >= f' : 'h < f'}) discard; }`,\n        );\n    }-lod1",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 8.6,
+   "phase": "story",
+   "name": "cypreschauve_bark_D",
+   "kind": "physical,STANDARD",
+   "tail": "0,0,0,0,6307,132099,srgb,gl7-shadowproxy-cypreschauve_bark_D",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 8.6,
+   "phase": "story",
+   "name": "CypresChauve_mousse_D",
+   "kind": "physical,STANDARD",
+   "tail": ",0,7331,134147,srgb,gl7-cyp-model-CypresChauve_mousse_D-lod1",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 8.6,
+   "phase": "story",
+   "name": "CypresChauve_mousse_D",
+   "kind": "physical,STANDARD",
+   "tail": "0,0,0,7331,134147,srgb,gl7-shadowproxy-CypresChauve_mousse_D",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 8.6,
+   "phase": "story",
+   "name": "cypreschauve_needles_D",
+   "kind": "physical,STANDARD",
+   "tail": "0,7335,134147,srgb,gl7-cyp-model-cypreschauve_needles_D-lod1",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 8.6,
+   "phase": "story",
+   "name": "cypreschauve_needles_D",
+   "kind": "physical,STANDARD",
+   "tail": ",0,0,7331,134147,srgb,gl7-shadowproxy-cypreschauve_needles_D",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 8.6,
+   "phase": "story",
+   "name": "cypreschauve_bark_D",
+   "kind": "physical,STANDARD",
+   "tail": "de ? 'h >= f' : 'h < f'}) discard; }`,\n        );\n    }-lod0",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 8.6,
+   "phase": "story",
+   "name": "CypresChauve_mousse_D",
+   "kind": "physical,STANDARD",
+   "tail": ",0,7331,134147,srgb,gl7-cyp-model-CypresChauve_mousse_D-lod0",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 8.6,
+   "phase": "story",
+   "name": "cypreschauve_needles_D",
+   "kind": "physical,STANDARD",
+   "tail": "0,7335,134147,srgb,gl7-cyp-model-cypreschauve_needles_D-lod0",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 8.7,
+   "phase": "story",
+   "name": "Mossybark02",
+   "kind": "physical,STANDARD",
+   "tail": "0,0,0,0,2,0,0,0,0,35,132099,srgb,gl7-shadowproxy-Mossybark02",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 8.7,
+   "phase": "story",
+   "name": "Mossybark02",
+   "kind": "physical,STANDARD",
+   "tail": "de ? 'h >= f' : 'h < f'}) discard; }`,\n        );\n    }-lod1",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 8.7,
+   "phase": "story",
+   "name": "Oak Leaf",
+   "kind": "physical,STANDARD",
+   "tail": ",0,0,0,0,2,0,0,0,0,1187,134147,srgb,gl7-shadowproxy-Oak Leaf",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 8.7,
+   "phase": "story",
+   "name": "Oak Leaf",
+   "kind": "physical,STANDARD",
+   "tail": "0,0,0,2,0,0,0,0,1191,134147,srgb,gl7-cyp-model-Oak Leaf-lod1",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 8.7,
+   "phase": "story",
+   "name": "Mossybark02",
+   "kind": "physical,STANDARD",
+   "tail": "de ? 'h >= f' : 'h < f'}) discard; }`,\n        );\n    }-lod0",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 8.7,
+   "phase": "story",
+   "name": "Oak Leaf",
+   "kind": "physical,STANDARD",
+   "tail": "0,0,0,2,0,0,0,0,1191,134147,srgb,gl7-cyp-model-Oak Leaf-lod0",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 8.8,
+   "phase": "story",
+   "name": "American Alligator",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,35,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 8.9,
+   "phase": "story",
+   "name": "Skin",
+   "kind": "physical,STANDARD",
+   "tail": "3,0,0,0,0,2,0,0,0,0,1059,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 9,
+   "phase": "story",
+   "name": "Skin",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,35,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 9,
+   "phase": "story",
+   "name": "Material.005",
+   "kind": "physical,STANDARD",
+   "tail": ",0,,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,35,3075,srgb,kw-iguana-0",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 9,
+   "phase": "story",
+   "name": "Material.006",
+   "kind": "physical,STANDARD",
+   "tail": ",,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,35,134147,srgb,kw-iguana-0",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 9,
+   "phase": "story",
+   "name": "Material.005",
+   "kind": "physical,STANDARD",
+   "tail": ",0,,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,35,3075,srgb,kw-iguana-1",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 9,
+   "phase": "story",
+   "name": "Material.006",
+   "kind": "physical,STANDARD",
+   "tail": ",,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,35,134147,srgb,kw-iguana-1",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 9.3,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,33,132195,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 9.8,
+   "phase": "story",
+   "name": "jsHullPaint",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,0,0,0,0,289,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 10.1,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,7,0,0,0,1057,3075,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 10.1,
+   "phase": "story",
+   "name": "?",
+   "kind": "basic,highp",
+   "tail": ",0,3,0,0,0,0,2,7,0,0,0,1,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 10.1,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,1057,3075,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 10.3,
+   "phase": "story",
+   "name": "Material 0",
+   "kind": "physical,STANDARD",
+   "tail": "3,0,0,0,0,2,0,0,0,0,6305,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 10.3,
+   "phase": "story",
+   "name": "Material 2",
+   "kind": "physical,STANDARD",
+   "tail": "3,0,0,0,0,2,0,0,0,0,6177,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 10.3,
+   "phase": "story",
+   "name": "Material 3",
+   "kind": "basic,highp",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,6145,3075,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 10.3,
+   "phase": "story",
+   "name": "Material 35",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,6177,3075,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 10.4,
+   "phase": "story",
+   "name": "Color_M08",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,35,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 10.7,
+   "phase": "story",
+   "name": "Transparent NONE",
+   "kind": "physical,STANDARD",
+   "tail": "1,0,3,0,0,0,0,2,0,0,0,0,33,3075,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 11.2,
+   "phase": "story",
+   "name": "psShadowDepth 2|1|0|0",
+   "kind": "depth,highp",
+   "tail": ",0,0,0,2,0,0,0,3201,1027,142336,srgb,onBeforeCompile() {\n  }",
+   "inFrame": true,
+   "at": "r.renderBufferDirect (render/emptySkip.v2.js:36:17) < r.renderBufferDirect (perf/shaderGate.v2.js:205:17) < r.renderBufferDirect (render/gpuJanitor.v2.js:138:17)"
+  },
+  {
+   "diff": null,
+   "t": 12,
+   "phase": "story",
+   "name": "nicoTripo",
+   "kind": "physical,NO_WET",
+   "tail": "4,0,1,0,3,0,0,0,0,2,0,0,0,0,161,132195,srgb,nicoTripoLH|dqHJ",
+   "inFrame": false,
+   "at": ""
+  },
+  {
+   "diff": null,
+   "t": 12,
+   "phase": "story",
+   "name": "nicoTripo",
+   "kind": "physical,NO_WET",
+   "tail": "4,0,1,0,3,0,0,0,0,2,0,0,0,0,161,132131,srgb,nicoTripoLH|dqHJ",
+   "inFrame": false,
+   "at": ""
+  },
+  {
+   "diff": null,
+   "t": 12,
+   "phase": "story",
+   "name": "personBody",
+   "kind": "physical,STANDARD",
+   "tail": "6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,161,132131,srgb,personBody1|dq",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 12.2,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,NO_WET",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,33,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 12.2,
+   "phase": "story",
+   "name": "?",
+   "kind": "basic,NO_WET",
+   "tail": ",0,3,0,0,0,0,2,0,0,0,0,1,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 12.2,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,NO_WET",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,33,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 12.2,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,33,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 12.2,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,0,0,0,0,161,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 12.3,
+   "phase": "story",
+   "name": "hull",
+   "kind": "physical,STANDARD",
+   "tail": ",0,3,0,0,0,0,2,0,0,0,0,161,3075,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 12.3,
+   "phase": "story",
+   "name": "cage",
+   "kind": "physical,STANDARD",
+   "tail": ",0,0,0,0,2,0,0,0,0,1185,2100227,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 12.3,
+   "phase": "story",
+   "name": "hull",
+   "kind": "physical,STANDARD",
+   "tail": "1,0,3,0,0,0,0,2,0,0,0,0,161,134147,srgb,r2water-airboat-hull",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 12.3,
+   "phase": "story",
+   "name": "decal",
+   "kind": "physical,STANDARD",
+   "tail": "1,0,3,0,0,0,0,2,0,0,0,0,33,3075,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": [
+    [
+     31,
+     "0",
+     "10"
+    ],
+    [
+     50,
+     "142336",
+     "144480"
+    ]
+   ],
+   "t": 13.1,
+   "phase": "story",
+   "name": "?",
+   "kind": "depth,highp",
+   "tail": "3,0,0,0,0,2,0,0,0,3201,1,144480,srgb,onBeforeCompile() {\n  }",
+   "inFrame": true,
+   "at": "r.renderBufferDirect (render/emptySkip.v2.js:36:17) < r.renderBufferDirect (perf/shaderGate.v2.js:205:17) < r.renderBufferDirect (render/gpuJanitor.v2.js:138:17)"
+  },
+  {
+   "diff": null,
+   "t": 15.6,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,NO_WET",
+   "tail": "1,0,3,0,0,0,0,2,0,0,0,0,33,1027,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 15.6,
+   "phase": "story",
+   "name": "cypreschauve_bark_D",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,6307,3075,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 15.6,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,NO_WET",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,35,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 15.6,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,NO_WET",
+   "tail": "1,0,3,0,0,0,0,2,0,0,0,0,33,1027,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 15.6,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,NO_WET",
+   "tail": "3,0,0,0,0,2,0,0,0,0,1059,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 15.6,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,NO_WET",
+   "tail": "3,0,0,0,0,2,0,0,0,0,1063,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 15.6,
+   "phase": "story",
+   "name": "Wire",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,0,0,0,0,161,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16)"
+  },
+  {
+   "diff": null,
+   "t": 15.6,
+   "phase": "story",
+   "name": "Black metal",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,0,0,0,0,161,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": ""
+  },
+  {
+   "diff": null,
+   "t": 15.6,
+   "phase": "story",
+   "name": "?",
+   "kind": "points,highp",
+   "tail": ",1,0,3,0,0,0,0,2,0,0,0,0,1,1025,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 15.6,
+   "phase": "story",
+   "name": "?",
+   "kind": "basic,highp",
+   "tail": ",1,0,3,0,0,0,0,2,0,0,0,0,1,1025,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 22.6,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,NO_WET",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,33,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 22.6,
+   "phase": "story",
+   "name": "?",
+   "kind": "basic,NO_WET",
+   "tail": ",0,3,0,0,0,0,2,0,0,0,0,1,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 22.6,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,NO_WET",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,33,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 22.6,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,33,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 22.6,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,0,0,0,0,161,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 22.7,
+   "phase": "story",
+   "name": "fern_0",
+   "kind": "physical,STANDARD",
+   "tail": "       }`\n        }\n      }\n      #endif`,\n      );\n  }|gm20",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 22.7,
+   "phase": "story",
+   "name": "tropical_shrub_0",
+   "kind": "physical,STANDARD",
+   "tail": "       }`\n        }\n      }\n      #endif`,\n      );\n  }|gm20",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 22.9,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,161,132099,srgb,airport-pave-forecourt",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 22.9,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": "0,1,0,3,0,0,0,0,2,0,0,0,0,161,132099,srgb,airport-pave-apron",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 22.9,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": ",0,3,0,0,0,0,2,0,0,0,0,161,132099,srgb,airport-pave-shoulder",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 22.9,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": "1,0,3,0,0,0,0,2,0,0,0,0,161,132099,srgb,airport-pave-taxiway",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 22.9,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": "0,1,0,3,0,0,0,0,2,0,0,0,0,161,132099,srgb,airport-pave-blast",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 22.9,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": ",1,0,3,0,0,0,0,2,0,0,0,0,161,132099,srgb,airport-pave-runway",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 22.9,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": "4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,33,132099,srgb,airport-paint",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 22.9,
+   "phase": "story",
+   "name": "?",
+   "kind": "physical,STANDARD",
+   "tail": "1,0,3,0,0,0,0,2,0,0,0,0,1057,132099,srgb,airport-paint-glyph",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 22.9,
+   "phase": "story",
+   "name": "?",
+   "kind": "62,98",
+   "tail": ",1,0,3,0,0,0,0,2,0,0,0,0,1,1025,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 22.9,
+   "phase": "story",
+   "name": "SignMain",
+   "kind": "physical,STANDARD",
+   "tail": ",0,3,0,0,0,0,2,0,0,0,0,161,3075,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16)"
+  },
+  {
+   "diff": null,
+   "t": 22.9,
+   "phase": "story",
+   "name": "AirTower01MAT",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,0,0,0,0,161,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 31.6,
+   "phase": "fire",
+   "name": "personBody",
+   "kind": "physical,STANDARD",
+   "tail": ",0,0,0,2,0,0,0,0,161,132131,srgb,personBody1|dq|gore-wound-1",
+   "inFrame": false,
+   "at": "Object.traverse (fx/gore.js:882:50) < WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 31.9,
+   "phase": "fire",
+   "name": "Material #65",
+   "kind": "physical,STANDARD",
+   "tail": "4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,39,132099,srgb,libbld7-w-0lm",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 39.5,
+   "phase": "fire",
+   "name": "S_trim",
+   "kind": "physical,STANDARD",
+   "tail": "3,0,0,0,0,2,0,0,0,0,2081,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 39.9,
+   "phase": "fire",
+   "name": "terrain",
+   "kind": "physical,STANDARD",
+   "tail": ",0,0,0,0,2,7,0,0,0,524321,132099,srgb,ps-ground2-near|gmedge",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 41,
+   "phase": "fire",
+   "name": "croton_garden",
+   "kind": "physical,STANDARD",
+   "tail": "3,0,0,0,0,2,0,0,0,0,2081,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 41,
+   "phase": "fire",
+   "name": "Fire Hydrant",
+   "kind": "physical,STANDARD",
+   "tail": "0.015, clamp( vVar.z, 0.0, 1.0 ) ); }`,\n      );\n  }|propvar",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 41.2,
+   "phase": "fire",
+   "name": "npcPeopleFar",
+   "kind": "physical,STANDARD",
+   "tail": "4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,35,132099,srgb,npcPeopleFar1",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17) < r.compile (perf/shaderGate.v2.js:248:20)"
+  },
+  {
+   "diff": null,
+   "t": 41.6,
+   "phase": "fire",
+   "name": "Fire Hydrant 2",
+   "kind": "physical,STANDARD",
+   "tail": "0.015, clamp( vVar.z, 0.0, 1.0 ) ); }`,\n      );\n  }|propvar",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 41.6,
+   "phase": "fire",
+   "name": "Metal",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,0,0,0,0,161,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 42.2,
+   "phase": "fire",
+   "name": "Body",
+   "kind": "physical,STANDARD",
+   "tail": "0.015, clamp( vVar.z, 0.0, 1.0 ) ); }`,\n      );\n  }|propvar",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 42.2,
+   "phase": "fire",
+   "name": "Body",
+   "kind": "physical,STANDARD",
+   "tail": "0.015, clamp( vVar.z, 0.0, 1.0 ) ); }`,\n      );\n  }|propvar",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 43,
+   "phase": "fire",
+   "name": "Wooden Planks",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,0,0,0,0,417,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 43.4,
+   "phase": "fire",
+   "name": "Glass Green",
+   "kind": "physical,STANDARD",
+   "tail": "1,0,3,0,0,0,0,2,0,0,0,0,33,3075,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 43.8,
+   "phase": "fire",
+   "name": "Bus Stop Material",
+   "kind": "physical,STANDARD",
+   "tail": ",0,3,0,0,0,0,2,0,0,0,0,161,3075,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 43.8,
+   "phase": "fire",
+   "name": "Material",
+   "kind": "physical,STANDARD",
+   "tail": "0.015, clamp( vVar.z, 0.0, 1.0 ) ); }`,\n      );\n  }|propvar",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 43.8,
+   "phase": "fire",
+   "name": "Park Meter",
+   "kind": "physical,STANDARD",
+   "tail": ",0,3,0,0,0,0,2,0,0,0,0,161,1027,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 44.7,
+   "phase": "fire",
+   "name": "Material",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,0,0,0,0,161,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 45.1,
+   "phase": "fire",
+   "name": "Base",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,33,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 45.4,
+   "phase": "fire",
+   "name": "Material",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,33,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 45.8,
+   "phase": "fire",
+   "name": "Color 009 1",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,33,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 46.2,
+   "phase": "fire",
+   "name": "Alumunium Seamed",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,33,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 46.2,
+   "phase": "fire",
+   "name": "Material11",
+   "kind": "physical,STANDARD",
+   "tail": "0.015, clamp( vVar.z, 0.0, 1.0 ) ); }`,\n      );\n  }|propvar",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 46.8,
+   "phase": "fire",
+   "name": "TrashCan(Grey)",
+   "kind": "physical,STANDARD",
+   "tail": "0.015, clamp( vVar.z, 0.0, 1.0 ) ); }`,\n      );\n  }|propvar",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 47.6,
+   "phase": "fire",
+   "name": "Can Red Cola Baked",
+   "kind": "physical,STANDARD",
+   "tail": "0.015, clamp( vVar.z, 0.0, 1.0 ) ); }`,\n      );\n  }|propvar",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 48.1,
+   "phase": "fire",
+   "name": "Black metal",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,0,0,0,0,161,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 48.5,
+   "phase": "fire",
+   "name": "Part 02",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,8353,3075,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 48.5,
+   "phase": "fire",
+   "name": "sig-pole",
+   "kind": "physical,STANDARD",
+   "tail": "099,srgb,ps-prop-16-u0-p8cbec034-60c1-4f53-bd2b-4a593b772095",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 48.5,
+   "phase": "fire",
+   "name": "sig-head",
+   "kind": "physical,STANDARD",
+   "tail": "099,srgb,ps-prop-16-u0-pe489c89a-1dbd-41a8-a451-fc59e189993e",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 49.4,
+   "phase": "fire",
+   "name": "sig-lens-lens_r",
+   "kind": "physical,STANDARD",
+   "tail": "0,,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,33,132099,srgb,sig-lens-0",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 49.4,
+   "phase": "fire",
+   "name": "sig-lens-lens_a",
+   "kind": "physical,STANDARD",
+   "tail": "0,,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,33,132099,srgb,sig-lens-1",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 49.4,
+   "phase": "fire",
+   "name": "sig-lens-lens_g",
+   "kind": "physical,STANDARD",
+   "tail": "0,,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,33,132099,srgb,sig-lens-2",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 49.5,
+   "phase": "fire",
+   "name": "sig-lens-ped_walk",
+   "kind": "physical,STANDARD",
+   "tail": "0,,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,33,132099,srgb,sig-lens-3",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 50.7,
+   "phase": "fire",
+   "name": "sig-lens-ped_dont",
+   "kind": "physical,STANDARD",
+   "tail": "0,,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,33,132099,srgb,sig-lens-4",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 51.3,
+   "phase": "fire",
+   "name": "pbr:concrete_wall_008:1.6:1:0:0:14871030::2.3:1:0.",
+   "kind": "physical,STANDARD",
+   "tail": ",0,0,2,0,0,0,0,2209,132099,srgb,nh:pbrconcrete_wall_008mr0.4",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 52,
+   "phase": "fire",
+   "name": "paint:a:0.1:0.6:0.5:0",
+   "kind": "physical,STANDARD",
+   "tail": "4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,2209,132099,srgb,nh:c3576a20",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 52.8,
+   "phase": "fire",
+   "name": "paint:a:0.1:0.6:0.5:0|int",
+   "kind": "physical,STANDARD",
+   "tail": "6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,2209,132099,srgb,nh:f1ba6e97:i",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 54.2,
+   "phase": "fire",
+   "name": "Part 01",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,0,0,0,0,161,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 54.5,
+   "phase": "fire",
+   "name": "Rock Moss Set 01",
+   "kind": "physical,STANDARD",
+   "tail": "6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,161,134147,srgb,keys:limestone",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 54.9,
+   "phase": "fire",
+   "name": "Part 03",
+   "kind": "physical,STANDARD",
+   "tail": ",,4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,33,132099,srgb,libbld7-w-0",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 55.5,
+   "phase": "fire",
+   "name": "lambert1",
+   "kind": "physical,STANDARD",
+   "tail": "4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,161,132099,srgb,libbld7-w-0m",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 55.9,
+   "phase": "fire",
+   "name": "Metal",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,0,0,0,0,161,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 56.2,
+   "phase": "fire",
+   "name": "Woods",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,0,0,0,0,161,132099,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 56.2,
+   "phase": "fire",
+   "name": "Planter Square",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,0,0,0,0,161,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 59,
+   "phase": "fire",
+   "name": "Material.001",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,33,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 59.4,
+   "phase": "fire",
+   "name": "monstera_pot_0",
+   "kind": "physical,STANDARD",
+   "tail": "3,0,0,0,0,2,0,0,0,0,1185,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 60.4,
+   "phase": "fire",
+   "name": "Material",
+   "kind": "physical,STANDARD",
+   "tail": ",3,0,0,0,0,2,0,0,0,0,161,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 60.8,
+   "phase": "fire",
+   "name": "mat_metal",
+   "kind": "physical,STANDARD",
+   "tail": "3,0,0,0,0,2,0,0,0,0,8225,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 60.8,
+   "phase": "fire",
+   "name": "mat_wood",
+   "kind": "physical,STANDARD",
+   "tail": "3,0,0,0,0,2,0,0,0,0,8353,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 61.5,
+   "phase": "fire",
+   "name": "cypreschauve_bark_D",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,2209,3075,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 62.1,
+   "phase": "fire",
+   "name": "Skin",
+   "kind": "physical,STANDARD",
+   "tail": "3,0,0,0,0,2,0,0,0,0,1057,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 62.5,
+   "phase": "fire",
+   "name": "Material.005",
+   "kind": "physical,STANDARD",
+   "tail": "1,0,3,0,0,0,0,2,0,0,0,0,33,3075,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 62.5,
+   "phase": "fire",
+   "name": "Material.006",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,33,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 63.3,
+   "phase": "fire",
+   "name": "h3_chrome_9m2",
+   "kind": "physical,STANDARD",
+   "tail": "3,0,0,0,0,2,0,0,0,0,2209,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 63.8,
+   "phase": "fire",
+   "name": "r5_blue_bake",
+   "kind": "physical,STANDARD",
+   "tail": ",0,0,0,0,2,0,0,0,0,10401,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 64.2,
+   "phase": "fire",
+   "name": "mg1_Bullet",
+   "kind": "physical,STANDARD",
+   "tail": "3,0,0,0,0,2,0,0,0,0,2081,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 65,
+   "phase": "fire",
+   "name": "Material 0",
+   "kind": "physical,STANDARD",
+   "tail": "3,0,0,0,0,2,0,0,0,0,2209,134147,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 65,
+   "phase": "fire",
+   "name": "Material 3",
+   "kind": "basic,highp",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,2049,3075,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 65.7,
+   "phase": "fire",
+   "name": "Material 35",
+   "kind": "physical,STANDARD",
+   "tail": "0,3,0,0,0,0,2,0,0,0,0,2081,3075,srgb,onBeforeCompile() {\n  }",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "diff": null,
+   "t": 67.5,
+   "phase": "fire",
+   "name": "Material #65",
+   "kind": "physical,STANDARD",
+   "tail": "4,6,4,0,1,0,3,0,0,0,0,2,0,0,0,0,33,132099,srgb,libbld7-w-0lm",
+   "inFrame": false,
+   "at": "WebGLRenderer.compile (render/perfGuards.v2.js:471:16) < renderer.<computed> (render/texCpuDrop.v2.js:691:17)"
+  }
+ ],
+ "slow": [
+  {
+   "what": "compressedTexSubImage2D",
+   "ms": 12,
+   "t": 1.8,
+   "phase": "title",
+   "at": "Object.compressedTexSubImage2D (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:14263:34) < uploadTexture (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:15086:27) < WebGLTextures.setTexture2D (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:14855:9) < SingleUniform.setValueT1 [as setValue] (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:11305:12) < WebGLUniforms.upload (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:11631:11) < setProgram (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:18164:23)"
+  },
+  {
+   "what": "texSubImage2D",
+   "ms": 40,
+   "t": 1.9,
+   "phase": "title",
+   "at": "Object.texSubImage2D (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:14249:24) < state.<computed> [as texSubImage2D] (src/render/texCpuDrop.v2.js:716:17) < uploadTexture (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:15176:21) < WebGLTextures.setTexture2D (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:14855:9) < SingleUniform.setValueT1 [as setValue] (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:11305:12) < WebGLUniforms.upload (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:11631:11)"
+  },
+  {
+   "what": "texSubImage2D",
+   "ms": 38,
+   "t": 2.7,
+   "phase": "title",
+   "at": "Object.texSubImage2D (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:14249:24) < state.<computed> [as texSubImage2D] (src/render/texCpuDrop.v2.js:716:17) < uploadTexture (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:15176:21) < WebGLTextures.setTexture2D (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:14855:9) < WebGLRenderer.initTexture (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:18528:18) < renderer.<computed> [as initTexture] (src/render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "what": "texSubImage2D",
+   "ms": 34,
+   "t": 3.5,
+   "phase": "story",
+   "at": "Object.texSubImage2D (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:14249:24) < state.<computed> [as texSubImage2D] (src/render/texCpuDrop.v2.js:716:17) < uploadTexture (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:15176:21) < WebGLTextures.setTexture2D (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:14855:9) < WebGLRenderer.initTexture (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:18528:18) < renderer.<computed> [as initTexture] (src/render/texCpuDrop.v2.js:691:17)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 40,
+   "t": 8,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 122,
+   "t": 8.3,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 53,
+   "t": 8.5,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 17,
+   "t": 9.9,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "getProgramParameter",
+   "ms": 12,
+   "t": 10.1,
+   "phase": "story",
+   "at": "new WebGLUniforms (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:11613:18) < onFirstUse (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:12236:22) < WebGLProgram.getUniforms (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:12242:7) < tick (src/perf/shaderGate.v2.js:418:13)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 10,
+   "t": 10.9,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 17,
+   "t": 11.8,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodedBytes (src/render/texCpuDrop.v2.js:494:21) < encodeCanvas (src/render/texCpuDrop.v2.js:545:23) < scan (src/render/texCpuDrop.v2.js:664:7) < (src/render/texCpuDrop.v2.js:747:7"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 16,
+   "t": 11.9,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 9,
+   "t": 11.9,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 34,
+   "t": 13,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodedBytes (src/render/texCpuDrop.v2.js:494:21) < encodeCanvas (src/render/texCpuDrop.v2.js:545:23) < scan (src/render/texCpuDrop.v2.js:664:7) < (src/render/texCpuDrop.v2.js:747:7"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 9,
+   "t": 13.5,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 10,
+   "t": 13.5,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 26,
+   "t": 13.5,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 21,
+   "t": 13.6,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 61,
+   "t": 13.9,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodedBytes (src/render/texCpuDrop.v2.js:494:21) < encodeCanvas (src/render/texCpuDrop.v2.js:545:23) < scan (src/render/texCpuDrop.v2.js:664:7) < (src/render/texCpuDrop.v2.js:747:7"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 26,
+   "t": 14,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 37,
+   "t": 14.1,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 16,
+   "t": 14.8,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodedBytes (src/render/texCpuDrop.v2.js:494:21) < encodeCanvas (src/render/texCpuDrop.v2.js:545:23) < scan (src/render/texCpuDrop.v2.js:664:7) < (src/render/texCpuDrop.v2.js:747:7"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 9,
+   "t": 14.9,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "compressedTexSubImage2D",
+   "ms": 12,
+   "t": 15.6,
+   "phase": "story",
+   "at": "Object.compressedTexSubImage2D (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:14263:34) < uploadTexture (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:15086:27) < WebGLTextures.setTexture2D (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:14855:9) < SingleUniform.setValueT1 [as setValue] (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:11305:12) < WebGLUniforms.upload (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:11631:11) < setProgram (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:18164:23)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 12,
+   "t": 15.8,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodedBytes (src/render/texCpuDrop.v2.js:494:21) < encodeCanvas (src/render/texCpuDrop.v2.js:545:23) < scan (src/render/texCpuDrop.v2.js:664:7) < (src/render/texCpuDrop.v2.js:747:7"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 9,
+   "t": 15.9,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 17,
+   "t": 16,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 9,
+   "t": 16,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 23,
+   "t": 16.9,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 14,
+   "t": 17,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 14,
+   "t": 17,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "compressedTexSubImage2D",
+   "ms": 10,
+   "t": 17.1,
+   "phase": "story",
+   "at": "Object.compressedTexSubImage2D (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:14263:34) < uploadTexture (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:15086:27) < WebGLTextures.setTexture2D (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:14855:9) < WebGLRenderer.initTexture (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:18528:18) < renderer.<computed> [as initTexture] (src/render/texCpuDrop.v2.js:691:17) < hiRes (src/npc/people/lib.js:322:16)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 21,
+   "t": 17.9,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 18,
+   "t": 17.9,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 13,
+   "t": 17.9,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodeCanvas (src/render/texCpuDrop.v2.js:547:39)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 16,
+   "t": 18.8,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodedBytes (src/render/texCpuDrop.v2.js:494:21) < encodeCanvas (src/render/texCpuDrop.v2.js:545:23) < scan (src/render/texCpuDrop.v2.js:664:7) < (src/render/texCpuDrop.v2.js:747:7"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 16,
+   "t": 19.8,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodedBytes (src/render/texCpuDrop.v2.js:494:21) < encodeCanvas (src/render/texCpuDrop.v2.js:545:23) < scan (src/render/texCpuDrop.v2.js:664:7) < (src/render/texCpuDrop.v2.js:747:7"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 18,
+   "t": 20.8,
+   "phase": "story",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodedBytes (src/render/texCpuDrop.v2.js:494:21) < encodeCanvas (src/render/texCpuDrop.v2.js:545:23) < scan (src/render/texCpuDrop.v2.js:664:7) < (src/render/texCpuDrop.v2.js:747:7"
+  },
+  {
+   "what": "compressedTexSubImage2D",
+   "ms": 10,
+   "t": 21.7,
+   "phase": "story",
+   "at": "Object.compressedTexSubImage2D (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:14263:34) < uploadTexture (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:15086:27) < WebGLTextures.setTexture2D (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:14855:9) < SingleUniform.setValueT1 [as setValue] (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:11305:12) < WebGLUniforms.upload (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:11631:11) < setProgram (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:18164:23)"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 51,
+   "t": 23.8,
+   "phase": "board",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodedBytes (src/render/texCpuDrop.v2.js:494:21) < encodeCanvas (src/render/texCpuDrop.v2.js:545:23) < scan (src/render/texCpuDrop.v2.js:664:7) < (src/render/texCpuDrop.v2.js:747:7"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 11,
+   "t": 24.8,
+   "phase": "board",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodedBytes (src/render/texCpuDrop.v2.js:494:21) < encodeCanvas (src/render/texCpuDrop.v2.js:545:23) < scan (src/render/texCpuDrop.v2.js:664:7) < (src/render/texCpuDrop.v2.js:747:7"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 15,
+   "t": 26.8,
+   "phase": "board",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodedBytes (src/render/texCpuDrop.v2.js:494:21) < encodeCanvas (src/render/texCpuDrop.v2.js:545:23) < scan (src/render/texCpuDrop.v2.js:664:7) < (src/render/texCpuDrop.v2.js:747:7"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 11,
+   "t": 29.8,
+   "phase": "board",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodedBytes (src/render/texCpuDrop.v2.js:494:21) < encodeCanvas (src/render/texCpuDrop.v2.js:545:23) < scan (src/render/texCpuDrop.v2.js:664:7) < (src/render/texCpuDrop.v2.js:747:7"
+  },
+  {
+   "what": "createImageBitmap",
+   "ms": 18,
+   "t": 30.8,
+   "phase": "board",
+   "at": "createImageBitmap (src/render/texCpuDrop.v2.js:88:23) < encodedBytes (src/render/texCpuDrop.v2.js:494:21) < encodeCanvas (src/render/texCpuDrop.v2.js:545:23) < scan (src/render/texCpuDrop.v2.js:664:7) < (src/render/texCpuDrop.v2.js:747:7"
+  },
+  {
+   "what": "texSubImage2D",
+   "ms": 9,
+   "t": 31.9,
+   "phase": "fire",
+   "at": "Object.texSubImage2D (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:14249:24) < state.<computed> [as texSubImage2D] (src/render/texCpuDrop.v2.js:716:17) < uploadTexture (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:15176:21) < WebGLTextures.setTexture2D (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:14855:9) < WebGLRenderer.initTexture (@fs/private/tmp/claude-501/-Users-silasedel-Downloads-Apps-Games/c2505566-8dff-41fa-a915-5c2b9754c105/scratchpad/vitecache-after/deps/chunk-ZCOMQAEI.js:18528:18) < renderer.<computed> [as initTexture] (src/render/texCpuDrop.v2.js:691:17)"
+  }
+ ],
+ "summary": {
+  "bootPrograms": 872,
+  "fightLongestMs": 67,
+  "fightOver100": 0,
+  "fightOver250": 0,
+  "fightOver1000": 0,
+  "fightNewPrograms": 59,
+  "fightNewProgramsInFrame": 0,
+  "programsSettled": 1037,
+  "programsEnd": 1077,
+  "slowFight": 6
+ },
+ "errors": []
+}

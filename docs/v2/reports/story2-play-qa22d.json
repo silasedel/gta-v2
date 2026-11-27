@@ -1,0 +1,93 @@
+{
+ "when": "2026-11-21T23:57:38.959Z",
+ "args": {
+  "missions": "story2.deepWater,story2.insideWoman,story2.cleanSweep,story2.nightRun",
+  "pick": "bluff,van,run",
+  "tag": "qa22d",
+  "max": "620"
+ },
+ "missions": {
+  "story2.deepWater": {
+   "steps": [
+    "brief",
+    "board",
+    "out",
+    "dive",
+    "surface",
+    "home",
+    "dock"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 110592,
+   "seconds": 83,
+   "errors": []
+  },
+  "story2.insideWoman": {
+   "steps": [
+    "brief",
+    "drive",
+    "guard",
+    "play",
+    "book",
+    "switch",
+    "pickup",
+    "aboard",
+    "lose",
+    "vale",
+    "end"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "bluff"
+   ],
+   "start": 196638,
+   "seconds": 163,
+   "errors": []
+  },
+  "story2.cleanSweep": {
+   "steps": [
+    "brief",
+    "way",
+    "in",
+    "desk",
+    "out",
+    "clear"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "van"
+   ],
+   "start": 363583,
+   "seconds": 35,
+   "errors": []
+  },
+  "story2.nightRun": {
+   "steps": [
+    "brief",
+    "board",
+    "cross",
+    "patrol",
+    "drop",
+    "ines"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "run"
+   ],
+   "start": 400667,
+   "seconds": 32,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "ok": true,
+ "forced": [],
+ "seconds": 433
+}

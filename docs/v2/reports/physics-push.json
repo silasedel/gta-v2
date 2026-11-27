@@ -1,0 +1,150 @@
+{
+ "solidCars": true,
+ "runs": [
+  {
+   "key": "sedan3",
+   "mass": 1450,
+   "mode": "walk",
+   "ang": 0,
+   "idleDriftMm": 0,
+   "asleep": true,
+   "movedMm": 0.66,
+   "turnedDeg": 0,
+   "playerToCar": 1.2,
+   "blocked": 197
+  },
+  {
+   "key": "sedan3",
+   "mass": 1450,
+   "mode": "sprint",
+   "ang": 0,
+   "idleDriftMm": 0,
+   "asleep": true,
+   "movedMm": 0.44,
+   "turnedDeg": 0,
+   "playerToCar": 1.19,
+   "blocked": 889
+  },
+  {
+   "key": "sedan3",
+   "mass": 1450,
+   "mode": "walk",
+   "ang": 35,
+   "idleDriftMm": 0,
+   "asleep": true,
+   "movedMm": 0,
+   "turnedDeg": 0,
+   "playerToCar": 1.64,
+   "blocked": 1371
+  },
+  {
+   "key": "sedan3",
+   "mass": 1450,
+   "mode": "sprint",
+   "ang": 35,
+   "idleDriftMm": 0,
+   "asleep": true,
+   "movedMm": 0,
+   "turnedDeg": 0,
+   "playerToCar": 15.98,
+   "blocked": 1479
+  },
+  {
+   "key": "suv12",
+   "mass": 2050,
+   "mode": "walk",
+   "ang": 0,
+   "idleDriftMm": 0,
+   "asleep": true,
+   "movedMm": 0.77,
+   "turnedDeg": 0,
+   "playerToCar": 1.29,
+   "blocked": 1664
+  },
+  {
+   "key": "suv12",
+   "mass": 2050,
+   "mode": "sprint",
+   "ang": 0,
+   "idleDriftMm": 0,
+   "asleep": true,
+   "movedMm": 0.72,
+   "turnedDeg": 0,
+   "playerToCar": 1.29,
+   "blocked": 2247
+  },
+  {
+   "key": "suv12",
+   "mass": 2050,
+   "mode": "walk",
+   "ang": 35,
+   "idleDriftMm": 0,
+   "asleep": true,
+   "movedMm": 0,
+   "turnedDeg": 0,
+   "playerToCar": 2.52,
+   "blocked": 2785
+  },
+  {
+   "key": "suv12",
+   "mass": 2050,
+   "mode": "sprint",
+   "ang": 35,
+   "idleDriftMm": 1.24,
+   "asleep": true,
+   "movedMm": 0,
+   "turnedDeg": 0,
+   "playerToCar": 18.31,
+   "blocked": 2853
+  },
+  {
+   "key": "truck9",
+   "mass": 2050,
+   "mode": "walk",
+   "ang": 0,
+   "idleDriftMm": 0,
+   "asleep": true,
+   "movedMm": 0.54,
+   "turnedDeg": 0,
+   "playerToCar": 1.34,
+   "blocked": 3069
+  },
+  {
+   "key": "truck9",
+   "mass": 2050,
+   "mode": "sprint",
+   "ang": 0,
+   "idleDriftMm": 0,
+   "asleep": true,
+   "movedMm": 1.33,
+   "turnedDeg": 0,
+   "playerToCar": 1.34,
+   "blocked": 3722
+  },
+  {
+   "key": "truck9",
+   "mass": 2050,
+   "mode": "walk",
+   "ang": 35,
+   "idleDriftMm": 0,
+   "asleep": true,
+   "movedMm": 0,
+   "turnedDeg": 0,
+   "playerToCar": 2.06,
+   "blocked": 4211
+  },
+  {
+   "key": "truck9",
+   "mass": 2050,
+   "mode": "sprint",
+   "ang": 35,
+   "idleDriftMm": 0,
+   "asleep": true,
+   "movedMm": 0,
+   "turnedDeg": 0,
+   "playerToCar": 2.71,
+   "blocked": 4661
+  }
+ ],
+ "errors": []
+}

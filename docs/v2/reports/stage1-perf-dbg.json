@@ -1,0 +1,41 @@
+{
+ "set": "dbg",
+ "when": "2026-11-17T04:58:43.641Z",
+ "places": {
+  "spawn": {
+   "after": "[{\"n\":\"Solano GT 400\",\"vc\":true,\"sp\":0,\"lv\":0,\"av\":0,\"g\":4,\"restT\":0,\"inW\":false,\"dis\":false,\"sl\":true,\"en\":true},{\"n\":\"Vireo Saetta V12 #1\",\"vc\":true,\"sp\":0,\"lv\":0,\"av\":0,\"g\":4,\"restT\":0,\"inW\":false,\"dis\":false,\"sl\":true,\"en\":true},{\"n\":\"Brava Thunder 6.4 #2\",\"vc\":true,\"sp\":0,\"lv\":0,\"av\":0,\"g\":4,\"restT\":0,\"inW\":false,\"dis\":false,\"sl\":true,\"en\":true},{\"n\":\"Aurelia Spyder #3\",\"vc\":true,\"sp\":0,\"lv\":0,\"av\":0,\"g\":4,\"restT\":0,\"inW\":false,\"dis\":false,\"sl\":true,\"en\":true},{\"n\":\"Marlin Coast 5 #5\",\"vc\":true,\"sp\":0,\"lv\":0,\"av\":0,\"g\":4,\"restT\":0,\"inW\":false,\"dis\":false,\"sl\":true,\"en\":true},{\"n\":\"Aurelia Xanthe #7\",\"vc\":true,\"sp\":0,\"lv\":0,\"av\":0,\"g\":4,\"restT\":0,\"inW\":false,\"dis\":false,\"sl\":true,\"en\":true},{\"n\":\"Marlin Coastline Cabrio #8\",\"vc\":true,\"sp\":0,\"lv\":0,\"av\":0,\"g\":4,\"restT\":0,\"inW\":false,\"dis\":false,\"sl\":true,\"en\":true},{\"n\":\"Kestrel Line #12\",\"vc\":true,\"sp\":0,\"lv\":0,\"av\":0,\"g\":4,\"restT\":0,\"inW\":false,\"dis\":false,\"sl\":true,\"en\":true},{\"n\":\"Ridgeback 2500 HD #27\",\"vc\":true,\"sp\":0,\"lv\":0,\"av\":0,\"g\":4,\"restT\":0,\"inW\":false,\"dis\":false,\"sl\":true,\"en\":true},{\"n\":\"Ridgeback 2500 HD #28\",\"vc\":true,\"sp\":0,\"lv\":0,\"av\":0,\"g\":4,\"restT\":0,\"inW\":false,\"dis\":false,\"sl\":true,\"en\":true}]",
+   "base": {
+    "med": 33.2,
+    "p95": 46.5,
+    "avg": 34.12,
+    "renderMs": 17.5,
+    "shadowMs": 1.22,
+    "gpuMs": 41.14,
+    "work": 31.84,
+    "calls": 746,
+    "progSw": 217,
+    "sys": {
+     "render": 16.91,
+     "world.step": 3.81,
+     "peds": 1.79,
+     "fixed:vehiclesFixed": 1.32,
+     "upd:anon#13": 0.86,
+     "audio": 0.73,
+     "upd:anon#1": 0.55,
+     "upd:update": 0.5,
+     "gameplay": 0.46,
+     "fixed:playerFixed": 0.42,
+     "hud": 0.34,
+     "upd:unstuckTick": 0.31,
+     "upd:anon#27": 0.22
+    },
+    "q": "high",
+    "tris": 4547114,
+    "pending": 0
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

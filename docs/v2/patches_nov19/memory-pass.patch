@@ -1,0 +1,504 @@
+diff --git a/desktop/app/main.cjs b/desktop/app/main.cjs
+index d86a1058..dd6e70c5 100644
+--- a/desktop/app/main.cjs
++++ b/desktop/app/main.cjs
+@@ -48,12 +48,15 @@ sw.appendSwitch('autoplay-policy', 'no-user-gesture-required');
+ // perf (Nov 19): the game allocates ~100 MB/s while streaming the city, and garbage collection took ~45 % of the main
+ // thread downtown (CPU profile). A bigger young generation means fewer, cheaper scavenges and fewer objects promoted
+ // into the old heap (which then needs slow full collections).
+-sw.appendSwitch('js-flags', '--max-semi-space-size=64');
+-// Large V8 heap for the renderer (the browser tab caps lower).
++// Memory pass (Nov 19): ONE js-flags switch. Two appendSwitch('js-flags') calls do not add up: the renderer reads the
++// last value only, so the semi-space flag above it never applied. The old-space cap is 4 GB (was 8 GB): the game's
++// live JS heap is ~0.4 GB; a cap far above the machine's free memory only let a leak take the whole Mac down.
+ // --ps-js-flags="..." adds V8 flags for measurement runs (A/B of GC settings with the in-game benchmark).
+ sw.appendSwitch(
+   'js-flags',
+-  ['--max-old-space-size=8192', argValue('ps-js-flags') || ''].join(' ').trim(),
++  ['--max-semi-space-size=64', '--max-old-space-size=4096', argValue('ps-js-flags') || '']
++    .join(' ')
++    .trim(),
+ );
+ if (process.platform === 'darwin') {
+   // ANGLE on Metal: Chromium's fastest WebGL path on Apple silicon.
+diff --git a/src/render/contextGuard.v2.js b/src/render/contextGuard.v2.js
+index 46165d79..75c10613 100644
+--- a/src/render/contextGuard.v2.js
++++ b/src/render/contextGuard.v2.js
+@@ -121,6 +121,12 @@ export async function initV2(game) {
+       } catch (err) {
+         // not fatal
+       }
++      // the city's mid / far LOD chunks keep no CPU copy of their vertices (memory pass): rebuild them
++      try {
++        game.city?.streamer?.flushLod?.();
++      } catch (err) {
++        // not fatal
++      }
+       try {
+         game.post?.setSize?.(innerWidth, innerHeight);
+       } catch (err) {
+diff --git a/src/world/city/geo.js b/src/world/city/geo.js
+index 116832bb..7721f95a 100644
+--- a/src/world/city/geo.js
++++ b/src/world/city/geo.js
+@@ -138,6 +138,8 @@ export class Batch {
+     this.vert(x1, y, z0, 0, 1, 0, x1 * s, z0 * s, col);
+   }
+   get empty() {
++    // memory pass (Nov 19): no typed views built just to read the vertex count
++    if (BATCH_F64 && !this._plain) return this._sv === 0;
+     return this.p.length === 0;
+   }
+   _view(k) {
+diff --git a/src/world/miami/stream.js b/src/world/miami/stream.js
+index e14a1869..21be9a77 100644
+--- a/src/world/miami/stream.js
++++ b/src/world/miami/stream.js
+@@ -555,6 +555,28 @@ export function createStreamer(opts) {
+       }
+     return true;
+   }
++  // drops every mid / far LOD mesh so they are built again (after a GPU context restore: LOD chunks keep no CPU copy of
++  // their vertices, so three.js cannot re-upload them; see tileBatch.js)
++  function flushLod() {
++    for (const c of chunkList) {
++      if (c.job) {
++        c.job.cancelled = true;
++        c.job = null;
++      }
++      if (c.midJob) {
++        c.midJob.cancelled = true;
++        c.midJob = null;
++      }
++      if (c.far) {
++        dispose(c.far);
++        c.far = null;
++      }
++      if (c.mid) {
++        dispose(c.mid);
++        c.mid = null;
++      }
++    }
++  }
+   function onTileCollidersRemoving(fn) {
+     removingCbs.push(fn);
+     return () => {
+@@ -573,5 +595,6 @@ export function createStreamer(opts) {
+     nearMask,
+     collidersReadyAt,
+     onTileCollidersRemoving,
++    flushLod,
+   };
+ }
+diff --git a/src/world/miami/tileBatch.js b/src/world/miami/tileBatch.js
+index 7d5cdad1..96e95f20 100644
+--- a/src/world/miami/tileBatch.js
++++ b/src/world/miami/tileBatch.js
+@@ -18,6 +18,10 @@
+ // has room, a sibling batch is made. An emptied batch restarts at the top of its buffers (or is freed if the family
+ // already has an empty one). New batch programs compile in the background (compileAsync); until they are ready the originals keep drawing.
+ // ?tilebatch=0 turns it off (before load).
++//
++// Memory (Nov 19): for mid / far LOD chunks (adoptG(group, { dropOriginals: true })) nothing ever reads the originals'
++// vertex arrays (no raycasts, colliders or merges use LOD chunks), so once the batch draws them the originals free their
++// GPU buffers and CPU arrays and are never drawn again: the batch holds the only copy. ?lodcpu=1 keeps them (A/B).
+ import * as THREE from 'three';
+ 
+ const ON = !(typeof location !== 'undefined' && /[?&]tilebatch=0\b/.test(location.search));
+@@ -26,11 +30,46 @@ const BATCH_MIN_VERTS = 1 << 14;
+ const BATCH_MAX_VERTS = 1 << 17; // a new batch allocates and uploads its whole buffer once: keep that step small
+ const MIN_BATCH_INSTANCES = 64;
+ const SLACK = 1.25;
++const KEEP_LOD_CPU = typeof location !== 'undefined' && /[?&]lodcpu=1\b/.test(location.search);
++
++// empty stand-ins keep the attribute's array type (count, itemSize and the bounds stay as they were)
++const emptyLike = (arr) => new arr.constructor(0);
++
++// frees a render-only geometry's GPU buffers and CPU arrays; the geometry must never be drawn or read again
++export function dropGeometryData(g) {
++  if (!g || g.userData.cpuDropped) return;
++  g.dispose();
++  const drop = (a) => {
++    if (!a) return;
++    const owner = a.isInterleavedBufferAttribute ? a.data : a;
++    if (owner.array && owner.array.length) owner.array = emptyLike(owner.array);
++  };
++  for (const k in g.attributes) drop(g.attributes[k]);
++  drop(g.index);
++  g.userData.cpuDropped = true;
++}
++
++// after its first upload, a render-only static geometry needs no CPU copy (three.js uploads once; nothing reads them)
++export function dropArraysAfterUpload(g) {
++  const hook = (owner) => {
++    owner.onUploadCallback = function () {
++      if (this.array && this.array.length) this.array = emptyLike(this.array);
++    };
++  };
++  for (const k in g.attributes) {
++    const a = g.attributes[k];
++    hook(a.isInterleavedBufferAttribute ? a.data : a);
++  }
++  if (g.index) hook(g.index);
++  g.userData.cpuAfterUpload = true;
++}
+ 
+ const _identity = new THREE.Matrix4();
+ const meshBeforeRender = THREE.Mesh.prototype.onBeforeRender;
+ const meshAfterRender = THREE.Mesh.prototype.onAfterRender;
+ 
++function noRaycast() {}
++
+ function attrKey(g) {
+   const parts = [];
+   for (const k of Object.keys(g.attributes).sort()) {
+@@ -73,12 +112,22 @@ export function createTileBatcher(root) {
+   const allBatches = []; // every batch of every family (the per-frame loop)
+   const entries = []; // every adopted mesh (dense; swap-remove)
+   const byGroup = new WeakMap(); // tile group -> its entries
++  const pendingDrop = []; // entries whose original frees its data once its batch draws
+   let inRender = false;
+   let renderer = null,
+     camera = null,
+     scene = null;
+   const cfg = { bypass: false }; // A/B at run time: true = the originals draw, the batches do not
+-  const stats = { on: ON, families: 0, batches: 0, meshes: 0, verts: 0, adoptMs: 0, maxStepMs: 0 };
++  const stats = {
++    on: ON,
++    families: 0,
++    batches: 0,
++    meshes: 0,
++    verts: 0,
++    adoptMs: 0,
++    maxStepMs: 0,
++    dropped: 0,
++  };
+ 
+   function familyKey(o) {
+     return [
+@@ -219,7 +268,8 @@ export function createTileBatcher(root) {
+       configurable: true,
+       enumerable: true,
+       get() {
+-        return inRender && e.batch.ready && !cfg.bypass ? false : e.want;
++        if (inRender && (e.dropped || (e.batch.ready && !cfg.bypass))) return false;
++        return e.want;
+       },
+       set(v) {
+         e.want = v;
+@@ -233,7 +283,7 @@ export function createTileBatcher(root) {
+     o.visible = e.want;
+   }
+ 
+-  function adoptMesh(group, o) {
++  function adoptMesh(group, o, dropOriginal) {
+     const key = familyKey(o);
+     let fam = families.get(key);
+     if (!fam) {
+@@ -251,9 +301,11 @@ export function createTileBatcher(root) {
+       want: true,
+       shown: true,
+       idx: entries.length,
++      dropped: false,
+     };
+     entries.push(e);
+     hideOriginal(e);
++    if (dropOriginal) pendingDrop.push(e);
+     let list = byGroup.get(group);
+     if (!list) byGroup.set(group, (list = []));
+     list.push(e);
+@@ -263,16 +315,22 @@ export function createTileBatcher(root) {
+ 
+   // adopt every eligible mesh of a finished tile / chunk group (a generator: yields between meshes so a big tile
+   // never takes one long step)
+-  function* adoptG(group) {
+-    if (!ON || !group) return;
++  function* adoptG(group, opts = null) {
++    if (!group) return;
++    const lod = !!(opts && opts.dropOriginals) && !KEEP_LOD_CPU;
+     const list = [];
+     group.traverse((o) => {
+-      if (eligible(o)) list.push(o);
++      if (ON && eligible(o)) list.push(o);
++      else if (lod && o.isMesh && !o.isInstancedMesh && !o.userData.keepCpu) {
++        // drawn on its own (big facade chunk, transparent glass, shadow caster): free the CPU copy after upload
++        dropArraysAfterUpload(o.geometry);
++        o.raycast = noRaycast;
++      }
+     });
+     let work = 0;
+     let t0 = performance.now();
+     for (let k = 0; k < list.length; k++) {
+-      adoptMesh(group, list[k]);
++      adoptMesh(group, list[k], lod);
+       // about 16 k copied vertices per streaming step (a step cannot be split, and it runs inside a frame)
+       work += list[k].geometry.attributes.position.count;
+       if (work > 16000 || k === list.length - 1) {
+@@ -292,6 +350,7 @@ export function createTileBatcher(root) {
+     byGroup.delete(group);
+     for (const e of list) {
+       const b = e.batch;
++      e.released = true;
+       b.bm.deleteInstance(e.inst);
+       b.free.push(e.slot);
+       b.live--;
+@@ -344,6 +403,7 @@ export function createTileBatcher(root) {
+         e.batch.bm.setVisibleAt(e.inst, v);
+       }
+     }
++    if (pendingDrop.length) dropReady();
+     for (let k = 0; k < allBatches.length; k++) {
+       const b = allBatches[k];
+       if (!b.ready) compile(b);
+@@ -351,6 +411,24 @@ export function createTileBatcher(root) {
+     }
+   }
+ 
++  // originals of LOD chunks whose batch now draws them: free their data (a few per frame, it is cheap)
++  function dropReady() {
++    let w = 0;
++    for (let k = 0; k < pendingDrop.length; k++) {
++      const e = pendingDrop[k];
++      if (e.released) continue;
++      if (!e.batch.ready) {
++        pendingDrop[w++] = e;
++        continue;
++      }
++      e.dropped = true;
++      e.mesh.raycast = noRaycast;
++      dropGeometryData(e.mesh.geometry);
++      stats.dropped++;
++    }
++    pendingDrop.length = w;
++  }
++
+   function setRendering(v) {
+     inRender = v;
+   }
+diff --git a/src/world/miami/tilebuild.js b/src/world/miami/tilebuild.js
+index d360ec65..335b01f0 100644
+--- a/src/world/miami/tilebuild.js
++++ b/src/world/miami/tilebuild.js
+@@ -1492,9 +1492,11 @@ export function createTileBuilder(ctx) {
+   // ---- cross-tile batches: the plain per-material meshes of every streamed tile / chunk drawn as one multi-draw ----
+   const tileBatch = createTileBatcher(root);
+   // the streamer's build jobs: the finished group's meshes move into the batches as the job's last steps
+-  function* batched(gen) {
++  // LOD chunks (mid / far) are render-only: their meshes free their CPU / GPU copies once drawn (tileBatch.js, memory)
++  const LOD_OPTS = { dropOriginals: true };
++  function* batched(gen, opts = null) {
+     const group = yield* gen;
+-    if (group) yield* tileBatch.adoptG(group);
++    if (group) yield* tileBatch.adoptG(group, opts);
+     return group;
+   }
+ 
+@@ -13345,16 +13347,36 @@ export function createTileBuilder(ctx) {
+             if (++ns % 300 === 0) yield;
+           }
+         }
+-        for (const a of tile.areas || [])
++        // stream hitches (Nov 19): time-based yields inside the per-tile loops (a whole tile's areas, sidewalks or
++        // roads in one step took 100+ ms downtown)
++        let tY = performance.now();
++        for (const a of tile.areas || []) {
+           if (a.kind !== 'land' && !synthArea(a))
+             fillPoly(b, a.rings, AREA_Y[a.kind] ?? 0.01, MID_COL[a.kind] ?? 0x8c8a84, 0);
++          if (performance.now() - tY > 4) {
++            yield;
++            tY = performance.now();
++          }
++        }
+         yield;
+-        for (const rings of sidewalksOf(tile)) fillPoly(b, rings, CURB, 0xc8c4bc, 0);
++        tY = performance.now();
++        for (const rings of sidewalksOf(tile)) {
++          fillPoly(b, rings, CURB, 0xc8c4bc, 0);
++          if (performance.now() - tY > 4) {
++            yield;
++            tY = performance.now();
++          }
++        }
+         yield;
++        tY = performance.now();
+         for (const pq of tile.piers || []) fillPoly(b, pq.rings, pq.y ?? 1.2, 0x8b6a4a, 0);
+         const lodE = !!(elevated && elevated.buildTileLod);
+         for (const r of tile.roads) {
+           if (r.pts.length < 2 || (lodE && owned(r))) continue;
++          if (performance.now() - tY > 4) {
++            yield;
++            tY = performance.now();
++          }
+           const pr = roadProfile(r, tile);
+           ribbon(b, polyFrame(pr.pts), pr.ys, -r.width / 2, r.width / 2, 0.05, 0x3a3a3c, 0);
+           if (pr.ys)
+@@ -13644,6 +13666,37 @@ export function createTileBuilder(ctx) {
+   }
+ 
+   // ---------------- COLLIDERS: trimesh per tile (roads/sidewalks/curbs/intersections + building shells) ----------------
++  // A growable Float32 triangle soup (memory pass, Nov 19). The soups were plain JS arrays of boxed numbers, copied
++  // twice more on commit (slice, then Float32Array): buildColliders was the top allocator while streaming.
++  class ColSoup {
++    constructor() {
++      this.a = new Float32Array(9 * 1024);
++      this.length = 0;
++      this._tag = null;
++    }
++    grow(n) {
++      if (this.length + n <= this.a.length) return;
++      const b = new Float32Array(Math.max(this.a.length * 2, this.length + n));
++      b.set(this.a.subarray(0, this.length));
++      this.a = b;
++    }
++    // push(v0, v1, ...): any number of values, like Array.prototype.push
++    push() {
++      const n = arguments.length;
++      this.grow(n);
++      for (let k = 0; k < n; k++) this.a[this.length + k] = arguments[k];
++      this.length += n;
++    }
++    pushRange(src, start, n) {
++      this.grow(n);
++      for (let k = 0; k < n; k++) this.a[this.length + k] = src[start + k];
++      this.length += n;
++    }
++    // a fresh Float32Array of [from, to) (Rapier keeps its own copy, but the caller may reuse the soup afterwards)
++    copy(from, to) {
++      return this.a.slice(from, to);
++    }
++  }
+   const colStats = { n: 0, max: 0 },
+     colTags = new Map();
+   // debugging aid for other agents: which CITY generator owns the static geometry at a point (props of collider-built tiles + buildings)
+@@ -13697,13 +13750,13 @@ export function createTileBuilder(ctx) {
+     }
+     const LFc = !!(tile.relief && D); // relief tile: road / building collider vertices are raised onto the terrain like the render
+     // trimesh from a triangle soup; drops degenerate / non-finite triangles (they can make parry panic in ray/shape casts)
+-    const ground = [],
+-      solid = [];
++    const ground = new ColSoup(),
++      solid = new ColSoup();
+     // audit mode (ctx.auditTags): every collider source gets its own trimesh, tagged in colTags (handle -> source)
+     const audit = !!ctx.auditTags,
+       soups = new Map(),
+       soupOf = (tag) => {
+-        if (!soups.has(tag)) soups.set(tag, []);
++        if (!soups.has(tag)) soups.set(tag, new ColSoup());
+         return soups.get(tag);
+       };
+     const add = (batch, out = ground, dk = null) => {
+@@ -13728,14 +13781,14 @@ export function createTileBuilder(ctx) {
+           nz = bx * cy - by * cx,
+           a2 = nx * nx + ny * ny + nz * nz;
+         if (!(a2 > 1e-8) || !Number.isFinite(a2 + ax + ay + az)) continue;
+-        for (let k = 0; k < 9; k++) out.push(P[i + k]);
++        out.pushRange(P, i, 9);
+       }
+     };
+     // one trimesh per soup, split only above MAX_TRI so each createCollider (BVH build) stays ~1-3 ms
+     const MAX_TRI = 6000;
+     function* commit(out) {
+       for (let t0 = 0; t0 < out.length; t0 += MAX_TRI * 9) {
+-        const v = new Float32Array(out.slice(t0, Math.min(out.length, t0 + MAX_TRI * 9)));
++        const v = out.copy(t0, Math.min(out.length, t0 + MAX_TRI * 9));
+         if (v.length < 9) continue;
+         const idx = new Uint32Array(v.length / 3);
+         for (let i = 0; i < idx.length; i++) idx[i] = i;
+@@ -13803,7 +13856,7 @@ export function createTileBuilder(ctx) {
+         });
+       if (tr) {
+         const C3 = tr.coll;
+-        for (let i = 0; i < C3.length; i++) ground.push(C3[i]);
++        ground.pushRange(C3, 0, C3.length);
+         tr.geometry.dispose();
+       }
+     } // same vertices as the rendered terrain
+@@ -14900,8 +14953,8 @@ export function createTileBuilder(ctx) {
+     lawnTester,
+     buildLandBase,
+     buildNear: (...a) => batched(buildNear(...a)),
+-    buildMid: (...a) => batched(buildMid(...a)),
+-    buildFar: (...a) => batched(buildFar(...a)),
++    buildMid: (...a) => batched(buildMid(...a), LOD_OPTS),
++    buildFar: (...a) => batched(buildFar(...a), LOD_OPTS),
+     tileBatch,
+     buildColliders,
+     removeColliders,
+diff --git a/src/world/setpieces/nicoHouse/canal.js b/src/world/setpieces/nicoHouse/canal.js
+index e45d32f3..05c3de9c 100644
+--- a/src/world/setpieces/nicoHouse/canal.js
++++ b/src/world/setpieces/nicoHouse/canal.js
+@@ -21,6 +21,12 @@ export function canalDepth(C, x, z) {
+   return 2.0 + 0.5 * s + 0.08 * n;
+ }
+ 
++// true when (x, z) is clearly outside the box (with pad and a 2 m safety margin)
++function outsideBox(b, x, z, pad) {
++  const m = pad + 2;
++  return x < b[0] - m || x > b[2] + m || z < b[1] - m || z > b[3] + m;
++}
++
+ export function installCanal(game, o) {
+   const { RAPIER: R, world: W, THREE } = game;
+   const city = game.city;
+@@ -35,15 +41,43 @@ export function installCanal(game, o) {
+     hz0 = o.wallZ - 1.0,
+     hz1 = C.z1 - 0.12;
+   const inH = (x, z, pad = 0) => x > hx0 - pad && x < hx1 + pad && z > hz0 - pad && z < hz1 + pad;
++  // world AABB of the channel and the bay strip (corners of both H-frame boxes through toWorld)
++  function worldBox() {
++    const b = [Infinity, Infinity, -Infinity, -Infinity];
++    const boxes = [[hx0, hz0, hx1, hz1]];
++    if (o.bay) {
++      boxes.push([o.bay.x0, o.bay.z0, o.bay.x1, o.bay.z1]);
++    }
++    for (const [a0, c0, a1, c1] of boxes) {
++      for (const [hx, hz] of [
++        [a0, c0],
++        [a1, c0],
++        [a1, c1],
++        [a0, c1],
++      ]) {
++        const [x, z] = toWorld(hx, hz);
++        b[0] = Math.min(b[0], x);
++        b[1] = Math.min(b[1], z);
++        b[2] = Math.max(b[2], x);
++        b[3] = Math.max(b[3], z);
++      }
++    }
++    return b;
++  }
++  // the bay strip past Nico's bay wall, where the set piece draws water over the map's old beach (o.bay, H frame): water for the
++  // city queries too, so grass, plants and scatter never grow there (r12: a grass clump stood in the bay beside the skiff)
++  const B = o.bay;
++  // perf (Nov 19, memory pass): city.isWater runs for every grass / plant / scatter probe in the whole world and toH()
++  // allocates an array per call. A world-space box around the channel and the bay strip rejects almost every call first.
++  const near = worldBox();
+   const inside = (x, z, pad = 0) => {
++    if (outsideBox(near, x, z, pad)) return false;
+     const [hx, hz] = toH(x, z);
+     return inH(hx, hz, pad);
+   };
+-  // the bay strip past Nico's bay wall, where the set piece draws water over the map's old beach (o.bay, H frame): water for the
+-  // city queries too, so grass, plants and scatter never grow there (r12: a grass clump stood in the bay beside the skiff)
+-  const B = o.bay;
+   const inBay = (x, z) => {
+     if (!B) return false;
++    if (outsideBox(near, x, z, 0)) return false;
+     const [hx, hz] = toH(x, z);
+     return hx > B.x0 && hx < B.x1 && hz > B.z0 && hz < B.z1;
+   };
+diff --git a/tools/v2/perf/r3-leak.mjs b/tools/v2/perf/r3-leak.mjs
+index 691de7c7..bbc439e6 100644
+--- a/tools/v2/perf/r3-leak.mjs
++++ b/tools/v2/perf/r3-leak.mjs
+@@ -144,7 +144,7 @@ const SAMPLE = `(() => {
+ 
+ await withBrowser({ width: 1280, height: 720, maxSeconds: SECS + 900 }, async (b) => {
+   await b.send('Page.addScriptToEvaluateOnNewDocument', { source: INSTR });
+-  await b.goto('http://127.0.0.1:5200/?mute' + (o.q || ''));
++  await b.goto((o.url || 'http://127.0.0.1:5200') + '/?mute' + (o.q || ''));
+   await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+   if (!(await startGame(b))) console.log('WARN: title did not close');
+   await b.eval(

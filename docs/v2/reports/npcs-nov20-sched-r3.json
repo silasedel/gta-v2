@@ -1,0 +1,147 @@
+{
+ "tag": "r3",
+ "q": "",
+ "rows": [
+  {
+   "zone": "nightlife",
+   "district": "South Beach",
+   "density": 0.15,
+   "near": 12,
+   "crowd": 20,
+   "acts": {
+    "stroll": 7,
+    "exercise": 3,
+    "errands": 8,
+    "walk": 2
+   },
+   "spot": "beach",
+   "hour": 8
+  },
+  {
+   "zone": "nightlife",
+   "district": "South Beach",
+   "density": 0.33,
+   "near": 19,
+   "crowd": 45,
+   "acts": {
+    "stroll": 11,
+    "exercise": 3,
+    "errands": 17,
+    "walk": 3,
+    "work_street": 4,
+    "lunch": 7
+   },
+   "spot": "beach",
+   "hour": 13
+  },
+  {
+   "zone": "nightlife",
+   "district": "South Beach",
+   "density": 0.4,
+   "near": 22,
+   "crowd": 55,
+   "acts": {
+    "stroll": 10,
+    "exercise": 3,
+    "errands": 19,
+    "walk": 6,
+    "work_street": 8,
+    "lunch": 6,
+    "dinner": 2,
+    "nightlife": 1
+   },
+   "spot": "beach",
+   "hour": 18
+  },
+  {
+   "zone": "nightlife",
+   "district": "South Beach",
+   "density": 0.68,
+   "near": 23,
+   "crowd": 108,
+   "acts": {
+    "stroll": 10,
+    "exercise": 3,
+    "errands": 19,
+    "walk": 16,
+    "work_street": 23,
+    "lunch": 6,
+    "dinner": 2,
+    "nightlife": 21,
+    "commute": 7,
+    "home": 1
+   },
+   "spot": "beach",
+   "hour": 23
+  },
+  {
+   "zone": "downtown",
+   "district": "Downtown",
+   "density": 0.51,
+   "near": 23,
+   "crowd": 64,
+   "acts": {
+    "commute": 38,
+    "stroll": 3,
+    "still": 6,
+    "work_street": 8,
+    "errands": 3,
+    "walk": 3,
+    "exercise": 2
+   },
+   "spot": "downtown",
+   "hour": 8
+  },
+  {
+   "zone": "downtown",
+   "district": "Downtown",
+   "density": 0.41,
+   "near": 23,
+   "crowd": 53,
+   "acts": {
+    "commute": 5,
+    "errands": 1,
+    "lunch": 32,
+    "work_street": 3,
+    "still": 8,
+    "walk": 4
+   },
+   "spot": "downtown",
+   "hour": 13
+  },
+  {
+   "zone": "downtown",
+   "district": "Downtown",
+   "density": 0.65,
+   "near": 23,
+   "crowd": 81,
+   "acts": {
+    "commute": 20,
+    "errands": 6,
+    "lunch": 32,
+    "work_street": 5,
+    "still": 8,
+    "walk": 7,
+    "dinner": 3
+   },
+   "spot": "downtown",
+   "hour": 18
+  },
+  {
+   "zone": "downtown",
+   "district": "Downtown",
+   "density": 0.09,
+   "near": 23,
+   "crowd": 19,
+   "acts": {
+    "commute": 4,
+    "errands": 1,
+    "lunch": 10,
+    "work_street": 1,
+    "still": 3
+   },
+   "spot": "downtown",
+   "hour": 23
+  }
+ ]
+}

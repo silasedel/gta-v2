@@ -1,0 +1,262 @@
+diff --git a/src/world/ground/depthLadder.js b/src/world/ground/depthLadder.js
+index fb1bc24c..f3e43476 100644
+--- a/src/world/ground/depthLadder.js
++++ b/src/world/ground/depthLadder.js
+@@ -9,31 +9,65 @@
+ // exactly the way 24-bit depth precision falls off; the y stack handles the near field, the offset the far field.
+ // y stack (m over the graded ground): land 0, sand 0.01, grass 0.02, paved / parking / wood 0.03, asphalt 0.05,
+ // junction 0.055, shoulder 0.058, decals 0.062, markings 0.065, lines 0.066, sidewalk slabs CURB 0.15.
+-// ?ladder=0 = the old offsets.
++// ?ladder=0 = the old offsets, ?ladder=w4 = the W4 factors (before ground nov19b).
+ export const LADDER_ON = !(
+   typeof location !== 'undefined' && /[?&]ladder=0\b/.test(location.search)
+ );
+ // rung: [units, factor]
++// (ground nov19b, user: "jiggly, overlapping, quickly glitching layers") the factors were compacted. Two problems with the old
++// spread (-0.75 per land rung down to -3.25 for paint):
++//   - inversions with the curb: the poured curb's gutter pan lies 8-10 mm OVER the asphalt / junction but is drawn with the
++//     sidewalk batch, which the old ladder pulled LESS (-1.75 vs -2.25 / -2.5). A 0.5 slope-step difference beats an 8 mm gap
++//     beyond ~15 m (0.5 px of depth slope ~ 0.55 mm per m of distance), so the gutter strip flickered with the road under jitter.
++//     The sidewalk rung now matches the junction rung (the real height gap decides, at any distance).
++//   - the slope term also pulls the ground in front of whatever stands on it: at grazing angles 1 factor step is ~1 px of
++//     depth, so tires, feet, poles and curb feet sank 2-3 px into the road at 30-80 m and that edge crawled under the TAA jitter.
++//     Land covers keep their W4 factors (-0.75 .. -1.375), roads and slabs share -1.5 .. -1.625 (still well clear of the terrain
++//     under them) and only thin paint / decals sit above that. Order of the flat road layers is kept by the real y gaps (5-20 mm: 100+ depth steps at 100 m) and the units.
+ export const LADDER = {
+   land: [-1, -0.5], // unchanged (dressing.v2.js looks the land material up by these exact values)
+   sand: [-2, -0.75],
+   grass: [-3, -1],
+   parking: [-4, -1.25],
+-  wood: [-5, -1.5],
+-  sidewalk: [-7, -1.75],
+-  promenade: [-7, -1.75],
+-  panels: [-7, -1.75],
+-  paving2: [-8, -1.875], // a dressing pavement laid over the sidewalk slab (brickellRow), under the grates / pools below
+-  overSidewalk: [-9, -2], // tree grates, mulch collars, lamp light pools, flush covers on a sidewalk
+-  dirtRoad: [-9, -2],
+-  asphalt: [-11, -2.25],
+-  junction: [-13, -2.5],
+-  shoulder: [-15, -2.75],
+-  decal: [-17, -3],
+-  cover: [-17, -3],
+-  markings: [-19, -3.25],
+-  lines: [-19, -3.25],
++  wood: [-5, -1.375],
++  sidewalk: [-7, -1.625],
++  promenade: [-7, -1.625],
++  panels: [-7, -1.625],
++  paving2: [-8, -1.75], // a dressing pavement laid over the sidewalk slab (brickellRow), under the grates / pools below
++  overSidewalk: [-9, -1.875], // tree grates, mulch collars, lamp light pools, flush covers on a sidewalk
++  dirtRoad: [-9, -1.5],
++  asphalt: [-11, -1.5],
++  junction: [-13, -1.625],
++  shoulder: [-15, -1.625],
++  decal: [-17, -2],
++  cover: [-17, -2],
++  markings: [-19, -2.125],
++  lines: [-19, -2.125],
+ };
++// the W4 factors, for A/B shots (?ladder=w4)
++const LADDER_W4_FACTOR = {
++  sand: -0.75,
++  grass: -1,
++  parking: -1.25,
++  wood: -1.5,
++  sidewalk: -1.75,
++  promenade: -1.75,
++  panels: -1.75,
++  paving2: -1.875,
++  overSidewalk: -2,
++  dirtRoad: -2,
++  asphalt: -2.25,
++  junction: -2.5,
++  shoulder: -2.75,
++  decal: -3,
++  cover: -3,
++  markings: -3.25,
++  lines: -3.25,
++};
++const LADDER_W4 = typeof location !== 'undefined' && /[?&]ladder=w4\b/.test(location.search);
++if (LADDER_W4) {
++  for (const k of Object.keys(LADDER_W4_FACTOR)) LADDER[k][1] = LADDER_W4_FACTOR[k];
++}
+ export function ladder(mat, key) {
+   if (!LADDER_ON || !mat || !mat.isMaterial) return mat;
+   const r = LADDER[key];
+diff --git a/src/world/ground/groundEdge.js b/src/world/ground/groundEdge.js
+index fc08c56b..b81d7b23 100644
+--- a/src/world/ground/groundEdge.js
++++ b/src/world/ground/groundEdge.js
+@@ -104,7 +104,11 @@ void main() {`,
+             // small chunks (5-15 cm) and grit, densest at the edge; the sand around them is darkened by asphalt dust
+             float c1 = gN(wp * 13.0 + 1.7), c2 = gN(wp * 37.0 - 3.1), c3 = gN(wp * 1.7 + 8.8);
+             float edgeK = smoothstep(0.2, 0.48, gmA);
+-            gmCrumb = cz * max(step(0.86 - edgeK * 0.1 - c3 * 0.08, c1 * 0.6 + c2 * 0.4) * 0.85, step(0.9 - edgeK * 0.06, c2) * 0.6);
++            // (ground nov19b) soft thresholds and a footprint fade: the 2.7 cm grit octave aliased into speckle past a few meters
++            float cFw = max((fwidth(wp.x) + fwidth(wp.y)) * 0.5, 1e-4);
++            float cT1 = 0.86 - edgeK * 0.1 - c3 * 0.08, cT2 = 0.9 - edgeK * 0.06;
++            gmCrumb = cz * max(smoothstep(cT1 - 0.02, cT1 + 0.02, c1 * 0.6 + c2 * 0.4) * 0.85, smoothstep(cT2 - 0.02, cT2 + 0.02, c2) * 0.6);
++            gmCrumb *= 1.0 - smoothstep(0.012, 0.026, cFw);
+             gs.alb *= 1.0 - cz * edgeK * 0.18 * (0.6 + 0.4 * c3);
+             gs.alb = mix(gs.alb, vec3(0.16, 0.155, 0.148) * (0.8 + 0.4 * c2), gmCrumb); gs.rough = mix(gs.rough, 0.85, gmCrumb); gs.h = mix(gs.h, 0.75, gmCrumb);
+           }
+@@ -161,13 +165,16 @@ float reN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
+           '#include <normal_fragment_begin>',
+           /* glsl */ `{
+         vec2 w = vGmW.xz; float fine = gmFine(w);
++        // (ground nov19b) pixel footprint (m): noise octaves fade to their mean before they alias (the ragged-edge discard and the
++        // grit below sparkled along every open road edge while the camera moved)
++        float reFw = max((fwidth(w.x) + fwidth(w.y)) * 0.5, 1e-4);
+         { // Keys asphalt (mock-up): pale, sun-bleached, a thin film of coral sand in patches; shallow puddles linger in the low spots
+           float kk = smoothstep(4150.0, 4500.0, w.y);
+           if (kk > 0.0 && vGmW.y < 1.2) {
+             float b1 = reN(w * 0.21 + 1.3), b2 = reN(w * 1.7 - 4.1), b3 = reN(w * 6.3 + 2.2);
+             float l = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+             vec3 bleached = mix(diffuseColor.rgb, vec3(l) * vec3(1.06, 1.03, 0.96), 0.5) * 1.22;
+-            float g4 = reN(w * 23.0 + 9.9); float film = smoothstep(0.5, 0.8, b1 * 0.55 + b2 * 0.45) * smoothstep(0.2, 0.7, b3 * 0.5 + g4 * 0.5); // drifted sand: patchy at 3 scales and grainy, not a soft cloud
++            float g4 = mix(reN(w * 23.0 + 9.9), 0.5, smoothstep(0.2, 0.4, reFw * 23.0)); float film = smoothstep(0.5, 0.8, b1 * 0.55 + b2 * 0.45) * smoothstep(0.2, 0.7, b3 * 0.5 + g4 * 0.5); // drifted sand: patchy at 3 scales and grainy, not a soft cloud
+             diffuseColor.rgb = mix(diffuseColor.rgb, bleached, kk * 0.85);
+             diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.5, 0.47, 0.41) * (0.85 + 0.3 * b3), film * 0.4 * kk);
+             roughnessFactor = mix(roughnessFactor, 0.97, film * 0.5 * kk);
+@@ -180,8 +187,9 @@ float reN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
+           vec4 gn = gmNear(w);
+           float open = (1.0 - smoothstep(0.06, 0.18, gn.g)) * fine;
+           if (open > 0.01 && gn.r < 0.82) {
+-            float n1 = reN(w * 1.6 + 3.1), n2 = reN(w * 5.3 - 1.7), n3 = reN(w * 17.0 + 0.3);
+-            float g1 = reN(w * 41.0 + 5.5);
++            float n1 = reN(w * 1.6 + 3.1), n2 = reN(w * 5.3 - 1.7);
++            float n3 = mix(reN(w * 17.0 + 0.3), 0.5, smoothstep(0.2, 0.4, reFw * 17.0));
++            float g1 = mix(reN(w * 41.0 + 5.5), 0.5, smoothstep(0.2, 0.4, reFw * 41.0));
+             float cut = 0.5 + (n1 * 0.45 + n2 * 0.3 + n3 * 0.25) * 0.15 * open + (g1 - 0.5) * 0.035 * open + 0.01; // ragged at 3 scales, grit at the very edge
+             if (gn.r < cut) discard;
+             float keys = smoothstep(4150.0, 4500.0, w.y);
+@@ -247,7 +255,10 @@ float feN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
+           diffuseColor.rgb = mix(diffuseColor.rgb, soil, wd * 0.85);
+           roughnessFactor = mix(roughnessFactor, 0.95, wd);
+           float cz = smoothstep(0.16, 0.36, gn.r) * (1.0 - smoothstep(0.5, 0.62, gn.r)) * gmFine(w) * (1.0 - smoothstep(0.06, 0.18, gn.g));
+-          float crumb = cz * step(0.8, feN(w * 7.3 + 1.7) * 0.55 + feN(w * 19.0 - 3.1) * 0.45);
++          // (ground nov19b) 5 cm crumbs: soft-edged, and gone once a pixel covers ~2 cm (a hard step aliased into speckle)
++          float feFw = max((fwidth(w.x) + fwidth(w.y)) * 0.5, 1e-4);
++          float crumbN = feN(w * 7.3 + 1.7) * 0.55 + feN(w * 19.0 - 3.1) * 0.45;
++          float crumb = cz * smoothstep(0.78, 0.83, crumbN) * (1.0 - smoothstep(0.01, 0.022, feFw));
+           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.1, 0.098, 0.095), crumb);
+         }
+       }
+diff --git a/src/world/miami/materials.js b/src/world/miami/materials.js
+index e2e1f7e7..c6eea939 100644
+--- a/src/world/miami/materials.js
++++ b/src/world/miami/materials.js
+@@ -1085,6 +1085,13 @@ export async function createMaterials(renderer) {
+       loadSet(renderer, 'weathered_planks'),
+       loadSet(renderer, 'brushed_concrete'),
+     ]);
++    // (ground nov19b, user: "this just looks really bad with the concrete") lots and aprons: the brushed-concrete scan carries
++    // big trowel swirls in its normal and albedo, which read as a repeating fingerprint over a whole lot and sparkle at
++    // grazing angles. The calm hangar-floor scan (already loaded for the airport aprons by terrain.js: the same cached
++    // textures, no extra memory) is plain poured concrete; the 4.5 m joints and stains still come from groundWear.
++    // ?lotconc=old = the brushed scan.
++    const LOT_OLD = typeof location !== 'undefined' && /[?&]lotconc=old\b/.test(location.search);
++    const sLot = LOT_OLD ? sConc : await loadSet(renderer, 'hangar_concrete_floor');
+     const rooms = await bakeRoomAtlas(renderer);
+     M.facade = createFacadeMaterial(wallArr, rooms, facU);
+     M.facade.userData.pbr = 'facade-array';
+@@ -1114,7 +1121,12 @@ export async function createMaterials(renderer) {
+       mat.needsUpdate = true;
+     };
+     full(M.sidewalk, sSide, 1.75);
+-    full(M.parking, sConc, 1.45, 0.6);
++    // same mean brightness as before: the hangar scan's albedo is ~4.2x darker than the brushed one
++    if (LOT_OLD) full(M.parking, sConc, 1.45, 0.6);
++    else {
++      full(M.parking, sLot, 6.1, 0.6);
++      M.parking.normalScale.set(0.6, 0.6);
++    }
+     full(M.panels, sSide, 1.9, 2.4);
+     full(M.promenade, sSide, 1, 3.2);
+     M.promenade.color.setRGB(2.1, 1.5, 1.36);
+@@ -1322,6 +1334,9 @@ export async function createMaterials(renderer) {
+           vec2 jw = max( fwidth( jp ), vec2( 1e-4 ) );
+           float jl = 1.0 - smoothstep( 0.5 - ${joint[3].toFixed(3)} / ${joint[0].toFixed(3)} - jw.x, 0.5 - jw.x * 0.5, max( jf.x, jf.y * ${(joint[0] / joint[1]).toFixed(3)} ) );
+           jl = ( 1.0 - jl ) * clamp( 0.35 / max( jw.x, jw.y ) - 0.4, 0.0, 1.0 );
++          // (ground nov19b) once a pixel is wider than the joint, the band is drawn about half a pixel wide: scale its contrast
++          // by the share of the pixel the real joint covers (a grid of full-strength 1 px lines read as moire on every lot)
++          jl *= ${(joint[3] / joint[0]).toFixed(4)} / ( ${(joint[3] / joint[0]).toFixed(4)} + 0.5 * max( jw.x, jw.y ) );
+           float ju = psWH( floor( jp ) + 3.7 );
+           diffuseColor.rgb *= ( 1.0 - ${joint[4].toFixed(3)} * jl ) * ( 0.96 + 0.08 * ju );
+           roughnessFactor = mix( roughnessFactor, 0.95, jl );
+diff --git a/src/world/surfaces/surfaceShaders.js b/src/world/surfaces/surfaceShaders.js
+index b8b01995..052b35ab 100644
+--- a/src/world/surfaces/surfaceShaders.js
++++ b/src/world/surfaces/surfaceShaders.js
+@@ -63,7 +63,9 @@ vec4 srfTexB(sampler2D t, vec2 uv, float bias) {
+ // (r3-world) tar crack-seal band: the binder squeezed out unevenly (ragged rim, a few cm of jitter at close range), the line fades
+ // out by pixel footprint like before (no shimmer far away)
+ float srfTarBand(float d, float tw, vec2 w, float fwM) {
+-  float rag = ((srfN(w * 23.0) - 0.5) * 0.5 + (srfN(w * 61.0 + 3.3) - 0.5) * 0.35) * clamp(0.012 / fwM, 0.0, 1.0);
++  // (ground nov19b) octaves fade by pixel footprint (the 1.6 cm one sparkled along the band edge at mid range)
++  float rag = (srfN(w * 23.0) - 0.5) * 0.5 * (1.0 - smoothstep(0.2, 0.4, fwM * 23.0))
++    + (srfN(w * 61.0 + 3.3) - 0.5) * 0.35 * (1.0 - smoothstep(0.2, 0.4, fwM * 61.0));
+   float t = tw * (1.0 + rag);
+   return (1.0 - smoothstep(t, t + fwM, d)) * clamp(tw * 2.5 / fwM, 0.0, 1.0);
+ }
+@@ -263,8 +265,8 @@ ${
+   // (r3-world) tar sealant body: near-black binder with sand / fine-aggregate grit pressed into it (pale flecks, darker pools),
+   // a slight sheen where it is thick and smooth, rougher where the grit shows; the grit fades out by pixel footprint
+   float tGF = 1.0 - smoothstep(0.004, 0.012, fwM);
+-  float tGrit = srfN(w * 38.0) * 0.6 + srfN(w * 91.0 + 1.3) * 0.4;
+-  float tFleck = step(0.86, srfH(floor(w * 160.0))) * tGF;
++  float tGrit = mix(srfN(w * 38.0) * 0.6 + srfN(w * 91.0 + 1.3) * 0.4, 0.5, smoothstep(0.2, 0.4, fwM * 91.0));
++  float tFleck = step(0.86, srfH(floor(w * 160.0))) * (1.0 - smoothstep(0.0015, 0.003, fwM)); // 6 mm cells: only while a cell spans 2+ px
+   vec3 tarCol = vec3(0.030, 0.029, 0.027) * (0.8 + 0.55 * (tGrit - 0.5) * tGF) + vec3(0.075, 0.07, 0.062) * tFleck;
+   diffuseColor.rgb = mix(diffuseColor.rgb, tarCol, tar * 0.88);
+   diffuseColor.rgb *= 1.0 - 0.6 * crk;
+@@ -288,8 +290,12 @@ if (uSrf.x > 0.5) {
+   #endif
+   float age = 0.45 + (srfN(w * 0.02 + 2.0) - 0.5) * 0.7;
+   float wear = clamp(age * 0.45 + wheel * 0.75, 0.0, 1.0);
+-  float wn = srfN(w * 7.0) * 0.55 + srfN(w * 23.0 + 3.0) * 0.3 + srfN(w * 61.0) * 0.15;
+-  float near = 1.0 - smoothstep(0.004, 0.012, fwM);
++  // (ground nov19b) each octave goes to its mean before it gets near one cycle per two pixels: the discard below is a hard
++  // per-pixel cut, and the 1.6 cm octave aliased into a crawling speckle along every stripe edge at 5-12 m
++  float wn = srfN(w * 7.0) * 0.55
++    + mix(srfN(w * 23.0 + 3.0), 0.5, smoothstep(0.2, 0.4, fwM * 23.0)) * 0.3
++    + mix(srfN(w * 61.0), 0.5, smoothstep(0.2, 0.4, fwM * 61.0)) * 0.15;
++  float near = 1.0 - smoothstep(0.003, 0.008, fwM);
+   if (wn < wear * 0.62 * near) discard;                                     // chipped: the asphalt shows
+   float gone = smoothstep(0.0, 0.25, wear * 0.62 - wn + 0.12);
+   vec3 asph = vec3(0.08, 0.08, 0.082);
+@@ -315,7 +321,8 @@ if (uSrf.x > 0.5) {
+   #endif
+   if (wN.y > 0.7 && tactile) {
+     // detectable warning pad: truncated domes on a 6 cm grid, molded plastic
+-    float fD = 1.0 - smoothstep(0.004, 0.012, fwM);
++    // (ground nov19b) 2.3 cm domes on a 6 cm grid: gone before a pixel reaches ~1/4 of the grid (they turned into moire at 4-12 mm/px)
++    float fD = 1.0 - smoothstep(0.0025, 0.006, fwM);
+     vec2 g = wl / 0.06, f = fract(g) - 0.5; float r = length(f) * 0.06, R = 0.0115;
+     float dome = 1.0 - smoothstep(R * 0.8, R, r);
+     srfTilt += (r > 1e-5 ? f / length(f) : vec2(0.0)) * smoothstep(R * 0.45, R, r) * dome * 1.2 * fD;
+@@ -460,9 +467,23 @@ export function patchSurface(mat, kind, { lane = false, conc = null, slab = fals
+         '#include <roughnessmap_fragment>',
+         '#include <roughnessmap_fragment>' + WALK_MAIN,
+       );
++      // (ground nov19b, user: "grainy") the sidewalk / paver scans are 2048 px per 2.4-3 m (~1.5 mm a texel) with a salt-and-pepper
++      // aggregate: sampled at the stock mip it crawled under the TAA jitter at 3-15 m. Half a mip softer costs nothing visible
++      // at the feet (a pixel there is already ~1 mm) and calms the speckle; the normal map gets the same bias (no sun sparkle).
++      const walkMap = resolved(
++        'map_fragment',
++        'texture2D( map, vMapUv )',
++        'texture2D( map, vMapUv, 0.6 )',
++      );
++      if (walkMap) fs = fs.replace('#include <map_fragment>', walkMap);
++      const walkNrm = resolved(
++        'normal_fragment_maps',
++        'texture2D( normalMap, vNormalMapUv )',
++        'texture2D( normalMap, vNormalMapUv, 0.6 )',
++      );
+       fs = fs.replace(
+         '#include <normal_fragment_maps>',
+-        '#include <normal_fragment_maps>' + TILT_APPLY,
++        (walkNrm || '#include <normal_fragment_maps>') + TILT_APPLY,
+       );
+     }
+     sh.fragmentShader = fs;

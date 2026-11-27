@@ -1,0 +1,30 @@
+{
+  "set": "s8",
+  "when": "2026-11-17T15:15:32.260Z",
+  "shots": {
+    "shore6_top": {
+      "avgMs": 37.43,
+      "calls": 362
+    },
+    "shore6_low": {
+      "avgMs": 27.57,
+      "calls": 694
+    },
+    "shore7": {
+      "avgMs": 34.6,
+      "calls": 636
+    },
+    "keys_far": {
+      "avgMs": 13860.8,
+      "calls": 917
+    },
+    "beach_air": {
+      "avgMs": 32.98,
+      "calls": 736
+    }
+  },
+  "errors": [
+    "ERR [env] failed ReferenceError: nearFnLate is not defined\n    at patchShadowChunks (http://127.0.0.1:5200/src/world/env/shadows.js?t=1794928531886:33:89)\n    at createEnvironment (http://127.0.0.1:5200/src/world/environment.js?t=1794928531886:80:19)\n    at game.env.safe.update (http://127.0.0.1:5200/src/main.js:96:38)\n    at safe (http://127.0.0.1:5200/src/main.js:54:22)\n    at boot (http://127.0.0.1:5200/src/main.js:96:20)",
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

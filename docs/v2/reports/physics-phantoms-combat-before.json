@@ -1,0 +1,456 @@
+{
+ "tag": "combat-before",
+ "q": "",
+ "areas": [
+  {
+   "name": "downtown",
+   "center": [
+    407,
+    -110
+   ],
+   "stops": [
+    {
+     "at": [
+      401.6,
+      -50.4
+     ],
+     "roads": {
+      "rays": 204,
+      "colHits": 0,
+      "roadM": 200.9696592621141,
+      "points": 102,
+      "phantoms": [],
+      "missing": []
+     },
+     "open": {
+      "rays": 336,
+      "colHits": 5,
+      "roadM": 0,
+      "points": 21,
+      "phantoms": [],
+      "missing": []
+     },
+     "terr": null,
+     "off": {
+      "vehicles/vehicles.js:660 < vehicles/vehicles.js:2778": 12,
+      "vehicles/vehicles.js:645 < vehicles/vehicles.js:2778": 6,
+      "vehicles/boats.js:946 < vehicles/boats.js:3440": 1,
+      "vehicles/vehicles.js:645 < vehicles/vehicles.js:2637": 2,
+      "vehicles/vehicles.js:660 < vehicles/vehicles.js:2637": 4,
+      "gameplay/police.js:185 < gameplay/police.js:252": 12,
+      "world/setpieces/nicoHouse/nicoHouse.v2.js:404 < main.js:1758": 1,
+      "npc/peds.js:1394 < npc/peds.js:1560": 1
+     }
+    },
+    {
+     "at": [
+      297.3,
+      -137.1
+     ],
+     "roads": {
+      "rays": 292,
+      "colHits": 0,
+      "roadM": 248.29391953344492,
+      "points": 146,
+      "phantoms": [],
+      "missing": []
+     },
+     "open": {
+      "rays": 304,
+      "colHits": 4,
+      "roadM": 0,
+      "points": 19,
+      "phantoms": [],
+      "missing": [
+       {
+        "x": 308.03,
+        "y": 0.75,
+        "z": -89.58,
+        "h": 0.6,
+        "where": "open",
+        "mesh": "npc-far:p02:LOD1|npcPeopleFar",
+        "dc": null
+       },
+       {
+        "x": 307.94,
+        "y": 1.35,
+        "z": -89.67,
+        "h": 1.2,
+        "where": "open",
+        "mesh": "npc-far:p02:LOD1|npcPeopleFar",
+        "dc": null
+       },
+       {
+        "x": 282.18,
+        "y": 0.75,
+        "z": -149.43,
+        "h": 0.6,
+        "where": "open",
+        "mesh": "miami-city|MeshStandardMaterial",
+        "dc": null
+       },
+       {
+        "x": 282.18,
+        "y": 1.35,
+        "z": -149.43,
+        "h": 1.2,
+        "where": "open",
+        "mesh": "miami-city|MeshStandardMaterial",
+        "dc": null
+       }
+      ]
+     },
+     "terr": null,
+     "off": {
+      "vehicles/vehicles.js:660 < vehicles/vehicles.js:2778": 12,
+      "vehicles/vehicles.js:645 < vehicles/vehicles.js:2778": 6,
+      "vehicles/boats.js:946 < vehicles/boats.js:3440": 1,
+      "vehicles/vehicles.js:645 < vehicles/vehicles.js:2637": 2,
+      "vehicles/vehicles.js:660 < vehicles/vehicles.js:2637": 4,
+      "gameplay/police.js:185 < gameplay/police.js:252": 12,
+      "world/setpieces/nicoHouse/nicoHouse.v2.js:404 < main.js:1758": 1,
+      "npc/peds.js:1394 < npc/peds.js:1560": 1
+     }
+    },
+    {
+     "at": [
+      512.2,
+      2.5
+     ],
+     "roads": {
+      "rays": 216,
+      "colHits": 0,
+      "roadM": 210.32848502886918,
+      "points": 108,
+      "phantoms": [],
+      "missing": []
+     },
+     "open": {
+      "rays": 352,
+      "colHits": 13,
+      "roadM": 0,
+      "points": 22,
+      "phantoms": [
+       {
+        "x": 533.9,
+        "y": 0.75,
+        "z": 37.42,
+        "h": 0.6,
+        "where": "open",
+        "shape": "trimesh",
+        "body": "static",
+        "tag": null,
+        "owner": "world/miami/tilebuild.js:14233 < world/miami/tilebuild.js:14644",
+        "speed": 0,
+        "tileNear": true,
+        "inView": false,
+        "handle": 6.960146195695e-312
+       },
+       {
+        "x": 533.9,
+        "y": 1.35,
+        "z": 37.42,
+        "h": 1.2,
+        "where": "open",
+        "shape": "trimesh",
+        "body": "static",
+        "tag": null,
+        "owner": "world/miami/tilebuild.js:14233 < world/miami/tilebuild.js:14644",
+        "speed": 0,
+        "tileNear": true,
+        "inView": false,
+        "handle": 6.960146195695e-312
+       },
+       {
+        "x": 520.25,
+        "y": 0.75,
+        "z": 35.07,
+        "h": 0.6,
+        "where": "open",
+        "shape": "trimesh",
+        "body": "static",
+        "tag": null,
+        "owner": "world/miami/tilebuild.js:14233 < world/miami/tilebuild.js:14415",
+        "speed": 0,
+        "tileNear": true,
+        "inView": false,
+        "handle": 6.960146195463e-312
+       },
+       {
+        "x": 520.25,
+        "y": 1.35,
+        "z": 35.07,
+        "h": 1.2,
+        "where": "open",
+        "shape": "trimesh",
+        "body": "static",
+        "tag": null,
+        "owner": "world/miami/tilebuild.js:14233 < world/miami/tilebuild.js:14415",
+        "speed": 0,
+        "tileNear": true,
+        "inView": false,
+        "handle": 6.960146195463e-312
+       },
+       {
+        "x": 533.67,
+        "y": 0.75,
+        "z": 37.36,
+        "h": 0.6,
+        "where": "open",
+        "shape": "trimesh",
+        "body": "static",
+        "tag": null,
+        "owner": "world/miami/tilebuild.js:14233 < world/miami/tilebuild.js:14644",
+        "speed": 0,
+        "tileNear": true,
+        "inView": false,
+        "handle": 6.960146195695e-312
+       },
+       {
+        "x": 533.67,
+        "y": 1.35,
+        "z": 37.36,
+        "h": 1.2,
+        "where": "open",
+        "shape": "trimesh",
+        "body": "static",
+        "tag": null,
+        "owner": "world/miami/tilebuild.js:14233 < world/miami/tilebuild.js:14644",
+        "speed": 0,
+        "tileNear": true,
+        "inView": false,
+        "handle": 6.960146195695e-312
+       }
+      ],
+      "missing": []
+     },
+     "terr": null,
+     "off": {
+      "vehicles/vehicles.js:660 < vehicles/vehicles.js:2778": 12,
+      "vehicles/vehicles.js:645 < vehicles/vehicles.js:2778": 6,
+      "vehicles/boats.js:946 < vehicles/boats.js:3440": 1,
+      "vehicles/vehicles.js:645 < vehicles/vehicles.js:2637": 2,
+      "vehicles/vehicles.js:660 < vehicles/vehicles.js:2637": 4,
+      "gameplay/police.js:185 < gameplay/police.js:252": 12,
+      "world/setpieces/nicoHouse/nicoHouse.v2.js:404 < main.js:1758": 1,
+      "npc/peds.js:1394 < npc/peds.js:1560": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "keys",
+   "center": [
+    -1155,
+    5500
+   ],
+   "stops": [
+    {
+     "at": [
+      -1155,
+      5500
+     ],
+     "roads": {
+      "rays": 0,
+      "colHits": 0,
+      "roadM": 0,
+      "points": 0,
+      "phantoms": [],
+      "missing": []
+     },
+     "open": {
+      "rays": 0,
+      "colHits": 0,
+      "roadM": 0,
+      "points": 0,
+      "phantoms": [],
+      "missing": []
+     },
+     "terr": {
+      "n": 0,
+      "drawnMinusCol": [],
+      "ghaMinusDrawn": [],
+      "npcMinusDrawn": [],
+      "noCollider": 0,
+      "insideSolid": 0,
+      "lodOnly": 0,
+      "onProp": 0,
+      "lodDrawnMinusCol": [],
+      "worst": [],
+      "noDrawn": 441,
+      "groundMeshes": {}
+     },
+     "off": {
+      "npc/peds.js:1394 < npc/peds.js:1560": 32,
+      "vehicles/vehicles.js:660 < vehicles/vehicles.js:2778": 12,
+      "vehicles/vehicles.js:645 < vehicles/vehicles.js:2778": 6,
+      "vehicles/boats.js:946 < vehicles/boats.js:3440": 1,
+      "vehicles/vehicles.js:645 < vehicles/vehicles.js:2637": 2,
+      "vehicles/vehicles.js:660 < vehicles/vehicles.js:2637": 4,
+      "gameplay/police.js:185 < gameplay/police.js:252": 12,
+      "world/setpieces/nicoHouse/nicoHouse.v2.js:404 < main.js:1758": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "homestead",
+   "center": [
+    -1320,
+    3190
+   ],
+   "stops": [
+    {
+     "at": [
+      -1320,
+      3190
+     ],
+     "roads": {
+      "rays": 0,
+      "colHits": 0,
+      "roadM": 0,
+      "points": 0,
+      "phantoms": [],
+      "missing": []
+     },
+     "open": {
+      "rays": 0,
+      "colHits": 0,
+      "roadM": 0,
+      "points": 0,
+      "phantoms": [],
+      "missing": []
+     },
+     "terr": {
+      "n": 0,
+      "drawnMinusCol": [],
+      "ghaMinusDrawn": [],
+      "npcMinusDrawn": [],
+      "noCollider": 0,
+      "insideSolid": 0,
+      "lodOnly": 0,
+      "onProp": 0,
+      "lodDrawnMinusCol": [],
+      "worst": [],
+      "noDrawn": 441,
+      "groundMeshes": {}
+     },
+     "off": {
+      "npc/peds.js:1394 < npc/peds.js:1560": 32,
+      "vehicles/vehicles.js:660 < vehicles/vehicles.js:2778": 12,
+      "vehicles/vehicles.js:645 < vehicles/vehicles.js:2778": 6,
+      "vehicles/boats.js:946 < vehicles/boats.js:3440": 1,
+      "vehicles/vehicles.js:645 < vehicles/vehicles.js:2637": 2,
+      "vehicles/vehicles.js:660 < vehicles/vehicles.js:2637": 4,
+      "gameplay/police.js:185 < gameplay/police.js:252": 12,
+      "world/setpieces/nicoHouse/nicoHouse.v2.js:404 < main.js:1758": 1
+     }
+    }
+   ]
+  }
+ ],
+ "totals": {
+  "roadKm": 0.66,
+  "roadPhantomsPerKm": 0,
+  "phantomClusters": 2,
+  "phantomClustersInView": 0,
+  "staticPhantomClusters": 2,
+  "missingClusters": 2,
+  "phantomByOwner": {
+   "world/miami/tilebuild.js:14233 < world/miami/tilebuild.js:14644 [static trimesh, out of view]": 1,
+   "world/miami/tilebuild.js:14233 < world/miami/tilebuild.js:14415 [static trimesh, out of view]": 1
+  },
+  "missingByMesh": {
+   "npc-far:p02:LOD1|npcPeopleFar": 1,
+   "miami-city|MeshStandardMaterial": 1
+  },
+  "terrainDrawnMinusCollider": null,
+  "groundHeightAtMinusDrawn": null,
+  "npcGroundMinusDrawn": null,
+  "terrainSinkOver3cm": 0,
+  "terrainFloatOver3cm": 0,
+  "lodOnlyGroundMinusCollider": null
+ },
+ "consoleErrors": [
+  "EXC TypeError: Junk found after end of compressed data.",
+  "EXC TypeError: Junk found after end of compressed data.",
+  "EXC TypeError: The compressed data was not valid: incorrect header check.",
+  "EXC TypeError: The compressed data was not valid: incorrect header check.",
+  "EXC TypeError: The compressed data was not valid: incorrect header check.",
+  "EXC TypeError: The compressed data was not valid: incorrect header check.",
+  "EXC TypeError: Junk found after end of compressed data.",
+  "EXC TypeError: Junk found after end of compressed data.",
+  "EXC TypeError: The compressed data was not valid: incorrect header check.",
+  "EXC TypeError: The compressed data was not valid: incorrect header check.",
+  "EXC TypeError: The compressed data was not valid: incorrect header check.",
+  "EXC TypeError: The compressed data was not valid: incorrect header check.",
+  "EXC TypeError: Junk found after end of compressed data.",
+  "EXC TypeError: Junk found after end of compressed data.",
+  "EXC TypeError: The compressed data was not valid: incorrect header check.",
+  "EXC TypeError: The compressed data was not valid: incorrect header check.",
+  "EXC TypeError: The compressed data was not valid: incorrect header check.",
+  "EXC TypeError: The compressed data was not valid: incorrect header check.",
+  "EXC TypeError: Junk found after end of compressed data.",
+  "EXC TypeError: Junk found after end of compressed data."
+ ],
+ "phantomList": [
+  {
+   "x": 533.9,
+   "y": 0.75,
+   "z": 37.42,
+   "h": 0.6,
+   "where": "open",
+   "shape": "trimesh",
+   "body": "static",
+   "tag": null,
+   "owner": "world/miami/tilebuild.js:14233 < world/miami/tilebuild.js:14644",
+   "speed": 0,
+   "tileNear": true,
+   "inView": false,
+   "handle": 6.960146195695e-312,
+   "area": "downtown",
+   "n": 4
+  },
+  {
+   "x": 520.25,
+   "y": 0.75,
+   "z": 35.07,
+   "h": 0.6,
+   "where": "open",
+   "shape": "trimesh",
+   "body": "static",
+   "tag": null,
+   "owner": "world/miami/tilebuild.js:14233 < world/miami/tilebuild.js:14415",
+   "speed": 0,
+   "tileNear": true,
+   "inView": false,
+   "handle": 6.960146195463e-312,
+   "area": "downtown",
+   "n": 2
+  }
+ ],
+ "missingList": [
+  {
+   "x": 308.03,
+   "y": 0.75,
+   "z": -89.58,
+   "h": 0.6,
+   "where": "open",
+   "mesh": "npc-far:p02:LOD1|npcPeopleFar",
+   "dc": null,
+   "area": "downtown",
+   "n": 2
+  },
+  {
+   "x": 282.18,
+   "y": 0.75,
+   "z": -149.43,
+   "h": 0.6,
+   "where": "open",
+   "mesh": "miami-city|MeshStandardMaterial",
+   "dc": null,
+   "area": "downtown",
+   "n": 2
+  }
+ ]
+}

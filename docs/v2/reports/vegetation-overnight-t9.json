@@ -1,0 +1,52 @@
+{
+ "set": "t9",
+ "when": "2026-11-17T09:55:06.392Z",
+ "runs": {
+  "A": {
+   "homestead_air": {
+    "avgMs": 125.78,
+    "p95Ms": 194.1,
+    "calls": 957,
+    "tris": 6943569,
+    "csDraws": 195,
+    "csGenAvg": 0.45,
+    "csGenMax": 12.5,
+    "csRebucket": 1.14,
+    "audit": "{\"trees\":628,\"floating\":0,\"onRoad\":0,\"solid\":0,\"crowded\":15,\"ex\":[]}"
+   },
+   "homestead_street": {
+    "avgMs": 56.78,
+    "p95Ms": 87.4,
+    "calls": 744,
+    "tris": 6609957,
+    "csDraws": 205,
+    "csGenAvg": 0.47,
+    "csGenMax": 12.5,
+    "csRebucket": 1.32,
+    "audit": "{\"trees\":584,\"floating\":0,\"onRoad\":0,\"solid\":0,\"crowded\":17,\"ex\":[]}"
+   },
+   "keys_yard": {
+    "avgMs": 60.24,
+    "p95Ms": 94.2,
+    "calls": 1054,
+    "tris": 5599330,
+    "csDraws": 250,
+    "csGenAvg": 0.48,
+    "csGenMax": 12.5,
+    "csRebucket": 1.33,
+    "audit": "{\"trees\":287,\"floating\":0,\"onRoad\":0,\"solid\":0,\"crowded\":5,\"ex\":[]}"
+   },
+   "keys_air": {
+    "avgMs": 55.32,
+    "p95Ms": 73.5,
+    "calls": 986,
+    "tris": 5300870,
+    "csDraws": 210,
+    "csGenAvg": 0.49,
+    "csGenMax": 12.5,
+    "csRebucket": 1.32,
+    "audit": "{\"trees\":286,\"floating\":0,\"onRoad\":0,\"solid\":0,\"crowded\":5,\"ex\":[]}"
+   }
+  }
+ }
+}

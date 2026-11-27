@@ -1,0 +1,57 @@
+{
+ "arrival": {
+  "place": {
+   "id": "hotel",
+   "x": 2381.38,
+   "z": -515.57
+  },
+  "card": "MIAMI BEACHThe CorallineDeco lobby, ocean views, no questions.",
+  "cutscene": null,
+  "ok": true
+ },
+ "yacht": {
+  "shots": [
+   {
+    "f": "docs/v2/shots/story_nov21/after/moment_yacht_s0.jpg",
+    "id": "moment.yachtJoin",
+    "shot": 0,
+    "into": 0.48168627451009616,
+    "sub": null
+   },
+   {
+    "f": "docs/v2/shots/story_nov21/after/moment_yacht_s1.jpg",
+    "id": "moment.yachtJoin",
+    "shot": 1,
+    "into": 0.46023611111152496,
+    "sub": null
+   },
+   {
+    "f": "docs/v2/shots/story_nov21/after/moment_yacht_s2.jpg",
+    "id": "moment.yachtJoin",
+    "shot": 2,
+    "into": 0.4608875000001862,
+    "sub": null
+   }
+  ],
+  "after": {
+   "status": "guest",
+   "y": 1.43,
+   "cue": "yacht_arrival_frigga",
+   "onBoard": true
+  }
+ },
+ "fail": {
+  "shots": [
+   {
+    "f": "docs/v2/shots/story_nov21/after/moment_fail_s0.jpg",
+    "id": "moment.missionFailed",
+    "shot": 0,
+    "into": 0.45559782608695654,
+    "sub": null
+   }
+  ],
+  "card": "Mission FailedThe boat was destroyed.\n      RetryQuit"
+ },
+ "errors": [],
+ "guests": 14
+}

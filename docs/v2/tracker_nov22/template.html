@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Southline Build Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hype, like a game's loading screen the night before launch; short and punchy, still honest.
+   IDEA: a Miami sunset arcade cabinet: neon sun, candy-striped loading bars, collectible stat tiles.
+   PICTURE: a giant striped loading bar with the final-push percent, over a sunset with palm silhouettes.
+   COLOUR and TYPE: sunset gradient (violet #2a0f4a -> hot pink #ff3d8b -> orange #ff9f43), teal #2ee6d6 accent; Bungee + Rubik.
+   LAYOUT: sunset hero with the bar, four tilted stat tiles, chunk bars, 2x2 screenshot cards; one column on phones. */
+:root {
+  color-scheme: dark;
+  --night: #170828;
+  --violet: #2a0f4a;
+  --pink: #ff3d8b;
+  --orange: #ff9f43;
+  --teal: #2ee6d6;
+  --gold: #ffd23f;
+  --ink: #fff7fb;
+  --soft: #e7c9e6;
+}
+:root[data-theme=light] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--ink);
+  font: 16px/1.5 Rubik, system-ui, sans-serif;
+  overflow-x: clip;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 max(5vw, 16px); }
+
+/* sunset hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 5vw, 60px) 0 clamp(90px, 12vw, 140px);
+  background: linear-gradient(180deg, #2a0f4a 0%, #6a1b6e 38%, #ff3d8b 72%, #ff9f43 100%);
+}
+.sun {
+  position: absolute;
+  left: 50%;
+  bottom: -14vw;
+  width: min(62vw, 640px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: repeating-linear-gradient(180deg, #ffe066 0 18px, transparent 18px 26px),
+    radial-gradient(circle, #ffe066, #ff8a3d);
+  -webkit-mask: linear-gradient(180deg, #000 45%, rgba(0, 0, 0, 0.4));
+  opacity: 0.85;
+}
+.palms { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; pointer-events: none; }
+.hero .wrap { position: relative; }
+.tag {
+  display: inline-block;
+  font: 700 13px Rubik, sans-serif;
+  background: var(--teal);
+  color: #10202a;
+  padding: 4px 10px;
+  border-radius: 99px;
+  transform: rotate(-2deg);
+}
+h1 {
+  font: 400 clamp(36px, 7vw, 72px)/1 Bungee, sans-serif;
+  margin: 14px 0 6px;
+  text-shadow: 0 4px 0 #8a1450, 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+.updated { margin: 0 0 26px; color: #ffe3f0; font-weight: 500; }
+.loader {
+  background: rgba(23, 8, 40, 0.75);
+  border: 3px solid #fff;
+  border-radius: 22px;
+  padding: 18px 20px 20px;
+  box-shadow: 0 8px 0 #8a1450;
+  max-width: 760px;
+}
+.loader .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.loader .big { font: 400 clamp(52px, 10vw, 96px)/1 Bungee, sans-serif; color: var(--gold); }
+.loader .lbl { font-weight: 700; color: #ffe3f0; }
+.track {
+  height: 30px;
+  margin-top: 10px;
+  border-radius: 99px;
+  background: #3a1a55;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+.fill {
+  height: 100%;
+  border-radius: 99px;
+  background: repeating-linear-gradient(-45deg, var(--pink) 0 16px, var(--orange) 16px 32px);
+  background-size: 45px 45px;
+}
+
+/* stat tiles */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: -60px;
+  position: relative;
+}
+.tile {
+  background: #fff;
+  color: #2a0f4a;
+  border-radius: 18px;
+  padding: 18px 16px 16px;
+  box-shadow: 0 7px 0 var(--pink);
+  text-align: center;
+}
+.tile:nth-child(odd) { transform: rotate(-1.5deg); }
+.tile:nth-child(even) { transform: rotate(1.5deg); }
+.tile b { display: block; font: 400 clamp(26px, 3.6vw, 38px)/1.05 Bungee, sans-serif; color: #c2186b; }
+.tile span { font-weight: 700; font-size: 14px; }
+
+h2 { font: 400 clamp(24px, 3.4vw, 32px)/1.1 Bungee, sans-serif; margin: 56px 0 18px; color: var(--teal); }
+.chunks { display: grid; gap: 14px; }
+.chunk {
+  background: #24103d;
+  border: 2px solid #4a2370;
+  border-radius: 18px;
+  padding: 14px 18px 16px;
+}
+.chunk .top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.chunk h3 { margin: 0; font: 700 17px/1.3 Rubik, sans-serif; }
+.chunk .pct { font: 400 22px Bungee, sans-serif; color: var(--gold); white-space: nowrap; }
+.chunk p { margin: 3px 0 10px; color: var(--soft); font-size: 14px; }
+.chunk .track { height: 16px; margin-top: 0; border-width: 0; }
+.chunk .fill.done { background: var(--teal); }
+
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+figure {
+  margin: 0;
+  background: #fff;
+  color: #2a0f4a;
+  border-radius: 16px;
+  padding: 10px 10px 12px;
+  box-shadow: 0 7px 0 var(--teal);
+}
+figure:nth-child(odd) { transform: rotate(-0.8deg); }
+figure:nth-child(even) { transform: rotate(0.8deg); }
+figure img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
+figcaption { padding: 10px 4px 0; font-size: 14px; }
+figcaption b { font-weight: 900; color: #c2186b; }
+.foot { color: var(--soft); font-size: 13px; margin: 48px 0 40px; }
+
+@media (max-width: 760px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shots { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fill { animation: slide 1.4s linear infinite; }
+  @keyframes slide { to { background-position: 45px 0; } }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="sun" aria-hidden="true"></div>
+  <svg class="palms" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g fill="#1a0630">
+      <path d="M0 300V250q300-30 600 0t600-10v60z" />
+      <g id="palm">
+        <path d="M120 300q6-90 -4-170l8-2q12 80 4 172z" />
+        <path d="M118 132q-50-30-96-6q46-6 92 14zM120 130q-20-50-78-58q50 22 74 62zM122 130q30-48 86-46q-52 12-80 50zM124 132q52-18 92 12q-46-18-88-6zM120 128q4-50 -22-80q32 30 28 82z" />
+      </g>
+      <use href="#palm" transform="translate(860 30) scale(0.85)" />
+      <use href="#palm" transform="translate(980 60) scale(0.7)" />
+      <use href="#palm" transform="translate(60 70) scale(0.6)" />
+    </g>
+  </svg>
+  <div class="wrap">
+    <span class="tag">BUILD TRACKER</span>
+    <h1>Southline</h1>
+    <p class="updated" id="updated"></p>
+    <div class="loader">
+      <div class="row"><span class="lbl">Final push</span><span class="big" id="total">0%</span></div>
+      <div class="track"><div class="fill" id="totalFill" style="width:0%"></div></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tiles" id="tiles"></div>
+
+  <h2>What's cooking</h2>
+  <div class="chunks" id="chunks"></div>
+
+  <h2>Fresh from the game</h2>
+  <div class="shots">
+    <figure>
+      <img src="{{S1}}" alt="Nico racing a center-console boat through Biscayne Bay against AI boats">
+      <figcaption><b>Southline Cup.</b> Bay race, gate 1 of 7, the port cranes behind.</figcaption>
+    </figure>
+    <figure>
+      <img src="{{S2}}" alt="Night street race in Little Havana past a lit corner store">
+      <figcaption><b>Calle Ocho.</b> Night street race against Rafi through Little Havana.</figcaption>
+    </figure>
+    <figure>
+      <img src="{{S3}}" alt="Inside a South Beach club, the singer Coco in a red dress facing Nico">
+      <figcaption><b>Velvet Rope.</b> Getting the singer Coco out of a South Beach club.</figcaption>
+    </figure>
+    <figure>
+      <img src="{{S4}}" alt="Nico on an airboat in tea-brown Everglades water">
+      <figcaption><b>Everglades airboat.</b> Wire fan cage and tea-brown swamp water.</figcaption>
+    </figure>
+  </div>
+
+  <p class="foot">Percentages are estimates from work that has landed and been checked in the game, not from what was started.
+    Code counts come from the project's git repository (source files only, no generated data).</p>
+</main>
+
+<script>
+{
+  const UPDATED = '{{UPDATED}}';
+
+  // Weighted chunks of the final push; weight = share of the remaining work.
+  const CHUNKS = {{CHUNKS}};
+
+  const STATS = {{STATS}};
+
+  function weightedTotal(chunks) {
+    const sum = chunks.reduce((s, c) => s + c.weight, 0);
+    const done = chunks.reduce((s, c) => s + c.pct * c.weight, 0);
+    return Math.round(done / sum);
+  }
+
+  const total = weightedTotal(CHUNKS);
+  document.getElementById('total').textContent = `${total}%`;
+  document.getElementById('totalFill').style.width = `${total}%`;
+  document.getElementById('updated').textContent = `Updated ${UPDATED}. Filming tomorrow.`;
+
+  document.getElementById('tiles').innerHTML = STATS.map(
+    (s) => `<div class="tile"><b>${s.value}</b><span>${s.label}</span></div>`,
+  ).join('');
+
+  document.getElementById('chunks').innerHTML = CHUNKS.map(
+    (c) => `
+      <div class="chunk">
+        <div class="top"><h3>${c.name}</h3><span class="pct">${c.pct}%</span></div>
+        <p>${c.note}</p>
+        <div class="track"><div class="fill ${c.pct >= 100 ? 'done' : ''}" style="width:${c.pct}%"></div></div>
+      </div>`,
+  ).join('');
+}
+</script>
+</body>
+</html>

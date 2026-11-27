@@ -1,0 +1,106 @@
+{
+ "when": "2026-11-21T09:37:56.844Z",
+ "args": {
+  "missions": "story4.carOrder,story4.pearl,story4.hal,story4.tito,story4.tracker,story4.moonshine",
+  "tag": "nov21-check4",
+  "max": "2000"
+ },
+ "missions": {
+  "story4.carOrder": {
+   "steps": [
+    "brief",
+    "order",
+    "find",
+    "steal",
+    "deliver",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 58219,
+   "seconds": 72,
+   "errors": []
+  },
+  "story4.pearl": {
+   "steps": [
+    "brief",
+    "pickup",
+    "drive",
+    "repo",
+    "lot",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 132951,
+   "seconds": 16,
+   "errors": []
+  },
+  "story4.hal": {
+   "steps": [
+    "board",
+    "run",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 151487,
+   "seconds": 15,
+   "errors": []
+  },
+  "story4.tito": {
+   "steps": [
+    "car",
+    "race",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 169424,
+   "seconds": 52,
+   "errors": []
+  },
+  "story4.tracker": {
+   "steps": [
+    "brief",
+    "in",
+    "plant",
+    "out",
+    "clear"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 225198,
+   "seconds": 44,
+   "errors": []
+  },
+  "story4.moonshine": {
+   "steps": [
+    "brief",
+    "board",
+    "island",
+    "load",
+    "back",
+    "run",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 272170,
+   "seconds": 30,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "ok": true,
+ "forced": [],
+ "seconds": 303
+}

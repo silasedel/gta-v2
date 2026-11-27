@@ -1,0 +1,75 @@
+{
+ "tag": "after3",
+ "q": "",
+ "at": "2026-11-20T22:42:26.009Z",
+ "sites": {
+  "everglades": {
+   "at": {
+    "x": -1607,
+    "z": -834,
+    "zone": "wilderness",
+    "district": "Big Cypress"
+   },
+   "live": {
+    "near": 0,
+    "crowd": 7
+   },
+   "census": {
+    "people": 7,
+    "areas": {
+     "rural": 7
+    },
+    "looks": {
+     "rugged": 4,
+     "redneck": 3
+    },
+    "misfits": 0,
+    "misfitList": []
+   },
+   "groups": {
+    "groups": 1,
+    "sizes": {
+     "2": 1
+    },
+    "mixedPct": 0,
+    "meanSpacing": 2.5,
+    "facingPct": 0,
+    "allTalkingPct": 0,
+    "list": [
+     "crowd 2 [redneck,redneck] sp 2.5 face 0 talk 0"
+    ]
+   },
+   "walk": {
+    "seconds": 11.8,
+    "walkersAvg": 0,
+    "walkersMax": 0,
+    "roadPct": 0,
+    "crossingPct": 0,
+    "fieldPct": 0,
+    "overlapPairsAvg": 0
+   },
+   "slide": {
+    "near": null,
+    "crowd": null
+   },
+   "cost": {
+    "pedsMs": 0.217,
+    "peopleMs": 0.62,
+    "fps": 26.236
+   },
+   "alloc": {
+    "precise": true,
+    "peds": {
+     "calls": 314,
+     "gcSkipped": 9,
+     "bytesPerCall": 23459
+    },
+    "people": {
+     "calls": 316,
+     "gcSkipped": 7,
+     "bytesPerCall": 93875
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "set": "look3ab",
+ "when": "2026-11-17T11:25:23.300Z",
+ "places": {
+  "spawn": {
+   "look3": {
+    "off": {
+     "med": 59.2,
+     "p95": 84.4,
+     "avg": 64.65,
+     "renderMs": 26.8,
+     "shadowMs": 1.65,
+     "gpuMs": 34.72,
+     "work": 57.72,
+     "calls": 828,
+     "progSw": 255,
+     "sys": {
+      "render": 31.42,
+      "world.step": 10.93,
+      "upd:anon#2": 7.68,
+      "fixed:vehiclesFixed": 2.56,
+      "peds": 2.25,
+      "upd:anon#17": 1.79,
+      "audio": 1.06,
+      "upd:unstuckTick": 0.88,
+      "fixed:playerFixed": 0.88,
+      "upd:update": 0.74,
+      "fixed:boatsFixed": 0.6,
+      "gameplay": 0.59,
+      "hud": 0.5,
+      "upd:groundMaskTick": 0.37
+     },
+     "q": "high",
+     "tris": 6766873,
+     "pending": 309
+    },
+    "on": {
+     "med": 67.9,
+     "p95": 148.4,
+     "avg": 75.47,
+     "renderMs": 27,
+     "shadowMs": 1.73,
+     "gpuMs": 42.73,
+     "work": 65.54,
+     "calls": 829,
+     "progSw": 255,
+     "sys": {
+      "render": 26.38,
+      "world.step": 9.75,
+      "upd:anon#2": 4.61,
+      "peds": 2.29,
+      "fixed:vehiclesFixed": 2.07,
+      "upd:anon#17": 1.89,
+      "audio": 1.18,
+      "upd:unstuckTick": 0.84,
+      "fixed:playerFixed": 0.79,
+      "upd:update": 0.68,
+      "gameplay": 0.64,
+      "fixed:boatsFixed": 0.47,
+      "upd:groundMaskTick": 0.43,
+      "hud": 0.43
+     },
+     "q": "high",
+     "tris": 6042493,
+     "pending": 288
+    }
+   }
+  },
+  "downtown": {
+   "look3": {
+    "off": {
+     "med": 148.8,
+     "p95": 502.6,
+     "avg": 243.02,
+     "renderMs": 29.4,
+     "shadowMs": 2.6,
+     "gpuMs": 56.37,
+     "work": 179.34,
+     "calls": 660,
+     "progSw": 270,
+     "sys": {
+      "upd:anon#2": 54.81,
+      "render": 35.58,
+      "interiors": 26.89,
+      "world.step": 21.81,
+      "fixed:vehiclesFixed": 11.99,
+      "audio": 5.35,
+      "upd:update": 3.48,
+      "peds": 2.56,
+      "upd:anon#17": 1.76,
+      "gameplay": 1.61,
+      "upd:groundMaskTick": 1.47,
+      "hud": 1.41,
+      "fixed:playerFixed": 1.29,
+      "upd:unstuckTick": 1.24
+     },
+     "q": "high",
+     "tris": 8624493,
+     "pending": 353
+    },
+    "on": {
+     "med": 101.3,
+     "p95": 697.9,
+     "avg": 234.67,
+     "renderMs": 29.1,
+     "shadowMs": 1.99,
+     "gpuMs": 57.62,
+     "work": 181.7,
+     "calls": 661,
+     "progSw": 270,
+     "sys": {
+      "upd:anon#2": 35.83,
+      "render": 30.14,
+      "world.step": 18.04,
+      "fixed:vehiclesFixed": 8.31,
+      "interiors": 5.49,
+      "upd:groundMaskTick": 3.89,
+      "peds": 2.13,
+      "audio": 1.91,
+      "upd:update": 1.66,
+      "gameplay": 1.44,
+      "upd:unstuckTick": 1.37,
+      "fixed:playerFixed": 1.25,
+      "upd:anon#17": 1.15,
+      "hud": 1.12
+     },
+     "q": "high",
+     "tris": 8667191,
+     "pending": 351
+    }
+   }
+  }
+ },
+ "errors": [],
+ "shaderErrors": []
+}

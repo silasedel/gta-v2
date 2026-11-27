@@ -1,0 +1,30 @@
+{
+ "tag": "dp1",
+ "v": {
+  "default": {
+   "one": 0.0503,
+   "mean": 0.046
+  },
+  "frozen": {
+   "one": 0.0502,
+   "mean": 0.046
+  },
+  "nofades": {
+   "one": 0.0492,
+   "mean": 0.0459
+  },
+  "nograssA2C": {
+   "one": 0.0483,
+   "mean": 0.0465
+  },
+  "nopcss": {
+   "one": 0.0483,
+   "mean": 0.0465
+  },
+  "old": {
+   "one": 0.0409,
+   "mean": 0.0304
+  }
+ },
+ "errors": []
+}

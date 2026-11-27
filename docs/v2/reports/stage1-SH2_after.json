@@ -1,0 +1,74 @@
+{
+  "set": "SH2_after",
+  "when": "2026-11-17T11:16:20.073Z",
+  "shots": {
+    "ftm_wide": {
+      "avgMs": 72.47,
+      "p95Ms": 99,
+      "fps": 13.8,
+      "calls": 1060,
+      "tris": 6221939,
+      "pr": 1,
+      "pos": [
+        -4893.7,
+        0,
+        -3947.9
+      ]
+    },
+    "hia_clothes_day": {
+      "avgMs": 56.04,
+      "p95Ms": 80,
+      "fps": 17.8,
+      "calls": 983,
+      "tris": 7346274,
+      "pr": 1,
+      "pos": [
+        -152.6,
+        0,
+        -5243.5
+      ]
+    },
+    "dt_shop_day": {
+      "avgMs": 102.09,
+      "p95Ms": 204,
+      "fps": 9.8,
+      "calls": 1388,
+      "tris": 11528022,
+      "pr": 1,
+      "pos": [
+        425.8,
+        0.1,
+        -159.3
+      ]
+    },
+    "dt_shop_night": {
+      "avgMs": 133.46,
+      "p95Ms": 357.5,
+      "fps": 7.5,
+      "calls": 827,
+      "tris": 11357627,
+      "pr": 1,
+      "pos": [
+        425.4,
+        0.1,
+        -159.6
+      ]
+    },
+    "ftm_close": {
+      "avgMs": 68.56,
+      "p95Ms": 86.5,
+      "fps": 14.6,
+      "calls": 801,
+      "tris": 8064947,
+      "pr": 1,
+      "pos": [
+        -4893.7,
+        0,
+        -3947.9
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

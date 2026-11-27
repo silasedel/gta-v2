@@ -1,0 +1,174 @@
+{
+ "when": "2026-11-21T09:21:01.799Z",
+ "args": {
+  "tag": "nov21-check",
+  "max": "2000"
+ },
+ "missions": {
+  "story2.hardware": {
+   "steps": [
+    "call",
+    "drive",
+    "inside",
+    "counter",
+    "deal",
+    "leave",
+    "ambush",
+    "fight"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "lou"
+   ],
+   "start": 63285,
+   "seconds": 62,
+   "errors": []
+  },
+  "story2.pastDue": {
+   "steps": [
+    "brief",
+    "drive",
+    "walt",
+    "meet",
+    "how",
+    "chase",
+    "cut",
+    "return",
+    "back"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "lean",
+    "all"
+   ],
+   "start": 128210,
+   "seconds": 54,
+   "errors": []
+  },
+  "story2.deepWater": {
+   "steps": [
+    "brief",
+    "board",
+    "out",
+    "dive",
+    "surface",
+    "home",
+    "dock"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 185339,
+   "seconds": 42,
+   "errors": []
+  },
+  "story2.tailLights": {
+   "steps": [
+    "brief",
+    "how",
+    "car",
+    "chase",
+    "drop",
+    "bag",
+    "out"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "tail"
+   ],
+   "start": 230133,
+   "seconds": 73,
+   "errors": []
+  },
+  "story2.wheelman": {
+   "steps": [
+    "brief",
+    "car",
+    "position",
+    "wait",
+    "out",
+    "how",
+    "swap",
+    "lose",
+    "drop",
+    "end"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "swap"
+   ],
+   "start": 306553,
+   "seconds": 92,
+   "errors": []
+  },
+  "story2.insideWoman": {
+   "steps": [
+    "brief",
+    "drive",
+    "guard",
+    "play",
+    "book",
+    "switch",
+    "pickup",
+    "aboard",
+    "lose",
+    "vale",
+    "end"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "charm"
+   ],
+   "start": 401924,
+   "seconds": 87,
+   "errors": []
+  },
+  "story2.cleanSweep": {
+   "steps": [
+    "brief",
+    "way",
+    "in",
+    "desk",
+    "out",
+    "clear"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "fence"
+   ],
+   "start": 491771,
+   "seconds": 31,
+   "errors": []
+  },
+  "story2.nightRun": {
+   "steps": [
+    "brief",
+    "board",
+    "cross",
+    "patrol",
+    "drop",
+    "ines"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "dark"
+   ],
+   "start": 525627,
+   "seconds": 25,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "ok": true,
+ "forced": [],
+ "seconds": 551
+}

@@ -1,0 +1,557 @@
+{
+  "set": "gpF",
+  "when": "2026-11-17T10:14:32.604Z",
+  "runs": {
+    "default": {
+      "keys_close": {
+        "perf": {
+          "avgMs": 68.97,
+          "p50": 62.8,
+          "calls": 988,
+          "tris": 6462766,
+          "gm": {
+            "ms": 1.2,
+            "n": 31,
+            "cars": 47
+          }
+        },
+        "extra": null
+      },
+      "keys_graze": {
+        "perf": {
+          "avgMs": 56.34,
+          "p50": 55,
+          "calls": 923,
+          "tris": 5449669,
+          "gm": {
+            "ms": 0.8,
+            "n": 31,
+            "cars": 47
+          }
+        },
+        "extra": null
+      },
+      "keys_side": {
+        "perf": {
+          "avgMs": 402.21,
+          "p50": 99.5,
+          "calls": 1006,
+          "tris": 6663472,
+          "gm": {
+            "ms": 0.8,
+            "n": 32,
+            "cars": 49
+          }
+        },
+        "extra": null
+      },
+      "keys_aerial": {
+        "perf": {
+          "avgMs": 43.17,
+          "p50": 43.1,
+          "calls": 929,
+          "tris": 5331548,
+          "gm": {
+            "ms": 1.4,
+            "n": 31,
+            "cars": 49
+          }
+        },
+        "extra": null
+      },
+      "keys2_side": {
+        "perf": {
+          "avgMs": 43.33,
+          "p50": 44.2,
+          "calls": 988,
+          "tris": 5348439,
+          "gm": {
+            "ms": 1.3,
+            "n": 30,
+            "cars": 48
+          }
+        },
+        "extra": null
+      },
+      "keys_close_dusk": {
+        "perf": {
+          "avgMs": 60.48,
+          "p50": 61.8,
+          "calls": 1043,
+          "tris": 6420062,
+          "gm": {
+            "ms": 0.9,
+            "n": 30,
+            "cars": 50
+          }
+        },
+        "extra": null
+      },
+      "cityLots_aerial": {
+        "perf": {
+          "avgMs": 35.34,
+          "p50": 34.7,
+          "calls": 406,
+          "tris": 6298410,
+          "gm": {
+            "ms": 1.9,
+            "n": 49,
+            "cars": 54
+          }
+        },
+        "extra": null
+      },
+      "cityLots_graze": {
+        "perf": {
+          "avgMs": 34.69,
+          "p50": 34.6,
+          "calls": 522,
+          "tris": 6677422,
+          "gm": {
+            "ms": 3.2,
+            "n": 49,
+            "cars": 54
+          }
+        },
+        "extra": null
+      },
+      "park_aerial": {
+        "perf": {
+          "avgMs": 46.09,
+          "p50": 47.6,
+          "calls": 611,
+          "tris": 8021190,
+          "gm": {
+            "ms": 1.4,
+            "n": 35,
+            "cars": 59
+          }
+        },
+        "extra": null
+      },
+      "park_graze": {
+        "perf": {
+          "avgMs": 53.61,
+          "p50": 50.7,
+          "calls": 731,
+          "tris": 9685924,
+          "gm": {
+            "ms": 1.3,
+            "n": 35,
+            "cars": 53
+          }
+        },
+        "extra": null
+      },
+      "beach_aerial": {
+        "perf": {
+          "avgMs": 35.95,
+          "p50": 35.2,
+          "calls": 544,
+          "tris": 3534714,
+          "gm": {
+            "ms": 1.1,
+            "n": 43,
+            "cars": 55
+          }
+        },
+        "extra": null
+      },
+      "beach_graze": {
+        "perf": {
+          "avgMs": 33.56,
+          "p50": 33.5,
+          "calls": 533,
+          "tris": 4040376,
+          "gm": {
+            "ms": 1.1,
+            "n": 43,
+            "cars": 55
+          }
+        },
+        "extra": null
+      },
+      "dunes_aerial": {
+        "perf": {
+          "avgMs": 38.69,
+          "p50": 38.8,
+          "calls": 595,
+          "tris": 6095319,
+          "gm": {
+            "ms": 1.2,
+            "n": 48,
+            "cars": 54
+          }
+        },
+        "extra": null
+      },
+      "dunes_graze": {
+        "perf": {
+          "avgMs": 43.92,
+          "p50": 43.9,
+          "calls": 632,
+          "tris": 6063739,
+          "gm": {
+            "ms": 1.8,
+            "n": 48,
+            "cars": 54
+          }
+        },
+        "extra": null
+      },
+      "everglades_aerial": {
+        "perf": {
+          "avgMs": 28.14,
+          "p50": 27.7,
+          "calls": 237,
+          "tris": 4178260,
+          "gm": {
+            "ms": 0.8,
+            "n": 17,
+            "cars": 52
+          }
+        },
+        "extra": null
+      },
+      "everglades_graze": {
+        "perf": {
+          "avgMs": 35.55,
+          "p50": 34.8,
+          "calls": 512,
+          "tris": 6377175,
+          "gm": {
+            "ms": 0.9,
+            "n": 17,
+            "cars": 52
+          }
+        },
+        "extra": null
+      },
+      "cypress_aerial": {
+        "perf": {
+          "avgMs": 26.99,
+          "p50": 27.2,
+          "calls": 274,
+          "tris": 6433580,
+          "gm": {
+            "ms": 0.9,
+            "n": 14,
+            "cars": 52
+          }
+        },
+        "extra": null
+      },
+      "cypress_graze": {
+        "perf": {
+          "avgMs": 30.34,
+          "p50": 30.6,
+          "calls": 324,
+          "tris": 8112599,
+          "gm": {
+            "ms": 0.7,
+            "n": 14,
+            "cars": 52
+          }
+        },
+        "extra": null
+      },
+      "farm_aerial": {
+        "perf": {
+          "avgMs": 47.47,
+          "p50": 45.2,
+          "calls": 501,
+          "tris": 5032725,
+          "gm": {
+            "ms": 0.8,
+            "n": 29,
+            "cars": 54
+          }
+        },
+        "extra": null
+      },
+      "farm_graze": {
+        "perf": {
+          "avgMs": 41.75,
+          "p50": 39.9,
+          "calls": 657,
+          "tris": 6131452,
+          "gm": {
+            "ms": 1.2,
+            "n": 29,
+            "cars": 54
+          }
+        },
+        "extra": null
+      },
+      "okeechobee_aerial": {
+        "perf": {
+          "avgMs": 72.23,
+          "p50": 69.5,
+          "calls": 739,
+          "tris": 6731558,
+          "gm": {
+            "ms": 1.4,
+            "n": 33,
+            "cars": 51
+          }
+        },
+        "extra": null
+      },
+      "okeechobee_graze": {
+        "perf": {
+          "avgMs": 83.88,
+          "p50": 83.7,
+          "calls": 878,
+          "tris": 8757758,
+          "gm": {
+            "ms": 1.6,
+            "n": 42,
+            "cars": 53
+          }
+        },
+        "extra": null
+      },
+      "naples_aerial": {
+        "perf": {
+          "avgMs": 117.65,
+          "p50": 114.1,
+          "calls": 454,
+          "tris": 5457555,
+          "gm": {
+            "ms": 2.2,
+            "n": 38,
+            "cars": 53
+          }
+        },
+        "extra": null
+      },
+      "naples_graze": {
+        "perf": {
+          "avgMs": 93.96,
+          "p50": 94.2,
+          "calls": 616,
+          "tris": 5795556,
+          "gm": {
+            "ms": 1.1,
+            "n": 38,
+            "cars": 53
+          }
+        },
+        "extra": null
+      },
+      "fortMyers_aerial": {
+        "perf": {
+          "avgMs": 193.43,
+          "p50": 146.6,
+          "calls": 711,
+          "tris": 6832661,
+          "gm": {
+            "ms": 2.1,
+            "n": 40,
+            "cars": 54
+          }
+        },
+        "extra": null
+      },
+      "fortMyers_graze": {
+        "perf": {
+          "avgMs": 176.74,
+          "p50": 161.2,
+          "calls": 769,
+          "tris": 8393402,
+          "gm": {
+            "ms": 1.2,
+            "n": 40,
+            "cars": 56
+          }
+        },
+        "extra": null
+      },
+      "highway_aerial": {
+        "perf": {
+          "avgMs": 165.9,
+          "p50": 155.4,
+          "calls": 790,
+          "tris": 8790570,
+          "gm": {
+            "ms": 1.3,
+            "n": 40,
+            "cars": 56
+          }
+        },
+        "extra": null
+      },
+      "highway_graze": {
+        "perf": {
+          "avgMs": 156.44,
+          "p50": 136.4,
+          "calls": 854,
+          "tris": 8559867,
+          "gm": {
+            "ms": 1.3,
+            "n": 40,
+            "cars": 56
+          }
+        },
+        "extra": null
+      },
+      "causeway_aerial": {
+        "perf": {
+          "avgMs": 144.77,
+          "p50": 134.9,
+          "calls": 863,
+          "tris": 8599131,
+          "gm": {
+            "ms": 1.2,
+            "n": 40,
+            "cars": 56
+          }
+        },
+        "extra": null
+      },
+      "causeway_graze": {
+        "perf": {
+          "avgMs": 126.78,
+          "p50": 126,
+          "calls": 978,
+          "tris": 9332901,
+          "gm": {
+            "ms": 1.3,
+            "n": 43,
+            "cars": 57
+          }
+        },
+        "extra": null
+      },
+      "airport_aerial": {
+        "perf": {
+          "avgMs": 157.27,
+          "p50": 126.6,
+          "calls": 327,
+          "tris": 6510259,
+          "gm": {
+            "ms": 1.2,
+            "n": 36,
+            "cars": 53
+          }
+        },
+        "extra": null
+      },
+      "airport_graze": {
+        "perf": {
+          "avgMs": 124.98,
+          "p50": 120.2,
+          "calls": 442,
+          "tris": 7422660,
+          "gm": {
+            "ms": 1.9,
+            "n": 36,
+            "cars": 53
+          }
+        },
+        "extra": null
+      },
+      "homestead_aerial": {
+        "perf": {
+          "avgMs": 129.68,
+          "p50": 129.6,
+          "calls": 576,
+          "tris": 7400149,
+          "gm": {
+            "ms": 1.1,
+            "n": 46,
+            "cars": 51
+          }
+        },
+        "extra": null
+      },
+      "homestead_graze": {
+        "perf": {
+          "avgMs": 151.94,
+          "p50": 138.9,
+          "calls": 731,
+          "tris": 8742602,
+          "gm": {
+            "ms": 1.4,
+            "n": 50,
+            "cars": 51
+          }
+        },
+        "extra": null
+      },
+      "keyWest_aerial": {
+        "perf": {
+          "avgMs": 149.43,
+          "p50": 133.2,
+          "calls": 330,
+          "tris": 3427471,
+          "gm": {
+            "ms": 0.9,
+            "n": 22,
+            "cars": 54
+          }
+        },
+        "extra": null
+      },
+      "keyWest_graze": {
+        "perf": {
+          "avgMs": 144.58,
+          "p50": 133.8,
+          "calls": 340,
+          "tris": 3736011,
+          "gm": {
+            "ms": 1,
+            "n": 22,
+            "cars": 54
+          }
+        },
+        "extra": null
+      },
+      "marathon_aerial": {
+        "perf": {
+          "avgMs": 156.75,
+          "p50": 160.1,
+          "calls": 311,
+          "tris": 6065966,
+          "gm": {
+            "ms": 0.6,
+            "n": 13,
+            "cars": 52
+          }
+        },
+        "extra": null
+      },
+      "marathon_graze": {
+        "perf": {
+          "avgMs": 156.47,
+          "p50": 159.1,
+          "calls": 574,
+          "tris": 7776288,
+          "gm": {
+            "ms": 0.8,
+            "n": 13,
+            "cars": 52
+          }
+        },
+        "extra": null
+      },
+      "keys_close_rain": {
+        "perf": {
+          "avgMs": 166.78,
+          "p50": 165.7,
+          "calls": 910,
+          "tris": 8517977,
+          "gm": {
+            "ms": 1.4,
+            "n": 28,
+            "cars": 50
+          }
+        },
+        "extra": null
+      }
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

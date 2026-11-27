@@ -1,0 +1,1216 @@
+{
+ "set": "after9",
+ "when": "2026-11-17T07:00:08.991Z",
+ "wallMs": 43234,
+ "programs": "{\"n\":653,\"by\":{\"linear\":542,\"srgb\":110,\"other\":1}}",
+ "readyMs": 43225,
+ "stages": [
+  [
+   "rapier",
+   557,
+   16
+  ],
+  [
+   "env",
+   663,
+   67
+  ],
+  [
+   "miami",
+   729,
+   22603
+  ],
+  [
+   "chars",
+   23333,
+   1161
+  ],
+  [
+   "playerModel",
+   24494,
+   42
+  ],
+  [
+   "vehicles",
+   24536,
+   5820
+  ],
+  [
+   "npcAtlas",
+   30355,
+   760
+  ],
+  [
+   "peds",
+   31115,
+   1
+  ],
+  [
+   "interiors",
+   31116,
+   397
+  ],
+  [
+   "gameplay",
+   31513,
+   102
+  ],
+  [
+   "hud",
+   31614,
+   10
+  ],
+  [
+   "post",
+   31624,
+   5
+  ],
+  [
+   "v2:./audio/passed.v2.js",
+   31631,
+   24
+  ],
+  [
+   "v2:./design/design.v2.js",
+   31656,
+   2
+  ],
+  [
+   "v2:./fx/fire.v2.js",
+   31657,
+   7
+  ],
+  [
+   "v2:./fx/footprints.v2.js",
+   31664,
+   2
+  ],
+  [
+   "v2:./gameplay/business/business.v2.js",
+   31667,
+   3
+  ],
+  [
+   "v2:./gameplay/gangs/gangs.v2.js",
+   31669,
+   7
+  ],
+  [
+   "v2:./jobs/jobs.v2.js",
+   31677,
+   3
+  ],
+  [
+   "v2:./net/mp.v2.js",
+   31679,
+   1
+  ],
+  [
+   "v2:./npc/arch/arch.v2.js",
+   31680,
+   162
+  ],
+  [
+   "v2:./npc/people.v2.js",
+   31842,
+   20
+  ],
+  [
+   "v2:./player/nico.v2.js",
+   31862,
+   3
+  ],
+  [
+   "v2:./render/contextGuard.v2.js",
+   31866,
+   4
+  ],
+  [
+   "v2:./render/detailCull.v2.js",
+   31870,
+   4
+  ],
+  [
+   "v2:./render/drawOrder.v2.js",
+   31873,
+   2
+  ],
+  [
+   "v2:./render/perfGuards.v2.js",
+   31875,
+   3
+  ],
+  [
+   "v2:./render/quality.v2.js",
+   31878,
+   4
+  ],
+  [
+   "v2:./render/warmup.v2.js",
+   31882,
+   3
+  ],
+  [
+   "v2:./systems/systems.v2.js",
+   31885,
+   68
+  ],
+  [
+   "v2:./ui/menu/frontend.v2.js",
+   31953,
+   144
+  ],
+  [
+   "v2:./ui/menu/intros.v2.js",
+   32097,
+   6
+  ],
+  [
+   "v2:./vehicles/envlink.v2.js",
+   32103,
+   1
+  ],
+  [
+   "v2:./vehicles/hero/hero.v2.js",
+   32104,
+   1
+  ],
+  [
+   "v2:./world/dressing/dressing.v2.js",
+   32105,
+   10
+  ],
+  [
+   "v2:./world/env/weather.v2.js",
+   32115,
+   8
+  ],
+  [
+   "v2:./world/ground/beach.v2.js",
+   32123,
+   5
+  ],
+  [
+   "v2:./world/ground/sand.v2.js",
+   32128,
+   2
+  ],
+  [
+   "v2:./world/setpieces/houses/houses.v2.js",
+   32130,
+   37
+  ],
+  [
+   "v2:./world/setpieces/keysBar/keysBar.v2.js",
+   32167,
+   32
+  ],
+  [
+   "v2:./world/setpieces/keysSign/keysSign.v2.js",
+   32199,
+   59
+  ],
+  [
+   "v2:./world/setpieces/nicoHouse/nicoHouse.v2.js",
+   32258,
+   199
+  ],
+  [
+   "v2:./world/setpieces/towns/towns.v2.js",
+   32457,
+   22
+  ],
+  [
+   "v2:./world/signs/regulatory.v2.js",
+   32479,
+   4
+  ],
+  [
+   "v2:./world/signs/signs.v2.js",
+   32483,
+   3
+  ],
+  [
+   "v2:./world/vegetation/vegetation.v2.js",
+   32487,
+   2
+  ],
+  [
+   "init:render/detailCull.v2.js",
+   32489,
+   0
+  ],
+  [
+   "init:render/perfGuards.v2.js",
+   32489,
+   2
+  ],
+  [
+   "init:render/contextGuard.v2.js",
+   32490,
+   0
+  ],
+  [
+   "init:render/drawOrder.v2.js",
+   32491,
+   0
+  ],
+  [
+   "init:systems/systems.v2.js",
+   32491,
+   5
+  ],
+  [
+   "init:render/quality.v2.js",
+   32495,
+   2
+  ],
+  [
+   "init:world/env/weather.v2.js",
+   32497,
+   1
+  ],
+  [
+   "init:design/design.v2.js",
+   32498,
+   0
+  ],
+  [
+   "init:player/nico.v2.js",
+   32498,
+   23
+  ],
+  [
+   "init:world/ground/sand.v2.js",
+   32521,
+   0
+  ],
+  [
+   "init:world/signs/signs.v2.js",
+   32521,
+   4
+  ],
+  [
+   "init:world/vegetation/vegetation.v2.js",
+   32525,
+   0
+  ],
+  [
+   "init:world/signs/regulatory.v2.js",
+   32525,
+   17
+  ],
+  [
+   "init:world/ground/beach.v2.js",
+   32542,
+   0
+  ],
+  [
+   "init:world/setpieces/nicoHouse/nicoHouse.v2.js",
+   32543,
+   584
+  ],
+  [
+   "init:world/dressing/dressing.v2.js",
+   33127,
+   165
+  ],
+  [
+   "init:world/setpieces/keysSign/keysSign.v2.js",
+   33292,
+   410
+  ],
+  [
+   "init:world/setpieces/keysBar/keysBar.v2.js",
+   33701,
+   230
+  ],
+  [
+   "init:world/setpieces/houses/houses.v2.js",
+   33931,
+   77
+  ],
+  [
+   "init:world/setpieces/towns/towns.v2.js",
+   34008,
+   95
+  ],
+  [
+   "init:fx/footprints.v2.js",
+   34103,
+   1
+  ],
+  [
+   "init:npc/arch/arch.v2.js",
+   34104,
+   3
+  ],
+  [
+   "init:audio/passed.v2.js",
+   34107,
+   0
+  ],
+  [
+   "init:gameplay/gangs/gangs.v2.js",
+   34107,
+   6
+  ],
+  [
+   "init:npc/people.v2.js",
+   34114,
+   3
+  ],
+  [
+   "init:vehicles/hero/hero.v2.js",
+   34116,
+   1
+  ],
+  [
+   "init:gameplay/business/business.v2.js",
+   34118,
+   1
+  ],
+  [
+   "init:jobs/jobs.v2.js",
+   34119,
+   0
+  ],
+  [
+   "init:fx/fire.v2.js",
+   34119,
+   0
+  ],
+  [
+   "init:net/mp.v2.js",
+   34120,
+   0
+  ],
+  [
+   "init:vehicles/envlink.v2.js",
+   34120,
+   0
+  ],
+  [
+   "init:render/warmup.v2.js",
+   34120,
+   15
+  ],
+  [
+   "init:ui/menu/frontend.v2.js",
+   34134,
+   2
+  ],
+  [
+   "init:ui/menu/intros.v2.js",
+   34136,
+   0
+  ],
+  [
+   "shaders+warmup",
+   34136,
+   9088
+  ]
+ ],
+ "slices": [
+  [
+   12574,
+   "Module.createMiamiCity (src/world/miami/city.js:166:9) < async safe (src/main.js:52:16) < async boot (src/main.js:104:12)"
+  ],
+  [
+   256,
+   "initTexturesSliced (src/core/pace.js:49:11) < async warmup (src/vehicles/vehicles.js:1843:7) < async createVehicles (src/vehicles/vehicles.js:1849:9)"
+  ],
+  [
+   246,
+   "initTexturesSliced (src/core/pace.js:49:11) < async warmup (src/vehicles/vehicles.js:1843:7) < async createVehicles (src/vehicles/vehicles.js:1849:9)"
+  ],
+  [
+   237,
+   "initTexturesSliced (src/core/pace.js:49:11) < async warmup (src/vehicles/vehicles.js:1843:7) < async createVehicles (src/vehicles/vehicles.js:1849:9)"
+  ],
+  [
+   212,
+   "initTexturesSliced (src/core/pace.js:49:11) < async warmup (src/vehicles/vehicles.js:1843:7) < async createVehicles (src/vehicles/vehicles.js:1849:9)"
+  ],
+  [
+   200,
+   "initTexturesSliced (src/core/pace.js:49:11) < async warmup (src/vehicles/vehicles.js:1843:7) < async createVehicles (src/vehicles/vehicles.js:1849:9)"
+  ],
+  [
+   190,
+   "initTexturesSliced (src/core/pace.js:49:11) < async warmup (src/vehicles/vehicles.js:1843:7) < async createVehicles (src/vehicles/vehicles.js:1849:9)"
+  ]
+ ],
+ "long": [
+  [
+   673,
+   56
+  ],
+  [
+   963,
+   106
+  ],
+  [
+   1070,
+   58
+  ],
+  [
+   1479,
+   149
+  ],
+  [
+   1769,
+   69
+  ],
+  [
+   3920,
+   68
+  ],
+  [
+   4066,
+   67
+  ],
+  [
+   4134,
+   75
+  ],
+  [
+   4318,
+   61
+  ],
+  [
+   4496,
+   62
+  ],
+  [
+   5067,
+   62
+  ],
+  [
+   6063,
+   69
+  ],
+  [
+   7102,
+   761
+  ],
+  [
+   7880,
+   2576
+  ],
+  [
+   10474,
+   12574
+  ],
+  [
+   23368,
+   55
+  ],
+  [
+   23499,
+   244
+  ],
+  [
+   23780,
+   108
+  ],
+  [
+   24070,
+   115
+  ],
+  [
+   24381,
+   224
+  ],
+  [
+   26610,
+   55
+  ],
+  [
+   27419,
+   185
+  ],
+  [
+   27738,
+   242
+  ],
+  [
+   28123,
+   253
+  ],
+  [
+   28573,
+   198
+  ],
+  [
+   28862,
+   110
+  ],
+  [
+   29073,
+   207
+  ],
+  [
+   29520,
+   232
+  ],
+  [
+   29854,
+   121
+  ],
+  [
+   30011,
+   59
+  ],
+  [
+   30263,
+   58
+  ],
+  [
+   30422,
+   100
+  ],
+  [
+   30523,
+   83
+  ],
+  [
+   30606,
+   85
+  ],
+  [
+   30692,
+   86
+  ],
+  [
+   30779,
+   77
+  ],
+  [
+   30857,
+   80
+  ],
+  [
+   30938,
+   83
+  ],
+  [
+   31022,
+   85
+  ],
+  [
+   31107,
+   121
+  ],
+  [
+   31329,
+   302
+  ],
+  [
+   32489,
+   54
+  ],
+  [
+   32546,
+   156
+  ],
+  [
+   32797,
+   495
+  ],
+  [
+   33292,
+   67
+  ],
+  [
+   33414,
+   288
+  ],
+  [
+   33708,
+   301
+  ],
+  [
+   34009,
+   90
+  ],
+  [
+   34856,
+   53
+  ],
+  [
+   36173,
+   366
+  ],
+  [
+   36540,
+   362
+  ],
+  [
+   37266,
+   114
+  ],
+  [
+   37381,
+   227
+  ],
+  [
+   37609,
+   126
+  ],
+  [
+   37735,
+   124
+  ],
+  [
+   37861,
+   136
+  ],
+  [
+   37997,
+   176
+  ],
+  [
+   38488,
+   710
+  ],
+  [
+   39202,
+   1101
+  ],
+  [
+   40345,
+   701
+  ],
+  [
+   41136,
+   74
+  ],
+  [
+   41211,
+   90
+  ],
+  [
+   41302,
+   55
+  ],
+  [
+   41357,
+   84
+  ],
+  [
+   41442,
+   56
+  ],
+  [
+   41826,
+   58
+  ],
+  [
+   41934,
+   59
+  ],
+  [
+   42133,
+   134
+  ],
+  [
+   42268,
+   840
+  ],
+  [
+   43229,
+   925
+  ],
+  [
+   44156,
+   86
+  ],
+  [
+   44244,
+   88
+  ],
+  [
+   44335,
+   1471
+  ],
+  [
+   45808,
+   55
+  ],
+  [
+   45919,
+   218
+  ],
+  [
+   46180,
+   64
+  ]
+ ],
+ "loaf": [
+  {
+   "t": 1468,
+   "ms": 181,
+   "block": 100,
+   "scripts": [
+    [
+     149,
+     "onImageLoad",
+     "deps/chunk-UG26MVNH.js:1042312"
+    ]
+   ]
+  },
+  {
+   "t": 7101,
+   "ms": 763,
+   "block": 711,
+   "scripts": [
+    [
+     761,
+     "TimerHandler:setTimeout",
+     ":-1"
+    ]
+   ]
+  },
+  {
+   "t": 7868,
+   "ms": 2589,
+   "block": 2527,
+   "scripts": [
+    [
+     2577,
+     "TimerHandler:setTimeout",
+     ":-1"
+    ]
+   ]
+  },
+  {
+   "t": 10468,
+   "ms": 12582,
+   "block": 12525,
+   "scripts": [
+    [
+     12575,
+     "TimerHandler:setTimeout",
+     ":-1"
+    ]
+   ]
+  },
+  {
+   "t": 23483,
+   "ms": 261,
+   "block": 195,
+   "scripts": [
+    [
+     244,
+     "Promise.resolve",
+     "deps/chunk-UG26MVNH.js:1107184"
+    ]
+   ]
+  },
+  {
+   "t": 24380,
+   "ms": 233,
+   "block": 175,
+   "scripts": [
+    [
+     225,
+     "IMG[src=\"/assets/characters/nico/tex/head_hair.webp\"].onload",
+     "nico/index.js:2750"
+    ]
+   ]
+  },
+  {
+   "t": 27417,
+   "ms": 187,
+   "block": 0,
+   "scripts": []
+  },
+  {
+   "t": 27734,
+   "ms": 246,
+   "block": 0,
+   "scripts": []
+  },
+  {
+   "t": 28117,
+   "ms": 259,
+   "block": 0,
+   "scripts": []
+  },
+  {
+   "t": 28567,
+   "ms": 204,
+   "block": 0,
+   "scripts": []
+  },
+  {
+   "t": 29066,
+   "ms": 215,
+   "block": 0,
+   "scripts": []
+  },
+  {
+   "t": 29516,
+   "ms": 237,
+   "block": 0,
+   "scripts": []
+  },
+  {
+   "t": 30366,
+   "ms": 157,
+   "block": 51,
+   "scripts": [
+    [
+     100,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ],
+    [
+     15,
+     "import.then",
+     "src/main.js:7870"
+    ],
+    [
+     14,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ],
+    [
+     14,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ]
+   ]
+  },
+  {
+   "t": 30523,
+   "ms": 169,
+   "block": 69,
+   "scripts": [
+    [
+     85,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ],
+    [
+     83,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ]
+   ]
+  },
+  {
+   "t": 30692,
+   "ms": 165,
+   "block": 65,
+   "scripts": [
+    [
+     87,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ],
+    [
+     78,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ]
+   ]
+  },
+  {
+   "t": 30857,
+   "ms": 165,
+   "block": 64,
+   "scripts": [
+    [
+     83,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ],
+    [
+     81,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ]
+   ]
+  },
+  {
+   "t": 31022,
+   "ms": 208,
+   "block": 108,
+   "scripts": [
+    [
+     122,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ],
+    [
+     86,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ]
+   ]
+  },
+  {
+   "t": 31315,
+   "ms": 337,
+   "block": 268,
+   "scripts": [
+    [
+     302,
+     "import.then",
+     "interiors/index.js:1999"
+    ]
+   ]
+  },
+  {
+   "t": 32546,
+   "ms": 175,
+   "block": 107,
+   "scripts": [
+    [
+     157,
+     "Response.json.then",
+     "nicoHouse/nicoHouse.v2.js:973"
+    ]
+   ]
+  },
+  {
+   "t": 32786,
+   "ms": 579,
+   "block": 463,
+   "scripts": [
+    [
+     495,
+     "Promise.resolve",
+     "deps/chunk-UG26MVNH.js:1107184"
+    ]
+   ]
+  },
+  {
+   "t": 33402,
+   "ms": 300,
+   "block": 239,
+   "scripts": [
+    [
+     288,
+     "onImageLoad",
+     "deps/chunk-UG26MVNH.js:1042312"
+    ]
+   ]
+  },
+  {
+   "t": 33703,
+   "ms": 399,
+   "block": 293,
+   "scripts": [
+    [
+     301,
+     "Response.json.then",
+     "keysBar/keysBar.v2.js:5131"
+    ]
+   ]
+  },
+  {
+   "t": 36155,
+   "ms": 385,
+   "block": 317,
+   "scripts": [
+    [
+     366,
+     "TimerHandler:setTimeout",
+     ":-1"
+    ],
+    [
+     16,
+     "Worker.onmessage",
+     "deps/chunk-BBPSIX35.js:6250"
+    ]
+   ]
+  },
+  {
+   "t": 36540,
+   "ms": 371,
+   "block": 313,
+   "scripts": [
+    [
+     363,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ]
+   ]
+  },
+  {
+   "t": 37381,
+   "ms": 228,
+   "block": 178,
+   "scripts": [
+    [
+     227,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ]
+   ]
+  },
+  {
+   "t": 37997,
+   "ms": 177,
+   "block": 127,
+   "scripts": [
+    [
+     177,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ]
+   ]
+  },
+  {
+   "t": 38461,
+   "ms": 741,
+   "block": 660,
+   "scripts": [
+    [
+     710,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ],
+    [
+     17,
+     "Worker.onmessage",
+     "deps/chunk-BBPSIX35.js:6250"
+    ],
+    [
+     8,
+     "TimerHandler:setTimeout",
+     ":-1"
+    ]
+   ]
+  },
+  {
+   "t": 39202,
+   "ms": 1114,
+   "block": 1052,
+   "scripts": [
+    [
+     1101,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ]
+   ]
+  },
+  {
+   "t": 40316,
+   "ms": 731,
+   "block": 652,
+   "scripts": [
+    [
+     698,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ],
+    [
+     29,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ]
+   ]
+  },
+  {
+   "t": 41116,
+   "ms": 186,
+   "block": 66,
+   "scripts": [
+    [
+     90,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ],
+    [
+     75,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ],
+    [
+     9,
+     "TimerHandler:setTimeout",
+     ":-1"
+    ]
+   ]
+  },
+  {
+   "t": 42038,
+   "ms": 230,
+   "block": 85,
+   "scripts": [
+    [
+     135,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ],
+    [
+     44,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ],
+    [
+     34,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ],
+    [
+     12,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ]
+   ]
+  },
+  {
+   "t": 42268,
+   "ms": 841,
+   "block": 791,
+   "scripts": [
+    [
+     841,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ]
+   ]
+  },
+  {
+   "t": 43219,
+   "ms": 935,
+   "block": 881,
+   "scripts": [
+    [
+     924,
+     "pump",
+     "render/perfGuards.v2.js:9709"
+    ],
+    [
+     6,
+     "Scheduler.yield.then",
+     "core/pace.js:1528"
+    ]
+   ]
+  },
+  {
+   "t": 44333,
+   "ms": 1472,
+   "block": 1422,
+   "scripts": [
+    [
+     1471,
+     "pump",
+     "render/perfGuards.v2.js:9709"
+    ]
+   ]
+  }
+ ],
+ "loadingBar": {
+  "frames": 800,
+  "gapsOver200": 20,
+  "worstGap": 12566,
+  "sumOver200": 23199
+ },
+ "errors": []
+}

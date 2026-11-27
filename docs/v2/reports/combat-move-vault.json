@@ -1,0 +1,186 @@
+{
+ "tag": "vault",
+ "areas": {},
+ "vault": [
+  {
+   "name": "box 0.6 m",
+   "tries": 4,
+   "vaults": 2,
+   "climbs": 0,
+   "oldProbeOk": 2,
+   "list": [
+    {
+     "ang": 0,
+     "pressAt": 0.5,
+     "ok": true,
+     "refused": 0
+    },
+    {
+     "ang": 0,
+     "pressAt": 0.9,
+     "ok": false,
+     "refused": 1
+    },
+    {
+     "ang": 0.6,
+     "pressAt": 0.5,
+     "ok": true,
+     "refused": 1
+    },
+    {
+     "ang": 0.6,
+     "pressAt": 0.9,
+     "ok": false,
+     "refused": 2
+    }
+   ]
+  },
+  {
+   "name": "box 0.9 m",
+   "tries": 4,
+   "vaults": 2,
+   "climbs": 0,
+   "oldProbeOk": 2,
+   "list": [
+    {
+     "ang": 0,
+     "pressAt": 0.5,
+     "ok": true,
+     "refused": 2
+    },
+    {
+     "ang": 0,
+     "pressAt": 0.9,
+     "ok": false,
+     "refused": 3
+    },
+    {
+     "ang": 0.6,
+     "pressAt": 0.5,
+     "ok": true,
+     "refused": 3
+    },
+    {
+     "ang": 0.6,
+     "pressAt": 0.9,
+     "ok": false,
+     "refused": 4
+    }
+   ]
+  },
+  {
+   "name": "wall 1.15 m",
+   "tries": 4,
+   "vaults": 2,
+   "climbs": 0,
+   "oldProbeOk": 2,
+   "list": [
+    {
+     "ang": 0,
+     "pressAt": 0.5,
+     "ok": true,
+     "refused": 4
+    },
+    {
+     "ang": 0,
+     "pressAt": 0.9,
+     "ok": false,
+     "refused": 5
+    },
+    {
+     "ang": 0.6,
+     "pressAt": 0.5,
+     "ok": true,
+     "refused": 5
+    },
+    {
+     "ang": 0.6,
+     "pressAt": 0.9,
+     "ok": false,
+     "refused": 6
+    }
+   ]
+  },
+  {
+   "name": "fence 4 cm",
+   "tries": 4,
+   "vaults": 2,
+   "climbs": 0,
+   "oldProbeOk": 0,
+   "list": [
+    {
+     "ang": 0,
+     "pressAt": 0.5,
+     "ok": true,
+     "refused": 6
+    },
+    {
+     "ang": 0,
+     "pressAt": 0.9,
+     "ok": false,
+     "refused": 7
+    },
+    {
+     "ang": 0.6,
+     "pressAt": 0.5,
+     "ok": true,
+     "refused": 7
+    },
+    {
+     "ang": 0.6,
+     "pressAt": 0.9,
+     "ok": false,
+     "refused": 8
+    }
+   ]
+  },
+  {
+   "name": "railing (bars)",
+   "tries": 4,
+   "vaults": 2,
+   "climbs": 0,
+   "oldProbeOk": 0,
+   "list": [
+    {
+     "ang": 0,
+     "pressAt": 0.5,
+     "ok": true,
+     "refused": 8
+    },
+    {
+     "ang": 0,
+     "pressAt": 0.9,
+     "ok": false,
+     "refused": 9
+    },
+    {
+     "ang": 0.6,
+     "pressAt": 0.5,
+     "ok": true,
+     "refused": 9
+    },
+    {
+     "ang": 0.6,
+     "pressAt": 0.9,
+     "ok": false,
+     "refused": 10
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "curbRuns": 0,
+  "curbReached": 0,
+  "curbStuckSecs": 0,
+  "curbSlowSecs": 0,
+  "fellThroughFrames": 0,
+  "slideAlongSpeed": null,
+  "slideSnagFrames": 0,
+  "slideThrough": 0,
+  "cameraInsideFrames": 0,
+  "cameraWallBetweenFrames": 0,
+  "cameraFrames": 0,
+  "vault": "10/20",
+  "consoleErrors": 0
+ }
+}

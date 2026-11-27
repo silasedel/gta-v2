@@ -1,0 +1,7174 @@
+{
+ "set": "leak1",
+ "q": "",
+ "when": "2026-11-20T00:52:57.055Z",
+ "secs": 600,
+ "samples": [
+  {
+   "t": 23,
+   "fps": 18.7,
+   "work": 53.71,
+   "gap": 49.73,
+   "preset": {
+    "look": {
+     "sharpen": 0.3,
+     "taa": "always",
+     "taaSharpen": 0.3,
+     "scaleMin": 0.67,
+     "scaleMax": 0.75,
+     "msaa": 2,
+     "minPx": 2073600,
+     "maxPx": 3136000
+    },
+    "label": "High",
+    "dpr": 2,
+    "shadow": {
+     "size": 4096,
+     "radius": 150,
+     "dynSize": 2048,
+     "dynRadius": 42
+    },
+    "far": 8000,
+    "crowd": 180,
+    "pedScale": 1,
+    "lod": {
+     "maxFull": 6,
+     "budget": 380000
+    },
+    "ao": true,
+    "gtao": false
+   },
+   "scale": 1,
+   "sys": [
+    [
+     "upd:anon#2",
+     18.59
+    ],
+    [
+     "render",
+     15.26
+    ],
+    [
+     "upd:update",
+     8.01
+    ],
+    [
+     "world.step",
+     3.83
+    ],
+    [
+     "peds",
+     1.87
+    ],
+    [
+     "audio",
+     0.75
+    ],
+    [
+     "interiors",
+     0.7
+    ],
+    [
+     "upd:anon#32",
+     0.69
+    ],
+    [
+     "upd:unstuckTick",
+     0.63
+    ],
+    [
+     "fixed:vehiclesFixed",
+     0.49
+    ],
+    [
+     "upd:anon#30",
+     0.34
+    ],
+    [
+     "hud",
+     0.3
+    ]
+   ],
+   "ri": {
+    "geo": 1482,
+    "tex": 1465,
+    "prog": 1061,
+    "calls": 690,
+    "tris": 10817937
+   },
+   "objs": 10327,
+   "visible": 8217,
+   "meshes": 5269,
+   "inst": 1919,
+   "instCount": 31034,
+   "lights": 32,
+   "sprites": 52,
+   "points": 20,
+   "lines": 4,
+   "skinned": 171,
+   "mats": 2906,
+   "geos": 4047,
+   "groups": {
+    "lamp-pools": 1,
+    "sky": 1,
+    "sun": 1,
+    "Object3D": 9,
+    "sun-dynamic-shadows": 1,
+    "sun-near-static-shadows": 1,
+    "HemisphereLight": 1,
+    "ocean": 2,
+    "distant-scenery": 4,
+    "fx-alpha": 1,
+    "fx-additive": 1,
+    "fx-rings": 1,
+    "fx-decals": 1,
+    "PointLight": 20,
+    "miami-city": 1149,
+    "seabed": 1,
+    "SpotLight": 6,
+    "Mesh": 15,
+    "Points": 7,
+    "Group": 2269,
+    "gladesWater": 1,
+    "character-ped": 954,
+    "weapon-pistol": 84,
+    "LineSegments": 1,
+    "r2-physics:colliders": 2,
+    "weather-rain": 1,
+    "DirectionalLight": 1,
+    "v2-signs": 1,
+    "reg-sign-posts": 1,
+    "reg-stop": 1,
+    "reg-limit-25": 1,
+    "reg-limit-45": 1,
+    "reg-limit-55": 1,
+    "reg-limit-50": 1,
+    "reg-limit-35": 1,
+    "reg-limit-30": 1,
+    "nicoHouse": 524,
+    "groundGrass": 5,
+    "keysLots": 3,
+    "lot-props": 5,
+    "dressing-spawn-street": 1,
+    "dressing-breakables": 1,
+    "vegField_coconut": 72,
+    "vegField_hibiscus": 88,
+    "vegField_liveoak": 40,
+    "lib-picnic_table": 2,
+    "keys-welcome-sign": 92,
+    "brickellRow": 7,
+    "keysBar": 152,
+    "houses": 813,
+    "towns": 35,
+    "footprints": 1,
+    "npc-people-crowd": 14,
+    "npc-people-crowd-blobs": 1,
+    "marker": 12,
+    "fx-fire-flames": 1,
+    "fx-fire-smoke": 1,
+    "fx-fire-embers": 1,
+    "fx-fire-light": 1,
+    "gl7SwampWater": 2,
+    "gl7Cyp0": 2,
+    "gl7Cyp1": 2,
+    "gl7Cyp2": 2,
+    "gl7Cyp3": 2,
+    "gl7CypFar0": 2,
+    "gl7CypFar1": 2,
+    "gl7CypFar2": 2,
+    "gl7CypFar3": 2,
+    "gl7Moss": 1,
+    "gl7Snag0": 1,
+    "gl7Snag1": 1,
+    "gl7Snag2": 1,
+    "gl7Snag3": 1,
+    "gl7Knees": 1,
+    "gl7Wildlife": 10,
+    "gl7Mist": 1,
+    "metro-space": 1,
+    "air-traffic": 431,
+    "air-particles": 1,
+    "vegCollars": 1,
+    "vegBaseGrass0": 1,
+    "vegBaseGrass1": 1,
+    "vegBaseGrass2": 1,
+    "vegBaseGrass3": 1,
+    "vegPitGrass": 1,
+    "countryside": 494,
+    "helipad": 18,
+    "heli": 27,
+    "gl7CypModel1_cypreschauve_bark_D": 1,
+    "gl7CypModel1_CypresChauve_mousse_D": 1,
+    "gl7CypModel1_cypreschauve_needles_D": 1,
+    "r8bin": 12,
+    "gl7CypModel0_cypreschauve_bark_D": 1,
+    "gl7CypModel0_CypresChauve_mousse_D": 1,
+    "gl7CypModel0_cypreschauve_needles_D": 1,
+    "air-floatplane": 33,
+    "npc-p02": 118,
+    "npc-p01": 236,
+    "npc-p25": 118,
+    "npc-p137": 59,
+    "npc-p95": 118,
+    "npc-p42": 59,
+    "character-player": 30,
+    "airport-mia": 347,
+    "shop1-in:id3768": 45,
+    "npc-p81": 59,
+    "npc-p39": 59,
+    "prop-crate": 18,
+    "npc-p09": 303,
+    "npc-p60": 307,
+    "npc-p159": 59,
+    "npc-p149": 63,
+    "shop:id4077": 47,
+    "npc-p126": 118,
+    "npc-p24": 59,
+    "npc-p48": 59,
+    "shop:id4080": 45,
+    "npc-p113": 59,
+    "stealth-mia": 461
+   },
+   "heap": 3948,
+   "rap": {
+    "bodies": 522,
+    "colliders": 3669,
+    "ij": 0,
+    "mj": 0
+   },
+   "veh": {
+    "list": 38,
+    "all": 41,
+    "respawn": 12
+   },
+   "peds": {
+    "n": 18,
+    "active": 18
+   },
+   "police": {
+    "units": 0,
+    "cars": 0,
+    "barriers": 0,
+    "blocks": 0
+   },
+   "upd": 80,
+   "fixed": 17,
+   "wanted": 0,
+   "inVeh": true,
+   "tiles": {
+    "tiles": 336,
+    "chunks": 315,
+    "pending": 50
+   },
+   "lk": {
+    "gl": {
+     "textures": 1469,
+     "fbos": 82,
+     "rbos": 70,
+     "buffers": 8610,
+     "programs": 1061,
+     "vaos": 2162
+    },
+    "audio": 284,
+    "listeners": 398,
+    "intervals": 4,
+    "timeouts": 0,
+    "raf": 0
+   },
+   "views": 1279,
+   "pos": [
+    -63,
+    1722
+   ],
+   "ap": {
+    "stuck": 0,
+    "s": 10,
+    "cars": 1
+   },
+   "v8MB": 430,
+   "abMB": 3536,
+   "wall": 0,
+   "fp": {
+    "gpu": 9216,
+    "gfx": 6861,
+    "ren": 9216
+   },
+   "orphans": {
+    "alive": 2820,
+    "gpu": 748,
+    "orphan": 160,
+    "top": [
+     [
+      "tex npc/arch/lib.js:47:19",
+      59
+     ],
+     [
+      "tex r.renderBufferDirect perf/shaderGate.v2.js:56:17",
+      32
+     ],
+     [
+      "tex r.render render/detailCull.v2.js:67:7",
+      31
+     ],
+     [
+      "tex addToFamily world/miami/tileBatch.js:207:21 < adoptMesh world/miami/tileBatch.js:244:31 < Object.adoptG world/miami/tileBatch.js:275:7",
+      18
+     ],
+     [
+      "tex bakePerson npc/people/farCrowd.js:320:19 < getBake npc/people/farCrowd.js:445:25 < bucketFor npc/people/farCrowd.js:490:16",
+      10
+     ],
+     [
+      "geo ",
+      5
+     ],
+     [
+      "tex ",
+      2
+     ],
+     [
+      "geo copier world/interiors/kit/probe.js:80:27 < probeJob world/interiors/kit/probe.js:108:9 < probeTick world/interiors/engine.js:916:23",
+      1
+     ],
+     [
+      "tex Object.set world/setpieces/houses/materials.js:27:26 < rebuildNearGen world/setpieces/houses/houses.v2.js:696:60 < runJobs world/setpieces/houses/houses.v2.js:409:15",
+      1
+     ],
+     [
+      "tex stepJob world/vegetation/lawn.js:255:28 < Object.update world/vegetation/lawn.js:601:7 < Object.update world/miami/city.js:774:34",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "t": 50,
+   "fps": 20.4,
+   "work": 88.63,
+   "gap": 52,
+   "preset": {
+    "look": {
+     "sharpen": 0.3,
+     "taa": "always",
+     "taaSharpen": 0.3,
+     "scaleMin": 0.67,
+     "scaleMax": 0.75,
+     "msaa": 2,
+     "minPx": 2073600,
+     "maxPx": 3136000
+    },
+    "label": "High",
+    "dpr": 2,
+    "shadow": {
+     "size": 4096,
+     "radius": 150,
+     "dynSize": 2048,
+     "dynRadius": 42
+    },
+    "far": 8000,
+    "crowd": 180,
+    "pedScale": 1,
+    "lod": {
+     "maxFull": 6,
+     "budget": 380000
+    },
+    "ao": true,
+    "gtao": false
+   },
+   "scale": 1,
+   "sys": [
+    [
+     "render",
+     57.59
+    ],
+    [
+     "world.step",
+     11.68
+    ],
+    [
+     "upd:anon#2",
+     8.83
+    ],
+    [
+     "peds",
+     1.96
+    ],
+    [
+     "fixed:vehiclesFixed",
+     1.79
+    ],
+    [
+     "upd:update",
+     0.99
+    ],
+    [
+     "upd:anon#32",
+     0.73
+    ],
+    [
+     "upd:anon#30",
+     0.55
+    ],
+    [
+     "hud",
+     0.53
+    ],
+    [
+     "fixed:boatsFixed",
+     0.48
+    ],
+    [
+     "audio",
+     0.44
+    ],
+    [
+     "interiors",
+     0.43
+    ],
+    [
+     "upd:anon#56",
+     0.33
+    ]
+   ],
+   "ri": {
+    "geo": 2112,
+    "tex": 1641,
+    "prog": 1092,
+    "calls": 606,
+    "tris": 8674164
+   },
+   "objs": 11443,
+   "visible": 9263,
+   "meshes": 5902,
+   "inst": 1948,
+   "instCount": 31593,
+   "lights": 32,
+   "sprites": 62,
+   "points": 20,
+   "lines": 4,
+   "skinned": 183,
+   "mats": 3134,
+   "geos": 4615,
+   "groups": {
+    "lamp-pools": 1,
+    "sky": 1,
+    "sun": 1,
+    "Object3D": 9,
+    "sun-dynamic-shadows": 1,
+    "sun-near-static-shadows": 1,
+    "HemisphereLight": 1,
+    "ocean": 2,
+    "distant-scenery": 4,
+    "fx-alpha": 1,
+    "fx-additive": 1,
+    "fx-rings": 1,
+    "fx-decals": 1,
+    "PointLight": 20,
+    "miami-city": 1270,
+    "seabed": 1,
+    "SpotLight": 6,
+    "Mesh": 15,
+    "Points": 7,
+    "Group": 2683,
+    "gladesWater": 1,
+    "character-ped": 954,
+    "weapon-pistol": 84,
+    "LineSegments": 1,
+    "r2-physics:colliders": 2,
+    "weather-rain": 1,
+    "DirectionalLight": 1,
+    "v2-signs": 1,
+    "reg-sign-posts": 1,
+    "reg-stop": 1,
+    "reg-limit-25": 1,
+    "reg-limit-45": 1,
+    "reg-limit-55": 1,
+    "reg-limit-50": 1,
+    "reg-limit-35": 1,
+    "reg-limit-30": 1,
+    "nicoHouse": 524,
+    "groundGrass": 5,
+    "keysLots": 3,
+    "lot-props": 5,
+    "dressing-spawn-street": 1,
+    "dressing-breakables": 1,
+    "vegField_coconut": 72,
+    "vegField_hibiscus": 88,
+    "vegField_liveoak": 40,
+    "lib-picnic_table": 2,
+    "keys-welcome-sign": 92,
+    "brickellRow": 7,
+    "keysBar": 152,
+    "houses": 813,
+    "towns": 35,
+    "footprints": 1,
+    "npc-people-crowd": 26,
+    "npc-people-crowd-blobs": 1,
+    "marker": 12,
+    "fx-fire-flames": 1,
+    "fx-fire-smoke": 1,
+    "fx-fire-embers": 1,
+    "fx-fire-light": 1,
+    "gl7SwampWater": 2,
+    "gl7Cyp0": 2,
+    "gl7Cyp1": 2,
+    "gl7Cyp2": 2,
+    "gl7Cyp3": 2,
+    "gl7CypFar0": 2,
+    "gl7CypFar1": 2,
+    "gl7CypFar2": 2,
+    "gl7CypFar3": 2,
+    "gl7Moss": 1,
+    "gl7Snag0": 1,
+    "gl7Snag1": 1,
+    "gl7Snag2": 1,
+    "gl7Snag3": 1,
+    "gl7Knees": 1,
+    "gl7Wildlife": 10,
+    "gl7Mist": 1,
+    "metro-space": 1,
+    "air-traffic": 431,
+    "air-particles": 1,
+    "vegCollars": 1,
+    "vegBaseGrass0": 1,
+    "vegBaseGrass1": 1,
+    "vegBaseGrass2": 1,
+    "vegBaseGrass3": 1,
+    "vegPitGrass": 1,
+    "countryside": 494,
+    "helipad": 18,
+    "heli": 27,
+    "gl7CypModel1_cypreschauve_bark_D": 1,
+    "gl7CypModel1_CypresChauve_mousse_D": 1,
+    "gl7CypModel1_cypreschauve_needles_D": 1,
+    "r8bin": 12,
+    "gl7CypModel0_cypreschauve_bark_D": 1,
+    "gl7CypModel0_CypresChauve_mousse_D": 1,
+    "gl7CypModel0_cypreschauve_needles_D": 1,
+    "air-floatplane": 33,
+    "npc-p02": 118,
+    "npc-p01": 59,
+    "npc-p25": 118,
+    "npc-p137": 59,
+    "npc-p95": 118,
+    "npc-p42": 59,
+    "character-player": 30,
+    "airport-mia": 347,
+    "shop1-in:id3768": 45,
+    "npc-p81": 59,
+    "npc-p39": 59,
+    "prop-crate": 24,
+    "npc-p09": 59,
+    "shop:id4077": 47,
+    "npc-p126": 59,
+    "shop:id4080": 45,
+    "stealth-mia": 461,
+    "shop1-in:id3741": 61,
+    "shop1-in:id3739": 35,
+    "npc-p165": 59,
+    "npc-p87": 118,
+    "npc-p110": 63,
+    "npc-p113": 59,
+    "npc-p164": 63,
+    "npc-p38": 59,
+    "npc-p14": 59,
+    "shop:id4078": 45,
+    "shop:id3773": 45,
+    "shop1-in:id4091": 41,
+    "npc-p19": 59,
+    "shop1-in:id3775": 55,
+    "npc-p24": 59,
+    "npc-p49": 59,
+    "npc-p135": 63,
+    "npc-p76": 59,
+    "shop:id4092": 45,
+    "npc-p88": 59,
+    "npc-p125": 63,
+    "npc-p85": 59,
+    "npc-p82": 63,
+    "npc-p59": 63,
+    "npc-p89": 59,
+    "npc-p60": 59,
+    "npc-p77": 59,
+    "npc-p44": 59
+   },
+   "heap": 4392,
+   "rap": {
+    "bodies": 560,
+    "colliders": 4025,
+    "ij": 0,
+    "mj": 0
+   },
+   "veh": {
+    "list": 42,
+    "all": 49,
+    "respawn": 43
+   },
+   "peds": {
+    "n": 18,
+    "active": 18
+   },
+   "police": {
+    "units": 0,
+    "cars": 0,
+    "barriers": 0,
+    "blocks": 0
+   },
+   "upd": 80,
+   "fixed": 17,
+   "wanted": 0,
+   "inVeh": true,
+   "tiles": {
+    "tiles": 336,
+    "chunks": 315,
+    "pending": 35
+   },
+   "lk": {
+    "gl": {
+     "textures": 1645,
+     "fbos": 85,
+     "rbos": 70,
+     "buffers": 11725,
+     "programs": 1092,
+     "vaos": 3179
+    },
+    "audio": 794,
+    "listeners": 400,
+    "intervals": 4,
+    "timeouts": 0,
+    "raf": 0
+   },
+   "views": 1402,
+   "pos": [
+    68,
+    1746
+   ],
+   "ap": {
+    "stuck": 2,
+    "s": 144,
+    "cars": 1
+   },
+   "v8MB": 441,
+   "abMB": 3937,
+   "wall": 39,
+   "fp": {}
+  },
+  {
+   "t": 74,
+   "fps": 17.4,
+   "work": 46.78,
+   "gap": 66.07,
+   "preset": {
+    "look": {
+     "sharpen": 0.3,
+     "taa": "always",
+     "taaSharpen": 0.3,
+     "scaleMin": 0.67,
+     "scaleMax": 0.75,
+     "msaa": 2,
+     "minPx": 2073600,
+     "maxPx": 3136000
+    },
+    "label": "High",
+    "dpr": 2,
+    "shadow": {
+     "size": 4096,
+     "radius": 150,
+     "dynSize": 2048,
+     "dynRadius": 42
+    },
+    "far": 8000,
+    "crowd": 180,
+    "pedScale": 1,
+    "lod": {
+     "maxFull": 6,
+     "budget": 380000
+    },
+    "ao": true,
+    "gtao": false
+   },
+   "scale": 1,
+   "sys": [
+    [
+     "render",
+     19.04
+    ],
+    [
+     "world.step",
+     10.14
+    ],
+    [
+     "upd:update",
+     6.82
+    ],
+    [
+     "fixed:vehiclesFixed",
+     2.02
+    ],
+    [
+     "peds",
+     1.65
+    ],
+    [
+     "upd:anon#32",
+     0.83
+    ],
+    [
+     "upd:anon#56",
+     0.77
+    ],
+    [
+     "fixed:boatsFixed",
+     0.67
+    ],
+    [
+     "upd:anon#30",
+     0.55
+    ],
+    [
+     "audio",
+     0.54
+    ],
+    [
+     "hud",
+     0.48
+    ],
+    [
+     "upd:anon#48",
+     0.31
+    ],
+    [
+     "interiors",
+     0.28
+    ]
+   ],
+   "ri": {
+    "geo": 2472,
+    "tex": 1892,
+    "prog": 1255,
+    "calls": 561,
+    "tris": 3659196
+   },
+   "objs": 11879,
+   "visible": 9674,
+   "meshes": 6123,
+   "inst": 1970,
+   "instCount": 31509,
+   "lights": 32,
+   "sprites": 56,
+   "points": 20,
+   "lines": 6,
+   "skinned": 189,
+   "mats": 3209,
+   "geos": 4810,
+   "groups": {
+    "lamp-pools": 1,
+    "sky": 1,
+    "sun": 1,
+    "Object3D": 9,
+    "sun-dynamic-shadows": 1,
+    "sun-near-static-shadows": 1,
+    "HemisphereLight": 1,
+    "ocean": 2,
+    "distant-scenery": 4,
+    "fx-alpha": 1,
+    "fx-additive": 1,
+    "fx-rings": 1,
+    "fx-decals": 1,
+    "PointLight": 20,
+    "miami-city": 1336,
+    "seabed": 1,
+    "SpotLight": 6,
+    "Mesh": 15,
+    "Points": 7,
+    "Group": 2735,
+    "gladesWater": 1,
+    "character-ped": 954,
+    "weapon-pistol": 84,
+    "LineSegments": 1,
+    "r2-physics:colliders": 2,
+    "weather-rain": 1,
+    "DirectionalLight": 1,
+    "v2-signs": 1,
+    "reg-sign-posts": 1,
+    "reg-stop": 1,
+    "reg-limit-25": 1,
+    "reg-limit-45": 1,
+    "reg-limit-55": 1,
+    "reg-limit-50": 1,
+    "reg-limit-35": 1,
+    "reg-limit-30": 1,
+    "nicoHouse": 524,
+    "groundGrass": 5,
+    "keysLots": 3,
+    "lot-props": 5,
+    "dressing-spawn-street": 1,
+    "dressing-breakables": 1,
+    "vegField_coconut": 72,
+    "vegField_hibiscus": 88,
+    "vegField_liveoak": 40,
+    "lib-picnic_table": 2,
+    "keys-welcome-sign": 92,
+    "brickellRow": 7,
+    "keysBar": 152,
+    "houses": 813,
+    "towns": 35,
+    "footprints": 1,
+    "npc-people-crowd": 38,
+    "npc-people-crowd-blobs": 1,
+    "marker": 24,
+    "fx-fire-flames": 1,
+    "fx-fire-smoke": 1,
+    "fx-fire-embers": 1,
+    "fx-fire-light": 1,
+    "gl7SwampWater": 2,
+    "gl7Cyp0": 2,
+    "gl7Cyp1": 2,
+    "gl7Cyp2": 2,
+    "gl7Cyp3": 2,
+    "gl7CypFar0": 2,
+    "gl7CypFar1": 2,
+    "gl7CypFar2": 2,
+    "gl7CypFar3": 2,
+    "gl7Moss": 1,
+    "gl7Snag0": 1,
+    "gl7Snag1": 1,
+    "gl7Snag2": 1,
+    "gl7Snag3": 1,
+    "gl7Knees": 1,
+    "gl7Wildlife": 10,
+    "gl7Mist": 1,
+    "metro-space": 1,
+    "air-traffic": 431,
+    "air-particles": 1,
+    "vegCollars": 1,
+    "vegBaseGrass0": 1,
+    "vegBaseGrass1": 1,
+    "vegBaseGrass2": 1,
+    "vegBaseGrass3": 1,
+    "vegPitGrass": 1,
+    "countryside": 494,
+    "helipad": 18,
+    "heli": 27,
+    "gl7CypModel1_cypreschauve_bark_D": 1,
+    "gl7CypModel1_CypresChauve_mousse_D": 1,
+    "gl7CypModel1_cypreschauve_needles_D": 1,
+    "r8bin": 12,
+    "gl7CypModel0_cypreschauve_bark_D": 1,
+    "gl7CypModel0_CypresChauve_mousse_D": 1,
+    "gl7CypModel0_cypreschauve_needles_D": 1,
+    "air-floatplane": 33,
+    "npc-p02": 118,
+    "npc-p25": 118,
+    "npc-p137": 59,
+    "npc-p95": 118,
+    "npc-p42": 59,
+    "character-player": 30,
+    "airport-mia": 347,
+    "shop1-in:id3768": 45,
+    "npc-p81": 59,
+    "npc-p39": 59,
+    "prop-crate": 18,
+    "stealth-mia": 461,
+    "shop1-in:id3741": 61,
+    "shop1-in:id3739": 35,
+    "npc-p165": 59,
+    "npc-p87": 118,
+    "npc-p110": 63,
+    "npc-p113": 59,
+    "npc-p164": 63,
+    "npc-p38": 63,
+    "npc-p14": 59,
+    "shop1-in:id4091": 41,
+    "shop1-in:id3775": 55,
+    "npc-p88": 59,
+    "npc-p44": 63,
+    "shop1-in:id3825": 48,
+    "npc-p126": 59,
+    "shop:id4094": 46,
+    "npc-p62": 61,
+    "npc-p159": 61,
+    "shop:id3826": 45,
+    "npc-p89": 59,
+    "npc-p125": 68,
+    "shop1-in:id3814": 51,
+    "shop:id4095": 45,
+    "npc-p76": 63,
+    "npc-p60": 63,
+    "shop:id3824": 100,
+    "npc-p166": 59,
+    "npc-p84": 63,
+    "npc-p59": 63,
+    "npc-p77": 59,
+    "npc-p85": 59,
+    "npc-p49": 59,
+    "npc-p09": 59,
+    "shop:id3838": 45,
+    "npc-p82": 63,
+    "npc-p135": 63,
+    "npc-p24": 59
+   },
+   "heap": 4437,
+   "rap": {
+    "bodies": 538,
+    "colliders": 4283,
+    "ij": 0,
+    "mj": 0
+   },
+   "veh": {
+    "list": 45,
+    "all": 52,
+    "respawn": 57
+   },
+   "peds": {
+    "n": 19,
+    "active": 18
+   },
+   "police": {
+    "units": 0,
+    "cars": 0,
+    "barriers": 0,
+    "blocks": 0
+   },
+   "upd": 80,
+   "fixed": 17,
+   "wanted": 0,
+   "inVeh": true,
+   "tiles": {
+    "tiles": 368,
+    "chunks": 315,
+    "pending": 0
+   },
+   "lk": {
+    "gl": {
+     "textures": 1896,
+     "fbos": 85,
+     "rbos": 70,
+     "buffers": 13366,
+     "programs": 1255,
+     "vaos": 3763
+    },
+    "audio": 1033,
+    "listeners": 402,
+    "intervals": 4,
+    "timeouts": 0,
+    "raf": 0
+   },
+   "views": 1942,
+   "pos": [
+    199,
+    1793
+   ],
+   "ap": {
+    "stuck": 5,
+    "s": 282,
+    "cars": 1
+   },
+   "v8MB": 465,
+   "abMB": 3974,
+   "wall": 69,
+   "fp": {}
+  },
+  {
+   "t": 103,
+   "fps": 19.7,
+   "work": 39.92,
+   "gap": 52.11,
+   "preset": {
+    "look": {
+     "sharpen": 0.3,
+     "taa": "always",
+     "taaSharpen": 0.3,
+     "scaleMin": 0.67,
+     "scaleMax": 0.75,
+     "msaa": 2,
+     "minPx": 2073600,
+     "maxPx": 3136000
+    },
+    "label": "High",
+    "dpr": 2,
+    "shadow": {
+     "size": 4096,
+     "radius": 150,
+     "dynSize": 2048,
+     "dynRadius": 42
+    },
+    "far": 8000,
+    "crowd": 180,
+    "pedScale": 1,
+    "lod": {
+     "maxFull": 6,
+     "budget": 380000
+    },
+    "ao": true,
+    "gtao": false
+   },
+   "scale": 1,
+   "sys": [
+    [
+     "render",
+     15.21
+    ],
+    [
+     "world.step",
+     12.83
+    ],
+    [
+     "upd:update",
+     3.36
+    ],
+    [
+     "upd:anon#30",
+     1.14
+    ],
+    [
+     "peds",
+     0.86
+    ],
+    [
+     "upd:anon#32",
+     0.72
+    ],
+    [
+     "fixed:vehiclesFixed",
+     0.69
+    ],
+    [
+     "upd:anon#2",
+     0.68
+    ],
+    [
+     "upd:anon#56",
+     0.54
+    ],
+    [
+     "fixed:boatsFixed",
+     0.41
+    ],
+    [
+     "audio",
+     0.4
+    ],
+    [
+     "hud",
+     0.36
+    ]
+   ],
+   "ri": {
+    "geo": 2262,
+    "tex": 2079,
+    "prog": 1386,
+    "calls": 330,
+    "tris": 2091047
+   },
+   "objs": 11601,
+   "visible": 9294,
+   "meshes": 5696,
+   "inst": 1958,
+   "instCount": 30085,
+   "lights": 32,
+   "sprites": 47,
+   "points": 20,
+   "lines": 6,
+   "skinned": 210,
+   "mats": 3034,
+   "geos": 4520,
+   "groups": {
+    "lamp-pools": 1,
+    "sky": 1,
+    "sun": 1,
+    "Object3D": 9,
+    "sun-dynamic-shadows": 1,
+    "sun-near-static-shadows": 1,
+    "HemisphereLight": 1,
+    "ocean": 2,
+    "distant-scenery": 4,
+    "fx-alpha": 1,
+    "fx-additive": 1,
+    "fx-rings": 1,
+    "fx-decals": 1,
+    "PointLight": 20,
+    "miami-city": 1316,
+    "seabed": 1,
+    "SpotLight": 6,
+    "Mesh": 15,
+    "Points": 7,
+    "Group": 2205,
+    "gladesWater": 1,
+    "character-ped": 954,
+    "weapon-pistol": 84,
+    "LineSegments": 1,
+    "r2-physics:colliders": 2,
+    "weather-rain": 1,
+    "DirectionalLight": 1,
+    "v2-signs": 1,
+    "reg-sign-posts": 1,
+    "reg-stop": 1,
+    "reg-limit-25": 1,
+    "reg-limit-45": 1,
+    "reg-limit-55": 1,
+    "reg-limit-50": 1,
+    "reg-limit-35": 1,
+    "reg-limit-30": 1,
+    "nicoHouse": 524,
+    "groundGrass": 5,
+    "keysLots": 3,
+    "lot-props": 5,
+    "dressing-spawn-street": 1,
+    "dressing-breakables": 1,
+    "vegField_coconut": 72,
+    "vegField_hibiscus": 88,
+    "vegField_liveoak": 40,
+    "lib-picnic_table": 2,
+    "keys-welcome-sign": 92,
+    "brickellRow": 7,
+    "keysBar": 152,
+    "houses": 813,
+    "towns": 35,
+    "footprints": 1,
+    "npc-people-crowd": 44,
+    "npc-people-crowd-blobs": 1,
+    "marker": 24,
+    "fx-fire-flames": 1,
+    "fx-fire-smoke": 1,
+    "fx-fire-embers": 1,
+    "fx-fire-light": 1,
+    "gl7SwampWater": 2,
+    "gl7Cyp0": 2,
+    "gl7Cyp1": 2,
+    "gl7Cyp2": 2,
+    "gl7Cyp3": 2,
+    "gl7CypFar0": 2,
+    "gl7CypFar1": 2,
+    "gl7CypFar2": 2,
+    "gl7CypFar3": 2,
+    "gl7Moss": 1,
+    "gl7Snag0": 1,
+    "gl7Snag1": 1,
+    "gl7Snag2": 1,
+    "gl7Snag3": 1,
+    "gl7Knees": 1,
+    "gl7Wildlife": 10,
+    "gl7Mist": 1,
+    "metro-space": 1,
+    "air-traffic": 431,
+    "air-particles": 1,
+    "vegCollars": 1,
+    "vegBaseGrass0": 1,
+    "vegBaseGrass1": 1,
+    "vegBaseGrass2": 1,
+    "vegBaseGrass3": 1,
+    "vegPitGrass": 1,
+    "countryside": 494,
+    "helipad": 18,
+    "heli": 27,
+    "gl7CypModel1_cypreschauve_bark_D": 1,
+    "gl7CypModel1_CypresChauve_mousse_D": 1,
+    "gl7CypModel1_cypreschauve_needles_D": 1,
+    "r8bin": 12,
+    "gl7CypModel0_cypreschauve_bark_D": 1,
+    "gl7CypModel0_CypresChauve_mousse_D": 1,
+    "gl7CypModel0_cypreschauve_needles_D": 1,
+    "air-floatplane": 33,
+    "npc-p02": 118,
+    "npc-p25": 118,
+    "npc-p137": 59,
+    "npc-p95": 118,
+    "npc-p42": 59,
+    "character-player": 30,
+    "airport-mia": 347,
+    "shop1-in:id3768": 45,
+    "npc-p81": 59,
+    "npc-p39": 59,
+    "prop-crate": 6,
+    "stealth-mia": 461,
+    "shop1-in:id3739": 35,
+    "npc-p165": 59,
+    "npc-p87": 118,
+    "npc-p113": 59,
+    "npc-p164": 63,
+    "npc-p38": 126,
+    "shop1-in:id4091": 41,
+    "shop1-in:id3775": 55,
+    "npc-p88": 59,
+    "npc-p44": 63,
+    "shop1-in:id3825": 48,
+    "npc-p126": 59,
+    "npc-p62": 61,
+    "npc-p159": 61,
+    "npc-p125": 68,
+    "shop1-in:id3814": 51,
+    "npc-p76": 122,
+    "npc-p60": 122,
+    "npc-p166": 118,
+    "npc-p84": 63,
+    "npc-p59": 63,
+    "npc-p77": 118,
+    "npc-p85": 59,
+    "shop:id3838": 45,
+    "npc-p135": 122,
+    "npc-p24": 59,
+    "shop:id3839": 44,
+    "npc-p65": 59,
+    "npc-p49": 59,
+    "npc-p82": 59,
+    "npc-p09": 59,
+    "npc-p14": 63,
+    "npc-p89": 59,
+    "npc-p48": 59,
+    "npc-p21": 59,
+    "npc-p110": 59
+   },
+   "heap": 4381,
+   "rap": {
+    "bodies": 415,
+    "colliders": 3864,
+    "ij": 0,
+    "mj": 0
+   },
+   "veh": {
+    "list": 38,
+    "all": 45,
+    "respawn": 71
+   },
+   "peds": {
+    "n": 28,
+    "active": 28
+   },
+   "police": {
+    "units": 0,
+    "cars": 0,
+    "barriers": 0,
+    "blocks": 0
+   },
+   "upd": 80,
+   "fixed": 17,
+   "wanted": 0,
+   "inVeh": true,
+   "tiles": {
+    "tiles": 395,
+    "chunks": 315,
+    "pending": 0
+   },
+   "lk": {
+    "gl": {
+     "textures": 2083,
+     "fbos": 81,
+     "rbos": 70,
+     "buffers": 12095,
+     "programs": 1386,
+     "vaos": 3430
+    },
+    "audio": 1333,
+    "listeners": 404,
+    "intervals": 4,
+    "timeouts": 0,
+    "raf": 0
+   },
+   "views": 2705,
+   "pos": [
+    316,
+    1815
+   ],
+   "ap": {
+    "stuck": 9,
+    "s": 402,
+    "cars": 1
+   },
+   "v8MB": 465,
+   "abMB": 3919,
+   "wall": 99,
+   "fp": {}
+  },
+  {
+   "t": 132,
+   "fps": 28.1,
+   "work": 31.89,
+   "gap": 37.8,
+   "preset": {
+    "look": {
+     "sharpen": 0.3,
+     "taa": "always",
+     "taaSharpen": 0.3,
+     "scaleMin": 0.67,
+     "scaleMax": 0.75,
+     "msaa": 2,
+     "minPx": 2073600,
+     "maxPx": 3136000
+    },
+    "label": "High",
+    "dpr": 2,
+    "shadow": {
+     "size": 4096,
+     "radius": 150,
+     "dynSize": 2048,
+     "dynRadius": 42
+    },
+    "far": 8000,
+    "crowd": 180,
+    "pedScale": 1,
+    "lod": {
+     "maxFull": 6,
+     "budget": 380000
+    },
+    "ao": true,
+    "gtao": false
+   },
+   "scale": 1,
+   "sys": [
+    [
+     "render",
+     16.09
+    ],
+    [
+     "world.step",
+     7.81
+    ],
+    [
+     "upd:update",
+     0.95
+    ],
+    [
+     "fixed:vehiclesFixed",
+     0.83
+    ],
+    [
+     "upd:anon#32",
+     0.77
+    ],
+    [
+     "upd:anon#56",
+     0.61
+    ],
+    [
+     "fixed:boatsFixed",
+     0.48
+    ],
+    [
+     "upd:anon#30",
+     0.43
+    ],
+    [
+     "audio",
+     0.38
+    ],
+    [
+     "peds",
+     0.29
+    ]
+   ],
+   "ri": {
+    "geo": 2266,
+    "tex": 2216,
+    "prog": 1386,
+    "calls": 352,
+    "tris": 2020123
+   },
+   "objs": 11522,
+   "visible": 9236,
+   "meshes": 5611,
+   "inst": 1955,
+   "instCount": 31095,
+   "lights": 32,
+   "sprites": 41,
+   "points": 20,
+   "lines": 6,
+   "skinned": 216,
+   "mats": 3021,
+   "geos": 4475,
+   "groups": {
+    "lamp-pools": 1,
+    "sky": 1,
+    "sun": 1,
+    "Object3D": 9,
+    "sun-dynamic-shadows": 1,
+    "sun-near-static-shadows": 1,
+    "HemisphereLight": 1,
+    "ocean": 2,
+    "distant-scenery": 4,
+    "fx-alpha": 1,
+    "fx-additive": 1,
+    "fx-rings": 1,
+    "fx-decals": 1,
+    "PointLight": 20,
+    "miami-city": 1292,
+    "seabed": 1,
+    "SpotLight": 6,
+    "Mesh": 15,
+    "Points": 7,
+    "Group": 2029,
+    "gladesWater": 1,
+    "character-ped": 954,
+    "weapon-pistol": 84,
+    "LineSegments": 1,
+    "r2-physics:colliders": 2,
+    "weather-rain": 1,
+    "DirectionalLight": 1,
+    "v2-signs": 1,
+    "reg-sign-posts": 1,
+    "reg-stop": 1,
+    "reg-limit-25": 1,
+    "reg-limit-45": 1,
+    "reg-limit-55": 1,
+    "reg-limit-50": 1,
+    "reg-limit-35": 1,
+    "reg-limit-30": 1,
+    "nicoHouse": 524,
+    "groundGrass": 5,
+    "keysLots": 3,
+    "lot-props": 5,
+    "dressing-spawn-street": 1,
+    "dressing-breakables": 1,
+    "vegField_coconut": 72,
+    "vegField_hibiscus": 88,
+    "vegField_liveoak": 40,
+    "lib-picnic_table": 2,
+    "keys-welcome-sign": 92,
+    "brickellRow": 7,
+    "keysBar": 152,
+    "houses": 813,
+    "towns": 35,
+    "footprints": 1,
+    "npc-people-crowd": 49,
+    "npc-people-crowd-blobs": 1,
+    "marker": 24,
+    "fx-fire-flames": 1,
+    "fx-fire-smoke": 1,
+    "fx-fire-embers": 1,
+    "fx-fire-light": 1,
+    "gl7SwampWater": 2,
+    "gl7Cyp0": 2,
+    "gl7Cyp1": 2,
+    "gl7Cyp2": 2,
+    "gl7Cyp3": 2,
+    "gl7CypFar0": 2,
+    "gl7CypFar1": 2,
+    "gl7CypFar2": 2,
+    "gl7CypFar3": 2,
+    "gl7Moss": 1,
+    "gl7Snag0": 1,
+    "gl7Snag1": 1,
+    "gl7Snag2": 1,
+    "gl7Snag3": 1,
+    "gl7Knees": 1,
+    "gl7Wildlife": 10,
+    "gl7Mist": 1,
+    "metro-space": 1,
+    "air-traffic": 431,
+    "air-particles": 1,
+    "vegCollars": 1,
+    "vegBaseGrass0": 1,
+    "vegBaseGrass1": 1,
+    "vegBaseGrass2": 1,
+    "vegBaseGrass3": 1,
+    "vegPitGrass": 1,
+    "countryside": 494,
+    "helipad": 18,
+    "heli": 27,
+    "gl7CypModel1_cypreschauve_bark_D": 1,
+    "gl7CypModel1_CypresChauve_mousse_D": 1,
+    "gl7CypModel1_cypreschauve_needles_D": 1,
+    "r8bin": 12,
+    "gl7CypModel0_cypreschauve_bark_D": 1,
+    "gl7CypModel0_CypresChauve_mousse_D": 1,
+    "gl7CypModel0_cypreschauve_needles_D": 1,
+    "air-floatplane": 33,
+    "npc-p02": 118,
+    "npc-p25": 118,
+    "npc-p137": 59,
+    "npc-p95": 118,
+    "npc-p42": 59,
+    "character-player": 30,
+    "airport-mia": 347,
+    "shop1-in:id3768": 45,
+    "npc-p81": 59,
+    "npc-p39": 59,
+    "stealth-mia": 461,
+    "shop1-in:id3739": 35,
+    "npc-p165": 59,
+    "npc-p87": 118,
+    "npc-p113": 59,
+    "npc-p164": 63,
+    "npc-p38": 126,
+    "shop1-in:id4091": 41,
+    "shop1-in:id3775": 55,
+    "npc-p88": 59,
+    "npc-p44": 63,
+    "shop1-in:id3825": 48,
+    "npc-p126": 59,
+    "npc-p62": 120,
+    "npc-p159": 61,
+    "npc-p125": 68,
+    "shop1-in:id3814": 51,
+    "npc-p76": 122,
+    "npc-p60": 122,
+    "npc-p166": 118,
+    "npc-p84": 63,
+    "npc-p59": 63,
+    "npc-p77": 118,
+    "npc-p85": 59,
+    "shop:id3838": 45,
+    "npc-p135": 122,
+    "npc-p24": 59,
+    "shop:id3839": 44,
+    "npc-p65": 59,
+    "npc-p49": 59,
+    "npc-p82": 59,
+    "npc-p09": 59,
+    "npc-p14": 63,
+    "npc-p89": 59,
+    "npc-p48": 59,
+    "npc-p21": 63,
+    "npc-p110": 59,
+    "npc-p01": 59
+   },
+   "heap": 4273,
+   "rap": {
+    "bodies": 371,
+    "colliders": 3757,
+    "ij": 0,
+    "mj": 0
+   },
+   "veh": {
+    "list": 35,
+    "all": 42,
+    "respawn": 80
+   },
+   "peds": {
+    "n": 28,
+    "active": 28
+   },
+   "police": {
+    "units": 0,
+    "cars": 0,
+    "barriers": 0,
+    "blocks": 0
+   },
+   "upd": 80,
+   "fixed": 17,
+   "wanted": 0,
+   "inVeh": true,
+   "tiles": {
+    "tiles": 395,
+    "chunks": 315,
+    "pending": 0
+   },
+   "lk": {
+    "gl": {
+     "textures": 2220,
+     "fbos": 81,
+     "rbos": 70,
+     "buffers": 12196,
+     "programs": 1386,
+     "vaos": 3445
+    },
+    "audio": 1502,
+    "listeners": 404,
+    "intervals": 4,
+    "timeouts": 0,
+    "raf": 0
+   },
+   "views": 2718,
+   "pos": [
+    404,
+    1838
+   ],
+   "ap": {
+    "stuck": 12,
+    "s": 494,
+    "cars": 1
+   },
+   "v8MB": 444,
+   "abMB": 3829,
+   "wall": 129,
+   "fp": {}
+  },
+  {
+   "t": 161,
+   "fps": 15.6,
+   "work": 47.25,
+   "gap": 59.72,
+   "preset": {
+    "look": {
+     "sharpen": 0.3,
+     "taa": "always",
+     "taaSharpen": 0.3,
+     "scaleMin": 0.67,
+     "scaleMax": 0.75,
+     "msaa": 2,
+     "minPx": 2073600,
+     "maxPx": 3136000
+    },
+    "label": "High",
+    "dpr": 2,
+    "shadow": {
+     "size": 4096,
+     "radius": 150,
+     "dynSize": 2048,
+     "dynRadius": 42
+    },
+    "far": 8000,
+    "crowd": 180,
+    "pedScale": 1,
+    "lod": {
+     "maxFull": 6,
+     "budget": 380000
+    },
+    "ao": true,
+    "gtao": false
+   },
+   "scale": 1,
+   "sys": [
+    [
+     "render",
+     19.44
+    ],
+    [
+     "world.step",
+     12.64
+    ],
+    [
+     "upd:update",
+     3.81
+    ],
+    [
+     "fixed:vehiclesFixed",
+     2.43
+    ],
+    [
+     "upd:anon#30",
+     1.08
+    ],
+    [
+     "upd:anon#56",
+     0.9
+    ],
+    [
+     "upd:anon#32",
+     0.7
+    ],
+    [
+     "peds",
+     0.68
+    ],
+    [
+     "fixed:airportClimbFixed",
+     0.63
+    ],
+    [
+     "fixed:boatsFixed",
+     0.61
+    ],
+    [
+     "audio",
+     0.51
+    ],
+    [
+     "hud",
+     0.43
+    ],
+    [
+     "upd:anon#2",
+     0.34
+    ],
+    [
+     "upd:tick",
+     0.29
+    ]
+   ],
+   "ri": {
+    "geo": 2288,
+    "tex": 2327,
+    "prog": 1387,
+    "calls": 489,
+    "tris": 4079485
+   },
+   "objs": 10752,
+   "visible": 8651,
+   "meshes": 5519,
+   "inst": 1968,
+   "instCount": 33992,
+   "lights": 32,
+   "sprites": 29,
+   "points": 20,
+   "lines": 4,
+   "skinned": 180,
+   "mats": 3017,
+   "geos": 4401,
+   "groups": {
+    "lamp-pools": 1,
+    "sky": 1,
+    "sun": 1,
+    "Object3D": 9,
+    "sun-dynamic-shadows": 1,
+    "sun-near-static-shadows": 1,
+    "HemisphereLight": 1,
+    "ocean": 2,
+    "distant-scenery": 4,
+    "fx-alpha": 1,
+    "fx-additive": 1,
+    "fx-rings": 1,
+    "fx-decals": 1,
+    "PointLight": 20,
+    "miami-city": 1242,
+    "seabed": 1,
+    "SpotLight": 6,
+    "Mesh": 15,
+    "Points": 7,
+    "Group": 2054,
+    "gladesWater": 1,
+    "character-ped": 954,
+    "weapon-pistol": 84,
+    "LineSegments": 1,
+    "r2-physics:colliders": 2,
+    "weather-rain": 1,
+    "DirectionalLight": 1,
+    "v2-signs": 1,
+    "reg-sign-posts": 1,
+    "reg-stop": 1,
+    "reg-limit-25": 1,
+    "reg-limit-45": 1,
+    "reg-limit-55": 1,
+    "reg-limit-50": 1,
+    "reg-limit-35": 1,
+    "reg-limit-30": 1,
+    "nicoHouse": 524,
+    "groundGrass": 5,
+    "keysLots": 3,
+    "lot-props": 5,
+    "dressing-spawn-street": 1,
+    "dressing-breakables": 1,
+    "vegField_coconut": 72,
+    "vegField_hibiscus": 88,
+    "vegField_liveoak": 40,
+    "lib-picnic_table": 2,
+    "keys-welcome-sign": 92,
+    "brickellRow": 7,
+    "keysBar": 152,
+    "houses": 813,
+    "towns": 35,
+    "footprints": 1,
+    "npc-people-crowd": 49,
+    "npc-people-crowd-blobs": 1,
+    "marker": 32,
+    "fx-fire-flames": 1,
+    "fx-fire-smoke": 1,
+    "fx-fire-embers": 1,
+    "fx-fire-light": 1,
+    "gl7SwampWater": 2,
+    "gl7Cyp0": 2,
+    "gl7Cyp1": 2,
+    "gl7Cyp2": 2,
+    "gl7Cyp3": 2,
+    "gl7CypFar0": 2,
+    "gl7CypFar1": 2,
+    "gl7CypFar2": 2,
+    "gl7CypFar3": 2,
+    "gl7Moss": 1,
+    "gl7Snag0": 1,
+    "gl7Snag1": 1,
+    "gl7Snag2": 1,
+    "gl7Snag3": 1,
+    "gl7Knees": 1,
+    "gl7Wildlife": 10,
+    "gl7Mist": 1,
+    "metro-space": 1,
+    "air-traffic": 431,
+    "air-particles": 1,
+    "vegCollars": 1,
+    "vegBaseGrass0": 1,
+    "vegBaseGrass1": 1,
+    "vegBaseGrass2": 1,
+    "vegBaseGrass3": 1,
+    "vegPitGrass": 1,
+    "countryside": 494,
+    "helipad": 18,
+    "heli": 27,
+    "gl7CypModel1_cypreschauve_bark_D": 1,
+    "gl7CypModel1_CypresChauve_mousse_D": 1,
+    "gl7CypModel1_cypreschauve_needles_D": 1,
+    "r8bin": 12,
+    "gl7CypModel0_cypreschauve_bark_D": 1,
+    "gl7CypModel0_CypresChauve_mousse_D": 1,
+    "gl7CypModel0_cypreschauve_needles_D": 1,
+    "air-floatplane": 33,
+    "npc-p02": 118,
+    "npc-p25": 118,
+    "npc-p137": 59,
+    "npc-p95": 118,
+    "npc-p42": 59,
+    "character-player": 30,
+    "airport-mia": 347,
+    "shop1-in:id3768": 45,
+    "npc-p81": 59,
+    "npc-p39": 59,
+    "stealth-mia": 461,
+    "shop1-in:id3739": 35,
+    "npc-p165": 59,
+    "npc-p87": 59,
+    "npc-p113": 59,
+    "npc-p164": 63,
+    "shop1-in:id4091": 41,
+    "shop1-in:id3775": 55,
+    "npc-p88": 59,
+    "shop1-in:id3825": 48,
+    "npc-p126": 59,
+    "shop1-in:id3814": 51,
+    "npc-p166": 59,
+    "npc-p84": 63,
+    "shop:id3838": 45,
+    "npc-p135": 122,
+    "shop:id3839": 44,
+    "npc-p60": 59,
+    "npc-p01": 59,
+    "npc-p59": 59,
+    "npc-p110": 59,
+    "npc-p24": 59,
+    "npc-p125": 59,
+    "npc-p48": 59,
+    "npc-p21": 59,
+    "npc-p62": 59,
+    "npc-p85": 59,
+    "npc-p77": 59,
+    "npc-p49": 59,
+    "npc-p09": 59,
+    "npc-p44": 59,
+    "npc-p89": 59,
+    "npc-p82": 59
+   },
+   "heap": 4186,
+   "rap": {
+    "bodies": 308,
+    "colliders": 3711,
+    "ij": 0,
+    "mj": 0
+   },
+   "veh": {
+    "list": 41,
+    "all": 48,
+    "respawn": 108
+   },
+   "peds": {
+    "n": 28,
+    "active": 18
+   },
+   "police": {
+    "units": 0,
+    "cars": 0,
+    "barriers": 0,
+    "blocks": 0
+   },
+   "upd": 80,
+   "fixed": 17,
+   "wanted": 0,
+   "inVeh": true,
+   "tiles": {
+    "tiles": 390,
+    "chunks": 315,
+    "pending": 0
+   },
+   "lk": {
+    "gl": {
+     "textures": 2331,
+     "fbos": 81,
+     "rbos": 70,
+     "buffers": 12275,
+     "programs": 1387,
+     "vaos": 3541
+    },
+    "audio": 1807,
+    "listeners": 404,
+    "intervals": 4,
+    "timeouts": 0,
+    "raf": 0
+   },
+   "views": 2743,
+   "pos": [
+    514,
+    1882
+   ],
+   "ap": {
+    "stuck": 16,
+    "s": 614,
+    "cars": 1
+   },
+   "v8MB": 447,
+   "abMB": 3741,
+   "wall": 160,
+   "fp": {},
+   "orphans": {
+    "alive": 3273,
+    "gpu": 1212,
+    "orphan": 280,
+    "top": [
+     [
+      "tex npc/arch/lib.js:47:19",
+      41
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1069:21 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1068:18 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1067:12 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex r.render render/detailCull.v2.js:67:7",
+      36
+     ],
+     [
+      "tex bakePerson npc/people/farCrowd.js:320:19 < getBake npc/people/farCrowd.js:445:25 < bucketFor npc/people/farCrowd.js:490:16",
+      33
+     ],
+     [
+      "tex addToFamily world/miami/tileBatch.js:207:21 < adoptMesh world/miami/tileBatch.js:244:31 < Object.adoptG world/miami/tileBatch.js:275:7",
+      28
+     ],
+     [
+      "tex r.renderBufferDirect perf/shaderGate.v2.js:56:17",
+      10
+     ],
+     [
+      "geo ",
+      6
+     ],
+     [
+      "geo propGeo world/interiors/legacy/props.js:235:15 < world/interiors/legacy/manager.js:1054:17 < buildInteriorGen world/interiors/legacy/manager.js:1053:11",
+      4
+     ],
+     [
+      "geo buildFarGeometry vehicles/glb/farLod.js:215:15 < buildFarLevel vehicles/glb/glbCar.js:1690:44 < buildGlbCar vehicles/glb/glbCar.js:1595:15",
+      4
+     ],
+     [
+      "tex ",
+      3
+     ],
+     [
+      "tex serviceMat vehicles/glb/glbCar.js:1297:14 < addServiceLivery vehicles/glb/glbCar.js:1320:62 < buildGlbCar vehicles/glb/glbCar.js:1594:56",
+      1
+     ],
+     [
+      "geo copier world/interiors/kit/probe.js:80:27 < probeJob world/interiors/kit/probe.js:108:9 < probeTick world/interiors/engine.js:916:23",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "t": 188,
+   "fps": 17.2,
+   "work": 55.75,
+   "gap": 57.47,
+   "preset": {
+    "look": {
+     "sharpen": 0.3,
+     "taa": "always",
+     "taaSharpen": 0.3,
+     "scaleMin": 0.67,
+     "scaleMax": 0.75,
+     "msaa": 2,
+     "minPx": 2073600,
+     "maxPx": 3136000
+    },
+    "label": "High",
+    "dpr": 2,
+    "shadow": {
+     "size": 4096,
+     "radius": 150,
+     "dynSize": 2048,
+     "dynRadius": 42
+    },
+    "far": 8000,
+    "crowd": 180,
+    "pedScale": 1,
+    "lod": {
+     "maxFull": 6,
+     "budget": 380000
+    },
+    "ao": true,
+    "gtao": false
+   },
+   "scale": 1,
+   "sys": [
+    [
+     "render",
+     27.13
+    ],
+    [
+     "world.step",
+     14.8
+    ],
+    [
+     "fixed:vehiclesFixed",
+     2.37
+    ],
+    [
+     "peds",
+     2.13
+    ],
+    [
+     "upd:update",
+     1.77
+    ],
+    [
+     "audio",
+     0.92
+    ],
+    [
+     "upd:anon#32",
+     0.86
+    ],
+    [
+     "upd:anon#30",
+     0.86
+    ],
+    [
+     "fixed:boatsFixed",
+     0.44
+    ],
+    [
+     "hud",
+     0.39
+    ],
+    [
+     "upd:anon#2",
+     0.38
+    ],
+    [
+     "upd:anon#56",
+     0.34
+    ],
+    [
+     "vehicles",
+     0.27
+    ]
+   ],
+   "ri": {
+    "geo": 2357,
+    "tex": 2351,
+    "prog": 1387,
+    "calls": 606,
+    "tris": 7070083
+   },
+   "objs": 11168,
+   "visible": 9101,
+   "meshes": 5730,
+   "inst": 1985,
+   "instCount": 37480,
+   "lights": 32,
+   "sprites": 34,
+   "points": 20,
+   "lines": 4,
+   "skinned": 180,
+   "mats": 3052,
+   "geos": 4510,
+   "groups": {
+    "lamp-pools": 1,
+    "sky": 1,
+    "sun": 1,
+    "Object3D": 9,
+    "sun-dynamic-shadows": 1,
+    "sun-near-static-shadows": 1,
+    "HemisphereLight": 1,
+    "ocean": 2,
+    "distant-scenery": 4,
+    "fx-alpha": 1,
+    "fx-additive": 1,
+    "fx-rings": 1,
+    "fx-decals": 1,
+    "PointLight": 20,
+    "miami-city": 1246,
+    "seabed": 1,
+    "SpotLight": 6,
+    "Mesh": 15,
+    "Points": 7,
+    "Group": 2443,
+    "gladesWater": 1,
+    "character-ped": 954,
+    "weapon-pistol": 84,
+    "LineSegments": 1,
+    "r2-physics:colliders": 2,
+    "weather-rain": 1,
+    "DirectionalLight": 1,
+    "v2-signs": 1,
+    "reg-sign-posts": 1,
+    "reg-stop": 1,
+    "reg-limit-25": 1,
+    "reg-limit-45": 1,
+    "reg-limit-55": 1,
+    "reg-limit-50": 1,
+    "reg-limit-35": 1,
+    "reg-limit-30": 1,
+    "nicoHouse": 524,
+    "groundGrass": 5,
+    "keysLots": 3,
+    "lot-props": 5,
+    "dressing-spawn-street": 1,
+    "dressing-breakables": 1,
+    "vegField_coconut": 72,
+    "vegField_hibiscus": 88,
+    "vegField_liveoak": 40,
+    "lib-picnic_table": 2,
+    "keys-welcome-sign": 92,
+    "brickellRow": 7,
+    "keysBar": 152,
+    "houses": 813,
+    "towns": 35,
+    "footprints": 1,
+    "npc-people-crowd": 50,
+    "npc-people-crowd-blobs": 1,
+    "marker": 32,
+    "fx-fire-flames": 1,
+    "fx-fire-smoke": 1,
+    "fx-fire-embers": 1,
+    "fx-fire-light": 1,
+    "gl7SwampWater": 2,
+    "gl7Cyp0": 2,
+    "gl7Cyp1": 2,
+    "gl7Cyp2": 2,
+    "gl7Cyp3": 2,
+    "gl7CypFar0": 2,
+    "gl7CypFar1": 2,
+    "gl7CypFar2": 2,
+    "gl7CypFar3": 2,
+    "gl7Moss": 1,
+    "gl7Snag0": 1,
+    "gl7Snag1": 1,
+    "gl7Snag2": 1,
+    "gl7Snag3": 1,
+    "gl7Knees": 1,
+    "gl7Wildlife": 10,
+    "gl7Mist": 1,
+    "metro-space": 1,
+    "air-traffic": 431,
+    "air-particles": 1,
+    "vegCollars": 1,
+    "vegBaseGrass0": 1,
+    "vegBaseGrass1": 1,
+    "vegBaseGrass2": 1,
+    "vegBaseGrass3": 1,
+    "vegPitGrass": 1,
+    "countryside": 494,
+    "helipad": 18,
+    "heli": 27,
+    "gl7CypModel1_cypreschauve_bark_D": 1,
+    "gl7CypModel1_CypresChauve_mousse_D": 1,
+    "gl7CypModel1_cypreschauve_needles_D": 1,
+    "r8bin": 12,
+    "gl7CypModel0_cypreschauve_bark_D": 1,
+    "gl7CypModel0_CypresChauve_mousse_D": 1,
+    "gl7CypModel0_cypreschauve_needles_D": 1,
+    "air-floatplane": 33,
+    "npc-p02": 118,
+    "npc-p25": 118,
+    "npc-p137": 59,
+    "npc-p95": 118,
+    "npc-p42": 59,
+    "character-player": 30,
+    "airport-mia": 347,
+    "shop1-in:id3768": 45,
+    "npc-p81": 59,
+    "npc-p39": 59,
+    "stealth-mia": 461,
+    "shop1-in:id3739": 35,
+    "npc-p165": 59,
+    "npc-p87": 59,
+    "npc-p113": 59,
+    "npc-p164": 63,
+    "shop1-in:id4091": 41,
+    "shop1-in:id3775": 55,
+    "npc-p88": 59,
+    "shop1-in:id3825": 48,
+    "npc-p126": 59,
+    "shop1-in:id3814": 51,
+    "npc-p84": 63,
+    "shop:id3838": 45,
+    "npc-p135": 63,
+    "shop:id3839": 44,
+    "npc-p24": 59,
+    "npc-p85": 59,
+    "npc-p77": 59,
+    "npc-p49": 63,
+    "npc-p09": 63,
+    "npc-p44": 59,
+    "npc-p89": 59,
+    "npc-p82": 59,
+    "npc-p76": 59,
+    "npc-p38": 63,
+    "npc-p14": 59,
+    "npc-p166": 59,
+    "npc-p59": 63,
+    "npc-p60": 59,
+    "npc-p21": 59,
+    "npc-p62": 59,
+    "prop-crate": 6,
+    "npc-p125": 59,
+    "npc-p36": 59
+   },
+   "heap": 4296,
+   "rap": {
+    "bodies": 352,
+    "colliders": 3887,
+    "ij": 0,
+    "mj": 0
+   },
+   "veh": {
+    "list": 49,
+    "all": 57,
+    "respawn": 150
+   },
+   "peds": {
+    "n": 28,
+    "active": 19
+   },
+   "police": {
+    "units": 0,
+    "cars": 0,
+    "barriers": 0,
+    "blocks": 0
+   },
+   "upd": 80,
+   "fixed": 17,
+   "wanted": 0,
+   "inVeh": true,
+   "tiles": {
+    "tiles": 401,
+    "chunks": 315,
+    "pending": 0
+   },
+   "lk": {
+    "gl": {
+     "textures": 2355,
+     "fbos": 81,
+     "rbos": 70,
+     "buffers": 12485,
+     "programs": 1387,
+     "vaos": 3710
+    },
+    "audio": 2093,
+    "listeners": 406,
+    "intervals": 4,
+    "timeouts": 0,
+    "raf": 0
+   },
+   "views": 2771,
+   "pos": [
+    605,
+    1875
+   ],
+   "ap": {
+    "stuck": 19,
+    "s": 706,
+    "cars": 1
+   },
+   "v8MB": 457,
+   "abMB": 3841,
+   "wall": 190,
+   "fp": {},
+   "orphans": {
+    "alive": 3367,
+    "gpu": 1255,
+    "orphan": 294,
+    "top": [
+     [
+      "tex r.render render/detailCull.v2.js:67:7",
+      37
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1069:21 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1068:18 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1067:12 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex npc/arch/lib.js:47:19",
+      36
+     ],
+     [
+      "tex bakePerson npc/people/farCrowd.js:320:19 < getBake npc/people/farCrowd.js:445:25 < bucketFor npc/people/farCrowd.js:490:16",
+      34
+     ],
+     [
+      "tex r.renderBufferDirect perf/shaderGate.v2.js:56:17",
+      29
+     ],
+     [
+      "tex addToFamily world/miami/tileBatch.js:207:21 < adoptMesh world/miami/tileBatch.js:244:31 < Object.adoptG world/miami/tileBatch.js:275:7",
+      29
+     ],
+     [
+      "geo propGeo world/interiors/legacy/props.js:235:15 < world/interiors/legacy/manager.js:1054:17 < buildInteriorGen world/interiors/legacy/manager.js:1053:11",
+      4
+     ],
+     [
+      "geo buildFarGeometry vehicles/glb/farLod.js:215:15 < buildFarLevel vehicles/glb/glbCar.js:1690:44 < buildGlbCar vehicles/glb/glbCar.js:1595:15",
+      4
+     ],
+     [
+      "geo ",
+      3
+     ],
+     [
+      "tex ",
+      3
+     ],
+     [
+      "tex serviceMat vehicles/glb/glbCar.js:1297:14 < addServiceLivery vehicles/glb/glbCar.js:1320:62 < buildGlbCar vehicles/glb/glbCar.js:1594:56",
+      1
+     ],
+     [
+      "geo copier world/interiors/kit/probe.js:80:27 < probeJob world/interiors/kit/probe.js:108:9 < probeTick world/interiors/engine.js:916:23",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "t": 216,
+   "fps": 15.7,
+   "work": 67.83,
+   "gap": 70.84,
+   "preset": {
+    "look": {
+     "sharpen": 0.3,
+     "taa": "always",
+     "taaSharpen": 0.3,
+     "scaleMin": 0.67,
+     "scaleMax": 0.75,
+     "msaa": 2,
+     "minPx": 2073600,
+     "maxPx": 3136000
+    },
+    "label": "High",
+    "dpr": 2,
+    "shadow": {
+     "size": 4096,
+     "radius": 150,
+     "dynSize": 2048,
+     "dynRadius": 42
+    },
+    "far": 8000,
+    "crowd": 180,
+    "pedScale": 1,
+    "lod": {
+     "maxFull": 6,
+     "budget": 380000
+    },
+    "ao": true,
+    "gtao": false
+   },
+   "scale": 1,
+   "sys": [
+    [
+     "render",
+     28
+    ],
+    [
+     "world.step",
+     13.97
+    ],
+    [
+     "fixed:vehiclesFixed",
+     3.94
+    ],
+    [
+     "upd:update",
+     3.05
+    ],
+    [
+     "upd:anon#30",
+     2.91
+    ],
+    [
+     "upd:anon#56",
+     2.63
+    ],
+    [
+     "upd:detailCullTick",
+     2.47
+    ],
+    [
+     "peds",
+     2.45
+    ],
+    [
+     "upd:anon#2",
+     1.05
+    ],
+    [
+     "upd:anon#32",
+     1.01
+    ],
+    [
+     "audio",
+     0.9
+    ],
+    [
+     "fixed:boatsFixed",
+     0.79
+    ],
+    [
+     "hud",
+     0.71
+    ],
+    [
+     "upd:groundMaskTick",
+     0.38
+    ]
+   ],
+   "ri": {
+    "geo": 2438,
+    "tex": 2367,
+    "prog": 1388,
+    "calls": 667,
+    "tris": 7259648
+   },
+   "objs": 11198,
+   "visible": 9181,
+   "meshes": 5731,
+   "inst": 1999,
+   "instCount": 41852,
+   "lights": 32,
+   "sprites": 26,
+   "points": 20,
+   "lines": 4,
+   "skinned": 183,
+   "mats": 3051,
+   "geos": 4568,
+   "groups": {
+    "lamp-pools": 1,
+    "sky": 1,
+    "sun": 1,
+    "Object3D": 9,
+    "sun-dynamic-shadows": 1,
+    "sun-near-static-shadows": 1,
+    "HemisphereLight": 1,
+    "ocean": 2,
+    "distant-scenery": 4,
+    "fx-alpha": 1,
+    "fx-additive": 1,
+    "fx-rings": 1,
+    "fx-decals": 1,
+    "PointLight": 20,
+    "miami-city": 1257,
+    "seabed": 1,
+    "SpotLight": 6,
+    "Mesh": 14,
+    "Points": 7,
+    "Group": 2375,
+    "gladesWater": 1,
+    "character-ped": 954,
+    "weapon-pistol": 84,
+    "LineSegments": 1,
+    "r2-physics:colliders": 2,
+    "weather-rain": 1,
+    "DirectionalLight": 1,
+    "v2-signs": 4,
+    "reg-sign-posts": 1,
+    "reg-stop": 1,
+    "reg-limit-25": 1,
+    "reg-limit-45": 1,
+    "reg-limit-55": 1,
+    "reg-limit-50": 1,
+    "reg-limit-35": 1,
+    "reg-limit-30": 1,
+    "nicoHouse": 524,
+    "groundGrass": 5,
+    "keysLots": 3,
+    "lot-props": 5,
+    "dressing-spawn-street": 1,
+    "dressing-breakables": 1,
+    "vegField_coconut": 72,
+    "vegField_hibiscus": 88,
+    "vegField_liveoak": 40,
+    "lib-picnic_table": 2,
+    "keys-welcome-sign": 92,
+    "brickellRow": 7,
+    "keysBar": 152,
+    "houses": 813,
+    "towns": 35,
+    "footprints": 1,
+    "npc-people-crowd": 64,
+    "npc-people-crowd-blobs": 1,
+    "marker": 32,
+    "fx-fire-flames": 1,
+    "fx-fire-smoke": 1,
+    "fx-fire-embers": 1,
+    "fx-fire-light": 1,
+    "gl7SwampWater": 2,
+    "gl7Cyp0": 2,
+    "gl7Cyp1": 2,
+    "gl7Cyp2": 2,
+    "gl7Cyp3": 2,
+    "gl7CypFar0": 2,
+    "gl7CypFar1": 2,
+    "gl7CypFar2": 2,
+    "gl7CypFar3": 2,
+    "gl7Moss": 1,
+    "gl7Snag0": 1,
+    "gl7Snag1": 1,
+    "gl7Snag2": 1,
+    "gl7Snag3": 1,
+    "gl7Knees": 1,
+    "gl7Wildlife": 10,
+    "gl7Mist": 1,
+    "metro-space": 1,
+    "air-traffic": 431,
+    "air-particles": 1,
+    "vegCollars": 1,
+    "vegBaseGrass0": 1,
+    "vegBaseGrass1": 1,
+    "vegBaseGrass2": 1,
+    "vegBaseGrass3": 1,
+    "vegPitGrass": 1,
+    "countryside": 494,
+    "helipad": 18,
+    "heli": 27,
+    "gl7CypModel1_cypreschauve_bark_D": 1,
+    "gl7CypModel1_CypresChauve_mousse_D": 1,
+    "gl7CypModel1_cypreschauve_needles_D": 1,
+    "r8bin": 12,
+    "gl7CypModel0_cypreschauve_bark_D": 1,
+    "gl7CypModel0_CypresChauve_mousse_D": 1,
+    "gl7CypModel0_cypreschauve_needles_D": 1,
+    "air-floatplane": 33,
+    "npc-p02": 118,
+    "npc-p25": 118,
+    "npc-p137": 59,
+    "npc-p95": 118,
+    "npc-p42": 59,
+    "character-player": 30,
+    "airport-mia": 347,
+    "shop1-in:id3768": 45,
+    "npc-p81": 59,
+    "npc-p39": 59,
+    "stealth-mia": 461,
+    "shop1-in:id3739": 35,
+    "npc-p165": 59,
+    "npc-p87": 59,
+    "npc-p113": 59,
+    "npc-p164": 63,
+    "shop1-in:id4091": 41,
+    "shop1-in:id3775": 55,
+    "npc-p88": 59,
+    "shop1-in:id3825": 48,
+    "npc-p126": 59,
+    "shop1-in:id3814": 51,
+    "npc-p84": 63,
+    "shop:id3838": 45,
+    "npc-p135": 63,
+    "shop:id3839": 44,
+    "npc-p24": 59,
+    "npc-p85": 59,
+    "npc-p77": 59,
+    "npc-p49": 63,
+    "npc-p09": 63,
+    "npc-p44": 59,
+    "npc-p89": 63,
+    "npc-p82": 59,
+    "npc-p76": 59,
+    "npc-p38": 63,
+    "npc-p14": 59,
+    "npc-p166": 59,
+    "npc-p59": 63,
+    "npc-p60": 63,
+    "npc-p21": 59,
+    "npc-p62": 59,
+    "prop-crate": 6,
+    "npc-p125": 59,
+    "npc-p36": 59,
+    "npc-p48": 63
+   },
+   "heap": 4312,
+   "rap": {
+    "bodies": 355,
+    "colliders": 3789,
+    "ij": 0,
+    "mj": 0
+   },
+   "veh": {
+    "list": 49,
+    "all": 58,
+    "respawn": 283
+   },
+   "peds": {
+    "n": 28,
+    "active": 20
+   },
+   "police": {
+    "units": 0,
+    "cars": 0,
+    "barriers": 0,
+    "blocks": 0
+   },
+   "upd": 80,
+   "fixed": 17,
+   "wanted": 0,
+   "inVeh": true,
+   "tiles": {
+    "tiles": 401,
+    "chunks": 315,
+    "pending": 0
+   },
+   "lk": {
+    "gl": {
+     "textures": 2371,
+     "fbos": 81,
+     "rbos": 70,
+     "buffers": 12963,
+     "programs": 1388,
+     "vaos": 3858
+    },
+    "audio": 2297,
+    "listeners": 408,
+    "intervals": 4,
+    "timeouts": 0,
+    "raf": 0
+   },
+   "views": 2778,
+   "pos": [
+    710,
+    1828
+   ],
+   "ap": {
+    "stuck": 23,
+    "s": 824,
+    "cars": 1
+   },
+   "v8MB": 451,
+   "abMB": 3863,
+   "wall": 220,
+   "fp": {},
+   "orphans": {
+    "alive": 3459,
+    "gpu": 1314,
+    "orphan": 300,
+    "top": [
+     [
+      "tex r.render render/detailCull.v2.js:67:7",
+      37
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1069:21 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1068:18 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1067:12 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex r.renderBufferDirect perf/shaderGate.v2.js:56:17",
+      34
+     ],
+     [
+      "tex bakePerson npc/people/farCrowd.js:320:19 < getBake npc/people/farCrowd.js:445:25 < bucketFor npc/people/farCrowd.js:490:16",
+      34
+     ],
+     [
+      "tex npc/arch/lib.js:47:19",
+      34
+     ],
+     [
+      "tex addToFamily world/miami/tileBatch.js:207:21 < adoptMesh world/miami/tileBatch.js:244:31 < Object.adoptG world/miami/tileBatch.js:275:7",
+      29
+     ],
+     [
+      "tex ",
+      9
+     ],
+     [
+      "geo propGeo world/interiors/legacy/props.js:235:15 < world/interiors/legacy/manager.js:1054:17 < buildInteriorGen world/interiors/legacy/manager.js:1053:11",
+      4
+     ],
+     [
+      "geo buildFarGeometry vehicles/glb/farLod.js:215:15 < buildFarLevel vehicles/glb/glbCar.js:1690:44 < buildGlbCar vehicles/glb/glbCar.js:1595:15",
+      4
+     ],
+     [
+      "tex serviceMat vehicles/glb/glbCar.js:1297:14 < addServiceLivery vehicles/glb/glbCar.js:1320:62 < buildGlbCar vehicles/glb/glbCar.js:1594:56",
+      1
+     ],
+     [
+      "geo copier world/interiors/kit/probe.js:80:27 < probeJob world/interiors/kit/probe.js:108:9 < probeTick world/interiors/engine.js:916:23",
+      1
+     ],
+     [
+      "tex Object.set world/setpieces/houses/materials.js:27:26 < rebuildNearGen world/setpieces/houses/houses.v2.js:696:60 < runJobs world/setpieces/houses/houses.v2.js:409:15",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "t": 241,
+   "fps": 14.1,
+   "work": 66.78,
+   "gap": 102.61,
+   "preset": {
+    "look": {
+     "sharpen": 0.3,
+     "taa": "always",
+     "taaSharpen": 0.3,
+     "scaleMin": 0.67,
+     "scaleMax": 0.75,
+     "msaa": 2,
+     "minPx": 2073600,
+     "maxPx": 3136000
+    },
+    "label": "High",
+    "dpr": 2,
+    "shadow": {
+     "size": 4096,
+     "radius": 150,
+     "dynSize": 2048,
+     "dynRadius": 42
+    },
+    "far": 8000,
+    "crowd": 180,
+    "pedScale": 1,
+    "lod": {
+     "maxFull": 6,
+     "budget": 380000
+    },
+    "ao": true,
+    "gtao": false
+   },
+   "scale": 1,
+   "sys": [
+    [
+     "render",
+     27.21
+    ],
+    [
+     "world.step",
+     13.03
+    ],
+    [
+     "fixed:vehiclesFixed",
+     4.63
+    ],
+    [
+     "upd:update",
+     3.79
+    ],
+    [
+     "upd:anon#30",
+     3.39
+    ],
+    [
+     "peds",
+     2.72
+    ],
+    [
+     "upd:anon#56",
+     2.62
+    ],
+    [
+     "gameplay",
+     1.6
+    ],
+    [
+     "upd:anon#32",
+     0.94
+    ],
+    [
+     "audio",
+     0.88
+    ],
+    [
+     "hud",
+     0.58
+    ],
+    [
+     "fixed:boatsFixed",
+     0.5
+    ],
+    [
+     "upd:groundGrassTick",
+     0.36
+    ],
+    [
+     "upd:tick",
+     0.32
+    ]
+   ],
+   "ri": {
+    "geo": 2475,
+    "tex": 2406,
+    "prog": 1389,
+    "calls": 629,
+    "tris": 5593461
+   },
+   "objs": 11236,
+   "visible": 9184,
+   "meshes": 5761,
+   "inst": 2033,
+   "instCount": 35252,
+   "lights": 32,
+   "sprites": 22,
+   "points": 20,
+   "lines": 4,
+   "skinned": 183,
+   "mats": 3058,
+   "geos": 4579,
+   "groups": {
+    "lamp-pools": 1,
+    "sky": 1,
+    "sun": 1,
+    "Object3D": 9,
+    "sun-dynamic-shadows": 1,
+    "sun-near-static-shadows": 1,
+    "HemisphereLight": 1,
+    "ocean": 2,
+    "distant-scenery": 4,
+    "fx-alpha": 1,
+    "fx-additive": 1,
+    "fx-rings": 1,
+    "fx-decals": 1,
+    "PointLight": 20,
+    "miami-city": 1229,
+    "seabed": 1,
+    "SpotLight": 6,
+    "Mesh": 15,
+    "Points": 7,
+    "Group": 2404,
+    "gladesWater": 1,
+    "character-ped": 954,
+    "weapon-pistol": 84,
+    "LineSegments": 1,
+    "r2-physics:colliders": 2,
+    "weather-rain": 1,
+    "DirectionalLight": 1,
+    "v2-signs": 4,
+    "reg-sign-posts": 1,
+    "reg-stop": 1,
+    "reg-limit-25": 1,
+    "reg-limit-45": 1,
+    "reg-limit-55": 1,
+    "reg-limit-50": 1,
+    "reg-limit-35": 1,
+    "reg-limit-30": 1,
+    "nicoHouse": 524,
+    "groundGrass": 5,
+    "keysLots": 3,
+    "lot-props": 5,
+    "dressing-spawn-street": 1,
+    "dressing-breakables": 1,
+    "vegField_coconut": 72,
+    "vegField_hibiscus": 88,
+    "vegField_liveoak": 40,
+    "lib-picnic_table": 2,
+    "keys-welcome-sign": 92,
+    "brickellRow": 7,
+    "keysBar": 152,
+    "houses": 813,
+    "towns": 35,
+    "footprints": 1,
+    "npc-people-crowd": 92,
+    "npc-people-crowd-blobs": 1,
+    "marker": 32,
+    "fx-fire-flames": 1,
+    "fx-fire-smoke": 1,
+    "fx-fire-embers": 1,
+    "fx-fire-light": 1,
+    "gl7SwampWater": 2,
+    "gl7Cyp0": 2,
+    "gl7Cyp1": 2,
+    "gl7Cyp2": 2,
+    "gl7Cyp3": 2,
+    "gl7CypFar0": 2,
+    "gl7CypFar1": 2,
+    "gl7CypFar2": 2,
+    "gl7CypFar3": 2,
+    "gl7Moss": 1,
+    "gl7Snag0": 1,
+    "gl7Snag1": 1,
+    "gl7Snag2": 1,
+    "gl7Snag3": 1,
+    "gl7Knees": 1,
+    "gl7Wildlife": 10,
+    "gl7Mist": 1,
+    "metro-space": 1,
+    "air-traffic": 431,
+    "air-particles": 1,
+    "vegCollars": 1,
+    "vegBaseGrass0": 1,
+    "vegBaseGrass1": 1,
+    "vegBaseGrass2": 1,
+    "vegBaseGrass3": 1,
+    "vegPitGrass": 1,
+    "countryside": 494,
+    "helipad": 18,
+    "heli": 27,
+    "gl7CypModel1_cypreschauve_bark_D": 1,
+    "gl7CypModel1_CypresChauve_mousse_D": 1,
+    "gl7CypModel1_cypreschauve_needles_D": 1,
+    "r8bin": 12,
+    "gl7CypModel0_cypreschauve_bark_D": 1,
+    "gl7CypModel0_CypresChauve_mousse_D": 1,
+    "gl7CypModel0_cypreschauve_needles_D": 1,
+    "air-floatplane": 33,
+    "npc-p02": 118,
+    "npc-p25": 118,
+    "npc-p137": 59,
+    "npc-p95": 118,
+    "npc-p42": 59,
+    "character-player": 30,
+    "airport-mia": 347,
+    "shop1-in:id3768": 45,
+    "npc-p81": 59,
+    "npc-p39": 59,
+    "stealth-mia": 461,
+    "shop1-in:id3739": 35,
+    "npc-p165": 59,
+    "npc-p87": 59,
+    "npc-p113": 59,
+    "npc-p164": 63,
+    "shop1-in:id4091": 41,
+    "shop1-in:id3775": 55,
+    "npc-p88": 59,
+    "shop1-in:id3825": 48,
+    "npc-p126": 59,
+    "shop1-in:id3814": 51,
+    "npc-p84": 63,
+    "shop:id3838": 45,
+    "npc-p135": 63,
+    "shop:id3839": 44,
+    "npc-p24": 59,
+    "npc-p85": 59,
+    "npc-p77": 59,
+    "npc-p49": 63,
+    "npc-p09": 63,
+    "npc-p44": 59,
+    "npc-p89": 63,
+    "npc-p82": 59,
+    "npc-p76": 59,
+    "npc-p38": 63,
+    "npc-p14": 59,
+    "npc-p166": 63,
+    "npc-p59": 63,
+    "npc-p60": 63,
+    "npc-p21": 63,
+    "npc-p62": 59,
+    "prop-crate": 6,
+    "npc-p125": 59,
+    "npc-p36": 59,
+    "npc-p48": 63
+   },
+   "heap": 4316,
+   "rap": {
+    "bodies": 352,
+    "colliders": 3798,
+    "ij": 0,
+    "mj": 0
+   },
+   "veh": {
+    "list": 51,
+    "all": 60,
+    "respawn": 422
+   },
+   "peds": {
+    "n": 28,
+    "active": 20
+   },
+   "police": {
+    "units": 0,
+    "cars": 0,
+    "barriers": 0,
+    "blocks": 0
+   },
+   "upd": 80,
+   "fixed": 17,
+   "wanted": 0,
+   "inVeh": true,
+   "tiles": {
+    "tiles": 401,
+    "chunks": 315,
+    "pending": 0
+   },
+   "lk": {
+    "gl": {
+     "textures": 2410,
+     "fbos": 81,
+     "rbos": 70,
+     "buffers": 13279,
+     "programs": 1389,
+     "vaos": 3954
+    },
+    "audio": 2612,
+    "listeners": 412,
+    "intervals": 4,
+    "timeouts": 0,
+    "raf": 0
+   },
+   "views": 2789,
+   "pos": [
+    788,
+    1868
+   ],
+   "ap": {
+    "stuck": 26,
+    "s": 914,
+    "cars": 1
+   },
+   "v8MB": 467,
+   "abMB": 3854,
+   "wall": 251,
+   "fp": {},
+   "orphans": {
+    "alive": 3542,
+    "gpu": 1375,
+    "orphan": 323,
+    "top": [
+     [
+      "tex r.renderBufferDirect perf/shaderGate.v2.js:56:17",
+      58
+     ],
+     [
+      "tex r.render render/detailCull.v2.js:67:7",
+      37
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1069:21 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1068:18 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1067:12 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex bakePerson npc/people/farCrowd.js:320:19 < getBake npc/people/farCrowd.js:445:25 < bucketFor npc/people/farCrowd.js:490:16",
+      34
+     ],
+     [
+      "tex npc/arch/lib.js:47:19",
+      33
+     ],
+     [
+      "tex addToFamily world/miami/tileBatch.js:207:21 < adoptMesh world/miami/tileBatch.js:244:31 < Object.adoptG world/miami/tileBatch.js:275:7",
+      29
+     ],
+     [
+      "tex ",
+      9
+     ],
+     [
+      "geo propGeo world/interiors/legacy/props.js:235:15 < world/interiors/legacy/manager.js:1054:17 < buildInteriorGen world/interiors/legacy/manager.js:1053:11",
+      4
+     ],
+     [
+      "geo buildFarGeometry vehicles/glb/farLod.js:215:15 < buildFarLevel vehicles/glb/glbCar.js:1690:44 < buildGlbCar vehicles/glb/glbCar.js:1595:15",
+      4
+     ],
+     [
+      "tex serviceMat vehicles/glb/glbCar.js:1297:14 < addServiceLivery vehicles/glb/glbCar.js:1320:62 < buildGlbCar vehicles/glb/glbCar.js:1594:56",
+      1
+     ],
+     [
+      "geo copier world/interiors/kit/probe.js:80:27 < probeJob world/interiors/kit/probe.js:108:9 < probeTick world/interiors/engine.js:916:23",
+      1
+     ],
+     [
+      "tex Object.set world/setpieces/houses/materials.js:27:26 < rebuildNearGen world/setpieces/houses/houses.v2.js:696:60 < runJobs world/setpieces/houses/houses.v2.js:409:15",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "t": 268,
+   "fps": 12.6,
+   "work": 85.15,
+   "gap": 89.14,
+   "preset": {
+    "look": {
+     "sharpen": 0.3,
+     "taa": "always",
+     "taaSharpen": 0.3,
+     "scaleMin": 0.67,
+     "scaleMax": 0.75,
+     "msaa": 2,
+     "minPx": 2073600,
+     "maxPx": 3136000
+    },
+    "label": "High",
+    "dpr": 2,
+    "shadow": {
+     "size": 4096,
+     "radius": 150,
+     "dynSize": 2048,
+     "dynRadius": 42
+    },
+    "far": 8000,
+    "crowd": 180,
+    "pedScale": 1,
+    "lod": {
+     "maxFull": 6,
+     "budget": 380000
+    },
+    "ao": true,
+    "gtao": false
+   },
+   "scale": 1,
+   "sys": [
+    [
+     "world.step",
+     29.33
+    ],
+    [
+     "render",
+     28.73
+    ],
+    [
+     "fixed:vehiclesFixed",
+     4.68
+    ],
+    [
+     "upd:update",
+     3.98
+    ],
+    [
+     "peds",
+     3.91
+    ],
+    [
+     "audio",
+     2.42
+    ],
+    [
+     "upd:anon#30",
+     1.66
+    ],
+    [
+     "upd:anon#32",
+     1.13
+    ],
+    [
+     "hud",
+     1.12
+    ],
+    [
+     "fixed:ragdollFixed",
+     0.83
+    ],
+    [
+     "upd:tick",
+     0.82
+    ],
+    [
+     "upd:anon#2",
+     0.7
+    ],
+    [
+     "upd:anon#56",
+     0.69
+    ],
+    [
+     "gameplay",
+     0.55
+    ]
+   ],
+   "ri": {
+    "geo": 2506,
+    "tex": 2409,
+    "prog": 1389,
+    "calls": 583,
+    "tris": 5279147
+   },
+   "objs": 11894,
+   "visible": 9788,
+   "meshes": 5846,
+   "inst": 2039,
+   "instCount": 36711,
+   "lights": 32,
+   "sprites": 15,
+   "points": 21,
+   "lines": 4,
+   "skinned": 213,
+   "mats": 3079,
+   "geos": 4612,
+   "groups": {
+    "lamp-pools": 1,
+    "sky": 1,
+    "sun": 1,
+    "Object3D": 9,
+    "sun-dynamic-shadows": 1,
+    "sun-near-static-shadows": 1,
+    "HemisphereLight": 1,
+    "ocean": 2,
+    "distant-scenery": 4,
+    "fx-alpha": 1,
+    "fx-additive": 1,
+    "fx-rings": 1,
+    "fx-decals": 1,
+    "PointLight": 20,
+    "miami-city": 1227,
+    "seabed": 1,
+    "SpotLight": 6,
+    "Mesh": 15,
+    "Points": 7,
+    "Group": 2401,
+    "gladesWater": 1,
+    "character-ped": 954,
+    "weapon-pistol": 84,
+    "LineSegments": 1,
+    "r2-physics:colliders": 2,
+    "weather-rain": 1,
+    "DirectionalLight": 1,
+    "v2-signs": 4,
+    "reg-sign-posts": 1,
+    "reg-stop": 1,
+    "reg-limit-25": 1,
+    "reg-limit-45": 1,
+    "reg-limit-55": 1,
+    "reg-limit-50": 1,
+    "reg-limit-35": 1,
+    "reg-limit-30": 1,
+    "nicoHouse": 524,
+    "groundGrass": 5,
+    "keysLots": 3,
+    "lot-props": 5,
+    "dressing-spawn-street": 1,
+    "dressing-breakables": 1,
+    "vegField_coconut": 72,
+    "vegField_hibiscus": 88,
+    "vegField_liveoak": 40,
+    "lib-picnic_table": 2,
+    "keys-welcome-sign": 92,
+    "brickellRow": 7,
+    "keysBar": 152,
+    "houses": 813,
+    "towns": 35,
+    "footprints": 1,
+    "npc-people-crowd": 94,
+    "npc-people-crowd-blobs": 1,
+    "marker": 32,
+    "fx-fire-flames": 1,
+    "fx-fire-smoke": 1,
+    "fx-fire-embers": 1,
+    "fx-fire-light": 1,
+    "gl7SwampWater": 2,
+    "gl7Cyp0": 2,
+    "gl7Cyp1": 2,
+    "gl7Cyp2": 2,
+    "gl7Cyp3": 2,
+    "gl7CypFar0": 2,
+    "gl7CypFar1": 2,
+    "gl7CypFar2": 2,
+    "gl7CypFar3": 2,
+    "gl7Moss": 1,
+    "gl7Snag0": 1,
+    "gl7Snag1": 1,
+    "gl7Snag2": 1,
+    "gl7Snag3": 1,
+    "gl7Knees": 1,
+    "gl7Wildlife": 10,
+    "gl7Mist": 1,
+    "metro-space": 1,
+    "air-traffic": 469,
+    "air-particles": 1,
+    "vegCollars": 1,
+    "vegBaseGrass0": 1,
+    "vegBaseGrass1": 1,
+    "vegBaseGrass2": 1,
+    "vegBaseGrass3": 1,
+    "vegPitGrass": 1,
+    "countryside": 494,
+    "helipad": 18,
+    "heli": 27,
+    "gl7CypModel1_cypreschauve_bark_D": 1,
+    "gl7CypModel1_CypresChauve_mousse_D": 1,
+    "gl7CypModel1_cypreschauve_needles_D": 1,
+    "r8bin": 12,
+    "gl7CypModel0_cypreschauve_bark_D": 1,
+    "gl7CypModel0_CypresChauve_mousse_D": 1,
+    "gl7CypModel0_cypreschauve_needles_D": 1,
+    "air-floatplane": 33,
+    "npc-p02": 118,
+    "npc-p25": 118,
+    "npc-p137": 59,
+    "npc-p95": 118,
+    "npc-p42": 59,
+    "character-player": 30,
+    "airport-mia": 347,
+    "shop1-in:id3768": 45,
+    "npc-p81": 59,
+    "npc-p39": 59,
+    "stealth-mia": 461,
+    "shop1-in:id3739": 35,
+    "npc-p165": 59,
+    "npc-p87": 59,
+    "npc-p113": 59,
+    "npc-p164": 63,
+    "shop1-in:id4091": 41,
+    "shop1-in:id3775": 55,
+    "npc-p88": 59,
+    "shop1-in:id3825": 48,
+    "npc-p126": 59,
+    "shop1-in:id3814": 51,
+    "npc-p84": 63,
+    "shop:id3838": 45,
+    "npc-p135": 63,
+    "shop:id3839": 44,
+    "npc-p24": 59,
+    "npc-p85": 59,
+    "npc-p77": 59,
+    "npc-p49": 122,
+    "npc-p09": 63,
+    "npc-p44": 59,
+    "npc-p89": 122,
+    "npc-p82": 126,
+    "npc-p76": 63,
+    "npc-p38": 122,
+    "npc-p14": 63,
+    "npc-p166": 63,
+    "npc-p59": 122,
+    "npc-p60": 63,
+    "npc-p21": 63,
+    "npc-p62": 63,
+    "prop-crate": 6,
+    "npc-p125": 63,
+    "npc-p36": 59,
+    "npc-p48": 63,
+    "npc-p06": 59,
+    "npc-p65": 59,
+    "npc-p110": 59,
+    "npc-p119": 59,
+    "npc-p01": 68
+   },
+   "heap": 4302,
+   "rap": {
+    "bodies": 397,
+    "colliders": 4303,
+    "ij": 26,
+    "mj": 0
+   },
+   "veh": {
+    "list": 53,
+    "all": 62,
+    "respawn": 456
+   },
+   "peds": {
+    "n": 29,
+    "active": 29
+   },
+   "police": {
+    "units": 0,
+    "cars": 2,
+    "barriers": 0,
+    "blocks": 0
+   },
+   "upd": 80,
+   "fixed": 17,
+   "wanted": 2,
+   "inVeh": true,
+   "tiles": {
+    "tiles": 412,
+    "chunks": 315,
+    "pending": 0
+   },
+   "lk": {
+    "gl": {
+     "textures": 2413,
+     "fbos": 81,
+     "rbos": 70,
+     "buffers": 13426,
+     "programs": 1389,
+     "vaos": 4028
+    },
+    "audio": 2989,
+    "listeners": 414,
+    "intervals": 4,
+    "timeouts": 0,
+    "raf": 0
+   },
+   "views": 2797,
+   "pos": [
+    855,
+    1929
+   ],
+   "ap": {
+    "stuck": 29,
+    "s": 1006,
+    "cars": 1
+   },
+   "v8MB": 466,
+   "abMB": 3844,
+   "wall": 283,
+   "fp": {}
+  },
+  {
+   "t": 296,
+   "fps": 13,
+   "work": 64.84,
+   "gap": 77.33,
+   "preset": {
+    "look": {
+     "sharpen": 0.3,
+     "taa": "always",
+     "taaSharpen": 0.3,
+     "scaleMin": 0.67,
+     "scaleMax": 0.75,
+     "msaa": 2,
+     "minPx": 2073600,
+     "maxPx": 3136000
+    },
+    "label": "High",
+    "dpr": 2,
+    "shadow": {
+     "size": 4096,
+     "radius": 150,
+     "dynSize": 2048,
+     "dynRadius": 42
+    },
+    "far": 8000,
+    "crowd": 180,
+    "pedScale": 1,
+    "lod": {
+     "maxFull": 6,
+     "budget": 380000
+    },
+    "ao": true,
+    "gtao": false
+   },
+   "scale": 1,
+   "sys": [
+    [
+     "world.step",
+     35.02
+    ],
+    [
+     "render",
+     17.93
+    ],
+    [
+     "peds",
+     2
+    ],
+    [
+     "upd:update",
+     1.49
+    ],
+    [
+     "fixed:vehiclesFixed",
+     1.44
+    ],
+    [
+     "audio",
+     1
+    ],
+    [
+     "upd:anon#32",
+     0.77
+    ],
+    [
+     "hud",
+     0.66
+    ],
+    [
+     "upd:anon#30",
+     0.65
+    ],
+    [
+     "upd:anon#56",
+     0.42
+    ],
+    [
+     "vehicles",
+     0.33
+    ],
+    [
+     "upd:shrubScan",
+     0.3
+    ],
+    [
+     "upd:anon#2",
+     0.26
+    ]
+   ],
+   "ri": {
+    "geo": 2515,
+    "tex": 2408,
+    "prog": 1389,
+    "calls": 560,
+    "tris": 5285206
+   },
+   "objs": 11922,
+   "visible": 9799,
+   "meshes": 5873,
+   "inst": 2034,
+   "instCount": 35757,
+   "lights": 32,
+   "sprites": 20,
+   "points": 21,
+   "lines": 4,
+   "skinned": 213,
+   "mats": 3078,
+   "geos": 4614,
+   "groups": {
+    "lamp-pools": 1,
+    "sky": 1,
+    "sun": 1,
+    "Object3D": 9,
+    "sun-dynamic-shadows": 1,
+    "sun-near-static-shadows": 1,
+    "HemisphereLight": 1,
+    "ocean": 2,
+    "distant-scenery": 4,
+    "fx-alpha": 1,
+    "fx-additive": 1,
+    "fx-rings": 1,
+    "fx-decals": 1,
+    "PointLight": 20,
+    "miami-city": 1225,
+    "seabed": 1,
+    "SpotLight": 6,
+    "Mesh": 15,
+    "Points": 7,
+    "Group": 2419,
+    "gladesWater": 1,
+    "character-ped": 954,
+    "weapon-pistol": 84,
+    "LineSegments": 1,
+    "r2-physics:colliders": 2,
+    "weather-rain": 1,
+    "DirectionalLight": 1,
+    "v2-signs": 4,
+    "reg-sign-posts": 1,
+    "reg-stop": 1,
+    "reg-limit-25": 1,
+    "reg-limit-45": 1,
+    "reg-limit-55": 1,
+    "reg-limit-50": 1,
+    "reg-limit-35": 1,
+    "reg-limit-30": 1,
+    "nicoHouse": 524,
+    "groundGrass": 5,
+    "keysLots": 3,
+    "lot-props": 5,
+    "dressing-spawn-street": 1,
+    "dressing-breakables": 1,
+    "vegField_coconut": 72,
+    "vegField_hibiscus": 88,
+    "vegField_liveoak": 40,
+    "lib-picnic_table": 2,
+    "keys-welcome-sign": 92,
+    "brickellRow": 7,
+    "keysBar": 152,
+    "houses": 813,
+    "towns": 35,
+    "footprints": 1,
+    "npc-people-crowd": 95,
+    "npc-people-crowd-blobs": 1,
+    "marker": 32,
+    "fx-fire-flames": 1,
+    "fx-fire-smoke": 1,
+    "fx-fire-embers": 1,
+    "fx-fire-light": 1,
+    "gl7SwampWater": 2,
+    "gl7Cyp0": 2,
+    "gl7Cyp1": 2,
+    "gl7Cyp2": 2,
+    "gl7Cyp3": 2,
+    "gl7CypFar0": 2,
+    "gl7CypFar1": 2,
+    "gl7CypFar2": 2,
+    "gl7CypFar3": 2,
+    "gl7Moss": 1,
+    "gl7Snag0": 1,
+    "gl7Snag1": 1,
+    "gl7Snag2": 1,
+    "gl7Snag3": 1,
+    "gl7Knees": 1,
+    "gl7Wildlife": 10,
+    "gl7Mist": 1,
+    "metro-space": 1,
+    "air-traffic": 469,
+    "air-particles": 1,
+    "vegCollars": 1,
+    "vegBaseGrass0": 1,
+    "vegBaseGrass1": 1,
+    "vegBaseGrass2": 1,
+    "vegBaseGrass3": 1,
+    "vegPitGrass": 1,
+    "countryside": 494,
+    "helipad": 18,
+    "heli": 27,
+    "gl7CypModel1_cypreschauve_bark_D": 1,
+    "gl7CypModel1_CypresChauve_mousse_D": 1,
+    "gl7CypModel1_cypreschauve_needles_D": 1,
+    "r8bin": 12,
+    "gl7CypModel0_cypreschauve_bark_D": 1,
+    "gl7CypModel0_CypresChauve_mousse_D": 1,
+    "gl7CypModel0_cypreschauve_needles_D": 1,
+    "air-floatplane": 33,
+    "npc-p02": 118,
+    "npc-p25": 118,
+    "npc-p137": 59,
+    "npc-p95": 118,
+    "npc-p42": 59,
+    "character-player": 30,
+    "airport-mia": 347,
+    "shop1-in:id3768": 45,
+    "npc-p81": 59,
+    "npc-p39": 59,
+    "stealth-mia": 461,
+    "shop1-in:id3739": 35,
+    "npc-p165": 59,
+    "npc-p87": 59,
+    "npc-p113": 59,
+    "npc-p164": 63,
+    "shop1-in:id4091": 41,
+    "shop1-in:id3775": 55,
+    "npc-p88": 59,
+    "shop1-in:id3825": 48,
+    "npc-p126": 59,
+    "shop1-in:id3814": 51,
+    "npc-p84": 63,
+    "shop:id3838": 45,
+    "npc-p135": 63,
+    "shop:id3839": 44,
+    "npc-p24": 59,
+    "npc-p85": 118,
+    "npc-p77": 59,
+    "npc-p09": 63,
+    "npc-p44": 59,
+    "npc-p89": 122,
+    "npc-p82": 126,
+    "npc-p76": 63,
+    "npc-p38": 122,
+    "npc-p14": 63,
+    "npc-p166": 63,
+    "npc-p60": 63,
+    "npc-p21": 68,
+    "npc-p62": 63,
+    "prop-crate": 12,
+    "npc-p125": 122,
+    "npc-p36": 59,
+    "npc-p48": 63,
+    "npc-p06": 59,
+    "npc-p65": 59,
+    "npc-p110": 59,
+    "npc-p119": 63,
+    "npc-p01": 68,
+    "npc-p59": 63,
+    "npc-p49": 59
+   },
+   "heap": 4304,
+   "rap": {
+    "bodies": 386,
+    "colliders": 4056,
+    "ij": 26,
+    "mj": 0
+   },
+   "veh": {
+    "list": 51,
+    "all": 60,
+    "respawn": 711
+   },
+   "peds": {
+    "n": 29,
+    "active": 29
+   },
+   "police": {
+    "units": 0,
+    "cars": 2,
+    "barriers": 0,
+    "blocks": 0
+   },
+   "upd": 80,
+   "fixed": 17,
+   "wanted": 2,
+   "inVeh": true,
+   "tiles": {
+    "tiles": 412,
+    "chunks": 315,
+    "pending": 0
+   },
+   "lk": {
+    "gl": {
+     "textures": 2412,
+     "fbos": 81,
+     "rbos": 70,
+     "buffers": 13474,
+     "programs": 1389,
+     "vaos": 4054
+    },
+    "audio": 3340,
+    "listeners": 414,
+    "intervals": 4,
+    "timeouts": 0,
+    "raf": 0
+   },
+   "views": 2800,
+   "pos": [
+    895,
+    2006
+   ],
+   "ap": {
+    "stuck": 32,
+    "s": 1096,
+    "cars": 1
+   },
+   "v8MB": 459,
+   "abMB": 3847,
+   "wall": 313,
+   "fp": {}
+  },
+  {
+   "t": 326,
+   "fps": 12.2,
+   "work": 60.24,
+   "gap": 85.89,
+   "preset": {
+    "look": {
+     "sharpen": 0.3,
+     "taa": "always",
+     "taaSharpen": 0.3,
+     "scaleMin": 0.67,
+     "scaleMax": 0.75,
+     "msaa": 2,
+     "minPx": 2073600,
+     "maxPx": 3136000
+    },
+    "label": "High",
+    "dpr": 2,
+    "shadow": {
+     "size": 4096,
+     "radius": 150,
+     "dynSize": 2048,
+     "dynRadius": 42
+    },
+    "far": 8000,
+    "crowd": 180,
+    "pedScale": 1,
+    "lod": {
+     "maxFull": 6,
+     "budget": 380000
+    },
+    "ao": true,
+    "gtao": false
+   },
+   "scale": 1,
+   "sys": [
+    [
+     "render",
+     22.82
+    ],
+    [
+     "world.step",
+     11.83
+    ],
+    [
+     "vehicles",
+     11.31
+    ],
+    [
+     "fixed:vehiclesFixed",
+     2.92
+    ],
+    [
+     "peds",
+     1.64
+    ],
+    [
+     "upd:anon#30",
+     1.48
+    ],
+    [
+     "upd:update",
+     1.47
+    ],
+    [
+     "upd:anon#56",
+     1.03
+    ],
+    [
+     "upd:anon#32",
+     0.9
+    ],
+    [
+     "audio",
+     0.85
+    ],
+    [
+     "hud",
+     0.44
+    ],
+    [
+     "upd:anon#2",
+     0.3
+    ],
+    [
+     "upd:tick",
+     0.27
+    ],
+    [
+     "upd:shrubScan",
+     0.25
+    ]
+   ],
+   "ri": {
+    "geo": 2501,
+    "tex": 2396,
+    "prog": 1389,
+    "calls": 616,
+    "tris": 6140790
+   },
+   "objs": 11792,
+   "visible": 9672,
+   "meshes": 5824,
+   "inst": 2032,
+   "instCount": 36409,
+   "lights": 32,
+   "sprites": 19,
+   "points": 21,
+   "lines": 4,
+   "skinned": 210,
+   "mats": 3076,
+   "geos": 4605,
+   "groups": {
+    "lamp-pools": 1,
+    "sky": 1,
+    "sun": 1,
+    "Object3D": 9,
+    "sun-dynamic-shadows": 1,
+    "sun-near-static-shadows": 1,
+    "HemisphereLight": 1,
+    "ocean": 2,
+    "distant-scenery": 4,
+    "fx-alpha": 1,
+    "fx-additive": 1,
+    "fx-rings": 1,
+    "fx-decals": 1,
+    "PointLight": 20,
+    "miami-city": 1214,
+    "seabed": 1,
+    "SpotLight": 6,
+    "Mesh": 15,
+    "Points": 7,
+    "Group": 2349,
+    "gladesWater": 1,
+    "character-ped": 954,
+    "weapon-pistol": 84,
+    "LineSegments": 1,
+    "r2-physics:colliders": 2,
+    "weather-rain": 1,
+    "DirectionalLight": 1,
+    "v2-signs": 4,
+    "reg-sign-posts": 1,
+    "reg-stop": 1,
+    "reg-limit-25": 1,
+    "reg-limit-45": 1,
+    "reg-limit-55": 1,
+    "reg-limit-50": 1,
+    "reg-limit-35": 1,
+    "reg-limit-30": 1,
+    "nicoHouse": 524,
+    "groundGrass": 5,
+    "keysLots": 3,
+    "lot-props": 5,
+    "dressing-spawn-street": 1,
+    "dressing-breakables": 1,
+    "vegField_coconut": 72,
+    "vegField_hibiscus": 88,
+    "vegField_liveoak": 40,
+    "lib-picnic_table": 2,
+    "keys-welcome-sign": 92,
+    "brickellRow": 7,
+    "keysBar": 152,
+    "houses": 813,
+    "towns": 35,
+    "footprints": 1,
+    "npc-people-crowd": 95,
+    "npc-people-crowd-blobs": 1,
+    "marker": 28,
+    "fx-fire-flames": 1,
+    "fx-fire-smoke": 1,
+    "fx-fire-embers": 1,
+    "fx-fire-light": 1,
+    "gl7SwampWater": 2,
+    "gl7Cyp0": 2,
+    "gl7Cyp1": 2,
+    "gl7Cyp2": 2,
+    "gl7Cyp3": 2,
+    "gl7CypFar0": 2,
+    "gl7CypFar1": 2,
+    "gl7CypFar2": 2,
+    "gl7CypFar3": 2,
+    "gl7Moss": 1,
+    "gl7Snag0": 1,
+    "gl7Snag1": 1,
+    "gl7Snag2": 1,
+    "gl7Snag3": 1,
+    "gl7Knees": 1,
+    "gl7Wildlife": 10,
+    "gl7Mist": 1,
+    "metro-space": 1,
+    "air-traffic": 469,
+    "air-particles": 1,
+    "vegCollars": 1,
+    "vegBaseGrass0": 1,
+    "vegBaseGrass1": 1,
+    "vegBaseGrass2": 1,
+    "vegBaseGrass3": 1,
+    "vegPitGrass": 1,
+    "countryside": 494,
+    "helipad": 18,
+    "heli": 27,
+    "gl7CypModel1_cypreschauve_bark_D": 1,
+    "gl7CypModel1_CypresChauve_mousse_D": 1,
+    "gl7CypModel1_cypreschauve_needles_D": 1,
+    "r8bin": 12,
+    "gl7CypModel0_cypreschauve_bark_D": 1,
+    "gl7CypModel0_CypresChauve_mousse_D": 1,
+    "gl7CypModel0_cypreschauve_needles_D": 1,
+    "air-floatplane": 33,
+    "npc-p02": 118,
+    "npc-p25": 118,
+    "npc-p137": 59,
+    "npc-p95": 118,
+    "npc-p42": 59,
+    "character-player": 30,
+    "airport-mia": 347,
+    "shop1-in:id3768": 45,
+    "npc-p81": 59,
+    "npc-p39": 59,
+    "stealth-mia": 461,
+    "shop1-in:id3739": 35,
+    "npc-p165": 59,
+    "npc-p87": 59,
+    "npc-p113": 59,
+    "npc-p164": 63,
+    "shop1-in:id4091": 41,
+    "shop1-in:id3775": 55,
+    "npc-p88": 59,
+    "shop1-in:id3825": 48,
+    "npc-p126": 59,
+    "shop1-in:id3814": 51,
+    "npc-p84": 63,
+    "shop:id3838": 45,
+    "npc-p135": 63,
+    "shop:id3839": 44,
+    "npc-p24": 59,
+    "npc-p85": 63,
+    "npc-p44": 63,
+    "npc-p89": 63,
+    "npc-p82": 63,
+    "npc-p38": 122,
+    "npc-p14": 63,
+    "npc-p166": 63,
+    "npc-p60": 122,
+    "npc-p21": 68,
+    "npc-p62": 63,
+    "prop-crate": 12,
+    "npc-p125": 122,
+    "npc-p48": 63,
+    "npc-p06": 63,
+    "npc-p110": 127,
+    "npc-p01": 68,
+    "npc-p59": 63,
+    "npc-p49": 59,
+    "npc-p36": 63,
+    "npc-p65": 59,
+    "Sprite": 1,
+    "npc-p77": 59,
+    "npc-p76": 59,
+    "npc-p09": 63,
+    "npc-p119": 59
+   },
+   "heap": 4316,
+   "rap": {
+    "bodies": 351,
+    "colliders": 3730,
+    "ij": 0,
+    "mj": 0
+   },
+   "veh": {
+    "list": 50,
+    "all": 59,
+    "respawn": 797
+   },
+   "peds": {
+    "n": 30,
+    "active": 28
+   },
+   "police": {
+    "units": 0,
+    "cars": 0,
+    "barriers": 0,
+    "blocks": 0
+   },
+   "upd": 80,
+   "fixed": 17,
+   "wanted": 0,
+   "inVeh": true,
+   "tiles": {
+    "tiles": 412,
+    "chunks": 315,
+    "pending": 0
+   },
+   "lk": {
+    "gl": {
+     "textures": 2400,
+     "fbos": 81,
+     "rbos": 70,
+     "buffers": 13418,
+     "programs": 1389,
+     "vaos": 4079
+    },
+    "audio": 3730,
+    "listeners": 418,
+    "intervals": 4,
+    "timeouts": 0,
+    "raf": 0
+   },
+   "views": 2802,
+   "pos": [
+    899,
+    2125
+   ],
+   "ap": {
+    "stuck": 36,
+    "s": 1216,
+    "cars": 1
+   },
+   "v8MB": 475,
+   "abMB": 3846,
+   "wall": 343,
+   "fp": {}
+  },
+  {
+   "t": 355,
+   "fps": 13.5,
+   "work": 36.43,
+   "gap": 70.88,
+   "preset": {
+    "look": {
+     "sharpen": 0.3,
+     "taa": "always",
+     "taaSharpen": 0.3,
+     "scaleMin": 0.67,
+     "scaleMax": 0.75,
+     "msaa": 2,
+     "minPx": 2073600,
+     "maxPx": 3136000
+    },
+    "label": "High",
+    "dpr": 2,
+    "shadow": {
+     "size": 4096,
+     "radius": 150,
+     "dynSize": 2048,
+     "dynRadius": 42
+    },
+    "far": 8000,
+    "crowd": 180,
+    "pedScale": 1,
+    "lod": {
+     "maxFull": 6,
+     "budget": 380000
+    },
+    "ao": true,
+    "gtao": false
+   },
+   "scale": 1,
+   "sys": [
+    [
+     "render",
+     17.3
+    ],
+    [
+     "world.step",
+     8.79
+    ],
+    [
+     "fixed:vehiclesFixed",
+     1.18
+    ],
+    [
+     "upd:anon#56",
+     1.08
+    ],
+    [
+     "upd:update",
+     1.01
+    ],
+    [
+     "peds",
+     0.97
+    ],
+    [
+     "upd:anon#32",
+     0.71
+    ],
+    [
+     "upd:anon#30",
+     0.61
+    ],
+    [
+     "fixed:boatsFixed",
+     0.55
+    ],
+    [
+     "audio",
+     0.49
+    ],
+    [
+     "vehicles",
+     0.34
+    ],
+    [
+     "hud",
+     0.29
+    ],
+    [
+     "env",
+     0.26
+    ],
+    [
+     "upd:anon#2",
+     0.26
+    ]
+   ],
+   "ri": {
+    "geo": 2536,
+    "tex": 2429,
+    "prog": 1389,
+    "calls": 465,
+    "tris": 4066024
+   },
+   "objs": 11653,
+   "visible": 9454,
+   "meshes": 5765,
+   "inst": 2020,
+   "instCount": 36482,
+   "lights": 32,
+   "sprites": 20,
+   "points": 21,
+   "lines": 4,
+   "skinned": 210,
+   "mats": 3048,
+   "geos": 4604,
+   "groups": {
+    "lamp-pools": 1,
+    "sky": 1,
+    "sun": 1,
+    "Object3D": 9,
+    "sun-dynamic-shadows": 1,
+    "sun-near-static-shadows": 1,
+    "HemisphereLight": 1,
+    "ocean": 2,
+    "distant-scenery": 4,
+    "fx-alpha": 1,
+    "fx-additive": 1,
+    "fx-rings": 1,
+    "fx-decals": 1,
+    "PointLight": 20,
+    "miami-city": 1207,
+    "seabed": 1,
+    "SpotLight": 6,
+    "Mesh": 15,
+    "Points": 7,
+    "Group": 2233,
+    "gladesWater": 1,
+    "character-ped": 954,
+    "weapon-pistol": 84,
+    "LineSegments": 1,
+    "r2-physics:colliders": 2,
+    "weather-rain": 1,
+    "DirectionalLight": 1,
+    "v2-signs": 4,
+    "reg-sign-posts": 1,
+    "reg-stop": 1,
+    "reg-limit-25": 1,
+    "reg-limit-45": 1,
+    "reg-limit-55": 1,
+    "reg-limit-50": 1,
+    "reg-limit-35": 1,
+    "reg-limit-30": 1,
+    "nicoHouse": 524,
+    "groundGrass": 5,
+    "keysLots": 3,
+    "lot-props": 5,
+    "dressing-spawn-street": 1,
+    "dressing-breakables": 1,
+    "vegField_coconut": 72,
+    "vegField_hibiscus": 88,
+    "vegField_liveoak": 40,
+    "lib-picnic_table": 2,
+    "keys-welcome-sign": 92,
+    "brickellRow": 7,
+    "keysBar": 152,
+    "houses": 813,
+    "towns": 35,
+    "footprints": 1,
+    "npc-people-crowd": 95,
+    "npc-people-crowd-blobs": 1,
+    "marker": 24,
+    "fx-fire-flames": 1,
+    "fx-fire-smoke": 1,
+    "fx-fire-embers": 1,
+    "fx-fire-light": 1,
+    "gl7SwampWater": 2,
+    "gl7Cyp0": 2,
+    "gl7Cyp1": 2,
+    "gl7Cyp2": 2,
+    "gl7Cyp3": 2,
+    "gl7CypFar0": 2,
+    "gl7CypFar1": 2,
+    "gl7CypFar2": 2,
+    "gl7CypFar3": 2,
+    "gl7Moss": 1,
+    "gl7Snag0": 1,
+    "gl7Snag1": 1,
+    "gl7Snag2": 1,
+    "gl7Snag3": 1,
+    "gl7Knees": 1,
+    "gl7Wildlife": 10,
+    "gl7Mist": 1,
+    "metro-space": 1,
+    "air-traffic": 469,
+    "air-particles": 1,
+    "vegCollars": 1,
+    "vegBaseGrass0": 1,
+    "vegBaseGrass1": 1,
+    "vegBaseGrass2": 1,
+    "vegBaseGrass3": 1,
+    "vegPitGrass": 1,
+    "countryside": 494,
+    "helipad": 18,
+    "heli": 27,
+    "gl7CypModel1_cypreschauve_bark_D": 1,
+    "gl7CypModel1_CypresChauve_mousse_D": 1,
+    "gl7CypModel1_cypreschauve_needles_D": 1,
+    "r8bin": 12,
+    "gl7CypModel0_cypreschauve_bark_D": 1,
+    "gl7CypModel0_CypresChauve_mousse_D": 1,
+    "gl7CypModel0_cypreschauve_needles_D": 1,
+    "air-floatplane": 33,
+    "npc-p02": 118,
+    "npc-p25": 118,
+    "npc-p137": 59,
+    "npc-p95": 118,
+    "npc-p42": 59,
+    "character-player": 30,
+    "airport-mia": 347,
+    "shop1-in:id3768": 45,
+    "npc-p81": 59,
+    "npc-p39": 59,
+    "stealth-mia": 461,
+    "shop1-in:id3739": 35,
+    "npc-p165": 59,
+    "npc-p87": 59,
+    "npc-p113": 59,
+    "npc-p164": 63,
+    "shop1-in:id4091": 41,
+    "shop1-in:id3775": 55,
+    "npc-p88": 59,
+    "shop1-in:id3825": 48,
+    "npc-p126": 59,
+    "shop1-in:id3814": 51,
+    "npc-p84": 63,
+    "shop:id3838": 45,
+    "npc-p135": 63,
+    "shop:id3839": 44,
+    "npc-p24": 59,
+    "npc-p85": 63,
+    "npc-p44": 122,
+    "npc-p89": 63,
+    "npc-p82": 122,
+    "npc-p38": 122,
+    "npc-p14": 63,
+    "npc-p166": 63,
+    "prop-crate": 18,
+    "npc-p125": 122,
+    "npc-p48": 63,
+    "npc-p06": 63,
+    "npc-p01": 68,
+    "npc-p36": 63,
+    "npc-p65": 59,
+    "npc-p110": 68,
+    "npc-p60": 63,
+    "npc-p77": 59,
+    "npc-p76": 59,
+    "npc-p09": 63,
+    "npc-p119": 59,
+    "npc-p49": 59,
+    "npc-p62": 59,
+    "npc-p59": 59,
+    "npc-p21": 59
+   },
+   "heap": 4247,
+   "rap": {
+    "bodies": 336,
+    "colliders": 3757,
+    "ij": 0,
+    "mj": 0
+   },
+   "veh": {
+    "list": 44,
+    "all": 53,
+    "respawn": 809
+   },
+   "peds": {
+    "n": 30,
+    "active": 28
+   },
+   "police": {
+    "units": 0,
+    "cars": 0,
+    "barriers": 0,
+    "blocks": 0
+   },
+   "upd": 80,
+   "fixed": 17,
+   "wanted": 0,
+   "inVeh": true,
+   "tiles": {
+    "tiles": 444,
+    "chunks": 315,
+    "pending": 0
+   },
+   "lk": {
+    "gl": {
+     "textures": 2433,
+     "fbos": 81,
+     "rbos": 70,
+     "buffers": 13561,
+     "programs": 1389,
+     "vaos": 4117
+    },
+    "audio": 4034,
+    "listeners": 420,
+    "intervals": 4,
+    "timeouts": 0,
+    "raf": 0
+   },
+   "views": 2806,
+   "pos": [
+    919,
+    2214
+   ],
+   "ap": {
+    "stuck": 39,
+    "s": 1306,
+    "cars": 1
+   },
+   "v8MB": 467,
+   "abMB": 3782,
+   "wall": 374,
+   "fp": {}
+  },
+  {
+   "t": 384,
+   "fps": 13.1,
+   "work": 61.18,
+   "gap": 82.34,
+   "preset": {
+    "look": {
+     "sharpen": 0.3,
+     "taa": "always",
+     "taaSharpen": 0.3,
+     "scaleMin": 0.67,
+     "scaleMax": 0.75,
+     "msaa": 2,
+     "minPx": 2073600,
+     "maxPx": 3136000
+    },
+    "label": "High",
+    "dpr": 2,
+    "shadow": {
+     "size": 4096,
+     "radius": 150,
+     "dynSize": 2048,
+     "dynRadius": 42
+    },
+    "far": 8000,
+    "crowd": 180,
+    "pedScale": 1,
+    "lod": {
+     "maxFull": 6,
+     "budget": 380000
+    },
+    "ao": true,
+    "gtao": false
+   },
+   "scale": 1,
+   "sys": [
+    [
+     "render",
+     32.26
+    ],
+    [
+     "world.step",
+     10.22
+    ],
+    [
+     "upd:update",
+     3.56
+    ],
+    [
+     "upd:anon#56",
+     1.8
+    ],
+    [
+     "fixed:vehiclesFixed",
+     1.79
+    ],
+    [
+     "upd:anon#30",
+     1.59
+    ],
+    [
+     "audio",
+     1.32
+    ],
+    [
+     "fixed:vehicleKindsFixed",
+     0.99
+    ],
+    [
+     "upd:anon#32",
+     0.84
+    ],
+    [
+     "fixed:boatsFixed",
+     0.72
+    ],
+    [
+     "env",
+     0.59
+    ],
+    [
+     "peds",
+     0.54
+    ],
+    [
+     "upd:shrubScan",
+     0.44
+    ],
+    [
+     "hud",
+     0.41
+    ]
+   ],
+   "ri": {
+    "geo": 2574,
+    "tex": 2491,
+    "prog": 1390,
+    "calls": 695,
+    "tris": 7775742
+   },
+   "objs": 11371,
+   "visible": 9247,
+   "meshes": 5685,
+   "inst": 2020,
+   "instCount": 41872,
+   "lights": 32,
+   "sprites": 20,
+   "points": 20,
+   "lines": 4,
+   "skinned": 201,
+   "mats": 3026,
+   "geos": 4577,
+   "groups": {
+    "lamp-pools": 1,
+    "sky": 1,
+    "sun": 1,
+    "Object3D": 9,
+    "sun-dynamic-shadows": 1,
+    "sun-near-static-shadows": 1,
+    "HemisphereLight": 1,
+    "ocean": 2,
+    "distant-scenery": 4,
+    "fx-alpha": 1,
+    "fx-additive": 1,
+    "fx-rings": 1,
+    "fx-decals": 1,
+    "PointLight": 20,
+    "miami-city": 1206,
+    "seabed": 1,
+    "SpotLight": 6,
+    "Mesh": 15,
+    "Points": 7,
+    "Group": 2233,
+    "gladesWater": 1,
+    "character-ped": 954,
+    "weapon-pistol": 84,
+    "LineSegments": 1,
+    "r2-physics:colliders": 2,
+    "weather-rain": 1,
+    "DirectionalLight": 1,
+    "v2-signs": 1,
+    "reg-sign-posts": 1,
+    "reg-stop": 1,
+    "reg-limit-25": 1,
+    "reg-limit-45": 1,
+    "reg-limit-55": 1,
+    "reg-limit-50": 1,
+    "reg-limit-35": 1,
+    "reg-limit-30": 1,
+    "nicoHouse": 524,
+    "groundGrass": 5,
+    "keysLots": 3,
+    "lot-props": 5,
+    "dressing-spawn-street": 1,
+    "dressing-breakables": 1,
+    "vegField_coconut": 72,
+    "vegField_hibiscus": 88,
+    "vegField_liveoak": 40,
+    "lib-picnic_table": 2,
+    "keys-welcome-sign": 92,
+    "brickellRow": 7,
+    "keysBar": 152,
+    "houses": 813,
+    "towns": 35,
+    "footprints": 1,
+    "npc-people-crowd": 95,
+    "npc-people-crowd-blobs": 1,
+    "marker": 24,
+    "fx-fire-flames": 1,
+    "fx-fire-smoke": 1,
+    "fx-fire-embers": 1,
+    "fx-fire-light": 1,
+    "gl7SwampWater": 2,
+    "gl7Cyp0": 2,
+    "gl7Cyp1": 2,
+    "gl7Cyp2": 2,
+    "gl7Cyp3": 2,
+    "gl7CypFar0": 2,
+    "gl7CypFar1": 2,
+    "gl7CypFar2": 2,
+    "gl7CypFar3": 2,
+    "gl7Moss": 1,
+    "gl7Snag0": 1,
+    "gl7Snag1": 1,
+    "gl7Snag2": 1,
+    "gl7Snag3": 1,
+    "gl7Knees": 1,
+    "gl7Wildlife": 10,
+    "gl7Mist": 1,
+    "metro-space": 1,
+    "air-traffic": 422,
+    "air-particles": 1,
+    "vegCollars": 1,
+    "vegBaseGrass0": 1,
+    "vegBaseGrass1": 1,
+    "vegBaseGrass2": 1,
+    "vegBaseGrass3": 1,
+    "vegPitGrass": 1,
+    "countryside": 494,
+    "helipad": 18,
+    "heli": 27,
+    "gl7CypModel1_cypreschauve_bark_D": 1,
+    "gl7CypModel1_CypresChauve_mousse_D": 1,
+    "gl7CypModel1_cypreschauve_needles_D": 1,
+    "r8bin": 12,
+    "gl7CypModel0_cypreschauve_bark_D": 1,
+    "gl7CypModel0_CypresChauve_mousse_D": 1,
+    "gl7CypModel0_cypreschauve_needles_D": 1,
+    "air-floatplane": 33,
+    "npc-p02": 118,
+    "npc-p25": 118,
+    "npc-p137": 59,
+    "npc-p95": 118,
+    "npc-p42": 59,
+    "character-player": 30,
+    "airport-mia": 347,
+    "shop1-in:id3768": 45,
+    "npc-p81": 59,
+    "npc-p39": 59,
+    "stealth-mia": 461,
+    "shop1-in:id3739": 35,
+    "npc-p165": 59,
+    "npc-p87": 59,
+    "npc-p113": 59,
+    "npc-p164": 63,
+    "shop1-in:id4091": 41,
+    "shop1-in:id3775": 55,
+    "npc-p88": 59,
+    "shop1-in:id3825": 48,
+    "npc-p126": 59,
+    "shop1-in:id3814": 51,
+    "shop:id3838": 45,
+    "shop:id3839": 44,
+    "npc-p166": 63,
+    "prop-crate": 18,
+    "npc-p48": 63,
+    "npc-p06": 63,
+    "npc-p38": 59,
+    "npc-p125": 59,
+    "npc-p36": 63,
+    "npc-p65": 59,
+    "npc-p60": 63,
+    "npc-p76": 59,
+    "npc-p119": 59,
+    "npc-p44": 59,
+    "npc-p49": 59,
+    "npc-p62": 59,
+    "npc-p59": 59,
+    "npc-p82": 59,
+    "npc-p21": 59,
+    "npc-p89": 59,
+    "npc-p24": 59,
+    "npc-p84": 59,
+    "npc-p05": 63,
+    "npc-p80": 59,
+    "npc-p77": 59,
+    "npc-p110": 59,
+    "npc-p135": 59,
+    "npc-p14": 59,
+    "npc-p01": 59,
+    "npc-p09": 59
+   },
+   "heap": 4250,
+   "rap": {
+    "bodies": 325,
+    "colliders": 3733,
+    "ij": 0,
+    "mj": 0
+   },
+   "veh": {
+    "list": 44,
+    "all": 53,
+    "respawn": 925
+   },
+   "peds": {
+    "n": 30,
+    "active": 27
+   },
+   "police": {
+    "units": 0,
+    "cars": 0,
+    "barriers": 0,
+    "blocks": 0
+   },
+   "upd": 80,
+   "fixed": 17,
+   "wanted": 0,
+   "inVeh": true,
+   "tiles": {
+    "tiles": 444,
+    "chunks": 315,
+    "pending": 0
+   },
+   "lk": {
+    "gl": {
+     "textures": 2495,
+     "fbos": 83,
+     "rbos": 70,
+     "buffers": 13746,
+     "programs": 1390,
+     "vaos": 4153
+    },
+    "audio": 4217,
+    "listeners": 420,
+    "intervals": 4,
+    "timeouts": 0,
+    "raf": 0
+   },
+   "views": 2806,
+   "pos": [
+    856,
+    2279
+   ],
+   "ap": {
+    "stuck": 43,
+    "s": 1420,
+    "cars": 1
+   },
+   "v8MB": 461,
+   "abMB": 3791,
+   "wall": 405,
+   "fp": {},
+   "orphans": {
+    "alive": 3551,
+    "gpu": 1386,
+    "orphan": 293,
+    "top": [
+     [
+      "tex r.render render/detailCull.v2.js:67:7",
+      38
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1069:21 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1068:18 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1067:12 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex bakePerson npc/people/farCrowd.js:320:19 < getBake npc/people/farCrowd.js:445:25 < bucketFor npc/people/farCrowd.js:490:16",
+      34
+     ],
+     [
+      "tex addToFamily world/miami/tileBatch.js:207:21 < adoptMesh world/miami/tileBatch.js:244:31 < Object.adoptG world/miami/tileBatch.js:275:7",
+      30
+     ],
+     [
+      "tex npc/arch/lib.js:47:19",
+      24
+     ],
+     [
+      "tex r.renderBufferDirect perf/shaderGate.v2.js:56:17",
+      21
+     ],
+     [
+      "tex ",
+      9
+     ],
+     [
+      "geo buildFarGeometry vehicles/glb/farLod.js:215:15 < buildFarLevel vehicles/glb/glbCar.js:1690:44 < buildGlbCar vehicles/glb/glbCar.js:1595:15",
+      5
+     ],
+     [
+      "geo propGeo world/interiors/legacy/props.js:235:15 < world/interiors/legacy/manager.js:1054:17 < buildInteriorGen world/interiors/legacy/manager.js:1053:11",
+      4
+     ],
+     [
+      "geo shared activities/jetski/model.js:463:21 < buildJetSki activities/jetski/model.js:472:13 < skin activities/jetski/jetski.v2.js:128:11",
+      1
+     ],
+     [
+      "geo shared activities/jetski/model.js:461:22 < buildJetSki activities/jetski/model.js:472:13 < skin activities/jetski/jetski.v2.js:128:11",
+      1
+     ],
+     [
+      "geo shared activities/jetski/model.js:457:21 < buildJetSki activities/jetski/model.js:472:13 < skin activities/jetski/jetski.v2.js:128:11",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "t": 413,
+   "fps": 13.2,
+   "work": 60.53,
+   "gap": 73.47,
+   "preset": {
+    "look": {
+     "sharpen": 0.3,
+     "taa": "always",
+     "taaSharpen": 0.3,
+     "scaleMin": 0.67,
+     "scaleMax": 0.75,
+     "msaa": 2,
+     "minPx": 2073600,
+     "maxPx": 3136000
+    },
+    "label": "High",
+    "dpr": 2,
+    "shadow": {
+     "size": 4096,
+     "radius": 150,
+     "dynSize": 2048,
+     "dynRadius": 42
+    },
+    "far": 8000,
+    "crowd": 180,
+    "pedScale": 1,
+    "lod": {
+     "maxFull": 6,
+     "budget": 380000
+    },
+    "ao": true,
+    "gtao": false
+   },
+   "scale": 1,
+   "sys": [
+    [
+     "render",
+     48.38
+    ],
+    [
+     "world.step",
+     4.43
+    ],
+    [
+     "upd:update",
+     1.11
+    ],
+    [
+     "fixed:vehiclesFixed",
+     0.96
+    ],
+    [
+     "upd:anon#32",
+     0.78
+    ],
+    [
+     "upd:anon#30",
+     0.7
+    ],
+    [
+     "upd:anon#56",
+     0.51
+    ],
+    [
+     "audio",
+     0.42
+    ],
+    [
+     "upd:anon#2",
+     0.36
+    ],
+    [
+     "fixed:boatsFixed",
+     0.34
+    ],
+    [
+     "peds",
+     0.32
+    ],
+    [
+     "hud",
+     0.29
+    ]
+   ],
+   "ri": {
+    "geo": 2597,
+    "tex": 2500,
+    "prog": 1390,
+    "calls": 838,
+    "tris": 12085616
+   },
+   "objs": 11724,
+   "visible": 9638,
+   "meshes": 5841,
+   "inst": 2034,
+   "instCount": 34339,
+   "lights": 32,
+   "sprites": 20,
+   "points": 21,
+   "lines": 4,
+   "skinned": 204,
+   "mats": 3054,
+   "geos": 4607,
+   "groups": {
+    "lamp-pools": 1,
+    "sky": 1,
+    "sun": 1,
+    "Object3D": 9,
+    "sun-dynamic-shadows": 1,
+    "sun-near-static-shadows": 1,
+    "HemisphereLight": 1,
+    "ocean": 2,
+    "distant-scenery": 4,
+    "fx-alpha": 1,
+    "fx-additive": 1,
+    "fx-rings": 1,
+    "fx-decals": 1,
+    "PointLight": 20,
+    "miami-city": 1216,
+    "seabed": 1,
+    "SpotLight": 6,
+    "Mesh": 15,
+    "Points": 7,
+    "Group": 2474,
+    "gladesWater": 1,
+    "character-ped": 954,
+    "weapon-pistol": 84,
+    "LineSegments": 1,
+    "r2-physics:colliders": 2,
+    "weather-rain": 1,
+    "DirectionalLight": 1,
+    "v2-signs": 1,
+    "reg-sign-posts": 1,
+    "reg-stop": 1,
+    "reg-limit-25": 1,
+    "reg-limit-45": 1,
+    "reg-limit-55": 1,
+    "reg-limit-50": 1,
+    "reg-limit-35": 1,
+    "reg-limit-30": 1,
+    "nicoHouse": 524,
+    "groundGrass": 5,
+    "keysLots": 3,
+    "lot-props": 5,
+    "dressing-spawn-street": 1,
+    "dressing-breakables": 1,
+    "vegField_coconut": 72,
+    "vegField_hibiscus": 88,
+    "vegField_liveoak": 40,
+    "lib-picnic_table": 2,
+    "keys-welcome-sign": 92,
+    "brickellRow": 7,
+    "keysBar": 152,
+    "houses": 813,
+    "towns": 35,
+    "footprints": 1,
+    "npc-people-crowd": 95,
+    "npc-people-crowd-blobs": 1,
+    "marker": 24,
+    "fx-fire-flames": 1,
+    "fx-fire-smoke": 1,
+    "fx-fire-embers": 1,
+    "fx-fire-light": 1,
+    "gl7SwampWater": 2,
+    "gl7Cyp0": 2,
+    "gl7Cyp1": 2,
+    "gl7Cyp2": 2,
+    "gl7Cyp3": 2,
+    "gl7CypFar0": 2,
+    "gl7CypFar1": 2,
+    "gl7CypFar2": 2,
+    "gl7CypFar3": 2,
+    "gl7Moss": 1,
+    "gl7Snag0": 1,
+    "gl7Snag1": 1,
+    "gl7Snag2": 1,
+    "gl7Snag3": 1,
+    "gl7Knees": 1,
+    "gl7Wildlife": 10,
+    "gl7Mist": 1,
+    "metro-space": 1,
+    "air-traffic": 469,
+    "air-particles": 1,
+    "vegCollars": 1,
+    "vegBaseGrass0": 1,
+    "vegBaseGrass1": 1,
+    "vegBaseGrass2": 1,
+    "vegBaseGrass3": 1,
+    "vegPitGrass": 1,
+    "countryside": 494,
+    "helipad": 18,
+    "heli": 27,
+    "gl7CypModel1_cypreschauve_bark_D": 1,
+    "gl7CypModel1_CypresChauve_mousse_D": 1,
+    "gl7CypModel1_cypreschauve_needles_D": 1,
+    "r8bin": 12,
+    "gl7CypModel0_cypreschauve_bark_D": 1,
+    "gl7CypModel0_CypresChauve_mousse_D": 1,
+    "gl7CypModel0_cypreschauve_needles_D": 1,
+    "air-floatplane": 33,
+    "npc-p02": 118,
+    "npc-p25": 118,
+    "npc-p137": 59,
+    "npc-p95": 118,
+    "npc-p42": 59,
+    "character-player": 30,
+    "airport-mia": 347,
+    "shop1-in:id3768": 45,
+    "npc-p81": 59,
+    "npc-p39": 59,
+    "stealth-mia": 461,
+    "shop1-in:id3739": 35,
+    "npc-p165": 59,
+    "npc-p87": 59,
+    "npc-p113": 59,
+    "npc-p164": 63,
+    "shop1-in:id4091": 41,
+    "shop1-in:id3775": 55,
+    "npc-p88": 59,
+    "shop1-in:id3825": 48,
+    "npc-p126": 59,
+    "shop1-in:id3814": 51,
+    "shop:id3838": 45,
+    "shop:id3839": 44,
+    "npc-p166": 63,
+    "prop-crate": 18,
+    "npc-p48": 63,
+    "npc-p06": 63,
+    "npc-p38": 59,
+    "npc-p125": 59,
+    "npc-p36": 63,
+    "npc-p65": 59,
+    "npc-p76": 59,
+    "npc-p119": 59,
+    "npc-p44": 59,
+    "npc-p49": 59,
+    "npc-p62": 59,
+    "npc-p59": 59,
+    "npc-p82": 59,
+    "npc-p21": 59,
+    "npc-p89": 59,
+    "npc-p24": 59,
+    "npc-p84": 59,
+    "npc-p05": 63,
+    "npc-p80": 59,
+    "npc-p77": 59,
+    "npc-p110": 59,
+    "npc-p135": 59,
+    "npc-p14": 59,
+    "npc-p01": 59,
+    "npc-p09": 59,
+    "npc-p85": 59,
+    "npc-p60": 59
+   },
+   "heap": 4148,
+   "rap": {
+    "bodies": 342,
+    "colliders": 3675,
+    "ij": 0,
+    "mj": 0
+   },
+   "veh": {
+    "list": 51,
+    "all": 60,
+    "respawn": 994
+   },
+   "peds": {
+    "n": 30,
+    "active": 27
+   },
+   "police": {
+    "units": 0,
+    "cars": 0,
+    "barriers": 0,
+    "blocks": 0
+   },
+   "upd": 80,
+   "fixed": 17,
+   "wanted": 0,
+   "inVeh": true,
+   "tiles": {
+    "tiles": 444,
+    "chunks": 315,
+    "pending": 0
+   },
+   "lk": {
+    "gl": {
+     "textures": 2504,
+     "fbos": 83,
+     "rbos": 70,
+     "buffers": 13848,
+     "programs": 1390,
+     "vaos": 4214
+    },
+    "audio": 4409,
+    "listeners": 424,
+    "intervals": 4,
+    "timeouts": 0,
+    "raf": 0
+   },
+   "views": 2818,
+   "pos": [
+    772,
+    2240
+   ],
+   "ap": {
+    "stuck": 46,
+    "s": 1516,
+    "cars": 1
+   },
+   "v8MB": 462,
+   "abMB": 3688,
+   "wall": 435,
+   "fp": {},
+   "orphans": {
+    "alive": 3580,
+    "gpu": 1400,
+    "orphan": 291,
+    "top": [
+     [
+      "tex r.render render/detailCull.v2.js:67:7",
+      38
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1069:21 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1068:18 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1067:12 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex bakePerson npc/people/farCrowd.js:320:19 < getBake npc/people/farCrowd.js:445:25 < bucketFor npc/people/farCrowd.js:490:16",
+      34
+     ],
+     [
+      "tex addToFamily world/miami/tileBatch.js:207:21 < adoptMesh world/miami/tileBatch.js:244:31 < Object.adoptG world/miami/tileBatch.js:275:7",
+      30
+     ],
+     [
+      "tex npc/arch/lib.js:47:19",
+      24
+     ],
+     [
+      "tex r.renderBufferDirect perf/shaderGate.v2.js:56:17",
+      20
+     ],
+     [
+      "tex ",
+      9
+     ],
+     [
+      "geo buildFarGeometry vehicles/glb/farLod.js:215:15 < buildFarLevel vehicles/glb/glbCar.js:1690:44 < buildGlbCar vehicles/glb/glbCar.js:1595:15",
+      4
+     ],
+     [
+      "geo propGeo world/interiors/legacy/props.js:235:15 < world/interiors/legacy/manager.js:1054:17 < buildInteriorGen world/interiors/legacy/manager.js:1053:11",
+      4
+     ],
+     [
+      "geo shared activities/jetski/model.js:463:21 < buildJetSki activities/jetski/model.js:472:13 < skin activities/jetski/jetski.v2.js:128:11",
+      1
+     ],
+     [
+      "geo shared activities/jetski/model.js:461:22 < buildJetSki activities/jetski/model.js:472:13 < skin activities/jetski/jetski.v2.js:128:11",
+      1
+     ],
+     [
+      "geo shared activities/jetski/model.js:457:21 < buildJetSki activities/jetski/model.js:472:13 < skin activities/jetski/jetski.v2.js:128:11",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "t": 442,
+   "fps": 14.5,
+   "work": 64.11,
+   "gap": 66.77,
+   "preset": {
+    "look": {
+     "sharpen": 0.3,
+     "taa": "always",
+     "taaSharpen": 0.3,
+     "scaleMin": 0.67,
+     "scaleMax": 0.75,
+     "msaa": 2,
+     "minPx": 2073600,
+     "maxPx": 3136000
+    },
+    "label": "High",
+    "dpr": 2,
+    "shadow": {
+     "size": 4096,
+     "radius": 150,
+     "dynSize": 2048,
+     "dynRadius": 42
+    },
+    "far": 8000,
+    "crowd": 180,
+    "pedScale": 1,
+    "lod": {
+     "maxFull": 6,
+     "budget": 380000
+    },
+    "ao": true,
+    "gtao": false
+   },
+   "scale": 1,
+   "sys": [
+    [
+     "render",
+     51.9
+    ],
+    [
+     "world.step",
+     4.7
+    ],
+    [
+     "fixed:vehiclesFixed",
+     1.03
+    ],
+    [
+     "upd:anon#32",
+     0.76
+    ],
+    [
+     "upd:update",
+     0.63
+    ],
+    [
+     "upd:anon#56",
+     0.62
+    ],
+    [
+     "upd:anon#30",
+     0.53
+    ],
+    [
+     "audio",
+     0.39
+    ],
+    [
+     "fixed:boatsFixed",
+     0.37
+    ],
+    [
+     "peds",
+     0.33
+    ],
+    [
+     "upd:shrubScan",
+     0.29
+    ],
+    [
+     "upd:anon#2",
+     0.26
+    ]
+   ],
+   "ri": {
+    "geo": 2603,
+    "tex": 2500,
+    "prog": 1390,
+    "calls": 754,
+    "tris": 10788397
+   },
+   "objs": 11716,
+   "visible": 9652,
+   "meshes": 5816,
+   "inst": 2030,
+   "instCount": 37392,
+   "lights": 32,
+   "sprites": 20,
+   "points": 21,
+   "lines": 4,
+   "skinned": 207,
+   "mats": 3046,
+   "geos": 4607,
+   "groups": {
+    "lamp-pools": 1,
+    "sky": 1,
+    "sun": 1,
+    "Object3D": 9,
+    "sun-dynamic-shadows": 1,
+    "sun-near-static-shadows": 1,
+    "HemisphereLight": 1,
+    "ocean": 2,
+    "distant-scenery": 4,
+    "fx-alpha": 1,
+    "fx-additive": 1,
+    "fx-rings": 1,
+    "fx-decals": 1,
+    "PointLight": 20,
+    "miami-city": 1219,
+    "seabed": 1,
+    "SpotLight": 6,
+    "Mesh": 15,
+    "Points": 7,
+    "Group": 2404,
+    "gladesWater": 1,
+    "character-ped": 954,
+    "weapon-pistol": 84,
+    "LineSegments": 1,
+    "r2-physics:colliders": 2,
+    "weather-rain": 1,
+    "DirectionalLight": 1,
+    "v2-signs": 1,
+    "reg-sign-posts": 1,
+    "reg-stop": 1,
+    "reg-limit-25": 1,
+    "reg-limit-45": 1,
+    "reg-limit-55": 1,
+    "reg-limit-50": 1,
+    "reg-limit-35": 1,
+    "reg-limit-30": 1,
+    "nicoHouse": 524,
+    "groundGrass": 5,
+    "keysLots": 3,
+    "lot-props": 5,
+    "dressing-spawn-street": 1,
+    "dressing-breakables": 1,
+    "vegField_coconut": 72,
+    "vegField_hibiscus": 88,
+    "vegField_liveoak": 40,
+    "lib-picnic_table": 2,
+    "keys-welcome-sign": 92,
+    "brickellRow": 7,
+    "keysBar": 152,
+    "houses": 813,
+    "towns": 35,
+    "footprints": 1,
+    "npc-people-crowd": 95,
+    "npc-people-crowd-blobs": 1,
+    "marker": 24,
+    "fx-fire-flames": 1,
+    "fx-fire-smoke": 1,
+    "fx-fire-embers": 1,
+    "fx-fire-light": 1,
+    "gl7SwampWater": 2,
+    "gl7Cyp0": 2,
+    "gl7Cyp1": 2,
+    "gl7Cyp2": 2,
+    "gl7Cyp3": 2,
+    "gl7CypFar0": 2,
+    "gl7CypFar1": 2,
+    "gl7CypFar2": 2,
+    "gl7CypFar3": 2,
+    "gl7Moss": 1,
+    "gl7Snag0": 1,
+    "gl7Snag1": 1,
+    "gl7Snag2": 1,
+    "gl7Snag3": 1,
+    "gl7Knees": 1,
+    "gl7Wildlife": 10,
+    "gl7Mist": 1,
+    "metro-space": 1,
+    "air-traffic": 469,
+    "air-particles": 1,
+    "vegCollars": 1,
+    "vegBaseGrass0": 1,
+    "vegBaseGrass1": 1,
+    "vegBaseGrass2": 1,
+    "vegBaseGrass3": 1,
+    "vegPitGrass": 1,
+    "countryside": 494,
+    "helipad": 18,
+    "heli": 27,
+    "gl7CypModel1_cypreschauve_bark_D": 1,
+    "gl7CypModel1_CypresChauve_mousse_D": 1,
+    "gl7CypModel1_cypreschauve_needles_D": 1,
+    "r8bin": 12,
+    "gl7CypModel0_cypreschauve_bark_D": 1,
+    "gl7CypModel0_CypresChauve_mousse_D": 1,
+    "gl7CypModel0_cypreschauve_needles_D": 1,
+    "air-floatplane": 33,
+    "npc-p02": 118,
+    "npc-p25": 118,
+    "npc-p137": 59,
+    "npc-p95": 118,
+    "npc-p42": 59,
+    "character-player": 30,
+    "airport-mia": 347,
+    "shop1-in:id3768": 45,
+    "npc-p81": 59,
+    "npc-p39": 59,
+    "stealth-mia": 461,
+    "shop1-in:id3739": 35,
+    "npc-p165": 59,
+    "npc-p87": 59,
+    "npc-p113": 59,
+    "npc-p164": 63,
+    "shop1-in:id4091": 41,
+    "shop1-in:id3775": 55,
+    "npc-p88": 59,
+    "shop1-in:id3825": 48,
+    "npc-p126": 59,
+    "shop1-in:id3814": 51,
+    "shop:id3838": 45,
+    "shop:id3839": 44,
+    "npc-p166": 63,
+    "prop-crate": 18,
+    "npc-p48": 63,
+    "npc-p06": 63,
+    "npc-p38": 59,
+    "npc-p125": 59,
+    "npc-p36": 63,
+    "npc-p65": 59,
+    "npc-p76": 59,
+    "npc-p119": 59,
+    "npc-p44": 59,
+    "npc-p49": 59,
+    "npc-p62": 59,
+    "npc-p59": 59,
+    "npc-p82": 59,
+    "npc-p21": 59,
+    "npc-p89": 59,
+    "npc-p24": 59,
+    "npc-p84": 59,
+    "npc-p05": 63,
+    "npc-p80": 59,
+    "npc-p77": 59,
+    "npc-p110": 59,
+    "npc-p135": 59,
+    "npc-p14": 59,
+    "npc-p01": 118,
+    "npc-p09": 59,
+    "npc-p85": 59,
+    "npc-p60": 59
+   },
+   "heap": 4179,
+   "rap": {
+    "bodies": 370,
+    "colliders": 3541,
+    "ij": 0,
+    "mj": 0
+   },
+   "veh": {
+    "list": 49,
+    "all": 58,
+    "respawn": 1066
+   },
+   "peds": {
+    "n": 30,
+    "active": 28
+   },
+   "police": {
+    "units": 0,
+    "cars": 0,
+    "barriers": 0,
+    "blocks": 0
+   },
+   "upd": 80,
+   "fixed": 17,
+   "wanted": 0,
+   "inVeh": true,
+   "tiles": {
+    "tiles": 444,
+    "chunks": 315,
+    "pending": 0
+   },
+   "lk": {
+    "gl": {
+     "textures": 2504,
+     "fbos": 83,
+     "rbos": 70,
+     "buffers": 13877,
+     "programs": 1390,
+     "vaos": 4220
+    },
+    "audio": 4635,
+    "listeners": 424,
+    "intervals": 4,
+    "timeouts": 0,
+    "raf": 0
+   },
+   "views": 2820,
+   "pos": [
+    713,
+    2172
+   ],
+   "ap": {
+    "stuck": 49,
+    "s": 1606,
+    "cars": 1
+   },
+   "v8MB": 461,
+   "abMB": 3689,
+   "wall": 465,
+   "fp": {},
+   "orphans": {
+    "alive": 3581,
+    "gpu": 1408,
+    "orphan": 291,
+    "top": [
+     [
+      "tex r.render render/detailCull.v2.js:67:7",
+      38
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1069:21 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1068:18 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1067:12 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex bakePerson npc/people/farCrowd.js:320:19 < getBake npc/people/farCrowd.js:445:25 < bucketFor npc/people/farCrowd.js:490:16",
+      34
+     ],
+     [
+      "tex addToFamily world/miami/tileBatch.js:207:21 < adoptMesh world/miami/tileBatch.js:244:31 < Object.adoptG world/miami/tileBatch.js:275:7",
+      30
+     ],
+     [
+      "tex npc/arch/lib.js:47:19",
+      24
+     ],
+     [
+      "tex r.renderBufferDirect perf/shaderGate.v2.js:56:17",
+      20
+     ],
+     [
+      "tex ",
+      9
+     ],
+     [
+      "geo buildFarGeometry vehicles/glb/farLod.js:215:15 < buildFarLevel vehicles/glb/glbCar.js:1690:44 < buildGlbCar vehicles/glb/glbCar.js:1595:15",
+      4
+     ],
+     [
+      "geo propGeo world/interiors/legacy/props.js:235:15 < world/interiors/legacy/manager.js:1054:17 < buildInteriorGen world/interiors/legacy/manager.js:1053:11",
+      4
+     ],
+     [
+      "geo shared activities/jetski/model.js:463:21 < buildJetSki activities/jetski/model.js:472:13 < skin activities/jetski/jetski.v2.js:128:11",
+      1
+     ],
+     [
+      "geo shared activities/jetski/model.js:461:22 < buildJetSki activities/jetski/model.js:472:13 < skin activities/jetski/jetski.v2.js:128:11",
+      1
+     ],
+     [
+      "geo shared activities/jetski/model.js:457:21 < buildJetSki activities/jetski/model.js:472:13 < skin activities/jetski/jetski.v2.js:128:11",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "t": 470,
+   "fps": 15,
+   "work": 37.74,
+   "gap": 67.45,
+   "preset": {
+    "look": {
+     "sharpen": 0.3,
+     "taa": "always",
+     "taaSharpen": 0.3,
+     "scaleMin": 0.67,
+     "scaleMax": 0.75,
+     "msaa": 2,
+     "minPx": 2073600,
+     "maxPx": 3136000
+    },
+    "label": "High",
+    "dpr": 2,
+    "shadow": {
+     "size": 4096,
+     "radius": 150,
+     "dynSize": 2048,
+     "dynRadius": 42
+    },
+    "far": 8000,
+    "crowd": 180,
+    "pedScale": 1,
+    "lod": {
+     "maxFull": 6,
+     "budget": 380000
+    },
+    "ao": true,
+    "gtao": false
+   },
+   "scale": 1,
+   "sys": [
+    [
+     "render",
+     20.21
+    ],
+    [
+     "world.step",
+     6.38
+    ],
+    [
+     "upd:anon#2",
+     2
+    ],
+    [
+     "upd:update",
+     1.48
+    ],
+    [
+     "upd:anon#30",
+     1.33
+    ],
+    [
+     "upd:anon#56",
+     0.75
+    ],
+    [
+     "upd:anon#32",
+     0.73
+    ],
+    [
+     "fixed:vehiclesFixed",
+     0.6
+    ],
+    [
+     "peds",
+     0.43
+    ],
+    [
+     "audio",
+     0.41
+    ],
+    [
+     "fixed:boatsFixed",
+     0.4
+    ],
+    [
+     "hud",
+     0.39
+    ]
+   ],
+   "ri": {
+    "geo": 2612,
+    "tex": 2500,
+    "prog": 1390,
+    "calls": 746,
+    "tris": 11301619
+   },
+   "objs": 11726,
+   "visible": 9697,
+   "meshes": 5826,
+   "inst": 2030,
+   "instCount": 39282,
+   "lights": 32,
+   "sprites": 20,
+   "points": 21,
+   "lines": 4,
+   "skinned": 207,
+   "mats": 3047,
+   "geos": 4614,
+   "groups": {
+    "lamp-pools": 1,
+    "sky": 1,
+    "sun": 1,
+    "Object3D": 9,
+    "sun-dynamic-shadows": 1,
+    "sun-near-static-shadows": 1,
+    "HemisphereLight": 1,
+    "ocean": 2,
+    "distant-scenery": 4,
+    "fx-alpha": 1,
+    "fx-additive": 1,
+    "fx-rings": 1,
+    "fx-decals": 1,
+    "PointLight": 20,
+    "miami-city": 1225,
+    "seabed": 1,
+    "SpotLight": 6,
+    "Mesh": 15,
+    "Points": 7,
+    "Group": 2404,
+    "gladesWater": 1,
+    "character-ped": 954,
+    "weapon-pistol": 84,
+    "LineSegments": 1,
+    "r2-physics:colliders": 2,
+    "weather-rain": 1,
+    "DirectionalLight": 1,
+    "v2-signs": 1,
+    "reg-sign-posts": 1,
+    "reg-stop": 1,
+    "reg-limit-25": 1,
+    "reg-limit-45": 1,
+    "reg-limit-55": 1,
+    "reg-limit-50": 1,
+    "reg-limit-35": 1,
+    "reg-limit-30": 1,
+    "nicoHouse": 524,
+    "groundGrass": 5,
+    "keysLots": 3,
+    "lot-props": 5,
+    "dressing-spawn-street": 1,
+    "dressing-breakables": 1,
+    "vegField_coconut": 72,
+    "vegField_hibiscus": 88,
+    "vegField_liveoak": 40,
+    "lib-picnic_table": 2,
+    "keys-welcome-sign": 92,
+    "brickellRow": 7,
+    "keysBar": 152,
+    "houses": 813,
+    "towns": 35,
+    "footprints": 1,
+    "npc-people-crowd": 95,
+    "npc-people-crowd-blobs": 1,
+    "marker": 28,
+    "fx-fire-flames": 1,
+    "fx-fire-smoke": 1,
+    "fx-fire-embers": 1,
+    "fx-fire-light": 1,
+    "gl7SwampWater": 2,
+    "gl7Cyp0": 2,
+    "gl7Cyp1": 2,
+    "gl7Cyp2": 2,
+    "gl7Cyp3": 2,
+    "gl7CypFar0": 2,
+    "gl7CypFar1": 2,
+    "gl7CypFar2": 2,
+    "gl7CypFar3": 2,
+    "gl7Moss": 1,
+    "gl7Snag0": 1,
+    "gl7Snag1": 1,
+    "gl7Snag2": 1,
+    "gl7Snag3": 1,
+    "gl7Knees": 1,
+    "gl7Wildlife": 10,
+    "gl7Mist": 1,
+    "metro-space": 1,
+    "air-traffic": 469,
+    "air-particles": 1,
+    "vegCollars": 1,
+    "vegBaseGrass0": 1,
+    "vegBaseGrass1": 1,
+    "vegBaseGrass2": 1,
+    "vegBaseGrass3": 1,
+    "vegPitGrass": 1,
+    "countryside": 494,
+    "helipad": 18,
+    "heli": 27,
+    "gl7CypModel1_cypreschauve_bark_D": 1,
+    "gl7CypModel1_CypresChauve_mousse_D": 1,
+    "gl7CypModel1_cypreschauve_needles_D": 1,
+    "r8bin": 12,
+    "gl7CypModel0_cypreschauve_bark_D": 1,
+    "gl7CypModel0_CypresChauve_mousse_D": 1,
+    "gl7CypModel0_cypreschauve_needles_D": 1,
+    "air-floatplane": 33,
+    "npc-p02": 118,
+    "npc-p25": 118,
+    "npc-p137": 59,
+    "npc-p95": 118,
+    "npc-p42": 59,
+    "character-player": 30,
+    "airport-mia": 347,
+    "shop1-in:id3768": 45,
+    "npc-p81": 59,
+    "npc-p39": 59,
+    "stealth-mia": 461,
+    "shop1-in:id3739": 35,
+    "npc-p165": 59,
+    "npc-p87": 59,
+    "npc-p113": 59,
+    "npc-p164": 63,
+    "shop1-in:id4091": 41,
+    "shop1-in:id3775": 55,
+    "npc-p88": 59,
+    "shop1-in:id3825": 48,
+    "npc-p126": 59,
+    "shop1-in:id3814": 51,
+    "shop:id3838": 45,
+    "shop:id3839": 44,
+    "npc-p166": 63,
+    "prop-crate": 18,
+    "npc-p48": 63,
+    "npc-p06": 63,
+    "npc-p38": 59,
+    "npc-p125": 59,
+    "npc-p36": 63,
+    "npc-p65": 59,
+    "npc-p76": 59,
+    "npc-p119": 59,
+    "npc-p44": 59,
+    "npc-p49": 59,
+    "npc-p59": 59,
+    "npc-p82": 59,
+    "npc-p21": 59,
+    "npc-p89": 59,
+    "npc-p24": 59,
+    "npc-p84": 59,
+    "npc-p05": 63,
+    "npc-p80": 59,
+    "npc-p77": 59,
+    "npc-p110": 59,
+    "npc-p135": 59,
+    "npc-p14": 59,
+    "npc-p01": 118,
+    "npc-p09": 59,
+    "npc-p85": 59,
+    "npc-p62": 59,
+    "npc-p60": 59
+   },
+   "heap": 4354,
+   "rap": {
+    "bodies": 344,
+    "colliders": 3698,
+    "ij": 0,
+    "mj": 0
+   },
+   "veh": {
+    "list": 49,
+    "all": 58,
+    "respawn": 1698
+   },
+   "peds": {
+    "n": 30,
+    "active": 27
+   },
+   "police": {
+    "units": 0,
+    "cars": 0,
+    "barriers": 0,
+    "blocks": 0
+   },
+   "upd": 80,
+   "fixed": 17,
+   "wanted": 0,
+   "inVeh": true,
+   "tiles": {
+    "tiles": 444,
+    "chunks": 315,
+    "pending": 0
+   },
+   "lk": {
+    "gl": {
+     "textures": 2504,
+     "fbos": 83,
+     "rbos": 70,
+     "buffers": 13927,
+     "programs": 1390,
+     "vaos": 4232
+    },
+    "audio": 4728,
+    "listeners": 424,
+    "intervals": 4,
+    "timeouts": 0,
+    "raf": 0
+   },
+   "views": 2820,
+   "pos": [
+    632,
+    2088
+   ],
+   "ap": {
+    "stuck": 53,
+    "s": 1724,
+    "cars": 1
+   },
+   "v8MB": 467,
+   "abMB": 3889,
+   "wall": 495,
+   "fp": {},
+   "orphans": {
+    "alive": 3620,
+    "gpu": 1416,
+    "orphan": 293,
+    "top": [
+     [
+      "tex r.render render/detailCull.v2.js:67:7",
+      38
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1069:21 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1068:18 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1067:12 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex bakePerson npc/people/farCrowd.js:320:19 < getBake npc/people/farCrowd.js:445:25 < bucketFor npc/people/farCrowd.js:490:16",
+      34
+     ],
+     [
+      "tex addToFamily world/miami/tileBatch.js:207:21 < adoptMesh world/miami/tileBatch.js:244:31 < Object.adoptG world/miami/tileBatch.js:275:7",
+      30
+     ],
+     [
+      "tex npc/arch/lib.js:47:19",
+      24
+     ],
+     [
+      "tex r.renderBufferDirect perf/shaderGate.v2.js:56:17",
+      20
+     ],
+     [
+      "tex ",
+      9
+     ],
+     [
+      "geo buildFarGeometry vehicles/glb/farLod.js:215:15 < buildFarLevel vehicles/glb/glbCar.js:1690:44 < buildGlbCar vehicles/glb/glbCar.js:1595:15",
+      4
+     ],
+     [
+      "geo propGeo world/interiors/legacy/props.js:235:15 < world/interiors/legacy/manager.js:1054:17 < buildInteriorGen world/interiors/legacy/manager.js:1053:11",
+      4
+     ],
+     [
+      "tex api.update world/env/lamps.js:569:25 < updateImpl world/environment.js:804:15 < Object.update world/environment.js:544:9",
+      1
+     ],
+     [
+      "tex api.update world/env/lamps.js:568:25 < updateImpl world/environment.js:804:15 < Object.update world/environment.js:544:9",
+      1
+     ],
+     [
+      "geo shared activities/jetski/model.js:463:21 < buildJetSki activities/jetski/model.js:472:13 < skin activities/jetski/jetski.v2.js:128:11",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "t": 500,
+   "fps": 17.8,
+   "work": 43.04,
+   "gap": 61.46,
+   "preset": {
+    "look": {
+     "sharpen": 0.3,
+     "taa": "always",
+     "taaSharpen": 0.3,
+     "scaleMin": 0.67,
+     "scaleMax": 0.75,
+     "msaa": 2,
+     "minPx": 2073600,
+     "maxPx": 3136000
+    },
+    "label": "High",
+    "dpr": 2,
+    "shadow": {
+     "size": 4096,
+     "radius": 150,
+     "dynSize": 2048,
+     "dynRadius": 42
+    },
+    "far": 8000,
+    "crowd": 180,
+    "pedScale": 1,
+    "lod": {
+     "maxFull": 6,
+     "budget": 380000
+    },
+    "ao": true,
+    "gtao": false
+   },
+   "scale": 1,
+   "sys": [
+    [
+     "render",
+     29.19
+    ],
+    [
+     "world.step",
+     6.79
+    ],
+    [
+     "fixed:vehiclesFixed",
+     0.93
+    ],
+    [
+     "upd:update",
+     0.88
+    ],
+    [
+     "upd:anon#32",
+     0.68
+    ],
+    [
+     "upd:anon#56",
+     0.6
+    ],
+    [
+     "upd:anon#30",
+     0.47
+    ],
+    [
+     "peds",
+     0.46
+    ],
+    [
+     "audio",
+     0.38
+    ]
+   ],
+   "ri": {
+    "geo": 2621,
+    "tex": 2493,
+    "prog": 1390,
+    "calls": 738,
+    "tris": 10019101
+   },
+   "objs": 11361,
+   "visible": 9340,
+   "meshes": 5784,
+   "inst": 2026,
+   "instCount": 31518,
+   "lights": 32,
+   "sprites": 20,
+   "points": 21,
+   "lines": 4,
+   "skinned": 192,
+   "mats": 3029,
+   "geos": 4594,
+   "groups": {
+    "lamp-pools": 1,
+    "sky": 1,
+    "sun": 1,
+    "Object3D": 9,
+    "sun-dynamic-shadows": 1,
+    "sun-near-static-shadows": 1,
+    "HemisphereLight": 1,
+    "ocean": 2,
+    "distant-scenery": 4,
+    "fx-alpha": 1,
+    "fx-additive": 1,
+    "fx-rings": 1,
+    "fx-decals": 1,
+    "PointLight": 20,
+    "miami-city": 1246,
+    "seabed": 1,
+    "SpotLight": 6,
+    "Mesh": 14,
+    "Points": 7,
+    "Group": 2334,
+    "gladesWater": 1,
+    "character-ped": 954,
+    "weapon-pistol": 84,
+    "LineSegments": 1,
+    "r2-physics:colliders": 2,
+    "weather-rain": 1,
+    "DirectionalLight": 1,
+    "v2-signs": 1,
+    "reg-sign-posts": 1,
+    "reg-stop": 1,
+    "reg-limit-25": 1,
+    "reg-limit-45": 1,
+    "reg-limit-55": 1,
+    "reg-limit-50": 1,
+    "reg-limit-35": 1,
+    "reg-limit-30": 1,
+    "nicoHouse": 524,
+    "groundGrass": 5,
+    "keysLots": 3,
+    "lot-props": 5,
+    "dressing-spawn-street": 1,
+    "dressing-breakables": 1,
+    "vegField_coconut": 72,
+    "vegField_hibiscus": 88,
+    "vegField_liveoak": 40,
+    "lib-picnic_table": 2,
+    "keys-welcome-sign": 92,
+    "brickellRow": 7,
+    "keysBar": 152,
+    "houses": 813,
+    "towns": 35,
+    "footprints": 1,
+    "npc-people-crowd": 95,
+    "npc-people-crowd-blobs": 1,
+    "marker": 28,
+    "fx-fire-flames": 1,
+    "fx-fire-smoke": 1,
+    "fx-fire-embers": 1,
+    "fx-fire-light": 1,
+    "gl7SwampWater": 2,
+    "gl7Cyp0": 2,
+    "gl7Cyp1": 2,
+    "gl7Cyp2": 2,
+    "gl7Cyp3": 2,
+    "gl7CypFar0": 2,
+    "gl7CypFar1": 2,
+    "gl7CypFar2": 2,
+    "gl7CypFar3": 2,
+    "gl7Moss": 1,
+    "gl7Snag0": 1,
+    "gl7Snag1": 1,
+    "gl7Snag2": 1,
+    "gl7Snag3": 1,
+    "gl7Knees": 1,
+    "gl7Wildlife": 10,
+    "gl7Mist": 1,
+    "metro-space": 1,
+    "air-traffic": 469,
+    "air-particles": 1,
+    "vegCollars": 1,
+    "vegBaseGrass0": 1,
+    "vegBaseGrass1": 1,
+    "vegBaseGrass2": 1,
+    "vegBaseGrass3": 1,
+    "vegPitGrass": 1,
+    "countryside": 494,
+    "helipad": 18,
+    "heli": 27,
+    "gl7CypModel1_cypreschauve_bark_D": 1,
+    "gl7CypModel1_CypresChauve_mousse_D": 1,
+    "gl7CypModel1_cypreschauve_needles_D": 1,
+    "r8bin": 12,
+    "gl7CypModel0_cypreschauve_bark_D": 1,
+    "gl7CypModel0_CypresChauve_mousse_D": 1,
+    "gl7CypModel0_cypreschauve_needles_D": 1,
+    "air-floatplane": 33,
+    "npc-p02": 118,
+    "npc-p25": 118,
+    "npc-p137": 59,
+    "npc-p95": 118,
+    "npc-p42": 59,
+    "character-player": 30,
+    "airport-mia": 347,
+    "shop1-in:id3768": 45,
+    "npc-p81": 59,
+    "npc-p39": 59,
+    "stealth-mia": 461,
+    "shop1-in:id3739": 35,
+    "npc-p165": 59,
+    "npc-p87": 59,
+    "npc-p113": 59,
+    "npc-p164": 63,
+    "shop1-in:id4091": 41,
+    "shop1-in:id3775": 55,
+    "npc-p88": 59,
+    "shop1-in:id3825": 48,
+    "npc-p126": 59,
+    "shop1-in:id3814": 51,
+    "shop:id3838": 45,
+    "shop:id3839": 44,
+    "prop-crate": 18,
+    "npc-p38": 59,
+    "npc-p125": 59,
+    "npc-p65": 59,
+    "npc-p76": 59,
+    "npc-p82": 59,
+    "npc-p21": 59,
+    "npc-p24": 59,
+    "npc-p80": 59,
+    "npc-p62": 59,
+    "npc-p60": 59,
+    "npc-p85": 59,
+    "npc-p110": 59,
+    "npc-p89": 59,
+    "npc-p77": 59,
+    "npc-p06": 59,
+    "npc-p166": 59,
+    "npc-p14": 59,
+    "npc-p59": 59,
+    "npc-p135": 59,
+    "npc-p44": 59,
+    "npc-p09": 59,
+    "npc-p49": 59,
+    "npc-p84": 59,
+    "npc-p36": 59
+   },
+   "heap": 4304,
+   "rap": {
+    "bodies": 341,
+    "colliders": 3860,
+    "ij": 0,
+    "mj": 0
+   },
+   "veh": {
+    "list": 47,
+    "all": 56,
+    "respawn": 2696
+   },
+   "peds": {
+    "n": 30,
+    "active": 23
+   },
+   "police": {
+    "units": 0,
+    "cars": 0,
+    "barriers": 0,
+    "blocks": 0
+   },
+   "upd": 80,
+   "fixed": 17,
+   "wanted": 0,
+   "inVeh": true,
+   "tiles": {
+    "tiles": 436,
+    "chunks": 315,
+    "pending": 0
+   },
+   "lk": {
+    "gl": {
+     "textures": 2497,
+     "fbos": 83,
+     "rbos": 70,
+     "buffers": 13971,
+     "programs": 1390,
+     "vaos": 4248
+    },
+    "audio": 4935,
+    "listeners": 424,
+    "intervals": 4,
+    "timeouts": 0,
+    "raf": 0
+   },
+   "views": 2820,
+   "pos": [
+    576,
+    2014
+   ],
+   "ap": {
+    "stuck": 56,
+    "s": 1816,
+    "cars": 1
+   },
+   "v8MB": 491,
+   "abMB": 3816,
+   "wall": 526,
+   "fp": {}
+  },
+  {
+   "t": 530,
+   "fps": 15,
+   "work": 44.84,
+   "gap": 70.69,
+   "preset": {
+    "look": {
+     "sharpen": 0.3,
+     "taa": "always",
+     "taaSharpen": 0.3,
+     "scaleMin": 0.67,
+     "scaleMax": 0.75,
+     "msaa": 2,
+     "minPx": 2073600,
+     "maxPx": 3136000
+    },
+    "label": "High",
+    "dpr": 2,
+    "shadow": {
+     "size": 4096,
+     "radius": 150,
+     "dynSize": 2048,
+     "dynRadius": 42
+    },
+    "far": 8000,
+    "crowd": 180,
+    "pedScale": 1,
+    "lod": {
+     "maxFull": 6,
+     "budget": 380000
+    },
+    "ao": true,
+    "gtao": false
+   },
+   "scale": 1,
+   "sys": [
+    [
+     "render",
+     22.25
+    ],
+    [
+     "world.step",
+     9.75
+    ],
+    [
+     "fixed:vehiclesFixed",
+     1.94
+    ],
+    [
+     "upd:update",
+     1.88
+    ],
+    [
+     "upd:anon#30",
+     1.6
+    ],
+    [
+     "audio",
+     1.03
+    ],
+    [
+     "upd:anon#32",
+     0.77
+    ],
+    [
+     "upd:anon#56",
+     0.73
+    ],
+    [
+     "peds",
+     0.72
+    ],
+    [
+     "hud",
+     0.42
+    ],
+    [
+     "env",
+     0.33
+    ],
+    [
+     "fixed:boatsFixed",
+     0.3
+    ],
+    [
+     "upd:shrubScan",
+     0.3
+    ],
+    [
+     "vehicles",
+     0.3
+    ]
+   ],
+   "ri": {
+    "geo": 2649,
+    "tex": 2493,
+    "prog": 1390,
+    "calls": 666,
+    "tris": 8341980
+   },
+   "objs": 11435,
+   "visible": 9394,
+   "meshes": 5748,
+   "inst": 2026,
+   "instCount": 32102,
+   "lights": 32,
+   "sprites": 22,
+   "points": 20,
+   "lines": 4,
+   "skinned": 198,
+   "mats": 3030,
+   "geos": 4602,
+   "groups": {
+    "lamp-pools": 1,
+    "sky": 1,
+    "sun": 1,
+    "Object3D": 9,
+    "sun-dynamic-shadows": 1,
+    "sun-near-static-shadows": 1,
+    "HemisphereLight": 1,
+    "ocean": 2,
+    "distant-scenery": 4,
+    "fx-alpha": 1,
+    "fx-additive": 1,
+    "fx-rings": 1,
+    "fx-decals": 1,
+    "PointLight": 20,
+    "miami-city": 1259,
+    "seabed": 1,
+    "SpotLight": 6,
+    "Mesh": 14,
+    "Points": 7,
+    "Group": 2317,
+    "gladesWater": 1,
+    "character-ped": 954,
+    "weapon-pistol": 84,
+    "LineSegments": 1,
+    "r2-physics:colliders": 2,
+    "weather-rain": 1,
+    "DirectionalLight": 1,
+    "v2-signs": 1,
+    "reg-sign-posts": 1,
+    "reg-stop": 1,
+    "reg-limit-25": 1,
+    "reg-limit-45": 1,
+    "reg-limit-55": 1,
+    "reg-limit-50": 1,
+    "reg-limit-35": 1,
+    "reg-limit-30": 1,
+    "nicoHouse": 524,
+    "groundGrass": 5,
+    "keysLots": 3,
+    "lot-props": 5,
+    "dressing-spawn-street": 1,
+    "dressing-breakables": 1,
+    "vegField_coconut": 72,
+    "vegField_hibiscus": 88,
+    "vegField_liveoak": 40,
+    "lib-picnic_table": 2,
+    "keys-welcome-sign": 92,
+    "brickellRow": 7,
+    "keysBar": 152,
+    "houses": 813,
+    "towns": 35,
+    "footprints": 1,
+    "npc-people-crowd": 95,
+    "npc-people-crowd-blobs": 1,
+    "marker": 28,
+    "fx-fire-flames": 1,
+    "fx-fire-smoke": 1,
+    "fx-fire-embers": 1,
+    "fx-fire-light": 1,
+    "gl7SwampWater": 2,
+    "gl7Cyp0": 2,
+    "gl7Cyp1": 2,
+    "gl7Cyp2": 2,
+    "gl7Cyp3": 2,
+    "gl7CypFar0": 2,
+    "gl7CypFar1": 2,
+    "gl7CypFar2": 2,
+    "gl7CypFar3": 2,
+    "gl7Moss": 1,
+    "gl7Snag0": 1,
+    "gl7Snag1": 1,
+    "gl7Snag2": 1,
+    "gl7Snag3": 1,
+    "gl7Knees": 1,
+    "gl7Wildlife": 10,
+    "gl7Mist": 1,
+    "metro-space": 1,
+    "air-traffic": 431,
+    "air-particles": 1,
+    "vegCollars": 1,
+    "vegBaseGrass0": 1,
+    "vegBaseGrass1": 1,
+    "vegBaseGrass2": 1,
+    "vegBaseGrass3": 1,
+    "vegPitGrass": 1,
+    "countryside": 494,
+    "helipad": 18,
+    "heli": 27,
+    "gl7CypModel1_cypreschauve_bark_D": 1,
+    "gl7CypModel1_CypresChauve_mousse_D": 1,
+    "gl7CypModel1_cypreschauve_needles_D": 1,
+    "r8bin": 12,
+    "gl7CypModel0_cypreschauve_bark_D": 1,
+    "gl7CypModel0_CypresChauve_mousse_D": 1,
+    "gl7CypModel0_cypreschauve_needles_D": 1,
+    "air-floatplane": 33,
+    "npc-p02": 118,
+    "npc-p25": 118,
+    "npc-p137": 59,
+    "npc-p95": 118,
+    "npc-p42": 59,
+    "character-player": 30,
+    "airport-mia": 347,
+    "shop1-in:id3768": 45,
+    "npc-p81": 59,
+    "npc-p39": 59,
+    "stealth-mia": 461,
+    "shop1-in:id3739": 35,
+    "npc-p165": 59,
+    "npc-p87": 59,
+    "npc-p113": 59,
+    "npc-p164": 63,
+    "shop1-in:id4091": 41,
+    "shop1-in:id3775": 55,
+    "npc-p88": 59,
+    "shop1-in:id3825": 48,
+    "npc-p126": 59,
+    "shop1-in:id3814": 51,
+    "shop:id3838": 45,
+    "shop:id3839": 44,
+    "prop-crate": 12,
+    "npc-p76": 59,
+    "npc-p21": 59,
+    "npc-p24": 59,
+    "npc-p80": 59,
+    "npc-p62": 59,
+    "npc-p85": 59,
+    "npc-p89": 59,
+    "npc-p166": 59,
+    "npc-p14": 59,
+    "npc-p59": 59,
+    "npc-p135": 59,
+    "npc-p44": 59,
+    "npc-p09": 59,
+    "npc-p49": 59,
+    "npc-p84": 59,
+    "npc-p48": 59,
+    "npc-p119": 59,
+    "npc-p01": 59,
+    "npc-p125": 59,
+    "npc-p38": 59,
+    "npc-p82": 59,
+    "npc-p60": 63,
+    "npc-p65": 59,
+    "npc-p77": 59,
+    "npc-p36": 59,
+    "npc-p06": 59
+   },
+   "heap": 4322,
+   "rap": {
+    "bodies": 325,
+    "colliders": 3793,
+    "ij": 0,
+    "mj": 0
+   },
+   "veh": {
+    "list": 47,
+    "all": 56,
+    "respawn": 3016
+   },
+   "peds": {
+    "n": 30,
+    "active": 24
+   },
+   "police": {
+    "units": 0,
+    "cars": 0,
+    "barriers": 0,
+    "blocks": 0
+   },
+   "upd": 80,
+   "fixed": 17,
+   "wanted": 0,
+   "inVeh": true,
+   "tiles": {
+    "tiles": 436,
+    "chunks": 315,
+    "pending": 0
+   },
+   "lk": {
+    "gl": {
+     "textures": 2497,
+     "fbos": 83,
+     "rbos": 70,
+     "buffers": 14108,
+     "programs": 1390,
+     "vaos": 4310
+    },
+    "audio": 5311,
+    "listeners": 428,
+    "intervals": 4,
+    "timeouts": 0,
+    "raf": 0
+   },
+   "views": 2821,
+   "pos": [
+    530,
+    1910
+   ],
+   "ap": {
+    "stuck": 60,
+    "s": 1932,
+    "cars": 1
+   },
+   "v8MB": 464,
+   "abMB": 3849,
+   "wall": 556,
+   "fp": {}
+  },
+  {
+   "t": 559,
+   "fps": 22.7,
+   "work": 38.33,
+   "gap": 45.91,
+   "preset": {
+    "look": {
+     "sharpen": 0.3,
+     "taa": "always",
+     "taaSharpen": 0.3,
+     "scaleMin": 0.67,
+     "scaleMax": 0.75,
+     "msaa": 2,
+     "minPx": 2073600,
+     "maxPx": 3136000
+    },
+    "label": "High",
+    "dpr": 2,
+    "shadow": {
+     "size": 4096,
+     "radius": 150,
+     "dynSize": 2048,
+     "dynRadius": 42
+    },
+    "far": 8000,
+    "crowd": 180,
+    "pedScale": 1,
+    "lod": {
+     "maxFull": 6,
+     "budget": 380000
+    },
+    "ao": true,
+    "gtao": false
+   },
+   "scale": 1,
+   "sys": [
+    [
+     "render",
+     19.69
+    ],
+    [
+     "world.step",
+     8.46
+    ],
+    [
+     "fixed:vehiclesFixed",
+     2.89
+    ],
+    [
+     "audio",
+     1.14
+    ],
+    [
+     "upd:anon#32",
+     0.79
+    ],
+    [
+     "upd:update",
+     0.76
+    ],
+    [
+     "upd:anon#56",
+     0.69
+    ],
+    [
+     "upd:anon#30",
+     0.41
+    ],
+    [
+     "fixed:boatsFixed",
+     0.35
+    ],
+    [
+     "peds",
+     0.32
+    ],
+    [
+     "hud",
+     0.26
+    ]
+   ],
+   "ri": {
+    "geo": 2645,
+    "tex": 2497,
+    "prog": 1390,
+    "calls": 633,
+    "tris": 5981654
+   },
+   "objs": 11549,
+   "visible": 9388,
+   "meshes": 5720,
+   "inst": 2026,
+   "instCount": 29597,
+   "lights": 32,
+   "sprites": 19,
+   "points": 21,
+   "lines": 4,
+   "skinned": 207,
+   "mats": 3036,
+   "geos": 4626,
+   "groups": {
+    "lamp-pools": 1,
+    "sky": 1,
+    "sun": 1,
+    "Object3D": 9,
+    "sun-dynamic-shadows": 1,
+    "sun-near-static-shadows": 1,
+    "HemisphereLight": 1,
+    "ocean": 2,
+    "distant-scenery": 4,
+    "fx-alpha": 1,
+    "fx-additive": 1,
+    "fx-rings": 1,
+    "fx-decals": 1,
+    "PointLight": 20,
+    "miami-city": 1237,
+    "seabed": 1,
+    "SpotLight": 6,
+    "Mesh": 14,
+    "Points": 7,
+    "Group": 2266,
+    "gladesWater": 1,
+    "character-ped": 954,
+    "weapon-pistol": 84,
+    "LineSegments": 1,
+    "r2-physics:colliders": 2,
+    "weather-rain": 1,
+    "DirectionalLight": 1,
+    "v2-signs": 1,
+    "reg-sign-posts": 1,
+    "reg-stop": 1,
+    "reg-limit-25": 1,
+    "reg-limit-45": 1,
+    "reg-limit-55": 1,
+    "reg-limit-50": 1,
+    "reg-limit-35": 1,
+    "reg-limit-30": 1,
+    "nicoHouse": 524,
+    "groundGrass": 5,
+    "keysLots": 3,
+    "lot-props": 5,
+    "dressing-spawn-street": 1,
+    "dressing-breakables": 1,
+    "vegField_coconut": 72,
+    "vegField_hibiscus": 88,
+    "vegField_liveoak": 40,
+    "lib-picnic_table": 2,
+    "keys-welcome-sign": 92,
+    "brickellRow": 7,
+    "keysBar": 152,
+    "houses": 813,
+    "towns": 35,
+    "footprints": 1,
+    "npc-people-crowd": 95,
+    "npc-people-crowd-blobs": 1,
+    "marker": 32,
+    "fx-fire-flames": 1,
+    "fx-fire-smoke": 1,
+    "fx-fire-embers": 1,
+    "fx-fire-light": 1,
+    "gl7SwampWater": 2,
+    "gl7Cyp0": 2,
+    "gl7Cyp1": 2,
+    "gl7Cyp2": 2,
+    "gl7Cyp3": 2,
+    "gl7CypFar0": 2,
+    "gl7CypFar1": 2,
+    "gl7CypFar2": 2,
+    "gl7CypFar3": 2,
+    "gl7Moss": 1,
+    "gl7Snag0": 1,
+    "gl7Snag1": 1,
+    "gl7Snag2": 1,
+    "gl7Snag3": 1,
+    "gl7Knees": 1,
+    "gl7Wildlife": 10,
+    "gl7Mist": 1,
+    "metro-space": 1,
+    "air-traffic": 443,
+    "air-particles": 1,
+    "vegCollars": 1,
+    "vegBaseGrass0": 1,
+    "vegBaseGrass1": 1,
+    "vegBaseGrass2": 1,
+    "vegBaseGrass3": 1,
+    "vegPitGrass": 1,
+    "countryside": 494,
+    "helipad": 18,
+    "heli": 27,
+    "gl7CypModel1_cypreschauve_bark_D": 1,
+    "gl7CypModel1_CypresChauve_mousse_D": 1,
+    "gl7CypModel1_cypreschauve_needles_D": 1,
+    "r8bin": 12,
+    "gl7CypModel0_cypreschauve_bark_D": 1,
+    "gl7CypModel0_CypresChauve_mousse_D": 1,
+    "gl7CypModel0_cypreschauve_needles_D": 1,
+    "air-floatplane": 33,
+    "npc-p02": 118,
+    "npc-p25": 118,
+    "npc-p137": 59,
+    "npc-p95": 118,
+    "npc-p42": 59,
+    "character-player": 30,
+    "airport-mia": 347,
+    "shop1-in:id3768": 45,
+    "npc-p81": 59,
+    "npc-p39": 59,
+    "stealth-mia": 461,
+    "shop1-in:id3739": 35,
+    "npc-p165": 59,
+    "npc-p87": 59,
+    "npc-p113": 59,
+    "npc-p164": 63,
+    "shop1-in:id4091": 41,
+    "shop1-in:id3775": 55,
+    "npc-p88": 59,
+    "shop1-in:id3825": 48,
+    "npc-p126": 59,
+    "shop1-in:id3814": 51,
+    "shop:id3838": 45,
+    "shop:id3839": 44,
+    "prop-crate": 6,
+    "npc-p76": 59,
+    "npc-p21": 59,
+    "npc-p24": 59,
+    "npc-p80": 59,
+    "npc-p62": 59,
+    "npc-p89": 59,
+    "npc-p166": 59,
+    "npc-p14": 118,
+    "npc-p09": 59,
+    "npc-p49": 59,
+    "npc-p84": 59,
+    "npc-p48": 59,
+    "npc-p119": 59,
+    "npc-p01": 59,
+    "npc-p125": 59,
+    "npc-p38": 59,
+    "npc-p82": 59,
+    "npc-p60": 122,
+    "npc-p65": 59,
+    "npc-p77": 59,
+    "npc-p36": 59,
+    "npc-p06": 59,
+    "npc-p44": 59,
+    "npc-p85": 59,
+    "npc-p135": 59,
+    "npc-p59": 59,
+    "npc-p110": 59
+   },
+   "heap": 4331,
+   "rap": {
+    "bodies": 314,
+    "colliders": 3716,
+    "ij": 0,
+    "mj": 0
+   },
+   "veh": {
+    "list": 47,
+    "all": 56,
+    "respawn": 3028
+   },
+   "peds": {
+    "n": 30,
+    "active": 27
+   },
+   "police": {
+    "units": 0,
+    "cars": 0,
+    "barriers": 0,
+    "blocks": 0
+   },
+   "upd": 80,
+   "fixed": 17,
+   "wanted": 0,
+   "inVeh": true,
+   "tiles": {
+    "tiles": 436,
+    "chunks": 315,
+    "pending": 0
+   },
+   "lk": {
+    "gl": {
+     "textures": 2501,
+     "fbos": 83,
+     "rbos": 70,
+     "buffers": 14088,
+     "programs": 1390,
+     "vaos": 4350
+    },
+    "audio": 5723,
+    "listeners": 436,
+    "intervals": 4,
+    "timeouts": 0,
+    "raf": 0
+   },
+   "views": 2832,
+   "pos": [
+    475,
+    1862
+   ],
+   "ap": {
+    "stuck": 63,
+    "s": 2018,
+    "cars": 1
+   },
+   "v8MB": 467,
+   "abMB": 3845,
+   "wall": 586,
+   "fp": {},
+   "orphans": {
+    "alive": 3667,
+    "gpu": 1433,
+    "orphan": 289,
+    "top": [
+     [
+      "tex r.render render/detailCull.v2.js:67:7",
+      38
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1069:21 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1068:18 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex mk world/interiors/kit/surfaces.js:1052:15 < surfaceTextures0 world/interiors/kit/surfaces.js:1067:12 < surfaceTextures world/interiors/kit/surfaces.js:935:9",
+      37
+     ],
+     [
+      "tex bakePerson npc/people/farCrowd.js:320:19 < getBake npc/people/farCrowd.js:445:25 < bucketFor npc/people/farCrowd.js:490:16",
+      34
+     ],
+     [
+      "tex addToFamily world/miami/tileBatch.js:207:21 < adoptMesh world/miami/tileBatch.js:244:31 < Object.adoptG world/miami/tileBatch.js:275:7",
+      30
+     ],
+     [
+      "tex npc/arch/lib.js:47:19",
+      27
+     ],
+     [
+      "tex r.renderBufferDirect perf/shaderGate.v2.js:56:17",
+      11
+     ],
+     [
+      "tex ",
+      9
+     ],
+     [
+      "geo buildFarGeometry vehicles/glb/farLod.js:215:15 < buildFarLevel vehicles/glb/glbCar.js:1690:44 < buildGlbCar vehicles/glb/glbCar.js:1595:15",
+      5
+     ],
+     [
+      "geo propGeo world/interiors/legacy/props.js:235:15 < world/interiors/legacy/manager.js:1054:17 < buildInteriorGen world/interiors/legacy/manager.js:1053:11",
+      4
+     ],
+     [
+      "tex api.update world/env/lamps.js:569:25 < updateImpl world/environment.js:804:15 < Object.update world/environment.js:544:9",
+      1
+     ],
+     [
+      "tex api.update world/env/lamps.js:568:25 < updateImpl world/environment.js:804:15 < Object.update world/environment.js:544:9",
+      1
+     ],
+     [
+      "geo ",
+      1
+     ]
+    ]
+   }
+  }
+ ],
+ "errors": [],
+ "routePoints": 905,
+ "routeLen": 15068,
+ "spikes": [
+  {
+   "t": 586,
+   "gap": 33,
+   "work": 34,
+   "top": [
+    "render 16.2",
+    "world.step 10.6"
+   ],
+   "newPrograms": 0,
+   "newTextures": 0,
+   "newGeometries": 0,
+   "calls": 586
+  },
+  {
+   "t": 586,
+   "gap": 33,
+   "work": 29,
+   "top": [
+    "render 16.7",
+    "world.step 5.5"
+   ],
+   "newPrograms": 0,
+   "newTextures": 0,
+   "newGeometries": 0,
+   "calls": 587
+  },
+  {
+   "t": 586.1,
+   "gap": 50,
+   "work": 45,
+   "top": [
+    "render 23.2",
+    "world.step 12.3"
+   ],
+   "newPrograms": 0,
+   "newTextures": 0,
+   "newGeometries": 0,
+   "calls": 587
+  },
+  {
+   "t": 586.1,
+   "gap": 50,
+   "work": 40,
+   "top": [
+    "render 17.8",
+    "world.step 11.5",
+    "upd:anon#30 2.4"
+   ],
+   "newPrograms": 0,
+   "newTextures": 0,
+   "newGeometries": 0,
+   "calls": 587
+  },
+  {
+   "t": 586.2,
+   "gap": 100,
+   "work": 35,
+   "top": [
+    "render 16.7",
+    "world.step 10.0"
+   ],
+   "newPrograms": 0,
+   "newTextures": 0,
+   "newGeometries": 0,
+   "calls": 587
+  },
+  {
+   "t": 586.3,
+   "gap": 33,
+   "work": 32,
+   "top": [
+    "render 19.8",
+    "world.step 5.0"
+   ],
+   "newPrograms": 0,
+   "newTextures": 0,
+   "newGeometries": 0,
+   "calls": 825
+  },
+  {
+   "t": 586.3,
+   "gap": 33,
+   "work": 31,
+   "top": [
+    "render 18.4",
+    "world.step 5.6"
+   ],
+   "newPrograms": 0,
+   "newTextures": 0,
+   "newGeometries": 0,
+   "calls": 587
+  },
+  {
+   "t": 586.3,
+   "gap": 33,
+   "work": 35,
+   "top": [
+    "render 16.7",
+    "world.step 10.4"
+   ],
+   "newPrograms": 0,
+   "newTextures": 0,
+   "newGeometries": 0,
+   "calls": 589
+  },
+  {
+   "t": 586.4,
+   "gap": 33,
+   "work": 27,
+   "top": [
+    "render 15.4",
+    "world.step 5.2"
+   ],
+   "newPrograms": 0,
+   "newTextures": 0,
+   "newGeometries": 0,
+   "calls": 589
+  },
+  {
+   "t": 586.4,
+   "gap": 33,
+   "work": 33,
+   "top": [
+    "render 15.9",
+    "world.step 8.9"
+   ],
+   "newPrograms": 0,
+   "newTextures": 0,
+   "newGeometries": 0,
+   "calls": 588
+  },
+  {
+   "t": 586.5,
+   "gap": 67,
+   "work": 51,
+   "top": [
+    "render 25.7",
+    "world.step 11.2",
+    "upd:anon#32 3.8"
+   ],
+   "newPrograms": 0,
+   "newTextures": 0,
+   "newGeometries": 0,
+   "calls": 590
+  },
+  {
+   "t": 586.6,
+   "gap": 150,
+   "work": 75,
+   "top": [
+    "render 49.1",
+    "world.step 12.5"
+   ],
+   "newPrograms": 0,
+   "newTextures": 0,
+   "newGeometries": 0,
+   "calls": 591
+  },
+  {
+   "t": 586.6,
+   "gap": 67,
+   "work": 46,
+   "top": [
+    "render 20.8",
+    "world.step 13.8"
+   ],
+   "newPrograms": 0,
+   "newTextures": 0,
+   "newGeometries": 0,
+   "calls": 591
+  },
+  {
+   "t": 586.7,
+   "gap": 50,
+   "work": 39,
+   "top": [
+    "render 16.4",
+    "world.step 11.2"
+   ],
+   "newPrograms": 0,
+   "newTextures": 0,
+   "newGeometries": 0,
+   "calls": 592
+  },
+  {
+   "t": 586.7,
+   "gap": 50,
+   "work": 31,
+   "top": [
+    "render 15.6",
+    "world.step 8.8"
+   ],
+   "newPrograms": 0,
+   "newTextures": 0,
+   "newGeometries": 0,
+   "calls": 592
+  },
+  {
+   "t": 586.8,
+   "gap": 33,
+   "work": 31,
+   "top": [
+    "render 15.0",
+    "upd:update 5.4",
+    "world.step 3.6"
+   ],
+   "newPrograms": 0,
+   "newTextures": 0,
+   "newGeometries": 0,
+   "calls": 592
+  },
+  {
+   "t": 586.8,
+   "gap": 33,
+   "work": 34,
+   "top": [
+    "render 14.6",
+    "world.step 8.0",
+    "upd:shrubScan 2.1"
+   ],
+   "newPrograms": 0,
+   "newTextures": 0,
+   "newGeometries": 0,
+   "calls": 593
+  },
+  {
+   "t": 586.8,
+   "gap": 33,
+   "work": 23,
+   "top": [
+    "render 14.3",
+    "world.step 3.8"
+   ],
+   "newPrograms": 0,
+   "newTextures": 1,
+   "newGeometries": 0,
+   "calls": 594
+  },
+  {
+   "t": 586.9,
+   "gap": 50,
+   "work": 46,
+   "top": [
+    "render 23.1",
+    "world.step 10.8",
+    "upd:anon#30 3.4"
+   ],
+   "newPrograms": 0,
+   "newTextures": 0,
+   "newGeometries": 0,
+   "calls": 594
+  },
+  {
+   "t": 587,
+   "gap": 133,
+   "work": 52,
+   "top": [
+    "render 22.1",
+    "world.step 14.6",
+    "gameplay 2.7"
+   ],
+   "newPrograms": 0,
+   "newTextures": 0,
+   "newGeometries": 0,
+   "calls": 595
+  }
+ ]
+}

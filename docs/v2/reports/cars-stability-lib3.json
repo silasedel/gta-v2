@@ -1,0 +1,252 @@
+{
+ "coupe3": {
+  "maxTiltDeg": 0.1,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.002,
+  "moveSink": 0,
+  "samples": 120,
+  "aiShare": 0.41
+ },
+ "conv1": {
+  "maxTiltDeg": 0.2,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0,
+  "moveSink": -0.001,
+  "samples": 284,
+  "aiShare": 0
+ },
+ "van5": {
+  "maxTiltDeg": 0.2,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0,
+  "moveSink": 0,
+  "samples": 213,
+  "aiShare": 0
+ },
+ "van1": {
+  "maxTiltDeg": 0.1,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0,
+  "moveSink": -0.001,
+  "samples": 71,
+  "aiShare": 0
+ },
+ "sedan10": {
+  "maxTiltDeg": 0.1,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0,
+  "moveSink": 0,
+  "samples": 71,
+  "aiShare": 0
+ },
+ "sedan3": {
+  "maxTiltDeg": 0.1,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0,
+  "moveSink": 0,
+  "samples": 142,
+  "aiShare": 0
+ },
+ "suv8": {
+  "maxTiltDeg": 0.3,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.59,
+  "moveSink": -0.002,
+  "samples": 275,
+  "aiShare": 0.23
+ },
+ "suv3": {
+  "maxTiltDeg": 0.2,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.356,
+  "moveSink": -0.001,
+  "samples": 213,
+  "aiShare": 0
+ },
+ "suv12": {
+  "maxTiltDeg": 0.8,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0,
+  "moveSink": -0.001,
+  "samples": 142,
+  "aiShare": 0.5
+ },
+ "suv14": {
+  "maxTiltDeg": 10.9,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.399,
+  "moveSink": -0.001,
+  "samples": 213,
+  "aiShare": 0.67
+ },
+ "suv15": {
+  "maxTiltDeg": 0.6,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.003,
+  "moveSink": 0,
+  "samples": 119,
+  "aiShare": 0.4
+ },
+ "sedan1": {
+  "maxTiltDeg": 0.7,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.36,
+  "moveSink": -0.001,
+  "samples": 213,
+  "aiShare": 0.33
+ },
+ "sedan5": {
+  "maxTiltDeg": 17.2,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.436,
+  "moveSink": -0.025,
+  "samples": 336,
+  "aiShare": 0.79
+ },
+ "suv11": {
+  "maxTiltDeg": 0.8,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.586,
+  "moveSink": -0.002,
+  "samples": 130,
+  "aiShare": 1
+ },
+ "truck2": {
+  "maxTiltDeg": 14.5,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0,
+  "moveSink": 0,
+  "samples": 426,
+  "aiShare": 0.17
+ },
+ "suv6": {
+  "maxTiltDeg": 2.9,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.551,
+  "moveSink": -0.002,
+  "samples": 142,
+  "aiShare": 1
+ },
+ "suv2": {
+  "maxTiltDeg": 0.4,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0,
+  "moveSink": -0.001,
+  "samples": 71,
+  "aiShare": 1
+ },
+ "sedan7": {
+  "maxTiltDeg": 72.8,
+  "flips": 2,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.535,
+  "moveSink": -0.46,
+  "samples": 142,
+  "aiShare": 1
+ },
+ "suv5": {
+  "maxTiltDeg": 2.1,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0,
+  "moveSink": 0,
+  "samples": 71,
+  "aiShare": 0
+ },
+ "sedan6": {
+  "maxTiltDeg": 0.1,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0,
+  "moveSink": 0,
+  "samples": 213,
+  "aiShare": 0
+ },
+ "hatch1": {
+  "maxTiltDeg": 60.5,
+  "flips": 1,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.441,
+  "moveSink": -0.002,
+  "samples": 125,
+  "aiShare": 0.43
+ },
+ "sedan2": {
+  "maxTiltDeg": 0.4,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0,
+  "moveSink": -0.002,
+  "samples": 60,
+  "aiShare": 1
+ },
+ "sedan8": {
+  "maxTiltDeg": 26.6,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.422,
+  "moveSink": -0.531,
+  "samples": 57,
+  "aiShare": 1
+ },
+ "suv4": {
+  "maxTiltDeg": 0.6,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.339,
+  "moveSink": 0,
+  "samples": 56,
+  "aiShare": 1
+ },
+ "hatch2": {
+  "maxTiltDeg": 1.1,
+  "flips": 0,
+  "restGap": 0,
+  "restSink": 0,
+  "moveGap": 0.001,
+  "moveSink": -0.004,
+  "samples": 51,
+  "aiShare": 1
+ }
+}

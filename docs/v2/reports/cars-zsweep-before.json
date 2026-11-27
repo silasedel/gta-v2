@@ -1,0 +1,9601 @@
+{
+ "tag": "before",
+ "q": "",
+ "cars": {
+  "atv1": {
+   "geo": {
+    "lod0": {
+     "tris": 59983,
+     "buckets": {
+      "car-paint|car-paint opp": {
+       "tris": 37,
+       "cm2": 25,
+       "gapMm": 1.64
+      },
+      "car-paint|car-paint same": {
+       "tris": 35,
+       "cm2": 12,
+       "gapMm": 0.79
+      },
+      "car-trim|car-trim same": {
+       "tris": 577,
+       "cm2": 967,
+       "gapMm": 1.03
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 88,
+       "cm2": 652,
+       "gapMm": 1.46
+      },
+      "car-trim|car-trim opp": {
+       "tris": 5171,
+       "cm2": 23419,
+       "gapMm": 1.76
+      },
+      "car-glass|car-trim opp": {
+       "tris": 12,
+       "cm2": 5,
+       "gapMm": 1.3
+      },
+      "car-glass|car-glass same": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 0
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 26,
+       "cm2": 92,
+       "gapMm": 1.76
+      }
+     }
+    },
+    "lod1": {
+     "tris": 10574,
+     "buckets": {
+      "car-paint|car-paint opp": {
+       "tris": 37,
+       "cm2": 25,
+       "gapMm": 1.64
+      },
+      "car-paint|car-paint same": {
+       "tris": 35,
+       "cm2": 12,
+       "gapMm": 0.79
+      },
+      "car-trim|car-trim opp": {
+       "tris": 1351,
+       "cm2": 34174,
+       "gapMm": 1.12
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 50,
+       "cm2": 480,
+       "gapMm": 1.48
+      },
+      "car-trim|car-trim same": {
+       "tris": 33,
+       "cm2": 158,
+       "gapMm": 0.84
+      },
+      "car-glass|car-trim same": {
+       "tris": 11,
+       "cm2": 6,
+       "gapMm": 1.01
+      },
+      "car-glass|car-glass same": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 0
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 25,
+       "cm2": 78,
+       "gapMm": 1.76
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 1,
+       "cm2": 15,
+       "gapMm": 1.38
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "bagcart1": {
+   "geo": {
+    "lod0": {
+     "tris": 1408,
+     "buckets": {
+      "tex|tex opp": {
+       "tris": 23,
+       "cm2": 177,
+       "gapMm": 0.41
+      },
+      "tex|tex same": {
+       "tris": 4,
+       "cm2": 65,
+       "gapMm": 0
+      }
+     }
+    },
+    "lod1": {
+     "tris": 1408,
+     "buckets": {
+      "tex|tex opp": {
+       "tris": 23,
+       "cm2": 177,
+       "gapMm": 0.41
+      },
+      "tex|tex same": {
+       "tris": 4,
+       "cm2": 65,
+       "gapMm": 0.03
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "conv1": {
+   "geo": {
+    "lod0": {
+     "tris": 71324,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 290,
+       "cm2": 204,
+       "gapMm": 0.25
+      },
+      "car-paint|car-paint opp": {
+       "tris": 433,
+       "cm2": 326,
+       "gapMm": 0.23
+      },
+      "car-paint|car-trim same": {
+       "tris": 12,
+       "cm2": 24,
+       "gapMm": 1.26
+      },
+      "car-lamp|car-paint same": {
+       "tris": 3,
+       "cm2": 1,
+       "gapMm": 1.71
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 89,
+       "cm2": 93,
+       "gapMm": 1.18
+      },
+      "car-paint|car-trim opp": {
+       "tris": 102,
+       "cm2": 61,
+       "gapMm": 0.8
+      },
+      "car-glass|car-paint same": {
+       "tris": 1,
+       "cm2": 1,
+       "gapMm": 0.92
+      },
+      "car-glass|car-trim same": {
+       "tris": 6,
+       "cm2": 59,
+       "gapMm": 0.94
+      },
+      "car-trim|car-trim same": {
+       "tris": 1282,
+       "cm2": 653,
+       "gapMm": 0.83
+      },
+      "car-trim|car-trim opp": {
+       "tris": 2725,
+       "cm2": 21605,
+       "gapMm": 1.03
+      },
+      "car-glass|car-trim opp": {
+       "tris": 7,
+       "cm2": 1160,
+       "gapMm": 1.99
+      },
+      "car-glass|car-glass same": {
+       "tris": 2,
+       "cm2": 1,
+       "gapMm": 0.06
+      },
+      "car-lamp|car-trim same": {
+       "tris": 4,
+       "cm2": 0,
+       "gapMm": 0.62
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 21,
+       "cm2": 3,
+       "gapMm": 0.03
+      }
+     }
+    },
+    "lod1": {
+     "tris": 20110,
+     "buckets": {
+      "car-paint|car-paint opp": {
+       "tris": 350,
+       "cm2": 355,
+       "gapMm": 0.21
+      },
+      "car-paint|car-paint same": {
+       "tris": 201,
+       "cm2": 507,
+       "gapMm": 0.42
+      },
+      "car-paint|car-trim opp": {
+       "tris": 24,
+       "cm2": 137,
+       "gapMm": 0.55
+      },
+      "car-paint|car-trim same": {
+       "tris": 13,
+       "cm2": 28,
+       "gapMm": 1.56
+      },
+      "car-lamp|car-paint same": {
+       "tris": 10,
+       "cm2": 13,
+       "gapMm": 1.06
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 52,
+       "cm2": 106,
+       "gapMm": 0.87
+      },
+      "car-glass|car-paint same": {
+       "tris": 2,
+       "cm2": 2,
+       "gapMm": 0.81
+      },
+      "car-glass|car-trim same": {
+       "tris": 2,
+       "cm2": 13,
+       "gapMm": 0.02
+      },
+      "car-trim|car-trim same": {
+       "tris": 176,
+       "cm2": 183,
+       "gapMm": 0.49
+      },
+      "car-trim|car-trim opp": {
+       "tris": 370,
+       "cm2": 8064,
+       "gapMm": 0.97
+      },
+      "car-glass|car-trim opp": {
+       "tris": 14,
+       "cm2": 70,
+       "gapMm": 1.17
+      },
+      "car-lamp|car-trim same": {
+       "tris": 3,
+       "cm2": 3,
+       "gapMm": 0.3
+      },
+      "car-glass|car-glass same": {
+       "tris": 2,
+       "cm2": 1,
+       "gapMm": 0.06
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 0.06
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 0.1
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "conv2": {
+   "geo": {
+    "lod0": {
+     "tris": 79676,
+     "buckets": {
+      "car-glass|car-paint same": {
+       "tris": 10,
+       "cm2": 18,
+       "gapMm": 0.12
+      },
+      "car-glass|car-paint opp": {
+       "tris": 154,
+       "cm2": 189,
+       "gapMm": 0.43
+      },
+      "car-paint|car-paint same": {
+       "tris": 394,
+       "cm2": 138,
+       "gapMm": 0.33
+      },
+      "car-paint|car-trim opp": {
+       "tris": 32,
+       "cm2": 609,
+       "gapMm": 2.09
+      },
+      "car-paint|car-trim same": {
+       "tris": 51,
+       "cm2": 73,
+       "gapMm": 0.99
+      },
+      "car-trim|car-trim same": {
+       "tris": 2751,
+       "cm2": 6757,
+       "gapMm": 0.87
+      },
+      "car-trim|car-trim opp": {
+       "tris": 1202,
+       "cm2": 8611,
+       "gapMm": 1.21
+      },
+      "car-glass|car-trim opp": {
+       "tris": 57,
+       "cm2": 38,
+       "gapMm": 0.49
+      },
+      "car-lamp|car-trim same": {
+       "tris": 13,
+       "cm2": 12,
+       "gapMm": 1.4
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 12,
+       "cm2": 1,
+       "gapMm": 0.65
+      },
+      "car-glass|car-trim same": {
+       "tris": 86,
+       "cm2": 200,
+       "gapMm": 0.91
+      },
+      "car-glass|car-glass same": {
+       "tris": 11,
+       "cm2": 4,
+       "gapMm": 0.04
+      },
+      "car-glass|car-lamp same": {
+       "tris": 125,
+       "cm2": 104,
+       "gapMm": 0.84
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 627,
+       "cm2": 1852,
+       "gapMm": 0.85
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 61,
+       "cm2": 131,
+       "gapMm": 1.19
+      },
+      "car-lamp|car-paint same": {
+       "tris": 4,
+       "cm2": 9,
+       "gapMm": 0.44
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 5,
+       "cm2": 10,
+       "gapMm": 0.46
+      }
+     }
+    },
+    "lod1": {
+     "tris": 22551,
+     "buckets": {
+      "car-paint|car-trim opp": {
+       "tris": 8,
+       "cm2": 10,
+       "gapMm": 1.7
+      },
+      "car-glass|car-paint same": {
+       "tris": 8,
+       "cm2": 18,
+       "gapMm": 0.09
+      },
+      "car-glass|car-paint opp": {
+       "tris": 118,
+       "cm2": 186,
+       "gapMm": 0.33
+      },
+      "car-paint|car-paint same": {
+       "tris": 157,
+       "cm2": 158,
+       "gapMm": 0.5
+      },
+      "car-paint|car-trim same": {
+       "tris": 23,
+       "cm2": 362,
+       "gapMm": 0.63
+      },
+      "car-trim|car-trim same": {
+       "tris": 345,
+       "cm2": 3343,
+       "gapMm": 0.72
+      },
+      "car-lamp|car-trim same": {
+       "tris": 8,
+       "cm2": 74,
+       "gapMm": 1.62
+      },
+      "car-trim|car-trim opp": {
+       "tris": 151,
+       "cm2": 4306,
+       "gapMm": 1.04
+      },
+      "car-glass|car-trim same": {
+       "tris": 22,
+       "cm2": 21,
+       "gapMm": 0.55
+      },
+      "car-glass|car-trim opp": {
+       "tris": 25,
+       "cm2": 1665,
+       "gapMm": 1.23
+      },
+      "car-glass|car-glass same": {
+       "tris": 13,
+       "cm2": 4,
+       "gapMm": 0.05
+      },
+      "car-glass|car-lamp same": {
+       "tris": 35,
+       "cm2": 38,
+       "gapMm": 1.24
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 258,
+       "cm2": 1652,
+       "gapMm": 0.76
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 26,
+       "cm2": 119,
+       "gapMm": 1.12
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 1,
+       "cm2": 11,
+       "gapMm": 2.12
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 5,
+       "cm2": 9,
+       "gapMm": 1.69
+      },
+      "car-lamp|car-paint same": {
+       "tris": 4,
+       "cm2": 11,
+       "gapMm": 0.03
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "coupe2": {
+   "geo": {
+    "lod0": {
+     "tris": 79015,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 1024,
+       "cm2": 428,
+       "gapMm": 0.4
+      },
+      "car-paint|car-paint opp": {
+       "tris": 48,
+       "cm2": 185,
+       "gapMm": 0.62
+      },
+      "car-paint|car-trim opp": {
+       "tris": 17,
+       "cm2": 64,
+       "gapMm": 1.25
+      },
+      "car-paint|car-trim same": {
+       "tris": 168,
+       "cm2": 57,
+       "gapMm": 1.43
+      },
+      "car-glass|car-paint opp": {
+       "tris": 17,
+       "cm2": 18,
+       "gapMm": 0.83
+      },
+      "car-glass|car-paint same": {
+       "tris": 75,
+       "cm2": 103,
+       "gapMm": 0.96
+      },
+      "car-trim|car-trim same": {
+       "tris": 3180,
+       "cm2": 12154,
+       "gapMm": 0.98
+      },
+      "car-trim|car-trim opp": {
+       "tris": 1525,
+       "cm2": 13447,
+       "gapMm": 1.13
+      },
+      "car-glass|car-trim same": {
+       "tris": 656,
+       "cm2": 1632,
+       "gapMm": 0.81
+      },
+      "car-glass|car-trim opp": {
+       "tris": 128,
+       "cm2": 1442,
+       "gapMm": 1.14
+      },
+      "car-lamp|car-trim same": {
+       "tris": 203,
+       "cm2": 1212,
+       "gapMm": 0.82
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 18,
+       "cm2": 13,
+       "gapMm": 0.42
+      },
+      "car-glass|car-glass same": {
+       "tris": 287,
+       "cm2": 64,
+       "gapMm": 0.16
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 0.06
+      }
+     }
+    },
+    "lod1": {
+     "tris": 23145,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 312,
+       "cm2": 343,
+       "gapMm": 0.53
+      },
+      "car-paint|car-paint opp": {
+       "tris": 51,
+       "cm2": 227,
+       "gapMm": 0.39
+      },
+      "car-paint|car-trim opp": {
+       "tris": 14,
+       "cm2": 79,
+       "gapMm": 0.92
+      },
+      "car-paint|car-trim same": {
+       "tris": 69,
+       "cm2": 172,
+       "gapMm": 0.93
+      },
+      "car-glass|car-paint opp": {
+       "tris": 16,
+       "cm2": 15,
+       "gapMm": 0.88
+      },
+      "car-glass|car-paint same": {
+       "tris": 35,
+       "cm2": 101,
+       "gapMm": 0.95
+      },
+      "car-trim|car-trim same": {
+       "tris": 428,
+       "cm2": 3345,
+       "gapMm": 1.07
+      },
+      "car-trim|car-trim opp": {
+       "tris": 342,
+       "cm2": 4951,
+       "gapMm": 0.94
+      },
+      "car-lamp|car-trim same": {
+       "tris": 36,
+       "cm2": 258,
+       "gapMm": 1.19
+      },
+      "car-glass|car-trim same": {
+       "tris": 121,
+       "cm2": 622,
+       "gapMm": 1.04
+      },
+      "car-glass|car-trim opp": {
+       "tris": 34,
+       "cm2": 225,
+       "gapMm": 0.87
+      },
+      "car-glass|car-glass same": {
+       "tris": 304,
+       "cm2": 71,
+       "gapMm": 0.16
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 0.06
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "coupe3": {
+   "geo": {
+    "lod0": {
+     "tris": 68578,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 232,
+       "cm2": 92,
+       "gapMm": 0.13
+      },
+      "car-paint|car-paint opp": {
+       "tris": 55,
+       "cm2": 130,
+       "gapMm": 0.98
+      },
+      "car-paint|car-trim same": {
+       "tris": 95,
+       "cm2": 200,
+       "gapMm": 1.51
+      },
+      "car-lamp|car-paint same": {
+       "tris": 1,
+       "cm2": 2,
+       "gapMm": 0.5
+      },
+      "car-paint|car-trim opp": {
+       "tris": 10,
+       "cm2": 372,
+       "gapMm": 1.55
+      },
+      "car-trim|car-trim same": {
+       "tris": 1574,
+       "cm2": 907,
+       "gapMm": 0.58
+      },
+      "car-trim|car-trim opp": {
+       "tris": 631,
+       "cm2": 1965,
+       "gapMm": 1.13
+      },
+      "car-glass|car-trim same": {
+       "tris": 3,
+       "cm2": 13,
+       "gapMm": 1.61
+      },
+      "car-glass|car-trim opp": {
+       "tris": 6,
+       "cm2": 221,
+       "gapMm": 2.45
+      },
+      "car-glass|car-glass same": {
+       "tris": 20,
+       "cm2": 40,
+       "gapMm": 0.17
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 46,
+       "cm2": 534,
+       "gapMm": 1.06
+      },
+      "car-glass|car-lamp same": {
+       "tris": 3,
+       "cm2": 0,
+       "gapMm": 0.05
+      },
+      "car-glass|car-glass opp": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 0.14
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 1362,
+       "cm2": 912,
+       "gapMm": 0.91
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 526,
+       "cm2": 281,
+       "gapMm": 0.67
+      }
+     }
+    },
+    "lod1": {
+     "tris": 21864,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 83,
+       "cm2": 119,
+       "gapMm": 0.36
+      },
+      "car-paint|car-paint opp": {
+       "tris": 44,
+       "cm2": 166,
+       "gapMm": 1.15
+      },
+      "car-paint|car-trim same": {
+       "tris": 56,
+       "cm2": 65,
+       "gapMm": 1.5
+      },
+      "car-glass|car-paint opp": {
+       "tris": 1,
+       "cm2": 1,
+       "gapMm": 0.24
+      },
+      "car-paint|car-trim opp": {
+       "tris": 3,
+       "cm2": 79,
+       "gapMm": 1.27
+      },
+      "car-trim|car-trim same": {
+       "tris": 455,
+       "cm2": 496,
+       "gapMm": 0.63
+      },
+      "car-trim|car-trim opp": {
+       "tris": 146,
+       "cm2": 1239,
+       "gapMm": 1.42
+      },
+      "car-glass|car-glass same": {
+       "tris": 20,
+       "cm2": 40,
+       "gapMm": 0.17
+      },
+      "car-glass|car-paint same": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 1.47
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 44,
+       "cm2": 534,
+       "gapMm": 1.27
+      },
+      "car-glass|car-lamp same": {
+       "tris": 76,
+       "cm2": 5,
+       "gapMm": 0.15
+      },
+      "car-glass|car-glass opp": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 0.14
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 21,
+       "cm2": 4,
+       "gapMm": 0.12
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 123,
+       "cm2": 761,
+       "gapMm": 1.02
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "coupe4": {
+   "geo": {
+    "lod0": {
+     "tris": 79976,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 1207,
+       "cm2": 280,
+       "gapMm": 0.03
+      },
+      "car-paint|car-paint opp": {
+       "tris": 18,
+       "cm2": 1,
+       "gapMm": 2.12
+      },
+      "car-paint|car-trim same": {
+       "tris": 201,
+       "cm2": 90,
+       "gapMm": 1.14
+      },
+      "car-lamp|car-paint same": {
+       "tris": 17,
+       "cm2": 2,
+       "gapMm": 1.69
+      },
+      "car-paint|car-trim opp": {
+       "tris": 25,
+       "cm2": 195,
+       "gapMm": 1.8
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 12,
+       "cm2": 76,
+       "gapMm": 2.17
+      },
+      "car-trim|car-trim same": {
+       "tris": 1391,
+       "cm2": 1639,
+       "gapMm": 0.68
+      },
+      "car-trim|car-trim opp": {
+       "tris": 1267,
+       "cm2": 11136,
+       "gapMm": 1.39
+      },
+      "car-glass|car-trim same": {
+       "tris": 32,
+       "cm2": 8,
+       "gapMm": 0.53
+      },
+      "car-glass|car-glass same": {
+       "tris": 255,
+       "cm2": 13,
+       "gapMm": 0.09
+      },
+      "car-glass|car-lamp same": {
+       "tris": 84,
+       "cm2": 96,
+       "gapMm": 2.31
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 0.66
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 214,
+       "cm2": 509,
+       "gapMm": 1.84
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 54,
+       "cm2": 5,
+       "gapMm": 0.05
+      },
+      "car-lamp|car-trim same": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 0.08
+      }
+     }
+    },
+    "lod1": {
+     "tris": 23145,
+     "buckets": {
+      "car-paint|car-paint opp": {
+       "tris": 16,
+       "cm2": 3,
+       "gapMm": 1.81
+      },
+      "car-paint|car-paint same": {
+       "tris": 130,
+       "cm2": 44,
+       "gapMm": 0.07
+      },
+      "car-lamp|car-paint same": {
+       "tris": 15,
+       "cm2": 2,
+       "gapMm": 1.59
+      },
+      "car-paint|car-trim opp": {
+       "tris": 9,
+       "cm2": 105,
+       "gapMm": 1.72
+      },
+      "car-paint|car-trim same": {
+       "tris": 31,
+       "cm2": 41,
+       "gapMm": 0.69
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 7,
+       "cm2": 33,
+       "gapMm": 1.53
+      },
+      "car-trim|car-trim opp": {
+       "tris": 348,
+       "cm2": 8378,
+       "gapMm": 1.06
+      },
+      "car-trim|car-trim same": {
+       "tris": 117,
+       "cm2": 770,
+       "gapMm": 0.46
+      },
+      "car-glass|car-glass same": {
+       "tris": 255,
+       "cm2": 13,
+       "gapMm": 0.09
+      },
+      "car-glass|car-lamp same": {
+       "tris": 19,
+       "cm2": 7,
+       "gapMm": 2.27
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 1.59
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 102,
+       "cm2": 543,
+       "gapMm": 1.83
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 28,
+       "cm2": 4,
+       "gapMm": 0.06
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "coupe5": {
+   "geo": {
+    "lod0": {
+     "tris": 54430,
+     "buckets": {
+      "car-paint|car-paint opp": {
+       "tris": 35,
+       "cm2": 88,
+       "gapMm": 0.65
+      },
+      "car-paint|car-paint same": {
+       "tris": 532,
+       "cm2": 162,
+       "gapMm": 0.36
+      },
+      "car-paint|car-trim opp": {
+       "tris": 42,
+       "cm2": 100,
+       "gapMm": 0.99
+      },
+      "car-paint|car-trim same": {
+       "tris": 93,
+       "cm2": 187,
+       "gapMm": 0.3
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 71,
+       "cm2": 1007,
+       "gapMm": 1.24
+      },
+      "car-trim|car-trim opp": {
+       "tris": 302,
+       "cm2": 2312,
+       "gapMm": 1.67
+      },
+      "car-trim|car-trim same": {
+       "tris": 657,
+       "cm2": 2436,
+       "gapMm": 0.48
+      },
+      "car-glass|car-trim same": {
+       "tris": 71,
+       "cm2": 267,
+       "gapMm": 1.2
+      },
+      "car-glass|car-trim opp": {
+       "tris": 11,
+       "cm2": 51,
+       "gapMm": 0.33
+      },
+      "car-glass|car-lamp same": {
+       "tris": 170,
+       "cm2": 354,
+       "gapMm": 1.61
+      },
+      "car-glass|car-glass same": {
+       "tris": 46,
+       "cm2": 22,
+       "gapMm": 0.11
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 243,
+       "cm2": 10,
+       "gapMm": 0.06
+      },
+      "car-lamp|car-trim same": {
+       "tris": 4,
+       "cm2": 0,
+       "gapMm": 0.19
+      }
+     }
+    },
+    "lod1": {
+     "tris": 21901,
+     "buckets": {
+      "car-paint|car-paint opp": {
+       "tris": 23,
+       "cm2": 80,
+       "gapMm": 0.42
+      },
+      "car-paint|car-paint same": {
+       "tris": 135,
+       "cm2": 150,
+       "gapMm": 0.27
+      },
+      "car-paint|car-trim opp": {
+       "tris": 31,
+       "cm2": 245,
+       "gapMm": 0.97
+      },
+      "car-paint|car-trim same": {
+       "tris": 55,
+       "cm2": 194,
+       "gapMm": 0.75
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 51,
+       "cm2": 759,
+       "gapMm": 1.32
+      },
+      "car-trim|car-trim same": {
+       "tris": 180,
+       "cm2": 719,
+       "gapMm": 0.36
+      },
+      "car-glass|car-trim same": {
+       "tris": 18,
+       "cm2": 153,
+       "gapMm": 0.79
+      },
+      "car-trim|car-trim opp": {
+       "tris": 119,
+       "cm2": 2752,
+       "gapMm": 1.29
+      },
+      "car-glass|car-trim opp": {
+       "tris": 12,
+       "cm2": 16,
+       "gapMm": 0.22
+      },
+      "car-glass|car-lamp same": {
+       "tris": 123,
+       "cm2": 275,
+       "gapMm": 1.49
+      },
+      "car-glass|car-glass same": {
+       "tris": 45,
+       "cm2": 22,
+       "gapMm": 0.11
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 28,
+       "cm2": 5,
+       "gapMm": 0.23
+      },
+      "car-lamp|car-trim same": {
+       "tris": 4,
+       "cm2": 0,
+       "gapMm": 0.07
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "golf1": {
+   "geo": {
+    "lod0": {
+     "tris": 79935,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 102,
+       "cm2": 90,
+       "gapMm": 0.11
+      },
+      "car-paint|car-trim same": {
+       "tris": 20,
+       "cm2": 68,
+       "gapMm": 1.66
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 157,
+       "cm2": 321,
+       "gapMm": 1.13
+      },
+      "car-lamp|car-paint same": {
+       "tris": 8,
+       "cm2": 9,
+       "gapMm": 2.23
+      },
+      "car-trim|car-trim opp": {
+       "tris": 2557,
+       "cm2": 13599,
+       "gapMm": 1.33
+      },
+      "car-trim|car-trim same": {
+       "tris": 2957,
+       "cm2": 10289,
+       "gapMm": 1.06
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 2,
+       "cm2": 2,
+       "gapMm": 1.11
+      },
+      "car-paint|car-trim opp": {
+       "tris": 6,
+       "cm2": 35,
+       "gapMm": 1.19
+      },
+      "car-glass|car-trim same": {
+       "tris": 68,
+       "cm2": 19,
+       "gapMm": 0.52
+      },
+      "car-plate|car-trim same": {
+       "tris": 1,
+       "cm2": 310,
+       "gapMm": 0.85
+      },
+      "car-lamp|car-trim same": {
+       "tris": 66,
+       "cm2": 31,
+       "gapMm": 1.11
+      },
+      "car-glass|car-trim opp": {
+       "tris": 21,
+       "cm2": 610,
+       "gapMm": 0.35
+      },
+      "car-glass|car-lamp same": {
+       "tris": 11,
+       "cm2": 2,
+       "gapMm": 1.94
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 31,
+       "cm2": 42,
+       "gapMm": 0.55
+      },
+      "car-glass|car-glass same": {
+       "tris": 9,
+       "cm2": 2,
+       "gapMm": 0.1
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 187,
+       "cm2": 70,
+       "gapMm": 0.91
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 54,
+       "cm2": 6,
+       "gapMm": 1.84
+      },
+      "car-plate|car-trim opp": {
+       "tris": 1,
+       "cm2": 232,
+       "gapMm": 1.68
+      }
+     }
+    },
+    "lod1": {
+     "tris": 15926,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 102,
+       "cm2": 90,
+       "gapMm": 0.11
+      },
+      "car-paint|car-trim same": {
+       "tris": 28,
+       "cm2": 121,
+       "gapMm": 1.6
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 67,
+       "cm2": 207,
+       "gapMm": 1.32
+      },
+      "car-trim|car-trim opp": {
+       "tris": 534,
+       "cm2": 21367,
+       "gapMm": 1.27
+      },
+      "car-trim|car-trim same": {
+       "tris": 209,
+       "cm2": 3241,
+       "gapMm": 1.04
+      },
+      "car-paint|car-trim opp": {
+       "tris": 1,
+       "cm2": 1,
+       "gapMm": 1.36
+      },
+      "car-plate|car-trim opp": {
+       "tris": 3,
+       "cm2": 483,
+       "gapMm": 0.26
+      },
+      "car-glass|car-trim opp": {
+       "tris": 8,
+       "cm2": 206,
+       "gapMm": 0.56
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 32,
+       "cm2": 43,
+       "gapMm": 1.73
+      },
+      "car-glass|car-lamp same": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 1.32
+      },
+      "car-glass|car-trim same": {
+       "tris": 4,
+       "cm2": 52,
+       "gapMm": 1.01
+      },
+      "car-glass|car-glass same": {
+       "tris": 13,
+       "cm2": 28,
+       "gapMm": 0.07
+      },
+      "car-lamp|car-trim same": {
+       "tris": 17,
+       "cm2": 36,
+       "gapMm": 0.71
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 16,
+       "cm2": 56,
+       "gapMm": 0.97
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 7,
+       "cm2": 1,
+       "gapMm": 0.3
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "hatch1": {
+   "geo": {
+    "lod0": {
+     "tris": 79804,
+     "buckets": {
+      "car-lamp|car-paint opp": {
+       "tris": 93,
+       "cm2": 116,
+       "gapMm": 0.8
+      },
+      "car-paint|car-paint same": {
+       "tris": 323,
+       "cm2": 366,
+       "gapMm": 0.76
+      },
+      "car-paint|car-trim same": {
+       "tris": 373,
+       "cm2": 742,
+       "gapMm": 0.83
+      },
+      "car-paint|car-paint opp": {
+       "tris": 24,
+       "cm2": 15,
+       "gapMm": 0.49
+      },
+      "car-paint|car-trim opp": {
+       "tris": 84,
+       "cm2": 329,
+       "gapMm": 0.9
+      },
+      "car-glass|car-paint opp": {
+       "tris": 59,
+       "cm2": 40,
+       "gapMm": 0.39
+      },
+      "car-trim|car-trim same": {
+       "tris": 1037,
+       "cm2": 10087,
+       "gapMm": 1.1
+      },
+      "car-trim|car-trim opp": {
+       "tris": 1492,
+       "cm2": 19121,
+       "gapMm": 0.78
+      },
+      "car-glass|car-trim same": {
+       "tris": 303,
+       "cm2": 3275,
+       "gapMm": 1.1
+      },
+      "car-glass|car-trim opp": {
+       "tris": 99,
+       "cm2": 312,
+       "gapMm": 0.63
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 28,
+       "cm2": 69,
+       "gapMm": 0.54
+      },
+      "car-glass|car-lamp same": {
+       "tris": 1441,
+       "cm2": 2146,
+       "gapMm": 1.69
+      },
+      "car-glass|car-glass same": {
+       "tris": 13,
+       "cm2": 1,
+       "gapMm": 0.59
+      },
+      "car-glass|car-paint same": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 0.81
+      },
+      "car-glass|car-glass opp": {
+       "tris": 242,
+       "cm2": 15755,
+       "gapMm": 0.21
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 8,
+       "cm2": 7,
+       "gapMm": 1.51
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 79,
+       "cm2": 885,
+       "gapMm": 1.44
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 249,
+       "cm2": 2094,
+       "gapMm": 0.74
+      }
+     }
+    },
+    "lod1": {
+     "tris": 25779,
+     "buckets": {
+      "car-glass|car-paint opp": {
+       "tris": 61,
+       "cm2": 44,
+       "gapMm": 0.65
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 9,
+       "cm2": 12,
+       "gapMm": 0.85
+      },
+      "car-paint|car-paint same": {
+       "tris": 239,
+       "cm2": 553,
+       "gapMm": 0.82
+      },
+      "car-paint|car-trim same": {
+       "tris": 88,
+       "cm2": 1034,
+       "gapMm": 0.93
+      },
+      "car-paint|car-paint opp": {
+       "tris": 25,
+       "cm2": 29,
+       "gapMm": 0.2
+      },
+      "car-paint|car-trim opp": {
+       "tris": 14,
+       "cm2": 444,
+       "gapMm": 0.55
+      },
+      "car-trim|car-trim opp": {
+       "tris": 311,
+       "cm2": 9009,
+       "gapMm": 0.63
+      },
+      "car-glass|car-trim same": {
+       "tris": 29,
+       "cm2": 687,
+       "gapMm": 1.88
+      },
+      "car-trim|car-trim same": {
+       "tris": 282,
+       "cm2": 7454,
+       "gapMm": 1.03
+      },
+      "car-glass|car-trim opp": {
+       "tris": 42,
+       "cm2": 132,
+       "gapMm": 0.56
+      },
+      "car-glass|car-lamp same": {
+       "tris": 551,
+       "cm2": 1298,
+       "gapMm": 1.73
+      },
+      "car-glass|car-glass opp": {
+       "tris": 246,
+       "cm2": 15766,
+       "gapMm": 0.21
+      },
+      "car-glass|car-glass same": {
+       "tris": 13,
+       "cm2": 1,
+       "gapMm": 0.59
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 24,
+       "cm2": 28,
+       "gapMm": 1.01
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 30,
+       "cm2": 279,
+       "gapMm": 1.38
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 78,
+       "cm2": 1385,
+       "gapMm": 1.12
+      },
+      "car-lamp|car-paint same": {
+       "tris": 2,
+       "cm2": 1,
+       "gapMm": 0.85
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 4,
+       "cm2": 21,
+       "gapMm": 1.8
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "hatch2": {
+   "geo": {
+    "lod0": {
+     "tris": 14318,
+     "buckets": {
+      "car-trim|car-trim opp": {
+       "tris": 330,
+       "cm2": 32505,
+       "gapMm": 1.17
+      },
+      "car-trim|car-trim same": {
+       "tris": 32,
+       "cm2": 170,
+       "gapMm": 0.27
+      },
+      "car-trim|tex same": {
+       "tris": 43,
+       "cm2": 126,
+       "gapMm": 0.24
+      },
+      "car-trim|tex opp": {
+       "tris": 4,
+       "cm2": 58,
+       "gapMm": 1.52
+      },
+      "car-glass|car-lamp same": {
+       "tris": 46,
+       "cm2": 519,
+       "gapMm": 0.52
+      },
+      "car-glass|car-glass same": {
+       "tris": 4,
+       "cm2": 8,
+       "gapMm": 0.04
+      },
+      "car-glass|tex same": {
+       "tris": 28,
+       "cm2": 3003,
+       "gapMm": 0.48
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 4,
+       "cm2": 27,
+       "gapMm": 0.45
+      },
+      "car-lamp|tex same": {
+       "tris": 64,
+       "cm2": 692,
+       "gapMm": 0.19
+      },
+      "car-lamp|tex opp": {
+       "tris": 6,
+       "cm2": 43,
+       "gapMm": 1.83
+      },
+      "tex|tex opp": {
+       "tris": 76,
+       "cm2": 4464,
+       "gapMm": 1.23
+      },
+      "tex|tex same": {
+       "tris": 118,
+       "cm2": 620,
+       "gapMm": 0.35
+      }
+     }
+    },
+    "lod1": {
+     "tris": 5722,
+     "buckets": {
+      "car-trim|car-trim opp": {
+       "tris": 220,
+       "cm2": 21735,
+       "gapMm": 1.32
+      },
+      "car-trim|car-trim same": {
+       "tris": 32,
+       "cm2": 170,
+       "gapMm": 0.27
+      },
+      "car-trim|tex same": {
+       "tris": 12,
+       "cm2": 130,
+       "gapMm": 0.74
+      },
+      "car-glass|tex same": {
+       "tris": 21,
+       "cm2": 272,
+       "gapMm": 1.46
+      },
+      "car-glass|car-glass same": {
+       "tris": 4,
+       "cm2": 8,
+       "gapMm": 0.04
+      },
+      "car-glass|tex opp": {
+       "tris": 4,
+       "cm2": 24,
+       "gapMm": 1.25
+      },
+      "car-lamp|tex same": {
+       "tris": 2,
+       "cm2": 6,
+       "gapMm": 0.19
+      },
+      "tex|tex opp": {
+       "tris": 23,
+       "cm2": 12590,
+       "gapMm": 1.28
+      },
+      "tex|tex same": {
+       "tris": 5,
+       "cm2": 446,
+       "gapMm": 0.39
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "humvee1": {
+   "geo": {
+    "lod0": {
+     "tris": 79538,
+     "buckets": {
+      "car-glass|car-glass same": {
+       "tris": 231,
+       "cm2": 468,
+       "gapMm": 0.08
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 281,
+       "cm2": 45,
+       "gapMm": 0.15
+      },
+      "car-lamp|tex opp": {
+       "tris": 9,
+       "cm2": 24,
+       "gapMm": 1.97
+      },
+      "car-lamp|tex same": {
+       "tris": 56,
+       "cm2": 59,
+       "gapMm": 1.54
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 130,
+       "cm2": 52,
+       "gapMm": 2.01
+      },
+      "tex|tex same": {
+       "tris": 4647,
+       "cm2": 5608,
+       "gapMm": 0.21
+      },
+      "tex|tex opp": {
+       "tris": 271,
+       "cm2": 1038,
+       "gapMm": 0.93
+      },
+      "car-glass|tex same": {
+       "tris": 4,
+       "cm2": 0,
+       "gapMm": 0.27
+      }
+     }
+    },
+    "lod1": {
+     "tris": 3608,
+     "buckets": {
+      "car-glass|car-glass same": {
+       "tris": 231,
+       "cm2": 468,
+       "gapMm": 0.08
+      },
+      "car-glass|tex same": {
+       "tris": 16,
+       "cm2": 14,
+       "gapMm": 2.33
+      },
+      "tex|tex same": {
+       "tris": 13,
+       "cm2": 374,
+       "gapMm": 0.8
+      },
+      "tex|tex opp": {
+       "tris": 73,
+       "cm2": 4991,
+       "gapMm": 0.91
+      },
+      "mat|tex same": {
+       "tris": 5,
+       "cm2": 85,
+       "gapMm": 0.89
+      },
+      "car-lamp|tex same": {
+       "tris": 2,
+       "cm2": 110,
+       "gapMm": 1.38
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "police1": {
+   "geo": {
+    "lod0": {
+     "tris": 79637,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 555,
+       "cm2": 265,
+       "gapMm": 0.03
+      },
+      "car-paint|car-trim opp": {
+       "tris": 36,
+       "cm2": 293,
+       "gapMm": 1.63
+      },
+      "car-paint|car-paint opp": {
+       "tris": 102,
+       "cm2": 122,
+       "gapMm": 0.05
+      },
+      "car-trim|car-trim opp": {
+       "tris": 2943,
+       "cm2": 22646,
+       "gapMm": 0.74
+      },
+      "car-trim|car-trim same": {
+       "tris": 1198,
+       "cm2": 1650,
+       "gapMm": 0.65
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 133,
+       "cm2": 373,
+       "gapMm": 0.95
+      },
+      "car-lamp|car-trim same": {
+       "tris": 82,
+       "cm2": 213,
+       "gapMm": 1.5
+      },
+      "car-trim|tex opp": {
+       "tris": 133,
+       "cm2": 353,
+       "gapMm": 0.27
+      },
+      "car-trim|tex same": {
+       "tris": 96,
+       "cm2": 163,
+       "gapMm": 1.88
+      },
+      "car-paint|car-trim same": {
+       "tris": 44,
+       "cm2": 12,
+       "gapMm": 0.02
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 171,
+       "cm2": 212,
+       "gapMm": 1.16
+      },
+      "car-glass|car-glass opp": {
+       "tris": 14,
+       "cm2": 2,
+       "gapMm": 2.07
+      },
+      "car-glass|car-glass same": {
+       "tris": 64,
+       "cm2": 16,
+       "gapMm": 0.03
+      },
+      "car-glass|car-lamp same": {
+       "tris": 51,
+       "cm2": 196,
+       "gapMm": 1.53
+      },
+      "car-glass|car-trim opp": {
+       "tris": 2,
+       "cm2": 2,
+       "gapMm": 0.45
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 1934,
+       "cm2": 8164,
+       "gapMm": 1.58
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 183,
+       "cm2": 762,
+       "gapMm": 0.61
+      },
+      "car-lamp|tex same": {
+       "tris": 20,
+       "cm2": 23,
+       "gapMm": 0.99
+      },
+      "tex|tex same": {
+       "tris": 62,
+       "cm2": 104,
+       "gapMm": 0.45
+      },
+      "tex|tex opp": {
+       "tris": 86,
+       "cm2": 26,
+       "gapMm": 0.26
+      },
+      "car-lamp|tex opp": {
+       "tris": 3,
+       "cm2": 1,
+       "gapMm": 0.76
+      }
+     }
+    },
+    "lod1": {
+     "tris": 53230,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 555,
+       "cm2": 265,
+       "gapMm": 0.03
+      },
+      "car-paint|car-trim opp": {
+       "tris": 35,
+       "cm2": 297,
+       "gapMm": 1.6
+      },
+      "car-paint|car-paint opp": {
+       "tris": 102,
+       "cm2": 122,
+       "gapMm": 0.05
+      },
+      "car-trim|car-trim same": {
+       "tris": 808,
+       "cm2": 3739,
+       "gapMm": 0.54
+      },
+      "car-trim|car-trim opp": {
+       "tris": 2362,
+       "cm2": 21130,
+       "gapMm": 0.69
+      },
+      "car-lamp|car-trim same": {
+       "tris": 22,
+       "cm2": 127,
+       "gapMm": 0.98
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 84,
+       "cm2": 449,
+       "gapMm": 1.39
+      },
+      "car-trim|tex opp": {
+       "tris": 82,
+       "cm2": 395,
+       "gapMm": 0.65
+      },
+      "car-trim|tex same": {
+       "tris": 42,
+       "cm2": 105,
+       "gapMm": 1.17
+      },
+      "car-paint|car-trim same": {
+       "tris": 44,
+       "cm2": 12,
+       "gapMm": 0.02
+      },
+      "car-glass|car-glass same": {
+       "tris": 64,
+       "cm2": 16,
+       "gapMm": 0.03
+      },
+      "car-glass|car-glass opp": {
+       "tris": 14,
+       "cm2": 2,
+       "gapMm": 2.07
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 138,
+       "cm2": 270,
+       "gapMm": 1.57
+      },
+      "car-glass|car-lamp same": {
+       "tris": 58,
+       "cm2": 269,
+       "gapMm": 0.83
+      },
+      "car-glass|car-trim opp": {
+       "tris": 2,
+       "cm2": 2,
+       "gapMm": 0.25
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 627,
+       "cm2": 6898,
+       "gapMm": 1.19
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 94,
+       "cm2": 753,
+       "gapMm": 0.64
+      },
+      "car-lamp|tex opp": {
+       "tris": 6,
+       "cm2": 6,
+       "gapMm": 0.18
+      },
+      "car-lamp|tex same": {
+       "tris": 3,
+       "cm2": 5,
+       "gapMm": 0.62
+      },
+      "tex|tex same": {
+       "tris": 27,
+       "cm2": 50,
+       "gapMm": 0.33
+      },
+      "tex|tex opp": {
+       "tris": 91,
+       "cm2": 25,
+       "gapMm": 0.29
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "sedan1": {
+   "geo": {
+    "lod0": {
+     "tris": 93241,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 350,
+       "cm2": 278,
+       "gapMm": 0.32
+      },
+      "car-paint|car-trim same": {
+       "tris": 178,
+       "cm2": 2239,
+       "gapMm": 0.93
+      },
+      "car-paint|car-paint opp": {
+       "tris": 71,
+       "cm2": 17,
+       "gapMm": 0.28
+      },
+      "car-glass|car-paint opp": {
+       "tris": 76,
+       "cm2": 18,
+       "gapMm": 1.58
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 16,
+       "cm2": 14,
+       "gapMm": 1.39
+      },
+      "car-glass|car-paint same": {
+       "tris": 9,
+       "cm2": 1,
+       "gapMm": 1.68
+      },
+      "car-paint|car-trim opp": {
+       "tris": 15,
+       "cm2": 36,
+       "gapMm": 0.94
+      },
+      "car-lamp|car-paint same": {
+       "tris": 62,
+       "cm2": 71,
+       "gapMm": 0.61
+      },
+      "car-trim|car-trim same": {
+       "tris": 626,
+       "cm2": 1331,
+       "gapMm": 0.48
+      },
+      "car-trim|car-trim opp": {
+       "tris": 390,
+       "cm2": 1549,
+       "gapMm": 1.12
+      },
+      "car-glass|car-trim same": {
+       "tris": 28,
+       "cm2": 206,
+       "gapMm": 1.59
+      },
+      "car-glass|car-trim opp": {
+       "tris": 18,
+       "cm2": 38,
+       "gapMm": 1.2
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 16,
+       "cm2": 177,
+       "gapMm": 0.99
+      },
+      "car-glass|car-lamp same": {
+       "tris": 300,
+       "cm2": 295,
+       "gapMm": 1.63
+      },
+      "car-glass|car-glass same": {
+       "tris": 129,
+       "cm2": 26,
+       "gapMm": 0.12
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 144,
+       "cm2": 60,
+       "gapMm": 0.98
+      },
+      "car-glass|car-glass opp": {
+       "tris": 9,
+       "cm2": 1,
+       "gapMm": 0.77
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 456,
+       "cm2": 1212,
+       "gapMm": 1.14
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 384,
+       "cm2": 439,
+       "gapMm": 0.8
+      },
+      "car-lamp|car-trim same": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 0.05
+      }
+     }
+    },
+    "lod1": {
+     "tris": 30347,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 76,
+       "cm2": 201,
+       "gapMm": 0.6
+      },
+      "car-paint|car-trim same": {
+       "tris": 37,
+       "cm2": 2252,
+       "gapMm": 1.04
+      },
+      "car-lamp|car-paint same": {
+       "tris": 1,
+       "cm2": 12,
+       "gapMm": 1.84
+      },
+      "car-paint|car-paint opp": {
+       "tris": 26,
+       "cm2": 32,
+       "gapMm": 0.32
+      },
+      "car-glass|car-paint opp": {
+       "tris": 28,
+       "cm2": 10,
+       "gapMm": 1.48
+      },
+      "car-paint|car-trim opp": {
+       "tris": 9,
+       "cm2": 56,
+       "gapMm": 1.38
+      },
+      "car-glass|car-paint same": {
+       "tris": 10,
+       "cm2": 1,
+       "gapMm": 1.77
+      },
+      "car-trim|car-trim same": {
+       "tris": 253,
+       "cm2": 239,
+       "gapMm": 0.52
+      },
+      "car-trim|car-trim opp": {
+       "tris": 149,
+       "cm2": 528,
+       "gapMm": 1.05
+      },
+      "car-glass|car-trim same": {
+       "tris": 14,
+       "cm2": 7,
+       "gapMm": 1.9
+      },
+      "car-glass|car-trim opp": {
+       "tris": 9,
+       "cm2": 15,
+       "gapMm": 0.69
+      },
+      "car-glass|car-glass same": {
+       "tris": 130,
+       "cm2": 26,
+       "gapMm": 0.12
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 23,
+       "cm2": 47,
+       "gapMm": 1.46
+      },
+      "car-glass|car-lamp same": {
+       "tris": 62,
+       "cm2": 30,
+       "gapMm": 1.31
+      },
+      "car-glass|car-glass opp": {
+       "tris": 9,
+       "cm2": 1,
+       "gapMm": 0.77
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 88,
+       "cm2": 327,
+       "gapMm": 0.62
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 71,
+       "cm2": 179,
+       "gapMm": 0.86
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 2,
+       "cm2": 19,
+       "gapMm": 0.55
+      },
+      "car-lamp|car-trim same": {
+       "tris": 1,
+       "cm2": 56,
+       "gapMm": 1.09
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "sedan10": {
+   "geo": {
+    "lod0": {
+     "tris": 71228,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 414,
+       "cm2": 183,
+       "gapMm": 0.05
+      },
+      "car-paint|car-trim same": {
+       "tris": 108,
+       "cm2": 256,
+       "gapMm": 1.28
+      },
+      "car-paint|car-trim opp": {
+       "tris": 3,
+       "cm2": 58,
+       "gapMm": 0.35
+      },
+      "car-lamp|car-paint same": {
+       "tris": 6,
+       "cm2": 3,
+       "gapMm": 1.38
+      },
+      "car-paint|car-paint opp": {
+       "tris": 5,
+       "cm2": 0,
+       "gapMm": 0.02
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 9,
+       "cm2": 4,
+       "gapMm": 1.37
+      },
+      "car-lamp|car-trim same": {
+       "tris": 2,
+       "cm2": 3,
+       "gapMm": 0.22
+      },
+      "car-trim|car-trim same": {
+       "tris": 815,
+       "cm2": 784,
+       "gapMm": 0.24
+      },
+      "car-trim|car-trim opp": {
+       "tris": 1981,
+       "cm2": 3137,
+       "gapMm": 0.86
+      },
+      "car-glass|car-trim same": {
+       "tris": 143,
+       "cm2": 159,
+       "gapMm": 2.04
+      },
+      "car-glass|car-trim opp": {
+       "tris": 111,
+       "cm2": 3477,
+       "gapMm": 1.85
+      },
+      "car-glass|car-glass same": {
+       "tris": 51,
+       "cm2": 2,
+       "gapMm": 0.04
+      },
+      "car-glass|car-glass opp": {
+       "tris": 6,
+       "cm2": 0,
+       "gapMm": 0.06
+      },
+      "car-glass|car-paint same": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 2.32
+      },
+      "car-glass|car-lamp same": {
+       "tris": 16,
+       "cm2": 4,
+       "gapMm": 2.06
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 1186,
+       "cm2": 1756,
+       "gapMm": 0.55
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 3,
+       "cm2": 0,
+       "gapMm": 1.18
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 1778,
+       "cm2": 341,
+       "gapMm": 0.75
+      }
+     }
+    },
+    "lod1": {
+     "tris": 22005,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 39,
+       "cm2": 47,
+       "gapMm": 0.06
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 2,
+       "cm2": 7,
+       "gapMm": 0.25
+      },
+      "car-paint|car-trim same": {
+       "tris": 74,
+       "cm2": 234,
+       "gapMm": 1.08
+      },
+      "car-paint|car-trim opp": {
+       "tris": 3,
+       "cm2": 58,
+       "gapMm": 0.35
+      },
+      "car-lamp|car-paint same": {
+       "tris": 6,
+       "cm2": 4,
+       "gapMm": 1.01
+      },
+      "car-paint|car-paint opp": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 0.33
+      },
+      "car-trim|car-trim same": {
+       "tris": 78,
+       "cm2": 187,
+       "gapMm": 0.92
+      },
+      "car-trim|car-trim opp": {
+       "tris": 683,
+       "cm2": 2494,
+       "gapMm": 0.73
+      },
+      "car-glass|car-trim same": {
+       "tris": 44,
+       "cm2": 61,
+       "gapMm": 2.11
+      },
+      "car-glass|car-trim opp": {
+       "tris": 46,
+       "cm2": 1844,
+       "gapMm": 2
+      },
+      "car-glass|car-glass same": {
+       "tris": 51,
+       "cm2": 2,
+       "gapMm": 0.04
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 0.21
+      },
+      "car-glass|car-glass opp": {
+       "tris": 6,
+       "cm2": 0,
+       "gapMm": 0.06
+      },
+      "car-glass|car-paint same": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 2.36
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 32,
+       "cm2": 124,
+       "gapMm": 1
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 74,
+       "cm2": 2795,
+       "gapMm": 0.85
+      },
+      "car-glass|car-lamp same": {
+       "tris": 2,
+       "cm2": 2,
+       "gapMm": 0.34
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "sedan2": {
+   "geo": {
+    "lod0": {
+     "tris": 92439,
+     "buckets": {
+      "car-lamp|car-paint opp": {
+       "tris": 53,
+       "cm2": 190,
+       "gapMm": 1.26
+      },
+      "car-glass|car-paint same": {
+       "tris": 196,
+       "cm2": 86,
+       "gapMm": 1.41
+      },
+      "car-lamp|car-paint same": {
+       "tris": 85,
+       "cm2": 8,
+       "gapMm": 1.4
+      },
+      "car-paint|car-paint same": {
+       "tris": 2015,
+       "cm2": 222,
+       "gapMm": 0.72
+      },
+      "car-paint|car-paint opp": {
+       "tris": 86,
+       "cm2": 10,
+       "gapMm": 1.32
+      },
+      "car-paint|car-trim same": {
+       "tris": 181,
+       "cm2": 91,
+       "gapMm": 0.64
+      },
+      "car-glass|car-paint opp": {
+       "tris": 140,
+       "cm2": 56,
+       "gapMm": 1.31
+      },
+      "car-trim|car-trim same": {
+       "tris": 553,
+       "cm2": 3176,
+       "gapMm": 0.85
+      },
+      "car-trim|car-trim opp": {
+       "tris": 972,
+       "cm2": 7137,
+       "gapMm": 1.16
+      },
+      "car-glass|car-trim same": {
+       "tris": 264,
+       "cm2": 9286,
+       "gapMm": 1.1
+      },
+      "car-glass|car-trim opp": {
+       "tris": 1,
+       "cm2": 1,
+       "gapMm": 1.44
+      },
+      "car-lamp|car-trim same": {
+       "tris": 13,
+       "cm2": 157,
+       "gapMm": 1.34
+      },
+      "car-glass|car-glass opp": {
+       "tris": 10,
+       "cm2": 3,
+       "gapMm": 0
+      },
+      "car-glass|car-glass same": {
+       "tris": 114,
+       "cm2": 121,
+       "gapMm": 0.12
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 4,
+       "cm2": 0,
+       "gapMm": 1.14
+      },
+      "car-glass|car-lamp same": {
+       "tris": 161,
+       "cm2": 260,
+       "gapMm": 1.64
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 712,
+       "cm2": 538,
+       "gapMm": 1.18
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 438,
+       "cm2": 249,
+       "gapMm": 0.31
+      }
+     }
+    },
+    "lod1": {
+     "tris": 24835,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 188,
+       "cm2": 90,
+       "gapMm": 1.35
+      },
+      "car-paint|car-paint opp": {
+       "tris": 54,
+       "cm2": 41,
+       "gapMm": 0.63
+      },
+      "car-glass|car-paint same": {
+       "tris": 74,
+       "cm2": 101,
+       "gapMm": 1.69
+      },
+      "car-lamp|car-paint same": {
+       "tris": 23,
+       "cm2": 821,
+       "gapMm": 1.37
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 11,
+       "cm2": 233,
+       "gapMm": 1.13
+      },
+      "car-paint|car-trim same": {
+       "tris": 22,
+       "cm2": 34,
+       "gapMm": 1.09
+      },
+      "car-glass|car-paint opp": {
+       "tris": 105,
+       "cm2": 49,
+       "gapMm": 1.2
+      },
+      "car-trim|car-trim same": {
+       "tris": 138,
+       "cm2": 1403,
+       "gapMm": 0.82
+      },
+      "car-trim|car-trim opp": {
+       "tris": 266,
+       "cm2": 983,
+       "gapMm": 0.59
+      },
+      "car-paint|car-trim opp": {
+       "tris": 3,
+       "cm2": 1,
+       "gapMm": 1.21
+      },
+      "car-glass|car-trim same": {
+       "tris": 68,
+       "cm2": 1635,
+       "gapMm": 1.4
+      },
+      "car-lamp|car-trim same": {
+       "tris": 10,
+       "cm2": 214,
+       "gapMm": 0.95
+      },
+      "car-glass|car-glass opp": {
+       "tris": 10,
+       "cm2": 3,
+       "gapMm": 0
+      },
+      "car-glass|car-glass same": {
+       "tris": 114,
+       "cm2": 121,
+       "gapMm": 0.12
+      },
+      "car-glass|car-lamp same": {
+       "tris": 14,
+       "cm2": 41,
+       "gapMm": 1.29
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 169,
+       "cm2": 467,
+       "gapMm": 1.04
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 276,
+       "cm2": 273,
+       "gapMm": 0.16
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "sedan3": {
+   "geo": {
+    "lod0": {
+     "tris": 78524,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 1236,
+       "cm2": 470,
+       "gapMm": 0.1
+      },
+      "car-paint|car-paint opp": {
+       "tris": 544,
+       "cm2": 508,
+       "gapMm": 0.26
+      },
+      "car-glass|car-paint opp": {
+       "tris": 98,
+       "cm2": 37,
+       "gapMm": 1.01
+      },
+      "car-paint|car-trim opp": {
+       "tris": 48,
+       "cm2": 102,
+       "gapMm": 0.73
+      },
+      "car-paint|car-trim same": {
+       "tris": 383,
+       "cm2": 318,
+       "gapMm": 0.97
+      },
+      "car-glass|car-paint same": {
+       "tris": 14,
+       "cm2": 7,
+       "gapMm": 1.56
+      },
+      "car-trim|car-trim same": {
+       "tris": 1959,
+       "cm2": 3147,
+       "gapMm": 0.44
+      },
+      "car-lamp|car-trim same": {
+       "tris": 171,
+       "cm2": 149,
+       "gapMm": 1.09
+      },
+      "car-trim|car-trim opp": {
+       "tris": 1403,
+       "cm2": 12886,
+       "gapMm": 1.39
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 128,
+       "cm2": 100,
+       "gapMm": 0.97
+      },
+      "car-glass|car-trim opp": {
+       "tris": 201,
+       "cm2": 333,
+       "gapMm": 0.78
+      },
+      "car-glass|car-trim same": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 0.89
+      },
+      "car-glass|car-glass same": {
+       "tris": 180,
+       "cm2": 70,
+       "gapMm": 0.02
+      },
+      "car-glass|car-glass opp": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 0.33
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 25,
+       "cm2": 1,
+       "gapMm": 0.14
+      },
+      "car-glass|car-lamp same": {
+       "tris": 5,
+       "cm2": 0,
+       "gapMm": 0.95
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 353,
+       "cm2": 261,
+       "gapMm": 0.77
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 567,
+       "cm2": 291,
+       "gapMm": 1.84
+      }
+     }
+    },
+    "lod1": {
+     "tris": 23512,
+     "buckets": {
+      "car-paint|car-paint opp": {
+       "tris": 252,
+       "cm2": 429,
+       "gapMm": 0.27
+      },
+      "car-paint|car-paint same": {
+       "tris": 94,
+       "cm2": 148,
+       "gapMm": 0.33
+      },
+      "car-paint|car-trim opp": {
+       "tris": 15,
+       "cm2": 101,
+       "gapMm": 0.86
+      },
+      "car-glass|car-paint opp": {
+       "tris": 98,
+       "cm2": 40,
+       "gapMm": 0.82
+      },
+      "car-paint|car-trim same": {
+       "tris": 30,
+       "cm2": 95,
+       "gapMm": 0.86
+      },
+      "car-lamp|car-paint same": {
+       "tris": 1,
+       "cm2": 7,
+       "gapMm": 1.3
+      },
+      "car-glass|car-paint same": {
+       "tris": 24,
+       "cm2": 14,
+       "gapMm": 1.62
+      },
+      "car-trim|car-trim same": {
+       "tris": 198,
+       "cm2": 2045,
+       "gapMm": 0.79
+      },
+      "car-trim|car-trim opp": {
+       "tris": 240,
+       "cm2": 4251,
+       "gapMm": 0.99
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 22,
+       "cm2": 50,
+       "gapMm": 0.65
+      },
+      "car-lamp|car-trim same": {
+       "tris": 36,
+       "cm2": 455,
+       "gapMm": 1.26
+      },
+      "car-glass|car-trim opp": {
+       "tris": 62,
+       "cm2": 68,
+       "gapMm": 1.05
+      },
+      "car-glass|car-glass same": {
+       "tris": 186,
+       "cm2": 70,
+       "gapMm": 0.03
+      },
+      "car-glass|car-glass opp": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 0.33
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 0.64
+      },
+      "car-glass|car-lamp same": {
+       "tris": 5,
+       "cm2": 21,
+       "gapMm": 0.53
+      },
+      "car-glass|car-trim same": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 0.4
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 34,
+       "cm2": 135,
+       "gapMm": 1.37
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 73,
+       "cm2": 141,
+       "gapMm": 0.54
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "sedan4": {
+   "geo": {
+    "lod0": {
+     "tris": 93071,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 1489,
+       "cm2": 530,
+       "gapMm": 0.09
+      },
+      "car-lamp|car-paint same": {
+       "tris": 184,
+       "cm2": 1308,
+       "gapMm": 0.98
+      },
+      "car-paint|car-trim opp": {
+       "tris": 84,
+       "cm2": 53,
+       "gapMm": 1.26
+      },
+      "car-paint|car-paint opp": {
+       "tris": 50,
+       "cm2": 68,
+       "gapMm": 0.94
+      },
+      "car-paint|car-trim same": {
+       "tris": 382,
+       "cm2": 402,
+       "gapMm": 1.49
+      },
+      "car-glass|car-paint same": {
+       "tris": 14,
+       "cm2": 3,
+       "gapMm": 0.3
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 148,
+       "cm2": 106,
+       "gapMm": 0.57
+      },
+      "car-glass|car-paint opp": {
+       "tris": 15,
+       "cm2": 2,
+       "gapMm": 0.18
+      },
+      "car-trim|car-trim opp": {
+       "tris": 1524,
+       "cm2": 11935,
+       "gapMm": 0.98
+      },
+      "car-trim|car-trim same": {
+       "tris": 654,
+       "cm2": 3892,
+       "gapMm": 0.9
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 175,
+       "cm2": 381,
+       "gapMm": 0.76
+      },
+      "car-lamp|car-trim same": {
+       "tris": 104,
+       "cm2": 407,
+       "gapMm": 1.07
+      },
+      "car-glass|car-trim opp": {
+       "tris": 88,
+       "cm2": 94,
+       "gapMm": 0.79
+      },
+      "car-glass|car-trim same": {
+       "tris": 781,
+       "cm2": 6627,
+       "gapMm": 1.67
+      },
+      "car-glass|car-glass same": {
+       "tris": 30,
+       "cm2": 20,
+       "gapMm": 0.11
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 43,
+       "cm2": 82,
+       "gapMm": 0.54
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 13,
+       "cm2": 55,
+       "gapMm": 0.68
+      }
+     }
+    },
+    "lod1": {
+     "tris": 23981,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 105,
+       "cm2": 404,
+       "gapMm": 0.26
+      },
+      "car-paint|car-paint opp": {
+       "tris": 35,
+       "cm2": 118,
+       "gapMm": 0.81
+      },
+      "car-lamp|car-paint same": {
+       "tris": 26,
+       "cm2": 1313,
+       "gapMm": 1.62
+      },
+      "car-paint|car-trim opp": {
+       "tris": 47,
+       "cm2": 422,
+       "gapMm": 0.8
+      },
+      "car-paint|car-trim same": {
+       "tris": 130,
+       "cm2": 291,
+       "gapMm": 1.65
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 1,
+       "cm2": 1,
+       "gapMm": 0.41
+      },
+      "car-glass|car-paint same": {
+       "tris": 11,
+       "cm2": 12,
+       "gapMm": 0.51
+      },
+      "car-glass|car-paint opp": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 1.39
+      },
+      "car-trim|car-trim same": {
+       "tris": 201,
+       "cm2": 1817,
+       "gapMm": 0.98
+      },
+      "car-trim|car-trim opp": {
+       "tris": 305,
+       "cm2": 2800,
+       "gapMm": 1.09
+      },
+      "car-lamp|car-trim same": {
+       "tris": 43,
+       "cm2": 574,
+       "gapMm": 1.14
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 19,
+       "cm2": 51,
+       "gapMm": 1.19
+      },
+      "car-glass|car-trim same": {
+       "tris": 67,
+       "cm2": 691,
+       "gapMm": 1.82
+      },
+      "car-glass|car-glass same": {
+       "tris": 29,
+       "cm2": 19,
+       "gapMm": 0.11
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 26,
+       "cm2": 247,
+       "gapMm": 0.93
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 26,
+       "cm2": 107,
+       "gapMm": 0.91
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "sedan5": {
+   "geo": {
+    "lod0": {
+     "tris": 79911,
+     "buckets": {
+      "car-lamp|car-paint opp": {
+       "tris": 59,
+       "cm2": 127,
+       "gapMm": 0.54
+      },
+      "car-paint|car-paint same": {
+       "tris": 547,
+       "cm2": 243,
+       "gapMm": 0.12
+      },
+      "car-lamp|car-paint same": {
+       "tris": 114,
+       "cm2": 102,
+       "gapMm": 1.29
+      },
+      "car-glass|car-paint same": {
+       "tris": 166,
+       "cm2": 219,
+       "gapMm": 1.33
+      },
+      "car-paint|car-paint opp": {
+       "tris": 82,
+       "cm2": 214,
+       "gapMm": 1.12
+      },
+      "car-paint|car-trim opp": {
+       "tris": 64,
+       "cm2": 436,
+       "gapMm": 1.6
+      },
+      "car-paint|car-trim same": {
+       "tris": 101,
+       "cm2": 237,
+       "gapMm": 1.31
+      },
+      "car-trim|car-trim same": {
+       "tris": 688,
+       "cm2": 755,
+       "gapMm": 1.01
+      },
+      "car-trim|car-trim opp": {
+       "tris": 873,
+       "cm2": 5496,
+       "gapMm": 0.9
+      },
+      "car-glass|car-trim same": {
+       "tris": 60,
+       "cm2": 58,
+       "gapMm": 1.6
+      },
+      "car-lamp|car-trim same": {
+       "tris": 6,
+       "cm2": 3,
+       "gapMm": 0.85
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 64,
+       "cm2": 51,
+       "gapMm": 0.49
+      },
+      "car-glass|car-lamp same": {
+       "tris": 40,
+       "cm2": 22,
+       "gapMm": 1.11
+      },
+      "car-glass|car-glass same": {
+       "tris": 8,
+       "cm2": 6,
+       "gapMm": 0.07
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 58,
+       "cm2": 25,
+       "gapMm": 0.91
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 12,
+       "cm2": 6,
+       "gapMm": 1.11
+      }
+     }
+    },
+    "lod1": {
+     "tris": 22283,
+     "buckets": {
+      "car-lamp|car-paint opp": {
+       "tris": 34,
+       "cm2": 195,
+       "gapMm": 1.25
+      },
+      "car-paint|car-paint same": {
+       "tris": 95,
+       "cm2": 164,
+       "gapMm": 0.58
+      },
+      "car-lamp|car-paint same": {
+       "tris": 19,
+       "cm2": 38,
+       "gapMm": 1.4
+      },
+      "car-paint|car-paint opp": {
+       "tris": 66,
+       "cm2": 256,
+       "gapMm": 1.27
+      },
+      "car-glass|car-paint same": {
+       "tris": 75,
+       "cm2": 293,
+       "gapMm": 1.59
+      },
+      "car-paint|car-trim opp": {
+       "tris": 51,
+       "cm2": 755,
+       "gapMm": 1.63
+      },
+      "car-paint|car-trim same": {
+       "tris": 52,
+       "cm2": 179,
+       "gapMm": 1.19
+      },
+      "car-trim|car-trim same": {
+       "tris": 129,
+       "cm2": 367,
+       "gapMm": 1.21
+      },
+      "car-trim|car-trim opp": {
+       "tris": 121,
+       "cm2": 920,
+       "gapMm": 1.21
+      },
+      "car-lamp|car-trim same": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 0.7
+      },
+      "car-glass|car-trim same": {
+       "tris": 5,
+       "cm2": 19,
+       "gapMm": 0.17
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 12,
+       "cm2": 35,
+       "gapMm": 0.71
+      },
+      "car-glass|car-lamp same": {
+       "tris": 28,
+       "cm2": 31,
+       "gapMm": 1.28
+      },
+      "car-glass|car-glass same": {
+       "tris": 8,
+       "cm2": 6,
+       "gapMm": 0.07
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 16,
+       "cm2": 33,
+       "gapMm": 1.03
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 11,
+       "cm2": 15,
+       "gapMm": 0.43
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "sedan6": {
+   "geo": {
+    "lod0": {
+     "tris": 83813,
+     "buckets": {
+      "car-paint|car-trim same": {
+       "tris": 227,
+       "cm2": 324,
+       "gapMm": 1.18
+      },
+      "car-paint|car-paint same": {
+       "tris": 1164,
+       "cm2": 309,
+       "gapMm": 0.09
+      },
+      "car-paint|car-paint opp": {
+       "tris": 185,
+       "cm2": 92,
+       "gapMm": 1.27
+      },
+      "car-glass|car-paint same": {
+       "tris": 49,
+       "cm2": 76,
+       "gapMm": 1.45
+      },
+      "car-paint|car-trim opp": {
+       "tris": 41,
+       "cm2": 150,
+       "gapMm": 1.02
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 57,
+       "cm2": 62,
+       "gapMm": 0.86
+      },
+      "car-lamp|car-paint same": {
+       "tris": 20,
+       "cm2": 12,
+       "gapMm": 1.08
+      },
+      "car-glass|car-paint opp": {
+       "tris": 280,
+       "cm2": 180,
+       "gapMm": 0.61
+      },
+      "car-trim|car-trim same": {
+       "tris": 496,
+       "cm2": 2848,
+       "gapMm": 0.98
+      },
+      "car-trim|car-trim opp": {
+       "tris": 1125,
+       "cm2": 25531,
+       "gapMm": 1.05
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 7,
+       "cm2": 103,
+       "gapMm": 0.96
+      },
+      "car-glass|car-trim same": {
+       "tris": 14,
+       "cm2": 134,
+       "gapMm": 1.75
+      },
+      "car-lamp|car-trim same": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 0.09
+      },
+      "car-glass|car-trim opp": {
+       "tris": 15,
+       "cm2": 32,
+       "gapMm": 1.78
+      },
+      "car-glass|car-glass opp": {
+       "tris": 134,
+       "cm2": 532,
+       "gapMm": 0.23
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 16,
+       "cm2": 29,
+       "gapMm": 1.24
+      },
+      "car-glass|car-glass same": {
+       "tris": 58,
+       "cm2": 19,
+       "gapMm": 0.09
+      },
+      "car-glass|car-lamp same": {
+       "tris": 218,
+       "cm2": 208,
+       "gapMm": 1.28
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 252,
+       "cm2": 1564,
+       "gapMm": 0.96
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 107,
+       "cm2": 453,
+       "gapMm": 1.12
+      }
+     }
+    },
+    "lod1": {
+     "tris": 25502,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 102,
+       "cm2": 196,
+       "gapMm": 0.25
+      },
+      "car-paint|car-paint opp": {
+       "tris": 48,
+       "cm2": 93,
+       "gapMm": 1.06
+      },
+      "car-glass|car-paint same": {
+       "tris": 19,
+       "cm2": 24,
+       "gapMm": 0.99
+      },
+      "car-paint|car-trim same": {
+       "tris": 71,
+       "cm2": 239,
+       "gapMm": 1.01
+      },
+      "car-paint|car-trim opp": {
+       "tris": 27,
+       "cm2": 154,
+       "gapMm": 1.21
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 4,
+       "cm2": 31,
+       "gapMm": 1.85
+      },
+      "car-glass|car-paint opp": {
+       "tris": 178,
+       "cm2": 176,
+       "gapMm": 0.57
+      },
+      "car-trim|car-trim same": {
+       "tris": 141,
+       "cm2": 1325,
+       "gapMm": 0.84
+      },
+      "car-trim|car-trim opp": {
+       "tris": 535,
+       "cm2": 15084,
+       "gapMm": 1.21
+      },
+      "car-glass|car-trim same": {
+       "tris": 9,
+       "cm2": 61,
+       "gapMm": 1.43
+      },
+      "car-lamp|car-trim same": {
+       "tris": 3,
+       "cm2": 41,
+       "gapMm": 1.29
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 9,
+       "cm2": 117,
+       "gapMm": 0.79
+      },
+      "car-glass|car-glass opp": {
+       "tris": 138,
+       "cm2": 547,
+       "gapMm": 0.23
+      },
+      "car-glass|car-glass same": {
+       "tris": 58,
+       "cm2": 19,
+       "gapMm": 0.09
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 3,
+       "cm2": 2,
+       "gapMm": 1.86
+      },
+      "car-glass|car-trim opp": {
+       "tris": 8,
+       "cm2": 23,
+       "gapMm": 1.4
+      },
+      "car-glass|car-lamp same": {
+       "tris": 5,
+       "cm2": 2,
+       "gapMm": 0.48
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 148,
+       "cm2": 1794,
+       "gapMm": 0.9
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 73,
+       "cm2": 86,
+       "gapMm": 0.69
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "sedan7": {
+   "geo": {
+    "lod0": {
+     "tris": 94295,
+     "buckets": {
+      "car-paint|car-trim same": {
+       "tris": 74,
+       "cm2": 81,
+       "gapMm": 1.09
+      },
+      "car-paint|car-paint opp": {
+       "tris": 149,
+       "cm2": 356,
+       "gapMm": 0.82
+      },
+      "car-paint|car-paint same": {
+       "tris": 1674,
+       "cm2": 436,
+       "gapMm": 0.14
+      },
+      "car-glass|car-paint opp": {
+       "tris": 178,
+       "cm2": 107,
+       "gapMm": 0.66
+      },
+      "car-paint|car-trim opp": {
+       "tris": 26,
+       "cm2": 103,
+       "gapMm": 0.78
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 216,
+       "cm2": 719,
+       "gapMm": 0.66
+      },
+      "car-lamp|car-paint same": {
+       "tris": 39,
+       "cm2": 14,
+       "gapMm": 0.89
+      },
+      "car-glass|car-paint same": {
+       "tris": 36,
+       "cm2": 5,
+       "gapMm": 0.17
+      },
+      "car-trim|car-trim same": {
+       "tris": 654,
+       "cm2": 4802,
+       "gapMm": 1.01
+      },
+      "car-lamp|car-trim same": {
+       "tris": 10,
+       "cm2": 85,
+       "gapMm": 1.62
+      },
+      "car-trim|car-trim opp": {
+       "tris": 1131,
+       "cm2": 17813,
+       "gapMm": 1.16
+      },
+      "car-glass|car-trim opp": {
+       "tris": 80,
+       "cm2": 76,
+       "gapMm": 0.65
+      },
+      "car-glass|car-trim same": {
+       "tris": 18,
+       "cm2": 11,
+       "gapMm": 2.2
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 38,
+       "cm2": 80,
+       "gapMm": 0.47
+      },
+      "car-glass|car-glass same": {
+       "tris": 591,
+       "cm2": 132,
+       "gapMm": 0.05
+      },
+      "car-glass|car-glass opp": {
+       "tris": 45,
+       "cm2": 3,
+       "gapMm": 0.15
+      },
+      "car-glass|car-lamp same": {
+       "tris": 164,
+       "cm2": 5,
+       "gapMm": 0.46
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 241,
+       "cm2": 29,
+       "gapMm": 1.61
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 285,
+       "cm2": 1539,
+       "gapMm": 1.04
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 369,
+       "cm2": 2096,
+       "gapMm": 0.98
+      }
+     }
+    },
+    "lod1": {
+     "tris": 26254,
+     "buckets": {
+      "car-paint|car-paint opp": {
+       "tris": 48,
+       "cm2": 83,
+       "gapMm": 0.63
+      },
+      "car-paint|car-trim same": {
+       "tris": 18,
+       "cm2": 44,
+       "gapMm": 1.11
+      },
+      "car-paint|car-paint same": {
+       "tris": 126,
+       "cm2": 286,
+       "gapMm": 0.46
+      },
+      "car-glass|car-paint opp": {
+       "tris": 174,
+       "cm2": 136,
+       "gapMm": 0.78
+      },
+      "car-paint|car-trim opp": {
+       "tris": 23,
+       "cm2": 194,
+       "gapMm": 0.46
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 39,
+       "cm2": 252,
+       "gapMm": 0.94
+      },
+      "car-lamp|car-paint same": {
+       "tris": 11,
+       "cm2": 45,
+       "gapMm": 1.35
+      },
+      "car-trim|car-trim same": {
+       "tris": 241,
+       "cm2": 3380,
+       "gapMm": 1.39
+      },
+      "car-lamp|car-trim same": {
+       "tris": 7,
+       "cm2": 93,
+       "gapMm": 1.76
+      },
+      "car-trim|car-trim opp": {
+       "tris": 250,
+       "cm2": 5567,
+       "gapMm": 1.18
+      },
+      "car-glass|car-trim opp": {
+       "tris": 30,
+       "cm2": 39,
+       "gapMm": 0.54
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 14,
+       "cm2": 73,
+       "gapMm": 1.19
+      },
+      "car-glass|car-glass same": {
+       "tris": 595,
+       "cm2": 131,
+       "gapMm": 0.05
+      },
+      "car-glass|car-paint same": {
+       "tris": 40,
+       "cm2": 4,
+       "gapMm": 0.42
+      },
+      "car-glass|car-glass opp": {
+       "tris": 47,
+       "cm2": 3,
+       "gapMm": 0.16
+      },
+      "car-glass|car-lamp same": {
+       "tris": 182,
+       "cm2": 19,
+       "gapMm": 1.22
+      },
+      "car-glass|car-trim same": {
+       "tris": 1,
+       "cm2": 8,
+       "gapMm": 0.4
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 120,
+       "cm2": 9,
+       "gapMm": 0.97
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 83,
+       "cm2": 2040,
+       "gapMm": 1.12
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 169,
+       "cm2": 1740,
+       "gapMm": 1.12
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "sedan8": {
+   "geo": {
+    "lod0": {
+     "tris": 82475,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 598,
+       "cm2": 121,
+       "gapMm": 0.11
+      },
+      "car-paint|car-paint opp": {
+       "tris": 96,
+       "cm2": 10,
+       "gapMm": 0.56
+      },
+      "car-paint|car-trim opp": {
+       "tris": 14,
+       "cm2": 26,
+       "gapMm": 1.08
+      },
+      "car-paint|car-trim same": {
+       "tris": 253,
+       "cm2": 350,
+       "gapMm": 1.33
+      },
+      "car-lamp|car-paint same": {
+       "tris": 20,
+       "cm2": 9,
+       "gapMm": 0.62
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 10,
+       "cm2": 11,
+       "gapMm": 1.83
+      },
+      "car-glass|car-paint opp": {
+       "tris": 59,
+       "cm2": 63,
+       "gapMm": 1.94
+      },
+      "car-trim|car-trim same": {
+       "tris": 1437,
+       "cm2": 7554,
+       "gapMm": 0.58
+      },
+      "car-trim|car-trim opp": {
+       "tris": 739,
+       "cm2": 2127,
+       "gapMm": 0.68
+      },
+      "car-glass|car-trim same": {
+       "tris": 112,
+       "cm2": 217,
+       "gapMm": 1.28
+      },
+      "car-glass|car-trim opp": {
+       "tris": 6,
+       "cm2": 4,
+       "gapMm": 1.02
+      },
+      "car-lamp|car-trim same": {
+       "tris": 12,
+       "cm2": 3,
+       "gapMm": 1.33
+      },
+      "car-glass|car-glass same": {
+       "tris": 64,
+       "cm2": 46,
+       "gapMm": 0.07
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 5,
+       "cm2": 3,
+       "gapMm": 2.11
+      },
+      "car-glass|car-lamp same": {
+       "tris": 6,
+       "cm2": 4,
+       "gapMm": 1.9
+      },
+      "car-glass|car-paint same": {
+       "tris": 1,
+       "cm2": 1,
+       "gapMm": 2.13
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 149,
+       "cm2": 501,
+       "gapMm": 0.67
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 79,
+       "cm2": 397,
+       "gapMm": 0.95
+      }
+     }
+    },
+    "lod1": {
+     "tris": 23855,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 97,
+       "cm2": 85,
+       "gapMm": 0.23
+      },
+      "car-paint|car-trim opp": {
+       "tris": 7,
+       "cm2": 17,
+       "gapMm": 1.12
+      },
+      "car-paint|car-paint opp": {
+       "tris": 50,
+       "cm2": 104,
+       "gapMm": 0.43
+      },
+      "car-paint|car-trim same": {
+       "tris": 66,
+       "cm2": 356,
+       "gapMm": 1.32
+      },
+      "car-lamp|car-paint same": {
+       "tris": 15,
+       "cm2": 42,
+       "gapMm": 1.28
+      },
+      "car-glass|car-paint opp": {
+       "tris": 24,
+       "cm2": 44,
+       "gapMm": 1.52
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 6,
+       "cm2": 7,
+       "gapMm": 2
+      },
+      "car-trim|car-trim same": {
+       "tris": 373,
+       "cm2": 3851,
+       "gapMm": 0.64
+      },
+      "car-trim|car-trim opp": {
+       "tris": 134,
+       "cm2": 763,
+       "gapMm": 0.84
+      },
+      "car-glass|car-trim same": {
+       "tris": 13,
+       "cm2": 9,
+       "gapMm": 0.85
+      },
+      "car-lamp|car-trim same": {
+       "tris": 1,
+       "cm2": 1,
+       "gapMm": 0.42
+      },
+      "car-glass|car-glass same": {
+       "tris": 63,
+       "cm2": 46,
+       "gapMm": 0.07
+      },
+      "car-glass|car-paint same": {
+       "tris": 5,
+       "cm2": 3,
+       "gapMm": 1.88
+      },
+      "car-glass|car-lamp same": {
+       "tris": 15,
+       "cm2": 19,
+       "gapMm": 1.55
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 95,
+       "cm2": 333,
+       "gapMm": 0.52
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 43,
+       "cm2": 131,
+       "gapMm": 0.59
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "sedan9": {
+   "geo": {
+    "lod0": {
+     "tris": 79746,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 1183,
+       "cm2": 358,
+       "gapMm": 0.36
+      },
+      "car-paint|car-trim same": {
+       "tris": 102,
+       "cm2": 71,
+       "gapMm": 0.33
+      },
+      "car-paint|car-paint opp": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 0
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 8,
+       "cm2": 21,
+       "gapMm": 1.29
+      },
+      "car-trim|car-trim same": {
+       "tris": 1976,
+       "cm2": 10286,
+       "gapMm": 0.9
+      },
+      "car-trim|car-trim opp": {
+       "tris": 1048,
+       "cm2": 10108,
+       "gapMm": 0.93
+      },
+      "car-paint|car-trim opp": {
+       "tris": 2,
+       "cm2": 2,
+       "gapMm": 0.22
+      },
+      "car-glass|car-trim same": {
+       "tris": 430,
+       "cm2": 3273,
+       "gapMm": 0.98
+      },
+      "car-lamp|car-trim same": {
+       "tris": 13,
+       "cm2": 20,
+       "gapMm": 0.79
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 8,
+       "cm2": 5,
+       "gapMm": 0.85
+      },
+      "car-glass|car-trim opp": {
+       "tris": 4,
+       "cm2": 1,
+       "gapMm": 0.82
+      },
+      "car-glass|car-glass same": {
+       "tris": 43,
+       "cm2": 7,
+       "gapMm": 0.03
+      },
+      "car-glass|car-lamp same": {
+       "tris": 295,
+       "cm2": 994,
+       "gapMm": 0.9
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 25,
+       "cm2": 6,
+       "gapMm": 2.09
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 202,
+       "cm2": 181,
+       "gapMm": 0.69
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 401,
+       "cm2": 1272,
+       "gapMm": 1.36
+      },
+      "car-lamp|car-paint same": {
+       "tris": 4,
+       "cm2": 15,
+       "gapMm": 0.67
+      }
+     }
+    },
+    "lod1": {
+     "tris": 23225,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 211,
+       "cm2": 162,
+       "gapMm": 1.05
+      },
+      "car-paint|car-paint opp": {
+       "tris": 5,
+       "cm2": 4,
+       "gapMm": 0.33
+      },
+      "car-paint|car-trim same": {
+       "tris": 29,
+       "cm2": 25,
+       "gapMm": 0.98
+      },
+      "car-trim|car-trim same": {
+       "tris": 279,
+       "cm2": 10490,
+       "gapMm": 1.06
+      },
+      "car-trim|car-trim opp": {
+       "tris": 130,
+       "cm2": 3125,
+       "gapMm": 1.02
+      },
+      "car-glass|car-trim same": {
+       "tris": 78,
+       "cm2": 803,
+       "gapMm": 1.34
+      },
+      "car-lamp|car-trim same": {
+       "tris": 12,
+       "cm2": 82,
+       "gapMm": 1.16
+      },
+      "car-glass|car-lamp same": {
+       "tris": 135,
+       "cm2": 648,
+       "gapMm": 1.4
+      },
+      "car-glass|car-glass same": {
+       "tris": 56,
+       "cm2": 9,
+       "gapMm": 0.03
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 30,
+       "cm2": 6,
+       "gapMm": 1.93
+      },
+      "car-glass|car-trim opp": {
+       "tris": 2,
+       "cm2": 2,
+       "gapMm": 2.25
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 31,
+       "cm2": 45,
+       "gapMm": 0.78
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 4,
+       "cm2": 143,
+       "gapMm": 1.35
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 99,
+       "cm2": 867,
+       "gapMm": 0.73
+      },
+      "car-lamp|car-paint same": {
+       "tris": 4,
+       "cm2": 15,
+       "gapMm": 1
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "super3": {
+   "geo": {
+    "lod0": {
+     "tris": 57358,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 641,
+       "cm2": 116,
+       "gapMm": 0.44
+      },
+      "car-paint|car-trim opp": {
+       "tris": 10,
+       "cm2": 8,
+       "gapMm": 1.4
+      },
+      "car-paint|car-trim same": {
+       "tris": 73,
+       "cm2": 101,
+       "gapMm": 0.4
+      },
+      "car-paint|car-paint opp": {
+       "tris": 2,
+       "cm2": 3,
+       "gapMm": 0.6
+      },
+      "car-trim|car-trim opp": {
+       "tris": 801,
+       "cm2": 10787,
+       "gapMm": 1.25
+      },
+      "car-trim|car-trim same": {
+       "tris": 884,
+       "cm2": 9669,
+       "gapMm": 0.88
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 12,
+       "cm2": 20,
+       "gapMm": 1.33
+      },
+      "car-glass|car-trim same": {
+       "tris": 29,
+       "cm2": 47,
+       "gapMm": 1.19
+      },
+      "car-glass|car-glass same": {
+       "tris": 8,
+       "cm2": 21,
+       "gapMm": 0.1
+      },
+      "car-glass|car-trim opp": {
+       "tris": 38,
+       "cm2": 31,
+       "gapMm": 0.14
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 29,
+       "cm2": 2,
+       "gapMm": 0.3
+      },
+      "car-lamp|car-trim same": {
+       "tris": 4,
+       "cm2": 0,
+       "gapMm": 0.31
+      }
+     }
+    },
+    "lod1": {
+     "tris": 21074,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 403,
+       "cm2": 130,
+       "gapMm": 0.53
+      },
+      "car-paint|car-trim same": {
+       "tris": 48,
+       "cm2": 137,
+       "gapMm": 0.72
+      },
+      "car-paint|car-trim opp": {
+       "tris": 10,
+       "cm2": 11,
+       "gapMm": 1.28
+      },
+      "car-paint|car-paint opp": {
+       "tris": 2,
+       "cm2": 3,
+       "gapMm": 0.6
+      },
+      "car-trim|car-trim opp": {
+       "tris": 344,
+       "cm2": 8420,
+       "gapMm": 1.11
+      },
+      "car-trim|car-trim same": {
+       "tris": 144,
+       "cm2": 5050,
+       "gapMm": 0.9
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 10,
+       "cm2": 16,
+       "gapMm": 1.31
+      },
+      "car-glass|car-trim same": {
+       "tris": 10,
+       "cm2": 16,
+       "gapMm": 1.21
+      },
+      "car-glass|car-glass same": {
+       "tris": 10,
+       "cm2": 25,
+       "gapMm": 0.34
+      },
+      "car-glass|car-trim opp": {
+       "tris": 37,
+       "cm2": 31,
+       "gapMm": 0.15
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 22,
+       "cm2": 2,
+       "gapMm": 0.34
+      },
+      "car-lamp|car-trim same": {
+       "tris": 5,
+       "cm2": 0,
+       "gapMm": 0.19
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "super4": {
+   "geo": {
+    "lod0": {
+     "tris": 81731,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 300,
+       "cm2": 139,
+       "gapMm": 0.21
+      },
+      "car-paint|car-trim same": {
+       "tris": 41,
+       "cm2": 39,
+       "gapMm": 0.71
+      },
+      "car-glass|car-paint same": {
+       "tris": 52,
+       "cm2": 229,
+       "gapMm": 0.78
+      },
+      "car-paint|car-paint opp": {
+       "tris": 20,
+       "cm2": 16,
+       "gapMm": 0.73
+      },
+      "car-glass|car-paint opp": {
+       "tris": 62,
+       "cm2": 54,
+       "gapMm": 0.25
+      },
+      "car-paint|car-trim opp": {
+       "tris": 10,
+       "cm2": 14,
+       "gapMm": 0.36
+      },
+      "car-trim|car-trim opp": {
+       "tris": 455,
+       "cm2": 4250,
+       "gapMm": 1.26
+      },
+      "car-trim|car-trim same": {
+       "tris": 2037,
+       "cm2": 4014,
+       "gapMm": 0.5
+      },
+      "car-glass|car-trim opp": {
+       "tris": 18,
+       "cm2": 31,
+       "gapMm": 1.43
+      },
+      "car-glass|car-trim same": {
+       "tris": 236,
+       "cm2": 679,
+       "gapMm": 0.81
+      },
+      "car-glass|car-glass same": {
+       "tris": 14,
+       "cm2": 14,
+       "gapMm": 0.11
+      },
+      "car-glass|car-lamp same": {
+       "tris": 37,
+       "cm2": 156,
+       "gapMm": 1.92
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 2,
+       "cm2": 2,
+       "gapMm": 2.46
+      },
+      "car-lamp|car-trim same": {
+       "tris": 12,
+       "cm2": 24,
+       "gapMm": 1.28
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 11,
+       "cm2": 14,
+       "gapMm": 1.32
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 50,
+       "cm2": 196,
+       "gapMm": 1.33
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 2,
+       "cm2": 3,
+       "gapMm": 2.01
+      }
+     }
+    },
+    "lod1": {
+     "tris": 22005,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 83,
+       "cm2": 136,
+       "gapMm": 0.24
+      },
+      "car-glass|car-paint same": {
+       "tris": 20,
+       "cm2": 225,
+       "gapMm": 1.07
+      },
+      "car-paint|car-paint opp": {
+       "tris": 31,
+       "cm2": 69,
+       "gapMm": 0.44
+      },
+      "car-paint|car-trim same": {
+       "tris": 37,
+       "cm2": 1248,
+       "gapMm": 1.02
+      },
+      "car-paint|car-trim opp": {
+       "tris": 6,
+       "cm2": 18,
+       "gapMm": 0.5
+      },
+      "car-trim|car-trim opp": {
+       "tris": 227,
+       "cm2": 5159,
+       "gapMm": 1.05
+      },
+      "car-trim|car-trim same": {
+       "tris": 484,
+       "cm2": 1537,
+       "gapMm": 0.87
+      },
+      "car-glass|car-trim opp": {
+       "tris": 4,
+       "cm2": 7,
+       "gapMm": 1.73
+      },
+      "car-glass|car-trim same": {
+       "tris": 84,
+       "cm2": 217,
+       "gapMm": 1.24
+      },
+      "car-glass|car-glass same": {
+       "tris": 15,
+       "cm2": 14,
+       "gapMm": 0.1
+      },
+      "car-glass|car-lamp same": {
+       "tris": 38,
+       "cm2": 157,
+       "gapMm": 1.93
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 1,
+       "cm2": 1,
+       "gapMm": 2.48
+      },
+      "car-glass|car-paint opp": {
+       "tris": 1,
+       "cm2": 1,
+       "gapMm": 0.67
+      },
+      "car-lamp|car-trim same": {
+       "tris": 11,
+       "cm2": 13,
+       "gapMm": 1.32
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 11,
+       "cm2": 14,
+       "gapMm": 1.32
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 50,
+       "cm2": 196,
+       "gapMm": 1.33
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 2,
+       "cm2": 3,
+       "gapMm": 2.06
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "super5": {
+   "geo": {
+    "lod0": {
+     "tris": 79813,
+     "buckets": {
+      "car-lamp|car-paint same": {
+       "tris": 31,
+       "cm2": 27,
+       "gapMm": 0.42
+      },
+      "car-glass|car-paint same": {
+       "tris": 31,
+       "cm2": 33,
+       "gapMm": 0.49
+      },
+      "car-paint|car-paint same": {
+       "tris": 506,
+       "cm2": 1360,
+       "gapMm": 0.42
+      },
+      "car-paint|car-paint opp": {
+       "tris": 2944,
+       "cm2": 5873,
+       "gapMm": 1.19
+      },
+      "car-paint|car-trim opp": {
+       "tris": 357,
+       "cm2": 1105,
+       "gapMm": 1.49
+      },
+      "car-paint|car-trim same": {
+       "tris": 244,
+       "cm2": 827,
+       "gapMm": 0.56
+      },
+      "car-glass|car-paint opp": {
+       "tris": 4,
+       "cm2": 4,
+       "gapMm": 1.7
+      },
+      "car-trim|car-trim same": {
+       "tris": 2114,
+       "cm2": 8468,
+       "gapMm": 0.87
+      },
+      "car-trim|car-trim opp": {
+       "tris": 3253,
+       "cm2": 4860,
+       "gapMm": 1.05
+      },
+      "car-glass|car-trim opp": {
+       "tris": 3,
+       "cm2": 6,
+       "gapMm": 0.86
+      },
+      "car-lamp|car-trim same": {
+       "tris": 42,
+       "cm2": 116,
+       "gapMm": 1.1
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 3,
+       "cm2": 2,
+       "gapMm": 0.93
+      },
+      "car-glass|car-trim same": {
+       "tris": 30,
+       "cm2": 89,
+       "gapMm": 2.29
+      },
+      "car-glass|car-lamp same": {
+       "tris": 2,
+       "cm2": 1,
+       "gapMm": 0.53
+      },
+      "car-glass|car-glass same": {
+       "tris": 4,
+       "cm2": 4,
+       "gapMm": 0.05
+      },
+      "car-glass|car-glass opp": {
+       "tris": 22,
+       "cm2": 1175,
+       "gapMm": 1.38
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 2,
+       "cm2": 8,
+       "gapMm": 2.47
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 65,
+       "cm2": 113,
+       "gapMm": 1.07
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 585,
+       "cm2": 825,
+       "gapMm": 1.03
+      }
+     }
+    },
+    "lod1": {
+     "tris": 9978,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 28,
+       "cm2": 67,
+       "gapMm": 0.4
+      },
+      "car-paint|car-paint opp": {
+       "tris": 287,
+       "cm2": 6133,
+       "gapMm": 0.88
+      },
+      "car-paint|car-trim opp": {
+       "tris": 60,
+       "cm2": 614,
+       "gapMm": 0.93
+      },
+      "car-paint|car-trim same": {
+       "tris": 41,
+       "cm2": 290,
+       "gapMm": 0.74
+      },
+      "car-glass|car-paint same": {
+       "tris": 4,
+       "cm2": 85,
+       "gapMm": 1.29
+      },
+      "car-trim|car-trim opp": {
+       "tris": 208,
+       "cm2": 2506,
+       "gapMm": 0.98
+      },
+      "car-trim|car-trim same": {
+       "tris": 114,
+       "cm2": 4874,
+       "gapMm": 0.92
+      },
+      "car-lamp|car-trim same": {
+       "tris": 97,
+       "cm2": 1280,
+       "gapMm": 0.73
+      },
+      "car-glass|car-trim opp": {
+       "tris": 6,
+       "cm2": 4,
+       "gapMm": 0.25
+      },
+      "car-glass|car-glass same": {
+       "tris": 4,
+       "cm2": 42,
+       "gapMm": 0.42
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 2,
+       "cm2": 18,
+       "gapMm": 2.07
+      },
+      "car-glass|car-glass opp": {
+       "tris": 20,
+       "cm2": 5777,
+       "gapMm": 1.49
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 1,
+       "cm2": 2,
+       "gapMm": 0.04
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 29,
+       "cm2": 33,
+       "gapMm": 1.48
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 218,
+       "cm2": 1086,
+       "gapMm": 1.08
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "super6": {
+   "geo": {
+    "lod0": {
+     "tris": 79910,
+     "buckets": {
+      "car-paint|car-paint opp": {
+       "tris": 130,
+       "cm2": 394,
+       "gapMm": 0.36
+      },
+      "car-paint|car-paint same": {
+       "tris": 463,
+       "cm2": 243,
+       "gapMm": 0.5
+      },
+      "car-paint|car-trim same": {
+       "tris": 101,
+       "cm2": 157,
+       "gapMm": 0.7
+      },
+      "car-paint|car-trim opp": {
+       "tris": 58,
+       "cm2": 254,
+       "gapMm": 0.48
+      },
+      "car-lamp|car-paint same": {
+       "tris": 4,
+       "cm2": 9,
+       "gapMm": 1.43
+      },
+      "car-glass|car-paint opp": {
+       "tris": 6,
+       "cm2": 177,
+       "gapMm": 0.58
+      },
+      "car-trim|car-trim opp": {
+       "tris": 1734,
+       "cm2": 17085,
+       "gapMm": 0.91
+      },
+      "car-trim|car-trim same": {
+       "tris": 1501,
+       "cm2": 11375,
+       "gapMm": 0.86
+      },
+      "car-glass|car-lamp same": {
+       "tris": 278,
+       "cm2": 786,
+       "gapMm": 1.34
+      },
+      "car-glass|car-glass same": {
+       "tris": 34,
+       "cm2": 16,
+       "gapMm": 0.03
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 209,
+       "cm2": 2328,
+       "gapMm": 0.96
+      }
+     }
+    },
+    "lod1": {
+     "tris": 21678,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 129,
+       "cm2": 258,
+       "gapMm": 0.51
+      },
+      "car-paint|car-paint opp": {
+       "tris": 54,
+       "cm2": 162,
+       "gapMm": 0.59
+      },
+      "car-paint|car-trim opp": {
+       "tris": 24,
+       "cm2": 130,
+       "gapMm": 0.44
+      },
+      "car-paint|car-trim same": {
+       "tris": 24,
+       "cm2": 62,
+       "gapMm": 0.38
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 1,
+       "cm2": 1,
+       "gapMm": 0.31
+      },
+      "car-trim|car-trim opp": {
+       "tris": 572,
+       "cm2": 7627,
+       "gapMm": 0.92
+      },
+      "car-trim|car-trim same": {
+       "tris": 501,
+       "cm2": 9706,
+       "gapMm": 0.86
+      },
+      "car-glass|car-lamp same": {
+       "tris": 271,
+       "cm2": 783,
+       "gapMm": 1.35
+      },
+      "car-glass|car-trim opp": {
+       "tris": 8,
+       "cm2": 5,
+       "gapMm": 2.25
+      },
+      "car-glass|car-paint opp": {
+       "tris": 8,
+       "cm2": 1,
+       "gapMm": 2.07
+      },
+      "car-glass|car-glass same": {
+       "tris": 34,
+       "cm2": 16,
+       "gapMm": 0.03
+      },
+      "car-glass|car-trim same": {
+       "tris": 1,
+       "cm2": 21,
+       "gapMm": 1.96
+      },
+      "car-glass|car-paint same": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 0.98
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 209,
+       "cm2": 2328,
+       "gapMm": 0.96
+      },
+      "car-lamp|car-paint same": {
+       "tris": 4,
+       "cm2": 2,
+       "gapMm": 0.42
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "suv1": {
+   "geo": {
+    "lod0": {
+     "tris": 85368,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 2154,
+       "cm2": 2434,
+       "gapMm": 0.86
+      },
+      "car-paint|car-paint opp": {
+       "tris": 68,
+       "cm2": 47,
+       "gapMm": 0.29
+      },
+      "car-glass|car-paint same": {
+       "tris": 54,
+       "cm2": 295,
+       "gapMm": 0.51
+      },
+      "car-paint|car-trim opp": {
+       "tris": 12,
+       "cm2": 84,
+       "gapMm": 0.62
+      },
+      "car-paint|car-trim same": {
+       "tris": 239,
+       "cm2": 685,
+       "gapMm": 1.16
+      },
+      "car-lamp|car-paint same": {
+       "tris": 1,
+       "cm2": 1,
+       "gapMm": 0.78
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 1,
+       "cm2": 1,
+       "gapMm": 0.44
+      },
+      "car-trim|car-trim same": {
+       "tris": 2216,
+       "cm2": 12758,
+       "gapMm": 1.1
+      },
+      "car-trim|car-trim opp": {
+       "tris": 353,
+       "cm2": 5266,
+       "gapMm": 1.19
+      },
+      "car-glass|car-trim same": {
+       "tris": 1750,
+       "cm2": 3290,
+       "gapMm": 1.21
+      },
+      "car-glass|car-trim opp": {
+       "tris": 2,
+       "cm2": 1,
+       "gapMm": 1.51
+      },
+      "car-glass|car-glass same": {
+       "tris": 93,
+       "cm2": 395,
+       "gapMm": 0.08
+      },
+      "car-glass|car-lamp same": {
+       "tris": 81,
+       "cm2": 135,
+       "gapMm": 1.75
+      },
+      "car-glass|car-glass opp": {
+       "tris": 4,
+       "cm2": 0,
+       "gapMm": 0
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 112,
+       "cm2": 426,
+       "gapMm": 0.96
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 41,
+       "cm2": 107,
+       "gapMm": 0.58
+      },
+      "car-lamp|car-trim same": {
+       "tris": 10,
+       "cm2": 13,
+       "gapMm": 1.44
+      }
+     }
+    },
+    "lod1": {
+     "tris": 24142,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 272,
+       "cm2": 1190,
+       "gapMm": 1.08
+      },
+      "car-paint|car-paint opp": {
+       "tris": 69,
+       "cm2": 77,
+       "gapMm": 0.38
+      },
+      "car-glass|car-paint same": {
+       "tris": 41,
+       "cm2": 309,
+       "gapMm": 1.07
+      },
+      "car-paint|car-trim same": {
+       "tris": 26,
+       "cm2": 144,
+       "gapMm": 1.35
+      },
+      "car-lamp|car-paint same": {
+       "tris": 7,
+       "cm2": 49,
+       "gapMm": 1.77
+      },
+      "car-trim|car-trim opp": {
+       "tris": 117,
+       "cm2": 2021,
+       "gapMm": 0.97
+      },
+      "car-trim|car-trim same": {
+       "tris": 251,
+       "cm2": 2342,
+       "gapMm": 1.36
+      },
+      "car-paint|car-trim opp": {
+       "tris": 4,
+       "cm2": 6,
+       "gapMm": 1.18
+      },
+      "car-glass|car-trim same": {
+       "tris": 49,
+       "cm2": 203,
+       "gapMm": 1.06
+      },
+      "car-glass|car-trim opp": {
+       "tris": 2,
+       "cm2": 1,
+       "gapMm": 1.51
+      },
+      "car-glass|car-glass same": {
+       "tris": 99,
+       "cm2": 395,
+       "gapMm": 0.07
+      },
+      "car-glass|car-lamp same": {
+       "tris": 17,
+       "cm2": 19,
+       "gapMm": 1.68
+      },
+      "car-glass|car-glass opp": {
+       "tris": 4,
+       "cm2": 0,
+       "gapMm": 0
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 27,
+       "cm2": 203,
+       "gapMm": 1
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 17,
+       "cm2": 19,
+       "gapMm": 0.32
+      },
+      "car-lamp|car-trim same": {
+       "tris": 14,
+       "cm2": 46,
+       "gapMm": 2.08
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "suv10": {
+   "geo": {
+    "lod0": {
+     "tris": 79965,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 1084,
+       "cm2": 952,
+       "gapMm": 0.13
+      },
+      "car-lamp|car-paint same": {
+       "tris": 82,
+       "cm2": 63,
+       "gapMm": 0.92
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 136,
+       "cm2": 347,
+       "gapMm": 0.71
+      },
+      "car-paint|car-paint opp": {
+       "tris": 198,
+       "cm2": 824,
+       "gapMm": 0.31
+      },
+      "car-glass|car-paint same": {
+       "tris": 16,
+       "cm2": 4,
+       "gapMm": 1.21
+      },
+      "car-paint|car-trim same": {
+       "tris": 158,
+       "cm2": 898,
+       "gapMm": 1.46
+      },
+      "car-paint|car-trim opp": {
+       "tris": 118,
+       "cm2": 1828,
+       "gapMm": 1.21
+      },
+      "car-glass|car-paint opp": {
+       "tris": 40,
+       "cm2": 3,
+       "gapMm": 0.51
+      },
+      "car-trim|car-trim same": {
+       "tris": 2050,
+       "cm2": 28088,
+       "gapMm": 0.83
+      },
+      "car-trim|car-trim opp": {
+       "tris": 2394,
+       "cm2": 31637,
+       "gapMm": 0.84
+      },
+      "car-lamp|car-trim same": {
+       "tris": 21,
+       "cm2": 36,
+       "gapMm": 1.93
+      },
+      "car-glass|car-trim same": {
+       "tris": 392,
+       "cm2": 13506,
+       "gapMm": 1.46
+      },
+      "car-glass|car-trim opp": {
+       "tris": 17,
+       "cm2": 70,
+       "gapMm": 1.71
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 24,
+       "cm2": 444,
+       "gapMm": 1.11
+      },
+      "car-glass|car-glass same": {
+       "tris": 581,
+       "cm2": 18580,
+       "gapMm": 0.12
+      },
+      "car-glass|car-lamp same": {
+       "tris": 647,
+       "cm2": 1682,
+       "gapMm": 1.05
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 163,
+       "cm2": 151,
+       "gapMm": 0.69
+      },
+      "car-glass|car-glass opp": {
+       "tris": 4,
+       "cm2": 0,
+       "gapMm": 0.68
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 924,
+       "cm2": 5088,
+       "gapMm": 1.12
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 474,
+       "cm2": 3044,
+       "gapMm": 1.11
+      }
+     }
+    },
+    "lod1": {
+     "tris": 24089,
+     "buckets": {
+      "car-paint|car-paint opp": {
+       "tris": 124,
+       "cm2": 587,
+       "gapMm": 0.29
+      },
+      "car-paint|car-paint same": {
+       "tris": 159,
+       "cm2": 303,
+       "gapMm": 0.38
+      },
+      "car-paint|car-trim opp": {
+       "tris": 40,
+       "cm2": 1120,
+       "gapMm": 0.95
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 20,
+       "cm2": 106,
+       "gapMm": 1.13
+      },
+      "car-lamp|car-paint same": {
+       "tris": 8,
+       "cm2": 13,
+       "gapMm": 0.94
+      },
+      "car-paint|car-trim same": {
+       "tris": 55,
+       "cm2": 828,
+       "gapMm": 1.23
+      },
+      "car-glass|car-paint opp": {
+       "tris": 40,
+       "cm2": 3,
+       "gapMm": 0.88
+      },
+      "car-glass|car-paint same": {
+       "tris": 49,
+       "cm2": 10,
+       "gapMm": 1.1
+      },
+      "car-trim|car-trim opp": {
+       "tris": 474,
+       "cm2": 15870,
+       "gapMm": 1.01
+      },
+      "car-trim|car-trim same": {
+       "tris": 349,
+       "cm2": 16033,
+       "gapMm": 1.02
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 13,
+       "cm2": 455,
+       "gapMm": 0.98
+      },
+      "car-glass|car-trim same": {
+       "tris": 91,
+       "cm2": 2709,
+       "gapMm": 1.28
+      },
+      "car-lamp|car-trim same": {
+       "tris": 8,
+       "cm2": 106,
+       "gapMm": 1.42
+      },
+      "car-glass|car-glass same": {
+       "tris": 619,
+       "cm2": 18600,
+       "gapMm": 0.11
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 69,
+       "cm2": 47,
+       "gapMm": 1.14
+      },
+      "car-glass|car-lamp same": {
+       "tris": 288,
+       "cm2": 758,
+       "gapMm": 1.09
+      },
+      "car-glass|car-glass opp": {
+       "tris": 4,
+       "cm2": 0,
+       "gapMm": 0.68
+      },
+      "car-glass|car-trim opp": {
+       "tris": 6,
+       "cm2": 6,
+       "gapMm": 0.19
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 195,
+       "cm2": 3734,
+       "gapMm": 1.01
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 46,
+       "cm2": 702,
+       "gapMm": 0.86
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "suv11": {
+   "geo": {
+    "lod0": {
+     "tris": 78038,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 552,
+       "cm2": 177,
+       "gapMm": 0.11
+      },
+      "car-paint|car-paint opp": {
+       "tris": 368,
+       "cm2": 118,
+       "gapMm": 0.17
+      },
+      "car-paint|car-trim same": {
+       "tris": 124,
+       "cm2": 127,
+       "gapMm": 1.09
+      },
+      "car-glass|car-paint same": {
+       "tris": 31,
+       "cm2": 50,
+       "gapMm": 0.98
+      },
+      "car-paint|car-trim opp": {
+       "tris": 21,
+       "cm2": 120,
+       "gapMm": 1.11
+      },
+      "car-glass|car-paint opp": {
+       "tris": 85,
+       "cm2": 338,
+       "gapMm": 0.88
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 6,
+       "cm2": 37,
+       "gapMm": 1.19
+      },
+      "car-lamp|car-paint same": {
+       "tris": 1,
+       "cm2": 9,
+       "gapMm": 1.96
+      },
+      "car-trim|car-trim opp": {
+       "tris": 3590,
+       "cm2": 3745,
+       "gapMm": 1.16
+      },
+      "car-trim|car-trim same": {
+       "tris": 3159,
+       "cm2": 2987,
+       "gapMm": 0.56
+      },
+      "car-lamp|car-trim same": {
+       "tris": 179,
+       "cm2": 154,
+       "gapMm": 0.68
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 343,
+       "cm2": 248,
+       "gapMm": 1.55
+      },
+      "car-glass|car-trim opp": {
+       "tris": 202,
+       "cm2": 222,
+       "gapMm": 0.76
+      },
+      "car-glass|car-trim same": {
+       "tris": 86,
+       "cm2": 438,
+       "gapMm": 1.48
+      },
+      "car-plate|car-trim same": {
+       "tris": 8,
+       "cm2": 32,
+       "gapMm": 1.6
+      },
+      "car-glass|car-lamp same": {
+       "tris": 73,
+       "cm2": 134,
+       "gapMm": 1.66
+      },
+      "car-glass|car-glass same": {
+       "tris": 239,
+       "cm2": 123,
+       "gapMm": 0.03
+      },
+      "car-glass|car-glass opp": {
+       "tris": 10,
+       "cm2": 1,
+       "gapMm": 0.05
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 26,
+       "cm2": 18,
+       "gapMm": 0.78
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 271,
+       "cm2": 37,
+       "gapMm": 0.13
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 46,
+       "cm2": 161,
+       "gapMm": 1.06
+      }
+     }
+    },
+    "lod1": {
+     "tris": 24532,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 117,
+       "cm2": 62,
+       "gapMm": 0.17
+      },
+      "car-paint|car-paint opp": {
+       "tris": 180,
+       "cm2": 105,
+       "gapMm": 0.21
+      },
+      "car-paint|car-trim same": {
+       "tris": 74,
+       "cm2": 191,
+       "gapMm": 0.98
+      },
+      "car-paint|car-trim opp": {
+       "tris": 13,
+       "cm2": 107,
+       "gapMm": 1.21
+      },
+      "car-glass|car-paint opp": {
+       "tris": 73,
+       "cm2": 361,
+       "gapMm": 1.03
+      },
+      "car-glass|car-paint same": {
+       "tris": 17,
+       "cm2": 38,
+       "gapMm": 1.04
+      },
+      "car-trim|car-trim same": {
+       "tris": 342,
+       "cm2": 2222,
+       "gapMm": 0.79
+      },
+      "car-glass|car-trim opp": {
+       "tris": 107,
+       "cm2": 57,
+       "gapMm": 0.67
+      },
+      "car-trim|car-trim opp": {
+       "tris": 555,
+       "cm2": 2956,
+       "gapMm": 0.92
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 69,
+       "cm2": 285,
+       "gapMm": 1.04
+      },
+      "car-glass|car-trim same": {
+       "tris": 32,
+       "cm2": 292,
+       "gapMm": 1.61
+      },
+      "car-lamp|car-trim same": {
+       "tris": 62,
+       "cm2": 176,
+       "gapMm": 0.91
+      },
+      "car-plate|car-trim same": {
+       "tris": 1,
+       "cm2": 18,
+       "gapMm": 1.54
+      },
+      "car-glass|car-glass same": {
+       "tris": 250,
+       "cm2": 134,
+       "gapMm": 0.03
+      },
+      "car-glass|car-lamp same": {
+       "tris": 54,
+       "cm2": 141,
+       "gapMm": 1.64
+      },
+      "car-glass|car-glass opp": {
+       "tris": 10,
+       "cm2": 1,
+       "gapMm": 0.05
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 8,
+       "cm2": 21,
+       "gapMm": 1.88
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 21,
+       "cm2": 13,
+       "gapMm": 0.18
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 4,
+       "cm2": 41,
+       "gapMm": 0.44
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 26,
+       "cm2": 164,
+       "gapMm": 0.84
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "suv12": {
+   "geo": {
+    "lod0": {
+     "tris": 79463,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 444,
+       "cm2": 345,
+       "gapMm": 0.59
+      },
+      "car-paint|car-paint opp": {
+       "tris": 18,
+       "cm2": 541,
+       "gapMm": 0.56
+      },
+      "car-paint|car-trim same": {
+       "tris": 57,
+       "cm2": 602,
+       "gapMm": 0.9
+      },
+      "car-paint|car-trim opp": {
+       "tris": 71,
+       "cm2": 1102,
+       "gapMm": 1.12
+      },
+      "car-trim|car-trim same": {
+       "tris": 2024,
+       "cm2": 12371,
+       "gapMm": 0.69
+      },
+      "car-glass|car-trim same": {
+       "tris": 262,
+       "cm2": 3508,
+       "gapMm": 1.32
+      },
+      "car-trim|car-trim opp": {
+       "tris": 1653,
+       "cm2": 18029,
+       "gapMm": 1.15
+      },
+      "car-glass|car-trim opp": {
+       "tris": 48,
+       "cm2": 178,
+       "gapMm": 0.4
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 10,
+       "cm2": 6,
+       "gapMm": 0.63
+      },
+      "car-lamp|car-trim same": {
+       "tris": 138,
+       "cm2": 595,
+       "gapMm": 0.92
+      },
+      "car-glass|car-glass same": {
+       "tris": 35,
+       "cm2": 26,
+       "gapMm": 0.13
+      },
+      "car-glass|car-lamp same": {
+       "tris": 50,
+       "cm2": 2036,
+       "gapMm": 1.65
+      },
+      "car-glass|car-paint same": {
+       "tris": 5,
+       "cm2": 47,
+       "gapMm": 0.98
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 31,
+       "cm2": 386,
+       "gapMm": 0.66
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 37,
+       "cm2": 307,
+       "gapMm": 1.83
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 20,
+       "cm2": 104,
+       "gapMm": 0.39
+      }
+     }
+    },
+    "lod1": {
+     "tris": 21195,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 217,
+       "cm2": 276,
+       "gapMm": 0.77
+      },
+      "car-paint|car-paint opp": {
+       "tris": 18,
+       "cm2": 542,
+       "gapMm": 0.57
+      },
+      "car-paint|car-trim opp": {
+       "tris": 11,
+       "cm2": 55,
+       "gapMm": 0.71
+      },
+      "car-trim|car-trim opp": {
+       "tris": 393,
+       "cm2": 12960,
+       "gapMm": 1.06
+      },
+      "car-trim|car-trim same": {
+       "tris": 134,
+       "cm2": 3986,
+       "gapMm": 0.59
+      },
+      "car-glass|car-trim same": {
+       "tris": 93,
+       "cm2": 1215,
+       "gapMm": 0.89
+      },
+      "car-paint|car-trim same": {
+       "tris": 9,
+       "cm2": 18,
+       "gapMm": 0.5
+      },
+      "car-lamp|car-trim same": {
+       "tris": 60,
+       "cm2": 443,
+       "gapMm": 1.29
+      },
+      "car-glass|car-glass same": {
+       "tris": 35,
+       "cm2": 26,
+       "gapMm": 0.13
+      },
+      "car-glass|car-lamp same": {
+       "tris": 50,
+       "cm2": 2036,
+       "gapMm": 1.65
+      },
+      "car-glass|car-trim opp": {
+       "tris": 8,
+       "cm2": 28,
+       "gapMm": 2.02
+      },
+      "car-glass|car-paint same": {
+       "tris": 5,
+       "cm2": 47,
+       "gapMm": 0.98
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 30,
+       "cm2": 386,
+       "gapMm": 0.68
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 37,
+       "cm2": 307,
+       "gapMm": 1.82
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 20,
+       "cm2": 104,
+       "gapMm": 0.39
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 5,
+       "cm2": 25,
+       "gapMm": 1.59
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "suv13": {
+   "geo": {
+    "lod0": {
+     "tris": 79079,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 936,
+       "cm2": 952,
+       "gapMm": 0.16
+      },
+      "car-lamp|car-paint same": {
+       "tris": 234,
+       "cm2": 95,
+       "gapMm": 1.19
+      },
+      "car-paint|car-trim same": {
+       "tris": 278,
+       "cm2": 3134,
+       "gapMm": 1.27
+      },
+      "car-paint|car-trim opp": {
+       "tris": 309,
+       "cm2": 1235,
+       "gapMm": 0.98
+      },
+      "car-paint|car-paint opp": {
+       "tris": 224,
+       "cm2": 52,
+       "gapMm": 0.78
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 7,
+       "cm2": 7,
+       "gapMm": 1.71
+      },
+      "car-trim|car-trim same": {
+       "tris": 6746,
+       "cm2": 219034,
+       "gapMm": 0.76
+      },
+      "car-lamp|car-trim same": {
+       "tris": 24,
+       "cm2": 81,
+       "gapMm": 1.01
+      },
+      "car-trim|car-trim opp": {
+       "tris": 864,
+       "cm2": 7493,
+       "gapMm": 1.05
+      },
+      "car-glass|car-trim same": {
+       "tris": 25,
+       "cm2": 2,
+       "gapMm": 0.51
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 5,
+       "cm2": 12,
+       "gapMm": 1.29
+      },
+      "car-glass|car-glass same": {
+       "tris": 6,
+       "cm2": 0,
+       "gapMm": 0.45
+      },
+      "car-glass|car-paint same": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 1.65
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 857,
+       "cm2": 4962,
+       "gapMm": 1.12
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 79,
+       "cm2": 358,
+       "gapMm": 1.24
+      }
+     }
+    },
+    "lod1": {
+     "tris": 71312,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 886,
+       "cm2": 1010,
+       "gapMm": 0.16
+      },
+      "car-lamp|car-paint same": {
+       "tris": 109,
+       "cm2": 95,
+       "gapMm": 1.35
+      },
+      "car-paint|car-paint opp": {
+       "tris": 202,
+       "cm2": 46,
+       "gapMm": 0.79
+      },
+      "car-paint|car-trim same": {
+       "tris": 253,
+       "cm2": 3547,
+       "gapMm": 1.25
+      },
+      "car-paint|car-trim opp": {
+       "tris": 274,
+       "cm2": 1286,
+       "gapMm": 0.98
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 7,
+       "cm2": 3,
+       "gapMm": 1.36
+      },
+      "car-trim|car-trim same": {
+       "tris": 6499,
+       "cm2": 212179,
+       "gapMm": 0.78
+      },
+      "car-lamp|car-trim same": {
+       "tris": 24,
+       "cm2": 81,
+       "gapMm": 1
+      },
+      "car-trim|car-trim opp": {
+       "tris": 864,
+       "cm2": 7503,
+       "gapMm": 1.05
+      },
+      "car-glass|car-trim same": {
+       "tris": 26,
+       "cm2": 3,
+       "gapMm": 0.48
+      },
+      "car-glass|car-glass same": {
+       "tris": 6,
+       "cm2": 0,
+       "gapMm": 0.45
+      },
+      "car-glass|car-paint same": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 1.65
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 851,
+       "cm2": 4962,
+       "gapMm": 1.13
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 80,
+       "cm2": 358,
+       "gapMm": 1.19
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 4,
+       "cm2": 11,
+       "gapMm": 1.37
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "suv14": {
+   "geo": {
+    "lod0": {
+     "tris": 79807,
+     "buckets": {
+      "car-paint|car-paint opp": {
+       "tris": 241,
+       "cm2": 1079,
+       "gapMm": 0.14
+      },
+      "car-paint|car-paint same": {
+       "tris": 515,
+       "cm2": 1644,
+       "gapMm": 0.12
+      },
+      "car-lamp|car-paint same": {
+       "tris": 38,
+       "cm2": 43,
+       "gapMm": 1.17
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 83,
+       "cm2": 251,
+       "gapMm": 0.79
+      },
+      "car-paint|car-trim same": {
+       "tris": 398,
+       "cm2": 682,
+       "gapMm": 0.88
+      },
+      "car-paint|car-trim opp": {
+       "tris": 196,
+       "cm2": 772,
+       "gapMm": 1.62
+      },
+      "car-glass|car-paint same": {
+       "tris": 8,
+       "cm2": 8,
+       "gapMm": 1.75
+      },
+      "car-glass|car-paint opp": {
+       "tris": 30,
+       "cm2": 258,
+       "gapMm": 0.47
+      },
+      "car-trim|car-trim same": {
+       "tris": 647,
+       "cm2": 2859,
+       "gapMm": 0.37
+      },
+      "car-trim|car-trim opp": {
+       "tris": 631,
+       "cm2": 4889,
+       "gapMm": 1.02
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 20,
+       "cm2": 106,
+       "gapMm": 0.36
+      },
+      "car-glass|car-trim same": {
+       "tris": 45,
+       "cm2": 319,
+       "gapMm": 1.83
+      },
+      "car-glass|car-trim opp": {
+       "tris": 30,
+       "cm2": 60,
+       "gapMm": 1.1
+      },
+      "car-glass|car-glass opp": {
+       "tris": 16,
+       "cm2": 0,
+       "gapMm": 0.02
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 152,
+       "cm2": 226,
+       "gapMm": 1.18
+      },
+      "car-glass|car-glass same": {
+       "tris": 174,
+       "cm2": 319,
+       "gapMm": 0.09
+      },
+      "car-glass|car-lamp same": {
+       "tris": 85,
+       "cm2": 22,
+       "gapMm": 0.77
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 415,
+       "cm2": 1086,
+       "gapMm": 0.88
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 57,
+       "cm2": 26,
+       "gapMm": 0.94
+      }
+     }
+    },
+    "lod1": {
+     "tris": 29661,
+     "buckets": {
+      "car-paint|car-paint opp": {
+       "tris": 79,
+       "cm2": 1016,
+       "gapMm": 0.21
+      },
+      "car-paint|car-paint same": {
+       "tris": 257,
+       "cm2": 1494,
+       "gapMm": 0.17
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 9,
+       "cm2": 30,
+       "gapMm": 1.2
+      },
+      "car-glass|car-paint same": {
+       "tris": 10,
+       "cm2": 13,
+       "gapMm": 1.57
+      },
+      "car-paint|car-trim same": {
+       "tris": 84,
+       "cm2": 300,
+       "gapMm": 1.3
+      },
+      "car-paint|car-trim opp": {
+       "tris": 16,
+       "cm2": 344,
+       "gapMm": 1.56
+      },
+      "car-lamp|car-paint same": {
+       "tris": 8,
+       "cm2": 58,
+       "gapMm": 1.25
+      },
+      "car-glass|car-paint opp": {
+       "tris": 29,
+       "cm2": 555,
+       "gapMm": 0.38
+      },
+      "car-trim|car-trim opp": {
+       "tris": 313,
+       "cm2": 4155,
+       "gapMm": 0.69
+      },
+      "car-trim|car-trim same": {
+       "tris": 128,
+       "cm2": 584,
+       "gapMm": 0.11
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 1,
+       "cm2": 100,
+       "gapMm": 0.92
+      },
+      "car-glass|car-trim opp": {
+       "tris": 7,
+       "cm2": 141,
+       "gapMm": 1.48
+      },
+      "car-glass|car-lamp same": {
+       "tris": 77,
+       "cm2": 168,
+       "gapMm": 0.94
+      },
+      "car-glass|car-glass same": {
+       "tris": 174,
+       "cm2": 319,
+       "gapMm": 0.09
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 17,
+       "cm2": 180,
+       "gapMm": 1.46
+      },
+      "car-glass|car-glass opp": {
+       "tris": 16,
+       "cm2": 0,
+       "gapMm": 0.02
+      },
+      "car-glass|car-trim same": {
+       "tris": 2,
+       "cm2": 1,
+       "gapMm": 1.83
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 75,
+       "cm2": 2490,
+       "gapMm": 0.95
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 17,
+       "cm2": 35,
+       "gapMm": 0.97
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "suv15": {
+   "geo": {
+    "lod0": {
+     "tris": 77848,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 1528,
+       "cm2": 536,
+       "gapMm": 0.07
+      },
+      "car-paint|car-paint opp": {
+       "tris": 104,
+       "cm2": 236,
+       "gapMm": 0.65
+      },
+      "car-glass|car-paint opp": {
+       "tris": 108,
+       "cm2": 276,
+       "gapMm": 0.73
+      },
+      "car-paint|car-trim opp": {
+       "tris": 85,
+       "cm2": 314,
+       "gapMm": 0.85
+      },
+      "car-paint|car-trim same": {
+       "tris": 120,
+       "cm2": 138,
+       "gapMm": 0.95
+      },
+      "car-glass|car-paint same": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 0.75
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 67,
+       "cm2": 251,
+       "gapMm": 0.51
+      },
+      "car-trim|car-trim same": {
+       "tris": 2148,
+       "cm2": 3341,
+       "gapMm": 0.3
+      },
+      "car-lamp|car-trim same": {
+       "tris": 143,
+       "cm2": 78,
+       "gapMm": 1.34
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 232,
+       "cm2": 548,
+       "gapMm": 0.16
+      },
+      "car-glass|car-trim opp": {
+       "tris": 122,
+       "cm2": 328,
+       "gapMm": 1.31
+      },
+      "car-trim|car-trim opp": {
+       "tris": 1781,
+       "cm2": 7638,
+       "gapMm": 0.98
+      },
+      "car-glass|car-trim same": {
+       "tris": 112,
+       "cm2": 604,
+       "gapMm": 1.93
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 59,
+       "cm2": 11,
+       "gapMm": 0.12
+      },
+      "car-glass|car-glass same": {
+       "tris": 181,
+       "cm2": 47,
+       "gapMm": 0.04
+      },
+      "car-glass|car-glass opp": {
+       "tris": 47,
+       "cm2": 17,
+       "gapMm": 0.24
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 384,
+       "cm2": 62,
+       "gapMm": 0.32
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 263,
+       "cm2": 604,
+       "gapMm": 1.16
+      },
+      "car-glass|car-lamp same": {
+       "tris": 11,
+       "cm2": 0,
+       "gapMm": 0.73
+      }
+     }
+    },
+    "lod1": {
+     "tris": 24518,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 133,
+       "cm2": 106,
+       "gapMm": 0.22
+      },
+      "car-paint|car-paint opp": {
+       "tris": 62,
+       "cm2": 279,
+       "gapMm": 0.62
+      },
+      "car-paint|car-trim opp": {
+       "tris": 40,
+       "cm2": 269,
+       "gapMm": 0.87
+      },
+      "car-glass|car-paint opp": {
+       "tris": 72,
+       "cm2": 291,
+       "gapMm": 0.84
+      },
+      "car-paint|car-trim same": {
+       "tris": 36,
+       "cm2": 109,
+       "gapMm": 1.3
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 34,
+       "cm2": 254,
+       "gapMm": 0.46
+      },
+      "car-trim|car-trim same": {
+       "tris": 197,
+       "cm2": 2483,
+       "gapMm": 0.99
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 85,
+       "cm2": 514,
+       "gapMm": 0.34
+      },
+      "car-trim|car-trim opp": {
+       "tris": 692,
+       "cm2": 8517,
+       "gapMm": 1.43
+      },
+      "car-glass|car-trim opp": {
+       "tris": 64,
+       "cm2": 176,
+       "gapMm": 0.83
+      },
+      "car-glass|car-trim same": {
+       "tris": 54,
+       "cm2": 478,
+       "gapMm": 1.97
+      },
+      "car-lamp|car-trim same": {
+       "tris": 54,
+       "cm2": 590,
+       "gapMm": 1.3
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 14,
+       "cm2": 0,
+       "gapMm": 0.22
+      },
+      "car-glass|car-glass same": {
+       "tris": 177,
+       "cm2": 46,
+       "gapMm": 0.04
+      },
+      "car-glass|car-glass opp": {
+       "tris": 47,
+       "cm2": 17,
+       "gapMm": 0.24
+      },
+      "car-glass|car-paint same": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 1.34
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 29,
+       "cm2": 29,
+       "gapMm": 0.46
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 89,
+       "cm2": 512,
+       "gapMm": 0.78
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "suv2": {
+   "geo": {
+    "lod0": {
+     "tris": 79884,
+     "buckets": {
+      "car-paint|car-trim same": {
+       "tris": 178,
+       "cm2": 352,
+       "gapMm": 1.59
+      },
+      "car-paint|car-paint same": {
+       "tris": 229,
+       "cm2": 14,
+       "gapMm": 0.65
+      },
+      "car-glass|car-paint same": {
+       "tris": 10,
+       "cm2": 30,
+       "gapMm": 1.95
+      },
+      "car-lamp|car-paint same": {
+       "tris": 6,
+       "cm2": 1,
+       "gapMm": 0.04
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 7,
+       "cm2": 1,
+       "gapMm": 0.18
+      },
+      "car-paint|car-paint opp": {
+       "tris": 230,
+       "cm2": 5,
+       "gapMm": 0.24
+      },
+      "car-trim|car-trim same": {
+       "tris": 601,
+       "cm2": 4549,
+       "gapMm": 0.88
+      },
+      "car-trim|car-trim opp": {
+       "tris": 1003,
+       "cm2": 6983,
+       "gapMm": 0.89
+      },
+      "car-glass|car-trim same": {
+       "tris": 9,
+       "cm2": 95,
+       "gapMm": 2.06
+      },
+      "car-glass|car-trim opp": {
+       "tris": 12,
+       "cm2": 15,
+       "gapMm": 0.39
+      },
+      "car-lamp|car-trim same": {
+       "tris": 42,
+       "cm2": 36,
+       "gapMm": 0.94
+      },
+      "car-glass|car-glass opp": {
+       "tris": 4,
+       "cm2": 0,
+       "gapMm": 0.09
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 93,
+       "cm2": 14,
+       "gapMm": 0.34
+      },
+      "car-glass|car-lamp same": {
+       "tris": 514,
+       "cm2": 548,
+       "gapMm": 1.57
+      },
+      "car-glass|car-glass same": {
+       "tris": 12,
+       "cm2": 3,
+       "gapMm": 0.04
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 316,
+       "cm2": 692,
+       "gapMm": 0.64
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 725,
+       "cm2": 2448,
+       "gapMm": 1.16
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 22,
+       "cm2": 19,
+       "gapMm": 1.55
+      }
+     }
+    },
+    "lod1": {
+     "tris": 23302,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 87,
+       "cm2": 54,
+       "gapMm": 0.49
+      },
+      "car-glass|car-paint same": {
+       "tris": 7,
+       "cm2": 30,
+       "gapMm": 1.95
+      },
+      "car-paint|car-paint opp": {
+       "tris": 38,
+       "cm2": 1,
+       "gapMm": 0.42
+      },
+      "car-paint|car-trim same": {
+       "tris": 164,
+       "cm2": 821,
+       "gapMm": 1.53
+      },
+      "car-lamp|car-paint same": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 1.24
+      },
+      "car-trim|car-trim same": {
+       "tris": 129,
+       "cm2": 1497,
+       "gapMm": 0.87
+      },
+      "car-trim|car-trim opp": {
+       "tris": 209,
+       "cm2": 3631,
+       "gapMm": 0.85
+      },
+      "car-paint|car-trim opp": {
+       "tris": 3,
+       "cm2": 63,
+       "gapMm": 0.69
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 6,
+       "cm2": 37,
+       "gapMm": 0.95
+      },
+      "car-glass|car-trim same": {
+       "tris": 8,
+       "cm2": 173,
+       "gapMm": 1.79
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 7,
+       "cm2": 2,
+       "gapMm": 1.08
+      },
+      "car-glass|car-lamp same": {
+       "tris": 242,
+       "cm2": 303,
+       "gapMm": 1.25
+      },
+      "car-glass|car-glass opp": {
+       "tris": 4,
+       "cm2": 0,
+       "gapMm": 0.09
+      },
+      "car-glass|car-glass same": {
+       "tris": 14,
+       "cm2": 4,
+       "gapMm": 0.04
+      },
+      "car-glass|car-trim opp": {
+       "tris": 4,
+       "cm2": 5,
+       "gapMm": 2.45
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 92,
+       "cm2": 541,
+       "gapMm": 0.65
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 150,
+       "cm2": 1314,
+       "gapMm": 0.83
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "suv3": {
+   "geo": {
+    "lod0": {
+     "tris": 24649,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 458,
+       "cm2": 790,
+       "gapMm": 0.44
+      },
+      "car-glass|car-paint opp": {
+       "tris": 15,
+       "cm2": 33,
+       "gapMm": 0.31
+      },
+      "car-lamp|car-paint same": {
+       "tris": 1,
+       "cm2": 3,
+       "gapMm": 0.01
+      },
+      "car-paint|car-trim same": {
+       "tris": 197,
+       "cm2": 1278,
+       "gapMm": 0.36
+      },
+      "car-paint|car-trim opp": {
+       "tris": 26,
+       "cm2": 39,
+       "gapMm": 1.42
+      },
+      "car-trim|car-trim opp": {
+       "tris": 200,
+       "cm2": 16455,
+       "gapMm": 1.22
+      },
+      "car-trim|car-trim same": {
+       "tris": 207,
+       "cm2": 1629,
+       "gapMm": 0.4
+      },
+      "car-glass|car-trim opp": {
+       "tris": 42,
+       "cm2": 201,
+       "gapMm": 1.24
+      },
+      "car-lamp|car-trim same": {
+       "tris": 28,
+       "cm2": 2136,
+       "gapMm": 1.64
+      },
+      "car-plate|car-trim opp": {
+       "tris": 4,
+       "cm2": 655,
+       "gapMm": 0.73
+      },
+      "car-glass|car-trim same": {
+       "tris": 6,
+       "cm2": 4,
+       "gapMm": 0.09
+      },
+      "car-glass|car-glass opp": {
+       "tris": 4,
+       "cm2": 12,
+       "gapMm": 0.06
+      },
+      "car-glass|car-glass same": {
+       "tris": 29,
+       "cm2": 28,
+       "gapMm": 0.13
+      },
+      "car-glass|car-lamp same": {
+       "tris": 28,
+       "cm2": 225,
+       "gapMm": 1.84
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 12,
+       "cm2": 5,
+       "gapMm": 1.84
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 147,
+       "cm2": 2012,
+       "gapMm": 1.01
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 337,
+       "cm2": 4233,
+       "gapMm": 1.58
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 2,
+       "cm2": 9,
+       "gapMm": 0.38
+      }
+     }
+    },
+    "lod1": {
+     "tris": 18896,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 458,
+       "cm2": 790,
+       "gapMm": 0.44
+      },
+      "car-lamp|car-paint same": {
+       "tris": 3,
+       "cm2": 4,
+       "gapMm": 0.11
+      },
+      "car-paint|car-trim same": {
+       "tris": 85,
+       "cm2": 697,
+       "gapMm": 0.53
+      },
+      "car-paint|car-trim opp": {
+       "tris": 20,
+       "cm2": 32,
+       "gapMm": 1.3
+      },
+      "car-glass|car-paint opp": {
+       "tris": 15,
+       "cm2": 33,
+       "gapMm": 0.31
+      },
+      "car-trim|car-trim opp": {
+       "tris": 115,
+       "cm2": 7743,
+       "gapMm": 1.14
+      },
+      "car-trim|car-trim same": {
+       "tris": 129,
+       "cm2": 1290,
+       "gapMm": 0.54
+      },
+      "car-lamp|car-trim same": {
+       "tris": 22,
+       "cm2": 2063,
+       "gapMm": 1.57
+      },
+      "car-plate|car-trim opp": {
+       "tris": 4,
+       "cm2": 655,
+       "gapMm": 0.73
+      },
+      "car-glass|car-trim opp": {
+       "tris": 9,
+       "cm2": 8,
+       "gapMm": 1.34
+      },
+      "car-glass|car-glass opp": {
+       "tris": 4,
+       "cm2": 12,
+       "gapMm": 0.06
+      },
+      "car-glass|car-glass same": {
+       "tris": 29,
+       "cm2": 28,
+       "gapMm": 0.12
+      },
+      "car-glass|car-trim same": {
+       "tris": 6,
+       "cm2": 4,
+       "gapMm": 0.13
+      },
+      "car-glass|car-lamp same": {
+       "tris": 21,
+       "cm2": 134,
+       "gapMm": 1.24
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 12,
+       "cm2": 5,
+       "gapMm": 1.79
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 119,
+       "cm2": 1845,
+       "gapMm": 1.42
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 248,
+       "cm2": 4455,
+       "gapMm": 1.43
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 2,
+       "cm2": 1,
+       "gapMm": 0.66
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "suv4": {
+   "geo": {
+    "lod0": {
+     "tris": 79002,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 2945,
+       "cm2": 2187,
+       "gapMm": 0.98
+      },
+      "car-paint|car-trim same": {
+       "tris": 519,
+       "cm2": 2077,
+       "gapMm": 1.15
+      },
+      "car-paint|car-paint opp": {
+       "tris": 305,
+       "cm2": 342,
+       "gapMm": 1.43
+      },
+      "car-paint|car-trim opp": {
+       "tris": 354,
+       "cm2": 1040,
+       "gapMm": 1.02
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 14,
+       "cm2": 14,
+       "gapMm": 0.66
+      },
+      "car-trim|car-trim opp": {
+       "tris": 939,
+       "cm2": 9809,
+       "gapMm": 1.12
+      },
+      "car-trim|car-trim same": {
+       "tris": 2076,
+       "cm2": 6835,
+       "gapMm": 0.88
+      },
+      "car-glass|car-trim same": {
+       "tris": 273,
+       "cm2": 2449,
+       "gapMm": 1.12
+      },
+      "car-glass|car-trim opp": {
+       "tris": 130,
+       "cm2": 2216,
+       "gapMm": 0.86
+      },
+      "car-glass|car-glass same": {
+       "tris": 41,
+       "cm2": 16,
+       "gapMm": 0.04
+      },
+      "car-glass|car-paint same": {
+       "tris": 4,
+       "cm2": 6,
+       "gapMm": 1.63
+      },
+      "car-glass|car-glass opp": {
+       "tris": 199,
+       "cm2": 4493,
+       "gapMm": 2.01
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 3,
+       "cm2": 9,
+       "gapMm": 1.64
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 0.02
+      }
+     }
+    },
+    "lod1": {
+     "tris": 22371,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 870,
+       "cm2": 2415,
+       "gapMm": 1.05
+      },
+      "car-paint|car-paint opp": {
+       "tris": 113,
+       "cm2": 193,
+       "gapMm": 1.21
+      },
+      "car-paint|car-trim opp": {
+       "tris": 112,
+       "cm2": 759,
+       "gapMm": 0.94
+      },
+      "car-paint|car-trim same": {
+       "tris": 188,
+       "cm2": 1402,
+       "gapMm": 1.01
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 6,
+       "cm2": 15,
+       "gapMm": 1.13
+      },
+      "car-glass|car-paint opp": {
+       "tris": 8,
+       "cm2": 10,
+       "gapMm": 1.09
+      },
+      "car-trim|car-trim opp": {
+       "tris": 163,
+       "cm2": 1862,
+       "gapMm": 0.96
+      },
+      "car-glass|car-trim opp": {
+       "tris": 47,
+       "cm2": 1170,
+       "gapMm": 0.88
+      },
+      "car-trim|car-trim same": {
+       "tris": 546,
+       "cm2": 3629,
+       "gapMm": 0.78
+      },
+      "car-glass|car-trim same": {
+       "tris": 48,
+       "cm2": 581,
+       "gapMm": 1.08
+      },
+      "car-lamp|car-trim same": {
+       "tris": 2,
+       "cm2": 6,
+       "gapMm": 0.37
+      },
+      "car-glass|car-glass same": {
+       "tris": 44,
+       "cm2": 20,
+       "gapMm": 0.04
+      },
+      "car-glass|car-paint same": {
+       "tris": 4,
+       "cm2": 6,
+       "gapMm": 1.61
+      },
+      "car-glass|car-glass opp": {
+       "tris": 234,
+       "cm2": 4833,
+       "gapMm": 2.02
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 3,
+       "cm2": 9,
+       "gapMm": 1.64
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 0.02
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "suv5": {
+   "geo": {
+    "lod0": {
+     "tris": 88759,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 2355,
+       "cm2": 1762,
+       "gapMm": 1.18
+      },
+      "car-paint|car-trim opp": {
+       "tris": 67,
+       "cm2": 482,
+       "gapMm": 0.95
+      },
+      "car-paint|car-trim same": {
+       "tris": 133,
+       "cm2": 693,
+       "gapMm": 1.06
+      },
+      "car-paint|car-paint opp": {
+       "tris": 524,
+       "cm2": 343,
+       "gapMm": 1.23
+      },
+      "car-glass|car-paint same": {
+       "tris": 6,
+       "cm2": 12,
+       "gapMm": 0.71
+      },
+      "car-lamp|car-paint same": {
+       "tris": 11,
+       "cm2": 6,
+       "gapMm": 1.44
+      },
+      "car-glass|car-paint opp": {
+       "tris": 22,
+       "cm2": 14,
+       "gapMm": 1.63
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 2,
+       "cm2": 8,
+       "gapMm": 2.34
+      },
+      "car-trim|car-trim same": {
+       "tris": 1266,
+       "cm2": 12148,
+       "gapMm": 0.64
+      },
+      "car-trim|car-trim opp": {
+       "tris": 1510,
+       "cm2": 18074,
+       "gapMm": 0.56
+      },
+      "car-glass|car-trim same": {
+       "tris": 36,
+       "cm2": 1435,
+       "gapMm": 1.35
+      },
+      "car-lamp|car-trim same": {
+       "tris": 5,
+       "cm2": 89,
+       "gapMm": 0.98
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 3,
+       "cm2": 4,
+       "gapMm": 2.09
+      },
+      "car-glass|car-glass opp": {
+       "tris": 1,
+       "cm2": 1,
+       "gapMm": 2.2
+      },
+      "car-glass|car-glass same": {
+       "tris": 6,
+       "cm2": 3,
+       "gapMm": 0.12
+      },
+      "car-glass|car-lamp same": {
+       "tris": 16,
+       "cm2": 340,
+       "gapMm": 1.17
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 4,
+       "cm2": 35,
+       "gapMm": 1.67
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 21,
+       "cm2": 1137,
+       "gapMm": 1.27
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 6,
+       "cm2": 28,
+       "gapMm": 0.32
+      }
+     }
+    },
+    "lod1": {
+     "tris": 16835,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 443,
+       "cm2": 948,
+       "gapMm": 0.67
+      },
+      "car-paint|car-trim same": {
+       "tris": 36,
+       "cm2": 269,
+       "gapMm": 1.3
+      },
+      "car-paint|car-paint opp": {
+       "tris": 119,
+       "cm2": 266,
+       "gapMm": 0.44
+      },
+      "car-glass|car-paint opp": {
+       "tris": 9,
+       "cm2": 14,
+       "gapMm": 1.3
+      },
+      "car-paint|car-trim opp": {
+       "tris": 32,
+       "cm2": 226,
+       "gapMm": 0.36
+      },
+      "car-lamp|car-paint same": {
+       "tris": 2,
+       "cm2": 6,
+       "gapMm": 1.86
+      },
+      "car-glass|car-paint same": {
+       "tris": 13,
+       "cm2": 30,
+       "gapMm": 0.94
+      },
+      "car-glass|car-trim same": {
+       "tris": 18,
+       "cm2": 803,
+       "gapMm": 1.07
+      },
+      "car-trim|car-trim opp": {
+       "tris": 138,
+       "cm2": 7278,
+       "gapMm": 0.96
+      },
+      "car-trim|car-trim same": {
+       "tris": 157,
+       "cm2": 7507,
+       "gapMm": 0.58
+      },
+      "car-lamp|car-trim same": {
+       "tris": 5,
+       "cm2": 89,
+       "gapMm": 0.98
+      },
+      "car-glass|car-glass opp": {
+       "tris": 1,
+       "cm2": 1,
+       "gapMm": 2.2
+      },
+      "car-glass|car-glass same": {
+       "tris": 4,
+       "cm2": 1,
+       "gapMm": 0.08
+      },
+      "car-glass|car-lamp same": {
+       "tris": 16,
+       "cm2": 340,
+       "gapMm": 1.17
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 4,
+       "cm2": 35,
+       "gapMm": 1.67
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 20,
+       "cm2": 1137,
+       "gapMm": 1.33
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 1,
+       "cm2": 3,
+       "gapMm": 1.95
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 5,
+       "cm2": 28,
+       "gapMm": 0.38
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "suv6": {
+   "geo": {
+    "lod0": {
+     "tris": 79951,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 301,
+       "cm2": 76,
+       "gapMm": 0.38
+      },
+      "car-lamp|car-paint same": {
+       "tris": 10,
+       "cm2": 3,
+       "gapMm": 0.87
+      },
+      "car-paint|car-trim opp": {
+       "tris": 13,
+       "cm2": 14,
+       "gapMm": 0.63
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 35,
+       "cm2": 19,
+       "gapMm": 1.28
+      },
+      "car-paint|car-paint opp": {
+       "tris": 16,
+       "cm2": 14,
+       "gapMm": 0.37
+      },
+      "car-paint|car-trim same": {
+       "tris": 15,
+       "cm2": 51,
+       "gapMm": 1.25
+      },
+      "car-trim|car-trim same": {
+       "tris": 668,
+       "cm2": 8561,
+       "gapMm": 0.66
+      },
+      "car-lamp|car-trim same": {
+       "tris": 9,
+       "cm2": 85,
+       "gapMm": 0.94
+      },
+      "car-trim|car-trim opp": {
+       "tris": 1046,
+       "cm2": 19538,
+       "gapMm": 0.88
+      },
+      "car-glass|car-trim opp": {
+       "tris": 125,
+       "cm2": 1030,
+       "gapMm": 0.77
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 5,
+       "cm2": 17,
+       "gapMm": 1.4
+      },
+      "car-glass|car-trim same": {
+       "tris": 145,
+       "cm2": 2376,
+       "gapMm": 1.25
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 209,
+       "cm2": 679,
+       "gapMm": 1.85
+      },
+      "car-glass|car-glass same": {
+       "tris": 28,
+       "cm2": 38,
+       "gapMm": 0.08
+      },
+      "car-glass|car-lamp same": {
+       "tris": 143,
+       "cm2": 715,
+       "gapMm": 1.11
+      },
+      "car-glass|car-glass opp": {
+       "tris": 3,
+       "cm2": 0,
+       "gapMm": 0.01
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 282,
+       "cm2": 2236,
+       "gapMm": 1.08
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 130,
+       "cm2": 1957,
+       "gapMm": 1.12
+      }
+     }
+    },
+    "lod1": {
+     "tris": 25199,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 100,
+       "cm2": 121,
+       "gapMm": 0.69
+      },
+      "car-paint|car-trim same": {
+       "tris": 25,
+       "cm2": 675,
+       "gapMm": 1.1
+      },
+      "car-lamp|car-paint same": {
+       "tris": 8,
+       "cm2": 11,
+       "gapMm": 1.44
+      },
+      "car-paint|car-paint opp": {
+       "tris": 6,
+       "cm2": 14,
+       "gapMm": 0.45
+      },
+      "car-glass|car-paint opp": {
+       "tris": 3,
+       "cm2": 8,
+       "gapMm": 1.06
+      },
+      "car-trim|car-trim opp": {
+       "tris": 126,
+       "cm2": 3489,
+       "gapMm": 0.9
+      },
+      "car-trim|car-trim same": {
+       "tris": 156,
+       "cm2": 4500,
+       "gapMm": 0.92
+      },
+      "car-paint|car-trim opp": {
+       "tris": 2,
+       "cm2": 5,
+       "gapMm": 1.84
+      },
+      "car-glass|car-trim opp": {
+       "tris": 39,
+       "cm2": 96,
+       "gapMm": 0.67
+      },
+      "car-lamp|car-trim same": {
+       "tris": 5,
+       "cm2": 7,
+       "gapMm": 0.59
+      },
+      "car-glass|car-glass same": {
+       "tris": 29,
+       "cm2": 38,
+       "gapMm": 0.08
+      },
+      "car-glass|car-trim same": {
+       "tris": 9,
+       "cm2": 95,
+       "gapMm": 1.57
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 27,
+       "cm2": 68,
+       "gapMm": 1.44
+      },
+      "car-glass|car-glass opp": {
+       "tris": 3,
+       "cm2": 0,
+       "gapMm": 0.01
+      },
+      "car-glass|car-lamp same": {
+       "tris": 43,
+       "cm2": 274,
+       "gapMm": 0.84
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 47,
+       "cm2": 1935,
+       "gapMm": 0.93
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 124,
+       "cm2": 2008,
+       "gapMm": 0.93
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 4,
+       "cm2": 0,
+       "gapMm": 0.97
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 0.83
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "suv7": {
+   "geo": {
+    "lod0": {
+     "tris": 79723,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 3,
+       "cm2": 5,
+       "gapMm": 0.11
+      },
+      "car-trim|car-trim same": {
+       "tris": 7626,
+       "cm2": 316922,
+       "gapMm": 0.78
+      },
+      "car-trim|car-trim opp": {
+       "tris": 5245,
+       "cm2": 55044,
+       "gapMm": 0.89
+      },
+      "car-glass|car-trim opp": {
+       "tris": 109,
+       "cm2": 466,
+       "gapMm": 0.85
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 24,
+       "cm2": 485,
+       "gapMm": 1.07
+      },
+      "car-lamp|car-trim same": {
+       "tris": 36,
+       "cm2": 185,
+       "gapMm": 0.97
+      },
+      "car-glass|car-trim same": {
+       "tris": 66,
+       "cm2": 123,
+       "gapMm": 1.14
+      },
+      "car-paint|car-trim same": {
+       "tris": 5,
+       "cm2": 2,
+       "gapMm": 2.23
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 529,
+       "cm2": 919,
+       "gapMm": 0.47
+      },
+      "car-glass|car-glass same": {
+       "tris": 147,
+       "cm2": 25,
+       "gapMm": 0.05
+      },
+      "car-glass|car-lamp same": {
+       "tris": 12,
+       "cm2": 9,
+       "gapMm": 0.44
+      },
+      "car-glass|car-glass opp": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 0.01
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 504,
+       "cm2": 1214,
+       "gapMm": 0.43
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 578,
+       "cm2": 1522,
+       "gapMm": 0.88
+      }
+     }
+    },
+    "lod1": {
+     "tris": 13680,
+     "buckets": {
+      "car-paint|car-trim opp": {
+       "tris": 7,
+       "cm2": 37,
+       "gapMm": 0.98
+      },
+      "car-paint|car-paint same": {
+       "tris": 3,
+       "cm2": 5,
+       "gapMm": 0.11
+      },
+      "car-paint|car-trim same": {
+       "tris": 2,
+       "cm2": 4,
+       "gapMm": 1.26
+      },
+      "car-trim|car-trim opp": {
+       "tris": 435,
+       "cm2": 9797,
+       "gapMm": 0.63
+      },
+      "car-trim|car-trim same": {
+       "tris": 307,
+       "cm2": 11556,
+       "gapMm": 0.59
+      },
+      "car-glass|car-trim opp": {
+       "tris": 4,
+       "cm2": 974,
+       "gapMm": 1.69
+      },
+      "car-glass|car-trim same": {
+       "tris": 10,
+       "cm2": 20,
+       "gapMm": 0.92
+      },
+      "car-glass|car-glass same": {
+       "tris": 162,
+       "cm2": 28,
+       "gapMm": 0.04
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 47,
+       "cm2": 237,
+       "gapMm": 1.27
+      },
+      "car-glass|car-glass opp": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 0.01
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 128,
+       "cm2": 108,
+       "gapMm": 0.32
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 78,
+       "cm2": 51,
+       "gapMm": 0.36
+      },
+      "car-glass|car-lamp same": {
+       "tris": 1,
+       "cm2": 1,
+       "gapMm": 1.61
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "suv8": {
+   "geo": {
+    "lod0": {
+     "tris": 77985,
+     "buckets": {
+      "car-paint|car-paint opp": {
+       "tris": 57,
+       "cm2": 118,
+       "gapMm": 0.44
+      },
+      "car-paint|car-paint same": {
+       "tris": 1128,
+       "cm2": 460,
+       "gapMm": 0.22
+      },
+      "car-paint|car-trim same": {
+       "tris": 28,
+       "cm2": 6,
+       "gapMm": 0.67
+      },
+      "car-glass|car-paint opp": {
+       "tris": 97,
+       "cm2": 121,
+       "gapMm": 0.81
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 43,
+       "cm2": 103,
+       "gapMm": 1.16
+      },
+      "car-paint|car-trim opp": {
+       "tris": 23,
+       "cm2": 79,
+       "gapMm": 0.8
+      },
+      "car-glass|car-paint same": {
+       "tris": 7,
+       "cm2": 5,
+       "gapMm": 1.98
+      },
+      "car-trim|car-trim opp": {
+       "tris": 790,
+       "cm2": 2786,
+       "gapMm": 1.35
+      },
+      "car-trim|car-trim same": {
+       "tris": 1171,
+       "cm2": 2461,
+       "gapMm": 0.61
+      },
+      "car-glass|car-trim same": {
+       "tris": 78,
+       "cm2": 28,
+       "gapMm": 1.26
+      },
+      "car-glass|car-trim opp": {
+       "tris": 289,
+       "cm2": 830,
+       "gapMm": 1.11
+      },
+      "car-lamp|car-trim same": {
+       "tris": 205,
+       "cm2": 487,
+       "gapMm": 1.24
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 240,
+       "cm2": 935,
+       "gapMm": 0.45
+      },
+      "car-glass|car-glass opp": {
+       "tris": 19,
+       "cm2": 3,
+       "gapMm": 0.29
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 36,
+       "cm2": 3,
+       "gapMm": 1.28
+      },
+      "car-glass|car-glass same": {
+       "tris": 81,
+       "cm2": 13,
+       "gapMm": 0.07
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 321,
+       "cm2": 303,
+       "gapMm": 1.53
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 553,
+       "cm2": 663,
+       "gapMm": 0.48
+      },
+      "car-glass|car-lamp same": {
+       "tris": 17,
+       "cm2": 2,
+       "gapMm": 1.2
+      }
+     }
+    },
+    "lod1": {
+     "tris": 24398,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 142,
+       "cm2": 174,
+       "gapMm": 1.06
+      },
+      "car-paint|car-paint opp": {
+       "tris": 40,
+       "cm2": 127,
+       "gapMm": 0.36
+      },
+      "car-paint|car-trim same": {
+       "tris": 5,
+       "cm2": 3,
+       "gapMm": 1.03
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 13,
+       "cm2": 87,
+       "gapMm": 0.58
+      },
+      "car-paint|car-trim opp": {
+       "tris": 15,
+       "cm2": 75,
+       "gapMm": 0.76
+      },
+      "car-glass|car-paint opp": {
+       "tris": 95,
+       "cm2": 119,
+       "gapMm": 0.78
+      },
+      "car-trim|car-trim opp": {
+       "tris": 218,
+       "cm2": 4065,
+       "gapMm": 1.33
+      },
+      "car-trim|car-trim same": {
+       "tris": 182,
+       "cm2": 1351,
+       "gapMm": 0.99
+      },
+      "car-glass|car-trim opp": {
+       "tris": 58,
+       "cm2": 10,
+       "gapMm": 0.72
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 39,
+       "cm2": 472,
+       "gapMm": 1.22
+      },
+      "car-lamp|car-trim same": {
+       "tris": 37,
+       "cm2": 391,
+       "gapMm": 1.24
+      },
+      "car-glass|car-glass same": {
+       "tris": 80,
+       "cm2": 13,
+       "gapMm": 0.07
+      },
+      "car-glass|car-glass opp": {
+       "tris": 19,
+       "cm2": 3,
+       "gapMm": 0.29
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 8,
+       "cm2": 1,
+       "gapMm": 1.82
+      },
+      "car-glass|car-trim same": {
+       "tris": 26,
+       "cm2": 9,
+       "gapMm": 1.44
+      },
+      "car-glass|car-paint same": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 0.74
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 41,
+       "cm2": 234,
+       "gapMm": 0.75
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 103,
+       "cm2": 391,
+       "gapMm": 0.62
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "suv9": {
+   "geo": {
+    "lod0": {
+     "tris": 93102,
+     "buckets": {
+      "car-paint|car-paint opp": {
+       "tris": 327,
+       "cm2": 39,
+       "gapMm": 0.39
+      },
+      "car-paint|car-paint same": {
+       "tris": 1895,
+       "cm2": 345,
+       "gapMm": 0.25
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 25,
+       "cm2": 5,
+       "gapMm": 1.63
+      },
+      "car-paint|car-trim opp": {
+       "tris": 17,
+       "cm2": 3,
+       "gapMm": 0.96
+      },
+      "car-paint|car-trim same": {
+       "tris": 180,
+       "cm2": 92,
+       "gapMm": 0.94
+      },
+      "car-lamp|car-paint same": {
+       "tris": 21,
+       "cm2": 76,
+       "gapMm": 1.18
+      },
+      "car-glass|car-paint opp": {
+       "tris": 12,
+       "cm2": 2,
+       "gapMm": 1.17
+      },
+      "car-trim|car-trim same": {
+       "tris": 287,
+       "cm2": 2264,
+       "gapMm": 0.48
+      },
+      "car-trim|car-trim opp": {
+       "tris": 585,
+       "cm2": 5079,
+       "gapMm": 1.06
+      },
+      "car-lamp|car-trim same": {
+       "tris": 5,
+       "cm2": 4,
+       "gapMm": 0.06
+      },
+      "car-glass|car-trim same": {
+       "tris": 272,
+       "cm2": 3227,
+       "gapMm": 1
+      },
+      "car-glass|car-trim opp": {
+       "tris": 7,
+       "cm2": 2,
+       "gapMm": 0.88
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 24,
+       "cm2": 33,
+       "gapMm": 1.12
+      },
+      "car-glass|car-lamp same": {
+       "tris": 295,
+       "cm2": 477,
+       "gapMm": 1.77
+      },
+      "car-glass|car-glass same": {
+       "tris": 8,
+       "cm2": 2,
+       "gapMm": 0.01
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 352,
+       "cm2": 2179,
+       "gapMm": 1.41
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 305,
+       "cm2": 2125,
+       "gapMm": 0.83
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 2.25
+      }
+     }
+    },
+    "lod1": {
+     "tris": 25170,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 390,
+       "cm2": 472,
+       "gapMm": 0.55
+      },
+      "car-paint|car-paint opp": {
+       "tris": 183,
+       "cm2": 113,
+       "gapMm": 0.43
+      },
+      "car-paint|car-trim same": {
+       "tris": 31,
+       "cm2": 37,
+       "gapMm": 0.74
+      },
+      "car-lamp|car-paint same": {
+       "tris": 16,
+       "cm2": 421,
+       "gapMm": 1.19
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 3,
+       "cm2": 1,
+       "gapMm": 0.83
+      },
+      "car-glass|car-paint opp": {
+       "tris": 1,
+       "cm2": 1,
+       "gapMm": 1.58
+      },
+      "car-paint|car-trim opp": {
+       "tris": 6,
+       "cm2": 3,
+       "gapMm": 0.83
+      },
+      "car-trim|car-trim same": {
+       "tris": 101,
+       "cm2": 1569,
+       "gapMm": 0.31
+      },
+      "car-trim|car-trim opp": {
+       "tris": 302,
+       "cm2": 2449,
+       "gapMm": 1.24
+      },
+      "car-lamp|car-trim same": {
+       "tris": 2,
+       "cm2": 3,
+       "gapMm": 0.28
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 3,
+       "cm2": 13,
+       "gapMm": 0.71
+      },
+      "car-glass|car-trim same": {
+       "tris": 263,
+       "cm2": 3199,
+       "gapMm": 0.97
+      },
+      "car-glass|car-lamp same": {
+       "tris": 280,
+       "cm2": 160,
+       "gapMm": 1.12
+      },
+      "car-glass|car-glass same": {
+       "tris": 8,
+       "cm2": 2,
+       "gapMm": 0.01
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 21,
+       "cm2": 26,
+       "gapMm": 1.19
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 46,
+       "cm2": 607,
+       "gapMm": 0.92
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 69,
+       "cm2": 1722,
+       "gapMm": 1.07
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "truck10": {
+   "geo": {
+    "lod0": {
+     "tris": 20234,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 184,
+       "cm2": 1160,
+       "gapMm": 0.59
+      },
+      "car-paint|car-trim opp": {
+       "tris": 43,
+       "cm2": 15752,
+       "gapMm": 0.19
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 31,
+       "cm2": 1774,
+       "gapMm": 1.23
+      },
+      "car-paint|car-paint opp": {
+       "tris": 21,
+       "cm2": 842,
+       "gapMm": 0.9
+      },
+      "car-glass|car-paint same": {
+       "tris": 4,
+       "cm2": 19,
+       "gapMm": 0.22
+      },
+      "car-paint|car-trim same": {
+       "tris": 19,
+       "cm2": 94,
+       "gapMm": 0.78
+      },
+      "car-trim|car-trim same": {
+       "tris": 201,
+       "cm2": 1359,
+       "gapMm": 0.1
+      },
+      "car-trim|car-trim opp": {
+       "tris": 19,
+       "cm2": 2336,
+       "gapMm": 0.73
+      },
+      "car-glass|car-trim same": {
+       "tris": 4,
+       "cm2": 37,
+       "gapMm": 0.11
+      },
+      "car-glass|car-glass same": {
+       "tris": 6,
+       "cm2": 40,
+       "gapMm": 0.18
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 69,
+       "cm2": 1851,
+       "gapMm": 0.74
+      }
+     }
+    },
+    "lod1": {
+     "tris": 20234,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 184,
+       "cm2": 1160,
+       "gapMm": 0.59
+      },
+      "car-paint|car-trim opp": {
+       "tris": 43,
+       "cm2": 15752,
+       "gapMm": 0.19
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 31,
+       "cm2": 1774,
+       "gapMm": 1.23
+      },
+      "car-paint|car-paint opp": {
+       "tris": 21,
+       "cm2": 842,
+       "gapMm": 0.91
+      },
+      "car-glass|car-paint same": {
+       "tris": 4,
+       "cm2": 19,
+       "gapMm": 0.22
+      },
+      "car-paint|car-trim same": {
+       "tris": 19,
+       "cm2": 94,
+       "gapMm": 0.78
+      },
+      "car-trim|car-trim same": {
+       "tris": 201,
+       "cm2": 1359,
+       "gapMm": 0.1
+      },
+      "car-trim|car-trim opp": {
+       "tris": 19,
+       "cm2": 2336,
+       "gapMm": 0.73
+      },
+      "car-glass|car-trim same": {
+       "tris": 4,
+       "cm2": 37,
+       "gapMm": 0.11
+      },
+      "car-glass|car-glass same": {
+       "tris": 6,
+       "cm2": 40,
+       "gapMm": 0.18
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 69,
+       "cm2": 1851,
+       "gapMm": 0.74
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "truck11": {
+   "geo": {
+    "lod0": {
+     "tris": 20920,
+     "buckets": {
+      "mat|mat same": {
+       "tris": 183,
+       "cm2": 23,
+       "gapMm": 0.04
+      },
+      "car-trim|mat opp": {
+       "tris": 86,
+       "cm2": 1248,
+       "gapMm": 0.7
+      },
+      "car-trim|mat same": {
+       "tris": 1074,
+       "cm2": 4711,
+       "gapMm": 1.14
+      },
+      "mat|mat opp": {
+       "tris": 7,
+       "cm2": 1109,
+       "gapMm": 0.61
+      },
+      "car-lamp|mat same": {
+       "tris": 25,
+       "cm2": 302,
+       "gapMm": 1.73
+      },
+      "car-trim|car-trim same": {
+       "tris": 73,
+       "cm2": 1052,
+       "gapMm": 1.8
+      },
+      "car-trim|car-trim opp": {
+       "tris": 7,
+       "cm2": 29,
+       "gapMm": 2.22
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 3,
+       "cm2": 144,
+       "gapMm": 0.86
+      },
+      "car-glass|car-lamp same": {
+       "tris": 30,
+       "cm2": 359,
+       "gapMm": 1.64
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 146,
+       "cm2": 413,
+       "gapMm": 0.99
+      }
+     }
+    },
+    "lod1": {
+     "tris": 6114,
+     "buckets": {
+      "mat|mat same": {
+       "tris": 51,
+       "cm2": 21,
+       "gapMm": 0.04
+      },
+      "car-trim|mat opp": {
+       "tris": 32,
+       "cm2": 336,
+       "gapMm": 0.66
+      },
+      "car-trim|mat same": {
+       "tris": 63,
+       "cm2": 2815,
+       "gapMm": 0.92
+      },
+      "mat|mat opp": {
+       "tris": 2,
+       "cm2": 1,
+       "gapMm": 0.04
+      },
+      "car-trim|car-trim same": {
+       "tris": 27,
+       "cm2": 492,
+       "gapMm": 1.41
+      },
+      "car-trim|car-trim opp": {
+       "tris": 3,
+       "cm2": 42,
+       "gapMm": 2.35
+      },
+      "car-glass|car-lamp same": {
+       "tris": 44,
+       "cm2": 1513,
+       "gapMm": 1.43
+      },
+      "car-glass|car-trim same": {
+       "tris": 2,
+       "cm2": 71,
+       "gapMm": 1.53
+      },
+      "car-lamp|mat same": {
+       "tris": 7,
+       "cm2": 71,
+       "gapMm": 1.69
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 6,
+       "cm2": 23,
+       "gapMm": 2.11
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "truck12": {
+   "geo": {
+    "lod0": {
+     "tris": 60979,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 456,
+       "cm2": 310,
+       "gapMm": 0.03
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 12,
+       "cm2": 16,
+       "gapMm": 1.7
+      },
+      "car-trim|car-trim same": {
+       "tris": 1927,
+       "cm2": 9744,
+       "gapMm": 0.34
+      },
+      "car-trim|car-trim opp": {
+       "tris": 1100,
+       "cm2": 43600,
+       "gapMm": 1.4
+      },
+      "car-paint|car-trim same": {
+       "tris": 10,
+       "cm2": 8,
+       "gapMm": 1.66
+      },
+      "car-lamp|car-trim same": {
+       "tris": 39,
+       "cm2": 72,
+       "gapMm": 1.56
+      },
+      "car-glass|car-glass same": {
+       "tris": 40,
+       "cm2": 114,
+       "gapMm": 0.05
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 295,
+       "cm2": 1592,
+       "gapMm": 0.39
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 116,
+       "cm2": 101,
+       "gapMm": 0.82
+      },
+      "car-lamp|car-paint same": {
+       "tris": 12,
+       "cm2": 17,
+       "gapMm": 1.03
+      }
+     }
+    },
+    "lod1": {
+     "tris": 19930,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 456,
+       "cm2": 310,
+       "gapMm": 0.03
+      },
+      "car-lamp|car-paint same": {
+       "tris": 11,
+       "cm2": 119,
+       "gapMm": 0.72
+      },
+      "car-trim|car-trim same": {
+       "tris": 187,
+       "cm2": 2901,
+       "gapMm": 0.34
+      },
+      "car-trim|car-trim opp": {
+       "tris": 196,
+       "cm2": 13090,
+       "gapMm": 1.1
+      },
+      "car-lamp|car-trim same": {
+       "tris": 31,
+       "cm2": 3150,
+       "gapMm": 1.37
+      },
+      "car-glass|car-glass same": {
+       "tris": 40,
+       "cm2": 114,
+       "gapMm": 0.05
+      },
+      "car-glass|car-lamp same": {
+       "tris": 4,
+       "cm2": 5,
+       "gapMm": 0.46
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 43,
+       "cm2": 300,
+       "gapMm": 1.36
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 18,
+       "cm2": 1443,
+       "gapMm": 0.38
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "truck13": {
+   "geo": {
+    "lod0": {
+     "tris": 43832,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 1725,
+       "cm2": 16192,
+       "gapMm": 0.31
+      },
+      "car-paint|car-paint opp": {
+       "tris": 713,
+       "cm2": 23888,
+       "gapMm": 0.76
+      },
+      "car-paint|car-trim opp": {
+       "tris": 97,
+       "cm2": 12280,
+       "gapMm": 0.35
+      },
+      "car-paint|car-trim same": {
+       "tris": 30,
+       "cm2": 3204,
+       "gapMm": 0.26
+      },
+      "car-lamp|car-paint same": {
+       "tris": 5,
+       "cm2": 1775,
+       "gapMm": 0.06
+      },
+      "car-glass|car-paint same": {
+       "tris": 2,
+       "cm2": 50,
+       "gapMm": 0.01
+      },
+      "car-trim|car-trim same": {
+       "tris": 638,
+       "cm2": 6794,
+       "gapMm": 0.17
+      },
+      "car-trim|car-trim opp": {
+       "tris": 122,
+       "cm2": 3087,
+       "gapMm": 0.14
+      },
+      "car-glass|car-trim same": {
+       "tris": 1,
+       "cm2": 43,
+       "gapMm": 0.17
+      },
+      "car-glass|car-glass same": {
+       "tris": 4,
+       "cm2": 16,
+       "gapMm": 0.09
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 12,
+       "cm2": 0,
+       "gapMm": 0
+      }
+     }
+    },
+    "lod1": {
+     "tris": 43801,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 1720,
+       "cm2": 16193,
+       "gapMm": 0.31
+      },
+      "car-paint|car-paint opp": {
+       "tris": 717,
+       "cm2": 23888,
+       "gapMm": 0.76
+      },
+      "car-paint|car-trim opp": {
+       "tris": 97,
+       "cm2": 12280,
+       "gapMm": 0.35
+      },
+      "car-paint|car-trim same": {
+       "tris": 30,
+       "cm2": 3204,
+       "gapMm": 0.26
+      },
+      "car-lamp|car-paint same": {
+       "tris": 5,
+       "cm2": 1775,
+       "gapMm": 0.06
+      },
+      "car-glass|car-paint same": {
+       "tris": 2,
+       "cm2": 50,
+       "gapMm": 0.01
+      },
+      "car-trim|car-trim same": {
+       "tris": 631,
+       "cm2": 6792,
+       "gapMm": 0.17
+      },
+      "car-trim|car-trim opp": {
+       "tris": 110,
+       "cm2": 2448,
+       "gapMm": 0.14
+      },
+      "car-glass|car-trim same": {
+       "tris": 1,
+       "cm2": 43,
+       "gapMm": 0.17
+      },
+      "car-glass|car-glass same": {
+       "tris": 4,
+       "cm2": 16,
+       "gapMm": 0.09
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 12,
+       "cm2": 0,
+       "gapMm": 0
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "truck2": {
+   "geo": {
+    "lod0": {
+     "tris": 29168,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 1477,
+       "cm2": 2083,
+       "gapMm": 0.42
+      },
+      "car-lamp|car-paint same": {
+       "tris": 132,
+       "cm2": 1969,
+       "gapMm": 0.68
+      },
+      "car-glass|car-paint same": {
+       "tris": 40,
+       "cm2": 110,
+       "gapMm": 0.36
+      },
+      "car-paint|car-trim opp": {
+       "tris": 27,
+       "cm2": 902,
+       "gapMm": 0.78
+      },
+      "car-paint|car-trim same": {
+       "tris": 30,
+       "cm2": 75,
+       "gapMm": 0.23
+      },
+      "car-trim|car-trim same": {
+       "tris": 371,
+       "cm2": 5176,
+       "gapMm": 0.17
+      },
+      "car-trim|car-trim opp": {
+       "tris": 91,
+       "cm2": 3410,
+       "gapMm": 0.83
+      },
+      "car-glass|car-trim same": {
+       "tris": 5,
+       "cm2": 157,
+       "gapMm": 0.48
+      },
+      "car-glass|car-glass same": {
+       "tris": 61,
+       "cm2": 43,
+       "gapMm": 0.03
+      },
+      "car-glass|car-paint opp": {
+       "tris": 3,
+       "cm2": 51,
+       "gapMm": 1.78
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 622,
+       "cm2": 5183,
+       "gapMm": 0.14
+      },
+      "car-lamp|car-trim same": {
+       "tris": 4,
+       "cm2": 11,
+       "gapMm": 0.39
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 4,
+       "cm2": 2,
+       "gapMm": 0.37
+      }
+     }
+    },
+    "lod1": {
+     "tris": 17205,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 422,
+       "cm2": 1093,
+       "gapMm": 0.84
+      },
+      "car-lamp|car-paint same": {
+       "tris": 115,
+       "cm2": 1964,
+       "gapMm": 0.76
+      },
+      "car-glass|car-paint same": {
+       "tris": 35,
+       "cm2": 109,
+       "gapMm": 0.42
+      },
+      "car-paint|car-paint opp": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 0.01
+      },
+      "car-trim|car-trim same": {
+       "tris": 163,
+       "cm2": 442,
+       "gapMm": 0.02
+      },
+      "car-trim|car-trim opp": {
+       "tris": 30,
+       "cm2": 764,
+       "gapMm": 0.55
+      },
+      "car-paint|car-trim same": {
+       "tris": 4,
+       "cm2": 8,
+       "gapMm": 0.11
+      },
+      "car-paint|car-trim opp": {
+       "tris": 8,
+       "cm2": 133,
+       "gapMm": 0.47
+      },
+      "car-glass|car-glass same": {
+       "tris": 63,
+       "cm2": 44,
+       "gapMm": 0.03
+      },
+      "car-glass|car-paint opp": {
+       "tris": 1,
+       "cm2": 7,
+       "gapMm": 0.41
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 58,
+       "cm2": 42,
+       "gapMm": 0.63
+      },
+      "car-lamp|car-trim same": {
+       "tris": 2,
+       "cm2": 6,
+       "gapMm": 0.51
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 4,
+       "cm2": 2,
+       "gapMm": 0.37
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "truck3": {
+   "geo": {
+    "lod0": {
+     "tris": 20678,
+     "buckets": {
+      "car-glass|tex opp": {
+       "tris": 74,
+       "cm2": 553,
+       "gapMm": 0.73
+      },
+      "car-glass|car-glass same": {
+       "tris": 4,
+       "cm2": 71,
+       "gapMm": 0.09
+      },
+      "car-lamp|tex opp": {
+       "tris": 4,
+       "cm2": 97,
+       "gapMm": 0.51
+      },
+      "tex|tex opp": {
+       "tris": 747,
+       "cm2": 4044,
+       "gapMm": 0.93
+      },
+      "tex|tex same": {
+       "tris": 647,
+       "cm2": 3193,
+       "gapMm": 0.35
+      },
+      "car-lamp|tex same": {
+       "tris": 18,
+       "cm2": 7,
+       "gapMm": 0.11
+      }
+     }
+    },
+    "lod1": {
+     "tris": 6782,
+     "buckets": {
+      "car-glass|tex opp": {
+       "tris": 27,
+       "cm2": 400,
+       "gapMm": 0.95
+      },
+      "car-glass|car-glass same": {
+       "tris": 4,
+       "cm2": 71,
+       "gapMm": 0.09
+      },
+      "tex|tex opp": {
+       "tris": 392,
+       "cm2": 8030,
+       "gapMm": 0.84
+      },
+      "tex|tex same": {
+       "tris": 196,
+       "cm2": 2343,
+       "gapMm": 0.48
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "truck4": {
+   "geo": {
+    "lod0": {
+     "tris": 5251,
+     "buckets": {
+      "tex|tex opp": {
+       "tris": 47,
+       "cm2": 9362,
+       "gapMm": 1.22
+      },
+      "tex|tex same": {
+       "tris": 59,
+       "cm2": 1228,
+       "gapMm": 0.57
+      }
+     }
+    },
+    "lod1": {
+     "tris": 5251,
+     "buckets": {
+      "tex|tex opp": {
+       "tris": 47,
+       "cm2": 9362,
+       "gapMm": 1.22
+      },
+      "tex|tex same": {
+       "tris": 59,
+       "cm2": 1228,
+       "gapMm": 0.57
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "truck5": {
+   "geo": {
+    "lod0": {
+     "tris": 6706,
+     "buckets": {
+      "car-glass|car-glass same": {
+       "tris": 3,
+       "cm2": 12,
+       "gapMm": 0.03
+      },
+      "car-lamp|tex same": {
+       "tris": 1,
+       "cm2": 118,
+       "gapMm": 0.03
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 8,
+       "cm2": 14,
+       "gapMm": 0
+      },
+      "tex|tex same": {
+       "tris": 76,
+       "cm2": 791,
+       "gapMm": 0.3
+      },
+      "tex|tex opp": {
+       "tris": 32,
+       "cm2": 1052,
+       "gapMm": 1.25
+      },
+      "car-glass|tex same": {
+       "tris": 2,
+       "cm2": 3,
+       "gapMm": 2.2
+      }
+     }
+    },
+    "lod1": {
+     "tris": 1685,
+     "buckets": {
+      "car-glass|tex same": {
+       "tris": 8,
+       "cm2": 96,
+       "gapMm": 0.47
+      },
+      "car-glass|car-glass same": {
+       "tris": 3,
+       "cm2": 12,
+       "gapMm": 0.03
+      },
+      "tex|tex opp": {
+       "tris": 47,
+       "cm2": 17609,
+       "gapMm": 1.09
+      },
+      "tex|tex same": {
+       "tris": 18,
+       "cm2": 1528,
+       "gapMm": 0.55
+      },
+      "car-glass|tex opp": {
+       "tris": 1,
+       "cm2": 11,
+       "gapMm": 0.16
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "truck6": {
+   "geo": {
+    "lod0": {
+     "tris": 622,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 10,
+       "cm2": 61,
+       "gapMm": 0.15
+      }
+     }
+    },
+    "lod1": {
+     "tris": 622,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 10,
+       "cm2": 61,
+       "gapMm": 0.15
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "truck7": {
+   "geo": {
+    "lod0": {
+     "tris": 14324,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 24,
+       "cm2": 177,
+       "gapMm": 0.13
+      },
+      "car-glass|car-glass same": {
+       "tris": 8,
+       "cm2": 101,
+       "gapMm": 0.05
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 100,
+       "cm2": 1616,
+       "gapMm": 0.51
+      },
+      "car-lamp|tex opp": {
+       "tris": 29,
+       "cm2": 2361,
+       "gapMm": 1.4
+      },
+      "car-glass|car-lamp same": {
+       "tris": 16,
+       "cm2": 87,
+       "gapMm": 0.1
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 8,
+       "cm2": 244,
+       "gapMm": 1.92
+      },
+      "car-lamp|tex same": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 0.15
+      },
+      "tex|tex opp": {
+       "tris": 62,
+       "cm2": 33994,
+       "gapMm": 0.32
+      },
+      "tex|tex same": {
+       "tris": 129,
+       "cm2": 1309,
+       "gapMm": 0.27
+      }
+     }
+    },
+    "lod1": {
+     "tris": 4753,
+     "buckets": {
+      "car-paint|tex same": {
+       "tris": 4,
+       "cm2": 654,
+       "gapMm": 0.66
+      },
+      "car-paint|car-paint same": {
+       "tris": 24,
+       "cm2": 177,
+       "gapMm": 0.13
+      },
+      "car-glass|car-glass same": {
+       "tris": 8,
+       "cm2": 101,
+       "gapMm": 0.05
+      },
+      "tex|tex opp": {
+       "tris": 32,
+       "cm2": 20227,
+       "gapMm": 1.36
+      },
+      "tex|tex same": {
+       "tris": 6,
+       "cm2": 694,
+       "gapMm": 0.27
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "truck8": {
+   "geo": {
+    "lod0": {
+     "tris": 15740,
+     "buckets": {
+      "car-lamp|car-lamp same": {
+       "tris": 79,
+       "cm2": 957,
+       "gapMm": 0.52
+      },
+      "car-lamp|tex opp": {
+       "tris": 32,
+       "cm2": 2170,
+       "gapMm": 0.55
+      },
+      "tex|tex opp": {
+       "tris": 241,
+       "cm2": 12529,
+       "gapMm": 0.27
+      },
+      "tex|tex same": {
+       "tris": 76,
+       "cm2": 2024,
+       "gapMm": 0.28
+      }
+     }
+    },
+    "lod1": {
+     "tris": 6678,
+     "buckets": {
+      "car-lamp|car-lamp opp": {
+       "tris": 8,
+       "cm2": 1685,
+       "gapMm": 0
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 8,
+       "cm2": 17,
+       "gapMm": 0.08
+      },
+      "tex|tex opp": {
+       "tris": 168,
+       "cm2": 11810,
+       "gapMm": 0.36
+      },
+      "tex|tex same": {
+       "tris": 47,
+       "cm2": 2598,
+       "gapMm": 0.56
+      },
+      "car-lamp|tex opp": {
+       "tris": 1,
+       "cm2": 228,
+       "gapMm": 2.17
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "truck9": {
+   "geo": {
+    "lod0": {
+     "tris": 79900,
+     "buckets": {
+      "car-paint|car-paint opp": {
+       "tris": 20,
+       "cm2": 15,
+       "gapMm": 1.31
+      },
+      "car-paint|car-paint same": {
+       "tris": 4046,
+       "cm2": 2350,
+       "gapMm": 0.13
+      },
+      "car-paint|car-trim opp": {
+       "tris": 98,
+       "cm2": 141,
+       "gapMm": 1.34
+      },
+      "car-paint|car-trim same": {
+       "tris": 165,
+       "cm2": 654,
+       "gapMm": 0.49
+      },
+      "car-glass|car-paint same": {
+       "tris": 15,
+       "cm2": 5,
+       "gapMm": 1.9
+      },
+      "car-glass|car-trim same": {
+       "tris": 318,
+       "cm2": 3475,
+       "gapMm": 1.6
+      },
+      "car-trim|car-trim same": {
+       "tris": 1699,
+       "cm2": 36316,
+       "gapMm": 0.92
+      },
+      "car-trim|car-trim opp": {
+       "tris": 1627,
+       "cm2": 45280,
+       "gapMm": 1
+      },
+      "car-lamp|car-trim same": {
+       "tris": 21,
+       "cm2": 407,
+       "gapMm": 1.08
+      },
+      "car-glass|car-trim opp": {
+       "tris": 34,
+       "cm2": 43,
+       "gapMm": 1.03
+      },
+      "car-glass|car-glass same": {
+       "tris": 90,
+       "cm2": 27,
+       "gapMm": 0.03
+      },
+      "car-glass|car-glass opp": {
+       "tris": 560,
+       "cm2": 26437,
+       "gapMm": 0.15
+      },
+      "car-glass|car-lamp same": {
+       "tris": 40,
+       "cm2": 196,
+       "gapMm": 1
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 16,
+       "cm2": 314,
+       "gapMm": 0.65
+      }
+     }
+    },
+    "lod1": {
+     "tris": 21952,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 182,
+       "cm2": 843,
+       "gapMm": 0.92
+      },
+      "car-paint|car-paint opp": {
+       "tris": 7,
+       "cm2": 9,
+       "gapMm": 0.57
+      },
+      "car-paint|car-trim same": {
+       "tris": 28,
+       "cm2": 631,
+       "gapMm": 1.21
+      },
+      "car-paint|car-trim opp": {
+       "tris": 29,
+       "cm2": 435,
+       "gapMm": 1.66
+      },
+      "car-trim|car-trim opp": {
+       "tris": 398,
+       "cm2": 17555,
+       "gapMm": 1.02
+      },
+      "car-trim|car-trim same": {
+       "tris": 215,
+       "cm2": 5354,
+       "gapMm": 0.99
+      },
+      "car-lamp|car-trim same": {
+       "tris": 10,
+       "cm2": 229,
+       "gapMm": 1.48
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 2.37
+      },
+      "car-glass|car-glass same": {
+       "tris": 131,
+       "cm2": 52,
+       "gapMm": 0.03
+      },
+      "car-glass|car-glass opp": {
+       "tris": 560,
+       "cm2": 26437,
+       "gapMm": 0.15
+      },
+      "car-glass|car-lamp same": {
+       "tris": 40,
+       "cm2": 196,
+       "gapMm": 1
+      },
+      "car-glass|car-trim opp": {
+       "tris": 7,
+       "cm2": 6,
+       "gapMm": 0.45
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 18,
+       "cm2": 367,
+       "gapMm": 0.76
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "ute1": {
+   "geo": {
+    "lod0": {
+     "tris": 47547,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 48,
+       "cm2": 50,
+       "gapMm": 0.1
+      },
+      "car-paint|car-paint opp": {
+       "tris": 2,
+       "cm2": 1,
+       "gapMm": 0.03
+      },
+      "car-paint|car-trim same": {
+       "tris": 59,
+       "cm2": 47,
+       "gapMm": 0.45
+      },
+      "car-paint|car-trim opp": {
+       "tris": 11,
+       "cm2": 4,
+       "gapMm": 0.13
+      },
+      "car-trim|car-trim same": {
+       "tris": 2073,
+       "cm2": 9142,
+       "gapMm": 0.05
+      },
+      "car-trim|car-trim opp": {
+       "tris": 1356,
+       "cm2": 3778,
+       "gapMm": 0.21
+      },
+      "car-lamp|car-trim same": {
+       "tris": 17,
+       "cm2": 17,
+       "gapMm": 0.4
+      },
+      "car-glass|car-trim same": {
+       "tris": 2,
+       "cm2": 3,
+       "gapMm": 2.04
+      },
+      "car-glass|car-glass same": {
+       "tris": 2,
+       "cm2": 3,
+       "gapMm": 0
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 31,
+       "cm2": 2,
+       "gapMm": 0.06
+      }
+     }
+    },
+    "lod1": {
+     "tris": 19871,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 25,
+       "cm2": 78,
+       "gapMm": 0.32
+      },
+      "car-paint|car-trim same": {
+       "tris": 24,
+       "cm2": 49,
+       "gapMm": 0.7
+      },
+      "car-paint|car-paint opp": {
+       "tris": 3,
+       "cm2": 7,
+       "gapMm": 0.19
+      },
+      "car-trim|car-trim opp": {
+       "tris": 137,
+       "cm2": 3433,
+       "gapMm": 0.84
+      },
+      "car-trim|car-trim same": {
+       "tris": 147,
+       "cm2": 9453,
+       "gapMm": 0.23
+      },
+      "car-lamp|car-trim same": {
+       "tris": 9,
+       "cm2": 18,
+       "gapMm": 0.24
+      },
+      "car-glass|car-glass same": {
+       "tris": 2,
+       "cm2": 3,
+       "gapMm": 0
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 6,
+       "cm2": 2,
+       "gapMm": 0.02
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "utv1": {
+   "geo": {
+    "lod0": {
+     "tris": 79937,
+     "buckets": {
+      "car-paint|car-trim same": {
+       "tris": 28,
+       "cm2": 104,
+       "gapMm": 1.97
+      },
+      "car-paint|car-paint same": {
+       "tris": 10,
+       "cm2": 3,
+       "gapMm": 0.36
+      },
+      "car-trim|car-trim opp": {
+       "tris": 5485,
+       "cm2": 89278,
+       "gapMm": 1.6
+      },
+      "car-trim|car-trim same": {
+       "tris": 1449,
+       "cm2": 5947,
+       "gapMm": 0.61
+      },
+      "car-paint|car-trim opp": {
+       "tris": 4,
+       "cm2": 81,
+       "gapMm": 0.06
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 7,
+       "cm2": 3,
+       "gapMm": 1.87
+      },
+      "car-lamp|car-trim same": {
+       "tris": 12,
+       "cm2": 18,
+       "gapMm": 0.5
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 39,
+       "cm2": 12,
+       "gapMm": 0.05
+      },
+      "car-glass|car-lamp same": {
+       "tris": 44,
+       "cm2": 132,
+       "gapMm": 1.79
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 17,
+       "cm2": 113,
+       "gapMm": 1.54
+      }
+     }
+    },
+    "lod1": {
+     "tris": 10388,
+     "buckets": {
+      "car-paint|car-trim opp": {
+       "tris": 17,
+       "cm2": 105,
+       "gapMm": 1.57
+      },
+      "car-paint|car-trim same": {
+       "tris": 32,
+       "cm2": 95,
+       "gapMm": 1.7
+      },
+      "car-paint|car-paint same": {
+       "tris": 10,
+       "cm2": 3,
+       "gapMm": 0.36
+      },
+      "car-trim|car-trim opp": {
+       "tris": 1675,
+       "cm2": 80974,
+       "gapMm": 1.07
+      },
+      "car-trim|car-trim same": {
+       "tris": 77,
+       "cm2": 1021,
+       "gapMm": 0.9
+      },
+      "car-glass|car-trim opp": {
+       "tris": 8,
+       "cm2": 563,
+       "gapMm": 1.12
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 29,
+       "cm2": 10,
+       "gapMm": 0.07
+      },
+      "car-glass|car-lamp same": {
+       "tris": 42,
+       "cm2": 132,
+       "gapMm": 1.82
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 16,
+       "cm2": 114,
+       "gapMm": 1.76
+      },
+      "car-lamp|car-trim same": {
+       "tris": 2,
+       "cm2": 2,
+       "gapMm": 0.88
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 3,
+       "cm2": 3,
+       "gapMm": 1.33
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "utv2": {
+   "geo": {
+    "lod0": {
+     "tris": 68222,
+     "buckets": {
+      "car-paint|car-trim opp": {
+       "tris": 14,
+       "cm2": 7,
+       "gapMm": 0.91
+      },
+      "car-trim|car-trim same": {
+       "tris": 1435,
+       "cm2": 2022,
+       "gapMm": 0.59
+      },
+      "car-trim|car-trim opp": {
+       "tris": 8072,
+       "cm2": 37160,
+       "gapMm": 1.86
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 25,
+       "cm2": 48,
+       "gapMm": 2.11
+      },
+      "car-lamp|car-trim same": {
+       "tris": 4,
+       "cm2": 4,
+       "gapMm": 0.06
+      },
+      "car-glass|car-lamp same": {
+       "tris": 46,
+       "cm2": 47,
+       "gapMm": 1.85
+      },
+      "car-glass|car-glass same": {
+       "tris": 10,
+       "cm2": 1,
+       "gapMm": 0.02
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 13,
+       "cm2": 8,
+       "gapMm": 1.34
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 69,
+       "cm2": 40,
+       "gapMm": 0.19
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 229,
+       "cm2": 1855,
+       "gapMm": 2.12
+      }
+     }
+    },
+    "lod1": {
+     "tris": 11639,
+     "buckets": {
+      "car-paint|car-trim opp": {
+       "tris": 4,
+       "cm2": 2,
+       "gapMm": 1.41
+      },
+      "car-trim|car-trim opp": {
+       "tris": 1548,
+       "cm2": 46993,
+       "gapMm": 1.18
+      },
+      "car-trim|car-trim same": {
+       "tris": 61,
+       "cm2": 939,
+       "gapMm": 0.98
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 26,
+       "cm2": 180,
+       "gapMm": 1.48
+      },
+      "car-glass|car-lamp same": {
+       "tris": 50,
+       "cm2": 51,
+       "gapMm": 1.75
+      },
+      "car-glass|car-glass same": {
+       "tris": 10,
+       "cm2": 1,
+       "gapMm": 0.02
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 7,
+       "cm2": 6,
+       "gapMm": 0.76
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 39,
+       "cm2": 29,
+       "gapMm": 0.27
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 217,
+       "cm2": 1880,
+       "gapMm": 2.12
+      },
+      "car-lamp|car-trim same": {
+       "tris": 4,
+       "cm2": 5,
+       "gapMm": 0.64
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "van1": {
+   "geo": {
+    "lod0": {
+     "tris": 29630,
+     "buckets": {
+      "car-paint|car-trim opp": {
+       "tris": 79,
+       "cm2": 2836,
+       "gapMm": 0.42
+      },
+      "car-paint|car-paint same": {
+       "tris": 403,
+       "cm2": 1184,
+       "gapMm": 0.21
+      },
+      "car-paint|car-trim same": {
+       "tris": 7,
+       "cm2": 24,
+       "gapMm": 1.41
+      },
+      "car-paint|car-paint opp": {
+       "tris": 25,
+       "cm2": 598,
+       "gapMm": 0
+      },
+      "car-trim|car-trim same": {
+       "tris": 443,
+       "cm2": 3596,
+       "gapMm": 0.12
+      },
+      "car-trim|car-trim opp": {
+       "tris": 257,
+       "cm2": 9606,
+       "gapMm": 0.38
+      },
+      "car-glass|car-trim same": {
+       "tris": 18,
+       "cm2": 571,
+       "gapMm": 1.1
+      },
+      "car-glass|car-glass same": {
+       "tris": 22,
+       "cm2": 140,
+       "gapMm": 0.05
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 30,
+       "cm2": 2,
+       "gapMm": 0.01
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 6,
+       "cm2": 91,
+       "gapMm": 0.56
+      }
+     }
+    },
+    "lod1": {
+     "tris": 19130,
+     "buckets": {
+      "car-paint|car-trim opp": {
+       "tris": 43,
+       "cm2": 1682,
+       "gapMm": 0.37
+      },
+      "car-paint|car-paint same": {
+       "tris": 398,
+       "cm2": 1184,
+       "gapMm": 0.21
+      },
+      "car-paint|car-paint opp": {
+       "tris": 25,
+       "cm2": 598,
+       "gapMm": 0
+      },
+      "car-trim|car-trim same": {
+       "tris": 220,
+       "cm2": 1555,
+       "gapMm": 0.2
+      },
+      "car-trim|car-trim opp": {
+       "tris": 87,
+       "cm2": 540,
+       "gapMm": 0.49
+      },
+      "car-paint|car-trim same": {
+       "tris": 2,
+       "cm2": 21,
+       "gapMm": 1.78
+      },
+      "car-glass|car-glass same": {
+       "tris": 22,
+       "cm2": 140,
+       "gapMm": 0.05
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 6,
+       "cm2": 92,
+       "gapMm": 0.56
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "van2": {
+   "geo": {
+    "lod0": {
+     "tris": 20896,
+     "buckets": {
+      "mat|mat same": {
+       "tris": 183,
+       "cm2": 23,
+       "gapMm": 0.04
+      },
+      "car-trim|mat opp": {
+       "tris": 86,
+       "cm2": 1248,
+       "gapMm": 0.7
+      },
+      "car-trim|mat same": {
+       "tris": 1077,
+       "cm2": 4752,
+       "gapMm": 1.14
+      },
+      "mat|mat opp": {
+       "tris": 3,
+       "cm2": 1,
+       "gapMm": 0.09
+      },
+      "car-lamp|mat same": {
+       "tris": 25,
+       "cm2": 302,
+       "gapMm": 1.73
+      },
+      "car-trim|car-trim same": {
+       "tris": 73,
+       "cm2": 1052,
+       "gapMm": 1.8
+      },
+      "car-trim|car-trim opp": {
+       "tris": 7,
+       "cm2": 29,
+       "gapMm": 2.22
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 3,
+       "cm2": 144,
+       "gapMm": 0.86
+      },
+      "car-glass|car-lamp same": {
+       "tris": 30,
+       "cm2": 359,
+       "gapMm": 1.64
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 146,
+       "cm2": 413,
+       "gapMm": 0.99
+      }
+     }
+    },
+    "lod1": {
+     "tris": 6114,
+     "buckets": {
+      "mat|mat same": {
+       "tris": 51,
+       "cm2": 21,
+       "gapMm": 0.04
+      },
+      "car-trim|mat opp": {
+       "tris": 32,
+       "cm2": 336,
+       "gapMm": 0.66
+      },
+      "car-trim|mat same": {
+       "tris": 63,
+       "cm2": 2815,
+       "gapMm": 0.92
+      },
+      "mat|mat opp": {
+       "tris": 2,
+       "cm2": 1,
+       "gapMm": 0.04
+      },
+      "car-trim|car-trim same": {
+       "tris": 27,
+       "cm2": 492,
+       "gapMm": 1.41
+      },
+      "car-trim|car-trim opp": {
+       "tris": 3,
+       "cm2": 42,
+       "gapMm": 2.35
+      },
+      "car-glass|car-lamp same": {
+       "tris": 44,
+       "cm2": 1513,
+       "gapMm": 1.43
+      },
+      "car-glass|car-trim same": {
+       "tris": 2,
+       "cm2": 71,
+       "gapMm": 1.53
+      },
+      "car-lamp|mat same": {
+       "tris": 7,
+       "cm2": 71,
+       "gapMm": 1.69
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 6,
+       "cm2": 23,
+       "gapMm": 2.11
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "van3": {
+   "geo": {
+    "lod0": {
+     "tris": 2992,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 164,
+       "cm2": 1562,
+       "gapMm": 0.05
+      },
+      "car-lamp|car-paint same": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 0.11
+      },
+      "car-lamp|tex opp": {
+       "tris": 3,
+       "cm2": 891,
+       "gapMm": 0.07
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 3,
+       "cm2": 331,
+       "gapMm": 0.01
+      },
+      "tex|tex opp": {
+       "tris": 10,
+       "cm2": 1504,
+       "gapMm": 0
+      }
+     }
+    },
+    "lod1": {
+     "tris": 2992,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 164,
+       "cm2": 1562,
+       "gapMm": 0.05
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 3,
+       "cm2": 331,
+       "gapMm": 0.01
+      },
+      "car-lamp|tex opp": {
+       "tris": 3,
+       "cm2": 891,
+       "gapMm": 0.07
+      },
+      "car-lamp|car-paint same": {
+       "tris": 1,
+       "cm2": 0,
+       "gapMm": 0.11
+      },
+      "tex|tex opp": {
+       "tris": 10,
+       "cm2": 1504,
+       "gapMm": 0
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "van4": {
+   "geo": {
+    "lod0": {
+     "tris": 8900,
+     "buckets": {
+      "car-trim|car-trim same": {
+       "tris": 137,
+       "cm2": 2528,
+       "gapMm": 0.33
+      },
+      "car-trim|car-trim opp": {
+       "tris": 69,
+       "cm2": 5173,
+       "gapMm": 0.25
+      },
+      "car-lamp|car-trim same": {
+       "tris": 6,
+       "cm2": 35,
+       "gapMm": 1.11
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 8,
+       "cm2": 4785,
+       "gapMm": 0.18
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 38,
+       "cm2": 255,
+       "gapMm": 0.28
+      }
+     }
+    },
+    "lod1": {
+     "tris": 5339,
+     "buckets": {
+      "car-trim|car-trim opp": {
+       "tris": 18,
+       "cm2": 706,
+       "gapMm": 0.28
+      },
+      "car-trim|car-trim same": {
+       "tris": 102,
+       "cm2": 1168,
+       "gapMm": 0.29
+      },
+      "car-lamp|car-trim same": {
+       "tris": 6,
+       "cm2": 35,
+       "gapMm": 1.11
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 8,
+       "cm2": 4785,
+       "gapMm": 0.18
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 38,
+       "cm2": 255,
+       "gapMm": 0.28
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "van5": {
+   "geo": {
+    "lod0": {
+     "tris": 23797,
+     "buckets": {
+      "car-lamp|car-trim opp": {
+       "tris": 26,
+       "cm2": 947,
+       "gapMm": 0.32
+      },
+      "car-trim|tex opp": {
+       "tris": 4,
+       "cm2": 154,
+       "gapMm": 1.46
+      },
+      "car-trim|car-trim opp": {
+       "tris": 4,
+       "cm2": 353,
+       "gapMm": 1.38
+      },
+      "car-trim|car-trim same": {
+       "tris": 2,
+       "cm2": 10,
+       "gapMm": 0.09
+      },
+      "car-glass|car-glass same": {
+       "tris": 22,
+       "cm2": 28,
+       "gapMm": 0.04
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 78,
+       "cm2": 1115,
+       "gapMm": 0.55
+      },
+      "car-lamp|tex opp": {
+       "tris": 16,
+       "cm2": 931,
+       "gapMm": 0.4
+      },
+      "tex|tex same": {
+       "tris": 605,
+       "cm2": 2616,
+       "gapMm": 0.4
+      },
+      "car-lamp|tex same": {
+       "tris": 2,
+       "cm2": 4,
+       "gapMm": 1.33
+      },
+      "tex|tex opp": {
+       "tris": 95,
+       "cm2": 2334,
+       "gapMm": 1.06
+      },
+      "car-trim|tex same": {
+       "tris": 6,
+       "cm2": 16,
+       "gapMm": 0.1
+      }
+     }
+    },
+    "lod1": {
+     "tris": 2138,
+     "buckets": {
+      "car-trim|tex same": {
+       "tris": 2,
+       "cm2": 23,
+       "gapMm": 1.94
+      },
+      "car-trim|car-trim opp": {
+       "tris": 4,
+       "cm2": 353,
+       "gapMm": 1.38
+      },
+      "car-trim|car-trim same": {
+       "tris": 2,
+       "cm2": 10,
+       "gapMm": 0.09
+      },
+      "car-glass|tex same": {
+       "tris": 8,
+       "cm2": 224,
+       "gapMm": 1.56
+      },
+      "car-glass|car-glass same": {
+       "tris": 22,
+       "cm2": 28,
+       "gapMm": 0.04
+      },
+      "car-glass|car-lamp same": {
+       "tris": 4,
+       "cm2": 361,
+       "gapMm": 0.74
+      },
+      "tex|tex opp": {
+       "tris": 47,
+       "cm2": 7998,
+       "gapMm": 1.15
+      },
+      "tex|tex same": {
+       "tris": 4,
+       "cm2": 74,
+       "gapMm": 1.17
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "van6": {
+   "geo": {
+    "lod0": {
+     "tris": 94134,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 791,
+       "cm2": 1149,
+       "gapMm": 0.47
+      },
+      "car-paint|car-paint opp": {
+       "tris": 78,
+       "cm2": 48,
+       "gapMm": 0.91
+      },
+      "car-paint|car-trim opp": {
+       "tris": 41,
+       "cm2": 44,
+       "gapMm": 0.71
+      },
+      "car-glass|car-paint opp": {
+       "tris": 132,
+       "cm2": 327,
+       "gapMm": 1.09
+      },
+      "car-glass|car-paint same": {
+       "tris": 773,
+       "cm2": 13530,
+       "gapMm": 1.63
+      },
+      "car-lamp|car-paint same": {
+       "tris": 27,
+       "cm2": 73,
+       "gapMm": 1.88
+      },
+      "car-paint|car-trim same": {
+       "tris": 318,
+       "cm2": 2243,
+       "gapMm": 0.77
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 5,
+       "cm2": 40,
+       "gapMm": 1.73
+      },
+      "car-trim|car-trim opp": {
+       "tris": 860,
+       "cm2": 25347,
+       "gapMm": 1.21
+      },
+      "car-trim|car-trim same": {
+       "tris": 2023,
+       "cm2": 7170,
+       "gapMm": 0.95
+      },
+      "car-glass|car-trim same": {
+       "tris": 811,
+       "cm2": 4036,
+       "gapMm": 0.67
+      },
+      "car-glass|car-trim opp": {
+       "tris": 26,
+       "cm2": 30,
+       "gapMm": 1.84
+      },
+      "car-lamp|car-trim opp": {
+       "tris": 2,
+       "cm2": 26,
+       "gapMm": 2.23
+      },
+      "car-glass|car-glass opp": {
+       "tris": 20,
+       "cm2": 262,
+       "gapMm": 0.48
+      },
+      "car-glass|car-glass same": {
+       "tris": 66,
+       "cm2": 24,
+       "gapMm": 0.05
+      },
+      "car-glass|car-lamp same": {
+       "tris": 18,
+       "cm2": 4,
+       "gapMm": 0.07
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 51,
+       "cm2": 192,
+       "gapMm": 1.27
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 177,
+       "cm2": 4082,
+       "gapMm": 1.46
+      },
+      "car-lamp|car-trim same": {
+       "tris": 1,
+       "cm2": 12,
+       "gapMm": 0.96
+      }
+     }
+    },
+    "lod1": {
+     "tris": 24449,
+     "buckets": {
+      "car-paint|car-paint same": {
+       "tris": 219,
+       "cm2": 1281,
+       "gapMm": 0.58
+      },
+      "car-paint|car-paint opp": {
+       "tris": 66,
+       "cm2": 205,
+       "gapMm": 0.47
+      },
+      "car-glass|car-paint same": {
+       "tris": 283,
+       "cm2": 8533,
+       "gapMm": 1.24
+      },
+      "car-lamp|car-paint same": {
+       "tris": 75,
+       "cm2": 205,
+       "gapMm": 1.14
+      },
+      "car-paint|car-trim same": {
+       "tris": 20,
+       "cm2": 291,
+       "gapMm": 0.89
+      },
+      "car-glass|car-paint opp": {
+       "tris": 27,
+       "cm2": 176,
+       "gapMm": 0.58
+      },
+      "car-trim|car-trim opp": {
+       "tris": 301,
+       "cm2": 9255,
+       "gapMm": 1.1
+      },
+      "car-trim|car-trim same": {
+       "tris": 259,
+       "cm2": 5794,
+       "gapMm": 0.79
+      },
+      "car-paint|car-trim opp": {
+       "tris": 16,
+       "cm2": 22,
+       "gapMm": 0.8
+      },
+      "car-glass|car-trim same": {
+       "tris": 123,
+       "cm2": 868,
+       "gapMm": 0.68
+      },
+      "car-glass|car-trim opp": {
+       "tris": 14,
+       "cm2": 26,
+       "gapMm": 1.22
+      },
+      "car-glass|car-glass same": {
+       "tris": 83,
+       "cm2": 40,
+       "gapMm": 0.05
+      },
+      "car-glass|car-glass opp": {
+       "tris": 22,
+       "cm2": 266,
+       "gapMm": 0.45
+      },
+      "car-glass|car-lamp same": {
+       "tris": 8,
+       "cm2": 3,
+       "gapMm": 0.05
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 44,
+       "cm2": 187,
+       "gapMm": 1.37
+      },
+      "car-lamp|car-lamp opp": {
+       "tris": 163,
+       "cm2": 4053,
+       "gapMm": 1.51
+      },
+      "car-lamp|car-paint opp": {
+       "tris": 10,
+       "cm2": 17,
+       "gapMm": 0.47
+      }
+     }
+    }
+   },
+   "views": {}
+  },
+  "van7": {
+   "geo": {
+    "lod0": {
+     "tris": 58885,
+     "buckets": {
+      "car-paint|car-paint opp": {
+       "tris": 105,
+       "cm2": 104,
+       "gapMm": 0.4
+      },
+      "car-paint|car-paint same": {
+       "tris": 237,
+       "cm2": 258,
+       "gapMm": 1.16
+      },
+      "car-paint|car-trim same": {
+       "tris": 304,
+       "cm2": 797,
+       "gapMm": 1
+      },
+      "car-glass|car-paint same": {
+       "tris": 16,
+       "cm2": 19,
+       "gapMm": 2.12
+      },
+      "car-trim|car-trim same": {
+       "tris": 536,
+       "cm2": 6325,
+       "gapMm": 1.09
+      },
+      "car-trim|car-trim opp": {
+       "tris": 892,
+       "cm2": 2855,
+       "gapMm": 0.91
+      },
+      "car-glass|car-trim same": {
+       "tris": 543,
+       "cm2": 1134,
+       "gapMm": 0.69
+      },
+      "car-paint|car-trim opp": {
+       "tris": 21,
+       "cm2": 1,
+       "gapMm": 0.15
+      },
+      "car-glass|car-trim opp": {
+       "tris": 4,
+       "cm2": 1,
+       "gapMm": 1.29
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 3,
+       "cm2": 11,
+       "gapMm": 0.08
+      },
+      "car-glass|car-glass same": {
+       "tris": 47,
+       "cm2": 78,
+       "gapMm": 0.07
+      },
+      "car-glass|car-lamp same": {
+       "tris": 992,
+       "cm2": 2402,
+       "gapMm": 0.87
+      },
+      "car-glass|car-glass opp": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 0.02
+      },
+      "car-lamp|car-trim same": {
+       "tris": 26,
+       "cm2": 49,
+       "gapMm": 0.1
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 4,
+       "cm2": 0,
+       "gapMm": 0.05
+      }
+     }
+    },
+    "lod1": {
+     "tris": 25577,
+     "buckets": {
+      "car-paint|car-paint opp": {
+       "tris": 20,
+       "cm2": 6,
+       "gapMm": 0.58
+      },
+      "car-paint|car-paint same": {
+       "tris": 190,
+       "cm2": 258,
+       "gapMm": 1.09
+      },
+      "car-paint|car-trim same": {
+       "tris": 195,
+       "cm2": 713,
+       "gapMm": 1.14
+      },
+      "car-trim|car-trim opp": {
+       "tris": 185,
+       "cm2": 869,
+       "gapMm": 0.43
+      },
+      "car-trim|car-trim same": {
+       "tris": 226,
+       "cm2": 6231,
+       "gapMm": 0.93
+      },
+      "car-glass|car-trim same": {
+       "tris": 356,
+       "cm2": 577,
+       "gapMm": 0.56
+      },
+      "car-paint|car-trim opp": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 0.22
+      },
+      "car-glass|car-glass same": {
+       "tris": 47,
+       "cm2": 78,
+       "gapMm": 0.07
+      },
+      "car-glass|car-lamp same": {
+       "tris": 992,
+       "cm2": 2402,
+       "gapMm": 0.87
+      },
+      "car-glass|car-lamp opp": {
+       "tris": 3,
+       "cm2": 11,
+       "gapMm": 0.08
+      },
+      "car-glass|car-trim opp": {
+       "tris": 3,
+       "cm2": 5,
+       "gapMm": 0.21
+      },
+      "car-glass|car-paint same": {
+       "tris": 12,
+       "cm2": 4,
+       "gapMm": 2.06
+      },
+      "car-glass|car-glass opp": {
+       "tris": 2,
+       "cm2": 0,
+       "gapMm": 0.02
+      },
+      "car-lamp|car-trim same": {
+       "tris": 12,
+       "cm2": 15,
+       "gapMm": 0.28
+      },
+      "car-lamp|car-lamp same": {
+       "tris": 4,
+       "cm2": 0,
+       "gapMm": 0.05
+      }
+     }
+    }
+   },
+   "views": {}
+  }
+ }
+}

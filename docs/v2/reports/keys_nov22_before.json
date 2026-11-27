@@ -1,0 +1,197 @@
+{
+ "tag": "before",
+ "when": "2026-11-22T22:58:45.066Z",
+ "probe": {
+  "active": {
+   "id": "nico",
+   "name": "Nico"
+  },
+  "chars": [
+   {
+    "id": "nico",
+    "name": "Nico",
+    "role": "Partner",
+    "active": true,
+    "follow": false,
+    "place": "Key Largo",
+    "pos": {
+     "x": -1008.0958270033676,
+     "y": 0.6228927969932556,
+     "z": 5185.01855344775
+    }
+   },
+   {
+    "id": "mari",
+    "name": "Mari",
+    "role": "Partner",
+    "active": false,
+    "follow": false,
+    "place": "Key Largo",
+    "pos": {
+     "x": -1164.4,
+     "y": 0.05,
+     "z": 5472.8
+    }
+   }
+  ],
+  "mariDebug": {
+   "id": "mari",
+   "mode": "idle",
+   "seat": null,
+   "dist": 327.4891684863288,
+   "target": false,
+   "shots": 0
+  },
+  "player": [
+   -9.83,
+   -0.04,
+   4.03
+  ],
+  "playerWorld": [
+   -1008.1,
+   0.62,
+   5185.02
+  ],
+  "inVehicle": false,
+  "vehicles": [
+   {
+    "key": "sedan2",
+    "at": [
+     -33.51,
+     -0.06,
+     32.27
+    ],
+    "locked": true,
+    "util": null
+   },
+   {
+    "key": "conv1",
+    "at": [
+     -39.71,
+     0.01,
+     39.34
+    ],
+    "locked": false,
+    "util": null
+   },
+   {
+    "key": "van5",
+    "at": [
+     -58.74,
+     0.02,
+     7.11
+    ],
+    "locked": true,
+    "util": null
+   },
+   {
+    "key": "suv15",
+    "at": [
+     34.83,
+     -0.01,
+     27.12
+    ],
+    "locked": true,
+    "util": null
+   },
+   {
+    "key": "suv13",
+    "at": [
+     -78.72,
+     0,
+     40.58
+    ],
+    "locked": true,
+    "util": null
+   },
+   {
+    "key": "truck9",
+    "at": [
+     -12.75,
+     0.82,
+     3.9
+    ],
+    "locked": false,
+    "util": null
+   },
+   {
+    "key": "ute1",
+    "at": [
+     -22.8,
+     0.62,
+     7.2
+    ],
+    "locked": false,
+    "util": null
+   },
+   {
+    "key": "truck2",
+    "at": [
+     -8.27,
+     0.84,
+     12.9
+    ],
+    "locked": true,
+    "util": null
+   },
+   {
+    "key": "atv1",
+    "at": [
+     5.5,
+     0.66,
+     8
+    ],
+    "locked": false,
+    "util": "Nico's yard, beside the pickup"
+   },
+   {
+    "key": "utv2",
+    "at": [
+     7.65,
+     0.78,
+     13.07
+    ],
+    "locked": false,
+    "util": "Nico's yard, toward the street"
+   },
+   {
+    "key": "sedan4",
+    "at": [
+     11.34,
+     0.01,
+     40.08
+    ],
+    "locked": false,
+    "util": null
+   },
+   {
+    "key": "sedan7",
+    "at": [
+     6.87,
+     0.01,
+     39.67
+    ],
+    "locked": false,
+    "util": null
+   }
+  ],
+  "utilPlaced": []
+ },
+ "drive": {
+  "atv1": {
+   "entered": true,
+   "moved": 5.8,
+   "exited": true
+  },
+  "utv2": {
+   "entered": true,
+   "moved": 0,
+   "exited": true
+  }
+ },
+ "eval": "{\"r12canalWater\":{\"vis\":true,\"parentVis\":true,\"ro\":61,\"min\":[-1006.53,-0.11,5146.59],\"max\":[-969.4,-0.11,5183.72]},\"r8water\":{\"vis\":true,\"parentVis\":true,\"ro\":61,\"min\":[-1050.08,-0.11,5118.31],\"max\":[-983.9,0.06,5184.5]},\"r8waterFeather\":{\"vis\":true,\"parentVis\":true,\"ro\":62,\"min\":[-1061.4,-0.11,5107],\"max\":[-993.8,-0.11,5174.6]},\"r8_waterside\":{\"vis\":true,\"parentVis\":true,\"ro\":0,\"min\":[-1025,0.28,5163.21],\"max\":[-1021.58,1.19,5169.6]},\"center\":[-996.8,5157.8],\"isWater\":true,\"ground\":-2.629790711636071,\"sea\":-0.12,\"hits\":[{\"n\":\"ocean\",\"m\":\"PortSolanaOcean\",\"y\":-0.12,\"p\":\"\"},{\"n\":\"ocean:transmit\",\"m\":\"PortSolanaOcean:transmit\",\"y\":-0.12,\"p\":\"ocean\"},{\"n\":\"seabed\",\"m\":\"\",\"y\":-2.7,\"p\":\"\"}]}",
+ "errors": [
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: Part 03\nMaterial Type: MeshPhysicalMaterial\n\nProgram Info Log: Vertex shader is not compiled.\nVERTEX\n\nERROR: 0:612: 'instanceMatrix' : undeclared identifier\nERROR: 0:613: 'instanceMatrix' : undeclared identifier\nERROR: 0:614: 'instanceMatrix' : undeclared identifier\n\n  607: \t#ifdef USE_INSTANCING\n  608: \t\tworldPosition = instanceMatrix * worldPosition;\n  609: \t#endif\n  610: \tworldPosition = modelMatrix * worldPosition;",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: lambert1\nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Vertex shader is not compiled.\nVERTEX\n\nERROR: 0:620: 'instanceMatrix' : undeclared identifier\nERROR: 0:621: 'instanceMatrix' : undeclared identifier\nERROR: 0:622: 'instanceMatrix' : undeclared identifier\n\n  615: \t#ifdef USE_INSTANCING\n  616: \t\tworldPosition = instanceMatrix * worldPosition;\n  617: \t#endif\n  618: \tworldPosition = modelMatrix * worldPosition"
+ ]
+}

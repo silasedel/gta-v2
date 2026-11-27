@@ -1,0 +1,94 @@
+{
+ "when": "2026-11-21T23:37:01.846Z",
+ "args": {
+  "missions": "story2.hardware,story2.pastDue,story2.deepWater,story2.tailLights",
+  "tag": "qa22a",
+  "max": "600"
+ },
+ "missions": {
+  "story2.hardware": {
+   "steps": [
+    "call",
+    "drive",
+    "inside",
+    "counter",
+    "deal",
+    "leave",
+    "ambush",
+    "fight"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "lou"
+   ],
+   "start": 63997,
+   "seconds": 61,
+   "errors": []
+  },
+  "story2.pastDue": {
+   "steps": [
+    "brief",
+    "drive",
+    "walt",
+    "meet",
+    "how",
+    "chase",
+    "cut",
+    "return",
+    "back"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "lean",
+    "all"
+   ],
+   "start": 127439,
+   "seconds": 57,
+   "errors": []
+  },
+  "story2.deepWater": {
+   "steps": [
+    "brief",
+    "board",
+    "out",
+    "dive",
+    "surface",
+    "home",
+    "dock"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 187556,
+   "seconds": 46,
+   "errors": []
+  },
+  "story2.tailLights": {
+   "steps": [
+    "brief",
+    "how",
+    "car",
+    "chase",
+    "drop",
+    "bag",
+    "out"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "tail"
+   ],
+   "start": 236859,
+   "seconds": 91,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "ok": true,
+ "forced": [],
+ "seconds": 329
+}

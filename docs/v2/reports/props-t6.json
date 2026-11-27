@@ -1,0 +1,21 @@
+{
+  "set": "t6",
+  "when": "2026-11-17T08:17:58.858Z",
+  "log": {
+    "helpers:eval": "helpers3 ok",
+    "dt_go:eval": 1,
+    "dt_go": "{\"by\":{\"jersey\":83,\"site_cabin\":1,\"barricade2\":2},\"jersey\":[{\"v\":\"jersey\",\"x\":650.4,\"y\":0.15,\"z\":9},{\"v\":\"jersey\",\"x\":652.5,\"y\":0.15,\"z\":9},{\"v\":\"jersey\",\"x\":654.5,\"y\":0.15,\"z\":8.9}],\"cabin\":[{\"v\":\"site_cabin\",\"x\":658.3,\"y\":0.15,\"z\":3}],\"roll\":[],\"hyd\":[{\"kind\":\"hydrant\",\"x\":385.71,\"y\":0,\"z\":-127.06},{\"kind\":\"hydrant\",\"x\":472.77,\"y\":0,\"z\":-101.59},{\"kind\":\"hydrant\",\"x\":513.28,\"y\":0.15,\"z\":-138.31}]}",
+    "site:eval": "[662.7,-9.3]",
+    "site2:eval": "[663.5,-10]",
+    "curbwork:eval": "none",
+    "hy_setup:eval": 1,
+    "hydrant:eval": "{\"h\":{\"kind\":\"hydrant\",\"x\":385.71,\"y\":0,\"z\":-127.06},\"car\":true}",
+    "hy_go:eval": "{\"car\":[403.1,-131.7],\"dist\":18}",
+    "hy_b": "{\"brk\":{\"items\":48,\"broken\":1,\"debris\":0},\"spray\":1}"
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico",
+    "EXC ReferenceError: baseOf is not defined\n    at tick (http://127.0.0.1:5200/src/world/signs/regulatory.v2.js?t=1794903524233:126:45)",
+    "EXC ReferenceError: baseOf is not defined\n    at tick (http://127.0.0.1:5200/src/world/signs/regulatory.v2.js?t=1794903524233:126:45)\n    at http://127.0.0.1:5200/src/world/signs/regulatory.v2.js?t=1794903524233:133:53\n    at Object.frame [as cb] (http://127.0.0.1:5200/src/main.js:960:76)\n    at pump (http://127.0.0.1:5200/src/render/perfGuards.v2.js?t=1794900978043:322:13)"
+  ]
+}

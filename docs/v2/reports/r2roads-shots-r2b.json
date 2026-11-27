@@ -1,0 +1,129 @@
+{
+  "set": "r2b",
+  "when": "2026-11-17T15:17:43.105Z",
+  "shots": {
+    "cov_resid_stand": {
+      "cam": {
+        "eye": [
+          -693.8,
+          1.8,
+          656.2
+        ],
+        "look": [
+          -694.3,
+          0,
+          672.2
+        ],
+        "edge": {
+          "id": 2291,
+          "name": "Hangar Rd",
+          "kind": "tertiary"
+        }
+      },
+      "ms": 35.6
+    },
+    "cov_resid_high": {
+      "cam": {
+        "eye": [
+          -692.5,
+          30,
+          628.2
+        ],
+        "look": [
+          -695.2,
+          0,
+          718.2
+        ],
+        "edge": {
+          "id": 2291,
+          "name": "Hangar Rd",
+          "kind": "tertiary"
+        }
+      },
+      "ms": 75.3
+    },
+    "cov_dt_stand": {
+      "cam": {
+        "eye": [
+          399.7,
+          1.8,
+          -140.6
+        ],
+        "look": [
+          384,
+          0,
+          -137.5
+        ],
+        "edge": {
+          "id": 1738,
+          "name": "State Road 1042",
+          "kind": "trunk"
+        }
+      },
+      "ms": 85.2
+    },
+    "cov_dt_junction": {
+      "cam": {
+        "eye": [
+          439.6,
+          9.2,
+          -134.5
+        ],
+        "look": [
+          432.6,
+          0,
+          -146.6
+        ],
+        "edge": {
+          "node": 1163,
+          "x": 432.6,
+          "z": -146.6
+        }
+      },
+      "ms": 61.8
+    },
+    "cov_home_junction": {
+      "cam": {
+        "eye": [
+          -1358.5,
+          10,
+          3184.8
+        ],
+        "look": [
+          -1353,
+          0,
+          3199.8
+        ],
+        "edge": {
+          "node": 2044,
+          "x": -1353,
+          "z": 3199.8
+        }
+      },
+      "ms": 30.4
+    },
+    "cov_home_gutter": {
+      "cam": {
+        "eye": [
+          -1291.4,
+          1.8,
+          3206.3
+        ],
+        "look": [
+          -1275.4,
+          0.1,
+          3208.2
+        ],
+        "edge": {
+          "id": 3070,
+          "name": "Royal Palm Way",
+          "kind": "tertiary"
+        }
+      },
+      "ms": 31.9
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+ "set": "probe",
+ "when": "2026-11-17T04:29:49.238Z",
+ "places": {
+  "spawn": {
+   "after": "{\"objs\":8014,\"vis\":4335,\"meshes\":1625,\"autoM\":7526,\"lights\":{\"DirectionalLight+sh\":2,\"HemisphereLight\":1,\"PointLight\":27,\"SpotLight\":6,\"DirectionalLight\":1},\"top\":[[\"Group\",1922],[\"character-ped\",954],[\"city\",707],[\"houses\",537],[\"npc-beach_elder_f\",464],[\"npc-beach_crop_f\",458],[\"nicoHouse\",371],[\"npc-beach_sundress_f\",276],[\"npc-beach_tourist_m\",268],[\"npc-builder_m\",266],[\"npc-beach_tank_m\",264],[\"npc-beach_retiree_m\",262]],\"bodies\":{\"kinPos\":53,\"dyn\":36,\"dyn-off\":6,\"fixed\":15},\"sleeping\":0,\"cols\":1103,\"colsOn\":1068,\"vehicles\":{\"park:sim\":15,\"park:frozen\":6,\"ai:sim\":3,\"ai:ghost\":12},\"peds\":28,\"pedsActive\":28,\"progs\":1011,\"mats\":654}",
+   "base": {
+    "med": 53.7,
+    "p95": 81.6,
+    "avg": 56.58,
+    "renderMs": 19.6,
+    "shadowMs": 1.15,
+    "gpuMs": 50.32,
+    "work": 52.35,
+    "calls": 707,
+    "sys": {
+     "render": 20.53,
+     "world.step": 11.11,
+     "upd:anon#1": 4.74,
+     "fixed:vehiclesFixed": 4.14,
+     "peds": 2.01,
+     "upd:anon#13": 1.04,
+     "audio": 0.97,
+     "upd:update": 0.74,
+     "fixed:playerFixed": 0.58,
+     "upd:unstuckTick": 0.49,
+     "fixed:boatsFixed": 0.33,
+     "hud": 0.31,
+     "upd:anon#27": 0.23
+    },
+    "q": "high",
+    "tris": 4280538,
+    "pending": 88
+   }
+  },
+  "downtown": {
+   "after": "{\"objs\":9133,\"vis\":4494,\"meshes\":1592,\"autoM\":8372,\"lights\":{\"DirectionalLight+sh\":2,\"HemisphereLight\":1,\"PointLight\":27,\"SpotLight\":6,\"DirectionalLight\":1},\"top\":[[\"Group\",3239],[\"character-ped\",1467],[\"city\",1086],[\"npc-beach_crop_f\",546],[\"npc-beach_elder_f\",400],[\"nicoHouse\",371],[\"weapon-pistol\",252],[\"countryside\",153],[\"keysBar\",152],[\"towns\",141],[\"npc-street_tank_f\",140],[\"npc-beach_retiree_m\",138]],\"bodies\":{\"kinPos\":66,\"dyn-off\":18,\"dyn\":15,\"fixed\":13},\"sleeping\":1,\"cols\":1309,\"colsOn\":1228,\"vehicles\":{\"park:frozen\":18,\"park:sim\":3,\"ai:ghost\":17,\"ai:sim\":5},\"peds\":28,\"pedsActive\":19,\"progs\":1054,\"mats\":582}",
+   "base": {
+    "med": 48.7,
+    "p95": 63,
+    "avg": 49.58,
+    "renderMs": 21.4,
+    "shadowMs": 1.27,
+    "gpuMs": 76.45,
+    "work": 48.36,
+    "calls": 636,
+    "sys": {
+     "render": 22.56,
+     "world.step": 8.18,
+     "fixed:vehiclesFixed": 3.15,
+     "peds": 1.76,
+     "audio": 1.23,
+     "interiors": 1.03,
+     "upd:update": 0.97,
+     "upd:anon#13": 0.94,
+     "hud": 0.89,
+     "upd:anon#1": 0.76,
+     "upd:unstuckTick": 0.65,
+     "fixed:playerFixed": 0.62,
+     "upd:anon#27": 0.3,
+     "gameplay": 0.27
+    },
+    "q": "high",
+    "tris": 4396772,
+    "pending": 0
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

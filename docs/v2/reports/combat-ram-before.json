@@ -1,0 +1,255 @@
+{
+ "tag": "before",
+ "runs": [
+  {
+   "kind": "car",
+   "kmh": 30,
+   "contact": true,
+   "impactKmh": 30,
+   "dmgA": 14,
+   "dmgB": 7.4,
+   "crashesA": 1,
+   "vyMax": 0,
+   "spinMax": 0.37,
+   "aEndKmh": 0,
+   "bMoved": 1.33,
+   "uprightA": 1,
+   "uprightB": 1
+  },
+  {
+   "kind": "car",
+   "kmh": 30,
+   "contact": false,
+   "impactKmh": null,
+   "dmgA": 12.3,
+   "dmgB": 0,
+   "crashesA": 1,
+   "vyMax": 0,
+   "spinMax": 0,
+   "aEndKmh": 0,
+   "bMoved": 0.63,
+   "uprightA": 1,
+   "uprightB": 0.95
+  },
+  {
+   "kind": "car",
+   "kmh": 60,
+   "contact": false,
+   "impactKmh": null,
+   "dmgA": 105.7,
+   "dmgB": 0,
+   "crashesA": 1,
+   "vyMax": 0,
+   "spinMax": 0,
+   "aEndKmh": 0.6,
+   "bMoved": 0,
+   "uprightA": 1,
+   "uprightB": 1
+  },
+  {
+   "kind": "car",
+   "kmh": 60,
+   "contact": false,
+   "impactKmh": null,
+   "dmgA": 175.5,
+   "dmgB": 0,
+   "crashesA": 1,
+   "vyMax": 0,
+   "spinMax": 0,
+   "aEndKmh": 0.3,
+   "bMoved": 0,
+   "uprightA": 1,
+   "uprightB": 1
+  },
+  {
+   "kind": "car",
+   "kmh": 90,
+   "contact": false,
+   "impactKmh": null,
+   "dmgA": 361,
+   "dmgB": 0,
+   "crashesA": 1,
+   "vyMax": 0,
+   "spinMax": 0,
+   "aEndKmh": 0.5,
+   "bMoved": 0,
+   "uprightA": 1,
+   "uprightB": 1
+  },
+  {
+   "kind": "car",
+   "kmh": 90,
+   "contact": false,
+   "impactKmh": null,
+   "dmgA": 182.3,
+   "dmgB": 0,
+   "crashesA": 1,
+   "vyMax": 0,
+   "spinMax": 0,
+   "aEndKmh": 0.9,
+   "bMoved": 0,
+   "uprightA": 1,
+   "uprightB": 1
+  },
+  {
+   "kind": "wall",
+   "kmh": 30,
+   "contact": false,
+   "impactKmh": null,
+   "dmgA": 12.9,
+   "dmgB": null,
+   "crashesA": 1,
+   "vyMax": 0,
+   "spinMax": 0,
+   "aEndKmh": 0,
+   "bMoved": null,
+   "uprightA": 1,
+   "uprightB": null
+  },
+  {
+   "kind": "wall",
+   "kmh": 30,
+   "contact": false,
+   "impactKmh": null,
+   "dmgA": 16.9,
+   "dmgB": null,
+   "crashesA": 1,
+   "vyMax": 0,
+   "spinMax": 0,
+   "aEndKmh": 0.3,
+   "bMoved": null,
+   "uprightA": 1,
+   "uprightB": null
+  },
+  {
+   "kind": "wall",
+   "kmh": 60,
+   "contact": false,
+   "impactKmh": null,
+   "dmgA": 4.2,
+   "dmgB": null,
+   "crashesA": 0,
+   "vyMax": 0,
+   "spinMax": 0,
+   "aEndKmh": 0.4,
+   "bMoved": null,
+   "uprightA": 1,
+   "uprightB": null
+  },
+  {
+   "kind": "wall",
+   "kmh": 60,
+   "contact": false,
+   "impactKmh": null,
+   "dmgA": 114.7,
+   "dmgB": null,
+   "crashesA": 1,
+   "vyMax": 0,
+   "spinMax": 0,
+   "aEndKmh": 0.3,
+   "bMoved": null,
+   "uprightA": 1,
+   "uprightB": null
+  },
+  {
+   "kind": "wall",
+   "kmh": 90,
+   "contact": false,
+   "impactKmh": null,
+   "dmgA": 93.8,
+   "dmgB": null,
+   "crashesA": 2,
+   "vyMax": 0,
+   "spinMax": 0,
+   "aEndKmh": 0.2,
+   "bMoved": null,
+   "uprightA": 1,
+   "uprightB": null
+  },
+  {
+   "kind": "wall",
+   "kmh": 90,
+   "contact": false,
+   "impactKmh": null,
+   "dmgA": 228.7,
+   "dmgB": null,
+   "crashesA": 2,
+   "vyMax": 0,
+   "spinMax": 0,
+   "aEndKmh": 0.4,
+   "bMoved": null,
+   "uprightA": 1,
+   "uprightB": null
+  }
+ ],
+ "summary": {
+  "groups": {
+   "car30": {
+    "dmgA": [
+     14,
+     12.3
+    ],
+    "dmgASpread": 1.7,
+    "vyMax": 0,
+    "endKmhSpread": 0,
+    "flipped": 0
+   },
+   "car60": {
+    "dmgA": [
+     105.7,
+     175.5
+    ],
+    "dmgASpread": 69.8,
+    "vyMax": 0,
+    "endKmhSpread": 0.3,
+    "flipped": 0
+   },
+   "car90": {
+    "dmgA": [
+     361,
+     182.3
+    ],
+    "dmgASpread": 178.7,
+    "vyMax": 0,
+    "endKmhSpread": 0.4,
+    "flipped": 0
+   },
+   "wall30": {
+    "dmgA": [
+     12.9,
+     16.9
+    ],
+    "dmgASpread": 4,
+    "vyMax": 0,
+    "endKmhSpread": 0.3,
+    "flipped": 0
+   },
+   "wall60": {
+    "dmgA": [
+     4.2,
+     114.7
+    ],
+    "dmgASpread": 110.5,
+    "vyMax": 0,
+    "endKmhSpread": 0.1,
+    "flipped": 0
+   },
+   "wall90": {
+    "dmgA": [
+     93.8,
+     228.7
+    ],
+    "dmgASpread": 134.9,
+    "vyMax": 0,
+    "endKmhSpread": 0.2,
+    "flipped": 0
+   }
+  },
+  "consoleErrors": 0
+ },
+ "lane": {
+  "x": -1171.0288568297003,
+  "z": 1022.5,
+  "h": 2.356194490192345
+ }
+}

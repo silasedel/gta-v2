@@ -120,7 +120,8 @@ function handle(webRoot) {
     if (!st.isFile()) {
       return notFound();
     }
-    const type = MIME[path.extname(file).toLowerCase()] || 'application/octet-stream';
+    const type =
+      MIME[path.extname(file).toLowerCase()] || 'application/octet-stream';
     const headers = {
       'content-type': type,
       'cache-control': 'no-cache',

@@ -1,0 +1,15 @@
+{
+  "set": "k18",
+  "when": "2026-11-17T11:06:10.291Z",
+  "shots": {
+    "r7_dock_close": {
+      "avgMs": 42.79,
+      "p95Ms": 78.8,
+      "calls": 425,
+      "tris": 5123938
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "when": "2026-11-22T02:33:59.029Z",
+  "runs": {
+    "clean": {
+      "events": [
+        "mission:start story3.school",
+        "mission:step brief",
+        "mission:step approach",
+        "mission:step window",
+        "mission:step classroom",
+        "mission:step cross",
+        "mission:step drive",
+        "mission:step leave",
+        "mission:step sneakBack",
+        "school:spotted cam",
+        "school:lost cam",
+        "mission:step windowOut",
+        "mission:step clear",
+        "mission:pass story3.school"
+      ],
+      "result": "passed",
+      "spotted": 1,
+      "lost": 1,
+      "maxSus": 0,
+      "briefA": true,
+      "briefB": true,
+      "guardAtStart": {
+        "actor": true,
+        "person": "p123",
+        "mode": "patrol",
+        "cams": 3
+      },
+      "fails": 0,
+      "guard": null,
+      "errors": []
+    }
+  },
+  "errors": [],
+  "shots": [],
+  "ok": false
+}

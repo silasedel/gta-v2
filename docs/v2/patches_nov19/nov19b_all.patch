@@ -1,0 +1,249 @@
+diff --git a/src/world/env/ocean.js b/src/world/env/ocean.js
+index c707b8e1..818aa8d4 100644
+--- a/src/world/env/ocean.js
++++ b/src/world/env/ocean.js
+@@ -11,6 +11,9 @@ import { R4WATER } from './freshMask.js';
+ 
+ const SHORE_MAX = 140; // metres encoded in the distance field
+ const DBG = typeof location !== 'undefined' && /[?&]gdbg=1\b/.test(location.search); // r2-ground: depth debug view
++// world_nov19b: pixel-width antialiasing of the shore bands (edge fade, foam lace, wet fringe). ?nov19b=0 = old.
++const NOV19B = !(typeof location !== 'undefined' && /[?&]nov19b=0\b/.test(location.search));
++const AAK = NOV19B ? '1.0' : '0.0';
+ 
+ export function createOcean(game, skyUniforms, normalsTex) {
+   const u = skyUniforms;
+@@ -233,7 +236,12 @@ export function createOcean(game, skyUniforms, normalsTex) {
+         // well, so where the bank is a step / mesh rim (path short even though the water is suddenly deep) the water still
+         // thins out softly over ~0.4 m instead of cutting off on the ground mesh's polygon outline; scaled with distance so
+         // far shores stay soft without going blurry up close.
+-        float kEdge = uSoft > 0.5 ? smoothstep( 0.0, 0.02, softD ) * smoothstep( 0.0, 0.25 + 0.004 * dist, softP ) : 1.0;
++        // world_nov19b (user: "harsh edges, glitching back and forth"): every edge band is at least ~1.5 px wide on screen.
++        // A 2 cm depth band is sub-pixel at range, so the waterline snapped between land and water with each TAA jitter and
++        // the resolve rejected it (crawling, flickering shore). fwidth widens the bands where the depth changes fast per pixel.
++        float aaD = uSoft > 0.5 ? min( fwidth( softD ), 0.5 ) * ${AAK} : 0.0;
++        float aaP = uSoft > 0.5 ? min( fwidth( softP ), 2.0 ) * ${AAK} : 0.0;
++        float kEdge = uSoft > 0.5 ? smoothstep( 0.0, 0.02 + aaD * 1.5, softD ) * smoothstep( 0.0, 0.25 + 0.004 * dist + aaP * 1.5, softP ) : 1.0;
+         kEdge = mix( kEdge, 1.0, wadeK );
+         dP = max( dE, 0.0 );
+         float cv = sqrt( max( 1.0 - ( 1.0 - NdV * NdV ) / 1.769, 0.0 ) ), cs = sqrt( max( 1.0 - ( 1.0 - L.y * L.y ) / 1.769, 0.0 ) );
+@@ -259,12 +267,15 @@ export function createOcean(game, skyUniforms, normalsTex) {
+         float crest = pow( 0.5 + 0.5 * sin( ph ), 6.0 ) * smoothstep( 0.02, 0.12, dE ) * ( 1.0 - smoothstep( 0.4, 1.4, dE ) ) * hK;
+         addC += vec3( 0.02 ) * crest * Ein;
+         float lw = ( 0.004 + 0.006 * ( 0.5 + 0.5 * sin( t * 1.1 + p.x * 0.11 - p.y * 0.07 ) ) ) * clamp( wS / 0.05, 0.6, 2.5 );
+-        float lace = ( 1.0 - smoothstep( 0.0, lw, abs( dE - lw * 0.8 ) ) ) * smoothstep( 0.35, 0.65, oN( p * 2.4 + vec2( t * 0.07, 0.0 ) ) * 0.6 + oN( p * 9.0 - vec2( 0.0, t * 0.1 ) ) * 0.4 ) * hK;
++        float lwA = lw + min( fwidth( dE ), 0.2 ) * 0.75 * ${AAK}; // world_nov19b: no sub-pixel foam line (it sparkled at range)
++        float lace = ( 1.0 - smoothstep( 0.0, lwA, abs( dE - lw * 0.8 ) ) ) * ( lw / lwA ) * smoothstep( 0.35, 0.65, oN( p * 2.4 + vec2( t * 0.07, 0.0 ) ) * 0.6 + oN( p * 9.0 - vec2( 0.0, t * 0.1 ) ) * 0.4 ) * hK;
+         float fA = clamp( lace * 0.55, 0.0, 1.0 ) * smoothstep( -0.01, 0.004, dE );
+         // soft wet-foam fringe on the true edge: a few cm of broken, breathing foam that thins out into the water
+-        if ( uSoft > 0.5 && min( softD, softP * 0.15 ) < 0.12 ) {
++        float eDw = uSoft > 0.5 ? min( fwidth( min( softD, softP * 0.15 ) ), 0.3 ) * ${AAK} : 0.0; // world_nov19b: fringe >= ~1.5 px wide
++        if ( uSoft > 0.5 && min( softD, softP * 0.15 ) < 0.12 + eDw * 1.5 ) {
+           float eD = min( softD, softP * 0.15 ); // the step banks get the same gentle fringe as sloped beaches
+-          float fr = ( 1.0 - smoothstep( 0.004, 0.06 + 0.03 * sin( t * 0.9 + p.x * 0.21 + p.y * 0.17 ), eD ) ) * smoothstep( 0.3, 0.7, oN( p * 3.1 + vec2( t * 0.05, -t * 0.04 ) ) * 0.7 + oN( p * 11.0 ) * 0.3 );
++          float frW = 0.06 + 0.03 * sin( t * 0.9 + p.x * 0.21 + p.y * 0.17 );
++          float fr = ( 1.0 - smoothstep( 0.004, frW + eDw * 1.5, eD ) ) * ( frW / ( frW + eDw * 1.5 ) ) * smoothstep( 0.3, 0.7, oN( p * 3.1 + vec2( t * 0.05, -t * 0.04 ) ) * 0.7 + oN( p * 11.0 ) * 0.3 );
+           fA = max( fA, fr * mix( 0.28, 0.55, wadeK ) );
+         }
+         // the wader's own water: a broken foam collar where the body cuts the surface and small rings running out from it
+diff --git a/src/world/env/waves.js b/src/world/env/waves.js
+index 4a74b372..e0365d03 100644
+--- a/src/world/env/waves.js
++++ b/src/world/env/waves.js
+@@ -16,6 +16,8 @@ import * as THREE from 'three';
+ import { FRESH_U, R4WATER } from './freshMask.js';
+ 
+ const OFF = typeof location !== 'undefined' && /[?&]waves=0\b/.test(location.search);
++// world_nov19b: swell band limit per grid cell (no aliasing far sea). ?nov19b=0 = old.
++const BAND_LIMIT = !(typeof location !== 'undefined' && /[?&]nov19b=0\b/.test(location.search));
+ const G = 9.81,
+   SHORE_MAX = 140,
+   CALM0 = 12,
+@@ -215,11 +217,16 @@ export function createWaves(game, opts = {}) {
+   W.glsl = /* glsl */ `
+     uniform vec4 uWaveA[${N}]; uniform vec4 uWaveB[${N}]; uniform float uWaveTime; uniform float uWaveOn;
+     float waveAtten( float shoreM ) { return uWaveOn * smoothstep( ${CALM0.toFixed(1)}, ${CALM1.toFixed(1)}, shoreM ); }
+-    vec3 waveDisp( vec2 p, float shoreM, out vec3 wn ) {
++    // cell: the grid spacing at this vertex (m). A wave shorter than ~2-3 cells cannot be drawn by the grid: sampled anyway, it
++    // aliases, and every 1.5 m camera snap moves the far vertices to new wave phases (the far sea crawled and popped).
++    // Such components fade out with the cell size (band limit); 0 = full detail (CPU / physics callers).
++    vec3 waveDisp( vec2 p, float shoreM, float cell, out vec3 wn ) {
+       float s = waveAtten( shoreM ); vec3 o = vec3( 0.0 ); vec3 n = vec3( 0.0, 1.0, 0.0 );
+       if ( s <= 0.0 ) { wn = n; return o; }
+       for ( int i = 0; i < ${N}; i++ ) {
+-        vec4 a = uWaveA[ i ]; vec4 b = uWaveB[ i ]; float A = b.x * s;
++        vec4 a = uWaveA[ i ]; vec4 b = uWaveB[ i ];
++        float wl = 6.2832 / a.z;
++        float A = b.x * s * ( 1.0 - ${BAND_LIMIT ? '1.0' : '0.0'} * smoothstep( wl * 0.28, wl * 0.5, cell ) );
+         float th = a.z * dot( a.xy, p ) - a.w * uWaveTime + b.z; float sn = sin( th ), cs = cos( th );
+         float q = min( b.y / ( a.z * A * ${N}.0 + 1e-6 ) * A, b.y * A );
+         o.x += q * a.x * cs; o.z += q * a.y * cs; o.y += A * sn;
+@@ -296,7 +303,9 @@ export function createWaves(game, opts = {}) {
+         if ( uWaveGrid > 0.5 ) wp.xz = position.xz + floor( cameraPosition.xz / ${(1.5).toFixed(1)} ) * ${(1.5).toFixed(1)};
+         float wShoreM = ${SHORE_MAX.toFixed(1)};
+         if ( uHasShore > 0.5 ) { vec2 suv = ( wp.xz - uShoreRect.xy ) * uShoreRect.zw; if ( suv.x > 0.0 && suv.y > 0.0 && suv.x < 1.0 && suv.y < 1.0 ) wShoreM = textureLod( tShore, suv, 0.0 ).r * ${SHORE_MAX.toFixed(1)}; }
+-        vec3 wN; vec3 wD = waveDisp( wp.xz, wShoreM, wN );
++        float wCellD = max( abs( position.x ), abs( position.z ) );
++        float wCell = 1.5 + 0.1 * max( wCellD - 60.0, 0.0 ); // makeGrid: 1.5 m cells to 60 m, then each ring 10 % wider
++        vec3 wN; vec3 wD = waveDisp( wp.xz, wShoreM, wCell, wN );
+         float wFar = 1.0 - smoothstep( 250.0, 600.0, length( wp.xz - cameraPosition.xz ) );
+         wp.xyz += wD * wFar; vWaveN = normalize( mix( vec3( 0.0, 1.0, 0.0 ), wN, wFar ) );`,
+     );
+diff --git a/src/world/miami/seabed.js b/src/world/miami/seabed.js
+index 86a5dc66..856d4cc7 100644
+--- a/src/world/miami/seabed.js
++++ b/src/world/miami/seabed.js
+@@ -17,7 +17,17 @@ export function createSeabed(game, city) {
+     g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(N * N * 3), 3));
+     return g;
+   });
+-  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0 });
++  // world_nov19b (user: "water edges glitching back and forth"): next to the shore the seabed is laid 5 mm under the
++  // terrain's under-water strip (the collider must match the drawn bottom), so the two fought in depth at range and the
++  // bank flickered through the water. The seabed now always loses the depth test to any ground drawn at the same spot.
++  const mat = new THREE.MeshStandardMaterial({
++    vertexColors: true,
++    roughness: 0.6,
++    metalness: 0,
++    polygonOffset: !(typeof location !== 'undefined' && /[?&]nov19b=0\b/.test(location.search)),
++    polygonOffsetFactor: 1.5,
++    polygonOffsetUnits: 4,
++  });
+   // r2-ground: the same soft moving caustics as the terrain under the water (groundShader.js), fading out by 2.5 m depth
+   mat.onBeforeCompile = (sh) => {
+     sh.uniforms.uSbT = U_T;
+diff --git a/src/world/terrain/groundShader.js b/src/world/terrain/groundShader.js
+index b5d3e98b..c7b23ec5 100644
+--- a/src/world/terrain/groundShader.js
++++ b/src/world/terrain/groundShader.js
+@@ -204,6 +204,9 @@ export function recipeUniforms(keys) {
+   };
+ }
+ 
++// world_nov19b: seamless class borders across terrain triangles (see the blend in patchGround). ?nov19b=0 = old.
++const GSEAM = !(typeof location !== 'undefined' && /[?&]nov19b=0\b/.test(location.search));
++
+ export const GROUND_GLSL_HEAD =
+   CAUSTIC_GLSL +
+   /* glsl */ `
+@@ -350,9 +353,17 @@ export function patchGround(mat, lod, opts, tex, U) {
+         GS s2 = s0; if (c2 == c1) s2 = s1; else if (c2 != c0) s2 = gRecipe(c2, wp, gdx, gdy, gWantN);
+         float bn = gN(wp * 0.45) * 0.6 + gN(wp * 1.7 + 3.3) * 0.4;
+         // ground pass: per-corner world noise (two scales) breaks the triangle-shaped class borders into irregular patches
+-        vec3 bnc = vec3(gN(wp * 0.37 + 11.0), gN(wp * 0.37 - 7.0), gN(wp * 0.37 + 23.0)) * 0.65 + vec3(gN(wp * 1.9 + 3.0), gN(wp * 1.9 - 5.0), gN(wp * 1.9 + 9.0)) * 0.35;
++        ${GSEAM ? `// world_nov19b (user: "weird triangle formations" in the grass): the blend was not continuous across triangle edges. The
++        // corner noise was keyed by the corner's slot (0 / 1 / 2, which differs between the two triangles of an edge) and the texture
++        // height term was not scaled by the barycentric, so a corner kept weight on the far edge: every class border showed the
++        // triangle outline as a seam. Now the noise is keyed by the class and every term vanishes at the far edge, and the border
++        // band is a little wider (one soft transition instead of a stepped quilt). ?nov19b=0 = old.
++        vec3 bk = vec3(float(c0), float(c1), float(c2)) * 7.13;
++        vec3 bnc = vec3(gN(wp * 0.37 + bk.x), gN(wp * 0.37 + bk.y), gN(wp * 0.37 + bk.z)) * 0.65 + vec3(gN(wp * 1.9 - bk.x), gN(wp * 1.9 - bk.y), gN(wp * 1.9 - bk.z)) * 0.35;
++        vec3 tw = vBary * mix(vec3(0.3), vec3(1.7), bnc) + vec3(s0.h, s1.h, s2.h) * 0.55 * smoothstep(0.0, 0.3, vBary) + (bn - 0.5) * 0.5 * vBary;
++        float tmx = max(tw.x, max(tw.y, tw.z)) - 0.32; tw = max(tw - tmx, vec3(0.0)); tw /= max(1e-4, tw.x + tw.y + tw.z);` : `vec3 bnc = vec3(gN(wp * 0.37 + 11.0), gN(wp * 0.37 - 7.0), gN(wp * 0.37 + 23.0)) * 0.65 + vec3(gN(wp * 1.9 + 3.0), gN(wp * 1.9 - 5.0), gN(wp * 1.9 + 9.0)) * 0.35;
+         vec3 tw = vBary * mix(vec3(0.3), vec3(1.7), bnc) + vec3(s0.h, s1.h, s2.h) * 0.55 + (bn - 0.5) * 0.5 * vBary; // multiplicative: a corner's weight still vanishes on the far edge (no seam to the next triangle)
+-        float tmx = max(tw.x, max(tw.y, tw.z)) - 0.24; tw = max(tw - tmx, vec3(0.0)); tw /= max(1e-4, tw.x + tw.y + tw.z);
++        float tmx = max(tw.x, max(tw.y, tw.z)) - 0.24; tw = max(tw - tmx, vec3(0.0)); tw /= max(1e-4, tw.x + tw.y + tw.z);`}
+         gs.alb = s0.alb * tw.x + s1.alb * tw.y + s2.alb * tw.z; gs.tilt = s0.tilt * tw.x + s1.tilt * tw.y + s2.tilt * tw.z;
+         gs.ao = s0.ao * tw.x + s1.ao * tw.y + s2.ao * tw.z; gs.rough = s0.rough * tw.x + s1.rough * tw.y + s2.rough * tw.z;
+         gs.h = s0.h * tw.x + s1.h * tw.y + s2.h * tw.z; gs.wet = s0.wet * tw.x + s1.wet * tw.y + s2.wet * tw.z; gs.shore = s0.shore * tw.x + s1.shore * tw.y + s2.shore * tw.z;
+diff --git a/src/world/vegetation/countryside.js b/src/world/vegetation/countryside.js
+index b60502fe..d20940ea 100644
+--- a/src/world/vegetation/countryside.js
++++ b/src/world/vegetation/countryside.js
+@@ -1244,6 +1244,8 @@ const MBAND = {
+     [120, 145, 380, 440],
+   ],
+ };
++// world_nov19b: re-plant a cell in one step when its terrain changes (no blink). ?nov19b=0 = old.
++const REGEN_IN_PLACE = !(typeof location !== 'undefined' && /[?&]nov19b=0\b/.test(location.search));
+ const CELLS = 64,
+   HALF = CELLS * 0.7072,
+   MARGIN = 11,
+@@ -2346,11 +2348,15 @@ export function createCountryside({
+       const h = hSig(c);
+       if (h.some((v, i) => Math.abs(v - c.hs[i]) > 0.02)) {
+         moved++;
+-        c.lists.clear();
+-        c.lv.t = c.lv.s = c.lv.g = 0;
+-        c.grid = null;
+-        c.hs = null;
+-        dirty = true;
++        if (REGEN_IN_PLACE) {
++          c.regen = true;
++        } else {
++          c.lists.clear();
++          c.lv.t = c.lv.s = c.lv.g = 0;
++          c.grid = null;
++          c.hs = null;
++          dirty = true;
++        }
+       }
+     }
+     if (moved) {
+@@ -2358,6 +2364,37 @@ export function createCountryside({
+       st.resampled = (st.resampled || 0) + moved;
+     }
+   }
++  // world_nov19b (user: "things are loading in way too last second"): when the terrain under a cell changed (its LOD streamed
++  // in) the cell was emptied and re-planted level by level over the next frames, so every plant in it blinked out and popped
++  // back near the camera. The cell now keeps its plants until it is re-planted in one step (nearest first, ~2 ms a frame).
++  function regenCells(cam, budgetMs) {
++    const t0 = performance.now();
++    for (;;) {
++      let best = null,
++        bd = Infinity;
++      for (const c of cells.values()) {
++        if (!c.regen) continue;
++        const d = (c.cx - cam.position.x) ** 2 + (c.cz - cam.position.z) ** 2;
++        if (d < bd) {
++          bd = d;
++          best = c;
++        }
++      }
++      if (!best) return;
++      const had = { ...best.lv };
++      best.regen = false;
++      best.lists.clear();
++      best.lv.t = best.lv.s = best.lv.g = 0;
++      best.grid = null;
++      best.hs = null;
++      if (had.t) genTrees(best);
++      if (had.s) genShrubs(best);
++      if (had.g) genGround(best);
++      seal(best);
++      dirty = true;
++      if (performance.now() - t0 > budgetMs) return;
++    }
++  }
+   let frame = 0,
+     lotsSeen = -1,
+     lotsT = 0,
+@@ -2438,6 +2475,7 @@ export function createCountryside({
+     }
+     try {
+       terrainCheck(cam, now);
++      regenCells(cam, 2);
+     } catch (e) {
+       /* never break the streamer */
+     }
+diff --git a/src/world/vegetation/lawn.js b/src/world/vegetation/lawn.js
+index 52c23b75..b4901e82 100644
+--- a/src/world/vegetation/lawn.js
++++ b/src/world/vegetation/lawn.js
+@@ -16,6 +16,8 @@ import { GM_GLSL, gmUniforms } from '../ground/surfaceMask.js';
+ 
+ const MOWN_Z =
+   /beach|nightlife|park|residential|downtown|business|brickell|midtown|edgewater|arts|causeway|commercial/;
++// world_nov19b: soft rim of the lawn field window on the ground. ?nov19b=0 = old.
++const LAWN_RIM = !(typeof location !== 'undefined' && /[?&]nov19b=0\b/.test(location.search));
+ const FN = 256,
+   FSIZE = 128,
+   FRES = FSIZE / FN,
+@@ -424,7 +426,7 @@ float gGust(vec2 p) { vec2 d = uVegWindDir; float along = dot(p, d), across = -p
+         sh.fragmentShader.replace(
+           '#include <emissivemap_fragment>',
+           `
+-  { vec2 fuv = (vGW - uFieldO) / uFieldS; vec4 fl = texture2D(uField, fuv); float inF = step(0.0, fuv.x) * step(fuv.x, 1.0) * step(0.0, fuv.y) * step(fuv.y, 1.0);
++  { vec2 fuv = (vGW - uFieldO) / uFieldS; vec4 fl = texture2D(uField, fuv); float inF = ${LAWN_RIM ? 'smoothstep(0.0, 14.0, min(min(fuv.x, 1.0 - fuv.x), min(fuv.y, 1.0 - fuv.y)) * uFieldS)' : 'step(0.0, fuv.x) * step(fuv.x, 1.0) * step(0.0, fuv.y) * step(fuv.y, 1.0)'}; // world_nov19b: stripes / dryness fade out over the field window's last 14 m (it was a hard square edge that jumped when the field re-centered)
+     float dC = distance(vGW, cameraPosition.xz); vec3 soilC = texture2D(uSoil, vGW * 0.5).rgb * 1.25;
+     float near = 1.0 - smoothstep(26.0, 42.0, dC), bare = fl.b > 0.5 ? (fl.b - 0.5) * 2.0 : 0.0;
+     diffuseColor.rgb = mix(diffuseColor.rgb, soilC * vec3(0.62, 0.95, 0.45), near * 0.55 * inF);

@@ -1,0 +1,166 @@
+{
+ "when": "2026-11-22T04:15:41.295Z",
+ "args": {
+  "per": "480",
+  "max": "3200",
+  "tag": "full"
+ },
+ "missions": {
+  "story6.velvetRope": {
+   "steps": [
+    "brief",
+    "how",
+    "out",
+    "fight",
+    "car",
+    "pickup",
+    "drive",
+    "drop",
+    "out2"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 54723,
+   "seconds": 77,
+   "errors": []
+  },
+  "story6.longLens": {
+   "steps": [
+    "brief",
+    "drive",
+    "shoot",
+    "lens",
+    "how",
+    "meet",
+    "voss",
+    "fight",
+    "press",
+    "end"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 175819,
+   "seconds": 88,
+   "errors": []
+  },
+  "story6.calleOcho": {
+   "steps": [
+    "brief",
+    "car",
+    "race",
+    "cops",
+    "prize"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 308395,
+   "seconds": 208,
+   "errors": []
+  },
+  "story6.armoredTruck": {
+   "steps": [
+    "brief",
+    "truck",
+    "stop",
+    "guards",
+    "doors",
+    "bags",
+    "escape",
+    "clear"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 542464,
+   "seconds": 111,
+   "errors": []
+  },
+  "story6.midnightTide": {
+   "steps": [
+    "brief",
+    "board",
+    "watch",
+    "escape",
+    "clear"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 721854,
+   "seconds": 62,
+   "errors": []
+  },
+  "story6.portBox": {
+   "steps": [
+    "brief",
+    "find",
+    "rig",
+    "load",
+    "gate",
+    "drop",
+    "lose",
+    "clear"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 787003,
+   "seconds": 383,
+   "errors": []
+  },
+  "story6.rosa": {
+   "steps": [
+    "talk",
+    "pick",
+    "work",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 1174637,
+   "seconds": 58,
+   "errors": []
+  },
+  "story6.manny": {
+   "steps": [
+    "talk",
+    "pick",
+    "work",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 1235282,
+   "seconds": 63,
+   "errors": []
+  },
+  "story6.jules": {
+   "steps": [
+    "talk",
+    "pick",
+    "work",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 1302675,
+   "seconds": 58,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "ok": true,
+ "autoCleared": 2,
+ "autoAssist": 0,
+ "rushedGate": false,
+ "forced": [],
+ "seconds": 1362
+}

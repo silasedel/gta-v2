@@ -1,0 +1,10 @@
+{
+ "tag": "ab6",
+ "hour": 11,
+ "perf": {},
+ "errors": [
+  "ERR THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\n\nMaterial Name: car-paint\nMaterial Type: MeshPhysicalMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1831: '+' : wrong operand types - no operation '+' exists that takes a left-hand operand of type 'highp 3-component vector of float' and a right operand of type 'highp 2-component vector of float' (or there is no acceptable conversion)\n\n  1826: \tclearcoatMapN.xy *= clearcoatNormalScale;\n  1827: \tclearcoatN",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: car-paint\nMaterial Type: MeshPhysicalMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1833: '+' : wrong operand types - no operation '+' exists that takes a left-hand operand of type 'highp 3-component vector of float' and a right operand of type 'highp 2-component vector of float' (or there is no acceptable conversion)\n\n  1828: \tclearcoatMapN.xy *= clearcoatNormalScale;\n  1829: \tclearco",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: car-paint\nMaterial Type: MeshPhysicalMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1831: '+' : wrong operand types - no operation '+' exists that takes a left-hand operand of type 'highp 3-component vector of float' and a right operand of type 'highp 2-component vector of float' (or there is no acceptable conversion)\n\n  1826: \tclearcoatMapN.xy *= clearcoatNormalScale;\n  1827: \tclearco"
+ ]
+}

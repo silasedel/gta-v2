@@ -1,0 +1,74 @@
+{
+ "set": "ver",
+ "when": "2026-11-17T05:22:45.590Z",
+ "places": {
+  "spawn": {
+   "after": "{\"frames\":1344,\"changed\":[[\"MeshPhysicalMaterial\",[2,512]],[\"glass:0:1\",[1,384]],[\"lashes\",[1,128]],[\"MeshBasicMaterial\",[1,128]],[\"screen\",[1,128]],[\"frost\",[1,128]],[\"art:cp_castnet\",[1,128]]]}",
+   "base": {
+    "med": 40.5,
+    "p95": 51.3,
+    "avg": 40.81,
+    "renderMs": 20.9,
+    "shadowMs": 1.28,
+    "gpuMs": 56.81,
+    "work": 38.71,
+    "calls": 733,
+    "progSw": 203,
+    "sys": {
+     "render": 21.07,
+     "world.step": 4.57,
+     "peds": 2.09,
+     "fixed:vehiclesFixed": 1.58,
+     "audio": 1.35,
+     "upd:anon#13": 1.02,
+     "upd:update": 0.6,
+     "upd:anon#1": 0.44,
+     "fixed:playerFixed": 0.42,
+     "upd:unstuckTick": 0.42,
+     "hud": 0.35,
+     "fixed:boatsFixed": 0.27,
+     "upd:anon#27": 0.24
+    },
+    "q": "high",
+    "tris": 4396946,
+    "pending": 0
+   }
+  },
+  "downtown": {
+   "after": "{\"frames\":1178,\"changed\":[[\"MeshPhysicalMaterial\",[2,1760]],[\"Glass Main\",[2,220]],[\"Glass Navy\",[1,110]],[\"Glass Blue1\",[1,110]],[\"Glass Green\",[1,110]],[\"lashes\",[1,110]],[\"MeshBasicMaterial\",[1,110]],[\"keysBar:pane\",[1,110]]]}",
+   "base": {
+    "med": 43.7,
+    "p95": 57.4,
+    "avg": 45.53,
+    "renderMs": 19.4,
+    "shadowMs": 1.05,
+    "gpuMs": 19.12,
+    "work": 42.04,
+    "calls": 643,
+    "progSw": 195,
+    "sys": {
+     "render": 19.23,
+     "world.step": 5.95,
+     "fixed:vehiclesFixed": 2.47,
+     "vehicles": 1.94,
+     "peds": 1.86,
+     "interiors": 1.04,
+     "audio": 0.94,
+     "upd:anon#13": 0.87,
+     "hud": 0.84,
+     "upd:update": 0.82,
+     "upd:anon#1": 0.52,
+     "upd:unstuckTick": 0.51,
+     "fixed:playerFixed": 0.48,
+     "upd:anon#27": 0.24
+    },
+    "q": "high",
+    "tris": 5171063,
+    "pending": 0
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

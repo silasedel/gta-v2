@@ -1,41 +1,28 @@
 [
  {
-  "key": "super4",
-  "t100": 3.18,
-  "target": 3.2,
-  "t160": 5.7,
-  "top": 263,
-  "targetTop": 296,
-  "brake100": 39.9,
-  "dev": 1.2,
-  "force": 12294,
-  "mass": 1450,
-  "drive": "rwd"
+  "key": "suv1",
+  "t100": 4.5,
+  "target": 4.5,
+  "t160": 8.53,
+  "top": 218,
+  "targetTop": 220,
+  "brake100": 47.1,
+  "dev": 3.6,
+  "force": 16771,
+  "mass": 2560,
+  "drive": "awd"
  },
  {
-  "key": "coupe3",
-  "t100": 3.6,
-  "target": 3.6,
-  "t160": 6.82,
-  "top": 299,
-  "targetTop": 308,
-  "brake100": 39.9,
-  "dev": 26.9,
-  "force": 11381,
-  "mass": 1515,
-  "drive": "rwd"
- },
- {
-  "key": "sedan6",
-  "t100": 8.07,
-  "target": 8,
-  "t160": 18.07,
-  "top": 182,
-  "targetTop": 200,
-  "brake100": 43.5,
-  "dev": 15.1,
-  "force": 5476,
-  "mass": 1500,
-  "drive": "fwd"
+  "key": "suv3",
+  "t100": 6.02,
+  "target": 6,
+  "t160": 13,
+  "top": 202,
+  "targetTop": 210,
+  "brake100": 45.8,
+  "dev": 0,
+  "force": 12042,
+  "mass": 2700,
+  "drive": "awd"
  }
 ]

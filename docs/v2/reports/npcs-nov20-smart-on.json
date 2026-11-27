@@ -1,0 +1,43 @@
+{
+ "tag": "smart-on",
+ "variants": {
+  "default": {
+   "downtown": {
+    "walk": {
+     "seconds": 10.9,
+     "walkersAvg": 50,
+     "walkersMax": 57,
+     "roadPct": 0,
+     "crossingPct": 1.59,
+     "fieldPct": 0,
+     "bldPct": 0,
+     "overlapPairsAvg": 0.075
+    },
+    "badBy": {},
+    "cost": {
+     "pedsMs": 5.5,
+     "peopleMs": 1.45,
+     "fps": 13.95
+    }
+   },
+   "keys": {
+    "walk": {
+     "seconds": 14.3,
+     "walkersAvg": 61,
+     "walkersMax": 62,
+     "roadPct": 0,
+     "crossingPct": 4.14,
+     "fieldPct": 0,
+     "bldPct": 0,
+     "overlapPairsAvg": 0
+    },
+    "badBy": {},
+    "cost": {
+     "pedsMs": 3.3,
+     "peopleMs": 1.12,
+     "fps": 15.24
+    }
+   }
+  }
+ }
+}

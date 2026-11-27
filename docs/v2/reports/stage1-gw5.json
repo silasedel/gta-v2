@@ -1,0 +1,67 @@
+{
+  "set": "gw5",
+  "when": "2026-11-17T11:26:19.265Z",
+  "runs": {
+    "default": {
+      "dt_air": {
+        "perf": {
+          "avgMs": 194.41,
+          "p50": 75.9,
+          "calls": 459,
+          "tris": 3960136,
+          "gm": {
+            "ms": 1,
+            "n": 22,
+            "cars": 51
+          }
+        },
+        "extra": null
+      },
+      "dt_air2": {
+        "perf": {
+          "avgMs": 63.83,
+          "p50": 60.3,
+          "calls": 971,
+          "tris": 6620669,
+          "gm": {
+            "ms": 2,
+            "n": 68,
+            "cars": 56
+          }
+        },
+        "extra": null
+      },
+      "lh_air": {
+        "perf": {
+          "avgMs": 139.54,
+          "p50": 79.9,
+          "calls": 1033,
+          "tris": 7243054,
+          "gm": {
+            "ms": 2.3,
+            "n": 50,
+            "cars": 54
+          }
+        },
+        "extra": null
+      },
+      "clew_air": {
+        "perf": {
+          "avgMs": 49.87,
+          "p50": 50,
+          "calls": 555,
+          "tris": 2430766,
+          "gm": {
+            "ms": 1.6,
+            "n": 41,
+            "cars": 50
+          }
+        },
+        "extra": null
+      }
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

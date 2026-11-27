@@ -1,0 +1,61 @@
+{
+  "set": "bldh",
+  "when": "2026-11-17T03:53:45.043Z",
+  "shots": {
+    "h_duplex": {
+      "avgMs": 52.85,
+      "p95Ms": 74.9,
+      "fps": 18.9,
+      "calls": 471,
+      "tris": 3197337,
+      "pr": 1,
+      "pos": [
+        -829.7,
+        0,
+        5279.3
+      ]
+    },
+    "h_blue": {
+      "avgMs": 63.98,
+      "p95Ms": 152.2,
+      "fps": 15.6,
+      "calls": 469,
+      "tris": 3583339,
+      "pr": 1,
+      "pos": [
+        -829.7,
+        0,
+        5279.3
+      ]
+    },
+    "h_duplex2": {
+      "avgMs": 39.2,
+      "p95Ms": 55,
+      "fps": 25.5,
+      "calls": 542,
+      "tris": 3410578,
+      "pr": 1,
+      "pos": [
+        -829.7,
+        0,
+        5279.3
+      ]
+    },
+    "h_blue2": {
+      "avgMs": 45.21,
+      "p95Ms": 59.4,
+      "fps": 22.1,
+      "calls": 500,
+      "tris": 3507078,
+      "pr": 1,
+      "pos": [
+        -829.7,
+        0,
+        5279.3
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

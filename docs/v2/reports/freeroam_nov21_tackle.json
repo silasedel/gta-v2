@@ -1,0 +1,330 @@
+{
+  "cases": {
+    "escape": {
+      "hit": {
+        "g": "tackled",
+        "phase": null,
+        "rag": "rag",
+        "speed": 2.83,
+        "busted": false,
+        "cuff": false,
+        "d": 3.26,
+        "copRag": true,
+        "why": "down",
+        "script": "lock|ragdoll|fixed|anim",
+        "stars": 2,
+        "stats": {
+          "windups": 1,
+          "dives": 1,
+          "hits": 1,
+          "dodges": 0,
+          "misses": 0,
+          "escapes": 0,
+          "pinned": 0,
+          "calledOff": 0
+        },
+        "log": [
+          "windup",
+          "dive",
+          "end:hit"
+        ],
+        "glog": [
+          "tackled",
+          "tackle"
+        ]
+      },
+      "st": {
+        "g": "idle",
+        "phase": null,
+        "rag": null,
+        "speed": 0.05,
+        "busted": false,
+        "cuff": false,
+        "d": 2.43,
+        "copRag": false,
+        "why": null,
+        "script": null,
+        "stars": 2,
+        "stats": {
+          "windups": 1,
+          "dives": 1,
+          "hits": 1,
+          "dodges": 0,
+          "misses": 0,
+          "escapes": 1,
+          "pinned": 0,
+          "calledOff": 0
+        },
+        "log": [
+          "windup",
+          "dive",
+          "end:hit",
+          "escape"
+        ],
+        "glog": [
+          "tackleEscape",
+          "miss",
+          "miss"
+        ]
+      },
+      "after": {
+        "g": "idle",
+        "phase": "windup",
+        "rag": null,
+        "speed": 4.15,
+        "busted": false,
+        "cuff": false,
+        "d": 4.62,
+        "copRag": false,
+        "why": null,
+        "script": null,
+        "stars": 2,
+        "stats": {
+          "windups": 2,
+          "dives": 1,
+          "hits": 1,
+          "dodges": 0,
+          "misses": 0,
+          "escapes": 1,
+          "pinned": 0,
+          "calledOff": 0
+        },
+        "log": [
+          "windup",
+          "dive",
+          "end:hit",
+          "escape",
+          "windup"
+        ],
+        "glog": [
+          "tackleEscape",
+          "miss",
+          "miss"
+        ]
+      },
+      "getUpMs": 2145,
+      "ok": true
+    },
+    "natural_1": {
+      "saw": {
+        "g": "idle",
+        "phase": "windup",
+        "rag": null,
+        "speed": 3.47,
+        "busted": false,
+        "cuff": false,
+        "d": 1.76,
+        "copRag": false,
+        "why": null,
+        "script": null,
+        "stars": 2,
+        "stats": {
+          "windups": 3,
+          "dives": 1,
+          "hits": 1,
+          "dodges": 0,
+          "misses": 0,
+          "escapes": 1,
+          "pinned": 0,
+          "calledOff": 0
+        },
+        "log": [
+          "end:hit",
+          "escape",
+          "windup",
+          "end:interrupted",
+          "windup"
+        ],
+        "glog": [
+          "tackleEscape",
+          "miss",
+          "miss"
+        ]
+      },
+      "st": {
+        "g": "idle",
+        "phase": null,
+        "rag": "getup",
+        "speed": 4.13,
+        "busted": false,
+        "cuff": true,
+        "d": 3.8,
+        "copRag": true,
+        "why": "down",
+        "script": "lock|ragdoll|fixed|anim",
+        "stars": 2,
+        "stats": {
+          "windups": 3,
+          "dives": 2,
+          "hits": 2,
+          "dodges": 0,
+          "misses": 0,
+          "escapes": 1,
+          "pinned": 1,
+          "calledOff": 0
+        },
+        "log": [
+          "end:interrupted",
+          "windup",
+          "dive",
+          "end:hit",
+          "pinned"
+        ],
+        "glog": [
+          "tackled",
+          "tackle",
+          "pinned"
+        ]
+      },
+      "ok": true
+    },
+    "natural_2": {
+      "saw": {
+        "g": "idle",
+        "phase": "windup",
+        "rag": null,
+        "speed": 3.48,
+        "busted": false,
+        "cuff": false,
+        "d": 1.72,
+        "copRag": false,
+        "why": null,
+        "script": null,
+        "stars": 2,
+        "stats": {
+          "windups": 4,
+          "dives": 2,
+          "hits": 2,
+          "dodges": 0,
+          "misses": 0,
+          "escapes": 1,
+          "pinned": 1,
+          "calledOff": 0
+        },
+        "log": [
+          "windup",
+          "dive",
+          "end:hit",
+          "pinned",
+          "windup"
+        ],
+        "glog": [
+          "tackled",
+          "tackle",
+          "pinned"
+        ]
+      },
+      "st": {
+        "g": "idle",
+        "phase": null,
+        "rag": "getup",
+        "speed": 4.1,
+        "busted": false,
+        "cuff": true,
+        "d": 3.88,
+        "copRag": true,
+        "why": "down",
+        "script": "lock|ragdoll|fixed|anim",
+        "stars": 2,
+        "stats": {
+          "windups": 4,
+          "dives": 3,
+          "hits": 3,
+          "dodges": 0,
+          "misses": 0,
+          "escapes": 1,
+          "pinned": 2,
+          "calledOff": 0
+        },
+        "log": [
+          "pinned",
+          "windup",
+          "dive",
+          "end:hit",
+          "pinned"
+        ],
+        "glog": [
+          "tackled",
+          "tackle",
+          "pinned"
+        ]
+      },
+      "ok": true
+    },
+    "natural_3": {
+      "saw": {
+        "g": "idle",
+        "phase": "windup",
+        "rag": null,
+        "speed": 3.07,
+        "busted": false,
+        "cuff": false,
+        "d": 1.92,
+        "copRag": false,
+        "why": null,
+        "script": null,
+        "stars": 2,
+        "stats": {
+          "windups": 5,
+          "dives": 3,
+          "hits": 3,
+          "dodges": 0,
+          "misses": 0,
+          "escapes": 1,
+          "pinned": 2,
+          "calledOff": 0
+        },
+        "log": [
+          "windup",
+          "dive",
+          "end:hit",
+          "pinned",
+          "windup"
+        ],
+        "glog": [
+          "tackled",
+          "tackle",
+          "pinned"
+        ]
+      },
+      "st": {
+        "g": "idle",
+        "phase": null,
+        "rag": "getup",
+        "speed": 4.12,
+        "busted": false,
+        "cuff": false,
+        "d": 4.5,
+        "copRag": true,
+        "why": "down",
+        "script": "lock|ragdoll|fixed|anim",
+        "stars": 2,
+        "stats": {
+          "windups": 5,
+          "dives": 4,
+          "hits": 4,
+          "dodges": 0,
+          "misses": 0,
+          "escapes": 2,
+          "pinned": 2,
+          "calledOff": 0
+        },
+        "log": [
+          "pinned",
+          "windup",
+          "dive",
+          "end:hit",
+          "escape"
+        ],
+        "glog": [
+          "tackled",
+          "tackle",
+          "tackleEscape"
+        ]
+      },
+      "ok": true
+    }
+  },
+  "errors": [],
+  "ok": true
+}

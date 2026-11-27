@@ -1,0 +1,414 @@
+{
+ "set": "ab7",
+ "when": "2026-11-18T00:10:13.186Z",
+ "preset": "high",
+ "places": {
+  "spawn": {
+   "counts": {
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+    "timerExt": true,
+    "programs": 783,
+    "texturesLive": 1220,
+    "geometriesLive": 1537,
+    "sceneTextures": 986,
+    "texMB": 3438,
+    "texBySize": {
+     "512": [
+      328,
+      266
+     ],
+     "1k": [
+      395,
+      1781
+     ],
+     "small": [
+      215,
+      4
+     ],
+     "2k": [
+      42,
+      726
+     ],
+     "4k+": [
+      6,
+      458
+     ]
+    },
+    "texBiggest": [
+     [
+      "humans/atlasS.jpg",
+      "5120x4096",
+      107
+     ],
+     [
+      "humans/atlasC.webp",
+      "4096x4096",
+      85
+     ],
+     [
+      "nico_tripo/albedo.webp",
+      "4096x4096",
+      85
+     ],
+     [
+      "nico_tripo/normal.webp",
+      "4096x4096",
+      85
+     ],
+     [
+      "signs/keys_welcome_color.jpg",
+      "4096x2304",
+      48
+     ],
+     [
+      "signs/keys_welcome_normal.jpg",
+      "4096x2304",
+      48
+     ],
+     [
+      "",
+      "2048x3072",
+      32
+     ],
+     [
+      "",
+      "2048x2048",
+      21
+     ],
+     [
+      "",
+      "2048x2048",
+      21
+     ],
+     [
+      "",
+      "2048x2048",
+      21
+     ],
+     [
+      "",
+      "2048x2048",
+      21
+     ],
+     [
+      "",
+      "2048x2048",
+      21
+     ]
+    ],
+    "sceneGeometries": 14410,
+    "geoMB": 673,
+    "postRTsMB": 127,
+    "shadowMaps": {
+     "n": 3,
+     "MB": 144
+    },
+    "meshes": 4146,
+    "visibleMeshes": 2190,
+    "instanced": 1734,
+    "instances": 68499,
+    "skinned": 156,
+    "skinnedVisible": 30,
+    "castShadow": 1167,
+    "transparent": 192,
+    "points": 11,
+    "lines": 7,
+    "lights": 38,
+    "objects": 8791,
+    "materials": 2213,
+    "bodies": {
+     "total": 367,
+     "colliders": 1892,
+     "dynamic": 58,
+     "active": 37,
+     "sleeping": 21,
+     "kinematic": 51,
+     "fixed": 258
+    },
+    "peds": 28,
+    "crowd": 51,
+    "vehicles": 47,
+    "tiles": 368,
+    "pending": 0,
+    "jsHeapMB": 2798
+   },
+   "gpuSync": {
+    "wall": {
+     "shadow": 4.3,
+     "0:RenderPass": 25.3,
+     "2:ContactAO": 0.8,
+     "4:unspecified": 0.3,
+     "6:TAA": 2.3,
+     "7:Object": 0.1,
+     "8:Bloom": 2.4,
+     "10:OutputShader": 0.3,
+     "12:Grade": 0.3,
+     "TOTAL": 36.6,
+     "frames": 32
+    },
+    "cpu": {
+     "shadow": 1.8,
+     "0:RenderPass": 28,
+     "2:ContactAO": 0.9,
+     "4:unspecified": 0.2,
+     "6:TAA": 2.3,
+     "7:Object": 0,
+     "8:Bloom": 3.3,
+     "10:OutputShader": 0.2,
+     "12:Grade": 0.2,
+     "TOTALcpu": 45.9,
+     "TOTAL": 36.4,
+     "frames": 32
+    },
+    "gpu": {
+     "shadow": 2.5,
+     "0:RenderPass": 0,
+     "2:ContactAO": 0.8,
+     "4:unspecified": 0.3,
+     "6:TAA": 2.3,
+     "7:Object": 0.1,
+     "8:Bloom": 2.4,
+     "10:OutputShader": 0.3,
+     "12:Grade": 0.3,
+     "TOTAL": 9
+    }
+   },
+   "fieldCache": {
+    "off": {
+     "med": 72.7,
+     "work": 63.01,
+     "render": 40.05,
+     "calls": 1021,
+     "tris": 9381895,
+     "gpuScene": 0,
+     "shadow": 0,
+     "taa": 0,
+     "velRP": 0,
+     "step": 5.67,
+     "player": 0.76,
+     "peds": 2.01,
+     "veh": 1.49
+    },
+    "on": {
+     "med": 72.6,
+     "work": 68.77,
+     "render": 45.26,
+     "calls": 1019,
+     "tris": 9377019,
+     "gpuScene": 0,
+     "shadow": 0,
+     "taa": 0,
+     "velRP": 0,
+     "step": 7.97,
+     "player": 0.76,
+     "peds": 2.04,
+     "veh": 1.41
+    }
+   }
+  },
+  "keys": {
+   "counts": {
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+    "timerExt": true,
+    "programs": 1045,
+    "texturesLive": 1287,
+    "geometriesLive": 1600,
+    "sceneTextures": 1012,
+    "texMB": 3523,
+    "texBySize": {
+     "512": [
+      342,
+      286
+     ],
+     "1k": [
+      406,
+      1839
+     ],
+     "small": [
+      216,
+      4
+     ],
+     "2k": [
+      42,
+      726
+     ],
+     "4k+": [
+      6,
+      458
+     ]
+    },
+    "texBiggest": [
+     [
+      "humans/atlasS.jpg",
+      "5120x4096",
+      107
+     ],
+     [
+      "humans/atlasC.webp",
+      "4096x4096",
+      85
+     ],
+     [
+      "nico_tripo/albedo.webp",
+      "4096x4096",
+      85
+     ],
+     [
+      "nico_tripo/normal.webp",
+      "4096x4096",
+      85
+     ],
+     [
+      "signs/keys_welcome_color.jpg",
+      "4096x2304",
+      48
+     ],
+     [
+      "signs/keys_welcome_normal.jpg",
+      "4096x2304",
+      48
+     ],
+     [
+      "",
+      "2048x3072",
+      32
+     ],
+     [
+      "",
+      "2048x2048",
+      21
+     ],
+     [
+      "",
+      "2048x2048",
+      21
+     ],
+     [
+      "",
+      "2048x2048",
+      21
+     ],
+     [
+      "",
+      "2048x2048",
+      21
+     ],
+     [
+      "",
+      "2048x2048",
+      21
+     ]
+    ],
+    "sceneGeometries": 14685,
+    "geoMB": 697,
+    "postRTsMB": 127,
+    "shadowMaps": {
+     "n": 3,
+     "MB": 144
+    },
+    "meshes": 4202,
+    "visibleMeshes": 1656,
+    "instanced": 1773,
+    "instances": 62044,
+    "skinned": 162,
+    "skinnedVisible": 1,
+    "castShadow": 830,
+    "transparent": 155,
+    "points": 11,
+    "lines": 8,
+    "lights": 38,
+    "objects": 8841,
+    "materials": 2261,
+    "bodies": {
+     "total": 270,
+     "colliders": 1433,
+     "dynamic": 42,
+     "active": 35,
+     "sleeping": 7,
+     "kinematic": 51,
+     "fixed": 177
+    },
+    "peds": 32,
+    "crowd": 0,
+    "vehicles": 40,
+    "tiles": 392,
+    "pending": 0,
+    "jsHeapMB": 3097
+   },
+   "gpuSync": {
+    "wall": {
+     "shadow": 2.5,
+     "0:RenderPass": 16.7,
+     "2:ContactAO": 0.7,
+     "4:unspecified": 0.3,
+     "6:TAA": 1,
+     "7:Object": 0.1,
+     "8:Bloom": 2.2,
+     "10:OutputShader": 0.3,
+     "12:Grade": 0.3,
+     "TOTAL": 24,
+     "frames": 65
+    },
+    "cpu": {
+     "shadow": 0.4,
+     "0:RenderPass": 17.6,
+     "2:ContactAO": 0.8,
+     "4:unspecified": 0.2,
+     "6:TAA": 1,
+     "7:Object": 0,
+     "8:Bloom": 3,
+     "10:OutputShader": 0.2,
+     "12:Grade": 0.2,
+     "TOTALcpu": 25.1,
+     "TOTAL": 23.3,
+     "frames": 65
+    },
+    "gpu": {
+     "shadow": 2.1,
+     "0:RenderPass": 0,
+     "2:ContactAO": 0.7,
+     "4:unspecified": 0.3,
+     "6:TAA": 1,
+     "7:Object": 0.1,
+     "8:Bloom": 2.2,
+     "10:OutputShader": 0.3,
+     "12:Grade": 0.3,
+     "TOTAL": 7
+    }
+   },
+   "fieldCache": {
+    "off": {
+     "med": 24.7,
+     "work": 22.65,
+     "render": 13.39,
+     "calls": 453,
+     "tris": 1369451,
+     "gpuScene": 0,
+     "shadow": 0,
+     "taa": 0,
+     "velRP": 0,
+     "step": 2.98,
+     "player": 0.28,
+     "peds": 0.63,
+     "veh": 0.25
+    },
+    "on": {
+     "med": 25.1,
+     "work": 24.88,
+     "render": 15.13,
+     "calls": 454,
+     "tris": 1369457,
+     "gpuScene": 0,
+     "shadow": 0,
+     "taa": 0,
+     "velRP": 0,
+     "step": 3.06,
+     "player": 0.29,
+     "peds": 0.72,
+     "veh": 0.23
+    }
+   }
+  }
+ },
+ "boot": "{\"ready\":null,\"gpu\":\"ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)\"}"
+}

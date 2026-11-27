@@ -1,0 +1,48 @@
+{
+  "set": "veg_t1",
+  "when": "2026-11-17T07:26:03.209Z",
+  "shots": {
+    "spawn": {
+      "avgMs": 52.33,
+      "p95Ms": 114.3,
+      "fps": 19.1,
+      "calls": 737,
+      "tris": 4409905,
+      "pr": 1,
+      "pos": [
+        -866.4,
+        0,
+        4831.8
+      ]
+    },
+    "keys_air": {
+      "avgMs": 25.87,
+      "p95Ms": 35.4,
+      "fps": 38.7,
+      "calls": 351,
+      "tris": 2820092,
+      "pr": 1,
+      "pos": [
+        -866.4,
+        0,
+        4831.8
+      ]
+    },
+    "keys_graze": {
+      "avgMs": 19.99,
+      "p95Ms": 28.3,
+      "fps": 50,
+      "calls": 204,
+      "tris": 2507042,
+      "pr": 1,
+      "pos": [
+        -866.4,
+        0,
+        4831.8
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

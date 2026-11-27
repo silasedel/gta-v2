@@ -1,0 +1,170 @@
+diff --git a/src/activities/jetski/jetski.v2.js b/src/activities/jetski/jetski.v2.js
+index f59905f99..f6d349db4 100644
+--- a/src/activities/jetski/jetski.v2.js
++++ b/src/activities/jetski/jetski.v2.js
+@@ -28,8 +28,14 @@ import { buildJetSki, FLOOR_Y } from './model.js';
+ import { straddle } from './rider.js';
+ import { buildStand } from './stand.js';
+ import { JETSKI_SITES, JETSKI_PLANS, DEPOSIT } from '../sites.data.js';
++import { ANCHORS } from '../../systems/economy.js';
+ 
+ export const order = 182;
++// buying a ski outright: the economy sheet's jet ski anchor
++const BUY_PRICE = ANCHORS.boats.jet_ski.price;
++// ?jetskibuy=0 = rentals only (the menu as it was before Nov 21)
++const NO_BUY =
++  typeof location !== 'undefined' && /[?&]jetskibuy=0\b/.test(location.search);
+ const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+ // rider on the PWC (model.js frame): hips on the driver's part of the seat, hands on the grips, heels in the footwells
+ const RIDER_ANCHOR = () => ({
+@@ -518,10 +524,133 @@ export async function initV2(game) {
+             rent(S.def.id, i);
+           },
+         })),
++        ...(NO_BUY
++          ? []
++          : [
++              {
++                label: `Buy one to keep · Pico WaveRider, yours to ride anytime`,
++                price: fmt(BUY_PRICE),
++                disabled: !free.length || !game.garage?.register,
++                fn: () => {
++                  panel.hide();
++                  buy(S.def.id);
++                },
++              },
++            ]),
+         { label: 'No thanks', fn: () => panel.hide() },
+       ],
+     );
+   }
++
++  // ---------------------------------------------------------------- buying a ski (§6: rent or buy)
++  // Same flow as the other owned vehicles: pay from the wallet (bank or card for a vehicle-sized price), then
++  // game.garage.register(vehicle, { how: 'bought', price }) puts it in the owned-vehicle registry, which the save keeps
++  // (property slice). The ski leaves the stand's line; the stand rolls out a fresh rental ski later.
++  function buy(siteId) {
++    const S = R.sites.find((s) => s.def.id === siteId);
++    const G = game.garage;
++    if (!S || !G?.register || R.rental) return false;
++    const k = S.skis
++      .filter((q) => q.b && !q.b.disposed && !q.b.playerDriven)
++      .sort(
++        (a, b) =>
++          Math.hypot(a.slot.x - P().x, a.slot.z - P().z) -
++          Math.hypot(b.slot.x - P().x, b.slot.z - P().z),
++      )[0];
++    if (!k) {
++      notify(game, 'No skis free right now.');
++      return false;
++    }
++    const paid = payCash(game, BUY_PRICE, {
++      to: S.def.brand,
++      memo: 'Jet ski (Pico WaveRider)',
++      place: S.def.name,
++      category: 'vehicle',
++      accepts: ['bank', 'card', 'cash'],
++    });
++    if (!paid) {
++      say(
++        game,
++        ATTENDANT,
++        `She's ${fmt(BUY_PRICE)}, my friend. Rent one till you've got it.`,
++        2800,
++        '#ff8a3d',
++      );
++      try {
++        game.audio?.ui?.('deny');
++      } catch (e) {
++        /* */
++      }
++      return false;
++    }
++    const b = k.b;
++    k.b = null; // off the stand's line: the slot gets a fresh rental ski
++    b.rentalSite = null;
++    b.rentalPaid = true;
++    b.external = true;
++    b.playerOwned = true;
++    const r = G.register(b, {
++      how: 'bought',
++      kind: 'jetski',
++      price: BUY_PRICE,
++      name: `Pico WaveRider #${k.num}`,
++    });
++    if (r) r.custom = { ...(r.custom || {}), skiNum: k.num, owner: null };
++    say(
++      game,
++      ATTENDANT,
++      `Number ${k.num}'s all yours. Papers are in the seat. Enjoy her!`,
++      3200,
++      '#ff8a3d',
++    );
++    notify(
++      game,
++      `You bought jet ski #${k.num} for ${fmt(BUY_PRICE)}. Press F at the ski to climb on.`,
++      4500,
++    );
++    game.stats?.add?.('jetskisBought', 1);
++    game.emit?.('vehicleBought', { vehicle: b, record: r, price: BUY_PRICE });
++    return r;
++  }
++
++  // Owned skis stream like the garage's cars: back in the world where they were left when the player comes near
++  // (the registry's own streaming is off; garage.js streams cars only), and put away far off.
++  let ownT = 0;
++  function ownedSkiTick(dt) {
++    if ((ownT -= dt) > 0) return;
++    ownT = 1;
++    const G = game.garage;
++    if (!G?.records || !B()?.spawn) return;
++    const p = P();
++    for (const r of G.records) {
++      if (r.kind !== 'jetski' || r.location?.kind !== 'world') continue;
++      const pos = r.location.pos;
++      if (!pos) continue;
++      const v = G.liveOf(r.id);
++      const d = Math.hypot(pos[0] - p.x, pos[2] - p.z);
++      if (!v && d < 140) spawnOwned(r);
++      else if (v && d > 300 && v !== game.player.state?.vehicle) {
++        G.syncWorld?.();
++        B().remove(v); // disposed: the registry drops the live link and keeps the record
++      }
++    }
++  }
++  function spawnOwned(r) {
++    const [x, y, z] = r.location.pos;
++    const wet = city.isWater(x, z);
++    const b = B().spawn(
++      'jetski',
++      { x, z },
++      r.location.heading || 0,
++      wet ? {} : { y: y + 0.1 },
++    );
++    if (!b) return;
++    b.external = true;
++    b.playerOwned = true;
++    b.rentalPaid = true;
++    game.garage.adopt(r.id, b);
++    skin(b, { num: r.custom?.skiNum ?? 1 });
++  }
+   function rent(siteId, i) {
+     const S = R.sites.find((s) => s.def.id === siteId),
+       plan = JETSKI_PLANS[i];
+@@ -800,6 +929,7 @@ export async function initV2(game) {
+     skinAll(dt);
+     rideFx(dt);
+     rentalTick(dt);
++    ownedSkiTick(dt);
+   });
+   H.api('jetskiRentals', {
+     sites: R.sites,
+@@ -807,6 +937,8 @@ export async function initV2(game) {
+       return R.rental;
+     },
+     rent,
++    buy,
++    price: BUY_PRICE,
+     endRental,
+     skin,
+     /** test hook: geometry of a site (stand, slots, return point) */

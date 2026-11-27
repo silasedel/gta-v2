@@ -1,0 +1,141 @@
+{
+  "set": "w5",
+  "when": "2026-11-17T22:38:58.625Z",
+  "shots": {
+    "beach_air_pick": {
+      "avgMs": 77.2,
+      "calls": 997
+    },
+    "shore6_low": {
+      "avgMs": 120.18,
+      "calls": 833
+    }
+  },
+  "picks": {
+    "beach_air_pick": [
+      [
+        270,
+        205,
+        [
+          {
+            "d": 125.1,
+            "p": [
+              -997.31,
+              -0.12,
+              4832.99
+            ],
+            "mat": "PortSolanaOcean:transmit",
+            "type": "Mesh",
+            "chain": "ocean:transmit<ocean<Scene"
+          },
+          {
+            "d": 126,
+            "p": [
+              -998.15,
+              -0.32,
+              4832.82
+            ],
+            "mat": "terrain",
+            "type": "Mesh",
+            "chain": "terrain<tile-near--5,24<miami-city<Scene"
+          },
+          {
+            "d": 126.3,
+            "p": [
+              -998.45,
+              -0.39,
+              4832.75
+            ],
+            "mat": "terrain-lod",
+            "type": "Mesh",
+            "chain": "terrain-lod<chunk-mid--2,6<miami-city<Scene"
+          }
+        ]
+      ],
+      [
+        350,
+        190,
+        [
+          {
+            "d": 128,
+            "p": [
+              -997.99,
+              -0.12,
+              4823.48
+            ],
+            "mat": "PortSolanaOcean:transmit",
+            "type": "Mesh",
+            "chain": "ocean:transmit<ocean<Scene"
+          },
+          {
+            "d": 129.1,
+            "p": [
+              -999.07,
+              -0.37,
+              4823.17
+            ],
+            "mat": "terrain-lod",
+            "type": "Mesh",
+            "chain": "terrain-lod<chunk-mid--2,6<miami-city<Scene"
+          }
+        ]
+      ],
+      [
+        180,
+        215,
+        [
+          {
+            "d": 126,
+            "p": [
+              -999.81,
+              -0.12,
+              4841.87
+            ],
+            "mat": "PortSolanaOcean:transmit",
+            "type": "Mesh",
+            "chain": "ocean:transmit<ocean<Scene"
+          },
+          {
+            "d": 126.9,
+            "p": [
+              -1000.59,
+              -0.3,
+              4841.76
+            ],
+            "mat": "terrain",
+            "type": "Mesh",
+            "chain": "terrain<tile-near--6,24<miami-city<Scene"
+          },
+          {
+            "d": 127.3,
+            "p": [
+              -1000.99,
+              -0.39,
+              4841.71
+            ],
+            "mat": "terrain-lod",
+            "type": "Mesh",
+            "chain": "terrain-lod<chunk-mid--2,6<miami-city<Scene"
+          }
+        ]
+      ],
+      [
+        900,
+        128,
+        [
+          {
+            "d": 154.9,
+            "p": [
+              -976.82,
+              -0.12,
+              4742.07
+            ],
+            "mat": "PortSolanaOcean:transmit",
+            "type": "Mesh",
+            "chain": "ocean:transmit<ocean<Scene"
+          }
+        ]
+      ]
+    ]
+  }
+}

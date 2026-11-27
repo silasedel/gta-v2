@@ -1,0 +1,357 @@
+{
+ "set": "drive_phys",
+ "when": "2026-11-17T06:25:48.347Z",
+ "places": {},
+ "drive": {
+  "frames": 1291,
+  "med": 33.3,
+  "p95": 45.6,
+  "p99": 63.7,
+  "max": 340.6,
+  "over25": 1226,
+  "over50": 36,
+  "avg": 34.52,
+  "spikes": [
+   {
+    "t": 64,
+    "gap": 467,
+    "work": 36,
+    "top": [
+     "render 11.4",
+     "world.step 7.4",
+     "upd:anon#1 4.0",
+     "upd:anon#13 2.2"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 3,
+    "calls": 657
+   },
+   {
+    "t": 92.1,
+    "gap": 350,
+    "work": 26,
+    "top": [
+     "render 8.6",
+     "world.step 5.9",
+     "upd:anon#1 2.3"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 414
+   },
+   {
+    "t": 64.1,
+    "gap": 233,
+    "work": 33,
+    "top": [
+     "render 14.1",
+     "world.step 6.0",
+     "upd:anon#1 3.7"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 2,
+    "calls": 757
+   },
+   {
+    "t": 85.3,
+    "gap": 150,
+    "work": 66,
+    "top": [
+     "render 42.7",
+     "world.step 7.5",
+     "upd:anon#1 3.3",
+     "upd:anon#13 2.1"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 6,
+    "calls": 382
+   },
+   {
+    "t": 63.9,
+    "gap": 50,
+    "work": 465,
+    "top": [
+     "render 439.3",
+     "world.step 7.5",
+     "upd:anon#1 4.3",
+     "audio 2.7"
+    ],
+    "newPrograms": 1,
+    "newTextures": 4,
+    "newGeometries": 42,
+    "calls": 1041
+   },
+   {
+    "t": 85.2,
+    "gap": 17,
+    "work": 137,
+    "top": [
+     "render 121.9",
+     "upd:anon#1 3.2",
+     "world.step 3.1"
+    ],
+    "newPrograms": 3,
+    "newTextures": 10,
+    "newGeometries": 20,
+    "calls": 399
+   },
+   {
+    "t": 92,
+    "gap": 17,
+    "work": 339,
+    "top": [
+     "render 320.1",
+     "upd:anon#1 5.5",
+     "world.step 3.7",
+     "upd:anon#13 2.6"
+    ],
+    "newPrograms": 1,
+    "newTextures": 2,
+    "newGeometries": 27,
+    "calls": 421
+   }
+  ],
+  "longTasks": [
+   {
+    "t": 138.9,
+    "ms": 465,
+    "src": "unknown"
+   },
+   {
+    "t": 167.6,
+    "ms": 340,
+    "src": "unknown"
+   },
+   {
+    "t": 136.1,
+    "ms": 222,
+    "src": "unknown"
+   },
+   {
+    "t": 137.2,
+    "ms": 221,
+    "src": "unknown"
+   },
+   {
+    "t": 136.8,
+    "ms": 214,
+    "src": "unknown"
+   },
+   {
+    "t": 137.4,
+    "ms": 211,
+    "src": "unknown"
+   },
+   {
+    "t": 136.5,
+    "ms": 206,
+    "src": "unknown"
+   },
+   {
+    "t": 134.7,
+    "ms": 205,
+    "src": "unknown"
+   }
+  ],
+  "upd": [
+   "(dt) => city.update(dt)",
+   "(dt) => {\n    try {\n      t += dt || 0;\n      const cur = vegUniforms.uVegTime.value;\n      if (game.vegetation.freezeWind) { /* test hook: hold the wind clock ",
+   "(dt) => {\n    try { sense(dt); } catch (e) { /* never break the frame */ }\n    try { updateCrowd(Math.min(dt, 0.1)); } catch (e) { console.warn('[people] crowd'"
+  ],
+  "newPrograms": [
+   " | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,false,false,false,false,false,false",
+   "npcBrow | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,",
+   "npcEye | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv,false,false,false,false,false,fa",
+   "Bus Stop Material | physical,STANDARD,,highp,srgb,306,256,uv,false,false,false,false,uv,false,false,uv,uv,fals",
+   "Bus Stop Material | physical,STANDARD,,highp,srgb,306,256,uv,false,false,false,false,uv,false,false,uv,uv,fals",
+   "Bus Stop Material | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,uv,",
+   "Bus Stop Material | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,uv,",
+   " | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,uv,fal",
+   "MARBLE | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv,false,false,false,false,false,fa",
+   "Surface 8 | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,false,false,false,false,false,false",
+   "Surface 16 | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,false,false,false,false,false,false",
+   "house:shopGlass | physical,STANDARD,,highp,srgb,306,256,uv,false,false,false,false,false,false,false,false,f",
+   "house:shopGlass | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,"
+  ],
+  "tiles": 428,
+  "phys": {
+   "spikes": [
+    {
+     "ms": 51,
+     "t": 54.5,
+     "dyn": 53,
+     "kin": 65,
+     "awake": 32,
+     "cols": 1545,
+     "createdSinceLast": 14,
+     "tris": 0,
+     "removed": 0,
+     "fast": [
+      [
+       410,
+       0.2,
+       -123,
+       0,
+       5,
+       ""
+      ],
+      [
+       478,
+       0.7,
+       -140,
+       7.1,
+       3,
+       ""
+      ],
+      [
+       424,
+       0.1,
+       -209,
+       10.4,
+       1,
+       "ccd"
+      ],
+      [
+       424,
+       0.3,
+       -209,
+       10.1,
+       1,
+       "ccd"
+      ],
+      [
+       424,
+       0.7,
+       -208,
+       8.4,
+       1,
+       "ccd"
+      ],
+      [
+       424,
+       0.1,
+       -208,
+       10.5,
+       1,
+       "ccd"
+      ],
+      [
+       424,
+       0.3,
+       -208,
+       10.2,
+       1,
+       "ccd"
+      ],
+      [
+       424,
+       0.7,
+       -208,
+       8.4,
+       1,
+       "ccd"
+      ]
+     ],
+     "cam": [
+      407,
+      -112
+     ]
+    },
+    {
+     "ms": 43.3,
+     "t": 54.5,
+     "dyn": 53,
+     "kin": 65,
+     "awake": 32,
+     "cols": 1545,
+     "createdSinceLast": 0,
+     "tris": 0,
+     "removed": 0,
+     "fast": [
+      [
+       410,
+       0.2,
+       -123,
+       0,
+       5,
+       ""
+      ],
+      [
+       478,
+       0.7,
+       -139,
+       7.2,
+       3,
+       ""
+      ],
+      [
+       425,
+       0.2,
+       -209,
+       10.5,
+       1,
+       "ccd"
+      ],
+      [
+       425,
+       0.4,
+       -209,
+       10.1,
+       1,
+       "ccd"
+      ],
+      [
+       424,
+       0.7,
+       -208,
+       8.3,
+       1,
+       "ccd"
+      ],
+      [
+       424,
+       0.1,
+       -208,
+       10.6,
+       1,
+       "ccd"
+      ],
+      [
+       424,
+       0.3,
+       -208,
+       10.1,
+       1,
+       "ccd"
+      ],
+      [
+       424,
+       0.7,
+       -208,
+       8.2,
+       1,
+       "ccd"
+      ]
+     ],
+     "cam": [
+      407,
+      -112
+     ]
+    }
+   ],
+   "created": 1227,
+   "createdTris": 146915,
+   "removed": 286,
+   "lastCreated": 1227,
+   "lastTris": 146915,
+   "lastRemoved": 286
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

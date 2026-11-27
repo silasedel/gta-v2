@@ -1,0 +1,119 @@
+{
+ "note": "per-model load (fresh module, no cache), ms and longest main-thread task; runtime = layersBaked stripped from the manifest (old load-time pass). Nov 20 evening, machine load ~8-9.",
+ "run1": {
+  "baked": {
+   "suv4": {
+    "ok": true,
+    "ms": 1006,
+    "maxTask": 80,
+    "tasks": 2
+   },
+   "sedan8": {
+    "ok": true,
+    "ms": 800,
+    "maxTask": 66,
+    "tasks": 5
+   },
+   "truck9": {
+    "ok": true,
+    "ms": 705,
+    "maxTask": 67,
+    "tasks": 2
+   },
+   "suv10": {
+    "ok": true,
+    "ms": 794,
+    "maxTask": 83,
+    "tasks": 2
+   },
+   "truck2": {
+    "ok": true,
+    "ms": 837,
+    "maxTask": 69,
+    "tasks": 2
+   },
+   "super3": {
+    "ok": true,
+    "ms": 450,
+    "maxTask": 0,
+    "tasks": 0
+   }
+  },
+  "runtime": {
+   "suv4": {
+    "ok": true,
+    "ms": 1162,
+    "maxTask": 80,
+    "tasks": 1
+   },
+   "sedan8": {
+    "ok": true,
+    "ms": 920,
+    "maxTask": 63,
+    "tasks": 1
+   },
+   "truck9": {
+    "ok": true,
+    "ms": 1062,
+    "maxTask": 73,
+    "tasks": 1
+   },
+   "suv10": {
+    "ok": true,
+    "ms": 1052,
+    "maxTask": 59,
+    "tasks": 2
+   },
+   "truck2": {
+    "ok": true,
+    "ms": 862,
+    "maxTask": 0,
+    "tasks": 0
+   },
+   "super3": {
+    "ok": true,
+    "ms": 919,
+    "maxTask": 67,
+    "tasks": 1
+   }
+  }
+ },
+ "run2_baked": {
+  "suv4": {
+   "ok": true,
+   "ms": 918,
+   "maxTask": 73,
+   "tasks": 3
+  },
+  "sedan8": {
+   "ok": true,
+   "ms": 827,
+   "maxTask": 103,
+   "tasks": 4
+  },
+  "truck9": {
+   "ok": true,
+   "ms": 753,
+   "maxTask": 68,
+   "tasks": 3
+  },
+  "suv10": {
+   "ok": true,
+   "ms": 738,
+   "maxTask": 70,
+   "tasks": 1
+  },
+  "truck2": {
+   "ok": true,
+   "ms": 871,
+   "maxTask": 77,
+   "tasks": 2
+  },
+  "super3": {
+   "ok": true,
+   "ms": 811,
+   "maxTask": 0,
+   "tasks": 0
+  }
+ }
+}

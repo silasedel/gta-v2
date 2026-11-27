@@ -280,3 +280,126 @@ The ocean / bay edge is now faded by the true water depth AND the view ray's pat
    --no-copy`, which does not touch the Desktop copy). From 05:45 I need the machine quiet for about 30 minutes: no headless
    browsers or vite builds, and the Desktop Southline closed. In that window I run High, then Medium, in the built app:
    `node tools/v2/bench.mjs --label gate-high --app desktop/dist/mac-arm64/Southline.app --preset high`.
+
+## Nov 20 (night) — from the intro prison / robbery agent (panels 1-7): models for the user to generate
+Done (Nov 20, day): the user's prison downloads in `Models/_Incoming_nov20_prison/` replaced the code-built toilet-sink,
+bunk and bedding (`tools/v2/story/build_prison_props.sh`), so the three generation requests that stood here are closed.
+- (Done, already in `nearestTalkable()`.) **People agent (src/npc/talk.js):** the "[U] Talk to <name>" prompt shows over story cutscenes (seen in the robbery's
+   cafe close-up: "Talk to Ricardo"). Please return null from `nearestTalkable()` while `game.story?.cutscenes?.active`
+   (or `game.player.script?.cutscene`) is set.
+
+## Nov 20 — from the metro agent (src/world/metro/**): models for the user to generate
+The Southline stations are now walk-in (station.js builds them in code from high-res tile / terrazzo / steel textures and
+the Subway 1 kit's benches, bins, cameras and speakers; the train is the Subway 1 car pair). These pieces are still
+code-built from textured boxes and should be replaced by models. Put the downloads in `Models/_Incoming_metro/`; the
+metro agent converts them (`tools/v2/metro/`). Real-world scale in meters, +Y up, origin at the floor, PBR (color,
+normal, roughness, metalness), under ~20k triangles each, no logos or real brand names.
+1. **Fare gate bank** — "A row of four modern subway fare gates for a city metro station: brushed stainless steel
+   cabinets 1.6 m long, 1.0 m tall and 0.26 m wide, rounded ends, a dark glass top with a small green arrow light and a
+   card reader pad, frosted glass paddle doors standing open between the cabinets, 0.9 m wide passages, clean and lightly
+   scuffed. Game-ready, PBR textures, real-world scale."
+2. **Platform screen door module** — "One 5 m module of subway platform screen doors: floor-to-header frameless glass
+   panels 2.35 m tall in brushed steel posts, a pair of sliding glass door leaves 1.7 m wide in the middle (closed),
+   a 0.42 m steel header box above with a thin LED status strip and a small destination screen, rubber door edges,
+   yellow-and-black warning decals on the glass. Game-ready, PBR, real-world scale, door leaves as separate objects."
+3. **Linear LED pendant light** — "A 4 m long suspended linear LED light fixture for a subway platform ceiling: slim
+   black aluminum housing 0.12 m wide, opal diffuser underneath (separate emissive material), two thin steel suspension
+   cables. Game-ready, PBR, real-world scale."
+4. **Hanging wayfinding sign frame** — "A double-sided suspended transit wayfinding sign box 3.2 m x 0.45 m x 0.12 m,
+   black powder-coated aluminum frame with rounded corners, blank flat faces for an applied graphic (separate material),
+   two ceiling drop rods. Game-ready, PBR, real-world scale."
+5. **Freestanding route-map totem** — "A freestanding transit information totem 2.3 m tall, 1.0 m wide, 0.12 m deep:
+   brushed steel frame on a weighted base, two blank glass-covered poster faces (separate material) for a line map. PBR."
+
+## Nov 20 — from the Everglades / airboat agent (src/world/everglades/**, airboat tour): models for the user
+
+The spring-run look (target `docs/v2/plan/everglades_airboat_TARGET.webp`) now uses the user's Oak Tree 3, Fern 1 and
+Boat 10 airboat. The library has no birds and no lookout tower, so those are code-built for now. If the user can
+download these, they replace the code versions with no other change (drop the files in `Models/_Inbox/`):
+
+1. **Great egret, flying (rigged or with a wing-flap animation)** — "great egret / white heron, low poly game model,
+   wings spread, rigged with a flap cycle, under 5k triangles, PBR textures". Also one **standing / wading** pose.
+   Used by `flocks.js` (flocks over the river) and `wildlife.js` (wading birds). Today: procedural white birds.
+2. **Wooden observation tower / lookout, three stories** — "wooden nature-park observation tower, 3 levels with
+   switchback stairs inside the frame, railings, small hip roof, about 12-14 m tall, under 25k triangles, weathered
+   wood PBR". Used by `tower.js` at the bend near Gator Gus. Today: a code-built timber tower (it works and is climbable).
+3. *(nice to have)* **Live oak with Spanish moss baked into the crown** (broad, 15-20 m wide), and a **saw palmetto /
+   dwarf palmetto clump** under 3k triangles (the library's Sabal Minor 1 is a 119 MB scan, too heavy to use).
+
+## Nov 20 — from the water / physics agent (src/fx/water.v2.js, swimming in src/main.js): swim animations for the user
+
+The game has no swim motion capture: the only swim clip is the code-built front crawl in `src/player/proceduralClips.js`
+(`clips.swim`), used for every swim state (idle, swim, sprint swim, underwater). Swimming, diving, breath and climbing out
+all work; they would look far better with real clips. Please download these for the Nico rig (Mixamo or similar, "in
+place" where offered, 30 fps, no root motion except the climbs) and drop them in `Models/_Incoming_nov20_swim/`:
+
+1. **Treading water (idle)** — Mixamo search "Treading Water": "upright in deep water, head and shoulders above the
+   surface, slow sculling hands at chest height, egg-beater legs, gentle bob, seamless loop".
+2. **Surface swim (front crawl)** — Mixamo search "Swimming": "front crawl at an easy pace, body flat at the surface,
+   head turning to breathe every third stroke, flutter kick, seamless in-place loop".
+3. **Sprint swim** — "fast freestyle sprint, high stroke rate, strong kick with white water, head down, in-place loop".
+4. **Underwater swim** — "underwater breaststroke / dolphin kick, body horizontal, arms sweeping wide, slow glide between
+   strokes, in-place loop".
+5. **Surface dive** — "duck dive from treading water: bend at the hips, head and arms go down first, legs lift out of the
+   water and follow, ends heading down at 45 degrees".
+6. **Climb out onto a ledge / dock** — Mixamo search "Climbing" / "Swim To Edge": "from treading water, hands on a ledge
+   0.5-1.0 m above the water, push up, swing one knee onto the edge and stand up; with root motion".
+7. **Ladder climb out of the water** — "climbing a vertical dock ladder out of the water, start (grab from swimming),
+   loop (one rung per cycle) and top (step off onto the deck)".
+8. **Wading walk** — "walking through waist-deep water: high knees, arms raised slightly for balance, slow heavy
+   steps, in-place loop".
+9. **Jump / fall into water** — "running jump off a dock feet first, arms out, and a fall-flail for long drops".
+
+Until then: idle and treading use the code-built crawl clip at a slow rate, sprint swim the same clip faster, wading the
+walk clip with the wading pose. Owner of `src/player/proceduralClips.js` / the character track: wire them into the
+`swim` / `idleStyle: 'swim'` slots when they arrive (states: `game.player.swimming`, `headUnderwater`, `state.sprint`).
+
+## Nov 20 (day): intro sound effects to download (story agent, src/story/soundscape.js)
+**Status Nov 20 (sfx track):** items 1, 2, 3, 4, 7, 8 and 9 are DONE from the user's downloads (filed, looped and leveled,
+see docs/v2/reports/sfx_nov20.md); 5, 6 and 10 are still open.
+Each intro part now plays its own sound (real recordings from `public/assets/audio/`, no generic bed). These are missing
+from the library; until they arrive a stand-in plays (named in brackets). Ogg or WAV, 44.1/48 kHz, royalty free, no
+music, no voices that say words. Drop them in `Models/_Inbox/audio/` with the name given and I will file and level them.
+1. **DONE** (`vehicles:police_radio`, 3 loops) `police_radio_chatter` (opening street; stand-in: none): 30-60 s loop of a car's police radio heard from a few meters
+   away: squelch tails, short static bursts, a dispatcher talking in unintelligible bursts, 2-3 variants.
+2. **DONE** (`ambience:cell_door_slam`, `cell_door_unlatch`; one recording, near / far by the soundscape) `cell_door_slam` (prison; stand-in: a car door pitched down): heavy steel cell door slammed shut in a concrete corridor,
+   metallic bang with a long echoey tail, 6 variants, some close, some far down the block.
+3. **DONE** (`ambience:keys_jingle` x4, `keys_shake` x6, `lock_turn`) `keys_jingle` (prison guard; stand-in: none): a large ring of metal keys jingling on a duty belt while walking, and a
+   key turning in a heavy lock, 4 + 3 variants.
+4. **DONE** (`ambience:prison_buzzer` 2 s, `prison_buzzer_long` 3.4 s) `cell_block_buzzer` (prison; stand-in: a synthesized buzz): the harsh electric buzzer of a prison door or count, 1 s and
+   3 s versions.
+5. `cell_block_walla` (prison; stand-in: bar chatter, muffled): 60 s loop of many women murmuring and calling out
+   indistinctly in a large concrete cell block, distant, echoey.
+6. `fire_escape_clank` (escape; stand-in: metal landing sounds): footsteps and hand impacts on an old steel fire escape,
+   rattling stairs, 8 variants.
+7. **DONE** (`vehicles:outboard_low` / `outboard_high` loops, boat engines in src/audio/craft.js; a longtail and a river boat, not a 200 hp outboard) `outboard_idle` / `outboard_run` (Nico's boat cutscenes): a 150-250 hp outboard motor idling and running at
+   half throttle, loops, from the boat's deck.
+8. **DONE** (`ambience:prop_flyby` x2, `vehicles:prop_cruise` loop, `prop_start`) `prop_plane_flyby` (drop plane, seaplane; stand-in: the airliner `airplane`): a single-engine propeller plane flying past
+   low over water, 3 variants, and a 60 s cockpit loop of a floatplane at cruise.
+9. **DONE** (`ambience:bed_swamp_night`, `bed_swamp_frogs`) `swamp_insects_night` (swamp; stand-in: night crickets): 60 s loop of a Florida swamp at night: cicadas, katydids,
+   tree frogs, no traffic.
+10. `water_lap_hull` (boat, dock; stand-in: beach surf, low): small waves lapping against a fiberglass hull and pilings, loop.
+
+## Nov 20: engine fire and car explosion sounds (vehicle fire track, src/fx/carFire.v2.js)
+**Status Nov 20 (sfx track):** 1, 2 and 3 are DONE from the user's downloads (fewer variants than asked: one fire loop,
+two close and two distant explosions); `game.audio.fireLoop` and `car_explosion` use them. 4 and 5 are still open.
+Burning cars and car explosions work now with what is in the library: the burning crackle is synthesized
+(`game.audio.fireLoop`) and the car explosion layers the existing `explosion` recordings with a sub thump, crash,
+glass and clunk samples (`car_explosion` in src/core/audio.js). Real recordings would sound better. Ogg or WAV,
+44.1/48 kHz, royalty free, no music. Drop them in `Models/_Inbox/audio/` with these names and I will file and level them.
+1. **DONE** (`vehicles:fire_car_loop`, one 13.9 s loop; size by gain and brightness) `fire_car_loop`: a car's engine bay on fire heard from 5-10 m: roaring flames, crackles, pops, plastic hissing.
+   60 s seamless loop, 2 variants (small and fully involved).
+2. **DONE** (`combat:explosion_car` x2) `car_explosion`: a whole car exploding (fuel tank), close, with the metal debris raining down after. 6 variants, at
+   least 3 s each with the tail.
+3. **DONE** (`combat:explosion_distant` x2, delayed by the speed of sound) `explosion_distant`: the same kind of blast heard from 200-500 m between buildings (low rumble and slapback), 4 variants.
+4. `debris_metal_land`: car panels and small metal parts hitting asphalt and sliding, 8 short variants.
+5. Optional, visual: an explosion fireball flipbook (8x8 frames, 2048 px or larger, black background or with alpha),
+   for example a licensed VFX pack. The explosion is procedural now (noise-lit billboards) and looks good; a filmed
+   flipbook could still add detail up close.
+
+## Nov 20 (day): wanted animation clip (story agent)
+- **"Relaxed lying on back, hand behind head"** (Mixamo-style humanoid, in place, 6-10 s idle loop): lying on the back on
+  a bed, one hand behind the head, the other on the belly, one knee bent up, slow breathing, a small head turn.
+  For the cellmates on the prison bunks (intro2.prisonCell); they now lie with arms folded and a knee up (the
+  standing cross-arms pose laid down and settled from the rig), because the only lying clip is the face-down beach
+  one.

@@ -1,0 +1,473 @@
+{
+  "set": "gp6",
+  "when": "2026-11-17T08:08:34.615Z",
+  "runs": {
+    "default": {
+      "keys_aerial_audit": {
+        "perf": {
+          "avgMs": 33.93,
+          "p50": 33.2,
+          "calls": 873,
+          "tris": 4608835,
+          "gm": {
+            "ms": 0.6,
+            "n": 13,
+            "cars": 43
+          }
+        },
+        "extra": "{\"mats\":{\"terrain@terrain\":3001,\"PortSolanaOcean@ocean\":2907,\"MeshStandardMaterial\":3361,\"wood@houses:spawn:1:wood\":122,\"wood@houses:spawn:2:wood\":118,\"fin:plastic@houses:spawn:1:fin:plastic\":2,\"roadDecals\":40,\"MeshStandardMaterial@facades\":7,\"MeshPhysicalMaterial\":100,\"MeshBasicMaterial\":1,\"ShaderMaterial\":1,\"paint:a:0.22:0.72:1:0@houses:spawn:1:paint:a:0.22:0.72:1:0\":9,\"pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:spawn:1:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1\":140,\"pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:spawn:2:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1\":112,\"pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:near:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1\":55,\"paint:a:0.22:0.72:1:0@houses:spawn:2:paint:a:0.22:0.72:1:0\":2,\"paint:a:0.22:0.72:1:0@houses:near:paint:a:0.22:0.72:1:0\":8,\"wood@houses:near:wood\":39,\"dressing-props@dressing-breakables\":1,\"fin:metalPaint@houses:spawn:1:fin:metalPaint\":32,\"dressing-props@dressing-spawn-street\":2},\"pairs\":{\"PortSolanaOcean@ocean | terrain@terrain\":39,\"MeshStandardMaterial | terrain@terrain\":2797,\"wood@houses:spawn:1:wood | wood@houses:spawn:2:wood\":118,\"MeshPhysicalMaterial | MeshStandardMaterial\":50,\"MeshStandardMaterial | ShaderMaterial\":1,\"pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:spawn:1:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1 | pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:spawn:2:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1\":112,\"pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:near:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1 | pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:spawn:1:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1\":55,\"paint:a:0.22:0.72:1:0@houses:spawn:1:paint:a:0.22:0.72:1:0 | paint:a:0.22:0.72:1:0@houses:spawn:2:paint:a:0.22:0.72:1:0\":2,\"paint:a:0.22:0.72:1:0@houses:near:paint:a:0.22:0.72:1:0 | paint:a:0.22:0.72:1:0@houses:spawn:1:paint:a:0.22:0.72:1:0\":7,\"paint:a:0.22:0.72:1:0@houses:near:paint:a:0.22:0.72:1:0 | paint:a:0.22:0.72:1:0@houses:spawn:2:paint:a:0.22:0.72:1:0\":2,\"wood@houses:near:wood | wood@houses:spawn:1:wood\":38,\"wood@houses:near:wood | wood@houses:spawn:2:wood\":37,\"dressing-props@dressing-breakables | wood@houses:spawn:1:wood\":1,\"dressing-props@dressing-breakables | wood@houses:spawn:2:wood\":1,\"dressing-props@dressing-breakables | wood@houses:near:wood\":1,\"pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:near:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1 | pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:spawn:2:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1\":40,\"MeshStandardMaterial | pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:spawn:1:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1\":2},\"samples\":{\"PortSolanaOcean@ocean | terrain@terrain\":[[-892,4810.1,-0.1,-0.12],[-891,4810.1,-0.084,-0.12],[-892,4811.1,-0.1,-0.12],[-891,4811.1,-0.084,-0.12]],\"MeshStandardMaterial | terrain@terrain\":[[-885,4810.1,-0.025,-0.05],[-884,4810.1,-0.02,-0.05],[-883,4810.1,-0.02,-0.05],[-882,4810.1,-0.02,-0.05]],\"wood@houses:spawn:1:wood | wood@houses:spawn:2:wood\":[[-861,4810.1,3,3],[-860,4810.1,3,3],[-859,4810.1,3,3],[-859,4810.1,2.825,2.825]],\"MeshPhysicalMaterial | MeshStandardMaterial\":[[-865,4832.1,1.656,1.624],[-865,4832.1,1.656,1.624],[-865,4832.1,1.654,1.624],[-864,4832.1,2.083,2.05]],\"MeshStandardMaterial | ShaderMaterial\":[[-856,4846.1,0.447,0.447]],\"pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:spawn:1:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1 | pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:spawn:2:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1\":[[-887,4850.1,0.55,0.55],[-890,4851.1,0.55,0.55],[-889,4851.1,0.55,0.55],[-888,4851.1,0.55,0.55]],\"pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:near:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1 | pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:spawn:1:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1\":[[-849,4850.1,0.025,0.025],[-848,4851.1,0.025,0.025],[-844,4853.1,0.6,0.6],[-855,4854.1,0.03,0.03]],\"paint:a:0.22:0.72:1:0@houses:spawn:1:paint:a:0.22:0.72:1:0 | paint:a:0.22:0.72:1:0@houses:spawn:2:paint:a:0.22:0.72:1:0\":[[-846,4851.1,1.61,1.61],[-847,4852.1,1.61,1.61]],\"paint:a:0.22:0.72:1:0@houses:near:paint:a:0.22:0.72:1:0 | paint:a:0.22:0.72:1:0@houses:spawn:1:paint:a:0.22:0.72:1:0\":[[-846,4851.1,1.61,1.61],[-847,4852.1,1.61,1.61],[-846,4854.1,2.78,2.78],[-846,4854.1,2.68,2.68]],\"paint:a:0.22:0.72:1:0@houses:near:paint:a:0.22:0.72:1:0 | paint:a:0.22:0.72:1:0@houses:spawn:2:paint:a:0.22:0.72:1:0\":[[-846,4851.1,1.61,1.61],[-847,4852.1,1.61,1.61]],\"wood@houses:near:wood | wood@houses:spawn:1:wood\":[[-845,4851.1,0.6,0.6],[-845,4851.1,0.4,0.4],[-844,4851.1,0.6,0.6],[-844,4851.1,0.4,0.4]],\"wood@houses:near:wood | wood@houses:spawn:2:wood\":[[-845,4851.1,0.6,0.6],[-845,4851.1,0.4,0.4],[-844,4851.1,0.6,0.6],[-844,4851.1,0.4,0.4]],\"dressing-props@dressing-breakables | wood@houses:spawn:1:wood\":[[-845,4852.1,0.635,0.6]],\"dressing-props@dressing-breakables | wood@houses:spawn:2:wood\":[[-845,4852.1,0.635,0.6]],\"dressing-props@dressing-breakables | wood@houses:near:wood\":[[-845,4852.1,0.635,0.6]],\"pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:near:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1 | pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:spawn:2:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1\":[[-844,4853.1,0.6,0.6],[-845,4854.1,0.6,0.6],[-844,4854.1,0.6,0.6],[-847,4855.1,0.6,0.6]],\"MeshStandardMaterial | pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:spawn:1:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1\":[[-893,4866.1,0.05,0.03],[-892,4866.1,0.05,0.03]]},\"look\":[-856.9934283224356,0,4848.068189371985]}"
+      },
+      "cityLots_aerial": {
+        "perf": {
+          "avgMs": 39.42,
+          "p50": 39.2,
+          "calls": 478,
+          "tris": 7378648,
+          "gm": {
+            "ms": 1.4,
+            "n": 28,
+            "cars": 49
+          }
+        },
+        "extra": null
+      },
+      "cityLots_graze": {
+        "perf": {
+          "avgMs": 40.73,
+          "p50": 37.5,
+          "calls": 620,
+          "tris": 7748968,
+          "gm": {
+            "ms": 0.9,
+            "n": 28,
+            "cars": 49
+          }
+        },
+        "extra": null
+      },
+      "park_aerial": {
+        "perf": {
+          "avgMs": 86.31,
+          "p50": 80.5,
+          "calls": 722,
+          "tris": 7017650,
+          "gm": {
+            "ms": 0.9,
+            "n": 20,
+            "cars": 52
+          }
+        },
+        "extra": null
+      },
+      "park_graze": {
+        "perf": {
+          "avgMs": 53.34,
+          "p50": 50.7,
+          "calls": 1090,
+          "tris": 8138522,
+          "gm": {
+            "ms": 0.7,
+            "n": 20,
+            "cars": 50
+          }
+        },
+        "extra": null
+      },
+      "beach_aerial": {
+        "perf": {
+          "avgMs": 52.3,
+          "p50": 43.4,
+          "calls": 492,
+          "tris": 3225137,
+          "gm": {
+            "ms": 1.5,
+            "n": 26,
+            "cars": 49
+          }
+        },
+        "extra": null
+      },
+      "beach_graze": {
+        "perf": {
+          "avgMs": 37.65,
+          "p50": 34.4,
+          "calls": 469,
+          "tris": 3471782,
+          "gm": {
+            "ms": 1.2,
+            "n": 26,
+            "cars": 49
+          }
+        },
+        "extra": null
+      },
+      "dunes_aerial": {
+        "perf": {
+          "avgMs": 38.11,
+          "p50": 34.3,
+          "calls": 562,
+          "tris": 5862202,
+          "gm": {
+            "ms": 0.9,
+            "n": 32,
+            "cars": 48
+          }
+        },
+        "extra": null
+      },
+      "dunes_graze": {
+        "perf": {
+          "avgMs": 41.83,
+          "p50": 36.3,
+          "calls": 552,
+          "tris": 5711181,
+          "gm": {
+            "ms": 1.3,
+            "n": 32,
+            "cars": 48
+          }
+        },
+        "extra": null
+      },
+      "everglades_aerial": {
+        "perf": {
+          "avgMs": 33.09,
+          "p50": 31,
+          "calls": 201,
+          "tris": 3218719,
+          "gm": {
+            "ms": 0.4,
+            "n": 0,
+            "cars": 48
+          }
+        },
+        "extra": null
+      },
+      "everglades_graze": {
+        "perf": {
+          "avgMs": 34.91,
+          "p50": 34.3,
+          "calls": 885,
+          "tris": 5883345,
+          "gm": {
+            "ms": 0.4,
+            "n": 0,
+            "cars": 48
+          }
+        },
+        "extra": null
+      },
+      "cypress_aerial": {
+        "perf": {
+          "avgMs": 34.47,
+          "p50": 27.9,
+          "calls": 204,
+          "tris": 4467123,
+          "gm": {
+            "ms": 0.7,
+            "n": 6,
+            "cars": 48
+          }
+        },
+        "extra": null
+      },
+      "cypress_graze": {
+        "perf": {
+          "avgMs": 30.85,
+          "p50": 27.1,
+          "calls": 263,
+          "tris": 5971546,
+          "gm": {
+            "ms": 2,
+            "n": 6,
+            "cars": 48
+          }
+        },
+        "extra": null
+      },
+      "farm_aerial": {
+        "perf": {
+          "avgMs": 46.45,
+          "p50": 39.1,
+          "calls": 452,
+          "tris": 3918318,
+          "gm": {
+            "ms": 1,
+            "n": 17,
+            "cars": 50
+          }
+        },
+        "extra": null
+      },
+      "farm_graze": {
+        "perf": {
+          "avgMs": 46.77,
+          "p50": 41.9,
+          "calls": 618,
+          "tris": 4644859,
+          "gm": {
+            "ms": 0.8,
+            "n": 17,
+            "cars": 51
+          }
+        },
+        "extra": null
+      },
+      "okeechobee_aerial": {
+        "perf": {
+          "avgMs": 57.85,
+          "p50": 43.6,
+          "calls": 603,
+          "tris": 5481711,
+          "gm": {
+            "ms": 1,
+            "n": 18,
+            "cars": 47
+          }
+        },
+        "extra": null
+      },
+      "okeechobee_graze": {
+        "perf": {
+          "avgMs": 112.05,
+          "p50": 94.9,
+          "calls": 760,
+          "tris": 7170795,
+          "gm": {
+            "ms": 1.4,
+            "n": 24,
+            "cars": 49
+          }
+        },
+        "extra": null
+      },
+      "naples_aerial": {
+        "perf": {
+          "avgMs": 120.73,
+          "p50": 94.6,
+          "calls": 384,
+          "tris": 4883521,
+          "gm": {
+            "ms": 1,
+            "n": 23,
+            "cars": 49
+          }
+        },
+        "extra": null
+      },
+      "naples_graze": {
+        "perf": {
+          "avgMs": 94.7,
+          "p50": 91.4,
+          "calls": 519,
+          "tris": 5762466,
+          "gm": {
+            "ms": 0.8,
+            "n": 23,
+            "cars": 48
+          }
+        },
+        "extra": null
+      },
+      "fortMyers_aerial": {
+        "perf": {
+          "avgMs": 87.65,
+          "p50": 75.9,
+          "calls": 634,
+          "tris": 6195256,
+          "gm": {
+            "ms": 1.1,
+            "n": 22,
+            "cars": 49
+          }
+        },
+        "extra": null
+      },
+      "fortMyers_graze": {
+        "perf": {
+          "avgMs": 105.5,
+          "p50": 99,
+          "calls": 777,
+          "tris": 8073364,
+          "gm": {
+            "ms": 0.7,
+            "n": 22,
+            "cars": 51
+          }
+        },
+        "extra": null
+      },
+      "highway_aerial": {
+        "perf": {
+          "avgMs": 151.3,
+          "p50": 141.5,
+          "calls": 784,
+          "tris": 7872760,
+          "gm": {
+            "ms": 1,
+            "n": 22,
+            "cars": 51
+          }
+        },
+        "extra": null
+      },
+      "highway_graze": {
+        "perf": {
+          "avgMs": 111.97,
+          "p50": 107.4,
+          "calls": 753,
+          "tris": 7372249,
+          "gm": {
+            "ms": 0.9,
+            "n": 22,
+            "cars": 51
+          }
+        },
+        "extra": null
+      },
+      "causeway_aerial": {
+        "perf": {
+          "avgMs": 134.21,
+          "p50": 133.3,
+          "calls": 753,
+          "tris": 7372249,
+          "gm": {
+            "ms": 0.9,
+            "n": 22,
+            "cars": 51
+          }
+        },
+        "extra": null
+      },
+      "causeway_graze": {
+        "perf": {
+          "avgMs": 142.58,
+          "p50": 135.2,
+          "calls": 767,
+          "tris": 7785423,
+          "gm": {
+            "ms": 0.9,
+            "n": 22,
+            "cars": 51
+          }
+        },
+        "extra": null
+      },
+      "airport_aerial": {
+        "perf": {
+          "avgMs": 93.91,
+          "p50": 83.8,
+          "calls": 184,
+          "tris": 4789947,
+          "gm": {
+            "ms": 0.6,
+            "n": 12,
+            "cars": 51
+          }
+        },
+        "extra": null
+      },
+      "airport_graze": {
+        "perf": {
+          "avgMs": 51.34,
+          "p50": 48.5,
+          "calls": 395,
+          "tris": 6355030,
+          "gm": {
+            "ms": 0.5,
+            "n": 12,
+            "cars": 51
+          }
+        },
+        "extra": null
+      },
+      "homestead_aerial": {
+        "perf": {
+          "avgMs": 129.71,
+          "p50": 109.3,
+          "calls": 490,
+          "tris": 6864185,
+          "gm": {
+            "ms": 0.9,
+            "n": 29,
+            "cars": 49
+          }
+        },
+        "extra": null
+      },
+      "homestead_graze": {
+        "perf": {
+          "avgMs": 132.95,
+          "p50": 115.8,
+          "calls": 678,
+          "tris": 8758519,
+          "gm": {
+            "ms": 0.8,
+            "n": 33,
+            "cars": 49
+          }
+        },
+        "extra": null
+      },
+      "keyWest_aerial": {
+        "perf": {
+          "avgMs": 103.9,
+          "p50": 98.4,
+          "calls": 229,
+          "tris": 2593819,
+          "gm": {
+            "ms": 0.5,
+            "n": 8,
+            "cars": 51
+          }
+        },
+        "extra": null
+      },
+      "keyWest_graze": {
+        "perf": {
+          "avgMs": 117.92,
+          "p50": 109.1,
+          "calls": 253,
+          "tris": 2990803,
+          "gm": {
+            "ms": 0.5,
+            "n": 8,
+            "cars": 51
+          }
+        },
+        "extra": null
+      },
+      "marathon_aerial": {
+        "perf": {
+          "avgMs": 109.85,
+          "p50": 105.8,
+          "calls": 222,
+          "tris": 2664375,
+          "gm": {
+            "ms": 0.2,
+            "n": 0,
+            "cars": 51
+          }
+        },
+        "extra": null
+      },
+      "marathon_graze": {
+        "perf": {
+          "avgMs": 103.62,
+          "p50": 98.1,
+          "calls": 502,
+          "tris": 7435112,
+          "gm": {
+            "ms": 0.3,
+            "n": 0,
+            "cars": 49
+          }
+        },
+        "extra": null
+      }
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

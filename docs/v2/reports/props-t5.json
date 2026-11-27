@@ -1,0 +1,15 @@
+{
+  "set": "t5",
+  "when": "2026-11-17T07:56:50.423Z",
+  "log": {
+    "helpers:eval": "helpers3 ok",
+    "lab:eval": "{\"road\":\"Dove Ln\",\"P\":[-805,4766.1],\"car\":true,\"lot\":{\"owners\":49,\"items\":135,\"mailboxes\":47,\"carts\":88}}",
+    "go:eval": "{\"car\":[-821.3,4771.6],\"dist\":17.3}",
+    "d": "{\"items\":139,\"bodies\":89,\"awake\":2,\"knocked\":1,\"bent\":0,\"pushes\":35,\"syncMs\":0.1}",
+    "walk:eval": "{\"at\":[-786.5,4759]}",
+    "walk_end": "{\"items\":139,\"bodies\":89,\"awake\":0,\"knocked\":1,\"bent\":0,\"pushes\":49,\"syncMs\":0}"
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

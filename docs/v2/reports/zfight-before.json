@@ -1,0 +1,962 @@
+{
+ "tag": "before",
+ "views": {
+  "door": {
+   "size": [
+    800,
+    450
+   ],
+   "near": 0.25,
+   "far": 8000,
+   "flagged": 15362,
+   "self": 28505,
+   "pct": 4.267,
+   "pairs": [
+    {
+     "px": 6285,
+     "scr": [
+      0.721,
+      0.178
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "vegField_hibiscus [MeshStandardMaterial]",
+     "aId": 27363,
+     "bId": 27364,
+     "at": [
+      -996.1,
+      1.4,
+      5182.8
+     ]
+    },
+    {
+     "px": 5875,
+     "scr": [
+      0.368,
+      0.156
+     ],
+     "a": "sky [PortSolanaSky]",
+     "b": "vegField_hibiscus [MeshStandardMaterial]",
+     "aId": 13,
+     "bId": 27364,
+     "at": [
+      -1001.1,
+      1.9,
+      5189.6
+     ]
+    },
+    {
+     "px": 511,
+     "scr": [
+      0.216,
+      0.943
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "vegField_hibiscus [MeshStandardMaterial]",
+     "aId": 25595,
+     "bId": 27364,
+     "at": [
+      -996.3,
+      1.1,
+      5179.6
+     ]
+    },
+    {
+     "px": 441,
+     "scr": [
+      0.658,
+      0.799
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "site:ground:pbr:shell_floor_01:3.2:0:0:0:::1.5:1::0.85::0.55<nh_site<nicoHouse [ground:pbr:shell_floor_01:3.2:0:0:0:::1.5:1::0.85::0.55]",
+     "aId": 27364,
+     "bId": 11478,
+     "at": [
+      -996.1,
+      1.3,
+      5182.8
+     ]
+    },
+    {
+     "px": 424,
+     "scr": [
+      0.042,
+      0.602
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "Mesh [car-paint]",
+     "aId": 27364,
+     "bId": 12406,
+     "at": [
+      -996.1,
+      1.3,
+      5182.8
+     ]
+    },
+    {
+     "px": 382,
+     "scr": [
+      0.066,
+      0.834
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "site:keys:leaves<nh_site<nicoHouse [keys:leaves po-3/-6]",
+     "aId": 27364,
+     "bId": 11490,
+     "at": [
+      -996.1,
+      1.3,
+      5182.8
+     ]
+    },
+    {
+     "px": 185,
+     "scr": [
+      0.053,
+      0.202
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "veg_coconut<vegPalm:hamB<nh_ext<nicoHouse [M.frond]",
+     "aId": 27364,
+     "bId": 11400,
+     "at": [
+      -996.1,
+      1.3,
+      5182.8
+     ]
+    },
+    {
+     "px": 149,
+     "scr": [
+      0.04,
+      0.493
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "Mesh [car-glass]",
+     "aId": 27364,
+     "bId": 12408,
+     "at": [
+      -996.1,
+      1.3,
+      5182.8
+     ]
+    },
+    {
+     "px": 146,
+     "scr": [
+      0.178,
+      0.078
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "veg_coconut<vegPalm:hamA<nh_ext<nicoHouse [M.frond]",
+     "aId": 27364,
+     "bId": 11396,
+     "at": [
+      -996.1,
+      1.3,
+      5182.8
+     ]
+    },
+    {
+     "px": 140,
+     "scr": [
+      0.069,
+      0.958
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "vegField_hibiscus [MeshStandardMaterial]",
+     "aId": 25594,
+     "bId": 27364,
+     "at": [
+      -996.4,
+      1.1,
+      5179.6
+     ]
+    },
+    {
+     "px": 126,
+     "scr": [
+      0.862,
+      0.109
+     ],
+     "a": "sky [PortSolanaSky]",
+     "b": "vegField_hibiscus [MeshStandardMaterial]",
+     "aId": 13,
+     "bId": 27363,
+     "at": [
+      -1001.1,
+      1.9,
+      5189.6
+     ]
+    },
+    {
+     "px": 124,
+     "scr": [
+      0.028,
+      0.484
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "Mesh [car-trim]",
+     "aId": 27364,
+     "bId": 12407,
+     "at": [
+      -996.1,
+      1.3,
+      5182.8
+     ]
+    },
+    {
+     "px": 83,
+     "scr": [
+      0.057,
+      0.822
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "Mesh [MeshBasicMaterial po-4/-4]",
+     "aId": 27364,
+     "bId": 12424,
+     "at": [
+      -996.1,
+      1.3,
+      5182.8
+     ]
+    },
+    {
+     "px": 69,
+     "scr": [
+      0.325,
+      0.866
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "site:keys:matted<nh_site<nicoHouse [keys:matted po-3/-6]",
+     "aId": 27364,
+     "bId": 11489,
+     "at": [
+      -996.1,
+      1.3,
+      5182.8
+     ]
+    },
+    {
+     "px": 62,
+     "scr": [
+      0.916,
+      0.058
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "veg_coconut<vegPalm:se<nh_ext<nicoHouse [M.frond]",
+     "aId": 27364,
+     "bId": 11408,
+     "at": [
+      -996.1,
+      1.3,
+      5182.8
+     ]
+    },
+    {
+     "px": 58,
+     "scr": [
+      0.912,
+      0.89
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "site:ground:pbr:shell_floor_01:3.2:0:0:0:::1.5:1::0.85::0.55<nh_site<nicoHouse [ground:pbr:shell_floor_01:3.2:0:0:0:::1.5:1::0.85::0.55]",
+     "aId": 25595,
+     "bId": 11478,
+     "at": [
+      -996.3,
+      1.1,
+      5179.6
+     ]
+    },
+    {
+     "px": 50,
+     "scr": [
+      0.294,
+      0.33
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "r4ext:wood<r4_ext_house_h<r4_ext_house<nh_ext [wood]",
+     "aId": 27364,
+     "bId": 11051,
+     "at": [
+      -996.1,
+      1.3,
+      5182.8
+     ]
+    },
+    {
+     "px": 43,
+     "scr": [
+      0.104,
+      0.297
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "veg_coconut<vegPalm:hamA<nh_ext<nicoHouse [M.trunk]",
+     "aId": 27364,
+     "bId": 11395,
+     "at": [
+      -996.1,
+      1.3,
+      5182.8
+     ]
+    },
+    {
+     "px": 42,
+     "scr": [
+      0.007,
+      0.374
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "plants:leaves<nh_ext<nicoHouse [plants:card]",
+     "aId": 27364,
+     "bId": 11419,
+     "at": [
+      -996.1,
+      1.3,
+      5182.8
+     ]
+    },
+    {
+     "px": 21,
+     "scr": [
+      0.939,
+      0.066
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "veg_coconut<vegPalm:se<nh_ext<nicoHouse [M.frond]",
+     "aId": 27363,
+     "bId": 11408,
+     "at": [
+      -996.1,
+      1.4,
+      5182.8
+     ]
+    },
+    {
+     "px": 18,
+     "scr": [
+      0.913,
+      0.889
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "site:keys:matted<nh_site<nicoHouse [keys:matted po-3/-6]",
+     "aId": 25595,
+     "bId": 11489,
+     "at": [
+      -996.3,
+      1.1,
+      5179.6
+     ]
+    },
+    {
+     "px": 17,
+     "scr": [
+      0.015,
+      0.378
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "plants:limbs<nh_ext<nicoHouse [plants:bark_brown_02]",
+     "aId": 27364,
+     "bId": 11415,
+     "at": [
+      -996.1,
+      1.3,
+      5182.8
+     ]
+    },
+    {
+     "px": 16,
+     "scr": [
+      0.178,
+      0.675
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "Mesh [car-wheel]",
+     "aId": 27364,
+     "bId": 12410,
+     "at": [
+      -996.1,
+      1.3,
+      5182.8
+     ]
+    },
+    {
+     "px": 16,
+     "scr": [
+      0.375,
+      0.453
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "ocean [PortSolanaOcean po2/6]",
+     "aId": 27364,
+     "bId": 38,
+     "at": [
+      -996.1,
+      1.3,
+      5182.8
+     ]
+    },
+    {
+     "px": 12,
+     "scr": [
+      0.363,
+      0.377
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "r4ext:paint:a:0.55:0.93:1:0<r4_ext_house_h<r4_ext_house<nh_ext [paint:a:0.55:0.93:1:0]",
+     "aId": 27364,
+     "bId": 11049,
+     "at": [
+      -996.1,
+      1.3,
+      5182.8
+     ]
+    },
+    {
+     "px": 11,
+     "scr": [
+      0.428,
+      0.536
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "r4ext:pbr:concrete_wall_008:1.6:0:0:0:14871030::2.3:1:0.4:0.7::<r4_ext_house_h<r4_ext_house<nh_ext [pbr:concrete_wall_008:1.6:0:0:0:14871030::2.3:1:0.4:0.7::]",
+     "aId": 27364,
+     "bId": 11050,
+     "at": [
+      -996.1,
+      1.3,
+      5182.8
+     ]
+    },
+    {
+     "px": 9,
+     "scr": [
+      0.791,
+      0.709
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "LOD0_body<Armature<Scene<character-player [nicoTripo]",
+     "aId": 27364,
+     "bId": 6105,
+     "at": [
+      -996.1,
+      1.3,
+      5182.8
+     ]
+    },
+    {
+     "px": 6,
+     "scr": [
+      0.473,
+      0.829
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "site:keys:puddle<nh_site<nicoHouse [keys:puddle po-4/-8]",
+     "aId": 27364,
+     "bId": 11492,
+     "at": [
+      -996.1,
+      1.3,
+      5182.8
+     ]
+    }
+   ]
+  },
+  "door_l": {
+   "size": [
+    800,
+    450
+   ],
+   "near": 0.25,
+   "far": 8000,
+   "flagged": 768,
+   "self": 21285,
+   "pct": 0.213,
+   "pairs": [
+    {
+     "px": 284,
+     "scr": [
+      0.006,
+      0.379
+     ],
+     "a": "sky [PortSolanaSky]",
+     "b": "vegField_hibiscus [MeshStandardMaterial]",
+     "aId": 13,
+     "bId": 27381,
+     "at": [
+      -1001.1,
+      1.9,
+      5189.6
+     ]
+    },
+    {
+     "px": 231,
+     "scr": [
+      0.257,
+      0.442
+     ],
+     "a": "sky [PortSolanaSky]",
+     "b": "ocean [PortSolanaOcean po2/6]",
+     "aId": 13,
+     "bId": 38,
+     "at": [
+      -1001.1,
+      1.9,
+      5189.6
+     ]
+    },
+    {
+     "px": 67,
+     "scr": [
+      0.627,
+      0.235
+     ],
+     "a": "r4ext:paint:a:0.55:0.93:1:0<r4_ext_house_h<r4_ext_house<nh_ext [paint:a:0.55:0.93:1:0]",
+     "b": "r4ext:paint:b:0.45:0.92:1.2:0<r4_ext_house_h<r4_ext_house<nh_ext [paint:b:0.45:0.92:1.2:0]",
+     "aId": 11049,
+     "bId": 11054,
+     "at": [
+      -1007.9,
+      4,
+      5172.3
+     ]
+    },
+    {
+     "px": 39,
+     "scr": [
+      0.037,
+      0.587
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "Mesh [car-paint]",
+     "aId": 27381,
+     "bId": 12406,
+     "at": [
+      -997.2,
+      1.1,
+      5192
+     ]
+    },
+    {
+     "px": 26,
+     "scr": [
+      0.189,
+      0.761
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "site:ground:pbr:shell_floor_01:3.2:0:0:0:::1.5:1::0.85::0.55<nh_site<nicoHouse [ground:pbr:shell_floor_01:3.2:0:0:0:::1.5:1::0.85::0.55]",
+     "aId": 27381,
+     "bId": 11478,
+     "at": [
+      -997.2,
+      1.1,
+      5192
+     ]
+    },
+    {
+     "px": 25,
+     "scr": [
+      0.117,
+      0.655
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "site:keys:leaves<nh_site<nicoHouse [keys:leaves po-3/-6]",
+     "aId": 27381,
+     "bId": 11490,
+     "at": [
+      -997.2,
+      1.1,
+      5192
+     ]
+    },
+    {
+     "px": 25,
+     "scr": [
+      0.101,
+      0.617
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "Mesh [car-wheel]",
+     "aId": 27381,
+     "bId": 12410,
+     "at": [
+      -997.2,
+      1.1,
+      5192
+     ]
+    },
+    {
+     "px": 19,
+     "scr": [
+      0.087,
+      0.63
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "Mesh [MeshBasicMaterial po-4/-4]",
+     "aId": 27381,
+     "bId": 12424,
+     "at": [
+      -997.2,
+      1.1,
+      5192
+     ]
+    },
+    {
+     "px": 16,
+     "scr": [
+      0.2,
+      0.78
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "site:keys:puddle<nh_site<nicoHouse [keys:puddle po-4/-8]",
+     "aId": 27381,
+     "bId": 11492,
+     "at": [
+      -997.2,
+      1.1,
+      5192
+     ]
+    },
+    {
+     "px": 10,
+     "scr": [
+      0.158,
+      0.674
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "site:pbr:concrete_wall_008:1.6:0:0:0:14871030::2.3:1:0.4:0.7::<nh_site<nicoHouse [pbr:concrete_wall_008:1.6:0:0:0:14871030::2.3:1:0.4:0.7::]",
+     "aId": 27381,
+     "bId": 11480,
+     "at": [
+      -997.2,
+      1.1,
+      5192
+     ]
+    },
+    {
+     "px": 8,
+     "scr": [
+      0.02,
+      0.444
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "Mesh [car-glass]",
+     "aId": 27381,
+     "bId": 12408,
+     "at": [
+      -997.2,
+      1.1,
+      5192
+     ]
+    }
+   ]
+  },
+  "door_r": {
+   "size": [
+    800,
+    450
+   ],
+   "near": 0.25,
+   "far": 8000,
+   "flagged": 1309,
+   "self": 43009,
+   "pct": 0.364,
+   "pairs": [
+    {
+     "px": 1136,
+     "scr": [
+      0.121,
+      0.992
+     ],
+     "a": "Mesh [car-paint]",
+     "b": "Mesh [car-trim]",
+     "aId": 12406,
+     "bId": 12407,
+     "at": [
+      -1006.7,
+      1.3,
+      5187.8
+     ]
+    },
+    {
+     "px": 78,
+     "scr": [
+      0.406,
+      0.24
+     ],
+     "a": "r4ext:paint:a:0.55:0.93:1:0<r4_ext_house_h<r4_ext_house<nh_ext [paint:a:0.55:0.93:1:0]",
+     "b": "r4ext:paint:b:0.45:0.92:1.2:0<r4_ext_house_h<r4_ext_house<nh_ext [paint:b:0.45:0.92:1.2:0]",
+     "aId": 11049,
+     "bId": 11054,
+     "at": [
+      -1007.9,
+      4,
+      5172.3
+     ]
+    },
+    {
+     "px": 33,
+     "scr": [
+      0.421,
+      0.442
+     ],
+     "a": "sky [PortSolanaSky]",
+     "b": "ocean [PortSolanaOcean po2/6]",
+     "aId": 13,
+     "bId": 38,
+     "at": [
+      -1001.1,
+      1.9,
+      5189.6
+     ]
+    },
+    {
+     "px": 20,
+     "scr": [
+      0.708,
+      0.249
+     ],
+     "a": "countryside [MeshStandardMaterial]",
+     "b": "countryside [MeshStandardMaterial]",
+     "aId": 14092,
+     "bId": 14095,
+     "at": [
+      -1001.1,
+      9.6,
+      5201.8
+     ]
+    },
+    {
+     "px": 11,
+     "scr": [
+      0.785,
+      0.343
+     ],
+     "a": "countryside [MeshStandardMaterial]",
+     "b": "countryside [MeshStandardMaterial]",
+     "aId": 14022,
+     "bId": 14024,
+     "at": [
+      -981,
+      5.6,
+      5201.1
+     ]
+    },
+    {
+     "px": 10,
+     "scr": [
+      0.747,
+      0.298
+     ],
+     "a": "countryside [MeshStandardMaterial]",
+     "b": "countryside [MeshStandardMaterial]",
+     "aId": 14057,
+     "bId": 14059,
+     "at": [
+      -963.8,
+      7.9,
+      5188.3
+     ]
+    },
+    {
+     "px": 7,
+     "scr": [
+      0.956,
+      0.208
+     ],
+     "a": "houses:spawn:1:tin<houses [tin]",
+     "b": "houses:near:tin<houses [tin]",
+     "aId": 12183,
+     "bId": 29042,
+     "at": [
+      -1117.9,
+      6.5,
+      5339.8
+     ]
+    },
+    {
+     "px": 6,
+     "scr": [
+      0.682,
+      0.487
+     ],
+     "a": "seabed [MeshStandardMaterial]",
+     "b": "ocean [PortSolanaOcean po2/6]",
+     "aId": 2361,
+     "bId": 38,
+     "at": [
+      -1000,
+      -3.5,
+      5180
+     ]
+    }
+   ]
+  },
+  "house_front": {
+   "size": [
+    800,
+    450
+   ],
+   "near": 0.25,
+   "far": 8000,
+   "flagged": 0,
+   "self": 0,
+   "pct": 0,
+   "pairs": []
+  },
+  "house_left": {
+   "size": [
+    800,
+    450
+   ],
+   "near": 0.25,
+   "far": 8000,
+   "flagged": 360,
+   "self": 33767,
+   "pct": 0.1,
+   "pairs": [
+    {
+     "px": 142,
+     "scr": [
+      0.647,
+      0.479
+     ],
+     "a": "terrain-lod<chunk-mid--2,6<miami-city [terrain-lod po2/8]",
+     "b": "ocean [PortSolanaOcean po2/6]",
+     "aId": 2375,
+     "bId": 38,
+     "at": [
+      -1112,
+      -0.3,
+      5200
+     ]
+    },
+    {
+     "px": 108,
+     "scr": [
+      0.768,
+      0.28
+     ],
+     "a": "houses:spawn:1:tin<houses [tin]",
+     "b": "houses:near:tin<houses [tin]",
+     "aId": 12183,
+     "bId": 29042,
+     "at": [
+      -1117.9,
+      6.5,
+      5339.8
+     ]
+    },
+    {
+     "px": 46,
+     "scr": [
+      0.839,
+      0.265
+     ],
+     "a": "countryside [MeshStandardMaterial]",
+     "b": "countryside [MeshStandardMaterial]",
+     "aId": 14078,
+     "bId": 14081,
+     "at": [
+      -994.3,
+      9.7,
+      5211
+     ]
+    },
+    {
+     "px": 29,
+     "scr": [
+      0.615,
+      0.469
+     ],
+     "a": "seabed [MeshStandardMaterial]",
+     "b": "ocean [PortSolanaOcean po2/6]",
+     "aId": 2361,
+     "bId": 38,
+     "at": [
+      -1000,
+      -3.5,
+      5180
+     ]
+    },
+    {
+     "px": 20,
+     "scr": [
+      0.438,
+      0.357
+     ],
+     "a": "r4ext:paint:a:0.55:0.93:1:0<r4_ext_house_h<r4_ext_house<nh_ext [paint:a:0.55:0.93:1:0]",
+     "b": "r4ext:paint:b:0.45:0.92:1.2:0<r4_ext_house_h<r4_ext_house<nh_ext [paint:b:0.45:0.92:1.2:0]",
+     "aId": 11049,
+     "bId": 11054,
+     "at": [
+      -1007.9,
+      4,
+      5172.3
+     ]
+    }
+   ]
+  },
+  "street": {
+   "size": [
+    800,
+    450
+   ],
+   "near": 0.25,
+   "far": 8000,
+   "flagged": 220,
+   "self": 40,
+   "pct": 0.061,
+   "pairs": [
+    {
+     "px": 114,
+     "scr": [
+      0.209,
+      0.028
+     ],
+     "a": "terrain<tile-near--6,25<miami-city [terrain]",
+     "b": "ocean [PortSolanaOcean po2/6]",
+     "aId": 2377,
+     "bId": 38,
+     "at": [
+      -1062,
+      -0.6,
+      5112
+     ]
+    },
+    {
+     "px": 93,
+     "scr": [
+      0.745,
+      0.056
+     ],
+     "a": "r4ext:paint:a:0.55:0.93:1:0<r4_ext_house_h<r4_ext_house<nh_ext [paint:a:0.55:0.93:1:0]",
+     "b": "r4ext:paint:b:0.45:0.92:1.2:0<r4_ext_house_h<r4_ext_house<nh_ext [paint:b:0.45:0.92:1.2:0]",
+     "aId": 11049,
+     "bId": 11054,
+     "at": [
+      -1007.9,
+      4,
+      5172.3
+     ]
+    },
+    {
+     "px": 8,
+     "scr": [
+      0.163,
+      0.128
+     ],
+     "a": "vegField_hibiscus [MeshStandardMaterial]",
+     "b": "vegField_hibiscus [MeshStandardMaterial]",
+     "aId": 27395,
+     "bId": 27396,
+     "at": [
+      -1011.9,
+      0.5,
+      5190.9
+     ]
+    }
+   ]
+  }
+ }
+}

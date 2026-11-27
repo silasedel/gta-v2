@@ -1,0 +1,100 @@
+{
+  "set": "gs2",
+  "when": "2026-11-17T02:25:13.783Z",
+  "shots": {
+    "town_ped": {
+      "avgMs": 40.14,
+      "p95Ms": 47,
+      "fps": 24.9,
+      "calls": 695,
+      "tris": 4528552,
+      "pr": 1,
+      "pos": [
+        -1540,
+        0.1,
+        -2805
+      ]
+    },
+    "town_drv": {
+      "avgMs": 37.11,
+      "p95Ms": 43.2,
+      "fps": 26.9,
+      "calls": 728,
+      "tris": 4013107,
+      "pr": 1,
+      "pos": [
+        -1540,
+        0.1,
+        -2805
+      ]
+    },
+    "town_air": {
+      "avgMs": 37.22,
+      "p95Ms": 46.2,
+      "fps": 26.9,
+      "calls": 647,
+      "tris": 3326399,
+      "pr": 1,
+      "pos": [
+        -1540,
+        0.1,
+        -2805
+      ]
+    },
+    "swamp_ped": {
+      "avgMs": 28.77,
+      "p95Ms": 42.7,
+      "fps": 34.8,
+      "calls": 397,
+      "tris": 3875491,
+      "pr": 1,
+      "pos": [
+        -2386,
+        0.1,
+        2660
+      ]
+    },
+    "swamp_air": {
+      "avgMs": 27.32,
+      "p95Ms": 43,
+      "fps": 36.6,
+      "calls": 283,
+      "tris": 2782863,
+      "pr": 1,
+      "pos": [
+        -2386,
+        0.1,
+        2660
+      ]
+    },
+    "beach_ped": {
+      "avgMs": 34.21,
+      "p95Ms": 49.8,
+      "fps": 29.2,
+      "calls": 436,
+      "tris": 3797840,
+      "pr": 1,
+      "pos": [
+        2332,
+        0.1,
+        -660
+      ]
+    },
+    "keys_drv": {
+      "avgMs": 48.82,
+      "p95Ms": 70.5,
+      "fps": 20.5,
+      "calls": 412,
+      "tris": 4340475,
+      "pr": 1,
+      "pos": [
+        -834.5,
+        0.1,
+        5275.1
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5211/favicon.ico"
+  ]
+}

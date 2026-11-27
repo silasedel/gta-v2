@@ -1,0 +1,109 @@
+{
+  "set": "t4",
+  "when": "2026-11-17T12:39:15.480Z",
+  "shots": {
+    "car_truck": {
+      "pos": [
+        -863.42,
+        0.85,
+        4832.83
+      ],
+      "speed": 0,
+      "lod": 0,
+      "foot": {
+        "err": [
+          0.0015671388008698592,
+          0.0013346442778529241
+        ],
+        "off": [
+          -1.1920928910669204e-8,
+          -1.1920928910669204e-8
+        ],
+        "plant": [
+          1,
+          1
+        ],
+        "lift": [
+          -0.020925728908097685,
+          -0.02080358136992603
+        ],
+        "flat": [
+          0.050025728739362306,
+          0.04751537591729226
+        ],
+        "stair": [
+          false,
+          false
+        ],
+        "slide": [
+          0.0005401095515318269,
+          0.00011185221301825752
+        ],
+        "pelvis": 0,
+        "active": false
+      },
+      "model": "tripo",
+      "vaultStats": {
+        "vaults": 0,
+        "climbs": 0,
+        "refused": 0
+      },
+      "stamina": 12.416500000000086,
+      "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+      "disguise": null
+    },
+    "car_chase": {
+      "pos": [
+        -863.42,
+        0.85,
+        4832.83
+      ],
+      "speed": 0,
+      "lod": 0,
+      "foot": {
+        "err": [
+          0.0015671388008698592,
+          0.0013346442778529241
+        ],
+        "off": [
+          -1.1920928910669204e-8,
+          -1.1920928910669204e-8
+        ],
+        "plant": [
+          1,
+          1
+        ],
+        "lift": [
+          -0.020925728908097685,
+          -0.02080358136992603
+        ],
+        "flat": [
+          0.050025728739362306,
+          0.04751537591729226
+        ],
+        "stair": [
+          false,
+          false
+        ],
+        "slide": [
+          0.0005401095515318269,
+          0.00011185221301825752
+        ],
+        "pelvis": 0,
+        "active": false
+      },
+      "model": "tripo",
+      "vaultStats": {
+        "vaults": 0,
+        "climbs": 0,
+        "refused": 0
+      },
+      "stamina": 47.08099999999992,
+      "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+      "disguise": null
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

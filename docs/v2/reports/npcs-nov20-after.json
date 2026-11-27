@@ -1,0 +1,444 @@
+{
+ "tag": "after",
+ "q": "",
+ "at": "2026-11-20T21:51:39.617Z",
+ "sites": {
+  "downtown": {
+   "at": {
+    "x": 385,
+    "z": -126,
+    "zone": "downtown",
+    "district": "Downtown"
+   },
+   "live": {
+    "near": 34,
+    "crowd": 90
+   },
+   "census": {
+    "people": 110,
+    "areas": {
+     "upscale": 110
+    },
+    "looks": {
+     "business": 64,
+     "worker": 9,
+     "casual": 17,
+     "uniform": 4,
+     "staff": 8,
+     "evening": 2,
+     "beach": 1,
+     "rugged": 3,
+     "street": 2
+    },
+    "misfits": 4,
+    "misfitList": [
+     "p53:beach:beachgoer@upscale",
+     "p03:rugged:fisherman@upscale",
+     "p42:rugged:worker@upscale",
+     "p95:rugged:local@upscale"
+    ]
+   },
+   "groups": {
+    "groups": 6,
+    "sizes": {
+     "2": 3,
+     "3": 3
+    },
+    "mixedPct": 0,
+    "meanSpacing": 1.21,
+    "facingPct": 100,
+    "allTalkingPct": 0,
+    "list": [
+     "near 3 [business,business,business] sp 1.05 face 1 talk 0",
+     "near 2 [business,business] sp 1.37 face 1 talk 1",
+     "near 3 [staff,worker,staff] sp 1.29 face 1 talk 1",
+     "near 2 [business,business] sp 1.17 face 1 talk 0",
+     "crowd 2 [business,business] sp 1.15 face 1 talk 0",
+     "crowd 3 [business,business,business] sp 1.21 face 1 talk 0"
+    ]
+   },
+   "walk": {
+    "seconds": 11.8,
+    "walkersAvg": 78,
+    "walkersMax": 80,
+    "roadPct": 0.39,
+    "crossingPct": 2.77,
+    "fieldPct": 0,
+    "overlapPairsAvg": 0.082
+   },
+   "slide": {
+    "near": {
+     "n": 6,
+     "footMs": 1.356,
+     "shareOfBody": 1
+    },
+    "crowd": {
+     "n": 45,
+     "meanErr": 0.024,
+     "worstErr": 0.051
+    }
+   },
+   "cost": {
+    "pedsMs": 2.815,
+    "peopleMs": 0.664,
+    "fps": 25.536
+   },
+   "alloc": {
+    "precise": true,
+    "peds": {
+     "calls": 290,
+     "gcSkipped": 7,
+     "bytesPerCall": 186302
+    },
+    "people": {
+     "calls": 294,
+     "gcSkipped": 3,
+     "bytesPerCall": 133967
+    }
+   }
+  },
+  "brickell": {
+   "at": {
+    "x": 39,
+    "z": 1791,
+    "zone": "business",
+    "district": "Brickell"
+   },
+   "live": {
+    "near": 34,
+    "crowd": 95
+   },
+   "census": {
+    "people": 132,
+    "areas": {
+     "upscale": 132
+    },
+    "looks": {
+     "business": 75,
+     "evening": 4,
+     "staff": 15,
+     "casual": 22,
+     "worker": 15,
+     "uniform": 1
+    },
+    "misfits": 0,
+    "misfitList": []
+   },
+   "groups": {
+    "groups": 7,
+    "sizes": {
+     "2": 4,
+     "3": 3
+    },
+    "mixedPct": 0,
+    "meanSpacing": 1.24,
+    "facingPct": 100,
+    "allTalkingPct": 0,
+    "list": [
+     "near 2 [business,business] sp 1.17 face 1 talk 0",
+     "near 2 [business,business] sp 1.36 face 1 talk 0",
+     "near 2 [business,business] sp 1.27 face 1 talk 1",
+     "crowd 3 [business,business,business] sp 1.17 face 1 talk 0",
+     "crowd 3 [staff,staff,worker] sp 1.23 face 1 talk 0",
+     "crowd 2 [business,business] sp 1.33 face 1 talk 1",
+     "crowd 3 [business,business,business] sp 1.13 face 1 talk 1"
+    ]
+   },
+   "walk": {
+    "seconds": 12.2,
+    "walkersAvg": 79,
+    "walkersMax": 81,
+    "roadPct": 0.09,
+    "crossingPct": 3.63,
+    "fieldPct": 0,
+    "overlapPairsAvg": 0.064
+   },
+   "slide": {
+    "near": {
+     "n": 153,
+     "footMs": 1.319,
+     "shareOfBody": 0.823
+    },
+    "crowd": {
+     "n": 49,
+     "meanErr": 0.018,
+     "worstErr": 0.053
+    }
+   },
+   "cost": {
+    "pedsMs": 2.718,
+    "peopleMs": 0.482,
+    "fps": 25.029
+   },
+   "alloc": {
+    "precise": true,
+    "peds": {
+     "calls": 312,
+     "gcSkipped": 3,
+     "bytesPerCall": 245417
+    },
+    "people": {
+     "calls": 314,
+     "gcSkipped": 1,
+     "bytesPerCall": 66413
+    }
+   }
+  },
+  "keys": {
+   "at": {
+    "x": -1085,
+    "z": 5555,
+    "zone": "residential",
+    "district": "Key Largo"
+   },
+   "live": {
+    "near": 29,
+    "crowd": 43
+   },
+   "census": {
+    "people": 72,
+    "areas": {
+     "keys": 72
+    },
+    "looks": {
+     "tourist": 17,
+     "casual": 18,
+     "rugged": 25,
+     "beach": 3,
+     "business": 2,
+     "worker": 4,
+     "sport": 2,
+     "redneck": 1
+    },
+    "misfits": 2,
+    "misfitList": [
+     "p44:business:businessman@keys",
+     "p44:business:businessman@keys"
+    ]
+   },
+   "groups": {
+    "groups": 3,
+    "sizes": {
+     "2": 1,
+     "3": 2
+    },
+    "mixedPct": 0,
+    "meanSpacing": 1.28,
+    "facingPct": 100,
+    "allTalkingPct": 0,
+    "list": [
+     "near 2 [rugged,rugged] sp 1.24 face 1 talk 0",
+     "near 3 [rugged,rugged,redneck] sp 1.3 face 1 talk 0",
+     "crowd 3 [rugged,rugged,rugged] sp 1.3 face 1 talk 1"
+    ]
+   },
+   "walk": {
+    "seconds": 11.4,
+    "walkersAvg": 61,
+    "walkersMax": 61,
+    "roadPct": 2.29,
+    "crossingPct": 7.64,
+    "fieldPct": 0,
+    "overlapPairsAvg": 0
+   },
+   "slide": {
+    "near": {
+     "n": 254,
+     "footMs": 1.377,
+     "shareOfBody": 1.017
+    },
+    "crowd": {
+     "n": 18,
+     "meanErr": 0.02,
+     "worstErr": 0.048
+    }
+   },
+   "cost": {
+    "pedsMs": 2.13,
+    "peopleMs": 0.349,
+    "fps": 20.798
+   },
+   "alloc": {
+    "precise": true,
+    "peds": {
+     "calls": 247,
+     "gcSkipped": 2,
+     "bytesPerCall": 143975
+    },
+    "people": {
+     "calls": 249,
+     "gcSkipped": 0,
+     "bytesPerCall": 44297
+    }
+   }
+  },
+  "beach": {
+   "at": {
+    "x": 2435,
+    "z": 631,
+    "zone": "nightlife",
+    "district": "South Beach"
+   },
+   "live": {
+    "near": 33,
+    "crowd": 87
+   },
+   "census": {
+    "people": 117,
+    "areas": {
+     "beach": 117
+    },
+    "looks": {
+     "beach": 30,
+     "sport": 22,
+     "tourist": 38,
+     "casual": 20,
+     "business": 3,
+     "evening": 3,
+     "street": 1
+    },
+    "misfits": 3,
+    "misfitList": [
+     "p44:business:businessman@beach",
+     "p44:business:businessman@beach",
+     "p44:business:businessman@beach"
+    ]
+   },
+   "groups": {
+    "groups": 3,
+    "sizes": {
+     "2": 1,
+     "3": 2
+    },
+    "mixedPct": 0,
+    "meanSpacing": 1.21,
+    "facingPct": 100,
+    "allTalkingPct": 0,
+    "list": [
+     "near 2 [tourist,beach] sp 1.25 face 1 talk 1",
+     "near 3 [casual,sport,sport] sp 1.2 face 1 talk 1",
+     "near 3 [beach,beach,beach] sp 1.19 face 1 talk 1"
+    ]
+   },
+   "walk": {
+    "seconds": 12.1,
+    "walkersAvg": 81,
+    "walkersMax": 86,
+    "roadPct": 1.3,
+    "crossingPct": 0.65,
+    "fieldPct": 0,
+    "overlapPairsAvg": 0
+   },
+   "slide": {
+    "near": {
+     "n": 500,
+     "footMs": 0.842,
+     "shareOfBody": 0.644
+    },
+    "crowd": {
+     "n": 33,
+     "meanErr": 0.023,
+     "worstErr": 0.077
+    }
+   },
+   "cost": {
+    "pedsMs": 1.791,
+    "peopleMs": 0.472,
+    "fps": 32.568
+   },
+   "alloc": {
+    "precise": true,
+    "peds": {
+     "calls": 394,
+     "gcSkipped": 2,
+     "bytesPerCall": 154374
+    },
+    "people": {
+     "calls": 395,
+     "gcSkipped": 1,
+     "bytesPerCall": 71493
+    }
+   }
+  },
+  "everglades": {
+   "at": {
+    "x": -1008,
+    "z": 5188,
+    "zone": "rural",
+    "district": "Key Largo"
+   },
+   "live": {
+    "near": 32,
+    "crowd": 43
+   },
+   "census": {
+    "people": 76,
+    "areas": {
+     "keys": 76
+    },
+    "looks": {
+     "sport": 3,
+     "casual": 28,
+     "beach": 8,
+     "tourist": 18,
+     "rugged": 14,
+     "business": 2,
+     "street": 3
+    },
+    "misfits": 2,
+    "misfitList": [
+     "p44:business:businessman@keys",
+     "p44:business:businessman@keys"
+    ]
+   },
+   "groups": {
+    "groups": 1,
+    "sizes": {
+     "3": 1
+    },
+    "mixedPct": 100,
+    "meanSpacing": 1.39,
+    "facingPct": 100,
+    "allTalkingPct": 0,
+    "list": [
+     "near 3 [rugged,casual,casual] sp 1.39 face 1 talk 0"
+    ]
+   },
+   "walk": {
+    "seconds": 12.3,
+    "walkersAvg": 65,
+    "walkersMax": 66,
+    "roadPct": 23.73,
+    "crossingPct": 0.53,
+    "fieldPct": 0,
+    "overlapPairsAvg": 0.014
+   },
+   "slide": {
+    "near": null,
+    "crowd": {
+     "n": 24,
+     "meanErr": 0.017,
+     "worstErr": 0.047
+    }
+   },
+   "cost": {
+    "pedsMs": 1.534,
+    "peopleMs": 0.287,
+    "fps": 21.175
+   },
+   "alloc": {
+    "precise": true,
+    "peds": {
+     "calls": 276,
+     "gcSkipped": 2,
+     "bytesPerCall": 152554
+    },
+    "people": {
+     "calls": 278,
+     "gcSkipped": 0,
+     "bytesPerCall": 46598
+    }
+   }
+  }
+ }
+}

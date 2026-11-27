@@ -1,0 +1,27 @@
+{
+  "set": "r2k28",
+  "when": "2026-11-17T20:46:04.174Z",
+  "shots": {
+    "spawncam": {
+      "avgMs": 49.75,
+      "p95Ms": 65.8,
+      "calls": 878,
+      "tris": 8870423
+    },
+    "streetEast": {
+      "avgMs": 41.91,
+      "p95Ms": 51.7,
+      "calls": 1118,
+      "tris": 9857188
+    },
+    "streetCorner": {
+      "avgMs": 35.23,
+      "p95Ms": 53.2,
+      "calls": 1013,
+      "tris": 8847362
+    }
+  },
+  "errors": [
+    "ERR ReferenceError: phTime is not defined\n    at Object.update (http://127.0.0.1:5200/src/ui/hud.js?t=1794948280262:1358:47)\n    at Object.frame [as cb] (http://127.0.0.1:5200/src/main.js:1089:60)\n    at pump (http://127.0.0.1:5200/src/render/perfGuards.v2.js?t=1794945496345:322:13)"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+ "when": "2026-11-22T01:17:16.910Z",
+ "args": {
+  "missions": "story2.tailLights",
+  "tag": "qa22h",
+  "max": "400"
+ },
+ "missions": {
+  "story2.tailLights": {
+   "steps": [
+    "brief",
+    "how",
+    "car",
+    "chase",
+    "drop",
+    "bag",
+    "out"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 90386,
+   "seconds": 99,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "ok": true,
+ "forced": [],
+ "seconds": 189
+}

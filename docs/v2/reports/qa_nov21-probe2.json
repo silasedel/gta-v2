@@ -1,0 +1,20 @@
+{
+ "steps": {
+  "setup": 1,
+  "brickell fresh": "{\"readyS\":12.2,\"timedOut\":false}",
+  "sky bk fresh": "{\"t\":11.64,\"skyVis\":true,\"bad\":[],\"depthFunc\":3,\"depthTest\":true,\"depthWrite\":false,\"side\":1,\"near\":0.25,\"far\":8000,\"scale\":1000,\"layers\":65,\"camLayers\":1,\"bg\":false,\"ovr\":0,\"P\":[-76,0,1729]}",
+  "beach fresh": "{\"readyS\":2.52,\"timedOut\":false}",
+  "sky beach fresh": "{\"t\":11.71,\"skyVis\":true,\"bad\":[],\"depthFunc\":3,\"depthTest\":true,\"depthWrite\":false,\"side\":1,\"near\":0.25,\"far\":8000,\"scale\":1000,\"layers\":65,\"camLayers\":1,\"bg\":false,\"ovr\":0,\"P\":[2688,0,-705]}",
+  "downtown": "{\"readyS\":3.98,\"timedOut\":false}",
+  "zf view": 1,
+  "zf view:zf": {
+   "flagged": 11,
+   "pairs": []
+  },
+  "sky after zf": "{\"t\":11.81,\"skyVis\":true,\"bad\":[],\"depthFunc\":3,\"depthTest\":true,\"depthWrite\":false,\"side\":1,\"near\":0.25,\"far\":5000,\"scale\":1000,\"layers\":65,\"camLayers\":1,\"bg\":false,\"ovr\":0,\"P\":[430,0,-158]}",
+  "free": 1,
+  "brickell after zf": "{\"readyS\":2.88,\"timedOut\":false}",
+  "sky bk after zf": "{\"t\":11.92,\"skyVis\":true,\"bad\":[],\"depthFunc\":3,\"depthTest\":true,\"depthWrite\":false,\"side\":1,\"near\":0.25,\"far\":5000,\"scale\":1000,\"layers\":65,\"camLayers\":1,\"bg\":false,\"ovr\":0,\"P\":[-76,0,1729]}"
+ },
+ "errors": []
+}

@@ -1,0 +1,151 @@
+{
+  "set": "gp8",
+  "when": "2026-11-17T08:59:43.495Z",
+  "runs": {
+    "default": {
+      "verge_v1": {
+        "perf": {
+          "avgMs": 66.59,
+          "p50": 45.1,
+          "calls": 720,
+          "tris": 7084121,
+          "gm": {
+            "ms": 1.9,
+            "n": 65,
+            "cars": 52
+          }
+        },
+        "extra": null
+      },
+      "verge_v2": {
+        "perf": {
+          "avgMs": 472.75,
+          "p50": 470.3,
+          "calls": 664,
+          "tris": 7809633,
+          "gm": {
+            "ms": 2.6,
+            "n": 56,
+            "cars": 52
+          }
+        },
+        "extra": null
+      },
+      "verge_v3": {
+        "perf": {
+          "avgMs": 46.92,
+          "p50": 46.1,
+          "calls": 621,
+          "tris": 7691698,
+          "gm": {
+            "ms": 2.6,
+            "n": 56,
+            "cars": 53
+          }
+        },
+        "extra": null
+      },
+      "verge_v4": {
+        "perf": {
+          "avgMs": 40.87,
+          "p50": 40.5,
+          "calls": 660,
+          "tris": 7240204,
+          "gm": {
+            "ms": 2.4,
+            "n": 61,
+            "cars": 53
+          }
+        },
+        "extra": null
+      },
+      "verge_v5": {
+        "perf": {
+          "avgMs": 37.38,
+          "p50": 38.1,
+          "calls": 592,
+          "tris": 6739502,
+          "gm": {
+            "ms": 2.2,
+            "n": 43,
+            "cars": 47
+          }
+        },
+        "extra": null
+      },
+      "verge_v6": {
+        "perf": {
+          "avgMs": 40.58,
+          "p50": 38,
+          "calls": 679,
+          "tris": 7200627,
+          "gm": {
+            "ms": 1.7,
+            "n": 52,
+            "cars": 47
+          }
+        },
+        "extra": null
+      },
+      "resid_close": {
+        "perf": {
+          "avgMs": 32.49,
+          "p50": 30.8,
+          "calls": 403,
+          "tris": 3658743,
+          "gm": {
+            "ms": 1.4,
+            "n": 47,
+            "cars": 47
+          }
+        },
+        "extra": null
+      },
+      "keys2_side": {
+        "perf": {
+          "avgMs": 36.14,
+          "p50": 33.1,
+          "calls": 829,
+          "tris": 4807621,
+          "gm": {
+            "ms": 1,
+            "n": 22,
+            "cars": 45
+          }
+        },
+        "extra": null
+      },
+      "pothole_low": {
+        "perf": {
+          "avgMs": 38.59,
+          "p50": 41.9,
+          "calls": 601,
+          "tris": 4095142,
+          "gm": {
+            "ms": 0.7,
+            "n": 23,
+            "cars": 44
+          }
+        },
+        "extra": "[2,-844.2,4842,0.055,0.984,1.3865331402048469]"
+      },
+      "pothole_rain": {
+        "perf": {
+          "avgMs": 47.82,
+          "p50": 47.2,
+          "calls": 594,
+          "tris": 4281846,
+          "gm": {
+            "ms": 0.8,
+            "n": 23,
+            "cars": 44
+          }
+        },
+        "extra": "[2,-844.2,4842,0.055,0.984,1.3865331402048469]"
+      }
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

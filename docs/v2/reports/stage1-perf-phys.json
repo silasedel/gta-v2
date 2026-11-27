@@ -1,0 +1,69 @@
+{
+ "set": "phys",
+ "when": "2026-11-17T05:00:33.409Z",
+ "places": {
+  "spawn": {
+   "after": "{\"perStepOff\":1.463,\"perStepOn\":1.471,\"off\":[1.595,1.401,1.463,1.596,1.03,1.398],\"on\":[1.477,1.358,1.494,1.471,1.265,1.278],\"cnt\":[\"off:29/3\",\"on:29/17\",\"off:27/3\",\"on:26/18\"]}",
+   "base": {
+    "med": 23.8,
+    "p95": 28.9,
+    "avg": 23.88,
+    "renderMs": 13.4,
+    "shadowMs": 0.85,
+    "gpuMs": 32.92,
+    "work": 23.32,
+    "calls": 779,
+    "progSw": 221,
+    "sys": {
+     "render": 13.42,
+     "world.step": 2.19,
+     "peds": 1.4,
+     "upd:anon#13": 0.74,
+     "fixed:vehiclesFixed": 0.71,
+     "audio": 0.63,
+     "upd:update": 0.47,
+     "upd:anon#1": 0.41,
+     "hud": 0.26,
+     "fixed:playerFixed": 0.21
+    },
+    "q": "high",
+    "tris": 4045415,
+    "pending": 0
+   }
+  },
+  "clewiston": {
+   "after": "{\"perStepOff\":1.513,\"perStepOn\":1.5,\"off\":[1.249,1.513,1.461,5.001,1.207,1.515],\"on\":[1.421,1.511,3.876,1.255,1.178,1.5],\"cnt\":[\"off:7/0\",\"on:9/3\",\"off:11/0\",\"on:10/3\"]}",
+   "base": {
+    "med": 30.1,
+    "p95": 38.8,
+    "avg": 30.7,
+    "renderMs": 15.8,
+    "shadowMs": 0.9,
+    "gpuMs": 32.35,
+    "work": 29.17,
+    "calls": 664,
+    "progSw": 150,
+    "sys": {
+     "render": 15.56,
+     "world.step": 3.1,
+     "peds": 2.03,
+     "upd:anon#13": 1.24,
+     "audio": 0.73,
+     "fixed:vehiclesFixed": 0.69,
+     "gameplay": 0.64,
+     "upd:anon#1": 0.57,
+     "fixed:playerFixed": 0.52,
+     "upd:update": 0.4,
+     "hud": 0.37,
+     "upd:unstuckTick": 0.23
+    },
+    "q": "high",
+    "tris": 3932115,
+    "pending": 0
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

@@ -1,0 +1,2076 @@
+{
+ "when": "2026-11-26T05:56:45.825Z",
+ "args": {
+  "port": "5219",
+  "tag": "qa_nov25_final",
+  "max": "3000"
+ },
+ "missions": {
+  "intro2.opening": {
+   "steps": [
+    "meet"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 54348,
+   "heapMB": 4872,
+   "atStart": {
+    "heapMB": 4872,
+    "geo": 1023,
+    "tex": 967,
+    "sceneKids": 308,
+    "updaters": 109
+   },
+   "ms": 42681,
+   "atPass": {
+    "heapMB": 5140,
+    "geo": 1407,
+    "tex": 1423,
+    "sceneKids": 321,
+    "updaters": 112
+   }
+  },
+  "opening.meet": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.prisonCell": {
+   "steps": [
+    "talk",
+    "dolores",
+    "out"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 97254,
+   "heapMB": 5144,
+   "atStart": {
+    "heapMB": 5144,
+    "geo": 1407,
+    "tex": 1423,
+    "sceneKids": 315,
+    "updaters": 112
+   },
+   "ms": 24451,
+   "atPass": {
+    "heapMB": 4690,
+    "geo": 1467,
+    "tex": 1509,
+    "sceneKids": 315,
+    "updaters": 112
+   }
+  },
+  "prisonCell.dolores": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.prisonWalk": {
+   "steps": [
+    "follow",
+    "door"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 121874,
+   "heapMB": 4723,
+   "atStart": {
+    "heapMB": 4723,
+    "geo": 1467,
+    "tex": 1508,
+    "sceneKids": 315,
+    "updaters": 112
+   },
+   "ms": 29530,
+   "atPass": {
+    "heapMB": 3791,
+    "geo": 1322,
+    "tex": 1636,
+    "sceneKids": 315,
+    "updaters": 112
+   }
+  },
+  "prisonWalk.door": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.counselor1": {
+   "steps": [
+    "interview"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 151555,
+   "heapMB": 3802,
+   "atStart": {
+    "heapMB": 3802,
+    "geo": 1313,
+    "tex": 1636,
+    "sceneKids": 315,
+    "updaters": 112
+   },
+   "ms": 6272,
+   "atPass": {
+    "heapMB": 3220,
+    "geo": 1315,
+    "tex": 1652,
+    "sceneKids": 315,
+    "updaters": 112
+   }
+  },
+  "counselor1.interview": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.robbery": {
+   "steps": [
+    "cafe",
+    "enter",
+    "aim",
+    "take",
+    "grab",
+    "out",
+    "police"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 157987,
+   "heapMB": 3251,
+   "atStart": {
+    "heapMB": 3251,
+    "geo": 1315,
+    "tex": 1646,
+    "sceneKids": 315,
+    "updaters": 112
+   },
+   "ms": 61778,
+   "atPass": {
+    "heapMB": 4562,
+    "geo": 2285,
+    "tex": 1825,
+    "sceneKids": 424,
+    "updaters": 109
+   }
+  },
+  "robbery.cafe": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "robbery.police": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.escape": {
+   "steps": [
+    "roofs",
+    "roofDoor",
+    "down"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 219949,
+   "heapMB": 4566,
+   "atStart": {
+    "heapMB": 4566,
+    "geo": 2286,
+    "tex": 1823,
+    "sceneKids": 424,
+    "updaters": 109
+   },
+   "ms": 16338,
+   "atPass": {
+    "heapMB": 4108,
+    "geo": 2696,
+    "tex": 1902,
+    "sceneKids": 439,
+    "updaters": 109
+   }
+  },
+  "escape.caught": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.arrest": {
+   "steps": [
+    "arrest"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 236713,
+   "heapMB": 4085,
+   "atStart": {
+    "heapMB": 4085,
+    "geo": 2530,
+    "tex": 1901,
+    "sceneKids": 437,
+    "updaters": 109
+   },
+   "ms": 22291,
+   "atPass": {
+    "heapMB": 4565,
+    "geo": 2559,
+    "tex": 1865,
+    "sceneKids": 433,
+    "updaters": 109
+   }
+  },
+  "arrest.cafe": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.counselor2": {
+   "steps": [
+    "aftermath"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 259202,
+   "heapMB": 4576,
+   "atStart": {
+    "heapMB": 4576,
+    "geo": 2560,
+    "tex": 1864,
+    "sceneKids": 434,
+    "updaters": 109
+   },
+   "ms": 19095,
+   "atPass": {
+    "heapMB": 4510,
+    "geo": 1959,
+    "tex": 1845,
+    "sceneKids": 338,
+    "updaters": 110
+   }
+  },
+  "counselor2.aftermath": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.switchNico": {
+   "steps": [
+    "dock",
+    "board"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 278448,
+   "heapMB": 4493,
+   "atStart": {
+    "heapMB": 4493,
+    "geo": 1959,
+    "tex": 1850,
+    "sceneKids": 338,
+    "updaters": 110
+   },
+   "ms": 20886,
+   "atPass": {
+    "heapMB": 4824,
+    "geo": 2285,
+    "tex": 2076,
+    "sceneKids": 421,
+    "updaters": 113
+   }
+  },
+  "intro2.switchNico.dock": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.smuggling": {
+   "steps": [
+    "chase",
+    "follow",
+    "away"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 299520,
+   "heapMB": 4851,
+   "atStart": {
+    "heapMB": 4851,
+    "geo": 2285,
+    "tex": 2072,
+    "sceneKids": 421,
+    "updaters": 113
+   },
+   "ms": 68430,
+   "atPass": {
+    "heapMB": 4798,
+    "geo": 2163,
+    "tex": 1799,
+    "sceneKids": 351,
+    "updaters": 109
+   }
+  },
+  "intro2.smuggling.chase": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.packages": {
+   "steps": [
+    "radio",
+    "glades"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 368121,
+   "heapMB": 4806,
+   "atStart": {
+    "heapMB": 4806,
+    "geo": 2163,
+    "tex": 1799,
+    "sceneKids": 351,
+    "updaters": 109
+   },
+   "ms": 13909,
+   "atPass": {
+    "heapMB": 4564,
+    "geo": 2191,
+    "tex": 1851,
+    "sceneKids": 354,
+    "updaters": 109
+   }
+  },
+  "intro2.packages.radio": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.swamp": {
+   "steps": [
+    "arrival",
+    "approach",
+    "shack",
+    "rescue",
+    "escape"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 382230,
+   "heapMB": 4602,
+   "atStart": {
+    "heapMB": 4602,
+    "geo": 2175,
+    "tex": 1852,
+    "sceneKids": 349,
+    "updaters": 109
+   },
+   "ms": 40974,
+   "atPass": {
+    "heapMB": 4838,
+    "geo": 2511,
+    "tex": 1495,
+    "sceneKids": 375,
+    "updaters": 110
+   }
+  },
+  "intro2.swamp.arrival": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.swamp.rescue": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.seaplane": {
+   "steps": [
+    "board",
+    "takeoff",
+    "liftoff",
+    "fly",
+    "land",
+    "taxi",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 423366,
+   "heapMB": 4860,
+   "atStart": {
+    "heapMB": 4860,
+    "geo": 2511,
+    "tex": 1493,
+    "sceneKids": 372,
+    "updaters": 110
+   },
+   "ms": 37142,
+   "atPass": {
+    "heapMB": 4890,
+    "geo": 2457,
+    "tex": 1449,
+    "sceneKids": 373,
+    "updaters": 109
+   }
+  },
+  "intro2.seaplane.liftoff": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.seaplane.paid": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.home": {
+   "steps": [
+    "night",
+    "free"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 460827,
+   "heapMB": 4924,
+   "atStart": {
+    "heapMB": 4924,
+    "geo": 2438,
+    "tex": 1353,
+    "sceneKids": 381,
+    "updaters": 109
+   },
+   "ms": 10351,
+   "atPass": {
+    "heapMB": 5127,
+    "geo": 2483,
+    "tex": 1435,
+    "sceneKids": 414,
+    "updaters": 109
+   }
+  },
+  "intro2.home.night": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "memory": [
+  {
+   "s": 92,
+   "m": "opening.meet",
+   "heapMB": 5215,
+   "geo": 1477,
+   "tex": 1440,
+   "calls": 457,
+   "kids": 395,
+   "upd": 115
+  },
+  {
+   "s": 123,
+   "m": "intro2.prisonWalk",
+   "heapMB": 4754,
+   "geo": 1478,
+   "tex": 1522,
+   "calls": 332,
+   "kids": 319,
+   "upd": 112
+  },
+  {
+   "s": 151,
+   "heapMB": 3798,
+   "geo": 1313,
+   "tex": 1636,
+   "calls": 237,
+   "kids": 315,
+   "upd": 112
+  },
+  {
+   "s": 183,
+   "m": "robbery.cafe",
+   "heapMB": 3654,
+   "geo": 1921,
+   "tex": 2044,
+   "calls": 574,
+   "kids": 417,
+   "upd": 112
+  },
+  {
+   "s": 214,
+   "m": "robbery.police",
+   "heapMB": 4433,
+   "geo": 2213,
+   "tex": 1784,
+   "calls": 841,
+   "kids": 441,
+   "upd": 115
+  },
+  {
+   "s": 246,
+   "m": "intro2.arrest",
+   "heapMB": 4304,
+   "geo": 2545,
+   "tex": 1920,
+   "calls": 751,
+   "kids": 439,
+   "upd": 113
+  },
+  {
+   "s": 275,
+   "m": "counselor2.aftermath",
+   "heapMB": 4459,
+   "geo": 1951,
+   "tex": 1836,
+   "calls": 90,
+   "kids": 339,
+   "upd": 111
+  },
+  {
+   "s": 306,
+   "m": "intro2.smuggling",
+   "heapMB": 4889,
+   "geo": 2283,
+   "tex": 2085,
+   "calls": 331,
+   "kids": 422,
+   "upd": 113
+  },
+  {
+   "s": 335,
+   "m": "intro2.smuggling",
+   "heapMB": 4700,
+   "geo": 2169,
+   "tex": 2082,
+   "calls": 270,
+   "kids": 370,
+   "upd": 113
+  },
+  {
+   "s": 364,
+   "m": "intro2.smuggling",
+   "heapMB": 4751,
+   "geo": 2130,
+   "tex": 1784,
+   "calls": 263,
+   "kids": 352,
+   "upd": 113
+  },
+  {
+   "s": 395,
+   "m": "intro2.swamp.arrival",
+   "heapMB": 5130,
+   "geo": 2353,
+   "tex": 1577,
+   "calls": 341,
+   "kids": 371,
+   "upd": 111
+  },
+  {
+   "s": 424,
+   "m": "intro2.seaplane",
+   "heapMB": 4845,
+   "geo": 2516,
+   "tex": 1497,
+   "calls": 400,
+   "kids": 373,
+   "upd": 113
+  },
+  {
+   "s": 454,
+   "m": "intro2.seaplane.paid",
+   "heapMB": 4775,
+   "geo": 2498,
+   "tex": 1357,
+   "calls": 318,
+   "kids": 418,
+   "upd": 112
+  }
+ ],
+ "ok": true,
+ "state": {
+  "forced": [],
+  "done": true,
+  "freeRoam": true,
+  "finished": [
+   "intro2.opening",
+   "intro2.prisonCell",
+   "intro2.prisonWalk",
+   "intro2.counselor1",
+   "intro2.robbery",
+   "intro2.escape",
+   "intro2.arrest",
+   "intro2.counselor2",
+   "intro2.switchNico",
+   "intro2.smuggling",
+   "intro2.packages",
+   "intro2.swamp",
+   "intro2.seaplane",
+   "intro2.home"
+  ],
+  "locked": false,
+  "active": "nico"
+ },
+ "music": [
+  {
+   "cue": "intro_meeting_brown_plains",
+   "cs": "opening.meet",
+   "cst": 1.1,
+   "m": "intro2.opening",
+   "step": "meet"
+  },
+  {
+   "cue": "jail_ashes_of_a_melody",
+   "cs": "prisonCell.dolores",
+   "cst": 0,
+   "m": "intro2.prisonCell",
+   "step": "dolores"
+  },
+  {
+   "cue": "jail_ashes_of_a_melody",
+   "cs": "counselor1.interview",
+   "cst": 0,
+   "m": "intro2.counselor1",
+   "step": "interview"
+  },
+  {
+   "cue": "intro_robbery_pulse_pressure",
+   "cs": "robbery.cafe",
+   "cst": 0,
+   "m": "intro2.robbery",
+   "step": "cafe"
+  },
+  {
+   "cue": "chase",
+   "cs": "robbery.police",
+   "cst": 0,
+   "m": "intro2.robbery",
+   "step": "police"
+  },
+  {
+   "cue": "intro_robbery_pulse_pressure",
+   "cs": "escape.caught",
+   "cst": 0,
+   "m": "intro2.escape",
+   "step": "down"
+  },
+  {
+   "cue": "jail_ashes_of_a_melody",
+   "cs": "counselor2.aftermath",
+   "cst": 0,
+   "m": "intro2.counselor2",
+   "step": "aftermath"
+  },
+  {
+   "cue": "intro_boat_dragonfly",
+   "cs": "intro2.switchNico.dock",
+   "cst": 0,
+   "m": "intro2.switchNico",
+   "step": "dock"
+  },
+  {
+   "cue": "intro_boat_dragonfly_b",
+   "cs": "intro2.smuggling.chase",
+   "cst": 0,
+   "m": "intro2.smuggling",
+   "step": "chase"
+  },
+  {
+   "cue": "intro_glades_golden_bloom",
+   "cs": "intro2.packages.radio",
+   "cst": 0,
+   "m": "intro2.packages",
+   "step": "radio"
+  },
+  {
+   "cue": "intro_swamp_2nd_street_shuffle",
+   "cs": "intro2.swamp.arrival",
+   "cst": 1,
+   "m": "intro2.swamp",
+   "step": "arrival"
+  },
+  {
+   "cue": "intro_liftoff_summit",
+   "cs": "intro2.seaplane.liftoff",
+   "cst": 0,
+   "m": "intro2.seaplane",
+   "step": "liftoff"
+  },
+  {
+   "cue": "intro_boat_dragonfly",
+   "cs": "intro2.seaplane.paid",
+   "cst": 0,
+   "m": "intro2.seaplane",
+   "step": "paid"
+  }
+ ],
+ "voice": [
+  {
+   "cs": "opening.meet",
+   "cst": 3.22,
+   "who": "Nico",
+   "text": "That’s not your car.",
+   "d": 1.36,
+   "t": 95376,
+   "lag": 173,
+   "played": 1.48,
+   "cut": false
+  },
+  {
+   "cs": "prisonCell.dolores",
+   "cst": 0.61,
+   "who": "Dolores",
+   "text": "You’re pacing again.",
+   "d": 1.24,
+   "t": 114881,
+   "lag": 8,
+   "played": 1.23,
+   "cut": false
+  },
+  {
+   "cs": "prisonCell.dolores",
+   "cst": 2.71,
+   "who": "Mari",
+   "text": "Couldn’t sleep.",
+   "d": 0.96,
+   "t": 116981,
+   "lag": 8,
+   "played": 0.95,
+   "cut": false
+  },
+  {
+   "cs": null,
+   "cst": null,
+   "who": "Dolores",
+   "text": "Go on. Don’t keep the lady waiting.",
+   "d": 2.69,
+   "t": 118125,
+   "lag": 17,
+   "played": 2.68,
+   "cut": false
+  },
+  {
+   "cs": null,
+   "cst": null,
+   "who": "Officer Pratt",
+   "text": "Hands where I can see them. Walk the line.",
+   "d": 2.24,
+   "t": 124208,
+   "lag": 17,
+   "played": 2.22,
+   "cut": false
+  },
+  {
+   "cs": null,
+   "cst": null,
+   "who": "Tina",
+   "text": "Bring us back a real coffee, Mari.",
+   "d": 1.87,
+   "t": 126756,
+   "lag": 17,
+   "played": 1.87,
+   "cut": false
+  },
+  {
+   "cs": null,
+   "cst": null,
+   "who": "Keisha",
+   "text": "Look who got called up to see the counselor.",
+   "d": 2.38,
+   "t": 133582,
+   "lag": 48,
+   "played": 2.38,
+   "cut": false
+  },
+  {
+   "cs": "prisonWalk.door",
+   "cst": 0.41,
+   "who": "Officer Pratt",
+   "text": "In. Ten minutes, then I walk you back.",
+   "d": 2.75,
+   "t": 148050,
+   "lag": 74,
+   "played": 2.75,
+   "cut": false
+  },
+  {
+   "cs": "counselor1.interview",
+   "cst": 0.81,
+   "who": "Ms. Harlow",
+   "text": "Sit down, Mari. You’re my first one this morning",
+   "d": 2.36,
+   "t": 154447,
+   "lag": 29,
+   "played": 2.78,
+   "cut": false
+  },
+  {
+   "cs": "robbery.cafe",
+   "cst": 1.23,
+   "who": "Mari",
+   "text": "Rent was due Monday. Twelve hundred, and the car",
+   "d": 5.2,
+   "t": 184736,
+   "lag": 113,
+   "played": 4.49,
+   "cut": true
+  },
+  {
+   "cs": null,
+   "cst": null,
+   "who": "Cashier",
+   "text": "Evening. Cashing a check?",
+   "d": 2.11,
+   "t": 189243,
+   "lag": 148,
+   "played": 1.86,
+   "cut": true
+  },
+  {
+   "cs": null,
+   "cst": null,
+   "who": "Cashier",
+   "text": "Whoa, whoa! Easy! Easy!",
+   "d": 3.41,
+   "t": 191679,
+   "lag": 27,
+   "played": 3.07,
+   "cut": true
+  },
+  {
+   "cs": null,
+   "cst": null,
+   "who": "Mari",
+   "text": "Everything in the drawer. Through the tray. Slow",
+   "d": 5.51,
+   "t": 195371,
+   "lag": 132,
+   "played": 5.47,
+   "cut": false
+  },
+  {
+   "cs": null,
+   "cst": null,
+   "who": "Cashier",
+   "text": "Okay! Okay! It’s all there, please.",
+   "d": 3.91,
+   "t": 201184,
+   "lag": 123,
+   "played": 3.18,
+   "cut": true
+  },
+  {
+   "cs": null,
+   "cst": null,
+   "who": "Customer",
+   "text": "Oh no you don’t! Somebody call 911!",
+   "d": 4.56,
+   "t": 205416,
+   "lag": 148,
+   "played": 4.57,
+   "cut": false
+  },
+  {
+   "cs": "robbery.police",
+   "cst": 0.48,
+   "who": "Police",
+   "text": "Police! Drop the bag!",
+   "d": 1.76,
+   "t": 216196,
+   "lag": 28,
+   "played": 1.78,
+   "cut": false
+  },
+  {
+   "cs": "robbery.police",
+   "cst": 2.86,
+   "who": "Mari",
+   "text": "Not today.",
+   "d": 0.97,
+   "t": 218576,
+   "lag": 161,
+   "played": 1,
+   "cut": false
+  },
+  {
+   "cs": null,
+   "cst": null,
+   "who": "Police",
+   "text": "She’s on the roof! Get a unit round the back!",
+   "d": 2.33,
+   "t": 222608,
+   "lag": 262,
+   "played": 2.33,
+   "cut": false
+  },
+  {
+   "cs": "arrest.cafe",
+   "cst": 1.41,
+   "who": "Mari",
+   "text": "Okay. You did it. Just walk.",
+   "d": 3.39,
+   "t": 255984,
+   "lag": 52,
+   "played": 3.41,
+   "cut": false
+  },
+  {
+   "cs": "counselor2.aftermath",
+   "cst": 1.01,
+   "who": "Mari",
+   "text": "Pink. I was pink for a week. You can’t wash that",
+   "d": 5.45,
+   "t": 275075,
+   "lag": 21,
+   "played": 5.54,
+   "cut": false
+  },
+  {
+   "cs": "intro2.smuggling.chase",
+   "cst": 0.5,
+   "who": "Lou",
+   "text": "He’s right in front of you. Stay under him.",
+   "d": 3.41,
+   "t": 315400,
+   "lag": 97,
+   "played": 3.52,
+   "cut": false
+  },
+  {
+   "cs": null,
+   "cst": null,
+   "who": "Lou",
+   "text": "Halfway. Don’t leave one for the fish.",
+   "d": 3.37,
+   "t": 338161,
+   "lag": 20,
+   "played": 3.36,
+   "cut": false
+  },
+  {
+   "cs": "intro2.packages.radio",
+   "cst": 0.41,
+   "who": "Lou",
+   "text": "Nico. Cisco’s not answering. Our man in the Glad",
+   "d": 4.71,
+   "t": 376598,
+   "lag": 127,
+   "played": 4.69,
+   "cut": false
+  },
+  {
+   "cs": "intro2.swamp.arrival",
+   "cst": 0.8,
+   "who": "Lou",
+   "text": "That’s their hammock. Five, six of them. All car",
+   "d": 4.91,
+   "t": 402261,
+   "lag": 30,
+   "played": 4.92,
+   "cut": false
+  },
+  {
+   "cs": "intro2.swamp.rescue",
+   "cst": 0.32,
+   "who": "Cisco",
+   "text": "About time. Lou send you?",
+   "d": 2.13,
+   "t": 417717,
+   "lag": 134,
+   "played": 2.13,
+   "cut": false
+  },
+  {
+   "cs": "intro2.swamp.rescue",
+   "cst": 2.82,
+   "who": "Nico",
+   "text": "Hold still.",
+   "d": 1,
+   "t": 420216,
+   "lag": 125,
+   "played": 0.52,
+   "cut": true
+  },
+  {
+   "cs": null,
+   "cst": null,
+   "who": "Lou",
+   "text": "They made you. Move!",
+   "d": 2.1,
+   "t": 420776,
+   "lag": 113,
+   "played": 2.1,
+   "cut": false
+  },
+  {
+   "cs": null,
+   "cst": null,
+   "who": "Cisco",
+   "text": "Full throttle, keep it straight, pull back when ",
+   "d": 3.31,
+   "t": 433084,
+   "lag": 90,
+   "played": 3.22,
+   "cut": false
+  },
+  {
+   "cs": "intro2.seaplane.liftoff",
+   "cst": 0.42,
+   "who": "Cisco",
+   "text": "She flies! Head south-east, Key Largo.",
+   "d": 2.96,
+   "t": 437590,
+   "lag": 88,
+   "played": 2.98,
+   "cut": false
+  },
+  {
+   "cs": "intro2.seaplane.paid",
+   "cst": 0.42,
+   "who": "Vale",
+   "text": "Six bales, my money back, and Cisco in one piece",
+   "d": 4.41,
+   "t": 456735,
+   "lag": 114,
+   "played": 4.43,
+   "cut": false
+  }
+ ],
+ "lint": [
+  {
+   "cs": "counselor2.aftermath",
+   "at": 4.6,
+   "who": "Mari",
+   "text": "Two thousand one hundred dollars. All of it ruined.",
+   "issues": [
+    "18 chars/s on screen (2.8 s)"
+   ]
+  },
+  {
+   "cs": "intro2.packages.radio",
+   "at": 3.5,
+   "who": "Lou",
+   "text": "His last call said airboats. The Sawgrass Boys took him off ",
+   "issues": [
+    "18 chars/s on screen (3.8 s)"
+   ]
+  }
+ ],
+ "ready": [
+  {
+   "label": "mission:intro2.opening",
+   "t": 75791,
+   "waits": {
+    "persons": 0,
+    "assets": 7072,
+    "gpu": 1211,
+    "frames": 236
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 104,
+   "pace": {
+    "ok": true,
+    "ms": 186,
+    "worst": 21
+   },
+   "ms": 8519,
+   "timedOut": false,
+   "ok": true,
+   "n": 1
+  },
+  {
+   "label": "cutscene:opening.meet",
+   "t": 84797,
+   "waits": {
+    "persons": 0,
+    "assets": 7068,
+    "gpu": 42,
+    "frames": 247
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 7,
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 202,
+    "worst": 22
+   },
+   "ms": 7357,
+   "timedOut": false,
+   "ok": true,
+   "n": 2,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": -8,
+    "warmedTiles": 0,
+    "frames": 73,
+    "p50": 25,
+    "max": 131,
+    "over50": 2
+   }
+  },
+  {
+   "label": "mission:intro2.prisonCell",
+   "t": 97777,
+   "waits": {
+    "persons": 0,
+    "assets": 7068,
+    "gpu": 34,
+    "frames": 230
+   },
+   "missing": [],
+   "pinned": [
+    "p196",
+    "p197",
+    "p199"
+   ],
+   "hiResLate": [],
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 183,
+    "worst": 23
+   },
+   "ms": 7333,
+   "timedOut": false,
+   "ok": true,
+   "n": 3,
+   "after": {
+    "newPrograms": 7,
+    "newTextures": 17,
+    "warmedTiles": 0,
+    "frames": 119,
+    "p50": 17,
+    "max": 28,
+    "over50": 0
+   }
+  },
+  {
+   "label": "cutscene:prisonCell.dolores",
+   "t": 107023,
+   "waits": {
+    "persons": 0,
+    "assets": 7013,
+    "gpu": 23,
+    "frames": 210
+   },
+   "missing": [],
+   "pinned": [
+    "p196",
+    "p197",
+    "p199"
+   ],
+   "hiResLate": [],
+   "streamLate": 4,
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 180,
+    "worst": 19
+   },
+   "ms": 7246,
+   "timedOut": false,
+   "ok": true,
+   "n": 4,
+   "after": {
+    "newPrograms": 6,
+    "newTextures": 5,
+    "warmedTiles": 0,
+    "frames": 119,
+    "p50": 17,
+    "max": 27,
+    "over50": 0
+   }
+  },
+  {
+   "label": "mission:intro2.prisonWalk",
+   "t": 122389,
+   "waits": {
+    "persons": 0,
+    "assets": 1569,
+    "gpu": 33,
+    "frames": 217
+   },
+   "missing": [],
+   "pinned": [
+    "p195",
+    "p198"
+   ],
+   "hiResLate": [
+    "p195"
+   ],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 181,
+    "worst": 19
+   },
+   "ms": 1818,
+   "timedOut": false,
+   "ok": true,
+   "n": 5,
+   "after": {
+    "newPrograms": 4,
+    "newTextures": 11,
+    "warmedTiles": 0,
+    "frames": 109,
+    "p50": 18,
+    "max": 56,
+    "over50": 1
+   }
+  },
+  {
+   "label": "cutscene:prisonWalk.door",
+   "t": 145824,
+   "waits": {
+    "persons": 0,
+    "assets": 1567,
+    "gpu": 29,
+    "frames": 219
+   },
+   "missing": [],
+   "pinned": [
+    "p195"
+   ],
+   "hiResLate": [
+    "p195"
+   ],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 165,
+    "worst": 20
+   },
+   "ms": 1814,
+   "timedOut": false,
+   "ok": true,
+   "n": 6,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 10,
+    "warmedTiles": 0,
+    "frames": 118,
+    "p50": 16,
+    "max": 52,
+    "over50": 1
+   }
+  },
+  {
+   "label": "mission:intro2.counselor1",
+   "t": 152094,
+   "waits": {
+    "persons": 0,
+    "assets": 580,
+    "gpu": 25,
+    "frames": 222
+   },
+   "missing": [],
+   "pinned": [
+    "p194"
+   ],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 185,
+    "worst": 22
+   },
+   "ms": 826,
+   "timedOut": false,
+   "ok": true,
+   "n": 7
+  },
+  {
+   "label": "cutscene:counselor1.interview",
+   "t": 153388,
+   "waits": {
+    "persons": 0,
+    "assets": 0,
+    "gpu": 31,
+    "frames": 221
+   },
+   "missing": [],
+   "pinned": [
+    "p194"
+   ],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 173,
+    "worst": 21
+   },
+   "ms": 252,
+   "timedOut": false,
+   "ok": true,
+   "n": 8,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 2,
+    "warmedTiles": 0,
+    "frames": 120,
+    "p50": 17,
+    "max": 22,
+    "over50": 0
+   }
+  },
+  {
+   "label": "mission:intro2.robbery",
+   "t": 167742,
+   "waits": {
+    "persons": 0,
+    "assets": 7045,
+    "gpu": 289,
+    "frames": 430
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 22,
+   "pace": {
+    "ok": true,
+    "ms": 337,
+    "worst": 35
+   },
+   "ms": 7764,
+   "timedOut": false,
+   "ok": true,
+   "n": 9
+  },
+  {
+   "label": "cutscene:robbery.cafe",
+   "t": 176003,
+   "waits": {
+    "persons": 0,
+    "assets": 7080,
+    "gpu": 3,
+    "frames": 421
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 4,
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 334,
+    "worst": 39
+   },
+   "ms": 7504,
+   "timedOut": false,
+   "ok": true,
+   "n": 10,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": -6,
+    "warmedTiles": 0,
+    "frames": 66,
+    "p50": 29,
+    "max": 47,
+    "over50": 0
+   }
+  },
+  {
+   "label": "cutscene:robbery.police",
+   "t": 208244,
+   "waits": {
+    "persons": 0,
+    "assets": 7103,
+    "gpu": 48,
+    "frames": 324
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 1,
+   "pace": {
+    "ok": true,
+    "ms": 254,
+    "worst": 28
+   },
+   "ms": 7474,
+   "timedOut": false,
+   "ok": true,
+   "n": 11,
+   "after": {
+    "newPrograms": -540,
+    "newTextures": -2,
+    "warmedTiles": 0,
+    "frames": 68,
+    "p50": 26,
+    "max": 111,
+    "over50": 3
+   }
+  },
+  {
+   "label": "mission:intro2.escape",
+   "t": 221297,
+   "waits": {
+    "persons": 0,
+    "assets": 0,
+    "gpu": 346,
+    "frames": 965
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 2,
+   "pace": {
+    "ok": true,
+    "ms": 811,
+    "worst": 211
+   },
+   "ms": 1310,
+   "timedOut": false,
+   "ok": true,
+   "n": 12,
+   "after": {
+    "newPrograms": 2,
+    "newTextures": 4,
+    "warmedTiles": 0,
+    "frames": 47,
+    "p50": 30,
+    "max": 205,
+    "over50": 4
+   }
+  },
+  {
+   "label": "cutscene:escape.caught",
+   "t": 230457,
+   "waits": {
+    "persons": 0,
+    "assets": 1532,
+    "gpu": 68,
+    "frames": 399
+   },
+   "missing": [
+    "stream@2449,-777"
+   ],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 306,
+    "worst": 33
+   },
+   "ms": 2000,
+   "timedOut": true,
+   "ok": false,
+   "n": 13,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": -6,
+    "warmedTiles": 0,
+    "frames": 62,
+    "p50": 31,
+    "max": 53,
+    "over50": 1
+   }
+  },
+  {
+   "label": "mission:intro2.arrest",
+   "t": 239043,
+   "waits": {
+    "persons": 0,
+    "assets": 7031,
+    "gpu": 128,
+    "frames": 421
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 335,
+    "worst": 35
+   },
+   "ms": 7580,
+   "timedOut": false,
+   "ok": true,
+   "n": 14
+  },
+  {
+   "label": "cutscene:arrest.cafe",
+   "t": 247138,
+   "waits": {
+    "persons": 0,
+    "assets": 7086,
+    "gpu": 8,
+    "frames": 341
+   },
+   "missing": [],
+   "pinned": [
+    "p73",
+    "p63"
+   ],
+   "textureSample": [
+    "_Texture",
+    "_Texture",
+    "_Texture",
+    "_Texture"
+   ],
+   "hiResLate": [
+    "p73",
+    "p63"
+   ],
+   "texturesStalled": 4,
+   "streamLate": 7,
+   "compile": "done",
+   "uploaded": 3,
+   "pace": {
+    "ok": true,
+    "ms": 266,
+    "worst": 28
+   },
+   "ms": 7435,
+   "timedOut": false,
+   "ok": true,
+   "n": 15,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": -4,
+    "warmedTiles": 0,
+    "frames": 50,
+    "p50": 36,
+    "max": 72,
+    "over50": 12
+   }
+  },
+  {
+   "label": "mission:intro2.counselor2",
+   "t": 260229,
+   "waits": {
+    "persons": 0,
+    "assets": 7069,
+    "gpu": 61,
+    "frames": 224
+   },
+   "missing": [],
+   "pinned": [
+    "p194"
+   ],
+   "hiResLate": [],
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 18,
+   "pace": {
+    "ok": true,
+    "ms": 184,
+    "worst": 19
+   },
+   "ms": 7354,
+   "timedOut": false,
+   "ok": true,
+   "n": 16
+  },
+  {
+   "label": "cutscene:counselor2.aftermath",
+   "t": 268051,
+   "waits": {
+    "persons": 0,
+    "assets": 5783,
+    "gpu": 8,
+    "frames": 222
+   },
+   "missing": [],
+   "pinned": [
+    "p194"
+   ],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 180,
+    "worst": 22
+   },
+   "ms": 6013,
+   "timedOut": false,
+   "ok": true,
+   "n": 17,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 8,
+    "warmedTiles": 0,
+    "frames": 120,
+    "p50": 17,
+    "max": 21,
+    "over50": 0
+   }
+  },
+  {
+   "label": "mission:intro2.switchNico",
+   "t": 283562,
+   "waits": {
+    "persons": 0,
+    "assets": 0,
+    "gpu": 170,
+    "frames": 637
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 39,
+   "pace": {
+    "ok": true,
+    "ms": 561,
+    "worst": 88
+   },
+   "ms": 806,
+   "timedOut": false,
+   "ok": true,
+   "n": 18
+  },
+  {
+   "label": "cutscene:intro2.switchNico.dock",
+   "t": 285408,
+   "waits": {
+    "persons": 0,
+    "assets": 7044,
+    "gpu": 284,
+    "frames": 392
+   },
+   "missing": [],
+   "pinned": [
+    "p162",
+    "p159"
+   ],
+   "hiResLate": [
+    "p162",
+    "p159"
+   ],
+   "streamLate": 5,
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 313,
+    "worst": 36
+   },
+   "ms": 7721,
+   "timedOut": false,
+   "ok": true,
+   "n": 19,
+   "after": {
+    "newPrograms": 3,
+    "newTextures": 16,
+    "warmedTiles": 6,
+    "frames": 63,
+    "p50": 30,
+    "max": 60,
+    "over50": 1
+   }
+  },
+  {
+   "label": "mission:intro2.smuggling",
+   "t": 300126,
+   "waits": {
+    "persons": 0,
+    "assets": 7042,
+    "gpu": 13,
+    "frames": 285
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 14,
+   "pace": {
+    "ok": true,
+    "ms": 225,
+    "worst": 24
+   },
+   "ms": 7339,
+   "timedOut": false,
+   "ok": true,
+   "n": 20
+  },
+  {
+   "label": "cutscene:intro2.smuggling.chase",
+   "t": 307466,
+   "waits": {
+    "persons": 0,
+    "assets": 7047,
+    "gpu": 4,
+    "frames": 379
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 2,
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 313,
+    "worst": 36
+   },
+   "ms": 7430,
+   "timedOut": false,
+   "ok": true,
+   "n": 21,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 1,
+    "warmedTiles": 0,
+    "frames": 81,
+    "p50": 23,
+    "max": 43,
+    "over50": 0
+   }
+  },
+  {
+   "label": "mission:intro2.packages",
+   "t": 368623,
+   "waits": {
+    "persons": 0,
+    "assets": 0,
+    "gpu": 16,
+    "frames": 280
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 226,
+    "worst": 24
+   },
+   "ms": 296,
+   "timedOut": false,
+   "ok": true,
+   "n": 22
+  },
+  {
+   "label": "cutscene:intro2.packages.radio",
+   "t": 368920,
+   "waits": {
+    "persons": 0,
+    "assets": 7028,
+    "gpu": 2,
+    "frames": 236
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 2,
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 190,
+    "worst": 21
+   },
+   "ms": 7267,
+   "timedOut": false,
+   "ok": true,
+   "n": 23,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 13,
+    "warmedTiles": 0,
+    "frames": 113,
+    "p50": 17,
+    "max": 29,
+    "over50": 0
+   }
+  },
+  {
+   "label": "mission:intro2.swamp",
+   "t": 385896,
+   "waits": {
+    "persons": 0,
+    "assets": 7054,
+    "gpu": 363,
+    "frames": 307
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 18,
+   "pace": {
+    "ok": true,
+    "ms": 238,
+    "worst": 34
+   },
+   "ms": 7724,
+   "timedOut": false,
+   "ok": true,
+   "n": 24
+  },
+  {
+   "label": "cutscene:intro2.swamp.arrival",
+   "t": 394103,
+   "waits": {
+    "persons": 0,
+    "assets": 7081,
+    "gpu": 14,
+    "frames": 262
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 3,
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 210,
+    "worst": 25
+   },
+   "ms": 7358,
+   "timedOut": false,
+   "ok": true,
+   "n": 25,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 11,
+    "warmedTiles": 0,
+    "frames": 88,
+    "p50": 21,
+    "max": 136,
+    "over50": 1
+   }
+  },
+  {
+   "label": "cutscene:intro2.swamp.rescue",
+   "t": 410024,
+   "waits": {
+    "persons": 0,
+    "assets": 7043,
+    "gpu": 3,
+    "frames": 323
+   },
+   "missing": [],
+   "pinned": [
+    "p179"
+   ],
+   "hiResLate": [
+    "p179"
+   ],
+   "streamLate": 3,
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 260,
+    "worst": 29
+   },
+   "ms": 7369,
+   "timedOut": false,
+   "ok": true,
+   "n": 26,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 5,
+    "warmedTiles": 0,
+    "frames": 66,
+    "p50": 30,
+    "max": 52,
+    "over50": 1
+   }
+  },
+  {
+   "label": "mission:intro2.seaplane",
+   "t": 423973,
+   "waits": {
+    "persons": 0,
+    "assets": 7026,
+    "gpu": 7,
+    "frames": 309
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 242,
+    "worst": 26
+   },
+   "ms": 7342,
+   "timedOut": false,
+   "ok": true,
+   "n": 27,
+   "after": {
+    "newPrograms": 2,
+    "newTextures": 2,
+    "warmedTiles": 0,
+    "frames": 90,
+    "p50": 20,
+    "max": 92,
+    "over50": 2
+   }
+  },
+  {
+   "label": "cutscene:intro2.seaplane.liftoff",
+   "t": 435244,
+   "waits": {
+    "persons": 0,
+    "assets": 1504,
+    "gpu": 3,
+    "frames": 415
+   },
+   "missing": [
+    "stream@-2014,-659",
+    "stream@-2030,-663"
+   ],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": false,
+    "ms": 326,
+    "worst": 38
+   },
+   "ms": 1922,
+   "timedOut": true,
+   "ok": false,
+   "n": 28,
+   "after": {
+    "newPrograms": -46,
+    "newTextures": 6,
+    "warmedTiles": 0,
+    "frames": 66,
+    "p50": 29,
+    "max": 52,
+    "over50": 2
+   }
+  },
+  {
+   "label": "cutscene:intro2.seaplane.paid",
+   "t": 448712,
+   "waits": {
+    "persons": 0,
+    "assets": 7002,
+    "gpu": 159,
+    "frames": 438
+   },
+   "missing": [],
+   "pinned": [
+    "p44",
+    "p162",
+    "p159",
+    "p179",
+    "p175"
+   ],
+   "hiResLate": [
+    "p179"
+   ],
+   "streamLate": 4,
+   "compile": "done",
+   "uploaded": 25,
+   "pace": {
+    "ok": true,
+    "ms": 338,
+    "worst": 36
+   },
+   "ms": 7599,
+   "timedOut": false,
+   "ok": true,
+   "n": 29,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 3,
+    "warmedTiles": 0,
+    "frames": 63,
+    "p50": 31,
+    "max": 51,
+    "over50": 1
+   }
+  },
+  {
+   "label": "mission:intro2.home",
+   "t": 461539,
+   "waits": {
+    "persons": 0,
+    "assets": 681,
+    "gpu": 22,
+    "frames": 1715
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": false,
+    "ms": 1507,
+    "worst": 107
+   },
+   "ms": 2418,
+   "timedOut": false,
+   "ok": false,
+   "n": 30
+  },
+  {
+   "label": "cutscene:intro2.home.night",
+   "t": 464440,
+   "waits": {
+    "persons": 0,
+    "assets": 0,
+    "gpu": 15,
+    "frames": 2121
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": false,
+    "ms": 1514,
+    "worst": 678
+   },
+   "ms": 2136,
+   "timedOut": false,
+   "ok": false,
+   "n": 31,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 11,
+    "warmedTiles": 0,
+    "frames": 51,
+    "p50": 35,
+    "max": 90,
+    "over50": 8
+   }
+  }
+ ],
+ "seconds": 474
+}

@@ -1,0 +1,361 @@
+{
+ "set": "drive_0200",
+ "when": "2026-11-17T08:31:45.137Z",
+ "places": {
+  "downtown": {
+   "base": {
+    "med": 54,
+    "p95": 64.9,
+    "avg": 54.32,
+    "renderMs": 31.3,
+    "shadowMs": 1.05,
+    "gpuMs": 61.82,
+    "work": 47.37,
+    "calls": 858,
+    "progSw": 270,
+    "sys": {
+     "render": 26.86,
+     "world.step": 5.56,
+     "upd:anon#2": 4.32,
+     "fixed:vehiclesFixed": 1.52,
+     "peds": 1.16,
+     "interiors": 0.81,
+     "upd:update": 0.79,
+     "audio": 0.78,
+     "upd:anon#16": 0.64,
+     "hud": 0.52,
+     "upd:unstuckTick": 0.46,
+     "gameplay": 0.46,
+     "fixed:playerFixed": 0.39,
+     "upd:groundMaskTick": 0.25
+    },
+    "q": "high",
+    "tris": 7551418,
+    "pending": 268
+   }
+  }
+ },
+ "drive": {
+  "frames": 441,
+  "med": 49.5,
+  "p95": 208.3,
+  "p99": 631.7,
+  "max": 3267.4,
+  "over25": 441,
+  "over50": 213,
+  "avg": 83.64,
+  "spikes": [
+   {
+    "t": 110.8,
+    "gap": 8183,
+    "work": 63,
+    "top": [
+     "render 22.4",
+     "world.step 20.1",
+     "audio 3.4",
+     "upd:anon#16 2.4",
+     "fixed:vehiclesFixed 2.3"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 14,
+    "calls": 843
+   },
+   {
+    "t": 121.1,
+    "gap": 3267,
+    "work": 207,
+    "top": [
+     "world.step 159.0",
+     "render 25.4",
+     "upd:anon#2 3.9",
+     "upd:anon#16 3.3",
+     "fixed:vehiclesFixed 2.6"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 646
+   },
+   {
+    "t": 112.9,
+    "gap": 2867,
+    "work": 48,
+    "top": [
+     "render 20.0",
+     "world.step 7.7",
+     "upd:anon#2 4.0",
+     "upd:anon#16 3.3"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 1050
+   },
+   {
+    "t": 124.5,
+    "gap": 883,
+    "work": 60,
+    "top": [
+     "render 20.0",
+     "world.step 14.2",
+     "upd:anon#2 4.4",
+     "upd:anon#16 3.8",
+     "fixed:vehiclesFixed 3.2",
+     "upd:unstuckTick 2.3"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 562
+   },
+   {
+    "t": 124.3,
+    "gap": 750,
+    "work": 53,
+    "top": [
+     "render 21.8",
+     "world.step 10.4",
+     "upd:anon#2 4.0",
+     "fixed:vehiclesFixed 2.7",
+     "upd:anon#16 2.2"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 646
+   },
+   {
+    "t": 119.4,
+    "gap": 617,
+    "work": 136,
+    "top": [
+     "world.step 99.4",
+     "render 18.8",
+     "upd:anon#16 3.4",
+     "upd:anon#2 3.3",
+     "fixed:vehiclesFixed 2.1"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 7,
+    "calls": 937
+   },
+   {
+    "t": 112.8,
+    "gap": 583,
+    "work": 2867,
+    "top": [
+     "render 2841.3",
+     "world.step 8.8",
+     "upd:anon#16 3.4",
+     "upd:anon#2 3.3"
+    ],
+    "newPrograms": 0,
+    "newTextures": 1,
+    "newGeometries": 95,
+    "calls": 1057
+   },
+   {
+    "t": 120.1,
+    "gap": 517,
+    "work": 247,
+    "top": [
+     "world.step 207.0",
+     "render 21.2",
+     "upd:anon#16 3.0",
+     "fixed:vehiclesFixed 2.9"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 834
+   },
+   {
+    "t": 121,
+    "gap": 517,
+    "work": 3245,
+    "top": [
+     "render 3024.8",
+     "world.step 195.8",
+     "upd:anon#2 4.1",
+     "upd:anon#16 2.8",
+     "fixed:vehiclesFixed 2.5",
+     "upd:unstuckTick 2.4"
+    ],
+    "newPrograms": 4,
+    "newTextures": 1,
+    "newGeometries": 2,
+    "calls": 994
+   },
+   {
+    "t": 119.8,
+    "gap": 483,
+    "work": 101,
+    "top": [
+     "world.step 59.5",
+     "render 21.2",
+     "fixed:vehiclesFixed 3.3",
+     "upd:anon#16 3.0",
+     "upd:anon#2 2.9"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 1137
+   },
+   {
+    "t": 115.7,
+    "gap": 383,
+    "work": 46,
+    "top": [
+     "render 26.6",
+     "world.step 8.2"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 1074
+   },
+   {
+    "t": 117.2,
+    "gap": 367,
+    "work": 61,
+    "top": [
+     "render 26.4",
+     "world.step 11.0",
+     "upd:anon#2 5.7",
+     "upd:anon#16 3.3",
+     "fixed:vehiclesFixed 2.2"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 960
+   }
+  ],
+  "longTasks": [
+   {
+    "t": 347.2,
+    "ms": 99,
+    "src": "unknown"
+   },
+   {
+    "t": 349.2,
+    "ms": 78,
+    "src": "unknown"
+   },
+   {
+    "t": 351.5,
+    "ms": 77,
+    "src": "unknown"
+   },
+   {
+    "t": 351.4,
+    "ms": 72,
+    "src": "unknown"
+   },
+   {
+    "t": 346.3,
+    "ms": 70,
+    "src": "unknown"
+   },
+   {
+    "t": 349.6,
+    "ms": 70,
+    "src": "unknown"
+   },
+   {
+    "t": 349.9,
+    "ms": 70,
+    "src": "unknown"
+   },
+   {
+    "t": 348.7,
+    "ms": 69,
+    "src": "unknown"
+   }
+  ],
+  "upd": [
+   "function groundMaskTick(dt) { _inst.update(dt, globalThis.game); }",
+   "function tick() {\n    const now = performance.now();\n    const ms = now - lastNow;\n    lastNow = now;\n    if (!autoRun || !game.ready || game.ui?.paused || docu",
+   "(dt) => {\n    t += dt; const P = game.player?.position, cam = game.camera?.position;\n    fp.update(t, cam || P, game.env?.sunDir, game.env?.dayFactor ?? 1);\n   "
+  ],
+  "newPrograms": [
+   "Bus Stop Material | physical,STANDARD,,highp,srgb,306,256,uv,false,false,false,false,uv,false,false,uv,uv,fals",
+   "Bus Stop Material | physical,STANDARD,,highp,srgb,306,256,uv,false,false,false,false,uv,false,false,uv,uv,fals",
+   "Material | physical,STANDARD,,highp,srgb,306,256,uv,false,false,false,false,uv,false,false,uv,uv,fals",
+   "Material | physical,STANDARD,,highp,srgb,306,256,uv,false,false,false,false,uv,false,false,uv,uv,fals",
+   " | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,uv,fal",
+   " | depth,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,fa",
+   " | physical,STANDARD,,highp,srgb-linear,306,256,false,false,false,false,false,false,false,fal",
+   "Cgaxis Models 70 13 03 | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false",
+   "Cgaxis Models 70 13 04 | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,false,false,false,false,false,false",
+   "Empty | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,",
+   "GunStoresign | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,fal",
+   "GunStoresign | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,fal",
+   "GunStoresign | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,fal",
+   "house:shopGlass | physical,STANDARD,,highp,srgb,306,256,uv,false,false,false,false,false,false,false,false,f",
+   "house:shopGlass | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,",
+   "Decorative Wooden Wall Panels Vlsjeec Qwve | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false",
+   "Decorative Wooden Wall Panels Vlsjeec Qwve | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false"
+  ],
+  "syncCompiles": [
+   "plants:leaflet",
+   "plants:grape",
+   "plants:card",
+   "?",
+   "plants:grass",
+   "?",
+   "house:shingle",
+   "?",
+   "unspecified",
+   "Portable Cabin",
+   "Lambert13",
+   "?",
+   "M.promenade",
+   "M.shopGlass",
+   "M.shopGlass",
+   "Body",
+   "M.neon",
+   "Park Meter.001",
+   "sig-lens-ped_walk",
+   "sig-lens-ped_dont",
+   "?",
+   "Park Meter",
+   "Wooden Planks",
+   "?",
+   "Glass Main",
+   "Glass Main",
+   "Body",
+   "M.metal",
+   "?",
+   "Glass Green",
+   "Glass Green",
+   "flat",
+   "?",
+   "?",
+   "facade-far",
+   "?",
+   "?",
+   "Cgaxis Models 70 13 03",
+   "Cgaxis Models 70 13 04",
+   "Empty",
+   "house:shopGlass"
+  ],
+  "precompile": {
+   "queued": 278,
+   "compiled": 585,
+   "ms": 2428.699999332428,
+   "errors": 0,
+   "textures": 837,
+   "held": 99
+  },
+  "tiles": 428
+ },
+ "errors": [
+  "EXC ReferenceError: baseOf is not defined\n    at tick (http://127.0.0.1:5200/src/world/signs/regulatory.v2.js?t=1794903524233:126:45)",
+  "EXC ReferenceError: baseOf is not defined\n    at tick (http://127.0.0.1:5200/src/world/signs/regulatory.v2.js?t=1794903524233:126:45)\n    at http://127.0.0.1:5200/src/world/signs/regulatory.v2.js?t=1794903524233:133:53\n    at Object.frame [as cb] (http://127.0.0.1:5200/src/main.js:960:76)\n    at pump (http://127.0.0.1:5200/src/render/perfGuards.v2.js?t=1794900978043:322:13)"
+ ],
+ "shaderErrors": []
+}

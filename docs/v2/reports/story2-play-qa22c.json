@@ -1,0 +1,99 @@
+{
+ "when": "2026-11-21T23:49:15.355Z",
+ "args": {
+  "missions": "story2.hardware,story2.pastDue,story2.tailLights,story2.wheelman",
+  "pick": "haggle,hear,leave,ram,lose",
+  "tag": "qa22c",
+  "max": "620"
+ },
+ "missions": {
+  "story2.hardware": {
+   "steps": [
+    "call",
+    "drive",
+    "inside",
+    "counter",
+    "deal",
+    "leave",
+    "ambush",
+    "fight"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "haggle"
+   ],
+   "start": 78151,
+   "seconds": 65,
+   "errors": []
+  },
+  "story2.pastDue": {
+   "steps": [
+    "brief",
+    "drive",
+    "walt",
+    "meet",
+    "how",
+    "chase",
+    "cut",
+    "return",
+    "back"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "hear"
+   ],
+   "start": 145713,
+   "seconds": 67,
+   "errors": []
+  },
+  "story2.tailLights": {
+   "steps": [
+    "brief",
+    "how",
+    "car",
+    "chase",
+    "drop",
+    "bag",
+    "out"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "ram"
+   ],
+   "start": 215823,
+   "seconds": 85,
+   "errors": []
+  },
+  "story2.wheelman": {
+   "steps": [
+    "brief",
+    "car",
+    "position",
+    "wait",
+    "out",
+    "how",
+    "swap",
+    "lose",
+    "drop",
+    "end"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "lose"
+   ],
+   "start": 303958,
+   "seconds": 52,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "ok": true,
+ "forced": [],
+ "seconds": 357
+}

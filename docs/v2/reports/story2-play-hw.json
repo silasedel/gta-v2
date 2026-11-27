@@ -1,0 +1,38 @@
+{
+ "when": "2026-11-20T21:51:39.045Z",
+ "args": {
+  "missions": "story2.hardware",
+  "tag": "hw",
+  "per": "420",
+  "max": "540"
+ },
+ "missions": {
+  "story2.hardware": {
+   "steps": [
+    "call",
+    "drive",
+    "inside",
+    "counter",
+    "deal",
+    "leave",
+    "ambush",
+    "fight",
+    "lou"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "lou"
+   ],
+   "start": 53950,
+   "seconds": 58,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "ok": true,
+ "forced": [],
+ "seconds": 112
+}

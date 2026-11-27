@@ -1,0 +1,42 @@
+{
+ "when": "2026-11-21T00:15:57.799Z",
+ "args": {
+  "missions": "story4.carOrder",
+  "shots": true,
+  "max": "560",
+  "per": "450",
+  "tag": "s4co"
+ },
+ "missions": {
+  "story4.carOrder": {
+   "steps": [
+    "brief",
+    "order",
+    "find",
+    "steal",
+    "deliver",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 57661,
+   "seconds": 82,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [
+  "docs/v2/shots/missions_nov20/carOrder/s4.carOrder.brief_a.png",
+  "docs/v2/shots/missions_nov20/carOrder/s4.carOrder.brief_b.png",
+  "docs/v2/shots/missions_nov20/carOrder/01_order.png",
+  "docs/v2/shots/missions_nov20/carOrder/02_find.png",
+  "docs/v2/shots/missions_nov20/carOrder/03_steal.png",
+  "docs/v2/shots/missions_nov20/carOrder/04_deliver.png",
+  "docs/v2/shots/missions_nov20/carOrder/05_paid.png"
+ ],
+ "ok": true,
+ "forced": [],
+ "seconds": 143
+}

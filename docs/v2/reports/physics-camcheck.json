@@ -1,0 +1,13 @@
+{
+ "inCar": true,
+ "frames": 285,
+ "pumps": 0,
+ "obstructedFrames": 0,
+ "colPulledInFrames": 0,
+ "camDistRange": [
+  5.7,
+  6.27
+ ],
+ "minDist": 6.1,
+ "maxDist": 7.2
+}

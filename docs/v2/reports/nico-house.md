@@ -68,3 +68,18 @@ Still different from the image (side by side: `docs/v2/compare/nico_house_vs_ref
 - world-layout: keep the lot flat at sea level + 1.0 m, water on the house's -Z and +X sides, lane from +Z.
 - Nico's surname is not defined anywhere: mail is addressed to "NICO" (`opts.residentName`).
 - Brands: only the beer brand comes from `src/design`; other labels are generic text.
+
+## Front-door view (Nov 19, user: "standing at the front door looking south must look exactly like the target")
+Target: `docs/v2/plan/nico_house/front_door_south_view_TARGET.webp`. Shot tool `tools/v2/keys/frontdoor/shot.mjs` (+ `sheet.py`,
+`run.sh`, probes `probe_cols.js` / `probe_near.js`); sheets in `docs/v2/shots/house_front_nov19/`.
+- Camera: fitted to the target's deck rail (eye on the front walkway beside the door, house frame B (-7.5, F + 2.6, -9.2),
+  compass 141.5 deg, pitch -26, vfov 58). Looking exactly due south the walkway and rail leave the frame; the target is the view
+  along the walkway toward the dish corner, which is south-east since the house was turned 20 deg.
+- New part `r14_57_frontroad.js`: the paved road (links the canal-end turning circle to the dead end of Pelican Point Ln, runs
+  diagonally across the view into the distance; asphalt scans, double yellow lines, puddle; yard sheet sinks under it, lots and
+  scatter reserved off it), the front-yard surface (packed gravel / dirt drive with ruts, patchy lawn), the white picket fence
+  (along the drive and the canal-side lot edge to the road, box colliders), boats on the user's trailer model.
+- Data in `yard.data.js` (cars, drive, bins, poles / wires, roll-off, rocks, puddles, planting, FRONT_ROAD, FENCE, FRONT_YARD,
+  BOATS). Cars moved in `src/vehicles/vehicles.js` NICO_CARS (+ neighbor's dark pickup), lots `pp_yellow` (now a light green
+  bungalow) and `pp_mint` moved in `keysStreet.data.js`.
+- Not matched: the overall light (the target is warmer and more saturated; global grade is not this track's), exact tree models.

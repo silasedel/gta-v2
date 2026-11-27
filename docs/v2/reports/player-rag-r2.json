@@ -1,0 +1,78 @@
+{
+  "set": "r2",
+  "cases": {
+    "car": {
+      "carAt": [
+        -857.5,
+        0.7,
+        4851.4
+      ],
+      "log": [
+        [
+          "phase",
+          null,
+          1.4
+        ],
+        [
+          "start",
+          "car",
+          false,
+          3.77
+        ],
+        [
+          "phase",
+          "rag",
+          3.87
+        ],
+        [
+          "phase",
+          "getup",
+          5.85
+        ],
+        [
+          "phase",
+          null,
+          8.33
+        ]
+      ],
+      "health": 91.14220494193273,
+      "phase": null,
+      "pos": [
+        -859.32,
+        0.05,
+        4852.75
+      ]
+    },
+    "fall": {
+      "log": [
+        [
+          "start",
+          "fall",
+          false,
+          13.45
+        ],
+        [
+          "phase",
+          "rag",
+          13.45
+        ],
+        [
+          "phase",
+          "getup",
+          15.73
+        ],
+        [
+          "phase",
+          null,
+          18.38
+        ]
+      ],
+      "health": 69.8,
+      "phase": null
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico",
+    "ERR THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\n\nMaterial Name: PortSolanaOcean\nMaterial Type: ShaderMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:436: 'uLookV' : undeclared identifier\nERROR: 0:436: 'x' :  field selection requires structure, vector, or interface block on left hand side\nERROR: 0:436: 'uLookV' : undeclared identifier\nERROR: 0:436: 'x' :  field selection requires structure, vector, or interface block on left hand side\n\n  431: \t\t\tfloat f"
+  ]
+}

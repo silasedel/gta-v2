@@ -74,7 +74,9 @@
    "punch_heavy_03.ogg",
    "punch_heavy_04.ogg",
    "punch_heavy_05.ogg",
-   "punch_heavy_06.ogg"
+   "punch_heavy_06.ogg",
+   "punch_heavy_07.ogg",
+   "punch_heavy_08.ogg"
   ],
   "loop": false,
   "gain": 1,
@@ -88,7 +90,9 @@
    0.873,
    0.934,
    0.942,
-   0.905
+   0.905,
+   1.005,
+   1.01
   ],
   "lufs": [
    -15.0,
@@ -96,7 +100,9 @@
    -14.8,
    -15.4,
    -15.5,
-   -15.1
+   -15.1,
+   -16.0,
+   -16.1
   ],
   "target": -16,
   "measure": "max-100ms"
@@ -1261,7 +1267,8 @@
    "gun_shotgun_02.ogg",
    "gun_shotgun_03.ogg",
    "gun_shotgun_04.ogg",
-   "gun_shotgun_05.ogg"
+   "gun_shotgun_05.ogg",
+   "gun_shotgun_06.ogg"
   ],
   "loop": false,
   "gain": 1,
@@ -1274,14 +1281,16 @@
    0.915,
    1.565,
    1.338,
-   0.795
+   0.795,
+   0.988
   ],
   "lufs": [
    -17.0,
    -9.2,
    -14.4,
    -12.5,
-   -8.0
+   -8.0,
+   -9.9
   ],
   "target": -10,
   "measure": "max-100ms"
@@ -1687,5 +1696,344 @@
   ],
   "target": -14,
   "measure": "max-100ms"
+ },
+ "explosion_car": {
+  "files": [
+   "explosion_car_01.ogg",
+   "explosion_car_02.ogg",
+   "explosion_car_03.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   0.997,
+   0.999,
+   1.118
+  ],
+  "lufs": [
+   -10.0,
+   -10.0,
+   -11.0
+  ],
+  "target": -10,
+  "measure": "max-100ms",
+  "source": "Pixabay (Pixabay Content License), see CREDITS.md: sfx nov20"
+ },
+ "explosion_distant": {
+  "files": [
+   "explosion_distant_01.ogg",
+   "explosion_distant_02.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   0.994,
+   1.009
+  ],
+  "lufs": [
+   -9.9,
+   -10.1
+  ],
+  "target": -10,
+  "measure": "max-100ms",
+  "source": "Pixabay (Pixabay Content License), see CREDITS.md: sfx nov20"
+ },
+ "bone_snap": {
+  "files": [
+   "bone_snap_01.ogg",
+   "bone_snap_02.ogg",
+   "bone_snap_03.ogg",
+   "bone_snap_04.ogg",
+   "bone_snap_05.ogg",
+   "bone_snap_06.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   1.008,
+   1.394,
+   1.134,
+   1.059,
+   1.277,
+   1.31
+  ],
+  "lufs": [
+   -16.1,
+   -18.9,
+   -17.1,
+   -16.5,
+   -18.1,
+   -18.3
+  ],
+  "target": -16,
+  "measure": "max-100ms",
+  "source": "the user's Nov 20 (night) downloads, see CREDITS.md: sfx nov20b"
+ },
+ "bone_crack": {
+  "files": [
+   "bone_crack_01.ogg",
+   "bone_crack_02.ogg",
+   "bone_crack_03.ogg",
+   "bone_crack_04.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   1.001,
+   1.0,
+   1.009,
+   1.0
+  ],
+  "lufs": [
+   -16.0,
+   -16.0,
+   -16.1,
+   -16.0
+  ],
+  "target": -16,
+  "measure": "max-100ms",
+  "source": "the user's Nov 20 (night) downloads, see CREDITS.md: sfx nov20b"
+ },
+ "body_car_hit": {
+  "files": [
+   "body_car_hit_01.ogg",
+   "body_car_hit_02.ogg",
+   "body_car_hit_03.ogg",
+   "body_car_hit_04.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   0.999,
+   1.003,
+   1.012,
+   0.999
+  ],
+  "lufs": [
+   -16.0,
+   -16.0,
+   -16.1,
+   -16.0
+  ],
+  "target": -16,
+  "measure": "max-100ms",
+  "source": "the user's Nov 20 (night) downloads, see CREDITS.md: sfx nov20b"
+ },
+ "blood_spatter": {
+  "files": [
+   "blood_spatter_01.ogg",
+   "blood_spatter_02.ogg",
+   "blood_spatter_03.ogg",
+   "blood_spatter_04.ogg",
+   "blood_spatter_05.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   0.997,
+   1.217,
+   1.647,
+   1.343,
+   1.184
+  ],
+  "lufs": [
+   -20.0,
+   -21.7,
+   -25.4,
+   -22.6,
+   -21.5
+  ],
+  "target": -20,
+  "measure": "max-100ms",
+  "source": "the user's Nov 20 (night) downloads, see CREDITS.md: sfx nov20b"
+ },
+ "hit_fatal": {
+  "files": [
+   "hit_fatal_01.ogg",
+   "hit_fatal_02.ogg",
+   "hit_fatal_03.ogg",
+   "hit_fatal_04.ogg",
+   "hit_fatal_05.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   0.991,
+   0.998,
+   0.999,
+   0.994,
+   1.002
+  ],
+  "lufs": [
+   -15.9,
+   -16.0,
+   -16.0,
+   -16.0,
+   -16.0
+  ],
+  "target": -16,
+  "measure": "max-100ms",
+  "source": "the user's Nov 20 (night) downloads, see CREDITS.md: sfx nov20b"
+ },
+ "gore_squish": {
+  "files": [
+   "gore_squish_01.ogg",
+   "gore_squish_02.ogg",
+   "gore_squish_03.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   1.005,
+   0.998,
+   1.0
+  ],
+  "lufs": [
+   -16.0,
+   -16.0,
+   -16.0
+  ],
+  "target": -16,
+  "measure": "max-100ms",
+  "source": "the user's Nov 20 (night) downloads, see CREDITS.md: sfx nov20b"
+ },
+ "gore_rip": {
+  "files": [
+   "gore_rip_01.ogg",
+   "gore_rip_02.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   1.001,
+   0.998
+  ],
+  "lufs": [
+   -16.0,
+   -16.0
+  ],
+  "target": -16,
+  "measure": "max-100ms",
+  "source": "the user's Nov 20 (night) downloads, see CREDITS.md: sfx nov20b"
+ },
+ "gore_scream": {
+  "files": [
+   "gore_scream_01.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   1.003
+  ],
+  "lufs": [
+   -14.0
+  ],
+  "target": -14,
+  "measure": "max-100ms",
+  "source": "the user's Nov 20 (night) downloads, see CREDITS.md: sfx nov20b"
+ },
+ "punch_hard": {
+  "files": [
+   "punch_hard_01.ogg",
+   "punch_hard_02.ogg",
+   "punch_hard_03.ogg",
+   "punch_hard_04.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   0.999,
+   1.012,
+   1.003,
+   0.998
+  ],
+  "lufs": [
+   -16.0,
+   -16.1,
+   -16.0,
+   -16.0
+  ],
+  "target": -16,
+  "measure": "max-100ms",
+  "source": "the user's Nov 20 (night) downloads, see CREDITS.md: sfx nov20b"
+ },
+ "swing_heavy": {
+  "files": [
+   "swing_heavy_01.ogg",
+   "swing_heavy_02.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   1.004,
+   0.995
+  ],
+  "lufs": [
+   -16.0,
+   -16.0
+  ],
+  "target": -16,
+  "measure": "max-100ms",
+  "source": "the user's Nov 20 (night) downloads, see CREDITS.md: sfx nov20b"
+ },
+ "punch_light": {
+  "files": [
+   "punch_light_01.ogg",
+   "punch_light_02.ogg",
+   "punch_light_03.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   1.687,
+   1.61,
+   1.582
+  ],
+  "lufs": [
+   -21.6,
+   -22.0,
+   -21.2
+  ],
+  "target": -16,
+  "measure": "max-100ms",
+  "source": "the user's Nov 20 (night) downloads, see CREDITS.md: sfx nov20b"
+ },
+ "gun_suppressed": {
+  "files": [
+   "gun_suppressed_01.ogg",
+   "gun_suppressed_02.ogg",
+   "gun_suppressed_03.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   1.608,
+   1.594,
+   1.605
+  ],
+  "lufs": [
+   -19.7,
+   -19.9,
+   -19.5
+  ],
+  "target": -10,
+  "measure": "max-100ms",
+  "source": "the user's Nov 20 (night) downloads, see CREDITS.md: sfx nov20b"
+ },
+ "explosion_big": {
+  "files": [
+   "explosion_car_03.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   1.118
+  ],
+  "lufs": [
+   -11.0
+  ],
+  "target": -10,
+  "measure": "max-100ms",
+  "source": "the user's Nov 20 (night) downloads, see CREDITS.md: sfx nov20b"
  }
 }

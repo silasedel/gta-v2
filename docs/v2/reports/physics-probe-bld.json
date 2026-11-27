@@ -1,0 +1,88 @@
+{
+ "pts": [
+  {
+   "x": 410,
+   "z": -157,
+   "hits": [
+    {
+     "y": 0.15,
+     "shape": 6,
+     "tag": null,
+     "body": "static",
+     "n": 1,
+     "handle": 1.3262473699803e-311
+    },
+    {
+     "y": -8,
+     "shape": 1,
+     "tag": null,
+     "body": "static",
+     "n": 1,
+     "handle": 2.57e-322
+    }
+   ],
+   "ground": 0.15,
+   "water": false,
+   "terrain": -0.02,
+   "seabed": 0,
+   "sea": -0.12,
+   "surface": "pavers"
+  },
+  {
+   "x": 449,
+   "z": -176,
+   "hits": [
+    {
+     "y": 0.15,
+     "shape": 6,
+     "tag": null,
+     "body": "static",
+     "n": 1,
+     "handle": 1.3262473699803e-311
+    },
+    {
+     "y": -8,
+     "shape": 1,
+     "tag": null,
+     "body": "static",
+     "n": 1,
+     "handle": 2.57e-322
+    }
+   ],
+   "ground": 0.15,
+   "water": false,
+   "terrain": -0.02,
+   "seabed": 0,
+   "sea": -0.12,
+   "surface": "concrete"
+  },
+  {
+   "x": 499,
+   "z": -156,
+   "hits": [
+    {
+     "y": 0.15,
+     "shape": 6,
+     "tag": null,
+     "body": "static",
+     "n": 1,
+     "handle": 1.3262473699803e-311
+    },
+    {
+     "y": -8,
+     "shape": 1,
+     "tag": null,
+     "body": "static",
+     "n": 1,
+     "handle": 2.57e-322
+    }
+   ],
+   "ground": 0.15,
+   "water": false,
+   "terrain": -0.02,
+   "seabed": 0,
+   "sea": -0.12,
+   "surface": "pavers"
+  }
+ ]
+}

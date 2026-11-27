@@ -1,0 +1,52 @@
+{
+ "downtown_aerial": {
+  "gt12": 49.709,
+  "gt30": 46.18,
+  "mean": 41.722
+ },
+ "downtown_close": {
+  "gt12": 6.462,
+  "gt30": 4.229,
+  "mean": 3.918
+ },
+ "downtown_graze": {
+  "gt12": 5.058,
+  "gt30": 1.375,
+  "mean": 2.572
+ },
+ "downtown_stand": {
+  "gt12": 0.082,
+  "gt30": 0.001,
+  "mean": 1.173
+ },
+ "downtown_walk": {
+  "gt12": 0.197,
+  "gt30": 0.007,
+  "mean": 0.904
+ },
+ "keys_close": {
+  "gt12": 19.716,
+  "gt30": 12.923,
+  "mean": 14.906
+ },
+ "resid_graze": {
+  "gt12": 0.603,
+  "gt30": 0.178,
+  "mean": 2.094
+ },
+ "resid_stand": {
+  "gt12": 0.136,
+  "gt30": 0.003,
+  "mean": 2.857
+ },
+ "resid_walk": {
+  "gt12": 0.065,
+  "gt30": 0.001,
+  "mean": 1.34
+ },
+ "rural_graze": {
+  "gt12": 1.414,
+  "gt30": 0.794,
+  "mean": 1.871
+ }
+}

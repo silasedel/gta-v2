@@ -1,0 +1,198 @@
+{
+ "set": "t1",
+ "cars": {
+  "conv1": {
+   "r": {
+    "key": "conv1",
+    "seats": 2,
+    "who": [
+     "p76 Man In Grey Three-Piece Suit",
+     "p44 Silver-Haired Man In Cream Suit"
+    ]
+   },
+   "fit": [
+    {
+     "seat": "driver",
+     "crownToRoof": 0.538,
+     "hipErr": 0.06,
+     "lhand": [
+      0.64,
+      0.99,
+      0.1
+     ],
+     "rhand": [
+      0.12,
+      0.98,
+      0.07
+     ],
+     "feetY": [
+      0.29,
+      0.3
+     ],
+     "heelY": 0.22,
+     "recl": 12,
+     "sink": 0.06,
+     "chin": 14,
+     "wheel": [
+      0.38,
+      0.89,
+      0.31
+     ]
+    },
+    {
+     "seat": "front",
+     "crownToRoof": 0.546,
+     "hipErr": 0.06,
+     "lhand": [
+      -0.22,
+      0.65,
+      -0.06
+     ],
+     "rhand": [
+      -0.55,
+      0.68,
+      -0.09
+     ],
+     "feetY": [
+      0.3,
+      0.3
+     ],
+     "heelY": 0.22,
+     "recl": 12,
+     "sink": 0.06,
+     "chin": 14,
+     "wheel": null
+    }
+   ]
+  },
+  "sedan3": {
+   "r": {
+    "key": "sedan3",
+    "seats": 2,
+    "who": [
+     "p76 Man In Grey Three-Piece Suit",
+     "p44 Silver-Haired Man In Cream Suit"
+    ]
+   },
+   "fit": [
+    {
+     "seat": "driver",
+     "crownToRoof": 0.042,
+     "hipErr": 0.014,
+     "lhand": [
+      0.63,
+      0.99,
+      0.08
+     ],
+     "rhand": [
+      0.11,
+      0.99,
+      0.04
+     ],
+     "feetY": [
+      0.26,
+      0.27
+     ],
+     "heelY": 0.17,
+     "recl": 12.336898831474343,
+     "sink": 0.014450760654437511,
+     "chin": 0,
+     "wheel": [
+      0.37,
+      0.87,
+      0.21
+     ]
+    },
+    {
+     "seat": "front",
+     "crownToRoof": 0.039,
+     "hipErr": 0.016,
+     "lhand": [
+      -0.22,
+      0.67,
+      -0.09
+     ],
+     "rhand": [
+      -0.55,
+      0.7,
+      -0.12
+     ],
+     "feetY": [
+      0.26,
+      0.26
+     ],
+     "heelY": 0.17,
+     "recl": 13.085375465640384,
+     "sink": 0.01613608384082621,
+     "chin": 0,
+     "wheel": null
+    }
+   ]
+  },
+  "truck9": {
+   "r": {
+    "key": "truck9",
+    "seats": 5,
+    "who": [
+     "p44 Silver-Haired Man In Cream Suit",
+     "p76 Man In Grey Three-Piece Suit"
+    ]
+   },
+   "fit": [
+    {
+     "seat": "driver",
+     "crownToRoof": -0.012,
+     "hipErr": 0.06,
+     "lhand": [
+      0.63,
+      1.47,
+      0.37
+     ],
+     "rhand": [
+      0.18,
+      1.46,
+      0.32
+     ],
+     "feetY": [
+      0.63,
+      0.65
+     ],
+     "heelY": 0.5,
+     "recl": 12,
+     "sink": 0.06,
+     "chin": 14,
+     "wheel": [
+      0.42,
+      1.35,
+      0.68
+     ]
+    },
+    {
+     "seat": "front",
+     "crownToRoof": -0.021,
+     "hipErr": 0.06,
+     "lhand": [
+      -0.22,
+      1.14,
+      0.28
+     ],
+     "rhand": [
+      -0.54,
+      1.17,
+      0.26
+     ],
+     "feetY": [
+      0.61,
+      0.61
+     ],
+     "heelY": 0.5,
+     "recl": 12,
+     "sink": 0.06,
+     "chin": 14,
+     "wheel": null
+    }
+   ]
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,603 @@
+{
+ "when": "2026-11-20T10:02:47.948Z",
+ "args": {
+  "tag": "chain6",
+  "max": "3400",
+  "hang": "8"
+ },
+ "missions": {
+  "intro2.opening": {
+   "steps": [
+    "meet"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 56175,
+   "heapMB": 2396,
+   "atStart": {
+    "heapMB": 2396,
+    "geo": 1358,
+    "tex": 1103,
+    "sceneKids": 297,
+    "updaters": 80
+   },
+   "ms": 17461,
+   "atPass": {
+    "heapMB": 2645,
+    "geo": 1583,
+    "tex": 1350,
+    "sceneKids": 244,
+    "updaters": 83
+   }
+  },
+  "opening.meet": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.prisonCell": {
+   "steps": [
+    "talk",
+    "dolores",
+    "out"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 80717,
+   "heapMB": 2654,
+   "atStart": {
+    "heapMB": 2654,
+    "geo": 1584,
+    "tex": 1447,
+    "sceneKids": 242,
+    "updaters": 83
+   },
+   "ms": 11200,
+   "atPass": {
+    "heapMB": 2806,
+    "geo": 1593,
+    "tex": 1499,
+    "sceneKids": 242,
+    "updaters": 83
+   }
+  },
+  "prisonCell.dolores": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.prisonWalk": {
+   "steps": [
+    "follow",
+    "door"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 98920,
+   "heapMB": 2628,
+   "atStart": {
+    "heapMB": 2628,
+    "geo": 1593,
+    "tex": 1516,
+    "sceneKids": 242,
+    "updaters": 83
+   },
+   "ms": 29671,
+   "atPass": {
+    "heapMB": 2647,
+    "geo": 1662,
+    "tex": 1808,
+    "sceneKids": 242,
+    "updaters": 83
+   }
+  },
+  "prisonWalk.door": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.counselor1": {
+   "steps": [
+    "interview"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 135605,
+   "heapMB": 2613,
+   "atStart": {
+    "heapMB": 2613,
+    "geo": 1662,
+    "tex": 1840,
+    "sceneKids": 242,
+    "updaters": 83
+   },
+   "ms": 5429,
+   "atPass": {
+    "heapMB": 2613,
+    "geo": 1664,
+    "tex": 1861,
+    "sceneKids": 242,
+    "updaters": 83
+   }
+  },
+  "counselor1.interview": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.robbery": {
+   "steps": [
+    "cafe",
+    "enter",
+    "aim",
+    "threaten",
+    "fill",
+    "take",
+    "grab",
+    "out",
+    "police"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 148039,
+   "heapMB": 2622,
+   "atStart": {
+    "heapMB": 2622,
+    "geo": 1664,
+    "tex": 1867,
+    "sceneKids": 242,
+    "updaters": 83
+   },
+   "ms": 43837,
+   "atPass": {
+    "heapMB": 2781,
+    "geo": 2615,
+    "tex": 2245,
+    "sceneKids": 374,
+    "updaters": 80
+   }
+  },
+  "robbery.cafe": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "robbery.police": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.escape": {
+   "steps": [
+    "fireEscape",
+    "roofs",
+    "roofDoor",
+    "down",
+    "lose",
+    "cafe"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 198907,
+   "heapMB": 2786,
+   "atStart": {
+    "heapMB": 2786,
+    "geo": 2614,
+    "tex": 2225,
+    "sceneKids": 376,
+    "updaters": 80
+   },
+   "ms": 36357,
+   "atPass": {
+    "heapMB": 2812,
+    "geo": 2743,
+    "tex": 1794,
+    "sceneKids": 381,
+    "updaters": 80
+   }
+  },
+  "intro2.arrest": {
+   "steps": [
+    "arrest"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 242310,
+   "heapMB": 2826,
+   "atStart": {
+    "heapMB": 2826,
+    "geo": 2976,
+    "tex": 1861,
+    "sceneKids": 387,
+    "updaters": 80
+   },
+   "ms": 5680,
+   "atPass": {
+    "heapMB": 2826,
+    "geo": 3009,
+    "tex": 1865,
+    "sceneKids": 387,
+    "updaters": 80
+   }
+  },
+  "arrest.cafe": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.counselor2": {
+   "steps": [
+    "aftermath"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 255037,
+   "heapMB": 2814,
+   "atStart": {
+    "heapMB": 2814,
+    "geo": 3007,
+    "tex": 1748,
+    "sceneKids": 387,
+    "updaters": 80
+   },
+   "ms": 11133,
+   "atPass": {
+    "heapMB": 2743,
+    "geo": 2353,
+    "tex": 1631,
+    "sceneKids": 263,
+    "updaters": 81
+   }
+  },
+  "counselor2.aftermath": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.switchNico": {
+   "steps": [
+    "dock",
+    "board"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 273185,
+   "heapMB": 2738,
+   "atStart": {
+    "heapMB": 2738,
+    "geo": 2353,
+    "tex": 1565,
+    "sceneKids": 262,
+    "updaters": 81
+   },
+   "ms": 22698,
+   "atPass": {
+    "heapMB": 2893,
+    "geo": 2537,
+    "tex": 1793,
+    "sceneKids": 343,
+    "updaters": 82
+   }
+  },
+  "intro2.switchNico.dock": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.smuggling": {
+   "steps": [
+    "chase",
+    "follow",
+    "away"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 304188,
+   "heapMB": 2904,
+   "atStart": {
+    "heapMB": 2904,
+    "geo": 2547,
+    "tex": 1824,
+    "sceneKids": 346,
+    "updaters": 82
+   },
+   "ms": 51654,
+   "atPass": {
+    "heapMB": 2903,
+    "geo": 2583,
+    "tex": 1759,
+    "sceneKids": 275,
+    "updaters": 80
+   }
+  },
+  "intro2.smuggling.chase": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.packages": {
+   "steps": [
+    "collect",
+    "radio",
+    "glades"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 363007,
+   "heapMB": 2896,
+   "atStart": {
+    "heapMB": 2896,
+    "geo": 2586,
+    "tex": 1764,
+    "sceneKids": 276,
+    "updaters": 80
+   },
+   "ms": 17892,
+   "atPass": {
+    "heapMB": 2930,
+    "geo": 2565,
+    "tex": 1853,
+    "sceneKids": 278,
+    "updaters": 80
+   }
+  },
+  "intro2.packages.radio": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.swamp": {
+   "steps": [
+    "arrival",
+    "approach",
+    "shack",
+    "rescue",
+    "escape"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 387973,
+   "heapMB": 2941,
+   "atStart": {
+    "heapMB": 2941,
+    "geo": 2559,
+    "tex": 1763,
+    "sceneKids": 281,
+    "updaters": 80
+   },
+   "ms": 35290,
+   "atPass": {
+    "heapMB": 3002,
+    "geo": 2833,
+    "tex": 1547,
+    "sceneKids": 302,
+    "updaters": 81
+   }
+  },
+  "intro2.swamp.arrival": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.swamp.rescue": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.seaplane": {
+   "steps": [
+    "board",
+    "takeoff",
+    "liftoff",
+    "fly",
+    "land",
+    "taxi",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 430367,
+   "heapMB": 2992,
+   "atStart": {
+    "heapMB": 2992,
+    "geo": 2855,
+    "tex": 1560,
+    "sceneKids": 301,
+    "updaters": 81
+   },
+   "ms": 32254,
+   "atPass": {
+    "heapMB": 3017,
+    "geo": 2867,
+    "tex": 1612,
+    "sceneKids": 304,
+    "updaters": 80
+   }
+  },
+  "intro2.seaplane.liftoff": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.seaplane.paid": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.home": {
+   "steps": [
+    "night",
+    "free"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 469753,
+   "heapMB": 3031,
+   "atStart": {
+    "heapMB": 3031,
+    "geo": 2887,
+    "tex": 1631,
+    "sceneKids": 346,
+    "updaters": 80
+   },
+   "ms": 10640,
+   "atPass": {
+    "heapMB": 3056,
+    "geo": 2947,
+    "tex": 1604,
+    "sceneKids": 351,
+    "updaters": 80
+   }
+  },
+  "intro2.home.night": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "memory": [
+  {
+   "s": 93,
+   "heapMB": 2801,
+   "geo": 1593,
+   "tex": 1510,
+   "calls": 115,
+   "kids": 242,
+   "upd": 83
+  },
+  {
+   "s": 122,
+   "m": "intro2.prisonWalk",
+   "heapMB": 2636,
+   "geo": 1662,
+   "tex": 1763,
+   "calls": 169,
+   "kids": 246,
+   "upd": 83
+  },
+  {
+   "s": 155,
+   "m": "intro2.robbery",
+   "heapMB": 2670,
+   "geo": 1651,
+   "tex": 1923,
+   "calls": 343,
+   "kids": 341,
+   "upd": 82
+  },
+  {
+   "s": 189,
+   "m": "robbery.police",
+   "heapMB": 2779,
+   "geo": 2524,
+   "tex": 2236,
+   "calls": 919,
+   "kids": 389,
+   "upd": 85
+  },
+  {
+   "s": 222,
+   "m": "intro2.escape",
+   "heapMB": 2823,
+   "geo": 2920,
+   "tex": 1871,
+   "calls": 684,
+   "kids": 405,
+   "upd": 85
+  },
+  {
+   "s": 254,
+   "heapMB": 2828,
+   "geo": 3007,
+   "tex": 1748,
+   "calls": 763,
+   "kids": 387,
+   "upd": 80
+  },
+  {
+   "s": 288,
+   "m": "intro2.switchNico.dock",
+   "heapMB": 2813,
+   "geo": 2498,
+   "tex": 1771,
+   "calls": 616,
+   "kids": 331,
+   "upd": 82
+  },
+  {
+   "s": 326,
+   "m": "intro2.smuggling",
+   "heapMB": 2882,
+   "geo": 2515,
+   "tex": 1901,
+   "calls": 221,
+   "kids": 290,
+   "upd": 82
+  },
+  {
+   "s": 357,
+   "heapMB": 2895,
+   "geo": 2583,
+   "tex": 1761,
+   "calls": 308,
+   "kids": 275,
+   "upd": 80
+  },
+  {
+   "s": 389,
+   "m": "intro2.swamp",
+   "heapMB": 2964,
+   "geo": 2503,
+   "tex": 1760,
+   "calls": 190,
+   "kids": 278,
+   "upd": 80
+  },
+  {
+   "s": 428,
+   "heapMB": 2993,
+   "geo": 2849,
+   "tex": 1547,
+   "calls": 438,
+   "kids": 301,
+   "upd": 81
+  },
+  {
+   "s": 468,
+   "heapMB": 3000,
+   "geo": 2870,
+   "tex": 1629,
+   "calls": 653,
+   "kids": 346,
+   "upd": 80
+  }
+ ],
+ "ok": true,
+ "state": {
+  "forced": [],
+  "done": true,
+  "freeRoam": true,
+  "finished": [
+   "intro2.opening",
+   "intro2.prisonCell",
+   "intro2.prisonWalk",
+   "intro2.counselor1",
+   "intro2.robbery",
+   "intro2.escape",
+   "intro2.arrest",
+   "intro2.counselor2",
+   "intro2.switchNico",
+   "intro2.smuggling",
+   "intro2.packages",
+   "intro2.swamp",
+   "intro2.seaplane",
+   "intro2.home"
+  ],
+  "locked": false,
+  "active": "nico"
+ },
+ "seconds": 484
+}

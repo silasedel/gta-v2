@@ -1,0 +1,109 @@
+{
+  "set": "r2a",
+  "when": "2026-11-17T15:03:41.576Z",
+  "shots": {
+    "sr916_chase_a": {
+      "cam": {
+        "eye": [
+          -996.7,
+          3.8,
+          4383.1
+        ],
+        "look": [
+          -1024.5,
+          0.1,
+          4309.1
+        ],
+        "edge": {
+          "id": 3154,
+          "name": "State Road 916",
+          "kind": "trunk"
+        }
+      },
+      "ms": 35.2
+    },
+    "sr916_chase_b": {
+      "cam": {
+        "eye": [
+          -1066.5,
+          3.5,
+          4192
+        ],
+        "look": [
+          -1089.1,
+          0,
+          4116.4
+        ],
+        "edge": {
+          "id": 3154,
+          "name": "State Road 916",
+          "kind": "trunk"
+        }
+      },
+      "ms": 27.3
+    },
+    "sr916_chase_c": {
+      "cam": {
+        "eye": [
+          -1107.6,
+          3.4,
+          3956.6
+        ],
+        "look": [
+          -1108.9,
+          0,
+          3877.6
+        ],
+        "edge": {
+          "id": 3154,
+          "name": "State Road 916",
+          "kind": "trunk"
+        }
+      },
+      "ms": 28
+    },
+    "sr916_high": {
+      "cam": {
+        "eye": [
+          -1014.4,
+          28.1,
+          4342.4
+        ],
+        "look": [
+          -1100.9,
+          0.1,
+          4056.1
+        ],
+        "edge": {
+          "id": 3154,
+          "name": "State Road 916",
+          "kind": "trunk"
+        }
+      },
+      "ms": 26
+    },
+    "sr916_south": {
+      "cam": {
+        "eye": [
+          -1113.4,
+          3.5,
+          3839.2
+        ],
+        "look": [
+          -1112.5,
+          0,
+          3928.2
+        ],
+        "edge": {
+          "id": 3154,
+          "name": "State Road 916",
+          "kind": "trunk"
+        }
+      },
+      "ms": 41.4
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

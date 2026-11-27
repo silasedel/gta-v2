@@ -1,1 +1,26 @@
-{"version":"0.0.1","configurations":[{"name":"southline","runtimeExecutable":"npm","runtimeArgs":["run","dev"],"port":5200}]}
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "southline",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 5200
+    },
+    {
+      "name": "tracker",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5299",
+        "--directory",
+        "docs/v2/tracker_nov22"
+      ],
+      "port": 5299
+    }
+  ]
+}

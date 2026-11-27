@@ -1,0 +1,1264 @@
+{
+ "when": "2026-11-26T04:41:43.976Z",
+ "from": "intro2.robbery",
+ "states": [
+  {
+   "t": 63,
+   "cs": null,
+   "cst": null,
+   "m": "intro2.robbery",
+   "i": 0,
+   "step": "cafe",
+   "starting": true,
+   "y": 0.15,
+   "hp": 100,
+   "wanted": 0,
+   "tased": false,
+   "roofT": null,
+   "catchAt": null
+  },
+  {
+   "t": 85,
+   "cs": "robbery.cafe",
+   "cst": 0,
+   "m": "intro2.robbery",
+   "i": 0,
+   "step": "cafe",
+   "starting": false,
+   "y": 0.15,
+   "hp": 100,
+   "wanted": 0,
+   "tased": false,
+   "roofT": null,
+   "catchAt": null
+  },
+  {
+   "t": 114,
+   "cs": null,
+   "cst": null,
+   "m": "intro2.robbery",
+   "i": 1,
+   "step": "enter",
+   "starting": false,
+   "y": 0.15,
+   "hp": 100,
+   "wanted": 0,
+   "tased": false,
+   "roofT": null,
+   "catchAt": null
+  },
+  {
+   "t": 115,
+   "cs": null,
+   "cst": null,
+   "m": "intro2.robbery",
+   "i": 2,
+   "step": "aim",
+   "starting": false,
+   "y": 0.15,
+   "hp": 100,
+   "wanted": 0,
+   "tased": false,
+   "roofT": null,
+   "catchAt": null
+  },
+  {
+   "t": 117,
+   "cs": null,
+   "cst": null,
+   "m": "intro2.robbery",
+   "i": 3,
+   "step": "take",
+   "starting": false,
+   "y": 0.15,
+   "hp": 100,
+   "wanted": 0,
+   "tased": false,
+   "roofT": null,
+   "catchAt": null
+  },
+  {
+   "t": 125,
+   "cs": null,
+   "cst": null,
+   "m": "intro2.robbery",
+   "i": 4,
+   "step": "grab",
+   "starting": false,
+   "y": 0.15,
+   "hp": 100,
+   "wanted": 0,
+   "tased": false,
+   "roofT": null,
+   "catchAt": null
+  },
+  {
+   "t": 127,
+   "cs": null,
+   "cst": null,
+   "m": "intro2.robbery",
+   "i": 5,
+   "step": "out",
+   "starting": false,
+   "y": 0.15,
+   "hp": 100,
+   "wanted": 0,
+   "tased": false,
+   "roofT": null,
+   "catchAt": null
+  },
+  {
+   "t": 136,
+   "cs": "robbery.police",
+   "cst": 0,
+   "m": "intro2.robbery",
+   "i": 6,
+   "step": "police",
+   "starting": false,
+   "y": 0,
+   "hp": 100,
+   "wanted": 0,
+   "tased": false,
+   "roofT": null,
+   "catchAt": null
+  },
+  {
+   "t": 149,
+   "cs": null,
+   "cst": null,
+   "m": "intro2.robbery",
+   "i": 6,
+   "step": "police",
+   "starting": false,
+   "y": 0.17,
+   "hp": 100,
+   "wanted": 0,
+   "tased": false,
+   "roofT": null,
+   "catchAt": null
+  },
+  {
+   "t": 150,
+   "cs": null,
+   "cst": null,
+   "m": "intro2.escape",
+   "i": 0,
+   "step": "roofs",
+   "starting": true,
+   "y": 0.17,
+   "hp": 100,
+   "wanted": 0,
+   "tased": false,
+   "roofT": null,
+   "catchAt": null
+  },
+  {
+   "t": 180,
+   "cs": "escape.caught",
+   "cst": 0,
+   "m": "intro2.escape",
+   "i": 0,
+   "step": "roofs",
+   "starting": false,
+   "y": 9.1,
+   "hp": 100,
+   "wanted": 2,
+   "tased": false,
+   "roofT": 26.899000000000147,
+   "catchAt": 26.89723323123008
+  },
+  {
+   "t": 186,
+   "cs": null,
+   "cst": null,
+   "m": null,
+   "i": null,
+   "step": null,
+   "starting": null,
+   "y": 9.1,
+   "hp": 100,
+   "wanted": 2,
+   "tased": false,
+   "roofT": null,
+   "catchAt": null
+  },
+  {
+   "t": 186,
+   "cs": null,
+   "cst": null,
+   "m": "intro2.arrest",
+   "i": 0,
+   "step": "arrest",
+   "starting": true,
+   "y": 9.1,
+   "hp": 100,
+   "wanted": 2,
+   "tased": false,
+   "roofT": null,
+   "catchAt": null
+  },
+  {
+   "t": 195,
+   "cs": "arrest.cafe",
+   "cst": 0,
+   "m": "intro2.arrest",
+   "i": 0,
+   "step": "arrest",
+   "starting": false,
+   "y": 0.15,
+   "hp": 100,
+   "wanted": 0,
+   "tased": false,
+   "roofT": null,
+   "catchAt": null
+  }
+ ],
+ "robbery": {
+  "outT": 8.5,
+  "cops": [],
+  "maxWanted": 0,
+  "minHp": 100,
+  "tased": false
+ },
+ "escape": {
+  "startY": 9.1,
+  "catchAt": 26.89723323123008,
+  "roofT": 26.83240000000014
+ },
+ "jumps": [
+  {
+   "maxCm": 5.513,
+   "peaks": [
+    [
+     288,
+     4.485
+    ],
+    [
+     444,
+     2.856
+    ],
+    [
+     635,
+     2.448
+    ],
+    [
+     772,
+     5.513
+    ],
+    [
+     896,
+     4.529
+    ],
+    [
+     1063,
+     3.679
+    ],
+    [
+     1253,
+     2.768
+    ],
+    [
+     1427,
+     2.019
+    ],
+    [
+     1625,
+     1.473
+    ],
+    [
+     1827,
+     1.044
+    ]
+   ],
+   "frames": 94,
+   "strength": 1.25,
+   "trace": [
+    [
+     68,
+     1.09,
+     9.29
+    ],
+    [
+     115,
+     0.475,
+     9.5
+    ],
+    [
+     166,
+     0.629,
+     9.67
+    ],
+    [
+     223,
+     2.463,
+     9.8
+    ],
+    [
+     288,
+     4.485,
+     9.9
+    ],
+    [
+     369,
+     0.144,
+     9.91
+    ],
+    [
+     420,
+     2.33,
+     9.87
+    ],
+    [
+     473,
+     2.769,
+     9.79
+    ],
+    [
+     526,
+     1.314,
+     9.66
+    ],
+    [
+     578,
+     1.467,
+     9.42
+    ],
+    [
+     635,
+     2.448,
+     9.18
+    ],
+    [
+     687,
+     1.253,
+     9.1
+    ],
+    [
+     741,
+     3.353,
+     9.1
+    ],
+    [
+     800,
+     3.002,
+     9.1
+    ],
+    [
+     857,
+     2.114,
+     9.1
+    ],
+    [
+     927,
+     4.178,
+     9.1
+    ],
+    [
+     989,
+     0.728,
+     9.1
+    ],
+    [
+     1063,
+     3.679,
+     9.1
+    ],
+    [
+     1123,
+     2.194,
+     9.1
+    ],
+    [
+     1188,
+     1.231,
+     9.1
+    ],
+    [
+     1253,
+     2.768,
+     9.1
+    ],
+    [
+     1347,
+     1.286,
+     9.1
+    ],
+    [
+     1404,
+     1.617,
+     9.1
+    ],
+    [
+     1452,
+     2,
+     9.1
+    ],
+    [
+     1502,
+     1.131,
+     9.1
+    ],
+    [
+     1553,
+     0.274,
+     9.1
+    ],
+    [
+     1602,
+     1.304,
+     9.1
+    ],
+    [
+     1649,
+     1.399,
+     9.1
+    ],
+    [
+     1694,
+     0.65,
+     9.1
+    ],
+    [
+     1746,
+     0.374,
+     9.1
+    ],
+    [
+     1800,
+     1.008,
+     9.1
+    ],
+    [
+     1855,
+     0.951,
+     9.1
+    ],
+    [
+     1906,
+     0.335,
+     9.1
+    ],
+    [
+     1962,
+     0.569,
+     9.1
+    ],
+    [
+     2013,
+     0.774,
+     9.1
+    ],
+    [
+     2065,
+     0.487,
+     9.1
+    ],
+    [
+     2114,
+     0.05,
+     9.1
+    ],
+    [
+     2164,
+     0.468,
+     9.1
+    ],
+    [
+     2209,
+     0.544,
+     9.1
+    ],
+    [
+     2251,
+     0.398,
+     9.1
+    ],
+    [
+     2314,
+     0.026,
+     9.1
+    ],
+    [
+     2360,
+     0.373,
+     9.1
+    ],
+    [
+     2400,
+     0.407,
+     9.1
+    ],
+    [
+     2446,
+     0.246,
+     9.1
+    ],
+    [
+     2493,
+     0.038,
+     9.1
+    ],
+    [
+     2538,
+     0.199,
+     9.1
+    ],
+    [
+     2581,
+     0.296,
+     9.1
+    ]
+   ]
+  },
+  {
+   "maxCm": 5.513,
+   "peaks": [
+    [
+     95,
+     4.016
+    ],
+    [
+     233,
+     5.155
+    ],
+    [
+     398,
+     3.045
+    ],
+    [
+     589,
+     2.518
+    ],
+    [
+     697,
+     5.513
+    ],
+    [
+     846,
+     4.777
+    ],
+    [
+     1001,
+     3.382
+    ],
+    [
+     1214,
+     2.521
+    ],
+    [
+     1390,
+     1.938
+    ],
+    [
+     1574,
+     1.371
+    ],
+    [
+     1771,
+     1.023
+    ]
+   ],
+   "frames": 94,
+   "strength": 1.25,
+   "trace": [
+    [
+     23,
+     1.065,
+     9.29
+    ],
+    [
+     68,
+     2.979,
+     9.44
+    ],
+    [
+     121,
+     4.013,
+     9.62
+    ],
+    [
+     185,
+     0.263,
+     9.8
+    ],
+    [
+     233,
+     5.155,
+     9.88
+    ],
+    [
+     278,
+     3.244,
+     9.91
+    ],
+    [
+     327,
+     0.45,
+     9.91
+    ],
+    [
+     374,
+     2.751,
+     9.85
+    ],
+    [
+     422,
+     3.044,
+     9.79
+    ],
+    [
+     463,
+     1.748,
+     9.66
+    ],
+    [
+     511,
+     0.547,
+     9.49
+    ],
+    [
+     564,
+     2.252,
+     9.27
+    ],
+    [
+     615,
+     1.568,
+     9.1
+    ],
+    [
+     669,
+     2.955,
+     9.1
+    ],
+    [
+     726,
+     4.88,
+     9.1
+    ],
+    [
+     783,
+     1.694,
+     9.1
+    ],
+    [
+     846,
+     4.777,
+     9.1
+    ],
+    [
+     915,
+     1.177,
+     9.1
+    ],
+    [
+     1001,
+     3.382,
+     9.1
+    ],
+    [
+     1074,
+     1.621,
+     9.1
+    ],
+    [
+     1134,
+     1.606,
+     9.1
+    ],
+    [
+     1255,
+     2.021,
+     9.1
+    ],
+    [
+     1315,
+     0.93,
+     9.1
+    ],
+    [
+     1363,
+     1.897,
+     9.1
+    ],
+    [
+     1416,
+     1.576,
+     9.1
+    ],
+    [
+     1465,
+     0.352,
+     9.1
+    ],
+    [
+     1510,
+     0.898,
+     9.1
+    ],
+    [
+     1550,
+     1.351,
+     9.1
+    ],
+    [
+     1599,
+     1.236,
+     9.1
+    ],
+    [
+     1651,
+     0.408,
+     9.1
+    ],
+    [
+     1699,
+     0.543,
+     9.1
+    ],
+    [
+     1745,
+     1.014,
+     9.1
+    ],
+    [
+     1794,
+     0.812,
+     9.1
+    ],
+    [
+     1843,
+     0.155,
+     9.1
+    ],
+    [
+     1898,
+     0.495,
+     9.1
+    ],
+    [
+     1952,
+     0.752,
+     9.1
+    ],
+    [
+     2006,
+     0.521,
+     9.1
+    ],
+    [
+     2076,
+     0.156,
+     9.1
+    ],
+    [
+     2130,
+     0.547,
+     9.1
+    ],
+    [
+     2201,
+     0.313,
+     9.1
+    ],
+    [
+     2253,
+     0.068,
+     9.1
+    ],
+    [
+     2304,
+     0.352,
+     9.1
+    ],
+    [
+     2351,
+     0.38,
+     9.1
+    ],
+    [
+     2401,
+     0.177,
+     9.1
+    ],
+    [
+     2468,
+     0.101,
+     9.1
+    ],
+    [
+     2535,
+     0.285,
+     9.1
+    ],
+    [
+     2584,
+     0.157,
+     9.1
+    ]
+   ]
+  }
+ ],
+ "shots": [
+  "docs/v2/shots/showcase_nov25/qa/mari_cs_robbery_cafe.jpg",
+  "docs/v2/shots/showcase_nov25/qa/mari_robbery_aim.jpg",
+  "docs/v2/shots/showcase_nov25/qa/mari_robbery_take.jpg",
+  "docs/v2/shots/showcase_nov25/qa/mari_robbery_out_bag.jpg",
+  "docs/v2/shots/showcase_nov25/qa/mari_cs_robbery_police.jpg",
+  "docs/v2/shots/showcase_nov25/qa/mari_escape_start_roof.jpg",
+  "docs/v2/shots/showcase_nov25/qa/mari_caught_1.jpg",
+  "docs/v2/shots/showcase_nov25/qa/mari_caught_2.jpg",
+  "docs/v2/shots/showcase_nov25/qa/mari_caught_3.jpg",
+  "docs/v2/shots/showcase_nov25/qa/mari_cs_escape_caught.jpg",
+  "docs/v2/shots/showcase_nov25/qa/mari_caught_4.jpg",
+  "docs/v2/shots/showcase_nov25/qa/mari_caught_5.jpg",
+  "docs/v2/shots/showcase_nov25/qa/mari_caught_6.jpg",
+  "docs/v2/shots/showcase_nov25/qa/mari_arrest_1s.jpg",
+  "docs/v2/shots/showcase_nov25/qa/mari_cs_arrest_cafe.jpg"
+ ],
+ "music": [
+  {
+   "cue": "intro_robbery_pulse_pressure",
+   "t": 93367,
+   "cs": "robbery.cafe",
+   "cst": 0,
+   "m": "intro2.robbery",
+   "step": "cafe"
+  },
+  {
+   "cue": "chase",
+   "t": 143448,
+   "cs": "robbery.police",
+   "cst": 0,
+   "m": "intro2.robbery",
+   "step": "police"
+  },
+  {
+   "cue": "intro_robbery_pulse_pressure",
+   "t": 181391,
+   "cs": "escape.caught",
+   "cst": 0,
+   "m": "intro2.escape",
+   "step": "roofs"
+  },
+  {
+   "cue": "jail_ashes_of_a_melody",
+   "t": 209160,
+   "cs": "arrest.cafe",
+   "cst": 5.66,
+   "m": "intro2.arrest",
+   "step": "arrest"
+  }
+ ],
+ "voice": [
+  {
+   "who": "Mari",
+   "text": "Rent was due Monday. Twelve hundred, and the car n",
+   "d": 5.2,
+   "t": 94565,
+   "cs": "robbery.cafe",
+   "cst": 1.21,
+   "lag": 91,
+   "played": 5.19,
+   "cut": false
+  },
+  {
+   "who": "Mari",
+   "text": "Eleven dollars in my account. I just spent four on",
+   "d": 4.41,
+   "t": 99923,
+   "cs": "robbery.cafe",
+   "cst": 6.57,
+   "lag": 116,
+   "played": 4.41,
+   "cut": false
+  },
+  {
+   "who": "Mari",
+   "text": "MoneyShift. Three hundred percent interest.",
+   "d": 3.55,
+   "t": 104704,
+   "cs": "robbery.cafe",
+   "cst": 11.35,
+   "lag": 109,
+   "played": 3.54,
+   "cut": false
+  },
+  {
+   "who": "Mari",
+   "text": "They rob people every day over there.",
+   "d": 2.13,
+   "t": 108417,
+   "cs": "robbery.cafe",
+   "cst": 15.06,
+   "lag": 108,
+   "played": 2.15,
+   "cut": false
+  },
+  {
+   "who": "Mari",
+   "text": "Fair’s fair.",
+   "d": 1.27,
+   "t": 111254,
+   "cs": "robbery.cafe",
+   "cst": 17.9,
+   "lag": 75,
+   "played": 1.28,
+   "cut": false
+  },
+  {
+   "who": "Cashier",
+   "text": "Evening. Cashing a check?",
+   "d": 2.11,
+   "t": 114461,
+   "lag": 187,
+   "played": 0.5,
+   "cut": true
+  },
+  {
+   "who": "Cashier",
+   "text": "Whoa, whoa! Easy! Easy!",
+   "d": 3.41,
+   "t": 115054,
+   "lag": 31,
+   "played": 3.02,
+   "cut": true
+  },
+  {
+   "who": "Mari",
+   "text": "Everything in the drawer. Through the tray. Slow. ",
+   "d": 5.51,
+   "t": 115054,
+   "lag": 35,
+   "played": 4.35,
+   "cut": true
+  },
+  {
+   "who": "Cashier",
+   "text": "Okay! Okay! It’s all there, please.",
+   "d": 3.91,
+   "t": 119324,
+   "lag": 116,
+   "played": 3.18,
+   "cut": true
+  },
+  {
+   "who": "Customer",
+   "text": "Oh no you don’t! Somebody call 911!",
+   "d": 4.56,
+   "t": 124982,
+   "lag": 136,
+   "played": 1.06,
+   "cut": true
+  },
+  {
+   "who": "Mari",
+   "text": "Get off me!",
+   "d": 1.03,
+   "t": 126082,
+   "lag": 92,
+   "played": 1.05,
+   "cut": false
+  },
+  {
+   "who": "Cashier",
+   "text": "Help! She’s got the money!",
+   "d": 2.23,
+   "t": 126083,
+   "lag": 91,
+   "played": 1.65,
+   "cut": true
+  },
+  {
+   "who": "Police",
+   "text": "Police! Drop the bag!",
+   "d": 1.76,
+   "t": 143843,
+   "cs": "robbery.police",
+   "cst": 0.4,
+   "lag": 71,
+   "played": 1.83,
+   "cut": false
+  },
+  {
+   "who": "Mari",
+   "text": "Not today.",
+   "d": 0.97,
+   "t": 146262,
+   "cs": "robbery.police",
+   "cst": 2.82,
+   "lag": 103,
+   "played": 0.97,
+   "cut": false
+  },
+  {
+   "who": "Police",
+   "text": "She’s on the roof! Get a unit round the back!",
+   "d": 2.33,
+   "t": 151898,
+   "lag": 76,
+   "played": 2.33,
+   "cut": false
+  },
+  {
+   "who": "Mari",
+   "text": "Okay. You did it. Just walk.",
+   "d": 3.39,
+   "t": 204888,
+   "cs": "arrest.cafe",
+   "cst": 1.42,
+   "lag": 103,
+   "played": 3.39,
+   "cut": false
+  },
+  {
+   "who": "Mari",
+   "text": "What—",
+   "d": 0.71,
+   "t": 208437,
+   "cs": "arrest.cafe",
+   "cst": 4.97,
+   "lag": 146,
+   "played": 0.72,
+   "cut": false
+  },
+  {
+   "who": "Mari",
+   "text": "No, no, no!",
+   "d": 1.45,
+   "t": 209807,
+   "cs": "arrest.cafe",
+   "cst": 6.34,
+   "lag": 158,
+   "played": 1.46,
+   "cut": false
+  },
+  {
+   "who": "Officer Reyes",
+   "text": "Police! Drop the bag! Hands where I can see them!",
+   "d": 3.95,
+   "t": 212020,
+   "cs": "arrest.cafe",
+   "cst": 8.55,
+   "lag": 137
+  }
+ ],
+ "events": [
+  {
+   "ev": "mission:start",
+   "t": 61591,
+   "id": "intro2.robbery",
+   "replay": false
+  },
+  {
+   "ev": "mission:step",
+   "t": 85301,
+   "id": "intro2.robbery",
+   "step": 0,
+   "name": "cafe"
+  },
+  {
+   "ev": "cutscene:start",
+   "t": 85306,
+   "id": "robbery.cafe"
+  },
+  {
+   "ev": "cutscene:end",
+   "t": 114305,
+   "id": "robbery.cafe",
+   "skipped": false
+  },
+  {
+   "ev": "mission:step",
+   "t": 114305,
+   "id": "intro2.robbery",
+   "step": 1,
+   "name": "enter"
+  },
+  {
+   "ev": "mission:step",
+   "t": 114460,
+   "id": "intro2.robbery",
+   "step": 2,
+   "name": "aim"
+  },
+  {
+   "ev": "mission:step",
+   "t": 115054,
+   "id": "intro2.robbery",
+   "step": 3,
+   "name": "take"
+  },
+  {
+   "ev": "mission:step",
+   "t": 124981,
+   "id": "intro2.robbery",
+   "step": 4,
+   "name": "grab"
+  },
+  {
+   "ev": "mission:step",
+   "t": 126082,
+   "id": "intro2.robbery",
+   "step": 5,
+   "name": "out"
+  },
+  {
+   "ev": "mission:step",
+   "t": 135529,
+   "id": "intro2.robbery",
+   "step": 6,
+   "name": "police"
+  },
+  {
+   "ev": "cutscene:start",
+   "t": 135529,
+   "id": "robbery.police"
+  },
+  {
+   "ev": "cutscene:end",
+   "t": 149301,
+   "id": "robbery.police",
+   "skipped": false
+  },
+  {
+   "ev": "mission:pass",
+   "t": 149734,
+   "id": "intro2.robbery",
+   "money": 0,
+   "items": [],
+   "intro": true
+  },
+  {
+   "ev": "mission:start",
+   "t": 149915,
+   "id": "intro2.escape",
+   "replay": false
+  },
+  {
+   "ev": "mission:step",
+   "t": 151898,
+   "id": "intro2.escape",
+   "step": 0,
+   "name": "roofs"
+  },
+  {
+   "ev": "cutscene:start",
+   "t": 179825,
+   "id": "escape.caught"
+  },
+  {
+   "ev": "cutscene:end",
+   "t": 185275,
+   "id": "escape.caught",
+   "skipped": false
+  },
+  {
+   "ev": "mission:pass",
+   "t": 185732,
+   "id": "intro2.escape",
+   "money": 0,
+   "items": [],
+   "intro": true
+  },
+  {
+   "ev": "mission:start",
+   "t": 185918,
+   "id": "intro2.arrest",
+   "replay": false
+  },
+  {
+   "ev": "mission:step",
+   "t": 194646,
+   "id": "intro2.arrest",
+   "step": 0,
+   "name": "arrest"
+  },
+  {
+   "ev": "cutscene:start",
+   "t": 194647,
+   "id": "arrest.cafe"
+  }
+ ],
+ "says": {
+  "Mari: Rent was due Monday. Twelve hundred, and the car note on top.": 1,
+  "Mari: Eleven dollars in my account. I just spent four on coffee.": 1,
+  "Mari: MoneyShift. Three hundred percent interest.": 1,
+  "Mari: They rob people every day over there.": 1,
+  "Mari: Fair’s fair.": 1,
+  "Cashier: Evening. Cashing a check?": 1,
+  "Cashier: Whoa, whoa! Easy! Easy!": 1,
+  "Mari: Everything in the drawer. Through the tray. Slow. Now!": 1,
+  "Cashier: Okay! Okay! It’s all there, please.": 1,
+  "Customer: Oh no you don’t! Somebody call 911!": 1,
+  "Mari: Get off me!": 1,
+  "Cashier: Help! She’s got the money!": 1,
+  "Police: Police! Drop the bag!": 1,
+  "Mari: Not today.": 1,
+  "Police: She’s on the roof! Get a unit round the back!": 1,
+  "Police: Police! Don’t move! Hands where I can see them!": 1,
+  "Mari: Okay. You did it. Just walk.": 1,
+  "Mari: What—": 1,
+  "Mari: No, no, no!": 1,
+  "Officer Reyes: Police! Drop the bag! Hands where I can see them!": 1
+ },
+ "arrestSeen": true,
+ "cutLines": [
+  {
+   "who": "Cashier",
+   "text": "Evening. Cashing a check?",
+   "d": 2.11,
+   "t": 114461,
+   "lag": 187,
+   "played": 0.5,
+   "cut": true
+  },
+  {
+   "who": "Cashier",
+   "text": "Whoa, whoa! Easy! Easy!",
+   "d": 3.41,
+   "t": 115054,
+   "lag": 31,
+   "played": 3.02,
+   "cut": true
+  },
+  {
+   "who": "Mari",
+   "text": "Everything in the drawer. Through the tray. Slow. ",
+   "d": 5.51,
+   "t": 115054,
+   "lag": 35,
+   "played": 4.35,
+   "cut": true
+  },
+  {
+   "who": "Cashier",
+   "text": "Okay! Okay! It’s all there, please.",
+   "d": 3.91,
+   "t": 119324,
+   "lag": 116,
+   "played": 3.18,
+   "cut": true
+  },
+  {
+   "who": "Customer",
+   "text": "Oh no you don’t! Somebody call 911!",
+   "d": 4.56,
+   "t": 124982,
+   "lag": 136,
+   "played": 1.06,
+   "cut": true
+  },
+  {
+   "who": "Cashier",
+   "text": "Help! She’s got the money!",
+   "d": 2.23,
+   "t": 126083,
+   "lag": 91,
+   "played": 1.65,
+   "cut": true
+  }
+ ],
+ "repeated": [],
+ "errors": []
+}

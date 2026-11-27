@@ -1,0 +1,52 @@
+{
+ "set": "before3",
+ "when": "2026-11-17T19:25:06.472Z",
+ "q": "&seams=old&arrows=old&covers=0",
+ "picks": {
+  "mixed_curb": {
+   "id": 1431,
+   "x": -4774,
+   "z": 368.1,
+   "score": 0.991,
+   "probe": {
+    "node": 1431,
+    "deg": 4,
+    "kinds": [
+     "tertiary",
+     "tertiary",
+     "tertiary",
+     "tertiary"
+    ],
+    "sw": [
+     2.2,
+     2.2,
+     2.2,
+     0
+    ],
+    "corners": [
+     "fillet",
+     "fillet",
+     "fillet",
+     "fillet"
+    ],
+    "raised": 0,
+    "notch": 0,
+    "zfight": 0,
+    "step": 0,
+    "samples": 5970,
+    "tris": 3909,
+    "pairs": {},
+    "worst": [],
+    "at": {
+     "raised": [],
+     "notch": [],
+     "zfight": [],
+     "step": []
+    },
+    "gutterN": 154,
+    "gutter": null,
+    "ms": 387
+   }
+  }
+ }
+}

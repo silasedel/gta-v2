@@ -1,0 +1,2436 @@
+{
+ "total": 683,
+ "programs": 1055,
+ "rows": [
+  {
+   "k": "city/Mesh :: MeshStandardMaterial|inst|map|normalMap|tfalse|a0|s2|vctrue|icfalse|obcveg-bark-m-ao|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_R2MIP\":\"\",\"V",
+   "n": 57,
+   "mats": 57,
+   "tex": "4x64 8x64 16x64 64x64 2x64 32x64",
+   "cols": 1,
+   "rm": "0.9/0",
+   "verts": 25763
+  },
+  {
+   "k": "countryside :: MeshStandardMaterial|inst|map|tfalse|a0.5|s2|vcfalse|ictrue|obcveg-imp-m|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_IMP\":\"\",\"VEG_R2MIP\":\"\",\"",
+   "n": 52,
+   "mats": 52,
+   "tex": "512x256 512x512 512x1024 512x128 256x128 256x64",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 208
+  },
+  {
+   "k": "city/Mesh :: MeshStandardMaterial|inst|map|normalMap|tfalse|a0.42|s2|vctrue|icfalse|obcveg-leaf-m-ao|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_R2MIP\":\"\",\"V",
+   "n": 28,
+   "mats": 28,
+   "tex": "1x64 32x64 64x64",
+   "cols": 1,
+   "rm": "0.72/0",
+   "verts": 78899
+  },
+  {
+   "k": "city/Mesh :: MeshStandardMaterial|inst|map|tfalse|a0.5|s2|vcfalse|icfalse|obcveg-imp-m|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_IMP\":\"\",\"VEG_R2MIP\":\"\",\"",
+   "n": 19,
+   "mats": 15,
+   "tex": "512x512 512x1024 512x256",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 76
+  },
+  {
+   "k": "keysBar :: MeshStandardMaterial|mesh|map|tfalse|a0.42|s2|vctrue|icfalse|obcveg-leaf|def{\"STANDARD\":\"\",\"VEG_R2MIP\":\"\",\"VEG_R2IMP\":\"\"}",
+   "n": 15,
+   "mats": 1,
+   "tex": "43x64",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 33602
+  },
+  {
+   "k": "shop1-in:id4540 :: MeshStandardMaterial|mesh|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 14,
+   "mats": 8,
+   "tex": "",
+   "cols": 8,
+   "rm": "0.25/0.3 0.5/0 0.4/0 0.15/1 0.25/0.9 1/0",
+   "verts": 1052
+  },
+  {
+   "k": "countryside :: MeshStandardMaterial|inst|map|normalMap|tfalse|a0|s2|vctrue|icfalse|obcveg-bark-m-ao|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_R2MIP\":\"\",\"V",
+   "n": 13,
+   "mats": 13,
+   "tex": "64x64 16x64 32x64",
+   "cols": 1,
+   "rm": "0.9/0",
+   "verts": 18432
+  },
+  {
+   "k": "city/Mesh :: MeshStandardMaterial|inst|map|tfalse|a0.42|s2|vctrue|icfalse|obcveg-leaf-m-ao|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_R2MIP\":\"\",\"V",
+   "n": 12,
+   "mats": 12,
+   "tex": "4x64 37x64 64x63",
+   "cols": 1,
+   "rm": "0.72/0",
+   "verts": 6221
+  },
+  {
+   "k": "set:civic-hospital :: MeshStandardMaterial|mesh|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"NO_WET\":\"\"}",
+   "n": 11,
+   "mats": 11,
+   "tex": "",
+   "cols": 11,
+   "rm": "0.55/0 0.7/0 0.12/0.5 0.4/0.6 0.9/0 0.95/0",
+   "verts": 10104
+  },
+  {
+   "k": "set:civic-police :: MeshStandardMaterial|mesh|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"NO_WET\":\"\"}",
+   "n": 11,
+   "mats": 11,
+   "tex": "",
+   "cols": 11,
+   "rm": "0.55/0 0.7/0 0.12/0.5 0.4/0.6 0.9/0 0.85/0",
+   "verts": 5988
+  },
+  {
+   "k": "air-floatplane :: MeshPhysicalMaterial|mesh|map|tfalse|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 10,
+   "mats": 5,
+   "tex": "64x64 64x32 32x64",
+   "cols": 1,
+   "rm": "0.6900347471237183/0",
+   "verts": 20622
+  },
+  {
+   "k": "keysBar :: MeshStandardMaterial|mesh|map|tfalse|a0|s0|vctrue|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 10,
+   "mats": 10,
+   "tex": "512x512 128x128 32x32",
+   "cols": 1,
+   "rm": "0.72/0 0.9/0 0.35/0 0.38/0.85 0.55/0 0.95/0",
+   "verts": 94171
+  },
+  {
+   "k": "countryside :: MeshStandardMaterial|inst|map|tfalse|a0.42|s2|vctrue|ictrue|obcveg-leaf-m-ao|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_R2MIP\":\"\",\"V",
+   "n": 9,
+   "mats": 9,
+   "tex": "64x64 37x64 64x63 64x32",
+   "cols": 1,
+   "rm": "0.72/0",
+   "verts": 21488
+  },
+  {
+   "k": "houses :: MeshStandardMaterial|inst|map|tfalse|a0.5|s2|vcfalse|icfalse|obcveg-imp-m|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_IMP\":\"\",\"VEG_R2MIP\":\"\",\"",
+   "n": 8,
+   "mats": 8,
+   "tex": "256x128 512x1024 512x512",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 32
+  },
+  {
+   "k": "vegField_hibiscus :: MeshStandardMaterial|inst|map|tfalse|a0.5|s2|vcfalse|icfalse|obcveg-imp-m|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_IMP\":\"\",\"VEG_R2MIP\":\"\",\"",
+   "n": 8,
+   "mats": 8,
+   "tex": "256x64 256x128",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 32
+  },
+  {
+   "k": "countryside :: MeshStandardMaterial|inst|tfalse|a0|s2|vctrue|ictrue|obcveg-plain|gm21|def{\"STANDARD\":\"\",\"VEG_R2MIP\":\"\",\"VEG_R2IMP\":\"\"}",
+   "n": 8,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.88/0",
+   "verts": 1140
+  },
+  {
+   "k": "countryside :: MeshStandardMaterial|inst|map|normalMap|tfalse|a0.42|s2|vctrue|ictrue|obcveg-leaf-m-ao|gm20|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_R2MIP\":\"\",\"V",
+   "n": 7,
+   "mats": 7,
+   "tex": "64x64 64x23 8x64",
+   "cols": 1,
+   "rm": "0.72/0",
+   "verts": 15798
+  },
+  {
+   "k": "air-traffic :: ShaderMaterial|mesh|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 7,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 63
+  },
+  {
+   "k": "keysBar :: MeshStandardMaterial|mesh|map|normalMap|roughnessMap|tfalse|a0|s0|vctrue|icfalse|obcveg-bark|def{\"STANDARD\":\"\",\"VEG_R2MIP\":\"\",\"VEG_R2IMP\":\"\"}",
+   "n": 6,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 5891
+  },
+  {
+   "k": "houses :: MeshStandardMaterial|mesh|roughnessMap|bumpMap|tfalse|a0|s0|vctrue|icfalse|obcfunction (sh, r) {\n      prev.call(this,|def{\"STANDARD\":\"\"}",
+   "n": 6,
+   "mats": 2,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.5/0.25 0.62/0",
+   "verts": 23311
+  },
+  {
+   "k": "Points :: ShaderMaterial|mesh|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 6,
+   "mats": 6,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 7500
+  },
+  {
+   "k": "city/Mesh :: MeshPhysicalMaterial|inst|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 5,
+   "mats": 5,
+   "tex": "",
+   "cols": 5,
+   "rm": "0.9599999785423279/0",
+   "verts": 1350
+  },
+  {
+   "k": "city/Mesh :: MeshPhysicalMaterial|inst|map|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 5,
+   "mats": 5,
+   "tex": "64x64 64x43",
+   "cols": 2,
+   "rm": "0.9599999785423279/0",
+   "verts": 8341
+  },
+  {
+   "k": "set:civic-hospital :: MeshStandardMaterial|mesh|map|emissiveMap|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 5,
+   "mats": 4,
+   "tex": "512x320 256x256 2048x256",
+   "cols": 2,
+   "rm": "0.12/0.2 0.5/0",
+   "verts": 20
+  },
+  {
+   "k": "shop1-in:id4540 :: MeshStandardMaterial|mesh|tfalse|a0|s0|vctrue|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 5,
+   "mats": 5,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.9/0 0.5/0 0.35/0 1/0 0.4/0",
+   "verts": 3012
+  },
+  {
+   "k": "city/tile-batch:terrain-lod :: MeshStandardMaterial|batch|tfalse|a0|s0|vcfalse|icfalse|obcps-ground2-lod|gmedge|def{\"STANDARD\":\"\"}",
+   "n": 4,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 450560
+  },
+  {
+   "k": "city/Mesh :: MeshPhysicalMaterial|inst|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 4,
+   "mats": 4,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0.6",
+   "verts": 1648
+  },
+  {
+   "k": "towns :: MeshStandardMaterial|inst|map|tfalse|a0.5|s2|vcfalse|icfalse|obcveg-imp-m|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_IMP\":\"\",\"VEG_R2MIP\":\"\",\"",
+   "n": 4,
+   "mats": 4,
+   "tex": "512x512",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 16
+  },
+  {
+   "k": "set:civic-police :: MeshPhysicalMaterial|mesh|tfalse|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 4,
+   "mats": 4,
+   "tex": "",
+   "cols": 4,
+   "rm": "0.858578622341156/1",
+   "verts": 1703
+  },
+  {
+   "k": "keysWildlife :: MeshStandardMaterial|inst|tfalse|a0|s0|vctrue|icfalse|obckw-bird-stand|def{\"STANDARD\":\"\"}",
+   "n": 4,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.82/0",
+   "verts": 2710
+  },
+  {
+   "k": "fuel_station :: MeshStandardMaterial|mesh|map|normalMap|roughnessMap|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 4,
+   "mats": 2,
+   "tex": "256x256",
+   "cols": 2,
+   "rm": "0.95/0",
+   "verts": 96
+  },
+  {
+   "k": "countryside :: MeshStandardMaterial|inst|map|tfalse|a0.38|s2|vctrue|ictrue|obcveg-leaf|gm21|def{\"STANDARD\":\"\",\"VEG_R2MIP\":\"\",\"VEG_R2IMP\":\"\"}",
+   "n": 4,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 96
+  },
+  {
+   "k": "countryside :: MeshStandardMaterial|inst|map|normalMap|tfalse|a0.42|s2|vctrue|ictrue|obcveg-leaf-m-ao|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_R2MIP\":\"\",\"V",
+   "n": 4,
+   "mats": 4,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.72/0",
+   "verts": 20820
+  },
+  {
+   "k": "countryside :: MeshStandardMaterial|inst|map|normalMap|tfalse|a0|s2|vctrue|icfalse|obcveg-bark-m-ao|gm20|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_R2MIP\":\"\",\"V",
+   "n": 4,
+   "mats": 4,
+   "tex": "32x64 16x64 4x64",
+   "cols": 1,
+   "rm": "0.9/0",
+   "verts": 5127
+  },
+  {
+   "k": "countryside :: MeshStandardMaterial|inst|map|tfalse|a0.42|s2|vctrue|ictrue|obcveg-leaf-m-ao|gm20|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_R2MIP\":\"\",\"V",
+   "n": 4,
+   "mats": 4,
+   "tex": "64x63 64x64",
+   "cols": 1,
+   "rm": "0.72/0",
+   "verts": 3625
+  },
+  {
+   "k": "set:civic-police :: MeshStandardMaterial|mesh|map|ttrue|a0.4|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 4,
+   "mats": 4,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.6/0.5",
+   "verts": 16
+  },
+  {
+   "k": "shop1-in:id4540 :: MeshStandardMaterial|mesh|map|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 3,
+   "mats": 3,
+   "tex": "2016x2016 256x256",
+   "cols": 1,
+   "rm": "0.42/0.05 0.35/0.05 0.85/0",
+   "verts": 42
+  },
+  {
+   "k": "city/Mesh :: MeshStandardMaterial|inst|map|tfalse|a0.38|s2|vctrue|icfalse|obcveg-leaf|def{\"STANDARD\":\"\",\"VEG_R2MIP\":\"\",\"VEG_R2IMP\":\"\"}",
+   "n": 3,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 40
+  },
+  {
+   "k": "city/Mesh :: MeshStandardMaterial|inst|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s2|vcfalse|ictrue|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 3,
+   "mats": 3,
+   "tex": "64x64",
+   "cols": 2,
+   "rm": "1/0.55",
+   "verts": 9294
+  },
+  {
+   "k": "houses :: MeshStandardMaterial|mesh|map|normalMap|roughnessMap|tfalse|a0|s0|vctrue|icfalse|obcnh:pbrconcrete_wall_008gr0.4|lotHide|def{\"STANDARD\":\"\"}",
+   "n": 3,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 2880
+  },
+  {
+   "k": "houses :: MeshStandardMaterial|mesh|map|normalMap|roughnessMap|tfalse|a0|s0|vctrue|icfalse|obcnh:63840179|lotHide|def{\"STANDARD\":\"\"}",
+   "n": 3,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 92598
+  },
+  {
+   "k": "houses :: MeshStandardMaterial|mesh|tfalse|a0|s0|vctrue|icfalse|obchouse:window|lotHide|def{\"STANDARD\":\"\"}",
+   "n": 3,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.07/0",
+   "verts": 5972
+  },
+  {
+   "k": "houses :: MeshStandardMaterial|mesh|map|normalMap|roughnessMap|tfalse|a0|s0|vctrue|icfalse|obcnh:wood|lotHide|def{\"STANDARD\":\"\"}",
+   "n": 3,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 15218
+  },
+  {
+   "k": "houses :: MeshStandardMaterial|mesh|map|roughnessMap|tfalse|a0|s2|vctrue|icfalse|obcnh:tin|lotHide|def{\"STANDARD\":\"\"}",
+   "n": 3,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/1",
+   "verts": 42004
+  },
+  {
+   "k": "set:civic-hospital :: MeshStandardMaterial|mesh|map|normalMap|roughnessMap|emissiveMap|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"NO_WET\":\"\"}",
+   "n": 3,
+   "mats": 3,
+   "tex": "256x256",
+   "cols": 1,
+   "rm": "0.9/0 0.85/0 0.95/0",
+   "verts": 15888
+  },
+  {
+   "k": "set:civic-police :: MeshStandardMaterial|mesh|map|normalMap|roughnessMap|emissiveMap|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"NO_WET\":\"\"}",
+   "n": 3,
+   "mats": 3,
+   "tex": "256x256",
+   "cols": 1,
+   "rm": "0.9/0 0.85/0 0.95/0",
+   "verts": 8664
+  },
+  {
+   "k": "porch-fans :: MeshPhysicalMaterial|inst|tfalse|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 3,
+   "mats": 3,
+   "tex": "",
+   "cols": 3,
+   "rm": "0.8999999761581421/0",
+   "verts": 4119
+  },
+  {
+   "k": "Mesh :: ShaderMaterial|mesh|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 3,
+   "mats": 3,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 24400
+  },
+  {
+   "k": "marker :: MeshBasicMaterial|mesh|map|ttrue|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 3,
+   "mats": 1,
+   "tex": "128x128",
+   "cols": 1,
+   "rm": "/",
+   "verts": 12
+  },
+  {
+   "k": "city/tile-batch:M.sidewalk :: MeshStandardMaterial|batch|map|normalMap|roughnessMap|aoMap|tfalse|a0|s0|vctrue|icfalse|obc(sh, r) => {\n    if (prev) prev.call(mat|def{\"STANDARD\":\"\",\"SRF_SLAB\":\"\"}",
+   "n": 2,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 147456
+  },
+  {
+   "k": "city/tile-batch:M.far :: MeshStandardMaterial|batch|map|emissiveMap|tfalse|a0|s0|vctrue|icfalse|obc(sh) => {\n    sh.uniforms.uNearOrigin = |def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.8/0.1",
+   "verts": 262144
+  },
+  {
+   "k": "city/tile-batch:terrain :: MeshStandardMaterial|batch|tfalse|a0|s0|vcfalse|icfalse|obcps-ground2-near|gmedge|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 160256
+  },
+  {
+   "k": "city/Mesh :: MeshStandardMaterial|inst|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s2|vcfalse|ictrue|obcfunction (sh, r) {\n    if (prev) prev.ca|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 2,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.785549140619815/0.6 1/0",
+   "verts": 5668
+  },
+  {
+   "k": "lot-props :: MeshStandardMaterial|inst|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s2|vcfalse|ictrue|obcfunction (sh, r) {\n    if (prev) prev.ca|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 2,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0.6",
+   "verts": 3533
+  },
+  {
+   "k": "city/Mesh :: MeshStandardMaterial|inst|tfalse|a0|s0|vctrue|icfalse|obcps-prop-16-u0-p47303151-7ef4-4624-b662-c|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.5/0",
+   "verts": 1441
+  },
+  {
+   "k": "city/library-buildings :: MeshStandardMaterial|inst|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 2,
+   "tex": "",
+   "cols": 2,
+   "rm": "0.92/0 0.5/0.6",
+   "verts": 64
+  },
+  {
+   "k": "towns :: MeshStandardMaterial|mesh|roughnessMap|bumpMap|tfalse|a0|s0|vctrue|icfalse|obcfunction (sh, r) {\n      prev.call(this,|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 2,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.5/0.25 0.62/0",
+   "verts": 109749
+  },
+  {
+   "k": "Mesh :: MeshStandardMaterial|inst|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.28/1",
+   "verts": 176
+  },
+  {
+   "k": "porch-fans :: MeshStandardMaterial|inst|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.38/0.75",
+   "verts": 127
+  },
+  {
+   "k": "v2-signs :: MeshStandardMaterial|mesh|map|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 1,
+   "tex": "128x128",
+   "cols": 1,
+   "rm": "0.5/1",
+   "verts": 672
+  },
+  {
+   "k": "towns :: MeshStandardMaterial|inst|map|normalMap|tfalse|a0|s2|vctrue|icfalse|obcveg-bark-m-ao|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_R2MIP\":\"\",\"V",
+   "n": 2,
+   "mats": 2,
+   "tex": "16x64 64x64",
+   "cols": 1,
+   "rm": "0.9/0",
+   "verts": 1762
+  },
+  {
+   "k": "houses :: MeshStandardMaterial|inst|map|normalMap|tfalse|a0|s2|vctrue|icfalse|obcveg-bark-m-ao|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_R2MIP\":\"\",\"V",
+   "n": 2,
+   "mats": 2,
+   "tex": "16x64 64x64",
+   "cols": 1,
+   "rm": "0.9/0",
+   "verts": 561
+  },
+  {
+   "k": "vegField_hibiscus :: MeshStandardMaterial|inst|map|normalMap|tfalse|a0|s2|vctrue|icfalse|obcveg-bark-m-ao|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_R2MIP\":\"\",\"V",
+   "n": 2,
+   "mats": 2,
+   "tex": "32x64",
+   "cols": 1,
+   "rm": "0.9/0",
+   "verts": 862
+  },
+  {
+   "k": "towns :: MeshStandardMaterial|inst|map|normalMap|tfalse|a0.42|s2|vctrue|icfalse|obcveg-leaf-m-ao|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_R2MIP\":\"\",\"V",
+   "n": 2,
+   "mats": 2,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.72/0",
+   "verts": 5506
+  },
+  {
+   "k": "vegField_hibiscus :: MeshStandardMaterial|inst|map|normalMap|tfalse|a0.42|s2|vctrue|icfalse|obcveg-leaf-m-ao|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_R2MIP\":\"\",\"V",
+   "n": 2,
+   "mats": 2,
+   "tex": "64x23 64x64",
+   "cols": 1,
+   "rm": "0.72/0",
+   "verts": 2658
+  },
+  {
+   "k": "set:civic-police :: MeshStandardMaterial|mesh|map|emissiveMap|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 2,
+   "tex": "512x320 512x512",
+   "cols": 2,
+   "rm": "0.12/0.2 0.5/0",
+   "verts": 8
+  },
+  {
+   "k": "Group :: MeshPhysicalMaterial|mesh|tfalse|a0|s2|vctrue|icfalse|obcps-carfar-v1-r3|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 2,
+   "mats": 2,
+   "tex": "",
+   "cols": 2,
+   "rm": "0.36/0.6 0.24/0.05",
+   "verts": 70293
+  },
+  {
+   "k": "set:civic-hospital :: MeshStandardMaterial|mesh|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 2,
+   "tex": "",
+   "cols": 2,
+   "rm": "0.12/0.4 0.5/0",
+   "verts": 1188
+  },
+  {
+   "k": "set:civic-police :: MeshStandardMaterial|mesh|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 2,
+   "tex": "",
+   "cols": 2,
+   "rm": "0.12/0.4 0.5/0",
+   "verts": 468
+  },
+  {
+   "k": "prop-crate :: MeshStandardMaterial|mesh|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 1920
+  },
+  {
+   "k": "set:civic-police :: MeshPhysicalMaterial|skin|tfalse|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 2,
+   "mats": 2,
+   "tex": "",
+   "cols": 2,
+   "rm": "0.858578622341156/1",
+   "verts": 73
+  },
+  {
+   "k": "groundGrass :: MeshStandardMaterial|inst|map|tfalse|a0.42|s2|vcfalse|ictrue|obcr2-grass-wind|gm21|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 2,
+   "tex": "64x64",
+   "cols": 2,
+   "rm": "0.88/0",
+   "verts": 2925
+  },
+  {
+   "k": "groundGrass :: MeshStandardMaterial|inst|tfalse|a0.42|s2|vcfalse|ictrue|obcr2-grass-wind|gm21|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 2,
+   "tex": "",
+   "cols": 2,
+   "rm": "0.88/0",
+   "verts": 786
+  },
+  {
+   "k": "lib-picnic_table :: MeshStandardMaterial|inst|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 2,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0.6",
+   "verts": 2528
+  },
+  {
+   "k": "keysBar :: MeshStandardMaterial|mesh|map|tfalse|a0.5|s2|vctrue|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 2,
+   "tex": "256x256 512x512",
+   "cols": 1,
+   "rm": "0.8/0 0.7/0",
+   "verts": 100
+  },
+  {
+   "k": "gl7Wildlife :: MeshStandardMaterial|inst|tfalse|a0|s2|vctrue|icfalse|obcgl7-bird-fly|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 2508
+  },
+  {
+   "k": "keysWildlife :: MeshStandardMaterial|inst|tfalse|a0|s2|vctrue|icfalse|obckw-bird-fly|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.82/0",
+   "verts": 903
+  },
+  {
+   "k": "gl7Wildlife :: MeshStandardMaterial|inst|map|tfalse|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 2,
+   "tex": "1024x1024 512x512",
+   "cols": 1,
+   "rm": "0.55/0",
+   "verts": 3331
+  },
+  {
+   "k": "countryside :: MeshStandardMaterial|inst|map|tfalse|a0.42|s2|vctrue|ictrue|obcveg-leaf|gm21|def{\"STANDARD\":\"\",\"VEG_R2MIP\":\"\",\"VEG_R2IMP\":\"\"}",
+   "n": 2,
+   "mats": 1,
+   "tex": "43x64",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 24
+  },
+  {
+   "k": "countryside :: MeshStandardMaterial|inst|map|normalMap|tfalse|a0.42|s2|vctrue|ictrue|obcveg-leaf-m-ao-vg|gm20|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_VGRADE\":\"\",\"",
+   "n": 2,
+   "mats": 2,
+   "tex": "2048x1024 3072x2048",
+   "cols": 1,
+   "rm": "0.72/0",
+   "verts": 14821
+  },
+  {
+   "k": "countryside :: MeshStandardMaterial|inst|tfalse|a0|s2|vctrue|ictrue|obcveg-plain|gm20p|def{\"STANDARD\":\"\",\"VEG_R2MIP\":\"\",\"VEG_R2IMP\":\"\"}",
+   "n": 2,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.88/0",
+   "verts": 184
+  },
+  {
+   "k": "countryside :: MeshStandardMaterial|inst|tfalse|a0|s2|vctrue|ictrue|obcveg-plain|gm21p|def{\"STANDARD\":\"\",\"VEG_R2MIP\":\"\",\"VEG_R2IMP\":\"\"}",
+   "n": 2,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.88/0",
+   "verts": 184
+  },
+  {
+   "k": "v2-signs :: MeshStandardMaterial|mesh|map|emissiveMap|tfalse|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 2,
+   "tex": "1024x64",
+   "cols": 1,
+   "rm": "0.45/0",
+   "verts": 48
+  },
+  {
+   "k": "set:civic-hospital :: MeshPhysicalMaterial|mesh|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\",\"NO_WET\":\"\"}",
+   "n": 2,
+   "mats": 2,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/1",
+   "verts": 1135
+  },
+  {
+   "k": "keysBar :: MeshStandardMaterial|mesh|map|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 2,
+   "tex": "2048x512 1024x1024",
+   "cols": 1,
+   "rm": "0.9/0 0.75/0",
+   "verts": 8
+  },
+  {
+   "k": "set:civic-police :: MeshStandardMaterial|mesh|map|emissiveMap|ttrue|a0.3|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 2,
+   "tex": "2048x256",
+   "cols": 1,
+   "rm": "0.5/0",
+   "verts": 8
+  },
+  {
+   "k": "air-floatplane :: MeshStandardMaterial|mesh|map|ttrue|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 2,
+   "mats": 2,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.08/0.2",
+   "verts": 679
+  },
+  {
+   "k": "shop1-in:id4540 :: MeshPhysicalMaterial|mesh|ttrue|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 2,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.05/0.1",
+   "verts": 48
+  },
+  {
+   "k": "Group :: MeshBasicMaterial|mesh|alphaMap|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 2,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 8
+  },
+  {
+   "k": "shop1-in:id4540 :: MeshBasicMaterial|mesh|map|ttrue|a0|s0|vctrue|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 2,
+   "mats": 1,
+   "tex": "1024x1024",
+   "cols": 1,
+   "rm": "/",
+   "verts": 96
+  },
+  {
+   "k": "fx-explosions :: ShaderMaterial|mesh|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 2,
+   "mats": 2,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 8
+  },
+  {
+   "k": "Group :: ShaderMaterial|mesh|tfalse|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 2,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 38128
+  },
+  {
+   "k": "sky :: ShaderMaterial|mesh|tfalse|a0|s1|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 1225
+  },
+  {
+   "k": "city/tile-batch:M.junction :: MeshStandardMaterial|batch|map|normalMap|roughnessMap|aoMap|tfalse|a0|s0|vctrue|icfalse|obc(sh, r) => {\n    if (prev) prev.call(mat|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 16384
+  },
+  {
+   "k": "city/tile-batch:M.dirtRoad :: MeshStandardMaterial|batch|map|normalMap|roughnessMap|aoMap|tfalse|a0|s0|vctrue|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 16384
+  },
+  {
+   "k": "city/tile-batch:M.markings :: MeshStandardMaterial|batch|map|normalMap|roughnessMap|tfalse|a0|s0|vctrue|icfalse|obc(sh, r) => {\n    if (prev) prev.call(mat|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 16384
+  },
+  {
+   "k": "city/chunk-mid--3,7 :: MeshStandardMaterial|mesh|map|emissiveMap|tfalse|a0|s0|vctrue|icfalse|obc(sh) => {\n    sh.uniforms.uNearOrigin = |def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.8/0.1",
+   "verts": 6909
+  },
+  {
+   "k": "city/tile-batch:M.parking :: MeshStandardMaterial|batch|map|normalMap|roughnessMap|aoMap|tfalse|a0|s0|vctrue|icfalse|obc(sh, r) => {\n      if (prev) prev(sh, r)|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 16384
+  },
+  {
+   "k": "city/tile-batch:M.panels :: MeshStandardMaterial|batch|map|normalMap|roughnessMap|aoMap|tfalse|a0|s0|vctrue|icfalse|obc(sh, r) => {\n    if (prev) prev.call(mat|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 16384
+  },
+  {
+   "k": "city/tile-near--5,26 :: MeshStandardMaterial|mesh|tfalse|a0|s0|vctrue|icfalse|obcps-facade-24|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "1/1",
+   "verts": 28218
+  },
+  {
+   "k": "city/tile-batch:roadLines :: MeshStandardMaterial|batch|map|normalMap|roughnessMap|tfalse|a0|s0|vctrue|icfalse|obc(sh, r) => {\n    if (prev) prev.call(mat|def{\"STANDARD\":\"\",\"SRF_LANE\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "16x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 16384
+  },
+  {
+   "k": "city/tile-batch:roadLane :: MeshStandardMaterial|batch|map|normalMap|roughnessMap|aoMap|tfalse|a0|s0|vctrue|icfalse|obc(sh, r) => {\n    if (prev) prev.call(mat|def{\"STANDARD\":\"\",\"SRF_LANE\":\"\",\"SRF_CONC\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 16384
+  },
+  {
+   "k": "city/chunk-mid--2,6 :: MeshStandardMaterial|mesh|tfalse|a0|s0|vctrue|icfalse|obcps-facade-24-x|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "1/1",
+   "verts": 13026
+  },
+  {
+   "k": "city/chunk-mid--2,7 :: MeshStandardMaterial|mesh|tfalse|a0|s0|vctrue|icfalse|obcps-facade-24-x|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "1/1",
+   "verts": 11184
+  },
+  {
+   "k": "city/chunk-mid--3,7 :: MeshStandardMaterial|mesh|tfalse|a0|s0|vctrue|icfalse|obcps-facade-24-x|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "1/1",
+   "verts": 2820
+  },
+  {
+   "k": "lot-props :: MeshPhysicalMaterial|inst|map|tfalse|a0|s2|vcfalse|ictrue|obcfunction (sh, r) {\n    if (prev) prev.ca|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.5527864098548889/0",
+   "verts": 248
+  },
+  {
+   "k": "reg-stop :: MeshPhysicalMaterial|inst|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0.6",
+   "verts": 50
+  },
+  {
+   "k": "reg-sign-posts :: MeshPhysicalMaterial|inst|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.45/0.75",
+   "verts": 20
+  },
+  {
+   "k": "city/Mesh :: MeshPhysicalMaterial|inst|map|tfalse|a0|s0|vcfalse|ictrue|obcfunction (sh, r) {\n    if (prev) prev.ca|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x43",
+   "cols": 1,
+   "rm": "0.9599999785423279/0",
+   "verts": 198
+  },
+  {
+   "k": "lot-props :: MeshPhysicalMaterial|inst|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s2|vcfalse|ictrue|obcfunction (sh, r) {\n    if (prev) prev.ca|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 1062
+  },
+  {
+   "k": "city/Mesh :: MeshStandardMaterial|inst|map|tfalse|a0|s2|vcfalse|ictrue|obcfunction (sh, r) {\n    if (prev) prev.ca|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.28/0",
+   "verts": 376
+  },
+  {
+   "k": "city/Mesh :: MeshStandardMaterial|inst|tfalse|a0|s0|vctrue|icfalse|obcps-prop-16-u0-p87c45438-23d6-429f-8d54-d|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.5/0",
+   "verts": 7689
+  },
+  {
+   "k": "city/Mesh :: MeshStandardMaterial|inst|tfalse|a0|s0|vcfalse|ictrue|obcsig-lens-0|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.18/0",
+   "verts": 216
+  },
+  {
+   "k": "city/Mesh :: MeshStandardMaterial|inst|tfalse|a0|s0|vcfalse|ictrue|obcsig-lens-1|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.18/0",
+   "verts": 216
+  },
+  {
+   "k": "city/Mesh :: MeshStandardMaterial|inst|tfalse|a0|s0|vcfalse|ictrue|obcsig-lens-2|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.18/0",
+   "verts": 218
+  },
+  {
+   "k": "city/tile-batch:shops:rooms :: MeshStandardMaterial|batch|map|tfalse|a0|s0|vctrue|icfalse|obcshops:rooms|hide10|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "1x1",
+   "cols": 1,
+   "rm": "0.16/0",
+   "verts": 16384
+  },
+  {
+   "k": "city/tile-near--5,26 :: MeshStandardMaterial|mesh|map|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "1024x192",
+   "cols": 1,
+   "rm": "0.45/0.1",
+   "verts": 72
+  },
+  {
+   "k": "city/library-buildings :: MeshBasicMaterial|mesh|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 3
+  },
+  {
+   "k": "city/miami-land-base :: MeshStandardMaterial|mesh|map|emissiveMap|tfalse|a0|s0|vctrue|icfalse|obc(sh) => {\n    sh.uniforms.uNearOrigin = |def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.92/0",
+   "verts": 28587
+  },
+  {
+   "k": "city/Mesh :: MeshStandardMaterial|inst|tfalse|a0|s0|vctrue|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 3408
+  },
+  {
+   "k": "shop1-in:id4540 :: MeshStandardMaterial|inst|tfalse|a0|s0|vctrue|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.55/0.08",
+   "verts": 744
+  },
+  {
+   "k": "city/Mesh :: MeshStandardMaterial|inst|map|tfalse|a0|s2|vctrue|icfalse|obcveg-bark-m-ao|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_R2MIP\":\"\",\"V",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.9/0",
+   "verts": 81
+  },
+  {
+   "k": "seabed :: MeshStandardMaterial|mesh|tfalse|a0|s0|vctrue|icfalse|obcseabed-caustics|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.6/0",
+   "verts": 14641
+  },
+  {
+   "k": "character-player :: MeshStandardMaterial|skin|map|normalMap|roughnessMap|tfalse|a0|s0|vcfalse|icfalse|obcnicoTripoMLH|dq|def{\"NO_WET\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "4096x4096",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 51749
+  },
+  {
+   "k": "shop1-in:id4540 :: MeshBasicMaterial|mesh|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 180
+  },
+  {
+   "k": "towns :: MeshStandardMaterial|mesh|map|normalMap|roughnessMap|tfalse|a0|s0|vctrue|icfalse|obcnh:pbrconcrete_wall_008gr0.4|lotHide|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 2040
+  },
+  {
+   "k": "towns :: MeshStandardMaterial|mesh|map|normalMap|roughnessMap|tfalse|a0|s0|vctrue|icfalse|obcnh:63840179|lotHide|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 22368
+  },
+  {
+   "k": "towns :: MeshStandardMaterial|mesh|tfalse|a0|s0|vctrue|icfalse|obchouse:window|lotHide|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.07/0",
+   "verts": 1358
+  },
+  {
+   "k": "towns :: MeshStandardMaterial|mesh|map|normalMap|roughnessMap|tfalse|a0|s0|vctrue|icfalse|obcnh:wood|lotHide|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 384
+  },
+  {
+   "k": "houses :: MeshStandardMaterial|mesh|map|normalMap|roughnessMap|tfalse|a0|s0|vctrue|icfalse|obcnh:pbrconcrete_wall_008g|lotHide|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1.15/0",
+   "verts": 6174
+  },
+  {
+   "k": "towns :: MeshStandardMaterial|mesh|map|normalMap|roughnessMap|tfalse|a0|s0|vctrue|icfalse|obcnh:pbrconcrete_wall_008g|lotHide|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1.15/0",
+   "verts": 74122
+  },
+  {
+   "k": "towns :: MeshStandardMaterial|mesh|map|roughnessMap|tfalse|a0|s2|vctrue|icfalse|obcnh:tin|lotHide|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/1",
+   "verts": 48
+  },
+  {
+   "k": "fx-explosions :: MeshStandardMaterial|inst|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.92/0.15",
+   "verts": 60
+  },
+  {
+   "k": "Mesh :: MeshStandardMaterial|inst|tfalse|a0|s0|vcfalse|ictrue|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.8/0.05",
+   "verts": 12
+  },
+  {
+   "k": "fx-explosions :: MeshStandardMaterial|inst|tfalse|a0|s0|vcfalse|ictrue|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.6/0.45",
+   "verts": 90
+  },
+  {
+   "k": "keysBar :: MeshStandardMaterial|mesh|map|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "2048x448",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 4
+  },
+  {
+   "k": "lib-propane_tank :: MeshPhysicalMaterial|inst|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0.6",
+   "verts": 6000
+  },
+  {
+   "k": "vegField_liveoak :: MeshStandardMaterial|inst|map|normalMap|tfalse|a0|s2|vctrue|icfalse|obcveg-bark-m-ao|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_R2MIP\":\"\",\"V",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x32",
+   "cols": 1,
+   "rm": "0.9/0",
+   "verts": 6103
+  },
+  {
+   "k": "vegField_liveoak :: MeshStandardMaterial|inst|map|normalMap|tfalse|a0.42|s2|vctrue|icfalse|obcveg-leaf-m-ao|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_R2MIP\":\"\",\"V",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x32",
+   "cols": 1,
+   "rm": "0.72/0",
+   "verts": 6147
+  },
+  {
+   "k": "towns :: MeshStandardMaterial|inst|map|tfalse|a0.42|s2|vctrue|icfalse|obcveg-leaf-m-ao|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_R2MIP\":\"\",\"V",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.72/0",
+   "verts": 2496
+  },
+  {
+   "k": "houses :: MeshStandardMaterial|inst|map|tfalse|a0.42|s2|vctrue|icfalse|obcveg-leaf-m-ao|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_R2MIP\":\"\",\"V",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x63",
+   "cols": 1,
+   "rm": "0.72/0",
+   "verts": 840
+  },
+  {
+   "k": "vegField_hibiscus :: MeshStandardMaterial|inst|map|normalMap|tfalse|a0.42|s2|vctrue|icfalse|obcveg-leaf-m-ao-vg|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_VGRADE\":\"\",\"",
+   "n": 1,
+   "mats": 1,
+   "tex": "1204x602",
+   "cols": 1,
+   "rm": "0.72/0",
+   "verts": 4662
+  },
+  {
+   "k": "Mesh :: MeshStandardMaterial|inst|tfalse|a0|s0|vctrue|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.45/0.35",
+   "verts": 77
+  },
+  {
+   "k": "gl7Wildlife :: MeshStandardMaterial|inst|tfalse|a0|s0|vctrue|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 1266
+  },
+  {
+   "k": "vegField_liveoak :: MeshStandardMaterial|inst|map|tfalse|a0.5|s2|vcfalse|icfalse|obcveg-imp-m|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_IMP\":\"\",\"VEG_R2MIP\":\"\",\"",
+   "n": 1,
+   "mats": 1,
+   "tex": "512x256",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 4
+  },
+  {
+   "k": "countryside :: MeshStandardMaterial|inst|map|tfalse|a0|s2|vctrue|icfalse|obcveg-bark-m-ao|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_R2MIP\":\"\",\"V",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.9/0",
+   "verts": 14998
+  },
+  {
+   "k": "towns :: MeshStandardMaterial|inst|map|tfalse|a0|s2|vctrue|icfalse|obcveg-bark-m-ao|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_R2MIP\":\"\",\"V",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.9/0",
+   "verts": 81
+  },
+  {
+   "k": "towns :: MeshStandardMaterial|mesh|map|emissiveMap|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "2048x1024",
+   "cols": 1,
+   "rm": "0.75/0",
+   "verts": 324
+  },
+  {
+   "k": "countryside :: MeshStandardMaterial|inst|map|normalMap|tfalse|a0|s2|vctrue|icfalse|obcveg-bark-m-ao-vg|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_VGRADE\":\"\",\"",
+   "n": 1,
+   "mats": 1,
+   "tex": "1024x512",
+   "cols": 1,
+   "rm": "0.9/0",
+   "verts": 1869
+  },
+  {
+   "k": "gl7Cyp0 :: MeshStandardMaterial|inst|map|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "128x512",
+   "cols": 1,
+   "rm": "0.93/0",
+   "verts": 1632
+  },
+  {
+   "k": "gl7Cyp1 :: MeshStandardMaterial|inst|map|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "128x512",
+   "cols": 1,
+   "rm": "0.93/0",
+   "verts": 1728
+  },
+  {
+   "k": "gl7Cyp2 :: MeshStandardMaterial|inst|map|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "128x512",
+   "cols": 1,
+   "rm": "0.93/0",
+   "verts": 1536
+  },
+  {
+   "k": "gl7Cyp3 :: MeshStandardMaterial|inst|map|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "128x512",
+   "cols": 1,
+   "rm": "0.93/0",
+   "verts": 1680
+  },
+  {
+   "k": "gl7CypFar0 :: MeshStandardMaterial|inst|map|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "128x512",
+   "cols": 1,
+   "rm": "0.93/0",
+   "verts": 360
+  },
+  {
+   "k": "gl7CypFar1 :: MeshStandardMaterial|inst|map|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "128x512",
+   "cols": 1,
+   "rm": "0.93/0",
+   "verts": 360
+  },
+  {
+   "k": "gl7CypFar2 :: MeshStandardMaterial|inst|map|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "128x512",
+   "cols": 1,
+   "rm": "0.93/0",
+   "verts": 360
+  },
+  {
+   "k": "gl7CypFar3 :: MeshStandardMaterial|inst|map|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "128x512",
+   "cols": 1,
+   "rm": "0.93/0",
+   "verts": 360
+  },
+  {
+   "k": "gl7Snag0 :: MeshStandardMaterial|inst|map|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "128x512",
+   "cols": 1,
+   "rm": "0.92/0",
+   "verts": 936
+  },
+  {
+   "k": "gl7Snag1 :: MeshStandardMaterial|inst|map|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "128x512",
+   "cols": 1,
+   "rm": "0.92/0",
+   "verts": 996
+  },
+  {
+   "k": "gl7Snag2 :: MeshStandardMaterial|inst|map|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "128x512",
+   "cols": 1,
+   "rm": "0.92/0",
+   "verts": 1056
+  },
+  {
+   "k": "gl7Snag3 :: MeshStandardMaterial|inst|map|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "128x512",
+   "cols": 1,
+   "rm": "0.92/0",
+   "verts": 1056
+  },
+  {
+   "k": "gl7Knees :: MeshStandardMaterial|inst|map|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "128x512",
+   "cols": 1,
+   "rm": "0.95/0",
+   "verts": 216
+  },
+  {
+   "k": "Group :: MeshStandardMaterial|mesh|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 960
+  },
+  {
+   "k": "reg-limit-45 :: MeshStandardMaterial|inst|map|normalMap|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "1024x1280",
+   "cols": 1,
+   "rm": "0.42/0.05",
+   "verts": 24
+  },
+  {
+   "k": "reg-limit-25 :: MeshStandardMaterial|inst|map|normalMap|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "1024x1280",
+   "cols": 1,
+   "rm": "0.42/0.05",
+   "verts": 24
+  },
+  {
+   "k": "reg-limit-35 :: MeshStandardMaterial|inst|map|normalMap|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "1024x1280",
+   "cols": 1,
+   "rm": "0.42/0.05",
+   "verts": 24
+  },
+  {
+   "k": "towns :: MeshStandardMaterial|mesh|map|normalMap|roughnessMap|tfalse|a0|s0|vctrue|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 2736
+  },
+  {
+   "k": "keysBar :: MeshStandardMaterial|mesh|map|tfalse|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "1536x512",
+   "cols": 1,
+   "rm": "0.6/0",
+   "verts": 34
+  },
+  {
+   "k": "dressing-spawn-street :: MeshStandardMaterial|mesh|tfalse|a0|s0|vctrue|icfalse|obcps-prop-16-p333877c0-f21e-4f76-83a6-34dc|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 33972
+  },
+  {
+   "k": "dressing-breakables :: MeshStandardMaterial|mesh|tfalse|a0|s0|vctrue|icfalse|obcps-prop-16-p333877c0-f21e-4f76-83a6-34dc|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 41796
+  },
+  {
+   "k": "lib-upole_cross :: MeshStandardMaterial|inst|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 3908
+  },
+  {
+   "k": "gl7Wildlife :: MeshStandardMaterial|inst|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "1024x1024",
+   "cols": 1,
+   "rm": "0.75/0",
+   "verts": 3770
+  },
+  {
+   "k": "keysBar :: MeshStandardMaterial|mesh|tfalse|a0|s0|vctrue|icfalse|obcsand-fine-v3|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.96/0",
+   "verts": 58
+  },
+  {
+   "k": "keysBar :: MeshStandardMaterial|mesh|map|tfalse|a0.42|s2|vctrue|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "512x512",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 2160
+  },
+  {
+   "k": "keysBar :: MeshStandardMaterial|mesh|map|normalMap|tfalse|a0|s2|vctrue|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "1024x1024",
+   "cols": 1,
+   "rm": "0.42/0.75",
+   "verts": 35
+  },
+  {
+   "k": "gl7SwampWater :: MeshStandardMaterial|inst|map|tfalse|a0.5|s2|vcfalse|icfalse|obcgl7-lily|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "512x512",
+   "cols": 1,
+   "rm": "0.42/0",
+   "verts": 9
+  },
+  {
+   "k": "gl7EgretFlocks :: MeshStandardMaterial|inst|tfalse|a0|s2|vctrue|icfalse|obcgl7-flock|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.75/0",
+   "verts": 1254
+  },
+  {
+   "k": "gl7Cyp0 :: MeshStandardMaterial|inst|map|tfalse|a0.5|s2|vcfalse|ictrue|obcgl7-cyp-spray|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "512x1024",
+   "cols": 1,
+   "rm": "0.82/0",
+   "verts": 810
+  },
+  {
+   "k": "gl7Cyp1 :: MeshStandardMaterial|inst|map|tfalse|a0.5|s2|vcfalse|ictrue|obcgl7-cyp-spray|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "512x1024",
+   "cols": 1,
+   "rm": "0.82/0",
+   "verts": 882
+  },
+  {
+   "k": "gl7Cyp2 :: MeshStandardMaterial|inst|map|tfalse|a0.5|s2|vcfalse|ictrue|obcgl7-cyp-spray|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "512x1024",
+   "cols": 1,
+   "rm": "0.82/0",
+   "verts": 738
+  },
+  {
+   "k": "gl7Cyp3 :: MeshStandardMaterial|inst|map|tfalse|a0.5|s2|vcfalse|ictrue|obcgl7-cyp-spray|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "512x1024",
+   "cols": 1,
+   "rm": "0.82/0",
+   "verts": 846
+  },
+  {
+   "k": "gl7CypFar0 :: MeshStandardMaterial|inst|map|tfalse|a0.5|s2|vcfalse|ictrue|obcgl7-cyp-spray|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "512x1024",
+   "cols": 1,
+   "rm": "0.82/0",
+   "verts": 126
+  },
+  {
+   "k": "gl7CypFar1 :: MeshStandardMaterial|inst|map|tfalse|a0.5|s2|vcfalse|ictrue|obcgl7-cyp-spray|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "512x1024",
+   "cols": 1,
+   "rm": "0.82/0",
+   "verts": 126
+  },
+  {
+   "k": "gl7CypFar2 :: MeshStandardMaterial|inst|map|tfalse|a0.5|s2|vcfalse|ictrue|obcgl7-cyp-spray|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "512x1024",
+   "cols": 1,
+   "rm": "0.82/0",
+   "verts": 126
+  },
+  {
+   "k": "gl7CypFar3 :: MeshStandardMaterial|inst|map|tfalse|a0.5|s2|vcfalse|ictrue|obcgl7-cyp-spray|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "512x1024",
+   "cols": 1,
+   "rm": "0.82/0",
+   "verts": 126
+  },
+  {
+   "k": "gl7Moss :: MeshStandardMaterial|inst|map|tfalse|a0.4|s2|vcfalse|icfalse|obcgl7-moss|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "256x512",
+   "cols": 1,
+   "rm": "0.95/0",
+   "verts": 20
+  },
+  {
+   "k": "gl7Wildlife :: MeshPhysicalMaterial|inst|map|tfalse|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "1024x1024",
+   "cols": 1,
+   "rm": "0.55/0",
+   "verts": 17993
+  },
+  {
+   "k": "porch-fans :: MeshPhysicalMaterial|inst|map|tfalse|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "29x64",
+   "cols": 1,
+   "rm": "0.8999999761581421/0",
+   "verts": 568
+  },
+  {
+   "k": "gl7Wildlife :: MeshPhysicalMaterial|inst|map|roughnessMap|metalnessMap|tfalse|a0.5|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "1024x1024",
+   "cols": 1,
+   "rm": "0.55/0",
+   "verts": 3772
+  },
+  {
+   "k": "keysWildlife :: MeshPhysicalMaterial|inst|map|roughnessMap|metalnessMap|tfalse|a0|s2|vcfalse|icfalse|obckw-iguana-0|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 3425
+  },
+  {
+   "k": "keysWildlife :: MeshPhysicalMaterial|inst|map|roughnessMap|metalnessMap|tfalse|a0|s2|vcfalse|icfalse|obckw-iguana-1|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 876
+  },
+  {
+   "k": "gl7CypModel1_cypreschauve_bark_D :: MeshPhysicalMaterial|inst|map|normalMap|tfalse|a0|s0|vctrue|icfalse|obc(sh, r) => {\n      prev?.call(m, sh, r);|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "256x256",
+   "cols": 1,
+   "rm": "0.95/0",
+   "verts": 817
+  },
+  {
+   "k": "gl7CypShadow_cypreschauve_bark_D :: MeshPhysicalMaterial|inst|map|normalMap|tfalse|a0|s0|vctrue|icfalse|obcgl7-shadowproxy-cypreschauve_bark_D|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "256x256",
+   "cols": 1,
+   "rm": "0.95/0",
+   "verts": 817
+  },
+  {
+   "k": "gl7CypModel1_CypresChauve_mousse_D :: MeshPhysicalMaterial|inst|map|normalMap|tfalse|a0.5|s2|vctrue|icfalse|obcgl7-cyp-model-CypresChauve_mousse_D-lod1|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "254x256",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 306
+  },
+  {
+   "k": "gl7CypShadow_CypresChauve_mousse_D :: MeshPhysicalMaterial|inst|map|normalMap|tfalse|a0.5|s2|vctrue|icfalse|obcgl7-shadowproxy-CypresChauve_mousse_D|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "254x256",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 306
+  },
+  {
+   "k": "gl7CypModel1_cypreschauve_needles_D :: MeshPhysicalMaterial|inst|map|normalMap|tfalse|a0.5|s2|vctrue|ictrue|obcgl7-cyp-model-cypreschauve_needles_D-lod|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "128x256",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 1324
+  },
+  {
+   "k": "gl7CypShadow_cypreschauve_needles_D :: MeshPhysicalMaterial|inst|map|normalMap|tfalse|a0.5|s2|vctrue|icfalse|obcgl7-shadowproxy-cypreschauve_needles_D|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "128x256",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 1324
+  },
+  {
+   "k": "gl7OakShadow_Mossybark02 :: MeshPhysicalMaterial|inst|map|tfalse|a0|s0|vcfalse|icfalse|obcgl7-shadowproxy-Mossybark02|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "1024x1024",
+   "cols": 1,
+   "rm": "0.95/0",
+   "verts": 5602
+  },
+  {
+   "k": "gl7Oak1_Mossybark02 :: MeshPhysicalMaterial|inst|map|tfalse|a0|s0|vcfalse|icfalse|obc(sh, r) => {\n      prev?.call(m, sh, r);|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "1024x1024",
+   "cols": 1,
+   "rm": "0.95/0",
+   "verts": 5602
+  },
+  {
+   "k": "gl7OakShadow_Oak Leaf :: MeshPhysicalMaterial|inst|map|normalMap|roughnessMap|metalnessMap|tfalse|a0.5|s2|vcfalse|icfalse|obcgl7-shadowproxy-Oak Leaf|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "1024x1024",
+   "cols": 1,
+   "rm": "0.78/0",
+   "verts": 1427
+  },
+  {
+   "k": "gl7Oak1_Oak Leaf :: MeshPhysicalMaterial|inst|map|normalMap|roughnessMap|metalnessMap|tfalse|a0.5|s2|vcfalse|ictrue|obcgl7-cyp-model-Oak Leaf-lod1|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "1024x1024",
+   "cols": 1,
+   "rm": "0.78/0",
+   "verts": 1427
+  },
+  {
+   "k": "gl7Oak0_Mossybark02 :: MeshPhysicalMaterial|inst|map|tfalse|a0|s0|vcfalse|icfalse|obc(sh, r) => {\n      prev?.call(m, sh, r);|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "1024x1024",
+   "cols": 1,
+   "rm": "0.95/0",
+   "verts": 22004
+  },
+  {
+   "k": "gl7Oak0_Oak Leaf :: MeshPhysicalMaterial|inst|map|normalMap|roughnessMap|metalnessMap|tfalse|a0.5|s2|vcfalse|ictrue|obcgl7-cyp-model-Oak Leaf-lod0|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "1024x1024",
+   "cols": 1,
+   "rm": "0.78/0",
+   "verts": 3062
+  },
+  {
+   "k": "gl7CypModel0_cypreschauve_bark_D :: MeshPhysicalMaterial|inst|map|normalMap|tfalse|a0|s0|vctrue|icfalse|obc(sh, r) => {\n      prev?.call(m, sh, r);|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "1024x1024",
+   "cols": 1,
+   "rm": "0.95/0",
+   "verts": 1598
+  },
+  {
+   "k": "gl7CypModel0_CypresChauve_mousse_D :: MeshPhysicalMaterial|inst|map|normalMap|tfalse|a0.5|s2|vctrue|icfalse|obcgl7-cyp-model-CypresChauve_mousse_D-lod0|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "590x593",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 872
+  },
+  {
+   "k": "gl7CypModel0_cypreschauve_needles_D :: MeshPhysicalMaterial|inst|map|normalMap|tfalse|a0.5|s2|vctrue|ictrue|obcgl7-cyp-model-cypreschauve_needles_D-lod|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "512x1024",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 2010
+  },
+  {
+   "k": "vegPitGrass :: MeshStandardMaterial|inst|map|tfalse|a0.4|s2|vctrue|ictrue|obcveg-leaf|def{\"STANDARD\":\"\",\"VEG_R2MIP\":\"\",\"VEG_R2IMP\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 16
+  },
+  {
+   "k": "countryside :: MeshStandardMaterial|inst|map|normalMap|tfalse|a0|s2|vctrue|icfalse|obcveg-bark-m-ao-vg|gm20|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_VGRADE\":\"\",\"",
+   "n": 1,
+   "mats": 1,
+   "tex": "1024x512",
+   "cols": 1,
+   "rm": "0.9/0",
+   "verts": 1869
+  },
+  {
+   "k": "countryside :: MeshStandardMaterial|inst|map|normalMap|tfalse|a0.42|s2|vctrue|ictrue|obcveg-leaf-m-ao-vg|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_VGRADE\":\"\",\"",
+   "n": 1,
+   "mats": 1,
+   "tex": "2048x1024",
+   "cols": 1,
+   "rm": "0.72/0",
+   "verts": 8023
+  },
+  {
+   "k": "countryside :: MeshStandardMaterial|inst|map|tfalse|a0|s2|vctrue|icfalse|obcveg-bark-m-ao|gm20|def{\"STANDARD\":\"\",\"VEG_MIRROR\":\"\",\"VEG_AO\":\"\",\"VEG_R2MIP\":\"\",\"V",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.9/0",
+   "verts": 1112
+  },
+  {
+   "k": "fuel_station :: MeshStandardMaterial|mesh|tfalse|a0|s0|vctrue|icfalse|obcfar-proxy|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "1/1",
+   "verts": 132
+  },
+  {
+   "k": "keysBar :: MeshStandardMaterial|mesh|tfalse|a0|s0|vctrue|icfalse|obcfar-proxy|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "1/1",
+   "verts": 100413
+  },
+  {
+   "k": "city/library-buildings :: MeshPhysicalMaterial|inst|tfalse|a0|s0|vcfalse|ictrue|obclibbld7-w-0|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.4343145787715912/0",
+   "verts": 3095
+  },
+  {
+   "k": "towns :: MeshStandardMaterial|mesh|map|normalMap|roughnessMap|tfalse|a0|s0|vctrue|icfalse|obcnh:pbrcoral_stone_wallg|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1.15/0",
+   "verts": 360
+  },
+  {
+   "k": "towns :: MeshStandardMaterial|mesh|map|tfalse|a0|s0|vctrue|icfalse|obchouse:shopGlass|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "1x1",
+   "cols": 1,
+   "rm": "0.16/0",
+   "verts": 12048
+  },
+  {
+   "k": "towns :: MeshStandardMaterial|mesh|tfalse|a0|s0|vctrue|icfalse|obchouse:bulb|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.3/0",
+   "verts": 6552
+  },
+  {
+   "k": "towns :: MeshStandardMaterial|mesh|map|bumpMap|tfalse|a0|s0|vctrue|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "512x512",
+   "cols": 1,
+   "rm": "0.88/0",
+   "verts": 192
+  },
+  {
+   "k": "npc-p45 :: MeshStandardMaterial|skin|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s0|vcfalse|icfalse|obcpersonBody1|dq|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/1",
+   "verts": 1300
+  },
+  {
+   "k": "npc-p50 :: MeshStandardMaterial|skin|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s0|vcfalse|icfalse|obcpersonBody1|dq|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/1",
+   "verts": 4436
+  },
+  {
+   "k": "npc-p137 :: MeshStandardMaterial|skin|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s0|vcfalse|icfalse|obcpersonBody1|dq|gore-wound-1|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/1",
+   "verts": 1250
+  },
+  {
+   "k": "npc-p41 :: MeshStandardMaterial|skin|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s0|vcfalse|icfalse|obcpersonBody1|dq|gore-wound-1|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/1",
+   "verts": 1213
+  },
+  {
+   "k": "npc-p26 :: MeshStandardMaterial|skin|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s0|vcfalse|icfalse|obcpersonBody1|dq|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/1",
+   "verts": 1367
+  },
+  {
+   "k": "npc-p54 :: MeshStandardMaterial|skin|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s0|vcfalse|icfalse|obcpersonBody1|dq|gore-wound-1|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/1",
+   "verts": 1216
+  },
+  {
+   "k": "set:civic-hospital :: MeshStandardMaterial|mesh|map|tfalse|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"NO_WET\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "256x32",
+   "cols": 1,
+   "rm": "0.7/0",
+   "verts": 36
+  },
+  {
+   "k": "set:civic-police :: MeshPhysicalMaterial|skin|map|tfalse|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x34",
+   "cols": 1,
+   "rm": "0.858578622341156/1",
+   "verts": 180
+  },
+  {
+   "k": "city/library-buildings :: MeshStandardMaterial|inst|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s0|vcfalse|ictrue|obclibbld7-w-0m|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 367
+  },
+  {
+   "k": "character-player :: MeshStandardMaterial|skin|map|normalMap|roughnessMap|tfalse|a0|s0|vcfalse|icfalse|obcnicoTripoLH|dqHJ|def{\"NO_WET\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "4096x4096",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 56209
+  },
+  {
+   "k": "fuel_station :: MeshPhysicalMaterial|mesh|map|emissiveMap|tfalse|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x18",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 288
+  },
+  {
+   "k": "npc-p33 :: MeshStandardMaterial|skin|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s0|vcfalse|icfalse|obcpersonBody1|dq|gore-wound-1|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "1024x1024",
+   "cols": 1,
+   "rm": "1/1",
+   "verts": 1536
+  },
+  {
+   "k": "npc-p05 :: MeshStandardMaterial|skin|map|normalMap|roughnessMap|metalnessMap|tfalse|a0|s0|vcfalse|icfalse|obcpersonBody1|dq|gore-wound-1|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "1024x1024",
+   "cols": 1,
+   "rm": "1/1",
+   "verts": 1983
+  },
+  {
+   "k": "npc-people-crowd :: MeshStandardMaterial|inst|map|tfalse|a0|s0|vcfalse|icfalse|obcnpcPeopleFar1|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.86/0",
+   "verts": 1360
+  },
+  {
+   "k": "ocean :: ShaderMaterial|mesh|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"PASS\":0}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 57121
+  },
+  {
+   "k": "ocean :: ShaderMaterial|mesh|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"PASS\":1}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 57121
+  },
+  {
+   "k": "vegCollars :: MeshStandardMaterial|inst|map|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "128x128",
+   "cols": 1,
+   "rm": "0.96/0",
+   "verts": 4
+  },
+  {
+   "k": "keysBar :: MeshStandardMaterial|mesh|map|ttrue|a0|s2|vctrue|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.08/0.3",
+   "verts": 100
+  },
+  {
+   "k": "keysBar :: MeshStandardMaterial|mesh|map|ttrue|a0|s0|vctrue|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.06/0.1",
+   "verts": 10120
+  },
+  {
+   "k": "set:civic-hospital :: MeshStandardMaterial|mesh|map|emissiveMap|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"NO_WET\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "512x128",
+   "cols": 1,
+   "rm": "0.8/0",
+   "verts": 4
+  },
+  {
+   "k": "set:civic-hospital :: MeshStandardMaterial|mesh|map|emissiveMap|ttrue|a0.3|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "2048x256",
+   "cols": 1,
+   "rm": "0.5/0",
+   "verts": 4
+  },
+  {
+   "k": "fuel_station :: MeshStandardMaterial|mesh|map|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "720x571",
+   "cols": 1,
+   "rm": "0.9/0",
+   "verts": 4
+  },
+  {
+   "k": "fuel_station :: MeshPhysicalMaterial|mesh|map|ttrue|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 5321
+  },
+  {
+   "k": "city/tile-near--5,27 :: MeshStandardMaterial|mesh|map|normalMap|roughnessMap|aoMap|ttrue|a0|s0|vctrue|icfalse|obcground-decal-v1|weara|gmroad|srf-asphalt|def{\"STANDARD\":\"\",\"SRF_LANE\":\"\",\"SRF_CONC\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 204
+  },
+  {
+   "k": "air-floatplane :: MeshStandardMaterial|mesh|ttrue|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.08/0.2",
+   "verts": 525
+  },
+  {
+   "k": "city/tile-near--5,26 :: MeshStandardMaterial|mesh|map|normalMap|roughnessMap|aoMap|ttrue|a0|s0|vctrue|icfalse|obcground-decal-v1|weara|gmroad|srf-asphalt|def{\"STANDARD\":\"\",\"SRF_LANE\":\"\",\"SRF_CONC\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 348
+  },
+  {
+   "k": "city/library-buildings :: MeshStandardMaterial|inst|map|ttrue|a0|s2|vcfalse|icfalse|obclibbld-chainlink|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "0.45/0.55",
+   "verts": 4
+  },
+  {
+   "k": "keysWildlife :: MeshPhysicalMaterial|inst|map|roughnessMap|metalnessMap|ttrue|a0|s2|vcfalse|icfalse|obckw-iguana-0|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 219
+  },
+  {
+   "k": "keysWildlife :: MeshPhysicalMaterial|inst|map|roughnessMap|metalnessMap|ttrue|a0|s2|vcfalse|icfalse|obckw-iguana-1|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "1/0",
+   "verts": 100
+  },
+  {
+   "k": "contact-shadows :: MeshBasicMaterial|inst|ttrue|a0|s0|vcfalse|ictrue|obcpsContactShadow1|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 4
+  },
+  {
+   "k": "npc-people-crowd-blobs :: MeshBasicMaterial|inst|ttrue|a0|s0|vcfalse|icfalse|obcpsBlobShadowS|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 4
+  },
+  {
+   "k": "Group :: MeshBasicMaterial|mesh|map|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "128x128",
+   "cols": 1,
+   "rm": "/",
+   "verts": 4
+  },
+  {
+   "k": "marker :: MeshBasicMaterial|mesh|map|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "256x256",
+   "cols": 1,
+   "rm": "/",
+   "verts": 66
+  },
+  {
+   "k": "Mesh :: MeshLambertMaterial|inst|map|ttrue|a0|s0|vcfalse|icfalse|obc(sh) => {\n    sh.vertexShader = sh.verte|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "1024x512",
+   "cols": 1,
+   "rm": "/",
+   "verts": 4
+  },
+  {
+   "k": "gore-decals :: MeshStandardMaterial|inst|map|ttrue|a0|s0|vcfalse|icfalse|obcgore-decal-1|def{\"STANDARD\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "512x256",
+   "cols": 1,
+   "rm": "0.25/0",
+   "verts": 4
+  },
+  {
+   "k": "lamp-pools :: ShaderMaterial|inst|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 4
+  },
+  {
+   "k": "footprints :: ShaderMaterial|mesh|ttrue|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 4
+  },
+  {
+   "k": "marker :: ShaderMaterial|mesh|ttrue|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 98
+  },
+  {
+   "k": "Group :: ShaderMaterial|mesh|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 960
+  },
+  {
+   "k": "gore-drops :: ShaderMaterial|inst|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 4
+  },
+  {
+   "k": "gore-mist :: ShaderMaterial|inst|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 4
+  },
+  {
+   "k": "air-particles :: ShaderMaterial|mesh|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 1400
+  },
+  {
+   "k": "fx-fire-smoke :: ShaderMaterial|mesh|ttrue|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 4
+  },
+  {
+   "k": "Group :: SpriteMaterial|mesh|map|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x64",
+   "cols": 1,
+   "rm": "/",
+   "verts": 4
+  },
+  {
+   "k": "fx-fire-flames :: ShaderMaterial|mesh|ttrue|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 4
+  },
+  {
+   "k": "fx-fire-embers :: ShaderMaterial|mesh|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 320
+  },
+  {
+   "k": "fx-decals :: ShaderMaterial|inst|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 4
+  },
+  {
+   "k": "fx-rings :: ShaderMaterial|inst|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 4
+  },
+  {
+   "k": "city/tile-near--5,26 :: MeshPhysicalMaterial|mesh|ttrue|a0|s2|vcfalse|icfalse|obcps-prop-16-u13-p992e12c3-d852-43d5-9d81-|def{\"STANDARD\":\"\",\"PHYSICAL\":\"\"}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "0.04/0",
+   "verts": 72
+  },
+  {
+   "k": "fx-alpha :: ShaderMaterial|mesh|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{\"LIT\":1}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 1400
+  },
+  {
+   "k": "fx-additive :: ShaderMaterial|mesh|ttrue|a0|s0|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "",
+   "cols": 1,
+   "rm": "/",
+   "verts": 500
+  },
+  {
+   "k": "Mesh :: MeshBasicMaterial|inst|map|ttrue|a0|s2|vcfalse|icfalse|obconBeforeCompile() {\n  }|def{}",
+   "n": 1,
+   "mats": 1,
+   "tex": "64x16",
+   "cols": 1,
+   "rm": "/",
+   "verts": 4
+  }
+ ],
+ "renders": [
+  {
+   "cam": "main",
+   "rt": "1920x1080",
+   "mask": 1,
+   "ovr": "",
+   "calls": 606
+  }
+ ]
+}

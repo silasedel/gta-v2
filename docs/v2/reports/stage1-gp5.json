@@ -1,0 +1,197 @@
+{
+  "set": "gp5",
+  "when": "2026-11-17T08:07:38.120Z",
+  "runs": {
+    "default": {
+      "keys2_side": {
+        "perf": {
+          "avgMs": 47.77,
+          "p50": 45.1,
+          "calls": 859,
+          "tris": 4422145,
+          "gm": {
+            "ms": 1,
+            "n": 21,
+            "cars": 45
+          }
+        },
+        "extra": null
+      },
+      "keys_aerial": {
+        "perf": {
+          "avgMs": 48.79,
+          "p50": 46.5,
+          "calls": 1222,
+          "tris": 5876063,
+          "gm": {
+            "ms": 1,
+            "n": 20,
+            "cars": 45
+          }
+        },
+        "extra": null
+      },
+      "pothole": {
+        "perf": {
+          "avgMs": 34.75,
+          "p50": 34.3,
+          "calls": 608,
+          "tris": 4210051,
+          "gm": {
+            "ms": 1.2,
+            "n": 20,
+            "cars": 45
+          }
+        },
+        "extra": "[2,-844.2,4842,0.055,0.984,1.3865331402048469]"
+      },
+      "pothole_low": {
+        "perf": {
+          "avgMs": 38.8,
+          "p50": 30.8,
+          "calls": 678,
+          "tris": 4801127,
+          "gm": {
+            "ms": 0.8,
+            "n": 20,
+            "cars": 45
+          }
+        },
+        "extra": "[2,-844.2,4842,0.055,0.984,1.3865331402048469]"
+      },
+      "pothole_rain": {
+        "perf": {
+          "avgMs": 105.29,
+          "p50": 77.3,
+          "calls": 518,
+          "tris": 4325664,
+          "gm": {
+            "ms": 0.8,
+            "n": 20,
+            "cars": 45
+          }
+        },
+        "extra": "[2,-844.2,4842,0.055,0.984,1.3865331402048469]"
+      },
+      "patch": {
+        "perf": {
+          "avgMs": 25.45,
+          "p50": 24.6,
+          "calls": 485,
+          "tris": 4203137,
+          "gm": {
+            "ms": 0.7,
+            "n": 27,
+            "cars": 44
+          }
+        },
+        "extra": "[14,-842.2,4820.4,-0.025,0.989,3.0316425702068956]"
+      },
+      "patchPP": {
+        "perf": {
+          "avgMs": 40.93,
+          "p50": 39.4,
+          "calls": 485,
+          "tris": 3455026,
+          "gm": {
+            "ms": 1.1,
+            "n": 28,
+            "cars": 42
+          }
+        },
+        "extra": "[3,-845.1,4803.7,0.071,0.997,1.9156200733967128]"
+      }
+    },
+    "&gmask=0": {
+      "keys2_side": {
+        "perf": {
+          "avgMs": 57.56,
+          "p50": 35.1,
+          "calls": 844,
+          "tris": 4642104,
+          "gm": {
+            "ms": 0,
+            "n": 0,
+            "cars": 0
+          }
+        },
+        "extra": null
+      },
+      "keys_aerial": {
+        "perf": {
+          "avgMs": 36.79,
+          "p50": 36.9,
+          "calls": 721,
+          "tris": 3961333,
+          "gm": {
+            "ms": 0,
+            "n": 0,
+            "cars": 0
+          }
+        },
+        "extra": null
+      },
+      "pothole": {
+        "perf": {
+          "avgMs": 47.35,
+          "p50": 45.3,
+          "calls": 667,
+          "tris": 5005257,
+          "gm": {
+            "ms": 0,
+            "n": 0,
+            "cars": 0
+          }
+        },
+        "extra": "[2,-844.2,4842,0.055,0.984,1.3865331402048469]"
+      },
+      "pothole_low": {
+        "perf": {
+          "avgMs": 58.42,
+          "p50": 60.4,
+          "calls": 627,
+          "tris": 4002699,
+          "gm": {
+            "ms": 0,
+            "n": 0,
+            "cars": 0
+          }
+        },
+        "extra": "[2,-844.2,4842,0.055,0.984,1.3865331402048469]"
+      },
+      "pothole_rain": {
+        "perf": {
+          "avgMs": 60.32,
+          "p50": 61.2,
+          "calls": 582,
+          "tris": 4183522,
+          "gm": {
+            "ms": 0,
+            "n": 0,
+            "cars": 0
+          }
+        },
+        "extra": "[2,-844.2,4842,0.055,0.984,1.3865331402048469]"
+      },
+      "patch": {
+        "perf": {
+          "avgMs": 31.1,
+          "p50": 29.9,
+          "calls": 560,
+          "tris": 3873538,
+          "gm": {
+            "ms": 0,
+            "n": 0,
+            "cars": 0
+          }
+        },
+        "extra": "[14,-842.2,4820.4,-0.025,0.989,3.0316425702068956]"
+      }
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico",
+    "EXC ReferenceError: baseOf is not defined\n    at tick (http://127.0.0.1:5200/src/world/signs/regulatory.v2.js?t=1794903524233:126:45)",
+    "EXC ReferenceError: baseOf is not defined\n    at tick (http://127.0.0.1:5200/src/world/signs/regulatory.v2.js?t=1794903524233:126:45)\n    at http://127.0.0.1:5200/src/world/signs/regulatory.v2.js?t=1794903524233:133:53\n    at Object.frame [as cb] (http://127.0.0.1:5200/src/main.js:960:76)\n    at pump (http://127.0.0.1:5200/src/render/perfGuards.v2.js?t=1794900978043:322:13)"
+  ]
+}

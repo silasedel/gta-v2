@@ -1,0 +1,3221 @@
+{
+ "tag": "ab1",
+ "hour": 11,
+ "size": [
+  1600,
+  900
+ ],
+ "modes": [
+  [
+   "old",
+   "game.renderR2=false;window.__rAnisoSet(0)"
+  ],
+  [
+   "new",
+   "game.renderR2=true;window.__rAnisoSet(8)"
+  ]
+ ],
+ "spots": {
+  "deck": {
+   "old": {
+    "mad": 2.231,
+    "hot": 8.85
+   },
+   "new": {
+    "mad": 4.337,
+    "hot": 22.371
+   }
+  },
+  "trees": {
+   "old": {
+    "mad": 1.454,
+    "hot": 4.64
+   },
+   "new": {
+    "mad": 3.674,
+    "hot": 18.483
+   }
+  },
+  "shot12": {
+   "old": {
+    "mad": 0.946,
+    "hot": 3.519
+   },
+   "new": {
+    "mad": 2.015,
+    "hot": 8.725
+   }
+  },
+  "street": {
+   "old": {
+    "mad": 4.716,
+    "hot": 12.83
+   },
+   "new": {
+    "mad": 2.174,
+    "hot": 8.867
+   }
+  }
+ },
+ "perf": {
+  "old": [
+   {
+    "med": 26.2,
+    "p95": 32.7,
+    "gpu": 22,
+    "render": 17.6,
+    "calls": 891
+   },
+   {
+    "med": 32.4,
+    "p95": 49.4,
+    "gpu": 21.92,
+    "render": 20.8,
+    "calls": 914
+   },
+   {
+    "med": 32.6,
+    "p95": 47.1,
+    "gpu": 22.54,
+    "render": 20.5,
+    "calls": 933
+   }
+  ],
+  "new": [
+   {
+    "med": 33,
+    "p95": 57.9,
+    "gpu": 18.8,
+    "render": 21.1,
+    "calls": 904
+   },
+   {
+    "med": 28.9,
+    "p95": 45.7,
+    "gpu": 26.5,
+    "render": 19.1,
+    "calls": 966
+   },
+   {
+    "med": 30.9,
+    "p95": 42.8,
+    "gpu": 21,
+    "render": 20.1,
+    "calls": 961
+   }
+  ]
+ },
+ "errors": [],
+ "quality": "{\"q\":\"high\",\"look\":{\"sharpen\":0.3,\"taa\":\"always\",\"taaSharpen\":0.3,\"scaleMin\":1,\"scaleMax\":1,\"msaa\":2},\"pr\":1,\"internal\":[1600,900],\"dpr\":1}",
+ "inventory": [
+  {
+   "mat": "MeshStandardMaterial",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 350,
+   "inst": 10109,
+   "minD": 3,
+   "where": "miami-city/library-buildings/lib-plinths",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "paint:a:0.1:0.72:1:0|int",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 28,
+   "inst": 0,
+   "minD": 3,
+   "where": "nicoHouse/nh_dyn/door:bed/door_bed:paint:a:0.1:0.72:1:0|int",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "fin:plastic|int",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 6,
+   "inst": 4,
+   "minD": 3,
+   "where": "nicoHouse/nh_dyn/drawer_tv_top/drawer_tv_top:fin:plastic|int",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "fin:metalPaint|int",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 5,
+   "inst": 0,
+   "minD": 4,
+   "where": "nicoHouse/nh_dyn/fan_blades:fin:metalPaint|int",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "car-trim",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 45,
+   "inst": 0,
+   "minD": 6,
+   "where": "",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "car-glass",
+   "tech": [
+    "IGN-temporal",
+    "blend",
+    "discard"
+   ],
+   "n": 42,
+   "inst": 0,
+   "minD": 6,
+   "where": "",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "car-lamp",
+   "tech": [
+    "IGN-temporal",
+    "alphaTest0.35",
+    "polyOff-1/-2"
+   ],
+   "n": 46,
+   "inst": 0,
+   "minD": 6,
+   "where": "",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "MeshBasicMaterial",
+   "tech": [
+    "blend",
+    "discard",
+    "polyOff-4/-4"
+   ],
+   "n": 48,
+   "inst": 0,
+   "minD": 6,
+   "where": "",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "MeshPhysicalMaterial",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 24,
+   "inst": 0,
+   "minD": 6,
+   "where": "cc21/hull",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "fin:steel",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 6,
+   "inst": 177,
+   "minD": 6,
+   "where": "nicoHouse/nh_ext/nh:straps",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "fin:metalPaint",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 12,
+   "inst": 0,
+   "minD": 6,
+   "where": "nicoHouse/nh_ext/ext:fin:metalPaint",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "glass:0:1",
+   "tech": [
+    "IGN-temporal",
+    "blend",
+    "discard"
+   ],
+   "n": 3,
+   "inst": 0,
+   "minD": 6,
+   "where": "nicoHouse/nh_ext/ext:glass:0:1",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "fin:plastic",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 10,
+   "inst": 0,
+   "minD": 6,
+   "where": "nicoHouse/nh_ext/ext:fin:plastic",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "nicoTripo",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 6,
+   "where": "character-player/Scene/Armature/LOD0_body",
+   "side": 0,
+   "skinned": true
+  },
+  {
+   "mat": "art:nh72_atlas|int",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 0,
+   "minD": 8,
+   "where": "nicoHouse/nh_dyn/kitchen_drawer_junk/kitchen_drawer_junk:art:nh72_atlas|int",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "MeshStandardMaterial",
+   "tech": [
+    "IGN-temporal",
+    "blend",
+    "discard"
+   ],
+   "n": 3,
+   "inst": 0,
+   "minD": 9,
+   "where": "miami-city/library-buildings/rough-fence-mesh",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "car-paint",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 44,
+   "inst": 0,
+   "minD": 9,
+   "where": "",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "car-wheel",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 23,
+   "inst": 92,
+   "minD": 9,
+   "where": "",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "cp_cloth_terry_cloth",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 3,
+   "inst": 0,
+   "minD": 9,
+   "where": "nicoHouse/nh_dyn/cp_cloth0:cp_cloth_terry_cloth",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "fin:chrome|int",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 0,
+   "minD": 9,
+   "where": "nicoHouse/nh_dyn/faucet_lever:fin:chrome|int",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "Part 03",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 3,
+   "minD": 10,
+   "where": "miami-city/library-buildings/lib-roof_vents",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "Sign Faces",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 7,
+   "inst": 2744,
+   "minD": 10,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Part 01",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 6,
+   "inst": 1,
+   "minD": 10,
+   "where": "prop-crate/Scene/dock",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "M.trunk",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 6,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/vegPalm:bayA/veg_coconut",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "M.frond",
+   "tech": [
+    "IGN-temporal",
+    "A2C",
+    "alphaTest0.42"
+   ],
+   "n": 6,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/vegPalm:bayA/veg_coconut",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "plants:palm_tree_bark",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/plants:palmBark",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "plants:bark_brown_02",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/plants:limbs",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "plants:stem",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/plants:stems",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "plants:leaflet",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 915,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/plants:leaflets",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "plants:grape",
+   "tech": [
+    "IGN-temporal",
+    "alphaTest0.5"
+   ],
+   "n": 1,
+   "inst": 4126,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/plants:seaGrape",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "plants:card",
+   "tech": [
+    "IGN-temporal",
+    "alphaTest0.5"
+   ],
+   "n": 3,
+   "inst": 91304,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/plants:leaves",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "paint:a:0.28:0.72:1:0",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:paint:a:0.28:0.72:1:0",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "wood",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 12,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:wood",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "pbr:concrete_wall_008:1.6:0:0:0:14871030::2.3:1:0.4:0.7:",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 11,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:pbr:concrete_wall_008:1.6:0:0:0:14871030::2.3:1:0.4:0.7:",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "pbr:plywood:1.2:0:0:0::::1:::",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:pbr:plywood:1.2:0:0:0::::1:::",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "fin:matte",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 3,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:fin:matte",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "fin:rubber",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 3,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:fin:rubber",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "em:16768160:pend",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:em:16768160:pend",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "pbr:cotton_jersey:0.4:0:0:2::::0:::",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:pbr:cotton_jersey:0.4:0:0:2::::0:::",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "pbr:tatami_mat:0.22:0:0:0:13215082::1.5:0:::",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:pbr:tatami_mat:0.22:0:0:0:13215082::1.5:0:::",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "pbr:waffle_pique_cotton:0.2:0:0:0::::0:::",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:pbr:waffle_pique_cotton:0.2:0:0:0::::0:::",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "art:towel",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:art:towel",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "paint:b:0.5:0.72:0.8:0",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:paint:b:0.5:0.72:0.8:0",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "pbr:rusty_metal_04:0.6:0:0:0:::0.85:1:0.55::",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:pbr:rusty_metal_04:0.6:0:0:0:::0.85:1:0.55::",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "screen",
+   "tech": [
+    "IGN-temporal",
+    "blend",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:screen",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "frost",
+   "tech": [
+    "IGN-temporal",
+    "blend+zw",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:frost",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "tin",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 10,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:tin",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "art:acfins",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:art:acfins",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "fin:chrome",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 5,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:fin:chrome",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "pbr:terry_cloth:0.3:0:0:0::::0:::",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:pbr:terry_cloth:0.3:0:0:0::::0:::",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "pbr:concrete_wall_008:2.4:0:0:0:14871030::2.3:1:0.4:0.7:",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:pbr:concrete_wall_008:2.4:0:0:0:14871030::2.3:1:0.4:0.7:",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "art:fb_stain",
+   "tech": [
+    "IGN-temporal",
+    "blend",
+    "discard",
+    "polyOff-2/0"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:art:fb_stain",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "paint:b:0.4:0.72:0.8:0",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:paint:b:0.4:0.72:0.8:0",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "em:16767392:fb_bulb",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:em:16767392:fb_bulb",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "pbr:plywood:1.2:0:0:0::::0:::",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:pbr:plywood:1.2:0:0:0::::0:::",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "art:fb_board",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:art:fb_board",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "paint:a:0.22:0.72:1:0",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 9,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:paint:a:0.22:0.72:1:0",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "art:fb_acl",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:art:fb_acl",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "fin:ceramic",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:fin:ceramic",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "pbr:plywood:0.4:0:0:0::::0:::",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_ext/ext:pbr:plywood:0.4:0:0:0::::0:::",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "handsaw_wood",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:handsaw_wood",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "cross_pein_hammer",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:cross_pein_hammer",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "adjustable_wrench",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:adjustable_wrench",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "pliers",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:pliers",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "screwdrivers_02",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:screwdrivers_02",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "bench_vice_01",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:bench_vice_01",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "metal_toolbox",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:metal_toolbox",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "boombox",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:boombox",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "boombox_speakers",
+   "tech": [
+    "IGN-temporal",
+    "alphaTest0.5"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:boombox_speakers",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "lambis_shell",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:lambis_shell",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "wooden_crate_02",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:wooden_crate_02",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "old_tyre",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:old_tyre",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "metal_jerrycan",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:metal_jerrycan",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "plastic_jerrycan",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:plastic_jerrycan",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "life_jacket",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:life_jacket",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "lifebuoy",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:lifebuoy",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "garden_hose_wall_mounted_01",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:garden_hose_wall_mounted_01",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "watering_can_metal_01",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:watering_can_metal_01",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "metal_trash_can_rust",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:metal_trash_can_rust",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "plastic_crate_01",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:plastic_crate_01",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "rusted_spade_01",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:rusted_spade_01",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "plastic_monobloc_chair_01",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/carport:plastic_monobloc_chair_01",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "plants:grass",
+   "tech": [
+    "IGN-temporal",
+    "alphaTest0.5"
+   ],
+   "n": 2,
+   "inst": 1167,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/plants:grass",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "fin:plasticGloss",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/detail:fin:plasticGloss",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "art:cp_pegboard",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/detail:art:cp_pegboard",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "art:cp_atlas",
+   "tech": [
+    "IGN-temporal",
+    "alphaTest0.5"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/detail:art:cp_atlas",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "pbr:rusty_metal_02:0.8:0:0:0:::0.7:1:0.6::",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/detail:pbr:rusty_metal_02:0.8:0:0:0:::0.7:1:0.6::",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "pbr:cotton_jersey:0.35:0:0:0::::0:::",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/detail:pbr:cotton_jersey:0.35:0:0:0::::0:::",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "em:16765850:cp_bulb",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/detail:em:16765850:cp_bulb",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "art:cp_castnet",
+   "tech": [
+    "IGN-temporal",
+    "blend",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/detail:art:cp_castnet",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "pbr:coral_stone_wall:0.9:0:0:0::::0:::",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/detail:pbr:coral_stone_wall:0.9:0:0:0::::0:::",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "art:fb_ball",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_detail/detail:art:fb_ball",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "cp_cloth_cotton_jersey",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_dyn/cp_cloth1:cp_cloth_cotton_jersey",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "pbr:concrete_wall_008:1.6:1:0:0:14871030::2.3:1:0.4:0.7:",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/nh_dockFrame/dockSite:pbr:concrete_wall_008:1.6:1:0:0:14871030",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "pbr:shell_floor_01:2.6:0:0:0:::1.5:1:::",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/nh_dockFrame/dockSite:pbr:shell_floor_01:2.6:0:0:0:::1.5:1:::",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "wood:m",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/nh_dockFrame/dockSite:wood:m",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "em:16769710:dock",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/nh_dockFrame/dockSite:em:16769710:dock",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "pbr:wool_boucle:0.05:0:0:0::::0:::",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 3,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/nh_dockFrame/dockDetail:pbr:wool_boucle:0.05:0:0:0::::0:::",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "Rock Moss Set 01",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 6,
+   "inst": 75,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/nh_dockFrame/keysRiprap:Rock Moss Set 01",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Modular Wooden Pier Planks",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 5,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/nh_dockFrame/keysDock:Modular Wooden Pier Planks",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Modular Wooden Pier Poles",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 5,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/nh_dockFrame/keysDock:Modular Wooden Pier Poles",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "ground:pbr:shell_floor_01:2.6:0:0:0:::1.5:1::1.7:",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/site:ground:pbr:shell_floor_01:2.6:0:0:0:::1.5:1::1.7:",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "pbr:scuffed_cement:2.2:0:0:0:12374783::3.4:1:::",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/site:pbr:scuffed_cement:2.2:0:0:0:12374783::3.4:1:::",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "paint:b:0.32:0.72:1:0",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/site:paint:b:0.32:0.72:1:0",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "em:16773328:streetlamp",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/site:em:16773328:streetlamp",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "pbr:concrete_wall_008:0.7:0:0:0:14674175::2.6:1:::",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/site:pbr:concrete_wall_008:0.7:0:0:0:14674175::2.6:1:::",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "keys:matted",
+   "tech": [
+    "IGN-temporal",
+    "blend",
+    "discard",
+    "polyOff-3/-6"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/site:keys:matted",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "keys:leaves",
+   "tech": [
+    "IGN-temporal",
+    "blend",
+    "discard",
+    "polyOff-3/-6"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/site:keys:leaves",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "keys:ruts",
+   "tech": [
+    "IGN-temporal",
+    "blend",
+    "discard",
+    "polyOff-3/-6"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/site:keys:ruts",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "keys:puddle",
+   "tech": [
+    "IGN-temporal",
+    "blend",
+    "discard",
+    "polyOff-4/-8"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/site:keys:puddle",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "keys:mud",
+   "tech": [
+    "IGN-temporal",
+    "blend",
+    "discard",
+    "polyOff-3/-6"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/site:keys:mud",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "keys:puddleCorner",
+   "tech": [
+    "IGN-temporal",
+    "blend",
+    "discard",
+    "polyOff-4/-8"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/site:keys:puddleCorner",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "keys:wetgutter",
+   "tech": [
+    "IGN-temporal",
+    "blend",
+    "discard",
+    "polyOff-3/-6"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/site:keys:wetgutter",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "TrashCan(Blue)",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 4,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/keysYard:TrashCan(Blue)",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Part 02",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 1,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/keysYard:Part 02",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Part 04",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 1,
+   "minD": 10,
+   "where": "nicoHouse/nh_site/keysYard:Part 04",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "nh:roomProxy",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_roomProxy/rooms:nh:roomProxy",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "nh:occluder",
+   "tech": [
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 10,
+   "where": "nicoHouse/nh_occluder",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "art:bath_hall_atlas|int",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 11,
+   "where": "nicoHouse/nh_dyn/breaker_door/breaker_door:art:bath_hall_atlas|int",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "car-plate",
+   "tech": [
+    "IGN-temporal",
+    "discard",
+    "polyOff-3/-3"
+   ],
+   "n": 16,
+   "inst": 0,
+   "minD": 12,
+   "where": "",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "car-trim-worn",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 12,
+   "where": "",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "car-glass-dusty",
+   "tech": [
+    "IGN-temporal",
+    "blend",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 12,
+   "where": "",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "pbr:wood_cabinet_worn_long:0.8:0:0:0:::3.1:0:::|int",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 7,
+   "inst": 0,
+   "minD": 13,
+   "where": "nicoHouse/nh_dyn/bed_drawer_00/bed_drawer_00:pbr:wood_cabinet_worn_long:0.8:0:0:",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "fin:matte|int",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 5,
+   "inst": 0,
+   "minD": 13,
+   "where": "nicoHouse/nh_dyn/bed_drawer_00/bed_drawer_00:fin:matte|int",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "car-cover-canvas",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 16,
+   "where": "",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "h7_service_Material33",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 0,
+   "minD": 19,
+   "where": "weapon-pistol/lib-h7_service/body",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "ShaderMaterial",
+   "tech": [
+    "blend"
+   ],
+   "n": 9,
+   "inst": 0,
+   "minD": 19,
+   "where": "weapon-pistol/lib-h7_service/body/slide",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "MeshBasicMaterial",
+   "tech": [
+    "blend",
+    "discard",
+    "polyOff-2/-2"
+   ],
+   "n": 11,
+   "inst": 0,
+   "minD": 19,
+   "where": "",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "ammo_box_AmmoBox",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 4,
+   "inst": 0,
+   "minD": 20,
+   "where": "prop-ammo_box/Scene/body",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "r6_battle_Gun1",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 22,
+   "where": "weapon-battlerifle/lib-r6_battle/body/r6_battle",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "r6_battle_GuN2",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 22,
+   "where": "weapon-battlerifle/lib-r6_battle/body/r6_battle_1",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "r6_battle_bake",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 22,
+   "where": "weapon-battlerifle/lib-r6_battle/body/r6_battle_2",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "r4_modern_bake",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 24,
+   "where": "weapon-rifle/lib-r4_modern/body/r4_modern",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "r4_modern_Default",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 24,
+   "where": "weapon-rifle/lib-r4_modern/body/r4_modern_1",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "personBody",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 33,
+   "inst": 0,
+   "minD": 27,
+   "where": "npc-p56/npc:p56/Armature/LOD2_body",
+   "side": 0,
+   "skinned": true
+  },
+  {
+   "mat": "MeshBasicMaterial",
+   "tech": [
+    "discard"
+   ],
+   "n": 7,
+   "inst": 0,
+   "minD": 33,
+   "where": "mixamorigRightArm/mixamorigRightForeArm/mixamorigRightHand/npcProp:phone",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "Boat Hull",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 3,
+   "inst": 8,
+   "minD": 40,
+   "where": "nicoHouse/nh_site/nh_dockFrame/keysDockBoats",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Hull Paint",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 1,
+   "minD": 41,
+   "where": "nicoHouse/nh_site/nh_dockFrame/keysDockBoats",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Metal",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 1,
+   "minD": 41,
+   "where": "nicoHouse/nh_site/nh_dockFrame/keysDockBoats",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Wood",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 1,
+   "minD": 41,
+   "where": "nicoHouse/nh_site/nh_dockFrame/keysDockBoats",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Plastic",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 1,
+   "minD": 41,
+   "where": "nicoHouse/nh_site/nh_dockFrame/keysDockBoats",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Green Light",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 1,
+   "minD": 41,
+   "where": "nicoHouse/nh_site/nh_dockFrame/keysDockBoats",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Red Light",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 1,
+   "minD": 41,
+   "where": "nicoHouse/nh_site/nh_dockFrame/keysDockBoats",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Glass",
+   "tech": [
+    "IGN-temporal",
+    "alphaTest0.5"
+   ],
+   "n": 2,
+   "inst": 1,
+   "minD": 41,
+   "where": "nicoHouse/nh_site/nh_dockFrame/keysDockBoats",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Lifebuoy",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 44,
+   "where": "nicoHouse/nh_site/nh_dockFrame",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "house:window",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 8,
+   "inst": 0,
+   "minD": 44,
+   "where": "houses/houses:spawn:1:house:window",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "pbr:shell_floor_01:2.6:0:0:0:::1.4:1:::",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 7,
+   "inst": 0,
+   "minD": 44,
+   "where": "houses/houses:spawn:1:pbr:shell_floor_01:2.6:0:0:0:::1.4:1:::",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "house:digits",
+   "tech": [
+    "IGN-temporal",
+    "alphaTest0.5"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 44,
+   "where": "houses/houses:near:house:digits",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "house:oil",
+   "tech": [
+    "IGN-temporal",
+    "blend",
+    "discard",
+    "polyOff-2/-4"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 44,
+   "where": "houses/houses:near:house:oil",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "house:chain",
+   "tech": [
+    "IGN-temporal",
+    "alphaTest0.4"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 44,
+   "where": "houses/houses:near:house:chain",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "MeshStandardMaterial",
+   "tech": [
+    "IGN-temporal",
+    "alphaTest0.02",
+    "blend",
+    "polyOff-3/-3"
+   ],
+   "n": 11,
+   "inst": 0,
+   "minD": 57,
+   "where": "cc21/decal",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "pbr:concrete_wall_008:1.4:0:0:0:::2.25:1::0.7:",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 6,
+   "inst": 0,
+   "minD": 59,
+   "where": "houses/houses:spawn:1:pbr:concrete_wall_008:1.4:0:0:0:::2.25:1::0.7:",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "house:shingle",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 6,
+   "inst": 0,
+   "minD": 59,
+   "where": "houses/houses:spawn:1:house:shingle",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "MeshPhysicalMaterial",
+   "tech": [
+    "IGN-temporal",
+    "blend",
+    "discard"
+   ],
+   "n": 4,
+   "inst": 0,
+   "minD": 62,
+   "where": "cc21/glass",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "first_aid_Part01",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 66,
+   "where": "prop-first_aid/Scene/body/first_aid",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "first_aid_Part02",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 66,
+   "where": "prop-first_aid/Scene/body/first_aid_1",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "bat3_dark_BaseballBat",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 77,
+   "where": "weapon-bat/lib-bat3_dark/body",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "PortSolanaOcean",
+   "tech": [
+    "blend+zw",
+    "polyOff2/6"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 78,
+   "where": "ocean",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "PortSolanaOcean:transmit",
+   "tech": [
+    "blend",
+    "polyOff2/6"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 78,
+   "where": "ocean/ocean:transmit",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "crow2_small_Head",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 85,
+   "where": "weapon-crowbar/lib-crow2_small/body/crow2_small",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "crow2_small_CrowbarShaft",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 85,
+   "where": "weapon-crowbar/lib-crow2_small/body/crow2_small_1",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "MeshStandardMaterial",
+   "tech": [
+    "IGN-temporal",
+    "blend",
+    "discard",
+    "polyOff-2/0"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 86,
+   "where": "weapon-grenade",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "house:breeze",
+   "tech": [
+    "IGN-temporal",
+    "alphaTest0.5"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 253,
+   "where": "houses/houses:tile:-5_25:1:house:breeze",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "ShaderMaterial",
+   "tech": [
+    "blend",
+    "discard",
+    "polyOff-2/-2"
+   ],
+   "n": 2,
+   "inst": 102,
+   "minD": 4911,
+   "where": "lamp-pools",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "ShaderMaterial",
+   "tech": [
+    "blend",
+    "discard",
+    "polyOff-4/-4"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 4911,
+   "where": "fx-decals",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "AirTower01MAT",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 1,
+   "minD": 4911,
+   "where": "miami-city/library-buildings/lib-control_tower",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "Jetway",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 5,
+   "minD": 4911,
+   "where": "miami-city/library-buildings/lib-jet_bridge",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "Material",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 9,
+   "minD": 4911,
+   "where": "miami-city/library-buildings/lib-jet_bridge",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "Glass",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 5,
+   "minD": 4911,
+   "where": "miami-city/library-buildings/lib-jet_bridge",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "airliner_far",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 4,
+   "minD": 4911,
+   "where": "miami-city/library-buildings/lib-airliner",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "strip_diner_far",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 1,
+   "minD": 4911,
+   "where": "miami-city/library-buildings/lib-strip_diner",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "gun_shop_far",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 1,
+   "minD": 4911,
+   "where": "miami-city/library-buildings/lib-gun_shop",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "M.beacon",
+   "tech": [
+    "discard"
+   ],
+   "n": 1,
+   "inst": 13,
+   "minD": 4911,
+   "where": "miami-city/miami-port",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "MeshStandardMaterial",
+   "tech": [
+    "IGN-temporal",
+    "A2C",
+    "alphaTest0.42"
+   ],
+   "n": 286,
+   "inst": 2304,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "tree-grate",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 10,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "86 86 1",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 28,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "Color E05",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 28,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "Material12 3",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 23,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "M.pool",
+   "tech": [
+    "blend",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 32,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "Color 009 1",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 22,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "Baja",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 22,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "Derrick Pager",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 22,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "Alumunium Seamed",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 22,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "Material11",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 22,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "Material10",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 22,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "Material9",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 22,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "Alumunium Seamed 4",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 22,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "sig-pole",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 18,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "sig-head",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 18,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "sig-lens-lens_r",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 18,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "sig-lens-lens_a",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 18,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "sig-lens-lens_g",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 18,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "Doors",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 3,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Door Details",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 3,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Main Body",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 3,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Body Details",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 3,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "MeshStandardMaterial",
+   "tech": [
+    "IGN-temporal",
+    "A2C",
+    "alphaTest0.5"
+   ],
+   "n": 99,
+   "inst": 2008,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Rail Short",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Bin Body",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 8,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "sand:fine",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "cover-valve",
+   "tech": [
+    "IGN-temporal",
+    "discard",
+    "polyOff-1/-2"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "cover-inlet",
+   "tech": [
+    "IGN-temporal",
+    "discard",
+    "polyOff-1/-2"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "cover-mh_sewer",
+   "tech": [
+    "IGN-temporal",
+    "discard",
+    "polyOff-1/-2"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Fire Hydrant",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "Fire Hydrant 2",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Body",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 2,
+   "inst": 6,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Can Red Cola Baked",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "MeshStandardMaterial",
+   "tech": [
+    "IGN-temporal",
+    "A2C",
+    "alphaTest0.38"
+   ],
+   "n": 7,
+   "inst": 152,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "cover-mh_pack",
+   "tech": [
+    "IGN-temporal",
+    "discard",
+    "polyOff-1/-2"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "cover-mh_storm",
+   "tech": [
+    "IGN-temporal",
+    "discard",
+    "polyOff-1/-2"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "Cup Cap",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Cup Sleeve Back",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Cup Sleeve",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Cup Base",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 0,
+   "minD": 4911,
+   "where": "miami-city",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "MeshLambertMaterial",
+   "tech": [
+    "IGN-temporal",
+    "blend",
+    "discard",
+    "polyOff-4/-4"
+   ],
+   "n": 1,
+   "inst": 420,
+   "minD": 4911,
+   "where": "",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "MeshBasicMaterial",
+   "tech": [
+    "blend",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 48,
+   "minD": 4911,
+   "where": "",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "speed-limit",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 6,
+   "inst": 932,
+   "minD": 4911,
+   "where": "reg-limit-25",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "groundGrass:green",
+   "tech": [
+    "IGN-temporal",
+    "A2C",
+    "alphaTest0.42"
+   ],
+   "n": 2,
+   "inst": 301,
+   "minD": 4911,
+   "where": "groundGrass/groundGrass:green",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "groundGrass:dry",
+   "tech": [
+    "IGN-temporal",
+    "A2C",
+    "alphaTest0.42"
+   ],
+   "n": 2,
+   "inst": 288,
+   "minD": 4911,
+   "where": "groundGrass/groundGrass:dry",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "Dock Diffuse",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 3,
+   "minD": 4911,
+   "where": "keysLots/keysLots:Dock Diffuse",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "DefaultMaterial",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 2,
+   "minD": 4911,
+   "where": "keysLots/keysLots:DefaultMaterial",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "keys:dockPile",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 43,
+   "minD": 4911,
+   "where": "keysLots/keysLots:piles",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "Mailbox Body",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 45,
+   "minD": 4911,
+   "where": "lot-props/lot-props:Mailbox Body",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "TrashCan(Grey)",
+   "tech": [
+    "IGN-temporal",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 74,
+   "minD": 4911,
+   "where": "lot-props/lot-props:TrashCan(Grey)",
+   "side": 2,
+   "skinned": false
+  },
+  {
+   "mat": "npcCrowd",
+   "tech": [
+    "IGN-temporal",
+    "bayer",
+    "discard"
+   ],
+   "n": 1,
+   "inst": 108,
+   "minD": 4911,
+   "where": "npc-crowd",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "npcCrowdBlob",
+   "tech": [
+    "blend",
+    "discard",
+    "polyOff-2/-2"
+   ],
+   "n": 1,
+   "inst": 108,
+   "minD": 4911,
+   "where": "npc-crowd-blobs",
+   "side": 0,
+   "skinned": false
+  },
+  {
+   "mat": "MeshStandardMaterial",
+   "tech": [
+    "IGN-temporal",
+    "blend",
+    "discard",
+    "polyOff-2/-4"
+   ],
+   "n": 1,
+   "inst": 130,
+   "minD": 4911,
+   "where": "vegCollars",
+   "side": 0,
+   "skinned": false
+  }
+ ],
+ "aniso": {
+  "max": 16,
+  "out": {
+   "aniso4": {
+    "n": 270,
+    "ex": [
+     "MeshStandardMaterial.map",
+     "MeshStandardMaterial.map",
+     "MeshStandardMaterial.map",
+     "MeshStandardMaterial.map",
+     "MeshStandardMaterial.map",
+     "MeshStandardMaterial.map"
+    ]
+   },
+   "aniso8": {
+    "n": 301,
+    "ex": [
+     "AirTower01MAT.map",
+     "AirTower01MAT.normalMap",
+     "AirTower01MAT.roughnessMap",
+     "Jetway.map",
+     "Jetway.normalMap",
+     "Jetway.roughnessMap"
+    ]
+   },
+   "aniso16": {
+    "n": 80,
+    "ex": [
+     "land-base.map",
+     "M.junction.map",
+     "M.junction.normalMap",
+     "M.junction.roughnessMap",
+     "M.wood.map",
+     "M.wood.normalMap"
+    ]
+   },
+   "aniso1": {
+    "n": 176,
+    "ex": [
+     "Sign Faces.normalMap",
+     "Sign Faces.roughnessMap",
+     "Sign Faces.normalMap",
+     "Sign Faces.roughnessMap",
+     "MeshStandardMaterial.normalMap",
+     "MeshStandardMaterial.normalMap"
+    ]
+   },
+   "aniso1 NOMIP minNearest": {
+    "n": 7,
+    "ex": [
+     "shops:rooms.map",
+     "MeshStandardMaterial.map",
+     "MeshStandardMaterial.map",
+     "MeshStandardMaterial.map",
+     "MeshStandardMaterial.map",
+     "house:shopGlass.map"
+    ]
+   }
+  }
+ },
+ "coplanarDeck": [
+  {
+   "a": "tile-near--5,24<miami-city",
+   "b": "tile-near--5,23<miami-city",
+   "axis": "y",
+   "gap": 0,
+   "po": [
+    "-2/-6",
+    "-2/-6"
+   ],
+   "at": [
+    -890.1,
+    0.1,
+    4893.4
+   ]
+  }
+ ],
+ "coplanarShot12": [
+  {
+   "a": "tile-near--6,17<miami-city",
+   "b": "tile-near--6,16<miami-city",
+   "axis": "y",
+   "gap": 0,
+   "po": [
+    "-2/-6",
+    "-2/-6"
+   ],
+   "at": [
+    -1112.6,
+    0.1,
+    3495.6
+   ]
+  },
+  {
+   "a": "Mesh",
+   "b": "Mesh",
+   "axis": "y",
+   "gap": 0,
+   "po": [
+    "",
+    ""
+   ],
+   "at": [
+    -1120.1,
+    0,
+    3421.2
+   ]
+  }
+ ]
+}

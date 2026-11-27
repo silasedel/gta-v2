@@ -1,0 +1,100 @@
+{
+  "set": "bld_after",
+  "when": "2026-11-17T03:56:59.535Z",
+  "shots": {
+    "dt_st": {
+      "avgMs": 40.91,
+      "p95Ms": 51,
+      "fps": 24.4,
+      "calls": 573,
+      "tris": 4834504,
+      "pr": 1,
+      "pos": [
+        400.9,
+        0.1,
+        -142.9
+      ]
+    },
+    "brick_st": {
+      "avgMs": 60.59,
+      "p95Ms": 95.4,
+      "fps": 16.5,
+      "calls": 324,
+      "tris": 4219353,
+      "pr": 1,
+      "pos": [
+        4.3,
+        0.1,
+        1736.1
+      ]
+    },
+    "beach_st": {
+      "avgMs": 43,
+      "p95Ms": 58.1,
+      "fps": 23.3,
+      "calls": 534,
+      "tris": 4198790,
+      "pr": 1,
+      "pos": [
+        2330.9,
+        0.1,
+        -683.2
+      ]
+    },
+    "clew_st": {
+      "avgMs": 44.52,
+      "p95Ms": 63.1,
+      "fps": 22.5,
+      "calls": 575,
+      "tris": 4366783,
+      "pr": 1,
+      "pos": [
+        -1538.7,
+        0.1,
+        -2812.3
+      ]
+    },
+    "port_st": {
+      "avgMs": 30.45,
+      "p95Ms": 39.9,
+      "fps": 32.8,
+      "calls": 264,
+      "tris": 2698380,
+      "pr": 1,
+      "pos": [
+        1581.2,
+        0.1,
+        769.1
+      ]
+    },
+    "beach_stn": {
+      "avgMs": 48.63,
+      "p95Ms": 71.8,
+      "fps": 20.6,
+      "calls": 528,
+      "tris": 4154430,
+      "pr": 1,
+      "pos": [
+        2331.4,
+        0.1,
+        -682.9
+      ]
+    },
+    "casino_air": {
+      "avgMs": 60.3,
+      "p95Ms": 71.8,
+      "fps": 16.6,
+      "calls": 947,
+      "tris": 3876998,
+      "pr": 1,
+      "pos": [
+        2331.4,
+        0.1,
+        -682.9
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "set": "r2d",
+  "when": "2026-11-17T19:16:50.801Z",
+  "shots": {
+    "shot12_corner_a": {
+      "cam": {
+        "eye": [
+          -1092.3,
+          6.7,
+          3427.2
+        ],
+        "look": [
+          -1103.6,
+          0,
+          3438.5
+        ],
+        "edge": {
+          "node": 2078,
+          "x": -1103.6000000000001,
+          "z": 3438.5
+        }
+      },
+      "ms": 68.4
+    },
+    "shot12_corner_b": {
+      "cam": {
+        "eye": [
+          -1114.9,
+          6.5,
+          3427.2
+        ],
+        "look": [
+          -1103.6,
+          0,
+          3438.5
+        ],
+        "edge": {
+          "node": 2078,
+          "x": -1103.6000000000001,
+          "z": 3438.5
+        }
+      },
+      "ms": 53.5
+    },
+    "shot12_corner_c": {
+      "cam": {
+        "eye": [
+          -1120.2,
+          6.7,
+          3509
+        ],
+        "look": [
+          -1109.6,
+          0,
+          3498.4
+        ],
+        "edge": {
+          "node": 2089,
+          "x": -1109.6000000000001,
+          "z": 3498.4
+        }
+      },
+      "ms": 85.2
+    },
+    "shot14_arrows": {
+      "cam": {
+        "eye": [
+          -1113.3,
+          7,
+          3543
+        ],
+        "look": [
+          -1109.6,
+          0,
+          3498.4
+        ],
+        "edge": {
+          "id": 3145,
+          "name": "State Road 916",
+          "kind": "trunk"
+        }
+      },
+      "ms": 73.4
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico",
+    "ERR [vehicles] failed ReferenceError: Cannot access 'noPark' before initialization\n    at parkChecked (http://127.0.0.1:5200/src/vehicles/vehicles.js?t=1794941914324:1357:22)\n    at createVehicles (http://127.0.0.1:5200/src/vehicles/vehicles.js?t=1794941914324:1336:49)\n    at async safe (http://127.0.0.1:5200/src/main.js:54:16)\n    at async boot (http://127.0.0.1:5200/src/main.js:135:19)",
+    "LOG Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://127.0.0.1:5200/src/world/setpieces/nicoHouse/parts/05_site.js?t=1794940635913",
+    "ERR [v2:./world/setpieces/nicoHouse/nicoHouse.v2.js] failed TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5200/src/world/setpieces/nicoHouse/nicoHouse.v2.js?t=1794940635913"
+  ]
+}

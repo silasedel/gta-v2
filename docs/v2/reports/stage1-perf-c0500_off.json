@@ -1,0 +1,354 @@
+{
+ "set": "c0500_off",
+ "when": "2026-11-17T13:10:00.544Z",
+ "places": {
+  "downtown": {
+   "base": {
+    "med": 58.4,
+    "p95": 152.9,
+    "avg": 66.65,
+    "renderMs": 24.2,
+    "shadowMs": 0.83,
+    "gpuMs": 59.28,
+    "work": 58.79,
+    "calls": 931,
+    "progSw": 603,
+    "sys": {
+     "render": 24.78,
+     "upd:anon#2": 13.46,
+     "world.step": 6.74,
+     "fixed:vehiclesFixed": 3.17,
+     "peds": 1.87,
+     "audio": 0.95,
+     "upd:update": 0.79,
+     "upd:anon#17": 0.75,
+     "hud": 0.59,
+     "upd:unstuckTick": 0.54,
+     "interiors": 0.54,
+     "upd:groundMaskTick": 0.53,
+     "fixed:playerFixed": 0.5,
+     "fixed:ragdollFixed": 0.21
+    },
+    "q": "high",
+    "tris": 9733910,
+    "pending": 150
+   }
+  }
+ },
+ "drive": {
+  "frames": 201,
+  "med": 56.3,
+  "p95": 315.7,
+  "p99": 941.9,
+  "max": 1031.5,
+  "over25": 201,
+  "over50": 127,
+  "avg": 111.42,
+  "spikes": [
+   {
+    "t": 91.5,
+    "gap": 7700,
+    "work": 59,
+    "top": [
+     "render 21.3",
+     "world.step 11.7",
+     "fixed:vehiclesFixed 4.8",
+     "upd:anon#17 4.0",
+     "upd:groundMaskTick 2.9",
+     "peds 2.4"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 7,
+    "calls": 503
+   },
+   {
+    "t": 93.6,
+    "gap": 1000,
+    "work": 48,
+    "top": [
+     "render 20.2",
+     "world.step 7.0",
+     "upd:anon#2 4.7",
+     "upd:anon#17 3.4",
+     "fixed:vehiclesFixed 2.1"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 596
+   },
+   {
+    "t": 97.6,
+    "gap": 933,
+    "work": 63,
+    "top": [
+     "render 24.1",
+     "world.step 11.2",
+     "upd:anon#2 5.4",
+     "fixed:vehiclesFixed 4.1",
+     "upd:update 3.3",
+     "upd:anon#17 2.6"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 605
+   },
+   {
+    "t": 93.7,
+    "gap": 683,
+    "work": 281,
+    "top": [
+     "upd:anon#2 237.5",
+     "render 21.8",
+     "world.step 7.3",
+     "upd:anon#17 3.2",
+     "upd:groundMaskTick 2.2"
+    ],
+    "newPrograms": 0,
+    "newTextures": 1,
+    "newGeometries": 1,
+    "calls": 584
+   },
+   {
+    "t": 93.5,
+    "gap": 567,
+    "work": 1001,
+    "top": [
+     "render 969.5",
+     "world.step 11.3",
+     "upd:anon#2 4.2",
+     "upd:anon#17 3.6",
+     "fixed:vehiclesFixed 2.7"
+    ],
+    "newPrograms": 0,
+    "newTextures": 2,
+    "newGeometries": 25,
+    "calls": 589
+   },
+   {
+    "t": 101.2,
+    "gap": 567,
+    "work": 379,
+    "top": [
+     "render 350.2",
+     "world.step 9.5",
+     "fixed:vehiclesFixed 3.5",
+     "upd:anon#2 3.4"
+    ],
+    "newPrograms": 0,
+    "newTextures": 1,
+    "newGeometries": 12,
+    "calls": 704
+   },
+   {
+    "t": 91.7,
+    "gap": 383,
+    "work": 59,
+    "top": [
+     "render 18.1",
+     "world.step 10.4",
+     "upd:anon#17 7.6",
+     "upd:update 4.6",
+     "upd:anon#2 4.2",
+     "fixed:vehiclesFixed 4.1"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 501
+   },
+   {
+    "t": 99.9,
+    "gap": 383,
+    "work": 139,
+    "top": [
+     "render 106.3",
+     "world.step 7.0",
+     "upd:anon#17 4.1",
+     "upd:anon#2 3.8",
+     "fixed:vehiclesFixed 3.0",
+     "upd:unstuckTick 2.4"
+    ],
+    "newPrograms": 0,
+    "newTextures": 9,
+    "newGeometries": 35,
+    "calls": 618
+   },
+   {
+    "t": 101.3,
+    "gap": 383,
+    "work": 52,
+    "top": [
+     "render 22.8",
+     "world.step 9.0",
+     "upd:anon#2 3.4",
+     "fixed:vehiclesFixed 3.3",
+     "upd:anon#17 3.3"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 547
+   },
+   {
+    "t": 100,
+    "gap": 333,
+    "work": 51,
+    "top": [
+     "render 22.2",
+     "world.step 7.4",
+     "upd:anon#2 4.7",
+     "upd:anon#17 3.9",
+     "fixed:vehiclesFixed 3.3"
+    ],
+    "newPrograms": 0,
+    "newTextures": 3,
+    "newGeometries": 7,
+    "calls": 757
+   },
+   {
+    "t": 100.9,
+    "gap": 317,
+    "work": 157,
+    "top": [
+     "upd:anon#2 114.6",
+     "render 17.8",
+     "world.step 9.8",
+     "fixed:vehiclesFixed 3.9",
+     "upd:anon#17 2.4"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 614
+   },
+   {
+    "t": 100.2,
+    "gap": 300,
+    "work": 61,
+    "top": [
+     "render 26.3",
+     "world.step 9.0",
+     "upd:anon#17 4.0",
+     "upd:anon#2 3.8",
+     "fixed:vehiclesFixed 3.5",
+     "upd:groundMaskTick 2.4"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 686
+   }
+  ],
+  "longTasks": [
+   {
+    "t": 307.2,
+    "ms": 563,
+    "src": "unknown"
+   },
+   {
+    "t": 307.8,
+    "ms": 379,
+    "src": "unknown"
+   },
+   {
+    "t": 306.5,
+    "ms": 315,
+    "src": "unknown"
+   },
+   {
+    "t": 304.6,
+    "ms": 257,
+    "src": "unknown"
+   },
+   {
+    "t": 308.8,
+    "ms": 210,
+    "src": "unknown"
+   },
+   {
+    "t": 311.9,
+    "ms": 203,
+    "src": "unknown"
+   },
+   {
+    "t": 311.3,
+    "ms": 191,
+    "src": "unknown"
+   },
+   {
+    "t": 307,
+    "ms": 171,
+    "src": "unknown"
+   }
+  ],
+  "upd": [
+   "function groundMaskTick(dt) { _inst.update(dt, globalThis.game); }",
+   "function tick() {\n    const now = performance.now();\n    const ms = now - lastNow;\n    lastNow = now;\n    if (!autoRun || !game.ready || game.ui?.paused || docu",
+   "function housesTick(dt) {\n    try {\n      const h = game.timeOfDay ?? 12; hk.uNight.value = h >= 19.2 || h < 5.4 ? 1 : h > 17.8 ? (h - 17.8) / 1.4 : h < 6.6 ? ("
+  ],
+  "newPrograms": [
+   " | depth,VEG_MIRROR,,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,fa",
+   " | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,uv,fal",
+   "Material | physical,STANDARD,,highp,srgb,306,256,uv,false,false,false,false,uv,false,false,uv,uv,fals",
+   "Material | physical,STANDARD,,highp,srgb,306,256,uv,false,false,false,false,uv,false,false,uv,uv,fals",
+   "Material | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,uv,",
+   "Material | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,uv,",
+   "Window Glass | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,",
+   "Misc | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,uv,",
+   " | physical,STANDARD,,highp,srgb-linear,306,256,false,false,false,false,false,false,false,fal",
+   "Window Glass | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,",
+   "Misc | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,uv,",
+   " | physical,STANDARD,,highp,srgb-linear,306,256,false,false,false,false,false,false,false,fal",
+   " | depth,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,fa",
+   " | depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false",
+   "Air Conditioning | physical,STANDARD,,highp,srgb-linear,306,256,false,false,false,false,false,false,false,fal",
+   "GunStoresign | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,fal",
+   "Air Conditioning | physical,STANDARD,,highp,srgb-linear,306,256,false,false,false,false,false,false,false,fal",
+   "EletricBox | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,uv,",
+   "Windows | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,uv,",
+   "GunStoresign | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,fal"
+  ],
+  "syncCompiles": [
+   "?",
+   "?",
+   "house:digits",
+   "?",
+   "house:oil",
+   "house:bulb",
+   "house:shopGlass",
+   "house:shingle",
+   "pbr:coral_stone_wall:1.2:0:0:0:::1.6:1",
+   "?",
+   "?",
+   "house:shingle",
+   "?",
+   "unspecified",
+   "?",
+   "?",
+   "?",
+   "?",
+   "npcProp",
+   "npcBody",
+   "Portable Cabin",
+   "?",
+   "?",
+   "?",
+   "Material",
+   "Material",
+   "?",
+   "?"
+  ],
+  "precompile": {
+   "queued": 0,
+   "compiled": 0,
+   "ms": 0,
+   "errors": 0
+  },
+  "tiles": 384
+ },
+ "errors": [],
+ "shaderErrors": []
+}

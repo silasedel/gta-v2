@@ -1,0 +1,49 @@
+{
+ "when": "2026-11-22T00:31:39.226Z",
+ "args": {
+  "missions": "story2.hardware",
+  "shots": true,
+  "tag": "qa22g",
+  "max": "420"
+ },
+ "missions": {
+  "story2.hardware": {
+   "steps": [
+    "call",
+    "drive",
+    "inside",
+    "counter",
+    "deal",
+    "leave",
+    "ambush",
+    "fight"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "lou"
+   ],
+   "start": 72562,
+   "seconds": 81,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.call_a.png",
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.call_b.png",
+  "docs/v2/shots/missions_nov20/hardware/01_drive.png",
+  "docs/v2/shots/missions_nov20/hardware/02_inside.png",
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.counter_a.png",
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.counter_b.png",
+  "docs/v2/shots/missions_nov20/hardware/04_deal.png",
+  "docs/v2/shots/missions_nov20/hardware/05_leave.png",
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.ambush_a.png",
+  "docs/v2/shots/missions_nov20/hardware/s2.hardware.ambush_b.png",
+  "docs/v2/shots/missions_nov20/hardware/07_fight.png"
+ ],
+ "ok": true,
+ "forced": [],
+ "seconds": 156
+}

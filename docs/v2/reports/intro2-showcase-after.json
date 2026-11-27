@@ -1,0 +1,133 @@
+{
+ "tag": "after",
+ "missions": {
+  "intro2.opening": {
+   "state": {
+    "m": "intro2.opening",
+    "step": "meet",
+    "cs": null,
+    "t": null
+   },
+   "perf": {
+    "fps": 15.4,
+    "p90ms": 133.4,
+    "maxms": 216.6,
+    "over33": 73,
+    "frames": 78,
+    "floor30": 3,
+    "calls": 920,
+    "tris": 10336614
+   },
+   "shot": "docs/v2/shots/showcase_nov24/intro/after_opening.jpg",
+   "cell": "docs/v2/shots/showcase_nov24/intro/after_opening_cell.jpg",
+   "cellPerf": {
+    "fps": 51.7,
+    "p90ms": 33.3,
+    "maxms": 83.4,
+    "over33": 16,
+    "frames": 156,
+    "floor30": 3,
+    "calls": 106,
+    "tris": 583128
+   }
+  },
+  "intro2.prisonCell": {
+   "state": {
+    "m": null,
+    "step": null,
+    "cs": null,
+    "t": null
+   },
+   "perf": {
+    "fps": 58.6,
+    "p90ms": 16.7,
+    "maxms": 50,
+    "over33": 5,
+    "frames": 293,
+    "floor30": 0,
+    "calls": 153,
+    "tris": 812548
+   },
+   "shot": "docs/v2/shots/showcase_nov24/intro/after_prisonCell.jpg"
+  },
+  "intro2.prisonWalk": {
+   "state": {
+    "m": "intro2.prisonWalk",
+    "step": "follow",
+    "cs": null,
+    "t": null
+   },
+   "perf": {
+    "fps": 50.2,
+    "p90ms": 33.3,
+    "maxms": 216.7,
+    "over33": 32,
+    "frames": 252,
+    "floor30": 0,
+    "calls": 353,
+    "tris": 1918192
+   },
+   "shot": "docs/v2/shots/showcase_nov24/intro/after_prisonWalk.jpg"
+  },
+  "intro2.counselor1": {
+   "state": {
+    "m": "intro2.counselor1",
+    "step": "interview",
+    "cs": "counselor1.interview",
+    "t": 2.4
+   },
+   "perf": {
+    "fps": 60.2,
+    "p90ms": 16.7,
+    "maxms": 16.8,
+    "over33": 0,
+    "frames": 301,
+    "floor30": 2,
+    "calls": 139,
+    "tris": 1119871
+   },
+   "shot": "docs/v2/shots/showcase_nov24/intro/after_counselor1.jpg"
+  },
+  "intro2.robbery": {
+   "state": {
+    "m": null,
+    "step": null,
+    "cs": null,
+    "t": null
+   },
+   "perf": {
+    "fps": 29.1,
+    "p90ms": 50,
+    "maxms": 50.1,
+    "over33": 125,
+    "frames": 146,
+    "floor30": 3,
+    "calls": 496,
+    "tris": 5723157
+   },
+   "shot": "docs/v2/shots/showcase_nov24/intro/after_robbery.jpg"
+  },
+  "intro2.escape": {
+   "state": {
+    "m": "intro2.escape",
+    "step": "alley",
+    "cs": null,
+    "t": null
+   },
+   "perf": {
+    "fps": 18,
+    "p90ms": 66.7,
+    "maxms": 233.4,
+    "over33": 90,
+    "frames": 91,
+    "floor30": 3,
+    "calls": 616,
+    "tris": 4440142
+   },
+   "shot": "docs/v2/shots/showcase_nov24/intro/after_escape.jpg",
+   "radio": null,
+   "radioShot": "docs/v2/shots/showcase_nov24/intro/after_escape_radio.jpg"
+  }
+ },
+ "errors": []
+}

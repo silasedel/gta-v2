@@ -1,0 +1,33 @@
+{
+  "set": "r4h12",
+  "when": "2026-11-18T17:58:40.308Z",
+  "shots": {
+    "s10_side": {
+      "avgMs": 26.89,
+      "p95Ms": 33.5,
+      "calls": 897,
+      "tris": 7070355
+    },
+    "s02_low": {
+      "avgMs": 26.48,
+      "p95Ms": 32.3,
+      "calls": 970,
+      "tris": 9818091
+    },
+    "s07_kitchen": {
+      "avgMs": 25.33,
+      "p95Ms": 31.5,
+      "calls": 937,
+      "tris": 8476033
+    },
+    "s06_living": {
+      "avgMs": 33.4,
+      "p95Ms": 42.6,
+      "calls": 1324,
+      "tris": 10509246
+    }
+  },
+  "errors": [
+    "ERR [nicoHouse] part \"r4_70_interior\" failed ReferenceError: Cannot access 'Fr' before initialization\n    at Object.build (http://127.0.0.1:5200/src/world/setpieces/nicoHouse/parts/r4_70_interior.js?t=1795024702767:203:142)\n    at buildNicoHouse (http://127.0.0.1:5200/src/world/setpieces/nicoHouse/index.js?t=1795024702767:35:19)\n    at async Module.initV2 (http://127.0.0.1:5200/src/world/setpieces/nicoHouse/nicoHouse.v2.js?t=1795024702767:87:17)\n    at async boot (http://127.0.0.1:5200/src/main.js:8"
+  ]
+}

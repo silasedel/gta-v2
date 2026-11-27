@@ -1,13 +1,13 @@
 {
  "set": "after",
- "when": "2026-11-19T04:30:27.032Z",
+ "when": "2026-11-19T05:17:19.418Z",
  "build": "b20261118-141555",
  "global": {
   "counts": {
    "roadOnWater": 1,
-   "deckStep": 23,
-   "deckDangling": 11,
-   "deckLow": 6,
+   "deckDangling": 9,
+   "deckLow": 10,
+   "deckStep": 5,
    "bldWater": 1
   },
   "findings": [
@@ -23,17 +23,6 @@
     "elevTag": false
    },
    {
-    "cls": "deckStep",
-    "x": -2165.3,
-    "z": -3972.7,
-    "y": 0.37,
-    "grade": 14.86,
-    "kink": -0.39,
-    "chain": 14,
-    "name": "Immokalee Rd",
-    "kind": "tertiary"
-   },
-   {
     "cls": "deckDangling",
     "x": -3806,
     "z": -3674,
@@ -44,21 +33,10 @@
    },
    {
     "cls": "deckLow",
-    "x": 378.36,
-    "z": -3075.69,
-    "len": 8,
+    "x": 381.48,
+    "z": -3079.54,
+    "len": 18,
     "minY": 0,
-    "chain": 33,
-    "name": "NE 30th St",
-    "kind": "primary"
-   },
-   {
-    "cls": "deckStep",
-    "x": 385.23,
-    "z": -3084.15,
-    "y": 1.96,
-    "grade": -11.33,
-    "kink": -3.33,
     "chain": 33,
     "name": "NE 30th St",
     "kind": "primary"
@@ -73,97 +51,44 @@
     "kind": "primary"
    },
    {
-    "cls": "deckStep",
-    "x": 1034.8,
-    "z": -2274.8,
-    "y": 1.99,
-    "grade": -10.02,
-    "kink": -3.1,
-    "chain": 60,
-    "name": "County Road 833",
-    "kind": "tertiary"
-   },
-   {
-    "cls": "deckDangling",
-    "x": -1870,
-    "z": -2244,
-    "y": 5.5,
+    "cls": "deckLow",
+    "x": -1864.22,
+    "z": -2242.6,
+    "len": 14,
+    "minY": 0,
     "chain": 63,
     "name": "Corkscrew Rd",
     "kind": "tertiary"
    },
    {
     "cls": "deckLow",
-    "x": 838.52,
-    "z": -1868.59,
-    "len": 6,
-    "minY": 0.18,
-    "chain": 78,
-    "name": "Airboat Rd",
-    "kind": "secondary"
-   },
-   {
-    "cls": "deckStep",
-    "x": 838.76,
-    "z": -1872.64,
-    "y": 0,
-    "grade": 8.98,
-    "kink": 8.92,
-    "chain": 78,
-    "name": "Airboat Rd",
-    "kind": "secondary"
-   },
-   {
-    "cls": "deckDangling",
-    "x": 836,
-    "z": -1826,
-    "y": 2.22,
+    "x": 838.22,
+    "z": -1863.52,
+    "len": 16,
+    "minY": 0.06,
     "chain": 78,
     "name": "Airboat Rd",
     "kind": "secondary"
    },
    {
     "cls": "deckLow",
-    "x": 342.11,
-    "z": -1428.04,
-    "len": 8,
+    "x": 836.48,
+    "z": -1834.11,
+    "len": 18,
+    "minY": 0,
+    "chain": 78,
+    "name": "Airboat Rd",
+    "kind": "secondary"
+   },
+   {
+    "cls": "deckLow",
+    "x": 337.29,
+    "z": -1429.55,
+    "len": 18,
     "minY": 0,
     "chain": 85,
     "name": "State Road 935",
     "kind": "trunk"
-   },
-   {
-    "cls": "deckStep",
-    "x": 331.51,
-    "z": -1431.37,
-    "y": 1.97,
-    "grade": -10.85,
-    "kink": -3.4,
-    "chain": 85,
-    "name": "State Road 935",
-    "kind": "trunk"
-   },
-   {
-    "cls": "deckStep",
-    "x": 1937.76,
-    "z": -1619.4,
-    "y": 0.19,
-    "grade": 9.25,
-    "kink": -0.06,
-    "chain": 86,
-    "name": "Josie Billie Hwy",
-    "kind": "secondary"
-   },
-   {
-    "cls": "deckStep",
-    "x": -2340.9,
-    "z": -1530.57,
-    "y": 0.5,
-    "grade": 9.94,
-    "kink": 1.12,
-    "chain": 89,
-    "name": "Josie Billie Hwy",
-    "kind": "tertiary"
    },
    {
     "cls": "deckDangling",
@@ -179,7 +104,7 @@
     "x": 2234.98,
     "z": -1421.34,
     "y": 4.98,
-    "grade": -13.85,
+    "grade": -13.84,
     "kink": 0.03,
     "chain": 99,
     "name": "27th St",
@@ -189,23 +114,12 @@
     "cls": "deckStep",
     "x": 2217.26,
     "z": -1407.37,
-    "y": 2.02,
-    "grade": -11.6,
+    "y": 2.01,
+    "grade": -11.59,
     "kink": 0.38,
     "chain": 99,
     "name": "27th St",
     "kind": "secondary"
-   },
-   {
-    "cls": "deckStep",
-    "x": 2269.73,
-    "z": -1320.25,
-    "y": 2.02,
-    "grade": -9.65,
-    "kink": -2.57,
-    "chain": 100,
-    "name": "Collins Ave",
-    "kind": "primary"
    },
    {
     "cls": "deckDangling",
@@ -217,69 +131,24 @@
     "kind": "tertiary"
    },
    {
-    "cls": "deckStep",
-    "x": 122.08,
-    "z": -1208.3,
-    "y": 0.33,
-    "grade": 15.95,
-    "kink": -0.18,
+    "cls": "deckLow",
+    "x": 125.32,
+    "z": -1203.2,
+    "len": 10,
+    "minY": 0.29,
     "chain": 113,
     "name": "NW 2nd Ave",
     "kind": "primary"
    },
    {
-    "cls": "deckStep",
-    "x": 2364.02,
-    "z": -956.02,
-    "y": 0.22,
-    "grade": 9.86,
-    "kink": 2.55,
-    "chain": 118,
-    "name": "Collins Ave",
-    "kind": "primary"
-   },
-   {
     "cls": "deckLow",
-    "x": -150.84,
-    "z": -771.69,
-    "len": 20,
+    "x": -149.22,
+    "z": -776.08,
+    "len": 30,
     "minY": 0,
     "chain": 124,
     "name": "NW 6th St",
     "kind": "tertiary"
-   },
-   {
-    "cls": "deckStep",
-    "x": -144.64,
-    "z": -786.34,
-    "y": 1.95,
-    "grade": -11.25,
-    "kink": -3.28,
-    "chain": 124,
-    "name": "NW 6th St",
-    "kind": "tertiary"
-   },
-   {
-    "cls": "deckStep",
-    "x": 1364.21,
-    "z": -621.46,
-    "y": 1.84,
-    "grade": -9.54,
-    "kink": -0.9,
-    "chain": 131,
-    "name": "Canal Rd",
-    "kind": "tertiary"
-   },
-   {
-    "cls": "deckStep",
-    "x": -915.18,
-    "z": -471.26,
-    "y": 0.12,
-    "grade": 10.58,
-    "kink": 4.56,
-    "chain": 140,
-    "name": "NW 4th St",
-    "kind": "trunk"
    },
    {
     "cls": "deckStep",
@@ -334,21 +203,10 @@
    },
    {
     "cls": "deckLow",
-    "x": 1831.97,
-    "z": 275.25,
-    "len": 12,
+    "x": 1826.96,
+    "z": 275.73,
+    "len": 22,
     "minY": 0,
-    "chain": 202,
-    "name": "Dock St",
-    "kind": "tertiary"
-   },
-   {
-    "cls": "deckStep",
-    "x": 1832.97,
-    "z": 275.18,
-    "y": 0,
-    "grade": 8.97,
-    "kink": 8.91,
     "chain": 202,
     "name": "Dock St",
     "kind": "tertiary"
@@ -357,7 +215,7 @@
     "cls": "deckDangling",
     "x": 1881,
     "z": 374,
-    "y": 5.22,
+    "y": 5.23,
     "chain": 202,
     "name": "Dock St",
     "kind": "tertiary"
@@ -372,66 +230,32 @@
     "kind": "tertiary"
    },
    {
-    "cls": "deckStep",
-    "x": 57.77,
-    "z": 874.42,
-    "y": 0,
-    "grade": 7.14,
-    "kink": 7.09,
+    "cls": "deckLow",
+    "x": 51.47,
+    "z": 885.83,
+    "len": 8,
+    "minY": 0.47,
     "chain": 218,
     "name": "State Road 970",
     "kind": "trunk"
    },
    {
-    "cls": "deckStep",
-    "x": 440.26,
-    "z": 1244.83,
-    "y": 0.44,
-    "grade": 9.44,
-    "kink": 1.13,
-    "chain": 231,
-    "name": "Miami Ave",
-    "kind": "secondary"
-   },
-   {
     "cls": "deckDangling",
     "x": 2200,
     "z": 1375,
-    "y": 2.22,
+    "y": 1.82,
     "chain": 237,
     "name": "Main St",
     "kind": "residential"
    },
    {
     "cls": "deckLow",
-    "x": -791.45,
-    "z": 2389.35,
-    "len": 20,
+    "x": -795.21,
+    "z": 2392.7,
+    "len": 30,
     "minY": 0,
     "chain": 253,
     "name": "Bay St",
-    "kind": "residential"
-   },
-   {
-    "cls": "deckStep",
-    "x": -793.73,
-    "z": 2391.33,
-    "y": 0,
-    "grade": 8.98,
-    "kink": 8.92,
-    "chain": 253,
-    "name": "Bay St",
-    "kind": "residential"
-   },
-   {
-    "cls": "deckStep",
-    "x": -773.12,
-    "z": 2394.76,
-    "y": 0.23,
-    "grade": 9.82,
-    "kink": 2.47,
-    "chain": 254,
-    "name": "SW 10th Ave",
     "kind": "residential"
    },
    {
@@ -453,11 +277,11 @@
    "zone": "residential",
    "r": 110,
    "counts": {
-    "floatProp": 73,
-    "propInBld": 9,
-    "carLane": 4,
-    "carBush": 4,
-    "groundSeam": 6
+    "floatProp": 77,
+    "propInBld": 7,
+    "carLane": 6,
+    "carBush": 3,
+    "groundSeam": 2
    },
    "findings": [
     {
@@ -660,6 +484,42 @@
     },
     {
      "cls": "floatProp",
+     "x": -930.63,
+     "y": -0.06,
+     "z": 5172.38,
+     "dy": -0.711,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (houses)"
+    },
+    {
+     "cls": "floatProp",
+     "x": -928.42,
+     "y": -0.06,
+     "z": 5172.65,
+     "dy": -0.71,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (houses)"
+    },
+    {
+     "cls": "floatProp",
+     "x": -927.37,
+     "y": -0.06,
+     "z": 5172.84,
+     "dy": -0.711,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (houses)"
+    },
+    {
+     "cls": "floatProp",
+     "x": -924.64,
+     "y": -0.05,
+     "z": 5173.2,
+     "dy": -0.699,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (houses)"
+    },
+    {
+     "cls": "floatProp",
      "x": -950.51,
      "y": -0.06,
      "z": 5208.75,
@@ -678,10 +538,19 @@
     },
     {
      "cls": "floatProp",
-     "x": -1020.41,
-     "y": -0.02,
-     "z": 5193.66,
-     "dy": -1.97,
+     "x": -933.49,
+     "y": -0.06,
+     "z": 5197.72,
+     "dy": -0.381,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (houses)"
+    },
+    {
+     "cls": "floatProp",
+     "x": -1024.99,
+     "y": -0.34,
+     "z": 5196.74,
+     "dy": -1.961,
      "kind": "vegTree",
      "src": "vegetation field liveoak (scene)"
     },
@@ -714,6 +583,33 @@
     },
     {
      "cls": "floatProp",
+     "x": -964.86,
+     "y": -0.06,
+     "z": 5206.05,
+     "dy": -2,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (scene)"
+    },
+    {
+     "cls": "floatProp",
+     "x": -972.23,
+     "y": -0.05,
+     "z": 5215.42,
+     "dy": -0.812,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (scene)"
+    },
+    {
+     "cls": "floatProp",
+     "x": -933.23,
+     "y": -0.06,
+     "z": 5164.59,
+     "dy": -0.51,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (scene)"
+    },
+    {
+     "cls": "floatProp",
      "x": -1013.7,
      "y": -0.07,
      "z": 5220.84,
@@ -723,10 +619,19 @@
     },
     {
      "cls": "floatProp",
-     "x": -995.13,
-     "y": -0.08,
-     "z": 5174.95,
-     "dy": -0.774,
+     "x": -986.19,
+     "y": -0.07,
+     "z": 5176.46,
+     "dy": -0.885,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (scene)"
+    },
+    {
+     "cls": "floatProp",
+     "x": -985.49,
+     "y": -0.07,
+     "z": 5178.01,
+     "dy": -0.888,
      "kind": "vegShrub",
      "src": "vegetation field hibiscus (scene)"
     },
@@ -735,25 +640,7 @@
      "x": -992.61,
      "y": -0.08,
      "z": 5175.91,
-     "dy": -0.817,
-     "kind": "vegShrub",
-     "src": "vegetation field hibiscus (scene)"
-    },
-    {
-     "cls": "floatProp",
-     "x": -988.82,
-     "y": -0.09,
-     "z": 5177.34,
-     "dy": -0.885,
-     "kind": "vegShrub",
-     "src": "vegetation field hibiscus (scene)"
-    },
-    {
-     "cls": "floatProp",
-     "x": -986.29,
-     "y": -0.09,
-     "z": 5178.3,
-     "dy": -0.887,
+     "dy": -0.821,
      "kind": "vegShrub",
      "src": "vegetation field hibiscus (scene)"
     },
@@ -771,7 +658,7 @@
      "x": -969.82,
      "y": -0.08,
      "z": 5213.58,
-     "dy": -1.104,
+     "dy": -1.043,
      "kind": "vegShrub",
      "src": "vegetation field hibiscus (scene)"
     },
@@ -780,7 +667,7 @@
      "x": -969.89,
      "y": -0.09,
      "z": 5213.26,
-     "dy": -1.796,
+     "dy": -1.749,
      "kind": "vegShrub",
      "src": "vegetation field hibiscus (scene)"
     },
@@ -858,123 +745,6 @@
     },
     {
      "cls": "floatProp",
-     "x": -991.34,
-     "y": -0.09,
-     "z": 5176.38,
-     "dy": -0.647,
-     "kind": "vegShrub",
-     "src": "vegetation field hibiscus (scene)"
-    },
-    {
-     "cls": "floatProp",
-     "x": -981.71,
-     "y": -0.09,
-     "z": 5224.02,
-     "dy": -0.919,
-     "kind": "vegShrub",
-     "src": "vegetation field hibiscus (scene)"
-    },
-    {
-     "cls": "floatProp",
-     "x": -962.82,
-     "y": -0.08,
-     "z": 5203.59,
-     "dy": -2,
-     "kind": "vegShrub",
-     "src": "vegetation field hibiscus (scene)"
-    },
-    {
-     "cls": "floatProp",
-     "x": -982.1,
-     "y": -0.08,
-     "z": 5225.31,
-     "dy": -1.956,
-     "kind": "vegShrub",
-     "src": "vegetation field hibiscus (scene)"
-    },
-    {
-     "cls": "floatProp",
-     "x": -980.13,
-     "y": -0.07,
-     "z": 5218.86,
-     "dy": -1.454,
-     "kind": "vegShrub",
-     "src": "vegetation field hibiscus (scene)"
-    },
-    {
-     "cls": "floatProp",
-     "x": -963.42,
-     "y": -0.08,
-     "z": 5189.17,
-     "dy": -0.661,
-     "kind": "vegShrub",
-     "src": "vegetation field hibiscus (scene)"
-    },
-    {
-     "cls": "floatProp",
-     "x": -1011.64,
-     "y": -0.02,
-     "z": 5198.53,
-     "dy": -1.953,
-     "kind": "vegShrub",
-     "src": "vegetation field hibiscus (scene)"
-    },
-    {
-     "cls": "floatProp",
-     "x": -987.56,
-     "y": -0.09,
-     "z": 5177.82,
-     "dy": -1.46,
-     "kind": "vegShrub",
-     "src": "vegetation field hibiscus (scene)"
-    },
-    {
-     "cls": "floatProp",
-     "x": -963.92,
-     "y": -0.07,
-     "z": 5202.81,
-     "dy": -2,
-     "kind": "vegShrub",
-     "src": "vegetation field hibiscus (scene)"
-    },
-    {
-     "cls": "floatProp",
-     "x": -966.02,
-     "y": -0.09,
-     "z": 5214.44,
-     "dy": -0.773,
-     "kind": "vegShrub",
-     "src": "vegetation field hibiscus (scene)"
-    },
-    {
-     "cls": "floatProp",
-     "x": -978.15,
-     "y": -0.09,
-     "z": 5212.4,
-     "dy": -0.677,
-     "kind": "vegShrub",
-     "src": "vegetation field hibiscus (scene)"
-    },
-    {
-     "cls": "floatProp",
-     "x": -950.25,
-     "y": -0.09,
-     "z": 5203.89,
-     "dy": -1.035,
-     "kind": "vegShrub",
-     "src": "vegetation field hibiscus (scene)"
-    },
-    {
-     "cls": "floatProp",
-     "x": -931.79,
-     "y": -0.06,
-     "z": 5172.04,
-     "dy": -0.388,
-     "kind": "vegShrub",
-     "src": "vegetation field hibiscus (scene)"
-    },
-    {
-     "cls": "floatProp",
      "x": -965.02,
      "y": -0.08,
      "z": 5202.03,
@@ -1038,6 +808,123 @@
     },
     {
      "cls": "floatProp",
+     "x": -988.86,
+     "y": -0.08,
+     "z": 5176.74,
+     "dy": -0.895,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (scene)"
+    },
+    {
+     "cls": "floatProp",
+     "x": -981.71,
+     "y": -0.09,
+     "z": 5224.02,
+     "dy": -0.919,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (scene)"
+    },
+    {
+     "cls": "floatProp",
+     "x": -962.82,
+     "y": -0.08,
+     "z": 5203.59,
+     "dy": -2,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (scene)"
+    },
+    {
+     "cls": "floatProp",
+     "x": -982.1,
+     "y": -0.08,
+     "z": 5225.31,
+     "dy": -1.956,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (scene)"
+    },
+    {
+     "cls": "floatProp",
+     "x": -980.13,
+     "y": -0.07,
+     "z": 5218.86,
+     "dy": -1.454,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (scene)"
+    },
+    {
+     "cls": "floatProp",
+     "x": -963.42,
+     "y": -0.08,
+     "z": 5189.17,
+     "dy": -0.661,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (scene)"
+    },
+    {
+     "cls": "floatProp",
+     "x": -1011.64,
+     "y": -0.02,
+     "z": 5198.53,
+     "dy": -1.953,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (scene)"
+    },
+    {
+     "cls": "floatProp",
+     "x": -989.55,
+     "y": -0.07,
+     "z": 5175.19,
+     "dy": -0.873,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (scene)"
+    },
+    {
+     "cls": "floatProp",
+     "x": -963.92,
+     "y": -0.07,
+     "z": 5202.81,
+     "dy": -2,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (scene)"
+    },
+    {
+     "cls": "floatProp",
+     "x": -966.02,
+     "y": -0.09,
+     "z": 5214.44,
+     "dy": -0.773,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (scene)"
+    },
+    {
+     "cls": "floatProp",
+     "x": -978.15,
+     "y": -0.09,
+     "z": 5212.4,
+     "dy": -0.677,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (scene)"
+    },
+    {
+     "cls": "floatProp",
+     "x": -950.25,
+     "y": -0.09,
+     "z": 5203.89,
+     "dy": -1.035,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (scene)"
+    },
+    {
+     "cls": "floatProp",
+     "x": -931.79,
+     "y": -0.06,
+     "z": 5172.04,
+     "dy": -0.388,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (scene)"
+    },
+    {
+     "cls": "floatProp",
      "x": -977.3,
      "y": -0.07,
      "z": 5213.64,
@@ -1051,33 +938,6 @@
      "y": -0.06,
      "z": 5211.98,
      "dy": -0.865,
-     "kind": "vegShrub",
-     "src": "vegetation field hibiscus (scene)"
-    },
-    {
-     "cls": "floatProp",
-     "x": -964.86,
-     "y": -0.06,
-     "z": 5206.05,
-     "dy": -2,
-     "kind": "vegShrub",
-     "src": "vegetation field hibiscus (scene)"
-    },
-    {
-     "cls": "floatProp",
-     "x": -972.23,
-     "y": -0.05,
-     "z": 5215.42,
-     "dy": -0.812,
-     "kind": "vegShrub",
-     "src": "vegetation field hibiscus (scene)"
-    },
-    {
-     "cls": "floatProp",
-     "x": -933.23,
-     "y": -0.06,
-     "z": 5164.59,
-     "dy": -0.51,
      "kind": "vegShrub",
      "src": "vegetation field hibiscus (scene)"
     },
@@ -1135,14 +995,6 @@
     },
     {
      "cls": "propInBld",
-     "x": -1020.41,
-     "y": -0.02,
-     "z": 5193.66,
-     "kind": "vegTree",
-     "src": "vegetation field liveoak (scene)"
-    },
-    {
-     "cls": "propInBld",
      "x": -995.4,
      "y": 0.07,
      "z": 5187.24,
@@ -1167,14 +1019,6 @@
     },
     {
      "cls": "propInBld",
-     "x": -1018.41,
-     "y": -0.02,
-     "z": 5193.14,
-     "kind": "vegPalm",
-     "src": "vegetation field coconut (scene)"
-    },
-    {
-     "cls": "propInBld",
      "x": -1022.26,
      "y": -0.02,
      "z": 5191.94,
@@ -1191,8 +1035,8 @@
     },
     {
      "cls": "carLane",
-     "x": -992.86,
-     "z": 5226.98,
+     "x": -993.92,
+     "z": 5224.63,
      "width": 6.5,
      "off": 2.1,
      "kind": "residential",
@@ -1200,8 +1044,8 @@
     },
     {
      "cls": "carLane",
-     "x": -991.99,
-     "z": 5218.7,
+     "x": -986.67,
+     "z": 5230.49,
      "width": 6.5,
      "off": 2.1,
      "kind": "residential",
@@ -1209,8 +1053,26 @@
     },
     {
      "cls": "carLane",
-     "x": -963.37,
-     "z": 5251.46,
+     "x": -901.22,
+     "z": 5191.75,
+     "width": 6.5,
+     "off": 2.1,
+     "kind": "residential",
+     "model": ""
+    },
+    {
+     "cls": "carLane",
+     "x": -978.87,
+     "z": 5247.75,
+     "width": 6.5,
+     "off": 2.1,
+     "kind": "residential",
+     "model": ""
+    },
+    {
+     "cls": "carLane",
+     "x": -998.84,
+     "z": 5275.25,
      "width": 6.5,
      "off": 2.1,
      "kind": "residential",
@@ -1218,9 +1080,16 @@
     },
     {
      "cls": "carBush",
+     "x": -1010.47,
+     "z": 5193.79,
+     "depth": 0.77,
+     "model": ""
+    },
+    {
+     "cls": "carBush",
      "x": -982.19,
      "z": 5207.95,
-     "depth": 0.41,
+     "depth": 0.47,
      "model": ""
     },
     {
@@ -1231,26 +1100,12 @@
      "model": ""
     },
     {
-     "cls": "carBush",
-     "x": -976.79,
-     "z": 5164.33,
-     "depth": 0.12,
-     "model": ""
-    },
-    {
      "cls": "carLane",
      "x": -1028.58,
      "z": 5255.28,
      "width": 6.5,
      "off": 3.6,
      "kind": "residential",
-     "model": ""
-    },
-    {
-     "cls": "carBush",
-     "x": -1010.47,
-     "z": 5193.79,
-     "depth": 0.77,
      "model": ""
     },
     {
@@ -1266,34 +1121,6 @@
      "z": 5147.02,
      "cells": 5,
      "pair": "miami-land-base|land-base / terrain-lod|terrain-lod"
-    },
-    {
-     "cls": "groundSeam",
-     "x": -992.22,
-     "z": 5210.73,
-     "cells": 16,
-     "pair": "?|car-paint / terrain-lod|terrain-lod"
-    },
-    {
-     "cls": "groundSeam",
-     "x": -1009.65,
-     "z": 5172.68,
-     "cells": 35,
-     "pair": "nh_occluder|nh:occluder / terrain|terrain"
-    },
-    {
-     "cls": "groundSeam",
-     "x": -1011.16,
-     "z": 5194.42,
-     "cells": 6,
-     "pair": "?|car-glass-dusty / terrain-lod|terrain-lod"
-    },
-    {
-     "cls": "groundSeam",
-     "x": -1001.02,
-     "z": 5193.42,
-     "cells": 7,
-     "pair": "?|car-trim / terrain-lod|terrain-lod"
     }
    ]
   },
@@ -1519,22 +1346,15 @@
    "zone": "rural",
    "r": 110,
    "counts": {
-    "groundSeam": 2
+    "groundSeam": 1
    },
    "findings": [
     {
      "cls": "groundSeam",
-     "x": -5029.12,
-     "z": -103.04,
-     "cells": 125,
+     "x": -5030.91,
+     "z": -106.79,
+     "cells": 143,
      "pair": "miami-land-base|land-base / terrain|terrain"
-    },
-    {
-     "cls": "groundSeam",
-     "x": -5063.5,
-     "z": -109.9,
-     "cells": 10,
-     "pair": "miami-land-base|land-base / terrain-lod|terrain-lod"
     }
    ]
   },
@@ -1579,8 +1399,8 @@
     },
     {
      "cls": "carLane",
-     "x": -5185.77,
-     "z": 6202.51,
+     "x": -5192.58,
+     "z": 6219.98,
      "width": 8.4,
      "off": 3.05,
      "kind": "residential",
@@ -1588,8 +1408,8 @@
     },
     {
      "cls": "carLane",
-     "x": -5204.42,
-     "z": 6233.94,
+     "x": -5192.67,
+     "z": 6210.66,
      "width": 8.4,
      "off": 3.05,
      "kind": "residential",
@@ -1597,8 +1417,8 @@
     },
     {
      "cls": "carLane",
-     "x": -5184.11,
-     "z": 6209.99,
+     "x": -5184.94,
+     "z": 6210.97,
      "width": 8.4,
      "off": 3.05,
      "kind": "residential",
@@ -1606,8 +1426,8 @@
     },
     {
      "cls": "carLane",
-     "x": -5193.69,
-     "z": 6211.86,
+     "x": -5179.33,
+     "z": 6204.35,
      "width": 8.4,
      "off": 3.05,
      "kind": "residential",
@@ -1624,8 +1444,7 @@
    "r": 110,
    "counts": {
     "floatProp": 23,
-    "carLane": 2,
-    "carBush": 1
+    "carLane": 2
    },
    "findings": [
     {
@@ -1837,8 +1656,8 @@
     },
     {
      "cls": "carLane",
-     "x": -1436.78,
-     "z": -2214.11,
+     "x": -1462.29,
+     "z": -2229.46,
      "width": 7.6,
      "off": 2.65,
      "kind": "tertiary",
@@ -1846,18 +1665,11 @@
     },
     {
      "cls": "carLane",
-     "x": -1534.32,
-     "z": -2269.04,
-     "width": 9,
-     "off": 3.35,
+     "x": -1471.36,
+     "z": -2232.9,
+     "width": 7.6,
+     "off": 2.65,
      "kind": "tertiary",
-     "model": ""
-    },
-    {
-     "cls": "carBush",
-     "x": -1425.17,
-     "z": -2250.24,
-     "depth": 0.22,
      "model": ""
     }
    ]
@@ -2060,10 +1872,19 @@
    "zone": "commercial",
    "r": 110,
    "counts": {
-    "floatProp": 6,
-    "groundSeam": 2
+    "floatProp": 10,
+    "groundSeam": 1
    },
    "findings": [
+    {
+     "cls": "floatProp",
+     "x": -3425.56,
+     "y": -0.06,
+     "z": 2943.92,
+     "dy": -0.355,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (houses)"
+    },
     {
      "cls": "floatProp",
      "x": -3405.15,
@@ -2075,10 +1896,37 @@
     },
     {
      "cls": "floatProp",
+     "x": -3424.92,
+     "y": -0.05,
+     "z": 2944.94,
+     "dy": -0.349,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (houses)"
+    },
+    {
+     "cls": "floatProp",
+     "x": -3424.75,
+     "y": -0.07,
+     "z": 2944.79,
+     "dy": -1.185,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (houses)"
+    },
+    {
+     "cls": "floatProp",
      "x": -3405.21,
      "y": -0.05,
      "z": 2927.04,
      "dy": -0.351,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (houses)"
+    },
+    {
+     "cls": "floatProp",
+     "x": -3424.47,
+     "y": -0.05,
+     "z": 2944.87,
+     "dy": -1.176,
      "kind": "vegShrub",
      "src": "vegetation field hibiscus (houses)"
     },
@@ -2124,13 +1972,6 @@
      "z": 2899.63,
      "cells": 26,
      "pair": "miami-land-base|land-base / terrain|terrain"
-    },
-    {
-     "cls": "groundSeam",
-     "x": -3403.6,
-     "z": 2950.54,
-     "cells": 7,
-     "pair": "?|car-paint / terrain-lod|terrain-lod"
     }
    ]
   },
@@ -2142,8 +1983,8 @@
    "zone": "residential",
    "r": 110,
    "counts": {
-    "floatProp": 18,
-    "carLane": 4
+    "floatProp": 22,
+    "carLane": 3
    },
    "findings": [
     {
@@ -2256,6 +2097,42 @@
     },
     {
      "cls": "floatProp",
+     "x": 573.01,
+     "y": -0.06,
+     "z": -4615.4,
+     "dy": -0.708,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (houses)"
+    },
+    {
+     "cls": "floatProp",
+     "x": 580.73,
+     "y": -0.07,
+     "z": -4636.51,
+     "dy": -0.419,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (houses)"
+    },
+    {
+     "cls": "floatProp",
+     "x": 585.59,
+     "y": -0.05,
+     "z": -4628.92,
+     "dy": -0.399,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (houses)"
+    },
+    {
+     "cls": "floatProp",
+     "x": 561.68,
+     "y": -0.06,
+     "z": -4604.57,
+     "dy": -1.189,
+     "kind": "vegShrub",
+     "src": "vegetation field hibiscus (houses)"
+    },
+    {
+     "cls": "floatProp",
      "x": 559.89,
      "y": -0.06,
      "z": -4603.04,
@@ -2310,8 +2187,8 @@
     },
     {
      "cls": "carLane",
-     "x": 539.31,
-     "z": -4570.54,
+     "x": 520.32,
+     "z": -4552.05,
      "width": 7.6,
      "off": 2.65,
      "kind": "tertiary",
@@ -2319,8 +2196,8 @@
     },
     {
      "cls": "carLane",
-     "x": 531.69,
-     "z": -4563.12,
+     "x": 641.25,
+     "z": -4567.21,
      "width": 7.6,
      "off": 2.65,
      "kind": "tertiary",
@@ -2328,17 +2205,8 @@
     },
     {
      "cls": "carLane",
-     "x": 549,
-     "z": -4572.58,
-     "width": 7.6,
-     "off": 2.65,
-     "kind": "tertiary",
-     "model": ""
-    },
-    {
-     "cls": "carLane",
-     "x": 522.67,
-     "z": -4554.34,
+     "x": 545.5,
+     "z": -4569.17,
      "width": 7.6,
      "off": 2.65,
      "kind": "tertiary",
@@ -2354,7 +2222,8 @@
    "zone": "rural",
    "r": 110,
    "counts": {
-    "floatProp": 1
+    "floatProp": 1,
+    "carLane": 4
    },
    "findings": [
     {
@@ -2365,121 +2234,59 @@
      "dy": -2,
      "kind": "tree",
      "src": "tilebuild.js:seedRealProps"
+    },
+    {
+     "cls": "carLane",
+     "x": 2539.22,
+     "z": 1669.5,
+     "width": 8.4,
+     "off": 3.04,
+     "kind": "residential",
+     "model": ""
+    },
+    {
+     "cls": "carLane",
+     "x": 2558.83,
+     "z": 1620.2,
+     "width": 8.4,
+     "off": 3.05,
+     "kind": "residential",
+     "model": ""
+    },
+    {
+     "cls": "carLane",
+     "x": 2534.86,
+     "z": 1683.71,
+     "width": 8.4,
+     "off": 3.05,
+     "kind": "residential",
+     "model": ""
+    },
+    {
+     "cls": "carLane",
+     "x": 2548.5,
+     "z": 1648.83,
+     "width": 8.4,
+     "off": 3.05,
+     "kind": "residential",
+     "model": ""
     }
    ]
   }
  ],
  "counts": {
   "roadOnWater": 1,
-  "deckStep": 23,
-  "deckDangling": 11,
-  "deckLow": 6,
+  "deckDangling": 9,
+  "deckLow": 10,
+  "deckStep": 5,
   "bldWater": 1,
-  "floatProp": 134,
-  "propInBld": 19,
-  "carLane": 14,
-  "carBush": 5,
-  "groundSeam": 10
+  "floatProp": 143,
+  "propInBld": 17,
+  "carLane": 19,
+  "carBush": 3,
+  "groundSeam": 4
  },
- "top": {
-  "roadOnWater": [
-   {
-    "cls": "roadOnWater",
-    "x": 2143.53,
-    "z": 958.27,
-    "len": 9,
-    "edge": 2383,
-    "kind": "secondary",
-    "name": "6th St",
-    "bridgeTag": false,
-    "elevTag": false,
-    "shot": "docs/v2/shots/map-audit/after/roadOnWater_1.jpg"
-   }
-  ],
-  "deckStep": [
-   {
-    "cls": "deckStep",
-    "x": 838.76,
-    "z": -1872.64,
-    "y": 0,
-    "grade": 8.98,
-    "kink": 8.92,
-    "chain": 78,
-    "name": "Airboat Rd",
-    "kind": "secondary",
-    "shot": "docs/v2/shots/map-audit/after/deckStep_1.jpg"
-   },
-   {
-    "cls": "deckStep",
-    "x": -793.73,
-    "z": 2391.33,
-    "y": 0,
-    "grade": 8.98,
-    "kink": 8.92,
-    "chain": 253,
-    "name": "Bay St",
-    "kind": "residential",
-    "shot": "docs/v2/shots/map-audit/after/deckStep_2.jpg"
-   }
-  ],
-  "deckDangling": [
-   {
-    "cls": "deckDangling",
-    "x": -3806,
-    "z": -3674,
-    "y": 5.47,
-    "chain": 16,
-    "name": "County Road 833",
-    "kind": "tertiary",
-    "shot": "docs/v2/shots/map-audit/after/deckDangling_1.jpg"
-   },
-   {
-    "cls": "deckDangling",
-    "x": -1001,
-    "z": -3102,
-    "y": 5.49,
-    "chain": 35,
-    "name": "Coral Way",
-    "kind": "primary",
-    "shot": "docs/v2/shots/map-audit/after/deckDangling_2.jpg"
-   }
-  ],
-  "deckLow": [
-   {
-    "cls": "deckLow",
-    "x": -150.84,
-    "z": -771.69,
-    "len": 20,
-    "minY": 0,
-    "chain": 124,
-    "name": "NW 6th St",
-    "kind": "tertiary",
-    "shot": "docs/v2/shots/map-audit/after/deckLow_1.jpg"
-   },
-   {
-    "cls": "deckLow",
-    "x": -791.45,
-    "z": 2389.35,
-    "len": 20,
-    "minY": 0,
-    "chain": 253,
-    "name": "Bay St",
-    "kind": "residential",
-    "shot": "docs/v2/shots/map-audit/after/deckLow_2.jpg"
-   }
-  ],
-  "bldWater": [
-   {
-    "cls": "bldWater",
-    "x": -1138.43,
-    "z": -428.47,
-    "frac": 0.6,
-    "h": 24.9,
-    "idx": 5104,
-    "shot": "docs/v2/shots/map-audit/after/bldWater_1.jpg"
-   }
-  ]
- },
+ "top": {},
  "all": [
   {
    "cls": "roadOnWater",
@@ -2493,17 +2300,6 @@
    "elevTag": false
   },
   {
-   "cls": "deckStep",
-   "x": -2165.3,
-   "z": -3972.7,
-   "y": 0.37,
-   "grade": 14.86,
-   "kink": -0.39,
-   "chain": 14,
-   "name": "Immokalee Rd",
-   "kind": "tertiary"
-  },
-  {
    "cls": "deckDangling",
    "x": -3806,
    "z": -3674,
@@ -2514,21 +2310,10 @@
   },
   {
    "cls": "deckLow",
-   "x": 378.36,
-   "z": -3075.69,
-   "len": 8,
+   "x": 381.48,
+   "z": -3079.54,
+   "len": 18,
    "minY": 0,
-   "chain": 33,
-   "name": "NE 30th St",
-   "kind": "primary"
-  },
-  {
-   "cls": "deckStep",
-   "x": 385.23,
-   "z": -3084.15,
-   "y": 1.96,
-   "grade": -11.33,
-   "kink": -3.33,
    "chain": 33,
    "name": "NE 30th St",
    "kind": "primary"
@@ -2543,97 +2328,44 @@
    "kind": "primary"
   },
   {
-   "cls": "deckStep",
-   "x": 1034.8,
-   "z": -2274.8,
-   "y": 1.99,
-   "grade": -10.02,
-   "kink": -3.1,
-   "chain": 60,
-   "name": "County Road 833",
-   "kind": "tertiary"
-  },
-  {
-   "cls": "deckDangling",
-   "x": -1870,
-   "z": -2244,
-   "y": 5.5,
+   "cls": "deckLow",
+   "x": -1864.22,
+   "z": -2242.6,
+   "len": 14,
+   "minY": 0,
    "chain": 63,
    "name": "Corkscrew Rd",
    "kind": "tertiary"
   },
   {
    "cls": "deckLow",
-   "x": 838.52,
-   "z": -1868.59,
-   "len": 6,
-   "minY": 0.18,
-   "chain": 78,
-   "name": "Airboat Rd",
-   "kind": "secondary"
-  },
-  {
-   "cls": "deckStep",
-   "x": 838.76,
-   "z": -1872.64,
-   "y": 0,
-   "grade": 8.98,
-   "kink": 8.92,
-   "chain": 78,
-   "name": "Airboat Rd",
-   "kind": "secondary"
-  },
-  {
-   "cls": "deckDangling",
-   "x": 836,
-   "z": -1826,
-   "y": 2.22,
+   "x": 838.22,
+   "z": -1863.52,
+   "len": 16,
+   "minY": 0.06,
    "chain": 78,
    "name": "Airboat Rd",
    "kind": "secondary"
   },
   {
    "cls": "deckLow",
-   "x": 342.11,
-   "z": -1428.04,
-   "len": 8,
+   "x": 836.48,
+   "z": -1834.11,
+   "len": 18,
+   "minY": 0,
+   "chain": 78,
+   "name": "Airboat Rd",
+   "kind": "secondary"
+  },
+  {
+   "cls": "deckLow",
+   "x": 337.29,
+   "z": -1429.55,
+   "len": 18,
    "minY": 0,
    "chain": 85,
    "name": "State Road 935",
    "kind": "trunk"
-  },
-  {
-   "cls": "deckStep",
-   "x": 331.51,
-   "z": -1431.37,
-   "y": 1.97,
-   "grade": -10.85,
-   "kink": -3.4,
-   "chain": 85,
-   "name": "State Road 935",
-   "kind": "trunk"
-  },
-  {
-   "cls": "deckStep",
-   "x": 1937.76,
-   "z": -1619.4,
-   "y": 0.19,
-   "grade": 9.25,
-   "kink": -0.06,
-   "chain": 86,
-   "name": "Josie Billie Hwy",
-   "kind": "secondary"
-  },
-  {
-   "cls": "deckStep",
-   "x": -2340.9,
-   "z": -1530.57,
-   "y": 0.5,
-   "grade": 9.94,
-   "kink": 1.12,
-   "chain": 89,
-   "name": "Josie Billie Hwy",
-   "kind": "tertiary"
   },
   {
    "cls": "deckDangling",
@@ -2649,7 +2381,7 @@
    "x": 2234.98,
    "z": -1421.34,
    "y": 4.98,
-   "grade": -13.85,
+   "grade": -13.84,
    "kink": 0.03,
    "chain": 99,
    "name": "27th St",
@@ -2659,23 +2391,12 @@
    "cls": "deckStep",
    "x": 2217.26,
    "z": -1407.37,
-   "y": 2.02,
-   "grade": -11.6,
+   "y": 2.01,
+   "grade": -11.59,
    "kink": 0.38,
    "chain": 99,
    "name": "27th St",
    "kind": "secondary"
-  },
-  {
-   "cls": "deckStep",
-   "x": 2269.73,
-   "z": -1320.25,
-   "y": 2.02,
-   "grade": -9.65,
-   "kink": -2.57,
-   "chain": 100,
-   "name": "Collins Ave",
-   "kind": "primary"
   },
   {
    "cls": "deckDangling",
@@ -2687,69 +2408,24 @@
    "kind": "tertiary"
   },
   {
-   "cls": "deckStep",
-   "x": 122.08,
-   "z": -1208.3,
-   "y": 0.33,
-   "grade": 15.95,
-   "kink": -0.18,
+   "cls": "deckLow",
+   "x": 125.32,
+   "z": -1203.2,
+   "len": 10,
+   "minY": 0.29,
    "chain": 113,
    "name": "NW 2nd Ave",
    "kind": "primary"
   },
   {
-   "cls": "deckStep",
-   "x": 2364.02,
-   "z": -956.02,
-   "y": 0.22,
-   "grade": 9.86,
-   "kink": 2.55,
-   "chain": 118,
-   "name": "Collins Ave",
-   "kind": "primary"
-  },
-  {
    "cls": "deckLow",
-   "x": -150.84,
-   "z": -771.69,
-   "len": 20,
+   "x": -149.22,
+   "z": -776.08,
+   "len": 30,
    "minY": 0,
    "chain": 124,
    "name": "NW 6th St",
    "kind": "tertiary"
-  },
-  {
-   "cls": "deckStep",
-   "x": -144.64,
-   "z": -786.34,
-   "y": 1.95,
-   "grade": -11.25,
-   "kink": -3.28,
-   "chain": 124,
-   "name": "NW 6th St",
-   "kind": "tertiary"
-  },
-  {
-   "cls": "deckStep",
-   "x": 1364.21,
-   "z": -621.46,
-   "y": 1.84,
-   "grade": -9.54,
-   "kink": -0.9,
-   "chain": 131,
-   "name": "Canal Rd",
-   "kind": "tertiary"
-  },
-  {
-   "cls": "deckStep",
-   "x": -915.18,
-   "z": -471.26,
-   "y": 0.12,
-   "grade": 10.58,
-   "kink": 4.56,
-   "chain": 140,
-   "name": "NW 4th St",
-   "kind": "trunk"
   },
   {
    "cls": "deckStep",
@@ -2804,21 +2480,10 @@
   },
   {
    "cls": "deckLow",
-   "x": 1831.97,
-   "z": 275.25,
-   "len": 12,
+   "x": 1826.96,
+   "z": 275.73,
+   "len": 22,
    "minY": 0,
-   "chain": 202,
-   "name": "Dock St",
-   "kind": "tertiary"
-  },
-  {
-   "cls": "deckStep",
-   "x": 1832.97,
-   "z": 275.18,
-   "y": 0,
-   "grade": 8.97,
-   "kink": 8.91,
    "chain": 202,
    "name": "Dock St",
    "kind": "tertiary"
@@ -2827,7 +2492,7 @@
    "cls": "deckDangling",
    "x": 1881,
    "z": 374,
-   "y": 5.22,
+   "y": 5.23,
    "chain": 202,
    "name": "Dock St",
    "kind": "tertiary"
@@ -2842,66 +2507,32 @@
    "kind": "tertiary"
   },
   {
-   "cls": "deckStep",
-   "x": 57.77,
-   "z": 874.42,
-   "y": 0,
-   "grade": 7.14,
-   "kink": 7.09,
+   "cls": "deckLow",
+   "x": 51.47,
+   "z": 885.83,
+   "len": 8,
+   "minY": 0.47,
    "chain": 218,
    "name": "State Road 970",
    "kind": "trunk"
   },
   {
-   "cls": "deckStep",
-   "x": 440.26,
-   "z": 1244.83,
-   "y": 0.44,
-   "grade": 9.44,
-   "kink": 1.13,
-   "chain": 231,
-   "name": "Miami Ave",
-   "kind": "secondary"
-  },
-  {
    "cls": "deckDangling",
    "x": 2200,
    "z": 1375,
-   "y": 2.22,
+   "y": 1.82,
    "chain": 237,
    "name": "Main St",
    "kind": "residential"
   },
   {
    "cls": "deckLow",
-   "x": -791.45,
-   "z": 2389.35,
-   "len": 20,
+   "x": -795.21,
+   "z": 2392.7,
+   "len": 30,
    "minY": 0,
    "chain": 253,
    "name": "Bay St",
-   "kind": "residential"
-  },
-  {
-   "cls": "deckStep",
-   "x": -793.73,
-   "z": 2391.33,
-   "y": 0,
-   "grade": 8.98,
-   "kink": 8.92,
-   "chain": 253,
-   "name": "Bay St",
-   "kind": "residential"
-  },
-  {
-   "cls": "deckStep",
-   "x": -773.12,
-   "z": 2394.76,
-   "y": 0.23,
-   "grade": 9.82,
-   "kink": 2.47,
-   "chain": 254,
-   "name": "SW 10th Ave",
    "kind": "residential"
   },
   {
@@ -3112,6 +2743,33 @@
   },
   {
    "cls": "floatProp",
+   "x": -930.63,
+   "y": -0.06,
+   "z": 5172.38,
+   "dy": -0.711,
+   "kind": "vegShrub",
+   "src": "vegetation field hibiscus (houses)"
+  },
+  {
+   "cls": "floatProp",
+   "x": -928.42,
+   "y": -0.06,
+   "z": 5172.65,
+   "dy": -0.71,
+   "kind": "vegShrub",
+   "src": "vegetation field hibiscus (houses)"
+  },
+  {
+   "cls": "floatProp",
+   "x": -924.64,
+   "y": -0.05,
+   "z": 5173.2,
+   "dy": -0.699,
+   "kind": "vegShrub",
+   "src": "vegetation field hibiscus (houses)"
+  },
+  {
+   "cls": "floatProp",
    "x": -950.51,
    "y": -0.06,
    "z": 5208.75,
@@ -3130,10 +2788,19 @@
   },
   {
    "cls": "floatProp",
-   "x": -1020.41,
-   "y": -0.02,
-   "z": 5193.66,
-   "dy": -1.97,
+   "x": -933.49,
+   "y": -0.06,
+   "z": 5197.72,
+   "dy": -0.381,
+   "kind": "vegShrub",
+   "src": "vegetation field hibiscus (houses)"
+  },
+  {
+   "cls": "floatProp",
+   "x": -1024.99,
+   "y": -0.34,
+   "z": 5196.74,
+   "dy": -1.961,
    "kind": "vegTree",
    "src": "vegetation field liveoak (scene)"
   },
@@ -3166,10 +2833,46 @@
   },
   {
    "cls": "floatProp",
-   "x": -995.13,
-   "y": -0.08,
-   "z": 5174.95,
-   "dy": -0.774,
+   "x": -964.86,
+   "y": -0.06,
+   "z": 5206.05,
+   "dy": -2,
+   "kind": "vegShrub",
+   "src": "vegetation field hibiscus (scene)"
+  },
+  {
+   "cls": "floatProp",
+   "x": -972.23,
+   "y": -0.05,
+   "z": 5215.42,
+   "dy": -0.812,
+   "kind": "vegShrub",
+   "src": "vegetation field hibiscus (scene)"
+  },
+  {
+   "cls": "floatProp",
+   "x": -933.23,
+   "y": -0.06,
+   "z": 5164.59,
+   "dy": -0.51,
+   "kind": "vegShrub",
+   "src": "vegetation field hibiscus (scene)"
+  },
+  {
+   "cls": "floatProp",
+   "x": -986.19,
+   "y": -0.07,
+   "z": 5176.46,
+   "dy": -0.885,
+   "kind": "vegShrub",
+   "src": "vegetation field hibiscus (scene)"
+  },
+  {
+   "cls": "floatProp",
+   "x": -985.49,
+   "y": -0.07,
+   "z": 5178.01,
+   "dy": -0.888,
    "kind": "vegShrub",
    "src": "vegetation field hibiscus (scene)"
   },
@@ -3178,25 +2881,7 @@
    "x": -992.61,
    "y": -0.08,
    "z": 5175.91,
-   "dy": -0.817,
-   "kind": "vegShrub",
-   "src": "vegetation field hibiscus (scene)"
-  },
-  {
-   "cls": "floatProp",
-   "x": -988.82,
-   "y": -0.09,
-   "z": 5177.34,
-   "dy": -0.885,
-   "kind": "vegShrub",
-   "src": "vegetation field hibiscus (scene)"
-  },
-  {
-   "cls": "floatProp",
-   "x": -986.29,
-   "y": -0.09,
-   "z": 5178.3,
-   "dy": -0.887,
+   "dy": -0.821,
    "kind": "vegShrub",
    "src": "vegetation field hibiscus (scene)"
   },
@@ -3214,7 +2899,7 @@
    "x": -969.82,
    "y": -0.08,
    "z": 5213.58,
-   "dy": -1.104,
+   "dy": -1.043,
    "kind": "vegShrub",
    "src": "vegetation field hibiscus (scene)"
   },
@@ -3283,6 +2968,51 @@
   },
   {
    "cls": "floatProp",
+   "x": -965.02,
+   "y": -0.08,
+   "z": 5202.03,
+   "dy": -1.039,
+   "kind": "vegShrub",
+   "src": "vegetation field hibiscus (scene)"
+  },
+  {
+   "cls": "floatProp",
+   "x": -965.92,
+   "y": -0.08,
+   "z": 5208.06,
+   "dy": -1.038,
+   "kind": "vegShrub",
+   "src": "vegetation field hibiscus (scene)"
+  },
+  {
+   "cls": "floatProp",
+   "x": -979.02,
+   "y": -0.08,
+   "z": 5212.23,
+   "dy": -1.041,
+   "kind": "vegShrub",
+   "src": "vegetation field hibiscus (scene)"
+  },
+  {
+   "cls": "floatProp",
+   "x": -977.64,
+   "y": -0.07,
+   "z": 5210.89,
+   "dy": -0.913,
+   "kind": "vegShrub",
+   "src": "vegetation field hibiscus (scene)"
+  },
+  {
+   "cls": "floatProp",
+   "x": -988.86,
+   "y": -0.08,
+   "z": 5176.74,
+   "dy": -0.895,
+   "kind": "vegShrub",
+   "src": "vegetation field hibiscus (scene)"
+  },
+  {
+   "cls": "floatProp",
    "x": -981.71,
    "y": -0.09,
    "z": 5224.02,
@@ -3337,6 +3067,15 @@
   },
   {
    "cls": "floatProp",
+   "x": -989.55,
+   "y": -0.07,
+   "z": 5175.19,
+   "dy": -0.873,
+   "kind": "vegShrub",
+   "src": "vegetation field hibiscus (scene)"
+  },
+  {
+   "cls": "floatProp",
    "x": -963.92,
    "y": -0.07,
    "z": 5202.81,
@@ -3373,82 +3112,10 @@
   },
   {
    "cls": "floatProp",
-   "x": -965.02,
-   "y": -0.08,
-   "z": 5202.03,
-   "dy": -1.039,
-   "kind": "vegShrub",
-   "src": "vegetation field hibiscus (scene)"
-  },
-  {
-   "cls": "floatProp",
-   "x": -965.92,
-   "y": -0.08,
-   "z": 5208.06,
-   "dy": -1.038,
-   "kind": "vegShrub",
-   "src": "vegetation field hibiscus (scene)"
-  },
-  {
-   "cls": "floatProp",
-   "x": -979.02,
-   "y": -0.08,
-   "z": 5212.23,
-   "dy": -1.041,
-   "kind": "vegShrub",
-   "src": "vegetation field hibiscus (scene)"
-  },
-  {
-   "cls": "floatProp",
-   "x": -977.64,
-   "y": -0.07,
-   "z": 5210.89,
-   "dy": -0.913,
-   "kind": "vegShrub",
-   "src": "vegetation field hibiscus (scene)"
-  },
-  {
-   "cls": "floatProp",
-   "x": -933.04,
-   "y": -0.06,
-   "z": 5197.08,
-   "dy": -0.385,
-   "kind": "vegShrub",
-   "src": "vegetation field hibiscus (scene)"
-  },
-  {
-   "cls": "floatProp",
    "x": -976.74,
    "y": -0.06,
    "z": 5211.98,
    "dy": -0.865,
-   "kind": "vegShrub",
-   "src": "vegetation field hibiscus (scene)"
-  },
-  {
-   "cls": "floatProp",
-   "x": -964.86,
-   "y": -0.06,
-   "z": 5206.05,
-   "dy": -2,
-   "kind": "vegShrub",
-   "src": "vegetation field hibiscus (scene)"
-  },
-  {
-   "cls": "floatProp",
-   "x": -972.23,
-   "y": -0.05,
-   "z": 5215.42,
-   "dy": -0.812,
-   "kind": "vegShrub",
-   "src": "vegetation field hibiscus (scene)"
-  },
-  {
-   "cls": "floatProp",
-   "x": -933.23,
-   "y": -0.06,
-   "z": 5164.59,
-   "dy": -0.51,
    "kind": "vegShrub",
    "src": "vegetation field hibiscus (scene)"
   },
@@ -3497,14 +3164,6 @@
   },
   {
    "cls": "propInBld",
-   "x": -1020.41,
-   "y": -0.02,
-   "z": 5193.66,
-   "kind": "vegTree",
-   "src": "vegetation field liveoak (scene)"
-  },
-  {
-   "cls": "propInBld",
    "x": -995.4,
    "y": 0.07,
    "z": 5187.24,
@@ -3529,14 +3188,6 @@
   },
   {
    "cls": "propInBld",
-   "x": -1018.41,
-   "y": -0.02,
-   "z": 5193.14,
-   "kind": "vegPalm",
-   "src": "vegetation field coconut (scene)"
-  },
-  {
-   "cls": "propInBld",
    "x": -1022.26,
    "y": -0.02,
    "z": 5191.94,
@@ -3553,8 +3204,8 @@
   },
   {
    "cls": "carLane",
-   "x": -992.86,
-   "z": 5226.98,
+   "x": -993.92,
+   "z": 5224.63,
    "width": 6.5,
    "off": 2.1,
    "kind": "residential",
@@ -3562,8 +3213,8 @@
   },
   {
    "cls": "carLane",
-   "x": -991.99,
-   "z": 5218.7,
+   "x": -986.67,
+   "z": 5230.49,
    "width": 6.5,
    "off": 2.1,
    "kind": "residential",
@@ -3571,8 +3222,26 @@
   },
   {
    "cls": "carLane",
-   "x": -963.37,
-   "z": 5251.46,
+   "x": -901.22,
+   "z": 5191.75,
+   "width": 6.5,
+   "off": 2.1,
+   "kind": "residential",
+   "model": ""
+  },
+  {
+   "cls": "carLane",
+   "x": -978.87,
+   "z": 5247.75,
+   "width": 6.5,
+   "off": 2.1,
+   "kind": "residential",
+   "model": ""
+  },
+  {
+   "cls": "carLane",
+   "x": -998.84,
+   "z": 5275.25,
    "width": 6.5,
    "off": 2.1,
    "kind": "residential",
@@ -3580,9 +3249,16 @@
   },
   {
    "cls": "carBush",
+   "x": -1010.47,
+   "z": 5193.79,
+   "depth": 0.77,
+   "model": ""
+  },
+  {
+   "cls": "carBush",
    "x": -982.19,
    "z": 5207.95,
-   "depth": 0.41,
+   "depth": 0.47,
    "model": ""
   },
   {
@@ -3593,26 +3269,12 @@
    "model": ""
   },
   {
-   "cls": "carBush",
-   "x": -976.79,
-   "z": 5164.33,
-   "depth": 0.12,
-   "model": ""
-  },
-  {
    "cls": "carLane",
    "x": -1028.58,
    "z": 5255.28,
    "width": 6.5,
    "off": 3.6,
    "kind": "residential",
-   "model": ""
-  },
-  {
-   "cls": "carBush",
-   "x": -1010.47,
-   "z": 5193.79,
-   "depth": 0.77,
    "model": ""
   },
   {
@@ -3628,34 +3290,6 @@
    "z": 5147.02,
    "cells": 5,
    "pair": "miami-land-base|land-base / terrain-lod|terrain-lod"
-  },
-  {
-   "cls": "groundSeam",
-   "x": -992.22,
-   "z": 5210.73,
-   "cells": 16,
-   "pair": "?|car-paint / terrain-lod|terrain-lod"
-  },
-  {
-   "cls": "groundSeam",
-   "x": -1009.65,
-   "z": 5172.68,
-   "cells": 35,
-   "pair": "nh_occluder|nh:occluder / terrain|terrain"
-  },
-  {
-   "cls": "groundSeam",
-   "x": -1011.16,
-   "z": 5194.42,
-   "cells": 6,
-   "pair": "?|car-glass-dusty / terrain-lod|terrain-lod"
-  },
-  {
-   "cls": "groundSeam",
-   "x": -1001.02,
-   "z": 5193.42,
-   "cells": 7,
-   "pair": "?|car-trim / terrain-lod|terrain-lod"
   },
   {
    "cls": "floatProp",
@@ -3828,17 +3462,10 @@
   },
   {
    "cls": "groundSeam",
-   "x": -5029.12,
-   "z": -103.04,
-   "cells": 125,
+   "x": -5030.91,
+   "z": -106.79,
+   "cells": 143,
    "pair": "miami-land-base|land-base / terrain|terrain"
-  },
-  {
-   "cls": "groundSeam",
-   "x": -5063.5,
-   "z": -109.9,
-   "cells": 10,
-   "pair": "miami-land-base|land-base / terrain-lod|terrain-lod"
   },
   {
    "cls": "floatProp",
@@ -3869,8 +3496,8 @@
   },
   {
    "cls": "carLane",
-   "x": -5185.77,
-   "z": 6202.51,
+   "x": -5192.58,
+   "z": 6219.98,
    "width": 8.4,
    "off": 3.05,
    "kind": "residential",
@@ -3878,8 +3505,8 @@
   },
   {
    "cls": "carLane",
-   "x": -5204.42,
-   "z": 6233.94,
+   "x": -5192.67,
+   "z": 6210.66,
    "width": 8.4,
    "off": 3.05,
    "kind": "residential",
@@ -3887,8 +3514,8 @@
   },
   {
    "cls": "carLane",
-   "x": -5184.11,
-   "z": 6209.99,
+   "x": -5184.94,
+   "z": 6210.97,
    "width": 8.4,
    "off": 3.05,
    "kind": "residential",
@@ -3896,8 +3523,8 @@
   },
   {
    "cls": "carLane",
-   "x": -5193.69,
-   "z": 6211.86,
+   "x": -5179.33,
+   "z": 6204.35,
    "width": 8.4,
    "off": 3.05,
    "kind": "residential",
@@ -4076,8 +3703,8 @@
   },
   {
    "cls": "carLane",
-   "x": -1436.78,
-   "z": -2214.11,
+   "x": -1462.29,
+   "z": -2229.46,
    "width": 7.6,
    "off": 2.65,
    "kind": "tertiary",
@@ -4085,18 +3712,11 @@
   },
   {
    "cls": "carLane",
-   "x": -1534.32,
-   "z": -2269.04,
-   "width": 9,
-   "off": 3.35,
+   "x": -1471.36,
+   "z": -2232.9,
+   "width": 7.6,
+   "off": 2.65,
    "kind": "tertiary",
-   "model": ""
-  },
-  {
-   "cls": "carBush",
-   "x": -1425.17,
-   "z": -2250.24,
-   "depth": 0.22,
    "model": ""
   },
   {
@@ -4264,10 +3884,28 @@
   },
   {
    "cls": "floatProp",
+   "x": -3425.56,
+   "y": -0.06,
+   "z": 2943.92,
+   "dy": -0.355,
+   "kind": "vegShrub",
+   "src": "vegetation field hibiscus (houses)"
+  },
+  {
+   "cls": "floatProp",
    "x": -3405.15,
    "y": -0.06,
    "z": 2927.21,
    "dy": -0.357,
+   "kind": "vegShrub",
+   "src": "vegetation field hibiscus (houses)"
+  },
+  {
+   "cls": "floatProp",
+   "x": -3424.92,
+   "y": -0.05,
+   "z": 2944.94,
+   "dy": -0.349,
    "kind": "vegShrub",
    "src": "vegetation field hibiscus (houses)"
   },
@@ -4313,13 +3951,6 @@
    "z": 2899.63,
    "cells": 26,
    "pair": "miami-land-base|land-base / terrain|terrain"
-  },
-  {
-   "cls": "groundSeam",
-   "x": -3403.6,
-   "z": 2950.54,
-   "cells": 7,
-   "pair": "?|car-paint / terrain-lod|terrain-lod"
   },
   {
    "cls": "floatProp",
@@ -4422,6 +4053,33 @@
   },
   {
    "cls": "floatProp",
+   "x": 580.73,
+   "y": -0.07,
+   "z": -4636.51,
+   "dy": -0.419,
+   "kind": "vegShrub",
+   "src": "vegetation field hibiscus (houses)"
+  },
+  {
+   "cls": "floatProp",
+   "x": 585.59,
+   "y": -0.05,
+   "z": -4628.92,
+   "dy": -0.399,
+   "kind": "vegShrub",
+   "src": "vegetation field hibiscus (houses)"
+  },
+  {
+   "cls": "floatProp",
+   "x": 561.68,
+   "y": -0.06,
+   "z": -4604.57,
+   "dy": -1.189,
+   "kind": "vegShrub",
+   "src": "vegetation field hibiscus (houses)"
+  },
+  {
+   "cls": "floatProp",
    "x": 559.89,
    "y": -0.06,
    "z": -4603.04,
@@ -4458,8 +4116,8 @@
   },
   {
    "cls": "carLane",
-   "x": 539.31,
-   "z": -4570.54,
+   "x": 520.32,
+   "z": -4552.05,
    "width": 7.6,
    "off": 2.65,
    "kind": "tertiary",
@@ -4467,8 +4125,8 @@
   },
   {
    "cls": "carLane",
-   "x": 531.69,
-   "z": -4563.12,
+   "x": 641.25,
+   "z": -4567.21,
    "width": 7.6,
    "off": 2.65,
    "kind": "tertiary",
@@ -4476,17 +4134,8 @@
   },
   {
    "cls": "carLane",
-   "x": 549,
-   "z": -4572.58,
-   "width": 7.6,
-   "off": 2.65,
-   "kind": "tertiary",
-   "model": ""
-  },
-  {
-   "cls": "carLane",
-   "x": 522.67,
-   "z": -4554.34,
+   "x": 545.5,
+   "z": -4569.17,
    "width": 7.6,
    "off": 2.65,
    "kind": "tertiary",
@@ -4500,6 +4149,42 @@
    "dy": -2,
    "kind": "tree",
    "src": "tilebuild.js:seedRealProps"
+  },
+  {
+   "cls": "carLane",
+   "x": 2539.22,
+   "z": 1669.5,
+   "width": 8.4,
+   "off": 3.04,
+   "kind": "residential",
+   "model": ""
+  },
+  {
+   "cls": "carLane",
+   "x": 2558.83,
+   "z": 1620.2,
+   "width": 8.4,
+   "off": 3.05,
+   "kind": "residential",
+   "model": ""
+  },
+  {
+   "cls": "carLane",
+   "x": 2534.86,
+   "z": 1683.71,
+   "width": 8.4,
+   "off": 3.05,
+   "kind": "residential",
+   "model": ""
+  },
+  {
+   "cls": "carLane",
+   "x": 2548.5,
+   "z": 1648.83,
+   "width": 8.4,
+   "off": 3.05,
+   "kind": "residential",
+   "model": ""
   }
  ]
 }

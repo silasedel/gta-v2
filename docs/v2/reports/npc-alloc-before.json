@@ -1,0 +1,178 @@
+{
+ "perCall": {
+  "peds": 173536,
+  "people": 189708,
+  "calls": 237,
+  "pedsMedian": 168084,
+  "pedsP90": 207380,
+  "peopleMedian": 145992,
+  "peopleP90": 330356
+ },
+ "live": {
+  "near": 34,
+  "crowd": 90
+ },
+ "top": [
+  [
+   "(anon) src/npc/people/lib.js:80 <- calculateInverses",
+   276032
+  ],
+  [
+   "shareClips src/npc/people/lib.js:169 <- map",
+   180132
+  ],
+  [
+   "shareClips src/npc/people/lib.js:169",
+   121444
+  ],
+  [
+   "build src/npc/streetlife.js:14 <- set",
+   114728
+  ],
+  [
+   "build src/npc/streetlife.js:14",
+   112088
+  ],
+  [
+   "build src/npc/streetlife.js:14 <- push",
+   104348
+  ],
+  [
+   "(anon) src/npc/people/lib.js:177 <- slice",
+   72776
+  ],
+  [
+   "(anon) src/npc/people/farCrowd.js:251",
+   70164
+  ],
+  [
+   "(anon) src/npc/arch/lib.js:32 <- _Texture",
+   45916
+  ],
+  [
+   "(anon) src/npc/arch/lib.js:32 <- set",
+   44668
+  ],
+  [
+   "bakePerson src/npc/people/farCrowd.js:175",
+   40304
+  ],
+  [
+   "(anon) src/npc/people/farCrowd.js:251 <- clone",
+   39732
+  ],
+  [
+   "shareClips src/npc/people/lib.js:169 <- generateUUID",
+   39360
+  ],
+  [
+   "scene.onBeforeRender src/npc/talk.js:722 <- push",
+   37544
+  ],
+  [
+   "realize src/npc/arch/character.js:381 <- InterpolantFactoryMethodLinear",
+   31044
+  ],
+  [
+   "(anon) src/npc/people/lib.js:177 <- VectorKeyframeTrack",
+   26796
+  ],
+  [
+   "scene.onBeforeRender src/npc/talk.js:722 <- cullPools",
+   22720
+  ],
+  [
+   "makeIdentity src/npc/identity.js:1536",
+   21392
+  ],
+  [
+   "makeLook src/npc/look.js:323",
+   18724
+  ],
+  [
+   "alloc src/npc/people/farCrowd.js:674",
+   16668
+  ],
+  [
+   "grow src/npc/people/farCrowd.js:497 <- _Object3D",
+   14816
+  ],
+  [
+   "fillSpace src/npc/peds.js:2747",
+   14636
+  ],
+  [
+   "(anon) src/npc/arch/lib.js:32 <- generateUUID",
+   14496
+  ],
+  [
+   "(anon) src/npc/people/lib.js:329",
+   14112
+  ],
+  [
+   "bakePerson src/npc/people/farCrowd.js:175 <- _initMemoryManager",
+   10400
+  ],
+  [
+   "(anon) src/npc/people/farCrowd.js:269 <- _bindAction",
+   8736
+  ],
+  [
+   "record src/npc/people.v2.js:99 <- get",
+   8380
+  ],
+  [
+   "makeLook src/npc/look.js:323 <- get",
+   8356
+  ],
+  [
+   "(anon) src/npc/people/cast.js:327 <- uploadTexture",
+   8248
+  ],
+  [
+   "(anon) src/npc/people/cast.js:327 <- initTexture",
+   8236
+  ],
+  [
+   "navStep src/npc/peds.js:616",
+   8224
+  ],
+  [
+   "loadTex src/npc/arch/lib.js:29 <- set",
+   7188
+  ],
+  [
+   "laneOff src/npc/peds.js:307",
+   6304
+  ],
+  [
+   "scene.onBeforeRender src/npc/talk.js:722 <- sync",
+   6260
+  ],
+  [
+   "bakePerson src/npc/people/farCrowd.js:175 <- _Texture",
+   6204
+  ],
+  [
+   "makeName src/npc/identity.js:1487 <- get",
+   6200
+  ],
+  [
+   "makeIdentity src/npc/identity.js:1536 <- slice",
+   6188
+  ],
+  [
+   "update src/npc/peds.js:2897",
+   6184
+  ],
+  [
+   "(anon) src/npc/arch/lib.js:32 <- WeakRef",
+   6176
+  ],
+  [
+   "shareClips src/npc/people/lib.js:169 <- AnimationClip",
+   6168
+  ]
+ ],
+ "npcBytes": 1758680
+}

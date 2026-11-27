@@ -1,0 +1,51 @@
+{
+  "set": "r4h2",
+  "when": "2026-11-18T16:18:24.838Z",
+  "shots": {
+    "s08_water": {
+      "avgMs": 27.61,
+      "p95Ms": 34.3,
+      "calls": 1115,
+      "tris": 6793858
+    },
+    "s02_low": {
+      "avgMs": 28.57,
+      "p95Ms": 34.9,
+      "calls": 1165,
+      "tris": 8296894
+    },
+    "s01_roof": {
+      "avgMs": 32.52,
+      "p95Ms": 47.2,
+      "calls": 1174,
+      "tris": 8965385
+    },
+    "s05_hall": {
+      "avgMs": 28.23,
+      "p95Ms": 36.1,
+      "calls": 947,
+      "tris": 7127535
+    },
+    "s06_living": {
+      "avgMs": 30.49,
+      "p95Ms": 42,
+      "calls": 823,
+      "tris": 6724526
+    },
+    "s07_kitchen": {
+      "avgMs": 29.59,
+      "p95Ms": 35.5,
+      "calls": 1240,
+      "tris": 10408944
+    },
+    "s10_side": {
+      "avgMs": 31.77,
+      "p95Ms": 39.7,
+      "calls": 1010,
+      "tris": 8135342
+    }
+  },
+  "errors": [
+    "ERR [nicoHouse] part \"r4_70_interior\" failed ReferenceError: Cannot access 'bambooM' before initialization\n    at BAMBOO (http://127.0.0.1:5200/src/world/setpieces/nicoHouse/parts/r4_70_interior.js:58:43)\n    at Object.build (http://127.0.0.1:5200/src/world/setpieces/nicoHouse/parts/r4_70_interior.js:54:11)\n    at buildNicoHouse (http://127.0.0.1:5200/src/world/setpieces/nicoHouse/index.js?t=1795018739874:35:19)\n    at async Module.initV2 (http://127.0.0.1:5200/src/world/setpieces/nicoHouse/nicoHous"
+  ]
+}

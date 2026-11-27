@@ -1,0 +1,42 @@
+{
+ "set": "nu",
+ "when": "2026-11-17T05:33:44.708Z",
+ "places": {
+  "downtown": {
+   "after": "{\"frames\":1050,\"stacks\":[[\"at renderObject (node_modules/.vite/deps/chunk-UG26MVNH.js:17890:30) < at renderObjects (node_modules/.vite/deps/chunk-UG26MVNH.js:17879:11) < at renderScene (node_modules/.vite/deps/chunk-UG26MVNH.js:17800:42) < at WebGLRenderer.render (node_modules/.vite/deps/chunk-UG26MVNH.js:17709:9)\",1400],[\"at renderObject (node_modules/.vite/deps/chunk-UG26MVNH.js:17893:30) < at renderObjects (node_modules/.vite/deps/chunk-UG26MVNH.js:17879:11) < at renderScene (node_modules/.vite/deps/chunk-UG26MVNH.js:17800:42) < at WebGLRenderer.render (node_modules/.vite/deps/chunk-UG26MVNH.js:17709:9)\",1400]]}",
+   "base": {
+    "med": 38.7,
+    "p95": 51.5,
+    "avg": 40.18,
+    "renderMs": 18.1,
+    "shadowMs": 1.04,
+    "gpuMs": 39.97,
+    "work": 38.53,
+    "calls": 704,
+    "progSw": 231,
+    "sys": {
+     "render": 18.37,
+     "world.step": 4.14,
+     "upd:anon#1": 4.12,
+     "fixed:vehiclesFixed": 1.99,
+     "peds": 1.22,
+     "upd:update": 0.95,
+     "audio": 0.86,
+     "gameplay": 0.86,
+     "interiors": 0.72,
+     "upd:anon#13": 0.7,
+     "hud": 0.63,
+     "upd:unstuckTick": 0.38,
+     "fixed:playerFixed": 0.36,
+     "upd:anon#27": 0.21
+    },
+    "q": "high",
+    "tris": 5677339,
+    "pending": 227
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

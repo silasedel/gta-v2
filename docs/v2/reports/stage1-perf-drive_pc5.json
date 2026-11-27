@@ -1,0 +1,404 @@
+{
+ "set": "drive_pc5",
+ "when": "2026-11-17T07:59:45.008Z",
+ "places": {},
+ "drive": {
+  "frames": 1224,
+  "med": 27.6,
+  "p95": 94.7,
+  "p99": 146,
+  "max": 1238.9,
+  "over25": 820,
+  "over50": 100,
+  "avg": 35.69,
+  "spikes": [
+   {
+    "t": 55.6,
+    "gap": 1333,
+    "work": 40,
+    "top": [
+     "render 18.5",
+     "world.step 7.6",
+     "fixed:vehiclesFixed 2.4"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 1021
+   },
+   {
+    "t": 64.2,
+    "gap": 1233,
+    "work": 36,
+    "top": [
+     "render 15.6",
+     "world.step 7.1",
+     "upd:anon#16 2.4"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 1001
+   },
+   {
+    "t": 64.1,
+    "gap": 517,
+    "work": 1238,
+    "top": [
+     "render 1220.6",
+     "world.step 6.4"
+    ],
+    "newPrograms": 0,
+    "newTextures": 1,
+    "newGeometries": 50,
+    "calls": 997
+   },
+   {
+    "t": 77.9,
+    "gap": 483,
+    "work": 317,
+    "top": [
+     "render 285.6",
+     "world.step 21.4",
+     "fixed:vehiclesFixed 3.0"
+    ],
+    "newPrograms": 0,
+    "newTextures": 3,
+    "newGeometries": 4,
+    "calls": 909
+   },
+   {
+    "t": 56.3,
+    "gap": 317,
+    "work": 41,
+    "top": [
+     "render 12.2",
+     "world.step 9.7",
+     "upd:update 3.6",
+     "upd:anon#2 3.4",
+     "fixed:vehiclesFixed 2.6"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 3,
+    "calls": 1049
+   },
+   {
+    "t": 78,
+    "gap": 317,
+    "work": 49,
+    "top": [
+     "world.step 22.0",
+     "render 11.3",
+     "upd:anon#16 3.5",
+     "fixed:vehiclesFixed 2.8"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 889
+   },
+   {
+    "t": 79.7,
+    "gap": 300,
+    "work": 35,
+    "top": [
+     "render 11.1",
+     "world.step 7.6",
+     "upd:anon#2 4.3",
+     "fixed:vehiclesFixed 3.2"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 766
+   },
+   {
+    "t": 55.7,
+    "gap": 233,
+    "work": 49,
+    "top": [
+     "render 16.3",
+     "world.step 9.4",
+     "upd:anon#2 5.0",
+     "fixed:vehiclesFixed 4.1",
+     "upd:update 4.0",
+     "upd:anon#16 2.1"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 2,
+    "calls": 1006
+   },
+   {
+    "t": 56.1,
+    "gap": 200,
+    "work": 40,
+    "top": [
+     "render 15.6",
+     "world.step 10.7",
+     "fixed:vehiclesFixed 3.5"
+    ],
+    "newPrograms": 0,
+    "newTextures": 1,
+    "newGeometries": 15,
+    "calls": 1276
+   },
+   {
+    "t": 73.9,
+    "gap": 183,
+    "work": 121,
+    "top": [
+     "render 99.1",
+     "world.step 7.4"
+    ],
+    "newPrograms": 0,
+    "newTextures": 23,
+    "newGeometries": 24,
+    "calls": 836
+   },
+   {
+    "t": 73.8,
+    "gap": 167,
+    "work": 169,
+    "top": [
+     "render 153.0",
+     "world.step 6.7"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 10,
+    "calls": 713
+   },
+   {
+    "t": 66.8,
+    "gap": 150,
+    "work": 40,
+    "top": [
+     "render 16.6",
+     "world.step 7.8",
+     "fixed:vehiclesFixed 2.5",
+     "upd:unstuckTick 2.1"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 1070
+   }
+  ],
+  "longTasks": [
+   {
+    "t": 119,
+    "ms": 483,
+    "src": "unknown"
+   },
+   {
+    "t": 119.5,
+    "ms": 318,
+    "src": "unknown"
+   },
+   {
+    "t": 121.4,
+    "ms": 294,
+    "src": "unknown"
+   },
+   {
+    "t": 114.5,
+    "ms": 173,
+    "src": "unknown"
+   },
+   {
+    "t": 114.7,
+    "ms": 170,
+    "src": "unknown"
+   },
+   {
+    "t": 114.3,
+    "ms": 148,
+    "src": "unknown"
+   },
+   {
+    "t": 117,
+    "ms": 141,
+    "src": "unknown"
+   },
+   {
+    "t": 127.8,
+    "ms": 133,
+    "src": "unknown"
+   }
+  ],
+  "upd": [
+   "function groundMaskTick(dt) { _inst.update(dt, globalThis.game); }",
+   "function tick() {\n    const now = performance.now();\n    const ms = now - lastNow;\n    lastNow = now;\n    if (!autoRun || !game.ready || game.ui?.paused || docu",
+   "() => {\n    const b = warmQ[0]; if (!b) return;\n    const r = game.renderer; const t = [b.tex.a, b.tex.n, b.tex.o].find((x) => x && !x.userData.warm);\n    if (!"
+  ],
+  "newPrograms": [
+   "Main Ncl1 2 | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,",
+   "Main Ncl1 2 | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,",
+   "OldHangar M | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,uv,",
+   "OldHangar M | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,uv,",
+   "DoorKnob | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv,false,false,false,false,false,fa",
+   "DoorKnob | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv,false,false,false,false,false,fa",
+   " | depth,VEG_MIRROR,,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,fa",
+   "Bus Stop Material | physical,STANDARD,,highp,srgb,306,256,uv,false,false,false,false,uv,false,false,uv,uv,fals",
+   "Bus Stop Material | physical,STANDARD,,highp,srgb,306,256,uv,false,false,false,false,uv,false,false,uv,uv,fals",
+   " | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,uv,fal",
+   " | depth,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,fa",
+   "Cgaxis Models 70 13 04 | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,false,false,false,false,false,false",
+   "Cgaxis Models 70 13 03 | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false",
+   "Material.001 | physical,STANDARD,,highp,srgb-linear,306,256,false,false,false,false,false,false,false,fal",
+   "Empty | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,",
+   "Cgaxis Models 70 13 04 | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,false,false,false,false,false,false",
+   "Cgaxis Models 70 13 04 | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,false,false,false,false,false,false",
+   "Cgaxis Models 70 13 03 | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false",
+   "Cgaxis Models 70 13 03 | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false",
+   "Material.001 | physical,STANDARD,,highp,srgb-linear,306,256,false,false,false,false,false,false,false,fal",
+   "Material.001 | physical,STANDARD,,highp,srgb-linear,306,256,false,false,false,false,false,false,false,fal",
+   "Empty | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,",
+   "Empty | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,",
+   "house:shopGlass | physical,STANDARD,,highp,srgb,306,256,uv,false,false,false,false,false,false,false,false,f",
+   "house:shopGlass | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,"
+  ],
+  "syncCompiles": [
+   "?",
+   "?",
+   "unspecified",
+   "?",
+   "Material #65",
+   "Material",
+   "Roof",
+   "Material",
+   "Translucent Glass Gray",
+   "Material",
+   "Main Body",
+   "Windows",
+   "Windows",
+   "Blinds",
+   "Billboard",
+   "Glass",
+   "Emmisive",
+   "?",
+   "Lobby Interior Trimsheet",
+   "Building Elements Trim",
+   "Building Facade",
+   "Glass Generic",
+   "AIT01W2W3",
+   "Mtl Concrete",
+   "Mtl Glass",
+   "Material.012",
+   "Material.016",
+   "Concrete Blocks.001",
+   "Lambert13",
+   "Portable Cabin",
+   "Part 03",
+   "?",
+   "flat",
+   "?",
+   "Park Meter",
+   "sig-lens-ped_walk",
+   "sig-lens-ped_dont",
+   "?",
+   "?",
+   "Wooden Planks",
+   "?",
+   "Glass Main",
+   "Glass Main",
+   "?",
+   "?",
+   "Glass Green",
+   "Glass Green",
+   "Basalt Stone",
+   "Window Glass",
+   "Roof",
+   "Metal22-basecolor",
+   "Material",
+   "Translucent Glass Gray",
+   "Roof",
+   "Metal22-basecolor",
+   "Material",
+   "Translucent Glass Gray",
+   "AIT01W2W3",
+   "Concrete Blocks.001",
+   "Facades 06",
+   "Windows",
+   "?",
+   "Roof",
+   "DoorFrame",
+   "Windows",
+   "Roof",
+   "DoorFrame",
+   "Windows",
+   "Air Conditioning",
+   "LeakingMoss",
+   "EletricBox",
+   "Windows",
+   "GunStoresign",
+   "Window Glass",
+   "Misc",
+   "?",
+   "Window Glass",
+   "Misc",
+   "?",
+   "Air Conditioning",
+   "LeakingMoss",
+   "EletricBox",
+   "Windows",
+   "GunStoresign",
+   "Color M08",
+   "Translucent Glass Gray",
+   "Color M08",
+   "Translucent Glass Gray",
+   "Cgaxis Models 70 13 04",
+   "Cgaxis Models 70 13 03",
+   "Material.001",
+   "Orange Plastic C",
+   "Decorative Wooden Wall Panels Vlsjeec Qwve",
+   "Empty",
+   "Cgaxis Models 70 13 04",
+   "Cgaxis Models 70 13 03",
+   "Material.001",
+   "Decorative Wooden Wall Panels Vlsjeec Qwve",
+   "Empty",
+   "Trimsheet",
+   "GLASS BUILDING",
+   "Red Beam",
+   "terrain-lod",
+   "facade-far",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "Doors",
+   "EletricBox",
+   "Windows",
+   "GunStoresign",
+   "Lambert1",
+   "Main Ncl1 2",
+   "OldHangar M",
+   "SouthlineWetSSR",
+   "DoorKnob",
+   "?",
+   "?",
+   "?",
+   "Cgaxis Models 70 13 04",
+   "Cgaxis Models 70 13 03",
+   "Material.001",
+   "Empty",
+   "house:shopGlass"
+  ],
+  "precompile": {
+   "queued": 285,
+   "compiled": 562,
+   "ms": 1526.8000016212463,
+   "errors": 0,
+   "textures": 812,
+   "held": 104
+  },
+  "tiles": 428
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

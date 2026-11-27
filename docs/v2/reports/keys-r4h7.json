@@ -1,0 +1,40 @@
+{
+  "set": "r4h7",
+  "when": "2026-11-18T16:32:02.588Z",
+  "shots": {
+    "s08_water": {
+      "avgMs": 16.59,
+      "p95Ms": 18.4,
+      "calls": 1413,
+      "tris": 6957445
+    },
+    "s05_hall": {
+      "avgMs": 16.66,
+      "p95Ms": 17.7,
+      "calls": 1413,
+      "tris": 6957445
+    },
+    "s07_kitchen": {
+      "avgMs": 16.65,
+      "p95Ms": 18.1,
+      "calls": 1413,
+      "tris": 6957445
+    },
+    "s09_terra": {
+      "avgMs": 16.57,
+      "p95Ms": 17.8,
+      "calls": 1413,
+      "tris": 6957445
+    },
+    "s06_living": {
+      "avgMs": 16.59,
+      "p95Ms": 17.2,
+      "calls": 1413,
+      "tris": 6957445
+    }
+  },
+  "errors": [
+    "ERR [physics] Rapier panic — physics halted Error: recursive use of an object detected which would lead to unsafe aliasing in rust\n    at I3.wbg.__wbindgen_throw (http://127.0.0.1:5200/node_modules/.vite/deps/@dimforge_rapier3d-compat.js?v=7265e919:2632:13)\n    at wasm://wasm/0057e15e:wasm-function[1747]:0x14d54e\n    at wasm://wasm/0057e15e:wasm-function[1749]:0x14d56a\n    at wasm://wasm/0057e15e:wasm-function[554]:0xf970b\n    at KA.step (http://127.0.0.1:5200/node_modules/.vite/deps/@dimforge_rapie",
+    "ERR Error: recursive use of an object detected which would lead to unsafe aliasing in rust\n    at I3.wbg.__wbindgen_throw (http://127.0.0.1:5200/node_modules/.vite/deps/@dimforge_rapier3d-compat.js?v=7265e919:2632:13)\n    at wasm://wasm/0057e15e:wasm-function[1747]:0x14d54e\n    at wasm://wasm/0057e15e:wasm-function[1749]:0x14d56a\n    at wasm://wasm/0057e15e:wasm-function[1499]:0x14a349\n    at set dt (http://127.0.0.1:5200/node_modules/.vite/deps/@dimforge_rapier3d-compat.js?v=7265e919:1346:7)\n    at"
+  ]
+}

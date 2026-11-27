@@ -1,0 +1,17 @@
+{
+ "steps": {
+  "go": "{\"readyS\":33.62,\"timedOut\":false}",
+  "star1": 1,
+  "units1": "{\"lvl\":1,\"phase\":\"search\",\"n\":0,\"m\":{},\"near\":[],\"cars\":1,\"hp\":100,\"tactics\":{\"pit\":0,\"cutoff\":0,\"rollingBlock\":0,\"boxIn\":0,\"roadblocks\":0,\"lkpCalls\":0,\"military\":0,\"soldiers\":0},\"cops\":[],\"float\":0,\"sink\":0}",
+  "units1b": "{\"lvl\":1,\"phase\":\"search\",\"n\":1,\"m\":{\"car:search\":1},\"near\":[19],\"cars\":1,\"hp\":100,\"tactics\":{\"pit\":0,\"cutoff\":0,\"rollingBlock\":0,\"boxIn\":0,\"roadblocks\":0,\"lkpCalls\":0,\"military\":0,\"soldiers\":0},\"cops\":[],\"float\":1,\"sink\":0}",
+  "star3": 3,
+  "units3": "{\"lvl\":3,\"phase\":\"pursuit\",\"n\":1,\"m\":{\"car:chase\":1},\"near\":[8],\"cars\":3,\"hp\":77.58626575427755,\"tactics\":{\"pit\":0,\"cutoff\":0,\"rollingBlock\":0,\"boxIn\":0,\"roadblocks\":0,\"lkpCalls\":0,\"military\":0,\"soldiers\":0},\"cops\":[],\"float\":1,\"sink\":0}",
+  "closeCop": "none",
+  "star5": 5,
+  "units5": "{\"lvl\":6,\"phase\":\"pursuit\",\"n\":11,\"m\":{\"car:chase\":10,\"deadsearch\":1},\"near\":[7,8,8,8,8,8,8,8],\"cars\":8,\"hp\":100,\"tactics\":{\"pit\":0,\"cutoff\":0,\"rollingBlock\":0,\"boxIn\":0,\"roadblocks\":0,\"lkpCalls\":0,\"military\":3,\"soldiers\":4},\"cops\":[],\"float\":0,\"sink\":0}",
+  "overview": 1,
+  "surrender": false,
+  "after": "{\"lvl\":0,\"title\":false,\"busted\":false,\"hist\":[{\"t\":19.7,\"level\":1,\"before\":0,\"reason\":\"assault\"},{\"t\":45.5,\"level\":3,\"before\":1,\"reason\":\"set\"},{\"t\":74.7,\"level\":5,\"before\":3,\"reason\":\"set\"},{\"t\":100.2,\"level\":6,\"before\":5,\"reason\":\"cop_murder\"},{\"t\":105.7,\"level\":0,\"before\":6,\"reason\":\"processed\"}]}"
+ },
+ "errors": []
+}

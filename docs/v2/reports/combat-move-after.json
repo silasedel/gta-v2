@@ -1,0 +1,296 @@
+{
+ "tag": "after",
+ "areas": {
+  "keylargo": {
+   "curbs": [
+    {
+     "step": 0.15,
+     "at": [
+      -793.7,
+      5254.1
+     ],
+     "n": [
+      -0.91,
+      -0.42
+     ],
+     "walk": {
+      "reached": true,
+      "t": 15.13,
+      "stuckT": 0,
+      "stuckMax": 0,
+      "slowT": 0.79,
+      "air": 0,
+      "fellThrough": 0,
+      "popMax": 0.1
+     },
+     "jog": {
+      "reached": true,
+      "t": 7.56,
+      "stuckT": 0,
+      "stuckMax": 0,
+      "slowT": 1.15,
+      "air": 0,
+      "fellThrough": 0,
+      "popMax": 0.1
+     },
+     "diagonal": {
+      "reached": true,
+      "t": 5.8,
+      "stuckT": 0,
+      "stuckMax": 0,
+      "slowT": 0.12,
+      "air": 0,
+      "fellThrough": 0,
+      "popMax": 0.1
+     }
+    },
+    {
+     "step": 0.15,
+     "at": [
+      -1024.6,
+      5384.3
+     ],
+     "n": [
+      0.48,
+      0.88
+     ],
+     "walk": {
+      "reached": true,
+      "t": 14.21,
+      "stuckT": 0,
+      "stuckMax": 0,
+      "slowT": 0.76,
+      "air": 0,
+      "fellThrough": 0,
+      "popMax": 0.1
+     },
+     "jog": {
+      "reached": true,
+      "t": 7.89,
+      "stuckT": 0,
+      "stuckMax": 0,
+      "slowT": 1.32,
+      "air": 1,
+      "fellThrough": 0,
+      "popMax": 0.1
+     },
+     "diagonal": {
+      "reached": true,
+      "t": 5.18,
+      "stuckT": 0,
+      "stuckMax": 0,
+      "slowT": 0,
+      "air": 0,
+      "fellThrough": 0,
+      "popMax": 0.1
+     }
+    }
+   ],
+   "slides": [
+    {
+     "wall": [
+      -1102.2,
+      5420.3
+     ],
+     "atWallT": 1.36,
+     "alongSpeed": 0.76,
+     "snagFrames": 0,
+     "wallFrames": 24,
+     "through": 0
+    },
+    {
+     "wall": [
+      -972.5,
+      5177.6
+     ],
+     "atWallT": 1.28,
+     "alongSpeed": 0.8,
+     "snagFrames": 0,
+     "wallFrames": 23,
+     "through": 0
+    }
+   ],
+   "cam": [
+    {
+     "frames": 49,
+     "cameraInside": 0,
+     "wallBetween": 0,
+     "firstInside": null
+    },
+    {
+     "frames": 40,
+     "cameraInside": 0,
+     "wallBetween": 0,
+     "firstInside": null
+    }
+   ]
+  },
+  "downtown": {
+   "curbs": [
+    {
+     "step": 0.1,
+     "at": [
+      497.8,
+      -599.7
+     ],
+     "n": [
+      -0.97,
+      -0.23
+     ],
+     "walk": {
+      "reached": false,
+      "t": 22.02,
+      "stuckT": 21.47,
+      "stuckMax": 21.47,
+      "slowT": 21.47,
+      "air": 0,
+      "fellThrough": 0,
+      "popMax": 0,
+      "stuckAt": [
+       496.83,
+       0.05,
+       -599.93
+      ],
+      "stuckGrounded": true,
+      "stuckWp": 0
+     },
+     "jog": {
+      "reached": true,
+      "t": 9.4,
+      "stuckT": 0.84,
+      "stuckMax": 0.84,
+      "slowT": 2.43,
+      "air": 1,
+      "fellThrough": 0,
+      "popMax": 0.15,
+      "stuckAt": [
+       496.83,
+       0.05,
+       -599.93
+      ],
+      "stuckGrounded": true,
+      "stuckWp": 0
+     },
+     "diagonal": {
+      "reached": true,
+      "t": 6.22,
+      "stuckT": 0,
+      "stuckMax": 0,
+      "slowT": 0,
+      "air": 0,
+      "fellThrough": 0,
+      "popMax": 0.1
+     }
+    },
+    {
+     "step": 0.1,
+     "at": [
+      424.8,
+      -433.2
+     ],
+     "n": [
+      -0.97,
+      0.26
+     ],
+     "walk": {
+      "reached": true,
+      "t": 13.48,
+      "stuckT": 0,
+      "stuckMax": 0,
+      "slowT": 0.35,
+      "air": 0,
+      "fellThrough": 0,
+      "popMax": 0.1
+     },
+     "jog": {
+      "reached": true,
+      "t": 7.04,
+      "stuckT": 0,
+      "stuckMax": 0,
+      "slowT": 1.17,
+      "air": 0,
+      "fellThrough": 0,
+      "popMax": 0.1
+     },
+     "diagonal": {
+      "reached": true,
+      "t": 5.62,
+      "stuckT": 0,
+      "stuckMax": 0,
+      "slowT": 0,
+      "air": 0,
+      "fellThrough": 0,
+      "popMax": 0.1
+     }
+    }
+   ],
+   "slides": [
+    {
+     "wall": [
+      507.3,
+      -595.8
+     ],
+     "atWallT": 1.64,
+     "alongSpeed": 1.01,
+     "snagFrames": 0,
+     "wallFrames": 36,
+     "through": 18
+    },
+    {
+     "wall": [
+      265,
+      -555.8
+     ],
+     "atWallT": 0,
+     "alongSpeed": null,
+     "snagFrames": 0,
+     "wallFrames": 0,
+     "through": 0
+    }
+   ],
+   "cam": [
+    {
+     "frames": 26,
+     "cameraInside": 26,
+     "wallBetween": 0,
+     "firstInside": {
+      "cam": [
+       507.32,
+       1.73,
+       -596.74
+      ],
+      "type": 6,
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "ground": 0.15
+     }
+    },
+    {
+     "frames": 30,
+     "cameraInside": 0,
+     "wallBetween": 0,
+     "firstInside": null
+    }
+   ]
+  }
+ },
+ "vault": null,
+ "summary": {
+  "curbRuns": 12,
+  "curbReached": 11,
+  "curbStuckSecs": 22.31,
+  "curbSlowSecs": 29.56,
+  "fellThroughFrames": 0,
+  "slideAlongSpeed": 0.64,
+  "slideSnagFrames": 0,
+  "slideThrough": 18,
+  "cameraInsideFrames": 26,
+  "cameraWallBetweenFrames": 0,
+  "cameraFrames": 145,
+  "vault": null,
+  "consoleErrors": 0
+ }
+}

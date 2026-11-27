@@ -1,0 +1,38 @@
+{
+ "set": "sp1",
+ "when": "2026-11-18T03:25:07.884Z",
+ "runs": {
+  "A": {
+   "spawn_view": {
+    "avgMs": 90.23,
+    "p95Ms": 109.5,
+    "calls": 901,
+    "tris": 9077180
+   },
+   "spawn_close": {
+    "avgMs": 62.36,
+    "p95Ms": 86,
+    "calls": 929,
+    "tris": 9346692
+   },
+   "canopy_cam": {
+    "avgMs": 55.27,
+    "p95Ms": 73.6,
+    "calls": 905,
+    "tris": 9227730
+   },
+   "bougain": {
+    "avgMs": 60.09,
+    "p95Ms": 83.5,
+    "calls": 1074,
+    "tris": 9553663
+   },
+   "royal_bark": {
+    "avgMs": 28.17,
+    "p95Ms": 38.4,
+    "calls": 700,
+    "tris": 4470075
+   }
+  }
+ }
+}

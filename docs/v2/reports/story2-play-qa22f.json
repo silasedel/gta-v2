@@ -1,0 +1,70 @@
+{
+ "when": "2026-11-22T00:17:20.884Z",
+ "args": {
+  "missions": "story2.tailLights,story2.wheelman,story2.cleanSweep",
+  "pick": "ram,lose,van",
+  "tag": "qa22f",
+  "max": "520"
+ },
+ "missions": {
+  "story2.tailLights": {
+   "steps": [
+    "brief",
+    "how",
+    "car",
+    "chase",
+    "drop",
+    "bag",
+    "out"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 72305,
+   "seconds": 72,
+   "errors": []
+  },
+  "story2.wheelman": {
+   "steps": [
+    "brief",
+    "car",
+    "position",
+    "wait",
+    "out",
+    "how",
+    "swap",
+    "lose",
+    "drop",
+    "end"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 147634,
+   "seconds": 85,
+   "errors": []
+  },
+  "story2.cleanSweep": {
+   "steps": [
+    "brief",
+    "way",
+    "in",
+    "desk",
+    "out",
+    "clear"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 236323,
+   "seconds": 67,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "ok": true,
+ "forced": [],
+ "seconds": 304
+}

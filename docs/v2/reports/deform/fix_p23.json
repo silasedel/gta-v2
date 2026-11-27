@@ -1,0 +1,440 @@
+{
+ "id": "p23",
+ "lods": {
+  "LOD0_body": {
+   "before": {
+    "shoulder": {
+     "crease": 133,
+     "collapse": 348,
+     "stretch": 0,
+     "dist": 1.1882,
+     "tris": 27150,
+     "spikes": 52,
+     "rate": 17.72
+    },
+    "elbow": {
+     "crease": 35,
+     "collapse": 46,
+     "stretch": 0,
+     "dist": 0.4551,
+     "tris": 4964,
+     "spikes": 27,
+     "rate": 16.32
+    },
+    "wrist": {
+     "crease": 63,
+     "collapse": 30,
+     "stretch": 0,
+     "dist": 0.2728,
+     "tris": 1283,
+     "spikes": 0,
+     "rate": 72.49
+    },
+    "hip": {
+     "crease": 264,
+     "collapse": 691,
+     "stretch": 11,
+     "dist": 1.4494,
+     "tris": 37104,
+     "spikes": 292,
+     "rate": 26.63
+    },
+    "knee": {
+     "crease": 98,
+     "collapse": 188,
+     "stretch": 0,
+     "dist": 0.5992,
+     "tris": 11504,
+     "spikes": 281,
+     "rate": 24.86
+    },
+    "neck": {
+     "crease": 15,
+     "collapse": 32,
+     "stretch": 0,
+     "dist": 0.2624,
+     "tris": 6310,
+     "spikes": 0,
+     "rate": 7.45
+    }
+   },
+   "after": {
+    "shoulder": {
+     "crease": 226,
+     "collapse": 270,
+     "stretch": 0,
+     "dist": 1.2273,
+     "tris": 27150,
+     "spikes": 12,
+     "rate": 18.27
+    },
+    "elbow": {
+     "crease": 33,
+     "collapse": 65,
+     "stretch": 0,
+     "dist": 0.5818,
+     "tris": 4964,
+     "spikes": 5,
+     "rate": 19.74
+    },
+    "wrist": {
+     "crease": 17,
+     "collapse": 16,
+     "stretch": 0,
+     "dist": 0.5741,
+     "tris": 1283,
+     "spikes": 0,
+     "rate": 25.72
+    },
+    "hip": {
+     "crease": 290,
+     "collapse": 705,
+     "stretch": 2,
+     "dist": 1.4835,
+     "tris": 37104,
+     "spikes": 96,
+     "rate": 26.98
+    },
+    "knee": {
+     "crease": 98,
+     "collapse": 188,
+     "stretch": 0,
+     "dist": 0.5992,
+     "tris": 11504,
+     "spikes": 95,
+     "rate": 24.86
+    },
+    "neck": {
+     "crease": 25,
+     "collapse": 28,
+     "stretch": 0,
+     "dist": 0.2979,
+     "tris": 6310,
+     "spikes": 0,
+     "rate": 8.4
+    }
+   },
+   "choice": {
+    "shoulder": {
+     "iters": 10,
+     "radius": 1.5
+    },
+    "elbow": {
+     "iters": 0,
+     "radius": 1.0
+    },
+    "wrist": {
+     "iters": 40,
+     "radius": 1.5
+    },
+    "hip": {
+     "iters": 0,
+     "radius": 1.0
+    },
+    "knee": {
+     "iters": 0,
+     "radius": 1.0
+    },
+    "neck": {
+     "iters": 40,
+     "radius": 1.5
+    }
+   },
+   "pruned": 0,
+   "total": [
+    5405.1,
+    3197.6
+   ]
+  },
+  "LOD1_body": {
+   "before": {
+    "shoulder": {
+     "crease": 41,
+     "collapse": 45,
+     "stretch": 0,
+     "dist": 1.1808,
+     "tris": 3189,
+     "spikes": 0,
+     "rate": 26.97
+    },
+    "elbow": {
+     "crease": 35,
+     "collapse": 7,
+     "stretch": 0,
+     "dist": 0.4608,
+     "tris": 580,
+     "spikes": 0,
+     "rate": 72.41
+    },
+    "wrist": {
+     "crease": 21,
+     "collapse": 5,
+     "stretch": 0,
+     "dist": 0.3988,
+     "tris": 151,
+     "spikes": 0,
+     "rate": 172.19
+    },
+    "hip": {
+     "crease": 141,
+     "collapse": 82,
+     "stretch": 1,
+     "dist": 1.5438,
+     "tris": 3468,
+     "spikes": 3,
+     "rate": 65.17
+    },
+    "knee": {
+     "crease": 61,
+     "collapse": 16,
+     "stretch": 0,
+     "dist": 0.5849,
+     "tris": 1132,
+     "spikes": 3,
+     "rate": 68.02
+    },
+    "neck": {
+     "crease": 8,
+     "collapse": 0,
+     "stretch": 0,
+     "dist": 0.2506,
+     "tris": 848,
+     "spikes": 0,
+     "rate": 9.43
+    }
+   },
+   "after": {
+    "shoulder": {
+     "crease": 41,
+     "collapse": 45,
+     "stretch": 0,
+     "dist": 1.1808,
+     "tris": 3189,
+     "spikes": 0,
+     "rate": 26.97
+    },
+    "elbow": {
+     "crease": 35,
+     "collapse": 7,
+     "stretch": 0,
+     "dist": 0.4608,
+     "tris": 580,
+     "spikes": 0,
+     "rate": 72.41
+    },
+    "wrist": {
+     "crease": 21,
+     "collapse": 5,
+     "stretch": 0,
+     "dist": 0.3988,
+     "tris": 151,
+     "spikes": 0,
+     "rate": 172.19
+    },
+    "hip": {
+     "crease": 141,
+     "collapse": 82,
+     "stretch": 1,
+     "dist": 1.5438,
+     "tris": 3468,
+     "spikes": 3,
+     "rate": 65.17
+    },
+    "knee": {
+     "crease": 38,
+     "collapse": 25,
+     "stretch": 0,
+     "dist": 0.828,
+     "tris": 1132,
+     "spikes": 3,
+     "rate": 55.65
+    },
+    "neck": {
+     "crease": 8,
+     "collapse": 0,
+     "stretch": 0,
+     "dist": 0.2506,
+     "tris": 848,
+     "spikes": 0,
+     "rate": 9.43
+    }
+   },
+   "choice": {
+    "shoulder": {
+     "iters": 0,
+     "radius": 1.0
+    },
+    "elbow": {
+     "iters": 0,
+     "radius": 1.0
+    },
+    "wrist": {
+     "iters": 0,
+     "radius": 1.0
+    },
+    "hip": {
+     "iters": 0,
+     "radius": 1.0
+    },
+    "knee": {
+     "iters": 4,
+     "radius": 1.0
+    },
+    "neck": {
+     "iters": 0,
+     "radius": 1.0
+    }
+   },
+   "pruned": 0,
+   "total": [
+    671.8,
+    667.5
+   ]
+  },
+  "LOD2_body": {
+   "before": {
+    "shoulder": {
+     "crease": 28,
+     "collapse": 13,
+     "stretch": 0,
+     "dist": 1.1839,
+     "tris": 900,
+     "spikes": 0,
+     "rate": 45.56
+    },
+    "elbow": {
+     "crease": 22,
+     "collapse": 1,
+     "stretch": 0,
+     "dist": 0.5474,
+     "tris": 184,
+     "spikes": 0,
+     "rate": 125.0
+    },
+    "wrist": {
+     "crease": 12,
+     "collapse": 2,
+     "stretch": 0,
+     "dist": 0.4406,
+     "tris": 57,
+     "spikes": 0,
+     "rate": 245.61
+    },
+    "hip": {
+     "crease": 63,
+     "collapse": 16,
+     "stretch": 0,
+     "dist": 1.5562,
+     "tris": 990,
+     "spikes": 0,
+     "rate": 79.8
+    },
+    "knee": {
+     "crease": 30,
+     "collapse": 4,
+     "stretch": 0,
+     "dist": 0.6267,
+     "tris": 332,
+     "spikes": 0,
+     "rate": 102.41
+    },
+    "neck": {
+     "crease": 3,
+     "collapse": 0,
+     "stretch": 0,
+     "dist": 0.2821,
+     "tris": 252,
+     "spikes": 0,
+     "rate": 11.9
+    }
+   },
+   "after": {
+    "shoulder": {
+     "crease": 28,
+     "collapse": 8,
+     "stretch": 0,
+     "dist": 1.2292,
+     "tris": 900,
+     "spikes": 0,
+     "rate": 40.0
+    },
+    "elbow": {
+     "crease": 22,
+     "collapse": 2,
+     "stretch": 1,
+     "dist": 1.009,
+     "tris": 184,
+     "spikes": 2,
+     "rate": 146.74
+    },
+    "wrist": {
+     "crease": 7,
+     "collapse": 1,
+     "stretch": 0,
+     "dist": 0.4879,
+     "tris": 57,
+     "spikes": 0,
+     "rate": 140.35
+    },
+    "hip": {
+     "crease": 26,
+     "collapse": 22,
+     "stretch": 0,
+     "dist": 1.8719,
+     "tris": 990,
+     "spikes": 0,
+     "rate": 48.48
+    },
+    "knee": {
+     "crease": 30,
+     "collapse": 4,
+     "stretch": 0,
+     "dist": 0.6334,
+     "tris": 332,
+     "spikes": 0,
+     "rate": 102.41
+    },
+    "neck": {
+     "crease": 2,
+     "collapse": 1,
+     "stretch": 0,
+     "dist": 0.3096,
+     "tris": 252,
+     "spikes": 0,
+     "rate": 11.9
+    }
+   },
+   "choice": {
+    "shoulder": {
+     "iters": 4,
+     "radius": 1.0
+    },
+    "elbow": {
+     "iters": 0,
+     "radius": 1.0
+    },
+    "wrist": {
+     "iters": 4,
+     "radius": 1.0
+    },
+    "hip": {
+     "iters": 20,
+     "radius": 1.0
+    },
+    "knee": {
+     "iters": 0,
+     "radius": 1.0
+    },
+    "neck": {
+     "iters": 0,
+     "radius": 1.0
+    }
+   },
+   "pruned": 0,
+   "total": [
+    379.5,
+    387.6
+   ]
+  }
+ }
+}

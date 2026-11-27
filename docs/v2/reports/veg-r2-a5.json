@@ -1,0 +1,82 @@
+{
+ "set": "a5",
+ "when": "2026-11-17T14:56:49.584Z",
+ "runs": {
+  "A": {
+   "sr955": {
+    "avgMs": 42.13,
+    "p95Ms": 51.3,
+    "calls": 894,
+    "tris": 8561157
+   },
+   "sr916": {
+    "avgMs": 50.97,
+    "p95Ms": 70.3,
+    "calls": 762,
+    "tris": 5883041
+   },
+   "nico_deck": {
+    "avgMs": 32.71,
+    "p95Ms": 47.6,
+    "calls": 763,
+    "tris": 7238444
+   },
+   "palms_row": {
+    "avgMs": 284.89,
+    "p95Ms": 40.6,
+    "calls": 579,
+    "tris": 3807609
+   },
+   "b_shade_tree": {
+    "avgMs": 36.45,
+    "p95Ms": 49.4,
+    "calls": 656,
+    "tris": 4408948
+   },
+   "b_poinciana": {
+    "avgMs": 36.68,
+    "p95Ms": 44.3,
+    "calls": 1029,
+    "tris": 4831171
+   }
+  },
+  "B": {
+   "sr955": {
+    "avgMs": 125.55,
+    "p95Ms": 460.1,
+    "calls": 764,
+    "tris": 8347303
+   },
+   "sr916": {
+    "avgMs": 32.94,
+    "p95Ms": 42.6,
+    "calls": 780,
+    "tris": 5896721
+   },
+   "nico_deck": {
+    "avgMs": 31.2,
+    "p95Ms": 39.6,
+    "calls": 835,
+    "tris": 7545971
+   },
+   "palms_row": {
+    "avgMs": 39.58,
+    "p95Ms": 99.4,
+    "calls": 622,
+    "tris": 3886356
+   },
+   "b_shade_tree": {
+    "avgMs": 34.66,
+    "p95Ms": 44,
+    "calls": 667,
+    "tris": 4400505
+   },
+   "b_poinciana": {
+    "avgMs": 41.12,
+    "p95Ms": 53.7,
+    "calls": 1053,
+    "tris": 4792350
+   }
+  }
+ }
+}

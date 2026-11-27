@@ -1,0 +1,141 @@
+{
+ "hour": 12,
+ "tag": "before",
+ "q": "",
+ "sites": {
+  "downtown": {
+   "at": {
+    "x": 432.6,
+    "z": -146.6
+   },
+   "samples": 3444,
+   "walking": 1633,
+   "road": 5,
+   "midblock": 0,
+   "building": 0,
+   "standRoad": 5,
+   "crossing": 11,
+   "uniqueViolators": {
+    "road": 2
+   },
+   "crowd": 90,
+   "near": 29,
+   "msPeds": 2.598,
+   "msPeople": 1.836,
+   "fps": 12.000685753471865,
+   "bad": [
+    {
+     "k": "road",
+     "tier": "crowd",
+     "x": 488,
+     "z": -217,
+     "edge": "secondary",
+     "w": 10,
+     "off": 7.2,
+     "path": false,
+     "mode": "crowd"
+    },
+    {
+     "k": "road",
+     "tier": "crowd",
+     "x": 488,
+     "z": -217,
+     "edge": "secondary",
+     "w": 10,
+     "off": 7.2,
+     "path": true,
+     "mode": "crowd"
+    },
+    {
+     "k": "standRoad",
+     "tier": "crowd",
+     "x": 488,
+     "z": -217,
+     "edge": "secondary",
+     "w": 10,
+     "off": 7.2,
+     "path": true,
+     "mode": "crowd"
+    },
+    {
+     "k": "road",
+     "tier": "crowd",
+     "x": 488,
+     "z": -216,
+     "edge": "secondary",
+     "w": 10,
+     "off": 6.3,
+     "path": true,
+     "mode": "crowd"
+    },
+    {
+     "k": "standRoad",
+     "tier": "crowd",
+     "x": 488,
+     "z": -217,
+     "edge": "secondary",
+     "w": 10,
+     "off": 7.2,
+     "path": true,
+     "mode": "crowd"
+    }
+   ]
+  },
+  "brickell": {
+   "at": {
+    "x": 58.6,
+    "z": 1752.6000000000001
+   },
+   "samples": 4066,
+   "walking": 1841,
+   "road": 14,
+   "midblock": 0,
+   "building": 0,
+   "standRoad": 0,
+   "crossing": 73,
+   "uniqueViolators": {
+    "road": 1
+   },
+   "crowd": 96,
+   "near": 28,
+   "msPeds": 4.279,
+   "msPeople": 1.383,
+   "fps": 11.828699984277243,
+   "bad": [
+    {
+     "k": "road",
+     "tier": "near",
+     "x": 69,
+     "z": 1747,
+     "edge": "primary",
+     "w": 15,
+     "off": 7.8,
+     "path": false,
+     "mode": "near"
+    },
+    {
+     "k": "road",
+     "tier": "near",
+     "x": 70,
+     "z": 1747,
+     "edge": "primary",
+     "w": 15,
+     "off": 7.8,
+     "path": true,
+     "mode": "near"
+    },
+    {
+     "k": "road",
+     "tier": "near",
+     "x": 72,
+     "z": 1748,
+     "edge": "primary",
+     "w": 15,
+     "off": 7.8,
+     "path": true,
+     "mode": "near"
+    }
+   ]
+  }
+ }
+}

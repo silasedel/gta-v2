@@ -1,0 +1,54 @@
+{
+ "cuts": [
+  {
+   "shot": 0,
+   "cst": 0,
+   "cue": null,
+   "trackT": null
+  },
+  {
+   "shot": 1,
+   "cst": 5.04,
+   "cue": "intro_boat_dragonfly",
+   "trackT": 5.01,
+   "offBeat": 0.01
+  },
+  {
+   "shot": 2,
+   "cst": 11.69,
+   "cue": "intro_boat_dragonfly",
+   "trackT": 11.67,
+   "offBeat": 0
+  },
+  {
+   "shot": 3,
+   "cst": 17.04,
+   "cue": "intro_boat_dragonfly",
+   "trackT": 17.07,
+   "offBeat": 0.07
+  },
+  {
+   "shot": 4,
+   "cst": 21.69,
+   "cue": "intro_boat_dragonfly",
+   "trackT": 21.67,
+   "offBeat": 0
+  }
+ ],
+ "cues": [
+  {
+   "cue": "intro_boat_dragonfly",
+   "cs": "intro2.switchNico.dock",
+   "cst": 0
+  }
+ ],
+ "q": "",
+ "twoShot": {
+  "shot": 4,
+  "cst": 21.69,
+  "cue": "intro_boat_dragonfly",
+  "trackT": 21.67,
+  "offBeat": 0
+ },
+ "beatOffset": -0.69
+}

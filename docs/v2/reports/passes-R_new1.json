@@ -1,0 +1,382 @@
+{
+ "q": "",
+ "runs": [
+  {
+   "seg": "downtown",
+   "frames": 90,
+   "gapMed": 48.7,
+   "mainProjMs": 9.63,
+   "mainSubmitMs": 11.71,
+   "sys": "render:22.9 upd:update:7.4 upd:anon#2:6.9 world.step:5.8 peds:1.7 fixed:vehiclesFixed:1.6 upd:anon#39:1.4 upd:anon#67:1.0",
+   "infoCalls": 721,
+   "matrixWorldMs": 2.88,
+   "nodes": 11933,
+   "visNodes": 4184,
+   "visMeshes": 2088,
+   "frustumCulledOff": 175,
+   "programsLive": 1264,
+   "passes": {
+    "Scene|1024x1024": {
+     "msPerFrame": 0.07,
+     "drawsPerFrame": 9.2,
+     "rendersPerFrame": 0.22,
+     "trisK": 15,
+     "programs": 3,
+     "top": "Scene:9.2"
+    },
+    "shadow(all)": {
+     "msPerFrame": 1.92,
+     "drawsPerFrame": 0,
+     "rendersPerFrame": 0,
+     "trisK": 0,
+     "programs": 0,
+     "top": ""
+    },
+    "Scene|512x512": {
+     "msPerFrame": 0.03,
+     "drawsPerFrame": 1.3,
+     "rendersPerFrame": 1.3,
+     "trisK": 0,
+     "programs": 2,
+     "top": "Scene:1.3"
+    },
+    "Scene|256x256": {
+     "msPerFrame": 0.11,
+     "drawsPerFrame": 2.6,
+     "rendersPerFrame": 2.57,
+     "trisK": 0,
+     "programs": 1,
+     "top": "Scene:2.6"
+    },
+    "Scene|1814.3999999999999x1138.8": {
+     "msPerFrame": 21.53,
+     "drawsPerFrame": 693.4,
+     "rendersPerFrame": 3.96,
+     "trisK": 7075,
+     "programs": 238,
+     "top": "Mesh:145.6 library-buildings:86.8 countryside:75.0 airport-mia:62.4 gl:46.5 air-traffic:42.4 npc-people-crowd:40.5 Group:36.9 tile-near:24.4 tile-near-:11.7"
+    },
+    "shadow:sun-dynamic-shadows": {
+     "msPerFrame": 0,
+     "drawsPerFrame": 16.4,
+     "drawsPerRender": 17,
+     "rendersPerFrame": 0.99,
+     "trisK": 302,
+     "programs": 8,
+     "top": "set:civic-police:6.9 Group:5.5 stealth-mia:3.0 character-player:1.0"
+    },
+    "Scene|908x570": {
+     "msPerFrame": 0.02,
+     "drawsPerFrame": 1,
+     "rendersPerFrame": 0.99,
+     "trisK": 0,
+     "programs": 1,
+     "top": "Scene:1.0"
+    },
+    "Mesh|1814.3999999999999x1138.8": {
+     "msPerFrame": 0.07,
+     "drawsPerFrame": 4,
+     "rendersPerFrame": 3.96,
+     "trisK": 0,
+     "programs": 4,
+     "top": "Mesh:4.0"
+    },
+    "Scene|1814x1138": {
+     "msPerFrame": 0.01,
+     "drawsPerFrame": 1,
+     "rendersPerFrame": 0.99,
+     "trisK": 0,
+     "programs": 1,
+     "top": "Scene:1.0"
+    },
+    "Scene|32x18": {
+     "msPerFrame": 0.01,
+     "drawsPerFrame": 1,
+     "rendersPerFrame": 0.99,
+     "trisK": 0,
+     "programs": 1,
+     "top": "Scene:1.0"
+    },
+    "Scene|1x1": {
+     "msPerFrame": 0.05,
+     "drawsPerFrame": 1.1,
+     "rendersPerFrame": 1.11,
+     "trisK": 1,
+     "programs": 2,
+     "top": "Scene:1.1"
+    },
+    "Mesh|907x569": {
+     "msPerFrame": 0.04,
+     "drawsPerFrame": 4,
+     "rendersPerFrame": 3.96,
+     "trisK": 0,
+     "programs": 3,
+     "top": "Mesh:4.0"
+    },
+    "Mesh|454x285": {
+     "msPerFrame": 0.01,
+     "drawsPerFrame": 2,
+     "rendersPerFrame": 1.98,
+     "trisK": 0,
+     "programs": 1,
+     "top": "Mesh:2.0"
+    },
+    "Mesh|227x143": {
+     "msPerFrame": 0.02,
+     "drawsPerFrame": 2,
+     "rendersPerFrame": 1.98,
+     "trisK": 0,
+     "programs": 1,
+     "top": "Mesh:2.0"
+    },
+    "Mesh|114x72": {
+     "msPerFrame": 0.01,
+     "drawsPerFrame": 2,
+     "rendersPerFrame": 1.98,
+     "trisK": 0,
+     "programs": 1,
+     "top": "Mesh:2.0"
+    },
+    "Mesh|57x36": {
+     "msPerFrame": 0.01,
+     "drawsPerFrame": 2,
+     "rendersPerFrame": 1.98,
+     "trisK": 0,
+     "programs": 1,
+     "top": "Mesh:2.0"
+    },
+    "Mesh|screen": {
+     "msPerFrame": 0.02,
+     "drawsPerFrame": 1,
+     "rendersPerFrame": 0.99,
+     "trisK": 0,
+     "programs": 1,
+     "top": "Mesh:1.0"
+    },
+    "shadow:sun-near-static-shadows": {
+     "msPerFrame": 0,
+     "drawsPerFrame": 28.1,
+     "drawsPerRender": 169,
+     "rendersPerFrame": 0.17,
+     "trisK": 340,
+     "programs": 15,
+     "top": "Mesh:18.4 gl:4.3 countryside:2.6 tile-near:1.1 reg-limit:1.0 library-buildings:0.2 reg-sign-posts:0.2 reg-stop:0.2 tile-near-:0.1 Group:0.1"
+    },
+    "shadow:sun": {
+     "msPerFrame": 0,
+     "drawsPerFrame": 11,
+     "drawsPerRender": 198,
+     "rendersPerFrame": 0.06,
+     "trisK": 131,
+     "programs": 16,
+     "top": "Mesh:6.5 countryside:1.8 gl:1.4 tile-near:0.6 reg-limit:0.3 tile-near-:0.1 Group:0.1 library-buildings:0.1 reg-sign-posts:0.1 reg-stop:0.1"
+    },
+    "Scene|2048x2048": {
+     "msPerFrame": 0.01,
+     "drawsPerFrame": 2.1,
+     "rendersPerFrame": 0.03,
+     "trisK": 4,
+     "programs": 2,
+     "top": "Scene:2.1"
+    }
+   }
+  },
+  {
+   "seg": "keys",
+   "frames": 90,
+   "gapMed": 53.6,
+   "mainProjMs": 7.29,
+   "mainSubmitMs": 17.03,
+   "sys": "render:23.6 world.step:6.9 upd:update:6.4 upd:anon#2:3.5 upd:anon#39:2.7 peds:1.7 fixed:vehiclesFixed:0.9 upd:anon#67:0.8",
+   "infoCalls": 935,
+   "matrixWorldMs": 2.76,
+   "nodes": 13369,
+   "visNodes": 5382,
+   "visMeshes": 2599,
+   "frustumCulledOff": 343,
+   "programsLive": 1345,
+   "passes": {
+    "Scene|256x256": {
+     "msPerFrame": 0.1,
+     "drawsPerFrame": 2.6,
+     "rendersPerFrame": 2.64,
+     "trisK": 0,
+     "programs": 1,
+     "top": "Scene:2.6"
+    },
+    "shadow(all)": {
+     "msPerFrame": 2.04,
+     "drawsPerFrame": 0,
+     "rendersPerFrame": 0,
+     "trisK": 0,
+     "programs": 0,
+     "top": ""
+    },
+    "Scene|64x64": {
+     "msPerFrame": 0,
+     "drawsPerFrame": 0.2,
+     "rendersPerFrame": 0.07,
+     "trisK": 0,
+     "programs": 3,
+     "top": "Scene:0.2"
+    },
+    "Scene|1814.3999999999999x1138.8": {
+     "msPerFrame": 24.4,
+     "drawsPerFrame": 997.7,
+     "rendersPerFrame": 3.96,
+     "trisK": 6924,
+     "programs": 263,
+     "top": "countryside:203.5 Mesh:158.2 houses:114.3 npc-people-crowd:73.4 keysBar:68.5 Group:46.7 gl:46.5 shop:34.6 towns:34.4 set:civic-police:23.1"
+    },
+    "shadow:sun-dynamic-shadows": {
+     "msPerFrame": 0,
+     "drawsPerFrame": 14.5,
+     "drawsPerRender": 15,
+     "rendersPerFrame": 0.99,
+     "trisK": 224,
+     "programs": 11,
+     "top": "set:civic-police:6.9 Group:6.0 character-player:1.0 npc-p:0.4 character-ped:0.2"
+    },
+    "Scene|512x512": {
+     "msPerFrame": 0.03,
+     "drawsPerFrame": 1.5,
+     "rendersPerFrame": 1.48,
+     "trisK": 0,
+     "programs": 2,
+     "top": "Scene:1.5"
+    },
+    "Scene|908x570": {
+     "msPerFrame": 0.02,
+     "drawsPerFrame": 1,
+     "rendersPerFrame": 0.99,
+     "trisK": 0,
+     "programs": 1,
+     "top": "Scene:1.0"
+    },
+    "Mesh|1814.3999999999999x1138.8": {
+     "msPerFrame": 0.06,
+     "drawsPerFrame": 4,
+     "rendersPerFrame": 3.96,
+     "trisK": 0,
+     "programs": 4,
+     "top": "Mesh:4.0"
+    },
+    "Scene|1814x1138": {
+     "msPerFrame": 0.01,
+     "drawsPerFrame": 1,
+     "rendersPerFrame": 0.99,
+     "trisK": 0,
+     "programs": 1,
+     "top": "Scene:1.0"
+    },
+    "Scene|32x18": {
+     "msPerFrame": 0.01,
+     "drawsPerFrame": 1,
+     "rendersPerFrame": 0.99,
+     "trisK": 0,
+     "programs": 1,
+     "top": "Scene:1.0"
+    },
+    "Scene|1x1": {
+     "msPerFrame": 0.02,
+     "drawsPerFrame": 1,
+     "rendersPerFrame": 1.04,
+     "trisK": 0,
+     "programs": 2,
+     "top": "Scene:1.0"
+    },
+    "Mesh|907x569": {
+     "msPerFrame": 0.03,
+     "drawsPerFrame": 4,
+     "rendersPerFrame": 3.96,
+     "trisK": 0,
+     "programs": 3,
+     "top": "Mesh:4.0"
+    },
+    "Mesh|454x285": {
+     "msPerFrame": 0.01,
+     "drawsPerFrame": 2,
+     "rendersPerFrame": 1.98,
+     "trisK": 0,
+     "programs": 1,
+     "top": "Mesh:2.0"
+    },
+    "Mesh|227x143": {
+     "msPerFrame": 0.01,
+     "drawsPerFrame": 2,
+     "rendersPerFrame": 1.98,
+     "trisK": 0,
+     "programs": 1,
+     "top": "Mesh:2.0"
+    },
+    "Mesh|114x72": {
+     "msPerFrame": 0.01,
+     "drawsPerFrame": 2,
+     "rendersPerFrame": 1.98,
+     "trisK": 0,
+     "programs": 1,
+     "top": "Mesh:2.0"
+    },
+    "Mesh|57x36": {
+     "msPerFrame": 0.01,
+     "drawsPerFrame": 2,
+     "rendersPerFrame": 1.98,
+     "trisK": 0,
+     "programs": 1,
+     "top": "Mesh:2.0"
+    },
+    "Mesh|screen": {
+     "msPerFrame": 0.01,
+     "drawsPerFrame": 1,
+     "rendersPerFrame": 0.99,
+     "trisK": 0,
+     "programs": 1,
+     "top": "Mesh:1.0"
+    },
+    "Scene|1024x1024": {
+     "msPerFrame": 0.09,
+     "drawsPerFrame": 15.7,
+     "rendersPerFrame": 0.51,
+     "trisK": 8,
+     "programs": 3,
+     "top": "Scene:15.7"
+    },
+    "Scene|2048x2048": {
+     "msPerFrame": 0.02,
+     "drawsPerFrame": 9,
+     "rendersPerFrame": 0.13,
+     "trisK": 4,
+     "programs": 2,
+     "top": "Scene:9.0"
+    },
+    "Mesh|336x256": {
+     "msPerFrame": 0,
+     "drawsPerFrame": 0.2,
+     "rendersPerFrame": 0.19,
+     "trisK": 0,
+     "programs": 2,
+     "top": "Mesh:0.2"
+    },
+    "shadow:sun-near-static-shadows": {
+     "msPerFrame": 0,
+     "drawsPerFrame": 70.7,
+     "drawsPerRender": 335,
+     "rendersPerFrame": 0.21,
+     "trisK": 892,
+     "programs": 26,
+     "top": "countryside:27.5 Mesh:18.8 gl:5.5 houses:5.3 shop:2.7 vegField_hibiscus:1.8 keysWildlife:1.7 vegField_liveoak:1.3 vegField_coconut:1.0 Group:0.9"
+    },
+    "shadow:sun": {
+     "msPerFrame": 0,
+     "drawsPerFrame": 45.2,
+     "drawsPerRender": 452,
+     "rendersPerFrame": 0.1,
+     "trisK": 452,
+     "programs": 26,
+     "top": "countryside:18.0 Mesh:13.5 houses:2.7 gl:2.6 shop:1.8 Group:0.8 keysWildlife:0.8 vegField_hibiscus:0.7 fuel_station:0.7 tile-near-:0.6"
+    }
+   }
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,139 @@
+{
+ "set": "d1",
+ "when": "2026-11-17T05:39:26.416Z",
+ "junctions": {
+  "urban4": {
+   "node": 1063,
+   "x": 297,
+   "z": -338.70000000000005,
+   "zone": "downtown",
+   "dist": "Downtown",
+   "kinds": "secondary,secondary,secondary,secondary",
+   "views": {
+    "top": {
+     "avgMs": 47.33,
+     "med": 47.4,
+     "calls": 887,
+     "tris": 5281434,
+     "nearTiles": 11,
+     "meshesPerTile": 13.1
+    },
+    "drive": {
+     "avgMs": 50.55,
+     "med": 50.2,
+     "calls": 1264,
+     "tris": 6467404,
+     "nearTiles": 11,
+     "meshesPerTile": 12.7
+    }
+   }
+  },
+  "urbanT": {
+   "node": 146,
+   "x": -5514.6,
+   "z": -3967.4,
+   "zone": "commercial",
+   "dist": "Fort Myers",
+   "kinds": "primary,tertiary,tertiary",
+   "views": {
+    "top": {
+     "avgMs": 28.99,
+     "med": 27.6,
+     "calls": 279,
+     "tris": 2997243,
+     "nearTiles": 10,
+     "meshesPerTile": 7.9
+    },
+    "drive": {
+     "avgMs": 32.85,
+     "med": 33.5,
+     "calls": 559,
+     "tris": 3904936,
+     "nearTiles": 10,
+     "meshesPerTile": 7.9
+    }
+   }
+  },
+  "keysLane": {
+   "node": 2134,
+   "x": -762.3000000000001,
+   "z": 4896.8,
+   "zone": "residential",
+   "dist": "Key Largo",
+   "kinds": "residential,residential,residential",
+   "views": {
+    "top": {
+     "avgMs": 24.2,
+     "med": 24.3,
+     "calls": 335,
+     "tris": 3362309,
+     "nearTiles": 10,
+     "meshesPerTile": 7
+    },
+    "drive": {
+     "avgMs": 35.94,
+     "med": 35.7,
+     "calls": 582,
+     "tris": 3726039,
+     "nearTiles": 10,
+     "meshesPerTile": 7
+    }
+   }
+  },
+  "town": {
+   "node": 450,
+   "x": -1334.6000000000001,
+   "z": -2493.4,
+   "zone": "commercial",
+   "dist": "Clewiston",
+   "kinds": "trunk,tertiary,trunk",
+   "views": {
+    "top": {
+     "avgMs": 63.27,
+     "med": 39,
+     "calls": 301,
+     "tris": 3219068,
+     "nearTiles": 9,
+     "meshesPerTile": 9.2
+    },
+    "drive": {
+     "avgMs": 40.05,
+     "med": 40.5,
+     "calls": 852,
+     "tris": 5009932,
+     "nearTiles": 9,
+     "meshesPerTile": 9.2
+    }
+   }
+  },
+  "res4": {
+   "node": 215,
+   "x": -1394.1000000000001,
+   "z": -3378.4,
+   "zone": "residential",
+   "dist": "Clewiston",
+   "kinds": "tertiary,tertiary,tertiary,tertiary",
+   "views": {
+    "top": {
+     "avgMs": 25.58,
+     "med": 25,
+     "calls": 306,
+     "tris": 2888219,
+     "nearTiles": 12,
+     "meshesPerTile": 7.8
+    },
+    "drive": {
+     "avgMs": 26.14,
+     "med": 25,
+     "calls": 736,
+     "tris": 4455164,
+     "nearTiles": 12,
+     "meshesPerTile": 7.8
+    }
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

@@ -1,0 +1,308 @@
+[
+ {
+  "n": 1,
+  "count": 1,
+  "verts": 936,
+  "attrs": [
+   "position",
+   "normal",
+   "uv",
+   "aWind",
+   "color"
+  ],
+  "mat": {
+   "type": "MeshStandardMaterial",
+   "name": "",
+   "map": "bark_0_c",
+   "color": "ffffff",
+   "alphaTest": 0,
+   "side": 2,
+   "ud": [
+    "veg"
+   ]
+  },
+  "path": [
+   "Mesh:",
+   "Group:miami-city",
+   "Scene:"
+  ],
+  "ud": [],
+  "geomName": ""
+ },
+ {
+  "n": 1,
+  "count": 1,
+  "verts": 2496,
+  "attrs": [
+   "position",
+   "normal",
+   "uv",
+   "aWind",
+   "color"
+  ],
+  "mat": {
+   "type": "MeshStandardMaterial",
+   "name": "",
+   "map": "leaf_1_c",
+   "color": "ffffff",
+   "alphaTest": 0.42,
+   "side": 2,
+   "ud": [
+    "veg"
+   ]
+  },
+  "path": [
+   "Mesh:",
+   "Group:miami-city",
+   "Scene:"
+  ],
+  "ud": [],
+  "geomName": ""
+ },
+ {
+  "n": 4,
+  "count": 42,
+  "verts": 92,
+  "attrs": [
+   "position",
+   "normal",
+   "color",
+   "aWind"
+  ],
+  "mat": {
+   "type": "MeshStandardMaterial",
+   "name": "",
+   "map": null,
+   "color": "ffffff",
+   "alphaTest": 0,
+   "side": 2,
+   "ud": [
+    "veg",
+    "gmVeg"
+   ]
+  },
+  "path": [
+   "Mesh:",
+   "Group:countryside",
+   "Scene:"
+  ],
+  "ud": [],
+  "geomName": ""
+ },
+ {
+  "n": 2,
+  "count": 30,
+  "verts": 92,
+  "attrs": [
+   "position",
+   "normal",
+   "color",
+   "aWind"
+  ],
+  "mat": {
+   "type": "MeshStandardMaterial",
+   "name": "",
+   "map": null,
+   "color": "ffffff",
+   "alphaTest": 0,
+   "side": 2,
+   "ud": [
+    "veg",
+    "gmVeg"
+   ]
+  },
+  "path": [
+   "Mesh:",
+   "Group:countryside",
+   "Scene:"
+  ],
+  "ud": [],
+  "geomName": ""
+ },
+ {
+  "n": 2,
+  "count": 231,
+  "verts": 110,
+  "attrs": [
+   "position",
+   "normal",
+   "uv",
+   "color",
+   "aWind"
+  ],
+  "mat": {
+   "type": "MeshStandardMaterial",
+   "name": "",
+   "map": null,
+   "color": "ffffff",
+   "alphaTest": 0,
+   "side": 2,
+   "ud": [
+    "veg",
+    "gmVeg"
+   ]
+  },
+  "path": [
+   "Mesh:",
+   "Group:countryside",
+   "Scene:"
+  ],
+  "ud": [],
+  "geomName": ""
+ },
+ {
+  "n": 3,
+  "count": 378,
+  "verts": 80,
+  "attrs": [
+   "position",
+   "normal",
+   "uv",
+   "color",
+   "aWind"
+  ],
+  "mat": {
+   "type": "MeshStandardMaterial",
+   "name": "",
+   "map": null,
+   "color": "ffffff",
+   "alphaTest": 0,
+   "side": 2,
+   "ud": [
+    "veg",
+    "gmVeg"
+   ]
+  },
+  "path": [
+   "Mesh:",
+   "Group:countryside",
+   "Scene:"
+  ],
+  "ud": [],
+  "geomName": ""
+ },
+ {
+  "n": 1,
+  "count": 357,
+  "verts": 80,
+  "attrs": [
+   "position",
+   "normal",
+   "uv",
+   "color",
+   "aWind"
+  ],
+  "mat": {
+   "type": "MeshStandardMaterial",
+   "name": "",
+   "map": null,
+   "color": "ffffff",
+   "alphaTest": 0,
+   "side": 2,
+   "ud": [
+    "veg",
+    "gmVeg"
+   ]
+  },
+  "path": [
+   "Mesh:",
+   "Group:countryside",
+   "Scene:"
+  ],
+  "ud": [],
+  "geomName": ""
+ },
+ {
+  "n": 3,
+  "count": 384,
+  "verts": 80,
+  "attrs": [
+   "position",
+   "normal",
+   "uv",
+   "color",
+   "aWind"
+  ],
+  "mat": {
+   "type": "MeshStandardMaterial",
+   "name": "",
+   "map": null,
+   "color": "ffffff",
+   "alphaTest": 0,
+   "side": 2,
+   "ud": [
+    "veg",
+    "gmVeg"
+   ]
+  },
+  "path": [
+   "Mesh:",
+   "Group:countryside",
+   "Scene:"
+  ],
+  "ud": [],
+  "geomName": ""
+ },
+ {
+  "n": 1,
+  "count": 93,
+  "verts": 12,
+  "attrs": [
+   "position",
+   "normal",
+   "uv",
+   "color",
+   "aWind"
+  ],
+  "mat": {
+   "type": "MeshStandardMaterial",
+   "name": "",
+   "map": null,
+   "color": "ffffff",
+   "alphaTest": 0.42,
+   "side": 2,
+   "ud": [
+    "veg",
+    "gmVeg"
+   ]
+  },
+  "path": [
+   "Mesh:",
+   "Group:countryside",
+   "Scene:"
+  ],
+  "ud": [],
+  "geomName": ""
+ },
+ {
+  "n": 2,
+  "count": 326,
+  "verts": 110,
+  "attrs": [
+   "position",
+   "normal",
+   "uv",
+   "color",
+   "aWind"
+  ],
+  "mat": {
+   "type": "MeshStandardMaterial",
+   "name": "",
+   "map": null,
+   "color": "ffffff",
+   "alphaTest": 0,
+   "side": 2,
+   "ud": [
+    "veg",
+    "gmVeg"
+   ]
+  },
+  "path": [
+   "Mesh:",
+   "Group:countryside",
+   "Scene:"
+  ],
+  "ud": [],
+  "geomName": ""
+ }
+]

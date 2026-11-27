@@ -1,0 +1,28 @@
+{
+ "steps": {
+  "setup": 1,
+  "dt_sunk_countryside go": "{\"readyS\":12.38,\"timedOut\":false}",
+  "dt_sunk_countryside what": "{\"gy\":0.15000152587890625,\"o\":[{\"kind\":\"other\",\"label\":\"countryside\",\"d\":0.01,\"base\":0.31,\"top\":2.45},{\"kind\":\"other\",\"label\":\"countryside\",\"d\":0.01,\"base\":-0.08,\"top\":2.55},{\"kind\":\"other\",\"label\":\"countryside\",\"d\":0.01,\"base\":-1.43,\"top\":2.07},{\"kind\":\"other\",\"label\":\"countryside\",\"d\":0.01,\"base\":0.34,\"top\":2.6},{\"kind\":\"other\",\"label\":\"countryside\",\"d\":0.01,\"base\":-0.43,\"top\":2.71},{\"kind\":\"other\",\"label\":\"miami-city\",\"d\":3.17,\"base\":13.17,\"top\":17.68}]}",
+  "dt_sunk_countryside aim": 1,
+  "dt_float_countryside go": "{\"readyS\":0,\"timedOut\":false}",
+  "dt_float_countryside what": "{\"gy\":0.15000152587890625,\"o\":[{\"kind\":\"other\",\"label\":\"countryside\",\"d\":0,\"base\":1.69,\"top\":3.27},{\"kind\":\"other\",\"label\":\"countryside\",\"d\":0,\"base\":-0.08,\"top\":2.1},{\"kind\":\"other\",\"label\":\"countryside\",\"d\":0,\"base\":1.74,\"top\":2.77},{\"kind\":\"other\",\"label\":\"countryside\",\"d\":0,\"base\":-0.06,\"top\":3.66}]}",
+  "dt_float_countryside aim": 1,
+  "dt_float_city go": "{\"readyS\":0,\"timedOut\":false}",
+  "dt_float_city what": "{\"gy\":0.14999771118164062,\"o\":[{\"kind\":\"other\",\"label\":\"miami-city\",\"d\":0,\"base\":0.62,\"top\":1.63},{\"kind\":\"other\",\"label\":\"miami-city\",\"d\":0,\"base\":0.62,\"top\":1.71},{\"kind\":\"other\",\"label\":\"shop:id1973\",\"d\":0.27,\"base\":2.47,\"top\":3.03}]}",
+  "dt_float_city aim": 1,
+  "bk_overlap_van_bus go": "{\"readyS\":2.85,\"timedOut\":false}",
+  "bk_overlap_van_bus what": "{\"gy\":0.049999237060546875,\"o\":[{\"kind\":\"other\",\"label\":\"miami-city|86 86 1\",\"d\":1.77,\"base\":0.46,\"top\":8.79}]}",
+  "bk_overlap_van_bus aim": 1,
+  "bk_float_sign go": "{\"readyS\":0,\"timedOut\":false}",
+  "bk_float_sign what": "{\"gy\":0.15000152587890625,\"o\":[{\"kind\":\"sign\",\"label\":\"miami-city|Sign Faces\",\"d\":0,\"base\":2.09,\"top\":2.71},{\"kind\":\"sign\",\"label\":\"miami-city|Sign Faces\",\"d\":0.04,\"base\":0.15,\"top\":2.9},{\"kind\":\"pole\",\"label\":\"miami-city|Park Meter.001\",\"d\":1.46,\"base\":0.15,\"top\":1.6}]}",
+  "bk_float_sign aim": 1,
+  "gl_float_fx_panels go": "{\"readyS\":1.18,\"timedOut\":false}",
+  "gl_float_fx_panels what": "{\"gy\":0,\"o\":[{\"kind\":\"other\",\"label\":\"countryside\",\"d\":0.42,\"base\":-0.07,\"top\":0.68},{\"kind\":\"other\",\"label\":\"countryside\",\"d\":0.5,\"base\":-0.07,\"top\":0.81},{\"kind\":\"other\",\"label\":\"countryside\",\"d\":0.84,\"base\":-0.07,\"top\":0.86},{\"kind\":\"other\",\"label\":\"countryside\",\"d\":0.99,\"base\":-0.07,\"top\":0.86},{\"kind\":\"other\",\"label\":\"countryside\",\"d\":1,\"base\":-0.08,\"top\":0.96},{\"kind\":\"other\",\"label\":\"countryside\",\"d\":1.02,\"base\":-0.07,\"top\":0.69}]}",
+  "gl_float_fx_panels aim": 1,
+  "beach_float_mannequin go": "{\"readyS\":1.91,\"timedOut\":false}",
+  "beach_float_mannequin what": "{\"gy\":13.30000114440918,\"o\":[{\"kind\":\"other\",\"label\":\"shop:id835|mannequin\",\"d\":0.01,\"base\":0.94,\"top\":1.7},{\"kind\":\"other\",\"label\":\"shop:id835|stand\",\"d\":0.01,\"base\":0.15,\"top\":0.95},{\"kind\":\"other\",\"label\":\"shop-part|shop:id835\",\"d\":1.42,\"base\":0.94,\"top\":1.5},{\"kind\":\"other\",\"label\":\"shop-part|shop:id835\",\"d\":1.99,\"base\":0.17,\"top\":2.32},{\"kind\":\"other\",\"label\":\"shop:id835|Material_0\",\"d\":2.05,\"base\":0.27,\"top\":2.13},{\"kind\":\"other\",\"label\":\"shop:id835\",\"d\":2.07,\"base\":3.65,\"top\":4.19}]}",
+  "beach_float_mannequin aim": 1,
+  "free": 1
+ },
+ "errors": []
+}

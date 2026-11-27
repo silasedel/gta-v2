@@ -1,0 +1,27 @@
+{
+  "set": "k3",
+  "when": "2026-11-17T07:38:05.514Z",
+  "shots": {
+    "dock": {
+      "avgMs": 22.18,
+      "p95Ms": 29,
+      "calls": 301,
+      "tris": 3286806
+    },
+    "dockland": {
+      "avgMs": 23.15,
+      "p95Ms": 28.7,
+      "calls": 383,
+      "tris": 4114043
+    },
+    "pond": {
+      "avgMs": 36.53,
+      "p95Ms": 43.6,
+      "calls": 763,
+      "tris": 4455084
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+ "set": "props_on",
+ "when": "2026-11-17T08:29:05.631Z",
+ "places": {
+  "spawn": {
+   "base": {
+    "med": 60.2,
+    "p95": 79.6,
+    "avg": 60.62,
+    "renderMs": 20.7,
+    "shadowMs": 1.02,
+    "gpuMs": 25.78,
+    "work": 59.12,
+    "calls": 623,
+    "progSw": 150,
+    "sys": {
+     "render": 20.94,
+     "world.step": 12.54,
+     "upd:anon#2": 4.5,
+     "peds": 3.19,
+     "fixed:playerFixed": 1.11,
+     "upd:anon#16": 1.01,
+     "audio": 0.91,
+     "fixed:boatsFixed": 0.87,
+     "upd:unstuckTick": 0.76,
+     "upd:update": 0.67,
+     "fixed:vehiclesFixed": 0.51,
+     "hud": 0.44,
+     "upd:anon#37": 0.28,
+     "upd:groundMaskTick": 0.24
+    },
+    "q": "high",
+    "tris": 3428055,
+    "pending": 12
+   }
+  },
+  "downtown": {
+   "base": {
+    "med": 67.3,
+    "p95": 215.5,
+    "avg": 91.5,
+    "renderMs": 25.6,
+    "shadowMs": 1.34,
+    "gpuMs": 45.33,
+    "work": 96.11,
+    "calls": 858,
+    "progSw": 253,
+    "sys": {
+     "world.step": 56.13,
+     "render": 24.56,
+     "fixed:vehiclesFixed": 4.99,
+     "upd:anon#2": 4.4,
+     "peds": 1.79,
+     "upd:update": 1.15,
+     "interiors": 1.12,
+     "upd:unstuckTick": 1.05,
+     "fixed:playerFixed": 0.88,
+     "audio": 0.87,
+     "upd:anon#16": 0.85,
+     "hud": 0.81,
+     "upd:groundMaskTick": 0.65,
+     "env": 0.25
+    },
+    "q": "high",
+    "tris": 7459607,
+    "pending": 12
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico",
+  "EXC ReferenceError: baseOf is not defined\n    at tick (http://127.0.0.1:5200/src/world/signs/regulatory.v2.js?t=1794903524233:126:45)",
+  "EXC ReferenceError: baseOf is not defined\n    at tick (http://127.0.0.1:5200/src/world/signs/regulatory.v2.js?t=1794903524233:126:45)\n    at http://127.0.0.1:5200/src/world/signs/regulatory.v2.js?t=1794903524233:133:53\n    at Object.frame [as cb] (http://127.0.0.1:5200/src/main.js:960:76)\n    at pump (http://127.0.0.1:5200/src/render/perfGuards.v2.js?t=1794900978043:322:13)"
+ ]
+}

@@ -37,3 +37,23 @@ The two interiors are regular streamed store types (built within 70 m, disposed 
 `node tools/v2/story/intro2-robbery-test.mjs [--missions robbery,escape,arrest,counselor2] [--live <sess dir>]` drives the
 player from inside the page (held keys, camera turned toward the next point), takes a shot per storyboard moment into
 `docs/v2/shots/intro2/` (p5_*, p6_*, p7_*, p7b_*) and writes `report-robbery.json` (results, console errors, leftovers).
+
+## Polish round 1 (Nov 19 night)
+
+- Library props converted with `tools/v2/mission/convert_props.py` (configs in `props_cfg.py`, thumbnails in
+  `docs/v2/shots/mission_props/`): `coffee_cup`, `roof_vents`, `gas_meter`, `dumpster`, `office_chair`, `card_reader`,
+  `security_cam`, `water_cooler`, `tv_flat`. Placed by `robberyBlock.js` `dressShop` (payday shop), `dressCafe` (bistro
+  sets + cafe umbrellas from `public/assets/models/street/`) and `dressRoute` (escape), all mission-only.
+- AC condensers: rounded enamel cabinets (RoundedBoxGeometry) with louvers, rust and grime, round fan guards, galvanized
+  curbs, copper refrigerant lines; puddles and tar patches on the roofs, puddles in the alleys.
+- Every patrol car the missions park has two strobing point lights (red / blue) over its light bar (`policeGlow`).
+- Arrest: Mari stands 1.6 m out from the cafe, the officers walk round her to her back, a new shot from behind shows
+  them either side of her as she is cuffed.
+- Weather held clear for the flashback (dusk 18:55), released on cleanup.
+
+## Known / not done
+
+- `intro2.counselor1` (another agent) has Mari say "that morning"; the robbery plays at dusk. One of the two should change.
+- Screenshots of the polish round were limited (one shared browser slot, the machine heavily loaded): the escape route and
+  the props were checked by building them headless (`buildEscapeRoute`: 17 merged meshes, ~12.9k triangles, 35 colliders).
+- The payday staff area still reads bright behind the glass in some angles (bloom on the teller monitors).

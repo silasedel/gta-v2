@@ -1,0 +1,185 @@
+{
+  "set": "c1",
+  "when": "2026-11-17T09:50:18.285Z",
+  "shots": {
+    "front": {
+      "pos": [
+        -799.19,
+        0,
+        4841.02
+      ],
+      "speed": 0,
+      "lod": 0,
+      "foot": {
+        "err": [
+          0.0015661230925032858,
+          0.001315274364866789
+        ],
+        "off": [
+          -1.1920928910669204e-8,
+          -1.1920928910669204e-8
+        ],
+        "plant": [
+          1,
+          1
+        ],
+        "lift": [
+          -0.020915286257760835,
+          -0.02066030382508558
+        ],
+        "flat": [
+          0.049952418932660544,
+          0.04720239985649123
+        ],
+        "stair": [
+          false,
+          false
+        ],
+        "slide": [
+          0.001449440727577551,
+          0.0018994357392119131
+        ],
+        "pelvis": 0,
+        "active": true
+      },
+      "model": "tripo",
+      "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+      "disguise": null
+    },
+    "cam_car": {
+      "pos": [
+        -802.43,
+        0.05,
+        4844.69
+      ],
+      "speed": 0,
+      "lod": 0,
+      "foot": {
+        "err": [
+          0.0024571634928435004,
+          0.003601960445127804
+        ],
+        "off": [
+          -1.1920928910669204e-8,
+          -1.1920928910669204e-8
+        ],
+        "plant": [
+          1,
+          1
+        ],
+        "lift": [
+          -0.020635888481338946,
+          -0.019030856365755792
+        ],
+        "flat": [
+          0.05197615830318697,
+          0.04547339326914444
+        ],
+        "stair": [
+          false,
+          false
+        ],
+        "slide": [
+          0.0004686394711683927,
+          0.0008457216164236487
+        ],
+        "pelvis": 0,
+        "active": true
+      },
+      "model": "tripo",
+      "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+      "disguise": null
+    },
+    "cam_house": {
+      "pos": [
+        -873.56,
+        0.07,
+        4827.79
+      ],
+      "speed": 0,
+      "lod": 0,
+      "foot": {
+        "err": [
+          0.002811288945400961,
+          0.0004671654397184616
+        ],
+        "off": [
+          -1.1920928910669204e-8,
+          -1.1920928910669204e-8
+        ],
+        "plant": [
+          1,
+          1
+        ],
+        "lift": [
+          -0.02027787330479343,
+          -0.02042984009898815
+        ],
+        "flat": [
+          0.04808338777460232,
+          0.04876746585603958
+        ],
+        "stair": [
+          false,
+          false
+        ],
+        "slide": [
+          0.0005330284946869764,
+          0.001658069017126017
+        ],
+        "pelvis": 0,
+        "active": true
+      },
+      "model": "tripo",
+      "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+      "disguise": null
+    },
+    "cam_house2": {
+      "pos": [
+        -873.56,
+        0.07,
+        4827.79
+      ],
+      "speed": 0,
+      "lod": 0,
+      "foot": {
+        "err": [
+          0.002812819565613675,
+          0.00047588100540842115
+        ],
+        "off": [
+          -1.1920928910669204e-8,
+          -1.1920928910669204e-8
+        ],
+        "plant": [
+          1,
+          1
+        ],
+        "lift": [
+          -0.02029625112714989,
+          -0.02048948236317326
+        ],
+        "flat": [
+          0.048090186618953895,
+          0.048795236615581605
+        ],
+        "stair": [
+          false,
+          false
+        ],
+        "slide": [
+          0.0009569654470226126,
+          0.002137085112510845
+        ],
+        "pelvis": 0,
+        "active": true
+      },
+      "model": "tripo",
+      "desc": "male, teal palm print shirt over a white tee, khaki cargo pants, off-white sneakers",
+      "disguise": null
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

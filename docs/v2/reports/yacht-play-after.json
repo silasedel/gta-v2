@@ -1,0 +1,512 @@
+{
+ "tag": "after",
+ "steps": {
+  "pier": {
+   "shot": "docs/v2/shots/showcase_nov24/yacht/after_01_pier.jpg",
+   "perf": {
+    "fps": 41.7,
+    "p90ms": 33.4,
+    "maxms": 149.9,
+    "over33": 99,
+    "frames": 254,
+    "floor30": 3,
+    "calls": 339,
+    "tris": 3745850
+   },
+   "guests": [
+    {
+     "id": "p29",
+     "pose": "dance_arms",
+     "y": 1.55,
+     "want": 1.55,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p94",
+     "pose": "dance_sway",
+     "y": 1.55,
+     "want": 1.55,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p168",
+     "pose": "bartend",
+     "y": 1.55,
+     "want": 1.55,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p19",
+     "pose": "bartend",
+     "y": 1.57,
+     "want": 1.57,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p21",
+     "pose": "drink",
+     "y": 1.55,
+     "want": 1.55,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p48",
+     "pose": "drink",
+     "y": 1.55,
+     "want": 1.55,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p11",
+     "pose": "sit",
+     "y": 1.57,
+     "want": 1.57,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p96",
+     "pose": "sit",
+     "y": 4.25,
+     "want": 4.25,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p102",
+     "pose": "sit",
+     "y": 4.25,
+     "want": 4.25,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p100",
+     "pose": "sit",
+     "y": 4.25,
+     "want": 4.25,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p98",
+     "pose": "lie",
+     "y": 4.25,
+     "want": 4.25,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p99",
+     "pose": "lie",
+     "y": 4.25,
+     "want": 4.25,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p66",
+     "pose": "lie",
+     "y": 4.25,
+     "want": 4.25,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p132",
+     "pose": "drink",
+     "y": 3.8,
+     "want": 3.8,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p91",
+     "pose": "talk_g",
+     "y": 3.8,
+     "want": 3.8,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p31",
+     "pose": "dance",
+     "y": 1.55,
+     "want": 1.55,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p36",
+     "pose": "dance_arms",
+     "y": 1.55,
+     "want": 1.55,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p134",
+     "pose": "dance_sway",
+     "y": 1.55,
+     "want": 1.55,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p35",
+     "pose": "dance",
+     "y": 1.55,
+     "want": 1.55,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    }
+   ],
+   "peds": {
+    "bouncer": {
+     "y": 0.75,
+     "state": "talk",
+     "act": "talk",
+     "active": true
+    },
+    "guard": {
+     "y": 1.43,
+     "state": "talk",
+     "act": "talk",
+     "active": true
+    }
+   }
+  },
+  "bouncer": {
+   "help": null,
+   "panel": "MIDNIGHT TIDE\nPrivate party · the bouncer looks you up and down\nYour look\nso-so\n1\"I'm on the list. Check again.\"\nrisky\n2Slip him some cash\n$250\n3Walk away\nNumber keys or click · Esc to close",
+   "shot": "docs/v2/shots/showcase_nov24/yacht/after_02_bouncer_panel.jpg",
+   "status": "guest"
+  },
+  "join": {
+   "shots": [
+    {
+     "f": "docs/v2/shots/showcase_nov24/yacht/after_03_join_s0.jpg",
+     "id": "moment.yachtJoin",
+     "shot": 0,
+     "into": 0.505725490193741,
+     "sub": null
+    },
+    {
+     "f": "docs/v2/shots/showcase_nov24/yacht/after_03_join_s1.jpg",
+     "id": "moment.yachtJoin",
+     "shot": 1,
+     "into": 0.48219444444610016,
+     "sub": null
+    },
+    {
+     "f": "docs/v2/shots/showcase_nov24/yacht/after_03_join_s2.jpg",
+     "id": "moment.yachtJoin",
+     "shot": 2,
+     "into": 0.47170000000298007,
+     "sub": null
+    }
+   ]
+  },
+  "deck": {
+   "shot": "docs/v2/shots/showcase_nov24/yacht/after_04_deck_after_join.jpg",
+   "status": "guest",
+   "perf": {
+    "fps": 49.3,
+    "p90ms": 33.3,
+    "maxms": 66.6,
+    "over33": 63,
+    "frames": 296,
+    "floor30": 3,
+    "calls": 307,
+    "tris": 4046803
+   },
+   "guests": [
+    {
+     "id": "p29",
+     "pose": "dance_arms",
+     "y": 1.55,
+     "want": 1.55,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p94",
+     "pose": "dance_sway",
+     "y": 1.55,
+     "want": 1.55,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p168",
+     "pose": "bartend",
+     "y": 1.55,
+     "want": 1.55,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p19",
+     "pose": "bartend",
+     "y": 1.57,
+     "want": 1.57,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p21",
+     "pose": "drink",
+     "y": 1.55,
+     "want": 1.55,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p48",
+     "pose": "drink",
+     "y": 1.55,
+     "want": 1.55,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p11",
+     "pose": "sit",
+     "y": 1.57,
+     "want": 1.57,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p96",
+     "pose": "sit",
+     "y": 4.25,
+     "want": 4.25,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p102",
+     "pose": "sit",
+     "y": 4.25,
+     "want": 4.25,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p100",
+     "pose": "sit",
+     "y": 4.25,
+     "want": 4.25,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p98",
+     "pose": "lie",
+     "y": 4.25,
+     "want": 4.25,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p99",
+     "pose": "lie",
+     "y": 4.25,
+     "want": 4.25,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p66",
+     "pose": "lie",
+     "y": 4.25,
+     "want": 4.25,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p132",
+     "pose": "drink",
+     "y": 3.8,
+     "want": 3.8,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p91",
+     "pose": "talk_g",
+     "y": 3.8,
+     "want": 3.8,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p31",
+     "pose": "dance",
+     "y": 1.55,
+     "want": 1.55,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p36",
+     "pose": "dance_arms",
+     "y": 1.55,
+     "want": 1.55,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p134",
+     "pose": "dance_sway",
+     "y": 1.55,
+     "want": 1.55,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    },
+    {
+     "id": "p35",
+     "pose": "dance",
+     "y": 1.55,
+     "want": 1.55,
+     "dy": 0,
+     "vis": true,
+     "mixer": true
+    }
+   ],
+   "walk": "docs/v2/shots/showcase_nov24/yacht/after_05_deck_walk.jpg"
+  },
+  "bar": {
+   "bar": "ok",
+   "drinks": 1,
+   "shot": "docs/v2/shots/showcase_nov24/yacht/after_06_bar.jpg"
+  },
+  "pickpocket": [
+   {
+    "pose": "dance_arms",
+    "prompt": false,
+    "spotted": false,
+    "sus": 0.08,
+    "picked": 1
+   },
+   {
+    "pose": "dance_sway",
+    "prompt": false,
+    "spotted": false,
+    "sus": 0.16,
+    "picked": 2
+   },
+   {
+    "pose": "bartend",
+    "prompt": false,
+    "spotted": false,
+    "sus": 0.24,
+    "picked": 3
+   },
+   {
+    "pose": "drink",
+    "prompt": false,
+    "spotted": false,
+    "sus": 0.32,
+    "picked": 4
+   },
+   {
+    "pose": "drink",
+    "prompt": false,
+    "spotted": false,
+    "sus": 0.32,
+    "picked": 4
+   },
+   {
+    "pose": "drink",
+    "prompt": false,
+    "spotted": false,
+    "sus": 0.32,
+    "picked": 4
+   }
+  ],
+  "throwOut": {
+   "byGuard": true,
+   "status": "banned",
+   "guard": {
+    "d": 11.6,
+    "state": "talk",
+    "act": "talk"
+   },
+   "shot": "docs/v2/shots/showcase_nov24/yacht/after_09_overboard.jpg",
+   "after": {
+    "y": -1.38,
+    "swim": false,
+    "status": "banned"
+   }
+  },
+  "swim": {
+   "near": {
+    "d": 1.5,
+    "y": -0.84,
+    "swim": false
+   },
+   "shotWater": "docs/v2/shots/showcase_nov24/yacht/after_10_ladder_water.jpg",
+   "prompt": false,
+   "status": "sneak",
+   "shot": "docs/v2/shots/showcase_nov24/yacht/after_11_swim_aboard.jpg",
+   "stepsUp": {
+    "y": 1.55,
+    "z": -7.39,
+    "status": "sneak",
+    "sus": 0.24
+   },
+   "stepsShot": "docs/v2/shots/showcase_nov24/yacht/after_11b_steps_up.jpg"
+  },
+  "sneak": {
+   "suspicion": 0,
+   "pill": null,
+   "shot": "docs/v2/shots/showcase_nov24/yacht/after_12_sneak.jpg"
+  }
+ },
+ "errors": []
+}

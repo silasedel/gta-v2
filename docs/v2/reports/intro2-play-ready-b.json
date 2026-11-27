@@ -1,0 +1,443 @@
+{
+ "when": "2026-11-20T19:44:03.680Z",
+ "args": {
+  "ready": true,
+  "from": "intro2.robbery",
+  "to": "intro2.counselor2",
+  "tag": "ready-b",
+  "max": "900"
+ },
+ "missions": {
+  "intro2.robbery": {
+   "steps": [
+    "cafe",
+    "enter",
+    "aim",
+    "threaten",
+    "fill",
+    "take",
+    "grab",
+    "out",
+    "police"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 52942,
+   "heapMB": 2945,
+   "atStart": {
+    "heapMB": 2945,
+    "geo": 1319,
+    "tex": 1101,
+    "sceneKids": 305,
+    "updaters": 85
+   },
+   "ms": 40114,
+   "atPass": {
+    "heapMB": 3691,
+    "geo": 2434,
+    "tex": 1904,
+    "sceneKids": 373,
+    "updaters": 85
+   }
+  },
+  "robbery.cafe": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "robbery.police": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.escape": {
+   "steps": [
+    "fireEscape",
+    "roofs",
+    "roofDoor",
+    "down",
+    "lose",
+    "cafe"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 93238,
+   "heapMB": 3719,
+   "atStart": {
+    "heapMB": 3719,
+    "geo": 2434,
+    "tex": 1905,
+    "sceneKids": 373,
+    "updaters": 85
+   },
+   "ms": 33251,
+   "atPass": {
+    "heapMB": 4081,
+    "geo": 2589,
+    "tex": 2471,
+    "sceneKids": 380,
+    "updaters": 85
+   }
+  },
+  "intro2.arrest": {
+   "steps": [
+    "arrest"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 126925,
+   "heapMB": 4095,
+   "atStart": {
+    "heapMB": 4095,
+    "geo": 2612,
+    "tex": 2480,
+    "sceneKids": 384,
+    "updaters": 85
+   },
+   "ms": 7292,
+   "atPass": {
+    "heapMB": 4181,
+    "geo": 2853,
+    "tex": 2590,
+    "sceneKids": 389,
+    "updaters": 85
+   }
+  },
+  "arrest.cafe": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.counselor2": {
+   "steps": [
+    "aftermath"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 134372,
+   "heapMB": 4166,
+   "atStart": {
+    "heapMB": 4166,
+    "geo": 2853,
+    "tex": 2590,
+    "sceneKids": 389,
+    "updaters": 85
+   },
+   "ms": 7489,
+   "atPass": {
+    "heapMB": 4302,
+    "geo": 2164,
+    "tex": 2587,
+    "sceneKids": 270,
+    "updaters": 86
+   }
+  },
+  "counselor2.aftermath": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [
+  "docs/v2/shots/intro2/ready/01_mission_intro2.robbery.png",
+  "docs/v2/shots/intro2/ready/02_cutscene_robbery.cafe.png",
+  "docs/v2/shots/intro2/ready/03_cutscene_robbery.police.png",
+  "docs/v2/shots/intro2/ready/04_mission_intro2.escape.png",
+  "docs/v2/shots/intro2/ready/05_mission_intro2.arrest.png",
+  "docs/v2/shots/intro2/ready/06_cutscene_arrest.cafe.png",
+  "docs/v2/shots/intro2/ready/07_mission_intro2.counselor2.png",
+  "docs/v2/shots/intro2/ready/08_cutscene_counselor2.aftermath.png"
+ ],
+ "memory": [
+  {
+   "s": 88,
+   "m": "intro2.robbery",
+   "heapMB": 3648,
+   "geo": 2373,
+   "tex": 1886,
+   "calls": 1449,
+   "kids": 388,
+   "upd": 89
+  },
+  {
+   "s": 120,
+   "m": "intro2.escape",
+   "heapMB": 4062,
+   "geo": 2737,
+   "tex": 2319,
+   "calls": 694,
+   "kids": 401,
+   "upd": 90
+  }
+ ],
+ "ok": true,
+ "state": {
+  "forced": [],
+  "done": false,
+  "freeRoam": false,
+  "finished": [
+   "intro2.opening",
+   "intro2.prisonCell",
+   "intro2.prisonWalk",
+   "intro2.counselor1",
+   "intro2.robbery",
+   "intro2.escape",
+   "intro2.arrest",
+   "intro2.counselor2"
+  ],
+  "locked": true,
+  "active": "nico"
+ },
+ "ready": [
+  {
+   "label": "mission:intro2.robbery",
+   "t": 60471,
+   "waits": {
+    "persons": 0,
+    "assets": 1908,
+    "gpu": 573,
+    "frames": 1272
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 1149,
+    "worst": 82
+   },
+   "ms": 3753,
+   "timedOut": false,
+   "ok": true,
+   "n": 1
+  },
+  {
+   "label": "cutscene:robbery.cafe",
+   "t": 64721,
+   "waits": {
+    "persons": 0,
+    "assets": 0,
+    "gpu": 5,
+    "frames": 539
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 426,
+    "worst": 79
+   },
+   "ms": 544,
+   "timedOut": false,
+   "ok": true,
+   "n": 2,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 31,
+    "warmedTiles": 5,
+    "frames": 64,
+    "p50": 27,
+    "max": 103,
+    "over50": 2
+   }
+  },
+  {
+   "label": "cutscene:robbery.police",
+   "t": 88637,
+   "waits": {
+    "persons": 0,
+    "assets": 0,
+    "gpu": 51,
+    "frames": 397
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 1,
+   "pace": {
+    "ok": true,
+    "ms": 276,
+    "worst": 27
+   },
+   "ms": 448,
+   "timedOut": false,
+   "ok": true,
+   "n": 3,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": -5,
+    "warmedTiles": 0,
+    "frames": 68,
+    "p50": 26,
+    "max": 80,
+    "over50": 4
+   }
+  },
+  {
+   "label": "mission:intro2.escape",
+   "t": 94189,
+   "waits": {
+    "persons": 0,
+    "assets": 0,
+    "gpu": 251,
+    "frames": 340
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 1,
+   "pace": {
+    "ok": true,
+    "ms": 271,
+    "worst": 28
+   },
+   "ms": 591,
+   "timedOut": false,
+   "ok": true,
+   "n": 4,
+   "after": {
+    "newPrograms": 31,
+    "newTextures": 0,
+    "warmedTiles": 0,
+    "frames": 80,
+    "p50": 23,
+    "max": 80,
+    "over50": 1
+   }
+  },
+  {
+   "label": "mission:intro2.arrest",
+   "t": 127551,
+   "waits": {
+    "persons": 0,
+    "assets": 0,
+    "gpu": 161,
+    "frames": 398
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 313,
+    "worst": 32
+   },
+   "ms": 560,
+   "timedOut": false,
+   "ok": true,
+   "n": 5
+  },
+  {
+   "label": "cutscene:arrest.cafe",
+   "t": 128612,
+   "waits": {
+    "persons": 0,
+    "assets": 1555,
+    "gpu": 6,
+    "frames": 312
+   },
+   "missing": [],
+   "pinned": [
+    "p73",
+    "p63"
+   ],
+   "hiResLate": [
+    "p73",
+    "p63"
+   ],
+   "compile": "done",
+   "uploaded": 1,
+   "pace": {
+    "ok": true,
+    "ms": 239,
+    "worst": 25
+   },
+   "ms": 1873,
+   "timedOut": false,
+   "ok": true,
+   "n": 6,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": -3,
+    "warmedTiles": 0,
+    "frames": 90,
+    "p50": 22,
+    "max": 27,
+    "over50": 0
+   }
+  },
+  {
+   "label": "mission:intro2.counselor2",
+   "t": 135465,
+   "waits": {
+    "persons": 0,
+    "assets": 958,
+    "gpu": 113,
+    "frames": 573
+   },
+   "missing": [],
+   "pinned": [
+    "p194"
+   ],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 11,
+   "pace": {
+    "ok": true,
+    "ms": 435,
+    "worst": 43
+   },
+   "ms": 1644,
+   "timedOut": false,
+   "ok": true,
+   "n": 7
+  },
+  {
+   "label": "cutscene:counselor2.aftermath",
+   "t": 137561,
+   "waits": {
+    "persons": 0,
+    "assets": 0,
+    "gpu": 7,
+    "frames": 223
+   },
+   "missing": [],
+   "pinned": [
+    "p194"
+   ],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": true,
+    "ms": 167,
+    "worst": 19
+   },
+   "ms": 230,
+   "timedOut": false,
+   "ok": true,
+   "n": 8,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 22,
+    "warmedTiles": 0,
+    "frames": 119,
+    "p50": 17,
+    "max": 21,
+    "over50": 0
+   }
+  }
+ ],
+ "seconds": 143
+}

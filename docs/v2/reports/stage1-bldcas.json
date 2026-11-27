@@ -1,0 +1,48 @@
+{
+  "set": "bldcas",
+  "when": "2026-11-17T03:48:35.259Z",
+  "shots": {
+    "cas_air": {
+      "avgMs": 23.75,
+      "p95Ms": 28.9,
+      "fps": 42.1,
+      "calls": 284,
+      "tris": 3265042,
+      "pr": 1,
+      "pos": [
+        -829.7,
+        0,
+        5279.3
+      ]
+    },
+    "cas_st": {
+      "avgMs": 18.57,
+      "p95Ms": 24.4,
+      "fps": 53.9,
+      "calls": 295,
+      "tris": 3477437,
+      "pr": 1,
+      "pos": [
+        -829.7,
+        0,
+        5279.3
+      ]
+    },
+    "cas_n": {
+      "avgMs": 23.69,
+      "p95Ms": 28.2,
+      "fps": 42.2,
+      "calls": 309,
+      "tris": 3392274,
+      "pr": 1,
+      "pos": [
+        -829.7,
+        0,
+        5279.3
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

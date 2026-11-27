@@ -1,0 +1,16 @@
+{
+  "set": "t10",
+  "when": "2026-11-17T09:33:51.223Z",
+  "log": {
+    "helpers:eval": "helpers3 ok",
+    "dt_go:eval": 1,
+    "dt_go": "{\"pl\":[{\"v\":\"planter_box\",\"x\":393.5,\"y\":0.15,\"z\":-126.8},{\"v\":\"planter_box\",\"x\":588.3,\"y\":0.15,\"z\":-261.7},{\"v\":\"planter_box\",\"x\":627.9,\"y\":0.15,\"z\":-232.7}],\"kiosk\":[]}",
+    "planter:eval": "[395.9,-131.2]",
+    "sb_go:eval": 1,
+    "sb_go": "[]",
+    "kiosk:eval": "none"
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

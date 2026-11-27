@@ -1,0 +1,123 @@
+{
+ "when": "2026-11-20T06:57:25.323Z",
+ "args": {
+  "missions": "intro2.robbery,intro2.escape",
+  "tag": "mari-hooks",
+  "max": "1200"
+ },
+ "missions": {
+  "intro2.robbery": {
+   "steps": [
+    "cafe",
+    "enter",
+    "aim",
+    "threaten",
+    "fill",
+    "take",
+    "grab",
+    "out",
+    "police"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 93125,
+   "heapMB": 2782,
+   "atStart": {
+    "heapMB": 2782,
+    "geo": 1123,
+    "tex": 1021,
+    "sceneKids": 285,
+    "updaters": 80
+   },
+   "ms": 71343,
+   "atPass": {
+    "heapMB": 3605,
+    "geo": 2488,
+    "tex": 1898,
+    "sceneKids": 371,
+    "updaters": 80
+   }
+  },
+  "robbery.cafe": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "robbery.police": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.escape": {
+   "steps": [
+    "fireEscape",
+    "roofs",
+    "roofDoor",
+    "down",
+    "lose",
+    "cafe"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 166270,
+   "heapMB": 3605,
+   "atStart": {
+    "heapMB": 3605,
+    "geo": 2490,
+    "tex": 1908,
+    "sceneKids": 371,
+    "updaters": 80
+   },
+   "ms": 42232,
+   "atPass": {
+    "heapMB": 3679,
+    "geo": 2624,
+    "tex": 2368,
+    "sceneKids": 374,
+    "updaters": 80
+   }
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "memory": [
+  {
+   "s": 136,
+   "m": "intro2.robbery",
+   "heapMB": 3275,
+   "geo": 2143,
+   "tex": 1780,
+   "calls": 715,
+   "kids": 374,
+   "upd": 81
+  },
+  {
+   "s": 173,
+   "m": "intro2.escape",
+   "heapMB": 3637,
+   "geo": 2538,
+   "tex": 1918,
+   "calls": 1320,
+   "kids": 382,
+   "upd": 83
+  }
+ ],
+ "ok": true,
+ "state": {
+  "forced": [],
+  "done": false,
+  "freeRoam": false,
+  "finished": [
+   "intro2.opening",
+   "intro2.prisonCell",
+   "intro2.prisonWalk",
+   "intro2.counselor1",
+   "intro2.robbery",
+   "intro2.escape"
+  ],
+  "locked": false,
+  "active": "mari"
+ },
+ "seconds": 210
+}

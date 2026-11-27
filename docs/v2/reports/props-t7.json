@@ -1,0 +1,18 @@
+{
+  "set": "t7",
+  "when": "2026-11-17T08:38:23.366Z",
+  "log": {
+    "helpers:eval": "helpers3 ok",
+    "stop:eval": "{\"s\":[-862.5,4875.4],\"ol\":4.4,\"dyn\":{\"items\":124,\"bodies\":71,\"awake\":0,\"knocked\":3,\"bent\":0,\"pushes\":17,\"syncMs\":0.1}}",
+    "stop_go:eval": 1,
+    "stop_drive:eval": "{\"car\":[-863.1,4893.5],\"dist\":18.1}",
+    "stop_b": "{\"items\":138,\"bodies\":79,\"awake\":2,\"knocked\":5,\"bent\":0,\"pushes\":23,\"syncMs\":0.1}",
+    "dt:eval": 1,
+    "spray:eval": "{\"kind\":\"hydrant\",\"x\":385.71,\"y\":0.15,\"z\":-127.06}",
+    "site_air:eval": "[343.40714285714273,103.57142857142856]",
+    "site_low:eval": "[349,73.1]"
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

@@ -1,0 +1,892 @@
+{
+ "tag": "qa_nov21",
+ "weapon": "pistol",
+ "n": 3,
+ "shooting": [
+  {
+   "mode": "stand",
+   "zone": "head",
+   "dist": 5,
+   "shots": [
+    {
+     "fired": true,
+     "err": 0.00034,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": "head",
+     "onZone": true,
+     "onMesh": true,
+     "hitZone": "head",
+     "hitLimb": "head",
+     "dmg": 120,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00002,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": "head",
+     "onZone": true,
+     "onMesh": true,
+     "hitZone": "head",
+     "hitLimb": "head",
+     "dmg": 120,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00018,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": "head",
+     "onZone": true,
+     "onMesh": true,
+     "hitZone": "head",
+     "hitLimb": "head",
+     "dmg": 120,
+     "hitOther": false
+    }
+   ],
+   "onZone": 3,
+   "hitRate": 1,
+   "anyHit": 1,
+   "spread": 0.00105
+  },
+  {
+   "mode": "stand",
+   "zone": "head",
+   "dist": 15,
+   "shots": [
+    {
+     "fired": true,
+     "err": 0.00024,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00016,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00017,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    }
+   ],
+   "onZone": 0,
+   "hitRate": null,
+   "anyHit": null,
+   "spread": 0.00105
+  },
+  {
+   "mode": "stand",
+   "zone": "head",
+   "dist": 30,
+   "shots": [
+    {
+     "fired": true,
+     "err": 0,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00002,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00001,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    }
+   ],
+   "onZone": 0,
+   "hitRate": null,
+   "anyHit": null,
+   "spread": 0.00105
+  },
+  {
+   "mode": "stand",
+   "zone": "torso",
+   "dist": 5,
+   "shots": [
+    {
+     "fired": true,
+     "err": 0.0001,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": "torso",
+     "onZone": true,
+     "onMesh": true,
+     "hitZone": "torso",
+     "hitLimb": "torso_lower",
+     "dmg": 30,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00025,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": "torso",
+     "onZone": true,
+     "onMesh": true,
+     "hitZone": "torso",
+     "hitLimb": "torso_lower",
+     "dmg": 30,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00005,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": "torso",
+     "onZone": true,
+     "onMesh": true,
+     "hitZone": "torso",
+     "hitLimb": "torso_lower",
+     "dmg": 30,
+     "hitOther": false
+    }
+   ],
+   "onZone": 3,
+   "hitRate": 1,
+   "anyHit": 1,
+   "spread": 0.00105
+  },
+  {
+   "mode": "stand",
+   "zone": "torso",
+   "dist": 15,
+   "shots": [
+    {
+     "fired": true,
+     "err": 0.00009,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00001,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00002,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    }
+   ],
+   "onZone": 0,
+   "hitRate": null,
+   "anyHit": null,
+   "spread": 0.00105
+  },
+  {
+   "mode": "stand",
+   "zone": "torso",
+   "dist": 30,
+   "shots": [
+    {
+     "fired": true,
+     "err": 0,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00029,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    }
+   ],
+   "onZone": 0,
+   "hitRate": null,
+   "anyHit": null,
+   "spread": 0.00105
+  },
+  {
+   "mode": "move",
+   "zone": "head",
+   "dist": 5,
+   "shots": [
+    {
+     "fired": true,
+     "err": 0.00157,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": "head",
+     "onZone": true,
+     "onMesh": true,
+     "hitZone": "head",
+     "hitLimb": "head",
+     "dmg": 120,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00394,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": "head",
+     "onZone": true,
+     "onMesh": true,
+     "hitZone": "head",
+     "hitLimb": "head",
+     "dmg": 120,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00374,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": "head",
+     "onZone": true,
+     "onMesh": true,
+     "hitZone": "head",
+     "hitLimb": "head",
+     "dmg": 120,
+     "hitOther": false
+    }
+   ],
+   "onZone": 3,
+   "hitRate": 1,
+   "anyHit": 1,
+   "spread": 0.00105
+  },
+  {
+   "mode": "move",
+   "zone": "head",
+   "dist": 15,
+   "shots": [
+    {
+     "fired": true,
+     "err": 0.00133,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00231,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00085,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    }
+   ],
+   "onZone": 0,
+   "hitRate": null,
+   "anyHit": null,
+   "spread": 0.00105
+  },
+  {
+   "mode": "move",
+   "zone": "head",
+   "dist": 30,
+   "shots": [
+    {
+     "fired": true,
+     "err": 0.00109,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00155,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00029,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    }
+   ],
+   "onZone": 0,
+   "hitRate": null,
+   "anyHit": null,
+   "spread": 0.00105
+  },
+  {
+   "mode": "move",
+   "zone": "torso",
+   "dist": 5,
+   "shots": [
+    {
+     "fired": true,
+     "err": 0.00242,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": "torso",
+     "onZone": true,
+     "onMesh": true,
+     "hitZone": "torso",
+     "hitLimb": "torso_upper",
+     "dmg": 37.5,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00212,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": "torso",
+     "onZone": true,
+     "onMesh": true,
+     "hitZone": "torso",
+     "hitLimb": "torso_upper",
+     "dmg": 37.5,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00239,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": "torso",
+     "onZone": true,
+     "onMesh": true,
+     "hitZone": "torso",
+     "hitLimb": "torso_upper",
+     "dmg": 37.5,
+     "hitOther": false
+    }
+   ],
+   "onZone": 3,
+   "hitRate": 1,
+   "anyHit": 1,
+   "spread": 0.00105
+  },
+  {
+   "mode": "move",
+   "zone": "torso",
+   "dist": 15,
+   "shots": [
+    {
+     "fired": true,
+     "err": 0.00269,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00303,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": "other",
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": true
+    },
+    {
+     "fired": true,
+     "err": 0.00042,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    }
+   ],
+   "onZone": 0,
+   "hitRate": null,
+   "anyHit": null,
+   "spread": 0.00105
+  },
+  {
+   "mode": "move",
+   "zone": "torso",
+   "dist": 30,
+   "shots": [
+    {
+     "fired": true,
+     "err": 0.00132,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00134,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00003,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    }
+   ],
+   "onZone": 0,
+   "hitRate": null,
+   "anyHit": null,
+   "spread": 0.00105
+  },
+  {
+   "mode": "crouch",
+   "zone": "head",
+   "dist": 5,
+   "shots": [
+    {
+     "fired": false,
+     "err": 0.00056
+    },
+    {
+     "fired": false,
+     "err": 0.00232
+    },
+    {
+     "fired": false,
+     "err": 0.00071
+    }
+   ],
+   "onZone": 0,
+   "hitRate": null,
+   "anyHit": null,
+   "spread": 0
+  },
+  {
+   "mode": "crouch",
+   "zone": "head",
+   "dist": 15,
+   "shots": [
+    {
+     "fired": true,
+     "err": 0.00052,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00052,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.0006,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    }
+   ],
+   "onZone": 0,
+   "hitRate": null,
+   "anyHit": null,
+   "spread": 0.00105
+  },
+  {
+   "mode": "crouch",
+   "zone": "head",
+   "dist": 30,
+   "shots": [
+    {
+     "fired": true,
+     "err": 0.00052,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00003,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    }
+   ],
+   "onZone": 0,
+   "hitRate": null,
+   "anyHit": null,
+   "spread": 0.00105
+  },
+  {
+   "mode": "crouch",
+   "zone": "torso",
+   "dist": 5,
+   "shots": [
+    {
+     "fired": true,
+     "err": 0.00057,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": "head",
+     "onZone": false,
+     "onMesh": true,
+     "hitZone": "head",
+     "hitLimb": "head",
+     "dmg": 120,
+     "hitOther": false
+    },
+    {
+     "fired": false,
+     "err": 0.00096
+    },
+    {
+     "fired": true,
+     "err": 0.00054,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": "head",
+     "onZone": false,
+     "onMesh": true,
+     "hitZone": "head",
+     "hitLimb": "head",
+     "dmg": 120,
+     "hitOther": false
+    }
+   ],
+   "onZone": 0,
+   "hitRate": null,
+   "anyHit": null,
+   "spread": 0.0007
+  },
+  {
+   "mode": "crouch",
+   "zone": "torso",
+   "dist": 15,
+   "shots": [
+    {
+     "fired": true,
+     "err": 0.00047,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00047,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00049,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    }
+   ],
+   "onZone": 0,
+   "hitRate": null,
+   "anyHit": null,
+   "spread": 0.00105
+  },
+  {
+   "mode": "crouch",
+   "zone": "torso",
+   "dist": 30,
+   "shots": [
+    {
+     "fired": true,
+     "err": 0.00029,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00008,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    },
+    {
+     "fired": true,
+     "err": 0.00008,
+     "spread": 0.00105,
+     "speed": 0,
+     "crosshairZone": null,
+     "onZone": false,
+     "onMesh": false,
+     "hitZone": null,
+     "hitLimb": null,
+     "dmg": 0,
+     "hitOther": false
+    }
+   ],
+   "onZone": 0,
+   "hitRate": null,
+   "anyHit": null,
+   "spread": 0.00105
+  }
+ ],
+ "moving": [],
+ "melee": [],
+ "summary": {
+  "shots": 54,
+  "crosshairOnZone": 12,
+  "zoneHitRate": 1,
+  "headHitRate": 1,
+  "torsoHitRate": 1,
+  "stillStandingHitRate": 1,
+  "crosshairOnMeshButNoZone": 0,
+  "meleeConnected": "0/0",
+  "consoleErrors": 0
+ },
+ "setup": {
+  "lane": {
+   "x": 407,
+   "z": -110,
+   "h": 0
+  },
+  "targets": 3
+ }
+}

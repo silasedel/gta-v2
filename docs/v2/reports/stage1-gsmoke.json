@@ -1,0 +1,48 @@
+{
+  "set": "gsmoke",
+  "when": "2026-11-17T02:13:48.838Z",
+  "shots": {
+    "dt_ped": {
+      "avgMs": 48.64,
+      "p95Ms": 77.5,
+      "fps": 20.6,
+      "calls": 517,
+      "tris": 3801020,
+      "pr": 1,
+      "pos": [
+        407.5,
+        0,
+        -109.7
+      ]
+    },
+    "dt_air": {
+      "avgMs": 42.53,
+      "p95Ms": 50.2,
+      "fps": 23.5,
+      "calls": 742,
+      "tris": 3811918,
+      "pr": 1,
+      "pos": [
+        407.5,
+        0,
+        -109.7
+      ]
+    },
+    "keys_air": {
+      "avgMs": 52.29,
+      "p95Ms": 84,
+      "fps": 19.1,
+      "calls": 568,
+      "tris": 3804016,
+      "pr": 1,
+      "pos": [
+        407.5,
+        0,
+        -109.7
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5211/favicon.ico"
+  ]
+}

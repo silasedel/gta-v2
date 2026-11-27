@@ -1,0 +1,370 @@
+{
+ "set": "b2_before",
+ "when": "2026-11-26T14:11:23.494Z",
+ "samples": [
+  {
+   "texMB": 3706,
+   "rgbaMB": 3456,
+   "compMB": 250,
+   "nRgba": 588,
+   "nComp": 64,
+   "offGpuMB": 1799,
+   "riTex": 1167,
+   "janitorGpu": 1171,
+   "ktx2Drop": {
+    "tracked": 711,
+    "dropped": 583,
+    "droppedMB": 2069.370651245117,
+    "neverDrawn": 456,
+    "reloads": 1,
+    "mostReloads": 1
+   },
+   "texDrop": {
+    "droppedMB": 1577,
+    "reloads": 0,
+    "thumbUploads": 0
+   },
+   "cpuTexMB": {
+    "comp": 97,
+    "data": 6,
+    "bitmap": 492
+   },
+   "big": [
+    [
+     106.7,
+     "map 5120x4096 character-ped/base002"
+    ],
+    [
+     85.3,
+     "map 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "normalMap 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "map 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "map 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "normalMap 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "map 4096x4096 character-ped/base002_1"
+    ],
+    [
+     85.3,
+     "map 4096x4096 countryside/cs:tree:queen#1:L0"
+    ],
+    [
+     85.3,
+     "normalMap 4096x4096 countryside/cs:tree:queen#1:L0"
+    ],
+    [
+     64,
+     "map 4096x3072 countryside/cs:shrub:fanSmall#0:L0"
+    ],
+    [
+     64,
+     "normalMap 4096x3072 countryside/cs:shrub:fanSmall#0:L0"
+    ],
+    [
+     32,
+     "map 3072x2048 miami-city/Mesh"
+    ]
+   ],
+   "v8MB": 305,
+   "abMB": 2576,
+   "frames": {
+    "fps": 56.6,
+    "avgMs": 17.7,
+    "p95Ms": 16.8,
+    "maxMs": 150
+   },
+   "fp": {
+    "gpu": 11366,
+    "ren": 6246
+   },
+   "stop": "boot"
+  },
+  {
+   "texMB": 4415,
+   "rgbaMB": 4158,
+   "compMB": 257,
+   "nRgba": 912,
+   "nComp": 79,
+   "offGpuMB": 2921,
+   "riTex": 1519,
+   "janitorGpu": 1520,
+   "ktx2Drop": {
+    "tracked": 751,
+    "dropped": 767,
+    "droppedMB": 2574.200454711914,
+    "neverDrawn": 601,
+    "reloads": 67,
+    "mostReloads": 1
+   },
+   "texDrop": {
+    "droppedMB": 2429,
+    "reloads": 0,
+    "thumbUploads": 0
+   },
+   "cpuTexMB": {
+    "comp": 235,
+    "data": 3,
+    "bitmap": 788
+   },
+   "big": [
+    [
+     106.7,
+     "map 5120x4096 character-ped/base002"
+    ],
+    [
+     85.3,
+     "map 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "normalMap 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "map 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "map 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "normalMap 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "map 4096x4096 character-ped/base002_1"
+    ],
+    [
+     85.3,
+     "map 4096x4096 countryside/cs:tree:queen#1:L0"
+    ],
+    [
+     85.3,
+     "normalMap 4096x4096 countryside/cs:tree:queen#1:L0"
+    ],
+    [
+     64,
+     "map 4096x3072 countryside/cs:shrub:fanSmall#0:L0"
+    ],
+    [
+     64,
+     "normalMap 4096x3072 countryside/cs:shrub:fanSmall#0:L0"
+    ],
+    [
+     32,
+     "map 3072x2048 miami-city/Mesh"
+    ]
+   ],
+   "v8MB": 352,
+   "abMB": 2499,
+   "frames": {
+    "fps": 38.6,
+    "avgMs": 25.9,
+    "p95Ms": 33.4,
+    "maxMs": 650
+   },
+   "fp": {
+    "gpu": 13926,
+    "ren": 6554
+   },
+   "stop": "downtown"
+  },
+  {
+   "texMB": 4819,
+   "rgbaMB": 4545,
+   "compMB": 275,
+   "nRgba": 965,
+   "nComp": 81,
+   "offGpuMB": 2270,
+   "riTex": 1654,
+   "janitorGpu": 1657,
+   "ktx2Drop": {
+    "tracked": 778,
+    "dropped": 884,
+    "droppedMB": 2875.561553955078,
+    "neverDrawn": 677,
+    "reloads": 129,
+    "mostReloads": 1
+   },
+   "texDrop": {
+    "droppedMB": 3970,
+    "reloads": 0,
+    "thumbUploads": 0
+   },
+   "cpuTexMB": {
+    "comp": 72,
+    "data": 1,
+    "bitmap": 494
+   },
+   "big": [
+    [
+     106.7,
+     "map 5120x4096 character-ped/base002"
+    ],
+    [
+     85.3,
+     "map 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "normalMap 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "map 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "map 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "normalMap 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "map 4096x4096 character-ped/base002_1"
+    ],
+    [
+     85.3,
+     "map 4096x4096 countryside/cs:tree:queen#1:L0"
+    ],
+    [
+     85.3,
+     "normalMap 4096x4096 countryside/cs:tree:queen#1:L0"
+    ],
+    [
+     64,
+     "map 4096x3072 countryside/cs:shrub:fanSmall#0:L0"
+    ],
+    [
+     64,
+     "normalMap 4096x3072 countryside/cs:shrub:fanSmall#0:L0"
+    ],
+    [
+     32,
+     "map 3072x2048 miami-city/Mesh"
+    ]
+   ],
+   "v8MB": 355,
+   "abMB": 2389,
+   "frames": {
+    "fps": 58.7,
+    "avgMs": 17,
+    "p95Ms": 16.8,
+    "maxMs": 166.7
+   },
+   "fp": {
+    "gpu": 13107,
+    "ren": 5837
+   },
+   "stop": "glades"
+  },
+  {
+   "texMB": 4572,
+   "rgbaMB": 4114,
+   "compMB": 458,
+   "nRgba": 1249,
+   "nComp": 141,
+   "offGpuMB": 3627,
+   "riTex": 1868,
+   "janitorGpu": 1879,
+   "ktx2Drop": {
+    "tracked": 790,
+    "dropped": 1070,
+    "droppedMB": 3364.1896209716797,
+    "neverDrawn": 796,
+    "reloads": 403,
+    "mostReloads": 2
+   },
+   "texDrop": {
+    "droppedMB": 4732,
+    "reloads": 10,
+    "thumbUploads": 10
+   },
+   "cpuTexMB": {
+    "comp": 342,
+    "data": 1,
+    "bitmap": 635
+   },
+   "big": [
+    [
+     85.3,
+     "map 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "normalMap 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "map 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "map 4096x4096 miami-city/Mesh"
+    ],
+    [
+     85.3,
+     "normalMap 4096x4096 miami-city/Mesh"
+    ],
+    [
+     32,
+     "map 3072x2048 miami-city/Mesh"
+    ],
+    [
+     32,
+     "normalMap 3072x2048 miami-city/Mesh"
+    ],
+    [
+     32,
+     "map 3072x2048 miami-city/Mesh"
+    ],
+    [
+     32,
+     "normalMap 3072x2048 miami-city/Mesh"
+    ],
+    [
+     32,
+     "map 2048x3072 nicoHouse/Mesh"
+    ],
+    [
+     32,
+     "map 3072x2048 countryside/cs:tree:poinciana#1:L0"
+    ],
+    [
+     21.3,
+     "map 2048x2048 miami-city/Mesh"
+    ]
+   ],
+   "v8MB": 387,
+   "abMB": 2941,
+   "frames": {
+    "fps": 39.3,
+    "avgMs": 25.4,
+    "p95Ms": 33.4,
+    "maxMs": 50
+   },
+   "fp": {
+    "gpu": 11571,
+    "ren": 6451
+   },
+   "stop": "interior"
+  }
+ ]
+}

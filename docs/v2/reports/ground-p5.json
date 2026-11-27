@@ -1,0 +1,8 @@
+{
+  "set": "p5",
+  "when": "2026-11-17T16:24:11.856Z",
+  "shots": {},
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

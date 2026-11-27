@@ -1,0 +1,192 @@
+{
+ "when": "2026-11-20T20:00:31.249Z",
+ "args": {
+  "ready": true,
+  "from": "intro2.swamp",
+  "to": "intro2.swamp",
+  "tag": "ready-d",
+  "max": "500"
+ },
+ "missions": {
+  "intro2.swamp": {
+   "steps": [
+    "arrival",
+    "approach",
+    "shack",
+    "rescue",
+    "escape"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 262948,
+   "heapMB": 3012,
+   "atStart": {
+    "heapMB": 3012,
+    "geo": 1169,
+    "tex": 1013,
+    "sceneKids": 265,
+    "updaters": 86
+   },
+   "ms": 104281,
+   "atPass": {
+    "heapMB": 2988,
+    "geo": 1572,
+    "tex": 1465,
+    "sceneKids": 260,
+    "updaters": 87
+   }
+  },
+  "intro2.swamp.arrival": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.swamp.rescue": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.seaplane": {
+   "steps": [],
+   "passed": false,
+   "fails": 0,
+   "start": 367798,
+   "heapMB": 2963,
+   "atStart": {
+    "heapMB": 2963,
+    "geo": 1572,
+    "tex": 1466,
+    "sceneKids": 261,
+    "updaters": 87
+   }
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [
+  "docs/v2/shots/intro2/ready/01_mission_intro2.swamp.png",
+  "docs/v2/shots/intro2/ready/02_cutscene_intro2.swamp.arrival.png",
+  "docs/v2/shots/intro2/ready/03_cutscene_intro2.swamp.rescue.png"
+ ],
+ "memory": [],
+ "ok": true,
+ "state": {
+  "forced": [],
+  "done": false,
+  "freeRoam": false,
+  "finished": [
+   "intro2.opening",
+   "intro2.prisonCell",
+   "intro2.prisonWalk",
+   "intro2.counselor1",
+   "intro2.robbery",
+   "intro2.escape",
+   "intro2.arrest",
+   "intro2.counselor2",
+   "intro2.switchNico",
+   "intro2.smuggling",
+   "intro2.packages",
+   "intro2.swamp"
+  ],
+  "locked": true,
+  "active": "nico"
+ },
+ "ready": [
+  {
+   "label": "mission:intro2.swamp",
+   "t": 303790,
+   "waits": {
+    "persons": 0,
+    "assets": 2,
+    "gpu": 10102,
+    "frames": 2279
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "timeout",
+   "uploaded": 19,
+   "pace": {
+    "ok": false,
+    "ms": 1682,
+    "worst": 504
+   },
+   "ms": 12382,
+   "timedOut": false,
+   "ok": false,
+   "n": 1
+  },
+  {
+   "label": "cutscene:intro2.swamp.arrival",
+   "t": 316931,
+   "waits": {
+    "persons": 0,
+    "assets": 1646,
+    "gpu": 20,
+    "frames": 2257
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": false,
+    "ms": 1609,
+    "worst": 535
+   },
+   "ms": 3922,
+   "timedOut": false,
+   "ok": false,
+   "n": 2,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 8,
+    "warmedTiles": 4,
+    "frames": 11,
+    "p50": 175,
+    "max": 353,
+    "over50": 11
+   }
+  },
+  {
+   "label": "cutscene:intro2.swamp.rescue",
+   "t": 342340,
+   "waits": {
+    "persons": 0,
+    "assets": 7301,
+    "gpu": 365,
+    "frames": 6066
+   },
+   "missing": [],
+   "pinned": [
+    "p179"
+   ],
+   "hiResLate": [
+    "p179"
+   ],
+   "streamLate": 3,
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": false,
+    "ms": 1668,
+    "worst": 0
+   },
+   "ms": 13732,
+   "timedOut": false,
+   "ok": false,
+   "n": 3,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 0,
+    "warmedTiles": 0,
+    "frames": 6,
+    "p50": 291,
+    "max": 416,
+    "over50": 6
+   }
+  }
+ ],
+ "seconds": 370
+}

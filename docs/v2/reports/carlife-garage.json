@@ -1,0 +1,32 @@
+{
+ "part": "garage",
+ "when": "2026-11-21T02:07:47.770Z",
+ "checks": {
+  "mid-range car has an alarm": "ok",
+  "break-in sets off the alarm": "ok",
+  "alarm notice shown": "ok",
+  "in the car, engine on after the hotwire": "ok",
+  "garage prompt in the zone": "ok",
+  "garage menu lists a bay": "ok",
+  "stored: registered as stolen, in bay 1": "ok",
+  "Nico is out of the car": "ok",
+  "trunk prompt at the back of the car": "ok",
+  "trunk panel lists the shotgun to store": "ok",
+  "shotgun in the trunk (on the garage record)": "ok",
+  "shotgun no longer carried": "ok",
+  "left car reported stolen": "ok",
+  "report notice": "ok",
+  "police recognize the reported car: wanted star": "ok",
+  "garage + personal vehicle blips on the map": "ok"
+ },
+ "shots": [
+  "docs/v2/shots/garage_nov20/garage_01_alarm_breakin.png",
+  "docs/v2/shots/garage_nov20/garage_02_garage_menu.png",
+  "docs/v2/shots/garage_nov20/garage_03_parked_in_bay.png",
+  "docs/v2/shots/garage_nov20/garage_04_trunk_stored.png",
+  "docs/v2/shots/garage_nov20/garage_05_reported_stolen.png",
+  "docs/v2/shots/garage_nov20/garage_06_police_recognized.png",
+  "docs/v2/shots/garage_nov20/garage_07_minimap_blips.png"
+ ],
+ "errors": []
+}

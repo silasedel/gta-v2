@@ -1,0 +1,48 @@
+{
+  "set": "ppl1",
+  "when": "2026-11-17T07:22:01.027Z",
+  "shots": {
+    "downtown": {
+      "avgMs": 42.06,
+      "p95Ms": 66.7,
+      "fps": 23.8,
+      "calls": 543,
+      "tris": 4950337,
+      "pr": 1,
+      "pos": [
+        407,
+        0.1,
+        -110
+      ]
+    },
+    "beach": {
+      "avgMs": 30.09,
+      "p95Ms": 36.4,
+      "fps": 33.2,
+      "calls": 404,
+      "tris": 4102252,
+      "pr": 1,
+      "pos": [
+        2332.2,
+        0.1,
+        -659.1
+      ]
+    },
+    "keys": {
+      "avgMs": 38.42,
+      "p95Ms": 46.3,
+      "fps": 26,
+      "calls": 880,
+      "tris": 4996855,
+      "pr": 1,
+      "pos": [
+        -873.6,
+        0,
+        4845.2
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

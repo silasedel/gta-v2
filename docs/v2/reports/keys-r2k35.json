@@ -1,0 +1,29 @@
+{
+  "set": "r2k35",
+  "when": "2026-11-17T22:42:58.070Z",
+  "shots": {
+    "ac": {
+      "avgMs": 16.65,
+      "p95Ms": 17.5,
+      "calls": 0,
+      "tris": 0
+    },
+    "mailbox": {
+      "avgMs": 16.6,
+      "p95Ms": 17.6,
+      "calls": 0,
+      "tris": 0
+    },
+    "galv": {
+      "avgMs": 16.6,
+      "p95Ms": 17.6,
+      "calls": 0,
+      "tris": 0
+    }
+  },
+  "errors": [
+    "ERR [post] render failed, falling back TypeError: Cannot read properties of null (reading 'trim')\n    at onFirstUse (http://127.0.0.1:5200/node_modules/.vite/deps/chunk-UG26MVNH.js?v=7265e919:12198:55)\n    at WebGLProgram.getUniforms (http://127.0.0.1:5200/node_modules/.vite/deps/chunk-UG26MVNH.js?v=7265e919:12242:7)\n    at setProgram (http://127.0.0.1:5200/node_modules/.vite/deps/chunk-UG26MVNH.js?v=7265e919:18080:34)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:5200/node_modules/.vite",
+    "ERR TypeError: Cannot read properties of null (reading 'trim')\n    at onFirstUse (http://127.0.0.1:5200/node_modules/.vite/deps/chunk-UG26MVNH.js?v=7265e919:12198:55)\n    at WebGLProgram.getUniforms (http://127.0.0.1:5200/node_modules/.vite/deps/chunk-UG26MVNH.js?v=7265e919:12242:7)\n    at setProgram (http://127.0.0.1:5200/node_modules/.vite/deps/chunk-UG26MVNH.js?v=7265e919:18080:34)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:5200/node_modules/.vite/deps/chunk-UG26MVNH.js?v=7265e919:",
+    "ERR [gpu] WebGL context lost"
+  ]
+}

@@ -1,0 +1,306 @@
+{
+ "set": "drive_pc",
+ "when": "2026-11-17T07:27:09.888Z",
+ "places": {},
+ "drive": {
+  "frames": 551,
+  "med": 40.8,
+  "p95": 87.9,
+  "p99": 257.1,
+  "max": 1875.5,
+  "over25": 551,
+  "over50": 112,
+  "avg": 52.93,
+  "spikes": [
+   {
+    "t": 59.5,
+    "gap": 15866,
+    "work": 602,
+    "top": [
+     "render 566.9",
+     "world.step 9.5",
+     "upd:anon#2 4.5",
+     "fixed:vehiclesFixed 3.9",
+     "upd:anon#15 3.7",
+     "hud 2.6"
+    ],
+    "newPrograms": 1,
+    "newTextures": 2,
+    "newGeometries": 38,
+    "calls": 526
+   },
+   {
+    "t": 67.3,
+    "gap": 1867,
+    "work": 34,
+    "top": [
+     "render 13.0",
+     "world.step 6.2",
+     "upd:anon#2 3.2"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 558
+   },
+   {
+    "t": 64.1,
+    "gap": 700,
+    "work": 54,
+    "top": [
+     "world.step 20.2",
+     "render 20.1",
+     "upd:anon#2 3.9",
+     "fixed:vehiclesFixed 2.4"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 1049
+   },
+   {
+    "t": 59.6,
+    "gap": 617,
+    "work": 114,
+    "top": [
+     "upd:anon#15 73.3",
+     "render 10.9",
+     "upd:anon#2 8.8",
+     "world.step 6.9",
+     "fixed:vehiclesFixed 2.5"
+    ],
+    "newPrograms": 0,
+    "newTextures": 2,
+    "newGeometries": 2,
+    "calls": 528
+   },
+   {
+    "t": 64,
+    "gap": 333,
+    "work": 695,
+    "top": [
+     "render 630.3",
+     "world.step 45.5",
+     "upd:anon#2 3.6",
+     "fixed:vehiclesFixed 3.3"
+    ],
+    "newPrograms": 0,
+    "newTextures": 24,
+    "newGeometries": 14,
+    "calls": 1040
+   },
+   {
+    "t": 68.8,
+    "gap": 333,
+    "work": 35,
+    "top": [
+     "render 13.7",
+     "world.step 7.2",
+     "upd:anon#2 3.4",
+     "fixed:vehiclesFixed 2.3"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 660
+   },
+   {
+    "t": 62.7,
+    "gap": 267,
+    "work": 204,
+    "top": [
+     "world.step 158.3",
+     "render 18.4",
+     "upd:anon#2 4.4",
+     "fixed:vehiclesFixed 4.3",
+     "upd:anon#15 3.3",
+     "interiors 3.3"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 1,
+    "calls": 726
+   },
+   {
+    "t": 62.5,
+    "gap": 250,
+    "work": 210,
+    "top": [
+     "world.step 172.4",
+     "render 15.0",
+     "fixed:vehiclesFixed 3.8",
+     "upd:anon#2 3.6",
+     "upd:unstuckTick 2.2",
+     "upd:anon#15 2.2"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 600
+   },
+   {
+    "t": 62.4,
+    "gap": 217,
+    "work": 241,
+    "top": [
+     "world.step 208.9",
+     "render 12.7",
+     "fixed:vehiclesFixed 4.0",
+     "upd:anon#2 3.9",
+     "upd:anon#15 3.0"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 602
+   },
+   {
+    "t": 62.6,
+    "gap": 200,
+    "work": 256,
+    "top": [
+     "world.step 216.3",
+     "render 16.4",
+     "fixed:vehiclesFixed 4.8",
+     "upd:anon#2 3.9",
+     "upd:anon#15 3.0"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 597
+   },
+   {
+    "t": 62.8,
+    "gap": 200,
+    "work": 160,
+    "top": [
+     "world.step 128.9",
+     "render 9.8",
+     "upd:anon#2 4.4",
+     "fixed:vehiclesFixed 3.6",
+     "upd:update 3.2",
+     "upd:anon#15 2.3"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 594
+   },
+   {
+    "t": 67.5,
+    "gap": 200,
+    "work": 35,
+    "top": [
+     "render 12.0",
+     "upd:anon#2 6.0",
+     "world.step 5.5",
+     "upd:anon#15 3.3"
+    ],
+    "newPrograms": 0,
+    "newTextures": 0,
+    "newGeometries": 0,
+    "calls": 558
+   }
+  ],
+  "longTasks": [
+   {
+    "t": 178.6,
+    "ms": 87,
+    "src": "unknown"
+   },
+   {
+    "t": 178.7,
+    "ms": 73,
+    "src": "unknown"
+   },
+   {
+    "t": 178,
+    "ms": 72,
+    "src": "unknown"
+   },
+   {
+    "t": 179.3,
+    "ms": 69,
+    "src": "unknown"
+   },
+   {
+    "t": 178.2,
+    "ms": 63,
+    "src": "unknown"
+   },
+   {
+    "t": 179.8,
+    "ms": 62,
+    "src": "unknown"
+   },
+   {
+    "t": 180.4,
+    "ms": 60,
+    "src": "unknown"
+   },
+   {
+    "t": 180.5,
+    "ms": 60,
+    "src": "unknown"
+   }
+  ],
+  "upd": [
+   "function groundMaskTick(dt) { _inst.update(dt, globalThis.game); }",
+   "function weatherTick(dt) { try { tick(dt); } catch (e) { if (!W._err2) { W._err2 = true; console.error('[weather] tick', e); } } }",
+   "(dt) => {\n    zT -= dt; if (zT > 0) return; zT = 4;\n    const pp = game.player?.position; if (!pp) return;\n    const ctx = ctxAt(pp); const z = zoneAt(pp.x, pp."
+  ],
+  "newPrograms": [
+   " | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv1,false,false,false,false,uv,fals",
+   " | physical,STANDARD,,highp,srgb-linear,306,256,uv1,false,false,false,false,uv,false,false,fa",
+   " | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv1,false,false,false,false,uv,fals",
+   " | physical,STANDARD,,highp,srgb-linear,306,256,uv1,false,false,false,false,false,false,false",
+   " | physical,STANDARD,,highp,srgb-linear,306,256,uv1,false,false,false,false,uv,false,false,fa",
+   "Roof | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false",
+   "Metal22-basecolor | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv,false,false,false,false,false,fa",
+   "Material | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,false,false,false,false,false,false",
+   "Translucent Glass Gray | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,false,false,false,false,false,false",
+   "Roof | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false",
+   "Metal22-basecolor | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv,false,false,false,false,false,fa",
+   "Material | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,false,false,false,false,false,false",
+   "Translucent Glass Gray | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,false,false,false,false,false,false",
+   "AIT01W2W3 | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv,false,false,false,false,false,fa",
+   "Concrete Blocks.001 | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false",
+   "Facades 06 | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,uv,",
+   "Air Conditioning | physical,STANDARD,,highp,srgb-linear,306,256,false,false,false,false,false,false,false,fal",
+   "LeakingMoss | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,",
+   "EletricBox | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,uv,",
+   "Windows | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,uv,",
+   "GunStoresign | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,fal",
+   "Air Conditioning | physical,STANDARD,,highp,srgb-linear,306,256,false,false,false,false,false,false,false,fal",
+   "LeakingMoss | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,",
+   "EletricBox | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,uv,",
+   "Windows | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,uv,",
+   "GunStoresign | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,fal",
+   "Windows | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,uv,",
+   "GunStoresign | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,fal",
+   "Windows | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false,false,uv,",
+   " | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,uv,fal",
+   "Bus Stop Material | physical,STANDARD,,highp,srgb,306,256,uv,false,false,false,false,uv,false,false,uv,uv,fals",
+   "Bus Stop Material | physical,STANDARD,,highp,srgb,306,256,uv,false,false,false,false,uv,false,false,uv,uv,fals",
+   "Cgaxis Models 70 13 04 | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,false,false,false,false,false,false",
+   "Cgaxis Models 70 13 03 | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false",
+   "Material.001 | physical,STANDARD,,highp,srgb-linear,306,256,false,false,false,false,false,false,false,fal",
+   "Empty | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,",
+   "Cgaxis Models 70 13 04 | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,false,false,false,false,false,false",
+   "Cgaxis Models 70 13 03 | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false",
+   "Material.001 | physical,STANDARD,,highp,srgb-linear,306,256,false,false,false,false,false,false,false,fal",
+   "Empty | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,",
+   "Cgaxis Models 70 13 04 | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,false,false,false,false,false,false",
+   "Cgaxis Models 70 13 03 | physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,256,uv,false,false,false,false,uv,false",
+   "Material.001 | physical,STANDARD,,highp,srgb-linear,306,256,false,false,false,false,false,false,false,fal",
+   "Empty | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,",
+   "house:shopGlass | physical,STANDARD,,highp,srgb,306,256,uv,false,false,false,false,false,false,false,false,f",
+   "house:shopGlass | physical,STANDARD,,highp,srgb-linear,306,256,uv,false,false,false,false,false,false,false,"
+  ],
+  "tiles": 428
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

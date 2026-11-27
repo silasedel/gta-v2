@@ -1,0 +1,64 @@
+{
+ "when": "2026-11-22T01:31:24.089Z",
+ "args": {
+  "missions": "story4.carOrder,story4.moonshine,story4.tracker",
+  "tag": "qa22s4b",
+  "max": "700"
+ },
+ "missions": {
+  "story4.carOrder": {
+   "steps": [
+    "brief",
+    "order",
+    "find",
+    "steal",
+    "deliver",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 66744,
+   "seconds": 75,
+   "errors": []
+  },
+  "story4.moonshine": {
+   "steps": [
+    "brief",
+    "board",
+    "island",
+    "load",
+    "back",
+    "run",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 144257,
+   "seconds": 31,
+   "errors": []
+  },
+  "story4.tracker": {
+   "steps": [
+    "brief",
+    "in",
+    "plant",
+    "out",
+    "clear"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 178523,
+   "seconds": 49,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "ok": true,
+ "forced": [],
+ "seconds": 228
+}

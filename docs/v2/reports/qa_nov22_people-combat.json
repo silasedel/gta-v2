@@ -1,0 +1,12 @@
+{
+ "steps": {
+  "go": "{\"readyS\":15.98,\"timedOut\":false}",
+  "shoot": "{\"d\":28,\"dead\":true,\"hp\":0,\"st\":\"dead\"}",
+  "react": "{\"acts\":{\"lean\":4,\"walk\":5,\"call\":3,\"approach\":1,\"flee\":3,\"bench\":1,\"talk\":4,\"down\":1,\"dead\":1},\"victim\":{\"dead\":true,\"rag\":true,\"st\":\"dead\"},\"lvl\":0}",
+  "victimClose": "{\"at\":[-76,0.34,1700],\"ground\":0.15}",
+  "unaim": 1,
+  "state": "{\"acts\":{\"lean\":5,\"walk\":8,\"call\":2,\"approach\":2,\"bench\":1,\"talk\":2,\"film\":1,\"down\":1,\"dead\":1},\"lvl\":0,\"phase\":\"clean\",\"float\":[],\"sink\":[],\"inWall\":[]}",
+  "cops": "{\"lvl\":0,\"phase\":\"clean\",\"units\":[]}"
+ },
+ "errors": []
+}

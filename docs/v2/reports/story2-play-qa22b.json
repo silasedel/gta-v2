@@ -1,0 +1,97 @@
+{
+ "when": "2026-11-21T23:42:45.435Z",
+ "args": {
+  "missions": "story2.wheelman,story2.insideWoman,story2.cleanSweep,story2.nightRun",
+  "tag": "qa22b",
+  "max": "620"
+ },
+ "missions": {
+  "story2.wheelman": {
+   "steps": [
+    "brief",
+    "car",
+    "position",
+    "wait",
+    "out",
+    "how",
+    "swap",
+    "lose",
+    "drop",
+    "end"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "swap"
+   ],
+   "start": 63099,
+   "seconds": 110,
+   "errors": []
+  },
+  "story2.insideWoman": {
+   "steps": [
+    "brief",
+    "drive",
+    "guard",
+    "play",
+    "book",
+    "switch",
+    "pickup",
+    "aboard",
+    "lose",
+    "vale",
+    "end"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "charm"
+   ],
+   "start": 176257,
+   "seconds": 107,
+   "errors": []
+  },
+  "story2.cleanSweep": {
+   "steps": [
+    "brief",
+    "way",
+    "in",
+    "desk",
+    "out",
+    "clear"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "fence"
+   ],
+   "start": 286245,
+   "seconds": 52,
+   "errors": []
+  },
+  "story2.nightRun": {
+   "steps": [
+    "brief",
+    "board",
+    "cross",
+    "patrol",
+    "drop",
+    "ines"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "dark"
+   ],
+   "start": 341342,
+   "seconds": 33,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "ok": true,
+ "forced": [],
+ "seconds": 376
+}

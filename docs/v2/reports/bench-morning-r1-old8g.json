@@ -1,0 +1,3592 @@
+{
+ "label": "morning-r1-old8g",
+ "map": "miami",
+ "consoleErrors": [],
+ "when": "2026-11-20T12:41:06.066Z",
+ "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Southline/2.0.0 Chrome/156.0.8078.75 Electron/45.2.1 Safari/537.36",
+ "display": {
+  "dpr": 2,
+  "css": [
+   1512,
+   949
+  ],
+  "canvas": [
+   3024,
+   1898
+  ],
+  "hz": 61,
+  "pacing": false
+ },
+ "quality": {
+  "preset": "high",
+  "look": {
+   "sharpen": 0.3,
+   "taa": "always",
+   "taaSharpen": 0.3,
+   "scaleMin": 0.6,
+   "scaleMax": 0.67,
+   "msaa": 2,
+   "minPx": 2073600,
+   "maxPx": 2304000
+  },
+  "pr": 2,
+  "renderScale": 0.6335811384182025,
+  "shadow": {
+   "size": 4096,
+   "radius": 150,
+   "dynSize": 2048,
+   "dynRadius": 42
+  }
+ },
+ "gpuTimer": true,
+ "bootMs": 46084,
+ "gate": {
+  "frames": 4910,
+  "avgMs": 31.52,
+  "p50": 25,
+  "p95": 83.4,
+  "p99": 116.6,
+  "max": 371,
+  "over16_7": 3778,
+  "over25": 2169,
+  "over33": 910,
+  "over50": 489,
+  "over100": 82,
+  "pass": false
+ },
+ "gcCount": 690,
+ "gcMB": 23421,
+ "heapMB": 3175,
+ "segments": [
+  {
+   "id": "load:settle",
+   "settle": true,
+   "programsLive": 962,
+   "programIdMax": 965,
+   "textures": 1202,
+   "geometries": 1367,
+   "secs": 5.4,
+   "frames": 43,
+   "avgMs": 121.03,
+   "p50": 100.1,
+   "p95": 222.8,
+   "p99": 541.6,
+   "max": 541.6,
+   "over16_7": 42,
+   "over25": 41,
+   "over33": 41,
+   "over50": 37,
+   "over100": 22,
+   "cpuP50": 51.1,
+   "cpuP95": 152.5,
+   "cpuP99": 499.1,
+   "calls": 725,
+   "maxCalls": 2489,
+   "tris": 5386695,
+   "gpuMs": null,
+   "gc": 13,
+   "sys": [
+    [
+     "render",
+     27.8
+    ],
+    [
+     "hud",
+     11.62
+    ],
+    [
+     "interiors",
+     5.83
+    ],
+    [
+     "upd:anon#2",
+     4.14
+    ],
+    [
+     "upd:b",
+     4.14
+    ],
+    [
+     "upd:anon#30",
+     4.01
+    ],
+    [
+     "upd:anon#11",
+     2.71
+    ],
+    [
+     "upd:He",
+     2.55
+    ],
+    [
+     "world.step",
+     2.46
+    ],
+    [
+     "env",
+     2.45
+    ],
+    [
+     "peds",
+     1.34
+    ],
+    [
+     "vehicles",
+     1.08
+    ],
+    [
+     "fixed:vehiclesFixed",
+     0.83
+    ],
+    [
+     "upd:anon#56",
+     0.73
+    ],
+    [
+     "upd:anon#32",
+     0.7
+    ],
+    [
+     "audio",
+     0.61
+    ],
+    [
+     "upd:anon#79",
+     0.34
+    ],
+    [
+     "gameplay",
+     0.32
+    ]
+   ]
+  },
+  {
+   "id": "spawn",
+   "settle": false,
+   "programsLive": 1109,
+   "programIdMax": 1112,
+   "textures": 1630,
+   "geometries": 1949,
+   "secs": 12.1,
+   "frames": 211,
+   "avgMs": 58.77,
+   "p50": 33.4,
+   "p95": 166.8,
+   "p99": 216.6,
+   "max": 343,
+   "over16_7": 207,
+   "over25": 163,
+   "over33": 107,
+   "over50": 80,
+   "over100": 26,
+   "cpuP50": 28.6,
+   "cpuP95": 97.5,
+   "cpuP99": 148.6,
+   "calls": 518,
+   "maxCalls": 840,
+   "tris": 3207048,
+   "gpuMs": null,
+   "gc": 47,
+   "sys": [
+    [
+     "upd:anon#2",
+     18.34
+    ],
+    [
+     "render",
+     10.87
+    ],
+    [
+     "interiors",
+     3.29
+    ],
+    [
+     "world.step",
+     1.94
+    ],
+    [
+     "upd:He",
+     1.61
+    ],
+    [
+     "env",
+     1.46
+    ],
+    [
+     "peds",
+     1.21
+    ],
+    [
+     "upd:anon#32",
+     1.17
+    ],
+    [
+     "upd:anon#30",
+     0.95
+    ],
+    [
+     "upd:anon#56",
+     0.78
+    ],
+    [
+     "upd:b",
+     0.65
+    ],
+    [
+     "fixed:vehiclesFixed",
+     0.57
+    ],
+    [
+     "hud",
+     0.43
+    ],
+    [
+     "upd:anon#79",
+     0.28
+    ],
+    [
+     "audio",
+     0.27
+    ],
+    [
+     "fixed:x",
+     0.24
+    ],
+    [
+     "upd:anon#61",
+     0.22
+    ],
+    [
+     "upd:anon#78",
+     0.22
+    ]
+   ]
+  },
+  {
+   "id": "walk",
+   "settle": false,
+   "programsLive": 1110,
+   "programIdMax": 1113,
+   "textures": 1699,
+   "geometries": 1993,
+   "secs": 12,
+   "frames": 406,
+   "avgMs": 29.58,
+   "p50": 25,
+   "p95": 82,
+   "p99": 85,
+   "max": 133.4,
+   "over16_7": 311,
+   "over25": 147,
+   "over33": 56,
+   "over50": 44,
+   "over100": 4,
+   "cpuP50": 21.5,
+   "cpuP95": 27.1,
+   "cpuP99": 77.4,
+   "calls": 600,
+   "maxCalls": 881,
+   "tris": 4678633,
+   "gpuMs": null,
+   "gc": 41,
+   "sys": [
+    [
+     "render",
+     9.06
+    ],
+    [
+     "world.step",
+     3.21
+    ],
+    [
+     "upd:anon#2",
+     1.91
+    ],
+    [
+     "peds",
+     1.8
+    ],
+    [
+     "upd:anon#32",
+     1.27
+    ],
+    [
+     "fixed:x",
+     0.8
+    ],
+    [
+     "fixed:vehiclesFixed",
+     0.79
+    ],
+    [
+     "upd:anon#79",
+     0.38
+    ],
+    [
+     "audio",
+     0.38
+    ],
+    [
+     "upd:anon#30",
+     0.32
+    ],
+    [
+     "upd:anon#56",
+     0.32
+    ],
+    [
+     "upd:He",
+     0.29
+    ],
+    [
+     "interiors",
+     0.22
+    ],
+    [
+     "hud",
+     0.17
+    ],
+    [
+     "upd:y",
+     0.16
+    ],
+    [
+     "upd:anon#13",
+     0.13
+    ],
+    [
+     "upd:anon#48",
+     0.1
+    ],
+    [
+     "gameplay",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "keys:settle",
+   "settle": true,
+   "programsLive": 1119,
+   "programIdMax": 1125,
+   "textures": 1772,
+   "geometries": 2248,
+   "secs": 9.7,
+   "frames": 269,
+   "avgMs": 35.97,
+   "p50": 25.1,
+   "p95": 83.5,
+   "p99": 150,
+   "max": 249.9,
+   "over16_7": 250,
+   "over25": 149,
+   "over33": 66,
+   "over50": 41,
+   "over100": 3,
+   "cpuP50": 24.3,
+   "cpuP95": 77.2,
+   "cpuP99": 110.5,
+   "calls": 674,
+   "maxCalls": 1414,
+   "tris": 4478801,
+   "gpuMs": null,
+   "gc": 37,
+   "sys": [
+    [
+     "render",
+     10.36
+    ],
+    [
+     "upd:anon#2",
+     3.71
+    ],
+    [
+     "world.step",
+     3.54
+    ],
+    [
+     "upd:anon#30",
+     2.4
+    ],
+    [
+     "vehicles",
+     1.31
+    ],
+    [
+     "upd:anon#32",
+     0.97
+    ],
+    [
+     "peds",
+     0.92
+    ],
+    [
+     "upd:anon#56",
+     0.79
+    ],
+    [
+     "upd:He",
+     0.64
+    ],
+    [
+     "upd:b",
+     0.63
+    ],
+    [
+     "upd:anon#79",
+     0.4
+    ],
+    [
+     "interiors",
+     0.39
+    ],
+    [
+     "fixed:vehiclesFixed",
+     0.37
+    ],
+    [
+     "upd:t",
+     0.35
+    ],
+    [
+     "fixed:boatsFixed",
+     0.34
+    ],
+    [
+     "fixed:x",
+     0.22
+    ],
+    [
+     "audio",
+     0.19
+    ],
+    [
+     "upd:anon#11",
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "keys",
+   "settle": false,
+   "programsLive": 1419,
+   "programIdMax": 1425,
+   "textures": 2060,
+   "geometries": 2494,
+   "secs": 35.1,
+   "frames": 970,
+   "avgMs": 36.19,
+   "p50": 33.1,
+   "p95": 66.6,
+   "p99": 113.6,
+   "max": 371,
+   "over16_7": 913,
+   "over25": 764,
+   "over33": 358,
+   "over50": 88,
+   "over100": 13,
+   "cpuP50": 30.1,
+   "cpuP95": 54.5,
+   "cpuP99": 87.6,
+   "calls": 896,
+   "maxCalls": 1694,
+   "tris": 6101461,
+   "gpuMs": null,
+   "gc": 77,
+   "sys": [
+    [
+     "render",
+     11.93
+    ],
+    [
+     "world.step",
+     7.45
+    ],
+    [
+     "peds",
+     6.3
+    ],
+    [
+     "upd:anon#32",
+     1.12
+    ],
+    [
+     "upd:He",
+     0.88
+    ],
+    [
+     "fixed:vehiclesFixed",
+     0.6
+    ],
+    [
+     "upd:anon#30",
+     0.46
+    ],
+    [
+     "interiors",
+     0.38
+    ],
+    [
+     "upd:anon#79",
+     0.37
+    ],
+    [
+     "upd:anon#2",
+     0.34
+    ],
+    [
+     "upd:anon#56",
+     0.32
+    ],
+    [
+     "fixed:boatsFixed",
+     0.25
+    ],
+    [
+     "audio",
+     0.25
+    ],
+    [
+     "fixed:x",
+     0.23
+    ],
+    [
+     "hud",
+     0.16
+    ],
+    [
+     "upd:y",
+     0.11
+    ],
+    [
+     "gameplay",
+     0.11
+    ],
+    [
+     "env",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "downtown:settle",
+   "settle": true,
+   "programsLive": 1414,
+   "programIdMax": 1429,
+   "textures": 2333,
+   "geometries": 2355,
+   "secs": 14,
+   "frames": 401,
+   "avgMs": 34.9,
+   "p50": 25,
+   "p95": 84,
+   "p99": 135.1,
+   "max": 616.7,
+   "over16_7": 303,
+   "over25": 190,
+   "over33": 86,
+   "over50": 60,
+   "over100": 6,
+   "cpuP50": 22.6,
+   "cpuP95": 80,
+   "cpuP99": 88.5,
+   "calls": 409,
+   "maxCalls": 1324,
+   "tris": 2922186,
+   "gpuMs": null,
+   "gc": 60,
+   "sys": [
+    [
+     "render",
+     8.01
+    ],
+    [
+     "upd:anon#2",
+     7.76
+    ],
+    [
+     "world.step",
+     3.22
+    ],
+    [
+     "upd:He",
+     1.67
+    ],
+    [
+     "peds",
+     1.2
+    ],
+    [
+     "upd:anon#32",
+     1.12
+    ],
+    [
+     "upd:anon#30",
+     0.9
+    ],
+    [
+     "interiors",
+     0.71
+    ],
+    [
+     "fixed:vehiclesFixed",
+     0.52
+    ],
+    [
+     "upd:anon#79",
+     0.39
+    ],
+    [
+     "upd:anon#56",
+     0.3
+    ],
+    [
+     "upd:anon#11",
+     0.28
+    ],
+    [
+     "fixed:x",
+     0.2
+    ],
+    [
+     "audio",
+     0.2
+    ],
+    [
+     "vehicles",
+     0.18
+    ],
+    [
+     "upd:anon#48",
+     0.16
+    ],
+    [
+     "hud",
+     0.16
+    ],
+    [
+     "gameplay",
+     0.12
+    ]
+   ]
+  },
+  {
+   "id": "downtown",
+   "settle": false,
+   "programsLive": 1424,
+   "programIdMax": 1441,
+   "textures": 2637,
+   "geometries": 2669,
+   "secs": 35.1,
+   "frames": 1062,
+   "avgMs": 33.05,
+   "p50": 25,
+   "p95": 90.4,
+   "p99": 109.1,
+   "max": 174.9,
+   "over16_7": 942,
+   "over25": 517,
+   "over33": 192,
+   "over50": 128,
+   "over100": 15,
+   "cpuP50": 23.2,
+   "cpuP95": 35.1,
+   "cpuP99": 81.5,
+   "calls": 752,
+   "maxCalls": 1142,
+   "tris": 6108161,
+   "gpuMs": null,
+   "gc": 122,
+   "sys": [
+    [
+     "render",
+     11.66
+    ],
+    [
+     "world.step",
+     3.83
+    ],
+    [
+     "peds",
+     1.98
+    ],
+    [
+     "upd:anon#32",
+     1.24
+    ],
+    [
+     "fixed:vehiclesFixed",
+     1.14
+    ],
+    [
+     "upd:anon#2",
+     0.72
+    ],
+    [
+     "upd:He",
+     0.57
+    ],
+    [
+     "upd:anon#79",
+     0.36
+    ],
+    [
+     "interiors",
+     0.28
+    ],
+    [
+     "audio",
+     0.25
+    ],
+    [
+     "hud",
+     0.24
+    ],
+    [
+     "fixed:x",
+     0.2
+    ],
+    [
+     "upd:anon#56",
+     0.2
+    ],
+    [
+     "upd:anon#48",
+     0.18
+    ],
+    [
+     "upd:anon#30",
+     0.17
+    ],
+    [
+     "env",
+     0.15
+    ],
+    [
+     "gameplay",
+     0.13
+    ],
+    [
+     "camera",
+     0.11
+    ]
+   ]
+  },
+  {
+   "id": "beach:settle",
+   "settle": true,
+   "programsLive": 1432,
+   "programIdMax": 1462,
+   "textures": 2619,
+   "geometries": 2624,
+   "secs": 11.3,
+   "frames": 258,
+   "avgMs": 43.96,
+   "p50": 25.1,
+   "p95": 116.7,
+   "p99": 215.3,
+   "max": 248.7,
+   "over16_7": 211,
+   "over25": 139,
+   "over33": 78,
+   "over50": 68,
+   "over100": 20,
+   "cpuP50": 21.8,
+   "cpuP95": 91.2,
+   "cpuP99": 156.6,
+   "calls": 398,
+   "maxCalls": 781,
+   "tris": 1970034,
+   "gpuMs": null,
+   "gc": 38,
+   "sys": [
+    [
+     "render",
+     8.63
+    ],
+    [
+     "upd:anon#2",
+     8.56
+    ],
+    [
+     "world.step",
+     2.72
+    ],
+    [
+     "interiors",
+     1.85
+    ],
+    [
+     "peds",
+     1.56
+    ],
+    [
+     "upd:anon#30",
+     1.54
+    ],
+    [
+     "upd:anon#56",
+     1.39
+    ],
+    [
+     "upd:anon#32",
+     0.94
+    ],
+    [
+     "vehicles",
+     0.52
+    ],
+    [
+     "fixed:vehiclesFixed",
+     0.45
+    ],
+    [
+     "upd:anon#79",
+     0.43
+    ],
+    [
+     "upd:He",
+     0.38
+    ],
+    [
+     "fixed:boatsFixed",
+     0.24
+    ],
+    [
+     "upd:ke",
+     0.24
+    ],
+    [
+     "upd:anon#48",
+     0.23
+    ],
+    [
+     "gameplay",
+     0.23
+    ],
+    [
+     "audio",
+     0.22
+    ],
+    [
+     "fixed:x",
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "beach",
+   "settle": false,
+   "programsLive": 1399,
+   "programIdMax": 1462,
+   "textures": 2588,
+   "geometries": 2404,
+   "secs": 15,
+   "frames": 532,
+   "avgMs": 28.24,
+   "p50": 24.2,
+   "p95": 83.4,
+   "p99": 92.8,
+   "max": 116.7,
+   "over16_7": 294,
+   "over25": 130,
+   "over33": 65,
+   "over50": 60,
+   "over100": 3,
+   "cpuP50": 18.8,
+   "cpuP95": 24.2,
+   "cpuP99": 31.5,
+   "calls": 470,
+   "maxCalls": 834,
+   "tris": 2447223,
+   "gpuMs": null,
+   "gc": 54,
+   "sys": [
+    [
+     "render",
+     9.55
+    ],
+    [
+     "world.step",
+     2.7
+    ],
+    [
+     "peds",
+     1.18
+    ],
+    [
+     "upd:anon#32",
+     0.94
+    ],
+    [
+     "fixed:vehiclesFixed",
+     0.55
+    ],
+    [
+     "upd:anon#56",
+     0.53
+    ],
+    [
+     "upd:anon#79",
+     0.33
+    ],
+    [
+     "interiors",
+     0.32
+    ],
+    [
+     "upd:He",
+     0.3
+    ],
+    [
+     "upd:anon#2",
+     0.27
+    ],
+    [
+     "upd:anon#30",
+     0.25
+    ],
+    [
+     "fixed:x",
+     0.22
+    ],
+    [
+     "fixed:boatsFixed",
+     0.21
+    ],
+    [
+     "audio",
+     0.21
+    ],
+    [
+     "upd:anon#48",
+     0.17
+    ],
+    [
+     "hud",
+     0.15
+    ],
+    [
+     "env",
+     0.13
+    ],
+    [
+     "gameplay",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "night:settle",
+   "settle": true,
+   "programsLive": 1425,
+   "programIdMax": 1488,
+   "textures": 2704,
+   "geometries": 2387,
+   "secs": 12.5,
+   "frames": 417,
+   "avgMs": 30.08,
+   "p50": 24.9,
+   "p95": 91.6,
+   "p99": 116.6,
+   "max": 191.7,
+   "over16_7": 252,
+   "over25": 108,
+   "over33": 59,
+   "over50": 49,
+   "over100": 9,
+   "cpuP50": 19.9,
+   "cpuP95": 84.2,
+   "cpuP99": 95,
+   "calls": 402,
+   "maxCalls": 713,
+   "tris": 2719071,
+   "gpuMs": null,
+   "gc": 51,
+   "sys": [
+    [
+     "render",
+     7.98
+    ],
+    [
+     "upd:anon#2",
+     7.62
+    ],
+    [
+     "world.step",
+     3.01
+    ],
+    [
+     "upd:anon#32",
+     1.24
+    ],
+    [
+     "peds",
+     0.99
+    ],
+    [
+     "upd:anon#30",
+     0.77
+    ],
+    [
+     "interiors",
+     0.69
+    ],
+    [
+     "fixed:vehiclesFixed",
+     0.47
+    ],
+    [
+     "upd:He",
+     0.38
+    ],
+    [
+     "upd:anon#79",
+     0.34
+    ],
+    [
+     "fixed:x",
+     0.2
+    ],
+    [
+     "upd:anon#56",
+     0.18
+    ],
+    [
+     "audio",
+     0.18
+    ],
+    [
+     "vehicles",
+     0.17
+    ],
+    [
+     "hud",
+     0.15
+    ],
+    [
+     "upd:anon#48",
+     0.14
+    ],
+    [
+     "gameplay",
+     0.12
+    ]
+   ]
+  },
+  {
+   "id": "night",
+   "settle": false,
+   "programsLive": 1432,
+   "programIdMax": 1517,
+   "textures": 2627,
+   "geometries": 2793,
+   "secs": 30,
+   "frames": 1073,
+   "avgMs": 28,
+   "p50": 24.9,
+   "p95": 83,
+   "p99": 117.4,
+   "max": 175.7,
+   "over16_7": 855,
+   "over25": 328,
+   "over33": 87,
+   "over50": 65,
+   "over100": 18,
+   "cpuP50": 22.4,
+   "cpuP95": 28.1,
+   "cpuP99": 86.2,
+   "calls": 754,
+   "maxCalls": 1166,
+   "tris": 5911159,
+   "gpuMs": null,
+   "gc": 75,
+   "sys": [
+    [
+     "render",
+     12.07
+    ],
+    [
+     "world.step",
+     3.41
+    ],
+    [
+     "peds",
+     1.74
+    ],
+    [
+     "upd:anon#32",
+     1.24
+    ],
+    [
+     "fixed:vehiclesFixed",
+     0.87
+    ],
+    [
+     "upd:He",
+     0.6
+    ],
+    [
+     "upd:anon#2",
+     0.54
+    ],
+    [
+     "interiors",
+     0.47
+    ],
+    [
+     "upd:anon#79",
+     0.3
+    ],
+    [
+     "audio",
+     0.23
+    ],
+    [
+     "fixed:x",
+     0.19
+    ],
+    [
+     "upd:anon#30",
+     0.16
+    ],
+    [
+     "upd:anon#56",
+     0.16
+    ],
+    [
+     "hud",
+     0.15
+    ],
+    [
+     "upd:y",
+     0.13
+    ]
+   ]
+  },
+  {
+   "id": "house:settle",
+   "settle": true,
+   "programsLive": 1407,
+   "programIdMax": 1518,
+   "textures": 2256,
+   "geometries": 2456,
+   "secs": 10,
+   "frames": 338,
+   "avgMs": 29.59,
+   "p50": 25,
+   "p95": 90.7,
+   "p99": 100.7,
+   "max": 199,
+   "over16_7": 232,
+   "over25": 129,
+   "over33": 52,
+   "over50": 26,
+   "over100": 4,
+   "cpuP50": 21.7,
+   "cpuP95": 38.2,
+   "cpuP99": 90,
+   "calls": 522,
+   "maxCalls": 1167,
+   "tris": 3704608,
+   "gpuMs": null,
+   "gc": 35,
+   "sys": [
+    [
+     "render",
+     9.38
+    ],
+    [
+     "world.step",
+     3.45
+    ],
+    [
+     "upd:anon#2",
+     3.27
+    ],
+    [
+     "upd:anon#30",
+     1.8
+    ],
+    [
+     "peds",
+     1.15
+    ],
+    [
+     "upd:anon#32",
+     1.06
+    ],
+    [
+     "upd:He",
+     0.45
+    ],
+    [
+     "upd:t",
+     0.43
+    ],
+    [
+     "fixed:vehiclesFixed",
+     0.39
+    ],
+    [
+     "upd:anon#79",
+     0.33
+    ],
+    [
+     "upd:anon#56",
+     0.31
+    ],
+    [
+     "vehicles",
+     0.3
+    ],
+    [
+     "gameplay",
+     0.27
+    ],
+    [
+     "upd:b",
+     0.26
+    ],
+    [
+     "fixed:x",
+     0.17
+    ],
+    [
+     "upd:anon#13",
+     0.17
+    ],
+    [
+     "audio",
+     0.16
+    ],
+    [
+     "camera",
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "house",
+   "settle": false,
+   "programsLive": 1408,
+   "programIdMax": 1519,
+   "textures": 2210,
+   "geometries": 2492,
+   "secs": 15.1,
+   "frames": 656,
+   "avgMs": 22.98,
+   "p50": 16.7,
+   "p95": 41.6,
+   "p99": 100,
+   "max": 116.7,
+   "over16_7": 256,
+   "over25": 120,
+   "over33": 45,
+   "over50": 24,
+   "over100": 3,
+   "cpuP50": 18,
+   "cpuP95": 32.3,
+   "cpuP99": 43.5,
+   "calls": 488,
+   "maxCalls": 1173,
+   "tris": 2811012,
+   "gpuMs": null,
+   "gc": 40,
+   "sys": [
+    [
+     "render",
+     8.84
+    ],
+    [
+     "world.step",
+     4.45
+    ],
+    [
+     "peds",
+     1.4
+    ],
+    [
+     "upd:anon#32",
+     1.21
+    ],
+    [
+     "upd:anon#56",
+     0.54
+    ],
+    [
+     "upd:anon#30",
+     0.43
+    ],
+    [
+     "upd:He",
+     0.33
+    ],
+    [
+     "fixed:vehiclesFixed",
+     0.28
+    ],
+    [
+     "fixed:x",
+     0.27
+    ],
+    [
+     "upd:anon#2",
+     0.2
+    ],
+    [
+     "camera",
+     0.16
+    ],
+    [
+     "upd:anon#79",
+     0.15
+    ],
+    [
+     "audio",
+     0.14
+    ],
+    [
+     "interiors",
+     0.11
+    ],
+    [
+     "fixed:boatsFixed",
+     0.1
+    ],
+    [
+     "env",
+     0.1
+    ],
+    [
+     "hud",
+     0.1
+    ]
+   ]
+  }
+ ],
+ "worst": [
+  {
+   "seg": "keys",
+   "settle": false,
+   "t": 6.23,
+   "gap": 371,
+   "work": 32.8,
+   "top": [
+    [
+     "render",
+     12.3
+    ],
+    [
+     "peds",
+     4.6
+    ],
+    [
+     "world.step",
+     3.7
+    ],
+    [
+     "upd:anon#79",
+     2.7
+    ],
+    [
+     "interiors",
+     1.6
+    ],
+    [
+     "upd:anon#73",
+     1.2
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 921,
+   "gcMB": 41,
+   "heapMB": 2957
+  },
+  {
+   "seg": "spawn",
+   "settle": false,
+   "t": 0.45,
+   "gap": 343,
+   "work": 97.5,
+   "top": [
+    [
+     "upd:anon#2",
+     52.6
+    ],
+    [
+     "interiors",
+     20.2
+    ],
+    [
+     "upd:anon#30",
+     6.5
+    ],
+    [
+     "render",
+     5
+    ],
+    [
+     "vehicles",
+     2.3
+    ],
+    [
+     "env",
+     2
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 205,
+   "gcMB": 0,
+   "heapMB": 2625
+  },
+  {
+   "seg": "keys",
+   "settle": false,
+   "t": 6.48,
+   "gap": 225.2,
+   "work": 32.5,
+   "top": [
+    [
+     "render",
+     11.2
+    ],
+    [
+     "peds",
+     8.1
+    ],
+    [
+     "world.step",
+     3.6
+    ],
+    [
+     "upd:He",
+     2.6
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 923,
+   "gcMB": 0,
+   "heapMB": 2976
+  },
+  {
+   "seg": "spawn",
+   "settle": false,
+   "t": 0.85,
+   "gap": 216.6,
+   "work": 95.1,
+   "top": [
+    [
+     "interiors",
+     56.2
+    ],
+    [
+     "render",
+     10
+    ],
+    [
+     "upd:anon#30",
+     6.6
+    ],
+    [
+     "upd:anon#2",
+     6.3
+    ],
+    [
+     "env",
+     2.9
+    ],
+    [
+     "vehicles",
+     2.7
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 305,
+   "gcMB": 0,
+   "heapMB": 2582
+  },
+  {
+   "seg": "spawn",
+   "settle": false,
+   "t": 4.15,
+   "gap": 216.6,
+   "work": 79.5,
+   "top": [
+    [
+     "upd:anon#2",
+     60.1
+    ],
+    [
+     "render",
+     7
+    ],
+    [
+     "env",
+     2.8
+    ],
+    [
+     "upd:anon#32",
+     1.9
+    ],
+    [
+     "world.step",
+     1.2
+    ],
+    [
+     "peds",
+     1.2
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 424,
+   "gcMB": 0,
+   "heapMB": 2764
+  },
+  {
+   "seg": "spawn",
+   "settle": false,
+   "t": 1.62,
+   "gap": 216.3,
+   "work": 98.8,
+   "top": [
+    [
+     "upd:anon#2",
+     51.7
+    ],
+    [
+     "interiors",
+     18.4
+    ],
+    [
+     "upd:anon#30",
+     6.8
+    ],
+    [
+     "upd:b",
+     5.5
+    ],
+    [
+     "render",
+     4
+    ],
+    [
+     "env",
+     3.1
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 213,
+   "gcMB": 0,
+   "heapMB": 2636
+  },
+  {
+   "seg": "spawn",
+   "settle": false,
+   "t": 0.66,
+   "gap": 200.4,
+   "work": 91,
+   "top": [
+    [
+     "interiors",
+     56.3
+    ],
+    [
+     "upd:anon#2",
+     8.4
+    ],
+    [
+     "render",
+     8
+    ],
+    [
+     "upd:anon#30",
+     6.5
+    ],
+    [
+     "env",
+     2.7
+    ],
+    [
+     "vehicles",
+     2.4
+    ]
+   ],
+   "newPrograms": 1,
+   "calls": 211,
+   "gcMB": 43,
+   "heapMB": 2581
+  },
+  {
+   "seg": "spawn",
+   "settle": false,
+   "t": 1.91,
+   "gap": 199.9,
+   "work": 97.9,
+   "top": [
+    [
+     "upd:anon#61",
+     44.9
+    ],
+    [
+     "interiors",
+     16
+    ],
+    [
+     "render",
+     8.3
+    ],
+    [
+     "upd:anon#30",
+     7
+    ],
+    [
+     "upd:anon#2",
+     6.2
+    ],
+    [
+     "upd:b",
+     4.9
+    ]
+   ],
+   "newPrograms": 4,
+   "calls": 214,
+   "gcMB": 0,
+   "heapMB": 2628
+  },
+  {
+   "seg": "spawn",
+   "settle": false,
+   "t": 1.01,
+   "gap": 191.9,
+   "work": 45,
+   "top": [
+    [
+     "interiors",
+     11.1
+    ],
+    [
+     "upd:anon#2",
+     10.1
+    ],
+    [
+     "upd:anon#30",
+     6.5
+    ],
+    [
+     "render",
+     4.4
+    ],
+    [
+     "vehicles",
+     2.9
+    ],
+    [
+     "env",
+     2.4
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 216,
+   "gcMB": 0,
+   "heapMB": 2619
+  },
+  {
+   "seg": "spawn",
+   "settle": false,
+   "t": 2.89,
+   "gap": 191.8,
+   "work": 50.7,
+   "top": [
+    [
+     "interiors",
+     14.5
+    ],
+    [
+     "upd:anon#2",
+     8.4
+    ],
+    [
+     "upd:anon#30",
+     7.6
+    ],
+    [
+     "render",
+     4.6
+    ],
+    [
+     "upd:b",
+     4
+    ],
+    [
+     "peds",
+     3.2
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 218,
+   "gcMB": 0,
+   "heapMB": 2708
+  },
+  {
+   "seg": "spawn",
+   "settle": false,
+   "t": 0.25,
+   "gap": 181.7,
+   "work": 194.3,
+   "top": [
+    [
+     "render",
+     114.9
+    ],
+    [
+     "hud",
+     43.6
+    ],
+    [
+     "interiors",
+     8.8
+    ],
+    [
+     "upd:anon#30",
+     6.4
+    ],
+    [
+     "upd:anon#2",
+     6.1
+    ],
+    [
+     "vehicles",
+     2.6
+    ]
+   ],
+   "newPrograms": 5,
+   "calls": 201,
+   "gcMB": 15,
+   "heapMB": 2569
+  },
+  {
+   "seg": "night",
+   "settle": false,
+   "t": 2.11,
+   "gap": 175.7,
+   "work": 147.4,
+   "top": [
+    [
+     "interiors",
+     73.5
+    ],
+    [
+     "upd:anon#73",
+     51.2
+    ],
+    [
+     "render",
+     10.2
+    ],
+    [
+     "world.step",
+     4.1
+    ],
+    [
+     "fixed:vehiclesFixed",
+     1.4
+    ],
+    [
+     "peds",
+     1.4
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 396,
+   "gcMB": 0,
+   "heapMB": 3198
+  },
+  {
+   "seg": "downtown",
+   "settle": false,
+   "t": 0.56,
+   "gap": 174.9,
+   "work": 91,
+   "top": [
+    [
+     "upd:anon#2",
+     65.1
+    ],
+    [
+     "render",
+     11.5
+    ],
+    [
+     "world.step",
+     3.4
+    ],
+    [
+     "fixed:vehiclesFixed",
+     2.3
+    ],
+    [
+     "upd:He",
+     1.4
+    ],
+    [
+     "peds",
+     1.2
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 667,
+   "gcMB": 0,
+   "heapMB": 2989
+  },
+  {
+   "seg": "spawn",
+   "settle": false,
+   "t": 2.47,
+   "gap": 168.4,
+   "work": 93,
+   "top": [
+    [
+     "interiors",
+     60.6
+    ],
+    [
+     "upd:anon#30",
+     6.8
+    ],
+    [
+     "upd:anon#2",
+     6.4
+    ],
+    [
+     "render",
+     5.5
+    ],
+    [
+     "upd:b",
+     4.4
+    ],
+    [
+     "env",
+     1.6
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 216,
+   "gcMB": 0,
+   "heapMB": 2632
+  },
+  {
+   "seg": "spawn",
+   "settle": false,
+   "t": 1.81,
+   "gap": 166.8,
+   "work": 92.7,
+   "top": [
+    [
+     "interiors",
+     58.8
+    ],
+    [
+     "upd:anon#30",
+     7.2
+    ],
+    [
+     "upd:anon#2",
+     6.2
+    ],
+    [
+     "upd:b",
+     5
+    ],
+    [
+     "render",
+     5
+    ],
+    [
+     "env",
+     2.7
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 215,
+   "gcMB": 22,
+   "heapMB": 2613
+  },
+  {
+   "seg": "night",
+   "settle": false,
+   "t": 0.83,
+   "gap": 166.7,
+   "work": 25.1,
+   "top": [
+    [
+     "render",
+     13.4
+    ],
+    [
+     "upd:anon#2",
+     3.1
+    ],
+    [
+     "world.step",
+     2
+    ],
+    [
+     "audio",
+     1.1
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 697,
+   "gcMB": 0,
+   "heapMB": 3177
+  },
+  {
+   "seg": "night",
+   "settle": false,
+   "t": 16.43,
+   "gap": 166.5,
+   "work": 27.5,
+   "top": [
+    [
+     "render",
+     13.8
+    ],
+    [
+     "world.step",
+     3.5
+    ],
+    [
+     "upd:anon#32",
+     3.3
+    ],
+    [
+     "peds",
+     1.9
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 805,
+   "gcMB": 0,
+   "heapMB": 3175
+  },
+  {
+   "seg": "spawn",
+   "settle": false,
+   "t": 3.16,
+   "gap": 158.3,
+   "work": 71.1,
+   "top": [
+    [
+     "interiors",
+     31.4
+    ],
+    [
+     "render",
+     15.1
+    ],
+    [
+     "upd:anon#2",
+     6.8
+    ],
+    [
+     "upd:anon#30",
+     6.8
+    ],
+    [
+     "env",
+     2.6
+    ],
+    [
+     "gameplay",
+     1.5
+    ]
+   ],
+   "newPrograms": 1,
+   "calls": 220,
+   "gcMB": 0,
+   "heapMB": 2726
+  },
+  {
+   "seg": "keys",
+   "settle": false,
+   "t": 0.52,
+   "gap": 158.1,
+   "work": 45.6,
+   "top": [
+    [
+     "render",
+     25
+    ],
+    [
+     "upd:anon#2",
+     3.7
+    ],
+    [
+     "upd:anon#30",
+     3.5
+    ],
+    [
+     "world.step",
+     2.3
+    ],
+    [
+     "peds",
+     2
+    ],
+    [
+     "fixed:y",
+     1.3
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 869,
+   "gcMB": 55,
+   "heapMB": 2954
+  },
+  {
+   "seg": "spawn",
+   "settle": false,
+   "t": 2.21,
+   "gap": 150,
+   "work": 92.5,
+   "top": [
+    [
+     "upd:anon#78",
+     43.7
+    ],
+    [
+     "interiors",
+     18.2
+    ],
+    [
+     "upd:anon#30",
+     6.4
+    ],
+    [
+     "upd:anon#2",
+     6.3
+    ],
+    [
+     "render",
+     5.8
+    ],
+    [
+     "upd:b",
+     4.1
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 227,
+   "gcMB": 0,
+   "heapMB": 2621
+  },
+  {
+   "seg": "night",
+   "settle": false,
+   "t": 2.15,
+   "gap": 150,
+   "work": 32.1,
+   "top": [
+    [
+     "render",
+     9.8
+    ],
+    [
+     "interiors",
+     9.2
+    ],
+    [
+     "world.step",
+     3.9
+    ],
+    [
+     "peds",
+     1.5
+    ],
+    [
+     "upd:anon#32",
+     1.2
+    ],
+    [
+     "fixed:vehiclesFixed",
+     1.1
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 434,
+   "gcMB": 0,
+   "heapMB": 3198
+  },
+  {
+   "seg": "spawn",
+   "settle": false,
+   "t": 1.14,
+   "gap": 149.7,
+   "work": 86.8,
+   "top": [
+    [
+     "interiors",
+     54.2
+    ],
+    [
+     "upd:anon#2",
+     7.7
+    ],
+    [
+     "upd:anon#30",
+     6.5
+    ],
+    [
+     "render",
+     5.5
+    ],
+    [
+     "vehicles",
+     2.8
+    ],
+    [
+     "env",
+     2.8
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 218,
+   "gcMB": 29,
+   "heapMB": 2589
+  },
+  {
+   "seg": "spawn",
+   "settle": false,
+   "t": 4.59,
+   "gap": 142.5,
+   "work": 102.4,
+   "top": [
+    [
+     "render",
+     75.6
+    ],
+    [
+     "upd:anon#2",
+     7.6
+    ],
+    [
+     "interiors",
+     6.5
+    ],
+    [
+     "env",
+     4
+    ],
+    [
+     "world.step",
+     1.3
+    ],
+    [
+     "peds",
+     1.3
+    ]
+   ],
+   "newPrograms": 4,
+   "calls": 509,
+   "gcMB": 36,
+   "heapMB": 2753
+  },
+  {
+   "seg": "night",
+   "settle": false,
+   "t": 12.37,
+   "gap": 141,
+   "work": 23.9,
+   "top": [
+    [
+     "render",
+     11.4
+    ],
+    [
+     "world.step",
+     3.5
+    ],
+    [
+     "peds",
+     1.6
+    ],
+    [
+     "env",
+     1.1
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 810,
+   "gcMB": 0,
+   "heapMB": 3179
+  },
+  {
+   "seg": "spawn",
+   "settle": false,
+   "t": 2.37,
+   "gap": 140,
+   "work": 97.5,
+   "top": [
+    [
+     "upd:anon#32",
+     43.2
+    ],
+    [
+     "interiors",
+     14.4
+    ],
+    [
+     "upd:anon#2",
+     8.5
+    ],
+    [
+     "upd:anon#30",
+     7.5
+    ],
+    [
+     "render",
+     6.2
+    ],
+    [
+     "upd:He",
+     4.6
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 219,
+   "gcMB": 0,
+   "heapMB": 2636
+  }
+ ],
+ "worstSettle": [
+  {
+   "seg": "downtown:settle",
+   "settle": true,
+   "t": 0.72,
+   "gap": 616.7,
+   "work": 104.8,
+   "top": [
+    [
+     "upd:anon#30",
+     69.7
+    ],
+    [
+     "upd:anon#11",
+     12.3
+    ],
+    [
+     "render",
+     6.2
+    ],
+    [
+     "upd:anon#2",
+     4.6
+    ],
+    [
+     "world.step",
+     3.7
+    ],
+    [
+     "upd:anon#38",
+     1.6
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 254,
+   "gcMB": 0,
+   "heapMB": 3009
+  },
+  {
+   "seg": "load:settle",
+   "settle": true,
+   "t": 1.06,
+   "gap": 541.6,
+   "work": 67.9,
+   "top": [
+    [
+     "render",
+     40
+    ],
+    [
+     "upd:b",
+     7
+    ],
+    [
+     "hud",
+     3.6
+    ],
+    [
+     "env",
+     2.3
+    ],
+    [
+     "world.step",
+     2
+    ],
+    [
+     "fixed:vehiclesFixed",
+     1.4
+    ]
+   ],
+   "newPrograms": 4,
+   "calls": 964,
+   "gcMB": 0,
+   "heapMB": 2481
+  },
+  {
+   "seg": "load:settle",
+   "settle": true,
+   "t": 3.64,
+   "gap": 364.6,
+   "work": 152.5,
+   "top": [
+    [
+     "upd:anon#30",
+     64.1
+    ],
+    [
+     "upd:anon#11",
+     51.1
+    ],
+    [
+     "upd:anon#2",
+     11.6
+    ],
+    [
+     "render",
+     5.5
+    ],
+    [
+     "hud",
+     4.7
+    ],
+    [
+     "env",
+     3.2
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 195,
+   "gcMB": 0,
+   "heapMB": 2621
+  },
+  {
+   "seg": "keys:settle",
+   "settle": true,
+   "t": 0.44,
+   "gap": 249.9,
+   "work": 38,
+   "top": [
+    [
+     "render",
+     7.2
+    ],
+    [
+     "upd:anon#30",
+     6.7
+    ],
+    [
+     "upd:anon#11",
+     6.1
+    ],
+    [
+     "vehicles",
+     3.7
+    ],
+    [
+     "world.step",
+     3.3
+    ],
+    [
+     "upd:anon#2",
+     3.2
+    ]
+   ],
+   "newPrograms": 1,
+   "calls": 421,
+   "gcMB": 0,
+   "heapMB": 2932
+  },
+  {
+   "seg": "beach:settle",
+   "settle": true,
+   "t": 2.06,
+   "gap": 248.7,
+   "work": 116.6,
+   "top": [
+    [
+     "interiors",
+     73.4
+    ],
+    [
+     "render",
+     9.5
+    ],
+    [
+     "peds",
+     9.3
+    ],
+    [
+     "upd:anon#30",
+     6.6
+    ],
+    [
+     "vehicles",
+     3.5
+    ],
+    [
+     "upd:anon#2",
+     3.2
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 258,
+   "gcMB": 42,
+   "heapMB": 2987
+  },
+  {
+   "seg": "beach:settle",
+   "settle": true,
+   "t": 1.88,
+   "gap": 233.1,
+   "work": 48,
+   "top": [
+    [
+     "interiors",
+     11.5
+    ],
+    [
+     "upd:anon#30",
+     6.4
+    ],
+    [
+     "render",
+     6.2
+    ],
+    [
+     "upd:anon#2",
+     5.7
+    ],
+    [
+     "vehicles",
+     3.4
+    ],
+    [
+     "upd:ke",
+     2.9
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 257,
+   "gcMB": 0,
+   "heapMB": 3029
+  },
+  {
+   "seg": "load:settle",
+   "settle": true,
+   "t": 3.79,
+   "gap": 222.8,
+   "work": 107,
+   "top": [
+    [
+     "upd:He",
+     50.5
+    ],
+    [
+     "upd:anon#11",
+     15
+    ],
+    [
+     "upd:anon#2",
+     7.1
+    ],
+    [
+     "upd:anon#30",
+     6.4
+    ],
+    [
+     "vehicles",
+     6.4
+    ],
+    [
+     "render",
+     4.4
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 187,
+   "gcMB": 29,
+   "heapMB": 2593
+  },
+  {
+   "seg": "downtown:settle",
+   "settle": true,
+   "t": 2.58,
+   "gap": 215.7,
+   "work": 29.3,
+   "top": [
+    [
+     "upd:anon#2",
+     6.6
+    ],
+    [
+     "upd:anon#30",
+     6.5
+    ],
+    [
+     "render",
+     6.1
+    ],
+    [
+     "world.step",
+     2.9
+    ],
+    [
+     "interiors",
+     1.7
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 260,
+   "gcMB": 0,
+   "heapMB": 2900
+  },
+  {
+   "seg": "beach:settle",
+   "settle": true,
+   "t": 0.32,
+   "gap": 215.3,
+   "work": 51.2,
+   "top": [
+    [
+     "render",
+     10.3
+    ],
+    [
+     "upd:anon#62",
+     8.8
+    ],
+    [
+     "upd:anon#30",
+     7.5
+    ],
+    [
+     "upd:anon#2",
+     4
+    ],
+    [
+     "vehicles",
+     3.7
+    ],
+    [
+     "world.step",
+     3.3
+    ]
+   ],
+   "newPrograms": 0,
+   "calls": 235,
+   "gcMB": 0,
+   "heapMB": 3014
+  },
+  {
+   "seg": "load:settle",
+   "settle": true,
+   "t": 5.3,
+   "gap": 201.6,
+   "work": 59.8,
+   "top": [
+    [
+     "render",
+     24.5
+    ],
+    [
+     "upd:anon#2",
+     6.7
+    ],
+    [
+     "interiors",
+     6.6
+    ],
+    [
+     "upd:anon#30",
+     6.4
+    ],
+    [
+     "vehicles",
+     3.4
+    ],
+    [
+     "env",
+     3.2
+    ]
+   ],
+   "newPrograms": 2,
+   "calls": 197,
+   "gcMB": 8,
+   "heapMB": 2584
+  }
+ ],
+ "longFrames": [
+  {
+   "t": 244901,
+   "dur": 82,
+   "scripts": []
+  },
+  {
+   "t": 245076,
+   "dur": 90,
+   "scripts": []
+  },
+  {
+   "t": 245222,
+   "dur": 95,
+   "scripts": []
+  },
+  {
+   "t": 245431,
+   "dur": 88,
+   "scripts": []
+  },
+  {
+   "t": 245609,
+   "dur": 84,
+   "scripts": []
+  },
+  {
+   "t": 245897,
+   "dur": 91,
+   "scripts": []
+  },
+  {
+   "t": 246058,
+   "dur": 94,
+   "scripts": []
+  },
+  {
+   "t": 246327,
+   "dur": 88,
+   "scripts": []
+  },
+  {
+   "t": 246573,
+   "dur": 92,
+   "scripts": []
+  },
+  {
+   "t": 246729,
+   "dur": 95,
+   "scripts": []
+  },
+  {
+   "t": 247115,
+   "dur": 101,
+   "scripts": []
+  },
+  {
+   "t": 247314,
+   "dur": 96,
+   "scripts": []
+  },
+  {
+   "t": 247480,
+   "dur": 86,
+   "scripts": []
+  },
+  {
+   "t": 247624,
+   "dur": 88,
+   "scripts": []
+  },
+  {
+   "t": 248791,
+   "dur": 92,
+   "scripts": []
+  },
+  {
+   "t": 252098,
+   "dur": 86,
+   "scripts": []
+  },
+  {
+   "t": 252876,
+   "dur": 94,
+   "scripts": []
+  },
+  {
+   "t": 253600,
+   "dur": 100,
+   "scripts": []
+  },
+  {
+   "t": 254349,
+   "dur": 119,
+   "scripts": []
+  },
+  {
+   "t": 254468,
+   "dur": 52,
+   "scripts": []
+  },
+  {
+   "t": 254642,
+   "dur": 109,
+   "scripts": []
+  },
+  {
+   "t": 254949,
+   "dur": 100,
+   "scripts": []
+  },
+  {
+   "t": 255096,
+   "dur": 87,
+   "scripts": []
+  },
+  {
+   "t": 255232,
+   "dur": 87,
+   "scripts": []
+  },
+  {
+   "t": 255457,
+   "dur": 86,
+   "scripts": []
+  },
+  {
+   "t": 255757,
+   "dur": 95,
+   "scripts": []
+  },
+  {
+   "t": 255898,
+   "dur": 92,
+   "scripts": []
+  },
+  {
+   "t": 256122,
+   "dur": 89,
+   "scripts": []
+  },
+  {
+   "t": 256275,
+   "dur": 91,
+   "scripts": []
+  },
+  {
+   "t": 256526,
+   "dur": 95,
+   "scripts": []
+  },
+  {
+   "t": 256876,
+   "dur": 101,
+   "scripts": []
+  },
+  {
+   "t": 257118,
+   "dur": 98,
+   "scripts": []
+  },
+  {
+   "t": 257338,
+   "dur": 99,
+   "scripts": []
+  },
+  {
+   "t": 257519,
+   "dur": 90,
+   "scripts": []
+  },
+  {
+   "t": 257609,
+   "dur": 64,
+   "scripts": []
+  },
+  {
+   "t": 257845,
+   "dur": 90,
+   "scripts": []
+  },
+  {
+   "t": 261389,
+   "dur": 83,
+   "scripts": []
+  },
+  {
+   "t": 264769,
+   "dur": 81,
+   "scripts": []
+  },
+  {
+   "t": 265489,
+   "dur": 83,
+   "scripts": []
+  },
+  {
+   "t": 265630,
+   "dur": 84,
+   "scripts": []
+  }
+ ],
+ "stream": {
+  "maxStep": {
+   "near": 162.39999999850988,
+   "mid": 105.5,
+   "far": 59.69999999552965,
+   "col": 65.10000000149012
+  },
+  "longSteps": {
+   "col>30": 14,
+   "mid>30": 52,
+   "mid>100": 1,
+   "near>30": 71,
+   "near>100": 4,
+   "far>30": 7
+  },
+  "msByKind": {
+   "col": 1811.599999949336,
+   "mid": 14947.49999999255,
+   "near": 7735.299999974668,
+   "far": 2720.9999999776483
+  },
+  "idleMs": 3,
+  "longList": [
+   [
+    "near",
+    204357,
+    204423,
+    3,
+    -1
+   ],
+   [
+    "near",
+    204538,
+    204605,
+    3,
+    -1
+   ],
+   [
+    "near",
+    204844,
+    204910,
+    0,
+    -1
+   ],
+   [
+    "near",
+    205019,
+    205087,
+    0,
+    -1
+   ],
+   [
+    "near",
+    205257,
+    205321,
+    3,
+    -2
+   ],
+   [
+    "near",
+    205463,
+    205526,
+    3,
+    -2
+   ],
+   [
+    "mid",
+    205669,
+    205731,
+    -1,
+    -1
+   ],
+   [
+    "mid",
+    206069,
+    206132,
+    -1,
+    0
+   ],
+   [
+    "mid",
+    206459,
+    206525,
+    0,
+    -2
+   ],
+   [
+    "mid",
+    207018,
+    207080,
+    1,
+    1
+   ],
+   [
+    "mid",
+    207735,
+    207797,
+    -2,
+    0
+   ],
+   [
+    "col",
+    211023,
+    211084,
+    3,
+    -2
+   ],
+   [
+    "near",
+    212067,
+    212136,
+    0,
+    -2
+   ],
+   [
+    "near",
+    212386,
+    212458,
+    0,
+    -2
+   ],
+   [
+    "near",
+    212973,
+    213047,
+    0,
+    0
+   ],
+   [
+    "near",
+    213269,
+    213340,
+    0,
+    0
+   ],
+   [
+    "near",
+    244449,
+    244511,
+    -5,
+    24
+   ],
+   [
+    "near",
+    244909,
+    244970,
+    -4,
+    25
+   ],
+   [
+    "mid",
+    245616,
+    245678,
+    -2,
+    5
+   ],
+   [
+    "mid",
+    247630,
+    247693,
+    -2,
+    4
+   ]
+  ]
+ },
+ "stepSpikes": [
+  {
+   "ms": 38.8,
+   "cc": 0,
+   "rc": 0,
+   "cb": 0,
+   "rb": 0,
+   "dyn": 25,
+   "awake": 7,
+   "awakeFar": 6,
+   "awakeSlow": 2,
+   "cols": 1024
+  },
+  {
+   "ms": 27.2,
+   "cc": 0,
+   "rc": 0,
+   "cb": 0,
+   "rb": 0,
+   "dyn": 76,
+   "awake": 50,
+   "awakeFar": 4,
+   "awakeSlow": 9,
+   "cols": 3856
+  },
+  {
+   "ms": 26.6,
+   "cc": 0,
+   "rc": 0,
+   "cb": 0,
+   "rb": 0,
+   "dyn": 76,
+   "awake": 50,
+   "awakeFar": 4,
+   "awakeSlow": 11,
+   "cols": 3856
+  },
+  {
+   "ms": 29.5,
+   "cc": 0,
+   "rc": 0,
+   "cb": 0,
+   "rb": 0,
+   "dyn": 76,
+   "awake": 50,
+   "awakeFar": 4,
+   "awakeSlow": 11,
+   "cols": 3856
+  },
+  {
+   "ms": 30.4,
+   "cc": 0,
+   "rc": 0,
+   "cb": 0,
+   "rb": 0,
+   "dyn": 76,
+   "awake": 50,
+   "awakeFar": 4,
+   "awakeSlow": 11,
+   "cols": 3856
+  },
+  {
+   "ms": 36.4,
+   "cc": 0,
+   "rc": 0,
+   "cb": 0,
+   "rb": 0,
+   "dyn": 76,
+   "awake": 50,
+   "awakeFar": 4,
+   "awakeSlow": 13,
+   "cols": 3856
+  },
+  {
+   "ms": 33.2,
+   "cc": 0,
+   "rc": 0,
+   "cb": 0,
+   "rb": 0,
+   "dyn": 76,
+   "awake": 50,
+   "awakeFar": 4,
+   "awakeSlow": 13,
+   "cols": 3856
+  },
+  {
+   "ms": 32.4,
+   "cc": 0,
+   "rc": 0,
+   "cb": 0,
+   "rb": 0,
+   "dyn": 77,
+   "awake": 51,
+   "awakeFar": 5,
+   "awakeSlow": 14,
+   "cols": 3856
+  },
+  {
+   "ms": 27.8,
+   "cc": 0,
+   "rc": 0,
+   "cb": 0,
+   "rb": 0,
+   "dyn": 77,
+   "awake": 51,
+   "awakeFar": 5,
+   "awakeSlow": 14,
+   "cols": 3856
+  },
+  {
+   "ms": 29.8,
+   "cc": 0,
+   "rc": 0,
+   "cb": 0,
+   "rb": 0,
+   "dyn": 77,
+   "awake": 51,
+   "awakeFar": 5,
+   "awakeSlow": 13,
+   "cols": 3856
+  },
+  {
+   "ms": 29.1,
+   "cc": 0,
+   "rc": 0,
+   "cb": 0,
+   "rb": 0,
+   "dyn": 77,
+   "awake": 51,
+   "awakeFar": 5,
+   "awakeSlow": 14,
+   "cols": 3856
+  },
+  {
+   "ms": 35.9,
+   "cc": 0,
+   "rc": 0,
+   "cb": 0,
+   "rb": 0,
+   "dyn": 77,
+   "awake": 51,
+   "awakeFar": 5,
+   "awakeSlow": 12,
+   "cols": 3856
+  },
+  {
+   "ms": 30.1,
+   "cc": 0,
+   "rc": 0,
+   "cb": 0,
+   "rb": 0,
+   "dyn": 77,
+   "awake": 51,
+   "awakeFar": 5,
+   "awakeSlow": 14,
+   "cols": 3856
+  },
+  {
+   "ms": 30.4,
+   "cc": 0,
+   "rc": 0,
+   "cb": 0,
+   "rb": 0,
+   "dyn": 77,
+   "awake": 51,
+   "awakeFar": 5,
+   "awakeSlow": 14,
+   "cols": 3856
+  },
+  {
+   "ms": 26.1,
+   "cc": 0,
+   "rc": 0,
+   "cb": 0,
+   "rb": 0,
+   "dyn": 77,
+   "awake": 51,
+   "awakeFar": 5,
+   "awakeSlow": 15,
+   "cols": 3856
+  }
+ ],
+ "stepSlept": 784,
+ "stepMaxMs": 38.79999999701977,
+ "updaters": [
+  [
+   0,
+   "",
+   "o=>{var c,l;if(s+=o||.016,s<.2)return;s=0;const a=(c=R.camera)==null?void 0:c.position;a&&(t.x=a.x,t.z=a.z);const r=(l=R.player)==null?void "
+  ],
+  [
+   1,
+   "",
+   "function(G){U.update(G,globalThis.game)}"
+  ],
+  [
+   2,
+   "",
+   "re=>Ue.update(re)"
+  ],
+  [
+   3,
+   "ke",
+   "function ke(){var Ge;const O=(Ge=c.player)==null?void 0:Ge.position;if(!O||!p.seabedDepthAt)return;const V=Math.round(O.x/20)*20,pe=Math.rou"
+  ],
+  [
+   4,
+   "X",
+   "function X(t){var a,d,i,h,c,M;for(let e=T.length-1;e>=0;e--){const s=T[e];if(s.t-=t,s.body){if(s.t<=0||!R.getRigidBody(s.body.handle)){try{R"
+  ],
+  [
+   5,
+   "z",
+   "function z(t){if(s.length){t=Math.min(t,.05);for(let r=s.length-1;r>=0;r--){const e=s[r];e.t+=t;const o=e.t>p-6?Math.max(0,(p-e.t)/6):1;e.co"
+  ],
+  [
+   6,
+   "rt",
+   "function rt(t){var f,a,M,z,E,R,v,O,C,xt,ct,mt,bt,wt;if(G.paused)return;Z-=t;const o=performance.now(),n=(f=d.vehicles)==null?void 0:f.list;i"
+  ],
+  [
+   7,
+   "He",
+   "function He(P){var Qi,ii,si,wi,$i,II,wg,lI,aI,vg,So,eo,iI,Bi,Ui,rg,gi,Gi,ig,ug,DI,yi,Wg,so,xo,eC,bC,gB,Dl,Sl,IB;if((zA+=P)>1.2){zA=0;try{con"
+  ],
+  [
+   8,
+   "",
+   "()=>{var pA;(pA=mI[o.weapon])!=null&&pA.melee&&!o.state.inVehicle&&(o.state.punch=!1)}"
+  ],
+  [
+   9,
+   "",
+   "X=>{if(cA-=X,cA<=0){cA=.5;try{EA()}catch{}}}"
+  ],
+  [
+   10,
+   "",
+   "X=>{var rA,SA;if(CA-=X,!(l.state.inVehicle||CA>0||I.ui.dead))for(const yA of((rA=I.vehicles)==null?void 0:rA.list)||[]){let PA;try{PA=yA.bod"
+  ],
+  [
+   11,
+   "",
+   "function(){var rA,SA,yA,PA;if(ft)try{(SA=(rA=I.city)==null?void 0:rA.update)==null||SA.call(rA,0),(PA=(yA=I.city)==null?void 0:yA.update)==n"
+  ],
+  [
+   12,
+   "",
+   "function(){if(!a.on||!t.on)return;const e=performance.now(),r=a.last?Math.min(.25,(e-a.last)/1e3):1/60;a.last=e,a.ema+=(r-a.ema)*.1,a.ema>1/"
+  ],
+  [
+   13,
+   "",
+   "function(){const e=s.camera;e.getWorldPosition(m),p=(s.renderer.domElement.height||1080)/F.degToRad(e.fov||60),t.stats.main=0,t.stats.shadow"
+  ],
+  [
+   14,
+   "",
+   "function(M){try{u.update(M)}catch(A){console.error(\"[systems] update\",A)}}"
+  ],
+  [
+   15,
+   "",
+   "function(i){if((F-=i)<=0){F=1;try{e()}catch{}}}"
+  ],
+  [
+   16,
+   "k",
+   "function k(_){var d,o,e,r,p,a,l,i;const F=(d=t.vegetation)==null?void 0:d.trunksNear;if(!F)return;const f=(o=t.player)==null?void 0:o.positi"
+  ],
+  [
+   17,
+   "k",
+   "function k(_){var d,o,e;const F=((d=t.vegetation)==null?void 0:d.rocksNear)||((o=t.countryside)==null?void 0:o.rocksNear);if(!F)return;const"
+  ],
+  [
+   18,
+   "",
+   "function(M){var I,B,N;if((q-=M)>0)return;q=.12;const m=(((I=t.vehicles)==null?void 0:I.list)||[]).find(j=>j.playerDriven);if(!(m!=null&&m.bo"
+  ],
+  [
+   19,
+   "",
+   "function(M){if(C.t<=0||!t.camera)return;C.t-=M;const m=Math.max(0,C.t/.25),u=C.amp*m*Math.sin((.25-C.t)*70);t.camera.rotateX(u*.6),t.camera."
+  ],
+  [
+   20,
+   "",
+   "function(){var o;if(!k.size)return;const d=((o=t.clock)==null?void 0:o.elapsed)??performance.now()/1e3;for(const e of k){if(!e.checks.length"
+  ],
+  [
+   21,
+   "ee",
+   "function ee(e){var l,o,a,h,r,s;if(!i.on)return;const t=z.camera;if(!t)return;const n=((l=z.player)==null?void 0:l.position)||t.position;i.ce"
+  ],
+  [
+   22,
+   "O",
+   "function O(){var n,s;const a=performance.now(),e=a-P;if(P=a,o.tierLocked){m=!1,u.auto=!1;return}if(!(!m||!t.ready||(n=t.ui)!=null&&n.paused|"
+  ],
+  [
+   23,
+   "",
+   "function(){var c;const t=Math.max(.5,Math.min(1,((c=n.post)==null?void 0:c.renderScale)??1));s.k=Math.round(s.preset/t*20)/20,y()}"
+  ],
+  [
+   24,
+   "",
+   "function(t){try{ae(t)}catch(r){G._err2||(G._err2=!0,console.error(\"[weather] tick\",r))}}"
+  ],
+  [
+   25,
+   "",
+   "function(t){d+=t}"
+  ],
+  [
+   26,
+   "",
+   "function(t){if(f&&(m+=t||0)>2){m=0;try{for(const n of c){if(v(n))continue;c.delete(n);const r=s.get(n);if(s.delete(n),r&&n.geometry!==r&&i.h"
+  ],
+  [
+   27,
+   "",
+   "function(t){var r,c,a,p;try{d.update(t)}catch(i){console.warn(\"[playerRagdoll] update\",i)}if(e.t+=t,e.phase===\"rag\"){if(e.lethal)l.health>0&"
+  ],
+  [
+   28,
+   "",
+   "function(n){var o,a,p;if(!((o=s.ui)!=null&&o.title))try{e||c.update(n);const h=S();(a=h.double)!=null&&a.vehicle&&h.double.vehicle===((p=r.s"
+  ],
+  [
+   29,
+   "Be",
+   "function Be(s){var v;if(te-=s,te>0)return;te=.2;const t=ue.position.x,o=ue.position.z;let c=0;for(const a of B.guides){const u=(a.x-t)**2+(a"
+  ],
+  [
+   30,
+   "",
+   "t=>{var n,o,e,a,s,i,c,l,u,M;try{$+=t||0;const d=xe.uVegTime.value;if(r.vegetation.freezeWind||(d===N?Re($,r.scene,null,r.wind):(Re(d,r.scene"
+  ],
+  [
+   31,
+   "",
+   "c=>{d(c)}"
+  ],
+  [
+   32,
+   "",
+   "()=>{try{_t()}catch{}}"
+  ],
+  [
+   33,
+   "",
+   "y=>{if(A+=y,m.sandTime.value=A,M.done)return;const i=performance.now();for(;performance.now()-i<4&&!N.next().done;);M.ms+=performance.now()-"
+  ],
+  [
+   34,
+   "",
+   "function(){L()}"
+  ],
+  [
+   35,
+   "",
+   "function(c){var B;if(q(),(B0-=c)>0)return;B0=1;const p=(B=b.player)==null?void 0:B.position;p&&Math.hypot(p.x-d0,p.z-H0)>260||(l0(),aa&&n0()"
+  ],
+  [
+   36,
+   "",
+   "function(n){var m,w,g,S;e0.timeOfDay=b.timeOfDay,e0.camera.copy(b.camera.position).applyMatrix4(D0),b.camera.getWorldDirection(e0.camDir).tr"
+  ],
+  [
+   37,
+   "",
+   "function(t){if(!v){if((h-=t)>0||s>120)return;h=1,s++;const i0=b.boatSystem;if(!(i0!=null&&i0.spawn))return;try{v=i0.spawn(\"skiff\",{x:u.pos.x"
+  ],
+  [
+   38,
+   "",
+   "function(e){if(!c.camera)return;B+=e||.016;const g=c.camera.position,d=Math.hypot(g.x-N,g.z-te);(d>2||B>1.5&&d>.3)&&(B=0,ue())}"
+  ],
+  [
+   39,
+   "",
+   "()=>{const c=r.timeOfDay??12;C.uEmis.value=c<6.3||c>19.2?1:0}"
+  ],
+  [
+   40,
+   "",
+   "c=>{v0&&m.landBase||M0>=8||($+=c,$>b0&&($=0,b0=Math.min(30,b0*2),M0++,H0()))}"
+  ],
+  [
+   41,
+   "",
+   "()=>{const k=r.camera;k&&(I.visible=Math.hypot(k.position.x-f.x,k.position.z-f.z)<450)}"
+  ],
+  [
+   42,
+   "",
+   "a=>{var p;const h=t.player.position;h.distanceToSquared(S.group.position)>500*500||(b.copy(h),S.group.worldToLocal(b),x=Math.max(0,x-a),S.up"
+  ],
+  [
+   43,
+   "",
+   "()=>{var s;if(ot||Qt(),!wt&&Xt()){wt=!0;const r=$t(),o=O(r,xt,\"brickell-paving\");a.brickellRow.pavingCells=r.length,o&&(o.visible=!0)}const "
+  ],
+  [
+   44,
+   "",
+   "D=>{var _0,B0,Z0,A0,b0;const z=(_0=n.player)==null?void 0:_0.position;if(!(!z||z.distanceToSquared(l.group.position)>400*400)){if(!Y&&z.dist"
+  ],
+  [
+   45,
+   "b",
+   "function b(M){var z;try{const T=C.timeOfDay??12;B.uNight.value=T>=19.2||T<5.4?1:T>17.8?(T-17.8)/1.4:T<6.6?(6.6-T)/1.2:0,P0.copy(C.camera.pos"
+  ],
+  [
+   46,
+   "t",
+   "function t(){var e,f,d,Y;try{const j=U.camera.position,B=((e=U.player)==null?void 0:e.position)||j,G=(((f=u.uNight)==null?void 0:f.value)??0"
+  ],
+  [
+   47,
+   "",
+   "u=>{var o,l,d,C,c,D;y+=u;const f=(o=a.player)==null?void 0:o.position,i=(l=a.camera)==null?void 0:l.position;x.update(y,i||f,(d=a.env)==null"
+  ],
+  [
+   48,
+   "",
+   "()=>{const n=_e[0];if(!n)return;const r=s.renderer,l=[n.tex.a,n.tex.n,n.tex.o].find(f=>f&&!f.userData.warm);if(!l){_e.shift();return}try{r.i"
+  ],
+  [
+   49,
+   "",
+   "n=>{var a;if(P-=n,P>0)return;P=.4;const r=W(),l=(a=s.camera)==null?void 0:a.position,f=new Map,g=[];for(const u of m)if(!(!u.root.visible||!"
+  ],
+  [
+   50,
+   "",
+   "l=>{n-=l,!(n>0)&&(n=5,r()&&(it.on=!0))}"
+  ],
+  [
+   51,
+   "",
+   "n=>{var e,a,u,y,b,F,L;for(const w of A)w.c.update(n,{speed:0,grounded:!0,lookAt:(e=s.player)!=null&&e.position&&w.c.root.position.distanceTo"
+  ],
+  [
+   52,
+   "",
+   "n=>{var a,u;if($-=n,$>0)return;$=4;const r=(a=s.player)==null?void 0:a.position;if(!r)return;const l=K(r),f=U(r.x,r.z),g=Q(r,f),e=He(f,null,"
+  ],
+  [
+   53,
+   "",
+   "c=>{var v,_,P;if(V-=c,V>0||(V=4,o))return;const p=(v=s.player)==null?void 0:v.position;if(!p)return;const D=((s.timeOfDay??14)%24+24)%24;U(h"
+  ],
+  [
+   54,
+   "",
+   "c=>{for(const p of m)try{p.character.update(c,{speed:p.speed||0,grounded:!0,lookAt:p.lookAt})}catch(D){console.warn(\"[npc] staged\",D),m.dele"
+  ],
+  [
+   55,
+   "",
+   "c=>{try{q(Math.min(c,.1))}catch(p){console.warn(\"[npc] promenade\",p)}}"
+  ],
+  [
+   56,
+   "",
+   "e=>{var i,a,r;const n=performance.now();try{Xe(e)}catch{}try{yo(Math.min(e,.1))}catch(d){console.warn(\"[people] crowd\",d)}t.people&&(t.peopl"
+  ],
+  [
+   57,
+   "",
+   "function(e){var r,a;if(!(e>0)||(r=t.ui)!=null&&r.paused)return;const n=t.player;let o=null;for(const i of x){if(i.marker.userData.ring.rotat"
+  ],
+  [
+   58,
+   "",
+   "function(r){var t,n,s;if(!(!(r>0)||(t=o.ui)!=null&&t.paused)&&(o.input.pressed(\"KeyK\")&&(W(o)||u.owner===\"jobs\")&&(u.open&&u.owner===\"jobs\"?"
+  ],
+  [
+   59,
+   "L",
+   "function L(n){var v,h,s;if(P-=n,P<=0){P=2;try{W()}catch{}U()}const m=a.camera,l=((v=a.vehicles)==null?void 0:v.list)||[];for(const t of l)if"
+  ],
+  [
+   60,
+   "",
+   "z=>{var m,y,x;const P=(m=g.camera)==null?void 0:m.position;if(!P)return;(D-=z)<=0&&(D=1,B=k.nearGlades(P.x,P.z,500)&&!((y=g.interiors)!=null"
+  ],
+  [
+   61,
+   "",
+   "function(n){var a,d,f,c,i,w,x,g,z,A,k,_,X,st,it,Z,lt;try{const D=e.player;if(!D)return;const _t=e.ui||{},q=_t.paused||_t.phoneOpen||r.busy;i"
+  ],
+  [
+   62,
+   "",
+   "function(t){var a,l,f;if(!(t>0))return;const s=(a=e.player)==null?void 0:a.position;if(s){if(r-=t,r<=0){r=.5;for(const o of i.sites){const u"
+  ],
+  [
+   63,
+   "",
+   "function(t){var o;!(t>0)||(o=e.ui)!=null&&o.paused||(Y(t),k(t),ct(t))}"
+  ],
+  [
+   64,
+   "y",
+   "function y(z){var n,b,G,st,$,B,j,H,ft,k,at,Mt;const N=t.player,C=N==null?void 0:N.position;if(!C)return;const rt=((n=t.clock)==null?void 0:n"
+  ],
+  [
+   65,
+   "",
+   "function(l){var c,o,b;if(!(l>0))return;const u=w();if(!u)return;const p=u.mode===\"platform\"&&!u.busy?\"platform\":u.mode;if(p!==t.mode){const "
+  ],
+  [
+   66,
+   "",
+   "function(a){var d;const n=g();if(!n||n.mode===\"street\"||!n.kit){M=-1;return}if(!h&&(h=k(),!h)||(n.here!==M&&(M=n.here,D(),n.mode===\"platform"
+  ],
+  [
+   67,
+   "",
+   "function(){const o=u==null?void 0:u.position;!o||T.state!==\"idle\"||Math.hypot(o.x-G.x,o.z-G.z)<1800&&Te().catch(i=>{console.warn(\"[heli] pad"
+  ],
+  [
+   68,
+   "",
+   "n=>{var p,l;const r=H();if(!r)return;S-=n,Q-=n,tt-=n,S<=0&&e.garbage.length&&P(r);for(let f=e.garbage.length-1;f>=0;f--){const h=e.garbage[f"
+  ],
+  [
+   69,
+   "",
+   "function(e){var a,u,h,f,c,d,x,r;if(!(e>0)||(a=i.ui)!=null&&a.paused)return;const t=E();if(N-=e,H-=e,N<=0){N=2;const n=(()=>{try{return y.dis"
+  ],
+  [
+   70,
+   "",
+   "()=>{const t=o.scene;t&&r(t.environment)}"
+  ],
+  [
+   71,
+   "",
+   "()=>{var t;const e=(t=l.player)==null?void 0:t.state;e!=null&&e.inVehicle&&e.vehicle&&!e.vehicle.isBoat&&(s.lastCar=e.vehicle.typeKey||e.veh"
+  ],
+  [
+   72,
+   "",
+   "function(c){s.update(c),n.markers.update(c)}"
+  ],
+  [
+   73,
+   "",
+   "function(){if(a.length){r.length=0;for(let e=0;e<a.length&&r.length<64;e++){const s=a[e];s.__psGateQ=!1,s.material&&r.push(s)}a.splice(0,Mat"
+  ],
+  [
+   74,
+   "",
+   "function(){var A,P,H,$,L,Q,R;const a=performance.now(),x=a-F;if(F=a,!e.shown)return;if(f&&m.length)try{S()}catch{}if(e.frames[e.i]=x,e.work["
+  ],
+  [
+   75,
+   "",
+   "function(s){var l,d,o,b,g,h;if(M||(l=e.ui)!=null&&l.title||(d=e.ui)!=null&&d.paused||(o=e.ui)!=null&&o.dead||(b=e.frontEnd)!=null&&b.active|"
+  ],
+  [
+   76,
+   "",
+   "function(n){d&&(d.s+=n*d.speed,d.v&&(d.v.benchSpeed=d.speed))}"
+  ],
+  [
+   77,
+   "Et",
+   "function Et(X){var rA,SA;if(Me.acc+=X,Me.frames++,Me.worst=Math.max(Me.worst,X),Me.acc>=.5&&(Me.fps=Me.frames/Me.acc,Me.ms=Me.acc/Me.frames*"
+  ],
+  [
+   78,
+   "",
+   "function(rA){var le,Ve;const SA=l.state,yA=SA.vehicle,PA=SA.inVehicle?((yA==null?void 0:yA.submerged)||0)>=.8:!!l.headUnderwater;PA?l.breath"
+  ],
+  [
+   79,
+   "",
+   "function(rA){var le,Ve;const SA=l.state;if(I.ui.weaponWheel&&!I.input.down(\"Tab\")){if(re.wheelT+=rA,re.wheelT>.5){try{(Ve=(le=I.hud)==null?v"
+  ],
+  [
+   80,
+   "",
+   "()=>{Number.isFinite(l.health)?Je=l.health:(console.warn(\"[player] health was NaN, restored\"),l.health=Je),Number.isFinite(l.armor)?Ze=l.arm"
+  ]
+ ],
+ "tookSecs": 221,
+ "loadBefore": "7.25 6.15 7.06",
+ "loadAfter": "5.87 5.78 6.62"
+}

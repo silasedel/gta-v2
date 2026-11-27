@@ -1,0 +1,121 @@
+{
+ "set": "sweep",
+ "when": "2026-11-17T12:01:57.331Z",
+ "places": {
+  "spawn": {
+   "base": {
+    "med": 91.8,
+    "p95": 128.7,
+    "avg": 95.75,
+    "renderMs": 34.8,
+    "shadowMs": 2.07,
+    "gpuMs": 31.43,
+    "work": 92.71,
+    "calls": 846,
+    "progSw": 266,
+    "sys": {
+     "render": 34.64,
+     "world.step": 28.39,
+     "fixed:vehiclesFixed": 4.35,
+     "upd:anon#2": 3.43,
+     "gameplay": 2.77,
+     "peds": 2.62,
+     "upd:anon#17": 1.59,
+     "fixed:playerFixed": 1.26,
+     "audio": 1.23,
+     "hud": 1.11,
+     "upd:unstuckTick": 1.02,
+     "upd:update": 1.02,
+     "fixed:boatsFixed": 0.93,
+     "upd:groundMaskTick": 0.76
+    },
+    "q": "high",
+    "tris": 6798665,
+    "pending": 342
+   }
+  },
+  "downtown": {
+   "base": {
+    "med": 31.7,
+    "p95": 49.2,
+    "avg": 45.35,
+    "renderMs": 16,
+    "shadowMs": 0.47,
+    "gpuMs": 29.78,
+    "work": 48.3,
+    "calls": 201,
+    "progSw": 108,
+    "sys": {
+     "upd:update": 17.69,
+     "render": 17.26,
+     "upd:anon#2": 3.27,
+     "world.step": 3.18,
+     "audio": 1.22,
+     "peds": 0.97,
+     "upd:anon#17": 0.96,
+     "hud": 0.86,
+     "upd:anon#39": 0.28
+    },
+    "q": "high",
+    "tris": 2431185,
+    "pending": 453
+   }
+  },
+  "keylargo": {
+   "base": {
+    "med": 30.7,
+    "p95": 97.2,
+    "avg": 45.43,
+    "renderMs": 15.5,
+    "shadowMs": 0.24,
+    "gpuMs": 47.7,
+    "work": 45.77,
+    "calls": 280,
+    "progSw": 114,
+    "sys": {
+     "render": 20.31,
+     "upd:update": 10.09,
+     "world.step": 4.55,
+     "upd:anon#2": 3.28,
+     "audio": 1.19,
+     "upd:anon#17": 1.03,
+     "peds": 1.02,
+     "upd:anon#39": 0.52,
+     "hud": 0.38
+    },
+    "q": "high",
+    "tris": 2604533,
+    "pending": 488
+   }
+  },
+  "airport": {
+   "base": {
+    "med": 27.2,
+    "p95": 154.1,
+    "avg": 39.46,
+    "renderMs": 14.8,
+    "shadowMs": 0.19,
+    "gpuMs": 11.41,
+    "work": 41.86,
+    "calls": 306,
+    "progSw": 113,
+    "sys": {
+     "upd:update": 15.2,
+     "render": 14.94,
+     "upd:anon#2": 3.26,
+     "world.step": 2.42,
+     "audio": 1.05,
+     "upd:anon#17": 0.98,
+     "upd:anon#39": 0.79,
+     "peds": 0.39,
+     "hud": 0.34
+    },
+    "q": "high",
+    "tris": 2805045,
+    "pending": 575
+   }
+  }
+ },
+ "errors": [],
+ "shaderErrors": []
+}

@@ -1,0 +1,39 @@
+{
+ "key": "intro",
+ "steps": {
+  "start": {
+   "title": false,
+   "m": "intro2.opening",
+   "step": "meet",
+   "cs": "opening.meet",
+   "t": 0,
+   "hour": 23.68,
+   "showcase": {
+    "on": true,
+    "key": "intro",
+    "mission": null
+   }
+  },
+  "stills": [
+   "docs/v2/shots/showcase_nov24/intro/showcase_opening_t4.jpg",
+   "docs/v2/shots/showcase_nov24/intro/showcase_opening_t14.jpg",
+   "docs/v2/shots/showcase_nov24/intro/showcase_opening_t24.jpg",
+   "docs/v2/shots/showcase_nov24/intro/showcase_opening_t33.jpg"
+  ],
+  "cell": {
+   "title": false,
+   "m": "intro2.prisonCell",
+   "step": "talk",
+   "cs": null,
+   "t": null,
+   "hour": 6.17,
+   "showcase": {
+    "on": true,
+    "key": "intro",
+    "mission": null
+   }
+  },
+  "cellShot": "docs/v2/shots/showcase_nov24/intro/showcase_prison_cell.jpg"
+ },
+ "errors": []
+}

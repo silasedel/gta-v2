@@ -1,0 +1,163 @@
+{
+ "when": "2026-11-22T02:46:56.998Z",
+ "args": {
+  "port": "5237",
+  "tag": "qa22",
+  "max": "900"
+ },
+ "missions": {
+  "story6.velvetRope": {
+   "steps": [
+    "brief",
+    "how",
+    "out",
+    "fight",
+    "car",
+    "pickup",
+    "drive",
+    "drop",
+    "out2"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 75620,
+   "seconds": 93,
+   "errors": []
+  },
+  "story6.longLens": {
+   "steps": [
+    "brief",
+    "drive",
+    "shoot",
+    "lens",
+    "how",
+    "meet",
+    "voss",
+    "fight",
+    "press",
+    "end"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 172130,
+   "seconds": 83,
+   "errors": []
+  },
+  "story6.calleOcho": {
+   "steps": [
+    "brief",
+    "car",
+    "race"
+   ],
+   "passed": false,
+   "fails": 1,
+   "choices": [],
+   "start": 258367,
+   "errors": [],
+   "result": "fail: You died."
+  },
+  "story6.armoredTruck": {
+   "steps": [],
+   "passed": false,
+   "fails": 0,
+   "choices": [],
+   "errors": [],
+   "result": "idle"
+  },
+  "story6.midnightTide": {
+   "steps": [
+    "brief",
+    "board",
+    "watch",
+    "escape",
+    "clear"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 392411,
+   "seconds": 63,
+   "errors": []
+  },
+  "story6.portBox": {
+   "steps": [
+    "brief",
+    "find",
+    "rig"
+   ],
+   "passed": false,
+   "fails": 0,
+   "choices": [],
+   "start": 458037,
+   "errors": [],
+   "result": "stuck"
+  },
+  "story6.rosa": {
+   "steps": [
+    "talk",
+    "pick",
+    "work",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 702691,
+   "seconds": 76,
+   "errors": []
+  },
+  "story6.manny": {
+   "steps": [
+    "talk",
+    "pick",
+    "work",
+    "paid"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 782081,
+   "seconds": 76,
+   "errors": []
+  },
+  "story6.jules": {
+   "steps": [],
+   "passed": false,
+   "fails": 0,
+   "choices": [],
+   "start": 861445
+  }
+ },
+ "fails": [
+  {
+   "id": "story6.calleOcho",
+   "reason": "You died.",
+   "handled": true
+  },
+  {
+   "id": "story6.armoredTruck",
+   "reason": "idle",
+   "handled": true
+  },
+  {
+   "id": "story6.portBox",
+   "reason": "mission time limit",
+   "handled": true
+  },
+  {
+   "id": "story6.jules",
+   "reason": "time limit",
+   "handled": true
+  }
+ ],
+ "errors": [],
+ "shots": [],
+ "ok": false,
+ "autoCleared": 0,
+ "autoAssist": 0,
+ "rushedGate": false,
+ "forced": [],
+ "seconds": 900
+}

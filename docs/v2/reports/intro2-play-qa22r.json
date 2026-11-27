@@ -1,0 +1,372 @@
+{
+ "when": "2026-11-22T00:51:24.454Z",
+ "args": {
+  "missions": "intro2.robbery,intro2.escape",
+  "tag": "qa22r",
+  "max": "440",
+  "shots": true
+ },
+ "missions": {
+  "intro2.robbery": {
+   "steps": [
+    "cafe",
+    "enter",
+    "aim",
+    "take",
+    "grab",
+    "out",
+    "police"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 105524,
+   "heapMB": 3023,
+   "atStart": {
+    "heapMB": 3023,
+    "geo": 1175,
+    "tex": 1047,
+    "sceneKids": 294,
+    "updaters": 104
+   },
+   "ms": 86922,
+   "atPass": {
+    "heapMB": 3482,
+    "geo": 2452,
+    "tex": 2188,
+    "sceneKids": 400,
+    "updaters": 104
+   }
+  },
+  "robbery.cafe": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "robbery.police": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.escape": {
+   "steps": [
+    "fireEscape",
+    "roofs",
+    "roofDoor",
+    "down",
+    "lose",
+    "cafe"
+   ],
+   "passed": true,
+   "fails": 0,
+   "start": 194766,
+   "heapMB": 3503,
+   "atStart": {
+    "heapMB": 3503,
+    "geo": 2483,
+    "tex": 2229,
+    "sceneKids": 400,
+    "updaters": 104
+   },
+   "ms": 60236,
+   "atPass": {
+    "heapMB": 3770,
+    "geo": 2537,
+    "tex": 2218,
+    "sceneKids": 393,
+    "updaters": 104
+   }
+  },
+  "moment.escapeRoof": {
+   "steps": [],
+   "passed": false,
+   "fails": 0
+  },
+  "intro2.arrest": {
+   "steps": [],
+   "passed": false,
+   "fails": 0,
+   "start": 255250,
+   "heapMB": 3792,
+   "atStart": {
+    "heapMB": 3792,
+    "geo": 2537,
+    "tex": 2220,
+    "sceneKids": 397,
+    "updaters": 104
+   }
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [
+  "docs/v2/shots/intro2/robbery.cafe.png",
+  "docs/v2/shots/intro2/robbery.cafe_b.png",
+  "docs/v2/shots/intro2/intro2.robbery_1_enter.png",
+  "docs/v2/shots/intro2/intro2.robbery_2_aim.png",
+  "docs/v2/shots/intro2/intro2.robbery_3_take.png",
+  "docs/v2/shots/intro2/intro2.robbery_4_grab.png",
+  "docs/v2/shots/intro2/intro2.robbery_5_out.png",
+  "docs/v2/shots/intro2/robbery.police.png",
+  "docs/v2/shots/intro2/intro2.escape_0_fireEscape.png",
+  "docs/v2/shots/intro2/moment.escapeRoof.png",
+  "docs/v2/shots/intro2/moment.escapeRoof_b.png",
+  "docs/v2/shots/intro2/intro2.escape_1_roofs.png",
+  "docs/v2/shots/intro2/intro2.escape_2_roofDoor.png",
+  "docs/v2/shots/intro2/intro2.escape_3_down.png",
+  "docs/v2/shots/intro2/intro2.escape_4_lose.png",
+  "docs/v2/shots/intro2/intro2.escape_5_cafe.png"
+ ],
+ "memory": [
+  {
+   "s": 157,
+   "m": "intro2.robbery",
+   "heapMB": 4014,
+   "geo": 2590,
+   "tex": 2100,
+   "calls": 1866,
+   "kids": 407,
+   "upd": 106
+  },
+  {
+   "s": 206,
+   "m": "moment.escapeRoof",
+   "heapMB": 3529,
+   "geo": 2511,
+   "tex": 2318,
+   "calls": 634,
+   "kids": 415,
+   "upd": 110
+  }
+ ],
+ "ok": true,
+ "state": {
+  "forced": [],
+  "done": false,
+  "freeRoam": false,
+  "finished": [
+   "intro2.opening",
+   "intro2.prisonCell",
+   "intro2.prisonWalk",
+   "intro2.counselor1",
+   "intro2.robbery",
+   "intro2.escape"
+  ],
+  "locked": true,
+  "active": "mari"
+ },
+ "music": [
+  {
+   "cue": "intro_robbery_pulse_pressure",
+   "cs": "robbery.cafe",
+   "cst": 6.3,
+   "m": "intro2.robbery",
+   "step": "cafe"
+  },
+  {
+   "cue": "robbery",
+   "cs": null,
+   "cst": null,
+   "m": "intro2.robbery",
+   "step": "enter"
+  },
+  {
+   "cue": "chase",
+   "cs": "robbery.police",
+   "cst": 0,
+   "m": "intro2.robbery",
+   "step": "police"
+  },
+  {
+   "cue": "chase",
+   "cs": null,
+   "cst": null,
+   "m": "intro2.escape",
+   "step": "fireEscape"
+  }
+ ],
+ "lint": [],
+ "ready": [
+  {
+   "label": "mission:intro2.robbery",
+   "t": 121708,
+   "waits": {
+    "persons": 0,
+    "assets": 7200,
+    "gpu": 2747,
+    "frames": 1803
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "streamLate": 1,
+   "compile": "done",
+   "uploaded": 22,
+   "pace": {
+    "ok": false,
+    "ms": 1536,
+    "worst": 113
+   },
+   "ms": 11750,
+   "timedOut": false,
+   "ok": false,
+   "n": 1
+  },
+  {
+   "label": "cutscene:robbery.cafe",
+   "t": 134039,
+   "waits": {
+    "persons": 0,
+    "assets": 2432,
+    "gpu": 6,
+    "frames": 1763
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": false,
+    "ms": 1567,
+    "worst": 108
+   },
+   "ms": 4200,
+   "timedOut": false,
+   "ok": false,
+   "n": 2,
+   "after": {
+    "newPrograms": 4,
+    "newTextures": 15,
+    "warmedTiles": 6,
+    "frames": 27,
+    "p50": 72,
+    "max": 107,
+    "over50": 27
+   }
+  },
+  {
+   "label": "cutscene:robbery.police",
+   "t": 183643,
+   "waits": {
+    "persons": 0,
+    "assets": 1,
+    "gpu": 570,
+    "frames": 1668
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 1,
+   "pace": {
+    "ok": false,
+    "ms": 1510,
+    "worst": 140
+   },
+   "ms": 2239,
+   "timedOut": false,
+   "ok": false,
+   "n": 3,
+   "after": {
+    "newPrograms": 9,
+    "newTextures": 14,
+    "warmedTiles": 0,
+    "frames": 32,
+    "p50": 63,
+    "max": 106,
+    "over50": 24
+   }
+  },
+  {
+   "label": "mission:intro2.escape",
+   "t": 194632,
+   "waits": {
+    "persons": 0,
+    "assets": 0,
+    "gpu": 173,
+    "frames": 2051
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 2,
+   "pace": {
+    "ok": false,
+    "ms": 1504,
+    "worst": 117
+   },
+   "ms": 2224,
+   "timedOut": false,
+   "ok": false,
+   "n": 4
+  },
+  {
+   "label": "mission:intro2.escape",
+   "t": 195797,
+   "waits": {
+    "persons": 0,
+    "assets": 0,
+    "gpu": 86,
+    "frames": 1623
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 1,
+   "pace": {
+    "ok": false,
+    "ms": 1518,
+    "worst": 100
+   },
+   "ms": 1709,
+   "timedOut": false,
+   "ok": false,
+   "n": 5,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 13,
+    "warmedTiles": 0,
+    "frames": 35,
+    "p50": 51,
+    "max": 231,
+    "over50": 19
+   }
+  },
+  {
+   "label": "cutscene:moment.escapeRoof",
+   "t": 202615,
+   "waits": {
+    "persons": 0,
+    "assets": 0,
+    "gpu": 8,
+    "frames": 1504
+   },
+   "missing": [],
+   "pinned": [],
+   "hiResLate": [],
+   "compile": "done",
+   "uploaded": 0,
+   "pace": {
+    "ok": false,
+    "ms": 1227,
+    "worst": 106
+   },
+   "ms": 1512,
+   "timedOut": false,
+   "ok": false,
+   "n": 6,
+   "after": {
+    "newPrograms": 0,
+    "newTextures": 15,
+    "warmedTiles": 0,
+    "frames": 31,
+    "p50": 61,
+    "max": 99,
+    "over50": 31
+   }
+  }
+ ],
+ "seconds": 257
+}

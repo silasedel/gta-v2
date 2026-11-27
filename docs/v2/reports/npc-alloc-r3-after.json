@@ -1,0 +1,226 @@
+{
+ "perCall": {
+  "peds": 141506,
+  "people": 131621,
+  "calls": 99,
+  "pedsMedian": 129716,
+  "pedsP90": 167468,
+  "peopleMedian": 112324,
+  "peopleP90": 159144,
+  "charUpdateMedian": 968,
+  "charUpdateP90": 6620,
+  "charUpdateMean": 2146
+ },
+ "live": {
+  "near": 23,
+  "crowd": 58
+ },
+ "top": [
+  [
+   "crowd | bakePerson src/npc/people/farCrowd.js:175 <- _update",
+   2190840
+  ],
+  [
+   "peds | update src/npc/arch/character.js:581 <- _update",
+   1718064
+  ],
+  [
+   "peds | update src/npc/arch/character.js:581",
+   1624376
+  ],
+  [
+   "crowd | (anon) src/npc/people/farCrowd.js:269 <- _bindAction",
+   1317576
+  ],
+  [
+   "peds | update src/npc/peds.js:2941",
+   989304
+  ],
+  [
+   "crowd | updateCrowd src/npc/people.v2.js:1750",
+   929148
+  ],
+  [
+   "crowd | bakePerson src/npc/people/farCrowd.js:175 <- keys",
+   819936
+  ],
+  [
+   "peds | fillSpace src/npc/peds.js:2787",
+   802368
+  ],
+  [
+   "other | update src/npc/arch/character.js:581 <- _update",
+   649932
+  ],
+  [
+   "other | ch.update src/npc/seat.js:1042 <- update",
+   643476
+  ],
+  [
+   "peds | solve src/npc/seat.js:562",
+   637812
+  ],
+  [
+   "other | hitAt src/npc/people.v2.js:2334",
+   575772
+  ],
+  [
+   "other | ch.update src/npc/seat.js:1042 <- _update",
+   569592
+  ],
+  [
+   "peds | update src/npc/peds.js:2941 <- I3.wbg.__wbg_call_b3ca7c6051f9bec1",
+   511504
+  ],
+  [
+   "peds | update src/npc/peds.js:2941 <- register",
+   488276
+  ],
+  [
+   "peds | solve src/npc/seat.js:562 <- _Vector3",
+   477288
+  ],
+  [
+   "crowd | (anon) src/npc/people/farCrowd.js:269 <- exec",
+   444492
+  ],
+  [
+   "other | shareClips src/npc/people/lib.js:169 <- generateUUID",
+   416904
+  ],
+  [
+   "other | scene.onBeforeRender src/npc/talk.js:722 <- fit",
+   396404
+  ],
+  [
+   "crowd | navStep src/npc/peds.js:619",
+   389340
+  ],
+  [
+   "other | ch.update src/npc/seat.js:1042 <- getObjectByProperty",
+   379728
+  ],
+  [
+   "other | (anon) src/npc/people/lib.js:80 <- calculateInverses",
+   332016
+  ],
+  [
+   "peds | (anon) src/npc/seat.js:197",
+   315296
+  ],
+  [
+   "peds | rotWorld src/npc/seat.js:47 <- determinant",
+   310032
+  ],
+  [
+   "other | hitAt src/npc/people.v2.js:2334 <- hypot",
+   286344
+  ],
+  [
+   "crowd | (anon) src/npc/people/farCrowd.js:269 <- InterpolantFactoryMethodLinear",
+   271320
+  ],
+  [
+   "peds | update src/npc/peds.js:2941 <- KCC.computeColliderMovement",
+   268292
+  ],
+  [
+   "other | update src/npc/arch/character.js:581",
+   267424
+  ],
+  [
+   "peds | curlHand src/npc/seat.js:184",
+   252548
+  ],
+  [
+   "peds | near src/npc/peds.js:927",
+   252128
+  ],
+  [
+   "other | scene.onBeforeRender src/npc/talk.js:722 <- hide",
+   250548
+  ],
+  [
+   "peds | twoBone src/npc/seat.js:62",
+   235416
+  ],
+  [
+   "peds | orientHand src/npc/seat.js:170",
+   222776
+  ],
+  [
+   "other | (anon) src/npc/people.v2.js:2092",
+   221656
+  ],
+  [
+   "other | shareClips src/npc/people/lib.js:169 <- map",
+   209292
+  ],
+  [
+   "other | ch.update src/npc/seat.js:1042 <- applyBoneTransform",
+   197760
+  ],
+  [
+   "other | ch.update src/npc/seat.js:1042 <- (anon)",
+   188496
+  ],
+  [
+   "peds | update src/npc/peds.js:2941 <- ch.update",
+   179000
+  ],
+  [
+   "other | shareClips src/npc/people/lib.js:169",
+   173168
+  ],
+  [
+   "crowd | bakePerson src/npc/people/farCrowd.js:175 <- slerpFlat",
+   155532
+  ],
+  [
+   "crowd | laneOff src/npc/peds.js:306",
+   144248
+  ],
+  [
+   "other | ch.update src/npc/seat.js:1042 <- bone",
+   143740
+  ],
+  [
+   "peds | update src/npc/peds.js:2941 <- computeColliderMovement",
+   135020
+  ],
+  [
+   "peds | navStep src/npc/peds.js:619",
+   134928
+  ],
+  [
+   "other | nearestTalkable src/npc/talk.js:755",
+   134160
+  ],
+  [
+   "other | ch.update src/npc/seat.js:1042 <- getVertexPosition",
+   128748
+  ],
+  [
+   "crowd | bakePerson src/npc/people/farCrowd.js:175",
+   120340
+  ],
+  [
+   "peds | update src/npc/arch/character.js:581 <- slerpFlat",
+   118440
+  ],
+  [
+   "crowd | (anon) src/npc/people/farCrowd.js:269 <- parseTrackName",
+   117536
+  ],
+  [
+   "other | scene.onBeforeRender src/npc/talk.js:722",
+   115840
+  ]
+ ],
+ "tierBytesPerSecond": {
+  "peds": 1407470,
+  "crowd": 1030184,
+  "other": 1047227
+ },
+ "npcBytes": 27879044
+}

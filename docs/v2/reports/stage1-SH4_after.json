@@ -1,0 +1,74 @@
+{
+  "set": "SH4_after",
+  "when": "2026-11-17T12:43:13.192Z",
+  "shots": {
+    "dt_office_day": {
+      "avgMs": 50.07,
+      "p95Ms": 61.4,
+      "fps": 20,
+      "calls": 483,
+      "tris": 3859045,
+      "pr": 1,
+      "pos": [
+        416.2,
+        0,
+        -131.3
+      ]
+    },
+    "ftm_pharm2_day": {
+      "avgMs": 87.13,
+      "p95Ms": 102.3,
+      "fps": 11.5,
+      "calls": 953,
+      "tris": 8661525,
+      "pr": 1,
+      "pos": [
+        -5370.1,
+        0,
+        -3961.2
+      ]
+    },
+    "cyp_wide": {
+      "avgMs": 142.6,
+      "p95Ms": 302.5,
+      "fps": 7,
+      "calls": 783,
+      "tris": 8351351,
+      "pr": 1,
+      "pos": [
+        -1755.7,
+        0,
+        -6160.5
+      ]
+    },
+    "cyp_clothes_day": {
+      "avgMs": 61.55,
+      "p95Ms": 92.4,
+      "fps": 16.2,
+      "calls": 759,
+      "tris": 8397454,
+      "pr": 1,
+      "pos": [
+        -1755.7,
+        0,
+        -6160.5
+      ]
+    },
+    "ftm_wide": {
+      "avgMs": 147.64,
+      "p95Ms": 358.4,
+      "fps": 6.8,
+      "calls": 1102,
+      "tris": 7060075,
+      "pr": 1,
+      "pos": [
+        -4893.2,
+        0,
+        -3947.5
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

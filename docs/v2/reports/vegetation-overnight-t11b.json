@@ -1,0 +1,28 @@
+{
+ "set": "t11b",
+ "when": "2026-11-17T10:59:44.046Z",
+ "runs": {
+  "A": {
+   "keys_yard": {
+    "avgMs": 264.92,
+    "p95Ms": 1506.9,
+    "calls": 1639,
+    "tris": 11132216,
+    "csDraws": 263,
+    "csGenAvg": 0.62,
+    "csGenMax": 25,
+    "csRebucket": 1.39
+   },
+   "keys_street": {
+    "avgMs": 24269.1,
+    "p95Ms": 24269.1,
+    "calls": 1040,
+    "tris": 8360451,
+    "csDraws": 249,
+    "csGenAvg": 0.62,
+    "csGenMax": 25,
+    "csRebucket": 1.41
+   }
+  }
+ }
+}

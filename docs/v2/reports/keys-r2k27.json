@@ -1,0 +1,33 @@
+{
+  "set": "r2k27",
+  "when": "2026-11-17T20:43:12.208Z",
+  "shots": {
+    "rolloff": {
+      "avgMs": 41.31,
+      "p95Ms": 58.8,
+      "calls": 897,
+      "tris": 9308266
+    },
+    "rolloffTop": {
+      "avgMs": 31.2,
+      "p95Ms": 40.5,
+      "calls": 626,
+      "tris": 8269622
+    },
+    "mailbox": {
+      "avgMs": 47.5,
+      "p95Ms": 65.8,
+      "calls": 843,
+      "tris": 9205558
+    },
+    "r0b_deck": {
+      "avgMs": 45.51,
+      "p95Ms": 77.2,
+      "calls": 866,
+      "tris": 9044609
+    }
+  },
+  "errors": [
+    "ERR ReferenceError: phTime is not defined\n    at Object.update (http://127.0.0.1:5200/src/ui/hud.js?t=1794948217742:1358:47)\n    at Object.frame [as cb] (http://127.0.0.1:5200/src/main.js:1089:60)\n    at pump (http://127.0.0.1:5200/src/render/perfGuards.v2.js?t=1794945496345:322:13)"
+  ]
+}

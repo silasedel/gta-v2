@@ -1,0 +1,24 @@
+{
+  "set": "final",
+  "when": "2026-11-17T09:48:28.552Z",
+  "log": {
+    "helpers:eval": "helpers3 ok",
+    "nico_deck:eval": 1,
+    "nico_street_a:eval": "{\"owner\":\"house:keys:pp_white\",\"items\":[[\"mailbox_post\",-853.4,4853.2,5],[\"bin_wheel\",-841.4,4851.7,0],[\"cart\",-842,4852.2,2]]}",
+    "nico_street_b:eval": "{\"owner\":\"house:keys:pp_pink\",\"items\":[[\"mailbox_twin\",-890.6,4865.1,0],[\"bin_wheel\",-884.4,4855.7,6],[\"cart\",-883.6,4855.4,6]]}",
+    "nico_street_c:eval": "{\"owner\":\"house:map:13039\",\"items\":[[\"mailbox_post\",-860.6,4784,0]]}",
+    "nico_evening:eval": "{\"owner\":\"house:keys:pp_yellow\",\"items\":[[\"mailbox_post\",-837.6,4834.9,0],[\"cart\",-837.3,4838.7,5],[\"cart\",-837.3,4839.7,6]]}",
+    "dt_go:eval": 1,
+    "downtown_block:eval": "{\"edge\":1761,\"kind\":\"secondary\",\"name\":\"NE 1st Ave\",\"width\":10,\"at\":[483.2,-99.3]}",
+    "downtown_block2:eval": "{\"edge\":1808,\"kind\":\"secondary\",\"name\":\"NE 1st St\",\"width\":10,\"at\":[420,-60.6]}",
+    "busstop:eval": "[431.6,-256.4]",
+    "site:eval": "[364,129.3]",
+    "site_cabin:eval": "[662.8,-8.1]",
+    "res_go:eval": 1,
+    "residential:eval": "{\"owner\":\"dressing:31711\",\"items\":[[\"mailbox_post\",-947.4,4923.8,4],[\"cart\",-945.8,4943.3,9],[\"cart\",-946.2,4942.5,3]]}",
+    "residential2:eval": "{\"owner\":\"house:map:13052\",\"items\":[[\"mailbox_twin\",-945.4,4959.5,2],[\"cart\",-960.4,4957.2,9],[\"cart\",-959.7,4956.8,6]]}"
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

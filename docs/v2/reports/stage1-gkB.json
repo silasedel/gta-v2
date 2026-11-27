@@ -1,0 +1,113 @@
+{
+  "set": "gkB",
+  "when": "2026-11-17T03:31:17.604Z",
+  "shots": {
+    "mara_ped": {
+      "avgMs": 51.05,
+      "p95Ms": 72.9,
+      "fps": 19.6,
+      "calls": 252,
+      "tris": 3319924,
+      "pr": 1,
+      "pos": [
+        -2783,
+        -1.2,
+        6600
+      ]
+    },
+    "mara_drv": {
+      "avgMs": 18.55,
+      "p95Ms": 21.7,
+      "fps": 53.9,
+      "calls": 403,
+      "tris": 3346963,
+      "pr": 1,
+      "pos": [
+        -2783,
+        0,
+        6600
+      ]
+    },
+    "mara_air": {
+      "avgMs": 18.69,
+      "p95Ms": 26.1,
+      "fps": 53.5,
+      "calls": 378,
+      "tris": 3383940,
+      "pr": 1,
+      "pos": [
+        -2783,
+        0,
+        6600
+      ]
+    },
+    "kw_ped": {
+      "avgMs": 32.99,
+      "p95Ms": 47.4,
+      "fps": 30.3,
+      "calls": 235,
+      "tris": 3550944,
+      "pr": 1,
+      "pos": [
+        -4895,
+        0,
+        5940
+      ]
+    },
+    "kw_drv": {
+      "avgMs": 28.76,
+      "p95Ms": 42,
+      "fps": 34.8,
+      "calls": 238,
+      "tris": 2822557,
+      "pr": 1,
+      "pos": [
+        -4895,
+        0,
+        5940
+      ]
+    },
+    "kw_air": {
+      "avgMs": 29.99,
+      "p95Ms": 44.4,
+      "fps": 33.3,
+      "calls": 268,
+      "tris": 2985297,
+      "pr": 1,
+      "pos": [
+        -4895,
+        0,
+        5940
+      ]
+    },
+    "clewj_air": {
+      "avgMs": 40.64,
+      "p95Ms": 47.5,
+      "fps": 24.6,
+      "calls": 828,
+      "tris": 3698221,
+      "pr": 1,
+      "pos": [
+        -1360,
+        0,
+        -2800
+      ]
+    },
+    "beachpark_ped": {
+      "avgMs": 35.27,
+      "p95Ms": 41.3,
+      "fps": 28.3,
+      "calls": 852,
+      "tris": 4093709,
+      "pr": 1,
+      "pos": [
+        2736,
+        0,
+        -660
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5212/favicon.ico"
+  ]
+}

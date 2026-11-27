@@ -1,0 +1,178 @@
+{
+ "perCall": {
+  "peds": 108827,
+  "people": 186197,
+  "calls": 125,
+  "pedsMedian": 107884,
+  "pedsP90": 139396,
+  "peopleMedian": 140648,
+  "peopleP90": 301460
+ },
+ "live": {
+  "near": 23,
+  "crowd": 58
+ },
+ "top": [
+  [
+   "measureSeat src/npc/seat.js:324 <- fromBufferAttribute",
+   330771792
+  ],
+  [
+   "measureSeat src/npc/seat.js:324 <- getVertexPosition",
+   9797472
+  ],
+  [
+   "update src/npc/arch/character.js:543",
+   5873260
+  ],
+  [
+   "bakePerson src/npc/people/farCrowd.js:175 <- _update",
+   2146548
+  ],
+  [
+   "(anon) src/npc/people/farCrowd.js:269 <- _bindAction",
+   1556068
+  ],
+  [
+   "bakePerson src/npc/people/farCrowd.js:175",
+   1413432
+  ],
+  [
+   "updateCrowd src/npc/people.v2.js:1741",
+   1186976
+  ],
+  [
+   "update src/npc/arch/character.js:543 <- _update",
+   1100052
+  ],
+  [
+   "bakePerson src/npc/people/farCrowd.js:175 <- keys",
+   1046132
+  ],
+  [
+   "update src/npc/peds.js:2898",
+   709772
+  ],
+  [
+   "ch.update src/npc/seat.js:1042 <- update",
+   663792
+  ],
+  [
+   "update src/npc/peds.js:2898 <- translation",
+   603944
+  ],
+  [
+   "add src/npc/walk.js:183",
+   533284
+  ],
+  [
+   "navStep src/npc/peds.js:616",
+   501712
+  ],
+  [
+   "ch.update src/npc/seat.js:1042 <- _update",
+   492348
+  ],
+  [
+   "(anon) src/npc/people/farCrowd.js:269 <- exec",
+   465548
+  ],
+  [
+   "update src/npc/peds.js:2898 <- I3.wbg.__wbg_call_b3ca7c6051f9bec1",
+   436292
+  ],
+  [
+   "update src/npc/peds.js:2898 <- register",
+   408784
+  ],
+  [
+   "has src/npc/people/cast.js:230",
+   397080
+  ],
+  [
+   "scene.onBeforeRender src/npc/talk.js:722 <- push",
+   383496
+  ],
+  [
+   "near src/npc/peds.js:905 <- next",
+   376380
+  ],
+  [
+   "ch.update src/npc/seat.js:1042 <- getObjectByProperty",
+   371400
+  ],
+  [
+   "scene.onBeforeRender src/npc/talk.js:722 <- fit",
+   358224
+  ],
+  [
+   "shareClips src/npc/people/lib.js:169 <- generateUUID",
+   335936
+  ],
+  [
+   "near src/npc/peds.js:905",
+   327432
+  ],
+  [
+   "add src/npc/walk.js:183 <- set",
+   318028
+  ],
+  [
+   "(anon) src/npc/people/lib.js:80 <- calculateInverses",
+   286920
+  ],
+  [
+   "(anon) src/npc/people/farCrowd.js:269 <- InterpolantFactoryMethodLinear",
+   273352
+  ],
+  [
+   "createDriver src/npc/people/cast.js:594",
+   243268
+  ],
+  [
+   "scene.onBeforeRender src/npc/talk.js:722 <- hide",
+   239064
+  ],
+  [
+   "(anon) src/npc/people.v2.js:2082",
+   237300
+  ],
+  [
+   "createDriver src/npc/people/cast.js:594 <- add",
+   215800
+  ],
+  [
+   "surfaceNear src/npc/peds.js:123 <- I3.wbg.__wbg_call_b3ca7c6051f9bec1",
+   213984
+  ],
+  [
+   "laneOff src/npc/peds.js:307",
+   196952
+  ],
+  [
+   "shareClips src/npc/people/lib.js:169 <- map",
+   185188
+  ],
+  [
+   "ch.update src/npc/seat.js:1042 <- (anon)",
+   180256
+  ],
+  [
+   "makeLook src/npc/look.js:323",
+   179636
+  ],
+  [
+   "ch.update src/npc/seat.js:1042 <- applyBoneTransform",
+   175104
+  ],
+  [
+   "bakePerson src/npc/people/farCrowd.js:175 <- slerpFlat",
+   173040
+  ],
+  [
+   "lookOf src/npc/people/casting.js:259",
+   167520
+  ]
+ ],
+ "npcBytes": 372885012
+}

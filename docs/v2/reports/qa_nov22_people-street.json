@@ -1,0 +1,20 @@
+{
+ "steps": {
+  "downtown:go": "{\"readyS\":47.63,\"timedOut\":true}",
+  "downtown:probe": "{\"n\":20,\"float\":[],\"sink\":[{\"x\":413.91,\"y\":0.82,\"z\":-84.13,\"d\":-0.34,\"name\":\"\",\"act\":\"talk\"},{\"x\":407.52,\"y\":0.82,\"z\":-83.2,\"d\":-0.34,\"name\":\"\",\"act\":\"talk\"}],\"inWall\":[],\"peds\":23,\"acts\":{\"talk\":14,\"walk\":6,\"bench\":3}}",
+  "downtown:closeWalker": "{\"act\":\"walk\",\"sp\":1.452754908724606,\"x\":434,\"z\":-139}",
+  "downtown:closeStander": "{\"act\":\"talk\",\"x\":389,\"z\":-114}",
+  "downtown:unaim": 1,
+  "brickell:go": "{\"readyS\":6.15,\"timedOut\":false}",
+  "brickell:probe": "{\"n\":20,\"float\":[{\"x\":3.17,\"y\":0.31,\"z\":1756.88,\"d\":0.14,\"name\":\"\",\"act\":\"bench\"},{\"x\":1.53,\"y\":0.31,\"z\":1755.25,\"d\":0.14,\"name\":\"\",\"act\":\"bench\"}],\"sink\":[],\"inWall\":[],\"peds\":23,\"acts\":{\"walk\":6,\"talk\":13,\"bench\":3,\"lean\":1}}",
+  "brickell:closeWalker": "{\"act\":\"walk\",\"sp\":1.2127985992654373,\"x\":-14,\"z\":1742}",
+  "brickell:closeStander": "{\"act\":\"talk\",\"x\":-2,\"z\":1758}",
+  "brickell:unaim": 1,
+  "beach:go": "{\"readyS\":7.35,\"timedOut\":false}",
+  "beach:probe": "{\"n\":27,\"float\":[{\"x\":2319.47,\"y\":0.34,\"z\":-663.27,\"d\":0.17,\"name\":\"\",\"act\":\"bench\"},{\"x\":2312.29,\"y\":0.44,\"z\":-666.33,\"d\":0.27,\"name\":\"\",\"act\":\"bench\"},{\"x\":2319.43,\"y\":0.37,\"z\":-662.71,\"d\":0.2,\"name\":\"\",\"act\":\"bench\"},{\"x\":2351.95,\"y\":0.35,\"z\":-666.45,\"d\":0.18,\"name\":\"\",\"act\":\"bench\"},{\"x\":2350.32,\"y\":0.3,\"z\":-665.52,\"d\":0.13,\"name\":\"\",\"act\":\"bench\"}],\"sink\":[],\"inWall\":[],\"peds\":28,\"acts\":{\"bench\":6,\"talk\":15,\"walk\":7}}",
+  "beach:closeWalker": "{\"act\":\"walk\",\"sp\":1.0882072838631212,\"x\":2336,\"z\":-674}",
+  "beach:closeStander": "{\"act\":\"bench\",\"x\":2319,\"z\":-662}",
+  "beach:unaim": 1
+ },
+ "errors": []
+}

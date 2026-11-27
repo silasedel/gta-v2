@@ -1,0 +1,45 @@
+{
+  "set": "r7n",
+  "when": "2026-11-19T05:22:46.489Z",
+  "shots": {
+    "s14_north": {
+      "avgMs": 40.88,
+      "p95Ms": 69.8,
+      "calls": 689,
+      "tris": 5400867
+    },
+    "s18_slider": {
+      "avgMs": 41.77,
+      "p95Ms": 87.1,
+      "calls": 562,
+      "tris": 4722960
+    },
+    "s19_gym": {
+      "avgMs": 45.28,
+      "p95Ms": 81.5,
+      "calls": 412,
+      "tris": 2332181
+    },
+    "s17_water": {
+      "avgMs": 58.81,
+      "p95Ms": 96.5,
+      "calls": 888,
+      "tris": 3435490
+    },
+    "s02_low": {
+      "avgMs": 113.65,
+      "p95Ms": 173.5,
+      "calls": 811,
+      "tris": 5510683
+    },
+    "sTop": {
+      "avgMs": 43.74,
+      "p95Ms": 71.8,
+      "calls": 617,
+      "tris": 2352944
+    }
+  },
+  "errors": [
+    "ERR [nicoHouse] part \"50_plants\" failed TypeError: Cannot read properties of undefined (reading 'at')\n    at Object.build (http://127.0.0.1:5200/src/world/setpieces/nicoHouse/parts/50_plants.js?t=1795065754205:402:26)\n    at buildNicoHouse (http://127.0.0.1:5200/src/world/setpieces/nicoHouse/index.js?t=1795065754205:35:19)\n    at async Module.initV2 (http://127.0.0.1:5200/src/world/setpieces/nicoHouse/nicoHouse.v2.js?t=1795065754205:87:17)\n    at async boot (http://127.0.0.1:5200/src/main.js:853:13)"
+  ]
+}

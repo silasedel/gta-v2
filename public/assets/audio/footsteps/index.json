@@ -1044,7 +1044,9 @@
    "bodyfall_tile_05.ogg",
    "bodyfall_tile_06.ogg",
    "bodyfall_tile_07.ogg",
-   "bodyfall_tile_08.ogg"
+   "bodyfall_tile_08.ogg",
+   "bodyfall_hard_01.ogg",
+   "bodyfall_hard_02.ogg"
   ],
   "loop": false,
   "gain": 1,
@@ -1059,7 +1061,9 @@
    1.309,
    1.424,
    1.521,
-   1.449
+   1.449,
+   0.997,
+   1.011
   ],
   "lufs": [
    -19.1,
@@ -1069,7 +1073,9 @@
    -22.3,
    -23.1,
    -23.6,
-   -23.2
+   -23.2,
+   -20.0,
+   -20.1
   ],
   "target": -20,
   "measure": "max-100ms"
@@ -1083,7 +1089,9 @@
    "bodyfall_wood_05.ogg",
    "bodyfall_wood_06.ogg",
    "bodyfall_wood_07.ogg",
-   "bodyfall_wood_08.ogg"
+   "bodyfall_wood_08.ogg",
+   "bodyfall_hard_01.ogg",
+   "bodyfall_hard_02.ogg"
   ],
   "loop": false,
   "gain": 1,
@@ -1098,7 +1106,9 @@
    0.939,
    0.395,
    0.826,
-   0.985
+   0.985,
+   0.997,
+   1.011
   ],
   "lufs": [
    -17.3,
@@ -1108,7 +1118,9 @@
    -19.5,
    -11.9,
    -18.3,
-   -19.9
+   -19.9,
+   -20.0,
+   -20.1
   ],
   "target": -20,
   "measure": "max-100ms"
@@ -1320,7 +1332,9 @@
    "bodyfall_concrete_03.ogg",
    "bodyfall_concrete_04.ogg",
    "bodyfall_concrete_05.ogg",
-   "bodyfall_concrete_06.ogg"
+   "bodyfall_concrete_06.ogg",
+   "bodyfall_hard_01.ogg",
+   "bodyfall_hard_02.ogg"
   ],
   "loop": false,
   "gain": 1,
@@ -1333,7 +1347,9 @@
    0.564,
    0.491,
    0.885,
-   0.702
+   0.702,
+   0.997,
+   1.011
   ],
   "lufs": [
    -15.1,
@@ -1341,7 +1357,9 @@
    -15.0,
    -13.8,
    -18.9,
-   -16.9
+   -16.9,
+   -20.0,
+   -20.1
   ],
   "target": -20,
   "measure": "max-100ms"
@@ -1353,7 +1371,9 @@
    "bodyfall_concrete_03.ogg",
    "bodyfall_concrete_04.ogg",
    "bodyfall_concrete_05.ogg",
-   "bodyfall_concrete_06.ogg"
+   "bodyfall_concrete_06.ogg",
+   "bodyfall_hard_01.ogg",
+   "bodyfall_hard_02.ogg"
   ],
   "loop": false,
   "gain": 1,
@@ -1367,7 +1387,9 @@
    0.564,
    0.491,
    0.885,
-   0.702
+   0.702,
+   0.997,
+   1.011
   ],
   "lufs": [
    -15.1,
@@ -1375,7 +1397,9 @@
    -15.0,
    -13.8,
    -18.9,
-   -16.9
+   -16.9,
+   -20.0,
+   -20.1
   ],
   "target": -20,
   "measure": "max-100ms"
@@ -1389,7 +1413,9 @@
    "bodyfall_grass_05.ogg",
    "bodyfall_grass_06.ogg",
    "bodyfall_grass_07.ogg",
-   "bodyfall_grass_08.ogg"
+   "bodyfall_grass_08.ogg",
+   "bodyfall_soft_01.ogg",
+   "bodyfall_soft_02.ogg"
   ],
   "loop": false,
   "gain": 1,
@@ -1404,7 +1430,9 @@
    0.698,
    0.822,
    1.21,
-   1.034
+   1.034,
+   1.003,
+   0.995
   ],
   "lufs": [
    -18.1,
@@ -1414,7 +1442,9 @@
    -16.9,
    -18.3,
    -21.7,
-   -20.3
+   -20.3,
+   -20.0,
+   -20.0
   ],
   "target": -20,
   "measure": "max-100ms"
@@ -1863,7 +1893,9 @@
    "bodyfall_sand_02.ogg",
    "bodyfall_sand_03.ogg",
    "bodyfall_sand_04.ogg",
-   "bodyfall_sand_05.ogg"
+   "bodyfall_sand_05.ogg",
+   "bodyfall_soft_01.ogg",
+   "bodyfall_soft_02.ogg"
   ],
   "loop": false,
   "gain": 1,
@@ -1876,16 +1908,113 @@
    0.629,
    0.673,
    0.745,
-   0.689
+   0.689,
+   1.003,
+   0.995
   ],
   "lufs": [
    -16.2,
    -16.0,
    -16.6,
    -17.4,
-   -16.8
+   -16.8,
+   -20.0,
+   -20.0
   ],
   "target": -20,
   "measure": "max-100ms"
+ },
+ "bodyfall_hard": {
+  "files": [
+   "bodyfall_hard_01.ogg",
+   "bodyfall_hard_02.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   0.997,
+   1.011
+  ],
+  "lufs": [
+   -20.0,
+   -20.1
+  ],
+  "target": -20,
+  "measure": "max-100ms",
+  "source": "the user's Nov 20 (night) downloads, see CREDITS.md: sfx nov20b"
+ },
+ "bodyfall_soft": {
+  "files": [
+   "bodyfall_soft_01.ogg",
+   "bodyfall_soft_02.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   1.003,
+   0.995
+  ],
+  "lufs": [
+   -20.0,
+   -20.0
+  ],
+  "target": -20,
+  "measure": "max-100ms",
+  "source": "the user's Nov 20 (night) downloads, see CREDITS.md: sfx nov20b"
+ },
+ "step_metal_stairs": {
+  "files": [
+   "step_metal_stairs_01.ogg",
+   "step_metal_stairs_02.ogg",
+   "step_metal_stairs_03.ogg",
+   "step_metal_stairs_04.ogg",
+   "step_metal_stairs_05.ogg",
+   "step_metal_stairs_06.ogg",
+   "step_metal_stairs_07.ogg",
+   "step_metal_stairs_08.ogg",
+   "step_metal_stairs_09.ogg",
+   "step_metal_stairs_10.ogg",
+   "step_metal_stairs_11.ogg",
+   "step_metal_stairs_12.ogg",
+   "step_metal_stairs_13.ogg",
+   "step_metal_stairs_14.ogg"
+  ],
+  "loop": false,
+  "gain": 1,
+  "norm": [
+   0.995,
+   1.006,
+   1.005,
+   0.994,
+   1.004,
+   1.003,
+   1.001,
+   1.0,
+   0.997,
+   0.999,
+   0.999,
+   0.992,
+   1.001,
+   0.992
+  ],
+  "lufs": [
+   -23.0,
+   -23.1,
+   -23.0,
+   -23.0,
+   -23.0,
+   -23.0,
+   -23.0,
+   -23.0,
+   -23.0,
+   -23.0,
+   -23.0,
+   -22.9,
+   -23.0,
+   -22.9
+  ],
+  "target": -23,
+  "measure": "max-100ms",
+  "source": "the user's Nov 20 (night) downloads, see CREDITS.md: sfx nov20b"
  }
 }

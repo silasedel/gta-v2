@@ -1,0 +1,69 @@
+{
+  "set": "k6",
+  "when": "2026-11-17T09:06:56.576Z",
+  "shots": {
+    "fl_front": {
+      "avgMs": 33.69,
+      "p95Ms": 49,
+      "calls": 761,
+      "tris": 4512821
+    },
+    "fl_stilts": {
+      "avgMs": 329.05,
+      "p95Ms": 2018.4,
+      "calls": 814,
+      "tris": 4866065
+    },
+    "ab_deck": {
+      "avgMs": 28.11,
+      "p95Ms": 32.9,
+      "calls": 851,
+      "tris": 4966827
+    },
+    "ab_street": {
+      "avgMs": 35.27,
+      "p95Ms": 48.5,
+      "calls": 832,
+      "tris": 5556130
+    },
+    "ab_aerial": {
+      "avgMs": 39.13,
+      "p95Ms": 51,
+      "calls": 896,
+      "tris": 4503899
+    },
+    "fl_front_ab": {
+      "avgMs": 53.4,
+      "p95Ms": 172.7,
+      "calls": 756,
+      "tris": 4865565
+    },
+    "fl_stilts_ab": {
+      "avgMs": 33.74,
+      "p95Ms": 44.1,
+      "calls": 789,
+      "tris": 4994964
+    },
+    "ab_deck_ab": {
+      "avgMs": 29.62,
+      "p95Ms": 35.7,
+      "calls": 694,
+      "tris": 4894060
+    },
+    "ab_street_ab": {
+      "avgMs": 29.08,
+      "p95Ms": 38.5,
+      "calls": 737,
+      "tris": 5018041
+    },
+    "ab_aerial_ab": {
+      "avgMs": 41.18,
+      "p95Ms": 52.9,
+      "calls": 900,
+      "tris": 4336984
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

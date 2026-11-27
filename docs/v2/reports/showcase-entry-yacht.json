@@ -1,0 +1,53 @@
+{
+ "key": "yacht",
+ "steps": {
+  "start": {
+   "title": false,
+   "m": null,
+   "step": null,
+   "cs": null,
+   "t": null,
+   "hour": 22,
+   "showcase": {
+    "on": true,
+    "key": "yacht",
+    "mission": null
+   }
+  },
+  "foot": {
+   "shot": "docs/v2/shots/showcase_nov24/yacht/showcase_01_foot_of_pier.jpg",
+   "at": {
+    "toBouncer": 16.2,
+    "hour": 22,
+    "paused": true,
+    "cash": 5120
+   }
+  },
+  "walk": {
+   "toBouncer": 1.91
+  },
+  "panel": "MIDNIGHT TIDE\nPrivate party · the bouncer looks you up and down\nYour look\nso-so\n1\"I'm on the list. Check again.\"\nrisky\n2Slip him some cash\n$250\n3Walk away\nNumber keys or click · Esc to close",
+  "panelShot": "docs/v2/shots/showcase_nov24/yacht/showcase_02_bouncer.jpg",
+  "join": {
+   "title": false,
+   "m": null,
+   "step": null,
+   "cs": null,
+   "t": null,
+   "hour": 22,
+   "showcase": {
+    "on": true,
+    "key": "yacht",
+    "mission": null
+   }
+  },
+  "joinShot": "docs/v2/shots/showcase_nov24/yacht/showcase_03_join.jpg",
+  "deck": {
+   "status": "guest",
+   "shot": "docs/v2/shots/showcase_nov24/yacht/showcase_04_deck.jpg",
+   "hour0": 22,
+   "hour60": 22
+  }
+ },
+ "errors": []
+}

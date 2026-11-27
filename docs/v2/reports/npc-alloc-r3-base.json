@@ -1,0 +1,178 @@
+{
+ "perCall": {
+  "peds": 130310,
+  "people": 210282,
+  "calls": 150,
+  "pedsMedian": 130580,
+  "pedsP90": 159784,
+  "peopleMedian": 166560,
+  "peopleP90": 363452
+ },
+ "live": {
+  "near": 29,
+  "crowd": 90
+ },
+ "top": [
+  [
+   "shareClips src/npc/people/lib.js:169 <- map",
+   227428
+  ],
+  [
+   "(anon) src/npc/people/lib.js:80 <- calculateInverses",
+   129448
+  ],
+  [
+   "shareClips src/npc/people/lib.js:169",
+   120280
+  ],
+  [
+   "(anon) src/npc/people/lib.js:177 <- slice",
+   108024
+  ],
+  [
+   "makeName src/npc/identity.js:1487 <- set",
+   57364
+  ],
+  [
+   "shareClips src/npc/people/lib.js:169 <- generateUUID",
+   47664
+  ],
+  [
+   "(anon) src/npc/people/farCrowd.js:251",
+   47476
+  ],
+  [
+   "(anon) src/npc/people/lib.js:329",
+   31872
+  ],
+  [
+   "(anon) src/npc/people/farCrowd.js:251 <- clone",
+   31356
+  ],
+  [
+   "scene.onBeforeRender src/npc/talk.js:722 <- push",
+   31312
+  ],
+  [
+   "makeLook src/npc/look.js:323",
+   27688
+  ],
+  [
+   "makeIdentity src/npc/identity.js:1536",
+   25768
+  ],
+  [
+   "(anon) src/npc/arch/lib.js:32 <- set",
+   23276
+  ],
+  [
+   "shareClips src/npc/people/lib.js:169 <- AnimationClip",
+   22596
+  ],
+  [
+   "spawnWalker src/npc/people.v2.js:775",
+   16540
+  ],
+  [
+   "grow src/npc/people/farCrowd.js:497 <- Float32Array",
+   14612
+  ],
+  [
+   "scene.onBeforeRender src/npc/talk.js:722 <- sync",
+   14540
+  ],
+  [
+   "realize src/npc/arch/character.js:381 <- InterpolantFactoryMethodLinear",
+   14500
+  ],
+  [
+   "(anon) src/npc/people/farCrowd.js:269 <- _bindAction",
+   14324
+  ],
+  [
+   "add src/npc/walk.js:183",
+   12540
+  ],
+  [
+   "alloc src/npc/people/farCrowd.js:674",
+   12408
+  ],
+  [
+   "(anon) src/npc/people/lib.js:177 <- VectorKeyframeTrack",
+   12376
+  ],
+  [
+   "bakePerson src/npc/people/farCrowd.js:175",
+   10984
+  ],
+  [
+   "scene.onBeforeRender src/npc/talk.js:722 <- hide",
+   10672
+  ],
+  [
+   "makeName src/npc/identity.js:1487 <- get",
+   10316
+  ],
+  [
+   "updateCrowd src/npc/people.v2.js:1726",
+   8396
+  ],
+  [
+   "(anon) src/npc/people/cast.js:327 <- addEventListener",
+   8296
+  ],
+  [
+   "(anon) src/npc/arch/lib.js:32 <- _Texture",
+   8280
+  ],
+  [
+   "navStep src/npc/peds.js:616",
+   8264
+  ],
+  [
+   "makeIdentity src/npc/identity.js:1536 <- slice",
+   8224
+  ],
+  [
+   "loadTex src/npc/arch/lib.js:29 <- set",
+   7188
+  ],
+  [
+   "(anon) src/npc/people/lib.js:316",
+   6212
+  ],
+  [
+   "(anon) src/npc/arch/lib.js:32",
+   6192
+  ],
+  [
+   "add src/npc/arch/character.js:136 <- _Object3D",
+   4288
+  ],
+  [
+   "realize src/npc/arch/character.js:381 <- AnimationAction",
+   4240
+  ],
+  [
+   "fillSpace src/npc/peds.js:2747",
+   4224
+  ],
+  [
+   "record src/npc/people.v2.js:99 <- get",
+   4216
+  ],
+  [
+   "(anon) src/npc/people/lib.js:316 <- all",
+   4184
+  ],
+  [
+   "makeLook src/npc/look.js:323 <- get",
+   4180
+  ],
+  [
+   "scene.onBeforeRender src/npc/talk.js:722 <- emptyLike",
+   4160
+  ]
+ ],
+ "npcBytes": 1262212
+}

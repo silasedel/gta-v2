@@ -1,0 +1,53 @@
+{
+ "name": "truck",
+ "when": "2026-11-18T03:33:27.705Z",
+ "out": [
+  {
+   "r": 1
+  },
+  {
+   "log": "truck",
+   "r": "{\"color\":\"9a9ea3\",\"m\":0.6,\"rough\":0.36,\"cc\":1,\"key\":\"ps-wear-v10\",\"stripe\":{\"w\":0.86,\"roofW\":0.78,\"color\":5330008,\"satin\":true,\"line\":{\"color\":10330276,\"w\":0.022}},\"uPatchMin\":[-0.43,1.279,1.481,1],\"uPatchMax\":[0.43,2.462,2.681],\"uPatch2Min\":[-0.39,1.806,-1.119,1],\"uPatchLine\":[0.337,0.352,0.371,0.022],\"uFlare\":[0.452,0.687,0.95,1.817],\"uFlare2\":[-1.814,0.446],\"uWearOffset\":[0,0,0],\"used\":[\"car-paint:true\",\"car-trim:false\",\"car-glass:false\",\"car-lamp:false\",\"car-wheel:false\",\"car-plate:false\",\":false\"],\"badPrograms\":[]}"
+  },
+  {
+   "r": 1
+  },
+  {
+   "r": 1
+  },
+  {
+   "r": 1
+  },
+  {
+   "r": 1
+  },
+  {
+   "r": 1
+  },
+  {
+   "r": 1
+  },
+  {
+   "r": 1
+  },
+  {
+   "r": 1
+  },
+  {
+   "r": 1
+  },
+  {
+   "r": 1
+  },
+  {
+   "r": 1
+  },
+  {
+   "log": "truckDriven",
+   "r": "{\"color\":\"9a9ea3\",\"m\":0.6,\"rough\":0.36,\"cc\":1,\"key\":\"ps-wear-v10\",\"stripe\":{\"w\":0.86,\"roofW\":0.78,\"color\":5330008,\"satin\":true,\"line\":{\"color\":10330276,\"w\":0.022}},\"uPatchMin\":[-0.43,1.279,1.481,1],\"uPatchMax\":[0.43,2.462,2.681],\"uPatch2Min\":[-0.39,1.806,-1.119,1],\"uPatchLine\":[0.337,0.352,0.371,0.022],\"uFlare\":[0.452,0.687,0.95,1.817],\"uFlare2\":[-1.814,0.446],\"uWearOffset\":[0,0,0],\"used\":[\"car-paint:true\",\"car-trim:false\",\"car-glass:false\",\"car-lamp:false\",\"car-wheel:false\",\"car-plate:false\",\":false\",\"nicoTripo:false\"],\"badPrograms\":[]}"
+  },
+  {
+   "r": 1
+  }
+ ]
+}

@@ -1,11 +1,11 @@
 {
- "build": "b20261118-000412",
- "root": "/var/folders/bk/0fgfxvy104jf7shl3n49fl1c0000gn/T/ps-world-stage-s0e0gh1n",
+ "build": "b20261119-010725",
+ "root": "/var/folders/bk/0fgfxvy104jf7shl3n49fl1c0000gn/T/ps-world-stage-v2s87sjh",
  "checks": {
   "roads.geometry": {
    "pass": true,
-   "edges": 3193,
-   "nodes": 2140,
+   "edges": 3244,
+   "nodes": 2184,
    "degenerate": 0,
    "nan": 0,
    "duplicateVertices": 0,
@@ -17,9 +17,9 @@
   "roads.connected": {
    "pass": false,
    "components": 6,
-   "mainKm": 411.9,
-   "totalKm": 422.2,
-   "mainShare": 0.9756,
+   "mainKm": 407.7,
+   "totalKm": 417.9,
+   "mainShare": 0.9755,
    "otherComponents": [
     {
      "km": 3,
@@ -40,7 +40,7 @@
      "district": "Key West"
     },
     {
-     "km": 2.77,
+     "km": 2.69,
      "at": [
       -4917,
       5687
@@ -83,16 +83,16 @@
    "turnOnly": 0,
    "turnVia": 0,
    "badTurn": 0,
-   "signalNodes": 949,
+   "signalNodes": 972,
    "approaches": {
-    "signal": 3316,
-    "stop": 1105,
+    "signal": 3353,
+    "stop": 1173,
     "yield": 0
    },
-   "named": 3192,
-   "withRef": 413,
-   "postedSpeed": 3193,
-   "oneway": 4,
+   "named": 3241,
+   "withRef": 438,
+   "postedSpeed": 3244,
+   "oneway": 42,
    "refs": [
     "US-1",
     "SR 950",
@@ -128,34 +128,44 @@
   },
   "storefronts.typedAndFacing": {
    "pass": true,
-   "count": 4527,
-   "typedFromOSM": 2386,
+   "count": 4543,
+   "typedFromOSM": 2417,
    "noKind": 0,
    "noStreet": 0,
    "noFacing": 0,
    "notFacingARoad": 0,
-   "kinds": 10,
+   "kinds": 20,
    "top": {
     "office": 1588,
     "hotel": 798,
-    "liquor": 285,
-    "salon": 273,
-    "restaurant": 272,
-    "hardware": 271,
-    "clothes": 264,
-    "convenience": 263,
-    "pharmacy": 260,
-    "fast_food": 253
+    "hardware": 278,
+    "liquor": 276,
+    "convenience": 268,
+    "salon": 268,
+    "restaurant": 264,
+    "clothes": 261,
+    "pharmacy": 259,
+    "fast_food": 258,
+    "fishing": 7,
+    "scuba_diving": 5,
+    "laundry": 3,
+    "surf": 2,
+    "bank": 2,
+    "cafe": 2,
+    "art": 1,
+    "souvenir": 1,
+    "car_parts": 1,
+    "seafood": 1
    }
   },
   "tiles.coverage": {
    "pass": false,
-   "tiles": 2127,
+   "tiles": 2126,
    "regions": 176,
-   "landSamples": 36103,
+   "landSamples": 36048,
    "landWithoutTile": 0,
-   "landNotCoveredByLandPolygon": 165,
-   "waterSamples": 84702,
+   "landNotCoveredByLandPolygon": 162,
+   "waterSamples": 84763,
    "waterCoveredByLandPolygon": 25,
    "notLoaded": 0,
    "examples": [
@@ -196,19 +206,19 @@
   "tiles.buildings": {
    "pass": true,
    "tilesMissing": 0,
-   "buildings": 13152,
+   "buildings": 13148,
    "duplicates": 0,
    "badRings": 0,
    "under4m2": 0,
    "noStyle": 0,
    "storefrontsWithoutBuilding": 0,
    "attrs": {
-    "use": 13152,
+    "use": 13148,
     "address": 0,
-    "colour": 0,
-    "roofShape": 0,
+    "colour": 115,
+    "roofShape": 96,
     "material": 0,
-    "levels": 13152,
+    "levels": 13148,
     "year": 0,
     "tier": 0,
     "tenants": 0,
@@ -217,7 +227,7 @@
   },
   "landuse.realTypesPresent": {
    "pass": false,
-   "fuel": 0,
+   "fuel": 3,
    "hotel": 1630,
    "school": 0,
    "worship": 0,
@@ -228,10 +238,10 @@
    "fire_station": 0,
    "supermarket": 0,
    "car_dealer": 0,
-   "laundromat": 0,
+   "laundromat": 9,
    "gym": 0,
    "marina": 0,
-   "park": 0
+   "park": 4
   },
   "heights.continuous": {
    "pass": true,
@@ -241,7 +251,7 @@
    "at": null,
    "terrainRoadSamples": 0,
    "roadVsTerrainMismatch": 0,
-   "groundPairs": 60575,
+   "groundPairs": 60463,
    "groundStepsOver0_8m": 0,
    "inRealMiamiHeight": 0
   },
@@ -266,17 +276,17 @@
   "transit"
  ],
  "boot": {
-  "ms": 108,
+  "ms": 8910,
   "timings": {
-   "fetchMs": 16,
-   "decodeMs": 91,
-   "bootRegionsMs": 1,
-   "totalMs": 108
+   "fetchMs": 948,
+   "decodeMs": 7870,
+   "bootRegionsMs": 90,
+   "totalMs": 8908
   },
-  "files": 13,
-  "MB": 4.69,
-  "heapMB": 34.2,
-  "arrayBuffersMB": 9.8
+  "files": 16,
+  "MB": 4.74,
+  "heapMB": 34.8,
+  "arrayBuffersMB": 14.5
  },
  "roadComponents": [
   {
@@ -298,7 +308,7 @@
    "district": "Key West"
   },
   {
-   "km": 2.77,
+   "km": 2.69,
    "at": [
     -4917,
     5687
@@ -325,35 +335,50 @@
    "district": "Virginia Key"
   }
  ],
- "mainNetworkShare": 0.9756,
+ "mainNetworkShare": 0.9755,
  "storefrontKinds": {
   "office": 1588,
   "hotel": 798,
-  "liquor": 285,
-  "salon": 273,
-  "restaurant": 272,
-  "hardware": 271,
-  "clothes": 264,
-  "convenience": 263,
-  "pharmacy": 260,
-  "fast_food": 253
+  "hardware": 278,
+  "liquor": 276,
+  "convenience": 268,
+  "salon": 268,
+  "restaurant": 264,
+  "clothes": 261,
+  "pharmacy": 259,
+  "fast_food": 258,
+  "fishing": 7,
+  "scuba_diving": 5,
+  "laundry": 3,
+  "surf": 2,
+  "bank": 2,
+  "cafe": 2,
+  "art": 1,
+  "souvenir": 1,
+  "car_parts": 1,
+  "seafood": 1
  },
  "regions": {
   "count": 176,
-  "loadAllMs": 17,
-  "parseMsMedian": 0.02,
-  "parseMsP95": 0.29,
-  "parseMsMax": 0.69,
-  "bytesMB": 3.61,
+  "loadAllMs": 186,
+  "parseMsMedian": 0.1,
+  "parseMsP95": 2.68,
+  "parseMsMax": 7.48,
+  "bytesMB": 3.63,
   "largestKB": 199
  },
  "buildingUses": {
-  "apartments": 5244,
-  "house": 4398,
+  "apartments": 5243,
+  "house": 4377,
   "office": 1605,
-  "retail": 973,
+  "retail": 984,
   "hotel": 815,
-  "warehouse": 117
+  "warehouse": 115,
+  "laundromat": 3,
+  "bank": 2,
+  "cafe": 2,
+  "restaurant": 1,
+  "car_repair": 1
  },
  "landcoverClasses": {
   "sand": 542,
@@ -362,84 +387,103 @@
   "wetland": 664,
   "plaza": 950,
   "dirt": 313,
-  "runway": 50,
-  "apron": 45,
-  "paved": 61
+  "paved": 65,
+  "park": 10,
+  "parking": 28
  },
  "tileExtras": {
   "railPieces": 0,
   "sitePolygons": 0,
   "barrierLines": 0,
-  "props": 5064,
+  "props": 5283,
   "otherPropTypes": {
-   "lamp": 5064
+   "lamp": 4989,
+   "mailbox": 42,
+   "shell_display": 6,
+   "pylon_sign": 23,
+   "atm": 2,
+   "kayak_rack": 6,
+   "golf_cart": 4,
+   "fuel_pump": 12,
+   "ice_freezer": 10,
+   "air_pump": 3,
+   "propane_cage": 3,
+   "boat_trailer": 5,
+   "tiki_torch": 10,
+   "neon_sign": 5,
+   "price_sign": 3,
+   "crab_traps": 6,
+   "dive_flag": 5,
+   "tank_rack": 5,
+   "bait_tank": 7,
+   "tire_stack": 1
   }
  },
  "queryNs": {
-  "isWaterRandom": 52,
-  "isWaterCoherent": 68,
-  "groundHeightRandom": 1153,
-  "zoneAt": 71,
-  "districtAt": 23,
-  "surfaceAt": 57,
-  "terrainHeightAt": 5,
-  "nearestEdge": 944
+  "isWaterRandom": 3577,
+  "isWaterCoherent": 3532,
+  "groundHeightRandom": 10989,
+  "zoneAt": 733,
+  "districtAt": 86,
+  "surfaceAt": 960,
+  "terrainHeightAt": 10,
+  "nearestEdge": 6393
  },
  "gridMemory": {
   "wkind": {
-   "runs": 29870,
+   "runs": 29778,
    "MB": 0.1
   },
   "district": {
-   "runs": 35340,
+   "runs": 35248,
    "MB": 0.11
   },
   "zone": {
-   "runs": 58692,
+   "runs": 58469,
    "MB": 0.18
   },
   "cover": {
-   "runs": 103013,
-   "MB": 0.33
+   "runs": 101742,
+   "MB": 0.32
+  },
+  "surface": {
+   "runs": 761634,
+   "MB": 2.32
   },
   "depth": {
    "MB": 3.06
-  },
-  "surface": {
-   "runs": 763261,
-   "MB": 2.32
   }
  },
  "stats": {
-  "buildings": 13152,
-  "edges": 3193,
-  "nodes": 2140,
-  "tiles": 2127,
+  "buildings": 13157,
+  "edges": 3244,
+  "nodes": 2184,
+  "tiles": 2126,
   "regions": 176,
-  "storefronts": 4527,
-  "storefrontsTyped": 2386,
-  "sidewalkLines": 3332,
+  "storefronts": 4543,
+  "storefrontsTyped": 2417,
+  "sidewalkLines": 3519,
   "paths": 0,
-  "pois": 0,
-  "signals": 949,
+  "pois": 39,
+  "signals": 972,
   "turnRestrictions": 0,
   "busStops": 0,
   "busRoutes": 0,
   "railLines": 0,
   "stations": 0,
   "roadComponents": 6,
-  "roadKm": 422.2,
-  "mainComponentKm": 411.9,
+  "roadKm": 417.9,
+  "mainComponentKm": 407.7,
   "bytes": {
-   "roadgraph.json": 801578,
-   "peds.json": 241616,
-   "spots.json": 1047151,
-   "map.json": 1241100,
-   "grid.bin": 1143438,
-   "names.json": 26469,
-   "places.json": 114873,
+   "roadgraph.json": 802412,
+   "peds.json": 249562,
+   "spots.json": 1052048,
+   "map.json": 1244281,
+   "grid.bin": 1139240,
+   "names.json": 26866,
+   "places.json": 115854,
    "transit.json": 56,
-   "regions/*": 3613570
+   "regions/*": 3631154
   }
  },
  "districts": [

@@ -1,0 +1,157 @@
+{
+ "tag": "after2",
+ "q": "",
+ "at": "2026-11-20T22:36:39.305Z",
+ "sites": {
+  "keys": {
+   "at": {
+    "x": -1140,
+    "z": 5536,
+    "zone": "commercial",
+    "district": "Key Largo"
+   },
+   "live": {
+    "near": 28,
+    "crowd": 43
+   },
+   "census": {
+    "people": 73,
+    "areas": {
+     "keys": 73
+    },
+    "looks": {
+     "tourist": 18,
+     "rugged": 21,
+     "casual": 18,
+     "redneck": 3,
+     "worker": 4,
+     "beach": 9
+    },
+    "misfits": 0,
+    "misfitList": []
+   },
+   "groups": {
+    "groups": 5,
+    "sizes": {
+     "2": 1,
+     "3": 3,
+     "4": 1
+    },
+    "mixedPct": 40,
+    "meanSpacing": 1.19,
+    "facingPct": 100,
+    "allTalkingPct": 0,
+    "list": [
+     "near 3 [tourist,tourist,beach] sp 1.27 face 1 talk 1",
+     "near 3 [tourist,beach,casual] sp 1.08 face 1 talk 1",
+     "near 2 [redneck,rugged] sp 1.24 face 1 talk 0",
+     "near 3 [rugged,rugged,rugged] sp 1.17 face 1 talk 1",
+     "crowd 4 [rugged,redneck,casual,casual] sp 1.21 face 1 talk 1"
+    ]
+   },
+   "walk": {
+    "seconds": 10.9,
+    "walkersAvg": 52,
+    "walkersMax": 53,
+    "roadPct": 12.65,
+    "crossingPct": 3.07,
+    "fieldPct": 0,
+    "overlapPairsAvg": 0
+   },
+   "slide": {
+    "near": null,
+    "crowd": {
+     "n": 34,
+     "meanErr": 0.016,
+     "worstErr": 0.05
+    }
+   },
+   "cost": {
+    "pedsMs": 1.653,
+    "peopleMs": 0.884,
+    "fps": 17.227
+   },
+   "alloc": {
+    "precise": true,
+    "peds": {
+     "calls": 194,
+     "gcSkipped": 4,
+     "bytesPerCall": 177750
+    },
+    "people": {
+     "calls": 195,
+     "gcSkipped": 3,
+     "bytesPerCall": 145276
+    }
+   }
+  },
+  "everglades": {
+   "at": {
+    "x": -1607,
+    "z": -834,
+    "zone": "wilderness",
+    "district": "Big Cypress"
+   },
+   "live": {
+    "near": 0,
+    "crowd": 8
+   },
+   "census": {
+    "people": 8,
+    "areas": {
+     "rural": 8
+    },
+    "looks": {
+     "rugged": 5,
+     "redneck": 3
+    },
+    "misfits": 0,
+    "misfitList": []
+   },
+   "groups": {
+    "groups": 1,
+    "sizes": {
+     "2": 1
+    },
+    "mixedPct": 0,
+    "meanSpacing": 2.33,
+    "facingPct": 0,
+    "allTalkingPct": 0,
+    "list": [
+     "crowd 2 [rugged,redneck] sp 2.33 face 0 talk 0"
+    ]
+   },
+   "walk": {
+    "seconds": 11.7,
+    "walkersAvg": 0,
+    "walkersMax": 0,
+    "roadPct": 0,
+    "crossingPct": 0,
+    "fieldPct": 0,
+    "overlapPairsAvg": 0
+   },
+   "slide": {
+    "near": null,
+    "crowd": null
+   },
+   "cost": {
+    "pedsMs": 0.333,
+    "peopleMs": 0.949,
+    "fps": 18.552
+   },
+   "alloc": {
+    "precise": true,
+    "peds": {
+     "calls": 231,
+     "gcSkipped": 1,
+     "bytesPerCall": 32570
+    },
+    "people": {
+     "calls": 227,
+     "gcSkipped": 5,
+     "bytesPerCall": 159443
+    }
+   }
+  }
+ }
+}

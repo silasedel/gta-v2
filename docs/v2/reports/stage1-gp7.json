@@ -1,0 +1,180 @@
+{
+  "set": "gp7",
+  "when": "2026-11-17T08:50:13.858Z",
+  "runs": {
+    "default": {
+      "downtown_close": {
+        "perf": {
+          "avgMs": 61.78,
+          "p50": 51.5,
+          "calls": 685,
+          "tris": 7002833,
+          "gm": {
+            "ms": 2.6,
+            "n": 66,
+            "cars": 53
+          }
+        },
+        "extra": null
+      },
+      "downtown_graze": {
+        "perf": {
+          "avgMs": 37.7,
+          "p50": 37.8,
+          "calls": 765,
+          "tris": 8452649,
+          "gm": {
+            "ms": 1.9,
+            "n": 65,
+            "cars": 51
+          }
+        },
+        "extra": null
+      },
+      "downtown_side": {
+        "perf": {
+          "avgMs": 38.02,
+          "p50": 33.7,
+          "calls": 759,
+          "tris": 8329320,
+          "gm": {
+            "ms": 1.7,
+            "n": 65,
+            "cars": 51
+          }
+        },
+        "extra": null
+      },
+      "resid_close": {
+        "perf": {
+          "avgMs": 27.93,
+          "p50": 28.2,
+          "calls": 395,
+          "tris": 3763527,
+          "gm": {
+            "ms": 1.1,
+            "n": 33,
+            "cars": 45
+          }
+        },
+        "extra": null
+      },
+      "resid_side": {
+        "perf": {
+          "avgMs": 27.49,
+          "p50": 27.2,
+          "calls": 396,
+          "tris": 4071237,
+          "gm": {
+            "ms": 2.6,
+            "n": 33,
+            "cars": 45
+          }
+        },
+        "extra": null
+      },
+      "resid_aerial": {
+        "perf": {
+          "avgMs": 35.49,
+          "p50": 33.4,
+          "calls": 290,
+          "tris": 3834970,
+          "gm": {
+            "ms": 2,
+            "n": 37,
+            "cars": 45
+          }
+        },
+        "extra": null
+      },
+      "keys_side": {
+        "perf": {
+          "avgMs": 64.74,
+          "p50": 65.2,
+          "calls": 901,
+          "tris": 5988285,
+          "gm": {
+            "ms": 0.7,
+            "n": 22,
+            "cars": 45
+          }
+        },
+        "extra": null
+      },
+      "keys2_side": {
+        "perf": {
+          "avgMs": 31.2,
+          "p50": 30.1,
+          "calls": 834,
+          "tris": 4602888,
+          "gm": {
+            "ms": 0.7,
+            "n": 22,
+            "cars": 46
+          }
+        },
+        "extra": null
+      },
+      "keys_aerial": {
+        "perf": {
+          "avgMs": 35.9,
+          "p50": 34.8,
+          "calls": 802,
+          "tris": 4245949,
+          "gm": {
+            "ms": 0.8,
+            "n": 22,
+            "cars": 45
+          }
+        },
+        "extra": null
+      },
+      "pothole": {
+        "perf": {
+          "avgMs": 52.4,
+          "p50": 46.8,
+          "calls": 677,
+          "tris": 4746074,
+          "gm": {
+            "ms": 0.7,
+            "n": 23,
+            "cars": 45
+          }
+        },
+        "extra": "[2,-844.2,4842,0.055,0.984,1.3865331402048469]"
+      },
+      "pothole_low": {
+        "perf": {
+          "avgMs": 66.21,
+          "p50": 57.3,
+          "calls": 670,
+          "tris": 4776350,
+          "gm": {
+            "ms": 1.5,
+            "n": 23,
+            "cars": 44
+          }
+        },
+        "extra": "[2,-844.2,4842,0.055,0.984,1.3865331402048469]"
+      },
+      "pothole_rain": {
+        "perf": {
+          "avgMs": 56.9,
+          "p50": 55,
+          "calls": 639,
+          "tris": 4438823,
+          "gm": {
+            "ms": 1.8,
+            "n": 23,
+            "cars": 44
+          }
+        },
+        "extra": "[2,-844.2,4842,0.055,0.984,1.3865331402048469]"
+      }
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico",
+    "ERR [save] save failed QuotaExceededError"
+  ]
+}

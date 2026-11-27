@@ -1,0 +1,100 @@
+{
+  "set": "KEYS",
+  "when": "2026-11-17T03:57:45.387Z",
+  "shots": {
+    "air_north": {
+      "avgMs": 91.73,
+      "p95Ms": 64.3,
+      "fps": 10.9,
+      "calls": 505,
+      "tris": 1050539,
+      "pr": 1,
+      "pos": [
+        -866.4,
+        0,
+        4831.8
+      ]
+    },
+    "air_strip": {
+      "avgMs": 29.05,
+      "p95Ms": 34.3,
+      "fps": 34.4,
+      "calls": 430,
+      "tris": 777022,
+      "pr": 1,
+      "pos": [
+        -866.4,
+        0,
+        4831.8
+      ]
+    },
+    "air_sw": {
+      "avgMs": 38.73,
+      "p95Ms": 64.1,
+      "fps": 25.8,
+      "calls": 483,
+      "tris": 991391,
+      "pr": 1,
+      "pos": [
+        -866.4,
+        0,
+        4831.8
+      ]
+    },
+    "spawn": {
+      "avgMs": 67.32,
+      "p95Ms": 92.7,
+      "fps": 14.9,
+      "calls": 629,
+      "tris": 4217791,
+      "pr": 1,
+      "pos": [
+        -866.4,
+        0,
+        4831.8
+      ]
+    },
+    "nico_front": {
+      "avgMs": 46,
+      "p95Ms": 56.9,
+      "fps": 21.7,
+      "calls": 696,
+      "tris": 3461173,
+      "pr": 1,
+      "pos": [
+        -866.4,
+        0,
+        4831.8
+      ]
+    },
+    "highway": {
+      "avgMs": 37.75,
+      "p95Ms": 53.6,
+      "fps": 26.5,
+      "calls": 425,
+      "tris": 3244447,
+      "pr": 1,
+      "pos": [
+        -949.4,
+        0.1,
+        5141
+      ]
+    },
+    "lane": {
+      "avgMs": 42.51,
+      "p95Ms": 58.4,
+      "fps": 23.5,
+      "calls": 597,
+      "tris": 3785698,
+      "pr": 1,
+      "pos": [
+        -809.6,
+        0.1,
+        4803.3
+      ]
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

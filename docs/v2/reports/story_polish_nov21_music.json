@@ -1,0 +1,611 @@
+{
+ "loop": [
+  {
+   "i": 0,
+   "cue": "bales",
+   "t": 128,
+   "el": {
+    "t": 128.03,
+    "paused": false,
+    "ready": 4
+   },
+   "fading": [],
+   "log": [
+    "53993 play bales"
+   ]
+  },
+  {
+   "i": 1,
+   "cue": "bales",
+   "t": 130.05,
+   "el": {
+    "t": 130.08,
+    "paused": false,
+    "ready": 4
+   },
+   "fading": [],
+   "log": [
+    "53993 play bales"
+   ]
+  },
+  {
+   "i": 2,
+   "cue": "bales",
+   "t": 132.11,
+   "el": {
+    "t": 132.14,
+    "paused": false,
+    "ready": 4
+   },
+   "fading": [],
+   "log": [
+    "53993 play bales"
+   ]
+  },
+  {
+   "i": 3,
+   "cue": "bales",
+   "t": 134.15,
+   "el": {
+    "t": 134.19,
+    "paused": false,
+    "ready": 4
+   },
+   "fading": [],
+   "log": [
+    "53993 play bales"
+   ]
+  },
+  {
+   "i": 4,
+   "cue": "bales",
+   "t": 136.22,
+   "el": {
+    "t": 136.24,
+    "paused": false,
+    "ready": 4
+   },
+   "fading": [],
+   "log": [
+    "53993 play bales"
+   ]
+  },
+  {
+   "i": 5,
+   "cue": "bales",
+   "t": 138.3,
+   "el": {
+    "t": 138.32,
+    "paused": false,
+    "ready": 4
+   },
+   "fading": [],
+   "log": [
+    "53993 play bales"
+   ]
+  },
+  {
+   "i": 6,
+   "cue": "bales",
+   "t": 140.64,
+   "el": {
+    "t": 140.68,
+    "paused": false,
+    "ready": 4
+   },
+   "fading": [],
+   "log": [
+    "53993 play bales"
+   ]
+  },
+  {
+   "i": 7,
+   "cue": "bales",
+   "t": 142.7,
+   "el": {
+    "t": 142.72,
+    "paused": false,
+    "ready": 4
+   },
+   "fading": [],
+   "log": [
+    "53993 play bales"
+   ]
+  },
+  {
+   "i": 8,
+   "cue": "bales",
+   "t": 144.73,
+   "el": {
+    "t": 144.76,
+    "paused": false,
+    "ready": 4
+   },
+   "fading": [],
+   "log": [
+    "53993 play bales"
+   ]
+  },
+  {
+   "i": 9,
+   "cue": "bales",
+   "t": 146.79,
+   "el": {
+    "t": 146.81,
+    "paused": false,
+    "ready": 4
+   },
+   "fading": [],
+   "log": [
+    "53993 play bales"
+   ]
+  },
+  {
+   "i": 10,
+   "cue": "bales",
+   "t": 1.01,
+   "el": {
+    "t": 1.03,
+    "paused": false,
+    "ready": 4
+   },
+   "fading": [
+    "bales"
+   ],
+   "log": [
+    "53993 play bales",
+    "78343 play bales"
+   ]
+  },
+  {
+   "i": 11,
+   "cue": "bales",
+   "t": 3.05,
+   "el": {
+    "t": 3.07,
+    "paused": false,
+    "ready": 4
+   },
+   "fading": [
+    "bales"
+   ],
+   "log": [
+    "53993 play bales",
+    "78343 play bales"
+   ]
+  },
+  {
+   "i": 12,
+   "cue": "bales",
+   "t": 5.1,
+   "el": {
+    "t": 5.14,
+    "paused": false,
+    "ready": 4
+   },
+   "fading": [],
+   "log": [
+    "53993 play bales",
+    "78343 play bales"
+   ]
+  },
+  {
+   "i": 13,
+   "cue": "bales",
+   "t": 7.15,
+   "el": {
+    "t": 7.18,
+    "paused": false,
+    "ready": 4
+   },
+   "fading": [],
+   "log": [
+    "53993 play bales",
+    "78343 play bales"
+   ]
+  },
+  {
+   "i": 14,
+   "cue": "bales",
+   "t": 9.21,
+   "el": {
+    "t": 9.27,
+    "paused": false,
+    "ready": 4
+   },
+   "fading": [],
+   "log": [
+    "53993 play bales",
+    "78343 play bales"
+   ]
+  },
+  {
+   "i": 15,
+   "cue": "bales",
+   "t": 11.29,
+   "el": {
+    "t": 11.33,
+    "paused": false,
+    "ready": 4
+   },
+   "fading": [],
+   "log": [
+    "53993 play bales",
+    "78343 play bales"
+   ]
+  },
+  {
+   "i": 16,
+   "cue": "bales",
+   "t": 13.4,
+   "el": {
+    "t": 13.43,
+    "paused": false,
+    "ready": 4
+   },
+   "fading": [],
+   "log": [
+    "53993 play bales",
+    "78343 play bales"
+   ]
+  },
+  {
+   "i": 17,
+   "cue": "bales",
+   "t": 15.45,
+   "el": {
+    "t": 15.48,
+    "paused": false,
+    "ready": 4
+   },
+   "fading": [],
+   "log": [
+    "53993 play bales",
+    "78343 play bales"
+   ]
+  }
+ ],
+ "retry": {
+  "intro2.robbery#aim": {
+   "reached": true,
+   "clicked": true,
+   "before": "robbery",
+   "after": [
+    {
+     "cue": "robbery",
+     "t": 0,
+     "step": "aim",
+     "cs": null
+    },
+    {
+     "cue": "robbery",
+     "t": 1.57,
+     "step": "aim",
+     "cs": null
+    },
+    {
+     "cue": "robbery",
+     "t": 3.17,
+     "step": "aim",
+     "cs": null
+    },
+    {
+     "cue": "robbery",
+     "t": 4.76,
+     "step": "aim",
+     "cs": null
+    },
+    {
+     "cue": "robbery",
+     "t": 6.33,
+     "step": "aim",
+     "cs": null
+    },
+    {
+     "cue": "robbery",
+     "t": 7.9,
+     "step": "aim",
+     "cs": null
+    },
+    {
+     "cue": "robbery",
+     "t": 9.45,
+     "step": "aim",
+     "cs": null
+    },
+    {
+     "cue": "robbery",
+     "t": 11.05,
+     "step": "aim",
+     "cs": null
+    },
+    {
+     "cue": "robbery",
+     "t": 12.65,
+     "step": "aim",
+     "cs": null
+    },
+    {
+     "cue": "robbery",
+     "t": 14.23,
+     "step": "aim",
+     "cs": null
+    }
+   ],
+   "ok": true
+  },
+  "intro2.escape#roofs": {
+   "reached": true,
+   "clicked": true,
+   "before": "chase",
+   "after": [
+    {
+     "cue": "chase",
+     "t": 0.06,
+     "step": "roofs",
+     "cs": null
+    },
+    {
+     "cue": "chase",
+     "t": 1.72,
+     "step": "roofs",
+     "cs": null
+    },
+    {
+     "cue": "chase",
+     "t": 3.33,
+     "step": "roofs",
+     "cs": null
+    },
+    {
+     "cue": "chase",
+     "t": 4.9,
+     "step": "roofs",
+     "cs": null
+    },
+    {
+     "cue": "chase",
+     "t": 6.46,
+     "step": "roofs",
+     "cs": null
+    },
+    {
+     "cue": "chase",
+     "t": 8.03,
+     "step": "roofs",
+     "cs": null
+    },
+    {
+     "cue": "chase",
+     "t": 9.61,
+     "step": "roofs",
+     "cs": null
+    },
+    {
+     "cue": "chase",
+     "t": 11.18,
+     "step": "roofs",
+     "cs": null
+    },
+    {
+     "cue": "chase",
+     "t": 12.77,
+     "step": "roofs",
+     "cs": null
+    },
+    {
+     "cue": "chase",
+     "t": 14.36,
+     "step": "roofs",
+     "cs": null
+    }
+   ],
+   "ok": true
+  },
+  "intro2.swamp#approach": {
+   "reached": true,
+   "clicked": true,
+   "before": "swamp",
+   "after": [
+    {
+     "cue": "swamp",
+     "t": 0.71,
+     "step": "approach",
+     "cs": null
+    },
+    {
+     "cue": "swamp",
+     "t": 2.26,
+     "step": "approach",
+     "cs": null
+    },
+    {
+     "cue": "swamp",
+     "t": 3.79,
+     "step": "approach",
+     "cs": null
+    },
+    {
+     "cue": "swamp",
+     "t": 5.3,
+     "step": "approach",
+     "cs": null
+    },
+    {
+     "cue": "swamp",
+     "t": 6.83,
+     "step": "approach",
+     "cs": null
+    },
+    {
+     "cue": "swamp",
+     "t": 8.33,
+     "step": "approach",
+     "cs": null
+    },
+    {
+     "cue": "swamp",
+     "t": 9.83,
+     "step": "approach",
+     "cs": null
+    },
+    {
+     "cue": "swamp",
+     "t": 11.34,
+     "step": "approach",
+     "cs": null
+    },
+    {
+     "cue": "swamp",
+     "t": 12.85,
+     "step": "approach",
+     "cs": null
+    },
+    {
+     "cue": "swamp",
+     "t": 14.4,
+     "step": "approach",
+     "cs": null
+    }
+   ],
+   "ok": true
+  },
+  "intro2.swamp#escape": {
+   "reached": true,
+   "clicked": true,
+   "before": "rescue",
+   "after": [
+    {
+     "cue": "rescue",
+     "t": 0.73,
+     "step": "escape",
+     "cs": null
+    },
+    {
+     "cue": "rescue",
+     "t": 2.23,
+     "step": "escape",
+     "cs": null
+    },
+    {
+     "cue": "rescue",
+     "t": 3.74,
+     "step": "escape",
+     "cs": null
+    },
+    {
+     "cue": "rescue",
+     "t": 5.29,
+     "step": "escape",
+     "cs": null
+    },
+    {
+     "cue": "rescue",
+     "t": 6.81,
+     "step": "escape",
+     "cs": null
+    },
+    {
+     "cue": "rescue",
+     "t": 8.35,
+     "step": "escape",
+     "cs": null
+    },
+    {
+     "cue": "rescue",
+     "t": 9.87,
+     "step": "escape",
+     "cs": null
+    },
+    {
+     "cue": "rescue",
+     "t": 11.38,
+     "step": "escape",
+     "cs": null
+    },
+    {
+     "cue": "rescue",
+     "t": 12.94,
+     "step": "escape",
+     "cs": null
+    },
+    {
+     "cue": "rescue",
+     "t": 14.47,
+     "step": "escape",
+     "cs": null
+    }
+   ],
+   "ok": true
+  },
+  "intro2.seaplane#fly": {
+   "reached": true,
+   "clicked": true,
+   "before": "flight",
+   "after": [
+    {
+     "cue": "flight",
+     "t": 0.96,
+     "step": "fly",
+     "cs": null
+    },
+    {
+     "cue": "flight",
+     "t": 2.46,
+     "step": "fly",
+     "cs": null
+    },
+    {
+     "cue": "flight",
+     "t": 3.96,
+     "step": "fly",
+     "cs": null
+    },
+    {
+     "cue": "flight",
+     "t": 5.49,
+     "step": "fly",
+     "cs": null
+    },
+    {
+     "cue": "flight",
+     "t": 6.99,
+     "step": "fly",
+     "cs": null
+    },
+    {
+     "cue": "flight",
+     "t": 8.5,
+     "step": "fly",
+     "cs": null
+    },
+    {
+     "cue": "flight",
+     "t": 10.01,
+     "step": "fly",
+     "cs": null
+    },
+    {
+     "cue": "flight",
+     "t": 11.53,
+     "step": "fly",
+     "cs": null
+    },
+    {
+     "cue": "flight",
+     "t": 13.03,
+     "step": "fly",
+     "cs": null
+    },
+    {
+     "cue": "flight",
+     "t": 14.53,
+     "step": "fly",
+     "cs": null
+    }
+   ],
+   "ok": true
+  }
+ },
+ "errors": []
+}

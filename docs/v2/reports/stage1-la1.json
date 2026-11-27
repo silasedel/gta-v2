@@ -1,0 +1,39 @@
+{
+  "set": "la1",
+  "when": "2026-11-17T07:19:54.211Z",
+  "runs": {
+    "default": {
+      "keysB": {
+        "perf": {
+          "avgMs": 17,
+          "p50": 17,
+          "calls": 231,
+          "tris": 2520434,
+          "gm": {
+            "ms": 0.1,
+            "n": 13,
+            "cars": 28
+          }
+        },
+        "extra": "{\"pts\":3721,\"mats\":{\"terrain@terrain\":406,\"MeshStandardMaterial\":360,\"PortSolanaOcean@ocean\":309,\"MeshStandardMaterial@seabed\":6858,\"roadDecals\":10},\"pairs\":{\"MeshStandardMaterial | terrain@terrain\":329,\"PortSolanaOcean@ocean | terrain@terrain\":45},\"samples\":{\"MeshStandardMaterial | terrain@terrain\":[[-881,5227,-0.02,-0.05],[-881,5227,-0.02,-0.05],[-879.5,5227,-0.02,-0.05],[-878,5227,-0.02,-0.05]],\"PortSolanaOcean@ocean | terrain@terrain\":[[-855.5,5227,-0.111,-0.12],[-855.5,5228.5,-0.12,-0.136],[-855.5,5228.5,-0.12,-0.136],[-855.5,5230,-0.12,-0.141]]}}"
+      },
+      "keysC": {
+        "perf": {
+          "avgMs": 29.82,
+          "p50": 29.8,
+          "calls": 586,
+          "tris": 3342918,
+          "gm": {
+            "ms": 0.6,
+            "n": 15,
+            "cars": 32
+          }
+        },
+        "extra": "{\"pts\":3721,\"mats\":{\"terrain@terrain\":3662,\"terrain-lod@terrain-lod\":7863,\"MeshStandardMaterial\":5430,\"PortSolanaOcean@ocean\":3602,\"roadDecals\":57,\"pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:spawn:1:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1\":59,\"pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:spawn:2:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1\":44,\"pbr:concrete_wall_008:1.4:0:0:0:::2.25:1@houses:spawn:1:pbr:concrete_wall_008:1.4:0:0:0:::2.25:1\":46,\"pbr:concrete_wall_008:1.4:0:0:0:::2.25:1@houses:spawn:2:pbr:concrete_wall_008:1.4:0:0:0:::2.25:1\":46,\"dressing-props@dressing-spawn-street\":80,\"MeshPhysicalMaterial\":35,\"dressing-props@dressing-breakables\":2,\"wood@houses:spawn:1:wood\":36,\"wood@houses:spawn:2:wood\":33,\"MeshBasicMaterial\":5,\"paint:a:0.22:0.72:1:0@houses:spawn:1:paint:a:0.22:0.72:1:0\":4,\"paint:a:0.22:0.72:1:0@houses:spawn:2:paint:a:0.22:0.72:1:0\":2,\"fin:plastic@houses:spawn:1:fin:plastic\":2,\"fin:metalPaint@houses:spawn:1:fin:metalPaint\":1},\"pairs\":{\"terrain-lod@terrain-lod | terrain@terrain\":7969,\"MeshStandardMaterial | terrain@terrain\":3661,\"MeshStandardMaterial | terrain-lod@terrain-lod\":7782,\"PortSolanaOcean@ocean | terrain-lod@terrain-lod\":102,\"pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:spawn:1:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1 | pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:spawn:2:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1\":44,\"pbr:concrete_wall_008:1.4:0:0:0:::2.25:1@houses:spawn:1:pbr:concrete_wall_008:1.4:0:0:0:::2.25:1 | pbr:concrete_wall_008:1.4:0:0:0:::2.25:1@houses:spawn:2:pbr:concrete_wall_008:1.4:0:0:0:::2.25:1\":46,\"MeshPhysicalMaterial | MeshStandardMaterial\":20,\"wood@houses:spawn:1:wood | wood@houses:spawn:2:wood\":33,\"paint:a:0.22:0.72:1:0@houses:spawn:1:paint:a:0.22:0.72:1:0 | paint:a:0.22:0.72:1:0@houses:spawn:2:paint:a:0.22:0.72:1:0\":1,\"MeshStandardMaterial | dressing-props@dressing-spawn-street\":4},\"samples\":{\"terrain-lod@terrain-lod | terrain@terrain\":[[-865,4815,-0.02,-0.02],[-865,4815,-0.02,-0.02],[-863.5,4815,-0.02,-0.027],[-862,4815,-0.02,-0.02]],\"MeshStandardMaterial | terrain@terrain\":[[-865,4815,-0.02,-0.05],[-862,4815,-0.02,-0.05],[-860.5,4815,-0.02,-0.05],[-859,4815,-0.02,-0.05]],\"MeshStandardMaterial | terrain-lod@terrain-lod\":[[-865,4815,-0.02,-0.05],[-865,4815,-0.02,-0.05],[-862,4815,-0.02,-0.05],[-860.5,4815,-0.02,-0.05]],\"PortSolanaOcean@ocean | terrain-lod@terrain-lod\":[[-865,4815,-0.12,-0.137],[-863.5,4815,-0.12,-0.137],[-862,4815,-0.12,-0.137],[-860.5,4815,-0.12,-0.137]],\"pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:spawn:1:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1 | pbr:concrete_wall_008:1.6:0:0:0:::2.3:1@houses:spawn:2:pbr:concrete_wall_008:1.6:0:0:0:::2.3:1\":[[-790,4815,0.27,0.27],[-782.5,4864.5,0.5,0.5],[-781,4864.5,0.5,0.5],[-779.5,4864.5,0.5,0.5]],\"pbr:concrete_wall_008:1.4:0:0:0:::2.25:1@houses:spawn:1:pbr:concrete_wall_008:1.4:0:0:0:::2.25:1 | pbr:concrete_wall_008:1.4:0:0:0:::2.25:1@houses:spawn:2:pbr:concrete_wall_008:1.4:0:0:0:::2.25:1\":[[-788.5,4815,0.25,0.25],[-787,4815,0.25,0.25],[-785.5,4815,0.25,0.25],[-784,4815,0.25,0.25]],\"MeshPhysicalMaterial | MeshStandardMaterial\":[[-839.5,4825.5,1.367,1.337],[-839.5,4825.5,1.367,1.336],[-839.5,4825.5,1.366,1.337],[-839.5,4825.5,1.366,1.336]],\"wood@houses:spawn:1:wood | wood@houses:spawn:2:wood\":[[-790,4839,2.933,2.933],[-788.5,4839,2.933,2.933],[-790,4840.5,2.933,2.933],[-788.5,4840.5,2.933,2.933]],\"paint:a:0.22:0.72:1:0@houses:spawn:1:paint:a:0.22:0.72:1:0 | paint:a:0.22:0.72:1:0@houses:spawn:2:paint:a:0.22:0.72:1:0\":[[-781,4849.5,2.583,2.583]],\"MeshStandardMaterial | dressing-props@dressing-spawn-street\":[[-860.5,4890,0.05,0.05],[-860.5,4890,0.05,0.05],[-859,4891.5,0.05,0.05],[-859,4891.5,0.05,0.05]]}}"
+      }
+    }
+  },
+  "errors": [
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+ "when": "2026-11-22T00:23:41.345Z",
+ "args": {
+  "tag": "qa22a",
+  "max": "700"
+ },
+ "missions": {
+  "story3.necklace": {
+   "steps": [
+    "enter",
+    "greet",
+    "counter",
+    "pick",
+    "wrap",
+    "leave",
+    "mari",
+    "give"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "emerald",
+    "solid"
+   ],
+   "start": 88379,
+   "seconds": 65,
+   "errors": []
+  },
+  "story3.flowers": {
+   "steps": [
+    "stand",
+    "greet",
+    "pick",
+    "wrap",
+    "mari",
+    "give"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [
+    "white"
+   ],
+   "start": 156971,
+   "seconds": 33,
+   "errors": []
+  },
+  "story3.casino": {
+   "steps": [
+    "brief",
+    "enter",
+    "case",
+    "empty",
+    "staff",
+    "vault",
+    "fill",
+    "filling",
+    "dock",
+    "car",
+    "lose",
+    "lockup",
+    "end"
+   ],
+   "passed": true,
+   "fails": 0,
+   "choices": [],
+   "start": 192674,
+   "seconds": 149,
+   "errors": []
+  }
+ },
+ "fails": [],
+ "errors": [],
+ "shots": [],
+ "ok": true,
+ "forced": [],
+ "seconds": 342
+}

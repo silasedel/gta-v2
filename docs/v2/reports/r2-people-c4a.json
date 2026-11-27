@@ -1,0 +1,44 @@
+{
+ "set": "c4a",
+ "cars": {
+  "coupe4": {
+   "r": {
+    "key": "coupe4",
+    "seats": 5,
+    "who": []
+   },
+   "fit": [
+    {
+     "seat": "driver",
+     "crownToRoof": 0,
+     "hipErr": 0.083,
+     "lhand": [
+      0.59,
+      1.02,
+      0.05
+     ],
+     "rhand": [
+      0.16,
+      1.02,
+      0.04
+     ],
+     "feetY": [
+      0.35,
+      0.35
+     ],
+     "heelY": 0.27,
+     "recl": 26,
+     "sink": 0.12,
+     "chin": 14,
+     "wheel": [
+      0.37,
+      0.9,
+      0.22
+     ]
+    }
+   ]
+  }
+ },
+ "warn": "0",
+ "errors": []
+}

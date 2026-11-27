@@ -1,0 +1,87 @@
+{
+ "set": "after",
+ "when": "2026-11-17T03:48:07.774Z",
+ "junctions": {
+  "skewed": {
+   "node": 667,
+   "x": 15.5,
+   "z": -1343.1000000000001,
+   "zone": "business",
+   "dist": "Edgewater",
+   "kinds": "primary,secondary,secondary",
+   "views": {
+    "top": {
+     "avgMs": 19.55,
+     "med": 18.1,
+     "calls": 212,
+     "tris": 2757988,
+     "nearTiles": 9,
+     "meshesPerTile": 8.4
+    },
+    "drive": {
+     "avgMs": 36.37,
+     "med": 36.7,
+     "calls": 747,
+     "tris": 4604321,
+     "nearTiles": 12,
+     "meshesPerTile": 7.3
+    }
+   }
+  },
+  "urbanT": {
+   "node": 146,
+   "x": -5514.6,
+   "z": -3967.4,
+   "zone": "commercial",
+   "dist": "Fort Myers",
+   "kinds": "primary,tertiary,tertiary",
+   "views": {
+    "top": {
+     "avgMs": 23.54,
+     "med": 22.3,
+     "calls": 285,
+     "tris": 3124100,
+     "nearTiles": 10,
+     "meshesPerTile": 7.4
+    },
+    "drive": {
+     "avgMs": 31.36,
+     "med": 31.8,
+     "calls": 521,
+     "tris": 3401296,
+     "nearTiles": 10,
+     "meshesPerTile": 7.4
+    }
+   }
+  },
+  "resT": {
+   "node": 5,
+   "x": -2057,
+   "z": -6347.700000000001,
+   "zone": "residential",
+   "dist": "Okeechobee",
+   "kinds": "tertiary,tertiary,tertiary",
+   "views": {
+    "top": {
+     "avgMs": 39.58,
+     "med": 38.7,
+     "calls": 422,
+     "tris": 3390910,
+     "nearTiles": 9,
+     "meshesPerTile": 6.6
+    },
+    "drive": {
+     "avgMs": 33.98,
+     "med": 34.6,
+     "calls": 728,
+     "tris": 4337812,
+     "nearTiles": 10,
+     "meshesPerTile": 6
+    }
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

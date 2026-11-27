@@ -1,0 +1,202 @@
+{
+  "title": "Southline trailer, rough cut v1",
+  "fps": 30,
+  "music": {
+    "file": "Models/_Inbox/audio/music_nov21/src/epic_golden_bloom.mp3",
+    "track": "Ride of the Golden Bloom, Dian Shuai (Epidemic Sound, licensed by the owner)",
+    "game_cue": "public/assets/audio/music/score/epic_golden_bloom.ogg (the game's 0-41 s cut of the same track)",
+    "segments": [
+      {
+        "in": 59,
+        "out": 110.4,
+        "note": "quiet build, the hit at 68.3 s, the climax to 110.4 s"
+      },
+      {
+        "in": 153.72,
+        "out": 163.07,
+        "note": "the track's own ending: last hit at 154.8 s, ring-out"
+      }
+    ],
+    "crossfade": 0.12,
+    "fadeOut": 1.5,
+    "beat": 0.843,
+    "bpm_note": "71.2 BPM (beats.py on 48-112 s); the cut keeps this pulse even when a shorter region reads as double time"
+  },
+  "slots": [
+    {
+      "beats": 4,
+      "gap": "ai",
+      "label": "AI SHOT 1: COLD OPEN",
+      "id": "gap_ai_open",
+      "start": 0,
+      "end": 3.31,
+      "frames": 99
+    },
+    {
+      "beats": 4,
+      "shot": "skyline_sunrise",
+      "in": 0.3,
+      "start": 3.31,
+      "end": 6.68,
+      "frames": 101
+    },
+    {
+      "beats": 3,
+      "shot": "prison_corridor",
+      "in": 0.3,
+      "start": 6.68,
+      "end": 9.21,
+      "frames": 76
+    },
+    {
+      "beats": 4,
+      "shot": "keys_bridge_drive",
+      "in": 0.2,
+      "note": "the drop lands on this cut",
+      "start": 9.21,
+      "end": 12.59,
+      "frames": 102
+    },
+    {
+      "beats": 3,
+      "shot": "meet_nico_close",
+      "in": 0.3,
+      "start": 12.59,
+      "end": 15.12,
+      "frames": 76
+    },
+    {
+      "beats": 3,
+      "shot": "meet_mari_close",
+      "in": 0.3,
+      "start": 15.12,
+      "end": 17.65,
+      "frames": 76
+    },
+    {
+      "beats": 4,
+      "shot": "everglades_airboat_tower",
+      "in": 1,
+      "zoom": 1.3,
+      "cx": 1,
+      "cy": 0.2,
+      "start": 17.65,
+      "end": 21.03,
+      "frames": 101
+    },
+    {
+      "beats": 3,
+      "shot": "seaplane_takeoff",
+      "in": 1,
+      "start": 21.03,
+      "end": 23.56,
+      "frames": 76
+    },
+    {
+      "beats": 3,
+      "shot": "beach_swim",
+      "in": 0.8,
+      "start": 23.56,
+      "end": 26.09,
+      "frames": 76
+    },
+    {
+      "beats": 3,
+      "shot": "yacht_party_b",
+      "in": 1.62,
+      "speed": 0.93,
+      "start": 26.09,
+      "end": 28.62,
+      "frames": 76
+    },
+    {
+      "beats": 3,
+      "shot": "casino_tower_night",
+      "in": 0.5,
+      "start": 28.62,
+      "end": 31.16,
+      "frames": 76
+    },
+    {
+      "beats": 3,
+      "shot": "downtown_night_street",
+      "in": 0.5,
+      "start": 31.16,
+      "end": 33.69,
+      "frames": 76
+    },
+    {
+      "beats": 3,
+      "shot": "subway_ride",
+      "in": 0.5,
+      "start": 33.69,
+      "end": 36.22,
+      "frames": 76
+    },
+    {
+      "beats": 3,
+      "gap": "ai",
+      "label": "AI SHOT 2: THE PLAN",
+      "id": "gap_ai_plan",
+      "start": 36.22,
+      "end": 38.75,
+      "frames": 76
+    },
+    {
+      "beats": 3,
+      "shot": "robbery_neon",
+      "in": 0.3,
+      "start": 38.75,
+      "end": 41.28,
+      "frames": 75
+    },
+    {
+      "beats": 3,
+      "shot": "arrest_a",
+      "in": 1,
+      "start": 41.28,
+      "end": 43.81,
+      "frames": 76
+    },
+    {
+      "beats": 3,
+      "shot": "police_chase_night",
+      "in": 0.5,
+      "start": 43.81,
+      "end": 46.35,
+      "frames": 76
+    },
+    {
+      "beats": 3,
+      "shot": "swamp_fight",
+      "in": 1,
+      "start": 46.35,
+      "end": 48.88,
+      "frames": 76
+    },
+    {
+      "beats": 3,
+      "shot": "military_convoy",
+      "in": 1,
+      "start": 48.88,
+      "end": 51.41,
+      "frames": 76
+    },
+    {
+      "toEnd": true,
+      "beats": 0,
+      "gap": "title",
+      "label": "END CARD: SOUTHLINE / COMING SOON",
+      "id": "gap_end_card",
+      "start": 51.41,
+      "end": 60.63,
+      "frames": 277
+    }
+  ],
+  "resolved": {
+    "beat": 0.844,
+    "duration": 60.63,
+    "fps": 30,
+    "made": "2026-11-21T23:25:26.854Z"
+  }
+}

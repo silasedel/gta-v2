@@ -163,6 +163,11 @@
    "name": "Far LOD under 150k triangles",
    "state": "todo",
    "evidence": "not done; now about 1.25M in all (ext 452k, int 238k, detail 509k, dyn 48k); int / detail / dyn already hide past 70 / 110 m"
+  },
+  {
+   "name": "Front-door view toward the street like docs/v2/plan/nico_house/front_door_south_view_TARGET.webp (Nov 19): paved road across the front, packed gravel drive with ruts to the road, lawn, white picket fence with flowers and palms, truck / ute / neighbor pickup, roll-off at the road corner, boats on the user's trailer model, poles and wires, green bungalow across",
+   "state": "verified",
+   "evidence": "docs/v2/shots/house_front_nov19/f*_sheet.jpg (tools/v2/keys/frontdoor/shot.mjs); collider audit f9_probe.json: nothing solid on the road or the drive"
   }
  ]
 }

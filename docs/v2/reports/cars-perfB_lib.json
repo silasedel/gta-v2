@@ -1,0 +1,694 @@
+{
+ "set": "perfB_lib",
+ "when": "2026-11-17T10:03:51.467Z",
+ "spots": {
+  "perf_downtown": {
+   "perf": {
+    "avgMs": 42.1,
+    "p95Ms": 47.9,
+    "calls": 953,
+    "tris": 8802648
+   },
+   "fleet": {
+    "keys": 48,
+    "loaded": 49,
+    "failed": 0,
+    "ms": 31989
+   },
+   "cars": [
+    {
+     "up": 1,
+     "key": "truck2",
+     "glb": true,
+     "cls": "pickup",
+     "d": 76,
+     "ai": false,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": true
+    },
+    {
+     "up": 1,
+     "key": "suv12",
+     "glb": true,
+     "cls": "pickup",
+     "d": 106,
+     "ai": false,
+     "ghost": false,
+     "frozen": true,
+     "lod": 2,
+     "wheelErr": [
+      -0.001,
+      -0.001,
+      -0.001,
+      -0.001
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "suv12",
+     "glb": true,
+     "cls": "pickup",
+     "d": 79,
+     "ai": false,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": true
+    },
+    {
+     "up": 1,
+     "key": "sedan7",
+     "glb": true,
+     "cls": "sedan",
+     "d": 100,
+     "ai": false,
+     "ghost": false,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": true
+    },
+    {
+     "up": 0.99,
+     "key": "truck2",
+     "glb": true,
+     "cls": "pickup",
+     "d": 82,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0.07,
+      0.129,
+      -0.329,
+      -0.266
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "sedan1",
+     "glb": true,
+     "cls": "sedan",
+     "d": 100,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "hatch1",
+     "glb": true,
+     "cls": "compact",
+     "d": 99,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      -0.055,
+      -0.052,
+      -0.05,
+      -0.049
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "suv13",
+     "glb": true,
+     "cls": "compact",
+     "d": 111,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      0.191,
+      0.191,
+      0.181,
+      0.181
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "sedan7",
+     "glb": true,
+     "cls": "sedan",
+     "d": 119,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      -0.075,
+      -0.075,
+      -0.05,
+      -0.05
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "hatch1",
+     "glb": true,
+     "cls": "compact",
+     "d": 47,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "truck8",
+     "glb": true,
+     "cls": "truck",
+     "d": 69,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "suv8",
+     "glb": true,
+     "cls": "compact",
+     "d": 85,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "truck5",
+     "glb": true,
+     "cls": "truck",
+     "d": 103,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      -0.065,
+      -0.065,
+      -0.058,
+      -0.058
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "suv12",
+     "glb": true,
+     "cls": "pickup",
+     "d": 113,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      0.066,
+      0.066,
+      0.076,
+      0.076
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "van4",
+     "glb": true,
+     "cls": "ambulance",
+     "d": 101,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      -0.059,
+      -0.047,
+      -0.056,
+      -0.041
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "suv15",
+     "glb": true,
+     "cls": "suv",
+     "d": 105,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      0.298,
+      0.298,
+      0.337,
+      0.337
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "taxi1",
+     "glb": true,
+     "cls": "taxi",
+     "d": 113,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      0.07,
+      0.07,
+      0.094,
+      0.095
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "taxi1",
+     "glb": true,
+     "cls": "taxi",
+     "d": 106,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      -0.038,
+      -0.039,
+      -0.082,
+      -0.082
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "suv8",
+     "glb": true,
+     "cls": "compact",
+     "d": 64,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0.001,
+      0
+     ],
+     "sleeping": false
+    }
+   ],
+   "wheel": {
+    "worstAbs": 0.329,
+    "meanAbs": 0.022,
+    "n": 36
+   },
+   "counts": {
+    "truck2": 2,
+    "suv12": 3,
+    "sedan7": 2,
+    "sedan1": 1,
+    "hatch1": 2,
+    "suv13": 1,
+    "truck8": 1,
+    "suv8": 2,
+    "truck5": 1,
+    "van4": 1,
+    "suv15": 1,
+    "taxi1": 2
+   },
+   "tilted": [],
+   "glbShare": 1
+  },
+  "perf_brickell": {
+   "perf": {
+    "avgMs": 33.13,
+    "p95Ms": 43.8,
+    "calls": 578,
+    "tris": 5866186
+   },
+   "fleet": {
+    "keys": 48,
+    "loaded": 49,
+    "failed": 0,
+    "ms": 31989
+   },
+   "cars": [
+    {
+     "up": 1,
+     "key": "truck2",
+     "glb": true,
+     "cls": "pickup",
+     "d": 95,
+     "ai": false,
+     "ghost": false,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": true
+    },
+    {
+     "up": 1,
+     "key": "truck2",
+     "glb": true,
+     "cls": "pickup",
+     "d": 85,
+     "ai": false,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": true
+    },
+    {
+     "up": 1,
+     "key": "suv12",
+     "glb": true,
+     "cls": "pickup",
+     "d": 114,
+     "ai": false,
+     "ghost": false,
+     "frozen": true,
+     "lod": 2,
+     "wheelErr": [
+      -0.001,
+      -0.001,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "sedan1",
+     "glb": true,
+     "cls": "sedan",
+     "d": 110,
+     "ai": false,
+     "ghost": false,
+     "frozen": true,
+     "lod": 2,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "suv6",
+     "glb": true,
+     "cls": "suv",
+     "d": 112,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      -0.08,
+      -0.08,
+      -0.046,
+      -0.046
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "suv13",
+     "glb": true,
+     "cls": "compact",
+     "d": 60,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "sedan7",
+     "glb": true,
+     "cls": "sedan",
+     "d": 30,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "suv8",
+     "glb": true,
+     "cls": "compact",
+     "d": 97,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "suv12",
+     "glb": true,
+     "cls": "pickup",
+     "d": 118,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      -0.085,
+      -0.084,
+      -0.048,
+      -0.046
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "van4",
+     "glb": true,
+     "cls": "ambulance",
+     "d": 47,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 0,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "suv15",
+     "glb": true,
+     "cls": "suv",
+     "d": 62,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "taxi1",
+     "glb": true,
+     "cls": "taxi",
+     "d": 50,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "conv1",
+     "glb": true,
+     "cls": "muscle",
+     "d": 102,
+     "ai": true,
+     "ghost": true,
+     "frozen": false,
+     "lod": 2,
+     "wheelErr": [
+      -0.074,
+      -0.074,
+      -0.055,
+      -0.054
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "sedan10",
+     "glb": true,
+     "cls": "sedan",
+     "d": 88,
+     "ai": true,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": false
+    },
+    {
+     "up": 1,
+     "key": "suv7",
+     "glb": true,
+     "cls": "suv",
+     "d": 75,
+     "ai": false,
+     "ghost": false,
+     "frozen": false,
+     "lod": 1,
+     "wheelErr": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "sleeping": true
+    }
+   ],
+   "wheel": {
+    "worstAbs": 0,
+    "meanAbs": 0,
+    "n": 40
+   },
+   "counts": {
+    "truck2": 2,
+    "suv12": 2,
+    "sedan1": 1,
+    "suv6": 1,
+    "suv13": 1,
+    "sedan7": 1,
+    "suv8": 1,
+    "van4": 1,
+    "suv15": 1,
+    "taxi1": 1,
+    "conv1": 1,
+    "sedan10": 1,
+    "suv7": 1
+   },
+   "tilted": [],
+   "glbShare": 1
+  }
+ },
+ "errors": []
+}

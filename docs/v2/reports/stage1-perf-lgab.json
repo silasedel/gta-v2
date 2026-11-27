@@ -1,0 +1,81 @@
+{
+ "set": "lgab",
+ "when": "2026-11-17T05:22:22.040Z",
+ "places": {
+  "spawn": {
+   "after": "{\"off\":[[132.78,64.9,21.4],[65.25,33.7,17.3],[54.5,55.7,18.3]],\"on\":[[30.7,30.1,16.3],[21.36,35.7,19],[17.82,38.7,19.8]]}",
+   "base": {
+    "med": 36.3,
+    "p95": 42.5,
+    "avg": 36.94,
+    "renderMs": 19.1,
+    "shadowMs": 1.05,
+    "gpuMs": 21.05,
+    "work": 36.17,
+    "calls": 743,
+    "progSw": 209,
+    "sys": {
+     "render": 19.53,
+     "world.step": 4.24,
+     "fixed:vehiclesFixed": 1.97,
+     "peds": 1.87,
+     "upd:anon#13": 0.87,
+     "audio": 0.81,
+     "upd:anon#1": 0.56,
+     "fixed:playerFixed": 0.44,
+     "upd:update": 0.41,
+     "upd:unstuckTick": 0.39,
+     "hud": 0.35,
+     "fixed:boatsFixed": 0.25,
+     "upd:anon#27": 0.25
+    },
+    "q": "high",
+    "tris": 4064295,
+    "pending": 0
+   }
+  },
+  "downtown": {
+   "after": "{\"off\":[[36.81,49.6,16],[39.03,52.3,21.7],[46.22,43.8,18.8]],\"on\":[[35.32,37.7,18],[20.03,62.3,21.6],[40.52,43.1,20.1]]}",
+   "base": {
+    "med": 49.1,
+    "p95": 62.1,
+    "avg": 48.48,
+    "renderMs": 21.1,
+    "shadowMs": 1.09,
+    "gpuMs": 14.53,
+    "work": 45.76,
+    "calls": 608,
+    "progSw": 212,
+    "sys": {
+     "render": 22.05,
+     "world.step": 6.84,
+     "fixed:vehiclesFixed": 2.18,
+     "peds": 1.99,
+     "audio": 1.19,
+     "interiors": 1.09,
+     "upd:update": 1.04,
+     "hud": 0.91,
+     "upd:anon#13": 0.86,
+     "fixed:playerFixed": 0.68,
+     "upd:anon#1": 0.68,
+     "upd:unstuckTick": 0.59,
+     "fixed:boatsFixed": 0.31,
+     "gameplay": 0.28
+    },
+    "q": "high",
+    "tris": 4758177,
+    "pending": 0
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico",
+  "ERR THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\n\nMaterial Name: terrain\nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1724: '?:' : ternary operator is not allowed for structures in ESSL 1.0 and webgl\nERROR: 0:1725: '?:' : ternary operator is not allowed for structures in ESSL 1.0 and webgl\nERROR: 0:1725: '?:' : ternary operator is not allowed for structures in ESSL 1.0 and webgl\n\n  1719:       bool gWantN = gdC < 260.0;\n  1",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: terrain\nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1724: '?:' : ternary operator is not allowed for structures in ESSL 1.0 and webgl\nERROR: 0:1725: '?:' : ternary operator is not allowed for structures in ESSL 1.0 and webgl\nERROR: 0:1725: '?:' : ternary operator is not allowed for structures in ESSL 1.0 and webgl\n\n  1719:       bool gWantN = gdC < 260.0;\n",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: terrain\nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1725: '?:' : ternary operator is not allowed for structures in ESSL 1.0 and webgl\nERROR: 0:1726: '?:' : ternary operator is not allowed for structures in ESSL 1.0 and webgl\nERROR: 0:1726: '?:' : ternary operator is not allowed for structures in ESSL 1.0 and webgl\n\n  1720:       bool gWantN = gdC < 260.0;\n",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: terrain-lod\nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1729: '?:' : ternary operator is not allowed for structures in ESSL 1.0 and webgl\nERROR: 0:1730: '?:' : ternary operator is not allowed for structures in ESSL 1.0 and webgl\nERROR: 0:1730: '?:' : ternary operator is not allowed for structures in ESSL 1.0 and webgl\n\n  1724:       bool gWantN = gdC < 260",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: terrain-lod\nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1730: '?:' : ternary operator is not allowed for structures in ESSL 1.0 and webgl\nERROR: 0:1731: '?:' : ternary operator is not allowed for structures in ESSL 1.0 and webgl\nERROR: 0:1731: '?:' : ternary operator is not allowed for structures in ESSL 1.0 and webgl\n\n  1725:       bool gWantN = gdC < 260",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: terrain\nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1624: '?:' : ternary operator is not allowed for structures in ESSL 1.0 and webgl\nERROR: 0:1625: '?:' : ternary operator is not allowed for structures in ESSL 1.0 and webgl\nERROR: 0:1625: '?:' : ternary operator is not allowed for structures in ESSL 1.0 and webgl\n\n  1619:       bool gWantN = gdC < 260.0;\n",
+  "ERR THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nMaterial Name: terrain-lod\nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1629: '?:' : ternary operator is not allowed for structures in ESSL 1.0 and webgl\nERROR: 0:1630: '?:' : ternary operator is not allowed for structures in ESSL 1.0 and webgl\nERROR: 0:1630: '?:' : ternary operator is not allowed for structures in ESSL 1.0 and webgl\n\n  1624:       bool gWantN = gdC < 260"
+ ]
+}

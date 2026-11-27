@@ -1,0 +1,72 @@
+{
+ "set": "lg",
+ "when": "2026-11-17T05:27:37.990Z",
+ "places": {
+  "spawn": {
+   "base": {
+    "med": 40.5,
+    "p95": 46.6,
+    "avg": 40.13,
+    "renderMs": 17.9,
+    "shadowMs": 1.12,
+    "gpuMs": 36.2,
+    "work": 33.61,
+    "calls": 773,
+    "progSw": 217,
+    "sys": {
+     "render": 19.26,
+     "world.step": 6.27,
+     "peds": 1.96,
+     "fixed:vehiclesFixed": 1.51,
+     "upd:anon#13": 0.91,
+     "audio": 0.83,
+     "upd:update": 0.61,
+     "upd:anon#1": 0.58,
+     "fixed:playerFixed": 0.46,
+     "hud": 0.39,
+     "upd:unstuckTick": 0.33,
+     "fixed:boatsFixed": 0.26,
+     "upd:anon#27": 0.24,
+     "gameplay": 0.23
+    },
+    "q": "high",
+    "tris": 4091074,
+    "pending": 0
+   }
+  },
+  "downtown": {
+   "base": {
+    "med": 35.6,
+    "p95": 48.4,
+    "avg": 36.58,
+    "renderMs": 17.6,
+    "shadowMs": 1.03,
+    "gpuMs": 30.36,
+    "work": 33.75,
+    "calls": 657,
+    "progSw": 227,
+    "sys": {
+     "render": 17.27,
+     "world.step": 4.27,
+     "peds": 1.57,
+     "fixed:vehiclesFixed": 1.52,
+     "audio": 0.84,
+     "interiors": 0.83,
+     "upd:anon#13": 0.77,
+     "hud": 0.67,
+     "upd:update": 0.67,
+     "upd:anon#1": 0.52,
+     "fixed:playerFixed": 0.36,
+     "upd:unstuckTick": 0.3,
+     "upd:anon#27": 0.2
+    },
+    "q": "high",
+    "tris": 5292162,
+    "pending": 0
+   }
+  }
+ },
+ "errors": [
+  "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+ ]
+}

@@ -1,48 +1,24 @@
 {
-  "set": "t3",
-  "when": "2026-11-17T00:30:39.488Z",
+  "set": "T3",
+  "when": "2026-11-17T08:22:51.024Z",
   "shots": {
-    "sunset": {
-      "avgMs": 22.39,
-      "p95Ms": 28.3,
-      "fps": 44.7,
-      "calls": 603,
-      "tris": 4927372,
+    "apt_top": {
+      "avgMs": 74.22,
+      "p95Ms": 23.8,
+      "fps": 13.5,
+      "calls": 165,
+      "tris": 511911,
       "pr": 1,
       "pos": [
-        -6412,
+        -1340,
         0,
-        12421.2
-      ]
-    },
-    "shore": {
-      "avgMs": 18.91,
-      "p95Ms": 21.4,
-      "fps": 52.9,
-      "calls": 406,
-      "tris": 4454850,
-      "pr": 1,
-      "pos": [
-        -6412,
-        0,
-        12421.2
-      ]
-    },
-    "shorelow": {
-      "avgMs": 16.67,
-      "p95Ms": 19.5,
-      "fps": 60,
-      "calls": 366,
-      "tris": 4445215,
-      "pr": 1,
-      "pos": [
-        -6412,
-        0,
-        12421.2
+        1080
       ]
     }
   },
   "errors": [
-    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico"
+    "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:5200/favicon.ico",
+    "EXC ReferenceError: baseOf is not defined\n    at tick (http://127.0.0.1:5200/src/world/signs/regulatory.v2.js?t=1794903524233:126:45)",
+    "EXC ReferenceError: baseOf is not defined\n    at tick (http://127.0.0.1:5200/src/world/signs/regulatory.v2.js?t=1794903524233:126:45)\n    at http://127.0.0.1:5200/src/world/signs/regulatory.v2.js?t=1794903524233:133:53\n    at Object.frame [as cb] (http://127.0.0.1:5200/src/main.js:960:76)\n    at pump (http://127.0.0.1:5200/src/render/perfGuards.v2.js?t=1794900978043:322:13)"
   ]
 }

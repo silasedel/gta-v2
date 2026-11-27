@@ -1,0 +1,8 @@
+{
+ "tag": "ab3",
+ "hour": 10,
+ "perf": {},
+ "errors": [
+  "EXC TypeError: Cannot read properties of undefined (reading 'isReady')\n    at http://127.0.0.1:5200/node_modules/.vite/deps/chunk-UG26MVNH.js?v=dfc89375:17609:25\n    at Set.forEach (<anonymous>)\n    at checkMaterialsReady (http://127.0.0.1:5200/node_modules/.vite/deps/chunk-UG26MVNH.js?v=dfc89375:17606:22)"
+ ]
+}
