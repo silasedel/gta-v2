@@ -58,7 +58,10 @@ export function planHalf(o) {
     out.push([W(o.zAft) - aR, o.zAft]);
     for (let i = 1; i <= n; i++) {
       const a = ((i / n) * Math.PI) / 2;
-      out.push([W(o.zAft) - aR + Math.sin(a) * aR, o.zAft + aR - Math.cos(a) * aR]);
+      out.push([
+        W(o.zAft) - aR + Math.sin(a) * aR,
+        o.zAft + aR - Math.cos(a) * aR,
+      ]);
     }
   } else out.push([W(o.zAft), o.zAft]);
   const zs = o.zAft + aR,
@@ -79,7 +82,11 @@ export function planHalf(o) {
           w * (1 - t) + (o.noseW ?? 0.25) * t * (1 - t) * 0,
           lerp(ze, o.zFore, Math.pow(t, 0.8)),
         ]);
-      else out.push([w * Math.cos((t * Math.PI) / 2), ze + fl * Math.sin((t * Math.PI) / 2)]); // quarter ellipse
+      else
+        out.push([
+          w * Math.cos((t * Math.PI) / 2),
+          ze + fl * Math.sin((t * Math.PI) / 2),
+        ]); // quarter ellipse
       void k;
     }
   } else {
@@ -89,7 +96,10 @@ export function planHalf(o) {
       last[1] = o.zFore - fR;
       for (let i = 1; i <= n; i++) {
         const a = ((i / n) * Math.PI) / 2;
-        out.push([W(o.zFore) - fR + Math.cos(a) * fR, o.zFore - fR + Math.sin(a) * fR]);
+        out.push([
+          W(o.zFore) - fR + Math.cos(a) * fR,
+          o.zFore - fR + Math.sin(a) * fR,
+        ]);
       }
     } else out.push([W(o.zFore), o.zFore]);
     out.push([0, o.zFore]);
@@ -101,7 +111,11 @@ export function planHalf(o) {
 export function fullPoly(half) {
   const a = half.filter(
     (p, i) =>
-      !(i > 0 && Math.abs(p[0] - half[i - 1][0]) < 1e-5 && Math.abs(p[1] - half[i - 1][1]) < 1e-5),
+      !(
+        i > 0 &&
+        Math.abs(p[0] - half[i - 1][0]) < 1e-5 &&
+        Math.abs(p[1] - half[i - 1][1]) < 1e-5
+      ),
   );
   const st = a
     .slice()
@@ -214,8 +228,14 @@ export function house(ctx, o) {
     const [ox, oz] = leanOf(vN[k][0], vN[k][1], H);
     return [Math.max(0, p[0] + ox), p[1] + oz];
   });
-  const inB = P.map((p, k) => [Math.max(0, p[0] - vN[k][0] * t), p[1] - vN[k][1] * t]);
-  const inT = T.map((p, k) => [Math.max(0, p[0] - vN[k][0] * t), p[1] - vN[k][1] * t]);
+  const inB = P.map((p, k) => [
+    Math.max(0, p[0] - vN[k][0] * t),
+    p[1] - vN[k][1] * t,
+  ]);
+  const inT = T.map((p, k) => [
+    Math.max(0, p[0] - vN[k][0] * t),
+    p[1] - vN[k][1] * t,
+  ]);
   const openFaces = new Set(o.open || []);
   for (const sd of [1, -1]) {
     const sideName = sd > 0 ? 'port' : 'stbd';
@@ -287,7 +307,8 @@ export function house(ctx, o) {
         // faces joining the skins around an opening (jambs only at its true ends)
         const O = [outer(s0, v0), outer(s1, v0), outer(s1, v1), outer(s0, v1)],
           I = [inn(s0, v0), inn(s1, v0), inn(s1, v1), inn(s0, v1)];
-        const atCenter = (sv) => f !== 'side' && Math.abs(lerp(coord[0], coord[1], sv)) < 1e-4; // an opening that runs to the centerline continues on the other half
+        const atCenter = (sv) =>
+          f !== 'side' && Math.abs(lerp(coord[0], coord[1], sv)) < 1e-4; // an opening that runs to the centerline continues on the other half
         const want = [
           v0 > 0.001,
           op.endB && Math.abs(s1 - op.s1) < 1e-6 && !atCenter(s1),
@@ -309,10 +330,14 @@ export function house(ctx, o) {
         const cx = (a[0] + b[0] + ia[0] + ib[0]) / 4,
           cz = (a[2] + b[2] + ia[2] + ib[2]) / 4,
           len = Math.hypot(b[0] - a[0], b[2] - a[2]);
-        ctx.solidBox([t + 0.03, (v1 - v0) * H, len + 0.01], [cx, y0 + ((v0 + v1) / 2) * H, cz], {
-          rot: [0, Math.atan2(b[0] - a[0], b[2] - a[2]), 0],
-          tag,
-        });
+        ctx.solidBox(
+          [t + 0.03, (v1 - v0) * H, len + 0.01],
+          [cx, y0 + ((v0 + v1) / 2) * H, cz],
+          {
+            rot: [0, Math.atan2(b[0] - a[0], b[2] - a[2]), 0],
+            tag,
+          },
+        );
       };
       for (let c = 0; c < cuts.length - 1; c++) {
         const s0 = cuts[c],
@@ -343,7 +368,14 @@ export function house(ctx, o) {
               b = inn(s, v);
             return [(a[0] + b[0]) / 2, a[1], (a[2] + b[2]) / 2];
           };
-          ctx.quad(op.w.mat ?? glass, g(s0, v0), g(s1, v0), g(s1, v1), g(s0, v1), { double: true });
+          ctx.quad(
+            op.w.mat ?? glass,
+            g(s0, v0),
+            g(s1, v0),
+            g(s1, v1),
+            g(s0, v1),
+            { double: true },
+          );
           reveal(s0, s1, v0, v1, op);
           const panes = op.w.panes ?? 1,
             mw = op.w.mullion ?? 0.05,
@@ -392,12 +424,22 @@ export function house(ctx, o) {
     ctx.collide({
       type: 'box',
       h: [xm, H / 2, (zb - za) / 2 - rF * H * 0.25],
-      m: new THREE.Matrix4().makeTranslation(0, y0 + H / 2, (za + zb) / 2 - rF * H * 0.25),
+      m: new THREE.Matrix4().makeTranslation(
+        0,
+        y0 + H / 2,
+        (za + zb) / 2 - rF * H * 0.25,
+      ),
       coarse: true,
       tag: 'wall',
     });
   }
-  return { top: fullPoly(T), topHalf: T, inner: fullPoly(inB), innerHalf: inB, lean: leanOf };
+  return {
+    top: fullPoly(T),
+    topHalf: T,
+    inner: fullPoly(inB),
+    innerHalf: inB,
+    lean: leanOf,
+  };
 }
 
 // ---------------------------------------------------------------- interior partitions and rooms
@@ -424,12 +466,43 @@ export function wall(ctx, a, b, o) {
         L2 = s1 - s0,
         hh = y1 - y0;
       // two skins + edges, so each side can carry its own finish
-      c.quad(m1, [t / 2, y0, s0], [t / 2, y0, s1], [t / 2, y1, s1], [t / 2, y1, s0]);
-      c.quad(m2, [-t / 2, y0, s1], [-t / 2, y0, s0], [-t / 2, y1, s0], [-t / 2, y1, s1]);
-      c.quad(o.edge ?? m1, [t / 2, y0, s0], [t / 2, y1, s0], [-t / 2, y1, s0], [-t / 2, y0, s0]);
-      c.quad(o.edge ?? m1, [t / 2, y0, s1], [-t / 2, y0, s1], [-t / 2, y1, s1], [t / 2, y1, s1]);
-      c.quad(o.edge ?? m1, [t / 2, y0, s0], [-t / 2, y0, s0], [-t / 2, y0, s1], [t / 2, y0, s1]);
-      if (o.solid !== false) c.solidBox([t + 0.02, hh, L2], [0, yc, zc], { tag: 'wall' });
+      c.quad(
+        m1,
+        [t / 2, y0, s0],
+        [t / 2, y0, s1],
+        [t / 2, y1, s1],
+        [t / 2, y1, s0],
+      );
+      c.quad(
+        m2,
+        [-t / 2, y0, s1],
+        [-t / 2, y0, s0],
+        [-t / 2, y1, s0],
+        [-t / 2, y1, s1],
+      );
+      c.quad(
+        o.edge ?? m1,
+        [t / 2, y0, s0],
+        [t / 2, y1, s0],
+        [-t / 2, y1, s0],
+        [-t / 2, y0, s0],
+      );
+      c.quad(
+        o.edge ?? m1,
+        [t / 2, y0, s1],
+        [-t / 2, y0, s1],
+        [-t / 2, y1, s1],
+        [t / 2, y1, s1],
+      );
+      c.quad(
+        o.edge ?? m1,
+        [t / 2, y0, s0],
+        [-t / 2, y0, s0],
+        [-t / 2, y0, s1],
+        [t / 2, y0, s1],
+      );
+      if (o.solid !== false)
+        c.solidBox([t + 0.02, hh, L2], [0, yc, zc], { tag: 'wall' });
     };
     for (const op of ops) {
       piece(s, op.s0, 0, h);
@@ -454,17 +527,31 @@ export function room(ctx, o) {
     wm = o.walls ?? 'wallPanel',
     cm = o.ceil ?? 'ceiling';
   if (fl)
-    ctx.box(fl, [x1 - x0, 0.02, z1 - z0], [(x0 + x1) / 2, y + 0.01, (z0 + z1) / 2], {
-      uvJitter: false,
-    });
+    ctx.box(
+      fl,
+      [x1 - x0, 0.02, z1 - z0],
+      [(x0 + x1) / 2, y + 0.01, (z0 + z1) / 2],
+      {
+        uvJitter: false,
+      },
+    );
   if (cm)
-    ctx.box(cm, [x1 - x0, 0.02, z1 - z0], [(x0 + x1) / 2, y + h + 0.01, (z0 + z1) / 2], {
-      uvJitter: false,
-    });
+    ctx.box(
+      cm,
+      [x1 - x0, 0.02, z1 - z0],
+      [(x0 + x1) / 2, y + h + 0.01, (z0 + z1) / 2],
+      {
+        uvJitter: false,
+      },
+    );
   if (o.floorSolid)
-    ctx.solidBox([x1 - x0, 0.1, z1 - z0], [(x0 + x1) / 2, y - 0.05, (z0 + z1) / 2], {
-      tag: 'floor',
-    });
+    ctx.solidBox(
+      [x1 - x0, 0.1, z1 - z0],
+      [(x0 + x1) / 2, y - 0.05, (z0 + z1) / 2],
+      {
+        tag: 'floor',
+      },
+    );
   const D = o.doors || {};
   // walls are placed with their finished face on the room side (mat), the other side gets o.outside
   const mk = (name, a, b, along0) => {
@@ -474,7 +561,14 @@ export function room(ctx, o) {
       s1: Math.abs(d.at - along0) + d.w / 2,
       h: d.h ?? 1.98,
     }));
-    wall(ctx, a, b, { y0: y, h, t, mat: wm, mat2: o.outside ?? wm, openings: ops });
+    wall(ctx, a, b, {
+      y0: y,
+      h,
+      t,
+      mat: wm,
+      mat2: o.outside ?? wm,
+      openings: ops,
+    });
   };
   // wall(a -> b): its +x local side (mat) is to the right of travel when seen from above with +z up... keep the room side on `mat`
   mk('aft', [x1, z0], [x0, z0], x1);
@@ -486,7 +580,10 @@ export function room(ctx, o) {
     deck: o.deck,
     interior: true,
   });
-  ctx.node(o.id, [(x0 + x1) / 2, y + 0.02, (z0 + z1) / 2], { deck: o.deck, area: o.id });
+  ctx.node(o.id, [(x0 + x1) / 2, y + 0.02, (z0 + z1) / 2], {
+    deck: o.deck,
+    area: o.id,
+  });
   return o;
 }
 /**
@@ -513,26 +610,56 @@ export function door(ctx, pos, heading, o) {
         if (kind === 'glass') {
           p.box(o.frame ?? 'ss', [w, 0.07, th + 0.02], [cx, 0.035, 0]);
           p.box(o.frame ?? 'ss', [w, 0.07, th + 0.02], [cx, h - 0.035, 0]);
-          p.box(o.frame ?? 'ss', [0.06, h, th + 0.02], [cx - w / 2 + 0.03, h / 2, 0]);
-          p.box(o.frame ?? 'ss', [0.06, h, th + 0.02], [cx + w / 2 - 0.03, h / 2, 0]);
-          p.box(o.glassMat ?? 'glass', [w - 0.12, h - 0.14, 0.012], [cx, h / 2, 0]);
+          p.box(
+            o.frame ?? 'ss',
+            [0.06, h, th + 0.02],
+            [cx - w / 2 + 0.03, h / 2, 0],
+          );
+          p.box(
+            o.frame ?? 'ss',
+            [0.06, h, th + 0.02],
+            [cx + w / 2 - 0.03, h / 2, 0],
+          );
+          p.box(
+            o.glassMat ?? 'glass',
+            [w - 0.12, h - 0.14, 0.012],
+            [cx, h / 2, 0],
+          );
           p.box('ss', [0.03, 0.4, 0.07], [cx + w / 2 - 0.1, 1.05, 0]);
         } else {
-          p.rbox(o.mat ?? 'woodA', [w, h, th], [cx, h / 2, 0], { r: 0.008, seg: 1 });
+          p.rbox(o.mat ?? 'woodA', [w, h, th], [cx, h / 2, 0], {
+            r: 0.008,
+            seg: 1,
+          });
           if (o.panel !== false) {
-            p.box(o.inlay ?? 'woodB', [w - 0.22, h - 0.3, th + 0.006], [cx, h / 2, 0]);
+            p.box(
+              o.inlay ?? 'woodB',
+              [w - 0.22, h - 0.3, th + 0.006],
+              [cx, h / 2, 0],
+            );
           }
           // lever handles both sides
           for (const s of [1, -1]) {
             const hx = cx - hs * (w / 2 - 0.07) * (kind === 'hinge' ? 1 : -1);
-            p.cyl(o.handle ?? 'ss', 0.022, 0.022, 0.012, [hx, 1.0, s * (th / 2 + 0.006)], {
-              rot: [Math.PI / 2, 0, 0],
-              seg: 10,
-            });
+            p.cyl(
+              o.handle ?? 'ss',
+              0.022,
+              0.022,
+              0.012,
+              [hx, 1.0, s * (th / 2 + 0.006)],
+              {
+                rot: [Math.PI / 2, 0, 0],
+                seg: 10,
+              },
+            );
             p.rbox(
               o.handle ?? 'ss',
               [0.11, 0.018, 0.018],
-              [hx + hs * 0.045 * (kind === 'hinge' ? 1 : -1), 1.0, s * (th / 2 + 0.03)],
+              [
+                hx + hs * 0.045 * (kind === 'hinge' ? 1 : -1),
+                1.0,
+                s * (th / 2 + 0.03),
+              ],
               { r: 0.007, seg: 1 },
             );
           }
@@ -558,7 +685,12 @@ export function door(ctx, pos, heading, o) {
       tag: 'door',
       id,
     });
-    c.interact('door', [0, 1.0, 0], { id, r: 1.25, label: o.label || 'Door', data: { door: id } });
+    c.interact('door', [0, 1.0, 0], {
+      id,
+      r: 1.25,
+      label: o.label || 'Door',
+      data: { door: id },
+    });
   });
   ctx.root.doors.push({
     id,
@@ -602,8 +734,16 @@ export function stairs(ctx, o) {
     for (let i = 1; i <= n; i++) {
       const y = i * rh,
         zc = (i - 0.5) * rd;
-      c.rbox(tm, [w, 0.04, rd + nose], [0, y - 0.02, zc - nose / 2], { r: 0.012, seg: 1 });
-      if (rm) c.box(rm, [w, rh - 0.04, 0.02], [0, y - rh / 2 - 0.02, (i - 1) * rd + 0.01]);
+      c.rbox(tm, [w, 0.04, rd + nose], [0, y - 0.02, zc - nose / 2], {
+        r: 0.012,
+        seg: 1,
+      });
+      if (rm)
+        c.box(
+          rm,
+          [w, rh - 0.04, 0.02],
+          [0, y - rh / 2 - 0.02, (i - 1) * rd + 0.01],
+        );
       if (o.light !== false && c._lod <= c.maxLod)
         c.light('courtesy', [0, y - 0.05, (i - 1) * rd - nose + 0.004], {
           shape: 'bar',
@@ -637,12 +777,20 @@ export function stairs(ctx, o) {
         );
       }
     const sides =
-      o.rail === 'none' ? [] : o.rail === 'left' ? [1] : o.rail === 'right' ? [-1] : [1, -1];
+      o.rail === 'none'
+        ? []
+        : o.rail === 'left'
+          ? [1]
+          : o.rail === 'right'
+            ? [-1]
+            : [1, -1];
     const railH = o.railH ?? 0.92,
       rmat = o.railMat ?? 'ss';
     for (const sx of sides) {
       const x = sx * (w / 2 - 0.03);
-      c.rod(rmat, [x, railH + rh, 0], [x, rise + railH, run], 0.019, { seg: 8 });
+      c.rod(rmat, [x, railH + rh, 0], [x, rise + railH, run], 0.019, {
+        seg: 8,
+      });
       const posts = Math.max(2, Math.round(run / 0.9) + 1);
       for (let k = 0; k < posts; k++) {
         const q = k / (posts - 1),
@@ -657,15 +805,23 @@ export function stairs(ctx, o) {
         );
       }
     }
-    c.ramp([0, rh * 0.5, 0], [0, rise, run - rd * 0.5], w + 0.02, { tag: 'stair' });
-    c.solidBox([w, 0.06, rd * 0.5], [0, rise - 0.03, run - rd * 0.25], { tag: 'stair' });
+    c.ramp([0, rh * 0.5, 0], [0, rise, run - rd * 0.5], w + 0.02, {
+      tag: 'stair',
+    });
+    c.solidBox([w, 0.06, rd * 0.5], [0, rise - 0.03, run - rd * 0.25], {
+      tag: 'stair',
+    });
     if (o.sideWalls !== false)
       for (const sx of [1, -1]) {
         const len = Math.hypot(run, rise),
           pitch = -Math.atan2(rise, run);
         c.solidBox(
           [0.04, (sides.includes(sx) ? railH : 0.25) + 0.3, len],
-          [sx * (w / 2 + 0.02), rise / 2 + (sides.includes(sx) ? railH : 0.25) / 2, run / 2],
+          [
+            sx * (w / 2 + 0.02),
+            rise / 2 + (sides.includes(sx) ? railH : 0.25) / 2,
+            run / 2,
+          ],
           { rot: [pitch, 0, 0], tag: 'rail' },
         );
       }
@@ -697,7 +853,9 @@ export function ladder(ctx, o) {
   for (let i = 1; i <= n; i++) {
     const p = A.clone().lerp(B, i / (n + 0.2));
     if (o.rungMat === 'teak')
-      ctx.box('teak', [w, 0.025, 0.07], [p.x, p.y, p.z], { rot: [0, o.facing || 0, 0] });
+      ctx.box('teak', [w, 0.025, 0.07], [p.x, p.y, p.z], {
+        rot: [0, o.facing || 0, 0],
+      });
     else
       ctx.rod(
         mat,
@@ -707,7 +865,12 @@ export function ladder(ctx, o) {
         { seg: 6 },
       );
   }
-  ctx.ladder(o.bottom, o.top, { facing: o.facing, navA: o.nodeA, navB: o.nodeB, id: o.id });
+  ctx.ladder(o.bottom, o.top, {
+    facing: o.facing,
+    navA: o.nodeA,
+    navB: o.nodeB,
+    id: o.id,
+  });
 }
 
 // ---------------------------------------------------------------- rails, coamings, screens
@@ -728,7 +891,8 @@ function resample(pts, step) {
   }
   const e = pts[pts.length - 1],
     q = out[out.length - 1];
-  if (Math.hypot(e[0] - q[0], e[1] - q[1], e[2] - q[2]) > step * 0.35) out.push(e.slice());
+  if (Math.hypot(e[0] - q[0], e[1] - q[1], e[2] - q[2]) > step * 0.35)
+    out.push(e.slice());
   else out[out.length - 1] = e.slice();
   return out;
 }
@@ -753,18 +917,30 @@ export function rail(ctx, pts, o = {}) {
         [0.085, 0.032, l + 0.01],
         [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2],
         {
-          rot: [-Math.atan2(b[1] - a[1], l), Math.atan2(b[0] - a[0], b[2] - a[2]), 0],
+          rot: [
+            -Math.atan2(b[1] - a[1], l),
+            Math.atan2(b[0] - a[0], b[2] - a[2]),
+            0,
+          ],
           r: 0.012,
           seg: 1,
         },
       );
     }
   } else if (o.smoothTop === false || top.length < 3)
-    for (let i = 0; i < top.length - 1; i++) ctx.rod(mat, top[i], top[i + 1], r, { seg: 8 });
-  else ctx.tube(mat, top, r, { seg: 8, div: Math.max(12, top.length * 4), tension: 0.5 });
+    for (let i = 0; i < top.length - 1; i++)
+      ctx.rod(mat, top[i], top[i + 1], r, { seg: 8 });
+  else
+    ctx.tube(mat, top, r, {
+      seg: 8,
+      div: Math.max(12, top.length * 4),
+      tension: 0.5,
+    });
   for (const p of posts) {
     ctx.rod(mat, p, [p[0], p[1] + h, p[2]], r * 0.85, { seg: 8 });
-    ctx.cyl(mat, r * 2.2, r * 2.4, 0.012, [p[0], p[1] + 0.006, p[2]], { seg: 10 });
+    ctx.cyl(mat, r * 2.2, r * 2.4, 0.012, [p[0], p[1] + 0.006, p[2]], {
+      seg: 10,
+    });
   }
   for (let m = 1; m <= mid; m++) {
     const f = m / (mid + 1);
@@ -801,7 +977,11 @@ export function rail(ctx, pts, o = {}) {
       if (l < 1e-3) continue;
       ctx.solidBox(
         [0.05, h + 0.08, l + 0.03],
-        [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + (h + 0.08) / 2, (a[2] + b[2]) / 2],
+        [
+          (a[0] + b[0]) / 2,
+          (a[1] + b[1]) / 2 + (h + 0.08) / 2,
+          (a[2] + b[2]) / 2,
+        ],
         { rot: [0, Math.atan2(b[0] - a[0], b[2] - a[2]), 0], tag: 'rail' },
       );
     }
@@ -848,10 +1028,14 @@ export function coaming(ctx, pts, o = {}) {
         b = pts[i + 1],
         l = Math.hypot(b[0] - a[0], b[1] - a[1]),
         h = Math.max(hF(i / (n - 1)), hF((i + 1) / (n - 1)));
-      ctx.solidBox([t + 0.02, h, l + 0.02], [(a[0] + b[0]) / 2, o.y0 + h / 2, (a[1] + b[1]) / 2], {
-        rot: [0, Math.atan2(b[0] - a[0], b[1] - a[1]), 0],
-        tag: 'rail',
-      });
+      ctx.solidBox(
+        [t + 0.02, h, l + 0.02],
+        [(a[0] + b[0]) / 2, o.y0 + h / 2, (a[1] + b[1]) / 2],
+        {
+          rot: [0, Math.atan2(b[0] - a[0], b[1] - a[1]), 0],
+          tag: 'rail',
+        },
+      );
     }
 }
 /**
@@ -864,7 +1048,9 @@ export function windscreen(ctx, pts, o = {}) {
     dir = o.dir ?? [0, -1],
     top = pts.map((p) => [p[0] + dir[0] * rk, p[1] + h, p[2] + dir[1] * rk]);
   for (let i = 0; i < pts.length - 1; i++)
-    ctx.quad(o.glass ?? 'glassClear', pts[i], pts[i + 1], top[i + 1], top[i], { double: true });
+    ctx.quad(o.glass ?? 'glassClear', pts[i], pts[i + 1], top[i + 1], top[i], {
+      double: true,
+    });
   if (o.frame !== null) {
     ctx.tube(o.frame ?? 'ss', top, 0.012, { seg: 6, tension: 0.5 });
     for (let i = 0; i < pts.length; i += Math.max(1, o.postEvery ?? 3))
@@ -893,7 +1079,10 @@ export function hardtop(ctx, o) {
   const t = o.t ?? 0.12,
     rim = o.rim ?? 0.07,
     inner = insetPoly(o.poly, rim);
-  ctx.plate(o.mat ?? 'gel', inner, o.y, t * 0.45, { bottomMat: null, solid: false });
+  ctx.plate(o.mat ?? 'gel', inner, o.y, t * 0.45, {
+    bottomMat: null,
+    solid: false,
+  });
   ctx.plate(o.mat ?? 'gel', o.poly, o.y - t * 0.45, t * 0.55, {
     bottomMat: o.under ?? 'ceiling',
     solid: false,
@@ -927,6 +1116,13 @@ export function hardtop(ctx, o) {
 /** Mirrored side-profile plates: profile [[z, y], ...] at |x| from xOuter - t to xOuter (arch legs, fins, wing supports). */
 export function sidePlates(ctx, mat, profile, xOuter, t, o = {}) {
   for (const sd of o.only === 'port' ? [1] : o.only === 'stbd' ? [-1] : [1, -1])
-    ctx.prism(mat, profile, 'x', sd > 0 ? xOuter - t : -xOuter, sd > 0 ? xOuter : -xOuter + t, o);
+    ctx.prism(
+      mat,
+      profile,
+      'x',
+      sd > 0 ? xOuter - t : -xOuter,
+      sd > 0 ? xOuter : -xOuter + t,
+      o,
+    );
 }
 export { TAU, smooth };

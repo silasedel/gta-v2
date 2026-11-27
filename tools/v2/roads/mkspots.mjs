@@ -27,7 +27,8 @@ const cam = (x, z, mode, tod, extra = '') => ({
 });
 const out = {};
 for (const [k, [x, z]] of Object.entries(PLACES))
-  for (const m of ['close', 'graze', 'side', 'aerial']) out[`${k}_${m}`] = cam(x, z, m, 11);
+  for (const m of ['close', 'graze', 'side', 'aerial'])
+    out[`${k}_${m}`] = cam(x, z, m, 11);
 out.keys_close_dusk = cam(-873.6, 4825.2, 'close', 18.5);
 out.keys_close_rain = cam(
   -873.6,
@@ -61,7 +62,10 @@ for (const [k, [x, z]] of Object.entries(TERR)) {
   T2[`${k}_aerial`] = cam(x, z, 'aerial', 11);
   T2[`${k}_graze`] = cam(x, z, 'graze', 11);
 }
-fs.writeFileSync(new URL('./spots/terrain.json', import.meta.url), JSON.stringify(T2, null, 1));
+fs.writeFileSync(
+  new URL('./spots/terrain.json', import.meta.url),
+  JSON.stringify(T2, null, 1),
+);
 // city verges (lead, 01:45): tree lawns between curb and sidewalk around downtown / State Road 1042
 const VERGE = {
   v1: [430, -90],
@@ -75,4 +79,7 @@ const V2 = {};
 for (const [k, [x, z]] of Object.entries(VERGE)) {
   V2[`verge_${k}`] = cam(x, z, 'side', 11.5);
 }
-fs.writeFileSync(new URL('./spots/verge.json', import.meta.url), JSON.stringify(V2, null, 1));
+fs.writeFileSync(
+  new URL('./spots/verge.json', import.meta.url),
+  JSON.stringify(V2, null, 1),
+);

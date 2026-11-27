@@ -13,7 +13,14 @@ import { holdWeapon } from '../gameplay/gunHold.js';
 
 const NEAR_R = 45;
 const HIDE_R = 180;
-const FOLLOW = { back: 2.2, side: 1.1, walkAt: 2.6, runAt: 7, sprintAt: 18, warpAt: 90 };
+const FOLLOW = {
+  back: 2.2,
+  side: 1.1,
+  walkAt: 2.6,
+  runAt: 7,
+  sprintAt: 18,
+  warpAt: 90,
+};
 const SPEED = { walk: 1.5, run: 4.6, sprint: 6.8 };
 const FIGHT = { range: 32, every: 0.75, hit: 0.5, damage: 14 };
 
@@ -183,7 +190,12 @@ export function createDouble(game, char) {
     }
     char.root.position.copy(D.pos);
     char.root.rotation.y = D.heading;
-    char.update(dt, { speed, groundSpeed: speed, grounded: true, sprint: speed > 6 });
+    char.update(dt, {
+      speed,
+      groundSpeed: speed,
+      grounded: true,
+      sprint: speed > 6,
+    });
   }
 
   // ---------------------------------------------------------------- follower
@@ -196,7 +208,8 @@ export function createDouble(game, char) {
     }
     // the player drives: get in (passenger) when close, or catch up off screen when far behind
     if (pv) {
-      if (D.vehicle !== pv && (d < 4 || d > FOLLOW.warpAt)) D.seatIn(pv, 'passenger');
+      if (D.vehicle !== pv && (d < 4 || d > FOLLOW.warpAt))
+        D.seatIn(pv, 'passenger');
       if (D.vehicle === pv) {
         animate(dt, 0);
         return;
@@ -207,8 +220,10 @@ export function createDouble(game, char) {
     if (d > FOLLOW.warpAt && !pv) warpBehind();
     // target: behind the player, a little to the side
     const h = P.heading || 0;
-    const tx = P.position.x - Math.sin(h) * FOLLOW.back + Math.cos(h) * FOLLOW.side;
-    const tz = P.position.z - Math.cos(h) * FOLLOW.back - Math.sin(h) * FOLLOW.side;
+    const tx =
+      P.position.x - Math.sin(h) * FOLLOW.back + Math.cos(h) * FOLLOW.side;
+    const tz =
+      P.position.z - Math.cos(h) * FOLLOW.back - Math.sin(h) * FOLLOW.side;
     const ox = (pv ? pvDoor(pv).x : tx) - D.pos.x;
     const oz = (pv ? pvDoor(pv).z : tz) - D.pos.z;
     const od = Math.hypot(ox, oz);
@@ -242,7 +257,10 @@ export function createDouble(game, char) {
   }
 
   function turnTo(want, dt) {
-    const diff = Math.atan2(Math.sin(want - D.heading), Math.cos(want - D.heading));
+    const diff = Math.atan2(
+      Math.sin(want - D.heading),
+      Math.cos(want - D.heading),
+    );
     D.heading += diff * Math.min(1, dt * 8);
   }
 
@@ -253,7 +271,12 @@ export function createDouble(game, char) {
     const x = P.position.x + Math.sin(yaw) * 14;
     const z = P.position.z + Math.cos(yaw) * 14;
     const dry = !game.city?.isWater?.(x, z);
-    D.place(dry ? x : P.position.x, P.position.y, dry ? z : P.position.z, yaw + Math.PI);
+    D.place(
+      dry ? x : P.position.x,
+      P.position.y,
+      dry ? z : P.position.z,
+      yaw + Math.PI,
+    );
   }
 
   // ---------------------------------------------------------------- combat: shoot whoever fights the player
@@ -263,12 +286,19 @@ export function createDouble(game, char) {
     const r2 = FIGHT.range * FIGHT.range;
     const near = (p) => p && (p.x - P.x) ** 2 + (p.z - P.z) ** 2 < r2;
     for (const p of game.peds?.list || []) {
-      if (!p || p.dead || p.state !== 'fight' || p.rag || !near(p.pos)) continue;
+      if (!p || p.dead || p.state !== 'fight' || p.rag || !near(p.pos))
+        continue;
       out.push({ kind: 'ped', obj: p, pos: p.pos });
     }
     const G = game.gameplay?.G || game.combatG;
     for (const n of G?.extraTargets || []) {
-      if (n.dead || n.alive === false || !(n.hostile || n.enemy) || !near(n.pos)) continue;
+      if (
+        n.dead ||
+        n.alive === false ||
+        !(n.hostile || n.enemy) ||
+        !near(n.pos)
+      )
+        continue;
       out.push({ kind: 'npc', obj: n, pos: n.pos });
     }
     return out;
@@ -307,7 +337,13 @@ export function createDouble(game, char) {
     const to = new THREE.Vector3(e.pos.x, (e.pos.y || D.pos.y) + 1.2, e.pos.z);
     const hit = Math.random() < FIGHT.hit;
     if (!hit)
-      to.add(new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.3, Math.random() - 0.5));
+      to.add(
+        new THREE.Vector3(
+          Math.random() - 0.5,
+          Math.random() - 0.3,
+          Math.random() - 0.5,
+        ),
+      );
     const G = game.gameplay?.G;
     try {
       if (G?.tracer) G.tracer(from.clone(), to.clone(), { speed: 380 });
@@ -319,7 +355,10 @@ export function createDouble(game, char) {
     if (!hit) return;
     const dir = to.clone().sub(from).normalize();
     try {
-      game.combat?.damage?.(e, FIGHT.damage, dir, 'bullet', { from: 'partner', point: to });
+      game.combat?.damage?.(e, FIGHT.damage, dir, 'bullet', {
+        from: 'partner',
+        point: to,
+      });
     } catch (err) {
       /* the target went away */
     }

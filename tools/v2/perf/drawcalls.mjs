@@ -20,10 +20,12 @@ const at = String(opt.at || '407,-110')
 const query = opt.q || '';
 
 await withBrowser({ width: 1600, height: 900, maxSeconds: 600 }, async (b) => {
-  await b.goto('http://127.0.0.1:5200/?mute' + query);
+  await b.goto('http://127.0.0.1:' + (opt.port || 5200) + '/?mute' + query);
   await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 600);
   await startGame(b);
-  await b.eval(`(() => { game.timeExternal = true; game.timeOfDay = 13; return 1; })()`);
+  await b.eval(
+    `(() => { game.timeExternal = true; game.timeOfDay = 13; return 1; })()`,
+  );
   await b.eval(fs.readFileSync('tools/v2/physics/labPage.js', 'utf8'));
   // the road graph only holds streamed tiles: go there first, then pick the road
   await b.eval(`(game.teleport(${at[0]}, undefined, ${at[1]}), 1)`);
@@ -33,16 +35,23 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 600 }, async (b) => {
     `(() => { const S = __lab.spot; game.teleport(S.x0 + S.rx * 2.4, undefined, S.z0 + S.rz * 2.4); return 1; })()`,
   );
   await b.sleep(12000);
-  await b.eval(`__lab.spawn('sedan3', 0).then(() => { __lab.v.playerDriven = false; return 1; })`);
+  await b.eval(
+    `__lab.spawn('sedan3', 0).then(() => { __lab.v.playerDriven = false; return 1; })`,
+  );
   await b.sleep(800);
   await b.eval('(game.enterVehicle(__lab.v), 1)');
   await b.sleep(2000);
-  const runP = b.eval(`__lab.run({ kmh: 45, sEnd: 200, maxT: 25 }).then(() => 1)`, 200000);
+  const runP = b.eval(
+    `__lab.run({ kmh: 45, sEnd: 200, maxT: 25 }).then(() => 1)`,
+    200000,
+  );
   await b.sleep(5000);
   const result = await b.eval(`(async () => {
     const r = game.renderer;
     const counts = new Map();
     const seen = new Map();
+    const groups = new Map();
+    const groupCounts = new Map();
     let frames = 0;
     const topName = (o) => {
       let n = o;
@@ -55,6 +64,15 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 600 }, async (b) => {
       const pass = r.shadowMap && camera && camera.isOrthographicCamera && camera !== game.camera ? 'shadow' : 'main';
       const key = pass + ' | ' + topName(object) + ' | ' + (object.isInstancedMesh ? 'inst' : object.isSkinnedMesh ? 'skin' : 'mesh');
       counts.set(key, (counts.get(key) || 0) + 1);
+      if (pass === 'main' && topName(object) === 'Group') {
+        let n = object;
+        while (n.parent && n.parent !== game.scene) n = n.parent;
+        const path = [];
+        for (let q = object; q && q !== game.scene && path.length < 4; q = q.parent) path.push(q.name || q.type);
+        const gkey = 'Group#' + n.id + ' kids=' + n.children.length + ' ud=' + Object.keys(n.userData || {}).join(',') + ' sample=' + path.reverse().join('/') + ' mat=' + (material.name || material.type);
+        groups.set(gkey.split(' sample=')[0], (groups.get(gkey.split(' sample=')[0]) || []).concat([gkey.split(' sample=')[1]]).slice(0, 4));
+        groupCounts.set(gkey.split(' sample=')[0], (groupCounts.get(gkey.split(' sample=')[0]) || 0) + 1);
+      }
       if (pass === 'main') {
         const gk = (object.isInstancedMesh ? 'I ' : 'M ') + (geometry.name || geometry.uuid.slice(0, 6)) + ' / ' + (material.name || material.type);
         let e = seen.get(gk);
@@ -89,7 +107,21 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 600 }, async (b) => {
     const meshRows = [...meshes].sort((a, b) => b[1] - a[1]).slice(0, 25);
     const drawn = [...seen].map(([k, set]) => [k, set.size]).sort((a, b) => b[1] - a[1]);
     const where = game.player.position;
-    return JSON.stringify({ where: [Math.round(where.x), Math.round(where.z)], distinctDrawnKinds: drawn.length, drawnObjects: drawn.reduce((s, x) => s + x[1], 0), drawnTop: drawn.slice(0, 40), livePools: live, distinctPools: pools.size, poolRows, meshRows, frames, perFrameTotal: +total.toFixed(1), byPass, info: game.renderer.info.render, top: rows.slice(0, 40) });
+    const describe = (id) => {
+      const g = game.scene.getObjectById(id);
+      if (!g) return null;
+      const p = new g.position.constructor();
+      g.getWorldPosition(p);
+      const kids = g.children.slice(0, 6).map((c) => {
+        const gp = c.geometry?.parameters ? JSON.stringify(c.geometry.parameters).slice(0, 60) : c.geometry?.type;
+        const tex = c.material?.map?.image?.src || c.material?.map?.image?.width || '';
+        return (c.name || c.type) + ' ' + gp + ' tex=' + String(tex).slice(-40) + ' ud=' + JSON.stringify(c.userData).slice(0, 60);
+      });
+      return { pos: [Math.round(p.x), Math.round(p.y), Math.round(p.z)], parentUd: JSON.stringify(g.userData).slice(0, 80), kids };
+    };
+    const detail = [...groupCounts].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k]) => [k, describe(+k.split('#')[1].split(' ')[0])]);
+    const groupRows = [...groupCounts].sort((a, b) => b[1] - a[1]).slice(0, 15).map(([k, v]) => [k, +(v / frames).toFixed(1), groups.get(k)]);
+    return JSON.stringify({ detail, groupRows, where: [Math.round(where.x), Math.round(where.z)], distinctDrawnKinds: drawn.length, drawnObjects: drawn.reduce((s, x) => s + x[1], 0), drawnTop: drawn.slice(0, 40), livePools: live, distinctPools: pools.size, poolRows, meshRows, frames, perFrameTotal: +total.toFixed(1), byPass, info: game.renderer.info.render, top: rows.slice(0, 40) });
   })()`);
   await runP.catch(() => {});
   fs.writeFileSync('docs/v2/reports/drawcalls.json', result);

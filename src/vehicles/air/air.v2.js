@@ -16,6 +16,11 @@ import { createSim, stepSim, attitude } from './flight/sim.js';
 import { createAirFx, makePropDisc } from './airfx.js';
 import AIRPORT_DATA from '../../world/airport/airports.json';
 
+// easy flight assist (Nov 26): ?flyassist=0 restores the full sim controls
+const EASY_FLIGHT =
+  typeof location === 'undefined' ||
+  new URLSearchParams(location.search).get('flyassist') !== '0';
+
 export const order = 186;
 const Q = typeof location !== 'undefined' ? location.search : '';
 const OFF = /[?&]air=0\b/.test(Q),
@@ -62,7 +67,9 @@ const AIRPORTS = [
     spawn: ['prop'],
   },
 ];
-const MOORINGS = [{ id: 'keylargo', near: [-836, 5272], spawn: ['floatplane'] }];
+const MOORINGS = [
+  { id: 'keylargo', near: [-836, 5272], spawn: ['floatplane'] },
+];
 
 export async function initV2(game) {
   if (OFF) return;
@@ -70,7 +77,8 @@ export async function initV2(game) {
     city = game.city;
   if (!scene || !world || !RAPIER || !city?.groundHeightAt) return;
   const QF = RAPIER.QueryFilterFlags,
-    STATIC_ONLY = QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS;
+    STATIC_ONLY =
+      QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS;
   const sea = () => city.seaLevel ?? -0.12;
   const fx = createAirFx(scene);
   const list = [];
@@ -111,6 +119,8 @@ export async function initV2(game) {
   const wq = {
     // world queries for the sim
     sea: sea(),
+    // the moving surface (sea level + the shared swell) for the floats: src/fx/water.v2.js
+    seaAt: (x, z) => (game.water ? game.water.surfaceAt(x, z) : sea()),
     ground: (x, z, y) => city.groundHeightAt(x, z, y),
     water: (x, z) => !!city.isWater?.(x, z),
     probe(a, b) {
@@ -121,7 +131,10 @@ export async function initV2(game) {
       if (len < 1e-3) return null;
       try {
         const h = world.castRayAndGetNormal(
-          new RAPIER.Ray({ x: a.x, y: a.y, z: a.z }, { x: dx / len, y: dy / len, z: dz / len }),
+          new RAPIER.Ray(
+            { x: a.x, y: a.y, z: a.z },
+            { x: dx / len, y: dy / len, z: dz / len },
+          ),
           len,
           true,
           STATIC_ONLY,
@@ -155,13 +168,23 @@ export async function initV2(game) {
         metalness: 0.6,
         roughness: 0.35,
       }),
-      tire = new THREE.MeshStandardMaterial({ color: 0x151515, roughness: 0.85 }),
-      hub = new THREE.MeshStandardMaterial({ color: 0x8d9195, metalness: 0.6, roughness: 0.4 });
+      tire = new THREE.MeshStandardMaterial({
+        color: 0x151515,
+        roughness: 0.85,
+      }),
+      hub = new THREE.MeshStandardMaterial({
+        color: 0x8d9195,
+        metalness: 0.6,
+        roughness: 0.4,
+      });
     for (const gp of T.gear) {
       const r = gp.r || 0.3,
         [x, , z] = gp.p,
         top = T.gearH + 0.25;
-      const s = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, top - r, 10), strut);
+      const s = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.07, 0.08, top - r, 10),
+        strut,
+      );
       s.position.set(x, r + (top - r) / 2, z);
       g.add(s);
       for (const sx of gp.steer ? [-0.14, 0.14] : [-0.2, 0.2]) {
@@ -172,7 +195,9 @@ export async function initV2(game) {
         w.position.set(x + sx, r, z);
         g.add(w);
         const hcap = new THREE.Mesh(
-          new THREE.CylinderGeometry(r * 0.55, r * 0.55, 0.24, 14).rotateZ(Math.PI / 2),
+          new THREE.CylinderGeometry(r * 0.55, r * 0.55, 0.24, 14).rotateZ(
+            Math.PI / 2,
+          ),
           hub,
         );
         hcap.position.copy(w.position);
@@ -250,11 +275,11 @@ export async function initV2(game) {
         body,
       );
       world.createCollider(
-        RAPIER.ColliderDesc.cuboid(T.wing.span / 2, 0.12, T.wing.chord / 2).setTranslation(
-          0,
-          T.wing.y - cg.y,
-          wz,
-        ),
+        RAPIER.ColliderDesc.cuboid(
+          T.wing.span / 2,
+          0.12,
+          T.wing.chord / 2,
+        ).setTranslation(0, T.wing.y - cg.y, wz),
         body,
       );
       if (T.floats)
@@ -281,7 +306,12 @@ export async function initV2(game) {
       discs,
       gearVis,
       name: `${T.brand} ${T.model}`,
-      spec: { brand: T.brand, model: T.model, label: `${T.brand} ${T.model}`, air: true },
+      spec: {
+        brand: T.brand,
+        model: T.model,
+        label: `${T.brand} ${T.model}`,
+        air: true,
+      },
       model: {
         key,
         brand: T.brand,
@@ -327,7 +357,11 @@ export async function initV2(game) {
         return p;
       },
       seatPosition() {
-        return new THREE.Vector3(T.seat[0] - cg.x, T.seat[1] - cg.y, T.seat[2] - cg.z)
+        return new THREE.Vector3(
+          T.seat[0] - cg.x,
+          T.seat[1] - cg.y,
+          T.seat[2] - cg.z,
+        )
           .applyQuaternion(S.q)
           .add(S.pos);
       },
@@ -357,7 +391,8 @@ export async function initV2(game) {
     A.mesh.position.copy(S.pos);
     A.mesh.quaternion.copy(S.q);
     if (!A.active && S.onWater !== true && A.home?.water)
-      A.mesh.position.y += Math.sin(game.clock.elapsed * 1.3 + A.mesh.id) * 0.04;
+      A.mesh.position.y +=
+        Math.sin(game.clock.elapsed * 1.3 + A.mesh.id) * 0.04;
     // props: visible blades at low rpm, blur disc at speed
     for (const p of A.discs) {
       const spin = S.rpm * (T.maxRpm / 60) * Math.PI * 2;
@@ -438,13 +473,26 @@ export async function initV2(game) {
       out = [];
     for (let z = z0; z < z1; z += 12)
       for (let x = x0; x < x1; x += 12) {
-        if (city.zoneAt(x, z) !== 'airport' && !(coverAt && /apron/.test(coverAt(x, z) || '')))
+        if (
+          city.zoneAt(x, z) !== 'airport' &&
+          !(coverAt && /apron/.test(coverAt(x, z) || ''))
+        )
           continue;
         const cv = coverAt ? coverAt(x, z) : '';
         const surf = city.surfaceAt?.(x, z) || '';
-        if (coverAt ? !/apron|taxiway/.test(cv || '') : !/concrete|asphalt/.test(surf)) continue;
+        if (
+          coverAt
+            ? !/apron|taxiway/.test(cv || '')
+            : !/concrete|asphalt/.test(surf)
+        )
+          continue;
         if (ap.runways.some((r) => distSeg(x, z, r) < 110)) continue;
-        if (ap.avoid.some(([a, b, c, d]) => x > a - 25 && x < c + 25 && z > b - 25 && z < d + 25))
+        if (
+          ap.avoid.some(
+            ([a, b, c, d]) =>
+              x > a - 25 && x < c + 25 && z > b - 25 && z < d + 25,
+          )
+        )
           continue;
         out.push({ x, z, cv });
       }
@@ -456,7 +504,8 @@ export async function initV2(game) {
       bn = -1;
     for (const c of cands) {
       let n = 0;
-      for (const d of cands) if (Math.abs(d.x - c.x) < 70 && Math.abs(d.z - c.z) < 70) n++;
+      for (const d of cands)
+        if (Math.abs(d.x - c.x) < 70 && Math.abs(d.z - c.z) < 70) n++;
       if (n > bn) {
         bn = n;
         best = c;
@@ -466,13 +515,16 @@ export async function initV2(game) {
     const sorted = cands
       .slice()
       .sort(
-        (a, b) => Math.hypot(a.x - best.x, a.z - best.z) - Math.hypot(b.x - best.x, b.z - best.z),
+        (a, b) =>
+          Math.hypot(a.x - best.x, a.z - best.z) -
+          Math.hypot(b.x - best.x, b.z - best.z),
       );
     const placed = [];
     for (const kind of kinds) {
       const R = kind === 'bizjet' ? 15 : 7.5;
       for (const c of sorted) {
-        if (placed.some((p) => Math.hypot(p.x - c.x, p.z - c.z) < p.R + R + 5)) continue;
+        if (placed.some((p) => Math.hypot(p.x - c.x, p.z - c.z) < p.R + R + 5))
+          continue;
         if (!groundRayOk(c.x, c.z, R)) continue;
         // nose toward the nearest runway (perpendicular), parked as on a GA line
         let rb = null,
@@ -491,7 +543,13 @@ export async function initV2(game) {
           nx = -dz / L,
           nz = dx / L;
         const toward = (ax - c.x) * nx + (az - c.z) * nz > 0 ? 1 : -1;
-        placed.push({ kind, x: c.x, z: c.z, R, heading: Math.atan2(nx * toward, nz * toward) });
+        placed.push({
+          kind,
+          x: c.x,
+          z: c.z,
+          R,
+          heading: Math.atan2(nx * toward, nz * toward),
+        });
         break;
       }
     }
@@ -509,13 +567,15 @@ export async function initV2(game) {
         let ok = true;
         for (let k = 0; k < 10 && ok; k++) {
           const b = (k / 10) * Math.PI * 2;
-          if (!city.isWater(x + Math.cos(b) * 16, z + Math.sin(b) * 16)) ok = false;
+          if (!city.isWater(x + Math.cos(b) * 16, z + Math.sin(b) * 16))
+            ok = false;
         }
         if (!ok || (city.seabedDepthAt?.(x, z) ?? 3) < 1.0) continue;
         let shore = false;
         for (let k = 0; k < 12 && !shore; k++) {
           const b = (k / 12) * Math.PI * 2;
-          if (!city.isWater(x + Math.cos(b) * 45, z + Math.sin(b) * 45)) shore = true;
+          if (!city.isWater(x + Math.cos(b) * 45, z + Math.sin(b) * 45))
+            shore = true;
         }
         if (!shore) continue;
         if (r < bd) {
@@ -534,7 +594,12 @@ export async function initV2(game) {
       cx: (a.rect[0] + a.rect[2]) / 2,
       cz: (a.rect[1] + a.rect[3]) / 2,
     })),
-    ...MOORINGS.map((m) => ({ ...m, kind: 'mooring', cx: m.near[0], cz: m.near[1] })),
+    ...MOORINGS.map((m) => ({
+      ...m,
+      kind: 'mooring',
+      cx: m.near[0],
+      cz: m.near[1],
+    })),
   ];
   for (const s of sites) {
     s.state = 'idle';
@@ -547,7 +612,11 @@ export async function initV2(game) {
     s.state = 'busy';
     try {
       if (s.kind === 'airport') {
-        if (city.collidersReadyAt && !city.collidersReadyAt(s.cx, s.cz) && s.tries++ < 20) {
+        if (
+          city.collidersReadyAt &&
+          !city.collidersReadyAt(s.cx, s.cz) &&
+          s.tries++ < 20
+        ) {
           s.state = 'idle';
           s.next = game.clock.elapsed + 3;
           return;
@@ -558,9 +627,18 @@ export async function initV2(game) {
         const spots = ga.length
           ? s.spawn
               .map((kind, i) => {
-                const g = kind === 'bizjet' ? ga[ga.length - 1] : ga[Math.min(i, ga.length - 2)];
+                const g =
+                  kind === 'bizjet'
+                    ? ga[ga.length - 1]
+                    : ga[Math.min(i, ga.length - 2)];
                 return (
-                  g && { kind, x: g.x, z: g.z, heading: g.heading, R: kind === 'bizjet' ? 15 : 7.5 }
+                  g && {
+                    kind,
+                    x: g.x,
+                    z: g.z,
+                    heading: g.heading,
+                    R: kind === 'bizjet' ? 15 : 7.5,
+                  }
                 );
               })
               .filter(Boolean)
@@ -605,7 +683,8 @@ export async function initV2(game) {
     for (const s of sites) {
       const d = Math.hypot(pp.x - s.cx, pp.z - s.cz);
       // far away: hide only (never remove Rapier bodies at runtime: other systems may still hold the vehicle / handles)
-      if (s.state === 'idle' && d < 1500 && game.clock.elapsed >= s.next) populate(s);
+      if (s.state === 'idle' && d < 1500 && game.clock.elapsed >= s.next)
+        populate(s);
       if (s.state === 'live')
         for (const A of s.planes) {
           const show = d < 2800 || A.playerDriven || A.active;
@@ -617,6 +696,73 @@ export async function initV2(game) {
   // ---------------------------------------------------------------- input, physics, effects
   const inp = game.input;
   const key = (c) => !!inp?.down?.(c);
+  // Rollout help for the jets (Nov 24, showcase pass): ground spoilers deploy on touchdown with the throttle closed,
+  // and held brakes stop like a fighter's anti-skid brakes with a drag chute. The wheel friction alone (0.65 on the
+  // mains) let a jet touching down near 300 km/h overrun Miami's 1.3 km runway into the trees with Space held.
+  const SPOILER_DECEL = 1.8; // m/s2 with the throttle closed
+  const BRAKE_DECEL = 4.5; // m/s2 more with the brakes held
+  function rolloutAssist(A, h) {
+    const S = A.S;
+    // the jets: the fast landers (rotation speed 50 m/s and up; the props rotate near 30)
+    if ((A.T.vRot ?? 0) < 50 || !S.onGround || S.destroyed) return;
+    const vx = S.vel.x;
+    const vz = S.vel.z;
+    const sp = Math.hypot(vx, vz);
+    if (sp < 0.5) return;
+    let dec = 0;
+    if (S.ctl.throttle < 0.1 && sp > 15) dec += SPOILER_DECEL;
+    if (S.ctl.brake > 0.5) dec += BRAKE_DECEL;
+    if (!dec) return;
+    const k = Math.max(0, sp - dec * h) / sp;
+    S.vel.x = vx * k;
+    S.vel.z = vz * k;
+  }
+
+  // The soft edge of the world (Nov 24): an aircraft flown out past the map gets a warning, then its stick is eased
+  // into a turn back toward the middle (it used to fly on for kilometers over nothing).
+  const EDGE = { minX: -7700, maxX: 3883, minZ: -8800, maxZ: 7623 };
+  const EDGE_WARN = 400; // m inside the edge: the warning
+  const EDGE_FULL = 600; // m past the edge: the turn is fully automatic
+  let edgeToldAt = -99;
+  const _ef = new THREE.Vector3();
+  const _er = new THREE.Vector3();
+  function edgeTurn(A, dt) {
+    const S = A.S;
+    const c = S.ctl;
+    if (S.onGround || S.onWater) return;
+    const p = S.pos;
+    // how far inside (+) or outside (-) the nearest edge he is
+    const inside = Math.min(
+      p.x - EDGE.minX,
+      EDGE.maxX - p.x,
+      p.z - EDGE.minZ,
+      EDGE.maxZ - p.z,
+    );
+    if (inside > EDGE_WARN) return;
+    const t = game.clock.elapsed;
+    if (t - edgeToldAt > 6) {
+      edgeToldAt = t;
+      game.hud?.notify?.('Leaving the area: turn back', 3000);
+    }
+    if (inside > 0) return;
+    // past the edge: blend the roll toward a bank that turns him to the map's middle
+    const w = clamp(-inside / EDGE_FULL, 0.25, 1);
+    _ef.set(0, 0, 1).applyQuaternion(S.q);
+    _er.set(1, 0, 0).applyQuaternion(S.q);
+    const hdg = Math.atan2(_ef.x, _ef.z);
+    const bank = Math.asin(clamp(_er.y, -1, 1));
+    const cx = (EDGE.minX + EDGE.maxX) / 2;
+    const cz = (EDGE.minZ + EDGE.maxZ) / 2;
+    const want = Math.atan2(cx - p.x, cz - p.z);
+    const err = Math.atan2(Math.sin(want - hdg), Math.cos(want - hdg));
+    const bankWant = clamp(-err * 1.6, -0.7, 0.7);
+    const roll = clamp((bankWant - bank) * 2.2, -1, 1);
+    c.roll += (roll - c.roll) * w;
+    // and hold the nose near level while it turns
+    const pitch = clamp(-_ef.y * 2 + S.w.x * 0.4, -0.6, 0.6);
+    c.pitch += (pitch - c.pitch) * w * 0.6;
+  }
+
   function readControls(A, dt) {
     const S = A.S,
       c = S.ctl,
@@ -627,7 +773,11 @@ export async function initV2(game) {
     }
     const W = key('KeyW'),
       Sk = key('KeyS');
-    c.throttle = clamp(c.throttle + ((W ? 1 : 0) - (Sk ? 1 : 0)) * dt * 0.7, 0, 1);
+    c.throttle = clamp(
+      c.throttle + ((W ? 1 : 0) - (Sk ? 1 : 0)) * dt * 1.6,
+      0,
+      1,
+    );
     const ax = (a, b) => (key(a) ? 1 : 0) - (key(b) ? 1 : 0);
     const ease = (cur, want, r) => cur + clamp(want - cur, -r * dt, r * dt);
     // mouse = the stick (user: W/S only set the throttle, the camera/mouse does the tilt): mouse movement pushes a virtual stick
@@ -648,16 +798,45 @@ export async function initV2(game) {
       }
     }
     const keyRoll = ax('KeyD', 'KeyA'),
-      keyPitch = (key('KeyK') || key('Numpad5') ? 1 : 0) - (key('KeyI') || key('Numpad8') ? 1 : 0);
-    c.roll = ease(c.roll, clamp(keyRoll + st.x, -1, 1), 7);
-    c.yaw = ease(c.yaw, ax('KeyE', 'KeyQ'), 4);
-    c.pitch = ease(c.pitch, clamp(keyPitch + st.y, -1, 1), 7);
-    c.brake = key('Space') ? 1 : S.onGround && c.throttle < 0.02 && S.vel.length() < 1 ? 1 : 0;
+      keyPitch =
+        (key('KeyK') || key('Numpad5') || key('ArrowDown') ? 1 : 0) -
+        (key('KeyI') || key('Numpad8') || key('ArrowUp') ? 1 : 0);
+    const airborne = !S.onGround && !S.onWater;
+    if (EASY_FLIGHT && airborne) {
+      // easy flight: A / D (or Q / E, or the arrows) turn tight, the wings bank into the turn by themselves and
+      // come level when let go; the mouse (up / down) or K / I is the nose, which settles near level hands off
+      const turn = clamp(
+        keyRoll + ax('KeyE', 'KeyQ') + ax('ArrowRight', 'ArrowLeft'),
+        -1,
+        1,
+      );
+      const E = S.assist || (S.assist = { turn: 0, turnRate: 0.85 });
+      E.turn = ease(E.turn, turn, 3);
+      const att = attitude(S);
+      c.roll = clamp((E.turn * 0.6 - att.roll) * 2.5, -1, 1);
+      c.yaw = 0;
+      const pin = clamp(keyPitch + st.y * 0.7, -1, 1);
+      c.pitch =
+        Math.abs(pin) > 0.05
+          ? ease(c.pitch, pin, 6)
+          : ease(c.pitch, clamp((0.04 - att.pitch) * 1.5, -0.4, 0.4), 6);
+    } else {
+      if (S.assist) S.assist.turn = 0;
+      c.roll = ease(c.roll, clamp(keyRoll + st.x, -1, 1), 7);
+      c.yaw = ease(c.yaw, ax('KeyE', 'KeyQ'), 4);
+      c.pitch = ease(c.pitch, clamp(keyPitch + st.y, -1, 1), 7);
+    }
+    c.brake = key('Space')
+      ? 1
+      : S.onGround && c.throttle < 0.02 && S.vel.length() < 1
+        ? 1
+        : 0;
     if (inp.pressed?.('KeyX')) c.flaps = Math.min(1, c.flaps + 0.5);
     if (inp.pressed?.('KeyZ')) c.flaps = Math.max(0, c.flaps - 0.5);
     if (inp.pressed?.('KeyG') && A.T.retract && !(S.onGround && c.gearDown))
       c.gearDown = !c.gearDown;
     if (inp.pressed?.('KeyV')) A.camMode = (A.camMode + 1) % 3;
+    edgeTurn(A, dt);
   }
   let lastDriven = null;
   function fixed(h) {
@@ -681,6 +860,7 @@ export async function initV2(game) {
       wq.sea = sea();
       stepSim(S, h / 2, wq);
       stepSim(S, h / 2, wq);
+      if (A.playerDriven) rolloutAssist(A, h);
       if (!Number.isFinite(S.pos.x + S.pos.y + S.pos.z + S.q.x + S.vel.x)) {
         console.warn('[air] sim NaN, reset');
         S.vel.set(0, 0, 0);
@@ -688,8 +868,17 @@ export async function initV2(game) {
         S.q.identity();
         S.pos.copy(A.mesh.position);
       }
-      A.body.setNextKinematicTranslation({ x: S.pos.x, y: S.pos.y, z: S.pos.z });
-      A.body.setNextKinematicRotation({ x: S.q.x, y: S.q.y, z: S.q.z, w: S.q.w });
+      A.body.setNextKinematicTranslation({
+        x: S.pos.x,
+        y: S.pos.y,
+        z: S.pos.z,
+      });
+      A.body.setNextKinematicRotation({
+        x: S.q.x,
+        y: S.q.y,
+        z: S.q.z,
+        w: S.q.w,
+      });
       for (const e of S.events) handleEvent(A, e);
       S.events.length = 0;
       const sp = S.vel.length();
@@ -715,7 +904,9 @@ export async function initV2(game) {
   }
   const T_rpm = (A) =>
     A.T.idleRpm +
-    (A.T.maxRpm - A.T.idleRpm) * clamp((A.S.rpm - 0.28) / 0.72, 0, 1) * (A.S.rpm > 0.05 ? 1 : 0);
+    (A.T.maxRpm - A.T.idleRpm) *
+      clamp((A.S.rpm - 0.28) / 0.72, 0, 1) *
+      (A.S.rpm > 0.05 ? 1 : 0);
   function handleEvent(A, e) {
     const S = A.S;
     if (e.type === 'crash')
@@ -738,7 +929,10 @@ export async function initV2(game) {
       if (A.dmgLog.length > 30) A.dmgLog.shift();
     }
     if (e.type === 'damage' && A.playerDriven && e.amount > 0.08)
-      game.hud?.notify?.(S.damage > 0.7 ? 'Aircraft badly damaged' : 'Aircraft damaged', 1500);
+      game.hud?.notify?.(
+        S.damage > 0.7 ? 'Aircraft badly damaged' : 'Aircraft damaged',
+        1500,
+      );
     else if (e.type === 'destroyed') {
       A.disabled = true;
       A.engineOn = false;
@@ -809,8 +1003,11 @@ export async function initV2(game) {
         });
       // spray from the floats (and wheels / hull in the water)
       if (S.onWater && sp > 2.5) {
-        const k = clamp((sp - 2.5) / 18, 0, 1) * (1 - clamp((sp - 34) / 10, 0, 0.7));
-        for (const fl of S.floats.length ? S.floats.filter((f, i) => i < 2 && f.contact) : []) {
+        const k =
+          clamp((sp - 2.5) / 18, 0, 1) * (1 - clamp((sp - 34) / 10, 0, 0.7));
+        for (const fl of S.floats.length
+          ? S.floats.filter((f, i) => i < 2 && f.contact)
+          : []) {
           _w.copy(fl.c).applyQuaternion(S.q).add(S.pos);
           _w.y = sea() + 0.05;
           fx.emitSpray(_w, S.vel, k, dt);
@@ -886,7 +1083,8 @@ export async function initV2(game) {
     _f.set(0, 0, 1).applyQuaternion(S.q);
     _u.set(0, 1, 0).applyQuaternion(S.q);
     // up: mostly the world's up in normal flight (horizon stays calm), the plane's own up in loops / inverted
-    const wUp = clamp(1 - (Math.abs(_f.y) - 0.55) / 0.35, 0, 1) * (_u.y > 0.15 ? 1 : 0);
+    const wUp =
+      clamp(1 - (Math.abs(_f.y) - 0.55) / 0.35, 0, 1) * (_u.y > 0.15 ? 1 : 0);
     const upDes = _t
       .copy(_u)
       .lerp(_o.set(0, 1, 0), 0.75 * wUp)
@@ -915,7 +1113,10 @@ export async function initV2(game) {
     if (mode === 2) {
       // cockpit
       const seat = A.seatPosition();
-      cam.position.copy(seat).addScaledVector(_u, 0.62).addScaledVector(_f, -0.05);
+      cam.position
+        .copy(seat)
+        .addScaledVector(_u, 0.62)
+        .addScaledVector(_f, -0.05);
       cam.up.copy(_u);
       cam.lookAt(_p.copy(cam.position).addScaledVector(_f, 50));
       if (orbitYaw || orbitPitch) {
@@ -923,9 +1124,15 @@ export async function initV2(game) {
         cam.rotateX(-orbitPitch * 0.6);
       }
     } else {
-      const dist = T.chase.dist * (mode === 1 ? 1.9 : 1) * (1 + clamp(sp / 120, 0, 0.25)),
+      const dist =
+          T.chase.dist *
+          (mode === 1 ? 1.9 : 1) *
+          (1 + clamp(sp / 120, 0, 0.25)),
         hgt = T.chase.height * (mode === 1 ? 1.6 : 1);
-      const back = _o.copy(camFwd).multiplyScalar(-dist).applyAxisAngle(camUp, orbitYaw);
+      const back = _o
+        .copy(camFwd)
+        .multiplyScalar(-dist)
+        .applyAxisAngle(camUp, orbitYaw);
       const side = _t.crossVectors(camUp, back).normalize();
       back.applyAxisAngle(side, -orbitPitch * 0.8);
       const want = _w.copy(S.pos).add(back).addScaledVector(camUp, hgt);
@@ -969,18 +1176,21 @@ export async function initV2(game) {
     if (!hudEl) {
       const st = document.createElement('style');
       st.textContent = `.ps-speedo.ps-air .ps-gear{opacity:0}.ps-air-read{position:absolute;right:6px;top:-24px;white-space:nowrap;font:600 12px/1.2 var(--ps-font, system-ui, sans-serif);letter-spacing:.08em;color:#f4f1ea;text-shadow:0 1px 2px rgba(0,0,0,.7);display:none;gap:12px}
-.ps-speedo.ps-air .ps-air-read{display:flex}.ps-air-read b{font-weight:800;color:#fff}.ps-air-read .warn{color:#ff6a5c}`;
+.ps-speedo.ps-air .ps-air-read{display:flex}.ps-air-read b{font-weight:800;color:#fff}.ps-air-read .warn{color:#ff6a5c}
+.ps-hud.driving.ps-flying .ps-area{bottom:262px}`; // QA Nov 22: the area card clears the ALT / THR line over the speedometer
       document.head.appendChild(st);
       hudEl = document.createElement('div');
       hudEl.className = 'ps-air-read';
       sp.appendChild(hudEl);
     }
     sp.classList.toggle('ps-air', !!A);
+    sp.closest('.ps-hud')?.classList.toggle('ps-flying', !!A);
     // throttle lever on screen: a vertical bar that stays where the lever is set (W / S move it), plus the mouse stick marker
+    // (QA Nov 22: on the right under the money column; on the left it ran through the radio feed and the vehicle card)
     if (!barEl) {
       const st2 = document.createElement('style');
-      st2.textContent = `.ps-thr{position:fixed;left:28px;top:50%;transform:translateY(-50%);width:46px;display:none;flex-direction:column;align-items:center;gap:8px;z-index:30;pointer-events:none;font:700 11px/1 var(--ps-cond, system-ui, sans-serif);letter-spacing:.14em;color:#f3ede2;text-shadow:0 1px 2px rgba(0,0,0,.8)}
-.ps-thr.on{display:flex}.ps-thr .trk{position:relative;width:16px;height:190px;border-radius:9px;background:rgba(8,12,20,.62);box-shadow:inset 0 0 0 1px rgba(243,237,226,.28);overflow:hidden}
+      st2.textContent = `.ps-thr{position:fixed;right:34px;top:max(200px,24vh);width:46px;display:none;flex-direction:column;align-items:center;gap:8px;z-index:30;pointer-events:none;font:700 11px/1 var(--ps-cond, system-ui, sans-serif);letter-spacing:.14em;color:#f3ede2;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+.ps-thr.on{display:flex}.ps-thr .trk{position:relative;width:16px;height:min(150px,18vh);border-radius:9px;background:rgba(8,12,20,.62);box-shadow:inset 0 0 0 1px rgba(243,237,226,.28);overflow:hidden}
 .ps-thr .fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#d462ff,#ff8ad9);border-radius:9px;transition:height .08s linear}
 .ps-thr .tick{position:absolute;left:0;right:0;height:1px;background:rgba(243,237,226,.35)}
 .ps-thr .val{font-size:15px;letter-spacing:.06em}`;

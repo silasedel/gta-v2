@@ -16,7 +16,8 @@ export function buildNav(plan, colliders, o = {}) {
       i1 = Math.min(nx - 1, Math.floor((bx - x0) / cell)),
       j0 = Math.max(0, Math.floor((az - z0) / cell)),
       j1 = Math.min(nz - 1, Math.floor((bz - z0) / cell));
-    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) blocked[j * nx + i] = 1;
+    for (let j = j0; j <= j1; j++)
+      for (let i = i0; i <= i1; i++) blocked[j * nx + i] = 1;
   };
   for (const c of colliders) {
     const [x, y, z, hx, hy, hz, ry] = c;
@@ -36,7 +37,10 @@ export function buildNav(plan, colliders, o = {}) {
     for (let i = 0; i < nx; i++) {
       const x = x0 + (i + 0.5) * cell,
         z = z0 + (j + 0.5) * cell;
-      if (z < plan.lot.z1 - 0.05 && (x < plan.lot.x0 + 0.05 || x > plan.lot.x1 - 0.05))
+      if (
+        z < plan.lot.z1 - 0.05 &&
+        (x < plan.lot.x0 + 0.05 || x > plan.lot.x1 - 0.05)
+      )
         blocked[j * nx + i] = 1;
     }
   const idx = (x, z) => {
@@ -64,7 +68,8 @@ export function buildNav(plan, colliders, o = {}) {
       for (let di = -n; di <= n; di++) {
         const i = ci + di,
           j = cj + dj;
-        if (i < 0 || j < 0 || i >= nx || j >= nz || blocked[j * nx + i]) continue;
+        if (i < 0 || j < 0 || i >= nx || j >= nz || blocked[j * nx + i])
+          continue;
         const d = di * di + dj * dj;
         if (d < bd) {
           bd = d;
@@ -113,7 +118,8 @@ export function buildNav(plan, colliders, o = {}) {
       guard = 0;
     while (heap.length && guard++ < 40000) {
       let bi = 0;
-      for (let i = 1; i < heap.length; i++) if (f.get(heap[i]) < f.get(heap[bi])) bi = i;
+      for (let i = 1; i < heap.length; i++)
+        if (f.get(heap[i]) < f.get(heap[bi])) bi = i;
       const cur = heap.splice(bi, 1)[0];
       if (cur === g) {
         found = true;
@@ -130,7 +136,8 @@ export function buildNav(plan, colliders, o = {}) {
           if (i < 0 || j < 0 || i >= nx || j >= nz) continue;
           const k = j * nx + i;
           if (blocked[k] || open[k] === gen + 1e6) continue;
-          if (di && dj && (blocked[cj * nx + i] || blocked[j * nx + ci])) continue;
+          if (di && dj && (blocked[cj * nx + i] || blocked[j * nx + ci]))
+            continue;
           const ng = gS[cur] + (di && dj ? 1.414 : 1);
           if (stamp[k] === gen && ng >= gS[k]) continue;
           const fresh = stamp[k] !== gen;
@@ -160,5 +167,18 @@ export function buildNav(plan, colliders, o = {}) {
     }
     return out;
   }
-  return { cell, nx, nz, x0, z0, blocked, free, nearestFree, los, path, idx, center };
+  return {
+    cell,
+    nx,
+    nz,
+    x0,
+    z0,
+    blocked,
+    free,
+    nearestFree,
+    los,
+    path,
+    idx,
+    center,
+  };
 }

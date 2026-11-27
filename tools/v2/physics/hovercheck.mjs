@@ -68,11 +68,13 @@ await withBrowser({ width: 960, height: 540, maxSeconds: 900 }, async (b) => {
     const cars = JSON.parse(await b.eval(SCAN));
     const bad = cars.filter(
       (c) =>
-      (c.gap != null && Math.abs(c.gap) > 0.12) ||
-      c.tuck.some((u) => u > 0.1) ||
-      c.wheelGap.some((g) => g != null && g > 0.12),
+        (c.gap != null && Math.abs(c.gap) > 0.12) ||
+        c.tuck.some((u) => u > 0.1) ||
+        c.wheelGap.some((g) => g != null && g > 0.12),
     );
-    console.log(`spot ${x},${z}: ${cars.length} cars, ${bad.length} suspicious`);
+    console.log(
+      `spot ${x},${z}: ${cars.length} cars, ${bad.length} suspicious`,
+    );
     for (const c of bad) console.log('  ', JSON.stringify(c));
   }
 });

@@ -31,7 +31,12 @@ export const OPERATORS = {
     text: 'Conch Coast',
     font: 'italic 700 40px Georgia, serif',
   },
-  'Keys Island Link': { a: '#159a8c', b: '#ffcf3a', text: 'KEYS LINK', font: '800 40px Arial' },
+  'Keys Island Link': {
+    a: '#159a8c',
+    b: '#ffcf3a',
+    text: 'KEYS LINK',
+    font: '800 40px Arial',
+  },
 };
 const cache = new Map();
 const hexRGB = (h) => [
@@ -62,7 +67,8 @@ function paint(img, kind, op, recolorOnly = false) {
       sat = mx - mn;
     if (sat < 55 || mx < 60) continue;
     const y = (i / 4 / W) | 0;
-    if (kind === 'jet' && !recolorOnly && y > H * 0.62 && (i / 4) % W > W * 0.5) continue; // engine / misc photos: leave them alone
+    if (kind === 'jet' && !recolorOnly && y > H * 0.62 && (i / 4) % W > W * 0.5)
+      continue; // engine / misc photos: leave them alone
     const lum = mx / 255;
     let tgt = null;
     if (kind === 'jet')
@@ -151,7 +157,8 @@ export function applyLivery(root, kind, opName) {
     const mats = [].concat(o.material).map((m) => {
       const img = m.map?.image;
       if (!img || !img.width || img.width < 512) return m;
-      if (kind === 'jet' && !/Gltfnode(01|11|111|521)Mtl/.test(m.name || '')) return m;
+      if (kind === 'jet' && !/Gltfnode(01|11|111|521)Mtl/.test(m.name || ''))
+        return m;
       if (kind === 'turboprop' && !/Livery/i.test(m.name || '')) return m;
       const key = m.uuid + '|' + opName;
       let mm = cache.get(key);

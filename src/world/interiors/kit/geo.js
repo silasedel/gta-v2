@@ -37,9 +37,15 @@ const unit = (key, make) => {
 };
 export const unitBox = () => unit('box', () => new THREE.BoxGeometry(1, 1, 1));
 export const unitCyl = (seg = 12, r2 = 1, open = false) =>
-  unit(`cyl${seg}:${r2}:${open}`, () => new THREE.CylinderGeometry(r2, 1, 1, seg, 1, open));
+  unit(
+    `cyl${seg}:${r2}:${open}`,
+    () => new THREE.CylinderGeometry(r2, 1, 1, seg, 1, open),
+  );
 export const unitSphere = (seg = 10) =>
-  unit('sph' + seg, () => new THREE.SphereGeometry(1, seg, Math.max(4, Math.round(seg * 0.7))));
+  unit(
+    'sph' + seg,
+    () => new THREE.SphereGeometry(1, seg, Math.max(4, Math.round(seg * 0.7))),
+  );
 export const unitPlane = () => unit('pl', () => new THREE.PlaneGeometry(1, 1));
 
 export class Geo {
@@ -79,7 +85,11 @@ export class Geo {
   }
   _part(mat) {
     let p = this.parts.get(mat);
-    if (!p) this.parts.set(mat, (p = { pos: [], nor: [], uv: [], idx: [], idxF: [], n: 0 }));
+    if (!p)
+      this.parts.set(
+        mat,
+        (p = { pos: [], nor: [], uv: [], idx: [], idxF: [], n: 0 }),
+      );
     return p;
   }
 
@@ -102,7 +112,11 @@ export class Geo {
       _nn.fromBufferAttribute(N, i).applyMatrix3(_n3).normalize();
       p.pos.push(_p.x, _p.y, _p.z);
       p.nor.push(_nn.x, _nn.y, _nn.z);
-      if (r) p.uv.push(r[0] + U.getX(i) * (r[2] - r[0]), r[1] + U.getY(i) * (r[3] - r[1]));
+      if (r)
+        p.uv.push(
+          r[0] + U.getX(i) * (r[2] - r[0]),
+          r[1] + U.getY(i) * (r[3] - r[1]),
+        );
       else if (uvw) {
         const ax = Math.abs(_nn.x),
           ay = Math.abs(_nn.y),
@@ -126,7 +140,12 @@ export class Geo {
   }
   // ---- primitives (centered at x, y, z unless noted). o: { ry, rx, rz, uvRect, uvw }
   box(mat, x, y, z, sx, sy, sz, o) {
-    return this.add(mat, unitBox(), M4(x, y, z, o?.ry || 0, sx, sy, sz, o?.rx || 0, o?.rz || 0), o);
+    return this.add(
+      mat,
+      unitBox(),
+      M4(x, y, z, o?.ry || 0, sx, sy, sz, o?.rx || 0, o?.rz || 0),
+      o,
+    );
   }
   boxB(mat, x, y0, z, sx, sy, sz, o) {
     return this.box(mat, x, y0 + sy / 2, z, sx, sy, sz, o);
@@ -146,7 +165,15 @@ export class Geo {
     return this.add(
       mat,
       unitSphere(o?.seg || 10),
-      M4(x, y, z, o?.ry || 0, r * (o?.sx || 1), r * (o?.sy || 1), r * (o?.sz || 1)),
+      M4(
+        x,
+        y,
+        z,
+        o?.ry || 0,
+        r * (o?.sx || 1),
+        r * (o?.sy || 1),
+        r * (o?.sz || 1),
+      ),
       o,
     );
   }
@@ -161,7 +188,12 @@ export class Geo {
             Math.max(1, Math.ceil(h / st)),
           )
         : unitPlane();
-    return this.add(mat, g, M4(x, y, z, o?.ry || 0, w, h, 1, o?.rx || 0, o?.rz || 0), o);
+    return this.add(
+      mat,
+      g,
+      M4(x, y, z, o?.ry || 0, w, h, 1, o?.rx || 0, o?.rz || 0),
+      o,
+    );
   }
   // surface of revolution from a profile [[r, y], ...] (bottom to top), base at y
   lathe(mat, pts, x, y, z, o) {
@@ -172,7 +204,17 @@ export class Geo {
     return this.add(
       mat,
       g,
-      M4(x, y, z, o?.ry || 0, o?.s || 1, o?.s || 1, o?.s || 1, o?.rx || 0, o?.rz || 0),
+      M4(
+        x,
+        y,
+        z,
+        o?.ry || 0,
+        o?.s || 1,
+        o?.s || 1,
+        o?.s || 1,
+        o?.rx || 0,
+        o?.rz || 0,
+      ),
       o,
     );
   }
@@ -185,7 +227,12 @@ export class Geo {
       curveSegments: o?.curve || 6,
     });
     g.translate(0, 0, -depth / 2);
-    return this.add(mat, g, M4(x, y, z, o?.ry || 0, 1, 1, 1, o?.rx || 0, o?.rz || 0), o);
+    return this.add(
+      mat,
+      g,
+      M4(x, y, z, o?.ry || 0, 1, 1, 1, o?.rx || 0, o?.rz || 0),
+      o,
+    );
   }
   // tube along a polyline [[x, y, z], ...] (cables, rails, neon)
   tube(mat, pts, r, o) {
@@ -197,7 +244,13 @@ export class Geo {
     );
     return this.add(
       mat,
-      new THREE.TubeGeometry(c, o?.segs || pts.length * 5, r, o?.seg || 6, false),
+      new THREE.TubeGeometry(
+        c,
+        o?.segs || pts.length * 5,
+        r,
+        o?.seg || 6,
+        false,
+      ),
       null,
       o,
     );
@@ -239,12 +292,18 @@ export class Geo {
       g.setAttribute('uv', new THREE.BufferAttribute(d.uv, 2));
       if (d.col) {
         g.setAttribute('color', new THREE.BufferAttribute(d.col, 3));
-        g.setAttribute(mat.userData.mergeAttr, new THREE.BufferAttribute(d.ext, 2));
+        g.setAttribute(
+          mat.userData.mergeAttr,
+          new THREE.BufferAttribute(d.ext, 2),
+        );
       }
       g.setIndex(new THREE.BufferAttribute(d.idx, 1));
       if (mat.userData.baked) {
         for (const k of ['bk0', 'bk1', 'bk2'])
-          g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(d.n * 3), 3));
+          g.setAttribute(
+            k,
+            new THREE.BufferAttribute(new Float32Array(d.n * 3), 3),
+          );
         ranges.push({ g, start: total, n: d.n });
         total += d.n;
       }

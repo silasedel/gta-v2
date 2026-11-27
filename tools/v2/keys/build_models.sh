@@ -39,3 +39,5 @@ rm -rf "$X"
 # deck and dock (r2-keys, last pass): wicker chair (FBX, decimated to 9k) and the fishing supplies set (.blend, one piece per object)
 P="$M/Chairs/Wicker Chair 1 - Low-Poly Wicker Chair"; FBX="$P/source/wicker chair.fbx" TEX="$P/textures" "$B" -b -Y --factory-startup --python-exit-code 1 --python tools/v2/keys/blender/import_fbx.py -- public/assets/models/keys/wicker_chair.glb 1 1024 join "" 9000 base 2>&1 | grep -E "CONV|rror"
 c "Fishing Gear/Fishing Gear 2 - Fishing Supplies Set/source/inner_FishingSupplies/FishingSupplies.blend" public/assets/models/keys/fishing_gear.glb 0.012 1024 splitc "Empty" 0 base
+# front-door view (Nov 19): the boat trailer under the boats beside the drive and the roll-off
+P="$M/Boats/Boat Trailer 1 - Boat Trailer"; FBX="$P/source/inner_Sketchfab/Untitled.obj" TEX="$P/textures" "$B" -b -Y --factory-startup --python-exit-code 1 --python tools/v2/keys/blender/import_fbx.py -- public/assets/models/keys/boat_trailer.glb 0.55 1024 join "" 9000 base 2>&1 | grep -E "CONV|rror"

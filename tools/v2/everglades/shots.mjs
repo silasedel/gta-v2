@@ -19,18 +19,31 @@ for (let i = 0; i < a.length; i++)
 const DIR = path.resolve('docs/v2/shots/everglades_r7');
 fs.mkdirSync(DIR, { recursive: true });
 const SPOTS = o.spots ? JSON.parse(fs.readFileSync(o.spots, 'utf8')) : {},
-  only = o.only ? String(o.only).split(',') : Object.keys(SPOTS).filter((k) => !SPOTS[k].skip);
+  only = o.only
+    ? String(o.only).split(',')
+    : Object.keys(SPOTS).filter((k) => !SPOTS[k].skip);
 const SET = o.set || 'r',
   rep = { set: SET, when: new Date().toISOString(), runs: {} },
   CAMS = {};
 await withBrowser(
-  { width: +(o.w || 1600), height: +(o.h || 900), maxSeconds: +(o.max || 1400) },
+  {
+    width: +(o.w || 1600),
+    height: +(o.h || 900),
+    maxSeconds: +(o.max || 1400),
+  },
   async (b) => {
-    for (const [tag, q] of [['', o.q || ''], ...(o.ab ? [['B', (o.q || '') + o.ab]] : [])]) {
+    for (const [tag, q] of [
+      ['', o.q || ''],
+      ...(o.ab ? [['B', (o.q || '') + o.ab]] : []),
+    ]) {
       await b.goto((o.url || 'http://127.0.0.1:5200/') + '?mute' + q);
       const T0 = Date.now(),
-        lg = (m) => console.log(`[${Math.round((Date.now() - T0) / 1000)}s] ${m}`);
-      await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 600);
+        lg = (m) =>
+          console.log(`[${Math.round((Date.now() - T0) / 1000)}s] ${m}`);
+      await b.waitFor(
+        GAME_READY + " && typeof game.teleport === 'function'",
+        600,
+      );
       lg('ready');
       await startGame(b);
       lg('started');
@@ -38,9 +51,14 @@ await withBrowser(
         `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; const st = document.createElement('style'); st.textContent = 'body * { visibility: hidden !important; } canvas.veg-shot { visibility: visible !important; }'; document.head.appendChild(st); game.renderer.domElement.classList.add('veg-shot'); return 1; })()`,
       );
       if (o.probe) {
-        const pr = await b.eval(fs.readFileSync(o.probe, 'utf8')).catch((e) => String(e));
+        const pr = await b
+          .eval(fs.readFileSync(o.probe, 'utf8'))
+          .catch((e) => String(e));
         const f = `docs/v2/reports/everglades-r7-${SET}-probe.json`;
-        fs.writeFileSync(f, typeof pr === 'string' ? pr : JSON.stringify(pr, null, 1));
+        fs.writeFileSync(
+          f,
+          typeof pr === 'string' ? pr : JSON.stringify(pr, null, 1),
+        );
         console.log('probe ->', f);
       }
       const R = (rep.runs[tag || 'A'] = {});
@@ -83,9 +101,15 @@ await withBrowser(
         }
         if (s.post && !CAMS[id]) {
           const r = await b
-            .eval(`(async () => { const s = ${JSON.stringify(s)}; ${s.post} })()`)
+            .eval(
+              `(async () => { const s = ${JSON.stringify(s)}; ${s.post} })()`,
+            )
             .catch((e) => String(e).slice(0, 300));
-          console.log(id, 'post', typeof r === 'string' ? r : JSON.stringify(r));
+          console.log(
+            id,
+            'post',
+            typeof r === 'string' ? r : JSON.stringify(r),
+          );
         } // after streaming settled (e.g. aim at a trunk base)
         CAMS[id] ||= await b.eval('window.__vegShotCam');
         await b.sleep(+(o.settle || 2500));

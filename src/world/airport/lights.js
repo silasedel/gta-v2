@@ -56,7 +56,18 @@ export function buildLights(ap, { ground, group, game, isFree }) {
     D = [],
     S = [];
   const fix = []; // fixtures: [x, y, z, kind]  kind 0 edge, 1 blue taxi, 2 approach bar mast (h), 3 PAPI box, 4 flush
-  const add = (x, z, h, colA, colB = colA, dx = 0, dz = 0, mode = 0, prm = 0, size = 0.9) => {
+  const add = (
+    x,
+    z,
+    h,
+    colA,
+    colB = colA,
+    dx = 0,
+    dz = 0,
+    mode = 0,
+    prm = 0,
+    size = 0.9,
+  ) => {
     P.push(x, ground(x, z) + h, z);
     A.push(...colA);
     Bc.push(...colB);
@@ -107,7 +118,8 @@ export function buildLights(ap, { ground, group, game, isFree }) {
     if (prec)
       for (let s = 15; s < L - 7; s += 15) {
         const [x, z] = F.P(s, 0.8),
-          col = (rem, i) => (rem < 300 ? C.red : rem < 900 ? (i % 2 ? C.red : C.white) : C.white),
+          col = (rem, i) =>
+            rem < 300 ? C.red : rem < 900 ? (i % 2 ? C.red : C.white) : C.white,
           i = Math.round(s / 15);
         add(x, z, 0.06, col(s, i), col(L - s, i), -F.ux, -F.uz, 1, 0, 0.55);
         cnt('centerline');
@@ -227,7 +239,11 @@ export function buildLights(ap, { ground, group, game, isFree }) {
   g.setAttribute('dm', new THREE.Float32BufferAttribute(D, 4));
   g.setAttribute('size', new THREE.Float32BufferAttribute(S, 1));
   g.computeBoundingSphere();
-  const U = { uNight: { value: 0 }, uTime: { value: 0 }, uScale: { value: 600 } };
+  const U = {
+    uNight: { value: 0 },
+    uTime: { value: 0 },
+    uScale: { value: 600 },
+  };
   const mat = new THREE.ShaderMaterial({
     vertexShader: VS,
     fragmentShader: FS,
@@ -249,9 +265,25 @@ export function buildLights(ap, { ground, group, game, isFree }) {
     V = new THREE.Vector3(),
     Sc = new THREE.Vector3(1, 1, 1),
     E = new THREE.Euler();
-  const stalkG = new THREE.CylinderGeometry(0.06, 0.08, 0.36, 8).translate(0, 0.18, 0),
-    capG = new THREE.CylinderGeometry(0.11, 0.09, 0.12, 10).translate(0, 0.42, 0);
-  const lists = { stalk: [], capW: [], capB: [], flush: [], mast: [], bar: [], papi: [] };
+  const stalkG = new THREE.CylinderGeometry(0.06, 0.08, 0.36, 8).translate(
+      0,
+      0.18,
+      0,
+    ),
+    capG = new THREE.CylinderGeometry(0.11, 0.09, 0.12, 10).translate(
+      0,
+      0.42,
+      0,
+    );
+  const lists = {
+    stalk: [],
+    capW: [],
+    capB: [],
+    flush: [],
+    mast: [],
+    bar: [],
+    papi: [],
+  };
   for (const f of fix) {
     const [x, z, k] = f,
       y = ground(x, z) + PAVE_Y * (k === 4 ? 1 : 0);
@@ -294,8 +326,15 @@ export function buildLights(ap, { ground, group, game, isFree }) {
     emissiveIntensity: 0.6,
     roughness: 0.2,
   });
-  const grey = new THREE.MeshStandardMaterial({ color: 0x8c8f92, roughness: 0.6, metalness: 0.4 });
-  const white = new THREE.MeshStandardMaterial({ color: 0xe8e4da, roughness: 0.6 });
+  const grey = new THREE.MeshStandardMaterial({
+    color: 0x8c8f92,
+    roughness: 0.6,
+    metalness: 0.4,
+  });
+  const white = new THREE.MeshStandardMaterial({
+    color: 0xe8e4da,
+    roughness: 0.6,
+  });
   const inst = (geo, mat2, list, name) => {
     if (!list.length) return null;
     const im = new THREE.InstancedMesh(geo, mat2, list.length);
@@ -328,10 +367,18 @@ export function buildLights(ap, { ground, group, game, isFree }) {
   for (const r of ap.runways) {
     const F = frame(r.a, r.b);
     for (const b of lists.bar) {
-      if (Math.abs(F.q(b.x, b.z)) > 1 || (F.s(b.x, b.z) > -5 && F.s(b.x, b.z) < F.L + 5)) continue;
+      if (
+        Math.abs(F.q(b.x, b.z)) > 1 ||
+        (F.s(b.x, b.z) > -5 && F.s(b.x, b.z) < F.L + 5)
+      )
+        continue;
       E.set(0, F.heading, 0);
       Q.setFromEuler(E);
-      M.compose(V.set(b.x, b.y - 0.08, b.z), Q, Sc.set(b.half * 2 + 0.4, 0.1, 0.12));
+      M.compose(
+        V.set(b.x, b.y - 0.08, b.z),
+        Q,
+        Sc.set(b.half * 2 + 0.4, 0.1, 0.12),
+      );
       barM.push(M.clone());
     }
   }
@@ -346,7 +393,11 @@ export function buildLights(ap, { ground, group, game, isFree }) {
     const ms = fix
       .filter((f) => f[2] === 5)
       .map((f) => {
-        M.compose(V.set(f[0], ground(f[0], f[1]), f[1]), Q.identity(), Sc.set(1, 1, 1));
+        M.compose(
+          V.set(f[0], ground(f[0], f[1]), f[1]),
+          Q.identity(),
+          Sc.set(1, 1, 1),
+        );
         return M.clone();
       });
     inst(
@@ -370,7 +421,20 @@ export function buildLights(ap, { ground, group, game, isFree }) {
       idx = [];
     pools.forEach(([x, z, r], i) => {
       const y = ground(x, z) + PAVE_Y + 0.02;
-      pp.push(x - r, y, z - r, x + r, y, z - r, x + r, y, z + r, x - r, y, z + r);
+      pp.push(
+        x - r,
+        y,
+        z - r,
+        x + r,
+        y,
+        z - r,
+        x + r,
+        y,
+        z + r,
+        x - r,
+        y,
+        z + r,
+      );
       uv.push(-1, -1, 1, -1, 1, 1, -1, 1);
       const b = i * 4;
       idx.push(b, b + 2, b + 1, b, b + 3, b + 2);

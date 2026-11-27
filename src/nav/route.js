@@ -10,7 +10,10 @@ import { buildManeuvers } from './maneuvers.js';
 export function laneOffset(G, arc, lane) {
   const k = G.aEdge[arc],
     nl = Math.max(1, G.eLanesF[k] + G.eLanesB[k]);
-  const lw = Math.min(3.7, Math.max(2.6, (G.eWidth[k] - (G.eKind[k] === K.motorway ? 0 : 1)) / nl));
+  const lw = Math.min(
+    3.7,
+    Math.max(2.6, (G.eWidth[k] - (G.eKind[k] === K.motorway ? 0 : 1)) / nl),
+  );
   const mine = Math.max(1, G.aLanes[arc]);
   lane = Math.min(Math.max(0, lane), mine - 1);
   return (nl / 2 - lane - 0.5) * lw;
@@ -23,7 +26,10 @@ export function laneOffset(G, arc, lane) {
  * @param opts   { from:{x,z}, to:{x,z}, destName, lanes:true }
  */
 export function assembleRoute(G, router, raw, opts = {}) {
-  const man = buildManeuvers(G, raw, { destName: opts.destName, toPoint: opts.to });
+  const man = buildManeuvers(G, raw, {
+    destName: opts.destName,
+    toPoint: opts.to,
+  });
   const geo = buildGeometry(G, raw, man, opts);
   const n = raw.arcs.length;
   // time table (seconds at the start of each arc, under the traffic at build time)
@@ -45,7 +51,8 @@ export function assembleRoute(G, router, raw, opts = {}) {
         }
     arcT[i + 1] = arcT[i] + (t < Infinity ? t : 0);
   }
-  for (const m of man.maneuvers) m.time = arcT[Math.min(n, m.type === 'arrive' ? n : m.arcIndex)];
+  for (const m of man.maneuvers)
+    m.time = arcT[Math.min(n, m.type === 'arrive' ? n : m.arcIndex)];
   const from = opts.from || raw.snapFrom,
     to = opts.to || raw.snapTo;
   const head =
@@ -98,7 +105,8 @@ export function assembleRoute(G, router, raw, opts = {}) {
       if (!this._pts) {
         const p = [];
         if (this.head) p.push(this.head[0]);
-        for (let i = 0; i < this.line.length; i += 2) p.push([this.line[i], this.line[i + 1]]);
+        for (let i = 0; i < this.line.length; i += 2)
+          p.push([this.line[i], this.line[i + 1]]);
         if (this.tail) p.push(this.tail[1]);
         this._pts = p;
       }
@@ -152,7 +160,8 @@ export function buildGeometry(G, raw, man, opts = {}) {
         nextDist = 0;
       }
       const nl = aLanes[a];
-      const look = aKind[a] === K.motorway ? 900 : aKind[a] === K.trunk ? 600 : 320;
+      const look =
+        aKind[a] === K.motorway ? 900 : aKind[a] === K.trunk ? 600 : 320;
       let lane = (nl - 1) >> 1; // default: a middle lane
       if (nl >= 2 && nextDist < look) lane = nextSide > 0 ? 0 : nl - 1;
       off[i] = laneOffset(G, a, lane);
@@ -170,7 +179,12 @@ export function buildGeometry(G, raw, man, opts = {}) {
     outA = [];
   const emit = (x, z, ai) => {
     const m = outX.length;
-    if (m && Math.abs(outX[m - 1] - x) < 0.02 && Math.abs(outZ[m - 1] - z) < 0.02) return;
+    if (
+      m &&
+      Math.abs(outX[m - 1] - x) < 0.02 &&
+      Math.abs(outZ[m - 1] - z) < 0.02
+    )
+      return;
     outX.push(x);
     outZ.push(z);
     outA.push(ai);
@@ -222,7 +236,8 @@ export function buildGeometry(G, raw, man, opts = {}) {
       lerpPt(k, s0, tmp);
       pushPt(tmp[0], tmp[1], o, i);
       for (let p = p0 + 1; p < p1; p++)
-        if (cum[p] > s0 + 0.05 && cum[p] < s1 - 0.05) pushPt(pts[2 * p], pts[2 * p + 1], o, i);
+        if (cum[p] > s0 + 0.05 && cum[p] < s1 - 0.05)
+          pushPt(pts[2 * p], pts[2 * p + 1], o, i);
       lerpPt(k, s1, tmp);
       pushPt(tmp[0], tmp[1], o, i);
     } else {
@@ -230,7 +245,8 @@ export function buildGeometry(G, raw, man, opts = {}) {
       lerpPt(k, s0, tmp);
       pushPt(tmp[0], tmp[1], o, i);
       for (let p = p1 - 1; p > p0; p--)
-        if (cum[p] < s0 - 0.05 && cum[p] > s1 + 0.05) pushPt(pts[2 * p], pts[2 * p + 1], o, i);
+        if (cum[p] < s0 - 0.05 && cum[p] > s1 + 0.05)
+          pushPt(pts[2 * p], pts[2 * p + 1], o, i);
       lerpPt(k, s1, tmp);
       pushPt(tmp[0], tmp[1], o, i);
     }
@@ -376,7 +392,8 @@ export function buildGeometry(G, raw, man, opts = {}) {
   }
   const polyLen = (lx, lz) => {
     let l = 0;
-    for (let i = 1; i < lx.length; i++) l += Math.hypot(lx[i] - lx[i - 1], lz[i] - lz[i - 1]);
+    for (let i = 1; i < lx.length; i++)
+      l += Math.hypot(lx[i] - lx[i - 1], lz[i] - lz[i - 1]);
     return l;
   };
 
@@ -434,8 +451,11 @@ export function buildGeometry(G, raw, man, opts = {}) {
       t3z /= l;
       const chord = Math.hypot(x3 - x0, z3 - z0);
       const kk = uturn ? Math.max(5, chord * 0.9) : chord * 0.4;
-      for (let q = 0; q < prev[0].length; q++) emit(prev[0][q], prev[1][q], prev[2][q]);
-      const steps = uturn ? 10 : Math.max(4, Math.min(10, Math.round(chord / 2.5)));
+      for (let q = 0; q < prev[0].length; q++)
+        emit(prev[0][q], prev[1][q], prev[2][q]);
+      const steps = uturn
+        ? 10
+        : Math.max(4, Math.min(10, Math.round(chord / 2.5)));
       for (let q = 1; q < steps; q++) {
         const u = q / steps,
           w0 = (1 - u) ** 3,
@@ -452,7 +472,9 @@ export function buildGeometry(G, raw, man, opts = {}) {
     prev = cur;
     i0 = i1 + 1;
   }
-  if (prev) for (let q = 0; q < prev[0].length; q++) emit(prev[0][q], prev[1][q], prev[2][q]);
+  if (prev)
+    for (let q = 0; q < prev[0].length; q++)
+      emit(prev[0][q], prev[1][q], prev[2][q]);
   if (outX.length === 1) {
     outX.push(outX[0]);
     outZ.push(outZ[0]);
@@ -573,4 +595,5 @@ export function remainingLine(route, prog) {
 }
 
 export const kindName = (G, arc) => KINDS[G.aKind[arc]];
-export const arcLabel = (G, arc) => str(G, G.eName[G.aEdge[arc]]) || str(G, G.eRef[G.aEdge[arc]]);
+export const arcLabel = (G, arc) =>
+  str(G, G.eName[G.aEdge[arc]]) || str(G, G.eRef[G.aEdge[arc]]);

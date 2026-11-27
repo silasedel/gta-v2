@@ -30,10 +30,17 @@ const only = o.only ? String(o.only).split(',') : Object.keys(SPOTS);
 const rep = { set: SET, when: new Date().toISOString(), shots: {} };
 
 await withBrowser(
-  { width: +(o.w || 1920), height: +(o.h || 1080), maxSeconds: +(o.max || 900) },
+  {
+    width: +(o.w || 1920),
+    height: +(o.h || 1080),
+    maxSeconds: +(o.max || 900),
+  },
   async (b) => {
     await b.goto((o.url || 'http://127.0.0.1:5200/') + '?mute' + (o.q || ''));
-    await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      480,
+    );
     if (!(await startGame(b))) console.log('WARN: title did not close');
     await b.eval(
       `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; window.__spawn = game.player ? [game.player.position.x, game.player.position.z] : null; return 1; })()`,
@@ -71,4 +78,7 @@ await withBrowser(
     }
   },
 );
-fs.writeFileSync(`docs/v2/reports/stage1-${SET}.json`, JSON.stringify(rep, null, 2));
+fs.writeFileSync(
+  `docs/v2/reports/stage1-${SET}.json`,
+  JSON.stringify(rep, null, 2),
+);

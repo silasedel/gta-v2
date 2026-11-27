@@ -44,8 +44,25 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 900 }, async (b) => {
     '(() => { for (const v of game.vehicles.list) v.mesh.visible = true; return 1; })()',
   );
   const d = (k) =>
-    +(out.runs.reduce((s, r) => s + r.on[k] - r.off[k], 0) / out.runs.length).toFixed(2);
-  out.carCost = { medMs: d('med'), avgMs: d('avg'), calls: d('calls'), tris: d('tris') };
-  console.log('CARCOST', JSON.stringify(out.carCost), 'cars', out.cars, 'library', out.glb);
-  fs.writeFileSync(`docs/v2/reports/cars-cost-${o.set || 'x'}.json`, JSON.stringify(out, null, 1));
+    +(
+      out.runs.reduce((s, r) => s + r.on[k] - r.off[k], 0) / out.runs.length
+    ).toFixed(2);
+  out.carCost = {
+    medMs: d('med'),
+    avgMs: d('avg'),
+    calls: d('calls'),
+    tris: d('tris'),
+  };
+  console.log(
+    'CARCOST',
+    JSON.stringify(out.carCost),
+    'cars',
+    out.cars,
+    'library',
+    out.glb,
+  );
+  fs.writeFileSync(
+    `docs/v2/reports/cars-cost-${o.set || 'x'}.json`,
+    JSON.stringify(out, null, 1),
+  );
 });

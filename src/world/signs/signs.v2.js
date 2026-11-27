@@ -137,7 +137,9 @@ export async function initV2(game) {
       H = 7.9,
       parts = [],
       conc = [];
-    const faces = g.panels.map((p, i) => drawGuidePanel(p, { seed: hashStr(g.id) + i }));
+    const faces = g.panels.map((p, i) =>
+      drawGuidePanel(p, { seed: hashStr(g.id) + i }),
+    );
     let total = faces.reduce((a, f) => a + f.w, 0) + 0.3 * (faces.length - 1);
     const k = Math.min(1, (span - 0.6) / total);
     total *= k;
@@ -145,11 +147,24 @@ export async function initV2(game) {
       cy = 6.2 + maxH / 2 - 0.3,
       beamY = Math.max(6.6, cy);
     for (const s of [-1, 1]) {
-      conc.push(box(1.0, onDeck ? 1.1 : 0.7, 1.0, s * hw, onDeck ? 0.55 : 0.35, 0));
+      conc.push(
+        box(1.0, onDeck ? 1.1 : 0.7, 1.0, s * hw, onDeck ? 0.55 : 0.35, 0),
+      );
       if (g.type === 'truss') {
-        for (const dz of [-0.55, 0.55]) parts.push(box(0.28, H, 0.28, s * hw, H / 2, dz));
+        for (const dz of [-0.55, 0.55])
+          parts.push(box(0.28, H, 0.28, s * hw, H / 2, dz));
         for (let y = 1.2; y < H - 0.4; y += 1.3)
-          parts.push(box(0.08, 0.08, 1.35, s * hw, y, 0, ((y / 1.3) | 0) % 2 ? 0.75 : -0.75));
+          parts.push(
+            box(
+              0.08,
+              0.08,
+              1.35,
+              s * hw,
+              y,
+              0,
+              ((y / 1.3) | 0) % 2 ? 0.75 : -0.75,
+            ),
+          );
         parts.push(box(0.6, 0.05, 1.5, s * hw, 0.72 + (onDeck ? 0.4 : 0), 0));
       } else {
         parts.push(tube(0.26, H, s * hw, H / 2, 0));
@@ -160,17 +175,24 @@ export async function initV2(game) {
       const y0 = beamY - 0.8,
         y1 = beamY + 0.8;
       for (const y of [y0, y1])
-        for (const dz of [-0.55, 0.55]) parts.push(box(span + 0.3, 0.14, 0.14, 0, y, dz));
+        for (const dz of [-0.55, 0.55])
+          parts.push(box(span + 0.3, 0.14, 0.14, 0, y, dz));
       const n = Math.max(3, Math.round(span / 1.7));
       for (let i = 0; i <= n; i++) {
         const x = -hw + (span * i) / n;
-        for (const dz of [-0.55, 0.55]) parts.push(box(0.07, 1.6, 0.07, x, beamY, dz));
-        parts.push(box(0.06, 0.06, 1.1, x, y0, 0), box(0.06, 0.06, 1.1, x, y1, 0));
+        for (const dz of [-0.55, 0.55])
+          parts.push(box(0.07, 1.6, 0.07, x, beamY, dz));
+        parts.push(
+          box(0.06, 0.06, 1.1, x, y0, 0),
+          box(0.06, 0.06, 1.1, x, y1, 0),
+        );
         if (i < n) {
           const L = Math.hypot(span / n, 1.6),
             a = Math.atan2(1.6, span / n) * (i % 2 ? 1 : -1);
           for (const dz of [-0.55, 0.55])
-            parts.push(box(L, 0.06, 0.06, x + span / n / 2, beamY, dz, 0, 0, a));
+            parts.push(
+              box(L, 0.06, 0.06, x + span / n / 2, beamY, dz, 0, 0, a),
+            );
         }
       }
     } else {
@@ -187,7 +209,11 @@ export async function initV2(game) {
       box(total + 0.4, 0.04, 0.04, 0, cwY + 1.0, pz + 0.8),
       box(total + 0.4, 0.03, 0.03, 0, cwY + 0.5, pz + 0.8),
     );
-    for (let x = -total / 2; x <= total / 2 + 0.01; x += Math.max(1.2, total / 8)) {
+    for (
+      let x = -total / 2;
+      x <= total / 2 + 0.01;
+      x += Math.max(1.2, total / 8)
+    ) {
       parts.push(
         box(0.04, 1.0, 0.04, x, cwY + 0.5, pz + 0.8),
         box(0.05, 0.05, 0.9, x, cwY - 0.04, pz + 0.3),
@@ -239,11 +265,14 @@ export async function initV2(game) {
           emissiveIntensity: 0,
         });
         faceMats.add(tm);
-        const side = g.panels[i].exitSide === 'left' ? x + tw / 2 : x + w - tw / 2;
+        const side =
+          g.panels[i].exitSide === 'left' ? x + tw / 2 : x + w - tw / 2;
         const tmesh = new THREE.Mesh(new THREE.PlaneGeometry(tw, th), tm);
         tmesh.position.set(side, cy + h / 2 + th / 2 + 0.02, pz);
         grp.add(tmesh);
-        parts.push(box(tw, th, 0.04, side, cy + h / 2 + th / 2 + 0.02, pz - 0.025));
+        parts.push(
+          box(tw, th, 0.04, side, cy + h / 2 + th / 2 + 0.02, pz - 0.025),
+        );
       }
       x += w + 0.3 * k;
     });
@@ -260,7 +289,9 @@ export async function initV2(game) {
     const cols = [];
     try {
       for (const s of [-1, 1]) {
-        const w = new THREE.Vector3(s * hw, H / 2, 0).applyMatrix4(grp.matrixWorld),
+        const w = new THREE.Vector3(s * hw, H / 2, 0).applyMatrix4(
+            grp.matrixWorld,
+          ),
           qy = new THREE.Quaternion().setFromEuler(grp.rotation);
         cols.push(
           world.createCollider(
@@ -280,7 +311,11 @@ export async function initV2(game) {
     o.grp.traverse((m) => {
       if (m.isMesh) {
         m.geometry.dispose();
-        if (m.material !== steel && m.material !== concrete && m.material !== backMat) {
+        if (
+          m.material !== steel &&
+          m.material !== concrete &&
+          m.material !== backMat
+        ) {
           faceMats.delete(m.material);
           m.material.map?.dispose();
           m.material.dispose();
@@ -353,14 +388,26 @@ export async function initV2(game) {
         /* */
       }
       if (city.isWater?.(p.x, p.z)) continue;
-      const pg = new THREE.CylinderGeometry(0.035, 0.04, 3.35, 8).toNonIndexed();
+      const pg = new THREE.CylinderGeometry(
+        0.035,
+        0.04,
+        3.35,
+        8,
+      ).toNonIndexed();
       pg.translate(p.x, gy + 1.675, p.z);
       posts.push(pg);
       const cap = new THREE.SphereGeometry(0.05, 8, 6).toNonIndexed();
       cap.translate(p.x, gy + 3.37, p.z);
       posts.push(cap);
       const nP = pg.attributes.position.count + cap.attributes.position.count;
-      ranges.push({ p, gy, v0: pv, vn: nP, b0: P.length / 3, bn: p.signs.length * 12 });
+      ranges.push({
+        p,
+        gy,
+        v0: pv,
+        vn: nP,
+        b0: P.length / 3,
+        bn: p.signs.length * 12,
+      });
       pv += nP;
       p.signs.forEach((s, j) => {
         const { i } = labels.get(s.name + '|' + (s.block ?? '')),
@@ -432,7 +479,8 @@ export async function initV2(game) {
         ]) {
           const pa = m?.geometry?.attributes?.position;
           if (!pa) continue;
-          for (let i = a; i < a + n && i < pa.count; i++) pa.setXYZ(i, R.p.x, R.gy - 5, R.p.z);
+          for (let i = a; i < a + n && i < pa.count; i++)
+            pa.setXYZ(i, R.p.x, R.gy - 5, R.p.z);
           pa.needsUpdate = true;
         }
       };
@@ -496,7 +544,12 @@ export async function initV2(game) {
     for (let j = j0 - 2; j <= j0 + 2; j++)
       for (let i = i0 - 2; i <= i0 + 2; i++) {
         const c = cells.get(i + ',' + j);
-        if (c && !c.live && built < 2 && (c.cx - cx) ** 2 + (c.cz - cz) ** 2 < 260 * 260) {
+        if (
+          c &&
+          !c.live &&
+          built < 2 &&
+          (c.cx - cx) ** 2 + (c.cz - cz) ** 2 < 260 * 260
+        ) {
           try {
             c.live = buildCell(c);
           } catch (e) {

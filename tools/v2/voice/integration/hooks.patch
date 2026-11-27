@@ -1,0 +1,161 @@
+diff -ruN a/desktop/app/main.cjs b/desktop/app/main.cjs
+--- a/desktop/app/main.cjs	2026-11-20 08:01:32
++++ b/desktop/app/main.cjs	2026-11-20 08:07:24
+@@ -10,10 +10,20 @@
+ //   --ps-test-profile      use the separate "Port Solana Test" profile (implied by --ps-size)
+ const fs = require('node:fs');
+ const path = require('node:path');
+-const { app, BrowserWindow, Menu, screen, session, shell, crashReporter } = require('electron');
++const {
++  app,
++  BrowserWindow,
++  Menu,
++  screen,
++  session,
++  shell,
++  crashReporter,
++  ipcMain,
++} = require('electron');
+ const log = require('./log.cjs');
+ const protocolMod = require('./protocol.cjs');
+ const crashGuard = require('./crashGuard.cjs');
++const voiceSmart = require('./voice/smart.cjs');
+ 
+ function argValue(name) {
+   const prefix = `--${name}=`;
+@@ -230,10 +240,16 @@
+     'clipboard-sanitized-write',
+     'persistent-storage',
+   ]);
+-  ses.setPermissionRequestHandler((wc, permission, cb) => {
+-    cb(allowed.has(permission));
++  // smart mode push-to-talk may use the microphone (never the camera)
++  const micOnly = (types) =>
++    Array.isArray(types) && types.length > 0 && types.every((t) => t === 'audio');
++  ses.setPermissionRequestHandler((wc, permission, cb, details) => {
++    cb(allowed.has(permission) || (permission === 'media' && micOnly(details?.mediaTypes)));
+   });
+-  ses.setPermissionCheckHandler((wc, permission) => allowed.has(permission));
++  ses.setPermissionCheckHandler(
++    (wc, permission, origin, details) =>
++      allowed.has(permission) || (permission === 'media' && details?.mediaType === 'audio'),
++  );
+   // Only the game's own files may load. The one exception is the game's web fonts (index.html links
+   // Google Fonts); Chromium's HTTP cache keeps them, so later launches work offline too.
+   ses.webRequest.onBeforeRequest((details, cb) => {
+@@ -490,6 +506,8 @@
+   }
+   protocolMod.handle(root);
+   lockDown(session.defaultSession);
++  // smart mode (live NPC talk): Fish Audio + Claude calls with keys that never reach the page
++  voiceSmart.install({ ipcMain, log: { warn: (m) => log.info(m) }, origin: protocolMod.ORIGIN });
+   buildMenu();
+   // About panel and (unpackaged dev runs) the Dock icon carry the Southline brand
+   try {
+diff -ruN a/desktop/app/preload.cjs b/desktop/app/preload.cjs
+--- a/desktop/app/preload.cjs	2026-11-20 08:01:32
++++ b/desktop/app/preload.cjs	2026-11-20 08:01:32
+@@ -1,11 +1,24 @@
+-// Southline desktop preload: tells the game it runs inside the desktop app. Nothing else is exposed.
+-const { contextBridge } = require('electron');
++// Southline desktop preload: tells the game it runs inside the desktop app, and bridges smart mode (live NPC talk,
++// desktop/app/voice/smart.cjs). Nothing else is exposed.
++const { contextBridge, ipcRenderer } = require('electron');
+ 
+ contextBridge.exposeInMainWorld('portSolanaDesktop', {
+   isDesktop: true,
+   platform: process.platform,
+   electron: process.versions.electron,
+   chrome: process.versions.chrome,
++});
++
++// smart mode: the page sends what the player said; audio and text stream back as events. No keys cross this bridge.
++contextBridge.exposeInMainWorld('southlineVoice', {
++  status: () => ipcRenderer.invoke('southline-voice:status'),
++  ask: (req) => ipcRenderer.invoke('southline-voice:ask', req),
++  cancel: (id) => ipcRenderer.invoke('southline-voice:cancel', id),
++  onEvent: (cb) => {
++    const f = (_e, ev) => cb(ev);
++    ipcRenderer.on('southline-voice:event', f);
++    return () => ipcRenderer.removeListener('southline-voice:event', f);
++  },
+ });
+ 
+ // Ask Chromium to keep this origin's storage (saves) even under disk pressure.
+diff -ruN a/desktop/electron-builder.config.cjs b/desktop/electron-builder.config.cjs
+--- a/desktop/electron-builder.config.cjs	2026-11-20 08:01:32
++++ b/desktop/electron-builder.config.cjs	2026-11-20 08:01:32
+@@ -40,6 +40,8 @@
+       CFBundleName: 'Southline',
+       CFBundleDisplayName: 'Southline',
+       NSHumanReadableCopyright: 'Southline',
++      // smart mode: hold K to talk to people in the game
++      NSMicrophoneUsageDescription: 'Southline listens while you hold the talk key, so people in the game can answer you.',
+       NSHighResolutionCapable: true,
+       LSMinimumSystemVersion: '12.0',
+       // Prefer the discrete GPU on dual-GPU Macs.
+diff -ruN a/src/core/audio.js b/src/core/audio.js
+--- a/src/core/audio.js	2026-11-20 08:01:32
++++ b/src/core/audio.js	2026-11-20 08:01:32
+@@ -4418,6 +4418,10 @@
+     get ambienceBus() {
+       return ambBus;
+     },
++    // voice lines (src/audio/voice.v2.js) play through the voice bus: dialogue volume, mute, master
++    get voiceBus() {
++      return voiceBus;
++    },
+     horn(position, vehicle) {
+       if (!ctx) return;
+       const car = vehicle || (position ? null : game.player?.state?.vehicle);
+diff -ruN a/src/npc/people.v2.js b/src/npc/people.v2.js
+--- a/src/npc/people.v2.js	2026-11-20 08:01:32
++++ b/src/npc/people.v2.js	2026-11-20 08:01:32
+@@ -328,7 +328,9 @@
+     const cam = game.camera?.position;
+     if (cam && Math.hypot(ped.pos.x - cam.x, ped.pos.z - cam.z) > (ctx.far ? 45 : 32)) return null;
+     if (!ctx.force && t - lastGlobal < 0.7) return null;
+-    const text = pickLine(id, situation, ctx);
++    // a recorded line in the person's voice (src/audio/voice.v2.js plays it); else the text bank
++    const voiced = game.voice?.ambient(ped, situation, ctx);
++    const text = voiced?.text || pickLine(id, situation, ctx);
+     if (!text) return null;
+     ped.sayT = t;
+     lastGlobal = t;
+diff -ruN a/src/npc/talk.js b/src/npc/talk.js
+--- a/src/npc/talk.js	2026-11-20 08:01:32
++++ b/src/npc/talk.js	2026-11-20 08:01:32
+@@ -385,6 +385,9 @@
+   function compose(ped, topic, vars) {
+     const group = VOICE_GROUP[ped.identity.voice] || 'warm';
+     const tier = tierFor(ped);
++    // a recorded reply in the person's own voice when the bank has one (src/audio/voice.v2.js plays it)
++    const voiced = game.voice?.reply(ped, topic, tier);
++    if (voiced) return voiced.text;
+     const pool = R[topic][tier] || R[topic].neutral;
+     // try combinations until one has not been said recently
+     let text = '';
+@@ -705,7 +708,9 @@
+         if (o.isBone && /jaw/i.test(o.name)) ped._jaw.bone = o;
+       });
+     }
+-    const open = Math.abs(Math.sin(t * 13.0)) * (0.5 + 0.5 * Math.sin(t * 3.1));
++    // a voiced line opens the jaw with its loudness; text-only lines keep the talking rhythm
++    const rhythm = Math.abs(Math.sin(t * 13.0)) * (0.5 + 0.5 * Math.sin(t * 3.1));
++    const open = ped.voiceOn ? ped.voiceAmp || 0 : rhythm;
+     if (ped._jaw.bone) ped._jaw.bone.rotation.x += open * 0.22;
+     if (head) {
+       head.rotation.x += open * 0.05 - 0.02;
+diff -ruN a/src/story/ui.js b/src/story/ui.js
+--- a/src/story/ui.js	2026-11-20 08:01:32
++++ b/src/story/ui.js	2026-11-20 08:01:32
+@@ -172,6 +172,9 @@
+     subEl.classList.remove('on');
+     return;
+   }
++  // a recorded line plays now and the subtitle stays up as long as the recording (src/audio/voice.v2.js)
++  const voiced = globalThis.__southlineVoice?.story(who, text);
++  if (voiced) ms = voiced.ms;
+   subEl.innerHTML = (who ? `<b>${esc(who)}</b>` : '') + esc(text);
+   subEl.classList.add('on');
+   subTimer = setTimeout(() => subEl.classList.remove('on'), ms);

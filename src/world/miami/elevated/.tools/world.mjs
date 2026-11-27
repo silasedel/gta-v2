@@ -46,7 +46,8 @@ export async function makeWorld({ ground = true } = {}) {
       const a = Math.floor(x / 50),
         b = Math.floor(z / 50);
       for (let i = -2; i <= 2; i++)
-        for (let j = -2; j <= 2; j++) if (near.has((a + i) * 100000 + b + j)) return true;
+        for (let j = -2; j <= 2; j++)
+          if (near.has((a + i) * 100000 + b + j)) return true;
       return false;
     };
     const v = [];
@@ -87,7 +88,12 @@ export async function makeWorld({ ground = true } = {}) {
       // junction discs
     }
     for (const n of data.roadGraph.nodes) {
-      if (n.edges.length < 3 || !isNear(n.x, n.z) || el.isGroundJunctionBlocked(n.id)) continue;
+      if (
+        n.edges.length < 3 ||
+        !isNear(n.x, n.z) ||
+        el.isGroundJunctionBlocked(n.id)
+      )
+        continue;
       if (!n.edges.some((k) => !el.ownsEdge(k)) && n.y >= 0.3) continue;
       let w = 0;
       for (const k of n.edges) w = Math.max(w, data.roadGraph.edges[k].width);
@@ -110,9 +116,22 @@ export async function makeWorld({ ground = true } = {}) {
     }
     const idx = new Uint32Array(v.length / 3);
     for (let i = 0; i < idx.length; i++) idx[i] = i;
-    const h = world.createCollider(RAPIER.ColliderDesc.trimesh(new Float32Array(v), idx));
+    const h = world.createCollider(
+      RAPIER.ColliderDesc.trimesh(new Float32Array(v), idx),
+    );
     kind.set(h.handle, 'street');
   }
   world.step();
-  return { RAPIER, THREE, data, el, net: el.network, world, kind, tCreate, worstStep, worstTile };
+  return {
+    RAPIER,
+    THREE,
+    data,
+    el,
+    net: el.network,
+    world,
+    kind,
+    tCreate,
+    worstStep,
+    worstTile,
+  };
 }

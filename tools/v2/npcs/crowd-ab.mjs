@@ -17,7 +17,10 @@ const rep = { at: AT, runs: [] };
 await withBrowser({ width: 1280, height: 800, maxSeconds: 1500 }, async (b) => {
   for (const mode of ['old', 'people', 'old', 'people']) {
     await b.goto('http://127.0.0.1:5200/?mute&farcrowd=' + mode);
-    await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      480,
+    );
     await startGame(b);
     await b.eval(
       `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; game.timeOfDay = 12; game.teleport(${AT[0]}, undefined, ${AT[1]}, 0); return 1; })()`,
@@ -36,4 +39,7 @@ await withBrowser({ width: 1280, height: 800, maxSeconds: 1500 }, async (b) => {
     rep.runs.push(r);
   }
 });
-fs.writeFileSync('docs/v2/reports/r2-people-crowd-ab.json', JSON.stringify(rep, null, 1));
+fs.writeFileSync(
+  'docs/v2/reports/r2-people-crowd-ab.json',
+  JSON.stringify(rep, null, 1),
+);

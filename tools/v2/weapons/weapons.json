@@ -825,6 +825,247 @@
     0.0,
     -0.22
    ]
+  },
+  "shotgun1": {
+   "dir": "Shotgun 1 - Wood-Stock Pump-Action Shotgun",
+   "length": 1.06,
+   "tris": 12000,
+   "fwd": "+x",
+   "up": "+z",
+   "mats": {
+    "TT_checker_4096x4096_UV_GRID": {
+     "auto": false,
+     "color": "Shotgun1_BaseColor.png",
+     "normal": "Shotgun1_DirectXNormal.png",
+     "rough": "Shotgun1_Roughness.png",
+     "metal": "Shotgun1_Metallic.png",
+     "dx": true
+    }
+   },
+   "parts": {
+    "pump": "^(Pump|PumpRods)_low$"
+   },
+   "grip": [
+    0.0,
+    0.0,
+    -0.27
+   ],
+   "lgrip": [
+    0.0,
+    0.048,
+    0.125
+   ],
+   "sight": [
+    0.0,
+    0.088,
+    -0.12
+   ],
+   "eject": [
+    -0.015,
+    0.07,
+    -0.09
+   ]
+  },
+  "revolver1": {
+   "dir": "Revolver 1 - Blued Six-Inch Revolver",
+   "length": 0.3,
+   "tris": 9000,
+   "fwd": "+y",
+   "up": "-x",
+   "mats": {
+    "18___Default": {
+     "auto": false,
+     "color": "rev_d.png",
+     "normal": "rev_n.png",
+     "gloss": "rev_g.png",
+     "glossCh": "R",
+     "metal": "rev_m.png",
+     "ao": "rev_a.png"
+    },
+    "Material__0": {
+     "auto": false,
+     "color": "rev_d.png",
+     "normal": "rev_n.png",
+     "gloss": "rev_g.png",
+     "glossCh": "R",
+     "metal": "rev_m.png",
+     "ao": "rev_a.png"
+    }
+   },
+   "parts": {
+    "cylinder": "^(tumbler|swing)",
+    "hammer": "^hammer"
+   },
+   "grip": [
+    0.0,
+    -0.041,
+    -0.099
+   ],
+   "sight": [
+    0.0,
+    0.08,
+    -0.063
+   ],
+   "eject": [
+    0.02,
+    0.04,
+    0.0
+   ]
+  },
+  "sawnoff1": {
+   "dir": "Shotgun 2 - Sawed-Off Double-Barrel Shotgun",
+   "length": 0.52,
+   "tris": 12000,
+   "fwd": "+x",
+   "up": "+z",
+   "grip": [
+    0.0,
+    -0.037,
+    -0.19
+   ],
+   "lgrip": [
+    0.0,
+    -0.005,
+    0.09
+   ],
+   "sight": [
+    0.0,
+    0.05,
+    -0.1
+   ],
+   "eject": [
+    -0.01,
+    0.03,
+    -0.08
+   ]
+  },
+  "switchblade1": {
+   "dir": "Knife 1 - Black Stiletto Switchblade",
+   "length": 0.23,
+   "tris": 4000,
+   "fwd": "-x",
+   "up": "+z",
+   "mats": {
+    "1001": {
+     "auto": false,
+     "color": "1001_albedo.jpeg",
+     "normal": "1001_normal.png",
+     "rough": "1001_roughness.jpeg",
+     "metal": "1001_metallic.jpeg",
+     "ao": "1001_AO.jpeg"
+    }
+   },
+   "grip": [
+    0.0,
+    0.0,
+    -0.051
+   ]
+  },
+  "h8_apx": {
+   "dir": "Handgun 8 - Green Compact Tactical Pistol",
+   "length": 0.19,
+   "tris": 9000,
+   "fwd": "-y",
+   "up": "+z",
+   "grip": [
+    0.0,
+    -0.015,
+    -0.062
+   ],
+   "sight": [
+    0.0,
+    0.064,
+    -0.08
+   ],
+   "eject": [
+    -0.011,
+    0.055,
+    -0.02
+   ]
+  },
+  "r8_ak": {
+   "dir": "Rifle 8 - Black Polymer Assault Rifle",
+   "length": 0.94,
+   "tris": 14000,
+   "fwd": "+y",
+   "up": "+z",
+   "mats": {
+    "*": {
+     "auto": false,
+     "color": "AK_albedo.png",
+     "normal": "AK_normal.png",
+     "rough": "AK_roughness.png",
+     "metal": "AK_metallic.png",
+     "ao": "AK_ao.png"
+    }
+   },
+   "grip": [
+    0.0,
+    -0.03,
+    -0.19
+   ],
+   "lgrip": [
+    0.0,
+    0.035,
+    0.15
+   ],
+   "sight": [
+    0.0,
+    0.11,
+    0.0
+   ],
+   "eject": [
+    -0.03,
+    0.075,
+    -0.02
+   ]
+  },
+  "molotov1": {
+   "dir": "Molotov 1 - Lager Bottle With Rag Wick",
+   "length": 0.3,
+   "tris": 5000,
+   "fwd": "+z",
+   "up": "+x",
+   "keep": "^(bottle_1|cloth|liquid)_low",
+   "mats": {
+    "Bottle_1": {
+     "auto": false,
+     "color": "bottle_1_BaseColor.png",
+     "normal": "bottle_1_Normal.png",
+     "rough": "bottle_1_Roughness.png",
+     "metal": "bottle_1_Metallic.png",
+     "ao": "bottle_1_ao.png"
+    }
+   },
+   "grip": [
+    0.0,
+    0.0,
+    -0.06
+   ]
+  },
+  "bottle1": {
+   "dir": "Bottle 1 - Clear Glass Bottle",
+   "length": 0.25,
+   "tris": 3000,
+   "fwd": "-z",
+   "up": "+y",
+   "mats": {
+    "*": {
+     "auto": false,
+     "base": [
+      0.78,
+      0.86,
+      0.82
+     ],
+     "roughv": 0.06,
+     "metalv": 0.0
+    }
+   },
+   "grip": [
+    0.0,
+    0.0,
+    -0.08
+   ]
   }
  }
 }

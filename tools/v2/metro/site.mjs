@@ -4,7 +4,8 @@ import { withBrowser, startGame } from '../browser.mjs';
 import fs from 'node:fs';
 const a = process.argv.slice(2),
   o = {};
-for (let i = 0; i < a.length; i++) if (a[i].startsWith('--')) o[a[i].slice(2)] = a[i + 1];
+for (let i = 0; i < a.length; i++)
+  if (a[i].startsWith('--')) o[a[i].slice(2)] = a[i + 1];
 const I = +(o.i ?? 2),
   C = o.c.split(';').map((s) => s.split(',').map(Number)),
   DIR = 'docs/v2/shots/metro/probe';
@@ -43,5 +44,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 600 }, async (b) => {
     await b.eval('game.cameraOverride = null');
     console.log('cand', k, JSON.stringify(s));
   }
-  console.log('ERRORS', [...new Set(b.errors)].length, [...new Set(b.errors)].slice(0, 5));
+  console.log(
+    'ERRORS',
+    [...new Set(b.errors)].length,
+    [...new Set(b.errors)].slice(0, 5),
+  );
 });

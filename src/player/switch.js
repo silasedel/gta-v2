@@ -4,6 +4,7 @@
 //     character and comes down behind them. Resolves when the normal camera has control again.
 //   createWheel(game, { key, list, onPick }): hold the key to show the characters; arrows / mouse pick, release switches.
 import * as THREE from 'three';
+import { nameText } from '../ui/core/names.js';
 
 const RISE_S = 0.85;
 const HOLD_MIN_S = 0.45;
@@ -28,7 +29,11 @@ export function skyCut(game, { from, swap, to }) {
 
     function behind(p) {
       const yaw = game.cameraYaw || 0;
-      return new THREE.Vector3(p.x + Math.sin(yaw) * 4.6, p.y + 1.9, p.z + Math.cos(yaw) * 4.6);
+      return new THREE.Vector3(
+        p.x + Math.sin(yaw) * 4.6,
+        p.y + 1.9,
+        p.z + Math.cos(yaw) * 4.6,
+      );
     }
 
     async function doSwap() {
@@ -72,7 +77,8 @@ export function skyCut(game, { from, swap, to }) {
       look.copy(target).y += 1.4 * k;
       cam.lookAt(look);
       if (t >= FALL_S) {
-        game.cameraOverride = prev && prev !== game.cameraOverride ? prev : null;
+        game.cameraOverride =
+          prev && prev !== game.cameraOverride ? prev : null;
         resolve();
         return false;
       }
@@ -96,6 +102,7 @@ export function createWheel(game, { key, list, onPick }) {
     );
     el = document.createElement('div');
     el.id = 'sl-char-wheel';
+    el.dataset.nt = '1'; // names come from nameText() below, not the on-screen name watcher
     el.style.cssText =
       'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:28px;' +
       'z-index:60;pointer-events:none;font:600 15px system-ui,sans-serif;color:#fff';
@@ -109,11 +116,15 @@ export function createWheel(game, { key, list, onPick }) {
       .map((c, i) => {
         const on = i === pick;
         const ring = on ? '#3fd1c4' : 'rgba(255,255,255,.35)';
-        const tag = c.active ? 'playing' : c.follow ? 'with you' : c.place || '';
+        const tag = c.active
+          ? 'playing'
+          : c.follow
+            ? 'with you'
+            : c.place || '';
         return `<div style="width:128px;height:128px;border-radius:50%;background:rgba(10,14,20,.72);
           border:3px solid ${ring};display:flex;flex-direction:column;align-items:center;justify-content:center;
           transform:scale(${on ? 1.08 : 1});transition:transform .12s">
-          <span style="font-size:20px">${c.name}</span>
+          <span style="font-size:20px">${nameText(c.name)}</span>
           <small style="opacity:.75;font-weight:500">${tag}</small></div>`;
       })
       .join('');

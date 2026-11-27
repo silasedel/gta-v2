@@ -19,15 +19,26 @@ import { gmVeg } from './surfaceMask.js';
 import GRADE from '../vegetation/grade.json'; // r2-veg's per-model color gain into the shared palette (lush (84, 98, 46), dry straw hue ~47)
 
 export const order = 66;
-const OFF = typeof location !== 'undefined' && /[?&]ggrass=0\b/.test(location.search);
-const SLAB_CHECK = !(typeof location !== 'undefined' && /[?&]nov19b=0\b/.test(location.search)); // world_nov19b
+const OFF =
+  typeof location !== 'undefined' && /[?&]ggrass=0\b/.test(location.search);
+const SLAB_CHECK = !(
+  typeof location !== 'undefined' && /[?&]nov19b=0\b/.test(location.search)
+); // world_nov19b
 const CELL = 1.25,
   R_NEAR = 12,
   R_FAR = 30,
   FADE = 6;
+// render track (Nov 20): per-clump color variation (initV2 clumpColor). ?grassvar=0 = old
+const GRASS_VAR = !(
+  typeof location !== 'undefined' && /[?&]grassvar=0\b/.test(location.search)
+);
+const _tint = new THREE.Color();
 const MOSS = false; // the converted moss_clump reads as a flat dark disc (its card alpha is lost in the lod): off until it is re-baked
 const hash = (x, z, s = 0) => {
-  let h = Math.imul((x * 73856093) ^ (z * 19349663) ^ (s * 83492791), 2654435761);
+  let h = Math.imul(
+    (x * 73856093) ^ (z * 19349663) ^ (s * 83492791),
+    2654435761,
+  );
   h ^= h >>> 15;
   h = Math.imul(h, 2246822519);
   h ^= h >>> 13;
@@ -137,6 +148,23 @@ export async function initV2(game) {
   const root = new THREE.Group();
   root.name = 'groundGrass';
   game.scene.add(root);
+  // Per-clump color (render track, Nov 20, user: "some grass areas look bad"): the per-instance tint had been swallowed into
+  // a comment by the codebase-wide reformat, so every clump drew in one flat color. Each clump now gets its own value,
+  // a green-to-straw hue shift and, in patches, a sun-bleached dry tip tone. ?grassvar=0 = the old narrow tint.
+  function clumpColor(out, i, j, kind) {
+    if (!GRASS_VAR) {
+      const v = 0.86 + hash(i, j, 9) * 0.24;
+      const hshift = (hash(i, j, 10) - 0.5) * 0.08;
+      return out.setRGB(v * (1 + hshift), v, v * (1 - hshift * 1.5));
+    }
+    const v = 0.74 + hash(i, j, 9) * 0.4;
+    const hshift = (hash(i, j, 10) - 0.5) * 0.18;
+    out.setRGB(v * (1 + hshift), v, v * (1 - hshift * 1.6));
+    // patches of straw: neighboring clumps share a coarse cell, so dry patches read as areas, not speckle
+    const patch = hash(Math.floor(i / 6), Math.floor(j / 6), 11);
+    const dry = kind === 'green' ? Math.max(0, patch - 0.62) * 1.6 : 0;
+    return out.lerp(_tint.setRGB(v * 1.18, v * 1.02, v * 0.62), dry);
+  }
   const mats = new Map();
   function matFor(src, kind, file) {
     // one material per source texture: alpha-tested cards, graded toward the terrain grass
@@ -157,7 +185,9 @@ export async function initV2(game) {
           ? new THREE.Color(0.86, 0.82, 0.66)
           : new THREE.Color(0.8, 0.86, 0.66),
     });
-    const gr = GRADE[file] && (GRADE[file][src.material.name] || Object.values(GRADE[file])[0]);
+    const gr =
+      GRADE[file] &&
+      (GRADE[file][src.material.name] || Object.values(GRADE[file])[0]);
     if (gr) m.color.setRGB(gr[0], gr[1], gr[2]);
     m.color.multiplyScalar(moss ? 0.4 : kind === 'dry' ? 0.42 : 0.32); // r2-art audit: on-screen L was 0.3-0.39 (green), 0.28-0.31 (dry), 0.63 (moss) -> grass 0.07-0.13 / dry 0.12-0.20 / moss 0.06-0.12
     m.name = 'groundGrass:' + kind;
@@ -175,13 +205,20 @@ export async function initV2(game) {
     .filter((s) => s[1])
     .map(([kind, n, f, cn, cf, file]) => {
       const mk = (src, cap) => {
-        const im = new THREE.InstancedMesh(src.geometry, matFor(src, kind, file), cap);
+        const im = new THREE.InstancedMesh(
+          src.geometry,
+          matFor(src, kind, file),
+          cap,
+        );
         im.count = 0;
         im.frustumCulled = false;
         im.castShadow = false;
         im.receiveShadow = true;
         im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-        im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(cap * 3), 3);
+        im.instanceColor = new THREE.InstancedBufferAttribute(
+          new Float32Array(cap * 3),
+          3,
+        );
         im.name = 'groundGrass:' + kind;
         root.add(im);
         return im;
@@ -219,7 +256,8 @@ export async function initV2(game) {
               ss(
                 0.5,
                 0.74,
-                vn(x / 5.5 + 3.3, z / 5.5 - 1.1) * 0.75 + vn(x / 1.8 + 7.1, z / 1.8) * 0.25,
+                vn(x / 5.5 + 3.3, z / 5.5 - 1.1) * 0.75 +
+                  vn(x / 1.8 + 7.1, z / 1.8) * 0.25,
               );
             dry = 0.62;
             handF = Math.max(handF, 0.001);
@@ -228,7 +266,8 @@ export async function initV2(game) {
           gx = (terr.heightAt(x + 0.6, z) - 0.02 - y) / 0.6;
           gz = (terr.heightAt(x, z + 0.6) - 0.02 - y) / 0.6;
         } else {
-          const s = data && data.surfaceAt ? data.surfaceAt(x, z) : 'grass_short';
+          const s =
+            data && data.surfaceAt ? data.surfaceAt(x, z) : 'grass_short';
           dens =
             s === 'grass_long'
               ? 0.55
@@ -243,7 +282,8 @@ export async function initV2(game) {
           y = city.groundHeightAt ? city.groundHeightAt(x, z) : 0;
           // world_nov19b (user: "random grass patches over the road"): a raised built surface (town plaza slab, pad, deck)
           // the map still calls grass: the clumps stood on the slab. Grass only grows on ground at the drawn terrain level.
-          if (SLAB_CHECK && terr?.heightAt && y - terr.heightAt(x, z) > 0.15) dens = 0;
+          if (SLAB_CHECK && terr?.heightAt && y - terr.heightAt(x, z) > 0.15)
+            dens = 0;
         }
         let clear = 0;
         const jn = (vn(x / 4.1 + 2.7, z / 4.1 - 6.3) - 0.5) * 6;
@@ -252,7 +292,8 @@ export async function initV2(game) {
             dz = z - p.z,
             d = Math.sqrt(dx * dx + dz * dz);
           if (p.kind === 'clear') {
-            if (d < p.r + 6) clear = Math.max(clear, ss(p.r + 3, p.r - 3, d + jn));
+            if (d < p.r + 6)
+              clear = Math.max(clear, ss(p.r + 3, p.r - 3, d + jn));
             continue;
           } // r8: a ragged, feathered edge (it was a hard line of grass / no grass)
           if (d < p.r) {
@@ -268,7 +309,8 @@ export async function initV2(game) {
             ss(
               0.22,
               0.62,
-              vn(x / 6.5 + 1.7, z / 6.5 - 8.2) * 0.65 + vn(x / 2.2 - 4.4, z / 2.2 + 2.9) * 0.35,
+              vn(x / 6.5 + 1.7, z / 6.5 - 8.2) * 0.65 +
+                vn(x / 2.2 - 4.4, z / 2.2 + 2.9) * 0.35,
             ) * 1.6; // clustered: clumps gather, gaps between
           const lo = lowAt ? lowAt(x, z) : 0;
           if (lo > 0.05) {
@@ -277,7 +319,10 @@ export async function initV2(game) {
           } // greener, thicker in the wet lows
           dry = Math.min(
             1,
-            Math.max(dry < 0 ? -1 : 0, dry + (vn(x / 23 - 5.1, z / 23 + 2.2) - 0.5) * 0.5),
+            Math.max(
+              dry < 0 ? -1 : 0,
+              dry + (vn(x / 23 - 5.1, z / 23 + 2.2) - 0.5) * 0.5,
+            ),
           );
         }
         if (!Number.isFinite(y)) dens = 0;
@@ -290,7 +335,10 @@ export async function initV2(game) {
       gz = 0;
     }
     c = {
-      dens: handF > 0.05 ? Math.max(Math.min(1, dens), handF * 1.6) : Math.min(1, dens),
+      dens:
+        handF > 0.05
+          ? Math.max(Math.min(1, dens), handF * 1.6)
+          : Math.min(1, dens),
       dry,
       y,
       gx,
@@ -337,7 +385,9 @@ export async function initV2(game) {
         const c = cellInfo(i, j);
         cells++;
         if (c.dens <= 0.01) continue;
-        const nPer = c.mat ? 1 + (c.dens > 0.7 ? 1 : 0) + (c.dens > 1.2 ? 1 : 0) : 1;
+        const nPer = c.mat
+          ? 1 + (c.dens > 0.7 ? 1 : 0) + (c.dens > 1.2 ? 1 : 0)
+          : 1;
         for (let q = 0; q < nPer; q++) {
           const h0 = hash(i, j, 1 + q * 13);
           if (h0 > Math.min(1, c.dens - q * 0.4)) continue;
@@ -346,7 +396,8 @@ export async function initV2(game) {
             dd = Math.hypot(x - cp.x, z - cp.z);
           if (Math.abs(c.y - camY) > 60) continue;
           const kind =
-            SET.moss && (c.dry < 0 || (c.dry < 0.42 && !c.mat && hash(i, j, 4) < 0.05))
+            SET.moss &&
+            (c.dry < 0 || (c.dry < 0.42 && !c.mat && hash(i, j, 4) < 0.05))
               ? 'moss'
               : c.dry > 0.64 + (hash(i, j, 5) - 0.5) * 0.2
                 ? 'dry'
@@ -356,18 +407,23 @@ export async function initV2(game) {
             im = near ? S.near : S.far;
           if (im.count >= im.instanceMatrix.count) continue;
           const fade = 1 - ss(R_FAR - FADE, R_FAR, dd);
-          const sc = (0.7 + hash(i, j, 6) * 0.6) * (kind === 'moss' ? 0.8 : 1) * fade,
+          const sc =
+              (0.7 + hash(i, j, 6) * 0.6) * (kind === 'moss' ? 0.8 : 1) * fade,
             sy = sc * (0.8 + hash(i, j, 8) * 0.45) * (kind === 'dry' ? 1.1 : 1);
           _q.setFromAxisAngle(UP, hash(i, j, 7 + q * 31) * 6.2832);
-          _m.compose(_p.set(x, c.y + (x - cx) * c.gx + (z - cz) * c.gz, z), _q, _s.set(sc, sy, sc));
+          _m.compose(
+            _p.set(x, c.y + (x - cx) * c.gx + (z - cz) * c.gz, z),
+            _q,
+            _s.set(sc, sy, sc),
+          );
           im.setMatrixAt(im.count, _m);
-          const v = 0.86 + hash(i, j, 9) * 0.24,
-            hshift = (hash(i, j, 10) - 0.5) * 0.08;
-          _c.setRGB(v * (1 + hshift), v, v * (1 - hshift * 1.5));
+          clumpColor(_c, i, j, kind);
           if (c.mat) {
+            // Keys yard mats read green-gray (mock-up)
             const l = _c.r * 0.3 + _c.g * 0.6 + _c.b * 0.1;
-            _c.lerp(_s.set(l * 1.02, l, l * 0.95), 0.35);
-          } // Keys yard mats read green-gray (mock-up) im.instanceColor.setXYZ(im.count, _c.r, _c.g, _c.b);
+            _c.lerp(_tint.setRGB(l * 1.02, l, l * 0.95), 0.35);
+          }
+          im.instanceColor.setXYZ(im.count, _c.r, _c.g, _c.b);
           im.count++;
         }
       }

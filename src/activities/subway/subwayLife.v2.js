@@ -32,7 +32,11 @@ const HOBO_LINES = {
     'Hey... hey. You got a couple bucks?',
     "Train's late again. Help a guy out?",
   ],
-  thanks: ['God bless you, man.', "You're alright. You're alright.", 'Thank you. Really.'],
+  thanks: [
+    'God bless you, man.',
+    "You're alright. You're alright.",
+    'Thank you. Really.',
+  ],
   ignored: ['Yeah, yeah. Keep walking.', 'Cheapskate.', 'Whatever, man.'],
   mutter: [
     'They took my spot... they took it...',
@@ -61,7 +65,8 @@ export async function initV2(game) {
   };
   const M = () => game.metro;
   const P = () => game.player.position;
-  const W = (x, z, y = PLAT_Y) => M().root.localToWorld(new THREE.Vector3(x, y, z));
+  const W = (x, z, y = PLAT_Y) =>
+    M().root.localToWorld(new THREE.Vector3(x, y, z));
   const faceTrack = () => M().root.rotation.y + Math.PI;
 
   function spawn(x, z, outfit, style, heading, seed, any = false) {
@@ -116,7 +121,13 @@ export async function initV2(game) {
         for (let i = 0; i < 40; i++) {
           c.fillStyle = `rgba(40,30,20,${Math.random() * 0.15})`;
           c.beginPath();
-          c.arc(Math.random() * w, Math.random() * h, 4 + Math.random() * 18, 0, 7);
+          c.arc(
+            Math.random() * w,
+            Math.random() * h,
+            4 + Math.random() * 18,
+            0,
+            7,
+          );
           c.fill();
         }
       }),
@@ -142,9 +153,30 @@ export async function initV2(game) {
       return m;
     };
     const s = end; // +1 east end, -1 west end
-    add(new THREE.BoxGeometry(1.0, 0.015, 1.9), card, s * 64, 0.008, 14.8, 0.08);
-    add(new THREE.BoxGeometry(1.1, 0.015, 0.8), card, s * 62.6, 0.012, 15.0, -0.2);
-    add(new THREE.BoxGeometry(0.75, 0.12, 1.7), blanket, s * 60.5, 0.06, 15.1, 0.03);
+    add(
+      new THREE.BoxGeometry(1.0, 0.015, 1.9),
+      card,
+      s * 64,
+      0.008,
+      14.8,
+      0.08,
+    );
+    add(
+      new THREE.BoxGeometry(1.1, 0.015, 0.8),
+      card,
+      s * 62.6,
+      0.012,
+      15.0,
+      -0.2,
+    );
+    add(
+      new THREE.BoxGeometry(0.75, 0.12, 1.7),
+      blanket,
+      s * 60.5,
+      0.06,
+      15.1,
+      0.03,
+    );
     for (let i = 0; i < 3; i++) {
       const b = add(
         new THREE.SphereGeometry(0.32, 10, 8),
@@ -172,7 +204,14 @@ export async function initV2(game) {
     });
     fireMat ||= new THREE.MeshBasicMaterial({
       map: canvasTex(128, 256, (c, w, h) => {
-        const gr = c.createRadialGradient(w / 2, h * 0.85, 4, w / 2, h * 0.75, h * 0.7);
+        const gr = c.createRadialGradient(
+          w / 2,
+          h * 0.85,
+          4,
+          w / 2,
+          h * 0.75,
+          h * 0.7,
+        );
         gr.addColorStop(0, 'rgba(255,250,210,1)');
         gr.addColorStop(0.25, 'rgba(255,190,60,.95)');
         gr.addColorStop(0.6, 'rgba(230,80,20,.5)');
@@ -202,7 +241,14 @@ export async function initV2(game) {
       new THREE.CircleGeometry(3, 32),
       new THREE.MeshBasicMaterial({
         map: canvasTex(128, 128, (c, w, h) => {
-          const gr = c.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2);
+          const gr = c.createRadialGradient(
+            w / 2,
+            h / 2,
+            2,
+            w / 2,
+            h / 2,
+            w / 2,
+          );
           gr.addColorStop(0, 'rgba(255,150,60,1)');
           gr.addColorStop(0.4, 'rgba(255,110,40,.35)');
           gr.addColorStop(1, 'rgba(255,90,20,0)');
@@ -253,7 +299,11 @@ export async function initV2(game) {
     L.jobs = spots.map(([x, z, style, hd], i) => () => {
       const p = spawn(x, z, 'rough', style, hd, 100 + i, style === null);
       if (p) {
-        p.hobo = { style, asked: false, kind: style === null ? 'ask' : 'mutter' };
+        p.hobo = {
+          style,
+          asked: false,
+          kind: style === null ? 'ask' : 'mutter',
+        };
         L.hobos.push(p);
       }
     });
@@ -397,7 +447,11 @@ export async function initV2(game) {
         L.askT = 0;
       }
       L.askT += dt;
-      help(game, 'subway', 'Press <b>E</b> to give him $5');
+      help(game, 'subway', 'Press <b>E</b> to give him $5', {
+        x: p.pos.x,
+        y: p.pos.y + 1.5,
+        z: p.pos.z,
+      });
       if (canAct(game) && game.input.pressed('KeyE')) {
         help(game, 'subway', null);
         if (
@@ -408,7 +462,13 @@ export async function initV2(game) {
             accepts: ['cash'],
           })
         ) {
-          say(game, 'Hobo', HOBO_LINES.thanks[(Math.random() * 3) | 0], 2400, '#c9b38a');
+          say(
+            game,
+            'Hobo',
+            HOBO_LINES.thanks[(Math.random() * 3) | 0],
+            2400,
+            '#c9b38a',
+          );
           p.hobo.done = true;
           p.idleStyle = null;
           game.stats?.add?.('charity', 5);
@@ -418,7 +478,11 @@ export async function initV2(game) {
     } else {
       help(game, 'subway', null);
       for (const p of L.hobos)
-        if (p.hobo.asked && !p.hobo.done && Math.hypot(p.pos.x - P().x, p.pos.z - P().z) > 4.5) {
+        if (
+          p.hobo.asked &&
+          !p.hobo.done &&
+          Math.hypot(p.pos.x - P().x, p.pos.z - P().z) > 4.5
+        ) {
           p.hobo.done = true;
           p.idleStyle = null;
           if (Math.random() < 0.35 && !L.pushy) {
@@ -431,7 +495,14 @@ export async function initV2(game) {
             p.hitCd = 4.5;
             p.guard = false;
           } // follows, then swings
-          else say(game, 'Hobo', HOBO_LINES.ignored[(Math.random() * 3) | 0], 2000, '#c9b38a');
+          else
+            say(
+              game,
+              'Hobo',
+              HOBO_LINES.ignored[(Math.random() * 3) | 0],
+              2000,
+              '#c9b38a',
+            );
         }
     }
   }
@@ -448,7 +519,8 @@ export async function initV2(game) {
           if (M().mode === 'platform') populate();
         }, 300);
       else if (prev === 'platform') clear();
-    } else if (mode === 'platform' && L.state === 'on' && m.here !== L.here) populate();
+    } else if (mode === 'platform' && L.state === 'on' && m.here !== L.here)
+      populate();
     if (L.state !== 'on') return;
     if (L.jobs?.length && (L.jobT -= dt) <= 0) {
       L.jobT = 0.12;
@@ -481,7 +553,10 @@ export async function initV2(game) {
         try {
           const t = p.body?.translation();
           if (t && Math.abs(t.y - p.floorY - 0.9) > 0.3)
-            p.body.setTranslation({ x: p.pos.x, y: p.floorY + 0.9, z: p.pos.z }, true);
+            p.body.setTranslation(
+              { x: p.pos.x, y: p.floorY + 0.9, z: p.pos.z },
+              true,
+            );
         } catch (e) {
           /* */
         }
@@ -489,7 +564,9 @@ export async function initV2(game) {
       if (
         p.state === 'talk' &&
         p.style0 !== undefined &&
-        (!p.hobo || p.hobo.kind === 'mutter' || (p.hobo.kind === 'ask' && !p.hobo.asked)) &&
+        (!p.hobo ||
+          p.hobo.kind === 'mutter' ||
+          (p.hobo.kind === 'ask' && !p.hobo.asked)) &&
         !(L.crew && L.crew.state !== 'idle' && L.crewPeds.includes(p))
       )
         p.idleStyle = p.style0;

@@ -38,14 +38,27 @@ export async function build(ctx) {
     const base = M(x, y, z, rx, ry, rz);
     const o = {
       base,
-      m: (lx = 0, ly = 0, lz = 0, a = 0, b = 0, c = 0, sx = 1, sy = sx, sz = sx) =>
-        kit.mulM(base, M(lx, ly, lz, a, b, c, sx, sy, sz)),
+      m: (
+        lx = 0,
+        ly = 0,
+        lz = 0,
+        a = 0,
+        b = 0,
+        c = 0,
+        sx = 1,
+        sy = sx,
+        sz = sx,
+      ) => kit.mulM(base, M(lx, ly, lz, a, b, c, sx, sy, sz)),
       p: (q) => {
         const v = new THREE.Vector3(q[0], q[1], q[2]).applyMatrix4(base);
         return [v.x, v.y, v.z];
       },
       box: (mt, sx, sy, sz, lx, ly, lz, opt = {}, a = 0, b = 0, c = 0) => {
-        D.box(mt, sx, sy, sz, o.m(lx, ly, lz, a, b, c), { bevel: 0.004, rand: r, ...opt });
+        D.box(mt, sx, sy, sz, o.m(lx, ly, lz, a, b, c), {
+          bevel: 0.004,
+          rand: r,
+          ...opt,
+        });
         return o;
       },
       cyl: (mt, rt, rb, h, lx, ly, lz, opt = {}, a = 0, b = 0, c = 0) => {
@@ -68,7 +81,20 @@ export async function build(ctx) {
         D.geo(mt, g, lm ? kit.mulM(base, lm) : base, opt);
         return o;
       },
-      sph: (mt, rad, lx, ly, lz, opt = {}, sx = 1, sy = 1, sz = 1, a = 0, b = 0, c = 0) => {
+      sph: (
+        mt,
+        rad,
+        lx,
+        ly,
+        lz,
+        opt = {},
+        sx = 1,
+        sy = 1,
+        sz = 1,
+        a = 0,
+        b = 0,
+        c = 0,
+      ) => {
         D.geo(
           mt,
           new THREE.SphereGeometry(rad, opt.ws ?? 10, opt.hs ?? 7),
@@ -80,7 +106,13 @@ export async function build(ctx) {
       tor: (mt, R, t, lx, ly, lz, a = 0, b = 0, c = 0, opt = {}) => {
         D.geo(
           mt,
-          new THREE.TorusGeometry(R, t, opt.rs ?? 5, opt.ts ?? 18, opt.arc ?? PI * 2),
+          new THREE.TorusGeometry(
+            R,
+            t,
+            opt.rs ?? 5,
+            opt.ts ?? 18,
+            opt.arc ?? PI * 2,
+          ),
           o.m(lx, ly, lz, a, b, c, 1, 1, opt.flat ?? 1),
           opt,
         );
@@ -106,7 +138,18 @@ export async function build(ctx) {
     for (let i = 0; i < n.length; i++) n[i] = -n[i];
     return g;
   };
-  const openCyl = (o, mt, rt, rb, h, lx, ly, lz, opt = {}, inner = opt.color) => {
+  const openCyl = (
+    o,
+    mt,
+    rt,
+    rb,
+    h,
+    lx,
+    ly,
+    lz,
+    opt = {},
+    inner = opt.color,
+  ) => {
     o.geo(
       mt,
       new THREE.CylinderGeometry(rt, rb, h, opt.seg ?? 16, 1, true),
@@ -115,7 +158,16 @@ export async function build(ctx) {
     );
     o.geo(
       mt,
-      flip(new THREE.CylinderGeometry(rt * 0.97, rb * 0.97, h, opt.seg ?? 16, 1, true)),
+      flip(
+        new THREE.CylinderGeometry(
+          rt * 0.97,
+          rb * 0.97,
+          h,
+          opt.seg ?? 16,
+          1,
+          true,
+        ),
+      ),
       M(lx, ly + h / 2, lz),
       { ...opt, color: inner },
     );
@@ -141,7 +193,8 @@ export async function build(ctx) {
     dive: AT(384, 576, 128, 96),
     tape: AT(512, 576, 256, 64),
   };
-  const HAND = '"Marker Felt", "Chalkboard SE", "Bradley Hand", "Comic Sans MS", cursive';
+  const HAND =
+    '"Marker Felt", "Chalkboard SE", "Bradley Hand", "Comic Sans MS", cursive';
   const ATLAS = mat.art(
     'cp_atlas',
     1024,
@@ -218,7 +271,15 @@ export async function build(ctx) {
       for (let i = 0; i < 40; i++) {
         g.fillStyle = `rgba(150,135,110,${0.1 + q() * 0.2})`;
         g.beginPath();
-        g.ellipse(120 + q() * 280, 230 + q() * 130, 10 + q() * 40, 6 + q() * 20, q() * 3, 0, 6.3);
+        g.ellipse(
+          120 + q() * 280,
+          230 + q() * 130,
+          10 + q() * 40,
+          6 + q() * 20,
+          q() * 3,
+          0,
+          6.3,
+        );
         g.fill();
       }
       // spray can wraps (generic, unbranded)
@@ -238,8 +299,22 @@ export async function build(ctx) {
           g.fillRect(x + q() * 256, y + q() * 128, 2 + q() * 14, 1 + q() * 3);
         }
       };
-      wrap(0, 448, '#b5352c', '#1c1c1c', 'PENETRATING OIL', 'loosens rusted parts  12 oz');
-      wrap(256, 448, '#2c5f8f', '#e7a821', 'MARINE PRIMER', 'gray  fast dry  12 oz');
+      wrap(
+        0,
+        448,
+        '#b5352c',
+        '#1c1c1c',
+        'PENETRATING OIL',
+        'loosens rusted parts  12 oz',
+      );
+      wrap(
+        256,
+        448,
+        '#2c5f8f',
+        '#e7a821',
+        'MARINE PRIMER',
+        'gray  fast dry  12 oz',
+      );
       // coffee can
       g.fillStyle = '#7a221c';
       g.fillRect(0, 576, 256, 128);
@@ -281,7 +356,8 @@ export async function build(ctx) {
       g.lineTo(512, 672);
       g.stroke();
       g.fillStyle = 'rgba(240,235,225,0.25)';
-      for (let i = 0; i < 30; i++) g.fillRect(384 + q() * 128, 576 + q() * 96, 1 + q() * 8, 1);
+      for (let i = 0; i < 30; i++)
+        g.fillRect(384 + q() * 128, 576 + q() * 96, 1 + q() * 8, 1);
       // strip of masking tape with marker writing
       g.fillStyle = '#e4d9b8';
       g.fillRect(512, 576, 256, 64);
@@ -294,7 +370,12 @@ export async function build(ctx) {
   const label = (o, reg, w, h, lx, ly, lz, a = 0, b = 0, c = 0) =>
     o.geo(ATLAS, new THREE.PlaneGeometry(w, h), M(lx, ly, lz, a, b, c), reg);
   const wrapLabel = (o, reg, rad, h, lx, ly, lz, a = 0, b = 0, c = 0) =>
-    o.geo(ATLAS, new THREE.CylinderGeometry(rad, rad, h, 14, 1, true), M(lx, ly, lz, a, b, c), reg);
+    o.geo(
+      ATLAS,
+      new THREE.CylinderGeometry(rad, rad, h, 14, 1, true),
+      M(lx, ly, lz, a, b, c),
+      reg,
+    );
 
   const BOARD = mat.art('cp_backboard', 512, 384, (g, w, h) => {
     const q = kit.rng(12);
@@ -400,7 +481,15 @@ export async function build(ctx) {
       for (let i = 0; i < 26; i++) {
         g.fillStyle = `rgba(${q() > 0.5 ? '150,120,100' : '120,60,30'},${0.12 + q() * 0.2})`;
         g.beginPath();
-        g.ellipse(q() * w, q() * h, 20 + q() * 60, 10 + q() * 30, q() * 3, 0, 6.3);
+        g.ellipse(
+          q() * w,
+          q() * h,
+          20 + q() * 60,
+          10 + q() * 30,
+          q() * 3,
+          0,
+          6.3,
+        );
         g.fill();
       } // faded and scuffed patches
       for (let i = 0; i < 16000; i++) {
@@ -446,12 +535,25 @@ export async function build(ctx) {
       for (let i = 0; i < 70; i++) {
         g.fillStyle = `rgba(${q() > 0.5 ? '50,36,24' : '170,140,105'},${0.05 + q() * 0.1})`;
         g.beginPath();
-        g.ellipse(q() * w, q() * h, 30 + q() * 120, 20 + q() * 60, q() * 3, 0, 6.3);
+        g.ellipse(
+          q() * w,
+          q() * h,
+          30 + q() * 120,
+          20 + q() * 60,
+          q() * 3,
+          0,
+          6.3,
+        );
         g.fill();
       }
       g.fillStyle = 'rgba(205,205,195,0.5)';
       for (let i = 0; i < 500; i++)
-        g.fillRect(130 + q() * 150 + q() * 60, 330 + q() * 110, 1 + q() * 3, 1 + q() * 3); // primer overspray
+        g.fillRect(
+          130 + q() * 150 + q() * 60,
+          330 + q() * 110,
+          1 + q() * 3,
+          1 + q() * 3,
+        ); // primer overspray
       g.fillStyle = '#1c140e';
       for (let y = 7; y < h; y += 13.7)
         for (let x = 7; x < w; x += 13.7) {
@@ -604,7 +706,18 @@ export async function build(ctx) {
   // foam fishing buoy: bullet shape, painted bands (the made-up color code of this house: teal over yellow with a red ring)
   const CODE = [0x1f8a8a, 0xd9b526, 0xb5332a],
     buoyG = new Map();
-  const buoy = (o, x, y, z, a = 0, b = 0, c = 0, bands = CODE, s = 1, kind = 0) => {
+  const buoy = (
+    o,
+    x,
+    y,
+    z,
+    a = 0,
+    b = 0,
+    c = 0,
+    bands = CODE,
+    s = 1,
+    kind = 0,
+  ) => {
     const key = kind + ':' + bands.join(',');
     let g = buoyG.get(key);
     if (!g) {
@@ -637,8 +750,11 @@ export async function build(ctx) {
         cols = new Float32Array(pa.count * 3),
         q = kit.rng(bands[0]);
       for (let i = 0; i < pa.count; i++) {
-        const t = (pa.getY(i) - prof[0][1]) / (prof[prof.length - 1][1] - prof[0][1]);
-        const cc = kit.rgb(t > 0.52 ? bands[0] : t > 0.44 ? bands[2] : bands[1]),
+        const t =
+          (pa.getY(i) - prof[0][1]) / (prof[prof.length - 1][1] - prof[0][1]);
+        const cc = kit.rgb(
+            t > 0.52 ? bands[0] : t > 0.44 ? bands[2] : bands[1],
+          ),
           k = 0.82 + q() * 0.25;
         cols[i * 3] = cc[0] * k;
         cols[i * 3 + 1] = cc[1] * k;
@@ -655,7 +771,10 @@ export async function build(ctx) {
       const t = (i / 14) * PI * 2;
       pts.push([
         x + Math.cos(t) * (R + Math.sin(i * 0.9) * rad),
-        y + rad + (i / (n * 14)) * rad * 2.2 * Math.min(n, 3) + Math.sin(i * 1.7) * rad * 0.4,
+        y +
+          rad +
+          (i / (n * 14)) * rad * 2.2 * Math.min(n, 3) +
+          Math.sin(i * 1.7) * rad * 0.4,
         z + Math.sin(t) * (R + Math.cos(i * 1.3) * rad),
       ]);
     }
@@ -663,10 +782,30 @@ export async function build(ctx) {
   };
   const bucket = (o, x, y, z, c, fill) => {
     const s = o.sub(x, y, z, r() * 6);
-    openCyl(s, PL, 0.148, 0.128, 0.37, 0, 0, 0, { color: c, seg: 16 }, kit.mul(c, 0.8));
-    s.tor(PL, 0.15, 0.008, 0, 0.365, 0, PI / 2, 0, 0, { color: c, rs: 4, ts: 16 });
-    s.tor(PL, 0.146, 0.006, 0, 0.3, 0, PI / 2, 0, 0, { color: c, rs: 4, ts: 16 });
-    if (fill != null) s.cyl(MATTE, 0.14, 0.14, 0.004, 0, 0.3, 0, { color: fill, seg: 14 });
+    openCyl(
+      s,
+      PL,
+      0.148,
+      0.128,
+      0.37,
+      0,
+      0,
+      0,
+      { color: c, seg: 16 },
+      kit.mul(c, 0.8),
+    );
+    s.tor(PL, 0.15, 0.008, 0, 0.365, 0, PI / 2, 0, 0, {
+      color: c,
+      rs: 4,
+      ts: 16,
+    });
+    s.tor(PL, 0.146, 0.006, 0, 0.3, 0, PI / 2, 0, 0, {
+      color: c,
+      rs: 4,
+      ts: 16,
+    });
+    if (fill != null)
+      s.cyl(MATTE, 0.14, 0.14, 0.004, 0, 0.3, 0, { color: fill, seg: 14 });
     return s;
   };
 
@@ -723,15 +862,35 @@ export async function build(ctx) {
         wear: 0.5,
       });
     for (const sx of [-0.9, 0.9]) {
-      o.box(W, 0.089, 2.02, 0.038, sx, 1.01, -0.3, { grain: 1, color: wc(), wear: 0.5 });
+      o.box(W, 0.089, 2.02, 0.038, sx, 1.01, -0.3, {
+        grain: 1,
+        color: wc(),
+        wear: 0.5,
+      });
       for (const y of [TOP - 0.083, 0.24])
-        o.box(W, 0.038, 0.089, 0.54, sx, y, -0.01, { grain: 2, color: wc(), wear: 0.5 });
+        o.box(W, 0.038, 0.089, 0.54, sx, y, -0.01, {
+          grain: 2,
+          color: wc(),
+          wear: 0.5,
+        });
     }
     for (const z of [0.318, -0.262])
-      o.box(W, 1.89, 0.089, 0.038, 0, TOP - 0.083, z, { grain: 0, color: wc(), wear: 0.5 });
-    o.box(W, 1.89, 0.089, 0.038, 0, 0.24, -0.262, { grain: 0, color: wc(), wear: 0.5 });
+      o.box(W, 1.89, 0.089, 0.038, 0, TOP - 0.083, z, {
+        grain: 0,
+        color: wc(),
+        wear: 0.5,
+      });
+    o.box(W, 1.89, 0.089, 0.038, 0, 0.24, -0.262, {
+      grain: 0,
+      color: wc(),
+      wear: 0.5,
+    });
     for (const z of [-0.19, -0.01, 0.17])
-      o.box(W, 1.78, 0.019, 0.17, 0, 0.294, z, { grain: 0, color: wc(), wear: 0.7 });
+      o.box(W, 1.78, 0.019, 0.17, 0, 0.294, z, {
+        grain: 0,
+        color: wc(),
+        wear: 0.7,
+      });
     o.box(PLY, 1.96, 0.019, 0.68, 0, TOP - 0.0285, 0.02, {
       color: V(0xdcccaa),
       wear: 0.6,
@@ -748,11 +907,20 @@ export async function build(ctx) {
       [-0.6, -0.12, 0.05, 0x3a3020],
     ])
       o.cyl(PLG, s, s, 0.0012, x, TOP + 0.0005, z, { seg: 10, color: c });
-    o.box(MATTE, PEGW, PEGH, 0.006, 0, 1.47, -0.278, { color: 0x705640, bevel: 0.001 });
+    o.box(MATTE, PEGW, PEGH, 0.006, 0, 1.47, -0.278, {
+      color: 0x705640,
+      bevel: 0.001,
+    });
     o.geo(PEG, new THREE.PlaneGeometry(PEGW, PEGH), M(0, 1.47, -0.2745));
-    o.box(W, 1.9, 0.019, 0.17, 0, 2.0, -0.215, { grain: 0, color: wc(), wear: 0.6 });
+    o.box(W, 1.9, 0.019, 0.17, 0, 2.0, -0.215, {
+      grain: 0,
+      color: wc(),
+      wear: 0.6,
+    });
     for (const sx of [-0.6, 0.6])
-      o.strut(W, [sx, 1.99, -0.14], [sx, 1.86, -0.27], 0.03, 0.019, { color: wc() });
+      o.strut(W, [sx, 1.99, -0.14], [sx, 1.86, -0.27], 0.03, 0.019, {
+        color: wc(),
+      });
     col.box(-2.2, 0.5, -2.62, 2.0, 1.0, 0.72, { tag: 'furniture' });
     // tools on the pegboard (hooks are short wire pegs)
     prop('handsaw_wood', o.m(-0.82, 1.64, -0.262, 0, PI / 2, 0));
@@ -777,7 +945,10 @@ export async function build(ctx) {
       [0.76, 1.68],
       [0.82, 1.68],
     ])
-      o.rod(STEEL, [x, y, -0.275], [x, y + 0.008, -0.235], 0.0022, { seg: 4, color: 0x9a9c9a });
+      o.rod(STEEL, [x, y, -0.275], [x, y + 0.008, -0.235], 0.0022, {
+        seg: 4,
+        color: 0x9a9c9a,
+      });
     // bench top
     prop('bench_vice_01', o.m(-0.72, TOP + 0.09, 0.19, 0, 0, 0));
     prop('metal_toolbox', o.m(-0.12, TOP, -0.07, 0, 0.14, 0));
@@ -785,7 +956,18 @@ export async function build(ctx) {
     prop('lambis_shell', o.m(-0.72, 2.01, -0.2, 0, 0.6, 0, 1.5));
     {
       const c = o.sub(-0.4, TOP, 0.2, 0.5);
-      openCyl(c, STEEL, 0.052, 0.052, 0.14, 0, 0, 0, { color: 0xa9aaa6, seg: 14 }, 0x6f6a60);
+      openCyl(
+        c,
+        STEEL,
+        0.052,
+        0.052,
+        0.14,
+        0,
+        0,
+        0,
+        { color: 0xa9aaa6, seg: 14 },
+        0x6f6a60,
+      );
       wrapLabel(c, REG.coffee, 0.0527, 0.12, 0, 0.07, 0, 0, 2.2, 0);
       c.cyl(RUSTL, 0.049, 0.049, 0.004, 0, 0.1, 0, { color: 0x6b5a48 });
       for (let i = 0; i < 9; i++)
@@ -805,7 +987,10 @@ export async function build(ctx) {
     }
     const spray = (s, reg, cap, lying) => {
       const b = lying ? s.sub(0, 0.033, 0, 0, PI / 2) : s;
-      b.cyl(STEEL, 0.033, 0.033, 0.17, 0, 0.085, 0, { color: 0xb9bcba, seg: 14 });
+      b.cyl(STEEL, 0.033, 0.033, 0.17, 0, 0.085, 0, {
+        color: 0xb9bcba,
+        seg: 14,
+      });
       wrapLabel(b, reg, 0.0335, 0.125, 0, 0.082, 0);
       b.sph(STEEL, 0.033, 0, 0.17, 0, { color: 0xc4c6c4 }, 1, 0.45, 1);
       b.cyl(PL, 0.016, 0.018, 0.035, 0, 0.196, 0, { color: cap, seg: 10 });
@@ -815,16 +1000,13 @@ export async function build(ctx) {
     spray(o.sub(0.9, TOP, 0.2, 0.7), REG.sprayA, 0xb5352c, true);
     {
       const b = o.sub(0.52, 2.01, -0.2, -0.3);
-      b.box(PL, 0.075, 0.17, 0.045, 0, 0.085, 0, { color: 0x23262a, bevel: 0.012 }).cyl(
-        PL,
-        0.014,
-        0.014,
-        0.035,
-        -0.015,
-        0.185,
-        0,
-        { color: 0xc4282a, seg: 8 },
-      );
+      b.box(PL, 0.075, 0.17, 0.045, 0, 0.085, 0, {
+        color: 0x23262a,
+        bevel: 0.012,
+      }).cyl(PL, 0.014, 0.014, 0.035, -0.015, 0.185, 0, {
+        color: 0xc4282a,
+        seg: 8,
+      });
       label(b, REG.oil, 0.062, 0.085, 0, 0.085, 0.0232);
     }
     for (const [x, c] of [
@@ -832,16 +1014,13 @@ export async function build(ctx) {
       [0.86, 0x3f8f96],
     ]) {
       const p = o.sub(x, 2.01, -0.2, r() * 3);
-      p.cyl(STEEL, 0.054, 0.054, 0.12, 0, 0.06, 0, { color: 0xa6a8a6, seg: 14 }).cyl(
-        STEEL,
-        0.056,
-        0.056,
-        0.006,
-        0,
-        0.121,
-        0,
-        { color: 0x8e9090, seg: 14 },
-      );
+      p.cyl(STEEL, 0.054, 0.054, 0.12, 0, 0.06, 0, {
+        color: 0xa6a8a6,
+        seg: 14,
+      }).cyl(STEEL, 0.056, 0.056, 0.006, 0, 0.121, 0, {
+        color: 0x8e9090,
+        seg: 14,
+      });
       for (let i = 0; i < 5; i++)
         p.box(
           MP,
@@ -908,7 +1087,10 @@ export async function build(ctx) {
     );
     const wrench = (x, z, ry, len) => {
       const w = o.sub(x, TOP + 0.003, z, ry);
-      w.box(CHROME, len, 0.004, 0.011, 0, 0, 0, { color: 0xc6c8c8, bevel: 0.0015 });
+      w.box(CHROME, len, 0.004, 0.011, 0, 0, 0, {
+        color: 0xc6c8c8,
+        bevel: 0.0015,
+      });
       w.tor(CHROME, 0.009, 0.0038, len / 2 + 0.007, 0, 0, PI / 2, 0, 0, {
         color: 0xc6c8c8,
         rs: 4,
@@ -932,16 +1114,13 @@ export async function build(ctx) {
     wrench(-0.25, 0.26, 0.5, 0.15);
     wrench(-0.12, 0.21, -0.35, 0.12);
     wrench(0.64, 0.27, 2.9, 0.18);
-    o.cyl(MATTE, 0.055, 0.055, 0.048, 0.33, TOP + 0.024, 0.02, { color: 0x8b8e90, seg: 16 }).cyl(
-      MATTE,
-      0.038,
-      0.038,
-      0.049,
-      0.33,
-      TOP + 0.0245,
-      0.02,
-      { color: 0x6f5a42, seg: 12 },
-    ); // duct tape
+    o.cyl(MATTE, 0.055, 0.055, 0.048, 0.33, TOP + 0.024, 0.02, {
+      color: 0x8b8e90,
+      seg: 16,
+    }).cyl(MATTE, 0.038, 0.038, 0.049, 0.33, TOP + 0.0245, 0.02, {
+      color: 0x6f5a42,
+      seg: 12,
+    }); // duct tape
     bottle(o, -0.9, TOP, -0.1);
     o.box(
       MATTE,
@@ -958,9 +1137,18 @@ export async function build(ctx) {
     ); // beer bottle, sanding block
     // an aluminum prop off an outboard
     propeller = (s, sc = 1) => {
-      s.cyl(STEEL, 0.034 * sc, 0.04 * sc, 0.1 * sc, 0, 0, 0, { color: 0x4d4f52, seg: 12 })
-        .cyl(STEEL, 0.02 * sc, 0.034 * sc, 0.04 * sc, 0, 0.07 * sc, 0, { color: 0x4d4f52, seg: 12 })
-        .cyl(RUB, 0.022 * sc, 0.022 * sc, 0.102 * sc, 0, 0, 0, { color: 0x1a1a1a, seg: 8 });
+      s.cyl(STEEL, 0.034 * sc, 0.04 * sc, 0.1 * sc, 0, 0, 0, {
+        color: 0x4d4f52,
+        seg: 12,
+      })
+        .cyl(STEEL, 0.02 * sc, 0.034 * sc, 0.04 * sc, 0, 0.07 * sc, 0, {
+          color: 0x4d4f52,
+          seg: 12,
+        })
+        .cyl(RUB, 0.022 * sc, 0.022 * sc, 0.102 * sc, 0, 0, 0, {
+          color: 0x1a1a1a,
+          seg: 8,
+        });
       for (let i = 0; i < 3; i++) {
         const a = (i / 3) * PI * 2;
         D.geo(
@@ -994,13 +1182,25 @@ export async function build(ctx) {
         color: 0x9b3a34,
         uvMul: [1.2, 1.2],
       });
-      c.box(STEEL, 0.07, 0.055, 0.075, 0, 0.065, 0, { color: 0xa9aba8, bevel: 0.006 })
+      c.box(STEEL, 0.07, 0.055, 0.075, 0, 0.065, 0, {
+        color: 0xa9aba8,
+        bevel: 0.006,
+      })
         .cyl(STEEL, 0.034, 0.03, 0.035, 0, 0.022, 0, { color: 0x9c9e9b })
         .cyl(STEEL, 0.026, 0.026, 0.1, 0, 0.068, 0, { color: 0x8f918e }, PI / 2)
         .cyl(RUB, 0.021, 0.021, 0.101, 0, 0.068, 0, { color: 0x161616 }, PI / 2)
-        .box(STEEL, 0.085, 0.07, 0.008, 0, 0.068, -0.05, { color: 0x9a9c99, bevel: 0.002 })
-        .cyl(STEEL, 0.004, 0.004, 0.02, 0.03, 0.1, 0.02, { color: 0xc8b25a, seg: 6 })
-        .cyl(STEEL, 0.004, 0.004, 0.02, -0.03, 0.1, -0.02, { color: 0xc8b25a, seg: 6 })
+        .box(STEEL, 0.085, 0.07, 0.008, 0, 0.068, -0.05, {
+          color: 0x9a9c99,
+          bevel: 0.002,
+        })
+        .cyl(STEEL, 0.004, 0.004, 0.02, 0.03, 0.1, 0.02, {
+          color: 0xc8b25a,
+          seg: 6,
+        })
+        .cyl(STEEL, 0.004, 0.004, 0.02, -0.03, 0.1, -0.02, {
+          color: 0xc8b25a,
+          seg: 6,
+        })
         .box(
           STEEL,
           0.006,
@@ -1041,18 +1241,18 @@ export async function build(ctx) {
     // lower shelf: battery, paint cans, extension cord
     {
       const b = o.sub(0.5, 0.304, 0.0, 0.1);
-      b.box(PL, 0.24, 0.18, 0.17, 0, 0.09, 0, { color: 0x1d1f22, bevel: 0.008 }).box(
-        PL,
-        0.24,
-        0.02,
-        0.17,
-        0,
-        0.19,
-        0,
-        { color: 0x2c4f8a, bevel: 0.006 },
-      );
+      b.box(PL, 0.24, 0.18, 0.17, 0, 0.09, 0, {
+        color: 0x1d1f22,
+        bevel: 0.008,
+      }).box(PL, 0.24, 0.02, 0.17, 0, 0.19, 0, {
+        color: 0x2c4f8a,
+        bevel: 0.006,
+      });
       for (const s of [-1, 1])
-        b.cyl(STEEL, 0.009, 0.011, 0.022, s * 0.085, 0.21, 0.05, { color: 0x8f9296, seg: 8 });
+        b.cyl(STEEL, 0.009, 0.011, 0.022, s * 0.085, 0.21, 0.05, {
+          color: 0x8f9296,
+          seg: 8,
+        });
       b.tube(
         RUB,
         [
@@ -1071,16 +1271,13 @@ export async function build(ctx) {
     ]) {
       const up = c === 0x3f8f96 ? 0.19 : 0;
       const p = o.sub(x, 0.304 + up, z, r() * 3);
-      p.cyl(STEEL, 0.085, 0.085, 0.185, 0, 0.0925, 0, { color: 0xa6a8a6, seg: 16 }).cyl(
-        STEEL,
-        0.088,
-        0.088,
-        0.008,
-        0,
-        0.187,
-        0,
-        { color: 0x8e9090, seg: 16 },
-      );
+      p.cyl(STEEL, 0.085, 0.085, 0.185, 0, 0.0925, 0, {
+        color: 0xa6a8a6,
+        seg: 16,
+      }).cyl(STEEL, 0.088, 0.088, 0.008, 0, 0.187, 0, {
+        color: 0x8e9090,
+        seg: 16,
+      });
       for (let i = 0; i < 6; i++)
         p.box(
           MP,
@@ -1122,10 +1319,17 @@ export async function build(ctx) {
         0,
         { color: 0xd3a215 },
       );
-      l.geo(BULB, new THREE.SphereGeometry(0.03, 10, 8), M(0, 0.135, 0, 0, 0, 0, 1, 1.25, 1));
-      const sh = () => new THREE.CylinderGeometry(0.05, 0.05, 0.13, 10, 1, true, 0, PI);
+      l.geo(
+        BULB,
+        new THREE.SphereGeometry(0.03, 10, 8),
+        M(0, 0.135, 0, 0, 0, 0, 1, 1.25, 1),
+      );
+      const sh = () =>
+        new THREE.CylinderGeometry(0.05, 0.05, 0.13, 10, 1, true, 0, PI);
       l.geo(STEEL, sh(), M(0, 0.15, 0, 0, PI / 2, 0), { color: 0xb9bcba });
-      l.geo(STEEL, flip(sh()), M(0, 0.15, 0, 0, PI / 2, 0), { color: 0xd9dcda });
+      l.geo(STEEL, flip(sh()), M(0, 0.15, 0, 0, PI / 2, 0), {
+        color: 0xd9dcda,
+      });
       for (let i = 0; i < 5; i++) {
         const a = -PI / 2 + ((i + 0.5) / 5) * PI;
         l.rod(
@@ -1137,9 +1341,20 @@ export async function build(ctx) {
         );
       }
       for (const y of [0.09, 0.215])
-        l.tor(STEEL, 0.05, 0.002, 0, y, 0, PI / 2, 0, 0, { color: 0xa6a8a6, rs: 4, ts: 14 });
-      l.tor(STEEL, 0.014, 0.002, 0, 0.236, 0, 0, 0, 0, { color: 0xa6a8a6, rs: 4, ts: 10 });
-      l.rod(STEEL, [0, 0.25, 0], [0.02, 1.0, 0.0], 0.0012, { seg: 4, color: 0x8a8c8a });
+        l.tor(STEEL, 0.05, 0.002, 0, y, 0, PI / 2, 0, 0, {
+          color: 0xa6a8a6,
+          rs: 4,
+          ts: 14,
+        });
+      l.tor(STEEL, 0.014, 0.002, 0, 0.236, 0, 0, 0, 0, {
+        color: 0xa6a8a6,
+        rs: 4,
+        ts: 10,
+      });
+      l.rod(STEEL, [0, 0.25, 0], [0.02, 1.0, 0.0], 0.0012, {
+        seg: 4,
+        color: 0x8a8c8a,
+      });
       D.tube(
         RUB,
         [
@@ -1154,7 +1369,10 @@ export async function build(ctx) {
         0.0045,
         { color: 0xc8641c, seg: 5 },
       );
-      D.box(PL, 0.075, 0.115, 0.045, M(-1.3, 1.3, -2.955), { color: 0x8f9496, bevel: 0.004 });
+      D.box(PL, 0.075, 0.115, 0.045, M(-1.3, 1.3, -2.955), {
+        color: 0x8f9496,
+        bevel: 0.004,
+      });
       lamp = ctx.addLight({
         id: 'carport_trouble_light',
         pos: [-1.95, 1.84, -2.2],
@@ -1173,13 +1391,35 @@ export async function build(ctx) {
         [1, 1],
         [-1, 1],
       ])
-        s.rod(MP, [sx * 0.175, 0, sz * 0.175], [sx * 0.105, 0.6, sz * 0.105], 0.011, {
-          color: 0x4a4c4e,
-        });
-      s.tor(MP, 0.205, 0.008, 0, 0.2, 0, PI / 2, PI / 4, 0, { color: 0x4a4c4e, rs: 5, ts: 4 });
+        s.rod(
+          MP,
+          [sx * 0.175, 0, sz * 0.175],
+          [sx * 0.105, 0.6, sz * 0.105],
+          0.011,
+          {
+            color: 0x4a4c4e,
+          },
+        );
+      s.tor(MP, 0.205, 0.008, 0, 0.2, 0, PI / 2, PI / 4, 0, {
+        color: 0x4a4c4e,
+        rs: 5,
+        ts: 4,
+      });
       s.cyl(PLY, 0.165, 0.165, 0.02, 0, 0.61, 0, { color: 0xdcccaa, seg: 18 })
         .cyl(RUB, 0.17, 0.165, 0.04, 0, 0.64, 0, { color: 0x1f1d1c, seg: 18 })
-        .box(MATTE, 0.14, 0.002, 0.05, 0.03, 0.661, 0.04, { color: 0x8b8e90, bevel: 0 }, 0, 0.5, 0);
+        .box(
+          MATTE,
+          0.14,
+          0.002,
+          0.05,
+          0.03,
+          0.661,
+          0.04,
+          { color: 0x8b8e90, bevel: 0 },
+          0,
+          0.5,
+          0,
+        );
       col.cyl(-2.5, 0.33, -1.78, 0.2, 0.66, { tag: 'furniture' });
     }
     // shop fan on a tube stand
@@ -1218,16 +1458,32 @@ export async function build(ctx) {
         const a = (i / 22) * PI * 2,
           cx = Math.cos(a),
           sy = Math.sin(a);
-        h.rod(STEEL, [cx * 0.045, sy * 0.045, 0.085], [cx * 0.26, sy * 0.26, 0.07], 0.0015, {
-          seg: 3,
-          color: 0x9a9c9a,
-        });
-        h.rod(STEEL, [cx * 0.06, sy * 0.06, -0.1], [cx * 0.26, sy * 0.26, -0.07], 0.0015, {
-          seg: 3,
-          color: 0x9a9c9a,
-        });
+        h.rod(
+          STEEL,
+          [cx * 0.045, sy * 0.045, 0.085],
+          [cx * 0.26, sy * 0.26, 0.07],
+          0.0015,
+          {
+            seg: 3,
+            color: 0x9a9c9a,
+          },
+        );
+        h.rod(
+          STEEL,
+          [cx * 0.06, sy * 0.06, -0.1],
+          [cx * 0.26, sy * 0.26, -0.07],
+          0.0015,
+          {
+            seg: 3,
+            color: 0x9a9c9a,
+          },
+        );
       }
-      h.tor(STEEL, 0.15, 0.0018, 0, 0, 0.078, 0, 0, 0, { color: 0x9a9c9a, rs: 3, ts: 18 })
+      h.tor(STEEL, 0.15, 0.0018, 0, 0, 0.078, 0, 0, 0, {
+        color: 0x9a9c9a,
+        rs: 3,
+        ts: 18,
+      })
         .cyl(MP, 0.045, 0.045, 0.012, 0, 0, 0.085, { color: FC }, PI / 2)
         .cyl(MP, 0.062, 0.055, 0.12, 0, 0, -0.1, { color: 0x4a4c4e }, PI / 2)
         .cyl(STEEL, 0.03, 0.03, 0.05, 0, 0, 0.0, { color: 0x6a6c6e }, PI / 2);
@@ -1237,11 +1493,27 @@ export async function build(ctx) {
           0.19,
           0.075,
           0.003,
-          kit.mulM(h.base, M(0, 0, 0.01, 0, 0, (i / 3) * PI * 2 + 0.4), M(0.125, 0, 0, 0.45, 0, 0)),
+          kit.mulM(
+            h.base,
+            M(0, 0, 0.01, 0, 0, (i / 3) * PI * 2 + 0.4),
+            M(0.125, 0, 0, 0.45, 0, 0),
+          ),
           { color: 0x55585a, bevel: 0.001 },
         );
       for (const s of [-1, 1])
-        h.cyl(RUB, 0.014, 0.014, 0.02, s * 0.275, 0, 0, { color: 0x1a1a1a, seg: 8 }, 0, 0, PI / 2);
+        h.cyl(
+          RUB,
+          0.014,
+          0.014,
+          0.02,
+          s * 0.275,
+          0,
+          0,
+          { color: 0x1a1a1a, seg: 8 },
+          0,
+          0,
+          PI / 2,
+        );
       col.cyl(-3.32, 0.35, -2.2, 0.27, 0.7, { tag: 'furniture' });
     }
     ctx.anchors.carport = { pos: new THREE.Vector3(-2.2, 0, 1.0), heading: PI };
@@ -1251,12 +1523,35 @@ export async function build(ctx) {
   // 3. Fishing and boat gear
   // =====================================================================================================================
   // a rod built along local +Z from the butt; guides hang below for spinning rods, sit on top for conventional ones
-  const fishingRod = (o, { len = 2.1, kind = 'spin', c = 0x1d2f4a, grip = 0xb89a6c } = {}) => {
+  const fishingRod = (
+    o,
+    { len = 2.1, kind = 'spin', c = 0x1d2f4a, grip = 0xb89a6c } = {},
+  ) => {
     const s = kind === 'spin' ? -1 : 1,
       RX = PI / 2;
     o.cyl(RUB, 0.015, 0.016, 0.02, 0, 0, 0.01, { color: 0x1a1a1a, seg: 8 }, RX)
-      .cyl(MATTE, 0.0135, 0.0145, 0.24, 0, 0, 0.14, { color: V(grip), seg: 8 }, RX)
-      .cyl(STEEL, 0.012, 0.012, 0.11, 0, 0, 0.315, { color: 0x3a3a3c, seg: 8 }, RX)
+      .cyl(
+        MATTE,
+        0.0135,
+        0.0145,
+        0.24,
+        0,
+        0,
+        0.14,
+        { color: V(grip), seg: 8 },
+        RX,
+      )
+      .cyl(
+        STEEL,
+        0.012,
+        0.012,
+        0.11,
+        0,
+        0,
+        0.315,
+        { color: 0x3a3a3c, seg: 8 },
+        RX,
+      )
       .cyl(MATTE, 0.011, 0.013, 0.1, 0, 0, 0.42, { color: V(grip), seg: 8 }, RX)
       .cyl(
         PLG,
@@ -1278,14 +1573,69 @@ export async function build(ctx) {
         color: 0x9c9e9c,
         rs: 3,
         ts: 8,
-      }).cyl(PLG, rr + 0.0012, rr + 0.0012, 0.02, 0, 0, z, { color: 0x8a1f1c, seg: 5 }, RX);
+      }).cyl(
+        PLG,
+        rr + 0.0012,
+        rr + 0.0012,
+        0.02,
+        0,
+        0,
+        z,
+        { color: 0x8a1f1c, seg: 5 },
+        RX,
+      );
     }
     if (kind === 'spin') {
-      o.box(STEEL, 0.012, 0.05, 0.02, 0, -0.037, 0.315, { color: 0x2c2d30, bevel: 0.003 })
-        .cyl(STEEL, 0.03, 0.03, 0.034, 0, -0.078, 0.305, { color: 0x34363a }, 0, 0, PI / 2)
-        .cyl(STEEL, 0.031, 0.031, 0.016, 0, -0.078, 0.342, { color: 0x8f9296 }, RX)
-        .cyl(MATTE, 0.024, 0.024, 0.03, 0, -0.078, 0.366, { color: 0xdde6d2 }, RX)
-        .cyl(STEEL, 0.029, 0.027, 0.005, 0, -0.078, 0.384, { color: 0xb9983a }, RX)
+      o.box(STEEL, 0.012, 0.05, 0.02, 0, -0.037, 0.315, {
+        color: 0x2c2d30,
+        bevel: 0.003,
+      })
+        .cyl(
+          STEEL,
+          0.03,
+          0.03,
+          0.034,
+          0,
+          -0.078,
+          0.305,
+          { color: 0x34363a },
+          0,
+          0,
+          PI / 2,
+        )
+        .cyl(
+          STEEL,
+          0.031,
+          0.031,
+          0.016,
+          0,
+          -0.078,
+          0.342,
+          { color: 0x8f9296 },
+          RX,
+        )
+        .cyl(
+          MATTE,
+          0.024,
+          0.024,
+          0.03,
+          0,
+          -0.078,
+          0.366,
+          { color: 0xdde6d2 },
+          RX,
+        )
+        .cyl(
+          STEEL,
+          0.029,
+          0.027,
+          0.005,
+          0,
+          -0.078,
+          0.384,
+          { color: 0xb9983a },
+          RX,
+        )
         .tor(STEEL, 0.037, 0.0014, 0, -0.078, 0.362, 0, 0, 0.4, {
           color: 0xb9bcbc,
           rs: 3,
@@ -1296,9 +1646,22 @@ export async function build(ctx) {
           color: 0x8f9296,
           seg: 4,
         })
-        .cyl(RUB, 0.008, 0.008, 0.026, 0.06, -0.103, 0.305, { color: 0x1a1a1a, seg: 6 }, RX);
+        .cyl(
+          RUB,
+          0.008,
+          0.008,
+          0.026,
+          0.06,
+          -0.103,
+          0.305,
+          { color: 0x1a1a1a, seg: 6 },
+          RX,
+        );
     } else {
-      o.box(STEEL, 0.014, 0.014, 0.07, 0, 0.016, 0.315, { color: 0x2c2d30, bevel: 0.003 });
+      o.box(STEEL, 0.014, 0.014, 0.07, 0, 0.016, 0.315, {
+        color: 0x2c2d30,
+        bevel: 0.003,
+      });
       for (const sx of [-1, 1])
         o.cyl(
           STEEL,
@@ -1313,10 +1676,38 @@ export async function build(ctx) {
           0,
           PI / 2,
         );
-      o.cyl(MATTE, 0.025, 0.025, 0.05, 0, 0.052, 0.315, { color: 0xdde6d2 }, 0, 0, PI / 2)
-        .rod(STEEL, [-0.02, 0.078, 0.33], [0.02, 0.078, 0.33], 0.0025, { color: 0x9a9c9e, seg: 4 })
-        .rod(STEEL, [0.032, 0.052, 0.315], [0.05, 0.052, 0.315], 0.004, { color: 0x9a9c9e, seg: 4 })
-        .box(STEEL, 0.004, 0.075, 0.012, 0.05, 0.052, 0.315, { color: 0x9a9c9e, bevel: 0.001 }, 0.5)
+      o.cyl(
+        MATTE,
+        0.025,
+        0.025,
+        0.05,
+        0,
+        0.052,
+        0.315,
+        { color: 0xdde6d2 },
+        0,
+        0,
+        PI / 2,
+      )
+        .rod(STEEL, [-0.02, 0.078, 0.33], [0.02, 0.078, 0.33], 0.0025, {
+          color: 0x9a9c9e,
+          seg: 4,
+        })
+        .rod(STEEL, [0.032, 0.052, 0.315], [0.05, 0.052, 0.315], 0.004, {
+          color: 0x9a9c9e,
+          seg: 4,
+        })
+        .box(
+          STEEL,
+          0.004,
+          0.075,
+          0.012,
+          0.05,
+          0.052,
+          0.315,
+          { color: 0x9a9c9e, bevel: 0.001 },
+          0.5,
+        )
         .cyl(
           RUB,
           0.008,
@@ -1331,8 +1722,21 @@ export async function build(ctx) {
           PI / 2,
         );
     }
-    o.rod(MATTE, [0, s * 0.03, 0.385], [0, s * 0.006, len], 0.0007, { seg: 3, color: 0xe6ecdf });
-    o.sph(CHROME, 0.011, 0, s * 0.036, 0.8, { color: 0xd8d2b0 }, 0.5, 0.22, 1.7);
+    o.rod(MATTE, [0, s * 0.03, 0.385], [0, s * 0.006, len], 0.0007, {
+      seg: 3,
+      color: 0xe6ecdf,
+    });
+    o.sph(
+      CHROME,
+      0.011,
+      0,
+      s * 0.036,
+      0.8,
+      { color: 0xd8d2b0 },
+      0.5,
+      0.22,
+      1.7,
+    );
   };
   {
     // rack of six rods hung under the joists of the middle bay
@@ -1366,14 +1770,20 @@ export async function build(ctx) {
       });
       for (const z of [0.72, 1.95])
         for (const s of [-1, 1])
-          D.cyl(W, 0.005, 0.005, 0.03, M(x + s * 0.022, 2.593, z), { seg: 5, color: 0x93846e });
+          D.cyl(W, 0.005, 0.005, 0.03, M(x + s * 0.022, 2.593, z), {
+            seg: 5,
+            color: 0x93846e,
+          });
     }
     // one more rod leaning on the pile
-    fishingRod(obj(-0.44, 0.012, 3.14, Math.atan2(-0.26, -0.2), -(PI / 2 - 0.15), 0), {
-      len: 2.15,
-      kind: 'spin',
-      c: 0x23405e,
-    });
+    fishingRod(
+      obj(-0.44, 0.012, 3.14, Math.atan2(-0.26, -0.2), -(PI / 2 - 0.15), 0),
+      {
+        len: 2.15,
+        kind: 'spin',
+        c: 0x23405e,
+      },
+    );
   }
   // Keys wood-slat lobster trap with concrete ballast
   const lobsterTrap = (o, tone) => {
@@ -1403,9 +1813,17 @@ export async function build(ctx) {
     }
     for (let i = 0; i < 9; i++) {
       const x = -Wd / 2 + 0.03 + (i * (Wd - 0.06)) / 8 + rs(0.004);
-      o.box(W, la, 0.008, L + 0.02, x, -0.004, 0, { grain: 2, color: tc(), ...NB });
+      o.box(W, la, 0.008, L + 0.02, x, -0.004, 0, {
+        grain: 2,
+        color: tc(),
+        ...NB,
+      });
       if (i < 3 || i > 5)
-        o.box(W, la, 0.008, L + 0.02, x, H + 0.004, 0, { grain: 2, color: tc(), ...NB });
+        o.box(W, la, 0.008, L + 0.02, x, H + 0.004, 0, {
+          grain: 2,
+          color: tc(),
+          ...NB,
+        });
       else
         for (const sz of [-1, 1])
           o.box(W, la, 0.008, L / 2 - 0.1, x, H + 0.004, sz * (L / 4 + 0.06), {
@@ -1471,7 +1889,11 @@ export async function build(ctx) {
       n = 14,
       m = 10,
       wb = (sx, sy, sz, x, y, z) =>
-        o.box(MP, sx, sy, sz, x, y, z, { bevel: 0, color: V(c, 0.12), rand: null });
+        o.box(MP, sx, sy, sz, x, y, z, {
+          bevel: 0,
+          color: V(c, 0.12),
+          rand: null,
+        });
     for (let i = 0; i <= n; i++) {
       const u = -S / 2 + (i * S) / n;
       for (const y of [0, H]) {
@@ -1492,14 +1914,26 @@ export async function build(ctx) {
     }
     for (const sx of [-1, 1])
       for (const sz of [-1, 1])
-        o.rod(MP, [(sx * S) / 2, 0, (sz * S) / 2], [(sx * S) / 2, H, (sz * S) / 2], 0.0045, {
+        o.rod(
+          MP,
+          [(sx * S) / 2, 0, (sz * S) / 2],
+          [(sx * S) / 2, H, (sz * S) / 2],
+          0.0045,
+          {
+            color: c,
+            seg: 5,
+          },
+        );
+    for (const y of [0, H])
+      for (const s of [-1, 1]) {
+        o.rod(MP, [-S / 2, y, (s * S) / 2], [S / 2, y, (s * S) / 2], 0.0045, {
           color: c,
           seg: 5,
         });
-    for (const y of [0, H])
-      for (const s of [-1, 1]) {
-        o.rod(MP, [-S / 2, y, (s * S) / 2], [S / 2, y, (s * S) / 2], 0.0045, { color: c, seg: 5 });
-        o.rod(MP, [(s * S) / 2, y, -S / 2], [(s * S) / 2, y, S / 2], 0.0045, { color: c, seg: 5 });
+        o.rod(MP, [(s * S) / 2, y, -S / 2], [(s * S) / 2, y, S / 2], 0.0045, {
+          color: c,
+          seg: 5,
+        });
       }
     o.cyl(PL, 0.045, 0.045, 0.16, 0, 0.21, 0, { color: 0xb5332a, seg: 10 }).box(
       RUSTL,
@@ -1525,7 +1959,17 @@ export async function build(ctx) {
     crabTrap(c2, 0x4c5054);
     col.box(-0.8, 0.45, -1.73, 0.76, 0.9, 2.36, { tag: 'clutter' });
     buoy(t3, 0.05, 0.49, -0.12, 0, 0.5, PI / 2);
-    buoy(t3, -0.12, 0.485, 0.2, 0, 2.3, PI / 2, [0x1f8a8a, 0xd9b526, 0xb5332a], 0.95);
+    buoy(
+      t3,
+      -0.12,
+      0.485,
+      0.2,
+      0,
+      2.3,
+      PI / 2,
+      [0x1f8a8a, 0xd9b526, 0xb5332a],
+      0.95,
+    );
     coil(t3, 0.12, 0.41, 0.2, 0.11, 4, 0.006);
     t3.tube(
       MATTE,
@@ -1538,7 +1982,18 @@ export async function build(ctx) {
       0.006,
       { color: ROPE },
     );
-    buoy(c2, 0.0, 0.5, 0.05, 0, 1.2, PI / 2, [0xd9d5c8, 0xc2521d, 0x1b1b1d], 0.9, 1);
+    buoy(
+      c2,
+      0.0,
+      0.5,
+      0.05,
+      0,
+      1.2,
+      PI / 2,
+      [0xd9d5c8, 0xc2521d, 0x1b1b1d],
+      0.9,
+      1,
+    );
     c2.tube(
       MATTE,
       [
@@ -1561,7 +2016,10 @@ export async function build(ctx) {
       0.006,
       { color: ROPE },
     );
-    t1.box(PL, 0.07, 0.03, 0.002, 0.2, 0.3, 0.409, { color: 0xd9b526, bevel: 0 });
+    t1.box(PL, 0.07, 0.03, 0.002, 0.2, 0.3, 0.409, {
+      color: 0xd9b526,
+      bevel: 0,
+    });
   }
   {
     // coolers on the pile line
@@ -1569,23 +2027,29 @@ export async function build(ctx) {
       WH = 0xdcd9cf;
     o.box(PL, 0.42, 0.36, 1.0, 0, 0.19, 0, { color: WH, bevel: 0.03 })
       .box(PL, 0.44, 0.07, 1.02, 0, 0.405, 0, { color: 0xcfc8ae, bevel: 0.022 })
-      .box(PL, 0.3, 0.006, 0.84, 0, 0.441, 0, { color: 0xc4bca0, bevel: 0.002 });
+      .box(PL, 0.3, 0.006, 0.84, 0, 0.441, 0, {
+        color: 0xc4bca0,
+        bevel: 0.002,
+      });
     for (const sx of [-1, 1])
       for (const sz of [-1, 1]) {
-        o.box(PL, 0.06, 0.07, 0.07, sx * 0.185, 0.045, sz * 0.47, { color: 0x9c998f, bevel: 0.02 });
-        o.box(PL, 0.05, 0.05, 0.05, sx * 0.2, 0.39, sz * 0.49, { color: 0xa9a59a, bevel: 0.02 });
+        o.box(PL, 0.06, 0.07, 0.07, sx * 0.185, 0.045, sz * 0.47, {
+          color: 0x9c998f,
+          bevel: 0.02,
+        });
+        o.box(PL, 0.05, 0.05, 0.05, sx * 0.2, 0.39, sz * 0.49, {
+          color: 0xa9a59a,
+          bevel: 0.02,
+        });
       }
     for (const sz of [-0.28, 0.28])
-      o.box(RUB, 0.012, 0.09, 0.05, 0.215, 0.35, sz, { color: 0x1f1f21, bevel: 0.004 }).box(
-        STEEL,
-        0.008,
-        0.02,
-        0.07,
-        -0.222,
-        0.37,
-        sz,
-        { color: 0xb4b7b7, bevel: 0.002 },
-      );
+      o.box(RUB, 0.012, 0.09, 0.05, 0.215, 0.35, sz, {
+        color: 0x1f1f21,
+        bevel: 0.004,
+      }).box(STEEL, 0.008, 0.02, 0.07, -0.222, 0.37, sz, {
+        color: 0xb4b7b7,
+        bevel: 0.002,
+      });
     for (const sz of [-1, 1]) {
       o.tube(
         MATTE,
@@ -1612,7 +2076,17 @@ export async function build(ctx) {
         PI / 2,
       );
     }
-    o.cyl(PL, 0.018, 0.018, 0.02, 0.1, 0.06, 0.505, { color: 0xa9a59a, seg: 8 }, PI / 2);
+    o.cyl(
+      PL,
+      0.018,
+      0.018,
+      0.02,
+      0.1,
+      0.06,
+      0.505,
+      { color: 0xa9a59a, seg: 8 },
+      PI / 2,
+    );
     label(o, REG.dive, 0.11, 0.082, 0.2125, 0.2, -0.12, 0, PI / 2, 0.06);
     for (let i = 0; i < 14; i++)
       o.box(
@@ -1632,7 +2106,10 @@ export async function build(ctx) {
     const s = obj(-0.75, 0.01, 1.74, 1.45);
     s.box(PL, 0.3, 0.26, 0.42, 0, 0.13, 0, { color: 0xb5332a, bevel: 0.025 })
       .box(PL, 0.31, 0.05, 0.43, 0, 0.285, 0, { color: 0xe3e0d6, bevel: 0.018 })
-      .box(PL, 0.302, 0.03, 0.422, 0, 0.2, 0, { color: 0xe3e0d6, bevel: 0.004 });
+      .box(PL, 0.302, 0.03, 0.422, 0, 0.2, 0, {
+        color: 0xe3e0d6,
+        bevel: 0.004,
+      });
     s.tube(
       PL,
       [
@@ -1669,14 +2146,39 @@ export async function build(ctx) {
       0.0025,
       { color: 0x9a9c9a, seg: 4 },
     );
-    b.cyl(PL, 0.012, 0.012, 0.1, 0, 0.185, 0.14, { color: 0xe3e0d6, seg: 8 }, 0, 0, PI / 2);
+    b.cyl(
+      PL,
+      0.012,
+      0.012,
+      0.1,
+      0,
+      0.185,
+      0.14,
+      { color: 0xe3e0d6, seg: 8 },
+      0,
+      0,
+      PI / 2,
+    );
     // long crate with the dive gear on it
     prop('wooden_crate_02', M(-0.78, 0.01, 3.76, 0, 0.03, 0));
     col.box(-0.78, 0.24, 3.76, 0.56, 0.48, 1.2, { tag: 'clutter' });
     const fin = (x, z, ry, c) => {
       const f = obj(x, 0.475, z, ry);
-      f.box(RUB, 0.1, 0.055, 0.2, 0, 0.03, -0.2, { color: 0x1c1c1e, bevel: 0.02 })
-        .box(PL, 0.19, 0.008, 0.36, 0, 0.012, 0.07, { color: c, bevel: 0.003 }, -0.05)
+      f.box(RUB, 0.1, 0.055, 0.2, 0, 0.03, -0.2, {
+        color: 0x1c1c1e,
+        bevel: 0.02,
+      })
+        .box(
+          PL,
+          0.19,
+          0.008,
+          0.36,
+          0,
+          0.012,
+          0.07,
+          { color: c, bevel: 0.003 },
+          -0.05,
+        )
         .box(
           PL,
           0.012,
@@ -1701,23 +2203,33 @@ export async function build(ctx) {
           -0.05,
           -0.06,
         )
-        .box(PL, 0.06, 0.009, 0.3, 0, 0.013, 0.06, { color: kit.mul(c, 0.7), bevel: 0.002 }, -0.05);
+        .box(
+          PL,
+          0.06,
+          0.009,
+          0.3,
+          0,
+          0.013,
+          0.06,
+          { color: kit.mul(c, 0.7), bevel: 0.002 },
+          -0.05,
+        );
     };
     fin(-0.86, 3.5, 0.25, 0xd9b526);
     fin(-0.72, 3.56, -0.2, 0xd9b526);
     const mk = obj(-0.8, 0.475, 4.05, 0.5);
-    mk.box(RUB, 0.17, 0.085, 0.035, 0, 0.045, 0, { color: 0x1c1c1e, bevel: 0.015 }).box(
-      RUB,
-      0.06,
-      0.05,
-      0.05,
-      0,
-      0.03,
-      -0.03,
-      { color: 0x1c1c1e, bevel: 0.015 },
-    );
+    mk.box(RUB, 0.17, 0.085, 0.035, 0, 0.045, 0, {
+      color: 0x1c1c1e,
+      bevel: 0.015,
+    }).box(RUB, 0.06, 0.05, 0.05, 0, 0.03, -0.03, {
+      color: 0x1c1c1e,
+      bevel: 0.015,
+    });
     for (const sx of [-1, 1])
-      mk.box(PLG, 0.065, 0.055, 0.004, sx * 0.04, 0.052, 0.018, { color: 0x3a5560, bevel: 0.002 });
+      mk.box(PLG, 0.065, 0.055, 0.004, sx * 0.04, 0.052, 0.018, {
+        color: 0x3a5560,
+        bevel: 0.002,
+      });
     mk.tube(
       RUB,
       [
@@ -1741,56 +2253,133 @@ export async function build(ctx) {
       0.011,
       { color: 0x1c1c1e },
     );
-    mk.cyl(PL, 0.012, 0.012, 0.07, 0.13, 0.012, 0.12, { color: 0xc2521d, seg: 8 }, PI / 2);
+    mk.cyl(
+      PL,
+      0.012,
+      0.012,
+      0.07,
+      0.13,
+      0.012,
+      0.12,
+      { color: 0xc2521d, seg: 8 },
+      PI / 2,
+    );
   }
   {
     // against the storage-room side wall in the carport bay (moved from the old west strip): trailer tire, bucket, outboard on its stand, gas cans
     prop('old_tyre', M(-1.5, 0.09, 3.62, PI / 2, 0.4, 0));
     coil(obj(-1.5, 0.02, 3.62), 0, 0, 0, 0.1, 3, 0.007);
     const b = bucket(obj(-1.46, 0.01, 4.3), 0, 0, 0, 0xd9d6cc, 0x4a4a40);
-    b.rod(W, [0.02, 0.05, 0.03], [0.1, 0.62, -0.06], 0.012, { color: 0x93846e });
-    b.box(PL, 0.12, 0.05, 0.05, 0.11, 0.65, -0.065, { color: 0x2c4f8a, bevel: 0.01 }, 0, 0, -0.15);
+    b.rod(W, [0.02, 0.05, 0.03], [0.1, 0.62, -0.06], 0.012, {
+      color: 0x93846e,
+    });
+    b.box(
+      PL,
+      0.12,
+      0.05,
+      0.05,
+      0.11,
+      0.65,
+      -0.065,
+      { color: 0x2c4f8a, bevel: 0.01 },
+      0,
+      0,
+      -0.15,
+    );
     const o = obj(-1.55, 0.01, 1.72, 0),
       wc = () => V(0x93846e, 0.1);
     for (const sx of [-0.22, 0.22])
       o.box(W, 0.038, 0.089, 0.72, sx, 0.045, 0.05, { grain: 2, color: wc() })
         .box(W, 0.038, 1.02, 0.089, sx, 0.51, 0, { grain: 1, color: wc() })
-        .strut(W, [sx, 0.08, -0.28], [sx, 0.72, -0.03], 0.038, 0.089, { color: wc() });
-    o.box(W, 0.52, 0.19, 0.038, 0, 0.93, 0.063, { grain: 0, color: wc(), wear: 0.7 }).box(
-      W,
-      0.48,
-      0.089,
-      0.038,
-      0,
-      0.3,
-      -0.063,
-      { grain: 0, color: wc() },
-    );
+        .strut(W, [sx, 0.08, -0.28], [sx, 0.72, -0.03], 0.038, 0.089, {
+          color: wc(),
+        });
+    o.box(W, 0.52, 0.19, 0.038, 0, 0.93, 0.063, {
+      grain: 0,
+      color: wc(),
+      wear: 0.7,
+    }).box(W, 0.48, 0.089, 0.038, 0, 0.3, -0.063, { grain: 0, color: wc() });
     const m = o.sub(0, 1.025, 0.085),
       CW = 0xcfc9b6,
       LG = 0x4d5a63;
-    m.box(STEEL, 0.17, 0.2, 0.06, 0, -0.07, -0.015, { color: 0x6d7276, bevel: 0.008 })
-      .box(STEEL, 0.17, 0.03, 0.08, 0, 0.022, -0.05, { color: 0x6d7276, bevel: 0.006 })
-      .box(STEEL, 0.17, 0.16, 0.014, 0, -0.07, -0.085, { color: 0x6d7276, bevel: 0.004 });
+    m.box(STEEL, 0.17, 0.2, 0.06, 0, -0.07, -0.015, {
+      color: 0x6d7276,
+      bevel: 0.008,
+    })
+      .box(STEEL, 0.17, 0.03, 0.08, 0, 0.022, -0.05, {
+        color: 0x6d7276,
+        bevel: 0.006,
+      })
+      .box(STEEL, 0.17, 0.16, 0.014, 0, -0.07, -0.085, {
+        color: 0x6d7276,
+        bevel: 0.004,
+      });
     for (const sx of [-1, 1])
       m.rod(STEEL, [sx * 0.05, -0.1, -0.09], [sx * 0.05, -0.1, -0.16], 0.006, {
         color: 0x8f9296,
-      }).rod(STEEL, [sx * 0.05, -0.13, -0.16], [sx * 0.05, -0.07, -0.16], 0.004, {
-        color: 0x8f9296,
-      });
+      }).rod(
+        STEEL,
+        [sx * 0.05, -0.13, -0.16],
+        [sx * 0.05, -0.07, -0.16],
+        0.004,
+        {
+          color: 0x8f9296,
+        },
+      );
     m.box(MP, 0.085, 0.6, 0.13, 0, -0.27, 0.1, { color: V(LG), bevel: 0.02 })
       .box(MP, 0.2, 0.01, 0.3, 0, -0.5, 0.17, { color: V(LG), bevel: 0.004 })
       .cyl(MP, 0.043, 0.043, 0.24, 0, -0.62, 0.15, { color: V(LG) }, PI / 2)
       .sph(MP, 0.043, 0, -0.62, 0.03, { color: V(LG) }, 1, 1, 1.6)
       .box(MP, 0.07, 0.08, 0.14, 0, -0.56, 0.12, { color: V(LG), bevel: 0.015 })
-      .box(MP, 0.008, 0.13, 0.13, 0, -0.71, 0.14, { color: V(LG), bevel: 0.003 }, 0.5);
+      .box(
+        MP,
+        0.008,
+        0.13,
+        0.13,
+        0,
+        -0.71,
+        0.14,
+        { color: V(LG), bevel: 0.003 },
+        0.5,
+      );
     propeller(m.sub(0, -0.62, 0.32, 0, PI / 2), 0.9);
     m.box(MP, 0.25, 0.08, 0.4, 0, 0.07, 0.08, { color: 0x2f3438, bevel: 0.02 })
-      .box(MP, 0.27, 0.26, 0.42, 0, 0.24, 0.08, { color: V(CW, 0.03), bevel: 0.06 })
-      .box(MP, 0.274, 0.035, 0.424, 0, 0.17, 0.08, { color: 0x2f7f86, bevel: 0.004 })
-      .box(MP, 0.272, 0.008, 0.422, 0, 0.2, 0.08, { color: 0xb5332a, bevel: 0.002 });
-    m.cyl(RUB, 0.012, 0.012, 0.07, 0, 0.26, -0.135, { color: 0x1a1a1a, seg: 8 }, 0, 0, PI / 2)
-      .box(MP, 0.035, 0.035, 0.4, 0.075, 0.07, -0.3, { color: 0x2f3438, bevel: 0.008 }, 0.12)
+      .box(MP, 0.27, 0.26, 0.42, 0, 0.24, 0.08, {
+        color: V(CW, 0.03),
+        bevel: 0.06,
+      })
+      .box(MP, 0.274, 0.035, 0.424, 0, 0.17, 0.08, {
+        color: 0x2f7f86,
+        bevel: 0.004,
+      })
+      .box(MP, 0.272, 0.008, 0.422, 0, 0.2, 0.08, {
+        color: 0xb5332a,
+        bevel: 0.002,
+      });
+    m.cyl(
+      RUB,
+      0.012,
+      0.012,
+      0.07,
+      0,
+      0.26,
+      -0.135,
+      { color: 0x1a1a1a, seg: 8 },
+      0,
+      0,
+      PI / 2,
+    )
+      .box(
+        MP,
+        0.035,
+        0.035,
+        0.4,
+        0.075,
+        0.07,
+        -0.3,
+        { color: 0x2f3438, bevel: 0.008 },
+        0.12,
+      )
       .cyl(
         RUB,
         0.022,
@@ -1838,12 +2427,22 @@ export async function build(ctx) {
       const u = i / nu,
         z = (u - 0.5) * L,
         wN = Math.pow(Math.sin((Math.min(1, u / 0.42) * PI) / 2), 0.62),
-        wT = Math.max(0.4, Math.pow(Math.sin((Math.min(1, (1 - u) / 0.6) * PI) / 2), 0.5)),
+        wT = Math.max(
+          0.4,
+          Math.pow(Math.sin((Math.min(1, (1 - u) / 0.6) * PI) / 2), 0.5),
+        ),
         hw = (Wd / 2) * Math.min(wN, wT) + 0.004;
       const th =
-          (T / 2) * (0.3 + 0.7 * Math.sin((Math.min(1, Math.min(u, 1 - u) / 0.18) * PI) / 2)),
+          (T / 2) *
+          (0.3 +
+            0.7 * Math.sin((Math.min(1, Math.min(u, 1 - u) / 0.18) * PI) / 2)),
         rock = 0.1 * Math.pow(Math.abs(u - 0.56) / 0.56, 2.4),
-        c = u < 0.13 ? cB : (u > 0.7 && u < 0.725) || (u > 0.75 && u < 0.76) ? cC : cA,
+        c =
+          u < 0.13
+            ? cB
+            : (u > 0.7 && u < 0.725) || (u > 0.75 && u < 0.76)
+              ? cC
+              : cA,
         k = 0.92 + kit.hash(i, 3) * 0.1;
       for (let j = 0; j <= nv; j++) {
         const a = (j / nv) * PI * 2,
@@ -1872,17 +2471,29 @@ export async function build(ctx) {
     g.computeVertexNormals();
     const o = obj(0.6, 2.21, 1.32, 0.02, 0, PI);
     o.geo(PLG, g, null, { keepColor: true });
-    o.box(PLG, Wd * 0.4 * 2 - 0.02, T * 0.28, 0.01, 0, 0.1 * Math.pow(0.44 / 0.56, 2.4), L / 2, {
-      color: 0xe4dcc2,
-      bevel: 0.004,
-    });
+    o.box(
+      PLG,
+      Wd * 0.4 * 2 - 0.02,
+      T * 0.28,
+      0.01,
+      0,
+      0.1 * Math.pow(0.44 / 0.56, 2.4),
+      L / 2,
+      {
+        color: 0xe4dcc2,
+        bevel: 0.004,
+      },
+    );
     const fs = new THREE.Shape();
     fs.moveTo(0, 0);
     fs.lineTo(0.2, 0);
     fs.quadraticCurveTo(0.26, 0.1, 0.3, 0.23);
     fs.quadraticCurveTo(0.2, 0.21, 0.1, 0.1);
     fs.lineTo(0, 0);
-    const fg = new THREE.ExtrudeGeometry(fs, { depth: 0.008, bevelEnabled: false });
+    const fg = new THREE.ExtrudeGeometry(fs, {
+      depth: 0.008,
+      bevelEnabled: false,
+    });
     fg.translate(0, 0, -0.004);
     fg.applyMatrix4(
       new THREE.Matrix4().makeBasis(
@@ -1908,22 +2519,51 @@ export async function build(ctx) {
         { color: ROPE, tension: 0.3 },
       );
       for (const x of [0.22, 0.98])
-        D.geo(STEEL, new THREE.TorusGeometry(0.014, 0.003, 4, 8), M(x, 2.735, z, 0, PI / 2, 0), {
-          color: 0x8f9296,
-        });
+        D.geo(
+          STEEL,
+          new THREE.TorusGeometry(0.014, 0.003, 4, 8),
+          M(x, 2.735, z, 0, PI / 2, 0),
+          {
+            color: 0x8f9296,
+          },
+        );
     }
   }
   {
     // beach cruiser leaning on the pile between the west and middle bays
     const o = obj(-3.2, 0.005, -0.62, PI / 2, -0.2, 0),
       FR = 0x6fa59a,
-      tube = (a, b, rad = 0.014, c = FR) => o.rod(MP, a, b, rad, { color: V(c, 0.05), seg: 7 });
+      tube = (a, b, rad = 0.014, c = FR) =>
+        o.rod(MP, a, b, rad, { color: V(c, 0.05), seg: 7 });
     const wheel = (cx) => {
       const s = o.sub(cx, 0.335, 0);
-      s.tor(RUB, 0.31, 0.026, 0, 0, 0, 0, 0, 0, { color: 0xb9b09a, rs: 6, ts: 26 })
-        .tor(RUB, 0.318, 0.02, 0, 0, 0, 0, 0, 0, { color: 0x2a2826, rs: 5, ts: 26 })
-        .tor(RUSTL, 0.278, 0.01, 0, 0, 0, 0, 0, 0, { color: 0x9c948a, rs: 4, ts: 26, flat: 1.4 })
-        .cyl(STEEL, 0.018, 0.018, 0.1, 0, 0, 0, { color: 0x8a8c8c, seg: 8 }, PI / 2);
+      s.tor(RUB, 0.31, 0.026, 0, 0, 0, 0, 0, 0, {
+        color: 0xb9b09a,
+        rs: 6,
+        ts: 26,
+      })
+        .tor(RUB, 0.318, 0.02, 0, 0, 0, 0, 0, 0, {
+          color: 0x2a2826,
+          rs: 5,
+          ts: 26,
+        })
+        .tor(RUSTL, 0.278, 0.01, 0, 0, 0, 0, 0, 0, {
+          color: 0x9c948a,
+          rs: 4,
+          ts: 26,
+          flat: 1.4,
+        })
+        .cyl(
+          STEEL,
+          0.018,
+          0.018,
+          0.1,
+          0,
+          0,
+          0,
+          { color: 0x8a8c8c, seg: 8 },
+          PI / 2,
+        );
       for (let i = 0; i < 16; i++) {
         const a = (i / 16) * PI * 2;
         s.rod(
@@ -1988,18 +2628,18 @@ export async function build(ctx) {
       );
     }
     tube([ST[0], ST[1], 0], [-0.225, 0.86, 0], 0.011, 0x9a9c9c);
-    o.box(RUB, 0.26, 0.05, 0.2, -0.25, 0.89, 0, { color: 0x5a3a24, bevel: 0.022 }).box(
-      RUB,
-      0.1,
-      0.04,
-      0.09,
-      -0.1,
-      0.885,
-      0,
-      { color: 0x5a3a24, bevel: 0.018 },
-    );
+    o.box(RUB, 0.26, 0.05, 0.2, -0.25, 0.89, 0, {
+      color: 0x5a3a24,
+      bevel: 0.022,
+    }).box(RUB, 0.1, 0.04, 0.09, -0.1, 0.885, 0, {
+      color: 0x5a3a24,
+      bevel: 0.018,
+    });
     for (const s of [-1, 1])
-      o.cyl(STEEL, 0.02, 0.02, 0.05, -0.3, 0.84, s * 0.06, { color: 0x6f6a62, seg: 6 });
+      o.cyl(STEEL, 0.02, 0.02, 0.05, -0.3, 0.84, s * 0.06, {
+        color: 0x6f6a62,
+        seg: 6,
+      });
     tube(HT, [0.35, 1.0, 0], 0.011, 0x9a9c9c);
     for (const s of [-1, 1]) {
       o.tube(
@@ -2027,16 +2667,58 @@ export async function build(ctx) {
         PI / 2,
       );
     }
-    o.cyl(RUSTL, 0.09, 0.09, 0.004, BB[0], BB[1], 0.045, { color: 0x8a7a6a, seg: 18 }, PI / 2)
-      .cyl(RUSTL, 0.035, 0.035, 0.004, RA[0], RA[1], 0.045, { color: 0x8a7a6a, seg: 10 }, PI / 2)
-      .cyl(STEEL, 0.02, 0.02, 0.11, BB[0], BB[1], 0, { color: 0x6f6a62, seg: 8 }, PI / 2);
-    o.rod(RUSTL, [BB[0], BB[1] + 0.09, 0.045], [RA[0], RA[1] + 0.035, 0.045], 0.004, {
-      color: 0x7a5a40,
-      seg: 4,
-    }).rod(RUSTL, [BB[0], BB[1] - 0.09, 0.045], [RA[0], RA[1] - 0.035, 0.045], 0.004, {
-      color: 0x7a5a40,
-      seg: 4,
-    });
+    o.cyl(
+      RUSTL,
+      0.09,
+      0.09,
+      0.004,
+      BB[0],
+      BB[1],
+      0.045,
+      { color: 0x8a7a6a, seg: 18 },
+      PI / 2,
+    )
+      .cyl(
+        RUSTL,
+        0.035,
+        0.035,
+        0.004,
+        RA[0],
+        RA[1],
+        0.045,
+        { color: 0x8a7a6a, seg: 10 },
+        PI / 2,
+      )
+      .cyl(
+        STEEL,
+        0.02,
+        0.02,
+        0.11,
+        BB[0],
+        BB[1],
+        0,
+        { color: 0x6f6a62, seg: 8 },
+        PI / 2,
+      );
+    o.rod(
+      RUSTL,
+      [BB[0], BB[1] + 0.09, 0.045],
+      [RA[0], RA[1] + 0.035, 0.045],
+      0.004,
+      {
+        color: 0x7a5a40,
+        seg: 4,
+      },
+    ).rod(
+      RUSTL,
+      [BB[0], BB[1] - 0.09, 0.045],
+      [RA[0], RA[1] - 0.035, 0.045],
+      0.004,
+      {
+        color: 0x7a5a40,
+        seg: 4,
+      },
+    );
     for (const s of [-1, 1]) {
       o.rod(
         STEEL,
@@ -2045,10 +2727,19 @@ export async function build(ctx) {
         0.007,
         { color: 0x8a8c8c },
       );
-      o.box(RUB, 0.09, 0.02, 0.07, BB[0] + s * 0.12, BB[1] - s * 0.11, s * 0.105, {
-        color: 0x1c1c1e,
-        bevel: 0.005,
-      });
+      o.box(
+        RUB,
+        0.09,
+        0.02,
+        0.07,
+        BB[0] + s * 0.12,
+        BB[1] - s * 0.11,
+        s * 0.105,
+        {
+          color: 0x1c1c1e,
+          bevel: 0.005,
+        },
+      );
     }
     col.box(-3.36, 0.5, -0.62, 0.5, 1.0, 1.85, { tag: 'clutter' });
   }
@@ -2100,7 +2791,10 @@ export async function build(ctx) {
         top.attributes.position.getX(i) * 9,
         top.attributes.position.getZ(i) * 9,
       );
-      top.attributes.position.setY(i, 0.02 * Math.cos(top.attributes.position.getZ(i) * 7.8));
+      top.attributes.position.setY(
+        i,
+        0.02 * Math.cos(top.attributes.position.getZ(i) * 7.8),
+      );
     }
     o.geo(NET, top, null);
     coil(o, 0.0, 0.0, 0, 0.07, 3, 0.004, 0xd9d5c8);
@@ -2147,16 +2841,30 @@ export async function build(ctx) {
     // hose reel and spigot at the front pile
     prop('garden_hose_wall_mounted_01', M(-0.8, 1.12, 5.02 + 0.155));
     prop('watering_can_metal_01', M(-0.2, 0.01, 5.62, 0, 0.9, 0));
-    D.rod(STEEL, [-0.69, 0.1, 5.15], [-0.69, 0.66, 5.15], 0.012, { color: GALV, seg: 8 });
+    D.rod(STEEL, [-0.69, 0.1, 5.15], [-0.69, 0.66, 5.15], 0.012, {
+      color: GALV,
+      seg: 8,
+    });
     D.cyl(STEEL, 0.016, 0.016, 0.05, M(-0.69, 0.67, 5.165, PI / 2, 0, 0), {
       color: 0xb49a52,
       seg: 8,
     });
-    D.cyl(STEEL, 0.011, 0.014, 0.04, M(-0.69, 0.645, 5.2, 0.5, 0, 0), { color: 0xb49a52, seg: 8 });
-    D.geo(MP, new THREE.TorusGeometry(0.024, 0.005, 4, 10), M(-0.69, 0.705, 5.165, PI / 2, 0, 0), {
-      color: 0xb5332a,
+    D.cyl(STEEL, 0.011, 0.014, 0.04, M(-0.69, 0.645, 5.2, 0.5, 0, 0), {
+      color: 0xb49a52,
+      seg: 8,
     });
-    D.box(STEEL, 0.05, 0.02, 0.004, M(-0.72, 0.45, 5.168), { color: GALV, bevel: 0 });
+    D.geo(
+      MP,
+      new THREE.TorusGeometry(0.024, 0.005, 4, 10),
+      M(-0.69, 0.705, 5.165, PI / 2, 0, 0),
+      {
+        color: 0xb5332a,
+      },
+    );
+    D.box(STEEL, 0.05, 0.02, 0.004, M(-0.72, 0.45, 5.168), {
+      color: GALV,
+      bevel: 0,
+    });
     D.tube(
       PL,
       [
@@ -2190,14 +2898,34 @@ export async function build(ctx) {
   }
   {
     // trash cans by the front-east pile, recycling crate
-    prop('metal_trash_can', M(1.48, 0.01, 4.28, 0, PI / 2, 0), { only: /rust/, pre: M(0.5, 0, 0) });
+    prop('metal_trash_can', M(1.48, 0.01, 4.28, 0, PI / 2, 0), {
+      only: /rust/,
+      pre: M(0.5, 0, 0),
+    });
     col.cyl(1.48, 0.45, 4.28, 0.33, 0.9, { tag: 'clutter' });
     const o = obj(1.5, 0.01, 3.5, -PI / 2),
       G = 0x2f5a3c;
-    o.box(PL, 0.46, 0.8, 0.5, 0, 0.5, 0, { color: V(G, 0.04), bevel: 0.035, shade: [0.8, 1] })
-      .box(PL, 0.5, 0.05, 0.58, 0, 0.925, 0.0, { color: V(G, 0.04), bevel: 0.018 }, -0.05)
+    o.box(PL, 0.46, 0.8, 0.5, 0, 0.5, 0, {
+      color: V(G, 0.04),
+      bevel: 0.035,
+      shade: [0.8, 1],
+    })
+      .box(
+        PL,
+        0.5,
+        0.05,
+        0.58,
+        0,
+        0.925,
+        0.0,
+        { color: V(G, 0.04), bevel: 0.018 },
+        -0.05,
+      )
       .box(PL, 0.5, 0.05, 0.03, 0, 0.9, 0.29, { color: G, bevel: 0.01 })
-      .box(PL, 0.3, 0.03, 0.06, 0, 0.86, 0.26, { color: kit.mul(G, 0.8), bevel: 0.01 });
+      .box(PL, 0.3, 0.03, 0.06, 0, 0.86, 0.26, {
+        color: kit.mul(G, 0.8),
+        bevel: 0.01,
+      });
     for (const sx of [-1, 1]) {
       o.cyl(
         RUB,
@@ -2224,15 +2952,13 @@ export async function build(ctx) {
         0,
         PI / 2,
       );
-      o.rod(PL, [sx * 0.19, 0.9, -0.25], [sx * 0.19, 0.95, -0.33], 0.012, { color: G });
+      o.rod(PL, [sx * 0.19, 0.9, -0.25], [sx * 0.19, 0.95, -0.33], 0.012, {
+        color: G,
+      });
     }
-    o.rod(STEEL, [-0.24, 0.1, -0.22], [0.24, 0.1, -0.22], 0.01, { color: 0x6a6c6e }).rod(
-      PL,
-      [-0.2, 0.95, -0.33],
-      [0.2, 0.95, -0.33],
-      0.014,
-      { color: G },
-    );
+    o.rod(STEEL, [-0.24, 0.1, -0.22], [0.24, 0.1, -0.22], 0.01, {
+      color: 0x6a6c6e,
+    }).rod(PL, [-0.2, 0.95, -0.33], [0.2, 0.95, -0.33], 0.014, { color: G });
     label(o, REG.stencil, 0.24, 0.12, 0, 0.56, 0.2515);
     col.box(1.5, 0.48, 3.5, 0.55, 0.96, 0.5, { tag: 'clutter' });
     prop('plastic_crate_01', M(1.12, 0.01, 4.15, 0, 0.1, 0));
@@ -2260,9 +2986,15 @@ export async function build(ctx) {
       BK = 0x1d1d1f;
     for (const sx of [-1, 1])
       for (const sz of [-1, 1])
-        o.rod(MP, [sx * 0.3, sx < 0 ? 0.07 : 0, sz * 0.2], [sx * 0.3, 0.74, sz * 0.2], 0.014, {
-          color: BK,
-        });
+        o.rod(
+          MP,
+          [sx * 0.3, sx < 0 ? 0.07 : 0, sz * 0.2],
+          [sx * 0.3, 0.74, sz * 0.2],
+          0.014,
+          {
+            color: BK,
+          },
+        );
     for (const sz of [-1, 1])
       o.cyl(
         RUB,
@@ -2276,33 +3008,59 @@ export async function build(ctx) {
         0,
         0,
         PI / 2,
-      ).rod(MP, [-0.3, 0.2, sz * 0.2], [0.3, 0.2, sz * 0.2], 0.008, { color: BK });
-    for (let i = 0; i < 9; i++)
-      o.rod(MP, [-0.3, 0.2, -0.2 + i * 0.05], [0.3, 0.2, -0.2 + i * 0.05], 0.003, {
+      ).rod(MP, [-0.3, 0.2, sz * 0.2], [0.3, 0.2, sz * 0.2], 0.008, {
         color: BK,
-        seg: 4,
       });
+    for (let i = 0; i < 9; i++)
+      o.rod(
+        MP,
+        [-0.3, 0.2, -0.2 + i * 0.05],
+        [0.3, 0.2, -0.2 + i * 0.05],
+        0.003,
+        {
+          color: BK,
+          seg: 4,
+        },
+      );
     o.box(MP, 0.64, 0.2, 0.44, 0, 0.82, 0, { color: BK, bevel: 0.03 }).geo(
       MP,
       new THREE.CylinderGeometry(0.22, 0.22, 0.62, 18),
       M(0, 0.915, 0, 0, 0, PI / 2, 0.78, 1, 1),
       { color: 0x232325 },
     );
-    o.rod(STEEL, [-0.2, 0.99, 0.235], [0.2, 0.99, 0.235], 0.011, { color: 0xb9bcbc });
+    o.rod(STEEL, [-0.2, 0.99, 0.235], [0.2, 0.99, 0.235], 0.011, {
+      color: 0xb9bcbc,
+    });
     for (const sx of [-1, 1])
-      o.rod(STEEL, [sx * 0.2, 0.99, 0.235], [sx * 0.2, 0.97, 0.19], 0.006, { color: 0x8f9296 });
-    o.cyl(CHROME, 0.028, 0.028, 0.012, 0, 1.03, 0.14, { color: 0xd0d2d2 }, PI / 2 - 0.9).box(
-      MP,
-      0.64,
-      0.085,
-      0.02,
+      o.rod(STEEL, [sx * 0.2, 0.99, 0.235], [sx * 0.2, 0.97, 0.19], 0.006, {
+        color: 0x8f9296,
+      });
+    o.cyl(
+      CHROME,
+      0.028,
+      0.028,
+      0.012,
       0,
-      0.77,
-      0.225,
-      { color: 0x2c2c2e, bevel: 0.006 },
-    );
+      1.03,
+      0.14,
+      { color: 0xd0d2d2 },
+      PI / 2 - 0.9,
+    ).box(MP, 0.64, 0.085, 0.02, 0, 0.77, 0.225, {
+      color: 0x2c2c2e,
+      bevel: 0.006,
+    });
     for (const x of [-0.2, 0, 0.2])
-      o.cyl(PL, 0.022, 0.024, 0.03, x, 0.77, 0.25, { color: 0x151516 }, PI / 2).cyl(
+      o.cyl(
+        PL,
+        0.022,
+        0.024,
+        0.03,
+        x,
+        0.77,
+        0.25,
+        { color: 0x151516 },
+        PI / 2,
+      ).cyl(
         CHROME,
         0.027,
         0.027,
@@ -2320,17 +3078,18 @@ export async function build(ctx) {
           color: V(0x93846e, 0.1),
           wear: 0.8,
         });
-      o.rod(MP, [sx * 0.33, 0.87, -0.16], [sx * 0.58, 0.87, -0.16], 0.008, { color: BK }).rod(
-        MP,
-        [sx * 0.33, 0.87, 0.16],
-        [sx * 0.58, 0.87, 0.16],
-        0.008,
-        { color: BK },
-      );
+      o.rod(MP, [sx * 0.33, 0.87, -0.16], [sx * 0.58, 0.87, -0.16], 0.008, {
+        color: BK,
+      }).rod(MP, [sx * 0.33, 0.87, 0.16], [sx * 0.58, 0.87, 0.16], 0.008, {
+        color: BK,
+      });
     }
     o.cyl(MP, 0.15, 0.15, 0.24, 0.06, 0.34, 0, { color: 0xc6c3b6, seg: 18 })
       .sph(MP, 0.15, 0.06, 0.46, 0, { color: 0xc6c3b6, ws: 18 }, 1, 0.5, 1)
-      .cyl(RUSTL, 0.11, 0.11, 0.03, 0.06, 0.215, 0, { color: 0x9a7a5a, seg: 16 });
+      .cyl(RUSTL, 0.11, 0.11, 0.03, 0.06, 0.215, 0, {
+        color: 0x9a7a5a,
+        seg: 16,
+      });
     o.geo(
       MP,
       new THREE.CylinderGeometry(0.1, 0.1, 0.09, 14, 1, true, 0.6, PI * 1.6),
@@ -2338,7 +3097,18 @@ export async function build(ctx) {
       { color: 0xc6c3b6 },
     ).geo(
       MP,
-      flip(new THREE.CylinderGeometry(0.097, 0.097, 0.09, 14, 1, true, 0.6, PI * 1.6)),
+      flip(
+        new THREE.CylinderGeometry(
+          0.097,
+          0.097,
+          0.09,
+          14,
+          1,
+          true,
+          0.6,
+          PI * 1.6,
+        ),
+      ),
       M(0.06, 0.575, 0),
       { color: 0xa9a69a },
     );
@@ -2355,19 +3125,21 @@ export async function build(ctx) {
         0.006,
         { color: 0x1a1a1a },
       );
-    o.cyl(STEEL, 0.035, 0.03, 0.06, 0, 0.69, -0.02, { color: 0x8a8c8a, seg: 10 }).rod(
-      STEEL,
-      [0, 0.72, -0.02],
-      [0, 0.69, -0.02],
-      0.002,
-      { color: 0x8a8c8a, seg: 4 },
-    );
+    o.cyl(STEEL, 0.035, 0.03, 0.06, 0, 0.69, -0.02, {
+      color: 0x8a8c8a,
+      seg: 10,
+    }).rod(STEEL, [0, 0.72, -0.02], [0, 0.69, -0.02], 0.002, {
+      color: 0x8a8c8a,
+      seg: 4,
+    });
     col.box(-7.6, 0.52, 6.3, 1.25, 1.04, 0.56, { ry: 0.12, tag: 'clutter' });
   }
   const cinder = (o, c = 0xa9a69c) => {
     const k = () => ({ color: V(c, 0.08), wear: 0.9, bevel: 0.005 });
-    for (const sz of [-1, 1]) o.box(CONC, 0.39, 0.19, 0.032, 0, 0.095, sz * 0.079, k());
-    for (const x of [-0.179, 0, 0.179]) o.box(CONC, 0.032, 0.19, 0.126, x, 0.095, 0, k());
+    for (const sz of [-1, 1])
+      o.box(CONC, 0.39, 0.19, 0.032, 0, 0.095, sz * 0.079, k());
+    for (const x of [-0.179, 0, 0.179])
+      o.box(CONC, 0.032, 0.19, 0.126, x, 0.095, 0, k());
   };
   {
     // lumber on cinder blocks under the west deck, folded tarp, loose blocks
@@ -2381,7 +3153,14 @@ export async function build(ctx) {
         0.14,
         0.038,
         2.44,
-        M(-7.83 + i * 0.146 + rs(0.004), y + 0.019, 1.3 + rs(0.06), 0, rs(0.008), 0),
+        M(
+          -7.83 + i * 0.146 + rs(0.004),
+          y + 0.019,
+          1.3 + rs(0.06),
+          0,
+          rs(0.008),
+          0,
+        ),
         { grain: 2, color: lc(), wear: 0.5, bevel: 0.004, rand: r },
       );
     y += 0.038;
@@ -2391,7 +3170,14 @@ export async function build(ctx) {
         0.089,
         0.038,
         2.44,
-        M(-7.82 + i * 0.094 + rs(0.003), y + 0.019, 1.32 + rs(0.09), 0, rs(0.01), 0),
+        M(
+          -7.82 + i * 0.094 + rs(0.003),
+          y + 0.019,
+          1.32 + rs(0.09),
+          0,
+          rs(0.01),
+          0,
+        ),
         { grain: 2, color: lc(), wear: 0.4, bevel: 0.004, rand: r },
       );
     y += 0.038;
@@ -2401,7 +3187,14 @@ export async function build(ctx) {
         0.089,
         0.038,
         2.44 - (i === 4 ? 0.7 : 0),
-        M(-7.78 + i * 0.1 + rs(0.004), y + 0.019, 1.28 + rs(0.1), 0, rs(0.014), 0),
+        M(
+          -7.78 + i * 0.1 + rs(0.004),
+          y + 0.019,
+          1.28 + rs(0.1),
+          0,
+          rs(0.014),
+          0,
+        ),
         { grain: 2, color: lc(), wear: 0.4, bevel: 0.004, rand: r },
       );
     y += 0.038;
@@ -2438,7 +3231,11 @@ export async function build(ctx) {
       [0.26, -0.2],
       [-0.26, 0.2],
     ])
-      t.tor(STEEL, 0.008, 0.003, x, 0.072, z, PI / 2, 0, 0, { color: 0xb9bcbc, rs: 3, ts: 8 });
+      t.tor(STEEL, 0.008, 0.003, x, 0.072, z, PI / 2, 0, 0, {
+        color: 0xb9bcbc,
+        rs: 3,
+        ts: 8,
+      });
     coil(t, 0.02, 0.07, 0.0, 0.1, 3, 0.005, 0xd9d5c8);
     col.box(-7.45, 0.19, 1.3, 0.95, 0.38, 2.5, { tag: 'clutter' });
     cinder(obj(-7.2, 0.005, -0.75, 0.3));
@@ -2450,22 +3247,78 @@ export async function build(ctx) {
     // wheelbarrow
     const o = obj(-7.55, 0.005, -2.0, 0.25),
       GR = 0x3f6b4c;
-    o.tor(RUB, 0.165, 0.045, 0, 0.21, 0.56, 0, PI / 2, 0, { color: 0x1f1e1d, rs: 7, ts: 20 })
-      .cyl(MP, 0.11, 0.11, 0.05, 0, 0.21, 0.56, { color: 0xb5332a, seg: 14 }, 0, 0, PI / 2)
-      .rod(STEEL, [-0.1, 0.21, 0.56], [0.1, 0.21, 0.56], 0.01, { color: 0x6a6c6e });
+    o.tor(RUB, 0.165, 0.045, 0, 0.21, 0.56, 0, PI / 2, 0, {
+      color: 0x1f1e1d,
+      rs: 7,
+      ts: 20,
+    })
+      .cyl(
+        MP,
+        0.11,
+        0.11,
+        0.05,
+        0,
+        0.21,
+        0.56,
+        { color: 0xb5332a, seg: 14 },
+        0,
+        0,
+        PI / 2,
+      )
+      .rod(STEEL, [-0.1, 0.21, 0.56], [0.1, 0.21, 0.56], 0.01, {
+        color: 0x6a6c6e,
+      });
     for (const sx of [-1, 1]) {
       o.strut(W, [sx * 0.1, 0.22, 0.6], [sx * 0.3, 0.56, -0.9], 0.04, 0.045, {
         color: V(0x9a8b74, 0.1),
         wear: 0.6,
       });
-      o.rod(MP, [sx * 0.24, 0.42, -0.35], [sx * 0.26, 0.0, -0.42], 0.011, { color: 0x2c2c2e })
-        .rod(MP, [sx * 0.2, 0.36, -0.1], [sx * 0.26, 0.0, -0.42], 0.009, { color: 0x2c2c2e })
-        .rod(MP, [sx * 0.1, 0.22, 0.56], [sx * 0.16, 0.5, 0.32], 0.008, { color: 0x2c2c2e });
+      o.rod(MP, [sx * 0.24, 0.42, -0.35], [sx * 0.26, 0.0, -0.42], 0.011, {
+        color: 0x2c2c2e,
+      })
+        .rod(MP, [sx * 0.2, 0.36, -0.1], [sx * 0.26, 0.0, -0.42], 0.009, {
+          color: 0x2c2c2e,
+        })
+        .rod(MP, [sx * 0.1, 0.22, 0.56], [sx * 0.16, 0.5, 0.32], 0.008, {
+          color: 0x2c2c2e,
+        });
     }
-    o.rod(MP, [-0.26, 0.012, -0.42], [0.26, 0.012, -0.42], 0.011, { color: 0x2c2c2e });
-    o.box(MP, 0.44, 0.008, 0.6, 0, 0.385, 0.0, { color: 0x6a5a48, bevel: 0.002 }, 0.06)
-      .box(MP, 0.6, 0.3, 0.008, 0, 0.53, 0.39, { color: V(GR), bevel: 0.002 }, 0.62)
-      .box(MP, 0.62, 0.27, 0.008, 0, 0.5, -0.36, { color: V(GR), bevel: 0.002 }, -0.4);
+    o.rod(MP, [-0.26, 0.012, -0.42], [0.26, 0.012, -0.42], 0.011, {
+      color: 0x2c2c2e,
+    });
+    o.box(
+      MP,
+      0.44,
+      0.008,
+      0.6,
+      0,
+      0.385,
+      0.0,
+      { color: 0x6a5a48, bevel: 0.002 },
+      0.06,
+    )
+      .box(
+        MP,
+        0.6,
+        0.3,
+        0.008,
+        0,
+        0.53,
+        0.39,
+        { color: V(GR), bevel: 0.002 },
+        0.62,
+      )
+      .box(
+        MP,
+        0.62,
+        0.27,
+        0.008,
+        0,
+        0.5,
+        -0.36,
+        { color: V(GR), bevel: 0.002 },
+        -0.4,
+      );
     for (const sx of [-1, 1])
       o.box(
         MP,
@@ -2524,9 +3377,16 @@ export async function build(ctx) {
   {
     // push broom, rake and a spade leaning on the west face of the carport brace
     const x0 = -6.6;
-    D.rod(W, [x0 - 0.03, 1.5, -0.95], [x0 - 0.42, 0.06, -1.0], 0.013, { color: 0xb09a72, seg: 7 });
+    D.rod(W, [x0 - 0.03, 1.5, -0.95], [x0 - 0.42, 0.06, -1.0], 0.013, {
+      color: 0xb09a72,
+      seg: 7,
+    });
     const bh = obj(x0 - 0.44, 0.035, -1.0, 0.03, 0, -0.26);
-    bh.box(W, 0.07, 0.05, 0.6, 0, 0.03, 0, { grain: 2, color: 0x9c3a2c, wear: 0.4 });
+    bh.box(W, 0.07, 0.05, 0.6, 0, 0.03, 0, {
+      grain: 2,
+      color: 0x9c3a2c,
+      wear: 0.4,
+    });
     for (let i = 0; i < 12; i++)
       bh.box(
         MATTE,
@@ -2541,7 +3401,10 @@ export async function build(ctx) {
         0,
         rs(0.08),
       );
-    D.rod(W, [x0 - 0.03, 1.56, -1.5], [x0 - 0.36, 0.05, -1.42], 0.012, { color: 0xa39378, seg: 7 });
+    D.rod(W, [x0 - 0.03, 1.56, -1.5], [x0 - 0.36, 0.05, -1.42], 0.012, {
+      color: 0xa39378,
+      seg: 7,
+    });
     const rk = obj(x0 - 0.37, 0.045, -1.42, -0.05, 0, -0.22);
     rk.box(MP, 0.02, 0.012, 0.4, 0, 0, 0, { color: 0x3a3c3e, bevel: 0.002 });
     for (let i = 0; i < 14; i++)
@@ -2558,13 +3421,13 @@ export async function build(ctx) {
         0,
         -0.25,
       );
-    rk.rod(MP, [0, 0, -0.1], [0.03, 0.14, 0], 0.004, { color: 0x3a3c3e, seg: 4 }).rod(
-      MP,
-      [0, 0, 0.1],
-      [0.03, 0.14, 0],
-      0.004,
-      { color: 0x3a3c3e, seg: 4 },
-    );
+    rk.rod(MP, [0, 0, -0.1], [0.03, 0.14, 0], 0.004, {
+      color: 0x3a3c3e,
+      seg: 4,
+    }).rod(MP, [0, 0, 0.1], [0.03, 0.14, 0], 0.004, {
+      color: 0x3a3c3e,
+      seg: 4,
+    });
     prop('rusted_spade_01', M(x0 - 0.2, 0.56, -2.05, 0, PI / 2, 0.22));
   }
   // clothesline from a house pile out to an old pile post in the north yard; the cloth sways
@@ -2637,7 +3500,8 @@ export async function build(ctx) {
         return [
           u * w * (1 - 0.05 * d) + 0.012 * Math.sin(d * 9 + ph),
           -d * 0.995 + 0.004 * (1 - k),
-          s * (0.005 * k + 0.012 * d) + 0.02 * d * Math.sin(u * 11 + ph + d * 2),
+          s * (0.005 * k + 0.012 * d) +
+            0.02 * d * Math.sin(u * 11 + ph + d * 2),
         ];
       });
     const shirt = (ph) => {
@@ -2733,9 +3597,17 @@ export async function build(ctx) {
         const a = node(i, j);
         if (i > 0) D.geo(MATTE, kg, M(a[0], a[1], a[2]), { color: RC });
         if (j < Mw)
-          D.rod(MATTE, a, node(i + 1, j + 1), 0.0034, { seg: 4, color: V(RC, 0.05), caps: false });
+          D.rod(MATTE, a, node(i + 1, j + 1), 0.0034, {
+            seg: 4,
+            color: V(RC, 0.05),
+            caps: false,
+          });
         if (j > 0)
-          D.rod(MATTE, a, node(i + 1, j - 1), 0.0034, { seg: 4, color: V(RC, 0.05), caps: false });
+          D.rod(MATTE, a, node(i + 1, j - 1), 0.0034, {
+            seg: 4,
+            color: V(RC, 0.05),
+            caps: false,
+          });
       }
     for (const t of [-0.5, 0.5]) {
       const e = [];
@@ -2768,7 +3640,11 @@ export async function build(ctx) {
         MATTE,
         [
           ring,
-          [(ring[0] + P0.x) / 2, (ring[1] + 1.56) / 2 - 0.01, (ring[2] + P0.z) / 2],
+          [
+            (ring[0] + P0.x) / 2,
+            (ring[1] + 1.56) / 2 - 0.01,
+            (ring[2] + P0.z) / 2,
+          ],
           [
             P0.x + dir.x * (P0 === A ? 0.16 : -0.16),
             1.56,
@@ -2787,7 +3663,10 @@ export async function build(ctx) {
         );
     }
     const mid = A.clone().lerp(Bp, 0.5);
-    col.box(mid.x, 0.62, mid.z, 1.9, 0.5, 0.9, { ry: Math.atan2(-dir.z, dir.x), tag: 'clutter' });
+    col.box(mid.x, 0.62, mid.z, 1.9, 0.5, 0.9, {
+      ry: Math.atan2(-dir.z, dir.x),
+      tag: 'clutter',
+    });
     ctx.anchors.hammock = {
       pos: new THREE.Vector3(mid.x - lat.x * 1.0, 0, mid.z - lat.z * 1.0),
       heading: Math.atan2(lat.x, lat.z),
@@ -2796,7 +3675,10 @@ export async function build(ctx) {
   {
     // two faded plastic chairs, an upturned cable spool for a table, and the fire pit
     prop('plastic_monobloc_chair_01', M(-5.05, 0.0, -10.75, 0, PI - 0.45, 0));
-    prop('plastic_monobloc_chair_01', M(-3.2, 0.0, -10.5, -0.04, PI + 0.5, 0.02));
+    prop(
+      'plastic_monobloc_chair_01',
+      M(-3.2, 0.0, -10.5, -0.04, PI + 0.5, 0.02),
+    );
     col.box(-5.05, 0.4, -10.75, 0.6, 0.8, 0.6, { ry: -0.45, tag: 'furniture' });
     col.box(-3.2, 0.4, -10.5, 0.6, 0.8, 0.6, { ry: 0.5, tag: 'furniture' });
     const o = obj(-4.1, 0, -10.55, 0.4),
@@ -2833,13 +3715,31 @@ export async function build(ctx) {
     }
     for (let i = 0; i < 4; i++) {
       const a = (i / 4) * PI * 2 + 0.4;
-      o.cyl(RUSTL, 0.014, 0.014, 0.012, Math.cos(a) * 0.3, 0.618, Math.sin(a) * 0.3, {
-        seg: 6,
-        color: 0x6b5a48,
-      }).cyl(RUSTL, 0.024, 0.024, 0.003, Math.cos(a) * 0.3, 0.614, Math.sin(a) * 0.3, {
-        seg: 8,
-        color: 0x6b5a48,
-      });
+      o.cyl(
+        RUSTL,
+        0.014,
+        0.014,
+        0.012,
+        Math.cos(a) * 0.3,
+        0.618,
+        Math.sin(a) * 0.3,
+        {
+          seg: 6,
+          color: 0x6b5a48,
+        },
+      ).cyl(
+        RUSTL,
+        0.024,
+        0.024,
+        0.003,
+        Math.cos(a) * 0.3,
+        0.614,
+        Math.sin(a) * 0.3,
+        {
+          seg: 8,
+          color: 0x6b5a48,
+        },
+      );
     }
     o.cyl(MATTE, 0.045, 0.045, 0.003, 0, 0.6135, 0, { color: 0x14110f });
     bottle(o, 0.2, 0.6125, 0.12);
@@ -2852,7 +3752,10 @@ export async function build(ctx) {
       [0.16, -0.12],
       [-0.02, -0.14],
     ])
-      o.cyl(STEEL, 0.013, 0.013, 0.005, x, 0.615, z, { color: 0xb9983a, seg: 8 });
+      o.cyl(STEEL, 0.013, 0.013, 0.005, x, 0.615, z, {
+        color: 0xb9983a,
+        seg: 8,
+      });
     prop('lambis_shell', o.m(-0.12, 0.6125, 0.02, 0, 1.0, 0, 1.6));
     col.cyl(-4.1, 0.3, -10.55, 0.47, 0.62, { tag: 'furniture' });
     const f = obj(-4.25, 0, -12.45),
@@ -2894,23 +3797,32 @@ export async function build(ctx) {
         ),
         { color: V(0xd9d2c0, 0.12), uvMul: [0.3, 0.3] },
       );
-    f.cyl(MATTE, 0.5, 0.52, 0.03, 0, 0.012, 0, { color: 0x3b3936, seg: 18 }).cyl(
-      MATTE,
-      0.3,
-      0.34,
-      0.02,
-      0.05,
-      0.03,
-      -0.04,
-      { color: 0x8d8a84, seg: 12 },
-    );
+    f.cyl(MATTE, 0.5, 0.52, 0.03, 0, 0.012, 0, {
+      color: 0x3b3936,
+      seg: 18,
+    }).cyl(MATTE, 0.3, 0.34, 0.02, 0.05, 0.03, -0.04, {
+      color: 0x8d8a84,
+      seg: 12,
+    });
     for (const [x, z, a, l, c] of [
       [0, 0, 0.3, 0.6, 0x1c1815],
       [0.05, 0.05, 1.5, 0.5, 0x241c16],
       [-0.1, 0.02, 2.5, 0.42, 0x15120f],
       [0.2, -0.15, 0.9, 0.3, 0x4a3a2c],
     ])
-      f.cyl(W, 0.045, 0.05, l, x, 0.08, z, { color: c, seg: 8, wear: 1 }, PI / 2 - 0.12, a, 0);
+      f.cyl(
+        W,
+        0.045,
+        0.05,
+        l,
+        x,
+        0.08,
+        z,
+        { color: c, seg: 8, wear: 1 },
+        PI / 2 - 0.12,
+        a,
+        0,
+      );
     col.cyl(-4.25, 0.1, -12.45, 0.7, 0.24, { tag: 'clutter' });
   }
   {
@@ -2927,11 +3839,25 @@ export async function build(ctx) {
     // the hand-built 4x4 + arched steel box below stays as the fallback (LIBMB = false)
     const LIBMB = true;
     if (LIBMB)
-      (ctx.libProps ||= []).push(['mailbox_post', M(MB.x, mby + 0.01, MB.z, 0, MB.h - PI / 2, 0)]);
+      (ctx.libProps ||= []).push([
+        'mailbox_post',
+        M(MB.x, mby + 0.01, MB.z, 0, MB.h - PI / 2, 0),
+      ]);
     if (!LIBMB) {
-      o.box(W, 0.089, 1.3, 0.089, 0, 0.5, 0, { grain: 1, color: pc(), wear: 0.9 })
-        .box(W, 0.14, 0.038, 0.6, 0, 1.15, 0.12, { grain: 2, color: pc(), wear: 0.8 })
-        .strut(W, [0, 0.7, 0.05], [0, 1.12, 0.36], 0.038, 0.089, { color: pc(), wear: 0.8 });
+      o.box(W, 0.089, 1.3, 0.089, 0, 0.5, 0, {
+        grain: 1,
+        color: pc(),
+        wear: 0.9,
+      })
+        .box(W, 0.14, 0.038, 0.6, 0, 1.15, 0.12, {
+          grain: 2,
+          color: pc(),
+          wear: 0.8,
+        })
+        .strut(W, [0, 0.7, 0.05], [0, 1.12, 0.36], 0.038, 0.089, {
+          color: pc(),
+          wear: 0.8,
+        });
       const arch = () => {
         const sh = new THREE.Shape();
         sh.moveTo(-0.085, 0);
@@ -2955,7 +3881,10 @@ export async function build(ctx) {
         curveSegments: 12,
       });
       dg.scale(1.04, 1.03, 1);
-      b.geo(STEEL, dg, M(0, -0.003, 0.238, 0.16, 0, 0), { color: 0x92979a, uvMul: [5, 5] });
+      b.geo(STEEL, dg, M(0, -0.003, 0.238, 0.16, 0, 0), {
+        color: 0x92979a,
+        uvMul: [5, 5],
+      });
       b.box(
         STEEL,
         0.03,
@@ -2966,10 +3895,45 @@ export async function build(ctx) {
         0.262,
         { color: 0x8a8f92, bevel: 0.003 },
         0.16,
-      ).box(STEEL, 0.03, 0.012, 0.03, 0, 0.212, 0.225, { color: 0x8a8f92, bevel: 0.003 });
-      b.cyl(STEEL, 0.008, 0.008, 0.012, 0.09, 0.07, 0.12, { color: 0x6a6c6e, seg: 6 }, 0, 0, PI / 2)
-        .box(MP, 0.004, 0.03, 0.2, 0.094, 0.07, 0.03, { color: 0xb5332a, bevel: 0.001 }, 0.08)
-        .box(MP, 0.004, 0.075, 0.09, 0.094, 0.1, -0.1, { color: 0xb5332a, bevel: 0.001 }, 0.08);
+      ).box(STEEL, 0.03, 0.012, 0.03, 0, 0.212, 0.225, {
+        color: 0x8a8f92,
+        bevel: 0.003,
+      });
+      b.cyl(
+        STEEL,
+        0.008,
+        0.008,
+        0.012,
+        0.09,
+        0.07,
+        0.12,
+        { color: 0x6a6c6e, seg: 6 },
+        0,
+        0,
+        PI / 2,
+      )
+        .box(
+          MP,
+          0.004,
+          0.03,
+          0.2,
+          0.094,
+          0.07,
+          0.03,
+          { color: 0xb5332a, bevel: 0.001 },
+          0.08,
+        )
+        .box(
+          MP,
+          0.004,
+          0.075,
+          0.09,
+          0.094,
+          0.1,
+          -0.1,
+          { color: 0xb5332a, bevel: 0.001 },
+          0.08,
+        );
       label(b, REG.mail, 0.43, 0.108, -0.0858, 0.062, 0, 0, -PI / 2, 0);
       label(b, REG.mail, 0.43, 0.108, 0.0858, 0.062, -0.02, 0, PI / 2, 0);
       label(b, REG.dive, 0.06, 0.045, -0.0858, 0.14, -0.17, 0, -PI / 2, 0.1);
@@ -2986,17 +3950,17 @@ export async function build(ctx) {
           { color: V(0x5a4636, 0.15), bevel: 0 },
         );
       }
-      b.sph(MATTE, 0.03, 0.03, 0.2, -0.1, { color: 0x7a7d7e }, 1.4, 0.3, 1.8).sph(
+      b.sph(
         MATTE,
         0.03,
-        -0.04,
-        0.198,
-        0.08,
-        { color: 0x5a4636 },
-        1,
+        0.03,
+        0.2,
+        -0.1,
+        { color: 0x7a7d7e },
+        1.4,
         0.3,
-        1.5,
-      );
+        1.8,
+      ).sph(MATTE, 0.03, -0.04, 0.198, 0.08, { color: 0x5a4636 }, 1, 0.3, 1.5);
     }
     for (let i = 0; i < 9; i++)
       D.box(
@@ -3004,7 +3968,14 @@ export async function build(ctx) {
         0.06 + r() * 0.05,
         0.04,
         0.06 + r() * 0.05,
-        M(MB.x + rs(0.16), mby + 0.04, MB.z + rs(0.16), rs(0.4), r() * 3, rs(0.4)),
+        M(
+          MB.x + rs(0.16),
+          mby + 0.04,
+          MB.z + rs(0.16),
+          rs(0.4),
+          r() * 3,
+          rs(0.4),
+        ),
         { color: V(0xcfc8b8, 0.1), bevel: 0.012, wear: 0.8 },
       );
     col.cyl(MB.x, mby + 0.6, MB.z, 0.1, 1.2, { tag: 'post' });
@@ -3018,7 +3989,11 @@ export async function build(ctx) {
       { ry: MB.h, tag: 'clutter' },
     );
     ctx.anchors.mailbox = {
-      pos: new THREE.Vector3(MB.x + Math.sin(MB.h) * 0.85, 0, MB.z + Math.cos(MB.h) * 0.85),
+      pos: new THREE.Vector3(
+        MB.x + Math.sin(MB.h) * 0.85,
+        0,
+        MB.z + Math.cos(MB.h) * 0.85,
+      ),
       heading: MB.h + PI,
     };
   }
@@ -3049,8 +4024,16 @@ export async function build(ctx) {
         for (let j = 0; j <= nP; j++) {
           const ph = (j / nP) * PI * 2,
             kn =
-              1 + 0.3 * Math.max(0, Math.sin(ph + 0.5)) * Math.pow(Math.abs(Math.sin(th * 3.5)), 6),
-            rad = R + a * Math.cos(ph) * kn * (1 + lip * 0.5 * Math.max(0, Math.cos(ph)));
+              1 +
+              0.3 *
+                Math.max(0, Math.sin(ph + 0.5)) *
+                Math.pow(Math.abs(Math.sin(th * 3.5)), 6),
+            rad =
+              R +
+              a *
+                Math.cos(ph) *
+                kn *
+                (1 + lip * 0.5 * Math.max(0, Math.cos(ph)));
           pos.push(
             rad * Math.cos(th),
             y0 + a * 1.45 * Math.sin(ph) * kn - a * 0.9,
@@ -3086,13 +4069,22 @@ export async function build(ctx) {
       g.setAttribute('color', new THREE.Float32BufferAttribute(cl, 3));
       g.setAttribute(
         'uv',
-        new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2),
+        new THREE.Float32BufferAttribute(
+          new Float32Array((pos.length / 3) * 2),
+          2,
+        ),
       );
       g.setIndex(idx);
       g.computeVertexNormals();
       return g;
     };
-    const geos = [conch(1, 0), conch(2, 0), conch(3, 1), conch(4, 2), conch(5, 0)],
+    const geos = [
+        conch(1, 0),
+        conch(2, 0),
+        conch(3, 1),
+        conch(4, 2),
+        conch(5, 0),
+      ],
       spots = [];
     for (let i = 0; i < 5; i++) {
       spots.push([-12.12 + rs(0.05), 6.35 + SZ + i * 0.42 + rs(0.06)]);
@@ -3100,15 +4092,22 @@ export async function build(ctx) {
     }
     spots.forEach(([x, z], i) => {
       const s = 0.78 + r() * 0.3;
-      D.geo(MATTE, geos[i % 5], M(x, 0.055 * s, z, PI / 2 + rs(0.35), r() * 6.28, rs(0.3), s), {
-        keepColor: true,
-      });
+      D.geo(
+        MATTE,
+        geos[i % 5],
+        M(x, 0.055 * s, z, PI / 2 + rs(0.35), r() * 6.28, rs(0.3), s),
+        {
+          keepColor: true,
+        },
+      );
     });
   }
   {
     // painted buoys hanging off the stair landing post
     const o = obj(-10.5, 2.42, 4.31 + SZ);
-    o.rod(RUSTL, [-0.08, 0.0, -0.08], [0.0, 0.01, 0.0], 0.006, { color: 0x6b5a48 });
+    o.rod(RUSTL, [-0.08, 0.0, -0.08], [0.0, 0.01, 0.0], 0.006, {
+      color: 0x6b5a48,
+    });
     const hang = [
       [0.0, -0.55, 0.02, CODE, 0],
       [0.13, -0.8, -0.03, [0xc2521d, 0xd9d5c8, 0x1b1b1d], 0],
@@ -3164,7 +4163,11 @@ export async function build(ctx) {
         s * 0.5,
       ).sph(RUST, 0.022, 0, 0.8, s * 0.27, { color: RC });
     }
-    o.tor(RUST, 0.04, 0.008, 0, 0.94, 0, 0, PI / 2, 0, { color: RC, rs: 5, ts: 12 });
+    o.tor(RUST, 0.04, 0.008, 0, 0.94, 0, 0, PI / 2, 0, {
+      color: RC,
+      rs: 5,
+      ts: 12,
+    });
     for (let i = 0; i < 7; i++)
       o.tor(
         RUST,
@@ -3228,11 +4231,15 @@ export async function build(ctx) {
     if (!g) continue;
     g.updateMatrixWorld(true);
     g.traverse((n) => {
-      if (!n.isMesh || (j.only && !j.only.test(n.name) && !j.only.test(n.parent?.name || '')))
+      if (
+        !n.isMesh ||
+        (j.only && !j.only.test(n.name) && !j.only.test(n.parent?.name || ''))
+      )
         return;
       const geo = n.geometry.clone();
       for (const k of Object.keys(geo.attributes))
-        if (k !== 'position' && k !== 'normal' && k !== 'uv') geo.deleteAttribute(k);
+        if (k !== 'position' && k !== 'normal' && k !== 'uv')
+          geo.deleteAttribute(k);
       geo.applyMatrix4(n.matrixWorld);
       if (j.pre) geo.applyMatrix4(j.pre);
       geo.applyMatrix4(j.m4);
@@ -3262,7 +4269,8 @@ export async function build(ctx) {
     BULB.emissiveIntensity = on ? 4.5 : 0.9;
     for (const c of cloths)
       c.g.rotation.x =
-        (0.05 + 0.03 * Math.sin(tm * 0.31 + c.ph)) * Math.sin(tm * 1.3 * c.k + c.ph) +
+        (0.05 + 0.03 * Math.sin(tm * 0.31 + c.ph)) *
+          Math.sin(tm * 1.3 * c.k + c.ph) +
         0.03 * Math.sin(tm * 2.9 + c.ph * 2);
   });
 }

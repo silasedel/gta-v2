@@ -11,7 +11,8 @@ function hashStr(s) {
 export function hashSeed(...parts) {
   let h = 0x9e3779b9;
   for (const p of parts) {
-    const v = typeof p === 'string' ? hashStr(p) : Math.floor(Number(p) || 0) >>> 0;
+    const v =
+      typeof p === 'string' ? hashStr(p) : Math.floor(Number(p) || 0) >>> 0;
     h ^= v + 0x9e3779b9 + (h << 6) + (h >>> 2);
     h >>>= 0;
   }

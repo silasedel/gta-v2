@@ -722,7 +722,17 @@ if os.environ.get('MAP3_SURVEY', '1') != '0':
     import survey as SV
     _keep_out = KREG.buffer(5) if KEYS else None      # the Keys detail region (its own hand-fitted roads are never eligible)
     _GRID = ('core', 'city', 'beach', 'ghetto', 'port', 'islands', 'airport')
+    # r6-ramp (user: the overpass snakes in an S at its end, State Road 916 / Key Largo): bridge decks were never eligible, so the
+    # surveyed approach had to bend back onto the drawn deck line within its last 45 m (an S-wiggle at each Keys bridge end), and
+    # the decks kept their own kinks (10 deg mid-span on the SW bridge). The undivided Keys highway ends (decks + ramps, up to the
+    # split) and the main-map trunk bridges that meet them are now solved together with their approaches: one smooth line through
+    # the join. Split / junction nodes stay fixed.
+    def _sv_kend(r):
+        if not KEYS or r.kind != 'trunk' or (r.width or 0) < 15: return False
+        if r.tags.get('keysGrid'): return True
+        return bool(r.bridge) and not r.layer and not r.tags.get('keysDetail') and KREG.distance(LineString(r.pts)) < 60
     def _sv_ok(r):
+        if _sv_kend(r): return plen(r.pts) > 8
         if r.bridge or r.layer or r.tags.get('diamond') or 'link' in r.kind: return False
         if r.tags.get('keysGrid'): return False   # r4-keys: the grid's divided highway is already a smooth resampled curve (twins stay parallel)
         if r.tags.get('keysDetail'): return r.kind == 'trunk' and plen(r.pts) > 8   # the Overseas Highway pieces only (r2-keys ok'd it; lanes stay)
@@ -739,7 +749,7 @@ if os.environ.get('MAP3_SURVEY', '1') != '0':
         if _keep_out is not None and _keep_out.contains(p) and not kt: return True
         R = 15.0 if kt else 45.0   # the Keys trunk moves <= 3 m: 15 m keeps facades' nearest street (spots.json verified identical)
         return any(_bpolys[k].distance(p) < R for k in _btree.query(p.buffer(R)))
-    _sv_tube = lambda r: 3.0 if r.tags.get('keysDetail') else 9.0 if r.kind in ('trunk', 'primary', 'secondary') or r.tags.get('dkind') == 'rural' else 5.5 if r.kind == 'residential' else 7.5   # ~0.8 px of the 11 m drawing
+    _sv_tube = lambda r: (4.0 if r.tags.get('keysGrid') else 7.0) if _sv_kend(r) else 3.0 if r.tags.get('keysDetail') else 9.0 if r.kind in ('trunk', 'primary', 'secondary') or r.tags.get('dkind') == 'rural' else 5.5 if r.kind == 'residential' else 7.5   # ~0.8 px of the 11 m drawing
     def _sv_clear(r, x, z, nx, nz):      # room on each side before the carriageway (+1 m) would touch a generated building
         p = Point(x, z); room = [99.0, 99.0]
         for k in _btree.query(p.buffer(r.width / 2 + 12)):
@@ -748,7 +758,7 @@ if os.environ.get('MAP3_SURVEY', '1') != '0':
             room[side] = min(room[side], dd - r.width / 2 - 1.4)
         return room[0], room[1]
     _sv_before = {id(r): list(r.pts) for r in W.roads}
-    SV.naturalize(W.roads, _sv_ok, _sv_tube, log, pin=_pin, clear=_sv_clear)
+    SV.naturalize(W.roads, _sv_ok, _sv_tube, log, pin=_pin, clear=_sv_clear, pair=lambda a, b: not (_sv_kend(a) != _sv_kend(b) and (a.tags.get('keysGrid') and b.tags.get('keysGrid'))))   # the split: the 4-lane end does not continue into one carriageway (its tangent bent the ramp)
     # a building generated next to the old line must not stand in the new carriageway
     _chg = [r for r in W.roads if r.pts != _sv_before[id(r)]]
     for r in _chg: r.tags['surveyed'] = 1

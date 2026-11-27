@@ -3,7 +3,9 @@
   const R = window.__route,
     cum = [0];
   for (let i = 1; i < R.length; i++)
-    cum.push(cum[i - 1] + Math.hypot(R[i][0] - R[i - 1][0], R[i][2] - R[i - 1][2]));
+    cum.push(
+      cum[i - 1] + Math.hypot(R[i][0] - R[i - 1][0], R[i][2] - R[i - 1][2]),
+    );
   const LEN = cum[cum.length - 1];
   const at = (s0) => {
     const s = ((s0 % LEN) + LEN) % LEN;
@@ -14,10 +16,17 @@
       if (cum[m] < s) lo = m;
       else hi = m;
     }
-    const u = Math.min(1, Math.max(0, (s - cum[lo]) / (cum[hi] - cum[lo] || 1)));
+    const u = Math.min(
+      1,
+      Math.max(0, (s - cum[lo]) / (cum[hi] - cum[lo] || 1)),
+    );
     const p = R[lo],
       q = R[hi];
-    return [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, p[2] + (q[2] - p[2]) * u];
+    return [
+      p[0] + (q[0] - p[0]) * u,
+      p[1] + (q[1] - p[1]) * u,
+      p[2] + (q[2] - p[2]) * u,
+    ];
   };
   const ap = (window.__ap = window.__ap || { s: 0, resets: 0 });
   ap.cars = ap.cars || 0;
@@ -35,7 +44,10 @@
       const h = Math.atan2(q[0] - p[0], q[2] - p[2]);
       const gy = game.city.groundHeightAt?.(p[0], p[2]) ?? p[1];
       v.body.setTranslation({ x: p[0], y: gy + 1.2, z: p[2] }, true);
-      v.body.setRotation({ x: 0, y: Math.sin(h / 2), z: 0, w: Math.cos(h / 2) }, true);
+      v.body.setRotation(
+        { x: 0, y: Math.sin(h / 2), z: 0, w: Math.cos(h / 2) },
+        true,
+      );
       v.body.setLinvel({ x: Math.sin(h) * 8, y: 0, z: Math.cos(h) * 8 }, true);
       v.body.setAngvel({ x: 0, y: 0, z: 0 }, true);
     };
@@ -46,7 +58,8 @@
     ap.revT = 0;
     ap.last = performance.now();
     v.setControls = function (c) {
-      if (!game.player.state.inVehicle || game.player.state.vehicle !== v) return own(c);
+      if (!game.player.state.inVehicle || game.player.state.vehicle !== v)
+        return own(c);
       const now = performance.now(),
         dt = Math.min(0.25, (now - ap.last) / 1000);
       ap.last = now;

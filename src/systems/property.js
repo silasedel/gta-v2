@@ -2,7 +2,17 @@
 // book; safehouse features (bed, wardrobe, stash, fridge, mail); and the owned-vehicle registry (keys, storage,
 // impound, insurance recovery). Definitions come from the world tracks through property.define(); this module owns
 // the rules and the state.
-import { clamp, num, vec3arr, dist2, fmtMoney, hash01, hash32, clone, cap } from './util.js';
+import {
+  clamp,
+  num,
+  vec3arr,
+  dist2,
+  fmtMoney,
+  hash01,
+  hash32,
+  clone,
+  cap,
+} from './util.js';
 import { ANCHORS } from './economy.js';
 import { SIZE } from './items.js';
 import { DAY } from './time.js';
@@ -110,10 +120,12 @@ export function createProperty(sys) {
   Pr.access = (id) => {
     const s = S.states[id];
     if (!s || !s.access) return null;
-    if (s.access === 'booked' && s.until !== null && now() >= s.until) return null;
+    if (s.access === 'booked' && s.until !== null && now() >= s.until)
+      return null;
     return s.access;
   };
-  Pr.hasFeature = (id, feature) => !!Pr.access(id) && !!defs.get(id)?.features?.[feature];
+  Pr.hasFeature = (id, feature) =>
+    !!Pr.access(id) && !!defs.get(id)?.features?.[feature];
   Object.defineProperty(Pr, 'home', {
     get: () => (S.home && defs.has(S.home) ? Pr.get(S.home) : null),
   });
@@ -143,27 +155,40 @@ export function createProperty(sys) {
     const k = (0.75 + 0.5 * clamp(quality)) * (0.55 + 0.45 * d.rentIndex);
     return {
       price: Math.round((a.price * k) / 1000) * 1000,
-      rentPerWeek: a.rentPerWeek ? Math.round((a.rentPerWeek * k) / 5) * 5 : null,
+      rentPerWeek: a.rentPerWeek
+        ? Math.round((a.rentPerWeek * k) / 5) * 5
+        : null,
     };
   };
 
   function grant(id, access, extra = {}) {
     const s = st(id);
-    Object.assign(s, { access, since: now(), until: null, missedRent: 0, ...extra });
-    if (!S.home && defs.get(id)?.features?.bed && access !== 'booked') S.home = id;
+    Object.assign(s, {
+      access,
+      since: now(),
+      until: null,
+      missedRent: 0,
+      ...extra,
+    });
+    if (!S.home && defs.get(id)?.features?.bed && access !== 'booked')
+      S.home = id;
     return s;
   }
   Pr.grant = (id, access = 'owned') => {
     if (!defs.has(id)) return false;
     grant(id, access);
-    emit(access === 'owned' ? 'propertyBought' : 'propertyRented', { id, free: true });
+    emit(access === 'owned' ? 'propertyBought' : 'propertyRented', {
+      id,
+      free: true,
+    });
     return true;
   };
 
   Pr.buy = (id, opts = {}) => {
     const d = defs.get(id);
     if (!d || !d.price) return { ok: false, reason: 'not_for_sale' };
-    if (Pr.access(id) === 'owned') return { ok: false, reason: 'already_owned' };
+    if (Pr.access(id) === 'owned')
+      return { ok: false, reason: 'already_owned' };
     const price = Pr.value(id);
     let loan = null,
       due = price;
@@ -193,7 +218,9 @@ export function createProperty(sys) {
     }
     grant(id, 'owned', { loanId: loan?.id || null, paid: price });
     sys.stats?.add('propertiesBought', 1);
-    sys.stats?.log(`Bought ${d.name} for ${fmtMoney(price)}`, { kind: 'property' });
+    sys.stats?.log(`Bought ${d.name} for ${fmtMoney(price)}`, {
+      kind: 'property',
+    });
     sys.save?.requestAutosave?.();
     emit('propertyBought', { id, price, loan });
     return { ok: true, price, loan };
@@ -206,7 +233,11 @@ export function createProperty(sys) {
     if (S.vehicles.some((v) => v.location?.propertyId === id))
       return { ok: false, reason: 'vehicles_inside' };
     const gross = Math.round(Pr.value(id) * 0.94); // agent fees and closing costs
-    sys.wallet.earn(gross, { category: 'property', memo: `Sold ${d.name}`, method: 'deposit' });
+    sys.wallet.earn(gross, {
+      category: 'property',
+      memo: `Sold ${d.name}`,
+      method: 'deposit',
+    });
     if (s.loanId) {
       const r = sys.bank.loans.payOff(s.loanId);
       if (!r.ok) {
@@ -244,7 +275,8 @@ export function createProperty(sys) {
   Pr.endLease = (id) => {
     const d = defs.get(id),
       s = S.states[id];
-    if (!d || s?.access !== 'rented') return { ok: false, reason: 'not_rented' };
+    if (!d || s?.access !== 'rented')
+      return { ok: false, reason: 'not_rented' };
     if (S.vehicles.some((v) => v.location?.propertyId === id))
       return { ok: false, reason: 'vehicles_inside' };
     const refund = s.missedRent ? 0 : num(s.paid);
@@ -283,7 +315,11 @@ export function createProperty(sys) {
         hour = (t - dayStart) / 60;
       until = dayStart + (hour < 6 ? 0 : DAY) + 11 * 60 + (nights - 1) * DAY;
     }
-    Object.assign(s, { access: 'booked', since: extending ? s.since : now(), until });
+    Object.assign(s, {
+      access: 'booked',
+      since: extending ? s.since : now(),
+      until,
+    });
     sys.stats?.add('hotelNights', nights);
     emit('roomBooked', { id, until, nights, cost });
     return { ok: true, until, cost };
@@ -293,7 +329,10 @@ export function createProperty(sys) {
     // whatever is left behind goes to storage and can be claimed later
     const stash = sys.inventory?.containers.get('stash:' + id),
       fridge = sys.inventory?.containers.get('fridge:' + id);
-    const left = [...(stash ? stash.clear() : []), ...(fridge ? fridge.clear() : [])];
+    const left = [
+      ...(stash ? stash.clear() : []),
+      ...(fridge ? fridge.clear() : []),
+    ];
     if (left.length || s.cash > 0) {
       const box = sys.inventory.container('storage:' + id, {
         units: 9999,
@@ -305,7 +344,14 @@ export function createProperty(sys) {
       box.hot = (box.hot || 0) + s.hot;
       s.storage = { since: now(), cash: s.cash, hot: s.hot, reason };
     }
-    Object.assign(s, { access: null, until: null, loanId: null, missedRent: 0, cash: 0, hot: 0 });
+    Object.assign(s, {
+      access: null,
+      until: null,
+      loanId: null,
+      missedRent: 0,
+      cash: 0,
+      hot: 0,
+    });
     if (S.home === id) {
       S.home = null;
       for (const p of Pr.accessible())
@@ -336,7 +382,10 @@ export function createProperty(sys) {
         const r = sys.inventory.add(it);
         moved += r.added;
         if (r.left > 0)
-          sys.inventory.world.place({ ...it, qty: r.left }, host.player?.position || [0, 0, 0]);
+          sys.inventory.world.place(
+            { ...it, qty: r.left },
+            host.player?.position || [0, 0, 0],
+          );
       }
     }
     if (s.storage.cash > 0)
@@ -360,11 +409,15 @@ export function createProperty(sys) {
     });
     if (!c._wired) {
       c._wired = true;
-      Object.defineProperty(c, 'cash', { get: () => s.cash, configurable: true });
+      Object.defineProperty(c, 'cash', {
+        get: () => s.cash,
+        configurable: true,
+      });
       c.depositCash = (amount) => {
         const a = Math.min(num(amount), sys.wallet.cash);
         if (!(a > 0)) return 0;
-        const hotShare = sys.wallet.cash > 0 ? sys.wallet.hot / sys.wallet.cash : 0;
+        const hotShare =
+          sys.wallet.cash > 0 ? sys.wallet.hot / sys.wallet.cash : 0;
         sys.wallet.setCashDirect(sys.wallet.cash - a, 'Stashed at ' + d.name);
         st(id).cash = Math.round((st(id).cash + a) * 100) / 100;
         st(id).hot = Math.round((st(id).hot + a * hotShare) * 100) / 100;
@@ -416,13 +469,18 @@ export function createProperty(sys) {
   };
   Pr.isPrivateSpot = (x, z) => {
     for (const d of defs.values())
-      if (d.pos && Pr.access(d.id) && dist2(d.pos[0], d.pos[2], x, z) < (d.radius || 25) ** 2)
+      if (
+        d.pos &&
+        Pr.access(d.id) &&
+        dist2(d.pos[0], d.pos[2], x, z) < (d.radius || 25) ** 2
+      )
         return true;
     return false;
   };
   Pr.equityValue = () => {
     let v = 0;
-    for (const d of defs.values()) if (S.states[d.id]?.access === 'owned') v += Pr.value(d.id);
+    for (const d of defs.values())
+      if (S.states[d.id]?.access === 'owned') v += Pr.value(d.id);
     return v;
   };
   Pr.slots = (id, kind = 'car') => {
@@ -431,7 +489,9 @@ export function createProperty(sys) {
     const key = KIND_SLOT[kind] || 'garageSlots',
       total = num(d[key]);
     const used = S.vehicles.filter(
-      (v) => v.location?.propertyId === id && (KIND_SLOT[v.kind] || 'garageSlots') === key,
+      (v) =>
+        v.location?.propertyId === id &&
+        (KIND_SLOT[v.kind] || 'garageSlots') === key,
     ).length;
     return { total, used, free: Math.max(0, total - used) };
   };
@@ -546,8 +606,13 @@ export function createProperty(sys) {
       });
       if (s.missedRent >= 3) {
         // cars inside are towed to the impound lot
-        for (const v of S.vehicles.filter((x) => x.location?.propertyId === d.id))
-          G.impound(v.id, { reason: 'eviction', fee: ANCHORS.services.impound_fee });
+        for (const v of S.vehicles.filter(
+          (x) => x.location?.propertyId === d.id,
+        ))
+          G.impound(v.id, {
+            reason: 'eviction',
+            fee: ANCHORS.services.impound_fee,
+          });
         moveOut(d.id, 'evicted');
         emit('leaseEnded', { id: d.id, reason: 'evicted' });
       }
@@ -577,7 +642,8 @@ export function createProperty(sys) {
   const LETTERS = 'ABCDEFGHJKLMNPRSTUVWXYZ';
   function makePlate(seed) {
     let s = '';
-    for (let i = 0; i < 3; i++) s += LETTERS[hash32('pl', seed, i) % LETTERS.length];
+    for (let i = 0; i < 3; i++)
+      s += LETTERS[hash32('pl', seed, i) % LETTERS.length];
     s +=
       ' ' +
       LETTERS[hash32('pl', seed, 3) % LETTERS.length] +
@@ -586,7 +652,15 @@ export function createProperty(sys) {
   }
   function defaultCapture(v) {
     const c = {};
-    for (const k of ['health', 'fuel', 'dirt', 'odometer', 'paint', 'color', 'plate'])
+    for (const k of [
+      'health',
+      'fuel',
+      'dirt',
+      'odometer',
+      'paint',
+      'color',
+      'plate',
+    ])
       if (typeof v[k] === 'number' || typeof v[k] === 'string') c[k] = v[k];
     try {
       if (typeof v.serialize === 'function') c.blob = v.serialize();
@@ -603,7 +677,11 @@ export function createProperty(sys) {
       if (!t) return null;
       let heading = 0;
       const r = v.body?.rotation?.();
-      if (r) heading = Math.atan2(2 * (r.w * r.y + r.x * r.z), 1 - 2 * (r.y * r.y + r.x * r.x));
+      if (r)
+        heading = Math.atan2(
+          2 * (r.w * r.y + r.x * r.z),
+          1 - 2 * (r.y * r.y + r.x * r.x),
+        );
       else if (typeof v.heading === 'number') heading = v.heading;
       return { pos: [t.x, t.y, t.z], heading };
     } catch (e) {
@@ -615,17 +693,28 @@ export function createProperty(sys) {
       ? v.kind
       : v.isBoat ||
           v.boat ||
-          /boat|yacht|skiff|jet.?ski/i.test(String(v.typeKey || v.model?.class || ''))
+          /boat|yacht|skiff|jet.?ski/i.test(
+            String(v.typeKey || v.model?.class || ''),
+          )
         ? 'boat'
-        : v.isAircraft || /heli|plane|aircraft/i.test(String(v.typeKey || v.model?.class || ''))
+        : v.isAircraft ||
+            /heli|plane|aircraft/i.test(
+              String(v.typeKey || v.model?.class || ''),
+            )
           ? 'aircraft'
-          : /bike|scooter|motorcycle/i.test(String(v.model?.class || v.typeKey || ''))
+          : /bike|scooter|motorcycle/i.test(
+                String(v.model?.class || v.typeKey || ''),
+              )
             ? 'bike'
             : 'car';
   function anchorValue(v, kind) {
     const cls = v.model?.class || v.cls || v.spec?.cls || null;
     const A =
-      kind === 'boat' ? ANCHORS.boats : kind === 'aircraft' ? ANCHORS.aircraft : ANCHORS.cars;
+      kind === 'boat'
+        ? ANCHORS.boats
+        : kind === 'aircraft'
+          ? ANCHORS.aircraft
+          : ANCHORS.cars;
     const map = {
       super: 'hero_v10',
       sports: 'sports',
@@ -642,9 +731,21 @@ export function createProperty(sys) {
 
   Object.defineProperty(G, 'records', { get: () => S.vehicles });
   G.get = rec;
-  G.of = (vehicle) => (vehicle && vehicle.ownedId ? rec(vehicle.ownedId) : null);
+  G.of = (vehicle) =>
+    vehicle && vehicle.ownedId ? rec(vehicle.ownedId) : null;
   G.owns = (vehicle) => !!G.of(vehicle);
   G.liveOf = (id) => live.get(id) || null;
+  // Link a vehicle that another module spawned (async spawners: the home garage) to its record, so syncing, streaming
+  // out and despawning treat it like one this registry spawned.
+  G.adopt = (id, vehicle) => {
+    const r = rec(id);
+    if (!r || !vehicle) return false;
+    vehicle.ownedId = id;
+    vehicle.owned = true;
+    if (r.plate) vehicle.plate = r.plate;
+    live.set(id, vehicle);
+    return true;
+  };
   G.setSpawner = (fn) => {
     spawner = fn;
   };
@@ -659,7 +760,11 @@ export function createProperty(sys) {
   };
   G.setImpoundLot = (lot) => {
     S.impoundLot = lot
-      ? { pos: vec3arr(lot.pos), heading: num(lot.heading), name: lot.name || 'Impound lot' }
+      ? {
+          pos: vec3arr(lot.pos),
+          heading: num(lot.heading),
+          name: lot.name || 'Impound lot',
+        }
       : null;
   };
   G.capture = (v) => {
@@ -681,8 +786,13 @@ export function createProperty(sys) {
       modelKey: v.modelKey || v.model?.key || v.typeKey || v.key || 'unknown',
       kind,
       name: opts.name || v.name || v.model?.name || 'Vehicle',
-      plate: v.plate || opts.plate || makePlate(id + ':' + (sys.time?.weatherSeed ?? 1)),
-      value: num(opts.price ?? v.value ?? v.model?.price ?? v.price, 0) || anchorValue(v, kind),
+      plate:
+        v.plate ||
+        opts.plate ||
+        makePlate(id + ':' + (sys.time?.weatherSeed ?? 1)),
+      value:
+        num(opts.price ?? v.value ?? v.model?.price ?? v.price, 0) ||
+        anchorValue(v, kind),
       custom: clone(opts.custom || v.custom || {}),
       condition: isLive ? G.capture(v) : clone(v.condition || {}),
       location: { kind: 'world', pos: null, heading: 0 },
@@ -730,9 +840,12 @@ export function createProperty(sys) {
   }; // respray and new plates at a shady garage
   G.totalValue = () =>
     S.vehicles
-      .filter((v) => !['destroyed', 'lost'].includes(v.location?.kind) && !v.hot)
+      .filter(
+        (v) => !['destroyed', 'lost'].includes(v.location?.kind) && !v.hot,
+      )
       .reduce((s, v) => s + num(v.value), 0);
-  G.at = (propertyId) => S.vehicles.filter((v) => v.location?.propertyId === propertyId);
+  G.at = (propertyId) =>
+    S.vehicles.filter((v) => v.location?.propertyId === propertyId);
 
   function removeLive(id) {
     const v = live.get(id);
@@ -751,10 +864,15 @@ export function createProperty(sys) {
     try {
       if (spawner) v = spawner(r, pos, heading);
       else if (host.vehicles?.spawn)
-        v = host.vehicles.spawn(r.modelKey, { x: pos[0], y: pos[1], z: pos[2] }, heading, {
-          ai: false,
-          owned: true,
-        });
+        v = host.vehicles.spawn(
+          r.modelKey,
+          { x: pos[0], y: pos[1], z: pos[2] },
+          heading,
+          {
+            ai: false,
+            owned: true,
+          },
+        );
     } catch (e) {
       console.error('[garage] spawn failed', e);
       v = null;
@@ -785,12 +903,16 @@ export function createProperty(sys) {
     if (['impound', 'destroyed', 'lost', 'delivery'].includes(r.location.kind))
       return { ok: false, reason: r.location.kind };
     const sl = Pr.slots(propertyId, r.kind);
-    if (r.location.propertyId === propertyId) return { ok: true, slot: r.location.slot };
-    if (sl.free <= 0) return { ok: false, reason: sl.total ? 'full' : 'no_slots' };
+    if (r.location.propertyId === propertyId)
+      return { ok: true, slot: r.location.slot };
+    if (sl.free <= 0)
+      return { ok: false, reason: sl.total ? 'full' : 'no_slots' };
     const taken = new Set(
       G.at(propertyId)
         .filter(
-          (v) => (KIND_SLOT[v.kind] || 'garageSlots') === (KIND_SLOT[r.kind] || 'garageSlots'),
+          (v) =>
+            (KIND_SLOT[v.kind] || 'garageSlots') ===
+            (KIND_SLOT[r.kind] || 'garageSlots'),
         )
         .map((v) => v.location.slot),
     );
@@ -808,7 +930,11 @@ export function createProperty(sys) {
       }
       removeLive(id);
     }
-    r.location = { kind: KIND_SLOT[r.kind] === 'boatSlips' ? 'slip' : 'garage', propertyId, slot };
+    r.location = {
+      kind: KIND_SLOT[r.kind] === 'boatSlips' ? 'slip' : 'garage',
+      propertyId,
+      slot,
+    };
     emit('vehicleStored', { record: r, propertyId, slot });
     return { ok: true, slot };
   };
@@ -825,7 +951,8 @@ export function createProperty(sys) {
         (d?.spawn?.pos && vec3arr(d.spawn.pos)) ||
         d?.pos ||
         vec3arr(host.player?.position);
-    const heading = opts.heading ?? r.location.heading ?? d?.spawn?.heading ?? 0;
+    const heading =
+      opts.heading ?? r.location.heading ?? d?.spawn?.heading ?? 0;
     const v = spawn(r, pos, heading);
     if (!v) return { ok: false, reason: 'no_spawner' };
     r.location = { kind: 'world', pos, heading };
@@ -863,12 +990,14 @@ export function createProperty(sys) {
     if (!r || r.location.kind !== 'impound') return 0;
     return Math.round(
       r.location.fee +
-        ANCHORS.services.impound_per_day * Math.floor((now() - r.location.since) / DAY),
+        ANCHORS.services.impound_per_day *
+          Math.floor((now() - r.location.since) / DAY),
     );
   };
   G.release = (id, opts = {}) => {
     const r = rec(id);
-    if (!r || r.location.kind !== 'impound') return { ok: false, reason: 'not_impounded' };
+    if (!r || r.location.kind !== 'impound')
+      return { ok: false, reason: 'not_impounded' };
     const fee = G.impoundFee(id);
     const pay = sys.wallet.pay(fee, {
       to: 'Southline Vehicle Impound',
@@ -899,7 +1028,9 @@ export function createProperty(sys) {
     emit('vehicleLost', { record: r, reason: 'destroyed', insured: !!insured });
     Pr.sendMail({
       kind: 'insurance',
-      title: insured ? `Claim ready to file: ${r.name}` : `Total loss: ${r.name}`,
+      title: insured
+        ? `Claim ready to file: ${r.name}`
+        : `Total loss: ${r.name}`,
       from: insured ? sys.insurance.name : 'Southline DMV',
       data: { vehicleId: id },
       body: insured
@@ -923,7 +1054,9 @@ export function createProperty(sys) {
       return { ok: false, reason: r.location.kind };
     if (r.hot && !opts.fence) return { ok: false, reason: 'hot' };
     const health = clamp(num(r.condition?.health, 100) / 100, 0.2, 1);
-    const proceeds = Math.round(r.value * (r.hot ? 0.22 : 0.62) * (0.5 + 0.5 * health));
+    const proceeds = Math.round(
+      r.value * (r.hot ? 0.22 : 0.62) * (0.5 + 0.5 * health),
+    );
     sys.wallet.earn(proceeds, {
       category: 'vehicles',
       memo: `Sold ${r.name}`,
@@ -1014,7 +1147,10 @@ export function createProperty(sys) {
           },
           { immediate: true },
         );
-      } else if (r.location.kind === 'impound' && t - r.location.since > 10 * DAY) {
+      } else if (
+        r.location.kind === 'impound' &&
+        t - r.location.since > 10 * DAY
+      ) {
         if (r.policyId) sys.insurance?.cancel(r.policyId);
         S.vehicles.splice(S.vehicles.indexOf(r), 1);
         emit('vehicleLost', { record: r, reason: 'auctioned' });
@@ -1038,12 +1174,21 @@ export function createProperty(sys) {
   };
   Pr.onRepossessed = (collateral) => {
     if (!collateral) return;
-    if (collateral.type === 'property' && S.states[collateral.id]?.access === 'owned') {
-      for (const v of G.at(collateral.id)) G.impound(v.id, { reason: 'repossession' });
+    if (
+      collateral.type === 'property' &&
+      S.states[collateral.id]?.access === 'owned'
+    ) {
+      for (const v of G.at(collateral.id))
+        G.impound(v.id, { reason: 'repossession' });
       moveOut(collateral.id, 'repossessed');
-      emit('propertySold', { id: collateral.id, proceeds: 0, repossessed: true });
+      emit('propertySold', {
+        id: collateral.id,
+        proceeds: 0,
+        repossessed: true,
+      });
     }
-    if (collateral.type === 'vehicle') G.unregister(collateral.id, 'repossessed');
+    if (collateral.type === 'vehicle')
+      G.unregister(collateral.id, 'repossessed');
   };
 
   // ---------------------------------------------------------------- save slice

@@ -8,13 +8,23 @@
 // patchTerrainEdges(mat, { sand: recipeIndex, gravel: recipeIndex })
 import { GM_GLSL, gmUniforms } from './surfaceMask.js';
 
-const OFF = typeof location !== 'undefined' && /[?&](gmask|gedge)=0\b/.test(location.search);
+const OFF =
+  typeof location !== 'undefined' &&
+  /[?&](gmask|gedge)=0\b/.test(location.search);
+// (ground nov19b, user: "very terrible looking edges of roads") city lawns along roads: the worn-soil band was up to ~2 m wide at
+// 85 %, and the sidewalk mask counted almost as much as the asphalt, so every tree lawn between curbless street and sidewalk read
+// as a strip of mud. Now a narrow, half-strength dusty edge on the asphalt side only. ?filledge=old = before (also restores the
+// old road-edge cut below).
+const FILL_OLD =
+  typeof location !== 'undefined' && /[?&]filledge=old\b/.test(location.search);
 
 export function patchTerrainEdges(mat, o = {}) {
   if (!mat || OFF || mat.userData.gmEdge) return mat;
   mat.userData.gmEdge = true;
   const prev = mat.onBeforeCompile,
-    prevKey = mat.customProgramCacheKey ? mat.customProgramCacheKey.bind(mat) : () => '';
+    prevKey = mat.customProgramCacheKey
+      ? mat.customProgramCacheKey.bind(mat)
+      : () => '';
   const SAND = o.sand ?? 6,
     GRAV = o.gravel ?? 14,
     DIRT = o.dirt ?? 8,
@@ -143,7 +153,9 @@ export function patchRoadEdges(mat) {
   if (!mat || OFF || mat.userData.gmRoad) return mat;
   mat.userData.gmRoad = true;
   const prev = mat.onBeforeCompile,
-    prevKey = mat.customProgramCacheKey ? mat.customProgramCacheKey.bind(mat) : () => '';
+    prevKey = mat.customProgramCacheKey
+      ? mat.customProgramCacheKey.bind(mat)
+      : () => '';
   mat.onBeforeCompile = (sh, r) => {
     if (prev) prev.call(mat, sh, r);
     gmUniforms(sh.uniforms);
@@ -191,7 +203,10 @@ float reN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
             float n3 = mix(reN(w * 17.0 + 0.3), 0.5, smoothstep(0.2, 0.4, reFw * 17.0));
             float g1 = mix(reN(w * 41.0 + 5.5), 0.5, smoothstep(0.2, 0.4, reFw * 41.0));
             float cut = 0.5 + (n1 * 0.45 + n2 * 0.3 + n3 * 0.25) * 0.15 * open + (g1 - 0.5) * 0.035 * open + 0.01; // ragged at 3 scales, grit at the very edge
-            if (gn.r < cut) discard;
+            // (ground nov19b, user: "random grass patches over the road") inside a ribbon the blurred mask is >= ~0.5 right up to
+            // its edge; a much lower value means this asphalt is missing from the mask (streamed in after the last mask render,
+            // or never drawn into it), and the cut then punched whole holes through the road onto the terrain lawn under it
+            if (gn.r < cut && gn.r > ${FILL_OLD ? '-1.0' : '0.2'}) discard;
             float keys = smoothstep(4150.0, 4500.0, w.y);
             float edge = 1.0 - smoothstep(cut, cut + 0.13, gn.r); // last ~0.4 m before the break
             float drift = edge * smoothstep(0.45, 0.8, reN(w * 0.8 + 7.7) * 0.6 + n2 * 0.4) * open * mix(0.45, 0.85, keys);
@@ -225,7 +240,9 @@ export function patchFillEdges(mat, o = {}) {
   if (!mat || OFF || mat.userData.gmFill) return mat;
   mat.userData.gmFill = true;
   const prev = mat.onBeforeCompile,
-    prevKey = mat.customProgramCacheKey ? mat.customProgramCacheKey.bind(mat) : () => '';
+    prevKey = mat.customProgramCacheKey
+      ? mat.customProgramCacheKey.bind(mat)
+      : () => '';
   const K = (o.strength ?? 1).toFixed(3);
   mat.onBeforeCompile = (sh, r) => {
     if (prev) prev.call(mat, sh, r);
@@ -248,11 +265,11 @@ float feN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
         vec2 w = vGmW.xz; vec4 gn = gmNear(w); float nr = max(gn.r, gn.g * 0.8);
         if (nr > 0.02) {
           float n1 = feN(w * 0.9 + 4.7), n2 = feN(w * 3.1 - 2.3), n3 = feN(w * 0.23 + 1.1);
-          float t = gn.r * 2.1 + gn.g * 1.3 - 0.32 + (n3 - 0.5) * 0.8 + (n1 - 0.5) * 0.4 + (n2 - 0.5) * 0.2;
-          float wd = smoothstep(0.18, 0.5, t) * ${K};
+          float t = gn.r * 2.1 + gn.g * ${FILL_OLD ? '1.3' : '0.45'} - 0.32 + (n3 - 0.5) * 0.8 + (n1 - 0.5) * 0.4 + (n2 - 0.5) * 0.2;
+          float wd = smoothstep(${FILL_OLD ? '0.18, 0.5' : '0.34, 0.62'}, t) * ${K};
           float lum = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
           vec3 soil = vec3(0.56, 0.48, 0.36) * (lum / 0.3) * mix(0.85, 1.1, n2);
-          diffuseColor.rgb = mix(diffuseColor.rgb, soil, wd * 0.85);
+          diffuseColor.rgb = mix(diffuseColor.rgb, soil, wd * ${FILL_OLD ? '0.85' : '0.5'});
           roughnessFactor = mix(roughnessFactor, 0.95, wd);
           float cz = smoothstep(0.16, 0.36, gn.r) * (1.0 - smoothstep(0.5, 0.62, gn.r)) * gmFine(w) * (1.0 - smoothstep(0.06, 0.18, gn.g));
           // (ground nov19b) 5 cm crumbs: soft-edged, and gone once a pixel covers ~2 cm (a hard step aliased into speckle)

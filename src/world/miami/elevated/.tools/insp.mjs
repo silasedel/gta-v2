@@ -41,7 +41,13 @@ if (cmd === 'near') {
       'A',
       c.endA,
       c.nodeA,
-      '(' + c.x[0].toFixed(0) + ',' + c.z[0].toFixed(0) + ',' + c.y[0].toFixed(1) + ')',
+      '(' +
+        c.x[0].toFixed(0) +
+        ',' +
+        c.z[0].toFixed(0) +
+        ',' +
+        c.y[0].toFixed(1) +
+        ')',
       'B',
       c.endB,
       c.nodeB,
@@ -157,7 +163,9 @@ if (cmd === 'near') {
         continue;
       }
       const ex = (o) =>
-        ax === 'z' ? (c.x[i] - c.tz[i] * o).toFixed(0) : (c.z[i] + c.tx[i] * o).toFixed(0);
+        ax === 'z'
+          ? (c.x[i] - c.tz[i] * o).toFixed(0)
+          : (c.z[i] + c.tx[i] * o).toFixed(0);
       line +=
         ' | ' +
         id +
@@ -195,7 +203,10 @@ if (cmd === 'near') {
     N.z,
     N.y,
     N.edges
-      .map((k) => `${k}:${E[k].kind}:${E[k].name}:own${net.own[k]}:ch${net.chainOfEdge[k]}`)
+      .map(
+        (k) =>
+          `${k}:${E[k].kind}:${E[k].name}:own${net.own[k]}:ch${net.chainOfEdge[k]}`,
+      )
       .join(' | '),
   );
 } else if (cmd === 'edge') {
@@ -226,7 +237,8 @@ if (cmd === 'brief')
     let o = `${id} ${c.name} L${c.length.toFixed(0)} trim ${c.trimA.toFixed(1)}/${c.trimB.toFixed(1)} ${c.endA}/${c.endB}\n`;
     for (let i = 0; i < c.n; i += 5) {
       const g = i
-        ? (c.y[i] - c.y[Math.max(0, i - 5)]) / (c.s[i] - c.s[Math.max(0, i - 5)] || 1)
+        ? (c.y[i] - c.y[Math.max(0, i - 5)]) /
+          (c.s[i] - c.s[Math.max(0, i - 5)] || 1)
         : 0;
       o += `  s${c.s[i].toFixed(0)} (${c.x[i].toFixed(0)},${c.z[i].toFixed(0)}) yT${c.yT[i].toFixed(1)} y${c.y[i].toFixed(2)} g${(g * 100).toFixed(0)} ${c.water[i] ? 'W' : ''} c${c.cons[i]} ${c.rel[
         i

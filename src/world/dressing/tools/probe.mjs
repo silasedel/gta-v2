@@ -3,15 +3,24 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
+const ROOT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../../../..',
+);
 globalThis.fetch = async (url) =>
   new Response(
-    fs.readFileSync(path.join(ROOT, 'public', String(url).replace(/^https?:\/\/[^/]+/, ''))),
+    fs.readFileSync(
+      path.join(ROOT, 'public', String(url).replace(/^https?:\/\/[^/]+/, '')),
+    ),
   );
-const { loadMiamiData } = await import(path.join(ROOT, 'src/world/miami/data.js'));
+const { loadMiamiData } = await import(
+  path.join(ROOT, 'src/world/miami/data.js')
+);
 const data = await loadMiamiData(null, { bundle: false });
 const [x, z, r = 120] = process.argv.slice(2).map(Number);
-await Promise.all(data.regionsAround(x, z, r + 200).map((k) => data.loadRegion(k)));
+await Promise.all(
+  data.regionsAround(x, z, r + 200).map((k) => data.loadRegion(k)),
+);
 const T = data.tileSize;
 const out = {
   at: [x, z],
@@ -36,12 +45,19 @@ for (let tx = Math.floor((x - r) / T); tx <= Math.floor((x + r) / T); tx++) {
       const k = a.kind + '/' + (a.cls || '-') + '/' + (a.surface || '-');
       out.areas[k] = (out.areas[k] || 0) + 1;
     }
-    out.buildings += t.buildings.filter((b) => Math.hypot(b.cx - x, b.cz - z) < r).length;
-    out.trees += t.trees.filter((p) => Math.hypot(p[0] - x, p[1] - z) < r).length;
-    out.lamps += t.lamps.filter((p) => Math.hypot(p[0] - x, p[1] - z) < r).length;
+    out.buildings += t.buildings.filter(
+      (b) => Math.hypot(b.cx - x, b.cz - z) < r,
+    ).length;
+    out.trees += t.trees.filter(
+      (p) => Math.hypot(p[0] - x, p[1] - z) < r,
+    ).length;
+    out.lamps += t.lamps.filter(
+      (p) => Math.hypot(p[0] - x, p[1] - z) < r,
+    ).length;
     out.roads += t.roads.length;
     for (const p of t.props)
-      if (Math.hypot(p.x - x, p.z - z) < r) out.props[p.type] = (out.props[p.type] || 0) + 1;
+      if (Math.hypot(p.x - x, p.z - z) < r)
+        out.props[p.type] = (out.props[p.type] || 0) + 1;
   }
 }
 // surface histogram on a 10 m grid

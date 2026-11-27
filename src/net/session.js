@@ -77,7 +77,10 @@ export async function startSession(game, opts) {
   // ---------------------------------------------------------------- shared world: time and weather
   const prevTimeExternal = game.timeExternal;
   game.timeExternal = true;
-  const world = { tod: welcome.world.tod, rate: 24 / (welcome.world.dayMinutes * 60) };
+  const world = {
+    tod: welcome.world.tod,
+    rate: 24 / (welcome.world.dayMinutes * 60),
+  };
   const applyWeather = (w) => {
     try {
       if (typeof game.weather?.set === 'function') {
@@ -140,14 +143,19 @@ export async function startSession(game, opts) {
     let car = null;
     try {
       if (regMod?.hasExternalModel?.(d.key)) {
-        car = regMod.buildExternalCar(d.key, d.color ?? 0x888888, { seed: d.id });
+        car = regMod.buildExternalCar(d.key, d.color ?? 0x888888, {
+          seed: d.id,
+        });
       }
       if (!car) {
         const key = carMod.CAR_TYPES[d.key] ? d.key : 'sedan';
         if (carMod.isBuilt && !carMod.isBuilt(key, 'base')) {
           carMod.prebuild?.(key, 'base');
         }
-        car = carMod.buildCar(key, d.look && d.look.key === key ? d.look : (d.color ?? 0x888888));
+        car = carMod.buildCar(
+          key,
+          d.look && d.look.key === key ? d.look : (d.color ?? 0x888888),
+        );
       }
     } catch (e) {
       console.warn('[net] proxy car failed', d.key, e);
@@ -163,13 +171,15 @@ export async function startSession(game, opts) {
     let body = null;
     try {
       const R = game.RAPIER;
-      body = game.world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased());
+      body = game.world.createRigidBody(
+        R.RigidBodyDesc.kinematicPositionBased(),
+      );
       game.world.createCollider(
-        R.ColliderDesc.cuboid((spec.W || 1.9) / 2, 0.7, (spec.L || 4.6) / 2).setTranslation(
-          0,
-          0.7 - groundOff,
-          0,
-        ),
+        R.ColliderDesc.cuboid(
+          (spec.W || 1.9) / 2,
+          0.7,
+          (spec.L || 4.6) / 2,
+        ).setTranslation(0, 0.7 - groundOff, 0),
         body,
       );
     } catch (e) {
@@ -232,7 +242,8 @@ export async function startSession(game, opts) {
     const lm = px.car.lightMats;
     if (lm) {
       lm.head.emissiveIntensity = vflags & V_LIGHTS ? 7 : 0.9;
-      lm.tail.emissiveIntensity = vflags & V_BRAKE ? 7 : vflags & V_LIGHTS ? 2.2 : 0.15;
+      lm.tail.emissiveIntensity =
+        vflags & V_BRAKE ? 7 : vflags & V_LIGHTS ? 2.2 : 0.15;
       if (lm.reverse) {
         lm.reverse.emissiveIntensity = vflags & V_REVERSE ? 4 : 0;
       }
@@ -242,7 +253,8 @@ export async function startSession(game, opts) {
   // ---------------------------------------------------------------- remote players
   const avatars = new Map();
   const tagLayer = document.createElement('div');
-  tagLayer.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden';
+  tagLayer.style.cssText =
+    'position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden';
   document.body.appendChild(tagLayer);
 
   function applyLook(ch, i) {
@@ -378,7 +390,8 @@ export async function startSession(game, opts) {
       }
       // name tag above the head (or above the car roof)
       const i = info.get(id);
-      const label = (i?.name || 'Player') + (r.wanted ? ' ' + '★'.repeat(r.wanted) : '');
+      const label =
+        (i?.name || 'Player') + (r.wanted ? ' ' + '★'.repeat(r.wanted) : '');
       if (label !== a.label) {
         a.label = label;
         a.nameEl.textContent = label;
@@ -397,7 +410,8 @@ export async function startSession(game, opts) {
         const sx = (_v.x * 0.5 + 0.5) * w;
         const sy = (-_v.y * 0.5 + 0.5) * h;
         a.tag.style.transform = `translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px) translate(-50%,-100%)`;
-        a.tag.style.opacity = dist > 90 ? String(Math.max(0.25, 1 - (dist - 90) / 70)) : '1';
+        a.tag.style.opacity =
+          dist > 90 ? String(Math.max(0.25, 1 - (dist - 90) / 70)) : '1';
       }
     }
     // parked shared cars (their owner got out) stay where they were left
@@ -419,7 +433,18 @@ export async function startSession(game, opts) {
       }
       const px = proxies.get(vid) || makeProxy(d);
       if (px) {
-        placeProxy(px, d.p[0], d.p[1], d.p[2], d.r[0], d.r[1], d.r[2], 0, 0, dt);
+        placeProxy(
+          px,
+          d.p[0],
+          d.p[1],
+          d.p[2],
+          d.r[0],
+          d.r[1],
+          d.r[2],
+          0,
+          0,
+          dt,
+        );
       }
     }
     // avatars of players that left our interest radius
@@ -622,7 +647,12 @@ export async function startSession(game, opts) {
     P.position.y += c.dy;
     P.position.z += c.dz;
     last.copy(P.position);
-    console.warn('[net] position corrected by server', c.reason, c.dx.toFixed(1), c.dz.toFixed(1));
+    console.warn(
+      '[net] position corrected by server',
+      c.reason,
+      c.dx.toFixed(1),
+      c.dz.toFixed(1),
+    );
   });
 
   // ---------------------------------------------------------------- combat
@@ -654,11 +684,18 @@ export async function startSession(game, opts) {
   const _b = new THREE.Vector3();
   client.on('shot', (m) => {
     _a.set(m.o[0], m.o[1], m.o[2]);
-    _b.set(m.o[0] + m.d[0] * m.len, m.o[1] + m.d[1] * m.len, m.o[2] + m.d[2] * m.len);
+    _b.set(
+      m.o[0] + m.d[0] * m.len,
+      m.o[1] + m.d[1] * m.len,
+      m.o[2] + m.d[2] * m.len,
+    );
     try {
       const tracer = game.gameplay?.G?.tracer || game.combat?.gfx?.tracer;
       tracer?.(_a.clone(), _b.clone(), { speed: 300 });
-      game.audio?.play?.(m.w, { position: { x: _a.x, y: _a.y, z: _a.z }, volume: 1 });
+      game.audio?.play?.(m.w, {
+        position: { x: _a.x, y: _a.y, z: _a.z },
+        volume: 1,
+      });
     } catch (e) {
       // effects are optional
     }
@@ -679,7 +716,8 @@ export async function startSession(game, opts) {
   });
   client.on('kill', (m) => {
     const a = info.get(m.by)?.name || (m.by === client.id ? 'You' : 'Someone');
-    const b = info.get(m.victim)?.name || (m.victim === client.id ? 'you' : 'someone');
+    const b =
+      info.get(m.victim)?.name || (m.victim === client.id ? 'you' : 'someone');
     game.hud?.notify?.(`${a} took down ${b}`, 3000);
   });
 
@@ -699,7 +737,9 @@ export async function startSession(game, opts) {
         d += 24;
       }
       game.timeOfDay =
-        Math.abs(d) > 0.25 ? world.tod : (game.timeOfDay + d * Math.min(1, dt) + 24) % 24;
+        Math.abs(d) > 0.25
+          ? world.tod
+          : (game.timeOfDay + d * Math.min(1, dt) + 24) % 24;
     }
     upload(dt);
     drawRemotes(dt);

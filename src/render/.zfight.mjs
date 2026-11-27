@@ -14,8 +14,20 @@ for (let i = 0; i < a.length; i++) {
 }
 const SET = o.set || 'after';
 const SHOTS = [
-  { id: 'baywide', hour: 18.6, pos: [700, 25, -1330], look: [-2400, 80, 400], fov: 30 },
-  { id: 'skyline', hour: 12.5, pos: [-900, 40, 300], look: [-2500, 80, 500], fov: 35 },
+  {
+    id: 'baywide',
+    hour: 18.6,
+    pos: [700, 25, -1330],
+    look: [-2400, 80, 400],
+    fov: 30,
+  },
+  {
+    id: 'skyline',
+    hour: 12.5,
+    pos: [-900, 40, 300],
+    look: [-2500, 80, 500],
+    fov: 35,
+  },
 ];
 await withBrowser({ width: 1600, height: 900, maxSeconds: 900 }, async (b) => {
   await b.goto('http://127.0.0.1:5200/?mute' + (o.lookoff ? '&lookoff' : ''));

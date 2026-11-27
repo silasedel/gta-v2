@@ -20,21 +20,26 @@ const TAG = o.tag || 'now',
     .split(';')
     .map((s) => s.split(',').map(Number));
 const rep = { tag: TAG, spots: [] };
-await withBrowser({ width: 960, height: 540, maxSeconds: +(o.max || 280) }, async (b) => {
-  await b.goto('http://127.0.0.1:5200/?mute=1' + (o.q || ''));
-  await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 200);
-  await startGame(b);
-  for (const [x, z] of SPOTS) {
-    await b.eval(`(game.teleport(${x}, undefined, ${z}, 0), 1)`);
-    await b
-      .waitFor(
-        `(() => { const st = game.city.streamer; return !game.teleportHolding && (!st || !st.readyAround || st.readyAround(${x}, ${z}, 150)); })()`,
-        60,
-      )
-      .catch(() => {});
-    await b.sleep(9000); // vegGround + trunk streamer settle
-    const r = JSON.parse(
-      await b.eval(`(() => { const Rp = game.RAPIER, W = game.world, ST = Rp.ShapeType, FL = Rp.QueryFilterFlags.EXCLUDE_DYNAMIC | Rp.QueryFilterFlags.EXCLUDE_KINEMATIC | Rp.QueryFilterFlags.EXCLUDE_SENSORS;
+await withBrowser(
+  { width: 960, height: 540, maxSeconds: +(o.max || 280) },
+  async (b) => {
+    await b.goto('http://127.0.0.1:5200/?mute=1' + (o.q || ''));
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      200,
+    );
+    await startGame(b);
+    for (const [x, z] of SPOTS) {
+      await b.eval(`(game.teleport(${x}, undefined, ${z}, 0), 1)`);
+      await b
+        .waitFor(
+          `(() => { const st = game.city.streamer; return !game.teleportHolding && (!st || !st.readyAround || st.readyAround(${x}, ${z}, 150)); })()`,
+          60,
+        )
+        .catch(() => {});
+      await b.sleep(9000); // vegGround + trunk streamer settle
+      const r = JSON.parse(
+        await b.eval(`(() => { const Rp = game.RAPIER, W = game.world, ST = Rp.ShapeType, FL = Rp.QueryFilterFlags.EXCLUDE_DYNAMIC | Rp.QueryFilterFlags.EXCLUDE_KINEMATIC | Rp.QueryFilterFlags.EXCLUDE_SENSORS;
       const p = game.player.position, out = { at: [${x}, ${z}], flag: globalThis.__r2TrunkColliders, bodies: game.physics?.trunks?.count?.() ?? null, drawn: 0, rays: 0, rayMiss: 0, rayOther: 0, offs: [], badOff: [], phantoms: [], crowns: 0, crownHits: [] };
       const T = game.vegetation.trunksNear(p.x, p.z, ${R}), T2 = game.vegetation.trunksNear(p.x, p.z, ${R + 25}), lib = game.city?.flora?.models || {}; out.drawn = T.length;
       const trunkCol = (c) => { const t = c.shape?.type; return t === ST.Capsule || t === ST.Cylinder || t === ST.Ball; };
@@ -57,14 +62,18 @@ await withBrowser({ width: 960, height: 540, maxSeconds: +(o.max || 280) }, asyn
       const gs = game.vegetation?.ground?.stats || game.vegGround?.stats; out.vg = gs ? { checked: gs.checked, dropped: gs.dropped, msMax: +gs.msMax.toFixed(2), msAvg: +(gs.msSum / Math.max(1, gs.frames)).toFixed(3) } : null;
       out.offMean = out.offs.length ? +(out.offs.reduce((a, b) => a + b, 0) / out.offs.length).toFixed(3) : null; out.offMax = out.offs.length ? Math.max(...out.offs.map(Math.abs)) : null; delete out.offs;
       return JSON.stringify(out); })()`),
-    );
-    console.log(JSON.stringify(r));
-    rep.spots.push(r);
-    const f = `docs/v2/shots/palm-colliders/${TAG}_${x}_${z}.jpg`;
-    fs.mkdirSync('docs/v2/shots/palm-colliders', { recursive: true });
-    await b.screenshot(f);
-  }
-  rep.errors = [...new Set(b.errors)].slice(0, 8);
-});
-fs.writeFileSync(`docs/v2/reports/palm-colliders-${TAG}.json`, JSON.stringify(rep, null, 1));
+      );
+      console.log(JSON.stringify(r));
+      rep.spots.push(r);
+      const f = `docs/v2/shots/palm-colliders/${TAG}_${x}_${z}.jpg`;
+      fs.mkdirSync('docs/v2/shots/palm-colliders', { recursive: true });
+      await b.screenshot(f);
+    }
+    rep.errors = [...new Set(b.errors)].slice(0, 8);
+  },
+);
+fs.writeFileSync(
+  `docs/v2/reports/palm-colliders-${TAG}.json`,
+  JSON.stringify(rep, null, 1),
+);
 process.exit(0);

@@ -7,9 +7,27 @@ import { el, esc } from '../core/dom.js';
 import { icon } from '../core/icons.js';
 
 const CATS = [
-  { id: 'tops', label: 'Tops', icon: 'shirt', slots: ['top', 'under'], frame: { y: 1.3, d: 2.35 } },
-  { id: 'bottoms', label: 'Bottoms', icon: 'layers', slots: ['bottom'], frame: { y: 0.8, d: 2.5 } },
-  { id: 'shoes', label: 'Shoes', icon: 'shoe', slots: ['shoes'], frame: { y: 0.28, d: 1.55 } },
+  {
+    id: 'tops',
+    label: 'Tops',
+    icon: 'shirt',
+    slots: ['top', 'under'],
+    frame: { y: 1.3, d: 2.35 },
+  },
+  {
+    id: 'bottoms',
+    label: 'Bottoms',
+    icon: 'layers',
+    slots: ['bottom'],
+    frame: { y: 0.8, d: 2.5 },
+  },
+  {
+    id: 'shoes',
+    label: 'Shoes',
+    icon: 'shoe',
+    slots: ['shoes'],
+    frame: { y: 0.28, d: 1.55 },
+  },
   {
     id: 'acc',
     label: 'Accessories',
@@ -50,7 +68,16 @@ function buildStage(renderer) {
   scene.add(g);
   // cyclorama: a curved backdrop with a dusk gradient
   const cyc = new THREE.Mesh(
-    new THREE.CylinderGeometry(6.5, 6.5, 7, 64, 1, true, Math.PI * 0.15, Math.PI * 1.7),
+    new THREE.CylinderGeometry(
+      6.5,
+      6.5,
+      7,
+      64,
+      1,
+      true,
+      Math.PI * 0.15,
+      Math.PI * 1.7,
+    ),
     new THREE.ShaderMaterial({
       side: THREE.BackSide,
       depthWrite: false,
@@ -72,14 +99,22 @@ function buildStage(renderer) {
   // floor: dark glossy disc + a coral neon ring
   const floor = new THREE.Mesh(
     new THREE.CircleGeometry(7, 96),
-    new THREE.MeshStandardMaterial({ color: 0x0b0e15, roughness: 0.28, metalness: 0.2 }),
+    new THREE.MeshStandardMaterial({
+      color: 0x0b0e15,
+      roughness: 0.28,
+      metalness: 0.2,
+    }),
   );
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   g.add(floor);
   const plinth = new THREE.Mesh(
     new THREE.CylinderGeometry(0.95, 1.0, 0.06, 96),
-    new THREE.MeshStandardMaterial({ color: 0x141a26, roughness: 0.45, metalness: 0.35 }),
+    new THREE.MeshStandardMaterial({
+      color: 0x141a26,
+      roughness: 0.45,
+      metalness: 0.35,
+    }),
   );
   plinth.position.y = 0.03;
   plinth.receiveShadow = true;
@@ -101,7 +136,9 @@ function buildStage(renderer) {
   ]) {
     const tube = new THREE.Mesh(
       new THREE.CylinderGeometry(0.025, 0.025, 2.6, 12),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(5) }),
+      new THREE.MeshBasicMaterial({
+        color: new THREE.Color(c).multiplyScalar(5),
+      }),
     );
     tube.position.set(x, 1.6, -2.4);
     g.add(tube);
@@ -196,7 +233,8 @@ export function openWardrobeStage(game, ctx, cin, o = {}) {
       center.z + view.cur.d,
     );
   };
-  const lookAt = () => new THREE.Vector3(center.x, center.y + view.cur.y, center.z);
+  const lookAt = () =>
+    new THREE.Vector3(center.x, center.y + view.cur.y, center.z);
   const prevShot = cin.state.shot,
     prevActive = cin.active;
   cin.begin({
@@ -226,7 +264,10 @@ export function openWardrobeStage(game, ctx, cin, o = {}) {
 
   // ---- UI
   let cat = o.category || 'tops';
-  const ui = el('div', 'pm-ward ps-interactive' + (fromPause ? ' from-pause' : ''));
+  const ui = el(
+    'div',
+    'pm-ward ps-interactive' + (fromPause ? ' from-pause' : ''),
+  );
   ui.innerHTML = `
     <div class="pm-ward-drag" title="Drag to turn, scroll to zoom"></div>
     <header class="pm-ward-head"><span class="pm-kicker">${icon('shirt')} ${esc(t('Wardrobe'))}</span><h2>Nico</h2><p class="pm-ward-desc"></p></header>
@@ -242,7 +283,8 @@ export function openWardrobeStage(game, ctx, cin, o = {}) {
   ui.querySelector('.pm-ward-foot').innerHTML = ''; // no control legend (user: minimal, GTA-like)
   const swatch = (p) => {
     const m = p.mat || {};
-    if (m.print) return `background-image:url('${m.print}');background-size:220%`;
+    if (m.print)
+      return `background-image:url('${m.print}');background-size:220%`;
     const hex = (n) => '#' + (n >>> 0).toString(16).padStart(6, '0');
     if (m.color2 != null)
       return `background:repeating-linear-gradient(45deg,${hex(m.color)} 0 5px,${hex(m.color2)} 5px 10px)`;
@@ -280,9 +322,14 @@ export function openWardrobeStage(game, ctx, cin, o = {}) {
     const outs = W.outfits?.() || [];
     outfitsEl.innerHTML = outs
       .slice(-4)
-      .map((n) => `<button class="pm-chip" data-nav data-outfit="${esc(n)}">${esc(n)}</button>`)
+      .map(
+        (n) =>
+          `<button class="pm-chip" data-nav data-outfit="${esc(n)}">${esc(n)}</button>`,
+      )
       .join('');
-    scope.refresh(focusId ? `[data-id="${focusId}"], [data-off="${focusId}"]` : null);
+    scope.refresh(
+      focusId ? `[data-id="${focusId}"], [data-off="${focusId}"]` : null,
+    );
   }
   const scope = ctx.nav.push({
     root: ui,
@@ -366,16 +413,25 @@ export function openWardrobeStage(game, ctx, cin, o = {}) {
     (e) => {
       if (e.target.closest('.pm-ward-panel')) return;
       e.preventDefault();
-      view.zoom = Math.min(1.6, Math.max(0.45, view.zoom * Math.exp(e.deltaY * 0.0012)));
+      view.zoom = Math.min(
+        1.6,
+        Math.max(0.45, view.zoom * Math.exp(e.deltaY * 0.0012)),
+      );
     },
     { passive: false },
   );
   const padT = B.on('padaxes', (a) => {
     if (Math.abs(a.rx) > 0.15) view.yawV = a.rx * 3;
     if (Math.abs(a.ry) > 0.25)
-      view.zoom = Math.min(1.6, Math.max(0.45, view.zoom * Math.exp(a.ry * a.dt * 1.5)));
+      view.zoom = Math.min(
+        1.6,
+        Math.max(0.45, view.zoom * Math.exp(a.ry * a.dt * 1.5)),
+      );
   });
-  const ringT = setInterval(() => stage.ring.scale.lerp(new THREE.Vector3(1, 1, 1), 0.25), 33);
+  const ringT = setInterval(
+    () => stage.ring.scale.lerp(new THREE.Vector3(1, 1, 1), 0.25),
+    33,
+  );
   render();
 
   function close() {

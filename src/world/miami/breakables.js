@@ -25,7 +25,11 @@ export function createBreakables(game) {
     if (!m)
       mats.set(
         c,
-        (m = new THREE.MeshStandardMaterial({ color: c, roughness: 0.7, metalness: 0.15 })),
+        (m = new THREE.MeshStandardMaterial({
+          color: c,
+          roughness: 0.7,
+          metalness: 0.15,
+        })),
       );
     return m;
   };
@@ -40,13 +44,19 @@ export function createBreakables(game) {
   };
 
   function add(rec) {
-    if (!world || !RAPIER || !Number.isFinite(rec.x) || !Number.isFinite(rec.z)) return null;
+    if (!world || !RAPIER || !Number.isFinite(rec.x) || !Number.isFinite(rec.z))
+      return null;
     const ry = rec.ry || 0;
     try {
       rec.collider = world.createCollider(
         RAPIER.ColliderDesc.cuboid(rec.hx, rec.hy, rec.hz)
           .setTranslation(rec.x, (rec.y || 0) + rec.hy, rec.z)
-          .setRotation({ x: 0, y: Math.sin(ry / 2), z: 0, w: Math.cos(ry / 2) }),
+          .setRotation({
+            x: 0,
+            y: Math.sin(ry / 2),
+            z: 0,
+            w: Math.cos(ry / 2),
+          }),
       );
     } catch (e) {
       return null;
@@ -96,9 +106,18 @@ export function createBreakables(game) {
     const n = 3 + ((Math.abs(Math.sin(rec.x * 12.9 + rec.z * 78.2)) * 4) | 0),
       col = rec.color ?? COLORS[rec.kind] ?? 0x888888;
     for (let i = 0; i < n; i++) {
-      const sx = Math.min(0.55, Math.max(0.06, rec.hx * (0.4 + Math.random() * 0.6))),
-        sy = Math.min(0.5, Math.max(0.06, rec.hy * (0.3 + Math.random() * 0.5))),
-        sz = Math.min(0.3, Math.max(0.03, rec.hz * (0.4 + Math.random() * 0.6))); // boards / panels / lids, never a whole wall
+      const sx = Math.min(
+          0.55,
+          Math.max(0.06, rec.hx * (0.4 + Math.random() * 0.6)),
+        ),
+        sy = Math.min(
+          0.5,
+          Math.max(0.06, rec.hy * (0.3 + Math.random() * 0.5)),
+        ),
+        sz = Math.min(
+          0.3,
+          Math.max(0.03, rec.hz * (0.4 + Math.random() * 0.6)),
+        ); // boards / panels / lids, never a whole wall
       const m = new THREE.Mesh(boxG, matFor(col));
       m.scale.set(sx * 2, sy * 2, sz * 2);
       m.castShadow = true;
@@ -219,7 +238,10 @@ export function createBreakables(game) {
       try {
         const p = v.body.translation(),
           r = v.body.rotation();
-        const yaw = Math.atan2(2 * (r.w * r.y + r.x * r.z), 1 - 2 * (r.y * r.y + r.x * r.x));
+        const yaw = Math.atan2(
+          2 * (r.w * r.y + r.x * r.z),
+          1 - 2 * (r.y * r.y + r.x * r.x),
+        );
         car = { ...car, x: p.x, z: p.z, c: Math.cos(yaw), s: Math.sin(yaw) };
       } catch (e) {
         /* */
@@ -230,19 +252,26 @@ export function createBreakables(game) {
     if (!game.physics?.impacts)
       try {
         if (game.audio?.play)
-          game.audio.play(rec.kind === 'fence' || rec.kind === 'chain' ? 'door' : 'car_crash', {
-            position: at,
-            volume: rec.kind === 'bush' ? 0.15 : 0.35,
-          });
+          game.audio.play(
+            rec.kind === 'fence' || rec.kind === 'chain' ? 'door' : 'car_crash',
+            {
+              position: at,
+              volume: rec.kind === 'bush' ? 0.15 : 0.35,
+            },
+          );
       } catch (e) {
         /* audio optional */
       }
     // r2-physics impacts (flag): momentum from the object's mass + snap strength at the real contact point, damage where it hit
     if (!imp && !game.physics?.impacts) {
-      const slow = rec.kind === 'bush' ? 0.96 : rec.kind === 'hydrant' ? 0.82 : 0.9;
+      const slow =
+        rec.kind === 'bush' ? 0.96 : rec.kind === 'hydrant' ? 0.82 : 0.9;
       v.body.setLinvel({ x: lv.x * slow, y: lv.y, z: lv.z * slow }, true);
       try {
-        v.damage?.(rec.kind === 'bush' ? 1 : rec.kind === 'hydrant' ? 12 : 5, null);
+        v.damage?.(
+          rec.kind === 'bush' ? 1 : rec.kind === 'hydrant' ? 12 : 5,
+          null,
+        );
       } catch (e) {
         /* */
       }
@@ -283,7 +312,13 @@ export function createBreakables(game) {
     for (const v of list) {
       const b = v.body;
       if (!b || (b.isValid && !b.isValid())) continue;
-      if (v.spec?.boat || v.isBoat || v.kind === 'boat' || v.type === 'heli' || v.type === 'plane')
+      if (
+        v.spec?.boat ||
+        v.isBoat ||
+        v.kind === 'boat' ||
+        v.type === 'heli' ||
+        v.type === 'plane'
+      )
         continue;
       if (v.ai && !v.playerDriven && !v.chaseTarget) continue; // props pass: lane-following traffic never shears hydrants / snaps posts (it clips corners)
       const lv = b.linvel(),
@@ -315,8 +350,16 @@ export function createBreakables(game) {
               dz = rec.z - p.z,
               lx = dx * c - dz * s,
               lz = dx * s + dz * c; // car local: z forward
-            if (rec.kind === 'hydrant' && speed < HYDRANT_SPEED && !game.physics?.impacts) continue; // props pass: a cast-iron hydrant only shears off in a real hit
-            if (Math.abs(lx) < hw + rec.r * 0.8 && Math.abs(lz) < hl + rec.r * 0.8 + ahead)
+            if (
+              rec.kind === 'hydrant' &&
+              speed < HYDRANT_SPEED &&
+              !game.physics?.impacts
+            )
+              continue; // props pass: a cast-iron hydrant only shears off in a real hit
+            if (
+              Math.abs(lx) < hw + rec.r * 0.8 &&
+              Math.abs(lz) < hl + rec.r * 0.8 + ahead
+            )
               breakIt(rec, v, speed, { x: p.x, z: p.z, c, s, hw, hl });
           }
         }
@@ -326,14 +369,16 @@ export function createBreakables(game) {
   function near(x, z, r) {
     const out = [];
     for (const a of grid.values())
-      for (const rec of a) if (Math.hypot(rec.x - x, rec.z - z) < r) out.push(rec);
+      for (const rec of a)
+        if (Math.hypot(rec.x - x, rec.z - z) < r) out.push(rec);
     return out;
   }
   return { add, removeOwner, update, near, stats, BREAK_SPEED };
 }
 // lazy singleton on the global game (tiles, world-dressing and set pieces all register into the same one)
 let inst = null;
-const OFF = typeof location !== 'undefined' && /[?&]clipfix=0/.test(location.search);
+const OFF =
+  typeof location !== 'undefined' && /[?&]clipfix=0/.test(location.search);
 function get() {
   if (inst) return inst;
   const g = globalThis.game;

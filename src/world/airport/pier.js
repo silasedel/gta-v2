@@ -10,8 +10,20 @@ import { cutoutModel, instanceProp } from './dressing.js';
 
 const PIER_W = 10; // deck width
 const PIER_L = 185; // deck length beyond the waterline
-const DESTROYER = { path: 'mission/navy_destroyer', half: 77.8, beam: 11, draft: 8.0, lod: 400 };
-const PATROL = { path: 'mission/navy_patrol', half: 27.5, beam: 4.2, draft: 2.0, lod: 250 };
+const DESTROYER = {
+  path: 'mission/navy_destroyer',
+  half: 77.8,
+  beam: 11,
+  draft: 8.0,
+  lod: 400,
+};
+const PATROL = {
+  path: 'mission/navy_patrol',
+  half: 27.5,
+  beam: 4.2,
+  draft: 2.0,
+  lod: 250,
+};
 
 // Sites: land points on a 20 m grid round the base; for each, 24 headings out to sea. A site needs land at the root,
 // water within 30 m and then water all along the pier, the destroyer berth (+side) and the patrol berth (-side).
@@ -40,7 +52,8 @@ function findSite(game, ap, gate) {
   // nearest first, so the search stops at the first good site that nothing nearer can beat
   const grid = [];
   for (let gx = -700; gx <= 700; gx += 20) {
-    for (let gz = -700; gz <= 700; gz += 20) grid.push([gx, gz, Math.hypot(gx, gz)]);
+    for (let gz = -700; gz <= 700; gz += 20)
+      grid.push([gx, gz, Math.hypot(gx, gz)]);
   }
   grid.sort((p, q) => p[2] - q[2]);
   const nearShore = (x, z) =>
@@ -52,7 +65,8 @@ function findSite(game, ap, gate) {
     const px = cx + gx;
     const pz = cz + gz;
     if (best && d > best.score) break;
-    if (water(px, pz) || !nearShore(px, pz) || pip(ap.airside, px, pz)) continue;
+    if (water(px, pz) || !nearShore(px, pz) || pip(ap.airside, px, pz))
+      continue;
     for (let k = 0; k < 24; k++) {
       const h = (k / 24) * Math.PI * 2;
       const ux = Math.sin(h);
@@ -87,7 +101,8 @@ function findSite(game, ap, gate) {
 }
 
 export async function buildPier(kit) {
-  const { game, ap, group, ground, boxCol, place, lodSwap, out, signMesh } = kit;
+  const { game, ap, group, ground, boxCol, place, lodSwap, out, signMesh } =
+    kit;
   const site = findSite(game, ap, out.gate);
   if (!site) {
     console.warn('[base] no naval pier site');
@@ -110,11 +125,24 @@ export async function buildPier(kit) {
   const len = site.shore + PIER_L;
 
   // deck (concrete) with a curb, piles and bollards
-  const concrete = new THREE.MeshStandardMaterial({ color: 0x9a978f, roughness: 0.9 });
-  const dark = new THREE.MeshStandardMaterial({ color: 0x3d3f42, roughness: 0.7, metalness: 0.3 });
-  const yellow = new THREE.MeshStandardMaterial({ color: 0xd8b03a, roughness: 0.6 });
+  const concrete = new THREE.MeshStandardMaterial({
+    color: 0x9a978f,
+    roughness: 0.9,
+  });
+  const dark = new THREE.MeshStandardMaterial({
+    color: 0x3d3f42,
+    roughness: 0.7,
+    metalness: 0.3,
+  });
+  const yellow = new THREE.MeshStandardMaterial({
+    color: 0xd8b03a,
+    roughness: 0.6,
+  });
   const mid = P(len / 2, 0);
-  const deck = new THREE.Mesh(new THREE.BoxGeometry(PIER_W, 1.0, len), concrete);
+  const deck = new THREE.Mesh(
+    new THREE.BoxGeometry(PIER_W, 1.0, len),
+    concrete,
+  );
   deck.position.set(mid.x, deckTop - 0.5, mid.z);
   deck.rotation.y = h;
   deck.receiveShadow = true;
@@ -160,20 +188,25 @@ export async function buildPier(kit) {
     for (const side of [-1, 1]) {
       const p = P(a, side * (PIER_W / 2 - 0.4));
       piles.push(p);
-      if (Math.round(a / 9) % 2 === 0) bollards.push(P(a, side * (PIER_W / 2 - 0.7)));
+      if (Math.round(a / 9) % 2 === 0)
+        bollards.push(P(a, side * (PIER_W / 2 - 0.7)));
     }
   }
   const pileDepth = deckTop - (SEA - 6);
-  addInstanced(group, new THREE.CylinderGeometry(0.35, 0.35, pileDepth, 8), dark, piles, (p) => [
-    p.x,
-    deckTop - 1 - pileDepth / 2 + 0.5,
-    p.z,
-  ]);
-  addInstanced(group, new THREE.CylinderGeometry(0.22, 0.28, 0.6, 10), dark, bollards, (p) => [
-    p.x,
-    deckTop + 0.3,
-    p.z,
-  ]);
+  addInstanced(
+    group,
+    new THREE.CylinderGeometry(0.35, 0.35, pileDepth, 8),
+    dark,
+    piles,
+    (p) => [p.x, deckTop - 1 - pileDepth / 2 + 0.5, p.z],
+  );
+  addInstanced(
+    group,
+    new THREE.CylinderGeometry(0.22, 0.28, 0.6, 10),
+    dark,
+    bollards,
+    (p) => [p.x, deckTop + 0.3, p.z],
+  );
   // lamp posts every 30 m on the patrol side (light pools come from the base's night lights)
   const poles = [];
   const heads = [];
@@ -182,21 +215,25 @@ export async function buildPier(kit) {
     poles.push(p);
     heads.push(P(a, -(PIER_W / 2 - 1.4)));
   }
-  addInstanced(group, new THREE.CylinderGeometry(0.09, 0.12, 7, 6), dark, poles, (p) => [
-    p.x,
-    deckTop + 3.5,
-    p.z,
-  ]);
+  addInstanced(
+    group,
+    new THREE.CylinderGeometry(0.09, 0.12, 7, 6),
+    dark,
+    poles,
+    (p) => [p.x, deckTop + 3.5, p.z],
+  );
   const lampM = new THREE.MeshStandardMaterial({
     color: 0xfff2d0,
     emissive: 0xffe2a0,
     emissiveIntensity: 1.2,
   });
-  addInstanced(group, new THREE.BoxGeometry(0.5, 0.18, 1.6), lampM, heads, (p) => [
-    p.x,
-    deckTop + 7,
-    p.z,
-  ]);
+  addInstanced(
+    group,
+    new THREE.BoxGeometry(0.5, 0.18, 1.6),
+    lampM,
+    heads,
+    (p) => [p.x, deckTop + 7, p.z],
+  );
 
   // the ships, bow out
   const ships = [];
@@ -217,7 +254,11 @@ export async function buildPier(kit) {
   }
   const patrolAlong = site.shore + 14 + PATROL.half;
   await moor(PATROL, patrolAlong, -(PIER_W / 2 + PATROL.beam + 1.6));
-  await moor(DESTROYER, site.shore + 22 + DESTROYER.half, PIER_W / 2 + DESTROYER.beam + 2.2);
+  await moor(
+    DESTROYER,
+    site.shore + 22 + DESTROYER.half,
+    PIER_W / 2 + DESTROYER.beam + 2.2,
+  );
 
   // the pier root: a chain-link fence across the shore with a gap for the pier, a guard hut and a watchtower
   await cutoutModel('airport/base_mesh_fence');
@@ -234,9 +275,23 @@ export async function buildPier(kit) {
     boxCol(c.x, ground(c.x, c.z) + 1.75, c.z, 22, 1.75, 0.15, h);
   }
   const hut = P(-20, -12);
-  await place('airport/base_checkpoint', hut.x, hut.z, h + Math.PI / 2, 1, true);
+  await place(
+    'airport/base_checkpoint',
+    hut.x,
+    hut.z,
+    h + Math.PI / 2,
+    1,
+    true,
+  );
   const tower = P(-22, 15);
-  const t = await place('airport/base_mil_tower', tower.x, tower.z, h + Math.PI, 1, true);
+  const t = await place(
+    'airport/base_mil_tower',
+    tower.x,
+    tower.z,
+    h + Math.PI,
+    1,
+    true,
+  );
   if (t) lodSwap(t, 'airport/base_mil_tower_lod1', 260);
   // name board at the entrance
   const board = signMesh(4.2, 1.5, (g, w, hh) => {

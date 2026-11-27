@@ -96,7 +96,9 @@ await withBrowser(
     await b.sleep(STILL * 1000);
     rep.stillGaps = await b.eval('JSON.stringify(window.__fz.gaps.slice())');
     // now drive
-    await b.eval(`window.__fz.driveStart = Math.round(performance.now() - window.__fz.t0)`);
+    await b.eval(
+      `window.__fz.driveStart = Math.round(performance.now() - window.__fz.t0)`,
+    );
     await b.eval(`(() => { window.__drive.t0 = performance.now(); })()`);
     await b.sleep(SECS * 1000);
     rep.fz = JSON.parse(await b.eval('JSON.stringify(window.__fz)'));
@@ -131,7 +133,9 @@ await withBrowser(
         if (topK.has(k) && n.selfSize) {
           const callers = ch
             .slice(0, -1)
-            .filter((x) => !/three\.module|node_modules|\(root\)|\(program\)/.test(x))
+            .filter(
+              (x) => !/three\.module|node_modules|\(root\)|\(program\)/.test(x),
+            )
             .slice(-3)
             .join(' < ');
           const kk = k + '  <=  ' + callers;
@@ -152,7 +156,9 @@ await withBrowser(
   },
 );
 const fz = rep.fz || {};
-const big = (fz.gaps || []).filter((g) => g[1] >= 120).sort((x, y) => y[1] - x[1]);
+const big = (fz.gaps || [])
+  .filter((g) => g[1] >= 120)
+  .sort((x, y) => y[1] - x[1]);
 fs.writeFileSync(
   'docs/v2/reports/freeze-probe.json',
   JSON.stringify(

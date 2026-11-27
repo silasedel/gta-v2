@@ -27,13 +27,21 @@ function lanes(L) {
     nOut = L.atA ? fwd : back;
   // lateral offsets of the inbound lanes, positive toward the inbound traffic's right (= leg frame side -1)
   const lat = [];
-  for (let i = 0; i < nIn; i++) lat.push(e.oneway ? -L.hw + (i + 0.5) * laneW : (i + 0.5) * laneW);
+  for (let i = 0; i < nIn; i++)
+    lat.push(e.oneway ? -L.hw + (i + 0.5) * laneW : (i + 0.5) * laneW);
   return { nIn, nOut, laneW, lat };
 }
 const at = (L, s, side, off) => {
   const q = sampleFrame(L.fr, s),
     [nx, nz] = unit(q.nx, q.nz);
-  return { x: q.x + nx * side * off, z: q.z + nz * side * off, nx, nz, dx: q.dx, dz: q.dz };
+  return {
+    x: q.x + nx * side * off,
+    z: q.z + nz * side * off,
+    nx,
+    nz,
+    dx: q.dx,
+    dz: q.dz,
+  };
 };
 
 // opts: ok(x, z) -> true where a pole may stand (sidewalk / verge, not road, not in a building, not water); y(x, z) -> base height
@@ -111,9 +119,18 @@ export function signalLayout(G, n, J, opts = {}) {
         .map((l) => p.off - l)
         .filter((d) => d > 1.4)
         .sort((a, b) => a - b);
-      if (!dists.length) dists.push(Math.max(1.6, p.off - (A.edge.oneway ? 0 : li.laneW * 0.5)));
+      if (!dists.length)
+        dists.push(Math.max(1.6, p.off - (A.edge.oneway ? 0 : li.laneW * 0.5)));
       const armLen = Math.min(15.5, dists[dists.length - 1] + 0.35);
-      const pole = { x: p.x, y, z: p.z, ry, arm: true, leg: legs.indexOf(B), side: 1 };
+      const pole = {
+        x: p.x,
+        y,
+        z: p.z,
+        ry,
+        arm: true,
+        leg: legs.indexOf(B),
+        side: 1,
+      };
       out.poles.push(pole);
       out.arms.push({
         x: p.x,
@@ -127,13 +144,22 @@ export function signalLayout(G, n, J, opts = {}) {
       });
       for (const d of dists)
         out.heads.push({
-          ...headItem(p.x + armX * d, y + SIG.headTop, p.z + armZ * d, ry, ph, A.edge),
+          ...headItem(
+            p.x + armX * d,
+            y + SIG.headTop,
+            p.z + armZ * d,
+            ry,
+            ph,
+            A.edge,
+          ),
           pole,
         });
       // street-name blade on the arm (names the street being crossed), readable from both sides
       const cross = legs.find(
         (L) =>
-          Math.abs(L.dx * A.dx + L.dz * A.dz) < 0.5 && L.edge.name && L.edge.name !== A.edge.name,
+          Math.abs(L.dx * A.dx + L.dz * A.dz) < 0.5 &&
+          L.edge.name &&
+          L.edge.name !== A.edge.name,
       );
       if (cross && armLen > 3.2) {
         const d = Math.min(armLen - 1.2, Math.max(2.1, armLen * 0.42));
@@ -156,10 +182,26 @@ export function signalLayout(G, n, J, opts = {}) {
     const F = [A.dx, A.dz]; // faces the approaching drivers (they travel -A.d)
     const post = (x, z, leg, side) => {
       const y = Y(x, z),
-        pole = { x, y, z, ry: ryFace(F[0], F[1]), sy: 0.78, arm: false, leg, side };
+        pole = {
+          x,
+          y,
+          z,
+          ry: ryFace(F[0], F[1]),
+          sy: 0.78,
+          arm: false,
+          leg,
+          side,
+        };
       out.poles.push(pole);
       out.heads.push({
-        ...headItem(x + F[0] * 0.34, y + 5.15, z + F[1] * 0.34, ryFace(F[0], F[1]), ph, A.edge),
+        ...headItem(
+          x + F[0] * 0.34,
+          y + 5.15,
+          z + F[1] * 0.34,
+          ryFace(F[0], F[1]),
+          ph,
+          A.edge,
+        ),
         pole,
       });
       poleAt.push({ leg, side, x, z, pole });
@@ -188,11 +230,16 @@ export function signalLayout(G, n, J, opts = {}) {
             zi = P[i][1],
             xj = P[j][0],
             zj = P[j][1];
-          if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) k = !k;
+          if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi)
+            k = !k;
         }
         return k;
       };
-      while (dFar < 40 && inside(n.x + tx * dFar + rx * c, n.z + tz * dFar + rz * c)) dFar += 0.25;
+      while (
+        dFar < 40 &&
+        inside(n.x + tx * dFar + rx * c, n.z + tz * dFar + rz * c)
+      )
+        dFar += 0.25;
       let ok2 = false;
       for (const extra of [1.0, 1.4, 1.9, 2.5]) {
         const x = n.x + tx * (dFar + extra) + rx * c,
@@ -229,7 +276,12 @@ export function signalLayout(G, n, J, opts = {}) {
         });
         continue;
       }
-      const p = spot(L, side, L.cw[1] + RAMP_FLARE + 0.45, setback(L) - (L.sw > 0 ? 0.1 : 0));
+      const p = spot(
+        L,
+        side,
+        L.cw[1] + RAMP_FLARE + 0.45,
+        setback(L) - (L.sw > 0 ? 0.1 : 0),
+      );
       if (!p) continue;
       const y = Y(p.x, p.z),
         post = { x: p.x, y, z: p.z, ry: ryFace(fx, fz), sy: 0.5 };
@@ -241,7 +293,12 @@ export function signalLayout(G, n, J, opts = {}) {
   const hp = out.poles.find((p) => p.arm) || out.poles[0];
   if (hp && hp.leg >= 0) {
     const B = legs[hp.leg],
-      c = spot(B, hp.side || 1, station(B) + 2.2, B.hw + (B.sw > 0 ? 2.05 : 3.0));
+      c = spot(
+        B,
+        hp.side || 1,
+        station(B) + 2.2,
+        B.hw + (B.sw > 0 ? 2.05 : 3.0),
+      );
     if (c)
       out.cabinets.push({
         x: c.x,

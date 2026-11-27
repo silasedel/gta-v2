@@ -19,7 +19,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-const GAME = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+const GAME = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../../..',
+);
 const ROOT = path.join(GAME, 'public/assets/miami');
 const bi = process.argv.indexOf('--build');
 globalThis.fetch = async (url) => {
@@ -30,7 +33,8 @@ globalThis.fetch = async (url) => {
       .replace(/^https?:\/\/[^/]+/, '')
       .replace(/^\/assets\/miami\//, ''),
   );
-  if (bi > 0 && f.endsWith('world.json')) f = path.join(process.argv[bi + 1], 'world.json');
+  if (bi > 0 && f.endsWith('world.json'))
+    f = path.join(process.argv[bi + 1], 'world.json');
   if (bi > 0 && !fs.existsSync(f))
     f = path.join(path.dirname(process.argv[bi + 1]), path.relative(ROOT, f));
   if (!fs.existsSync(f))
@@ -49,7 +53,8 @@ globalThis.fetch = async (url) => {
     status: 200,
     json: async () => JSON.parse(buf.toString('utf8')),
     text: async () => buf.toString('utf8'),
-    arrayBuffer: async () => buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength),
+    arrayBuffer: async () =>
+      buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength),
   };
 };
 const { loadMiamiData } = await import(
@@ -62,11 +67,17 @@ const data = await loadMiamiData(null);
 const G = data.roadGraph,
   E = G.edges,
   N = G.nodes;
-const out = { build: data.manifest?.build, when: new Date().toISOString(), counts: {}, issues: [] };
+const out = {
+  build: data.manifest?.build,
+  when: new Date().toISOString(),
+  counts: {},
+  issues: [],
+};
 const add = (kind, x, z, info) =>
   out.issues.push({ kind, x: +x.toFixed(1), z: +z.toFixed(1), ...info });
 const nm = (e) => e.name || e.ref || e.kind;
-const laneEdge = (e) => /service|track|footway|path|cycleway|pedestrian/.test(e.kind || '');
+const laneEdge = (e) =>
+  /service|track|footway|path|cycleway|pedestrian/.test(e.kind || '');
 // height of an edge at arc length s (absolute; at-grade edges: 0 + terrain)
 const yAt = (e, s) => {
   if (!e.y || !e.y.length || e.terrain) return 0;
@@ -109,8 +120,16 @@ for (const e of E) {
 }
 const near = (x, z, r = 0) => {
   const set = new Set();
-  for (let gi = Math.floor((x - r) / CELL); gi <= Math.floor((x + r) / CELL); gi++)
-    for (let gj = Math.floor((z - r) / CELL); gj <= Math.floor((z + r) / CELL); gj++)
+  for (
+    let gi = Math.floor((x - r) / CELL);
+    gi <= Math.floor((x + r) / CELL);
+    gi++
+  )
+    for (
+      let gj = Math.floor((z - r) / CELL);
+      gj <= Math.floor((z + r) / CELL);
+      gj++
+    )
       for (const s of grid.get(key(gi, gj)) || []) set.add(s);
   return set;
 };
@@ -120,11 +139,18 @@ const segDist = (px, pz, s) => {
     L2 = dx * dx + dz * dz;
   let u = L2 ? ((px - s.x0) * dx + (pz - s.z0) * dz) / L2 : 0;
   u = Math.max(0, Math.min(1, u));
-  return { d: Math.hypot(px - s.x0 - dx * u, pz - s.z0 - dz * u), s: s.s0 + (s.s1 - s.s0) * u };
+  return {
+    d: Math.hypot(px - s.x0 - dx * u, pz - s.z0 - dz * u),
+    s: s.s0 + (s.s1 - s.s0) * u,
+  };
 };
-const shareNode = (a, b) => a.a === b.a || a.a === b.b || a.b === b.a || a.b === b.b;
+const shareNode = (a, b) =>
+  a.a === b.a || a.a === b.b || a.b === b.a || a.b === b.b;
 const nodeDist = (e, x, z) =>
-  Math.min(Math.hypot(N[e.a].x - x, N[e.a].z - z), Math.hypot(N[e.b].x - x, N[e.b].z - z));
+  Math.min(
+    Math.hypot(N[e.a].x - x, N[e.a].z - z),
+    Math.hypot(N[e.b].x - x, N[e.b].z - z),
+  );
 // ---- 1. crossings without a node / deck clashes
 const seenX = new Set();
 for (const A of segs)
@@ -147,8 +173,19 @@ for (const A of segs)
       z = A.z0 + rz * t,
       sa = A.s0 + (A.s1 - A.s0) * t,
       sb = B.s0 + (B.s1 - B.s0) * u;
-    if (shareNode(A.e, B.e) && Math.min(nodeDist(A.e, x, z), nodeDist(B.e, x, z)) < 2) continue; // the shared junction node itself
-    const k = A.e.id + ':' + B.e.id + ':' + Math.round(x / 10) + ':' + Math.round(z / 10);
+    if (
+      shareNode(A.e, B.e) &&
+      Math.min(nodeDist(A.e, x, z), nodeDist(B.e, x, z)) < 2
+    )
+      continue; // the shared junction node itself
+    const k =
+      A.e.id +
+      ':' +
+      B.e.id +
+      ':' +
+      Math.round(x / 10) +
+      ':' +
+      Math.round(z / 10);
     if (seenX.has(k)) continue;
     seenX.add(k);
     const ya = yAt(A.e, sa),
@@ -200,7 +237,13 @@ for (const e of E) {
       const shared = shareNode(e, f)
         ? [e.a, e.b].filter((n) => n === f.a || n === f.b).map((n) => N[n])
         : [];
-      if (shared.some((n) => Math.hypot(n.x - x, n.z - z) < Math.max(e.width, f.width) * 1.6 + 25))
+      if (
+        shared.some(
+          (n) =>
+            Math.hypot(n.x - x, n.z - z) <
+            Math.max(e.width, f.width) * 1.6 + 25,
+        )
+      )
         continue;
       const k = Math.min(e.id, f.id) + ':' + Math.max(e.id, f.id);
       if (seenX.has('o' + k)) continue;
@@ -219,7 +262,8 @@ for (const e of E) {
 // ramp / deck walls standing in a street (lead, item 28): a raised stretch (0.3-4.5 m up: walls or an embankment face at car height)
 // whose footprint reaches into an at-grade carriageway that is not one of its own connections
 for (const e of E) {
-  if (!e || e.a === e.b || laneEdge(e) || !e.y || e.terrain || e.pts.length < 2) continue;
+  if (!e || e.a === e.b || laneEdge(e) || !e.y || e.terrain || e.pts.length < 2)
+    continue;
   for (let s = 0; s <= e.length; s += 3) {
     const y = yAt(e, s);
     if (y < 0.3 || y > 4.5) continue;
@@ -232,7 +276,8 @@ for (const e of E) {
     let hit = null;
     for (const B of near(x, z, 14)) {
       const f = B.e;
-      if (f.id === e.id || (shareNode(e, f) && nodeDist(f, x, z) < 40)) continue;
+      if (f.id === e.id || (shareNode(e, f) && nodeDist(f, x, z) < 40))
+        continue;
       const q = segDist(x, z, B);
       if (!atGrade(f, q.s) || q.d > (e.width + f.width) / 2 + 0.3) continue;
       hit = { f, d: q.d };
@@ -258,11 +303,16 @@ for (const e of E) {
 const J = new Map();
 for (const n of N) {
   if (!n || (n.edges || []).length < 3) continue;
-  if (n.y > 0.3 && !n.edges.every((k) => !E[k].y || E[k].terrain || Math.max(...E[k].y) < 2))
+  if (
+    n.y > 0.3 &&
+    !n.edges.every((k) => !E[k].y || E[k].terrain || Math.max(...E[k].y) < 2)
+  )
     continue;
   let j = null;
   try {
-    j = buildJunction(G, n, { swOf: (e) => (laneEdge(e) ? 0 : e.sidewalk || 0) });
+    j = buildJunction(G, n, {
+      swOf: (e) => (laneEdge(e) ? 0 : e.sidewalk || 0),
+    });
   } catch (err) {
     add('error', n.x, n.z, { node: n.id, err: String(err) });
   }
@@ -275,7 +325,8 @@ const pip = (P, x, z) => {
       za = P[a][1],
       xb = P[b][0],
       zb = P[b][1];
-    if (za > z !== zb > z && x < ((xb - xa) * (z - za)) / (zb - za) + xa) ins = !ins;
+    if (za > z !== zb > z && x < ((xb - xa) * (z - za)) / (zb - za) + xa)
+      ins = !ins;
   }
   return ins;
 };
@@ -298,7 +349,13 @@ for (let a = 0; a < jl.length; a++)
   for (let b = a + 1; b < jl.length; b++) {
     const A = jl[a],
       B = jl[b];
-    if (A.b[2] < B.b[0] || B.b[2] < A.b[0] || A.b[3] < B.b[1] || B.b[3] < A.b[1]) continue;
+    if (
+      A.b[2] < B.b[0] ||
+      B.b[2] < A.b[0] ||
+      A.b[3] < B.b[1] ||
+      B.b[3] < A.b[1]
+    )
+      continue;
     let n = 0,
       cx = 0,
       cz = 0;
@@ -317,7 +374,10 @@ for (let a = 0; a < jl.length; a++)
       add('overlap', cx / n, cz / n, {
         nodes: [A.j.node.id, B.j.node.id],
         m2: +(n * 0.25).toFixed(0),
-        apart: +Math.hypot(A.j.node.x - B.j.node.x, A.j.node.z - B.j.node.z).toFixed(1),
+        apart: +Math.hypot(
+          A.j.node.x - B.j.node.x,
+          A.j.node.z - B.j.node.z,
+        ).toFixed(1),
         name: jName(A.j) + ' / ' + jName(B.j),
       });
   }
@@ -364,7 +424,8 @@ for (const j of J.values()) {
 {
   const owned = new Set(); // same rule as src/world/miami/elevated/network.js: elevated edges >= 0.3 m in components that reach 1 m
   const ymax = (e) => (e.y && e.y.length ? Math.max(...e.y) : 0),
-    elev = (e) => e && e.elevated && !e.terrain && e.pts.length >= 2 && ymax(e) >= 0.3;
+    elev = (e) =>
+      e && e.elevated && !e.terrain && e.pts.length >= 2 && ymax(e) >= 0.3;
   const seen = new Set();
   for (const e0 of E) {
     if (!elev(e0) || seen.has(e0.id)) continue;
@@ -443,7 +504,10 @@ for (const j of J.values()) {
         by: nm(hit.e),
         edge: hit.e.id,
         y: +hit.y.toFixed(1),
-        note: 'junction surface dropped (ramp at ' + hit.y.toFixed(1) + ' m over it)',
+        note:
+          'junction surface dropped (ramp at ' +
+          hit.y.toFixed(1) +
+          ' m over it)',
       });
   }
   for (const e of E) {
@@ -473,7 +537,9 @@ for (const j of J.values()) {
     gz0 = Math.floor(n.z - R),
     W = 2 * R;
   const road = new Uint8Array(W * W);
-  const segsN = [...near(n.x, n.z, R + 10)].filter((s) => atGrade(s.e, (s.s0 + s.s1) / 2));
+  const segsN = [...near(n.x, n.z, R + 10)].filter((s) =>
+    atGrade(s.e, (s.s0 + s.s1) / 2),
+  );
   for (let gz = 0; gz < W; gz++)
     for (let gx = 0; gx < W; gx++) {
       const x = gx0 + gx + 0.5,
@@ -485,11 +551,23 @@ for (const j of J.values()) {
         }
     }
   for (const o of jl)
-    if (Math.abs(o.j.node.x - n.x) < R + 40 && Math.abs(o.j.node.z - n.z) < R + 40) {
+    if (
+      Math.abs(o.j.node.x - n.x) < R + 40 &&
+      Math.abs(o.j.node.z - n.z) < R + 40
+    ) {
       const [x0, z0, x1, z1] = o.b;
-      for (let x = Math.max(gx0, Math.floor(x0)); x <= Math.min(gx0 + W - 1, Math.ceil(x1)); x++)
-        for (let z = Math.max(gz0, Math.floor(z0)); z <= Math.min(gz0 + W - 1, Math.ceil(z1)); z++)
-          if (pip(o.j.poly, x + 0.5, z + 0.5)) road[(z - gz0) * W + (x - gx0)] = 1;
+      for (
+        let x = Math.max(gx0, Math.floor(x0));
+        x <= Math.min(gx0 + W - 1, Math.ceil(x1));
+        x++
+      )
+        for (
+          let z = Math.max(gz0, Math.floor(z0));
+          z <= Math.min(gz0 + W - 1, Math.ceil(z1));
+          z++
+        )
+          if (pip(o.j.poly, x + 0.5, z + 0.5))
+            road[(z - gz0) * W + (x - gx0)] = 1;
     }
   // flood from the window border: what is not reached is enclosed by carriageway
   const seen = new Uint8Array(W * W),
@@ -562,11 +640,18 @@ for (const j of J.values()) {
     ) {
       done.add(k);
       let bld = false;
-      for (const b of data.buildingsNear ? data.buildingsNear(ix, iz, 10) : []) {
+      for (const b of data.buildingsNear
+        ? data.buildingsNear(ix, iz, 10)
+        : []) {
         bld = true;
         break;
       }
-      add('island', ix, iz, { node: n.id, name: jName(j), m2: area, building: bld || undefined });
+      add('island', ix, iz, {
+        node: n.id,
+        name: jName(j),
+        m2: area,
+        building: bld || undefined,
+      });
     }
   }
 }
@@ -576,7 +661,14 @@ const jf = (() => {
   return k > 0 ? process.argv[k + 1] : 'docs/v2/reports/junction-audit.json';
 })();
 fs.writeFileSync(path.resolve(GAME, jf), JSON.stringify(out, null, 1));
-console.log('junctions', J.size, 'issues', JSON.stringify(out.counts), '->', jf);
+console.log(
+  'junctions',
+  J.size,
+  'issues',
+  JSON.stringify(out.counts),
+  '->',
+  jf,
+);
 const SHOW = process.argv.includes('--show')
   ? +process.argv[process.argv.indexOf('--show') + 1]
   : 80;
@@ -586,7 +678,9 @@ for (const i of out.issues.slice(0, SHOW))
     String(i.x).padStart(8),
     String(i.z).padStart(8),
     JSON.stringify(
-      Object.fromEntries(Object.entries(i).filter(([k]) => !['kind', 'x', 'z'].includes(k))),
+      Object.fromEntries(
+        Object.entries(i).filter(([k]) => !['kind', 'x', 'z'].includes(k)),
+      ),
     ),
   );
 process.exit(0);

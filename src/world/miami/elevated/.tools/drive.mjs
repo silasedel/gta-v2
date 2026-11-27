@@ -16,7 +16,8 @@ const [
   MAXR = '999',
 ] = process.argv.slice(2);
 const browser = await puppeteer.launch({
-  executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  executablePath:
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   headless: 'new',
   pipe: true,
   protocolTimeout: 0,
@@ -41,14 +42,17 @@ try {
   await page.setViewport({ width: 960, height: 540 });
   let nErr = 0;
   page.on('pageerror', (e) => {
-    if (nErr++ < 3) console.log('[pageerror]', String(e.stack || e).slice(0, 900));
+    if (nErr++ < 3)
+      console.log('[pageerror]', String(e.stack || e).slice(0, 900));
   });
   await page.goto(URL0, { waitUntil: 'load', timeout: 180000 });
   await page.waitForFunction(
     'window.game && game.vehicles && game.vehicles.spawn && game.city && window.__elevated && game.enterVehicle',
     { timeout: 300000, polling: 1000 },
   );
-  await page.evaluate(fs.readFileSync(path.join(here, 'drive_page.js'), 'utf8'));
+  await page.evaluate(
+    fs.readFileSync(path.join(here, 'drive_page.js'), 'utf8'),
+  );
   if (process.env.RANGE)
     await page.evaluate((r) => {
       window.__edriveRange = {};
@@ -85,7 +89,12 @@ try {
           } catch (e) {}
         }, 20000);
         try {
-          res = await page.evaluate((c, dd, k) => __edrive.drive(c, dd, k), r.cid, d, kmh);
+          res = await page.evaluate(
+            (c, dd, k) => __edrive.drive(c, dd, k),
+            r.cid,
+            d,
+            kmh,
+          );
         } catch (e) {
           res = { cid: r.cid, error: String(e).slice(0, 300) };
         }

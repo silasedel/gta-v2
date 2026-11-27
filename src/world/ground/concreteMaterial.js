@@ -13,7 +13,9 @@
 // r4-shoreland (?r4barrier=0 = old): barrier faces read as slip-formed cast concrete instead of a blotchy scan print: the scan's
 // pitting is toned down on them, contraction joints (V-groove, chipped lips) every 6.1 m along the run replace the world-axis
 // formwork lines, faint horizontal drag marks of the slip form, road grime + dust caked at the base, streaks under the joints.
-const R4B = !(typeof location !== 'undefined' && /[?&]r4barrier=0\b/.test(location.search));
+const R4B = !(
+  typeof location !== 'undefined' && /[?&]r4barrier=0\b/.test(location.search)
+);
 let _tex = null;
 function texSet(THREE) {
   if (_tex) return _tex;
@@ -32,7 +34,12 @@ function texSet(THREE) {
 export function makeElevatedConcrete(THREE, base = null) {
   const T = texSet(THREE);
   const m =
-    base || new THREE.MeshStandardMaterial({ roughness: 0.92, metalness: 0, vertexColors: true });
+    base ||
+    new THREE.MeshStandardMaterial({
+      roughness: 0.92,
+      metalness: 0,
+      vertexColors: true,
+    });
   m.vertexColors = true;
   m.name = 'elevated-concrete';
   const prev = m.onBeforeCompile;
@@ -130,6 +137,13 @@ vec3 ccNrmT = vec3(0.0);
           float gr = smoothstep(0.35, 0.8, un + (nz3 - 0.5) * 0.5);
           cc = mix(soil, turf, gr * 0.85);
           cc = mix(cc, vec3(0.30, 0.285, 0.26) * (0.6 + 0.6 * nz2), step(0.93, nz2) * 0.5 * (1.0 - gr)); // pebbles
+          // QA Nov 22 (R4): in the Keys the fill slope beside a raised road lies in pale coral sand, so dark soil / turf read as a
+          // ~1 m mulch strip along the Overseas Highway; there it is sand, a touch darker and damper by the road edge
+          float keysB = smoothstep(4150.0, 4500.0, vCcP.z);
+          if (keysB > 0.0) {
+            vec3 sandB = mix(vec3(0.30, 0.27, 0.21), vec3(0.46, 0.42, 0.34), smoothstep(0.1, 0.7, un + (nz3 - 0.5) * 0.4)) * (0.88 + 0.24 * nz1);
+            cc = mix(cc, sandB, keysB);
+          }
           ccNrmT.y = 0.0;
         }
         diffuseColor.rgb = cc;
@@ -153,7 +167,8 @@ vec3 ccNrmT = vec3(0.0);
         normal = normalize((viewMatrix * vec4(nW, 0.0)).xyz) * (gl_FrontFacing ? 1.0 : 1.0); }`,
         );
   };
-  m.customProgramCacheKey = () => 'ground-elevated-concrete-v3' + (R4B ? '-r4b' : '');
+  m.customProgramCacheKey = () =>
+    'ground-elevated-concrete-v3' + (R4B ? '-r4b' : '');
   m.needsUpdate = true;
   return m;
 }

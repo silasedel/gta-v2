@@ -223,7 +223,9 @@ export function registration(seed) {
     R.int(1, 9) +
     R.int(0, 9) +
     R.int(0, 9) +
-    (R.chance(0.5) ? R.int(0, 9) + L[R.int(0, 23)] : L[R.int(0, 23)] + L[R.int(0, 23)])
+    (R.chance(0.5)
+      ? R.int(0, 9) + L[R.int(0, 23)]
+      : L[R.int(0, 23)] + L[R.int(0, 23)])
   );
 }
 
@@ -255,7 +257,15 @@ export const LOGOS = {
     c.fillStyle = '#fff3';
     for (let i = 0; i < 7; i++) {
       c.beginPath();
-      c.ellipse(Math.cos(i * 0.9) * 0.14, 0.05 + Math.sin(i * 0.9) * 0.17, 0.028, 0.045, i, 0, 7);
+      c.ellipse(
+        Math.cos(i * 0.9) * 0.14,
+        0.05 + Math.sin(i * 0.9) * 0.17,
+        0.028,
+        0.045,
+        i,
+        0,
+        7,
+      );
       c.fill();
     }
     c.fillStyle = col[1];
@@ -281,7 +291,14 @@ export const LOGOS = {
       c.lineWidth = 0.1;
       c.beginPath();
       c.moveTo(-0.5, 0.35 - i * 0.18);
-      c.bezierCurveTo(-0.15, -0.25 - i * 0.1, 0.15, 0.45 - i * 0.2, 0.5, -0.3 - i * 0.05);
+      c.bezierCurveTo(
+        -0.15,
+        -0.25 - i * 0.1,
+        0.15,
+        0.45 - i * 0.2,
+        0.5,
+        -0.3 - i * 0.05,
+      );
       c.stroke();
     }
     c.globalAlpha = 1;
@@ -457,7 +474,12 @@ export class Livery {
     return p;
   }
   // band between body heights y0(z)..y1(z) (numbers or functions of z) on the chosen sides, from z0 to z1
-  band(y0, y1, color, { z0 = this.L.zMin, z1 = this.L.zMax, sides = 'both', n = 48 } = {}) {
+  band(
+    y0,
+    y1,
+    color,
+    { z0 = this.L.zMin, z1 = this.L.zMax, sides = 'both', n = 48 } = {},
+  ) {
     const f0 = typeof y0 === 'function' ? y0 : () => y0,
       f1 = typeof y1 === 'function' ? y1 : () => y1,
       c = this.c;
@@ -560,7 +582,14 @@ export class Livery {
     }
     return list;
   }
-  door(side, z, y0, y1, wM, { color = 'rgba(40,44,50,0.75)', handle = true } = {}) {
+  door(
+    side,
+    z,
+    y0,
+    y1,
+    wM,
+    { color = 'rgba(40,44,50,0.75)', handle = true } = {},
+  ) {
     const ym = (y0 + y1) / 2,
       hM = y1 - y0;
     this._place(side, z, ym, 1, (c) => {
@@ -677,9 +706,19 @@ export class SurfLivery {
       { w, h } = this;
     c.fillStyle = color;
     if (surf !== 'bottom')
-      c.fillRect((x0 * w) / 2, (1 - s1) * h, ((x1 - x0) * w) / 2, (s1 - s0) * h);
+      c.fillRect(
+        (x0 * w) / 2,
+        (1 - s1) * h,
+        ((x1 - x0) * w) / 2,
+        (s1 - s0) * h,
+      );
     if (surf !== 'top')
-      c.fillRect(w - (x1 * w) / 2, (1 - s1) * h, ((x1 - x0) * w) / 2, (s1 - s0) * h);
+      c.fillRect(
+        w - (x1 * w) / 2,
+        (1 - s1) * h,
+        ((x1 - x0) * w) / 2,
+        (s1 - s0) * h,
+      );
   }
   // polygon in (s, x) space
   poly(pts, color, surf = 'both') {
@@ -688,7 +727,8 @@ export class SurfLivery {
     c.fillStyle = color;
     for (const sf of surf === 'both' ? ['top', 'bottom'] : [surf]) {
       c.beginPath();
-      for (const [s, x] of pts) c.lineTo(sf === 'top' ? (x * w) / 2 : w - (x * w) / 2, (1 - s) * h);
+      for (const [s, x] of pts)
+        c.lineTo(sf === 'top' ? (x * w) / 2 : w - (x * w) / 2, (1 - s) * h);
       c.closePath();
       c.fill();
     }
@@ -764,7 +804,12 @@ export class SurfLivery {
     c.fillStyle = 'rgba(150,152,155,0.7)';
     for (let i = 0; i < 60 * k; i++) {
       const top = R.chance(0.5);
-      c.fillRect(top ? R() * R() * 8 : w - R() * R() * 8, R() * h, 1 + R() * 2, 1 + R() * 3);
+      c.fillRect(
+        top ? R() * R() * 8 : w - R() * R() * 8,
+        R() * h,
+        1 + R() * 2,
+        1 + R() * 3,
+      );
     } // leading-edge chips
   }
   texture() {
@@ -807,7 +852,8 @@ export function paintFuselage(
       Lv.band(y - t, y + t, c0);
       Lv.band(y - t * 2.1, y - t * 1.35, c1);
       Lv.band(y + t * 1.35, y + t * 1.7, c1);
-      const up = (z) => y + Math.max(0, (g.finZ + len * 0.12 - z) / (len * 0.2)) ** 2 * H * 1.5;
+      const up = (z) =>
+        y + Math.max(0, (g.finZ + len * 0.12 - z) / (len * 0.2)) ** 2 * H * 1.5;
       Lv.band(
         (z) => up(z) - t,
         (z) => up(z) + t * 2.4,
@@ -818,7 +864,9 @@ export function paintFuselage(
       break;
     }
     case 'swoop': {
-      const f = (z) => g.belly + H * (0.1 + 0.95 * Math.pow(clamp((g.noseZ - z) / len, 0, 1), 1.9));
+      const f = (z) =>
+        g.belly +
+        H * (0.1 + 0.95 * Math.pow(clamp((g.noseZ - z) / len, 0, 1), 1.9));
       Lv.below((z) => f(z), c0);
       Lv.band(
         (z) => f(z),
@@ -938,7 +986,9 @@ export function paintFuselage(
     case 'news': {
       c.fillStyle = c1;
       c.fillRect(0, 0, Lv.w, Lv.h);
-      const f = (z) => g.belly + H * (0.25 + 0.5 * Math.pow(clamp((z - g.tailZ) / len, 0, 1), 1.4));
+      const f = (z) =>
+        g.belly +
+        H * (0.25 + 0.5 * Math.pow(clamp((z - g.tailZ) / len, 0, 1), 1.4));
       Lv.band(
         (z) => f(z),
         (z) => f(z) + H * 0.2,
@@ -1030,7 +1080,14 @@ export function paintFuselage(
           spacing: 6,
         });
       if (op.logo && g.logoZ != null)
-        Lv.logo(side, g.logoZ, g.logoY ?? g.titleY, g.logoH ?? titleH * 1.9, op.logo, op.colors);
+        Lv.logo(
+          side,
+          g.logoZ,
+          g.logoY ?? g.titleY,
+          g.logoH ?? titleH * 1.9,
+          op.logo,
+          op.colors,
+        );
     }
     const regBg = g.regOnColor ? c0 : c2;
     Lv.text(side, g.regZ, g.regY, regH, reg, {
@@ -1057,7 +1114,14 @@ export function paintFuselage(
 export function paintSurface(
   op,
   kind,
-  { seed = 1, registration: reg = '', wearK = 0.5, side = 1, aspect = 4, logoH = 0.6 } = {},
+  {
+    seed = 1,
+    registration: reg = '',
+    wearK = 0.5,
+    side = 1,
+    aspect = 4,
+    logoH = 0.6,
+  } = {},
 ) {
   const [c0, c1, c2] = op.colors,
     S = new SurfLivery({
@@ -1071,9 +1135,14 @@ export function paintSurface(
               : c2,
     });
   if (kind === 'fin') {
-    const full = ['tailwrap', 'aurora', 'cargo', 'bellywave', 'police', 'blimp'].includes(
-      op.scheme,
-    );
+    const full = [
+      'tailwrap',
+      'aurora',
+      'cargo',
+      'bellywave',
+      'police',
+      'blimp',
+    ].includes(op.scheme);
     if (full) S.rect(0, 1, 0, 1, op.scheme === 'cargo' ? c1 : c0);
     else if (op.scheme === 'blocks' || op.scheme === 'rescue') {
       S.poly(
@@ -1095,25 +1164,49 @@ export function paintSurface(
         ],
         c1,
       );
-    } else if (op.scheme === 'cheat' || op.scheme === 'swoop' || op.scheme === 'sunburst') {
+    } else if (
+      op.scheme === 'cheat' ||
+      op.scheme === 'swoop' ||
+      op.scheme === 'sunburst'
+    ) {
       S.rect(0.55, 1, 0, 1, c0);
       S.rect(0.47, 0.52, 0, 1, c1 === '#ffffff' ? op.colors[2] : c1);
     }
     if (op.logo) {
-      S.logo('top', 0.58, 0.45, logoH, op.logo, full ? [c2, c1, c2] : op.colors, { aspect });
-      S.logo('bottom', 0.58, 0.45, logoH, op.logo, full ? [c2, c1, c2] : op.colors, { aspect });
+      S.logo(
+        'top',
+        0.58,
+        0.45,
+        logoH,
+        op.logo,
+        full ? [c2, c1, c2] : op.colors,
+        { aspect },
+      );
+      S.logo(
+        'bottom',
+        0.58,
+        0.45,
+        logoH,
+        op.logo,
+        full ? [c2, c1, c2] : op.colors,
+        { aspect },
+      );
     }
   } else {
     const tipCol = op.scheme === 'stealth' ? c1 : c0;
     S.rect(0.9, 1.0, 0, 1, tipCol);
-    if (op.scheme !== 'stealth') S.rect(0.86, 0.885, 0, 1, c1 === '#ffffff' ? op.colors[2] : c1);
+    if (op.scheme !== 'stealth')
+      S.rect(0.86, 0.885, 0, 1, c1 === '#ffffff' ? op.colors[2] : c1);
     if (kind === 'wing') {
       S.rect(0, 0.16, 0.12, 0.7, 'rgba(40,42,46,0.55)', 'top');
       S.rect(0, 1, 0, 0.035, 'rgba(180,182,186,0.5)'); // walkway, leading-edge strip
       if (reg)
         S.text(side > 0 ? 'bottom' : 'top', 0.55, 0.5, 0.42, reg, {
           aspect,
-          color: op.scheme === 'ag' || op.scheme === 'stealth' ? '#ffffff' : '#15181d',
+          color:
+            op.scheme === 'ag' || op.scheme === 'stealth'
+              ? '#ffffff'
+              : '#15181d',
           flip: side < 0,
         });
     }
@@ -1123,6 +1216,8 @@ export function paintSurface(
 }
 export function pickOperator(kindList, seed) {
   const R = rng(seed * 13 + 3);
-  const ids = Object.keys(OPERATORS).filter((id) => kindList.includes(OPERATORS[id].kind));
+  const ids = Object.keys(OPERATORS).filter((id) =>
+    kindList.includes(OPERATORS[id].kind),
+  );
   return ids.length ? ids[Math.floor(R() * ids.length)] : 'private1';
 }

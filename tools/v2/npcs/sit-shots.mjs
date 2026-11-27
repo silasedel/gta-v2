@@ -60,10 +60,14 @@ await withBrowser({ width: 1280, height: 800, maxSeconds: 1300 }, async (b) => {
     await b.sleep(20000);
     await shoot(kind, 3);
   }
-  await b.eval(`(() => { game.teleport(${AT[0]}, undefined, ${AT[1]}, 0); return 1; })()`);
+  await b.eval(
+    `(() => { game.teleport(${AT[0]}, undefined, ${AT[1]}, 0); return 1; })()`,
+  );
   await b.sleep(30000);
   await shoot('street', 4);
-  const errs = [...new Set(b.errors)].filter((e) => !/favicon|PortSolanaOcean/.test(e));
+  const errs = [...new Set(b.errors)].filter(
+    (e) => !/favicon|PortSolanaOcean/.test(e),
+  );
   console.log('errors', JSON.stringify(errs.slice(0, 8)));
   fs.writeFileSync(`${D}/${SET}_list.json`, JSON.stringify(shots));
 });

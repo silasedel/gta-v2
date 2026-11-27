@@ -37,7 +37,11 @@ export const PLAN = {
   run: 0.28,
   // flight 1 runs west from the deck edge, flight 2 south to the yard. r2-keys: moved 8 m back along the west deck (was z 3.0..4.2)
   // so the front-deck corner is one unbroken rail as in the mock-up; dz is that move (dressing at the stair follows it)
-  stairW: { landing: { x0: -11.8, x1: -10.6, z0: -5.0, z1: -3.8, y: 1.5 }, w: 1.2, dz: -8.0 },
+  stairW: {
+    landing: { x0: -11.8, x1: -10.6, z0: -5.0, z1: -3.8, y: 1.5 },
+    w: 1.2,
+    dz: -8.0,
+  },
   stairN: { top: { x0: 4.7, x1: 5.9, z0: -7.6, z1: -6.4 }, w: 1.1 }, // bay-side stair to the dock, runs west along the deck edge
   // site
   lot: { x0: -24, x1: 11.4, z0: -14.2, z1: 27 }, // seawall faces at x1 (east) and z0 (north); street at z1
@@ -83,9 +87,33 @@ export const WALLS = [
     b: [2.0, 2.8],
     porch: true,
     openings: [
-      { id: 'W1', u: 1.75, w: 0.95, sill: 0.8, h: 1.45, kind: 'window', shutter: 'louver' },
-      { id: 'W10', u: 4.4, w: 0.95, sill: 0.8, h: 1.45, kind: 'window', shutter: 'louver' },
-      { id: 'W2', u: 7.05, w: 0.95, sill: 0.8, h: 1.45, kind: 'window', shutter: 'louver' },
+      {
+        id: 'W1',
+        u: 1.75,
+        w: 0.95,
+        sill: 0.8,
+        h: 1.45,
+        kind: 'window',
+        shutter: 'louver',
+      },
+      {
+        id: 'W10',
+        u: 4.4,
+        w: 0.95,
+        sill: 0.8,
+        h: 1.45,
+        kind: 'window',
+        shutter: 'louver',
+      },
+      {
+        id: 'W2',
+        u: 7.05,
+        w: 0.95,
+        sill: 0.8,
+        h: 1.45,
+        kind: 'window',
+        shutter: 'louver',
+      },
     ],
   },
   {
@@ -104,7 +132,15 @@ export const WALLS = [
         shutter: 'bahama',
         ac: true,
       },
-      { id: 'W4', u: 4.3, w: 0.95, sill: 0.8, h: 1.45, kind: 'window', shutter: 'bahama' },
+      {
+        id: 'W4',
+        u: 4.3,
+        w: 0.95,
+        sill: 0.8,
+        h: 1.45,
+        kind: 'window',
+        shutter: 'bahama',
+      },
     ],
   },
   {
@@ -113,7 +149,15 @@ export const WALLS = [
     b: [-6.4, -3.2],
     gable: { u: 0 },
     openings: [
-      { id: 'W5', u: 2.2, w: 1.05, sill: 1.08, h: 1.05, kind: 'window', shutter: 'bahama' },
+      {
+        id: 'W5',
+        u: 2.2,
+        w: 1.05,
+        sill: 1.08,
+        h: 1.05,
+        kind: 'window',
+        shutter: 'bahama',
+      },
       { id: 'D_deck', u: 6.3, w: 1.8, sill: 0, h: 2.08, kind: 'slider' },
     ],
   },
@@ -143,7 +187,15 @@ export const WALLS = [
     a: [6.6, 4.4],
     b: [6.6, -3.2],
     openings: [
-      { id: 'W7', u: 2.1, w: 0.95, sill: 0.8, h: 1.45, kind: 'window', shutter: 'bahama' },
+      {
+        id: 'W7',
+        u: 2.1,
+        w: 0.95,
+        sill: 0.8,
+        h: 1.45,
+        kind: 'window',
+        shutter: 'bahama',
+      },
       {
         id: 'W8',
         u: 6.05,
@@ -172,7 +224,15 @@ export const WALLS = [
         shutter: 'none',
         frosted: true,
       },
-      { id: 'D_back', u: 3.65, w: 0.86, sill: 0, h: 2.05, kind: 'door', glazed: true },
+      {
+        id: 'D_back',
+        u: 3.65,
+        w: 0.86,
+        sill: 0,
+        h: 2.05,
+        kind: 'door',
+        glazed: true,
+      },
       { id: 'V_north', u: 2.3, w: 0.55, sill: 3.15, h: 0.65, kind: 'vent' },
     ],
   },
@@ -184,19 +244,25 @@ export const PARTITIONS = [
     id: 'P_AB',
     a: [2.0, -3.05],
     b: [2.0, 2.65],
-    openings: [{ id: 'D_hall', u: 1.25, w: 0.9, sill: 0, h: 2.05, kind: 'cased' }],
+    openings: [
+      { id: 'D_hall', u: 1.25, w: 0.9, sill: 0, h: 2.05, kind: 'cased' },
+    ],
   }, // main block | wing (cased opening into the hall)
   {
     id: 'P_bed',
     a: [2.055, 0.0],
     b: [6.45, 0.0],
-    openings: [{ id: 'D_bed', u: 1.0, w: 0.82, sill: 0, h: 2.03, kind: 'door' }],
+    openings: [
+      { id: 'D_bed', u: 1.0, w: 0.82, sill: 0, h: 2.03, kind: 'door' },
+    ],
   }, // hall + bath | bedroom
   {
     id: 'P_bath',
     a: [4.0, -3.05],
     b: [4.0, -0.055],
-    openings: [{ id: 'D_bath', u: 1.75, w: 0.76, sill: 0, h: 2.03, kind: 'door' }],
+    openings: [
+      { id: 'D_bath', u: 1.75, w: 0.76, sill: 0, h: 2.03, kind: 'door' },
+    ],
   }, // hall | bath
 ];
 

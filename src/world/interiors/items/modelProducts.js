@@ -10,7 +10,13 @@ import { registerProducts } from './catalog.js';
 import { registerForm, uvL, uvS } from './forms.js';
 
 const U = (f) => new URL('../models/products/' + f, import.meta.url).href;
-const P = (id, name, price, category, x = {}) => ({ id, name, price, category, ...x });
+const P = (id, name, price, category, x = {}) => ({
+  id,
+  name,
+  price,
+  category,
+  ...x,
+});
 // file -> products (pack files list the node name of each product)
 const SINGLE = [
   P('mp-cereal', "Spunky Unkey's Gooey Milk-O's", 4.79, 'food'),
@@ -21,7 +27,9 @@ const SINGLE = [
   P('mp-schlorp', 'Schlorp Sauce', 2.79, 'food'),
   P('mp-mayo', 'Her Mayonnaise', 3.99, 'food'),
   P('mp-milkchoc', 'Chocolate Milk Carton', 2.49, 'drink', { shelf: 'cooler' }),
-  P('mp-milkstraw', 'Strawberry Milk Carton', 2.49, 'drink', { shelf: 'cooler' }),
+  P('mp-milkstraw', 'Strawberry Milk Carton', 2.49, 'drink', {
+    shelf: 'cooler',
+  }),
   P('mp-milkdrink', 'YYY Milk Drink', 1.99, 'drink', { shelf: 'cooler' }),
   P('mp-milkjug', 'Char Siu Milk Jug', 4.29, 'drink', { shelf: 'cooler' }),
   P('mp-powder', 'Powdered Drink Mix', 5.49, 'food'),
@@ -44,8 +52,22 @@ const CHIPS = Array.from({ length: 29 }, (_, i) =>
   ),
 );
 export const MODEL_IDS = {
-  dry: ['mp-cereal', 'mp-granola', 'mp-tea', 'mp-coffee', 'mp-choco', 'mp-powder'],
-  sauce: ['mp-ketchup', 'mp-mustard', 'mp-schlorp', 'mp-mayo', 'mp-jam', 'mp-sauce'],
+  dry: [
+    'mp-cereal',
+    'mp-granola',
+    'mp-tea',
+    'mp-coffee',
+    'mp-choco',
+    'mp-powder',
+  ],
+  sauce: [
+    'mp-ketchup',
+    'mp-mustard',
+    'mp-schlorp',
+    'mp-mayo',
+    'mp-jam',
+    'mp-sauce',
+  ],
   canned: ['mp-soup', 'mp-tuna', 'mp-beans'],
   cooler: ['mp-milkchoc', 'mp-milkstraw', 'mp-milkdrink', 'mp-milkjug'],
   wine: ['mp-wine'],
@@ -55,7 +77,8 @@ export const MODEL_IDS = {
 let started = null;
 export function loadModelProducts() {
   if (started) return started;
-  if (/[?&]nomp=1\b/.test(globalThis.location?.search || '')) return (started = Promise.resolve());
+  if (/[?&]nomp=1\b/.test(globalThis.location?.search || ''))
+    return (started = Promise.resolve());
   const gl = new GLTFLoader();
   const one = async (url, list) => {
     let scene;
@@ -69,7 +92,11 @@ export function loadModelProducts() {
     for (const p of list) {
       let mesh = null;
       scene.traverse((o) => {
-        if (o.isMesh && !mesh && (list.length === 1 || o.name === p.id || o.parent?.name === p.id))
+        if (
+          o.isMesh &&
+          !mesh &&
+          (list.length === 1 || o.name === p.id || o.parent?.name === p.id)
+        )
           mesh = o;
       });
       if (!mesh) continue;
@@ -87,8 +114,12 @@ export function loadModelProducts() {
   return started;
 }
 function make(p, mesh) {
-  const g0 = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry.clone();
-  g0.applyMatrix4(new THREE.Matrix4().copy(mesh.matrixWorld).setPosition(0, 0, 0));
+  const g0 = mesh.geometry.index
+    ? mesh.geometry.toNonIndexed()
+    : mesh.geometry.clone();
+  g0.applyMatrix4(
+    new THREE.Matrix4().copy(mesh.matrixWorld).setPosition(0, 0, 0),
+  );
   g0.computeBoundingBox();
   const b = g0.boundingBox;
   g0.translate(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2); // base on the floor, centered
@@ -126,7 +157,9 @@ function make(p, mesh) {
     crop = document.createElement('canvas');
     crop.width = Math.max(4, Math.round(sw * k));
     crop.height = Math.max(4, Math.round(sh * k));
-    crop.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, crop.width, crop.height);
+    crop
+      .getContext('2d')
+      .drawImage(img, sx, sy, sw, sh, 0, 0, crop.width, crop.height);
   }
   const n = g0.attributes.position.count,
     out = new Float32Array(n * 2);
@@ -137,7 +170,10 @@ function make(p, mesh) {
       out[i * 2 + 1] = s[1];
       continue;
     }
-    const r = uvL((uv.getX(i) - u0) / (u1 - u0), 1 - (uv.getY(i) - v0) / (v1 - v0));
+    const r = uvL(
+      (uv.getX(i) - u0) / (u1 - u0),
+      1 - (uv.getY(i) - v0) / (v1 - v0),
+    );
     out[i * 2] = r[0];
     out[i * 2 + 1] = r[1];
   }
@@ -151,11 +187,17 @@ function make(p, mesh) {
   g.computeBoundingBox();
   const bb = g.boundingBox;
   g.userData = {
-    size: { w: bb.max.x - bb.min.x, h: bb.max.y - bb.min.y, d: bb.max.z - bb.min.z },
+    size: {
+      w: bb.max.x - bb.min.x,
+      h: bb.max.y - bb.min.y,
+      d: bb.max.z - bb.min.z,
+    },
     shared: true,
     hold: 'hand',
   };
-  const aspect = crop ? Math.min(3, Math.max(0.4, crop.width / crop.height)) : 1;
+  const aspect = crop
+    ? Math.min(3, Math.max(0.4, crop.width / crop.height))
+    : 1;
   registerForm('m:' + p.id, { aspect, px: 192, build: () => g });
   registerProducts([
     {

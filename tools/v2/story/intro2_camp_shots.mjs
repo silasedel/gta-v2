@@ -31,7 +31,8 @@ const SHOTS = {
 
 await withBrowser({ width: 1600, height: 900, maxSeconds: 1800 }, async (b) => {
   const T0 = Date.now();
-  const lg = (m) => console.log(`[${Math.round((Date.now() - T0) / 1000)}s] ${m}`);
+  const lg = (m) =>
+    console.log(`[${Math.round((Date.now() - T0) / 1000)}s] ${m}`);
   await b.goto('http://127.0.0.1:5200/?mute');
   await b.waitFor(GAME_READY, 600);
   await startGame(b);
@@ -66,11 +67,14 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 1800 }, async (b) => {
       const s = ctx.data.camp.spots;
       const [eye, look] = (${cam})(s);
       if (${JSON.stringify(name)} === 'fight' || ${JSON.stringify(name)} === 'yard') {
+        // film the shoot-out, not the death: Nico takes no damage in the yard while the camera rolls (the gang can
+        // spot him in the yard shot already), and the gang's bullets do nothing
+        const P = game.player;
+        window.__keepAlive ||= setInterval(() => { P.health = 100; }, 100);
+        const G = game.gameplay?.G;
+        if (G && !G.__noDmg) { G.__noDmg = true; G.damagePlayer = () => {}; }
         game.teleport(s.center.x + 3, null, s.center.z + 8, Math.PI);
         if (${JSON.stringify(name)} === 'fight') {
-          // film the shoot-out, not the death: Nico takes no damage while the camera rolls
-          const P = game.player;
-          window.__keepAlive ||= setInterval(() => { P.health = 100; }, 100);
           ctx.data.crew?.alert('shots');
         }
       } else game.teleport(eye[0], null, eye[2] + 3, 0);
@@ -90,6 +94,8 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 1800 }, async (b) => {
   await b.eval(
     `(() => { game.cameraOverride = null; window.__shotSt?.remove(); game.story.quitMission(); return 1; })()`,
   );
-  const errs = [...new Set(b.errors)].filter((e) => e.startsWith('ERR')).slice(0, 20);
+  const errs = [...new Set(b.errors)]
+    .filter((e) => e.startsWith('ERR'))
+    .slice(0, 20);
   if (errs.length) console.log('console errors', errs);
 });

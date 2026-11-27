@@ -106,7 +106,13 @@ function drawStone(A, H, G, S, R, o) {
         n2 = bil(F2, u, v),
         cloud = n1 * 0.7 + n2 * 0.3;
       const vn =
-        Math.pow(1 - Math.abs(Math.sin((u * 3 + v * 1.4 + n2 * 2.6 + i * 0.37) * Math.PI)), 26) *
+        Math.pow(
+          1 -
+            Math.abs(
+              Math.sin((u * 3 + v * 1.4 + n2 * 2.6 + i * 0.37) * Math.PI),
+            ),
+          26,
+        ) *
         (0.35 + 0.65 * n1); // faint mineral veins
       let r = base[0],
         g = base[1],
@@ -126,7 +132,10 @@ function drawStone(A, H, G, S, R, o) {
         a.data[p] = clamp(r, 0, 255);
         a.data[p + 1] = clamp(g, 0, 255);
         a.data[p + 2] = clamp(b, 0, 255);
-        h.data[p] = h.data[p + 1] = h.data[p + 2] = Math.min(gx, gy) < grout ? 112 : 128;
+        h.data[p] =
+          h.data[p + 1] =
+          h.data[p + 2] =
+            Math.min(gx, gy) < grout ? 112 : 128;
         const smudge = bil(F3, u, v),
           rr =
             (T.r +
@@ -201,7 +210,8 @@ function drawVelvet(A, H, G, S, R, o) {
         nap = fb(u, v * 0.25, 8, 4);
       const k = (0.55 + 0.45 * Math.pow(pr, 0.6)) * (0.92 + nap * 0.16),
         p = (y * S + x) * 4;
-      for (let c = 0; c < 3; c++) a.data[p + c] = clamp(base[c] * (seam ? 0.45 : k), 0, 255);
+      for (let c = 0; c < 3; c++)
+        a.data[p + c] = clamp(base[c] * (seam ? 0.45 : k), 0, 255);
       h.data[p] = h.data[p + 1] = h.data[p + 2] = 40 + 200 * Math.pow(pr, 0.5);
       gr.data[p] = gr.data[p + 1] = gr.data[p + 2] = 200 + nap * 40;
       a.data[p + 3] = h.data[p + 3] = gr.data[p + 3] = 255;
@@ -231,18 +241,29 @@ function drawTufted(A, H, G, S, R, o) {
         dc = Math.abs(cu) + Math.abs(cv),
         pillow = clamp(Math.min(d1, 1 - dc) * 2.2),
         fold =
-          Math.min(Math.abs(Math.abs(du) - Math.abs(dv)) < 0.03 ? 1 : 0, 1) * clamp(1 - d1 * 3);
+          Math.min(Math.abs(Math.abs(du) - Math.abs(dv)) < 0.03 ? 1 : 0, 1) *
+          clamp(1 - d1 * 3);
       const button = d1 < 0.055,
         nap = fb(x / S, y / S, 8, 4),
         p = (y * S + x) * 4,
-        k = (0.5 + 0.5 * Math.pow(pillow, 0.7)) * (0.92 + nap * 0.16) * (1 - fold * 0.4);
+        k =
+          (0.5 + 0.5 * Math.pow(pillow, 0.7)) *
+          (0.92 + nap * 0.16) *
+          (1 - fold * 0.4);
       for (let c = 0; c < 3; c++)
-        a.data[p + c] = clamp(button ? base[c] * 0.6 + 12 : base[c] * k, 0, 255);
+        a.data[p + c] = clamp(
+          button ? base[c] * 0.6 + 12 : base[c] * k,
+          0,
+          255,
+        );
       h.data[p] =
         h.data[p + 1] =
         h.data[p + 2] =
           button ? 150 : 30 + 210 * Math.pow(pillow, 0.6) - fold * 40;
-      gr.data[p] = gr.data[p + 1] = gr.data[p + 2] = button ? 90 : 205 + nap * 40;
+      gr.data[p] =
+        gr.data[p + 1] =
+        gr.data[p + 2] =
+          button ? 90 : 205 + nap * 40;
       a.data[p + 3] = h.data[p + 3] = gr.data[p + 3] = 255;
     }
   A.putImageData(a, 0, 0);
@@ -267,9 +288,13 @@ function drawFluted(A, H, G, S, R, o) {
         nn = fb(u, y / S, 4, 3),
         p = (y * S + x) * 4,
         k = (0.62 + 0.38 * pr) * (0.96 + nn * 0.08);
-      for (let c = 0; c < 3; c++) a.data[p + c] = clamp(base[c] * (groove ? 0.5 : k), 0, 255);
+      for (let c = 0; c < 3; c++)
+        a.data[p + c] = clamp(base[c] * (groove ? 0.5 : k), 0, 255);
       h.data[p] = h.data[p + 1] = h.data[p + 2] = 255 * pr;
-      gr.data[p] = gr.data[p + 1] = gr.data[p + 2] = (o.gloss ? 70 : 120) + nn * 30;
+      gr.data[p] =
+        gr.data[p + 1] =
+        gr.data[p + 2] =
+          (o.gloss ? 70 : 120) + nn * 30;
       a.data[p + 3] = h.data[p + 3] = gr.data[p + 3] = 255;
     }
   A.putImageData(a, 0, 0);
@@ -295,7 +320,10 @@ function drawPlaster(A, H, G, S, R, o) {
         p = (y * S + x) * 4;
       for (let c = 0; c < 3; c++) a.data[p + c] = clamp(base[c] * k, 0, 255);
       h.data[p] = h.data[p + 1] = h.data[p + 2] = 120 + n2 * 16;
-      gr.data[p] = gr.data[p + 1] = gr.data[p + 2] = (o.gloss ? 110 : 190) + (n1 - 0.5) * 70;
+      gr.data[p] =
+        gr.data[p + 1] =
+        gr.data[p + 2] =
+          (o.gloss ? 110 : 190) + (n1 - 0.5) * 70;
       a.data[p + 3] = h.data[p + 3] = gr.data[p + 3] = 255;
     }
   A.putImageData(a, 0, 0);
@@ -316,13 +344,21 @@ function drawWalnut(A, H, G, S, R, o) {
       const u = x / S,
         v = y / S,
         w = fb(u * 0.5, v, 4, 4),
-        ring = 0.5 + 0.5 * Math.sin((u * 46 + w * 2.5 + fb2(u, v * 0.2, 4, 3) * 1.5) * Math.PI),
+        ring =
+          0.5 +
+          0.5 *
+            Math.sin(
+              (u * 46 + w * 2.5 + fb2(u, v * 0.2, 4, 3) * 1.5) * Math.PI,
+            ),
         fleck = Math.pow(fb2(u * 4, v * 0.5, 8, 2), 6) * 1.5;
       const k = 0.86 + ring * 0.16 + fleck * 0.12,
         p = (y * S + x) * 4;
       for (let c = 0; c < 3; c++) a.data[p + c] = clamp(base[c] * k, 0, 255);
       h.data[p] = h.data[p + 1] = h.data[p + 2] = 120 + ring * 14;
-      gr.data[p] = gr.data[p + 1] = gr.data[p + 2] = (o.gloss ? 70 : 140) + ring * 30;
+      gr.data[p] =
+        gr.data[p + 1] =
+        gr.data[p + 2] =
+          (o.gloss ? 70 : 140) + ring * 30;
       a.data[p + 3] = h.data[p + 3] = gr.data[p + 3] = 255;
     }
   A.putImageData(a, 0, 0);
@@ -346,7 +382,10 @@ function drawBrass(A, H, G, S, R, o) {
         p = (y * S + x) * 4;
       for (let c = 0; c < 3; c++) a.data[p + c] = clamp(base[c] * k, 0, 255);
       h.data[p] = h.data[p + 1] = h.data[p + 2] = 120 + br * 20;
-      gr.data[p] = gr.data[p + 1] = gr.data[p + 2] = 60 + br * 60 + (o.wear || 0) * 40;
+      gr.data[p] =
+        gr.data[p + 1] =
+        gr.data[p + 2] =
+          60 + br * 60 + (o.wear || 0) * 40;
       a.data[p + 3] = h.data[p + 3] = gr.data[p + 3] = 255;
     }
   A.putImageData(a, 0, 0);

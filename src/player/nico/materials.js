@@ -6,7 +6,10 @@ import { FRAME_NOISE, RENDER_R2 } from '../../render/frameNoise.js';
 const TEX = '/assets/characters/nico/tex/';
 const loader = new THREE.TextureLoader();
 const cache = new Map();
-export function tex(file, { srgb = false, repeat = false, aniso = 16, base = TEX } = {}) {
+export function tex(
+  file,
+  { srgb = false, repeat = false, aniso = 16, base = TEX } = {},
+) {
   const key = base + file + (srgb ? '|s' : '');
   if (cache.has(key)) return cache.get(key);
   const t = loader.load(base + file);
@@ -26,7 +29,9 @@ export function texturesReady() {
           const t0 = performance.now();
           const chk = () => {
             if (
-              (t.image && t.image.complete !== false && (t.image.width || t.image.videoWidth)) ||
+              (t.image &&
+                t.image.complete !== false &&
+                (t.image.width || t.image.videoWidth)) ||
               performance.now() - t0 > 12000
             )
               res();
@@ -81,7 +86,10 @@ export function makeSkinMaterial(kind, state) {
   });
   if (!far) {
     m.normalMap = tex(kind + '_normal.webp');
-    m.normalScale = kind === 'head' ? new THREE.Vector2(1.0, -1.0) : new THREE.Vector2(1.0, -1.0); // pores read as craters at full strength
+    m.normalScale =
+      kind === 'head'
+        ? new THREE.Vector2(1.0, -1.0)
+        : new THREE.Vector2(1.0, -1.0); // pores read as craters at full strength
     const m1 = tex(kind + '_m1.webp');
     m.aoMap = m1;
     m.roughnessMap = m1;
@@ -107,7 +115,10 @@ export function makeSkinMaterial(kind, state) {
     });
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nvarying float vWetH;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWetH = position.y;');
+      .replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nvWetH = position.y;',
+      );
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', '#include <common>\n' + SKIN_PARS)
       .replace(
@@ -925,7 +936,10 @@ export function makeButtonMaterial(o = {}) {
         diffuseColor.rgb = mix( diffuseColor.rgb, diffuseColor.rgb * 0.18, holes * face );
         diffuseColor.rgb = mix( diffuseColor.rgb, uThread, th * face );`,
       )
-      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = roughness;');
+      .replace(
+        '#include <roughnessmap_fragment>',
+        'float roughnessFactor = roughness;',
+      );
   };
   m.customProgramCacheKey = () => 'shirtButton';
   return m;

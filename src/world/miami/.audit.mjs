@@ -16,7 +16,8 @@ globalThis.fetch = async (u) => {
   return {
     ok: true,
     json: async () => JSON.parse(b.toString('utf8')),
-    arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
+    arrayBuffer: async () =>
+      b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
   };
 };
 globalThis.document ??= {
@@ -88,7 +89,8 @@ const b = createTileBuilder({
   world,
   RAPIER,
   zoneAt: data.zoneAt,
-  nodeAt: (p) => nodeIdx.get(Math.round(p[0] * 2) + ',' + Math.round(p[1] * 2)) || null,
+  nodeAt: (p) =>
+    nodeIdx.get(Math.round(p[0] * 2) + ',' + Math.round(p[1] * 2)) || null,
   onSidewalk: (x, z) => Math.abs(data.groundHeightAt(x, z) - 0.15) < 0.02,
   groundAt: (x, z) => Math.max(0, data.groundHeightAt(x, z)),
   isWater: (x, z) => data.isWater(x, z),
@@ -142,7 +144,8 @@ for (const [tx, tz] of tiles.values()) {
 }
 world.step();
 console.log('tiles', tiles.size, 'colliders', world.colliders.len());
-const tagOf = (c) => b.colTags.get(c.handle) || (c.shape.type === 1 ? 'cuboid' : '?');
+const tagOf = (c) =>
+  b.colTags.get(c.handle) || (c.shape.type === 1 ? 'cuboid' : '?');
 const stats = { car: {}, walkLine: {}, walk: {}, cross: {}, open: {} },
   ex = {};
 const hit = (kind, x, y, z, shape, rot) => {
@@ -153,7 +156,8 @@ const hit = (kind, x, y, z, shape, rot) => {
       seen.add(tg);
       stats[kind][tg] = (stats[kind][tg] || 0) + 1;
       const key = kind + ':' + tg;
-      (ex[key] ||= []).length < 40 && ex[key].push([+x.toFixed(1), +y.toFixed(1), +z.toFixed(1)]);
+      (ex[key] ||= []).length < 40 &&
+        ex[key].push([+x.toFixed(1), +y.toFixed(1), +z.toFixed(1)]);
     }
     return true;
   });
@@ -199,7 +203,11 @@ for (const t of tileObjs) {
           const o = -r.width / 2 + lw * (k + 0.5),
             x = a[0] + dx * s + nx * o,
             z = a[1] + dz * s + nz * o,
-            y = (ys ? ys[i] + (ys[i + 1] - ys[i]) * (s / L) : 0) + 0.05 + 0.35 + 0.5;
+            y =
+              (ys ? ys[i] + (ys[i + 1] - ys[i]) * (s / L) : 0) +
+              0.05 +
+              0.35 +
+              0.5;
           if (x < t.x0 || x >= t.x0 + T || z < t.z0 || z >= t.z0 + T) continue;
           nCar++;
           hit('car', x, y, z, carBox, rot);
@@ -207,7 +215,11 @@ for (const t of tileObjs) {
     }
   }
   for (const p of tile.paths || []) {
-    if (p.bridge || !/sidewalk|footway|pedestrian|path|crossing/.test(p.kind || '')) continue;
+    if (
+      p.bridge ||
+      !/sidewalk|footway|pedestrian|path|crossing/.test(p.kind || '')
+    )
+      continue;
     const P = p.pts;
     for (let i = 0; i < P.length - 1; i++) {
       const a = P[i],
@@ -216,7 +228,14 @@ for (const t of tileObjs) {
       for (let s2 = 0; s2 < L; s2 += 2) {
         const x = a[0] + ((c[0] - a[0]) * s2) / L,
           z = a[1] + ((c[1] - a[1]) * s2) / L;
-        if (x < t.x0 || x >= t.x0 + T || z < t.z0 || z >= t.z0 + T || data.isWater(x, z)) continue;
+        if (
+          x < t.x0 ||
+          x >= t.x0 + T ||
+          z < t.z0 ||
+          z >= t.z0 + T ||
+          data.isWater(x, z)
+        )
+          continue;
         const y = Math.max(0, data.groundHeightAt(x, z, 1));
         nWL++;
         hit('walkLine', x, y + 0.45 + 0.85, z, person, Q0);
@@ -240,7 +259,8 @@ for (const t of tileObjs) {
       for (let i = 0, j = r0.length - 1; i < r0.length; j = i++) {
         const [xi, zi] = r0[i],
           [xj, zj] = r0[j];
-        if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c;
+        if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi)
+          c = !c;
       }
       return c;
     };
@@ -288,7 +308,20 @@ for (const t of tileObjs) {
       }
   }
 }
-const sortO = (o) => Object.fromEntries(Object.entries(o).sort((a, b) => b[1] - a[1]));
-console.log('samples walkLine', nWL, 'car', nCar, 'walk', nWalk, 'cross', nCross, 'open', nOpen);
-for (const k of Object.keys(stats)) console.log(k, JSON.stringify(sortO(stats[k])));
+const sortO = (o) =>
+  Object.fromEntries(Object.entries(o).sort((a, b) => b[1] - a[1]));
+console.log(
+  'samples walkLine',
+  nWL,
+  'car',
+  nCar,
+  'walk',
+  nWalk,
+  'cross',
+  nCross,
+  'open',
+  nOpen,
+);
+for (const k of Object.keys(stats))
+  console.log(k, JSON.stringify(sortO(stats[k])));
 if (process.argv[3] === 'ex') console.log(JSON.stringify(ex));

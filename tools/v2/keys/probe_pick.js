@@ -47,7 +47,8 @@
         ) {
           let path = o.name || '?';
           let q = o.parent;
-          for (let i = 0; i < 4 && q; i++, q = q.parent) path = (q.name || '?') + '/' + path;
+          for (let i = 0; i < 4 && q; i++, q = q.parent)
+            path = (q.name || '?') + '/' + path;
           const k = `${x},${z}`;
           (res[k] ||= []).push(
             `${path}${tag} | ${o.material?.name || o.material?.type} | size ${sz.x.toFixed(1)}x${sz.y.toFixed(2)}x${sz.z.toFixed(1)} y ${bb.min.y.toFixed(2)}`,

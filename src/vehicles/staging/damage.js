@@ -28,7 +28,8 @@ export function dentMesh(mesh, p, depth, radius = 0.6) {
       iy = (cy - y) * 0.3,
       iz = cz - z;
     const l = Math.hypot(ix, iy, iz) || 1;
-    const amt = depth * f * f * (0.75 + 0.5 * Math.abs(Math.sin(x * 37.1 + z * 21.7)));
+    const amt =
+      depth * f * f * (0.75 + 0.5 * Math.abs(Math.sin(x * 37.1 + z * 21.7)));
     pos.setXYZ(i, x + (ix / l) * amt, y + (iy / l) * amt, z + (iz / l) * amt);
     touched = true;
   }

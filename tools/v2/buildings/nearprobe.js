@@ -31,7 +31,9 @@
       const c = m.color;
       if (c.r < 0.25 && c.g < 0.3 && c.b > c.r && c.b < 0.5) {
         if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
-        const s = o.geometry.boundingSphere.center.clone().applyMatrix4(o.matrixWorld);
+        const s = o.geometry.boundingSphere.center
+          .clone()
+          .applyMatrix4(o.matrixWorld);
         if (Math.hypot(s.x + 930, s.z - 4930) < 200) {
           let p = o,
             path = [];
@@ -39,7 +41,12 @@
             path.push(p.name || p.type);
             p = p.parent;
           }
-          const k = path.join(' < ') + ' :' + (m.name || m.type) + ' #' + c.getHexString();
+          const k =
+            path.join(' < ') +
+            ' :' +
+            (m.name || m.type) +
+            ' #' +
+            c.getHexString();
           dark[k] = (dark[k] || 0) + 1;
         }
       }

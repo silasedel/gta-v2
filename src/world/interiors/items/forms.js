@@ -40,13 +40,17 @@ export class FormBuilder {
   }
   box(sx, sy, sz, x, y, z, uv, rot) {
     const m = new THREE.Matrix4()
-      .makeRotationFromEuler(new THREE.Euler(rot?.[0] || 0, rot?.[1] || 0, rot?.[2] || 0))
+      .makeRotationFromEuler(
+        new THREE.Euler(rot?.[0] || 0, rot?.[1] || 0, rot?.[2] || 0),
+      )
       .setPosition(x, y, z);
     return this.geo(new THREE.BoxGeometry(sx, sy, sz), m, uv);
   }
   cyl(r1, r0, h, x, y, z, uv, seg = 14, rot, open = false) {
     const m = new THREE.Matrix4()
-      .makeRotationFromEuler(new THREE.Euler(rot?.[0] || 0, rot?.[1] || 0, rot?.[2] || 0))
+      .makeRotationFromEuler(
+        new THREE.Euler(rot?.[0] || 0, rot?.[1] || 0, rot?.[2] || 0),
+      )
       .setPosition(x, y, z);
     return this.geo(new THREE.CylinderGeometry(r1, r0, h, seg, 1, open), m, uv);
   }
@@ -54,7 +58,11 @@ export class FormBuilder {
     const m = new THREE.Matrix4()
       .makeScale(scale?.[0] || 1, scale?.[1] || 1, scale?.[2] || 1)
       .setPosition(x, y, z);
-    return this.geo(new THREE.SphereGeometry(r, seg, Math.max(5, Math.round(seg * 0.7))), m, uv);
+    return this.geo(
+      new THREE.SphereGeometry(r, seg, Math.max(5, Math.round(seg * 0.7))),
+      m,
+      uv,
+    );
   }
   // surface of revolution [[r, y], ...]; uv(u around with the front at 0.5, y, r)
   lathe(pts, uv, seg = 16) {
@@ -66,7 +74,9 @@ export class FormBuilder {
     return this.geo(
       g,
       null,
-      typeof uv === 'number' ? uv : (u, v, p) => uv(u, p.y, Math.hypot(p.x, p.z)),
+      typeof uv === 'number'
+        ? uv
+        : (u, v, p) => uv(u, p.y, Math.hypot(p.x, p.z)),
     );
   }
   done(meta = {}) {
@@ -74,7 +84,11 @@ export class FormBuilder {
     g.computeBoundingBox();
     const b = g.boundingBox;
     g.userData = {
-      size: { w: b.max.x - b.min.x, h: b.max.y - b.min.y, d: b.max.z - b.min.z },
+      size: {
+        w: b.max.x - b.min.x,
+        h: b.max.y - b.min.y,
+        d: b.max.z - b.min.z,
+      },
       shared: true,
       ...meta,
     };
@@ -93,7 +107,12 @@ const flatFace =
     if (axis === 'z' ? n.z > 0.5 : axis === 'y' ? n.y > 0.5 : n.x > 0.5)
       return uvL(
         u0 +
-          (u1 - u0) * (axis === 'y' ? p.x / w + 0.5 : axis === 'z' ? p.x / w + 0.5 : p.z / w + 0.5),
+          (u1 - u0) *
+            (axis === 'y'
+              ? p.x / w + 0.5
+              : axis === 'z'
+                ? p.x / w + 0.5
+                : p.z / w + 0.5),
         axis === 'y' ? 0.5 - p.z / h : p.y / h,
       );
     return uvS(sw);
@@ -382,7 +401,18 @@ registerForm('carton', {
         : uvS(2),
     );
     F.box(w * 0.98, 0.018, 0.006, 0, h + 0.006, 0, 2);
-    if (p.spout) F.cyl(0.014, 0.014, 0.012, 0, bh + gh * 0.45, w * 0.26, 0, 10, [1.0, 0, 0]);
+    if (p.spout)
+      F.cyl(
+        0.014,
+        0.014,
+        0.012,
+        0,
+        bh + gh * 0.45,
+        w * 0.26,
+        0,
+        10,
+        [1.0, 0, 0],
+      );
     return F.done({ hold: 'hand' });
   },
 });
@@ -424,7 +454,11 @@ registerForm('pack', {
       new THREE.BoxGeometry(w, h, d),
       new THREE.Matrix4().makeTranslation(0, h / 2, 0),
       (u, v, pos, n) =>
-        n.z > 0.5 ? uvL(u * 0.5, v) : n.z < -0.5 ? uvL(0.5 + u * 0.5, v) : uvL(0.02, 0.5),
+        n.z > 0.5
+          ? uvL(u * 0.5, v)
+          : n.z < -0.5
+            ? uvL(0.5 + u * 0.5, v)
+            : uvL(0.02, 0.5),
     );
     return F.done({ hold: 'pinch' });
   },
@@ -474,7 +508,11 @@ function pillow(F, w, h, d, crimp, lay) {
           Math.pow(ex, 0.6) *
           Math.pow(Math.sin((Math.min(1, ey) * Math.PI) / 2), 0.7) *
           (1 - 0.25 * Math.pow(Math.abs(v - 0.42) * 2, 2));
-        pos.push((u - 0.5) * w * (1 - 0.04 * Math.sin(v * Math.PI)), v * h, s * bz);
+        pos.push(
+          (u - 0.5) * w * (1 - 0.04 * Math.sin(v * Math.PI)),
+          v * h,
+          s * bz,
+        );
         nor.push(0, 0, s);
         uv.push(...uvL(s > 0 ? u * 0.5 : 1 - u * 0.5, v));
       }
@@ -550,7 +588,12 @@ registerForm('flat', {
     F.geo(
       new THREE.BoxGeometry(w, h, t),
       new THREE.Matrix4().makeTranslation(0, h / 2, 0),
-      (u, v, pos, n) => (n.z > 0.5 ? uvL(u * 0.5, v) : n.z < -0.5 ? uvL(0.5 + u * 0.5, v) : uvS(2)),
+      (u, v, pos, n) =>
+        n.z > 0.5
+          ? uvL(u * 0.5, v)
+          : n.z < -0.5
+            ? uvL(0.5 + u * 0.5, v)
+            : uvS(2),
     );
     return F.done({ hold: 'pinch' });
   },
@@ -564,7 +607,12 @@ registerForm('blister', {
     F.geo(
       new THREE.BoxGeometry(w, h, 0.002),
       new THREE.Matrix4().makeTranslation(0, h / 2, 0),
-      (u, v, pos, n) => (n.z > 0.5 ? uvL(u * 0.5, v) : n.z < -0.5 ? uvL(0.5 + u * 0.5, v) : uvS(2)),
+      (u, v, pos, n) =>
+        n.z > 0.5
+          ? uvL(u * 0.5, v)
+          : n.z < -0.5
+            ? uvL(0.5 + u * 0.5, v)
+            : uvS(2),
     );
     F.box(w * 0.6, h * 0.5, 0.022, 0, h * 0.36, 0.012, 1);
     return F.done({ hold: 'pinch' });
@@ -595,7 +643,9 @@ registerForm('hotdog', {
       g.scale(1, 1.05, 0.8);
       g.rotateX(s * 0.42);
       g.translate(0, 0.022, s * 0.017);
-      F.geo(g, null, (u, v, pos, n) => (n.y > 0.55 && Math.abs(pos.z) < 0.012 ? uvS(1) : uvS(0)));
+      F.geo(g, null, (u, v, pos, n) =>
+        n.y > 0.55 && Math.abs(pos.z) < 0.012 ? uvS(1) : uvS(0),
+      );
     }
     const sg = new THREE.CapsuleGeometry(0.0115, l - 0.01, 4, 10);
     sg.rotateZ(Math.PI / 2);
@@ -611,7 +661,11 @@ registerForm('hotdog', {
             (i % 2 ? 1 : -1) * 0.006,
           ),
         );
-      F.geo(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 54, 0.0022, 5), null, 2);
+      F.geo(
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 54, 0.0022, 5),
+        null,
+        2,
+      );
     }
     return F.done({ hold: 'hand', food: true });
   },
@@ -691,7 +745,16 @@ registerForm('roll', {
   build(F, p) {
     const r = p.r || 0.055,
       h = p.h || 0.1;
-    F.cyl(r, r, h, 0, h / 2, 0, (u, v, pos, n) => (Math.abs(n.y) > 0.5 ? uvS(1) : uvL(u, v)), 16);
+    F.cyl(
+      r,
+      r,
+      h,
+      0,
+      h / 2,
+      0,
+      (u, v, pos, n) => (Math.abs(n.y) > 0.5 ? uvS(1) : uvL(u, v)),
+      16,
+    );
     F.cyl(r * 0.36, r * 0.36, h + 0.001, 0, h / 2, 0, 2, 10);
     return F.done({ hold: 'hand' });
   },

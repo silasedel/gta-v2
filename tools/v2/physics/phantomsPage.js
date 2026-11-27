@@ -13,15 +13,18 @@
   const R = g.RAPIER;
   const W = g.world;
   const QF = R.QueryFilterFlags;
-  const STATIC_ONLY = QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS;
+  const STATIC_ONLY =
+    QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS;
   const NO_SENSORS = QF.EXCLUDE_SENSORS;
 
   // Not solid by design: walking or driving through these is expected.
   const SOFT_NAME =
     /leaf|leaves|grass|foliage|canopy|frond|bush|shrub|flower|fern|weed|vine|ivy|decal|water|ocean|sea|sky|cloud|shadow|pool|glow|light|beam|particle|smoke|fog|marker|blob|contact|ground_cover|lawn|paint|mark|wire|cable|line|helper|hud|reticle|puddle|crown|palm_top|umbrella|awning|reed|sawgrass|moss|flora|veg|rain|spray|wake|foam|splash|road|asphalt|sidewalk|terrain|sand|ground|seabed|deck|ramp/i;
   // Drawn ground: the meshes whose top surface people and cars stand on.
-  const GROUND_NAME = /terrain|ground|road|sidewalk|plaza|sand|beach|seabed|yard|lot|curb|tile/i;
-  const NOT_GROUND = /grass|weed|flower|decal|line|mark|puddle|leaf|shadow|blob|^houses:|fin:/i;
+  const GROUND_NAME =
+    /terrain|ground|road|sidewalk|plaza|sand|beach|seabed|yard|lot|curb|tile/i;
+  const NOT_GROUND =
+    /grass|weed|flower|decal|line|mark|puddle|leaf|shadow|blob|^houses:|fin:/i;
 
   const raycaster = new T.Raycaster();
   const tmpSphere = new T.Sphere();
@@ -167,7 +170,9 @@
     const mat = Array.isArray(mesh.material)
       ? mesh.material[h.face.materialIndex || 0]
       : mesh.material;
-    const lod = /^chunk-(mid|far)|terrain-lod/.test(mesh.name || '') || mat?.name === 'facade-far';
+    const lod =
+      /^chunk-(mid|far)|terrain-lod/.test(mesh.name || '') ||
+      mat?.name === 'facade-far';
     if (!lod && !hasNearCut(mat)) {
       return false;
     }
@@ -214,7 +219,11 @@
       if (m.userData?.vegCls === 'shrub') {
         return;
       }
-      if ((m.transparent && m.opacity < 0.9) || m.alphaTest > 0.05 || m.depthWrite === false) {
+      if (
+        (m.transparent && m.opacity < 0.9) ||
+        m.alphaTest > 0.05 ||
+        m.depthWrite === false
+      ) {
         return;
       }
       addMesh(solid, o, rad);
@@ -232,7 +241,9 @@
       const t = Math.min(far, (s * CELL) / 2);
       const x = origin.x + dir.x * t;
       const z = origin.z + dir.z * t;
-      const a = idx.cells.get(Math.floor(x / CELL) + ',' + Math.floor(z / CELL));
+      const a = idx.cells.get(
+        Math.floor(x / CELL) + ',' + Math.floor(z / CELL),
+      );
       if (!a) {
         continue;
       }
@@ -300,7 +311,9 @@
     if (!h.face) {
       return 0;
     }
-    tmpVec.copy(h.face.normal).transformDirection(h.worldMatrix || h.object.matrixWorld);
+    tmpVec
+      .copy(h.face.normal)
+      .transformDirection(h.worldMatrix || h.object.matrixWorld);
     return tmpVec.y;
   }
 
@@ -467,7 +480,14 @@
   }
 
   function newResult() {
-    return { rays: 0, colHits: 0, roadM: 0, points: 0, phantoms: [], missing: [] };
+    return {
+      rays: 0,
+      colHits: 0,
+      roadM: 0,
+      points: 0,
+      phantoms: [],
+      missing: [],
+    };
   }
 
   const HEIGHTS = [0.6, 1.2];
@@ -515,7 +535,11 @@
           for (const off of lanes) {
             const x = px + nx * off;
             const z = pz + nz * off;
-            const gy = colliderGround(x, z, (g.city.groundHeightAt(x, z) || 0) + 3);
+            const gy = colliderGround(
+              x,
+              z,
+              (g.city.groundHeightAt(x, z) || 0) + 3,
+            );
             if (!gy) {
               continue;
             }
@@ -700,7 +724,11 @@
     const m = new Map();
     for (const f of list) {
       const k =
-        Math.round(f.x / cell) + ',' + Math.round(f.z / cell) + ',' + (f.mesh || f.owner || '');
+        Math.round(f.x / cell) +
+        ',' +
+        Math.round(f.z / cell) +
+        ',' +
+        (f.mesh || f.owner || '');
       const e = m.get(k);
       if (e) {
         e.n++;
@@ -711,6 +739,15 @@
     return [...m.values()].sort((a, b) => b.n - a.n);
   }
 
-  window.__ph = { roads, open, terrain, cluster, collect, owner, colliderGround, meshRay };
+  window.__ph = {
+    roads,
+    open,
+    terrain,
+    cluster,
+    collect,
+    owner,
+    colliderGround,
+    meshRay,
+  };
   return true;
 })();

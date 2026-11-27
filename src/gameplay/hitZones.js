@@ -14,22 +14,86 @@ import * as THREE from 'three';
 export const LIMBS = [
   ['head', 'Head', null, 0.118, 'head', 4.0],
   ['neck', 'Neck', 'Head', 0.066, 'head', 2.5],
-  ['torso_upper', 'Spine2', 'Neck', 0.135, 'torso', 1.25, { lat: 0.075, tw: 1, side: 1 }],
-  ['torso_upper', 'Spine2', 'Neck', 0.135, 'torso', 1.25, { lat: -0.075, tw: 1, side: -1 }],
-  ['torso_lower', 'Hips', 'Spine2', 0.13, 'torso', 1.0, { lat: 0.07, tw: 1, side: 1 }],
-  ['torso_lower', 'Hips', 'Spine2', 0.13, 'torso', 1.0, { lat: -0.07, tw: 1, side: -1 }],
+  [
+    'torso_upper',
+    'Spine2',
+    'Neck',
+    0.135,
+    'torso',
+    1.25,
+    { lat: 0.075, tw: 1, side: 1 },
+  ],
+  [
+    'torso_upper',
+    'Spine2',
+    'Neck',
+    0.135,
+    'torso',
+    1.25,
+    { lat: -0.075, tw: 1, side: -1 },
+  ],
+  [
+    'torso_lower',
+    'Hips',
+    'Spine2',
+    0.13,
+    'torso',
+    1.0,
+    { lat: 0.07, tw: 1, side: 1 },
+  ],
+  [
+    'torso_lower',
+    'Hips',
+    'Spine2',
+    0.13,
+    'torso',
+    1.0,
+    { lat: -0.07, tw: 1, side: -1 },
+  ],
   ['upperarm_l', 'LeftArm', 'LeftForeArm', 0.08, 'arm', 0.7],
   ['forearm_l', 'LeftForeArm', 'LeftHand', 0.054, 'arm', 0.6],
   ['upperarm_r', 'RightArm', 'RightForeArm', 0.08, 'arm', 0.7],
   ['forearm_r', 'RightForeArm', 'RightHand', 0.054, 'arm', 0.6],
-  ['forearm_l', 'LeftHand', 'LeftHandMiddle1', 0.05, 'arm', 0.5, { ext: 0.9, fit: 'hand_l' }],
-  ['forearm_r', 'RightHand', 'RightHandMiddle1', 0.05, 'arm', 0.5, { ext: 0.9, fit: 'hand_r' }],
+  [
+    'forearm_l',
+    'LeftHand',
+    'LeftHandMiddle1',
+    0.05,
+    'arm',
+    0.5,
+    { ext: 0.9, fit: 'hand_l' },
+  ],
+  [
+    'forearm_r',
+    'RightHand',
+    'RightHandMiddle1',
+    0.05,
+    'arm',
+    0.5,
+    { ext: 0.9, fit: 'hand_r' },
+  ],
   ['thigh_l', 'LeftUpLeg', 'LeftLeg', 0.118, 'leg', 0.75, { tw: 0.5 }],
   ['shin_l', 'LeftLeg', 'LeftFoot', 0.085, 'leg', 0.6],
   ['thigh_r', 'RightUpLeg', 'RightLeg', 0.118, 'leg', 0.75, { tw: 0.5 }],
   ['shin_r', 'RightLeg', 'RightFoot', 0.085, 'leg', 0.6],
-  ['shin_l', 'LeftFoot', 'LeftToeBase', 0.06, 'leg', 0.5, { ext: 0.6, fit: 'foot_l' }],
-  ['shin_r', 'RightFoot', 'RightToeBase', 0.06, 'leg', 0.5, { ext: 0.6, fit: 'foot_r' }],
+  [
+    'shin_l',
+    'LeftFoot',
+    'LeftToeBase',
+    0.06,
+    'leg',
+    0.5,
+    { ext: 0.6, fit: 'foot_l' },
+  ],
+  [
+    'shin_r',
+    'RightFoot',
+    'RightToeBase',
+    0.06,
+    'leg',
+    0.5,
+    { ext: 0.6, fit: 'foot_r' },
+  ],
 ];
 const REF = { hipsNeck: 0.6055, shoulders: 0.377, hips: 0.2284 };
 // head sphere center from the Head joint: up along Neck->Head (m, reference body) and back. The player's rig pivots the
@@ -59,7 +123,8 @@ function bonesOf(char) {
     if (!(a in b)) b[a] = get(a);
     if (c && !(c in b)) b[c] = get(c);
   }
-  for (const n of ['LeftArm', 'RightArm', 'LeftUpLeg', 'RightUpLeg']) if (!(n in b)) b[n] = get(n);
+  for (const n of ['LeftArm', 'RightArm', 'LeftUpLeg', 'RightUpLeg'])
+    if (!(n in b)) b[n] = get(n);
   if (!b.Hips || !b.Head) b = null;
   boneCache.set(char, b);
   return b;
@@ -74,7 +139,8 @@ const _l = new THREE.Vector3(),
   _f = new THREE.Vector3(),
   _p = new THREE.Vector3(),
   _q = new THREE.Vector3();
-const clampN = (x, a, b) => (Number.isFinite(x) ? Math.min(b, Math.max(a, x)) : 1);
+const clampN = (x, a, b) =>
+  Number.isFinite(x) ? Math.min(b, Math.max(a, x)) : 1;
 // ---- per-character fit from its own skinned mesh (once, lazily, cached): every limb's radius = 85th percentile of the
 // distance of the vertices skinned mostly to that limb from its bone segment; the torso halves get the body's real depth
 // and width; the head sphere sits on the head vertices' center. Kids, heavy builds, women, hats: all fit what is drawn.
@@ -146,7 +212,10 @@ export function autoFit(char) {
     char.root.updateMatrixWorld(true);
     const pts = {};
     const v = new THREE.Vector3();
-    const total = body.reduce((n, m) => n + m.geometry.attributes.position.count, 0),
+    const total = body.reduce(
+        (n, m) => n + m.geometry.attributes.position.count,
+        0,
+      ),
       stride = Math.max(1, Math.floor(total / 6000));
     for (const m of body) {
       const g = m.geometry,
@@ -173,7 +242,13 @@ export function autoFit(char) {
     const W = (n) => bones[n]?.getWorldPosition(new THREE.Vector3());
     const segDist = (p, a, b) => {
       const ab = _u.subVectors(b, a),
-        t = Math.max(0, Math.min(1, _w.subVectors(p, a).dot(ab) / Math.max(1e-9, ab.lengthSq())));
+        t = Math.max(
+          0,
+          Math.min(
+            1,
+            _w.subVectors(p, a).dot(ab) / Math.max(1e-9, ab.lengthSq()),
+          ),
+        );
       return p.distanceTo(_n.copy(a).addScaledVector(ab, t));
     };
     const radii = {},
@@ -271,7 +346,8 @@ export function limbSegments(char, out = []) {
   // proportions from the live skeleton (includes the character's scale)
   const hp = bones.Hips.getWorldPosition(_p),
     nk = bones.Neck ? bones.Neck.getWorldPosition(_n) : null;
-  const s = fit?.s ?? clampN(nk ? hp.distanceTo(nk) / REF.hipsNeck : 1, 0.55, 1.35);
+  const s =
+    fit?.s ?? clampN(nk ? hp.distanceTo(nk) / REF.hipsNeck : 1, 0.55, 1.35);
   let w = s;
   if (!fit?.w) {
     const la = bones.LeftArm,
@@ -279,22 +355,36 @@ export function limbSegments(char, out = []) {
       lu = bones.LeftUpLeg,
       ru = bones.RightUpLeg;
     const k1 =
-      la && ra ? la.getWorldPosition(_a).distanceTo(ra.getWorldPosition(_b)) / REF.shoulders : s;
+      la && ra
+        ? la.getWorldPosition(_a).distanceTo(ra.getWorldPosition(_b)) /
+          REF.shoulders
+        : s;
     const k2 =
-      lu && ru ? lu.getWorldPosition(_a).distanceTo(ru.getWorldPosition(_b)) / REF.hips : s;
+      lu && ru
+        ? lu.getWorldPosition(_a).distanceTo(ru.getWorldPosition(_b)) / REF.hips
+        : s;
     w = clampN((k1 + k2) / 2, 0.6, 1.6);
   } else w = fit.w;
   // character's left (lateral axis) from the hip joints, else the shoulders
   if (bones.LeftUpLeg && bones.RightUpLeg)
-    _l.subVectors(bones.LeftUpLeg.getWorldPosition(_a), bones.RightUpLeg.getWorldPosition(_b));
+    _l.subVectors(
+      bones.LeftUpLeg.getWorldPosition(_a),
+      bones.RightUpLeg.getWorldPosition(_b),
+    );
   else if (bones.LeftArm && bones.RightArm)
-    _l.subVectors(bones.LeftArm.getWorldPosition(_a), bones.RightArm.getWorldPosition(_b));
+    _l.subVectors(
+      bones.LeftArm.getWorldPosition(_a),
+      bones.RightArm.getWorldPosition(_b),
+    );
   else _l.set(1, 0, 0);
   if (_l.lengthSq() < 1e-8) _l.set(1, 0, 0);
   _l.normalize();
   const shLat =
     bones.LeftArm && bones.RightArm
-      ? _q.subVectors(bones.LeftArm.getWorldPosition(_a), bones.RightArm.getWorldPosition(_b))
+      ? _q.subVectors(
+          bones.LeftArm.getWorldPosition(_a),
+          bones.RightArm.getWorldPosition(_b),
+        )
       : null;
   for (const [key, A, B, r0, zone, mult, o] of LIMBS) {
     const ba = bones[A];
@@ -303,7 +393,8 @@ export function limbSegments(char, out = []) {
     let b;
     const fid = o?.fit || key;
     let r =
-      af?.radii?.[fid] ?? (fit?.radii?.[key] ?? r0) * (o?.tw ? 1 + (w / s - 1) * o.tw : 1) * s;
+      af?.radii?.[fid] ??
+      (fit?.radii?.[key] ?? r0) * (o?.tw ? 1 + (w / s - 1) * o.tw : 1) * s;
     if (key === 'head' && af?.head) r = af.head.r;
     if (B) {
       const bb = bones[B];
@@ -312,7 +403,9 @@ export function limbSegments(char, out = []) {
       if (o?.ext) b.addScaledVector(_u.subVectors(b, a), o.ext);
     } else {
       // head sphere: from the head joint up along neck->head (rig dependent), a touch back
-      const nkp = bones.Neck ? bones.Neck.getWorldPosition(_n) : _n.set(a.x, a.y - 0.1, a.z);
+      const nkp = bones.Neck
+        ? bones.Neck.getWorldPosition(_n)
+        : _n.set(a.x, a.y - 0.1, a.z);
       _u.subVectors(a, nkp);
       if (_u.lengthSq() < 1e-6) _u.set(0, 1, 0);
       _u.normalize();
@@ -340,12 +433,18 @@ export function limbSegments(char, out = []) {
     if (o?.lat) {
       // torso halves: offset along the body's lateral axis (shoulders for the chest, hips for the waist)
       const ax = A === 'Spine2' && shLat ? _w.copy(shLat).normalize() : _l;
-      const d = af?.lat?.[key] !== undefined ? af.lat[key] * Math.sign(o.lat) : o.lat * w;
+      const d =
+        af?.lat?.[key] !== undefined
+          ? af.lat[key] * Math.sign(o.lat)
+          : o.lat * w;
       a.addScaledVector(ax, d);
       b.addScaledVector(ax, d);
       if (af?.fwd?.[key]) {
         // flesh center in front of the spine line
-        _f.crossVectors(_w.copy(ax).normalize(), _u.subVectors(b, a).normalize()).normalize();
+        _f.crossVectors(
+          _w.copy(ax).normalize(),
+          _u.subVectors(b, a).normalize(),
+        ).normalize();
         a.addScaledVector(_f, af.fwd[key]);
         b.addScaledVector(_f, af.fwd[key]);
       }
@@ -385,7 +484,10 @@ export function hitZoneDebug(game, chars) {
   const take = (zone) => {
     let m = pool[used];
     if (!m) {
-      m = { body: new THREE.Mesh(new THREE.CapsuleGeometry(1, 1, 6, 16), mats.head), wire: null };
+      m = {
+        body: new THREE.Mesh(new THREE.CapsuleGeometry(1, 1, 6, 16), mats.head),
+        wire: null,
+      };
       m.wire = new THREE.Mesh(m.body.geometry, wire.head);
       m.body.renderOrder = 999;
       m.wire.renderOrder = 1000;
@@ -522,7 +624,11 @@ export function rayLimbs(o, d, L, targets, pad = 0) {
           zone: sg.zone,
           mult: sg.mult,
           target: tg,
-          point: new THREE.Vector3(o.x + d.x * tAlong, o.y + d.y * tAlong, o.z + d.z * tAlong),
+          point: new THREE.Vector3(
+            o.x + d.x * tAlong,
+            o.y + d.y * tAlong,
+            o.z + d.z * tAlong,
+          ),
         };
       }
     }
@@ -539,7 +645,14 @@ export function segLimbs(p, q, radius, tg) {
     if (pen < 0) continue;
     if (!best || pen > best.pen) {
       const pt = new THREE.Vector3().copy(sg.a).lerp(sg.b, r.t);
-      best = { pen, limb: sg.key, zone: sg.zone, mult: sg.mult, point: pt, target: tg };
+      best = {
+        pen,
+        limb: sg.key,
+        zone: sg.zone,
+        mult: sg.mult,
+        point: pt,
+        target: tg,
+      };
     }
   }
   return best;
@@ -548,18 +661,25 @@ export function segLimbs(p, q, radius, tg) {
 export function hitTargets(game, G, center, radius) {
   const out = [];
   for (const ped of game.peds?.list || []) {
-    if (!ped || ped.dead || ped.state === 'dead' || !ped.char || !ped.pos) continue;
-    if (center && Math.hypot(ped.pos.x - center.x, ped.pos.z - center.z) > radius) continue;
+    if (!ped || ped.dead || ped.state === 'dead' || !ped.char || !ped.pos)
+      continue;
+    if (
+      center &&
+      Math.hypot(ped.pos.x - center.x, ped.pos.z - center.z) > radius
+    )
+      continue;
     out.push({ obj: ped, kind: 'ped', char: ped.char, pos: ped.pos });
   }
   for (const u of G.police?.units || []) {
     if (!u.active || u.dead) continue;
-    if (center && Math.hypot(u.pos.x - center.x, u.pos.z - center.z) > radius) continue;
+    if (center && Math.hypot(u.pos.x - center.x, u.pos.z - center.z) > radius)
+      continue;
     out.push({ obj: u, kind: 'cop', char: u.char, pos: u.pos });
   }
   for (const n of G.extraTargets || []) {
     if (!n.alive || n.dead || !n.char) continue;
-    if (center && Math.hypot(n.pos.x - center.x, n.pos.z - center.z) > radius) continue;
+    if (center && Math.hypot(n.pos.x - center.x, n.pos.z - center.z) > radius)
+      continue;
     out.push({ obj: n, kind: 'npc', char: n.char, pos: n.pos });
   }
   return out;

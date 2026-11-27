@@ -8,8 +8,13 @@
 // person is first used, fingers folded into the hands. Instances pick a clip row range + phase, so hundreds of people
 // animate with zero per-frame CPU skinning. Only people the cast has loaded (src/npc/people/cast.js) are used.
 import * as THREE from 'three';
-import { FRAME_NOISE, RENDER_R2, IGN_R2_GLSL } from '../../render/frameNoise.js';
+import {
+  FRAME_NOISE,
+  RENDER_R2,
+  IGN_R2_GLSL,
+} from '../../render/frameNoise.js';
 import { getPerson, loadedPeople } from './lib.js';
+import { createBlobShadowMaterial } from '../../render/blobShadow.js';
 
 const POSE = {
   stand: 0,
@@ -42,6 +47,11 @@ const POSE = {
   lieFront: 27,
   argue: 28,
   fish: 29,
+  // Nov 20 conversation poses (src/npc/arch/anim.js conversationClips)
+  talk2: 30,
+  listen: 31,
+  laugh: 32,
+  look: 33,
 };
 // baked rows per person: [slot, clip (or base + overlay), frames, end-only]
 const KEEP = [
@@ -70,9 +80,12 @@ const KEEP = [
 ];
 const NB = KEEP.length;
 // crowd people's mesh detail by camera distance: full scan within [0] m, the 5k LOD1 within [1] m, 1.2k LOD2 beyond
-// (the near tier's own switch is 15 / 60 m; '?farlod=0' = LOD2 everywhere, as before Nov 19b)
+// (Nov 20, user: "almost always full quality": 14 / 100 m, was 10 / 45)
+// (the near tier's own switch is 15 / 100 m; '?farlod=0' = LOD2 everywhere, as before Nov 19b)
 const LOD_NEAR =
-  typeof location !== 'undefined' && /[?&]farlod=0\b/.test(location.search) ? [-1, -1] : [10, 45];
+  typeof location !== 'undefined' && /[?&]farlod=0\b/.test(location.search)
+    ? [-1, -1]
+    : [14, 100];
 function bakeList(base) {
   const m = base.meta || {};
   const old = (m.years || 30) > 62,
@@ -86,7 +99,8 @@ function bakeList(base) {
         : fem && C.walk_f
           ? 'walk_f'
           : 'walk';
-  const idle = old && C.idle_old ? 'idle_old' : fem && C.idle_f ? 'idle_f' : 'idle';
+  const idle =
+    old && C.idle_old ? 'idle_old' : fem && C.idle_f ? 'idle_f' : 'idle';
   return [
     ['stand', idle, 28],
     ['walk', walk, 24],
@@ -113,6 +127,10 @@ function bakeList(base) {
     ['sip', 'drink', 16],
     ['argue', [idle, 'argue'], 14],
     ['chair', 'sit', 10],
+    ['talk2', 'talk_b', 20],
+    ['listen', 'listen_nod', 40],
+    ['laugh', 'laugh', 30],
+    ['look', 'look_around', 16],
   ];
 }
 // crowd pose id -> baked slot (+ rate kind: 'loco' follows the cadence, 'idle' plays the clip at its own speed)
@@ -147,6 +165,10 @@ const POSE_SLOT = {
   27: 'lieFront',
   28: 'argue',
   29: 'cross',
+  30: 'talk2',
+  31: 'listen',
+  32: 'laugh',
+  33: 'look',
 };
 const LOCO = new Set(['walk', 'jog', 'run', 'sprint']);
 // src/npc/people.v2.js gaitFor: the cadence it sends assumes this stride (m per cycle at amp 1, 1.75 m tall)
@@ -162,7 +184,8 @@ function* bakePerson(base) {
   const scene = base.scene;
   let mesh = null;
   scene.traverse((o) => {
-    if (o.isSkinnedMesh && /LOD2/.test(o.name) && /_body/.test(o.name)) mesh = o;
+    if (o.isSkinnedMesh && /LOD2/.test(o.name) && /_body/.test(o.name))
+      mesh = o;
   });
   if (!mesh)
     scene.traverse((o) => {
@@ -179,7 +202,9 @@ function* bakePerson(base) {
     const k = KEEP.indexOf(n);
     return k < 0 ? 0 : k;
   });
-  const keptBone = KEEP.map((n) => sk.bones.find((b) => norm(b.name) === n) || null);
+  const keptBone = KEEP.map(
+    (n) => sk.bones.find((b) => norm(b.name) === n) || null,
+  );
   const keptInv = KEEP.map((n, k) => {
     const i = sk.bones.findIndex((b) => norm(b.name) === n);
     return i >= 0 ? sk.boneInverses[i] : new THREE.Matrix4();
@@ -195,7 +220,8 @@ function* bakePerson(base) {
       sw = g0.attributes.skinWeight;
     const fi = new Float32Array(si.count * 4);
     for (let v = 0; v < si.count; v++)
-      for (let c = 0; c < 4; c++) fi[v * 4 + c] = slots[si.getComponent(v, c)] ?? 0;
+      for (let c = 0; c < 4; c++)
+        fi[v * 4 + c] = slots[si.getComponent(v, c)] ?? 0;
     g.setAttribute('fSkinIdx', new THREE.BufferAttribute(fi, 4));
     g.setAttribute('fSkinW', sw);
     g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6);
@@ -210,7 +236,13 @@ function* bakePerson(base) {
     geos[lv] = null;
     let m = null;
     scene.traverse((o) => {
-      if (!m && o.isSkinnedMesh && o.name.includes('LOD' + lv) && /_body/.test(o.name)) m = o;
+      if (
+        !m &&
+        o.isSkinnedMesh &&
+        o.name.includes('LOD' + lv) &&
+        /_body/.test(o.name)
+      )
+        m = o;
     });
     if (!m || !m.bindMatrix.equals(mesh.bindMatrix)) return null;
     const sk2 = m.skeleton;
@@ -219,7 +251,9 @@ function* bakePerson(base) {
       return j >= 0 && sk2.boneInverses[i].equals(sk.boneInverses[j]);
     });
     if (!same) return null;
-    const slots = sk2.bones.map((b) => slotOf[sk.bones.findIndex((x) => x.name === b.name)] ?? 0);
+    const slots = sk2.bones.map(
+      (b) => slotOf[sk.bones.findIndex((x) => x.name === b.name)] ?? 0,
+    );
     geos[lv] = skinGeo(m, slots);
     return geos[lv];
   };
@@ -233,7 +267,11 @@ function* bakePerson(base) {
   }
   const W = NB * 3;
   const data = new Float32Array(W * rows * 4);
-  const saved = sk.bones.map((b) => [b.position.clone(), b.quaternion.clone(), b.scale.clone()]);
+  const saved = sk.bones.map((b) => [
+    b.position.clone(),
+    b.quaternion.clone(),
+    b.scale.clone(),
+  ]);
   const mixer = new THREE.AnimationMixer(scene);
   scene.updateMatrixWorld(true);
   const bind = mesh.bindMatrix;
@@ -274,13 +312,18 @@ function* bakePerson(base) {
     const dur = acts.length ? acts[0].getClip().duration : 1;
     for (let f = 0; f < fr; f++) {
       const t = endOnly ? dur - 0.001 : (f / fr) * dur;
-      for (const a of acts) a.time = a === acts[0] ? t : (t / dur) * a.getClip().duration;
+      for (const a of acts)
+        a.time = a === acts[0] ? t : (t / dur) * a.getClip().duration;
       mixer.update(0);
       scene.updateMatrixWorld(true);
       for (let k = 0; k < NB; k++) {
         const b = keptBone[k];
         // person-root space skin matrix (three's attached bind mode): rootInverse * bone world * boneInverse * bindMatrix
-        if (b) _m2.multiplyMatrices(rootInv, b.matrixWorld).multiply(keptInv[k]).multiply(bind);
+        if (b)
+          _m2
+            .multiplyMatrices(rootInv, b.matrixWorld)
+            .multiply(keptInv[k])
+            .multiply(bind);
         else _m2.copy(bind);
         const e = _m2.elements;
         const o = ((s.row + f) * W + k * 3) * 4;
@@ -314,7 +357,13 @@ function* bakePerson(base) {
     b.scale.copy(saved[i][2]);
   });
   scene.updateMatrixWorld(true);
-  const tex = new THREE.DataTexture(data, W, rows, THREE.RGBAFormat, THREE.FloatType);
+  const tex = new THREE.DataTexture(
+    data,
+    W,
+    rows,
+    THREE.RGBAFormat,
+    THREE.FloatType,
+  );
   tex.minFilter = tex.magFilter = THREE.NearestFilter;
   tex.generateMipmaps = false;
   tex.needsUpdate = true;
@@ -394,26 +443,8 @@ export function createPeopleCrowd(game, opts = {}) {
   // soft contact shadows (shared, global index)
   const sg = new THREE.PlaneGeometry(1, 1);
   sg.rotateX(-Math.PI / 2);
-  const smat = new THREE.MeshBasicMaterial({
-    color: 0x000000,
-    transparent: true,
-    depthWrite: false,
-    polygonOffset: true,
-    polygonOffsetFactor: -2,
-    polygonOffsetUnits: -2,
-    name: 'npcPeopleBlob',
-  });
-  smat.onBeforeCompile = (sh) => {
-    sh.vertexShader =
-      'varying vec2 vBlobUv;\n' +
-      sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vBlobUv = uv;');
-    sh.fragmentShader =
-      'varying vec2 vBlobUv;\n' +
-      sh.fragmentShader.replace(
-        '#include <color_fragment>',
-        '#include <color_fragment>\n float bd = length(vBlobUv - 0.5) * 2.0; diffuseColor.a = 0.34 * (1.0 - smoothstep(0.25, 1.0, bd));',
-      );
-  };
+  // sun-cast capsule shadow (src/render/blobShadow.js; ?sunblob=0 = the round blob)
+  const smat = createBlobShadowMaterial(game, { name: 'npcPeopleBlob' });
   const blobs = new THREE.InstancedMesh(sg, smat, MAX);
   blobs.name = 'npc-people-crowd-blobs';
   blobs.frustumCulled = false;
@@ -472,7 +503,10 @@ export function createPeopleCrowd(game, opts = {}) {
       sh.vertexShader = sh.vertexShader
         .replace('#include <common>', '#include <common>\n' + VERT_PARS)
         .replace('#include <beginnormal_vertex>', VERT_SKIN)
-        .replace('#include <begin_vertex>', 'vec3 transformed = (fS * vec4(position, 1.0)).xyz;');
+        .replace(
+          '#include <begin_vertex>',
+          'vec3 transformed = (fS * vec4(position, 1.0)).xyz;',
+        );
       sh.fragmentShader = sh.fragmentShader
         .replace('#include <common>', '#include <common>\n' + FRAG_PARS)
         .replace(
@@ -492,14 +526,29 @@ export function createPeopleCrowd(game, opts = {}) {
     if (!bk || !base) return null;
     const geo = lv === 2 ? bk.geo : bk.geoFor(lv);
     if (!geo) return null;
-    B = { pid, lv, bk, base, geo, n: 0, cap: 0, idx: [], mesh: null, aAnim: null, aFade: null };
+    B = {
+      pid,
+      lv,
+      bk,
+      base,
+      geo,
+      n: 0,
+      cap: 0,
+      idx: [],
+      mesh: null,
+      aAnim: null,
+      aFade: null,
+    };
     grow(B, 8);
     buckets.set(key, B);
     return B;
   }
   function grow(B, cap) {
     const g = B.geo.clone(); // shares the vertex buffers, own instance attributes
-    const aAnim = new THREE.InstancedBufferAttribute(new Float32Array(cap * 4), 4);
+    const aAnim = new THREE.InstancedBufferAttribute(
+      new Float32Array(cap * 4),
+      4,
+    );
     aAnim.setUsage(THREE.DynamicDrawUsage);
     const aFade = new THREE.InstancedBufferAttribute(new Float32Array(cap), 1);
     aFade.setUsage(THREE.DynamicDrawUsage);
@@ -548,7 +597,8 @@ export function createPeopleCrowd(game, opts = {}) {
       const j = B.idx[last];
       B.mesh.getMatrixAt(last, _mx);
       B.mesh.setMatrixAt(li, _mx);
-      for (let c = 0; c < 4; c++) B.aAnim.array[li * 4 + c] = B.aAnim.array[last * 4 + c];
+      for (let c = 0; c < 4; c++)
+        B.aAnim.array[li * 4 + c] = B.aAnim.array[last * 4 + c];
       B.aFade.array[li] = B.aFade.array[last];
       B.idx[li] = j;
       inst[j].li = li;
@@ -637,7 +687,8 @@ export function createPeopleCrowd(game, opts = {}) {
       rate = (I.cad * I.k) / (Math.PI * 2);
       off = I.off / (Math.PI * 2);
     } else {
-      rate = (1 / Math.max(0.2, bk.durOf[slot] || 1)) * (slot === 'dance' ? 1 : 1);
+      rate =
+        (1 / Math.max(0.2, bk.durOf[slot] || 1)) * (slot === 'dance' ? 1 : 1);
       off = I.seed;
     }
     const o = I.li * 4;
@@ -660,7 +711,10 @@ export function createPeopleCrowd(game, opts = {}) {
   }
   function pickLoaded(L) {
     const all = loadedPeople().filter(
-      (b) => !(b.meta?.places || []).some((x) => x === 'police' || x === 'police_swat'),
+      (b) =>
+        !(b.meta?.places || []).some(
+          (x) => x === 'police' || x === 'police_swat',
+        ),
     );
     if (!all.length) return null;
     const g = L?.gender;
@@ -747,6 +801,17 @@ export function createPeopleCrowd(game, opts = {}) {
       I.off = (cur % 6283.185307) - t * cadence * I.k;
       writeAnim(i);
     },
+    /** audit (tools/v2/npcs/npc-nov20.mjs): ground speed of the planted foot implied by the cycle, m/s (0 = not walking) */
+    footSpeed(i) {
+      const I = inst[i];
+      const bk = I?.B?.bk;
+      if (!bk) return 0;
+      let slot = POSE_SLOT[I.pose] || 'stand';
+      if (I.pose === POSE.run && I.amp < 0.9) slot = 'jog';
+      const st = bk.strideOf[slot];
+      if (!LOCO.has(slot) || !st) return 0;
+      return ((I.cad * I.k) / (Math.PI * 2)) * st * (I.h / (bk.height || 1.75));
+    },
     setTransform(i, x, y, z, heading, height, blobScale = 1) {
       const I = inst[i];
       if (!I) return;
@@ -772,13 +837,18 @@ export function createPeopleCrowd(game, opts = {}) {
       _mx.compose(
         _p.set(x, y + 0.03, z),
         _q,
-        _s.set(0.95 * blobScale, 1, 0.95 * blobScale * (blobScale > 1.2 ? 1.6 : 1)),
+        _s.set(
+          0.95 * blobScale,
+          1,
+          0.95 * blobScale * (blobScale > 1.2 ? 1.6 : 1),
+        ),
       );
       blobs.setMatrixAt(i, _mx);
       blobs.instanceMatrix.needsUpdate = true;
     },
     update(dt) {
       uTime.value += dt;
+      smat.userData.updateSun?.();
       bakeBudget = 0;
       // standing people do not call setTransform: re-check a slice of them against the moving camera every frame
       for (let k = 0; k < 40 && high > 0; k++) {
@@ -806,7 +876,8 @@ export function createPeopleCrowd(game, opts = {}) {
     },
     get tris() {
       let n = 0;
-      for (const B of buckets.values()) n += (B.geo.index ? B.geo.index.count / 3 : 0) * B.n;
+      for (const B of buckets.values())
+        n += (B.geo.index ? B.geo.index.count / 3 : 0) * B.n;
       return n;
     },
     stats() {
@@ -816,7 +887,9 @@ export function createPeopleCrowd(game, opts = {}) {
         inst: high - free.length,
         shown: [...buckets.values()].reduce((s, B) => s + B.n, 0),
         lods: [0, 1, 2].map((lv) =>
-          [...buckets.values()].filter((B) => B.lv === lv).reduce((s, B) => s + B.n, 0),
+          [...buckets.values()]
+            .filter((B) => B.lv === lv)
+            .reduce((s, B) => s + B.n, 0),
         ),
       };
     },

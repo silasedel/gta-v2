@@ -81,7 +81,15 @@ function triIndex(list) {
         l = Math.sqrt(nx * nx + ny * ny + nz * nz);
       if (!(l > 1e-9)) continue;
       const k = T.length;
-      T.push({ name, tag: b.t[t] || '?', i, P, ny: ny / l, nx: nx / l, nz: nz / l });
+      T.push({
+        name,
+        tag: b.t[t] || '?',
+        i,
+        P,
+        ny: ny / l,
+        nx: nx / l,
+        nz: nz / l,
+      });
       if (Math.abs(ny / l) < 0.35) continue; // walls are indexed separately by the caller
       const x0 = Math.floor(Math.min(ax, bx, cx) / CELL),
         x1 = Math.floor(Math.max(ax, bx, cx) / CELL),
@@ -122,7 +130,11 @@ function triIndex(list) {
       const y = w0 * P[i + 1] + w1 * P[i + 4] + w2 * P[i + 7];
       let dup = false;
       for (const o of out)
-        if (o.tag === tr.tag && o.name === tr.name && Math.abs(o.y - y) < 1e-4) {
+        if (
+          o.tag === tr.tag &&
+          o.name === tr.name &&
+          Math.abs(o.y - y) < 1e-4
+        ) {
           dup = true;
           break;
         } // the same surface counted once (both triangles of an edge)
@@ -148,10 +160,13 @@ export async function auditTile(game, tx, tz, opts = {}) {
       }
     };
   const claims = city.groundClaims;
-  const claimed = (x, z) => !!(claims && claims.list && claims.list.length && claims.at(x, z, 0.5));
+  const claimed = (x, z) =>
+    !!(claims && claims.list && claims.list.length && claims.at(x, z, 0.5));
   const opaque = triIndex(OPAQUE.filter((k) => B[k]).map((k) => [k, B[k]]));
   const paint = triIndex(PAINT.filter((k) => B[k]).map((k) => [k, B[k]]));
-  const terr = S.terrain ? triIndex([['terrain', { p: S.terrain, t: [] }]]) : null;
+  const terr = S.terrain
+    ? triIndex([['terrain', { p: S.terrain, t: [] }]])
+    : null;
   const H = [],
     H2 = [],
     H3 = [];
@@ -176,7 +191,8 @@ export async function auditTile(game, tx, tz, opts = {}) {
   const X0 = tx * 200,
     Z0 = tz * 200,
     inTile = (x, z) => x >= X0 && x < X0 + 200 && z >= Z0 && z < Z0 + 200;
-  const add = (cls, x, z, d) => out.push({ cls, x: r2(x), z: r2(z), tile: tx + ',' + tz, ...d });
+  const add = (cls, x, z, d) =>
+    out.push({ cls, x: r2(x), z: r2(z), tile: tx + ',' + tz, ...d });
   // junction outlines / discs whose node lies in a neighbor tile (that tile draws them): exact polygons from city.junctionOf
   const JN = [];
   for (const n of G.nodes) {
@@ -209,7 +225,8 @@ export async function auditTile(game, tx, tz, opts = {}) {
             za = P[a][1],
             xb = P[b][0],
             zb = P[b][1];
-          if (za > z !== zb > z && x < ((xb - xa) * (z - za)) / (zb - za) + xa) ins = !ins;
+          if (za > z !== zb > z && x < ((xb - xa) * (z - za)) / (zb - za) + xa)
+            ins = !ins;
         }
         if (ins) return true;
       } else if ((x - j.x) ** 2 + (z - j.z) ** 2 < j.R * j.R) return true;
@@ -229,7 +246,8 @@ export async function auditTile(game, tx, tz, opts = {}) {
       ownEnds = [];
       for (const p of [P[0], P[P.length - 1]])
         for (const j of JN)
-          if (j.P && Math.abs(j.x - p[0]) < 0.5 && Math.abs(j.z - p[1]) < 0.5) ownEnds.push(p);
+          if (j.P && Math.abs(j.x - p[0]) < 0.5 && Math.abs(j.z - p[1]) < 0.5)
+            ownEnds.push(p);
       if (!ownEnds.length) continue;
     }
     const offs = [0, -hw * 0.5, hw * 0.5, -(hw - 0.2), hw - 0.2];
@@ -250,7 +268,10 @@ export async function auditTile(game, tx, tz, opts = {}) {
           cz = az + dz * s,
           sa = acc + s;
         if (!inTile(cx, cz)) continue;
-        if (ownEnds && !ownEnds.some((p) => (p[0] - cx) ** 2 + (p[1] - cz) ** 2 < 30 * 30))
+        if (
+          ownEnds &&
+          !ownEnds.some((p) => (p[0] - cx) ** 2 + (p[1] - cz) ** 2 < 30 * 30)
+        )
           continue;
         if (isW(cx, cz) || claimed(cx, cz)) {
           prevY = null;
@@ -283,7 +304,11 @@ export async function auditTile(game, tx, tz, opts = {}) {
           if (top === null) continue; // a junction outline drawn by the neighbor tile (the node lies there) covers it
           const ty = terrY(x, z);
           if (ty !== null && ty > top - 0.004)
-            add('terrainOver', x, z, { edge: r.edgeId, dy: r2(ty - top), on: topN });
+            add('terrainOver', x, z, {
+              edge: r.edgeId,
+              dy: r2(ty - top),
+              on: topN,
+            });
           // coplanar opaque layers from different pieces
           for (let a = 0; a < H.length; a++)
             for (let b = a + 1; b < H.length; b++) {
@@ -300,7 +325,11 @@ export async function auditTile(game, tx, tz, opts = {}) {
               break;
             }
           if (oi === 0) {
-            if (prevY !== null && sa - prevS <= 0.51 && Math.abs(top - prevY) > 0.02)
+            if (
+              prevY !== null &&
+              sa - prevS <= 0.51 &&
+              Math.abs(top - prevY) > 0.02
+            )
               add('step', x, z, { edge: r.edgeId, dy: r2(top - prevY) });
             prevY = top;
             prevS = sa;
@@ -311,8 +340,16 @@ export async function auditTile(game, tx, tz, opts = {}) {
             for (let b = a + 1; b < H2.length; b++) {
               const p = H2[a],
                 q = H2[b];
-              if (p.name !== q.name || Math.abs(p.y - q.y) > 0.002 || p.tag === q.tag) continue;
-              add('markOverlap', x, z, { a: p.name + ':' + p.tag, b: q.name + ':' + q.tag });
+              if (
+                p.name !== q.name ||
+                Math.abs(p.y - q.y) > 0.002 ||
+                p.tag === q.tag
+              )
+                continue;
+              add('markOverlap', x, z, {
+                a: p.name + ':' + p.tag,
+                b: q.name + ':' + q.tag,
+              });
               a = H2.length;
               break;
             }
@@ -332,16 +369,32 @@ export async function auditTile(game, tx, tz, opts = {}) {
             const ty = terrY(ox, oz);
             if (ty === null) continue;
             const lip = re.y - Math.max(ty, po ? po.y : -9);
-            if (lip > 0.1) add('hardEdge', ox, oz, { edge: r.edgeId, lip: r2(lip), kind: r.kind });
+            if (lip > 0.1)
+              add('hardEdge', ox, oz, {
+                edge: r.edgeId,
+                lip: r2(lip),
+                kind: r.kind,
+              });
             else if (ty > re.y + 0.02)
-              add('hardEdge', ox, oz, { edge: r.edgeId, lip: r2(lip), buried: 1, kind: r.kind });
+              add('hardEdge', ox, oz, {
+                edge: r.edgeId,
+                lip: r2(lip),
+                buried: 1,
+                kind: r.kind,
+              });
           }
       }
       acc += L;
     }
   }
   // ---- curb / slab faces: foot over the ground in front of it, or a box edge on open ground
-  for (const name of ['sidewalk', 'promenade', 'panels', 'asphalt', 'junction']) {
+  for (const name of [
+    'sidewalk',
+    'promenade',
+    'panels',
+    'asphalt',
+    'junction',
+  ]) {
     const b = B[name];
     if (!b) continue;
     const P = b.p,
@@ -402,7 +455,11 @@ export async function auditTile(game, tx, tz, opts = {}) {
       }
       continue;
     }
-    const nc = { ...f, n: 1, ex: [f.a ? f.a + '|' + f.b : f.what || f.edge || f.src || f.on] };
+    const nc = {
+      ...f,
+      n: 1,
+      ex: [f.a ? f.a + '|' + f.b : f.what || f.edge || f.src || f.on],
+    };
     cg.set(key, nc);
     C.push(nc);
   }

@@ -16,7 +16,9 @@ export function formatDistance(m) {
     const v =
       mi >= 10
         ? String(Math.round(mi))
-        : (Math.round(mi * 10) / 10).toFixed(1).replace(/\.0$/, mi >= 0.95 ? '' : '.0');
+        : (Math.round(mi * 10) / 10)
+            .toFixed(1)
+            .replace(/\.0$/, mi >= 0.95 ? '' : '.0');
     const n = parseFloat(v);
     const tenths = {
       0.2: 'two tenths of a mile',
@@ -91,7 +93,10 @@ export function shortName(name) {
 export function roadLabel(name) {
   if (!name) return name;
   return String(name)
-    .replace(/^(I|US|SR|FL|CR)[ -]?(\d+[A-Z]?)\b/, (m, p, n) => `${p === 'FL' ? 'SR' : p}-${n}`)
+    .replace(
+      /^(I|US|SR|FL|CR)[ -]?(\d+[A-Z]?)\b/,
+      (m, p, n) => `${p === 'FL' ? 'SR' : p}-${n}`,
+    )
     .split(';')[0]
     .trim();
 }
@@ -103,11 +108,23 @@ const sameLabel = (a, b) => {
   return false;
 };
 const isHighwayRef = (s) => /^(I|US|SR|FL|CR)[ -]?\d+/.test(s || '');
-const CARD = ['south', 'southeast', 'east', 'northeast', 'north', 'northwest', 'west', 'southwest'];
+const CARD = [
+  'south',
+  'southeast',
+  'east',
+  'northeast',
+  'north',
+  'northwest',
+  'west',
+  'southwest',
+];
 /** compass word for a heading (heading 0 faces +Z = south, +X is east) */
 export function cardinal(heading, four = false) {
   const a = ((heading % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-  if (four) return ['south', 'east', 'north', 'west'][Math.round(a / (Math.PI / 2)) % 4];
+  if (four)
+    return ['south', 'east', 'north', 'west'][
+      Math.round(a / (Math.PI / 2)) % 4
+    ];
   return CARD[Math.round(a / (Math.PI / 4)) % 8];
 }
 const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
@@ -128,7 +145,8 @@ const MOD = [
 ];
 
 function transitionType(G, a, b) {
-  for (let t = G.tStart[a]; t < G.tStart[a + 1]; t++) if (G.tTo[t] === b) return G.tType[t];
+  for (let t = G.tStart[a]; t < G.tStart[a + 1]; t++)
+    if (G.tTo[t] === b) return G.tType[t];
   return -1;
 }
 
@@ -183,8 +201,10 @@ export function buildManeuvers(G, raw, opts = {}) {
   const isLink = (a) => (aFlags[a] & AF.LINK) !== 0,
     isRb = (a) => (aFlags[a] & AF.ROUNDABOUT) !== 0;
   const isHwy = (a) => aKind[a] === K.motorway || aKind[a] === K.trunk;
-  const isFreewayLink = (a) => aKind[a] === K.motorway_link || aKind[a] === K.trunk_link;
-  const destOf = (a) => str(G, aDir[a] > 0 ? eDestF[aEdge[a]] : eDestB[aEdge[a]]);
+  const isFreewayLink = (a) =>
+    aKind[a] === K.motorway_link || aKind[a] === K.trunk_link;
+  const destOf = (a) =>
+    str(G, aDir[a] > 0 ? eDestF[aEdge[a]] : eDestB[aEdge[a]]);
   // name to show for the road entered at arc index i: its own, or the next named road reached without a decision
   const nameAhead = (i, maxM = 260, skipLinks = false) => {
     let d = 0;
@@ -200,7 +220,11 @@ export function buildManeuvers(G, raw, opts = {}) {
   };
   // direction word for freeways: "I-95 North"
   const withDirection = (label, i) => {
-    if (!label || !isHighwayRef(label) || /\b(North|South|East|West)\b/i.test(label))
+    if (
+      !label ||
+      !isHighwayRef(label) ||
+      /\b(North|South|East|West)\b/i.test(label)
+    )
       return roadLabel(label);
     let j = i;
     while (j < n - 1 && labelOf(arcs[j]) !== label && j - i < 6) j++;
@@ -352,11 +376,13 @@ export function buildManeuvers(G, raw, opts = {}) {
       if (ca < ang - 0.08) altLeft = true;
       else if (ca > ang + 0.08) altRight = true;
       if (la && sameLabel(labelOf(c), la)) altSameName = true;
-      if (Math.abs(ca - ang) < 0.75 && Math.abs(ca) < 0.9) altNearParallel = true;
+      if (Math.abs(ca - ang) < 0.75 && Math.abs(ca) < 0.9)
+        altNearParallel = true;
       if (isHwy(c)) altHwy = true;
       if (!isLink(c)) altLinkOnly = false;
     }
-    const forkSide = altLeft && !altRight ? 1 : altRight && !altLeft ? -1 : side; // we are the right branch if every alternative is to our left
+    const forkSide =
+      altLeft && !altRight ? 1 : altRight && !altLeft ? -1 : side; // we are the right branch if every alternative is to our left
 
     // ---- freeway exits, ramps, merges, forks ----
     if (isLink(b) && !isLink(a)) {
@@ -404,7 +430,14 @@ export function buildManeuvers(G, raw, opts = {}) {
         push({
           ...base,
           type: 'ramp',
-          modifier: MOD[geom === TG.STRAIGHT ? (s < 0 ? TG.SLIGHT_LEFT : TG.SLIGHT_RIGHT) : geom],
+          modifier:
+            MOD[
+              geom === TG.STRAIGHT
+                ? s < 0
+                  ? TG.SLIGHT_LEFT
+                  : TG.SLIGHT_RIGHT
+                : geom
+            ],
           name: target || null,
           text: `${how}${target ? ` to ${target}` : ''}`,
           short: target ? shortName(target) : 'Ramp',
@@ -434,7 +467,10 @@ export function buildManeuvers(G, raw, opts = {}) {
       const nm = nameAhead(endIdx, 160);
       const s = g2 === TG.STRAIGHT ? 0 : SIDE_OF_GEOM[g2];
       for (let q = j; q < endIdx; q++) junctionSide[q] = s || side;
-      if (g2 !== TG.STRAIGHT || (nm && !sameLabel(nm.name, la) && alts.length)) {
+      if (
+        g2 !== TG.STRAIGHT ||
+        (nm && !sameLabel(nm.name, la) && alts.length)
+      ) {
         const target = nm ? roadLabel(nm.name) : null;
         push({
           ...base,
@@ -447,7 +483,12 @@ export function buildManeuvers(G, raw, opts = {}) {
               ? `Continue onto ${target}`
               : `${turnPhrase(g2)}${target ? (sameLabel(nm.name, la) ? ` to stay on ${target}` : ` onto ${target}`) : ''}`,
           short: target ? shortName(nm.name) : cap(MOD[g2]),
-          lanes: laneHint(a, s < 0 ? 'left' : s > 0 ? 'right' : 'through', b, alts),
+          lanes: laneHint(
+            a,
+            s < 0 ? 'left' : s > 0 ? 'right' : 'through',
+            b,
+            alts,
+          ),
           side: s,
         });
       }
@@ -488,7 +529,12 @@ export function buildManeuvers(G, raw, opts = {}) {
             ? `Continue onto ${nm}`
             : `${turnPhrase(g2)}${nm ? ` onto ${nm}` : ''}`,
         short: nm ? shortName(lb) : cap(MOD[g2]),
-        lanes: laneHint(a, side < 0 ? 'left' : side > 0 ? 'right' : 'through', b, alts),
+        lanes: laneHint(
+          a,
+          side < 0 ? 'left' : side > 0 ? 'right' : 'through',
+          b,
+          alts,
+        ),
         side,
       });
       continue;
@@ -537,11 +583,20 @@ export function buildManeuvers(G, raw, opts = {}) {
     }
 
     // ---- ordinary streets ----
-    if (!alts.length && !(geom >= TG.RIGHT && geom !== TG.SLIGHT_LEFT && lb && !sameRoad)) continue; // the road just bends or changes name
+    if (
+      !alts.length &&
+      !(geom >= TG.RIGHT && geom !== TG.SLIGHT_LEFT && lb && !sameRoad)
+    )
+      continue; // the road just bends or changes name
     if (geom === TG.STRAIGHT) {
       if (sameRoad || !lb) continue;
       // going straight where the named road we were on turns away, or where two branches split
-      if (altNearParallel && aFlags[a] & AF.ONEWAY && !altSameName && Math.abs(ang) > 0.1) {
+      if (
+        altNearParallel &&
+        aFlags[a] & AF.ONEWAY &&
+        !altSameName &&
+        Math.abs(ang) > 0.1
+      ) {
         const s = forkSide || 1;
         junctionSide[j] = s;
         push({
@@ -569,7 +624,11 @@ export function buildManeuvers(G, raw, opts = {}) {
       continue;
     }
     // a gentle bend with a side street is not a turn; a real choice between two similar branches is a fork
-    if ((geom === TG.SLIGHT_LEFT || geom === TG.SLIGHT_RIGHT) && sameRoad && !altStraighter)
+    if (
+      (geom === TG.SLIGHT_LEFT || geom === TG.SLIGHT_RIGHT) &&
+      sameRoad &&
+      !altStraighter
+    )
       continue;
     const s = SIDE_OF_GEOM[geom];
     junctionSide[j] = s;
@@ -577,7 +636,8 @@ export function buildManeuvers(G, raw, opts = {}) {
     const target = nmB ? roadLabel(nmB.name) : null;
     const kindWord = !target ? KIND_INFO[aKind[b]].label : null;
     let text;
-    if (target && la && target === roadLabel(la)) text = `${turnPhrase(geom)} to stay on ${target}`;
+    if (target && la && target === roadLabel(la))
+      text = `${turnPhrase(geom)} to stay on ${target}`;
     else
       text = `${turnPhrase(geom)}${target ? ` onto ${target}` : kindWord && KIND_INFO[aKind[b]].rank >= 7 ? ` onto ${kindWord}` : ''}`;
     push({
@@ -632,7 +692,9 @@ export function buildManeuvers(G, raw, opts = {}) {
       x: sx ?? nx[aTo[a]],
       z: sz ?? nz[aTo[a]],
       name: label,
-      text: label ? `Arrive at ${label}${sideTxt}` : `Your destination is${sideTxt || ' ahead'}`,
+      text: label
+        ? `Arrive at ${label}${sideTxt}`
+        : `Your destination is${sideTxt || ' ahead'}`,
       short: label || 'Destination',
       lanes: null,
       side: s,
@@ -653,12 +715,10 @@ export function buildManeuvers(G, raw, opts = {}) {
       tl = str(G, aDir[a] > 0 ? eTurnF[k] : eTurnB[k]);
     const wantSide = /left/.test(want) ? -1 : /right/.test(want) ? 1 : 0;
     if (tl) {
-      const lanes = tl
-        .split('|')
-        .map((s) => ({
-          arrows: (s || 'through').split(';').map((x) => x.trim() || 'through'),
-          active: false,
-        }));
+      const lanes = tl.split('|').map((s) => ({
+        arrows: (s || 'through').split(';').map((x) => x.trim() || 'through'),
+        active: false,
+      }));
       const match = (arr) =>
         arr.some((x) =>
           wantSide < 0
@@ -694,24 +754,38 @@ export function buildManeuvers(G, raw, opts = {}) {
     );
     for (let i = 0; i < nl; i++) {
       const arrows = [];
-      if (i === 0 && hasL) arrows.push(want === 'slight_left' ? 'slight_left' : 'left');
+      if (i === 0 && hasL)
+        arrows.push(want === 'slight_left' ? 'slight_left' : 'left');
       if (
         hasS &&
         !(i === 0 && hasL && nl >= 3 && !/slight/.test(want)) &&
         !(i === nl - 1 && hasR && nl >= 3 && !/slight/.test(want))
       )
         arrows.push('through');
-      if (i === nl - 1 && hasR) arrows.push(want === 'slight_right' ? 'slight_right' : 'right');
+      if (i === nl - 1 && hasR)
+        arrows.push(want === 'slight_right' ? 'slight_right' : 'right');
       if (!arrows.length)
         arrows.push(
-          wantSide < 0 && i < take ? 'left' : wantSide > 0 && i >= nl - take ? 'right' : 'through',
+          wantSide < 0 && i < take
+            ? 'left'
+            : wantSide > 0 && i >= nl - take
+              ? 'right'
+              : 'through',
         );
       if (wantSide < 0 && i < take && !arrows.some((x) => /left/.test(x)))
         arrows.unshift(want === 'slight_left' ? 'slight_left' : 'left');
-      if (wantSide > 0 && i >= nl - take && !arrows.some((x) => /right/.test(x)))
+      if (
+        wantSide > 0 &&
+        i >= nl - take &&
+        !arrows.some((x) => /right/.test(x))
+      )
         arrows.push(want === 'slight_right' ? 'slight_right' : 'right');
       const active =
-        wantSide < 0 ? i < take : wantSide > 0 ? i >= nl - take : arrows.includes('through');
+        wantSide < 0
+          ? i < take
+          : wantSide > 0
+            ? i >= nl - take
+            : arrows.includes('through');
       lanes.push({ arrows, active });
     }
     return lanes;
@@ -753,7 +827,8 @@ export function phrase(m, dist, opts = {}) {
         ? `You have arrived at ${m.name}`
         : 'You have arrived';
   }
-  if (dist === null || dist === undefined || dist < (opts.nowBelow ?? 25)) return m.text;
+  if (dist === null || dist === undefined || dist < (opts.nowBelow ?? 25))
+    return m.text;
   return `In ${formatDistance(dist).text}, ${lower(m.text)}`;
 }
 /** Same for the spoken prompt (full words, no abbreviations). */

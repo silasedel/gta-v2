@@ -13,20 +13,28 @@ for (let i = 0; i < a.length; i++)
   }
 const url = `http://127.0.0.1:5200/src/vehicles/boats/sim.html?impl=${o.impl || 'v2'}${o.query ? '&' + o.query : ''}`;
 let bad = false;
-await withBrowser({ width: 960, height: 540, maxSeconds: +(o.max || 235) }, async (b) => {
-  await b.goto(url);
-  await b.waitFor('window.ready', 90);
-  const v = await b.eval(`JSON.stringify(${o.expr || 'window.steerTable()'})`, 220000);
-  if (o.out) {
-    fs.mkdirSync(path.dirname(o.out), { recursive: true });
-    fs.writeFileSync(o.out, JSON.stringify(JSON.parse(v), null, 1));
-    console.log('WROTE', o.out);
-  } else console.log(v);
-  if (o.shot) await b.screenshot(o.shot);
-  const errs = b.errors.filter((e) => !/favicon/.test(e));
-  if (errs.length) {
-    console.log('CONSOLE ERRORS:\n' + [...new Set(errs)].slice(0, 20).join('\n'));
-    bad = true;
-  }
-});
+await withBrowser(
+  { width: 960, height: 540, maxSeconds: +(o.max || 235) },
+  async (b) => {
+    await b.goto(url);
+    await b.waitFor('window.ready', 90);
+    const v = await b.eval(
+      `JSON.stringify(${o.expr || 'window.steerTable()'})`,
+      220000,
+    );
+    if (o.out) {
+      fs.mkdirSync(path.dirname(o.out), { recursive: true });
+      fs.writeFileSync(o.out, JSON.stringify(JSON.parse(v), null, 1));
+      console.log('WROTE', o.out);
+    } else console.log(v);
+    if (o.shot) await b.screenshot(o.shot);
+    const errs = b.errors.filter((e) => !/favicon/.test(e));
+    if (errs.length) {
+      console.log(
+        'CONSOLE ERRORS:\n' + [...new Set(errs)].slice(0, 20).join('\n'),
+      );
+      bad = true;
+    }
+  },
+);
 process.exit(bad ? 1 : 0);

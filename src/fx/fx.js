@@ -15,10 +15,22 @@ function makePointsSystem(max, additive) {
   const col = new Float32Array(max * 4);
   const size = new Float32Array(max);
   const kind = new Float32Array(max);
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage));
-  geo.setAttribute('pcolor', new THREE.BufferAttribute(col, 4).setUsage(THREE.DynamicDrawUsage));
-  geo.setAttribute('psize', new THREE.BufferAttribute(size, 1).setUsage(THREE.DynamicDrawUsage));
-  geo.setAttribute('pkind', new THREE.BufferAttribute(kind, 1).setUsage(THREE.DynamicDrawUsage));
+  geo.setAttribute(
+    'position',
+    new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage),
+  );
+  geo.setAttribute(
+    'pcolor',
+    new THREE.BufferAttribute(col, 4).setUsage(THREE.DynamicDrawUsage),
+  );
+  geo.setAttribute(
+    'psize',
+    new THREE.BufferAttribute(size, 1).setUsage(THREE.DynamicDrawUsage),
+  );
+  geo.setAttribute(
+    'pkind',
+    new THREE.BufferAttribute(kind, 1).setUsage(THREE.DynamicDrawUsage),
+  );
   geo.setDrawRange(0, 0);
   const mat = new THREE.ShaderMaterial({
     uniforms: {
@@ -106,7 +118,26 @@ function makePointsSystem(max, additive) {
   return S;
 }
 
-function emit(S, x, y, z, vx, vy, vz, life, s0, s1, r, g, b, a, kind, grav, drag, floorY = -1e9) {
+function emit(
+  S,
+  x,
+  y,
+  z,
+  vx,
+  vy,
+  vz,
+  life,
+  s0,
+  s1,
+  r,
+  g,
+  b,
+  a,
+  kind,
+  grav,
+  drag,
+  floorY = -1e9,
+) {
   let i;
   if (S.n < S.max) i = S.n++;
   else {
@@ -216,7 +247,9 @@ function makeRings(max) {
   const geo = new THREE.PlaneGeometry(2, 2);
   geo.rotateX(-Math.PI / 2);
   const data = new Float32Array(max * 4); // age01, alpha, kind, seed
-  const attr = new THREE.InstancedBufferAttribute(data, 4).setUsage(THREE.DynamicDrawUsage);
+  const attr = new THREE.InstancedBufferAttribute(data, 4).setUsage(
+    THREE.DynamicDrawUsage,
+  );
   geo.setAttribute('rdata', attr);
   const mat = new THREE.ShaderMaterial({
     uniforms: { uLight: { value: new THREE.Color(1, 1, 1) } },
@@ -274,7 +307,9 @@ function makeRings(max) {
 function makeDecals(max) {
   const geo = new THREE.PlaneGeometry(1, 1);
   const fade = new Float32Array(max);
-  const attr = new THREE.InstancedBufferAttribute(fade, 1).setUsage(THREE.DynamicDrawUsage);
+  const attr = new THREE.InstancedBufferAttribute(fade, 1).setUsage(
+    THREE.DynamicDrawUsage,
+  );
   geo.setAttribute('dfade', attr);
   const mat = new THREE.ShaderMaterial({
     vertexShader: /* glsl */ `
@@ -303,12 +338,22 @@ function makeDecals(max) {
   mesh.renderOrder = 8;
   mesh.name = 'fx-decals';
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-  return { mesh, fade, attr, max, next: 0, used: 0, age: new Float32Array(max) };
+  return {
+    mesh,
+    fade,
+    attr,
+    max,
+    next: 0,
+    used: 0,
+    age: new Float32Array(max),
+  };
 }
 
 // wet-sand band along the shoreline (sand profile matches city.js: flat 0.02 to x=505, then slopes into the sea)
 function sandY(x) {
-  return x > 505 ? -Math.min(2.5, (x - 505) / 24) - Math.max(0, (x - 565) * 0.03) : 0.02;
+  return x > 505
+    ? -Math.min(2.5, (x - 505) / 24) - Math.max(0, (x - 565) * 0.03)
+    : 0.02;
 }
 function makeWetSand(seaX) {
   const X0 = 494,
@@ -348,7 +393,10 @@ function makeWetSand(seaX) {
         '#include <begin_vertex>\nvWet = wet;\nvWP = ( modelMatrix * vec4( position, 1.0 ) ).xyz;',
       );
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying float vWet;\nvarying vec3 vWP;')
+      .replace(
+        '#include <common>',
+        '#include <common>\nvarying float vWet;\nvarying vec3 vWP;',
+      )
       .replace(
         '#include <alphamap_fragment>',
         '#include <alphamap_fragment>\n{ float wob = sin( vWP.z * 0.11 ) * 0.5 + sin( vWP.z * 0.37 + 1.3 ) * 0.25; diffuseColor.a *= clamp( vWet * 1.15 + wob * 0.08, 0.0, 1.0 ) * 0.62; }',
@@ -368,7 +416,8 @@ export function createFX(game, env) {
   const R = makeRings(MAX_RINGS);
   const D = makeDecals(MAX_DECALS);
   scene.add(A.pts, B.pts, R.mesh, D.mesh);
-  const inWater = (x, z) => (game.city?.isWater ? !!game.city.isWater(x, z) : false);
+  const inWater = (x, z) =>
+    game.city?.isWater ? !!game.city.isWater(x, z) : false;
   WIND = game.wind || null;
   const seaLevel = () => game.city?.seaLevel ?? env?.seaLevel ?? -0.12;
 
@@ -386,7 +435,8 @@ export function createFX(game, env) {
   const UPV = new THREE.Vector3(0, 1, 0),
     ZV = new THREE.Vector3(0, 0, 1);
   const rnd = (a, b) => a + Math.random() * (b - a);
-  const P = (p) => (p ? (p.isVector3 ? p : tmpV.set(p.x || 0, p.y || 0, p.z || 0)) : null);
+  const P = (p) =>
+    p ? (p.isVector3 ? p : tmpV.set(p.x || 0, p.y || 0, p.z || 0)) : null;
 
   function ring(x, z, radius0, radius1, life, kind, alpha, y) {
     let r;
@@ -478,7 +528,11 @@ export function createFX(game, env) {
     dust(pos, color) {
       const p = P(pos);
       if (!p) return;
-      const c = color ? (color.isColor ? color : tmpC.set(color)) : tmpC.setRGB(0.76, 0.66, 0.5);
+      const c = color
+        ? color.isColor
+          ? color
+          : tmpC.set(color)
+        : tmpC.setRGB(0.76, 0.66, 0.5);
       for (let i = 0; i < 7; i++) {
         const a = Math.random() * Math.PI * 2,
           sp = rnd(0.3, 1.1);
@@ -596,7 +650,9 @@ export function createFX(game, env) {
       const px = p.x,
         py = p.y,
         pz = p.z;
-      const d = dir ? tmpN.set(dir.x || 0, dir.y || 0, dir.z || 0).normalize() : tmpN.set(0, 0, 1);
+      const d = dir
+        ? tmpN.set(dir.x || 0, dir.y || 0, dir.z || 0).normalize()
+        : tmpN.set(0, 0, 1);
       emit(B, px, py, pz, 0, 0, 0, 0.05, 0.55, 0.35, 4.0, 2.4, 1.0, 1, 2, 0, 0);
       for (let i = 1; i <= 3; i++)
         emit(
@@ -679,7 +735,25 @@ export function createFX(game, env) {
             0.02,
           );
         }
-        emit(A, px, py, pz, 0, 0.2, 0, 0.35, 0.1, 0.35, 0.4, 0.03, 0.03, 0.5, 0, 0, 1);
+        emit(
+          A,
+          px,
+          py,
+          pz,
+          0,
+          0.2,
+          0,
+          0.35,
+          0.1,
+          0.35,
+          0.4,
+          0.03,
+          0.03,
+          0.5,
+          0,
+          0,
+          1,
+        );
         return;
       }
       if (surface === 'vehicle') {
@@ -795,15 +869,22 @@ export function createFX(game, env) {
               ? 'flesh'
               : game.surfaceAt?.(e.point.x, e.point.z) || 'concrete',
         );
-      else if (e.target === 'vehicle' && e.kind !== 'punch') fx.sparks(e.point, e.normal);
+      else if (e.target === 'vehicle' && e.kind !== 'punch')
+        fx.sparks(e.point, e.normal);
     });
     game.on('crash', (e) => {
       if (e?.point && (e.impulse ?? 10) > 4) fx.sparks(e.point, null);
     });
     game.on('footstep', (e) => {
       if (!e?.position) return;
-      if (e.surface === 'sand' && (e.run || Math.random() < 0.4)) fx.dust(e.position);
-      else if (e.surface === 'water' && !game.player?.swimming) fx.ripple(e.position); // wading only; swimming has its own small trail
+      if (e.surface === 'sand' && (e.run || Math.random() < 0.4))
+        fx.dust(e.position);
+      else if (
+        e.surface === 'water' &&
+        !game.player?.swimming &&
+        !game.water?.ownsPlayer
+      )
+        fx.ripple(e.position); // wading only; swimming has its own small trail (src/fx/water.v2.js owns both when on)
     });
   }
 
@@ -826,7 +907,8 @@ export function createFX(game, env) {
     }
     const cam = game.camera;
     const scale =
-      game.renderer.domElement.height / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov || 60) / 2));
+      game.renderer.domElement.height /
+      (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov || 60) / 2));
     A.mat.uniforms.uScale.value = B.mat.uniforms.uScale.value = scale;
     stepSystem(A, dt);
     stepSystem(B, dt);
@@ -880,10 +962,18 @@ export function createFX(game, env) {
     const pl = game.player;
     if (pl?.position && !pl.state?.inVehicle) {
       const p = pl.position;
+      // the shared water module (src/fx/water.v2.js) does the player's splashes and the ripple field instead of rings
       const wet = p.y < sl + 0.05 && inWater(p.x, p.z);
-      if (wet && !wasWet && !pl.swimming && (pl.velocity?.length?.() ?? 0) > 1.5)
+      const own = !game.water?.ownsPlayer;
+      if (
+        own &&
+        wet &&
+        !wasWet &&
+        !pl.swimming &&
+        (pl.velocity?.length?.() ?? 0) > 1.5
+      )
         fx.splash(tmpV.set(p.x, sl, p.z), 0.6); // entering the water, not bobbing while swimming
-      if (wet) {
+      if (own && wet) {
         rippleT -= dt;
         const sp = Math.hypot(pl.velocity?.x || 0, pl.velocity?.z || 0);
         if (rippleT <= 0) {
@@ -899,7 +989,9 @@ export function createFX(game, env) {
           onDeck = Number.isFinite(gY) && p.y > gY + 0.18; // G4: decks, docks, slabs above the ground
         const surf = onDeck
           ? 'wood'
-          : game.city?.surfaceAt?.(p.x, p.z) || game.surfaceAt?.(p.x, p.z) || null;
+          : game.city?.surfaceAt?.(p.x, p.z) ||
+            game.surfaceAt?.(p.x, p.z) ||
+            null;
         if (surf === 'sand') {
           fx.dust(p);
           fx.dust(p);
@@ -926,7 +1018,8 @@ export function createFX(game, env) {
         if (w && !was) {
           const lv = b.linvel?.();
           const spd = lv ? Math.hypot(lv.x, lv.y, lv.z) : 5;
-          if (spd > 2) fx.splash(tmpV.set(t.x, sl, t.z), Math.min(3, 0.8 + spd / 8));
+          if (spd > 2)
+            fx.splash(tmpV.set(t.x, sl, t.z), Math.min(3, 0.8 + spd / 8));
         }
         vehWet.set(v, w);
       }

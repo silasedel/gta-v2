@@ -8,7 +8,7 @@ import * as THREE from 'three';
 export const order = 47;
 const MIN_H = 0.5,
   MAX_H = 1.2,
-  REACH = 1.0;
+  REACH = 1.5; // Nov 20: was 1.0 (a jump pressed one stride early turned into a plain jump into the wall)
 
 export async function initV2(game) {
   const P = game.player,
@@ -16,10 +16,21 @@ export async function initV2(game) {
     W = game.world,
     QF = R.QueryFilterFlags;
   const FLAGS = QF.EXCLUDE_SENSORS | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_DYNAMIC; // walls, fences, rails, ledges (not cars / props / peds)
-  const S = { move: null, stats: { vaults: 0, climbs: 0, refused: 0 } };
+  const S = {
+    move: null,
+    buffer: null,
+    stats: { vaults: 0, climbs: 0, refused: 0, buffered: 0 },
+  };
   const ray = (o, d, len) => {
     try {
-      return W.castRayAndGetNormal(new R.Ray(o, d), len, true, FLAGS, undefined, P.collider);
+      return W.castRayAndGetNormal(
+        new R.Ray(o, d),
+        len,
+        true,
+        FLAGS,
+        undefined,
+        P.collider,
+      );
     } catch (e) {
       return null;
     }
@@ -29,7 +40,12 @@ export async function initV2(game) {
     const m = new Map();
     for (const c of game.vehicles?.list || []) {
       try {
-        if (c.body && !c.frozen && !c.disposed && c.body.isEnabled?.() !== false)
+        if (
+          c.body &&
+          !c.frozen &&
+          !c.disposed &&
+          c.body.isEnabled?.() !== false
+        )
           m.set(c.body.handle, c);
       } catch (e) {
         /* ignore */
@@ -63,7 +79,12 @@ export async function initV2(game) {
     const p = at || P.position,
       h = heading ?? P.heading,
       d = { x: Math.sin(h), y: 0, z: Math.cos(h) };
-    const knee = carRay({ x: p.x, y: p.y + 0.45, z: p.z }, d, REACH + 0.3, cars);
+    const knee = carRay(
+      { x: p.x, y: p.y + 0.45, z: p.z },
+      d,
+      REACH + 0.3,
+      cars,
+    );
     if (!knee || Math.abs(knee.normal.y) > 0.6) return null;
     const fx = p.x + d.x * (knee.timeOfImpact + 0.35),
       fz = p.z + d.z * (knee.timeOfImpact + 0.35);
@@ -106,22 +127,44 @@ export async function initV2(game) {
   };
 
   // what is in front of him? -> { kind: 'vault'|'climb', top, land:{x,y,z}, dir, dist } or null
-  function probe(at = null, heading = null) {
+  function probe(at = null, heading = null, reach = REACH) {
     const p = at || P.position,
       h = heading ?? P.heading,
       d = { x: Math.sin(h), y: 0, z: Math.cos(h) };
-    const knee = ray({ x: p.x, y: p.y + 0.35, z: p.z }, d, REACH + 0.3);
+    // the face: the nearest of a grid of rays (knee, hip, waist, rail height; 6 cm apart sideways) that meets something
+    // facing him (not a slope / ramp side). Nov 20: one knee ray missed railings between their bars and fences on a low
+    // curb now and then, so the same fence vaulted on one try and not on the next; three columns 6 cm apart always
+    // land on a bar of a railing with gaps up to 12 cm
+    let knee = null;
+    for (const hy of [0.35, 0.6, 0.85, 1.05]) {
+      for (const side of [-0.06, 0, 0.06]) {
+        const o = { x: p.x + d.z * side, y: p.y + hy, z: p.z - d.x * side };
+        const r = ray(o, d, reach + 0.3);
+        if (!r || Math.abs(r.normal.y) > 0.5) continue;
+        if (!knee || r.timeOfImpact < knee.timeOfImpact) knee = r;
+      }
+    }
     if (!knee) return null;
-    // the obstacle must face him (not a slope / ramp side) and end below 1.2 m: a ray at head height passes over it
-    if (Math.abs(knee.normal.y) > 0.5) return null;
-    if (ray({ x: p.x, y: p.y + MAX_H + 0.25, z: p.z }, d, knee.timeOfImpact + 0.6)) return null;
-    // top height: down from above, just past the face
-    const fx = p.x + d.x * (knee.timeOfImpact + 0.12),
-      fz = p.z + d.z * (knee.timeOfImpact + 0.12);
-    const down = ray({ x: fx, y: p.y + MAX_H + 0.3, z: fz }, { x: 0, y: -1, z: 0 }, MAX_H + 0.3);
-    if (!down) return null;
-    const top = p.y + MAX_H + 0.3 - down.timeOfImpact,
-      hgt = top - p.y;
+    // it must end below 1.2 m: a ray at head height passes over it
+    if (
+      ray({ x: p.x, y: p.y + MAX_H + 0.25, z: p.z }, d, knee.timeOfImpact + 0.6)
+    )
+      return null;
+    // top height: down from above at three depths past the face, the highest wins (a 4 cm fence board is found even
+    // though a single ray 12 cm past the face lands on the ground behind it)
+    let top = -Infinity;
+    for (const past of [0.03, 0.08, 0.14]) {
+      const fx = p.x + d.x * (knee.timeOfImpact + past),
+        fz = p.z + d.z * (knee.timeOfImpact + past);
+      const down = ray(
+        { x: fx, y: p.y + MAX_H + 0.3, z: fz },
+        { x: 0, y: -1, z: 0 },
+        MAX_H + 0.3,
+      );
+      if (down) top = Math.max(top, p.y + MAX_H + 0.3 - down.timeOfImpact);
+    }
+    if (!Number.isFinite(top)) return null;
+    const hgt = top - p.y;
     if (hgt < MIN_H || hgt > MAX_H) return null;
     // thickness: walk along the top until it drops away (a fence is thin, a wall cap / car hood is deeper)
     let thick = 0.12;
@@ -186,24 +229,35 @@ export async function initV2(game) {
       } catch (e) {
         continue;
       }
-      if (Math.hypot(t.x - mx, t.z - mz) < 2.8 || Math.hypot(t.x - v.land.x, t.z - v.land.z) < 2.8)
+      if (
+        Math.hypot(t.x - mx, t.z - mz) < 2.8 ||
+        Math.hypot(t.x - v.land.x, t.z - v.land.z) < 2.8
+      )
         return true;
     }
     return false;
   }
-  function tryVault() {
-    if (S.move || P.script || P.state.inVehicle || P.swimming || P.ragdoll || !P.state.grounded)
+  // opts.air: from a jump already under way (the run-up buffer below); opts.base: the ground height under him, so the
+  // probe measures the obstacle from the ground and not from the top of the jump; never onto a car from the air
+  function tryVault(opts = {}) {
+    if (S.move || P.script || P.state.inVehicle || P.swimming || P.ragdoll)
       return false;
-    let v = probe();
+    if (!P.state.grounded && !opts.air) return false;
+    const at =
+      opts.base !== undefined
+        ? { x: P.position.x, y: opts.base, z: P.position.z }
+        : null;
+    let v = probe(at);
     if (v && carNear(v)) v = null;
-    if (!v) v = probeCar();
+    if (!v && !opts.air) v = probeCar();
     if (!v) {
       S.stats.refused++;
       return false;
     }
     const from = P.position.clone();
     // duration grows with height and the distance covered; the arc clears the top by 12 cm
-    const dur = (v.kind === 'climb' ? 0.62 : 0.55) + v.hgt * 0.18 + v.thick * 0.12;
+    const dur =
+      (v.kind === 'climb' ? 0.62 : 0.55) + v.hgt * 0.18 + v.thick * 0.12;
     S.move = { v, from, t: 0, dur };
     try {
       P.collider?.setEnabled(false);
@@ -237,7 +291,9 @@ export async function initV2(game) {
     const y =
       k < 0.45
         ? f.y + (peak - f.y) * Math.sin(((k / 0.45) * Math.PI) / 2)
-        : peak + (v.land.y - peak) * (1 - Math.cos((((k - 0.45) / 0.55) * Math.PI) / 2));
+        : peak +
+          (v.land.y - peak) *
+            (1 - Math.cos((((k - 0.45) / 0.55) * Math.PI) / 2));
     try {
       game.movePlayerTo(x, y, z);
     } catch (e) {
@@ -258,13 +314,51 @@ export async function initV2(game) {
   });
   // jump key next to a low obstacle -> vault instead of the plain jump: checked BEFORE the player controller's fixed
   // step (front of fixedHooks), so the controller sees the script and never starts the jump
-  game.fixedHooks.unshift(function playerVaultInput() {
-    if (game.ui?.paused || game.ui?.phoneOpen || S.move) return;
-    if (
-      game.input?.pressed?.('Space') &&
-      (game.input?.down?.('KeyW') || (P.state.speed || 0) > 0.4 || game.playerVault.always)
-    )
-      tryVault();
+  //
+  // Run-up buffer (Nov 20, user: vaults must work every time): jump pressed while running with a vaultable obstacle
+  // up to 2.5 m ahead is remembered for 0.35 s. Each step of that window the probe runs again from where he is now
+  // (measured from the ground under him, so a jump already under way still counts) and the vault starts as soon as the
+  // obstacle is in reach; a plain jump that began meanwhile turns into the vault. Nothing ahead: a plain jump, no buffer.
+  const BUFFER_T = 0.35,
+    LOOKAHEAD = 2.5;
+  function groundUnder() {
+    if (P.state.grounded) return P.position.y;
+    const g = ray(
+      { x: P.position.x, y: P.position.y + 0.3, z: P.position.z },
+      { x: 0, y: -1, z: 0 },
+      3,
+    );
+    return g ? P.position.y + 0.3 - g.timeOfImpact : null;
+  }
+  game.fixedHooks.unshift(function playerVaultInput(dt) {
+    if (game.ui?.paused || game.ui?.phoneOpen || S.move) {
+      S.buffer = null;
+      return;
+    }
+    const running =
+      game.input?.down?.('KeyW') ||
+      (P.state.speed || 0) > 0.4 ||
+      game.playerVault.always;
+    if (game.input?.pressed?.('Space') && running) {
+      if (tryVault()) {
+        S.buffer = null;
+        return;
+      }
+      S.buffer = probe(null, null, LOOKAHEAD)
+        ? { t: BUFFER_T, heading: P.heading }
+        : null;
+      if (S.buffer) S.stats.buffered++;
+      return;
+    }
+    if (!S.buffer) return;
+    S.buffer.t -= dt || 1 / 60;
+    if (S.buffer.t <= 0 || P.state.inVehicle || P.swimming) {
+      S.buffer = null;
+      return;
+    }
+    const base = groundUnder();
+    if (base === null || P.position.y - base > 1.4) return;
+    if (tryVault({ air: !P.state.grounded, base })) S.buffer = null;
   });
   game.playerVault = {
     tryVault,

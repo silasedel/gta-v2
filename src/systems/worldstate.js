@@ -51,7 +51,12 @@ export function createStats(sys) {
   };
   St.log = (text, opts = {}) => {
     const t = sys.time?.now ?? 0;
-    const e = { t: Math.round(t), day: Math.floor(t / DAY) + 1, text, kind: opts.kind || 'note' };
+    const e = {
+      t: Math.round(t),
+      day: Math.floor(t / DAY) + 1,
+      text,
+      kind: opts.kind || 'note',
+    };
     if (opts.data) e.data = opts.data;
     journal.push(e);
     if (journal.length > 300) journal.splice(0, journal.length - 300);
@@ -84,7 +89,11 @@ export function createStats(sys) {
         unlocked[d.id] = Math.round(sys.time?.now ?? 0) || 1;
         St.log(`Achievement: ${d.name}`, { kind: 'achievement' });
         try {
-          host.emit?.('achievement', { id: d.id, name: d.name, description: d.description });
+          host.emit?.('achievement', {
+            id: d.id,
+            name: d.name,
+            description: d.description,
+          });
         } catch (e) {
           /* */
         }
@@ -114,19 +123,45 @@ export function createStats(sys) {
     }
   };
 
-  const A = (id, name, description, test) => St.defineAchievement({ id, name, description, test });
-  A('first_night', 'Home Sweet Stilts', 'Sleep in your own bed.', (s) => s.timesSlept >= 1);
+  const A = (id, name, description, test) =>
+    St.defineAchievement({ id, name, description, test });
+  A(
+    'first_night',
+    'Home Sweet Stilts',
+    'Sleep in your own bed.',
+    (s) => s.timesSlept >= 1,
+  );
   A('week_one', 'One Week In', 'Reach Day 8.', (s) => s.day >= 8);
-  A('honest_work', 'Honest Work', 'Earn $5,000 from jobs.', (s) => s.jobEarnings >= 5000);
-  A('six_figures', 'Six Figures', 'Hold a net worth of $100,000.', (s) => s.netWorthPeak >= 100000);
+  A(
+    'honest_work',
+    'Honest Work',
+    'Earn $5,000 from jobs.',
+    (s) => s.jobEarnings >= 5000,
+  );
+  A(
+    'six_figures',
+    'Six Figures',
+    'Hold a net worth of $100,000.',
+    (s) => s.netWorthPeak >= 100000,
+  );
   A(
     'millionaire',
     'Seven Figures',
     'Hold a net worth of $1,000,000.',
     (s) => s.netWorthPeak >= 1000000,
   );
-  A('landlord_free', 'Keys to the Place', 'Buy a property.', (s) => s.propertiesBought >= 1);
-  A('boss', 'Open for Business', 'Buy a business.', (s) => s.businessesBought >= 1);
+  A(
+    'landlord_free',
+    'Keys to the Place',
+    'Buy a property.',
+    (s) => s.propertiesBought >= 1,
+  );
+  A(
+    'boss',
+    'Open for Business',
+    'Buy a business.',
+    (s) => s.businessesBought >= 1,
+  );
   A(
     'investor',
     'Ticker Watcher',
@@ -145,12 +180,32 @@ export function createStats(sys) {
     'Win a bet at odds of 10 to 1 or longer.',
     (s) => s.longestOddsWon >= 11,
   );
-  A('marathon', 'Marathon Man', 'Cover 42.2 km on foot.', (s) => s.distanceOnFoot >= 42195);
+  A(
+    'marathon',
+    'Marathon Man',
+    'Cover 42.2 km on foot.',
+    (s) => s.distanceOnFoot >= 42195,
+  );
   A('channel', 'Bay Crossing', 'Swim 2 km.', (s) => s.distanceSwum >= 2000);
-  A('road_trip', 'Road Trip', 'Drive 100 km.', (s) => s.distanceDriven >= 100000);
+  A(
+    'road_trip',
+    'Road Trip',
+    'Drive 100 km.',
+    (s) => s.distanceDriven >= 100000,
+  );
   A('foodie', 'Regular Customer', 'Eat 50 things.', (s) => s.foodsEaten >= 50);
-  A('rough_night', 'Rough Night', 'Wake up after passing out.', (s) => s.timesPassedOut >= 1);
-  A('clean_slate', 'Clean Slate', 'Pay off $2,000 in fines.', (s) => s.finesPaid >= 2000);
+  A(
+    'rough_night',
+    'Rough Night',
+    'Wake up after passing out.',
+    (s) => s.timesPassedOut >= 1,
+  );
+  A(
+    'clean_slate',
+    'Clean Slate',
+    'Pay off $2,000 in fines.',
+    (s) => s.finesPaid >= 2000,
+  );
   A(
     'collector',
     'Three in the Garage',
@@ -178,21 +233,36 @@ const CRIME_HEAD = {
     'Gunfire sends people running in {district}',
     'Police respond to shooting in {district}',
   ],
-  murder: ['One dead after violence in {district}', 'Homicide detectives called to {district}'],
+  murder: [
+    'One dead after violence in {district}',
+    'Homicide detectives called to {district}',
+  ],
   cop_murder: [
     'Officer killed in {district}; manhunt under way',
     'Southline mourns officer shot in {district}',
   ],
   cop_assault: ['Officer assaulted in {district}'],
   cop_shot: ['Officer wounded by gunfire in {district}'],
-  carjack: ['Driver pulled from car in {district} carjacking', 'Carjacking reported in {district}'],
-  vehicle_theft: ['Car thefts on the rise in {district}', 'Vehicle stolen in {district}'],
+  carjack: [
+    'Driver pulled from car in {district} carjacking',
+    'Carjacking reported in {district}',
+  ],
+  vehicle_theft: [
+    'Car thefts on the rise in {district}',
+    'Vehicle stolen in {district}',
+  ],
   hit_pedestrian: [
     'Pedestrian struck in {district}; driver fled',
     'Hit-and-run in {district} under investigation',
   ],
-  assault: ['Street fight reported in {district}', 'Man assaulted in {district}'],
-  heist: ['Crew hits {place} in daring heist', 'Millions feared lost in {place} heist'],
+  assault: [
+    'Street fight reported in {district}',
+    'Man assaulted in {district}',
+  ],
+  heist: [
+    'Crew hits {place} in daring heist',
+    'Millions feared lost in {place} heist',
+  ],
 };
 const CRIME_BODY = [
   'Police describe the suspect as {desc}. Anyone with information is asked to call the Southline Police tip line.',
@@ -265,7 +335,8 @@ export function createNews(sys) {
   };
   N.latest = (channel) => N.feed({ channel, limit: 1 })[0] || null;
   Object.defineProperty(N, 'breaking', {
-    get: () => N.feed({ sinceMinutes: 60 }).find((s) => s.priority >= 3) || null,
+    get: () =>
+      N.feed({ sinceMinutes: 60 }).find((s) => s.priority >= 3) || null,
   });
   N.subscribe = (fn) => {
     subs.push(fn);
@@ -275,7 +346,8 @@ export function createNews(sys) {
     };
   };
   // Text for a TV ticker or a radio newsreader: the top stories as one line each.
-  N.ticker = (channel = 'tv', limit = 6) => N.feed({ channel, limit }).map((s) => s.headline);
+  N.ticker = (channel = 'tv', limit = 6) =>
+    N.feed({ channel, limit }).map((s) => s.headline);
 
   const describe = (d = {}) => {
     const parts = [];
@@ -287,7 +359,10 @@ export function createNews(sys) {
     if (d.weapon) parts.push(`armed with ${d.weapon}`);
     if (d.vehicle) parts.push(`last seen in ${d.vehicle}`);
     if (d.masked) parts.push('with his face covered');
-    return parts.join(', ').replace(', wearing', ' wearing').replace(', and', ' and');
+    return parts
+      .join(', ')
+      .replace(', wearing', ' wearing')
+      .replace(', and', ' and');
   };
   // What witnesses and cameras said: becomes a story about the player.
   N.playerReport = (r = {}) => {
@@ -295,10 +370,14 @@ export function createNews(sys) {
     const heads = CRIME_HEAD[crime] || ['Police called to {district}'];
     const k = hash32('news', crime, Math.floor(now()), seq);
     const vars = {
-      place: r.place || (r.district ? `a ${r.district} business` : 'a local business'),
+      place:
+        r.place ||
+        (r.district ? `a ${r.district} business` : 'a local business'),
       district: r.district || 'Southline',
     };
-    const body = fill(CRIME_BODY[k % CRIME_BODY.length], { desc: describe(r.description) });
+    const body = fill(CRIME_BODY[k % CRIME_BODY.length], {
+      desc: describe(r.description),
+    });
     return N.post({
       kind: 'crime',
       about: 'player',
@@ -318,7 +397,9 @@ export function createNews(sys) {
     if (sev < 2 && !['robbery', 'heist', 'carjack'].includes(c.type)) return;
     const district = (() => {
       try {
-        return c.position ? sys.economy?.district(c.position.x, c.position.z).name : null;
+        return c.position
+          ? sys.economy?.district(c.position.x, c.position.z).name
+          : null;
       } catch (e) {
         return null;
       }
@@ -350,7 +431,10 @@ export function createNews(sys) {
       pendingCrimes.splice(i--, 1);
       let description = null;
       try {
-        description = host.police?.describePlayer?.() || host.evidence?.description?.() || null;
+        description =
+          host.police?.describePlayer?.() ||
+          host.evidence?.description?.() ||
+          null;
       } catch (e) {
         description = null;
       }
@@ -393,7 +477,8 @@ export function createDeltas(sys) {
   D.get = (scope, id) => data[scope]?.[id];
   D.has = (scope, id) => data[scope] !== undefined && id in data[scope];
   D.all = (scope) => data[scope] || {};
-  D.scopes = (prefix = '') => Object.keys(data).filter((s) => s.startsWith(prefix));
+  D.scopes = (prefix = '') =>
+    Object.keys(data).filter((s) => s.startsWith(prefix));
   D.clear = (scope, id) => {
     if (id === undefined) delete data[scope];
     else if (data[scope]) {
@@ -404,7 +489,8 @@ export function createDeltas(sys) {
   D.expire = (scope, id, gameMinutes) => {
     expiries.push({ scope, id, at: (sys.time?.now ?? 0) + num(gameMinutes) });
   };
-  D.count = () => Object.values(data).reduce((s, o) => s + Object.keys(o).length, 0);
+  D.count = () =>
+    Object.values(data).reduce((s, o) => s + Object.keys(o).length, 0);
   D.tick = () => {
     const t = sys.time?.now ?? 0;
     for (let i = expiries.length - 1; i >= 0; i--)

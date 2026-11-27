@@ -93,7 +93,10 @@ export class TriMesh {
     P.push(p[0], p[1], p[2]);
     N.push(n[0], n[1], n[2]);
     UV.push(u, v);
-    M.push(M[i * 2] + (M[j * 2] - M[i * 2]) * t, M[i * 2 + 1] + (M[j * 2 + 1] - M[i * 2 + 1]) * t);
+    M.push(
+      M[i * 2] + (M[j * 2] - M[i * 2]) * t,
+      M[i * 2 + 1] + (M[j * 2 + 1] - M[i * 2 + 1]) * t,
+    );
     const k = this.nVert++;
     if (k >= this.groove.length) {
       const g = new Float32Array(this.groove.length * 2);
@@ -143,12 +146,21 @@ export class TriMesh {
       cand = [],
       F = [];
     for (let t = 0, n = ta.length; t < n; t++)
-      if (!this.dead[t] && (!where || where(this.mats[this.mat[t]], this.parts[this.part[t]], t)))
+      if (
+        !this.dead[t] &&
+        (!where || where(this.mats[this.mat[t]], this.parts[this.part[t]], t))
+      )
         cand.push(t);
     const val = (i) =>
       F[i] !== undefined
         ? F[i]
-        : (F[i] = f(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], UV[i * 2], UV[i * 2 + 1]));
+        : (F[i] = f(
+            P[i * 3],
+            P[i * 3 + 1],
+            P[i * 3 + 2],
+            UV[i * 2],
+            UV[i * 2 + 1],
+          ));
     const created = [];
     for (const L of levels) {
       const cache = new Map();
@@ -220,7 +232,8 @@ export class TriMesh {
     const f = viewFn(this.skin, r.view, r.shape, r.mask);
     const over = r.over,
       from = r.from || (r.kind === 'panel' ? ['body'] : null);
-    const where = (m, p) => (!over || over.includes(m)) && (!from || from.includes(p));
+    const where = (m, p) =>
+      (!over || over.includes(m)) && (!from || from.includes(p));
     if (r.kind === 'mat') {
       const mid = this.matId(r.mat),
         bid = r.border ? this.matId(r.border.mat) : -1;
@@ -235,7 +248,8 @@ export class TriMesh {
           marks.add(t);
         }
       });
-      if (r.rim) this._rim(r.id, res.created[levels.length - 1], (t) => marks.has(t));
+      if (r.rim)
+        this._rim(r.id, res.created[levels.length - 1], (t) => marks.has(t));
     } else if (r.kind === 'panel') {
       const pid = this.partId(r.part || r.id),
         gid = this.matId('gap');
@@ -256,7 +270,8 @@ export class TriMesh {
         } else if (band === 2) this.mat[t] = gid;
       });
       const d = r.depth ?? 0.009;
-      for (const k of res.created[1]) this.groove[k] = Math.max(this.groove[k], d);
+      for (const k of res.created[1])
+        this.groove[k] = Math.max(this.groove[k], d);
       this._rim(r.id, res.created[1], (t) => inner.has(t));
     } else if (r.kind === 'hole') {
       const gone = new Set();
@@ -279,7 +294,13 @@ export class TriMesh {
     return out;
   }
   addExtra(part, mat, pos, nor, uv) {
-    this.extra.push({ part, mat, pos, nor, uv: uv || new Array((pos.length / 3) * 2).fill(0) });
+    this.extra.push({
+      part,
+      mat,
+      pos,
+      nor,
+      uv: uv || new Array((pos.length / 3) * 2).fill(0),
+    });
   }
   /**
    * Extrude the rim of a region into a wall (duct, wheel-arch lip, door jamb, lamp bucket).
@@ -413,9 +434,12 @@ export class TriMesh {
       for (let k = 0; k < s.length; k += 2) {
         const a = far.get(s[k]),
           b = far.get(s[k + 1]);
-        const nx = (a[1] - fc[1]) * (b[2] - fc[2]) - (a[2] - fc[2]) * (b[1] - fc[1]),
-          ny = (a[2] - fc[2]) * (b[0] - fc[0]) - (a[0] - fc[0]) * (b[2] - fc[2]),
-          nz = (a[0] - fc[0]) * (b[1] - fc[1]) - (a[1] - fc[1]) * (b[0] - fc[0]);
+        const nx =
+            (a[1] - fc[1]) * (b[2] - fc[2]) - (a[2] - fc[2]) * (b[1] - fc[1]),
+          ny =
+            (a[2] - fc[2]) * (b[0] - fc[0]) - (a[0] - fc[0]) * (b[2] - fc[2]),
+          nz =
+            (a[0] - fc[0]) * (b[1] - fc[1]) - (a[1] - fc[1]) * (b[0] - fc[0]);
         const l = Math.hypot(nx, ny, nz) || 1;
         for (const p of [fc, a, b]) {
           cp.push(p[0], p[1], p[2]);
@@ -444,7 +468,14 @@ export class TriMesh {
       while (i !== undefined && !seen.has(i) && guard++ < 100000) {
         seen.add(i);
         this._pos(i, p);
-        loop.push([p[0], p[1], p[2], this.N[i * 3], this.N[i * 3 + 1], this.N[i * 3 + 2]]);
+        loop.push([
+          p[0],
+          p[1],
+          p[2],
+          this.N[i * 3],
+          this.N[i * 3 + 1],
+          this.N[i * 3 + 2],
+        ]);
         i = next.get(i);
       }
       if (loop.length > 2) out.push(loop);
@@ -469,7 +500,8 @@ export class TriMesh {
         (only && !only.includes(this.mat[k]))
       )
         continue;
-      if (o.where && !o.where(P[ta[k] * 3], P[ta[k] * 3 + 1], P[ta[k] * 3 + 2])) continue;
+      if (o.where && !o.where(P[ta[k] * 3], P[ta[k] * 3 + 1], P[ta[k] * 3 + 2]))
+        continue;
       for (const i of [ta[k], tc[k], tb[k]]) {
         pos.push(
           P[i * 3] - N[i * 3] * t,
@@ -519,7 +551,8 @@ export class TriMesh {
         nz /= l;
         B.nor.push(nx, ny, nz, nx, ny, nz, nx, ny, nz);
       } else
-        for (const i of [ta[t], tb[t], tc[t]]) B.nor.push(N[i * 3], N[i * 3 + 1], N[i * 3 + 2]);
+        for (const i of [ta[t], tb[t], tc[t]])
+          B.nor.push(N[i * 3], N[i * 3 + 1], N[i * 3 + 2]);
       for (const i of [ta[t], tb[t], tc[t]]) B.uv.push(M[i * 2], M[i * 2 + 1]);
     }
     for (const e of this.extra) {
@@ -562,7 +595,14 @@ export class TriMesh {
       if (sided.includes(B.part)) {
         emit(B.part + 'L', B.mat, B.pos, B.nor, B.uv);
         emit(B.part + 'R', B.mat, m.pos, m.nor, m.uv);
-      } else emit(B.part, B.mat, B.pos.concat(m.pos), B.nor.concat(m.nor), B.uv.concat(m.uv));
+      } else
+        emit(
+          B.part,
+          B.mat,
+          B.pos.concat(m.pos),
+          B.nor.concat(m.nor),
+          B.uv.concat(m.uv),
+        );
     }
     return out;
   }

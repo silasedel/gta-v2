@@ -23,74 +23,101 @@ const SET = o.set || 'after';
 //   -> docs/v2/reports/road-surface-<set>.json { counts, perClass top findings, findings (all clusters) }
 if (o.surface) {
   const t0 = Date.now(),
-    log = (...m) => console.log(`[${((Date.now() - t0) / 1000).toFixed(0)}s]`, ...m);
-  await withBrowser({ width: 960, height: 540, maxSeconds: +(o.max || 3000) }, async (b) => {
-    await b.send('Page.addScriptToEvaluateOnNewDocument', {
-      source: `(() => { const W = window.WebSocket; window.WebSocket = function (u, p) { if (String(p).includes('vite-hmr') || /[?&]token=/.test(String(u))) return { readyState: 0, addEventListener() {}, removeEventListener() {}, send() {}, close() {} }; return new W(u, p); }; window.WebSocket.prototype = W.prototype; Object.assign(window.WebSocket, { OPEN: 1, CLOSED: 3, CONNECTING: 0, CLOSING: 2 }); })();`,
-    });
-    await b.goto((o.url || 'http://127.0.0.1:5200/') + '?mute' + (o.q || ''));
-    await b.waitFor(GAME_READY + " && typeof window.__tbSurfaceTile === 'function'", 600);
-    await b.eval(
-      `import('/tools/v2/road-surface.page.js').then((m) => { window.__RS = m; return 1; })`,
-    );
-    let tiles = JSON.parse(await b.eval(`JSON.stringify(__RS.roadTiles(game))`));
-    if (o.near) {
-      const [x, z, r] = String(o.near).split(',').map(Number);
-      tiles = tiles.filter(
-        ([tx, tz]) => Math.hypot((tx + 0.5) * 200 - x, (tz + 0.5) * 200 - z) < r + 142,
+    log = (...m) =>
+      console.log(`[${((Date.now() - t0) / 1000).toFixed(0)}s]`, ...m);
+  await withBrowser(
+    { width: 960, height: 540, maxSeconds: +(o.max || 3000) },
+    async (b) => {
+      await b.send('Page.addScriptToEvaluateOnNewDocument', {
+        source: `(() => { const W = window.WebSocket; window.WebSocket = function (u, p) { if (String(p).includes('vite-hmr') || /[?&]token=/.test(String(u))) return { readyState: 0, addEventListener() {}, removeEventListener() {}, send() {}, close() {} }; return new W(u, p); }; window.WebSocket.prototype = W.prototype; Object.assign(window.WebSocket, { OPEN: 1, CLOSED: 3, CONNECTING: 0, CLOSING: 2 }); })();`,
+      });
+      await b.goto((o.url || 'http://127.0.0.1:5200/') + '?mute' + (o.q || ''));
+      await b.waitFor(
+        GAME_READY + " && typeof window.__tbSurfaceTile === 'function'",
+        600,
       );
-    }
-    if (o.limit) tiles = tiles.slice(0, +o.limit);
-    log('tiles', tiles.length);
-    const rep = {
-      set: SET,
-      when: new Date().toISOString(),
-      build: await b.eval('game.miamiData?.build || null'),
-      tiles: tiles.length,
-      counts: {},
-      findings: [],
-      errors: [],
-    };
-    const file = `docs/v2/reports/road-surface-${SET}.json`;
-    for (let i = 0; i < tiles.length; i += 8) {
-      const chunk = tiles.slice(i, i + 8);
-      const r = JSON.parse(
-        await b.eval(
-          `(async () => { const out = []; for (const [tx, tz] of ${JSON.stringify(chunk)}) { try { const t0 = performance.now(); const q = await Promise.race([__RS.auditTile(game, tx, tz), new Promise((res) => setTimeout(() => res({ tile: [tx, tz], error: 'timeout 30s' }), 30000))]); if (q) { q.ms = Math.round(performance.now() - t0); out.push(q); } } catch (e) { out.push({ tile: [tx, tz], error: String(e && e.stack || e).slice(0, 300) }); } } return JSON.stringify(out); })()`,
-          600000,
-        ),
+      await b.eval(
+        `import('/tools/v2/road-surface.page.js').then((m) => { window.__RS = m; return 1; })`,
       );
-      for (const q of r) {
-        if (q.error) {
-          rep.errors.push(q);
-          continue;
-        }
-        for (const f of q.findings) rep.findings.push(f);
-      }
-      log('chunk', i, r.map((q) => q.tile + ':' + (q.ms ?? '') + (q.error ? '!' : '')).join(' '));
-      if ((i / 8) % 10 === 0) {
-        rep.counts = {};
-        for (const f of rep.findings) rep.counts[f.cls] = (rep.counts[f.cls] || 0) + 1;
-        log(
-          i + chunk.length,
-          '/',
-          tiles.length,
-          JSON.stringify(rep.counts),
-          'errors',
-          rep.errors.length,
+      let tiles = JSON.parse(
+        await b.eval(`JSON.stringify(__RS.roadTiles(game))`),
+      );
+      if (o.near) {
+        const [x, z, r] = String(o.near).split(',').map(Number);
+        tiles = tiles.filter(
+          ([tx, tz]) =>
+            Math.hypot((tx + 0.5) * 200 - x, (tz + 0.5) * 200 - z) < r + 142,
         );
-        fs.writeFileSync(file, JSON.stringify(rep));
       }
-    }
-    rep.counts = {};
-    for (const f of rep.findings) rep.counts[f.cls] = (rep.counts[f.cls] || 0) + 1;
-    rep.top = {};
-    for (const f of rep.findings) (rep.top[f.cls] ||= []).push(f);
-    for (const k in rep.top) rep.top[k] = rep.top[k].sort((p, q) => q.n - p.n).slice(0, 25);
-    if (b.errors.length) rep.consoleErrors = [...new Set(b.errors)].slice(0, 30);
-    fs.writeFileSync(file, JSON.stringify(rep, null, 1));
-    log('COUNTS', JSON.stringify(rep.counts), 'errors', rep.errors.length, '->', file);
-  });
+      if (o.limit) tiles = tiles.slice(0, +o.limit);
+      log('tiles', tiles.length);
+      const rep = {
+        set: SET,
+        when: new Date().toISOString(),
+        build: await b.eval('game.miamiData?.build || null'),
+        tiles: tiles.length,
+        counts: {},
+        findings: [],
+        errors: [],
+      };
+      const file = `docs/v2/reports/road-surface-${SET}.json`;
+      for (let i = 0; i < tiles.length; i += 8) {
+        const chunk = tiles.slice(i, i + 8);
+        const r = JSON.parse(
+          await b.eval(
+            `(async () => { const out = []; for (const [tx, tz] of ${JSON.stringify(chunk)}) { try { const t0 = performance.now(); const q = await Promise.race([__RS.auditTile(game, tx, tz), new Promise((res) => setTimeout(() => res({ tile: [tx, tz], error: 'timeout 30s' }), 30000))]); if (q) { q.ms = Math.round(performance.now() - t0); out.push(q); } } catch (e) { out.push({ tile: [tx, tz], error: String(e && e.stack || e).slice(0, 300) }); } } return JSON.stringify(out); })()`,
+            600000,
+          ),
+        );
+        for (const q of r) {
+          if (q.error) {
+            rep.errors.push(q);
+            continue;
+          }
+          for (const f of q.findings) rep.findings.push(f);
+        }
+        log(
+          'chunk',
+          i,
+          r
+            .map((q) => q.tile + ':' + (q.ms ?? '') + (q.error ? '!' : ''))
+            .join(' '),
+        );
+        if ((i / 8) % 10 === 0) {
+          rep.counts = {};
+          for (const f of rep.findings)
+            rep.counts[f.cls] = (rep.counts[f.cls] || 0) + 1;
+          log(
+            i + chunk.length,
+            '/',
+            tiles.length,
+            JSON.stringify(rep.counts),
+            'errors',
+            rep.errors.length,
+          );
+          fs.writeFileSync(file, JSON.stringify(rep));
+        }
+      }
+      rep.counts = {};
+      for (const f of rep.findings)
+        rep.counts[f.cls] = (rep.counts[f.cls] || 0) + 1;
+      rep.top = {};
+      for (const f of rep.findings) (rep.top[f.cls] ||= []).push(f);
+      for (const k in rep.top)
+        rep.top[k] = rep.top[k].sort((p, q) => q.n - p.n).slice(0, 25);
+      if (b.errors.length)
+        rep.consoleErrors = [...new Set(b.errors)].slice(0, 30);
+      fs.writeFileSync(file, JSON.stringify(rep, null, 1));
+      log(
+        'COUNTS',
+        JSON.stringify(rep.counts),
+        'errors',
+        rep.errors.length,
+        '->',
+        file,
+      );
+    },
+  );
   process.exit(0);
 }
 const DIR = path.resolve('docs/v2/shots/stage1/roads');
@@ -156,7 +183,8 @@ const VIEWS = (j) => {
   let best = 0,
     gap = -1;
   for (let i = 0; i < ang.length; i++) {
-    const g = (ang[(i + 1) % ang.length] - ang[i] + Math.PI * 4) % (Math.PI * 2);
+    const g =
+      (ang[(i + 1) % ang.length] - ang[i] + Math.PI * 4) % (Math.PI * 2);
     if (
       g > 0.6 &&
       g < 2.4 &&
@@ -177,27 +205,41 @@ const VIEWS = (j) => {
   // corner: when the game exposes the junction outline, stand on the corner sidewalk 2.5 m behind a curb return
   if (j.cornerEye) v.corner = { eye: j.cornerEye, look: [j.x, 0.3, j.z] };
   if (o.far) {
-    v.far = { eye: [j.x + L0.dx * 260, 45, j.z + L0.dz * 260], look: [j.x, 0, j.z] };
-    v.far2 = { eye: [j.x + L0.dx * 140, 9, j.z + L0.dz * 140], look: [j.x, 0, j.z] };
+    v.far = {
+      eye: [j.x + L0.dx * 260, 45, j.z + L0.dz * 260],
+      look: [j.x, 0, j.z],
+    };
+    v.far2 = {
+      eye: [j.x + L0.dx * 140, 9, j.z + L0.dz * 140],
+      look: [j.x, 0, j.z],
+    };
   }
   return v;
 };
 
 await withBrowser(
-  { width: +(o.w || 1600), height: +(o.h || 900), maxSeconds: +(o.max || 1500) },
+  {
+    width: +(o.w || 1600),
+    height: +(o.h || 900),
+    maxSeconds: +(o.max || 1500),
+  },
   async (b) => {
     // other helpers save files while we run: block Vite's HMR socket so their edits never hot-reload this page mid-audit
     await b.send('Page.addScriptToEvaluateOnNewDocument', {
       source: `(() => { const W = window.WebSocket; window.WebSocket = function (u, p) { if (String(p).includes('vite-hmr') || /[?&]token=/.test(String(u))) return { readyState: 0, addEventListener() {}, removeEventListener() {}, send() {}, close() {} }; return new W(u, p); }; window.WebSocket.prototype = W.prototype; Object.assign(window.WebSocket, { OPEN: 1, CLOSED: 3, CONNECTING: 0, CLOSING: 2 }); })();`,
     });
     await b.goto((o.url || 'http://127.0.0.1:5200/') + '?mute' + (o.q || ''));
-    await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      480,
+    );
     if (!(await startGame(b))) console.log('WARN: title did not close');
     await b.eval(
       `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; game.timeOfDay = 12.5; try { game.weather?.set?.('clear', { instant: true }); game.weather?.hold?.(); } catch (e) {} for (const id of ['hud','minimap','radar','ps-hud']) { const e = document.getElementById(id); if (e) e.style.display = 'none'; } return 1; })()`,
     );
     let picks = null;
-    if (!o.repick && fs.existsSync(PICKS)) picks = JSON.parse(fs.readFileSync(PICKS, 'utf8'));
+    if (!o.repick && fs.existsSync(PICKS))
+      picks = JSON.parse(fs.readFileSync(PICKS, 'utf8'));
     if (!picks) {
       picks = JSON.parse(await b.eval(PICK_JS));
       fs.writeFileSync(PICKS, JSON.stringify(picks, null, 1));
@@ -219,7 +261,8 @@ await withBrowser(
           picks[k].id = ids[k][0];
           picks[k].x = ids[k][1];
           picks[k].z = ids[k][2];
-          if (ids[k][3] > 5) console.log('pick moved', k, ids[k][3].toFixed(1), 'm');
+          if (ids[k][3] > 5)
+            console.log('pick moved', k, ids[k][3].toFixed(1), 'm');
         }
     }
     if (!picks.keysLane) {
@@ -266,7 +309,10 @@ await withBrowser(
       )
         return;
       console.log('(re)starting game');
-      await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+      await b.waitFor(
+        GAME_READY + " && typeof game.teleport === 'function'",
+        480,
+      );
       await startGame(b);
       await b.eval(
         `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; game.timeOfDay = 12.5; try { game.weather?.set?.('clear', { instant: true }); game.weather?.hold?.(); } catch (e) {} const h = document.getElementById('ps-hud'); if (h) h.style.display = 'none'; return 1; })()`,
@@ -320,7 +366,8 @@ await withBrowser(
           let tiles = 0, meshes = 0; game.scene.traverse((g) => { if (g.isGroup && /^tile-near-/.test(g.name)) { tiles++; g.traverse((m) => { if (m.isMesh) meshes++; }); } });
           res(JSON.stringify({ avgMs: +avg.toFixed(2), med: +ts[ts.length >> 1].toFixed(2), calls: ri.calls, tris: ri.triangles, nearTiles: tiles, meshesPerTile: tiles ? +(meshes / tiles).toFixed(1) : 0 })); } }; requestAnimationFrame(f); })`),
             );
-            if (await b.eval("typeof game.teleport !== 'function'")) throw new Error('reloaded');
+            if (await b.eval("typeof game.teleport !== 'function'"))
+              throw new Error('reloaded');
             await b.eval(
               `(() => { const v = ${JSON.stringify(v)}; game.cameraOverride = (dt, cam) => { cam.position.fromArray(v.eye); cam.lookAt(v.look[0], v.look[1], v.look[2]); return true; }; const h = document.getElementById('ps-hud'); if (h) h.style.display = 'none'; return 1; })()`,
             );
@@ -348,7 +395,9 @@ await withBrowser(
     );
     // per-junction sheets (3 views side by side) + one overview sheet
     for (const id of only) {
-      const fs3 = sheet.filter((p) => path.basename(p).startsWith(`${SET}_${id}_`));
+      const fs3 = sheet.filter((p) =>
+        path.basename(p).startsWith(`${SET}_${id}_`),
+      );
       if (fs3.length)
         try {
           execFileSync('python3', [

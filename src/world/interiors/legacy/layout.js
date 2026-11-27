@@ -15,7 +15,10 @@ const T = {
       [
         'back',
         t === 'grocery' ? 'fridge' : 'fridge',
-        { mix: t === 'grocery' ? 'dairy' : 'drinks', alt: t === 'grocery' ? 'frozen' : 'beer' },
+        {
+          mix: t === 'grocery' ? 'dairy' : 'drinks',
+          alt: t === 'grocery' ? 'frozen' : 'beer',
+        },
       ],
       [
         r() < 0.5 ? 'left' : 'right',
@@ -30,7 +33,11 @@ const T = {
   'aisles-x': (r, t) => ({
     counter: pick(r, ['front-left', 'front-right', 'side-left', 'side-right']),
     walls: [
-      ['back', 'fridge', { mix: t === 'grocery' ? 'frozen' : 'drinks', alt: 'dairy' }],
+      [
+        'back',
+        'fridge',
+        { mix: t === 'grocery' ? 'frozen' : 'drinks', alt: 'dairy' },
+      ],
       ['*', 'wallshelf', { mix: t }],
     ],
     fill: ['aisles', { axis: 'x', mix: t }],
@@ -179,7 +186,12 @@ const T = {
     fill: ['tables', { size: 2 }],
     extras: ['booths-wall', 'plants'],
   }),
-  diner: (r) => ({ counter: 'diner-back', walls: [], fill: ['booths', {}], extras: [] }),
+  diner: (r) => ({
+    counter: 'diner-back',
+    walls: [],
+    fill: ['booths', {}],
+    extras: [],
+  }),
   'restaurant-a': (r) => ({
     counter: 'kitchen-back',
     walls: [],
@@ -280,7 +292,13 @@ const T = {
       ],
       ['*', 'wallshelf', { mix: t === 'hardware' ? 'hardware' : 'auto' }],
     ],
-    fill: ['aisles', { axis: pick(r, ['z', 'x']), mix: t === 'hardware' ? 'hardware' : 'auto' }],
+    fill: [
+      'aisles',
+      {
+        axis: pick(r, ['z', 'x']),
+        mix: t === 'hardware' ? 'hardware' : 'auto',
+      },
+    ],
   }),
   sport: (r) => ({
     counter: pick(r, ['front-left', 'front-right']),
@@ -294,7 +312,16 @@ const T = {
 };
 
 // ---- engine -------------------------------------------------------------------------------------------------
-export function generateLayout({ type, layout, W, D, H, doorX = 0, doorW = 2, seed = 1 }) {
+export function generateLayout({
+  type,
+  layout,
+  W,
+  D,
+  H,
+  doorX = 0,
+  doorW = 2,
+  seed = 1,
+}) {
   const r = srng(seed);
   const tmpl = (T[layout] || T.perimeter)(r, type);
   const x0 = -W / 2 + 0.12,
@@ -332,7 +359,10 @@ export function generateLayout({ type, layout, W, D, H, doorX = 0, doorW = 2, se
   const overl = (a, b, m = 0) =>
     a.ax < b.bx + m && a.bx > b.ax - m && a.az < b.bz + m && a.bz > b.az - m;
   const inside = (q) =>
-    q.ax >= x0 - 1e-3 && q.bx <= x1 + 1e-3 && q.az >= z0 - 1e-3 && q.bz <= z1 + 1e-3;
+    q.ax >= x0 - 1e-3 &&
+    q.bx <= x1 + 1e-3 &&
+    q.az >= z0 - 1e-3 &&
+    q.bz <= z1 + 1e-3;
   const rect = (cx, cz, sx, sz) => ({
     ax: cx - sx / 2,
     bx: cx + sx / 2,
@@ -343,7 +373,8 @@ export function generateLayout({ type, layout, W, D, H, doorX = 0, doorW = 2, se
   const place = (f, { margin = 0.05, ignoreKeep = false, clear = 0 } = {}) => {
     const q = rect(f.x, f.z, f.sx, f.sz);
     if (!inside(q)) return null;
-    for (const o of occ) if (overl(q, o, margin + Math.max(clear, o.clear || 0))) return null;
+    for (const o of occ)
+      if (overl(q, o, margin + Math.max(clear, o.clear || 0))) return null;
     if (!ignoreKeep) for (const k of keep) if (overl(q, k, 0)) return null;
     q.clear = clear;
     q.f = f;
@@ -359,7 +390,15 @@ export function generateLayout({ type, layout, W, D, H, doorX = 0, doorW = 2, se
     const sx = 0.75,
       cx = left ? x0 + 1.25 : x1 - 1.25;
     const f = place(
-      { k: kind, x: cx, z: zCenter, sx, sz: len, face: left ? '+x' : '-x', axis: 'z' },
+      {
+        k: kind,
+        x: cx,
+        z: zCenter,
+        sx,
+        sz: len,
+        face: left ? '+x' : '-x',
+        axis: 'z',
+      },
       { ignoreKeep: true, clear: 0.2 },
     );
     if (!f) return null;
@@ -391,7 +430,14 @@ export function generateLayout({ type, layout, W, D, H, doorX = 0, doorW = 2, se
     );
     if (!f) return null;
     place(
-      { k: 'clerkzone', x: xc, z: z0 + gap / 2, sx: len + 0.4, sz: gap, invisible: true },
+      {
+        k: 'clerkzone',
+        x: xc,
+        z: z0 + gap / 2,
+        sx: len + 0.4,
+        sz: gap,
+        invisible: true,
+      },
       { ignoreKeep: true, margin: 0 },
     );
     out.clerks.push({ x: xc, z: z0 + gap * 0.5, ry: 0 });
@@ -407,27 +453,46 @@ export function generateLayout({ type, layout, W, D, H, doorX = 0, doorW = 2, se
     );
   else if (C === 'side-left' || C === 'side-right')
     sideCounter(C === 'side-left', 0, len(2, 3.6, D * 0.25));
-  else if (C === 'back') backCounter((r() - 0.5) * W * 0.3, len(2.2, 4.5, W * 0.3));
+  else if (C === 'back')
+    backCounter((r() - 0.5) * W * 0.3, len(2.2, 4.5, W * 0.3));
   else if (C === 'cafe-back') {
     const f = backCounter(0, len(3, 7, W * 0.55), 'cafecounter', 0.8, 1.2);
     if (f) out.menu = 'back';
   } else if (C === 'cafe-left' || C === 'cafe-right') {
-    const f = sideCounter(C === 'cafe-left', -D * 0.1, len(2.6, 5, D * 0.45), 'cafecounter');
+    const f = sideCounter(
+      C === 'cafe-left',
+      -D * 0.1,
+      len(2.6, 5, D * 0.45),
+      'cafecounter',
+    );
     if (f) out.menu = C === 'cafe-left' ? 'left' : 'right';
   } else if (C === 'diner-back') {
     backCounter(0, len(4, W - 3, W * 0.7), 'dinercounter', 0.8, 1.4);
     out.kitchen = true;
   } else if (C === 'kitchen-back') {
-    backCounter((r() - 0.5) * W * 0.2, len(3, 6, W * 0.4), 'kitchenpass', 0.6, 1.6);
+    backCounter(
+      (r() - 0.5) * W * 0.2,
+      len(3, 6, W * 0.4),
+      'kitchenpass',
+      0.6,
+      1.6,
+    );
     out.kitchen = true;
   } else if (C === 'bar-left' || C === 'bar-right') {
-    sideCounter(C === 'bar-left', -D * 0.05, len(3, D - 3.4, D * 0.6), 'barcounter');
-  } else if (C === 'bar-back') backCounter(0, len(4, W - 2.5, W * 0.65), 'barcounter', 0.8, 1.3);
+    sideCounter(
+      C === 'bar-left',
+      -D * 0.05,
+      len(3, D - 3.4, D * 0.6),
+      'barcounter',
+    );
+  } else if (C === 'bar-back')
+    backCounter(0, len(4, W - 2.5, W * 0.65), 'barcounter', 0.8, 1.3);
   else if (C === 'teller') {
     const n = Math.max(2, Math.min(6, Math.floor((W - 2) / 1.6)));
     backCounter(0, n * 1.6, 'teller', 0.8, 1.6);
     out.tellers = n;
-  } else if (C === 'icecase') backCounter(0, len(2.8, 6, W * 0.5), 'icecase', 0.9, 1.1);
+  } else if (C === 'icecase')
+    backCounter(0, len(2.8, 6, W * 0.5), 'icecase', 0.9, 1.1);
   else if (C === 'glass-L') {
     sideCounter(r() < 0.5, -D * 0.05, len(2.4, D - 4, D * 0.5), 'glasscounter');
   }
@@ -461,7 +526,13 @@ export function generateLayout({ type, layout, W, D, H, doorX = 0, doorW = 2, se
         );
         out.clerks.push({ x: f.x, z: z0 + 0.8, ry: 0 });
       }
-    } else sideCounter(tmpl.rx === 'side-left', -D * 0.15, len(2.2, 3.6, D * 0.25), 'rxcounter');
+    } else
+      sideCounter(
+        tmpl.rx === 'side-left',
+        -D * 0.15,
+        len(2.2, 3.6, D * 0.25),
+        'rxcounter',
+      );
   }
   if (!out.counterPos) {
     // fallback: something always works
@@ -503,7 +574,12 @@ export function generateLayout({ type, layout, W, D, H, doorX = 0, doorW = 2, se
         ? [x0, x1]
         : [
             z0,
-            z1 - (kind === 'garmentwall' || kind === 'wallshelf' || kind === 'teewall' ? 1.2 : 1.6),
+            z1 -
+              (kind === 'garmentwall' ||
+              kind === 'wallshelf' ||
+              kind === 'teewall'
+                ? 1.2
+                : 1.6),
           ];
     const mk = (a, b) => {
       const L = b - a;
@@ -511,7 +587,17 @@ export function generateLayout({ type, layout, W, D, H, doorX = 0, doorW = 2, se
       const c = (a + b) / 2;
       const f =
         wall === 'back'
-          ? { k: kind, x: c, z: z0 + dp / 2, sx: L, sz: dp, face: '+z', axis: 'x', wall, ...opts }
+          ? {
+              k: kind,
+              x: c,
+              z: z0 + dp / 2,
+              sx: L,
+              sz: dp,
+              face: '+z',
+              axis: 'x',
+              wall,
+              ...opts,
+            }
           : {
               k: kind,
               x: wall === 'left' ? x0 + dp / 2 : x1 - dp / 2,
@@ -556,11 +642,15 @@ export function generateLayout({ type, layout, W, D, H, doorX = 0, doorW = 2, se
   };
   for (const [wall, kind, opts] of tmpl.walls) {
     if (wall === '*') {
-      for (const w of ['left', 'right', 'back']) if (!usedWalls.has(w)) wallRun(w, kind, opts);
+      for (const w of ['left', 'right', 'back'])
+        if (!usedWalls.has(w)) wallRun(w, kind, opts);
     } else wallRun(wall, kind, opts);
   }
   if (tmpl.extras?.includes('fitting-corner'))
-    place({ k: 'fitting', x: x1 - 1.0, z: z0 + 1.6, sx: 1.9, sz: 3.0, face: '-x' }, { margin: 0 });
+    place(
+      { k: 'fitting', x: x1 - 1.0, z: z0 + 1.6, sx: 1.9, sz: 3.0, face: '-x' },
+      { margin: 0 },
+    );
 
   // ---- interior region for fills (inside wall fixtures, behind the entry zone) ------------------------------
   let rx0 = x0,
@@ -570,14 +660,23 @@ export function generateLayout({ type, layout, W, D, H, doorX = 0, doorW = 2, se
   for (const o of occ) {
     // shrink by wall-hugging fixtures
     const f = o.f;
-    if (!f.wall && f.k !== 'clerkzone' && !/counter|teller|icecase|kitchenpass|rxcounter/.test(f.k))
+    if (
+      !f.wall &&
+      f.k !== 'clerkzone' &&
+      !/counter|teller|icecase|kitchenpass|rxcounter/.test(f.k)
+    )
       continue;
-    if (f.wall === 'left' || (o.ax <= x0 + 0.05 && o.bx < 0)) rx0 = Math.max(rx0, o.bx);
-    else if (f.wall === 'right' || (o.bx >= x1 - 0.05 && o.ax > 0)) rx1 = Math.min(rx1, o.ax);
+    if (f.wall === 'left' || (o.ax <= x0 + 0.05 && o.bx < 0))
+      rx0 = Math.max(rx0, o.bx);
+    else if (f.wall === 'right' || (o.bx >= x1 - 0.05 && o.ax > 0))
+      rx1 = Math.min(rx1, o.ax);
     if (
       f.wall === 'back' ||
       o.az <= z0 + 0.05 ||
-      (/teller|kitchenpass|cafecounter|dinercounter|icecase|barcounter/.test(f.k) && f.axis === 'x')
+      (/teller|kitchenpass|cafecounter|dinercounter|icecase|barcounter/.test(
+        f.k,
+      ) &&
+        f.axis === 'x')
     )
       rz0 = Math.max(rz0, o.bz);
   }
@@ -762,7 +861,14 @@ export function generateLayout({ type, layout, W, D, H, doorX = 0, doorW = 2, se
   } else if (fill === 'dance') {
     const s = Math.min(RW + 2, RD + 2, 9);
     const f = place(
-      { k: 'dancefloor', x: (rx0 + rx1) / 2, z: (rz0 + rz1) / 2, sx: s, sz: s, walkable: true },
+      {
+        k: 'dancefloor',
+        x: (rx0 + rx1) / 2,
+        z: (rz0 + rz1) / 2,
+        sx: s,
+        sz: s,
+        walkable: true,
+      },
       { margin: 0.2 },
     );
     if (f)
@@ -775,7 +881,10 @@ export function generateLayout({ type, layout, W, D, H, doorX = 0, doorW = 2, se
         });
   } else if (fill === 'queue') {
     const qz = z0 + 1.6 + 0.8 + 1.4;
-    place({ k: 'ropeposts', x: 0, z: qz + 1.0, sx: Math.min(4, W - 4), sz: 1.4 }, { margin: 0.2 });
+    place(
+      { k: 'ropeposts', x: 0, z: qz + 1.0, sx: Math.min(4, W - 4), sz: 1.4 },
+      { margin: 0.2 },
+    );
   }
 
   // ---- extras ---------------------------------------------------------------------------------------------
@@ -800,12 +909,20 @@ export function generateLayout({ type, layout, W, D, H, doorX = 0, doorW = 2, se
     tryCorner('mannequin', 0.6, 0.6);
     tryCorner('mannequin', 0.6, 0.6);
   }
-  if (ex.includes('spinner-shades')) tryCorner('spinner', 0.7, 0.7, { mix: 'shades' });
-  if (ex.includes('spinner-cards')) tryCorner('spinner', 0.7, 0.7, { mix: 'cards' });
-  if (ex.includes('waxtable')) tryCorner('souvenirtable', 1.1, 0.8, { mix: 'wax' });
-  if (ex.includes('perfumecase')) tryCorner('glasscase', 0.8, 1.8, { mix: 'perfume' });
+  if (ex.includes('spinner-shades'))
+    tryCorner('spinner', 0.7, 0.7, { mix: 'shades' });
+  if (ex.includes('spinner-cards'))
+    tryCorner('spinner', 0.7, 0.7, { mix: 'cards' });
+  if (ex.includes('waxtable'))
+    tryCorner('souvenirtable', 1.1, 0.8, { mix: 'wax' });
+  if (ex.includes('perfumecase'))
+    tryCorner('glasscase', 0.8, 1.8, { mix: 'perfume' });
   if (ex.includes('consoles'))
-    tryCorner('gondola-short', 0.9, 2.0, { mix: 'consoles', double: true, axis: 'z' });
+    tryCorner('gondola-short', 0.9, 2.0, {
+      mix: 'consoles',
+      double: true,
+      axis: 'z',
+    });
   if (ex.includes('beerstack')) tryCorner('beerstack', 1.0, 1.0);
   if (ex.includes('fridge-small'))
     tryCorner('fridge', 0.8, 1.6, { face: '+x', mix: 'drinks', axis: 'z' });
@@ -833,8 +950,14 @@ export function generateLayout({ type, layout, W, D, H, doorX = 0, doorW = 2, se
     if (f) out.clerks.push({ x: 0, z: z0 + 0.9, ry: 0, role: 'dj' });
   }
   if (ex.includes('speakers')) {
-    place({ k: 'speakerstack', x: x0 + 0.5, z: z0 + 0.6, sx: 0.8, sz: 0.8 }, { margin: 0 });
-    place({ k: 'speakerstack', x: x1 - 0.5, z: z0 + 0.6, sx: 0.8, sz: 0.8 }, { margin: 0 });
+    place(
+      { k: 'speakerstack', x: x0 + 0.5, z: z0 + 0.6, sx: 0.8, sz: 0.8 },
+      { margin: 0 },
+    );
+    place(
+      { k: 'speakerstack', x: x1 - 0.5, z: z0 + 0.6, sx: 0.8, sz: 0.8 },
+      { margin: 0 },
+    );
   }
   if (ex.includes('lounges') || ex.includes('booths-wall')) {
     const left = !(C === 'bar-left'),
@@ -863,7 +986,10 @@ export function generateLayout({ type, layout, W, D, H, doorX = 0, doorW = 2, se
     const f = place(
       {
         k: 'windowbar',
-        x: doorX > 0 ? (x0 + doorX - doorW / 2) / 2 - 0.3 : (x1 + doorX + doorW / 2) / 2 + 0.3,
+        x:
+          doorX > 0
+            ? (x0 + doorX - doorW / 2) / 2 - 0.3
+            : (x1 + doorX + doorW / 2) / 2 + 0.3,
         z: z1 - 0.35,
         sx: Math.min(4, W / 2 - doorW),
         sz: 0.45,
@@ -877,7 +1003,13 @@ export function generateLayout({ type, layout, W, D, H, doorX = 0, doorW = 2, se
   if (ex.includes('desks')) {
     for (const s of [-1, 1])
       place(
-        { k: 'desk', x: s * (W / 2 - 1.6), z: z1 - entryDepth - 1.4, sx: 1.6, sz: 0.8 },
+        {
+          k: 'desk',
+          x: s * (W / 2 - 1.6),
+          z: z1 - entryDepth - 1.4,
+          sx: 1.6,
+          sz: 0.8,
+        },
         { margin: 0.2 },
       );
   }
@@ -888,7 +1020,10 @@ export function generateLayout({ type, layout, W, D, H, doorX = 0, doorW = 2, se
     tryCorner('foldtable', 1.3, 0.9);
   }
   if (ex.includes('brochure')) {
-    place({ k: 'brochure', x: 0, z: (z0 + z1) / 2 + 1.5, sx: 1.2, sz: 1.2 }, { margin: 0.4 });
+    place(
+      { k: 'brochure', x: 0, z: (z0 + z1) / 2 + 1.5, sx: 1.2, sz: 1.2 },
+      { margin: 0.4 },
+    );
   }
 
   out.occ = occ.filter((o) => !o.f.walkable);
@@ -913,13 +1048,17 @@ export function buildNav(L, cell = 0.4) {
       i1 = Math.min(nx - 1, Math.floor((o.bx + R - L.x0) / cell - 0.5));
     const j0 = Math.max(0, Math.ceil((o.az - R - L.z0) / cell - 0.5)),
       j1 = Math.min(nz - 1, Math.floor((o.bz + R - L.z0) / cell - 0.5));
-    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) grid[i + j * nx] = 1;
+    for (let j = j0; j <= j1; j++)
+      for (let i = i0; i <= i1; i++) grid[i + j * nx] = 1;
   }
   const toCell = (x, z) => [
     Math.max(0, Math.min(nx - 1, Math.floor((x - L.x0) / cell))),
     Math.max(0, Math.min(nz - 1, Math.floor((z - L.z0) / cell))),
   ];
-  const center = (i, j) => ({ x: L.x0 + (i + 0.5) * cell, z: L.z0 + (j + 0.5) * cell });
+  const center = (i, j) => ({
+    x: L.x0 + (i + 0.5) * cell,
+    z: L.z0 + (j + 0.5) * cell,
+  });
   const nearestFree = (x, z) => {
     const [ci, cj] = toCell(x, z);
     for (let rr = 0; rr < 8; rr++)

@@ -31,11 +31,41 @@ export const KEYS = {
 // Surface materials. pen = how many meters of this material a "unit" bullet (pen power 1) gets through,
 // ric = chance of a ricochet at a grazing angle, hard = 0..1 (drives spark / chip intensity).
 export const MATERIALS = {
-  concrete: { pen: 0.06, ric: 0.35, hard: 1.0, decal: 'concrete', sound: 'concrete' },
-  asphalt: { pen: 0.05, ric: 0.25, hard: 0.9, decal: 'concrete', sound: 'concrete' },
-  brick: { pen: 0.07, ric: 0.25, hard: 0.9, decal: 'concrete', sound: 'concrete' },
-  stucco: { pen: 0.1, ric: 0.15, hard: 0.7, decal: 'concrete', sound: 'concrete' },
-  tile: { pen: 0.05, ric: 0.3, hard: 0.95, decal: 'concrete', sound: 'concrete' },
+  concrete: {
+    pen: 0.06,
+    ric: 0.35,
+    hard: 1.0,
+    decal: 'concrete',
+    sound: 'concrete',
+  },
+  asphalt: {
+    pen: 0.05,
+    ric: 0.25,
+    hard: 0.9,
+    decal: 'concrete',
+    sound: 'concrete',
+  },
+  brick: {
+    pen: 0.07,
+    ric: 0.25,
+    hard: 0.9,
+    decal: 'concrete',
+    sound: 'concrete',
+  },
+  stucco: {
+    pen: 0.1,
+    ric: 0.15,
+    hard: 0.7,
+    decal: 'concrete',
+    sound: 'concrete',
+  },
+  tile: {
+    pen: 0.05,
+    ric: 0.3,
+    hard: 0.95,
+    decal: 'concrete',
+    sound: 'concrete',
+  },
   metal: { pen: 0.012, ric: 0.55, hard: 1.0, decal: 'metal', sound: 'metal' },
   vehicle: { pen: 0.02, ric: 0.3, hard: 1.0, decal: 'metal', sound: 'metal' },
   wood: { pen: 0.35, ric: 0.04, hard: 0.4, decal: 'wood', sound: 'wood' },
@@ -105,7 +135,11 @@ export function ensureCombat(game) {
   };
   c.noise = (pos, loudness, kind = 'shot') => {
     try {
-      game.emit?.('noise', { position: pos.clone ? pos.clone() : pos, loudness, kind });
+      game.emit?.('noise', {
+        position: pos.clone ? pos.clone() : pos,
+        loudness,
+        kind,
+      });
     } catch (e) {
       /* */
     }
@@ -151,7 +185,11 @@ export function materialOf(game, col, point, normal) {
     for (const v of game.vehicles?.list || [])
       if (v.body && v.body.handle === body.handle) return 'vehicle';
     try {
-      if (body.isDynamic() && col.collisionGroups && (col.collisionGroups() >>> 16) & 0x007c)
+      if (
+        body.isDynamic() &&
+        col.collisionGroups &&
+        (col.collisionGroups() >>> 16) & 0x007c
+      )
         return 'flesh';
     } catch (e) {
       /* */
@@ -175,7 +213,8 @@ export function materialOf(game, col, point, normal) {
     } catch (e) {
       gh = null;
     }
-    if (Number.isFinite(gh) && point.y - gh > 1.2) return s === 'wood' ? 'wood' : 'concrete';
+    if (Number.isFinite(gh) && point.y - gh > 1.2)
+      return s === 'wood' ? 'wood' : 'concrete';
     return SURF_MAP[s] || 'concrete';
   }
   if (s === 'wood') return 'wood';
@@ -218,7 +257,8 @@ export function releasePlayer(game, owner) {
 export function claimCamera(game, owner, fn, prio = 1) {
   const c = ensureCombat(game);
   if (game.cameraOverride && c.cameraOwner == null) return false; // another track owns the camera
-  if (c.cameraOwner && c.cameraOwner !== owner && c.cameraPrio > prio) return false;
+  if (c.cameraOwner && c.cameraOwner !== owner && c.cameraPrio > prio)
+    return false;
   c.cameraOwner = owner;
   c.cameraPrio = prio;
   c._camFn = fn;
@@ -247,19 +287,30 @@ export function releaseCamera(game, owner) {
 
 // ---------------------------------------------------------------- damage routing
 // target: { kind: 'ped' | 'cop' | 'npc' | 'player', obj }
-export function damageTarget(game, target, amount, dir, kind = 'bullet', info = {}) {
+export function damageTarget(
+  game,
+  target,
+  amount,
+  dir,
+  kind = 'bullet',
+  info = {},
+) {
   if (!target) return;
   const G = ensureCombat(game).G;
-  const d = dir?.clone ? dir.clone() : new THREE.Vector3(dir?.x || 0, dir?.y || 0, dir?.z || 1);
+  const d = dir?.clone
+    ? dir.clone()
+    : new THREE.Vector3(dir?.x || 0, dir?.y || 0, dir?.z || 1);
   try {
     if (target.kind === 'player')
       G.damagePlayer
         ? G.damagePlayer(amount, info.from || kind)
         : (game.player.health = Math.max(0, game.player.health - amount));
-    else if (target.kind === 'ped') game.peds?.damage?.(target.obj, amount, d, kind, info);
+    else if (target.kind === 'ped')
+      game.peds?.damage?.(target.obj, amount, d, kind, info);
     else if (target.kind === 'cop')
       G.police?.damageCop?.(target.obj, amount, d, kind, info.point, info);
-    else if (target.kind === 'npc') G.damageNpc?.(target.obj, amount, d, kind, info.point, info);
+    else if (target.kind === 'npc')
+      G.damageNpc?.(target.obj, amount, d, kind, info.point, info);
   } catch (e) {
     console.warn('[combat] damage', e);
   }
@@ -310,7 +361,8 @@ export const smooth = (t) => {
   return t * t * (3 - 2 * t);
 };
 export const wrapAngle = (a) => Math.atan2(Math.sin(a), Math.cos(a));
-export const damp = (x, target, rate, dt) => x + (target - x) * (1 - Math.exp(-rate * dt));
+export const damp = (x, target, rate, dt) =>
+  x + (target - x) * (1 - Math.exp(-rate * dt));
 const _q = new THREE.Quaternion(),
   _pq = new THREE.Quaternion(),
   _ax = new THREE.Vector3();
@@ -349,13 +401,22 @@ export function rayStatic(game, o, d, len, withNormal = true, flags = null) {
           undefined,
           game.player.collider || undefined,
         )
-      : game.world.castRay(ray, len, true, f, undefined, game.player.collider || undefined);
+      : game.world.castRay(
+          ray,
+          len,
+          true,
+          f,
+          undefined,
+          game.player.collider || undefined,
+        );
     if (!h) return null;
     const t = h.timeOfImpact ?? h.toi;
     return {
       t,
       point: new THREE.Vector3(o.x + d.x * t, o.y + d.y * t, o.z + d.z * t),
-      normal: h.normal ? new THREE.Vector3(h.normal.x, h.normal.y, h.normal.z) : null,
+      normal: h.normal
+        ? new THREE.Vector3(h.normal.x, h.normal.y, h.normal.z)
+        : null,
       collider: h.collider,
     };
   } catch (e) {
@@ -367,7 +428,8 @@ let _cap = null;
 export function capsuleFits(game, x, y, z, shrink = 0.03) {
   try {
     const R = game.RAPIER;
-    if (!_cap || _cap.R !== R) _cap = { R, shape: new R.Capsule(0.55 - shrink, 0.32 - shrink) };
+    if (!_cap || _cap.R !== R)
+      _cap = { R, shape: new R.Capsule(0.55 - shrink, 0.32 - shrink) };
     return !game.world.intersectionWithShape(
       { x, y: y + 0.87 + 0.06, z },
       { x: 0, y: 0, z: 0, w: 1 },

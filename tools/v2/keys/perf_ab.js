@@ -4,7 +4,9 @@
   game.scene.traverse((o) => {
     const n = (o.name || '') + ' ' + (o.material?.name || '');
     if (
-      /keysYard|keysStops|keysDock|keysLots|dockPiles|keys:|kit:pier|planter/.test(n) &&
+      /keysYard|keysStops|keysDock|keysLots|dockPiles|keys:|kit:pier|planter/.test(
+        n,
+      ) &&
       (o.isMesh || o.isInstancedMesh || o.isGroup)
     )
       keys.push(o);

@@ -35,7 +35,12 @@ const G = {
   O: ['r', 'r', 84, 'E42 50 33 41 0 360'],
   P: ['s', 'r', 71, 'M9 0 L9 100|M9 91 L40 91 E40 68.5 22 22.5 90 -90 L9 46'],
   Q: ['r', 'r', 84, 'E42 50 33 41 0 360|M50 26 L80 -8 ^-4 100'],
-  R: ['s', 'o', 75, 'M9 0 L9 100|M9 91 L42 91 E42 69.5 22 21.5 90 -90 L9 48|M40 48 L72 -6 ^0 100'],
+  R: [
+    's',
+    'o',
+    75,
+    'M9 0 L9 100|M9 91 L42 91 E42 69.5 22 21.5 90 -90 L9 48|M40 48 L72 -6 ^0 100',
+  ],
   S: ['r', 'r', 74, 'E37 71.5 26 19.5 38 270 E37 30.5 28 21.5 90 -142'],
   T: ['o', 'o', 70, 'M35 0 L35 100|M0 91 L70 91'],
   U: ['s', 's', 76, 'M9 100 L9 36 E38 36 29 27 180 360 L67 100'],
@@ -44,7 +49,12 @@ const G = {
   X: ['o', 'o', 78, 'M3 -6 L75 106 ^0 100|M3 106 L75 -6 ^0 100'],
   Y: ['o', 'o', 78, 'M0 110 L39 46 L78 110 ^0 100|M39 48 L39 0'],
   Z: ['o', 'o', 70, 'M3 91 L66 91 L4 9 L67 9'],
-  a: ['r', 's', 64, 'M55 0 L55 45 E32 45 23 18 0 152|M55 37 L30 37 E30 23 21 14 90 270 L55 9'],
+  a: [
+    'r',
+    's',
+    64,
+    'M55 0 L55 45 E32 45 23 18 0 152|M55 37 L30 37 E30 23 21 14 90 270 L55 9',
+  ],
   b: ['s', 'r', 70, 'M9 0 L9 100|E35 36 26 27 0 360'],
   c: ['r', 'o', 58, 'E33 36 24 27 50 310'],
   d: ['r', 's', 70, 'E35 36 26 27 0 360|M61 0 L61 100'],
@@ -56,7 +66,12 @@ const G = {
   j: ['o', 's', 34, 'M25 72 L25 -6 E7 -6 18 13 0 -115|M25 84 L25 100'],
   k: ['s', 'o', 64, 'M9 0 L9 100|M62 80 L9 26 ^0 72|M28 46 L64 -6 ^0 72'],
   l: ['s', 'o', 32, 'M9 100 L9 20 E24 20 15 11 180 285'],
-  m: ['s', 's', 102, 'M9 0 L9 72|M9 46 E30 46 21 17 180 0 L51 0|M51 46 E72 46 21 17 180 0 L93 0'],
+  m: [
+    's',
+    's',
+    102,
+    'M9 0 L9 72|M9 46 E30 46 21 17 180 0 L51 0|M51 46 E72 46 21 17 180 0 L93 0',
+  ],
   n: ['s', 's', 66, 'M9 0 L9 72|M9 44 E33 44 24 19 180 0 L57 0'],
   o: ['r', 'r', 66, 'E33 36 24 27 0 360'],
   p: ['s', 'r', 70, 'M9 72 L9 -28|E35 36 26 27 0 360'],
@@ -98,7 +113,12 @@ const G = {
     'M78 -6 L27 62 E39 78 14 13 205 -25 L14 36 E36 26 26 17 150 392 L74 52 ^0 100',
   ],
   '+': ['o', 'o', 64, 'M32 18 L32 82|M2 50 L62 50'],
-  $: ['r', 'r', 74, 'E37 71.5 26 19.5 38 270 E37 30.5 28 21.5 90 -142|M37 -10 L37 110'],
+  $: [
+    'r',
+    'r',
+    74,
+    'E37 71.5 26 19.5 38 270 E37 30.5 28 21.5 90 -142|M37 -10 L37 110',
+  ],
   '#': ['o', 'o', 76, 'M24 6 L32 94|M48 6 L56 94|M4 66 L74 66|M2 34 L72 34'],
   '·': ['s', 's', 22, 'M11 40 L11 58'],
   '°': ['r', 'r', 34, 'E17 82 9 9 0 360'],
@@ -193,8 +213,14 @@ function parseGlyph(ch) {
           const t = i / 28,
             u = 1 - t;
           pts.push([
-            u * u * u * px + 3 * u * u * t * c[1] + 3 * u * t * t * c[3] + t * t * t * c[5],
-            u * u * u * py + 3 * u * u * t * c[2] + 3 * u * t * t * c[4] + t * t * t * c[6],
+            u * u * u * px +
+              3 * u * u * t * c[1] +
+              3 * u * t * t * c[3] +
+              t * t * t * c[5],
+            u * u * u * py +
+              3 * u * u * t * c[2] +
+              3 * u * t * t * c[4] +
+              t * t * t * c[6],
           ]);
         }
         px = c[5];
@@ -203,7 +229,10 @@ function parseGlyph(ch) {
     }
     const closed =
       pts.length > 3 &&
-      Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]) < 0.5;
+      Math.hypot(
+        pts[0][0] - pts[pts.length - 1][0],
+        pts[0][1] - pts[pts.length - 1][1],
+      ) < 0.5;
     strokes.push({ cmds, clip, pts, closed });
   }
   const lower = ch >= 'a' && ch <= 'z';
@@ -327,8 +356,12 @@ export function layoutText(text, { xs = 1, gap = 20, kern = true } = {}) {
       continue;
     }
     const [base, mark] = splitAccent(raw);
-    const g = parseGlyph(base) || parseGlyph(base.toUpperCase()) || parseGlyph('-');
-    if (prev) x += gap * (GAP[prev.r + g.l] ?? 1) + (kern ? (KERN[prevCh + base] || 0) * xs : 0);
+    const g =
+      parseGlyph(base) || parseGlyph(base.toUpperCase()) || parseGlyph('-');
+    if (prev)
+      x +=
+        gap * (GAP[prev.r + g.l] ?? 1) +
+        (kern ? (KERN[prevCh + base] || 0) * xs : 0);
     items.push({ g, x, mark });
     x += g.w * xs;
     prev = g;
@@ -349,13 +382,17 @@ export const SERIES = {
 };
 export function measureFHWA(text, capH, series = 'EM', tracking = 1) {
   const S = typeof series === 'string' ? SERIES[series] : series;
-  return (layoutText(text, { xs: S.xs, gap: S.gap * tracking }).width * capH) / 100;
+  return (
+    (layoutText(text, { xs: S.xs, gap: S.gap * tracking }).width * capH) / 100
+  );
 }
 function traceStroke(ctx, st, ox, oy, k, xs, hh, lower) {
   ctx.beginPath();
   for (const c of st.cmds) {
-    if (c[0] === 'M') ctx.moveTo(ox + c[1] * xs * k, oy - yRemap(c[2], hh, lower) * k);
-    else if (c[0] === 'L') ctx.lineTo(ox + c[1] * xs * k, oy - yRemap(c[2], hh, lower) * k);
+    if (c[0] === 'M')
+      ctx.moveTo(ox + c[1] * xs * k, oy - yRemap(c[2], hh, lower) * k);
+    else if (c[0] === 'L')
+      ctx.lineTo(ox + c[1] * xs * k, oy - yRemap(c[2], hh, lower) * k);
     else if (c[0] === 'Q')
       ctx.quadraticCurveTo(
         ox + c[1] * xs * k,
@@ -381,7 +418,14 @@ function drawMark(ctx, mark, cx, topY, k, lw) {
   const y = topY - 14 * k;
   if (mark === 'tilde') {
     ctx.moveTo(cx - 20 * k, y + 3 * k);
-    ctx.bezierCurveTo(cx - 10 * k, y - 12 * k, cx + 8 * k, y + 12 * k, cx + 20 * k, y - 4 * k);
+    ctx.bezierCurveTo(
+      cx - 10 * k,
+      y - 12 * k,
+      cx + 8 * k,
+      y + 12 * k,
+      cx + 20 * k,
+      y - 4 * k,
+    );
   } else if (mark === 'acute') {
     ctx.moveTo(cx - 6 * k, y + 7 * k);
     ctx.lineTo(cx + 10 * k, y - 9 * k);
@@ -403,7 +447,13 @@ export function drawFHWA(
   x,
   y,
   capH,
-  { series = 'EM', color = '#fff', align = 'left', tracking = 1, weight = 1 } = {},
+  {
+    series = 'EM',
+    color = '#fff',
+    align = 'left',
+    tracking = 1,
+    weight = 1,
+  } = {},
 ) {
   const S = typeof series === 'string' ? SERIES[series] : series,
     k = capH / 100;
@@ -426,7 +476,12 @@ export function drawFHWA(
       if (clip) {
         ctx.save();
         ctx.beginPath();
-        ctx.rect(ox - capH, y - clip[1] * k, capH * 3 + g.w * k, (clip[1] - clip[0]) * k);
+        ctx.rect(
+          ox - capH,
+          y - clip[1] * k,
+          capH * 3 + g.w * k,
+          (clip[1] - clip[0]) * k,
+        );
         ctx.clip();
       }
       traceStroke(ctx, st, ox, y, k, S.xs, hh, g.lower);
@@ -435,7 +490,14 @@ export function drawFHWA(
       if (clip) ctx.restore();
     }
     if (it.mark)
-      drawMark(ctx, it.mark, ox + (g.w * S.xs * k) / 2, y - (g.lower ? 72 : 100) * k, k, lw);
+      drawMark(
+        ctx,
+        it.mark,
+        ox + (g.w * S.xs * k) / 2,
+        y - (g.lower ? 72 : 100) * k,
+        k,
+        lw,
+      );
   }
   ctx.restore();
   return W;
@@ -509,7 +571,9 @@ export const PEN_STYLES = {
 };
 export function measurePen(text, capH, style = 'roman', tracking = 1) {
   const S = typeof style === 'string' ? PEN_STYLES[style] : style;
-  return (layoutText(text, { xs: S.xs, gap: S.gap * tracking }).width * capH) / 100;
+  return (
+    (layoutText(text, { xs: S.xs, gap: S.gap * tracking }).width * capH) / 100
+  );
 }
 // Builds one Path2D with the whole text (fill it with 'nonzero'). grow (canvas units) fattens every stroke: use it for
 // outlines, shadows and the carved "island" under a letter. Returns { path, width, x0 }.
@@ -538,7 +602,9 @@ export function penPath(
   const place = (px, py) => {
     if (!arc) return [px, py];
     const s = px - x,
-      ang = (arc.dir >= 0 ? -Math.PI / 2 : Math.PI / 2) + ((arc.dir >= 0 ? 1 : -1) * s) / arc.r,
+      ang =
+        (arc.dir >= 0 ? -Math.PI / 2 : Math.PI / 2) +
+        ((arc.dir >= 0 ? 1 : -1) * s) / arc.r,
       rr = arc.r + (arc.dir >= 0 ? 1 : -1) * (y - py);
     return [arc.cx + Math.cos(ang) * rr, arc.cy + Math.sin(ang) * rr];
   };
@@ -574,7 +640,9 @@ export function penPath(
         if (clip && (gy < clip[0] || gy > clip[1])) continue;
         const t = n > 1 ? i / (n - 1) : 0.5,
           sw = S.swell
-            ? 1 - S.swell + S.swell * Math.sin(Math.PI * clamp(t * 1.15 - 0.05)) * 1.6
+            ? 1 -
+              S.swell +
+              S.swell * Math.sin(Math.PI * clamp(t * 1.15 - 0.05)) * 1.6
             : 1;
         const [px, py] = P(gx, gy);
         path.moveTo(px + a * sw, py); // avoid a connecting line between stamps
@@ -590,16 +658,30 @@ export function penPath(
       }
       if (!s.closed && n > 2) {
         // terminals: first and last usable points with their outward tangents (glyph units)
-        const first = clip ? s.pts.findIndex((p) => p[1] >= clip[0] && p[1] <= clip[1]) : 0;
+        const first = clip
+          ? s.pts.findIndex((p) => p[1] >= clip[0] && p[1] <= clip[1])
+          : 0;
         let last = n - 1;
         if (clip) {
-          while (last > 0 && (s.pts[last][1] < clip[0] || s.pts[last][1] > clip[1])) last--;
+          while (
+            last > 0 &&
+            (s.pts[last][1] < clip[0] || s.pts[last][1] > clip[1])
+          )
+            last--;
         }
         if (first >= 0 && last > first + 1) {
           const f2 = s.pts[Math.min(n - 1, first + 3)],
             l2 = s.pts[Math.max(0, last - 3)];
-          ends.push({ p: s.pts[first], t: [s.pts[first][0] - f2[0], s.pts[first][1] - f2[1]], s });
-          ends.push({ p: s.pts[last], t: [s.pts[last][0] - l2[0], s.pts[last][1] - l2[1]], s });
+          ends.push({
+            p: s.pts[first],
+            t: [s.pts[first][0] - f2[0], s.pts[first][1] - f2[1]],
+            s,
+          });
+          ends.push({
+            p: s.pts[last],
+            t: [s.pts[last][0] - l2[0], s.pts[last][1] - l2[1]],
+            s,
+          });
         }
       }
     }
@@ -644,7 +726,10 @@ export function penPath(
           const r = lrot + tl,
             cr = Math.cos(r),
             sr = Math.sin(r);
-          const loc = (lx, ly) => [cx + lx * cr - ly * sr, cy + lx * sr + ly * cr];
+          const loc = (lx, ly) => [
+            cx + lx * cr - ly * sr,
+            cy + lx * sr + ly * cr,
+          ];
           const sgn = foot ? -1 : 1; // canvas y direction from the guide line into the letter
           const y0 = -sgn * grow,
             y1 = sgn * T,
@@ -667,7 +752,13 @@ export function penPath(
           q2 = loc(-hw - Ll, y1);
           path.quadraticCurveTo(c1[0], c1[1], q2[0], q2[1]);
           path.closePath();
-        } else if (S.serif && free && Math.abs(tx) > 0.92 && !g.lower && ey > 5) {
+        } else if (
+          S.serif &&
+          free &&
+          Math.abs(tx) > 0.92 &&
+          !g.lower &&
+          ey > 5
+        ) {
           // beak on a free horizontal bar end (E, F, T, Z, L, 2, 5, 7)
           const [cx, cy] = P(ex, ey),
             d = tx > 0 ? 1 : -1,

@@ -60,7 +60,9 @@ export function productCell(id) {
     px = f.px || 128,
     w = Math.round(px * (f.aspect || 1.5)),
     h = Math.round(px / 0.8);
-  return GLOBAL.cell('prod:' + id, w, h, (g, cw, ch) => paintCell(g, cw, ch, p, getBrand(p.brand)));
+  return GLOBAL.cell('prod:' + id, w, h, (g, cw, ch) =>
+    paintCell(g, cw, ch, p, getBrand(p.brand)),
+  );
 }
 export function productSize(id) {
   return productGeometry(id).userData.size;
@@ -75,7 +77,10 @@ const B = (id, name, primary, secondary, accent, logo = {}, extra = {}) => ({
   ...extra,
 });
 registerBrands([
-  B('generic', 'Value', '#f2f2f2', '#2a2a2a', '#d02a2a', { font: 'block', shape: 'plain' }),
+  B('generic', 'Value', '#f2f2f2', '#2a2a2a', '#d02a2a', {
+    font: 'block',
+    shape: 'plain',
+  }),
   B(
     'zumbo',
     'Zumbo',
@@ -109,7 +114,13 @@ registerBrands([
     '#0d0f12',
     '#b6ff1a',
     '#b6ff1a',
-    { font: 'impact', shape: 'plain', on: '#b6ff1a', icon: 'bolt', upper: true },
+    {
+      font: 'impact',
+      shape: 'plain',
+      on: '#b6ff1a',
+      icon: 'bolt',
+      upper: true,
+    },
     { tagline: 'Energy that hits back' },
   ),
   B(
@@ -163,7 +174,13 @@ registerBrands([
     '#bfe9ec',
     '#0e7c86',
     '#f4f4f4',
-    { font: 'deco', shape: 'badge', ink: '#ffffff', on: '#0e7c86', icon: 'palm' },
+    {
+      font: 'deco',
+      shape: 'badge',
+      ink: '#ffffff',
+      on: '#0e7c86',
+      icon: 'palm',
+    },
     { tagline: 'Easy like the Keys' },
   ),
   B(
@@ -307,7 +324,13 @@ registerBrands([
     '#2e9d39',
     '#ffffff',
     '#f2b01e',
-    { font: 'slab', shape: 'badge', ink: '#2e9d39', on: '#ffffff', upper: true },
+    {
+      font: 'slab',
+      shape: 'badge',
+      ink: '#2e9d39',
+      on: '#ffffff',
+      upper: true,
+    },
     { tagline: 'Como en casa' },
   ),
   B('caiman', 'Caimán', '#a01218', '#f2e6c8', '#c9a24a', {
@@ -335,7 +358,14 @@ registerBrands([
     '#0c8a5a',
     '#ffd21f',
     '#ffffff',
-    { font: 'block', shape: 'badge', ink: '#0c8a5a', on: '#ffd21f', icon: 'sun', iconC: '#ff8a1f' },
+    {
+      font: 'block',
+      shape: 'badge',
+      ink: '#0c8a5a',
+      on: '#ffd21f',
+      icon: 'sun',
+      iconC: '#ff8a1f',
+    },
     { tagline: 'Somebody has to win' },
   ),
   B(
@@ -344,7 +374,13 @@ registerBrands([
     '#16181c',
     '#f2b01e',
     '#e8262a',
-    { font: 'impact', shape: 'slant', ink: '#16181c', on: '#f2b01e', upper: true },
+    {
+      font: 'impact',
+      shape: 'slant',
+      ink: '#16181c',
+      on: '#f2b01e',
+      upper: true,
+    },
     { tagline: 'Full synthetic motor oil' },
   ),
   B('ledger', 'The Southline Ledger', '#f3efe4', '#16181c', '#16181c', {
@@ -401,7 +437,18 @@ const N = (kcal, fat, carbs, sugar, protein, sodium, x = {}) => ({
   sodium,
   ...x,
 });
-const drink = (id, name, brand, form, params, price, net, nut, art, x = {}) => ({
+const drink = (
+  id,
+  name,
+  brand,
+  form,
+  params,
+  price,
+  net,
+  nut,
+  art,
+  x = {},
+) => ({
   id,
   name,
   brand,
@@ -416,7 +463,18 @@ const drink = (id, name, brand, form, params, price, net, nut, art, x = {}) => (
   sips: 6,
   ...x,
 });
-const snack = (id, name, brand, form, params, price, net, nut, art, x = {}) => ({
+const snack = (
+  id,
+  name,
+  brand,
+  form,
+  params,
+  price,
+  net,
+  nut,
+  art,
+  x = {},
+) => ({
   id,
   name,
   brand,
@@ -488,7 +546,11 @@ registerProducts([
     '2 LITERS',
     N(800, 0, 216, 216, 0, 250, { caffeine: 190 }),
     { flavor: 'Original' },
-    { swatch: ['#c8102e', '#2a1208', '#ffffff', '#ccc'], shelf: 'shelf', sips: 20 },
+    {
+      swatch: ['#c8102e', '#2a1208', '#ffffff', '#ccc'],
+      shelf: 'shelf',
+      sips: 20,
+    },
   ),
   drink(
     'tiki-orange',
@@ -510,7 +572,13 @@ registerProducts([
     1.69,
     '12 FL OZ',
     N(180, 0, 47, 46, 0, 45),
-    { bg: '#f2c81e', bg2: '#1fa24a', icon: 'pineapple', iconC: '#f7d43a', flavor: 'Piña' },
+    {
+      bg: '#f2c81e',
+      bg2: '#1fa24a',
+      icon: 'pineapple',
+      iconC: '#f7d43a',
+      flavor: 'Piña',
+    },
   ),
   drink(
     'tiki-orange-20',
@@ -524,11 +592,21 @@ registerProducts([
     { icon: 'citrus', iconC: '#ff9a1f', flavor: 'Naranja' },
     { swatch: ['#ff7a1a', '#ff8a1a', '#ffe14d', '#ccc'] },
   ),
-  drink('limonazo', 'Limonazo', 'limonazo', 'can', {}, 1.69, '12 FL OZ', N(140, 0, 38, 38, 0, 65), {
-    icon: 'citrus',
-    iconC: '#b7e33a',
-    flavor: 'Lemon-Lime',
-  }),
+  drink(
+    'limonazo',
+    'Limonazo',
+    'limonazo',
+    'can',
+    {},
+    1.69,
+    '12 FL OZ',
+    N(140, 0, 38, 38, 0, 65),
+    {
+      icon: 'citrus',
+      iconC: '#b7e33a',
+      flavor: 'Lemon-Lime',
+    },
+  ),
   drink(
     'limonazo-20',
     'Limonazo 20 oz',
@@ -562,7 +640,13 @@ registerProducts([
     3.49,
     '16 FL OZ',
     N(210, 0, 54, 53, 0, 370, { caffeine: 160 }),
-    { style: 'band', bg: '#0a1a3a', bg2: '#12c8ff', iconC: '#12c8ff', flavor: 'Blue Riptide' },
+    {
+      style: 'band',
+      bg: '#0a1a3a',
+      bg2: '#12c8ff',
+      iconC: '#12c8ff',
+      flavor: 'Blue Riptide',
+    },
     { effects: [{ type: 'sprint', amount: 1, seconds: 90 }] },
   ),
   drink(
@@ -594,7 +678,10 @@ registerProducts([
     '16.9 FL OZ',
     N(0, 0, 0, 0, 0, 0),
     { style: 'band', bg: '#1c75bc', bg2: '#e9f6fb', ink: '#fff' },
-    { swatch: ['#1c75bc', '#cfeaf6', '#fff', '#ccc'], effects: [{ type: 'hydrate', amount: 1 }] },
+    {
+      swatch: ['#1c75bc', '#cfeaf6', '#fff', '#ccc'],
+      effects: [{ type: 'hydrate', amount: 1 }],
+    },
   ),
   drink(
     'aguamar-1l',
@@ -671,7 +758,13 @@ registerProducts([
     3.19,
     'HALF GALLON',
     N(1200, 64, 96, 96, 64, 840),
-    { style: 'box', icon: 'drop', iconC: '#1c75bc', flavor: 'Whole Milk', burst: false },
+    {
+      style: 'box',
+      icon: 'drop',
+      iconC: '#1c75bc',
+      flavor: 'Whole Milk',
+      burst: false,
+    },
     { swatch: ['#e23b3b', '#fff', '#ffffff', '#ccc'], sips: 16 },
   ),
   drink(
@@ -783,7 +876,12 @@ registerProducts([
     4.29,
     'NET WT 8 OZ',
     N(1200, 72, 120, 8, 16, 1360),
-    { style: 'bag', icon: 'chip', iconC: '#f6d67a', flavor: 'Classic Sea Salt' },
+    {
+      style: 'bag',
+      icon: 'chip',
+      iconC: '#f6d67a',
+      flavor: 'Classic Sea Salt',
+    },
   ),
   snack(
     'crunchero-limon',
@@ -860,7 +958,13 @@ registerProducts([
     3.79,
     'NET WT 7 OZ',
     N(1050, 63, 105, 7, 14, 1750),
-    { style: 'bag', icon: 'star', iconC: '#ffe14d', flavor: 'Queso Loco', claim: 'NEW' },
+    {
+      style: 'bag',
+      icon: 'star',
+      iconC: '#ffe14d',
+      flavor: 'Queso Loco',
+      claim: 'NEW',
+    },
   ),
   snack(
     'nutty-peanuts',
@@ -1027,7 +1131,12 @@ registerProducts([
     1.69,
     'NET WT 15.5 OZ',
     N(385, 1, 70, 3, 24, 1400),
-    { style: 'wrap', flavor: 'Frijoles Negros', icon: 'bean', iconC: '#1a1a1a' },
+    {
+      style: 'wrap',
+      flavor: 'Frijoles Negros',
+      icon: 'bean',
+      iconC: '#1a1a1a',
+    },
     { junk: false },
   ),
   snack(
@@ -1051,7 +1160,12 @@ registerProducts([
     price: 9.85,
     category: 'tobacco',
     shelf: 'backbar',
-    art: { style: 'plain', flavor: 'Full Flavor', icon: 'gator', iconC: '#c9a24a' },
+    art: {
+      style: 'plain',
+      flavor: 'Full Flavor',
+      icon: 'gator',
+      iconC: '#c9a24a',
+    },
     age: 21,
   },
   {
@@ -1203,7 +1317,13 @@ registerProducts([
     net: '10 LB',
     category: 'misc',
     shelf: 'chest',
-    art: { style: 'bag', icon: 'drop', iconC: '#35c6f4', flavor: 'Party Ice', burst: true },
+    art: {
+      style: 'bag',
+      icon: 'drop',
+      iconC: '#35c6f4',
+      flavor: 'Party Ice',
+      burst: true,
+    },
   },
   {
     id: 'reflejo-shades',
@@ -1310,7 +1430,12 @@ registerProducts([
     bites: 4,
     junk: true,
     nutrition: N(290, 15, 36, 17, 3, 320),
-    art: { style: 'skin', bg: [200, 140, 70], glaze: [246, 130, 170], sprinkles: true },
+    art: {
+      style: 'skin',
+      bg: [200, 140, 70],
+      glaze: [246, 130, 170],
+      sprinkles: true,
+    },
     swatch: ['#c98b4a', '#c98b4a', '#c98b4a', '#ccc'],
   },
   {
@@ -1337,7 +1462,13 @@ registerProducts([
     shelf: 'cooler',
     bites: 5,
     nutrition: N(420, 22, 36, 4, 19, 880),
-    art: { style: 'box', bg: '#fff3cf', bg2: '#e8262a', flavor: 'Egg & Cheese', burst: false },
+    art: {
+      style: 'box',
+      bg: '#fff3cf',
+      bg2: '#e8262a',
+      flavor: 'Egg & Cheese',
+      burst: false,
+    },
   },
   {
     id: 'tuna-sandwich',

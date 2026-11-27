@@ -11,7 +11,8 @@ await withBrowser(
           `JSON.stringify({ ready: !!(window.game && game.ready), nh: !!window.game?.nicoHouse, load: document.getElementById('loading')?.innerText?.slice(0, 60) || null })`,
         )
         .catch(() => null);
-      if (i % 60 === 0) console.log(Math.round((Date.now() - t0) / 1000) + 's', r);
+      if (i % 60 === 0)
+        console.log(Math.round((Date.now() - t0) / 1000) + 's', r);
       if (r && JSON.parse(r).ready && JSON.parse(r).nh) break;
       await b.sleep(5000);
     }

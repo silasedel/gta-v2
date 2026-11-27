@@ -13,7 +13,12 @@ import { createInventory } from './inventory.js';
 import { createNeeds } from './needs.js';
 import { createMoney } from './money.js';
 import { createProperty } from './property.js';
-import { createStats, createNews, createDeltas, createMemory } from './worldstate.js';
+import {
+  createStats,
+  createNews,
+  createDeltas,
+  createMemory,
+} from './worldstate.js';
 import { createBusiness } from './business.js';
 
 export const HOME_ID = 'nico_house';
@@ -114,7 +119,10 @@ export function createSystems(host, opts = {}) {
       sys.deltas.tick();
       sys.business.hourTick(ev);
       sys.betting?.tick(ev.now);
-      sys.stats.max('netWorthPeak', hour % 6 === 0 ? sys.bank.netWorth().total : 0);
+      sys.stats.max(
+        'netWorthPeak',
+        hour % 6 === 0 ? sys.bank.netWorth().total : 0,
+      );
     },
     { id: 'core:hour', phase: 0, catchUp: 'all' },
   );
@@ -155,7 +163,10 @@ export function createSystems(host, opts = {}) {
     sys.stats.add('crime:' + (c.type || 'other'), 1);
     sys.news.noteCrime(c);
     const brandId = c.brandId || c.shop?.brand || c.shop?.brandId || null;
-    if (brandId && (c.type === 'robbery' || c.type === 'shoplift' || c.type === 'heist'))
+    if (
+      brandId &&
+      (c.type === 'robbery' || c.type === 'shoplift' || c.type === 'heist')
+    )
       host.emit('brandEvent', {
         brandId,
         kind: c.type === 'shoplift' ? 'theft' : 'robbery',
@@ -187,16 +198,23 @@ export function createSystems(host, opts = {}) {
   host.on('jobPaid', (j = {}) => sys.wallet.wage(j));
   host.on('missionComplete', (m) => {
     sys.stats.add('missionsDone', 1);
-    sys.stats.log(`Finished: ${m?.name || m?.id || 'a mission'}`, { kind: 'mission' });
+    sys.stats.log(`Finished: ${m?.name || m?.id || 'a mission'}`, {
+      kind: 'mission',
+    });
     sys.save.requestAutosave(4);
   });
-  host.on('vehicleDestroyed', (e) => sys.garage.onVehicleDestroyed(e?.vehicle || e));
-  host.on('vehicleTowed', (e) => sys.garage.onVehicleTowed(e?.vehicle || e, e?.reason));
+  host.on('vehicleDestroyed', (e) =>
+    sys.garage.onVehicleDestroyed(e?.vehicle || e),
+  );
+  host.on('vehicleTowed', (e) =>
+    sys.garage.onVehicleTowed(e?.vehicle || e, e?.reason),
+  );
   host.on('repossessed', (e) => sys.property.onRepossessed(e?.collateral));
   host.on('suspiciousDeposit', (e) =>
     sys.news.post({
       kind: 'local',
-      headline: 'Banks told to watch for large cash deposits after string of robberies',
+      headline:
+        'Banks told to watch for large cash deposits after string of robberies',
       priority: 0,
       channels: ['radio', 'phone'],
     }),
@@ -232,7 +250,9 @@ export function createSystems(host, opts = {}) {
     load: (d) => {
       if (!d) {
         uidSeq = 0;
-        sys.rng.state = hash32('seed', sys.realNow(), Math.floor(Math.random() * 1e9)) >>> 0 || 1;
+        sys.rng.state =
+          hash32('seed', sys.realNow(), Math.floor(Math.random() * 1e9)) >>>
+            0 || 1;
         T.newGame(opts.weatherSeed);
         sys.settingsStore.fromSave(null);
         return;

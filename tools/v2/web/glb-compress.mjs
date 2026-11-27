@@ -37,14 +37,18 @@ try {
   fns = await import(req.resolve('@gltf-transform/functions'));
   draco3d = req('draco3dgltf');
 } catch (e) {
-  console.error('glb-compress: missing tools/v2/web/.deps (see the header for the install line)');
+  console.error(
+    'glb-compress: missing tools/v2/web/.deps (see the header for the install line)',
+  );
   process.exit(2);
 }
 const { NodeIO } = core;
-const io = new NodeIO().registerExtensions(ext.ALL_EXTENSIONS).registerDependencies({
-  'draco3d.decoder': await draco3d.createDecoderModule(),
-  'draco3d.encoder': await draco3d.createEncoderModule(),
-});
+const io = new NodeIO()
+  .registerExtensions(ext.ALL_EXTENSIONS)
+  .registerDependencies({
+    'draco3d.decoder': await draco3d.createDecoderModule(),
+    'draco3d.encoder': await draco3d.createEncoderModule(),
+  });
 const KNOWN = new Set(ext.ALL_EXTENSIONS.map((E) => E.EXTENSION_NAME));
 const MIN = +(o.min || 65536);
 
@@ -85,7 +89,10 @@ for (const f of walk(DIR)) {
     continue;
   }
   const used = j.extensionsUsed || [];
-  if (used.includes('KHR_draco_mesh_compression') || used.includes('EXT_meshopt_compression')) {
+  if (
+    used.includes('KHR_draco_mesh_compression') ||
+    used.includes('EXT_meshopt_compression')
+  ) {
     skip('already compressed');
     continue;
   }
@@ -93,7 +100,11 @@ for (const f of walk(DIR)) {
     skip('unknown extension');
     continue;
   }
-  if ((j.meshes || []).some((m) => (m.primitives || []).some((p) => p.targets?.length))) {
+  if (
+    (j.meshes || []).some((m) =>
+      (m.primitives || []).some((p) => p.targets?.length),
+    )
+  ) {
     skip('morph targets');
     continue;
   }
@@ -104,7 +115,8 @@ for (const f of walk(DIR)) {
   }
   const bv = j.bufferViews || [];
   const imgBytes = (j.images || []).reduce(
-    (s, im) => s + (im.bufferView != null ? bv[im.bufferView]?.byteLength || 0 : 0),
+    (s, im) =>
+      s + (im.bufferView != null ? bv[im.bufferView]?.byteLength || 0 : 0),
     0,
   );
   const size = fs.statSync(f).size;

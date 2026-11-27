@@ -137,7 +137,11 @@ function occupied(game, x, z, r) {
     }
     if (!hit) continue;
     const sh = hit.collider?.shape?.type;
-    if (sh === R.ShapeType.Cylinder || sh === R.ShapeType.Capsule || sh === R.ShapeType.Ball)
+    if (
+      sh === R.ShapeType.Cylinder ||
+      sh === R.ShapeType.Capsule ||
+      sh === R.ShapeType.Ball
+    )
       continue; // other trunks / poles
     if (g + 25 - (hit.timeOfImpact ?? hit.toi ?? 25) > g + 0.6) return true; // ground / lot pads (up to 0.6 m) do not count
   }
@@ -151,7 +155,13 @@ export function plantNicoStreet(game, st = null) {
   if (!NH?.toWorld || !V?.place) return st;
   const v = new THREE.Vector3();
   if (!st) {
-    st = { pending: NICO_STREET.slice(), placed: [], skipped: [], moved: 0, tries: 0 };
+    st = {
+      pending: NICO_STREET.slice(),
+      placed: [],
+      skipped: [],
+      moved: 0,
+      tries: 0,
+    };
     // keep the deck's view to the corner pole with its lamp clear (mock-up): no tree or palm in the corridor x -10.5..-16, z 17..30 (r2-keys)
     for (const [cx, cz, r] of [
       [-13.2, 18.5, 3.2],
@@ -193,7 +203,8 @@ export function plantNicoStreet(game, st = null) {
           lz = z + Math.sin(a * 0.785) * d;
         NH.toWorld(v.set(lx, 0, lz));
         const isTree = !/shrub|bush|fern|bed|bougain|hibiscus/.test(key);
-        if ((isTree && inWedge(lx, lz)) || !plantable(game, v.x, v.z, isTree)) continue;
+        if ((isTree && inWedge(lx, lz)) || !plantable(game, v.x, v.z, isTree))
+          continue;
         ok = [v.x, v.z];
         if (d) st.moved++;
         break;

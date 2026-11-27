@@ -26,13 +26,24 @@ const q = [
 ]
   .filter(Boolean)
   .join('&');
-const appArgs = [`--ps-bench=${label}`, `--ps-bench-out=${out}`, `--ps-query=${q}`];
+const appArgs = [
+  `--ps-bench=${label}`,
+  `--ps-bench-out=${out}`,
+  `--ps-query=${q}`,
+];
 if (!o.windowed) appArgs.push('--ps-fullscreen');
 if (o.jsflags) appArgs.push(`--ps-js-flags=${o.jsflags}`);
+// --appargs "--ps-disable-features=X ...": extra app switches (A/B of Chromium features)
+if (o.appargs) appArgs.push(...String(o.appargs).split(' ').filter(Boolean));
 let cmd, args;
 if (o.web) {
   cmd = 'npx';
-  args = ['electron', 'desktop/app', `--ps-web-root=${path.resolve(o.web)}`, ...appArgs];
+  args = [
+    'electron',
+    'desktop/app',
+    `--ps-web-root=${path.resolve(o.web)}`,
+    ...appArgs,
+  ];
 } else {
   const app = path.resolve(o.app || 'desktop/dist/mac-arm64/Southline.app');
   cmd = path.join(app, 'Contents/MacOS/Southline');
@@ -52,7 +63,9 @@ try {
 }
 // --gclog <file>: the app's stdout / stderr (with --jsflags "--trace-gc": every V8 GC of the run)
 const p = spawn(cmd, args, {
-  stdio: o.gclog ? ['ignore', fs.openSync(o.gclog, 'w'), fs.openSync(o.gclog, 'a')] : 'ignore',
+  stdio: o.gclog
+    ? ['ignore', fs.openSync(o.gclog, 'w'), fs.openSync(o.gclog, 'a')]
+    : 'ignore',
 });
 const kill = setTimeout(
   () => {

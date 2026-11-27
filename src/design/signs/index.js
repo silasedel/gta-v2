@@ -54,7 +54,8 @@ function logoArt(b, w, h, opts = {}) {
   }
   const pad = opts.pad ?? 0.08;
   const box = [w * pad, h * pad, w * (1 - 2 * pad), h * (1 - 2 * pad)];
-  if (opts.mono) b.drawLogo(g, ...box, { mono: opts.mono, variant: opts.variant });
+  if (opts.mono)
+    b.drawLogo(g, ...box, { mono: opts.mono, variant: opts.variant });
   else if (opts.bg) b.drawLogoOn(g, opts.bg, ...box, { variant: opts.variant });
   else b.drawLogo(g, ...box, { variant: opts.variant });
   return c;
@@ -91,7 +92,8 @@ export const signs = {
       cw = Math.round(px * Math.min(4, W / H)),
       ch = px;
     const wear =
-      opts.wear ?? (brand.tier === 'budget' ? 0.4 : brand.presence === 'local' ? 0.5 : 0.1);
+      opts.wear ??
+      (brand.tier === 'budget' ? 0.4 : brand.presence === 'local' ? 0.5 : 0.1);
     const plane = (c, w, h, z, mat = {}) => {
       const m = new THREE.Mesh(
         new THREE.PlaneGeometry(w, h),
@@ -121,13 +123,18 @@ export const signs = {
       const face =
         style === 'led-screen'
           ? '#07080a'
-          : P[brand.signStyle?.fascia] || (brand.logo.container?.fill ? P.paper : P.primary);
+          : P[brand.signStyle?.fascia] ||
+            (brand.logo.container?.fill ? P.paper : P.primary);
       const d = 0.22;
       const cab = new THREE.Mesh(
         new THREE.BoxGeometry(W, H, d),
-        materials.get(THREE, brand.tier === 'budget' ? 'plastic_black' : 'metal_black_powder', {
-          wear,
-        }),
+        materials.get(
+          THREE,
+          brand.tier === 'budget' ? 'plastic_black' : 'metal_black_powder',
+          {
+            wear,
+          },
+        ),
       );
       group.add(cab);
       const art = logoArt(brand, cw, ch, { bg: face, pad: 0.1 });
@@ -142,7 +149,9 @@ export const signs = {
         face,
         style === 'led-screen' ? 1.6 : 0.9,
       );
-      const back = plane(art, W * 0.96, H * 0.92, -d / 2 - 0.002, { roughness: 0.25 });
+      const back = plane(art, W * 0.96, H * 0.92, -d / 2 - 0.002, {
+        roughness: 0.25,
+      });
       back.rotation.y = Math.PI;
       emis(back, face, 0.9);
       if (kind === 'pylon') {
@@ -191,12 +200,14 @@ export const signs = {
             ? null
             : materials.get(
                 THREE,
-                brand.signStyle?.mount === 'limestone' || brand.tier === 'luxury'
+                brand.signStyle?.mount === 'limestone' ||
+                  brand.tier === 'luxury'
                   ? 'stone_coral_keystone'
                   : 'stucco_white',
                 {
                   repeat: [W / 1.5, H / 1.5],
-                  tint: brand.tier === 'luxury' ? '#ffffff' : lighten(P.paper, 0.2),
+                  tint:
+                    brand.tier === 'luxury' ? '#ffffff' : lighten(P.paper, 0.2),
                   wear,
                 },
               );
@@ -205,7 +216,11 @@ export const signs = {
         bk.position.z = -0.03;
         group.add(bk);
       }
-      const faceCol = reverse ? (brand.signStyle?.metal === 'brass' ? '#b08d57' : P.ink) : null;
+      const faceCol = reverse
+        ? brand.signStyle?.metal === 'brass'
+          ? '#b08d57'
+          : P.ink
+        : null;
       const art = logoArt(brand, cw, ch, reverse ? { mono: faceCol } : {});
       const side = logoArt(brand, cw, ch, {
         mono: reverse ? darken(faceCol, 0.45) : darken(P.primary, 0.55),
@@ -214,9 +229,15 @@ export const signs = {
         n = 9;
       if (reverse)
         emis(
-          plane(glow(art, brand.signStyle?.halo || '#fff3d6', 14), W * 1.04, H * 1.04, 0.004, {
-            depthWrite: false,
-          }),
+          plane(
+            glow(art, brand.signStyle?.halo || '#fff3d6', 14),
+            W * 1.04,
+            H * 1.04,
+            0.004,
+            {
+              depthWrite: false,
+            },
+          ),
           '#fff',
           1.6,
         );
@@ -237,18 +258,32 @@ export const signs = {
     } else if (kind === 'neon') {
       const bk = new THREE.Mesh(
         new THREE.BoxGeometry(W, H, 0.05),
-        materials.get(THREE, style === 'marquee' ? 'metal_rusted' : 'metal_black_powder', { wear }),
+        materials.get(
+          THREE,
+          style === 'marquee' ? 'metal_rusted' : 'metal_black_powder',
+          { wear },
+        ),
       );
       bk.position.z = -0.03;
       group.add(bk);
       const art = logoArt(brand, cw, ch, { mono: lighten(P.neon, 0.55) });
       emis(
-        plane(glow(art, P.neon, 18), W * 1.06, H * 1.06, 0.004, { depthWrite: false }),
+        plane(glow(art, P.neon, 18), W * 1.06, H * 1.06, 0.004, {
+          depthWrite: false,
+        }),
         P.neon,
         2.2,
       );
-      emis(plane(glow(art, P.neon, 5), W, H, 0.012, { depthWrite: false }), P.neon, 2.2);
-      emis(plane(art, W, H, 0.02, { alphaTest: 0.3, transparent: false }), '#fff', 2.6);
+      emis(
+        plane(glow(art, P.neon, 5), W, H, 0.012, { depthWrite: false }),
+        P.neon,
+        2.2,
+      );
+      emis(
+        plane(art, W, H, 0.02, { alphaTest: 0.3, transparent: false }),
+        '#fff',
+        2.6,
+      );
       if (style === 'marquee') {
         const bm = new THREE.MeshStandardMaterial({
           color: 0xfff1c9,
@@ -283,9 +318,13 @@ export const signs = {
         S = Math.min(W, H * 1.4);
       const body = new THREE.Mesh(
         new THREE.CylinderGeometry(S / 2, S / 2, d, 40),
-        materials.get(THREE, brand.tier === 'luxury' ? 'metal_brass' : 'metal_black_powder', {
-          wear,
-        }),
+        materials.get(
+          THREE,
+          brand.tier === 'luxury' ? 'metal_brass' : 'metal_black_powder',
+          {
+            wear,
+          },
+        ),
       );
       body.rotation.x = Math.PI / 2;
       group.add(body);
@@ -293,7 +332,10 @@ export const signs = {
       for (const s of [1, -1]) {
         const f = new THREE.Mesh(
           new THREE.CircleGeometry((S / 2) * 0.94, 40),
-          new THREE.MeshStandardMaterial({ map: T(THREE, art), roughness: 0.4 }),
+          new THREE.MeshStandardMaterial({
+            map: T(THREE, art),
+            roughness: 0.4,
+          }),
         );
         f.position.z = s * (d / 2 + 0.002);
         if (s < 0) f.rotation.y = Math.PI;
@@ -321,7 +363,10 @@ export const signs = {
       );
       group.add(bk);
       plane(
-        logoArt(brand, cw, ch, { mono: brass ? '#1b1508' : darken(P.ink, 0.2), pad: 0.14 }),
+        logoArt(brand, cw, ch, {
+          mono: brass ? '#1b1508' : darken(P.ink, 0.2),
+          pad: 0.14,
+        }),
         W,
         H,
         0.0215,
@@ -360,7 +405,9 @@ export const signs = {
       );
       group.add(m);
     } else if (kind === 'vinyl') {
-      plane(logoArt(brand, cw, ch, { pad: 0.06 }), W, H, 0.004, { roughness: 0.3 });
+      plane(logoArt(brand, cw, ch, { pad: 0.06 }), W, H, 0.004, {
+        roughness: 0.3,
+      });
     } else {
       // painted wood board or painted wall panel
       const wood = style !== 'hand-painted-wall' && style !== 'stencil';
@@ -377,17 +424,27 @@ export const signs = {
           THREE,
           wood
             ? names[Math.floor(r() * names.length)]
-            : 'stucco_' + ['white', 'yellow', 'peach', 'mint', 'sky'][Math.floor(r() * 5)],
+            : 'stucco_' +
+                ['white', 'yellow', 'peach', 'mint', 'sky'][
+                  Math.floor(r() * 5)
+                ],
           { repeat: [W / 1.2, H / 1.2], wear },
         ),
       );
       group.add(bk);
-      const art = logoArt(brand, cw, ch, style === 'stencil' ? { mono: P.ink } : { pad: 0.1 });
+      const art = logoArt(
+        brand,
+        cw,
+        ch,
+        style === 'stencil' ? { mono: P.ink } : { pad: 0.1 },
+      );
       const g = ctx2d(art);
       g.globalCompositeOperation = 'destination-out';
       speckle(g, 0, 0, cw, ch, 2600 * wear, brand.id + 'w', 0.9);
       g.globalCompositeOperation = 'source-over';
-      plane(art, W * 0.96, H * 0.96, (wood ? 0.025 : 0.01) + 0.002, { roughness: 0.85 });
+      plane(art, W * 0.96, H * 0.96, (wood ? 0.025 : 0.01) + 0.002, {
+        roughness: 0.85,
+      });
     }
     let on = -1;
     const update = (dt, night = 1) => {
@@ -404,7 +461,11 @@ export const signs = {
       for (const [m, k] of lit) m.material.emissiveIntensity = k * want;
     };
     update(0, 1);
-    group.userData = { brand: brand.id, signStyle: style, size: { w: W, h: H } };
+    group.userData = {
+      brand: brand.id,
+      signStyle: style,
+      size: { w: W, h: H },
+    };
     group.name = 'sign:' + brand.id;
     return { group, lights, update, size: { w: W, h: H }, style };
   },
@@ -452,7 +513,10 @@ export const signs = {
       h = opts.h || 0.4,
       d = opts.d || 0.12;
     const g = new THREE.Group();
-    const art = T(THREE, print.bag(brand, { w: 512, h: Math.round((512 * h) / w) }));
+    const art = T(
+      THREE,
+      print.bag(brand, { w: 512, h: Math.round((512 * h) / w) }),
+    );
     const side = new THREE.MeshStandardMaterial({
       color: hexNum(
         brand.tier === 'luxury'
@@ -464,13 +528,23 @@ export const signs = {
       roughness: 0.8,
     });
     const face = new THREE.MeshStandardMaterial({ map: art, roughness: 0.8 });
-    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [side, side, side, side, face, face]);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [
+      side,
+      side,
+      side,
+      side,
+      face,
+      face,
+    ]);
     m.position.y = h / 2;
     g.add(m);
     for (const s of [1, -1]) {
       const hd = new THREE.Mesh(
         new THREE.TorusGeometry(w * 0.2, 0.004, 6, 20, Math.PI),
-        new THREE.MeshStandardMaterial({ color: hexNum(brand.palette.ink), roughness: 0.9 }),
+        new THREE.MeshStandardMaterial({
+          color: hexNum(brand.palette.ink),
+          roughness: 0.9,
+        }),
       );
       hd.position.set(0, h, s * d * 0.45);
       g.add(hd);
@@ -488,7 +562,9 @@ const page = (w, h, bg) => {
 };
 const menuOf = (b) =>
   b.menu && b.menu.length
-    ? b.menu.map((m) => (Array.isArray(m) ? { name: m[0], price: m[1], kcal: m[2] } : m))
+    ? b.menu.map((m) =>
+        Array.isArray(m) ? { name: m[0], price: m[1], kcal: m[2] } : m,
+      )
     : productsFor({ brand: b.id }).map((p) => ({
         name: p.name,
         price: p.price,
@@ -497,7 +573,11 @@ const menuOf = (b) =>
 export const print = {
   texture: T,
   label: (product, opts = {}) =>
-    labelCanvas(typeof product === 'string' ? product : product.id, opts.size || 512, opts.kind),
+    labelCanvas(
+      typeof product === 'string' ? product : product.id,
+      opts.size || 512,
+      opts.kind,
+    ),
   // Ad poster / billboard face: brand color field, logo, tagline, optional product label art.
   poster(brand, opts = {}) {
     const w = opts.w || 768,
@@ -518,7 +598,9 @@ export const print = {
     g.fill();
     g.globalAlpha = 1;
     const fg = inkOn(P.primary, P.paper, P.ink);
-    const prod = opts.product ? getProduct(opts.product) : productsFor({ brand: brand.id })[0];
+    const prod = opts.product
+      ? getProduct(opts.product)
+      : productsFor({ brand: brand.id })[0];
     if (wide) {
       brand.drawLogoOn(g, P.primary, w * 0.04, h * 0.14, w * 0.36, h * 0.72);
       g.fillStyle = fg;
@@ -532,11 +614,22 @@ export const print = {
       ).slice(0, 3);
       lines.forEach((ln, i) => {
         fitText(g, ln, w * 0.5, h * 0.2, f);
-        g.fillText(ln, w * 0.45, h * (0.5 + (i - (lines.length - 1) / 2) * 0.24));
+        g.fillText(
+          ln,
+          w * 0.45,
+          h * (0.5 + (i - (lines.length - 1) / 2) * 0.24),
+        );
       });
       if (prod) {
         const lc = labelCanvas(prod.id, 256, 'front');
-        if (lc) g.drawImage(lc, w * 0.87, h * 0.12, (h * 0.76 * lc.width) / lc.height, h * 0.76);
+        if (lc)
+          g.drawImage(
+            lc,
+            w * 0.87,
+            h * 0.12,
+            (h * 0.76 * lc.width) / lc.height,
+            h * 0.76,
+          );
       }
     } else {
       brand.drawLogoOn(g, P.primary, w * 0.1, h * 0.06, w * 0.8, h * 0.3);
@@ -567,7 +660,11 @@ export const print = {
       g.fillText(brand.tagline || '', w / 2, h * 0.86);
       if (prod) {
         g.font = font('condHeavy', h * 0.035);
-        g.fillText(`${prod.name} · ${money(prod.price)}`.toUpperCase(), w / 2, h * 0.93);
+        g.fillText(
+          `${prod.name} · ${money(prod.price)}`.toUpperCase(),
+          w / 2,
+          h * 0.93,
+        );
       }
     }
     return c;
@@ -613,7 +710,11 @@ export const print = {
     g.globalAlpha = 0.7;
     g.textAlign = 'center';
     g.font = font('textNarrow', h * 0.018);
-    g.fillText((brand.tagline || '') + ' · Prices do not include tax', w / 2, h * 0.975);
+    g.fillText(
+      (brand.tagline || '') + ' · Prices do not include tax',
+      w / 2,
+      h * 0.975,
+    );
     g.globalAlpha = 1;
     return c;
   },
@@ -626,7 +727,9 @@ export const print = {
     g.fillStyle = '#111';
     g.textAlign = 'left';
     g.textBaseline = 'top';
-    fitText(g, p.name.toUpperCase(), w * 0.9, h * 0.15, (px) => font('textNarrowBold', px));
+    fitText(g, p.name.toUpperCase(), w * 0.9, h * 0.15, (px) =>
+      font('textNarrowBold', px),
+    );
     g.fillText(p.name.toUpperCase(), w * 0.05, h * 0.07);
     const [d, cts] = p.price.toFixed(2).split('.');
     g.font = font('groteskBlack', h * 0.56);
@@ -648,7 +751,11 @@ export const print = {
   receipt(brand, items = [], opts = {}) {
     const list = items.map((it) =>
       typeof it === 'string'
-        ? { name: getProduct(it)?.name || it, price: getProduct(it)?.price || 0, qty: 1 }
+        ? {
+            name: getProduct(it)?.name || it,
+            price: getProduct(it)?.price || 0,
+            qty: 1,
+          }
         : { qty: 1, ...it },
     );
     const w = opts.w || 320,
@@ -688,7 +795,11 @@ export const print = {
       ['TAX 7%', tax],
       ['TOTAL', sub + tax],
     ]) {
-      g.font = font('receipt', k === 'TOTAL' ? 16 : 12, k === 'TOTAL' ? { weight: 700 } : {});
+      g.font = font(
+        'receipt',
+        k === 'TOTAL' ? 16 : 12,
+        k === 'TOTAL' ? { weight: 700 } : {},
+      );
       g.fillText(k, 14, y);
       g.textAlign = 'right';
       g.fillText(money(v), w - 14, y);
@@ -698,7 +809,11 @@ export const print = {
     g.textAlign = 'center';
     g.font = font('receipt', 12);
     g.fillText(opts.paid || 'CASH', w / 2, y + 6);
-    g.fillText((brand.tagline || 'THANK YOU').toUpperCase().slice(0, 40), w / 2, y + 28);
+    g.fillText(
+      (brand.tagline || 'THANK YOU').toUpperCase().slice(0, 40),
+      w / 2,
+      y + 28,
+    );
     barcode(g, w * 0.25, y + 38, w * 0.5, 40, brand.id + y, '#222', '#f7f5ee');
     return c;
   },
@@ -709,14 +824,19 @@ export const print = {
     const [c, g] = page(
       w,
       h,
-      opts.paper || ['#f4f1e8', '#ffe66d', '#ffb3c6', '#b8f2e6'][(rng(brand.id)() * 4) | 0],
+      opts.paper ||
+        ['#f4f1e8', '#ffe66d', '#ffb3c6', '#b8f2e6'][(rng(brand.id)() * 4) | 0],
     );
     brand.drawLogo(g, w * 0.1, h * 0.05, w * 0.8, h * 0.28, { mono: '#111' });
     g.fillStyle = '#111';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     const f = (px) => font('impact', px);
-    const head = (opts.headline || brand.tagline || 'GRAND OPENING').toUpperCase();
+    const head = (
+      opts.headline ||
+      brand.tagline ||
+      'GRAND OPENING'
+    ).toUpperCase();
     wrapText(Object.assign(g, { font: f(h * 0.085) }), head, w * 0.86)
       .slice(0, 3)
       .forEach((ln, i) => g.fillText(ln, w / 2, h * (0.44 + i * 0.1)));
@@ -768,12 +888,22 @@ export const print = {
     g.fillStyle = '#e8e8e8';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    fitText(g, brand.name.toUpperCase(), w * 0.8, 28, (px) => font('condHeavy', px));
-    g.fillText(brand.name.toUpperCase(), w / 2, 23);
-    fitText(g, (opts.text || brand.tagline || 'SOUTHLINE').toUpperCase(), w * 0.86, 34, (px) =>
-      font('cond', px),
+    fitText(g, brand.name.toUpperCase(), w * 0.8, 28, (px) =>
+      font('condHeavy', px),
     );
-    g.fillText((opts.text || brand.tagline || 'SOUTHLINE').toUpperCase(), w / 2, h - 30);
+    g.fillText(brand.name.toUpperCase(), w / 2, 23);
+    fitText(
+      g,
+      (opts.text || brand.tagline || 'SOUTHLINE').toUpperCase(),
+      w * 0.86,
+      34,
+      (px) => font('cond', px),
+    );
+    g.fillText(
+      (opts.text || brand.tagline || 'SOUTHLINE').toUpperCase(),
+      w / 2,
+      h - 30,
+    );
     return c;
   },
   // Truck or van side livery (4:1.5): body color, big logo, tagline, phone and DOT number.
@@ -801,7 +931,9 @@ export const print = {
     g.fillStyle = inkOn(body, P.paper, P.ink);
     g.textAlign = 'right';
     g.textBaseline = 'middle';
-    fitText(g, brand.tagline || '', w * 0.34, h * 0.09, (px) => font(brand.fonts.display, px));
+    fitText(g, brand.tagline || '', w * 0.34, h * 0.09, (px) =>
+      font(brand.fonts.display, px),
+    );
     g.fillText(brand.tagline || '', w * 0.96, h * 0.2);
     const r = rng(brand.id);
     g.font = font('condHeavy', h * 0.07);
@@ -821,7 +953,8 @@ export const print = {
       h = opts.h || 640,
       P = brand.palette;
     const lux = brand.tier === 'luxury',
-      kraft = brand.packaging.style === 'craft-kraft' || brand.presence === 'local';
+      kraft =
+        brand.packaging.style === 'craft-kraft' || brand.presence === 'local';
     const bg = lux ? P.primary : kraft ? '#b98f5f' : P.paper;
     const [c, g] = page(w, h, bg);
     if (brand.pattern) {

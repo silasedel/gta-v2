@@ -14,7 +14,8 @@ const PLACES = {
 };
 const a = process.argv.slice(2),
   o = {};
-for (let i = 0; i < a.length; i++) if (a[i].startsWith('--')) o[a[i].slice(2)] = a[i + 1];
+for (let i = 0; i < a.length; i++)
+  if (a[i].startsWith('--')) o[a[i].slice(2)] = a[i + 1];
 const places = o.places ? o.places.split(',') : Object.keys(PLACES),
   kinds = o.kinds ? o.kinds.split(',') : ['st', 'air', 'airn'];
 const street = (
@@ -35,7 +36,11 @@ for (const p of places) {
   for (const k of kinds) {
     const tod = /n$/.test(k) ? 21.5 : 12;
     if (k.startsWith('st'))
-      out[`${p}_${k}`] = { player: [x, z, 0], tod, eval: WX + street(x, z, k.includes('b')) };
+      out[`${p}_${k}`] = {
+        player: [x, z, 0],
+        tod,
+        eval: WX + street(x, z, k.includes('b')),
+      };
     else
       out[`${p}_${k}`] = {
         player: [x, z, 0],

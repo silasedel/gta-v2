@@ -62,7 +62,12 @@ import * as T from './tex.js';
 export function makeCreature(THREE, def, variant = null, rand = Math.random) {
   const v = variant || (def.variant ? def.variant(rand) : {});
   const key = def.id + '|' + (def.skinKey ? def.skinKey(v) : JSON.stringify(v));
-  const tex = T.skinTextures(THREE, key, () => def.paint(T, v), def.texOpts || {});
+  const tex = T.skinTextures(
+    THREE,
+    key,
+    () => def.paint(T, v),
+    def.texOpts || {},
+  );
   const c = def.build(THREE, tex, v);
   c.def = def;
   c.variant = v;

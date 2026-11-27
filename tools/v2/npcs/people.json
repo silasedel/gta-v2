@@ -202,6 +202,13 @@
   {"n": 197, "g": "f", "age": "adult", "years": 30, "h": 1.69, "role": "inmate", "look": "uniform", "places": ["inmate"], "name": "Inmate Woman In Orange Scrubs With Long Braid"},
   {"n": 198, "g": "f", "age": "adult", "years": 27, "h": 1.65, "role": "inmate", "look": "uniform", "places": ["inmate"], "name": "Inmate Woman In Orange Scrubs With Curly Updo"},
   {"n": 199, "g": "f", "age": "adult", "years": 33, "h": 1.68, "role": "inmate", "look": "uniform", "places": ["inmate"], "name": "Inmate Woman In Orange Scrubs With Locs"},
-  {"n": 200, "g": "m", "age": "adult", "years": 46, "h": 1.75, "role": "cashier", "look": "casual", "places": ["payday_loan"], "name": "Heavyset Cashier In Blue Floral Shirt And Glasses"}
+  {"n": 200, "g": "m", "age": "adult", "years": 46, "h": 1.75, "role": "cashier", "look": "casual", "places": ["payday_loan"], "name": "Heavyset Cashier In Blue Floral Shirt And Glasses"},
+  {"n": 201, "g": "m", "age": "adult", "years": 41, "h": 1.8, "hat": 0.05, "role": "security", "look": "uniform", "places": ["security", "metro_security"], "tags": ["security"], "lods": "25000,8000,1200", "name": "Transit Security Guard In Cap"},
+  {"n": 202, "g": "m", "age": "adult", "years": 33, "h": 1.88, "role": "bouncer", "look": "uniform", "places": ["security", "nightlife", "metro_security"], "tags": ["security", "bouncer"], "lods": "25000,8000,1200", "name": "Muscular Bouncer In Black Tee"},
+  {"n": 203, "g": "m", "age": "adult", "years": 35, "h": 1.82, "role": "security", "look": "uniform", "places": ["security", "metro_security"], "tags": ["security"], "lods": "25000,8000,1200", "name": "Security Guard In Black Polo"},
+  {"n": 204, "g": "m", "age": "adult", "years": 30, "h": 1.83, "role": "security", "look": "uniform", "places": ["security", "metro_security"], "tags": ["security"], "lods": "25000,8000,1200", "name": "Transit Security Officer With Back Radio"},
+  {"n": 205, "g": "m", "age": "adult", "years": 38, "h": 1.85, "role": "bouncer", "look": "uniform", "places": ["security", "nightlife", "metro_security"], "tags": ["security", "bouncer"], "lods": "25000,8000,1200", "name": "Plain-Clothes Security In Black Tee"},
+  {"n": 206, "g": "f", "age": "adult", "years": 34, "h": 1.68, "role": "security", "look": "uniform", "places": ["security", "metro_security"], "tags": ["security"], "lods": "25000,8000,1200", "name": "Female Transit Security Officer With Braids"},
+  {"n": 207, "g": "m", "age": "adult", "years": 29, "h": 1.78, "role": "security", "look": "uniform", "places": ["security", "metro_security"], "tags": ["security"], "lods": "25000,8000,1200", "name": "Transit Security Guard With Earpiece"}
  ]
 }

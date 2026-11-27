@@ -9,6 +9,11 @@ import { Plan } from './plan.js';
 import { buildShell, FLOOR_Y } from './shell.js';
 import { prepareFront, buildFacade } from './facade.js';
 import { buildDoors } from './doors.js';
+import { settleClerk } from './clerkLane.js';
+
+const CLERK_SETTLE = !(
+  typeof location !== 'undefined' && /[?&]clerksettle=0\b/.test(location.search)
+);
 import { defaultRig, registerDaylight, FIXTURES, gridRig } from './lighting.js';
 import { ItemField } from './items/field.js';
 import { Prints } from './prints.js';
@@ -58,6 +63,7 @@ export function makeContext(game, store) {
     bakeParts: [],
     tags: [],
     seats: [],
+    loose: [], // looseSeats.js: chairs and stools with their own dynamic body
     light: FIXTURES,
     gridRig: (room, o) => {
       room.lit = true;
@@ -85,7 +91,14 @@ export function makeContext(game, store) {
       }
       if (!o.soft) ctx.colliders.push([c.x, c.y, c.z, hx, hy, hz]);
       if (o.occ ?? hy * 2 > 0.9)
-        ctx.occ.push(c.x - hx, c.y - hy, c.z - hz, c.x + hx, c.y + hy, c.z + hz);
+        ctx.occ.push(
+          c.x - hx,
+          c.y - hy,
+          c.z - hz,
+          c.x + hx,
+          c.y + hy,
+          c.z + hz,
+        );
     } else {
       if (!o.soft) ctx.colliders.push([c.x, c.y, c.z, hx, hy, hz, yaw]);
       if (o.occ ?? hy * 2 > 0.9) {
@@ -95,9 +108,17 @@ export function makeContext(game, store) {
     }
   };
   ctx.shadow = (x, z, w, d, k = 1) => {
-    G.plane(M.shadow(), x, FLOOR_Y + 0.006 - G.local(0, 0, 0, _v).y * 0, z, w * 1.25, d * 1.25, {
-      rx: -Math.PI / 2,
-    });
+    G.plane(
+      M.shadow(),
+      x,
+      FLOOR_Y + 0.006 - G.local(0, 0, 0, _v).y * 0,
+      z,
+      w * 1.25,
+      d * 1.25,
+      {
+        rx: -Math.PI / 2,
+      },
+    );
     void k;
   };
   // point of interest for behaviors: tag 'browse' | 'register' | 'queue' | 'restock' | 'sweep' | 'post' | ... ; ry = the way a person standing there faces
@@ -185,6 +206,8 @@ export function* buildInterior(game, store, def) {
   yield;
   // everything the store type's fixtures add is fine dressing: drawn only near the store (engine applyDetail)
   G.fine = true;
+  // colliders from here on are the type's fixtures (tools/v2/interiors/prop_audit.mjs checks them against the walls)
+  ctx.fixtureFrom = ctx.colliders.length;
   const it = def.fixtures(ctx);
   if (it && typeof it.next === 'function') {
     let n = 0,
@@ -234,13 +257,30 @@ export function* buildInterior(game, store, def) {
   lap('lights');
   yield;
   // ---- meshes
-  const built = yield* G.buildIter(group, { slice: 3, merge: NO_MERGE ? null : ctx.M });
+  const built = yield* G.buildIter(group, {
+    slice: 3,
+    merge: NO_MERGE ? null : ctx.M,
+  });
   ctx.bakeParts.unshift(built.bake);
   lap('meshes');
   yield;
   const ib = yield* ctx.items.buildIter(group, 3);
   lap('items');
   yield;
+  // Nov 20 (user: a shop clerk was clipping through a shelf, Key Largo Conch Stop): every staff spot behind a counter is
+  // checked against the finished colliders and slid along its lane to a clear place (clerkLane.js settleClerk; it was only
+  // used by the audit). Conch Stop: the post overlapped the back shelf by 0.3 m. ?clerksettle=0 = old.
+  if (CLERK_SETTLE) {
+    for (const q of ctx.pois) {
+      if (q.tag !== 'post' && q.tag !== 'counter' && q.tag !== 'bartend')
+        continue;
+      try {
+        q.settled = settleClerk(q, ctx.colliders, { floor: FLOOR_Y });
+      } catch (e) {
+        /* keep the authored spot */
+      }
+    }
+  }
   // ---- nav (level 0) + bake input
   const nav = buildNav(plan, ctx.colliders);
   lap('nav');
@@ -296,6 +336,7 @@ export function* buildInterior(game, store, def) {
     uses: ctx.uses,
     anim: ctx.anim,
     seats: ctx.seats,
+    loose: ctx.loose,
     fixtureLights: ctx.fixtureLights,
     spill: ctx.spill,
     front: ctx.front,

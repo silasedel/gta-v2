@@ -3,7 +3,7 @@
 // Code-built: the user's library has no guitars, TVs or barber chairs yet (docs/v2/briefs/MODEL_REQUESTS_interiors.md).
 import * as THREE from 'three';
 import { FIXTURES as LIGHT } from '../lighting.js';
-import { libModel, hasModel } from '../kit/models.js';
+import { libModel, hasModel, modelBox, modelParts } from '../kit/models.js';
 
 // ---------------------------------------------------------------- pawn goods
 export function guitar(ctx, x, y, z, ry, o = {}) {
@@ -32,7 +32,10 @@ export function guitar(ctx, x, y, z, ry, o = {}) {
       y - 1.0 * s,
       0.04,
     );
-    G.cyl(dk, 0, y - 1.0 * s + 0.22 * s, 0.066, 0.045, 0.004, { rx: Math.PI / 2, seg: 14 });
+    G.cyl(dk, 0, y - 1.0 * s + 0.22 * s, 0.066, 0.045, 0.004, {
+      rx: Math.PI / 2,
+      seg: 14,
+    });
     G.box(dk, 0, y - 1.0 * s + 0.08 * s, 0.067, 0.12, 0.02, 0.006);
     G.box(neck, 0, y - 0.38 * s, 0.05, 0.05, 0.62 * s, 0.025);
     G.box(dk, 0, y - 0.02, 0.05, 0.08, 0.17, 0.02);
@@ -46,7 +49,15 @@ export function guitar(ctx, x, y, z, ry, o = {}) {
         0.02,
         { rz: Math.PI / 2, seg: 5 },
       );
-    G.box(M.flat('#2a2c30', { metal: 0.6 }), 0, y + 0.07, 0.03, 0.03, 0.03, 0.06);
+    G.box(
+      M.flat('#2a2c30', { metal: 0.6 }),
+      0,
+      y + 0.07,
+      0.03,
+      0.03,
+      0.03,
+      0.06,
+    );
   });
 }
 export function tv(ctx, x, y, z, ry, w = 0.9, o = {}) {
@@ -86,7 +97,9 @@ export function tv(ctx, x, y, z, ry, w = 0.9, o = {}) {
         },
         { k: 1.1 },
       );
-      G.plane(sc.mat, 0, y + h / 2 + 0.06, 0.028, w - 0.04, h - 0.04, { uvRect: sc.rect });
+      G.plane(sc.mat, 0, y + h / 2 + 0.06, 0.028, w - 0.04, h - 0.04, {
+        uvRect: sc.rect,
+      });
     }
     const tg = ctx.prints.make(
       'pawntag' + R.int(0, 5),
@@ -102,7 +115,10 @@ export function tv(ctx, x, y, z, ry, w = 0.9, o = {}) {
       },
       { global: true },
     );
-    G.plane(tg.mat, w / 2 - 0.08, y + 0.1, 0.03, 0.09, 0.055, { uvRect: tg.rect, rz: 0.1 });
+    G.plane(tg.mat, w / 2 - 0.08, y + 0.1, 0.03, 0.09, 0.055, {
+      uvRect: tg.rect,
+      rz: 0.1,
+    });
   });
 }
 export function powerTool(ctx, x, y, z, ry, c) {
@@ -155,7 +171,10 @@ export function fillJewelry(ctx, x0, x1, y, z, kind = 'jewelry') {
       for (let i = 0; i < 3; i++) {
         const wx = x - 0.08 + i * 0.08,
           m = R.chance(0.5) ? gold : silver;
-        G.cyl(m, wx, y + 0.07, z + 0.03, 0.018, 0.008, { rx: Math.PI / 2 - 0.35, seg: 12 });
+        G.cyl(m, wx, y + 0.07, z + 0.03, 0.018, 0.008, {
+          rx: Math.PI / 2 - 0.35,
+          seg: 12,
+        });
         G.cyl(
           M.flat(R.pick(['#0b0b0e', '#f2f0ea', '#1b2a6b']), { rough: 0.2 }),
           wx,
@@ -179,9 +198,18 @@ export function fillJewelry(ctx, x0, x1, y, z, kind = 'jewelry') {
     } else if (kind === 'phone') {
       for (let i = 0; i < 2; i++) {
         const px = x - 0.06 + i * 0.12;
-        G.box(M.flat('#0c0c0e', { rough: 0.15 }), px, y + 0.06, z + 0.04, 0.07, 0.14, 0.008, {
-          rx: -0.35,
-        });
+        G.box(
+          M.flat('#0c0c0e', { rough: 0.15 }),
+          px,
+          y + 0.06,
+          z + 0.04,
+          0.07,
+          0.14,
+          0.008,
+          {
+            rx: -0.35,
+          },
+        );
         G.box(
           M.flat(R.pick(['#1a2a4a', '#2a3a2a', '#3a1a2a']), { rough: 0.1 }),
           px,
@@ -234,7 +262,10 @@ const PIST = {
 };
 export function pistol(ctx, x, y, z, ry, o = {}) {
   const { G, M } = ctx,
-    name = o.model === false ? null : o.model || (ctx.R.chance(0.5) ? 'pistol_a' : 'pistol_b');
+    name =
+      o.model === false
+        ? null
+        : o.model || (ctx.R.chance(0.5) ? 'pistol_a' : 'pistol_b');
   if (name && PIST[name] && hasModel(name)) {
     const [yy, rx, rz, lift] = PIST[name](ry);
     libModel(ctx, name, x, z, yy, y + lift, 1, rx, rz);
@@ -272,7 +303,9 @@ const RIFLE = [
 ];
 export function longGun(ctx, x, y, z, ry, o = {}) {
   const { G, M } = ctx,
-    stock = o.wood ? M.surf('walnut', { c: [110, 66, 36] }) : M.flat('#16181c', { rough: 0.5 }),
+    stock = o.wood
+      ? M.surf('walnut', { c: [110, 66, 36] })
+      : M.flat('#16181c', { rough: 0.5 }),
     metal = M.flat('#1e2024', { rough: 0.3, metal: 0.7 }),
     s = o.l || 1;
   G.at(
@@ -311,7 +344,8 @@ export function longGun(ctx, x, y, z, ry, o = {}) {
         0,
         0,
       );
-      if (o.scope) G.cyl(metal, 0.5, 0.12, 0, 0.018, 0.3, { rz: Math.PI / 2, seg: 10 });
+      if (o.scope)
+        G.cyl(metal, 0.5, 0.12, 0, 0.018, 0.3, { rz: Math.PI / 2, seg: 10 });
       G.pop();
     },
     y,
@@ -323,7 +357,15 @@ export function longGunWall(ctx, x, z, ry, o = {}) {
     l = o.l || 3,
     h = o.h || 2.3;
   G.at(x, z, ry, () => {
-    G.boxB(M.surf('slatwall', { c: [40, 42, 46] }), 0, 0.9, 0.015, l, h - 0.9, 0.03);
+    G.boxB(
+      M.surf('slatwall', { c: [40, 42, 46] }),
+      0,
+      0.9,
+      0.015,
+      l,
+      h - 0.9,
+      0.03,
+    );
     G.boxB(M.surf('walnut', { c: [80, 52, 32] }), 0, 0.9, 0.12, l, 0.08, 0.22);
     G.boxB(M.surf('walnut', { c: [80, 52, 32] }), 0, 1.75, 0.06, l, 0.05, 0.1);
     for (let u = -l / 2 + 0.12; u < l / 2 - 0.08; u += 0.17)
@@ -342,7 +384,10 @@ export function longGunWall(ctx, x, z, ry, o = {}) {
 }
 
 // ---------------------------------------------------------------- barber
+// hydraulic chair, front +z, back at z -0.32. The user's chair when loaded (Nov 21 inbox, story/barber_chair.glb, black
+// leather, 1.12 m): its back where the code chair's back is, the footrest reaching 0.68 m out; else code-built.
 export function barberChair(ctx, x, z, ry, o = {}) {
+  if (modelBarberChair(ctx, x, z, ry)) return;
   const { G, M } = ctx,
     chrome = M.flat('#d9dcdf', { metal: 0.95, rough: 0.18 }),
     lea = M.surf('leather', { c: o.c || [120, 20, 24] }),
@@ -367,11 +412,87 @@ export function barberChair(ctx, x, z, ry, o = {}) {
     ctx.shadow(0, 0.05, 0.8, 0.9);
   });
 }
+function modelBarberPole(ctx, x, y, z, ry) {
+  const parts = modelParts('barber_pole'),
+    box = modelBox('barber_pole');
+  if (!parts || !box) return false;
+  const { G, M } = ctx;
+  const inner = parts.filter((p) => /inner/i.test(p.material.name)),
+    rest = parts.filter((p) => !/inner/i.test(p.material.name));
+  const oz = -box.min.z + 0.004,
+    oy = y - 0.05 - box.min.y;
+  const at = new THREE.Matrix4().makeTranslation(0, oy, oz);
+  // the inner cylinder's own axis (center of its footprint)
+  const ib = new THREE.Box3();
+  for (const p of inner) {
+    p.geometry.computeBoundingBox();
+    ib.union(p.geometry.boundingBox);
+  }
+  const cx = (ib.min.x + ib.max.x) / 2,
+    cz = (ib.min.z + ib.max.z) / 2;
+  G.at(
+    x,
+    z,
+    ry,
+    () => {
+      for (const p of rest)
+        G.add(
+          M.adopt(p.material),
+          p.geometry,
+          at.clone().setPosition(0, oy - y, oz),
+        );
+      const dyn = ctx.dynHere(cx, oy - y, cz + oz, 0, (LG) => {
+        for (const p of inner)
+          LG.add(
+            M.adopt(p.material),
+            p.geometry,
+            new THREE.Matrix4().makeTranslation(-cx, 0, -cz),
+          );
+      });
+      ctx.anim.push((dt) => {
+        dyn.rotation.y += dt * 1.6;
+        dyn.updateMatrix();
+      });
+      if (
+        typeof location !== 'undefined' &&
+        /[?&]libtrace=1\b/.test(location.search)
+      )
+        (globalThis.__libPlaced ||= []).push({
+          n: 'barber_pole',
+          p: G.local(0, 0.05, 0.1, new THREE.Vector3()).toArray(),
+          yaw: G.yaw(),
+        }); // review shots
+      LIGHT.glowPanel(ctx, 0, box.max.y * 0.55 + oy - y, oz + 0.1, {
+        w: 0.15,
+        h: 0.6,
+        color: '#ffffff',
+        k: 1.2,
+      });
+    },
+    y,
+  );
+  return true;
+}
+function modelBarberChair(ctx, x, z, ry) {
+  const box = modelBox('barber_chair');
+  if (!box) return false;
+  let ok = false;
+  ctx.G.at(x, z, ry, () => {
+    ok = libModel(ctx, 'barber_chair', 0, -0.32 - box.min.z, 0, -box.min.y);
+    if (!ok) return;
+    ctx.solid(-0.38, 0, -0.32, 0.38, 0.9, 0.62, { occ: false });
+    ctx.shadow(0, 0.1, 0.85, 1.0);
+  });
+  return ok;
+}
 // mirror station against a wall (frame: wall at z = 0): counter with tools, big mirror, lamp bar, outlet strip; the chair stands in front
 export function barberStation(ctx, x, z, ry, o = {}) {
   const { G, M, R } = ctx,
     w = o.w || 1.5,
-    top = M.surf(o.top?.[0] || 'laminate', o.top?.[1] || { c: [240, 240, 236] }),
+    top = M.surf(
+      o.top?.[0] || 'laminate',
+      o.top?.[1] || { c: [240, 240, 236] },
+    ),
     cab = M.surf(o.cab?.[0] || 'walnut', o.cab?.[1] || { c: [60, 40, 26] }),
     mirror = M.flat('#c9d4d8', { metal: 1, rough: 0.04, probe: 1 }),
     chrome = M.flat('#d9dcdf', { metal: 0.9, rough: 0.2 });
@@ -379,22 +500,44 @@ export function barberStation(ctx, x, z, ry, o = {}) {
     G.boxB(cab, 0, 0, 0.22, w - 0.1, 0.84, 0.44);
     G.boxB(top, 0, 0.84, 0.23, w, 0.04, 0.46);
     for (let k = 0; k < 3; k++)
-      G.box(chrome, -w / 2 + 0.3 + (k * (w - 0.6)) / 2, 0.6, 0.446, 0.14, 0.012, 0.012);
+      G.box(
+        chrome,
+        -w / 2 + 0.3 + (k * (w - 0.6)) / 2,
+        0.6,
+        0.446,
+        0.14,
+        0.012,
+        0.012,
+      );
     G.box(M.flat('#16181c', {}), 0, 1.6, 0.012, w - 0.1, 1.2, 0.024);
     G.box(mirror, 0, 1.6, 0.026, w - 0.18, 1.1, 0.004);
     if (o.lamp !== false) {
       G.box(chrome, 0, 2.26, 0.06, w - 0.2, 0.05, 0.08);
       for (let k = 0; k < 5; k++)
-        G.sphere(M.glow('#fff1d8', 2.2, 0), -w / 2 + 0.2 + (k * (w - 0.4)) / 4, 2.22, 0.1, 0.03, {
-          seg: 8,
-        });
-      LIGHT.sconce(ctx, 0, 2.2, 0.08, { w: w - 0.4, lamp: 'warm', k: 2.6, c: '#d9dcdf' });
+        G.sphere(
+          M.glow('#fff1d8', 2.2, 0),
+          -w / 2 + 0.2 + (k * (w - 0.4)) / 4,
+          2.22,
+          0.1,
+          0.03,
+          {
+            seg: 8,
+          },
+        );
+      LIGHT.sconce(ctx, 0, 2.2, 0.08, {
+        w: w - 0.4,
+        lamp: 'warm',
+        k: 2.6,
+        c: '#d9dcdf',
+      });
     }
     // tools: clippers, spray bottle, barbicide jar (blue), comb, brush, towels, cape on a hook
     const y = 0.88,
       jar = M.glass({ opacity: 0.5, tint: '#2ec4ff' });
     G.cylB(jar, -w / 2 + 0.22, y, 0.25, 0.05, 0.2, { seg: 12 });
-    G.cylB(M.flat('#16181c', {}), -w / 2 + 0.22, y + 0.2, 0.25, 0.052, 0.02, { seg: 12 });
+    G.cylB(M.flat('#16181c', {}), -w / 2 + 0.22, y + 0.2, 0.25, 0.052, 0.02, {
+      seg: 12,
+    });
     for (let k = 0; k < 4; k++)
       G.box(
         M.flat(['#16181c', '#c8102e', '#f2f0ea'][k % 3], {}),
@@ -406,11 +549,30 @@ export function barberStation(ctx, x, z, ry, o = {}) {
         0.025,
         { rz: (k - 1.5) * 0.08 },
       );
-    G.cylB(M.flat('#1554c0', { rough: 0.3 }), -w / 2 + 0.42, y, 0.3, 0.035, 0.16, { seg: 10 });
-    G.boxB(M.flat('#16181c', {}), -w / 2 + 0.42, y + 0.16, 0.3, 0.03, 0.04, 0.05);
+    G.cylB(
+      M.flat('#1554c0', { rough: 0.3 }),
+      -w / 2 + 0.42,
+      y,
+      0.3,
+      0.035,
+      0.16,
+      { seg: 10 },
+    );
+    G.boxB(
+      M.flat('#16181c', {}),
+      -w / 2 + 0.42,
+      y + 0.16,
+      0.3,
+      0.03,
+      0.04,
+      0.05,
+    );
     for (let k = 0; k < 2; k++) {
       G.box(
-        M.flat(R.pick(['#16181c', '#2a2c30', '#c9a24a']), { rough: 0.35, metal: 0.3 }),
+        M.flat(R.pick(['#16181c', '#2a2c30', '#c9a24a']), {
+          rough: 0.35,
+          metal: 0.3,
+        }),
         0.05 + k * 0.16,
         y + 0.02,
         0.32,
@@ -430,8 +592,25 @@ export function barberStation(ctx, x, z, ry, o = {}) {
         { seg: 4 },
       );
     }
-    G.box(M.flat('#16181c', {}), w / 2 - 0.3, y + 0.004, 0.35, 0.18, 0.006, 0.03, { ry: 0.3 });
-    G.boxB(M.surf('fabric', { c: [240, 240, 236] }), w / 2 - 0.2, y, 0.2, 0.25, 0.08, 0.2);
+    G.box(
+      M.flat('#16181c', {}),
+      w / 2 - 0.3,
+      y + 0.004,
+      0.35,
+      0.18,
+      0.006,
+      0.03,
+      { ry: 0.3 },
+    );
+    G.boxB(
+      M.surf('fabric', { c: [240, 240, 236] }),
+      w / 2 - 0.2,
+      y,
+      0.2,
+      0.25,
+      0.08,
+      0.2,
+    );
     G.box(
       M.surf('fabric', { c: o.cape || [20, 20, 24] }),
       w / 2 - 0.02,
@@ -469,7 +648,10 @@ export function waitingChairs(ctx, x, z, ry, n = 4, o = {}) {
     ctx.shadow(0, 0.24, n * w + 0.1, 0.6);
   });
 }
+// barber pole on a wall (frame: wall at z = 0, facing +z; y = the bottom of the code pole). The user's pole (Nov 21 inbox,
+// story/barber_pole.glb, 0.95 m) when loaded: bracket on the wall, its striped inner cylinder turning; else code-built.
 export function barberPole(ctx, x, y, z, ry, o = {}) {
+  if (modelBarberPole(ctx, x, y, z, ry)) return;
   const { G, M } = ctx,
     h = o.h || 0.7,
     chrome = M.flat('#d9dcdf', { metal: 0.9, rough: 0.2 }),
@@ -500,7 +682,9 @@ export function barberPole(ctx, x, y, z, ry, o = {}) {
       G.box(chrome, 0, 0, 0.05, 0.12, 0.05, 0.1);
       G.box(chrome, 0, h + 0.08, 0.05, 0.12, 0.05, 0.1);
       G.sphere(chrome, 0, h + 0.15, 0.08, 0.07, { seg: 12 });
-      G.cyl(M.glass({ opacity: 0.18 }), 0, h / 2 + 0.04, 0.08, 0.065, h, { seg: 16 });
+      G.cyl(M.glass({ opacity: 0.18 }), 0, h / 2 + 0.04, 0.08, 0.065, h, {
+        seg: 16,
+      });
       const dyn = ctx.dynHere(0, 0.04, 0.08, 0, (LG) => {
         LG.add(
           p.mat,
@@ -513,7 +697,12 @@ export function barberPole(ctx, x, y, z, ry, o = {}) {
         dyn.rotation.y += dt * 1.6;
         dyn.updateMatrix();
       });
-      LIGHT.glowPanel(ctx, 0, h / 2, 0.15, { w: 0.15, h, color: '#ffffff', k: 1.2 });
+      LIGHT.glowPanel(ctx, 0, h / 2, 0.15, {
+        w: 0.15,
+        h,
+        color: '#ffffff',
+        k: 1.2,
+      });
     },
     y,
   );

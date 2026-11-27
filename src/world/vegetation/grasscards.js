@@ -43,13 +43,16 @@ let _map = null;
 export function grassCardMap(renderer) {
   if (_map) return _map;
   const t = new THREE.TextureLoader().load(
-    (import.meta.env?.BASE_URL ?? '/') + 'assets/textures/ground/grass_cards.png',
+    (import.meta.env?.BASE_URL ?? '/') +
+      'assets/textures/ground/grass_cards.png',
   );
   t.colorSpace = THREE.SRGBColorSpace;
   t.generateMipmaps = true;
   t.minFilter = THREE.LinearMipmapLinearFilter;
   t.magFilter = THREE.LinearFilter;
-  t.anisotropy = renderer ? Math.min(16, renderer.capabilities.getMaxAnisotropy()) : 8;
+  t.anisotropy = renderer
+    ? Math.min(16, renderer.capabilities.getMaxAnisotropy())
+    : 8;
   _map = t;
   return t;
 }
@@ -86,7 +89,8 @@ function card(gb, p0, az, w, h, r, lean, phase, tint, rows = 3, flutter = 0.6) {
         [Math.max(0, y) * 2.0, t * flutter, phase],
       );
   }
-  for (let k = 0; k < rows; k++) gb.quad(b + k * 2, b + k * 2 + 1, b + k * 2 + 3, b + k * 2 + 2);
+  for (let k = 0; k < rows; k++)
+    gb.quad(b + k * 2, b + k * 2 + 1, b + k * 2 + 3, b + k * 2 + 2);
 }
 const tintOf = (R2, warm) => {
   const g = 0.9 + R2() * 0.2;
@@ -126,7 +130,19 @@ export function weedCard(seed, o = {}) {
     az = Rn() * 3.14,
     tint = tintOf(Rn, 0);
   for (let k = 0; k < 2; k++)
-    card(gb, new V3(0, -0.02, 0), az + k * 1.5708, w, h, r, 0.02, Rn() * 6, tint, 2, 0.3);
+    card(
+      gb,
+      new V3(0, -0.02, 0),
+      az + k * 1.5708,
+      w,
+      h,
+      r,
+      0.02,
+      Rn() * 6,
+      tint,
+      2,
+      0.3,
+    );
   return { leaf: gb.build(), tris: gb.tris, card: true };
 }
 export function stripCard(seed, o = {}) {

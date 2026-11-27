@@ -337,7 +337,9 @@ function labelAtlas() {
     g.fillStyle = ink;
     let fs = 24;
     const serif =
-      i % 2 ? 'Georgia, "Times New Roman", serif' : '"Didot", "Bodoni 72", Georgia, serif';
+      i % 2
+        ? 'Georgia, "Times New Roman", serif'
+        : '"Didot", "Bodoni 72", Georgia, serif';
     g.font = `700 ${fs}px ${serif}`;
     while (g.measureText(name.toUpperCase()).width > cw - 22 && fs > 10) {
       fs--;
@@ -350,7 +352,11 @@ function labelAtlas() {
     g.fillStyle = ink;
     g.globalAlpha = 0.6;
     g.font = '8px Arial, sans-serif';
-    g.fillText(`${40 + (i % 7)}% ALC/VOL · ${700 + (i % 3) * 50} ML`, ex, cw * 0.87);
+    g.fillText(
+      `${40 + (i % 7)}% ALC/VOL · ${700 + (i % 3) * 50} ML`,
+      ex,
+      cw * 0.87,
+    );
     g.globalAlpha = 1;
     for (let k = 0; k < 40; k++) {
       g.fillStyle = `rgba(${R() < 0.5 ? '0,0,0' : '255,255,255'},${R() * 0.05})`;
@@ -413,7 +419,8 @@ function shapeGeo(name) {
       nor.set(q.attributes.normal.array, o * 3);
       uv.set(q.attributes.uv.array, o * 2);
       part.fill(k, o, o + c);
-      if (q.index) for (let i = 0; i < q.index.count; i++) idx.push(q.index.getX(i) + o);
+      if (q.index)
+        for (let i = 0; i < q.index.count; i++) idx.push(q.index.getX(i) + o);
       else for (let i = 0; i < c; i++) idx.push(i + o);
       o += c;
     });
@@ -494,13 +501,17 @@ export class BottleField {
       shape = o.shape || R.pick(BOTTLE_SHAPES),
       fam = shape;
     const brands = brandsFor(fam),
-      brand = o.brand ?? (brands.length ? R.pick(brands) : R.int(0, BRANDS.length - 1)),
+      brand =
+        o.brand ??
+        (brands.length ? R.pick(brands) : R.int(0, BRANDS.length - 1)),
       H = shapeGeo(shape).h;
     const liq = o.liquid || R.pick(LIQ[fam] || LIQ.whisky),
       glass = o.glass || R.pick(GLASS[fam] || GLASS.whisky),
       cap = o.cap || R.pick(CAPS);
     const level =
-      H * (o.level ?? (R.chance(0.15) ? R.range(0.12, 0.4) : R.range(0.55, 0.92))) * 0.82;
+      H *
+      (o.level ?? (R.chance(0.15) ? R.range(0.12, 0.4) : R.range(0.55, 0.92))) *
+      0.82;
     this.list.push({
       shape,
       x: p.x,
@@ -550,7 +561,12 @@ export class BottleField {
     }
     const bodyMat = M.baked(
       'bottle:body',
-      () => new THREE.MeshStandardMaterial({ roughness: 0.06, metalness: 0, color: 0xffffff }),
+      () =>
+        new THREE.MeshStandardMaterial({
+          roughness: 0.06,
+          metalness: 0,
+          color: 0xffffff,
+        }),
       {
         direct: 0.5,
         spec: 1,
@@ -588,7 +604,11 @@ export class BottleField {
         gw = new Float32Array(cnt);
       list.forEach((b, i) => {
         _e.set(0, b.ry, 0);
-        _m.compose(_p.set(b.x, b.y, b.z), _q.setFromEuler(_e), _s.set(b.s, b.s, b.s));
+        _m.compose(
+          _p.set(b.x, b.y, b.z),
+          _q.setFromEuler(_e),
+          _s.set(b.s, b.s, b.s),
+        );
         bi.setMatrixAt(i, _m);
         li.setMatrixAt(i, _m);
         liq.set([b.liq[0], b.liq[1], b.liq[2], b.level], i * 4);
@@ -597,7 +617,11 @@ export class BottleField {
         cap.set([...b.cap, b.capMetal], i * 4);
         uv.set(at.rect(b.brand), i * 4);
         pos.set(
-          [b.x + Math.sin(b.ry) * 0.05, b.y + g.h * 0.45, b.z + Math.cos(b.ry) * 0.05],
+          [
+            b.x + Math.sin(b.ry) * 0.05,
+            b.y + g.h * 0.45,
+            b.z + Math.cos(b.ry) * 0.05,
+          ],
           k * 3,
         );
         nor.set([Math.sin(b.ry) * 0.85, 0.5, Math.cos(b.ry) * 0.85], k * 3);

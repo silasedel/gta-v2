@@ -20,14 +20,18 @@ for (let i = 0; i < a.length; i++)
 const SET = o.set || 'r3';
 const DIR = path.resolve('docs/v2/shots/world');
 fs.mkdirSync(DIR, { recursive: true });
-let SPOTS = JSON.parse(fs.readFileSync(o.spots || 'tools/v2/maproads/r3world-spots.json', 'utf8'));
+let SPOTS = JSON.parse(
+  fs.readFileSync(o.spots || 'tools/v2/maproads/r3world-spots.json', 'utf8'),
+);
 if (o.only) {
   const keep = new Set(String(o.only).split(','));
   SPOTS = SPOTS.filter((s) => keep.has(s.id));
 }
 const rep = { set: SET, when: new Date().toISOString(), shots: {} };
 const gy = 'const C = game.city, gy = (X, Z) => (C.groundHeightAt(X, Z) || 0);';
-const camJS = (s) => `(() => { ${gy} const s = ${JSON.stringify(s)}; let eye, look;
+const camJS = (
+  s,
+) => `(() => { ${gy} const s = ${JSON.stringify(s)}; let eye, look;
   if (s.eye) { eye = [s.eye[0], gy(s.eye[0], s.eye[2]) + s.eye[1], s.eye[2]]; look = [s.look[0], gy(s.look[0], s.look[2]) + s.look[1], s.look[2]]; }
   else if (s.mangrove) { const M = s.mangrove, cs = game.vegetation && game.vegetation.countryside; const t = cs && cs.nearestTree(M.x, M.z, 'mangrove'); if (!t) return 'no mangrove';
     const yaw = (M.yaw || 0) * Math.PI / 180, D = M.dist || 90; eye = [t.x + Math.sin(yaw) * D, 0, t.z + Math.cos(yaw) * D]; eye[1] = Math.max(gy(eye[0], eye[2]), C.seaLevel ?? 0) + (M.up || 6); look = [t.x, t.y + 2.5, t.z]; window.__r3t = t; }
@@ -45,7 +49,10 @@ await withBrowser(
   { width: +(o.w || 1600), height: +(o.h || 900), maxSeconds: +(o.max || 900) },
   async (b) => {
     await b.goto('http://127.0.0.1:5200/?mute=1' + (o.q || ''));
-    await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      480,
+    );
     if (!(await startGame(b))) console.log('WARN: title did not close');
     await b.eval(
       `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; try { game.weather?.set?.('clear', { instant: true }); } catch (e) {} return 1; })()`,
@@ -87,4 +94,7 @@ await withBrowser(
   },
 );
 fs.mkdirSync('docs/v2/reports', { recursive: true });
-fs.writeFileSync(`docs/v2/reports/r3world-${SET}.json`, JSON.stringify(rep, null, 2));
+fs.writeFileSync(
+  `docs/v2/reports/r3world-${SET}.json`,
+  JSON.stringify(rep, null, 2),
+);

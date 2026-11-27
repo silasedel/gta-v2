@@ -35,7 +35,12 @@
         bb.copy(geo.boundingBox).applyMatrix4(m);
         if (bb.max.y - bb.min.y > 1.2) continue;
         for (const p of pts)
-          if (p.x > bb.min.x && p.x < bb.max.x && p.z > bb.min.z && p.z < bb.max.z) {
+          if (
+            p.x > bb.min.x &&
+            p.x < bb.max.x &&
+            p.z > bb.min.z &&
+            p.z < bb.max.z
+          ) {
             const k = (o.name || '?') + ' | ' + (o.material?.name || '');
             hits[k] = (hits[k] || 0) + 1;
           }
@@ -46,13 +51,21 @@
     if (bb.max.y - bb.min.y > 1.2 || bb.max.x - bb.min.x > 600) return;
     let path = o.name;
     let q = o.parent;
-    for (let i = 0; i < 3 && q; i++, q = q.parent) path = (q.name || '?') + '/' + path;
+    for (let i = 0; i < 3 && q; i++, q = q.parent)
+      path = (q.name || '?') + '/' + path;
     for (const p of pts)
-      if (p.x > bb.min.x && p.x < bb.max.x && p.z > bb.min.z && p.z < bb.max.z) {
+      if (
+        p.x > bb.min.x &&
+        p.x < bb.max.x &&
+        p.z > bb.min.z &&
+        p.z < bb.max.z
+      ) {
         const k =
           path +
           ' | ' +
-          (Array.isArray(o.material) ? 'multi' : o.material?.name || o.material?.type) +
+          (Array.isArray(o.material)
+            ? 'multi'
+            : o.material?.name || o.material?.type) +
           ' | y ' +
           bb.min.y.toFixed(2) +
           '..' +

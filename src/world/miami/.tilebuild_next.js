@@ -1,6 +1,13 @@
 // Miami city — per-tile builders: near (full detail), mid (single merged mesh), far (per chunk), colliders.
 import * as THREE from 'three';
-import { Batch, orient, wallStrip, parapet, palmGeometry, capPoly } from '../city/geo.js';
+import {
+  Batch,
+  orient,
+  wallStrip,
+  parapet,
+  palmGeometry,
+  capPoly,
+} from '../city/geo.js';
 import { rng } from '../city/tex.js';
 import {
   polyFrame,
@@ -14,15 +21,16 @@ import {
 } from './geom.js';
 
 const PASTELS = [
-  0xff9eb8, 0x7fe3d0, 0xffe08a, 0xbfa6ff, 0xffbf80, 0xa8eba0, 0x80d4ff, 0xff8fa8, 0xf6efe4,
-  0xfff3d6, 0xffb3e6, 0x9ff0e8,
+  0xff9eb8, 0x7fe3d0, 0xffe08a, 0xbfa6ff, 0xffbf80, 0xa8eba0, 0x80d4ff,
+  0xff8fa8, 0xf6efe4, 0xfff3d6, 0xffb3e6, 0x9ff0e8,
 ];
 const OFFICE_TINTS = [
-  0xf2ece2, 0xe8d2b4, 0xf5c9a8, 0xcfdce6, 0xefe0c8, 0xd9c4b4, 0xfaf3e8, 0xe6b8a0, 0xc8d8c8,
-  0xf0d8a0, 0xd8c8e0,
+  0xf2ece2, 0xe8d2b4, 0xf5c9a8, 0xcfdce6, 0xefe0c8, 0xd9c4b4, 0xfaf3e8,
+  0xe6b8a0, 0xc8d8c8, 0xf0d8a0, 0xd8c8e0,
 ];
 const GLASS_TINTS = [
-  0xb4d6f4, 0xa0eee4, 0xf0d0a4, 0xf0f6fa, 0xbce8cc, 0x9cc0ec, 0xdce8f4, 0xc8f0ff,
+  0xb4d6f4, 0xa0eee4, 0xf0d0a4, 0xf0f6fa, 0xbce8cc, 0x9cc0ec, 0xdce8f4,
+  0xc8f0ff,
 ];
 const MED = [0xf4e4c8, 0xf2d6b0, 0xfbefe0, 0xe8c9a0, 0xfff3d6];
 const NEONS = [0xff2bd6, 0x23f0ff, 0xff7a1a, 0x9d4dff, 0x3dff8f, 0xff3366];
@@ -90,7 +98,11 @@ export function createTileBuilder(ctx) {
     ts = new THREE.Vector3(),
     te = new THREE.Euler();
   const mat4 = (x, y, z, ry = 0, sx = 1, sy = 1, sz = 1) =>
-    tm.compose(tp.set(x, y, z), tq.setFromEuler(te.set(0, ry, 0)), ts.set(sx, sy, sz));
+    tm.compose(
+      tp.set(x, y, z),
+      tq.setFromEuler(te.set(0, ry, 0)),
+      ts.set(sx, sy, sz),
+    );
   const dummy = new THREE.Object3D();
 
   // ---- shared prop geometry ----
@@ -109,7 +121,8 @@ export function createTileBuilder(ctx) {
   }
   const mergeParts = (parts) => {
     const b = new Batch();
-    for (const [g, m, c] of parts) b.addGeometry(g, m.clone ? m.clone() : m, c ?? 0xffffff);
+    for (const [g, m, c] of parts)
+      b.addGeometry(g, m.clone ? m.clone() : m, c ?? 0xffffff);
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(b.p, 3));
     g.setAttribute('normal', new THREE.Float32BufferAttribute(b.n, 3));
@@ -167,7 +180,10 @@ export function createTileBuilder(ctx) {
     ]);
   })();
   const boatGs = boatVariants();
-  const containerMat = new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0.35 });
+  const containerMat = new THREE.MeshStandardMaterial({
+    roughness: 0.6,
+    metalness: 0.35,
+  });
   const blobG = (() => {
     const g = new THREE.IcosahedronGeometry(0.9, 1);
     const P = g.attributes.position;
@@ -179,7 +195,10 @@ export function createTileBuilder(ctx) {
     g.computeVertexNormals();
     return g;
   })();
-  const blobMat = new THREE.MeshStandardMaterial({ roughness: 0.9, flatShading: true });
+  const blobMat = new THREE.MeshStandardMaterial({
+    roughness: 0.9,
+    flatShading: true,
+  });
   // leaf-card bush: 7 intersecting alpha-tested cards around a dome; u in [u0,u0+0.5] selects leaves (0) or flowers (0.5) in the atlas
   function cardBush(u0) {
     const b = new Batch(),
@@ -193,7 +212,9 @@ export function createTileBuilder(ctx) {
         card,
         new THREE.Matrix4().compose(
           new THREE.Vector3(Math.cos(a * 2) * 0.12, y, Math.sin(a * 2) * 0.12),
-          new THREE.Quaternion().setFromEuler(new THREE.Euler(tilt, a, 0, 'YXZ')),
+          new THREE.Quaternion().setFromEuler(
+            new THREE.Euler(tilt, a, 0, 'YXZ'),
+          ),
           new THREE.Vector3(1, 1, 1),
         ),
         w,
@@ -236,10 +257,19 @@ export function createTileBuilder(ctx) {
     return g;
   })();
   const duneG = (() => {
-    const g = new THREE.SphereGeometry(1, 14, 6, 0, Math.PI * 2, 0, Math.PI / 2);
+    const g = new THREE.SphereGeometry(
+      1,
+      14,
+      6,
+      0,
+      Math.PI * 2,
+      0,
+      Math.PI / 2,
+    );
     const uv = g.attributes.uv,
       P = g.attributes.position;
-    for (let i = 0; i < uv.count; i++) uv.setXY(i, P.getX(i) * 0.8, P.getZ(i) * 0.8);
+    for (let i = 0; i < uv.count; i++)
+      uv.setXY(i, P.getX(i) * 0.8, P.getZ(i) * 0.8);
     return g;
   })();
   const bikeG = (() => {
@@ -284,7 +314,11 @@ export function createTileBuilder(ctx) {
   ]);
   const hutMat = new THREE.MeshStandardMaterial({ roughness: 0.6 });
   const cafeG = mergeParts([
-    [new THREE.CylinderGeometry(0.45, 0.45, 0.04, 14), m4(0, 0.75, 0), 0xf4f4f4],
+    [
+      new THREE.CylinderGeometry(0.45, 0.45, 0.04, 14),
+      m4(0, 0.75, 0),
+      0xf4f4f4,
+    ],
     [new THREE.CylinderGeometry(0.04, 0.04, 0.75, 6), m4(0, 0.37, 0), 0x333333],
     [BOXG, m4(-0.8, 0.45, 0, 0, 0.42, 0.05, 0.42), 0x2e6e8e],
     [BOXG, m4(-1.0, 0.7, 0, 0, 0.05, 0.5, 0.42), 0x2e6e8e],
@@ -295,7 +329,10 @@ export function createTileBuilder(ctx) {
     [new THREE.ConeGeometry(1.5, 0.55, 10, 1, true), m4(0, 2.35, 0)],
     [new THREE.CylinderGeometry(0.03, 0.03, 2.4, 5), m4(0, 1.2, 0)],
   ]);
-  const umbMat = new THREE.MeshStandardMaterial({ roughness: 0.8, side: THREE.DoubleSide });
+  const umbMat = new THREE.MeshStandardMaterial({
+    roughness: 0.8,
+    side: THREE.DoubleSide,
+  });
   const bulbG = new THREE.SphereGeometry(0.07, 6, 4);
   const grateG = mergeParts([
     [BOXG, m4(0, 0.01, 0, 0, 1.6, 0.02, 1.6), 0x3a3633],
@@ -327,8 +364,15 @@ export function createTileBuilder(ctx) {
     [BOXG, m4(0, 2.22, 0.082, 0, 0.3, 0.05, 0.004), 0x1d1d1d],
     [BOXG, m4(0, 2.12, 0.082, 0, 0.26, 0.05, 0.004), 0x1d1d1d],
   ]); // pole + parking-regulation plate
-  const acMat = new THREE.MeshStandardMaterial({ color: 0xc9cdd0, roughness: 0.5, metalness: 0.4 });
-  const pierMat = new THREE.MeshStandardMaterial({ color: 0xc8c6c0, roughness: 0.8 });
+  const acMat = new THREE.MeshStandardMaterial({
+    color: 0xc9cdd0,
+    roughness: 0.5,
+    metalness: 0.4,
+  });
+  const pierMat = new THREE.MeshStandardMaterial({
+    color: 0xc8c6c0,
+    roughness: 0.8,
+  });
 
   // ---- global instance pools: ONE InstancedMesh per (geometry, material) shared by all near tiles ----
   // tiles add instances on build and remove them on dispose (swap-remove keeps the pool dense).
@@ -338,7 +382,17 @@ export function createTileBuilder(ctx) {
     const key = geom.uuid + '|' + mat.uuid + (colors ? '|c' : '');
     let p = pools.get(key);
     if (!p) {
-      p = { cap: 0, count: 0, owner: [], mesh: null, colors, cast, depth, geom, mat };
+      p = {
+        cap: 0,
+        count: 0,
+        owner: [],
+        mesh: null,
+        colors,
+        cast,
+        depth,
+        geom,
+        mat,
+      };
       growPool(p, 256);
       pools.set(key, p);
     }
@@ -397,7 +451,11 @@ export function createTileBuilder(ctx) {
         anyDirty = true;
         break;
       }
-    if (!anyDirty && cam.position.distanceToSquared(_cullPos) < 2.25 && _cd.dot(_cullDir) > 0.9985)
+    if (
+      !anyDirty &&
+      cam.position.distanceToSquared(_cullPos) < 2.25 &&
+      _cd.dot(_cullDir) > 0.9985
+    )
       return cullStats;
     const t0 = performance.now();
     _cullPos.copy(cam.position);
@@ -420,7 +478,10 @@ export function createTileBuilder(ctx) {
       let n = 0;
       for (let i = 0; i < p.count; i++) {
         const o = i * 16,
-          sc = Math.sqrt(S[o] * S[o] + S[o + 1] * S[o + 1] + S[o + 2] * S[o + 2]) || 1,
+          sc =
+            Math.sqrt(
+              S[o] * S[o] + S[o + 1] * S[o + 1] + S[o + 2] * S[o + 2],
+            ) || 1,
           x = S[o + 12],
           y = S[o + 13] + p.cy * sc,
           z = S[o + 14];
@@ -431,7 +492,10 @@ export function createTileBuilder(ctx) {
         let vis = true; // 18 m margin: off-screen casters still throw their shadows into view
         for (let k = 0; k < 6; k++) {
           const pl = PL[k];
-          if (pl.normal.x * x + pl.normal.y * y + pl.normal.z * z + pl.constant < -r) {
+          if (
+            pl.normal.x * x + pl.normal.y * y + pl.normal.z * z + pl.constant <
+            -r
+          ) {
             vis = false;
             break;
           }
@@ -514,7 +578,13 @@ export function createTileBuilder(ctx) {
     p.src.set(m.elements, i * 16);
     p.dirty = true;
   }
-  function inst(group, geom, mat, items, { cast = false, colors = false, depth = null } = {}) {
+  function inst(
+    group,
+    geom,
+    mat,
+    items,
+    { cast = false, colors = false, depth = null } = {},
+  ) {
     if (!items.length) return null;
     const p = getPool(geom, mat, colors, cast, depth);
     (group.userData.handles ||= []).push(poolAdd(p, items));
@@ -601,7 +671,8 @@ export function createTileBuilder(ctx) {
       b1 = P(bx + o[0], bz + o[1], y);
     const up = (p, t) => [p[0], p[1] + t, p[2]];
     const tri = (A, Bq, C, n) => {
-      for (const v of [A, Bq, C]) batch.vert(v[0], v[1], v[2], n[0], n[1], n[2], 0, 0, col);
+      for (const v of [A, Bq, C])
+        batch.vert(v[0], v[1], v[2], n[0], n[1], n[2], 0, 0, col);
     };
     const quad = (A, Bq, C, D, n) => {
       tri(A, Bq, C, n);
@@ -637,19 +708,29 @@ export function createTileBuilder(ctx) {
     // podium: 3-8 floors on the full footprint, built through the normal path (storefronts, roof, AC, colliders)
     const podH = Math.min(h * 0.35, 4.2 + (2 + ((r1 * 6) | 0)) * 3.6);
     const podStyle = r2 < 0.5 ? 'band' : 'office';
-    buildBuilding(B, { ...b, h: podH, _forceStyle: podStyle, _noTower: true, colour: null }, opts);
+    buildBuilding(
+      B,
+      { ...b, h: podH, _forceStyle: podStyle, _noTower: true, colour: null },
+      opts,
+    );
     // body: inset glass (or concrete for condo/office towers), second setback on the tallest
     const d = Math.min(8, Math.max(3, Math.sqrt(b.area) * 0.12));
     const body = scalePoly(outer, b.cx, b.cz, -d);
     const tall = h > 120,
       hA = tall ? h * (0.72 + r3 * 0.1) : h;
     const top = tall ? scalePoly(body, b.cx, b.cz, -3) : body;
-    const bstyle = pickFacade(style, b.zone || zoneAt(b.cx, b.cz), hash(seed + 91));
+    const bstyle = pickFacade(
+      style,
+      b.zone || zoneAt(b.cx, b.cz),
+      hash(seed + 91),
+    );
     const [bays, fl, tw, th] = FAC[bstyle],
       uOff = ((hash(seed + 1) * bays) | 0) / bays,
       vOff = ((hash(seed + 2) * fl) | 0) / fl;
     const tint =
-      style === 'glass' ? color : new THREE.Color(OFFICE_TINTS[(hash(seed + 54) * 11) | 0]);
+      style === 'glass'
+        ? color
+        : new THREE.Color(OFFICE_TINTS[(hash(seed + 54) * 11) | 0]);
     wallStrip(B[bstyle], body, podH, hA, tw, th, tint, uOff, vOff - podH / th);
     if (tall) {
       fillPoly(B.roof, [body], hA, new THREE.Color(0x8a8f94), 1 / 6);
@@ -827,12 +908,17 @@ export function createTileBuilder(ctx) {
       buildTower(B, b, outer, opts, style, color, seed, h);
       return;
     }
-    const fstyle = pickFacade(style === 'house' ? 'deco' : style, zone, hash(seed + 91));
+    const fstyle = pickFacade(
+      style === 'house' ? 'deco' : style,
+      zone,
+      hash(seed + 91),
+    );
     const [bays, fl, tw, th] = FAC[fstyle];
     const uOff = ((hash(seed + 1) * bays) | 0) / bays,
       vOff = ((hash(seed + 2) * fl) | 0) / fl;
     const sfl = b.storefronts || (b.storefront ? [b.storefront] : null);
-    const sf = sfl && sfl.length && y0 < 0.5 && !b.part && !b._overlap ? sfl : null;
+    const sf =
+      sfl && sfl.length && y0 < 0.5 && !b.part && !b._overlap ? sfl : null;
     // storefront shells also work on single-storey buildings: ground-floor height clamps to the building
     const GF = sf ? Math.max(2.9, Math.min(4.2, h - 0.6)) : 4.2;
     const shops =
@@ -847,7 +933,12 @@ export function createTileBuilder(ctx) {
     if (shops) {
       // storefront SHELL: ground floor walls with real door openings (interiors are filled on demand by the INTERIORS agent)
       const gaps = sf
-        ? sf.map((f) => ({ x: f.fx ?? f.x, z: f.fz ?? f.z, w: DOOR_W, h: DOOR_H }))
+        ? sf.map((f) => ({
+            x: f.fx ?? f.x,
+            z: f.fz ?? f.z,
+            w: DOOR_W,
+            h: DOOR_H,
+          }))
         : null;
       if (sf) annotateStorefronts(sf, GF);
       // painted shop art stays on plain facades; storefront lots get a real glass front (opened full-height in the painted wall)
@@ -871,9 +962,11 @@ export function createTileBuilder(ctx) {
         -y0 / (GF - y0),
         openings,
       );
-      if (sf && B.shopGlass) for (const f of sf) glassFront(B, outer, f, y0, GF, color);
+      if (sf && B.shopGlass)
+        for (const f of sf) glassFront(B, outer, f, y0, GF, color);
       wallStrip(B[fstyle], outer, GF, h, tw, th, color, uOff, vOff - GF / th);
-      if (sf) fillPolyDown(B.trim, b.rings, GF - 0.02, new THREE.Color(0xe6e2da));
+      if (sf)
+        fillPolyDown(B.trim, b.rings, GF - 0.02, new THREE.Color(0xe6e2da));
       if (h <= GF + 0.01) {
         /* single storey: roof sits right above the shop */
       }
@@ -884,7 +977,8 @@ export function createTileBuilder(ctx) {
       }
     } else {
       wallStrip(B[fstyle], outer, y0, h, tw, th, color, uOff, vOff - y0 / th);
-      if (opts.coll) wallStrip(opts.coll, outer, y0, h, 10, 10, new THREE.Color(0xffffff));
+      if (opts.coll)
+        wallStrip(opts.coll, outer, y0, h, 10, 10, new THREE.Color(0xffffff));
     }
     if (opts.coll) fillPoly(opts.coll, b.rings, h, 0xffffff, 1);
     if (y0 > 0.5 && !b.part) {
@@ -894,10 +988,25 @@ export function createTileBuilder(ctx) {
     if (b._passage)
       for (const [x, z] of outer) {
         if (roadDist && roadDist(x, z) < 0.8) continue; // columns at the corners that stand clear of the lanes
-        B.trim.addGeometry(CYLG, m4(x, y0 / 2, z, 0, 0.7, y0, 0.7), new THREE.Color(0xd9d4ca));
-        if (opts.coll) opts.coll.addGeometry(BOXG, m4(x, y0 / 2, z, 0, 0.7, y0, 0.7), 0xffffff);
+        B.trim.addGeometry(
+          CYLG,
+          m4(x, y0 / 2, z, 0, 0.7, y0, 0.7),
+          new THREE.Color(0xd9d4ca),
+        );
+        if (opts.coll)
+          opts.coll.addGeometry(
+            BOXG,
+            m4(x, y0 / 2, z, 0, 0.7, y0, 0.7),
+            0xffffff,
+          );
       }
-    if (style === 'office' && h > 10 && h < 70 && hash(seed + 41) < 0.6 && outer.length < 40) {
+    if (
+      style === 'office' &&
+      h > 10 &&
+      h < 70 &&
+      hash(seed + 41) < 0.6 &&
+      outer.length < 40
+    ) {
       // concrete floor ledges (older offices)
       const led = scalePoly(outer, b.cx, b.cz, 0.28),
         lc = color.clone().multiplyScalar(0.92);
@@ -912,10 +1021,19 @@ export function createTileBuilder(ctx) {
     }
     // roof
     const roofC = new THREE.Color(
-      style === 'glass' ? 0x80868c : style === 'warehouse' ? 0xb8bcc0 : 0xd8d2c8,
+      style === 'glass'
+        ? 0x80868c
+        : style === 'warehouse'
+          ? 0xb8bcc0
+          : 0xd8d2c8,
     );
     fillPoly(B.roof, b.rings, h, roofC, 1 / 6);
-    if (style !== 'house' && style !== 'warehouse' && h > 6 && outer.length < 60)
+    if (
+      style !== 'house' &&
+      style !== 'warehouse' &&
+      h > 6 &&
+      outer.length < 60
+    )
       parapet(
         style === 'glass' ? B.trim : B.roof,
         outer,
@@ -1023,7 +1141,8 @@ export function createTileBuilder(ctx) {
         });
       }
     }
-    if (opts.props && h > 90) opts.props.beacon.push({ x: b.cx, y: h + 2, z: b.cz, s: 2.5 });
+    if (opts.props && h > 90)
+      opts.props.beacon.push({ x: b.cx, y: h + 2, z: b.cz, s: 2.5 });
     if (
       opts.props &&
       (style === 'warehouse' ||
@@ -1069,7 +1188,8 @@ export function createTileBuilder(ctx) {
   // ---- synthetic storefront lots: ground-floor shops on commercial / mixed-use frontages in the downtown-type districts ----
   // same lot format as DATA's storefronts (x/z inside, fx/fz on the facade, facing, w, d, kind, buildingId); shells get door gaps + h/doorX/doorW stamps
   const synthLots = new Map(),
-    SHOP_ZONES = /downtown|business|brickell|commercial|midtown|arts|edgewater|overtown|nightlife/;
+    SHOP_ZONES =
+      /downtown|business|brickell|commercial|midtown|arts|edgewater|overtown|nightlife/;
   const SHOP_KINDS = {
     downtown: [
       'cafe',
@@ -1134,13 +1254,15 @@ export function createTileBuilder(ctx) {
             zi = r[i][1],
             xj = r[j][0],
             zj = r[j][1];
-          if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c;
+          if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi)
+            c = !c;
         }
         return c;
       };
     const inP = (x, z) => {
       if (!inR(r0, x, z)) return false;
-      for (let k = 1; k < b.rings.length; k++) if (inR(b.rings[k], x, z)) return false;
+      for (let k = 1; k < b.rings.length; k++)
+        if (inR(b.rings[k], x, z)) return false;
       return true;
     };
     const pool = (others || []).slice(); // + footprints of the neighbouring tiles (a building across the seam can block / overlap the frontage)
@@ -1191,7 +1313,11 @@ export function createTileBuilder(ctx) {
     const inOther = (x, z) =>
       nb.some(
         (o) =>
-          x >= o._bb[0] && x <= o._bb[1] && z >= o._bb[2] && z <= o._bb[3] && inR(o.rings[0], x, z),
+          x >= o._bb[0] &&
+          x <= o._bb[1] &&
+          z >= o._bb[2] &&
+          z <= o._bb[3] &&
+          inR(o.rings[0], x, z),
       );
     const kinds = SHOP_KINDS[zone] || SHOP_KINDS.default,
       lots = [],
@@ -1229,20 +1355,34 @@ export function createTileBuilder(ctx) {
         nx = -nx;
         nz = -nz;
       } // outward
-      if (inP(mx + nx * 0.4, mz + nz * 0.4) || !inP(mx - nx * 0.4, mz - nz * 0.4)) continue; // not a clean outer-wall edge (sliver / self-touching ring)
+      if (
+        inP(mx + nx * 0.4, mz + nz * 0.4) ||
+        !inP(mx - nx * 0.4, mz - nz * 0.4)
+      )
+        continue; // not a clean outer-wall edge (sliver / self-touching ring)
       if (roadDist(mx + nx * 6, mz + nz * 6) > 6) continue; // frontage must face a street
       const mainSt =
         !mainOnly ||
         !ctx.roadKindAt ||
-        /trunk|primary|secondary|tertiary/.test(ctx.roadKindAt(mx + nx * 6, mz + nz * 6) || '');
+        /trunk|primary|secondary|tertiary/.test(
+          ctx.roadKindAt(mx + nx * 6, mz + nz * 6) || '',
+        );
       if (
         !mainSt &&
-        !(/Collins Park|Overtown/.test(dist) && b.h >= 10 && b.h < 70 && (b.area || 0) < 2500)
+        !(
+          /Collins Park|Overtown/.test(dist) &&
+          b.h >= 10 &&
+          b.h < 70 &&
+          (b.area || 0) < 2500
+        )
       )
         continue;
       const edgeCap = mainSt
         ? maxLots
-        : Math.min(maxLots, lots.length + Math.max(0, (/Overtown/.test(dist) ? 1 : 6) - lenN)); // residential districts: shops only on main streets (Collins Park hotel blocks: any street)
+        : Math.min(
+            maxLots,
+            lots.length + Math.max(0, (/Overtown/.test(dist) ? 1 : 6) - lenN),
+          ); // residential districts: shops only on main streets (Collins Park hotel blocks: any street)
       for (let s2 = 0.75; s2 + W <= L - 0.75; s2 += W + 1) {
         if (lots.length >= edgeCap) break;
         const sm = s2 + W / 2,
@@ -1255,7 +1395,8 @@ export function createTileBuilder(ctx) {
         let blocked = false;
         for (const u of [-W / 2 + 0.3, 0, W / 2 - 0.3])
           for (const v of [0.4, 2, 4])
-            if (inOther(fx + tx * u + nx * v, fz + tz * u + nz * v)) blocked = true;
+            if (inOther(fx + tx * u + nx * v, fz + tz * u + nz * v))
+              blocked = true;
         if (blocked || roadDist(fx + nx * 5, fz + nz * 5) > 8) continue;
         // the whole shell box (W x d behind the facade) inside this footprint, clear of the other lots of this building
         let ok = true;
@@ -1269,9 +1410,22 @@ export function createTileBuilder(ctx) {
             }
           }
         if (!ok) continue;
-        rects.push({ cx: x, cz: z, tx, tz, nx, nz, hw: W / 2 + 0.2, hd: d / 2 + 0.2 });
+        rects.push({
+          cx: x,
+          cz: z,
+          tx,
+          tz,
+          nx,
+          nz,
+          hw: W / 2 + 0.2,
+          hd: d / 2 + 0.2,
+        });
         const id =
-            (1e6 + (((Math.round(fx * 4) * 73856093) ^ (Math.round(fz * 4) * 19349663)) % 1e7)) | 0,
+            (1e6 +
+              (((Math.round(fx * 4) * 73856093) ^
+                (Math.round(fz * 4) * 19349663)) %
+                1e7)) |
+            0,
           kh = hash(id);
         const lot = {
           id,
@@ -1306,7 +1460,8 @@ export function createTileBuilder(ctx) {
     }
   }
   function synthShopsNear(x, z, r, out = []) {
-    for (const l of synthLots.values()) if ((l.x - x) ** 2 + (l.z - z) ** 2 < r * r) out.push(l);
+    for (const l of synthLots.values())
+      if ((l.x - x) ** 2 + (l.z - z) ** 2 < r * r) out.push(l);
     return out;
   }
   const bldCache = new WeakMap();
@@ -1341,7 +1496,8 @@ export function createTileBuilder(ctx) {
           zi = r[i][1],
           xj = r[j][0],
           zj = r[j][1];
-        if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c;
+        if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi)
+          c = !c;
       }
       return c;
     };
@@ -1362,7 +1518,8 @@ export function createTileBuilder(ctx) {
         if (i === j || drop.has(i) || drop.has(j)) continue;
         const A = bbs[i],
           Bb = bbs[j];
-        if (A[1] < Bb[0] || A[0] > Bb[1] || A[3] < Bb[2] || A[2] > Bb[3]) continue;
+        if (A[1] < Bb[0] || A[0] > Bb[1] || A[3] < Bb[2] || A[2] > Bb[3])
+          continue;
         const bi = all[i],
           bj = all[j],
           [cx, cz] = cen(bi),
@@ -1380,7 +1537,8 @@ export function createTileBuilder(ctx) {
       }
     out = all.filter((b, i) => !drop.has(i));
     for (const i of drop) all[i]._dropped = true;
-    for (let i = 0; i < all.length; i++) if (overlap.has(i)) all[i]._overlap = true;
+    for (let i = 0; i < all.length; i++)
+      if (overlap.has(i)) all[i]._overlap = true;
     for (let i = 0; i < all.length; i++) all[i]._bb = bbs[i];
     {
       // a drivable street running through a footprint (porte-cochere, terminal drive-through or OSM misalignment): lift the
@@ -1435,8 +1593,16 @@ export function createTileBuilder(ctx) {
             const bb = b._bb;
             let n = 0;
             if (bb)
-              for (let gx = Math.floor(bb[0] / G); gx <= Math.floor(bb[1] / G); gx++)
-                for (let gz = Math.floor(bb[2] / G); gz <= Math.floor(bb[3] / G); gz++) {
+              for (
+                let gx = Math.floor(bb[0] / G);
+                gx <= Math.floor(bb[1] / G);
+                gx++
+              )
+                for (
+                  let gz = Math.floor(bb[2] / G);
+                  gz <= Math.floor(bb[3] / G);
+                  gz++
+                ) {
                   const c = grid.get(gx * 100003 + gz);
                   if (!c) continue;
                   for (let q = 0; q < c.length; q += 2)
@@ -1484,7 +1650,9 @@ export function createTileBuilder(ctx) {
             }
           }
           b._deckCap =
-            lo === Infinity || hits < Math.max(2, pts.length * 0.25) ? null : lo - 1.3 - 0.3;
+            lo === Infinity || hits < Math.max(2, pts.length * 0.25)
+              ? null
+              : lo - 1.3 - 0.3;
         } // a corner grazing the deck edge (OSM misalignment) is hidden by the barrier: only real overlaps count
         if (b._deckCap === null || b.h <= b._deckCap) return true;
         if (b._deckCap - (b.minH || 0) < 3) {
@@ -1563,7 +1731,8 @@ export function createTileBuilder(ctx) {
         if (yi >= 0.3) {
           if (onSeam(r.pts[pi]) || outsideTile(tile, r.pts[pi])) chain = true;
           for (const e of ends0.get(endKey(r.pts[pi])) || [])
-            if (e.r !== r && e.r.y && Math.max(...e.r.y) >= ymax + 0.3) chain = true;
+            if (e.r !== r && e.r.y && Math.max(...e.r.y) >= ymax + 0.3)
+              chain = true;
         } // a deck cut by a tile seam continues next door
       if (!chain) ymax = 0;
     }
@@ -1593,8 +1762,11 @@ export function createTileBuilder(ctx) {
       [0, 0],
       [ys.length - 1, r.pts.length - 1],
     ]) {
-      const others = (ends.get(endKey(r.pts[pi])) || []).filter((e) => e.r !== r);
-      if (ys[ei] < 2.5 && others.length && others.every((e) => e.y < 0.3)) ys[ei] = 0;
+      const others = (ends.get(endKey(r.pts[pi])) || []).filter(
+        (e) => e.r !== r,
+      );
+      if (ys[ei] < 2.5 && others.length && others.every((e) => e.y < 0.3))
+        ys[ei] = 0;
       else {
         const el = others.filter((e) => e.y >= 0.3);
         if (el.length && ys[ei] >= 0.3)
@@ -1604,8 +1776,13 @@ export function createTileBuilder(ctx) {
     const n = ys.length,
       tmp = ys.slice();
     const raw = ys.slice();
-    for (let it = 0, NIT = /motorway|trunk|primary/.test(r.kind) ? 90 : 28; it < NIT; it++) {
-      for (let i = 1; i < n - 1; i++) tmp[i] = ys[i - 1] * 0.25 + ys[i] * 0.5 + ys[i + 1] * 0.25;
+    for (
+      let it = 0, NIT = /motorway|trunk|primary/.test(r.kind) ? 90 : 28;
+      it < NIT;
+      it++
+    ) {
+      for (let i = 1; i < n - 1; i++)
+        tmp[i] = ys[i - 1] * 0.25 + ys[i] * 0.5 + ys[i + 1] * 0.25;
       for (let i = 1; i < n - 1; i++) ys[i] = Math.max(0, tmp[i]);
     }
     for (let i = 0; i < n; i++) {
@@ -1645,7 +1822,11 @@ export function createTileBuilder(ctx) {
         if (!nd || nd.degree < 3) continue;
         const Rn = nd.width / 2 + JUNC_PAD + 1.5;
         for (let i = ei, acc = 0; i >= 0 && i < n; i += dir) {
-          if (i !== ei) acc += Math.hypot(pts[i][0] - pts[i - dir][0], pts[i][1] - pts[i - dir][1]);
+          if (i !== ei)
+            acc += Math.hypot(
+              pts[i][0] - pts[i - dir][0],
+              pts[i][1] - pts[i - dir][1],
+            );
           if (acc > Rn) break;
           ys[i] = 0;
           any = true;
@@ -1656,7 +1837,8 @@ export function createTileBuilder(ctx) {
         for (let it = 0; it < 24; it++) {
           for (let i = 1; i < n - 1; i++)
             tmp[i] = ys[i - 1] * 0.25 + ys[i] * 0.5 + ys[i + 1] * 0.25;
-          for (let i = 1; i < n - 1; i++) if (!fixed[i]) ys[i] = Math.max(0, tmp[i]);
+          for (let i = 1; i < n - 1; i++)
+            if (!fixed[i]) ys[i] = Math.max(0, tmp[i]);
         }
       }
     }
@@ -1857,7 +2039,8 @@ export function createTileBuilder(ctx) {
         const ex = ax + dx * t - x,
           ez = az + dz * t - z;
         if (ex * ex + ez * ez < hw * hw) {
-          if ((ux || uz) && Math.abs(dx * ux + dz * uz) / Math.sqrt(L2) < 0.85) continue;
+          if ((ux || uz) && Math.abs(dx * ux + dz * uz) / Math.sqrt(L2) < 0.85)
+            continue;
           const yy = y0 + (y1 - y0) * t;
           if (Math.abs(yy - y) < tol && (best === null || yy > best)) best = yy;
         }
@@ -1878,7 +2061,8 @@ export function createTileBuilder(ctx) {
         t = t < 0 ? 0 : t > 1 ? 1 : t;
         const ex = ax + dx * t - x,
           ez = az + dz * t - z;
-        if (ex * ex + ez * ez < hw * hw) best = Math.min(best, Math.abs(y0 + (y1 - y0) * t - y));
+        if (ex * ex + ez * ez < hw * hw)
+          best = Math.min(best, Math.abs(y0 + (y1 - y0) * t - y));
       }
       return best;
     };
@@ -1978,7 +2162,8 @@ export function createTileBuilder(ctx) {
     // soffit: face normal -Y
     const ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]),
       P = ny <= 0 ? [a, b, c, a, c, d] : [a, c, b, a, d, c];
-    for (const p of P) batch.vert(p[0], p[1], p[2], 0, -1, 0, p[0] * 0.15, p[2] * 0.15, col);
+    for (const p of P)
+      batch.vert(p[0], p[1], p[2], 0, -1, 0, p[0] * 0.15, p[2] * 0.15, col);
   }
   const WHITE = new THREE.Color(0xffffff),
     C_BAR = new THREE.Color(0xd9d6cf),
@@ -2003,14 +2188,19 @@ export function createTileBuilder(ctx) {
         lo = Math.min(y0, y1),
         hi = Math.max(y0, y1);
       if (hi < 1.0) continue; // ramp foot: open like a street
-      if (lo < OPEN_Y && !clearOfGround((A.x + Bf.x) / 2, (A.z + Bf.z) / 2, -0.5)) continue; // merge zone over a ground road: no walls across its lanes
+      if (
+        lo < OPEN_Y &&
+        !clearOfGround((A.x + Bf.x) / 2, (A.z + Bf.z) / 2, -0.5)
+      )
+        continue; // merge zone over a ground road: no walls across its lanes
       const t0 = y0 + yTop,
         t1 = y1 + yTop; // deck surface
       for (const side of [-1, 1]) {
         const oE = side * hw,
           oB = side * (hw - BAR_W);
         {
-          const mx = (A.x + Bf.x) / 2 + ((A.nx + Bf.nx) / 2) * (oE + side * 0.6),
+          const mx =
+              (A.x + Bf.x) / 2 + ((A.nx + Bf.nx) / 2) * (oE + side * 0.6),
             mz = (A.z + Bf.z) / 2 + ((A.nz + Bf.nz) / 2) * (oE + side * 0.6);
           if (eIdx(mx, mz, (y0 + y1) / 2, r, 4.0)) continue;
           const bx = (A.x + Bf.x) / 2 + ((A.nx + Bf.nx) / 2) * oB,
@@ -2018,7 +2208,18 @@ export function createTileBuilder(ctx) {
           if (eIdx(bx, bz, (y0 + y1) / 2, r, 4.0)) continue;
         } // split / merge: the neighbour deck continues here, no wall across it
         // jersey barrier: inner face, sloped cap, steel rail
-        wallSeg(B.trim, A, Bf, oB, t0, t0 + BAR_H, t1, t1 + BAR_H, C_BAR, -side);
+        wallSeg(
+          B.trim,
+          A,
+          Bf,
+          oB,
+          t0,
+          t0 + BAR_H,
+          t1,
+          t1 + BAR_H,
+          C_BAR,
+          -side,
+        );
         quadUp(
           B.trim,
           [A.x + A.nx * oB, t0 + BAR_H, A.z + A.nz * oB],
@@ -2069,7 +2270,18 @@ export function createTileBuilder(ctx) {
           );
         // outer face: retaining wall down to the ground on embankments, slab fascia when the deck is open underneath
         if (hi < OPEN_Y)
-          wallSeg(B.trim, A, Bf, oE, -0.3, t0 + BAR_H, -0.3, t1 + BAR_H, C_RETAIN, side);
+          wallSeg(
+            B.trim,
+            A,
+            Bf,
+            oE,
+            -0.3,
+            t0 + BAR_H,
+            -0.3,
+            t1 + BAR_H,
+            C_RETAIN,
+            side,
+          );
         else
           wallSeg(
             B.trim,
@@ -2114,7 +2326,11 @@ export function createTileBuilder(ctx) {
       let ok = false;
       for (const ds of [0, 5, -5, 10, -10]) {
         const qq = sampleAt(fr, s + ds, ys);
-        if (qq.y >= OPEN_Y && clearOfGround(qq.x, qq.z, 1.5) && !eIdx(qq.x, qq.z, qq.y, r, -1)) {
+        if (
+          qq.y >= OPEN_Y &&
+          clearOfGround(qq.x, qq.z, 1.5) &&
+          !eIdx(qq.x, qq.z, qq.y, r, -1)
+        ) {
           q = qq;
           ok = true;
           break;
@@ -2135,7 +2351,11 @@ export function createTileBuilder(ctx) {
         const cx = q.x + q.nx * o,
           cz = q.z + q.nz * o,
           h = colTop + 3;
-        B.trim.addGeometry(CYLG, mat4(cx, colTop - h / 2, cz, 0, 1.25, h, 1.25), C_PIER);
+        B.trim.addGeometry(
+          CYLG,
+          mat4(cx, colTop - h / 2, cz, 0, 1.25, h, 1.25),
+          C_PIER,
+        );
         if (coll) coll.tag = 'pier';
         if (coll)
           Batch.prototype.addGeometry.call(
@@ -2181,7 +2401,8 @@ export function createTileBuilder(ctx) {
           zi = r[i][1],
           xj = r[j][0],
           zj = r[j][1];
-        if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c;
+        if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi)
+          c = !c;
       }
       return c;
     };
@@ -2189,7 +2410,8 @@ export function createTileBuilder(ctx) {
       const r0 = rings[0];
       for (const [hx, hz, rad] of hits) {
         if (inPoly(r0, hx, hz)) return false;
-        for (const [x, z] of r0) if ((x - hx) ** 2 + (z - hz) ** 2 < rad * rad) return false;
+        for (const [x, z] of r0)
+          if ((x - hx) ** 2 + (z - hz) ** 2 < rad * rad) return false;
       }
       return true;
     });
@@ -2197,7 +2419,18 @@ export function createTileBuilder(ctx) {
     return out;
   }
   // ribbon with per-vertex left/right offsets (decks narrowed where a parallel deck at another height overlaps)
-  function vribbon(batch, fr, ys, oL, oR, yOff, color, uvS, sA = 0, sB = Infinity) {
+  function vribbon(
+    batch,
+    fr,
+    ys,
+    oL,
+    oR,
+    yOff,
+    color,
+    uvS,
+    sA = 0,
+    sB = Infinity,
+  ) {
     const col = new THREE.Color(color);
     for (let i = 0; i < fr.length - 1; i++) {
       const A = fr[i],
@@ -2211,7 +2444,10 @@ export function createTileBuilder(ctx) {
           z = A.z + (Bf.z - A.z) * t,
           nx = A.nx + (Bf.nx - A.nx) * t,
           nz = A.nz + (Bf.nz - A.nz) * t,
-          o = side < 0 ? oL[i] + (oL[i + 1] - oL[i]) * t : oR[i] + (oR[i + 1] - oR[i]) * t,
+          o =
+            side < 0
+              ? oL[i] + (oL[i + 1] - oL[i]) * t
+              : oR[i] + (oR[i + 1] - oR[i]) * t,
           y = ys[i] + (ys[i + 1] - ys[i]) * t + yOff;
         return [x + nx * o, y, z + nz * o];
       };
@@ -2222,7 +2458,9 @@ export function createTileBuilder(ctx) {
   function resolveDecks(tile) {
     if (resolved.has(tile)) return;
     resolved.add(tile);
-    const el = tile.roads.filter((g) => g.pts.length > 1 && roadProfile(g, tile).ys);
+    const el = tile.roads.filter(
+      (g) => g.pts.length > 1 && roadProfile(g, tile).ys,
+    );
     if (el.length < 2) return;
     for (let pass = 0; pass < 2; pass++) {
       const e = elevIndex(tile);
@@ -2236,7 +2474,13 @@ export function createTileBuilder(ctx) {
           const a = P[Math.max(0, i - 1)],
             c = P[Math.min(n - 1, i + 1)],
             l = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1;
-          const oy = e.otherY(P[i][0], P[i][1], pr.ys[i], g, pass === 0 ? 3.0 : 0.6);
+          const oy = e.otherY(
+            P[i][0],
+            P[i][1],
+            pr.ys[i],
+            g,
+            pass === 0 ? 3.0 : 0.6,
+          );
           if (
             oy !== null &&
             oy > pr.ys[i] + 0.01 &&
@@ -2252,7 +2496,10 @@ export function createTileBuilder(ctx) {
             tmp = pr.ys.slice();
           for (let it = 0; it < 20; it++) {
             for (let i = 1; i < n - 1; i++)
-              tmp[i] = Math.max(pr.ys[i] * 0.5 + (pr.ys[i - 1] + pr.ys[i + 1]) * 0.25, 0);
+              tmp[i] = Math.max(
+                pr.ys[i] * 0.5 + (pr.ys[i - 1] + pr.ys[i + 1]) * 0.25,
+                0,
+              );
             for (let i = 1; i < n - 1; i++) if (!fx[i]) pr.ys[i] = tmp[i];
           }
         }
@@ -2311,17 +2558,36 @@ export function createTileBuilder(ctx) {
         lvB = trimB ? nodeLevel(tile, nb) : null;
       const yA = ys ? ys[0] : 0,
         yB = ys ? ys[ys.length - 1] : 0;
-      const rA = lvA && lvA.kind && Math.abs(lvA.y - yA) < 0.3 ? na.width / 2 + 0.5 : 0,
-        rB = lvB && lvB.kind && Math.abs(lvB.y - yB) < 0.3 ? L - (nb.width / 2 + 0.5) : Infinity;
+      const rA =
+          lvA && lvA.kind && Math.abs(lvA.y - yA) < 0.3
+            ? na.width / 2 + 0.5
+            : 0,
+        rB =
+          lvB && lvB.kind && Math.abs(lvB.y - yB) < 0.3
+            ? L - (nb.width / 2 + 0.5)
+            : Infinity;
       const dw = ys ? deckWidths(fr, ys, r, hw, tile) : null;
       if (dw && dw.shrunk) {
-        if (rB > rA + 0.2) vribbon(B.asphalt, fr, ys, dw.oL, dw.oR, yRoad, 0xffffff, 1 / 7, rA, rB);
+        if (rB > rA + 0.2)
+          vribbon(
+            B.asphalt,
+            fr,
+            ys,
+            dw.oL,
+            dw.oR,
+            yRoad,
+            0xffffff,
+            1 / 7,
+            rA,
+            rB,
+          );
         if (coll) {
           coll.tag = 'deck';
           vribbon(coll, fr, ys, dw.oL, dw.oR, yRoad, 0xffffff, 1);
         }
       } else {
-        if (rB > rA + 0.2) ribbon(B.asphalt, fr, ys, -hw, hw, yRoad, 0xffffff, 1 / 7, rA, rB);
+        if (rB > rA + 0.2)
+          ribbon(B.asphalt, fr, ys, -hw, hw, yRoad, 0xffffff, 1 / 7, rA, rB);
         if (coll) {
           coll.tag = ys ? 'deck' : 'road';
           ribbon(coll, fr, ys, -hw, hw, yRoad, 0xffffff, 1);
@@ -2336,7 +2602,18 @@ export function createTileBuilder(ctx) {
       if (s1 > s0 + 2 && total >= 2 && r.kind !== 'service') {
         const dash = (off, w, len, gap, col) => {
           for (let s = s0; s < s1; s += len + gap)
-            ribbon(B.marks, fr, ys, off - w, off + w, mY, col, 1, s, Math.min(s1, s + len));
+            ribbon(
+              B.marks,
+              fr,
+              ys,
+              off - w,
+              off + w,
+              mY,
+              col,
+              1,
+              s,
+              Math.min(s1, s + len),
+            );
         };
         if (!r.oneway) {
           // yellow double centre line at the forward/back split
@@ -2349,7 +2626,18 @@ export function createTileBuilder(ctx) {
           dash(-hw + k * lw, 0.07, 3, 6, 0xf4f4f0);
         }
         if (r.width > 8 && !(dw && dw.shrunk)) {
-          ribbon(B.marks, fr, ys, -hw + 0.35, -hw + 0.5, mY, 0xf4f4f0, 1, s0, s1);
+          ribbon(
+            B.marks,
+            fr,
+            ys,
+            -hw + 0.35,
+            -hw + 0.5,
+            mY,
+            0xf4f4f0,
+            1,
+            s0,
+            s1,
+          );
           ribbon(B.marks, fr, ys, hw - 0.5, hw - 0.35, mY, 0xf4f4f0, 1, s0, s1);
         }
         // stop bars (right-hand traffic: forward lanes are on the right half, o > 0)
@@ -2424,7 +2712,11 @@ export function createTileBuilder(ctx) {
               const zR = zoneAt(r.pts[0][0], r.pts[0][1]),
                 dense = !/beach|nightlife|port|industrial/.test(zR),
                 lampSp = /beach|nightlife/.test(zR) || dense ? 24 : 32;
-              for (let s = a + 6 + (side > 0 ? 0 : lampSp / 2); s < b2 - 4; s += lampSp) {
+              for (
+                let s = a + 6 + (side > 0 ? 0 : lampSp / 2);
+                s < b2 - 4;
+                s += lampSp
+              ) {
                 const i = Math.max(0, fr.findIndex((f) => f.s >= s) - 1),
                   A = fr[i],
                   Bf = fr[Math.min(fr.length - 1, i + 1)],
@@ -2463,9 +2755,15 @@ export function createTileBuilder(ctx) {
                   okFoot(x + nx * side * (hw + 1.4), z + nz * side * (hw + 1.4))
                 )
                   props.palm.push({
-                    x: x + nx * side * (hw + 1.4) - ((Bf.x - A.x) / (Bf.s - A.s || 1)) * 6,
+                    x:
+                      x +
+                      nx * side * (hw + 1.4) -
+                      ((Bf.x - A.x) / (Bf.s - A.s || 1)) * 6,
                     y: CURB,
-                    z: z + nz * side * (hw + 1.4) - ((Bf.z - A.z) / (Bf.s - A.s || 1)) * 6,
+                    z:
+                      z +
+                      nz * side * (hw + 1.4) -
+                      ((Bf.z - A.z) / (Bf.s - A.s || 1)) * 6,
                     ry: hash(i * 13 + s) * 6,
                     s: 0.9,
                   });
@@ -2484,7 +2782,8 @@ export function createTileBuilder(ctx) {
                     s + lampSp / 2 < b2 - 5 &&
                     okFoot(x3, z3) &&
                     !(tile.trees || []).some(
-                      ([tx2, tz2]) => Math.abs(tx2 - x3) < 8 && Math.abs(tz2 - z3) < 8,
+                      ([tx2, tz2]) =>
+                        Math.abs(tx2 - x3) < 8 && Math.abs(tz2 - z3) < 8,
                     )
                   )
                     props.palm.push({
@@ -2500,15 +2799,22 @@ export function createTileBuilder(ctx) {
                   !(
                     props.realTrees &&
                     tile.trees.some(
-                      ([tx2, tz2]) => Math.abs(tx2 - x) < 14 && Math.abs(tz2 - z) < 14,
+                      ([tx2, tz2]) =>
+                        Math.abs(tx2 - x) < 14 && Math.abs(tz2 - z) < 14,
                     )
                   ) &&
                   okFoot(x + nx * side * (hw + 1.4), z + nz * side * (hw + 1.4))
                 )
                   props.palm.push({
-                    x: x + nx * side * (hw + 1.4) + ((Bf.x - A.x) / (Bf.s - A.s || 1)) * 12,
+                    x:
+                      x +
+                      nx * side * (hw + 1.4) +
+                      ((Bf.x - A.x) / (Bf.s - A.s || 1)) * 12,
                     y: CURB,
-                    z: z + nz * side * (hw + 1.4) + ((Bf.z - A.z) / (Bf.s - A.s || 1)) * 12,
+                    z:
+                      z +
+                      nz * side * (hw + 1.4) +
+                      ((Bf.z - A.z) / (Bf.s - A.s || 1)) * 12,
                     ry: hash(i * 7 + s) * 6,
                     s: 0.85 + hash(i + s) * 0.35,
                   });
@@ -2577,7 +2883,9 @@ export function createTileBuilder(ctx) {
               const zone = zoneAt(r.pts[0][0], r.pts[0][1]);
               const busy =
                 /primary|secondary|tertiary/.test(r.kind) ||
-                /nightlife|beach|downtown|business|brickell|commercial|residential/.test(zone);
+                /nightlife|beach|downtown|business|brickell|commercial|residential/.test(
+                  zone,
+                );
               const fpush = (list, it) => {
                 if (okFoot(it.x, it.z)) list.push(it);
               };
@@ -2601,10 +2909,19 @@ export function createTileBuilder(ctx) {
                 });
               }
               if (busy && b2 - a > 40)
-                for (let s = a + 15 + eh * 30; s < b2 - 15; s += dense ? 32 : 85) {
+                for (
+                  let s = a + 15 + eh * 30;
+                  s < b2 - 15;
+                  s += dense ? 32 : 85
+                ) {
                   const q = sampleAt(fr, s),
                     sh = hash(((r.edgeId ?? r.id) * 131 + s) | 0);
-                  if (/primary|secondary/.test(r.kind) && sh < 0.12 && side > 0 && !props.realBus) {
+                  if (
+                    /primary|secondary/.test(r.kind) &&
+                    sh < 0.12 &&
+                    side > 0 &&
+                    !props.realBus
+                  ) {
                     fpush(props.shelter, {
                       x: q.x + q.nx * side * (hw + 1.9),
                       y: CURB,
@@ -2618,7 +2935,9 @@ export function createTileBuilder(ctx) {
                     (!props.realBenches ||
                       (!/beach|nightlife/.test(zone) &&
                         !(tile.benches || []).some(
-                          (bb) => Math.abs(bb.pos.x - q.x) < 30 && Math.abs(bb.pos.z - q.z) < 30,
+                          (bb) =>
+                            Math.abs(bb.pos.x - q.x) < 30 &&
+                            Math.abs(bb.pos.z - q.z) < 30,
                         )))
                   )
                     fpush(props.bench, {
@@ -2633,8 +2952,10 @@ export function createTileBuilder(ctx) {
                     dense &&
                     !/beach|nightlife/.test(zone) &&
                     (!roadDist ||
-                      roadDist(q.x + q.nx * side * (hw + 1.0), q.z + q.nz * side * (hw + 1.0)) >
-                        0.9)
+                      roadDist(
+                        q.x + q.nx * side * (hw + 1.0),
+                        q.z + q.nz * side * (hw + 1.0),
+                      ) > 0.9)
                   ) {
                     // mainland / island streets: bike racks and litter bins between the benches
                     if (sh < 0.7)
@@ -2662,7 +2983,10 @@ export function createTileBuilder(ctx) {
                     const q2 = sampleAt(fr, s + 11),
                       x2 = q2.x + q2.nx * side * (hw + 0.55),
                       z2 = q2.z + q2.nz * side * (hw + 0.55);
-                    if (s + 11 < b2 - 6 && (!roadDist || roadDist(x2, z2) > 0.4))
+                    if (
+                      s + 11 < b2 - 6 &&
+                      (!roadDist || roadDist(x2, z2) > 0.4)
+                    )
                       fpush(props.signPost, {
                         x: x2,
                         y: CURB,
@@ -2676,7 +3000,9 @@ export function createTileBuilder(ctx) {
                       y: CURB + 0.02,
                       z: q.z + q.nz * side * (hw + 1.2),
                       ry: sh * 40,
-                      color: [0xffffff, 0xd8261c, 0x2a6fdb, 0xe8d8b0][(sh * 40) & 3],
+                      color: [0xffffff, 0xd8261c, 0x2a6fdb, 0xe8d8b0][
+                        (sh * 40) & 3
+                      ],
                     });
                 }
             }
@@ -2736,7 +3062,11 @@ export function createTileBuilder(ctx) {
         roadDist
       ) {
         const ri = roadIndex(tile, true);
-        for (let s2 = Math.max(8, trimA + 4); s2 < L - Math.max(8, trimB + 4); s2 += 13) {
+        for (
+          let s2 = Math.max(8, trimA + 4);
+          s2 < L - Math.max(8, trimB + 4);
+          s2 += 13
+        ) {
           const q = sampleAt(fr, s2);
           let w = 0;
           for (let o = hw + 1.0; o <= hw + 16; o += 0.5) {
@@ -2774,7 +3104,11 @@ export function createTileBuilder(ctx) {
                 z: bz,
                 ry: hb * 6,
                 s: 0.8 + hb * 0.3,
-                color: new THREE.Color().setHSL(0.25 + hb * 0.06, 0.4, 0.45 + hb * 0.12),
+                color: new THREE.Color().setHSL(
+                  0.25 + hb * 0.06,
+                  0.4,
+                  0.45 + hb * 0.12,
+                ),
               });
             }
         }
@@ -2805,7 +3139,13 @@ export function createTileBuilder(ctx) {
                 x = q.x + q.nx * o,
                 z = q.z + q.nz * o;
               if (isWater && isWater(x, z)) continue;
-              props.lamp.push({ x, y: 0, z, ry: Math.atan2(-q.nx * side, -q.nz * side), s: 1.35 });
+              props.lamp.push({
+                x,
+                y: 0,
+                z,
+                ry: Math.atan2(-q.nx * side, -q.nz * side),
+                s: 1.35,
+              });
               props.hydrant.push({
                 x: q.x + q.dx * 4 + q.nx * o,
                 y: 0,
@@ -2817,7 +3157,9 @@ export function createTileBuilder(ctx) {
           !/service|footway|path/.test(r.kind) &&
           (zn0 === 'causeway' ||
             /Causeway|Venetian Way/.test(r.name || '') ||
-            ISLAND_D.test(distAt(r.pts[r.pts.length >> 1][0], r.pts[r.pts.length >> 1][1])));
+            ISLAND_D.test(
+              distAt(r.pts[r.pts.length >> 1][0], r.pts[r.pts.length >> 1][1]),
+            ));
         if (cw)
           for (const side of [-1, 1])
             for (let s2 = 8 + (side > 0 ? 0 : 9); s2 < L - 4; s2 += 18) {
@@ -2827,10 +3169,17 @@ export function createTileBuilder(ctx) {
                 z = q.z + q.nz * o;
               if (
                 isWater &&
-                (isWater(x, z) || isWater(x + q.nx * side * 1.5, z + q.nz * side * 1.5))
+                (isWater(x, z) ||
+                  isWater(x + q.nx * side * 1.5, z + q.nz * side * 1.5))
               )
                 continue;
-              props.palm.push({ x, y: 0, z, ry: hash(((x * 3) | 0) + ((z * 7) | 0)) * 6, s: 1.05 });
+              props.palm.push({
+                x,
+                y: 0,
+                z,
+                ry: hash(((x * 3) | 0) + ((z * 7) | 0)) * 6,
+                s: 1.05,
+              });
             }
         if (cw && L > 20) {
           const walk = pathIndex(tile),
@@ -2841,13 +3190,57 @@ export function createTileBuilder(ctx) {
             const flush = (sEnd) => {
               if (gA >= 0 && sEnd - gA > 8 && coll) {
                 coll.tag = 'guardrail';
-                sideWall(coll, fr, 0, side * (hw + 0.5), 0.8, 0, 0xffffff, -side, gA, sEnd);
+                sideWall(
+                  coll,
+                  fr,
+                  0,
+                  side * (hw + 0.5),
+                  0.8,
+                  0,
+                  0xffffff,
+                  -side,
+                  gA,
+                  sEnd,
+                );
               }
               if (gA >= 0 && sEnd - gA > 8 && B && B.guard) {
                 const o = side * (hw + 0.5);
-                sideWall(B.guard, fr, 0, o, 0.32, 0.42, 0xc8ccd0, -side, gA, sEnd);
-                sideWall(B.guard, fr, 0, o, 0.32, 0.42, 0xb8bcc0, side, gA, sEnd);
-                sideWall(B.guard, fr, 0, o + side * 0.08, 0.74, 0.0, 0x8a8f94, -side, gA, sEnd);
+                sideWall(
+                  B.guard,
+                  fr,
+                  0,
+                  o,
+                  0.32,
+                  0.42,
+                  0xc8ccd0,
+                  -side,
+                  gA,
+                  sEnd,
+                );
+                sideWall(
+                  B.guard,
+                  fr,
+                  0,
+                  o,
+                  0.32,
+                  0.42,
+                  0xb8bcc0,
+                  side,
+                  gA,
+                  sEnd,
+                );
+                sideWall(
+                  B.guard,
+                  fr,
+                  0,
+                  o + side * 0.08,
+                  0.74,
+                  0.0,
+                  0x8a8f94,
+                  -side,
+                  gA,
+                  sEnd,
+                );
                 for (let s3 = gA; s3 <= sEnd; s3 += 2) {
                   const q = sampleAt(fr, s3);
                   B.guard.addGeometry(
@@ -2867,7 +3260,11 @@ export function createTileBuilder(ctx) {
               }
               gA = -1;
             };
-            for (let s2 = Math.max(2, trimA); s2 < L - Math.max(2, trimB); s2 += 3) {
+            for (
+              let s2 = Math.max(2, trimA);
+              s2 < L - Math.max(2, trimB);
+              s2 += 3
+            ) {
               const q = sampleAt(fr, s2),
                 x = q.x + q.nx * side * (hw + 3.5),
                 z = q.z + q.nz * side * (hw + 3.5);
@@ -2890,8 +3287,18 @@ export function createTileBuilder(ctx) {
                   z,
                   ry: Math.atan2(-q.nx * side, -q.nz * side),
                 });
-                props.bin.push({ x: x + q.dx * 3, y: gY0(x, z), z: z + q.dz * 3, ry: 0, k: 1 });
-                props.signPost.push({ x: x - q.dx * 3, y: gY0(x, z), z: z - q.dz * 3 });
+                props.bin.push({
+                  x: x + q.dx * 3,
+                  y: gY0(x, z),
+                  z: z + q.dz * 3,
+                  ry: 0,
+                  k: 1,
+                });
+                props.signPost.push({
+                  x: x - q.dx * 3,
+                  y: gY0(x, z),
+                  z: z - q.dz * 3,
+                });
               }
             }
           }
@@ -2920,11 +3327,44 @@ export function createTileBuilder(ctx) {
         if (false && gB > gA + 2)
           for (const side of [-1, 1]) {
             // at-grade guardrails removed (blocked crossings / frontage roads)
-            sideWall(B.guard, fr, 0, side * (hw + 0.25), 0.35, 0.45, 0xc8ccd0, -side, gA, gB);
-            sideWall(B.guard, fr, 0, side * (hw + 0.25), 0.75, 0.0, 0x8a8f94, -side, gA, gB);
+            sideWall(
+              B.guard,
+              fr,
+              0,
+              side * (hw + 0.25),
+              0.35,
+              0.45,
+              0xc8ccd0,
+              -side,
+              gA,
+              gB,
+            );
+            sideWall(
+              B.guard,
+              fr,
+              0,
+              side * (hw + 0.25),
+              0.75,
+              0.0,
+              0x8a8f94,
+              -side,
+              gA,
+              gB,
+            );
             if (coll) {
               coll.tag = 'guardrail';
-              sideWall(coll, fr, 0, side * (hw + 0.25), 0.8, 0, 0xffffff, -side, gA, gB);
+              sideWall(
+                coll,
+                fr,
+                0,
+                side * (hw + 0.25),
+                0.8,
+                0,
+                0xffffff,
+                -side,
+                gA,
+                gB,
+              );
             }
           }
         if (props)
@@ -2934,7 +3374,11 @@ export function createTileBuilder(ctx) {
                 onDeck = ys && q.y >= 1.0 && groundIndex(tile)(q.x, q.z, -0.5),
                 o = side * (hw + (onDeck ? -BAR_W * 0.5 : 0.6));
               if (ys && !onDeck) continue;
-              if (onDeck && elevIndex(tile)(q.x + q.nx * o, q.z + q.nz * o, q.y, r, 2.5)) continue; // lamp would stand on the neighbouring branch
+              if (
+                onDeck &&
+                elevIndex(tile)(q.x + q.nx * o, q.z + q.nz * o, q.y, r, 2.5)
+              )
+                continue; // lamp would stand on the neighbouring branch
               props.lamp.push({
                 x: q.x + q.nx * o,
                 y: q.y + (onDeck ? 0.05 + BAR_H : 0),
@@ -2968,7 +3412,8 @@ export function createTileBuilder(ctx) {
           ow = es.filter((e) => owned(e.r)).length;
         if (
           ow &&
-          (ow === es.length || safeCall(() => elevated.isGroundJunctionBlocked(n.id), false))
+          (ow === es.length ||
+            safeCall(() => elevated.isGroundJunctionBlocked(n.id), false))
         )
           continue;
         lv.kind = 'ground';
@@ -3010,7 +3455,8 @@ export function createTileBuilder(ctx) {
         if (props && !props._signedNode.has(n.id)) {
           // corner post with blade signs naming the two crossing streets
           const named = [];
-          for (const d of n.dirs) if (d[4] && !named.some((m) => m[4] === d[4])) named.push(d);
+          for (const d of n.dirs)
+            if (d[4] && !named.some((m) => m[4] === d[4])) named.push(d);
           if (named.length >= 2) {
             props._signedNode.add(n.id);
             const d1 = named[0],
@@ -3025,8 +3471,22 @@ export function createTileBuilder(ctx) {
               pz = n.z + cz2 * R2 * 1.25;
             props.signPost.push({ x: px, y: CURB, z: pz });
             props.signs.push(
-              { x: px, y: CURB + 3.05, z: pz, dx: d1[0], dz: d1[1], name: d1[4] },
-              { x: px, y: CURB + 3.35, z: pz, dx: d2[0], dz: d2[1], name: d2[4] },
+              {
+                x: px,
+                y: CURB + 3.05,
+                z: pz,
+                dx: d1[0],
+                dz: d1[1],
+                name: d1[4],
+              },
+              {
+                x: px,
+                y: CURB + 3.35,
+                z: pz,
+                dx: d2[0],
+                dz: d2[1],
+                name: d2[4],
+              },
             );
           }
         }
@@ -3037,7 +3497,12 @@ export function createTileBuilder(ctx) {
           props.mast.push({ x: px, y: CURB, z: pz, ry: Math.atan2(-rz, rx) });
           const fr2 = Math.atan2(dx, dz);
           for (const k of [2.8, 5.6])
-            props.sig.push({ x: px - rx * k, y: CURB + 5.6, z: pz - rz * k, ry: fr2 });
+            props.sig.push({
+              x: px - rx * k,
+              y: CURB + 5.6,
+              z: pz - rz * k,
+              ry: fr2,
+            });
         }
       }
     }
@@ -3093,7 +3558,8 @@ export function createTileBuilder(ctx) {
         tz = dz / L,
         sP = (fx - p[0]) * tx + (fz - p[1]) * tz,
         d = Math.abs((fx - p[0]) * -tz + (fz - p[1]) * tx);
-      if (sP > -0.5 && sP < L + 0.5 && (!best || d < best.d)) best = { p, tx, tz, L, s: sP, d };
+      if (sP > -0.5 && sP < L + 0.5 && (!best || d < best.d))
+        best = { p, tx, tz, L, s: sP, d };
     }
     if (!best || best.d > 1.5) return;
     const { p, tx, tz, L, s } = best,
@@ -3132,7 +3598,8 @@ export function createTileBuilder(ctx) {
     q(B.shopGlass, d0, d1, Math.min(DOOR_H, top), top, gl);
     q(B.trim, s0, s1, top, GF, header);
     // slim frames (slightly proud of the glass)
-    for (const sv of [s0, d0, d1, s1]) q(B.trim, sv - 0.05, sv + 0.05, y0, top, frame, 0.03);
+    for (const sv of [s0, d0, d1, s1])
+      q(B.trim, sv - 0.05, sv + 0.05, y0, top, frame, 0.03);
     q(B.trim, s0, s1, top - 0.06, top, frame, 0.03);
     q(B.trim, d0, d1, DOOR_H - 0.06, DOOR_H, frame, 0.03);
   }
@@ -3157,7 +3624,15 @@ export function createTileBuilder(ctx) {
       y = AREA_Y[k] ?? 0.004;
     if (k === 'land') {
       // seawall / bank face down to the water (edges on tile seams stay hidden under the ground)
-      wallStrip(B.trim, orient(a.rings[0]), -1.6, 0, 6, 6, new THREE.Color(0xa8a49a));
+      wallStrip(
+        B.trim,
+        orient(a.rings[0]),
+        -1.6,
+        0,
+        6,
+        6,
+        new THREE.Color(0xa8a49a),
+      );
       for (let i = 1; i < a.rings.length; i++)
         wallStrip(
           B.trim,
@@ -3192,7 +3667,11 @@ export function createTileBuilder(ctx) {
       fillPoly(B.promenade, a.rings, y, 0xffffff, 1 / 8);
       return;
     } // beachfront plazas / walks: terrazzo
-    if (k === 'land' && B.grass && ISLAND_D.test(distAt(a.rings[0][0][0], a.rings[0][0][1]))) {
+    if (
+      k === 'land' &&
+      B.grass &&
+      ISLAND_D.test(distAt(a.rings[0][0][0], a.rings[0][0][1]))
+    ) {
       fillPoly(B.grass, a.rings, y, 0xd8e0c0, 1 / 6);
       return;
     } // causeway islands: open fill is lawn, not bare ground
@@ -3204,7 +3683,15 @@ export function createTileBuilder(ctx) {
       k === 'land' ? 1 / 8 : k === 'paved' ? 1 / 2.5 : 1 / 6,
     );
     if (k === 'pool')
-      wallStrip(B.trim, orient(a.rings[0]), 0, 0.3, 4, 4, new THREE.Color(0xf4f1ea));
+      wallStrip(
+        B.trim,
+        orient(a.rings[0]),
+        0,
+        0.3,
+        4,
+        4,
+        new THREE.Color(0xf4f1ea),
+      );
   }
   // sidewalk slab clipped against every at-grade road ribbon, junction turning circle and driveway (1 m triangle subdivision);
   // curbs follow the clipped outline, so there is never a slab or curb in a lane or a turn path
@@ -3253,7 +3740,10 @@ export function createTileBuilder(ctx) {
     let guard = 0;
     while (stack.length && guard++ < 200000) {
       if ((guard & 511) === 0 && performance.now() - tc0 > 2) {
-        colStats.clipMax = Math.max(colStats.clipMax || 0, performance.now() - tc0);
+        colStats.clipMax = Math.max(
+          colStats.clipMax || 0,
+          performance.now() - tc0,
+        );
         yield;
         tc0 = performance.now();
       }
@@ -3310,7 +3800,15 @@ export function createTileBuilder(ctx) {
   }
   function slabInto(batch, clip, y, uvS, col) {
     for (const [a, b2, d] of clip.tris)
-      quadUp(batch, [a[0], y, a[1]], [b2[0], y, b2[1]], [d[0], y, d[1]], [d[0], y, d[1]], col, uvS);
+      quadUp(
+        batch,
+        [a[0], y, a[1]],
+        [b2[0], y, b2[1]],
+        [d[0], y, d[1]],
+        [d[0], y, d[1]],
+        col,
+        uvS,
+      );
   }
   function curbsInto(batch, clip, h, col) {
     // double-sided low curb faces along the clipped outline
@@ -3343,7 +3841,14 @@ export function createTileBuilder(ctx) {
       }
     }
   }
-  function sidewalkPoly(tgt, rings, coll, curbTgt = tgt, uvS = 1 / 2.5, tile = null) {
+  function sidewalkPoly(
+    tgt,
+    rings,
+    coll,
+    curbTgt = tgt,
+    uvS = 1 / 2.5,
+    tile = null,
+  ) {
     if (tile) {
       const clip = clipSidewalk(rings, tile),
         white = new THREE.Color(0xffffff),
@@ -3507,7 +4012,11 @@ export function createTileBuilder(ctx) {
       grid = new Map(),
       put = (i, x0, z0, x1, z1) => {
         for (let gx = Math.floor(x0 / CELL); gx <= Math.floor(x1 / CELL); gx++)
-          for (let gz = Math.floor(z0 / CELL); gz <= Math.floor(z1 / CELL); gz++) {
+          for (
+            let gz = Math.floor(z0 / CELL);
+            gz <= Math.floor(z1 / CELL);
+            gz++
+          ) {
             const k = gx * 100003 + gz;
             if (!grid.has(k)) grid.set(k, []);
             grid.get(k).push(i);
@@ -3541,10 +4050,19 @@ export function createTileBuilder(ctx) {
       }
     for (const tt of nb)
       for (const n of tt.nodes || [])
-        if (n.degree >= 3 && (!groundOnly || nodeLevel(tt, n).kind === 'ground')) {
+        if (
+          n.degree >= 3 &&
+          (!groundOnly || nodeLevel(tt, n).kind === 'ground')
+        ) {
           const R = n.width / 2 + JUNC_PAD;
           segs.push([n.x, n.z, n.x, n.z, R]);
-          put(segs.length - 1, n.x - R - 3, n.z - R - 3, n.x + R + 3, n.z + R + 3);
+          put(
+            segs.length - 1,
+            n.x - R - 3,
+            n.z - R - 3,
+            n.x + R + 3,
+            n.z + R + 3,
+          );
         } // junction fill (crosswalks lie on the approach ribbons)
     // nearest road edge: returns {gap: distance outside the footprint (negative = inside), nx, nz: outward unit vector}
     const out = { gap: 1e9, nx: 0, nz: 0 };
@@ -3578,7 +4096,11 @@ export function createTileBuilder(ctx) {
       segs = [],
       grid = new Map();
     for (const p of tile.paths || []) {
-      if (p.bridge || !/sidewalk|footway|pedestrian|path|crossing/.test(p.kind || '')) continue;
+      if (
+        p.bridge ||
+        !/sidewalk|footway|pedestrian|path|crossing/.test(p.kind || '')
+      )
+        continue;
       const P = p.pts;
       if (!P || P.length < 2) continue;
       for (let i = 0; i < P.length - 1; i++) {
@@ -3846,7 +4368,11 @@ export function createTileBuilder(ctx) {
       m4(o, 9.72, 0),
       0xdfe6e8,
     ]),
-    [new THREE.CylinderGeometry(0.28, 0.28, 0.85, 12), m4(0, 8.2, 0.32), 0x8a9094],
+    [
+      new THREE.CylinderGeometry(0.28, 0.28, 0.85, 12),
+      m4(0, 8.2, 0.32),
+      0x8a9094,
+    ],
   ]);
   if (typeof M.detail === 'function') {
     M.detail(upoleMat, 'wood', 2.2, 0.9);
@@ -3858,8 +4384,16 @@ export function createTileBuilder(ctx) {
   }
   const binG = [
     mergeParts([
-      [new THREE.CylinderGeometry(0.3, 0.27, 0.95, 12), m4(0, 0.48, 0), 0x2f5d50],
-      [new THREE.CylinderGeometry(0.33, 0.33, 0.08, 12), m4(0, 0.98, 0), 0x223f37],
+      [
+        new THREE.CylinderGeometry(0.3, 0.27, 0.95, 12),
+        m4(0, 0.48, 0),
+        0x2f5d50,
+      ],
+      [
+        new THREE.CylinderGeometry(0.33, 0.33, 0.08, 12),
+        m4(0, 0.98, 0),
+        0x223f37,
+      ],
     ]),
     mergeParts([
       [BOXG, m4(0, 0.5, 0, 0, 0.62, 1.0, 0.55), 0x2a6fdb],
@@ -3886,15 +4420,16 @@ export function createTileBuilder(ctx) {
     if (!items.length) return;
     const parts = models[key];
     if (parts && parts.length)
-      for (const p of parts) inst(group, p.geometry, p.material, items, { cast: false });
+      for (const p of parts)
+        inst(group, p.geometry, p.material, items, { cast: false });
     else inst(group, procG, vcMat, items, opts);
   };
 
   // ---------------- NEAR ----------------
   // ---- Port of Miami container yards (port-zone land away from roads, buildings and the quay edge) ----
   const BOX_COLS = [
-    0xc0392b, 0x2471a3, 0xd4ac0d, 0x1e8449, 0x7f8c8d, 0xe67e22, 0x8e44ad, 0xecf0f1, 0x2c3e50,
-    0xa04000,
+    0xc0392b, 0x2471a3, 0xd4ac0d, 0x1e8449, 0x7f8c8d, 0xe67e22, 0x8e44ad,
+    0xecf0f1, 0x2c3e50, 0xa04000,
   ];
   function insideBuilding(tile, x, z) {
     if (!tile._bb)
@@ -3920,7 +4455,8 @@ export function createTileBuilder(ctx) {
       for (let i = 0, j = o.length - 1; i < o.length; j = i++) {
         const [xi, zi] = o[i],
           [xj, zj] = o[j];
-        if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) inside = !inside;
+        if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi)
+          inside = !inside;
       }
       if (inside) return true;
     }
@@ -3944,7 +4480,8 @@ export function createTileBuilder(ctx) {
       [[x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [x1, y0, z0], 0, 0, -1],
     ];
     for (const [a, bq, cq, d, nx, ny, nz] of F)
-      for (const v of [a, bq, cq, a, cq, d]) b.vert(v[0], v[1], v[2], nx, ny, nz, 0, 0, c);
+      for (const v of [a, bq, cq, a, cq, d])
+        b.vert(v[0], v[1], v[2], nx, ny, nz, 0, 0, c);
   }
   const yardCache = new WeakMap();
   function portYard(tile, props) {
@@ -4013,7 +4550,11 @@ export function createTileBuilder(ctx) {
                 sy: 2.55,
                 sz: 2.44,
                 color:
-                  BOX_COLS[(hash(((x * 13) | 0) + k * 31 + ((z * 5) | 0)) * BOX_COLS.length) | 0],
+                  BOX_COLS[
+                    (hash(((x * 13) | 0) + k * 31 + ((z * 5) | 0)) *
+                      BOX_COLS.length) |
+                      0
+                  ],
               });
             props.stack.push({ x, z, n, col: gx + ',' + gz + ',' + ix });
           }
@@ -4074,10 +4615,12 @@ export function createTileBuilder(ctx) {
       [0.8, 0.8],
       [0.5, 0.5],
     ])
-      if (/beach|nightlife/.test(zoneAt(tile.x0 + S * u, tile.z0 + S * v))) beachy = true;
+      if (/beach|nightlife/.test(zoneAt(tile.x0 + S * u, tile.z0 + S * v)))
+        beachy = true;
     if (!beachy) return;
     const nearStreet = (x, z) =>
-      (roadDist ? roadDist(x, z) < 9 : false) || (onSidewalk ? onSidewalk(x, z) : false);
+      (roadDist ? roadDist(x, z) < 9 : false) ||
+      (onSidewalk ? onSidewalk(x, z) : false);
     // park edges along the street: double palm row + sea-grape hedge
     for (const a of tile.areas || []) {
       if (a.kind !== 'park' && a.kind !== 'grass') continue;
@@ -4114,7 +4657,11 @@ export function createTileBuilder(ctx) {
               z: hz,
               ry: hb * 29,
               s: 0.85 + hb * 0.4,
-              color: new THREE.Color().setHSL(0.2 + hb * 0.12, 0.3 + hb * 0.35, 0.62 + hb * 0.25),
+              color: new THREE.Color().setHSL(
+                0.2 + hb * 0.12,
+                0.3 + hb * 0.35,
+                0.62 + hb * 0.25,
+              ),
             });
         }
         // promenade paving: terrazzo band from the park edge out to the curb (measured at the segment midpoint)
@@ -4140,15 +4687,30 @@ export function createTileBuilder(ctx) {
               [p[0] + nx * W, p[1] + nz * W],
             ];
           const tri = (a, b, c) => {
-            if ((b[1] - a[1]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[1] - a[1]) < 0) [b, c] = [c, b];
+            if (
+              (b[1] - a[1]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[1] - a[1]) <
+              0
+            )
+              [b, c] = [c, b];
             for (const v of [a, b, c])
-              B.promenade.vert(v[0], y, v[1], 0, 1, 0, v[0] / 8, v[1] / 8, white);
+              B.promenade.vert(
+                v[0],
+                y,
+                v[1],
+                0,
+                1,
+                0,
+                v[0] / 8,
+                v[1] / 8,
+                white,
+              );
           };
           tri(P4[0], P4[1], P4[2]);
           tri(P4[0], P4[2], P4[3]);
         }
         // promenade on the street side of the hedge: benches facing the park, bins, bike racks, lamps, food kiosks
-        const okWalk = (x, z) => !(roadDist && roadDist(x, z) < 5.2) && !(isWater && isWater(x, z));
+        const okWalk = (x, z) =>
+          !(roadDist && roadDist(x, z) < 5.2) && !(isWater && isWater(x, z));
         for (let sA = 8; sA < L - 6; sA += 30) {
           const bx = p[0] + tx * sA + nx * 1.9,
             bz = p[1] + tz * sA + nz * 1.9,
@@ -4159,9 +4721,20 @@ export function createTileBuilder(ctx) {
           const lx = bx + tx * 12.5,
             lz = bz + tz * 12.5;
           if (!props.realLamps && okWalk(lx, lz))
-            props.lamp.push({ x: lx, y: gY(lx, lz), z: lz, ry: Math.atan2(nx, nz) });
+            props.lamp.push({
+              x: lx,
+              y: gY(lx, lz),
+              z: lz,
+              ry: Math.atan2(nx, nz),
+            });
           if (kh < 0.35)
-            props.bin.push({ x: bx + tx * 2.4, y: gY(bx, bz), z: bz + tz * 2.4, ry, k: 0 });
+            props.bin.push({
+              x: bx + tx * 2.4,
+              y: gY(bx, bz),
+              z: bz + tz * 2.4,
+              ry,
+              k: 0,
+            });
           else if (kh < 0.5)
             props.bike.push({
               x: bx + tx * 4 + nx * 0.6,
@@ -4178,7 +4751,9 @@ export function createTileBuilder(ctx) {
                 y: gY(kx, kz),
                 z: kz,
                 ry: Math.atan2(nx, nz),
-                color: [0xff5d8f, 0x2ec4b6, 0xffb703, 0x7b61ff][((kh * 40) | 0) % 4],
+                color: [0xff5d8f, 0x2ec4b6, 0xffb703, 0x7b61ff][
+                  ((kh * 40) | 0) % 4
+                ],
               });
           }
         }
@@ -4206,13 +4781,18 @@ export function createTileBuilder(ctx) {
       for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
         const [xi, zi] = r[i],
           [xj, zj] = r[j];
-        if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c;
+        if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi)
+          c = !c;
       }
       return c;
     };
     const lawns = (tile.areas || [])
       .filter(
-        (a) => a.kind === 'grass' || a.kind === 'park' || a.kind === 'paved' || a.kind === 'land',
+        (a) =>
+          a.kind === 'grass' ||
+          a.kind === 'park' ||
+          a.kind === 'paved' ||
+          a.kind === 'land',
       )
       .map((a) => a.rings[0]);
     const onSand = (x, z) =>
@@ -4234,7 +4814,11 @@ export function createTileBuilder(ctx) {
             nz = tx;
           const mx = (p[0] + q[0]) / 2,
             mz = (p[1] + q[1]) / 2;
-          if (isWater(mx + nx * 6, mz + nz * 6) || isWater(mx - nx * 14, mz - nz * 14)) continue; // landward edges only
+          if (
+            isWater(mx + nx * 6, mz + nz * 6) ||
+            isWater(mx - nx * 14, mz - nz * 14)
+          )
+            continue; // landward edges only
           for (let sA = 3; sA < L - 2; sA += 5.5) {
             const dx = p[0] + tx * sA - nx * 7,
               dz = p[1] + tz * sA - nz * 7,
@@ -4310,7 +4894,8 @@ export function createTileBuilder(ctx) {
       }
     // cafe seating in front of restaurants / cafes / bars (on the sidewalk)
     for (const f of tile.storefronts || []) {
-      if (!/restaurant|cafe|bar|pub|fast_food|ice_cream/.test(String(f.kind))) continue;
+      if (!/restaurant|cafe|bar|pub|fast_food|ice_cream/.test(String(f.kind)))
+        continue;
       const fx = f.fx ?? f.x,
         fz = f.fz ?? f.z,
         ox = Math.sin(f.facing || 0),
@@ -4325,15 +4910,21 @@ export function createTileBuilder(ctx) {
         const x = fx + ox * d + rx * u,
           z = fz + oz * d + rz * u;
         if (onSidewalk && !onSidewalk(x, z)) continue;
-        props.cafe.push({ x, y: gY(x, z), z, ry: (f.facing || 0) + hash((x * 9) | 0) });
+        props.cafe.push({
+          x,
+          y: gY(x, z),
+          z,
+          ry: (f.facing || 0) + hash((x * 9) | 0),
+        });
         props.umbrella.push({
           x,
           y: gY(x, z),
           z,
           ry: 0,
-          color: [0xff5d8f, 0x2ec4b6, 0xffb703, 0xffffff, 0x7b61ff, 0xe63946, 0x06d6a0][
-            (hash(((x * 3) | 0) + (z | 0)) * 7) | 0
-          ],
+          color: [
+            0xff5d8f, 0x2ec4b6, 0xffb703, 0xffffff, 0x7b61ff, 0xe63946,
+            0x06d6a0,
+          ][(hash(((x * 3) | 0) + (z | 0)) * 7) | 0],
         });
       }
     }
@@ -4400,13 +4991,21 @@ export function createTileBuilder(ctx) {
             const x = p[0] + tx * s2,
               z = p[1] + tz * s2;
             let side = 0;
-            if (isWater(x - tz * 2.5, z + tx * 2.5) && !isWater(x + tz * 2.5, z - tx * 2.5))
+            if (
+              isWater(x - tz * 2.5, z + tx * 2.5) &&
+              !isWater(x + tz * 2.5, z - tx * 2.5)
+            )
               side = 1;
-            else if (isWater(x + tz * 2.5, z - tx * 2.5) && !isWater(x - tz * 2.5, z + tx * 2.5))
+            else if (
+              isWater(x + tz * 2.5, z - tx * 2.5) &&
+              !isWater(x - tz * 2.5, z + tx * 2.5)
+            )
               side = -1;
             const sea =
               side !== 0 &&
-              !/beach|sand/.test(String(surfAt(x - tz * side * 3, z + tx * side * 3)));
+              !/beach|sand/.test(
+                String(surfAt(x - tz * side * 3, z + tx * side * 3)),
+              );
             if (sea && run && run.side === side) run.sB = s2 + 1;
             else {
               if (run && run.sB - run.sA >= 4) c.push(run);
@@ -4433,7 +5032,11 @@ export function createTileBuilder(ctx) {
   }
   const surfAt = (x, z) => {
     try {
-      return ctx.surfaceAt ? ctx.surfaceAt(x, z) : isBeachAt(x, z) ? 'sand' : '';
+      return ctx.surfaceAt
+        ? ctx.surfaceAt(x, z)
+        : isBeachAt(x, z)
+          ? 'sand'
+          : '';
     } catch (e) {
       return '';
     }
@@ -4442,7 +5045,11 @@ export function createTileBuilder(ctx) {
   function inAreaKinds(tile, x, z, re) {
     for (const a of tile.areas || []) {
       if (!re.test(a.kind)) continue;
-      if (pipR(a.rings[0], x, z) && !a.rings.slice(1).some((h) => pipR(h, x, z))) return true;
+      if (
+        pipR(a.rings[0], x, z) &&
+        !a.rings.slice(1).some((h) => pipR(h, x, z))
+      )
+        return true;
     }
     return false;
   }
@@ -4489,8 +5096,30 @@ export function createTileBuilder(ctx) {
           r.sA - r.sA,
           r.sB - r.sA,
         );
-        sideWall(B.trim, fr, 0, 0.06 * sgn, 0.42, -0.3, cap, sgn, 0, r.sB - r.sA);
-        sideWall(B.trim, fr, 0, -0.55 * sgn, 0.12, 0, cap, -sgn, 0, r.sB - r.sA);
+        sideWall(
+          B.trim,
+          fr,
+          0,
+          0.06 * sgn,
+          0.42,
+          -0.3,
+          cap,
+          sgn,
+          0,
+          r.sB - r.sA,
+        );
+        sideWall(
+          B.trim,
+          fr,
+          0,
+          -0.55 * sgn,
+          0.12,
+          0,
+          cap,
+          -sgn,
+          0,
+          r.sB - r.sA,
+        );
       }
       // promenade: islands / causeways, or any park waterfront with a walking path along it
       const mid = at((r.sA + r.sB) / 2, -3),
@@ -4522,12 +5151,18 @@ export function createTileBuilder(ctx) {
       }
       for (let s2 = r.sA + 6 + ph * 10; s2 < r.sB - 4; s2 += 24) {
         const [x, z] = at(s2, -1.3);
-        if (!elevLow(x, z)) props.lamp.push({ x, y: gY0(x, z), z, ry: Math.atan2(ox, oz) });
+        if (!elevLow(x, z))
+          props.lamp.push({ x, y: gY0(x, z), z, ry: Math.atan2(ox, oz) });
       }
       for (let s2 = r.sA + 14 + ph * 8; s2 < r.sB - 4; s2 += 30) {
         const [x, z] = at(s2, -2.4);
         if (!insideBuilding(tile, x, z) && !elevLow(x, z))
-          props.bench.push({ x, y: gY0(x, z), z, ry: Math.atan2(ox, oz) + Math.PI });
+          props.bench.push({
+            x,
+            y: gY0(x, z),
+            z,
+            ry: Math.atan2(ox, oz) + Math.PI,
+          });
       }
       for (let s2 = r.sA + 20 + ph * 30; s2 < r.sB - 4; s2 += 75) {
         const [x, z] = at(s2, -2.0);
@@ -4536,7 +5171,11 @@ export function createTileBuilder(ctx) {
       if (len > 40)
         for (let s2 = r.sA + 9 + ph * 7; s2 < r.sB - 6; s2 += 16) {
           const [x, z] = at(s2, -4.6);
-          if (!insideBuilding(tile, x, z) && !isWater(x, z) && walk(x, z).d > 1.6)
+          if (
+            !insideBuilding(tile, x, z) &&
+            !isWater(x, z) &&
+            walk(x, z).d > 1.6
+          )
             props.palm.push({
               x,
               y: gY0(x, z),
@@ -4559,8 +5198,10 @@ export function createTileBuilder(ctx) {
         let dPark = 1e9;
         for (const a of tile.areas || [])
           if (a.kind === 'parking')
-            for (const [px, pz] of a.rings[0]) dPark = Math.min(dPark, Math.hypot(px - x, pz - z));
-        if (dPark < 45 && !elevLow(x, z) && (!best || dPark < best.d)) best = { r, sm, d: dPark };
+            for (const [px, pz] of a.rings[0])
+              dPark = Math.min(dPark, Math.hypot(px - x, pz - z));
+        if (dPark < 45 && !elevLow(x, z) && (!best || dPark < best.d))
+          best = { r, sm, d: dPark };
       }
       if (best) {
         const { r, sm } = best,
@@ -4583,11 +5224,21 @@ export function createTileBuilder(ctx) {
         quadUp(B.trim, v3(P[0]), v3(P[1]), v3(P[2]), v3(P[3]), ramp, 1 / 2);
         for (const u of [-W / 2 - 0.4, W / 2 + 0.4]) {
           const [x, z] = c(u, -0.6);
-          B.trim.addGeometry(CYLG, m4(x, 0.45, z, 0, 0.32, 0.7, 0.32), new THREE.Color(0x3a3f44));
+          B.trim.addGeometry(
+            CYLG,
+            m4(x, 0.45, z, 0, 0.32, 0.7, 0.32),
+            new THREE.Color(0x3a3f44),
+          );
         }
         const [sx, sz] = c(W / 2 + 2, -3);
         props.signPost.push({ x: sx, y: gY0(sx, sz), z: sz });
-        props.bin.push({ x: sx + r.tx * 1.5, y: gY0(sx, sz), z: sz + r.tz * 1.5, ry: 0, k: 1 });
+        props.bin.push({
+          x: sx + r.tx * 1.5,
+          y: gY0(sx, sz),
+          z: sz + r.tz * 1.5,
+          ry: 0,
+          k: 1,
+        });
       }
     }
     // open fill / lawns: royal-palm groves, sea-grape shrubs and flower beds away from roads, paths, parking and buildings
@@ -4598,7 +5249,8 @@ export function createTileBuilder(ctx) {
           h1 = hash(((gx * 3.7) | 0) * 131 + ((gz * 9.1) | 0) + 17);
         const x = gx + 1.5 + h1 * 6,
           z = gz + 1.5 + hash(((gz * 5.3) | 0) + ((gx * 2.9) | 0) * 31) * 6;
-        if (x < x0 || x >= x0 + S || z < z0 || z >= z0 + S || h0 < 0.45) continue;
+        if (x < x0 || x >= x0 + S || z < z0 || z >= z0 + S || h0 < 0.45)
+          continue;
         if (
           !ISLAND_D.test(distAt(x, z)) ||
           isWater(x, z) ||
@@ -4644,7 +5296,11 @@ export function createTileBuilder(ctx) {
               z: z + Math.sin(a) * 1.3,
               ry: hk * 6,
               s: 0.9 + hk * 0.6,
-              color: new THREE.Color().setHSL(0.24 + hk * 0.07, 0.42, 0.42 + hk * 0.14),
+              color: new THREE.Color().setHSL(
+                0.24 + hk * 0.07,
+                0.42,
+                0.42 + hk * 0.14,
+              ),
             });
           }
         } else if (h0 > 0.52)
@@ -4654,7 +5310,11 @@ export function createTileBuilder(ctx) {
             z,
             ry: h1 * 6,
             s: 1.1 + h1 * 0.6,
-            color: new THREE.Color().setHSL([0.95, 0.08, 0.15, 0.83][(h1 * 4) | 0], 0.6, 0.62),
+            color: new THREE.Color().setHSL(
+              [0.95, 0.08, 0.15, 0.83][(h1 * 4) | 0],
+              0.6,
+              0.62,
+            ),
           });
         else if (inAreaKinds(tile, x, z, /park|grass/) && walk(x, z).d < 7) {
           props.bench.push({ x, y: 0, z, ry: h1 * 6.28 });
@@ -4677,10 +5337,14 @@ export function createTileBuilder(ctx) {
         [0.8, 0.8],
         [0.5, 0.5],
       ])
-        if (/beach|nightlife/.test(zoneAt(x0 + S * u, z0 + S * v))) beachy = true;
+        if (/beach|nightlife/.test(zoneAt(x0 + S * u, z0 + S * v)))
+          beachy = true;
       if (!beachy)
         for (const f of tile.storefronts || []) {
-          if (!/restaurant|cafe|bar|pub|fast_food|ice_cream/.test(String(f.kind))) continue;
+          if (
+            !/restaurant|cafe|bar|pub|fast_food|ice_cream/.test(String(f.kind))
+          )
+            continue;
           const fx = f.fx ?? f.x,
             fz = f.fz ?? f.z,
             ox = Math.sin(f.facing || 0),
@@ -4698,20 +5362,29 @@ export function createTileBuilder(ctx) {
               onSidewalk &&
               !(
                 onSidewalk(x, z) &&
-                onSidewalk(fx + ox * (d + 1.6) + rx * u, fz + oz * (d + 1.6) + rz * u)
+                onSidewalk(
+                  fx + ox * (d + 1.6) + rx * u,
+                  fz + oz * (d + 1.6) + rz * u,
+                )
               )
             )
               continue;
-            props.cafe.push({ x, y: gY0(x, z), z, ry: (f.facing || 0) + kh * 3 });
+            props.cafe.push({
+              x,
+              y: gY0(x, z),
+              z,
+              ry: (f.facing || 0) + kh * 3,
+            });
             if (kh < 0.65)
               props.umbrella.push({
                 x,
                 y: gY0(x, z),
                 z,
                 ry: 0,
-                color: [0xff5d8f, 0x2ec4b6, 0xffb703, 0xffffff, 0x7b61ff, 0xe63946, 0x06d6a0][
-                  (kh * 7) | 0
-                ],
+                color: [
+                  0xff5d8f, 0x2ec4b6, 0xffb703, 0xffffff, 0x7b61ff, 0xe63946,
+                  0x06d6a0,
+                ][(kh * 7) | 0],
               });
           }
         }
@@ -4734,7 +5407,10 @@ export function createTileBuilder(ctx) {
           ]) {
             const x = fx + ox * d + rx * u,
               z = fz + oz * d + rz * u;
-            if (!ok(x, z) || !ok(fx + ox * (d + 1.6) + rx * u, fz + oz * (d + 1.6) + rz * u))
+            if (
+              !ok(x, z) ||
+              !ok(fx + ox * (d + 1.6) + rx * u, fz + oz * (d + 1.6) + rz * u)
+            )
               continue;
             props.cafe.push({ x, y: gY0(x, z), z, ry: f.facing + kh * 3 });
             if (kh < 0.6)
@@ -4743,9 +5419,10 @@ export function createTileBuilder(ctx) {
                 y: gY0(x, z),
                 z,
                 ry: 0,
-                color: [0xff5d8f, 0x2ec4b6, 0xffb703, 0xffffff, 0x7b61ff, 0xe63946, 0x06d6a0][
-                  (kh * 7) | 0
-                ],
+                color: [
+                  0xff5d8f, 0x2ec4b6, 0xffb703, 0xffffff, 0x7b61ff, 0xe63946,
+                  0x06d6a0,
+                ][(kh * 7) | 0],
               });
           }
         } else {
@@ -4766,7 +5443,12 @@ export function createTileBuilder(ctx) {
             const bx = fx + ox * 1.6 + rx * u,
               bz = fz + oz * 1.6 + rz * u;
             if (ok(bx, bz) && (!roadDist || roadDist(bx, bz) > 1.2))
-              props.bike.push({ x: bx, y: gY0(bx, bz), z: bz, ry: f.facing + Math.PI / 2 });
+              props.bike.push({
+                x: bx,
+                y: gY0(bx, bz),
+                z: bz,
+                ry: f.facing + Math.PI / 2,
+              });
           } else props.bin.push({ x, y: gY0(x, z), z, ry: f.facing, k: 1 });
         }
       }
@@ -4777,7 +5459,8 @@ export function createTileBuilder(ctx) {
       if (a.kind !== 'paved') continue;
       const r0 = a.rings[0];
       if (r0.length < 3 || Math.abs(polyArea(r0)) < 250) continue;
-      if (/beach|nightlife|port|industrial/.test(zoneAt(r0[0][0], r0[0][1]))) continue;
+      if (/beach|nightlife|port|industrial/.test(zoneAt(r0[0][0], r0[0][1])))
+        continue;
       let x0 = Infinity,
         x1 = -Infinity,
         z0 = Infinity,
@@ -4791,7 +5474,11 @@ export function createTileBuilder(ctx) {
       const G = 10;
       for (let gx = Math.floor(x0 / G) * G + G / 2; gx < x1; gx += G)
         for (let gz = Math.floor(z0 / G) * G + G / 2; gz < z1; gz += G) {
-          if (!pipR(r0, gx, gz) || a.rings.slice(1).some((h) => pipR(h, gx, gz))) continue;
+          if (
+            !pipR(r0, gx, gz) ||
+            a.rings.slice(1).some((h) => pipR(h, gx, gz))
+          )
+            continue;
           if (
             !pipR(r0, gx + 2.5, gz) ||
             !pipR(r0, gx - 2.5, gz) ||
@@ -4808,10 +5495,21 @@ export function createTileBuilder(ctx) {
           const h0 = hash(((gx * 3.3) | 0) * 7907 + ((gz * 1.7) | 0)),
             y = gY0(gx, gz);
           if (h0 < 0.55) {
-            props.palm.push({ x: gx, y, z: gz, ry: h0 * 40, s: 0.85 + h0 * 0.5 });
+            props.palm.push({
+              x: gx,
+              y,
+              z: gz,
+              ry: h0 * 40,
+              s: 0.85 + h0 * 0.5,
+            });
             props.grate.push({ x: gx, y: y + 0.004, z: gz });
           } else if (h0 < 0.72)
-            props.bench.push({ x: gx, y, z: gz, ry: (((h0 * 4) | 0) * Math.PI) / 2 });
+            props.bench.push({
+              x: gx,
+              y,
+              z: gz,
+              ry: (((h0 * 4) | 0) * Math.PI) / 2,
+            });
           else if (h0 < 0.78) props.bin.push({ x: gx, y, z: gz, ry: 0, k: 0 });
           else if (h0 < 0.86)
             props.flower.push({
@@ -4835,7 +5533,10 @@ export function createTileBuilder(ctx) {
     const toRoad = (x, z) => (roadDirAt ? roadDirAt(x, z) : 0);
     if (tile.trees && tile.trees.length) {
       props.realTrees = tile.trees.length > 40;
-      /* sparse mapped trees: keep generated street trees too */ for (const [x, z] of tile.trees) {
+      /* sparse mapped trees: keep generated street trees too */ for (const [
+        x,
+        z,
+      ] of tile.trees) {
         const y = gY(x, z);
         props.palm.push({
           x,
@@ -4857,7 +5558,11 @@ export function createTileBuilder(ctx) {
               z: z + Math.sin(a) * rr2,
               ry: hk * 6,
               s: 0.7 + hk * 0.5,
-              color: new THREE.Color().setHSL(0.24 + hk * 0.08, 0.4, 0.6 + hk * 0.2),
+              color: new THREE.Color().setHSL(
+                0.24 + hk * 0.08,
+                0.4,
+                0.6 + hk * 0.2,
+              ),
             });
           }
       }
@@ -4865,16 +5570,31 @@ export function createTileBuilder(ctx) {
     if (tile.lamps && tile.lamps.length > 4) {
       props.realLamps = true;
       for (const l of tile.lamps)
-        props.lamp.push({ x: l.x, y: gY(l.x, l.z), z: l.z, ry: toRoad(l.x, l.z) });
+        props.lamp.push({
+          x: l.x,
+          y: gY(l.x, l.z),
+          z: l.z,
+          ry: toRoad(l.x, l.z),
+        });
     }
     if (tile.busStops)
       for (const b of tile.busStops) {
         props.realBus = true;
-        props.shelter.push({ x: b.x, y: gY(b.x, b.z), z: b.z, ry: toRoad(b.x, b.z) });
+        props.shelter.push({
+          x: b.x,
+          y: gY(b.x, b.z),
+          z: b.z,
+          ry: toRoad(b.x, b.z),
+        });
       }
     if (tile.hydrants)
       for (const h of tile.hydrants)
-        props.hydrant.push({ x: h.x, y: gY(h.x, h.z), z: h.z, ry: hash(h.x) * 6 });
+        props.hydrant.push({
+          x: h.x,
+          y: gY(h.x, h.z),
+          z: h.z,
+          ry: hash(h.x) * 6,
+        });
     if (tile.bins)
       for (const w of tile.bins)
         props.bin.push({
@@ -4903,7 +5623,8 @@ export function createTileBuilder(ctx) {
         zi = r[i][1],
         xj = r[j][0],
         zj = r[j][1];
-      if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c;
+      if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi)
+        c = !c;
     }
     return c;
   };
@@ -4919,7 +5640,10 @@ export function createTileBuilder(ctx) {
     for (const e of lawnIndex.values()) {
       if (x < e.minX || x >= e.maxX || z < e.minZ || z >= e.maxZ) continue;
       if (!e.lawns.some((l) => inRings(l, x, z))) return false;
-      return !e.walks.some((w) => inRings(w, x, z)) && !(roadDist && roadDist(x, z) < 7);
+      return (
+        !e.walks.some((w) => inRings(w, x, z)) &&
+        !(roadDist && roadDist(x, z) < 7)
+      );
     }
     return null;
   }
@@ -4929,7 +5653,8 @@ export function createTileBuilder(ctx) {
       cz = (z0 + z1) / 2;
     for (const e of lawnIndex.values()) {
       if (cx < e.minX || cx >= e.maxX || cz < e.minZ || cz >= e.maxZ) continue;
-      const hit = (l) => !(l.bb[2] < x0 || l.bb[0] > x1 || l.bb[3] < z0 || l.bb[1] > z1);
+      const hit = (l) =>
+        !(l.bb[2] < x0 || l.bb[0] > x1 || l.bb[3] < z0 || l.bb[1] > z1);
       const L = e.lawns.filter(hit),
         W = e.walks.filter(hit);
       if (!L.length) return () => false;
@@ -5003,7 +5728,10 @@ export function createTileBuilder(ctx) {
       const lawns = (tile.areas || [])
         .filter((a) => a.kind === 'grass' || a.kind === 'park')
         .map((a) => ({ rings: a.rings, bb: bb(a.rings[0]) }));
-      const walks = sidewalksOf(tile).map((rings) => ({ rings, bb: bb(rings[0]) }));
+      const walks = sidewalksOf(tile).map((rings) => ({
+        rings,
+        bb: bb(rings[0]),
+      }));
       const TS = (t.cx - t.x0) * 2;
       lawnIndex.set(group, {
         minX: t.x0,
@@ -5074,7 +5802,11 @@ export function createTileBuilder(ctx) {
       ['glass', M.glass, true],
       ['band', M.band, true],
       ['warehouse', M.warehouse, true],
-      ...['punched', 'ribbon', 'curtain', 'condo', 'grid'].map((k) => [k, M[k] || M.office, true]),
+      ...['punched', 'ribbon', 'curtain', 'condo', 'grid'].map((k) => [
+        k,
+        M[k] || M.office,
+        true,
+      ]),
     ]) {
       const m = meshOf(B[name], mat, { cast });
       if (m) {
@@ -5101,7 +5833,10 @@ export function createTileBuilder(ctx) {
       { cast: false },
     );
     inst(group, shelterG, vcMat, props.shelter);
-    inst(group, litterG, litterMat, props.litter, { cast: false, colors: true });
+    inst(group, litterG, litterMat, props.litter, {
+      cast: false,
+      colors: true,
+    });
     // street-name blades: per-tile name atlas (2 columns x up to 16 rows)
     if (props.signs.length) {
       const names = [...new Set(props.signs.map((s2) => s2.name))].slice(0, 32),
@@ -5140,7 +5875,12 @@ export function createTileBuilder(ctx) {
         if (i < 0) continue;
         sb.addGeometry(
           pg,
-          mat4(s2.x + s2.dx * 1.0, s2.y, s2.z + s2.dz * 1.0, Math.atan2(-s2.dz, s2.dx)),
+          mat4(
+            s2.x + s2.dx * 1.0,
+            s2.y,
+            s2.z + s2.dz * 1.0,
+            Math.atan2(-s2.dz, s2.dx),
+          ),
           0xffffff,
           [0.5, 1 / rows],
           [(i % 2) * 0.5, 1 - (Math.floor(i / 2) + 1) / rows],
@@ -5166,7 +5906,10 @@ export function createTileBuilder(ctx) {
       const m = meshOf(gb, M.graffiti, { cast: false });
       if (m) group.add(m);
     }
-    inst(group, BOXG, containerMat, props.container, { cast: true, colors: true });
+    inst(group, BOXG, containerMat, props.container, {
+      cast: true,
+      colors: true,
+    });
     for (let v = 0; v < 4; v++) {
       const it = props.boat.filter((b) => b.v === v);
       if (!it.length) continue;
@@ -5177,15 +5920,33 @@ export function createTileBuilder(ctx) {
     palmDress(props);
     if (models.bush) {
       for (const pp of models.bush)
-        inst(group, pp.geometry, pp.material, props.blob, { colors: true, cast: true });
+        inst(group, pp.geometry, pp.material, props.blob, {
+          colors: true,
+          cast: true,
+        });
       for (const pp of models.flowerBush || models.bush)
-        inst(group, pp.geometry, pp.material, props.flower, { colors: true, cast: true });
-      if (M.leaf) inst(group, oatsG, M.oats || M.leaf, props.oats, { colors: false });
+        inst(group, pp.geometry, pp.material, props.flower, {
+          colors: true,
+          cast: true,
+        });
+      if (M.leaf)
+        inst(group, oatsG, M.oats || M.leaf, props.oats, { colors: false });
     } else if (M.leaf) {
-      inst(group, leafG, M.leaf, props.blob, { colors: true, cast: true, depth: M.leafDepth });
-      inst(group, flowerG, M.leaf, props.flower, { colors: true, cast: true, depth: M.leafDepth });
+      inst(group, leafG, M.leaf, props.blob, {
+        colors: true,
+        cast: true,
+        depth: M.leafDepth,
+      });
+      inst(group, flowerG, M.leaf, props.flower, {
+        colors: true,
+        cast: true,
+        depth: M.leafDepth,
+      });
       inst(group, oatsG, M.oats || M.leaf, props.oats, { colors: false });
-    } else inst(group, blobG, blobMat, props.blob.concat(props.flower), { colors: true });
+    } else
+      inst(group, blobG, blobMat, props.blob.concat(props.flower), {
+        colors: true,
+      });
     inst(group, duneG, M.dune || M.sand, props.dune, { cast: false });
     inst(group, bikeG, vcMat, props.bike);
     inst(group, kioskG, hutMat, props.kiosk, { colors: true, cast: true });
@@ -5224,8 +5985,14 @@ export function createTileBuilder(ctx) {
     per.forEach((items, v) => {
       if (!items.length) return;
       const pg = palmVariants[v];
-      inst(group, pg.trunk, M.trunk, items, { cast: true, depth: M.trunkDepth });
-      inst(group, pg.fronds, M.frond, items, { cast: true, depth: M.frondDepth });
+      inst(group, pg.trunk, M.trunk, items, {
+        cast: true,
+        depth: M.trunkDepth,
+      });
+      inst(group, pg.fronds, M.frond, items, {
+        cast: true,
+        depth: M.frondDepth,
+      });
     });
     t.props = props;
     group.userData.tile = t;
@@ -5361,23 +6128,43 @@ export function createTileBuilder(ctx) {
               6.1,
               st.n * 1.3,
               1.22,
-              BOX_COLS[(hash(((st.x * 13) | 0) + ((st.z * 5) | 0)) * BOX_COLS.length) | 0],
+              BOX_COLS[
+                (hash(((st.x * 13) | 0) + ((st.z * 5) | 0)) * BOX_COLS.length) |
+                  0
+              ],
             );
             if (++ns % 300 === 0) yield;
           }
         }
         for (const a of tile.areas || [])
           if (a.kind !== 'land')
-            fillPoly(b, a.rings, AREA_Y[a.kind] ?? 0.01, MID_COL[a.kind] ?? 0x8c8a84, 0);
+            fillPoly(
+              b,
+              a.rings,
+              AREA_Y[a.kind] ?? 0.01,
+              MID_COL[a.kind] ?? 0x8c8a84,
+              0,
+            );
         yield;
-        for (const rings of sidewalksOf(tile)) fillPoly(b, rings, CURB, 0xc8c4bc, 0);
+        for (const rings of sidewalksOf(tile))
+          fillPoly(b, rings, CURB, 0xc8c4bc, 0);
         yield;
-        for (const pq of tile.piers || []) fillPoly(b, pq.rings, pq.y ?? 1.2, 0x8b6a4a, 0);
+        for (const pq of tile.piers || [])
+          fillPoly(b, pq.rings, pq.y ?? 1.2, 0x8b6a4a, 0);
         const lodE = !!(elevated && elevated.buildTileLod);
         for (const r of tile.roads) {
           if (r.pts.length < 2 || (lodE && owned(r))) continue;
           const pr = roadProfile(r, tile);
-          ribbon(b, polyFrame(pr.pts), pr.ys, -r.width / 2, r.width / 2, 0.05, 0x3a3a3c, 0);
+          ribbon(
+            b,
+            polyFrame(pr.pts),
+            pr.ys,
+            -r.width / 2,
+            r.width / 2,
+            0.05,
+            0x3a3a3c,
+            0,
+          );
           if (pr.ys)
             for (const side of [-1, 1])
               sideWall(
@@ -5405,19 +6192,42 @@ export function createTileBuilder(ctx) {
           if (isTower(bd, style)) {
             // same silhouette as the near build: podium, inset body, setback, crown
             const ts = towerShape(bd, outer, bd.id | 0, bd.h),
-              pc = new THREE.Color(OFFICE_TINTS[(hash((bd.id | 0) + 54) * 11) | 0]).multiplyScalar(
-                0.9,
-              );
+              pc = new THREE.Color(
+                OFFICE_TINTS[(hash((bd.id | 0) + 54) * 11) | 0],
+              ).multiplyScalar(0.9);
             wallStrip(b, outer, 0, ts.podH, 24, 28, pc, 0, 0);
             fillPoly(b, bd.rings, ts.podH, new THREE.Color(0x9a968e), 0);
             const tgt = style === 'glass' ? gb : b,
-              tc = style === 'glass' ? new THREE.Color(GLASS_TINTS[(rr * 8) | 0]) : pc,
+              tc =
+                style === 'glass'
+                  ? new THREE.Color(GLASS_TINTS[(rr * 8) | 0])
+                  : pc,
               tw2 = style === 'glass' ? 32 : 24,
               th2 = style === 'glass' ? 64 : 28;
-            wallStrip(tgt, ts.body, ts.podH, ts.hA, tw2, th2, tc, ((rr * 16) | 0) / 16, 0);
+            wallStrip(
+              tgt,
+              ts.body,
+              ts.podH,
+              ts.hA,
+              tw2,
+              th2,
+              tc,
+              ((rr * 16) | 0) / 16,
+              0,
+            );
             if (ts.tall) {
               fillPoly(b, [ts.body], ts.hA, new THREE.Color(0x8a8f94), 0);
-              wallStrip(tgt, ts.top, ts.hA, bd.h, tw2, th2, tc, ((rr * 16) | 0) / 16, 0);
+              wallStrip(
+                tgt,
+                ts.top,
+                ts.hA,
+                bd.h,
+                tw2,
+                th2,
+                tc,
+                ((rr * 16) | 0) / 16,
+                0,
+              );
             }
             fillPoly(b, [ts.top], bd.h, new THREE.Color(0x80868c), 0);
             if (ts.kind < 0.3)
@@ -5430,8 +6240,10 @@ export function createTileBuilder(ctx) {
                 10,
                 new THREE.Color(0x5d6266),
               );
-            else if (ts.kind < 0.55) wallStrip(tgt, ts.top, bd.h, bd.h + 6, tw2, th2, tc, 0, 0);
-            else if (ts.kind < 0.75) fastBox(b, bd.cx, bd.h + 15, bd.cz, 0.8, 15, 0.8, 0xdfe6ec);
+            else if (ts.kind < 0.55)
+              wallStrip(tgt, ts.top, bd.h, bd.h + 6, tw2, th2, tc, 0, 0);
+            else if (ts.kind < 0.75)
+              fastBox(b, bd.cx, bd.h + 15, bd.cz, 0.8, 15, 0.8, 0xdfe6ec);
           } else if (style === 'glass') {
             // glass keeps its material character at distance (reflective curtain wall)
             wallStrip(
@@ -5454,7 +6266,17 @@ export function createTileBuilder(ctx) {
                   ? MED[(rr * 5) | 0]
                   : OFFICE_TINTS[(rr * 11) | 0],
             ).multiplyScalar(0.9);
-            wallStrip(b, outer, bd.minH || 0, bd.h, 24, 28, c, ((rr * 8) | 0) / 8, 0);
+            wallStrip(
+              b,
+              outer,
+              bd.minH || 0,
+              bd.h,
+              24,
+              28,
+              c,
+              ((rr * 8) | 0) / 8,
+              0,
+            );
             fillPoly(b, bd.rings, bd.h, new THREE.Color(0x9a968e), 0);
           }
           if (++k % 25 === 0) yield;
@@ -5508,7 +6330,9 @@ export function createTileBuilder(ctx) {
       for (let j = 0; j < n; j++) {
         const tx = ca * n + i,
           tz = cb * n + j,
-          tile = provider.farTile ? provider.farTile(tx, tz) : yield* getTileG(tx, tz);
+          tile = provider.farTile
+            ? provider.farTile(tx, tz)
+            : yield* getTileG(tx, tz);
         if (!tile) continue;
         if (provider.farTile) tile._far = true;
         const v0 = b.p.length / 3,
@@ -5521,7 +6345,16 @@ export function createTileBuilder(ctx) {
             if (r.y && r.pts.length > 1) {
               const pr = roadProfile(r, tile);
               if (pr.ys)
-                ribbon(b, polyFrame(pr.pts), pr.ys, -r.width / 2, r.width / 2, 0.05, 0x707070, 0);
+                ribbon(
+                  b,
+                  polyFrame(pr.pts),
+                  pr.ys,
+                  -r.width / 2,
+                  r.width / 2,
+                  0.05,
+                  0x707070,
+                  0,
+                );
             }
         for (const bd of buildingsOf(tile, false)) {
           if (bd.h < 12 && bd.area < 1500) continue;
@@ -5582,9 +6415,16 @@ export function createTileBuilder(ctx) {
       if (!Array.isArray(list)) continue;
       for (const p of list)
         if (p && Number.isFinite(p.x) && Math.hypot(p.x - x, p.z - z) < r)
-          out.push({ kind, x: +p.x.toFixed(2), y: +(p.y || 0).toFixed(2), z: +p.z.toFixed(2) });
+          out.push({
+            kind,
+            x: +p.x.toFixed(2),
+            y: +(p.y || 0).toFixed(2),
+            z: +p.z.toFixed(2),
+          });
     }
-    const tile = provider.getTile ? provider.getTile(Math.floor(x / T), Math.floor(z / T)) : null;
+    const tile = provider.getTile
+      ? provider.getTile(Math.floor(x / T), Math.floor(z / T))
+      : null;
     if (tile && !tile.then)
       for (const b of buildingsOf(tile))
         if (b.rings && pipR(b.rings[0], x, z))
@@ -5601,9 +6441,13 @@ export function createTileBuilder(ctx) {
     const handles = [];
     t._colPartial = handles;
     colTileReg.set(
-      Math.floor((t.cx ?? (t.tx + 0.5) * provider.tileSize) / provider.tileSize) +
+      Math.floor(
+        (t.cx ?? (t.tx + 0.5) * provider.tileSize) / provider.tileSize,
+      ) +
         ',' +
-        Math.floor((t.cz ?? (t.tz + 0.5) * provider.tileSize) / provider.tileSize),
+        Math.floor(
+          (t.cz ?? (t.tz + 0.5) * provider.tileSize) / provider.tileSize,
+        ),
       t,
     ); // lets the streamer release partially built colliders if the job is cancelled
     const tile = yield* getTileG(t.tx, t.tz);
@@ -5646,14 +6490,17 @@ export function createTileBuilder(ctx) {
     const MAX_TRI = 6000;
     function* commit(out) {
       for (let t0 = 0; t0 < out.length; t0 += MAX_TRI * 9) {
-        const v = new Float32Array(out.slice(t0, Math.min(out.length, t0 + MAX_TRI * 9)));
+        const v = new Float32Array(
+          out.slice(t0, Math.min(out.length, t0 + MAX_TRI * 9)),
+        );
         if (v.length < 9) continue;
         const idx = new Uint32Array(v.length / 3);
         for (let i = 0; i < idx.length; i++) idx[i] = i;
         yield;
         const tc = performance.now();
         handles.push(world.createCollider(RAPIER.ColliderDesc.trimesh(v, idx)));
-        if (audit) colTags.set(handles[handles.length - 1].handle, out._tag || '?');
+        if (audit)
+          colTags.set(handles[handles.length - 1].handle, out._tag || '?');
         colStats.n++;
         colStats.max = Math.max(colStats.max, performance.now() - tc);
         yield;
@@ -5707,7 +6554,8 @@ export function createTileBuilder(ctx) {
     }
     flush();
     yield;
-    for (const a of tile.areas || []) if (a.kind !== 'pool') fillPoly(g, a.rings, 0, 0xffffff, 1);
+    for (const a of tile.areas || [])
+      if (a.kind !== 'pool') fillPoly(g, a.rings, 0, 0xffffff, 1);
     // ground cover: every 2 m cell of this tile that is land (not water) gets a floor at y = 0, so no land is ever without a collider
     // (OSM land polygons miss slivers along the coast, tile borders and whole map-edge tiles; the visual land base covers them)
     if (isWater) {
@@ -5719,14 +6567,23 @@ export function createTileBuilder(ctx) {
       for (let j = 0; j < N; j++) {
         let run = -1;
         for (let i = 0; i <= N; i++) {
-          const land = i < N && !isWater(x0 + (i + 0.5) * C, z0 + (j + 0.5) * C);
+          const land =
+            i < N && !isWater(x0 + (i + 0.5) * C, z0 + (j + 0.5) * C);
           if (land && run < 0) run = i;
           if (!land && run >= 0) {
             const xa = x0 + run * C,
               xb = x0 + i * C,
               za = z0 + j * C,
               zb = za + C;
-            quadUp(g, [xa, 0, za], [xb, 0, za], [xb, 0, zb], [xa, 0, zb], WHITE, 1);
+            quadUp(
+              g,
+              [xa, 0, za],
+              [xb, 0, za],
+              [xb, 0, zb],
+              [xa, 0, zb],
+              WHITE,
+              1,
+            );
             run = -1;
           }
         }
@@ -5768,7 +6625,8 @@ export function createTileBuilder(ctx) {
     const P = yield* ensureProps(t, tile);
     let cur = solid;
     const sol = (k) => (cur = audit ? soupOf('prop:' + k) : solid);
-    const tri = (a, b, c) => cur.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
+    const tri = (a, b, c) =>
+      cur.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
     const prism = (ring, y0, y1) => {
       const n = ring.length,
         tp = ring.map(([x, z]) => [x, y1, z]),
@@ -5808,7 +6666,12 @@ export function createTileBuilder(ctx) {
         world.createCollider(
           RAPIER.ColliderDesc.cuboid(hx, hy, hz)
             .setTranslation(x, y + hy, z)
-            .setRotation({ x: 0, y: Math.sin(ry / 2), z: 0, w: Math.cos(ry / 2) }),
+            .setRotation({
+              x: 0,
+              y: Math.sin(ry / 2),
+              z: 0,
+              w: Math.cos(ry / 2),
+            }),
         ),
       );
     let c = 0;
@@ -5843,7 +6706,15 @@ export function createTileBuilder(ctx) {
         c.n = Math.max(c.n, p.n);
       }
       for (const c of cols.values())
-        cuboid(c.x, 0, (c.z0 + c.z1) / 2, 6.1, c.n * 1.3, (c.z1 - c.z0) / 2 + 1.22, 0);
+        cuboid(
+          c.x,
+          0,
+          (c.z0 + c.z1) / 2,
+          6.1,
+          c.n * 1.3,
+          (c.z1 - c.z0) / 2 + 1.22,
+          0,
+        );
     }
     sol('exit');
     exitColliders(tile, tri, box);
@@ -5965,11 +6836,18 @@ export function createTileBuilder(ctx) {
           nz = tx;
         const mx = (p[0] + q[0]) / 2,
           mz = (p[1] + q[1]) / 2;
-        if (isWater(mx - nx * 3, mz - nz * 3) && !isWater(mx + nx * 3, mz + nz * 3)) {
+        if (
+          isWater(mx - nx * 3, mz - nz * 3) &&
+          !isWater(mx + nx * 3, mz + nz * 3)
+        ) {
           nx = -nx;
           nz = -nz;
         }
-        if (!isWater(mx + nx * 3, mz + nz * 3) || isWater(mx - nx * 2, mz - nz * 2)) continue;
+        if (
+          !isWater(mx + nx * 3, mz + nz * 3) ||
+          isWater(mx - nx * 2, mz - nz * 2)
+        )
+          continue;
         cb(p, q, L, tx, tz, nx, nz);
       }
     };
@@ -6004,7 +6882,9 @@ export function createTileBuilder(ctx) {
     // beaches: the sand keeps sloping into the water (no lip)
     for (const a of tile.areas || []) {
       if (a.kind !== 'beach' && a.kind !== 'sand') continue;
-      walk(a.rings[0], (p, q, L, tx, tz, nx, nz) => ex.skirts.push({ p, q, nx, nz }));
+      walk(a.rings[0], (p, q, L, tx, tz, nx, nz) =>
+        ex.skirts.push({ p, q, nx, nz }),
+      );
     }
     exitCache.set(tile, ex);
     return ex;
@@ -6050,7 +6930,11 @@ export function createTileBuilder(ctx) {
             ),
             new THREE.Quaternion().setFromUnitVectors(
               new THREE.Vector3(0, 1, 0),
-              new THREE.Vector3(e.nx * len, -n * STEP_H, e.nz * len).normalize(),
+              new THREE.Vector3(
+                e.nx * len,
+                -n * STEP_H,
+                e.nz * len,
+              ).normalize(),
             ),
             new THREE.Vector3(0.06, Math.hypot(len, n * STEP_H), 0.06),
           ),
@@ -6086,7 +6970,11 @@ export function createTileBuilder(ctx) {
         b2 = k.q,
         D = 9,
         y1 = -1.6;
-      tri([a[0], 0.0, a[1]], [b2[0] + k.nx * D, y1, b2[1] + k.nz * D], [b2[0], 0.0, b2[1]]);
+      tri(
+        [a[0], 0.0, a[1]],
+        [b2[0] + k.nx * D, y1, b2[1] + k.nz * D],
+        [b2[0], 0.0, b2[1]],
+      );
       tri(
         [a[0], 0.0, a[1]],
         [a[0] + k.nx * D, y1, a[1] + k.nz * D],
@@ -6135,7 +7023,8 @@ export function createTileBuilder(ctx) {
     }
     if (e.col) {
       const c = world.getCollider(e.col.handle);
-      if (c && c === e.col && (typeof c.isValid !== 'function' || c.isValid())) c.setEnabled(on);
+      if (c && c === e.col && (typeof c.isValid !== 'function' || c.isValid()))
+        c.setEnabled(on);
       else e.col = null;
     } // stale collider (tile unloaded): never touch it (a wasm panic poisons the whole world)
   }
@@ -6171,7 +7060,14 @@ export function createTileBuilder(ctx) {
     if (!e) return null;
     claimed.add(id);
     showBoat(e, false);
-    return { id, x: e.x, z: e.z, heading: e.heading, length: e.length, type: e.type };
+    return {
+      id,
+      x: e.x,
+      z: e.z,
+      heading: e.heading,
+      length: e.length,
+      type: e.type,
+    };
   }
   function releaseMooring(id) {
     const e = moorings.get(id);
@@ -6193,7 +7089,8 @@ export function createTileBuilder(ctx) {
       z0 = t.z0 ?? t.tz * T,
       b0 = { minX: x0, minZ: z0, maxX: x0 + T, maxZ: z0 + T };
     try {
-      if (elevated.buildTileSteps) return yield* elevated.buildTileSteps(t.tx, t.tz, b0, opts);
+      if (elevated.buildTileSteps)
+        return yield* elevated.buildTileSteps(t.tx, t.tz, b0, opts);
       return elevated.buildTile(t.tx, t.tz, b0, opts);
     } catch (e) {
       return null;
@@ -6205,7 +7102,13 @@ export function createTileBuilder(ctx) {
       x0 = t.x0 ?? t.tx * T,
       z0 = t.z0 ?? t.tz * T;
     const r = safeCall(
-      () => elevated.buildTile(t.tx, t.tz, { minX: x0, minZ: z0, maxX: x0 + T, maxZ: z0 + T }),
+      () =>
+        elevated.buildTile(t.tx, t.tz, {
+          minX: x0,
+          minZ: z0,
+          maxX: x0 + T,
+          maxZ: z0 + T,
+        }),
       null,
     );
     if (!r) return null;
@@ -6251,7 +7154,9 @@ export function createTileBuilder(ctx) {
       return Number.isFinite(h) ? h : null;
     }
     const T = provider.tileSize,
-      tile = provider.getTile ? provider.getTile(Math.floor(x / T), Math.floor(z / T)) : null;
+      tile = provider.getTile
+        ? provider.getTile(Math.floor(x / T), Math.floor(z / T))
+        : null;
     if (!tile || tile.then) return null;
     resolveDecks(tile);
     const y = elevIndex(tile).nearestY(x, z, yHint, 3.5);

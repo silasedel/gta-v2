@@ -45,7 +45,8 @@ function fillRing(mask, n, x0, z0, ring) {
 
 export function createBuildingMask(game) {
   const tiles = new Map(); // tile key -> Uint8Array, or null for a tile without buildings
-  const tileSize = () => game.miamiData?.tileSize || game.city?.streamer?.tileSize || 200;
+  const tileSize = () =>
+    game.miamiData?.tileSize || game.city?.streamer?.tileSize || 200;
 
   // the mask of one data tile; undefined while the tile's data is not in memory yet
   function tileMask(tx, tz) {

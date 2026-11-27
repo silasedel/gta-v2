@@ -1,7 +1,12 @@
 // Shared bits of the intro v2 opening and prison missions (intro2.opening, intro2.prisonCell, intro2.prisonWalk,
 // intro2.counselor1; docs/v2/plan/INTRO_V2_PLAN.md steps 1-2). Not a mission file.
 import { loadPerson } from '../../../npc/people/lib.js';
-import { acquirePrisonSet, releasePrisonSet, prisonSpot, PRISON } from '../../sets/prison.js';
+import {
+  acquirePrisonSet,
+  releasePrisonSet,
+  prisonSpot,
+  PRISON,
+} from '../../sets/prison.js';
 import { COUNSELOR } from '../../sets/prisonOffice.js';
 
 // the user's Tripo people for these scenes (public/assets/npc/people/index.json, Models/NPCs/NPC 194-200)
@@ -17,7 +22,7 @@ export const GUARD = 'Officer Pratt';
 export const MARI_NUMBER = 'Four-one-one-two-seven';
 
 // Load people under the black of a mission start (spawnPosed then gets the real person, not a crowd stand-in).
-export function loadPeople(ids, ms = 25000) {
+export function loadPeople(ids, ms = 60000) {
   const all = Promise.all(ids.map((id) => loadPerson(id).catch(() => null)));
   const late = new Promise((resolve) => setTimeout(resolve, ms));
   return Promise.race([all, late]);
@@ -34,7 +39,16 @@ export async function playAsMari(ctx) {
     } catch (e) {
       /* her model failed: the mission runs with whoever is loaded */
     }
-    if (ch.active?.id !== 'mari') await ch.switchTo('mari', { instant: true });
+    if (ch.active?.id !== 'mari') {
+      // the switch puts the player where Mari's double stood: keep the spot this mission start teleported to (a
+      // mission started while playing as Nico failed at once with "You left the neighborhood")
+      const P0 = game.player.position;
+      const at = { x: P0.x, y: P0.y, z: P0.z, heading: game.player.heading };
+      await ch.switchTo('mari', { instant: true });
+      const P1 = game.player.position;
+      if (Math.hypot(P1.x - at.x, P1.z - at.z) > 3)
+        game.teleport(at.x, at.y, at.z, at.heading);
+    }
     ch.locked = true;
     ctx.track(ch, () => {
       ch.locked = false;
@@ -47,8 +61,20 @@ export async function playAsMari(ctx) {
 // The prison set for a mission: built (or reused) now, released on the mission's cleanup. Puts Mari at `spot` (set frame).
 export async function enterPrison(ctx, spot, mode = 'full') {
   const set = await acquirePrisonSet(ctx.game, mode);
-  ctx.track(set, () => releasePrisonSet(ctx.game));
+  ctx.track(set, () => releasePrisonSet(ctx.game, set));
   ctx.data.set = set;
+  // the set floats 300 m over the Gulf: the minimap would be a blank blue square (QA Nov 22), so it is off in here
+  if (typeof document !== 'undefined') {
+    if (!document.getElementById('i2-prison-css')) {
+      const st = document.createElement('style');
+      st.id = 'i2-prison-css';
+      st.textContent = 'body.i2-in-prison .ps-minimap{display:none!important}';
+      document.head.appendChild(st);
+    }
+    const body = document.body.classList;
+    body.add('i2-in-prison');
+    ctx.track(body, () => body.remove('i2-in-prison'));
+  }
   if (spot) {
     const at = prisonSpot(spot);
     ctx.game.teleport(at.x, at.y, at.z, at.heading);
@@ -59,13 +85,39 @@ export async function enterPrison(ctx, spot, mode = 'full') {
 // A staged person in the prison (set-frame spot). If that person was not loaded yet (spawnPosed then stands in someone
 // from the street crowd), the stand-in is swapped for the real one as soon as the model is in.
 export function prisonActor(ctx, name, person, spot, pose = 'idle') {
-  const a = stage(ctx, name, person, prisonSpot(spot), pose);
-  if (a && a.character?.personMeta?.id !== person) {
+  return castActor(ctx, name, person, prisonSpot(spot), pose);
+}
+
+// The same for a world spot { x, y?, z, heading } (the robbery flashback's cast). The crowd system frees people nobody
+// uses, so one loaded at a mission's start can be gone again when the scene needs them: never left as a stand-in.
+export function castActor(ctx, name, person, at, pose = 'idle') {
+  const a = stage(ctx, name, person, at, pose);
+  if (!a) {
+    // nobody to stand in yet: put the real one there as soon as the model is in
+    loadPerson(person)
+      .then(() => {
+        if (
+          !ctx.h[name] &&
+          ctx.mission &&
+          ctx.game.story?.active?.ctx === ctx
+        ) {
+          stage(ctx, name, person, at, pose);
+        }
+      })
+      .catch(() => {});
+    return null;
+  }
+  if (a.character?.personMeta?.id !== person) {
     loadPerson(person)
       .then(() => {
         if (ctx.h[name] !== a || a.removed) return;
         const r = a.root;
-        const at = { x: r.position.x, y: r.position.y, z: r.position.z, heading: r.rotation.y };
+        const at = {
+          x: r.position.x,
+          y: r.position.y,
+          z: r.position.z,
+          heading: r.rotation.y,
+        };
         const b = stage(ctx, name, person, at, a.pose);
         if (!b) return;
         b.speed = a.speed;
@@ -82,6 +134,7 @@ function stage(ctx, name, person, at, pose) {
   const a = ctx.spawnActor(name, { person, at, pose });
   if (!a) return null;
   a.pose = pose;
+  a.wantPerson = person; // the ready gate holds the black while this is still a crowd stand-in
   const remove = a.remove;
   a.remove = () => {
     if (a.removed) return;
@@ -99,7 +152,8 @@ export function leavePrisonOnQuit(game, ids) {
     if (!ids.includes(id)) return;
     const p = game.player?.position;
     const s = PRISON.site;
-    if (p && Math.abs(p.y - s.y) < 20 && Math.abs(p.x - s.x) < 60) game.story?.toHouse?.();
+    if (p && Math.abs(p.y - s.y) < 20 && Math.abs(p.x - s.x) < 60)
+      game.story?.toHouse?.();
   });
 }
 
@@ -136,6 +190,8 @@ export function walker(ctx, actorOf, path, o = {}) {
     const d = Math.hypot(dx, dz);
     let want = W.waiting ? 0 : speed;
     if (W.i === pts.length - 1) want = Math.min(want, d * 1.5);
+    // people are solid now (stagedBody.js): stop instead of walking through Mari
+    if (playerInTheWay(r, pp, dx, dz, d)) want = 0;
     W.speed += (want - W.speed) * Math.min(1, dt * 4);
     actor.speed = W.speed;
     let face = Math.atan2(dx, dz);
@@ -164,6 +220,16 @@ export function walker(ctx, actorOf, path, o = {}) {
     }
   };
   return W;
+}
+
+// The player stands right in front of the walker (within a body width of his path, under 0.9 m ahead).
+function playerInTheWay(r, pp, dx, dz, d) {
+  if (d < 1e-4) return false;
+  const px = pp.x - r.position.x;
+  const pz = pp.z - r.position.z;
+  const ahead = (px * dx + pz * dz) / d;
+  const side = Math.abs(px * dz - pz * dx) / d;
+  return ahead > 0 && ahead < 0.9 && side < 0.6;
 }
 
 function turnTo(obj, heading, k) {
@@ -222,4 +288,37 @@ export function flashback(ms = 1400, hold = 2200) {
     el.style.opacity = '0';
   }, ms + hold);
   setTimeout(() => el.remove(), ms + hold + 1000);
+}
+
+// ---------------------------------------------------------------- nobody in the lens
+// A passer-by walking through the camera filled the frame with a blurred shape (the escape's first frame). While the
+// mission runs, street people closer than `r` m to the camera are hidden for that frame (shown again once clear).
+export function keepPedsOutOfLens(ctx, r = 2.2) {
+  const game = ctx.game;
+  const hidden = new Set();
+  const tick = function introLensClear() {
+    const cam = game.camera?.position;
+    const list = game.peds?.list;
+    if (!cam || !list) return;
+    for (const p of list) {
+      const root = p.root;
+      if (!p.active || !root) continue;
+      const near =
+        Math.hypot(p.pos.x - cam.x, p.pos.y + 1 - cam.y, p.pos.z - cam.z) < r;
+      if (near && root.visible) {
+        root.visible = false;
+        hidden.add(p);
+      } else if (!near && hidden.has(p)) {
+        root.visible = true;
+        hidden.delete(p);
+      }
+    }
+  };
+  game.updaters.push(tick);
+  ctx.track(tick, () => {
+    const i = game.updaters.indexOf(tick);
+    if (i >= 0) game.updaters.splice(i, 1);
+    for (const p of hidden) if (p.root) p.root.visible = true;
+    hidden.clear();
+  });
 }

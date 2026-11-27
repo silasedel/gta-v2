@@ -5,7 +5,13 @@
 // ---------------------------------------------------------------- archetypes (body shape + base physics)
 // Shell coords: ground y=0, +z forward, mid-wheelbase at z=0. zA windshield base, zB roof front, zC roof rear, zD rear glass base.
 import { rng, hashSeed } from './model/rng.js';
-import { plateText, STICKER_COUNT, TRIM_IDS, ACCESSORIES, DASH_ITEMS } from './model/extras.js';
+import {
+  plateText,
+  STICKER_COUNT,
+  TRIM_IDS,
+  ACCESSORIES,
+  DASH_ITEMS,
+} from './model/extras.js';
 import { WHEEL_STYLES } from './model/wheels.js';
 
 const A = {
@@ -443,11 +449,17 @@ export const BRANDS = [
 const P = {
   // colour palettes
   std: [
-    0xeeeeea, 0x101214, 0xa9aeb4, 0x5a6470, 0x173b8f, 0xb3121b, 0x2f6d3a, 0xe7dcc4, 0x0e5e7a,
-    0x7a1f2b,
+    0xeeeeea, 0x101214, 0xa9aeb4, 0x5a6470, 0x173b8f, 0xb3121b, 0x2f6d3a,
+    0xe7dcc4, 0x0e5e7a, 0x7a1f2b,
   ],
-  fun: [0xff6a2b, 0x1fb5b0, 0xf0b62a, 0xd9447a, 0x7c2fbf, 0x9be22d, 0x2a8cff, 0xeeeeea],
-  sport: [0xff5a1f, 0xffc21a, 0xb3121b, 0x101214, 0xeeeeea, 0x1d3f8f, 0x9be22d, 0x2a8cff],
+  fun: [
+    0xff6a2b, 0x1fb5b0, 0xf0b62a, 0xd9447a, 0x7c2fbf, 0x9be22d, 0x2a8cff,
+    0xeeeeea,
+  ],
+  sport: [
+    0xff5a1f, 0xffc21a, 0xb3121b, 0x101214, 0xeeeeea, 0x1d3f8f, 0x9be22d,
+    0x2a8cff,
+  ],
   lux: [0x101214, 0x3a3f46, 0xe7dcc4, 0x2a2140, 0xeeeeea, 0x1c2a3a, 0x5b1a22],
   work: [0xf2f2f2, 0xeeeeea, 0xa9aeb4, 0x2f6d3a, 0x173b8f, 0xd8cdb0],
 };
@@ -603,10 +615,21 @@ const m = (key, brand, name, cls, arch, eng, pal, o = {}) =>
 
 // city cars + hatches
 m('compact', 'Pico', 'Pebble', 'compact', 'hatch', 'i4', 'fun', { sz: 0.96 });
-m('pico_volt', 'Pico', 'Ampere', 'compact', 'citycar', 'ev', 'fun', { engine: 5200, vmax: 150 });
-m('mirabel_dot', 'Mirabel', 'Dot', 'compact', 'citycar', 'i3', 'fun', { sz: 0.94, sy: 1.02 });
-m('tarpon_go', 'Tarpon', 'Zip', 'compact', 'citycar', 'i3', 'std', { sz: 1.04, sx: 1.02 });
-m('marlin_hatch', 'Marlin', 'Coast 5', 'compact', 'hatch', 'i4', 'std', { sz: 1.03 });
+m('pico_volt', 'Pico', 'Ampere', 'compact', 'citycar', 'ev', 'fun', {
+  engine: 5200,
+  vmax: 150,
+});
+m('mirabel_dot', 'Mirabel', 'Dot', 'compact', 'citycar', 'i3', 'fun', {
+  sz: 0.94,
+  sy: 1.02,
+});
+m('tarpon_go', 'Tarpon', 'Zip', 'compact', 'citycar', 'i3', 'std', {
+  sz: 1.04,
+  sx: 1.02,
+});
+m('marlin_hatch', 'Marlin', 'Coast 5', 'compact', 'hatch', 'i4', 'std', {
+  sz: 1.03,
+});
 m('kestrel_line_h', 'Kestrel', 'Line H', 'compact', 'hatch', 'i4t', 'std', {
   sx: 1.02,
   engine: 6600,
@@ -638,7 +661,10 @@ m('kestrel_rally', 'Kestrel', 'Mesa R', 'sports', 'hatch', 'i4t', 'sport', {
   rimColor: 0xeeeeee,
 });
 // sedans
-m('kestrel_line', 'Kestrel', 'Line', 'sedan', 'sedan', 'i4', 'std', { sz: 0.93, sx: 0.97 });
+m('kestrel_line', 'Kestrel', 'Line', 'sedan', 'sedan', 'i4', 'std', {
+  sz: 0.93,
+  sx: 0.97,
+});
 m('sedan', 'Marlin', 'Coastline', 'sedan', 'sedan', 'i4', 'std', {});
 m('osprey_mid', 'Osprey', 'Palmetto', 'sedan', 'sedan', 'v6', 'std', {
   sz: 1.02,
@@ -711,15 +737,24 @@ m('pico_spider', 'Pico', 'Spider', 'sports', 'roadster', 'i4', 'fun', {
   vmax: 205,
   mass: 1000,
 });
-m('vireo_barchetta', 'Vireo', 'Barchetta', 'super', 'roadster', 'v10', 'sport', {
-  sx: 1.06,
-  engine: 12500,
-  vmax: 310,
-  drive: 'awd',
-  intakes: true,
-  grip: 3.0,
-  downforce: 1.2,
-});
+m(
+  'vireo_barchetta',
+  'Vireo',
+  'Barchetta',
+  'super',
+  'roadster',
+  'v10',
+  'sport',
+  {
+    sx: 1.06,
+    engine: 12500,
+    vmax: 310,
+    drive: 'awd',
+    intakes: true,
+    grip: 3.0,
+    downforce: 1.2,
+  },
+);
 // muscle
 m('muscle', 'Brava', 'Thunder 6.4', 'muscle', 'muscle', 'v8', 'sport', {});
 m('brava_stallion', 'Brava', 'Stallion', 'muscle', 'muscle', 'v8s', 'sport', {
@@ -784,7 +819,16 @@ m('aurelia_x', 'Aurelia', 'Xanthe', 'suv', 'suv', 'v8l', 'lux', {
   engine: 11500,
   vmax: 250,
 });
-m('ridgeback_scout', 'Ridgeback', 'Outrider', 'suv', 'offroad', 'v6', 'work', {});
+m(
+  'ridgeback_scout',
+  'Ridgeback',
+  'Outrider',
+  'suv',
+  'offroad',
+  'v6',
+  'work',
+  {},
+);
 m('ridgeback_dune', 'Ridgeback', 'Dune 2', 'suv', 'offroad', 'v8', 'fun', {
   sz: 0.9,
   convertible: true,
@@ -792,23 +836,44 @@ m('ridgeback_dune', 'Ridgeback', 'Dune 2', 'suv', 'offroad', 'v8', 'fun', {
   zD: -1.4,
 });
 // pickups
-m('ridgeback_mid', 'Ridgeback', '1500 Trail', 'pickup', 'pickup', 'v6', 'work', {
-  sz: 0.94,
-  sx: 0.96,
-  mass: 1900,
-});
+m(
+  'ridgeback_mid',
+  'Ridgeback',
+  '1500 Trail',
+  'pickup',
+  'pickup',
+  'v6',
+  'work',
+  {
+    sz: 0.94,
+    sx: 0.96,
+    mass: 1900,
+  },
+);
 m('pickup', 'Ridgeback', '2500 HD', 'pickup', 'pickup', 'dsl', 'work', {});
-m('ridgeback_3500', 'Ridgeback', '3500 Dually', 'pickup', 'pickup', 'dsl', 'work', {
-  sz: 1.08,
-  sx: 1.06,
-  sy: 1.04,
-  mass: 2900,
-  engine: 11500,
-  vmax: 165,
-});
+m(
+  'ridgeback_3500',
+  'Ridgeback',
+  '3500 Dually',
+  'pickup',
+  'pickup',
+  'dsl',
+  'work',
+  {
+    sz: 1.08,
+    sx: 1.06,
+    sy: 1.04,
+    mass: 2900,
+    engine: 11500,
+    vmax: 165,
+  },
+);
 // vans / buses / trucks
 m('van', 'Corvo', 'Cargo', 'van', 'van', 'dsl', 'work', {});
-m('corvo_shuttle', 'Corvo', 'Shuttle', 'van', 'van', 'dsl', 'work', { windows: true, sz: 1.05 });
+m('corvo_shuttle', 'Corvo', 'Shuttle', 'van', 'van', 'dsl', 'work', {
+  windows: true,
+  sz: 1.05,
+});
 m('corvo_minibus', 'Corvo', 'Metro 16', 'van', 'van', 'dsl', 'work', {
   windows: true,
   sz: 1.35,
@@ -831,10 +896,17 @@ m('atlas_step', 'Atlas', 'Step Van', 'truck', 'box', 'dsl', 'work', {
   noseY: 1.15,
   mass: 4000,
 });
-m('citybus', 'Southline Transit', 'Metro S12', 'bus', 'bus', 'dslH', 'work', { busLivery: true });
+m('citybus', 'Southline Transit', 'Metro S12', 'bus', 'bus', 'dslH', 'work', {
+  busLivery: true,
+});
 // service vehicles
-m('taxi', 'Marlin', 'Coastline Cab', 'taxi', 'sedan', 'i4', 'std', { taxi: true, vmax: 170 });
-m('taxi_xl', 'Cayo', 'Trail Cab XL', 'taxi', 'suv', 'v6', 'std', { taxi: true });
+m('taxi', 'Marlin', 'Coastline Cab', 'taxi', 'sedan', 'i4', 'std', {
+  taxi: true,
+  vmax: 170,
+});
+m('taxi_xl', 'Cayo', 'Trail Cab XL', 'taxi', 'suv', 'v6', 'std', {
+  taxi: true,
+});
 m('police', 'Marlin', 'Patrol PX', 'police', 'sedan', 'v8', 'std', {
   police: 'bar',
   engine: 8800,
@@ -916,7 +988,9 @@ for (const d of DEFS) {
   spec.vmax = (o.vmax ?? base.vmax) / 3.6;
   spec.cls = d.cls;
   spec.arch = d.arch;
-  spec.rimColor ??= [0xc9ced3, 0xd8dcdf, 0x9da2a6, 0x2b2e33][(d.key.length * 7) % 4];
+  spec.rimColor ??= [0xc9ced3, 0xd8dcdf, 0x9da2a6, 0x2b2e33][
+    (d.key.length * 7) % 4
+  ];
   spec.caliper ??= spec.coupe ? 0xd8261b : 0x333333;
   spec.spokes ??= [5, 6, 8, 10, 12][(d.key.charCodeAt(0) + d.key.length) % 5];
   spec.palette = PAL_SPECIAL[d.key] || P[d.pal] || P.std;
@@ -967,7 +1041,9 @@ for (const d of DEFS) {
   Object.assign(MODELS[d.key], {
     year,
     tier,
-    price: Math.round((9000 * Math.pow(2.6, tier - 1) * (0.85 + yh * 0.3)) / 100) * 100,
+    price:
+      Math.round((9000 * Math.pow(2.6, tier - 1) * (0.85 + yh * 0.3)) / 100) *
+      100,
   });
   (CLASSES[d.cls] ||= []).push(d.key);
 }
@@ -991,7 +1067,10 @@ export function rollVariant(key, rnd = Math.random) {
       ? { spokes: t.spokes, rimColor: t.rimColor }
       : rnd() < 0.5
         ? { spokes: t.spokes, rimColor: t.rimColor }
-        : { spokes: spokesOpts[(rnd() * 5) | 0], rimColor: rimOpts[(rnd() * rimOpts.length) | 0] };
+        : {
+            spokes: spokesOpts[(rnd() * 5) | 0],
+            rimColor: rimOpts[(rnd() * rimOpts.length) | 0],
+          };
   const twoTone = !t.heavy && !t.police && !t.taxi && rnd() < 0.15;
   return { color, kit, wheel, blackRoof: twoTone };
 }
@@ -1045,8 +1124,9 @@ const hexJitter = (c, r, amt) => {
   return (R << 16) | (G << 8) | B;
 };
 const EXTRA_COLORS = [
-  0x6b4f3a, 0x8a9a5b, 0xc2b280, 0x4b5320, 0x9e1b32, 0xd4c4a8, 0x36454f, 0x7b3f00, 0xb87333,
-  0x2e5894, 0xf4f0e6, 0x5d3954, 0x00704a, 0xc0c0c0, 0x7f7f7f,
+  0x6b4f3a, 0x8a9a5b, 0xc2b280, 0x4b5320, 0x9e1b32, 0xd4c4a8, 0x36454f,
+  0x7b3f00, 0xb87333, 0x2e5894, 0xf4f0e6, 0x5d3954, 0x00704a, 0xc0c0c0,
+  0x7f7f7f,
 ];
 const STYLE_TAGS = {
   super: ['sport', 'lux'],
@@ -1063,8 +1143,8 @@ const STYLE_TAGS = {
   sedan: ['std', 'lux', 'cheap'],
 };
 const RIMS = [
-  0xc9ced3, 0xd8dcdf, 0x9da2a6, 0x2b2e33, 0x16181b, 0xb08d57, 0x5c6066, 0xe8e8e8, 0x8a1c1c,
-  0x1f3f7a,
+  0xc9ced3, 0xd8dcdf, 0x9da2a6, 0x2b2e33, 0x16181b, 0xb08d57, 0x5c6066,
+  0xe8e8e8, 0x8a1c1c, 0x1f3f7a,
 ];
 export function rollLook(key, seed, env = {}) {
   const t = CAR_TYPES[key] || CAR_TYPES.sedan,
@@ -1072,7 +1152,14 @@ export function rollLook(key, seed, env = {}) {
   seed = seed >>> 0;
   const r = rng(hashSeed(key, seed));
   const income = env.income ?? incomeFor(env.zone);
-  const fleet = !!(t.police || t.taxi || t.heavy || t.busLivery || t.ambulance || t.fire);
+  const fleet = !!(
+    t.police ||
+    t.taxi ||
+    t.heavy ||
+    t.busLivery ||
+    t.ambulance ||
+    t.fire
+  );
   const tier = mi.tier || 2;
   // age 0 new .. 1 tired beater: poorer areas and cheaper models skew older, fleets are maintained
   const ageBias = 0.62 - income * 0.5 - (tier - 2) * 0.08 + (fleet ? -0.2 : 0);
@@ -1115,7 +1202,9 @@ export function rollLook(key, seed, env = {}) {
         t.offroad ? ['offroad'] : [],
       );
   const styles = WHEEL_STYLES.filter(
-    (s) => s.tags.some((g) => tags.includes(g)) && (t.heavy ? true : s.id !== 'truck8'),
+    (s) =>
+      s.tags.some((g) => tags.includes(g)) &&
+      (t.heavy ? true : s.id !== 'truck8'),
   ).map((s) => s.id);
   const wheel = {
     style: fleet
@@ -1125,7 +1214,11 @@ export function rollLook(key, seed, env = {}) {
           ? 'steel'
           : 'hubcap'
       : styles[r.int(styles.length)] || 'star5',
-    rimColor: fleet ? (t.rimColor ?? 0x9da2a6) : r() < 0.45 ? t.rimColor : RIMS[r.int(RIMS.length)],
+    rimColor: fleet
+      ? (t.rimColor ?? 0x9da2a6)
+      : r() < 0.45
+        ? t.rimColor
+        : RIMS[r.int(RIMS.length)],
     finish: r() < (tier >= 3 ? 0.25 : 0.06) ? 'chrome' : 'alloy',
   };
   const ride = fleet
@@ -1135,7 +1228,9 @@ export function rollLook(key, seed, env = {}) {
           ? r() < 0.25
             ? 0.03 + r() * 0.05
             : 0
-          : (r() < 0.18 && tier >= 2 ? -(0.015 + r() * 0.035) : (r() - 0.5) * 0.02) +
+          : (r() < 0.18 && tier >= 2
+              ? -(0.015 + r() * 0.035)
+              : (r() - 0.5) * 0.02) +
             age * 0.015 * r.sign()) * 1000,
       ) / 1000;
   const tint = fleet
@@ -1152,28 +1247,49 @@ export function rollLook(key, seed, env = {}) {
       (env.rural ? 'mud' : r.pick(['dust', 'dust', 'sand', 'mud', 'clay']));
   const wear = {
     dirt:
-      Math.round(Math.min(1, 0.03 + r() * 0.12 + age * age * 0.5 + (env.rural ? 0.2 : 0)) * 100) /
-      100,
+      Math.round(
+        Math.min(
+          1,
+          0.03 + r() * 0.12 + age * age * 0.5 + (env.rural ? 0.2 : 0),
+        ) * 100,
+      ) / 100,
     dirtColor, // most city cars are washed; only old ones carry real grime
     rust:
       age > 0.7
         ? Math.round(
-            Math.min(1, (age - 0.7) * 1.6 * (0.3 + r() * 0.7) + (env.salt ? 0.12 : 0)) * 100,
+            Math.min(
+              1,
+              (age - 0.7) * 1.6 * (0.3 + r() * 0.7) + (env.salt ? 0.12 : 0),
+            ) * 100,
           ) / 100
         : 0,
-    fade: age > 0.45 ? Math.round(Math.min(0.8, (age - 0.45) * 1.4 * r()) * 100) / 100 : 0,
+    fade:
+      age > 0.45
+        ? Math.round(Math.min(0.8, (age - 0.45) * 1.4 * r()) * 100) / 100
+        : 0,
     age: Math.round(age * 100) / 100,
     seed: seed % 997,
     patch:
       !fleet && age > 0.68 && r() < 0.4
         ? {
-            panel: r.pick(['hood', 'trunk', 'doorFL', 'doorFR', 'fenderFL', 'fenderFR']),
+            panel: r.pick([
+              'hood',
+              'trunk',
+              'doorFL',
+              'doorFR',
+              'fenderFL',
+              'fenderFR',
+            ]),
             color: r() < 0.4 ? 0x6f7276 : pal[r.int(pal.length)],
           }
         : null,
   };
   const dents = [];
-  for (let n = Math.floor(age * 3.4 * r() + (r() < 0.12 ? 1 : 0)), i = 0; i < n; i++) {
+  for (
+    let n = Math.floor(age * 3.4 * r() + (r() < 0.12 ? 1 : 0)), i = 0;
+    i < n;
+    i++
+  ) {
     const side = r.sign(),
       z = (r() - 0.5) * t.L * 0.85,
       onEnd = r() < 0.35;
@@ -1189,7 +1305,9 @@ export function rollLook(key, seed, env = {}) {
   if (wheel.style === 'hubcap')
     for (let i = 0; i < 4; i++) if (r() < age * 0.3) missing.push('hubcap' + i);
   const stickers = [];
-  const nSt = fleet ? 0 : Math.min(5, Math.floor(r() * (1.2 + (1 - income) * 2.4 + age * 1.4)));
+  const nSt = fleet
+    ? 0
+    : Math.min(5, Math.floor(r() * (1.2 + (1 - income) * 2.4 + age * 1.4)));
   for (let i = 0; i < nSt; i++)
     stickers.push({
       id: r.int(STICKER_COUNT),
@@ -1220,7 +1338,8 @@ export function rollLook(key, seed, env = {}) {
       if (!A0 || !A0.fits(t) || !(r() < want[id])) continue;
       if (A0.needs && !accessories.some((a) => a.id === A0.needs))
         accessories.push({ id: A0.needs });
-      if (!accessories.some((a) => a.id === id)) accessories.push({ id, c: r.int(6) });
+      if (!accessories.some((a) => a.id === id))
+        accessories.push({ id, c: r.int(6) });
     }
   }
   const trim =
@@ -1233,22 +1352,30 @@ export function rollLook(key, seed, env = {}) {
     !fleet && r() < 0.35
       ? r.pick(['freshener', 'beads', 'dice', 'rosary', 'tassel', 'charm'])
       : null;
-  const year = Math.max(1960, (mi.year || 2015) - (age > 0.5 ? r.int(8) : r.int(3)));
+  const year = Math.max(
+    1960,
+    (mi.year || 2015) - (age > 0.5 ? r.int(8) : r.int(3)),
+  );
   const plate = {
     text: plateText(hashSeed(seed, key)),
+    // Nov 22 (user: Florida plates on every car): mostly the standard white / green Florida plate; the specialty
+    // plates are rare, a temporary tag only on a near-new car, commercial on work trucks and fleet vans, the
+    // government OFFICIAL plate on marked patrol cars, ambulances and fire trucks
     style:
-      t.heavy || (t.van && fleet) || t.box
-        ? 4
-        : year < 1985
-          ? 6
-          : age < 0.08 && r() < 0.25
-            ? 5
-            : r.weighted([
-                [0, 10],
-                [1, env.salt || env.zone === 'beach' ? 3 : 1.2],
-                [2, env.rural ? 3 : 1],
-                [3, env.salt ? 4 : 1],
-              ]),
+      t.police && t.police !== 'hidden'
+        ? 7
+        : t.heavy || (t.van && fleet) || t.box
+          ? 4
+          : year < 1985
+            ? 6
+            : age < 0.08 && r() < 0.12
+              ? 5
+              : r.weighted([
+                  [0, 30],
+                  [1, env.salt || env.zone === 'beach' ? 1.2 : 0.5],
+                  [2, env.rural ? 1.2 : 0.4],
+                  [3, env.salt ? 1.2 : 0.4],
+                ]),
   };
   const look = {
     key,
@@ -1306,7 +1433,8 @@ export function lookSignature(L) {
 }
 // the same, without the plate number: what a player could tell apart at a glance
 export function visualSignature(L) {
-  const q = (c) => ((c >> 19) & 31) + ',' + ((c >> 11) & 31) + ',' + ((c >> 3) & 31); // 5-bit per channel color bucket
+  const q = (c) =>
+    ((c >> 19) & 31) + ',' + ((c >> 11) & 31) + ',' + ((c >> 3) & 31); // 5-bit per channel color bucket
   return [
     L.key,
     q(L.color),
@@ -1355,10 +1483,22 @@ export function legacyLook(key, color, opts = {}) {
     twoTone: opts.blackRoof ? { roof: 0x141518 } : null,
     kit: opts.kit || t.kit || 'base',
     trim: 'clothBlack',
-    wheel: { style, rimColor: opts.wheel?.rimColor ?? t.rimColor, finish: 'alloy' },
+    wheel: {
+      style,
+      rimColor: opts.wheel?.rimColor ?? t.rimColor,
+      finish: 'alloy',
+    },
     ride: 0,
     tint: 1,
-    wear: { dirt: 0.06, dirtColor: 'dust', rust: 0, fade: 0, age: 0, seed: 0, patch: null },
+    wear: {
+      dirt: 0.06,
+      dirtColor: 'dust',
+      rust: 0,
+      fade: 0,
+      age: 0,
+      seed: 0,
+      patch: null,
+    },
     dents: [],
     missing: [],
     stickers: [],

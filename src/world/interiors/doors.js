@@ -1,5 +1,8 @@
 // Doors: frames, leaves and their behavior. Hinged (single / double), automatic sliding, double-acting swing, strip curtain, cased opening.
-// A door never pushes or traps anyone: leaves are visual while moving, and a blocking collider exists only while the door is shut AND locked.
+// A door never pushes or traps anyone: it swings away from whoever arrives, and its leaf only gets out of the way.
+// Every leaf is solid where it is (user, Nov 22: "just because the door opens doesn't mean I should be able to walk
+// through it"): a thin collider follows the leaf shut, opening and open; only while it swings shut again is it
+// visual (it would sweep through someone stepping away). A locked shut door also blocks with the frame collider.
 // ctx.dyn(x, y, z, ry, (G) => {...}) builds a separately animated part and returns its Group.
 import { clamp } from './kit/util.js';
 
@@ -25,7 +28,15 @@ function leafGlass(G, M, w, h, o) {
   G.boxB(fr, w / 2, h - st, 0, w, st, t);
   G.boxB(fr, w / 2, 0, 0, w, 0.2, t);
   if (o.midRail) G.boxB(fr, w / 2, 1.0, 0, w, 0.06, t);
-  G.box(M.glass({ opacity: 0.14 }), w / 2, (h + 0.2 - st) / 2, 0, w - 2 * st, h - st - 0.2, 0.012);
+  G.box(
+    M.glass({ opacity: 0.14 }),
+    w / 2,
+    (h + 0.2 - st) / 2,
+    0,
+    w - 2 * st,
+    h - st - 0.2,
+    0.012,
+  );
   const bar = M.flat('#d4d6d8', { rough: 0.25, metal: 0.9 });
   if (o.slide) return;
   for (const s of [-1, 1]) {
@@ -36,7 +47,9 @@ function leafGlass(G, M, w, h, o) {
   for (const y of [0.25, h - 0.3]) G.box(fr, 0.01, y, 0, 0.03, 0.12, t + 0.03);
 }
 function leafSlab(G, M, w, h, o) {
-  const face = o.surf ? M.surf(o.surf[0], o.surf[1]) : M.flat(o.c || '#d9d4c8', { rough: 0.55 }),
+  const face = o.surf
+      ? M.surf(o.surf[0], o.surf[1])
+      : M.flat(o.c || '#d9d4c8', { rough: 0.55 }),
     t = 0.045,
     mt = M.flat('#b8babc', { rough: 0.3, metal: 0.85 });
   G.boxB(face, w / 2, 0.01, 0, w, h - 0.01, t);
@@ -62,13 +75,18 @@ function leafSlab(G, M, w, h, o) {
     );
   }
   if (o.push) {
-    for (const s of [-1, 1]) G.box(mt, w - 0.14, 1.12, s * (t / 2 + 0.002), 0.1, 0.38, 0.004);
+    for (const s of [-1, 1])
+      G.box(mt, w - 0.14, 1.12, s * (t / 2 + 0.002), 0.1, 0.38, 0.004);
   } else
     for (const s of [-1, 1]) {
-      G.cyl(mt, w - 0.07, 1.0, s * (t / 2 + 0.012), 0.028, 0.02, { rx: Math.PI / 2, seg: 10 });
+      G.cyl(mt, w - 0.07, 1.0, s * (t / 2 + 0.012), 0.028, 0.02, {
+        rx: Math.PI / 2,
+        seg: 10,
+      });
       G.box(mt, w - 0.12, 1.0, s * (t / 2 + 0.04), 0.12, 0.018, 0.018);
     }
-  for (const y of [0.22, h / 2, h - 0.24]) G.box(mt, 0.0, y, 0, 0.02, 0.1, t + 0.02);
+  for (const y of [0.22, h / 2, h - 0.24])
+    G.box(mt, 0.0, y, 0, 0.02, 0.1, t + 0.02);
   if (o.sign && o.signCell)
     for (const s of [-1, 1])
       G.plane(o.signMat, w / 2, 1.62, s * (t / 2 + 0.003), 0.3, 0.085, {
@@ -100,8 +118,13 @@ export function buildDoors(ctx) {
     const ry = s.axis === 'x' ? Math.PI / 2 : 0,
       x = d.x,
       z = d.z; // door frame's local +z = wall normal toward the positive side
-    const frameC = d.frame || (d.kind === 'cooler' ? '#b9bcc0' : profile.doorFrame || profile.trim),
-      fm = M.flat(frameC, { rough: 0.5, metal: d.kind === 'cooler' ? 0.7 : 0.1 });
+    const frameC =
+        d.frame ||
+        (d.kind === 'cooler' ? '#b9bcc0' : profile.doorFrame || profile.trim),
+      fm = M.flat(frameC, {
+        rough: 0.5,
+        metal: d.kind === 'cooler' ? 0.7 : 0.1,
+      });
     const obj = {
       def: d,
       kind: d.kind,
@@ -120,7 +143,8 @@ export function buildDoors(ctx) {
       leaves: [],
       col: null,
       auto: d.kind !== 'pass',
-      sense: d.kind === 'auto' ? 2.2 : 1.25,
+      // (1.6 m: a solid leaf is open before a running player reaches it)
+      sense: d.kind === 'auto' ? 2.2 : 1.6,
       dir: 1,
       held: 0,
     };
@@ -176,7 +200,9 @@ export function buildDoors(ctx) {
     const signKind =
       d.sign === false
         ? null
-        : d.sign || DOOR_SIGNS[plan.get(d.b)?.kind] || DOOR_SIGNS[plan.get(d.a)?.kind];
+        : d.sign ||
+          DOOR_SIGNS[plan.get(d.b)?.kind] ||
+          DOOR_SIGNS[plan.get(d.a)?.kind];
     const lo = {
       c: d.c || profile.doorC,
       surf: d.surf,
@@ -186,7 +212,9 @@ export function buildDoors(ctx) {
     };
     if (signKind && ctx.prints) {
       lo.sign = signKind;
-      lo.signCell = ctx.prints.plaque(typeof signKind === 'string' ? signKind : 'PRIVATE');
+      lo.signCell = ctx.prints.plaque(
+        typeof signKind === 'string' ? signKind : 'PRIVATE',
+      );
       lo.signMat = ctx.prints.mat;
     }
     const mk = (hx, sign, lw, build) => {
@@ -198,6 +226,8 @@ export function buildDoors(ctx) {
         (LG) => build(LG, lw),
       );
       g.userData.sign = sign;
+      g.userData.lw = lw;
+      g.userData.lh = h;
       g.userData.ry0 = g.rotation.y;
       g.userData.p0 = g.position.clone();
       obj.leaves.push(g);
@@ -224,8 +254,12 @@ export function buildDoors(ctx) {
       );
       obj.mirror = true;
     } else if (d.kind === 'auto') {
-      mk(-w / 2, 1, w / 2, (LG, lw) => leafGlass(LG, M, lw, h, { frame: frameC, slide: true }));
-      mk(w / 2, -1, w / 2, (LG, lw) => leafGlass(LG, M, lw, h, { frame: frameC, slide: true }));
+      mk(-w / 2, 1, w / 2, (LG, lw) =>
+        leafGlass(LG, M, lw, h, { frame: frameC, slide: true }),
+      );
+      mk(w / 2, -1, w / 2, (LG, lw) =>
+        leafGlass(LG, M, lw, h, { frame: frameC, slide: true }),
+      );
       obj.slide = true;
       G.at(
         x,
@@ -233,14 +267,34 @@ export function buildDoors(ctx) {
         ry,
         () => {
           G.boxB(fm, 0, h + 0.07, 0, w * 2 + 0.2, 0.16, t + 0.1);
-          G.box(M.flat('#101114', { rough: 0.3 }), 0, h + 0.03, t / 2 + 0.07, 0.12, 0.04, 0.05);
-          G.box(M.flat('#101114', { rough: 0.3 }), 0, h + 0.03, -t / 2 - 0.07, 0.12, 0.04, 0.05);
+          G.box(
+            M.flat('#101114', { rough: 0.3 }),
+            0,
+            h + 0.03,
+            t / 2 + 0.07,
+            0.12,
+            0.04,
+            0.05,
+          );
+          G.box(
+            M.flat('#101114', { rough: 0.3 }),
+            0,
+            h + 0.03,
+            -t / 2 - 0.07,
+            0.12,
+            0.04,
+            0.05,
+          );
         },
         y0,
       );
     } else if (d.kind === 'curtain') {
       obj.auto = false;
-      const pvc = M.glass({ opacity: 0.32, tint: d.tint || '#d8e6d0', rough: 0.3 });
+      const pvc = M.glass({
+        opacity: 0.32,
+        tint: d.tint || '#d8e6d0',
+        rough: 0.3,
+      });
       G.at(
         x,
         z,
@@ -249,7 +303,9 @@ export function buildDoors(ctx) {
           for (let i = 0; i < Math.ceil(w / 0.16); i++)
             G.box(
               pvc,
-              -w / 2 + 0.08 + (i * (w - 0.16)) / Math.max(1, Math.ceil(w / 0.16) - 1),
+              -w / 2 +
+                0.08 +
+                (i * (w - 0.16)) / Math.max(1, Math.ceil(w / 0.16) - 1),
               h / 2,
               (i & 1) * 0.012,
               0.19,
@@ -261,15 +317,44 @@ export function buildDoors(ctx) {
         y0,
       );
     } else obj.auto = false;
-    if (obj.leaves.length && !(d.glass || d.kind === 'double' || d.kind === 'auto')) {
+    if (
+      obj.leaves.length &&
+      !(d.glass || d.kind === 'double' || d.kind === 'auto')
+    ) {
       obj.occ = ctx.occ.length;
-      if (s.axis === 'x') ctx.occ.push(x - 0.03, y0, z - w / 2, x + 0.03, y0 + h, z + w / 2);
+      if (s.axis === 'x')
+        ctx.occ.push(x - 0.03, y0, z - w / 2, x + 0.03, y0 + h, z + w / 2);
       else ctx.occ.push(x - w / 2, y0, z - 0.03, x + w / 2, y0 + h, z + 0.03);
     }
     obj.half = s.axis === 'x' ? [0.07, h / 2, w / 2] : [w / 2, h / 2, 0.07];
     out.push(obj);
   }
   return out;
+}
+
+// A door leaf's collider (a thin box over the leaf, on the store's body) moved to where the leaf is now. The leaf's
+// group is in store-local coordinates, its hinge at its origin, the leaf along +x (lw wide), y up, thickness along z.
+export function poseLeafCollider(g) {
+  const c = g.userData.col;
+  if (!c) return;
+  const ry = g.rotation.y;
+  const hw = g.userData.lw / 2;
+  const hh = g.userData.lh / 2;
+  try {
+    c.setTranslationWrtParent({
+      x: g.position.x + Math.cos(ry) * hw,
+      y: g.position.y + hh,
+      z: g.position.z - Math.sin(ry) * hw,
+    });
+    c.setRotationWrtParent({
+      x: 0,
+      y: Math.sin(ry / 2),
+      z: 0,
+      w: Math.cos(ry / 2),
+    });
+  } catch (e) {
+    /* the body is gone */
+  }
 }
 
 // actors: [{ x, z, level }] in store-local coordinates (player and NPCs near the store). canPass(door, actor) decides locks.
@@ -301,8 +386,27 @@ export function updateDoors(doors, dt, actors, store) {
           const k = g.userData.sign * e * (d.w / 2 - 0.04);
           g.position.x = g.userData.p0.x - (Math.abs(d.ry) > 0.1 ? 0 : k);
           g.position.z = g.userData.p0.z + (Math.abs(d.ry) > 0.1 ? k : 0);
-        } else g.rotation.y = g.userData.ry0 + g.userData.sign * d.dir * e * 1.5;
+        } else
+          g.rotation.y = g.userData.ry0 + g.userData.sign * d.dir * e * 1.5;
         g.updateMatrix();
+      }
+    }
+    // the leaf colliders: where the leaves are, off while closing
+    const solid = !(d.open > 0.001 && d.open < 0.999 && want < d.open);
+    for (const g of d.leaves) {
+      const c = g.userData.col;
+      if (!c) continue;
+      if (g.userData.solid !== solid) {
+        g.userData.solid = solid;
+        try {
+          c.setEnabled(solid);
+        } catch (e) {
+          /* */
+        }
+      }
+      if (solid && g.userData.colShown !== d.shown) {
+        g.userData.colShown = d.shown;
+        poseLeafCollider(g);
       }
     }
     const block = d.locked && d.open < 0.01;

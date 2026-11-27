@@ -22,7 +22,8 @@ import {
 export const order = 5;
 // ground pass: the yard sheet uses the terrain's Keys-yard ground (user's sand / grassy-sand scans, hex-tiled) so it matches the
 // lots around it; ?ground2=0 keeps the old shell-floor texture
-const GROUND2 = typeof location === 'undefined' || !/[?&]ground2=0\b/.test(location.search);
+const GROUND2 =
+  typeof location === 'undefined' || !/[?&]ground2=0\b/.test(location.search);
 let yardMat = null;
 
 export function build(ctx) {
@@ -38,12 +39,19 @@ export function build(ctx) {
   // really meets the lot (opts.waterAt), elsewhere the yard runs on and sinks under the beach sand along a wobbly line
   if (R4) {
     measureSite(ctx.opts.waterAt);
-    ctx.r4site = { oz: P4.oz, wallZ: P4.wallZ, canal: P4.canal.on, ...(P4.measured || {}) };
+    ctx.r4site = {
+      oz: P4.oz,
+      wallZ: P4.wallZ,
+      canal: P4.canal.on,
+      ...(P4.measured || {}),
+    };
     ctx.r7water = (sx, sz) => !P4.canal.fake && inCanal(sx, sz, -0.05);
   }
   const waterAt = ctx.opts.waterAt,
-    wallN = !R4 && (!waterAt || [-20, -10, 0, 8].some((x) => waterAt(x, L.z0 - 2))),
-    wallE = !R4 && (!waterAt || [-10, 0, 10, 20].some((z) => waterAt(L.x1 + 2, z)));
+    wallN =
+      !R4 && (!waterAt || [-20, -10, 0, 8].some((x) => waterAt(x, L.z0 - 2))),
+    wallE =
+      !R4 && (!waterAt || [-10, 0, 10, 20].some((z) => waterAt(L.x1 + 2, z)));
   const OPEN_N = !wallN,
     OPEN_E = !wallE;
   ctx.siteWalls = { N: wallN, E: wallE }; // 50_plants keeps its seawall-edge vines / sea oats only where a seawall stands
@@ -76,7 +84,8 @@ export function build(ctx) {
     const nx = Math.ceil(x1 - x0) + 2,
       nz = Math.ceil(z1 - z0) + 2,
       a = new Float32Array(nx * nz);
-    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) a[j * nx + i] = rdF(x0 + i, z0 + j);
+    for (let j = 0; j < nz; j++)
+      for (let i = 0; i < nx; i++) a[j * nx + i] = rdF(x0 + i, z0 + j);
     return { nx, nz, a };
   })();
   const roadD = (x, z) => {
@@ -100,7 +109,10 @@ export function build(ctx) {
         [bx, bz] = pts[i + 1],
         dx = bx - ax,
         dz = bz - az,
-        t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
+        t = Math.max(
+          0,
+          Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)),
+        );
       best = Math.min(best, Math.hypot(x - ax - dx * t, z - az - dz * t));
     }
     return best;
@@ -121,7 +133,8 @@ export function build(ctx) {
     const pa = g.attributes.position,
       cols = new Float32Array(pa.count * 3),
       n2 = (x, z) =>
-        Math.sin(x * 0.37 + Math.sin(z * 0.23) * 2) * Math.cos(z * 0.31 + Math.sin(x * 0.19) * 2);
+        Math.sin(x * 0.37 + Math.sin(z * 0.23) * 2) *
+        Math.cos(z * 0.31 + Math.sin(x * 0.19) * 2);
     const PX = DRIVE_PUDDLE.x,
       PZ = DRIVE_PUDDLE.z;
     // the sheet's height at a plan point (also ctx.yardY: decals, puddles and props of part 55 follow the same surface)
@@ -131,7 +144,10 @@ export function build(ctx) {
       if (!R4) return x > -8.6 && x < 8 && z > -6.4 && z < 8 ? 1 : 0;
       const [sx, sz] = toS(x, z);
       const inP = (Pv) =>
-        sx > Pv.x0 - 0.6 && sx < Pv.x1 + 0.6 && sz > Pv.z0 - 0.6 && sz < Pv.z1 + 0.6;
+        sx > Pv.x0 - 0.6 &&
+        sx < Pv.x1 + 0.6 &&
+        sz > Pv.z0 - 0.6 &&
+        sz < Pv.z1 + 0.6;
       if (R8) {
         const [hx, hz] = HtoB(...StoH(sx, sz));
         return houseBlock(sx, sz, 0.8) || inRect(P4.pad, hx, hz, 0.6) ? 1 : 0;
@@ -170,16 +186,26 @@ export function build(ctx) {
           ),
         ); // flat around the house, its stairs, pads and pots
       const dEdge =
-          Math.min(x - x0, z1 - z, OPEN_E ? x1 - x : 99, OPEN_N ? z - z0 : 99, edgeS(x, z)) -
+          Math.min(
+            x - x0,
+            z1 - z,
+            OPEN_E ? x1 - x : 99,
+            OPEN_N ? z - z0 : 99,
+            edgeS(x, z),
+          ) -
           0.4 -
           (n2(x * 0.11, z * 0.13) * 0.5 + 0.5) * 4 -
           (n2(x * 0.5, z * 0.45) * 0.5 + 0.5) * 1.5,
         keep = Math.min(1, Math.max(0, dEdge / 2));
       const rd = roadD(x, z),
-        road = Math.min(1, Math.max(0, R8 ? (2.5 - rd) / 5.0 : (1.1 - rd) / 1.4)),
+        road = Math.min(
+          1,
+          Math.max(0, R8 ? (2.5 - rd) / 5.0 : (1.1 - rd) / 1.4),
+        ),
         sink = Math.max(1 - keep, road); // r8: the raised lot ramps over ~5 m to the asphalt
       const swell =
-        (n2(x * 0.09 + 1.3, z * 0.08 - 0.7) * 0.13 + n2(x * 0.21 - 2.1, z * 0.17 + 0.4) * 0.06) *
+        (n2(x * 0.09 + 1.3, z * 0.08 - 0.7) * 0.13 +
+          n2(x * 0.21 - 2.1, z * 0.17 + 0.4) * 0.06) *
         near *
         (1 - drive * 0.7); // gentle relief, flat at the house and along the drive
       const bowl = -0.09 * Math.exp(-((x - PX) ** 2 + (z - PZ) ** 2) / 5.5); // the drive-end low spot (puddle)
@@ -189,7 +215,10 @@ export function build(ctx) {
         (1 - drive * 0.5);
       // never under the terrain inside the yard: where a swell dips below the terrain surface the terrain's own triangles poked
       // through as straight-edged patches (user review shot_27); the low spots bottom out 2 cm over it instead
-      const y = Math.max((fine + swell + bowl) * (1 - under * 0.8), gA(x, z) + 0.02);
+      const y = Math.max(
+        (fine + swell + bowl) * (1 - under * 0.8),
+        gA(x, z) + 0.02,
+      );
       const yT = R4 ? terraceY(...toS(x, z)) : 0;
       return y + yT + (Math.min(0, gA(x, z)) - 0.3 - y - yT) * Math.sqrt(sink);
     }; // steep dive at the edges: one crossing line with the terrain, no coplanar band   // at the asphalt and the open edges: under the terrain surface
@@ -207,11 +236,14 @@ export function build(ctx) {
       // r2-art / r2-look calibration: the shell scan is warm (linear mean 0.29, 0.24, 0.18) and the material gain is 1.5, so these per-channel
       // multipliers land the floor at luminance ~0.46, saturation < 0.1 (crushed shell 0.42-0.52, near neutral), before the breakup below
       let c = [1.1, 1.32, 1.69]; // QA first-minutes #19: a notch less white (x0.92)
-      c = c.map((v) => v * (0.76 + 0.34 * n) * (0.86 + 0.24 * nC) * (1 - 0.28 * under));
+      c = c.map(
+        (v) => v * (0.76 + 0.34 * n) * (0.86 + 0.24 * nC) * (1 - 0.28 * under),
+      );
       // r7 (playtest item 6, mock-up 01): the drive reads as a clear compacted dirt-and-shell track: a crisper core, warmer and darker
       // than the pale shell around it, the ruts darker still
       const core = R4
-        ? Math.max(0, Math.min(1, (DRIVE.halfWidth + 0.25 - dd) / 0.9)) * (0.85 + 0.15 * nC)
+        ? Math.max(0, Math.min(1, (DRIVE.halfWidth + 0.25 - dd) / 0.9)) *
+          (0.85 + 0.15 * nC)
         : 0;
       if (core > 0) {
         const DIRT = R8 ? [0.8, 0.74, 0.64] : [0.9, 0.85, 0.76];
@@ -221,19 +253,36 @@ export function build(ctx) {
         Math.min(1, Math.max(0, nB - 0.55) * 2.6 * (1 - drive * 0.4)) +
         0.5 * Math.exp(-((x - PX) ** 2 + (z - PZ) ** 2) / 9) +
         drive * Math.max(0, nC - 0.45) * 1.4;
-      c = c.map((v, k) => v * (1 - 0.24 * Math.min(1, damp) * [1, 1.02, 1.06][k])); // damp hollows (soft: one continuous floor, not patches)
+      c = c.map(
+        (v, k) => v * (1 - 0.24 * Math.min(1, damp) * [1, 1.02, 1.06][k]),
+      ); // damp hollows (soft: one continuous floor, not patches)
       const grass = R4
         ? Math.min(
             1,
-            edge * 0.85 + 0.3 + 0.9 * Math.max(0, n - 0.1) + 0.45 * Math.max(0, nC - 0.5),
+            edge * 0.85 +
+              0.3 +
+              0.9 * Math.max(0, n - 0.1) +
+              0.45 * Math.max(0, nC - 0.5),
           ) *
           (1 - core) *
           (1 - 0.7 * under) // r7: patchy grass right up to the drive edges (01), the drive itself bare
         : Math.min(
             1,
-            edge * 0.85 + (1 - drive) * 0.7 * Math.max(0, n - 0.3) + 0.45 * Math.max(0, nC - 0.5),
+            edge * 0.85 +
+              (1 - drive) * 0.7 * Math.max(0, n - 0.3) +
+              0.45 * Math.max(0, nC - 0.5),
           ); // r7: patchy grass right up to the drive edges (01)
-      c = [c[0] * (1 - 0.42 * grass), c[1] * (1 - 0.28 * grass), c[2] * (1 - 0.5 * grass)]; // matted gray-green grass
+      c = [
+        c[0] * (1 - 0.42 * grass),
+        c[1] * (1 - 0.28 * grass),
+        c[2] * (1 - 0.5 * grass),
+      ]; // matted gray-green grass
+      if (R8) {
+        // front-door view (Nov 19, front_door_south_view_TARGET): warm tan compacted dirt and olive matted grass, not white shell
+        const g = Math.min(1, grass);
+        const tint = [0.98 - 0.14 * g, 0.86 + 0.02 * g, 0.74 - 0.36 * g];
+        c = c.map((v, k) => v * tint[k]);
+      }
       {
         const dm = segD(x, z, DRIVE.main),
           rut = Math.exp(-((dm - 0.85) ** 2) / 0.05);
@@ -260,9 +309,13 @@ export function build(ctx) {
           lawn = R8
             ? (() => {
                 const [hx, hz] = StoH(sx, sz);
-                return Math.max(0, Math.min(1, (-11.2 - hz) / 3)) * (hx < P4.canal.x0 ? 1 : 0);
+                return (
+                  Math.max(0, Math.min(1, (-11.2 - hz) / 3)) *
+                  (hx < P4.canal.x0 ? 1 : 0)
+                );
               })()
-            : Math.max(0, Math.min(1, (-11.5 - sz) / 4)) * (1 - 0.25 * Math.max(0, nB - 0.6)),
+            : Math.max(0, Math.min(1, (-11.5 - sz) / 4)) *
+              (1 - 0.25 * Math.max(0, nB - 0.6)),
           lt = Math.min(1, lawn * (0.9 + 0.2 * nC));
         const LAWN = [0.42 + 0.12 * n, 0.62 + 0.14 * nC, 0.2 + 0.06 * n]; // thick green St. Augustine lawn, a little patchy
         for (let k = 0; k < 3; k++) c[k] = c[k] + (LAWN[k] - c[k]) * lt;
@@ -340,7 +393,10 @@ export function build(ctx) {
             cz = (hz[a] + hz[b] + hz[d]) / 3,
             mn = Math.min(hx[a], hx[b], hx[d]),
             mx = Math.max(hx[a], hx[b], hx[d]);
-          if (inCanalH(cx, cz, -0.05) || (mn < Cn.x0 - 0.02 && mx > Cn.x1 + 0.02 && cz < Cn.z1))
+          if (
+            inCanalH(cx, cz, -0.05) ||
+            (mn < Cn.x0 - 0.02 && mx > Cn.x1 + 0.02 && cz < Cn.z1)
+          )
             continue;
           k2.push(a, b, d);
         } /* no sheet across the canal (its far bank is sheeted too) */
@@ -403,9 +459,13 @@ export function build(ctx) {
     // keys pass (lead review, Nov 17): the mock-up yard is PALE crushed shell and limestone dust, not the terrain's tan sand; the
     // shell scan carries it, vertex colors add gray-green matted grass, damp dark patches and the ruts. ?keysyard=terrain = old look
     const TERRAIN_YARD =
-      GROUND2 && typeof location !== 'undefined' && /[?&]keysyard=terrain\b/.test(location.search);
+      GROUND2 &&
+      typeof location !== 'undefined' &&
+      /[?&]keysyard=terrain\b/.test(location.search);
     B.geo(
-      TERRAIN_YARD ? (yardMat ||= makeGroundMaterial(globalThis.game?.renderer || null)) : SHELL,
+      TERRAIN_YARD
+        ? (yardMat ||= makeGroundMaterial(globalThis.game?.renderer || null))
+        : SHELL,
       g,
       null,
       { keepColor: true, uvMul: [(x1 - x0) / 3.2, (z1 - z0) / 3.2], wear: 0.5 },
@@ -425,16 +485,20 @@ export function build(ctx) {
         for (let i2 = 0; i2 <= nZ; i2++) {
           const x = hx0 + ((hx1 - hx0) * j) / nX,
             z = hz0 + ((hz1 - hz0) * i2) / nZ;
-          hs[j * (nZ + 1) + i2] = yardY(x, z) - (roadD(x, z) < 0.3 || x < x0 + 6 ? 0.06 : 0);
+          hs[j * (nZ + 1) + i2] =
+            yardY(x, z) - (roadD(x, z) < 0.3 || x < x0 + 6 ? 0.06 : 0);
           // r7 (playtest item 8, Nico floated over the dock): beyond the bulkhead the collider drops to the sea bed (it stayed at the
           // lawn height over the water, ~0.4 m above the dock boards, where the drawn sheet had been clipped at the wall)
           if (R8) {
             const [hx, hz] = StoH(...toS(x, z));
-            if (hz < P4.wallZ + 0.05 || inCanalH(hx, hz, -0.05)) hs[j * (nZ + 1) + i2] = sea - 3.0;
+            if (hz < P4.wallZ + 0.05 || inCanalH(hx, hz, -0.05))
+              hs[j * (nZ + 1) + i2] = sea - 3.0;
           } else if (R4) {
             const [sx, sz] = toS(x, z);
             if (
-              (sz < P4.wallZ + 0.05 && sx > P4.wallX0 - 0.5 && sx < P4.wallX1 + 0.5) ||
+              (sz < P4.wallZ + 0.05 &&
+                sx > P4.wallX0 - 0.5 &&
+                sx < P4.wallX1 + 0.5) ||
               (ctx.r7water && ctx.r7water(sx, sz))
             )
               hs[j * (nZ + 1) + i2] = sea - 3.0;
@@ -452,15 +516,28 @@ export function build(ctx) {
         surface: 'gravel',
         enabled: true,
       });
-      col.box((hx0 + hx1) / 2, R4 ? sea - 4.6 : -1.6, (hz0 + hz1) / 2, hx1 - hx0, 2.6, hz1 - hz0, {
-        tag: 'ground',
-        surface: 'gravel',
-      });
+      col.box(
+        (hx0 + hx1) / 2,
+        R4 ? sea - 4.6 : -1.6,
+        (hz0 + hz1) / 2,
+        hx1 - hx0,
+        2.6,
+        hz1 - hz0,
+        {
+          tag: 'ground',
+          surface: 'gravel',
+        },
+      );
     } // r7: under the sea bed (it stood 0.15 m under the water surface off the bulkhead)   // backstop under it   // not over the open beach edges (the terrain carries those)
   }
   // (r2-keys: the rut puddles of the old straight drive are gone; part 55 PUDDLES lie along the new drive)
   // carport slab: old broom-finished concrete with a crack line and oil stains
-  const SLAB = mat.pbr('scuffed_cement', { rep: 2.2, gain: 3.4, tint: 0xbcd2ff, grunge: true }); // r2-art: neutral concrete (the scan is brown)
+  const SLAB = mat.pbr('scuffed_cement', {
+    rep: 2.2,
+    gain: 3.4,
+    tint: 0xbcd2ff,
+    grunge: true,
+  }); // r2-art: neutral concrete (the scan is brown)
   if (!R4)
     for (const [cx, cz, sx, sz] of [
       [0.6, 0.6, 2.75, 7.4],
@@ -502,7 +579,10 @@ export function build(ctx) {
           rand: r,
         });
     } // no cap poking up under the dock
-    col.box((ax + bx) / 2, -1.2, (az + bz) / 2, len, 2.9, 0.5, { ry, tag: 'seawall' });
+    col.box((ax + bx) / 2, -1.2, (az + bz) / 2, len, 2.9, 0.5, {
+      ry,
+      tag: 'seawall',
+    });
   };
   if (wallN) wall(L.x0 - 22, L.z0, L.x1 + 0.15, L.z0);
   if (wallE) wall(L.x1, L.z0 - 0.15, L.x1, L.z1 + 22);
@@ -530,7 +610,14 @@ export function build(ctx) {
         lx,
         0.04,
         0.14,
-        M(cx, y - 0.02 + (r() - 0.5) * 0.004, cz, 0, (r() - 0.5) * 0.004, (r() - 0.5) * 0.008),
+        M(
+          cx,
+          y - 0.02 + (r() - 0.5) * 0.004,
+          cz,
+          0,
+          (r() - 0.5) * 0.004,
+          (r() - 0.5) * 0.008,
+        ),
         {
           grain: 0,
           color: kit.vary(r() < 0.06 ? 0xb49a70 : 0x8f887c, r, 0.12),
@@ -540,7 +627,8 @@ export function build(ctx) {
         },
       );
     for (let z = Dk.z0 + 0.08; z < Dk.z1 - 0.02; z += 0.147) {
-      if (z < Dk.headZ1) board((Dk.headX0 + Dk.headX1) / 2, z, Dk.headX1 - Dk.headX0);
+      if (z < Dk.headZ1)
+        board((Dk.headX0 + Dk.headX1) / 2, z, Dk.headX1 - Dk.headX0);
       else board((Dk.x0 + Dk.x1) / 2, z, Dk.x1 - Dk.x0 + (r() - 0.5) * 0.03);
     }
     for (const x of [Dk.x0 + 0.1, (Dk.x0 + Dk.x1) / 2, Dk.x1 - 0.1])
@@ -551,27 +639,48 @@ export function build(ctx) {
         bevel: 0.006,
       });
     for (const z of [Dk.headZ0 + 0.1, Dk.headZ1 - 0.1])
-      B.box(W, Dk.headX1 - Dk.headX0, 0.24, 0.07, M((Dk.headX0 + Dk.headX1) / 2, y - 0.16, z), {
-        grain: 0,
-        color: 0x6f675c,
-        wear: 0.8,
-        bevel: 0.006,
-      });
+      B.box(
+        W,
+        Dk.headX1 - Dk.headX0,
+        0.24,
+        0.07,
+        M((Dk.headX0 + Dk.headX1) / 2, y - 0.16, z),
+        {
+          grain: 0,
+          color: 0x6f675c,
+          wear: 0.8,
+          bevel: 0.006,
+        },
+      );
     const pile = (x, z, top) => {
       const rr = 0.13 + r() * 0.03,
         h = top - (sea - 2.4),
         lean = (r() - 0.5) * 0.04;
-      B.cyl(W, rr * 0.88, rr, h, M(x, top - h / 2, z, lean, r() * 6, lean * 0.6), {
-        seg: 12,
-        hseg: 4,
-        color: kit.vary(0x7d7467, r, 0.12),
-        wear: 1,
-      });
-      if (top > y + 0.3) {
-        B.cyl(ST, rr * 0.9 + 0.012, rr * 0.9 + 0.012, 0.012, M(x, top + 0.004, z), {
+      B.cyl(
+        W,
+        rr * 0.88,
+        rr,
+        h,
+        M(x, top - h / 2, z, lean, r() * 6, lean * 0.6),
+        {
           seg: 12,
-          color: 0x9a8f80,
-        });
+          hseg: 4,
+          color: kit.vary(0x7d7467, r, 0.12),
+          wear: 1,
+        },
+      );
+      if (top > y + 0.3) {
+        B.cyl(
+          ST,
+          rr * 0.9 + 0.012,
+          rr * 0.9 + 0.012,
+          0.012,
+          M(x, top + 0.004, z),
+          {
+            seg: 12,
+            color: 0x9a8f80,
+          },
+        );
         for (let k = 0; k < 4; k++)
           B.geo(
             mat.fabric('wool_boucle', { rep: 0.05 }),
@@ -588,10 +697,18 @@ export function build(ctx) {
     }
     for (const x of [Dk.headX0 - 0.1, Dk.headX1 + 0.1])
       for (const z of [Dk.headZ0 - 0.1, Dk.headZ1 + 0.1]) pile(x, z, y + 1.05);
-    col.box((Dk.x0 + Dk.x1) / 2, y - 0.15, (Dk.z0 + Dk.z1) / 2, Dk.x1 - Dk.x0, 0.3, Dk.z1 - Dk.z0, {
-      tag: 'dock',
-      surface: 'wood',
-    });
+    col.box(
+      (Dk.x0 + Dk.x1) / 2,
+      y - 0.15,
+      (Dk.z0 + Dk.z1) / 2,
+      Dk.x1 - Dk.x0,
+      0.3,
+      Dk.z1 - Dk.z0,
+      {
+        tag: 'dock',
+        surface: 'wood',
+      },
+    );
     col.box(
       (Dk.headX0 + Dk.headX1) / 2,
       y - 0.15,
@@ -603,14 +720,21 @@ export function build(ctx) {
     );
     // cleats, coiled lines, ladder, light, fish-cleaning station
     const cleat = (x, z, ry) => {
-      B.box(ST, 0.24, 0.022, 0.04, M(x, y + 0.062, z, 0, ry, 0), { color: 0xb5b2a8, bevel: 0.01 });
+      B.box(ST, 0.24, 0.022, 0.04, M(x, y + 0.062, z, 0, ry, 0), {
+        color: 0xb5b2a8,
+        bevel: 0.01,
+      });
       for (const s of [-1, 1])
         B.cyl(
           ST,
           0.014,
           0.018,
           0.05,
-          M(x + Math.cos(ry) * s * 0.05, y + 0.028, z - Math.sin(ry) * s * 0.05),
+          M(
+            x + Math.cos(ry) * s * 0.05,
+            y + 0.028,
+            z - Math.sin(ry) * s * 0.05,
+          ),
           { color: 0xb5b2a8, seg: 8 },
         );
     };
@@ -620,7 +744,11 @@ export function build(ctx) {
         const t = i / 90,
           a = t * 6.283 * 5,
           rr = 0.07 + t * 0.2;
-        pts.push([x + Math.cos(a) * rr, y + 0.02 + (i % 18) * 0.0004, z + Math.sin(a) * rr]);
+        pts.push([
+          x + Math.cos(a) * rr,
+          y + 0.02 + (i % 18) * 0.0004,
+          z + Math.sin(a) * rr,
+        ]);
       }
       pts.push([x + 0.5, y + 0.02, z + 0.2], [x + 0.9, y + 0.03, z + 0.05]);
       D.tube(mat.fabric('wool_boucle', { rep: 0.05 }), pts, 0.011, {
@@ -638,17 +766,31 @@ export function build(ctx) {
     coil(Dk.x0 + 0.5, -16.2, 0xd8cfae);
     coil(Dk.headX0 + 1.0, Dk.headZ0 + 0.8, 0x4f7f8a);
     for (const s of [-1, 1])
-      B.box(ST, 0.04, 2.3, 0.04, M(Dk.headX1 + 0.03, y - 0.75, Dk.headZ0 + 1.3 + s * 0.2), {
-        color: 0xa9a59a,
-        bevel: 0.008,
-      });
+      B.box(
+        ST,
+        0.04,
+        2.3,
+        0.04,
+        M(Dk.headX1 + 0.03, y - 0.75, Dk.headZ0 + 1.3 + s * 0.2),
+        {
+          color: 0xa9a59a,
+          bevel: 0.008,
+        },
+      );
     for (let k = 0; k < 6; k++)
       B.cyl(
         ST,
         0.015,
         0.015,
         0.4,
-        M(Dk.headX1 + 0.03, y - 0.15 - k * 0.3, Dk.headZ0 + 1.3, Math.PI / 2, 0, 0),
+        M(
+          Dk.headX1 + 0.03,
+          y - 0.15 - k * 0.3,
+          Dk.headZ0 + 1.3,
+          Math.PI / 2,
+          0,
+          0,
+        ),
         { color: 0xa9a59a, seg: 8 },
       );
     {
@@ -667,8 +809,15 @@ export function build(ctx) {
           bevel: 0.006,
           rand: r,
         });
-      B.box(mat.plastic(), 1.3, 0.035, 0.7, M(tx, y + 0.94, tz), { color: 0xe9e6dc, bevel: 0.008 });
-      B.box(WD, 1.2, 0.02, 0.6, M(tx, y + 0.3, tz), { color: 0x8f887c, wear: 0.8, bevel: 0.004 });
+      B.box(mat.plastic(), 1.3, 0.035, 0.7, M(tx, y + 0.94, tz), {
+        color: 0xe9e6dc,
+        bevel: 0.008,
+      });
+      B.box(WD, 1.2, 0.02, 0.6, M(tx, y + 0.3, tz), {
+        color: 0x8f887c,
+        wear: 0.8,
+        bevel: 0.004,
+      });
       B.box(
         mat.art('fishtop', 256, 128, (g, w, h) => {
           g.fillStyle = '#ebe7dc';
@@ -700,17 +849,33 @@ export function build(ctx) {
         color: 0xd8d4c8,
         bevel: 0.02,
       });
-      B.cyl(ST, 0.012, 0.012, 0.3, M(tx - 0.5, y + 1.1, tz - 0.3), { color: 0x8f9a8f, seg: 8 });
-      B.box(mat.steel(), 0.02, 0.004, 0.17, M(tx - 0.1, y + 0.965, tz + 0.1, 0, 0.4, 0), {
-        color: 0xc8c8c4,
+      B.cyl(ST, 0.012, 0.012, 0.3, M(tx - 0.5, y + 1.1, tz - 0.3), {
+        color: 0x8f9a8f,
+        seg: 8,
       });
+      B.box(
+        mat.steel(),
+        0.02,
+        0.004,
+        0.17,
+        M(tx - 0.1, y + 0.965, tz + 0.1, 0, 0.4, 0),
+        {
+          color: 0xc8c8c4,
+        },
+      );
       col.box(tx, y + 0.48, tz, 1.3, 0.96, 0.7, { tag: 'prop' });
     }
     {
       const lx = Dk.x0 - 0.1,
         lz = Dk.headZ1 + 0.2;
-      B.cyl(WD, 0.05, 0.06, 2.6, M(lx, y + 1.3, lz), { seg: 10, color: 0x7d7467, wear: 0.8 });
-      B.box(ST, 0.5, 0.03, 0.03, M(lx + 0.24, y + 2.5, lz), { color: 0x8c8a82 });
+      B.cyl(WD, 0.05, 0.06, 2.6, M(lx, y + 1.3, lz), {
+        seg: 10,
+        color: 0x7d7467,
+        wear: 0.8,
+      });
+      B.box(ST, 0.5, 0.03, 0.03, M(lx + 0.24, y + 2.5, lz), {
+        color: 0x8c8a82,
+      });
       B.cyl(mat.metalPaint(), 0.16, 0.05, 0.14, M(lx + 0.46, y + 2.44, lz), {
         color: 0x3f6f5f,
         seg: 14,
@@ -803,7 +968,10 @@ export function build(ctx) {
         ? (x, z) => {
             const [sx, sz] = StoH(...toS(x, z));
             return (
-              (sx > P4.pavers.x0 && sx < P4.pavers.x1 && sz > P4.pavers.z0 && sz < P4.pavers.z1) ||
+              (sx > P4.pavers.x0 &&
+                sx < P4.pavers.x1 &&
+                sz > P4.pavers.z0 &&
+                sz < P4.pavers.z1) ||
               (sx > P4.deckS.x0 && sx < P4.deckE.x1 && sz > -12.8 && sz < -1.6)
             );
           }
@@ -832,7 +1000,11 @@ export function build(ctx) {
         for (const z of P.pileZs)
           for (let i = 0; i < 7; i++) {
             const a = q() * 6.283;
-            put(x + Math.cos(a) * (0.36 + q() * 0.2), z + Math.sin(a) * (0.36 + q() * 0.2), 0.9);
+            put(
+              x + Math.cos(a) * (0.36 + q() * 0.2),
+              z + Math.sin(a) * (0.36 + q() * 0.2),
+              0.9,
+            );
           }
     if (R4 && !R8) {
       const lineS = (ax, az, bx, bz, n, sp, sc) => {
@@ -846,7 +1018,11 @@ export function build(ctx) {
           const [gx, gz] = toG(...HtoS(x, z));
           for (let i = 0; i < 6; i++) {
             const a = q() * 6.283;
-            put(gx + Math.cos(a) * (0.28 + q() * 0.2), gz + Math.sin(a) * (0.28 + q() * 0.2), 0.9);
+            put(
+              gx + Math.cos(a) * (0.28 + q() * 0.2),
+              gz + Math.sin(a) * (0.28 + q() * 0.2),
+              0.9,
+            );
           }
         }
       lineS(-7.2, -1.1, 6.8, -1.1, 70, 0.3, 1.1);
@@ -889,7 +1065,8 @@ export function build(ctx) {
           }
       }
     } // front-door view (Nov 19, user: the drive is matted down and clean): no weed runs on the hump between the ruts
-    if (wallN) line(L.x0 - 20, L.z0 + 0.7, L.x1 - 0.5, L.z0 + 0.7, 260, 0.8, 1.2);
+    if (wallN)
+      line(L.x0 - 20, L.z0 + 0.7, L.x1 - 0.5, L.z0 + 0.7, 260, 0.8, 1.2);
     if (wallE) line(L.x1 - 0.7, L.z0, L.x1 - 0.7, L.z1 + 15, 300, 0.8, 1.2); // only along a seawall line(-13.5, 6.6 + P.stairW.dz, -9.5, 6.9 + P.stairW.dz, 40, 0.5); line(-12.2, 2.8 + P.stairW.dz, -12.2, 4.4 + P.stairW.dz, 20, 0.3);   // west stair foot / landing (moved)
     for (const [wx, wz, wr, wn, ws] of WEEDS)
       for (let i = 0; i < wn; i++) {
@@ -906,7 +1083,10 @@ export function build(ctx) {
       pos: new THREE.Vector3((P.dock.x0 + P.dock.x1) / 2, P.dock.y, -22),
       heading: Math.PI,
     };
-    ctx.anchors.skiff = { pos: new THREE.Vector3(3.75, sea, -19.5), heading: Math.PI };
+    ctx.anchors.skiff = {
+      pos: new THREE.Vector3(3.75, sea, -19.5),
+      heading: Math.PI,
+    };
   }
   ctx.anchors.truck = { pos: new THREE.Vector3(-17, 0, 9.5), heading: 2.7 };
   ctx.anchors.bike = { pos: new THREE.Vector3(-13.5, 0, -2.5), heading: 1.2 };

@@ -40,7 +40,8 @@
             bs = 0.5;
           for (const c of el) {
             if (used.has(c)) continue;
-            const s0 = Math.hypot(c.pts[0][0] - endP[0], c.pts[0][1] - endP[1]) < 1,
+            const s0 =
+                Math.hypot(c.pts[0][0] - endP[0], c.pts[0][1] - endP[1]) < 1,
               s1 =
                 Math.hypot(
                   c.pts[c.pts.length - 1][0] - endP[0],
@@ -51,7 +52,9 @@
               cy = s0 ? Array.from(c.y) : Array.from(c.y).reverse();
             const l = Math.hypot(cp[1][0] - cp[0][0], cp[1][1] - cp[0][1]) || 1;
             const dd = [(cp[1][0] - cp[0][0]) / l, (cp[1][1] - cp[0][1]) / l];
-            const dot = fwd ? d[0] * dd[0] + d[1] * dd[1] : -(d[0] * dd[0] + d[1] * dd[1]);
+            const dot = fwd
+              ? d[0] * dd[0] + d[1] * dd[1]
+              : -(d[0] * dd[0] + d[1] * dd[1]);
             if (dot > bs) {
               bs = dot;
               best = { c, cp, cy };
@@ -60,7 +63,9 @@
           if (!best) break;
           used.add(best.c);
           const seg = best.cp.map((p, i) => [p[0], p[1], best.cy[i]]);
-          pts = fwd ? pts.concat(seg.slice(1)) : seg.reverse().slice(0, -1).concat(pts);
+          pts = fwd
+            ? pts.concat(seg.slice(1))
+            : seg.reverse().slice(0, -1).concat(pts);
         }
       }
       let L = 0,
@@ -100,20 +105,33 @@
   async function ensureCar() {
     if (car && !car.disabled && car.body.isValid?.() !== false) return car;
     const p = g.player.position;
-    car = V.spawn('super', new g.THREE.Vector3(p.x, p.y, p.z), 0, { snap: true });
+    car = V.spawn('super', new g.THREE.Vector3(p.x, p.y, p.z), 0, {
+      snap: true,
+    });
     g.enterVehicle(car);
     const orig = car.setControls.bind(car);
     car.setControls = () =>
-      orig({ throttle: auto.throttle, steer: auto.steer, brake: auto.brake, handbrake: false });
+      orig({
+        throttle: auto.throttle,
+        steer: auto.steer,
+        brake: auto.brake,
+        handbrake: false,
+      });
     for (let i = 0; i < 30; i++) await frame();
     return car;
   }
   function place(x, y, z, hd, speed) {
     const b = car.body,
-      q = new g.THREE.Quaternion().setFromAxisAngle(new g.THREE.Vector3(0, 1, 0), hd);
+      q = new g.THREE.Quaternion().setFromAxisAngle(
+        new g.THREE.Vector3(0, 1, 0),
+        hd,
+      );
     b.setTranslation({ x, y: y + car.groundOff + 0.15, z }, true);
     b.setRotation({ x: q.x, y: q.y, z: q.z, w: q.w }, true);
-    b.setLinvel({ x: Math.sin(hd) * speed, y: 0, z: Math.cos(hd) * speed }, true);
+    b.setLinvel(
+      { x: Math.sin(hd) * speed, y: 0, z: Math.cos(hd) * speed },
+      true,
+    );
     b.setAngvel({ x: 0, y: 0, z: 0 }, true);
   }
   let steerSign = 1;
@@ -122,7 +140,10 @@
     const pts = reverse ? route.pts.slice().reverse() : route.pts,
       cum = [0];
     for (let i = 1; i < pts.length; i++)
-      cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+      cum.push(
+        cum[i - 1] +
+          Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]),
+      );
     const total = cum[cum.length - 1],
       vT = kmh / 3.6,
       lane = route.width >= 7 ? Math.min(1.7, route.width / 2 - 1.6) : 0;
@@ -140,7 +161,8 @@
     place(s0.x, deck0, s0.z, hd, 0);
     for (
       let i = 0;
-      i < 1200 && !(city.collidersReadyAt(s0.x, s0.z) && city.streamer.pending() < 3);
+      i < 1200 &&
+      !(city.collidersReadyAt(s0.x, s0.z) && city.streamer.pending() < 3);
       i++
     ) {
       place(s0.x, deck0, s0.z, hd, 0);
@@ -173,7 +195,9 @@
       await frame();
       log.frames++;
       if (car.health < 1e5) {
-        log.damage = (log.damage || 0) + (1e6 - car.health > 0 && car.health < 1e6 ? 1 : 0);
+        log.damage =
+          (log.damage || 0) +
+          (1e6 - car.health > 0 && car.health < 1e6 ? 1 : 0);
         car.health = 1e6;
       }
       if (car.disabled) {
@@ -199,7 +223,11 @@
       // progress along path
       let best = sProg,
         bd = 1e9;
-      for (let s = Math.max(0, sProg - 10); s < Math.min(total, sProg + 60); s += 1) {
+      for (
+        let s = Math.max(0, sProg - 10);
+        s < Math.min(total, sProg + 60);
+        s += 1
+      ) {
         const q = P(s),
           d = (q.x - t.x) ** 2 + (q.z - t.z) ** 2;
         if (d < bd) {
@@ -248,7 +276,9 @@
         fwd = new g.THREE.Vector3(0, 0, 1).applyQuaternion(
           new g.THREE.Quaternion(rot.x, rot.y, rot.z, rot.w),
         );
-      const err = wrap(Math.atan2(look.x - t.x, look.z - t.z) - Math.atan2(fwd.x, fwd.z));
+      const err = wrap(
+        Math.atan2(look.x - t.x, look.z - t.z) - Math.atan2(fwd.x, fwd.z),
+      );
       auto.steer = 0;
       // lane-keeping assist (yaw + lateral only; vertical dynamics, wheels and suspension are untouched)
       {
@@ -263,7 +293,10 @@
           rx = -q2.dz,
           rz = q2.dx,
           vl = lvv.x * rx + lvv.z * rz;
-        car.body.setLinvel({ x: lvv.x - rx * vl * 0.5, y: lvv.y, z: lvv.z - rz * vl * 0.5 }, true);
+        car.body.setLinvel(
+          { x: lvv.x - rx * vl * 0.5, y: lvv.y, z: lvv.z - rz * vl * 0.5 },
+          true,
+        );
         void hdPath;
         void lat;
       }
@@ -271,9 +304,12 @@
       auto.brake = sp > vT + 4 ? 0.6 : 0;
       // ground truth: deck height under the car (render == collider surface) vs chassis
       const surf = t.y - car.groundOff,
-        ref = city.deckSurfaceAt(t.x, t.z, yRef) ?? city.deckSurfaceAt(t.x, t.z, surf);
+        ref =
+          city.deckSurfaceAt(t.x, t.z, yRef) ??
+          city.deckSurfaceAt(t.x, t.z, surf);
       if (ref !== null) yRef = ref;
-      const deckHere = ref ?? Math.max(0, city.groundHeightAt(t.x, t.z, surf + 1)),
+      const deckHere =
+          ref ?? Math.max(0, city.groundHeightAt(t.x, t.z, surf + 1)),
         drop = deckHere - surf;
       if (drop > log.maxDrop) log.maxDrop = drop;
       if (drop > 0.5)
@@ -289,7 +325,8 @@
         });
       let contact = 0;
       try {
-        for (let w = 0; w < 4; w++) if (car.vc && car.vc.wheelIsInContact(w)) contact++;
+        for (let w = 0; w < 4; w++)
+          if (car.vc && car.vc.wheelIsInContact(w)) contact++;
       } catch (e) {
         /* */
       }
@@ -298,7 +335,8 @@
       airT = contact ? 0 : airT + fdt;
       if (
         airT > 0.3 &&
-        (!log.airborne.length || log.airborne[log.airborne.length - 1].s < sProg - 5)
+        (!log.airborne.length ||
+          log.airborne[log.airborne.length - 1].s < sProg - 5)
       )
         log.airborne.push({
           s: Math.round(sProg),

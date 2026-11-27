@@ -23,7 +23,8 @@
       if (!(o.isMesh || o.isInstancedMesh) || o.isSkinnedMesh) return;
       const m = Array.isArray(o.material) ? o.material[0] : o.material;
       if (!m) return;
-      const nm = (o.name || '') + ' ' + (o.parent?.name || '') + ' ' + (m.name || '');
+      const nm =
+        (o.name || '') + ' ' + (o.parent?.name || '') + ' ' + (m.name || '');
       if (SKIP_NAME.test(nm)) return;
       if (
         (m.transparent && m.opacity < 0.9) ||
@@ -51,7 +52,9 @@
     raycaster.far = far;
     const hits = [];
     for (const m of cands) {
-      const proto = m.isInstancedMesh ? T.InstancedMesh.prototype : T.Mesh.prototype;
+      const proto = m.isInstancedMesh
+        ? T.InstancedMesh.prototype
+        : T.Mesh.prototype;
       try {
         proto.raycast.call(m, raycaster, hits);
       } catch (e) {
@@ -65,7 +68,11 @@
   const ray = new R.Ray({ x: 0, y: 0, z: 0 }, { x: 1, y: 0, z: 0 });
   const meshLabel = (m) => {
     const mt = Array.isArray(m.material) ? m.material[0] : m.material;
-    return ((m.name || m.parent?.name || '?') + '|' + (mt?.name || mt?.type || '')).slice(0, 80);
+    return (
+      (m.name || m.parent?.name || '?') +
+      '|' +
+      (mt?.name || mt?.type || '')
+    ).slice(0, 80);
   };
   function groundAt(x, z) {
     const y0 = (g.player?.position?.y ?? 0) + 2.2;
@@ -157,7 +164,12 @@
               ray.dir.z = dir.z;
               let ch = null;
               try {
-                ch = W.castRay(ray, far, true, QF.EXCLUDE_SENSORS | QF.EXCLUDE_KINEMATIC);
+                ch = W.castRay(
+                  ray,
+                  far,
+                  true,
+                  QF.EXCLUDE_SENSORS | QF.EXCLUDE_KINEMATIC,
+                );
               } catch (e) {
                 ch = null;
               }
@@ -216,7 +228,12 @@
     cluster(list, cell = 1.5) {
       const m = new Map();
       for (const f of list) {
-        const k = Math.round(f.x / cell) + ',' + Math.round(f.z / cell) + ',' + (f.mesh || f.col);
+        const k =
+          Math.round(f.x / cell) +
+          ',' +
+          Math.round(f.z / cell) +
+          ',' +
+          (f.mesh || f.col);
         const e = m.get(k);
         if (e) e.n++;
         else m.set(k, { ...f, n: 1 });

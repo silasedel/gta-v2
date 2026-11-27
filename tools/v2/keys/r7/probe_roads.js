@@ -7,7 +7,10 @@
     s = Math.sin(h),
     oz = NH.r4oz || 0,
     y0 = NH.group.position.y;
-  const W = (x, z) => [sp.x + x * c + (z + oz) * s, sp.z - x * s + (z + oz) * c];
+  const W = (x, z) => [
+    sp.x + x * c + (z + oz) * s,
+    sp.z - x * s + (z + oz) * c,
+  ];
   const toS = (wx, wz) => {
     const dx = wx - sp.x,
       dz = wz - sp.z;

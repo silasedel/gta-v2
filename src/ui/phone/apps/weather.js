@@ -65,14 +65,20 @@ export default function weatherApp(os) {
     for (let i = 0; i < 12; i++) {
       const h = (Math.floor(now) + i) % 24,
         k = i ? kindAt(h) : kind();
-      out.push({ h, k, t: i ? tempAt(h, k) : tempAt(now), night: isNight(h + 0.5) });
+      out.push({
+        h,
+        k,
+        t: i ? tempAt(h, k) : tempAt(now),
+        night: isNight(h + 0.5),
+      });
     }
     return out;
   }
   function sky(k = kind(), h = hour()) {
     const n = isNight(h),
       dusk = Math.abs(h - sun().set) < 1 || Math.abs(h - sun().rise) < 0.8;
-    if (/storm|thunder/.test(k)) return 'linear-gradient(175deg,#2a3140,#3d4658 50%,#596173)';
+    if (/storm|thunder/.test(k))
+      return 'linear-gradient(175deg,#2a3140,#3d4658 50%,#596173)';
     if (/rain|shower|drizzle/.test(k))
       return n
         ? 'linear-gradient(175deg,#141b2a,#26324a)'
@@ -81,9 +87,11 @@ export default function weatherApp(os) {
       return n
         ? 'linear-gradient(175deg,#1d2230,#3a4152)'
         : 'linear-gradient(175deg,#9aa7b5,#c9d0d6)';
-    if (dusk) return 'linear-gradient(175deg,#3b3f8f 0%,#b45a8c 55%,#f39a6b 100%)';
+    if (dusk)
+      return 'linear-gradient(175deg,#3b3f8f 0%,#b45a8c 55%,#f39a6b 100%)';
     if (n) return 'linear-gradient(175deg,#0b1430 0%,#1c2a55 60%,#2d3b6b 100%)';
-    if (/cloud|overcast/.test(k)) return 'linear-gradient(175deg,#5a83b5,#9ab6d4)';
+    if (/cloud|overcast/.test(k))
+      return 'linear-gradient(175deg,#5a83b5,#9ab6d4)';
     return 'linear-gradient(175deg,#2f7be0 0%,#5ea6f2 55%,#9ccdfa 100%)';
   }
   const place = () => {
@@ -107,7 +115,9 @@ export default function weatherApp(os) {
       tide = T?.tide,
       moon = T?.moon,
       s = sun(),
-      humid = Math.round(62 + (/rain|storm|fog/.test(k) ? 26 : 10) + Math.sin(h / 3) * 4);
+      humid = Math.round(
+        62 + (/rain|storm|fog/.test(k) ? 26 : 10) + Math.sin(h / 3) * 4,
+      );
     const wind = Math.round(
       6 + (/storm/.test(k) ? 16 : /rain/.test(k) ? 8 : 3) + Math.cos(h / 4) * 3,
     );

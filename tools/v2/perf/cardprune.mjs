@@ -32,7 +32,9 @@ function isLeaf(g, prim) {
   return (
     m.alphaMode === 'MASK' ||
     m.alphaMode === 'BLEND' ||
-    /leaf|leaves|frond|foliage|crown|palm|flower|bloom|needle/i.test(m.name || '')
+    /leaf|leaves|frond|foliage|crown|palm|flower|bloom|needle/i.test(
+      m.name || '',
+    )
   );
 }
 // connected components over shared vertex indices (and over identical positions, so cards split on UV seams stay whole)
@@ -93,9 +95,17 @@ function coverage(tris, bounds) {
   for (let k = 0; k < 8; k++)
     views.push([Math.cos((k * Math.PI) / 4), 0, Math.sin((k * Math.PI) / 4)]);
   views.push([0, 1, 0]);
-  const c = [(bounds[0] + bounds[3]) / 2, (bounds[1] + bounds[4]) / 2, (bounds[2] + bounds[5]) / 2];
+  const c = [
+    (bounds[0] + bounds[3]) / 2,
+    (bounds[1] + bounds[4]) / 2,
+    (bounds[2] + bounds[5]) / 2,
+  ];
   const R =
-    Math.max(bounds[3] - bounds[0], bounds[4] - bounds[1], bounds[5] - bounds[2]) * 0.6 || 1;
+    Math.max(
+      bounds[3] - bounds[0],
+      bounds[4] - bounds[1],
+      bounds[5] - bounds[2],
+    ) * 0.6 || 1;
   const out = [];
   for (const v of views) {
     const up = Math.abs(v[1]) > 0.9 ? [0, 0, 1] : [0, 1, 0];
@@ -115,9 +125,19 @@ function coverage(tris, bounds) {
     ];
     const img = new Uint8Array(RES * RES);
     const pr = (p) => [
-      ((((p[0] - c[0]) * rx[0] + (p[1] - c[1]) * rx[1] + (p[2] - c[2]) * rx[2]) / R) * RES) / 2 +
+      ((((p[0] - c[0]) * rx[0] +
+        (p[1] - c[1]) * rx[1] +
+        (p[2] - c[2]) * rx[2]) /
+        R) *
+        RES) /
+        2 +
         RES / 2,
-      ((((p[0] - c[0]) * ry[0] + (p[1] - c[1]) * ry[1] + (p[2] - c[2]) * ry[2]) / R) * RES) / 2 +
+      ((((p[0] - c[0]) * ry[0] +
+        (p[1] - c[1]) * ry[1] +
+        (p[2] - c[2]) * ry[2]) /
+        R) *
+        RES) /
+        2 +
         RES / 2,
     ];
     for (const t of tris) {
@@ -128,7 +148,8 @@ function coverage(tris, bounds) {
         x1 = Math.min(RES - 1, Math.ceil(Math.max(A[0], B[0], C[0])));
       const y0 = Math.max(0, Math.floor(Math.min(A[1], B[1], C[1]))),
         y1 = Math.min(RES - 1, Math.ceil(Math.max(A[1], B[1], C[1])));
-      const e = (p, q, x, y) => (q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0]);
+      const e = (p, q, x, y) =>
+        (q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0]);
       const ar = e(A, B, C[0], C[1]);
       if (Math.abs(ar) < 1e-9) continue;
       for (let y = y0; y <= y1; y++)
@@ -138,7 +159,10 @@ function coverage(tris, bounds) {
             w0 = e(B, C, px, py),
             w1 = e(C, A, px, py),
             w2 = e(A, B, px, py);
-          if ((w0 >= 0 && w1 >= 0 && w2 >= 0) || (w0 <= 0 && w1 <= 0 && w2 <= 0))
+          if (
+            (w0 >= 0 && w1 >= 0 && w2 >= 0) ||
+            (w0 <= 0 && w1 <= 0 && w2 <= 0)
+          )
             img[y * RES + x] = 1;
         }
     }
@@ -252,9 +276,9 @@ function prune(file) {
     scale: +best.toFixed(3),
     cover0: cov0.map((v) => +v.toFixed(3)),
     cover1: covF.map((v) => +v.toFixed(3)),
-    maxViewErr: +Math.max(...covF.map((v, i) => Math.abs(v / Math.max(1e-6, cov0[i]) - 1))).toFixed(
-      3,
-    ),
+    maxViewErr: +Math.max(
+      ...covF.map((v, i) => Math.abs(v / Math.max(1e-6, cov0[i]) - 1)),
+    ).toFixed(3),
   };
 }
 

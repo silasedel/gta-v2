@@ -18,7 +18,10 @@ const DIR = path.resolve('docs/v2/shots/player/camceil');
 fs.mkdirSync(DIR, { recursive: true });
 await withBrowser({ width: 960, height: 540, maxSeconds: 260 }, async (b) => {
   await b.goto('http://127.0.0.1:5200/?mute' + (o.q ? '&' + o.q : ''));
-  await b.waitFor(GAME_READY + " && typeof game.teleport === 'function' && game.nicoHouse", 200);
+  await b.waitFor(
+    GAME_READY + " && typeof game.teleport === 'function' && game.nicoHouse",
+    200,
+  );
   await startGame(b);
   const pts = JSON.parse(
     await b.eval(
@@ -28,10 +31,14 @@ await withBrowser({ width: 960, height: 540, maxSeconds: 260 }, async (b) => {
   console.log('points', pts.map((p) => p[0]).join(' '));
   const rows = [];
   for (const [name, x, y, z] of pts.slice(0, +(o.n || 6))) {
-    await b.eval(`(() => { game.teleport(${x}, ${y + 0.1}, ${z}, 0); return 1; })()`);
+    await b.eval(
+      `(() => { game.teleport(${x}, ${y + 0.1}, ${z}, 0); return 1; })()`,
+    );
     await b.sleep(900);
     for (const yaw of [0, 1.57, 3.14, 4.71]) {
-      await b.eval(`(() => { game.cameraYaw = ${yaw}; game.cameraPitch = 1.2; return 1; })()`);
+      await b.eval(
+        `(() => { game.cameraYaw = ${yaw}; game.cameraPitch = 1.2; return 1; })()`,
+      );
       await b.sleep(700);
       const r = JSON.parse(
         await b.eval(`(() => { game.cameraPitch = 1.2; const T = game.THREE, cam = game.camera, P = game.player, g = game.nicoHouse.group;
@@ -58,13 +65,19 @@ await withBrowser({ width: 960, height: 540, maxSeconds: 260 }, async (b) => {
         (r.camUp !== null && r.camUp < 0.15) ||
         (r.ceilAboveHead !== null && r.camY > r.ceilAboveHead + 1.55);
       if (bad || o.all)
-        await b.screenshot(path.join(DIR, `${SET}_${name}_${Math.round(yaw * 100)}.jpg`), {
-          format: 'jpeg',
-          quality: 80,
-        });
+        await b.screenshot(
+          path.join(DIR, `${SET}_${name}_${Math.round(yaw * 100)}.jpg`),
+          {
+            format: 'jpeg',
+            quality: 80,
+          },
+        );
       console.log(bad ? 'BAD ' : 'ok  ', JSON.stringify(r));
     }
   }
-  fs.writeFileSync(path.join(DIR, `${SET}.json`), JSON.stringify(rows, null, 1));
+  fs.writeFileSync(
+    path.join(DIR, `${SET}.json`),
+    JSON.stringify(rows, null, 1),
+  );
   if (b.errors.length) console.log('CONSOLE ERRORS', b.errors.slice(0, 6));
 });

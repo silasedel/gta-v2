@@ -9,6 +9,8 @@ await withBrowser({ width: 960, height: 540, maxSeconds: 600 }, async (b) => {
       '>',
       e.slice(0, 80),
       '\n',
-      JSON.stringify(await b.eval(e, 60000).catch((x) => String(x).slice(0, 300))).slice(0, 3000),
+      JSON.stringify(
+        await b.eval(e, 60000).catch((x) => String(x).slice(0, 300)),
+      ).slice(0, 3000),
     );
 });

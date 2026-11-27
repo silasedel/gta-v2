@@ -32,7 +32,10 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 600 }, async (b) => {
     await b.eval(`(() => { const p = ${JSON.stringify(p)}; game.player.body?.setTranslation?.({ x: p.x, y: p.h + 2, z: p.z }, true);
       game.cameraOverride = (dt, cam) => { cam.position.set(p.x - 30, p.h + 9, p.z - 30); cam.lookAt(p.x, p.h, p.z); return true; }; return 1; })()`);
     await b.sleep(9000);
-    await b.screenshot(`${OUT}/glades_before_${i++}.jpg`, { format: 'jpeg', quality: 90 });
+    await b.screenshot(`${OUT}/glades_before_${i++}.jpg`, {
+      format: 'jpeg',
+      quality: 90,
+    });
   }
   if (b.errors.length) console.log('ERR', [...new Set(b.errors)].slice(0, 10));
 });

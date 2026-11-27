@@ -3,6 +3,7 @@
 // Keyboard / controller: arrows move, left / right change a value, Q / E (LB / RB) switch tabs, Esc (B) goes back.
 import { el, esc } from '../core/dom.js';
 import { icon } from '../core/icons.js';
+import { filterNameTyping } from '../core/names.js';
 
 const TAB_LABEL = {
   graphics: 'Graphics',
@@ -35,6 +36,7 @@ export function settingRowHTML(game, S, B, t, it) {
       return `<div class="pm-row" data-nav="select" data-key="${it.key}">${lab}<span class="pm-segs">${it.options.map((op) => `<button class="pm-seg${op.value === v ? ' on' : ''}" data-val="${esc(String(op.value))}" tabindex="-1">${esc(t(op.label))}</button>`).join('')}</span></div>`;
     return `<div class="pm-row" data-nav="select" data-key="${it.key}">${lab}<span class="pm-pick"><i>${icon('back')}</i><b>${esc(t(S.formatValue(it.key)))}</b><i>${icon('forward')}</i></span></div>`;
   }
+  if (it.type === 'text') return textRowHTML(it, v, lab);
   if (it.type === 'action' && it.action === 'devCode') {
     const on = !!game?.dev?.on;
     return `<div class="pm-row" data-nav data-key="${it.key}" data-kind="action">${lab}<span class="pm-row-v">${on ? t('On') : t('Off')}</span><span class="ps-btn${on ? ' danger' : ''}">${esc(t(on ? 'Turn off' : it.button || 'Enter code'))}</span></div>`;
@@ -46,6 +48,32 @@ export function settingRowHTML(game, S, B, t, it) {
     return `<div class="pm-subprev" data-size="${S.get('subtitleSize')}" data-bg="${S.get('subtitleBackground')}"><span>${S.get('subtitleSpeaker') ? '<b>MARISOL:</b> ' : ''}Pier 7. After sunset. Don't be late.</span></div>`;
   return '';
 }
+/** A text field row (Settings > Game > Characters). Commits on every keystroke (see textInput below). */
+function textRowHTML(it, v, lab) {
+  const max = it.maxLength || 32;
+  const input = `<input type="text" value="${esc(String(v ?? ''))}" maxlength="${max}" placeholder="${esc(String(it.default ?? ''))}" spellcheck="false" autocomplete="off" tabindex="-1">`;
+  return `<div class="pm-row" data-nav="text" data-key="${it.key}" data-kind="text">${lab}<span class="pm-text">${input}</span></div>`;
+}
+
+/** Text field typing: drop characters a name cannot hold, then apply the value live (the row is not re-rendered
+ * while its field has focus). On commit (Enter, Esc, blur) the field shows the stored, cleaned value. */
+export function textInput(S, e) {
+  const inp = e.target;
+  if (inp?.tagName !== 'INPUT' || inp.type !== 'text') return false;
+  const r = inp.closest('[data-key]');
+  const it = r && S.item(r.dataset.key);
+  if (!it || it.type !== 'text') return false;
+  if (e.type === 'input') {
+    const typed = filterNameTyping(inp.value).slice(0, it.maxLength || 32);
+    if (typed !== inp.value) inp.value = typed;
+    S.set(it.key, typed);
+    return true;
+  }
+  S.set(it.key, inp.value);
+  inp.value = S.get(it.key);
+  return true;
+}
+
 /** The rebindable key list (every action group, two key slots each). */
 export function bindingsHTML(B) {
   let h = '<div class="pm-binds">';
@@ -76,7 +104,10 @@ export function openSettingsScreen(game, ctx, o = {}) {
   } catch (e) {
     /* storage blocked */
   }
-  const root = el('div', 'pm-set ps-interactive' + (fromPause ? ' from-pause' : ''));
+  const root = el(
+    'div',
+    'pm-set ps-interactive' + (fromPause ? ' from-pause' : ''),
+  );
   root.innerHTML = `
     <div class="pm-set-panel">
       <header class="pm-set-head"><span class="pm-kicker">${icon('gear')} ${esc(t('Settings'))}</span>
@@ -102,10 +133,16 @@ export function openSettingsScreen(game, ctx, o = {}) {
     body.innerHTML = T.sections
       .map((sec) => {
         const rows = sec.items
-          .filter((it) => !(it.type === 'custom' && SKIP.has(it.widget)) && (showAdv || it.basic))
+          .filter(
+            (it) =>
+              !(it.type === 'custom' && SKIP.has(it.widget)) &&
+              (showAdv || it.basic),
+          )
           .map(row)
           .join('');
-        return rows ? `<section><h3>${esc(t(sec.title))}</h3>${rows}</section>` : '';
+        return rows
+          ? `<section><h3>${esc(t(sec.title))}</h3>${rows}</section>`
+          : '';
       })
       .join('');
     body.insertAdjacentHTML(
@@ -148,7 +185,8 @@ export function openSettingsScreen(game, ctx, o = {}) {
       it = S.item(k);
     if (!it) return;
     ctx.sfx('move');
-    if (it.type === 'range') S.set(k, S.get(k) + dir * it.step * (it.max - it.min > 2 ? 1 : 1));
+    if (it.type === 'range')
+      S.set(k, S.get(k) + dir * it.step * (it.max - it.min > 2 ? 1 : 1));
     else if (it.type === 'choice') {
       const i = it.options.findIndex((x) => x.value === S.get(k));
       const n = it.options[(i + dir + it.options.length) % it.options.length];
@@ -172,14 +210,20 @@ export function openSettingsScreen(game, ctx, o = {}) {
     if (r) adjust(r, e.detail.dir);
   });
   root.addEventListener('input', (e) => {
+    if (textInput(S, e)) return;
     const r = e.target.closest('[data-key]');
-    if (r && e.target.type === 'range') (ctx.sfx('move'), S.set(r.dataset.key, +e.target.value));
+    if (r && e.target.type === 'range')
+      (ctx.sfx('move'), S.set(r.dataset.key, +e.target.value));
   });
+  root.addEventListener('change', (e) => textInput(S, e));
   root.addEventListener('click', async (e) => {
     if (e.target.closest('[data-adv]')) {
       showAdv = !showAdv;
       try {
-        localStorage.setItem('southline.settings.advanced', showAdv ? '1' : '0');
+        localStorage.setItem(
+          'southline.settings.advanced',
+          showAdv ? '1' : '0',
+        );
       } catch (e2) {
         /* */
       }
@@ -212,10 +256,16 @@ export function openSettingsScreen(game, ctx, o = {}) {
       const code = await B.capture('key');
       if (code) {
         const lost = B.setKey(kb.dataset.bind, +kb.dataset.slot, code);
-        if (lost.length) ctx.notify?.(`Moved from: ${lost.map((x) => x.label).join(', ')}`, 2500);
+        if (lost.length)
+          ctx.notify?.(
+            `Moved from: ${lost.map((x) => x.label).join(', ')}`,
+            2500,
+          );
       }
       render();
-      scope.refresh(`[data-bind="${kb.dataset.bind}"][data-slot="${kb.dataset.slot}"]`);
+      scope.refresh(
+        `[data-bind="${kb.dataset.bind}"][data-slot="${kb.dataset.slot}"]`,
+      );
       return;
     }
     const seg = e.target.closest('.pm-seg');
@@ -236,6 +286,10 @@ export function openSettingsScreen(game, ctx, o = {}) {
       S.schema
         .flatMap((x) => x.sections.flatMap((sec) => sec.items))
         .find((x) => x.key === r.dataset.key);
+    if (r.dataset.kind === 'text') {
+      r.querySelector('input')?.focus();
+      return;
+    }
     if (r.dataset.kind === 'toggle') {
       S.set(r.dataset.key, !S.get(r.dataset.key));
       ctx.sfx('select');
@@ -246,6 +300,8 @@ export function openSettingsScreen(game, ctx, o = {}) {
         ctx.notify?.(`Picked ${d.preset}: ${d.reason}`, 3500);
       } else if (it?.action === 'resetAll') {
         S.reset();
+      } else if (it?.action === 'resetNames') {
+        S.resetNames();
       } else if (it?.action === 'devCode') {
         // off: the code panel (the right code turns it on and closes the panel); on: this row turns it off
         const D = game?.dev;
@@ -262,7 +318,9 @@ export function openSettingsScreen(game, ctx, o = {}) {
       }
       render(r.dataset.key);
     } else if (e.target.closest('.pm-pick i')) {
-      const i = [...r.querySelectorAll('.pm-pick i')].indexOf(e.target.closest('.pm-pick i'));
+      const i = [...r.querySelectorAll('.pm-pick i')].indexOf(
+        e.target.closest('.pm-pick i'),
+      );
       adjust(r, i === 0 ? -1 : 1);
     }
   });
@@ -275,6 +333,8 @@ export function openSettingsScreen(game, ctx, o = {}) {
       return;
     }
     const old = body.querySelector(`[data-key="${key}"]`);
+    // a name field being typed in keeps its element (re-rendering it would drop the focus and the caret)
+    if (old?.contains(document.activeElement) && it.type === 'text') return;
     if (old) {
       const tmp = document.createElement('div');
       tmp.innerHTML = row(it);

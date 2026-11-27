@@ -100,7 +100,9 @@ export class Room {
       return null;
     }
     let name = cleanName(hello.name);
-    const taken = new Set(this.players.filter(Boolean).map((p) => p.name.toLowerCase()));
+    const taken = new Set(
+      this.players.filter(Boolean).map((p) => p.name.toLowerCase()),
+    );
     for (let i = 2; taken.has(name.toLowerCase()); i++) {
       name = cleanName(hello.name).slice(0, 15) + ' ' + i;
     }
@@ -145,12 +147,16 @@ export class Room {
       tick: TICK_HZ,
       now: this.serverTime(),
       interest: INTEREST_RADIUS,
-      players: this.players.filter((o) => o && o !== p).map((o) => this.publicInfo(o)),
+      players: this.players
+        .filter((o) => o && o !== p)
+        .map((o) => this.publicInfo(o)),
       vehicles: [...this.vehicles.values()].map((v) => this.vehicleInfo(v)),
       world: this.worldInfo(),
     });
     this.broadcast({ t: 'join', ...this.publicInfo(p) }, p);
-    this.log(`[room ${this.code}] ${name} joined as #${slot} (${this.count()}/${MAX_PLAYERS})`);
+    this.log(
+      `[room ${this.code}] ${name} joined as #${slot} (${this.count()}/${MAX_PLAYERS})`,
+    );
     return p;
   }
 
@@ -171,7 +177,9 @@ export class Room {
       }
     }
     this.broadcast({ t: 'leave', id: p.id, name: p.name });
-    this.log(`[room ${this.code}] ${p.name} left (${this.count()}/${MAX_PLAYERS})`);
+    this.log(
+      `[room ${this.code}] ${p.name} left (${this.count()}/${MAX_PLAYERS})`,
+    );
   }
 
   publicInfo(p) {
@@ -277,7 +285,8 @@ export class Room {
       const dh = Math.hypot(s.x - prev.x, s.z - prev.z);
       const dy = s.y - prev.y;
       const vmax = inVeh || prev.flags & F_IN_VEHICLE ? VEHICLE_MAX : FOOT_MAX;
-      const upMax = inVeh || prev.flags & F_IN_VEHICLE ? UP_MAX_VEHICLE : UP_MAX_FOOT;
+      const upMax =
+        inVeh || prev.flags & F_IN_VEHICLE ? UP_MAX_VEHICLE : UP_MAX_FOOT;
       const okH = dh <= vmax * dt * 1.25 + SLACK;
       const okV = dy <= upMax * dt * 1.25 + SLACK;
       if (!okH || !okV) {
@@ -351,7 +360,10 @@ export class Room {
           ? m.outfit.slice(0, 16).map((s) => String(s).slice(0, 40))
           : p.outfit;
         p.body = sanitizeBody(m.body);
-        this.broadcast({ t: 'look', id: p.id, outfit: p.outfit, body: p.body }, p);
+        this.broadcast(
+          { t: 'look', id: p.id, outfit: p.outfit, body: p.body },
+          p,
+        );
         break;
       case 'tp':
         // a declared teleport (fast travel, respawn, entering an interior): allowed, but rate limited
@@ -381,7 +393,10 @@ export class Room {
         if (!v || v.owner !== p.id || !validVec(m.p, 3) || !validVec(m.r, 3)) {
           break;
         }
-        if (p.st && Math.hypot(m.p[0] - p.st.x, m.p[2] - p.st.z) > INTEREST_DROP) {
+        if (
+          p.st &&
+          Math.hypot(m.p[0] - p.st.x, m.p[2] - p.st.z) > INTEREST_DROP
+        ) {
           break;
         }
         v.p = m.p.map(Number);
@@ -452,7 +467,11 @@ export class Room {
       return;
     }
     const driver = v.driver !== null ? this.players[v.driver] : null;
-    const occupied = driver && driver.st && driver.st.seat !== SEAT_NONE && driver.st.veh === v.id;
+    const occupied =
+      driver &&
+      driver.st &&
+      driver.st.seat !== SEAT_NONE &&
+      driver.st.veh === v.id;
     const near = Math.hypot(v.p[0] - p.st.x, v.p[2] - p.st.z) <= 10;
     if (occupied || !near || v.owner === p.id) {
       this.send(p, { t: 'claim', id: v.id, ok: false });
@@ -506,7 +525,10 @@ export class Room {
     if (Number.isFinite(ip)) {
       p.interpDelay = Math.max(30, Math.min(400, ip));
     }
-    let t = Number.isFinite(clientTime) && p.offset !== null ? clientTime + p.offset : now;
+    let t =
+      Number.isFinite(clientTime) && p.offset !== null
+        ? clientTime + p.offset
+        : now;
     if (t > now || t < now - 1000) {
       t = now;
     }
@@ -541,11 +563,17 @@ export class Room {
     dz /= dl;
     // the muzzle must be at the shooter (a car seat is further from the reported origin)
     const reach = p.st.seat !== SEAT_NONE ? 6 : 3.5;
-    if (Math.hypot(ox - p.st.x, oz - p.st.z) > reach || Math.abs(oy - p.st.y - 1.2) > reach) {
+    if (
+      Math.hypot(ox - p.st.x, oz - p.st.z) > reach ||
+      Math.abs(oy - p.st.y - 1.2) > reach
+    ) {
       return;
     }
     this.stats.shots++;
-    const maxLen = Math.min(W.range, Number.isFinite(m.wd) && m.wd > 0 ? m.wd + 0.5 : W.range);
+    const maxLen = Math.min(
+      W.range,
+      Number.isFinite(m.wd) && m.wd > 0 ? m.wd + 0.5 : W.range,
+    );
     const tv = this.viewTime(p, m.ct, now, m.ip, m.vt);
     const pos = { x: 0, y: 0, z: 0 };
     let best = null;
@@ -737,7 +765,8 @@ export class Room {
       }
       // count first (the header carries it), then write
       let n = 0;
-      const masks = this._masks || (this._masks = new Array(MAX_PLAYERS).fill(0));
+      const masks =
+        this._masks || (this._masks = new Array(MAX_PLAYERS).fill(0));
       for (const o of list) {
         const m = deltaMask(r.sent.get(o.id), o);
         masks[o.id] = m;

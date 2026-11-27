@@ -111,7 +111,8 @@ function metrics() {
         !P[j][1]
       )
         continue;
-      const depth = SEG[i][2] + SEG[j][2] - segDist(P[i][0], P[i][1], P[j][0], P[j][1]);
+      const depth =
+        SEG[i][2] + SEG[j][2] - segDist(P[i][0], P[i][1], P[j][0], P[j][1]);
       if (depth > 0.025) {
         pen = Math.max(pen, depth);
         penPairs.push(SEG[i][0] + '/' + SEG[j][0]);
@@ -134,7 +135,9 @@ function metrics() {
   }
   const elbow = [];
   for (const s of ['Left', 'Right'])
-    elbow.push(+bend(s + 'Arm', s + 'ForeArm', s + 'Hand', right).ang.toFixed(2));
+    elbow.push(
+      +bend(s + 'Arm', s + 'ForeArm', s + 'Hand', right).ang.toFixed(2),
+    );
   const hd = wp('HeadTop_End') || wp('Head'),
     nk = wp('Neck'),
     sp = wp('Spine2');
@@ -227,7 +230,11 @@ let sheet = null,
   sctx = null;
 window.bench = {
   // run one scenario; frames = seconds at which to grab a tile; returns { sheet dataURL, metrics per frame, worst }
-  run(name, frames = [0, 0.12, 0.25, 0.45, 0.7, 1.0, 1.5, 2.2, 3.2, 4.5], tile = [380, 380]) {
+  run(
+    name,
+    frames = [0, 0.12, 0.25, 0.45, 0.7, 1.0, 1.5, 2.2, 3.2, 4.5],
+    tile = [380, 380],
+  ) {
     const s = SC[name];
     for (const p of peds.list) {
       p.active = false;
@@ -270,7 +277,11 @@ window.bench = {
       const h = wp('Hips');
       if (h)
         look.lerp(
-          _d.set(h.x, Math.max(h.y, (name === 'stairs' ? 0 : off.y) + 0.55), h.z),
+          _d.set(
+            h.x,
+            Math.max(h.y, (name === 'stairs' ? 0 : off.y) + 0.55),
+            h.z,
+          ),
           Math.min(1, dt * 6),
         );
       c.position.copy(look).add(camOff);
@@ -283,9 +294,14 @@ window.bench = {
     if (s.car) {
       const kmh = s.car,
         v = kmh / 3.6;
-      car = game.vehicles.spawn('sedan', { x: s.pos[0], y: 0, z: s.pos[2] - 9 }, 0, {
-        color: 0x2a6fdb,
-      });
+      car = game.vehicles.spawn(
+        'sedan',
+        { x: s.pos[0], y: 0, z: s.pos[2] - 9 },
+        0,
+        {
+          color: 0x2a6fdb,
+        },
+      );
       let hitDone = false,
         t = 0;
       carDrive = (dt) => {
@@ -304,7 +320,12 @@ window.bench = {
       };
       game.fixedHooks.push((dt) => carDrive && carDrive(dt));
       // drive until contact, then the frames start
-      for (let i = 0; i < 120 && ped.state !== 'down' && ped.state !== 'dead'; i++) game.step(1);
+      for (
+        let i = 0;
+        i < 120 && ped.state !== 'down' && ped.state !== 'dead';
+        i++
+      )
+        game.step(1);
     } else s.fire();
     const W = tile[0],
       H = tile[1];
@@ -337,7 +358,17 @@ window.bench = {
         const X = (fi % COLS) * W,
           Y = Math.floor(fi / COLS) * H;
         sc = Math.min(sw / W, sh / H) * 0.98;
-        sctx.drawImage(cvs, (sw - W * sc) / 2, (sh - H * sc) / 2, W * sc, H * sc, X, Y, W, H);
+        sctx.drawImage(
+          cvs,
+          (sw - W * sc) / 2,
+          (sh - H * sc) / 2,
+          W * sc,
+          H * sc,
+          X,
+          Y,
+          W,
+          H,
+        );
         sctx.fillStyle = 'rgba(0,0,0,.55)';
         sctx.fillRect(X, Y, 92, 20);
         sctx.fillStyle = '#fff';

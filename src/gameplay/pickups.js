@@ -10,7 +10,6 @@ import {
   tryCall,
   distXZ,
   groundAt,
-  sharedBox,
   removeColliderSafe,
 } from './util.js';
 import { buildWeaponModel, libVariants } from './gunModels.js';
@@ -28,24 +27,30 @@ const COLOR = (t) =>
       : WEAP[t].melee
         ? 0xffd9a0
         : 0xffc070
-    : ({ armor: 0x6ab4ff, health: 0x6dff9a, cash: 0x9dff6a, ammo: 0xffd27a }[t] ?? 0xffffff);
+    : ({ armor: 0x6ab4ff, health: 0x6dff9a, cash: 0x9dff6a, ammo: 0xffd27a }[
+        t
+      ] ?? 0xffffff);
 const LABEL = (t) =>
   isWeapon(t)
     ? WEAP[t].name
-    : { armor: 'Body armor', health: 'First-aid kit', cash: 'Cash', ammo: 'Ammo' }[t] || t;
+    : {
+        armor: 'Body armor',
+        health: 'First-aid kit',
+        cash: 'Cash',
+        ammo: 'Ammo',
+      }[t] || t;
 const ICON = (t) => (isWeapon(t) ? 'weapon' : t);
 const HOVER = 0.3; // model center above the ground (m)
 
-function box(w, h, d, mat, x = 0, y = 0, z = 0) {
-  const m = new THREE.Mesh(sharedBox(w, h, d), mat);
-  m.position.set(x, y, z);
-  m.castShadow = true;
-  return m;
-}
 const _protos = new Map();
 function pickupModel(type, color) {
   // non-weapon prototypes are shared; weapons are library models (shared geometry + materials)
-  if (isWeapon(type) || type === 'health' || type === 'ammo' || type === 'armor')
+  if (
+    isWeapon(type) ||
+    type === 'health' ||
+    type === 'ammo' ||
+    type === 'armor'
+  )
     return buildPickupModel(type, color);
   let p = _protos.get(type);
   if (!p) {
@@ -105,7 +110,11 @@ function buildPickupModel(type, color) {
       variant: vars ? vars[(Math.random() * vars.length) | 0] : undefined,
     });
     const d = WEAP[type],
-      small = d.cls === 'handgun' || type === 'microsmg' || type === 'knife' || type === 'grenade';
+      small =
+        d.cls === 'handgun' ||
+        type === 'microsmg' ||
+        type === 'knife' ||
+        type === 'grenade';
     w.scale.setScalar(small ? 1.25 : 1.06);
     g.userData.weapon = w;
     g.userData.variant = w.userData.lib || null;
@@ -121,17 +130,13 @@ function buildPickupModel(type, color) {
     m.scale.setScalar(1.15);
     g.add(m);
   } else if (type === 'cash') {
-    const bill = new THREE.MeshStandardMaterial({
-      color: 0x6fbf5a,
-      emissive: 0x2f7f2a,
-      emissiveIntensity: 0.8,
-      roughness: 0.7,
-    });
-    for (let i = 0; i < 3; i++)
-      g.add(box(0.3, 0.06, 0.14, bill, (i - 1) * 0.05, i * 0.065 - 0.06, (i % 2) * 0.03));
-    g.add(
-      box(0.04, 0.2, 0.15, new THREE.MeshStandardMaterial({ color: 0xe8d070, roughness: 0.5 })),
-    );
+    // Nov 22: the user's banded twenties (Models/Cash 3, mission/money_stack_20.glb), three stacks crossed in a pile
+    for (let i = 0; i < 3; i++) {
+      const m = propModel('cash', (pg) => addRim(pg, color));
+      m.position.set((i - 1) * 0.03, i * 0.037 - 0.07, (i % 2) * 0.02);
+      m.rotation.y = [0.1, -0.5, 0.35][i];
+      g.add(m);
+    }
   } else {
     const m = propModel('ammo_box', (pg) => addRim(pg, color));
     m.scale.setScalar(1.25);
@@ -149,7 +154,9 @@ function settleWeapon(p) {
   w.position.set(0, 0, 0);
   w.rotation.set(0, 0, 0);
   p.root.updateMatrixWorld(true);
-  const c = new THREE.Box3().setFromObject(w, true).getCenter(new THREE.Vector3());
+  const c = new THREE.Box3()
+    .setFromObject(w, true)
+    .getCenter(new THREE.Vector3());
   p.model.worldToLocal(c);
   w.position.copy(c).negate();
   addRim(w, p.color);
@@ -201,6 +208,7 @@ const PROP_URL = {
   crate: '/assets/models/keys/crate.glb',
   first_aid: '/assets/models/pickups/first_aid.glb',
   ammo_box: '/assets/models/pickups/ammo_box.glb',
+  cash: '/assets/models/mission/money_stack_20.glb',
 };
 const _props = new Map();
 let _pgl = null;
@@ -210,7 +218,8 @@ function propTemplate(name) {
       name,
       (async () => {
         if (!_pgl) {
-          const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+          const { GLTFLoader } =
+            await import('three/addons/loaders/GLTFLoader.js');
           _pgl = new GLTFLoader();
         }
         const sc = (await _pgl.loadAsync(PROP_URL[name])).scene;
@@ -313,7 +322,11 @@ export function createPickups(game, G) {
     root.add(model, halo, glint);
     // sit on the real surface (sidewalk, curb, dock planks): ray down onto the fixed colliders around the given point
     let y = pos.y || 0;
-    const gy = tryCall('pickupGround', () => groundAt(game, pos.x, pos.z, y + 0.5), 0);
+    const gy = tryCall(
+      'pickupGround',
+      () => groundAt(game, pos.x, pos.z, y + 0.5),
+      0,
+    );
     if (gy && Math.abs(gy - y) < 1.0) y = gy;
     root.position.set(pos.x, y, pos.z);
     scene.add(root);
@@ -345,7 +358,11 @@ export function createPickups(game, G) {
   }
   // one 0.6 m crate standing on the surface below (x, z), turned by rot; returns { mesh, col }
   function placeCrate(x, y, z, rot) {
-    let gy = tryCall('crateGround', () => groundAt(game, x, z, (y || 0) + 0.6), 0);
+    let gy = tryCall(
+      'crateGround',
+      () => groundAt(game, x, z, (y || 0) + 0.6),
+      0,
+    );
     if (!gy || Math.abs(gy - (y || 0)) > 1) gy = y || 0;
     const mesh = propModel('crate');
     mesh.position.set(x, gy - 0.01, z);
@@ -357,7 +374,12 @@ export function createPickups(game, G) {
       col = world.createCollider(
         RAPIER.ColliderDesc.cuboid(0.3, 0.3, 0.3)
           .setTranslation(x, gy + 0.29, z)
-          .setRotation({ x: 0, y: Math.sin(rot / 2), z: 0, w: Math.cos(rot / 2) }),
+          .setRotation({
+            x: 0,
+            y: Math.sin(rot / 2),
+            z: 0,
+            w: Math.cos(rot / 2),
+          }),
       );
     } catch (e) {
       col = null;
@@ -380,7 +402,10 @@ export function createPickups(game, G) {
     (pointNear(game, spawnPt, 5, 14, 'sidewalk', false, 120)?.position ?? null);
   if (stashPos) {
     const sp1 = spawn('pistol', stashPos, { ammo: 45 });
-    const sp2 = spawn('ammo', stashPos.clone().add(new THREE.Vector3(1.4, 0, 0.6)));
+    const sp2 = spawn(
+      'ammo',
+      stashPos.clone().add(new THREE.Vector3(1.4, 0, 0.6)),
+    );
     if (sp1) sp1.starter = true;
     if (sp2) sp2.starter = true;
     placeCrate(stashPos.x - 1.0, stashPos.y, stashPos.z - 0.6, 0.35);
@@ -531,9 +556,12 @@ export function createPickups(game, G) {
     if (!C) return { items, crates };
     const center = new THREE.Vector3(cell.cx, 0, cell.cz);
     const zone = C.zoneAt(cell.cx, cell.cz);
-    if (zone === 'water' && !C.sidewalkPoint(center, 0, 110)) return { items, crates };
+    if (zone === 'water' && !C.sidewalkPoint(center, 0, 110))
+      return { items, crates };
     const pool = POOLS[zone] || POOLS.default;
-    const n = 3 + (['downtown', 'business', 'nightlife', 'beach'].includes(zone) ? 1 : 0);
+    const n =
+      3 +
+      (['downtown', 'business', 'nightlife', 'beach'].includes(zone) ? 1 : 0);
     for (let i = 0; i < n; i++) {
       const p = C.sidewalkPoint(center, 0, 115, null, { tries: 6 });
       if (!p) continue;
@@ -551,7 +579,13 @@ export function createPickups(game, G) {
         respawnAt: 0,
       });
     }
-    const cacheChance = ['beach', 'industrial', 'port', 'park', 'causeway'].includes(zone)
+    const cacheChance = [
+      'beach',
+      'industrial',
+      'port',
+      'park',
+      'causeway',
+    ].includes(zone)
       ? 0.4
       : 0.18;
     if (Math.random() < cacheChance) {
@@ -663,7 +697,8 @@ export function createPickups(game, G) {
         had = inv.includes(t);
       if (d.melee && had) return false;
       const add = p.ammo ?? d.ammoPick ?? 30;
-      if (W?.give) W.give(t, d.melee ? 0 : add, { variant: p.variant || undefined });
+      if (W?.give)
+        W.give(t, d.melee ? 0 : add, { variant: p.variant || undefined });
       else {
         if (!had) inv.push(t);
         if (!d.melee) P.ammo[t] = (P.ammo[t] || 0) + add;
@@ -671,12 +706,17 @@ export function createPickups(game, G) {
       msg = had ? `${d.name}: +${add} ammo` : `Picked up: ${d.name}`;
       sfx(game, d.melee ? 'pickup' : 'reload', p.pos, 0.8);
     } else if (t === 'ammo') {
-      const guns = Object.keys(WEAP).filter((g2) => inv.includes(g2) && !WEAP[g2].melee);
+      const guns = Object.keys(WEAP).filter(
+        (g2) => inv.includes(g2) && !WEAP[g2].melee,
+      );
       if (!guns.length) return false;
       for (const g2 of guns) {
         const n = Math.max(
           1,
-          Math.round((WEAP[g2].ammoPack || WEAP[g2].ammoPick || 30) * (WEAP[g2].throw ? 1 : 0.6)),
+          Math.round(
+            (WEAP[g2].ammoPack || WEAP[g2].ammoPick || 30) *
+              (WEAP[g2].throw ? 1 : 0.6),
+          ),
         );
         if (W?.buyAmmo) W.buyAmmo(g2, n);
         else P.ammo[g2] = (P.ammo[g2] || 0) + n;
@@ -713,11 +753,20 @@ export function createPickups(game, G) {
     if (!hinted && stash && game.ui && !game.ui.title && t > 3) {
       hinted = true;
       tryCall('notify', () =>
-        game.hud?.notify?.("Psst: there's a pistol stashed nearby. It's marked on your map.", 6000),
+        game.hud?.notify?.(
+          "Psst: there's a pistol stashed nearby. It's marked on your map.",
+          6000,
+        ),
       );
     }
     for (let i = list.length - 1; i >= 0; i--) {
       const p = list[i];
+      // a story set piece (api.quiet): nothing lying around in it; a dropped one there is gone
+      if (quiet.size && inQuiet(p.pos)) {
+        if (p.temp) remove(p);
+        else p.root.visible = false;
+        continue;
+      }
       if (!p.active) {
         p.respawnT -= dt;
         if (p.respawnT <= 0 && distXZ(p.pos, pp) > 25) {
@@ -758,13 +807,19 @@ export function createPickups(game, G) {
         p.model.position.y + 0.1,
         Math.cos(t * 0.9 + p.phase) * 0.06,
       );
-      p.glint.scale.setScalar((0.18 + Math.min(0.5, d * 0.03)) * (0.7 + 0.6 * flash));
+      p.glint.scale.setScalar(
+        (0.18 + Math.min(0.5, d * 0.03)) * (0.7 + 0.6 * flash),
+      );
       const night = 1 - (game.env?.dayFactor ?? 1);
       p.halo.material.opacity = 0.42 + night * 0.25;
       for (const m of _rimMats.values())
-        m.uniforms.uI.value = (0.8 + 0.2 * Math.sin(t * 2.2)) * (0.55 + night * 0.5);
+        m.uniforms.uI.value =
+          (0.8 + 0.2 * Math.sin(t * 2.2)) * (0.55 + night * 0.5);
       const r = inCar ? 2.6 : 1.3;
+      // a weapon dropped by the carry limit (weapons.js) waits until the player has stepped away from it
+      if (p.holdOff && d > 2.2) p.holdOff = false;
       if (
+        !p.holdOff &&
         !dead &&
         d < r &&
         Math.abs(p.pos.y - pp.y) < 2.2 &&
@@ -787,7 +842,29 @@ export function createPickups(game, G) {
       }
     }
   }
-  const api = { list, spawn, remove, update, caches, streamer };
+  // Quiet zones (user, Nov 22: "there probably shouldn't be random money on the ground" by the robbery set): no
+  // pickup shows or can be taken within r of (x, z) until the returned release function is called.
+  const quiet = new Set();
+  function inQuiet(pos) {
+    for (const q of quiet) {
+      if (Math.hypot(pos.x - q.x, pos.z - q.z) < q.r) return true;
+    }
+    return false;
+  }
+  function quietZone(x, z, r) {
+    const q = { x, z, r };
+    quiet.add(q);
+    return () => quiet.delete(q);
+  }
+  const api = {
+    list,
+    spawn,
+    remove,
+    update,
+    caches,
+    streamer,
+    quiet: quietZone,
+  };
   game.pickups = api;
   return api;
 }

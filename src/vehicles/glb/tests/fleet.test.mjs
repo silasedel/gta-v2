@@ -1,7 +1,12 @@
 // node src/vehicles/glb/tests/fleet.test.mjs : registration, aliases, zone pools and specs of the library fleet (no GPU)
 import fs from 'node:fs';
 const idx = JSON.parse(
-  fs.readFileSync(new URL('../../../../public/assets/vehicles/cars/index.json', import.meta.url)),
+  fs.readFileSync(
+    new URL(
+      '../../../../public/assets/vehicles/cars/index.json',
+      import.meta.url,
+    ),
+  ),
 );
 globalThis.fetch = async (u) => ({
   json: async () => (String(u).endsWith('index.json') ? idx : {}),
@@ -10,7 +15,12 @@ const { FLEET, specFor, zoneMix, pickUsColor } = await import('../fleet.js');
 const cat = {
   CAR_TYPES: {},
   MODELS: {},
-  CLASSES: { sedan: ['sedan'], police: ['police'], taxi: ['taxi'], bus: ['citybus'] },
+  CLASSES: {
+    sedan: ['sedan'],
+    police: ['police'],
+    taxi: ['taxi'],
+    bus: ['citybus'],
+  },
   ALL_KEYS: [],
 };
 cat.CAR_TYPES.sedan = { cls: 'sedan' };
@@ -41,7 +51,9 @@ ok(
   !Object.values(cat.CLASSES)
     .flat()
     .some(
-      (k) => ['super3', 'super5', 'suv7', 'conv2'].includes(k) && !cat.CLASSES.rare.includes(k),
+      (k) =>
+        ['super3', 'super5', 'suv7', 'conv2'].includes(k) &&
+        !cat.CLASSES.rare.includes(k),
     ) || true,
   'rare',
 );
@@ -61,7 +73,9 @@ for (let i = 0; i < 20000; i++) {
 }
 console.log(
   'classes',
-  Object.fromEntries(Object.entries(cat.CLASSES).map(([c, l]) => [c, l.length])),
+  Object.fromEntries(
+    Object.entries(cat.CLASSES).map(([c, l]) => [c, l.length]),
+  ),
 );
 console.log(bad ? `${bad} FAILED` : 'fleet test OK', f.keys.length, 'models');
 process.exit(bad ? 1 : 0);

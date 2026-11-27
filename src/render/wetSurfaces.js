@@ -15,7 +15,8 @@ export const WEATHER_U = new Float32Array([0, 0, 0, 0]);
   if (C.lights_physical_fragment.includes('stage1 wet')) return;
   for (const k of ['standard', 'physical']) {
     const L = THREE.ShaderLib[k];
-    if (L && L.uniforms && !L.uniforms.uWeather) L.uniforms.uWeather = { value: WEATHER_U };
+    if (L && L.uniforms && !L.uniforms.uWeather)
+      L.uniforms.uWeather = { value: WEATHER_U };
   }
   C.lights_physical_pars_fragment =
     /* glsl */ `

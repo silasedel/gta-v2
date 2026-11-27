@@ -2,7 +2,14 @@
 // (`setpieces.nico_house`: x, z, heading), builds the self-contained set piece there, creates its Rapier colliders,
 // feeds its lights to the clustered lamp system and runs its interactions (E). Nothing here hard-codes world coordinates.
 import { buildNicoHouse, PLAN } from './index.js';
-import { CAR_SPOTS, PLANTING, LITTER, DRIVE, DRIVE_PUDDLE, FRONT_ROAD } from './yard.data.js';
+import {
+  CAR_SPOTS,
+  PLANTING,
+  LITTER,
+  DRIVE,
+  DRIVE_PUDDLE,
+  FRONT_ROAD,
+} from './yard.data.js';
 import { patchPuddles } from '../../ground/puddles.js';
 import { lots as houseLots } from '../houses/lots.js';
 import { R4, R8, P4, toS, plantClear, HtoG, BtoG, GtoH } from './r4/plan4.js';
@@ -11,7 +18,9 @@ import { NICO_MAP_LAND } from './mapPatch.data.js';
 // r2-perf: the yard ground collider as a triangle mesh with the SAME vertices and cell triangulation as the heightfield
 // descriptor. Rapier's heightfield has no BVH, so the player's character controller paid ~2.2 ms per call standing in the
 // yard (3 calls a frame at the spawn: ~7 ms); the trimesh is ~0.13 ms. Same surface. ?hftri=0 = the heightfield (A/B).
-const HF_TRI = !(typeof location !== 'undefined' && /[?&]hftri=0\b/.test(location.search));
+const HF_TRI = !(
+  typeof location !== 'undefined' && /[?&]hftri=0\b/.test(location.search)
+);
 function hfTrimesh(RAPIER, c) {
   const nr = c.nrows,
     nc = c.ncols,
@@ -47,7 +56,8 @@ function hfTrimesh(RAPIER, c) {
 }
 
 export const order = 65; // after vegetation (60)
-const KEYS_OFF = typeof location !== 'undefined' && /[?&]keys=0\b/.test(location.search);
+const KEYS_OFF =
+  typeof location !== 'undefined' && /[?&]keys=0\b/.test(location.search);
 export const HOUSE_YAW = 0.72; // rad, house frame vs the layout's street frame (see initV2)
 
 export async function initV2(game) {
@@ -56,10 +66,13 @@ export async function initV2(game) {
   let spot = null,
     temporary = false;
   try {
-    const base = (import.meta.env?.BASE_URL ?? '/') + 'assets/world/layout.json';
+    const base =
+      (import.meta.env?.BASE_URL ?? '/') + 'assets/world/layout.json';
     const d = await (await fetch(base, { cache: 'no-cache' })).json(),
       sp = d.setpieces ?? d.data?.setpieces;
-    spot = Array.isArray(sp) ? sp.find((s) => s.id === 'nico_house') : sp?.nico_house;
+    spot = Array.isArray(sp)
+      ? sp.find((s) => s.id === 'nico_house')
+      : sp?.nico_house;
     if (spot?.position)
       spot = {
         ...spot,
@@ -73,7 +86,9 @@ export async function initV2(game) {
     const s0 = game.city?.playerSpawn;
     spot = { x: (s0?.x ?? 0) + 60, z: (s0?.z ?? 0) + 60, heading: 0 };
     temporary = true;
-    console.warn('[nicoHouse] layout.json has no setpieces.nico_house: using a temporary spot');
+    console.warn(
+      '[nicoHouse] layout.json has no setpieces.nico_house: using a temporary spot',
+    );
   }
   // r2-keys (Nov 17, user review item 16): the house is turned HOUSE_YAW within its lot so that, from the west deck corner, the
   // view runs diagonally across the yard to the STOP corner of Pelican Point Ln exactly as in the front-deck mock-up (the
@@ -81,9 +96,16 @@ export async function initV2(game) {
   // spot.streetHeading (the neighbors in keysStreet.data.js and the dock line are in that frame); spot.heading is the house frame.
   // ?nhyaw=<rad> overrides the turn (0 = the house as it stood before).
   {
-    const q = typeof location !== 'undefined' && /[?&]nhyaw=(-?[\d.]+)/.exec(location.search),
+    const q =
+        typeof location !== 'undefined' &&
+        /[?&]nhyaw=(-?[\d.]+)/.exec(location.search),
       yaw = temporary ? 0 : q ? +q[1] : HOUSE_YAW;
-    spot = { ...spot, streetHeading: spot.heading || 0, heading: (spot.heading || 0) + yaw, yaw };
+    spot = {
+      ...spot,
+      streetHeading: spot.heading || 0,
+      heading: (spot.heading || 0) + yaw,
+      yaw,
+    };
   }
   // keys pass: Nico's lot is hand dressed (yard.data.js); reserve it so the countryside scatter and the house generator keep out
   if (!temporary)
@@ -209,7 +231,8 @@ export async function initV2(game) {
     gAt(spot.x, spot.z + 12),
     gAt(spot.x, spot.z - 12),
   ].filter((v) => v !== null);
-  const gcOff = typeof location !== 'undefined' && /[?&]groundfix=0/.test(location.search);
+  const gcOff =
+    typeof location !== 'undefined' && /[?&]groundfix=0/.test(location.search);
   // r8 (SPEC: timber seawalls with a drop of a few feet to the water): the lot is built up (fill behind the bulkheads, as Keys lots are);
   // the yard sheet ramps down to the terrain at its open edges and to the asphalt at the road
   const R8RAISE = R8 && !temporary ? 0.62 : 0;
@@ -232,7 +255,10 @@ export async function initV2(game) {
   // house-local helpers for the builder: water and ground height (relative to the yard grade) at a plan point
   const cH = Math.cos(spot.heading || 0),
     sH = Math.sin(spot.heading || 0);
-  const toW = (lx, lz) => [spot.x + lx * cH + lz * sH, spot.z - lx * sH + lz * cH];
+  const toW = (lx, lz) => [
+    spot.x + lx * cH + lz * sH,
+    spot.z - lx * sH + lz * cH,
+  ];
   const waterAt = game.city?.isWater
     ? (lx, lz) => {
         const [x, z] = toW(lx, lz);
@@ -253,7 +279,10 @@ export async function initV2(game) {
         const [bx, bz] = P[i + 1];
         const dx = bx - ax;
         const dz = bz - az;
-        const t = Math.max(0, Math.min(1, ((lx - ax) * dx + (lz - az) * dz) / (dx * dx + dz * dz)));
+        const t = Math.max(
+          0,
+          Math.min(1, ((lx - ax) * dx + (lz - az) * dz) / (dx * dx + dz * dz)),
+        );
         best = Math.min(best, Math.hypot(lx - ax - dx * t, lz - az - dz * t));
       }
     }
@@ -285,7 +314,10 @@ export async function initV2(game) {
       /* */
     }
     if (!r || !r.edge) return Math.min(25, own);
-    return Math.min(own, Math.hypot(r.point.x - x, r.point.z - z) - r.edge.width / 2);
+    return Math.min(
+      own,
+      Math.hypot(r.point.x - x, r.point.z - z) - r.edge.width / 2,
+    );
   };
   const groundAt = (lx, lz) => {
     const [x, z] = toW(lx, lz);
@@ -310,7 +342,16 @@ export async function initV2(game) {
         break;
       }
     if (zw !== null)
-      dock = { ...PLAN.dock, kit: true, x: X, z1: zw + 0.2, zw, z0: zw - 12.5, y: 0.4, yaw: Y }; // starts at the waterline (lead review: nothing of the dock on the sand)
+      dock = {
+        ...PLAN.dock,
+        kit: true,
+        x: X,
+        z1: zw + 0.2,
+        zw,
+        z0: zw - 12.5,
+        y: 0.4,
+        yaw: Y,
+      }; // starts at the waterline (lead review: nothing of the dock on the sand)
   }
   const house = await buildNicoHouse(THREE, {
     dock,
@@ -347,14 +388,21 @@ export async function initV2(game) {
           ym = o.material;
       });
       if (ym) {
-        const p = new THREE.Vector3(DRIVE_PUDDLE.x, 0, DRIVE_PUDDLE.z).applyMatrix4(g.matrixWorld);
+        const p = new THREE.Vector3(
+          DRIVE_PUDDLE.x,
+          0,
+          DRIVE_PUDDLE.z,
+        ).applyMatrix4(g.matrixWorld);
         patchPuddles(ym, [{ x: p.x, z: p.z, r: DRIVE_PUDDLE.r }]);
         ym.needsUpdate = true;
       }
     } catch (e) {
       console.warn('[nicoHouse] puddle', e);
     }
-  const qH = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), spot.heading || 0);
+  const qH = new THREE.Quaternion().setFromAxisAngle(
+    new THREE.Vector3(0, 1, 0),
+    spot.heading || 0,
+  );
 
   // ---- colliders: one fixed body at the house origin, descriptors are house-local ----
   const body = world.createRigidBody(
@@ -364,7 +412,13 @@ export async function initV2(game) {
   );
   const live = new Map();
   const okC = (c) => {
-    const n = [...(c.p || []), ...(c.q || []), ...(c.h || []), c.r ?? 1, c.hh ?? 1];
+    const n = [
+      ...(c.p || []),
+      ...(c.q || []),
+      ...(c.h || []),
+      c.r ?? 1,
+      c.hh ?? 1,
+    ];
     return (
       n.every(Number.isFinite) &&
       (!c.h || c.h.every((v) => v > 1e-4)) &&
@@ -424,7 +478,12 @@ export async function initV2(game) {
       game.nicoHouse_canal = installCanal(game, {
         canal: P4.canal,
         wallZ: P4.wallZ,
-        bay: { x0: P4.wallX0, x1: P4.canal.x1 + 18, z0: P4.wallZ - 22, z1: P4.wallZ - 0.05 },
+        bay: {
+          x0: P4.wallX0,
+          x1: P4.canal.x1 + 18,
+          z0: P4.wallZ - 22,
+          z1: P4.wallZ - 0.05,
+        },
         sea,
         toWorld: (hx, hz) => {
           const [gx, gz] = HtoG(hx, hz);
@@ -444,7 +503,11 @@ export async function initV2(game) {
   const anchors = {};
   for (const [k, a] of Object.entries(house.anchors))
     if (a?.pos)
-      anchors[k] = { ...a, pos: toWorld(a.pos), heading: (a.heading || 0) + (spot.heading || 0) };
+      anchors[k] = {
+        ...a,
+        pos: toWorld(a.pos),
+        heading: (a.heading || 0) + (spot.heading || 0),
+      };
 
   // ---- lights -> clustered lamps (added / removed as they switch) ----
   const lampIds = new Map(),
@@ -483,7 +546,8 @@ export async function initV2(game) {
     player: new THREE.Vector3(),
   };
   const P = game.player,
-    fwd = new THREE.Vector3();
+    fwd = new THREE.Vector3(),
+    promptPt = new THREE.Vector3();
   let near = null,
     lightT = 0,
     shownHelp = false;
@@ -510,7 +574,9 @@ export async function initV2(game) {
     }
     near = null;
     if (dist < 45 && !P.state.inVehicle && !game.ui?.paused) {
-      fwd.set(Math.sin(P.heading), 0, Math.cos(P.heading)).applyQuaternion(qH.clone().invert());
+      fwd
+        .set(Math.sin(P.heading), 0, Math.cos(P.heading))
+        .applyQuaternion(qH.clone().invert());
       let bs = 1e9;
       for (const it of house.interact) {
         if (it.enabled === false) continue;
@@ -528,8 +594,12 @@ export async function initV2(game) {
       }
     }
     if (near) {
+      // world prompt on the thing itself (it.pos is in the house frame)
+      const it = near;
       game.hud?.help?.(
         `Press <b>E</b>: ${typeof near.label === 'function' ? near.label() : near.label}`,
+        () =>
+          it.anchor?.() || promptPt.copy(it.pos).applyMatrix4(g.matrixWorld),
       );
       shownHelp = true;
       if (game.input.pressed('KeyE') && !game.ui?.phoneOpen) {
@@ -565,7 +635,13 @@ export async function initV2(game) {
               [bx, bz] = P[i + 1],
               dx = bx - ax,
               dz = bz - az,
-              t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
+              t = Math.max(
+                0,
+                Math.min(
+                  1,
+                  ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz),
+                ),
+              );
             b = Math.min(b, Math.hypot(x - ax - dx * t, z - az - dz * t));
           }
           return b;
@@ -578,9 +654,11 @@ export async function initV2(game) {
         for (let k = 0; k < n; k++) {
           const a = i * 2.39 + k * 2.1,
             dd = r * (0.25 + (0.45 * ((i * 7 + k * 3) % 5)) / 4),
-            p = new T.Vector3(x + Math.cos(a) * dd, 0, z + Math.sin(a) * dd).applyMatrix4(
-              g.matrixWorld,
-            );
+            p = new T.Vector3(
+              x + Math.cos(a) * dd,
+              0,
+              z + Math.sin(a) * dd,
+            ).applyMatrix4(g.matrixWorld);
           out.push({
             x: p.x,
             z: p.z,
@@ -614,9 +692,20 @@ export async function initV2(game) {
   // stair flights in world space for the player's foot IK: { o (top nosing, flight center), dir (downhill), side, w, n, rise, run, yTop }
   const stairs = (house.stairs || []).map((f) => {
     const o = toWorld(new THREE.Vector3(f.x, f.y, f.z)),
-      dir = new THREE.Vector3(f.dir[0], 0, f.dir[1]).applyQuaternion(qH).normalize(),
+      dir = new THREE.Vector3(f.dir[0], 0, f.dir[1])
+        .applyQuaternion(qH)
+        .normalize(),
       side = new THREE.Vector3(-dir.z, 0, dir.x);
-    return { o, dir, side, w: f.w, n: f.n, rise: f.rise, run: f.run, yTop: o.y };
+    return {
+      o,
+      dir,
+      side,
+      w: f.w,
+      n: f.n,
+      rise: f.rise,
+      run: f.run,
+      yTop: o.y,
+    };
   });
   game.nicoHouse = {
     house,
@@ -672,6 +761,8 @@ function mooredSkiff(game, g, a) {
     tries = 0;
   const lv = { x: 0, y: 0, z: 0 },
     av = { x: 0, y: 0, z: 0 };
+  const tq = new game.THREE.Quaternion();
+  const te = new game.THREE.Euler();
   game.updaters.push(function nicoSkiff(dt) {
     if (!boat) {
       if ((t -= dt) > 0 || tries > 120) return;
@@ -701,7 +792,8 @@ function mooredSkiff(game, g, a) {
       });
       return;
     }
-    if (boat.disposed || boat.playerDriven || boat.everDriven || boat.frozen) return;
+    if (boat.disposed || boat.playerDriven || boat.everDriven || boat.frozen)
+      return;
     if ((t -= dt) > 0) return;
     t = 0.2; // 5 Hz (rapier's translation() / linvel() allocate)
     // mooring lines: pull gently back to the slip and to the slip's heading
@@ -715,6 +807,21 @@ function mooredSkiff(game, g, a) {
       lv.y = v.y;
       lv.z = v.z * 0.8 + dz * 0.4;
       boat.body.setLinvel(lv, true);
+    }
+    // Nov 22: the lines also keep her level. In the deepened bay strip (canal.js) she settled bow-up at 30 degrees after
+    // her first seconds against the platform and stayed so; a moored hull is held upright, so any tilt over ~8 degrees
+    // is taken out (yaw kept).
+    const q = boat.body.rotation();
+    tq.set(q.x, q.y, q.z, q.w);
+    te.setFromQuaternion(tq, 'YXZ');
+    if (Math.abs(te.x) > 0.14 || Math.abs(te.z) > 0.14) {
+      te.set(te.x * 0.5, te.y, te.z * 0.5, 'YXZ');
+      tq.setFromEuler(te);
+      boat.body.setRotation({ x: tq.x, y: tq.y, z: tq.z, w: tq.w }, true);
+      av.x = 0;
+      av.y = 0;
+      av.z = 0;
+      boat.body.setAngvel(av, true);
     }
     let dh = a.heading - boat.heading;
     dh = Math.atan2(Math.sin(dh), Math.cos(dh));
@@ -736,14 +843,22 @@ function plantYard(game, g) {
   const T = game.THREE,
     byKind = new Map();
   for (const [kind, lx, lz, o = {}] of PLANTING) {
-    if (R4 && plantClear(...toS(lx, lz), kind === 'palm' || /palm/.test(kind) ? 1.6 : 0.8))
+    if (
+      R4 &&
+      plantClear(
+        ...toS(lx, lz),
+        kind === 'palm' || /palm/.test(kind) ? 1.6 : 0.8,
+      )
+    )
       continue; // r4: the rebuilt house's footprint
     // r2-keys: inside the lot the plants stand on the yard sheet (its swells), not on the terrain under it
     const yy = g.userData.yardY,
       p = new T.Vector3(lx, 0, lz).applyMatrix4(g.matrixWorld),
+      gT = game.city?.groundHeightAt?.(p.x, p.z),
+      // off the lot the yard sheet dives under the terrain: those plants stand on the terrain (Nov 20: the far-bank planting sank)
       y = yy
-        ? g.position.y + yy(lx, lz) - 0.04 + (o.yOff || 0)
-        : (game.city?.groundHeightAt?.(p.x, p.z) ?? p.y);
+        ? Math.max(g.position.y + yy(lx, lz), gT ?? -1e9) - 0.04 + (o.yOff || 0)
+        : (gT ?? p.y);
     if (typeof V.place === 'function') {
       try {
         V.place(kind, p.x, p.z, { ...o, y, keepY: !!yy, owner: 'nicoHouse' });
@@ -755,7 +870,13 @@ function plantYard(game, g) {
     if (!V.kinds?.includes?.(kind)) continue;
     let l = byKind.get(kind);
     if (!l) byKind.set(kind, (l = []));
-    l.push({ x: p.x, y, z: p.z, ry: (lx * 7.1 + lz * 3.3) % 6.28, s: o.s || 1 });
+    l.push({
+      x: p.x,
+      y,
+      z: p.z,
+      ry: (lx * 7.1 + lz * 3.3) % 6.28,
+      s: o.s || 1,
+    });
   }
   // mangroves on the shore fringe at both ends of Nico's riprap (part 06 measured the waterline: anchors.shore, house-local)
   const shore = game.nicoHouse?.house?.anchors?.shore || g.userData.shore || [];
@@ -766,7 +887,13 @@ function plantYard(game, g) {
     if (V.kinds?.includes?.('mangrove')) {
       let l = byKind.get('mangrove');
       if (!l) byKind.set('mangrove', (l = []));
-      l.push({ x: p.x, y, z: p.z, ry: lx * 3.1, s: 0.7 + ((((lx * 13) % 1) + 1) % 1) * 0.4 });
+      l.push({
+        x: p.x,
+        y,
+        z: p.z,
+        ry: lx * 3.1,
+        s: 0.7 + ((((lx * 13) % 1) + 1) % 1) * 0.4,
+      });
     }
   }
   if (V.field)
@@ -795,9 +922,11 @@ function blockFrontRoad(game, g) {
       const [bx, bz] = P[i + 1];
       const len = Math.hypot(bx - ax, bz - az);
       for (let t = 0; t <= len; t += r) {
-        p.set(ax + ((bx - ax) * t) / len, 0, az + ((bz - az) * t) / len).applyMatrix4(
-          g.matrixWorld,
-        );
+        p.set(
+          ax + ((bx - ax) * t) / len,
+          0,
+          az + ((bz - az) * t) / len,
+        ).applyMatrix4(g.matrixWorld);
         V.block(p.x, p.z, r);
       }
     }

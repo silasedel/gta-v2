@@ -20,7 +20,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
   await b.goto('http://127.0.0.1:5200/?mute');
   await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 600);
   await startGame(b);
-  await b.eval(`(() => { game.timeExternal = true; game.timeOfDay = 11; return 1; })()`);
+  await b.eval(
+    `(() => { game.timeExternal = true; game.timeOfDay = 11; return 1; })()`,
+  );
   await b.eval(fs.readFileSync('tools/v2/physics/labPage.js', 'utf8'));
   await b.eval(`JSON.stringify(__lab.findSpot(${at[0]}, ${at[1]}))`);
   await b.eval(
@@ -32,7 +34,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
     await b.key('Enter', false, 'Enter');
     await b.sleep(700);
   }
-  await b.eval(`__lab.spawn('sedan3', 0).then(() => { __lab.v.playerDriven = false; return 1; })`);
+  await b.eval(
+    `__lab.spawn('sedan3', 0).then(() => { __lab.v.playerDriven = false; return 1; })`,
+  );
   await b.eval(
     `(() => { const S = __lab.spot, v = __lab.v; const t = v.body.translation(); game.teleport(t.x + S.rx * 2.2, undefined, t.z + S.rz * 2.2); return 1; })()`,
   );
@@ -52,7 +56,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
   );
   for (let k = 0; k < 6; k++) {
     await b.sleep(1800);
-    await b.screenshot(`${OUT}/chase_${String(k).padStart(2, '0')}.jpg`, { quality: 90 });
+    await b.screenshot(`${OUT}/chase_${String(k).padStart(2, '0')}.jpg`, {
+      quality: 90,
+    });
   }
   await runP;
   const r = JSON.parse(

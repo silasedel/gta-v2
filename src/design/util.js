@@ -43,7 +43,8 @@ export function rng(seed) {
 export const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 export const lerp = (a, b, t) => a + (b - a) * t;
 export function hexToRgb(hex) {
-  if (typeof hex === 'number') return [(hex >> 16) & 255, (hex >> 8) & 255, hex & 255];
+  if (typeof hex === 'number')
+    return [(hex >> 16) & 255, (hex >> 8) & 255, hex & 255];
   let h = String(hex).replace('#', '');
   if (h.length === 3)
     h = h
@@ -69,7 +70,11 @@ export const hexNum = (hex) => {
 export function mix(a, b, t) {
   const A = hexToRgb(a),
     B = hexToRgb(b);
-  return rgbToHex(lerp(A[0], B[0], t), lerp(A[1], B[1], t), lerp(A[2], B[2], t));
+  return rgbToHex(
+    lerp(A[0], B[0], t),
+    lerp(A[1], B[1], t),
+    lerp(A[2], B[2], t),
+  );
 }
 export const lighten = (c, t) => mix(c, '#ffffff', t);
 export const darken = (c, t) => mix(c, '#000000', t);
@@ -120,7 +125,12 @@ export function toHsl(hex) {
     d = mx - mn;
   if (!d) return [0, 0, l];
   const s = d / (1 - Math.abs(2 * l - 1));
-  const h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  const h =
+    mx === r
+      ? ((g - b) / d + 6) % 6
+      : mx === g
+        ? (b - r) / d + 2
+        : (r - g) / d + 4;
   return [h * 60, s, l];
 }
 export function shiftHsl(hex, dh = 0, ds = 0, dl = 0) {
@@ -177,7 +187,11 @@ export function drawSpaced(g, text, x, y, tracking = 0, stroke = false) {
   const total = measureSpaced(g, text, tracking);
   const align = g.textAlign;
   let cx =
-    align === 'center' ? x - total / 2 : align === 'right' || align === 'end' ? x - total : x;
+    align === 'center'
+      ? x - total / 2
+      : align === 'right' || align === 'end'
+        ? x - total
+        : x;
   g.textAlign = 'left';
   for (const ch of text) {
     stroke ? g.strokeText(ch, cx, y) : g.fillText(ch, cx, y);
@@ -238,7 +252,17 @@ export function star(g, cx, cy, r, n = 5, inner = 0.45, rot = -Math.PI / 2) {
   g.closePath();
 }
 // Film-grain style speckle over a region (print texture, wear).
-export function speckle(g, x, y, w, h, count, seed, alpha = 0.06, light = false) {
+export function speckle(
+  g,
+  x,
+  y,
+  w,
+  h,
+  count,
+  seed,
+  alpha = 0.06,
+  light = false,
+) {
   const r = rng(seed);
   for (let i = 0; i < count; i++) {
     g.fillStyle = `rgba(${light ? '255,255,255' : '0,0,0'},${r() * alpha})`;
@@ -263,7 +287,8 @@ export function barcode(g, x, y, w, h, seed, ink = '#111', paper = '#fff') {
   bars.push(1, 0, 1);
   for (let i = 0; i < bars.length; i++) {
     const guard = i < 3 || (i >= 45 && i < 50) || i >= 92;
-    if (bars[i]) g.fillRect(cx, y + h * 0.06, bw + 0.3, h * (guard ? 0.86 : 0.74));
+    if (bars[i])
+      g.fillRect(cx, y + h * 0.06, bw + 0.3, h * (guard ? 0.86 : 0.74));
     cx += bw;
   }
   g.font = `${Math.max(5, Math.round(h * 0.16))}px "Menlo","Courier New",monospace`;

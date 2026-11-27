@@ -30,7 +30,8 @@ export function* fillLandFromWater(
         const k = j * W + i;
         if (!land[k]) {
           calls++;
-          if (!isWater(minX + (i + 0.5) * cell, minZ + (j + 0.5) * cell)) land[k] = 1;
+          if (!isWater(minX + (i + 0.5) * cell, minZ + (j + 0.5) * cell))
+            land[k] = 1;
         }
       }
       if (j % 2 === 1) yield;
@@ -47,7 +48,8 @@ export function* fillLandFromWater(
     d = new Uint16Array(W * H);
   for (let j = 0; j < H; j++) {
     const z = minZ + (j + 0.5) * cell;
-    for (let i = 0; i < W; i++) d[j * W + i] = isWaterRaw(minX + (i + 0.5) * cell, z) ? INF : 0;
+    for (let i = 0; i < W; i++)
+      d[j * W + i] = isWaterRaw(minX + (i + 0.5) * cell, z) ? INF : 0;
     if (j % 8 === 7) yield;
   }
   for (let j = 0; j < H; j++) {

@@ -1,0 +1,44 @@
+{
+ "police_curb": {
+  "eye": [
+   2425.7,
+   0.9,
+   -757.26
+  ],
+  "look": [
+   2426.39,
+   0.35,
+   -750.4
+  ],
+  "player": [
+   2411.62,
+   0,
+   -757.36
+  ],
+  "tod": 13,
+  "fov": 50,
+  "eval": "const T=game.THREE;const v=game.vehicles.spawn(\"police\",new T.Vector3(2426.35,1,-750.79),1.6702963267948965,{police:true});window.__pv=v;\nconst q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),1.6702963267948965);setTimeout(()=>{try{v.body.setTranslation({x:2426.35,y:0.95,z:-750.79},true);v.body.setRotation({x:q.x,y:q.y,z:q.z,w:q.w},true);v.body.setLinvel({x:0,y:0,z:0},true);v.body.setAngvel({x:0,y:0,z:0},true);}catch(e){console.warn(e)}},300);",
+  "settle": 9000,
+  "frames": 2
+ },
+ "police_rear": {
+  "eye": [
+   2419.33,
+   1,
+   -750.6
+  ],
+  "look": [
+   2426.35,
+   0.6,
+   -750.79
+  ],
+  "player": [
+   2411.62,
+   0,
+   -757.36
+  ],
+  "tod": 13,
+  "fov": 50,
+  "settle": 2000
+ }
+}

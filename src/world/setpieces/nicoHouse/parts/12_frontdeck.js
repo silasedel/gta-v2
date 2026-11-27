@@ -46,10 +46,17 @@ export function build(ctx) {
     [7.95, -6.2],
   ];
   for (const [x, z] of posts) {
-    B.box(PW, 0.2, 3.1, 0.2, M(x, 1.2, z, (r() - 0.5) * 0.01, (r() - 0.5) * 0.05, 0), {
-      grain: 1,
-      ...white(),
-    });
+    B.box(
+      PW,
+      0.2,
+      3.1,
+      0.2,
+      M(x, 1.2, z, (r() - 0.5) * 0.01, (r() - 0.5) * 0.05, 0),
+      {
+        grain: 1,
+        ...white(),
+      },
+    );
     B.box(mat.concrete(), 0.58, 0.5, 0.58, M(x, -0.08, z, 0, r() * 0.2, 0), {
       bevel: 0.025,
       color: kit.vary(0xcfc9ba, r, 0.08),
@@ -67,10 +74,17 @@ export function build(ctx) {
       if (dx && Math.abs(z - 7.8) > 0.1 && x > 7) continue;
       if (dz > 0 && z > 7) continue;
       if (dx < 0 && x < 2.5) continue;
-      B.strut(PW, [x + dx * 0.09, 1.72, z + dz * 0.09], [bx, 2.5, bz], 0.09, 0.09, {
-        ...white(0.9),
-        extra: 0.1,
-      });
+      B.strut(
+        PW,
+        [x + dx * 0.09, 1.72, z + dz * 0.09],
+        [bx, 2.5, bz],
+        0.09,
+        0.09,
+        {
+          ...white(0.9),
+          extra: 0.1,
+        },
+      );
     }
     col.box(x, 1.3, z, 0.22, 2.6, 0.22, { tag: 'post' });
   }
@@ -84,7 +98,11 @@ export function build(ctx) {
         horiz ? len : 0.045,
         0.286,
         horiz ? 0.045 : len,
-        M((ax + bx) / 2 + (horiz ? 0 : s * 0.125), 2.585, (az + bz) / 2 + (horiz ? s * 0.125 : 0)),
+        M(
+          (ax + bx) / 2 + (horiz ? 0 : s * 0.125),
+          2.585,
+          (az + bz) / 2 + (horiz ? s * 0.125 : 0),
+        ),
         { grain: horiz ? 0 : 2, ...white(0.92), bevel: 0.004 },
       );
   };
@@ -96,8 +114,18 @@ export function build(ctx) {
       0.04,
       0.235,
       (x > XE ? Z1 + 6.4 : x < 2.0 ? Z1 - 5.2 : Z1 - Z0) - 0.09,
-      M(x, 2.845, x > XE ? (Z1 - 6.4) / 2 : x < 2.0 ? (5.2 + Z1) / 2 : (Z0 + Z1) / 2),
-      { grain: 2, color: kit.vary(0x6f675c, r, 0.1), wear: 0.4, bevel: 0.003, rand: r },
+      M(
+        x,
+        2.845,
+        x > XE ? (Z1 - 6.4) / 2 : x < 2.0 ? (5.2 + Z1) / 2 : (Z0 + Z1) / 2,
+      ),
+      {
+        grain: 2,
+        color: kit.vary(0x6f675c, r, 0.1),
+        wear: 0.4,
+        bevel: 0.003,
+        rand: r,
+      },
     );
   const rim = (ax, az, bx, bz) => {
     const horiz = Math.abs(az - bz) < 0.01,
@@ -133,10 +161,20 @@ export function build(ctx) {
         xe - x - 0.004,
         db.t,
         db.w,
-        M((x + xe) / 2, F - db.t / 2 + (r() - 0.5) * 0.003, z, (r() - 0.5) * 0.012, 0, 0),
+        M(
+          (x + xe) / 2,
+          F - db.t / 2 + (r() - 0.5) * 0.003,
+          z,
+          (r() - 0.5) * 0.012,
+          0,
+          0,
+        ),
         {
           grain: 0,
-          color: r() < 0.05 ? kit.vary(0xc9b48a, r, 0.06) : kit.mul(gray(), 0.86 + r() * 0.26),
+          color:
+            r() < 0.05
+              ? kit.vary(0xc9b48a, r, 0.06)
+              : kit.mul(gray(), 0.86 + r() * 0.26),
           wear: 0.35 + r() * 0.5,
           bevel: 0.0045,
           rand: r,
@@ -169,7 +207,14 @@ export function build(ctx) {
           R.post,
           R.h + 0.06,
           R.post,
-          M(p[0], F + (R.h + 0.06) / 2 - 0.02, p[1], 0, ry, (r() - 0.5) * 0.012),
+          M(
+            p[0],
+            F + (R.h + 0.06) / 2 - 0.02,
+            p[1],
+            0,
+            ry,
+            (r() - 0.5) * 0.012,
+          ),
           { grain: 1, ...brown() },
         );
       }
@@ -197,7 +242,14 @@ export function build(ctx) {
             R.bal,
             h,
             R.bal,
-            M(p[0], F + 0.124 + h / 2, p[1], (r() - 0.5) * 0.02, ry, (r() - 0.5) * 0.02),
+            M(
+              p[0],
+              F + 0.124 + h / 2,
+              p[1],
+              (r() - 0.5) * 0.02,
+              ry,
+              (r() - 0.5) * 0.02,
+            ),
             { grain: 1, ...brown(), bevel: 0.003 },
           );
         }
@@ -223,42 +275,79 @@ export function build(ctx) {
   for (const x of [rx0, rx1]) {
     for (const z of [zf, 6.1]) {
       if (z < 7 && x > 3) continue;
-      B.box(PW, 0.15, by - F, 0.15, M(x + (x < 3 ? 0.42 : -0.3), F + (by - F) / 2, z), {
-        grain: 1,
-        ...white([0.9, 0.7]),
-        bevel: 0.01,
+      B.box(
+        PW,
+        0.15,
+        by - F,
+        0.15,
+        M(x + (x < 3 ? 0.42 : -0.3), F + (by - F) / 2, z),
+        {
+          grain: 1,
+          ...white([0.9, 0.7]),
+          bevel: 0.01,
+        },
+      );
+      col.box(x + (x < 3 ? 0.42 : -0.3), F + 1.1, z, 0.17, 2.2, 0.17, {
+        tag: 'post',
       });
-      col.box(x + (x < 3 ? 0.42 : -0.3), F + 1.1, z, 0.17, 2.2, 0.17, { tag: 'post' });
     }
-    B.box(PW, 0.09, 0.2, zf - Z0 + 0.3, M(x + (x < 3 ? 0.42 : -0.3), by + 0.1, (zf + Z0) / 2), {
-      grain: 2,
+    B.box(
+      PW,
+      0.09,
+      0.2,
+      zf - Z0 + 0.3,
+      M(x + (x < 3 ? 0.42 : -0.3), by + 0.1, (zf + Z0) / 2),
+      {
+        grain: 2,
+        ...white(0.8),
+        bevel: 0.005,
+      },
+    );
+  }
+  B.box(
+    PW,
+    rx1 - rx0 + 0.6,
+    0.2,
+    0.09,
+    M((rx0 + rx1) / 2 + 0.06, by + 0.1, zf),
+    {
+      grain: 0,
       ...white(0.8),
       bevel: 0.005,
-    });
-  }
-  B.box(PW, rx1 - rx0 + 0.6, 0.2, 0.09, M((rx0 + rx1) / 2 + 0.06, by + 0.1, zf), {
-    grain: 0,
-    ...white(0.8),
-    bevel: 0.005,
-  });
+    },
+  );
   for (let x = rx0 + 0.5; x < rx1 - 0.2; x += 0.185) {
     const yt = roofY(x + 0.09, 4.0) - 0.13,
       y0 = by + 0.2;
     if (yt - y0 < 0.06) continue;
     if (Math.abs(x + 0.09 - 4.3) < 0.36 && yt > 6.2) {
-      B.box(PW, 0.18, 6.18 - y0, 0.02, M(x + 0.09, (y0 + 6.18) / 2, zf + 0.01), {
-        grain: 1,
-        color: kit.vary(C.body, r, 0.06),
-        wear: 0.5 + r() * 0.3,
-        rand: r,
-      });
-      if (yt > 6.85)
-        B.box(PW, 0.18, yt - 6.85, 0.02, M(x + 0.09, (yt + 6.85) / 2, zf + 0.01), {
+      B.box(
+        PW,
+        0.18,
+        6.18 - y0,
+        0.02,
+        M(x + 0.09, (y0 + 6.18) / 2, zf + 0.01),
+        {
           grain: 1,
           color: kit.vary(C.body, r, 0.06),
-          wear: 0.5,
+          wear: 0.5 + r() * 0.3,
           rand: r,
-        });
+        },
+      );
+      if (yt > 6.85)
+        B.box(
+          PW,
+          0.18,
+          yt - 6.85,
+          0.02,
+          M(x + 0.09, (yt + 6.85) / 2, zf + 0.01),
+          {
+            grain: 1,
+            color: kit.vary(C.body, r, 0.06),
+            wear: 0.5,
+            rand: r,
+          },
+        );
       continue;
     }
     B.box(
@@ -276,7 +365,9 @@ export function build(ctx) {
       },
     );
   }
-  B.box(mat.matte(), 0.62, 0.62, 0.012, M(4.3, 6.51, zf + 0.004), { color: 0x14110f });
+  B.box(mat.matte(), 0.62, 0.62, 0.012, M(4.3, 6.51, zf + 0.004), {
+    color: 0x14110f,
+  });
   for (let y = 6.24; y < 6.82; y += 0.05)
     B.box(PW, 0.6, 0.008, 0.06, M(4.3, y, zf + 0.03, 0.7, 0, 0), {
       grain: 0,
@@ -284,9 +375,15 @@ export function build(ctx) {
       bevel: 0,
     });
   for (const s of [-1, 1])
-    B.box(PW, 0.07, 0.76, 0.03, M(4.3 + s * 0.34, 6.52, zf + 0.03), { grain: 1, ...white(0.6) });
+    B.box(PW, 0.07, 0.76, 0.03, M(4.3 + s * 0.34, 6.52, zf + 0.03), {
+      grain: 1,
+      ...white(0.6),
+    });
   for (const y of [6.16, 6.88])
-    B.box(PW, 0.76, 0.07, 0.032, M(4.3, y, zf + 0.032), { grain: 0, ...white(0.6) });
+    B.box(PW, 0.76, 0.07, 0.032, M(4.3, y, zf + 0.032), {
+      grain: 0,
+      ...white(0.6),
+    });
   // string lights along the porch beams + pendant; they come on at dusk
   const bulbs = [],
     strand = (a, b, n) => {
@@ -301,25 +398,57 @@ export function build(ctx) {
         ]);
         if ((i % 1 === 0 && i % 3 !== 0) || n > 3)
           bulbs.push(
-            M(pts[pts.length - 1][0], pts[pts.length - 1][1] - 0.045, pts[pts.length - 1][2]),
+            M(
+              pts[pts.length - 1][0],
+              pts[pts.length - 1][1] - 0.045,
+              pts[pts.length - 1][2],
+            ),
           );
       }
-      D.tube(mat.rubber(), pts, 0.006, { seg: 4, color: 0x1c1c1a, steps: n * 12 });
+      D.tube(mat.rubber(), pts, 0.006, {
+        seg: 4,
+        color: 0x1c1c1a,
+        steps: n * 12,
+      });
     };
-  strand([rx0 + 0.45, by - 0.02, zf - 0.08], [rx1 - 0.33, by - 0.02, zf - 0.08], 6);
-  strand([rx1 - 0.36, by - 0.02, zf - 0.1], [rx1 - 0.36, by - 0.02, Z0 + 0.15], 4);
-  strand([rx0 + 0.48, by - 0.02, zf - 0.1], [rx0 + 0.48, by - 0.02, Z0 + 0.6], 4);
+  strand(
+    [rx0 + 0.45, by - 0.02, zf - 0.08],
+    [rx1 - 0.33, by - 0.02, zf - 0.08],
+    6,
+  );
+  strand(
+    [rx1 - 0.36, by - 0.02, zf - 0.1],
+    [rx1 - 0.36, by - 0.02, Z0 + 0.15],
+    4,
+  );
+  strand(
+    [rx0 + 0.48, by - 0.02, zf - 0.1],
+    [rx0 + 0.48, by - 0.02, Z0 + 0.6],
+    4,
+  );
   const bm = new THREE.MeshStandardMaterial({
     color: 0x3a2c14,
     emissive: 0xffc878,
     emissiveIntensity: 0.15,
     roughness: 0.3,
   });
-  const bi = kit.instances(new THREE.SphereGeometry(0.022, 8, 6), bm, bulbs, null, { cast: false });
+  const bi = kit.instances(
+    new THREE.SphereGeometry(0.022, 8, 6),
+    bm,
+    bulbs,
+    null,
+    { cast: false },
+  );
   bi.name = 'stringLights';
   ctx.groups.ext.add(bi);
-  B.cyl(mat.rubber(), 0.004, 0.004, 0.75, M(4.3, 6.3, 6.0), { color: 0x1c1c1a, seg: 5 });
-  B.cyl(mat.metalPaint(), 0.05, 0.19, 0.17, M(4.3, 5.86, 6.0), { color: 0x2f3b38, seg: 16 });
+  B.cyl(mat.rubber(), 0.004, 0.004, 0.75, M(4.3, 6.3, 6.0), {
+    color: 0x1c1c1a,
+    seg: 5,
+  });
+  B.cyl(mat.metalPaint(), 0.05, 0.19, 0.17, M(4.3, 5.86, 6.0), {
+    color: 0x2f3b38,
+    seg: 16,
+  });
   B.geo(
     mat.emissive(0xffdca0, 2.2, 'pend'),
     new THREE.SphereGeometry(0.05, 10, 8),
@@ -353,8 +482,15 @@ export function build(ctx) {
     const ux = 3.6,
       uz = 6.4,
       CAN = mat.fabric('cotton_jersey', { rep: 0.4, side: THREE.DoubleSide });
-    B.cyl(W, 0.022, 0.024, 2.55, M(ux, F + 1.275, uz), { seg: 10, color: 0x9a8468, wear: 0.3 });
-    B.cyl(mat.concrete(), 0.24, 0.27, 0.09, M(ux, F + 0.045, uz), { seg: 18, color: 0xd6d1c2 });
+    B.cyl(W, 0.022, 0.024, 2.55, M(ux, F + 1.275, uz), {
+      seg: 10,
+      color: 0x9a8468,
+      wear: 0.3,
+    });
+    B.cyl(mat.concrete(), 0.24, 0.27, 0.09, M(ux, F + 0.045, uz), {
+      seg: 18,
+      color: 0xd6d1c2,
+    });
     const cg = new THREE.ConeGeometry(1.55, 0.5, 8, 3, true);
     const pa = cg.attributes.position;
     for (let i = 0; i < pa.count; i++) {
@@ -363,7 +499,10 @@ export function build(ctx) {
       pa.setY(i, yy - Math.sin(t * Math.PI) * 0.06);
     }
     cg.computeVertexNormals();
-    B.geo(CAN, cg, M(ux, F + 2.32, uz, 0, 0.2, 0), { color: 0xe9e2cc, uvMul: [6, 2] });
+    B.geo(CAN, cg, M(ux, F + 2.32, uz, 0, 0.2, 0), {
+      color: 0xe9e2cc,
+      uvMul: [6, 2],
+    });
     cg.dispose();
     for (let k = 0; k < 8; k++) {
       const a = (k / 8) * 6.283 + 0.2;
@@ -383,11 +522,17 @@ export function build(ctx) {
       );
     }
     const WK = mat.pbr('tatami_mat', { rep: 0.22, gain: 1.5, tint: 0xc9a56a });
-    B.cyl(WK, 0.5, 0.5, 0.04, M(ux, F + 0.72, uz), { seg: 22, color: 0xffffff });
+    B.cyl(WK, 0.5, 0.5, 0.04, M(ux, F + 0.72, uz), {
+      seg: 22,
+      color: 0xffffff,
+    });
     B.cyl(WK, 0.2, 0.3, 0.7, M(ux, F + 0.35, uz), { seg: 14, color: 0xe8dcc0 });
     // r2-keys (Nov 17 pm): the user's wicker chair (Wicker Chair 1 -> keys/wicker_chair.glb, placed by part 55) instead of the box-built one
     const chair = (x, z, ry) => {
-      (ctx.libProps ||= []).push(['wicker_chair', M(x, F, z, 0, ry, 0, 1.05, 1.05, 1.05)]);
+      (ctx.libProps ||= []).push([
+        'wicker_chair',
+        M(x, F, z, 0, ry, 0, 1.05, 1.05, 1.05),
+      ]);
       col.box(x, F + 0.45, z, 0.6, 0.9, 0.6, { ry, tag: 'prop' });
     };
     chair(ux - 0.95, uz + 0.25, 1.3);
@@ -417,7 +562,12 @@ export function build(ctx) {
       for (let i = 0; i < p2.count; i++)
         p2.setZ(i, Math.sin(p2.getX(i) * 14 + s) * 0.012 * (0.5 - p2.getY(i)));
       g.computeVertexNormals();
-      B.geo(TW, g, M(5.05, F + R.h - 0.3, Z1 - e + s * 0.085, s * 0.06, 0, 0), {});
+      B.geo(
+        TW,
+        g,
+        M(5.05, F + R.h - 0.3, Z1 - e + s * 0.085, s * 0.06, 0, 0),
+        {},
+      );
       g.dispose();
     }
     B.box(TW, 0.62, 0.012, 0.17, M(5.05, F + R.h + 0.026, Z1 - e), {});

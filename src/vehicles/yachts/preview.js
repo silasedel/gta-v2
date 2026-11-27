@@ -10,7 +10,10 @@ import { tex } from './kit/tex.js';
 
 const Q = new URLSearchParams(location.search);
 const mods = import.meta.glob('./fleet/*.js');
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({
+  antialias: true,
+  powerPreference: 'high-performance',
+});
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -35,9 +38,15 @@ sky.scale.setScalar(5000);
 scene.add(sky);
 const sunDir = new THREE.Vector3();
 {
-  const el = night ? -8 : Math.max(4, 62 * Math.sin(((tod - 6) / 13.5) * Math.PI)),
+  const el = night
+      ? -8
+      : Math.max(4, 62 * Math.sin(((tod - 6) / 13.5) * Math.PI)),
     az = 200 + (tod - 12) * 14;
-  sunDir.setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - el), THREE.MathUtils.degToRad(az));
+  sunDir.setFromSphericalCoords(
+    1,
+    THREE.MathUtils.degToRad(90 - el),
+    THREE.MathUtils.degToRad(az),
+  );
   const u = sky.material.uniforms;
   u.turbidity.value = 2.2;
   u.rayleigh.value = night ? 0.15 : 1.1;
@@ -72,7 +81,12 @@ scene.add(
     sk = new Sky();
   sk.scale.setScalar(1000);
   Object.assign(sk.material.uniforms.sunPosition.value, sunDir);
-  for (const k of ['turbidity', 'rayleigh', 'mieCoefficient', 'mieDirectionalG'])
+  for (const k of [
+    'turbidity',
+    'rayleigh',
+    'mieCoefficient',
+    'mieDirectionalG',
+  ])
     sk.material.uniforms[k].value = sky.material.uniforms[k].value;
   s2.add(sk);
   const sea = new THREE.Mesh(
@@ -119,11 +133,22 @@ bed.position.y = -7;
 scene.add(bed);
 
 // ---- yacht(s)
-const PV = (window.PV = { ready: false, built: [], THREE, scene, camera, renderer, errors: [] });
+const PV = (window.PV = {
+  ready: false,
+  built: [],
+  THREE,
+  scene,
+  camera,
+  renderer,
+  errors: [],
+});
 const ui = document.getElementById('ui');
 async function load(id) {
   const k = './fleet/' + id + '.js';
-  if (!mods[k]) throw new Error('no yacht ' + id + ' (have: ' + Object.keys(mods).join(', ') + ')');
+  if (!mods[k])
+    throw new Error(
+      'no yacht ' + id + ' (have: ' + Object.keys(mods).join(', ') + ')',
+    );
   const def = (await mods[k]()).default;
   const t0 = performance.now();
   const b = buildYacht(def, {
@@ -150,7 +175,8 @@ for (const id of ids) {
     b.lodStats = lodStats(b);
     // light groups on at night
     if (night || Q.get('lights'))
-      for (const g of b.mats.emissive.keys()) b.mats.setGroup(g, g === 'uw' ? 6 : 3);
+      for (const g of b.mats.emissive.keys())
+        b.mats.setGroup(g, g === 'uw' ? 6 : 3);
   } catch (e) {
     console.error('[preview] ' + id, e);
     PV.errors.push(String(e));
@@ -176,15 +202,23 @@ PV.cam = (px, py, pz, tx, ty, tz, fov) => {
 if (Q.get('cam')) {
   const c = Q.get('cam').split(',').map(Number);
   PV.cam(...c);
-} else if (Q.get('view') && B0?.def.views?.[Q.get('view')]) PV.cam(...B0.def.views[Q.get('view')]);
+} else if (Q.get('view') && B0?.def.views?.[Q.get('view')])
+  PV.cam(...B0.def.views[Q.get('view')]);
 addEventListener('mousemove', (e) => {
   if (orbit && e.buttons & 1) {
     orbit.yaw -= e.movementX * 0.005;
-    orbit.pitch = Math.max(-0.2, Math.min(1.4, orbit.pitch + e.movementY * 0.005));
+    orbit.pitch = Math.max(
+      -0.2,
+      Math.min(1.4, orbit.pitch + e.movementY * 0.005),
+    );
   }
 });
 addEventListener('wheel', (e) => {
-  if (orbit) orbit.dist = Math.max(3, Math.min(400, orbit.dist * (1 + e.deltaY * 0.001)));
+  if (orbit)
+    orbit.dist = Math.max(
+      3,
+      Math.min(400, orbit.dist * (1 + e.deltaY * 0.001)),
+    );
 });
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;
@@ -220,7 +254,15 @@ function frame() {
       b.rt ||
       (b.rt = {
         time: 0,
-        state: { speed: 0, rudder: 0, throttle: 0, rpm: 0, heading: 0, roll: 0, pitch: 0 },
+        state: {
+          speed: 0,
+          rudder: 0,
+          throttle: 0,
+          rpm: 0,
+          heading: 0,
+          roll: 0,
+          pitch: 0,
+        },
         parts: b.parts,
         built: b,
         night,

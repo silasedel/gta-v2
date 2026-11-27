@@ -51,14 +51,23 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 420 }, async (b) => {
   console.log('PREP', await b.eval(PREP));
   console.log('TRAFFIC', await b.eval(TRAFFIC));
   await b.sleep(2500);
-  console.log('SHOT', await b.screenshot(`${prefix}_traffic_rear.jpg`, { quality: 86 }));
+  console.log(
+    'SHOT',
+    await b.screenshot(`${prefix}_traffic_rear.jpg`, { quality: 86 }),
+  );
   console.log('C2', await b.eval(C2));
   await b.sleep(2500);
   console.log('C2b', await b.eval(C2));
-  console.log('SHOT', await b.screenshot(`${prefix}_c2_cabrio.jpg`, { quality: 86 }));
+  console.log(
+    'SHOT',
+    await b.screenshot(`${prefix}_c2_cabrio.jpg`, { quality: 86 }),
+  );
   console.log('C4', await b.eval(C4));
   await b.sleep(3000);
-  console.log('SHOT', await b.screenshot(`${prefix}_c4_dock.jpg`, { quality: 86 }));
+  console.log(
+    'SHOT',
+    await b.screenshot(`${prefix}_c4_dock.jpg`, { quality: 86 }),
+  );
   if (b.errors.length)
     console.log(
       'ERRORS',

@@ -63,9 +63,15 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1200 }, async (b) => {
     await b.sleep(2000);
     const r = await b.eval(AUDIT(x, z));
     rep.spots[id] = r;
-    console.log(id, JSON.stringify({ n: r.n, bySrc: r.bySrc, counts: r.counts }));
+    console.log(
+      id,
+      JSON.stringify({ n: r.n, bySrc: r.bySrc, counts: r.counts }),
+    );
   }
   if (b.errors.length) rep.errors = [...new Set(b.errors)].slice(0, 20);
 });
 fs.mkdirSync('docs/v2/reports', { recursive: true });
-fs.writeFileSync(`docs/v2/reports/stage1-green-audit-${SET}.json`, JSON.stringify(rep, null, 2));
+fs.writeFileSync(
+  `docs/v2/reports/stage1-green-audit-${SET}.json`,
+  JSON.stringify(rep, null, 2),
+);

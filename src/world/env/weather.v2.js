@@ -303,7 +303,11 @@ export async function initV2(game) {
       bus = A?.ambienceBus;
     if (!ctx || !bus || au.ready) return;
     const mk = (secs) => {
-      const b = ctx.createBuffer(1, Math.floor(ctx.sampleRate * secs), ctx.sampleRate),
+      const b = ctx.createBuffer(
+          1,
+          Math.floor(ctx.sampleRate * secs),
+          ctx.sampleRate,
+        ),
         d = b.getChannelData(0);
       let l = 0;
       for (let i = 0; i < d.length; i++) {
@@ -358,7 +362,8 @@ export async function initV2(game) {
   // ---------------- per frame ----------------
   const fogCol = new THREE.Color(),
     deckCol = new THREE.Color(),
-    tmpC = new THREE.Color();
+    tmpC = new THREE.Color(),
+    tmpC2 = new THREE.Color();
   let time = 0;
   function tick(dt) {
     dt = Math.min(dt || 0.016, 0.1);
@@ -374,7 +379,9 @@ export async function initV2(game) {
     }
     // wetness follows rain with lag: soaks in ~40 s of rain, dries over a few minutes after
     const raining = cur.rain > 0.05;
-    wet = raining ? Math.min(1, wet + ((dt * cur.rain) / 40) * 1.6) : Math.max(0, wet - dt / 240);
+    wet = raining
+      ? Math.min(1, wet + ((dt * cur.rain) / 40) * 1.6)
+      : Math.max(0, wet - dt / 240);
     puddles = raining
       ? Math.min(wet, puddles + (dt * cur.rain) / 90)
       : Math.max(0, puddles - dt / 420);
@@ -447,17 +454,23 @@ export async function initV2(game) {
       day = env.dayFactor ?? 1,
       night = env.nightFactor ?? 0;
     const deck = cur.deck,
-      gloom = Math.max(deck, cur.storm);
+      gloom = Math.max(deck, cur.storm),
+      urban = env.urban ?? 1;
     // direct light: clouds block the sun (shadows fade with it)
     if (env.sun) env.sun.intensity *= cur.sun;
     // ambient: an overcast sky is a big soft light; brighter, grayer fill
     if (env.hemi) {
       env.hemi.intensity *= 1 + 0.9 * deck * day - 0.35 * cur.storm;
-      tmpC.setRGB(0.55, 0.58, 0.62).multiplyScalar(lerp(1, 0.25, night));
+      // night under cloud: a gray fill in the city; away from it (env.urban, by district) no city light reaches
+      // the clouds, so the fill is dimmer and moon-cool (Nov 21: the Everglades / Keys read as brown overcast dusk)
+      tmpC
+        .setRGB(0.55, 0.58, 0.62)
+        .multiplyScalar(lerp(1, lerp(0.1, 0.25, urban), night))
+        .lerp(tmpC2.setRGB(0.05, 0.065, 0.1), night * (1 - urban));
       env.hemi.color.lerp(tmpC, 0.75 * deck);
       env.hemi.groundColor.lerp(tmpC.multiplyScalar(0.45), 0.6 * deck);
       // city glow: at night a cloud deck reflects the street lights back down (overcast city nights are brighter)
-      const glow = night * deck;
+      const glow = night * deck * urban;
       if (glow > 0.01) {
         env.hemi.intensity += 0.55 * glow;
         env.hemi.color.lerp(tmpC.setRGB(0.36, 0.28, 0.22), glow);
@@ -476,11 +489,15 @@ export async function initV2(game) {
           tmpC.setRGB(0.66, 0.66, 0.65).multiplyScalar(lerp(1, 0.07, night)),
           Math.min(1, (cur.fog - 0.003) / 0.003),
         );
-      sf.color.lerp(fogCol, Math.min(1, 0.8 * gloom + (cur.fog > 0.003 ? 0.6 : 0)));
+      sf.color.lerp(
+        fogCol,
+        Math.min(1, 0.8 * gloom + (cur.fog > 0.003 ? 0.6 : 0)),
+      );
     }
     // exposure: compensate part of the lost sunlight (cameras open up under cloud)
     if (env.exposure) env.exposure *= 1 + 0.22 * deck * day;
-    game.renderer.toneMappingExposure = env.exposure ?? game.renderer.toneMappingExposure;
+    game.renderer.toneMappingExposure =
+      env.exposure ?? game.renderer.toneMappingExposure;
     // sky
     skyU.uCloudCover.value = Math.max(skyU.uCloudCover.value, cur.cloud * 0.62);
     skyU.uOvercast.value = deck;
@@ -491,8 +508,13 @@ export async function initV2(game) {
           lerp(1, 0.5, cur.storm) *
           lerp(1, 0.75, 1 - THREE.MathUtils.smoothstep(s, 0.0, 0.3)),
       );
-    deckCol.lerp(tmpC.setRGB(0.085, 0.062, 0.05).multiplyScalar(lerp(1, 0.6, cur.storm)), night); // night: the deck glows with city light from below
-    if (sf && cur.fog > 0.002) deckCol.lerp(sf.color, Math.min(1, cur.fog / 0.005)); // fog: the sky is the fog itself
+    // night: over the city the deck glows warm with city light from below; away from it the deck is a dark, cool gray
+    tmpC
+      .setRGB(0.085, 0.062, 0.05)
+      .lerp(tmpC2.setRGB(0.011, 0.013, 0.019), 1 - urban);
+    deckCol.lerp(tmpC.multiplyScalar(lerp(1, 0.6, cur.storm)), night);
+    if (sf && cur.fog > 0.002)
+      deckCol.lerp(sf.color, Math.min(1, cur.fog / 0.005)); // fog: the sky is the fog itself
     skyU.uOvercastCol.value.copy(deckCol);
     skyU.uFogColor.value.copy(sf ? sf.color : deckCol);
     skyU.uCloudSun.value.multiplyScalar(1 - 0.7 * deck);
@@ -501,7 +523,10 @@ export async function initV2(game) {
     flash.light.intensity = flash.v * 2.2;
     if (flash.v > 0.01 && env.hemi) env.hemi.intensity += flash.v * 0.8;
     // the environment map is the sky: refresh it while the sky changes a lot
-    if (blend < 1 && Math.floor(time * 0.5) !== Math.floor((time - 0.016) * 0.5))
+    if (
+      blend < 1 &&
+      Math.floor(time * 0.5) !== Math.floor((time - 0.016) * 0.5)
+    )
       env.regenerateEnvMap?.();
   }
   const envUpdate = env.update.bind(env);

@@ -57,7 +57,11 @@ export function mix(c1, c2, t) {
 }
 export function shade(c, k) {
   const a = rgb(c);
-  return [clamp(a[0] * k, 0, 255), clamp(a[1] * k, 0, 255), clamp(a[2] * k, 0, 255)];
+  return [
+    clamp(a[0] * k, 0, 255),
+    clamp(a[1] * k, 0, 255),
+    clamp(a[2] * k, 0, 255),
+  ];
 }
 export function ramp(stops, t) {
   // stops: [[t, color], ...] ascending
@@ -123,7 +127,8 @@ export function noiseTile(size = 256, cells = 8, oct = 4, seed = 0) {
     d = im.data;
   for (let y = 0, i = 0; y < size; y++)
     for (let x = 0; x < size; x++, i += 4) {
-      const v = fbm((x / size) * cells, (y / size) * cells, oct, seed, cells) * 255;
+      const v =
+        fbm((x / size) * cells, (y / size) * cells, oct, seed, cells) * 255;
       d[i] = d[i + 1] = d[i + 2] = v;
       d[i + 3] = 255;
     }
@@ -172,7 +177,13 @@ export function normalFromHeight(hc, strength = 2, wrap = false) {
 export class Skin {
   constructor(
     size = 512,
-    { base = '#808080', rough = 0.8, height = 0.5, seed = 1, transparent = false } = {},
+    {
+      base = '#808080',
+      rough = 0.8,
+      height = 0.5,
+      seed = 1,
+      transparent = false,
+    } = {},
   ) {
     this.size = size;
     this.seed = seed;
@@ -194,7 +205,12 @@ export class Skin {
   }
   _R(reg = [0, 0, 1, 1]) {
     const s = this.size;
-    return [reg[0] * s, reg[1] * s, (reg[2] - reg[0]) * s, (reg[3] - reg[1]) * s];
+    return [
+      reg[0] * s,
+      reg[1] * s,
+      (reg[2] - reg[0]) * s,
+      (reg[3] - reg[1]) * s,
+    ];
   }
   // run `fn(ctx, which)` clipped to a region on the chosen canvases ('a', 'h', 'r')
   on(which, reg, fn) {
@@ -233,7 +249,12 @@ export class Skin {
     return this;
   } // make a region transparent (cut-outs)
   // linear gradient; dir 'v' (top->bottom: dorsal->ventral) or 'h' (left->right: nose->tail). stops [[t, color, alpha?], ...]
-  gradient(reg, dir, stops, { target = 'a', alpha = 1, blend = 'source-over' } = {}) {
+  gradient(
+    reg,
+    dir,
+    stops,
+    { target = 'a', alpha = 1, blend = 'source-over' } = {},
+  ) {
     return this.on(target, reg, (c, k, x, y, w, h) => {
       const g =
         dir === 'v'
@@ -271,7 +292,8 @@ export class Skin {
       const tw = 256 * stretch[0] * (this.size / 512),
         th = 256 * stretch[1] * (this.size / 512);
       for (let yy = y; yy < y + h; yy += th)
-        for (let xx = x; xx < x + w; xx += tw) c.drawImage(tile, xx, yy, tw, th);
+        for (let xx = x; xx < x + w; xx += tw)
+          c.drawImage(tile, xx, yy, tw, th);
     });
   }
   // Overlapping scales in staggered rows. color(u, v, rand) -> color for the scale at region-relative (u, v).
@@ -322,8 +344,14 @@ export class Skin {
         const path = (c) => {
           c.beginPath();
           if (shape === 'plate')
-            c.rect(cx - cw * 0.48 * sz, cy - rh * 0.48 * sz, cw * 0.96 * sz, rh * 0.96 * sz);
-          else if (shape === 'bead') c.ellipse(cx, cy, rx * 0.72, ry * 0.72, 0, 0, 6.2832);
+            c.rect(
+              cx - cw * 0.48 * sz,
+              cy - rh * 0.48 * sz,
+              cw * 0.96 * sz,
+              rh * 0.96 * sz,
+            );
+          else if (shape === 'bead')
+            c.ellipse(cx, cy, rx * 0.72, ry * 0.72, 0, 0, 6.2832);
           else {
             c.moveTo(cx - rx, cy - ry);
             c.quadraticCurveTo(cx + rx * 0.2, cy - ry, cx + rx, cy);
@@ -338,11 +366,15 @@ export class Skin {
         } else if (tint > 0) {
           const k = R() - 0.5;
           A.fillStyle =
-            k > 0 ? `rgba(255,255,255,${k * 2 * tint})` : `rgba(0,0,0,${-k * 2 * tint})`;
+            k > 0
+              ? `rgba(255,255,255,${k * 2 * tint})`
+              : `rgba(0,0,0,${-k * 2 * tint})`;
           A.fill();
         }
         if (edge > 0) {
-          A.strokeStyle = col ? css(shade(col, 1 - edge), 0.9) : `rgba(0,0,0,${edge})`;
+          A.strokeStyle = col
+            ? css(shade(col, 1 - edge), 0.9)
+            : `rgba(0,0,0,${edge})`;
           A.lineWidth = Math.max(0.6, Math.min(cw, rh) * 0.1);
           A.stroke();
         }
@@ -385,7 +417,9 @@ export class Skin {
         }
         if (rough !== null) {
           path(Rc);
-          Rc.fillStyle = gray(typeof rough === 'function' ? rough(u, v, R) : rough);
+          Rc.fillStyle = gray(
+            typeof rough === 'function' ? rough(u, v, R) : rough,
+          );
           Rc.fill();
         }
       }
@@ -440,13 +474,31 @@ export class Skin {
           hw = rh * 0.62 * sz,
           over = !color,
           kk = over ? R() - 0.5 : 0,
-          col = color ? color(clamp(u), clamp(v), R) : kk > 0 ? '#ffffff' : '#000000',
+          col = color
+            ? color(clamp(u), clamp(v), R)
+            : kk > 0
+              ? '#ffffff'
+              : '#000000',
           oa = over ? Math.abs(kk) * 2 * tint : 1;
         const path = (c) => {
           c.beginPath();
           c.moveTo(cx - L * 0.5, cy);
-          c.bezierCurveTo(cx - L * 0.2, cy - hw * 1.1, cx + L * 0.35, cy - hw, cx + L * 0.5, cy);
-          c.bezierCurveTo(cx + L * 0.35, cy + hw, cx - L * 0.2, cy + hw * 1.1, cx - L * 0.5, cy);
+          c.bezierCurveTo(
+            cx - L * 0.2,
+            cy - hw * 1.1,
+            cx + L * 0.35,
+            cy - hw,
+            cx + L * 0.5,
+            cy,
+          );
+          c.bezierCurveTo(
+            cx + L * 0.35,
+            cy + hw,
+            cx - L * 0.2,
+            cy + hw * 1.1,
+            cx - L * 0.5,
+            cy,
+          );
           c.closePath();
         };
         path(A);
@@ -454,7 +506,10 @@ export class Skin {
         if (over) {
           g.addColorStop(0, `rgba(0,0,0,${0.22 * edge})`);
           g.addColorStop(0.55, css(col, oa));
-          g.addColorStop(1, tip ? css(tip(u, v, R), 0.9) : `rgba(255,255,255,${0.2 * edge})`);
+          g.addColorStop(
+            1,
+            tip ? css(tip(u, v, R), 0.9) : `rgba(255,255,255,${0.2 * edge})`,
+          );
         } else {
           g.addColorStop(0, css(shade(col, 0.82)));
           g.addColorStop(0.7, css(col));
@@ -462,17 +517,23 @@ export class Skin {
         }
         A.fillStyle = g;
         A.fill();
-        A.strokeStyle = over ? `rgba(0,0,0,${0.3 * edge})` : css(shade(col, 0.6), 0.55);
+        A.strokeStyle = over
+          ? `rgba(0,0,0,${0.3 * edge})`
+          : css(shade(col, 0.6), 0.55);
         A.lineWidth = Math.max(0.5, rh * 0.05);
         A.stroke();
         if (shaft > 0) {
-          A.strokeStyle = over ? `rgba(255,255,255,${shaft * 0.6})` : css(shade(col, 1.25), shaft);
+          A.strokeStyle = over
+            ? `rgba(255,255,255,${shaft * 0.6})`
+            : css(shade(col, 1.25), shaft);
           A.lineWidth = Math.max(0.5, rh * 0.06);
           A.beginPath();
           A.moveTo(cx - L * 0.45, cy);
           A.lineTo(cx + L * 0.42, cy);
           A.stroke();
-          A.strokeStyle = over ? 'rgba(0,0,0,0.12)' : css(shade(col, 0.7), 0.22);
+          A.strokeStyle = over
+            ? 'rgba(0,0,0,0.12)'
+            : css(shade(col, 0.7), 0.22);
           A.lineWidth = 0.5; // barbs
           for (let b = -3; b <= 4; b++) {
             const bx = cx + b * L * 0.1;
@@ -601,7 +662,8 @@ export class Skin {
         y = Y + p[1] * H,
         rr = lerp(r[0], r[1], R()) * S,
         col = typeof color === 'function' ? color(p[0], p[1], R) : color;
-      if (ring) draw(this.a, (k) => css(ring, alpha * k), x, y, rr * 1.35, soft);
+      if (ring)
+        draw(this.a, (k) => css(ring, alpha * k), x, y, rr * 1.35, soft);
       draw(this.a, (k) => css(col, alpha * k), x, y, rr, soft);
       if (height !== null) draw(this.h, (k) => gray(height, k), x, y, rr, 0.8);
       if (rough !== null) draw(this.r, (k) => gray(rough, k), x, y, rr, 0.5);
@@ -674,7 +736,9 @@ export class Skin {
     const S = this.size,
       path = (c) => {
         c.beginPath();
-        pts.forEach((p, i) => (i ? c.lineTo(p[0] * S, p[1] * S) : c.moveTo(p[0] * S, p[1] * S)));
+        pts.forEach((p, i) =>
+          i ? c.lineTo(p[0] * S, p[1] * S) : c.moveTo(p[0] * S, p[1] * S),
+        );
         if (close) c.closePath();
       };
     const A = this.a;
@@ -758,9 +822,18 @@ export class Skin {
     A.stroke();
     A.fillStyle = '#020202';
     A.beginPath();
-    if (pupil === 'slit') A.ellipse(cx, cy, r * pupilSize * 0.3, r * pupilSize * 1.5, 0, 0, 6.2832);
+    if (pupil === 'slit')
+      A.ellipse(cx, cy, r * pupilSize * 0.3, r * pupilSize * 1.5, 0, 0, 6.2832);
     else if (pupil === 'bar')
-      A.ellipse(cx, cy, r * pupilSize * 1.5, r * pupilSize * 0.45, 0, 0, 6.2832);
+      A.ellipse(
+        cx,
+        cy,
+        r * pupilSize * 1.5,
+        r * pupilSize * 0.45,
+        0,
+        0,
+        6.2832,
+      );
     else A.arc(cx, cy, r * pupilSize, 0, 6.2832);
     A.fill();
     return this;
@@ -807,7 +880,11 @@ export class Skin {
   }
   // result canvases (the normal map is derived from the height canvas)
   canvases({ normal = 2.2 } = {}) {
-    return { map: this.ca, normalMap: normalFromHeight(this.ch, normal), roughnessMap: this.cr };
+    return {
+      map: this.ca,
+      normalMap: normalFromHeight(this.ch, normal),
+      roughnessMap: this.cr,
+    };
   }
 }
 
@@ -817,7 +894,9 @@ export function toTextures(THREE, set, { aniso = 8, repeat = false } = {}) {
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
     t.anisotropy = aniso;
-    t.wrapS = t.wrapT = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
+    t.wrapS = t.wrapT = repeat
+      ? THREE.RepeatWrapping
+      : THREE.ClampToEdgeWrapping;
     t.generateMipmaps = true;
     t.minFilter = THREE.LinearMipmapLinearFilter;
     t.needsUpdate = true;

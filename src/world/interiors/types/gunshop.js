@@ -32,7 +32,11 @@ import { DEPT as D } from '../items/range.js';
 const VARIANTS = [
   {
     key: 'range',
-    names: ['Ironpine Guns & Range', 'Southline Shooting Sports', 'Redhawk Arms & Range'],
+    names: [
+      'Ironpine Guns & Range',
+      'Southline Shooting Sports',
+      'Redhawk Arms & Range',
+    ],
     pal: ['#2f3a2a', '#e8b81e', '#ffffff'],
     fam: 'black',
     floor: ['concrete', { c: [130, 128, 122] }],
@@ -44,7 +48,12 @@ const VARIANTS = [
   },
   {
     key: 'counter',
-    names: ['Ammu-Depot', 'Bayside Arms', 'Hialeah Gun & Pawn', 'Tactix Supply'],
+    names: [
+      'Ammu-Depot',
+      'Bayside Arms',
+      'Hialeah Gun & Pawn',
+      'Tactix Supply',
+    ],
     pal: ['#c8102e', '#16181c', '#ffffff'],
     fam: 'gray',
     floor: ['vct', { c: [190, 186, 178], c2: [60, 60, 64] }],
@@ -55,7 +64,11 @@ const VARIANTS = [
   },
   {
     key: 'outfitter',
-    names: ['Glades Outfitters', 'Gator Creek Sporting', 'Cypress Hunting Supply'],
+    names: [
+      'Glades Outfitters',
+      'Gator Creek Sporting',
+      'Cypress Hunting Supply',
+    ],
     pal: ['#5a3a1a', '#e8d6a8', '#2f5a2a'],
     fam: 'wood',
     floor: ['wood', { c: [120, 84, 52] }],
@@ -149,7 +162,12 @@ registerStoreType({
     });
     P.door('sales', 'wc', { kind: 'hinged', w: 0.9 });
     P.door('range', 'office', { kind: 'hinged', w: 0.9, staff: true });
-    P.door('range', 'outside:back', { kind: 'hinged', w: 0.95, locked: true, sign: false });
+    P.door('range', 'outside:back', {
+      kind: 'hinged',
+      w: 0.95,
+      locked: true,
+      sign: false,
+    });
     P.storefront({
       style: p.facade.style,
       door: { kind: 'double', w: P.doorW, x: P.doorX },
@@ -200,6 +218,7 @@ registerStoreType({
       registerSide: cs,
     });
     ctx.store.counterLocal = { x: regX, z: bz };
+    ctx.store.counter = 'guns'; // E at the register opens the gun counter (counters.js)
     ctx.poi('counter', co.clerk.x, co.clerk.z, co.clerk.ry, {});
     for (let i = 0; i < nBack; i++) {
       const cl = (backL - regL) / nBack,
@@ -243,7 +262,8 @@ registerStoreType({
       gl = fz1 - fz0,
       ng = gl > 1.6 ? clamp(Math.floor((fx1 - fx0 + 1.2) / 2.2), 1, 3) : 0;
     for (let i = 0; i < ng; i++) {
-      const gx = ng === 1 ? (fx0 + fx1) / 2 : fx0 + (i * (fx1 - fx0)) / (ng - 1),
+      const gx =
+          ng === 1 ? (fx0 + fx1) / 2 : fx0 + (i * (fx1 - fx0)) / (ng - 1),
         A = D.ammo,
         sg = prints.promo(
           R.pick(['RANGE DAY', 'IN STOCK', 'BULK']),
@@ -262,7 +282,10 @@ registerStoreType({
           [A.slice(3), A.slice(0, 3), A, A.slice(1, 4)],
           [A.slice(2), A, A.slice(0, 2), A.slice(4)],
         ],
-        ends: [{ pegs: D.gear.slice(0, 4), sign: sg }, { pegs: D.gear.slice(1, 4) }],
+        ends: [
+          { pegs: D.gear.slice(0, 4), sign: sg },
+          { pegs: D.gear.slice(1, 4) },
+        ],
       });
       yield;
     }
@@ -335,35 +358,60 @@ registerStoreType({
     );
     {
       const d = P.doors.find((q) => q.a === 'sales' && q.b === 'range');
-      if (d) G.plane(rules.mat, d.x + 1.0, 1.6, S.z0 + 0.008, 0.45, 0.6, { uvRect: rules.rect });
+      if (d)
+        G.plane(rules.mat, d.x + 1.0, 1.6, S.z0 + 0.008, 0.45, 0.6, {
+          uvRect: rules.rect,
+        });
     }
     for (const [k, x] of [
       ['wecard', -0.8],
       ['camera', 0.8],
     ]) {
       const nt = prints.notice(k);
-      G.plane(nt.mat, x, 2.1, S.z1 - 0.12, 0.26, 0.2, { ry: Math.PI, uvRect: nt.rect });
+      G.plane(nt.mat, x, 2.1, S.z1 - 0.12, 0.26, 0.2, {
+        ry: Math.PI,
+        uvRect: nt.rect,
+      });
     }
     floorMat(ctx, doorX, S.z1 - 0.9, 1.6, 0.9, [40, 36, 32]);
-    trashCan(ctx, doorX - cs * 1.4, S.z1 - 0.4);
+    trashCan(ctx, doorX - cs * 1.4, S.z1 - 0.54);
     for (const [x, z] of [
       [sx, bz + 1],
       [0, S.cz],
       [doorX, S.z1 - 0.7],
     ])
       cctvDome(ctx, x, ch, z);
-    exitSign(ctx, doorX, Math.min(ch - 0.12, ctx.front.gh + 0.25), S.z1 - 0.24, Math.PI);
+    exitSign(
+      ctx,
+      doorX,
+      Math.min(ch - 0.12, ctx.front.gh + 0.25),
+      S.z1 - 0.24,
+      Math.PI,
+    );
     const sg = prints.storeSign({
         style: 'box',
-        sub: v.key === 'outfitter' ? 'HUNTING · FISHING · AMMO' : 'GUNS · AMMO · RANGE',
+        sub:
+          v.key === 'outfitter'
+            ? 'HUNTING · FISHING · AMMO'
+            : 'GUNS · AMMO · RANGE',
         font: 'impact',
       }),
       sw = Math.min(P.W - 1, 6.2),
       sy = ctx.front.gh + ctx.front.fascia / 2;
-    G.box(M.flat(v.pal[0], { rough: 0.5 }), 0, sy, S.z1 + 0.06, sw + 0.12, sw / 5.2 + 0.1, 0.1);
+    G.box(
+      M.flat(v.pal[0], { rough: 0.5 }),
+      0,
+      sy,
+      S.z1 + 0.06,
+      sw + 0.12,
+      sw / 5.2 + 0.1,
+      0.1,
+    );
     G.plane(sg.mat, 0, sy, S.z1 + 0.112, sw, sw / 5.2, { uvRect: sg.rect });
     const hrs = prints.hours();
-    G.plane(hrs.mat, doorX + P.doorW / 4, 1.35, S.z1 - 0.02, 0.3, 0.36, { uvRect: hrs.rect });
+    G.plane(hrs.mat, doorX + P.doorW / 4, 1.35, S.z1 - 0.02, 0.3, 0.36, {
+      uvRect: hrs.rect,
+    });
     ctx.gridRig(
       S,
       v.ceil.type === 'open'
@@ -388,7 +436,15 @@ registerStoreType({
       for (let i = 0; i < n; i++) {
         const x = -K.w / 2 + 0.2 + ((i + 0.5) * (K.w - 0.4)) / n;
         for (const s of [-1, 1])
-          G.boxB(M.flat('#5a5e62', { rough: 0.6 }), x + s * 0.55, 0, 0, 0.04, 1.9, 1.0);
+          G.boxB(
+            M.flat('#5a5e62', { rough: 0.6 }),
+            x + s * 0.55,
+            0,
+            0,
+            0.04,
+            1.9,
+            1.0,
+          );
         G.boxB(M.flat('#3a3d42', {}), x, 0.95, -0.45, 1.05, 0.04, 0.3);
         ctx.solid(x + 0.53, 0, -0.5, x + 0.57, 1.9, 0.5);
       }
@@ -417,9 +473,17 @@ registerStoreType({
         { global: true },
       );
       for (let i = 0; i < 3; i++)
-        G.plane(tg.mat, K.x0 + 0.6 + (i * (K.w - 1.2)) / 2, 1.5, K.z0 + 0.02, 0.45, 0.58, {
-          uvRect: tg.rect,
-        });
+        G.plane(
+          tg.mat,
+          K.x0 + 0.6 + (i * (K.w - 1.2)) / 2,
+          1.5,
+          K.z0 + 0.02,
+          0.45,
+          0.58,
+          {
+            uvRect: tg.rect,
+          },
+        );
     }
     lockers(ctx, K.x1 - 0.5, K.z1 - 0.02, Math.PI, 2);
     breakerPanel(ctx, K.x0 + 0.02, 1.5, K.cz, Math.PI / 2);

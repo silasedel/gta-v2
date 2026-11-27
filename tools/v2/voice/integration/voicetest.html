@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Southline voice test</title>
+    <style>
+      body {
+        margin: 0;
+        background: #101418;
+        color: #e9e6df;
+        font: 14px/1.45 system-ui, -apple-system, sans-serif;
+      }
+      main {
+        max-width: 860px;
+        margin: 24px auto;
+        padding: 0 16px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      button {
+        background: #3bd6c6;
+        color: #08201d;
+        border: 0;
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-weight: 700;
+        cursor: pointer;
+        margin: 0 6px 6px 0;
+      }
+      pre {
+        background: #0a0d10;
+        padding: 12px;
+        border-radius: 8px;
+        white-space: pre-wrap;
+      }
+      .pass {
+        color: #7be08f;
+      }
+      .fail {
+        color: #ff7a7a;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Southline voice runtime: isolated test</h1>
+      <p>
+        Not part of the game. Loads the voice runtime and smart-mode chat from
+        <code>tools/v2/voice/integration/</code> against the bank in
+        <code>public/assets/audio/voice</code> (or the macOS <code>say</code> placeholders in
+        <code>voice_dev</code>). Click once (browsers start audio on a click), then run.
+      </p>
+      <button id="run">Run all tests</button>
+      <button id="talk">Smart mode: ask the test person</button>
+      <pre id="out">waiting...</pre>
+    </main>
+    <script type="module" src="./voicetest.js"></script>
+  </body>
+</html>

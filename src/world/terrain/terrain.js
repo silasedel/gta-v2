@@ -9,18 +9,38 @@ import { patchGround, recipeUniforms } from './groundShader.js';
 import { groundClaims } from '../ground/claims.js';
 import { R4WATER } from '../env/freshMask.js';
 // ground v2 (user's ground scans, hex-tiled recipes, shore bands): ?ground2=0 restores the previous Poly Haven array shader (A/B audits)
-export const GROUND2 = typeof location === 'undefined' || !/[?&]ground2=0\b/.test(location.search);
+export const GROUND2 =
+  typeof location === 'undefined' || !/[?&]ground2=0\b/.test(location.search);
 
 // key, Poly Haven set, uv scale (1 / meters per repeat), tint, wet (standing water amount), rows (farm furrows), macro variation
 export const LAYERS = [
   { key: 'lawn', name: 'leafy_grass', scale: 1 / 4.5, tint: 0xeef4dc },
-  { key: 'scrub', name: 'sparse_grass', scale: 1 / 6, tint: 0xcfe4b6, level: 0.42 }, // ground-continuity R2: green verges, not orange
+  {
+    key: 'scrub',
+    name: 'sparse_grass',
+    scale: 1 / 6,
+    tint: 0xcfe4b6,
+    level: 0.42,
+  }, // ground-continuity R2: green verges, not orange
   { key: 'forest', name: 'forest_leaves_02', scale: 1 / 5, tint: 0xd8d4c8 },
   { key: 'pine', name: 'forest_ground_04', scale: 1 / 5, tint: 0xe6dccb },
-  { key: 'sawgrass', name: 'sparse_grass', scale: 1 / 5, tint: 0xe6d49a, wet: 0.55, level: 0.4 },
+  {
+    key: 'sawgrass',
+    name: 'sparse_grass',
+    scale: 1 / 5,
+    tint: 0xe6d49a,
+    wet: 0.55,
+    level: 0.4,
+  },
   { key: 'marsh', name: 'brown_mud', scale: 1 / 4, tint: 0xb8b49a, wet: 1 },
   { key: 'sand', name: 'coast_sand_01', scale: 1 / 4, tint: 0xfff6e6 },
-  { key: 'shell', name: 'coral_gravel', scale: 1 / 2.5, tint: 0xf4efe4, level: 0.62 },
+  {
+    key: 'shell',
+    name: 'coral_gravel',
+    scale: 1 / 2.5,
+    tint: 0xf4efe4,
+    level: 0.62,
+  },
   { key: 'dirt', name: 'dirt', scale: 1 / 5, tint: 0xe8dccb },
   { key: 'farm', name: 'brown_mud', scale: 1 / 3, tint: 0xc0a080, rows: 1 },
   { key: 'grove', name: 'grass_path_2', scale: 1 / 5, tint: 0xe4ecc8 },
@@ -88,7 +108,22 @@ export function vnoise(x, z) {
   return a + (b - a) * fx + (c - a) * fz + (a - b - c + d) * fx * fz;
 }
 
-export async function createTerrain(renderer, data, opts = {}) {
+// Map piers (and the decks over the water) are land in the city's water mask, but they stand on piles: nothing is built
+// under them. The terrain drew every pier polygon as a sand plate 3 cm under the still water, with the polygon's
+// straight edges and a shore bank around it (user, Nov 25, the Key Largo dock: "huge flat white planes on both sides of
+// the pier"). The ground under a pier is sea bed now: the terrain reads pier cells as water. ?pierwet=0 = old.
+const PIER_WET = !(
+  typeof location !== 'undefined' && /[?&]pierwet=0\b/.test(location.search)
+);
+function pierAsWater(data) {
+  if (!PIER_WET || !data?.isWater || !data.isPierAt) return data;
+  const wet = Object.create(data);
+  wet.isWater = (x, z) => data.isWater(x, z) || data.isPierAt(x, z);
+  return wet;
+}
+
+export async function createTerrain(renderer, mapData, opts = {}) {
+  const data = pierAsWater(mapData);
   const T = data.tileSize || 200,
     WATER_Y = -0.55,
     Y_OFF = -0.02;
@@ -113,13 +148,16 @@ export async function createTerrain(renderer, data, opts = {}) {
     farm: 0.15,
   };
   const uLay = LAYERS.map(
-    (l) => new THREE.Vector4(l.scale, l.wet || 0, l.rows || 0, GREEN[l.key] || 0),
+    (l) =>
+      new THREE.Vector4(l.scale, l.wet || 0, l.rows || 0, GREEN[l.key] || 0),
   );
   const uTint = LAYERS.map((l) => new THREE.Color(l.tint ?? 0xffffff));
   const N = LAYERS.length;
   const real = (x, z) => (data.inRealMiami ? data.inRealMiami(x, z) : false);
   const lowAt =
-    data.terrainHeightAt && data.terrainHeightAt.lowAt ? data.terrainHeightAt.lowAt : null; // micro-relief drainage lows (relief.js)
+    data.terrainHeightAt && data.terrainHeightAt.lowAt
+      ? data.terrainHeightAt.lowAt
+      : null; // micro-relief drainage lows (relief.js)
   // r8 (user: "sand meets grass in a hard straight line"): the shell apron around a set-piece yard ends in a wandering, patchy
   // edge (1-10 m out, two noise scales), never along the claim rectangle's straight side
   let _claims = null;
@@ -137,7 +175,9 @@ export async function createTerrain(renderer, data, opts = {}) {
       jz = (vnoise(x * 0.09, z * 0.09 - 5.7) - 0.5) * 7,
       pad =
         0.5 +
-        6 * vnoise(x * 0.035 - 1.3, z * 0.035 + 2.2) * (0.6 + 0.4 * vnoise(x * 0.21, z * 0.21));
+        6 *
+          vnoise(x * 0.035 - 1.3, z * 0.035 + 2.2) *
+          (0.6 + 0.4 * vnoise(x * 0.21, z * 0.21));
     return !!_claims.at(x + jx, z + jz, pad);
   };
   // the Keys: data-driven (layout places whose kind or name says key), cached on a 64 m grid; no hard-coded coordinates
@@ -149,7 +189,9 @@ export async function createTerrain(renderer, data, opts = {}) {
     const k = Math.floor(x / 64) * 100003 + Math.floor(z / 64);
     let v = keyCache.get(k);
     if (v === undefined) {
-      v = keyPlaces.some(([px, pz, r]) => (px - x) ** 2 + (pz - z) ** 2 < r * r);
+      v = keyPlaces.some(
+        ([px, pz, r]) => (px - x) ** 2 + (pz - z) ** 2 < r * r,
+      );
       if (keyCache.size > 200000) keyCache.clear();
       keyCache.set(k, v);
     }
@@ -238,7 +280,10 @@ float tNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 *
     return mat;
   }
   const P = GROUND2 ? (m, lod) => patchGround(m, lod, opts, gtex, gU) : patch;
-  const nearMat = P(new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 }), false);
+  const nearMat = P(
+    new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 }),
+    false,
+  );
   nearMat.name = 'terrain';
   nearMat.userData.pbr = true;
   const lodMat = P(
@@ -293,7 +338,8 @@ float tNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 *
       fu = u - fi * 230,
       fv = v - fj * 170;
     if (z > -1200 || x > 1000) return false; // the sugarcane / vegetable belt north of the city (Clewiston, Lake O), not the Everglades or the coast
-    if (hash2(fi, fj) > 0.45 || fu < 6 || fu > 224 || fv < 6 || fv > 164) return false;
+    if (hash2(fi, fj) > 0.45 || fu < 6 || fu > 224 || fv < 6 || fv > 164)
+      return false;
     if (isKeys(x, z)) return false;
     if (data.roadGraph && data.roadGraph.nearestEdge) {
       const r = data.roadGraph.nearestEdge(x, z, _farmQ, 30);
@@ -303,10 +349,30 @@ float tNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 *
   }
   const _vergeQ = {};
   // perf (Nov 18): flat probe offsets (the array literals + destructuring here allocated ~110 MB per probe run)
-  const W8 = new Float64Array([40, 0, -40, 0, 0, 40, 0, -40, 28, 28, -28, 28, 28, -28, -28, -28]),
+  const W8 = new Float64Array([
+      40, 0, -40, 0, 0, 40, 0, -40, 28, 28, -28, 28, 28, -28, -28, -28,
+    ]),
     SH4 = new Float64Array([5, 0, -5, 0, 0, 5, 0, -5]);
   const nearWater8 = (x, z) => {
-    for (let q = 0; q < 16; q += 2) if (data.isWater(x + W8[q], z + W8[q + 1])) return true;
+    for (let q = 0; q < 16; q += 2)
+      if (data.isWater(x + W8[q], z + W8[q + 1])) return true;
+    return false;
+  };
+  const AIRPORT_LAWN = !(
+      typeof location !== 'undefined' && /[?&]aplawn=0\b/.test(location.search)
+    ),
+    SHORE_SAND = !(
+      typeof location !== 'undefined' &&
+      /[?&]shoresand=0\b/.test(location.search)
+    ),
+    SH8 = new Float64Array([
+      1, 0, -1, 0, 0, 1, 0, -1, 0.71, 0.71, -0.71, 0.71, 0.71, -0.71, -0.71,
+      -0.71,
+    ]);
+  const nearWaterShore = (x, z) => {
+    for (let q = 0; q < 16; q += 2)
+      for (const r of [5, 9.5, 14])
+        if (data.isWater(x + SH8[q] * r, z + SH8[q + 1] * r)) return true;
     return false;
   };
   function layerAt(x, z) {
@@ -315,7 +381,8 @@ float tNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 *
     if (k === 'sand' && !(data.isWater && nearWater8(x, z))) {
       // inland sand fields (Keys lots): bare sand broken by shell, scrub, rough meadow and mown patches; beaches within 40 m of water stay sand
       const nk =
-        vnoise(x * 0.018 + 2.3, z * 0.018 - 7.1) * 0.65 + vnoise(x * 0.06, z * 0.06) * 0.35;
+        vnoise(x * 0.018 + 2.3, z * 0.018 - 7.1) * 0.65 +
+        vnoise(x * 0.06, z * 0.06) * 0.35;
       k =
         nk < 0.22
           ? 'sand'
@@ -363,17 +430,44 @@ float tNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 *
       /^(Everglades|Big Cypress)$/.test(String(data.districtAt(x, z) || ''))
     ) {
       const ne =
-        vnoise(x * 0.011 + 3.3, z * 0.011 - 1.7) * 0.7 + vnoise(x * 0.047, z * 0.047 + 9.1) * 0.3;
+        vnoise(x * 0.011 + 3.3, z * 0.011 - 1.7) * 0.7 +
+        vnoise(x * 0.047, z * 0.047 + 9.1) * 0.3;
       k = ne < 0.2 ? 'marsh' : ne < 0.78 ? 'sawgrass' : 'scrub';
     }
+    // polish r4 (Nov 20, user: no generic ground): the map's beach land carries a strip of lawn / park cover between the sand
+    // and the surf (a green band along South Beach); grass within ~14 m of open water in the beach zone is beach sand.
+    // ?shoresand=0 = old.
+    if (
+      SHORE_SAND &&
+      (k === 'lawn' || k === 'scrub' || k === 'meadow') &&
+      data.isWater &&
+      data.zoneAt &&
+      data.zoneAt(x, z) === 'beach' &&
+      nearWaterShore(x, z)
+    )
+      k = 'sand';
     // greenery: Keys yards and lots are sandy, matted ground broken by grass patches (user mock-up), not lush lawn
     if (
       isKeys(x, z) &&
       (k === 'lawn' || k === 'meadow' || k === 'scrub') &&
       !(cls === 'park' || cls === 'golf' || cls === 'pitch') &&
-      vnoise(x * 0.045 + 5.1, z * 0.045 - 3.3) * 0.7 + vnoise(x * 0.13, z * 0.13) * 0.3 < 0.55
+      vnoise(x * 0.045 + 5.1, z * 0.045 - 3.3) * 0.7 +
+        vnoise(x * 0.13, z * 0.13) * 0.3 <
+        0.55 &&
+      !(AIRPORT_LAWN && data.zoneAt && data.zoneAt(x, z) === 'airport') // polish r4: airport infields stay mown grass
     )
       k = 'sand';
+    // polish r4 (Nov 20, user: no generic ground): Key West's airport sits on sand cover in the map, so the infield around the
+    // runways (and the town center beside it) was a flat dirt field with dark blotches. Airport ground away from the shore is
+    // mown grass with rougher meadow patches. ?aplawn=0 = old.
+    if (
+      AIRPORT_LAWN &&
+      (k === 'sand' || k === 'scrub') &&
+      data.zoneAt &&
+      data.zoneAt(x, z) === 'airport' &&
+      !(data.isWater && nearWater8(x, z))
+    )
+      k = vnoise(x * 0.03 + 1.7, z * 0.03 - 2.9) < 0.72 ? 'lawn' : 'meadow';
     // vegetation track: road verges through hammock / pine / glade cover are mown grass, not leaf litter (the 'forest' layer read
     // olive-orange along the Overseas Highway); 9-13 m from the carriageway edge, wobbling so the edge is not a ruled line
     if (
@@ -382,7 +476,8 @@ float tNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 *
       data.roadGraph.nearestEdge
     ) {
       const r = data.roadGraph.nearestEdge(x, z, _vergeQ, 16);
-      if (r && r.dist - r.edge.width / 2 < 9 + 4 * vnoise(x * 0.07, z * 0.07)) k = 'scrub';
+      if (r && r.dist - r.edge.width / 2 < 9 + 4 * vnoise(x * 0.07, z * 0.07))
+        k = 'scrub';
     }
     // shoreline: a few meters of beach sand on open coast, mud on marsh / mangrove banks
     if (data.isWater && k !== 'marsh')
@@ -431,13 +526,21 @@ float tNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 *
   ];
   const SHF = new Float64Array(SH.flat());
   // coarse = far LOD grids: the base height only (the ±0.3 m micro-relief is invisible there and its 4 m samples are not worth computing)
-  const TH0 = data.terrainHeightAt && data.terrainHeightAt.base ? data.terrainHeightAt.base : null;
+  const TH0 =
+    data.terrainHeightAt && data.terrainHeightAt.base
+      ? data.terrainHeightAt.base
+      : null;
   const heightAt = (x, z, coarse) => {
     const land =
-      (coarse && TH0 ? TH0(x, z) : data.terrainHeightAt ? data.terrainHeightAt(x, z) : 0) + Y_OFF;
+      (coarse && TH0
+        ? TH0(x, z)
+        : data.terrainHeightAt
+          ? data.terrainHeightAt(x, z)
+          : 0) + Y_OFF;
     if (!data.isWater) return land;
     let w = 0;
-    for (let i = 0; i < 18; i += 2) if (data.isWater(x + SHF[i], z + SHF[i + 1])) w++; // r2-perf: flat offsets (the destructuring for-of allocated ~0.7 GB per 40 s drive)
+    for (let i = 0; i < 18; i += 2)
+      if (data.isWater(x + SHF[i], z + SHF[i + 1])) w++; // r2-perf: flat offsets (the destructuring for-of allocated ~0.7 GB per 40 s drive)
     if (w === 0) return land;
     if (w === 9) return WATER_Y;
     const f = w / 9,
@@ -450,7 +553,9 @@ float tNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 *
     const t = Math.min(1, Math.max(0, (f - 0.15) / 0.75)),
       s = t * t * (3 - 2 * t),
       h = land + (WATER_Y - land) * s;
-    return data.isWater(x, z) ? Math.min(h, -0.16) : Math.max(h, Math.min(land, -0.15));
+    return data.isWater(x, z)
+      ? Math.min(h, -0.16)
+      : Math.max(h, Math.min(land, -0.15));
   };
 
   // ground v2: meters to the nearest water (0..48), for the beach dry / damp / wet bands and the yard / beach split of 'sand'
@@ -472,7 +577,10 @@ float tNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 *
     for (let q = 0; q < 8; q++) {
       const dx = SD8[q][0],
         dz = SD8[q][1];
-      if (data.isWater(x + dx * 48, z + dz * 48) || data.isWater(x + dx * 23, z + dz * 23)) {
+      if (
+        data.isWater(x + dx * 48, z + dz * 48) ||
+        data.isWater(x + dx * 23, z + dz * 23)
+      ) {
         any = true;
         break;
       }
@@ -482,7 +590,8 @@ float tNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 *
     for (let ri = 0; ri < SR.length; ri++) {
       const r = SR[ri];
       for (let q = 0; q < 8; q++)
-        if (data.isWater(x + SD8[q][0] * r, z + SD8[q][1] * r)) return (prev + r) / 2;
+        if (data.isWater(x + SD8[q][0] * r, z + SD8[q][1] * r))
+          return (prev + r) / 2;
       prev = r;
     }
     return 48;
@@ -521,7 +630,9 @@ float tNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 *
             Sd[k] = sd;
             if (
               Lr[k] === LI.sand &&
-              sd > (isKeys(x, z) ? 8 : 24) + 14 * vnoise(x * 0.045 + 7.3, z * 0.045 - 2.9)
+              sd >
+                (isKeys(x, z) ? 8 : 24) +
+                  14 * vnoise(x * 0.045 + 7.3, z * 0.045 - 2.9)
             )
               Lr[k] = YARD;
           } // r8: beach -> yard sand along a wandering line, not a contour parallel to the shore
@@ -562,7 +673,15 @@ float tNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 *
       const ka = at(a[0], a[1]),
         kb = at(b[0], b[1]),
         kc = at(c[0], c[1]);
-      if (Wt[ka] && Wt[kb] && Wt[kc] && H[ka] < -0.45 && H[kb] < -0.45 && H[kc] < -0.45) return;
+      if (
+        Wt[ka] &&
+        Wt[kb] &&
+        Wt[kc] &&
+        H[ka] < -0.45 &&
+        H[kb] < -0.45 &&
+        H[kc] < -0.45
+      )
+        return;
       if (Rl[ka] && Rl[kb] && Rl[kc]) return; // r2-ground: a 1-2 row strip of shallow mud / sand floor stays under the water next to land (mangroves and riprap stand on it; the seabed takes over beyond) // ground pass: keep water-flagged triangles that still rise above the sea, so the shoreline is where the ground meets the water plane (no stair-step triangle edge)
       const L = [Lr[ka], Lr[kb], Lr[kc]];
       vtx(a[0], a[1], L);
@@ -649,7 +768,10 @@ float tNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 *
     if (TL) g.setAttribute('aTile', new THREE.Float32BufferAttribute(TL, 2));
     g.computeBoundingSphere();
     g.computeBoundingBox();
-    return { geometry: g, coll: o.coll ? new Float32Array(P.slice(0, nColl)) : null };
+    return {
+      geometry: g,
+      coll: o.coll ? new Float32Array(P.slice(0, nColl)) : null,
+    };
   }
   function grid(x0, z0, x1, z1, cell, o) {
     const it = gridGen(x0, z0, x1, z1, cell, o);

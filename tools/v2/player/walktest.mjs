@@ -21,7 +21,9 @@ for (let i = 0; i < a.length; i++)
 const SET = o.set || 'w';
 const SHOTS = path.resolve('docs/v2/shots/player');
 fs.mkdirSync(SHOTS, { recursive: true });
-const only = o.only ? String(o.only).split(',') : ['house', 'curb', 'slope', 'wall'];
+const only = o.only
+  ? String(o.only).split(',')
+  : ['house', 'curb', 'slope', 'wall'];
 const gaits = String(o.gait || 'walk').split(',');
 const rep = { set: SET, gaits, when: new Date().toISOString(), courses: {} };
 
@@ -105,7 +107,8 @@ await withBrowser(
   { width: +(o.w || 1280), height: +(o.h || 720), maxSeconds: +(o.max || 900) },
   async (b) => {
     const T0 = Date.now(),
-      lg = (...m) => console.log(`[${Math.round((Date.now() - T0) / 1000)}s]`, ...m);
+      lg = (...m) =>
+        console.log(`[${Math.round((Date.now() - T0) / 1000)}s]`, ...m);
     lg('slot acquired, loading');
     const dump = setInterval(() => {
       b.eval(
@@ -117,7 +120,10 @@ await withBrowser(
       if (b.errors.length) lg('errors so far', b.errors.slice(-3).join(' | '));
     }, 30000);
     await b.goto((o.url || 'http://127.0.0.1:5200/') + '?mute' + (o.q || ''));
-    await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      480,
+    );
     lg('game ready');
     if (!(await startGame(b))) console.log('WARN: title did not close');
     lg('gameplay live');
@@ -228,8 +234,15 @@ await withBrowser(
           rep.courses[cid] = plan;
           continue;
         }
-        const sh = C.shots || [0, Math.floor(plan.pts.length / 2), plan.pts.length - 1];
-        const h0 = Math.atan2(plan.pts[0].x - plan.start[0], plan.pts[0].z - plan.start[1]);
+        const sh = C.shots || [
+          0,
+          Math.floor(plan.pts.length / 2),
+          plan.pts.length - 1,
+        ];
+        const h0 = Math.atan2(
+          plan.pts[0].x - plan.start[0],
+          plan.pts[0].z - plan.start[1],
+        );
         await b.eval(
           `(() => { game.teleport(${plan.start[0]}, undefined, ${plan.start[1]}, ${h0}); return 1; })()`,
         );
@@ -286,7 +299,11 @@ await withBrowser(
       );
       await shotsIn(
         b,
-        { ...o, set: SET, only: o.shots === 'all' || o.shots === true ? undefined : o.shots },
+        {
+          ...o,
+          set: SET,
+          only: o.shots === 'all' || o.shots === true ? undefined : o.shots,
+        },
         rep.shots,
       );
     }
@@ -297,4 +314,7 @@ await withBrowser(
   },
 );
 fs.mkdirSync('docs/v2/reports', { recursive: true });
-fs.writeFileSync(`docs/v2/reports/player-walk-${SET}.json`, JSON.stringify(rep, null, 2));
+fs.writeFileSync(
+  `docs/v2/reports/player-walk-${SET}.json`,
+  JSON.stringify(rep, null, 2),
+);

@@ -6,7 +6,11 @@ window.__probes = (x, z, yaw = 0) => {
   const g = new T.Group();
   g.name = 'r2look-probes';
   const mats = [
-    new T.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: 0.02 }),
+    new T.MeshStandardMaterial({
+      color: 0xffffff,
+      metalness: 1,
+      roughness: 0.02,
+    }),
     new T.MeshPhysicalMaterial({
       color: new T.Color().setRGB(0.8, 0.8, 0.8, T.LinearSRGBColorSpace),
       metalness: 0,

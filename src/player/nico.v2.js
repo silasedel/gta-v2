@@ -13,7 +13,8 @@ export async function initV2(game) {
   }
   save.owned ||= [];
   for (const p of CATALOG) {
-    if (!p.price && !p.disguise && !save.owned.includes(p.id)) save.owned.push(p.id); // free pieces added later (the teal shirt) reach old saves
+    if (!p.price && !p.disguise && !save.owned.includes(p.id))
+      save.owned.push(p.id); // free pieces added later (the teal shirt) reach old saves
   }
   save.outfits ||= {};
   save.current ||= DEFAULT_OUTFIT.slice();
@@ -41,7 +42,9 @@ export async function initV2(game) {
     catalog: CATALOG,
     list(slot, o = {}) {
       return CATALOG.filter(
-        (p) => (!slot || p.slot === slot) && (!o.ownedOnly || save.owned.includes(p.id)),
+        (p) =>
+          (!slot || p.slot === slot) &&
+          (!o.ownedOnly || save.owned.includes(p.id)),
       ).map((p) => ({
         id: p.id,
         slot: p.slot,
@@ -93,7 +96,8 @@ export async function initV2(game) {
     saveOutfit(name) {
       const c = ch();
       if (!c) return false;
-      save.outfits[name || 'Outfit ' + (Object.keys(save.outfits).length + 1)] = c.outfit.ids();
+      save.outfits[name || 'Outfit ' + (Object.keys(save.outfits).length + 1)] =
+        c.outfit.ids();
       persist();
       return true;
     },
@@ -174,7 +178,9 @@ function openPanel(game, W, o) {
     const cur = W.current();
     el.innerHTML = `<div style="padding:16px 18px 8px;font-size:22px;letter-spacing:.08em;text-transform:uppercase">Wardrobe<span data-x style="float:right;cursor:pointer;opacity:.7">✕</span></div>
       <div style="padding:0 14px 8px;display:flex;gap:6px;flex-wrap:wrap">${W.slots.map((s) => `<span data-slot="${s}" style="cursor:pointer;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em;background:${s === slot ? '#19a6a0' : 'rgba(255,255,255,.08)'}">${s}</span>`).join('')}</div>
-      <div style="flex:1;overflow:auto;padding:4px 14px">${W.list(slot, { ownedOnly: !o.store })
+      <div style="flex:1;overflow:auto;padding:4px 14px">${W.list(slot, {
+        ownedOnly: !o.store,
+      })
         .map(
           (p) =>
             `<div data-id="${p.id}" style="cursor:pointer;padding:9px 10px;margin:4px 0;border-radius:8px;background:${cur[slot] === p.id ? 'rgba(25,166,160,.35)' : 'rgba(255,255,255,.05)'}">${p.name}${p.signature ? ' ★' : ''}<span style="float:right;opacity:.7">${p.owned ? (cur[slot] === p.id ? 'Wearing' : 'Owned') : '$' + p.price}</span></div>`,
@@ -184,7 +190,9 @@ function openPanel(game, W, o) {
       <div style="padding:10px 16px 14px;font-size:13px;opacity:.85">Police would see: ${W.describe()}<div data-save style="margin-top:8px;cursor:pointer;text-align:center;padding:8px;border-radius:8px;background:#e9684f;color:#fff;text-transform:uppercase;letter-spacing:.08em">Save outfit</div></div>`;
   };
   el.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-slot],[data-id],[data-off],[data-save],[data-x]');
+    const t = e.target.closest(
+      '[data-slot],[data-id],[data-off],[data-save],[data-x]',
+    );
     if (!t) return;
     if (t.dataset.slot) slot = t.dataset.slot;
     else if (t.dataset.id) {

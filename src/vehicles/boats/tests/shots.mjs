@@ -31,13 +31,17 @@ await withBrowser(
     }
     for (const v of views) {
       const [name, k] = v.split(':');
-      await b.eval(`window.view(${JSON.stringify(name)}, ${+(o.i || 0)}, ${+(k || 1)})`);
+      await b.eval(
+        `window.view(${JSON.stringify(name)}, ${+(o.i || 0)}, ${+(k || 1)})`,
+      );
       await b.sleep(120);
       console.log('SHOT', await b.screenshot(`${o.prefix}_${name}.png`));
     }
     const errs = b.errors.filter((e) => !/favicon/.test(e));
     if (errs.length) {
-      console.log('CONSOLE ERRORS:\n' + [...new Set(errs)].slice(0, 12).join('\n'));
+      console.log(
+        'CONSOLE ERRORS:\n' + [...new Set(errs)].slice(0, 12).join('\n'),
+      );
       bad = true;
     }
   },

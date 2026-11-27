@@ -35,7 +35,11 @@ export function makeBird(spec) {
 
   function paint(Tx, v) {
     const c = { ...spec.cols, ...(v.cols || {}) },
-      s = new Tx.Skin(512, { base: c.back, rough: 0.82, seed: 2 + (v.skin || 0) });
+      s = new Tx.Skin(512, {
+        base: c.back,
+        rough: 0.82,
+        seed: 2 + (v.skin || 0),
+      });
     const B = REG.BODY,
       hu = (hr * 2) / (bl + nl + hr * 2 + tl * 0.3); // rough share of the head along the loft
     s.gradient(B, 'v', [
@@ -53,7 +57,13 @@ export function makeBird(spec) {
     ]);
     s.noise(B, { cells: 9, amount: 0.22 });
     spec.extra?.(s, Tx, REG, v, c, 'body');
-    s.feathers([0.3, 0, 1, 0.44], { cols: 34, rows: 15, bump: 0.5, tint: 0.14, shaft: 0.18 });
+    s.feathers([0.3, 0, 1, 0.44], {
+      cols: 34,
+      rows: 15,
+      bump: 0.5,
+      tint: 0.14,
+      shaft: 0.18,
+    });
     s.feathers([0, 0, 0.3, 0.44], {
       cols: 30,
       rows: 16,
@@ -82,7 +92,12 @@ export function makeBird(spec) {
           x.beginPath();
           x.moveTo(x0 - fw / 2, y0);
           x.lineTo(x0 - fw * 0.45 + slant, y0 + len * 0.86);
-          x.quadraticCurveTo(x0 + slant, y0 + len * 1.03, x0 + fw * 0.45 + slant, y0 + len * 0.86);
+          x.quadraticCurveTo(
+            x0 + slant,
+            y0 + len * 1.03,
+            x0 + fw * 0.45 + slant,
+            y0 + len * 0.86,
+          );
           x.lineTo(x0 + fw / 2, y0);
           x.closePath();
           if (k === 'a') {
@@ -102,18 +117,25 @@ export function makeBird(spec) {
             x.lineTo(x0 + slant, y0 + len * 0.95);
             x.stroke();
           } else {
-            x.fillStyle = k === 'h' ? (i & 1 ? '#8a8a8a' : '#767676') : '#c8c8c8';
+            x.fillStyle =
+              k === 'h' ? (i & 1 ? '#8a8a8a' : '#767676') : '#c8c8c8';
             x.fill();
           }
         }
       },
       'ahr',
     );
-    s.fill([W[0], W[1], W[2], W[1] + (W[3] - W[1]) * 0.4], c.covert, { rough: 0.85 });
-    s.gradient([W[0], W[1] + (W[3] - W[1]) * 0.3, W[2], W[1] + (W[3] - W[1]) * 0.42], 'v', [
-      [0, c.covert, 1],
-      [1, c.covert, 0],
-    ]);
+    s.fill([W[0], W[1], W[2], W[1] + (W[3] - W[1]) * 0.4], c.covert, {
+      rough: 0.85,
+    });
+    s.gradient(
+      [W[0], W[1] + (W[3] - W[1]) * 0.3, W[2], W[1] + (W[3] - W[1]) * 0.42],
+      'v',
+      [
+        [0, c.covert, 1],
+        [1, c.covert, 0],
+      ],
+    );
     spec.extra?.(s, Tx, REG, v, c, 'wing');
     s.feathers([W[0], W[1], W[2], W[1] + (W[3] - W[1]) * 0.42], {
       cols: 44,
@@ -224,19 +246,41 @@ export function makeBird(spec) {
       THREE,
       [
         { p: [0, yN, zHead + hr * 0.95], w: biw * 0.5, h: bid * 0.5, u: 0 },
-        { p: [0, yN + hr * 0.12, zHead + hr * 0.3], w: hr * 0.92, h: hr, u: 0.07 },
+        {
+          p: [0, yN + hr * 0.12, zHead + hr * 0.3],
+          w: hr * 0.92,
+          h: hr,
+          u: 0.07,
+        },
         { p: [0, yN + hr * 0.1, zHead - hr * 0.5], w: hr, h: hr, u: 0.14 },
         { p: [0, yN, zc + nl * 0.75], w: nr, h: nr, u: 0.2 },
         { p: [0, yN, zc + nl * 0.3], w: nr * 1.15, h: nr * 1.2, u: 0.27 },
-        { p: [0, yN * 0.5, zc * 0.85], w: bw * 0.66, h: [bh * 0.72, bh * 0.8], u: 0.34 },
+        {
+          p: [0, yN * 0.5, zc * 0.85],
+          w: bw * 0.66,
+          h: [bh * 0.72, bh * 0.8],
+          u: 0.34,
+        },
         { p: [0, 0, zc * 0.3], w: bw, h: [bh, bh], n: 2.2, u: 0.5 },
-        { p: [0, 0, -zc * 0.35], w: bw * 0.92, h: [bh * 0.92, bh * 0.85], u: 0.68 },
-        { p: [0, bh * 0.08, -zc * 0.9], w: bw * 0.5, h: [bh * 0.5, bh * 0.45], u: 0.86 },
+        {
+          p: [0, 0, -zc * 0.35],
+          w: bw * 0.92,
+          h: [bh * 0.92, bh * 0.85],
+          u: 0.68,
+        },
+        {
+          p: [0, bh * 0.08, -zc * 0.9],
+          w: bw * 0.5,
+          h: [bh * 0.5, bh * 0.45],
+          u: 0.86,
+        },
         { p: [0, bh * 0.1, ztail], w: bw * 0.16, h: bh * 0.12, u: 1 },
       ],
       { around: 14, subdiv: 3, uv: REG.BODY, capEnd: true },
     );
-    R.bindSpine(THREE, body, rig, ['head', 'neck2', 'neck1', 'body', 'tail'], { blend: 0.6 });
+    R.bindSpine(THREE, body, rig, ['head', 'neck2', 'neck1', 'body', 'tail'], {
+      blend: 0.6,
+    });
     parts.push(body);
     // bill: upper mandible rigid to the head, lower mandible (with the pouch) on the jaw
     const zb = zHead + hr * 0.75,
@@ -261,12 +305,22 @@ export function makeBird(spec) {
             h: [bid * 0.18, bid * 0.1 + hook * bid * 0.5],
             u: 0.93,
           },
-          { p: [0, yN - bid * 0.2 - hook * bid * 0.6, zb + bil], w: 0, h: 0, u: 1 },
+          {
+            p: [0, yN - bid * 0.2 - hook * bid * 0.6, zb + bil],
+            w: 0,
+            h: 0,
+            u: 1,
+          },
         ],
         {
           around: 8,
           subdiv: 2,
-          uv: [REG.BILL[0], REG.BILL[1], REG.BILL[2], (REG.BILL[1] + REG.BILL[3]) / 2],
+          uv: [
+            REG.BILL[0],
+            REG.BILL[1],
+            REG.BILL[2],
+            (REG.BILL[1] + REG.BILL[3]) / 2,
+          ],
         },
       );
     const lo = L.loft(
@@ -295,10 +349,18 @@ export function makeBird(spec) {
       {
         around: 8,
         subdiv: 2,
-        uv: [REG.BILL[0], (REG.BILL[1] + REG.BILL[3]) / 2, REG.BILL[2], REG.BILL[3]],
+        uv: [
+          REG.BILL[0],
+          (REG.BILL[1] + REG.BILL[3]) / 2,
+          REG.BILL[2],
+          REG.BILL[3],
+        ],
       },
     );
-    parts.push(R.bindRigid(THREE, up, rig, 'head'), R.bindRigid(THREE, lo, rig, 'jaw'));
+    parts.push(
+      R.bindRigid(THREE, up, rig, 'head'),
+      R.bindRigid(THREE, lo, rig, 'jaw'),
+    );
     for (const s of [1, -1]) {
       const e = L.surfacePoint(body, 0.085, 1.15, s),
         r = hr * 0.2;
@@ -308,7 +370,11 @@ export function makeBird(spec) {
           L.ball(
             THREE,
             r,
-            [e.p[0] - e.n[0] * r * 0.5, e.p[1] - e.n[1] * r * 0.5, e.p[2] - e.n[2] * r * 0.5],
+            [
+              e.p[0] - e.n[0] * r * 0.5,
+              e.p[1] - e.n[1] * r * 0.5,
+              e.p[2] - e.n[2] * r * 0.5,
+            ],
             REG.EYE,
             { seg: 8, face: s > 0 ? 'x+' : 'x-' },
           ),
@@ -350,7 +416,11 @@ export function makeBird(spec) {
         return [
           Math.sin(a) * (tw * 0.35 + vv * tw * 0.75),
           bh * 0.12 - vv * tl * 0.06 - Math.abs(u - 0.5) * tl * 0.06,
-          -zc * 0.82 - vv * tl * Math.cos(a) * (spec.fork ? 0.75 + Math.abs(u - 0.5) * 0.9 : 1),
+          -zc * 0.82 -
+            vv *
+              tl *
+              Math.cos(a) *
+              (spec.fork ? 0.75 + Math.abs(u - 0.5) * 0.9 : 1),
         ];
       },
       8,
@@ -362,13 +432,19 @@ export function makeBird(spec) {
       const n = s > 0 ? 'L' : 'R',
         wg = s > 0 ? wing : L.mirrorX(THREE, wing);
       parts.push(
-        R.bindChain(THREE, wg, rig, ['w' + n + '1', 'w' + n + '2', 'w' + n + '3'], {
-          by: 'pos',
-          blend: 0.18,
-          parent: 'body',
-          parentBlend: 0.06,
-          tail: [(sx + hs) * s, sy, zs],
-        }),
+        R.bindChain(
+          THREE,
+          wg,
+          rig,
+          ['w' + n + '1', 'w' + n + '2', 'w' + n + '3'],
+          {
+            by: 'pos',
+            blend: 0.18,
+            parent: 'body',
+            parentBlend: 0.06,
+            tail: [(sx + hs) * s, sy, zs],
+          },
+        ),
       );
       // legs + feet
       const hx = bw * 0.5 * s,
@@ -385,11 +461,17 @@ export function makeBird(spec) {
           { around: 6, subdiv: 1, uv: REG.LEG },
         );
       parts.push(
-        R.bindChain(THREE, leg, rig, ['l' + n + '1', 'l' + n + '2', 'l' + n + '3'], {
-          by: 'pos',
-          blend: 0.2,
-          tail: [hx, footY - 0.02, hipZ],
-        }),
+        R.bindChain(
+          THREE,
+          leg,
+          rig,
+          ['l' + n + '1', 'l' + n + '2', 'l' + n + '3'],
+          {
+            by: 'pos',
+            blend: 0.2,
+            tail: [hx, footY - 0.02, hipZ],
+          },
+        ),
       );
       const tips = [];
       for (const a of [-0.5, 0, 0.5]) {
@@ -456,7 +538,11 @@ export function makeBird(spec) {
     }
     const geo = L.merge(THREE, parts);
     geo.translate(0, oy, 0);
-    const mat = M.skinMaterial(THREE, tex, { alphaTest: 0.5, doubleSide: true, normalScale: 0.8 });
+    const mat = M.skinMaterial(THREE, tex, {
+      alphaTest: 0.5,
+      doubleSide: true,
+      normalScale: 0.8,
+    });
     if (v.tint) mat.color.setRGB(...v.tint);
     for (const b of rig.root.children) b.position.y += oy;
     const rest = rig.root.children.map((b) => b.position.clone());
@@ -488,7 +574,16 @@ export function makeBird(spec) {
       rig,
       mesh,
       radius: hs,
-      states: ['stand', 'walk', 'peck', 'fly', 'glide', 'dive', 'float', 'call'],
+      states: [
+        'stand',
+        'walk',
+        'peck',
+        'fly',
+        'glide',
+        'dive',
+        'float',
+        'call',
+      ],
       wingspan: hs * 2,
       update(dt, a = {}) {
         const st = a.state || 'stand',
@@ -500,7 +595,12 @@ export function makeBird(spec) {
         A.dive = R.damp(A.dive, st === 'dive' ? 1 : 0, 7, dt);
         A.float = R.damp(A.float, st === 'float' ? 1 : 0, 5, dt);
         A.walk = R.damp(A.walk, st === 'walk' ? 1 : 0, 8, dt);
-        A.peck = R.damp(A.peck, st === 'peck' ? 0.5 + 0.5 * Math.sin(A.t * 7) : 0, 10, dt);
+        A.peck = R.damp(
+          A.peck,
+          st === 'peck' ? 0.5 + 0.5 * Math.sin(A.t * 7) : 0,
+          10,
+          dt,
+        );
         A.bank = R.damp(A.bank, a.bank || 0, 5, dt);
         A.call = R.damp(A.call, st === 'call' ? 1 : 0, 8, dt);
         A.lookT -= dt;
@@ -522,7 +622,9 @@ export function makeBird(spec) {
         rig.move(
           'hip',
           0,
-          oy - flo * (thigh + tars) * 0.92 + Math.abs(Math.sin(w)) * 0.006 * A.walk,
+          oy -
+            flo * (thigh + tars) * 0.92 +
+            Math.abs(Math.sin(w)) * 0.006 * A.walk,
           0,
         );
         rig.move('body', 0, oy - flo * (thigh + tars) * 0.92, 0);
@@ -579,7 +681,8 @@ export function makeBird(spec) {
             .set('l' + n + '1', sw * 0.5 + tuck, 0, 0)
             .set(
               'l' + n + '2',
-              Math.max(0, -sw) * 0.5 * A.walk - (spec.legTrail ? 0 : tuck * 0.9) * (1 - flo),
+              Math.max(0, -sw) * 0.5 * A.walk -
+                (spec.legTrail ? 0 : tuck * 0.9) * (1 - flo),
               0,
               0,
             )
@@ -602,8 +705,13 @@ const _v = { x: 0, z: 0 };
 export function flockActor(THREE, world, site, make, cfg) {
   const root = new THREE.Group(),
     birds = [],
-    n = site.count || cfg.n[0] + ((world.rand() * (cfg.n[1] - cfg.n[0] + 1)) | 0);
-  const center = new THREE.Vector3(site.x, site.y ?? world.groundY(site.x, site.z), site.z),
+    n =
+      site.count || cfg.n[0] + ((world.rand() * (cfg.n[1] - cfg.n[0] + 1)) | 0);
+  const center = new THREE.Vector3(
+      site.x,
+      site.y ?? world.groundY(site.x, site.z),
+      site.z,
+    ),
     wire = site.wire,
     wantAir =
       cfg.mode === 'patrol' ||
@@ -615,13 +723,17 @@ export function flockActor(THREE, world, site, make, cfg) {
       const t = (i + 0.5 + (world.rand() - 0.5) * 0.5) / n;
       return new THREE.Vector3(
         wire.a.x + (wire.b.x - wire.a.x) * t,
-        wire.a.y + (wire.b.y - wire.a.y) * t - Math.sin(t * Math.PI) * (wire.sag || 0),
+        wire.a.y +
+          (wire.b.y - wire.a.y) * t -
+          Math.sin(t * Math.PI) * (wire.sag || 0),
         wire.a.z + (wire.b.z - wire.a.z) * t,
       );
     }
     return null;
   };
-  const wireHead = wire ? Math.atan2(wire.b.z - wire.a.z, -(wire.b.x - wire.a.x)) : 0;
+  const wireHead = wire
+    ? Math.atan2(wire.b.z - wire.a.z, -(wire.b.x - wire.a.x))
+    : 0;
   for (let i = 0; i < n; i++) {
     const c = make();
     root.add(c.group);
@@ -646,7 +758,10 @@ export function flockActor(THREE, world, site, make, cfg) {
     const p = perchFor(i);
     if (p) {
       b.home.copy(p);
-      b.h = wireHead + (world.rand() < 0.5 ? 0 : Math.PI) + (world.rand() - 0.5) * 0.3;
+      b.h =
+        wireHead +
+        (world.rand() < 0.5 ? 0 : Math.PI) +
+        (world.rand() - 0.5) * 0.3;
       b.perch = true;
     } else {
       const a = world.rand() * 6.28,
@@ -694,9 +809,15 @@ export function flockActor(THREE, world, site, make, cfg) {
       // threats: flush the whole flock together
       if (!flushed && !wantAir) {
         const pl = world.player,
-          dp = Math.hypot(pl.pos.x - center.x, pl.pos.z - center.z) - (site.radius || 4) * 0.5,
+          dp =
+            Math.hypot(pl.pos.x - center.x, pl.pos.z - center.z) -
+            (site.radius || 4) * 0.5,
           dy = Math.abs(pl.pos.y - center.y);
-        if (!pl.inVehicle && dp < cfg.flush * (pl.speed > 4 ? 1.6 : 1) && dy < cfg.flush + 6)
+        if (
+          !pl.inVehicle &&
+          dp < cfg.flush * (pl.speed > 4 ? 1.6 : 1) &&
+          dy < cfg.flush + 6
+        )
           actor.flush(pl.pos);
         else
           for (const t of world.threats) {
@@ -714,7 +835,11 @@ export function flockActor(THREE, world, site, make, cfg) {
               break;
             }
           }
-        if (!flushed && world.signalsNear('alarm', center, 25).length && world.rand() < dt * 2)
+        if (
+          !flushed &&
+          world.signalsNear('alarm', center, 25).length &&
+          world.rand() < dt * 2
+        )
           actor.flush(center);
       } else if (flushed) {
         aloft -= dt;
@@ -747,7 +872,8 @@ export function flockActor(THREE, world, site, make, cfg) {
               : b.anim === 'walk' || b.anim === 'peck' || b.anim === 'call'
                 ? b.anim
                 : 'stand';
-          if (b.st === 'float') p.y = world.seaLevel + Math.sin(world.time * 1.3 + i) * 0.03;
+          if (b.st === 'float')
+            p.y = world.seaLevel + Math.sin(world.time * 1.3 + i) * 0.03;
           if (b.t > 0 && !b.perch && b.st === 'ground') {
             // loaf: stand, wander a little, peck, call
             const k = world.rand();
@@ -757,7 +883,10 @@ export function flockActor(THREE, world, site, make, cfg) {
               const a = world.rand() * 6.28,
                 r = 0.5 + world.rand() * 2;
               b.goal = [b.home.x + Math.cos(a) * r, b.home.z + Math.sin(a) * r];
-              if (world.isWater(b.goal[0], b.goal[1]) || world.onRoad(b.goal[0], b.goal[1]))
+              if (
+                world.isWater(b.goal[0], b.goal[1]) ||
+                world.onRoad(b.goal[0], b.goal[1])
+              )
                 b.goal = null;
             } else if (k < 0.5 && !night) b.anim = 'peck';
             else if (k < 0.56 && !night) {
@@ -803,10 +932,14 @@ export function flockActor(THREE, world, site, make, cfg) {
               tz,
               ty = center.y + b.alt;
             if (cfg.mode === 'patrol' && !flushed) {
-              const a = lead.ang - (b.lag * (cfg.gap || 3.5)) / (cfg.circle || 80);
+              const a =
+                lead.ang - (b.lag * (cfg.gap || 3.5)) / (cfg.circle || 80);
               tx = center.x + Math.cos(a) * (cfg.circle || 80);
               tz = center.z + Math.sin(a) * (cfg.circle || 80) * 0.6;
-              ty = center.y + cfg.alt[0] + Math.sin(a * 2 + 1) * (cfg.alt[1] - cfg.alt[0]) * 0.5;
+              ty =
+                center.y +
+                cfg.alt[0] +
+                Math.sin(a * 2 + 1) * (cfg.alt[1] - cfg.alt[0]) * 0.5;
             } else {
               b.ang += ((dt * b.spd) / b.r) * b.dir;
               tx = center.x + Math.cos(b.ang) * b.r;
@@ -820,7 +953,10 @@ export function flockActor(THREE, world, site, make, cfg) {
             const turn = Math.max(-1.6, Math.min(1.6, dh * 2));
             b.h += turn * dt;
             bank = turn * 0.45;
-            const climb = Math.max(-3, Math.min(b.launch ? 5 : 2.5, (ty - p.y) * 0.9));
+            const climb = Math.max(
+              -3,
+              Math.min(b.launch ? 5 : 2.5, (ty - p.y) * 0.9),
+            );
             p.x += Math.sin(b.h) * b.spd * dt;
             p.z += Math.cos(b.h) * b.spd * dt;
             p.y += climb * dt;
@@ -907,7 +1043,11 @@ export function flockActor(THREE, world, site, make, cfg) {
           every = dc < 40 ? 1 : dc < 110 ? 2 : 4;
         b.acc += dt;
         if ((world.frame + i) % every === 0) {
-          b.c.update(b.acc, { state: anim, bank: b.bank, speed: cfg.walkSpeed || 0.35 });
+          b.c.update(b.acc, {
+            state: anim,
+            bank: b.bank,
+            speed: cfg.walkSpeed || 0.35,
+          });
           b.acc = 0;
         }
       }

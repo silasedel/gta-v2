@@ -8,7 +8,8 @@ const require = createRequire(SP + 'hl/node_modules/');
 const puppeteer = require('puppeteer-core');
 const [URL0, X, Y, Z, R = '3'] = process.argv.slice(2);
 const browser = await puppeteer.launch({
-  executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  executablePath:
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   headless: 'new',
   pipe: true,
   protocolTimeout: 0,
@@ -36,53 +37,69 @@ try {
         frame = () => new Promise((res) => requestAnimationFrame(() => res()));
       const anchor = { x, z };
       g.city.registerAnchor(anchor, 160);
-      for (let i = 0; i < 900 && !g.city.collidersReadyAt(x, z); i++) await frame();
+      for (let i = 0; i < 900 && !g.city.collidersReadyAt(x, z); i++)
+        await frame();
       for (let i = 0; i < 60; i++) await frame();
       const R = g.RAPIER || window.RAPIER;
       const world = g.world;
       const res = [];
       const shape = new R.Cuboid(r, 0.7, r);
-      world.intersectionsWithShape({ x, y, z }, { x: 0, y: 0, z: 0, w: 1 }, shape, (c) => {
-        let aabb = null;
-        try {
-          const t = c.translation();
-          aabb = [t.x, t.y, t.z].map((v) => +v.toFixed(2));
-        } catch (e) {}
-        let fixed = null;
-        try {
-          fixed = c.parent() ? c.parent().isFixed() : 'noparent';
-        } catch (e) {}
-        let nv = null;
-        try {
-          nv = c.shape.vertices ? c.shape.vertices.length / 3 : null;
-        } catch (e) {}
-        let ex = null;
-        try {
-          const sh = c.shape;
-          ex = sh.halfExtents
-            ? [sh.halfExtents.x, sh.halfExtents.y, sh.halfExtents.z].map((u) => +u.toFixed(2))
-            : sh.radius !== undefined
-              ? [sh.radius, sh.halfHeight]
-              : null;
-        } catch (e) {}
-        let vb = null;
-        try {
-          if (c.shape.vertices && c.shapeType() === 9) {
-            const v = c.shape.vertices;
+      world.intersectionsWithShape(
+        { x, y, z },
+        { x: 0, y: 0, z: 0, w: 1 },
+        shape,
+        (c) => {
+          let aabb = null;
+          try {
             const t = c.translation();
-            let mn = [1e9, 1e9, 1e9],
-              mx = [-1e9, -1e9, -1e9];
-            for (let k = 0; k < v.length; k += 3)
-              for (let m = 0; m < 3; m++) {
-                mn[m] = Math.min(mn[m], v[k + m] + [t.x, t.y, t.z][m]);
-                mx[m] = Math.max(mx[m], v[k + m] + [t.x, t.y, t.z][m]);
-              }
-            vb = [mn.map((u) => +u.toFixed(2)), mx.map((u) => +u.toFixed(2))];
-          }
-        } catch (e) {}
-        res.push({ h: c.handle, type: c.shapeType(), fixed, t: aabb, nv, ex, vb });
-        return true;
-      });
+            aabb = [t.x, t.y, t.z].map((v) => +v.toFixed(2));
+          } catch (e) {}
+          let fixed = null;
+          try {
+            fixed = c.parent() ? c.parent().isFixed() : 'noparent';
+          } catch (e) {}
+          let nv = null;
+          try {
+            nv = c.shape.vertices ? c.shape.vertices.length / 3 : null;
+          } catch (e) {}
+          let ex = null;
+          try {
+            const sh = c.shape;
+            ex = sh.halfExtents
+              ? [sh.halfExtents.x, sh.halfExtents.y, sh.halfExtents.z].map(
+                  (u) => +u.toFixed(2),
+                )
+              : sh.radius !== undefined
+                ? [sh.radius, sh.halfHeight]
+                : null;
+          } catch (e) {}
+          let vb = null;
+          try {
+            if (c.shape.vertices && c.shapeType() === 9) {
+              const v = c.shape.vertices;
+              const t = c.translation();
+              let mn = [1e9, 1e9, 1e9],
+                mx = [-1e9, -1e9, -1e9];
+              for (let k = 0; k < v.length; k += 3)
+                for (let m = 0; m < 3; m++) {
+                  mn[m] = Math.min(mn[m], v[k + m] + [t.x, t.y, t.z][m]);
+                  mx[m] = Math.max(mx[m], v[k + m] + [t.x, t.y, t.z][m]);
+                }
+              vb = [mn.map((u) => +u.toFixed(2)), mx.map((u) => +u.toFixed(2))];
+            }
+          } catch (e) {}
+          res.push({
+            h: c.handle,
+            type: c.shapeType(),
+            fixed,
+            t: aabb,
+            nv,
+            ex,
+            vb,
+          });
+          return true;
+        },
+      );
       const rays = [];
       const ray = new R.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 });
       for (let dx = -3; dx <= 3; dx += 1.5)
@@ -100,7 +117,12 @@ try {
             top = hy - 0.02;
           }
           const e = window.__elevated.heightAt(px, pz, y + 2);
-          rays.push([+dx.toFixed(1), +dz.toFixed(1), e === null ? null : +e.toFixed(3), hits]);
+          rays.push([
+            +dx.toFixed(1),
+            +dz.toFixed(1),
+            e === null ? null : +e.toFixed(3),
+            hits,
+          ]);
         }
       // triangles of every trimesh near the point (within 3 m in plan, 1.5 m in height)
       const tris = [];

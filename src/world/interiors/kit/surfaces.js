@@ -56,7 +56,10 @@ function streaks(c, S, R, n, len, w, col, a, vert) {
     const x = R() * S,
       y = R() * S,
       l = len * R.range(0.4, 1);
-    c.strokeStyle = css(typeof col === 'function' ? col() : col, a * R.range(0.4, 1));
+    c.strokeStyle = css(
+      typeof col === 'function' ? col() : col,
+      a * R.range(0.4, 1),
+    );
     c.lineWidth = w * R.range(0.5, 1.5);
     for (const o of [0, S, -S]) {
       c.beginPath();
@@ -73,18 +76,25 @@ function streaks(c, S, R, n, len, w, col, a, vert) {
 }
 function grid(c, S, nx, ny, lw, col, a = 1, offRow = 0) {
   c.fillStyle = css(col, a);
-  for (let j = 0; j <= ny; j++) c.fillRect(0, Math.round((j * S) / ny - lw / 2), S, lw);
+  for (let j = 0; j <= ny; j++)
+    c.fillRect(0, Math.round((j * S) / ny - lw / 2), S, lw);
   for (let j = 0; j < ny; j++)
     for (let i = 0; i <= nx; i++) {
       const x = (((i + (j % 2 ? offRow : 0)) * S) / nx) % S;
-      c.fillRect(Math.round(x - lw / 2), Math.round((j * S) / ny), lw, Math.ceil(S / ny));
+      c.fillRect(
+        Math.round(x - lw / 2),
+        Math.round((j * S) / ny),
+        lw,
+        Math.ceil(S / ny),
+      );
     }
 }
 function cells(S, nx, ny, fn, offRow = 0) {
   const w = S / nx,
     h = S / ny;
   for (let j = 0; j < ny; j++)
-    for (let i = -1; i < nx; i++) fn((i + (j % 2 ? offRow : 0)) * w, j * h, w, h, i, j);
+    for (let i = -1; i < nx; i++)
+      fn((i + (j % 2 ? offRow : 0)) * w, j * h, w, h, i, j);
 }
 function scuffs(c, S, R, n, a) {
   for (let i = 0; i < n; i++) {
@@ -92,7 +102,10 @@ function scuffs(c, S, R, n, a) {
       y = R() * S,
       l = R.range(8, 60),
       an = R() * 7;
-    c.strokeStyle = css(R.chance(0.7) ? [20, 18, 16] : [240, 240, 235], a * R());
+    c.strokeStyle = css(
+      R.chance(0.7) ? [20, 18, 16] : [240, 240, 235],
+      a * R(),
+    );
     c.lineWidth = R.range(0.6, 2.2);
     c.beginPath();
     c.moveTo(x, y);
@@ -141,8 +154,27 @@ export const SURFACES = {
         A.fillStyle = css(shade(b, R.jit(0.05)));
         A.fillRect(x, y, w + 1, h + 1);
       });
-      speck(A, S, R, 2600, 0.5, 1.8, () => (R.chance(0.5) ? [255, 255, 255] : [60, 56, 50]), 0.16);
-      blotch(A, S, R, 30 + o.wear * 70, 20, 90, [70, 60, 48], 0.02, 0.05 + o.wear * 0.12);
+      speck(
+        A,
+        S,
+        R,
+        2600,
+        0.5,
+        1.8,
+        () => (R.chance(0.5) ? [255, 255, 255] : [60, 56, 50]),
+        0.16,
+      );
+      blotch(
+        A,
+        S,
+        R,
+        30 + o.wear * 70,
+        20,
+        90,
+        [70, 60, 48],
+        0.02,
+        0.05 + o.wear * 0.12,
+      );
       grid(A, S, 4, 4, 2, [40, 36, 32], 0.55);
       grid(H, S, 4, 4, 3, [70, 70, 70]);
       scuffs(A, S, R, 20 + o.wear * 120, 0.25);
@@ -168,9 +200,28 @@ export const SURFACES = {
         [176, 120, 96],
         [150, 160, 150],
       ];
-      speck(A, S, R, 2400, 1.2, 5.5, () => shade(R.pick(chips), R.jit(0.15)), 0.95);
+      speck(
+        A,
+        S,
+        R,
+        2400,
+        1.2,
+        5.5,
+        () => shade(R.pick(chips), R.jit(0.15)),
+        0.95,
+      );
       speck(A, S, R, 3000, 0.4, 1.2, () => R.pick(chips), 0.8);
-      blotch(A, S, R, 20 + o.wear * 40, 30, 110, [60, 50, 40], 0.02, 0.05 + o.wear * 0.1);
+      blotch(
+        A,
+        S,
+        R,
+        20 + o.wear * 40,
+        30,
+        110,
+        [60, 50, 40],
+        0.02,
+        0.05 + o.wear * 0.1,
+      );
       A.fillStyle = css([150, 130, 70], 0.9);
       A.fillRect(0, 0, S, 2);
       A.fillRect(0, 0, 2, S);
@@ -223,7 +274,12 @@ export const SURFACES = {
           A.fillRect(x, j * h, w, h);
           for (let k = 0; k < 26; k++) {
             A.fillStyle = css(shade(c, R.jit(0.2)), 0.35);
-            A.fillRect(x + R() * w * 0.2, j * h + R() * h, w * R.range(0.4, 1), R.range(0.5, 1.6));
+            A.fillRect(
+              x + R() * w * 0.2,
+              j * h + R() * h,
+              w * R.range(0.4, 1),
+              R.range(0.5, 1.6),
+            );
           }
           if (R.chance(0.25)) {
             const kx = x + R() * w,
@@ -265,7 +321,17 @@ export const SURFACES = {
       grid(A, S, 2, 2, 5, o.c2 || [96, 90, 84]);
       grid(H, S, 2, 2, 7, [60, 60, 60]);
       grid(G, S, 2, 2, 5, [200, 200, 200]);
-      blotch(A, S, R, 10 + o.wear * 40, 15, 60, [50, 42, 34], 0.03, 0.08 + o.wear * 0.15);
+      blotch(
+        A,
+        S,
+        R,
+        10 + o.wear * 40,
+        15,
+        60,
+        [50, 42, 34],
+        0.03,
+        0.08 + o.wear * 0.15,
+      );
     },
   },
   cubanTile: {
@@ -360,8 +426,27 @@ export const SURFACES = {
       G.fillStyle = '#f0f0f0';
       G.fillRect(0, 0, S, S);
       speck(A, S, R, 9000, 0.6, 1.4, () => shade(base, R.jit(0.3)), 0.6);
-      speck(H, S, R, 7000, 0.6, 1.4, () => (R.chance(0.5) ? [170, 170, 170] : [80, 80, 80]), 0.6);
-      blotch(A, S, R, 10 + o.wear * 30, 20, 80, [30, 26, 22], 0.03, 0.1 + o.wear * 0.15);
+      speck(
+        H,
+        S,
+        R,
+        7000,
+        0.6,
+        1.4,
+        () => (R.chance(0.5) ? [170, 170, 170] : [80, 80, 80]),
+        0.6,
+      );
+      blotch(
+        A,
+        S,
+        R,
+        10 + o.wear * 30,
+        20,
+        80,
+        [30, 26, 22],
+        0.03,
+        0.1 + o.wear * 0.15,
+      );
     },
   },
   rubber: {
@@ -408,7 +493,17 @@ export const SURFACES = {
         () => (R.chance(0.5) ? [150, 150, 150] : [108, 108, 108]),
         0.5,
       );
-      blotch(A, S, R, 6 + o.wear * 40, 20, 90, [90, 76, 58], 0.02, 0.05 + o.wear * 0.12);
+      blotch(
+        A,
+        S,
+        R,
+        6 + o.wear * 40,
+        20,
+        90,
+        [90, 76, 58],
+        0.02,
+        0.05 + o.wear * 0.12,
+      );
       scuffs(A, S, R, o.wear * 50, 0.12);
       streaks(A, S, R, o.wear * 14, 150, 3, [80, 66, 50], 0.06, true);
     },
@@ -440,7 +535,17 @@ export const SURFACES = {
       grid(A, S, 4, 8, 4, o.c2 || [150, 146, 140], 1, 0.5);
       grid(H, S, 4, 8, 6, [50, 50, 50], 1, 0.5);
       grid(G, S, 4, 8, 4, [215, 215, 215], 1, 0.5);
-      blotch(A, S, R, 10 + o.wear * 40, 20, 70, [70, 60, 44], 0.03, 0.08 + o.wear * 0.14);
+      blotch(
+        A,
+        S,
+        R,
+        10 + o.wear * 40,
+        20,
+        70,
+        [70, 60, 44],
+        0.03,
+        0.08 + o.wear * 0.14,
+      );
     },
   },
   brick: {
@@ -464,7 +569,9 @@ export const SURFACES = {
             A.fillStyle = css(shade(c, R.jit(0.25)), 0.5);
             A.fillRect(x + R() * w, y + R() * h, R.range(2, 9), R.range(1, 3));
           }
-          H.fillStyle = css([R.range(120, 170) | 0, 0, 0].map((v, i, a) => a[0]));
+          H.fillStyle = css(
+            [R.range(120, 170) | 0, 0, 0].map((v, i, a) => a[0]),
+          );
           H.fillRect(x, y, w, h);
         },
         0.5,
@@ -541,7 +648,12 @@ export const SURFACES = {
         A.fillRect(i * w, 0, w, S);
         for (let k = 0; k < 40; k++) {
           A.fillStyle = css(shade(c, R.jit(0.22)), 0.3);
-          A.fillRect(i * w + R() * w, R() * S, R.range(0.6, 2), S * R.range(0.2, 0.8));
+          A.fillRect(
+            i * w + R() * w,
+            R() * S,
+            R.range(0.6, 2),
+            S * R.range(0.2, 0.8),
+          );
         }
         A.fillStyle = 'rgba(15,9,5,0.8)';
         A.fillRect(i * w, 0, 2.2, S);
@@ -562,10 +674,29 @@ export const SURFACES = {
       G.fillStyle = '#c0c0c0';
       G.fillRect(0, 0, S, S);
       speck(A, S, R, 6000, 0.5, 1.5, () => shade(base, R.jit(0.2)), 0.4);
-      speck(H, S, R, 6000, 0.6, 1.8, () => (R.chance(0.6) ? [70, 70, 70] : [170, 170, 170]), 0.6);
+      speck(
+        H,
+        S,
+        R,
+        6000,
+        0.6,
+        1.8,
+        () => (R.chance(0.6) ? [70, 70, 70] : [170, 170, 170]),
+        0.6,
+      );
       grid(A, S, 2, 4, 3, shade(base, -0.3), 0.7, 0.5);
       grid(H, S, 2, 4, 6, [50, 50, 50], 1, 0.5);
-      blotch(A, S, R, 10 + o.wear * 30, 20, 100, [80, 66, 50], 0.03, 0.07 + o.wear * 0.12);
+      blotch(
+        A,
+        S,
+        R,
+        10 + o.wear * 30,
+        20,
+        100,
+        [80, 66, 50],
+        0.03,
+        0.07 + o.wear * 0.12,
+      );
     },
   },
   frp: {
@@ -579,12 +710,31 @@ export const SURFACES = {
       H.fillRect(0, 0, S, S);
       G.fillStyle = '#585858';
       G.fillRect(0, 0, S, S);
-      speck(H, S, R, 9000, 0.8, 1.8, () => (R.chance(0.5) ? [165, 165, 165] : [95, 95, 95]), 0.7);
+      speck(
+        H,
+        S,
+        R,
+        9000,
+        0.8,
+        1.8,
+        () => (R.chance(0.5) ? [165, 165, 165] : [95, 95, 95]),
+        0.7,
+      );
       A.fillStyle = 'rgba(120,120,116,0.9)';
       A.fillRect(0, 0, 3, S);
       H.fillStyle = '#c0c0c0';
       H.fillRect(0, 0, 5, S);
-      blotch(A, S, R, 8 + o.wear * 30, 15, 70, [96, 84, 60], 0.03, 0.06 + o.wear * 0.12);
+      blotch(
+        A,
+        S,
+        R,
+        8 + o.wear * 30,
+        15,
+        70,
+        [96, 84, 60],
+        0.03,
+        0.06 + o.wear * 0.12,
+      );
     },
   },
   // ---------------- ceilings
@@ -661,7 +811,17 @@ export const SURFACES = {
           A.lineWidth = 2;
           A.strokeRect(i * w + 1, j * w + 1, w - 2, w - 2);
         }
-      blotch(A, S, R, 20 + o.wear * 40, 10, 60, [110, 90, 60], 0.03, 0.08 + o.wear * 0.15);
+      blotch(
+        A,
+        S,
+        R,
+        20 + o.wear * 40,
+        10,
+        60,
+        [110, 90, 60],
+        0.03,
+        0.08 + o.wear * 0.15,
+      );
     },
   },
   deck: {
@@ -702,8 +862,27 @@ export const SURFACES = {
       G.fillStyle = '#585858';
       G.fillRect(0, 0, S, S);
       streaks(A, S, R, 900, 120, 1, () => shade(base, R.jit(0.2)), 0.35);
-      streaks(G, S, R, 500, 120, 1, () => [R.range(40, 150) | 0, 0, 0].map((v, i, a) => a[0]), 0.5);
-      blotch(A, S, R, 10 + o.wear * 30, 15, 60, [70, 60, 50], 0.03, 0.06 + o.wear * 0.1);
+      streaks(
+        G,
+        S,
+        R,
+        500,
+        120,
+        1,
+        () => [R.range(40, 150) | 0, 0, 0].map((v, i, a) => a[0]),
+        0.5,
+      );
+      blotch(
+        A,
+        S,
+        R,
+        10 + o.wear * 30,
+        15,
+        60,
+        [70, 60, 50],
+        0.03,
+        0.06 + o.wear * 0.1,
+      );
       scuffs(A, S, R, o.wear * 60, 0.2);
     },
   },
@@ -719,7 +898,17 @@ export const SURFACES = {
       G.fillStyle = '#6a6a6a';
       G.fillRect(0, 0, S, S);
       speck(A, S, R, 3000, 0.4, 1.2, () => shade(base, R.jit(0.12)), 0.5);
-      blotch(A, S, R, 8 + o.wear * 30, 15, 60, [70, 60, 50], 0.03, 0.05 + o.wear * 0.1);
+      blotch(
+        A,
+        S,
+        R,
+        8 + o.wear * 30,
+        15,
+        60,
+        [70, 60, 50],
+        0.03,
+        0.05 + o.wear * 0.1,
+      );
       scuffs(A, S, R, 6 + o.wear * 60, 0.18);
       scuffs(G, S, R, 40, 0.5);
     },
@@ -745,7 +934,17 @@ export const SURFACES = {
         () => (R.chance(0.5) ? [140, 140, 140] : [116, 116, 116]),
         0.5,
       );
-      blotch(A, S, R, 10 + o.wear * 20, 15, 60, [60, 50, 40], 0.02, 0.05 + o.wear * 0.1);
+      blotch(
+        A,
+        S,
+        R,
+        10 + o.wear * 20,
+        15,
+        60,
+        [60, 50, 40],
+        0.02,
+        0.05 + o.wear * 0.1,
+      );
       scuffs(A, S, R, o.wear * 40, 0.15);
     },
   },
@@ -788,6 +987,15 @@ export const SURFACES = {
         A.fillStyle = css(shade(base, i % 2 ? 0.06 : -0.06), 0.4);
         A.fillRect(0, (i * S) / 128, S, S / 256);
       }
+      // QA Nov 22: printed cloth for the boutique rails. o.c2: stripes; o.plaid: a second set across (tartan)
+      if (o.c2) {
+        const n = o.n || 10;
+        A.fillStyle = css(o.c2, 0.85);
+        for (let i = 0; i < n; i++) {
+          A.fillRect(0, (i * S) / n, S, S / n / 3);
+          if (o.plaid) A.fillRect((i * S) / n, 0, S / n / 3, S);
+        }
+      }
     },
   },
   leather: {
@@ -801,7 +1009,16 @@ export const SURFACES = {
       H.fillRect(0, 0, S, S);
       G.fillStyle = '#606060';
       G.fillRect(0, 0, S, S);
-      speck(H, S, R, 5000, 1, 3, () => (R.chance(0.5) ? [160, 160, 160] : [96, 96, 96]), 0.5);
+      speck(
+        H,
+        S,
+        R,
+        5000,
+        1,
+        3,
+        () => (R.chance(0.5) ? [160, 160, 160] : [96, 96, 96]),
+        0.5,
+      );
       blotch(A, S, R, 60, 10, 50, () => shade(base, R.jit(0.2)), 0.1, 0.35);
       scuffs(A, S, R, 10 + o.wear * 40, 0.2);
     },
@@ -817,7 +1034,17 @@ export const SURFACES = {
       H.fillRect(0, 0, S, S);
       G.fillStyle = '#e0e0e0';
       G.fillRect(0, 0, S, S);
-      blotch(H, S, R, 900, 3, 12, () => (R.chance(0.5) ? [190, 190, 190] : [70, 70, 70]), 0.3, 0.7);
+      blotch(
+        H,
+        S,
+        R,
+        900,
+        3,
+        12,
+        () => (R.chance(0.5) ? [190, 190, 190] : [70, 70, 70]),
+        0.3,
+        0.7,
+      );
       blotch(A, S, R, 60, 30, 120, () => shade(base, R.jit(0.08)), 0.1, 0.3);
       streaks(A, S, R, 10 + o.wear * 30, 180, 4, [90, 78, 60], 0.07, true);
     },
@@ -834,7 +1061,16 @@ export const SURFACES = {
       G.fillStyle = '#e0e0e0';
       G.fillRect(0, 0, S, S);
       speck(A, S, R, 9000, 0.5, 1.6, () => shade(base, R.jit(0.35)), 0.6);
-      speck(H, S, R, 6000, 0.6, 1.8, () => (R.chance(0.5) ? [180, 180, 180] : [60, 60, 60]), 0.6);
+      speck(
+        H,
+        S,
+        R,
+        6000,
+        0.6,
+        1.8,
+        () => (R.chance(0.5) ? [180, 180, 180] : [60, 60, 60]),
+        0.6,
+      );
       blotch(A, S, R, 20, 30, 120, [20, 20, 22], 0.05, 0.3);
       for (let i = 0; i < 4; i++) crack(A, S, R, [20, 20, 20], 0.7);
     },
@@ -884,11 +1120,32 @@ function normalMap(hc, S, k) {
   return out;
 }
 const TEX = new Map();
-const col3 = (c) => (c ? (Array.isArray(c) ? c.map((v) => v | 0).join(',') : String(c)) : '');
+// memory (Nov 20): the cache kept every surface of every shop ever entered (three canvases + three GPU textures each, ~340
+// after one tour of the map). It now keeps the most recently used TEX_MAX; an older entry is only forgotten here (the
+// interiors that still use it keep their textures; the GPU copy of an unused one is freed by render/texJanitor.v2.js).
+const TEX_MAX = 120;
+function texGet(key) {
+  const t = TEX.get(key);
+  if (t) {
+    TEX.delete(key);
+    TEX.set(key, t);
+  }
+  return t;
+}
+function texPut(key, t) {
+  TEX.set(key, t);
+  for (const k of TEX.keys()) {
+    if (TEX.size <= TEX_MAX) break;
+    if (!TEX.get(k).pending) TEX.delete(k);
+  }
+}
+const col3 = (c) =>
+  c ? (Array.isArray(c) ? c.map((v) => v | 0).join(',') : String(c)) : '';
 // -> { map, normalMap, roughnessMap, m, rough, metal } (cached; never disposed: shared across all interiors)
 // r2-art interior pass (?intart=0 = before): sealed / polished hard floors reflect (terrazzo, tile, VCT, wood), painted walls get
 // roller lanes and stipple in albedo and roughness. Roughness multipliers apply on top of each surface's own roughness map.
-const INT_ART_OFF = typeof location !== 'undefined' && /[?&]intart=0\b/.test(location.search);
+const INT_ART_OFF =
+  typeof location !== 'undefined' && /[?&]intart=0\b/.test(location.search);
 const POLISH = {
   terrazzo: 0.42,
   ceramic: 0.55,
@@ -916,7 +1173,10 @@ function rollerFinish(A, G, S, R) {
     A.fillRect(x, 0, w, S);
     const gg = G.createLinearGradient(x, 0, x + w, 0);
     gg.addColorStop(0, 'rgba(0,0,0,0)');
-    gg.addColorStop(0.5, `rgba(${R() < 0.5 ? '255,255,255' : '0,0,0'},${0.05 + R() * 0.06})`);
+    gg.addColorStop(
+      0.5,
+      `rgba(${R() < 0.5 ? '255,255,255' : '0,0,0'},${0.05 + R() * 0.06})`,
+    );
     gg.addColorStop(1, 'rgba(0,0,0,0)');
     G.fillStyle = gg;
     G.fillRect(x, 0, w, S);
@@ -948,8 +1208,12 @@ export function drawSurface(name, o = {}) {
     G = cv(S),
     R = rng(key);
   H.getContext('2d', { willReadFrequently: true }); // perf: CPU-backed, so normalMap()'s getImageData is not a GPU readback (86 ms a second downtown)
-  def.draw(A.getContext('2d'), H.getContext('2d'), G.getContext('2d'), S, R, { ...o, wear });
-  if (!INT_ART_OFF && ROLLED.has(name)) rollerFinish(A.getContext('2d'), G.getContext('2d'), S, R); // r2-art: paint-roller lanes + stipple, so walls are not one flat layer
+  def.draw(A.getContext('2d'), H.getContext('2d'), G.getContext('2d'), S, R, {
+    ...o,
+    wear,
+  });
+  if (!INT_ART_OFF && ROLLED.has(name))
+    rollerFinish(A.getContext('2d'), G.getContext('2d'), S, R); // r2-art: paint-roller lanes + stipple, so walls are not one flat layer
   return { A, N: normalMap(H, S, def.bump || 2.2), G, S, def };
 }
 const surfKey = (name, o) =>
@@ -991,7 +1255,9 @@ function drainDead() {
 function getWorker() {
   if (worker || SYNC || workerDead) return worker;
   try {
-    worker = new Worker(new URL('./surfWorker.js', import.meta.url), { type: 'module' });
+    worker = new Worker(new URL('./surfWorker.js', import.meta.url), {
+      type: 'module',
+    });
     worker.onmessage = (e) => {
       const j = jobs.get(e.data.id);
       jobs.delete(e.data.id);
@@ -1010,7 +1276,10 @@ function getWorker() {
       fill(j.t, e.data.bm, false);
     };
     worker.onerror = (e) => {
-      console.warn('[interiors] surface worker failed, drawing on the main thread', e.message);
+      console.warn(
+        '[interiors] surface worker failed, drawing on the main thread',
+        e.message,
+      );
       try {
         worker?.terminate();
       } catch (x) {
@@ -1046,7 +1315,7 @@ function surfaceTextures0(name, o = {}) {
   const def = SURFACES[name];
   if (!def) throw new Error('unknown surface ' + name);
   const key = surfKey(name, o);
-  let t = TEX.get(key);
+  let t = texGet(key);
   if (t) return t;
   const mk = (c, srgb) => {
     const x = new THREE.CanvasTexture(c);
@@ -1075,15 +1344,23 @@ function surfaceTextures0(name, o = {}) {
     pending++;
     const oo = {};
     for (const k in o)
-      if ((typeof o[k] !== 'function' && typeof o[k] !== 'object') || Array.isArray(o[k]))
+      if (
+        (typeof o[k] !== 'function' && typeof o[k] !== 'object') ||
+        Array.isArray(o[k])
+      )
         oo[k] = o[k];
     w.postMessage({ id, name, o: oo });
-    TEX.set(key, t);
+    texPut(key, t);
     return t;
   }
   const d = drawSurface(name, o);
-  t = { map: mk(d.A, true), normalMap: mk(d.N, false), roughnessMap: mk(d.G, false), ...base };
-  TEX.set(key, t);
+  t = {
+    map: mk(d.A, true),
+    normalMap: mk(d.N, false),
+    roughnessMap: mk(d.G, false),
+    ...base,
+  };
+  texPut(key, t);
   return t;
 }
 export const surfaceCount = () => TEX.size;

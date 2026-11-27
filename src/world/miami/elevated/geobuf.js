@@ -99,7 +99,8 @@ function clipPlane(src, dst, axis, X, keepGreater) {
 }
 // emit triangle (a,b,c) into buf clipped to the box [x0,x1]x[z0,z1]
 export function triClip(buf, a, b, c, B) {
-  const inside = (v) => v[0] >= B.x0 && v[0] <= B.x1 && v[2] >= B.z0 && v[2] <= B.z1;
+  const inside = (v) =>
+    v[0] >= B.x0 && v[0] <= B.x1 && v[2] >= B.z0 && v[2] <= B.z1;
   if (inside(a) && inside(b) && inside(c)) {
     buf.push(a);
     buf.push(b);

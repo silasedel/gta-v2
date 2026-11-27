@@ -58,7 +58,8 @@ const files = [];
 await withBrowser({ width: 960, height: 540, maxSeconds: 280 }, async (b) => {
   await b.goto('http://127.0.0.1:5200/?mute' + (opt.q ? '&' + opt.q : ''));
   await b.waitFor(
-    GAME_READY + " && typeof game.teleport === 'function' && game.vehicles?.spawnBoat",
+    GAME_READY +
+      " && typeof game.teleport === 'function' && game.vehicles?.spawnBoat",
     200,
   );
   await startGame(b);
@@ -120,11 +121,15 @@ await withBrowser({ width: 960, height: 540, maxSeconds: 280 }, async (b) => {
     })()`),
       );
     if (opt.probe) {
-      await b.eval('(() => { game.playerCharacter.root.visible = false; return 1; })()');
+      await b.eval(
+        '(() => { game.playerCharacter.root.visible = false; return 1; })()',
+      );
       await b.eval(camAt(1.3, 1.9, -2.6, [0, 0.8, -0.9]));
       await b.sleep(500);
       await shoot(`${key}_helm_empty`);
-      await b.eval('(() => { game.playerCharacter.root.visible = true; return 1; })()');
+      await b.eval(
+        '(() => { game.playerCharacter.root.visible = true; return 1; })()',
+      );
       await b.eval(camAt(1.3, 1.9, -2.6, [0, 0.8, -0.9]));
       await b.sleep(300);
       await shoot(`${key}_helm`);

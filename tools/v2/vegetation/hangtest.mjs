@@ -11,7 +11,10 @@ const PLACES = [
 await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
   for (const q of ['', '&veglib=0']) {
     const t0 = Date.now(),
-      lg = (m) => console.log(`${q || 'lib'} [${Math.round((Date.now() - t0) / 1000)}s] ${m}`);
+      lg = (m) =>
+        console.log(
+          `${q || 'lib'} [${Math.round((Date.now() - t0) / 1000)}s] ${m}`,
+        );
     await b.goto('http://127.0.0.1:5200/?mute' + q);
     await b.waitFor(GAME_READY, 480);
     lg('ready');
@@ -32,7 +35,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
     };
     await ping('start');
     for (const [x, z] of PLACES) {
-      await b.eval(`game.teleport(${x}, undefined, ${z}, 0), 1`, 90000).catch(() => null);
+      await b
+        .eval(`game.teleport(${x}, undefined, ${z}, 0), 1`, 90000)
+        .catch(() => null);
       lg(`teleport ${x},${z}`);
       for (let i = 0; i < 4; i++) {
         await b.sleep(3000);

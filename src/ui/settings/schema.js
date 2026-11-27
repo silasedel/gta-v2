@@ -1,9 +1,11 @@
 // SOUTHLINE UI: the settings schema. One flat key per setting (mirrored into game.settings[key]).
-// type: 'range' | 'choice' | 'toggle' | 'action' | 'custom'. `owner` says which track applies the value:
+// type: 'range' | 'choice' | 'toggle' | 'text' | 'action' | 'custom'. `owner` says which track applies the value:
 //   'ui'   applied by src/ui (store.js) and verified here
 //   other  that track reads game.settings[key] or listens to 'settings:changed' { key, value, previous, all }
 // Keys already defined by core-systems (dayMinutes, units, clock24h, subtitles, autosaveMinutes, difficulty, aimAssist,
 // driveAssist, ...) keep THEIR names so there is exactly one value for each.
+
+import { DEFAULT_NAMES, NAME_MAX, cleanName } from '../core/names.js';
 
 const pct = (v) => Math.round(v * 100) + '%';
 const mult = (v) => (+v).toFixed(2) + 'x';
@@ -55,6 +57,22 @@ export const PRESETS = {
     vegetation: 'high',
     interiorDetail: 'high',
   },
+  // "60 FPS" (Nov 22, the default): High's settings; the cuts live in the preset itself (src/render/perf60.js)
+  perf60: {
+    resolutionScale: 1,
+    renderDistance: 'far',
+    shadows: 'high',
+    reflections: 'high',
+    antialias: 'smaa',
+    ambientOcclusion: true,
+    bloom: true,
+    volumetrics: true,
+    motionBlur: true,
+    depthOfField: true,
+    textureQuality: 'high',
+    vegetation: 'high',
+    interiorDetail: 'high',
+  },
   ultra: {
     resolutionScale: 1,
     renderDistance: 'ultra',
@@ -87,16 +105,17 @@ export const SCHEMA = [
             key: 'gfxPreset',
             label: 'Preset',
             type: 'choice',
-            default: 'high',
+            default: 'perf60',
             owner: 'ui',
             options: [
               C('low', 'Low'),
               C('medium', 'Medium'),
+              C('perf60', '60 FPS'),
               C('high', 'High'),
               C('ultra', 'Extra High'),
               C('custom', 'Custom'),
             ],
-            desc: 'Sets everything below at once. Changing any single option switches to Custom.',
+            desc: 'Sets everything below at once. 60 FPS (default) draws a little less far and fewer cars and people to hold 60 frames per second; High draws more. Changing any single option switches to Custom.',
           },
           {
             key: 'gfxAutoDetect',
@@ -152,7 +171,12 @@ export const SCHEMA = [
             type: 'choice',
             default: 'high',
             owner: 'environment',
-            options: [C('off', 'Off'), C('low', 'Low'), C('high', 'High'), C('ultra', 'Ultra')],
+            options: [
+              C('off', 'Off'),
+              C('low', 'Low'),
+              C('high', 'High'),
+              C('ultra', 'Ultra'),
+            ],
             desc: 'Water, wet roads, glass and car paint.',
           },
           {
@@ -161,7 +185,12 @@ export const SCHEMA = [
             type: 'choice',
             default: 'smaa',
             owner: 'environment',
-            options: [C('off', 'Off'), C('fxaa', 'FXAA'), C('smaa', 'SMAA'), C('taa', 'TAA')],
+            options: [
+              C('off', 'Off'),
+              C('fxaa', 'FXAA'),
+              C('smaa', 'SMAA'),
+              C('taa', 'TAA'),
+            ],
           },
           {
             key: 'textureQuality',
@@ -169,7 +198,11 @@ export const SCHEMA = [
             type: 'choice',
             default: 'high',
             owner: 'city-look',
-            options: [C('medium', 'Medium'), C('high', 'High'), C('ultra', 'Ultra')],
+            options: [
+              C('medium', 'Medium'),
+              C('high', 'High'),
+              C('ultra', 'Ultra'),
+            ],
           },
           {
             key: 'vegetation',
@@ -190,7 +223,11 @@ export const SCHEMA = [
             type: 'choice',
             default: 'high',
             owner: 'interiors-engine',
-            options: [C('medium', 'Medium'), C('high', 'High'), C('ultra', 'Ultra')],
+            options: [
+              C('medium', 'Medium'),
+              C('high', 'High'),
+              C('ultra', 'Ultra'),
+            ],
           },
         ],
       },
@@ -294,10 +331,21 @@ export const SCHEMA = [
             type: 'choice',
             default: 60,
             owner: 'ui',
-            options: [C(30, '30'), C(60, '60'), C(120, '120'), C(0, 'Unlimited')],
+            options: [
+              C(30, '30'),
+              C(60, '60'),
+              C(120, '120'),
+              C(0, 'Unlimited'),
+            ],
             desc: '30 holds an even frame rate on mid-range machines (r2-perf).',
           },
-          { key: 'showFps', label: 'Show frame rate', type: 'toggle', default: false, owner: 'ui' },
+          {
+            key: 'showFps',
+            label: 'Show frame rate',
+            type: 'toggle',
+            default: false,
+            owner: 'ui',
+          },
         ],
       },
     ],
@@ -442,17 +490,27 @@ export const SCHEMA = [
             type: 'choice',
             default: 'full',
             owner: 'audio',
-            options: [C('full', 'Full'), C('medium', 'Medium'), C('night', 'Night')],
+            options: [
+              C('full', 'Full'),
+              C('medium', 'Medium'),
+              C('night', 'Night'),
+            ],
             desc: 'Night keeps loud and quiet sounds closer together.',
           },
           {
             key: 'muteOnFocusLoss',
-            label: 'Mute when the window is in the background',
+            label: 'Mute when the window is minimized',
             type: 'toggle',
             default: true,
             owner: 'ui',
           },
-          { key: 'menuMusic', label: 'Menu music', type: 'toggle', default: true, owner: 'audio' },
+          {
+            key: 'menuMusic',
+            label: 'Menu music',
+            type: 'toggle',
+            default: true,
+            owner: 'audio',
+          },
         ],
       },
     ],
@@ -576,7 +634,13 @@ export const SCHEMA = [
             default: false,
             owner: 'ui',
           },
-          { key: 'vibration', label: 'Vibration', type: 'toggle', default: true, owner: 'ui' },
+          {
+            key: 'vibration',
+            label: 'Vibration',
+            type: 'toggle',
+            default: true,
+            owner: 'ui',
+          },
         ],
       },
       {
@@ -669,7 +733,11 @@ export const SCHEMA = [
             type: 'choice',
             default: 'medium',
             owner: 'ui',
-            options: [C('small', 'Small'), C('medium', 'Medium'), C('large', 'Large')],
+            options: [
+              C('small', 'Small'),
+              C('medium', 'Medium'),
+              C('large', 'Large'),
+            ],
           },
           {
             key: 'mapTheme',
@@ -705,7 +773,11 @@ export const SCHEMA = [
             type: 'choice',
             default: 'full',
             owner: 'ui',
-            options: [C('full', 'Full'), C('minimal', 'Minimal'), C('off', 'Off')],
+            options: [
+              C('full', 'Full'),
+              C('minimal', 'Minimal'),
+              C('off', 'Off'),
+            ],
             desc: 'Minimal hides everything except warnings, prompts and the minimap.',
           },
           {
@@ -742,14 +814,24 @@ export const SCHEMA = [
             type: 'choice',
             default: 'dynamic',
             owner: 'ui',
-            options: [C('dynamic', 'Dynamic'), C('simple', 'Simple dot'), C('off', 'Off')],
+            options: [
+              C('dynamic', 'Dynamic'),
+              C('simple', 'Simple dot'),
+              C('off', 'Off'),
+            ],
           },
         ],
       },
       {
         title: 'Subtitles',
         items: [
-          { key: 'subtitles', label: 'Subtitles', type: 'toggle', default: true, owner: 'ui' },
+          {
+            key: 'subtitles',
+            label: 'Subtitles',
+            type: 'toggle',
+            default: true,
+            owner: 'ui',
+          },
           {
             key: 'subtitleSize',
             label: 'Size',
@@ -769,7 +851,11 @@ export const SCHEMA = [
             type: 'choice',
             default: 'soft',
             owner: 'ui',
-            options: [C('none', 'None'), C('soft', 'Soft'), C('solid', 'Solid')],
+            options: [
+              C('none', 'None'),
+              C('soft', 'Soft'),
+              C('solid', 'Solid'),
+            ],
           },
           {
             key: 'subtitleSpeaker',
@@ -879,9 +965,73 @@ export const SCHEMA = [
             type: 'choice',
             default: 'imperial',
             owner: 'ui',
-            options: [C('imperial', 'Miles, mph, °F'), C('metric', 'Kilometers, km/h, °C')],
+            options: [
+              C('imperial', 'Miles, mph, °F'),
+              C('metric', 'Kilometers, km/h, °C'),
+            ],
           },
-          { key: 'clock24h', label: '24-hour clock', type: 'toggle', default: false, owner: 'ui' },
+          {
+            key: 'clock24h',
+            label: '24-hour clock',
+            type: 'toggle',
+            default: false,
+            owner: 'ui',
+          },
+        ],
+      },
+      {
+        title: 'Content',
+        items: [
+          {
+            key: 'gore',
+            label: 'Blood and gore',
+            type: 'choice',
+            default: 'full',
+            owner: 'gore',
+            options: [
+              C('full', 'Full', 'Blood sprays, wounds, pools and bone breaks'),
+              C('reduced', 'Reduced', 'Less blood, small wounds, no splatter'),
+              C(
+                'off',
+                'Off',
+                'No blood, no wounds; bone breaks sound like dull hits',
+              ),
+            ],
+            desc: 'How much blood and injury detail the game shows. Changes apply right away.',
+          },
+        ],
+      },
+      {
+        title: 'Characters',
+        items: [
+          {
+            key: 'maleName',
+            label: 'Male lead name',
+            type: 'text',
+            default: DEFAULT_NAMES.male,
+            maxLength: NAME_MAX,
+            clean: cleanName,
+            owner: 'ui',
+            desc: 'The male lead in subtitles, objectives, the phone, the map and menus. Recorded voices keep the original name. Letters, spaces, apostrophes and hyphens, up to 16; empty uses the default.',
+          },
+          {
+            key: 'femaleName',
+            label: 'Female lead name',
+            type: 'text',
+            default: DEFAULT_NAMES.female,
+            maxLength: NAME_MAX,
+            clean: cleanName,
+            owner: 'ui',
+            desc: 'The female lead in subtitles, objectives, the phone, the map and menus. Recorded voices keep the original name. Letters, spaces, apostrophes and hyphens, up to 16; empty uses the default.',
+          },
+          {
+            key: 'resetNames',
+            label: 'Character names',
+            type: 'action',
+            action: 'resetNames',
+            button: 'Reset to defaults',
+            desc: 'Puts both names back to the originals.',
+          },
         ],
       },
       {
@@ -907,14 +1057,26 @@ export const SCHEMA = [
             type: 'choice',
             default: 3,
             owner: 'core-systems',
-            options: [C(1, '1 min'), C(3, '3 min'), C(5, '5 min'), C(10, '10 min'), C(0, 'Off')],
+            options: [
+              C(1, '1 min'),
+              C(3, '3 min'),
+              C(5, '5 min'),
+              C(10, '10 min'),
+              C(0, 'Off'),
+            ],
           },
           { key: 'saveTools', type: 'custom', widget: 'saveTools' },
         ],
       },
       {
         title: 'More options',
-        items: [{ key: 'externalSettings', type: 'custom', widget: 'externalSettings' }],
+        items: [
+          {
+            key: 'externalSettings',
+            type: 'custom',
+            widget: 'externalSettings',
+          },
+        ],
       },
       {
         title: 'Dev mode',
@@ -965,12 +1127,16 @@ const BASIC = new Set([
   'subtitlePreview',
   'units',
   'clock24h',
+  'maleName',
+  'femaleName',
+  'resetNames',
   'language',
   'devCode',
   'resetAll',
 ]);
 for (const t of SCHEMA)
-  for (const s of t.sections) for (const it of s.items) if (BASIC.has(it.key)) it.basic = true;
+  for (const s of t.sections)
+    for (const it of s.items) if (BASIC.has(it.key)) it.basic = true;
 
 /** Flat list of real (value-carrying) settings. */
 export function allItems() {
@@ -982,4 +1148,6 @@ export function allItems() {
           out.push({ ...it, tab: t.id, section: s.title });
   return out;
 }
-export const DEFAULTS = Object.fromEntries(allItems().map((i) => [i.key, i.default]));
+export const DEFAULTS = Object.fromEntries(
+  allItems().map((i) => [i.key, i.default]),
+);

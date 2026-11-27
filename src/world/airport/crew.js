@@ -42,7 +42,9 @@ export function miamiBeats(ap) {
     // the flight-line crewman 14 m in front of the second gate's parked airliner, facing its nose
     const g = gates[1];
     const nose = { x: g.x, z: g.z };
-    out.push(post('p193', toward(nose, { x: g.door[0], z: g.door[1] }, -14), nose));
+    out.push(
+      post('p193', toward(nose, { x: g.door[0], z: g.door[1] }, -14), nose),
+    );
   }
   const ga = ap.gaStands || [];
   const hangars = ap.hangars || [];
@@ -55,7 +57,11 @@ export function miamiBeats(ap) {
     const dz = h.z - s.z;
     const d = Math.hypot(dx, dz) || 1;
     const a = { x: s.x - (dz / d) * 7, z: s.z + (dx / d) * 7 };
-    out.push([gaPilots[i], a, { x: a.x + (dx / d) * 30, z: a.z + (dz / d) * 30 }]);
+    out.push([
+      gaPilots[i],
+      a,
+      { x: a.x + (dx / d) * 30, z: a.z + (dz / d) * 30 },
+    ]);
   }
   return out;
 }
@@ -71,11 +77,16 @@ export function baseBeats(built) {
   }
   const camp = built.dressing?.camp;
   const hut = built.dressing?.huts?.[0];
-  if (camp && hut) out.push(['p191', toward(camp, hut, 6), toward(camp, hut, 40)]);
-  const jet = (built.jets || []).find((j) => j.key === 'jet_f16') || built.jets?.[0];
+  if (camp && hut)
+    out.push(['p191', toward(camp, hut, 6), toward(camp, hut, 40)]);
+  const jet =
+    (built.jets || []).find((j) => j.key === 'jet_f16') || built.jets?.[0];
   if (jet) {
     // 12 m off the jet's nose, facing it
-    const ahead = { x: jet.x + Math.sin(jet.heading) * 12, z: jet.z + Math.cos(jet.heading) * 12 };
+    const ahead = {
+      x: jet.x + Math.sin(jet.heading) * 12,
+      z: jet.z + Math.cos(jet.heading) * 12,
+    };
     out.push(post('p193', ahead, { x: jet.x, z: jet.z }));
   }
   return out;
@@ -114,7 +125,12 @@ export function createCrew(game, beats, cx, cz) {
     if (!cast?.get?.(w.id)) return;
     const x = w.a.x + (w.b.x - w.a.x) * w.t;
     const z = w.a.z + (w.b.z - w.a.z) * w.t;
-    w.h = game.npc.spawnPosed({ person: w.id, pos: { x, y: ground(x, z), z }, rot: 0 }) || null;
+    w.h =
+      game.npc.spawnPosed({
+        person: w.id,
+        pos: { x, y: ground(x, z), z },
+        rot: 0,
+      }) || null;
     // a stand-in from the street crowd is no pilot: drop it and wait for the real person
     if (w.h && w.h.id !== w.id) {
       w.h.remove();
@@ -146,7 +162,10 @@ export function createCrew(game, beats, cx, cz) {
     const x = w.a.x + (w.b.x - w.a.x) * w.t;
     const z = w.a.z + (w.b.z - w.a.z) * w.t;
     h.root.position.set(x, ground(x, z), z);
-    h.root.rotation.y = Math.atan2((w.b.x - w.a.x) * w.dir, (w.b.z - w.a.z) * w.dir);
+    h.root.rotation.y = Math.atan2(
+      (w.b.x - w.a.x) * w.dir,
+      (w.b.z - w.a.z) * w.dir,
+    );
     h.speed = w.wait > 0 ? 0 : SPEED;
   }
 
@@ -165,7 +184,9 @@ export function createCrew(game, beats, cx, cz) {
       return;
     }
     // the airport is big: the crew counts as near when the player is within CREW_R of any walker's beat
-    const near = walkers.some((w) => Math.hypot(pp.x - w.a.x, pp.z - w.a.z) < CREW_R);
+    const near = walkers.some(
+      (w) => Math.hypot(pp.x - w.a.x, pp.z - w.a.z) < CREW_R,
+    );
     if (!near) {
       remove();
       return;

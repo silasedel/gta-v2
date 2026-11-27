@@ -16,7 +16,9 @@ const PHYS = +(o.phys || 2),
     .split(',')
     .map(Number),
   KEY = o.key || 'sedan3';
-const TESTS = String(o.tests || 'curb20,curb40,pothole30,rock25,bump30').split(',');
+const TESTS = String(o.tests || 'curb20,curb40,pothole30,rock25,bump30').split(
+  ',',
+);
 const OUT = 'docs/v2/shots/r2-physics/lab';
 fs.mkdirSync(OUT, { recursive: true });
 fs.mkdirSync('docs/v2/reports', { recursive: true });
@@ -30,7 +32,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 2700 }, async (b) => {
     `(() => { game.timeExternal = true; game.timeOfDay = 11.5; if (game.vehicles.trafficDebug) game.vehicles.trafficDebug.target = 0; return 1; })()`,
   );
   await b.eval(fs.readFileSync('tools/v2/physics/labPage.js', 'utf8'));
-  const spot = await b.eval(`JSON.stringify(__lab.findSpot(${at[0]}, ${at[1]}))`);
+  const spot = await b.eval(
+    `JSON.stringify(__lab.findSpot(${at[0]}, ${at[1]}))`,
+  );
   console.log('spot', spot);
   const S = JSON.parse(spot);
   // park the player on the shoulder near the stretch (streaming follows the player), then wait for colliders
@@ -58,7 +62,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 2700 }, async (b) => {
       bump: `__lab.build('bump', { s: 45 })`,
     }[kind];
     await b.eval(`(() => { ${obs}; return 1; })()`);
-    const sp = await b.eval(`__lab.spawn('${KEY}', 0).then((r) => JSON.stringify(r))`);
+    const sp = await b.eval(
+      `__lab.spawn('${KEY}', 0).then((r) => JSON.stringify(r))`,
+    );
     await b.eval(
       `(() => { __lab.cam('${o.cam || 'leftside'}', { d: 5.4, up: 0.35 }); return 1; })()`,
     );
@@ -71,11 +77,16 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 2700 }, async (b) => {
         `JSON.stringify(__lab.rec.map((r) => { const { pose, wl, ws, wr, ...k } = r; return k; }))`,
       ),
     );
-    report.tests[name] = { spawn: JSON.parse(sp), result: JSON.parse(res), rec };
+    report.tests[name] = {
+      spawn: JSON.parse(sp),
+      result: JSON.parse(res),
+      rec,
+    };
     // summary around the obstacle (s 35..65)
     const win = rec.filter((r) => r.s > 38 && r.s < 64);
     const base = rec.filter((r) => r.s > 25 && r.s < 38);
-    const avg = (arr, f) => arr.reduce((q, r) => q + f(r), 0) / Math.max(1, arr.length);
+    const avg = (arr, f) =>
+      arr.reduce((q, r) => q + f(r), 0) / Math.max(1, arr.length);
     const sum = {
       kmhIn: +avg(base, (r) => r.kmh).toFixed(1),
       pitchMin: Math.min(...win.map((r) => r.pitch)),
@@ -109,29 +120,41 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 2700 }, async (b) => {
         if (i < 0) continue;
         await b.eval(`(() => { __lab.replay(${i}); return 1; })()`);
         await b.sleep(700);
-        await b.screenshot(`${OUT}/${name}_p${PHYS}_${String(k++).padStart(2, '0')}.jpg`, {
-          quality: 90,
-        });
+        await b.screenshot(
+          `${OUT}/${name}_p${PHYS}_${String(k++).padStart(2, '0')}.jpg`,
+          {
+            quality: 90,
+          },
+        );
       }
       if (kind === 'curb' || o.chase) {
         // chase-cam sequence (behind, three-quarter) over the same replayed poses
         await b.eval(`(() => { __lab.cam('rear3q'); return 1; })()`);
         k = 0;
-        for (const dd of [42.6, 43.6, 44.4, 45.4, 46.6, 47.8, 49.2, 50.6, 51.8, 52.8]) {
+        for (const dd of [
+          42.6, 43.6, 44.4, 45.4, 46.6, 47.8, 49.2, 50.6, 51.8, 52.8,
+        ]) {
           const i = rec.findIndex((r) => r.s >= dd);
           if (i < 0) continue;
           await b.eval(`(() => { __lab.replay(${i}); return 1; })()`);
           await b.sleep(700);
-          await b.screenshot(`${OUT}/${name}_p${PHYS}_chase_${String(k++).padStart(2, '0')}.jpg`, {
-            quality: 90,
-          });
+          await b.screenshot(
+            `${OUT}/${name}_p${PHYS}_chase_${String(k++).padStart(2, '0')}.jpg`,
+            {
+              quality: 90,
+            },
+          );
         }
-        await b.eval(`(() => { __lab.cam('leftside', { d: 5.4, up: 0.35 }); return 1; })()`);
+        await b.eval(
+          `(() => { __lab.cam('leftside', { d: 5.4, up: 0.35 }); return 1; })()`,
+        );
       }
       await b.eval(`(() => { __lab.endReplay(); return 1; })()`);
     }
   }
-  report.errors = [...new Set(b.errors)].filter((e) => !/favicon/.test(e)).slice(0, 20);
+  report.errors = [...new Set(b.errors)]
+    .filter((e) => !/favicon/.test(e))
+    .slice(0, 20);
   if (report.errors.length) console.log('ERRORS', report.errors);
 });
 fs.writeFileSync(

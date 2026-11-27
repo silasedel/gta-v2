@@ -65,6 +65,10 @@ const FILES = [
   'bike_rack',
   'can',
   'cup',
+  // libswap (Nov 21, tools/v2/library/build_libswap.sh): beach lifeguard tower, porch chair + potted palm (lotProps 'porch')
+  'lifeguard_hut',
+  'wicker_chair',
+  'palm_pot',
 ];
 // signal_kit.json (tools/v2/street-models/signals.py): arm tip x, head hanger (top) height, pole height, lens centers
 export const SIG = {
@@ -116,7 +120,10 @@ export async function loadStreetKit({ M } = {}) {
       if (gs.length > 1) {
         try {
           const idx = gs.every((q) => q.index);
-          g = mergeGeometries(idx ? gs : gs.map((q) => (q.index ? q.toNonIndexed() : q))) || gs[0];
+          g =
+            mergeGeometries(
+              idx ? gs : gs.map((q) => (q.index ? q.toNonIndexed() : q)),
+            ) || gs[0];
         } catch (e) {
           g = gs[0];
         }
@@ -150,14 +157,27 @@ export async function loadStreetKit({ M } = {}) {
     m.userData.streetKit = true;
     // r2-art: library street furniture calibrated to the shared material ranges (src/world/art/calibrate.js); the glass
     // panels above keep their see-through tuning
-    if (!/glass/i.test(m.name)) calibrate(m, { hint: 'street/' + file, fallback: 'generic' });
+    if (!/glass/i.test(m.name))
+      calibrate(m, { hint: 'street/' + file, fallback: 'generic' });
     // playtest Nov 18 #19 ("the light post has an unrealistic bright edge"): the painted steel shafts of the lamp models were
     // glossy metal, so the lamp's own light and the sky ran down the silhouette as a hard white line. Weathered paint:
     // mostly dielectric, satin-rough (the lens / bowl materials are left alone)
-    if (/^(lamp_|lantern_post|upole)/.test(file) && !/glass|E05|LIGHT/i.test(m.name)) {
+    if (
+      /^(lamp_|lantern_post|upole)/.test(file) &&
+      !/glass|E05|LIGHT/i.test(m.name)
+    ) {
       if ('metalness' in m) m.metalness = Math.min(m.metalness ?? 0, 0.3);
       if ('roughness' in m) m.roughness = Math.max(m.roughness ?? 1, 0.62);
-      if ('envMapIntensity' in m) m.envMapIntensity = Math.min(m.envMapIntensity ?? 1, 0.7);
+      if ('envMapIntensity' in m)
+        m.envMapIntensity = Math.min(m.envMapIntensity ?? 1, 0.7);
+      m.needsUpdate = true;
+    }
+    // the cast pole lamps (Street Lamp Set 1) come untextured; calibrate() read their flat "Metal" as light gray, which made
+    // the square base look like a primed box. Painted cast iron: near-black, satin
+    if (/^lamp_(single|twin)$/.test(file) && m.name === 'Metal') {
+      m.color.setRGB(0.045, 0.05, 0.055);
+      m.metalness = 0.35;
+      m.roughness = 0.5;
       m.needsUpdate = true;
     }
     return m;
@@ -208,8 +228,10 @@ export async function loadStreetKit({ M } = {}) {
         lensMats.push(m);
       }
   };
-  lampLens('lamp_single', /Color E05/);
-  lampLens('lamp_twin', /Color E05/);
+  // lamp_single / lamp_twin: the user's cast-iron pole lamps (Street Lamp Set 1, tools/v2/streets/build_lamps.sh), lens
+  // material "Light"; "Color E05" was the old Road 7 davit lamp's bowl
+  lampLens('lamp_single', /^(Light|Color E05)$/);
+  lampLens('lamp_twin', /^(Light|Color E05)$/);
   lampLens('lamp_arm', /Color E05/);
   lampLens('lantern_post', /^(LIGHT|Glass)$/);
 
@@ -251,11 +273,21 @@ export async function loadStreetKit({ M } = {}) {
         g.setAttribute('color', new THREE.BufferAttribute(a, 3));
       } // rgb only (prop shader expects vec3)
       g.computeBoundingSphere();
-      g.userData.lodMax = /^(lens|ped_)/.test(n) ? 460 : n === 'head' || n === 'ped' ? 330 : 420;
+      g.userData.lodMax = /^(lens|ped_)/.test(n)
+        ? 460
+        : n === 'head' || n === 'ped'
+          ? 330
+          : 420;
       return g;
     }; // lit lenses carry furthest (night)
-    const poleMat = basePaint(new THREE.MeshStandardMaterial({ name: 'sig-pole' }), 'paint');
-    const headMat = basePaint(new THREE.MeshStandardMaterial({ name: 'sig-head' }), 'paint');
+    const poleMat = basePaint(
+      new THREE.MeshStandardMaterial({ name: 'sig-pole' }),
+      'paint',
+    );
+    const headMat = basePaint(
+      new THREE.MeshStandardMaterial({ name: 'sig-head' }),
+      'paint',
+    );
     for (const [k, n, m] of [
       ['pole', 'pole', poleMat],
       ['arm', 'arm', poleMat],
@@ -354,7 +386,9 @@ export async function loadStreetKit({ M } = {}) {
   // map audit (user: every street STOP plate sat off its post): the converter left the post and the plates off their own axes, so a
   // post scaled 2.4x across drifted sideways from its plate. Every sign part is centred on x = z = 0 here (heights kept), so any
   // placer puts post and plate on one axis (regulatory.v2.js, the Keys yard)
-  if (!(typeof location !== 'undefined' && /[?&]mapfix=0\b/.test(location.search)))
+  if (!(
+    typeof location !== 'undefined' && /[?&]mapfix=0\b/.test(location.search)
+  ))
     for (const k in signs) {
       const g = signs[k].geometry;
       g.computeBoundingBox();
@@ -394,7 +428,17 @@ export async function loadStreetKit({ M } = {}) {
             H = img.height;
           x.save();
           x.globalAlpha = mph ? 0.9 : 0.5;
-          x.drawImage(img, 0.582 * W, 0.665 * H, 0.1 * W, 0.13 * H, X, Y, CW, CH);
+          x.drawImage(
+            img,
+            0.582 * W,
+            0.665 * H,
+            0.1 * W,
+            0.13 * H,
+            X,
+            Y,
+            CW,
+            CH,
+          );
           x.restore();
         } catch (e) {
           /* plain */
@@ -432,7 +476,10 @@ export async function loadStreetKit({ M } = {}) {
     return speedAtlas;
   }
   function speedPlate(mph) {
-    const v = SPEEDS.reduce((a, b) => (Math.abs(b - mph) < Math.abs(a - mph) ? b : a), SPEEDS[0]);
+    const v = SPEEDS.reduce(
+      (a, b) => (Math.abs(b - mph) < Math.abs(a - mph) ? b : a),
+      SPEEDS[0],
+    );
     if (speedCache.has(v)) return speedCache.get(v);
     const src = signs.noparking;
     if (!src) return null;
@@ -446,7 +493,12 @@ export async function loadStreetKit({ M } = {}) {
     for (let i = 0; i < uv.count; i++) {
       const u = uv.getX(i),
         w = uv.getY(i);
-      if (u >= art[0] - 0.004 && u <= art[2] + 0.004 && w >= art[1] - 0.004 && w <= art[3] + 0.004)
+      if (
+        u >= art[0] - 0.004 &&
+        u <= art[2] + 0.004 &&
+        w >= art[1] - 0.004 &&
+        w <= art[3] + 0.004
+      )
         uv.setXY(
           i,
           ci[0] + (u - art[0]) / (art[2] - art[0]) / COLS,
@@ -466,7 +518,8 @@ export async function loadStreetKit({ M } = {}) {
     sigU.uSigT.value = (performance.now() / 1000) % SIG_CYCLE;
     const n = M?.lampHead ? Math.min(1, M.lampHead.emissiveIntensity / 6) : 0;
     sigU.uSigGlow.value = 1.5 + 3.0 * n;
-    for (const m of lensMats) m.emissiveIntensity = (M?.lampHead?.emissiveIntensity ?? 0) * 0.9;
+    for (const m of lensMats)
+      m.emissiveIntensity = (M?.lampHead?.emissiveIntensity ?? 0) * 0.9;
     raf = requestAnimationFrame(tick);
   };
   if (typeof requestAnimationFrame !== 'undefined') tick();
@@ -479,9 +532,11 @@ export async function loadStreetKit({ M } = {}) {
   }
   const materials = [
     ...new Set(
-      [...Object.values(parts).flat(), ...Object.values(sig), ...Object.values(signs)].map(
-        (p) => p.material,
-      ),
+      [
+        ...Object.values(parts).flat(),
+        ...Object.values(sig),
+        ...Object.values(signs),
+      ].map((p) => p.material),
     ),
   ];
   return {
@@ -515,7 +570,9 @@ function aiEdges(G, n) {
   const ks = [...new Set(n.edges || [])]
     .filter((k) => {
       const e = G.edges[k];
-      return e && e.pts && e.pts.length >= 2 && !NOT_ROAD.test(e.kind || 'road');
+      return (
+        e && e.pts && e.pts.length >= 2 && !NOT_ROAD.test(e.kind || 'road')
+      );
     })
     .sort((a, b) => a - b);
   const list = [];

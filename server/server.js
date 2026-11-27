@@ -5,7 +5,12 @@
 import http from 'node:http';
 import { WebSocketServer } from 'ws';
 import { Room } from './room.js';
-import { TICK_HZ, PROTOCOL_VERSION, ROOM_ALPHABET, cleanRoom } from '../src/net/protocol.js';
+import {
+  TICK_HZ,
+  PROTOCOL_VERSION,
+  ROOM_ALPHABET,
+  cleanRoom,
+} from '../src/net/protocol.js';
 
 export function startServer({
   port = Number(process.env.PORT) || 5310,
@@ -19,16 +24,14 @@ export function startServer({
       const out = {
         rooms: [...rooms.values()].map((r) => ({
           code: r.code,
-          players: r.players
-            .filter(Boolean)
-            .map((p) => ({
-              id: p.id,
-              name: p.name,
-              bytesOut: p.bytesOut,
-              bytesIn: p.bytesIn,
-              states: p.statesIn,
-              strikes: p.strikes,
-            })),
+          players: r.players.filter(Boolean).map((p) => ({
+            id: p.id,
+            name: p.name,
+            bytesOut: p.bytesOut,
+            bytesIn: p.bytesIn,
+            states: p.statesIn,
+            strikes: p.strikes,
+          })),
           stats: r.stats,
           world: r.worldInfo(),
         })),
@@ -121,7 +124,9 @@ export function startServer({
     tickStats.sumMs += ms;
     tickStats.maxMs = Math.max(tickStats.maxMs, ms);
   }, 1000 / TICK_HZ);
-  server.listen(port, host, () => log(`[mp] Port Solana server on ${host}:${port}, ${TICK_HZ} Hz`));
+  server.listen(port, host, () =>
+    log(`[mp] Port Solana server on ${host}:${port}, ${TICK_HZ} Hz`),
+  );
   return {
     server,
     rooms,

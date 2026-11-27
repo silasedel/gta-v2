@@ -25,7 +25,10 @@ for (let i = 0; i < a.length; i++)
     const k = a[i].slice(2);
     o[k] = a[i + 1] && !a[i + 1].startsWith('--') ? a[++i] : true;
   }
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+const ROOT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../../..',
+);
 const OUT = path.resolve(ROOT, o.out || '../pages-gta6');
 const BASE = (o.base || '/gta6/').replace(/\/?$/, '/');
 const LIMIT = 1000 * 1048576;
@@ -39,7 +42,8 @@ const EXCLUDE = [
   '*.fbx.bak',
 ];
 const t0 = Date.now();
-const log = (...x) => console.log(`[pages ${((Date.now() - t0) / 1000).toFixed(1)}s]`, ...x);
+const log = (...x) =>
+  console.log(`[pages ${((Date.now() - t0) / 1000).toFixed(1)}s]`, ...x);
 
 const STAGE = OUT + '.app'; // Vite's own output (index.html, assets/*.js|css), merged into OUT after the public files
 if (!o['skip-vite']) {
@@ -49,7 +53,9 @@ if (!o['skip-vite']) {
   // public files always come from this project
   const APP = path.resolve(o.app || ROOT);
   process.chdir(APP);
-  const { build } = await import(path.join(ROOT, 'node_modules/vite/dist/node/index.js'));
+  const { build } = await import(
+    path.join(ROOT, 'node_modules/vite/dist/node/index.js')
+  );
   await build({
     root: APP,
     configFile: path.join(APP, 'vite.config.js'),
@@ -79,9 +85,13 @@ execFileSync('rsync', ['-a', STAGE + '/', OUT + '/'], { stdio: 'inherit' });
 
 if (!o['no-compress']) {
   log('compression pass');
-  execFileSync(process.execPath, [path.join(ROOT, 'tools/v2/web/compress.mjs'), '--dir', OUT], {
-    stdio: 'inherit',
-  });
+  execFileSync(
+    process.execPath,
+    [path.join(ROOT, 'tools/v2/web/compress.mjs'), '--dir', OUT],
+    {
+      stdio: 'inherit',
+    },
+  );
   // Draco geometry for uncompressed models (Pages does not gzip .glb); --no-draco keeps the authored files
   if (!o['no-draco'])
     execFileSync(
@@ -93,7 +103,8 @@ if (!o['no-compress']) {
 
 // remove dev-only pages copied from public (preview / test pages are not part of the game)
 for (const f of walk(OUT))
-  if (/\/(preview|test)[^/]*\.html$/.test(f) && !f.endsWith('/index.html')) fs.rmSync(f);
+  if (/\/(preview|test)[^/]*\.html$/.test(f) && !f.endsWith('/index.html'))
+    fs.rmSync(f);
 
 // boot byte manifest for the loading bar (src/core/loadProgress.js): bytes per boot phase from a throttled profile
 // (node tools/v2/web/loadbar.mjs --url <built site> --mbps 50 --bytes-out tools/v2/web/boot-bytes.json)
@@ -122,8 +133,15 @@ for (const f of walk(OUT)) {
 const version =
   new Date().toISOString().replace(/[-:T]/g, '').slice(0, 12) +
   '-' +
-  crypto.createHash('sha1').update(JSON.stringify(files)).digest('hex').slice(0, 8);
-fs.writeFileSync(path.join(OUT, 'sw-manifest.json'), JSON.stringify({ version, files }));
+  crypto
+    .createHash('sha1')
+    .update(JSON.stringify(files))
+    .digest('hex')
+    .slice(0, 8);
+fs.writeFileSync(
+  path.join(OUT, 'sw-manifest.json'),
+  JSON.stringify({ version, files }),
+);
 const tpl = fs
   .readFileSync(path.join(ROOT, 'tools/v2/web/sw.template.js'), 'utf8')
   .replace(/__VERSION__/g, version);

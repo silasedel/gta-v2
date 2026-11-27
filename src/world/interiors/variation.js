@@ -75,7 +75,8 @@ const NEUTRALS = [
 // tier: 'budget' | 'mid' | 'luxury' (from the district / brand); returns the base profile every type starts from
 export function baseProfile(seed, sf = {}, type = {}) {
   const R = rng(seed, 'profile'),
-    variant = (sf.variant ?? R.int(0, (type.variants || 6) - 1)) % (type.variants || 6),
+    variant =
+      (sf.variant ?? R.int(0, (type.variants || 6) - 1)) % (type.variants || 6),
     tier =
       sf.tier ||
       R.weighted([
@@ -85,7 +86,11 @@ export function baseProfile(seed, sf = {}, type = {}) {
       ]);
   const hue = R() * 360,
     accent = hsl(hue, R.range(0.55, 0.85), R.range(0.38, 0.52)),
-    secondary = hsl(hue + R.pick([150, 180, 210, 30]), R.range(0.4, 0.8), R.range(0.45, 0.62)),
+    secondary = hsl(
+      hue + R.pick([150, 180, 210, 30]),
+      R.range(0.4, 0.8),
+      R.range(0.45, 0.62),
+    ),
     neutral = R.pick(NEUTRALS);
   const wear =
       tier === 'luxury'
@@ -120,9 +125,15 @@ export function baseProfile(seed, sf = {}, type = {}) {
       ['warm', 2],
     ]),
     floor: ['vct', { c: shade(neutral, -0.02) }],
-    wall: { surf: ['paint', { c: neutral }], base: mixc(neutral, [40, 40, 40], 0.5) },
+    wall: {
+      surf: ['paint', { c: neutral }],
+      base: mixc(neutral, [40, 40, 40], 0.5),
+    },
     ceil: { type: 'drop' },
-    facade: { style: R.pick(['aluminum', 'bronze', 'black', 'tile', 'aluminum']), awning: null },
+    facade: {
+      style: R.pick(['aluminum', 'bronze', 'black', 'tile', 'aluminum']),
+      awning: null,
+    },
     hours: [7, 22],
     open24: false,
     owner: personName(R),

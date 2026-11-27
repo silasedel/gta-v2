@@ -16,17 +16,17 @@ PANELS = [
     ('4  Switch to Nico', 'Nico with his associates on the Keys coast; a small plane and a motorboat.',
      ['intro2.switchNico.dock.png', 'intro2.switchNico.dock_b.png']),
     ('8  Smuggling run', 'White center-console boat across turquoise water, a low single-engine plane ahead.',
-     ['intro2.smuggling_0_follow.png', 'intro2.smuggling_1_away.png']),
+     ['intro2.smuggling.chase.png', 'intro2.smuggling.chase_b.png']),
     ('9  Collect packages', 'Wrapped bales floating in the sea; the radio call: an associate taken by a gang.',
      ['intro2.packages_0_collect.png', 'intro2.packages.radio.png']),
     ('10 Swamp infiltration', 'Dense swamp, moss-hung cypress / oak, tall grass, stilted shack, porch, warm lamp, armed men.',
      ['intro2.swamp.arrival.png', 'camp_porch.png']),
-    ('11 Rescue', 'Firefight across the camp: muzzle flashes, rusty barrels, a weathered red / grey shack; the associate tied up.',
-     ['camp_fight_1.png', 'camp_inside.png']),
-    ('12 Seaplane escape', 'White and red floatplane takes off from the water, spray, palms / stilt houses; fly home.',
-     ['camp_dock.png', 'intro2.seaplane.liftoff.png']),
+    ('11 Rescue', 'Firefight across the camp: tracers, rusty barrels, the weathered red / grey tin shack, a weathered chair by the fire; Cisco tied up in the shack.',
+     ['camp_fight_1.png', 'intro2.swamp.rescue.png']),
+    ('12 Seaplane escape', 'White and blue floatplane takes off from the water, spray, palms / stilt houses; fly home.',
+     ['intro2.seaplane.liftoff.png', 'intro2.seaplane.liftoff_b.png']),
     ('   Job done, home', 'Paid on the dock at sunset; night at Nico\'s house, free roam.',
-     ['intro2.seaplane.paid.png', 'intro2.home.night.png']),
+     ['intro2.seaplane.paid_b.png', 'intro2.home.night.png']),
 ]
 
 

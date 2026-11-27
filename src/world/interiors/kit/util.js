@@ -10,7 +10,9 @@ export function hashStr(s) {
   return h >>> 0;
 }
 export const toSeed = (seed) =>
-  typeof seed === 'number' ? Math.floor(seed) >>> 0 || 1 : hashStr(seed ?? 'x') || 1;
+  typeof seed === 'number'
+    ? Math.floor(seed) >>> 0 || 1
+    : hashStr(seed ?? 'x') || 1;
 
 // mulberry32 with helpers. rng(seed, 'salt') gives an independent stream for the same store seed.
 export function rng(seed, salt) {
@@ -67,7 +69,8 @@ export const angDiff = (a, b) => {
 // ---- color (hex strings or numbers) ----
 export function rgbOf(hex) {
   if (Array.isArray(hex)) return hex;
-  if (typeof hex === 'number') return [(hex >> 16) & 255, (hex >> 8) & 255, hex & 255];
+  if (typeof hex === 'number')
+    return [(hex >> 16) & 255, (hex >> 8) & 255, hex & 255];
   let h = String(hex).replace('#', '');
   if (h.length === 3)
     h = h
@@ -79,7 +82,9 @@ export function rgbOf(hex) {
 }
 export const css = (c, a = 1) => {
   const [r, g, b] = rgbOf(c);
-  return a >= 1 ? `rgb(${r | 0},${g | 0},${b | 0})` : `rgba(${r | 0},${g | 0},${b | 0},${a})`;
+  return a >= 1
+    ? `rgb(${r | 0},${g | 0},${b | 0})`
+    : `rgba(${r | 0},${g | 0},${b | 0},${a})`;
 };
 export const hexNum = (c) => {
   const [r, g, b] = rgbOf(c);
@@ -90,7 +95,8 @@ export const mixc = (a, b, t) => {
     B = rgbOf(b);
   return [lerp(A[0], B[0], t), lerp(A[1], B[1], t), lerp(A[2], B[2], t)];
 };
-export const shade = (c, k) => (k >= 0 ? mixc(c, [255, 255, 255], k) : mixc(c, [0, 0, 0], -k));
+export const shade = (c, k) =>
+  k >= 0 ? mixc(c, [255, 255, 255], k) : mixc(c, [0, 0, 0], -k);
 export const lum = (c) => {
   const [r, g, b] = rgbOf(c);
   return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
@@ -130,7 +136,12 @@ export function kelvin(k) {
     t <= 66
       ? 99.4708025861 * Math.log(t) - 161.1195681661
       : 288.1221695283 * (t - 60) ** -0.0755148492;
-  b = t >= 66 ? 255 : t <= 19 ? 0 : 138.5177312231 * Math.log(t - 10) - 305.0447927307;
+  b =
+    t >= 66
+      ? 255
+      : t <= 19
+        ? 0
+        : 138.5177312231 * Math.log(t - 10) - 305.0447927307;
   const c = lin([clamp(r, 0, 255), clamp(g, 0, 255), clamp(b, 0, 255)]);
   const m = Math.max(c[0], c[1], c[2]) || 1;
   return [c[0] / m, c[1] / m, c[2] / m];
@@ -143,5 +154,7 @@ export function clockText(h, withMin = true) {
     mm = Math.floor((h - hh) * 60);
   const ap = hh >= 12 ? 'PM' : 'AM';
   const h12 = hh % 12 || 12;
-  return withMin ? `${h12}:${String(mm).padStart(2, '0')} ${ap}` : `${h12} ${ap}`;
+  return withMin
+    ? `${h12}:${String(mm).padStart(2, '0')} ${ap}`
+    : `${h12} ${ap}`;
 }

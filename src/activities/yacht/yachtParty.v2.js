@@ -34,9 +34,16 @@ import {
 import { standMats } from '../jetski/stand.js';
 import { keepFighting, pedOut } from '../../jobs/kit.js';
 import { YACHT_PARTY } from '../sites.data.js';
+import { playMoment } from '../../story/moments.js';
+import { loadPerson } from '../../npc/people/lib.js';
+import { getCinema } from '../../ui/menu/cinema.js';
+import { dressPier, berthShade } from './partyPier.js';
 
 export const order = 188;
+const _beamAt = new THREE.Vector3();
 const PIER_Y = 0.75;
+// the DJ and the bartender (guest-list people, see spawnPeople)
+const GUESTS = { dj: 'p168', bartender: 'p19' };
 const BOUNCER = 'Bouncer',
   SECURITY = 'Security',
   BARMAN = 'Bartender',
@@ -95,13 +102,20 @@ export async function initV2(game) {
 
   // ---------------------------------------------------------------- geometry: shore, pier, yacht position
   function locate() {
-    const s = findShore(game, def.x, def.z, { openLen: 80, depthAt: 30, minDepth: 2.0 });
+    const s = findShore(game, def.x, def.z, {
+      openLen: 80,
+      depthAt: 30,
+      minDepth: 2.0,
+    });
     if (!s) return null;
     const { shore, out, depth } = s,
       heading = Math.atan2(out.x, out.z); // pier and yacht bow point out to sea
     let len = 14;
     for (; len < 60; len += 1) {
-      const e = { x: shore.x + out.x * (len + 14), z: shore.z + out.z * (len + 14) };
+      const e = {
+        x: shore.x + out.x * (len + 14),
+        z: shore.z + out.z * (len + 14),
+      };
       if (
         depth(e.x, e.z) > 2.2 &&
         depth(shore.x + out.x * (len + 3), shore.z + out.z * (len + 3)) > 1.4
@@ -110,7 +124,15 @@ export async function initV2(game) {
     }
     const base = { x: shore.x - out.x * 3, z: shore.z - out.z * 3 },
       end = { x: shore.x + out.x * len, z: shore.z + out.z * len };
-    return { shore, out, heading, base, end, len: len + 3, side: { x: out.z, z: -out.x } };
+    return {
+      shore,
+      out,
+      heading,
+      base,
+      end,
+      len: len + 3,
+      side: { x: out.z, z: -out.x },
+    };
   }
   // ---------------------------------------------------------------- build / drop
   function build() {
@@ -131,7 +153,10 @@ export async function initV2(game) {
     Y.body = world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
     // pier: plank deck on piles from the seawall to the yacht's stern, a T-head, rope stanchions, lamp posts
     const M = standMats();
-    const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), G.heading);
+    const q = new THREE.Quaternion().setFromAxisAngle(
+      new THREE.Vector3(0, 1, 0),
+      G.heading,
+    );
     const mid = { x: (G.base.x + G.end.x) / 2, z: (G.base.z + G.end.z) / 2 };
     const pier = new THREE.Group();
     pier.position.set(mid.x, 0, mid.z);
@@ -141,17 +166,23 @@ export async function initV2(game) {
     const deckGeo = new THREE.BoxGeometry(2.6, 0.14, G.len);
     {
       const uv = deckGeo.attributes.uv;
-      for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 1.4, (uv.getY(i) * G.len) / 3);
+      for (let i = 0; i < uv.count; i++)
+        uv.setXY(i, uv.getX(i) * 1.4, (uv.getY(i) * G.len) / 3);
     }
-    const deck = new THREE.Mesh(deckGeo, M.planks);
-    deck.position.y = PIER_Y - 0.07;
+    // the deck slab is the dark frame under the boards (partyPier.js lays the boards, gaps between them)
+    const frameMat = new THREE.MeshStandardMaterial({
+      color: 0x3a2c20,
+      roughness: 0.95,
+    });
+    const deck = new THREE.Mesh(deckGeo, frameMat);
+    deck.position.y = PIER_Y - 0.12;
     deck.castShadow = deck.receiveShadow = true;
     pier.add(deck);
-    const head = new THREE.Mesh(new THREE.BoxGeometry(7, 0.14, 3.4), M.planks);
-    head.position.set(0, PIER_Y - 0.07, G.len / 2 - 1.7);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(7, 0.14, 3.4), frameMat);
+    head.position.set(0, PIER_Y - 0.12, G.len / 2 - 1.7);
     head.castShadow = head.receiveShadow = true;
     pier.add(head);
-    const pileG = new THREE.CylinderGeometry(0.14, 0.16, 4, 8);
+    const pileG = new THREE.CylinderGeometry(0.17, 0.2, 4, 10);
     for (let z = -G.len / 2 + 1; z < G.len / 2; z += 3)
       for (const x of [-1.3, 1.3]) {
         const p = new THREE.Mesh(pileG, M.post);
@@ -165,13 +196,26 @@ export async function initV2(game) {
       pier.add(p);
     }
     // velvet rope stanchions at the gangway foot and a "PRIVATE EVENT" sign
-    const brass = new THREE.MeshStandardMaterial({ color: 0xc9a14a, roughness: 0.3, metalness: 1 }),
-      velvet = new THREE.MeshStandardMaterial({ color: 0x8a1030, roughness: 0.7 });
+    const brass = new THREE.MeshStandardMaterial({
+        color: 0xc9a14a,
+        roughness: 0.3,
+        metalness: 1,
+      }),
+      velvet = new THREE.MeshStandardMaterial({
+        color: 0x8a1030,
+        roughness: 0.7,
+      });
     for (const x of [-1.6, -0.9, 0.9, 1.6]) {
-      const s = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.95, 8), brass);
+      const s = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.03, 0.03, 0.95, 8),
+        brass,
+      );
       s.position.set(x, PIER_Y + 0.48, G.len / 2 - 3.6);
       pier.add(s);
-      const b = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.04, 14), brass);
+      const b = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.13, 0.15, 0.04, 14),
+        brass,
+      );
       b.position.set(x, PIER_Y + 0.02, G.len / 2 - 3.6);
       pier.add(b);
     }
@@ -222,7 +266,10 @@ export async function initV2(game) {
     sign.position.set(-2.3, PIER_Y + 1.0, G.len / 2 - 3.7);
     sign.rotation.y = Math.PI;
     pier.add(sign);
-    const signPost = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.0, 0.06), brass);
+    const signPost = new THREE.Mesh(
+      new THREE.BoxGeometry(0.06, 1.0, 0.06),
+      brass,
+    );
     signPost.position.set(-2.3, PIER_Y + 0.5, G.len / 2 - 3.66);
     pier.add(signPost);
     try {
@@ -241,12 +288,31 @@ export async function initV2(game) {
     };
     pc(0, PIER_Y - 0.25, 0, 1.3, 0.25, G.len / 2);
     pc(0, PIER_Y - 0.25, G.len / 2 - 1.7, 3.5, 0.25, 1.7);
+    // the seawall and landing at its foot, steps, boards, rope stanchions, lamps, foam (partyPier.js)
+    try {
+      Y.pierDress = dressPier({
+        game,
+        root,
+        G,
+        pierY: PIER_Y,
+        sea: SEA,
+        body: Y.body,
+        q,
+      });
+    } catch (e) {
+      console.warn('[yachtParty] pier dressing', e);
+      Y.pierDress = null;
+    }
     // the yacht, stern-to at the T-head
     const built = buildYacht(PARTY_YACHT, { seed: 7 });
     Y.built = built;
     const zAft = built.meta.swim?.zAft ?? -11;
-    const yc = { x: G.end.x + G.out.x * (1.3 - zAft), z: G.end.z + G.out.z * (1.3 - zAft) };
+    const yc = {
+      x: G.end.x + G.out.x * (1.3 - zAft),
+      z: G.end.z + G.out.z * (1.3 - zAft),
+    };
     Y.yacht = { x: yc.x, z: yc.z, heading: G.heading };
+    Y.berth = berthShade(root, yc, G.heading, SEA);
     const yg = built.group;
     yg.position.set(yc.x, SEA, yc.z);
     yg.quaternion.copy(q);
@@ -269,7 +335,8 @@ export async function initV2(game) {
       if (c.enabled === false) continue;
       let d = null;
       try {
-        if (c.type === 'box') d = RAPIER.ColliderDesc.cuboid(c.h[0], c.h[1], c.h[2]);
+        if (c.type === 'box')
+          d = RAPIER.ColliderDesc.cuboid(c.h[0], c.h[1], c.h[2]);
         else if (c.type === 'cyl') d = RAPIER.ColliderDesc.cylinder(c.hh, c.r);
         else if (c.type === 'ball') d = RAPIER.ColliderDesc.ball(c.r);
         else if (c.type === 'mesh')
@@ -300,7 +367,12 @@ export async function initV2(game) {
     const pitch = Math.atan2(PIER_Y - gb.y, gl),
       qg = q
         .clone()
-        .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), pitch));
+        .multiply(
+          new THREE.Quaternion().setFromAxisAngle(
+            new THREE.Vector3(1, 0, 0),
+            pitch,
+          ),
+        );
     const gw = new THREE.Group();
     gw.position.set(gmid.x, gy, gmid.z);
     gw.quaternion.copy(qg);
@@ -310,15 +382,24 @@ export async function initV2(game) {
       roughness: 0.3,
       metalness: 0.9,
     });
-    const tread = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.05, gl + 0.4), M.planks);
+    const tread = new THREE.Mesh(
+      new THREE.BoxGeometry(0.9, 0.05, gl + 0.4),
+      M.planks,
+    );
     gw.add(tread);
     for (const x of [-0.45, 0.45]) {
-      const r = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, gl + 0.3, 6), steel);
+      const r = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.02, 0.02, gl + 0.3, 6),
+        steel,
+      );
       r.rotation.x = Math.PI / 2;
       r.position.set(x, 0.9, 0);
       gw.add(r);
       for (let z = -gl / 2; z <= gl / 2; z += gl / 3) {
-        const s = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.9, 6), steel);
+        const s = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.015, 0.015, 0.9, 6),
+          steel,
+        );
         s.position.set(x, 0.45, z);
         gw.add(s);
       }
@@ -353,7 +434,10 @@ export async function initV2(game) {
     const { world, RAPIER } = game;
     if (on && !Y.gateCol && Y.body) {
       const G = Y.geo,
-        q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), G.heading),
+        q = new THREE.Quaternion().setFromAxisAngle(
+          new THREE.Vector3(0, 1, 0),
+          G.heading,
+        ),
         p = Y.gangFoot;
       Y.gateCol = world.createCollider(
         RAPIER.ColliderDesc.cuboid(1.4, 1.0, 0.15)
@@ -399,6 +483,10 @@ export async function initV2(game) {
     }
     Y.built = null;
     Y.lights = null;
+    Y.pierDress?.dispose();
+    Y.pierDress = null;
+    Y.berth?.dispose();
+    Y.berth = null;
     if (Y.status !== 'banned') Y.status = 'outside';
     pill('yacht', null);
     help(game, 'yacht', null);
@@ -459,7 +547,10 @@ export async function initV2(game) {
         );
       }
       g.add(
-        new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c), 28, 0.006, 4), wire),
+        new THREE.Mesh(
+          new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c), 28, 0.006, 4),
+          wire,
+        ),
       );
     }
     // DJ beams: two additive cones that sweep over the dance floor
@@ -472,9 +563,14 @@ export async function initV2(game) {
         blending: THREE.AdditiveBlending,
         side: THREE.DoubleSide,
       });
+    // (2.4 m long: from under the flybridge they end at the dance floor; at 4.5 m they ran down through the deck
+    // and the hull, and filled the screen as a big blue wedge when the camera stood by the bar)
     const beams = [0xff3db8, 0x3dc8ff].map((c, i) => {
-      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.9, 4.5, 20, 1, true), beamMat(c));
-      cone.geometry.translate(0, -2.25, 0);
+      const cone = new THREE.Mesh(
+        new THREE.ConeGeometry(0.62, 2.4, 20, 1, true),
+        beamMat(c),
+      );
+      cone.geometry.translate(0, -1.2, 0);
       const piv = new THREE.Group();
       piv.position.set(i ? -1.6 : 1.6, FLY - 0.2, -4.4);
       piv.add(cone);
@@ -484,21 +580,44 @@ export async function initV2(game) {
     const light = new THREE.PointLight(0xff4fc0, 0, 14, 1.6);
     light.position.set(0, MD + 2.4, -7.2);
     g.add(light);
-    Y.lights = { g, inst, beams, light, bulbOn };
+    // the saloon windows and hull portholes glow warm at night: from the shore the cabin read as a dark box
+    const glass = [];
+    Y.built.group.traverse((o) => {
+      if (!o.isMesh) return;
+      const ms = Array.isArray(o.material) ? o.material : [o.material];
+      for (const m of ms)
+        if (/^(glass|hullGlass)$/.test(m.name) && !glass.includes(m))
+          glass.push(m);
+    });
+    Y.lights = { g, inst, beams, light, bulbOn, glass };
   }
   function lightsTick(dt) {
     const L = Y.lights;
     if (!L) return;
     const h = (((game.timeOfDay ?? 14) % 24) + 24) % 24,
-      night = h > 19 || h < 6.5;
+      night = h > 19 || h < 6.5,
+      // the string lights come on from golden hour (and for the boarding scene)
+      lit = night || h > 17.3 || Y.filming;
     const t = performance.now() / 1000,
       beat = Math.max(0, Math.sin(t * Math.PI * 2 * (124 / 60)));
-    L.bulbOn.color.setHex(night ? 0xc9a774 : 0x9a917f);
+    L.bulbOn.color.setHex(lit ? 0xffd38a : 0x9a917f);
+    Y.pierDress?.tick(dt, lit);
+    for (const m of L.glass) {
+      if (!m.emissive) continue;
+      m.emissive.setHex(0xffc58a);
+      m.emissiveIntensity = lit ? (m.name === 'glass' ? 0.55 : 0.4) : 0;
+    }
     L.beams.forEach((b, i) => {
       b.visible = night;
       b.rotation.z = Math.sin(t * 0.9 + i * 2) * 0.55;
       b.rotation.x = Math.cos(t * 0.7 + i) * 0.35;
-      b.children[0].material.opacity = 0.08 + beat * 0.08;
+      // a haze cone seen from inside is a flat tinted wall over the whole frame: fade it out near the camera
+      b.getWorldPosition(_beamAt);
+      _beamAt.y -= 1.0;
+      const near = _beamAt.distanceTo(game.camera.position);
+      const fade = Math.min(1, Math.max(0, (near - 1.6) / 2.2));
+      b.children[0].material.opacity = (0.08 + beat * 0.08) * fade;
+      if (fade <= 0) b.visible = false;
     });
     L.light.intensity = night ? 1.1 + beat * 1.4 : 0;
     if (night) L.light.color.setHSL((t * 0.08) % 1, 0.9, 0.55);
@@ -518,7 +637,9 @@ export async function initV2(game) {
       let i = (Math.random() * list.length) | 0;
       const next = () => {
         el.src =
-          (import.meta.env?.BASE_URL || '/') + 'assets/audio/music/' + list[i++ % list.length];
+          (import.meta.env?.BASE_URL || '/') +
+          'assets/audio/music/' +
+          list[i++ % list.length];
         el.play().catch(() => {
           /* resumes after a gesture */
         });
@@ -569,7 +690,11 @@ export async function initV2(game) {
       t,
       0.3,
     );
-    m.g.gain.setTargetAtTime(game.audio.muted ? 0 : onBoard ? 0.9 : 1.2, t, 0.5);
+    m.g.gain.setTargetAtTime(
+      game.audio.muted ? 0 : onBoard ? 0.9 : 1.2,
+      t,
+      0.5,
+    );
   }
   function stopMusic() {
     const m = Y.music;
@@ -597,22 +722,45 @@ export async function initV2(game) {
     if (!game.npc?.spawnPosed) return null;
     const w = Y.toW(lx, ly, lz);
     let h = null;
-    try {
-      h =
-        (place === 'bartender' &&
-          game.npc.spawnPosed({
-            person: 'p19',
-            pose,
-            pos: { x: w.x, y: w.y, z: w.z },
-            rot: Y.geo.heading + heading,
-          })) ||
-        game.npc.spawnPosed({
-          place,
+    // a guest from the guest list: staged only once that person is loaded (never a street stand-in)
+    if (/^p\d+$/.test(place)) {
+      if (!personReady(place)) {
+        (Y.toStage ||= []).push([place, pose, lx, ly, lz, heading, seed]);
+        return null;
+      }
+      try {
+        h = game.npc.spawnPosed({
+          person: place,
           pose,
           pos: { x: w.x, y: w.y, z: w.z },
           rot: Y.geo.heading + heading,
           seed,
         });
+      } catch (e) {
+        h = null;
+      }
+      if (
+        h &&
+        h.character?.personMeta?.id &&
+        h.character.personMeta.id !== place
+      ) {
+        h.remove();
+        h = null;
+      }
+      if (h) {
+        h.home = { lx, ly, lz, pose };
+        Y.guests.push(h);
+      } else (Y.toStage ||= []).push([place, pose, lx, ly, lz, heading, seed]);
+      return h;
+    }
+    try {
+      h = game.npc.spawnPosed({
+        place,
+        pose,
+        pos: { x: w.x, y: w.y, z: w.z },
+        rot: Y.geo.heading + heading,
+        seed,
+      });
     } catch (e) {
       h = null;
     }
@@ -621,6 +769,19 @@ export async function initV2(game) {
       Y.guests.push(h);
     } else (Y.toStage ||= []).push([place, pose, lx, ly, lz, heading, seed]); // people still loading: retried from tick()
     return h;
+  }
+  // the guest list's people load once (lib.js caches them); staged() waits for each
+  const ready = new Set();
+  const asked = new Set();
+  function personReady(id) {
+    if (ready.has(id)) return true;
+    if (!asked.has(id)) {
+      asked.add(id);
+      loadPerson(id)
+        .then(() => ready.add(id))
+        .catch(() => asked.delete(id));
+    }
+    return false;
   }
   function pedAt(lx, ly, lz, heading, outfit, worldPos) {
     const w = worldPos || Y.toW(lx, ly, lz);
@@ -651,40 +812,80 @@ export async function initV2(game) {
     const B = Y.built,
       G = Y.geo;
     let seed = 900;
-    // dancers on the aft deck, the DJ, the bartender
-    const dance = ['dance', 'dance_arms', 'dance_sway'];
+    // The guests are a fixed guest list of the user's people, adults of about 21-45 dressed for a party on a yacht
+    // (lead, Nov 21: the random street pool put a little girl, grannies and a man in camo on deck): cocktail
+    // dresses, linen and open shirts, swimwear in the tub and on the sun pads.
+    // dancers on the aft deck, facing the DJ, a little off each other
+    // the NPC pass's full-body dance loop ('dance_ual', Nov 21) mixed with the older ones, so the floor is not in sync
+    const hasUal = (game.npc?.poses?.() || []).includes('dance_ual');
+    const dance = hasUal
+      ? [
+          'dance_ual',
+          'dance',
+          'dance_sway',
+          'dance_ual',
+          'dance_arms',
+          'dance_sway',
+        ]
+      : ['dance', 'dance_arms', 'dance_sway'];
     [
-      [-0.5, -7.6],
-      [0.5, -8.1],
-      [-0.2, -9.0],
-      [0.7, -6.9],
-      [-0.9, -8.6],
-      [0.1, -5.6],
-    ].forEach(([x, z], i) =>
-      staged('nightlife', dance[i % 3], x, MD, z, Math.random() * 6.28, seed++),
+      ['p31', -0.5, -7.6, 0.3],
+      ['p36', 0.5, -8.1, -0.4],
+      ['p134', -0.2, -9.0, 0.1],
+      ['p35', 0.7, -6.9, -0.7],
+      ['p29', -0.6, -8.5, 0.6],
+      ['p94', 0.1, -5.6, 2.9],
+    ].forEach(([who, x, z, h], i) =>
+      staged(who, dance[i % dance.length], x, MD, z, h, seed++),
     );
-    staged('nightlife', 'dance_arms', 0, MD, -3.45, Math.PI, seed++);
-    const bs = B.spots.find((s) => s.type === 'bar' && s.tags.includes('bartender'));
-    if (bs) Y.barman = staged('bartender', 'bartend', bs.x, bs.y, bs.z, bs.heading, seed++);
-    // at the bar (standing drinkers), on the sofa, in the hot tub, on the sun pads, a couple at the bow
+    // the DJ at the decks, working them
+    staged(GUESTS.dj, 'bartend', 0, MD, -3.45, Math.PI, seed++);
+    const bs = B.spots.find(
+      (s) => s.type === 'bar' && s.tags.includes('bartender'),
+    );
+    // (through the guest list: asked for by id before his model had loaded, the bartender came out as whoever
+    // the stand-in pool gave, a little girl behind the bar in one playtest)
+    if (bs)
+      Y.barman = staged(
+        GUESTS.bartender,
+        'bartend',
+        bs.x,
+        bs.y,
+        bs.z,
+        bs.heading,
+        seed++,
+      );
+    // at the bar with a drink, on the sofa, in the hot tub, on the sun pads, a couple up on the flybridge
     [
-      [-0.4, -5.3, -Math.PI / 2],
-      [-0.35, -6.7, -Math.PI / 2],
-    ].forEach(([x, z, h]) => staged('nightlife', 'drink', x, MD, z, h, seed++));
+      ['p21', -0.4, -5.3, -Math.PI / 2],
+      ['p48', -0.35, -6.7, -Math.PI / 2],
+    ].forEach(([who, x, z, h]) => staged(who, 'drink', x, MD, z, h, seed++));
+    // (p56 is not in the people library any more: the guest list waited on him for good, and so did the joining
+    // scene, a long pause after the bribe)
+    const seatWho = ['p11', 'p05'];
     B.spots
       .filter((s) => s.type === 'seat')
       .slice(0, 2)
-      .forEach((s) => staged('nightlife', 'sit', s.x, s.y, s.z, s.heading, seed++));
+      .forEach((s, i) =>
+        staged(seatWho[i], 'sit', s.x, s.y, s.z, s.heading, seed++),
+      );
+    const tubWho = ['p96', 'p102', 'p100'];
     B.spots
       .filter((s) => s.type === 'tub')
       .slice(0, 3)
-      .forEach((s) => staged('beach', 'sit', s.x, s.y + 0.15, s.z, s.heading, seed++));
+      .forEach((s, i) =>
+        staged(tubWho[i], 'sit', s.x, s.y + 0.15, s.z, s.heading, seed++),
+      );
+    const padWho = ['p98', 'p99', 'p66'];
     B.spots
       .filter((s) => s.type === 'lounge')
       .slice(0, 3)
-      .forEach((s) => staged('beach', 'lie', s.x, s.y, s.z, s.heading, seed++));
-    staged('nightlife', 'talk_g', 0.6, FLY, -2.6, 2.4, seed++);
-    staged('nightlife', 'drink', -0.5, FLY, -2.3, -0.8, seed++);
+      .forEach((s, i) =>
+        staged(padWho[i], 'lie', s.x, s.y, s.z, s.heading, seed++),
+      );
+    // the flybridge pair stands at its aft rail beside the hot tub (port side), so the pier shot sees them whole
+    staged('p132', 'drink', 0.9, FLY, -6.5, Math.PI + 0.6, seed++);
+    staged('p91', 'talk_g', 1.75, FLY, -6.1, Math.PI - 0.9, seed++);
     // security: the bouncer at the gangway foot (faces the shore), one on deck by the stern steps
     const bf = {
       x: Y.gangFoot.x - G.out.x * 0.7 + G.side.x * 0.85,
@@ -702,7 +903,14 @@ export async function initV2(game) {
           new THREE.Vector3(bf.x, PIER_Y, bf.z),
         );
       if (!Y.peds.guard)
-        Y.peds.guard = pedAt(-1.3, MD, -9.3, G.heading + Math.PI * 0.8, 'security');
+        // (x -0.9: inboard of the starboard step well in the aft deck, partyYacht.def.js stepWell)
+        Y.peds.guard = pedAt(
+          -0.9,
+          MD,
+          -9.3,
+          G.heading + Math.PI * 0.8,
+          'security',
+        );
     };
     Y.secSpawn();
   }
@@ -733,7 +941,14 @@ export async function initV2(game) {
     if (!Y.built || !Y.toL) return false;
     const l = Y.toL(P());
     const b = Y.deckBox;
-    return l.x > b.x0 && l.x < b.x1 && l.z > b.z0 && l.z < b.z1 && l.y > 0.2 && l.y < FLY + 3;
+    return (
+      l.x > b.x0 &&
+      l.x < b.x1 &&
+      l.z > b.z0 &&
+      l.z < b.z1 &&
+      l.y > 0.2 &&
+      l.y < FLY + 3
+    );
   }
   function looks() {
     let s = 0,
@@ -786,18 +1001,108 @@ export async function initV2(game) {
       staff: "Kitchen's through the saloon. Move it.",
     };
     say(game, BOUNCER, lines[how] || 'Go ahead.', 2600, '#c9a14a');
-    notify(
-      game,
-      "You're in. Free drinks at the bar. Don't get caught doing anything stupid.",
-      4200,
-    );
     game.emit?.('activity:start', { id: 'yachtParty', how });
+    // the first time through the rope (user, Nov 21: a big moment): up the gangway into the party, filmed
+    joinMoment().finally(() =>
+      notify(
+        game,
+        "You're in. Free drinks at the bar. Don't get caught doing anything stupid.",
+        4200,
+      ),
+    );
+  }
+
+  // Up the gangway into the party (about 10 s, skippable, once per save): low on the pier under the stern and its
+  // lights, over his shoulder as he steps onto the aft deck among the dancers, then a crane up and away over the
+  // deck and the bay. Scored with the Frigga track. He ends on the aft deck, in the party.
+  async function joinMoment() {
+    if (!Y.toW || game.story?.active?.inCutscene) return;
+    // the guest list on deck first (people still loading are staged from tick()): at most a few seconds, while the
+    // bouncer waves him through
+    for (let i = 0; i < 8 && Y.toStage?.length; i++)
+      await new Promise((r) => setTimeout(r, 500));
+    const sw = Y.built?.meta?.swim || {};
+    const zAft = sw.zAft ?? -11;
+    const pierY = PIER_Y - SEA;
+    const W = (x, y, z) => {
+      const v = Y.toW(x, y, z);
+      return [v.x, v.y, v.z];
+    };
+    // on the aft deck itself, behind the dancers and clear of the port sofa and its table (zAft + 1.4 was still the
+    // swim platform behind the transom; x 1.7 stood him on the sofa)
+    const deck = Y.toW(0.55, MD, -9.8);
+    const party = W(0, MD + 1.3, -7.2);
+    // the party gets going at sunset: arriving in the day, the scene opens at dusk, the afterglow over the bay and
+    // the deck lights on (the wait at the rope passes under the fade-in; 18.4 put the low sun straight into the pier
+    // shot)
+    const hour = (((game.timeOfDay ?? 14) % 24) + 24) % 24;
+    const toDusk = hour > 7 && hour < 17.6 && !game.story?.active;
+    Y.filming = true;
+    await playMoment(
+      game,
+      {
+        id: 'moment.yachtJoin',
+        // under the scene's black, before its first frame
+        setup: () => {
+          if (toDusk) game.timeOfDay = 19.05;
+        },
+        player: {
+          at: { x: deck.x, y: deck.y, z: deck.z, heading: Y.yacht.heading },
+        },
+        shots: [
+          {
+            // farther down the pier and a little higher, on the side away from the bouncer: the whole stern, the
+            // aft deck and the flybridge rail in frame (from 7.5 m and knee height the top of the frame cut the
+            // flybridge guests at the waist)
+            dur: 2.55,
+            mm: 26,
+            from: {
+              pos: W(-2.2, pierY + 1.1, zAft - 11),
+              look: W(0, FLY + 0.5, -6),
+            },
+            to: {
+              pos: W(-1.6, pierY + 1.15, zAft - 9),
+              look: W(0, FLY + 0.3, -6),
+            },
+            aperture: 0.8,
+            ease: 'inOut',
+          },
+          {
+            dur: 3.6,
+            mm: 40,
+            from: { pos: W(1.55, MD + 1.75, zAft - 0.4), look: party },
+            to: { pos: W(1.35, MD + 1.72, zAft + 0.2), look: party },
+            focus: party,
+            aperture: 1.8,
+            handheld: 0.5,
+          },
+          {
+            dur: 4.0,
+            mm: 28,
+            cut: 'dissolve',
+            from: { pos: W(5.5, MD + 4.5, -13), look: W(0, MD + 0.8, -6) },
+            to: { pos: W(6.5, MD + 8, -17), look: W(0, MD + 0.6, -4) },
+            aperture: 0.5,
+            ease: 'inOut',
+          },
+        ],
+      },
+      // the score starts Frigga's cut with the scene (it matches the id): the drop lands on the reveal cut
+      { once: 'moment.yachtJoin' },
+    );
+    Y.filming = false;
   }
   function talkToBouncer() {
     const panel = getPanelSafe(game);
     if (!panel) return;
     if (Y.status === 'banned') {
-      say(game, BOUNCER, 'You again? Beat it before I throw you in myself.', 2600, '#c9a14a');
+      say(
+        game,
+        BOUNCER,
+        'You again? Beat it before I throw you in myself.',
+        2600,
+        '#c9a14a',
+      );
       return;
     }
     if (Y.refusedT > 0) {
@@ -835,7 +1140,11 @@ export async function initV2(game) {
         else {
           Y.refusedT = 45;
           say(game, BOUNCER, "Funny, you're not. Get lost.", 2600, '#c9a14a');
-          notify(game, 'Refused. Dress the part, pay him, or find another way aboard.', 4200);
+          notify(
+            game,
+            'Refused. Dress the part, pay him, or find another way aboard.',
+            4200,
+          );
         }
       },
     });
@@ -853,7 +1162,14 @@ export async function initV2(game) {
           })
         )
           admit('bribe');
-        else say(game, BOUNCER, "Cash only, and you don't have enough of it.", 2400, '#c9a14a');
+        else
+          say(
+            game,
+            BOUNCER,
+            "Cash only, and you don't have enough of it.",
+            2400,
+            '#c9a14a',
+          );
       },
     });
     if (dz)
@@ -874,6 +1190,7 @@ export async function initV2(game) {
   function spot(why) {
     if (Y.spotted || Y.status === 'outside') return;
     Y.spotted = true;
+    Y.spottedT = 0;
     Y.suspicion = 1;
     say(
       game,
@@ -907,11 +1224,22 @@ export async function initV2(game) {
     say(game, SECURITY, 'You. Off the boat. Now.', 2400, '#c9a14a');
     game.emit?.('activity:yachtSpotted', { why });
   }
+  function getCinemaSafe() {
+    try {
+      return getCinema(game);
+    } catch (e) {
+      return null;
+    }
+  }
   function throwOut() {
     const G = Y.geo;
     if (!G) return;
     const w = { x: Y.yacht.x + G.side.x * 6, z: Y.yacht.z + G.side.z * 6 };
+    // a cut through black into the water (the bare teleport popped him from the deck into the bay mid-frame)
+    const cin = getCinemaSafe();
+    cin?.black(true, 0);
     game.teleport(w.x, SEA - 0.4, w.z, G.heading);
+    setTimeout(() => cin?.black(false, 700), 150);
     sfx(game, 'splash', w, 1);
     notify(
       game,
@@ -925,7 +1253,20 @@ export async function initV2(game) {
     Y.suspicion = 0;
     setGate(true);
     resetGuard();
+    calmGuests();
     game.emit?.('activity:end', { id: 'yachtParty', outcome: 'thrownOut' });
+  }
+  // the guests who cowered or filmed the scene go back to dancing / drinking once it is over (they stayed cowering for
+  // good, so the party looked frozen on the next visit)
+  function calmGuests() {
+    for (const h of Y.guests) {
+      if (h === Y.barman || !h.home?.pose) continue;
+      try {
+        h.setPose(h.home.pose);
+      } catch (e) {
+        /* a guest being swapped for the real person */
+      }
+    }
   }
   function resetGuard() {
     const g = Y.peds.guard;
@@ -937,7 +1278,10 @@ export async function initV2(game) {
     g.pos.set(g.home.x, g.home.y, g.home.z);
     g.heading = g.home.heading;
     try {
-      g.body?.setTranslation({ x: g.home.x, y: g.home.y + 0.9, z: g.home.z }, true);
+      g.body?.setTranslation(
+        { x: g.home.x, y: g.home.y + 0.9, z: g.home.z },
+        true,
+      );
       g.teleported = true;
     } catch (e) {
       /* */
@@ -971,21 +1315,38 @@ export async function initV2(game) {
   // ---------------------------------------------------------------- per frame
   function tick(dt, s, d) {
     if (!Y.built) return;
+    // the showcase's yacht run (src/story/showcase.js) starts at 22:00 with the clock running: a few minutes of
+    // filming took the party into daylight (string lights and beams off). Hold the night for that run.
+    // (src/systems/time.js owns the clock: paused holds the hour)
+    if (
+      game.showcase?.on &&
+      game.showcase.key === 'yacht' &&
+      game.time &&
+      !Y.clockHeld
+    ) {
+      Y.clockHeld = true;
+      game.time.paused = true;
+    }
     if (Y.refusedT > 0) Y.refusedT -= dt;
-    if (Y.bannedT > 0 && (Y.bannedT -= dt) <= 0 && Y.status === 'banned') Y.status = 'outside';
+    if (Y.bannedT > 0 && (Y.bannedT -= dt) <= 0 && Y.status === 'banned')
+      Y.status = 'outside';
     lightsTick(dt);
     musicTick();
     for (const k of ['bouncer', 'guard'])
-      if (Y.peds[k] && !stillOurs(Y.peds[k]) && !Y.peds[k].dead && !Y.fight) Y.peds[k] = null;
+      if (Y.peds[k] && !stillOurs(Y.peds[k]) && !Y.peds[k].dead && !Y.fight)
+        Y.peds[k] = null;
     if (Y.toStage?.length && (Y.stageT = (Y.stageT || 0) - dt) <= 0) {
       Y.stageT = 1.5;
       const q = Y.toStage.splice(0, 4);
       for (const a of q) {
         const h = staged(...a);
-        if (h && a[1] === 'bartend') Y.barman = h;
+        if (h && a[0] === GUESTS.bartender) Y.barman = h;
       }
     }
-    if ((!Y.peds.bouncer || !Y.peds.guard) && (Y.secT = (Y.secT || 0) - dt) <= 0) {
+    if (
+      (!Y.peds.bouncer || !Y.peds.guard) &&
+      (Y.secT = (Y.secT || 0) - dt) <= 0
+    ) {
       Y.secT = 2;
       Y.secSpawn?.();
     }
@@ -1005,17 +1366,28 @@ export async function initV2(game) {
         (!h.saidT || now - h.saidT > 25) &&
         Y.status !== 'outside' &&
         !Y.spotted &&
+        !Y.filming &&
         h !== Y.barman &&
         h.home.pose !== 'lie'
       ) {
         h.saidT = now;
         if (Math.random() < 0.5)
-          say(game, GUEST, GUEST_LINES[(Math.random() * GUEST_LINES.length) | 0], 2600, '#ff5fa8');
+          say(
+            game,
+            GUEST,
+            GUEST_LINES[(Math.random() * GUEST_LINES.length) | 0],
+            2600,
+            '#ff5fa8',
+          );
       }
     const onBoard = isOnBoard();
     if (onBoard && Y.status === 'outside') {
       Y.status = 'sneak';
-      notify(game, 'You slipped aboard. Stay away from security, and blend in.', 4200);
+      notify(
+        game,
+        'You slipped aboard. Stay away from security, and blend in.',
+        4200,
+      );
       game.emit?.('activity:start', { id: 'yachtParty', how: 'sneak' });
     }
     if (Y.status === 'banned' && onBoard && !Y.spotted) spot('banned');
@@ -1028,7 +1400,11 @@ export async function initV2(game) {
     }
     // security fight: once you hit one of them, both come at you
     const sec = [Y.peds.bouncer, Y.peds.guard].filter((p) => p && !pedOut(p));
-    if (!Y.fight && sec.some((p) => (p.health ?? 140) < 135 || p.state === 'down')) startFight();
+    if (
+      !Y.fight &&
+      sec.some((p) => (p.health ?? 140) < 135 || p.state === 'down')
+    )
+      startFight();
     if (Y.fight) {
       for (const p of sec) keepFighting(p);
       if (!sec.length || d > 150) {
@@ -1037,6 +1413,7 @@ export async function initV2(game) {
         Y.status = 'banned';
         Y.bannedT = 300;
         setGate(true);
+        calmGuests();
       }
     }
     // spotted: the guard walks you down; within reach he throws you overboard
@@ -1045,19 +1422,30 @@ export async function initV2(game) {
       g.state = 'fight';
       g.stateT = 10;
       g.hitCd = 99;
-      if (Math.hypot(g.pos.x - P().x, g.pos.z - P().z) < 1.5) throwOut();
-      else if (!onBoard && Math.hypot(P().x - Y.yacht.x, P().z - Y.yacht.z) > 25) {
+      Y.spottedT = (Y.spottedT || 0) + dt;
+      const dg = Math.hypot(g.pos.x - P().x, g.pos.z - P().z);
+      // within reach he grabs you; a guard held up by the dancers a step away (playtest: stuck at 2.5 m for 15 s,
+      // nothing happened) still gets there, and so does one that cannot find a way across the deck at all
+      const blocked = dg < 3 && Y.spottedT > 2.5;
+      const tooLong = onBoard && Y.spottedT > 10;
+      if (dg < 1.5 || blocked || tooLong) throwOut();
+      else if (
+        !onBoard &&
+        Math.hypot(P().x - Y.yacht.x, P().z - Y.yacht.z) > 25
+      ) {
         Y.spotted = false;
         Y.status = 'banned';
         Y.bannedT = 240;
         resetGuard();
+        calmGuests();
         notify(game, 'You got off the boat before security caught you.', 3000);
       }
     }
     // suspicion while sneaking (the guard's eyes, guests who notice a wet stranger)
     if (Y.status === 'sneak' && onBoard && !Y.spotted) {
       const g = Y.peds.guard;
-      if (g && !pedOut(g)) {
+      if (Y.graceT > 0) Y.graceT -= dt;
+      if (g && !pedOut(g) && !(Y.graceT > 0)) {
         const dx = P().x - g.pos.x,
           dz = P().z - g.pos.z,
           dg = Math.hypot(dx, dz);
@@ -1068,7 +1456,8 @@ export async function initV2(game) {
         g.heading += Math.sin(now * 0.4) * dt * 0.4;
         if (g.root) g.root.rotation.y = g.heading; // he looks around
       }
-      for (const h of Y.guests) if (h.root.position.distanceTo(P()) < 1.8) Y.suspicion += dt * 0.05;
+      for (const h of Y.guests)
+        if (h.root.position.distanceTo(P()) < 1.8) Y.suspicion += dt * 0.05;
       Y.suspicion = Math.max(0, Y.suspicion - dt * 0.03);
       if (Y.suspicion >= 1) spot('sneak');
     }
@@ -1102,19 +1491,33 @@ export async function initV2(game) {
         help(game, 'yacht', null);
         return;
       }
-      help(game, 'yacht', 'Press <b>E</b> to talk to the bouncer');
+      help(game, 'yacht', 'Press <b>E</b> to talk to the bouncer', {
+        x: b.pos.x,
+        y: (b.pos.y ?? 0) + 1.5,
+        z: b.pos.z,
+      });
       if (game.input.pressed('KeyE')) talkToBouncer();
       return;
     }
     // climb aboard from the water / a boat at the stern ladder
     if (nearLadder()) {
-      help(game, 'yacht', 'Press <b>E</b> to climb aboard');
+      // on the stern ladder
+      help(
+        game,
+        'yacht',
+        'Press <b>E</b> to climb aboard',
+        Y.toW(0, 0.2, Y.built.meta.swim?.pos?.[2] ?? -10.4),
+      );
       if (game.input.pressed('KeyE')) {
         if (game.player.state?.inVehicle) game.exitVehicle?.();
         const top = Y.toW(0, 0.5, Y.built.meta.swim?.pos?.[2] ?? -10.4);
         setTimeout(() => {
           game.teleport(top.x, top.y + 0.05, top.z, Y.geo.heading);
           sfx(game, 'splash', top, 0.5);
+          // the ladder tops out two meters from the deck guard, and the way up to the deck is the starboard steps
+          // right past him: time to get up them and in among the dancers before he can notice (playtest: spotted
+          // and thrown back in within two seconds of climbing up, before the player could act)
+          Y.graceT = 5;
         }, 120);
       }
       return;
@@ -1125,25 +1528,42 @@ export async function initV2(game) {
     }
     // the bar: a free drink
     if (Y.barman && Y.barman.root.position.distanceTo(P()) < 2.4) {
-      help(game, 'yacht', 'Press <b>E</b> for a drink');
+      const bp = Y.barman.root.position;
+      help(game, 'yacht', 'Press <b>E</b> for a drink', {
+        x: bp.x,
+        y: bp.y + 1.5,
+        z: bp.z,
+      });
       if (game.input.pressed('KeyE')) {
-        say(game, BARMAN, DRINKS[Math.min(Y.drinks, DRINKS.length - 1)], 2600, '#7dffb0');
+        say(
+          game,
+          BARMAN,
+          DRINKS[Math.min(Y.drinks, DRINKS.length - 1)],
+          2600,
+          '#7dffb0',
+        );
         Y.drinks++;
         sfx(game, 'glass', P(), 0.3);
-        if (Y.drinks === 4) notify(game, "You've had a few. Maybe slow down.", 3000);
+        if (Y.drinks === 4)
+          notify(game, "You've had a few. Maybe slow down.", 3000);
         game.stats?.add?.('partyDrinks', 1);
       }
       return;
     }
     // pickpocket: right behind a standing guest
     for (const h of Y.guests) {
-      if (Y.picked.has(h) || h === Y.barman || /lie|sit/.test(h.home.pose)) continue;
+      if (Y.picked.has(h) || h === Y.barman || /lie|sit/.test(h.home.pose))
+        continue;
       const p = h.root.position;
       if (p.distanceTo(P()) > 1.2) continue;
       let behind = Math.atan2(P().x - p.x, P().z - p.z) - h.root.rotation.y;
       behind = Math.abs(Math.atan2(Math.sin(behind), Math.cos(behind)));
       if (behind < 1.6) continue;
-      help(game, 'yacht', 'Press <b>E</b> to pickpocket');
+      help(game, 'yacht', 'Press <b>E</b> to pickpocket', {
+        x: p.x,
+        y: p.y + 1.1,
+        z: p.z,
+      }); // at the guest's back pocket
       if (game.input.pressed('KeyE')) {
         Y.picked.add(h);
         const risk = Y.status === 'sneak' ? 0.45 : 0.3;
@@ -1163,11 +1583,25 @@ export async function initV2(game) {
   function nearLadder() {
     if (!Y.ladder) return false;
     const p = P();
-    const sw = game.player.state?.swimming || game.player.state?.inWater || p.y < SEA + 0.4;
-    return sw && Math.hypot(p.x - Y.ladder.x, p.z - Y.ladder.z) < 3.2 && !Y.spotted;
+    const sw =
+      game.player.state?.swimming ||
+      game.player.state?.inWater ||
+      p.y < SEA + 0.4;
+    return (
+      sw && Math.hypot(p.x - Y.ladder.x, p.z - Y.ladder.z) < 3.2 && !Y.spotted
+    );
   }
 
-  Y.site = H.site({ id: 'yachtParty', x: def.x, z: def.z, on: 420, off: 520, build, drop, tick });
+  Y.site = H.site({
+    id: 'yachtParty',
+    x: def.x,
+    z: def.z,
+    on: 420,
+    off: 520,
+    build,
+    drop,
+    tick,
+  });
   H.api('yachtParty', {
     get status() {
       return Y.status;

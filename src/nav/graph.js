@@ -43,7 +43,12 @@ export const KIND_INFO = [
   /* unclassified   */ { rank: 5, mph: 25, flow: 0.78, label: 'the street' },
   /* residential    */ { rank: 6, mph: 25, flow: 0.74, label: 'the street' },
   /* living_street  */ { rank: 7, mph: 15, flow: 0.62, label: 'the lane' },
-  /* service        */ { rank: 8, mph: 15, flow: 0.58, label: 'the service road' },
+  /* service        */ {
+    rank: 8,
+    mph: 15,
+    flow: 0.58,
+    label: 'the service road',
+  },
   /* alley          */ { rank: 9, mph: 10, flow: 0.55, label: 'the alley' },
   /* track          */ { rank: 9, mph: 15, flow: 0.5, label: 'the dirt road' },
   /* motorway_link  */ { rank: 1, mph: 40, flow: 0.96, label: 'the ramp' },
@@ -152,7 +157,8 @@ export function buildNavGraph(src, opts = {}) {
     nz[i] = n.z;
     ny[i] = n.y || 0;
     const c = n.control || n.ctl;
-    if (n.signal || c === 'signal' || c === 'traffic_signals') nFlags[i] |= NF.SIGNAL;
+    if (n.signal || c === 'signal' || c === 'traffic_signals')
+      nFlags[i] |= NF.SIGNAL;
     if (c === 'all_way_stop' || n.allWayStop) nFlags[i] |= NF.ALLWAY;
   }
   const strings = [],
@@ -259,7 +265,11 @@ export function buildNavGraph(src, opts = {}) {
     if (e.movable) fl |= AF.MOVABLE;
     if (kind >= K.motorway_link && kind <= K.tertiary_link) fl |= AF.LINK;
     if (kind === K.motorway) fl |= AF.MOTORWAY;
-    if (e.roundabout || e.junction === 'roundabout' || e.junction === 'circular')
+    if (
+      e.roundabout ||
+      e.junction === 'roundabout' ||
+      e.junction === 'circular'
+    )
       fl |= AF.ROUNDABOUT;
     if (
       e.access === 'private' ||
@@ -272,14 +282,24 @@ export function buildNavGraph(src, opts = {}) {
     eFlags[k] = fl;
     eName[k] = intern(e.name);
     eRef[k] = intern(e.ref);
-    eDestF[k] = intern(firstDefined(e.destination, e.dest, e.toward, e.destinationFwd));
+    eDestF[k] = intern(
+      firstDefined(e.destination, e.dest, e.toward, e.destinationFwd),
+    );
     eDestB[k] = intern(firstDefined(e.destinationBack, e.destBack));
-    eExit[k] = intern(firstDefined(e.exit, e.exitRef, e.junctionRef, e.junction_ref));
+    eExit[k] = intern(
+      firstDefined(e.exit, e.exitRef, e.junctionRef, e.junction_ref),
+    );
     const tl = e.turnLanes;
-    eTurnF[k] = intern(firstDefined(e.turnLanesFwd, Array.isArray(tl) ? tl.join('|') : tl));
+    eTurnF[k] = intern(
+      firstDefined(e.turnLanesFwd, Array.isArray(tl) ? tl.join('|') : tl),
+    );
     eTurnB[k] = intern(e.turnLanesBack);
     const lim =
-      e.speedKmh > 0 ? e.speedKmh * KMH : e.maxspeed > 0 ? e.maxspeed * KMH : info.mph * MPH;
+      e.speedKmh > 0
+        ? e.speedKmh * KMH
+        : e.maxspeed > 0
+          ? e.maxspeed * KMH
+          : info.mph * MPH;
     eLimit[k] = lim;
   }
   ePtsOff[nE] = off;
@@ -304,7 +324,9 @@ export function buildNavGraph(src, opts = {}) {
             tz = pts[2 * i + 5] - pts[2 * i + 3],
             tl = Math.hypot(tx, tz);
           if (sl > 0.5 && tl > 0.5) {
-            const ang = Math.abs(Math.atan2(sx * tz - sz * tx, sx * tx + sz * tz));
+            const ang = Math.abs(
+              Math.atan2(sx * tz - sz * tx, sx * tx + sz * tz),
+            );
             if (ang > 0.06) {
               const R = ((sl + tl) * 0.5) / ang;
               cap = Math.min(v, Math.max(4, Math.sqrt(3.0 * R)));
@@ -486,7 +508,8 @@ export function buildNavGraph(src, opts = {}) {
       i1 = Math.min(gx - 1, Math.floor((Math.max(x0, x1) - minX) / CELL));
     const j0 = Math.max(0, Math.floor((Math.min(z0, z1) - minZ) / CELL)),
       j1 = Math.min(gz - 1, Math.floor((Math.max(z0, z1) - minZ) / CELL));
-    for (let j = j0; j <= j1; j++) for (let ii = i0; ii <= i1; ii++) cb(j * gx + ii);
+    for (let j = j0; j <= j1; j++)
+      for (let ii = i0; ii <= i1; ii++) cb(j * gx + ii);
   };
   for (let k = 0; k < nE; k++)
     for (let i = ePtsOff[k]; i < ePtsOff[k + 1] - 1; i++)
@@ -506,7 +529,9 @@ export function buildNavGraph(src, opts = {}) {
   // node grid (for signals)
   const nodeCell = new Map();
   for (let i = 0; i < nN; i++) {
-    const c = Math.floor((nz[i] - minZ) / CELL) * gx + Math.floor((nx[i] - minX) / CELL);
+    const c =
+      Math.floor((nz[i] - minZ) / CELL) * gx +
+      Math.floor((nx[i] - minX) / CELL);
     let arr = nodeCell.get(c);
     if (!arr) nodeCell.set(c, (arr = []));
     arr.push(i);
@@ -589,7 +614,17 @@ export function buildNavGraph(src, opts = {}) {
     aZone,
     aDistrict,
     aStop,
-    grid: { minX, minZ, maxX, maxZ, cell: CELL, nx: gx, nz: gz, start: gStart, items: gItems },
+    grid: {
+      minX,
+      minZ,
+      maxX,
+      maxZ,
+      cell: CELL,
+      nx: gx,
+      nz: gz,
+      start: gStart,
+      items: gItems,
+    },
     tStart: null,
     tTo: null,
     tType: null,
@@ -606,7 +641,10 @@ export function buildNavGraph(src, opts = {}) {
   applyControls(G, opts.signals, opts.stops, nearestNode);
 
   // ---- turn restrictions ----
-  const restrictions = [...(src.restrictions || []), ...(opts.restrictions || [])];
+  const restrictions = [
+    ...(src.restrictions || []),
+    ...(opts.restrictions || []),
+  ];
   const noMap = new Map(),
     onlyMap = new Map(); // key fromEdge*nN+via -> Set(toEdge)
   const viaBans = new Map();
@@ -636,7 +674,11 @@ export function buildNavGraph(src, opts = {}) {
     const via = nodeIdx.get(viaRaw);
     if (via === undefined) continue;
     const key = from * nN + via,
-      map = type.startsWith('only') ? onlyMap : type.startsWith('no') ? noMap : null;
+      map = type.startsWith('only')
+        ? onlyMap
+        : type.startsWith('no')
+          ? noMap
+          : null;
     if (!map) continue;
     let s = map.get(key);
     if (!s) map.set(key, (s = new Set()));
@@ -724,7 +766,8 @@ export function buildNavGraph(src, opts = {}) {
         n = 0;
       const ring = [];
       for (const k of found)
-        for (let i = ePtsOff[k]; i < ePtsOff[k + 1] - 1; i++) ring.push(pts[2 * i], pts[2 * i + 1]);
+        for (let i = ePtsOff[k]; i < ePtsOff[k + 1] - 1; i++)
+          ring.push(pts[2 * i], pts[2 * i + 1]);
       for (let i = 0; i < ring.length; i += 2) {
         const j = (i + 2) % ring.length;
         area += ring[i] * ring[j + 1] - ring[j] * ring[i + 1];
@@ -748,7 +791,8 @@ export function buildNavGraph(src, opts = {}) {
       let arms = 0;
       for (const k of found) {
         let d = 0;
-        for (let q = 0; q < nE && d < 3; q++) if (eA[q] === eB[k] || eB[q] === eB[k]) d++;
+        for (let q = 0; q < nE && d < 3; q++)
+          if (eA[q] === eB[k] || eB[q] === eB[k]) d++;
         if (d >= 3) arms++;
       }
       if (arms < 3) return;
@@ -766,7 +810,8 @@ export function buildNavGraph(src, opts = {}) {
   }
 }
 
-const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+const now = () =>
+  typeof performance !== 'undefined' ? performance.now() : Date.now();
 const countFlag = (arr, f) => {
   let n = 0;
   for (let i = 0; i < arr.length; i++) if (arr[i] & f) n++;
@@ -858,7 +903,11 @@ export function setControls(G, signals, stops) {
     return best;
   };
   applyControls(G, signals, stops, nearestNode);
-  buildTransitions(G, G._restr?.noMap || new Map(), G._restr?.onlyMap || new Map());
+  buildTransitions(
+    G,
+    G._restr?.noMap || new Map(),
+    G._restr?.onlyMap || new Map(),
+  );
   G.stats.signals = countFlag(G.nFlags, NF.SIGNAL);
   G.stats.transitions = G.tTo.length;
   return G;
@@ -941,7 +990,8 @@ function buildTransitions(G, noMap, onlyMap) {
         eb = aEdge[b],
         ang = Math.abs(candAng[i]);
       const same =
-        (eName[ea] >= 0 && eName[ea] === eName[eb]) || (eRef[ea] >= 0 && eRef[ea] === eRef[eb]);
+        (eName[ea] >= 0 && eName[ea] === eName[eb]) ||
+        (eRef[ea] >= 0 && eRef[ea] === eRef[eb]);
       if (same && ang < 0.9 && ang < contAbs) {
         cont = i;
         contAbs = ang;
@@ -1015,7 +1065,11 @@ function buildTransitions(G, noMap, onlyMap) {
         toL.push(uturn);
         typeL.push(TG.UTURN | T_RAMP);
       } // dead end: turn around
-      else if (!banned && !(fa & (AF.MOTORWAY | AF.LINK | AF.ROUNDABOUT | AF.TUNNEL)) && deg >= 3) {
+      else if (
+        !banned &&
+        !(fa & (AF.MOTORWAY | AF.LINK | AF.ROUNDABOUT | AF.TUNNEL)) &&
+        deg >= 3
+      ) {
         toL.push(uturn);
         typeL.push(TG.UTURN | (ctl << 3));
       }
@@ -1089,7 +1143,12 @@ function computeMasks(G) {
     bestN = -1,
     hub = -1;
   const seeds = [];
-  for (let a = 0; a < nA && seeds.length < 400; a += Math.max(1, (nA / 400) | 0)) seeds.push(a);
+  for (
+    let a = 0;
+    a < nA && seeds.length < 400;
+    a += Math.max(1, (nA / 400) | 0)
+  )
+    seeds.push(a);
   seeds.sort((p, q) => KIND_INFO[aKind[p]].rank - KIND_INFO[aKind[q]].rank);
   for (let s = 0; s < Math.min(8, seeds.length); s++) {
     const start = aFrom[seeds[s]],
@@ -1121,7 +1180,8 @@ function computeMasks(G) {
       }
     }
   const nMain = new Uint8Array(nN);
-  if (bestF) for (let i = 0; i < nN; i++) nMain[i] = bestF[i] && bestB[i] ? 1 : 0;
+  if (bestF)
+    for (let i = 0; i < nN; i++) nMain[i] = bestF[i] && bestB[i] ? 1 : 0;
   G.eMask = eMask;
   G.hub = hub;
   G.mainNodes = bestN;
@@ -1166,13 +1226,20 @@ const SNAP_MOTORWAY_BIAS = 18; // m: a destination click next to a freeway prefe
  * returns { edge, s, t, x, z, dist, seg, u, y } or null
  */
 export function snap(G, x, z, opts = {}, out = {}) {
-  const { grid, pts, cum, ptEdge, ptsY, eMask, eFlags, eKind, eLen, ePtsOff } = G;
+  const { grid, pts, cum, ptEdge, ptsY, eMask, eFlags, eKind, eLen, ePtsOff } =
+    G;
   const maxDist = opts.maxDist ?? 400,
     need = opts.need ?? 0,
     y = opts.y,
     hasY = y !== undefined && y !== null && ptsY;
-  const hx = opts.heading !== undefined && opts.heading !== null ? Math.sin(opts.heading) : 0,
-    hz = opts.heading !== undefined && opts.heading !== null ? Math.cos(opts.heading) : 0;
+  const hx =
+      opts.heading !== undefined && opts.heading !== null
+        ? Math.sin(opts.heading)
+        : 0,
+    hz =
+      opts.heading !== undefined && opts.heading !== null
+        ? Math.cos(opts.heading)
+        : 0;
   const useH = hx !== 0 || hz !== 0;
   const ci = Math.floor((x - grid.minX) / grid.cell),
     cj = Math.floor((z - grid.minZ) / grid.cell);
@@ -1203,15 +1270,18 @@ export function snap(G, x, z, opts = {}, out = {}) {
           u = u < 0 ? 0 : u > 1 ? 1 : u;
           const d = Math.hypot(x - ax - dx * u, z - az - dz * u);
           let score = d;
-          if (opts.avoidFreeway && eFlags[k] & (AF.MOTORWAY | AF.LINK)) score += SNAP_MOTORWAY_BIAS;
+          if (opts.avoidFreeway && eFlags[k] & (AF.MOTORWAY | AF.LINK))
+            score += SNAP_MOTORWAY_BIAS;
           if (opts.avoidFreeway && eFlags[k] & AF.RESTRICTED) score += 6;
-          if (hasY) score += Math.abs(ptsY[p] + (ptsY[p + 1] - ptsY[p]) * u - y) * 3;
+          if (hasY)
+            score += Math.abs(ptsY[p] + (ptsY[p + 1] - ptsY[p]) * u - y) * 3;
           if (useH && d < 25) {
             // moving vehicle: an edge running along the heading beats a crossing one at a junction
             const l = Math.sqrt(L2) || 1,
               al = Math.abs((dx * hx + dz * hz) / l);
             score += (1 - al) * 6;
-            if (eFlags[k] & AF.ONEWAY && dx * hx + dz * hz < -0.5 * l) score += 5;
+            if (eFlags[k] & AF.ONEWAY && dx * hx + dz * hz < -0.5 * l)
+              score += 5;
           }
           if (score < bScore) {
             bScore = score;
@@ -1236,7 +1306,10 @@ export function snap(G, x, z, opts = {}, out = {}) {
   out.dist = bD;
   out.y = ptsY ? ptsY[best] + (ptsY[best + 1] - ptsY[best]) * bU : 0;
   const l =
-    Math.hypot(pts[2 * best + 2] - pts[2 * best], pts[2 * best + 3] - pts[2 * best + 1]) || 1;
+    Math.hypot(
+      pts[2 * best + 2] - pts[2 * best],
+      pts[2 * best + 3] - pts[2 * best + 1],
+    ) || 1;
   out.dx = (pts[2 * best + 2] - pts[2 * best]) / l;
   out.dz = (pts[2 * best + 3] - pts[2 * best + 1]) / l;
   out.kind = KINDS[eKind[k]];

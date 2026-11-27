@@ -50,10 +50,19 @@ const camJS = (s) => `(() => {
 const rep = { set: SET, when: new Date().toISOString(), shots: {} };
 async function run(q, suffix) {
   await withBrowser(
-    { width: +(o.w || 1920), height: +(o.h || 1080), maxSeconds: +(o.max || 1500) },
+    {
+      width: +(o.w || 1920),
+      height: +(o.h || 1080),
+      maxSeconds: +(o.max || 1500),
+    },
     async (b) => {
-      await b.goto('http://127.0.0.1:' + (o.port || 5200) + '/?mute' + (q || ''));
-      await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+      await b.goto(
+        'http://127.0.0.1:' + (o.port || 5200) + '/?mute' + (q || ''),
+      );
+      await b.waitFor(
+        GAME_READY + " && typeof game.teleport === 'function'",
+        480,
+      );
       if (!(await startGame(b))) console.log('WARN: title did not close');
       await b.eval(
         `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; try { game.weather?.set?.('clear', { instant: true }); } catch (e) {} return 1; })()`,
@@ -74,9 +83,15 @@ async function run(q, suffix) {
         const ms = await b.eval(
           `new Promise((res) => { const ts = []; let last = performance.now(); const t0 = last; const f = () => { const n = performance.now(); ts.push(n - last); last = n; if (n - t0 < 1500) requestAnimationFrame(f); else res(+(ts.reduce((p, c) => p + c, 0) / ts.length).toFixed(1)); }; requestAnimationFrame(f); })`,
         );
-        const file = path.join(DIR, `${SET}_${s.id}${suffix}.${o.fmt || 'png'}`);
+        const file = path.join(
+          DIR,
+          `${SET}_${s.id}${suffix}.${o.fmt || 'png'}`,
+        );
         await b.screenshot(file);
-        rep.shots[s.id + suffix] = { cam: JSON.parse(cam.startsWith('{') ? cam : '{}'), ms };
+        rep.shots[s.id + suffix] = {
+          cam: JSON.parse(cam.startsWith('{') ? cam : '{}'),
+          ms,
+        };
         console.log(s.id + suffix, cam, ms + ' ms');
       }
       rep.errors = [...new Set(b.errors)].slice(0, 30);
@@ -89,4 +104,7 @@ if (o.ab) {
   await run(o.ab, '_B');
 } else await run(o.q || '', '');
 fs.mkdirSync('docs/v2/reports', { recursive: true });
-fs.writeFileSync(`docs/v2/reports/r2roads-shots-${SET}.json`, JSON.stringify(rep, null, 2));
+fs.writeFileSync(
+  `docs/v2/reports/r2roads-shots-${SET}.json`,
+  JSON.stringify(rep, null, 2),
+);

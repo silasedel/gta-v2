@@ -26,8 +26,11 @@ await withBrowser({ width: 1920, height: 1080, maxSeconds: 900 }, async (b) => {
     rep.samples.push(s);
     console.log(JSON.stringify(s));
   }
-  rep.errors = [...new Set(b.errors)].filter((e) => !/favicon/.test(e)).slice(0, 10);
-  if (rep.errors.length) console.log('ERRORS', rep.errors.join('\n').slice(0, 1500));
+  rep.errors = [...new Set(b.errors)]
+    .filter((e) => !/favicon/.test(e))
+    .slice(0, 10);
+  if (rep.errors.length)
+    console.log('ERRORS', rep.errors.join('\n').slice(0, 1500));
 });
 fs.writeFileSync(
   `docs/v2/reports/stage1-stream-${o.set || 'run'}.json`,

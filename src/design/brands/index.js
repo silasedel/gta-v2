@@ -58,7 +58,9 @@ for (const [file, list] of Object.entries(SOURCES)) {
       continue;
     }
     if (byId.has(b.id)) {
-      brandErrors.push(`${file}: duplicate brand id ${b.id} (also in ${byId.get(b.id).file})`);
+      brandErrors.push(
+        `${file}: duplicate brand id ${b.id} (also in ${byId.get(b.id).file})`,
+      );
       continue;
     }
     if (!CATEGORIES[b.category])
@@ -90,7 +92,11 @@ function matches(b, q) {
   if (tier && !tier.includes(b.tier)) return false;
   if (pres && !pres.includes(b.presence)) return false;
   if (tag && !tag.some((t) => b.tags.includes(t))) return false;
-  if (q.district && !(b.districts.includes('*') || b.districts.includes(q.district))) return false;
+  if (
+    q.district &&
+    !(b.districts.includes('*') || b.districts.includes(q.district))
+  )
+    return false;
   if (q.district && b.avoid && b.avoid.includes(q.district)) return false;
   if (q.storefront != null && !!b.storefront !== !!q.storefront) return false;
   if (typeof q.filter === 'function' && !q.filter(b)) return false;
@@ -105,7 +111,8 @@ export function brandsFor(query = {}) {
 // get a boost, so local independents show up at home. opts.exclude = ids already used nearby (no identical neighbors).
 export function pickBrand(seed, query = {}, opts = {}) {
   let list = brandsFor(query);
-  if (!list.length && query.tier) list = brandsFor({ ...query, tier: undefined });
+  if (!list.length && query.tier)
+    list = brandsFor({ ...query, tier: undefined });
   if (!list.length && query.district)
     list = brandsFor({ ...query, district: undefined, tier: undefined });
   if (!list.length) return null;
@@ -116,7 +123,9 @@ export function pickBrand(seed, query = {}, opts = {}) {
   }
   const r = rng(seed);
   const w = list.map(
-    (b) => (b.weight || 1) * (query.district && b.districts.includes(query.district) ? 3 : 1),
+    (b) =>
+      (b.weight || 1) *
+      (query.district && b.districts.includes(query.district) ? 3 : 1),
   );
   let t = r() * w.reduce((a, c) => a + c, 0);
   for (let i = 0; i < list.length; i++) {

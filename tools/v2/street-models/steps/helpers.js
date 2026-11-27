@@ -12,7 +12,11 @@
       gy = game.city.groundHeightAt(ex, ez) || 0;
     game.cameraOverride = (dt, cam) => {
       cam.position.set(ex - d.x * 4, gy + h, ez - d.z * 4);
-      cam.lookAt(ex + d.x * ahead + n[0] * 3, gy + 0.3, ez + d.z * ahead + n[1] * 3);
+      cam.lookAt(
+        ex + d.x * ahead + n[0] * 3,
+        gy + 0.3,
+        ez + d.z * ahead + n[1] * 3,
+      );
       return true;
     };
     return {
@@ -29,7 +33,8 @@
     if (!K) return 'no kit';
     const out = {};
     const byGeo = new Map();
-    for (const n in K.parts) for (const p of K.parts[n]) byGeo.set(p.geometry, n);
+    for (const n in K.parts)
+      for (const p of K.parts[n]) byGeo.set(p.geometry, n);
     game.city.root.traverse((o) => {
       if (!o.isInstancedMesh) return;
       const n = byGeo.get(o.geometry);
@@ -40,7 +45,11 @@
           pz = A[i * 16 + 14];
         if (Math.hypot(px - x, pz - z) < R) {
           (out[n] ||= new Set()).add(
-            px.toFixed(1) + ',' + A[i * 16 + 13].toFixed(2) + ',' + pz.toFixed(1),
+            px.toFixed(1) +
+              ',' +
+              A[i * 16 + 13].toFixed(2) +
+              ',' +
+              pz.toFixed(1),
           );
         }
       }
@@ -66,9 +75,17 @@
     const L = game.lotProps;
     if (!L) return 'no lotProps';
     const list = [...L.owners.entries()]
-      .map(([o, its]) => ({ o, its, mb: its.find((i) => i.name.startsWith('mailbox')) || its[0] }))
+      .map(([o, its]) => ({
+        o,
+        its,
+        mb: its.find((i) => i.name.startsWith('mailbox')) || its[0],
+      }))
       .filter((e) => e.mb)
-      .sort((a, b) => Math.hypot(a.mb.x - x, a.mb.z - z) - Math.hypot(b.mb.x - x, b.mb.z - z));
+      .sort(
+        (a, b) =>
+          Math.hypot(a.mb.x - x, a.mb.z - z) -
+          Math.hypot(b.mb.x - x, b.mb.z - z),
+      );
     const e = list[k];
     if (!e) return 'none';
     const m = e.mb,
@@ -103,9 +120,12 @@
         const tx = Math.floor((x + i) / 200) * 200 + 100,
           tz = Math.floor((z + j) / 200) * 200 + 100;
         for (const p of game.city.colliderSourceAt(tx, tz, 145))
-          if (p.kind === kind && !out.some((q) => q.x === p.x && q.z === p.z)) out.push(p);
+          if (p.kind === kind && !out.some((q) => q.x === p.x && q.z === p.z))
+            out.push(p);
       }
-    return out.sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z));
+    return out.sort(
+      (a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z),
+    );
   };
   // camera 'd' m from a point, looking at it from the nearest road (street view of a prop group)
   window.__lookAt = (x, y, z, d = 7, h = 1.9, side = 0.35) => {

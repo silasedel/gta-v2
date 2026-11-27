@@ -67,7 +67,12 @@ export const DISTRICT_STYLES = {
     'low-rise 1940s storefronts',
     ['#c8102e', '#f6d55c', '#1f6f8b', '#1a7a3c', '#fdf3dc'],
     ['stucco_yellow', 'stucco_peach', 'stucco_teal', 'brick_painted_white'],
-    ['tile_cuban_blue', 'tile_cuban_green', 'tile_quarry_red', 'terrazzo_cream'],
+    [
+      'tile_cuban_blue',
+      'tile_cuban_green',
+      'tile_quarry_red',
+      'terrazzo_cream',
+    ],
     ['hand-painted-wall', 'awning', 'vinyl-window', 'neon', 'painted-wood'],
     'formica counters, vinyl stools, domino tables, rooster statues',
     'Hand-painted lettering, murals, walk-up windows, bilingual everything.',
@@ -147,7 +152,12 @@ export const DISTRICT_STYLES = {
   'key-paloma': D(
     'Keys vernacular, conch houses',
     ['#2a9d8f', '#f2c14e', '#f28482', '#f4f1e8'],
-    ['wood_painted_teal', 'wood_painted_yellow', 'wood_painted_coral', 'wood_painted_white'],
+    [
+      'wood_painted_teal',
+      'wood_painted_yellow',
+      'wood_painted_coral',
+      'wood_painted_white',
+    ],
     ['wood_pine_bleached', 'wood_dock_weathered'],
     ['painted-wood', 'hand-painted-wall', 'neon'],
     'rope, buoys, picnic tables, ceiling fans',
@@ -235,7 +245,13 @@ export const TIER_STYLES = {
     'door guard, greeters, water offered, items brought to you',
   ),
   mid: Tr(
-    ['laminate_white', 'wood_oak', 'metal_brushed_steel', 'tile_white_subway', 'plastic_white'],
+    [
+      'laminate_white',
+      'wood_oak',
+      'metal_brushed_steel',
+      'tile_white_subway',
+      'plastic_white',
+    ],
     ['terrazzo_gray', 'tile_vct_beige', 'wood_oak', 'concrete_smooth'],
     'neutral 3500K track lights and troffers',
     'gondola shelving, branded end caps, lit menu boards',
@@ -244,7 +260,13 @@ export const TIER_STYLES = {
     'uniformed staff, a manager on the floor',
   ),
   budget: Tr(
-    ['plastic_beige', 'laminate_woodgrain', 'metal_galvanized', 'tile_vct_beige', 'plastic_red'],
+    [
+      'plastic_beige',
+      'laminate_woodgrain',
+      'metal_galvanized',
+      'tile_vct_beige',
+      'plastic_red',
+    ],
     ['tile_vct_beige', 'concrete_stained', 'tile_quarry_red'],
     'cool 4500K bare fluorescent tubes, one flickering',
     'wire racks, dump bins, hand-written price cards, bulletproof glass at the counter',
@@ -285,7 +307,11 @@ export const styleguide = {
       density: t.density,
       sign: brand.signStyle.type,
       service: t.service,
-      uniform: { shirt: brand.palette.primary, trim: brand.palette.secondary, logo: brand.id },
+      uniform: {
+        shirt: brand.palette.primary,
+        trim: brand.palette.secondary,
+        logo: brand.id,
+      },
     };
   },
 };

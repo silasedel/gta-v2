@@ -31,9 +31,14 @@ export const SPOTS = {
 const rep = { set: SET, when: new Date().toISOString(), R, spots: {} };
 await withBrowser({ width: 1280, height: 720, maxSeconds: 1800 }, async (b) => {
   await b.goto(
-    (o.url || 'http://127.0.0.1:5200/') + '?mute' + (SET === 'before' ? '&veggfix=0' : ''),
+    (o.url || 'http://127.0.0.1:5200/') +
+      '?mute' +
+      (SET === 'before' ? '&veggfix=0' : ''),
   );
-  await b.waitFor(GAME_READY + " && typeof game.teleport === 'function' && game.vegGround", 600);
+  await b.waitFor(
+    GAME_READY + " && typeof game.teleport === 'function' && game.vegGround",
+    600,
+  );
   if (!(await startGame(b))) console.log('WARN: title did not close');
   for (const [id, [x, z]] of Object.entries(SPOTS)) {
     const r = await b.eval(
@@ -81,4 +86,7 @@ for (const v of Object.values(rep.spots))
   ])
     T[k] = (T[k] || 0) + (v[k] || 0);
 console.log('TOTAL', JSON.stringify(T));
-fs.writeFileSync(`docs/v2/reports/veg-ground-${SET}.json`, JSON.stringify(rep, null, 1));
+fs.writeFileSync(
+  `docs/v2/reports/veg-ground-${SET}.json`,
+  JSON.stringify(rep, null, 1),
+);

@@ -66,7 +66,11 @@ function makeCar(x, y, z, heading) {
     [-1, 0],
   ]) {
     vc.addWheel(
-      { x: sx * (spec.W / 2 - 0.25), y: 0, z: front ? spec.wb / 2 : -spec.wb / 2 },
+      {
+        x: sx * (spec.W / 2 - 0.25),
+        y: 0,
+        z: front ? spec.wb / 2 : -spec.wb / 2,
+      },
       { x: 0, y: -1, z: 0 },
       { x: -1, y: 0, z: 0 },
       restLen,
@@ -108,7 +112,9 @@ const t0 = performance.now();
 let simSec = 0;
 const dt = 1 / 60;
 world.timestep = dt;
-const CIDS = process.env.CIDS ? new Set(process.env.CIDS.split(',').map(Number)) : null;
+const CIDS = process.env.CIDS
+  ? new Set(process.env.CIDS.split(',').map(Number))
+  : null;
 for (const c of net.chains) {
   if (CIDS && !CIDS.has(c.id)) continue;
   if (c.s1 - c.s0 < MINLEN) continue;
@@ -127,7 +133,12 @@ for (const c of net.chains) {
     for (const kmh of SPEEDS) {
       const p0 = pts[2],
         p1 = pts[6],
-        car = makeCar(p0[0], p0[1], p0[2], Math.atan2(p1[0] - p0[0], p1[2] - p0[2]));
+        car = makeCar(
+          p0[0],
+          p0[1],
+          p0[2],
+          Math.atan2(p1[0] - p0[0], p1[2] - p0[2]),
+        );
       const r = {
         cid: c.id,
         name: c.name || c.kind,
@@ -181,14 +192,25 @@ for (const c of net.chains) {
         const off = t.y - groundOff - pts[idx][1];
         if (onDeck && off < -0.35) {
           r.drops++;
-          r.ex.length < 3 && r.ex.push(['drop', +t.x.toFixed(1), +t.z.toFixed(1), +off.toFixed(2)]);
+          r.ex.length < 3 &&
+            r.ex.push([
+              'drop',
+              +t.x.toFixed(1),
+              +t.z.toFixed(1),
+              +off.toFixed(2),
+            ]);
           if (off < -3) break;
         }
         ema = ema === null ? off : ema + (off - ema) * 0.15;
         if (onDeck && steps > 60 && Math.abs(off - ema) > 0.05) {
           r.bumps++;
           r.ex.length < 3 &&
-            r.ex.push(['bump', +t.x.toFixed(1), +t.z.toFixed(1), +(off - ema).toFixed(3)]);
+            r.ex.push([
+              'bump',
+              +t.x.toFixed(1),
+              +t.z.toFixed(1),
+              +(off - ema).toFixed(3),
+            ]);
         }
         world.contactPairsWith(car.col, (o) => {
           const k = kind.get(o.handle);
@@ -200,28 +222,42 @@ for (const c of net.chains) {
             if (touch) {
               r.hits++;
               r.hitKinds[k] = (r.hitKinds[k] || 0) + 1;
-              r.ex.length < 3 && r.ex.push(['hit:' + k, +t.x.toFixed(1), +t.z.toFixed(1)]);
+              r.ex.length < 3 &&
+                r.ex.push(['hit:' + k, +t.x.toFixed(1), +t.z.toFixed(1)]);
             }
           }
         });
         // pure pursuit + speed control (lateral 6.5 m/s^2 in curves)
         const Ld = Math.max(6, sp * 0.8);
         let k = idx;
-        while (k < pts.length - 1 && Math.hypot(pts[k][0] - t.x, pts[k][2] - t.z) < Ld) k++;
+        while (
+          k < pts.length - 1 &&
+          Math.hypot(pts[k][0] - t.x, pts[k][2] - t.z) < Ld
+        )
+          k++;
         let alpha = Math.atan2(pts[k][0] - t.x, pts[k][2] - t.z) - hd;
         alpha = Math.atan2(Math.sin(alpha), Math.cos(alpha));
         const delta = Math.atan2(2 * spec.wb * Math.sin(alpha), Ld),
           maxSt = spec.steer * (1 + (0.24 - 1) * Math.min(1, sp / 42));
         steerCur += Math.max(
           -2.5 * dt,
-          Math.min(2.5 * dt, Math.max(-maxSt, Math.min(maxSt, delta)) - steerCur),
+          Math.min(
+            2.5 * dt,
+            Math.max(-maxSt, Math.min(maxSt, delta)) - steerCur,
+          ),
         );
         let kap = 0;
-        for (let j = idx + 1; j < Math.min(pts.length - 1, idx + Math.max(30, sp * 3)); j++) {
+        for (
+          let j = idx + 1;
+          j < Math.min(pts.length - 1, idx + Math.max(30, sp * 3));
+          j++
+        ) {
           const a = pts[j - 1],
             b = pts[j],
             cc = pts[j + 1];
-          let d = Math.atan2(cc[0] - b[0], cc[2] - b[2]) - Math.atan2(b[0] - a[0], b[2] - a[2]);
+          let d =
+            Math.atan2(cc[0] - b[0], cc[2] - b[2]) -
+            Math.atan2(b[0] - a[0], b[2] - a[2]);
           d = Math.atan2(Math.sin(d), Math.cos(d));
           kap = Math.max(kap, Math.abs(d));
         }
@@ -232,7 +268,9 @@ for (const c of net.chains) {
           car.vc.setWheelSteering(w, w < 2 ? steerCur : 0);
           car.vc.setWheelEngineForce(
             w,
-            fwd ? (13200 / 4) * Math.max(0, 1 - Math.pow(sp / (330 / 3.6), 2.2)) : 0,
+            fwd
+              ? (13200 / 4) * Math.max(0, 1 - Math.pow(sp / (330 / 3.6), 2.2))
+              : 0,
           );
           car.vc.setWheelBrake(
             w,
@@ -245,7 +283,12 @@ for (const c of net.chains) {
         let g = 0;
         for (let w = 0; w < 4; w++) if (car.vc.wheelIsInContact(w)) g++;
         if (g >= 2) {
-          const df = spec.mass * 9.81 * 0.35 * spec.downforce * Math.min(4, (sp / 30) ** 2);
+          const df =
+            spec.mass *
+            9.81 *
+            0.35 *
+            spec.downforce *
+            Math.min(4, (sp / 30) ** 2);
           car.body.applyImpulse({ x: 0, y: -df * dt, z: 0 }, true);
         }
         world.step();
@@ -266,7 +309,9 @@ const sum = {
   withDrops: res.filter((r) => r.drops).length,
   withBumps: res.filter((r) => r.bumps).length,
   withHits: res.filter((r) => r.hits).length,
-  km: +(res.filter((r) => r.done).reduce((a, r) => a + r.len, 0) / 1000).toFixed(1),
+  km: +(
+    res.filter((r) => r.done).reduce((a, r) => a + r.len, 0) / 1000
+  ).toFixed(1),
   simMin: +(simSec / 60).toFixed(1),
   wallS: +((performance.now() - t0) / 1000).toFixed(0),
 };
@@ -288,4 +333,7 @@ for (const r of res)
         ex: r.ex,
       }),
     );
-fs.writeFileSync(new URL('./last_simdrive.json', import.meta.url), JSON.stringify({ sum, res }));
+fs.writeFileSync(
+  new URL('./last_simdrive.json', import.meta.url),
+  JSON.stringify({ sum, res }),
+);

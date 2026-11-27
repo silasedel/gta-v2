@@ -97,7 +97,54 @@
    "tol": 0.05,
    "minY": 0.8
   },
-  "keepDoublePaint": true
+  "keepDoublePaint": true,
+  "emblemBoxes": [
+   {
+    "front": true,
+    "dz": [
+     0,
+     0.12
+    ],
+    "ax": [
+     0,
+     0.16
+    ],
+    "y": [
+     0.2,
+     0.38
+    ],
+    "slots": [
+     "trim",
+     "lamp"
+    ],
+    "set": [
+     0.03,
+     0.03,
+     0.033,
+     0.6,
+     0.0
+    ]
+   },
+   {
+    "front": true,
+    "dz": [
+     0,
+     0.3
+    ],
+    "ax": [
+     0,
+     1.0
+    ],
+    "y": [
+     0.2,
+     0.47
+    ],
+    "slots": [
+     "lamp"
+    ],
+    "unlamp": true
+   }
+  ]
  },
  "conv2": {
   "src": "Convertibles/Convertible 2 - American Mid-Engine/Convertible 2.blend",
@@ -116,7 +163,6 @@
   "src": "Coupes/Coupe 2 - American V8 Muscle/Coupe 2.blend",
   "L": 4.81,
   "fwd": "-y",
-  "killBoxes": [],
   "cutBoxes": [
    {
     "front": false,
@@ -147,7 +193,52 @@
     -0.4
    ],
    "rear": 0
-  }
+  },
+  "emblemBoxes": [
+   {
+    "front": true,
+    "dz": [
+     0,
+     0.12
+    ],
+    "ax": [
+     0,
+     0.07
+    ],
+    "y": [
+     0.55,
+     0.67
+    ],
+    "slots": [
+     "glass"
+    ]
+   },
+   {
+    "front": true,
+    "dz": [
+     0.05,
+     0.18
+    ],
+    "ax": [
+     0.42,
+     0.58
+    ],
+    "y": [
+     0.53,
+     0.69
+    ],
+    "slots": [
+     "lamp"
+    ],
+    "set": [
+     0.02,
+     0.02,
+     0.022,
+     0.5,
+     0.0
+    ]
+   }
+  ]
  },
  "coupe3": {
   "src": "Coupes/Coupe 3 - German Sport Coupe/Coupe 3.blend",
@@ -209,8 +300,7 @@
     0.9,
     0.48
    ]
-  },
-  "killBoxes": []
+  }
  },
  "suv1": {
   "src": "SUVs/SUV 1 - Boxy Luxury Off-Roader/SUV 1.blend",
@@ -243,7 +333,8 @@
   "paintTex": {
    "mat": "^Bodypaint A",
    "decals": false,
-   "minY": 0.5
+   "minY": 0.5,
+   "blackIsPaint": 0.03
   }
  },
  "suv3": {
@@ -298,29 +389,29 @@
  "suv4": {
   "src": "SUVs/SUV 4 - Compact Family Crossover/SUV 4.blend",
   "L": 4.6,
+  "lampBoxes": [
+   {
+    "kind": "head",
+    "dz": [
+     0,
+     0.5
+    ],
+    "ax": [
+     0.58,
+     1.0
+    ],
+    "y": [
+     0.72,
+     1.0
+    ]
+   }
+  ],
   "slots": {
    "dummy Material 0 085": "paint"
   },
   "noPaint": false,
   "fwd": "-y",
   "killBoxes": [
-   {
-    "front": true,
-    "dz": [
-     0,
-     0.5
-    ],
-    "ax": [
-     0,
-     0.26
-    ],
-    "y": [
-     0.25,
-     1.7
-    ],
-    "maxSize": 0.5,
-    "minFaces": 12
-   },
    {
     "front": false,
     "dz": [
@@ -339,44 +430,8 @@
     "minFaces": 12
    }
   ],
-  "cutBoxes": [
-   {
-    "front": true,
-    "all": true,
-    "dz": [
-     0,
-     0.45
-    ],
-    "ax": [
-     0,
-     0.16
-    ],
-    "y": [
-     0.76,
-     0.96
-    ]
-   }
-  ],
   "keepUnderskin": true,
   "patchBoxes": [
-   {
-    "front": true,
-    "mat": "trim",
-    "oval": true,
-    "dz": [
-     0,
-     0.6
-    ],
-    "ax": [
-     0,
-     0.15
-    ],
-    "y": [
-     0.77,
-     0.95
-    ],
-    "pad": 0.0
-   },
    {
     "front": false,
     "fit": true,
@@ -393,6 +448,36 @@
      1.155
     ],
     "pad": 0.01
+   }
+  ],
+  "emblemBoxes": [
+   {
+    "front": true,
+    "dz": [
+     0,
+     0.06
+    ],
+    "ax": [
+     0,
+     0.11
+    ],
+    "y": [
+     0.81,
+     0.94
+    ],
+    "slots": [
+     "glass",
+     "trim",
+     "lamp",
+     "paint"
+    ],
+    "set": [
+     0.16,
+     0.165,
+     0.18,
+     0.22,
+     1.0
+    ]
    }
   ]
  },
@@ -452,6 +537,34 @@
      1.09
     ]
    }
+  ],
+  "emblemBoxes": [
+   {
+    "front": true,
+    "dz": [
+     0,
+     0.12
+    ],
+    "ax": [
+     0,
+     0.27
+    ],
+    "y": [
+     0.4,
+     0.57
+    ],
+    "slots": [
+     "trim",
+     "lamp"
+    ],
+    "set": [
+     0.03,
+     0.03,
+     0.033,
+     0.6,
+     0.0
+    ]
+   }
   ]
  },
  "suv6": {
@@ -460,7 +573,28 @@
   "slots": {
    "^MI 008$": "paint"
   },
-  "fwd": "-y"
+  "fwd": "-y",
+  "emblemBoxes": [
+   {
+    "front": false,
+    "dz": [
+     0.05,
+     0.7
+    ],
+    "ax": [
+     0,
+     0.14
+    ],
+    "y": [
+     1.0,
+     1.35
+    ],
+    "slots": [
+     "lamp"
+    ],
+    "drop": true
+   }
+  ]
  },
  "suv7": {
   "src": "SUVs/SUV 7 - British Ultra-Luxury/SUV 7.blend",
@@ -518,7 +652,42 @@
      1.41
     ]
    }
-  ]
+  ],
+  "emblemBoxes": [
+   {
+    "front": false,
+    "dz": [
+     0,
+     0.1
+    ],
+    "ax": [
+     0,
+     0.3
+    ],
+    "y": [
+     0.96,
+     1.11
+    ],
+    "slots": [
+     "lamp"
+    ],
+    "set": [
+     0.03,
+     0.03,
+     0.033,
+     0.6,
+     0.0
+    ]
+   }
+  ],
+  "plateAnchors": {
+   "rear": [
+    -0.0019,
+    1.0349,
+    -2.6984,
+    0.305
+   ]
+  }
  },
  "suv8": {
   "src": "SUVs/SUV 8 - Small City Crossover/SUV 8.blend",
@@ -531,21 +700,44 @@
     -0.03
    ]
   },
-  "cutBoxes": [
+  "cloneBoxes": [
    {
     "front": true,
     "dz": [
      0,
-     0.45
+     0.3
     ],
     "ax": [
      0,
-     0.16
+     0.17
     ],
     "y": [
-     0.55,
-     1.15
-    ]
+     0.79,
+     0.915
+    ],
+    "dx": 0.36,
+    "dd": 0.03
+   }
+  ],
+  "emblemBoxes": [
+   {
+    "front": true,
+    "dz": [
+     0,
+     0.3
+    ],
+    "ax": [
+     0.36,
+     0.56
+    ],
+    "y": [
+     0.45,
+     0.76
+    ],
+    "slots": [
+     "lamp"
+    ],
+    "unlamp": true
    }
   ]
  },
@@ -557,23 +749,6 @@
   },
   "fwd": "+x",
   "killBoxes": [
-   {
-    "front": true,
-    "dz": [
-     0,
-     0.5
-    ],
-    "ax": [
-     0,
-     0.26
-    ],
-    "y": [
-     0.25,
-     1.7
-    ],
-    "maxSize": 0.5,
-    "minFaces": 12
-   },
    {
     "front": false,
     "dz": [
@@ -592,35 +767,49 @@
     "minFaces": 12
    }
   ],
-  "cutBoxes": [
+  "emblemBoxes": [
    {
     "front": true,
     "dz": [
-     0,
-     0.8
+     0.04,
+     0.1
     ],
     "ax": [
-     0,
-     0.12
+     0.26,
+     0.37
     ],
     "y": [
-     0.74,
-     0.9
+     0.665,
+     0.705
+    ],
+    "slots": [
+     "paint"
     ]
    },
    {
     "front": true,
     "dz": [
      0,
-     0.45
+     0.08
     ],
     "ax": [
      0,
-     0.16
+     0.1
     ],
     "y": [
-     0.55,
-     1.15
+     0.71,
+     0.88
+    ],
+    "slots": [
+     "glass",
+     "lamp"
+    ],
+    "set": [
+     0.16,
+     0.165,
+     0.18,
+     0.22,
+     1.0
     ]
    }
   ]
@@ -705,23 +894,6 @@
    }
   ],
   "emblemHalfW": 0.32,
-  "flattenBoxes": [
-   {
-    "front": false,
-    "dz": [
-     0,
-     0.35
-    ],
-    "ax": [
-     0,
-     0.38
-    ],
-    "y": [
-     0.9,
-     1.3
-    ]
-   }
-  ],
   "clearNormals": true
  },
  "suv11": {
@@ -753,7 +925,55 @@
     0.788,
     -0.103
    ]
-  }
+  },
+  "emblemBoxes": [
+   {
+    "front": true,
+    "dz": [
+     0,
+     0.08
+    ],
+    "ax": [
+     0,
+     0.34
+    ],
+    "y": [
+     0.34,
+     0.5
+    ],
+    "slots": [
+     "lamp",
+     "glass",
+     "trim"
+    ],
+    "set": [
+     0.03,
+     0.03,
+     0.033,
+     0.6,
+     0.0
+    ]
+   },
+   {
+    "front": true,
+    "dz": [
+     0,
+     0.3
+    ],
+    "ax": [
+     0.36,
+     0.6
+    ],
+    "y": [
+     0.6,
+     0.81
+    ],
+    "slots": [
+     "lamp"
+    ],
+    "unlamp": true
+   }
+  ]
  },
  "suv12": {
   "src": "SUVs/SUV 12 - Retro Two-Door 4x4/SUV 12.blend",
@@ -814,32 +1034,58 @@
     ]
    }
   ],
-  "clearNormals": true
+  "clearNormals": true,
+  "emblemBoxes": [
+   {
+    "front": false,
+    "dz": [
+     0,
+     0.85
+    ],
+    "ax": [
+     0,
+     1.05
+    ],
+    "y": [
+     1.3,
+     2.0
+    ],
+    "slots": [
+     "lamp"
+    ],
+    "unlamp": true
+   },
+   {
+    "front": false,
+    "dz": [
+     0,
+     0.85
+    ],
+    "ax": [
+     0,
+     1.05
+    ],
+    "y": [
+     1.3,
+     2.0
+    ],
+    "slots": [
+     "glass"
+    ],
+    "toWindow": true
+   }
+  ]
  },
  "suv13": {
   "src": "SUVs/SUV 13 - Japanese Lifted Crossover/SUV 13.blend",
   "L": 4.48,
   "slots": {
-   "^Mat 11 #1": "paint"
+   "^Mat 11 #1": "paint",
+   "^Mat 4 #1$": "glass"
   },
   "recalcNormals": true,
   "fwd": "+y",
   "cutBoxes": [
-   {
-    "front": true,
-    "dz": [
-     0,
-     0.45
-    ],
-    "ax": [
-     0,
-     0.16
-    ],
-    "y": [
-     0.55,
-     1.15
-    ]
-   },
    {
     "front": false,
     "mode": "paint",
@@ -862,28 +1108,33 @@
    80000,
    5000
   ],
-  "keepInnerLod": true
+  "keepInnerLod": true,
+  "emblemBoxes": [
+   {
+    "front": false,
+    "dz": [
+     0,
+     0.25
+    ],
+    "ax": [
+     0.3,
+     0.62
+    ],
+    "y": [
+     0.72,
+     0.8
+    ],
+    "slots": [
+     "lamp"
+    ]
+   }
+  ]
  },
  "suv14": {
   "src": "SUVs/SUV 14 - Japanese Body-on-Frame Off-Roader/SUV 14.blend",
   "L": 4.82,
   "fwd": "-y",
   "cutBoxes": [
-   {
-    "front": true,
-    "dz": [
-     0,
-     0.45
-    ],
-    "ax": [
-     0,
-     0.16
-    ],
-    "y": [
-     0.55,
-     1.15
-    ]
-   },
    {
     "front": false,
     "mode": "paint",
@@ -925,7 +1176,9 @@
     0.974,
     -0.018
    ]
-  }
+  },
+  "wheelDonor": "suv2",
+  "wheelDebris": true
  },
  "suv15": {
   "src": "SUVs/SUV 15 - Japanese Three-Row Family/SUV 15.blend",
@@ -950,31 +1203,87 @@
     "minFaces": 12
    }
   ],
-  "cutBoxes": [
-   {
-    "front": true,
-    "all": true,
-    "dz": [
-     0,
-     0.8
-    ],
-    "ax": [
-     0,
-     0.15
-    ],
-    "y": [
-     0.82,
-     0.98
-    ]
-   }
-  ],
   "seatFix": {
    "hip": [
     0.38,
     0.9,
     0.15
    ]
-  }
+  },
+  "emblemBoxes": [
+   {
+    "front": true,
+    "dz": [
+     0,
+     0.08
+    ],
+    "ax": [
+     0,
+     0.34
+    ],
+    "y": [
+     0.5,
+     0.68
+    ],
+    "slots": [
+     "lamp",
+     "glass",
+     "trim"
+    ],
+    "set": [
+     0.03,
+     0.03,
+     0.033,
+     0.6,
+     0.0
+    ]
+   },
+   {
+    "front": true,
+    "dz": [
+     0,
+     0.06
+    ],
+    "ax": [
+     0,
+     0.105
+    ],
+    "y": [
+     0.855,
+     0.99
+    ],
+    "slots": [
+     "glass",
+     "lamp"
+    ],
+    "set": [
+     0.16,
+     0.165,
+     0.18,
+     0.22,
+     1.0
+    ]
+   },
+   {
+    "front": true,
+    "dz": [
+     0,
+     0.3
+    ],
+    "ax": [
+     0.36,
+     0.6
+    ],
+    "y": [
+     0.5,
+     0.86
+    ],
+    "slots": [
+     "lamp"
+    ],
+    "unlamp": true
+   }
+  ]
  },
  "sedan1": {
   "src": "Sedans/Sedan 1 - Japanese Family Sedan/Sedan 1.blend",
@@ -1037,23 +1346,22 @@
     ],
     "maxSize": 0.5,
     "minFaces": 12
-   }
-  ],
-  "cutBoxes": [
+   },
    {
     "front": true,
     "dz": [
-     0,
-     0.45
+     0.05,
+     0.3
     ],
     "ax": [
      0,
-     0.14
+     0.06
     ],
     "y": [
-     0.5,
-     0.82
-    ]
+     0.78,
+     0.9
+    ],
+    "patterns": true
    }
   ],
   "seatFix": {
@@ -1062,7 +1370,78 @@
     0.5,
     -0.1
    ]
-  }
+  },
+  "emblemBoxes": [
+   {
+    "front": true,
+    "dz": [
+     0,
+     0.15
+    ],
+    "ax": [
+     0.25,
+     0.45
+    ],
+    "y": [
+     0.59,
+     0.635
+    ],
+    "slots": [
+     "lamp"
+    ],
+    "drop": true
+   },
+   {
+    "front": true,
+    "dz": [
+     0,
+     0.09
+    ],
+    "ax": [
+     0,
+     0.33
+    ],
+    "y": [
+     0.29,
+     0.425
+    ],
+    "slots": [
+     "lamp"
+    ],
+    "set": [
+     0.03,
+     0.03,
+     0.033,
+     0.6,
+     0.0
+    ]
+   },
+   {
+    "front": true,
+    "dz": [
+     0,
+     0.25
+    ],
+    "ax": [
+     0,
+     0.115
+    ],
+    "y": [
+     0.505,
+     0.735
+    ],
+    "slots": [
+     "trim"
+    ],
+    "set": [
+     0.16,
+     0.165,
+     0.18,
+     0.22,
+     1.0
+    ]
+   }
+  ]
  },
  "sedan4": {
   "src": "Sedans/Sedan 4 - Electric Fastback/Sedan 4.blend",
@@ -1074,7 +1453,25 @@
     0.533,
     -0.069
    ]
-  }
+  },
+  "lampBoxes": [
+   {
+    "kind": "head",
+    "dz": [
+     0,
+     0.6
+    ],
+    "ax": [
+     0.55,
+     1.0
+    ],
+    "y": [
+     0.55,
+     0.8
+    ],
+    "facing": 0.3
+   }
+  ]
  },
  "sedan5": {
   "src": "Sedans/Sedan 5 - Japanese Compact Sedan/Sedan 5.blend",
@@ -1134,7 +1531,36 @@
     0.62,
     0.0
    ]
-  }
+  },
+  "emblemBoxes": [
+   {
+    "front": true,
+    "dz": [
+     0,
+     0.25
+    ],
+    "ax": [
+     0,
+     0.1
+    ],
+    "y": [
+     0.6,
+     0.78
+    ],
+    "slots": [
+     "trim",
+     "lamp",
+     "glass"
+    ],
+    "set": [
+     0.16,
+     0.165,
+     0.18,
+     0.22,
+     1.0
+    ]
+   }
+  ]
  },
  "sedan9": {
   "src": "Sedans/Sedan 9 - Korean Sport Sedan/Sedan 9.blend",
@@ -1161,6 +1587,68 @@
     0.51,
     -0.1
    ]
+  },
+  "emblemBoxes": [
+   {
+    "front": true,
+    "dz": [
+     0,
+     0.06
+    ],
+    "ax": [
+     0,
+     0.28
+    ],
+    "y": [
+     0.42,
+     0.545
+    ],
+    "slots": [
+     "trim",
+     "lamp"
+    ],
+    "set": [
+     0.03,
+     0.03,
+     0.033,
+     0.6,
+     0.0
+    ]
+   },
+   {
+    "front": false,
+    "dz": [
+     0,
+     0.15
+    ],
+    "ax": [
+     0,
+     0.3
+    ],
+    "y": [
+     0.76,
+     0.88
+    ],
+    "slots": [
+     "trim",
+     "lamp"
+    ],
+    "set": [
+     0.03,
+     0.03,
+     0.033,
+     0.6,
+     0.0
+    ]
+   }
+  ],
+  "plateAnchors": {
+   "rear": [
+    0.0,
+    0.8,
+    -2.304,
+    0.305
+   ]
   }
  },
  "police1": {
@@ -1186,7 +1674,8 @@
     0.621,
     -0.209
    ]
-  }
+  },
+  "plateFlipV": false
  },
  "super3": {
   "src": "Supercars/Super Car 3 - Italian Mid-Engine V8/Super Car 3.blend",
@@ -1199,7 +1688,25 @@
     0.363,
     0.12
    ]
-  }
+  },
+  "lampBoxes": [
+   {
+    "kind": "head",
+    "dz": [
+     0,
+     1.0
+    ],
+    "ax": [
+     0.55,
+     1.0
+    ],
+    "y": [
+     0.5,
+     0.8
+    ],
+    "facing": 0.2
+   }
+  ]
  },
  "super4": {
   "src": "Supercars/Super Car 4 - Rear-Engine Track Coupe/Super Car 4.blend",
@@ -1249,7 +1756,35 @@
     0.3,
     0.24
    ]
-  }
+  },
+  "emblemBoxes": [
+   {
+    "front": true,
+    "dz": [
+     0.2,
+     0.8
+    ],
+    "ax": [
+     0,
+     0.065
+    ],
+    "y": [
+     0.55,
+     0.82
+    ],
+    "slots": [
+     "trim",
+     "glass"
+    ],
+    "set": [
+     0.03,
+     0.03,
+     0.033,
+     0.5,
+     0.0
+    ]
+   }
+  ]
  },
  "super6": {
   "src": "Supercars/Super Car 6 - Classic Wedge Mid-Engine Sports Coupe/Super Car 6.blend",
@@ -1278,7 +1813,7 @@
      0.6
     ],
     "ax": [
-     0.45,
+     0.6,
      1.15
     ],
     "y": [
@@ -1288,22 +1823,6 @@
    }
   ],
   "cutBoxes": [
-   {
-    "front": true,
-    "all": true,
-    "dz": [
-     0,
-     0.8
-    ],
-    "ax": [
-     0,
-     0.18
-    ],
-    "y": [
-     0.92,
-     1.16
-    ]
-   },
    {
     "front": false,
     "all": true,
@@ -1349,6 +1868,22 @@
      0.98,
      1.13
     ]
+   },
+   {
+    "front": true,
+    "fit": true,
+    "dz": [
+     0,
+     0.4
+    ],
+    "ax": [
+     0,
+     0.22
+    ],
+    "y": [
+     1.095,
+     1.17
+    ]
    }
   ],
   "paintSplit": {
@@ -1365,17 +1900,68 @@
    {
     "front": true,
     "dz": [
-     0,
-     0.5
+     0.25,
+     0.8
     ],
     "ax": [
      0,
-     0.56
+     0.62
     ],
     "y": [
-     1.0,
-     1.37
+     0.95,
+     1.27
+    ],
+    "recess": 0.025
+   },
+   {
+    "front": true,
+    "dz": [
+     0.25,
+     0.39
+    ],
+    "ax": [
+     0,
+     0.24
+    ],
+    "y": [
+     1.06,
+     1.094
     ]
+   },
+   {
+    "front": true,
+    "dz": [
+     0.25,
+     0.39
+    ],
+    "ax": [
+     0,
+     0.24
+    ],
+    "y": [
+     1.166,
+     1.19
+    ]
+   }
+  ],
+  "clearNormals": true,
+  "patchBoxes": [
+   {
+    "front": true,
+    "fit": true,
+    "dz": [
+     0,
+     0.4
+    ],
+    "ax": [
+     0,
+     0.2
+    ],
+    "y": [
+     1.095,
+     1.165
+    ],
+    "pad": 0.0
    }
   ]
  },
@@ -1399,6 +1985,22 @@
      0.25,
      1.0
     ]
+   },
+   {
+    "kind": "head",
+    "dz": [
+     0,
+     0.3
+    ],
+    "ax": [
+     0.62,
+     0.98
+    ],
+    "y": [
+     0.68,
+     0.84
+    ],
+    "facing": 0.5
    }
   ],
   "fwd": "-y",
@@ -1438,6 +2040,27 @@
    80000,
    80000,
    5000
+  ],
+  "emblemBoxes": [
+   {
+    "front": true,
+    "dz": [
+     0,
+     0.5
+    ],
+    "ax": [
+     0.45,
+     0.8
+    ],
+    "y": [
+     1.0,
+     1.75
+    ],
+    "slots": [
+     "lamp"
+    ],
+    "unlamp": true
+   }
   ]
  },
  "truck5": {
@@ -1448,6 +2071,7 @@
   "lampBoxes": [
    {
     "kind": "head",
+    "facing": 0.6,
     "dz": [
      0,
      0.5
@@ -1635,6 +2259,23 @@
      0.35,
      1.6
     ]
+   },
+   {
+    "kind": "head",
+    "all": true,
+    "dz": [
+     0,
+     0.2
+    ],
+    "ax": [
+     0.62,
+     0.92
+    ],
+    "y": [
+     0.86,
+     1.02
+    ],
+    "facing": 0.6
    }
   ],
   "fwd": "-y",
@@ -1665,6 +2306,65 @@
    80000,
    80000,
    5000
+  ],
+  "emblemBoxes": [
+   {
+    "front": true,
+    "dz": [
+     0,
+     0.6
+    ],
+    "ax": [
+     0.38,
+     1.1
+    ],
+    "y": [
+     0.25,
+     0.85
+    ],
+    "slots": [
+     "lamp"
+    ],
+    "unlamp": true
+   },
+   {
+    "front": true,
+    "dz": [
+     0,
+     0.6
+    ],
+    "ax": [
+     0.38,
+     1.1
+    ],
+    "y": [
+     1.1,
+     1.4
+    ],
+    "slots": [
+     "lamp"
+    ],
+    "unlamp": true
+   },
+   {
+    "front": false,
+    "dz": [
+     0,
+     1.2
+    ],
+    "ax": [
+     0.2,
+     1.3
+    ],
+    "y": [
+     0.4,
+     2.3
+    ],
+    "slots": [
+     "lamp"
+    ],
+    "unlamp": true
+   }
   ]
  },
  "truck8": {
@@ -2012,7 +2712,28 @@
     "maxSize": 0.32
    }
   ],
-  "emblemHalfW": 0.22
+  "emblemHalfW": 0.22,
+  "emblemBoxes": [
+   {
+    "front": true,
+    "dz": [
+     0.05,
+     0.2
+    ],
+    "ax": [
+     0,
+     0.14
+    ],
+    "y": [
+     0.58,
+     0.8
+    ],
+    "slots": [
+     "glass"
+    ],
+    "drop": true
+   }
+  ]
  },
  "van6": {
   "src": "Vans/Van 6 - 2018 Family Minivan With Sliding Doors/source/Honda_Odyssey_2018_FM7_Sketchfab.glb",
@@ -2023,7 +2744,55 @@
    "paint_matteblack": "trim#141518",
    "backfacinggeo": "trim#141518"
   },
-  "dropMat": "emblem|lettering|logo|badge|script"
+  "dropMat": "emblem|lettering|logo|badge|script",
+  "emblemBoxes": [
+   {
+    "front": true,
+    "dz": [
+     0,
+     0.12
+    ],
+    "ax": [
+     0,
+     0.1
+    ],
+    "y": [
+     0.74,
+     0.87
+    ],
+    "slots": [
+     "glass",
+     "lamp",
+     "trim",
+     "paint"
+    ],
+    "set": [
+     0.16,
+     0.165,
+     0.18,
+     0.22,
+     1.0
+    ]
+   }
+  ],
+  "lampBoxes": [
+   {
+    "kind": "head",
+    "dz": [
+     0,
+     0.6
+    ],
+    "ax": [
+     0.55,
+     0.95
+    ],
+    "y": [
+     0.7,
+     0.95
+    ],
+    "facing": 0.3
+   }
+  ]
  },
  "van7": {
   "src": "Vans/Van 7 - 2025 Family Minivan/source/Chrysler_Voyager_LX_2025_Sketchfab.glb",
@@ -2032,7 +2801,35 @@
    "bodypaint": "paint",
    "outer_glass|outer_gls|^transparent|semi_transparent|white_glass": "glass"
   },
-  "dropMat": "sticker|badge|breklight_text|^key$|camera"
+  "dropMat": "sticker|badge|breklight_text|^key$|camera",
+  "emblemBoxes": [
+   {
+    "front": true,
+    "dz": [
+     0,
+     0.17
+    ],
+    "ax": [
+     0,
+     0.4
+    ],
+    "y": [
+     0.72,
+     0.88
+    ],
+    "slots": [
+     "glass",
+     "trim"
+    ],
+    "set": [
+     0.03,
+     0.03,
+     0.033,
+     0.55,
+     0.0
+    ]
+   }
+  ]
  },
  "truck10": {
   "src": "Trucks/Truck 10 - Medium-Duty Tow Truck (Low Poly)/source/Utility90_Towtruck.fbx",
@@ -2043,7 +2840,26 @@
    80000,
    5000
   ],
-  "keepInnerLod": true
+  "keepInnerLod": true,
+  "lampBoxes": [
+   {
+    "kind": "head",
+    "dz": [
+     0.2,
+     0.6
+    ],
+    "ax": [
+     0.55,
+     1.0
+    ],
+    "y": [
+     1.0,
+     1.2
+    ],
+    "facing": 0.3,
+    "all": true
+   }
+  ]
  },
  "truck11": {
   "src": "Trucks/Truck 11 - Heavy Vocational Truck Cab/source/Caterpillar_CT680_HQ.glb",
@@ -2055,7 +2871,9 @@
   "L": 9.8,
   "dropMat": "emblem|logo|badge|decal|sticker",
   "slots": {
-   "^cabin$": "paint"
+   "^cabin$": "paint",
+   "^flash_lights_chrome": "trim:chrome",
+   "^flash_lights_plastic": "trim"
   },
   "fwd": "-y"
  },

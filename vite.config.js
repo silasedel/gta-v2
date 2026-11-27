@@ -23,5 +23,5 @@ export default defineConfig({
   build: { chunkSizeWarningLimit: 4000 },
   // stage 1: model loaders pre-bundled up front, so adding a model never triggers a dependency re-optimization that leaves
   // open browser tabs stuck on outdated library chunks (the game hung at 0 % in the user's browser)
-  optimizeDeps: { include: ['three', 'three/examples/jsm/loaders/GLTFLoader.js', 'three/examples/jsm/loaders/FBXLoader.js', 'three/examples/jsm/loaders/DRACOLoader.js', 'three/addons/loaders/GLTFLoader.js', 'three/addons/utils/BufferGeometryUtils.js'] },
+  optimizeDeps: { include: ['three', 'three/examples/jsm/loaders/GLTFLoader.js', 'three/examples/jsm/loaders/FBXLoader.js', 'three/examples/jsm/loaders/DRACOLoader.js', 'three/examples/jsm/loaders/KTX2Loader.js', 'three/examples/jsm/libs/meshopt_decoder.module.js', 'three/addons/loaders/GLTFLoader.js', 'three/addons/utils/BufferGeometryUtils.js'] },
 });

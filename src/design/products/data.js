@@ -35,7 +35,17 @@ const fx = (n, cat, junk) => {
   if (cat === 'drink' && !n.alcohol) e.push({ type: 'hydrate', amount: 1 });
   return e;
 };
-const P = (id, name, brand, cat, price, model, modelOpts = {}, n = null, x = {}) => {
+const P = (
+  id,
+  name,
+  brand,
+  cat,
+  price,
+  model,
+  modelOpts = {},
+  n = null,
+  x = {},
+) => {
   const [category, sub] = cat.split('/');
   const b = getBrand(brand);
   const junk = x.junk ?? ['snack'].includes(category) ?? false;
@@ -56,7 +66,9 @@ const P = (id, name, brand, cat, price, model, modelOpts = {}, n = null, x = {})
     sips: x.sips || 0,
     states:
       x.states ||
-      (model === 'can' || model === 'bottle' || model === 'cup' ? ['closed', 'open'] : ['closed']),
+      (model === 'can' || model === 'bottle' || model === 'cup'
+        ? ['closed', 'open']
+        : ['closed']),
     soldAt: x.soldAt || SOLD[category] || ['convenience'],
     shelf:
       x.shelf ||
@@ -67,7 +79,11 @@ const P = (id, name, brand, cat, price, model, modelOpts = {}, n = null, x = {})
           : 'shelf'),
     hold:
       x.hold ||
-      (model === 'can' || model === 'bottle' ? 'bottle' : model === 'cup' ? 'cup' : 'hand'),
+      (model === 'can' || model === 'bottle'
+        ? 'bottle'
+        : model === 'cup'
+          ? 'cup'
+          : 'hand'),
     size: x.size || null,
     weight: x.weight || null,
     tags: x.tags || [],
@@ -150,7 +166,13 @@ export const CATALOG = [
     'drink/cola',
     2.49,
     'bottle',
-    { shape: 'pet', variant: 'Classic', net: '20 FL OZ', liquid: '#2a1206', opacity: 0.3 },
+    {
+      shape: 'pet',
+      variant: 'Classic',
+      net: '20 FL OZ',
+      liquid: '#2a1206',
+      opacity: 0.3,
+    },
     soda(240, 65, 57),
     { sips: 8 },
   ),
@@ -288,7 +310,13 @@ export const CATALOG = [
     'drink/energy',
     2.49,
     'can',
-    { size: '24oz', variant: 'Guayaba', net: '24 FL OZ', icon: 'bolt', claim: '¡24 OZ!' },
+    {
+      size: '24oz',
+      variant: 'Guayaba',
+      net: '24 FL OZ',
+      icon: 'bolt',
+      claim: '¡24 OZ!',
+    },
     soda(330, 81, 240),
     { sips: 9 },
   ),
@@ -300,7 +328,15 @@ export const CATALOG = [
     2.79,
     'can',
     { size: 'small', variant: 'Cortadito', net: '8 FL OZ', icon: 'bean' },
-    { kcal: 120, protein: 3, carbs: 20, fat: 3, sugar: 18, sodium: 60, caffeine: 150 },
+    {
+      kcal: 120,
+      protein: 3,
+      carbs: 20,
+      fat: 3,
+      sugar: 18,
+      sodium: 60,
+      caffeine: 150,
+    },
     { sips: 4 },
   ),
   // ---- beer, seltzer, spirits, wine
@@ -312,7 +348,15 @@ export const CATALOG = [
     1.99,
     'can',
     { variant: 'American Lager', net: '12 FL OZ · 4.6% ALC', icon: 'wheat' },
-    { kcal: 145, protein: 1, carbs: 11, fat: 0, sugar: 0, sodium: 10, alcohol: 13 },
+    {
+      kcal: 145,
+      protein: 1,
+      carbs: 11,
+      fat: 0,
+      sugar: 0,
+      sodium: 10,
+      alcohol: 13,
+    },
     { sips: 6 },
   ),
   P(
@@ -331,7 +375,15 @@ export const CATALOG = [
       opacity: 0.25,
       icon: 'wedge',
     },
-    { kcal: 148, protein: 1, carbs: 14, fat: 0, sugar: 0, sodium: 0, alcohol: 12.6 },
+    {
+      kcal: 148,
+      protein: 1,
+      carbs: 14,
+      fat: 0,
+      sugar: 0,
+      sodium: 0,
+      alcohol: 12.6,
+    },
     { sips: 6 },
   ),
   P(
@@ -350,7 +402,15 @@ export const CATALOG = [
       opacity: 0.7,
       icon: 'palm',
     },
-    { kcal: 150, protein: 1, carbs: 12, fat: 0, sugar: 0, sodium: 0, alcohol: 13.7 },
+    {
+      kcal: 150,
+      protein: 1,
+      carbs: 12,
+      fat: 0,
+      sugar: 0,
+      sodium: 0,
+      alcohol: 13.7,
+    },
     { sips: 6 },
   ),
   P(
@@ -360,8 +420,21 @@ export const CATALOG = [
     'alcohol/beer',
     3.99,
     'can',
-    { size: '16oz', variant: 'Mile 0 IPA', net: '16 FL OZ · 6.8% ALC', icon: 'hop' },
-    { kcal: 270, protein: 2, carbs: 22, fat: 0, sugar: 0, sodium: 0, alcohol: 25 },
+    {
+      size: '16oz',
+      variant: 'Mile 0 IPA',
+      net: '16 FL OZ · 6.8% ALC',
+      icon: 'hop',
+    },
+    {
+      kcal: 270,
+      protein: 2,
+      carbs: 22,
+      fat: 0,
+      sugar: 0,
+      sodium: 0,
+      alcohol: 25,
+    },
     { sips: 7 },
   ),
   P(
@@ -371,8 +444,21 @@ export const CATALOG = [
     'alcohol/beer',
     4.49,
     'can',
-    { size: '16oz', variant: 'Hazy IPA', net: '16 FL OZ · 7.2% ALC', icon: 'brush' },
-    { kcal: 290, protein: 2, carbs: 24, fat: 0, sugar: 0, sodium: 0, alcohol: 27 },
+    {
+      size: '16oz',
+      variant: 'Hazy IPA',
+      net: '16 FL OZ · 7.2% ALC',
+      icon: 'brush',
+    },
+    {
+      kcal: 290,
+      protein: 2,
+      carbs: 24,
+      fat: 0,
+      sugar: 0,
+      sodium: 0,
+      alcohol: 27,
+    },
     { sips: 7 },
   ),
   P(
@@ -389,7 +475,15 @@ export const CATALOG = [
       flavorColor: '#b8e07a',
       icon: 'wedge',
     },
-    { kcal: 100, protein: 0, carbs: 2, fat: 0, sugar: 2, sodium: 0, alcohol: 14 },
+    {
+      kcal: 100,
+      protein: 0,
+      carbs: 2,
+      fat: 0,
+      sugar: 2,
+      sodium: 0,
+      alcohol: 14,
+    },
     { sips: 6 },
   ),
   P(
@@ -537,7 +631,12 @@ export const CATALOG = [
     'snack/chips',
     2.29,
     'bag',
-    { variant: 'Sea Salt', net: 'NET WT 2.6 OZ', icon: 'wave', flavorColor: '#0057b8' },
+    {
+      variant: 'Sea Salt',
+      net: 'NET WT 2.6 OZ',
+      icon: 'wave',
+      flavorColor: '#0057b8',
+    },
     { kcal: 400, protein: 5, carbs: 39, fat: 26, sugar: 1, sodium: 440 },
     { bites: 0, sips: 5, junk: true },
   ),
@@ -565,7 +664,12 @@ export const CATALOG = [
     'snack/chips',
     2.29,
     'bag',
-    { variant: "Flamin' Guava", net: 'NET WT 2.6 OZ', icon: 'flame', flavorColor: '#e4002b' },
+    {
+      variant: "Flamin' Guava",
+      net: 'NET WT 2.6 OZ',
+      icon: 'flame',
+      flavorColor: '#e4002b',
+    },
     { kcal: 410, protein: 5, carbs: 40, fat: 26, sugar: 3, sodium: 520 },
     { sips: 5, junk: true },
   ),
@@ -576,7 +680,13 @@ export const CATALOG = [
     'snack/plantain',
     2.49,
     'bag',
-    { variant: 'Plantain Chips con Mojo', net: 'NET WT 3 OZ', w: 0.15, h: 0.22, icon: 'leaf' },
+    {
+      variant: 'Plantain Chips con Mojo',
+      net: 'NET WT 3 OZ',
+      w: 0.15,
+      h: 0.22,
+      icon: 'leaf',
+    },
     { kcal: 450, protein: 2, carbs: 51, fat: 27, sugar: 3, sodium: 250 },
     { sips: 5, junk: true },
   ),
@@ -598,7 +708,13 @@ export const CATALOG = [
     'snack/jerky',
     7.99,
     'bag',
-    { variant: 'Original Beef Jerky', net: 'NET WT 3.25 OZ', w: 0.14, h: 0.2, d: 0.025 },
+    {
+      variant: 'Original Beef Jerky',
+      net: 'NET WT 3.25 OZ',
+      w: 0.14,
+      h: 0.2,
+      d: 0.025,
+    },
     { kcal: 260, protein: 36, carbs: 15, fat: 4, sugar: 12, sodium: 1600 },
     { sips: 4 },
   ),
@@ -631,7 +747,13 @@ export const CATALOG = [
     'snack/gum',
     1.59,
     'pack',
-    { variant: 'Peppermint · 14 Sticks', w: 0.075, h: 0.085, d: 0.01, aspect: 1.13 },
+    {
+      variant: 'Peppermint · 14 Sticks',
+      w: 0.075,
+      h: 0.085,
+      d: 0.01,
+      aspect: 1.13,
+    },
     { kcal: 5, protein: 0, carbs: 2, fat: 0, sugar: 0, sodium: 0 },
     { tags: ['pack of gum'], shelf: 'counter' },
   ),
@@ -642,29 +764,52 @@ export const CATALOG = [
     'pantry/guava-paste',
     3.29,
     'box',
-    { variant: 'Pasta de Guayaba', net: 'NET WT 14 OZ', w: 0.13, h: 0.035, d: 0.09, aspect: 0.27 },
+    {
+      variant: 'Pasta de Guayaba',
+      net: 'NET WT 14 OZ',
+      w: 0.13,
+      h: 0.035,
+      d: 0.09,
+      aspect: 0.27,
+    },
     { kcal: 1100, protein: 0, carbs: 280, fat: 0, sugar: 240, sodium: 40 },
     { bites: 8 },
   ),
   // ---- pantry, household, pharmacy
-  P('cafe-tambor-brick', 'Café Tambor Espresso', 'cafe-tambor', 'pantry/coffee', 4.49, 'box', {
-    variant: 'Espresso Molido',
-    net: 'NET WT 10 OZ',
-    w: 0.09,
-    h: 0.14,
-    d: 0.055,
-    aspect: 1.55,
-    icon: 'bean',
-  }),
-  P('cafe-la-cima-brick', 'Café La Cima Espresso', 'cafe-la-cima', 'pantry/coffee', 5.29, 'box', {
-    variant: 'Tueste Oscuro',
-    net: 'NET WT 10 OZ',
-    w: 0.09,
-    h: 0.14,
-    d: 0.055,
-    aspect: 1.55,
-    icon: 'bean',
-  }),
+  P(
+    'cafe-tambor-brick',
+    'Café Tambor Espresso',
+    'cafe-tambor',
+    'pantry/coffee',
+    4.49,
+    'box',
+    {
+      variant: 'Espresso Molido',
+      net: 'NET WT 10 OZ',
+      w: 0.09,
+      h: 0.14,
+      d: 0.055,
+      aspect: 1.55,
+      icon: 'bean',
+    },
+  ),
+  P(
+    'cafe-la-cima-brick',
+    'Café La Cima Espresso',
+    'cafe-la-cima',
+    'pantry/coffee',
+    5.29,
+    'box',
+    {
+      variant: 'Tueste Oscuro',
+      net: 'NET WT 10 OZ',
+      w: 0.09,
+      h: 0.14,
+      d: 0.055,
+      aspect: 1.55,
+      icon: 'bean',
+    },
+  ),
   P(
     'montero-black-beans',
     'Montero Frijoles Negros',
@@ -989,7 +1134,11 @@ export const CATALOG = [
     'sandwich',
     {},
     { kcal: 620, protein: 38, carbs: 52, fat: 28, sugar: 4, sodium: 1650 },
-    { bites: 8, hold: 'two-hands', soldAt: ['cuban-cafe', 'fast-food', 'restaurant'] },
+    {
+      bites: 8,
+      hold: 'two-hands',
+      soldAt: ['cuban-cafe', 'fast-food', 'restaurant'],
+    },
   ),
   P(
     'pepperoni-slice',
@@ -1054,7 +1203,15 @@ export const CATALOG = [
     1.25,
     'cup',
     { r: 0.022, h: 0.035, noLid: true, body: '#ffffff', liquid: '#1c0d05' },
-    { kcal: 35, protein: 0, carbs: 9, fat: 0, sugar: 9, sodium: 0, caffeine: 75 },
+    {
+      kcal: 35,
+      protein: 0,
+      carbs: 9,
+      fat: 0,
+      sugar: 9,
+      sodium: 0,
+      caffeine: 75,
+    },
     { sips: 2, hold: 'pinch', soldAt: ['cuban-cafe'], shelf: 'menu' },
   ),
   P(
@@ -1065,7 +1222,15 @@ export const CATALOG = [
     2.75,
     'cup',
     { r: 0.04, h: 0.1, lid: '#f4f1ea' },
-    { kcal: 160, protein: 8, carbs: 20, fat: 6, sugar: 19, sodium: 100, caffeine: 95 },
+    {
+      kcal: 160,
+      protein: 8,
+      carbs: 20,
+      fat: 6,
+      sugar: 19,
+      sodium: 100,
+      caffeine: 95,
+    },
     { sips: 6, soldAt: ['cuban-cafe'], shelf: 'menu' },
   ),
   P(
@@ -1076,7 +1241,15 @@ export const CATALOG = [
     5.25,
     'cup',
     { r: 0.044, h: 0.135, lid: '#ffffff' },
-    { kcal: 190, protein: 10, carbs: 18, fat: 8, sugar: 17, sodium: 130, caffeine: 150 },
+    {
+      kcal: 190,
+      protein: 10,
+      carbs: 18,
+      fat: 8,
+      sugar: 17,
+      sodium: 130,
+      caffeine: 150,
+    },
     { sips: 8, soldAt: ['coffee'], shelf: 'menu' },
   ),
   P(
@@ -1153,7 +1326,10 @@ export const CATALOG = [
       rad: 0.008,
     },
     null,
-    { soldAt: ['convenience', 'fuel', 'pharmacy', 'electronics-store'], shelf: 'rack' },
+    {
+      soldAt: ['convenience', 'fuel', 'pharmacy', 'electronics-store'],
+      shelf: 'rack',
+    },
   ),
   // ---- shoes
   P(

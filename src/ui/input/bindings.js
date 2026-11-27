@@ -32,7 +32,9 @@ export const DEFAULT_ACTIONS = [
   A('moveBack', 'Move back', 'On foot', 'foot', 'KeyS', 'LS_DOWN'),
   A('moveLeft', 'Move left', 'On foot', 'foot', 'KeyA', 'LS_LEFT'),
   A('moveRight', 'Move right', 'On foot', 'foot', 'KeyD', 'LS_RIGHT'),
-  A('sprint', 'Sprint', 'On foot', 'foot', 'ShiftLeft', 'L3', { toggleable: 'sprint' }),
+  A('sprint', 'Sprint', 'On foot', 'foot', 'ShiftLeft', 'L3', {
+    toggleable: 'sprint',
+  }),
   A('walk', 'Walk slowly', 'On foot', 'foot', 'AltLeft', null),
   A('jump', 'Jump / climb / swim up', 'On foot', 'foot', 'Space', 'A'),
   A('crouch', 'Crouch / dive', 'On foot', 'foot', 'KeyC', 'B', {
@@ -60,16 +62,41 @@ export const DEFAULT_ACTIONS = [
   A('horn', 'Horn', 'Vehicle', 'vehicle', 'KeyH', 'L3'),
   A('exitVehicle', 'Exit vehicle', 'Vehicle', 'vehicle', 'KeyF', 'Y'),
   A('vehicleFire', 'Drive-by fire', 'Vehicle', 'vehicle', 'Mouse0', 'RB'),
-  A('radioNext', 'Radio: next station', 'Vehicle', 'vehicle', 'Period', 'RIGHT'),
-  A('radioPrev', 'Radio: previous station', 'Vehicle', 'vehicle', 'Comma', 'LEFT'),
+  A(
+    'radioNext',
+    'Radio: next station',
+    'Vehicle',
+    'vehicle',
+    'Period',
+    'RIGHT',
+  ),
+  A(
+    'radioPrev',
+    'Radio: previous station',
+    'Vehicle',
+    'vehicle',
+    'Comma',
+    'LEFT',
+  ),
   A('headlights', 'Headlights', 'Vehicle', 'vehicle', 'KeyL', null),
   // canonical ArrowUp (what the HUD listens for); P is the default primary key, Arrow Up the alternate
-  A('phone', 'Phone', 'General', CTX_ANY, 'ArrowUp', 'UP', { bind: ['KeyP', 'ArrowUp'] }),
+  A('phone', 'Phone', 'General', CTX_ANY, 'ArrowUp', 'UP', {
+    bind: ['KeyP', 'ArrowUp'],
+  }),
   A('map', 'Map', 'General', CTX_ANY, 'KeyM', 'BACK'),
-  A('pause', 'Pause menu', 'General', CTX_ANY, 'Escape', 'START', { fixed: true }),
+  A('pause', 'Pause menu', 'General', CTX_ANY, 'Escape', 'START', {
+    fixed: true,
+  }),
   A('photo', 'Hide HUD (photo)', 'General', CTX_ANY, 'F8', null),
   A('quickSave', 'Quick save', 'General', CTX_ANY, 'F5', null),
-  A('pushToTalk', 'Push to talk (multiplayer)', 'General', CTX_ANY, 'KeyN', 'DOWN'),
+  A(
+    'pushToTalk',
+    'Push to talk (multiplayer)',
+    'General',
+    CTX_ANY,
+    'KeyN',
+    'DOWN',
+  ),
   A('textChat', 'Text chat (multiplayer)', 'General', CTX_ANY, 'KeyY', null),
 ];
 
@@ -274,12 +301,17 @@ function synthKey(type, code, repeat = false) {
 function synthMouse(type, button) {
   const ev = new MouseEvent(type, {
     button,
-    buttons: type === 'mousedown' ? (button === 0 ? 1 : button === 2 ? 2 : 4) : 0,
+    buttons:
+      type === 'mousedown' ? (button === 0 ? 1 : button === 2 ? 2 : 4) : 0,
     bubbles: true,
     cancelable: true,
   });
   synthetic.add(ev);
-  (document.querySelector('canvas#game') || document.body || window).dispatchEvent(ev);
+  (
+    document.querySelector('canvas#game') ||
+    document.body ||
+    window
+  ).dispatchEvent(ev);
 }
 const isMouseCode = (c) => /^Mouse\d$/.test(c || '');
 function synth(code, down, repeat) {
@@ -316,24 +348,36 @@ export function createBindings(game, opts = {}) {
   const held = new Set(); // physical codes held (all modes)
   const emitted = new Map(); // physical code -> canonical codes we synthesized on keydown
   const latched = new Map(); // toggle actions: canonical code -> bool
-  const padState = { buttons: {}, axes: [0, 0, 0, 0], connected: false, id: '', repeat: {} };
+  const padState = {
+    buttons: {},
+    axes: [0, 0, 0, 0],
+    connected: false,
+    id: '',
+    repeat: {},
+  };
   let captureResolve = null,
     captureKind = null;
   let table = null; // context -> Map(physical -> [{canon, action}])
 
-  const defKeys = (a) => (a.bind ? [a.bind[0] ?? null, a.bind[1] ?? null] : [a.key, a.alt]);
+  const defKeys = (a) =>
+    a.bind ? [a.bind[0] ?? null, a.bind[1] ?? null] : [a.key, a.alt];
   const keysOf = (a) => {
     const u = user[a.id];
     return u ? [u[0] ?? null, u[1] ?? null] : defKeys(a);
   };
-  const padOf = (a) => (a.id in userPad ? userPad[a.id] : (PAD_LAYOUTS[layout].map[a.id] ?? a.pad));
+  const padOf = (a) =>
+    a.id in userPad ? userPad[a.id] : (PAD_LAYOUTS[layout].map[a.id] ?? a.pad);
   const isDefault = () => !Object.keys(user).length;
   function context() {
     if (game.inputContext) return game.inputContext;
     const st = game.player?.state;
     if (st?.inVehicle) {
       const v = st.vehicle;
-      return v && (v.isAircraft || v.kind === 'aircraft' || v.kind === 'heli' || v.kind === 'plane')
+      return v &&
+        (v.isAircraft ||
+          v.kind === 'aircraft' ||
+          v.kind === 'heli' ||
+          v.kind === 'plane')
         ? 'air'
         : 'vehicle';
     }
@@ -342,14 +386,16 @@ export function createBindings(game, opts = {}) {
   function build() {
     table = { foot: new Map(), vehicle: new Map(), air: new Map() };
     for (const a of actions.values()) {
-      const ctxs = a.context === CTX_ANY ? ['foot', 'vehicle', 'air'] : [a.context];
+      const ctxs =
+        a.context === CTX_ANY ? ['foot', 'vehicle', 'air'] : [a.context];
       for (const c of ctxs) {
         const t = table[c] || (table[c] = new Map());
         for (const k of keysOf(a)) {
           if (!k) continue;
           let arr = t.get(k);
           if (!arr) t.set(k, (arr = []));
-          if (!arr.some((x) => x.canon === a.key)) arr.push({ canon: a.key, action: a });
+          if (!arr.some((x) => x.canon === a.key))
+            arr.push({ canon: a.key, action: a });
         }
       }
     }
@@ -488,7 +534,17 @@ export function createBindings(game, opts = {}) {
       const text = isTextTarget(e.target);
       if (/^F\d+$/.test(code) || e.metaKey) return; // dev overlay and browser shortcuts stay untouched
       swallow(e);
-      if (text && !['Enter', 'NumpadEnter', 'Escape', 'Tab', 'ArrowUp', 'ArrowDown'].includes(code))
+      if (
+        text &&
+        ![
+          'Enter',
+          'NumpadEnter',
+          'Escape',
+          'Tab',
+          'ArrowUp',
+          'ArrowDown',
+        ].includes(code)
+      )
         return;
       if (
         [
@@ -509,7 +565,14 @@ export function createBindings(game, opts = {}) {
       ev.emit('uikey', { code, down, repeat: e.repeat, raw: e });
       if (down) {
         const dir = code === 'Tab' && e.shiftKey ? 'prev' : NAV_KEYS[code];
-        if (dir && !(text && (dir === 'up' || dir === 'down') && e.target.tagName === 'TEXTAREA'))
+        if (
+          dir &&
+          !(
+            text &&
+            (dir === 'up' || dir === 'down') &&
+            e.target.tagName === 'TEXTAREA'
+          )
+        )
           nav(dir, 'kbm', e);
       }
       return;
@@ -544,7 +607,11 @@ export function createBindings(game, opts = {}) {
       }
     }
     // ---- game mode (and pass-through part of phone mode) ----
-    if (e.metaKey || (e.ctrlKey && code !== 'ControlLeft' && code !== 'ControlRight')) return; // browser shortcuts stay untouched
+    if (
+      e.metaKey ||
+      (e.ctrlKey && code !== 'ControlLeft' && code !== 'ControlRight')
+    )
+      return; // browser shortcuts stay untouched
     const ctx = context();
     const hits = actionsFor(code, ctx);
     if (!down) {
@@ -560,7 +627,9 @@ export function createBindings(game, opts = {}) {
     }
     if (!e.repeat) for (const h of hits) fireAction(h.action, true, 'kbm');
     // toggle (latch) handling and re-mapping
-    const needToggle = hits.some((h) => h.action.toggleable && cfg.toggle[h.action.toggleable]);
+    const needToggle = hits.some(
+      (h) => h.action.toggleable && cfg.toggle[h.action.toggleable],
+    );
     const identity = hits.length
       ? hits.every((h) => h.canon === code)
       : !isCanonicalSomewhere(code, ctx);
@@ -583,10 +652,12 @@ export function createBindings(game, opts = {}) {
     }
     if (out.length) emitted.set(code, out);
   }
-  const anyToggle = () => cfg.toggle.sprint || cfg.toggle.aim || cfg.toggle.crouch;
+  const anyToggle = () =>
+    cfg.toggle.sprint || cfg.toggle.aim || cfg.toggle.crouch;
   function isCanonicalSomewhere(code, ctx) {
     for (const a of actions.values())
-      if (a.key === code && (a.context === CTX_ANY || a.context === ctx)) return true;
+      if (a.key === code && (a.context === CTX_ANY || a.context === ctx))
+        return true;
     return false;
   }
 
@@ -613,7 +684,8 @@ export function createBindings(game, opts = {}) {
       return;
     }
     if (m === 'ui') {
-      if (e.target === game.renderer?.domElement || e.target?.id === 'game') swallow(e);
+      if (e.target === game.renderer?.domElement || e.target?.id === 'game')
+        swallow(e);
       return;
     } // clicks reach the UI, never the game canvas
     if (m === 'phone') {
@@ -641,7 +713,9 @@ export function createBindings(game, opts = {}) {
       return;
     }
     for (const h of hits) fireAction(h.action, true, 'kbm');
-    const needToggle = hits.some((h) => h.action.toggleable && cfg.toggle[h.action.toggleable]);
+    const needToggle = hits.some(
+      (h) => h.action.toggleable && cfg.toggle[h.action.toggleable],
+    );
     const identity = hits.length
       ? hits.every((h) => h.canon === code)
       : !isCanonicalSomewhere(code, ctx);
@@ -686,8 +760,26 @@ export function createBindings(game, opts = {}) {
   function padActions(btn, ctx) {
     const out = [];
     for (const a of actions.values())
-      if (padOf(a) === btn && (a.context === CTX_ANY || a.context === ctx)) out.push(a);
+      if (padOf(a) === btn && (a.context === CTX_ANY || a.context === ctx))
+        out.push(a);
     return out;
+  }
+  // A contextual action takes a shared button alone while its `exclusive()` says so (grapple: B grabs when someone is
+  // within reach, and crouches as before otherwise).
+  function soloOrAll(acts) {
+    for (const a of acts) {
+      if (typeof a.exclusive !== 'function') continue;
+      let on = false;
+      try {
+        on = !!a.exclusive();
+      } catch (e) {
+        on = false;
+      }
+      if (on) return [a];
+    }
+    return acts.filter(
+      (a) => typeof a.exclusive !== 'function' || acts.length === 1,
+    );
   }
   function padButton(btn, down) {
     if (down) setDevice('pad');
@@ -724,7 +816,7 @@ export function createBindings(game, opts = {}) {
       return;
     }
     const out = [];
-    for (const a of padActions(btn, ctx)) {
+    for (const a of soloOrAll(padActions(btn, ctx))) {
       fireAction(a, true, 'pad');
       if (!out.includes(a.key)) {
         synth(a.key, true);
@@ -801,13 +893,17 @@ export function createBindings(game, opts = {}) {
         padButton(n, B[n]);
       }
     }
-    if (Math.abs(lx) + Math.abs(ly) + Math.abs(rx) + Math.abs(ry) > 0.3) setDevice('pad');
+    if (Math.abs(lx) + Math.abs(ly) + Math.abs(rx) + Math.abs(ry) > 0.3)
+      setDevice('pad');
     const m = mode();
     if (m === 'ui' || m === 'phone' || m === 'pause') {
       for (const n of Object.keys(padState.repeat))
         if (now > padState.repeat[n] && B[n]) {
           const dir = NAV_PAD[n];
-          if (dir && ['up', 'down', 'left', 'right', 'pageUp', 'pageDown'].includes(dir))
+          if (
+            dir &&
+            ['up', 'down', 'left', 'right', 'pageUp', 'pageDown'].includes(dir)
+          )
             nav(dir, 'pad', { repeat: true });
           padState.repeat[n] = now + 110;
         }
@@ -840,10 +936,12 @@ export function createBindings(game, opts = {}) {
       const k = 1500 * cfg.padSens * dt,
         curve = (v) => Math.sign(v) * Math.pow(Math.abs(v), 1.6);
       inp.mouseDX = (inp.mouseDX || 0) + curve(rx) * k;
-      inp.mouseDY = (inp.mouseDY || 0) + curve(ry) * k * 0.7 * (cfg.padInvertY ? -1 : 1);
+      inp.mouseDY =
+        (inp.mouseDY || 0) + curve(ry) * k * 0.7 * (cfg.padInvertY ? -1 : 1);
     }
   }
-  if (typeof requestAnimationFrame !== 'undefined') padRaf = requestAnimationFrame(pollPad);
+  if (typeof requestAnimationFrame !== 'undefined')
+    padRaf = requestAnimationFrame(pollPad);
   function rumble(strength = 0.5, ms = 160) {
     if (!cfg.vibration || device !== 'pad') return;
     try {
@@ -897,7 +995,9 @@ export function createBindings(game, opts = {}) {
   }
   function padGlyph(btn) {
     if (!btn) return '<span class="ps-key pad" style="opacity:.5">—</span>';
-    const face = { A: '#3ddc84', B: '#ff4757', X: '#4d8dff', Y: '#ffc247' }[btn];
+    const face = { A: '#3ddc84', B: '#ff4757', X: '#4d8dff', Y: '#ffc247' }[
+      btn
+    ];
     if (face)
       return `<span class="ps-key pad" style="box-shadow:inset 0 0 0 1.5px ${face};color:${face}">${btn}</span>`;
     return `<span class="ps-key pad shoulder">${padLabel(btn)}</span>`;
@@ -917,8 +1017,19 @@ export function createBindings(game, opts = {}) {
   /** Glyph for whatever currently triggers a canonical code (used to rewrite prompts written with default keys). */
   function glyphForCanonical(code, ctx = context()) {
     for (const a of actions.values())
-      if (a.key === code && (a.context === CTX_ANY || a.context === ctx)) return glyph(a.id);
+      if (a.key === code && (a.context === CTX_ANY || a.context === ctx))
+        return glyph(a.id);
     return device === 'pad' ? codeGlyph(code) : codeGlyph(code);
+  }
+  /** World prompts (src/ui/worldPrompt.js): the key the player bound for a default key code, and its pad button. */
+  function promptKey(code, ctx = context()) {
+    for (const a of actions.values()) {
+      if (a.key !== code) continue;
+      if (a.context !== CTX_ANY && a.context !== ctx) continue;
+      const ks = keysOf(a);
+      return { code: ks[0] || ks[1] || code, pad: padOf(a) || null };
+    }
+    return { code, pad: null };
   }
   /** Turns 'Press <b>F</b> to enter' / '[F]' / '<kbd>F</kbd>' into live glyph HTML (escapes everything else). */
   function formatPrompt(text) {
@@ -932,7 +1043,9 @@ export function createBindings(game, opts = {}) {
         if (act) return actions.has(act) ? glyph(act) : m0;
         const raw = (a1 || b1 || '').trim(),
           code = LABEL_TO_CODE.get(raw.toLowerCase());
-        return code ? glyphForCanonical(code) : `<span class="ps-key wide">${raw}</span>`;
+        return code
+          ? glyphForCanonical(code)
+          : `<span class="ps-key wide">${raw}</span>`;
       },
     );
   }
@@ -974,7 +1087,10 @@ export function createBindings(game, opts = {}) {
       if (code)
         for (const b of actions.values()) {
           if (b === a || b.fixed) continue;
-          const same = a.context === CTX_ANY || b.context === CTX_ANY || a.context === b.context;
+          const same =
+            a.context === CTX_ANY ||
+            b.context === CTX_ANY ||
+            a.context === b.context;
           if (!same || b.key === a.key) continue; // actions sharing a canonical key may share a physical key
           const ks = keysOf(b);
           let ch = false;
@@ -1067,7 +1183,8 @@ export function createBindings(game, opts = {}) {
           if (kind === 'ui') synthMouse('mouseup', +c.slice(5));
           continue;
         }
-        if (kind === 'ui' || PHONE_KEYS.has(c) || /^Digit\d$/.test(c)) synthKey('keyup', c);
+        if (kind === 'ui' || PHONE_KEYS.has(c) || /^Digit\d$/.test(c))
+          synthKey('keyup', c);
       }
       modes.push(m);
       ev.emit('mode', mode());
@@ -1105,6 +1222,7 @@ export function createBindings(game, opts = {}) {
     codeGlyph,
     padGlyph,
     glyphForCanonical,
+    promptKey,
     formatPrompt,
     codeLabel,
     padLabel,

@@ -1,10 +1,26 @@
 // Brand definition helper (DESIGN-SYSTEM track). Every brand in src/design/brands/data/*.js goes through B(), which
 // fills defaults, validates the shape and attaches the drawing methods. See src/design/README.md for the schema.
-import { makeCanvas, ctx2d, hexNum, inkOn, lighten, darken, slug, rng } from '../util.js';
+import {
+  makeCanvas,
+  ctx2d,
+  hexNum,
+  inkOn,
+  lighten,
+  darken,
+  slug,
+  rng,
+} from '../util.js';
 import { drawLogo, logoCanvas, logoAspect, logoOn } from '../logos/engine.js';
 
 export const TIERS = ['luxury', 'mid', 'budget'];
-export const PRESENCE = ['chain', 'regional', 'local', 'product', 'maker', 'civic'];
+export const PRESENCE = [
+  'chain',
+  'regional',
+  'local',
+  'product',
+  'maker',
+  'civic',
+];
 export const SIGN_TYPES = [
   'channel-letters',
   'reverse-channel',
@@ -129,10 +145,18 @@ function methods(b) {
             [size, 0],
             [-size, 0],
           ])
-            drawLogo(g, b, ox + dx + cell * 0.2, oy + dy + cell * 0.2, cell * 0.6, cell * 0.6, {
-              variant,
-              mono: P[ink] || ink,
-            });
+            drawLogo(
+              g,
+              b,
+              ox + dx + cell * 0.2,
+              oy + dy + cell * 0.2,
+              cell * 0.6,
+              cell * 0.6,
+              {
+                variant,
+                mono: P[ink] || ink,
+              },
+            );
         }
       return c;
     },
@@ -178,14 +202,20 @@ export function B(def) {
   };
   b.palette.neon = b.palette.neon || lighten(b.palette.primary, 0.25);
   b.palette.onPrimary =
-    b.palette.onPrimary || inkOn(b.palette.primary, b.palette.paper, b.palette.ink);
+    b.palette.onPrimary ||
+    inkOn(b.palette.primary, b.palette.paper, b.palette.ink);
   b.palette.dark = b.palette.dark || darken(b.palette.primary, 0.55);
   b.fonts = { display: 'grotesk', text: 'text', ...(def.fonts || {}) };
   b.logo = def.logo || {
     lockup: 'wordmark',
     word: { text: b.name, font: b.fonts.display, fill: 'primary' },
   };
-  if (b.logo.word && !b.logo.word.text && !b.logo.word.parts && !b.logo.word.lines)
+  if (
+    b.logo.word &&
+    !b.logo.word.text &&
+    !b.logo.word.parts &&
+    !b.logo.word.lines
+  )
     b.logo.word.text = b.name;
   b.signStyle = { type: 'channel-letters', ...(def.signStyle || {}) };
   b.packaging = { style: 'bold-block', ...(def.packaging || {}) };

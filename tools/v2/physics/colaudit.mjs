@@ -52,7 +52,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1700 }, async (b) => {
   await b.goto(`http://127.0.0.1:5200/?mute${o.q || ''}`);
   await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
   await startGame(b);
-  await b.eval(`(() => { game.timeExternal = true; game.timeOfDay = 11; return 1; })()`);
+  await b.eval(
+    `(() => { game.timeExternal = true; game.timeOfDay = 11; return 1; })()`,
+  );
   await b.eval(fs.readFileSync('tools/v2/physics/auditPage.js', 'utf8'));
   for (const name of want) {
     const S = SPOTS[name];
@@ -80,7 +82,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1700 }, async (b) => {
       const nx = -r.dir.z, nz = r.dir.x, o = (r.edge.width || 7) / 2 + 2.2; return JSON.stringify({ x: r.point.x + nx * o, z: r.point.z + nz * o }); })()`),
         ),
       );
-    await b.eval(`(() => { game.teleport(${pos.x}, undefined, ${pos.z}); return 1; })()`);
+    await b.eval(
+      `(() => { game.teleport(${pos.x}, undefined, ${pos.z}); return 1; })()`,
+    );
     await b.sleep(9000);
     for (let k = 0; k < 2; k++) {
       await b.key('Enter', true, 'Enter');
@@ -102,7 +106,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1700 }, async (b) => {
         else { [ex, ez] = rot(${V.eye ? V.eye[0] : 0}, ${V.eye ? V.eye[2] : 0}); [lx, lz] = rot(${V.look ? V.look[0] : 0}, ${V.look ? V.look[2] : 0}); ey = ${V.eye ? V.eye[1] : 3}; ly = ${V.look ? V.look[1] : 0.6}; }
         game.cameraOverride = (dt, cam) => { cam.position.set(P.x + ex, gy + ey, P.z + ez); cam.lookAt(P.x + lx, gy + ly, P.z + lz); if (cam.fov !== 60) { cam.fov = 60; cam.updateProjectionMatrix(); } return true; }; return 1; })()`);
       await b.sleep(2500);
-      await b.eval(`(() => { game.physics.colliderOverlay.enable(false); return 1; })()`);
+      await b.eval(
+        `(() => { game.physics.colliderOverlay.enable(false); return 1; })()`,
+      );
       await b.sleep(600);
       await b.screenshot(`${OUT}/${name}_${V.n}_scene.jpg`, { quality: 90 });
       await b.eval(
@@ -112,9 +118,13 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1700 }, async (b) => {
       await b.screenshot(`${OUT}/${name}_${V.n}_overlay.jpg`, { quality: 90 });
       sp.views.push({
         n: V.n,
-        stats: JSON.parse(await b.eval('JSON.stringify(game.physics.colliderOverlay.stats())')),
+        stats: JSON.parse(
+          await b.eval('JSON.stringify(game.physics.colliderOverlay.stats())'),
+        ),
       });
-      await b.eval(`(() => { game.physics.colliderOverlay.enable(false); return 1; })()`);
+      await b.eval(
+        `(() => { game.physics.colliderOverlay.enable(false); return 1; })()`,
+      );
     }
     if (!o.noSweep) {
       const t0 = Date.now();
@@ -150,8 +160,10 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1700 }, async (b) => {
         r.invisible.length,
         r.ms + ' ms',
       );
-      for (const f of r.walkThrough.slice(0, 8)) console.log('  WT', JSON.stringify(f));
-      for (const f of r.invisible.slice(0, 8)) console.log('  INV', JSON.stringify(f));
+      for (const f of r.walkThrough.slice(0, 8))
+        console.log('  WT', JSON.stringify(f));
+      for (const f of r.invisible.slice(0, 8))
+        console.log('  INV', JSON.stringify(f));
     }
     // parked cars around the spot: none may stand on a fence / prop / another car (tilt > 5 deg or lifted > 0.15 m above the ground)
     sp.parked = JSON.parse(
@@ -176,7 +188,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1700 }, async (b) => {
       JSON.stringify(report, null, 1),
     ); // partial results survive a crash
   }
-  report.errors = [...new Set(b.errors)].filter((e) => !/favicon/.test(e)).slice(0, 20);
+  report.errors = [...new Set(b.errors)]
+    .filter((e) => !/favicon/.test(e))
+    .slice(0, 20);
   if (report.errors.length) console.log('ERRORS', report.errors);
 });
 fs.writeFileSync(

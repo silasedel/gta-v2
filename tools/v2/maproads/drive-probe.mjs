@@ -81,12 +81,14 @@ if (o.interchanges) {
     ends = [];
   for (const e of E)
     if (e.kind === 'motorway_link' && e.synthetic)
-      for (const q of [e.pts[0], e.pts[e.pts.length - 1]]) ends.push([q.x ?? q[0], q.z ?? q[1]]);
+      for (const q of [e.pts[0], e.pts[e.pts.length - 1]])
+        ends.push([q.x ?? q[0], q.z ?? q[1]]);
   const nearEnd = (x, z) =>
     ends.some(([a2, b2]) => Math.abs(a2 - x) < 450 && Math.abs(b2 - z) < 450);
   const pts = [];
   for (const e of E) {
-    if (!e.synthetic || !(e.kind === 'motorway_link' || e.kind === 'motorway')) continue;
+    if (!e.synthetic || !(e.kind === 'motorway_link' || e.kind === 'motorway'))
+      continue;
     const P = e.pts.map((q, i) => [
       q.x ?? q[0],
       q.z ?? q[1],
@@ -124,133 +126,161 @@ if (o.interchanges) {
   }
   // order the runs spatially so each teleport covers neighbours
   pts.sort(
-    (a2, b2) => Math.floor(a2[0][0] / 800) - Math.floor(b2[0][0] / 800) || a2[0][1] - b2[0][1],
+    (a2, b2) =>
+      Math.floor(a2[0][0] / 800) - Math.floor(b2[0][0] / 800) ||
+      a2[0][1] - b2[0][1],
   );
-  routes.push({ name: 'all interchanges', ok: true, km: 0, runs: pts, pts: pts.flat() });
+  routes.push({
+    name: 'all interchanges',
+    ok: true,
+    km: 0,
+    runs: pts,
+    pts: pts.flat(),
+  });
 }
 const out = { at: new Date().toISOString(), build: data.build, routes: [] };
-await withBrowser({ width: 1280, height: 720, maxSeconds: +(o.max || 900) }, async (b) => {
-  await b.goto('http://127.0.0.1:5200/?mute');
-  await b.waitFor(GAME_READY, 480);
-  await b.waitFor("typeof game.teleport === 'function'", 300);
-  await b.eval(`(() => { game.timeExternal = true; game.timeOfDay = 11; return true; })()`);
-  for (const rt of routes) {
-    if (!rt.ok) {
-      out.routes.push(rt);
-      continue;
-    }
-    const res = { name: rt.name, km: rt.km, samples: 0, holes: [], steps: [] };
-    let prevY = null,
-      prevRef = 0,
-      prevRoad = null,
-      prevP = [0, 0];
-    for (let c = 0; c < rt.pts.length; c += 50) {
-      const chunk = rt.pts.slice(c, c + 50);
-      const [cx, cz] = chunk[Math.floor(chunk.length / 2)];
-      await b.waitFor("typeof game.teleport === 'function'", 300);
-      await b.eval(`game.teleport(${cx}, null, ${cz}, 0) || true`);
-      await b
-        .waitFor(
-          `(() => { const s = game.city.streamer; return !s || !s.readyAround || s.readyAround(${cx}, ${cz}, 420); })()`,
-          90,
-        )
-        .catch(() => {});
-      await b.sleep(400);
-      const hs =
-        await b.eval(`(() => { const R = game.RAPIER, W = game.world, QF = R.QueryFilterFlags, FIX = QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS;
+await withBrowser(
+  { width: 1280, height: 720, maxSeconds: +(o.max || 900) },
+  async (b) => {
+    await b.goto('http://127.0.0.1:5200/?mute');
+    await b.waitFor(GAME_READY, 480);
+    await b.waitFor("typeof game.teleport === 'function'", 300);
+    await b.eval(
+      `(() => { game.timeExternal = true; game.timeOfDay = 11; return true; })()`,
+    );
+    for (const rt of routes) {
+      if (!rt.ok) {
+        out.routes.push(rt);
+        continue;
+      }
+      const res = {
+        name: rt.name,
+        km: rt.km,
+        samples: 0,
+        holes: [],
+        steps: [],
+      };
+      let prevY = null,
+        prevRef = 0,
+        prevRoad = null,
+        prevP = [0, 0];
+      for (let c = 0; c < rt.pts.length; c += 50) {
+        const chunk = rt.pts.slice(c, c + 50);
+        const [cx, cz] = chunk[Math.floor(chunk.length / 2)];
+        await b.waitFor("typeof game.teleport === 'function'", 300);
+        await b.eval(`game.teleport(${cx}, null, ${cz}, 0) || true`);
+        await b
+          .waitFor(
+            `(() => { const s = game.city.streamer; return !s || !s.readyAround || s.readyAround(${cx}, ${cz}, 420); })()`,
+            90,
+          )
+          .catch(() => {});
+        await b.sleep(400);
+        const hs =
+          await b.eval(`(() => { const R = game.RAPIER, W = game.world, QF = R.QueryFilterFlags, FIX = QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS;
         const c = game.city; const pts = ${JSON.stringify(chunk)};
         return pts.map(([x, z, y]) => { const g = c.groundHeightAt ? c.groundHeightAt(x, z, (y ?? 0) + 1.2) : null; const ref = (Number.isFinite(g) ? g : (y ?? 0)) || 0; const top = ref + 1.8;
           const h = W.castRay(new R.Ray({ x, y: top, z }, { x: 0, y: -1, z: 0 }), 40, true, FIX); return [ref, h ? +(top - h.timeOfImpact).toFixed(2) : null]; }); })()`);
-      // a miss to the sea plane (-8) right after a teleport is usually a tile whose colliders are not in yet: wait and sample again
-      if (hs.some(([ref, y]) => y == null || y < ref - 1.5)) {
-        await b.sleep(4000);
-        const again =
-          await b.eval(`(() => { const R = game.RAPIER, W = game.world, QF = R.QueryFilterFlags, FIX = QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS; const c = game.city; const pts = ${JSON.stringify(chunk)};
+        // a miss to the sea plane (-8) right after a teleport is usually a tile whose colliders are not in yet: wait and sample again
+        if (hs.some(([ref, y]) => y == null || y < ref - 1.5)) {
+          await b.sleep(4000);
+          const again =
+            await b.eval(`(() => { const R = game.RAPIER, W = game.world, QF = R.QueryFilterFlags, FIX = QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS; const c = game.city; const pts = ${JSON.stringify(chunk)};
           return pts.map(([x, z, y]) => { const g = c.groundHeightAt ? c.groundHeightAt(x, z, (y ?? 0) + 1.2) : null; const ref = (Number.isFinite(g) ? g : (y ?? 0)) || 0; const top = ref + 1.8;
             const h = W.castRay(new R.Ray({ x, y: top, z }, { x: 0, y: -1, z: 0 }), 40, true, FIX); return [ref, h ? +(top - h.timeOfImpact).toFixed(2) : null]; }); })()`);
-        for (let k = 0; k < hs.length; k++) hs[k] = again[k];
-        // still missing: go to that very spot (its tile may be outside the teleport's streaming radius) and sample it alone
-        for (let k = 0, n = 0; k < hs.length && n < 60; k++) {
-          // every miss (was 12: the rest of a 50-point chunk beyond the 250 m collider radius stayed -8)
-          const [ref, y] = hs[k];
-          if (!(y == null || y < ref - 1.5)) continue;
-          n++;
-          const [px, pz, py] = chunk[k];
-          await b.eval(`game.teleport(${px}, null, ${pz}, 0) || true`);
-          await b
-            .waitFor(
-              `(() => { const s = game.city.streamer; return !s || !s.readyAround || s.readyAround(${px}, ${pz}, 120); })()`,
-              60,
-            )
-            .catch(() => {});
-          await b.sleep(1500);
-          hs[k] =
-            await b.eval(`(() => { const R = game.RAPIER, W = game.world, QF = R.QueryFilterFlags, FIX = QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS; const c = game.city; const x = ${px}, z = ${pz}, y = ${py ?? 'null'};
+          for (let k = 0; k < hs.length; k++) hs[k] = again[k];
+          // still missing: go to that very spot (its tile may be outside the teleport's streaming radius) and sample it alone
+          for (let k = 0, n = 0; k < hs.length && n < 60; k++) {
+            // every miss (was 12: the rest of a 50-point chunk beyond the 250 m collider radius stayed -8)
+            const [ref, y] = hs[k];
+            if (!(y == null || y < ref - 1.5)) continue;
+            n++;
+            const [px, pz, py] = chunk[k];
+            await b.eval(`game.teleport(${px}, null, ${pz}, 0) || true`);
+            await b
+              .waitFor(
+                `(() => { const s = game.city.streamer; return !s || !s.readyAround || s.readyAround(${px}, ${pz}, 120); })()`,
+                60,
+              )
+              .catch(() => {});
+            await b.sleep(1500);
+            hs[k] =
+              await b.eval(`(() => { const R = game.RAPIER, W = game.world, QF = R.QueryFilterFlags, FIX = QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS; const c = game.city; const x = ${px}, z = ${pz}, y = ${py ?? 'null'};
             const g = c.groundHeightAt ? c.groundHeightAt(x, z, (y ?? 0) + 1.2) : null; const ref = (Number.isFinite(g) ? g : (y ?? 0)) || 0; const top = ref + 1.8;
             const h = W.castRay(new R.Ray({ x, y: top, z }, { x: 0, y: -1, z: 0 }), 40, true, FIX); return [ref, h ? +(top - h.timeOfImpact).toFixed(2) : null]; })()`);
+          }
         }
+        hs.forEach(([ref, y], i) => {
+          const p = chunk[i];
+          res.samples++;
+          if (y == null || Math.abs(y - ref) > (o.interchanges ? 0.15 : 1.5))
+            res.holes.push({
+              at: [p[0], p[1]],
+              road: p[3],
+              expect: +ref.toFixed(2),
+              got: y,
+            });
+          const lim = o.interchanges ? 0.15 : 0.6;
+          if (
+            y != null &&
+            prevY != null &&
+            prevRoad === p[3] &&
+            Math.hypot(p[0] - prevP[0], p[1] - prevP[1]) < 8 &&
+            Math.abs(y - prevY - (ref - prevRef)) > lim
+          )
+            res.steps.push({
+              at: [p[0], p[1]],
+              road: p[3],
+              dy: +(y - prevY).toFixed(2),
+              expectDy: +(ref - prevRef).toFixed(2),
+            });
+          prevY = y;
+          prevRef = ref;
+          prevRoad = p[3];
+          prevP = p;
+        });
       }
-      hs.forEach(([ref, y], i) => {
-        const p = chunk[i];
-        res.samples++;
-        if (y == null || Math.abs(y - ref) > (o.interchanges ? 0.15 : 1.5))
-          res.holes.push({ at: [p[0], p[1]], road: p[3], expect: +ref.toFixed(2), got: y });
-        const lim = o.interchanges ? 0.15 : 0.6;
-        if (
-          y != null &&
-          prevY != null &&
-          prevRoad === p[3] &&
-          Math.hypot(p[0] - prevP[0], p[1] - prevP[1]) < 8 &&
-          Math.abs(y - prevY - (ref - prevRef)) > lim
-        )
-          res.steps.push({
-            at: [p[0], p[1]],
-            road: p[3],
-            dy: +(y - prevY).toFixed(2),
-            expectDy: +(ref - prevRef).toFixed(2),
-          });
-        prevY = y;
-        prevRef = ref;
-        prevRoad = p[3];
-        prevP = p;
-      });
+      res.ok = res.holes.length === 0 && res.steps.length === 0;
+      res.nHoles = res.holes.length;
+      res.nSteps = res.steps.length;
+      res.holes = res.holes.slice(0, 40);
+      res.steps = res.steps.slice(0, 40);
+      console.log(
+        rt.name,
+        rt.km,
+        'km',
+        res.samples,
+        'samples',
+        'holes',
+        res.holes.length,
+        'steps',
+        res.steps.length,
+        JSON.stringify(res.holes.slice(0, 3)),
+        JSON.stringify(res.steps.slice(0, 3)),
+      );
+      out.routes.push(res);
     }
-    res.ok = res.holes.length === 0 && res.steps.length === 0;
-    res.nHoles = res.holes.length;
-    res.nSteps = res.steps.length;
-    res.holes = res.holes.slice(0, 40);
-    res.steps = res.steps.slice(0, 40);
-    console.log(
-      rt.name,
-      rt.km,
-      'km',
-      res.samples,
-      'samples',
-      'holes',
-      res.holes.length,
-      'steps',
-      res.steps.length,
-      JSON.stringify(res.holes.slice(0, 3)),
-      JSON.stringify(res.steps.slice(0, 3)),
-    );
-    out.routes.push(res);
-  }
-  if (o.shot) {
-    for (const s of String(o.shot).split(';')) {
-      const [nm, rest] = s.split('@');
-      const [x, z, hd] = rest.split(',').map(Number);
-      await b.eval(`game.teleport(${x}, null, ${z}, ${hd || 0}) || true`);
-      await b
-        .waitFor(`(() => { const s = game.city.streamer; return !s || s.pending() === 0; })()`, 120)
-        .catch(() => {});
-      await b.sleep(4000);
-      const f = path.resolve('docs/v2/shots/maproads', nm + '.png');
-      fs.mkdirSync(path.dirname(f), { recursive: true });
-      console.log('SHOT', await b.screenshot(f));
+    if (o.shot) {
+      for (const s of String(o.shot).split(';')) {
+        const [nm, rest] = s.split('@');
+        const [x, z, hd] = rest.split(',').map(Number);
+        await b.eval(`game.teleport(${x}, null, ${z}, ${hd || 0}) || true`);
+        await b
+          .waitFor(
+            `(() => { const s = game.city.streamer; return !s || s.pending() === 0; })()`,
+            120,
+          )
+          .catch(() => {});
+        await b.sleep(4000);
+        const f = path.resolve('docs/v2/shots/maproads', nm + '.png');
+        fs.mkdirSync(path.dirname(f), { recursive: true });
+        console.log('SHOT', await b.screenshot(f));
+      }
     }
-  }
-  if (b.errors.length) out.consoleErrors = [...new Set(b.errors)].slice(0, 12);
-});
+    if (b.errors.length)
+      out.consoleErrors = [...new Set(b.errors)].slice(0, 12);
+  },
+);
 fs.writeFileSync(
   path.resolve('docs/v2/reports/maproads-drive-probe.json'),
   JSON.stringify(out, null, 1),

@@ -130,8 +130,12 @@ export function createNeeds(sys) {
     body.fatKg = S.fatKg;
     body.leanKg = S.leanKg;
     body.weightKg = S.fatKg + S.leanKg;
-    body.fat = clamp((S.fatKg - BODY.minFatKg) / (BODY.maxFatKg - BODY.minFatKg));
-    body.muscle = clamp((S.leanKg - BODY.minLeanKg) / (BODY.maxLeanKg - BODY.minLeanKg));
+    body.fat = clamp(
+      (S.fatKg - BODY.minFatKg) / (BODY.maxFatKg - BODY.minFatKg),
+    );
+    body.muscle = clamp(
+      (S.leanKg - BODY.minLeanKg) / (BODY.maxLeanKg - BODY.minLeanKg),
+    );
     body.bodyFatPct = S.fatKg / (S.fatKg + S.leanKg);
   }
   const weight = () => S.fatKg + S.leanKg;
@@ -164,7 +168,9 @@ export function createNeeds(sys) {
   Object.defineProperty(N, 'bacText', { get: () => bacOf().toFixed(2) + '%' });
   Object.defineProperty(N, 'raw', { get: () => S });
   const tiredness = () =>
-    host.settings?.tirednessEnabled === false ? 0 : ramp(S.awakeMin / 60, 16, 40);
+    host.settings?.tirednessEnabled === false
+      ? 0
+      : ramp(S.awakeMin / 60, 16, 40);
   N.bacLevel = () => {
     const b = bacOf();
     for (const [min, name] of BAC_LEVELS) if (b >= min) return name;
@@ -181,8 +187,10 @@ export function createNeeds(sys) {
   N.canIngest = (def, kind) => {
     const full = S.gutGrams / BODY.stomachGrams;
     if (kind === 'eat' && full >= 1.0) return { ok: false, reason: 'too_full' };
-    if (kind === 'drink' && full >= 1.2) return { ok: false, reason: 'too_full' };
-    if (S.sick > 0.75 && kind === 'eat') return { ok: false, reason: 'too_sick' };
+    if (kind === 'drink' && full >= 1.2)
+      return { ok: false, reason: 'too_full' };
+    if (S.sick > 0.75 && kind === 'eat')
+      return { ok: false, reason: 'too_sick' };
     return { ok: true };
   };
   // One portion (bite or sip) goes down. `n` is the nutrition of THAT portion.
@@ -219,12 +227,19 @@ export function createNeeds(sys) {
     if (!opts.spoiled) {
       S.healPool = Math.min(
         70,
-        S.healPool + (kcal * BODY.healPerKcal + protein * BODY.healPerProteinG) * q,
+        S.healPool +
+          (kcal * BODY.healPerKcal + protein * BODY.healPerProteinG) * q,
       );
-      S.staminaPool = Math.min(120, S.staminaPool + carbs * 0.45 + sugar * 0.35 + fat * 0.1);
+      S.staminaPool = Math.min(
+        120,
+        S.staminaPool + carbs * 0.45 + sugar * 0.35 + fat * 0.1,
+      );
     }
     S.hydration = clamp(
-      S.hydration + water / 2200 - (alcoholG * 10) / 2200 - (caffeine * 0.4) / 2200,
+      S.hydration +
+        water / 2200 -
+        (alcoholG * 10) / 2200 -
+        (caffeine * 0.4) / 2200,
     );
     if (alcoholG > 0) S.alcoholGut += alcoholG;
     if (caffeine > 0) {
@@ -233,20 +248,28 @@ export function createNeeds(sys) {
       emit('caffeine', { mg: caffeine, total: S.caffeine + S.caffeineGut });
     }
     const ex = opts.def?.effects || {};
-    if (ex.heal?.amount && opts.portionOf) heal(ex.heal.amount / opts.portionOf);
+    if (ex.heal?.amount && opts.portionOf)
+      heal(ex.heal.amount / opts.portionOf);
     if (ex.stamina?.amount && opts.portionOf)
-      P.stamina = clamp(num(P.stamina, 100) + ex.stamina.amount / opts.portionOf, 0, 100);
+      P.stamina = clamp(
+        num(P.stamina, 100) + ex.stamina.amount / opts.portionOf,
+        0,
+        100,
+      );
     if (ex.sprint && opts.portionOf && !caffeine)
       S.kick = Math.min(1.6, S.kick + (ex.sprint.amount || 1) / opts.portionOf);
-    if (ex.sick && opts.portionOf) makeSick((ex.sick.amount || 0.5) / opts.portionOf, 'bad_food');
+    if (ex.sick && opts.portionOf)
+      makeSick((ex.sick.amount || 0.5) / opts.portionOf, 'bad_food');
     if (opts.spoiled) makeSick(0.28, 'spoiled');
-    else if (kind === 'eat' && S.gutGrams / BODY.stomachGrams > 0.92) makeSick(0.06, 'overeating');
+    else if (kind === 'eat' && S.gutGrams / BODY.stomachGrams > 0.92)
+      makeSick(0.06, 'overeating');
     sys.stats?.add('kcalEaten', kcal);
     if (alcoholG) sys.stats?.add('alcoholGrams', alcoholG);
     return { ok: true };
   };
   function heal(hp) {
-    if (num(P.health, 100) > 0) P.health = Math.min(100, num(P.health, 100) + hp);
+    if (num(P.health, 100) > 0)
+      P.health = Math.min(100, num(P.health, 100) + hp);
   }
   function makeSick(amount, cause) {
     S.sickPending = clamp(S.sickPending + amount, 0, 1);
@@ -261,7 +284,9 @@ export function createNeeds(sys) {
     if (hp) heal(hp);
     if (
       e.cure ||
-      /antacid|stomach|nausea/.test((def?.tags || []).join(' ') + ' ' + (def?.sub || ''))
+      /antacid|stomach|nausea/.test(
+        (def?.tags || []).join(' ') + ' ' + (def?.sub || ''),
+      )
     ) {
       S.sick *= 0.3;
       S.sickPending *= 0.3;
@@ -300,8 +325,10 @@ export function createNeeds(sys) {
     S.burnedToday += kcal;
     S.exerciseKcalToday += kcal;
     if (kind === 'gym_weights') S.muscleStim += m * intensity;
-    else if (kind === 'swim' || kind === 'sport') S.muscleStim += m * 0.35 * intensity;
-    else if (kind === 'run' || kind === 'gym_cardio') S.muscleStim += m * 0.15 * intensity;
+    else if (kind === 'swim' || kind === 'sport')
+      S.muscleStim += m * 0.35 * intensity;
+    else if (kind === 'run' || kind === 'gym_cardio')
+      S.muscleStim += m * 0.15 * intensity;
     S.hygiene = clamp(S.hygiene - m * 0.0015 * intensity);
     S.hydration = clamp(S.hydration - m * 0.0012 * intensity);
     sys.stats?.add('exerciseMinutes', m);
@@ -328,17 +355,24 @@ export function createNeeds(sys) {
     } else S.healPool -= hOut * 0.08; // nothing to heal: the reserve lasts ("well fed")
     const stOut = S.staminaPool * (1 - Math.exp(-m / 10));
     S.staminaPool -= stOut;
-    if (!ctx.sprinting) P.stamina = clamp(num(P.stamina, 100) + stOut * 0.6, 0, 100);
+    if (!ctx.sprinting)
+      P.stamina = clamp(num(P.stamina, 100) + stOut * 0.6, 0, 100);
     // energy burn
     const met = ctx.met ?? MET.idle;
-    const burn = (1 + (met - 1) * (ctx.unscaled ? 1 : BODY.activityScale)) * W * 0.0175 * m;
+    const burn =
+      (1 + (met - 1) * (ctx.unscaled ? 1 : BODY.activityScale)) *
+      W *
+      0.0175 *
+      m;
     S.burnedToday += burn;
     if (met >= 6) {
       S.exerciseKcalToday += (met - 1) * BODY.activityScale * W * 0.0175 * m;
       S.muscleStim += m * BODY.activityScale * (ctx.swimming ? 0.35 : 0.15);
     }
     // water
-    S.hydration = clamp(S.hydration - m * (ctx.asleep ? 0.00025 : 0.00045) * (met >= 6 ? 1.6 : 1));
+    S.hydration = clamp(
+      S.hydration - m * (ctx.asleep ? 0.00025 : 0.00045) * (met >= 6 ? 1.6 : 1),
+    );
     // alcohol: first-order absorption (slower on a full stomach), zero-order elimination
     if (S.alcoholGut > 0) {
       const k = HALF(10 + 18 * clamp(S.gutGrams / 600));
@@ -350,16 +384,21 @@ export function createNeeds(sys) {
     if (S.alcoholBlood > 0)
       S.alcoholBlood = Math.max(
         0,
-        S.alcoholBlood - BODY.eliminationPctPerHour * BODY.widmarkR * W * 10 * (m / 60),
+        S.alcoholBlood -
+          BODY.eliminationPctPerHour * BODY.widmarkR * W * 10 * (m / 60),
       );
     const bac = bacOf();
     if (bac > S.peakBac) S.peakBac = bac;
     if (bac <= 0.005 && S.peakBac > 0) {
-      if (S.peakBac >= 0.12) S.hangover = Math.max(S.hangover, clamp((S.peakBac - 0.08) / 0.14));
+      if (S.peakBac >= 0.12)
+        S.hangover = Math.max(S.hangover, clamp((S.peakBac - 0.08) / 0.14));
       S.peakBac = 0;
     }
     if (S.hangover > 0 && bac <= 0.005)
-      S.hangover = Math.max(0, S.hangover - m / (360 * (S.hydration > 0.6 ? 0.7 : 1)));
+      S.hangover = Math.max(
+        0,
+        S.hangover - m / (360 * (S.hydration > 0.6 ? 0.7 : 1)),
+      );
     // caffeine
     if (S.caffeineGut > 0) {
       const a = S.caffeineGut * (1 - Math.exp(-HALF(12) * m));
@@ -382,12 +421,14 @@ export function createNeeds(sys) {
       if (S.sick > 0.5 && !ctx.asleep) N.vomit();
     }
     if (S.sick > 0) {
-      if (num(P.health, 100) > 15) P.health = Math.max(15, P.health - 2 * S.sick * (m / 60));
+      if (num(P.health, 100) > 15)
+        P.health = Math.max(15, P.health - 2 * S.sick * (m / 60));
       S.sick = Math.max(0, S.sick - m / 180);
     }
     if (S.vomitCd > 0) S.vomitCd = Math.max(0, S.vomitCd - m);
     // alcohol poisoning
-    if (bac >= 0.4 && num(P.health, 100) > 5) P.health = Math.max(5, P.health - 12 * (m / 60));
+    if (bac >= 0.4 && num(P.health, 100) > 5)
+      P.health = Math.max(5, P.health - 12 * (m / 60));
     // awake time and hygiene
     if (ctx.asleep) S.awakeMin = Math.max(0, S.awakeMin - m * 3);
     else S.awakeMin += m * rate();
@@ -416,23 +457,34 @@ export function createNeeds(sys) {
     const tired = t * (1 - 0.5 * cafSat);
     fx.drunk = ramp(bac, 0.03, 0.22);
     fx.nausea = on
-      ? clamp(S.sick + 0.35 * S.hangover + ramp(S.gutGrams / BODY.stomachGrams, 1.05, 1.3) * 0.5)
+      ? clamp(
+          S.sick +
+            0.35 * S.hangover +
+            ramp(S.gutGrams / BODY.stomachGrams, 1.05, 1.3) * 0.5,
+        )
       : 0;
     fx.wobble = clamp(
-      Math.pow(fx.drunk, 1.2) + 0.5 * (on ? S.sick : 0) + 0.25 * ramp(tired, 0.6, 1),
+      Math.pow(fx.drunk, 1.2) +
+        0.5 * (on ? S.sick : 0) +
+        0.25 * ramp(tired, 0.6, 1),
     );
     fx.blur = clamp(ramp(bac, 0.1, 0.26) + 0.4 * ramp(tired, 0.5, 1));
     fx.steerNoise = clamp(ramp(bac, 0.05, 0.2) + 0.3 * ramp(tired, 0.6, 1));
     fx.jitter = on ? ramp(S.caffeine, 350, 700) : 0;
     fx.aimSway = clamp(
-      ramp(bac, 0.04, 0.2) * 0.8 + fx.jitter * 0.5 + 0.3 * tired + 0.3 * (on ? S.sick : 0),
+      ramp(bac, 0.04, 0.2) * 0.8 +
+        fx.jitter * 0.5 +
+        0.3 * tired +
+        0.3 * (on ? S.sick : 0),
     );
     fx.drowsy = ramp(tired, 0.35, 1);
     fx.hangover = on ? S.hangover : 0;
     fx.overLimit = bac >= 0.08;
     const kick = on ? Math.min(1, S.kick) : 0;
     const fatPenalty =
-      1 - 0.06 * clamp((S.fatKg - BODY.startFatKg) / (BODY.maxFatKg - BODY.startFatKg));
+      1 -
+      0.06 *
+        clamp((S.fatKg - BODY.startFatKg) / (BODY.maxFatKg - BODY.startFatKg));
     fx.exhausted = num(P.stamina, 100) <= 0.5;
     fx.sprintMul =
       (1 + 0.12 * kick) *
@@ -443,8 +495,16 @@ export function createNeeds(sys) {
       (fx.exhausted ? 0.62 : 1);
     fx.staminaDrainMul =
       (1 - 0.4 * kick) *
-      (1 + 0.5 * clamp((S.fatKg - BODY.startFatKg) / (BODY.maxFatKg - BODY.startFatKg))) *
-      (1 - 0.25 * clamp((S.leanKg - BODY.startLeanKg) / (BODY.maxLeanKg - BODY.startLeanKg))) *
+      (1 +
+        0.5 *
+          clamp(
+            (S.fatKg - BODY.startFatKg) / (BODY.maxFatKg - BODY.startFatKg),
+          )) *
+      (1 -
+        0.25 *
+          clamp(
+            (S.leanKg - BODY.startLeanKg) / (BODY.maxLeanKg - BODY.startLeanKg),
+          )) *
       (1 + 0.3 * tired);
     fx.staminaRegenMul =
       (1 - 0.5 * tired) *
@@ -452,14 +512,17 @@ export function createNeeds(sys) {
       (1 - 0.3 * (on ? S.hangover : 0)) *
       (0.7 + 0.3 * ramp(S.hydration, 0.15, 0.5)) *
       (1 - 0.3 * fx.jitter);
-    fx.healMul = (1 - 0.4 * (on ? S.sick : 0)) * (0.8 + 0.2 * ramp(S.hydration, 0.15, 0.5));
+    fx.healMul =
+      (1 - 0.4 * (on ? S.sick : 0)) *
+      (0.8 + 0.2 * ramp(S.hydration, 0.15, 0.5));
     fx.roll = fx.wobble * 0.06;
   }
 
   function levelEvents() {
     const lv = N.bacLevel();
     if (lv !== lastBacLevel) {
-      const rank = (x) => (x ? BAC_LEVELS.length - BAC_LEVELS.findIndex((b) => b[1] === x) : 0);
+      const rank = (x) =>
+        x ? BAC_LEVELS.length - BAC_LEVELS.findIndex((b) => b[1] === x) : 0;
       if (rank(lv) > rank(lastBacLevel)) {
         emit('drunk', { bac: bacOf(), level: lv });
         if (lv === 'drunk') sys.stats?.add('timesDrunk', 1);
@@ -471,7 +534,9 @@ export function createNeeds(sys) {
       if (
         tl &&
         TIRED_LEVELS.findIndex((x) => x[1] === tl) <=
-          (lastTiredLevel ? TIRED_LEVELS.findIndex((x) => x[1] === lastTiredLevel) : 99)
+          (lastTiredLevel
+            ? TIRED_LEVELS.findIndex((x) => x[1] === lastTiredLevel)
+            : 99)
       )
         emit('tired', { level: tl, awakeHours: S.awakeMin / 60 });
       lastTiredLevel = tl;
@@ -484,7 +549,8 @@ export function createNeeds(sys) {
     const speed = num(st.speed),
       swim = !!P.swimming,
       inVeh = !!st.inVehicle;
-    const sprinting = !inVeh && ((!!st.sprint && speed > 4.5) || (swim && speed > 2.4));
+    const sprinting =
+      !inVeh && ((!!st.sprint && speed > 4.5) || (swim && speed > 2.4));
     const met = inVeh
       ? MET.drive
       : swim
@@ -501,20 +567,27 @@ export function createNeeds(sys) {
               ? MET.walk
               : MET.idle;
     const gm = sys.time
-      ? sys.time.toGameMinutes(realDt) * (sys.time.paused ? 0 : sys.time.rate || 1)
+      ? sys.time.toGameMinutes(realDt) *
+        (sys.time.paused ? 0 : sys.time.rate || 1)
       : realDt / 6;
-    if (!(num(P.health, 100) <= 0)) N.advance(gm, { met, sprinting, swimming: swim });
+    if (!(num(P.health, 100) <= 0))
+      N.advance(gm, { met, sprinting, swimming: swim });
     refreshEffects();
     // stamina (real-time: this is moment-to-moment feel, not physiology)
     let s = num(P.stamina, 100);
-    if (sprinting) s -= realDt * (100 / 75) * fx.staminaDrainMul * (swim ? 0.8 : 1);
+    if (sprinting)
+      s -= realDt * (100 / 75) * fx.staminaDrainMul * (swim ? 0.8 : 1);
     else s += realDt * (100 / (speed > 3 ? 45 : 20)) * fx.staminaRegenMul;
     P.stamina = clamp(s, 0, 100);
     if (enabled()) {
       levelEvents();
       // consequences of going far too far
       if (bacOf() >= 0.3 && !N.blackingOut) N.passOut('alcohol');
-      else if (host.settings?.tirednessEnabled !== false && S.awakeMin >= 48 * 60 && !N.blackingOut)
+      else if (
+        host.settings?.tirednessEnabled !== false &&
+        S.awakeMin >= 48 * 60 &&
+        !N.blackingOut
+      )
         N.passOut('exhaustion');
     }
     sys.stats?.max('peakBac', bacOf());
@@ -528,12 +601,21 @@ export function createNeeds(sys) {
   };
 
   // ---------------------------------------------------------------- sleep, waiting, passing out, showers
-  const QUALITY = { home: 1, hotel: 1.05, yacht: 1.05, car: 0.6, bench: 0.4, floor: 0.35 };
+  const QUALITY = {
+    home: 1,
+    hotel: 1.05,
+    yacht: 1.05,
+    car: 0.6,
+    bench: 0.4,
+    floor: 0.35,
+  };
   N.canSleep = (opts = {}) => {
     const place = opts.place || 'home';
     if (num(P.health, 100) <= 0) return { ok: false, reason: 'dead' };
-    if (num(host.wanted?.level ?? P.wanted) > 0) return { ok: false, reason: 'wanted' };
-    if (P.state?.inVehicle && place !== 'car') return { ok: false, reason: 'in_vehicle' };
+    if (num(host.wanted?.level ?? P.wanted) > 0)
+      return { ok: false, reason: 'wanted' };
+    if (P.state?.inVehicle && place !== 'car')
+      return { ok: false, reason: 'in_vehicle' };
     if (
       (place === 'home' || place === 'hotel') &&
       opts.propertyId &&
@@ -541,7 +623,8 @@ export function createNeeds(sys) {
       !sys.property.hasFeature(opts.propertyId, 'bed')
     )
       return { ok: false, reason: 'no_bed' };
-    if (S.awakeMin < 60 && !opts.force) return { ok: false, reason: 'not_tired' };
+    if (S.awakeMin < 60 && !opts.force)
+      return { ok: false, reason: 'not_tired' };
     return { ok: true };
   };
   N.sleep = async (opts = {}) => {
@@ -573,18 +656,29 @@ export function createNeeds(sys) {
     const healed = num(P.health, 100) - before;
     sys.stats?.add('timesSlept', 1);
     sys.stats?.add('hoursSlept', hours);
-    emit('sleepEnd', { place, hours, healed, propertyId: opts.propertyId || null });
+    emit('sleepEnd', {
+      place,
+      hours,
+      healed,
+      propertyId: opts.propertyId || null,
+    });
     let saved = null;
     if (
       opts.save !== false &&
       (place === 'home' || place === 'hotel' || place === 'yacht') &&
       sys.save?.loaded
     )
-      saved = await sys.save.save({ kind: 'manual', reason: 'sleep', thumb: true });
+      saved = await sys.save.save({
+        kind: 'manual',
+        reason: 'sleep',
+        thumb: true,
+      });
     return { ok: true, hours, healed, saved: saved ? saved.ok : false };
   };
   N.wait = (gameMinutes) =>
-    sys.time ? sys.time.skip(clamp(num(gameMinutes), 0, 24 * 60), { reason: 'wait' }) : null;
+    sys.time
+      ? sys.time.skip(clamp(num(gameMinutes), 0, 24 * 60), { reason: 'wait' })
+      : null;
 
   // Drunk or exhausted past the limit: Nico goes down where he stands and wakes hours later. In a rough area
   // someone may have been through his pockets.
@@ -592,7 +686,8 @@ export function createNeeds(sys) {
     if (N.blackingOut) return null;
     N.blackingOut = true;
     try {
-      const hours = cause === 'alcohol' ? 5 + 2 * hash01('po', sys.time?.now ?? 0) : 6;
+      const hours =
+        cause === 'alcohol' ? 5 + 2 * hash01('po', sys.time?.now ?? 0) : 6;
       emit('passedOut', { cause, hours });
       sys.stats?.add('timesPassedOut', 1);
       N.advance(hours * 60, { met: MET.sleep, asleep: true, unscaled: true });
@@ -602,17 +697,24 @@ export function createNeeds(sys) {
       const d = sys.economy?.here?.();
       const indoors =
         !!host.currentInterior ||
-        !!(sys.property && P.position && sys.property.isPrivateSpot?.(P.position.x, P.position.z));
+        !!(
+          sys.property &&
+          P.position &&
+          sys.property.isPrivateSpot?.(P.position.x, P.position.z)
+        );
       if (
         !indoors &&
         sys.wallet &&
         sys.wallet.cash > 0 &&
         hash01('rob', sys.time?.now ?? 0) < 0.25 + 0.6 * (d?.crime ?? 0.35)
       )
-        stolen = sys.wallet.lose(0.4 + 0.5 * hash01('amt', sys.time?.now ?? 0), {
-          reason: 'pickpocket',
-          by: 'while passed out',
-        });
+        stolen = sys.wallet.lose(
+          0.4 + 0.5 * hash01('amt', sys.time?.now ?? 0),
+          {
+            reason: 'pickpocket',
+            by: 'while passed out',
+          },
+        );
       refreshEffects();
       emit('wokeUp', { cause, hours, stolen });
       return { hours, stolen };
@@ -626,7 +728,10 @@ export function createNeeds(sys) {
     S.lastShowerAt = sys.time?.now ?? 0;
     S.hangover *= 0.8;
     sys.stats?.add('showers', 1);
-    emit('shower', { place: opts.place || null, propertyId: opts.propertyId || null });
+    emit('shower', {
+      place: opts.place || null,
+      propertyId: opts.propertyId || null,
+    });
     return true;
   };
 
@@ -653,14 +758,17 @@ export function createNeeds(sys) {
       if (S.muscleStim >= 10) {
         S.idleDays = 0;
         const gain =
-          Math.min(0.06, (S.muscleStim / 30) * 0.02) * (S.proteinToday >= 80 ? 1 : 0.7) * speed;
+          Math.min(0.06, (S.muscleStim / 30) * 0.02) *
+          (S.proteinToday >= 80 ? 1 : 0.7) *
+          speed;
         S.leanKg = clamp(S.leanKg + gain, BODY.minLeanKg, BODY.maxLeanKg);
       } else {
         S.idleDays += 1;
         if (S.idleDays > 3 && S.leanKg > BODY.startLeanKg)
           S.leanKg = Math.max(BODY.startLeanKg, S.leanKg - 0.008 * speed);
       }
-      changed = Math.abs(S.fatKg - fat0) > 1e-6 || Math.abs(S.leanKg - lean0) > 1e-6;
+      changed =
+        Math.abs(S.fatKg - fat0) > 1e-6 || Math.abs(S.leanKg - lean0) > 1e-6;
     }
     const row = {
       day: dayNumber,
@@ -679,7 +787,12 @@ export function createNeeds(sys) {
     S.lastBodyDay = dayNumber;
     syncBody();
     if (changed)
-      emit('bodyChanged', { fat: body.fat, muscle: body.muscle, weightKg: body.weightKg, row });
+      emit('bodyChanged', {
+        fat: body.fat,
+        muscle: body.muscle,
+        weightKg: body.weightKg,
+        row,
+      });
     return row;
   };
 

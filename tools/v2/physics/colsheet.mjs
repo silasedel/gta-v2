@@ -13,7 +13,10 @@ for (let i = 0; i < a.length; i++)
   }
 const DIR = 'docs/v2/shots/r2-physics/colliders';
 const rep = JSON.parse(
-  fs.readFileSync(`docs/v2/reports/physics-colaudit${o.tag ? '-' + o.tag : ''}.json`, 'utf8'),
+  fs.readFileSync(
+    `docs/v2/reports/physics-colaudit${o.tag ? '-' + o.tag : ''}.json`,
+    'utf8',
+  ),
 );
 const rows = [];
 for (const [spot, S] of Object.entries(rep.spots))
@@ -21,14 +24,24 @@ for (const [spot, S] of Object.entries(rep.spots))
     const sc = path.resolve(DIR, `${spot}_${V.n}_scene.jpg`),
       ov = path.resolve(DIR, `${spot}_${V.n}_overlay.jpg`);
     if (fs.existsSync(sc) && fs.existsSync(ov))
-      rows.push({ spot, view: V.n, sc, ov, stats: V.stats, sweep: S.sweep, parked: S.parked });
+      rows.push({
+        spot,
+        view: V.n,
+        sc,
+        ov,
+        stats: V.stats,
+        sweep: S.sweep,
+        parked: S.parked,
+      });
   }
 const fmt = (r) => {
   const w = r.sweep;
   if (!w) return '';
   return (
     `ray sweep: ${w.rays} rays from ${w.points} standing points - walk-through ${w.walkThrough.length}, invisible walls ${w.invisible.length}` +
-    (r.parked ? ` | parked cars ${r.parked.cars.length}, on something ${r.parked.bad.length}` : '')
+    (r.parked
+      ? ` | parked cars ${r.parked.cars.length}, on something ${r.parked.bad.length}`
+      : '')
   );
 };
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>

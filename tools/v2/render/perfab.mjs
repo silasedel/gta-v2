@@ -34,16 +34,22 @@ await withBrowser(
   },
   async (b) => {
     await b.goto('http://127.0.0.1:5200/?mute');
-    await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 600);
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      600,
+    );
     await startGame(b);
     await b.eval(
       `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; game.timeOfDay = 11; game.weather?.hold?.(true); game.weather?.set?.('clear', { instant: true }); game.quality.set?.('high', { manual: true }); return 1; })()`,
     );
     await b.eval(fs.readFileSync('tools/v2/s1-perf.page.js', 'utf8'));
-    rep.info = await b.eval('JSON.stringify({ q: game.quality.name, dpr: devicePixelRatio })');
+    rep.info = await b.eval(
+      'JSON.stringify({ q: game.quality.name, dpr: devicePixelRatio })',
+    );
     const stream = async (n = 40) => {
       for (let i = 0; i < n; i++) {
-        if ((await b.eval('(game.city?.streamer?.pending?.() ?? 0)')) < 3) break;
+        if ((await b.eval('(game.city?.streamer?.pending?.() ?? 0)')) < 3)
+          break;
         await b.sleep(1000);
       }
     };
@@ -64,7 +70,9 @@ await withBrowser(
         for (const [m, js] of MODES) {
           await b.eval(`(() => { ${js} return 1; })()`);
           await b.sleep(2000);
-          const p = JSON.parse(await b.eval('window.__pf.measure(2500).then(JSON.stringify)'));
+          const p = JSON.parse(
+            await b.eval('window.__pf.measure(2500).then(JSON.stringify)'),
+          );
           const pr = await b.eval(
             'JSON.stringify([game.renderer.getPixelRatio(), game.post.internalSize])',
           );
@@ -96,8 +104,15 @@ await withBrowser(
           R[m][0].pr,
         );
     }
-    rep.errors = [...new Set(b.errors)].filter((e) => !/favicon/.test(e)).slice(0, 20);
+    rep.errors = [...new Set(b.errors)]
+      .filter((e) => !/favicon/.test(e))
+      .slice(0, 20);
   },
 );
-fs.writeFileSync(`docs/v2/reports/render-perf-${TAG}.json`, JSON.stringify(rep, null, 1));
-console.log(rep.errors.length ? 'ERRORS\n' + rep.errors.join('\n') : 'no errors');
+fs.writeFileSync(
+  `docs/v2/reports/render-perf-${TAG}.json`,
+  JSON.stringify(rep, null, 1),
+);
+console.log(
+  rep.errors.length ? 'ERRORS\n' + rep.errors.join('\n') : 'no errors',
+);

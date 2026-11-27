@@ -7,7 +7,9 @@ import { withBrowser, GAME_READY, startGame } from '../browser.mjs';
 
 const D = 'docs/v2/shots/npc_nov19b';
 const atArg = process.argv.indexOf('--at');
-const AT = (atArg > 0 ? process.argv[atArg + 1] : '407,-110').split(',').map(Number);
+const AT = (atArg > 0 ? process.argv[atArg + 1] : '407,-110')
+  .split(',')
+  .map(Number);
 
 const STATS = `(async () => {
   const J = await import('/src/npc/people/jiggle.js');
@@ -59,11 +61,17 @@ await withBrowser({ width: 1280, height: 760, maxSeconds: 420 }, async (b) => {
     await b.sleep(2500);
     await b.eval('game.people.crowd.impl.setLodNear?.(-1, -1); 1');
     await b.sleep(1200);
-    console.log('before lods', await b.eval('JSON.stringify(game.people.crowd.impl.stats().lods)'));
+    console.log(
+      'before lods',
+      await b.eval('JSON.stringify(game.people.crowd.impl.stats().lods)'),
+    );
     await b.screenshot(`${D}/before_game_crowd_close.png`);
     await b.eval('game.people.crowd.impl.setLodNear?.(10, 45); 1');
     await b.sleep(1200);
-    console.log('after lods', await b.eval('JSON.stringify(game.people.crowd.impl.stats().lods)'));
+    console.log(
+      'after lods',
+      await b.eval('JSON.stringify(game.people.crowd.impl.stats().lods)'),
+    );
     await b.screenshot(`${D}/after_game_crowd_close.png`);
   }
   await b.sleep(8000);

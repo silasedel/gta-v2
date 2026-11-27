@@ -292,7 +292,13 @@ const DEFAULT_DISTRICT = {
   crime: 0.35,
 };
 export const tierOf = (income) =>
-  income >= 0.92 ? 'luxury' : income >= 0.66 ? 'high' : income >= 0.34 ? 'mid' : 'low';
+  income >= 0.92
+    ? 'luxury'
+    : income >= 0.66
+      ? 'high'
+      : income >= 0.34
+        ? 'mid'
+        : 'low';
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Jobs. `realHour` is the expected take per REAL hour of playing that job well at Standard difficulty (the balance target);
@@ -480,7 +486,10 @@ export const JOBS = {
 // Price anchors. Every track that sells one of these should start from the anchor and vary around it (±15%).
 export const ANCHORS = {
   cars: {
-    beater: { label: 'Used beater (20-year-old sedan, high miles)', price: 3200 },
+    beater: {
+      label: 'Used beater (20-year-old sedan, high miles)',
+      price: 3200,
+    },
     compact: { label: 'Compact / hatchback', price: 21500 },
     sedan: { label: 'Family sedan', price: 28500 },
     taxi: { label: 'Retired taxi', price: 9500 },
@@ -525,23 +534,74 @@ export const ANCHORS = {
       price: 295000,
       rentPerWeek: 540,
     },
-    loft: { label: 'Warehouse loft (Wynwood)', price: 485000, rentPerWeek: 820 },
-    condo: { label: 'Bayfront condo (Edgewater)', price: 730000, rentPerWeek: 1150 },
-    highrise: { label: 'High-rise condo (Brickell, Downtown)', price: 1150000, rentPerWeek: 1700 },
-    art_deco: { label: 'Art Deco apartment (South Beach)', price: 870000, rentPerWeek: 1450 },
-    canal_house: { label: 'Canal house (South Suburbs)', price: 640000, rentPerWeek: 980 },
-    keys_house: { label: 'Keys waterfront house', price: 890000, rentPerWeek: 1300 },
-    penthouse: { label: 'Penthouse (Brickell)', price: 4900000, rentPerWeek: 6800 },
-    mansion: { label: 'Bay island mansion with a dock', price: 22500000, rentPerWeek: null },
+    loft: {
+      label: 'Warehouse loft (Wynwood)',
+      price: 485000,
+      rentPerWeek: 820,
+    },
+    condo: {
+      label: 'Bayfront condo (Edgewater)',
+      price: 730000,
+      rentPerWeek: 1150,
+    },
+    highrise: {
+      label: 'High-rise condo (Brickell, Downtown)',
+      price: 1150000,
+      rentPerWeek: 1700,
+    },
+    art_deco: {
+      label: 'Art Deco apartment (South Beach)',
+      price: 870000,
+      rentPerWeek: 1450,
+    },
+    canal_house: {
+      label: 'Canal house (South Suburbs)',
+      price: 640000,
+      rentPerWeek: 980,
+    },
+    keys_house: {
+      label: 'Keys waterfront house',
+      price: 890000,
+      rentPerWeek: 1300,
+    },
+    penthouse: {
+      label: 'Penthouse (Brickell)',
+      price: 4900000,
+      rentPerWeek: 6800,
+    },
+    mansion: {
+      label: 'Bay island mansion with a dock',
+      price: 22500000,
+      rentPerWeek: null,
+    },
     garage_2: { label: 'Two-car garage unit', price: 46000, rentPerWeek: 95 },
     garage_6: { label: 'Six-car garage', price: 185000, rentPerWeek: 320 },
-    garage_12: { label: 'Twelve-car showroom garage', price: 660000, rentPerWeek: null },
-    slip_small: { label: 'Marina slip up to 30 ft', price: 19000, rentPerWeek: 125 },
-    slip_large: { label: 'Marina slip up to 90 ft', price: 98000, rentPerWeek: 620 },
+    garage_12: {
+      label: 'Twelve-car showroom garage',
+      price: 660000,
+      rentPerWeek: null,
+    },
+    slip_small: {
+      label: 'Marina slip up to 30 ft',
+      price: 19000,
+      rentPerWeek: 125,
+    },
+    slip_large: {
+      label: 'Marina slip up to 90 ft',
+      price: 98000,
+      rentPerWeek: 620,
+    },
     slip_super: { label: 'Superyacht berth', price: 420000, rentPerWeek: 2600 },
     hangar: { label: 'Airfield hangar', price: 310000, rentPerWeek: 900 },
   },
-  hotelNight: { motel: 79, budget: 119, mid: 199, boutique: 329, luxury: 640, suite: 1850 },
+  hotelNight: {
+    motel: 79,
+    budget: 119,
+    mid: 199,
+    boutique: 329,
+    luxury: 640,
+    suite: 1850,
+  },
   businesses: {
     convenience: 120000,
     car_wash: 185000,
@@ -623,8 +683,17 @@ export const ANCHORS = {
 // Shop hours. A schedule has 7 entries, Sunday first. Each entry is null (closed), [open, close] or a list of ranges.
 // `close` may pass 24 (a bar open until 3 AM is [16, 27]). Hours are clock hours (17.5 = 5:30 PM).
 const all = (o, c) => Array.from({ length: 7 }, () => [o, c]);
-const week = (sun, mon, tue, wed, thu, fri, sat) => [sun, mon, tue, wed, thu, fri, sat];
-const wk = (weekday, sat, sun) => week(sun, weekday, weekday, weekday, weekday, weekday, sat);
+const week = (sun, mon, tue, wed, thu, fri, sat) => [
+  sun,
+  mon,
+  tue,
+  wed,
+  thu,
+  fri,
+  sat,
+];
+const wk = (weekday, sat, sun) =>
+  week(sun, weekday, weekday, weekday, weekday, weekday, sat);
 export const OPEN_24H = all(0, 24);
 export const HOURS = {
   convenience: all(6, 24),
@@ -636,7 +705,15 @@ export const HOURS = {
   'post-office': wk([9, 17], [9, 13], null),
   courthouse: wk([8.5, 16.5], null, null),
   'lottery-office': wk([8, 17], null, null),
-  restaurant: week([11, 22], [11.5, 22], [11.5, 22], [11.5, 22], [11.5, 23], [11.5, 24], [11, 24]),
+  restaurant: week(
+    [11, 22],
+    [11.5, 22],
+    [11.5, 22],
+    [11.5, 22],
+    [11.5, 23],
+    [11.5, 24],
+    [11, 24],
+  ),
   'fast-food': all(6, 25),
   'drive-thru': OPEN_24H,
   coffee: wk([6, 20], [7, 20], [7, 18]),
@@ -646,9 +723,25 @@ export const HOURS = {
   'juice-bar': wk([7, 19], [8, 19], [8, 17]),
   'street-vendor': all(10, 19),
   'food-truck': all(11, 23),
-  bar: week([14, 26], [16, 26], [16, 26], [16, 26], [16, 27], [15, 29], [13, 29]),
+  bar: week(
+    [14, 26],
+    [16, 26],
+    [16, 26],
+    [16, 26],
+    [16, 27],
+    [15, 29],
+    [13, 29],
+  ),
   nightclub: week([22, 29], null, null, null, [22, 28], [22, 29], [22, 29]),
-  gaming: week([10, 28], [10, 26], [10, 26], [10, 26], [10, 26], [10, 28], [10, 28]),
+  gaming: week(
+    [10, 28],
+    [10, 26],
+    [10, 26],
+    [10, 26],
+    [10, 26],
+    [10, 28],
+    [10, 28],
+  ),
   hotel: OPEN_24H,
   hospital: OPEN_24H,
   police: OPEN_24H,
@@ -666,7 +759,15 @@ export const HOURS = {
   phone: wk([10, 20], [10, 20], [11, 18]),
   salon: week(null, [9, 19], [9, 19], [9, 19], [9, 20], [9, 20], [9, 18]),
   barber: week(null, null, [9, 19], [9, 19], [9, 20], [9, 20], [8, 18]),
-  tattoo: week([12, 20], null, [12, 22], [12, 22], [12, 22], [12, 24], [12, 24]),
+  tattoo: week(
+    [12, 20],
+    null,
+    [12, 22],
+    [12, 22],
+    [12, 22],
+    [12, 24],
+    [12, 24],
+  ),
   gym: wk([5, 23], [7, 21], [8, 20]),
   'gun-store': wk([10, 19], [10, 18], null),
   laundromat: all(6, 23),
@@ -695,8 +796,24 @@ export const HOURS = {
   office: wk([8, 18], null, null),
   medical: wk([8, 18], [9, 13], null),
   cinema: all(11, 25),
-  entertainment: week([10, 24], [11, 23], [11, 23], [11, 23], [11, 24], [11, 26], [10, 26]),
-  gallery: week([11, 17], null, [10, 18], [10, 18], [10, 18], [10, 20], [10, 20]),
+  entertainment: week(
+    [10, 24],
+    [11, 23],
+    [11, 23],
+    [11, 23],
+    [11, 24],
+    [11, 26],
+    [10, 26],
+  ),
+  gallery: week(
+    [11, 17],
+    null,
+    [10, 18],
+    [10, 18],
+    [10, 18],
+    [10, 20],
+    [10, 20],
+  ),
   attraction: all(9, 19),
   storage: all(6, 22),
   'real-estate': wk([9, 18], [10, 16], [11, 15]),
@@ -760,7 +877,8 @@ const normType = (t) => {
         TYPE_ALIASES[String(t)] ||
         (HOURS[s.replace(/s$/, '')] ? s.replace(/s$/, '') : 'default');
 };
-const ranges = (entry) => (!entry ? [] : Array.isArray(entry[0]) ? entry : [entry]);
+const ranges = (entry) =>
+  !entry ? [] : Array.isArray(entry[0]) ? entry : [entry];
 const hourLabel = (h) => clockText(h % 24).replace(':00', '');
 
 export function createEconomy(sys) {
@@ -774,7 +892,8 @@ export function createEconomy(sys) {
     const s = slug(name);
     if (DISTRICTS[s]) return s;
     if (ALIASES[s]) return ALIASES[s];
-    for (const id of Object.keys(DISTRICTS)) if (s.includes(id) || id.includes(s)) return id;
+    for (const id of Object.keys(DISTRICTS))
+      if (s.includes(id) || id.includes(s)) return id;
     for (const a of Object.keys(ALIASES)) if (s.includes(a)) return ALIASES[a];
     return null;
   };
@@ -830,9 +949,15 @@ export function createEconomy(sys) {
       : null;
     const sens = SENS[opts.kind] ?? 0.5;
     const idx = d ? 1 + (d.priceIndex - 1) * sens : 1;
-    const diff = opts.noDifficulty ? 1 : (sys.settingsStore?.difficulty.priceMul ?? 1);
+    const diff = opts.noDifficulty
+      ? 1
+      : (sys.settingsStore?.difficulty.priceMul ?? 1);
     const v = Number(base) * idx * diff * (opts.mul ?? 1);
-    return v >= 100 ? Math.round(v) : v >= 20 ? Math.round(v * 2) / 2 : Math.round(v * 100) / 100;
+    return v >= 100
+      ? Math.round(v)
+      : v >= 20
+        ? Math.round(v * 2) / 2
+        : Math.round(v * 100) / 100;
   };
 
   // What a job pays for a piece of work. The caller says what happened; this returns { gross, tips }.
@@ -846,26 +971,42 @@ export function createEconomy(sys) {
     const r = hash01('wage', jobId, opts.seed ?? sys.time?.now ?? 0);
     let gross = 0,
       tips = 0;
-    const tasks = Math.max(0, opts.tasks ?? (j.kind === 'task' || j.kind === 'crime' ? 1 : 0));
+    const tasks = Math.max(
+      0,
+      opts.tasks ?? (j.kind === 'task' || j.kind === 'crime' ? 1 : 0),
+    );
     if (j.perTask) {
       const [lo, hi] = j.perTask;
       // longer trips pay toward the top of the range
-      const size = opts.distanceKm !== undefined ? clamp(opts.distanceKm / 4) : 0.25 + 0.5 * r;
+      const size =
+        opts.distanceKm !== undefined
+          ? clamp(opts.distanceKm / 4)
+          : 0.25 + 0.5 * r;
       gross += tasks * (lo + (hi - lo) * clamp(size * (0.7 + 0.6 * perf)));
     }
     if (j.hourly) gross += j.hourly * Math.max(0, opts.hours ?? 0);
     if (j.tipRate)
-      tips += gross * j.tipRate * (0.4 + 1.2 * perf) * (0.7 + 0.6 * d.income + 0.3 * d.tourist);
+      tips +=
+        gross *
+        j.tipRate *
+        (0.4 + 1.2 * perf) *
+        (0.7 + 0.6 * d.income + 0.3 * d.tourist);
     if (j.tipsPerTask) {
       const [lo, hi] = j.tipsPerTask;
       tips +=
-        tasks * (lo + (hi - lo) * clamp(0.15 + 0.5 * perf * (0.5 + d.income) * (0.6 + 0.8 * r)));
+        tasks *
+        (lo +
+          (hi - lo) *
+            clamp(0.15 + 0.5 * perf * (0.5 + d.income) * (0.6 + 0.8 * r)));
     }
     if (j.bonusPerRescue && opts.rescues) {
       const [lo, hi] = j.bonusPerRescue;
       gross += opts.rescues * (lo + (hi - lo) * perf);
     }
-    return { gross: Math.round(gross * pay * 100) / 100, tips: Math.round(tips * pay * 100) / 100 };
+    return {
+      gross: Math.round(gross * pay * 100) / 100,
+      tips: Math.round(tips * pay * 100) / 100,
+    };
   };
 
   // ---------------------------------------------------------------- shop hours
@@ -882,7 +1023,11 @@ export function createEconomy(sys) {
     const type = shop.type || shop.kind || shop.category;
     const key = shop.id ?? shop.seed ?? shop.name ?? `${shop.x},${shop.z}`;
     if (shop.always === true || shop.hours === 24) return OPEN_24H;
-    if (Array.isArray(shop.hours) && shop.hours.length === 2 && typeof shop.hours[0] === 'number')
+    if (
+      Array.isArray(shop.hours) &&
+      shop.hours.length === 2 &&
+      typeof shop.hours[0] === 'number'
+    )
       return all(
         shop.hours[0],
         shop.hours[1] <= shop.hours[0] ? shop.hours[1] + 24 : shop.hours[1],
@@ -890,7 +1035,10 @@ export function createEconomy(sys) {
     const base = H.forType(type),
       t = custom[slug(type || '')] ? slug(type) : normType(type);
     if (base === OPEN_24H) return base;
-    if (shop.always !== false && hash01('always', key, t) < (ALWAYS_OPEN_CHANCE[t] || 0))
+    if (
+      shop.always !== false &&
+      hash01('always', key, t) < (ALWAYS_OPEN_CHANCE[t] || 0)
+    )
       return OPEN_24H;
     // shift opening and closing by -30, 0 or +30 minutes (and +60 for late closers), the same every day for this shop
     const dO = [-0.5, 0, 0, 0.5][Math.floor(hash01('open', key) * 4)],
@@ -898,7 +1046,10 @@ export function createEconomy(sys) {
     return base
       .map((e) =>
         e
-          ? ranges(e).map(([o, c]) => [clamp(o + dO, 0, 23.5), Math.max(o + dO + 1, c + dC)])
+          ? ranges(e).map(([o, c]) => [
+              clamp(o + dO, 0, 23.5),
+              Math.max(o + dO + 1, c + dC),
+            ])
           : null,
       )
       .map((e) => (e && e.length === 1 ? e[0] : e));
@@ -908,14 +1059,18 @@ export function createEconomy(sys) {
       dayIdx = Math.floor(now / DAYM),
       hour = (now - dayIdx * DAYM) / 60;
     const wd = sys.time
-      ? (((sys.time.weekday + (dayIdx - Math.floor(sys.time.now / DAYM))) % 7) + 7) % 7
+      ? (((sys.time.weekday + (dayIdx - Math.floor(sys.time.now / DAYM))) % 7) +
+          7) %
+        7
       : 0;
     // open now? today's ranges, or yesterday's ranges that run past midnight
     let closesIn = null;
     for (const [o, c] of ranges(schedule[wd]))
-      if (hour >= o && hour < c) closesIn = Math.max(closesIn ?? 0, (c - hour) * 60);
+      if (hour >= o && hour < c)
+        closesIn = Math.max(closesIn ?? 0, (c - hour) * 60);
     for (const [, c] of ranges(schedule[(wd + 6) % 7]))
-      if (c > 24 && hour < c - 24) closesIn = Math.max(closesIn ?? 0, (c - 24 - hour) * 60);
+      if (c > 24 && hour < c - 24)
+        closesIn = Math.max(closesIn ?? 0, (c - 24 - hour) * 60);
     if (closesIn !== null) {
       // a range that ends exactly when the next begins (24 h places) never really closes
       let always = true;
@@ -926,7 +1081,12 @@ export function createEconomy(sys) {
           break;
         }
       }
-      return { open: true, closesIn: always ? Infinity : closesIn, opensIn: 0, always };
+      return {
+        open: true,
+        closesIn: always ? Infinity : closesIn,
+        opensIn: 0,
+        always,
+      };
     }
     let opensIn = Infinity;
     for (let i = 0; i < 8 && opensIn === Infinity; i++) {
@@ -937,7 +1097,8 @@ export function createEconomy(sys) {
     }
     return { open: false, closesIn: 0, opensIn, always: false };
   }
-  H.isOpen = (shopOrType, now = sys.time?.now ?? 540) => evalAt(H.forShop(shopOrType), now).open;
+  H.isOpen = (shopOrType, now = sys.time?.now ?? 540) =>
+    evalAt(H.forShop(shopOrType), now).open;
   H.status = (shopOrType, now = sys.time?.now ?? 540) => {
     const s = evalAt(H.forShop(shopOrType), now);
     const at = (mins) => hourLabel(((now + mins) % 1440) / 60);
@@ -955,14 +1116,24 @@ export function createEconomy(sys) {
   // One line per day for a door sign: [{ day: 'Sunday', text: '10 AM - 6 PM' }]
   H.sign = (shopOrType) => {
     const sch = H.forShop(shopOrType),
-      names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      names = [
+        'Sunday',
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+      ];
     return sch.map((e, i) => ({
       day: names[i],
       text: !e
         ? 'Closed'
         : ranges(e)
             .map(([o, c]) =>
-              o <= 0 && c >= 24 ? 'Open 24 hours' : `${hourLabel(o)} - ${hourLabel(c)}`,
+              o <= 0 && c >= 24
+                ? 'Open 24 hours'
+                : `${hourLabel(o)} - ${hourLabel(c)}`,
             )
             .join(', '),
     }));
@@ -985,7 +1156,8 @@ export function createEconomy(sys) {
     const lateDay = wd === 5 || wd === 6 || (wd === 0 && hour < 6),
       h2 = hour < 6 ? hour + 24 : hour;
     const nightlife = clamp(
-      Math.exp(-((h2 - 25) * (h2 - 25)) / (2 * 2.2 * 2.2)) * (lateDay ? 1 : 0.55),
+      Math.exp(-((h2 - 25) * (h2 - 25)) / (2 * 2.2 * 2.2)) *
+        (lateDay ? 1 : 0.55),
     );
     return {
       traffic: clamp(traffic),

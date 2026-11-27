@@ -212,7 +212,10 @@ function smooth(pts, step = 3) {
         t3 = t2 * t;
       const f = (a, b, c, d) =>
         0.5 *
-        (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+        (2 * b +
+          (-a + c) * t +
+          (2 * a - 5 * b + 4 * c - d) * t2 +
+          (-a + 3 * b - 3 * c + d) * t3);
       out.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
     }
   }
@@ -224,7 +227,9 @@ function pathOf(pts) {
   const p = smooth(pts);
   const cum = [0];
   for (let i = 1; i < p.length; i++)
-    cum.push(cum[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
+    cum.push(
+      cum[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]),
+    );
   return { p, cum, L: cum[cum.length - 1] };
 }
 function samplePath(P, d, out) {
@@ -265,7 +270,11 @@ export function createTraffic(game, airports) {
   const scene = game.scene,
     world = game.world,
     RAPIER = game.RAPIER;
-  const navU = { uTime: { value: 0 }, uNight: { value: 0 }, uScale: { value: 600 } };
+  const navU = {
+    uTime: { value: 0 },
+    uNight: { value: 0 },
+    uScale: { value: 600 },
+  };
   const navMat = new THREE.ShaderMaterial({
     vertexShader: NAV_VS,
     fragmentShader: NAV_FS,
@@ -288,7 +297,9 @@ export function createTraffic(game, airports) {
       F = frame(rw.a, rw.b);
     const par = ap.taxiways.find((t) => t.id === 'A'),
       TA = F.q(par.pts[0][0], par.pts[0][1]);
-    const parS = [F.s(...par.pts[0]), F.s(...par.pts[par.pts.length - 1])].sort((a, b) => a - b);
+    const parS = [F.s(...par.pts[0]), F.s(...par.pts[par.pts.length - 1])].sort(
+      (a, b) => a - b,
+    );
     const conns = ap.taxiways
       .filter((t) => /^A\d/.test(t.id))
       .map((t) => {
@@ -296,7 +307,12 @@ export function createTraffic(game, airports) {
           b = t.pts[t.pts.length - 1];
         const onRw = Math.abs(F.q(...a)) < Math.abs(F.q(...b)) ? 0 : 1;
         const pts = onRw === 0 ? t.pts.slice().reverse() : t.pts.slice(); // pts: parallel -> runway
-        return { id: t.id, pts, sPar: F.s(...pts[0]), sRw: F.s(...pts[pts.length - 1]) };
+        return {
+          id: t.id,
+          pts,
+          sPar: F.s(...pts[0]),
+          sRw: F.s(...pts[pts.length - 1]),
+        };
       });
     const stands = (ap.stands || [])
       .filter((s) => s.kind === 'gate' || s.kind === 'remote')
@@ -369,7 +385,8 @@ export function createTraffic(game, airports) {
     near.rotation.y = T.yaw;
     g.add(near);
     try {
-      if (!T.baked && !T.livery) applyLivery(near, type, op); /* wide: livery baked in */
+      if (!T.baked && !T.livery)
+        applyLivery(near, type, op); /* wide: livery baked in */
     } catch (e) {
       /* plain livery */
     }
@@ -422,8 +439,8 @@ export function createTraffic(game, airports) {
       L2 - 6,
     ];
     const col = [
-      1, 0.08, 0.05, 0.1, 1, 0.3, 1, 1, 0.95, 1, 0.1, 0.05, 1, 0.1, 0.05, 1, 1, 1, 1, 1, 1, 1, 0.97,
-      0.9, 1, 0.97, 0.9,
+      1, 0.08, 0.05, 0.1, 1, 0.3, 1, 1, 0.95, 1, 0.1, 0.05, 1, 0.1, 0.05, 1, 1,
+      1, 1, 1, 1, 1, 0.97, 0.9, 1, 0.97, 0.9,
     ];
     const md = [0, 0, 0, 0, 0, 0, 1, 0, 1, 0.5, 2, 0, 2, 0.15, 3, 0, 3, 0];
     const lg = new THREE.BufferGeometry();
@@ -438,17 +455,23 @@ export function createTraffic(game, airports) {
     // kinematic hitboxes: fuselage + wings (cars, people and the camera bump into it)
     let body = null;
     try {
-      body = world.createRigidBody(RAPIER.RigidBodyDesc.kinematicPositionBased());
+      body = world.createRigidBody(
+        RAPIER.RigidBodyDesc.kinematicPositionBased(),
+      );
       world.createCollider(
-        RAPIER.ColliderDesc.cuboid(fuse[0], fuse[1], L2 - 1).setTranslation(0, fuse[2], 0),
+        RAPIER.ColliderDesc.cuboid(fuse[0], fuse[1], L2 - 1).setTranslation(
+          0,
+          fuse[2],
+          0,
+        ),
         body,
       );
       world.createCollider(
-        RAPIER.ColliderDesc.cuboid(hs, 0.35, Math.min(2.8, L2 * 0.25)).setTranslation(
-          0,
-          wy - 0.2,
-          -1,
-        ),
+        RAPIER.ColliderDesc.cuboid(
+          hs,
+          0.35,
+          Math.min(2.8, L2 * 0.25),
+        ).setTranslation(0, wy - 0.2, -1),
         body,
       );
       world.createCollider(
@@ -456,7 +479,11 @@ export function createTraffic(game, airports) {
           0.3,
           Math.min(2.6, T.tail / 4),
           Math.min(2.5, L2 / 4),
-        ).setTranslation(0, T.tail - Math.min(2.6, T.tail / 4), -L2 + Math.min(3, L2 / 3)),
+        ).setTranslation(
+          0,
+          T.tail - Math.min(2.6, T.tail / 4),
+          -L2 + Math.min(3, L2 / 3),
+        ),
         body,
       );
     } catch (e) {
@@ -535,7 +562,9 @@ export function createTraffic(game, airports) {
       dir = runwayDir(A),
       st = f.st,
       c = stOf(st);
-    const conn = A.conns.slice().sort((a, b) => (dir > 0 ? a.sRw - b.sRw : b.sRw - a.sRw))[0];
+    const conn = A.conns
+      .slice()
+      .sort((a, b) => (dir > 0 ? a.sRw - b.sRw : b.sRw - a.sRw))[0];
     const sSt = F.s(c.cx, c.cz),
       qSt = F.q(c.cx, c.cz);
     let push = null,
@@ -543,7 +572,11 @@ export function createTraffic(game, airports) {
     if (st.bridge) {
       // push back to the taxilane, nose toward the departure end
       const qLane = Math.max(TA + 30, qSt - 52);
-      push = pathOf([[c.cx, c.cz], F.P(sSt, (qSt + qLane) / 2 + 6), F.P(sSt + dir * 22, qLane)]); // reversed: the tail leads
+      push = pathOf([
+        [c.cx, c.cz],
+        F.P(sSt, (qSt + qLane) / 2 + 6),
+        F.P(sSt + dir * 22, qLane),
+      ]); // reversed: the tail leads
       pts = [
         F.P(sSt + dir * 22, qLane),
         F.P(sSt - dir * 20, qLane - 4),
@@ -576,7 +609,8 @@ export function createTraffic(game, airports) {
     }
     const last = pts[pts.length - 1],
       sLast = F.s(last[0], last[1]);
-    if ((conn.sPar - sLast) * -dir > 0 || true) pts.push(F.P(conn.sPar + dir * 35, TA));
+    if ((conn.sPar - sLast) * -dir > 0 || true)
+      pts.push(F.P(conn.sPar + dir * 35, TA));
     for (const p of conn.pts) pts.push(p);
     const lineup = F.P(conn.sRw + dir * 2, 0);
     return { push, taxi: pathOf(pts), conn, lineup, dir };
@@ -586,9 +620,12 @@ export function createTraffic(game, airports) {
       dir = f.dir;
     // the first connector at / beyond the exit point that does not point back against the landing direction
     const cand = A.conns
-      .filter((c) => (c.sRw - exitS) * dir >= 15 && (c.sPar - c.sRw) * dir >= -5)
+      .filter(
+        (c) => (c.sRw - exitS) * dir >= 15 && (c.sPar - c.sRw) * dir >= -5,
+      )
       .sort((a, b) => (a.sRw - b.sRw) * dir);
-    const conn = cand[0] || A.conns.slice().sort((a, b) => (b.sRw - a.sRw) * dir)[0];
+    const conn =
+      cand[0] || A.conns.slice().sort((a, b) => (b.sRw - a.sRw) * dir)[0];
     const st = f.st,
       c = stOf(st),
       sSt = F.s(c.cx, c.cz),
@@ -733,12 +770,18 @@ export function createTraffic(game, airports) {
           if (
             o !== f &&
             o.A === A &&
-            (o.phase === 'taxiOut' || o.phase === 'taxiIn' || o.phase === 'hold')
+            (o.phase === 'taxiOut' ||
+              o.phase === 'taxiIn' ||
+              o.phase === 'hold')
           ) {
             const dx = o.x - f.x,
               dz = o.z - f.z,
               ahead = dx * Math.sin(f.h) + dz * Math.cos(f.h);
-            if (ahead > 0 && ahead < 75 && Math.abs(dx * Math.cos(f.h) - dz * Math.sin(f.h)) < 20)
+            if (
+              ahead > 0 &&
+              ahead < 75 &&
+              Math.abs(dx * Math.cos(f.h) - dz * Math.sin(f.h)) < 20
+            )
               want = Math.min(want, Math.max(0, (ahead - 45) * 0.2));
           }
         f.v += clamp(want - f.v, -1.5 * dt, 0.8 * dt);
@@ -825,7 +868,8 @@ export function createTraffic(game, airports) {
         } else {
           f.v = Math.min(f.v + 1.2 * dt, T.vr * 1.4);
           f.pitch = lerp(f.pitch, 0.15, dt * 0.5);
-          f.vy = (f.vy || 0) + (f.v * T.climb - (f.vy || 0)) * Math.min(1, dt * 0.6);
+          f.vy =
+            (f.vy || 0) + (f.v * T.climb - (f.vy || 0)) * Math.min(1, dt * 0.6);
           f.y += f.vy * dt;
           if (f.t > 6 && A.rwUser === f) {
             A.rwUser = null;
@@ -883,7 +927,11 @@ export function createTraffic(game, airports) {
           f.phase = 'rollout';
           f.t = 0;
           f.engines = 0.8;
-          game.emit?.('aircraft:aiTouchdown', { flight: f.id.code, x: f.x, z: f.z });
+          game.emit?.('aircraft:aiTouchdown', {
+            flight: f.id.code,
+            x: f.x,
+            z: f.z,
+          });
         }
         break;
       }
@@ -953,7 +1001,9 @@ export function createTraffic(game, airports) {
     A.nextArr -= dt;
     A.nextDep -= dt;
     const air = flights.filter(
-      (f) => f.A === A && (f.phase === 'final' || f.phase === 'flare' || f.phase === 'rollout'),
+      (f) =>
+        f.A === A &&
+        (f.phase === 'final' || f.phase === 'flare' || f.phase === 'rollout'),
     ).length;
     if (A.nextArr <= 0 && !air && !A.rwUser) {
       busy = true;
@@ -969,7 +1019,11 @@ export function createTraffic(game, airports) {
   function boardRows(A) {
     const rows = [];
     for (const f of flights)
-      if (f.A === A && (f.phase === 'parked' || f.phase === 'push') && f.depAt !== undefined) {
+      if (
+        f.A === A &&
+        (f.phase === 'parked' || f.phase === 'push') &&
+        f.depAt !== undefined
+      ) {
         const left = Math.max(0, f.depAt - f.t),
           tod = (game.timeOfDay ?? 12) + left / 60 / 2,
           hh = Math.floor(tod) % 24,
@@ -1001,9 +1055,12 @@ export function createTraffic(game, airports) {
       navU.uNight.value = clamp(game.env?.nightFactor ?? 0, 0, 1);
       if (cam)
         navU.uScale.value =
-          (renderer?.domElement?.height || 720) / (2 * Math.tan((cam.fov * Math.PI) / 360));
+          (renderer?.domElement?.height || 720) /
+          (2 * Math.tan((cam.fov * Math.PI) / 360));
       for (const A of AP) {
-        const d = playerPos ? Math.hypot(playerPos.x - A.cx, playerPos.z - A.cz) : 1e9;
+        const d = playerPos
+          ? Math.hypot(playerPos.x - A.cx, playerPos.z - A.cz)
+          : 1e9;
         const live = d < 5500 || flights.some((f) => f.A === A && f.passenger);
         if (live && !A.live && !A.seeding) {
           A.seeding = true;
@@ -1044,7 +1101,9 @@ export function createTraffic(game, airports) {
       }
       for (const A of AP) {
         const out = flights.filter(
-          (f) => f.A === A && ['push', 'taxiOut', 'hold', 'lineup'].includes(f.phase),
+          (f) =>
+            f.A === A &&
+            ['push', 'taxiOut', 'hold', 'lineup'].includes(f.phase),
         ).length;
         for (const f of flights)
           if (

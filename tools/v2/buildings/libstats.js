@@ -12,7 +12,8 @@
   L.group.traverse((o) => {
     if (!o.isInstancedMesh || !o.visible || !o.count) return;
     const g = o.geometry,
-      t = ((g.index ? g.index.count : g.attributes.position.count) / 3) * o.count;
+      t =
+        ((g.index ? g.index.count : g.attributes.position.count) / 3) * o.count;
     tris += t;
     const k = o.name;
     out.byModel[k] = (out.byModel[k] || 0) + Math.round(t);

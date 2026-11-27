@@ -16,25 +16,34 @@ for (let i = 0; i < a.length; i++)
     o[k] = a[i + 1] && !a[i + 1].startsWith('--') ? a[++i] : true;
   }
 const SECS = +(o.secs || 240);
-const OUT = o.out || path.join(os.tmpdir(), `r3-retain-${process.pid}.heapsnapshot`);
-const TRACK = fs.readFileSync(new URL('./r3-leak.track.js', import.meta.url), 'utf8');
+const OUT =
+  o.out || path.join(os.tmpdir(), `r3-retain-${process.pid}.heapsnapshot`);
+const TRACK = fs.readFileSync(
+  new URL('./r3-leak.track.js', import.meta.url),
+  'utf8',
+);
 const AP = fs.readFileSync(new URL('./r3-leak.ap.js', import.meta.url), 'utf8');
 
-await withBrowser({ width: 1280, height: 720, maxSeconds: SECS + 1500 }, async (b) => {
-  await b.goto('http://127.0.0.1:5200/?mute' + (o.q || ''));
-  await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
-  await startGame(b);
-  await b.eval(
-    `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; game.timeOfDay = 15; return 1; })()`,
-  );
-  console.log('tracker', await b.eval(TRACK));
-  const start = (o.from || '0,1760').split(',').map(Number);
-  await b.eval(
-    `(async () => { game.teleport(${start[0]}, undefined, ${start[1]}); const st = game.city.streamer; const t0 = performance.now();
+await withBrowser(
+  { width: 1280, height: 720, maxSeconds: SECS + 1500 },
+  async (b) => {
+    await b.goto('http://127.0.0.1:5200/?mute' + (o.q || ''));
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      480,
+    );
+    await startGame(b);
+    await b.eval(
+      `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; game.timeOfDay = 15; return 1; })()`,
+    );
+    console.log('tracker', await b.eval(TRACK));
+    const start = (o.from || '0,1760').split(',').map(Number);
+    await b.eval(
+      `(async () => { game.teleport(${start[0]}, undefined, ${start[1]}); const st = game.city.streamer; const t0 = performance.now();
     while (performance.now() - t0 < 40000) { await new Promise((r) => setTimeout(r, 200)); if (st.readyAround(${start[0]}, ${start[1]}, 120) && game.city.collidersReadyAt(${start[0]}, ${start[1]})) break; } return 1; })()`,
-    60000,
-  );
-  await b.eval(`(() => { const G = game.city.roadGraph, P = game.player.position; let e = G.nearestEdge(P.x, P.z, {}, 2000).edge, node = e.a, used = new Map(), pts = [], len = 0;
+      60000,
+    );
+    await b.eval(`(() => { const G = game.city.roadGraph, P = game.player.position; let e = G.nearestEdge(P.x, P.z, {}, 2000).edge, node = e.a, used = new Map(), pts = [], len = 0;
     const rank = { trunk: 5, primary: 4, secondary: 3, tertiary: 2, residential: 1 };
     for (let g = 0; g < 20000 && len < 9000; g++) { used.set(e.id, (used.get(e.id) || 0) + 1); const fwd = e.a === node; const ep = fwd ? e.pts : [...e.pts].reverse(); const ey = fwd ? [...(e.y || [])] : [...(e.y || [])].reverse();
       for (let i = pts.length ? 1 : 0; i < ep.length; i++) { pts.push([ep[i][0], ey[i] || 0, ep[i][1]]); if (pts.length > 1) { const p = pts[pts.length - 2], q = pts[pts.length - 1]; len += Math.hypot(q[0] - p[0], q[2] - p[2]); } }
@@ -44,56 +53,59 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: SECS + 1500 }, async (
         const sc = (dx * ex + dz * ez) / (dl * el) * 1.5 + (rank[f.kind] || 0) * 0.35 + Math.random() * 1.2 - (used.get(f.id) || 0) * 1.5 + home; if (!best || sc > best[0]) best = [sc, f]; }
       if (!best) break; e = best[1]; }
     window.__route = pts; return pts.length; })()`);
-  await b.eval(AP);
-  await b.eval('window.__apNewCar()');
-  const t0 = Date.now();
-  while ((Date.now() - t0) / 1000 < SECS) {
-    await b.sleep(10000);
-    await b
-      .eval(
-        `(() => { if ((game.wanted?.level ?? 0) < 3) game.wanted.set(3, game.player.position, { visual: true }); try { window.__apKeep(); } catch (e) {} if (game.player.health < 50) game.player.health = 100; return 1; })()`,
-      )
-      .catch(() => {});
-  }
-  await b.send('HeapProfiler.enable');
-  await b.send('HeapProfiler.collectGarbage');
-  // mark: off-scene tracked geometries that still hold array data (by creation site)
-  const marked =
-    await b.eval(`(() => { class R3LeakMark { constructor(site, mb) { this.site = site; this.mb = mb; } } const inScene = new Set(); game.scene.traverse((o) => { if (o.geometry) inScene.add(o.geometry); });
+    await b.eval(AP);
+    await b.eval('window.__apNewCar()');
+    const t0 = Date.now();
+    while ((Date.now() - t0) / 1000 < SECS) {
+      await b.sleep(10000);
+      await b
+        .eval(
+          `(() => { if ((game.wanted?.level ?? 0) < 3) game.wanted.set(3, game.player.position, { visual: true }); try { window.__apKeep(); } catch (e) {} if (game.player.health < 50) game.player.health = 100; return 1; })()`,
+        )
+        .catch(() => {});
+    }
+    await b.send('HeapProfiler.enable');
+    await b.send('HeapProfiler.collectGarbage');
+    // mark: off-scene tracked geometries that still hold array data (by creation site)
+    const marked =
+      await b.eval(`(() => { class R3LeakMark { constructor(site, mb) { this.site = site; this.mb = mb; } } const inScene = new Set(); game.scene.traverse((o) => { if (o.geometry) inScene.add(o.geometry); });
     const by = {}; let n = 0; for (const e of window.__trk.list) { const g = e.r.deref(); if (!g || e.kind !== 'geo' || inScene.has(g)) continue; let bytes = 0; for (const k in g.attributes) { const ar = g.attributes[k].array || g.attributes[k].data?.array; if (ar) bytes += ar.byteLength; } if (bytes < 65536) continue;
       g.__r3mark = new R3LeakMark(e.site, bytes / 1048576); n++; by[e.site] = (by[e.site] || 0) + bytes / 1048576; }
     return JSON.stringify({ n, by: Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k, v]) => [Math.round(v) + ' MB', k.slice(0, 160)]) }); })()`);
-  console.log('marked', marked);
-  // snapshot -> file
-  const fd = fs.openSync(OUT, 'w');
-  let bytes = 0;
-  b.on((m, p) => {
-    if (m === 'HeapProfiler.addHeapSnapshotChunk') {
-      fs.writeSync(fd, p.chunk);
-      bytes += p.chunk.length;
-    }
-  });
-  const ts = Date.now();
-  await b.send('HeapProfiler.takeHeapSnapshot', {
-    reportProgress: false,
-    captureNumericValue: false,
-  });
-  fs.closeSync(fd);
-  console.log(
-    'snapshot',
-    Math.round(bytes / 1048576),
-    'MB in',
-    Math.round((Date.now() - ts) / 1000),
-    's ->',
-    OUT,
-  );
-});
+    console.log('marked', marked);
+    // snapshot -> file
+    const fd = fs.openSync(OUT, 'w');
+    let bytes = 0;
+    b.on((m, p) => {
+      if (m === 'HeapProfiler.addHeapSnapshotChunk') {
+        fs.writeSync(fd, p.chunk);
+        bytes += p.chunk.length;
+      }
+    });
+    const ts = Date.now();
+    await b.send('HeapProfiler.takeHeapSnapshot', {
+      reportProgress: false,
+      captureNumericValue: false,
+    });
+    fs.closeSync(fd);
+    console.log(
+      'snapshot',
+      Math.round(bytes / 1048576),
+      'MB in',
+      Math.round((Date.now() - ts) / 1000),
+      's ->',
+      OUT,
+    );
+  },
+);
 
 // ---- parse the snapshot without one big string: meta, then nodes / edges int arrays, then strings ----
 const buf = fs.readFileSync(OUT);
 const find = (s, from = 0) => buf.indexOf(Buffer.from(s), from);
 const metaEnd = find('"nodes":');
-const snapInfo = JSON.parse(buf.slice(0, metaEnd).toString().replace(/,\s*$/, '') + '}').snapshot,
+const snapInfo = JSON.parse(
+    buf.slice(0, metaEnd).toString().replace(/,\s*$/, '') + '}',
+  ).snapshot,
   meta = snapInfo.meta;
 function intArray(key, count) {
   let i = find('"' + key + '":[') + key.length + 4;
@@ -173,7 +185,11 @@ const edgeLabel = (e) => {
 };
 const groups = {};
 for (let i = 0; i < N; i++) {
-  if (nameOf(i) !== 'R3LeakMark' || nodeTypes[nodes[i * NF + nType]] !== 'object') continue;
+  if (
+    nameOf(i) !== 'R3LeakMark' ||
+    nodeTypes[nodes[i * NF + nType]] !== 'object'
+  )
+    continue;
   if (parent[i] === -1) continue;
   const chain = [];
   let v = i;

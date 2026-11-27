@@ -35,10 +35,17 @@ for (const [tag, q] of [
 ].filter(([t]) => !(o['only-b'] !== undefined && t === 'a'))) {
   // --only-b: reuse earlier 'a' frames (--prev-a <set>)
   await withBrowser(
-    { width: +(o.w || 1280), height: +(o.h || 720), maxSeconds: +(o.max || 1200) },
+    {
+      width: +(o.w || 1280),
+      height: +(o.h || 720),
+      maxSeconds: +(o.max || 1200),
+    },
     async (b) => {
       await b.goto('http://127.0.0.1:5200/?mute' + q);
-      await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 600);
+      await b.waitFor(
+        GAME_READY + " && typeof game.teleport === 'function'",
+        600,
+      );
       if (!(await startGame(b))) console.log('WARN: title did not close');
       await b.eval(
         `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; game.weather?.hold?.(true); game.weather?.set?.('clear', { instant: true }); game.lookAEInstant = true; if (game.intros?.places) game.intros.places.length = 0; const st = document.createElement('style'); st.textContent = '#ps-hud,#hud,#minimap,#radar,.ps-toast,[class*=toast],[class*=notif]{display:none!important}'; document.head.appendChild(st); game.timeOfDay = ${+(o.hour || 11)}; return 1; })()`,
@@ -84,12 +91,17 @@ for (const [tag, q] of [
             await b.sleep(1000);
           }
           await b.sleep(1500);
-          await b.screenshot(path.join(DIR, `${SET}_${S.n}_${k}_${tag}.jpg`), { quality: 90 });
+          await b.screenshot(path.join(DIR, `${SET}_${S.n}_${k}_${tag}.jpg`), {
+            quality: 90,
+          });
           console.log(tag, S.n, k);
         }
       }
       if (b.errors.length)
-        console.log(`CONSOLE ERRORS (${tag})\n` + [...new Set(b.errors)].slice(0, 20).join('\n'));
+        console.log(
+          `CONSOLE ERRORS (${tag})\n` +
+            [...new Set(b.errors)].slice(0, 20).join('\n'),
+        );
     },
   );
 }

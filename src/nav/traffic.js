@@ -135,7 +135,8 @@ export class TrafficModel {
       // corridor-level variation: arcs of the same named road share most of it, so a whole avenue is slow, not random pieces
       const name = G.eName[G.aEdge[a]];
       this.seed[a] =
-        0.7 * hash((name >= 0 ? name : G.aEdge[a]) * 2 + (G.aDir[a] > 0 ? 1 : 0)) +
+        0.7 *
+          hash((name >= 0 ? name : G.aEdge[a]) * 2 + (G.aDir[a] > 0 ? 1 : 0)) +
         0.3 * hash(G.aEdge[a] + 7919);
     }
   }
@@ -155,8 +156,13 @@ export class TrafficModel {
         continue;
       }
       const wob =
-        0.72 + 0.56 * ((this.seed[a] + hash(day * 977 + (G.eName[G.aEdge[a]] + 3) * 31) * 0.5) % 1); // differs by corridor and by day
-      let lvl = zoneDemand(G.aZone[a], hour, this.dirIn[a], weekend) * wob * dayWob;
+        0.72 +
+        0.56 *
+          ((this.seed[a] +
+            hash(day * 977 + (G.eName[G.aEdge[a]] + 3) * 31) * 0.5) %
+            1); // differs by corridor and by day
+      let lvl =
+        zoneDemand(G.aZone[a], hour, this.dirIn[a], weekend) * wob * dayWob;
       if (lvl > 1.25) lvl = 1.25;
       // congestion grows faster than demand (queues): convex response
       base[a] = 1 + s * lvl * lvl * (0.55 + 0.45 * lvl) + rain * 0.14;
@@ -175,7 +181,8 @@ export class TrafficModel {
       base = this.base,
       probe = this.probe;
     this.block.fill(0);
-    if (probe) for (let a = 0; a < nA; a++) mult[a] = Math.max(base[a], probe[a] || 1);
+    if (probe)
+      for (let a = 0; a < nA; a++) mult[a] = Math.max(base[a], probe[a] || 1);
     else mult.set(base);
     for (const inc of this.incidents.values())
       for (let i = 0; i < inc.arcs.length; i++) {
@@ -245,7 +252,11 @@ export class TrafficModel {
             if (seen.has(p) || (G.tType[G.rT[i]] & 7) === 7) continue;
             seen.add(p);
             arcs.push(p);
-            factors.push(1 + ((factor - 1) * (kind === 'roadblock' ? 0.25 : 0.4)) / (depth + 1));
+            factors.push(
+              1 +
+                ((factor - 1) * (kind === 'roadblock' ? 0.25 : 0.4)) /
+                  (depth + 1),
+            );
             nextF.push(p);
           }
         frontier.length = 0;
@@ -262,7 +273,9 @@ export class TrafficModel {
       radius,
       factor,
       hard: !!o.hard,
-      ttl: o.ttl ?? (kind === 'crash' ? 150 : kind === 'roadblock' ? 240 : Infinity),
+      ttl:
+        o.ttl ??
+        (kind === 'crash' ? 150 : kind === 'roadblock' ? 240 : Infinity),
       arcs: Int32Array.from(arcs),
       factors: Float32Array.from(factors),
     });
@@ -280,7 +293,10 @@ export class TrafficModel {
   removeIncidentsNear(x, z, r = 40, kind = null) {
     let n = 0;
     for (const inc of [...this.incidents.values()])
-      if ((!kind || inc.kind === kind) && Math.hypot(inc.x - x, inc.z - z) <= r) {
+      if (
+        (!kind || inc.kind === kind) &&
+        Math.hypot(inc.x - x, inc.z - z) <= r
+      ) {
         this.incidents.delete(inc.id);
         n++;
       }
@@ -336,6 +352,10 @@ export class TrafficModel {
     return this.block[arc] ? 3 : m < 1.25 ? 0 : m < 1.7 ? 1 : m < 2.6 ? 2 : 3;
   }
   snapshot() {
-    return { mult: this.mult.slice(), block: this.block.slice(), version: this.version };
+    return {
+      mult: this.mult.slice(),
+      block: this.block.slice(),
+      version: this.version,
+    };
   }
 }

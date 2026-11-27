@@ -5,18 +5,26 @@ import './apps.css';
 import { callScript, lineMs } from '../storyCalls.js';
 
 const LINES = {
-  rafa: ['Mijo! I am on the boat, call you back.', 'The skiff better be where I left it.'],
+  rafa: [
+    'Mijo! I am on the boat, call you back.',
+    'The skiff better be where I left it.',
+  ],
   lucia: [
     'Ay, finally he calls. Come eat on Sunday.',
     'Are you wearing sunscreen? Your skin, mijo.',
   ],
   mom: ['Did you eat? You sound tired.', 'Call your tío. He worries.'],
-  marisol: ['Not on this line. Text me.', 'Busy. If it is about the pier, after sunset.'],
+  marisol: [
+    'Not on this line. Text me.',
+    'Busy. If it is about the pier, after sunset.',
+  ],
   tiny: ['Garage. Talk fast.', 'If this is about the coupe, wire the money.'],
   mirta: ['Window is open till ten, cariño.', 'Two cafecitos waiting for you.'],
   dre: ['Yo. Not now, I will hit you back.'],
   inez: ['Captain Inez. Make it quick, I am docking.'],
-  anand: ['Southline General, Dr. Anand. If this is an emergency, hang up and dial 911.'],
+  anand: [
+    'Southline General, Dr. Anand. If this is an emergency, hang up and dial 911.',
+  ],
 };
 const ANSWERS = new Set([
   'rafa',
@@ -120,7 +128,11 @@ export default function phoneApp(os) {
       return `<div class="kp-empty">${G.clock}<b>No recent calls</b>Calls you make show up here.</div>`;
     return os.rowsHTML(
       calls.map((r) => {
-        const c = data.contact(r.id) || { name: r.number || 'Unknown', initials: '#', hue: 0 };
+        const c = data.contact(r.id) || {
+          name: r.number || 'Unknown',
+          initials: '#',
+          hue: 0,
+        };
         return {
           avatar: os.contactAvatar(c, 36),
           title: `<span class="${r.missed ? 'ph-missed' : ''}">${esc(c.name)}</span>`,
@@ -204,7 +216,9 @@ export default function phoneApp(os) {
     }
     if (c.kind === 'staff') {
       try {
-        const b = (game.business?.owned?.() || []).find((x) => x.id === c.bizId),
+        const b = (game.business?.owned?.() || []).find(
+            (x) => x.id === c.bizId,
+          ),
           s = b?.staff?.find((x) => x.id === c.staffId);
         if (s)
           extra.push({
@@ -255,7 +269,8 @@ export default function phoneApp(os) {
       callScreen(app, c, script.lines, null, null, script);
       return;
     }
-    const answers = ANSWERS.has(id) || c.kind === 'staff' || c.kind === 'client';
+    const answers =
+      ANSWERS.has(id) || c.kind === 'staff' || c.kind === 'client';
     let line = null,
       offer = null;
     if (id === 'hush') {
@@ -267,7 +282,8 @@ export default function phoneApp(os) {
             ? 'You have credit with us. Consider it handled.'
             : `You've got heat. ${os.money(Math.max(0, p - data.S.hushCredit), { cents: false })} and it gets smaller.`;
         offer = data.S.hushCredit >= p ? 'credit' : 'pay';
-      } else if (W?.level > 0) line = 'Not while they can see you. Lose them, then call.';
+      } else if (W?.level > 0)
+        line = 'Not while they can see you. Lose them, then call.';
       else line = 'Nothing to clean up. Call when you need us.';
     } else if (answers) {
       const pool =
@@ -301,7 +317,10 @@ export default function phoneApp(os) {
         ['dots', 'more'],
         ['lock', 'mute'],
       ]
-        .map(([g, n]) => `<button class="ph-cb" data-f>${G[g]}<span>${n}</span></button>`)
+        .map(
+          ([g, n]) =>
+            `<button class="ph-cb" data-f>${G[g]}<span>${n}</span></button>`,
+        )
         .join('')}</div>
       <div class="ph-call-end"><button class="ph-end" data-f data-autofocus>${G.phone}</button></div></div>`);
     app.el.appendChild(el);
@@ -335,7 +354,8 @@ export default function phoneApp(os) {
           app.overlay = null;
           os.refocus();
         }
-        if (app.stack.length === 1 && seg === 'recents') os.replaceTop(root(app));
+        if (app.stack.length === 1 && seg === 'recents')
+          os.replaceTop(root(app));
       };
     };
     el.querySelector('.ph-end').addEventListener('click', end);
@@ -394,7 +414,12 @@ export default function phoneApp(os) {
       }
       const l = lines[i];
       ln.innerHTML = `<span><b>${esc(l.who)}:</b> ${esc(l.text)}</span>`;
-      game.emit?.('call:line', { contact: c.id, who: l.who, text: l.text, index: i });
+      game.emit?.('call:line', {
+        contact: c.id,
+        who: l.who,
+        text: l.text,
+        index: i,
+      });
       setTimeout(() => playLines(lines, i + 1), lineMs(l.text));
     }
   }

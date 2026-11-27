@@ -45,7 +45,13 @@ await withBrowser({ width: 960, height: 540, maxSeconds: 900 }, async (b) => {
   console.log(JSON.stringify(r, null, 0).replace(/},/g, '},\n'));
   console.log('FLIPS', await b.eval('JSON.stringify(window.__flips || [])'));
   fs.mkdirSync('docs/v2/reports', { recursive: true });
-  fs.writeFileSync('docs/v2/reports/cars-stability.json', JSON.stringify(r, null, 1));
+  fs.writeFileSync(
+    'docs/v2/reports/cars-stability.json',
+    JSON.stringify(r, null, 1),
+  );
   if (b.errors.length)
-    console.log('ERRORS', [...new Set(b.errors)].filter((e) => !/favicon/.test(e)).slice(0, 10));
+    console.log(
+      'ERRORS',
+      [...new Set(b.errors)].filter((e) => !/favicon/.test(e)).slice(0, 10),
+    );
 });

@@ -41,7 +41,16 @@ function solvePenta(n, d0, d1, d2, b, out) {
 }
 
 // t: targets, w: base fidelity weights (Float64Array), eq: Float64Array (NaN = free), lo/hi: Float64Array (+-Infinity = none)
-export function smoothConstrained(t, w, eq, lo, hi, lambda, maxIter = 24, tension = 0) {
+export function smoothConstrained(
+  t,
+  w,
+  eq,
+  lo,
+  hi,
+  lambda,
+  maxIter = 24,
+  tension = 0,
+) {
   const n = t.length,
     y = new Float64Array(n);
   if (n === 1) {
@@ -50,7 +59,9 @@ export function smoothConstrained(t, w, eq, lo, hi, lambda, maxIter = 24, tensio
   }
   if (n === 2) {
     for (let i = 0; i < 2; i++)
-      y[i] = Number.isNaN(eq[i]) ? Math.min(hi[i], Math.max(lo[i], t[i])) : eq[i];
+      y[i] = Number.isNaN(eq[i])
+        ? Math.min(hi[i], Math.max(lo[i], t[i]))
+        : eq[i];
     return y;
   }
   const d0 = new Float64Array(n),

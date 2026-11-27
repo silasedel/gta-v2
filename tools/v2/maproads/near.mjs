@@ -3,7 +3,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-const GAME = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+const GAME = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../../..',
+);
 const ROOT = path.join(GAME, 'public/assets/miami');
 const bi = process.argv.indexOf('--build');
 globalThis.fetch = async (url) => {
@@ -13,7 +16,8 @@ globalThis.fetch = async (url) => {
       .replace(/^https?:\/\/[^/]+/, '')
       .replace(/^\/assets\/miami\//, ''),
   );
-  if (bi > 0 && f.endsWith('world.json')) f = path.join(process.argv[bi + 1], 'world.json');
+  if (bi > 0 && f.endsWith('world.json'))
+    f = path.join(process.argv[bi + 1], 'world.json');
   if (bi > 0 && !fs.existsSync(f))
     f = path.join(path.dirname(process.argv[bi + 1]), path.relative(ROOT, f));
   if (!fs.existsSync(f))
@@ -32,7 +36,8 @@ globalThis.fetch = async (url) => {
     status: 200,
     json: async () => JSON.parse(buf.toString('utf8')),
     text: async () => buf.toString('utf8'),
-    arrayBuffer: async () => buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength),
+    arrayBuffer: async () =>
+      buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength),
   };
 };
 const { loadMiamiData } = await import(

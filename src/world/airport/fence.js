@@ -98,7 +98,8 @@ export function buildFence(opts) {
     if (run.length > 1) runs.push(run);
     run = [];
   };
-  const gateAt = (x, z) => gates.find((g) => Math.hypot(g.x - x, g.z - z) < g.w / 2 + 0.6);
+  const gateAt = (x, z) =>
+    gates.find((g) => Math.hypot(g.x - x, g.z - z) < g.w / 2 + 0.6);
   let gateOpen = null;
   for (let k = 0; k < n; k++) {
     const [ax, az] = ring[k],
@@ -111,7 +112,8 @@ export function buildFence(opts) {
         z = az + (bz - az) * t;
       const g = gateAt(x, z);
       if (g || skip(x, z)) {
-        if (g && run.length && !gateOpen) gateOpen = { g, a: run[run.length - 1] };
+        if (g && run.length && !gateOpen)
+          gateOpen = { g, a: run[run.length - 1] };
         flush();
         continue;
       }
@@ -136,7 +138,10 @@ export function buildFence(opts) {
     }
   } else if (runs.length === 1) {
     const r = runs[0];
-    if (Math.hypot(r[0].x - r[r.length - 1].x, r[0].z - r[r.length - 1].z) < POST * 1.6)
+    if (
+      Math.hypot(r[0].x - r[r.length - 1].x, r[0].z - r[r.length - 1].z) <
+      POST * 1.6
+    )
       r.push(r[0]);
   }
 
@@ -158,11 +163,19 @@ export function buildFence(opts) {
     side: THREE.DoubleSide,
   });
   const wireMat = new THREE.LineBasicMaterial({ color: 0x55595c });
-  const postGeo = new THREE.CylinderGeometry(0.03, 0.03, 1, 8).translate(0, 0.5, 0),
+  const postGeo = new THREE.CylinderGeometry(0.03, 0.03, 1, 8).translate(
+      0,
+      0.5,
+      0,
+    ),
     railGeo = new THREE.CylinderGeometry(0.021, 0.021, 1, 6)
       .rotateZ(Math.PI / 2)
       .translate(0.5, 0, 0);
-  const armGeo = new THREE.BoxGeometry(0.035, ARM, 0.035).translate(0, ARM / 2, 0);
+  const armGeo = new THREE.BoxGeometry(0.035, ARM, 0.035).translate(
+    0,
+    ARM / 2,
+    0,
+  );
   const posts = [],
     rails = [],
     arms = [],
@@ -201,13 +214,30 @@ export function buildFence(opts) {
     M.compose(V.set(p.x, p.y + H, p.z), Q, Sc.set(Math.hypot(len, dy), 1, 1));
     rails.push(M.clone());
     if (isGate) {
-      M.compose(V.set(p.x, p.y + 0.12, p.z), Q, Sc.set(Math.hypot(len, dy), 1, 1));
+      M.compose(
+        V.set(p.x, p.y + 0.12, p.z),
+        Q,
+        Sc.set(Math.hypot(len, dy), 1, 1),
+      );
       rails.push(M.clone());
     }
     const b = fab.p.length / 3,
       u0 = fab.u,
       u1 = u0 + len / TILE;
-    fab.p.push(p.x, p.y + 0.04, p.z, q.x, q.y + 0.04, q.z, q.x, q.y + H, q.z, p.x, p.y + H, p.z);
+    fab.p.push(
+      p.x,
+      p.y + 0.04,
+      p.z,
+      q.x,
+      q.y + 0.04,
+      q.z,
+      q.x,
+      q.y + H,
+      q.z,
+      p.x,
+      p.y + H,
+      p.z,
+    );
     fab.uv.push(u0, 0, u1, 0, u1, (H - 0.04) / TILE, u0, (H - 0.04) / TILE);
     fab.idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
     fab.u = u1 % 64;
@@ -215,13 +245,22 @@ export function buildFence(opts) {
     for (const f of [0.33, 0.66, 1.0]) {
       const o = ARM * f * Math.SQRT1_2,
         hh = H + 0.03 + ARM * f * Math.SQRT1_2;
-      wires.push(p.x + ox * o, p.y + hh, p.z + oz * o, q.x + ox * o, q.y + hh, q.z + oz * o);
+      wires.push(
+        p.x + ox * o,
+        p.y + hh,
+        p.z + oz * o,
+        q.x + ox * o,
+        q.y + hh,
+        q.z + oz * o,
+      );
     }
     if (
       razor &&
       !(
         climbSpots &&
-        climbSpots.some((c) => Math.hypot(c.x - (p.x + q.x) / 2, c.z - (p.z + q.z) / 2) < 4)
+        climbSpots.some(
+          (c) => Math.hypot(c.x - (p.x + q.x) / 2, c.z - (p.z + q.z) / 2) < 4,
+        )
       )
     ) {
       // concertina coil (cut away at the climb spots) (a helix of line segments, 0.32 m loops) sitting on the arms
@@ -273,7 +312,10 @@ export function buildFence(opts) {
       Q.setFromEuler(E);
       M.compose(V.set(p.x, p.y + H + 0.03, p.z), Q, Sc.set(1, 1, 1));
       arms.push(M.clone());
-      if (i < r.length - 1 && Math.hypot(r[i + 1].x - p.x, r[i + 1].z - p.z) < 8)
+      if (
+        i < r.length - 1 &&
+        Math.hypot(r[i + 1].x - p.x, r[i + 1].z - p.z) < 8
+      )
         addSpan(p, r[i + 1], false);
     }
   // gates: heavy posts, a closed leaf in the opening (framed chain-link, a diagonal brace), a booth and barrier arm outside
@@ -306,7 +348,11 @@ export function buildFence(opts) {
         side: THREE.DoubleSide,
       }),
     );
-    sign.position.set((a.x + b.x) / 2 + ox * 0.05, a.y + 1.3, (a.z + b.z) / 2 + oz * 0.05);
+    sign.position.set(
+      (a.x + b.x) / 2 + ox * 0.05,
+      a.y + 1.3,
+      (a.z + b.z) / 2 + oz * 0.05,
+    );
     sign.rotation.y = Math.atan2(ox, oz);
     group.add(sign);
     booths.push({
@@ -322,7 +368,10 @@ export function buildFence(opts) {
     });
   }
   // warning signs every ~150 m along the outside
-  const signMat = new THREE.MeshStandardMaterial({ map: signTexture(opts.sign), roughness: 0.7 });
+  const signMat = new THREE.MeshStandardMaterial({
+    map: signTexture(opts.sign),
+    roughness: 0.7,
+  });
   let acc = 0;
   for (const sp of spans) {
     acc += sp.len;
@@ -371,8 +420,15 @@ export function buildFence(opts) {
     group.add(ls);
   }
   // guard booths (white box with a window band and a flat roof) and barrier arms
-  const boothMat = new THREE.MeshStandardMaterial({ color: 0xe9e7e0, roughness: 0.7 }),
-    winMat = new THREE.MeshStandardMaterial({ color: 0x324452, roughness: 0.1, metalness: 0.3 });
+  const boothMat = new THREE.MeshStandardMaterial({
+      color: 0xe9e7e0,
+      roughness: 0.7,
+    }),
+    winMat = new THREE.MeshStandardMaterial({
+      color: 0x324452,
+      roughness: 0.1,
+      metalness: 0.3,
+    });
   const armMat = new THREE.MeshStandardMaterial({
     map: (() => {
       const c = document.createElement('canvas');
@@ -407,16 +463,26 @@ export function buildFence(opts) {
     rf.position.y = 2.7;
     g.add(rf);
     world.createCollider(
-      RAPIER.ColliderDesc.cuboid(1.2, 1.3, 1.2).setTranslation(bo.x, y + 1.3, bo.z),
+      RAPIER.ColliderDesc.cuboid(1.2, 1.3, 1.2).setTranslation(
+        bo.x,
+        y + 1.3,
+        bo.z,
+      ),
       body,
     );
     const a = bo.arm,
       ay = ground(a.x, a.z),
-      arm = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, a.len * 0.9), armMat);
+      arm = new THREE.Mesh(
+        new THREE.BoxGeometry(0.1, 0.1, a.len * 0.9),
+        armMat,
+      );
     arm.position.set(a.x, ay + 1.0, a.z);
     arm.rotation.y = a.along;
     group.add(arm);
-    const post = new THREE.Mesh(new THREE.BoxGeometry(0.35, 1.1, 0.35), boothMat);
+    const post = new THREE.Mesh(
+      new THREE.BoxGeometry(0.35, 1.1, 0.35),
+      boothMat,
+    );
     post.position.set(
       a.x + Math.sin(a.along) * a.len * 0.47,
       ay + 0.55,
@@ -439,7 +505,11 @@ export function buildFence(opts) {
         try {
           world.createCollider(
             RAPIER.ColliderDesc.cuboid(0.06, CH / 2, sp.len / 2 + 0.05)
-              .setTranslation((sp.ax + sp.bx) / 2, sp.y + CH / 2, (sp.az + sp.bz) / 2)
+              .setTranslation(
+                (sp.ax + sp.bx) / 2,
+                sp.y + CH / 2,
+                (sp.az + sp.bz) / 2,
+              )
               .setRotation({ x: qq.x, y: qq.y, z: qq.z, w: qq.w }),
             body,
           );
@@ -457,7 +527,10 @@ export function buildFence(opts) {
     let best = null,
       bd = maxD;
     for (const sp of spans) {
-      if (Math.abs(sp.ax - x) > sp.len + maxD + 1 && Math.abs(sp.bx - x) > sp.len + maxD + 1)
+      if (
+        Math.abs(sp.ax - x) > sp.len + maxD + 1 &&
+        Math.abs(sp.bx - x) > sp.len + maxD + 1
+      )
         continue;
       const dx = sp.bx - sp.ax,
         dz = sp.bz - sp.az,
@@ -479,7 +552,9 @@ export function buildFence(opts) {
           gate: sp.gate,
           height: H + 0.35,
           top: H + 0.05,
-          climbable: !climbSpots || climbSpots.some((c) => Math.hypot(c.x - px, c.z - pz) < 3),
+          climbable:
+            !climbSpots ||
+            climbSpots.some((c) => Math.hypot(c.x - px, c.z - pz) < 3),
         };
       }
     }

@@ -18,26 +18,29 @@ const OUT = 'docs/v2/shots/w7';
 fs.mkdirSync(OUT, { recursive: true });
 const only = opt.only || 'all';
 
-await withBrowser({ width: 1280, height: 720, maxSeconds: +(opt.max || 280) }, async (b) => {
-  const t0 = Date.now();
-  const log = (...x) => console.log(Math.round((Date.now() - t0) / 1000) + 's', ...x);
-  const ev = async (x) =>
-    b.eval(
-      `(async () => { try { return JSON.stringify(await (${x})); } catch (e) { return 'ERR ' + e + ' ' + (e.stack || '').slice(0, 300); } })()`,
-    );
-  await b.goto('http://127.0.0.1:5200/?mute=1' + (opt.q || ''));
-  await b.waitFor(GAME_READY, 200).catch(() => log('NOT READY'));
-  await startGame(b);
-  await ev(`game.teleport(-4440, undefined, 6040, -1.4)`);
-  await b
-    .waitFor(`game.base && game.base.state === 'live' && game.base.zone`, 120)
-    .catch(() => log('base not live'));
-  log('base live');
+await withBrowser(
+  { width: 1280, height: 720, maxSeconds: +(opt.max || 280) },
+  async (b) => {
+    const t0 = Date.now();
+    const log = (...x) =>
+      console.log(Math.round((Date.now() - t0) / 1000) + 's', ...x);
+    const ev = async (x) =>
+      b.eval(
+        `(async () => { try { return JSON.stringify(await (${x})); } catch (e) { return 'ERR ' + e + ' ' + (e.stack || '').slice(0, 300); } })()`,
+      );
+    await b.goto('http://127.0.0.1:5200/?mute=1' + (opt.q || ''));
+    await b.waitFor(GAME_READY, 200).catch(() => log('NOT READY'));
+    await startGame(b);
+    await ev(`game.teleport(-4440, undefined, 6040, -1.4)`);
+    await b
+      .waitFor(`game.base && game.base.state === 'live' && game.base.zone`, 120)
+      .catch(() => log('base not live'));
+    log('base live');
 
-  if (only === 'recon') {
-    log(
-      'built',
-      await ev(`(() => {
+    if (only === 'recon') {
+      log(
+        'built',
+        await ev(`(() => {
         const B = game.base.built;
         const r = (p) => p && [Math.round(p.x), Math.round(p.z)];
         return {
@@ -46,11 +49,11 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: +(opt.max || 280) }, a
           pad: r(B.pad), dressing: B.dressing, pier: B.pier,
         };
       })()`),
-    );
-    // water map: '~' water, '#' airside, '.' land, 25 m cells
-    log(
-      'water',
-      await ev(`(() => {
+      );
+      // water map: '~' water, '#' airside, '.' land, 25 m cells
+      log(
+        'water',
+        await ev(`(() => {
         const rows = [];
         for (let z = 5400; z <= 6600; z += 25) {
           let s = '';
@@ -59,21 +62,21 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: +(opt.max || 280) }, a
         }
         return rows;
       })()`),
-    );
-  }
+      );
+    }
 
-  if (only === 'shots' || only === 'all') {
-    log(
-      'placed',
-      await ev(`(() => {
+    if (only === 'shots' || only === 'all') {
+      log(
+        'placed',
+        await ev(`(() => {
         const B = game.base.built;
         return { dressing: B.dressing, pier: B.pier && { ...B.pier, end: B.pier.end }, towers: B.towers,
           jets: B.jets.map((A) => [A.T.model, Math.round(A.S.pos.x), Math.round(A.S.pos.z)]) };
       })()`),
-    );
-    // camera views computed from what was placed: [id, camera xyz, target xyz]
-    const views = JSON.parse(
-      await ev(`(() => {
+      );
+      // camera views computed from what was placed: [id, camera xyz, target xyz]
+      const views = JSON.parse(
+        await ev(`(() => {
         const B = game.base.built;
         const D = B.dressing || {};
         const v = [['overview', [-4330, 260, 6420], [-4640, 0, 6080]]];
@@ -94,36 +97,37 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: +(opt.max || 280) }, a
         }
         return v;
       })()`),
-    );
-    for (const [id, c, t] of views) {
-      await ev(`game.teleport(${t[0]}, undefined, ${t[2]}, 0)`);
-      await ev(
-        `(() => { game.cameraOverride = (dt, cam) => { cam.position.set(${c}); cam.up.set(0, 1, 0); cam.lookAt(${t}); return true; }; return 1; })()`,
       );
-      await b.sleep(id === 'overview' ? 4000 : 2500);
-      await b.screenshot(`${OUT}/${id}.jpg`);
-      log('shot', id);
+      for (const [id, c, t] of views) {
+        await ev(`game.teleport(${t[0]}, undefined, ${t[2]}, 0)`);
+        await ev(
+          `(() => { game.cameraOverride = (dt, cam) => { cam.position.set(${c}); cam.up.set(0, 1, 0); cam.lookAt(${t}); return true; }; return 1; })()`,
+        );
+        await b.sleep(id === 'overview' ? 4000 : 2500);
+        await b.screenshot(`${OUT}/${id}.jpg`);
+        log('shot', id);
+      }
+      await ev(`(() => { game.cameraOverride = null; return 1; })()`);
     }
-    await ev(`(() => { game.cameraOverride = null; return 1; })()`);
-  }
-  if (only === 'jet' || only === 'all') {
-    // board the F-22 the way the player does (aircraft vehicle kind), then hold W
-    const info = await ev(`(() => {
-      const A = game.base.built.jets.find((j) => /22/.test(j.T.model)) || game.base.built.jets[0];
+    if (only === 'jet' || only === 'all') {
+      // board the F-22 the way the player does (aircraft vehicle kind), then hold W
+      const info = await ev(`(() => {
+      const J = game.base.built.jets.filter((j) => j.T && j.S); // the list also holds the parking spots
+      const A = J.find((j) => /22/.test(j.T.model)) || J[0];
       window.__jet = A;
       game.teleport(A.S.pos.x + 6, undefined, A.S.pos.z, 0);
       return { model: A.T.model, x: A.S.pos.x, z: A.S.pos.z };
     })()`);
-    log('jet', info);
-    await b.sleep(2500);
-    log(
-      'enter',
-      await ev(
-        `(() => { game.enterVehicle(window.__jet); return !!window.__jet.playerDriven; })()`,
-      ),
-    );
-    // A tiny pilot: full throttle, steer with Q/E toward the runway centerline, then rotate
-    await ev(`(() => {
+      log('jet', info);
+      await b.sleep(2500);
+      log(
+        'enter',
+        await ev(
+          `(() => { game.enterVehicle(window.__jet); return !!window.__jet.playerDriven; })()`,
+        ),
+      );
+      // A tiny pilot: full throttle, steer with Q/E toward the runway centerline, then rotate
+      await ev(`(() => {
       const A = window.__jet;
       const rw = { a: [-4818, 5522], b: [-4587, 6468] }; // eyw 17/35
       const dir = Math.atan2(rw.b[0] - rw.a[0], rw.b[1] - rw.a[1]);
@@ -174,17 +178,20 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: +(opt.max || 280) }, a
       }, 100);
       return dir;
     })()`);
-    for (let k = 0; k < 9; k++) {
-      await b.sleep(6000);
-      const s = JSON.parse(await ev(`window.__log.slice(-1)[0]`));
-      log('pilot', s);
-      if (k === 2) await b.screenshot(OUT + '/jet_taxi.jpg');
-      if (s && s[4] > 30) break;
+      for (let k = 0; k < 9; k++) {
+        await b.sleep(6000);
+        const s = JSON.parse(await ev(`window.__log.slice(-1)[0]`));
+        log('pilot', s);
+        if (k === 2) await b.screenshot(OUT + '/jet_taxi.jpg');
+        if (s && s[4] > 30) break;
+      }
+      await b.screenshot(OUT + '/jet_air.jpg');
+      log('trace', await ev(`window.__log.filter((_, i) => i % 3 === 0)`));
+      await ev(
+        `(() => { clearInterval(window.__pilot); window.__k = new Set(); })()`,
+      );
     }
-    await b.screenshot(OUT + '/jet_air.jpg');
-    log('trace', await ev(`window.__log.filter((_, i) => i % 3 === 0)`));
-    await ev(`(() => { clearInterval(window.__pilot); window.__k = new Set(); })()`);
-  }
 
-  if (b.errors.length) log('console errors', b.errors.slice(0, 6));
-});
+    if (b.errors.length) log('console errors', b.errors.slice(0, 6));
+  },
+);

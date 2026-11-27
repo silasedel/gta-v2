@@ -151,7 +151,10 @@ export function globalChecks(game) {
           d1 = Math.hypot(c.x[i + 1] - c.x[i], c.z[i + 1] - c.z[i]) || 2;
         const g0 = (c.y[i] - c.y[i - 1]) / d0,
           g1 = (c.y[i + 1] - c.y[i]) / d1;
-        if ((Math.abs(g1 - g0) > 0.06 || Math.abs(g1) > 0.09) && i - lastStep > 10) {
+        if (
+          (Math.abs(g1 - g0) > 0.06 || Math.abs(g1) > 0.09) &&
+          i - lastStep > 10
+        ) {
           lastStep = i;
           out.push({
             cls: 'deckStep',
@@ -190,17 +193,32 @@ export function globalChecks(game) {
           nx = -tz / tl,
           nz = tx / tl;
         for (const side of [-1, 1]) {
-          const e0 = side > 0 ? (c.vR ? c.vR[i] : c.hw[i]) : -(c.vL ? c.vL[i] : -c.hw[i]),
+          const e0 =
+              side > 0
+                ? c.vR
+                  ? c.vR[i]
+                  : c.hw[i]
+                : -(c.vL ? c.vL[i] : -c.hw[i]),
             base = Math.abs(e0) + 1.2; // past the barrier
           const y0 = c.y[i];
           const at = (o) => {
-            const h = deckH(c.x[i] + nx * side * o, c.z[i] + nz * side * o, y0 + 1);
-            return h !== null && h !== undefined && Math.abs(h - y0) < 2 ? h : null;
+            const h = deckH(
+              c.x[i] + nx * side * o,
+              c.z[i] + nz * side * o,
+              y0 + 1,
+            );
+            return h !== null && h !== undefined && Math.abs(h - y0) < 2
+              ? h
+              : null;
           };
           if (at(base) !== null) continue;
           // a parallel twin for 16 m with water between
           const atJ = (j, o) => {
-            const h = deckH(c.x[j] + nx * side * o, c.z[j] + nz * side * o, y0 + 1);
+            const h = deckH(
+              c.x[j] + nx * side * o,
+              c.z[j] + nz * side * o,
+              y0 + 1,
+            );
             return h !== null && h !== undefined && Math.abs(h - y0) < 2;
           };
           for (let o = base + 1; o <= base + 6; o += 1)
@@ -227,7 +245,8 @@ export function globalChecks(game) {
       }
     }
   // 3. map buildings mostly over water
-  const polys = D?.mapLayers?.buildingPolys || city.mapLayers?.buildingPolys || [];
+  const polys =
+    D?.mapLayers?.buildingPolys || city.mapLayers?.buildingPolys || [];
   polys.forEach((b, bi) => {
     const r = b.outer;
     if (!r || r.length < 3) return;
@@ -248,7 +267,14 @@ export function globalChecks(game) {
     probe(cx, cz);
     for (const [x, z] of r) probe(cx + (x - cx) * 0.8, cz + (z - cz) * 0.8);
     if (w / n >= 0.4)
-      out.push({ cls: 'bldWater', x: r2(cx), z: r2(cz), frac: r2(w / n), h: b.h, idx: bi });
+      out.push({
+        cls: 'bldWater',
+        x: r2(cx),
+        z: r2(cz),
+        frac: r2(w / n),
+        h: b.h,
+        idx: bi,
+      });
   });
   const counts = {};
   for (const f of out) counts[f.cls] = (counts[f.cls] || 0) + 1;
@@ -267,7 +293,9 @@ export function pickAreas(game, n = 24, extra = []) {
   }
   const out = extra.map((e) => [e.x, e.z]);
   if (!out.length && pts.length) out.push(pts[(pts.length / 2) | 0]);
-  const dmin = pts.map((p) => Math.min(...out.map((q) => Math.hypot(p[0] - q[0], p[1] - q[1]))));
+  const dmin = pts.map((p) =>
+    Math.min(...out.map((q) => Math.hypot(p[0] - q[0], p[1] - q[1]))),
+  );
   while (out.length < n + extra.length && pts.length) {
     let bi = 0;
     for (let i = 1; i < pts.length; i++) if (dmin[i] > dmin[bi]) bi = i;
@@ -304,7 +332,15 @@ export async function areaChecks(game, A, opts = {}) {
         (/palm|tree|vegPalm|vegTree/.test(g.kind) && g.dy > -0.16));
     for (const g of r.ground || [])
       if (!sinkOk(g))
-        out.push({ cls: 'floatProp', x: g.x, y: g.y, z: g.z, dy: g.dy, kind: g.kind, src: g.src });
+        out.push({
+          cls: 'floatProp',
+          x: g.x,
+          y: g.y,
+          z: g.z,
+          dy: g.dy,
+          kind: g.kind,
+          src: g.src,
+        });
     for (const g of r.road || [])
       if (!/vegShrub|blob|flower/.test(g.kind))
         out.push({
@@ -318,7 +354,14 @@ export async function areaChecks(game, A, opts = {}) {
           deck: g.deck,
         });
     for (const g of r.building || [])
-      out.push({ cls: 'propInBld', x: g.x, y: g.y, z: g.z, kind: g.kind, src: g.src });
+      out.push({
+        cls: 'propInBld',
+        x: g.x,
+        y: g.y,
+        z: g.z,
+        kind: g.kind,
+        src: g.src,
+      });
   } catch (e) {
     out.push({ cls: 'error', where: 'clipaudit', msg: String(e.message || e) });
   }
@@ -474,7 +517,10 @@ export async function areaChecks(game, A, opts = {}) {
           two = !e.edge.oneway,
           inner = e.dist - W / 2; // car edge toward the centre line
         const free = two ? w / 2 - (w / 2 - inner) : w - (w / 2 - inner); // clear width beside the car on its own side (two-way: to the centre line)
-        if (inner < w / 2 && ((two && w < 7.4) || (!two && w < 5.6) || free < 2.2))
+        if (
+          inner < w / 2 &&
+          ((two && w < 7.4) || (!two && w < 5.6) || free < 2.2)
+        )
           out.push({
             cls: 'carLane',
             x: r2(p.x),
@@ -504,7 +550,14 @@ function groundScan(game, A, out) {
   const cand = [],
     bb = new T.Box3();
   scene.traverse((o) => {
-    if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || !o.visible || !o.geometry) return;
+    if (
+      !o.isMesh ||
+      o.isInstancedMesh ||
+      o.isSkinnedMesh ||
+      !o.visible ||
+      !o.geometry
+    )
+      return;
     let vis = true;
     for (let p = o.parent; p; p = p.parent)
       if (!p.visible) {
@@ -513,10 +566,16 @@ function groundScan(game, A, out) {
       }
     if (!vis) return;
     const m = Array.isArray(o.material) ? o.material[0] : o.material;
-    if (!m || (m.transparent && m.opacity < 0.5) || m.colorWrite === false) return;
+    if (!m || (m.transparent && m.opacity < 0.5) || m.colorWrite === false)
+      return;
     if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
     bb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
-    if (bb.max.x < A.x - R || bb.min.x > A.x + R || bb.max.z < A.z - R || bb.min.z > A.z + R)
+    if (
+      bb.max.x < A.x - R ||
+      bb.min.x > A.x + R ||
+      bb.max.z < A.z - R ||
+      bb.min.z > A.z + R
+    )
       return;
     if (bb.min.y > 4 || bb.max.y < -3) return;
     cand.push(o);
@@ -530,7 +589,8 @@ function groundScan(game, A, out) {
     rc.far = 60;
     const h = rc.intersectObjects(cand, false);
     for (const it of h) {
-      if (it.face && it.face.normal && Math.abs(it.face.normal.y) < 0.3) continue;
+      if (it.face && it.face.normal && Math.abs(it.face.normal.y) < 0.3)
+        continue;
       return it;
     }
     return null;
@@ -556,7 +616,8 @@ function groundScan(game, A, out) {
       if (i * i + j * j > N * N) continue;
       if (city.isWater(x, z)) continue;
       const h = top(x, z);
-      if (h) grid.set(i * 4096 + j, { o: h.object, y: h.point.y, f: fam(h.object) });
+      if (h)
+        grid.set(i * 4096 + j, { o: h.object, y: h.point.y, f: fam(h.object) });
     }
   const seams = new Map();
   for (const [k, a] of grid) {
@@ -567,7 +628,13 @@ function groundScan(game, A, out) {
       [0, 1],
     ]) {
       const b = grid.get((i + di) * 4096 + j + dj);
-      if (!b || a.o === b.o || a.f === b.f || a.f.split('|')[1] === b.f.split('|')[1]) continue; // same material across a tile / chunk seam: one surface if (Math.abs(a.y - b.y) > 0.25) continue;
+      if (
+        !b ||
+        a.o === b.o ||
+        a.f === b.f ||
+        a.f.split('|')[1] === b.f.split('|')[1]
+      )
+        continue; // same material across a tile / chunk seam: one surface if (Math.abs(a.y - b.y) > 0.25) continue;
       // only ground fills against ground fills (two sand / dirt / grass sheets meeting): road / deck / building edges are meant to be
       // hard, and terrain vs its own far LOD is the same surface
       const fill = (f) =>
@@ -586,12 +653,25 @@ function groundScan(game, A, out) {
   }
   for (const [pair, s] of seams)
     if (s.n >= 5)
-      out.push({ cls: 'groundSeam', x: r2(s.x / s.n), z: r2(s.z / s.n), cells: s.n, pair });
+      out.push({
+        cls: 'groundSeam',
+        x: r2(s.x / s.n),
+        z: r2(s.z / s.n),
+        cells: s.n,
+        pair,
+      });
   // verge: just outside each open (no sidewalk) drivable road edge in the area
   const G = game.miamiData?.roadGraph || city.roadGraph,
     noV = new Map();
   for (const e of G.edges) {
-    if (!e?.pts || !DRIVE(e.kind) || e.elevated || (e.sidewalk || 0) > 0 || e.sidewalks) continue;
+    if (
+      !e?.pts ||
+      !DRIVE(e.kind) ||
+      e.elevated ||
+      (e.sidewalk || 0) > 0 ||
+      e.sidewalks
+    )
+      continue;
     for (let i = 1; i < e.pts.length; i++) {
       const [ax, az] = e.pts[i - 1],
         [bx, bz] = e.pts[i],
@@ -609,7 +689,8 @@ function groundScan(game, A, out) {
             pz = z + nz * side * o;
           if (city.isWater(px, pz)) continue;
           const r0 = G.nearestEdge ? G.nearestEdge(px, pz, {}, 10) : null;
-          if (r0 && r0.edge !== e && r0.dist < (r0.edge.width || 6) / 2 + 0.3) continue; // another road there
+          if (r0 && r0.edge !== e && r0.dist < (r0.edge.width || 6) / 2 + 0.3)
+            continue; // another road there
           const h = top(px, pz);
           if (!h) continue;
           const f = fam(h.object);
@@ -629,6 +710,13 @@ function groundScan(game, A, out) {
     }
   }
   for (const [f, q] of noV)
-    if (q.n >= 3) out.push({ cls: 'noVerge', x: r2(q.x), z: r2(q.z), samples: q.n, mesh: f });
+    if (q.n >= 3)
+      out.push({
+        cls: 'noVerge',
+        x: r2(q.x),
+        z: r2(q.z),
+        samples: q.n,
+        mesh: f,
+      });
   return { groundCells: grid.size, groundMeshes: cand.length };
 }

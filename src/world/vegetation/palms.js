@@ -7,7 +7,14 @@ import { GB, tube, blob, rng, UP } from './geom.js';
 import { BARK, CELL, SWATCH, leafUV, barkU } from './textures.js';
 
 const V3 = THREE.Vector3;
-export const PALM_SPECIES = ['coconut', 'royal', 'sabal', 'date', 'queen', 'palmetto'];
+export const PALM_SPECIES = [
+  'coconut',
+  'royal',
+  'sabal',
+  'date',
+  'queen',
+  'palmetto',
+];
 
 const SP = {
   coconut: {
@@ -148,7 +155,11 @@ function pinnateFrond(gb, R, base, az, elev, L, o, crownH, lod) {
     ph = R() * 6.28;
   const pts = [],
     Ts = [];
-  let d = new V3(Math.cos(elev) * Math.cos(az), Math.sin(elev), Math.cos(elev) * Math.sin(az)),
+  let d = new V3(
+      Math.cos(elev) * Math.cos(az),
+      Math.sin(elev),
+      Math.cos(elev) * Math.sin(az),
+    ),
     p = base.clone();
   const side0 = new V3(-Math.sin(az), 0, Math.cos(az));
   for (let s = 0; s <= segs; s++) {
@@ -190,7 +201,9 @@ function pinnateFrond(gb, R, base, az, elev, L, o, crownH, lod) {
         let q = pts[s].clone();
         for (let k = 0; k <= across; k++) {
           const f =
-            fold + foldOut * (k / Math.max(1, across)) * (0.6 + 0.6 * t) + (o.dead ? 0.15 : 0);
+            fold +
+            foldOut * (k / Math.max(1, across)) * (0.6 + 0.6 * t) +
+            (o.dead ? 0.15 : 0);
           const dir = S.clone()
             .multiplyScalar(sg * Math.cos(f))
             .addScaledVector(U, -Math.sin(f));
@@ -206,7 +219,9 @@ function pinnateFrond(gb, R, base, az, elev, L, o, crownH, lod) {
             Math.min(0.995, 0.01 + k / across),
             Math.min(0.995, 0.005 + t * 0.99),
           );
-          const shade = (0.5 + 0.5 * Math.min(1, t * 1.5)) * (1 - 0.12 * (k / Math.max(1, across))); // crown self-shadow: frond bases inside the crown and the folded inner leaflets are darker
+          const shade =
+            (0.5 + 0.5 * Math.min(1, t * 1.5)) *
+            (1 - 0.12 * (k / Math.max(1, across))); // crown self-shadow: frond bases inside the crown and the folded inner leaflets are darker
           gb.vert(
             q,
             n,
@@ -228,8 +243,16 @@ function pinnateFrond(gb, R, base, az, elev, L, o, crownH, lod) {
   }
   if (!lod) {
     // rachis: two crossed tapering ribbons (visible edge-on and from below)
-    const [u0, v0] = leafUV(CELL.fan, SWATCH.petiole[0] + 0.01, SWATCH.petiole[1] + 0.01),
-      [u1, v1] = leafUV(CELL.fan, SWATCH.petiole[2] - 0.01, SWATCH.petiole[3] - 0.01);
+    const [u0, v0] = leafUV(
+        CELL.fan,
+        SWATCH.petiole[0] + 0.01,
+        SWATCH.petiole[1] + 0.01,
+      ),
+      [u1, v1] = leafUV(
+        CELL.fan,
+        SWATCH.petiole[2] - 0.01,
+        SWATCH.petiole[3] - 0.01,
+      );
     for (const ax of [0, 1]) {
       const b0 = gb.count;
       for (let s = 0; s <= segs; s++) {
@@ -239,10 +262,20 @@ function pinnateFrond(gb, R, base, az, elev, L, o, crownH, lod) {
         if (S.lengthSq() < 1e-4) S.copy(side0);
         S.normalize();
         const U = new V3().crossVectors(S, T).normalize();
-        const off = (ax ? S : U).clone().multiplyScalar(((0.03 * L) / 4.5) * (1 - 0.8 * t));
+        const off = (ax ? S : U)
+          .clone()
+          .multiplyScalar(((0.03 * L) / 4.5) * (1 - 0.8 * t));
         const n = ax ? U : S;
-        gb.vert(pts[s].clone().add(off), n, u0, lerp(v0, v1, t), col, [crownH, t * 0.4, ph]);
-        gb.vert(pts[s].clone().sub(off), n, u1, lerp(v0, v1, t), col, [crownH, t * 0.4, ph]);
+        gb.vert(pts[s].clone().add(off), n, u0, lerp(v0, v1, t), col, [
+          crownH,
+          t * 0.4,
+          ph,
+        ]);
+        gb.vert(pts[s].clone().sub(off), n, u1, lerp(v0, v1, t), col, [
+          crownH,
+          t * 0.4,
+          ph,
+        ]);
       }
       gb.grid(b0, segs, 1);
     }
@@ -256,12 +289,24 @@ export function fanLeaf(gb, R, base, az, elev, petL, rad, o, crownH, lod) {
     col = o.col || [1, 1, 1],
     cell = o.dead ? CELL.deadfan : CELL.fan;
   // petiole
-  const d = new V3(Math.cos(elev) * Math.cos(az), Math.sin(elev), Math.cos(elev) * Math.sin(az)),
+  const d = new V3(
+      Math.cos(elev) * Math.cos(az),
+      Math.sin(elev),
+      Math.cos(elev) * Math.sin(az),
+    ),
     C = base.clone().addScaledVector(d, petL);
   C.y -= petL * 0.08 * (o.dead ? 0 : 1);
   if (!lod) {
-    const [u0, v0] = leafUV(CELL.fan, SWATCH.petiole[0] + 0.01, SWATCH.petiole[1] + 0.01),
-      [u1, v1] = leafUV(CELL.fan, SWATCH.petiole[2] - 0.01, SWATCH.petiole[3] - 0.01);
+    const [u0, v0] = leafUV(
+        CELL.fan,
+        SWATCH.petiole[0] + 0.01,
+        SWATCH.petiole[1] + 0.01,
+      ),
+      [u1, v1] = leafUV(
+        CELL.fan,
+        SWATCH.petiole[2] - 0.01,
+        SWATCH.petiole[3] - 0.01,
+      );
     const S = new V3().crossVectors(d, UP).normalize();
     if (!isFinite(S.x) || S.lengthSq() < 0.1) S.set(1, 0, 0);
     for (const off of [
@@ -271,8 +316,16 @@ export function fanLeaf(gb, R, base, az, elev, petL, rad, o, crownH, lod) {
       const b = gb.count;
       gb.vert(base.clone().add(off), UP, u0, v0, col, [crownH, 0, ph]);
       gb.vert(base.clone().sub(off), UP, u1, v0, col, [crownH, 0, ph]);
-      gb.vert(C.clone().add(off.clone().multiplyScalar(0.5)), UP, u0, v1, col, [crownH, 0.3, ph]);
-      gb.vert(C.clone().sub(off.clone().multiplyScalar(0.5)), UP, u1, v1, col, [crownH, 0.3, ph]);
+      gb.vert(C.clone().add(off.clone().multiplyScalar(0.5)), UP, u0, v1, col, [
+        crownH,
+        0.3,
+        ph,
+      ]);
+      gb.vert(C.clone().sub(off.clone().multiplyScalar(0.5)), UP, u1, v1, col, [
+        crownH,
+        0.3,
+        ph,
+      ]);
       gb.quad(b, b + 1, b + 3, b + 2);
     }
   }
@@ -300,9 +353,15 @@ export function fanLeaf(gb, R, base, az, elev, petL, rad, o, crownH, lod) {
         b = sa * r * rad;
       // costapalmate: along-costa bias, both halves fold down, outer edge droops, pleats alternate
       let h =
-        -foldK * Math.abs(b) * 0.8 - droopK * r * r * rad + (j % 2 ? pleat : -pleat) * r * rad;
+        -foldK * Math.abs(b) * 0.8 -
+        droopK * r * r * rad +
+        (j % 2 ? pleat : -pleat) * r * rad;
       if (a < 0) h -= Math.abs(a) * 0.25;
-      const pos = center.clone().addScaledVector(A, a).addScaledVector(Bv, b).addScaledVector(F, h);
+      const pos = center
+        .clone()
+        .addScaledVector(A, a)
+        .addScaledVector(Bv, b)
+        .addScaledVector(F, h);
       const n = F.clone()
         .addScaledVector(Bv, sa * 0.4 * Math.sign(b))
         .normalize()
@@ -319,14 +378,18 @@ export function buildPalm(opts = {}) {
     P = SP[species],
     R = rng((opts.seed ?? 1) * 7.31 + PALM_SPECIES.indexOf(species) * 101 + 3),
     lod = opts.lod | 0;
-  const H = opts.height ? Math.max(P.H[0] * 0.8, Math.min(P.H[1] * 1.15, opts.height)) : rr(R, P.H),
+  const H = opts.height
+      ? Math.max(P.H[0] * 0.8, Math.min(P.H[1] * 1.15, opts.height))
+      : rr(R, P.H),
     az0 = R() * Math.PI * 2;
   const lean = opts.lean ?? rr(R, P.lean),
     bow = (R() - 0.5) * 2 * P.bow;
   const trunk = new GB(),
     fr = new GB();
   // spine: leans from the base, coconut palms curve back up toward the light near the top
-  const nT = lod ? Math.max(4, Math.round(H / 1.2)) : Math.max(6, Math.round(H / 0.32)),
+  const nT = lod
+      ? Math.max(4, Math.round(H / 1.2))
+      : Math.max(6, Math.round(H / 0.32)),
     pts = [];
   const ld = new V3(Math.cos(az0), 0, Math.sin(az0)),
     bd = new V3(-ld.z, 0, ld.x);
@@ -358,17 +421,24 @@ export function buildPalm(opts = {}) {
     const t = i / nT,
       y = arcs[i];
     let r = lerp(P.r0, P.rTop, Math.pow(t, 0.8));
-    if (species === 'royal') r *= 1 + 0.22 * Math.exp(-Math.pow((t - 0.55) / 0.22, 2)); // spindle bulge
+    if (species === 'royal')
+      r *= 1 + 0.22 * Math.exp(-Math.pow((t - 0.55) / 0.22, 2)); // spindle bulge
     if (species === 'date' && P.stubs) r *= 1 + 0.06 * Math.sin(y * 4.5); // knobbly
     if (i >= shaftStart) {
-      const ts = (arcs[i] - arcs[shaftStart]) / Math.max(0.1, arcs[nT] - arcs[shaftStart]);
+      const ts =
+        (arcs[i] - arcs[shaftStart]) /
+        Math.max(0.1, arcs[nT] - arcs[shaftStart]);
       r = P.rTop * (1.42 - 0.22 * ts + 0.1 * Math.sin(ts * 3.14));
     }
     r *=
       1 +
-      P.flare * Math.exp(-y / 0.45) * (1 + 0.35 * Math.sin(a * 5 + rootSeed) * Math.exp(-y / 0.25)); // flared base with root bumps
+      P.flare *
+        Math.exp(-y / 0.45) *
+        (1 + 0.35 * Math.sin(a * 5 + rootSeed) * Math.exp(-y / 0.25)); // flared base with root bumps
     if (species === 'coconut' || species === 'queen') {
-      const ph = (y * (species === 'queen' ? 18 : 13)) / P.rep + 0.3 * Math.sin(a * 2 + y);
+      const ph =
+        (y * (species === 'queen' ? 18 : 13)) / P.rep +
+        0.3 * Math.sin(a * 2 + y);
       r *=
         1 +
         (species === 'queen' ? 0.03 : 0.055) *
@@ -391,7 +461,9 @@ export function buildPalm(opts = {}) {
       lichAmt *
       Math.max(
         0,
-        Math.sin(a * 1.3 + lichSeed) * Math.sin(y * 1.7 + lichSeed) * Math.sin(a * 0.7 + y * 0.9) -
+        Math.sin(a * 1.3 + lichSeed) *
+          Math.sin(y * 1.7 + lichSeed) *
+          Math.sin(a * 0.7 + y * 0.9) -
           0.15,
       ) *
       2.2;
@@ -540,7 +612,9 @@ export function buildPalm(opts = {}) {
       // flower stalks (spadices) hanging below the crown
       const a = R() * 6.28,
         d = new V3(Math.cos(a) * 0.8, -0.35, Math.sin(a) * 0.8).normalize(),
-        b0 = top.clone().add(new V3(Math.cos(a) * 0.2, -0.35, Math.sin(a) * 0.2)),
+        b0 = top
+          .clone()
+          .add(new V3(Math.cos(a) * 0.2, -0.35, Math.sin(a) * 0.2)),
         e = b0.clone().addScaledVector(d, 0.7);
       stub(b0, d, 0.7, 0.035, [1.3, 1.15, 0.65]);
       for (let m = 0; m < 7; m++) {
@@ -559,7 +633,9 @@ export function buildPalm(opts = {}) {
     }
 
   // crown: its own random stream and the same frond count at every LOD, so a far palm has exactly the near palm's crown (no shape pop)
-  const RC = rng((opts.seed ?? 1) * 5.77 + PALM_SPECIES.indexOf(species) * 37 + 11);
+  const RC = rng(
+    (opts.seed ?? 1) * 5.77 + PALM_SPECIES.indexOf(species) * 37 + 11,
+  );
   // crown
   const nF = Math.round(rr(RC, P.nF)),
     fl = opts.frondLen ?? 1,
@@ -579,7 +655,13 @@ export function buildPalm(opts = {}) {
       const elev = P.low ? lerp(1.25, 0.25, age) : lerp(1.15, -0.35, age);
       const base = crownC
         .clone()
-        .add(new V3((RC() - 0.5) * 0.15, -age * (P.low ? 0 : 0.4), (RC() - 0.5) * 0.15));
+        .add(
+          new V3(
+            (RC() - 0.5) * 0.15,
+            -age * (P.low ? 0 : 0.4),
+            (RC() - 0.5) * 0.15,
+          ),
+        );
       fanLeaf(
         fr,
         RC,
@@ -597,7 +679,9 @@ export function buildPalm(opts = {}) {
         L = rr(RC, P.L) * fl * (1 - (t < 0.12 ? 0.3 * (1 - t / 0.12) : 0));
       const base = crownC
         .clone()
-        .add(new V3(Math.cos(golden) * 0.12, -age * 0.35, Math.sin(golden) * 0.12));
+        .add(
+          new V3(Math.cos(golden) * 0.12, -age * 0.35, Math.sin(golden) * 0.12),
+        );
       pinnateFrond(
         fr,
         RC,
@@ -624,7 +708,9 @@ export function buildPalm(opts = {}) {
   const nDead = Math.round(rr(RC, P.dead) * (opts.wear ?? 1));
   for (let k = 0; k < nDead; k++) {
     const a = RC() * 6.28,
-      base = crownC.clone().add(new V3(Math.cos(a) * 0.15, -0.3 - RC() * 0.4, Math.sin(a) * 0.15)),
+      base = crownC
+        .clone()
+        .add(new V3(Math.cos(a) * 0.15, -0.3 - RC() * 0.4, Math.sin(a) * 0.15)),
       col = [0.95 + RC() * 0.15, 0.9 + RC() * 0.1, 0.8 + RC() * 0.15];
     if (P.fan)
       fanLeaf(
@@ -647,7 +733,15 @@ export function buildPalm(opts = {}) {
         a,
         -1.15 - RC() * 0.3,
         rr(RC, P.L) * 0.85,
-        { droop: 0.25, fold: 0.5, foldOut: 0.6, w: P.w * 0.75, cell: CELL.dead, col, dead: true },
+        {
+          droop: 0.25,
+          fold: 0.5,
+          foldOut: 0.6,
+          w: P.w * 0.75,
+          cell: CELL.dead,
+          col,
+          dead: true,
+        },
         crownH,
         lod,
       );
@@ -657,7 +751,13 @@ export function buildPalm(opts = {}) {
     for (let i = 0; i < n; i++) {
       const p = c
         .clone()
-        .add(new V3((RC() - 0.5) * spread, -RC() * spread * 0.8, (RC() - 0.5) * spread));
+        .add(
+          new V3(
+            (RC() - 0.5) * spread,
+            -RC() * spread * 0.8,
+            (RC() - 0.5) * spread,
+          ),
+        );
       blob(
         fr,
         p,
@@ -675,7 +775,9 @@ export function buildPalm(opts = {}) {
     for (let b = 0; b < nb; b++) {
       const a = RC() * 6.28;
       fruit(
-        crownC.clone().add(new V3(Math.cos(a) * 0.38, -0.5, Math.sin(a) * 0.38)),
+        crownC
+          .clone()
+          .add(new V3(Math.cos(a) * 0.38, -0.5, Math.sin(a) * 0.38)),
         lod ? 3 : 6 + ((RC() * 8) | 0),
         0.125,
         SWATCH.husk,
@@ -687,11 +789,16 @@ export function buildPalm(opts = {}) {
       );
     }
   }
-  if ((species === 'date' && RC() < 0.8) || (species === 'queen' && RC() < 0.7)) {
+  if (
+    (species === 'date' && RC() < 0.8) ||
+    (species === 'queen' && RC() < 0.7)
+  ) {
     const nb = 2 + ((RC() * 3) | 0);
     for (let b = 0; b < nb; b++) {
       const a = RC() * 6.28,
-        c0 = crownC.clone().add(new V3(Math.cos(a) * 0.45, -0.6, Math.sin(a) * 0.45));
+        c0 = crownC
+          .clone()
+          .add(new V3(Math.cos(a) * 0.45, -0.6, Math.sin(a) * 0.45));
       fruit(
         c0,
         lod ? 6 : 26,
@@ -704,5 +811,12 @@ export function buildPalm(opts = {}) {
   }
   const tg = trunk.build(),
     fg = fr.build();
-  return { trunk: tg, fronds: fg, height: crownH, top, tris: trunk.tris + fr.tris, species };
+  return {
+    trunk: tg,
+    fronds: fg,
+    height: crownH,
+    top,
+    tris: trunk.tris + fr.tris,
+    species,
+  };
 }

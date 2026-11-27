@@ -128,7 +128,11 @@ export function bake(name, size, fn, o = {}) {
     if (srgb) t.colorSpace = THREE.SRGBColorSpace;
     return t;
   };
-  const set = { map: T(cA, true), normalMap: T(cN, false), roughnessMap: T(cR, false) };
+  const set = {
+    map: T(cA, true),
+    normalMap: T(cN, false),
+    roughnessMap: T(cR, false),
+  };
   cache.set(name, set);
   return set;
 }
@@ -156,7 +160,11 @@ export const TEX = {
       return caulk
         ? { h: 0.2, c: 0.06, r: 0.62 }
         : {
-            h: 0.62 + 0.14 * g + 0.05 * g2 - (seam < 0.07 ? (0.07 - seam) * 3 : 0),
+            h:
+              0.62 +
+              0.14 * g +
+              0.05 * g2 -
+              (seam < 0.07 ? (0.07 - seam) * 3 : 0),
             c: [lum, lum * 0.97, lum * 0.94],
             r: 0.62 + 0.25 * g2,
           };
@@ -171,7 +179,11 @@ export const TEX = {
       const g = fbm(u, v, 80, 2, 4, 3),
         g2 = fbm(u, v, 200, 4, 2, 8);
       const l = sat(0.78 + 0.3 * g - 0.08 * (g2 > 0.6 ? 1 : 0));
-      return { h: 0.5 + 0.2 * g, c: [l, l * 0.97, l * 0.93], r: 0.5 + 0.3 * g2 };
+      return {
+        h: 0.5 + 0.2 * g,
+        c: [l, l * 0.97, l * 0.93],
+        r: 0.5 + 0.3 * g2,
+      };
     },
     normal: 0.8,
   },
@@ -184,7 +196,11 @@ export const TEX = {
         g = fbm(u + w, v, 120, 2, 4, 5),
         ray = fbm(u, v, 40, 1, 2, 21);
       const l = sat(0.74 + 0.34 * g + 0.1 * (ray - 0.5));
-      return { h: 0.5 + 0.1 * g, c: [l, l * 0.96, l * 0.92], r: 0.28 + 0.15 * g };
+      return {
+        h: 0.5 + 0.1 * g,
+        c: [l, l * 0.96, l * 0.92],
+        r: 0.28 + 0.15 * g,
+      };
     },
     normal: 0.35,
   },
@@ -227,7 +243,11 @@ export const TEX = {
       const [d1, d2] = worley(u, v, 26, 4),
         e = sat((d2 - d1) * 3.2),
         n = fbm(u, v, 40, 40, 3, 6);
-      return { h: 0.35 + 0.5 * e + 0.1 * n, c: 0.9 + 0.1 * e, r: 0.42 + 0.2 * (1 - e) };
+      return {
+        h: 0.35 + 0.5 * e + 0.1 * n,
+        c: 0.9 + 0.1 * e,
+        r: 0.42 + 0.2 * (1 - e),
+      };
     },
     normal: 1.2,
   },
@@ -257,7 +277,9 @@ export const TEX = {
         over = (xi + yi) % 2 === 0;
       const a = Math.sin(fx * Math.PI),
         b = Math.sin(fy * Math.PI);
-      const h = over ? 0.55 + 0.4 * a * (0.6 + 0.4 * b) : 0.45 + 0.4 * b * (0.6 + 0.4 * a);
+      const h = over
+        ? 0.55 + 0.4 * a * (0.6 + 0.4 * b)
+        : 0.45 + 0.4 * b * (0.6 + 0.4 * a);
       const f = fbm(u, v, 90, 90, 2, 3);
       return { h, c: 0.82 + 0.18 * h + 0.06 * (f - 0.5), r: 0.86 };
     },
@@ -333,8 +355,14 @@ export const TEX = {
     fn: (u, v) => {
       const w = fbm(u, v, 3, 3, 5, 4),
         w2 = fbm(u + 0.3, v + 0.7, 5, 5, 4, 12);
-      const vein = Math.pow(1 - Math.abs(Math.sin((u * 3 + v * 2 + w * 3.2) * Math.PI)), 14),
-        vein2 = Math.pow(1 - Math.abs(Math.sin((u * 5 - v * 4 + w2 * 4) * Math.PI)), 22);
+      const vein = Math.pow(
+          1 - Math.abs(Math.sin((u * 3 + v * 2 + w * 3.2) * Math.PI)),
+          14,
+        ),
+        vein2 = Math.pow(
+          1 - Math.abs(Math.sin((u * 5 - v * 4 + w2 * 4) * Math.PI)),
+          22,
+        );
       const cloud = fbm(u, v, 8, 8, 4, 2);
       const l = sat(0.95 - 0.55 * vein - 0.3 * vein2 + 0.08 * (cloud - 0.5));
       return { h: 0.5, c: [l, l, sat(l * 1.01)], r: 0.08 + 0.1 * vein };
@@ -348,7 +376,10 @@ export const TEX = {
     fn: (u, v) => {
       const [d1] = worley(u, v, 22, 3),
         [e1] = worley(u, v, 9, 14),
-        chip = d1 < 0.28 ? 0.65 + 0.3 * hash(Math.floor(u * 22), Math.floor(v * 22), 2) : 1,
+        chip =
+          d1 < 0.28
+            ? 0.65 + 0.3 * hash(Math.floor(u * 22), Math.floor(v * 22), 2)
+            : 1,
         big = e1 < 0.2 ? 0.55 : 1;
       return { h: 0.5, c: sat(chip * big), r: 0.16 };
     },
@@ -383,7 +414,11 @@ export const TEX = {
     size: 512,
     fn: (u, v) => {
       const g = fbm(u, v, 3, 260, 3, 2);
-      return { h: 0.5 + 0.2 * (g - 0.5), c: 0.92 + 0.08 * g, r: 0.25 + 0.3 * g };
+      return {
+        h: 0.5 + 0.2 * (g - 0.5),
+        c: 0.92 + 0.08 * g,
+        r: 0.25 + 0.3 * g,
+      };
     },
     normal: 0.35,
   },
@@ -482,7 +517,9 @@ export const TEX = {
         f = v * P - Math.floor(v * P),
         seam = Math.min(f, 1 - f) < 0.012;
       const n = fbm(u, v, 120, 120, 2, 3);
-      return seam ? { h: 0.7, c: 0.8, r: 0.6 } : { h: 0.5 + 0.06 * n, c: 0.95 + 0.05 * n, r: 0.55 };
+      return seam
+        ? { h: 0.7, c: 0.8, r: 0.6 }
+        : { h: 0.5 + 0.06 * n, c: 0.95 + 0.05 * n, r: 0.55 };
     },
     normal: 0.7,
   },

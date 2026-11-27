@@ -36,7 +36,8 @@ function colored(g, c) {
     a[i * 3 + 2] = c;
   }
   g.setAttribute('color', new THREE.BufferAttribute(a, 3));
-  if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2));
+  if (!g.attributes.uv)
+    g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2));
   return g;
 }
 const toAxisX = (g) => g.rotateY(Math.PI / 2); // shape z (extrusion) -> +x
@@ -188,7 +189,8 @@ function tireProfile(r, tw, kind) {
     [r, 0.3],
   ];
   const pts = half.map(([rad, a]) => [rad, -sw * a]);
-  for (let i = half.length - 1; i >= 0; i--) pts.push([half[i][0], sw * half[i][1]]);
+  for (let i = half.length - 1; i >= 0; i--)
+    pts.push([half[i][0], sw * half[i][1]]);
   return { pts: [...pts.slice(0, 7), ...pts.slice(7)], ri };
 }
 
@@ -215,7 +217,9 @@ function buildRimGeo(style, ri, tw, r) {
     1,
   );
   add(
-    new THREE.CircleGeometry(ri - 0.02, 20).rotateY(Math.PI / 2).translate(-sw * 0.5, 0, 0),
+    new THREE.CircleGeometry(ri - 0.02, 20)
+      .rotateY(Math.PI / 2)
+      .translate(-sw * 0.5, 0, 0),
     0.12,
   ); // dark back plate
   const r1 = ri - 0.02,
@@ -231,7 +235,11 @@ function buildRimGeo(style, ri, tw, r) {
     ring(n, () =>
       colored(
         dish(
-          spoke(hub * 0.8, r1 + 0.004, w0, w1, depth, sweep).translate(fz - depth, 0, 0),
+          spoke(hub * 0.8, r1 + 0.004, w0, w1, depth, sweep).translate(
+            fz - depth,
+            0,
+            0,
+          ),
           r1,
           conc,
         ),
@@ -246,8 +254,16 @@ function buildRimGeo(style, ri, tw, r) {
       break;
     case 'split5':
       ring(5, (i) => {
-        const a = spoke(hub * 0.8, r1, 0.011, 0.014, 0.026, 0.035).translate(fz - 0.026, 0, 0),
-          b = spoke(hub * 0.8, r1, 0.011, 0.014, 0.026, -0.035).translate(fz - 0.026, 0, 0);
+        const a = spoke(hub * 0.8, r1, 0.011, 0.014, 0.026, 0.035).translate(
+            fz - 0.026,
+            0,
+            0,
+          ),
+          b = spoke(hub * 0.8, r1, 0.011, 0.014, 0.026, -0.035).translate(
+            fz - 0.026,
+            0,
+            0,
+          );
         return colored(dish(mergeGeometries([a, b]), r1, 0.025), 1);
       });
       break;
@@ -257,8 +273,16 @@ function buildRimGeo(style, ri, tw, r) {
       break;
     case 'twin7':
       ring(7, () => {
-        const a = spoke(hub * 0.8, r1, 0.008, 0.009, 0.022, 0.02).translate(fz - 0.022, 0, 0),
-          b = spoke(hub * 0.8, r1, 0.008, 0.009, 0.022, -0.02).translate(fz - 0.022, 0, 0);
+        const a = spoke(hub * 0.8, r1, 0.008, 0.009, 0.022, 0.02).translate(
+            fz - 0.022,
+            0,
+            0,
+          ),
+          b = spoke(hub * 0.8, r1, 0.008, 0.009, 0.022, -0.02).translate(
+            fz - 0.022,
+            0,
+            0,
+          );
         return colored(dish(mergeGeometries([a, b]), r1, 0.03), 1);
       });
       break;
@@ -336,16 +360,36 @@ function buildRimGeo(style, ri, tw, r) {
           a + Math.PI / 2,
         ]);
       }
-      add(dish(discWithHoles(r1 + 0.004, h, 0.012).translate(fz - 0.012, 0, 0), r1, -0.012), 1);
+      add(
+        dish(
+          discWithHoles(r1 + 0.004, h, 0.012).translate(fz - 0.012, 0, 0),
+          r1,
+          -0.012,
+        ),
+        1,
+      );
       break;
     }
     case 'steel': {
       const h = [];
       for (let i = 0; i < 12; i++) {
         const a = (i / 12) * Math.PI * 2;
-        h.push([Math.cos(a) * r1 * 0.74, Math.sin(a) * r1 * 0.74, r1 * 0.07, r1 * 0.07, 0]);
+        h.push([
+          Math.cos(a) * r1 * 0.74,
+          Math.sin(a) * r1 * 0.74,
+          r1 * 0.07,
+          r1 * 0.07,
+          0,
+        ]);
       }
-      add(dish(discWithHoles(r1 + 0.004, h, 0.008).translate(fz - 0.02, 0, 0), r1, -0.025), 1);
+      add(
+        dish(
+          discWithHoles(r1 + 0.004, h, 0.008).translate(fz - 0.02, 0, 0),
+          r1,
+          -0.025,
+        ),
+        1,
+      );
       capR = hub * 0.9;
       break;
     }
@@ -353,9 +397,22 @@ function buildRimGeo(style, ri, tw, r) {
       const h = [];
       for (let i = 0; i < 8; i++) {
         const a = (i / 8) * Math.PI * 2;
-        h.push([Math.cos(a) * r1 * 0.68, Math.sin(a) * r1 * 0.68, r1 * 0.11, r1 * 0.11, 0]);
+        h.push([
+          Math.cos(a) * r1 * 0.68,
+          Math.sin(a) * r1 * 0.68,
+          r1 * 0.11,
+          r1 * 0.11,
+          0,
+        ]);
       }
-      add(dish(discWithHoles(r1 + 0.004, h, 0.012).translate(fz - 0.012, 0, 0), r1, -0.03), 1);
+      add(
+        dish(
+          discWithHoles(r1 + 0.004, h, 0.012).translate(fz - 0.012, 0, 0),
+          r1,
+          -0.03,
+        ),
+        1,
+      );
       lugs = 8;
       capR = hub * 0.8;
       break;
@@ -364,9 +421,22 @@ function buildRimGeo(style, ri, tw, r) {
       const h = [];
       for (let i = 0; i < 9; i++) {
         const a = (i / 9) * Math.PI * 2;
-        h.push([Math.cos(a) * r1 * 0.7, Math.sin(a) * r1 * 0.7, r1 * 0.16, r1 * 0.05, a]);
+        h.push([
+          Math.cos(a) * r1 * 0.7,
+          Math.sin(a) * r1 * 0.7,
+          r1 * 0.16,
+          r1 * 0.05,
+          a,
+        ]);
       }
-      add(dish(discWithHoles(ri - 0.002, h, 0.008).translate(face - 0.006, 0, 0), ri, -0.016), 1);
+      add(
+        dish(
+          discWithHoles(ri - 0.002, h, 0.008).translate(face - 0.006, 0, 0),
+          ri,
+          -0.016,
+        ),
+        1,
+      );
       lugs = 0;
       capR = hub * 0.7;
       break;
@@ -375,7 +445,13 @@ function buildRimGeo(style, ri, tw, r) {
       const h = [];
       for (let i = 0; i < 5; i++) {
         const a = (i / 5) * Math.PI * 2 + 0.3;
-        h.push([Math.cos(a) * r1 * 0.72, Math.sin(a) * r1 * 0.72, r1 * 0.2, r1 * 0.035, a + 0.5]);
+        h.push([
+          Math.cos(a) * r1 * 0.72,
+          Math.sin(a) * r1 * 0.72,
+          r1 * 0.2,
+          r1 * 0.035,
+          a + 0.5,
+        ]);
       }
       add(discWithHoles(ri - 0.004, h, 0.008).translate(face - 0.008, 0, 0), 1);
       lugs = 0;
@@ -404,7 +480,11 @@ function buildRimGeo(style, ri, tw, r) {
     add(
       new THREE.CylinderGeometry(0.009, 0.011, 0.018, 6)
         .rotateZ(Math.PI / 2)
-        .translate(fz + 0.006, Math.cos(a) * hub * 0.78, Math.sin(a) * hub * 0.78),
+        .translate(
+          fz + 0.006,
+          Math.cos(a) * hub * 0.78,
+          Math.sin(a) * hub * 0.78,
+        ),
       0.7,
     );
   }
@@ -446,7 +526,11 @@ export function wheelGeos(opts) {
       sw = tw / 2;
     for (let i = 0; i < n; i++)
       for (const s of [1, -1]) {
-        const g = new THREE.BoxGeometry(tw * 0.3, 0.02, ((2 * Math.PI * r) / n) * 0.5);
+        const g = new THREE.BoxGeometry(
+          tw * 0.3,
+          0.02,
+          ((2 * Math.PI * r) / n) * 0.5,
+        );
         g.translate(s * sw * 0.72, r - 0.004, 0);
         g.rotateX(((i + (s > 0 ? 0 : 0.5)) / n) * Math.PI * 2);
         lug.push(g.toNonIndexed());
@@ -480,11 +564,20 @@ export function wheelGeos(opts) {
   const lo = mergeGeometries(
     [
       colored(lathe(loPts, 12), 0.09),
-      colored(new THREE.CircleGeometry(ri, 10).rotateY(Math.PI / 2).translate(tw * 0.3, 0, 0), 0.7),
+      colored(
+        new THREE.CircleGeometry(ri, 10)
+          .rotateY(Math.PI / 2)
+          .translate(tw * 0.3, 0, 0),
+        0.7,
+      ),
     ],
     false,
   );
-  const caliper = new THREE.BoxGeometry(0.07, ri * 0.5, 0.12).translate(tw / 2 - 0.1, ri * 0.6, 0);
+  const caliper = new THREE.BoxGeometry(0.07, ri * 0.5, 0.12).translate(
+    tw / 2 - 0.1,
+    ri * 0.6,
+    0,
+  );
   const res = { tire: tireG, rim, lo, flat, caliper, ri, key };
   cache.set(key, res);
   return res;
@@ -511,10 +604,13 @@ export function buildWheel(opts) {
   const rim = new THREE.Mesh(
     g.rim,
     wheelRimMat(
-      opts.hubcapMissing ? 0x1a1a1c : (opts.rimColor ?? (steelish ? 0x25272a : 0xc9ced3)),
+      opts.hubcapMissing
+        ? 0x1a1a1c
+        : (opts.rimColor ?? (steelish ? 0x25272a : 0xc9ced3)),
       opts.hubcapMissing
         ? 'steel'
-        : opts.rimFinish || (steelish ? 'steel' : style === 'hubcap' ? 'plastic' : 'alloy'),
+        : opts.rimFinish ||
+            (steelish ? 'steel' : style === 'hubcap' ? 'plastic' : 'alloy'),
     ),
   );
   const lo = new THREE.Mesh(g.lo, wheelLoMat());
@@ -524,7 +620,11 @@ export function buildWheel(opts) {
   if (opts.caliperColor != null)
     cal = new THREE.Mesh(
       g.caliper,
-      new THREE.MeshStandardMaterial({ color: opts.caliperColor, metalness: 0.3, roughness: 0.4 }),
+      new THREE.MeshStandardMaterial({
+        color: opts.caliperColor,
+        metalness: 0.3,
+        roughness: 0.4,
+      }),
     );
   return {
     spin,

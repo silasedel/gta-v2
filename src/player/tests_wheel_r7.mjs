@@ -15,7 +15,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 300 }, async (b) => {
   };
   await b.goto('http://127.0.0.1:5200/?mute');
   await b.waitFor(GAME_READY, 150);
-  await b.eval(`dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter', key: 'Enter' })); 1`);
+  await b.eval(
+    `dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter', key: 'Enter' })); 1`,
+  );
   await b.waitFor(GAME_READY, 150);
   await wait(2);
   await E(`game.timeOfDay = 12; game.teleport(3300, null, 8236, 0); return 1;`);

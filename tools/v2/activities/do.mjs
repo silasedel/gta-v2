@@ -32,7 +32,10 @@ if (o.sleep) cmd.sleep = +o.sleep;
 if (o.timeout) cmd.timeout = +o.timeout * 1000;
 const n = Date.now() * 1000 + Math.floor(Math.random() * 1000);
 fs.writeFileSync(path.join(DIR, `cmd-${n}.json.tmp`), JSON.stringify(cmd));
-fs.renameSync(path.join(DIR, `cmd-${n}.json.tmp`), path.join(DIR, `cmd-${n}.json`));
+fs.renameSync(
+  path.join(DIR, `cmd-${n}.json.tmp`),
+  path.join(DIR, `cmd-${n}.json`),
+);
 const t0 = Date.now(),
   lim = +(o.timeout || 200) * 1000 + 30000;
 for (;;) {
@@ -42,9 +45,11 @@ for (;;) {
     fs.rmSync(f);
     const v = r.value;
     if (!r.ok) console.log('ERROR', r.error);
-    else if (v !== undefined) console.log(typeof v === 'string' ? v : JSON.stringify(v, null, 0));
+    else if (v !== undefined)
+      console.log(typeof v === 'string' ? v : JSON.stringify(v, null, 0));
     if (r.shot) console.log('shot', r.shot);
-    if (r.errors?.length) console.log('CONSOLE ERRORS:', r.errors.slice(0, 8).join('\n'));
+    if (r.errors?.length)
+      console.log('CONSOLE ERRORS:', r.errors.slice(0, 8).join('\n'));
     break;
   }
   if (Date.now() - t0 > lim) {

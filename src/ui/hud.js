@@ -5,10 +5,14 @@ import { BRAND } from './brand.js';
 import './styles/fonts.css';
 import './hud.css';
 import { createCorner } from './hud/corner.js';
+import { createWorldPrompts } from './worldPrompt.js';
 import { createMapRenderer, MAP_COLORS, setMapPalette } from './mapRender.js';
 import { createGPS } from './gps.js';
 import { createPhone } from './phone/phone.js';
-import { mountPauseSettings, mountPauseControls } from './menu/pauseSettings.js';
+import {
+  mountPauseSettings,
+  mountPauseControls,
+} from './menu/pauseSettings.js';
 
 const TAU = Math.PI * 2;
 const MAP_X0 = -580,
@@ -113,8 +117,10 @@ const SHOP_GLYPH = (t = '') => {
   if (/surf|beach|board/.test(t)) return ['wave', '#ff5fa8'];
   if (/electr|tech|phone|volt/.test(t)) return ['bolt', '#ffe066'];
   if (/beauty|salon|spa|cosmet/.test(t)) return ['sparkle', '#ff9ad5'];
-  if (/cloth|apparel|fashion|boutique|sport|outfit/.test(t)) return ['shirt', '#c58cff'];
-  if (/food|diner|cafe|restaurant|burger|taco|pizza|bar/.test(t)) return ['cup', '#ff8fc8'];
+  if (/cloth|apparel|fashion|boutique|sport|outfit/.test(t))
+    return ['shirt', '#c58cff'];
+  if (/food|diner|cafe|restaurant|burger|taco|pizza|bar/.test(t))
+    return ['cup', '#ff8fc8'];
   if (/gas|fuel/.test(t)) return ['drop', '#6fb6ff'];
   if (/bank|atm/.test(t)) return ['dollar', '#3fcf8e'];
   if (/gun|ammo|weapon/.test(t)) return ['target', '#ff6b5a'];
@@ -218,7 +224,7 @@ export function createHUD(game) {
   vitals.appendChild(bars);
   root.appendChild(vitals);
   // vehicle card above the minimap while in any vehicle (user reference docs/v2/plan/hud_vehicle_target.png): brand, model,
-  // an engine badge (green / amber / red by vehicle health) and a fuel ring (no fuel system yet: shown full)
+  // an engine badge (green / amber / red by vehicle health) and a fuel ring (fuel left; vehicles/ownership/fuel.js)
   const vehCard = el(
     'div',
     'ps-vehcard',
@@ -228,7 +234,9 @@ export function createHUD(game) {
   );
   const vcBrand = vehCard.querySelector('.ps-vc-brand'),
     vcModel = vehCard.querySelector('.ps-vc-model'),
-    vcEng = vehCard.querySelector('.ps-vc-eng');
+    vcEng = vehCard.querySelector('.ps-vc-eng'),
+    vcFuel = vehCard.querySelector('.ps-vc-fuel'),
+    vcRing = vehCard.querySelector('.ps-vc-ring');
   root.appendChild(vehCard);
   const MW = 260,
     MH = 170;
@@ -258,7 +266,7 @@ export function createHUD(game) {
   }
   speedo.innerHTML = `
     <svg class="ps-speedo-svg" viewBox="0 0 180 180">
-      <defs><linearGradient id="psSpdGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff5fa8"/><stop offset=".65" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff6b5a"/></linearGradient></defs>
+      <defs><linearGradient id="psSpdGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8a3cff"/><stop offset=".65" stop-color="#b84dff"/><stop offset="1" stop-color="#f06bd0"/></linearGradient></defs>
       <circle cx="90" cy="90" r="${ARC_R}" class="ps-arc-bg" stroke-dasharray="${ARC_LEN} 999" transform="rotate(135 90 90)"/>
       <circle cx="90" cy="90" r="${ARC_R}" class="ps-arc" stroke="url(#psSpdGrad)" stroke-dasharray="0 999" transform="rotate(135 90 90)"/>
       <g class="ps-ticks">${ticks}</g>
@@ -277,6 +285,8 @@ export function createHUD(game) {
   // ---------- Help / notifications / mission / area ----------
   const leftCol = el('div', 'ps-leftcol');
   const helpEl = el('div', 'ps-help');
+  const prompts = createWorldPrompts(game);
+  game.prompts = prompts;
   const notifs = el('div', 'ps-notifs');
   leftCol.append(helpEl, notifs);
   root.appendChild(leftCol);
@@ -301,16 +311,19 @@ export function createHUD(game) {
     streetCheck = 0;
 
   // ---------- Death screen ----------
+  // user (Nov 20): the WASTED and BUSTED screens are the user's own images (public/assets/ui/screens, with their
+  // transparency): WASTED fills the screen corner to corner, BUSTED is a band that spans the screen width
+  const screensUrl = (import.meta.env?.BASE_URL || '/') + 'assets/ui/screens/';
   const deathEl = el(
     'div',
     'ps-death',
-    `<div class="ps-death-flash"></div><div class="ps-death-bar top"></div><div class="ps-death-bar bot"></div><div class="ps-death-card"><div class="ps-death-rule"></div><h1>WASTED</h1><p><span>RESPAWNING</span> Southline General Hospital</p></div>`,
+    `<div class="ps-death-flash"></div><img class="ps-death-img" alt="" src="${screensUrl}wasted.png"><div class="ps-death-bar top"></div><div class="ps-death-bar bot"></div><div class="ps-death-card"><div class="ps-death-rule"></div><h1>WASTED</h1><p><span>RESPAWNING</span> Southline General Hospital</p></div>`,
   );
   root.appendChild(deathEl);
   const arrestEl = el(
     'div',
     'ps-arrest',
-    `<div class="ps-arrest-bars"></div><h1>DETAINED</h1><p class="ps-arrest-fee"></p><small>Released from ${BRAND.name} Central Holding</small>`,
+    `<div class="ps-arrest-bars"></div><img class="ps-arrest-img" alt="" src="${screensUrl}busted.png"><h1>DETAINED</h1><p class="ps-arrest-fee"></p><small>Released from ${BRAND.name} Central Holding</small>`,
   );
   root.appendChild(arrestEl);
   const arrestFee = arrestEl.querySelector('.ps-arrest-fee');
@@ -321,11 +334,7 @@ export function createHUD(game) {
     '<i class="t"></i><i class="b"></i><i class="l"></i><i class="r"></i><b></b>',
   );
   root.appendChild(xhair);
-  const hitm = el('div', 'ps-hitm', '<i></i><i></i><i></i><i></i>');
-  root.appendChild(hitm);
-  let spread = 0,
-    lastShotAt = -1e9,
-    lastPunchAt = -1e9;
+  let spread = 0;
   const wheel = el('div', 'ps-wheel');
   wheel.innerHTML = `<div class="ps-wheel-ring"><div class="ps-wheel-hl"></div><div class="ps-wslots"></div><div class="ps-wheel-center"><b></b><small></small><em></em></div></div>`;
   root.appendChild(wheel);
@@ -392,7 +401,13 @@ export function createHUD(game) {
           phoneLeaveMode();
           phoneLeaveMode = null;
         }
-        if (phoneHadLock && !ui.paused && !ui.photo && !document.pointerLockElement) requestLock();
+        if (
+          phoneHadLock &&
+          !ui.paused &&
+          !ui.photo &&
+          !document.pointerLockElement
+        )
+          requestLock();
         phoneHadLock = false;
       }
     },
@@ -427,7 +442,7 @@ export function createHUD(game) {
       <div class="ps-page ps-page-controls is-inert"><div class="ps-controls"></div></div>
       <div class="ps-page ps-page-stats is-inert"><div class="ps-stats-grid"></div></div>
     </div>
-    <div class="ps-pause-foot"><button class="ps-resume" data-nav data-nav-key="start">RESUME</button><span class="ps-pause-hint"><b>Q</b><b>E</b> tabs</span><span class="ps-foot-tag">v${VERSION} · ${BRAND.name.toUpperCase()}</span></div>`;
+    <div class="ps-pause-foot"><button class="ps-resume" data-nav data-nav-key="start">RESUME</button><button class="ps-resume ps-skipm" data-nav hidden>SKIP MISSION</button><span class="ps-skip-ask" hidden>Skip this mission? <button class="ps-resume ps-skip-yes" data-nav>YES, SKIP</button><button class="ps-resume ps-skip-no" data-nav>NO</button></span><button class="ps-resume ps-skipm ps-menu" data-nav>MAIN MENU</button><span class="ps-skip-ask ps-menu-ask" hidden>Back to the main menu? Unsaved progress is lost. <button class="ps-resume ps-menu-yes" data-nav>YES</button><button class="ps-resume ps-menu-no" data-nav>NO</button></span><span class="ps-pause-hint"><b>Q</b><b>E</b> tabs</span><span class="ps-foot-tag">v${VERSION} · ${BRAND.name.toUpperCase()}</span></div>`;
   root.appendChild(pause);
   const tabs = [...pause.querySelectorAll('.ps-tab')],
     pages = [...pause.querySelectorAll('.ps-page')];
@@ -471,8 +486,52 @@ export function createHUD(game) {
       if (i === T_WARD) openWardrobe();
     }),
   );
-  pause.querySelector('.ps-resume').addEventListener('click', () => setPaused(false, true));
-  pause.querySelector('.ps-ward-open').addEventListener('click', () => openWardrobe());
+  pause
+    .querySelector('.ps-resume')
+    .addEventListener('click', () => setPaused(false, true));
+  pause
+    .querySelector('.ps-ward-open')
+    .addEventListener('click', () => openWardrobe());
+  // Skip mission (user, Nov 22, GTA style): only while a story mission runs; asks first, then passes it and goes on
+  // with the chain (game.story.skipActive, src/story/runner.js skipAndContinue)
+  const skipBtn = pause.querySelector('.ps-skipm');
+  const skipAsk = pause.querySelector('.ps-skip-ask');
+  function paintSkip(asking = false) {
+    const can = !!game.story?.active && !!game.story?.skipActive;
+    skipBtn.hidden = !can || asking;
+    skipAsk.hidden = !can || !asking;
+  }
+  skipBtn.addEventListener('click', () => {
+    paintSkip(true);
+    pause.querySelector('.ps-skip-no')?.focus?.();
+  });
+  pause
+    .querySelector('.ps-skip-no')
+    .addEventListener('click', () => paintSkip(false));
+  pause.querySelector('.ps-skip-yes').addEventListener('click', () => {
+    paintSkip(false);
+    setPaused(false, true);
+    game.story?.skipActive?.();
+  });
+  // Main menu (user, Nov 26: "an exit button ... to be able to go to the main menu", to hop between Showcase parts):
+  // asks first, then reloads the game, which boots back to the title screen (a showcase run never saves anyway)
+  const menuBtn = pause.querySelector('.ps-menu');
+  const menuAsk = pause.querySelector('.ps-menu-ask');
+  function paintMenu(asking = false) {
+    menuBtn.hidden = asking;
+    menuAsk.hidden = !asking;
+  }
+  menuBtn.addEventListener('click', () => {
+    paintMenu(true);
+    pause.querySelector('.ps-menu-no')?.focus?.();
+  });
+  pause
+    .querySelector('.ps-menu-no')
+    .addEventListener('click', () => paintMenu(false));
+  pause.querySelector('.ps-menu-yes').addEventListener('click', () => {
+    paintMenu(false);
+    globalThis.location?.reload?.();
+  });
   function openWardrobe() {
     const fe = game.frontEnd;
     if (!fe?.openWardrobe) {
@@ -603,7 +662,10 @@ export function createHUD(game) {
             setSubway(!subwayOn());
             return true;
           }
-          if (d.dir === 'accept' && pauseNav?.current?.classList.contains('ps-tab') !== true) {
+          if (
+            d.dir === 'accept' &&
+            pauseNav?.current?.classList.contains('ps-tab') !== true
+          ) {
             centreOnPlayer();
             return true;
           }
@@ -613,7 +675,13 @@ export function createHUD(game) {
     });
     offPadAxes =
       B?.on?.('padaxes', (a) => {
-        if (a.mode !== 'pause' || !ui.paused || curTab !== T_MAP || !pauseNav?.isTop()) return;
+        if (
+          a.mode !== 'pause' ||
+          !ui.paused ||
+          curTab !== T_MAP ||
+          !pauseNav?.isTop()
+        )
+          return;
         const sp = (900 / mapView.ppm) * a.dt;
         if (a.lx || a.ly) {
           mapView.cx += a.lx * sp;
@@ -664,18 +732,23 @@ export function createHUD(game) {
     End: 'end',
   };
   function pauseKey(e) {
-    if (!ui.paused || !pauseNav || !pauseNav.isTop() || e.metaKey || e.ctrlKey) return false;
+    if (!ui.paused || !pauseNav || !pauseNav.isTop() || e.metaKey || e.ctrlKey)
+      return false;
     const t = e.target;
     if (
       t &&
-      ((t.tagName === 'INPUT' && !/^(range|checkbox|radio|button)$/i.test(t.type)) ||
+      ((t.tagName === 'INPUT' &&
+        !/^(range|checkbox|radio|button)$/i.test(t.type)) ||
         t.tagName === 'TEXTAREA')
     )
       return false;
     const k = e.code;
     if ((k === 'KeyQ' || k === 'KeyE') && !e.repeat) {
       e.preventDefault();
-      setTab((curTab + (k === 'KeyE' ? 1 : -1) + tabs.length) % tabs.length, true);
+      setTab(
+        (curTab + (k === 'KeyE' ? 1 : -1) + tabs.length) % tabs.length,
+        true,
+      );
       game.uiContext?.sfx?.('tab');
       return true;
     }
@@ -703,7 +776,9 @@ export function createHUD(game) {
     try {
       const q = new URLSearchParams(location.search),
         f = q.get('menu');
-      return f === '1' || (f !== '0' && !q.has('nomenu') && !navigator.webdriver);
+      return (
+        f === '1' || (f !== '0' && !q.has('nomenu') && !navigator.webdriver)
+      );
     } catch (e) {
       return false;
     }
@@ -717,7 +792,10 @@ export function createHUD(game) {
     hideTitle();
   };
   addEventListener('keydown', (e) => {
-    if (ui.title && (e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space'))
+    if (
+      ui.title &&
+      (e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space')
+    )
       startGame(e);
   });
   addEventListener('pointerdown', (e) => {
@@ -726,7 +804,9 @@ export function createHUD(game) {
   document.addEventListener('pointerlockerror', () => {
     if (!ui.title) {
       try {
-        game.hud?.notify?.('Click the game view to capture the mouse', 3000);
+        game.hud?.notify?.('Click the game view to capture the mouse', 3000, {
+          focusHint: true,
+        });
       } catch (_) {}
     }
   });
@@ -753,7 +833,12 @@ export function createHUD(game) {
   let bigPendingTimer = 0;
   function mapBounds() {
     const b = mapR.bounds() ||
-      game.city?.bounds || { minX: MAP_X0, maxX: MAP_X1, minZ: MAP_Z0, maxZ: MAP_Z1 };
+      game.city?.bounds || {
+        minX: MAP_X0,
+        maxX: MAP_X1,
+        minZ: MAP_Z0,
+        maxZ: MAP_Z1,
+      };
     const L = worldLayout?.bounds;
     if (!L) return b;
     return {
@@ -818,7 +903,8 @@ export function createHUD(game) {
       const k = e.code;
       if (k === 'Tab') {
         e.preventDefault();
-        if (!e.repeat && !ui.title && !ui.paused && !ui.phoneOpen && !deadShown) openWheel();
+        if (!e.repeat && !ui.title && !ui.paused && !ui.phoneOpen && !deadShown)
+          openWheel();
         return;
       }
       if (ui.weaponWheel) {
@@ -907,7 +993,11 @@ export function createHUD(game) {
         NumpadEnter: 'accept',
         Backspace: 'back',
       };
-      if (e.target?.tagName === 'INPUT' && !['Enter', 'NumpadEnter'].includes(k)) return;
+      if (
+        e.target?.tagName === 'INPUT' &&
+        !['Enter', 'NumpadEnter'].includes(k)
+      )
+        return;
       if (NAVK[k]) {
         e.preventDefault();
         phone.nav(NAVK[k], { code: k });
@@ -951,8 +1041,14 @@ export function createHUD(game) {
       hiZ = B.maxZ + m + hh * 0.6;
     const cxMid = (B.minX + B.maxX) / 2,
       czMid = (B.minZ + B.maxZ) / 2;
-    mapView.cx = loX > hiX ? cxMid : clamp(mapView.cx, Math.min(loX, cxMid), Math.max(hiX, cxMid));
-    mapView.cz = loZ > hiZ ? czMid : clamp(mapView.cz, Math.min(loZ, czMid), Math.max(hiZ, czMid));
+    mapView.cx =
+      loX > hiX
+        ? cxMid
+        : clamp(mapView.cx, Math.min(loX, cxMid), Math.max(hiX, cxMid));
+    mapView.cz =
+      loZ > hiZ
+        ? czMid
+        : clamp(mapView.cz, Math.min(loZ, czMid), Math.max(hiZ, czMid));
   }
   bigmap.addEventListener('pointerdown', (e) => {
     if (e.button !== 0) return;
@@ -1003,7 +1099,13 @@ export function createHUD(game) {
       return;
     }
     const B = mapBounds();
-    if (x < B.minX - 50 || x > B.maxX + 50 || z < B.minZ - 50 || z > B.maxZ + 50) return;
+    if (
+      x < B.minX - 50 ||
+      x > B.maxX + 50 ||
+      z < B.minZ - 50 ||
+      z > B.maxZ + 50
+    )
+      return;
     game.waypoint = { x, z };
     route = null;
     routeShown = null;
@@ -1024,9 +1126,16 @@ export function createHUD(game) {
     if (pauseNav && !pauseNav.isTop()) return; // the wardrobe or the code panel sits on top
     const k = e.code;
     if (
-      ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(
-        k,
-      )
+      [
+        'KeyW',
+        'KeyA',
+        'KeyS',
+        'KeyD',
+        'ArrowUp',
+        'ArrowDown',
+        'ArrowLeft',
+        'ArrowRight',
+      ].includes(k)
     ) {
       e.preventDefault();
       if (!mapKeys.size) requestAnimationFrame(keyPanStep);
@@ -1112,7 +1221,12 @@ export function createHUD(game) {
         drawBigMap();
         return;
       }
-      if (dY) zoomAt(sx, sy, Math.exp(-clamp(dY, -240, 240) * (e.ctrlKey ? 0.01 : 0.0022)));
+      if (dY)
+        zoomAt(
+          sx,
+          sy,
+          Math.exp(-clamp(dY, -240, 240) * (e.ctrlKey ? 0.01 : 0.0022)),
+        );
     },
     { passive: false },
   );
@@ -1174,6 +1288,8 @@ export function createHUD(game) {
           : Math.max(fitPPM() * 1.6, 0.5);
       mountPausePages();
       paintSubwayBtn();
+      paintSkip(false);
+      paintMenu(false);
       setTab(T_MAP);
       pauseNavOn();
       pauseLoop();
@@ -1204,7 +1320,9 @@ export function createHUD(game) {
       // keyboard / controller: land on the page's first row (Wardrobe: its button); the map keeps focus on the tab
       const first =
         focusPage && i !== T_MAP
-          ? pages[i].querySelector('.pm-row[data-nav], .ps-ward-open, [data-nav]')
+          ? pages[i].querySelector(
+              '.pm-row[data-nav], .ps-ward-open, [data-nav]',
+            )
           : null;
       pauseNav.focus(first || tabs[i], 'auto');
       if (first) pages[i].querySelector('.ps-scroll')?.scrollTo?.({ top: 0 });
@@ -1281,7 +1399,12 @@ export function createHUD(game) {
     }
     // roads: dark casing, sidewalk, asphalt fill, centre line
     const roads = city.roads.filter(
-      (r) => r && isFinite(r.x1) && isFinite(r.z1) && isFinite(r.x2) && isFinite(r.z2),
+      (r) =>
+        r &&
+        isFinite(r.x1) &&
+        isFinite(r.z1) &&
+        isFinite(r.x2) &&
+        isFinite(r.z2),
     );
     const stroke = (style, extra, lw) => {
       g.strokeStyle = style;
@@ -1316,7 +1439,14 @@ export function createHUD(game) {
         d = num(b.d, 10),
         t = clamp(num(b.h, 10) / 120, 0, 1);
       g.fillStyle = `rgb(${40 + t * 38},${49 + t * 42},${66 + t * 50})`;
-      roundRect(g, P(b.x - w / 2), Q(b.z - d / 2), w * BAKE_PPM, d * BAKE_PPM, 2.5);
+      roundRect(
+        g,
+        P(b.x - w / 2),
+        Q(b.z - d / 2),
+        w * BAKE_PPM,
+        d * BAKE_PPM,
+        2.5,
+      );
       g.fill();
     }
     g.restore();
@@ -1325,7 +1455,12 @@ export function createHUD(game) {
         d = num(b.d, 10),
         x = P(b.x - w / 2),
         y = Q(b.z - d / 2);
-      const gr = g.createLinearGradient(x, y, x + w * BAKE_PPM, y + d * BAKE_PPM);
+      const gr = g.createLinearGradient(
+        x,
+        y,
+        x + w * BAKE_PPM,
+        y + d * BAKE_PPM,
+      );
       gr.addColorStop(0, 'rgba(255,255,255,.14)');
       gr.addColorStop(0.6, 'rgba(255,255,255,0)');
       gr.addColorStop(1, 'rgba(0,0,0,.18)');
@@ -1362,7 +1497,10 @@ export function createHUD(game) {
     return Math.atan2(fz, fx);
   }
   function edgePoint(dx, dy, hw, hh) {
-    const t = Math.min(hw / Math.max(1e-6, Math.abs(dx)), hh / Math.max(1e-6, Math.abs(dy)));
+    const t = Math.min(
+      hw / Math.max(1e-6, Math.abs(dx)),
+      hh / Math.max(1e-6, Math.abs(dy)),
+    );
     return [dx * t, dy * t];
   }
   let mmAcc = 0,
@@ -1381,7 +1519,16 @@ export function createHUD(game) {
   }
   // static minimap icons: rebuilt when the player moved 10 m, the zoom changed 4 %, the shop / blip lists changed, or
   // after 0.6 s (shops open and close); sorted once by priority
-  const miniCache = { list: null, t: 0, x: 0, z: 0, ppm: 0, shops: null, blips: null, blipN: 0 };
+  const miniCache = {
+    list: null,
+    t: 0,
+    x: 0,
+    z: 0,
+    ppm: 0,
+    shops: null,
+    blips: null,
+    blipN: 0,
+  };
   function miniStaticIcons(p, ppm) {
     const C = miniCache,
       now = performance.now(),
@@ -1427,7 +1574,10 @@ export function createHUD(game) {
     dA = Math.atan2(Math.sin(dA), Math.cos(dA));
     mmAngle += dA * Math.min(1, dt * 12);
     const th = mmAngle;
-    const hdg = HEADINGS[((Math.round((camA + Math.PI / 2) / (Math.PI / 4)) % 8) + 8) % 8];
+    const hdg =
+      HEADINGS[
+        ((Math.round((camA + Math.PI / 2) / (Math.PI / 4)) % 8) + 8) % 8
+      ];
     if (mmHdg.textContent !== hdg) mmHdg.textContent = hdg;
     const cx = MW / 2,
       cy = MH * 0.6;
@@ -1438,7 +1588,15 @@ export function createHUD(game) {
     g.translate(-p.x, -p.z);
     {
       const R = Math.hypot(MW, MH) / 2 / mmZoom + 8;
-      const drawn = mapR.draw(g, p.x - R, p.z - R, p.x + R, p.z + R, mmZoom * dpr, { id: 'mini' });
+      const drawn = mapR.draw(
+        g,
+        p.x - R,
+        p.z - R,
+        p.x + R,
+        p.z + R,
+        mmZoom * dpr,
+        { id: 'mini' },
+      );
       if (!drawn && bake) {
         g.imageSmoothingEnabled = true;
         g.drawImage(bake, MAP_X0, MAP_Z0, MAP_X1 - MAP_X0, MAP_Z1 - MAP_Z0);
@@ -1450,9 +1608,11 @@ export function createHUD(game) {
       if (sd) strokeSubway(g, sd, 1 / mmZoom, 0.7);
     }
     // GPS route
-    if (routeShown && routeShown.length > 1) strokeRoute(g, routeShown, 1 / mmZoom, 5);
+    if (routeShown && routeShown.length > 1)
+      strokeRoute(g, routeShown, 1 / mmZoom, 5);
     // police search area
     drawSearch(g, 1 / mmZoom);
+    drawCones(g, p);
     // vehicles
     const vl = game.vehicles?.list;
     if (Array.isArray(vl)) {
@@ -1461,7 +1621,9 @@ export function createHUD(game) {
         const vp = v.mesh?.position;
         if (!vp) continue;
         const police =
-          v.police || v.typeKey === 'police' || /police|patrol|cruiser/i.test(v.name || '');
+          v.police ||
+          v.typeKey === 'police' ||
+          /police|patrol|cruiser/i.test(v.name || '');
         if (police) continue; // drawn by the icon pass while wanted
         if (Math.abs(vp.x - p.x) > 400 || Math.abs(vp.z - p.z) > 400) continue;
         g.fillStyle = 'rgba(216,222,232,.85)';
@@ -1521,7 +1683,12 @@ export function createHUD(game) {
           y = cy + sy,
           inside = x > 12 && x < MW - 12 && y > 12 && y < MH - 12;
         if (!inside) {
-          const [ex, ey] = edgePoint(sx, sy, cx - 12, sy < 0 ? cy - 12 : MH - cy - 12);
+          const [ex, ey] = edgePoint(
+            sx,
+            sy,
+            cx - 12,
+            sy < 0 ? cy - 12 : MH - cy - 12,
+          );
           x = cx + ex;
           y = cy + ey;
         }
@@ -1538,14 +1705,21 @@ export function createHUD(game) {
         }
         drawPin(g, x, y);
         mmDist.textContent =
-          dist > 999 ? (dist / 1000).toFixed(1) + ' km' : Math.round(dist) + ' m';
+          dist > 999
+            ? (dist / 1000).toFixed(1) + ' km'
+            : Math.round(dist) + ' m';
       }
     } else mmDist.textContent = '';
     // north marker
     {
       const nx = Math.sin(th),
         ny = -Math.cos(th);
-      const [ex, ey] = edgePoint(nx, ny, cx - 19, ny < 0 ? cy - 19 : MH - cy - 19); // r2: clear of the rounded frame edge
+      const [ex, ey] = edgePoint(
+        nx,
+        ny,
+        cx - 19,
+        ny < 0 ? cy - 19 : MH - cy - 19,
+      ); // r2: clear of the rounded frame edge
       g.fillStyle = 'rgba(10,14,22,.85)';
       g.beginPath();
       g.arc(cx + ex, cy + ey, 9, 0, TAU);
@@ -1602,6 +1776,33 @@ export function createHUD(game) {
     g.stroke();
     g.setLineDash([]);
   }
+  // GTA V radar: while the police search (stars flashing), every unit's view cone is drawn so the player can slip
+  // between them. Range and angle come from the police's own sight model (game.police.visionCones).
+  function drawCones(g, p) {
+    if (!game.wanted?.evading || !game.police?.visionCones) return;
+    const cones = game.police.visionCones();
+    if (!cones.length) return;
+    g.save();
+    for (const c of cones) {
+      if (Math.abs(c.x - p.x) > 400 || Math.abs(c.z - p.z) > 400) continue;
+      g.fillStyle =
+        c.kind === 'heli' ? 'rgba(255,240,170,.28)' : 'rgba(120,170,255,.22)';
+      g.beginPath();
+      if (c.kind === 'heli') g.arc(c.x, c.z, c.range, 0, TAU);
+      else {
+        // world heading 0 = +z; the minimap draws world x / z directly, so a heading h points at (sin h, cos h)
+        g.moveTo(c.x, c.z);
+        const n = 10;
+        for (let i = 0; i <= n; i++) {
+          const a = c.heading - c.half + (2 * c.half * i) / n;
+          g.lineTo(c.x + Math.sin(a) * c.range, c.z + Math.cos(a) * c.range);
+        }
+        g.closePath();
+      }
+      g.fill();
+    }
+    g.restore();
+  }
   function copBlip(g, x, z, s, foot) {
     const blink = ((performance.now() / 220) | 0) % 2;
     g.save();
@@ -1625,7 +1826,11 @@ export function createHUD(game) {
     if (mapR.ok()) return shops().filter((q) => q.open);
     const L = game.interiors?.list;
     if (!Array.isArray(L) || !L.length) return mapR.ok() ? [] : POIS;
-    if (livePOIs.src === L && livePOIs.n === L.length && performance.now() - livePOIs.t < 1000)
+    if (
+      livePOIs.src === L &&
+      livePOIs.n === L.length &&
+      performance.now() - livePOIs.t < 1000
+    )
       return livePOIs.out;
     const out = [];
     for (const it of L) {
@@ -1650,7 +1855,8 @@ export function createHUD(game) {
   function shopCat(t) {
     t = String(t || '').toLowerCase();
     if (/gun|arms|ammo/.test(t)) return 'guns';
-    if (/cloth|apparel|fashion|boutique|sport|surf|shoe|outfit/.test(t)) return 'clothing';
+    if (/cloth|apparel|fashion|boutique|sport|surf|shoe|outfit/.test(t))
+      return 'clothing';
     if (/bank|atm|pawn|exchange/.test(t)) return 'bank';
     if (
       /convenience|grocery|bodega|mart|supermarket|liquor|restaurant|cafe|coffee|fast|food|diner|icecream|ice_cream|bakery|bar\b|pizza|taco/.test(
@@ -1674,9 +1880,16 @@ export function createHUD(game) {
   function shops() {
     const L = game.interiors?.list;
     if (!Array.isArray(L) || !L.length)
-      return mapR.ok() ? [] : POIS.map((q) => ({ ...q, cat: 'other', open: true }));
+      return mapR.ok()
+        ? []
+        : POIS.map((q) => ({ ...q, cat: 'other', open: true }));
     const now = performance.now();
-    if (shopCache && shopCache.src === L && shopCache.n === L.length && now - shopCache.t < 2000)
+    if (
+      shopCache &&
+      shopCache.src === L &&
+      shopCache.n === L.length &&
+      now - shopCache.t < 2000
+    )
       return shopCache.out;
     // every 2 s (open / closed changes): the per-interior category / glyph / name lookups are kept in shopInfo
     const out = shopCache?.spare || [];
@@ -1687,7 +1900,8 @@ export function createHUD(game) {
       let o = shopInfo.get(it);
       if (!o || o.x !== c.x || o.z !== c.z) {
         const cat = shopCat(it.type || it.kind || it.name);
-        const [glyph, col] = cat === 'other' ? SHOP_GLYPH(it.type || it.name) : CAT_STYLE[cat];
+        const [glyph, col] =
+          cat === 'other' ? SHOP_GLYPH(it.type || it.name) : CAT_STYLE[cat];
         o = {
           x: c.x,
           z: c.z,
@@ -1705,7 +1919,13 @@ export function createHUD(game) {
       out.push(o);
     }
     // two arrays alternate so a list handed out earlier is never refilled while the new one is built
-    shopCache = { src: L, n: L.length, t: now, out, spare: shopCache?.out || [] };
+    shopCache = {
+      src: L,
+      n: L.length,
+      t: now,
+      out,
+      spare: shopCache?.out || [],
+    };
     return out;
   }
   const shopInfo = new WeakMap();
@@ -1740,14 +1960,20 @@ export function createHUD(game) {
     const out = [],
       c = game.city;
     const sp = c?.playerSpawn;
-    if (sp && isFinite(sp.x)) out.push({ x: sp.x, z: sp.z, kind: 'home', label: 'Home (spawn)' });
+    if (sp && isFinite(sp.x))
+      out.push({ x: sp.x, z: sp.z, kind: 'home', label: 'Home (spawn)' });
     const api = game.gameplayCity;
     if (p && typeof api?.respawnPoint === 'function') {
-      if (!respawnCache || Math.hypot(respawnCache.x - p.x, respawnCache.z - p.z) > 400) {
+      if (
+        !respawnCache ||
+        Math.hypot(respawnCache.x - p.x, respawnCache.z - p.z) > 400
+      ) {
         const pts = {};
         for (const kind of ['hospital', 'police']) {
           try {
-            const q = api.respawnPoint(kind, p);
+            // the respawn the game will really use (police/respawn.js: nearest hospital / station door)
+            const q =
+              game.police?.respawn?.spot(kind, p) || api.respawnPoint(kind, p);
             if (q && isFinite(q.x)) pts[kind] = { x: q.x, z: q.z };
           } catch (e) {
             /* */
@@ -1756,7 +1982,11 @@ export function createHUD(game) {
         respawnCache = { x: p.x, z: p.z, pts };
       }
       if (respawnCache.pts.hospital)
-        out.push({ ...respawnCache.pts.hospital, kind: 'hospital', label: 'Hospital (respawn)' });
+        out.push({
+          ...respawnCache.pts.hospital,
+          kind: 'hospital',
+          label: 'Hospital (respawn)',
+        });
       if (respawnCache.pts.police)
         out.push({
           ...respawnCache.pts.police,
@@ -1777,7 +2007,10 @@ export function createHUD(game) {
   }
   function dynIcon(D, x, z, prio, draw) {
     let o = D.pool[D.list.length];
-    if (!o) D.pool.push((o = { x: 0, z: 0, prio: 0, foot: false, mapIcon: null, draw: null }));
+    if (!o)
+      D.pool.push(
+        (o = { x: 0, z: 0, prio: 0, foot: false, mapIcon: null, draw: null }),
+      );
     o.x = x;
     o.z = z;
     o.prio = prio;
@@ -1830,7 +2063,8 @@ export function createHUD(game) {
         if (++n > 60) break;
         if (bound && !mapR.inside(pk.pos.x, pk.pos.z)) continue;
         const pr = PICKUP_PRIO[pk.mapIcon] ?? 40;
-        dynIcon(D, pk.pos.x, pk.pos.z, pr - d / 1000, drawDynPickup).mapIcon = pk.mapIcon;
+        dynIcon(D, pk.pos.x, pk.pos.z, pr - d / 1000, drawDynPickup).mapIcon =
+          pk.mapIcon;
       }
     }
     if (D.list.length > 1) D.list.sort((a, b) => b.prio - a.prio);
@@ -1850,7 +2084,13 @@ export function createHUD(game) {
       });
     // generic blips other systems publish (game.mapBlips: [{ x, z, kind, label, prio, draw(g, x, y, s) }]), e.g. metro stations
     for (const b of Array.isArray(game.mapBlips) ? game.mapBlips : []) {
-      if (!b || !isFinite(b.x) || !isFinite(b.z) || typeof b.draw !== 'function') continue;
+      if (
+        !b ||
+        !isFinite(b.x) ||
+        !isFinite(b.z) ||
+        typeof b.draw !== 'function'
+      )
+        continue;
       icons.push({
         x: b.x,
         z: b.z,
@@ -1868,7 +2108,11 @@ export function createHUD(game) {
     }
     if (dyn)
       for (const c of policeEntities(p))
-        icons.push({ ...c, prio: 95, draw: (g, x, y) => copBlipScreen(g, x, y, c.kind === 'cop') });
+        icons.push({
+          ...c,
+          prio: 95,
+          draw: (g, x, y) => copBlipScreen(g, x, y, c.kind === 'cop'),
+        });
     const PL = dyn ? game.pickups?.list : null;
     if (Array.isArray(PL) && p) {
       let n = 0;
@@ -1885,7 +2129,10 @@ export function createHUD(game) {
           pk.pos.z < view[3];
         if (d > 250 && !zoomOK) continue;
         if (++n > 60) break;
-        const pr = { weapon: 70, armor: 56, health: 55, ammo: 50, cash: 45 }[pk.mapIcon] ?? 40;
+        const pr =
+          { weapon: 70, armor: 56, health: 55, ammo: 50, cash: 45 }[
+            pk.mapIcon
+          ] ?? 40;
         icons.push({
           x: pk.pos.x,
           z: pk.pos.z,
@@ -1897,14 +2144,25 @@ export function createHUD(game) {
     const S = shops();
     const far = mode === 'big' ? ppm < 0.9 : ppm < 0.55;
     if (far) {
-      const cell = Math.max(500, (mode === 'big' ? 230 : 120) / Math.max(0.02, ppm)),
+      const cell = Math.max(
+          500,
+          (mode === 'big' ? 230 : 120) / Math.max(0.02, ppm),
+        ),
         cl = new Map();
       for (const sh of S) {
         if (!sh.open || !KEY_CATS.has(sh.cat)) continue;
         if (sh.cat === 'food' && ppm < 0.35) continue;
-        if (view && (sh.x < view[0] || sh.x > view[2] || sh.z < view[1] || sh.z > view[3]))
+        if (
+          view &&
+          (sh.x < view[0] || sh.x > view[2] || sh.z < view[1] || sh.z > view[3])
+        )
           continue;
-        const k = sh.cat + ':' + Math.floor(sh.x / cell) + ':' + Math.floor(sh.z / cell);
+        const k =
+          sh.cat +
+          ':' +
+          Math.floor(sh.x / cell) +
+          ':' +
+          Math.floor(sh.z / cell);
         let c = cl.get(k);
         if (!c) cl.set(k, (c = { x: 0, z: 0, n: 0, sh }));
         c.x += sh.x;
@@ -1934,9 +2192,17 @@ export function createHUD(game) {
       for (const sh of S) {
         if (!sh.open && !showClosed) continue;
         if (!showMinor && !KEY_CATS.has(sh.cat)) continue;
-        if (view && (sh.x < view[0] || sh.x > view[2] || sh.z < view[1] || sh.z > view[3]))
+        if (
+          view &&
+          (sh.x < view[0] || sh.x > view[2] || sh.z < view[1] || sh.z > view[3])
+        )
           continue;
-        if (!view && p && (Math.abs(sh.x - p.x) > 350 || Math.abs(sh.z - p.z) > 350)) continue;
+        if (
+          !view &&
+          p &&
+          (Math.abs(sh.x - p.x) > 350 || Math.abs(sh.z - p.z) > 350)
+        )
+          continue;
         const k2 =
           sh.cat +
           (sh.open ? '' : '~') +
@@ -1960,7 +2226,13 @@ export function createHUD(game) {
           z,
           cat: sh.cat,
           prio:
-            (sh.cat === 'guns' ? 65 : sh.cat === 'bank' ? 42 : KEY_CATS.has(sh.cat) ? 36 : 30) -
+            (sh.cat === 'guns'
+              ? 65
+              : sh.cat === 'bank'
+                ? 42
+                : KEY_CATS.has(sh.cat)
+                  ? 36
+                  : 30) -
             (sh.open ? 0 : 15) +
             Math.min(4, n * 0.3),
           draw: (g, x2, y2, s2) => {
@@ -1981,7 +2253,8 @@ export function createHUD(game) {
     g.shadowColor = 'rgba(0,0,0,.6)';
     g.shadowBlur = 4;
     g.shadowOffsetY = 1;
-    const col = kind === 'home' ? '#ff5fa8' : kind === 'hospital' ? '#ff5d6c' : '#4d8bff';
+    const col =
+      kind === 'home' ? '#ff5fa8' : kind === 'hospital' ? '#ff5d6c' : '#4d8bff';
     g.fillStyle = '#0b0f17';
     roundRect(g, -8.5, -8.5, 17, 17, 5);
     g.fill();
@@ -2051,7 +2324,18 @@ export function createHUD(game) {
   // placeIcons for two lists already sorted by priority (static + live), without allocating: placed boxes go into one
   // reused flat array (x, y, size triples), the projection returns a scratch pair
   const placedBuf = [];
-  function placeIconsMerged(g, A, Bl, project, W, H, reserved, nRes, s = 1, pad = 4) {
+  function placeIconsMerged(
+    g,
+    A,
+    Bl,
+    project,
+    W,
+    H,
+    reserved,
+    nRes,
+    s = 1,
+    pad = 4,
+  ) {
     const R = 8 * s + pad;
     let np = 0;
     for (let i = 0; i < nRes * 3; i++) placedBuf[np++] = reserved[i];
@@ -2059,7 +2343,9 @@ export function createHUD(game) {
       ib = 0;
     while (ia < A.length || ib < Bl.length) {
       const ic =
-        ib < Bl.length && (ia >= A.length || Bl[ib].prio >= A[ia].prio) ? Bl[ib++] : A[ia++];
+        ib < Bl.length && (ia >= A.length || Bl[ib].prio >= A[ia].prio)
+          ? Bl[ib++]
+          : A[ia++];
       const q = project(ic.x, ic.z),
         x = q[0],
         y = q[1];
@@ -2067,7 +2353,10 @@ export function createHUD(game) {
       let hit = false;
       for (let j = 0; j < np; j += 3) {
         const rr = (placedBuf[j + 2] ?? R) / 2 + R / 2;
-        if (Math.abs(placedBuf[j] - x) < rr && Math.abs(placedBuf[j + 1] - y) < rr) {
+        if (
+          Math.abs(placedBuf[j] - x) < rr &&
+          Math.abs(placedBuf[j + 1] - y) < rr
+        ) {
           hit = true;
           break;
         }
@@ -2184,7 +2473,8 @@ export function createHUD(game) {
     const destMoved = Math.hypot(wp.x - routeDest.x, wp.z - routeDest.z);
     if (!route) {
       // no route found yet: retry every 1.5 s, at once for a new destination
-      if (routeFor !== wp || performance.now() - routeAt > 1500) planRoute(p, wp, heading);
+      if (routeFor !== wp || performance.now() - routeAt > 1500)
+        planRoute(p, wp, heading);
     } else if (!(destMoved < ROUTE_DEST_MOVE_M)) {
       planRoute(p, wp, heading);
     } else {
@@ -2192,7 +2482,10 @@ export function createHUD(game) {
       const f = gps.follow(route.pts, p.x, p.z, routeFollow);
       if (f.dist > ROUTE_OFF_M) routeOffT += step;
       else if (f.dist < ROUTE_BACK_M) routeOffT = 0;
-      if (routeOffT >= ROUTE_OFF_S && performance.now() - routeAt > ROUTE_MIN_GAP_MS) {
+      if (
+        routeOffT >= ROUTE_OFF_S &&
+        performance.now() - routeAt > ROUTE_MIN_GAP_MS
+      ) {
         planRoute(p, wp, heading);
       }
     }
@@ -2273,7 +2566,8 @@ export function createHUD(game) {
         bigPendingTimer = 0;
         if (ui.paused && curTab === T_MAP) drawBigMap();
       }, 20);
-    if (!drawn && bake) g.drawImage(bake, MAP_X0, MAP_Z0, MAP_X1 - MAP_X0, MAP_Z1 - MAP_Z0);
+    if (!drawn && bake)
+      g.drawImage(bake, MAP_X0, MAP_Z0, MAP_X1 - MAP_X0, MAP_Z1 - MAP_Z0);
     g.restore();
     // paper grain
     g.save();
@@ -2287,7 +2581,8 @@ export function createHUD(game) {
     g.scale(k, k);
     const sub = subwayOn() ? subwayData() : null;
     if (sub) strokeSubway(g, sub, 1 / k, 1);
-    if (routeShown && routeShown.length > 1) strokeRoute(g, routeShown, 1 / k, 4.5);
+    if (routeShown && routeShown.length > 1)
+      strokeRoute(g, routeShown, 1 / k, 4.5);
     g.restore();
     drawSearchBig((g2) => drawSearch(g2, 1 / k));
     // street names (screen space, own collision handling)
@@ -2308,14 +2603,20 @@ export function createHUD(game) {
     if (sub) drawSubwayStations(g, sub, toScreen, r.width, r.height, reserved);
     // story set pieces from layout.json (Nico's house, the Keys bar, ...)
     if (Array.isArray(worldLayout?.setpieces)) {
-      const SP_NAMES = { nico_house: "NICO'S HOUSE", keys_bar: "LOW TIDE LOLA'S" };
+      const SP_NAMES = {
+        nico_house: "NICO'S HOUSE",
+        keys_bar: "LOW TIDE LOLA'S",
+      };
       const spDrawn = [];
       for (const sp of worldLayout.setpieces) {
         const nm = SP_NAMES[sp.id];
         if (!nm || !isFinite(sp.x) || !isFinite(sp.z)) continue;
         const [sx, sy] = toScreen(sp.x, sp.z);
-        if (sx < -20 || sy < -20 || sx > r.width + 20 || sy > r.height + 20) continue;
-        const crowded = spDrawn.some((q) => Math.abs(q[0] - sx) < 120 && Math.abs(q[1] - sy) < 22);
+        if (sx < -20 || sy < -20 || sx > r.width + 20 || sy > r.height + 20)
+          continue;
+        const crowded = spDrawn.some(
+          (q) => Math.abs(q[0] - sx) < 120 && Math.abs(q[1] - sy) < 22,
+        );
         drawSetPiece(g, sx, sy, sp.id, crowded ? null : nm);
         spDrawn.push([sx, sy]);
         reserved.push([sx, sy, 20], [sx + 55, sy, 90]);
@@ -2331,33 +2632,58 @@ export function createHUD(game) {
     const PL = Array.isArray(worldLayout?.places) ? worldLayout.places : null;
     if (PL && PL.length) {
       // world places first (sized by kind and radius), then the real-Miami districts when zoomed in
-      const KIND_SIZE = { region: 60, park: 40, airport: 38, lake: 34, town: 22, key: 20 };
+      const KIND_SIZE = {
+        region: 60,
+        park: 40,
+        airport: 38,
+        lake: 34,
+        town: 22,
+        key: 20,
+      };
       labels = PL.filter((q) => q && q.name && isFinite(q.x) && isFinite(q.z))
-        .map((q) => [q.name, q.x, q.z, (KIND_SIZE[q.kind] || 20) + Math.sqrt(num(q.r, 400)) * 0.2])
+        .map((q) => [
+          q.name,
+          q.x,
+          q.z,
+          (KIND_SIZE[q.kind] || 20) + Math.sqrt(num(q.r, 400)) * 0.2,
+        ])
         .concat(k > 0.35 ? labels : []);
     }
-    labels = labels.filter((l) => !/^downtown$/i.test(String(l[0] || '').trim())); // user: no DOWNTOWN labels
+    labels = labels.filter(
+      (l) => !/^downtown$/i.test(String(l[0] || '').trim()),
+    ); // user: no DOWNTOWN labels
     labels.sort((a2, b2) => b2[3] - a2[3]);
-    const fsBase = DL.length ? clamp(10 + k * 14, 12, 26) : clamp((13 * k) / 0.6, 12, 26);
+    const fsBase = DL.length
+      ? clamp(10 + k * 14, 12, 26)
+      : clamp((13 * k) / 0.6, 12, 26);
     const labelBoxes = [];
     if (k < 2.2)
       for (const [n, x, z, size] of labels) {
         const [sx, sy] = toScreen(x, z);
-        if (sx < 40 || sy < 20 || sx > r.width - 40 || sy > r.height - 20) continue;
+        if (sx < 40 || sy < 20 || sx > r.width - 40 || sy > r.height - 20)
+          continue;
         if (DL.length && size < 3 && k < 0.6) continue;
         const fs = Math.round(
-          fsBase * (DL.length ? clamp(0.8 + Math.sqrt(size) * 0.05, 0.8, 1.35) : 1),
+          fsBase *
+            (DL.length ? clamp(0.8 + Math.sqrt(size) * 0.05, 0.8, 1.35) : 1),
         );
         g.font = `800 ${fs}px "Archivo Black", sans-serif`;
         const txt = n.toUpperCase(),
           tw = g.measureText(txt).width;
         if (
           labelBoxes.some(
-            (q) => Math.abs(q[0] - sx) < (q[2] + tw) / 2 + 10 && Math.abs(q[1] - sy) < fs + 4,
+            (q) =>
+              Math.abs(q[0] - sx) < (q[2] + tw) / 2 + 10 &&
+              Math.abs(q[1] - sy) < fs + 4,
           )
         )
           continue;
-        if (reserved.some((q) => Math.abs(q[0] - sx) < tw / 2 + 14 && Math.abs(q[1] - sy) < fs))
+        if (
+          reserved.some(
+            (q) =>
+              Math.abs(q[0] - sx) < tw / 2 + 14 && Math.abs(q[1] - sy) < fs,
+          )
+        )
           continue;
         labelBoxes.push([sx, sy, tw]);
         g.lineWidth = 3.5;
@@ -2402,7 +2728,10 @@ export function createHUD(game) {
         g.textAlign = 'center';
         g.lineWidth = 3;
         g.strokeStyle = 'rgba(6,9,14,.8)';
-        const t = dist > 999 ? (dist / 1000).toFixed(2) + ' KM' : Math.round(dist) + ' M';
+        const t =
+          dist > 999
+            ? (dist / 1000).toFixed(2) + ' KM'
+            : Math.round(dist) + ' M';
         g.strokeText(t, wx, wy + 14);
         g.fillStyle = '#fff';
         g.fillText(t, wx, wy + 14);
@@ -2443,7 +2772,9 @@ export function createHUD(game) {
     }
     // legend: categories actually on screen
     {
-      const cats = [...new Set(shown.filter((q) => q.cat).map((q) => q.cat))].slice(0, 6);
+      const cats = [
+        ...new Set(shown.filter((q) => q.cat).map((q) => q.cat)),
+      ].slice(0, 6);
       const extra = [];
       for (const [lk, lt] of [
         ['home', 'Home (spawn)'],
@@ -2451,7 +2782,8 @@ export function createHUD(game) {
         ['station', 'Police station'],
       ])
         if (shown.some((q) => q.lm === lk)) extra.push(['lm:' + lk, lt]);
-      if (shown.some((q) => q.prio >= 95)) extra.push(['cop', 'Police (while wanted)']);
+      if (shown.some((q) => q.prio >= 95))
+        extra.push(['cop', 'Police (while wanted)']);
       if (shown.some((q) => q.prio >= 44 && q.prio < 88 && !q.cat && !q.lm))
         extra.push(['pickup', 'Pickups nearby']);
       if (sub) extra.push(['subway', 'Southline Metro']);
@@ -2481,7 +2813,8 @@ export function createHUD(game) {
         for (const [kd, txt] of extra) {
           if (kd === 'subway') subwaySwatch(g, lx + 17, y);
           else if (kd === 'cop') copBlipScreen(g, lx + 17, y, true);
-          else if (kd.startsWith('lm:')) drawLandmark(g, lx + 17, y, kd.slice(3), 0.8);
+          else if (kd.startsWith('lm:'))
+            drawLandmark(g, lx + 17, y, kd.slice(3), 0.8);
           else drawPickup(g, lx + 17, y, 'weapon', 0.9);
           g.fillStyle = 'rgba(255,255,255,.9)';
           g.fillText(txt, lx + 32, y + 0.5);
@@ -2505,9 +2838,12 @@ export function createHUD(game) {
   function subwayData() {
     const st = game.metro?.stations;
     if (!Array.isArray(st) || st.length < 2) return null;
-    if (subwayCache && subwayCache.src === st && subwayCache.n === st.length) return subwayCache;
+    if (subwayCache && subwayCache.src === st && subwayCache.n === st.length)
+      return subwayCache;
     const path = new Path2D();
-    st.forEach((s2, i) => (i ? path.lineTo(s2.kx, s2.kz) : path.moveTo(s2.kx, s2.kz)));
+    st.forEach((s2, i) =>
+      i ? path.lineTo(s2.kx, s2.kz) : path.moveTo(s2.kx, s2.kz),
+    );
     subwayCache = { src: st, n: st.length, path, grads: new Map() };
     return subwayCache;
   }
@@ -2517,7 +2853,9 @@ export function createHUD(game) {
       const a = d.src[0],
         b = d.src[d.n - 1];
       gr = g.createLinearGradient(a.kx, a.kz, b.kx, b.kz);
-      SUBWAY_STOPS.forEach((c, i) => gr.addColorStop(i / (SUBWAY_STOPS.length - 1), c));
+      SUBWAY_STOPS.forEach((c, i) =>
+        gr.addColorStop(i / (SUBWAY_STOPS.length - 1), c),
+      );
       d.grads.set(g, gr);
     }
     return gr;
@@ -2578,7 +2916,9 @@ export function createHUD(game) {
         x,
         y,
         7.5,
-        SUBWAY_STOPS[Math.round((i / Math.max(1, n - 1)) * (SUBWAY_STOPS.length - 1))],
+        SUBWAY_STOPS[
+          Math.round((i / Math.max(1, n - 1)) * (SUBWAY_STOPS.length - 1))
+        ],
       );
       reserved.push([x, y, 26]);
       const txt = String(s2.name || '').toUpperCase(),
@@ -2602,7 +2942,12 @@ export function createHUD(game) {
         if (b[0] < 4 || b[2] > W - 4 || b[1] < 4 || b[3] > H - 4) continue;
         if (
           subBoxes.some(
-            (o, j) => j !== i && o[0] < b[2] && o[2] > b[0] && o[1] < b[3] && o[3] > b[1],
+            (o, j) =>
+              j !== i &&
+              o[0] < b[2] &&
+              o[2] > b[0] &&
+              o[1] < b[3] &&
+              o[3] > b[1],
           )
         )
           continue;
@@ -2687,6 +3032,8 @@ export function createHUD(game) {
       g.restore();
       return;
     }
+    // "NICO'S HOUSE" follows Settings > Game > Characters (src/ui/core/names.js)
+    name = game.nameText ? game.nameText(name) : name;
     g.font = 'italic 800 14px "Archivo Black", sans-serif';
     g.textAlign = 'left';
     g.textBaseline = 'middle';
@@ -2707,19 +3054,27 @@ export function createHUD(game) {
   }
   function drawPhoneMap(c, o = {}) {
     const g = c.getContext('2d'),
-      p = Number.isFinite(o.cx) ? { x: o.cx, z: o.cz } : game.player?.position || { x: 0, z: 0 };
+      p = Number.isFinite(o.cx)
+        ? { x: o.cx, z: o.cz }
+        : game.player?.position || { x: 0, z: 0 };
     if (!bake && !mapR.ok()) bake = tryBake();
     g.fillStyle = MAP_COLORS.sea;
     g.fillRect(0, 0, c.width, c.height);
-    const k = Number.isFinite(o.radius) ? Math.min(c.width, c.height) / 2 / o.radius : 1.2;
+    const k = Number.isFinite(o.radius)
+      ? Math.min(c.width, c.height) / 2 / o.radius
+      : 1.2;
     g.save();
     g.translate(c.width / 2, c.height / 2);
     g.scale(k, k);
     g.translate(-p.x, -p.z);
     const R = Math.hypot(c.width, c.height) / 2 / k;
-    if (!mapR.draw(g, p.x - R, p.z - R, p.x + R, p.z + R, k, { id: 'phone' }) && bake)
+    if (
+      !mapR.draw(g, p.x - R, p.z - R, p.x + R, p.z + R, k, { id: 'phone' }) &&
+      bake
+    )
       g.drawImage(bake, MAP_X0, MAP_Z0, MAP_X1 - MAP_X0, MAP_Z1 - MAP_Z0);
-    if (routeShown && routeShown.length > 1) strokeRoute(g, routeShown, 1 / k, 6);
+    if (routeShown && routeShown.length > 1)
+      strokeRoute(g, routeShown, 1 / k, 6);
     g.restore();
     return true;
   }
@@ -2732,7 +3087,10 @@ export function createHUD(game) {
       const inp = row.querySelector('input'),
         out = row.querySelector('output');
       const paint = () =>
-        inp.style.setProperty('--pct', ((inp.value - min) / (max - min)) * 100 + '%');
+        inp.style.setProperty(
+          '--pct',
+          ((inp.value - min) / (max - min)) * 100 + '%',
+        );
       paint();
       inp.addEventListener('input', () => {
         settings[key] = parseFloat(inp.value);
@@ -2742,13 +3100,22 @@ export function createHUD(game) {
       });
       host.appendChild(row);
     };
-    mk('Mouse sensitivity', 'mouseSens', 0.2, 3, 0.05, (v) => v.toFixed(2) + '×');
+    mk(
+      'Mouse sensitivity',
+      'mouseSens',
+      0.2,
+      3,
+      0.05,
+      (v) => v.toFixed(2) + '×',
+    );
     mk('Field of view', 'fov', 50, 95, 1, (v) => Math.round(v) + '°');
     const q = el('div', 'ps-set-row');
     q.innerHTML = `<label>Graphics quality</label><div class="ps-seg"><button data-q="medium">MEDIUM</button><button data-q="high">HIGH</button></div><span></span>`;
     const btns = [...q.querySelectorAll('button')];
     const paintQ = () =>
-      btns.forEach((b) => b.classList.toggle('on', b.dataset.q === settings.quality));
+      btns.forEach((b) =>
+        b.classList.toggle('on', b.dataset.q === settings.quality),
+      );
     btns.forEach((b) =>
       b.addEventListener('click', () => {
         settings.quality = b.dataset.q;
@@ -2762,7 +3129,9 @@ export function createHUD(game) {
     r.innerHTML = `<label>Minimap orientation</label><div class="ps-seg"><button data-v="0">ROTATE</button><button data-v="1">NORTH UP</button></div><span></span>`;
     const rb = [...r.querySelectorAll('button')];
     const paintR = () =>
-      rb.forEach((b) => b.classList.toggle('on', (b.dataset.v === '1') === !!settings.northUp));
+      rb.forEach((b) =>
+        b.classList.toggle('on', (b.dataset.v === '1') === !!settings.northUp),
+      );
     rb.forEach((b) =>
       b.addEventListener('click', () => {
         settings.northUp = b.dataset.v === '1';
@@ -2773,7 +3142,11 @@ export function createHUD(game) {
     paintR();
     host.appendChild(r);
     host.appendChild(
-      el('div', 'ps-set-note', 'Settings are saved on this device and apply instantly.'),
+      el(
+        'div',
+        'ps-set-note',
+        'Settings are saved on this device and apply instantly.',
+      ),
     );
   }
   function saveSettings() {
@@ -2845,7 +3218,10 @@ export function createHUD(game) {
       mm = Math.floor(t / 60) % 60,
       ss = Math.floor(t) % 60;
     const items = [
-      ['Time on the streets', `${hh ? hh + 'h ' : ''}${mm}m ${String(ss).padStart(2, '0')}s`],
+      [
+        'Time on the streets',
+        `${hh ? hh + 'h ' : ''}${mm}m ${String(ss).padStart(2, '0')}s`,
+      ],
       ['Distance travelled', (stats.dist / 1000).toFixed(2) + ' km'],
       ['Distance driven', (stats.driveDist / 1000).toFixed(2) + ' km'],
       ['Top speed', Math.round(stats.topSpeed) + ' km/h'],
@@ -2855,20 +3231,29 @@ export function createHUD(game) {
       ['Times knocked out', stats.deaths],
       [
         'Current district',
-        game.player?.position ? distName(game.player.position.x, game.player.position.z) : '—',
+        game.player?.position
+          ? distName(game.player.position.x, game.player.position.z)
+          : '—',
       ],
     ];
     statsGrid.innerHTML = items
-      .map(([a, b]) => `<div class="ps-stat"><small>${a}</small><b>${b}</b></div>`)
+      .map(
+        ([a, b]) => `<div class="ps-stat"><small>${a}</small><b>${b}</b></div>`,
+      )
       .join('');
   }
 
   function wDefs() {
     const W = game.weapons;
-    if (W && W.defs && Array.isArray(W.order)) return { order: W.order, defs: W.defs };
+    if (W && W.defs && Array.isArray(W.order))
+      return { order: W.order, defs: W.defs };
     const defs = {};
     WEAPONS.forEach((w, i) => {
-      defs[w.id] = { name: w.name, slot: i + 1, melee: w.id === 'fist' || w.id === 'bat' };
+      defs[w.id] = {
+        name: w.name,
+        slot: i + 1,
+        melee: w.id === 'fist' || w.id === 'bat',
+      };
     });
     return { order: WEAPONS.map((w) => w.id), defs };
   }
@@ -2895,7 +3280,13 @@ export function createHUD(game) {
   // returns null for melee, {clip, reserve, total, throw}
   function ammoInfo(id) {
     const d = wDefs().defs[id] || {};
-    if (id === 'fist' || id === 'bat' || id === 'knife' || d.melee || d.cls === 'melee')
+    if (
+      id === 'fist' ||
+      id === 'bat' ||
+      id === 'knife' ||
+      d.melee ||
+      d.cls === 'melee'
+    )
       return null;
     const total = Math.max(0, Math.floor(num(game.player?.ammo?.[id], 0)));
     if (d.throw || d.cls === 'throwable') return { total, throw: true };
@@ -2930,7 +3321,9 @@ export function createHUD(game) {
       .sort((x, y) => x[0] - y[0])
       .map(([slot, keys]) => ({ slot, keys, owned: keys.filter(hasWeapon) }));
     wheelPick = wheelGroups.map((gr) =>
-      gr.keys.includes(cur) ? gr.keys.indexOf(cur) : gr.keys.indexOf(gr.owned[0] ?? gr.keys[0]),
+      gr.keys.includes(cur)
+        ? gr.keys.indexOf(cur)
+        : gr.keys.indexOf(gr.owned[0] ?? gr.keys[0]),
     );
     wheelSel = Math.max(
       0,
@@ -2965,7 +3358,10 @@ export function createHUD(game) {
     sl.querySelector('.ps-wslot-dots').innerHTML =
       gr.keys.length > 1
         ? gr.keys
-            .map((k) => `<i class="${k === key ? 'cur' : ''}${hasWeapon(k) ? ' own' : ''}"></i>`)
+            .map(
+              (k) =>
+                `<i class="${k === key ? 'cur' : ''}${hasWeapon(k) ? ' own' : ''}"></i>`,
+            )
             .join('')
         : '';
   }
@@ -2974,7 +3370,9 @@ export function createHUD(game) {
     if (!gr || gr.owned.length < 2) return;
     const curKey = gr.keys[wheelPick[wheelSel]],
       oi = Math.max(0, gr.owned.indexOf(curKey));
-    wheelPick[wheelSel] = gr.keys.indexOf(gr.owned[(oi + d + gr.owned.length) % gr.owned.length]);
+    wheelPick[wheelSel] = gr.keys.indexOf(
+      gr.owned[(oi + d + gr.owned.length) % gr.owned.length],
+    );
     paintSlot(wheelSel);
     paintWheel();
   }
@@ -3001,7 +3399,9 @@ export function createHUD(game) {
             ? a.total + ' ROUNDS'
             : a.clip + ' / ' + a.reserve;
     wSlotNo.textContent =
-      'SLOT ' + gr.slot + (gr.owned.length > 1 ? ' · ▲▼ ' + gr.owned.length + ' OWNED' : '');
+      'SLOT ' +
+      gr.slot +
+      (gr.owned.length > 1 ? ' · ▲▼ ' + gr.owned.length + ' OWNED' : '');
   }
   function closeWheel(apply) {
     if (!ui.weaponWheel) return;
@@ -3011,7 +3411,8 @@ export function createHUD(game) {
     const gr = wheelGroups[wheelSel];
     if (!gr) return;
     const key = gr.keys[wheelPick[wheelSel]] ?? gr.keys[0];
-    if (!apply || !game.player || !hasWeapon(key) || game.player.weapon === key) return;
+    if (!apply || !game.player || !hasWeapon(key) || game.player.weapon === key)
+      return;
     if (typeof game.weapons?.select === 'function') {
       try {
         game.weapons.select(key);
@@ -3025,7 +3426,9 @@ export function createHUD(game) {
   }
   function showArrest(fee) {
     const f = Math.max(0, Math.round(num(fee, 0)));
-    arrestFee.innerHTML = f ? `Processing fee <b>${fmtMoney(f)}</b>` : 'No charges filed';
+    arrestFee.innerHTML = f
+      ? `Processing fee <b>${fmtMoney(f)}</b>`
+      : 'No charges filed';
     arrestEl.classList.add('on');
     arrestTimer = 5.5;
     if (ui.phoneOpen) setPhone(false);
@@ -3038,33 +3441,17 @@ export function createHUD(game) {
       now = performance.now();
     if (crimeSeen[t] && now - crimeSeen[t] < 4000) return;
     crimeSeen[t] = now;
-    const name = CRIME_NAMES[t] || t.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
-    notify(`Crime reported: ${name}`, 3200, { kind: 'crime', severity: d.severity });
+    const name =
+      CRIME_NAMES[t] ||
+      t.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
+    notify(`Crime reported: ${name}`, 3200, {
+      kind: 'crime',
+      severity: d.severity,
+    });
   }
   // event bus hooks (all optional)
   if (typeof game.on === 'function') {
-    game.on('shot', () => {
-      lastShotAt = performance.now();
-      spread = Math.min(26, spread + 9);
-      xhair.classList.remove('kick');
-      void xhair.offsetWidth;
-      xhair.classList.add('kick');
-    });
-    game.on('punch', () => {
-      lastPunchAt = performance.now();
-    });
-    game.on('hit', (d) => {
-      if (!d || d.target === 'world') return;
-      const now = performance.now(),
-        byPlayer =
-          now - lastShotAt < 700 || now - lastPunchAt < 700 || d.byPlayer || d.source === 'player';
-      if (!byPlayer) return;
-      const kill = !!(d.object && (d.object.dead || num(d.object.health, 1) <= 0));
-      hitm.classList.remove('on', 'kill');
-      void hitm.offsetWidth;
-      hitm.classList.add('on');
-      if (kill) hitm.classList.add('kill');
-    });
+    // Nov 20 (user): no hit markers, and the crosshair itself never kicks; hits read from the target's reaction
     game.on('crime', (d) => {
       if (d && d.witnessed !== false) crimeToast(d);
     });
@@ -3095,6 +3482,25 @@ export function createHUD(game) {
     nextNotifAt = now + NOTIF_GAP_MS;
     notifyNow(text, ms, opts);
   }
+  // the game has focus once the mouse is captured or the player clicks / presses a key in play: focus hints go
+  let hasFocus = false;
+  function gainFocus() {
+    if (ui.title) return;
+    hasFocus = true;
+    for (let i = notifQ.length - 1; i >= 0; i--)
+      if (notifQ[i][2]?.focusHint) notifQ.splice(i, 1);
+    for (const n of notifs.querySelectorAll('.ps-notif.focus-hint')) {
+      n.classList.remove('in', 'focus-hint');
+      n.classList.add('out');
+      setTimeout(() => n.remove(), 450);
+    }
+  }
+  document.addEventListener('pointerlockchange', () => {
+    if (document.pointerLockElement) gainFocus();
+    else hasFocus = false;
+  });
+  addEventListener('keydown', gainFocus);
+  addEventListener('pointerdown', gainFocus);
   function pumpNotifs() {
     const now = performance.now();
     if (!playStartAt && !ui.title) {
@@ -3108,13 +3514,19 @@ export function createHUD(game) {
   }
   function notifyNow(text, ms = 3500, opts = {}) {
     if (!text) return;
+    // "click to play" style hints: pointless once the game has the mouse, and gone on the first input
+    if (opts?.focusHint && (document.pointerLockElement || hasFocus)) return;
     const n = el('div', 'ps-notif');
+    if (opts?.focusHint) n.classList.add('focus-hint');
     const str = String(text);
     let kind = opts?.kind;
     const tm =
-      /^(Purchased|Bought|Stole|Stolen|Shoplifted|Robbed|Looted|Pocketed)\b:?\s*(.+)$/i.exec(str);
+      /^(Purchased|Bought|Stole|Stolen|Shoplifted|Robbed|Looted|Pocketed)\b:?\s*(.+)$/i.exec(
+        str,
+      );
     const verb = tm ? tm[1].toLowerCase() : '';
-    if (!kind && tm) kind = /^(Purchased|Bought)$/i.test(tm[1]) ? 'purchase' : 'steal';
+    if (!kind && tm)
+      kind = /^(Purchased|Bought)$/i.test(tm[1]) ? 'purchase' : 'steal';
     if (!kind && /^Crime reported/i.test(str)) kind = 'crime';
     const m = kind ? null : /^([^:<>]{2,24}):\s+([\s\S]+)$/.exec(str);
     if (kind === 'purchase' || kind === 'steal') {
@@ -3124,7 +3536,9 @@ export function createHUD(game) {
         .replace(/\s+\+\d+\s*health.*$/i, '')
         .trim();
       const price =
-        opts.price != null ? opts.price : (/\$([\d,]+)/.exec(str)?.[1] || '').replace(/,/g, '');
+        opts.price != null
+          ? opts.price
+          : (/\$([\d,]+)/.exec(str)?.[1] || '').replace(/,/g, '');
       const heal = /\+(\d+)\s*health/i.exec(str)?.[1];
       n.classList.add('item', kind);
       const thumb = el('div', 'ps-thumb');
@@ -3146,7 +3560,12 @@ export function createHUD(game) {
             .toUpperCase() || '?';
       const body = el('div', 'ps-item-body');
       const lab = el('small');
-      lab.textContent = kind === 'purchase' ? 'PURCHASED' : verb === 'robbed' ? 'ROBBED' : 'STOLEN';
+      lab.textContent =
+        kind === 'purchase'
+          ? 'PURCHASED'
+          : verb === 'robbed'
+            ? 'ROBBED'
+            : 'STOLEN';
       const nm = el('b');
       nm.textContent = item;
       body.append(lab, nm);
@@ -3158,7 +3577,8 @@ export function createHUD(game) {
       n.append(thumb, body);
       if (price !== '' && price != null) {
         const pr = el('span', 'ps-item-price');
-        pr.textContent = (kind === 'purchase' ? '−' : '+') + fmtMoney(num(+price));
+        pr.textContent =
+          (kind === 'purchase' ? '−' : '+') + fmtMoney(num(+price));
         n.appendChild(pr);
       }
     } else if (kind === 'crime') {
@@ -3170,7 +3590,9 @@ export function createHUD(game) {
       n.append(lab, b);
       if (opts.severity) {
         const sv = el('span', 'ps-sev');
-        sv.textContent = '★'.repeat(clamp(Math.round(num(opts.severity, 1)), 1, 5));
+        sv.textContent = '★'.repeat(
+          clamp(Math.round(num(opts.severity, 1)), 1, 5),
+        );
         n.appendChild(sv);
       }
     } else if (m) {
@@ -3193,19 +3615,67 @@ export function createHUD(game) {
       Math.max(800, num(ms, 3500)),
     );
   }
+  // Help (user, Nov 21): "press a key to do X" goes onto the thing itself as a world prompt (src/ui/worldPrompt.js);
+  // only the plain text around it ("Aim at the cashier", "Tank full.") stays in the top-left line, with no keys.
+  // help(text, at): `at` is the anchor (world point, Object3D or function); without one the prompt sits by the player.
   let helpHeld = undefined;
-  function help(text) {
+  let helpHeldAt = null;
+  let helpAt = null;
+  function help(text, at) {
     // the opening sequence owns the first seconds: the prompt waits until the area card and the first messages are read
     if (!playStartAt || performance.now() < playStartAt + 2 * OPENING_MS) {
       helpHeld = text || null;
+      helpHeldAt = at || null;
       return;
     }
-    if (text === helpText) return;
+    // at may also be { anchor, hold }: hold (0..1) fills the ring of a "Hold E" row
+    // (objects only: the string 'player' has String.prototype.anchor, which was taken as the anchor and threw)
+    const opts =
+      at && typeof at === 'object' && at.anchor !== undefined ? at : null;
+    if (opts) at = opts.anchor;
+    if (at) helpAt = at;
+    if (text === helpText) {
+      if (opts && helpRows) setHold(helpRows, opts.hold);
+      return;
+    }
     helpText = text || null;
-    if (helpText) {
-      helpEl.innerHTML = formatKeys(helpText);
+    helpAt = at || null;
+    const parsed = prompts.parse(helpText);
+    helpRows = parsed.rows;
+    if (opts) setHold(helpRows, opts.hold);
+    prompts.set('help', helpPromptSpec(parsed.rows, helpText));
+    if (parsed.note) {
+      helpEl.textContent = parsed.note;
       helpEl.classList.add('on');
     } else helpEl.classList.remove('on');
+  }
+  let helpRows = null;
+  function setHold(rows, k) {
+    if (!Number.isFinite(k)) return;
+    for (const r of rows) if (r.hold) r.hold = Math.max(0.0001, k);
+  }
+  function helpPromptSpec(rows, text) {
+    if (!rows.length) return null;
+    // an anchored line wins over the free-roam talk prompt (priority 0) at the same spot
+    // 'player': the action is Nico's own (hands up), drawn beside him like the grip prompts
+    if (helpAt === 'player')
+      return {
+        at: 'player',
+        rows,
+        priority: 1,
+        offset: [34, -24],
+        occlude: false,
+      };
+    if (helpAt) return { at: () => helpAt, rows, priority: 1 };
+    // nobody said where the thing is: beside the player, below any anchored prompt
+    return {
+      at: 'player',
+      rows,
+      priority: -1,
+      offset: [46, -34],
+      occlude: false,
+      fallback: text,
+    };
   }
   function pumpHelp() {
     if (
@@ -3214,12 +3684,17 @@ export function createHUD(game) {
       performance.now() >= playStartAt + 2 * OPENING_MS
     ) {
       const t = helpHeld;
+      const a = helpHeldAt;
       helpHeld = undefined;
-      help(t);
+      helpHeldAt = null;
+      help(t, a);
     }
   }
   function formatKeys(t) {
-    const esc = String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+    const esc = String(t).replace(
+      /[&<>]/g,
+      (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c],
+    );
     return esc.replace(
       /&lt;(b|kbd)&gt;(.{1,14}?)&lt;\/\1&gt;|\[([^\]]{1,12})\]/g,
       (m, t, a, b) => `<kbd>${a || b}</kbd>`,
@@ -3235,7 +3710,24 @@ export function createHUD(game) {
     void missionEl.offsetWidth;
     missionEl.classList.add('on');
   }
+  // The area card never shares the bottom of the screen with a subtitle or a mission objective (lead, Nov 21: the
+  // card overlapped them): while either is up the card waits (up to 20 s, then it is dropped), and a card already
+  // showing fades out when one comes up.
+  let areaPending = null;
+  function textBusy() {
+    if (missionEl.classList.contains('on')) return true;
+    const sub = document.querySelector('.st-sub.on');
+    return !!sub;
+  }
   function showArea(name, street) {
+    if (textBusy()) {
+      areaPending = { name, street, t: 20 };
+      return;
+    }
+    areaPending = null;
+    showAreaNow(name, street);
+  }
+  function showAreaNow(name, street) {
     areaSmall.textContent = BRAND.name.toUpperCase();
     areaName.textContent = name;
     areaStreet.textContent = street || '';
@@ -3253,6 +3745,11 @@ export function createHUD(game) {
   function update(dt) {
     pumpNotifs();
     pumpHelp();
+    try {
+      prompts.update(num(dt, 1 / 60));
+    } catch (e) {
+      console.error('[prompts]', e);
+    }
     dt = num(dt, num(game.clock?.dt, 1 / 60));
     dt = clamp(dt, 0, 0.1);
     const pl = game.player || {};
@@ -3263,12 +3760,17 @@ export function createHUD(game) {
     updateRoute(dt);
     const st = pl.state || {};
     const inVeh = !!(st.inVehicle && st.vehicle);
-    const kmh = inVeh ? Math.abs(num(st.vehicle.speedKmh)) : num(st.speed) * 3.6;
+    const kmh = inVeh
+      ? Math.abs(num(st.vehicle.speedKmh))
+      : num(st.speed) * 3.6;
 
     if (!ui.paused) stats.time += dt;
     if (pl.position) {
       if (stats.last) {
-        const d = Math.hypot(pl.position.x - stats.last.x, pl.position.z - stats.last.z);
+        const d = Math.hypot(
+          pl.position.x - stats.last.x,
+          pl.position.z - stats.last.z,
+        );
         if (d < 20) {
           stats.dist += d;
           if (inVeh) stats.driveDist += d;
@@ -3319,7 +3821,9 @@ export function createHUD(game) {
     if (moneyShown !== moneyTarget) {
       const d = moneyTarget - moneyShown;
       moneyShown =
-        Math.abs(d) < 1 ? moneyTarget : moneyShown + d * Math.min(1, dt * 5) + Math.sign(d) * 0.5;
+        Math.abs(d) < 1
+          ? moneyTarget
+          : moneyShown + d * Math.min(1, dt * 5) + Math.sign(d) * 0.5;
       corner.setCash(fmtMoney(moneyShown));
     }
 
@@ -3327,7 +3831,8 @@ export function createHUD(game) {
     // flash. game.hud.setWantedFlash(bool|null) can force the flash for scripted moments.
     const w = clamp(Math.round(num(game.wanted?.level, num(pl.wanted))), 0, 6);
     const evading = w > 0 && !!game.wanted?.evading;
-    if (evading !== mm.classList.contains('evading')) mm.classList.toggle('evading', evading);
+    if (evading !== mm.classList.contains('evading'))
+      mm.classList.toggle('evading', evading);
     if (w !== lastWanted) {
       mm.classList.toggle('wanted', w > 0);
       lastWanted = w;
@@ -3344,23 +3849,40 @@ export function createHUD(game) {
       weaponSvg: weaponIcon(wpn),
       ammo: ai,
       reloading,
-      empty: !!ai && !reloading && (ai.clip != null ? ai.clip === 0 : ai.total === 0),
+      empty:
+        !!ai &&
+        !reloading &&
+        (ai.clip != null ? ai.clip === 0 : ai.total === 0),
       low:
         !!ai &&
         !reloading &&
         ai.clip != null &&
         ai.clip > 0 &&
-        ai.clip <= Math.max(1, Math.ceil(num(wDefs().defs[wpn]?.clip, 10) * 0.25)),
+        ai.clip <=
+          Math.max(1, Math.ceil(num(wDefs().defs[wpn]?.clip, 10) * 0.25)),
       clock: clk,
-      tod: tod < 6 || tod >= 19.5 ? 'moon' : tod >= 17 || tod < 7.5 ? 'dusk' : 'sun',
+      tod:
+        tod < 6 || tod >= 19.5
+          ? 'moon'
+          : tod >= 17 || tod < 7.5
+            ? 'dusk'
+            : 'sun',
     });
     // crosshair
-    const aiming = !!(pl.aiming || st.aiming) && !inVeh && !ui.paused && !ui.scoped;
+    const aiming =
+      !!(pl.aiming || st.aiming) && !inVeh && !ui.paused && !ui.scoped;
     root.classList.toggle('aiming', aiming);
     if (aiming) {
-      const tgt = 3 + Math.min(14, num(st.speed) * 2.2) + (st.grounded === false ? 8 : 0);
-      spread += (tgt - spread) * Math.min(1, dt * 9);
+      // the reticle opens exactly as wide as the bullets' cone (game.weapons.spread(), rad) at this field of view
+      const cone = num(game.weapons?.spread?.(), 0);
+      const half = Math.tan(((game.camera?.fov || 62) * Math.PI) / 360);
+      const tgt = Math.min(40, 2 + (Math.tan(cone) / half) * (innerHeight / 2));
+      spread += (tgt - spread) * Math.min(1, dt * 14);
       xhair.style.setProperty('--sp', spread.toFixed(1) + 'px');
+      // red on a person, hollow when the gun's line is blocked (a wall the camera sees past)
+      const ai = game.weapons?.aimInfo?.();
+      xhair.classList.toggle('on-target', !!ai?.zone);
+      xhair.classList.toggle('blocked', !!ai?.blocked);
     }
 
     // speedometer
@@ -3370,7 +3892,10 @@ export function createHUD(game) {
       const rk = Math.round(kmh);
       if (rk !== lastKmh) {
         lastKmh = rk;
-        spdArc.setAttribute('stroke-dasharray', `${(ARC_LEN * frac).toFixed(1)} 999`);
+        spdArc.setAttribute(
+          'stroke-dasharray',
+          `${(ARC_LEN * frac).toFixed(1)} 999`,
+        );
         spdNum.textContent = rk;
         const ta = ((135 + frac * 270) * Math.PI) / 180;
         spdTip.setAttribute('cx', (90 + Math.cos(ta) * ARC_R).toFixed(1));
@@ -3399,8 +3924,10 @@ export function createHUD(game) {
           .replace(/\s*#\d+$/, '')
           .toUpperCase();
         if (spdName.textContent !== nm0) spdName.textContent = nm0;
-        if (vcBrand.textContent !== vnCache.br) vcBrand.textContent = vnCache.br;
-        if (vcModel.textContent !== vnCache.md) vcModel.textContent = vnCache.md;
+        if (vcBrand.textContent !== vnCache.br)
+          vcBrand.textContent = vnCache.br;
+        if (vcModel.textContent !== vnCache.md)
+          vcModel.textContent = vnCache.md;
       }
       {
         const V = st.vehicle;
@@ -3410,10 +3937,27 @@ export function createHUD(game) {
           vcEng.dataset.s = ec;
           vcEng.className = 'ps-vc-eng ' + ec;
         }
+        // fuel ring (src/vehicles/ownership/fuel.js keeps V.fuel / V.fuelCap; an EV shows its battery in cyan)
+        const ff =
+          V.fuelCap > 0 && Number.isFinite(V.fuel) ? V.fuel / V.fuelCap : 1;
+        const fc =
+          (V.ev ? 'ev ' : '') +
+          (ff <= 0.05 ? 'bad' : ff < 0.15 ? 'warn' : 'ok');
+        const fd = (91.1 * Math.max(0, Math.min(1, ff))).toFixed(1) + ' 91.1';
+        if (vcRing.getAttribute('stroke-dasharray') !== fd)
+          vcRing.setAttribute('stroke-dasharray', fd);
+        if (vcFuel.dataset.s !== fc) {
+          vcFuel.dataset.s = fc;
+          vcFuel.className = 'ps-vc-fuel ' + fc;
+        }
       }
       const fwd = num(st.vehicle.speedKmh);
       spdGear.textContent =
-        kmh < 1 ? 'N' : fwd < -0.5 ? 'R' : String(Math.min(6, 1 + Math.floor(kmh / 38)));
+        kmh < 1
+          ? 'N'
+          : fwd < -0.5
+            ? 'R'
+            : String(Math.min(6, 1 + Math.floor(kmh / 38)));
       speedo.classList.toggle('redline', kmh > 190);
     }
 
@@ -3454,9 +3998,20 @@ export function createHUD(game) {
         }
       }
     }
+    if (areaPending) {
+      areaPending.t -= dt;
+      if (areaPending.t <= 0) areaPending = null;
+      else if (!textBusy()) {
+        showAreaNow(areaPending.name, areaPending.street);
+        areaPending = null;
+      }
+    }
     if (areaTimer > 0) {
       areaTimer -= dt;
-      if (areaTimer <= 0) areaEl.classList.remove('on');
+      if (areaTimer <= 0 || textBusy()) {
+        areaTimer = 0;
+        areaEl.classList.remove('on');
+      }
     }
     if (streetTimer > 0) {
       streetTimer -= dt;
@@ -3477,7 +4032,9 @@ export function createHUD(game) {
     }
     // arrest
     if (ui.arrested && !arrestEl.classList.contains('on'))
-      showArrest(typeof ui.arrested === 'object' ? ui.arrested.fee : ui.arrestFee);
+      showArrest(
+        typeof ui.arrested === 'object' ? ui.arrested.fee : ui.arrestFee,
+      );
     if (arrestTimer > 0) {
       arrestTimer -= dt;
       if (arrestTimer <= 0 && !ui.arrested) arrestEl.classList.remove('on');
@@ -3546,7 +4103,13 @@ function roundRect(g, x, y, w, h, r) {
 // original POI glyphs, drawn in a 0..1 box centred on 0
 const POIS = [
   { x: -205, z: 205, c: '#ff5d6c', glyph: 'plus', name: 'Southline General' },
-  { x: 10, z: -45, c: '#3fcf8e', glyph: 'dollar', name: 'First Southline Bank' },
+  {
+    x: 10,
+    z: -45,
+    c: '#3fcf8e',
+    glyph: 'dollar',
+    name: 'First Southline Bank',
+  },
   { x: 205, z: 255, c: '#ffb35a', glyph: 'wrench', name: "Tiny's Garage" },
   { x: -95, z: -250, c: '#c58cff', glyph: 'shirt', name: 'Threads' },
   { x: 300, z: -105, c: '#ff8fc8', glyph: 'cup', name: 'Neon Diner' },
@@ -3768,7 +4331,8 @@ function loadSettings(game) {
   const s = game.settings || {};
   let saved = {};
   try {
-    saved = JSON.parse(localStorage.getItem('portsolana.settings') || '{}') || {};
+    saved =
+      JSON.parse(localStorage.getItem('portsolana.settings') || '{}') || {};
   } catch (e) {
     /* ignore */
   }
@@ -3776,7 +4340,9 @@ function loadSettings(game) {
   s.fov = num(saved.fov, num(s.fov, num(game.camera?.fov, 65)));
   s.northUp = !!saved.northUp;
   s.quality =
-    saved.quality === 'medium' || saved.quality === 'high' ? saved.quality : s.quality || 'high';
+    saved.quality === 'medium' || saved.quality === 'high'
+      ? saved.quality
+      : s.quality || 'high';
   game.settings = s;
   return s;
 }

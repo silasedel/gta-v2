@@ -10,7 +10,8 @@ export async function initV2(game) {
   game.design.three = {
     product: (id, opts) => design.buildProduct(THREE, id, opts),
     material: (name, opts) => design.materials.get(THREE, name, opts),
-    logo: (brandId, size, opts) => design.getBrand(brandId)?.logoTexture(THREE, size, opts) || null,
+    logo: (brandId, size, opts) =>
+      design.getBrand(brandId)?.logoTexture(THREE, size, opts) || null,
     sign: (brandId, opts) => {
       const b = design.getBrand(brandId);
       return b ? design.signs.build(THREE, b, opts) : null;

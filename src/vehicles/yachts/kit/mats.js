@@ -76,7 +76,10 @@ export function createMats(palette = {}, opts = {}) {
       ...o.extra,
     });
   };
-  const teakColor = typeof P.teak === 'number' ? P.teak : (TEAK_TONES[P.teak] ?? TEAK_TONES.golden);
+  const teakColor =
+    typeof P.teak === 'number'
+      ? P.teak
+      : (TEAK_TONES[P.teak] ?? TEAK_TONES.golden);
   const metalBase =
     P.metal === 'brass'
       ? 0xd8b45a
@@ -109,7 +112,8 @@ export function createMats(palette = {}, opts = {}) {
     gelMatte: () => std({ color: P.gel, roughness: 0.6 }),
     nonskid: () => textured('nonskid', P.nonskid),
     teak: () => textured('teak', teakColor, { n: 1 }),
-    teakMargin: () => textured('teakSolid', new THREE.Color(teakColor).multiplyScalar(0.9)),
+    teakMargin: () =>
+      textured('teakSolid', new THREE.Color(teakColor).multiplyScalar(0.9)),
     teakCap: () => {
       const t = T('teakSolid');
       return phys({
@@ -173,8 +177,20 @@ export function createMats(palette = {}, opts = {}) {
         side: THREE.DoubleSide,
         depthWrite: false,
       }),
-    mirror: () => std({ color: 0xf2f6f7, metalness: 1, roughness: 0.02, envMapIntensity: 1.5 }),
-    ss: () => std({ color: 0xe2e6e9, metalness: 1, roughness: 0.09, envMapIntensity: 1.3 }),
+    mirror: () =>
+      std({
+        color: 0xf2f6f7,
+        metalness: 1,
+        roughness: 0.02,
+        envMapIntensity: 1.5,
+      }),
+    ss: () =>
+      std({
+        color: 0xe2e6e9,
+        metalness: 1,
+        roughness: 0.09,
+        envMapIntensity: 1.3,
+      }),
     ssBrushed: () => {
       const t = T('brushed');
       return std({
@@ -188,7 +204,11 @@ export function createMats(palette = {}, opts = {}) {
     },
     chrome: () => std({ color: 0xffffff, metalness: 1, roughness: 0.03 }),
     metal: () =>
-      std({ color: metalBase, metalness: 1, roughness: P.metal === 'black' ? 0.35 : 0.14 }),
+      std({
+        color: metalBase,
+        metalness: 1,
+        roughness: P.metal === 'black' ? 0.35 : 0.14,
+      }),
     accent: () => std({ color: P.accent, metalness: 1, roughness: 0.22 }),
     alu: () => std({ color: 0xb9bfc5, metalness: 0.9, roughness: 0.42 }),
     galv: () => std({ color: 0x9aa0a3, metalness: 0.8, roughness: 0.6 }),
@@ -264,23 +284,38 @@ export function createMats(palette = {}, opts = {}) {
     },
     stone2: () => {
       const t = T('terrazzo');
-      return phys({ color: P.stone2, map: t.map, roughness: 0.2, clearcoat: 0.5 });
+      return phys({
+        color: P.stone2,
+        map: t.map,
+        roughness: 0.2,
+        clearcoat: 0.5,
+      });
     },
     mosaic: () => textured('mosaic', P.mosaic ?? 0x4fb3c4),
     tile: () => textured('mosaic', P.tile ?? 0xf0efe9),
     lacquer: () =>
-      phys({ color: P.lacquer, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.03 }),
+      phys({
+        color: P.lacquer,
+        roughness: 0.12,
+        clearcoat: 1,
+        clearcoatRoughness: 0.03,
+      }),
     wallPanel: () => textured('linen', P.wallPanel, { n: 0.4 }),
     ceiling: () => textured('vinyl', P.ceiling, { n: 0.3 }),
     wallLeather: () => textured('leather', P.wallPanel, { n: 0.6 }),
-    enginePaint: () => textured('enamel', P.enginePaint ?? 0xe9e9e4, { extra: { metalness: 0.3 } }),
-    engineGray: () => textured('enamel', 0x7c8388, { extra: { metalness: 0.4 } }),
+    enginePaint: () =>
+      textured('enamel', P.enginePaint ?? 0xe9e9e4, {
+        extra: { metalness: 0.3 },
+      }),
+    engineGray: () =>
+      textured('enamel', 0x7c8388, { extra: { metalness: 0.4 } }),
     bilge: () => std({ color: 0xdfe2e0, roughness: 0.5 }),
     copper: () => std({ color: 0xc27b4f, metalness: 1, roughness: 0.3 }),
     hose: () => std({ color: 0x22262b, roughness: 0.6 }),
     // ---- catch-all vertex-colored materials for small props (one draw call for all of them)
     vc: () => std({ vertexColors: true, roughness: 0.6 }),
-    vcGloss: () => phys({ vertexColors: true, roughness: 0.12, clearcoat: 0.8 }),
+    vcGloss: () =>
+      phys({ vertexColors: true, roughness: 0.12, clearcoat: 0.8 }),
     vcMetal: () => std({ vertexColors: true, metalness: 1, roughness: 0.2 }),
     vcGlass: () =>
       phys({
@@ -291,8 +326,13 @@ export function createMats(palette = {}, opts = {}) {
         depthWrite: false,
         envMapIntensity: 1.5,
       }),
-    vcSoft: () => textured('weave', 0xffffff, { noMap: true, extra: { vertexColors: true } }),
-    vcEmit: () => new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }),
+    vcSoft: () =>
+      textured('weave', 0xffffff, {
+        noMap: true,
+        extra: { vertexColors: true },
+      }),
+    vcEmit: () =>
+      new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }),
     water: () =>
       phys({
         color: P.water ?? 0x5fd0de,
@@ -348,7 +388,12 @@ export function createMats(palette = {}, opts = {}) {
         draw(cx, x, y, w, h);
         cx.restore();
         texture.needsUpdate = true;
-        const rect = [x / size, 1 - (y + h) / size, (x + w) / size, 1 - y / size];
+        const rect = [
+          x / size,
+          1 - (y + h) / size,
+          (x + w) / size,
+          1 - y / size,
+        ];
         rect.px = { x, y, w, h };
         return rect;
       },
@@ -388,8 +433,10 @@ export function createMats(palette = {}, opts = {}) {
       polygonOffsetFactor: -2,
       polygonOffsetUnits: -2,
     });
-  F.atlasGloss = () => phys({ map: atlas.texture, roughness: 0.15, clearcoat: 0.6 });
-  F.screen = () => new THREE.MeshBasicMaterial({ map: screen.texture, toneMapped: false });
+  F.atlasGloss = () =>
+    phys({ map: atlas.texture, roughness: 0.15, clearcoat: 0.6 });
+  F.screen = () =>
+    new THREE.MeshBasicMaterial({ map: screen.texture, toneMapped: false });
 
   function get(key) {
     let m = M.get(key);
@@ -399,7 +446,12 @@ export function createMats(palette = {}, opts = {}) {
       // emit:<group>:<hex>
       const [, group, hex] = key.split(':'),
         c = parseInt(hex, 16);
-      m = std({ color: 0x1a1a1a, emissive: c, emissiveIntensity: 0, roughness: 0.3 });
+      m = std({
+        color: 0x1a1a1a,
+        emissive: c,
+        emissiveIntensity: 0,
+        roughness: 0.3,
+      });
       m.userData.group = group;
       m.userData.baseColor = c;
       if (!emissive.has(group)) emissive.set(group, []);
@@ -441,5 +493,14 @@ export function createMats(palette = {}, opts = {}) {
     if (atlas.used) atlas.texture.dispose();
     if (screen.used) screen.texture.dispose();
   }
-  return { get, emissive, setGroup, atlas, screen, palette: P, dispose, all: M };
+  return {
+    get,
+    emissive,
+    setGroup,
+    atlas,
+    screen,
+    palette: P,
+    dispose,
+    all: M,
+  };
 }

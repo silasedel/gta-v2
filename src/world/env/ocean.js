@@ -10,9 +10,12 @@ import { R4WATER } from './freshMask.js';
 // No planar reflection pass (the old Water.js re-rendered the whole city every frame).
 
 const SHORE_MAX = 140; // metres encoded in the distance field
-const DBG = typeof location !== 'undefined' && /[?&]gdbg=1\b/.test(location.search); // r2-ground: depth debug view
+const DBG =
+  typeof location !== 'undefined' && /[?&]gdbg=1\b/.test(location.search); // r2-ground: depth debug view
 // world_nov19b: pixel-width antialiasing of the shore bands (edge fade, foam lace, wet fringe). ?nov19b=0 = old.
-const NOV19B = !(typeof location !== 'undefined' && /[?&]nov19b=0\b/.test(location.search));
+const NOV19B = !(
+  typeof location !== 'undefined' && /[?&]nov19b=0\b/.test(location.search)
+);
 const AAK = NOV19B ? '1.0' : '0.0';
 
 export function createOcean(game, skyUniforms, normalsTex) {
@@ -47,6 +50,12 @@ export function createOcean(game, skyUniforms, normalsTex) {
       uWader: { value: new THREE.Vector4(0, 0, 0, 0) },
       uDepthSize: { value: new THREE.Vector2(1, 1) },
       uNearFar: { value: new THREE.Vector2(0.25, 8000) },
+      // Nov 22 (coordinator review of Nico's canal end: contour rings, jagged foam, shallow look): a dredged channel the map
+      // does not know (an oriented box: center x, z, axis x, z | half length, half width, on, bed depth). Inside it the
+      // water is as deep as its true bed (scene depth, never the blurred height estimate that saw the bank tops) and has
+      // no shore foam: a seawalled canal, not a beach. Set by nicoHouse/canal.js.
+      uDredgeA: { value: new THREE.Vector4(0, 0, 1, 0) },
+      uDredgeB: { value: new THREE.Vector4(0, 0, 0, 2) },
     },
   ]);
   // share sky uniform objects (by reference) so the ocean always reflects the current sky
@@ -96,7 +105,7 @@ export function createOcean(game, skyUniforms, normalsTex) {
       uniform vec3 lightDir, lightColor, sunDir, moonDir;
       uniform vec3 uZenith, uHorizon, uHorizonSun, uSunGlow, uFogColor;
       uniform float uNight;
-      uniform sampler2D tHgt; uniform vec4 uHRect; uniform float uSea; uniform vec4 uSbRect;
+      uniform sampler2D tHgt; uniform vec4 uHRect; uniform float uSea; uniform vec4 uSbRect; uniform vec4 uDredgeA, uDredgeB;
       uniform sampler2D tSceneDepth; uniform float uSoft; uniform vec4 uWader; uniform vec2 uDepthSize, uNearFar;
       uniform sampler2D tSceneColor; uniform mat4 uProj; uniform float uSSR;
       varying vec3 vWorld;
@@ -174,7 +183,7 @@ export function createOcean(game, skyUniforms, normalsTex) {
         // ---- r2-ground: true water depth near the camera (height cascade of the ground under the water) ----
         float sE = shoreM * mix( 0.75, 1.3, oN( p / 85.0 ) * 0.7 + oN( p / 23.0 + 4.0 ) * 0.3 ); // sand bars / channels break up the estimate
         float r4Land = 0.0; // r4-water: blurred share of ground at / above the waterline (b / g of the cascade), 0 = open water
-        float hK = 0.0, gwO = 0.0, wD = 0.08 + sE * 0.025 + sE * sE * 0.00035, wS = 0.06; // cascade weight, ground-data weight, depth (m; without ground data: the seabed shelf profile over the coarse shore distance), bottom slope
+        float hK = 0.0, gwO = 0.0, wD = 0.08 + 1.35 * ( 1.0 - exp( -sE / 7.0 ) ) + 0.0045 * max( sE - 13.0, 0.0 ) * max( sE - 13.0, 0.0 ), wS = 0.06; // cascade weight, ground-data weight, depth (m; without ground data: the seabed shelf profile over the coarse shore distance), bottom slope
         if ( uHRect.w > 0.5 ) {
           vec2 hu = vec2( ( p.x - uHRect.x ) * uHRect.z, 1.0 - ( p.y - uHRect.y ) * uHRect.z );
           vec2 he = min( hu, 1.0 - hu );
@@ -231,6 +240,14 @@ export function createOcean(game, skyUniforms, normalsTex) {
             softD = softP * max( V.y, 0.03 );
           }
           dE = softD < 1.6 ? mix( softD, dE, mix( smoothstep( 0.35, 1.6, softD ), 1.0, wadeK ) ) : dE;
+        }
+        float kDr = 0.0;
+        if ( uDredgeB.z > 0.5 ) {
+          vec2 dq = p - uDredgeA.xy;
+          float da = dot( dq, uDredgeA.zw ), db = dot( dq, vec2( -uDredgeA.w, uDredgeA.z ) );
+          kDr = ( 1.0 - smoothstep( uDredgeB.x - 1.0, uDredgeB.x + 1.0, abs( da ) ) ) * ( 1.0 - smoothstep( uDredgeB.y - 0.3, uDredgeB.y + 0.3, abs( db ) ) );
+          float dTrue = softD < 50.0 ? softD : uDredgeB.w;
+          dE = mix( dE, max( dE, dTrue ), kDr );
         }
         // r8 (user: "water edges sharp and glitching in and out"): the edge fades over the ray's PATH through the water as
         // well, so where the bank is a step / mesh rim (path short even though the water is suddenly deep) the water still
@@ -290,6 +307,7 @@ export function createOcean(game, skyUniforms, normalsTex) {
         // far field (no depth data): a faint broken foam line at the coarse coast, no broad band
         if ( shoreM < 12.0 && hK < 1.0 ) { float nz = texture2D( tNormal, p / 9.0 + t * 0.02 ).r; fA = max( fA, ( 1.0 - smoothstep( 1.0, 5.0 + nz * 4.0, shoreM ) ) * smoothstep( 0.45, 0.8, nz + 0.2 ) * 0.4 * ( 1.0 - hK ) ); }
         vec3 foamC = ( amb * 1.05 + uSunCol * 0.5 * sunUp * max( L.y, 0.15 ) ) * vec3( 0.95, 0.97, 0.97 );
+        fA *= 1.0 - kDr;
         addC = mix( addC, foamC, fA ); mulC *= 1.0 - fA;
         // past the coarse shore field's edge with no data at all: plain deep water (the multiply pass blocks what is behind)
       #if PASS == 0
@@ -342,9 +360,16 @@ export function createOcean(game, skyUniforms, normalsTex) {
   // ---- soft edge: copy the opaque scene's depth just before the first water pass draws (the transmit pass, order -6) ----
   // Only for the main scene target (it carries a depthTexture); env cubes, probes and tools render without it (uSoft 0).
   // One depth blit per frame (multisampled targets resolve their depth in the blit). ?softshore=0 = old edge.
-  const SOFT = !(typeof location !== 'undefined' && /[?&]softshore=0\b/.test(location.search));
-  const WADER = !(typeof location !== 'undefined' && /[?&]wader=0\b/.test(location.search));
-  const SSR = typeof location !== 'undefined' && /[?&]waterssr=1\b/.test(location.search); // screen-space reflections on the water: OFF by default until its GPU cost is measured on a quiet machine (?waterssr=1 or game.waterSSR)
+  const SOFT = !(
+    typeof location !== 'undefined' && /[?&]softshore=0\b/.test(location.search)
+  );
+  const WADER = !(
+    typeof location !== 'undefined' && /[?&]wader=0\b/.test(location.search)
+  );
+  // game.waterSSRZone: a place that needs the mirror (the Everglades spring runs, world/everglades/springs.js) turns it on
+  // while the camera is there; game.waterSSR === false (the setting) still wins.
+  const SSR =
+    typeof location !== 'undefined' && /[?&]waterssr=1\b/.test(location.search); // screen-space reflections on the water: OFF by default until its GPU cost is measured on a quiet machine (?waterssr=1 or game.waterSSR)
   const dRT = new THREE.WebGLRenderTarget(4, 4, {
     type: THREE.HalfFloatType,
     depthBuffer: true,
@@ -387,7 +412,8 @@ export function createOcean(game, skyUniforms, normalsTex) {
         r.initRenderTarget(dRT);
         gl.bindFramebuffer(gl.FRAMEBUFFER, src);
       }
-      if (softChecks > 0) for (let k = 0; k < 16 && gl.getError() !== gl.NO_ERROR; k++); // clear older, unrelated errors
+      if (softChecks > 0)
+        for (let k = 0; k < 16 && gl.getError() !== gl.NO_ERROR; k++); // clear older, unrelated errors
       gl.bindFramebuffer(gl.READ_FRAMEBUFFER, src);
       gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, props.__webglFramebuffer);
       gl.blitFramebuffer(
@@ -400,7 +426,7 @@ export function createOcean(game, skyUniforms, normalsTex) {
         w,
         h,
         gl.DEPTH_BUFFER_BIT |
-          ((SSR || game.waterSSR === true) &&
+          ((SSR || game.waterSSR === true || game.waterSSRZone === true) &&
           game.waterSSR !== false &&
           rt.texture?.type === THREE.HalfFloatType
             ? gl.COLOR_BUFFER_BIT
@@ -430,14 +456,25 @@ export function createOcean(game, skyUniforms, normalsTex) {
                 gl.DEPTH_ATTACHMENT,
                 gl.FRAMEBUFFER_ATTACHMENT_COMPONENT_TYPE,
               );
-            info = 'src depth ' + a + ' stencil ' + st + ' type ' + ty + ' samples ' + rt.samples;
+            info =
+              'src depth ' +
+              a +
+              ' stencil ' +
+              st +
+              ' type ' +
+              ty +
+              ' samples ' +
+              rt.samples;
             gl.bindFramebuffer(gl.FRAMEBUFFER, src);
           } catch (e2) {
             /* */
           }
           softFail = softStats.fail = true;
           softStats.err = e + ' ' + info;
-          console.warn('[ocean] soft shore off (depth blit failed)', softStats.err);
+          console.warn(
+            '[ocean] soft shore off (depth blit failed)',
+            softStats.err,
+          );
           return;
         }
       }
@@ -447,7 +484,7 @@ export function createOcean(game, skyUniforms, normalsTex) {
       uniforms.tSceneColor.value = dRT.texture;
       uniforms.uProj.value.copy(cam.projectionMatrix);
       uniforms.uSSR.value =
-        (SSR || game.waterSSR === true) &&
+        (SSR || game.waterSSR === true || game.waterSSRZone === true) &&
         game.waterSSR !== false &&
         rt.texture?.type === THREE.HalfFloatType
           ? 1
@@ -515,14 +552,17 @@ export function createOcean(game, skyUniforms, normalsTex) {
       for (let y0 = 0; y0 < H; y0 += STRIP) {
         const h = Math.min(STRIP, H - y0);
         const px = g.getImageData(0, y0, W, h).data;
-        for (let i = 0; i < W * h; i++) land[y0 * W + i] = px[i * 4] > 127 ? 1 : 0;
+        for (let i = 0; i < W * h; i++)
+          land[y0 * W + i] = px[i * 4] > 127 ? 1 : 0;
         yield;
       }
     }
     // ground pass: the synthetic coasts (Keys, Gulf towns) are not all in mapLayers: every cell the water mask calls land counts too
     if (typeof city.isWater === 'function') {
       // r2-perf's fill: one raw lookup per cell, the full water rules only within ~100 m of raw land
-      const OLD = typeof location !== 'undefined' && /[?&]shorefill=0\b/.test(location.search);
+      const OLD =
+        typeof location !== 'undefined' &&
+        /[?&]shorefill=0\b/.test(location.search);
       yield* fillLandFromWater(
         land,
         W,
@@ -534,7 +574,10 @@ export function createOcean(game, skyUniforms, normalsTex) {
         OLD ? null : game.miamiData?.isWaterRaw,
       );
     }
-    if (!(ml && Array.isArray(ml.land) && ml.land.length) && typeof city.isWater !== 'function')
+    if (
+      !(ml && Array.isArray(ml.land) && ml.land.length) &&
+      typeof city.isWater !== 'function'
+    )
       return false;
     if (false) {
     }
@@ -581,13 +624,20 @@ export function createOcean(game, skyUniforms, normalsTex) {
       }
       if (y % 96 === 0) yield;
     }
-    const tex = new THREE.DataTexture(out, W, H, THREE.RedFormat, THREE.UnsignedByteType);
+    const tex = new THREE.DataTexture(
+      out,
+      W,
+      H,
+      THREE.RedFormat,
+      THREE.UnsignedByteType,
+    );
     tex.magFilter = THREE.LinearFilter;
     tex.minFilter = THREE.LinearFilter;
     tex.generateMipmaps = false;
     tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
     tex.needsUpdate = true;
-    if (uniforms.tShore.value && uniforms.tShore.value !== tex) uniforms.tShore.value.dispose(); // rebuilds never leak
+    if (uniforms.tShore.value && uniforms.tShore.value !== tex)
+      uniforms.tShore.value.dispose(); // rebuilds never leak
     uniforms.tShore.value = tex;
     uniforms.uShoreRect.value.set(minX, minZ, 1 / (W * cell), 1 / (H * cell));
     uniforms.uHasShore.value = 1;
@@ -683,7 +733,8 @@ export function createOcean(game, skyUniforms, normalsTex) {
     const m = Array.isArray(o.material) ? o.material[0] : o.material,
       n = (m && m.name) || '';
     if (n === 'terrain-lod') return 1;
-    if (n === 'terrain' || /^ground:/.test(n) || (R4WATER && n === 'land-base')) return 2;
+    if (n === 'terrain' || /^ground:/.test(n) || (R4WATER && n === 'land-base'))
+      return 2;
     /* r4: the map's land polygons (-0.05) are the visible bank in real Miami */ const sand =
       game.city && game.city.materials && game.city.materials.sand;
     return sand && m === sand ? 2 : 0;
@@ -698,7 +749,8 @@ export function createOcean(game, skyUniforms, normalsTex) {
         const lb =
           R4WATER &&
           o.geometry.attributes.aTile &&
-          (Array.isArray(o.material) ? o.material[0] : o.material)?.name === 'land-base';
+          (Array.isArray(o.material) ? o.material[0] : o.material)?.name ===
+            'land-base';
         const p = new THREE.Mesh(o.geometry, lb ? hMatLB : hMat);
         p.matrixAutoUpdate = false;
         p.matrixWorldAutoUpdate = false;
@@ -716,7 +768,9 @@ export function createOcean(game, skyUniforms, normalsTex) {
   // geometry in it) after the tile was disposed: the scan that drops them only runs near water, so inland the tiles piled up
   // (about 0.2-0.5 GB a minute while driving downtown). Worse, a detached tile still has a parent group, so its proxy kept
   // drawing: the disposed geometry was uploaded to the GPU again and never freed. Proxies whose source left the scene go now.
-  const LEAKFIX = !(typeof location !== 'undefined' && /[?&]leakfix=0/.test(location.search));
+  const LEAKFIX = !(
+    typeof location !== 'undefined' && /[?&]leakfix=0/.test(location.search)
+  );
   const inScene = (o) => {
     for (let q = o; q; q = q.parent) if (q === game.scene) return true;
     return false;
@@ -851,7 +905,11 @@ export function createOcean(game, skyUniforms, normalsTex) {
         uniforms.uWindOff.value.x += wnd.dir.x * wnd.speed * g * dt * 0.12;
         uniforms.uWindOff.value.y += wnd.dir.y * wnd.speed * g * dt * 0.12;
         uniforms.uWindChop.value +=
-          (THREE.MathUtils.clamp(0.72 + 0.07 * wnd.speed + 0.12 * wnd.gust, 0.7, 1.7) -
+          (THREE.MathUtils.clamp(
+            0.72 + 0.07 * wnd.speed + 0.12 * wnd.gust,
+            0.7,
+            1.7,
+          ) -
             uniforms.uWindChop.value) *
           Math.min(1, dt * 0.8);
       }
@@ -866,10 +924,17 @@ export function createOcean(game, skyUniforms, normalsTex) {
       if (WADER) {
         const P = game.player,
           v = P?.state?.inVehicle ? P.state.vehicle : null,
-          q = v ? v.mesh?.position || v.group?.position || v.position || P.position : P?.position;
+          q = v
+            ? v.mesh?.position || v.group?.position || v.position || P.position
+            : P?.position;
         const sp = v ? 0 : Math.hypot(P.velocity?.x || 0, P.velocity?.z || 0);
         if (q)
-          uniforms.uWader.value.set(q.x, q.z, v ? 3.2 : 0.75, 0.35 + 0.65 * Math.min(1, sp / 3));
+          uniforms.uWader.value.set(
+            q.x,
+            q.z,
+            v ? 3.2 : 0.75,
+            0.35 + 0.65 * Math.min(1, sp / 3),
+          );
         else uniforms.uWader.value.w = 0;
       }
       try {

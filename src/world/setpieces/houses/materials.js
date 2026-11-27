@@ -12,7 +12,13 @@ export function createHouseKit(THREE, opts = {}) {
   // ---------- lot-hide mask ----------
   const N = 128,
     maskData = new Uint8Array(N * N);
-  const mask = new THREE.DataTexture(maskData, N, N, THREE.RedFormat, THREE.UnsignedByteType);
+  const mask = new THREE.DataTexture(
+    maskData,
+    N,
+    N,
+    THREE.RedFormat,
+    THREE.UnsignedByteType,
+  );
   mask.minFilter = mask.magFilter = THREE.NearestFilter;
   mask.needsUpdate = true;
   const uMask = { value: mask };
@@ -42,7 +48,10 @@ export function createHouseKit(THREE, opts = {}) {
       sh.uniforms.uLotMask = uMask;
       sh.vertexShader = sh.vertexShader
         .replace('#include <common>', '#include <common>\n' + HIDE_PARS)
-        .replace('#include <project_vertex>', HIDE_MAIN + '#include <project_vertex>');
+        .replace(
+          '#include <project_vertex>',
+          HIDE_MAIN + '#include <project_vertex>',
+        );
     };
     m.customProgramCacheKey = function () {
       return (pk ? pk.call(this) : '') + '|lotHide';
@@ -75,7 +84,10 @@ export function createHouseKit(THREE, opts = {}) {
         '#include <common>',
         '#include <common>\nattribute float aWear;\nvarying float vLit;\n',
       )
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLit = aWear;\n');
+      .replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nvLit = aWear;\n',
+      );
     sh.fragmentShader = sh.fragmentShader
       .replace(
         '#include <common>',
@@ -106,7 +118,10 @@ export function createHouseKit(THREE, opts = {}) {
         '#include <common>',
         '#include <common>\nattribute float aWear;\nvarying float vLit;\n',
       )
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLit = aWear;\n');
+      .replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nvLit = aWear;\n',
+      );
     sh.fragmentShader = sh.fragmentShader
       .replace(
         '#include <common>',
@@ -379,18 +394,39 @@ export function createHouseKit(THREE, opts = {}) {
   // stucco: concrete scan with grunge, tinted by vertex color (painted CBS block)
   // r2-art (ART_STYLE.md): stucco / stone are matte (effective roughness ~0.85 over the scan's 0.74 mean) with a calmer normal
   mat.stucco = () =>
-    mat.pbr('concrete_wall_008', { rep: 1.4, grunge: true, gain: 2.25, rough: 1.15, nscale: 0.7 });
+    mat.pbr('concrete_wall_008', {
+      rep: 1.4,
+      grunge: true,
+      gain: 2.25,
+      rough: 1.15,
+      nscale: 0.7,
+    });
   mat.stoneVeneer = () =>
-    mat.pbr('coral_stone_wall', { rep: 1.2, grunge: true, gain: 1.6, rough: 1.15, nscale: 0.85 });
+    mat.pbr('coral_stone_wall', {
+      rep: 1.2,
+      grunge: true,
+      gain: 1.6,
+      rough: 1.15,
+      nscale: 0.85,
+    });
   mat.pavers = () =>
-    mat.pbr('scuffed_cement', { rep: 1.6, grunge: true, tint: '#bcd2ff', gain: 3.4 }); // r2-art: brown scan tinted to neutral concrete (same material as the towns' walks)
+    mat.pbr('scuffed_cement', {
+      rep: 1.6,
+      grunge: true,
+      tint: '#bcd2ff',
+      gain: 3.4,
+    }); // r2-art: brown scan tinted to neutral concrete (same material as the towns' walks)
   // ---------- shop glass with an interior (cheap interior mapping) ----------
   // Each glass quad (uv 0..1 across the pane) opens onto a box room behind it: ray from the eye through the pane, hit the
   // back wall, side walls, floor or ceiling, shade each procedurally. aWear = kind + lit (integer part = room kind,
   // fraction = how lit). Kinds: 0 plain room, 1 shelves with goods, 2 cafe (counter, tables, pendant lamps), 3 boutique
   // racks, 4 office / bank (desks, wood panelling), 5 diner (counter and red stools). Vertex color = the room's wall tint.
   // Day: the room reads at a soft level through glossy glass (sky reflections from the environment); night: warm light.
-  const white1 = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+  const white1 = new THREE.DataTexture(
+    new Uint8Array([255, 255, 255, 255]),
+    1,
+    1,
+  );
   white1.needsUpdate = true;
   const shopGlass = new THREE.MeshStandardMaterial({
     vertexColors: true,
@@ -419,6 +455,25 @@ export function createHouseKit(THREE, opts = {}) {
         `#include <common>
 varying float vRoom; varying vec3 vRoomW; uniform float uNight;
 float rh( vec2 p ) { return fract( sin( dot( p, vec2( 127.1, 311.7 ) ) ) * 43758.5453 ); }
+// polish r4 (Nov 20, user: shop windows full of flat colored boxes): shelves of goods read as product facings. Narrow
+// packages of varied height in muted packaging colors with a label band, a shelf lip with a pale price strip, dark shelf
+// backs in the gaps (shader only: a few hashes per pixel, no new textures).
+vec3 shelfGoods( float x, float y, vec3 wall, float seed ) {
+  float rows = 5.0, row = floor( y * rows ), f = fract( y * rows );
+  float fx = x * 26.0 + rh( vec2( row, seed ) ) * 7.0, pk = floor( fx ), px = fract( fx );
+  vec2 id = vec2( pk, row ) + seed;
+  float r1 = rh( id ), r2 = rh( id + 7.0 ), r3 = rh( id + 13.0 ), grp = rh( vec2( floor( fx / 4.0 ), row ) + seed + 21.0 );
+  vec3 brand = vec3( rh( vec2( grp, 1.0 ) ), rh( vec2( grp, 2.0 ) ), rh( vec2( grp, 3.0 ) ) );
+  vec3 pc = mix( vec3( 0.86, 0.83, 0.77 ), brand * 0.75 + 0.12, 0.35 + 0.45 * r3 ); // same brand runs in groups of ~4 facings
+  float ph = 0.42 + 0.42 * r1;
+  pc = mix( pc, brand.zxy * 0.8 + 0.1, 0.75 * step( ph * 0.35, f - 0.08 ) * step( f - 0.08, ph * 0.55 ) ); // label band
+  bool lip = f < 0.075;
+  bool prod = !lip && f < 0.08 + ph * 0.86 && px > 0.07 + 0.05 * r2 && px < 0.93 && y > 0.07 && y < 0.93 && r2 > 0.07;
+  vec3 c = lip ? ( f > 0.045 ? vec3( 0.88, 0.86, 0.8 ) : vec3( 0.2, 0.19, 0.18 ) ) : ( prod ? pc * ( 0.82 + 0.18 * smoothstep( 0.0, 0.5, px ) ) : wall * 0.45 );
+  if ( y < 0.07 ) c = vec3( 0.18, 0.17, 0.16 ); // kick plate
+  if ( y > 0.93 ) c = wall;
+  return c;
+}
 vec3 roomColor( vec2 uv, vec3 V, vec3 N, vec3 dpx, vec3 dpy, vec2 dux, vec2 duy, vec3 tint, float kind, float seed ) {
   vec3 p1 = cross( N, dpx ), p2 = cross( dpy, N );
   vec3 T = p2 * dux.x + p1 * duy.x, B = p2 * dux.y + p1 * duy.y;
@@ -432,7 +487,7 @@ vec3 roomColor( vec2 uv, vec3 V, vec3 N, vec3 dpx, vec3 dpy, vec2 dux, vec2 duy,
   if ( t == tz ) { // back wall with the room's furniture
     c = wall;
     if ( kind < 0.5 ) { c *= 0.9 + 0.1 * step( 0.5, fract( h.x * 3.0 ) ); }
-    else if ( kind < 1.5 ) { float row = floor( h.y * 4.0 ), f = fract( h.y * 4.0 ); vec2 cell = vec2( floor( h.x * 9.0 ), row ); vec3 g = vec3( rh( cell + seed ), rh( cell + seed + 7.0 ), rh( cell + seed + 13.0 ) ); c = f < 0.08 ? vec3( 0.25, 0.2, 0.16 ) : ( f < 0.7 && h.y < 0.92 && h.y > 0.1 ? mix( g * 0.9 + 0.1, wall, step( 0.75, rh( cell + 3.0 + seed ) ) ) : wall * 0.75 ); }
+    else if ( kind < 1.5 ) { c = shelfGoods( h.x, h.y, wall, seed ); }
     else if ( kind < 2.5 ) { c = h.y < 0.38 ? vec3( 0.36, 0.24, 0.15 ) * ( 0.9 + 0.1 * step( 0.5, fract( h.x * 12.0 ) ) ) : ( h.y < 0.42 ? vec3( 0.75, 0.72, 0.66 ) : wall ); if ( h.y > 0.55 && h.y < 0.8 ) { vec2 cell = vec2( floor( h.x * 6.0 ), 0.0 ); c = mix( c, vec3( rh( cell + seed ), 0.4, 0.3 ), 0.5 * step( 0.3, fract( h.x * 6.0 ) ) * step( fract( h.x * 6.0 ), 0.8 ) ); } }
     else if ( kind < 3.5 ) { float col = fract( h.x * 7.0 ); vec2 cell = vec2( floor( h.x * 7.0 ), floor( h.y * 2.0 ) ); vec3 g = vec3( rh( cell + seed ), rh( cell + seed + 5.0 ), rh( cell + seed + 9.0 ) ); c = ( h.y > 0.3 && h.y < 0.85 && col > 0.15 && col < 0.85 ) ? g * 0.75 + 0.15 : wall; if ( abs( h.y - 0.86 ) < 0.012 ) c = vec3( 0.6 ); }
     else if ( kind < 4.5 ) { c = h.y < 0.45 ? vec3( 0.38, 0.26, 0.17 ) * ( 0.85 + 0.15 * step( 0.5, fract( h.x * 5.0 ) ) ) : wall; if ( h.y > 0.55 && h.y < 0.8 && fract( h.x * 2.0 ) > 0.2 && fract( h.x * 2.0 ) < 0.8 ) c = vec3( 0.55, 0.6, 0.62 ); }
@@ -440,7 +495,7 @@ vec3 roomColor( vec2 uv, vec3 V, vec3 N, vec3 dpx, vec3 dpy, vec2 dux, vec2 duy,
   } else if ( t == ty ) {
     if ( d.y < 0.0 ) { c = floorC * ( 0.85 + 0.15 * step( 0.5, fract( h.x * 4.0 + floor( h.z * 4.0 ) * 0.5 ) ) ); if ( kind > 1.5 && kind < 2.5 ) { vec2 q = fract( vec2( h.x * 2.0, h.z * 2.5 ) ) - 0.5; c = mix( c, vec3( 0.2, 0.14, 0.1 ), step( length( q ), 0.22 ) ); } }
     else { c = ceilC; float lp = step( 0.85, fract( h.x * 2.0 + 0.4 ) ) * step( 0.3, fract( h.z * 1.5 ) ); c = mix( c, vec3( 1.6, 1.5, 1.3 ), lp ); }
-  } else { c = wall * 0.82; if ( kind > 0.5 && kind < 1.5 ) { float f = fract( h.y * 4.0 ); vec2 cell = vec2( floor( h.z * 6.0 ), floor( h.y * 4.0 ) ); c = f < 0.08 ? vec3( 0.25, 0.2, 0.16 ) : mix( vec3( rh( cell + seed + 2.0 ), rh( cell + seed + 4.0 ), rh( cell + seed + 6.0 ) ) * 0.8 + 0.1, c, 0.35 ); } }
+  } else { c = wall * 0.82; if ( kind > 0.5 && kind < 1.5 ) c = mix( shelfGoods( h.z * 0.7, h.y, wall, seed + 3.0 ), c, 0.25 ); }
   return c * mix( 1.0, 0.55, h.z / depth );
 }
 `,
@@ -479,7 +534,12 @@ vec3 roomColor( vec2 uv, vec3 V, vec3 N, vec3 dpx, vec3 dpy, vec2 dux, vec2 duy,
         g.fillRect(x + o + 3, y + 3, bw - 6, bh - 6);
         for (let k = 0; k < 14; k++) {
           g.fillStyle = `rgba(0,0,0,${r() * 0.12})`;
-          g.fillRect(x + o + 3 + r() * (bw - 8), y + 3 + r() * (bh - 8), 2 + r() * 4, 1 + r() * 2);
+          g.fillRect(
+            x + o + 3 + r() * (bw - 8),
+            y + 3 + r() * (bh - 8),
+            2 + r() * 4,
+            1 + r() * 2,
+          );
         }
       }
   });

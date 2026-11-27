@@ -18,6 +18,7 @@ import { staticBatch } from '../../render/staticBatch.js';
 const PLACES = [
   {
     id: 'gator_gus',
+    hint: { x: -1677, z: -879.3, heading: 3.1415, dW: 28 },
     kind: 'tour',
     at: [-1700, -860],
     people: [
@@ -28,6 +29,7 @@ const PLACES = [
   },
   {
     id: 'stilt_south',
+    hint: { x: -2594.8, z: -419.8, heading: 3.1415, dW: 28 },
     kind: 'stilt',
     at: [-2600, -330],
     people: [
@@ -37,6 +39,7 @@ const PLACES = [
   },
   {
     id: 'tarp_north',
+    hint: { x: -2463.4, z: -1470, heading: 3.1415, dW: 32 },
     kind: 'tarp',
     at: [-2550, -1420],
     people: [
@@ -46,6 +49,7 @@ const PLACES = [
   },
   {
     id: 'stilt_west',
+    hint: { x: -2865, z: -967.2, heading: 1.1781, dW: 12 },
     kind: 'stilt',
     at: [-2950, -820],
     people: [
@@ -53,7 +57,13 @@ const PLACES = [
       ['p80', 'talk_g', 'yard'],
     ],
   },
-  { id: 'island', kind: 'island', at: [-2400, -950], people: [['p159', 'idle_old', 'bank']] },
+  {
+    id: 'island',
+    kind: 'island',
+    at: [-2400, -950],
+    hint: { x: -2420, z: -984.6, heading: 0, dW: 8 },
+    people: [['p159', 'idle_old', 'bank']],
+  },
 ];
 const BUILD_R = 650,
   DROP_R = 950,
@@ -70,6 +80,22 @@ export function createCamps(game, G) {
     found = false;
   const stats = { sites: 0, built: 0, people: 0, boats: 0, find: [] };
   // ------------------------------------------------------------ site finder (generator, a few ms per frame)
+  // nov20: the site found on the current map is kept in PLACES[].hint (x, z, heading, dW), so every place is known at
+  // startup: the hint is accepted when its bank still checks out (land at the yard, water straight out past dW),
+  // otherwise the full search runs (it took ~2 min of 3 ms slices, and the tour and the tower waited for it)
+  function hinted(P) {
+    const h = P.hint;
+    if (!h) return null;
+    const fx = Math.sin(h.heading),
+      fz = Math.cos(h.heading);
+    if (
+      G.isWater(h.x, h.z) ||
+      !G.isWater(h.x + fx * (h.dW + 6), h.z + fz * (h.dW + 6))
+    )
+      return null;
+    if (!G.isWater(h.x + fx * (h.dW + 14), h.z + fz * (h.dW + 14))) return null;
+    return { ...h, rd: 40, score: 0, y: G.ground(h.x, h.z) };
+  }
   function* findAll() {
     let t0 = performance.now();
     const tick = function* () {
@@ -80,8 +106,8 @@ export function createCamps(game, G) {
     };
     for (const P of PLACES) {
       const needRoad = P.kind !== 'island';
-      let best = null;
-      for (let r = 0; r <= (needRoad ? 260 : 600); r += 10) {
+      let best = hinted(P);
+      for (let r = 0; !best && r <= (needRoad ? 260 : 600); r += 10) {
         for (let a = 0; a < Math.max(1, Math.round(r / 10) * 6); a++) {
           const an = (a / Math.max(1, Math.round(r / 10) * 6)) * 6.283,
             x = P.at[0] + Math.cos(an) * r,
@@ -107,8 +133,14 @@ export function createCamps(game, G) {
                   d < dW &&
                   G.isWater(x + fx * (d + 8), z + fz * (d + 8)) &&
                   G.isWater(x + fx * (d + 14), z + fz * (d + 14)) &&
-                  G.isWater(x + fx * (d + 6) + fz * 6, z + fz * (d + 6) - fx * 6) &&
-                  G.isWater(x + fx * (d + 6) - fz * 6, z + fz * (d + 6) + fx * 6)
+                  G.isWater(
+                    x + fx * (d + 6) + fz * 6,
+                    z + fz * (d + 6) - fx * 6,
+                  ) &&
+                  G.isWater(
+                    x + fx * (d + 6) - fz * 6,
+                    z + fz * (d + 6) + fx * 6,
+                  )
                 ) {
                   dW = d;
                   dir = h;
@@ -155,8 +187,11 @@ export function createCamps(game, G) {
           }
           if (!ok || hi - lo > 1.1) continue;
           const score =
-            Math.abs(dW - 16) * 1.2 + (needRoad ? Math.abs(rd - 40) * 0.25 : 0) + r * 0.03;
-          if (!best || score < best.score) best = { x, z, heading: dir, dW, rd, score, y: gy };
+            Math.abs(dW - 16) * 1.2 +
+            (needRoad ? Math.abs(rd - 40) * 0.25 : 0) +
+            r * 0.03;
+          if (!best || score < best.score)
+            best = { x, z, heading: dir, dW, rd, score, y: gy };
         }
         if (best && r > 80) break;
       }
@@ -174,7 +209,10 @@ export function createCamps(game, G) {
         }
       }
       stats.find.push(
-        P.id + (best ? ` ok ${best.x.toFixed(0)},${best.z.toFixed(0)} dW ${best.dW}` : ' none'),
+        P.id +
+          (best
+            ? ` ok ${best.x.toFixed(0)},${best.z.toFixed(0)} dW ${best.dW}`
+            : ' none'),
       );
     }
     stats.sites = sites.length;
@@ -210,7 +248,10 @@ export function createCamps(game, G) {
         L = Math.hypot(dx, dz) || 1,
         nx = -dz / L,
         nz = dx / L;
-      if (i) v += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]) * vScale;
+      if (i)
+        v +=
+          Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]) *
+          vScale;
       for (const s of [-1, 1]) {
         const x = pts[i][0] + (nx * s * width) / 2,
           z = pts[i][1] + (nz * s * width) / 2;
@@ -240,7 +281,11 @@ export function createCamps(game, G) {
       const a = s.heading + k * 1.05;
       const pts = [];
       for (let d = -r; d <= r; d += 3) {
-        const [x, z] = W(s, Math.cos(a - s.heading) * d, -6 + Math.sin(a - s.heading) * d);
+        const [x, z] = W(
+          s,
+          Math.cos(a - s.heading) * d,
+          -6 + Math.sin(a - s.heading) * d,
+        );
         pts.push([x, z]);
       }
       out.push(ribbon(pts, r * 0.9, 1 / 10));
@@ -252,12 +297,18 @@ export function createCamps(game, G) {
     const k = lines.join('|');
     let m = signMats.get(k);
     if (!m) {
-      m = new THREE.MeshStandardMaterial({ map: signTexture(lines, opts), roughness: 0.85 });
+      m = new THREE.MeshStandardMaterial({
+        map: signTexture(lines, opts),
+        roughness: 0.85,
+      });
       signMats.set(k, m);
     }
     return m;
   }
-  const postMat = new THREE.MeshStandardMaterial({ color: 0x5d5246, roughness: 0.95 });
+  const postMat = new THREE.MeshStandardMaterial({
+    color: 0x5d5246,
+    roughness: 0.95,
+  });
   const skirtTex = snagTexture();
   skirtTex.repeat.set(3, 0.35);
   const skirtMat = new THREE.MeshStandardMaterial({
@@ -280,7 +331,10 @@ export function createCamps(game, G) {
     b.castShadow = true;
     g.add(b);
     for (const sx of [-w / 2 + 0.12, w / 2 - 0.12]) {
-      const p = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.3 + h, 0.12), postMat);
+      const p = new THREE.Mesh(
+        new THREE.BoxGeometry(0.12, 2.3 + h, 0.12),
+        postMat,
+      );
       p.position.set(sx, (2.3 + h) / 2 - 0.2, -0.06);
       p.castShadow = true;
       g.add(p);
@@ -302,9 +356,19 @@ export function createCamps(game, G) {
       kind = s.kind;
     // --- layout per kind (local: +z toward the water, the bank at z = dW)
     if (kind === 'stilt' || kind === 'island') {
-      put('buildings/stilt_shack.glb', -6, dW - 3.5, { s: 11, yaw: Math.PI, col: [4.1, 3.6, 5.2] });
-      put('docks/mossy_pier.glb', 4, dW + 3.2, { deck: SEA + 0.55, col: 'deck' });
-      put('everglades/airboat_classic.glb', 7.4, dW + 5, { water: -0.12, yaw: Math.PI / 2 });
+      put('buildings/stilt_shack.glb', -6, dW - 3.5, {
+        s: 11,
+        yaw: Math.PI,
+        col: [4.1, 3.6, 5.2],
+      });
+      put('docks/mossy_pier.glb', 4, dW + 3.2, {
+        deck: SEA + 0.55,
+        col: 'deck',
+      });
+      put('everglades/airboat_classic.glb', 7.4, dW + 5, {
+        water: -0.12,
+        yaw: Math.PI / 2,
+      });
       put('keys/coolers.glb', 3.6, dW + 1, { y: SEA + 0.55, yaw: 0.3 });
       put('keys/fishing_gear.glb', 4.4, dW + 6, { y: SEA + 0.55, yaw: 1.4 });
       put('everglades/gas_can.glb', 2.2, dW - 2.5, { yaw: 0.6 });
@@ -314,11 +378,23 @@ export function createCamps(game, G) {
       put('everglades/drum_rust.glb', 10.5, dW - 9, { yaw: 0.4 });
       put('everglades/drum_blue.glb', 11.2, dW - 9.6, { yaw: 1.9 });
       put('everglades/drum_rust.glb', 10.2, dW - 10.4, { yaw: 2.7, tip: true });
-      put('everglades/mossy_stone.glb', -9, dW + 0.6, { yaw: 1.1, s: 0.7, y0: -0.25 });
-      put('everglades/mossy_stone.glb', 9.5, dW + 0.2, { yaw: 2.4, s: 0.55, y0: -0.25 });
-      if (kind === 'stilt') put('everglades/junk_car.glb', -15, dW - 21, { yaw: 0.6, y0: -0.08 });
+      put('everglades/mossy_stone.glb', -9, dW + 0.6, {
+        yaw: 1.1,
+        s: 0.7,
+        y0: -0.25,
+      });
+      put('everglades/mossy_stone.glb', 9.5, dW + 0.2, {
+        yaw: 2.4,
+        s: 0.55,
+        y0: -0.25,
+      });
+      if (kind === 'stilt')
+        put('everglades/junk_car.glb', -15, dW - 21, { yaw: 0.6, y0: -0.08 });
       if (kind === 'stilt') {
-        put('everglades/fuel_tank.glb', 9, dW - 13, { yaw: 1.3, col: [1.6, 0.7, 0.55] });
+        put('everglades/fuel_tank.glb', 9, dW - 13, {
+          yaw: 1.3,
+          col: [1.6, 0.7, 0.55],
+        });
         put('everglades/clothesline.glb', -14, dW - 14, { yaw: 0.2 });
         put('keys/rowboat.glb', -1, dW - 4.5, { yaw: 1.2, flip: true });
         put('keys/crate.glb', 6, dW - 12, { yaw: 0.4 });
@@ -327,51 +403,83 @@ export function createCamps(game, G) {
         put('keys/lawn_chair.glb', -2.5, dW - 9, { yaw: 2.6 });
         put('keys/lawn_chair.glb', -4, dW - 10, { yaw: 2.9 });
         for (const lx of [-11, -7.6, -4.2])
-          put('keys/fence_rustic.glb', lx, dW - 25, { yaw: Math.PI / 2 + lx * 0.01, s: 0.2 });
+          put('keys/fence_rustic.glb', lx, dW - 25, {
+            yaw: Math.PI / 2 + lx * 0.01,
+            s: 0.2,
+          });
       }
     } else if (kind === 'tarp') {
-      put('buildings/tarp_shack.glb', -5, dW - 10, { yaw: Math.PI + 0.25, col: [3.2, 1.3, 2.6] });
+      put('buildings/tarp_shack.glb', -5, dW - 10, {
+        yaw: Math.PI + 0.25,
+        col: [3.2, 1.3, 2.6],
+      });
       put('keys/rowboat.glb', 0, dW - 2.5, { yaw: 1.5, flip: true });
       put('everglades/rv_trailer.glb', 10, dW - 11, {
         yaw: Math.PI / 2 + 0.25,
         skirt: [3.3, 1.55, 0.62],
         col: [3.6, 1.6, 1.7],
       });
-      put('everglades/flatbed.glb', -13, dW - 15, { yaw: 0.35, sv: [1.6, 1, 0.75] });
+      put('everglades/flatbed.glb', -13, dW - 15, {
+        yaw: 0.35,
+        sv: [1.6, 1, 0.75],
+      });
       put('keys/skiff.glb', -13, dW - 15, { yaw: 0.35, y0: 0.66 });
       put('everglades/junk_car.glb', 15, dW - 23, { yaw: 2.2, y0: -0.08 });
       put('everglades/drum_rust.glb', 4.2, dW - 13, { yaw: 0.2 });
       put('everglades/drum_rust.glb', 4.9, dW - 13.5, { yaw: 1.2 });
       put('everglades/drum_blue.glb', 4.4, dW - 14.2, { yaw: 2.2 });
-      put('everglades/fuel_tank.glb', -13, dW - 4, { yaw: 0.2, col: [1.6, 0.7, 0.55] });
+      put('everglades/fuel_tank.glb', -13, dW - 4, {
+        yaw: 0.2,
+        col: [1.6, 0.7, 0.55],
+      });
       put('keys/galv_can.glb', 1.5, dW - 11, {});
       put('keys/galv_can.glb', 2.2, dW - 10.2, {});
       put('everglades/gas_can.glb', 2.8, dW - 9.4, { yaw: 1 });
       put('keys/coolers.glb', -1, dW - 7, { yaw: 1.9 });
       put('keys/lawn_chair.glb', 1, dW - 6, { yaw: 3.4 });
       for (const lx of [-14, -10.6, 8, 11.4])
-        put('keys/fence_rustic.glb', lx, dW - 22, { yaw: Math.PI / 2 - lx * 0.006, s: 0.2 });
+        put('keys/fence_rustic.glb', lx, dW - 22, {
+          yaw: Math.PI / 2 - lx * 0.006,
+          s: 0.2,
+        });
       put('everglades/clothesline.glb', 10, dW - 6, { yaw: 1.8 });
-      put('docks/mossy_pier.glb', 6, dW + 3.2, { deck: SEA + 0.5, col: 'deck', yaw: 0.15 });
+      put('docks/mossy_pier.glb', 6, dW + 3.2, {
+        deck: SEA + 0.5,
+        col: 'deck',
+        yaw: 0.15,
+      });
     } else if (kind === 'tour') {
       put('docks/boathouse.glb', -8, dW + 5, {
         deck: SEA + 0.6,
         col: [6.4, 0.15, 6.9],
         yaw: Math.PI / 2,
       });
-      put('docks/mossy_pier.glb', 4, dW + 3.2, { deck: SEA + 0.55, col: 'deck' });
-      put('docks/mossy_pier.glb', 4, dW + 12.3, { deck: SEA + 0.55, col: 'deck' });
+      put('docks/mossy_pier.glb', 4, dW + 3.2, {
+        deck: SEA + 0.55,
+        col: 'deck',
+      });
+      put('docks/mossy_pier.glb', 4, dW + 12.3, {
+        deck: SEA + 0.55,
+        col: 'deck',
+      });
       put('keys/coolers.glb', 3.4, dW + 1.5, { y: SEA + 0.55, yaw: 0.1 });
       put('everglades/gas_can.glb', 4.8, dW + 14, { y: SEA + 0.55 });
       put('everglades/gas_can.glb', 5.1, dW + 14.4, { y: SEA + 0.55, yaw: 1 });
-      put('everglades/fuel_tank.glb', 12, dW - 6, { yaw: 1.5, col: [1.6, 0.7, 0.55] });
+      put('everglades/fuel_tank.glb', 12, dW - 6, {
+        yaw: 1.5,
+        col: [1.6, 0.7, 0.55],
+      });
       put('everglades/airboat_classic.glb', -1.8, dW + 15, {
         water: -0.12,
         yaw: -Math.PI / 2 + 0.1,
       });
       put('everglades/drum_blue.glb', 13.5, dW - 4.6, { yaw: 0.5 });
       put('everglades/drum_rust.glb', 14.1, dW - 5.3, { yaw: 1.5 });
-      put('everglades/mossy_stone.glb', -1, dW - 0.4, { yaw: 0.4, s: 0.6, y0: -0.25 });
+      put('everglades/mossy_stone.glb', -1, dW - 0.4, {
+        yaw: 0.4,
+        s: 0.6,
+        y0: -0.25,
+      });
       put('keys/lawn_chair.glb', 2.5, dW - 3, { yaw: 2.8 });
       put('keys/lawn_chair.glb', 1.2, dW - 3.4, { yaw: 3.3 });
     }
@@ -394,7 +502,9 @@ export function createCamps(game, G) {
           ]);
         }
         // stop at the road's edge
-        const keep = pts.filter((p) => G.roadDist(p[0], p[1], 30) > -0.5 || p === pts[0]);
+        const keep = pts.filter(
+          (p) => G.roadDist(p[0], p[1], 30) > -0.5 || p === pts[0],
+        );
         if (keep.length > 1) grp.add(ribbon(keep, 3.4));
         s.roadPt = [ne.point.x, ne.point.z];
         s.roadDir = ne.dir ? [ne.dir.x, ne.dir.z] : [1, 0];
@@ -413,7 +523,11 @@ export function createCamps(game, G) {
       const b =
         kind === 'tour'
           ? signBoard(
-              ['GATOR GUS', 'AIRBOAT RIDES', `$${TOUR_FEE}  ·  SEE REAL GATORS`],
+              [
+                'GATOR GUS',
+                'AIRBOAT RIDES',
+                `$${TOUR_FEE}  ·  SEE REAL GATORS`,
+              ],
               { bg: '#e2d6b4', edge: '#2f5d3a' },
               3.2,
               1.6,
@@ -472,7 +586,10 @@ export function createCamps(game, G) {
             [hx, 0, hz * 2, Math.PI / 2],
             [-hx, 0, hz * 2, Math.PI / 2],
           ]) {
-            const b = new THREE.Mesh(new THREE.BoxGeometry(w, hh, 0.04), skirtMat);
+            const b = new THREE.Mesh(
+              new THREE.BoxGeometry(w, hh, 0.04),
+              skirtMat,
+            );
             const c = Math.cos(yaw),
               sn = Math.sin(yaw);
             b.position.set(
@@ -489,7 +606,10 @@ export function createCamps(game, G) {
         // colliders: a deck slab for piers / boathouse decks, a box for buildings and big props
         if (it.col && game.world && game.RAPIER) {
           const R = game.RAPIER,
-            q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+            q = new THREE.Quaternion().setFromAxisAngle(
+              new THREE.Vector3(0, 1, 0),
+              yaw,
+            );
           let hx, hy, hz, cy;
           if (it.col === 'deck') {
             hx = 1.42;
@@ -506,7 +626,10 @@ export function createCamps(game, G) {
                 .setTranslation(x, cy, z)
                 .setRotation({ x: q.x, y: q.y, z: q.z, w: q.w }),
             );
-            game.world.createCollider(R.ColliderDesc.cuboid(hx, hy, hz).setFriction(0.8), body);
+            game.world.createCollider(
+              R.ColliderDesc.cuboid(hx, hy, hz).setFriction(0.8),
+              body,
+            );
             s.colliders.push(body);
           } catch (e) {
             /* visual only */
@@ -527,7 +650,11 @@ export function createCamps(game, G) {
     // porch / dock light
     try {
       const [lx, lz] =
-        kind === 'tarp' ? W(s, -3, dW - 7) : kind === 'tour' ? W(s, 2, dW + 1) : W(s, -3, dW - 1);
+        kind === 'tarp'
+          ? W(s, -3, dW - 7)
+          : kind === 'tour'
+            ? W(s, 2, dW + 1)
+            : W(s, -3, dW - 1);
       const gy = G.ground(lx, lz);
       s.lamps = game.env?.lamps?.add?.(lx, gy + 2.8, lz, {
         color: 0xffbb66,
@@ -615,7 +742,13 @@ export function createCamps(game, G) {
               : Math.PI * 0.85 + i);
       let h = null;
       try {
-        h = game.npc.spawnPosed({ person: id, pos: { x, y, z }, rot: yaw, pose, place: 'fishing' });
+        h = game.npc.spawnPosed({
+          person: id,
+          pos: { x, y, z },
+          rot: yaw,
+          pose,
+          place: 'fishing',
+        });
       } catch (e) {
         h = null;
       }
@@ -681,7 +814,11 @@ export function createCamps(game, G) {
       const [x, z] = W(s, lx, lz);
       if (!G.isWater(x, z)) continue;
       try {
-        const b = B.spawn('airboat', { x, z }, s.heading + (s.kind === 'tour' ? 0.04 : 2.6));
+        const b = B.spawn(
+          'airboat',
+          { x, z },
+          s.heading + (s.kind === 'tour' ? 0.04 : 2.6),
+        );
         if (b) {
           s.boats.push(b);
           if (s.kind === 'tour') tourBoats.add(b);
@@ -719,7 +856,10 @@ export function createCamps(game, G) {
         category: 'leisure',
       });
       if (r && r.ok === false) {
-        game.hud?.notify?.(`Airboat rental is $${TOUR_FEE}. You can't pay.`, 2600);
+        game.hud?.notify?.(
+          `Airboat rental is $${TOUR_FEE}. You can't pay.`,
+          2600,
+        );
         return true;
       } // (still lets you take it: stealing is the player's call)
       v.gl7Paid = true;
@@ -751,7 +891,7 @@ export function createCamps(game, G) {
       return;
     }
     if (!found) {
-      if (active) finder = findAll();
+      finder = findAll(); // at startup: hinted places resolve at once, the tour and the tower need Gator Gus early
       return;
     }
     if ((tick -= dt) > 0) return;

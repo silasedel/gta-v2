@@ -1,0 +1,120 @@
+{
+ "group": "story",
+ "from": "src/story/missions/lib/intro2Breakout.js (LINES; written by hand: extract.mjs does not resolve that table)",
+ "lines": [
+  {
+   "id": "breakout_133onjw",
+   "mission": "intro2.prisonWalk",
+   "who": "Officer Pratt",
+   "t": "Hey! Back on the line, Four-one-one-two-seven!"
+  },
+  {
+   "id": "breakout_wx2so8h",
+   "mission": "intro2.prisonWalk",
+   "who": "Officer Pratt",
+   "t": "Stop! Stop right there!"
+  },
+  {
+   "id": "breakout_b1a7pie",
+   "mission": "intro2.prisonWalk",
+   "who": "Officer Pratt",
+   "t": "Hey! Where do you think you’re going?"
+  },
+  {
+   "id": "breakout_lt5ulju",
+   "mission": "intro2.prisonWalk",
+   "who": "Officer Pratt",
+   "t": "Hey! Get off that door!"
+  },
+  {
+   "id": "breakout_q8q2dlb",
+   "mission": "intro2.prisonWalk",
+   "who": "Officer Pratt",
+   "t": "Don’t make me run, Mari!"
+  },
+  {
+   "id": "breakout_y58wc01",
+   "mission": "intro2.prisonWalk",
+   "who": "Officer Pratt",
+   "t": "Runner on C-block! I need hands down here!"
+  },
+  {
+   "id": "breakout_2taoqnp",
+   "mission": "intro2.prisonWalk",
+   "who": "Officer Pratt",
+   "t": "Down! Stay down!"
+  },
+  {
+   "id": "breakout_wv34dhy",
+   "mission": "intro2.prisonWalk",
+   "who": "Officer Pratt",
+   "t": "Don’t move!"
+  },
+  {
+   "id": "breakout_dbwfkl0",
+   "mission": "intro2.prisonWalk",
+   "who": "Officer Pratt",
+   "t": "Get her up. She’s going to see the counselor anyway."
+  },
+  {
+   "id": "breakout_jvnyhrf",
+   "mission": "intro2.prisonWalk",
+   "who": "Officer",
+   "t": "Stop right there!"
+  },
+  {
+   "id": "breakout_d1wzqwj",
+   "mission": "intro2.prisonWalk",
+   "who": "Officer",
+   "t": "Get down! On the ground!"
+  },
+  {
+   "id": "breakout_o212wr9",
+   "mission": "intro2.prisonWalk",
+   "who": "Officer",
+   "t": "Down! Stay down!"
+  },
+  {
+   "id": "breakout_rtkx4cl",
+   "mission": "intro2.prisonWalk",
+   "who": "Officer",
+   "t": "Don’t move!"
+  },
+  {
+   "id": "breakout_l64hezu",
+   "mission": "intro2.prisonWalk",
+   "who": "Mari",
+   "t": "Okay! Okay! I’m down!"
+  },
+  {
+   "id": "breakout_os1opx1",
+   "mission": "intro2.prisonWalk",
+   "who": "Mari",
+   "t": "Locked."
+  },
+  {
+   "id": "breakout_gxw6c5o",
+   "mission": "intro2.prisonWalk",
+   "who": "Mari",
+   "t": "Come on, come on…"
+  },
+  {
+   "id": "breakout_kfpjuw6",
+   "mission": "intro2.prisonWalk",
+   "who": "Mari",
+   "t": "Nothing."
+  },
+  {
+   "id": "breakout_n46hcrg",
+   "mission": "intro2.prisonWalk",
+   "who": "Mari",
+   "t": "Gate’s locked. Of course it is."
+  },
+  {
+   "id": "breakout_vs3g6dk",
+   "mission": "intro2.prisonWalk",
+   "who": "Tina",
+   "t": "Go, Mari! Run!"
+  }
+ ]
+}

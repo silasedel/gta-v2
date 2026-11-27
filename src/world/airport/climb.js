@@ -12,7 +12,14 @@ export function createClimb(game, fences) {
   const P = game.player;
   const S = { move: null, char: null, bones: null, stats: { climbs: 0 } };
   function probe() {
-    if (!P || P.state.inVehicle || P.script || P.swimming || P.ragdoll || !P.state.grounded)
+    if (
+      !P ||
+      P.state.inVehicle ||
+      P.script ||
+      P.swimming ||
+      P.ragdoll ||
+      !P.state.grounded
+    )
       return null;
     const p = P.position,
       hx = Math.sin(P.heading),
@@ -45,7 +52,11 @@ export function createClimb(game, fences) {
     return null;
   }
   function start(c) {
-    S.move = { c, t: 0, dur: 2.55 + Math.max(0, c.top - c.start.y - 2.2) * 0.9 }; // taller fences take longer
+    S.move = {
+      c,
+      t: 0,
+      dur: 2.55 + Math.max(0, c.top - c.start.y - 2.2) * 0.9,
+    }; // taller fences take longer
     try {
       P.collider?.setEnabled(false);
     } catch (e) {
@@ -109,7 +120,8 @@ export function createClimb(game, fences) {
       z = wallZ + c.oz * (0.76 + 0.35 * e);
       y = c.top - 1.35 + (c.land.y - (c.top - 1.35)) * (e * e);
     }
-    m.phase = k < 0.16 ? 'grab' : k < 0.62 ? 'climb' : k < 0.8 ? 'over' : 'drop';
+    m.phase =
+      k < 0.16 ? 'grab' : k < 0.62 ? 'climb' : k < 0.8 ? 'over' : 'drop';
     m.k = k;
     try {
       game.movePlayerTo(x, y, z);

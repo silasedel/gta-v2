@@ -101,7 +101,8 @@ export function makeSyntheticCity() {
         v = -2300 + j * sp,
         x = u * ca - v * sa,
         z = u * sa + v * ca;
-      grid[i][j] = x > -3450 && x < 280 && z > -2450 && z < 2450 ? nid(x, z) : -1;
+      grid[i][j] =
+        x > -3450 && x < 280 && z > -2450 && z < 2450 ? nid(x, z) : -1;
     }
   }
   for (let i = 0; i < NI; i++)
@@ -171,7 +172,10 @@ export function makeSyntheticCity() {
         ])
           pts.push([cx + px * ca - pz * sa, cz + px * sa + pz * ca]);
         const poly = pts;
-        poly.h = Math.random() < 0.15 ? 60 + Math.random() * 120 : 8 + Math.random() * 20;
+        poly.h =
+          Math.random() < 0.15
+            ? 60 + Math.random() * 120
+            : 8 + Math.random() * 20;
         buildingPolys.push(poly);
       }
     }
@@ -234,7 +238,14 @@ export function makeSyntheticCity() {
   return {
     bounds: B,
     seaLevel: -0.12,
-    mapLayers: { land, water, beach, park, buildingPolys, roadEdges: edges.map((e) => e.pts) },
+    mapLayers: {
+      land,
+      water,
+      beach,
+      park,
+      buildingPolys,
+      roadEdges: edges.map((e) => e.pts),
+    },
     roadGraph,
     districtAt,
     streetNameAt(x, z) {

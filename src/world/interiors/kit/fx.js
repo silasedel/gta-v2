@@ -148,7 +148,8 @@ export function hazeCone(ctx, x, yTop, z, o = {}) {
     geo.rotateX(Math.PI);
     G.add(mat, geo, new THREE.Matrix4().makeTranslation(x, yTop + len / 2, z));
   } // o.up: source at yTop, opening upward
-  else G.add(mat, geo, new THREE.Matrix4().makeTranslation(x, yTop - len / 2, z));
+  else
+    G.add(mat, geo, new THREE.Matrix4().makeTranslation(x, yTop - len / 2, z));
   geo.dispose();
   return mat;
 }

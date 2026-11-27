@@ -5,10 +5,17 @@ import path from 'node:path';
 // --build bYYYYMMDD-hhmmss: route on a staged (unpublished) build instead of the live world.json
 const bi = process.argv.indexOf('--build');
 if (bi > 0) {
-  const man = path.resolve('public/assets/miami', process.argv[bi + 1], 'manifest.json');
+  const man = path.resolve(
+    'public/assets/miami',
+    process.argv[bi + 1],
+    'manifest.json',
+  );
   const rf = fs.readFileSync;
   fs.readFileSync = function (f, ...r) {
-    if (typeof f === 'string' && f.endsWith(path.join('assets', 'miami', 'world.json')))
+    if (
+      typeof f === 'string' &&
+      f.endsWith(path.join('assets', 'miami', 'world.json'))
+    )
       return rf.call(fs, man, ...r);
     return rf.call(fs, f, ...r);
   };
@@ -43,14 +50,26 @@ const pairs = [
     P(25.891, -80.17),
     P(25.888, -80.133),
   ],
-  ['Brickell -> South Beach (MacArthur)', { x: -2932, z: 1753 }, { x: 2772, z: -555 }],
-  ['South Beach -> Brickell (MacArthur)', { x: 2772, z: -555 }, { x: -2932, z: 1753 }],
+  [
+    'Brickell -> South Beach (MacArthur)',
+    { x: -2932, z: 1753 },
+    { x: 2772, z: -555 },
+  ],
+  [
+    'South Beach -> Brickell (MacArthur)',
+    { x: 2772, z: -555 },
+    { x: -2932, z: 1753 },
+  ],
   [
     'Edgewater -> Belle Isle / Miami Beach (Venetian)',
     { x: -2277, z: -1300 },
     { x: 2200, z: -1300 },
   ],
-  ['Brickell -> Key Biscayne (Rickenbacker)', P(25.762, -80.195), P(25.695, -80.162)],
+  [
+    'Brickell -> Key Biscayne (Rickenbacker)',
+    P(25.762, -80.195),
+    P(25.695, -80.162),
+  ],
 ];
 const out = [];
 for (const [name, a, b] of pairs) {
@@ -88,5 +107,9 @@ const i = process.argv.indexOf('--out');
 if (i > 0)
   fs.writeFileSync(
     process.argv[i + 1],
-    JSON.stringify({ build: data.build, at: new Date().toISOString(), routes: out }, null, 1),
+    JSON.stringify(
+      { build: data.build, at: new Date().toISOString(), routes: out },
+      null,
+      1,
+    ),
   );

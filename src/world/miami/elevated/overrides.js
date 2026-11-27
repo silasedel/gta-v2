@@ -405,7 +405,8 @@ const smoothstep = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 function chainArc(x, z) {
   const n = x.length,
     s = new Float64Array(n);
-  for (let i = 1; i < n; i++) s[i] = s[i - 1] + Math.hypot(x[i] - x[i - 1], z[i] - z[i - 1]);
+  for (let i = 1; i < n; i++)
+    s[i] = s[i - 1] + Math.hypot(x[i] - x[i - 1], z[i] - z[i - 1]);
   return s;
 }
 // nearest-segment projection of (px,pz) on a polyline: { s, d (signed, + = right of travel), i, u }
@@ -423,7 +424,13 @@ function project(x, z, s, px, pz) {
       d2 = (px - qx) ** 2 + (pz - qz) ** 2;
     if (!best || d2 < best.d2) {
       const L = Math.sqrt(L2);
-      best = { d2, i, u, s: s[i] + L * u, d: (((px - qx) * -dz + (pz - qz) * dx) / L) * -1 };
+      best = {
+        d2,
+        i,
+        u,
+        s: s[i] + L * u,
+        d: (((px - qx) * -dz + (pz - qz) * dx) / L) * -1,
+      };
     }
   }
   // right normal of travel (tx, tz) is (-tz, tx): d = (p - q) . (-tz, tx)
@@ -477,7 +484,8 @@ export function resolveOverrides(chains, list = OVERRIDES) {
     if (ov.near) {
       const [nx, nz, R] = ov.near;
       let ok = false;
-      for (let i = 0; i < c.n && !ok; i++) if (Math.hypot(c.x[i] - nx, c.z[i] - nz) < R) ok = true;
+      for (let i = 0; i < c.n && !ok; i++)
+        if (Math.hypot(c.x[i] - nx, c.z[i] - nz) < R) ok = true;
       if (!ok) continue;
     }
     if (ov.reroute) {
@@ -553,7 +561,11 @@ export function applyPlans(chains) {
           const w = smoothstep(rel / R.blend);
           D = (1 - w) * dOrig(sp) + w * adj;
         } else if (rel <= R.blend + R.hold) D = adj;
-        else D = adj + (R.endOffset - adj) * smoothstep((rel - R.blend - R.hold) / R.merge);
+        else
+          D =
+            adj +
+            (R.endOffset - adj) *
+              smoothstep((rel - R.blend - R.hold) / R.merge);
         const f = pointAt(p.x, p.z, ps, sp);
         nx.push(f.x + f.nx * D);
         nz.push(f.z + f.nz * D);
@@ -612,7 +624,10 @@ export function applyTargets(chains) {
           if (s[i] <= ctl[k][0] || k === ctl.length - 1) {
             const p0 = ctl[k - 1],
               p1 = ctl[k],
-              t = Math.min(1, Math.max(0, (s[i] - p0[0]) / (p1[0] - p0[0] || 1)));
+              t = Math.min(
+                1,
+                Math.max(0, (s[i] - p0[0]) / (p1[0] - p0[0] || 1)),
+              );
             c.yT[i] = p0[1] + (p1[1] - p0[1]) * t;
             break;
           }
@@ -659,7 +674,9 @@ export function applyProfile(c, a, phase) {
             }
         T[i] = y;
       }
-      ov._T = pf.round ? boxSmooth(T, Math.max(1, Math.round(pf.round / P.SAMPLE)), 2) : T;
+      ov._T = pf.round
+        ? boxSmooth(T, Math.max(1, Math.round(pf.round / P.SAMPLE)), 2)
+        : T;
       ov._i0 = ctl[0][2];
       ov._i1 = ctl[ctl.length - 1][2];
       ov._c = c;
@@ -686,7 +703,8 @@ export function applyProfile(c, a, phase) {
       } else {
         if (drop.has('lo') && Number.isNaN(a.eq[i]))
           a.lo[i] = Math.min(a.lo[i], Math.max(0, Ts[i] - 0.05));
-        if (drop.has('hi') && Number.isNaN(a.eq[i])) a.hi[i] = Math.max(a.hi[i], Ts[i] + 0.05);
+        if (drop.has('hi') && Number.isNaN(a.eq[i]))
+          a.hi[i] = Math.max(a.hi[i], Ts[i] + 0.05);
       }
     }
   }

@@ -1,40 +1,42 @@
-// Subtle soft-tissue secondary motion (chest, glutes) for the women among the user's people, near the camera only
-// (Nov 19b, user: "make all the women have jiggle physics"). Same model as Mari's (src/player/mari/jiggle.js): a painted
-// weight per vertex moves the skinned vertex by a per-region offset from damped springs driven by the hips' acceleration
-// (walking bob, stops, hits), small and quickly damped.
-// Cost: nothing for far people. A woman within NPC_JIGGLE_DIST at full detail (LOD0) gets her own clone of her person
+// Subtle soft-tissue secondary motion (chest, glutes) for the adult women among the user's people (Nov 19b, user:
+// "make all the women have jiggle physics"; Nov 20 rework). The springs are the shared core in
+// src/player/softTissue.js (virtual helper bones on the ribcage and pelvis, driven by their own acceleration: walk bob,
+// stops, landings, hits), the same as Mari's; a painted weight per vertex moves the skinned vertex by its region's
+// offset in the vertex shader.
+// Who: women, never kids or teens (age 'kid' / 'teen'); strength per person (strengthFor: a touch less for seniors).
+// Cost: nothing for far people. A woman within NPC_JIGGLE_DIST at LOD0 or LOD1 gets her own clone of her person
 // material (same shader program for all of them, compiled once off the frame with compileAsync before the first one
-// shows); at most MAX_ACTIVE at a time. The weights are painted once per person (Uint8, 2 per vertex) on first use.
+// shows); at most MAX_ACTIVE at a time, nearest first in practice (people update every frame only within 30 m).
+// Weights are painted once per body mesh (Uint8, 2 per vertex) on first use. No allocations per frame.
 // '?npcjiggle=0' (or '?jiggle=0') = off.
 import * as THREE from 'three';
 import { paintWeights } from '../../player/mari/jiggle.js';
+import { SOFT_DIST, createSoftSprings } from '../../player/softTissue.js';
+import { clothingFactors, softFactors } from './softFactors.js';
 
-export const NPC_JIGGLE_DIST = 12;
-const MAX_ACTIVE = 6;
-const ON = !(typeof location !== 'undefined' && /[?&](npc)?jiggle=0\b/.test(location.search));
-
-// natural frequency (Hz), damping ratio, gain (s^2), max offset (m): a touch softer than Mari's
-const REGIONS = [
-  { hz: 3.3, zeta: 0.38, gain: 0.0008, max: 0.016 },
-  { hz: 2.9, zeta: 0.42, gain: 0.0007, max: 0.013 },
-];
-const AXIS = { side: 0.35, up: 1, fwd: 0.55 };
-const HP_S = 0.22;
+export const NPC_JIGGLE_DIST = SOFT_DIST;
+const MAX_ACTIVE = 8;
+const ON = !(
+  typeof location !== 'undefined' &&
+  /[?&](npc)?jiggle=0\b/.test(location.search)
+);
 
 const active = new Set();
 let program = 'none'; // 'none' | 'compiling' | 'ready'
+const _at = new THREE.Vector3();
 
-const _p = new THREE.Vector3();
-const _f = new THREE.Vector3();
-const _q = new THREE.Quaternion();
-const _m3 = new THREE.Matrix3();
+/**
+ * Per-person clothing factors per region ({ chest, glutes }, softFactors.js), or null: men, kids and teens get no
+ * soft-tissue motion. The size part is measured on the body mesh when it is first painted.
+ */
+export function strengthFor(meta) {
+  return clothingFactors(meta);
+}
 
-// weights for one person's full-detail body: painted from the template mesh at rest, kept as 2 normalized bytes
+// weights for one body mesh (any LOD): painted from the template mesh at rest, kept as 2 normalized bytes
 function ensureWeights(template) {
   const g = template.geometry;
-  if (g.attributes.aJig) {
-    return true;
-  }
+  if (g.attributes.aJig) return true;
   try {
     template.updateWorldMatrix(true, false);
     paintWeights(template, null);
@@ -58,10 +60,10 @@ function jiggleMaterial(src, u) {
   const m = src.clone();
   const prev = src.onBeforeCompile;
   const prevKey = src.customProgramCacheKey;
-  m.onBeforeCompile = (sh, r) => {
-    prev?.call(m, sh, r);
-    sh.uniforms.uJigChest = u.chest;
-    sh.uniforms.uJigGlute = u.glute;
+  m.onBeforeCompile = function (sh, r) {
+    prev?.call(this, sh, r);
+    sh.uniforms.uJigChest = u[0];
+    sh.uniforms.uJigGlute = u[1];
     sh.vertexShader = sh.vertexShader
       .replace(
         '#include <common>',
@@ -78,48 +80,36 @@ function jiggleMaterial(src, u) {
 }
 
 function release(J) {
-  if (!J.on) {
-    return;
-  }
+  if (!J.on) return;
   J.on = false;
   active.delete(J);
-  J.mesh.material = J.src;
-  for (const s of J.springs) {
-    s.x.set(0, 0, 0);
-    s.v.set(0, 0, 0);
+  for (const b of J.bodies) {
+    if (b.mesh.material === J.mat) b.mesh.material = J.src;
   }
-  J.u.chest.value.set(0, 0, 0);
-  J.u.glute.value.set(0, 0, 0);
-  J.has = false;
+  J.springs.reset();
+  J.u[0].value.set(0, 0, 0);
+  J.u[1].value.set(0, 0, 0);
 }
 
 /**
- * game, mesh: the clone's LOD0 body (SkinnedMesh), template: the person's template mesh (same geometry), hips: bone,
- * root: the character root. Returns { update(dt, dist, lod), dispose() } or null.
+ * game; bodies: [{ mesh, template }] per LOD (index = LOD level; LOD0 and LOD1 used), root: the character root,
+ * strength: strengthFor(meta). Returns { update(dt, dist, lod), kick(damage, from), dispose() } or null.
  */
-export function createNpcJiggle(game, { mesh, template, hips, root }) {
-  if (!ON || !mesh || !template || !hips || mesh.geometry !== template.geometry) {
-    return null;
-  }
+export function createNpcJiggle(game, { bodies, root, strength }) {
+  const ok = (b) =>
+    b?.mesh && b.template && b.mesh.geometry === b.template.geometry;
+  if (!ON || !strength || !bodies?.length || !ok(bodies[0])) return null;
+  bodies = bodies.slice(0, 2).filter(ok);
   const J = {
     on: false,
-    has: false,
-    mesh,
+    bodies,
     src: null,
     mat: null,
     seen: 0,
-    u: { chest: { value: new THREE.Vector3() }, glute: { value: new THREE.Vector3() } },
-    springs: REGIONS.map((r) => ({
-      ...r,
-      x: new THREE.Vector3(),
-      v: new THREE.Vector3(),
-      k: (2 * Math.PI * r.hz) ** 2,
-      c: 2 * r.zeta * 2 * Math.PI * r.hz,
-    })),
-    p0: new THREE.Vector3(),
-    vel: new THREE.Vector3(),
-    acc: new THREE.Vector3(),
-    slow: new THREE.Vector3(),
+    painted: false,
+    u: [{ value: new THREE.Vector3() }, { value: new THREE.Vector3() }],
+    springs: createSoftSprings(root, ['chest', 'glutes'], 1),
+    factors: null,
   };
 
   // first use: compile the shared jiggle program off the frame (KHR_parallel_shader_compile); nobody jiggles until it is linked
@@ -130,6 +120,7 @@ export function createNpcJiggle(game, { mesh, template, hips, root }) {
       return;
     }
     program = 'compiling';
+    const mesh = bodies[0].mesh;
     const tmp = new THREE.SkinnedMesh(mesh.geometry, J.mat);
     tmp.bind(mesh.skeleton, mesh.bindMatrix);
     tmp.frustumCulled = false;
@@ -145,49 +136,51 @@ export function createNpcJiggle(game, { mesh, template, hips, root }) {
   // drop people that stopped updating (despawned, pooled) so they never hold a slot
   function prune(now) {
     for (const o of active) {
-      if (now - o.seen > 1) {
-        release(o);
-      }
+      if (now - o.seen > 1) release(o);
     }
+  }
+
+  // switch on (slot, weights, material): false while waiting for a slot or the shader
+  function start(now) {
+    if (active.size >= MAX_ACTIVE) {
+      prune(now);
+      if (active.size >= MAX_ACTIVE) return false;
+    }
+    if (!J.painted) {
+      if (!bodies.every((b) => ensureWeights(b.template))) {
+        J.update = () => {};
+        return false;
+      }
+      J.painted = true;
+      // per-woman factors: clothing (strengthFor) x size measured on her full-detail body (paintWeights)
+      J.factors = softFactors(
+        strength,
+        bodies[0].template.geometry.userData.soft,
+      );
+      J.springs.setRegion('chest', J.factors.chest, J.factors.chestHz);
+      J.springs.setRegion('glutes', J.factors.glutes, J.factors.glutesHz);
+      J.src = bodies[0].mesh.material;
+      J.mat = jiggleMaterial(J.src, J.u);
+    }
+    if (program === 'none') warm();
+    if (program !== 'ready') return false;
+    J.src = bodies[0].mesh.material === J.mat ? J.src : bodies[0].mesh.material;
+    J.on = true;
+    active.add(J);
+    return true;
   }
 
   J.update = (dt, dist, lod) => {
     const now = performance.now() / 1000;
     J.seen = now;
-    const want = dist < NPC_JIGGLE_DIST && lod === 0 && root.visible;
-    if (!want) {
-      if (J.on && dist < NPC_JIGGLE_DIST * 1.15 && lod === 0) {
-        // hysteresis: keep it a little past the edge
-      } else {
-        release(J);
-        return;
-      }
+    const body = bodies[lod];
+    const want = !!body && dist < NPC_JIGGLE_DIST && root.visible;
+    // hysteresis: once on, it stays on a little past the edge
+    if (!want && !(J.on && body && dist < NPC_JIGGLE_DIST * 1.1)) {
+      release(J);
+      return;
     }
-    if (!J.on) {
-      if (active.size >= MAX_ACTIVE) {
-        prune(now);
-        if (active.size >= MAX_ACTIVE) {
-          return;
-        }
-      }
-      if (!J.mat) {
-        if (!ensureWeights(template)) {
-          J.update = () => {};
-          return;
-        }
-        J.src = mesh.material;
-        J.mat = jiggleMaterial(J.src, J.u);
-      }
-      if (program === 'none') {
-        warm();
-      }
-      if (program !== 'ready') {
-        return;
-      }
-      J.src = mesh.material === J.mat ? J.src : mesh.material;
-      J.on = true;
-      active.add(J);
-    }
+    if (!J.on && !start(now)) return;
     // the person material's textures can change (close-up resolution): follow them
     const s = J.src;
     const m = J.mat;
@@ -196,63 +189,14 @@ export function createNpcJiggle(game, { mesh, template, hips, root }) {
     m.roughnessMap = s.roughnessMap;
     m.metalnessMap = s.metalnessMap;
     m.color.copy(s.color);
-    if (mesh.material !== m) {
-      mesh.material = m;
+    for (const b of bodies) {
+      if (b.mesh.material !== m) b.mesh.material = m;
     }
-    if (dt <= 0) {
-      return;
-    }
-    dt = Math.min(dt, 1 / 30);
-    hips.getWorldPosition(_p);
-    if (!J.has || _p.distanceToSquared(J.p0) > 2.25) {
-      J.p0.copy(_p);
-      J.vel.set(0, 0, 0);
-      J.acc.set(0, 0, 0);
-      J.slow.set(0, 0, 0);
-      J.has = true;
-      return;
-    }
-    // hips velocity / acceleration (lightly low-passed), minus its slow average (no offset in a steady turn or fall)
-    _f.copy(_p).sub(J.p0).divideScalar(dt);
-    J.p0.copy(_p);
-    const nvx = _f.x;
-    const nvy = _f.y;
-    const nvz = _f.z;
-    _f.sub(J.vel).divideScalar(dt);
-    J.vel.set(nvx, nvy, nvz);
-    J.acc.lerp(_f, Math.min(1, dt * 14));
-    if (J.acc.length() > 120) {
-      J.acc.setLength(120);
-    }
-    J.slow.lerp(J.acc, Math.min(1, dt / HP_S));
-    const push = _f.copy(J.acc).sub(J.slow);
-    // weight the axes in the character's frame (world -> character, scale, back: invert() flips _q in place)
-    root.getWorldQuaternion(_q);
-    push.applyQuaternion(_q.invert());
-    push.x *= AXIS.side;
-    push.y *= AXIS.up;
-    push.z *= AXIS.fwd;
-    push.applyQuaternion(_q.invert());
-    const px = push.x;
-    const py = push.y;
-    const pz = push.z;
-    _m3.setFromMatrix4(mesh.matrixWorld).invert();
-    J.springs.forEach((sp, i) => {
-      // tissue lags behind the body: pushed against the acceleration, pulled back by the spring, damped
-      const fx = -sp.gain * sp.k * px - sp.k * sp.x.x - sp.c * sp.v.x;
-      const fy = -sp.gain * sp.k * py - sp.k * sp.x.y - sp.c * sp.v.y;
-      const fz = -sp.gain * sp.k * pz - sp.k * sp.x.z - sp.c * sp.v.z;
-      sp.v.x += fx * dt;
-      sp.v.y += fy * dt;
-      sp.v.z += fz * dt;
-      sp.x.addScaledVector(sp.v, dt);
-      if (sp.x.length() > sp.max) {
-        sp.x.setLength(sp.max);
-        sp.v.multiplyScalar(0.5);
-      }
-      const u = i === 0 ? J.u.chest : J.u.glute;
-      u.value.copy(sp.x).applyMatrix3(_m3);
-    });
+    J.springs.step(dt);
+    J.springs.writeUniforms(body.mesh, J.u);
+  };
+  J.kick = (damage, from) => {
+    if (J.on) J.springs.kick(damage, from, root.getWorldPosition(_at));
   };
   // the clone is not disposed: it keeps the shared program linked for the next woman who comes near
   J.dispose = () => {

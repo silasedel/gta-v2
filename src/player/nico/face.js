@@ -19,7 +19,11 @@ export const EXPRESSIONS = {
     'eye-left-slit': 0.4,
     'eye-right-slit': 0.4,
   },
-  smirk: { 'mouth-corner-puller': 0.35, 'mouth-retraction': 0.2, 'eyebrows-left-up': 0.35 },
+  smirk: {
+    'mouth-corner-puller': 0.35,
+    'mouth-retraction': 0.2,
+    'eyebrows-left-up': 0.35,
+  },
   angry: {
     'eyebrows-left-down': 1,
     'eyebrows-right-down': 1,
@@ -96,12 +100,20 @@ export const EXPRESSIONS = {
 export const VISEMES = {
   rest: {},
   AA: { 'mouth-open': 0.55 },
-  EE: { 'mouth-open': 0.16, 'mouth-corner-puller': 0.45, 'mouth-part-later': 0.4 },
+  EE: {
+    'mouth-open': 0.16,
+    'mouth-corner-puller': 0.45,
+    'mouth-part-later': 0.4,
+  },
   IH: { 'mouth-open': 0.25, 'mouth-part-later': 0.3 },
   OH: { 'mouth-open': 0.38, 'mouth-pursing': 0.55 },
   OO: { 'mouth-open': 0.14, 'mouth-pursing': 0.8, 'mouth-protusion': 0.6 },
   MBP: { 'mouth-compression': 0.7 },
-  FV: { 'mouth-open': 0.08, 'mouth-upward-retraction': 0.5, 'mouth-depression-retraction': 0.2 },
+  FV: {
+    'mouth-open': 0.08,
+    'mouth-upward-retraction': 0.5,
+    'mouth-depression-retraction': 0.2,
+  },
   L: { 'mouth-open': 0.26, 'mouth-parling': 0.4 },
   S: { 'mouth-open': 0.07, 'mouth-part-later': 0.45, 'mouth-retraction': 0.2 },
   W: { 'mouth-open': 0.1, 'mouth-pursing': 0.9 },
@@ -171,7 +183,15 @@ const _v = new THREE.Vector3(),
   _q = new THREE.Quaternion(),
   _q2 = new THREE.Quaternion(),
   _e = new THREE.Euler();
-export function createFace({ model, meta, faceMeshes, eyes, bone, mouth, skin }) {
+export function createFace({
+  model,
+  meta,
+  faceMeshes,
+  eyes,
+  bone,
+  mouth,
+  skin,
+}) {
   const head = bone('Head'),
     jaw = bone('Jaw'),
     eb = { L: bone('EyeL'), R: bone('EyeR') };
@@ -182,7 +202,10 @@ export function createFace({ model, meta, faceMeshes, eyes, bone, mouth, skin })
     : new THREE.Quaternion();
   const Er = {};
   for (const s of 'LR')
-    if (eb[s]) Er[s] = mInv.clone().multiply(eb[s].getWorldQuaternion(new THREE.Quaternion()));
+    if (eb[s])
+      Er[s] = mInv
+        .clone()
+        .multiply(eb[s].getWorldQuaternion(new THREE.Quaternion()));
   const HrInv = Hr.clone().invert();
   const jawRest = jaw ? jaw.quaternion.clone() : null;
   // jaw hinge = the character's left-right axis expressed in the jaw's parent (head) space
@@ -255,7 +278,12 @@ export function createFace({ model, meta, faceMeshes, eyes, bone, mouth, skin })
       if (st.blinkPhase > 0) {
         st.blinkPhase += dt;
         const p = st.blinkPhase;
-        st.blink = p < 0.06 ? p / 0.06 : p < 0.09 ? 1 : Math.max(0, 1 - (p - 0.09) / 0.11);
+        st.blink =
+          p < 0.06
+            ? p / 0.06
+            : p < 0.09
+              ? 1
+              : Math.max(0, 1 - (p - 0.09) / 0.11);
         if (p > 0.2) {
           st.blinkPhase = 0;
           st.blink = 0;
@@ -273,7 +301,11 @@ export function createFace({ model, meta, faceMeshes, eyes, bone, mouth, skin })
           .applyQuaternion(Hr)
           .normalize();
         ty = THREE.MathUtils.clamp(Math.atan2(_v.x, _v.z), -0.62, 0.62);
-        tp = THREE.MathUtils.clamp(Math.asin(THREE.MathUtils.clamp(_v.y, -1, 1)), -0.45, 0.36);
+        tp = THREE.MathUtils.clamp(
+          Math.asin(THREE.MathUtils.clamp(_v.y, -1, 1)),
+          -0.45,
+          0.36,
+        );
         if (_v.z < -0.2) {
           ty = 0;
           tp = 0;
@@ -307,7 +339,8 @@ export function createFace({ model, meta, faceMeshes, eyes, bone, mouth, skin })
       for (const n in REST_FACE) tgt[n] = REST_FACE[n] * restK;
       for (const n in E) tgt[n] = Math.max(tgt[n] || 0, E[n]);
       if (o.effort && !Object.keys(E).length)
-        for (const n in EXPRESSIONS.effort) tgt[n] = EXPRESSIONS.effort[n] * o.effort * 0.7;
+        for (const n in EXPRESSIONS.effort)
+          tgt[n] = EXPRESSIONS.effort[n] * o.effort * 0.7;
       if (st.speech) {
         st.speechT += dt;
         const ks = st.speech.keys;
@@ -316,12 +349,18 @@ export function createFace({ model, meta, faceMeshes, eyes, bone, mouth, skin })
         const a = ks[i],
           b = ks[Math.min(i + 1, ks.length - 1)];
         const f =
-          b.t > a.t ? THREE.MathUtils.smoothstep((st.speechT - a.t) / (b.t - a.t), 0, 1) : 0;
+          b.t > a.t
+            ? THREE.MathUtils.smoothstep((st.speechT - a.t) / (b.t - a.t), 0, 1)
+            : 0;
         const va = VISEMES[a.v] || {},
           vb = VISEMES[b.v] || {};
         for (const n in va) tgt[n] = Math.max(tgt[n] || 0, va[n] * (1 - f));
         for (const n in vb)
-          tgt[n] = Math.max(tgt[n] || 0, tgt[n] || 0, vb[n] * f + (va[n] || 0) * (1 - f));
+          tgt[n] = Math.max(
+            tgt[n] || 0,
+            tgt[n] || 0,
+            vb[n] * f + (va[n] || 0) * (1 - f),
+          );
         if (st.speechT > st.speech.duration) st.speech = null;
       } else if (o.speaking) {
         face.say(1.6);
@@ -334,7 +373,8 @@ export function createFace({ model, meta, faceMeshes, eyes, bone, mouth, skin })
         if (n === 'eye-left-closure' || n === 'eye-right-closure')
           v = Math.min(1, Math.max(v, st.blink, lidDown));
         const c = W[n] || 0;
-        const nv = n.startsWith('eye-') && n.endsWith('closure') ? v : c + (v - c) * r;
+        const nv =
+          n.startsWith('eye-') && n.endsWith('closure') ? v : c + (v - c) * r;
         if (Math.abs(nv - c) > 1e-4 || (nv === 0 && c !== 0)) {
           W[n] = nv;
           setMorph(n, nv);

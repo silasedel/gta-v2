@@ -1,8 +1,21 @@
 // SOUTHLINE V2 navigation: game.nav. Glues the graph, the router, live traffic, the worker, the walking and boat routers,
 // guidance (progress, re-route, prompts, ETA) and the consumer API for AI drivers, police, jobs and the map.
 
-import { buildNavGraph, setControls, snap, KINDS, AF, str, edgePointAt } from './graph.js';
-import { Router, computeLandmarks, compileProfile, PROFILES } from './engine.js';
+import {
+  buildNavGraph,
+  setControls,
+  snap,
+  KINDS,
+  AF,
+  str,
+  edgePointAt,
+} from './graph.js';
+import {
+  Router,
+  computeLandmarks,
+  compileProfile,
+  PROFILES,
+} from './engine.js';
 import { assembleRoute, progressOn, remainingLine } from './route.js';
 import { TrafficModel } from './traffic.js';
 import { harvestControls } from './controls.js';
@@ -41,7 +54,12 @@ export function createNav(game, opts = {}) {
     available: false,
     mode: 'walk',
     modeOverride: null,
-    settings: { voice: true, avoidHighways: false, lanes: true, autoReroute: true },
+    settings: {
+      voice: true,
+      avoidHighways: false,
+      lanes: true,
+      autoReroute: true,
+    },
     G: null,
     router: null,
     traffic: null,
@@ -50,7 +68,14 @@ export function createNav(game, opts = {}) {
     places: null,
     worker: null,
     active: null, // current guidance state (see setDestination)
-    stats: { reroutes: 0, lastPlanMs: 0, lastTreeMs: 0, lastRerouteMs: 0, worker: false, plans: 0 },
+    stats: {
+      reroutes: 0,
+      lastPlanMs: 0,
+      lastTreeMs: 0,
+      lastRerouteMs: 0,
+      worker: false,
+      plans: 0,
+    },
     format: {
       distance: formatDistance,
       duration: formatDuration,
@@ -125,7 +150,8 @@ export function createNav(game, opts = {}) {
         nav.walk = m.W;
         nav.stats.walk = m.W.stats;
         emit('navWalkReady', m.W.stats);
-        if (nav.active && nav.active.mode === 'walk' && !nav.active.route) plan('walk-ready');
+        if (nav.active && nav.active.mode === 'walk' && !nav.active.route)
+          plan('walk-ready');
         break;
       case 'result': {
         const r = pending.get(m.id);
@@ -156,11 +182,17 @@ export function createNav(game, opts = {}) {
   }
   function startWorker() {
     try {
-      if (opts.worker === false || typeof Worker === 'undefined') throw new Error('no worker');
-      worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+      if (opts.worker === false || typeof Worker === 'undefined')
+        throw new Error('no worker');
+      worker = new Worker(new URL('./worker.js', import.meta.url), {
+        type: 'module',
+      });
       worker.onmessage = (e) => onWorkerMessage(e.data);
       worker.onerror = (e) => {
-        console.warn('[nav] worker failed, using the main thread', e?.message || e);
+        console.warn(
+          '[nav] worker failed, using the main thread',
+          e?.message || e,
+        );
         try {
           worker.terminate();
         } catch (er) {
@@ -304,7 +336,10 @@ export function createNav(game, opts = {}) {
           name: p.name,
           pf: p.pf || Float32Array.from((p.pts || []).flat()),
         })),
-        sidewalks: (data.sidewalkLines || []).map((s) => ({ edge: s.edge, pf: s.pf })),
+        sidewalks: (data.sidewalkLines || []).map((s) => ({
+          edge: s.edge,
+          pf: s.pf,
+        })),
         areas,
         water: nav.water ? waterMask(nav.water) : null,
       };
@@ -344,7 +379,13 @@ export function createNav(game, opts = {}) {
     o?.profile ? o.profile : nav.settings.avoidHighways ? 'streets' : 'car';
   const pt = (p) =>
     p.position
-      ? { x: p.position.x, z: p.position.z, y: p.position.y, heading: p.heading, speed: p.speed }
+      ? {
+          x: p.position.x,
+          z: p.position.z,
+          y: p.position.y,
+          heading: p.heading,
+          speed: p.speed,
+        }
       : p;
 
   /** Nearest drivable road: { edgeId, x, z, dist, heading, name, kind, lanes, oneway, speedLimitMph, s } or null */
@@ -387,7 +428,9 @@ export function createNav(game, opts = {}) {
     if (mode === 'walk') {
       if (!nav.walk) return directRoute(from, to, 'walk', 1.4, o);
       const raw = walkRoute(nav.walk, from, to, o);
-      return raw ? assembleWalk(nav.walk, G, raw, o) : directRoute(from, to, 'walk', 1.4, o);
+      return raw
+        ? assembleWalk(nav.walk, G, raw, o)
+        : directRoute(from, to, 'walk', 1.4, o);
     }
     if (mode === 'boat') {
       if (!nav.water) return null;
@@ -419,16 +462,35 @@ export function createNav(game, opts = {}) {
     if (mode === 'air') return assembleAir(from, to, o);
     if (mode === 'walk') {
       if (!nav.walk) return directRoute(from, to, 'walk', 1.4, o);
-      const raw = await ask('walkRoute', { from, to, opts: { speed: o.speed } });
-      return raw ? assembleWalk(nav.walk, G, raw, o) : directRoute(from, to, 'walk', 1.4, o);
+      const raw = await ask('walkRoute', {
+        from,
+        to,
+        opts: { speed: o.speed },
+      });
+      return raw
+        ? assembleWalk(nav.walk, G, raw, o)
+        : directRoute(from, to, 'walk', 1.4, o);
     }
     if (mode === 'boat') {
       if (!nav.water) return null;
-      const raw = await ask('boatRoute', { from, to, opts: { profile: o.profile } });
-      return raw ? assembleBoat(nav.water, G, raw, { ...o, nameAt: game.city?.districtAt }) : null;
+      const raw = await ask('boatRoute', {
+        from,
+        to,
+        opts: { profile: o.profile },
+      });
+      return raw
+        ? assembleBoat(nav.water, G, raw, {
+            ...o,
+            nameAt: game.city?.districtAt,
+          })
+        : null;
     }
     if (!router) return null;
-    const raw = await ask('route', { from, to, opts: { profile: profileFor(o) } });
+    const raw = await ask('route', {
+      from,
+      to,
+      opts: { profile: profileFor(o) },
+    });
     return raw
       ? assembleRoute(G, router, raw, {
           from,
@@ -452,7 +514,9 @@ export function createNav(game, opts = {}) {
     const mode = o.mode || 'drive';
     if (mode !== 'drive') {
       const r = nav.routeSync(from, to, o);
-      return r ? { time: r.time, length: r.length, text: formatDuration(r.time) } : null;
+      return r
+        ? { time: r.time, length: r.length, text: formatDuration(r.time) }
+        : null;
     }
     if (!router) return null;
     const raw = router.route(from, to, { profile: profileFor(o) });
@@ -506,7 +570,8 @@ export function createNav(game, opts = {}) {
       arcs: iso.arcs,
       times: iso.t,
       contains(x, z) {
-        if (Math.hypot(x - iso.center.x, z - iso.center.z) > iso.radius + 60) return false;
+        if (Math.hypot(x - iso.center.x, z - iso.center.z) > iso.radius + 60)
+          return false;
         const q = snap(G, x, z, { maxDist: 90 }, s);
         return !!q && idx.has(q.edge);
       },
@@ -526,8 +591,13 @@ export function createNav(game, opts = {}) {
           ? { base: 3.5, mile: 0.95, min: 0.12, minFare: 5 }
           : { base: 2.95, mile: 2.4, min: 0.4, minFare: 6 };
     const surge =
-      kind === 'rideshare' ? Math.min(2.5, Math.max(1, avgCongestionNear(pt(from)))) : 1;
-    const price = Math.max(rate.minFare, (rate.base + rate.mile * miles + rate.min * min) * surge);
+      kind === 'rideshare'
+        ? Math.min(2.5, Math.max(1, avgCongestionNear(pt(from))))
+        : 1;
+    const price = Math.max(
+      rate.minFare,
+      (rate.base + rate.mile * miles + rate.min * min) * surge,
+    );
     return {
       price: Math.round(price * 100) / 100,
       miles,
@@ -544,7 +614,8 @@ export function createNav(game, opts = {}) {
           price: Math.ceil(f.price * 1.15),
           minutes: f.minutes,
           miles: f.miles,
-          gameHours: (f.minutes * 60 * 24) / ((game.settings?.dayMinutes || 144) * 60),
+          gameHours:
+            (f.minutes * 60 * 24) / ((game.settings?.dayMinutes || 144) * 60),
         }
       : null;
   };
@@ -571,7 +642,9 @@ export function createNav(game, opts = {}) {
   /** Nearest places of a category ranked by real drive (or walk) time. */
   nav.nearest = (category, from, o = {}) => {
     from = pt(from || player().position);
-    const cands = nav.places.nearest(category, from, { limit: o.candidates ?? 8 });
+    const cands = nav.places.nearest(category, from, {
+      limit: o.candidates ?? 8,
+    });
     for (const c of cands) {
       const e = nav.eta(from, c, { mode: o.mode || 'drive' });
       c.time = e ? e.time : Infinity;
@@ -663,7 +736,8 @@ export function createNav(game, opts = {}) {
       const sev = d.severity ?? d.impact ?? d.force ?? d.speed ?? 8;
       if (sev < 6 || now() - lastCrash < 1500) return;
       for (const inc of traffic.incidents.values())
-        if (inc.kind === 'crash' && Math.hypot(inc.x - p.x, inc.z - p.z) < 35) return;
+        if (inc.kind === 'crash' && Math.hypot(inc.x - p.x, inc.z - p.z) < 35)
+          return;
       lastCrash = now();
       nav.addIncident({
         kind: 'crash',
@@ -689,7 +763,11 @@ export function createNav(game, opts = {}) {
             ttl: d.ttl ?? 300,
           });
       });
-    for (const ev of ['roadblockRemoved', 'roadblockCleared', 'policeRoadblockRemoved'])
+    for (const ev of [
+      'roadblockRemoved',
+      'roadblockCleared',
+      'policeRoadblockRemoved',
+    ])
       game.on(ev, (d) => {
         if (d?.id !== undefined && traffic.removeIncident(`rb:${d.id}`))
           return afterTrafficChange('incident-cleared');
@@ -740,17 +818,20 @@ export function createNav(game, opts = {}) {
       v = st?.inVehicle ? st.vehicle : null;
     if (!v) return 'walk';
     if (v.isBoat || v.isJetSki || v.type === 'boat') return 'boat';
-    if (v.isAircraft || v.isHeli || v.isPlane || v.isHelicopter || v.flying) return 'air';
+    if (v.isAircraft || v.isHeli || v.isPlane || v.isHelicopter || v.flying)
+      return 'air';
     return 'drive';
   }
   function resolveDest(d) {
     if (!d) return null;
     if (typeof d === 'string') {
       const r =
-        nav.places.get(d) || nav.places.search(d, { near: player()?.position, limit: 1 })[0];
+        nav.places.get(d) ||
+        nav.places.search(d, { near: player()?.position, limit: 1 })[0];
       return r ? { x: r.x, z: r.z, name: r.name, placeId: r.id } : null;
     }
-    if (d.position) return { x: d.position.x, z: d.position.z, name: d.name || null };
+    if (d.position)
+      return { x: d.position.x, z: d.position.z, name: d.name || null };
     return isFinite(d.x) && isFinite(d.z)
       ? { x: d.x, z: d.z, name: d.name || null, placeId: d.id || null }
       : null;
@@ -831,7 +912,8 @@ export function createNav(game, opts = {}) {
   nav.setMode = (m) => {
     nav.modeOverride = m || null;
   };
-  nav.destinations = () => (nav.active ? [nav.active.dest, ...nav.active.stops] : []);
+  nav.destinations = () =>
+    nav.active ? [nav.active.dest, ...nav.active.stops] : [];
 
   async function planLegs() {
     // routes between the later stops (for total ETA and the map)
@@ -857,7 +939,12 @@ export function createNav(game, opts = {}) {
       x: p.position.x,
       z: p.position.z,
       y: p.position.y,
-      heading: motion.speed > 2 ? motion.heading : v ? (vehHeading(v) ?? p.heading) : p.heading,
+      heading:
+        motion.speed > 2
+          ? motion.heading
+          : v
+            ? (vehHeading(v) ?? p.heading)
+            : p.heading,
       speed: motion.speed,
     };
   }
@@ -877,7 +964,13 @@ export function createNav(game, opts = {}) {
       const id = ++reqId;
       A.planId = id;
       A.planSent = now();
-      post({ type: 'plan', id, from, to, opts: { profile: A.profile || profileFor() } });
+      post({
+        type: 'plan',
+        id,
+        from,
+        to,
+        opts: { profile: A.profile || profileFor() },
+      });
     } else {
       const id = ++reqId;
       A.planId = id;
@@ -885,7 +978,11 @@ export function createNav(game, opts = {}) {
       const prof = A.mode === 'boat' ? boatProfileOf() : undefined;
       (A.mode === 'air'
         ? Promise.resolve(assembleAir(from, to, { destName: A.dest.name }))
-        : nav.route(from, to, { mode: A.mode, destName: A.dest.name, profile: prof })
+        : nav.route(from, to, {
+            mode: A.mode,
+            destName: A.dest.name,
+            profile: prof,
+          })
       ).then((r) => {
         if (nav.active !== A || A.planId !== id) return;
         if (!r) {
@@ -939,7 +1036,9 @@ export function createNav(game, opts = {}) {
       if (cur - r.time > Math.max(40, cur * 0.08)) {
         adopt(r, reason);
         if (cur < Infinity)
-          say(`Faster route found, saving ${formatDuration(cur - r.time)}`, { kind: 'reroute' });
+          say(`Faster route found, saving ${formatDuration(cur - r.time)}`, {
+            kind: 'reroute',
+          });
         else say('Road closed ahead. Rerouting', { kind: 'reroute' });
       }
       return;
@@ -984,7 +1083,12 @@ export function createNav(game, opts = {}) {
         snapTo: r.snapTo,
         profile: r.profile,
       },
-      { from: r.from, to: r.to, destName: r.destName, lanes: nav.settings.lanes },
+      {
+        from: r.from,
+        to: r.to,
+        destName: r.destName,
+        lanes: nav.settings.lanes,
+      },
     );
     r.arcT = nr.arcT;
     r.time = nr.time;
@@ -1001,7 +1105,9 @@ export function createNav(game, opts = {}) {
     A.wrongT = 0;
     A.said = new Map();
     A.mode =
-      route.mode === 'walk' || route.mode === 'boat' || route.mode === 'air' ? route.mode : A.mode;
+      route.mode === 'walk' || route.mode === 'boat' || route.mode === 'air'
+        ? route.mode
+        : A.mode;
     updateProgress(A, 0);
     emit('navRoute', { route, reason, first });
     if (reason === 'off-route' || reason === 'wrong-way') {
@@ -1060,7 +1166,9 @@ export function createNav(game, opts = {}) {
     A.totalTime = total;
     A.totalDist = totalD;
     const dayMin = game.settings?.dayMinutes || 144;
-    A.etaClock = formatClock((game.timeOfDay ?? 12) + (total * 24) / (dayMin * 60));
+    A.etaClock = formatClock(
+      (game.timeOfDay ?? 12) + (total * 24) / (dayMin * 60),
+    );
     // current road
     if (r.mode === 'drive') {
       const a = r.arcs[A.prog.arc];
@@ -1081,7 +1189,8 @@ export function createNav(game, opts = {}) {
     const d = A.distToNext,
       key = m.index;
     let s = A.said.get(key) || 0;
-    const far = A.mode === 'drive' ? (v > 22 ? 1609 : 800) : A.mode === 'boat' ? 600 : 0;
+    const far =
+      A.mode === 'drive' ? (v > 22 ? 1609 : 800) : A.mode === 'boat' ? 600 : 0;
     const mid = A.mode === 'walk' ? 45 : Math.max(180, Math.min(420, v * 16));
     const near = A.mode === 'walk' ? 14 : Math.max(55, Math.min(150, v * 6));
     const nowR = A.mode === 'walk' ? 5 : Math.max(18, v * 1.6);
@@ -1089,7 +1198,8 @@ export function createNav(game, opts = {}) {
     if (d <= nowR) stage = 4;
     else if (d <= near) stage = 3;
     else if (d <= mid) stage = 2;
-    else if (far && d <= far && m.length !== undefined && d > far * 0.7) stage = 1;
+    else if (far && d <= far && m.length !== undefined && d > far * 0.7)
+      stage = 1;
     if (stage > s) {
       A.said.set(key, stage);
       if (stage === 3 && s === 2 && d > near * 0.6 && false) return;
@@ -1127,19 +1237,31 @@ export function createNav(game, opts = {}) {
     if (traffic) {
       if (clockHour < 0 || Math.abs(hour - clockHour) > 1 / 6) {
         clockHour = hour;
-        traffic.setTime(hour, dayNumber(), game.weather?.rain ?? game.env?.rain ?? 0);
+        traffic.setTime(
+          hour,
+          dayNumber(),
+          game.weather?.rain ?? game.env?.rain ?? 0,
+        );
         afterTrafficChange('clock');
       }
-      if (traffic.tick(dt) | traffic.flushProbes()) afterTrafficChange('incident-cleared');
+      if (traffic.tick(dt) | traffic.flushProbes())
+        afterTrafficChange('incident-cleared');
     }
     // the HUD's map sets game.waypoint: follow it
     const wp = game.waypoint;
     if (wp !== lastWp) {
       lastWp = wp;
       if (wp && isFinite(wp.x) && isFinite(wp.z)) {
-        if (!nav.active || Math.hypot(nav.active.dest.x - wp.x, nav.active.dest.z - wp.z) > 1)
-          nav.setDestination({ x: wp.x, z: wp.z, name: wp.name || null }, { fromWaypoint: true });
-      } else if (!wp && nav.active) nav.clear({ keepWaypoint: true, reason: 'waypoint' });
+        if (
+          !nav.active ||
+          Math.hypot(nav.active.dest.x - wp.x, nav.active.dest.z - wp.z) > 1
+        )
+          nav.setDestination(
+            { x: wp.x, z: wp.z, name: wp.name || null },
+            { fromWaypoint: true },
+          );
+      } else if (!wp && nav.active)
+        nav.clear({ keepWaypoint: true, reason: 'waypoint' });
     }
     const A = nav.active;
     if (!A) return;
@@ -1160,9 +1282,12 @@ export function createNav(game, opts = {}) {
     const p = P.position,
       dEnd = Math.hypot(p.x - A.dest.x, p.z - A.dest.z);
     if (A.remainingDist < ARRIVE_R[A.mode] || dEnd < ARRIVE_R[A.mode] * 0.8) {
-      say(A.dest.name ? `You have arrived at ${A.dest.name}` : 'You have arrived', {
-        kind: 'arrive',
-      });
+      say(
+        A.dest.name ? `You have arrived at ${A.dest.name}` : 'You have arrived',
+        {
+          kind: 'arrive',
+        },
+      );
       emit('navArrive', { dest: A.dest, more: A.stops.length });
       if (A.stops.length) {
         const nd = A.stops.shift();
@@ -1192,7 +1317,8 @@ export function createNav(game, opts = {}) {
         lx = A.route.line[2 * i + 2] - A.route.line[2 * i],
         lz = A.route.line[2 * i + 3] - A.route.line[2 * i + 1],
         l = Math.hypot(lx, lz) || 1;
-      const al = (Math.sin(motion.heading) * lx + Math.cos(motion.heading) * lz) / l;
+      const al =
+        (Math.sin(motion.heading) * lx + Math.cos(motion.heading) * lz) / l;
       if (al < -0.6) A.wrongT += dt;
       else A.wrongT = Math.max(0, A.wrongT - dt * 3);
     } else A.wrongT = Math.max(0, A.wrongT - dt);
@@ -1204,9 +1330,15 @@ export function createNav(game, opts = {}) {
       const reason = A.offT > 0.5 ? 'off-route' : 'wrong-way';
       A.offT = 0;
       A.wrongT = 0;
-      if (A.mode === 'drive' && A.tree && A.tree.trafficVersion === router.trafficVersion) {
+      if (
+        A.mode === 'drive' &&
+        A.tree &&
+        A.tree.trafficVersion === router.trafficVersion
+      ) {
         const t0 = now();
-        const raw = router.fromTree(A.tree, origin(), { profile: A.tree.profile });
+        const raw = router.fromTree(A.tree, origin(), {
+          profile: A.tree.profile,
+        });
         if (raw) {
           const r = assembleRoute(G, router, raw, {
             from: origin(),

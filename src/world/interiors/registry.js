@@ -45,7 +45,11 @@ export function typeFor(sf, W, D) {
 export function standoutFor(t, sf) {
   for (const s of t.standouts || []) {
     if (s.osmId != null && s.osmId === sf.id) return s;
-    if (s.near && Math.hypot(sf.x - s.near[0], sf.z - s.near[1]) < (s.near[2] || 15)) return s;
+    if (
+      s.near &&
+      Math.hypot(sf.x - s.near[0], sf.z - s.near[1]) < (s.near[2] || 15)
+    )
+      return s;
     if (s.id && sf.standout === s.id) return s;
   }
   return null;

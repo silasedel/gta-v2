@@ -26,12 +26,15 @@ const orbit = (yaw, dist, eh, lh) => `(() => { const P = game.player;
 
 await withBrowser({ width: 1280, height: 720, maxSeconds: 285 }, async (b) => {
   const t0 = Date.now();
-  const log = (...m) => console.log(((Date.now() - t0) / 1000).toFixed(0) + 's', ...m);
+  const log = (...m) =>
+    console.log(((Date.now() - t0) / 1000).toFixed(0) + 's', ...m);
   await b.goto('http://127.0.0.1:5200/?mute&newgame&nosave' + (o.q || ''));
   await startGame(b, 150);
   log('game up');
   await b.eval(`game.timeExternal = true; game.timeOfDay = 12; true`);
-  const ok = await b.eval(`game.characters.ready().then(() => true).catch((e) => String(e))`);
+  const ok = await b.eval(
+    `game.characters.ready().then(() => true).catch((e) => String(e))`,
+  );
   rep.steps.ready = ok;
   log('mari ready', ok);
   // her start spot: ground, water, district
@@ -150,7 +153,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 285 }, async (b) => {
     rep.steps.ride = await b.eval('JSON.stringify(game.characters.debug())');
     log('ride', rep.steps.car, rep.steps.ride);
     // switch away while driving: Nico stays in the car; then back
-    await b.eval(`game.cameraOverride = null; game.characters.dismiss('mari'); true`);
+    await b.eval(
+      `game.cameraOverride = null; game.characters.dismiss('mari'); true`,
+    );
     await b.eval(`window.__sw = game.characters.switchTo('mari'); true`);
     await b.waitFor('!game.characters.busy', 40);
     rep.steps.leftCar = await b.eval(
@@ -214,7 +219,11 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 285 }, async (b) => {
       ['mari_sh_side', Math.PI / 2],
       ['mari_full', 0.5],
     ]) {
-      await b.eval(id === 'mari_full' ? orbit(yaw, 3.0, 1.2, 0.95) : orbit(yaw, 1.35, 1.42, 1.25));
+      await b.eval(
+        id === 'mari_full'
+          ? orbit(yaw, 3.0, 1.2, 0.95)
+          : orbit(yaw, 1.35, 1.42, 1.25),
+      );
       await b.sleep(900);
       await b.screenshot(path.join(DIR, id + '.png'));
     }
@@ -263,7 +272,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 285 }, async (b) => {
     }
     await b.sleep(1000);
     rep.steps.seq = JSON.parse(
-      await b.eval(`clearInterval(window.__seqT); JSON.stringify(window.__seq)`),
+      await b.eval(
+        `clearInterval(window.__seqT); JSON.stringify(window.__seq)`,
+      ),
     );
     const by = {};
     for (const [ph, c, g, h] of rep.steps.seq) {
@@ -316,24 +327,31 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 285 }, async (b) => {
       await b.screenshot(path.join(DIR, `hit_${i}.png`));
     }
     await b.sleep(800);
-    rep.steps.jiggle = await b.eval(`clearInterval(window.__jigT); JSON.stringify(window.__jig)`);
+    rep.steps.jiggle = await b.eval(
+      `clearInterval(window.__jigT); JSON.stringify(window.__jig)`,
+    );
     log('jiggle peaks (cm chest, glutes, hair, y)', rep.steps.jiggle);
     await b.eval('game.cameraOverride = null; true');
   }
   if (want('phone')) {
     // the phone: Contacts -> Vale -> call (scripted lines on the call screen)
-    if (!(await b.eval('game.phone.open'))) await b.eval('game.phone.toggle(); true');
+    if (!(await b.eval('game.phone.open')))
+      await b.eval('game.phone.toggle(); true');
     await b.sleep(700);
     await b.eval(`game.phone.openApp('phone'); true`);
     await b.sleep(900);
-    await b.eval(`document.querySelector('[data-act="c"][data-id="vale"]')?.click(); true`);
+    await b.eval(
+      `document.querySelector('[data-act="c"][data-id="vale"]')?.click(); true`,
+    );
     await b.sleep(700);
     rep.steps.callBtn = await b.eval(
       `(() => { const el = [...document.querySelectorAll('[data-act="call"]')].pop(); el?.click(); return !!el; })()`,
     );
     await b.sleep(4200);
     await b.screenshot(path.join(DIR, 'phone_call.png'));
-    rep.steps.callLine = await b.eval(`document.querySelector('.ph-line')?.textContent || null`);
+    rep.steps.callLine = await b.eval(
+      `document.querySelector('.ph-line')?.textContent || null`,
+    );
     log('phone call', rep.steps.callBtn, rep.steps.callLine);
     await b.sleep(6000);
     await b.eval('if (game.phone.open) game.phone.toggle(); true');
@@ -342,11 +360,15 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 285 }, async (b) => {
     await b.key('KeyO', true, 'o');
     await b.sleep(700);
     await b.screenshot(path.join(DIR, 'wheel.png'));
-    rep.steps.wheel = await b.eval(`!!document.getElementById('sl-char-wheel')`);
+    rep.steps.wheel = await b.eval(
+      `!!document.getElementById('sl-char-wheel')`,
+    );
     await b.key('KeyO', false, 'o');
     await b.sleep(400);
     await b.waitFor('!game.characters.busy', 40);
-    rep.steps.wheelAfter = await b.eval('JSON.stringify(game.characters.active)');
+    rep.steps.wheelAfter = await b.eval(
+      'JSON.stringify(game.characters.active)',
+    );
     log('wheel', rep.steps.wheel, rep.steps.wheelAfter);
   }
   if (want('cost')) {
@@ -360,4 +382,7 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 285 }, async (b) => {
   rep.errors = b.errors.slice(0, 20);
   if (b.errors.length) console.log('CONSOLE ERRORS', b.errors.slice(0, 10));
 });
-fs.writeFileSync(path.resolve('docs/v2/reports/mari-test.json'), JSON.stringify(rep, null, 1));
+fs.writeFileSync(
+  path.resolve('docs/v2/reports/mari-test.json'),
+  JSON.stringify(rep, null, 1),
+);

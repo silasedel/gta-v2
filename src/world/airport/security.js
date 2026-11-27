@@ -15,7 +15,13 @@ export function airportZoneConfig(ap, F) {
     const px = g.x + nx * 7 + 4 * nz,
       pz = g.z + nz * 7 - 4 * nx;
     if (inside(px, pz))
-      guards.push({ x: px, z: pz, heading: Math.atan2(-nx, -nz) + Math.PI, range: 34, fov: 1.7 });
+      guards.push({
+        x: px,
+        z: pz,
+        heading: Math.atan2(-nx, -nz) + Math.PI,
+        range: 34,
+        fov: 1.7,
+      });
     const cx = g.x + nx * 10 - 6 * nz,
       cz = g.z + nz * 10 + 6 * nx;
     if (inside(cx, cz))
@@ -40,7 +46,11 @@ export function airportZoneConfig(ap, F) {
     if (r.length >= 3) {
       guards.push({ route: r, range: 34, speed: 1.3 });
       if (a.kind === 'terminal')
-        guards.push({ route: r.slice(2).concat(r.slice(0, 2)), range: 34, speed: 1.3 });
+        guards.push({
+          route: r.slice(2).concat(r.slice(0, 2)),
+          range: 34,
+          speed: 1.3,
+        });
     }
     for (const k of [0, 2]) {
       const [x, z] = a.poly[k],
@@ -66,5 +76,11 @@ export function airportZoneConfig(ap, F) {
     vest: 0x24262a,
     helmet: 0x1a1b1d,
   };
-  return { guards, cams, person: { id: 'p123' }, camModel: 'airport/sec_cam', look };
+  return {
+    guards,
+    cams,
+    person: { id: 'p123' },
+    camModel: 'airport/sec_cam',
+    look,
+  };
 }

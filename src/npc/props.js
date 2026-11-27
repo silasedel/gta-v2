@@ -11,12 +11,13 @@ import { preloadLib, libGet } from '../world/libprops.js';
 preloadLib(['cap']); // r4-library: the user's baseball cap (Cap 1, street/cap.glb) for 'cap' / 'capBack' hats; code cap until it loads
 
 const BR = [
-  0xe07f68, 0x2f8a86, 0xe6b3b5, 0xa6d3bf, 0x9cc1de, 0xe8d78a, 0xb8a8d2, 0x5fb3b8, 0xe89a85,
-  0xb5443e, 0xc9a043, 0x2a6fb5, 0xd95f9a, 0x58a55c, 0xf08a2c,
+  0xe07f68, 0x2f8a86, 0xe6b3b5, 0xa6d3bf, 0x9cc1de, 0xe8d78a, 0xb8a8d2,
+  0x5fb3b8, 0xe89a85, 0xb5443e, 0xc9a043, 0x2a6fb5, 0xd95f9a, 0x58a55c,
+  0xf08a2c,
 ];
 const NE = [
-  0xf0ede6, 0xe9e1cf, 0xd6c4a0, 0x2a3442, 0x5a6450, 0x3a3a3c, 0xb5a385, 0x1f1f21, 0x8e9094,
-  0xa95d3d, 0x6b7a8f,
+  0xf0ede6, 0xe9e1cf, 0xd6c4a0, 0x2a3442, 0x5a6450, 0x3a3a3c, 0xb5a385,
+  0x1f1f21, 0x8e9094, 0xa95d3d, 0x6b7a8f,
 ];
 const WOOD = [0x8a6a46, 0x6e4f33, 0xa9895f, 0x4c3626, 0xc2a57a],
   STEEL = 0xb9bcc0,
@@ -95,9 +96,25 @@ class PB {
     this.anchors = {};
     this.ds = false;
   }
-  add(geo, color, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) {
+  add(
+    geo,
+    color,
+    x = 0,
+    y = 0,
+    z = 0,
+    rx = 0,
+    ry = 0,
+    rz = 0,
+    sx = 1,
+    sy = 1,
+    sz = 1,
+  ) {
     const g = geo.index ? geo.toNonIndexed() : geo.clone();
-    _m4.compose(_v.set(x, y, z), _q.setFromEuler(_e.set(rx, ry, rz)), _s.set(sx, sy, sz));
+    _m4.compose(
+      _v.set(x, y, z),
+      _q.setFromEuler(_e.set(rx, ry, rz)),
+      _s.set(sx, sy, sz),
+    );
     g.applyMatrix4(_m4);
     const n = g.attributes.position.count,
       col = new Float32Array(n * 3);
@@ -109,9 +126,13 @@ class PB {
     }
     g.setAttribute('color', new THREE.BufferAttribute(col, 3));
     if (!g.attributes.uv)
-      g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2));
+      g.setAttribute(
+        'uv',
+        new THREE.BufferAttribute(new Float32Array(n * 2), 2),
+      );
     for (const k of Object.keys(g.attributes))
-      if (!['position', 'normal', 'uv', 'color'].includes(k)) g.deleteAttribute(k);
+      if (!['position', 'normal', 'uv', 'color'].includes(k))
+        g.deleteAttribute(k);
     this.g.push(g);
     return this;
   }
@@ -119,9 +140,31 @@ class PB {
     return this.add(new THREE.BoxGeometry(w, h, d), c, x, y, z, rx, ry, rz);
   }
   cyl(rt, rb, h, c, x, y, z, rx, ry, rz, seg = 10, open = false) {
-    return this.add(new THREE.CylinderGeometry(rt, rb, h, seg, 1, open), c, x, y, z, rx, ry, rz);
+    return this.add(
+      new THREE.CylinderGeometry(rt, rb, h, seg, 1, open),
+      c,
+      x,
+      y,
+      z,
+      rx,
+      ry,
+      rz,
+    );
   }
-  sph(r, c, x, y, z, sx = 1, sy = 1, sz = 1, ws = 10, hs = 7, th0 = 0, th1 = Math.PI) {
+  sph(
+    r,
+    c,
+    x,
+    y,
+    z,
+    sx = 1,
+    sy = 1,
+    sz = 1,
+    ws = 10,
+    hs = 7,
+    th0 = 0,
+    th1 = Math.PI,
+  ) {
     return this.add(
       new THREE.SphereGeometry(r, ws, hs, 0, Math.PI * 2, th0, th1),
       c,
@@ -137,10 +180,28 @@ class PB {
     );
   }
   tor(R, r, c, x, y, z, rx, ry, rz, arc = Math.PI * 2, ts = 14) {
-    return this.add(new THREE.TorusGeometry(R, r, 5, ts, arc), c, x, y, z, rx, ry, rz);
+    return this.add(
+      new THREE.TorusGeometry(R, r, 5, ts, arc),
+      c,
+      x,
+      y,
+      z,
+      rx,
+      ry,
+      rz,
+    );
   }
   cone(r, h, c, x, y, z, rx, ry, rz, seg = 10, open = false) {
-    return this.add(new THREE.ConeGeometry(r, h, seg, 1, open), c, x, y, z, rx, ry, rz);
+    return this.add(
+      new THREE.ConeGeometry(r, h, seg, 1, open),
+      c,
+      x,
+      y,
+      z,
+      rx,
+      ry,
+      rz,
+    );
   }
   // bar between two points
   bar(a, b, r, c, seg = 6) {
@@ -149,15 +210,41 @@ class PB {
     const g = new THREE.CylinderGeometry(r, r, L, seg, 1);
     _q.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize());
     const e = new THREE.Euler().setFromQuaternion(_q);
-    return this.add(g, c, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2, e.x, e.y, e.z);
+    return this.add(
+      g,
+      c,
+      (a[0] + b[0]) / 2,
+      (a[1] + b[1]) / 2,
+      (a[2] + b[2]) / 2,
+      e.x,
+      e.y,
+      e.z,
+    );
   }
   tube(pts, r, c, seg = 5) {
-    const curve = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(p[0], p[1], p[2])));
-    return this.add(new THREE.TubeGeometry(curve, pts.length * 5, r, seg, false), c);
+    const curve = new THREE.CatmullRomCurve3(
+      pts.map((p) => new THREE.Vector3(p[0], p[1], p[2])),
+    );
+    return this.add(
+      new THREE.TubeGeometry(curve, pts.length * 5, r, seg, false),
+      c,
+    );
   }
   wheel(R, w, x, y, z, tire = RUBBER, hub = STEEL) {
     this.cyl(R, R, w, tire, x, y, z, 0, 0, Math.PI / 2, 14);
-    return this.cyl(R * 0.55, R * 0.55, w * 1.08, hub, x, y, z, 0, 0, Math.PI / 2, 10);
+    return this.cyl(
+      R * 0.55,
+      R * 0.55,
+      w * 1.08,
+      hub,
+      x,
+      y,
+      z,
+      0,
+      0,
+      Math.PI / 2,
+      10,
+    );
   }
   // striped / banded cloth plane in XZ (w along X, d along Z), bands along Z
   cloth(w, d, cols, x, y, z, ry = 0, bands = 8, sag = 0, r = null) {
@@ -167,7 +254,8 @@ class PB {
     for (let i = 0; i < p.count; i++)
       p.setY(
         i,
-        (r ? (r() - 0.5) * 0.012 : 0) - sag * (1 - Math.pow(Math.abs(p.getX(i)) / (w / 2), 2)),
+        (r ? (r() - 0.5) * 0.012 : 0) -
+          sag * (1 - Math.pow(Math.abs(p.getX(i)) / (w / 2), 2)),
       );
     g.computeVertexNormals();
     const ng = g.toNonIndexed();
@@ -179,7 +267,10 @@ class PB {
           ng.attributes.position.getZ(i + 1) +
           ng.attributes.position.getZ(i + 2)) /
         3;
-      const b = Math.min(bands - 1, Math.max(0, Math.floor((zc / d + 0.5) * bands)));
+      const b = Math.min(
+        bands - 1,
+        Math.max(0, Math.floor((zc / d + 0.5) * bands)),
+      );
       _c.setHex(cols[b % cols.length]);
       for (let k = 0; k < 3; k++) {
         col[(i + k) * 3] = _c.r;
@@ -187,7 +278,11 @@ class PB {
         col[(i + k) * 3 + 2] = _c.b;
       }
     }
-    _m4.compose(_v.set(x, y, z), _q.setFromEuler(_e.set(0, ry, 0)), _s.set(1, 1, 1));
+    _m4.compose(
+      _v.set(x, y, z),
+      _q.setFromEuler(_e.set(0, ry, 0)),
+      _s.set(1, 1, 1),
+    );
     ng.applyMatrix4(_m4);
     ng.setAttribute('color', new THREE.BufferAttribute(col, 3));
     this.g.push(ng);
@@ -274,7 +369,10 @@ export function stroller(seed = 1) {
 export function mobilityScooter(seed = 1) {
   const r = rng(seed),
     P = new PB();
-  const body = pk(r, [0x2a6fb5, 0xb5443e, 0x58a55c, 0x8e9094, 0x7a3b8a, 0xc9a043, 0x2f8a86]),
+  const body = pk(
+      r,
+      [0x2a6fb5, 0xb5443e, 0x58a55c, 0x8e9094, 0x7a3b8a, 0xc9a043, 0x2f8a86],
+    ),
     seat = pk(r, [DARK, 0x3a3a3c, 0x5a4636]);
   P.box(0.5, 0.07, 1.0, body, 0, 0.19, 0.02);
   P.box(0.52, 0.2, 0.42, body, 0, 0.3, -0.34);
@@ -292,9 +390,20 @@ export function mobilityScooter(seed = 1) {
   // basket (wire look: dark open box with rim) + item
   P.box(0.32, 0.2, 0.22, 0x2a2c2e, 0, 0.72, 0.46);
   P.box(0.34, 0.015, 0.24, CHROME, 0, 0.825, 0.46);
-  if (r.chance(0.7)) P.cyl(0.04, 0.035, 0.14, pk(r, [0xf0ede6, 0xb5443e]), 0.08, 0.86, 0.46);
+  if (r.chance(0.7))
+    P.cyl(0.04, 0.035, 0.14, pk(r, [0xf0ede6, 0xb5443e]), 0.08, 0.86, 0.46);
   if (r.chance(0.6))
-    P.box(0.14, 0.14, 0.1, pk(r, [CARD, 0xe9e1cf, 0x2f8a86]), -0.07, 0.86, 0.46, 0, 0.3);
+    P.box(
+      0.14,
+      0.14,
+      0.1,
+      pk(r, [CARD, 0xe9e1cf, 0x2f8a86]),
+      -0.07,
+      0.86,
+      0.46,
+      0,
+      0.3,
+    );
   P.cyl(0.035, 0.035, 0.3, CHROME, 0, 0.45, -0.3);
   P.box(0.46, 0.08, 0.42, seat, 0, 0.62, -0.28);
   P.box(0.44, 0.4, 0.07, seat, 0, 0.86, -0.5, -0.1);
@@ -354,8 +463,16 @@ export function bicycle(seed = 1) {
     P.cyl(0.03, 0.03, 0.08, STEEL, 0, R, z, 0, 0, Math.PI / 2);
     for (let i = 0; i < 4; i++)
       P.bar(
-        [0, R + Math.cos(i * 0.785) * (R - 0.03), z + Math.sin(i * 0.785) * (R - 0.03)],
-        [0, R - Math.cos(i * 0.785) * (R - 0.03), z - Math.sin(i * 0.785) * (R - 0.03)],
+        [
+          0,
+          R + Math.cos(i * 0.785) * (R - 0.03),
+          z + Math.sin(i * 0.785) * (R - 0.03),
+        ],
+        [
+          0,
+          R - Math.cos(i * 0.785) * (R - 0.03),
+          z - Math.sin(i * 0.785) * (R - 0.03),
+        ],
         0.003,
         CHROME,
         4,
@@ -424,10 +541,23 @@ export function rollerLuggage(seed = 1) {
     h = r.range(0.5, 0.72);
   P.box(0.38, h, 0.24, c, 0, h / 2 + 0.05, 0);
   for (let i = 1; i < 4; i++)
-    P.box(0.385, 0.012, 0.245, mixHex(c, 0x000000, 0.25), 0, 0.05 + (h * i) / 4, 0);
+    P.box(
+      0.385,
+      0.012,
+      0.245,
+      mixHex(c, 0x000000, 0.25),
+      0,
+      0.05 + (h * i) / 4,
+      0,
+    );
   for (const s of [-1, 1]) {
     P.cyl(0.03, 0.03, 0.03, DARK, s * 0.15, 0.03, -0.09, 0, 0, Math.PI / 2);
-    P.bar([s * 0.09, h + 0.05, -0.09], [s * 0.09, h + 0.45, -0.09], 0.008, CHROME);
+    P.bar(
+      [s * 0.09, h + 0.05, -0.09],
+      [s * 0.09, h + 0.45, -0.09],
+      0.008,
+      CHROME,
+    );
   }
   P.bar([-0.09, h + 0.45, -0.09], [0.09, h + 0.45, -0.09], 0.012, DARK);
   P.box(0.06, 0.09, 0.005, 0xf0ede6, 0.12, h * 0.8, 0.123);
@@ -518,7 +648,9 @@ export function beachUmbrella(seed = 1) {
     b = r.chance(0.6) ? 0xf0ede6 : pk(r, BR),
     tilt = r.range(-0.22, 0.22),
     tz = r.range(-0.15, 0.15);
-  const top = new THREE.Vector3(0, 2.05, 0).applyEuler(new THREE.Euler(tz, 0, tilt));
+  const top = new THREE.Vector3(0, 2.05, 0).applyEuler(
+    new THREE.Euler(tz, 0, tilt),
+  );
   P.bar([0, -0.3, 0], [top.x, top.y, top.z], 0.018, 0xe9e9e9);
   P.sph(0.12, 0xd9c7a0, 0, 0.02, 0, 1, 0.3, 1, 8, 4, 0, Math.PI / 2);
   const g = new THREE.ConeGeometry(1.08, 0.42, 16, 1, true).toNonIndexed();
@@ -614,8 +746,10 @@ export function volleyballNet(seed = 1) {
   }
   P.box(9.1, 0.07, 0.02, 0xf5f5f5, 0, 2.43, 0);
   P.box(9.1, 0.05, 0.02, 0xf5f5f5, 0, 1.45, 0);
-  for (let i = 0; i <= 30; i++) P.box(0.012, 0.95, 0.012, 0x2a2a2a, -4.5 + i * 0.3, 1.94, 0);
-  for (let j = 1; j < 5; j++) P.box(9.0, 0.012, 0.012, 0x2a2a2a, 0, 1.45 + j * 0.19, 0);
+  for (let i = 0; i <= 30; i++)
+    P.box(0.012, 0.95, 0.012, 0x2a2a2a, -4.5 + i * 0.3, 1.94, 0);
+  for (let j = 1; j < 5; j++)
+    P.box(9.0, 0.012, 0.012, 0x2a2a2a, 0, 1.45 + j * 0.19, 0);
   for (const z of [-8, 8]) P.box(8.0, 0.02, 0.05, 0x2a6fb5, 0, 0.012, z);
   for (const x of [-4, 4]) P.box(0.05, 0.02, 16, 0x2a6fb5, x, 0.012, 0);
   return P.build('volleyballNet');
@@ -664,7 +798,10 @@ function umbrellaTop(P, r, x, y, z, R = 1.0) {
         3,
       ),
     );
-    g.setAttribute('uv', new THREE.Float32BufferAttribute([0.5, 1, 0, 0, 1, 0], 2));
+    g.setAttribute(
+      'uv',
+      new THREE.Float32BufferAttribute([0.5, 1, 0, 0, 1, 0], 2),
+    );
     g.computeVertexNormals();
     P.add(g, i % 2 ? a : b);
   }
@@ -722,11 +859,31 @@ export function fruitCart(seed = 1) {
   P.box(0.04, 0.14, 0.85, paint, 0.75, 0.86, 0);
   P.box(0.04, 0.14, 0.85, paint, -0.75, 0.86, 0);
   for (const s of [-1, 1]) {
-    P.tor(0.38, 0.025, 0x3a2a1e, s * 0.82, 0.4, -0.05, 0, Math.PI / 2, 0, Math.PI * 2, 18);
+    P.tor(
+      0.38,
+      0.025,
+      0x3a2a1e,
+      s * 0.82,
+      0.4,
+      -0.05,
+      0,
+      Math.PI / 2,
+      0,
+      Math.PI * 2,
+      18,
+    );
     for (let i = 0; i < 4; i++)
       P.bar(
-        [s * 0.82, 0.4 + Math.cos(i * 0.785) * 0.37, -0.05 + Math.sin(i * 0.785) * 0.37],
-        [s * 0.82, 0.4 - Math.cos(i * 0.785) * 0.37, -0.05 - Math.sin(i * 0.785) * 0.37],
+        [
+          s * 0.82,
+          0.4 + Math.cos(i * 0.785) * 0.37,
+          -0.05 + Math.sin(i * 0.785) * 0.37,
+        ],
+        [
+          s * 0.82,
+          0.4 - Math.cos(i * 0.785) * 0.37,
+          -0.05 - Math.sin(i * 0.785) * 0.37,
+        ],
         0.012,
         wood,
         4,
@@ -773,7 +930,15 @@ export function fruitCart(seed = 1) {
   P.cyl(0.13, 0.02, 0.12, STEEL, -0.3, 1.4, -0.38); // hanging scale
   for (let i = 0; i < 3; i++) {
     P.cyl(0.045, 0.035, 0.11, 0xe8f1f4, 0.55 - i * 0.1, 0.96, 0.36);
-    P.cyl(0.04, 0.035, 0.03, pk(r, [0xe9a23b, 0xd9432b, 0xf08a2c]), 0.55 - i * 0.1, 1.0, 0.36);
+    P.cyl(
+      0.04,
+      0.035,
+      0.03,
+      pk(r, [0xe9a23b, 0xd9432b, 0xf08a2c]),
+      0.55 - i * 0.1,
+      1.0,
+      0.36,
+    );
   } // cups of cut fruit
   return P.anchor('vendor', 0, 0, -0.95)
     .anchor('customer', 0, 0, 1.15)
@@ -786,7 +951,8 @@ export function hotDogStand(seed = 1) {
   P.box(1.3, 0.62, 0.7, 0xc9cdd1, 0, 0.62, 0);
   P.box(1.34, 0.03, 0.74, CHROME, 0, 0.945, 0);
   P.box(1.3, 0.34, 0.02, pk(r, [0xb5443e, 0x2a6fb5, 0xe8d78a]), 0, 0.62, 0.36);
-  for (const s of [-1, 1]) P.wheel(0.2, 0.07, s * 0.7, 0.2, -0.05, RUBBER, 0xc9cdd1);
+  for (const s of [-1, 1])
+    P.wheel(0.2, 0.07, s * 0.7, 0.2, -0.05, RUBBER, 0xc9cdd1);
   P.cyl(0.07, 0.07, 0.04, RUBBER, 0, 0.07, 0.5, 0, 0, Math.PI / 2);
   P.bar([0, 0.3, 0.3], [0, 0.07, 0.5], 0.015, STEEL);
   for (let i = 0; i < 3; i++) {
@@ -795,7 +961,16 @@ export function hotDogStand(seed = 1) {
   } // steam well lids
   P.box(0.5, 0.02, 0.24, 0x2c2e31, 0.3, 0.97, 0.2);
   for (let i = 0; i < 5; i++)
-    P.cyl(0.014, 0.014, 0.15, 0xb5553a, 0.12 + i * 0.09, 0.995, 0.2, Math.PI / 2); // griddle with dogs
+    P.cyl(
+      0.014,
+      0.014,
+      0.15,
+      0xb5553a,
+      0.12 + i * 0.09,
+      0.995,
+      0.2,
+      Math.PI / 2,
+    ); // griddle with dogs
   for (let i = 0; i < 4; i++)
     (P.cyl(
       0.028,
@@ -837,7 +1012,15 @@ export function vendorCart(seed = 1, type = 'coconut') {
         ? pk(r, [0xc9a043, 0xb5443e])
         : pk(r, [0x58a55c, 0x2f8a86, 0xe8d78a]);
   P.box(1.0, 0.6, 0.6, c, 0, 0.58, 0);
-  P.box(1.04, 0.03, 0.64, type === 'icecream' ? CHROME : pk(r, WOOD), 0, 0.895, 0);
+  P.box(
+    1.04,
+    0.03,
+    0.64,
+    type === 'icecream' ? CHROME : pk(r, WOOD),
+    0,
+    0.895,
+    0,
+  );
   for (const s of [-1, 1]) P.wheel(0.16, 0.05, s * 0.55, 0.16, -0.1);
   P.cyl(0.06, 0.06, 0.03, RUBBER, 0, 0.06, 0.38, 0, 0, Math.PI / 2);
   P.bar([-0.4, 0.9, -0.3], [-0.5, 1.0, -0.62], 0.014, STEEL);
@@ -853,7 +1036,8 @@ export function vendorCart(seed = 1, type = 'coconut') {
     P.box(0.4, 0.04, 0.4, CHROME, 0.26, 0.92, 0);
     P.cyl(0.05, 0.03, 0.03, 0xc9a043, 0.42, 1.2, -0.25);
     P.bar([0.42, 0.9, -0.25], [0.42, 1.2, -0.25], 0.006, STEEL);
-    for (let i = 0; i < 4; i++) P.cone(0.03, 0.12, 0xd9b27a, -0.4 + i * 0.07, 0.99, 0.26, Math.PI);
+    for (let i = 0; i < 4; i++)
+      P.cone(0.03, 0.12, 0xd9b27a, -0.4 + i * 0.07, 0.99, 0.26, Math.PI);
   } else {
     P.box(0.5, 0.34, 0.4, 0xdcecf2, -0.2, 1.08, 0);
     P.box(0.52, 0.02, 0.42, CHROME, -0.2, 1.26, 0);
@@ -918,11 +1102,40 @@ export function milkCrate(seed = 1) {
   P.box(0.34, 0.03, 0.34, c, 0, 0.015, 0);
   for (let i = 0; i < 4; i++) {
     const a = (i * Math.PI) / 2;
-    P.box(0.34, 0.06, 0.02, c, Math.sin(a) * 0.16, 0.27, Math.cos(a) * 0.16, 0, a);
-    P.box(0.34, 0.06, 0.02, c, Math.sin(a) * 0.16, 0.12, Math.cos(a) * 0.16, 0, a);
-    P.box(0.03, 0.3, 0.03, c, Math.sin(a + 0.785) * 0.226, 0.15, Math.cos(a + 0.785) * 0.226);
+    P.box(
+      0.34,
+      0.06,
+      0.02,
+      c,
+      Math.sin(a) * 0.16,
+      0.27,
+      Math.cos(a) * 0.16,
+      0,
+      a,
+    );
+    P.box(
+      0.34,
+      0.06,
+      0.02,
+      c,
+      Math.sin(a) * 0.16,
+      0.12,
+      Math.cos(a) * 0.16,
+      0,
+      a,
+    );
+    P.box(
+      0.03,
+      0.3,
+      0.03,
+      c,
+      Math.sin(a + 0.785) * 0.226,
+      0.15,
+      Math.cos(a + 0.785) * 0.226,
+    );
   }
-  if (r.chance(0.6)) P.box(0.3, 0.05, 0.3, pk(r, [0x8a6a46, 0xb5443e, 0x5a6450]), 0, 0.325, 0);
+  if (r.chance(0.6))
+    P.box(0.3, 0.05, 0.3, pk(r, [0x8a6a46, 0xb5443e, 0x5a6450]), 0, 0.325, 0);
   return P.anchor('seat', 0, 0.35, 0).build('milkCrate');
 }
 export function dominoTable(seed = 1) {
@@ -936,14 +1149,52 @@ export function dominoTable(seed = 1) {
     const a = (i * Math.PI) / 2,
       sx = Math.sin(a),
       cz = Math.cos(a);
-    P.box(0.92, 0.035, 0.05, mixHex(wood, 0, 0.2), sx * 0.435, 0.78, cz * 0.435, 0, a);
-    P.box(0.3, 0.012, 0.03, mixHex(wood, 0, 0.3), sx * 0.36, 0.772, cz * 0.36, 0, a);
+    P.box(
+      0.92,
+      0.035,
+      0.05,
+      mixHex(wood, 0, 0.2),
+      sx * 0.435,
+      0.78,
+      cz * 0.435,
+      0,
+      a,
+    );
+    P.box(
+      0.3,
+      0.012,
+      0.03,
+      mixHex(wood, 0, 0.3),
+      sx * 0.36,
+      0.772,
+      cz * 0.36,
+      0,
+      a,
+    );
     const n = r.int(3, 7);
     for (let k = 0; k < n; k++) {
       const off = (k - (n - 1) / 2) * 0.03;
-      P.box(0.024, 0.048, 0.009, 0xf4f0e6, sx * 0.355 + cz * off, 0.8, cz * 0.355 - sx * off, 0, a);
+      P.box(
+        0.024,
+        0.048,
+        0.009,
+        0xf4f0e6,
+        sx * 0.355 + cz * off,
+        0.8,
+        cz * 0.355 - sx * off,
+        0,
+        a,
+      );
     }
-    P.box(0.05, 0.72, 0.05, wood, Math.sin(a + 0.785) * 0.56, 0.36, Math.cos(a + 0.785) * 0.56);
+    P.box(
+      0.05,
+      0.72,
+      0.05,
+      wood,
+      Math.sin(a + 0.785) * 0.56,
+      0.36,
+      Math.cos(a + 0.785) * 0.56,
+    );
   }
   // the line of play: tiles end to end with turns, doubles laid crosswise
   let x = -0.22,
@@ -983,7 +1234,11 @@ export function dominoTable(seed = 1) {
   const m = P.build('dominoTable');
   for (let i = 0; i < 4; i++) {
     const a = (i * Math.PI) / 2;
-    m.userData.anchors['seat' + i] = new THREE.Vector3(Math.sin(a) * 0.86, 0, Math.cos(a) * 0.86);
+    m.userData.anchors['seat' + i] = new THREE.Vector3(
+      Math.sin(a) * 0.86,
+      0,
+      Math.cos(a) * 0.86,
+    );
   }
   return m;
 }
@@ -1001,9 +1256,26 @@ export function barricade(seed = 1) {
     P.bar([s * 0.55, 0, -0.25], [s * 0.55, 1.0, 0], 0.02, 0xe8e8e8);
   }
   for (let i = 0; i < 8; i++)
-    P.box(0.15, 0.2, 0.025, i % 2 ? 0xe8641e : 0xf4f4f4, -0.53 + i * 0.15, 0.82, 0.02);
+    P.box(
+      0.15,
+      0.2,
+      0.025,
+      i % 2 ? 0xe8641e : 0xf4f4f4,
+      -0.53 + i * 0.15,
+      0.82,
+      0.02,
+    );
   for (let i = 0; i < 8; i++)
-    P.box(0.15, 0.12, 0.025, i % 2 ? 0xf4f4f4 : 0xe8641e, -0.53 + i * 0.15, 0.45, 0.13, 0.2);
+    P.box(
+      0.15,
+      0.12,
+      0.025,
+      i % 2 ? 0xf4f4f4 : 0xe8641e,
+      -0.53 + i * 0.15,
+      0.45,
+      0.13,
+      0.2,
+    );
   P.cyl(0.05, 0.05, 0.06, 0xf0a020, 0.4, 1.06, 0, Math.PI / 2);
   return P.build('barricade');
 }
@@ -1019,7 +1291,9 @@ export function wheelbarrow(seed = 1) {
     P.bar([s * 0.26, 0.4, -0.25], [s * 0.26, 0, -0.3], 0.014, STEEL);
     P.bar([s * 0.05, 0.18, 0.62], [s * 0.26, 0.42, 0.3], 0.012, STEEL);
   }
-  return P.anchor('handL', 0.3, 0.6, -0.95).anchor('handR', -0.3, 0.6, -0.95).build('wheelbarrow');
+  return P.anchor('handL', 0.3, 0.6, -0.95)
+    .anchor('handR', -0.3, 0.6, -0.95)
+    .build('wheelbarrow');
 }
 export function shovel(seed = 1) {
   const P = new PB();
@@ -1033,7 +1307,16 @@ export function broom(seed = 1) {
     P = new PB();
   P.cyl(0.013, 0.013, 1.3, pk(r, [0x8a6a46, 0x2a6fb5, 0xb5443e]), 0, -0.45, 0);
   P.box(0.34, 0.05, 0.06, 0x6e4f33, 0, -1.11, 0);
-  P.box(0.34, 0.16, 0.05, pk(r, [0xc9a043, 0x1f1f21, 0xb5443e]), 0, -1.2, 0, 0.12);
+  P.box(
+    0.34,
+    0.16,
+    0.05,
+    pk(r, [0xc9a043, 0x1f1f21, 0xb5443e]),
+    0,
+    -1.2,
+    0,
+    0.12,
+  );
   return P.build('broom');
 }
 export function hoseNozzle() {
@@ -1072,7 +1355,9 @@ export function trashBin(seed = 1) {
   P.box(0.6, 0.06, 0.68, mixHex(c, 0, 0.25), 0, 1.03, 0.0);
   for (const s of [-1, 1]) P.wheel(0.1, 0.04, s * 0.26, 0.1, -0.3);
   P.bar([-0.24, 1.0, -0.36], [0.24, 1.0, -0.36], 0.015, mixHex(c, 0, 0.3));
-  return P.anchor('handL', 0.2, 1.0, -0.36).anchor('handR', -0.2, 1.0, -0.36).build('trashBin');
+  return P.anchor('handL', 0.2, 1.0, -0.36)
+    .anchor('handR', -0.2, 1.0, -0.36)
+    .build('trashBin');
 }
 export function trashBag(seed = 1) {
   const r = rng(seed),
@@ -1093,7 +1378,13 @@ export function fishingRod(seed = 1) {
     P = new PB();
   const L = r.range(2.1, 2.9);
   P.cyl(0.014, 0.014, 0.4, 0x2c2e31, 0, 0, 0.05, Math.PI / 2);
-  P.bar([0, 0, 0.25], [0, 0.55, L], 0.006, pk(r, [0x1f1f21, 0x2a6fb5, 0xb5443e]), 5);
+  P.bar(
+    [0, 0, 0.25],
+    [0, 0.55, L],
+    0.006,
+    pk(r, [0x1f1f21, 0x2a6fb5, 0xb5443e]),
+    5,
+  );
   P.cyl(0.04, 0.04, 0.05, CHROME, 0, -0.06, 0.18, 0, 0, Math.PI / 2);
   for (let i = 1; i < 5; i++)
     P.tor(
@@ -1115,9 +1406,31 @@ export function fishingRod(seed = 1) {
 export function tackleBucket(seed = 1) {
   const r = rng(seed),
     P = new PB();
-  P.cyl(0.15, 0.13, 0.36, pk(r, [0xf0ede6, 0xe8641e, 0x2a6fb5]), 0, 0.18, 0, 0, 0, 0, 12);
+  P.cyl(
+    0.15,
+    0.13,
+    0.36,
+    pk(r, [0xf0ede6, 0xe8641e, 0x2a6fb5]),
+    0,
+    0.18,
+    0,
+    0,
+    0,
+    0,
+    12,
+  );
   P.tor(0.15, 0.006, STEEL, 0, 0.36, 0, 0, 0, 0, Math.PI, 10);
-  P.box(0.36, 0.16, 0.2, pk(r, [0x5a6450, 0x2c2e31, 0xb5a385]), 0.4, 0.08, 0.05, 0, 0.3);
+  P.box(
+    0.36,
+    0.16,
+    0.2,
+    pk(r, [0x5a6450, 0x2c2e31, 0xb5a385]),
+    0.4,
+    0.08,
+    0.05,
+    0,
+    0.3,
+  );
   P.box(0.36, 0.02, 0.2, 0x8e9094, 0.4, 0.17, 0.05, 0, 0.3);
   return P.build('tackleBucket');
 }
@@ -1125,7 +1438,12 @@ export function ringLight(seed = 1) {
   const P = new PB();
   for (let i = 0; i < 3; i++) {
     const a = i * 2.094;
-    P.bar([0, 0.55, 0], [Math.sin(a) * 0.42, 0, Math.cos(a) * 0.42], 0.01, DARK);
+    P.bar(
+      [0, 0.55, 0],
+      [Math.sin(a) * 0.42, 0, Math.cos(a) * 0.42],
+      0.01,
+      DARK,
+    );
   }
   P.cyl(0.013, 0.013, 1.15, DARK, 0, 1.0, 0);
   P.tor(0.23, 0.028, 0xfff6e0, 0, 1.6, 0, 0, 0, 0, Math.PI * 2, 24);
@@ -1152,7 +1470,17 @@ export function guitarCase(seed = 1) {
       (r() - 0.5) * 0.8,
     );
   for (let i = 0; i < 3; i++)
-    P.box(0.066, 0.002, 0.156, 0x6f8f6a, (r() - 0.5) * 0.2, 0.083, (r() - 0.5) * 0.6, 0, r() * 3);
+    P.box(
+      0.066,
+      0.002,
+      0.156,
+      0x6f8f6a,
+      (r() - 0.5) * 0.2,
+      0.083,
+      (r() - 0.5) * 0.6,
+      0,
+      r() * 3,
+    );
   return P.build('guitarCase');
 }
 export function guitar(seed = 1) {
@@ -1191,7 +1519,15 @@ export function tipHat(seed = 1) {
   P.cyl(0.1, 0.085, 0.09, 0x3a2a1e, 0, 0.045, 0, Math.PI, 0, 0, 12, true);
   P.cyl(0.18, 0.18, 0.008, 0x3a2a1e, 0, 0.004, 0, 0, 0, 0, 14);
   for (let i = 0; i < 6; i++)
-    P.cyl(0.012, 0.012, 0.003, 0xc9a043, (r() - 0.5) * 0.1, 0.012, (r() - 0.5) * 0.1);
+    P.cyl(
+      0.012,
+      0.012,
+      0.003,
+      0xc9a043,
+      (r() - 0.5) * 0.1,
+      0.012,
+      (r() - 0.5) * 0.1,
+    );
   P.ds = true;
   return P.build('tipHat');
 }
@@ -1265,7 +1601,15 @@ export function shoppingBags(seed = 1) {
     P = new PB();
   const n = r.int(1, 3);
   for (let i = 0; i < n; i++) {
-    const c = pk(r, [0xf0ede6, 0x1f1f21, 0xe6b3b5, 0xc9a043, 0x2f8a86, 0xb5443e, CARD]),
+    const c = pk(r, [
+        0xf0ede6,
+        0x1f1f21,
+        0xe6b3b5,
+        0xc9a043,
+        0x2f8a86,
+        0xb5443e,
+        CARD,
+      ]),
       h = r.range(0.24, 0.36),
       w = r.range(0.2, 0.3),
       z = (i - (n - 1) / 2) * 0.09;
@@ -1296,7 +1640,13 @@ export function briefcase(seed = 1) {
 export function purse(seed = 1) {
   const r = rng(seed),
     P = new PB();
-  const c = pk(r, [0x5a2e22, 0x1f1f21, 0xc9a043, 0xe6b3b5, 0xf0ede6, 0xb5443e, 0x2f8a86, 0x8a6a46]);
+  const c = pk(
+    r,
+    [
+      0x5a2e22, 0x1f1f21, 0xc9a043, 0xe6b3b5, 0xf0ede6, 0xb5443e, 0x2f8a86,
+      0x8a6a46,
+    ],
+  );
   P.box(0.26, 0.17, 0.09, c, 0, -0.3, 0);
   P.box(0.26, 0.08, 0.095, mixHex(c, 0, 0.2), 0, -0.25, 0);
   P.tor(0.12, 0.006, pk(r, [0xc9a043, DARK]), 0, -0.2, 0, 0, 0, 0, Math.PI, 8);
@@ -1310,8 +1660,18 @@ export function backpack(seed = 1) {
   P.box(0.3, 0.42, 0.16, c, 0, -0.02, -0.1);
   P.sph(0.15, c, 0, 0.19, -0.1, 1, 0.5, 0.55, 8, 4, 0, Math.PI / 2);
   P.box(0.22, 0.16, 0.05, mixHex(c, 0, 0.25), 0, -0.1, -0.2);
-  for (const s of [-1, 1]) P.box(0.05, 0.42, 0.02, mixHex(c, 0, 0.35), s * 0.1, 0.0, 0.0);
-  if (r.chance(0.4)) P.cyl(0.035, 0.035, 0.2, pk(r, [STEEL, 0x2a6fb5, 0xe6b3b5]), 0.17, -0.1, -0.1);
+  for (const s of [-1, 1])
+    P.box(0.05, 0.42, 0.02, mixHex(c, 0, 0.35), s * 0.1, 0.0, 0.0);
+  if (r.chance(0.4))
+    P.cyl(
+      0.035,
+      0.035,
+      0.2,
+      pk(r, [STEEL, 0x2a6fb5, 0xe6b3b5]),
+      0.17,
+      -0.1,
+      -0.1,
+    );
   return P.build('backpack');
 } // origin: between the shoulder blades
 export function duffel(seed = 1) {
@@ -1339,8 +1699,8 @@ export function hat(seed = 1, kind = 'cap') {
   const c = pk(
     r,
     [
-      0x1f1f21, 0xf0ede6, 0x2a3442, 0xb5443e, 0x2f8a86, 0xb5a385, 0xe07f68, 0xc9a043, 0x58a55c,
-      0x5d7598, 0xd95f9a,
+      0x1f1f21, 0xf0ede6, 0x2a3442, 0xb5443e, 0x2f8a86, 0xb5a385, 0xe07f68,
+      0xc9a043, 0x58a55c, 0x5d7598, 0xd95f9a,
     ],
   );
   const LC = (kind === 'cap' || kind === 'capBack') && libGet('cap');
@@ -1377,7 +1737,16 @@ export function hat(seed = 1, kind = 'cap') {
       12,
     );
     P.sph(0.012, c, 0, 0.008, -0.004);
-    P.box(0.05, 0.035, 0.004, pk(r, [0xf0ede6, 0xc9a043, 0x1f1f21, 0xb5443e]), 0, -0.04, 0.1, -0.2);
+    P.box(
+      0.05,
+      0.035,
+      0.004,
+      pk(r, [0xf0ede6, 0xc9a043, 0x1f1f21, 0xb5443e]),
+      0,
+      -0.04,
+      0.1,
+      -0.2,
+    );
   } else if (kind === 'straw') {
     const s = pk(r, [0xd9c08a, 0xcdb27a, 0xe3d2a6]);
     P.cyl(0.092, 0.104, 0.1, s, 0, -0.045, -0.004, 0, 0, 0, 14);
@@ -1438,10 +1807,25 @@ export function sunglasses(seed = 1, clear = false) {
   const r = rng(seed),
     P = new PB();
   const fr = pk(r, [0x111111, 0x3a2a1e, 0xb08a3c, 0xf0ede6, 0xb5443e]),
-    ln = clear ? 0xcfe3ea : pk(r, [0x0c0c0e, 0x1a1208, 0x0b1a22, 0x2a4a5a, 0x5a3a1a]),
+    ln = clear
+      ? 0xcfe3ea
+      : pk(r, [0x0c0c0e, 0x1a1208, 0x0b1a22, 0x2a4a5a, 0x5a3a1a]),
     round = r.chance(0.3);
   for (const s of [-1, 1]) {
-    if (round) P.cyl(0.023, 0.023, 0.005, ln, s * 0.032, 0, 0.012, Math.PI / 2, 0, 0, 10);
+    if (round)
+      P.cyl(
+        0.023,
+        0.023,
+        0.005,
+        ln,
+        s * 0.032,
+        0,
+        0.012,
+        Math.PI / 2,
+        0,
+        0,
+        10,
+      );
     else P.box(0.046, 0.03, 0.005, ln, s * 0.032, 0, 0.012);
     P.box(0.05, 0.005, 0.007, fr, s * 0.032, 0.016, 0.012);
     P.box(0.004, 0.005, 0.1, fr, s * 0.07, 0.008, -0.04);
@@ -1455,7 +1839,19 @@ export function headphones(seed = 1) {
   const c = pk(r, [0x1f1f21, 0xf0ede6, 0x7a7a7a, 0xb5443e, 0x2a6fb5]);
   P.tor(0.105, 0.01, c, 0, -0.1, -0.005, 0, 0, 0, Math.PI, 12);
   for (const s of [-1, 1])
-    P.cyl(0.038, 0.038, 0.03, c, s * 0.1, -0.115, -0.005, 0, 0, Math.PI / 2, 10);
+    P.cyl(
+      0.038,
+      0.038,
+      0.03,
+      c,
+      s * 0.1,
+      -0.115,
+      -0.005,
+      0,
+      0,
+      Math.PI / 2,
+      10,
+    );
   return P.build('headphones');
 }
 export function lanyard(seed = 1) {
@@ -1470,7 +1866,19 @@ export function lanyard(seed = 1) {
 } // origin: base of the neck
 export function stethoscope() {
   const P = new PB();
-  P.tor(0.07, 0.006, 0x2c2e31, 0, -0.03, 0.03, Math.PI / 2 - 0.4, 0, 0, Math.PI * 2, 12);
+  P.tor(
+    0.07,
+    0.006,
+    0x2c2e31,
+    0,
+    -0.03,
+    0.03,
+    Math.PI / 2 - 0.4,
+    0,
+    0,
+    Math.PI * 2,
+    12,
+  );
   P.bar([0.05, -0.05, 0.07], [0.04, -0.3, 0.11], 0.005, 0x2c2e31, 4);
   P.cyl(0.02, 0.02, 0.01, CHROME, 0.04, -0.31, 0.115, Math.PI / 2);
   return P.build('stethoscope');
@@ -1555,7 +1963,19 @@ export function cup(seed = 1, kind = 'coffee') {
     P = new PB();
   if (kind === 'coffee') {
     P.cyl(0.04, 0.03, 0.11, 0xf0ede6, 0, 0.02, 0, 0, 0, 0, 10);
-    P.cyl(0.042, 0.042, 0.012, pk(r, [0x1f1f21, 0xf0ede6, 0x6e4f33]), 0, 0.08, 0, 0, 0, 0, 10);
+    P.cyl(
+      0.042,
+      0.042,
+      0.012,
+      pk(r, [0x1f1f21, 0xf0ede6, 0x6e4f33]),
+      0,
+      0.08,
+      0,
+      0,
+      0,
+      0,
+      10,
+    );
     P.cyl(
       0.039,
       0.034,
@@ -1572,9 +1992,30 @@ export function cup(seed = 1, kind = 'coffee') {
   } else if (kind === 'iced') {
     P.cyl(0.042, 0.032, 0.14, 0xd8c3a0, 0, 0.03, 0, 0, 0, 0, 10);
     P.cyl(0.044, 0.044, 0.01, 0xf0ede6, 0, 0.105, 0, 0, 0, 0, 10);
-    P.cyl(0.004, 0.004, 0.2, pk(r, [0x2f8a86, 0xb5443e, 0x1f1f21]), 0.01, 0.1, 0, 0.1);
+    P.cyl(
+      0.004,
+      0.004,
+      0.2,
+      pk(r, [0x2f8a86, 0xb5443e, 0x1f1f21]),
+      0.01,
+      0.1,
+      0,
+      0.1,
+    );
   } else if (kind === 'bottle') {
-    P.cyl(0.03, 0.03, 0.14, pk(r, [0x6a4a1e, 0x2f5a2a, 0x6a4a1e]), 0, 0.0, 0, 0, 0, 0, 8);
+    P.cyl(
+      0.03,
+      0.03,
+      0.14,
+      pk(r, [0x6a4a1e, 0x2f5a2a, 0x6a4a1e]),
+      0,
+      0.0,
+      0,
+      0,
+      0,
+      0,
+      8,
+    );
     P.cyl(0.012, 0.028, 0.08, 0x6a4a1e, 0, 0.11, 0, 0, 0, 0, 8);
     P.cyl(
       0.031,
@@ -1593,7 +2034,19 @@ export function cup(seed = 1, kind = 'coffee') {
     P.cyl(0.032, 0.032, 0.12, pk(r, BR), 0, 0.0, 0, 0, 0, 0, 10);
     P.cyl(0.03, 0.03, 0.004, CHROME, 0, 0.062, 0);
   } else if (kind === 'party') {
-    P.cyl(0.045, 0.03, 0.12, pk(r, [0xb5443e, 0x2a6fb5]), 0, 0.02, 0, 0, 0, 0, 10);
+    P.cyl(
+      0.045,
+      0.03,
+      0.12,
+      pk(r, [0xb5443e, 0x2a6fb5]),
+      0,
+      0.02,
+      0,
+      0,
+      0,
+      0,
+      10,
+    );
   } else if (kind === 'coconut') {
     P.sph(0.085, 0x5b7a3a, 0, 0, 0, 1, 1.1, 1, 8, 6);
     P.cyl(0.03, 0.03, 0.006, 0xf0ede6, 0, 0.09, 0);
@@ -1601,7 +2054,14 @@ export function cup(seed = 1, kind = 'coffee') {
   } else if (kind === 'icecream') {
     P.cone(0.032, 0.11, 0xd9b27a, 0, -0.02, 0, Math.PI, 0, 0, 8);
     P.sph(0.04, pk(r, [0xf4e6c8, 0xe6b3b5, 0x6e4f33, 0xa6d3bf]), 0, 0.055, 0);
-    if (r.chance(0.5)) P.sph(0.036, pk(r, [0xf4e6c8, 0xe6b3b5, 0x6e4f33, 0xe8d78a]), 0, 0.105, 0);
+    if (r.chance(0.5))
+      P.sph(
+        0.036,
+        pk(r, [0xf4e6c8, 0xe6b3b5, 0x6e4f33, 0xe8d78a]),
+        0,
+        0.105,
+        0,
+      );
   } else if (kind === 'water') {
     P.cyl(0.03, 0.03, 0.17, 0xcfe6f2, 0, 0.02, 0, 0, 0, 0, 8);
     P.cyl(0.014, 0.014, 0.02, pk(r, [0x2a6fb5, 0xf0ede6]), 0, 0.115, 0);
@@ -1616,8 +2076,27 @@ export function cup(seed = 1, kind = 'coffee') {
 export function paperMap(seed = 1) {
   const r = rng(seed),
     P = new PB();
-  P.cloth(0.42, 0.3, [0xe9f0e4, 0xcfe3ea, 0xe9e1cf, 0xcfe6c8], 0, 0, 0, 0, 6, -0.02, r);
-  P.box(0.02, 0.003, 0.02, 0xd9432b, r.range(-0.1, 0.1), 0.004, r.range(-0.05, 0.05));
+  P.cloth(
+    0.42,
+    0.3,
+    [0xe9f0e4, 0xcfe3ea, 0xe9e1cf, 0xcfe6c8],
+    0,
+    0,
+    0,
+    0,
+    6,
+    -0.02,
+    r,
+  );
+  P.box(
+    0.02,
+    0.003,
+    0.02,
+    0xd9432b,
+    r.range(-0.1, 0.1),
+    0.004,
+    r.range(-0.05, 0.05),
+  );
   return P.build('paperMap');
 }
 export function cigarette() {
@@ -1638,7 +2117,18 @@ export function flyers(seed = 1) {
   const r = rng(seed),
     P = new PB();
   for (let i = 0; i < 4; i++)
-    P.box(0.11, 0.16, 0.002, pk(r, BR), 0, 0, i * 0.003, 0, 0, r.range(-0.1, 0.1));
+    P.box(
+      0.11,
+      0.16,
+      0.002,
+      pk(r, BR),
+      0,
+      0,
+      i * 0.003,
+      0,
+      0,
+      r.range(-0.1, 0.1),
+    );
   return P.build('flyers');
 }
 export function squeegee() {

@@ -125,14 +125,19 @@ function groupBy(list, keyOf) {
 }
 
 const report = { tag: o.tag || null, q: o.q || '', areas: [], totals: {} };
-const pageJs = fs.readFileSync(new URL('./phantomsPage.js', import.meta.url), 'utf8');
+const pageJs = fs.readFileSync(
+  new URL('./phantomsPage.js', import.meta.url),
+  'utf8',
+);
 
 await withBrowser({ width: 960, height: 540, maxSeconds: 2400 }, async (b) => {
   await b.send('Page.addScriptToEvaluateOnNewDocument', { source: OWNER_HOOK });
   await b.goto('http://127.0.0.1:5200/?mute' + (o.q || ''));
   await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 600);
   await startGame(b);
-  await b.eval(`(() => { game.timeExternal = true; game.timeOfDay = 12; return 1; })()`);
+  await b.eval(
+    `(() => { game.timeExternal = true; game.timeOfDay = 12; return 1; })()`,
+  );
   await b.eval(pageJs);
 
   for (const name of AREA_LIST) {
@@ -184,10 +189,15 @@ await withBrowser({ width: 960, height: 540, maxSeconds: 2400 }, async (b) => {
     const area = { name, center: [ax, az], stops: [] };
     let first = true;
     for (const [x, z] of stops) {
-      await b.eval(`(() => { game.teleport(${x}, undefined, ${z}); return 1; })()`);
+      await b.eval(
+        `(() => { game.teleport(${x}, undefined, ${z}); return 1; })()`,
+      );
       await b.sleep(first ? 9000 : 3500);
       first = false;
-      await b.waitFor(`!game.city.collidersReadyAt || game.city.collidersReadyAt(${x}, ${z})`, 60);
+      await b.waitFor(
+        `!game.city.collidersReadyAt || game.city.collidersReadyAt(${x}, ${z})`,
+        60,
+      );
       await b.sleep(1500);
       const r = JSON.parse(
         await b.eval(
@@ -260,7 +270,8 @@ for (const a of report.areas) {
 function clusterOf(list, keyName) {
   const m = new Map();
   for (const f of list) {
-    const k = Math.round(f.x / 2) + ',' + Math.round(f.z / 2) + ',' + f[keyName];
+    const k =
+      Math.round(f.x / 2) + ',' + Math.round(f.z / 2) + ',' + f[keyName];
     const e = m.get(k);
     if (e) {
       e.n++;
@@ -276,7 +287,9 @@ const miC = clusterOf(missing, 'mesh');
 const roadPhC = clusterOf(roadPhantoms, 'owner');
 report.totals = {
   roadKm: +(roadM / 1000).toFixed(2),
-  roadPhantomsPerKm: +(roadPhC.length / Math.max(0.001, roadM / 1000)).toFixed(2),
+  roadPhantomsPerKm: +(roadPhC.length / Math.max(0.001, roadM / 1000)).toFixed(
+    2,
+  ),
   phantomClusters: phC.length,
   phantomClustersInView: phC.filter((f) => f.inView !== false).length,
   staticPhantomClusters: phC.filter((f) => f.body !== 'dynamic').length,

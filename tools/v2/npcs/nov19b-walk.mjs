@@ -20,7 +20,10 @@ const WOMEN = 'p05,p30,p21,p170,p01';
 await withBrowser({ width: 1400, height: 700, maxSeconds: 200 }, async (b) => {
   const shots = [
     ['walk_men_side', `ids=${MEN}&pose=walk&cam=side&cols=5&spacing=1.1&t=1.3`],
-    ['walk_women_side', `ids=${WOMEN}&pose=walk&cam=side&cols=5&spacing=1.1&t=1.3`],
+    [
+      'walk_women_side',
+      `ids=${WOMEN}&pose=walk&cam=side&cols=5&spacing=1.1&t=1.3`,
+    ],
     ['walk_men_34', `ids=${MEN}&pose=walk&cam=34&cols=5&spacing=1.1&t=2.1`],
     ['walk_women_34', `ids=${WOMEN}&pose=walk&cam=34&cols=5&spacing=1.1&t=2.1`],
     ['run_side', `ids=p02,p05,p12&pose=run&cam=side&cols=3&spacing=1.3&t=1.2`],
@@ -31,7 +34,11 @@ await withBrowser({ width: 1400, height: 700, maxSeconds: 200 }, async (b) => {
       await b.waitFor('window.ready === true', 90);
       await b.sleep(600);
       if (name === 'walk_men_side') {
-        console.log(tag, 'speeds', await b.eval('JSON.stringify(window.stats.speeds)'));
+        console.log(
+          tag,
+          'speeds',
+          await b.eval('JSON.stringify(window.stats.speeds)'),
+        );
       }
       await b.screenshot(`${D}/${tag}_${name}.png`);
     }

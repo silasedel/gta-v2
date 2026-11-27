@@ -102,7 +102,8 @@ function resolveExact(rel) {
   try {
     if (fs.statSync(cur).isDirectory()) {
       const e = entries(cur);
-      if (e && e.has('index.html')) return { file: path.join(cur, 'index.html') };
+      if (e && e.has('index.html'))
+        return { file: path.join(cur, 'index.html') };
       return { why: 'directory' };
     }
   } catch (x) {
@@ -135,7 +136,9 @@ const srv = http.createServer((req, res) => {
   const fail = (why, disk) => {
     misses.push({ url: p, why, disk });
     flush();
-    console.log(`404 ${why.padEnd(8)} ${p}${disk ? '   (disk: ' + disk + ')' : ''}`);
+    console.log(
+      `404 ${why.padEnd(8)} ${p}${disk ? '   (disk: ' + disk + ')' : ''}`,
+    );
     res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end('<h1>404</h1>');
   };
@@ -160,12 +163,16 @@ const srv = http.createServer((req, res) => {
     return;
   }
   const gz =
-    GZIP.test(type) && /\bgzip\b/.test(req.headers['accept-encoding'] || '') && st.size > 512;
+    GZIP.test(type) &&
+    /\bgzip\b/.test(req.headers['accept-encoding'] || '') &&
+    st.size > 512;
   // Range requests (media elements stream with them)
-  const range = !gz && req.headers.range && /bytes=(\d*)-(\d*)/.exec(req.headers.range);
+  const range =
+    !gz && req.headers.range && /bytes=(\d*)-(\d*)/.exec(req.headers.range);
   if (range) {
     const start = range[1] ? +range[1] : st.size - +range[2],
-      end = range[1] && range[2] ? Math.min(+range[2], st.size - 1) : st.size - 1;
+      end =
+        range[1] && range[2] ? Math.min(+range[2], st.size - 1) : st.size - 1;
     res.writeHead(206, {
       ...h,
       'Accept-Ranges': 'bytes',
@@ -190,7 +197,11 @@ const srv = http.createServer((req, res) => {
       .pipe(res);
     return;
   }
-  res.writeHead(200, { ...h, 'Accept-Ranges': 'bytes', 'Content-Length': st.size });
+  res.writeHead(200, {
+    ...h,
+    'Accept-Ranges': 'bytes',
+    'Content-Length': st.size,
+  });
   if (req.method === 'HEAD') {
     res.end();
     return;

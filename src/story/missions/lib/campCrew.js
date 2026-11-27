@@ -1,7 +1,7 @@
 // The gang at the swamp camp (storyboard panels 10-11): armed members who stand their posts until they notice Nico,
 // then the whole camp fights. Sneak (stay out of their sight, keep low and slow, quiet kills) or go loud.
 //
-//   const crew = createCampCrew(ctx, { name: 'crew', posts, kit });
+//   const crew = createCampCrew(ctx, { name: 'crew', posts, kit, cand });   cand(personMeta) picks who
 //   crew.update(dt)        every frame of the camp steps (perception, alert, gunfire)
 //   crew.alerted           true once anyone raised the alarm
 //   crew.alive()           members still standing
@@ -42,13 +42,104 @@ export function createCampCrew(ctx, opts) {
   let suspicion = 0;
 
   // one muzzle-flash light shared by the crew (a short warm pop where a gun fires; never more than one)
-  const flash = new THREE.PointLight(0xffc27a, 0, 9, 2);
+  const flash = new THREE.PointLight(0xffc27a, 0, 5, 2);
   flash.castShadow = false;
   game.scene.add(flash);
   let flashT = 0;
   ctx.track(flash, () => {
     flash.parent?.remove(flash);
     flash.dispose?.();
+  });
+
+  // Tracer glow: a hot streak along each shot's path that dies in a tenth of a second (the combat track's tracer is
+  // a thin line; this gives the firefight its warm glow in the dusk). A small pool, additive, no lights.
+  const glowGeo = new THREE.CylinderGeometry(0.008, 0.008, 1, 5, 1, true);
+  const glowMat = new THREE.MeshBasicMaterial({
+    color: 0xffb35a,
+    transparent: true,
+    opacity: 0,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    fog: false,
+  });
+  const glows = [];
+  for (let i = 0; i < 6; i++) {
+    const g = new THREE.Mesh(glowGeo, glowMat.clone());
+    g.visible = false;
+    g.frustumCulled = false;
+    g.userData.life = 0;
+    game.scene.add(g);
+    glows.push(g);
+  }
+  let glowNext = 0;
+  // a small, sharp muzzle star (the shared fx flash bloomed into a big yellow blob at this distance)
+  const starTex = (() => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 32;
+    const g2 = c.getContext('2d');
+    const gr = g2.createRadialGradient(16, 16, 0, 16, 16, 16);
+    gr.addColorStop(0, 'rgba(255, 240, 200, 1)');
+    gr.addColorStop(0.25, 'rgba(255, 180, 90, 0.8)');
+    gr.addColorStop(1, 'rgba(255, 120, 40, 0)');
+    g2.fillStyle = gr;
+    g2.fillRect(0, 0, 32, 32);
+    g2.fillStyle = 'rgba(255, 230, 180, 0.9)';
+    g2.fillRect(15, 2, 2, 28);
+    g2.fillRect(2, 15, 28, 2);
+    return new THREE.CanvasTexture(c);
+  })();
+  const star = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: starTex,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      transparent: true,
+      fog: false,
+    }),
+  );
+  star.scale.setScalar(0.22);
+  star.visible = false;
+  game.scene.add(star);
+  let starT = 0;
+  function muzzlePop(at) {
+    star.position.copy(at);
+    star.material.rotation = Math.random() * Math.PI;
+    star.visible = true;
+    starT = 0.04;
+  }
+  const _up = new THREE.Vector3(0, 1, 0);
+  function glowStreak(a, b) {
+    const g = glows[glowNext++ % glows.length];
+    const len = a.distanceTo(b);
+    g.position.copy(a).add(b).multiplyScalar(0.5);
+    g.quaternion.setFromUnitVectors(_up, _d.subVectors(b, a).normalize());
+    g.scale.set(1, len, 1);
+    g.material.opacity = 0.55;
+    g.userData.life = 0.06;
+    g.visible = true;
+  }
+  function fadeGlows(dt) {
+    if (starT > 0) {
+      starT -= dt;
+      if (starT <= 0) star.visible = false;
+    }
+    for (const g of glows) {
+      if (g.userData.life <= 0) continue;
+      g.userData.life -= dt;
+      g.material.opacity = Math.max(0, g.userData.life / 0.06) * 0.55;
+      if (g.userData.life <= 0) g.visible = false;
+    }
+  }
+  ctx.track(glows, () => {
+    for (const g of glows) {
+      g.parent?.remove(g);
+      g.material.dispose();
+    }
+    glowGeo.dispose();
+    glowMat.dispose();
+    star.parent?.remove(star);
+    star.material.dispose();
+    starTex.dispose();
   });
 
   for (let i = 0; i < opts.posts.length; i++) addMember(opts.posts[i], i);
@@ -58,14 +149,30 @@ export function createCampCrew(ctx, opts) {
     const y = game.city?.groundHeightAt?.(post.x, post.z) ?? 0;
     const pos = new THREE.Vector3(post.x, y, post.z);
     const outfit = post.poacher ? 'poacher' : 'gang';
-    const p = game.peds?.spawnAt?.(pos, { outfit, pin: true });
+    // opts.cand (story6): the user's own gang / security people in their own clothes, the kit only as a fallback
+    let p = game.peds?.spawnAt?.(pos, { outfit, pin: true, cand: opts.cand });
+    const own = !!(
+      p &&
+      opts.cand &&
+      p.char?.personMeta &&
+      opts.cand(p.char.personMeta)
+    );
+    if (!p && opts.cand) p = game.peds?.spawnAt?.(pos, { outfit, pin: true });
     if (!p) return;
-    if (!post.poacher) applyKit(game, p, opts.kit || SAWGRASS_KIT, 31 + i * 7);
+    if (!post.poacher && !own)
+      applyKit(game, p, opts.kit || SAWGRASS_KIT, 31 + i * 7);
     p.pinned = 1e9;
     p.health = post.health ?? 90;
     p.v21 = { story: ctx.mission?.id || 'intro2.swamp', gang: true };
     holdPost(p, post);
-    const m = { p, post, sus: 0, fireCd: 1 + Math.random(), gun: null, dead: false };
+    const m = {
+      p,
+      post,
+      sus: 0,
+      fireCd: 1 + Math.random(),
+      gun: null,
+      dead: false,
+    };
     giveGun(m, post.gun || (i % 3 === 2 ? 'revolver' : 'pistol'));
     members.push(m);
     ctx.h[name].push(p);
@@ -86,7 +193,14 @@ export function createCampCrew(ctx, opts) {
     p.nav = null;
     p.stateT = 1e9;
     p.styleT = 2 + Math.random() * 3;
-    p.group = { members: [p], center, props: [], talk: !!post.talk, spk: 0, spkT: 3 };
+    p.group = {
+      members: [p],
+      center,
+      props: [],
+      talk: !!post.talk,
+      spk: 0,
+      spkT: 3,
+    };
     if (post.talk && opts.groups?.[post.talk]) {
       // members with the same talk key share one conversation (around the fire)
       const g = opts.groups[post.talk];
@@ -166,7 +280,8 @@ export function createCampCrew(ctx, opts) {
     _d.multiplyScalar(1 / len);
     try {
       const QF = R.QueryFilterFlags;
-      const flags = QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS;
+      const flags =
+        QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS;
       const ray = new R.Ray(_a, _d);
       const hit = W.castRay(ray, len - 0.6, true, flags);
       return !hit;
@@ -196,7 +311,10 @@ export function createCampCrew(ctx, opts) {
     else _a.set(p.pos.x, p.pos.y + 1.35, p.pos.z);
     const pp = P.position;
     const speed = P.state?.speed || 0;
-    const hitChance = Math.max(0.06, Math.min(0.34, 0.34 - d * 0.007 - speed * 0.03));
+    const hitChance = Math.max(
+      0.06,
+      Math.min(0.34, 0.34 - d * 0.007 - speed * 0.03),
+    );
     const hit = Math.random() < hitChance;
     const miss = hit ? 0 : 1 + Math.random() * 1.6;
     _b.set(
@@ -207,11 +325,15 @@ export function createCampCrew(ctx, opts) {
     try {
       if (G?.tracer) G.tracer(_a.clone(), _b.clone(), { speed: 380 });
       _d.subVectors(_b, _a).normalize();
-      game.fx?.muzzleFlash?.(_a.clone(), _d.clone());
+      muzzlePop(_a);
       flash.position.copy(_a);
-      flash.intensity = 14;
-      flashT = 0.07;
-      game.audio?.play?.('pistol', { position: { x: _a.x, y: _a.y, z: _a.z }, volume: 0.85 });
+      flash.intensity = 8;
+      flashT = 0.04;
+      glowStreak(_a, _b);
+      game.audio?.play?.('pistol', {
+        position: { x: _a.x, y: _a.y, z: _a.z },
+        volume: 0.85,
+      });
     } catch (e) {
       /* fx are optional */
     }
@@ -243,6 +365,7 @@ export function createCampCrew(ctx, opts) {
 
   // ---------------------------------------------------------------- every frame
   function update(dt) {
+    fadeGlows(dt);
     if (flashT > 0) {
       flashT -= dt;
       if (flashT <= 0) flash.intensity = 0;
@@ -267,9 +390,11 @@ export function createCampCrew(ctx, opts) {
       const d = Math.sqrt(dx * dx + dz * dz);
       if (!alerted) {
         const k = P.health > 0 ? seeing(m) : 0;
-        if (k > 0) m.sus = Math.min(1, m.sus + (dt * (0.4 + 2.2 * k * k)) / NOTICE_S);
+        if (k > 0)
+          m.sus = Math.min(1, m.sus + (dt * (0.4 + 2.2 * k * k)) / NOTICE_S);
         else m.sus = Math.max(0, m.sus - dt * 0.15);
-        if (m.sus > 0.35 && k > 0) p.heading = turnTo(p.heading, Math.atan2(dx, dz), dt * 2);
+        if (m.sus > 0.35 && k > 0)
+          p.heading = turnTo(p.heading, Math.atan2(dx, dz), dt * 2);
         if (m.sus >= 1) alert('seen');
         if (m.sus > best) best = m.sus;
         continue;

@@ -8,8 +8,19 @@ import {
   categories,
   brandErrors,
 } from './brands/index.js';
-import { DISTRICTS, TIERS, SIGN_TYPES, PACKAGING_STYLES } from './brands/define.js';
-import { families, getFamily, familiesFor, pickFamily, familyKinds } from './families.js';
+import {
+  DISTRICTS,
+  TIERS,
+  SIGN_TYPES,
+  PACKAGING_STYLES,
+} from './brands/define.js';
+import {
+  families,
+  getFamily,
+  familiesFor,
+  pickFamily,
+  familyKinds,
+} from './families.js';
 import {
   products,
   getProduct,
@@ -32,7 +43,10 @@ import * as util from './util.js';
 let readyPromise = null;
 // Resolves when bundled fonts (if any) are registered. Logos drawn before this may use fallback faces.
 export function ready() {
-  return readyPromise || (readyPromise = loadFonts(assetBase() + 'fonts/').then(() => true));
+  return (
+    readyPromise ||
+    (readyPromise = loadFonts(assetBase() + 'fonts/').then(() => true))
+  );
 }
 
 export {

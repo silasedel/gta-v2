@@ -49,11 +49,15 @@ await withBrowser({ width: 960, height: 540, maxSeconds: 1200 }, async (b) => {
     );
   console.log('places', JSON.stringify(places));
   rep.reliefStats = JSON.parse(
-    await b.eval('JSON.stringify(game.miamiData.terrainHeightAt.reliefStats || null)'),
+    await b.eval(
+      'JSON.stringify(game.miamiData.terrainHeightAt.reliefStats || null)',
+    ),
   );
   console.log('relief', JSON.stringify(rep.reliefStats));
   for (const pl of places) {
-    await b.eval(`(() => { game.teleport(${pl[0]}, undefined, ${pl[1]}, 0); return 1; })()`);
+    await b.eval(
+      `(() => { game.teleport(${pl[0]}, undefined, ${pl[1]}, 0); return 1; })()`,
+    );
     await b.sleep(15000);
     for (let i = 0; i < 30; i++) {
       const q = await b.eval('(game.city?.streamer?.pending?.() ?? 0)');
@@ -94,7 +98,9 @@ await withBrowser({ width: 960, height: 540, maxSeconds: 1200 }, async (b) => {
     r.carOff = cs.filter((v) => Math.abs(v - med) > 0.1).length;
     r.carMed = med;
     r.feet = feet;
-    r.feetBad = feet.filter((v) => v !== null && (v > 0.05 || v < -0.15)).length;
+    r.feetBad = feet.filter(
+      (v) => v !== null && (v > 0.05 || v < -0.15),
+    ).length;
     rep.places[pl.join(',')] = r;
     console.log(
       pl.join(','),
@@ -115,4 +121,7 @@ await withBrowser({ width: 960, height: 540, maxSeconds: 1200 }, async (b) => {
     console.log('ERRORS', rep.errors.join('\n'));
   }
 });
-fs.writeFileSync(`docs/v2/reports/ground-grounding-${SET}.json`, JSON.stringify(rep, null, 1));
+fs.writeFileSync(
+  `docs/v2/reports/ground-grounding-${SET}.json`,
+  JSON.stringify(rep, null, 1),
+);

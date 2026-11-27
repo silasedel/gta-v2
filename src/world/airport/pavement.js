@@ -34,7 +34,9 @@ function triangulate(polys, ground, f, tile) {
     idx = [];
   for (const p of polys) {
     const outer = p.o.map(([x, z]) => new THREE.Vector2(x, z)),
-      holes = (p.h || []).map((h) => h.map(([x, z]) => new THREE.Vector2(x, z)));
+      holes = (p.h || []).map((h) =>
+        h.map(([x, z]) => new THREE.Vector2(x, z)),
+      );
     if (THREE.ShapeUtils.isClockWise(outer)) outer.reverse();
     for (const h of holes) if (!THREE.ShapeUtils.isClockWise(h)) h.reverse();
     const tris = THREE.ShapeUtils.triangulateShape(outer, holes),
@@ -158,14 +160,23 @@ export async function buildPavement(ap, { renderer, ground, group }) {
     }),
   );
   let order = 0;
-  for (const kind of ['forecourt', 'apron', 'shoulder', 'taxiway', 'blast', 'runway']) {
+  for (const kind of [
+    'forecourt',
+    'apron',
+    'shoulder',
+    'taxiway',
+    'blast',
+    'runway',
+  ]) {
     const polys = ap.pave?.[kind];
     if (!polys?.length) continue;
     const g = triangulate(polys, ground, F, SETS[kind][1]);
     if (!g) continue;
     const s = sets[kind];
     const mat = new THREE.MeshStandardMaterial({
-      color: Array.isArray(TINT[kind]) ? new THREE.Color().setRGB(...TINT[kind]) : TINT[kind],
+      color: Array.isArray(TINT[kind])
+        ? new THREE.Color().setRGB(...TINT[kind])
+        : TINT[kind],
       roughness: 0.92,
       metalness: 0,
       polygonOffset: true,
@@ -190,7 +201,11 @@ export async function buildPavement(ap, { renderer, ground, group }) {
     group.add(m);
     out.push(m);
     try {
-      if (!GM.off) GM.register(m, kind === 'apron' || kind === 'forecourt' ? 'paved' : 'asphalt');
+      if (!GM.off)
+        GM.register(
+          m,
+          kind === 'apron' || kind === 'forecourt' ? 'paved' : 'asphalt',
+        );
     } catch (e) {
       /* the mask is optional */
     }

@@ -11,7 +11,12 @@
 //   mapLayers.places [{ name, kind: 'district|town|key|island|park|lake|airport|region|beach', x, z, r }]
 //   mapLayers.pois   [{ x, z, type, name }]      roadGraph.edges[].ref ('I 95', 'US 1', 'SR 836', 'CR 905')
 //   city.seabedDepthAt(x, z) -> meters (water depth bands)      city.mapBoundary (playable ring; outside is dimmed)
-import { boundaryFor, pointInRing, ringBounds } from '../mapBoundary.js';
+import {
+  boundaryFor,
+  noLandInWorld,
+  pointInRing,
+  ringBounds,
+} from '../mapBoundary.js';
 import { drawIcon } from '../core/icons.js';
 import { clamp, hash32, roundRect, TAU } from '../core/dom.js';
 
@@ -211,35 +216,62 @@ export const POI_CATS = [
   ['marina', 'Marinas and docks', 'anchor', '#5fd0e6'],
   ['transit', 'Transit and airports', 'bus', '#b7c2d6'],
   ['landmark', 'Parks and landmarks', 'tree', '#8fd69a'],
-].map(([id, label, icon, color], i) => ({ id, label, icon, color, rank: 100 - i * 3 }));
+].map(([id, label, icon, color], i) => ({
+  id,
+  label,
+  icon,
+  color,
+  rank: 100 - i * 3,
+}));
 const CAT = Object.fromEntries(POI_CATS.map((c) => [c.id, c]));
 export function poiCategory(type) {
   const t = String(type || '').toLowerCase();
   if (/gun|arms|ammo|weapon/.test(t)) return 'guns';
   if (/cafe|coffee|ventanita|bakery|donut|juice|tea/.test(t)) return 'coffee';
-  if (/bar\b|^bar|pub|club|lounge|nightclub|biergarten|cantina|casino/.test(t)) return 'nightlife';
+  if (/bar\b|^bar|pub|club|lounge|nightclub|biergarten|cantina|casino/.test(t))
+    return 'nightlife';
   if (
     /restaurant|fast_food|fastfood|food|diner|pizza|taco|burger|ice_cream|icecream|sushi|deli\b|bbq/.test(
       t,
     )
   )
     return 'food';
-  if (/convenience|grocery|supermarket|bodega|liquor|market|greengrocer|butcher|seafood/.test(t))
+  if (
+    /convenience|grocery|supermarket|bodega|liquor|market|greengrocer|butcher|seafood/.test(
+      t,
+    )
+  )
     return 'grocery';
-  if (/cloth|apparel|fashion|boutique|shoe|sneaker|jewel|sport|surf|swim|tailor|outfit/.test(t))
+  if (
+    /cloth|apparel|fashion|boutique|shoe|sneaker|jewel|sport|surf|swim|tailor|outfit/.test(
+      t,
+    )
+  )
     return 'clothing';
   if (/fuel|gas/.test(t)) return 'gas';
   if (
-    /car_repair|garage|mechanic|car_wash|carwash|tyres|tires|car\b|dealer|auto|impound|tow/.test(t)
+    /car_repair|garage|mechanic|car_wash|carwash|tyres|tires|car\b|dealer|auto|impound|tow/.test(
+      t,
+    )
   )
     return 'garage';
   if (/bank|atm|pawn|exchange/.test(t)) return 'bank';
-  if (/hospital|clinic|pharm|doctor|dentist|chemist|medical/.test(t)) return 'health';
-  if (/police|fire_station|firestation|sheriff|courthouse|ranger/.test(t)) return 'police';
+  if (/hospital|clinic|pharm|doctor|dentist|chemist|medical/.test(t))
+    return 'health';
+  if (/police|fire_station|firestation|sheriff|courthouse|ranger/.test(t))
+    return 'police';
   if (/hotel|motel|hostel|resort|guest/.test(t)) return 'hotel';
-  if (/barber|hair|salon|beauty|gym|fitness|tattoo|spa|laundr|dry_clean/.test(t)) return 'service';
-  if (/marina|dock|slip|boat|ferry|pier|harbour|harbor/.test(t)) return 'marina';
-  if (/bus|station|airport|aerodrome|terminal|transit|mover|trolley|helipad|parking/.test(t))
+  if (
+    /barber|hair|salon|beauty|gym|fitness|tattoo|spa|laundr|dry_clean/.test(t)
+  )
+    return 'service';
+  if (/marina|dock|slip|boat|ferry|pier|harbour|harbor/.test(t))
+    return 'marina';
+  if (
+    /bus|station|airport|aerodrome|terminal|transit|mover|trolley|helipad|parking/.test(
+      t,
+    )
+  )
     return 'transit';
   if (
     /park|museum|attraction|viewpoint|theatre|theater|cinema|stadium|church|worship|school|library|beach|zoo|monument|arts/.test(
@@ -292,7 +324,9 @@ export function createMapCore(game, ctx) {
     return !!(
       c &&
       c.mapLayers &&
-      (Array.isArray(c.mapLayers.land) || Array.isArray(c.mapLayers.roadEdges) || c.roadGraph)
+      (Array.isArray(c.mapLayers.land) ||
+        Array.isArray(c.mapLayers.roadEdges) ||
+        c.roadGraph)
     );
   };
 
@@ -308,7 +342,11 @@ export function createMapCore(game, ctx) {
     if (ring) {
       const rb = ringBounds(ring);
       inside = (x, z) =>
-        x >= rb.minX && x <= rb.maxX && z >= rb.minZ && z <= rb.maxZ && pointInRing(ring, x, z);
+        x >= rb.minX &&
+        x <= rb.maxX &&
+        z >= rb.minZ &&
+        z <= rb.maxZ &&
+        pointInRing(ring, x, z);
     }
     const add = (layer, item, bb) => {
       const rec = { layer, item, bb },
@@ -330,10 +368,26 @@ export function createMapCore(game, ctx) {
     };
     const polys = (arr, layer, kindFn) => {
       for (const p of Array.isArray(arr) ? arr : []) {
-        const rings = ringsOf(p).filter((r) => Array.isArray(r) && r.length > 2);
-        if (rings.length) add(layer, { rings, kind: kindFn ? kindFn(p) : null }, bboxOf(rings));
+        const rings = ringsOf(p).filter(
+          (r) => Array.isArray(r) && r.length > 2,
+        );
+        if (!rings.length) continue;
+        const bb = bboxOf(rings);
+        if (layer !== 'water' && notInWorld(bb)) continue;
+        if (layer !== 'water' && noLandInWorld(rings, bb, waterAt)) continue;
+        add(layer, { rings, kind: kindFn ? kindFn(p) : null }, bb);
       }
     };
+    // Nov 25 (user: "on the map it's an island but it's not there in real life"): the tiny offshore specks the world
+    // turns into open water (data.js isIslet, the same test tilebuild's land base uses) are not drawn on the map either
+    const isIsletAt = game.miamiData?.isIsletAt;
+    // and the larger ones the world draws as open water all the same (mapBoundary.js noLandInWorld)
+    const waterAt = c.isWater ? (x, z) => c.isWater(x, z) : null;
+    const notInWorld = (bb) =>
+      !!isIsletAt &&
+      bb[2] - bb[0] < 270 &&
+      bb[3] - bb[1] < 270 &&
+      isIsletAt((bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2);
     polys(L.land, 'land');
     polys(L.beach, 'beach');
     polys(L.park, 'park');
@@ -432,7 +486,9 @@ export function createMapCore(game, ctx) {
             const e = cs[0];
             used.add(e);
             pts = pts.concat(
-              key(e.pts[0]) === key(tail) ? e.pts.slice(1) : e.pts.slice(0, -1).reverse(),
+              key(e.pts[0]) === key(tail)
+                ? e.pts.slice(1)
+                : e.pts.slice(0, -1).reverse(),
             );
           }
           pts.reverse();
@@ -440,7 +496,10 @@ export function createMapCore(game, ctx) {
         let len = 0;
         const cum = [0];
         for (let i = 1; i < pts.length; i++) {
-          len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+          len += Math.hypot(
+            pts[i][0] - pts[i - 1][0],
+            pts[i][1] - pts[i - 1][1],
+          );
           cum.push(len);
         }
         chains.push({
@@ -456,7 +515,11 @@ export function createMapCore(game, ctx) {
     }
     const db = c.bounds,
       rb = ring ? ringBounds(ring) : null;
-    const bounds = db ? { ...db } : rb ? { ...rb } : { minX: bx0, maxX: bx1, minZ: bz0, maxZ: bz1 };
+    const bounds = db
+      ? { ...db }
+      : rb
+        ? { ...rb }
+        : { minX: bx0, maxX: bx1, minZ: bz0, maxZ: bz1 };
     if (rb && db) {
       bounds.minX = Math.min(db.minX, rb.minX);
       bounds.maxX = Math.max(db.maxX, rb.maxX);
@@ -541,7 +604,9 @@ export function createMapCore(game, ctx) {
         for (let i = 0; i < N; i++) {
           let d = 0;
           try {
-            d = +b.depthAt(x0 + ((i + 0.5) / N) * S, z0 + ((j + 0.5) / N) * S) || 0;
+            d =
+              +b.depthAt(x0 + ((i + 0.5) / N) * S, z0 + ((j + 0.5) / N) * S) ||
+              0;
           } catch (e) {
             d = 0;
           }
@@ -576,7 +641,15 @@ export function createMapCore(game, ctx) {
     g.setTransform(ppm, 0, 0, ppm, -x0 * ppm, -z0 * ppm);
     const pad = 60,
       recs = query(x0 - pad, z0 - pad, x0 + S + pad, z0 + S + pad);
-    const by = { land: [], beach: [], park: [], water: [], area: [], building: [], road: [] };
+    const by = {
+      land: [],
+      beach: [],
+      park: [],
+      water: [],
+      area: [],
+      building: [],
+      road: [],
+    };
     for (const r of recs) by[r.layer]?.push(r.item);
     const trace = (items) => {
       g.beginPath();
@@ -611,14 +684,16 @@ export function createMapCore(game, ctx) {
         by.building.filter((q) => !q.inside),
         th.buildingOut,
       );
-      g.strokeStyle = theme === 'day' ? 'rgba(120,120,120,.35)' : 'rgba(120,132,150,.3)';
+      g.strokeStyle =
+        theme === 'day' ? 'rgba(120,120,120,.35)' : 'rgba(120,132,150,.3)';
       g.lineCap = 'round';
       for (const e of by.road)
         if (!e.inside && ROAD[e.kind][1] >= level) {
           g.lineWidth = Math.max((e.width || 8) * 0.8, 1 / ppm);
           g.beginPath();
           g.moveTo(e.pts[0][0], e.pts[0][1]);
-          for (let i = 1; i < e.pts.length; i++) g.lineTo(e.pts[i][0], e.pts[i][1]);
+          for (let i = 1; i < e.pts.length; i++)
+            g.lineTo(e.pts[i][0], e.pts[i][1]);
           g.stroke();
         }
       g.save();
@@ -686,10 +761,19 @@ export function createMapCore(game, ctx) {
       }
     }
     // roads by class: casing, fill, bridges on top
-    const roads = by.road.filter((e) => e.inside !== false && ROAD[e.kind][1] >= level);
-    roads.sort((p, q) => p.bridge - q.bridge || ORDER.indexOf(p.kind) - ORDER.indexOf(q.kind));
+    const roads = by.road.filter(
+      (e) => e.inside !== false && ROAD[e.kind][1] >= level,
+    );
+    roads.sort(
+      (p, q) =>
+        p.bridge - q.bridge || ORDER.indexOf(p.kind) - ORDER.indexOf(q.kind),
+    );
     const wOf = (e) =>
-      Math.max(e.width || ROAD[e.kind][0], ROAD[e.kind][0] * 0.6, ROAD[e.kind][2] / ppm);
+      Math.max(
+        e.width || ROAD[e.kind][0],
+        ROAD[e.kind][0] * 0.6,
+        ROAD[e.kind][2] / ppm,
+      );
     const path = (e) => {
       g.beginPath();
       g.moveTo(e.pts[0][0], e.pts[0][1]);
@@ -708,7 +792,10 @@ export function createMapCore(game, ctx) {
       }
       g.lineCap = 'round';
       for (const e of list) {
-        g.globalAlpha = level >= 3 && ORDER.indexOf(e.kind) < ORDER.indexOf('tertiary') ? 0.6 : 1;
+        g.globalAlpha =
+          level >= 3 && ORDER.indexOf(e.kind) < ORDER.indexOf('tertiary')
+            ? 0.6
+            : 1;
         g.strokeStyle = roadColor(th, e.kind);
         g.lineWidth = wOf(e);
         path(e);
@@ -724,7 +811,8 @@ export function createMapCore(game, ctx) {
     if (br.length) pass(br, true);
     if (level === 0) {
       g.setLineDash([3, 4]);
-      g.strokeStyle = theme === 'day' ? 'rgba(120,90,40,.45)' : 'rgba(255,214,140,.42)';
+      g.strokeStyle =
+        theme === 'day' ? 'rgba(120,90,40,.45)' : 'rgba(255,214,140,.42)';
       g.lineWidth = 0.6;
       for (const e of roads)
         if (ORDER.indexOf(e.kind) >= ORDER.indexOf('secondary')) {
@@ -739,7 +827,8 @@ export function createMapCore(game, ctx) {
       g.lineWidth = 6 / ppm;
       ringPath();
       g.stroke();
-      g.strokeStyle = theme === 'day' ? 'rgba(30,40,60,.7)' : 'rgba(214,240,245,.7)';
+      g.strokeStyle =
+        theme === 'day' ? 'rgba(30,40,60,.7)' : 'rgba(214,240,245,.7)';
       g.lineWidth = 1.4 / ppm;
       g.lineJoin = 'round';
       ringPath();
@@ -771,7 +860,11 @@ export function createMapCore(game, ctx) {
       let ok2 = null,
         ot = Infinity;
       for (const [kk, v] of cache)
-        if (v.used < seq - 4 && v.used < ot && !kk.startsWith(theme + ':' + OVERVIEW + ':')) {
+        if (
+          v.used < seq - 4 &&
+          v.used < ot &&
+          !kk.startsWith(theme + ':' + OVERVIEW + ':')
+        ) {
           ot = v.used;
           ok2 = kk;
         }
@@ -830,11 +923,16 @@ export function createMapCore(game, ctx) {
     }
     // 2) wanted level from the scale, capped so a view never needs more than ~40 tiles
     let want = clamp(
-      Math.floor(Math.log2(TILE_PX / BASE_M / Math.max(1e-6, ppmDevice * (opts.quality ?? 0.85)))),
+      Math.floor(
+        Math.log2(
+          TILE_PX / BASE_M / Math.max(1e-6, ppmDevice * (opts.quality ?? 0.85)),
+        ),
+      ),
       0,
       LEVELS - 1,
     );
-    while (want < LEVELS - 1 && tilesFor(want, x0, z0, x1, z1).length > 40) want++;
+    while (want < LEVELS - 1 && tilesFor(want, x0, z0, x1, z1).length > 40)
+      want++;
     let v = views.get(id);
     if (!v || v.epoch !== epoch || v.theme !== theme)
       views.set(id, (v = { level: want, prev: -1, fadeAt: 0, epoch, theme }));
@@ -889,14 +987,16 @@ export function createMapCore(game, ctx) {
       const list = tilesFor(want, x0, z0, x1, z1);
       let miss = 0;
       if (want < OVERVIEW)
-        for (const [tx, tz] of list) if (!tile(want, tx, tz, true, budget)) miss++;
+        for (const [tx, tz] of list)
+          if (!tile(want, tx, tz, true, budget)) miss++;
       if (miss === 0) {
         v.prev = v.level;
         v.level = want;
         v.fadeAt = performance.now();
       } else pending += miss;
     }
-    const fade = v.prev >= 0 ? clamp((performance.now() - v.fadeAt) / 140, 0, 1) : 1;
+    const fade =
+      v.prev >= 0 ? clamp((performance.now() - v.fadeAt) / 140, 0, 1) : 1;
     if (fade < 1 && !opts.noFade) {
       drawLevel(v.prev, 1, false);
       pending += drawLevel(v.level, fade, true);
@@ -932,13 +1032,23 @@ export function createMapCore(game, ctx) {
       out = [];
     if (Array.isArray(L.places) && L.places.length)
       for (const p of L.places)
-        out.push({ name: p.name, kind: p.kind || 'district', x: p.x, z: p.z, r: p.r || 400 });
+        out.push({
+          name: p.name,
+          kind: p.kind || 'district',
+          x: p.x,
+          z: p.z,
+          r: p.r || 400,
+        });
     else if (c.names?.districts)
       for (const [name, d] of Object.entries(c.names.districts)) {
         const water =
-          /bay|ocean|river|channel|cut\b|canal|lake|sound|inlet|harbor|strait/i.test(name) &&
+          /bay|ocean|river|channel|cut\b|canal|lake|sound|inlet|harbor|strait/i.test(
+            name,
+          ) &&
           (!b.isWater || b.isWater(d.x, d.z) || true) &&
-          /bay|ocean|river|channel|cut\b|canal|lake|sound|inlet|strait/i.test(name);
+          /bay|ocean|river|channel|cut\b|canal|lake|sound|inlet|strait/i.test(
+            name,
+          );
         out.push({
           name,
           kind: water ? 'water' : 'district',
@@ -949,7 +1059,10 @@ export function createMapCore(game, ctx) {
       }
     else if (typeof c.districtAt === 'function') {
       const bb = b.bounds,
-        step = Math.max(120, Math.sqrt(((bb.maxX - bb.minX) * (bb.maxZ - bb.minZ)) / 1600)),
+        step = Math.max(
+          120,
+          Math.sqrt(((bb.maxX - bb.minX) * (bb.maxZ - bb.minZ)) / 1600),
+        ),
         acc = new Map();
       for (let x = bb.minX + step / 2; x < bb.maxX; x += step)
         for (let z = bb.minZ + step / 2; z < bb.maxZ; z += step) {
@@ -977,11 +1090,18 @@ export function createMapCore(game, ctx) {
     }
     // user (Nov 18): no generic DOWNTOWN labels (two stacked over the grid read as a bug)
     for (let i = out.length - 1; i >= 0; i--)
-      if (/^downtown$/i.test(String(out[i].name || '').trim())) out.splice(i, 1);
+      if (/^downtown$/i.test(String(out[i].name || '').trim()))
+        out.splice(i, 1);
     // W6 (Nov 19): the Key West airport is the military air base now (src/world/airport/base.js; ?base=0 keeps it civilian)
-    if (!(typeof location !== 'undefined' && /[?&]base=0\b/.test(location.search)))
+    if (!(
+      typeof location !== 'undefined' && /[?&]base=0\b/.test(location.search)
+    ))
       for (const p of out)
-        if (/key west (international|intl)|key west airport/i.test(String(p.name || '')))
+        if (
+          /key west (international|intl)|key west airport/i.test(
+            String(p.name || ''),
+          )
+        )
           p.name = 'Southline Air Station';
     for (const p of out) {
       p.id = p.kind + ':' + p.name;
@@ -1018,19 +1138,30 @@ export function createMapCore(game, ctx) {
       if (seen.has(k)) return;
       seen.add(k);
       const cat = extra?.cat || poiCategory(type);
-      out.push({ x, z, type: String(type || ''), name: name ? String(name) : null, cat, ...extra });
+      out.push({
+        x,
+        z,
+        type: String(type || ''),
+        name: name ? String(name) : null,
+        cat,
+        ...extra,
+      });
     };
     if (Array.isArray(IL))
       for (const it of IL) {
         const c = it?.center || it?.pos || it?.position;
-        if (c) push(c.x, c.z, it.type || it.kind || it.name, it.name, { ref: it });
+        if (c)
+          push(c.x, c.z, it.type || it.kind || it.name, it.name, { ref: it });
       }
-    for (const p of city().mapLayers?.pois || []) push(p.x, p.z, p.type, p.name);
+    for (const p of city().mapLayers?.pois || [])
+      push(p.x, p.z, p.type, p.name);
     if (!out.length)
       for (const s of city().storefronts || [])
-        if (s.kind || s.type || s.poi) push(s.x, s.z, s.kind || s.type || s.poi, s.name);
+        if (s.kind || s.type || s.poi)
+          push(s.x, s.z, s.kind || s.type || s.poi, s.name);
     for (const p of out) {
-      p.prio = CAT[p.cat].rank + (hash32(p.x.toFixed(0) + p.z.toFixed(0)) % 100) / 100;
+      p.prio =
+        CAT[p.cat].rank + (hash32(p.x.toFixed(0) + p.z.toFixed(0)) % 100) / 100;
     }
     out.sort((p, q) => q.prio - p.prio);
     // zoom-step declutter: at each step place by priority on a grid of the icon footprint; once placed, placed at every finer step
@@ -1063,11 +1194,13 @@ export function createMapCore(game, ctx) {
   }
 
   // ------------------------------------------------------------------ label layout per zoom step (stable under pan)
-  const FONT_C = '"Archivo Black", "Avenir Next Condensed", "Arial Narrow", sans-serif',
+  const FONT_C =
+      '"Archivo Black", "Avenir Next Condensed", "Arial Narrow", sans-serif',
     FONT_S = 'Inter, system-ui, sans-serif';
   let measureCtx = null;
   const tw = (font, text) => {
-    if (!measureCtx) measureCtx = document.createElement('canvas').getContext('2d');
+    if (!measureCtx)
+      measureCtx = document.createElement('canvas').getContext('2d');
     measureCtx.font = font;
     return measureCtx.measureText(text).width;
   };
@@ -1091,7 +1224,11 @@ export function createMapCore(game, ctx) {
           const a = boxes.get(i + ',' + j);
           if (a)
             for (const q of a)
-              if (Math.abs(q[0] - x) < q[2] + hw && Math.abs(q[1] - z) < q[3] + hh) return false;
+              if (
+                Math.abs(q[0] - x) < q[2] + hw &&
+                Math.abs(q[1] - z) < q[3] + hh
+              )
+                return false;
         }
       return true;
     };
@@ -1111,18 +1248,37 @@ export function createMapCore(game, ctx) {
     // places
     for (const p of places()) {
       if (!p.inside) continue;
-      const big = p.kind === 'region' || p.kind === 'town' || p.kind === 'airport';
+      const big =
+        p.kind === 'region' || p.kind === 'town' || p.kind === 'airport';
       const showAt =
-        p.kind === 'region' ? 0 : big ? 0.03 : clamp(26 / Math.max(60, p.r), 0.03, 0.6); // small districts appear later
+        p.kind === 'region'
+          ? 0
+          : big
+            ? 0.03
+            : clamp(26 / Math.max(60, p.r), 0.03, 0.6); // small districts appear later
       if (p0 * 1.5 < showAt || p0 > (p.kind === 'region' ? 0.5 : 3.2)) continue;
-      const fs = p.kind === 'region' ? 17 : big ? 15 : clamp(11 + Math.sqrt(p.r) * 0.16, 12, 16),
+      const fs =
+          p.kind === 'region'
+            ? 17
+            : big
+              ? 15
+              : clamp(11 + Math.sqrt(p.r) * 0.16, 12, 16),
         text = p.name.toUpperCase(),
         font = `${p.kind === 'water' || p.kind === 'lake' ? 'italic 600' : 800} ${fs}px ${FONT_C}`;
       const w = (tw(font, text) * (1 + 0.14) + 14) / p0 / 2,
         h = (fs + 8) / p0 / 2;
       if (!free(p.x, p.z, w, h)) continue;
       take(p.x, p.z, w, h);
-      items.push({ t: 'place', x: p.x, z: p.z, text, font, fs, kind: p.kind, id: p.id });
+      items.push({
+        t: 'place',
+        x: p.x,
+        z: p.z,
+        text,
+        font,
+        fs,
+        kind: p.kind,
+        id: p.id,
+      });
     }
     // shields and street names along chains at fixed world anchors
     const minRank =
@@ -1150,7 +1306,9 @@ export function createMapCore(game, ctx) {
       ];
     };
     for (const ch of chains) {
-      const ref = ch.ref || (/^(I|US|SR|CR|FL)[ -]?\d+/i.test(ch.name || '') ? ch.name : null);
+      const ref =
+        ch.ref ||
+        (/^(I|US|SR|CR|FL)[ -]?\d+/i.test(ch.name || '') ? ch.name : null);
       if (ref && ch.rank >= ORDER.indexOf('primary')) {
         const r1 = String(ref).split(';')[0].trim(),
           sp = 620 / p0,
@@ -1273,7 +1431,8 @@ export function createMapCore(game, ctx) {
     g.textBaseline = 'middle';
     g.lineJoin = 'round';
     for (const it of Lo.items) {
-      if (it.x < x0 - m || it.x > x1 + m || it.z < z0 - m || it.z > z1 + m) continue;
+      if (it.x < x0 - m || it.x > x1 + m || it.z < z0 - m || it.z > z1 + m)
+        continue;
       if (o.hidden && o.hidden(it.x, it.z)) continue;
       const sx = xf.ox + it.x * xf.k,
         sy = xf.oz + it.z * xf.k;
@@ -1379,7 +1538,10 @@ export function createMapCore(game, ctx) {
       cache.clear();
       views.clear();
     },
-    stats: () => ({ tiles: cache.size, levels: [...views].map(([k, v]) => k + ':' + v.level) }),
+    stats: () => ({
+      tiles: cache.size,
+      levels: [...views].map(([k, v]) => k + ':' + v.level),
+    }),
     stepOf,
   };
 }

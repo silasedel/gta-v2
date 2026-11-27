@@ -1,7 +1,17 @@
 // Shared PBR material library (DESIGN-SYSTEM track). See ../README.md "Materials".
 // Every material is a full set (albedo, normal, roughness, AO) generated procedurally at first use and cached, so no
 // surface in the game needs a flat color. opts.wear (0..1) bakes grime, scuffs and roughness break-up into the set.
-import { makeCanvas, ctx2d, rng, hexToRgb, hexNum, mix, darken, lighten, rgba } from '../util.js';
+import {
+  makeCanvas,
+  ctx2d,
+  rng,
+  hexToRgb,
+  hexNum,
+  mix,
+  darken,
+  lighten,
+  rgba,
+} from '../util.js';
 
 const DEFS = new Map();
 export function defineMaterial(name, def) {
@@ -42,11 +52,21 @@ const PAINT = {
       const off = r() * S;
       for (let k = 0; k < 60; k++) {
         const y = i * ph + r() * ph;
-        g.strokeStyle = rgba(r() < 0.6 ? '#000000' : '#ffffff', r.range(0.03, 0.12));
+        g.strokeStyle = rgba(
+          r() < 0.6 ? '#000000' : '#ffffff',
+          r.range(0.03, 0.12),
+        );
         g.lineWidth = r.range(0.5, 2);
         g.beginPath();
         g.moveTo(0, y);
-        g.bezierCurveTo(S * 0.3, y + r.range(-4, 4), S * 0.6, y + r.range(-4, 4), S, y);
+        g.bezierCurveTo(
+          S * 0.3,
+          y + r.range(-4, 4),
+          S * 0.6,
+          y + r.range(-4, 4),
+          S,
+          y,
+        );
         g.stroke();
         h.strokeStyle = rgba('#000000', 0.08);
         h.lineWidth = 1;
@@ -81,7 +101,10 @@ const PAINT = {
     g.fillRect(0, 0, S, S);
     for (let i = 0; i < S * 2.5; i++) {
       const y = r() * S;
-      g.strokeStyle = rgba(r() < 0.5 ? '#ffffff' : '#000000', r.range(0.02, 0.09));
+      g.strokeStyle = rgba(
+        r() < 0.5 ? '#ffffff' : '#000000',
+        r.range(0.02, 0.09),
+      );
       g.lineWidth = r.range(0.4, 1.4);
       g.beginPath();
       g.moveTo(0, y);
@@ -97,8 +120,26 @@ const PAINT = {
   grainy(g, h, S, o, r) {
     g.fillStyle = o.color;
     g.fillRect(0, 0, S, S);
-    blobs(g, r, o.n || 500, S * (o.s || 0.012), ['#000000', '#ffffff'], 0.02, o.a || 0.08, S);
-    blobs(h, r, o.n || 500, S * (o.s || 0.012), ['#000000', '#ffffff'], 0.05, o.ha || 0.25, S);
+    blobs(
+      g,
+      r,
+      o.n || 500,
+      S * (o.s || 0.012),
+      ['#000000', '#ffffff'],
+      0.02,
+      o.a || 0.08,
+      S,
+    );
+    blobs(
+      h,
+      r,
+      o.n || 500,
+      S * (o.s || 0.012),
+      ['#000000', '#ffffff'],
+      0.05,
+      o.ha || 0.25,
+      S,
+    );
     blobs(g, r, 14, S * 0.2, ['#000000', '#ffffff'], 0.01, 0.05, S);
   },
   terrazzo(g, h, S, o, r) {
@@ -143,7 +184,11 @@ const PAINT = {
             ? (i + j) % 2
               ? o.color2
               : o.color
-            : mix(o.color, r() < 0.5 ? '#000000' : '#ffffff', r() * (o.vary ?? 0.06));
+            : mix(
+                o.color,
+                r() < 0.5 ? '#000000' : '#ffffff',
+                r() * (o.vary ?? 0.06),
+              );
           g.fillStyle = c;
           g.beginPath();
           g.roundRect(x + gw / 2, y + gw / 2, tw - gw, th - gw, gw * 0.6);
@@ -244,7 +289,8 @@ const PAINT = {
   },
 };
 const W = '#ffffff';
-const D = (name, category, paint, o, x = {}) => defineMaterial(name, { category, paint, o, ...x });
+const D = (name, category, paint, o, x = {}) =>
+  defineMaterial(name, { category, paint, o, ...x });
 // ---- woods
 D(
   'wood_oak',
@@ -382,7 +428,13 @@ for (const [n, c] of [
     { color: c, n: 700, s: 0.004, a: 0.04, ha: 0.14 },
     { rough: 0.45, tags: ['fixture', 'product'] },
   );
-D('rubber_black', 'rubber', 'pebble', { color: '#1a1a1a' }, { rough: 0.95, tags: ['mat', 'tire'] });
+D(
+  'rubber_black',
+  'rubber',
+  'pebble',
+  { color: '#1a1a1a' },
+  { rough: 0.95, tags: ['mat', 'tire'] },
+);
 D(
   'paper_kraft',
   'paper',
@@ -390,7 +442,13 @@ D(
   { color: '#b98f5f', n: 1400, s: 0.006, a: 0.1 },
   { rough: 0.95, tags: ['bag', 'box'] },
 );
-D('cardboard', 'paper', 'weave', { color: '#b08a5e', n: 96 }, { rough: 0.95, tags: ['box'] });
+D(
+  'cardboard',
+  'paper',
+  'weave',
+  { color: '#b08a5e', n: 96 },
+  { rough: 0.95, tags: ['box'] },
+);
 // ---- floors and walls
 D(
   'terrazzo_cream',
@@ -431,14 +489,26 @@ D(
   'tile_checker_bw',
   'tile',
   'tile',
-  { nx: 4, checker: true, color: '#f1efe8', color2: '#1c1c1e', groutColor: '#555' },
+  {
+    nx: 4,
+    checker: true,
+    color: '#f1efe8',
+    color2: '#1c1c1e',
+    groutColor: '#555',
+  },
   { tile: 1.2, rough: 0.25, tags: ['floor', 'diner'] },
 );
 D(
   'tile_checker_red',
   'tile',
   'tile',
-  { nx: 4, checker: true, color: '#f1efe8', color2: '#a4161a', groutColor: '#777' },
+  {
+    nx: 4,
+    checker: true,
+    color: '#f1efe8',
+    color2: '#a4161a',
+    groutColor: '#777',
+  },
   { tile: 1.2, rough: 0.25, tags: ['floor', 'pizzeria'] },
 );
 D(
@@ -719,8 +789,26 @@ function buildSet(THREE, d, size, wear) {
   const r = rng(d.name);
   PAINT[d.paint](g, h, S, { color: '#888888', ...d.o }, r);
   if (wear > 0) {
-    blobs(g, r, Math.round(60 * wear), S * 0.12, ['#2a2218', '#000000'], 0.03, 0.14 * wear, S);
-    blobs(g, r, Math.round(900 * wear), S * 0.006, ['#000000', '#3a2f20'], 0.1, 0.4, S);
+    blobs(
+      g,
+      r,
+      Math.round(60 * wear),
+      S * 0.12,
+      ['#2a2218', '#000000'],
+      0.03,
+      0.14 * wear,
+      S,
+    );
+    blobs(
+      g,
+      r,
+      Math.round(900 * wear),
+      S * 0.006,
+      ['#000000', '#3a2f20'],
+      0.1,
+      0.4,
+      S,
+    );
     blobs(h, r, Math.round(500 * wear), S * 0.008, ['#000000'], 0.2, 0.6, S);
     for (let i = 0; i < 40 * wear; i++) {
       g.strokeStyle = rgba('#ffffff', 0.12);
@@ -741,7 +829,8 @@ function buildSet(THREE, d, size, wear) {
     rg = ctx2d(rc),
     rd = rg.createImageData(S, S);
   const H = (x, y) => hd[(((y + S) % S) * S + ((x + S) % S)) * 4] / 255;
-  const str = d.bump ?? (d.category === 'metal' || d.category === 'glass' ? 1.2 : 3.2);
+  const str =
+    d.bump ?? (d.category === 'metal' || d.category === 'glass' ? 1.2 : 3.2);
   for (let y = 0; y < S; y++)
     for (let x = 0; x < S; x++) {
       const i = (y * S + x) * 4,
@@ -753,7 +842,10 @@ function buildSet(THREE, d, size, wear) {
       nd.data[i + 2] = (l * 0.5 + 0.5) * 255;
       nd.data[i + 3] = 255;
       const hv = H(x, y),
-        ro = Math.min(1, Math.max(0.02, d.rough + (0.5 - hv) * 0.5 + wear * 0.15));
+        ro = Math.min(
+          1,
+          Math.max(0.02, d.rough + (0.5 - hv) * 0.5 + wear * 0.15),
+        );
       rd.data[i] = Math.min(255, 150 + hv * 190);
       rd.data[i + 1] = ro * 255;
       rd.data[i + 2] = d.metal * 255 * (wear ? Math.min(1, 0.6 + hv) : 1);
@@ -778,7 +870,9 @@ export const materials = {
   },
   list(q = {}) {
     return [...DEFS.values()].filter(
-      (d) => (!q.category || d.category === q.category) && (!q.tag || d.tags.includes(q.tag)),
+      (d) =>
+        (!q.category || d.category === q.category) &&
+        (!q.tag || d.tags.includes(q.tag)),
     );
   },
   info(name) {
@@ -802,7 +896,9 @@ export const materials = {
       d = DEFS.get('concrete_smooth');
     }
     const wear = Math.round((opts.wear || 0) * 4) / 4,
-      rep = Array.isArray(opts.repeat) ? opts.repeat : [opts.repeat || 1, opts.repeat || 1];
+      rep = Array.isArray(opts.repeat)
+        ? opts.repeat
+        : [opts.repeat || 1, opts.repeat || 1];
     const key = [
       d.name,
       wear,
@@ -873,7 +969,8 @@ export const materials = {
   },
   setBase() {},
   dispose() {
-    for (const s of texCache.values()) for (const t of Object.values(s)) t.dispose();
+    for (const s of texCache.values())
+      for (const t of Object.values(s)) t.dispose();
     for (const m of matCache.values()) m.dispose();
     texCache.clear();
     matCache.clear();

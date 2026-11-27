@@ -14,7 +14,10 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
+const ROOT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../../../..',
+);
 const args = process.argv.slice(2);
 const argOf = (k, d) => {
   const i = args.indexOf('--' + k);
@@ -26,12 +29,18 @@ const TAG = argOf('tag', DRESSED ? 'after' : 'before');
 
 // fetch from public/ on disk (no dev server load)
 globalThis.fetch = async (url) => {
-  const p = path.join(ROOT, 'public', String(url).replace(/^https?:\/\/[^/]+/, ''));
+  const p = path.join(
+    ROOT,
+    'public',
+    String(url).replace(/^https?:\/\/[^/]+/, ''),
+  );
   const buf = fs.readFileSync(p);
   return new Response(buf);
 };
 
-const { loadMiamiData } = await import(path.join(ROOT, 'src/world/miami/data.js'));
+const { loadMiamiData } = await import(
+  path.join(ROOT, 'src/world/miami/data.js')
+);
 const t0 = Date.now();
 const data = await loadMiamiData(null, { bundle: false });
 const man = data.manifest;
@@ -71,11 +80,16 @@ function pip(ring, x, z) {
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
     const a = ring[i];
     const b = ring[j];
-    if (a[1] > z !== b[1] > z && x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0]) c = !c;
+    if (
+      a[1] > z !== b[1] > z &&
+      x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0]
+    )
+      c = !c;
   }
   return c;
 }
-const inRings = (rings, x, z) => pip(rings[0], x, z) && !rings.slice(1).some((h) => pip(h, x, z));
+const inRings = (rings, x, z) =>
+  pip(rings[0], x, z) && !rings.slice(1).some((h) => pip(h, x, z));
 function eachCellIn(rings, fn) {
   let x0 = Infinity;
   let z0 = Infinity;
@@ -136,8 +150,17 @@ for (const key of man.tiles) {
   tiles++;
   for (const a of t.areas) {
     let k = a.kind;
-    if (NATURAL.has(a.cls) && !data.inRealMiami(a.rings[0][0][0], a.rings[0][0][1])) k = 'natural';
-    if (a.cls === 'dirt' || a.cls === 'construction' || a.cls === 'gravel' || a.cls === 'rock')
+    if (
+      NATURAL.has(a.cls) &&
+      !data.inRealMiami(a.rings[0][0][0], a.rings[0][0][1])
+    )
+      k = 'natural';
+    if (
+      a.cls === 'dirt' ||
+      a.cls === 'construction' ||
+      a.cls === 'gravel' ||
+      a.cls === 'rock'
+    )
       k = 'dirt';
     const kk = kIdx(k);
     eachCellIn(a.rings, (c) => {
@@ -322,7 +345,9 @@ for (const r of regions) {
   r.real = data.inRealMiami(r.cx, r.cz);
   const top = Object.entries(r.causes).sort((a, b) => b[1] - a[1])[0];
   r.cause = CAUSE[+top[0]];
-  r.causes = Object.fromEntries(Object.entries(r.causes).map(([k, v]) => [CAUSE[+k], v * A]));
+  r.causes = Object.fromEntries(
+    Object.entries(r.causes).map(([k, v]) => [CAUSE[+k], v * A]),
+  );
   delete r.sx;
   delete r.sz;
 }
@@ -455,7 +480,10 @@ function render(file, x0, z0, x1, z1, step) {
       const cnt = [0, 0, 0, 0, 0, 0];
       for (let a = 0; a < k; a++) {
         for (let b = 0; b < k; b++) {
-          const c = ci(x0 + px * step + a * CELL + 1, z0 + py * step + b * CELL + 1);
+          const c = ci(
+            x0 + px * step + a * CELL + 1,
+            z0 + py * step + b * CELL + 1,
+          );
           if (c < 0) continue;
           cnt[cls[c]]++;
           if (cls[c]) land++;
@@ -479,7 +507,14 @@ fs.mkdirSync(shots, { recursive: true });
 const suf = TAG === 'before' ? '' : '_' + TAG;
 console.log(
   'heatmap',
-  render(path.join(shots, `heatmap${suf}.png`), B.minX, B.minZ, B.maxX, B.maxZ, CELL * 2),
+  render(
+    path.join(shots, `heatmap${suf}.png`),
+    B.minX,
+    B.minZ,
+    B.maxX,
+    B.maxZ,
+    CELL * 2,
+  ),
 );
 const RR = data.realRect;
 console.log(

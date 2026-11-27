@@ -7,7 +7,8 @@ import { withBrowser, GAME_READY, startGame } from '../browser.mjs';
 const a = process.argv.slice(2),
   out = a[0] || 'pan',
   o = {};
-for (let i = 1; i < a.length; i++) if (a[i].startsWith('--')) o[a[i].slice(2)] = a[++i];
+for (let i = 1; i < a.length; i++)
+  if (a[i].startsWith('--')) o[a[i].slice(2)] = a[++i];
 const rate = +(o.rate || 0.00025),
   n = +(o.n || 10);
 await withBrowser({ width: 1600, height: 900, maxSeconds: 900 }, async (b) => {
@@ -31,13 +32,17 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 900 }, async (b) => {
         `(() => { for (const o of ${imps}) o.visible = false; game.vegetation?.countryside?.group && (window.__hideImp = true); return 1; })()`,
       );
     }
-    await b.eval(`(() => { window.__pan.f = 0; window.__pan.on = true; return 1; })()`);
+    await b.eval(
+      `(() => { window.__pan.f = 0; window.__pan.on = true; return 1; })()`,
+    );
     await b.sleep(1500); // TAA history settles on the moving camera
     for (let i = 0; i < n; i++) {
       await b.screenshot(`${out}_${v}${i}.png`);
       await b.sleep(120);
     }
-    await b.eval(`(() => { window.__pan.on = false; window.__pan.f = 0; return 1; })()`);
+    await b.eval(
+      `(() => { window.__pan.on = false; window.__pan.f = 0; return 1; })()`,
+    );
     await b.sleep(1500);
   }
   const errs = b.errors.filter((e) => !/favicon/.test(e));

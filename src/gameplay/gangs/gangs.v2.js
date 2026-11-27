@@ -57,7 +57,9 @@ export async function initV2(game) {
   // ---------------------------------------------------------------- territories from real storefronts
   const territories = [];
   for (const g of GANGS) {
-    const pool = sf.filter((s) => g.home.includes(s.district) && Number.isFinite(s.fx));
+    const pool = sf.filter(
+      (s) => g.home.includes(s.district) && Number.isFinite(s.fx),
+    );
     pool.sort((a, b) => a.id - b.id);
     if (!pool.length) continue;
     let cx = 0;
@@ -70,13 +72,17 @@ export async function initV2(game) {
     cz /= pool.length;
     // first corner: closest to the center of the home turf; then farthest-point picks at least 140 m apart
     const picks = [];
-    pool.sort((a, b) => Math.hypot(a.x - cx, a.z - cz) - Math.hypot(b.x - cx, b.z - cz));
+    pool.sort(
+      (a, b) => Math.hypot(a.x - cx, a.z - cz) - Math.hypot(b.x - cx, b.z - cz),
+    );
     picks.push(pool[0]);
     while (picks.length < TURFS_PER_GANG) {
       let best = null;
       let bd = 0;
       for (const s of pool) {
-        const d = Math.min(...picks.map((p) => Math.hypot(p.x - s.x, p.z - s.z)));
+        const d = Math.min(
+          ...picks.map((p) => Math.hypot(p.x - s.x, p.z - s.z)),
+        );
         const fromHome = Math.hypot(s.x - cx, s.z - cz);
         if (d > bd && d >= 140 && fromHome < 900) {
           bd = d;
@@ -114,7 +120,15 @@ export async function initV2(game) {
   const T = Object.fromEntries(territories.map((t) => [t.id, t]));
 
   // ---------------------------------------------------------------- persistent state
-  const S = { rep: {}, lostTo: {}, owned: {}, pots: {}, taken: 0, defended: 0, driveBys: 0 };
+  const S = {
+    rep: {},
+    lostTo: {},
+    owned: {},
+    pots: {},
+    taken: 0,
+    defended: 0,
+    driveBys: 0,
+  };
   const resetState = () => {
     S.rep = Object.fromEntries(GANGS.map((g) => [g.id, 0]));
     S.lostTo = {};
@@ -159,8 +173,10 @@ export async function initV2(game) {
         S.taken = d.taken || 0;
         S.defended = d.defended || 0;
         S.driveBys = d.driveBys || 0;
-        for (const [id, owner] of Object.entries(d.owned || {})) if (T[id]) T[id].owner = owner;
-        for (const [id, pot] of Object.entries(d.pots || {})) if (T[id]) T[id].pot = pot;
+        for (const [id, owner] of Object.entries(d.owned || {}))
+          if (T[id]) T[id].owner = owner;
+        for (const [id, pot] of Object.entries(d.pots || {}))
+          if (T[id]) T[id].pot = pot;
       }
       for (const t of territories) dropCrew(t);
       syncOwnerVisuals();
@@ -353,7 +369,11 @@ export async function initV2(game) {
         addRep(g.id, -15, 'you took their corner');
         for (const r of g.rivals) addRep(r, 8);
       } else S.defended++;
-      notify(game, `${t.street} corner is yours. It pays into a stash here every hour.`, 4500);
+      notify(
+        game,
+        `${t.street} corner is yours. It pays into a stash here every hour.`,
+        4500,
+      );
       game.stats?.add?.(attacking ? 'turfTaken' : 'turfDefended', 1);
     } else {
       if (!attacking) {
@@ -431,7 +451,9 @@ export async function initV2(game) {
   let brawlT = 40;
   function startBrawl() {
     const P = game.player.position;
-    const near = territories.filter((t) => t.owner !== 'player' && dist2(t, P) < 420);
+    const near = territories.filter(
+      (t) => t.owner !== 'player' && dist2(t, P) < 420,
+    );
     if (near.length < 1) return;
     const a = near[Math.floor(Math.random() * near.length)];
     const ga = GANG[a.owner];
@@ -520,7 +542,8 @@ export async function initV2(game) {
   let driveBy = null;
   function startDriveBy(g) {
     const P = game.player;
-    if (driveBy || war || !game.vehicles?.spawn || game.interiorState?.inside) return;
+    if (driveBy || war || !game.vehicles?.spawn || game.interiorState?.inside)
+      return;
     const rp = city.randomRoadPoint?.(P.position, 90);
     if (!rp || dist2(rp.position, P.position) < 45) return;
     const v = game.vehicles.spawn(g.car.type, rp.position, rp.heading, {
@@ -539,7 +562,8 @@ export async function initV2(game) {
     const P = game.player;
     const vp = d.v.position || d.v.body?.translation?.();
     if (!d.v.alive || !vp || d.t > 45) {
-      if (d.v.alive && vp && dist2(vp, P.position) > 60) game.vehicles.remove?.(d.v);
+      if (d.v.alive && vp && dist2(vp, P.position) > 60)
+        game.vehicles.remove?.(d.v);
       if (!d.v.alive || d.t > 70) driveBy = null;
       return;
     }
@@ -573,7 +597,9 @@ export async function initV2(game) {
       const roll = Math.random();
       if (roll < 0.22 * (0.5 + g.aggression)) startDriveBy(g);
       else if (roll < 0.36) {
-        const mine = territories.filter((t) => t.owner === 'player' && t.gang === g.id);
+        const mine = territories.filter(
+          (t) => t.owner === 'player' && t.gang === g.id,
+        );
         const t = mine[Math.floor(Math.random() * mine.length)];
         if (t && !war && !t.raid) {
           t.raid = { g: g.id, until: game.time?.now + 45 };
@@ -602,9 +628,15 @@ export async function initV2(game) {
       for (const t of territories) {
         const d = dist2(t, P.position);
         if (war?.t === t) continue;
-        if (t.owner !== 'player' && d < CREW_R && !t.crew.length && game.city?.groundHeightAt)
+        if (
+          t.owner !== 'player' &&
+          d < CREW_R &&
+          !t.crew.length &&
+          game.city?.groundHeightAt
+        )
           spawnCrew(t);
-        if (t.crew.length && (d > RELEASE_R || t.owner === 'player')) dropCrew(t);
+        if (t.crew.length && (d > RELEASE_R || t.owner === 'player'))
+          dropCrew(t);
         // crews of a gang that hates you come at you
         if (t.crew.length && standing(t.owner) === 'hostile' && d < 22 && !war)
           startTurfFight(t.id, 'provoked');
@@ -619,7 +651,11 @@ export async function initV2(game) {
             t.raider = null;
             t.pot = 0;
             syncOwnerVisuals();
-            notify(game, `You lost the ${t.street} corner to ${GANG[t.owner].name}.`, 4000);
+            notify(
+              game,
+              `You lost the ${t.street} corner to ${GANG[t.owner].name}.`,
+              4000,
+            );
           }
         }
       }
@@ -634,10 +670,12 @@ export async function initV2(game) {
     if (driveBy) driveByTick(dt);
     // prompts: start a fight at an enemy corner, collect at your own
     let prompt = null;
+    let promptAt; // world prompt anchor: the corner itself
     if (!war && canAct(game) && !P.state?.inVehicle) {
       for (const t of territories) {
         const d = dist2(t, P.position);
         if (d > 7) continue;
+        promptAt = { x: t.x, z: t.z };
         if (t.owner === 'player') {
           prompt = `Your corner · stash ${fmt(t.pot)} · <b>E</b> collect`;
           if (game.input.pressed('KeyE') && t.pot >= 1) {
@@ -646,7 +684,11 @@ export async function initV2(game) {
               memo: `${t.street} corner take`,
               hot: true,
             });
-            notify(game, `Collected ${fmt(t.pot)} from the ${t.street} corner.`, 2600);
+            notify(
+              game,
+              `Collected ${fmt(t.pot)} from the ${t.street} corner.`,
+              2600,
+            );
             t.pot = 0;
           }
         } else if (t.crew.length) {
@@ -657,8 +699,9 @@ export async function initV2(game) {
         break;
       }
     }
-    help(game, 'gangs', prompt);
-    for (const t of territories) if (t.marker) t.marker.userData.ring.rotation.z += dt * 0.6;
+    help(game, 'gangs', prompt, promptAt);
+    for (const t of territories)
+      if (t.marker) t.marker.userData.ring.rotation.z += dt * 0.6;
   });
 
   // ---------------------------------------------------------------- pause-map layer (overlay canvas on the big map)
@@ -686,7 +729,10 @@ export async function initV2(game) {
           g.textAlign = 'center';
           g.lineWidth = 3;
           g.strokeStyle = 'rgba(6,9,14,.8)';
-          const label = t.owner === 'player' ? 'YOUR CORNER' : GANG[t.owner].short.toUpperCase();
+          const label =
+            t.owner === 'player'
+              ? 'YOUR CORNER'
+              : GANG[t.owner].short.toUpperCase();
           g.strokeText(label, sx, sy - rr - 6);
           g.fillStyle = '#fff';
           g.fillText(label, sx, sy - rr - 6);
@@ -734,7 +780,8 @@ function installMapOverlay(game) {
   if (game._v21MapOverlay) return;
   game._v21MapOverlay = true;
   const cv = document.createElement('canvas');
-  cv.style.cssText = 'position:fixed;pointer-events:none;z-index:9000;display:none';
+  cv.style.cssText =
+    'position:fixed;pointer-events:none;z-index:9000;display:none';
   document.body.appendChild(cv);
   const g = cv.getContext('2d');
   let on = true;
@@ -754,7 +801,10 @@ function installMapOverlay(game) {
       return;
     }
     const d = Math.min(2, devicePixelRatio || 1);
-    if (cv.width !== Math.round(r.width * d) || cv.height !== Math.round(r.height * d)) {
+    if (
+      cv.width !== Math.round(r.width * d) ||
+      cv.height !== Math.round(r.height * d)
+    ) {
       cv.width = Math.round(r.width * d);
       cv.height = Math.round(r.height * d);
     }

@@ -7,7 +7,10 @@ import * as THREE from 'three';
 import RAPIER from '@dimforge/rapier3d-compat';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { createInput } from '../../core/input.js';
-import { preloadCharacters, createCharacter } from '../../player/characterModel.js';
+import {
+  preloadCharacters,
+  createCharacter,
+} from '../../player/characterModel.js';
 import { createRagdollSystem } from '../../npc/ragdoll.js';
 import { ensureCombat, setMaterial } from './shared.js';
 
@@ -53,7 +56,12 @@ export async function createRangeGame(opts = {}) {
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.03;
   scene.add(sun, sun.target);
-  const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 1200);
+  const camera = new THREE.PerspectiveCamera(
+    62,
+    innerWidth / innerHeight,
+    0.1,
+    1200,
+  );
   const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
 
   const game = {
@@ -211,7 +219,11 @@ export async function createRangeGame(opts = {}) {
     const mesh = new THREE.Mesh(
       new THREE.BoxGeometry(w, h, d),
       o.mat ||
-        lookMat(material, Math.max(1, Math.round(Math.max(w, d))), Math.max(1, Math.round(h))),
+        lookMat(
+          material,
+          Math.max(1, Math.round(Math.max(w, d))),
+          Math.max(1, Math.round(h)),
+        ),
     );
     mesh.position.set(x, y + h / 2, z);
     mesh.rotation.y = o.yaw || 0;
@@ -225,7 +237,9 @@ export async function createRangeGame(opts = {}) {
         .setRotation({ x: q.x, y: q.y, z: q.z, w: q.w })
         .setFriction(0.9),
     );
-    setMaterial(game, col, material, { thickness: o.thickness ?? Math.min(w, d) });
+    setMaterial(game, col, material, {
+      thickness: o.thickness ?? Math.min(w, d),
+    });
     return { mesh, col, material };
   }
   function addZone(x0, x1, z0, z1, surface) {
@@ -256,16 +270,19 @@ export async function createRangeGame(opts = {}) {
     m.rotation.x = -Math.PI / 2;
     m.position.set((x0 + x1) / 2, SEA, (z0 + z1) / 2);
     scene.add(m);
-    const bed = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), lookMat('sand', 4, 4));
+    const bed = new THREE.Mesh(
+      new THREE.PlaneGeometry(x1 - x0, z1 - z0),
+      lookMat('sand', 4, 4),
+    );
     bed.rotation.x = -Math.PI / 2;
     bed.position.set((x0 + x1) / 2, SEA - depth, (z0 + z1) / 2);
     scene.add(bed);
     world.createCollider(
-      RAPIER.ColliderDesc.cuboid((x1 - x0) / 2, 0.25, (z1 - z0) / 2).setTranslation(
-        (x0 + x1) / 2,
-        SEA - depth - 0.25,
-        (z0 + z1) / 2,
-      ),
+      RAPIER.ColliderDesc.cuboid(
+        (x1 - x0) / 2,
+        0.25,
+        (z1 - z0) / 2,
+      ).setTranslation((x0 + x1) / 2, SEA - depth - 0.25, (z0 + z1) / 2),
     );
     return m;
   }
@@ -299,7 +316,11 @@ export async function createRangeGame(opts = {}) {
   // ---------------- player (same capsule and controller settings as main.js)
   const P = game.player;
   const pBody = world.createRigidBody(
-    RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(0, CENTER + 0.05, 0),
+    RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(
+      0,
+      CENTER + 0.05,
+      0,
+    ),
   );
   const pCol = world.createCollider(
     RAPIER.ColliderDesc.capsule(CAP_HALF, CAP_R).setFriction(0),
@@ -326,7 +347,10 @@ export async function createRangeGame(opts = {}) {
       console.warn('[range] characters', e);
     }
   }
-  Object.defineProperty(game, 'playerCharacter', { get: () => character, configurable: true });
+  Object.defineProperty(game, 'playerCharacter', {
+    get: () => character,
+    configurable: true,
+  });
   game.setPlayerCharacter = (c) => {
     if (character) scene.remove(character.root);
     character = c;
@@ -336,7 +360,8 @@ export async function createRangeGame(opts = {}) {
     moveSpeed = 0,
     punchTimer = 0;
   const QF = RAPIER.QueryFilterFlags,
-    STATIC_ONLY = QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS;
+    STATIC_ONLY =
+      QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS;
   game.teleport = (x, y, z, heading) => {
     const gy = y ?? 0;
     pBody.setTranslation({ x, y: gy + CENTER + 0.1, z }, true);
@@ -382,8 +407,12 @@ export async function createRangeGame(opts = {}) {
     }
     const inp = game.input,
       blocked = game.ui.paused || game.ui.dead;
-    const f = (!blocked && inp.down('KeyW') ? 1 : 0) - (!blocked && inp.down('KeyS') ? 1 : 0);
-    const r = (!blocked && inp.down('KeyD') ? 1 : 0) - (!blocked && inp.down('KeyA') ? 1 : 0);
+    const f =
+      (!blocked && inp.down('KeyW') ? 1 : 0) -
+      (!blocked && inp.down('KeyS') ? 1 : 0);
+    const r =
+      (!blocked && inp.down('KeyD') ? 1 : 0) -
+      (!blocked && inp.down('KeyA') ? 1 : 0);
     const fx = -Math.sin(game.cameraYaw),
       fz = -Math.cos(game.cameraYaw);
     let mx = fx * f + -fz * r,
@@ -414,7 +443,10 @@ export async function createRangeGame(opts = {}) {
       : 0;
     if (hasInput && punchTimer <= 0) {
       const dA = wrapA(Math.atan2(mx, mz) - P.heading);
-      P.heading = wrapA(P.heading + Math.max(-9 * dt, Math.min(9 * dt, dA * Math.min(1, dt * 10))));
+      P.heading = wrapA(
+        P.heading +
+          Math.max(-9 * dt, Math.min(9 * dt, dA * Math.min(1, dt * 10))),
+      );
     }
     moveSpeed += Math.max(-16 * dt, Math.min(9 * dt, target - moveSpeed));
     const hx = Math.sin(P.heading),
@@ -424,7 +456,8 @@ export async function createRangeGame(opts = {}) {
       dl = Math.hypot(dirX, dirZ) || 1;
     if (swim) {
       const ty = SEA - 1.25 + CENTER;
-      vy += (Math.max(-3, Math.min(2, (ty - t0.y) * 3)) - vy) * Math.min(1, dt * 4);
+      vy +=
+        (Math.max(-3, Math.min(2, (ty - t0.y) * 3)) - vy) * Math.min(1, dt * 4);
       st.grounded = true;
       st.jumping = false;
     } else if (st.grounded) {
@@ -495,7 +528,11 @@ export async function createRangeGame(opts = {}) {
     const inp = game.input,
       sens = 0.0022;
     game.cameraYaw -= inp.mouseDX * sens;
-    game.cameraPitch = THREE.MathUtils.clamp(game.cameraPitch + inp.mouseDY * sens, -0.6, 1.2);
+    game.cameraPitch = THREE.MathUtils.clamp(
+      game.cameraPitch + inp.mouseDY * sens,
+      -0.6,
+      1.2,
+    );
     const zoom = Math.max(0.3, Math.min(1.5, game.cameraZoom || 1));
     const wantDist = (P.state.sprint ? 4.6 : 3.8) * zoom,
       sideOff = 0.45 + (zoom < 1 ? (1 - zoom) * 0.9 : 0);
@@ -513,7 +550,16 @@ export async function createRangeGame(opts = {}) {
     camDist += (wantDist - camDist) * Math.min(1, dt * 3);
     let hit = null;
     try {
-      const sh = world.castShape(piv, IDQ, rd, camSphere, 0, camDist + 0.3, false, STATIC_ONLY);
+      const sh = world.castShape(
+        piv,
+        IDQ,
+        rd,
+        camSphere,
+        0,
+        camDist + 0.3,
+        false,
+        STATIC_ONLY,
+      );
       if (sh && Number.isFinite(sh.time_of_impact)) hit = sh.time_of_impact;
     } catch (e) {
       /* */
@@ -554,7 +600,10 @@ export async function createRangeGame(opts = {}) {
         pos.z,
       ),
     );
-    const collider = world.createCollider(RAPIER.ColliderDesc.capsule(CAP_HALF, 0.28), body);
+    const collider = world.createCollider(
+      RAPIER.ColliderDesc.capsule(CAP_HALF, 0.28),
+      body,
+    );
     collider.setSolverGroups(0);
     const ped = {
       active: true,
@@ -600,7 +649,9 @@ export async function createRangeGame(opts = {}) {
         ped.rag = rag.start(ped.char, {
           vel: o.vel || { x: 0, y: 0, z: 0 },
           spin: o.spin || 0,
-          hit: o.impulse ? { impulse: o.impulse, point: o.point || null } : null,
+          hit: o.impulse
+            ? { impulse: o.impulse, point: o.point || null }
+            : null,
           kind: o.kind,
           strength: o.strength,
           lethal,
@@ -615,7 +666,9 @@ export async function createRangeGame(opts = {}) {
   peds.knockDown = knockDown;
   peds.damage = (ped, amount = 25, dir = null, kind = 'melee', info = {}) => {
     if (!ped || !ped.active || (ped.dead && ped.state === 'dead')) return;
-    const d = dir ? new THREE.Vector3(dir.x, 0, dir.z) : new THREE.Vector3(0, 0, 1);
+    const d = dir
+      ? new THREE.Vector3(dir.x, 0, dir.z)
+      : new THREE.Vector3(0, 0, 1);
     if (d.lengthSq() < 1e-6) d.set(0, 0, 1);
     d.normalize();
     ped.health -= amount;
@@ -648,7 +701,11 @@ export async function createRangeGame(opts = {}) {
     }
     if (ped.health <= 0) {
       const I =
-        kind === 'bullet' ? 9 + strength * 14 : kind === 'explosion' ? 120 : 25 + strength * 40;
+        kind === 'bullet'
+          ? 9 + strength * 14
+          : kind === 'explosion'
+            ? 120
+            : 25 + strength * 40;
       knockDown(ped, d, {
         kind,
         strength,
@@ -718,8 +775,10 @@ export async function createRangeGame(opts = {}) {
                 info.pelvis.z,
               );
               ped.heading =
-                Math.atan2(info.head.x - info.pelvis.x, info.head.z - info.pelvis.z) +
-                (info.faceUp ? Math.PI : 0);
+                Math.atan2(
+                  info.head.x - info.pelvis.x,
+                  info.head.z - info.pelvis.z,
+                ) + (info.faceUp ? Math.PI : 0);
               ped.root.position.copy(ped.pos);
               ped.root.rotation.y = ped.heading;
             }
@@ -757,7 +816,11 @@ export async function createRangeGame(opts = {}) {
         ped.pos.z += ped.knock.z * dt;
         ped.knock.multiplyScalar(Math.exp(-dt * 3.5));
       }
-      ped.body.setNextKinematicTranslation({ x: ped.pos.x, y: ped.pos.y + CENTER, z: ped.pos.z });
+      ped.body.setNextKinematicTranslation({
+        x: ped.pos.x,
+        y: ped.pos.y + CENTER,
+        z: ped.pos.z,
+      });
       ped.root.position.copy(ped.pos);
       ped.root.rotation.y = ped.heading;
       const hit = ped.hitNow;
@@ -786,7 +849,10 @@ export async function createRangeGame(opts = {}) {
       h = o.h ?? 1.35,
       len = o.len ?? 4.5,
       mass = o.mass ?? 1400;
-    const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), heading);
+    const q = new THREE.Quaternion().setFromAxisAngle(
+      new THREE.Vector3(0, 1, 0),
+      heading,
+    );
     const body = world.createRigidBody(
       RAPIER.RigidBodyDesc.dynamic()
         .setTranslation(pos.x, (pos.y || 0) + h / 2 + 0.25, pos.z)
@@ -906,7 +972,12 @@ export async function createRangeGame(opts = {}) {
     punchTimer -= dt;
     P.state.punch = false;
     const inp = game.input;
-    if (!P.state.inVehicle && !P.script && inp.mouseClicked && punchTimer <= 0) {
+    if (
+      !P.state.inVehicle &&
+      !P.script &&
+      inp.mouseClicked &&
+      punchTimer <= 0
+    ) {
       P.state.punch = true;
       punchTimer = 0.45;
       game.emit('punch', { position: P.position.clone(), heading: P.heading });
@@ -936,7 +1007,11 @@ export async function createRangeGame(opts = {}) {
     if (character && !P.state.inVehicle) {
       const t = pBody.translation();
       character.root.rotation.order = 'YXZ';
-      character.root.position.set(t.x, P.swimming ? SEA - 0.05 : t.y - CENTER, t.z);
+      character.root.position.set(
+        t.x,
+        P.swimming ? SEA - 0.05 : t.y - CENTER,
+        t.z,
+      );
       character.root.rotation.y = P.heading;
       character.root.rotation.x = 0;
       if (P.script?.pose) {
@@ -974,7 +1049,8 @@ export async function createRangeGame(opts = {}) {
       console.error(e);
     }
     try {
-      if (!(game.cameraOverride && game.cameraOverride(dt, camera) === true)) updateCamera(dt);
+      if (!(game.cameraOverride && game.cameraOverride(dt, camera) === true))
+        updateCamera(dt);
     } catch (e) {
       console.error('[camera]', e);
     }
@@ -1011,7 +1087,9 @@ export async function createRangeGame(opts = {}) {
   canvas.addEventListener('click', () => canvas.requestPointerLock?.());
   // load V2 modules by explicit list (the page decides which), same contract as main.js
   game.loadV2 = async (mods) => {
-    const list = mods.map((m) => [m.order ?? 100, m]).sort((a, b) => a[0] - b[0]);
+    const list = mods
+      .map((m) => [m.order ?? 100, m])
+      .sort((a, b) => a[0] - b[0]);
     for (const [, m] of list) {
       try {
         await m.initV2(game);
@@ -1022,6 +1100,15 @@ export async function createRangeGame(opts = {}) {
       }
     }
   };
-  game.range = { addBox, addZone, addWater, finalizeGround, lookMat, zones, waters, CENTER };
+  game.range = {
+    addBox,
+    addZone,
+    addWater,
+    finalizeGround,
+    lookMat,
+    zones,
+    waters,
+    CENTER,
+  };
   return game;
 }

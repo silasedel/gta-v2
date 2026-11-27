@@ -65,7 +65,10 @@ export function build(ctx) {
   const zEnd = z,
     headZ = zEnd - 1.15;
   // colliders (sync): deck tops, ramp, T-head
-  col.box(X, y - 0.1, (Dk.z1 + zEnd) / 2, W, 0.2, Dk.z1 - zEnd, { tag: 'dock', surface: 'wood' });
+  col.box(X, y - 0.1, (Dk.z1 + zEnd) / 2, W, 0.2, Dk.z1 - zEnd, {
+    tag: 'dock',
+    surface: 'wood',
+  });
   // ---- landing (lead review, Nov 17): the dock starts AT the waterline on a short concrete seawall with a limestone riprap edge
   // along the shore (ref 2_back_dock), reached from the sand by three timber steps; nothing of it lies on the beach ----
   const WD = mat.wood({ marine: true }),
@@ -86,7 +89,9 @@ export function build(ctx) {
       bevel: 0.02,
       rand: r,
     });
-    col.box((x0 + x1) / 2, y - 0.6, wallZ, x1 - x0, 1.2, 0.62, { tag: 'seawall' });
+    col.box((x0 + x1) / 2, y - 0.6, wallZ, x1 - x0, 1.2, 0.62, {
+      tag: 'seawall',
+    });
   }
   // beach sand banked against the landing's land face and around the step stringers (no exposed concrete face, no floating step)
   {
@@ -120,20 +125,35 @@ export function build(ctx) {
         rand: r,
       });
     for (const s2 of [-1, 1])
-      B.box(WD, 0.06, top + 0.05, 0.3, M(X + s2 * (W / 2 - 0.2), (top - 0.05) / 2, zz), {
-        grain: 1,
-        color: 0x6f675c,
-        wear: 0.8,
-      });
+      B.box(
+        WD,
+        0.06,
+        top + 0.05,
+        0.3,
+        M(X + s2 * (W / 2 - 0.2), (top - 0.05) / 2, zz),
+        {
+          grain: 1,
+          color: 0x6f675c,
+          wear: 0.8,
+        },
+      );
   }
   {
     const L = stepRun * 2 + 0.6,
       a = Math.atan2(y - 0.02, L);
-    col.box(X, (y + 0.02) / 2 - 0.08, wallZ + 0.31 + L / 2, W - 0.3, 0.16, Math.hypot(L, y), {
-      rx: a,
-      tag: 'dock',
-      surface: 'wood',
-    });
+    col.box(
+      X,
+      (y + 0.02) / 2 - 0.08,
+      wallZ + 0.31 + L / 2,
+      W - 0.3,
+      0.16,
+      Math.hypot(L, y),
+      {
+        rx: a,
+        tag: 'dock',
+        surface: 'wood',
+      },
+    );
   } // smooth walk-up
   // riprap: pale limestone blocks along the waterline of Nico's frontage (both sides of the landing), half in the water
   const shore = [];
@@ -152,11 +172,19 @@ export function build(ctx) {
   ctx.anchors.shore = shore.map(([x, z]) => toH(x, z)); // nicoHouse.v2.js plants mangroves at the riprap ends
   const RIP = shore.flatMap(([x, zz], i) => [
     [x + (r() - 0.5) * 0.5, zz + 0.4 + (r() - 0.5) * 0.4, 0.34 + r() * 0.2],
-    [x + 0.55 + (r() - 0.5) * 0.4, zz - 0.5 + (r() - 0.5) * 0.4, 0.3 + r() * 0.18],
-    ...(i % 2 ? [[x + (r() - 0.5) * 0.6, zz + 1.3 + r() * 0.4, 0.22 + r() * 0.12]] : []),
+    [
+      x + 0.55 + (r() - 0.5) * 0.4,
+      zz - 0.5 + (r() - 0.5) * 0.4,
+      0.3 + r() * 0.18,
+    ],
+    ...(i % 2
+      ? [[x + (r() - 0.5) * 0.6, zz + 1.3 + r() * 0.4, 0.22 + r() * 0.12]]
+      : []),
   ]);
   for (const [x, zz, sc] of RIP)
-    col.box(x, sc * 0.5 - 0.25, zz, sc * 1.6, sc * 1.2, sc * 1.6, { tag: 'rock' });
+    col.box(x, sc * 0.5 - 0.25, zz, sc * 1.6, sc * 1.2, sc * 1.6, {
+      tag: 'rock',
+    });
   // chain-link fences down the side lot lines to the water (ref 2_back_dock)
   {
     const chain = kit.canvasTex(
@@ -197,9 +225,15 @@ export function build(ctx) {
         n = Math.max(1, Math.round(len / 2.4));
       for (let k = 0; k <= n; k++) {
         const zz = za + ((zb - za) * k) / n;
-        B.cyl(ST, 0.03, 0.03, 1.32, M(fx, 0.64, zz), { seg: 8, color: 0xaeb2ae });
+        B.cyl(ST, 0.03, 0.03, 1.32, M(fx, 0.64, zz), {
+          seg: 8,
+          color: 0xaeb2ae,
+        });
       }
-      B.cyl(ST, 0.02, 0.02, len, M(fx, 1.25, zc, Math.PI / 2, 0, 0), { seg: 6, color: 0xaeb2ae });
+      B.cyl(ST, 0.02, 0.02, len, M(fx, 1.25, zc, Math.PI / 2, 0, 0), {
+        seg: 6,
+        color: 0xaeb2ae,
+      });
       const g = new THREE.PlaneGeometry(len, 1.2);
       g.rotateY(Math.PI / 2);
       B.geo(MESH, g, M(fx, 0.62, zc), { uvMul: [len / 0.75, 1.2 / 0.75] });
@@ -224,7 +258,17 @@ export function build(ctx) {
         I.add(
           'rocks',
           names[i % 3],
-          M(x, -0.28, zz, (r() - 0.5) * 0.3, r() * 6.28, (r() - 0.5) * 0.3, sc, sc * 0.75, sc),
+          M(
+            x,
+            -0.28,
+            zz,
+            (r() - 0.5) * 0.3,
+            r() * 6.28,
+            (r() - 0.5) * 0.3,
+            sc,
+            sc * 0.75,
+            sc,
+          ),
           { tint: [0.98 + r() * 0.06, 0.96 + r() * 0.06, 0.9 + r() * 0.06] },
         ),
       );
@@ -237,12 +281,19 @@ export function build(ctx) {
     const gb = Math.min(ground(px, pz), sea - 0.4);
     if (top - gb < 0.2) return;
     const h = top - gb + 0.4;
-    B.cyl(MW, 0.12, 0.135, h, M(px, top - h / 2, pz, (r() - 0.5) * 0.02, r() * 6, 0), {
-      seg: 10,
-      hseg: 3,
-      color: kit.vary(0x6f665a, r, 0.1),
-      wear: 1,
-    });
+    B.cyl(
+      MW,
+      0.12,
+      0.135,
+      h,
+      M(px, top - h / 2, pz, (r() - 0.5) * 0.02, r() * 6, 0),
+      {
+        seg: 10,
+        hseg: 3,
+        color: kit.vary(0x6f665a, r, 0.1),
+        wear: 1,
+      },
+    );
     col.cyl(px, (top + gb) / 2, pz, 0.14, top - gb, { tag: 'pile' });
   };
   for (const s of secs)
@@ -252,7 +303,14 @@ export function build(ctx) {
           pz = s.zc + dz,
           gb = ground(px, pz);
         if (gb < sea - 0.3)
-          col.cyl(px, (y - 3.2 + gb) / 2, pz, 0.14, Math.max(0.2, y - 3.2 - gb), { tag: 'pile' });
+          col.cyl(
+            px,
+            (y - 3.2 + gb) / 2,
+            pz,
+            0.14,
+            Math.max(0.2, y - 3.2 - gb),
+            { tag: 'pile' },
+          );
       } // visuals: from the kit's own post feet (below)
   // ---- T-head deck (own boards on the kit's look: the planks piece is too short for it) ----
   for (let zz = headZ - 1.1; zz < headZ + 1.12; zz += 0.152)
@@ -288,22 +346,36 @@ export function build(ctx) {
     for (const zz of [headZ - 1.12, headZ + 1.12]) {
       const top = y + (Math.abs(xx - X) > 3 ? 0.95 + r() * 0.15 : -0.05);
       pileAt(xx, zz, top);
-      B.cyl(MW, 0.13, 0.13, Math.max(0.1, top - (y - 3.3)), M(xx, (top + y - 3.3) / 2, zz), {
-        seg: 12,
-        color: kit.vary(0x7d7467, r, 0.1),
-        wear: 1,
-      });
+      B.cyl(
+        MW,
+        0.13,
+        0.13,
+        Math.max(0.1, top - (y - 3.3)),
+        M(xx, (top + y - 3.3) / 2, zz),
+        {
+          seg: 12,
+          color: kit.vary(0x7d7467, r, 0.1),
+          wear: 1,
+        },
+      );
     }
   // cleats, coiled line, ladder
   const cleat = (cx, cz, ry) => {
-    B.box(ST, 0.26, 0.024, 0.045, M(cx, y + 0.06, cz, 0, ry, 0), { color: 0xa9a59a, bevel: 0.01 });
+    B.box(ST, 0.26, 0.024, 0.045, M(cx, y + 0.06, cz, 0, ry, 0), {
+      color: 0xa9a59a,
+      bevel: 0.01,
+    });
     for (const s of [-1, 1])
       B.cyl(
         ST,
         0.015,
         0.02,
         0.05,
-        M(cx + Math.cos(ry) * s * 0.06, y + 0.025, cz - Math.sin(ry) * s * 0.06),
+        M(
+          cx + Math.cos(ry) * s * 0.06,
+          y + 0.025,
+          cz - Math.sin(ry) * s * 0.06,
+        ),
         { color: 0xa9a59a, seg: 8 },
       );
   };
@@ -322,10 +394,17 @@ export function build(ctx) {
       bevel: 0.008,
     });
   for (let k = 0; k < 7; k++)
-    B.cyl(ST, 0.016, 0.016, 0.44, M(X + 3.62, y - 0.15 - k * 0.3, headZ, PI / 2, 0, 0), {
-      color: 0xa9a59a,
-      seg: 8,
-    });
+    B.cyl(
+      ST,
+      0.016,
+      0.016,
+      0.44,
+      M(X + 3.62, y - 0.15 - k * 0.3, headZ, PI / 2, 0, 0),
+      {
+        color: 0xa9a59a,
+        seg: 8,
+      },
+    );
   {
     const pts = [];
     for (let i = 0; i < 90; i++) {
@@ -349,7 +428,11 @@ export function build(ctx) {
     const WDp = mat.wood(),
       lx = X + 3.5,
       lz = headZ - 1.05;
-    B.cyl(WDp, 0.06, 0.07, 2.7, M(lx, y + 1.35, lz), { seg: 10, color: 0x7d7467, wear: 0.8 });
+    B.cyl(WDp, 0.06, 0.07, 2.7, M(lx, y + 1.35, lz), {
+      seg: 10,
+      color: 0x7d7467,
+      wear: 0.8,
+    });
     B.box(ST, 0.5, 0.03, 0.03, M(lx - 0.24, y + 2.62, lz), { color: 0x8c8a82 });
     B.cyl(mat.metalPaint(), 0.16, 0.05, 0.14, M(lx - 0.46, y + 2.56, lz), {
       color: 0x3f6f5f,
@@ -377,11 +460,31 @@ export function build(ctx) {
   }
   // ---- boats on lines: positions in the water alongside (bobbing in part updaters) ----
   const boats = [
-    { k: 'rowboat', x: X + W / 2 + 0.75, z: zEnd + 4.2, h: 0.04, cleat: 1, draft: 0.12 },
-    { k: 'skiff', x: X - W / 2 - 1.3, z: zEnd + 3.0, h: PI - 0.05, cleat: 2, draft: 0.32 },
+    {
+      k: 'rowboat',
+      x: X + W / 2 + 0.75,
+      z: zEnd + 4.2,
+      h: 0.04,
+      cleat: 1,
+      draft: 0.12,
+    },
+    {
+      k: 'skiff',
+      x: X - W / 2 - 1.3,
+      z: zEnd + 3.0,
+      h: PI - 0.05,
+      cleat: 2,
+      draft: 0.32,
+    },
   ];
-  ctx.anchors.dock = { pos: new THREE.Vector3(X, y, (Dk.z1 + zEnd) / 2), heading: PI };
-  ctx.anchors.skiff = { pos: new THREE.Vector3(boats[1].x, sea, boats[1].z), heading: boats[1].h };
+  ctx.anchors.dock = {
+    pos: new THREE.Vector3(X, y, (Dk.z1 + zEnd) / 2),
+    heading: PI,
+  };
+  ctx.anchors.skiff = {
+    pos: new THREE.Vector3(boats[1].x, sea, boats[1].z),
+    heading: boats[1].h,
+  };
   ctx.anchors.dockHead = { pos: new THREE.Vector3(X, y, headZ), heading: PI };
   if (yaw) {
     // street frame -> house frame: anchors, colliders, lights; the sync batches go into the turned group
@@ -391,7 +494,10 @@ export function build(ctx) {
       a.pos.set(hx, a.pos.y, hz);
       a.heading -= yaw;
     }
-    const qy = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -yaw),
+    const qy = new THREE.Quaternion().setFromAxisAngle(
+        new THREE.Vector3(0, 1, 0),
+        -yaw,
+      ),
       qq = new THREE.Quaternion();
     for (let i = c0; i < ctx.colliders.length; i++) {
       const c = ctx.colliders[i],
@@ -416,7 +522,11 @@ export function build(ctx) {
         I.add('pier_kit', s.n, M(X, y, s.zc, 0, s.flip ? PI : 0, 0), {
           tint: [0.96 + r() * 0.08, 0.96 + r() * 0.06, 0.95 + r() * 0.06],
         });
-      I.add('pier_kit', 'modular_wooden_pier_section_05', M(X - 3.3, y, headZ, 0, PI / 2, 0)); // the hoist frame across the head's west wing
+      I.add(
+        'pier_kit',
+        'modular_wooden_pier_section_05',
+        M(X - 3.3, y, headZ, 0, PI / 2, 0),
+      ); // the hoist frame across the head's west wing
       // r2-keys (Nov 17 pm): the user's fishing supplies on the T-head's east wing (Fishing Gear 2 -> keys/fishing_gear.glb): rod laid along
       // the boards, tackle box, a full bait bucket and a pail, the landing net leaning at the edge
       for (const [n, dx, dz, a] of [
@@ -489,7 +599,10 @@ export function build(ctx) {
           ]);
         }
         const tb = kit.batch('line');
-        tb.tube(mat.fabric('wool_boucle', { rep: 0.05 }), pts, 0.012, { seg: 5, color: 0xcfc4a2 });
+        tb.tube(mat.fabric('wool_boucle', { rep: 0.05 }), pts, 0.012, {
+          seg: 5,
+          color: 0xcfc4a2,
+        });
         tb.build(dyn, { cast: false });
       }
       {

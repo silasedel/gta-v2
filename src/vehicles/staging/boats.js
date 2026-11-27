@@ -141,8 +141,16 @@ function mats() {
       roughness: 0.6,
       side: THREE.DoubleSide,
     }), // antifouling
-    chrome: new THREE.MeshStandardMaterial({ color: 0xe8ecef, metalness: 1, roughness: 0.1 }),
-    trim: new THREE.MeshStandardMaterial({ color: 0x15171a, roughness: 0.5, metalness: 0.2 }),
+    chrome: new THREE.MeshStandardMaterial({
+      color: 0xe8ecef,
+      metalness: 1,
+      roughness: 0.1,
+    }),
+    trim: new THREE.MeshStandardMaterial({
+      color: 0x15171a,
+      roughness: 0.5,
+      metalness: 0.2,
+    }),
     seat: new THREE.MeshStandardMaterial({ color: 0xf2efe6, roughness: 0.55 }),
     glass: new THREE.MeshPhysicalMaterial({
       color: 0x0b1118,
@@ -224,7 +232,9 @@ function hullSections(t) {
     const bowT = clamp((u - 0.55) / 0.45, 0, 1); // forward 45% narrows to the stem
     const w =
       hw *
-      (t.pointy ? Math.cos((bowT * Math.PI) / 2) ** 1.1 : Math.sqrt(Math.max(0, 1 - bowT * bowT))) *
+      (t.pointy
+        ? Math.cos((bowT * Math.PI) / 2) ** 1.1
+        : Math.sqrt(Math.max(0, 1 - bowT * bowT))) *
       (1 - 0.06 * (1 - u));
     const keel = -t.draft + t.bowRise * bowT * bowT * 1.6; // keel rises toward the bow
     const sheer = t.sheer + t.bowRise * 0.6 * bowT * bowT; // sheer rises toward the bow
@@ -318,7 +328,10 @@ function buildBoatGeometry(key) {
   const t = BOAT_TYPES[key];
   const H = buildHull(t),
     S = H.sections;
-  const at = (z) => S[clamp(Math.round(((z + t.L / 2) / t.L) * (S.length - 1)), 0, S.length - 1)];
+  const at = (z) =>
+    S[
+      clamp(Math.round(((z + t.L / 2) / t.L) * (S.length - 1)), 0, S.length - 1)
+    ];
   const parts = {
     chrome: [],
     trim: [],
@@ -371,7 +384,11 @@ function buildBoatGeometry(key) {
         );
         g.rotateX(Math.PI / 2);
         g.rotateY(Math.atan2(sx * (s2.w - s.w), s2.z - s.z));
-        g.translate(((sx * (s.w + s2.w)) / 2) * 0.9, s.sheer + 0.32, (s.z + s2.z) / 2);
+        g.translate(
+          ((sx * (s.w + s2.w)) / 2) * 0.9,
+          s.sheer + 0.32,
+          (s.z + s2.z) / 2,
+        );
         parts.chrome.push(g);
         if (i % 3 === 0) {
           const st = new THREE.CylinderGeometry(0.015, 0.015, 0.32, 6);
@@ -392,7 +409,15 @@ function buildBoatGeometry(key) {
   } else if (t.engine === 'inboard') {
     box(parts.teak, W * 0.8, 0.06, 0.6, 0, S[0].keel + t.draft * 0.9, tz - 0.3); // swim platform
     for (let e = 0; e < t.engines; e++)
-      box(parts.chrome, 0.12, 0.12, 0.25, e ? -0.5 : 0.5, S[0].keel + 0.35, tz - 0.05);
+      box(
+        parts.chrome,
+        0.12,
+        0.12,
+        0.25,
+        e ? -0.5 : 0.5,
+        S[0].keel + 0.35,
+        tz - 0.05,
+      );
   } else {
     box(parts.trim, 0.3, 0.2, 0.25, 0, S[0].keel + 0.15, tz - 0.08); // jet nozzle
   }
@@ -400,7 +425,16 @@ function buildBoatGeometry(key) {
   const midZ = -L * 0.08;
   if (t.console) {
     box(parts.paint, 0.9, 1.0, 0.8, 0, deckY(midZ) + 0.5, midZ);
-    box(parts.glass, 0.95, 0.4, 0.04, 0, deckY(midZ) + 1.15, midZ + 0.38, -0.35);
+    box(
+      parts.glass,
+      0.95,
+      0.4,
+      0.04,
+      0,
+      deckY(midZ) + 1.15,
+      midZ + 0.38,
+      -0.35,
+    );
     box(parts.seat, 1.0, 0.25, 0.6, 0, deckY(midZ) + 0.45, midZ - 1.0);
     box(parts.seat, 1.0, 0.6, 0.2, 0, deckY(midZ) + 0.75, midZ - 1.3);
     box(parts.seat, W * 0.6, 0.35, 0.8, 0, deckY(L * 0.3) + 0.2, L * 0.3); // bow seating
@@ -418,16 +452,64 @@ function buildBoatGeometry(key) {
     box(parts.glass, W * 0.75, 0.35, 0.05, 0, deckY(0) + 0.25, L * 0.05, -0.9);
     for (const sx of [0.45, -0.45]) {
       box(parts.seat, 0.55, 0.5, 0.6, sx, deckY(-L * 0.1) + 0.1, -L * 0.1);
-      box(parts.seat, 0.55, 0.6, 0.15, sx, deckY(-L * 0.1) + 0.4, -L * 0.1 - 0.35);
+      box(
+        parts.seat,
+        0.55,
+        0.6,
+        0.15,
+        sx,
+        deckY(-L * 0.1) + 0.4,
+        -L * 0.1 - 0.35,
+      );
     }
-    box(parts.trim, W * 0.7, 0.06, L * 0.25, 0, deckY(-L * 0.32) + 0.04, -L * 0.32); // engine hatch vents
+    box(
+      parts.trim,
+      W * 0.7,
+      0.06,
+      L * 0.25,
+      0,
+      deckY(-L * 0.32) + 0.04,
+      -L * 0.32,
+    ); // engine hatch vents
   }
   if (t.cabin) {
-    box(parts.paint, W * 0.78, 0.9, L * 0.38, 0, deckY(L * 0.05) + 0.45, L * 0.05);
-    box(parts.glass, W * 0.8, 0.35, L * 0.36, 0, deckY(L * 0.05) + 0.8, L * 0.05);
-    box(parts.paint, W * 0.7, 0.08, L * 0.36, 0, deckY(L * 0.05) + 1.0, L * 0.02);
+    box(
+      parts.paint,
+      W * 0.78,
+      0.9,
+      L * 0.38,
+      0,
+      deckY(L * 0.05) + 0.45,
+      L * 0.05,
+    );
+    box(
+      parts.glass,
+      W * 0.8,
+      0.35,
+      L * 0.36,
+      0,
+      deckY(L * 0.05) + 0.8,
+      L * 0.05,
+    );
+    box(
+      parts.paint,
+      W * 0.7,
+      0.08,
+      L * 0.36,
+      0,
+      deckY(L * 0.05) + 1.0,
+      L * 0.02,
+    );
     box(parts.seat, W * 0.7, 0.4, 1.0, 0, deckY(-L * 0.3) + 0.2, -L * 0.3);
-    box(parts.teak, W * 0.85, 0.03, L * 0.25, 0, deckY(-L * 0.3) + 0.01, -L * 0.3);
+    box(
+      parts.teak,
+      W * 0.85,
+      0.03,
+      L * 0.25,
+      0,
+      deckY(-L * 0.3) + 0.01,
+      -L * 0.3,
+    );
   }
   if (t.skiff) {
     box(parts.seat, W * 0.75, 0.08, 0.35, 0, deckY(0) + 0.3, 0);
@@ -499,8 +581,15 @@ function buildBoatMesh(key, color) {
     t.police ? '#f2f2f2' : '#' + (t.stripe >>> 0).toString(16).padStart(6, '0'),
   );
   for (const sx of [1, -1]) {
-    const pl = new THREE.Mesh(new THREE.PlaneGeometry(t.L * 0.32, t.L * 0.06), dm);
-    pl.position.set(sx * (mid.w * 1.02 + 0.012), (mid.sheer + mid.chineY) / 2 + 0.05, -t.L * 0.05);
+    const pl = new THREE.Mesh(
+      new THREE.PlaneGeometry(t.L * 0.32, t.L * 0.06),
+      dm,
+    );
+    pl.position.set(
+      sx * (mid.w * 1.02 + 0.012),
+      (mid.sheer + mid.chineY) / 2 + 0.05,
+      -t.L * 0.05,
+    );
     pl.rotation.y = (sx * Math.PI) / 2;
     root.add(pl);
   }
@@ -535,13 +624,23 @@ function buildBoatMesh(key, color) {
   };
   nl(lightMats.red, bowS.w * 0.8, bowS.sheer + 0.06, bowS.z);
   nl(lightMats.green, -bowS.w * 0.8, bowS.sheer + 0.06, bowS.z);
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.1, 6), m.chrome);
+  const pole = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.02, 0.02, 1.1, 6),
+    m.chrome,
+  );
   pole.position.set(0, S[2].sheer + 0.55, S[2].z);
   root.add(pole);
   nl(lightMats.white, 0, S[2].sheer + 1.12, S[2].z);
   if (t.police) {
-    const b = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.12, 0.25), lightMats.bar);
-    b.position.set(0, S[Math.floor(S.length * 0.42)].sheer + 2.12, -t.L * 0.08 - 0.2);
+    const b = new THREE.Mesh(
+      new THREE.BoxGeometry(1.1, 0.12, 0.25),
+      lightMats.bar,
+    );
+    b.position.set(
+      0,
+      S[Math.floor(S.length * 0.42)].sheer + 2.12,
+      -t.L * 0.08 - 0.2,
+    );
     root.add(b);
   }
   return { root, lightMats, hullPts: G.hullPts, spec: t };
@@ -558,7 +657,8 @@ export function createBoats(game, opts = {}) {
   foam.mesh.material.uniforms.color.value.setRGB(0.95, 0.97, 1.0);
   foam.mesh.material.depthTest = true;
   const isWater = (x, z) => (city?.isWater ? city.isWater(x, z) : false);
-  const bedY = (x, z) => (city?.groundHeightAt ? city.groundHeightAt(x, z) : SEA - 5);
+  const bedY = (x, z) =>
+    city?.groundHeightAt ? city.groundHeightAt(x, z) : SEA - 5;
   const env = game.env;
   // water surface: the ocean module's height if it exposes one, else gentle swell
   const waterY = (x, z, t) => {
@@ -610,7 +710,10 @@ export function createBoats(game, opts = {}) {
     try {
       const hd = RAPIER.ColliderDesc.convexHull(mesh.hullPts);
       if (hd)
-        col = world.createCollider(hd.setDensity(0).setFriction(0.6).setRestitution(0.2), body);
+        col = world.createCollider(
+          hd.setDensity(0).setFriction(0.6).setRestitution(0.2),
+          body,
+        );
     } catch (e) {
       col = null;
     }
@@ -763,7 +866,11 @@ export function createBoats(game, opts = {}) {
     for (const d of [t.W / 2 + 0.8, t.W / 2 + 1.8, t.W / 2 + 3.0, 4.0])
       for (let a = 0; a < 12; a++) {
         const ang = (a / 12) * Math.PI * 2;
-        _v.set(Math.cos(ang) * d, 0, Math.sin(ang) * (d + t.L * 0.3)).applyQuaternion(_q);
+        _v.set(
+          Math.cos(ang) * d,
+          0,
+          Math.sin(ang) * (d + t.L * 0.3),
+        ).applyQuaternion(_q);
         const x = tr.x + _v.x,
           z = tr.z + _v.z;
         _ray.origin = { x, y: tr.y + 4, z };
@@ -828,7 +935,8 @@ export function createBoats(game, opts = {}) {
       if (i === b.floats.length - 1) sternWet = true;
       // point velocity v + w x r
       const vy = lv.y + (av.z * _w.x - av.x * _w.z);
-      const f = (k * Math.min(depth, 0.9) - (vy * m * 0.9) / b.floats.length) * dt;
+      const f =
+        (k * Math.min(depth, 0.9) - (vy * m * 0.9) / b.floats.length) * dt;
       _pt.x = px;
       _pt.y = py;
       _pt.z = pz;
@@ -851,7 +959,8 @@ export function createBoats(game, opts = {}) {
     b.speed = vF;
     b.speedKmh = Math.hypot(lv.x, lv.z) * 3.6;
     // beached: hull resting on ground with little water -> stall
-    const groundBelow = !isWater(tr.x, tr.z) || bedY(tr.x, tr.z) > tr.y - t.draft - 0.15;
+    const groundBelow =
+      !isWater(tr.x, tr.z) || bedY(tr.x, tr.z) > tr.y - t.draft - 0.15;
     b.beached = wf < 0.35 && groundBelow;
     if (wf > 0) {
       const planing = clamp((sp - vmax * 0.35) / (vmax * 0.25), 0, 1);
@@ -866,7 +975,10 @@ export function createBoats(game, opts = {}) {
       body.setAngularDamping(1.6 * wf + 0.3);
       body.setLinearDamping(b.beached ? 1.5 : 0.05);
       // throttle -> prop thrust at the stern, only when it is in the water
-      const c = b.playerDriven || b.ai || b.chaseTarget ? b.ctrl : { throttle: 0, steer: 0 };
+      const c =
+        b.playerDriven || b.ai || b.chaseTarget
+          ? b.ctrl
+          : { throttle: 0, steer: 0 };
       const on = b.engineOn && !b.disabled;
       let thr = on ? c.throttle : 0;
       if (b.beached) thr = 0;
@@ -891,7 +1003,9 @@ export function createBoats(game, opts = {}) {
       const yawT = c.steer * t.turn * Iy * 0.6 * flow * Math.sign(vF || 1) * wf;
       _w.set(0, yawT * dt, 0);
       body.applyTorqueImpulse(_w, true);
-      _w.copy(_f).multiplyScalar(-c.steer * m * 0.9 * Math.min(1, sp / 12) * wf * dt);
+      _w.copy(_f).multiplyScalar(
+        -c.steer * m * 0.9 * Math.min(1, sp / 12) * wf * dt,
+      );
       body.applyTorqueImpulse(_w, true);
       if (planing > 0 && thr > 0) {
         _w.copy(_r).multiplyScalar(-Ix * 0.35 * planing * thr * dt);
@@ -927,7 +1041,8 @@ export function createBoats(game, opts = {}) {
             new THREE.Vector3(tr.x + _w.x, SEA + 0.1, tr.z + _w.z),
             Math.min(2, sp / 25),
           );
-        } else if (Math.random() < 0.3) game.fx?.ripple?.(new THREE.Vector3(tr.x, SEA, tr.z));
+        } else if (Math.random() < 0.3)
+          game.fx?.ripple?.(new THREE.Vector3(tr.x, SEA, tr.z));
       } else if (sp <= 2) foam.end(b.name);
     } else {
       // out of the water: on sand/land the hull grinds to a stop
@@ -941,7 +1056,11 @@ export function createBoats(game, opts = {}) {
       b.rpm += ((b.engineOn ? 900 : 0) - b.rpm) * Math.min(1, dt * 4);
       foam.end(b.name);
     }
-    if (window.__boatDbg && b.playerDriven && (window.__bdn = (window.__bdn || 0) + 1) % 60 === 0)
+    if (
+      window.__boatDbg &&
+      b.playerDriven &&
+      (window.__bdn = (window.__bdn || 0) + 1) % 60 === 0
+    )
       console.log(
         'BDBG ' +
           JSON.stringify({
@@ -959,7 +1078,9 @@ export function createBoats(game, opts = {}) {
           }),
       );
     if (!b.beached && wf > 0.5)
-      ((b.lastGood ||= { x: 0, z: 0 }), (b.lastGood.x = tr.x), (b.lastGood.z = tr.z));
+      ((b.lastGood ||= { x: 0, z: 0 }),
+        (b.lastGood.x = tr.x),
+        (b.lastGood.z = tr.z));
   }
 
   // ---- AI for police boats: chase the player's boat
@@ -1013,12 +1134,25 @@ export function createBoats(game, opts = {}) {
     }
     return null;
   }
-  const MIX = ['console', 'console', 'skiff', 'cruiser', 'jetski', 'racer', 'skiff', 'console'];
+  const MIX = [
+    'console',
+    'console',
+    'skiff',
+    'cruiser',
+    'jetski',
+    'racer',
+    'skiff',
+    'console',
+  ];
   function fillFrom(slots) {
     for (const s of slots) {
       if (boats.length >= 7) break;
-      const key = s.kind && BOAT_TYPES[s.kind] ? s.kind : MIX[(Math.random() * MIX.length) | 0];
-      if (s.id != null && city?.claimMooring && !city.claimMooring(s.id)) continue;
+      const key =
+        s.kind && BOAT_TYPES[s.kind]
+          ? s.kind
+          : MIX[(Math.random() * MIX.length) | 0];
+      if (s.id != null && city?.claimMooring && !city.claimMooring(s.id))
+        continue;
       const b = makeBoat(key, { x: s.x, z: s.z }, s.heading ?? 0);
       b.moorId = s.id ?? null;
     }
@@ -1050,17 +1184,24 @@ export function createBoats(game, opts = {}) {
           /* ignore */
         }
       }
-      if (d > 700 && !b.playerDriven && !b.external && !b.everDriven) removeBoat(b);
+      if (d > 700 && !b.playerDriven && !b.external && !b.everDriven)
+        removeBoat(b);
     }
     // keep a few civilian boats along nearby shores
     const civ = boats.filter(
       (b) =>
-        !b.police && Math.hypot(b.body.translation().x - pp.x, b.body.translation().z - pp.z) < 350,
+        !b.police &&
+        Math.hypot(
+          b.body.translation().x - pp.x,
+          b.body.translation().z - pp.z,
+        ) < 350,
     ).length;
     if (civ < 4) {
       const slots =
         city.boatSlots?.(pp, 350) ||
-        city.moorings?.filter?.((m) => !m.claimed && Math.hypot(m.x - pp.x, m.z - pp.z) < 350) ||
+        city.moorings?.filter?.(
+          (m) => !m.claimed && Math.hypot(m.x - pp.x, m.z - pp.z) < 350,
+        ) ||
         null;
       if (slots && slots.length) fillFrom(slots.slice(0, 1));
       else {
@@ -1080,7 +1221,8 @@ export function createBoats(game, opts = {}) {
             const a = Math.random() * 6.28;
             const x = pp.x + Math.cos(a) * 150,
               z = pp.z + Math.sin(a) * 150;
-            if (isWater(x, z) && bedY(x, z) < SEA - 1.5) return { x, z, heading: a + Math.PI };
+            if (isWater(x, z) && bedY(x, z) < SEA - 1.5)
+              return { x, z, heading: a + Math.PI };
           }
           return null;
         })();
@@ -1187,7 +1329,11 @@ export function createBoats(game, opts = {}) {
       b.lightMats.green.emissiveIntensity = lit;
       b.lightMats.white.emissiveIntensity = lit;
       if (b.police)
-        b.lightMats.bar.emissiveIntensity = b.sirenOn ? ((et * 2.6) % 1 < 0.5 ? 9 : 0.3) : 0.2;
+        b.lightMats.bar.emissiveIntensity = b.sirenOn
+          ? (et * 2.6) % 1 < 0.5
+            ? 9
+            : 0.3
+          : 0.2;
     }
     foam.flush();
   }
@@ -1207,7 +1353,11 @@ export function createBoats(game, opts = {}) {
         lx = clamp(dx * fz - dz * fx, -b.spec.W / 2, b.spec.W / 2);
       const ex = dx - (fx * lz + fz * lx),
         ez = dz - (fz * lz - fx * lx);
-      const d = Math.hypot(ex, ez, Math.max(0, Math.abs((pos.y ?? tr.y) - tr.y) - 1.5));
+      const d = Math.hypot(
+        ex,
+        ez,
+        Math.max(0, Math.abs((pos.y ?? tr.y) - tr.y) - 1.5),
+      );
       if (d < bd) {
         bd = d;
         best = b;
@@ -1220,7 +1370,10 @@ export function createBoats(game, opts = {}) {
     nearest,
     update,
     spawn: (key, pos, heading = 0, o = {}) =>
-      makeBoat(BOAT_TYPES[key] ? key : 'console', pos, heading, { ...o, external: true }),
+      makeBoat(BOAT_TYPES[key] ? key : 'console', pos, heading, {
+        ...o,
+        external: true,
+      }),
     remove: removeBoat,
     types: BOAT_TYPES,
   };

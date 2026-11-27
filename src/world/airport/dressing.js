@@ -63,7 +63,8 @@ export async function instanceProp(group, path, items, castShadow = true) {
 }
 
 export async function dressBase(kit) {
-  const { ap, ground, boxCol, place, lodSwap, freeSpot, out, group, signMesh } = kit;
+  const { ap, ground, boxCol, place, lodSwap, freeSpot, out, group, signMesh } =
+    kit;
   const placed = (out.dressing = {});
   const walls = [];
   const fences = [];
@@ -74,7 +75,10 @@ export async function dressBase(kit) {
     const fz = Math.cos(h);
     const rx = Math.cos(h);
     const rz = -Math.sin(h);
-    return (along, side) => ({ x: c.x + fx * along + rx * side, z: c.z + fz * along + rz * side });
+    return (along, side) => ({
+      x: c.x + fx * along + rx * side,
+      z: c.z + fz * along + rz * side,
+    });
   };
 
   // The parallel taxiway runs along the east side of the field; the long hangar stands between the runways.
@@ -122,11 +126,22 @@ export async function dressBase(kit) {
     const near = hl
       ? [
           { x: hl.x + Math.sin(westOf) * 70, z: hl.z + Math.cos(westOf) * 70 },
-          { x: hl.x + Math.sin(twHeading) * 110, z: hl.z + Math.cos(twHeading) * 110 },
-          { x: hl.x - Math.sin(twHeading) * 110, z: hl.z - Math.cos(twHeading) * 110 },
+          {
+            x: hl.x + Math.sin(twHeading) * 110,
+            z: hl.z + Math.cos(twHeading) * 110,
+          },
+          {
+            x: hl.x - Math.sin(twHeading) * 110,
+            z: hl.z - Math.cos(twHeading) * 110,
+          },
         ]
       : [];
-    const c = freeSpot([...near, { x: -4880, z: 6320 }, { x: -4950, z: 6390 }], twHeading, 31, 25);
+    const c = freeSpot(
+      [...near, { x: -4880, z: 6320 }, { x: -4950, z: 6390 }],
+      twHeading,
+      31,
+      25,
+    );
     if (!c) return;
     const h = twHeading;
     const P = frame(c, h);
@@ -138,9 +153,23 @@ export async function dressBase(kit) {
       }
     }
     const store = P(21, 0);
-    await place('airport/base_sb_store', store.x, store.z, h + Math.PI / 2, 1, true);
+    await place(
+      'airport/base_sb_store',
+      store.x,
+      store.z,
+      h + Math.PI / 2,
+      1,
+      true,
+    );
     const tower = P(25, 19);
-    const t = await place('airport/base_wood_tower', tower.x, tower.z, h + Math.PI, 1, true);
+    const t = await place(
+      'airport/base_wood_tower',
+      tower.x,
+      tower.z,
+      h + Math.PI,
+      1,
+      true,
+    );
     if (t) (out.towers ||= []).push(tower);
     // the fence: closed except a 10 m gap at the -along end
     const corners = [P(-29, 23), P(29, 23), P(29, -23), P(-29, -23)];
@@ -226,7 +255,13 @@ export async function dressBase(kit) {
 
   // A steel watchtower at the south end of the flight line.
   async function placeSouthTower() {
-    const s = freeSpot([kit.at(30, 430), kit.at(10, 410), kit.at(40, 380)], westOf, 3.5, 3.5, 160);
+    const s = freeSpot(
+      [kit.at(30, 430), kit.at(10, 410), kit.at(40, 380)],
+      westOf,
+      3.5,
+      3.5,
+      160,
+    );
     if (!s) return;
     const t = await place('airport/base_mil_tower', s.x, s.z, westOf, 1, true);
     if (t) lodSwap(t, 'airport/base_mil_tower_lod1', 260);

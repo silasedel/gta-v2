@@ -7,7 +7,14 @@ import * as THREE from 'three';
 import { registerStoreType } from '../registry.js';
 import { cut, rw } from '../plan.js';
 import { clamp } from '../kit/util.js';
-import { checkout, trashCan, cctvDome, exitSign, floorMat, wallFan } from '../fixtures/retail.js';
+import {
+  checkout,
+  trashCan,
+  cctvDome,
+  exitSign,
+  floorMat,
+  wallFan,
+} from '../fixtures/retail.js';
 import {
   officeDesk,
   restroom,
@@ -30,7 +37,12 @@ import { DEPT as D } from '../items/range.js';
 const VARIANTS = [
   {
     key: 'classic',
-    names: ["Sal's Barber Shop", 'Corner Cuts', 'Gentleman Jack Barbers', 'Clean Line Barbers'],
+    names: [
+      "Sal's Barber Shop",
+      'Corner Cuts',
+      'Gentleman Jack Barbers',
+      'Clean Line Barbers',
+    ],
     floor: ['vct', { c: [236, 232, 224], c2: [24, 24, 28] }],
     wall: [236, 230, 214],
     wain: ['woodPanel', { c: [110, 70, 40] }],
@@ -44,7 +56,7 @@ const VARIANTS = [
     key: 'fade',
     names: ['Fade Factory', 'Sharp Lines Studio', 'Blendz', 'The Cut Lab'],
     floor: ['stoneTile', { c: [40, 40, 44], c2: [70, 70, 74] }],
-    wall: [30, 30, 34],
+    wall: [44, 44, 50],
     chair: [20, 20, 22],
     lamp: 'coolwhite',
     neon: '#35c6f4',
@@ -65,7 +77,12 @@ const VARIANTS = [
   },
   {
     key: 'salon',
-    names: ['Blush Hair Studio', 'Salon Marisol', 'Glow Beauty Bar', 'Shear Bliss'],
+    names: [
+      'Blush Hair Studio',
+      'Salon Marisol',
+      'Glow Beauty Bar',
+      'Shear Bliss',
+    ],
     floor: ['wood', { c: [200, 180, 160] }],
     wall: [244, 232, 228],
     chair: [236, 232, 226],
@@ -89,12 +106,18 @@ registerStoreType({
     return clamp(room, 9.5, 9.5 + (seed % 4));
   },
   profile(base, { R, sf }) {
-    const v = VARIANTS[/beauty/.test(sf?.kind || '') ? 3 : base.variant % VARIANTS.length];
+    const v =
+      VARIANTS[
+        /beauty/.test(sf?.kind || '') ? 3 : base.variant % VARIANTS.length
+      ];
     return {
       v,
       name: R.pick(v.names),
       tier: v.key === 'fade' || v.key === 'salon' ? 'mid' : 'budget',
-      wear: v.key === 'classic' || v.key === 'barberia' ? R.range(0.3, 0.6) : R.range(0.05, 0.25),
+      wear:
+        v.key === 'classic' || v.key === 'barberia'
+          ? R.range(0.3, 0.6)
+          : R.range(0.05, 0.25),
       accent: v.pal[0],
       lamp: v.lamp,
       hours: [9, 20],
@@ -107,7 +130,10 @@ registerStoreType({
         wainscot: v.wain ? { h: 1.1, surf: v.wain } : null,
         base: '#1a1b1e',
       },
-      facade: { style: v.key === 'fade' ? 'black' : v.key === 'salon' ? 'aluminum' : 'wood' },
+      facade: {
+        style:
+          v.key === 'fade' ? 'black' : v.key === 'salon' ? 'aluminum' : 'wood',
+      },
       lore: {
         story: `${base.owner} has been cutting on this block since ${base.since}. Walk-ins welcome, Saturdays are a wait.`,
       },
@@ -135,9 +161,19 @@ registerStoreType({
       },
       ceil: { type: 'gyp' },
     });
-    P.door('sales', 'stock', { kind: 'hinged', w: 0.9, at: p.flip ? 0.8 : 0.2, staff: true });
+    P.door('sales', 'stock', {
+      kind: 'hinged',
+      w: 0.9,
+      at: p.flip ? 0.8 : 0.2,
+      staff: true,
+    });
     P.door('sales', 'wc', { kind: 'hinged', w: 0.85 });
-    P.door('stock', 'outside:back', { kind: 'hinged', w: 0.95, locked: true, sign: false });
+    P.door('stock', 'outside:back', {
+      kind: 'hinged',
+      w: 0.95,
+      locked: true,
+      sign: false,
+    });
     P.storefront({
       style: p.facade.style,
       door: { kind: 'hinged', w: Math.min(P.doorW, 1.1), x: P.doorX },
@@ -169,7 +205,10 @@ registerStoreType({
           at = P.onFace(face.face, u, 0);
         barberStation(ctx, at.x, at.z, at.ry, {
           w: Math.min(1.45, pitch - 0.08),
-          top: ['laminate', { c: v.key === 'fade' ? [20, 20, 22] : [240, 240, 236] }],
+          top: [
+            'laminate',
+            { c: v.key === 'fade' ? [20, 20, 22] : [240, 240, 236] },
+          ],
           cab:
             v.key === 'salon'
               ? ['laminate', { c: [244, 240, 236] }]
@@ -180,9 +219,17 @@ registerStoreType({
         barberChair(ctx, c.x, c.z, c.ry + Math.PI, { c: v.chair });
         ctx.poi('chair', c.x, c.z, c.ry + Math.PI, {});
         const bb = P.onFace(face.face, u + pitch * 0.32, 1.35);
-        ctx.poi('barber', bb.x, bb.z, c.ry + (Math.PI / 2) * (face.face.nx || -face.face.nz), {});
+        ctx.poi(
+          'barber',
+          bb.x,
+          bb.z,
+          c.ry + (Math.PI / 2) * (face.face.nx || -face.face.nz),
+          {},
+        );
         // hair clippings on the floor around the chair
-        const hm = M.flat(R.pick(['#1a1210', '#2a1a10', '#3a2a1a']), { rough: 0.9 });
+        const hm = M.flat(R.pick(['#1a1210', '#2a1a10', '#3a2a1a']), {
+          rough: 0.9,
+        });
         for (let k = 0; k < 40; k++) {
           const r = R.range(0.2, 0.75),
             an = R() * 6.3;
@@ -210,6 +257,29 @@ registerStoreType({
       P.take(face.face, a, b);
     }
     yield;
+    // ---- QA Nov 22: the middle of the floor was empty; a back-to-back styling island with a chair on each side
+    if (S.w >= 8 && S.d >= 6) {
+      const ix = S.cx + st * 0.6;
+      const iz = (S.z0 + S.z1) / 2 + 0.2;
+      for (const side of [-1, 1]) {
+        const ry = side > 0 ? Math.PI / 2 : -Math.PI / 2;
+        barberStation(ctx, ix + side * 0.02, iz, ry, {
+          w: 1.4,
+          top: [
+            'laminate',
+            { c: v.key === 'fade' ? [20, 20, 22] : [240, 240, 236] },
+          ],
+          cab:
+            v.key === 'salon'
+              ? ['laminate', { c: [244, 240, 236] }]
+              : ['walnut', { c: [60, 40, 26] }],
+          cape: v.key === 'salon' ? [230, 200, 200] : [20, 20, 24],
+        });
+        const chx = ix + side * 1.25;
+        barberChair(ctx, chx, iz, ry + Math.PI, { c: v.chair });
+        ctx.poi('chair', chx, iz, ry + Math.PI, {});
+      }
+    }
     // ---- other wall: waiting chairs, TV, product shelf, framed haircut chart
     const wf = P.spans(S, st < 0 ? 'right' : 'left', 1.6)[0];
     if (wf) {
@@ -218,9 +288,16 @@ registerStoreType({
         L = b - a;
       if (L > 1.4) {
         const at = P.onFace(wf.face, a + Math.min(L, 2.6) / 2, 0);
-        waitingChairs(ctx, at.x, at.z, at.ry, clamp(Math.floor(Math.min(L, 2.6) / 0.55), 2, 5), {
-          c: v.key === 'salon' ? [236, 200, 196] : [24, 24, 28],
-        });
+        waitingChairs(
+          ctx,
+          at.x,
+          at.z,
+          at.ry,
+          clamp(Math.floor(Math.min(L, 2.6) / 0.55), 2, 5),
+          {
+            c: v.key === 'salon' ? [236, 200, 196] : [24, 24, 28],
+          },
+        );
         const t = P.onFace(wf.face, a + Math.min(L, 2.6) / 2, 0.03);
         tv(ctx, t.x, 1.75, t.z, t.ry, 1.0, { on: true, key: 'game' });
         if (L > 3.4) {
@@ -252,7 +329,14 @@ registerStoreType({
             g.font = '700 28px Georgia, serif';
             g.textAlign = 'center';
             g.fillText('STYLES', w / 2, 40);
-            const names = ['High Fade', 'Taper', 'Buzz', 'Pompadour', 'Caesar', 'Mohawk'];
+            const names = [
+              'High Fade',
+              'Taper',
+              'Buzz',
+              'Pompadour',
+              'Caesar',
+              'Mohawk',
+            ];
             for (let i = 0; i < 6; i++) {
               const x = 60 + (i % 3) * 90,
                 y = 90 + Math.floor(i / 3) * 150;
@@ -262,7 +346,15 @@ registerStoreType({
               g.fill();
               g.fillStyle = '#1a1210';
               g.beginPath();
-              g.ellipse(x, y + 10 - (i === 3 ? 8 : 0), 30, 18 + (i === 3 ? 10 : 0), 0, Math.PI, 0);
+              g.ellipse(
+                x,
+                y + 10 - (i === 3 ? 8 : 0),
+                30,
+                18 + (i === 3 ? 10 : 0),
+                0,
+                Math.PI,
+                0,
+              );
               g.fill();
               g.font = '600 15px Arial';
               g.fillText(names[i], x, y + 90);
@@ -272,7 +364,10 @@ registerStoreType({
         );
         const ca = P.onFace(wf.face, a + Math.min(L, 2.6) / 2 + 1.3, 0.012);
         if (ca.z < S.z1 - 0.5)
-          G.plane(ch2.mat, ca.x, 1.75, ca.z, 0.45, 0.6, { ry: ca.ry, uvRect: ch2.rect });
+          G.plane(ch2.mat, ca.x, 1.75, ca.z, 0.45, 0.6, {
+            ry: ca.ry,
+            uvRect: ch2.rect,
+          });
       }
     }
     // ---- reception counter by the door, price board, pole inside the window
@@ -280,8 +375,14 @@ registerStoreType({
       rz = S.z1 - 1.3,
       co = checkout(ctx, rx, rz, st > 0 ? -Math.PI / 2 : Math.PI / 2, {
         l: 1.4,
-        top: ['laminate', { c: v.key === 'fade' ? [20, 20, 22] : [236, 232, 224] }],
-        front: ['laminate', { c: v.key === 'salon' ? [255, 200, 214] : [60, 40, 26] }],
+        top: [
+          'laminate',
+          { c: v.key === 'fade' ? [20, 20, 22] : [236, 232, 224] },
+        ],
+        front: [
+          'laminate',
+          { c: v.key === 'salon' ? [255, 200, 214] : [60, 40, 26] },
+        ],
         registerSide: 1,
       });
     ctx.store.counterLocal = { x: rx, z: rz };
@@ -318,9 +419,25 @@ registerStoreType({
       const bw = P.spans(S, 'back', 1.5)[0];
       if (bw) {
         const at = P.onFace(bw.face, (bw.a + bw.b) / 2, 0.012);
-        G.plane(price.mat, at.x, 1.7, at.z, 1.1, 0.64, { ry: at.ry, uvRect: price.rect });
-        // shampoo sinks along the back wall
-        const sinkM = M.flat(v.key === 'salon' ? '#f4f2ee' : '#16181c', { rough: 0.2 });
+        G.plane(price.mat, at.x, 1.7, at.z, 1.1, 0.64, {
+          ry: at.ry,
+          uvRect: price.rect,
+        });
+        // shampoo sinks along the back wall: white basins on dark cabinets under a mirror band (QA Nov 22: black basins
+        // vanished against the wall and the chairs stood 0.95 m out, so they read as chairs facing a blank wall)
+        const sinkM = M.flat('#f4f2ee', { rough: 0.15 });
+        {
+          const mc = P.onFace(bw.face, (bw.a + bw.b) / 2, 0.015);
+          G.plane(
+            M.flat('#c9d4d8', { metal: 1, rough: 0.04, probe: 1 }),
+            mc.x,
+            1.55,
+            mc.z,
+            Math.min(3.4, bw.b - bw.a - 0.4),
+            0.9,
+            { ry: mc.ry },
+          );
+        }
         for (let k = -1; k <= 1; k += 2) {
           const s = P.onFace(bw.face, (bw.a + bw.b) / 2 + k * 1.1, 0);
           if (Math.abs(s.x) > S.w / 2 - 0.6) continue;
@@ -339,36 +456,65 @@ registerStoreType({
               0.3,
               { seg: 16 },
             );
-            G.cyl(M.flat('#d9dcdf', { metal: 0.9 }), 0, 1.1, 0.12, 0.012, 0.3, { seg: 6 });
+            G.cyl(M.flat('#d9dcdf', { metal: 0.9 }), 0, 1.1, 0.12, 0.012, 0.3, {
+              seg: 6,
+            });
             ctx.solid(-0.3, 0, 0, 0.3, 1.0, 0.55, { occ: false });
           });
-          const c2 = P.onFace(bw.face, (bw.a + bw.b) / 2 + k * 1.1, 0.95);
+          // backwash: the client sits facing the room with the head back over the basin
+          const c2 = P.onFace(bw.face, (bw.a + bw.b) / 2 + k * 1.1, 0.72);
           barberChair(ctx, c2.x, c2.z, c2.ry, { c: v.chair });
         }
       }
     }
-    if (!v.pole) barberPole(ctx, doorX + st * 1.0, 1.4, S.z1 - 0.2, Math.PI, {});
+    if (!v.pole)
+      barberPole(ctx, doorX + st * 1.0, 1.4, S.z1 - 0.2, Math.PI, {});
     floorMat(ctx, doorX, S.z1 - 0.8, 1.2, 0.8, [40, 36, 32]);
-    trashCan(ctx, doorX - st * 1.0, S.z1 - 0.4);
+    trashCan(ctx, doorX - st * 1.0, S.z1 - 0.54);
     // broom and dustpan, a towel cart, a wall fan in the older shops
     G.at(S.x0 + 0.3, S.z0 + 0.4, 0.3, () => {
-      G.cyl(M.surf('wood', { c: [190, 160, 110] }), 0, 0.7, 0, 0.012, 1.3, { rz: 0.12, seg: 6 });
+      G.cyl(M.surf('wood', { c: [190, 160, 110] }), 0, 0.7, 0, 0.012, 1.3, {
+        rz: 0.12,
+        seg: 6,
+      });
       G.box(M.flat('#c8102e', {}), 0.08, 0.06, 0, 0.3, 0.1, 0.05);
     });
     if (v.key === 'classic' || v.key === 'barberia')
-      wallFan(ctx, -st * (S.w / 2 - 0.01), ch - 0.5, S.z0 + 1.0, (st * Math.PI) / 2);
+      wallFan(
+        ctx,
+        -st * (S.w / 2 - 0.01),
+        ch - 0.5,
+        S.z0 + 1.0,
+        (st * Math.PI) / 2,
+      );
     cctvDome(ctx, 0, ch, S.cz);
-    exitSign(ctx, doorX, Math.min(ch - 0.12, ctx.front.gh + 0.25), S.z1 - 0.24, Math.PI);
+    exitSign(
+      ctx,
+      doorX,
+      Math.min(ch - 0.12, ctx.front.gh + 0.25),
+      S.z1 - 0.24,
+      Math.PI,
+    );
     const zg = S.z1 - 0.075,
       gl2 = ctx.front.glazed;
     if (gl2.length) {
       const b = gl2[gl2.length - 1],
-        op = prints.neon(v.salon ? 'HAIR · NAILS' : 'BARBER', { color: v.neon || '#ff3b5c' });
-      for (const s of [1, -1])
-        G.plane(op.mat, b.x, 1.9, zg + s * 0.002, Math.min(1.0, b.w - 0.1), 0.3, {
-          ry: s > 0 ? 0 : Math.PI,
-          uvRect: op.rect,
+        op = prints.neon(v.salon ? 'HAIR · NAILS' : 'BARBER', {
+          color: v.neon || '#ff3b5c',
         });
+      for (const s of [1, -1])
+        G.plane(
+          op.mat,
+          b.x,
+          1.9,
+          zg + s * 0.002,
+          Math.min(1.0, b.w - 0.1),
+          0.3,
+          {
+            ry: s > 0 ? 0 : Math.PI,
+            uvRect: op.rect,
+          },
+        );
       ctx.light.glowPanel(ctx, b.x, 1.9, zg - 0.02, {
         w: 0.7,
         h: 0.3,
@@ -384,16 +530,41 @@ registerStoreType({
       }),
       sw = Math.min(P.W - 1, 5.6),
       sy = ctx.front.gh + ctx.front.fascia / 2;
-    G.box(M.flat(v.pal[0], { rough: 0.5 }), 0, sy, S.z1 + 0.06, sw + 0.12, sw / 5.2 + 0.1, 0.1);
+    G.box(
+      M.flat(v.pal[0], { rough: 0.5 }),
+      0,
+      sy,
+      S.z1 + 0.06,
+      sw + 0.12,
+      sw / 5.2 + 0.1,
+      0.1,
+    );
     G.plane(sg.mat, 0, sy, S.z1 + 0.112, sw, sw / 5.2, { uvRect: sg.rect });
     if (v.pole)
-      barberPole(ctx, P.doorX + (P.doorX > 0 ? -1 : 1) * 1.4, 1.6, S.z1 + 0.14, 0, { h: 0.8 }); // outside, on the facade
+      barberPole(
+        ctx,
+        P.doorX + (P.doorX > 0 ? -1 : 1) * 1.4,
+        1.6,
+        S.z1 + 0.14,
+        0,
+        { h: 0.8 },
+      ); // outside, on the facade
     const hrs = prints.hours();
-    G.plane(hrs.mat, doorX + 0.7, 1.35, S.z1 - 0.02, 0.3, 0.36, { uvRect: hrs.rect });
+    G.plane(hrs.mat, doorX + 0.7, 1.35, S.z1 - 0.02, 0.3, 0.36, {
+      uvRect: hrs.rect,
+    });
     ctx.gridRig(
       S,
       v.key === 'fade'
-        ? { type: 'strip', lamp: 'coolwhite', k: 6, hang: 0.4, sx: 2.0, sz: 2.4, l: 2.4 }
+        ? {
+            type: 'strip',
+            lamp: 'coolwhite',
+            k: 10, // QA Nov 22: 6 left the dark fade shop looking unlit in the game
+            hang: 0.4,
+            sx: 2.0,
+            sz: 2.4,
+            l: 2.4,
+          }
         : { type: 'troffer', lamp: p.lamp, k: 8, sx: 2.2, sz: 2.4 },
     );
     yield;

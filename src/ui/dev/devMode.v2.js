@@ -10,7 +10,10 @@
 //  - Police lock: a lock beside the wanted stars (click it while the cursor is free, or ; / L in the pause menu). Locked =
 //    no crime events reach the police / witness / evidence systems at all, any stars are cleared and none can be set.
 //  - Dev keys (gameplay): [ / ] time -1 h / +1 h, \ next weather, ' spawn your last car beside you, ; police lock.
-// API: game.dev = { on, policeLock, setOn(b), setPoliceLock(b), teleportTo(x, z), openCodes() }
+//  - Temporary (user, Nov 21): turning it on remembers the cash; turning it off puts the cash back, switches infinite
+//    money off and removes the cars the dev key spawned. Infinite money is opt-in (code panel), never on by itself.
+//    Restart Story turns dev mode off (game.dev.reset(), nothing restored).
+// API: game.dev = { on, policeLock, setOn(b), reset(), setPoliceLock(b), setMoney(b), teleportTo(x, z), openCodes() }
 import './devMode.css';
 import { seaLevel } from '../../player/controller/surface.js';
 import { createLoadScreen } from '../menu/loadScreen.js';
@@ -18,7 +21,9 @@ import { createLoadScreen } from '../menu/loadScreen.js';
 export const order = 900; // after the police / law system and the HUD, so the crime filter wraps theirs
 
 const CODE = '6969';
-const LS_MONEY = 'southline.dev.money';
+const LS_MONEY = 'southline.dev.money'; // (no longer remembered: infinite money starts off every time)
+// what the game was before dev mode came on (cash), restored when it goes off (user, Nov 21: dev mode is temporary)
+const LS_SNAP = 'southline.dev.snapshot';
 const LS_ON = 'southline.dev',
   LS_LOCK = 'southline.dev.policeLock';
 const ls = {
@@ -65,13 +70,26 @@ export async function initV2(game) {
   const S = {
     on: ls.get(LS_ON) === '1',
     lock: ls.get(LS_LOCK) === '1',
-    money: ls.get(LS_MONEY) === '1',
+    // user (Nov 21): dev mode toggles the debug tools, it does not dump money on you. Infinite money is a switch in
+    // the code panel, off whenever dev mode comes on, and whatever it added goes when dev mode goes off.
+    money: false,
     busy: false,
     lastCar: null,
+    spawned: [], // cars the dev key spawned (removed when dev mode goes off)
+    snap: readSnap(),
   };
+  ls.set(LS_MONEY, null);
+  function readSnap() {
+    try {
+      return JSON.parse(ls.get(LS_SNAP) || 'null');
+    } catch (e) {
+      return null;
+    }
+  }
 
   // ------------------------------------------------------------------ DOM
-  const hud = document.getElementById('ps-hud') || document.querySelector('.ps-hud');
+  const hud =
+    document.getElementById('ps-hud') || document.querySelector('.ps-hud');
   const pause = hud?.querySelector('.ps-pause');
   const corner = hud?.querySelector('.ps-corner');
   const mapPage = hud?.querySelector('.ps-page-map');
@@ -119,11 +137,67 @@ export async function initV2(game) {
       <div class="ps-dev-status"><b>Dev mode is on.</b><br><kbd>T</kbd>teleport to the map waypoint (pause map)<br><kbd>[</kbd><kbd>]</kbd>time −1 h / +1 h · <kbd>\\</kbd>next weather<br><kbd>'</kbd>spawn your last car · <kbd>;</kbd>police lock (<kbd>L</kbd> in this menu)</div>`
       : '';
   }
-  function setOn(b) {
+  // setOn(true) remembers the game as it is; setOn(false) puts it back (cash to what it was, infinite money off,
+  // the dev cars gone). { restore: false }: just off (Restart Story: a new game has nothing to put back).
+  function setOn(b, o = {}) {
+    const was = S.on;
     S.on = !!b;
     ls.set(LS_ON, S.on ? '1' : null);
-    if (!S.on && S.lock) setPoliceLock(false, true);
+    if (S.on && !was) takeSnapshot();
+    if (!S.on) {
+      S.money = false;
+      if (was && o.restore !== false) restoreSnapshot();
+      S.snap = null;
+      ls.set(LS_SNAP, null);
+      if (S.lock) setPoliceLock(false, true);
+    }
     paint();
+  }
+  function takeSnapshot() {
+    const w = game.wallet;
+    S.snap = {
+      cash: Number.isFinite(w?.cash) ? w.cash : null,
+      who: game.characters?.active?.id || null,
+    };
+    ls.set(LS_SNAP, JSON.stringify(S.snap));
+  }
+  // dev mode turned on before snapshots existed: the cash before the first infinite-money top-up in the ledger
+  function legacySnapshot() {
+    const led = game.bank?.ledger || game.systems?.bank?.ledger || [];
+    const e = led.find((x) => x.account === 'cash' && x.memo === 'Dev money');
+    if (!e) return null;
+    return {
+      cash: Math.max(0, e.balance - e.amount),
+      who: game.characters?.active?.id || null,
+    };
+  }
+  function restoreSnapshot() {
+    const snap = S.snap || legacySnapshot();
+    const w = game.wallet;
+    // the wallet is the active character's: put it back only for the one who had it when dev mode came on
+    const who = game.characters?.active?.id || null;
+    if (
+      snap &&
+      Number.isFinite(snap.cash) &&
+      w?.setCashDirect &&
+      snap.who === who
+    ) {
+      try {
+        w.setCashDirect(snap.cash, 'Dev mode off');
+      } catch (e) {
+        /* no wallet */
+      }
+    }
+    for (const v of S.spawned) {
+      const st = game.player?.state;
+      if (!v || v.disposed || (st?.inVehicle && st.vehicle === v)) continue;
+      try {
+        game.vehicles?.remove?.(v, { force: true });
+      } catch (e) {
+        /* already gone */
+      }
+    }
+    S.spawned.length = 0;
   }
   // infinite money: keep cash topped up (spending still works, it just refills)
   const MONEY_FLOOR = 5e6,
@@ -138,8 +212,7 @@ export async function initV2(game) {
     }
   }
   function setMoney(b) {
-    S.money = !!b;
-    ls.set(LS_MONEY, S.money ? '1' : null);
+    S.money = !!b && S.on;
     if (S.on && S.money) topUp();
     paint();
   }
@@ -154,7 +227,9 @@ export async function initV2(game) {
     if (!quiet)
       notify(
         game,
-        S.lock ? 'Police lock ON: no wanted level, no crimes reported' : 'Police lock OFF',
+        S.lock
+          ? 'Police lock ON: no wanted level, no crimes reported'
+          : 'Police lock OFF',
         2200,
       );
   }
@@ -334,7 +409,8 @@ export async function initV2(game) {
     if (game.emit !== emitOuter && typeof game.emit === 'function') {
       emitInner = game.emit;
       emitOuter = function (n, d) {
-        if (S.on && S.lock && (n === 'crime' || n === 'wanted:report')) return false;
+        if (S.on && S.lock && (n === 'crime' || n === 'wanted:report'))
+          return false;
         return emitInner.apply(this, arguments);
       };
       game.emit = emitOuter;
@@ -401,7 +477,11 @@ export async function initV2(game) {
         const a = (i / n) * Math.PI * 2,
           px = x + Math.cos(a) * r,
           pz = z + Math.sin(a) * r;
-        if (!wet(px, pz) && clearOfBuildings(px, pz) && !nearBuildingPoly(px, pz))
+        if (
+          !wet(px, pz) &&
+          clearOfBuildings(px, pz) &&
+          !nearBuildingPoly(px, pz)
+        )
           return { x: px, z: pz, moved: r };
       }
     }
@@ -432,11 +512,13 @@ export async function initV2(game) {
       }
       if (!p) continue;
       const d = Math.hypot(p.x - x, p.z - z);
-      if (d < 75 && (!best || d < best.moved)) best = { x: p.x, z: p.z, moved: d };
+      if (d < 75 && (!best || d < best.moved))
+        best = { x: p.x, z: p.z, moved: d };
     }
     if (best) return best;
     // away from streets (beach, wilderness): the pin itself when it is open dry ground, else the nearest such spot
-    if (!wet(x, z) && clearOfBuildings(x, z) && !nearBuildingPoly(x, z)) return { x, z, moved: 0 };
+    if (!wet(x, z) && clearOfBuildings(x, z) && !nearBuildingPoly(x, z))
+      return { x, z, moved: 0 };
     return dryNear(x, z);
   }
   // building footprints from the map layers (the surface grid can miss small storefront shells)
@@ -467,12 +549,17 @@ export async function initV2(game) {
       gz = Math.floor(z / 50);
     for (let i = -1; i <= 1; i++)
       for (let j = -1; j <= 1; j++)
-        for (const r of nearBuildingPoly.grid.get(gx + i + ',' + (gz + j)) || []) {
+        for (const r of nearBuildingPoly.grid.get(gx + i + ',' + (gz + j)) ||
+          []) {
           let inside = false;
           for (let a = 0, b = r.length - 1; a < r.length; b = a++) {
             const [xa, za] = r[a],
               [xb, zb] = r[b];
-            if (za > z !== zb > z && x < ((xb - xa) * (z - za)) / (zb - za) + xa) inside = !inside;
+            if (
+              za > z !== zb > z &&
+              x < ((xb - xa) * (z - za)) / (zb - za) + xa
+            )
+              inside = !inside;
           }
           if (inside) return true;
         }
@@ -492,7 +579,8 @@ export async function initV2(game) {
         const p = r?.position || r?.pos;
         if (!p) continue;
         const d = Math.hypot(p.x - x, p.z - z);
-        if (!best || d < best.d) best = { x: p.x, y: p.y, z: p.z, heading: r.heading ?? 0, d };
+        if (!best || d < best.d)
+          best = { x: p.x, y: p.y, z: p.z, heading: r.heading ?? 0, d };
       }
       if (best) return best;
     }
@@ -531,7 +619,12 @@ export async function initV2(game) {
         (R.QueryFilterFlags?.EXCLUDE_DYNAMIC || 0) |
         (R.QueryFilterFlags?.EXCLUDE_KINEMATIC || 0);
       const top = y + 3,
-        hit = W.castRay(new R.Ray({ x, y: top, z }, { x: 0, y: -1, z: 0 }), 8, true, flags);
+        hit = W.castRay(
+          new R.Ray({ x, y: top, z }, { x: 0, y: -1, z: 0 }),
+          8,
+          true,
+          flags,
+        );
       if (!hit) return null;
       const t = hit.timeOfImpact ?? hit.toi;
       const hy = top - t;
@@ -568,7 +661,8 @@ export async function initV2(game) {
       },
     };
     return () => {
-      if (P.script?.devTeleport) P.script = prev && !prev.devTeleport ? prev : null;
+      if (P.script?.devTeleport)
+        P.script = prev && !prev.devTeleport ? prev : null;
     };
   }
   function holdCar(v, pos) {
@@ -582,7 +676,11 @@ export async function initV2(game) {
     }
     const put = () => {
       try {
-        game.vehicles.placeVehicle(v, { x: pos.x, y: pos.y, z: pos.z }, pos.heading);
+        game.vehicles.placeVehicle(
+          v,
+          { x: pos.x, y: pos.y, z: pos.z },
+          pos.heading,
+        );
         b.setGravityScale?.(0, true);
       } catch (e) {
         /* */
@@ -726,7 +824,12 @@ export async function initV2(game) {
     load.close();
     game.waypoint = null;
     S.busy = false;
-    S.lastTeleport = { ...dest, ok, hitY, ms: Math.round(performance.now() - t0) };
+    S.lastTeleport = {
+      ...dest,
+      ok,
+      hitY,
+      ms: Math.round(performance.now() - t0),
+    };
     notify(
       game,
       !ok
@@ -782,7 +885,10 @@ export async function initV2(game) {
   // ------------------------------------------------------------------ keys
   const typing = (e) => {
     const t = e.target;
-    return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+    return (
+      t &&
+      (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)
+    );
   };
   window.addEventListener(
     'keydown',
@@ -809,7 +915,8 @@ export async function initV2(game) {
       }
       if (ui.title || ui.phoneOpen || S.busy) return;
       if (k === 'BracketLeft' || k === 'BracketRight') {
-        const h = ((game.timeOfDay ?? 12) + (k === 'BracketRight' ? 1 : -1) + 24) % 24;
+        const h =
+          ((game.timeOfDay ?? 12) + (k === 'BracketRight' ? 1 : -1) + 24) % 24;
         game.timeOfDay = h;
         try {
           game.env?.regenerateEnvMap?.();
@@ -854,14 +961,20 @@ export async function initV2(game) {
     } catch (e) {
       v = null;
     }
-    notify(game, v ? `Spawned ${v.name || t}` : 'Could not spawn a car here', 1600);
+    if (v) S.spawned.push(v);
+    notify(
+      game,
+      v ? `Spawned ${v.name || t}` : 'Could not spawn a car here',
+      1600,
+    );
   }
 
   // ------------------------------------------------------------------ per frame
   (game.updaters = game.updaters || []).push(() => {
     const st = game.player?.state;
     if (st?.inVehicle && st.vehicle && !st.vehicle.isBoat)
-      S.lastCar = st.vehicle.typeKey || st.vehicle.type || st.vehicle.kind || S.lastCar;
+      S.lastCar =
+        st.vehicle.typeKey || st.vehicle.type || st.vehicle.kind || S.lastCar;
     if (S.on && S.lock) {
       installLaw();
       clearLaw();
@@ -888,6 +1001,10 @@ export async function initV2(game) {
       return S.lastTeleport || null;
     },
     setOn,
+    // Restart Story / a new game: dev mode off, nothing restored (the new game's cash stands)
+    reset() {
+      setOn(false, { restore: false });
+    },
     setPoliceLock,
     setMoney,
     get infiniteMoney() {

@@ -8,7 +8,11 @@ const jl = b.readUInt32LE(12),
   j = JSON.parse(b.slice(20, 20 + jl).toString());
 const bad = new Set(
   (j.textures || [])
-    .map((t, i) => (t.source == null && t.extensions?.EXT_texture_webp?.source == null ? i : -1))
+    .map((t, i) =>
+      t.source == null && t.extensions?.EXT_texture_webp?.source == null
+        ? i
+        : -1,
+    )
     .filter((i) => i >= 0),
 );
 let n = 0;
@@ -16,7 +20,13 @@ const walk = (o) => {
   if (!o || typeof o !== 'object') return;
   for (const k of Object.keys(o)) {
     const v = o[k];
-    if (v && typeof v === 'object' && 'index' in v && /Texture$/.test(k) && bad.has(v.index)) {
+    if (
+      v &&
+      typeof v === 'object' &&
+      'index' in v &&
+      /Texture$/.test(k) &&
+      bad.has(v.index)
+    ) {
       delete o[k];
       n++;
     } else walk(v);

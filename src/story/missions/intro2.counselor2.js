@@ -2,9 +2,19 @@
 // intro2.counselor1, src/story/sets/prisonOffice.js). The consequences (the dye pack, the plea, the years) and what
 // Mari hopes for once she is out. Then the intro switches to Nico (another mission).
 import { defineMission } from '../runner.js';
-import { openPrisonOffice, officeShots, officeSpot, COUNSELOR } from '../sets/prisonOffice.js';
+import {
+  openPrisonOffice,
+  officeShots,
+  officeSpot,
+  COUNSELOR,
+} from '../sets/prisonOffice.js';
 import { seatedPose } from '../sets/prison.js';
-import { CAST2, loadPeople, playAsMari, leavePrisonOnQuit } from './lib/intro2Prison.js';
+import {
+  CAST2,
+  loadPeople,
+  playAsMari,
+  leavePrisonOnQuit,
+} from './lib/intro2Prison.js';
 
 const WHO = COUNSELOR.name;
 
@@ -57,20 +67,25 @@ function aftermath(ctx) {
       {
         at: 10.8,
         who: WHO,
-        text: 'The cashier still has nightmares. His name is Walter. Did you know that?',
+        text: 'The cashier still has nightmares. His name is Walter.',
         ms: 3400,
       },
-      { at: 14.4, who: 'Mari', text: 'I know. I wrote him. He didn’t write back.', ms: 2800 },
+      {
+        at: 14.4,
+        who: 'Mari',
+        text: 'I know. I wrote him. He didn’t write back.',
+        ms: 2800,
+      },
       {
         at: 17.8,
         who: WHO,
-        text: 'The board will ask what you’d do different. And what you’ll do out there.',
+        text: 'The board will ask what changed. And what you’ll do out there.',
         ms: 3400,
       },
       {
         at: 21.4,
         who: 'Mari',
-        text: 'Get a real job. There’s a dive shop in Key Largo that hires people like me.',
+        text: 'A real job. A dive shop in Key Largo hires people like me.',
         ms: 3600,
       },
       {
@@ -79,15 +94,25 @@ function aftermath(ctx) {
         text: 'A room over the shop. Pay rent on time. Not owe anybody anything.',
         ms: 3400,
       },
-      { at: 29.0, who: WHO, text: 'And the people you used to know?', ms: 2200 },
-      { at: 31.4, who: 'Mari', text: 'Some of them I’d call. One of them, anyway.', ms: 2800 },
+      {
+        at: 29.0,
+        who: WHO,
+        text: 'And the people you used to know?',
+        ms: 2200,
+      },
+      {
+        at: 31.4,
+        who: 'Mari',
+        text: 'Some of them I’d call. One of them, anyway.',
+        ms: 2800,
+      },
       {
         at: 34.4,
         who: WHO,
         text: 'Keep your record clean in here. I’ll write the letter.',
         ms: 3000,
       },
-      { at: 37.6, who: 'Mari', text: 'Thank you, Ms. Harlow.', ms: 2200 },
+      { at: 37.4, who: 'Mari', text: 'Thank you, Ms. Harlow.', ms: 1500 },
     ],
     onEnd() {
       seatedPose(ctx.game, false);

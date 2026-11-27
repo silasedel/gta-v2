@@ -37,7 +37,8 @@ const FIST = {};
 for (const side of ['Left', 'Right']) {
   const sg = side === 'Left' ? -1 : 1;
   for (const f of ['Index', 'Middle', 'Ring', 'Pinky'])
-    for (let k = 1; k <= 3; k++) FIST[side + 'Hand' + f + k] = [['z', sg * (k === 1 ? 75 : 85)]];
+    for (let k = 1; k <= 3; k++)
+      FIST[side + 'Hand' + f + k] = [['z', sg * (k === 1 ? 75 : 85)]];
   FIST[side + 'HandThumb1'] = [['y', sg * -20]];
   FIST[side + 'HandThumb2'] = [['z', sg * 35]];
   FIST[side + 'HandThumb3'] = [['z', sg * 40]];
@@ -81,7 +82,9 @@ function makeClip(rig, name, keys, { relax = true, hipsKey = true } = {}) {
       const ops = (k.b && k.b[bn]) || (relax ? RELAX[bn] : null) || [];
       q(ops).toArray(vals, i * 4);
     });
-    tracks.push(new THREE.QuaternionKeyframeTrack(bone.name + '.quaternion', times, vals));
+    tracks.push(
+      new THREE.QuaternionKeyframeTrack(bone.name + '.quaternion', times, vals),
+    );
   }
   if (hipsKey) {
     const hips = rig.bones.Hips;
@@ -95,8 +98,12 @@ function makeClip(rig, name, keys, { relax = true, hipsKey = true } = {}) {
       hp[i * 3 + 1] = r0.y + o[1];
       hp[i * 3 + 2] = r0.z + o[2];
     });
-    tracks.push(new THREE.QuaternionKeyframeTrack(hips.name + '.quaternion', times, hq));
-    tracks.push(new THREE.VectorKeyframeTrack(hips.name + '.position', times, hp));
+    tracks.push(
+      new THREE.QuaternionKeyframeTrack(hips.name + '.quaternion', times, hq),
+    );
+    tracks.push(
+      new THREE.VectorKeyframeTrack(hips.name + '.position', times, hp),
+    );
   }
   return new THREE.AnimationClip(name, keys[keys.length - 1].t, tracks);
 }
@@ -484,7 +491,12 @@ export function buildProceduralClips(rig) {
   };
   clips.deadFwd = makeClip(rig, 'deadFwd', [
     { t: 0, b: {} },
-    { t: 0.2, hips: [0, -22, 8], hipsRot: [['x', 15]], b: merge(buckle, { Spine: [['x', 25]] }) },
+    {
+      t: 0.2,
+      hips: [0, -22, 8],
+      hipsRot: [['x', 15]],
+      b: merge(buckle, { Spine: [['x', 25]] }),
+    },
     {
       t: 0.6,
       hips: [0, -88, 62],
@@ -1182,7 +1194,8 @@ export function buildProceduralClips(rig) {
     ],
     RightHand: [['z', -4]],
   });
-  const OLD_KNEEL = typeof location !== 'undefined' && /[?&]r4kneel=0/.test(location.search);
+  const OLD_KNEEL =
+    typeof location !== 'undefined' && /[?&]r4kneel=0/.test(location.search);
   clips.kneel = OLD_KNEEL
     ? makeClip(rig, 'kneel', [
         { t: 0, hips: [0, -50, -10], b: kn(0) },

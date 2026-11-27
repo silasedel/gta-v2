@@ -18,7 +18,10 @@ const DIR = path.resolve('docs/v2/shots/vegetation/countryside');
 fs.mkdirSync(DIR, { recursive: true });
 const SPOTF = path.resolve('docs/v2/reports/vegetation-spots.json');
 const urlOf = (set) =>
-  (o.url || 'http://127.0.0.1:5200/') + '?mute' + (set === 'before' ? '&veg2=0' : '') + (o.q || '');
+  (o.url || 'http://127.0.0.1:5200/') +
+  '?mute' +
+  (set === 'before' ? '&veg2=0' : '') +
+  (o.q || '');
 const HIDE = `(() => { game.timeExternal = true; game.timeOfDay = ${o.tod || 11}; if (!window.__vc) { window.__vc = document.createElement('style'); window.__vc.textContent = 'body > *:not(canvas) { visibility: hidden !important; } #title, #ps-hud, #ps-hud * { display: none !important; }'; document.head.appendChild(window.__vc); } const gc = game.renderer && game.renderer.domElement; for (const c of document.querySelectorAll('canvas')) if (c !== gc) c.style.setProperty('display', 'none', 'important'); if (gc) { let e = gc; while (e && e !== document.body) { e.style.setProperty('visibility', 'visible', 'important'); e = e.parentElement; } } return true; })()`;
 // find road spots: points on named roads over synthetic land, away from buildings; kind: keys (Overseas Highway) / mainland rural
 const FIND = `(() => {
@@ -60,16 +63,28 @@ const shot = async (b, f, opt) => {
   return null;
 };
 await withBrowser(
-  { width: +(o.w || 1280), height: +(o.h || 720), maxSeconds: +(o.max || 1500) },
+  {
+    width: +(o.w || 1280),
+    height: +(o.h || 720),
+    maxSeconds: +(o.max || 1500),
+  },
   async (b) => {
     for (const SET of SETS) {
       const url = urlOf(SET),
-        rep = (reps[SET] = { set: SET, url, when: new Date().toISOString(), shots: {}, drive: [] });
+        rep = (reps[SET] = {
+          set: SET,
+          url,
+          when: new Date().toISOString(),
+          shots: {},
+          drive: [],
+        });
       await b.goto(url);
       await b.waitFor(GAME_READY, 480);
       await b.eval(HIDE);
       let spots =
-        fs.existsSync(SPOTF) && !o.find ? JSON.parse(fs.readFileSync(SPOTF, 'utf8')) : null;
+        fs.existsSync(SPOTF) && !o.find
+          ? JSON.parse(fs.readFileSync(SPOTF, 'utf8'))
+          : null;
       if (!spots) {
         const f = JSON.parse(await b.eval(FIND));
         console.log(JSON.stringify(f, null, 1));
@@ -105,7 +120,10 @@ await withBrowser(
       )) {
         const s = spots[id];
         if (!s) continue;
-        await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+        await b.waitFor(
+          GAME_READY + " && typeof game.teleport === 'function'",
+          480,
+        );
         await b.eval(
           s.eye
             ? `game.teleport(${s.eye[0]}, null, ${s.eye[2]}, 0) || true`
@@ -116,11 +134,16 @@ await withBrowser(
         await b.sleep(3000);
         await b.waitFor(SETTLED, 90).catch(() => {});
         await b.sleep(o.settle ? +o.settle : 3500);
-        rep.shots[id] = JSON.parse(await b.eval(STATS).catch(() => '{"calls":0}'));
+        rep.shots[id] = JSON.parse(
+          await b.eval(STATS).catch(() => '{"calls":0}'),
+        );
         if ((rep.shots[id].calls || 0) < 20 && !s._retry) {
           s._retry = 1;
           console.log(id, 'page reloaded under us, retrying');
-          await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 600);
+          await b.waitFor(
+            GAME_READY + " && typeof game.teleport === 'function'",
+            600,
+          );
           await b.eval(HIDE);
           await b.eval(
             s.eye
@@ -146,7 +169,10 @@ await withBrowser(
       if (o.fly && !(o.flyOnly && o.flyOnly !== SET)) {
         // fly toward one tree group: a frame every 20 m from 600 m to 10 m, same trees, fixed time (pop / warp check)
         const s = spots[o.flySpot || 'hwy'] || spots.keys;
-        await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+        await b.waitFor(
+          GAME_READY + " && typeof game.teleport === 'function'",
+          480,
+        );
         const tgt = [s.x - s.dz * 30, s.z + s.dx * 30]; // 30 m off the road, to the side the countryside grows on
         await b.eval(`game.teleport(${tgt[0]}, null, ${tgt[1]}, 0) || true`);
         await b.sleep(4000);
@@ -175,18 +201,27 @@ await withBrowser(
           await b.eval(`(() => { const C = game.city, s = ${JSON.stringify(s)}, tx = ${tgt[0]}, tz = ${tgt[1]}, ex = tx - s.dx * ${dd}, ez = tz - s.dz * ${dd}; const gy = (x, z) => { const h = C.groundHeightAt(x, z); return Number.isFinite(h) ? Math.max(h, 0) : 0; };
         const ey = Math.max(gy(ex, ez), 0) + 9, ty = gy(tx, tz) + 4; game.cameraOverride = (dt, cam) => { cam.position.set(ex, ey, ez); cam.lookAt(tx, ty, tz); if (cam.fov !== 40) { cam.fov = 40; cam.updateProjectionMatrix(); } return true; }; return true; })()`);
           await b.sleep(k === 0 ? 4000 : 900);
-          await shot(b, path.join(DIR, `${SET}_fly_${String(dd).padStart(3, '0')}.jpg`), {
-            format: 'jpeg',
-            quality: 82,
-          });
+          await shot(
+            b,
+            path.join(DIR, `${SET}_fly_${String(dd).padStart(3, '0')}.jpg`),
+            {
+              format: 'jpeg',
+              quality: 82,
+            },
+          );
         }
         console.log('fly done');
       }
       if (o.drive) {
         // 100 km/h along the Keys spot: camera moves 2.8 m per 0.1 s of game time; a frame every 0.5 s
         const s = spots.hwy || spots.keys;
-        await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
-        await b.eval(`game.teleport(${s.x - s.dx * 12}, null, ${s.z - s.dz * 12}, 0) || true`);
+        await b.waitFor(
+          GAME_READY + " && typeof game.teleport === 'function'",
+          480,
+        );
+        await b.eval(
+          `game.teleport(${s.x - s.dx * 12}, null, ${s.z - s.dz * 12}, 0) || true`,
+        );
         await b.eval(HIDE);
         await b.eval(CAM(s, -250));
         await b.sleep(2500);
@@ -199,18 +234,25 @@ await withBrowser(
           const d = await b.eval('window.__drv.d');
           const st = JSON.parse(await b.eval(STATS));
           rep.drive.push({ k, d, ...st });
-          await shot(b, path.join(DIR, `${SET}_drive_${String(k).padStart(2, '0')}.jpg`), {
-            format: 'jpeg',
-            quality: 80,
-          });
+          await shot(
+            b,
+            path.join(DIR, `${SET}_drive_${String(k).padStart(2, '0')}.jpg`),
+            {
+              format: 'jpeg',
+              quality: 80,
+            },
+          );
         }
         console.log(
           'drive',
-          JSON.stringify(rep.drive.map((r) => [Math.round(r.d), r.calls, r.fps])),
+          JSON.stringify(
+            rep.drive.map((r) => [Math.round(r.d), r.calls, r.fps]),
+          ),
         );
       }
       await b.eval('game.cameraOverride = null; true');
-      if (b.errors.length) rep.consoleErrors = [...new Set(b.errors)].slice(0, 20);
+      if (b.errors.length)
+        rep.consoleErrors = [...new Set(b.errors)].slice(0, 20);
       b.errors.length = 0;
       fs.writeFileSync(
         path.resolve(`docs/v2/reports/vegetation-${SET}.json`),

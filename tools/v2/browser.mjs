@@ -20,7 +20,7 @@ import os from 'node:os';
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const LOCK_DIR = path.join(os.tmpdir(), 'port-solana-v2-browser');
 // user (Nov 19): testing made the Mac unusable (load 50-100). One test browser at a time, always.
-const SLOTS = 1;
+const SLOTS = 2; // Nov 23: 1 while the user recorded video, 2 after // Nov 20 21:00: Mac rebooted at 20:33 with 3 slots + 7 agents; keep 2 slots, max 4 agents
 const STALE_MS = 50 * 60 * 1000; // a live owner keeps its slot (12 min let long runs lose it, so 4+ Chromes ran at once)
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -49,7 +49,8 @@ async function acquireSlot(waitSeconds = 1500) {
         try {
           const pid = Number(fs.readFileSync(path.join(d, 'pid'), 'utf8'));
           const age = Date.now() - fs.statSync(d).mtimeMs;
-          if (!pidAlive(pid) || age > STALE_MS) fs.rmSync(d, { recursive: true, force: true });
+          if (!pidAlive(pid) || age > STALE_MS)
+            fs.rmSync(d, { recursive: true, force: true });
         } catch (e2) {
           try {
             if (Date.now() - fs.statSync(d).mtimeMs > 5000)
@@ -64,7 +65,8 @@ async function acquireSlot(waitSeconds = 1500) {
       console.error('[v2 browser] waiting for a free browser slot...');
       told = true;
     }
-    if (Date.now() - t0 > waitSeconds * 1000) throw new Error('no free browser slot');
+    if (Date.now() - t0 > waitSeconds * 1000)
+      throw new Error('no free browser slot');
     await sleep(1500 + Math.random() * 1000);
   }
 }
@@ -77,7 +79,12 @@ function reapOrphanBrowsers() {
     const m = row.trim().match(/^(\d+)\s+(\d+)\s+(.*)$/);
     if (!m) continue;
     const [, pid, ppid, cmd] = m;
-    if (ppid !== '1' || !cmd.includes('--headless=new') || !cmd.includes('ps-v2-chrome-')) continue;
+    if (
+      ppid !== '1' ||
+      !cmd.includes('--headless=new') ||
+      !cmd.includes('ps-v2-chrome-')
+    )
+      continue;
     try {
       process.kill(Number(pid), 'SIGKILL');
     } catch (e) {
@@ -88,7 +95,12 @@ function reapOrphanBrowsers() {
 
 function execSyncSafe(cmd) {
   try {
-    return String(_cp.execSync(cmd, { stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 32e6 }));
+    return String(
+      _cp.execSync(cmd, {
+        stdio: ['ignore', 'pipe', 'ignore'],
+        maxBuffer: 32e6,
+      }),
+    );
   } catch (e) {
     return '';
   }
@@ -98,7 +110,12 @@ export async function withBrowser(opts, fn) {
     fn = opts;
     opts = {};
   }
-  const { width = 1280, height = 720, maxSeconds = 240, extraArgs = [] } = opts || {};
+  const {
+    width = 1280,
+    height = 720,
+    maxSeconds = 240,
+    extraArgs = [],
+  } = opts || {};
   reapOrphanBrowsers();
   const slot = await acquireSlot();
   const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'ps-v2-chrome-'));
@@ -165,7 +182,11 @@ export async function withBrowser(opts, fn) {
   try {
     const live = execSyncSafe('ps -axo command');
     for (const n of fs.readdirSync(os.tmpdir())) {
-      if (!n.startsWith('ps-v2-chrome-') || path.join(os.tmpdir(), n) === prof || live.includes(n))
+      if (
+        !n.startsWith('ps-v2-chrome-') ||
+        path.join(os.tmpdir(), n) === prof ||
+        live.includes(n)
+      )
         continue;
       const d = path.join(os.tmpdir(), n);
       try {
@@ -188,7 +209,9 @@ export async function withBrowser(opts, fn) {
   process.on('SIGALRM', onSig); // perl alarm time limits
   process.on('exit', cleanup);
   const dog = setTimeout(() => {
-    console.error(`[v2 browser] watchdog: exceeded ${maxSeconds}s, killing Chrome`);
+    console.error(
+      `[v2 browser] watchdog: exceeded ${maxSeconds}s, killing Chrome`,
+    );
     cleanup();
     process.exit(2);
   }, maxSeconds * 1000);
@@ -210,7 +233,9 @@ export async function withBrowser(opts, fn) {
     for (let i = 0; i < 120 && !port; i++) {
       try {
         port = Number(
-          fs.readFileSync(path.join(prof, 'DevToolsActivePort'), 'utf8').split('\n')[0],
+          fs
+            .readFileSync(path.join(prof, 'DevToolsActivePort'), 'utf8')
+            .split('\n')[0],
         );
       } catch (e) {
         await sleep(250);
@@ -219,7 +244,9 @@ export async function withBrowser(opts, fn) {
     if (!port) throw new Error('Chrome did not start');
     for (let i = 0; i < 60 && !ws; i++) {
       try {
-        const l = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
+        const l = await (
+          await fetch(`http://127.0.0.1:${port}/json/list`)
+        ).json();
         const pg = l.find((t) => t.type === 'page');
         if (pg) {
           ws = new WebSocket(pg.webSocketDebuggerUrl);
@@ -265,8 +292,14 @@ export async function withBrowser(opts, fn) {
           .slice(0, 500);
         if (d.params.type === 'error') errors.push('ERR ' + txt);
         else if (logs.length < 400) logs.push(`${d.params.type}: ${txt}`);
-      } else if (d.method === 'Log.entryAdded' && d.params.entry.level === 'error')
-        errors.push('LOG ' + `${d.params.entry.text} ${d.params.entry.url || ''}`.slice(0, 500));
+      } else if (
+        d.method === 'Log.entryAdded' &&
+        d.params.entry.level === 'error'
+      )
+        errors.push(
+          'LOG ' +
+            `${d.params.entry.text} ${d.params.entry.url || ''}`.slice(0, 500),
+        );
     };
     await send('Page.enable');
     await send('Runtime.enable');
@@ -298,6 +331,10 @@ export async function withBrowser(opts, fn) {
         listeners.push(fn);
       },
       async goto(url) {
+        // SL_PORT=52xx points the shared tests (written for :5200) at an agent's own dev server
+        if (process.env.SL_PORT) {
+          url = url.replace('127.0.0.1:5200', '127.0.0.1:' + process.env.SL_PORT);
+        }
         await send('Page.navigate', { url });
         await sleep(300);
       },
@@ -312,7 +349,8 @@ export async function withBrowser(opts, fn) {
           throw new Error(
             'page eval failed: ' +
               JSON.stringify(
-                r.result.exceptionDetails.exception?.description || r.result.exceptionDetails,
+                r.result.exceptionDetails.exception?.description ||
+                  r.result.exceptionDetails,
               ).slice(0, 800),
           );
         return r.result?.result?.value;
@@ -330,7 +368,12 @@ export async function withBrowser(opts, fn) {
       },
       async screenshot(file, { format, quality = 90, clip } = {}) {
         const fmt =
-          format || (/\.jpe?g$/i.test(file) ? 'jpeg' : /\.webp$/i.test(file) ? 'webp' : 'png');
+          format ||
+          (/\.jpe?g$/i.test(file)
+            ? 'jpeg'
+            : /\.webp$/i.test(file)
+              ? 'webp'
+              : 'png');
         const p = { format: fmt };
         if (fmt !== 'png') p.quality = quality;
         if (clip) p.clip = { ...clip, scale: 1 };
@@ -350,7 +393,13 @@ export async function withBrowser(opts, fn) {
       },
       async click(x, y) {
         for (const type of ['mousePressed', 'mouseReleased'])
-          await send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+          await send('Input.dispatchMouseEvent', {
+            type,
+            x,
+            y,
+            button: 'left',
+            clickCount: 1,
+          });
       },
       async resize(w, h) {
         await send('Emulation.setDeviceMetricsOverride', {

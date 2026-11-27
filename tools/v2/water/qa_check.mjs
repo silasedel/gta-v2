@@ -27,7 +27,10 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 600 }, async (b) => {
       `(() => { const P = game.player, t = P.body.translation(); return JSON.stringify({ y: +t.y.toFixed(2), swimming: !!P.swimming, depth: +(P.waterDepth || 0).toFixed(2), isWater: game.city.isWater(t.x, t.z), deck: +game.city.groundHeightAt(t.x, t.z, t.y).toFixed(2) }); })()`,
     ),
   );
-  await b.screenshot('docs/v2/shots/water/qa011_underdock.jpg', { format: 'jpeg', quality: 90 });
+  await b.screenshot('docs/v2/shots/water/qa011_underdock.jpg', {
+    format: 'jpeg',
+    quality: 90,
+  });
   await tele(-906.6, 1.5, 4826.9);
   await b.sleep(3000);
   out.qa051 = JSON.parse(

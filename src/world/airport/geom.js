@@ -33,7 +33,8 @@ export function pip(ring, x, z) {
       zi = ring[i][1],
       xj = ring[j][0],
       zj = ring[j][1];
-    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c;
+    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi)
+      c = !c;
   }
   return c;
 }
@@ -86,7 +87,12 @@ export function along(pts, d) {
       l = Math.sqrt(dx * dx + dz * dz);
     if (d <= l || i === pts.length - 1) {
       const t = l ? clamp(d / l, 0, 1) : 0;
-      return { x: ax + dx * t, z: az + dz * t, tx: dx / (l || 1), tz: dz / (l || 1) };
+      return {
+        x: ax + dx * t,
+        z: az + dz * t,
+        tx: dx / (l || 1),
+        tz: dz / (l || 1),
+      };
     }
     d -= l;
   }

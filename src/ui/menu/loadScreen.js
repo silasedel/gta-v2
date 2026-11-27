@@ -40,10 +40,10 @@ const CSS = `
 @keyframes sl-shine { from { background-position: -40% 0; } to { background-position: 140% 0; } }
 .sl-stat { display: flex; justify-content: space-between; margin-top: clamp(6px, 1vh, 12px); font: 400 clamp(10px, .82vw, 13px)/1 var(--ps-cond); letter-spacing: .22em; text-transform: uppercase; color: rgba(255, 244, 227, .72); }
 .sl-tip { position: absolute; right: clamp(20px, 4vw, 80px); bottom: clamp(22px, 5.2vh, 72px); display: flex; gap: 14px; align-items: center; max-width: min(34vw, 520px); padding: clamp(10px, 1.4vh, 16px) clamp(12px, 1.2vw, 20px); background: rgba(22, 6, 34, .62); backdrop-filter: blur(8px); border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(255, 244, 227, .14); }
-.sl-tip-i { flex: none; width: clamp(28px, 2.2vw, 36px); height: clamp(28px, 2.2vw, 36px); border-radius: 50%; display: grid; place-items: center; background: #ffd23f; color: #3b0f46; font: 400 clamp(15px, 1.2vw, 20px)/1 var(--ps-cond); box-shadow: 0 0 14px rgba(255, 210, 63, .55); }
+.sl-tip-i { flex: none; width: clamp(28px, 2.2vw, 36px); height: clamp(28px, 2.2vw, 36px); border-radius: 50%; display: grid; place-items: center; background: #b84dff; color: #fff4e3; font: 400 clamp(15px, 1.2vw, 20px)/1 var(--ps-cond); box-shadow: 0 0 14px rgba(184, 77, 255, .55); }
 .sl-tip p { margin: 0; font: 400 clamp(12px, .95vw, 16px)/1.4 var(--ps-sans); color: #fff4e3; transition: opacity .35s, transform .4s; }
 .sl-tip p.swap { opacity: 0; transform: translateY(6px); }
-.sl-place { position: absolute; left: clamp(20px, 4vw, 80px); bottom: calc(clamp(22px, 5.2vh, 72px) + clamp(110px, 14vh, 170px)); font: 400 clamp(11px, .9vw, 14px)/1 var(--ps-cond); letter-spacing: .3em; text-transform: uppercase; color: #ffd23f; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+.sl-place { position: absolute; left: clamp(20px, 4vw, 80px); bottom: calc(clamp(22px, 5.2vh, 72px) + clamp(110px, 14vh, 170px)); font: 400 clamp(11px, .9vw, 14px)/1 var(--ps-cond); letter-spacing: .3em; text-transform: uppercase; color: #c98bff; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
 @media (max-aspect-ratio: 4/3) { .sl-tip { max-width: 60vw; bottom: auto; top: 40vh; } }
 .ps-reduced .sl-art, .ps-reduced .sl-rays { animation: none !important; }
 `;

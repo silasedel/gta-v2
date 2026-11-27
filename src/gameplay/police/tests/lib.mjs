@@ -22,7 +22,8 @@ export async function run(name, fn, o = {}) {
       const api = {
         b,
         ev: (js, ms) => b.eval(js, ms),
-        snap: async () => JSON.parse(await b.eval('JSON.stringify(__t.snap())')),
+        snap: async () =>
+          JSON.parse(await b.eval('JSON.stringify(__t.snap())')),
         ok(c, m, extra) {
           if (!c) fails++;
           const line = `${c ? 'ok  ' : 'FAIL'} ${m}${extra !== undefined ? '  ' + (typeof extra === 'string' ? extra : JSON.stringify(extra)) : ''}`;
@@ -35,7 +36,8 @@ export async function run(name, fn, o = {}) {
       const errs = [...new Set(b.errors)].filter((e) => !/favicon/.test(e));
       if (errs.length) console.log('CONSOLE ERRORS', errs.slice(0, 12));
       const warns = b.logs.filter((l) => /^warning: \[gameplay\]/.test(l));
-      if (warns.length) console.log('GAMEPLAY WARNINGS', [...new Set(warns)].slice(0, 12));
+      if (warns.length)
+        console.log('GAMEPLAY WARNINGS', [...new Set(warns)].slice(0, 12));
     },
   );
   console.log(`${name}: ${fails ? fails + ' FAILED' : 'ALL PASSED'}`);

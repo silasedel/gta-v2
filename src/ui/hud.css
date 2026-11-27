@@ -1,12 +1,15 @@
 /* SOUTHLINE — HUD (original design language: "Golden Hour Glass") */
 :root {
-  --ps-coral: #ff6b5a;
+  /* UI accent (user, Nov 20): purple, not orange. */
+  --ps-coral: #b84dff;
   --ps-aqua: #ff5fa8; /* sunset pink (was a flat aqua-green everywhere) */
-  --ps-gold: #ffd27a;
+  --ps-gold: #f06bd0;
   --ps-ink: rgba(10, 13, 20, 0.52);
   --ps-ink-strong: rgba(9, 11, 18, 0.78);
   --ps-line: rgba(255, 255, 255, 0.12);
-  --ps-cond: 'Archivo Black', 'Oswald', 'Arial Narrow', 'Helvetica Neue', system-ui, sans-serif;
+  --ps-cond:
+    'Archivo Black', 'Oswald', 'Arial Narrow', 'Helvetica Neue', system-ui,
+    sans-serif;
   --ps-sans: 'Archivo Black', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ps-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ps-glow: 0 1px 2px rgba(0, 0, 0, 0.75), 0 0 12px rgba(0, 0, 0, 0.35);
@@ -121,7 +124,11 @@
   pointer-events: none;
   border-radius: inherit;
   background:
-    radial-gradient(120% 95% at 50% 60%, transparent 58%, rgba(5, 8, 14, 0.5) 100%),
+    radial-gradient(
+      120% 95% at 50% 60%,
+      transparent 58%,
+      rgba(5, 8, 14, 0.5) 100%
+    ),
     linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 28%);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.08),
@@ -208,7 +215,11 @@
 .ps-bar b {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 70%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.35),
+    transparent 70%
+  );
 }
 .ps-hp {
   flex: 1.6;
@@ -396,7 +407,7 @@
   color: #6dffb0;
 }
 .ps-money-delta.down {
-  color: var(--ps-coral);
+  color: #ff6f7d;
 }
 .ps-stars {
   display: flex;
@@ -572,9 +583,16 @@
   right: -10px;
   bottom: -6px;
   text-align: center;
+  /* a name wider than the box overflows to the left, not off the screen's right edge ("TIDEWRIGHT BLUEWRIG", QA Nov 22) */
+  direction: rtl;
   font: 800 15px/1 var(--ps-cond);
   letter-spacing: 0.2em;
   white-space: nowrap;
+}
+/* left-to-right marks at both ends keep the name's own quotes in place inside the rtl box */
+.ps-vname::before,
+.ps-vname::after {
+  content: '\200E';
 }
 .ps-speedo.redline .ps-arc {
   filter: drop-shadow(0 0 10px rgba(255, 107, 90, 0.95));
@@ -906,7 +924,11 @@
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.4s;
-  background: radial-gradient(ellipse at center, transparent 55%, rgba(255, 40, 60, 0.38) 100%);
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(255, 40, 60, 0.38) 100%
+  );
 }
 .ps-hud.flash-low::after {
   animation: ps-blink 1.1s ease-in-out infinite;
@@ -943,8 +965,16 @@
   flex-direction: column;
   padding: 30px 48px 26px;
   background:
-    radial-gradient(120% 80% at 0% 0%, rgba(123, 47, 247, 0.16), transparent 55%),
-    radial-gradient(90% 70% at 100% 100%, rgba(241, 7, 163, 0.12), transparent 60%),
+    radial-gradient(
+      120% 80% at 0% 0%,
+      rgba(123, 47, 247, 0.16),
+      transparent 55%
+    ),
+    radial-gradient(
+      90% 70% at 100% 100%,
+      rgba(241, 7, 163, 0.12),
+      transparent 60%
+    ),
     linear-gradient(180deg, rgba(14, 8, 28, 0.84), rgba(8, 6, 18, 0.92));
   backdrop-filter: blur(18px) saturate(1.2);
   -webkit-backdrop-filter: blur(18px) saturate(1.2);
@@ -1143,7 +1173,11 @@
 }
 .ps-map-layer.on {
   color: #fff;
-  background: linear-gradient(90deg, rgba(123, 47, 247, 0.9), rgba(241, 7, 163, 0.9));
+  background: linear-gradient(
+    90deg,
+    rgba(123, 47, 247, 0.9),
+    rgba(241, 7, 163, 0.9)
+  );
   box-shadow: 0 6px 18px rgba(193, 38, 211, 0.4);
 }
 .ps-ml-ico {
@@ -1352,6 +1386,25 @@
     0 0 0 2px #fff,
     var(--pz-glow);
 }
+.ps-resume.ps-skipm,
+.ps-skip-ask .ps-resume {
+  padding: 11px 20px 10px;
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+.ps-skip-ask {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 14px/1 var(--ps-sans);
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+.ps-skip-ask[hidden],
+.ps-resume[hidden] {
+  display: none;
+}
 .ps-pause-hint {
   font: 600 12px/1 var(--ps-sans);
   letter-spacing: 0.14em;
@@ -1397,7 +1450,8 @@
   position: relative;
   overflow: hidden;
   background:
-    linear-gradient(135deg, rgba(123, 47, 247, 0.22), rgba(241, 7, 163, 0.14)), rgba(10, 8, 20, 0.7);
+    linear-gradient(135deg, rgba(123, 47, 247, 0.22), rgba(241, 7, 163, 0.14)),
+    rgba(10, 8, 20, 0.7);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.12),
     0 24px 60px rgba(0, 0, 0, 0.45);
@@ -1479,7 +1533,11 @@
 }
 .pz-rail-b.on {
   color: #fff;
-  background: linear-gradient(90deg, rgba(123, 47, 247, 0.28), rgba(241, 7, 163, 0.06));
+  background: linear-gradient(
+    90deg,
+    rgba(123, 47, 247, 0.28),
+    rgba(241, 7, 163, 0.06)
+  );
 }
 .pz-rail-b.on::before {
   content: '';
@@ -1563,7 +1621,11 @@
   background: rgba(255, 255, 255, 0.04);
 }
 .ps-pause .pm-row.is-focus {
-  background: linear-gradient(90deg, rgba(123, 47, 247, 0.2), rgba(241, 7, 163, 0.06));
+  background: linear-gradient(
+    90deg,
+    rgba(123, 47, 247, 0.2),
+    rgba(241, 7, 163, 0.06)
+  );
 }
 .ps-pause .pm-row.is-focus::before {
   background: linear-gradient(180deg, var(--pz-a), var(--pz-b));
@@ -1813,7 +1875,11 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(50vmin 30vmin at 50% 66%, rgba(255, 190, 120, 0.55), transparent 70%),
+    radial-gradient(
+      50vmin 30vmin at 50% 66%,
+      rgba(255, 190, 120, 0.55),
+      transparent 70%
+    ),
     linear-gradient(
       180deg,
       #120b2e 0%,
@@ -1947,7 +2013,8 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 6px 0 rgba(20, 8, 40, 0.85)) drop-shadow(0 0 40px rgba(255, 107, 90, 0.45));
+  filter: drop-shadow(0 6px 0 rgba(20, 8, 40, 0.85))
+    drop-shadow(0 0 40px rgba(255, 107, 90, 0.45));
   -webkit-text-stroke: 1px rgba(255, 255, 255, 0.25);
   text-shadow: none;
   padding: 0 0.08em;
@@ -2158,7 +2225,10 @@
   }
 }
 
-/* crosshair */
+/* crosshair (Nov 20, user: clean, thin, readable on any background; no kick, no hit markers)
+   Four 1.5 px ticks and a 2 px dot, white with a 1 px dark outline so they read on sky, sand and asphalt alike.
+   --sp is the gap: the bullets' real cone at the current field of view (hud.js). Red on a person; when the gun's line
+   is blocked (a wall the camera sees past) the dot is hollow and the ticks dim. */
 .ps-xhair {
   position: absolute;
   left: 50%;
@@ -2167,44 +2237,46 @@
   height: 0;
   opacity: 0;
   transition: opacity 0.15s;
-  --sp: 4px;
+  pointer-events: none;
+  --sp: 3px;
+  --xc: #fff;
+  --xo: rgba(0, 0, 0, 0.6);
 }
 .ps-hud.aiming .ps-xhair {
-  opacity: 1;
+  opacity: 0.95;
 }
 .ps-xhair b {
   position: absolute;
-  left: -2px;
-  top: -2px;
-  width: 4px;
-  height: 4px;
+  left: -1px;
+  top: -1px;
+  width: 2px;
+  height: 2px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.55),
-    0 0 6px rgba(47, 224, 208, 0.6);
+  background: var(--xc);
+  box-shadow: 0 0 0 1px var(--xo);
 }
 .ps-xhair i {
   position: absolute;
-  background: #fff;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
-  border-radius: 1px;
-  transition: transform 0.08s linear;
+  background: var(--xc);
+  box-shadow: 0 0 0 1px var(--xo);
+  transition:
+    transform 0.06s linear,
+    opacity 0.1s;
 }
 .ps-xhair .t,
 .ps-xhair .b {
-  left: -1px;
-  width: 2px;
-  height: 7px;
+  left: -0.75px;
+  width: 1.5px;
+  height: 6px;
 }
 .ps-xhair .l,
 .ps-xhair .r {
-  top: -1px;
-  width: 7px;
-  height: 2px;
+  top: -0.75px;
+  width: 6px;
+  height: 1.5px;
 }
 .ps-xhair .t {
-  top: -7px;
+  top: -6px;
   transform: translateY(calc(-1 * var(--sp)));
 }
 .ps-xhair .b {
@@ -2212,92 +2284,24 @@
   transform: translateY(var(--sp));
 }
 .ps-xhair .l {
-  left: -7px;
+  left: -6px;
   transform: translateX(calc(-1 * var(--sp)));
 }
 .ps-xhair .r {
   left: 0;
   transform: translateX(var(--sp));
 }
-.ps-xhair.kick b {
-  animation: ps-kick 0.18s ease-out;
+.ps-xhair.on-target {
+  --xc: #ff3b45;
 }
-@keyframes ps-kick {
-  50% {
-    transform: scale(1.8);
-    background: #ffd27a;
-  }
+.ps-xhair.blocked b {
+  background: transparent;
+  box-shadow:
+    0 0 0 1px var(--xc),
+    0 0 0 2px var(--xo);
 }
-/* hit marker */
-.ps-hitm {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 0;
-  height: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-.ps-hitm i {
-  position: absolute;
-  left: -1.25px;
-  top: -12px;
-  width: 2.5px;
-  height: 7px;
-  background: #fff;
-  border-radius: 1px;
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.7);
-  transform-origin: 1.25px 12px;
-}
-.ps-hitm i:nth-child(1) {
-  transform: rotate(45deg);
-}
-.ps-hitm i:nth-child(2) {
-  transform: rotate(135deg);
-}
-.ps-hitm i:nth-child(3) {
-  transform: rotate(225deg);
-}
-.ps-hitm i:nth-child(4) {
-  transform: rotate(315deg);
-}
-.ps-hitm.on {
-  animation: ps-hitm 0.32s ease-out both;
-}
-.ps-hitm.kill i {
-  background: #ff4d5e;
-  box-shadow: 0 0 6px rgba(255, 77, 94, 0.9);
-}
-.ps-hitm.kill.on {
-  animation: ps-hitm-kill 0.5s ease-out both;
-}
-@keyframes ps-hitm {
-  0% {
-    opacity: 1;
-    transform: scale(1.35);
-  }
-  40% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1);
-  }
-}
-@keyframes ps-hitm-kill {
-  0% {
-    opacity: 1;
-    transform: scale(1.6) rotate(0);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.1);
-  }
+.ps-xhair.blocked i {
+  opacity: 0.35;
 }
 
 /* weapon wheel */
@@ -2352,10 +2356,24 @@
   inset: 0;
   border-radius: 50%;
   transition: transform 0.16s var(--ps-ease);
-  background: conic-gradient(from -36deg, rgba(255, 107, 90, 0.6) 0 72deg, transparent 72deg);
+  background: conic-gradient(
+    from -36deg,
+    rgba(255, 107, 90, 0.6) 0 72deg,
+    transparent 72deg
+  );
   filter: drop-shadow(0 0 12px rgba(255, 107, 90, 0.5));
-  -webkit-mask: radial-gradient(closest-side, transparent 0 42%, #000 42.5% 98.5%, transparent 99%);
-  mask: radial-gradient(closest-side, transparent 0 42%, #000 42.5% 98.5%, transparent 99%);
+  -webkit-mask: radial-gradient(
+    closest-side,
+    transparent 0 42%,
+    #000 42.5% 98.5%,
+    transparent 99%
+  );
+  mask: radial-gradient(
+    closest-side,
+    transparent 0 42%,
+    #000 42.5% 98.5%,
+    transparent 99%
+  );
 }
 .ps-wslot {
   position: absolute;
@@ -2483,7 +2501,11 @@
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s var(--ps-ease);
-  background: radial-gradient(ellipse at center, rgba(8, 14, 34, 0.45), rgba(4, 6, 16, 0.88));
+  background: radial-gradient(
+    ellipse at center,
+    rgba(8, 14, 34, 0.45),
+    rgba(4, 6, 16, 0.88)
+  );
 }
 .ps-arrest.on {
   opacity: 1;
@@ -2560,7 +2582,7 @@
   background: linear-gradient(180deg, #7dffb0, var(--ps-aqua));
 }
 .ps-notif.item.steal::before {
-  background: linear-gradient(180deg, #ff6b5a, #ffb35a);
+  background: linear-gradient(180deg, #8a3cff, #f06bd0);
 }
 .ps-thumb {
   flex: none;
@@ -2573,7 +2595,11 @@
   font: 900 18px/1 var(--ps-cond);
   color: #fff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-  background: linear-gradient(140deg, hsl(var(--h) 80% 62%), hsl(calc(var(--h) + 40) 70% 38%));
+  background: linear-gradient(
+    140deg,
+    hsl(var(--h) 80% 62%),
+    hsl(calc(var(--h) + 40) 70% 38%)
+  );
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
     0 4px 10px rgba(0, 0, 0, 0.35);
@@ -2604,7 +2630,7 @@
   text-overflow: ellipsis;
 }
 .ps-notif.steal .ps-item-body small {
-  color: #ffb35a;
+  color: #d9a6ff;
   opacity: 1;
 }
 .ps-item-price {
@@ -2615,7 +2641,11 @@
   color: #7dffb0;
 }
 .ps-notif.crime {
-  background: linear-gradient(90deg, rgba(60, 10, 22, 0.85), rgba(14, 12, 28, 0.8));
+  background: linear-gradient(
+    90deg,
+    rgba(60, 10, 22, 0.85),
+    rgba(14, 12, 28, 0.8)
+  );
   position: relative;
 }
 .ps-notif.crime::before {
@@ -2833,7 +2863,11 @@
   top: 2px;
   bottom: 2px;
   width: 2px;
-  background: repeating-linear-gradient(180deg, #0f141c 0 3px, transparent 3px 5px);
+  background: repeating-linear-gradient(
+    180deg,
+    #0f141c 0 3px,
+    transparent 3px 5px
+  );
 }
 .ps-street.on {
   opacity: 1;
@@ -2890,7 +2924,11 @@
     inset 0 0 0 1px rgba(255, 255, 255, 0.14),
     inset 0 0 0 5px rgba(6, 9, 14, 0.35),
     inset 0 0 90px 30px rgba(4, 8, 14, 0.55);
-  background: radial-gradient(130% 120% at 50% 50%, transparent 62%, rgba(4, 8, 14, 0.45) 100%);
+  background: radial-gradient(
+    130% 120% at 50% 50%,
+    transparent 62%,
+    rgba(4, 8, 14, 0.45) 100%
+  );
 }
 .ps-bigmap {
   background: #0f4c63;
@@ -2938,4 +2976,77 @@
 }
 .ps-bigmap.grab {
   cursor: grabbing;
+}
+
+/* ---------------- The user's screen images (Nov 20) ---------------- */
+/* WASTED: the user's full-screen image, corner to corner, replaces the text card and the black bars */
+.ps-death-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+}
+.ps-death.on .ps-death-img {
+  animation: ps-shot-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+.ps-death .ps-death-bar,
+.ps-death .ps-death-rule,
+.ps-death h1 {
+  display: none;
+}
+.ps-death-card {
+  top: auto;
+  bottom: 13vh;
+  transform: translateX(-50%);
+}
+
+/* BUSTED: the user's band image, edge to edge across the screen, its own height, centered */
+.ps-arrest-img {
+  position: relative;
+  display: block;
+  width: 100vw;
+  height: auto;
+  opacity: 0;
+  transform: scaleY(0.6);
+}
+.ps-arrest.on .ps-arrest-img {
+  animation: ps-band-in 0.45s cubic-bezier(0.2, 1.3, 0.4, 1) 0.15s both;
+}
+.ps-arrest h1,
+.ps-arrest .ps-arrest-bars {
+  display: none;
+}
+.ps-arrest .ps-arrest-fee {
+  margin-top: -2vw;
+}
+
+@keyframes ps-shot-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ps-band-in {
+  from {
+    opacity: 0;
+    transform: scaleY(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* the images carry their own darkening: no extra vignette or tint behind them */
+.ps-arrest {
+  background: none;
+}
+.ps-death::before {
+  display: none;
 }

@@ -11,11 +11,15 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { buildClipsFor } from '../arch/anim.js';
 import { loadTex, forgetTex } from '../arch/lib.js';
+import { useDqSkinning } from '../../player/dqSkinning.js';
+import { fixWrists } from '../../player/wristFix.js';
 
-const BASE = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
+const BASE =
+  (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
 export const PROOT = BASE + 'assets/npc/people/';
 const normBone = (n) => n.replace(/^mixamorig[:_]?/, '');
-const OWN_CLIPS = typeof location !== 'undefined' && /[?&]pclips=own/.test(location.search);
+const OWN_CLIPS =
+  typeof location !== 'undefined' && /[?&]pclips=own/.test(location.search);
 
 let _loader = null;
 function loader() {
@@ -65,7 +69,9 @@ function canonicalize(scene) {
   scene.traverse((o) => {
     if (o.isBone) bones.push(o);
   });
-  const wp = new Map(bones.map((b) => [b, b.getWorldPosition(new THREE.Vector3())]));
+  const wp = new Map(
+    bones.map((b) => [b, b.getWorldPosition(new THREE.Vector3())]),
+  );
   for (const b of bones) {
     // traverse order = parents first
     b.parent.updateMatrixWorld(true);
@@ -91,7 +97,9 @@ function canonicalize(scene) {
 // back to palms down, by re-binding: the arm chain is posed by the roll, the posed mesh becomes the new rest (inverse
 // bind matrices recomputed), bones back to identity world rotations. Shared clips and the far crowd bake pick it up.
 // '?armroll=0' = off (A/B).
-const ARM_ROLL = !(typeof location !== 'undefined' && /[?&]armroll=0/.test(location.search));
+const ARM_ROLL = !(
+  typeof location !== 'undefined' && /[?&]armroll=0/.test(location.search)
+);
 const ROLL_K =
   (typeof location !== 'undefined' &&
     +(/[?&]armrollk=([-0-9.]+)/.exec(location.search) || [])[1]) ||
@@ -133,10 +141,15 @@ function rollArms(scene, bones, roll) {
     // pose: roll about +X (the arm axis in the canonical rest); bones have identity world rotations here, so a local
     // rotation of the top bone is a world rotation, and the forearm's share is expressed in its parent's (rolled) frame
     for (const [b, k] of parts)
-      b.quaternion.setFromAxisAngle(new THREE.Vector3(1, 0, 0), (deg * k * Math.PI) / 180);
+      b.quaternion.setFromAxisAngle(
+        new THREE.Vector3(1, 0, 0),
+        (deg * k * Math.PI) / 180,
+      );
     scene.updateMatrixWorld(true);
     const posed = new Map(chain.map((b) => [b, b.matrixWorld.clone()]));
-    const wpos = new Map(chain.map((b) => [b, b.getWorldPosition(new THREE.Vector3())]));
+    const wpos = new Map(
+      chain.map((b) => [b, b.getWorldPosition(new THREE.Vector3())]),
+    );
     // back to identity world rotations at the posed joint positions
     for (const b of chain) {
       b.quaternion.identity();
@@ -231,20 +244,40 @@ export function personMaterial(base, variant = 0) {
   }
   m.userData.person = base.id;
   m.userData.shared = true;
+  // volume-keeping skinning at the T-pose bind's big shoulder / elbow angles (../../player/dqSkinning.js)
+  useDqSkinning(m);
   _mats.set(key, m);
   return m;
 }
 /** close-up texture level for a person: 0 = 1K albedo / 512 normal (crowd), 1 = 2K albedo, 2 = full 4K albedo + 2K normal */
 // perf (Nov 19): the close-up level uses the 2K albedo too: one 4K upload (+ mips) was a 230 ms frame, and a person fills at
 // most ~800 px of the 1898 px Retina height, which 2K covers (?people4k=1 = the 4K albedo)
+// Nov 25 (full-resolution textures): the albedo maps also ship GPU-compressed (meta.ktx2 lists them: 'a' ETC1S 1K,
+// 'a2' UASTC 2K, 'a4' UASTC 4K for the story's cast; tools/v2/textures/people_ktx2.py). A compressed 4K upload is a
+// quarter of the RGBA bytes and needs no mip generation, so the cast gets the full 4K albedo at level 2.
+// ?peoplektx2=0 = the WebP maps only.
+const PEOPLE_4K =
+  typeof location !== 'undefined' && /[?&]people4k=1\b/.test(location.search);
+const PEOPLE_KTX2 = !(
+  typeof location !== 'undefined' && /[?&]peoplektx2=0\b/.test(location.search)
+);
+
+/** file suffix of one map of a person: '_a2.ktx2' when the compressed file exists, else '_a2.webp' */
+function texFile(meta, kind) {
+  const ktx2 =
+    PEOPLE_KTX2 && Array.isArray(meta.ktx2) && meta.ktx2.includes(kind);
+  return '_' + kind + (ktx2 ? '.ktx2' : '.webp');
+}
+
 const HI = {
-  1: { a: '_a2.webp' },
+  1: { a: (meta) => texFile(meta, 'a2') },
   2: {
-    a:
-      typeof location !== 'undefined' && /[?&]people4k=1\b/.test(location.search)
-        ? '_a4.webp'
-        : '_a2.webp',
-    n: '_n2.webp',
+    a: (meta) => {
+      const has4k =
+        PEOPLE_KTX2 && Array.isArray(meta.ktx2) && meta.ktx2.includes('a4');
+      return texFile(meta, PEOPLE_4K || has4k ? 'a4' : 'a2');
+    },
+    n: () => '_n2.webp',
   },
 };
 // r7 (interiors agent: 165 ms frames on walk-in): a new close-up texture is uploaded on its own (renderer.initTexture)
@@ -259,7 +292,8 @@ export async function hiRes(base, level) {
   base.hiWant = level;
   const tex = base.tex;
   tex.hi ||= {};
-  const get = async (key, srgb) => {
+  const get = async (pick, srgb) => {
+    const key = pick(base.meta);
     if (!tex.hi[key]) {
       try {
         tex.hi[key] = await loadTex(PROOT + base.id + key, srgb);
@@ -272,12 +306,18 @@ export async function hiRes(base, level) {
   let a = tex.a,
     n = tex.n;
   if (level >= 1)
-    a = (await get(HI[level].a, true)) || (level === 2 ? await get(HI[1].a, true) : null) || tex.a;
+    a =
+      (await get(HI[level].a, true)) ||
+      (level === 2 ? await get(HI[1].a, true) : null) ||
+      tex.a;
   if (level === 2) n = (await get(HI[2].n, false)) || tex.n;
   if (base.hiWant !== level || !bases.has(base.id)) return false; // superseded while loading
   if (HI_R) {
     for (const t of [a, n])
       if (t && !t.userData.up) {
+        // Nov 22 (agent S): the upload waited 100 ms on a busy GPU process inside this promise continuation; wait
+        // until the GPU has caught up (perf/gpuFence.v2.js, at most 500 ms)
+        await globalThis.game?.gpuFence?.idle?.();
         try {
           HI_R.initTexture(t);
         } catch (e) {
@@ -316,9 +356,13 @@ export function loadPerson(id) {
     if (!meta) throw new Error('unknown person ' + id);
     const [gltf, a, n, o] = await Promise.all([
       loader().loadAsync(PROOT + meta.file),
-      loadTex(PROOT + id + '_a.webp', true),
-      meta.n === false ? null : loadTex(PROOT + id + '_n.webp', false).catch(() => null),
-      meta.o === false ? null : loadTex(PROOT + id + '_o.webp', false).catch(() => null),
+      loadTex(PROOT + id + texFile(meta, 'a'), true),
+      meta.n === false
+        ? null
+        : loadTex(PROOT + id + '_n.webp', false).catch(() => null),
+      meta.o === false
+        ? null
+        : loadTex(PROOT + id + '_o.webp', false).catch(() => null),
     ]);
     const scene = gltf.scene;
     canonicalize(scene);
@@ -333,6 +377,8 @@ export function loadPerson(id) {
         console.warn('[people] arm roll', id, e);
       }
     }
+    // the Hand joints at the wrists (Tripo rigs put them up the forearm: ../../player/wristFix.js)
+    fixWrists(scene);
     const rig = { root: scene, bones };
     const meshes = {};
     scene.traverse((ob) => {

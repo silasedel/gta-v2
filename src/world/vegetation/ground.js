@@ -4,7 +4,8 @@
 // every crest; this interpolates the same triangles the renderer and the terrain collider use.
 //   meshGround(terrain) -> (x, z) => height of the rendered terrain triangle (a small lattice cache; flush() after a terrain change)
 //   triAt(Hij, x, z, cell = 4) -> the same interpolation over any lattice sampler Hij(i, j)
-export const MESH_GND = typeof location === 'undefined' || !/[?&]veggnd=0\b/.test(location.search);
+export const MESH_GND =
+  typeof location === 'undefined' || !/[?&]veggnd=0\b/.test(location.search);
 export const CELL = 4;
 
 export function triAt(Hij, x, z, cell = CELL) {
@@ -19,7 +20,9 @@ export function triAt(Hij, x, z, cell = CELL) {
     c = Hij(i + 1, j + 1),
     d = Hij(i, j + 1);
   if ((i + j) & 1)
-    return fz >= fx ? a + (c - d) * fx + (d - a) * fz : a + (b - a) * fx + (c - b) * fz; // diagonal a-c
+    return fz >= fx
+      ? a + (c - d) * fx + (d - a) * fz
+      : a + (b - a) * fx + (c - b) * fz; // diagonal a-c
   return fx + fz <= 1
     ? a + (b - a) * fx + (d - a) * fz
     : c + (d - c) * (1 - fx) + (b - c) * (1 - fz); // diagonal b-d

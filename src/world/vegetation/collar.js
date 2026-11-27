@@ -9,19 +9,27 @@
 // grates), sand gets a few dry tufts, water none. 3 draw calls. ?basegrass=0 turns the grass off (A/B).
 import * as THREE from 'three';
 import { makeVegMaterial } from './materials.js';
-import { grassCardMap, clumpCard, bladeCards, stripCard } from './grasscards.js';
+import {
+  grassCardMap,
+  clumpCard,
+  bladeCards,
+  stripCard,
+} from './grasscards.js';
 import { gmVeg } from '../ground/surfaceMask.js';
 import { ladder } from '../ground/depthLadder.js';
 
-const ON = typeof location === 'undefined' || !/[?&]vegcollar=0\b/.test(location.search);
-const GRASS = typeof location === 'undefined' || !/[?&]basegrass=0\b/.test(location.search);
+const ON =
+  typeof location === 'undefined' || !/[?&]vegcollar=0\b/.test(location.search);
+const GRASS =
+  typeof location === 'undefined' || !/[?&]basegrass=0\b/.test(location.search);
 const MAX = 700,
   R = 70,
   R_GRASS = 46,
   MAXG = 5200;
 const HARD =
   /asphalt|sidewalk|concrete|pavers|tile|building|pier|wood|deck|parking|plaza|promenade/;
-const PITG = typeof location === 'undefined' || !/[?&]pitgrass=0\b/.test(location.search); // W4: grass tufts through the tree grates of paved palms / trees
+const PITG =
+  typeof location === 'undefined' || !/[?&]pitgrass=0\b/.test(location.search); // W4: grass tufts through the tree grates of paved palms / trees
 const PIT_OK = /sidewalk|concrete|pavers|tile|plaza|promenade|paved/; // paving with a tree pit (not roads, buildings, decks)
 
 function collarTexture() {
@@ -155,7 +163,10 @@ export function createCollars(game, groundAt) {
       m.receiveShadow = true;
       m.name = 'vegBaseGrass' + k;
       m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-      m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(MAXG * 3), 3);
+      m.instanceColor = new THREE.InstancedBufferAttribute(
+        new Float32Array(MAXG * 3),
+        3,
+      );
       game.scene.add(m);
       return m;
     });
@@ -171,14 +182,21 @@ export function createCollars(game, groundAt) {
         tint: 0.8,
         fade: [0, 0, 30, 38],
       });
-      const m = new THREE.InstancedMesh(clumpCard(13, { h: 0.3 }).leaf, pm.mat, MAXG >> 2);
+      const m = new THREE.InstancedMesh(
+        clumpCard(13, { h: 0.3 }).leaf,
+        pm.mat,
+        MAXG >> 2,
+      );
       m.count = 0;
       m.frustumCulled = false;
       m.castShadow = false;
       m.receiveShadow = true;
       m.name = 'vegPitGrass';
       m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-      m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array((MAXG >> 2) * 3), 3);
+      m.instanceColor = new THREE.InstancedBufferAttribute(
+        new Float32Array((MAXG >> 2) * 3),
+        3,
+      );
       game.scene.add(m);
       meshes.push(m);
     }
@@ -268,7 +286,15 @@ export function createCollars(game, groundAt) {
       const h = (1.15 - 0.6 * t) * (0.75 + 0.5 * hsh(px, pz, 4)),
         w = 0.8 + 0.5 * hsh(pz, px, 5); // tall at the trunk, short outward: soft blend
       const proto =
-        t < 0.35 ? (hsh(px, pz, 6) < 0.5 ? 0 : 1) : t < 0.75 ? (hsh(px, pz, 7) < 0.4 ? 1 : 3) : 2;
+        t < 0.35
+          ? hsh(px, pz, 6) < 0.5
+            ? 0
+            : 1
+          : t < 0.75
+            ? hsh(px, pz, 7) < 0.4
+              ? 1
+              : 3
+            : 2;
       const v = 0.8 + 0.3 * hsh(px, pz, 8),
         dr = Math.min(1, dry + (hsh(px, pz, 10) - 0.5) * 0.3); // per-clump color: green lawn -> straw
       out.push(
@@ -393,7 +419,8 @@ export function createCollars(game, groundAt) {
     update(dt, cam) {
       t += dt || 0;
       if (!cam || t < 0.5) return;
-      if (cam.position.distanceToSquared(last) < 64 && t < (retry ? 1.5 : 5)) return;
+      if (cam.position.distanceToSquared(last) < 64 && t < (retry ? 1.5 : 5))
+        return;
       t = 0;
       /* moved 8 m (at most twice a second), or every 5 s while plants stream in */ last.copy(
         cam.position,

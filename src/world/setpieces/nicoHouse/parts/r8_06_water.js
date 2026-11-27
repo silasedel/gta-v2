@@ -31,8 +31,25 @@ export function build(ctx) {
     WD = mat.wood(),
     WHITE = mat.paint({ peel: 'a', fade: 0.55, gloss: 0.85 }),
     ST = mat.steel();
-  const box = (m, sx, sy, sz, x, y, z, o = {}, rx = 0, ry = 0, rz = 0, Bt = B) =>
-    Bt.box(m, sx, sy, sz, M(x, y, z, rx, ry, rz), { bevel: 0.006, rand: r, ...o });
+  const box = (
+    m,
+    sx,
+    sy,
+    sz,
+    x,
+    y,
+    z,
+    o = {},
+    rx = 0,
+    ry = 0,
+    rz = 0,
+    Bt = B,
+  ) =>
+    Bt.box(m, sx, sy, sz, M(x, y, z, rx, ry, rz), {
+      bevel: 0.006,
+      rand: r,
+      ...o,
+    });
   const gray = (k = 1) => kit.vary(kit.mul(0x9c8f7c, k), r, 0.1);
   const Cn = P.canal,
     Wz = P.wallZ,
@@ -49,7 +66,8 @@ export function build(ctx) {
     });
     return o;
   };
-  const ground = (x, z) => (ctx.opts.groundAt ? ctx.opts.groundAt(...Fr.toG(x, z)) : 0);
+  const ground = (x, z) =>
+    ctx.opts.groundAt ? ctx.opts.groundAt(...Fr.toG(x, z)) : 0;
   // the wall top: the yard surface beside the wall on Nico's side, the terrain on the neighbor's side
   // the canal's portal height: just over the highest ground inside the channel (the world's coarse ground still runs across it) and
   // over the yard at its edges; every canal wall top reaches at least this high, so a ray through the portal always ends inside the
@@ -66,9 +84,14 @@ export function build(ctx) {
   let capC = sea + 0.03;
   if (Cn.on)
     for (let z = P.wallZ; z <= Cn.z1; z += 1)
-      for (const x of [Cn.x0 - 0.4, Cn.x1 + 0.4]) capC = Math.max(capC, yard(x, z) + 0.1);
+      for (const x of [Cn.x0 - 0.4, Cn.x1 + 0.4])
+        capC = Math.max(capC, yard(x, z) + 0.1);
   const inC = (x, z) =>
-    Cn.on && x > Cn.x0 - 0.8 && x < Cn.x1 + 0.8 && z > P.wallZ - 0.8 && z < Cn.z1 + 0.8;
+    Cn.on &&
+    x > Cn.x0 - 0.8 &&
+    x < Cn.x1 + 0.8 &&
+    z > P.wallZ - 0.8 &&
+    z < Cn.z1 + 0.8;
   const topAt = (x, z, far) => {
     const t = yard(x, z) + 0.06;
     void far;
@@ -152,7 +175,10 @@ export function build(ctx) {
     }
     const [mx, mz] = at(L / 2, 0.12),
       tm = topAt(mx, mz, o.far);
-    Fr.col.box(mx, (tm + bed) / 2, mz, L + 0.1, tm - bed + 0.2, 0.3, { ry, tag: 'seawall' });
+    Fr.col.box(mx, (tm + bed) / 2, mz, L + 0.1, tm - bed + 0.2, 0.3, {
+      ry,
+      tag: 'seawall',
+    });
     // the canal's inner faces again, drawn after the portal (the planks above keep their color, these guarantee the channel is lined)
     if (o.inCanal) {
       const [lx, lz] = at(L / 2, -0.005),
@@ -211,7 +237,10 @@ export function build(ctx) {
       for (let i = 0; i <= n; i++) {
         const [x, z] = at((L * i) / n),
           y0 = topAt(x, z, o.far) - 0.06;
-        D.cyl(ST, 0.025, 0.025, 1.25, M(x, y0 + 0.62, z), { color: 0x9c9e9a, seg: 8 });
+        D.cyl(ST, 0.025, 0.025, 1.25, M(x, y0 + 0.62, z), {
+          color: 0x9c9e9a,
+          seg: 8,
+        });
       }
       const [mx, mz] = at(L / 2),
         y0 = topAt(mx, mz, o.far) - 0.06;
@@ -219,7 +248,20 @@ export function build(ctx) {
         color: 0x9c9e9a,
         seg: 8,
       });
-      box(CH, L, 1.1, 0.004, mx, y0 + 0.62, mz, { color: 0xffffff, bevel: 0 }, 0, ry, 0, D);
+      box(
+        CH,
+        L,
+        1.1,
+        0.004,
+        mx,
+        y0 + 0.62,
+        mz,
+        { color: 0xffffff, bevel: 0 },
+        0,
+        ry,
+        0,
+        D,
+      );
       Fr.col.box(mx, y0 + 0.6, mz, L, 1.2, 0.1, { ry, tag: 'fence' });
       return;
     }
@@ -234,11 +276,27 @@ export function build(ctx) {
         x,
         y0 + 0.47,
         z,
-        { grain: 1, color: kit.vary(0xe9e6dc, r, 0.03), wear: 0.45, bevel: 0.01 },
+        {
+          grain: 1,
+          color: kit.vary(0xe9e6dc, r, 0.03),
+          wear: 0.45,
+          bevel: 0.01,
+        },
         0,
         ry,
       );
-      box(WHITE, 0.13, 0.03, 0.13, x, y0 + 0.995, z, { color: 0xeeebe2, wear: 0.4 }, 0, ry);
+      box(
+        WHITE,
+        0.13,
+        0.03,
+        0.13,
+        x,
+        y0 + 0.995,
+        z,
+        { color: 0xeeebe2, wear: 0.4 },
+        0,
+        ry,
+      );
     }
     for (let i = 0; i < n; i++) {
       const t0 = (L * i) / n + 0.05,
@@ -263,7 +321,10 @@ export function build(ctx) {
         );
     }
     const [mx, mz] = at(L / 2);
-    Fr.col.box(mx, topAt(mx, mz, o.far) + 0.45, mz, L, 1.0, 0.12, { ry, tag: 'fence' });
+    Fr.col.box(mx, topAt(mx, mz, o.far) + 0.45, mz, L, 1.0, 0.12, {
+      ry,
+      tag: 'fence',
+    });
   };
 
   // ---------- the bay bulkhead and its fence (A): Nico's stretch to the canal mouth, the neighbor's beyond it ----------
@@ -271,16 +332,24 @@ export function build(ctx) {
     gap = [dk.startX - 1.2, Cn.x0]; // r12: the walk leaves the wall cap at its canal-mouth end
   wallRun(P.wallX0, Wz, Cn.x0, Wz, 0, -1);
   wallRun(Cn.x1, Wz, Cn.x1 + 18, Wz, 0, -1, { far: true });
-  fence(P.wallX0 + 0.3, Wz, gap[0], Wz, 0, -1);
+  // Nov 20 (user: "remove the part of the fence blocking the dock"; r12/dock_reference): open in front of the platform, so the
+  // fence runs only on either side of it
+  fence(P.wallX0 + 0.3, Wz, P.plat.x0 - 0.4, Wz, 0, -1);
+  // f24 (user: the dock is attached at the canal corner): the walk no longer leaves the bay wall here, so the fence runs to the
+  // canal mouth
+  fence(P.plat.x1 + 0.4, Wz, Cn.x0 - 0.3, Wz, 0, -1);
   // ---------- the canal (straight, 6 m): Nico's wall (the lower deck flush with it), the dead end, the neighbor's wall ----------
   if (Cn.on) {
     wallRun(Cn.x0, Wz, Cn.x0, Cn.z1, 1, 0, { inCanal: true });
     wallRun(Cn.x0, Cn.z1, Cn.x1, Cn.z1, 0, -1, { inCanal: true });
     wallRun(Cn.x1, Cn.z1, Cn.x1, Wz, -1, 0, { inCanal: true, far: true });
     // fences: white two-rail on Nico's side where the deck and its stair are not, chain-link on the neighbor's side and across the end
-    fence(Cn.x0, Wz + 0.45, Cn.x0, 0.85, 1, 0);
+    fence(Cn.x0, Wz + 3.4, Cn.x0, 0.85, 1, 0); // f24: open at the corner, where the dock walk starts
     fence(Cn.x0, 2.15, Cn.x0, Cn.z1 - 0.45, 1, 0); // r10: along the whole wall (the turned house's gym deck stands back from it now), a gate gap at the ladder
-    fence(Cn.x1, Cn.z1 - 0.3, Cn.x1, Wz + 0.6, -1, 0, { chain: true, far: true });
+    fence(Cn.x1, Cn.z1 - 0.3, Cn.x1, Wz + 0.6, -1, 0, {
+      chain: true,
+      far: true,
+    });
     fence(Cn.x0 + 0.4, Cn.z1, Cn.x1 - 0.4, Cn.z1, 0, -1, { chain: true });
     // a ladder down Nico's canal wall, by the lower deck's stair
     {
@@ -343,7 +412,8 @@ export function build(ctx) {
     const lidM = new THREE.ShaderMaterial({
       vertexShader:
         'void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-      fragmentShader: 'void main(){ gl_FragColor = vec4(0.0); gl_FragDepth = 1.0; }',
+      fragmentShader:
+        'void main(){ gl_FragColor = vec4(0.0); gl_FragDepth = 1.0; }',
       colorWrite: false,
       depthWrite: true,
       depthTest: true,
@@ -397,7 +467,10 @@ export function build(ctx) {
           '#include <color_pars_vertex>',
           '#include <color_pars_vertex>\nattribute float aA; varying float vA;',
         )
-        .replace('#include <color_vertex>', '#include <color_vertex>\nvA = aA;');
+        .replace(
+          '#include <color_vertex>',
+          '#include <color_vertex>\nvA = aA;',
+        );
       sh.fragmentShader = sh.fragmentShader
         .replace(
           '#include <color_pars_fragment>',
@@ -427,7 +500,9 @@ export function build(ctx) {
     // darker toward the walls (shade, depth): k(x, z) from the distance to the nearest bulkhead
     const shade = (x, z) => {
       const inCn = x > Cn.x0 && x < Cn.x1 && z > Wz - 0.5;
-      const d = inCn ? Math.min(x - Cn.x0, Cn.x1 - x, Cn.z1 - z) : Math.max(0, Wz - z);
+      const d = inCn
+        ? Math.min(x - Cn.x0, Cn.x1 - x, Cn.z1 - z)
+        : Math.max(0, Wz - z);
       return 0.58 + 0.42 * Math.min(1, d / 2.2);
     };
     const sheet = (x0, x1, z0, z1, step, mat, alpha, yFn) => {
@@ -447,7 +522,10 @@ export function build(ctx) {
         col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = k;
         al[i] = alpha ? alpha(x, z) : 1;
         uv.setXY(i, x, z);
-        pa.setY(i, yFn ? yFn(x, z) : Math.max(sea + 0.012, ground(x, z) + 0.06));
+        pa.setY(
+          i,
+          yFn ? yFn(x, z) : Math.max(sea + 0.012, ground(x, z) + 0.06),
+        );
       } /* r8: the surface rides 6 cm over the world's coarse ground where that stands above the sea (no depth tricks) */
       pa.needsUpdate = true;
       g.computeVertexNormals();
@@ -468,11 +546,28 @@ export function build(ctx) {
       // one flat surface over the world's coarse ground under the channel (land where the map is not carved yet, its bank strip
       // ~5 cm under the sea where it is, the street's turning circle at the far end): 8 cm over the highest of it, never under
       // 10 cm over the sea, never over 30 cm
-      let lvl = sea + 0.1;
-      for (let x = Cn.x0 + 0.3; x < Cn.x1; x += 0.75)
-        for (let z = Wz; z < Cn.z1 + 0.5; z += 0.75) lvl = Math.max(lvl, ground(x, z) + 0.08);
-      lvl = Math.min(lvl, sea + 0.3);
-      const m = sheet(Cn.x0, Cn.x1, Wz - 0.01, Cn.z1, 0.75, CM, null, () => lvl);
+      // Nov 20 (lead review: a bright straight line on the water at the canal mouth): the surface stood 10-30 cm over the bay
+      // sheet beside it, and the step between the two read as a bright seam. canal.js now sinks the drawn world ground inside
+      // the channel and the bay strip under the bed, so the canal water lies at the bay sheet's level (+2 mm, no depth fight).
+      // ?canaldrawn=0 = the raised surface.
+      const DRAWN_SUNK = !/[?&]canaldrawn=0\b/.test(location.search);
+      let lvl = DRAWN_SUNK ? sea + 0.014 : sea + 0.1;
+      if (!DRAWN_SUNK) {
+        for (let x = Cn.x0 + 0.3; x < Cn.x1; x += 0.75)
+          for (let z = Wz; z < Cn.z1 + 0.5; z += 0.75)
+            lvl = Math.max(lvl, ground(x, z) + 0.08);
+        lvl = Math.min(lvl, sea + 0.3);
+      }
+      const m = sheet(
+        Cn.x0,
+        Cn.x1,
+        Wz - 0.01,
+        Cn.z1,
+        0.75,
+        CM,
+        null,
+        () => lvl,
+      );
       m.onBeforeRender = (rd, sc, cam) => {
         CM.userData.camL
           .copy(cam.position)
@@ -525,12 +620,19 @@ export function build(ctx) {
     const rr = 0.12 + r() * 0.03,
       h = top - bed,
       lean = (r() - 0.5) * 0.03;
-    B.cyl(W, rr * 0.92, rr, h, M(x, top - h / 2, z, lean, r() * 6, lean * 0.7), {
-      seg: 14,
-      hseg: 6,
-      color: kit.vary(0x847a6c, r, 0.12),
-      wear: 1,
-    });
+    B.cyl(
+      W,
+      rr * 0.92,
+      rr,
+      h,
+      M(x, top - h / 2, z, lean, r() * 6, lean * 0.7),
+      {
+        seg: 14,
+        hseg: 6,
+        color: kit.vary(0x847a6c, r, 0.12),
+        wear: 1,
+      },
+    );
     lathe(
       B,
       W,
@@ -556,7 +658,8 @@ export function build(ctx) {
       sl = Math.atan2(by - ay, L),
       pitch = 0.152;
     for (let t = pitch / 2; t < L - 0.03; t += pitch) {
-      const tone = r() < 0.05 ? kit.vary(0xbfa77e, r, 0.06) : gray(0.85 + r() * 0.3),
+      // Nov 20 (user): no yellow replacement boards, all weathered gray
+      const tone = r() < 0 ? 0 : gray(0.85 + r() * 0.24),
         yy = ay + ((by - ay) * t) / L;
       box(
         WD,
@@ -577,11 +680,18 @@ export function build(ctx) {
       const o = -w / 2 + 0.05 + ((w - 0.1) * i) / (nS - 1),
         px = -uz * o,
         pz = ux * o;
-      B.strut(W, [ax + px, ay - 0.145, az + pz], [bx + px, by - 0.145, bz + pz], 0.06, 0.2, {
-        color: gray(0.6),
-        wear: 0.9,
-        roll: Math.PI / 2,
-      });
+      B.strut(
+        W,
+        [ax + px, ay - 0.145, az + pz],
+        [bx + px, by - 0.145, bz + pz],
+        0.06,
+        0.2,
+        {
+          color: gray(0.6),
+          wear: 0.9,
+          roll: Math.PI / 2,
+        },
+      );
     }
     Fr.col.boxQ(
       [(ax + bx) / 2, (ay + by) / 2 - 0.15, (az + bz) / 2],
@@ -595,24 +705,49 @@ export function build(ctx) {
   // cap at its canal-mouth end and runs out along the wall, angled slightly away from it, onto the +X end of a big platform that
   // lies parallel to the wall a few meters out (about as long as the house). Posts both sides with cross bracing under the walk;
   // pilings along the platform's outer edge with diagonal knee braces; the skiff moored along that edge.
-  const A = [dk.startX, Wz + 0.5],
-    Bj = [pl.x1 - 0.3, pl.z1 - dk.w / 2 - 0.15],
-    yW = yard(A[0], Wz + 0.3) + 0.06; // the wall cap
-  const g1 = stretch(A[0], A[1], yW, Bj[0], Bj[1], y + 0.012, dk.w),
-    g2 = null;
-  // where the walk crosses the wall line: a header on the wall's face carries the stringers (steel hangers)
+  // f24 (user: "attached to the side of the canal at that corner, then go out slanted to the main thing"; r12/dock_reference):
+  // a narrow walk hugs Nico's canal wall from the lot corner out of the canal mouth, turns and runs along the bay wall's face,
+  // then a slanted walk on pilings goes out to the +X end of the platform. Boards, stringers and colliders per stretch; it steps
+  // down evenly from the wall cap to the platform.
+  const wo = dk.w / 2 + 0.2;
+  // Nov 22 (user: "there should not be a bend in the straight part, the whole time a slanted angle"): from the turn at the
+  // canal mouth ONE straight slanted stretch to the platform (the knee at x = 8 along the wall face is gone)
+  const PTS = [
+    [Cn.x0 + wo, Wz + 2.6],
+    [Cn.x0 + wo, Wz - wo],
+    [pl.x1 - 0.3, pl.z1 - dk.w / 2 - 0.15],
+  ];
+  const Bj = PTS[PTS.length - 1];
+  const yW = yard(Cn.x0 - 0.4, Wz + 2.6) + 0.06; // the cap where the walk starts
+  let total = 0;
+  for (let i = 0; i < PTS.length - 1; i++)
+    total += Math.hypot(PTS[i + 1][0] - PTS[i][0], PTS[i + 1][1] - PTS[i][1]);
+  const segs = [];
   {
-    const t = (Wz - A[1]) / g1.uz,
-      hx = A[0] + g1.ux * t,
-      hy = yW + ((y + 0.012 - yW) * t) / g1.L,
-      span = dk.w / Math.max(0.3, Math.abs(g1.ux)) + 0.3;
-    box(W, span, 0.24, 0.1, hx, hy - 0.17, Wz - 0.07, { grain: 0, color: gray(0.62), wear: 0.9 });
-    for (const sx of [-1, 1])
-      box(ST, 0.07, 0.2, 0.12, hx + sx * (span / 2 - 0.25), hy - 0.17, Wz - 0.15, {
-        color: 0x6f706c,
-        bevel: 0.004,
-      });
+    let run = 0;
+    for (let i = 0; i < PTS.length - 1; i++) {
+      const [ax, az] = PTS[i];
+      const [bx, bz] = PTS[i + 1];
+      const L = Math.hypot(bx - ax, bz - az);
+      const ya = yW + ((y + 0.012 - yW) * run) / total;
+      const yb = yW + ((y + 0.012 - yW) * (run + L)) / total;
+      // each stretch runs on half a board width past the turn so the corners close
+      const ext = i < PTS.length - 2 ? dk.w / 2 : 0;
+      const g = stretch(
+        ax,
+        az,
+        ya,
+        bx + ((bx - ax) / L) * ext,
+        bz + ((bz - az) / L) * ext,
+        yb,
+        dk.w,
+      );
+      segs.push({ ax, az, ya, yb, g });
+      run += L;
+    }
   }
+  const g1 = segs[0].g,
+    g2 = segs[1].g;
   // a fascia board round the platform (open where the walk comes on at its +X end)
   {
     const fas = (ax, az, bx, bz) => {
@@ -640,7 +775,7 @@ export function build(ctx) {
   {
     const pitch = 0.152;
     for (let x = pl.x0 + pitch / 2; x < pl.x1 - 0.03; x += pitch) {
-      const tone = r() < 0.05 ? kit.vary(0xbfa77e, r, 0.06) : gray(0.85 + r() * 0.3);
+      const tone = r() < 0 ? 0 : gray(0.85 + r() * 0.24);
       box(
         WD,
         0.142,
@@ -677,27 +812,37 @@ export function build(ctx) {
       wear: 1,
       rand: r,
     });
-  // the walk's posts: a pair every 2.4 m, the outer (bay) side a little taller here and there, X-braced across the walk and
-  // along each side
+  // the walk's posts: a pair every 2.4 m (only the outer one where the walk is hung on a wall), X-braced across and along
   {
-    const L = g1.L,
-      px = -g1.uz,
-      pz = g1.ux,
-      off = dk.w / 2 + 0.14;
-    let prev = null;
-    for (let t = 1.6; t < L - 0.8; t += 2.4) {
-      const cx = A[0] + g1.ux * t,
-        cz = A[1] + g1.uz * t,
-        yy = yW - 0.04 + ((y - yW + 0.04) * t) / L;
-      if (cz > Wz - 0.4) continue; // still over the wall cap / the yard
-      const sides = [-1, 1].map((sd) => [cx + px * sd * off, cz + pz * sd * off]);
-      sides.forEach(([x, z], k) => pile(x, z, yy + (k === 0 && r() < 0.5 ? 0.45 : 0.06)));
-      brace(sides[0], sides[1]);
-      if (prev) {
-        brace(prev[0], sides[0]);
-        brace(sides[1], prev[1]);
+    const off = dk.w / 2 + 0.14;
+    const onWall = (x, z) =>
+      (Math.abs(x - Cn.x0) < 0.5 && z > Wz - 0.6) ||
+      (Math.abs(z - Wz) < 0.5 && x < Cn.x0 + 0.6);
+    for (const sg of segs) {
+      const { ax, az, ya, yb, g } = sg;
+      const px = -g.uz,
+        pz = g.ux;
+      let prev = null;
+      for (let t = 1.2; t < g.L - 0.4; t += 2.4) {
+        const cx = ax + g.ux * t,
+          cz = az + g.uz * t,
+          yy = ya - 0.04 + ((yb - ya) * t) / g.L;
+        if (cz > Wz - 0.4 && cx < Cn.x0) continue; // over the yard
+        const sides = [-1, 1]
+          .map((sd) => [cx + px * sd * off, cz + pz * sd * off])
+          .filter(([x, z]) => !onWall(x, z));
+        sides.forEach(([x, z], k) =>
+          pile(x, z, yy + (k === 0 && r() < 0.4 ? 0.45 : 0.06)),
+        );
+        if (sides.length === 2) {
+          brace(sides[0], sides[1]);
+          if (prev && prev.length === 2) {
+            brace(prev[0], sides[0]);
+            brace(sides[1], prev[1]);
+          }
+        }
+        prev = sides;
       }
-      prev = sides;
     }
   }
   // the platform's pilings: along the outer edge every ~2.2 m (standing ~1 m proud, mooring posts), the wall-side corners and
@@ -714,19 +859,28 @@ export function build(ctx) {
       pile(x, pl.z1 + 0.1, y + (x === pl.x0 - 0.1 ? 0.4 : 0.06));
     pile(pl.x0 - 0.1, (pl.z0 + pl.z1) / 2, y + 0.2);
     for (let k = 0; k < outer.length - 1; k++) {
-      const [a, b] = k % 2 ? [outer[k + 1], outer[k]] : [outer[k], outer[k + 1]];
+      const [a, b] =
+        k % 2 ? [outer[k + 1], outer[k]] : [outer[k], outer[k + 1]];
       // knee brace: from the deck's underside at one pile down and along to the next (A)
-      B.strut(W, [a[0], y - 0.22, a[1]], [(a[0] + b[0]) / 2, y - 1.15, b[1]], 0.05, 0.16, {
-        color: gray(0.55),
-        wear: 1,
-        rand: r,
-      });
+      B.strut(
+        W,
+        [a[0], y - 0.22, a[1]],
+        [(a[0] + b[0]) / 2, y - 1.15, b[1]],
+        0.05,
+        0.16,
+        {
+          color: gray(0.55),
+          wear: 1,
+          rand: r,
+        },
+      );
     }
   }
   // where things stand on the platform (reference A, seen from the bay: the walk comes on at the left = +X end)
   const S = {
-    camp: [pl.x0 + 5.6, pl.z1 - 1.0], // green folding camp chair, near the wall side, facing the bay
-    resin: [pl.x0 + 4.4, pl.z1 - 0.95], // white plastic chair beside it
+    // Nov 20 (lead review: the two chairs clipped into each other): 1.9 m apart, toed in toward the water
+    camp: [pl.x0 + 6.1, pl.z1 - 1.2], // wooden patio chair, near the wall side, facing the bay
+    resin: [pl.x0 + 4.2, pl.z1 - 1.25], // the second wooden patio chair beside it
     rodHolders: [pl.x0 + 3.0, pl.x0 + 7.5, pl.x1 - 1.2], // vertical rod holders on the outer fascia
     rod: [pl.x0 + 7.0, pl.z0 + 0.9],
     tackle: [pl.x0 + 7.9, pl.z0 + 1.1],
@@ -739,7 +893,18 @@ export function build(ctx) {
   };
   // cleats, the swim ladder at the platform's front, coiled rope
   const cleat = (x, z, ry) => {
-    box(ST, 0.26, 0.025, 0.045, x, y + 0.07, z, { color: 0xa9a69c, bevel: 0.01 }, 0, ry);
+    box(
+      ST,
+      0.26,
+      0.025,
+      0.045,
+      x,
+      y + 0.07,
+      z,
+      { color: 0xa9a69c, bevel: 0.01 },
+      0,
+      ry,
+    );
     for (const s of [-1, 1])
       D.cyl(
         ST,
@@ -776,34 +941,35 @@ export function build(ctx) {
       const t = i / 120,
         a2 = t * 6.283 * 6,
         rr = 0.08 + t * 0.2;
-      pts.push([x + Math.cos(a2) * rr, y + 0.02 + (i % 20) * 0.0006, z + Math.sin(a2) * rr]);
+      pts.push([
+        x + Math.cos(a2) * rr,
+        y + 0.02 + (i % 20) * 0.0006,
+        z + Math.sin(a2) * rr,
+      ]);
     }
     D.tube(ROPE, pts, 0.013, { seg: 6, color: col, steps: 200 });
   };
   coil(S.hose[0], S.hose[1], 0x3f7a3a); // the green garden hose
   coil(pl.x1 - 1.0, pl.z0 + 0.7, 0xd9d2b8); // a mooring line
-  // a yellow boat bumper (fender) lying on the boards
-  B.cyl(
-    mat.plastic(),
-    0.11,
-    0.11,
-    0.5,
-    M(S.bumper[0], y + 0.11, S.bumper[1], 0, 0.3, Math.PI / 2),
-    {
-      color: 0xe0b52a,
-      seg: 16,
-    },
-  );
-  // rod holders: short steel tubes clamped to the outer fascia, a rod standing in two of them
-  S.rodHolders.forEach((x, k) => {
+  // a yellow boat bumper (fender) lying on the boards (Nov 20, user: "remove the yellow strip on the dock": off, ?bumper=1)
+  if (typeof location !== 'undefined' && /[?&]bumper=1\b/.test(location.search))
+    B.cyl(
+      mat.plastic(),
+      0.11,
+      0.11,
+      0.5,
+      M(S.bumper[0], y + 0.11, S.bumper[1], 0, 0.3, Math.PI / 2),
+      {
+        color: 0xe0b52a,
+        seg: 16,
+      },
+    );
+  // rod holders: short steel tubes clamped to the outer fascia (Nov 20, user: the fishing rod lies on the boards, none stand up)
+  S.rodHolders.forEach((x) => {
     D.cyl(ST, 0.025, 0.025, 0.28, M(x, y + 0.02, pl.z0 + 0.03, -0.25, 0, 0), {
       color: 0xb5b6b2,
       seg: 10,
     });
-    if (k < 2)
-      D.rod(ST, [x, y - 0.1, pl.z0 + 0.0], [x + 0.1, y + 2.1, pl.z0 - 0.55], 0.008, {
-        color: 0x262626,
-      });
   });
   // the KEEP OFF / NO ENTRY sign on its post at the platform's back corner by the wall (A)
   {
@@ -840,19 +1006,26 @@ export function build(ctx) {
       { rough: 0.6 },
     );
     B.box(SIGN, 0.66, 0.42, 0.012, M(sx, y + 2.25, sz - 0.1), { bevel: 0.002 });
-    box(mat.metalPaint(), 0.68, 0.44, 0.01, sx, y + 2.25, sz - 0.088, { color: 0xdedbd2 });
+    box(mat.metalPaint(), 0.68, 0.44, 0.01, sx, y + 2.25, sz - 0.088, {
+      color: 0xdedbd2,
+    });
     for (const yy of [y + 2.12, y + 2.38])
       box(ST, 0.12, 0.02, 0.06, sx, yy, sz - 0.05, { color: 0x9a9a96 });
   }
   // the life ring on the gangway's wall post (A: red ring at the start of the walk)
   {
-    const lx = gap[0] - 0.15,
-      lz = Wz + 0.55,
+    const lx = Cn.x0 - 0.45,
+      lz = Wz + 3.5,
       top = yard(lx, lz) + 1.15;
     const RING = mat.paint({ peel: 'a', fade: 0.3, gloss: 0.7, scale: 0.4 });
-    D.geo(RING, new THREE.TorusGeometry(0.27, 0.06, 10, 28), M(lx, top - 0.05, lz - 0.09), {
-      color: 0xc8352a,
-    });
+    D.geo(
+      RING,
+      new THREE.TorusGeometry(0.27, 0.06, 10, 28),
+      M(lx, top - 0.05, lz - 0.09),
+      {
+        color: 0xc8352a,
+      },
+    );
     for (let k = 0; k < 4; k++)
       D.geo(
         RING,
@@ -864,85 +1037,53 @@ export function build(ctx) {
   Fr.anchor('dock', (pl.x0 + pl.x1) / 2, y, (pl.z0 + pl.z1) / 2, Math.PI);
   Fr.anchor('dockHead', (pl.x0 + pl.x1) / 2, y, pl.z0 + 0.6, Math.PI);
   // ---------- library pieces: chairs, fishing gear, cooler, the skiff ----------
-  const lib = loadKeysModels(THREE, ['fishing_gear', 'coolers', 'skiff_cc']);
-  const boat = { x: (S.cleats[0] + S.cleats[1]) / 2, z: pl.z0 - 1.5, h: Math.PI / 2 };
+  const lib = loadKeysModels(THREE, [
+    'fishing_gear',
+    'patio_chair',
+    'crate_mossy',
+    'skiff_cc',
+  ]);
+  const boat = {
+    x: (S.cleats[0] + S.cleats[1]) / 2,
+    // Nov 22: 2.1 m off the platform's front (was 1.5: 28 cm for the 2.44 m beam). Afloat in the deepened bay strip
+    // (canal.js), the hull drifted under the platform edge and rode up on it, bow 30 degrees in the air.
+    z: pl.z0 - 2.1,
+    h: Math.PI / 2,
+  };
   Fr.anchor('skiff', boat.x, sea, boat.z, boat.h);
   ctx.async.push(
     lib.ready.then(() => {
       const I = lib.instancer('r8dock');
-      // a white resin chair and a green folding camp chair on the platform, facing the water (A)
+      // Nov 20 (lead review: the white plastic chair and the code-built camp chair read cheap): two weathered wooden
+      // patio chairs from the library (Models/Chairs/Patio Chair 1 -> keys/patio_chair.glb) facing the water
       {
-        const [x, z] = S.resin;
-        ctx.async.push(
-          kit.model('plastic_monobloc_chair_01').then((m) => {
-            if (!m) return;
-            m.position.set(x, y, z);
-            m.rotation.y = Math.PI + 0.15;
-            m.traverse((o) => {
-              if (o.isMesh) {
-                o.raycast = () => {};
-                if (o.material) {
-                  o.material.roughness = Math.max(0.55, o.material.roughness ?? 0.5);
-                  o.material.envMapIntensity = 0.5;
-                }
-              }
-            });
-            WG.add(late(m));
-          }),
-        );
-        Fr.col.box(x, y + 0.42, z, 0.56, 0.84, 0.56, { tag: 'prop' });
-      }
-      {
-        const [x, z] = S.camp,
-          CAMP = mat.fabric('denim_fabric', { rep: 0.3 }),
-          FR2 = mat.steel(),
-          a = Math.PI + 0.2,
-          c = Math.cos(a),
-          s = Math.sin(a),
-          L2 = (dx, dz) => [x + dx * c + dz * s, z - dx * s + dz * c];
-        for (const [dx0, dz0, dx1, dz1] of [
-          [-0.25, -0.25, 0.25, 0.25],
-          [0.25, -0.25, -0.25, 0.25],
-          [-0.25, 0.25, 0.25, -0.25],
-          [0.25, 0.25, -0.25, -0.25],
+        const pn = lib.names('patio_chair');
+        for (const [x, z, a] of [
+          [S.resin[0], S.resin[1], Math.PI - 0.3],
+          [S.camp[0], S.camp[1], Math.PI + 0.3],
         ]) {
-          const [ax, az] = L2(dx0, dz0),
-            [bx, bz] = L2(dx1 * 0.9, dz1 * 0.9);
-          D.rod(FR2, [ax, y, az], [bx, y + 0.45, bz], 0.011, { color: 0x2a2a2a });
+          if (pn.length) I.add('patio_chair', pn[0], M(x, y, z, 0, a, 0));
+          Fr.col.box(x, y + 0.45, z, 0.8, 0.9, 0.65, { ry: a, tag: 'prop' });
         }
-        const [cx, cz] = L2(0, 0.0),
-          [bx2, bz2] = L2(0, 0.26);
-        box(CAMP, 0.5, 0.03, 0.45, cx, y + 0.45, cz, { color: 0x2f5e3c, bevel: 0.01 }, 0, a, 0, D);
-        box(
-          CAMP,
-          0.5,
-          0.45,
-          0.03,
-          bx2,
-          y + 0.7,
-          bz2,
-          { color: 0x2f5e3c, bevel: 0.01 },
-          -0.18,
-          a,
-          0,
-          D,
-        );
-        Fr.col.box(x, y + 0.4, z, 0.6, 0.8, 0.6, { tag: 'prop' });
       }
       ctx.anchors.dockChair = {
         pos: Fr.v(S.resin[0], y, S.resin[1]),
         heading: Math.PI + 0.25 + Fr.th - 0.72,
       };
-      for (const [n, dx, dz, a] of [
-        ['tackle_box', S.tackle[0], S.tackle[1], 0.3],
-        ['plastic_bucket_full', S.bucket[0], S.bucket[1], 1.0],
-      ])
-        I.add('fishing_gear', n, M(dx, y, dz, 0, a, 0));
-      const cn = lib.names('coolers');
+      // the tackle box; a mossy weathered wooden crate (Models/Crates/Crate 4) where the yellow cooler and the plastic
+      // bucket stood (Nov 20, lead review: they read cheap)
+      I.add(
+        'fishing_gear',
+        'tackle_box',
+        M(S.tackle[0], y, S.tackle[1], 0, 0.3, 0),
+      );
+      const cn = lib.names('crate_mossy');
       if (cn.length)
-        I.add('coolers', cn[0], M(S.cooler[0], y, S.cooler[1], 0, 0.4, 0), {
-          tint: [1.2, 1.05, 0.5],
-        }); // a yellow cooler (A)
+        I.add('crate_mossy', cn[0], M(S.cooler[0], y, S.cooler[1], 0, 0.4, 0));
+      Fr.col.box(S.cooler[0], y + 0.32, S.cooler[1], 0.66, 0.64, 0.66, {
+        ry: 0.4,
+        tag: 'prop',
+      });
       const meshes = I.build(WG);
       for (const m of meshes) {
         m.raycast = () => {};
@@ -1038,7 +1179,11 @@ export function build(ctx) {
           }
           tb.tube(ROPE, pts, 0.011, { seg: 5, color: 0xd6cfb4 });
         }
-        late(tb.build(WG, { cast: false }).reduce((g, m) => (g.add(m), g), new THREE.Group()));
+        late(
+          tb
+            .build(WG, { cast: false })
+            .reduce((g, m) => (g.add(m), g), new THREE.Group()),
+        );
       }
     }),
   );
@@ -1092,13 +1237,19 @@ function canalWaterMaterial(THREE, normalMap, Cn, Wz, sea, ctx) {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vCL;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvCL = position;');
+      .replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nvCL = position;',
+      );
     sh.fragmentShader = sh.fragmentShader
       .replace(
         '#include <common>',
         '#include <common>\nvarying vec3 vCL;\nuniform vec3 uCamL;\nuniform vec4 uR;\nuniform float uSea;\nuniform float uT;',
       )
-      .replace('#include <color_fragment>', '#include <color_fragment>\n' + CANAL_GLSL);
+      .replace(
+        '#include <color_fragment>',
+        '#include <color_fragment>\n' + CANAL_GLSL,
+      );
   };
   m.customProgramCacheKey = () => 'r12canalWater';
   return m;

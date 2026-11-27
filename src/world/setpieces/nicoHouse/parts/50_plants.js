@@ -21,7 +21,8 @@ export function build(ctx) {
     UP = new V3(0, 1, 0),
     ZERO = [0, 0, 0, 0],
     WHITE = [1, 1, 1];
-  const rv = (r, s = 1) => new V3((r() - 0.5) * 2 * s, (r() - 0.5) * 2 * s, (r() - 0.5) * 2 * s);
+  const rv = (r, s = 1) =>
+    new V3((r() - 0.5) * 2 * s, (r() - 0.5) * 2 * s, (r() - 0.5) * 2 * s);
   const cv = (c, r, a = 0.1) => kit.vary(c, r, a);
   let tris = 0,
     calls = 0;
@@ -74,7 +75,8 @@ gl_Position = projectionMatrix * mvPosition;
 #endif`,
         );
     };
-    m.customProgramCacheKey = () => 'nhPlant' + (o.tile ? 'T' : '') + (o.back ? 'B' + o.back : '');
+    m.customProgramCacheKey = () =>
+      'nhPlant' + (o.tile ? 'T' : '') + (o.back ? 'B' + o.back : '');
     return m;
   };
   const depthFor = (m, o) =>
@@ -91,7 +93,9 @@ gl_Position = projectionMatrix * mvPosition;
   // r2-keys: the yard sheet has gentle swells (part 05 ctx.yardY); every plant vertex / leaf instance rides on the ground under it
   const GY = ctx.yardY || null,
     onGround = (arr, stride, off) => {
-      if (GY) for (let i = off; i < arr.length; i += stride) arr[i + 1] += GY(arr[i], arr[i + 2]);
+      if (GY)
+        for (let i = off; i < arr.length; i += stride)
+          arr[i + 1] += GY(arr[i], arr[i + 2]);
     };
   class Acc {
     // merged, vertex-colored, with the sway attribute
@@ -182,7 +186,9 @@ gl_Position = projectionMatrix * mvPosition;
         this.n.push(v.x, v.y, v.z);
         this.u.push(ua ? ua.getX(i) : 0, ua ? ua.getY(i) : 0);
       }
-      if (g.index) for (let i = 0; i < g.index.count; i++) this.i.push(base + g.index.getX(i));
+      if (g.index)
+        for (let i = 0; i < g.index.count; i++)
+          this.i.push(base + g.index.getX(i));
       else for (let i = 0; i < pa.count; i++) this.i.push(base + i);
       this.k += pa.count;
       return this;
@@ -221,7 +227,24 @@ gl_Position = projectionMatrix * mvPosition;
       this.t = [];
     }
     add(p, X, Y, Z, c, sw, tile) {
-      this.m.push(X.x, X.y, X.z, 0, Y.x, Y.y, Y.z, 0, Z.x, Z.y, Z.z, 0, p.x, p.y, p.z, 1);
+      this.m.push(
+        X.x,
+        X.y,
+        X.z,
+        0,
+        Y.x,
+        Y.y,
+        Y.z,
+        0,
+        Z.x,
+        Z.y,
+        Z.z,
+        0,
+        p.x,
+        p.y,
+        p.z,
+        1,
+      );
       this.c.push(c[0], c[1], c[2]);
       const s = sw || ZERO;
       this.s.push(s[0], s[1], s[2], s[3]);
@@ -234,10 +257,19 @@ gl_Position = projectionMatrix * mvPosition;
       const im = new THREE.InstancedMesh(geo, material, n);
       im.instanceMatrix.array.set(this.m);
       im.instanceMatrix.needsUpdate = true;
-      im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(this.c), 3);
-      geo.setAttribute('aSw', new THREE.InstancedBufferAttribute(new Float32Array(this.s), 4));
+      im.instanceColor = new THREE.InstancedBufferAttribute(
+        new Float32Array(this.c),
+        3,
+      );
+      geo.setAttribute(
+        'aSw',
+        new THREE.InstancedBufferAttribute(new Float32Array(this.s), 4),
+      );
       if (o.tile)
-        geo.setAttribute('aTile', new THREE.InstancedBufferAttribute(new Float32Array(this.t), 2));
+        geo.setAttribute(
+          'aTile',
+          new THREE.InstancedBufferAttribute(new Float32Array(this.t), 2),
+        );
       im.name = 'plants:' + name;
       im.castShadow = o.cast ?? true;
       im.receiveShadow = true;
@@ -257,17 +289,29 @@ gl_Position = projectionMatrix * mvPosition;
   const leaf = (inst, p, d, nh, w, l, b, c, sw, tile) => {
     Ly.copy(d).normalize();
     Lz.copy(nh).addScaledVector(Ly, -nh.dot(Ly));
-    if (Lz.lengthSq() < 1e-5) Lz.set(Ly.y, -Ly.x, 0.3).addScaledVector(Ly, -Lz.dot(Ly));
+    if (Lz.lengthSq() < 1e-5)
+      Lz.set(Ly.y, -Ly.x, 0.3).addScaledVector(Ly, -Lz.dot(Ly));
     Lz.normalize();
     Lx.crossVectors(Ly, Lz);
-    inst.add(p, Lx.multiplyScalar(w), Ly.multiplyScalar(l), Lz.multiplyScalar(b), c, sw, tile);
+    inst.add(
+      p,
+      Lx.multiplyScalar(w),
+      Ly.multiplyScalar(l),
+      Lz.multiplyScalar(b),
+      c,
+      sw,
+      tile,
+    );
   };
   const mkGeo = (p, u, ix, tileUV = true) => {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
     g.setAttribute(
       'uv',
-      new THREE.Float32BufferAttribute(tileUV ? u.map((v) => (0.03 + 0.94 * v) * 0.25) : u, 2),
+      new THREE.Float32BufferAttribute(
+        tileUV ? u.map((v) => (0.03 + 0.94 * v) * 0.25) : u,
+        2,
+      ),
     );
     g.setIndex(ix);
     g.computeVertexNormals();
@@ -285,13 +329,30 @@ gl_Position = projectionMatrix * mvPosition;
     for (let i = 0; i < 3; i++) {
       const v = V[i];
       for (const s of [-1, 0, 1]) {
-        p.push(s * 0.5 * W[i], v * (1 - 0.1 * v * v), -v * v - Math.abs(s) * 0.05);
+        p.push(
+          s * 0.5 * W[i],
+          v * (1 - 0.1 * v * v),
+          -v * v - Math.abs(s) * 0.05,
+        );
         u.push(0.5 + s * 0.5, v);
       }
     }
     for (let i = 0; i < 2; i++) {
       const a = i * 3;
-      ix.push(a, a + 1, a + 4, a, a + 4, a + 3, a + 1, a + 2, a + 5, a + 1, a + 5, a + 4);
+      ix.push(
+        a,
+        a + 1,
+        a + 4,
+        a,
+        a + 4,
+        a + 3,
+        a + 1,
+        a + 2,
+        a + 5,
+        a + 1,
+        a + 5,
+        a + 4,
+      );
     }
     return mkGeo(p, u, ix, false);
   })();
@@ -301,7 +362,10 @@ gl_Position = projectionMatrix * mvPosition;
     [0, 2, 1, 1, 2, 3],
   );
   const quadGeo = mkGeo(
-    [-0.5, 0, 0.16, 0, 0, 0, 0.5, 0, 0.16, -0.5, 1, 0.16, 0, 1, 0, 0.5, 1, 0.16],
+    [
+      -0.5, 0, 0.16, 0, 0, 0, 0.5, 0, 0.16, -0.5, 1, 0.16, 0, 1, 0, 0.5, 1,
+      0.16,
+    ],
     [0, 0, 0.5, 0, 1, 0, 0, 1, 0.5, 1, 1, 1],
     [0, 1, 4, 0, 4, 3, 1, 2, 5, 1, 5, 4],
   );
@@ -359,7 +423,11 @@ gl_Position = projectionMatrix * mvPosition;
           y = h * t * (1 - 0.25 * lean * t),
           ww = w * (1 - t * 0.9) * 0.5;
         for (const s of [-1, 1]) {
-          p.push(ox + Math.cos(az) * out + sx * ww * s, y, oz + Math.sin(az) * out + sz * ww * s);
+          p.push(
+            ox + Math.cos(az) * out + sx * ww * s,
+            y,
+            oz + Math.sin(az) * out + sz * ww * s,
+          );
           n.push(Math.cos(az) * 0.45, 0.85, Math.sin(az) * 0.45);
           u.push(0.5 + s * 0.42, 0.02 + t * 0.96);
         }
@@ -430,7 +498,8 @@ gl_Position = projectionMatrix * mvPosition;
     (g) => {
       const r = kit.rng(77),
         C = TS / 2;
-      const rgb = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+      const rgb = (c, a = 1) =>
+        `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
       const tile = (i, fn) => {
         g.save();
         g.translate((i % 4) * TS, (i >> 2) * TS);
@@ -452,8 +521,22 @@ gl_Position = projectionMatrix * mvPosition;
       const lens = (w) => {
         g.beginPath();
         g.moveTo(C, TS - 5);
-        g.bezierCurveTo(C - w * TS, TS * 0.74, C - w * TS * 0.8, TS * 0.26, C, 5);
-        g.bezierCurveTo(C + w * TS * 0.8, TS * 0.26, C + w * TS, TS * 0.74, C, TS - 5);
+        g.bezierCurveTo(
+          C - w * TS,
+          TS * 0.74,
+          C - w * TS * 0.8,
+          TS * 0.26,
+          C,
+          5,
+        );
+        g.bezierCurveTo(
+          C + w * TS * 0.8,
+          TS * 0.26,
+          C + w * TS,
+          TS * 0.74,
+          C,
+          TS - 5,
+        );
         g.closePath();
       };
       const veins = (c, n, len, lw = 1.5) => {
@@ -470,7 +553,12 @@ gl_Position = projectionMatrix * mvPosition;
               l = len * TS * Math.sin(Math.PI * (0.2 + 0.7 * (1 - k / n)));
             g.beginPath();
             g.moveTo(C, y0);
-            g.quadraticCurveTo(C + s * l * 0.6, y0 - l * 0.22, C + s * l, y0 - l * 0.7);
+            g.quadraticCurveTo(
+              C + s * l * 0.6,
+              y0 - l * 0.22,
+              C + s * l,
+              y0 - l * 0.7,
+            );
             g.stroke();
           }
       };
@@ -498,7 +586,12 @@ gl_Position = projectionMatrix * mvPosition;
               g.lineWidth = 3.4 - k * 0.35;
               g.beginPath();
               g.moveTo(C, y0);
-              g.quadraticCurveTo(C + s * l * 0.62, y0 - l * 0.1, C + s * l, y0 - l * 0.6);
+              g.quadraticCurveTo(
+                C + s * l * 0.62,
+                y0 - l * 0.1,
+                C + s * l,
+                y0 - l * 0.6,
+              );
               g.stroke();
               g.strokeStyle = rgb(vein, 0.45);
               g.lineWidth = 1;
@@ -577,7 +670,9 @@ gl_Position = projectionMatrix * mvPosition;
           veins(rgb(vc, 0.85), 7, w * 0.85);
           g.restore();
           lens(w);
-          g.strokeStyle = edge ? rgb(edge) : rgb([c0[0] * 0.6, c0[1] * 0.6, c0[2] * 0.6], 0.85);
+          g.strokeStyle = edge
+            ? rgb(edge)
+            : rgb([c0[0] * 0.6, c0[1] * 0.6, c0[2] * 0.6], 0.85);
           g.lineWidth = edge ? 7 : 2.5;
           g.stroke();
         });
@@ -608,7 +703,14 @@ gl_Position = projectionMatrix * mvPosition;
           g.fillStyle = pg;
           g.beginPath();
           g.moveTo(0, 0);
-          g.bezierCurveTo(-TS * 0.3, -TS * 0.2, -TS * 0.24, -TS * 0.5, 0, -TS * 0.45);
+          g.bezierCurveTo(
+            -TS * 0.3,
+            -TS * 0.2,
+            -TS * 0.24,
+            -TS * 0.5,
+            0,
+            -TS * 0.45,
+          );
           g.bezierCurveTo(TS * 0.24, -TS * 0.5, TS * 0.3, -TS * 0.2, 0, 0);
           g.fill();
           g.restore();
@@ -642,7 +744,10 @@ gl_Position = projectionMatrix * mvPosition;
         g.fillStyle = lg;
         g.fillRect(0, 0, TS, TS);
         for (let i = 0; i < 70; i++) {
-          g.strokeStyle = rgb(r() > 0.5 ? [236, 236, 170] : [70, 96, 44], 0.28 * r());
+          g.strokeStyle = rgb(
+            r() > 0.5 ? [236, 236, 170] : [70, 96, 44],
+            0.28 * r(),
+          );
           g.lineWidth = 1 + r() * 3;
           const x = r() * TS;
           g.beginPath();
@@ -708,7 +813,15 @@ gl_Position = projectionMatrix * mvPosition;
                 : [112 + r() * 30, 150 + r() * 20, 60],
             );
             g.beginPath();
-            g.ellipse(C + s * l * 0.48, y - l * 0.14, l * 0.5, 5.6, -s * 0.3, 0, 6.3);
+            g.ellipse(
+              C + s * l * 0.48,
+              y - l * 0.14,
+              l * 0.5,
+              5.6,
+              -s * 0.3,
+              0,
+              6.3,
+            );
             g.fill();
           }
       });
@@ -949,7 +1062,9 @@ gl_Position = projectionMatrix * mvPosition;
       n = 13,
       pts = [],
       S0 = new V3(-Math.sin(o.az), 0, Math.cos(o.az)),
-      p = o.base.clone().add(new V3(Math.cos(o.az) * 0.1, 0, Math.sin(o.az) * 0.1));
+      p = o.base
+        .clone()
+        .add(new V3(Math.cos(o.az) * 0.1, 0, Math.sin(o.az) * 0.1));
     const tw = (r() - 0.5) * 0.5,
       ph = r() * 6.28,
       ds = o.L / n;
@@ -964,12 +1079,17 @@ gl_Position = projectionMatrix * mvPosition;
       if (o.flat) p.y = o.base.y;
     }
     const swf = (t) => [o.tree[0], o.tree[1], o.amp * Math.pow(t, 1.5), ph];
-    const rc0 = o.dead ? [0.36, 0.26, 0.16] : o.age > 0.85 ? [0.5, 0.45, 0.14] : [0.36, 0.44, 0.12],
+    const rc0 = o.dead
+        ? [0.36, 0.26, 0.16]
+        : o.age > 0.85
+          ? [0.5, 0.45, 0.14]
+          : [0.36, 0.44, 0.12],
       rc1 = o.dead ? [0.3, 0.21, 0.12] : [0.2, 0.36, 0.08],
       k = o.L / 4.8;
     stems.tube(
       pts,
-      (t) => (0.006 + 0.03 * Math.pow(1 - t, 0.8) + 0.024 * Math.exp(-t / 0.04)) * k,
+      (t) =>
+        (0.006 + 0.03 * Math.pow(1 - t, 0.8) + 0.024 * Math.exp(-t / 0.04)) * k,
       {
         seg: 5,
         col: (t) => kit.mix(rc0, rc1, t),
@@ -1057,7 +1177,9 @@ gl_Position = projectionMatrix * mvPosition;
       p = new V3(o.x, -0.3, o.z);
     for (let i = 0; i <= n; i++) {
       const s = i / n,
-        th = o.lean * (Math.pow(1 - s, 1.25) * 1.5 - 0.12 * s) + Math.sin(s * 5 + phase) * 0.014;
+        th =
+          o.lean * (Math.pow(1 - s, 1.25) * 1.5 - 0.12 * s) +
+          Math.sin(s * 5 + phase) * 0.014;
       pts.push(p.clone());
       p.x += Math.sin(th) * dx * ds;
       p.z += Math.sin(th) * dz * ds;
@@ -1073,7 +1195,8 @@ gl_Position = projectionMatrix * mvPosition;
       return pts[n].clone();
     };
     const radAt = (t, len) =>
-      rB * (1 - 0.22 * t) + 0.13 * Math.exp(-Math.max(0, len - 0.3) / 0.42) * (rB / 0.15);
+      rB * (1 - 0.22 * t) +
+      0.13 * Math.exp(-Math.max(0, len - 0.3) / 0.42) * (rB / 0.15);
     const tone = cv([1.08, 1.04, 0.98], r, 0.06);
     // shared vegetation system (game.vegetation, passed in as opts.vegetation): its coconut palm replaces the trunk and crown
     // built here; colliders, litter and the trunk curve used by the hammock stay
@@ -1108,12 +1231,16 @@ gl_Position = projectionMatrix * mvPosition;
         vLen: 1.1,
         sw: (q, t) => [ampTop * t * t, phase, 0, 0],
         mod: (t, a, len) => {
-          const ring = (len / 0.1 + 0.2 * Math.sin(a + phase) + 0.07 * Math.sin(a * 3)) % 1,
+          const ring =
+              (len / 0.1 + 0.2 * Math.sin(a + phase) + 0.07 * Math.sin(a * 3)) %
+              1,
             tri = ring < 0.5 ? ring * 2 : 2 - ring * 2;
           return (
             1 +
             0.045 * tri +
-            0.09 * Math.sin(a * 7 + phase) * Math.exp(-Math.max(0, len - 0.3) / 0.14)
+            0.09 *
+              Math.sin(a * 7 + phase) *
+              Math.exp(-Math.max(0, len - 0.3) / 0.14)
           );
         },
         col: (t, a, len, md) => {
@@ -1122,7 +1249,11 @@ gl_Position = projectionMatrix * mvPosition;
             (0.9 + 0.14 * Math.sin(len * 1.7 + a * 2 + phase)) *
             (len < 1.0 ? 0.72 + 0.28 * len : 1) *
             (1 - 0.25 * Math.pow(t, 6));
-          return [tone[0] * k, tone[1] * k, tone[2] * k * (1 + 0.08 * Math.sin(len * 0.9 + a))];
+          return [
+            tone[0] * k,
+            tone[1] * k,
+            tone[2] * k * (1 + 0.08 * Math.sin(len * 0.9 + a)),
+          ];
         },
       });
       const top = pts[n],
@@ -1138,7 +1269,9 @@ gl_Position = projectionMatrix * mvPosition;
           vLen: 0.5,
           sw: () => [ampTop, phase, 0, 0],
           mod: (t, a, len) =>
-            (1 + 0.1 * Math.sin(a * 5 + len * 22) + 0.06 * Math.sin(a * 11 - len * 31)) *
+            (1 +
+              0.1 * Math.sin(a * 5 + len * 22) +
+              0.06 * Math.sin(a * 11 - len * 31)) *
             (0.86 + 0.14 * Math.sin(Math.PI * Math.min(1, t * 1.2))),
           col: (t, a, len) => {
             const k = 0.6 + 0.3 * Math.sin(a * 5 + len * 22);
@@ -1169,11 +1302,17 @@ gl_Position = projectionMatrix * mvPosition;
           const az = r() * 6.28,
             nn = 3 + ((r() * 4) | 0),
             ripe = r(),
-            root = top.clone().addScaledVector(tdir, -0.16).addScaledVector(radial(az), rT);
+            root = top
+              .clone()
+              .addScaledVector(tdir, -0.16)
+              .addScaledVector(radial(az), rT);
           for (let j = 0; j < nn; j++) {
             const q = top
               .clone()
-              .addScaledVector(radial(az + (j - nn / 2) * 0.34), rT + 0.16 + r() * 0.14);
+              .addScaledVector(
+                radial(az + (j - nn / 2) * 0.34),
+                rT + 0.16 + r() * 0.14,
+              );
             q.y -= 0.34 + r() * 0.24;
             const c3 =
               ripe < 0.45
@@ -1183,7 +1322,17 @@ gl_Position = projectionMatrix * mvPosition;
                   : cv([0.2, 0.13, 0.07], r, 0.15);
             stems.geo(
               sphere,
-              M(q.x, q.y, q.z, (r() - 0.5) * 0.8, r() * 6.28, (r() - 0.5) * 0.8, 0.1, 0.13, 0.1),
+              M(
+                q.x,
+                q.y,
+                q.z,
+                (r() - 0.5) * 0.8,
+                r() * 6.28,
+                (r() - 0.5) * 0.8,
+                0.1,
+                0.13,
+                0.1,
+              ),
               (y) => kit.mul(c3, 0.8 + 0.25 * y),
               [ampTop, phase, 0.01, j],
             );
@@ -1197,7 +1346,11 @@ gl_Position = projectionMatrix * mvPosition;
                 q.clone().add(new V3(0, 0.12, 0)),
               ],
               () => 0.011,
-              { seg: 4, col: () => [0.34, 0.3, 0.1], sw: () => [ampTop, phase, 0.004, j] },
+              {
+                seg: 4,
+                col: () => [0.34, 0.3, 0.1],
+                sw: () => [ampTop, phase, 0.004, j],
+              },
             );
           }
         }
@@ -1224,12 +1377,14 @@ gl_Position = projectionMatrix * mvPosition;
           az = i * 2.39996 + phase + (r() - 0.5) * 0.4;
         const el = dead
           ? -0.75 - r() * 0.45
-          : (o.young ? 1.42 - 1.25 * a : 1.36 - 1.78 * Math.pow(a, 0.85)) + (r() - 0.5) * 0.2;
+          : (o.young ? 1.42 - 1.25 * a : 1.36 - 1.78 * Math.pow(a, 0.85)) +
+            (r() - 0.5) * 0.2;
         const L =
           o.L *
           (dead
             ? 0.6 + r() * 0.25
-            : (0.6 + 0.4 * Math.sin((Math.min(1, a * 1.7 + 0.12) * Math.PI) / 2)) *
+            : (0.6 +
+                0.4 * Math.sin((Math.min(1, a * 1.7 + 0.12) * Math.PI) / 2)) *
               (0.92 + r() * 0.13));
         frond({
           r,
@@ -1283,7 +1438,9 @@ gl_Position = projectionMatrix * mvPosition;
         z = o.z + Math.sin(a) * d;
       if (blocked(x, z)) continue;
       const whole = r() < 0.45,
-        c3 = whole ? cv([0.21, 0.14, 0.08], r, 0.2) : cv([0.3, 0.22, 0.13], r, 0.2);
+        c3 = whole
+          ? cv([0.21, 0.14, 0.08], r, 0.2)
+          : cv([0.3, 0.22, 0.13], r, 0.2);
       stems.geo(
         sphere,
         M(
@@ -1306,8 +1463,9 @@ gl_Position = projectionMatrix * mvPosition;
   const az2 = (x, z) => Math.atan2(z, x);
   palm({
     id: 'bayA',
-    x: -3.0,
-    z: -10.5,
+    // Nov 20 (lead review: its crown poked up right behind the roof ridge from the yard): out past the west gable
+    x: -17.5,
+    z: -12.0,
     H: 11.2,
     az: az2(0.35, -1),
     lean: 0.2,
@@ -1360,10 +1518,11 @@ gl_Position = projectionMatrix * mvPosition;
     L: 4.8,
     seed: 15,
   });
+  // front-door view (Nov 19): out of the open grass right of the pickup (it stood in the view's right foreground)
   palm({
     id: 'west',
-    x: -17.0,
-    z: -2.0,
+    x: -22.72,
+    z: -6.27,
     H: 10.4,
     az: az2(0.9, 0.38),
     lean: 0.4,
@@ -1373,8 +1532,9 @@ gl_Position = projectionMatrix * mvPosition;
   });
   palm({
     id: 'young',
-    x: 6.5,
-    z: 21.0,
+    // Nov 20: off the canal wall's edge (its fronds hung through the fence)
+    x: 5.04,
+    z: 20.43,
     H: 2.7,
     az: az2(-0.3, 0.9),
     lean: 0.1,
@@ -1482,7 +1642,12 @@ gl_Position = projectionMatrix * mvPosition;
     const k = o.fork(depth);
     for (let j = 0; j < k; j++) {
       const ax = rv(o.r).cross(d).normalize(),
-        cd = d.clone().applyAxisAngle(ax, o.spread * (0.6 + o.r() * 0.8) * (j === 0 ? 0.45 : 1));
+        cd = d
+          .clone()
+          .applyAxisAngle(
+            ax,
+            o.spread * (0.6 + o.r() * 0.8) * (j === 0 ? 0.45 : 1),
+          );
       grow(
         acc,
         p,
@@ -1503,7 +1668,12 @@ gl_Position = projectionMatrix * mvPosition;
       sites = [],
       H = o.H,
       ctr = new V3(x, H * 0.45, z);
-    const sw = (p) => [o.amp * Math.pow(Math.max(0, p.y) / H, 1.5), phase, 0, 0];
+    const sw = (p) => [
+      o.amp * Math.pow(Math.max(0, p.y) / H, 1.5),
+      phase,
+      0,
+      0,
+    ];
     const tone = cv([1.7, 1.55, 1.5], r, 0.05);
     const G = {
       r,
@@ -1513,13 +1683,16 @@ gl_Position = projectionMatrix * mvPosition;
       depth: 3,
       lenK: 0.72,
       spread: 0.75,
-      fork: (d) => (d === 0 ? 2 + (r() < 0.6 ? 1 : 0) : 2 + (r() < 0.35 ? 1 : 0)),
+      fork: (d) =>
+        d === 0 ? 2 + (r() < 0.6 ? 1 : 0) : 2 + (r() < 0.35 ? 1 : 0),
       sites,
       sw,
       bound: o.bound,
       minY: 0.3,
       col: (t, a, len) => {
-        const k = 0.8 + 0.3 * Math.sin(len * 5 + a * 2 + phase) * Math.sin(len * 2.3 + a);
+        const k =
+          0.8 +
+          0.3 * Math.sin(len * 5 + a * 2 + phase) * Math.sin(len * 2.3 + a);
         return [tone[0] * k, tone[1] * k, tone[2] * k * 0.96];
       },
     };
@@ -1529,7 +1702,11 @@ gl_Position = projectionMatrix * mvPosition;
       grow(
         limbs,
         new V3(x + Math.cos(az) * 0.14, -0.15, z + Math.sin(az) * 0.14),
-        new V3(Math.sin(inc) * Math.cos(az), Math.cos(inc), Math.sin(inc) * Math.sin(az)),
+        new V3(
+          Math.sin(inc) * Math.cos(az),
+          Math.cos(inc),
+          Math.sin(inc) * Math.sin(az),
+        ),
         o.len * (0.85 + r() * 0.3),
         o.rad * (0.8 + r() * 0.35),
         0,
@@ -1550,7 +1727,10 @@ gl_Position = projectionMatrix * mvPosition;
         out.subVectors(q, ctr).normalize();
         d.copy(out).multiplyScalar(0.6).add(rv(r, 0.8));
         d.y -= 0.1;
-        nh.copy(UP).multiplyScalar(0.9).addScaledVector(out, 0.55).add(rv(r, 0.55));
+        nh.copy(UP)
+          .multiplyScalar(0.9)
+          .addScaledVector(out, 0.55)
+          .add(rv(r, 0.55));
         const size = 0.17 + r() * 0.11,
           t = r(),
           tile = t < 0.76 ? 0 : t < 0.91 ? 1 : t < 0.97 ? 2 : 3,
@@ -1575,7 +1755,11 @@ gl_Position = projectionMatrix * mvPosition;
           ripe = r() < 0.4,
           sg = [sw(g0)[0], phase, 0.01, r() * 6];
         stems.tube(
-          [g0, g0.clone().add(new V3(0.02, -0.12, 0)), g0.clone().add(new V3(0.03, -0.26, 0.01))],
+          [
+            g0,
+            g0.clone().add(new V3(0.02, -0.12, 0)),
+            g0.clone().add(new V3(0.03, -0.26, 0.01)),
+          ],
           () => 0.003,
           { seg: 3, col: () => [0.3, 0.36, 0.14], sw: () => sg },
         );
@@ -1584,7 +1768,9 @@ gl_Position = projectionMatrix * mvPosition;
             a = j * 2.4,
             rad = 0.011 + r() * 0.004,
             c3 =
-              ripe && r() < 0.6 ? cv([0.22, 0.05, 0.16], r, 0.2) : cv([0.34, 0.46, 0.12], r, 0.15);
+              ripe && r() < 0.6
+                ? cv([0.22, 0.05, 0.16], r, 0.2)
+                : cv([0.34, 0.46, 0.12], r, 0.15);
           stems.geo(
             ico,
             M(
@@ -1608,7 +1794,8 @@ gl_Position = projectionMatrix * mvPosition;
         dd = Math.sqrt(r()) * o.H * 0.75,
         fx = x + Math.cos(a) * dd,
         fz = z + Math.sin(a) * dd;
-      if (fx > 11.2 || fz < -13.9 || (fx < 6.85 && fz < 5.6 && fx > -9)) continue;
+      if (fx > 11.2 || fz < -13.9 || (fx < 6.85 && fz < 5.6 && fx > -9))
+        continue;
       const size = 0.14 + r() * 0.1,
         b = 0.7 + r() * 0.5;
       leaf(
@@ -1718,17 +1905,24 @@ gl_Position = projectionMatrix * mvPosition;
         vLen: 0.3,
         sw,
         col: (t, an, len) =>
-          kit.mul(bark, (0.75 + 0.25 * Math.sin(len * 9 + an)) * (t > 0.6 ? 0.8 : 1)),
+          kit.mul(
+            bark,
+            (0.75 + 0.25 * Math.sin(len * 9 + an)) * (t > 0.6 ? 0.8 : 1),
+          ),
       });
       for (let i = 1; i < nUp; i++)
         for (let k = 0; k < 2; k++) {
           const b = pts[i].clone().lerp(pts[i + 1], r()),
             e = b.clone().add(rv(r, 0.02).setY((r() - 0.3) * 0.02));
-          limbs.tube([b, e.clone().lerp(b, 0.5), e], (t) => 0.004 * (1 - t) + 0.0006, {
-            seg: 3,
-            col: () => [1.2, 1.0, 0.8],
-            sw,
-          });
+          limbs.tube(
+            [b, e.clone().lerp(b, 0.5), e],
+            (t) => 0.004 * (1 - t) + 0.0006,
+            {
+              seg: 3,
+              col: () => [1.2, 1.0, 0.8],
+              sw,
+            },
+          );
         } // thorns
       for (let i = 1; i < pts.length; i++) {
         const b = pts[i];
@@ -1770,7 +1964,9 @@ gl_Position = projectionMatrix * mvPosition;
               .add(rv(r, 0.11));
             o.bound(q);
             ax.copy(d).add(rv(r, 0.7)).normalize();
-            e1.set(ax.y, -ax.x, 0.2).addScaledVector(ax, -e1.dot(ax)).normalize();
+            e1.set(ax.y, -ax.x, 0.2)
+              .addScaledVector(ax, -e1.dot(ax))
+              .normalize();
             e2.crossVectors(ax, e1);
             const size = 0.046 + r() * 0.026,
               a0 = r() * 6.28,
@@ -1780,7 +1976,11 @@ gl_Position = projectionMatrix * mvPosition;
               const an = a0 + j * 2.094,
                 cs = Math.cos(an),
                 sn = Math.sin(an);
-              nh.set(e1.x * cs + e2.x * sn, e1.y * cs + e2.y * sn, e1.z * cs + e2.z * sn);
+              nh.set(
+                e1.x * cs + e2.x * sn,
+                e1.y * cs + e2.y * sn,
+                e1.z * cs + e2.z * sn,
+              );
               Ly.copy(ax).multiplyScalar(0.5).addScaledVector(nh, 0.86);
               const dd = new V3().copy(Ly);
               nh.multiplyScalar(-1).addScaledVector(ax, 0.6);
@@ -1819,7 +2019,9 @@ gl_Position = projectionMatrix * mvPosition;
   const orange = (r) => {
     const k = 0.8 + r() * 0.4,
       h = r();
-    return h < 0.8 ? [0.92 * k, (0.2 + h * 0.14) * k, 0.02] : [0.9 * k, 0.16 * k, 0.2 * k];
+    return h < 0.8
+      ? [0.92 * k, (0.2 + h * 0.14) * k, 0.02]
+      : [0.9 * k, 0.16 * k, 0.2 * k];
   };
   // the big one on the west stair landing: up the two west posts and the north-west corner, spilling over the rail and out to the yard
   bougainvillea({
@@ -1849,7 +2051,13 @@ gl_Position = projectionMatrix * mvPosition;
     },
     bound: (p) => {
       const lim =
-        p.z > 4.25 + SZ ? -11.95 : p.z > 2.95 + SZ ? (p.y > 2.45 ? -11.25 : -11.9) : -10.9;
+        p.z > 4.25 + SZ
+          ? -11.95
+          : p.z > 2.95 + SZ
+            ? p.y > 2.45
+              ? -11.25
+              : -11.9
+            : -10.9;
       if (p.x > lim) p.x = lim - (p.x - lim) * 0.15;
       if (p.x < -13.9) p.x = -13.9;
       if (p.y > 3.3) p.y = 3.3;
@@ -1865,7 +2073,9 @@ gl_Position = projectionMatrix * mvPosition;
           d = Math.sqrt(r2()) * 1.9,
           x = -12.6 + Math.cos(a) * d * 0.9,
           z = 3.7 + SZ + Math.sin(a) * d * 1.3;
-        return x > -11.95 && z > 2.9 + SZ ? null : new V3(x, 0.012 + r2() * 0.008, z);
+        return x > -11.95 && z > 2.9 + SZ
+          ? null
+          : new V3(x, 0.012 + r2() * 0.008, z);
       },
       magenta,
     );
@@ -1887,7 +2097,12 @@ gl_Position = projectionMatrix * mvPosition;
           ),
         magenta,
       ); // on the treads
-    petals(30, r, (r2) => new V3(-11.9 + r2() * 1.4, 0.07, 6.3 + SZ + r2() * 0.8), magenta);
+    petals(
+      30,
+      r,
+      (r2) => new V3(-11.9 + r2() * 1.4, 0.07, 6.3 + SZ + r2() * 0.8),
+      magenta,
+    );
   }
   // the orange one on the lattice at the south-east corner of the wing
   bougainvillea({
@@ -1938,7 +2153,9 @@ gl_Position = projectionMatrix * mvPosition;
         d = Math.sqrt(r2()) * 1.5,
         x = 6.9 + Math.cos(a) * d,
         z = 4.9 + Math.sin(a) * d;
-      return (x < 6.65 && z < 4.45) || x > 11.2 ? null : new V3(x, 0.012 + r2() * 0.008, z);
+      return (x < 6.65 && z < 4.45) || x > 11.2
+        ? null
+        : new V3(x, 0.012 + r2() * 0.008, z);
     },
     orange,
   );
@@ -2153,11 +2370,21 @@ gl_Position = projectionMatrix * mvPosition;
         l = o.l * (0.7 + r() * 0.45),
         q = top.clone();
       q.y -= a * (o.drop ?? 0.1) * (o.stalk ?? 0.2);
-      const d = new V3(Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el)),
+      const d = new V3(
+          Math.cos(az) * Math.cos(el),
+          Math.sin(el),
+          Math.sin(az) * Math.cos(el),
+        ),
         nh = o.upright ? new V3(Math.cos(az), 0.05, Math.sin(az)) : UP;
       leaf(
         strips,
-        q.add(new V3(Math.cos(az) * (o.rad ?? 0.01), 0, Math.sin(az) * (o.rad ?? 0.01))),
+        q.add(
+          new V3(
+            Math.cos(az) * (o.rad ?? 0.01),
+            0,
+            Math.sin(az) * (o.rad ?? 0.01),
+          ),
+        ),
         d,
         nh,
         l * o.w,
@@ -2185,7 +2412,9 @@ gl_Position = projectionMatrix * mvPosition;
         drop: 0.5,
         tile: 8,
         color: (r2, a) =>
-          a < 0.4 ? cv([1.25, 1.0, 1.1], r2, 0.15) : cv([0.8, 0.85, 0.8], r2, 0.2),
+          a < 0.4
+            ? cv([1.25, 1.0, 1.1], r2, 0.15)
+            : cv([0.8, 0.85, 0.8], r2, 0.2),
         amp: 0.02,
       },
       r,
@@ -2238,7 +2467,11 @@ gl_Position = projectionMatrix * mvPosition;
         el = 1.35 - 1.1 * a,
         l = (0.2 + 0.2 * Math.sin(Math.PI * (0.25 + a * 0.7))) * s,
         pts = [],
-        p = new V3(x + Math.cos(az) * 0.02 * s, y - 0.01, z + Math.sin(az) * 0.02 * s);
+        p = new V3(
+          x + Math.cos(az) * 0.02 * s,
+          y - 0.01,
+          z + Math.sin(az) * 0.02 * s,
+        );
       for (let k = 0; k <= 4; k++) {
         pts.push(p.clone());
         const e = el + 0.5 * (k / 4) * (1 - a * 0.4);
@@ -2251,7 +2484,11 @@ gl_Position = projectionMatrix * mvPosition;
         seg: 6,
         n0: new V3(-Math.sin(az), 0, Math.cos(az)),
         mod: (t, an) => 0.32 + 0.68 * Math.abs(Math.cos(an)),
-        col: (t, an) => kit.mul(c3, 0.8 + 0.3 * t + (Math.sin(an * 9 + t * 40) > 0.86 ? 0.5 : 0)),
+        col: (t, an) =>
+          kit.mul(
+            c3,
+            0.8 + 0.3 * t + (Math.sin(an * 9 + t * 40) > 0.86 ? 0.5 : 0),
+          ),
         sw: NOSW,
       });
     }
@@ -2260,14 +2497,20 @@ gl_Position = projectionMatrix * mvPosition;
     for (let i = 0; i < 7; i++) {
       const az = r() * 6.28,
         h = (0.12 + r() * 0.16) * s,
-        tip = new V3(x + Math.cos(az) * h * 0.5, y + h, z + Math.sin(az) * h * 0.5);
+        tip = new V3(
+          x + Math.cos(az) * h * 0.5,
+          y + h,
+          z + Math.sin(az) * h * 0.5,
+        );
       stems.tube([new V3(x, y, z), tip], () => 0.003, {
         seg: 3,
         col: () => [0.3, 0.38, 0.16],
         sw: NOSW,
       });
       for (let k = 0; k < 9; k++) {
-        const q = new V3(x, y, z).lerp(tip, 0.3 + 0.7 * r()).add(rv(r, 0.035 * s)),
+        const q = new V3(x, y, z)
+            .lerp(tip, 0.3 + 0.7 * r())
+            .add(rv(r, 0.035 * s)),
           l = (0.035 + r() * 0.03) * s;
         leaf(
           kites,
@@ -2288,7 +2531,11 @@ gl_Position = projectionMatrix * mvPosition;
     for (let i = 0; i < 6; i++) {
       const az = r() * 6.28,
         h = 0.12 + r() * 0.22,
-        tip = new V3(x + Math.cos(az) * h * 0.6, y + h * 0.8, z + Math.sin(az) * h * 0.6);
+        tip = new V3(
+          x + Math.cos(az) * h * 0.6,
+          y + h * 0.8,
+          z + Math.sin(az) * h * 0.6,
+        );
       stems.tube(
         [new V3(x, y, z), new V3(x, y, z).lerp(tip, 0.5).add(rv(r, 0.02)), tip],
         (t) => 0.003 * (1 - t) + 0.001,
@@ -2312,20 +2559,28 @@ gl_Position = projectionMatrix * mvPosition;
   const limeTree = (x, y, z, r = R) => {
     const sites = [],
       sw = (p) => [0.02 * Math.max(0, p.y - y), x, 0, 0];
-    grow(limbs, new V3(x, y - 0.03, z), new V3(0.05, 1, 0.03).normalize(), 0.5, 0.016, 0, {
-      r,
-      step: 0.12,
-      wander: 0.25,
-      up: [0.1, 0.12, 0.1],
-      depth: 2,
-      lenK: 0.65,
-      spread: 0.8,
-      fork: () => 3,
-      sites,
-      sw,
-      minY: y,
-      col: () => cv([1.2, 1.15, 0.95], r, 0.1),
-    });
+    grow(
+      limbs,
+      new V3(x, y - 0.03, z),
+      new V3(0.05, 1, 0.03).normalize(),
+      0.5,
+      0.016,
+      0,
+      {
+        r,
+        step: 0.12,
+        wander: 0.25,
+        up: [0.1, 0.12, 0.1],
+        depth: 2,
+        lenK: 0.65,
+        spread: 0.8,
+        fork: () => 3,
+        sites,
+        sw,
+        minY: y,
+        col: () => cv([1.2, 1.15, 0.95], r, 0.1),
+      },
+    );
     for (const s of sites)
       for (let i = 0; i < 6; i++) {
         const q = s.p.clone().add(rv(r, 0.09)),
@@ -2359,7 +2614,9 @@ gl_Position = projectionMatrix * mvPosition;
           0.024,
           0.022,
         ),
-        r() < 0.7 ? cv([0.26, 0.42, 0.06], r, 0.1) : cv([0.6, 0.56, 0.08], r, 0.1),
+        r() < 0.7
+          ? cv([0.26, 0.42, 0.06], r, 0.1)
+          : cv([0.6, 0.56, 0.08], r, 0.1),
         [sw(s)[0], x, 0.006, i],
       );
     }
@@ -2376,7 +2633,11 @@ gl_Position = projectionMatrix * mvPosition;
         el = dead ? 0.1 + r() * 0.2 : 0.35 + r() * 1.0,
         pl = (0.45 + r() * 0.6) * s,
         b = new V3(x + Math.cos(az) * 0.12, 0, z + Math.sin(az) * 0.12);
-      const d = new V3(Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el)),
+      const d = new V3(
+          Math.cos(az) * Math.cos(el),
+          Math.sin(el),
+          Math.sin(az) * Math.cos(el),
+        ),
         tip = b.clone().addScaledVector(d, pl),
         sw = [0, 0, 0.03 * pl, az + x];
       stems.tube(
@@ -2391,7 +2652,8 @@ gl_Position = projectionMatrix * mvPosition;
         (t) => 0.011 - 0.004 * t,
         {
           seg: 4,
-          col: () => (dead ? [0.36, 0.27, 0.15] : cv([0.3, 0.42, 0.16], r, 0.1)),
+          col: () =>
+            dead ? [0.36, 0.27, 0.15] : cv([0.3, 0.42, 0.16], r, 0.1),
           sw: (q, t) => [0, 0, sw[2] * t, sw[3]],
         },
       );
@@ -2463,7 +2725,11 @@ gl_Position = projectionMatrix * mvPosition;
       grow(
         limbs,
         new V3(x + Math.cos(az) * 0.08, -0.1, z + Math.sin(az) * 0.08),
-        new V3(Math.sin(inc) * Math.cos(az), Math.cos(inc), Math.sin(inc) * Math.sin(az)),
+        new V3(
+          Math.sin(inc) * Math.cos(az),
+          Math.cos(inc),
+          Math.sin(inc) * Math.sin(az),
+        ),
         H * 0.36,
         0.05,
         0,
@@ -2661,7 +2927,11 @@ gl_Position = projectionMatrix * mvPosition;
           h * 0.55,
           b.z + Math.sin(az) * lean * h * 0.3,
         ),
-        t = new V3(b.x + Math.cos(az) * lean * h, h, b.z + Math.sin(az) * lean * h);
+        t = new V3(
+          b.x + Math.cos(az) * lean * h,
+          h,
+          b.z + Math.sin(az) * lean * h,
+        );
       stems.tube([b, m, t], () => 0.005, {
         seg: 3,
         col: () => cv([0.62, 0.52, 0.28], r, 0.1),
@@ -2743,10 +3013,19 @@ gl_Position = projectionMatrix * mvPosition;
         if (onSlab(tx, tz)) continue;
         tuft(tx, 0, tz, h, w, gc, 0.02, r);
       } // never through the slabs
-      if (pw && !onSlab(x + Math.cos(a0 + 2.5) * 0.42, z + Math.sin(a0 + 2.5) * 0.42)) {
+      if (
+        pw &&
+        !onSlab(x + Math.cos(a0 + 2.5) * 0.42, z + Math.sin(a0 + 2.5) * 0.42)
+      ) {
         const a = a0 + 2.5,
           d = 0.42;
-        periwinkle(x + Math.cos(a) * d, z + Math.sin(a) * d, 1 + r() * 0.3, 0, r);
+        periwinkle(
+          x + Math.cos(a) * d,
+          z + Math.sin(a) * d,
+          1 + r() * 0.3,
+          0,
+          r,
+        );
         if (r() < 0.5)
           periwinkle(
             x + Math.cos(a + 1.2) * (d + 0.1),
@@ -2755,7 +3034,10 @@ gl_Position = projectionMatrix * mvPosition;
             0,
             r,
           );
-      } else if (!pw && !onSlab(x + Math.cos(a0) * 0.42, z + Math.sin(a0) * 0.42))
+      } else if (
+        !pw &&
+        !onSlab(x + Math.cos(a0) * 0.42, z + Math.sin(a0) * 0.42)
+      )
         rosette(
           x + Math.cos(a0) * 0.42,
           0,
@@ -2783,12 +3065,14 @@ gl_Position = projectionMatrix * mvPosition;
         z = -14 + r() * 40.8;
       if (blocked(x, z, 0.25)) continue;
       const clump =
-          Math.sin(x * 0.47 + 1.3) * Math.sin(z * 0.39 + 0.7) + 0.6 * Math.sin(x * 1.3 + z * 0.9),
+          Math.sin(x * 0.47 + 1.3) * Math.sin(z * 0.39 + 0.7) +
+          0.6 * Math.sin(x * 1.3 + z * 0.9),
         edge = Math.min(x + 24, 11.4 - x, z + 14.2, 27 - z);
       const nearHouse = x > -10.2 && x < 8.2 && z > -8.6 && z < 6.6,
         path = Math.abs(x + 9) < 2.2 && z > 6 && z < 12;
       if (edge > 3.5 && !nearHouse) continue;
-      if (z > 5.2 && Math.abs(x + 2) < 7.5 + Math.max(0, z - 14) * 0.5) continue;
+      if (z > 5.2 && Math.abs(x + 2) < 7.5 + Math.max(0, z - 14) * 0.5)
+        continue;
       if (
         r() >
         0.1 +
@@ -2899,8 +3183,18 @@ gl_Position = projectionMatrix * mvPosition;
         0.012 + R() * 0.015,
         0.008,
         0.01 + R() * 0.012,
-        M(x + Math.cos(an) * d, y + h - dip + 0.014, z + Math.sin(an) * d, 0, R() * 3, 0),
-        { color: kit.vary(R() < 0.5 ? 0x7a6a55 : 0x2a1f16, R, 0.2), bevel: 0.002 },
+        M(
+          x + Math.cos(an) * d,
+          y + h - dip + 0.014,
+          z + Math.sin(an) * d,
+          0,
+          R() * 3,
+          0,
+        ),
+        {
+          color: kit.vary(R() < 0.5 ? 0x7a6a55 : 0x2a1f16, R, 0.2),
+          bevel: 0.002,
+        },
       );
     }
     if (kind === 'bucket')
@@ -2994,7 +3288,15 @@ gl_Position = projectionMatrix * mvPosition;
         coir = [0.2, 0.13, 0.07];
       D.geo(
         mat.matte(),
-        new THREE.SphereGeometry(0.17, 14, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
+        new THREE.SphereGeometry(
+          0.17,
+          14,
+          6,
+          0,
+          Math.PI * 2,
+          Math.PI / 2,
+          Math.PI / 2,
+        ),
         M(x, by, z),
         { color: coir, uvMul: [8, 3] },
       );
@@ -3025,7 +3327,10 @@ gl_Position = projectionMatrix * mvPosition;
         0.003,
         { seg: 5, color: 0x6b6258 },
       );
-      D.cyl(SOIL, 0.16, 0.16, 0.01, M(x, by - 0.005, z), { seg: 12, color: 0x2e2218 });
+      D.cyl(SOIL, 0.16, 0.16, 0.01, M(x, by - 0.005, z), {
+        seg: 12,
+        color: 0x2e2218,
+      });
       rosette(
         x,
         by,
@@ -3039,7 +3344,9 @@ gl_Position = projectionMatrix * mvPosition;
           rad: 0.05,
           tile: 11,
           color: (r2) =>
-            r2() < 0.6 ? cv([1.0, 0.72, 0.5], r2, 0.2) : cv([0.85, 1.0, 0.6], r2, 0.15),
+            r2() < 0.6
+              ? cv([1.0, 0.72, 0.5], r2, 0.2)
+              : cv([0.85, 1.0, 0.6], r2, 0.15),
           amp: 0.012,
         },
         r,
@@ -3054,11 +3361,18 @@ gl_Position = projectionMatrix * mvPosition;
         r = kit.rng(83 + px * 10),
         ox = px + nx * 0.014,
         oz = pz + nz * 0.014;
-      D.box(mat.wood(), nz ? 0.11 : 0.026, 0.2, nz ? 0.026 : 0.11, M(ox, y, oz), {
-        color: 0x5b4632,
-        bevel: 0.006,
-        wear: 0.9,
-      });
+      D.box(
+        mat.wood(),
+        nz ? 0.11 : 0.026,
+        0.2,
+        nz ? 0.026 : 0.11,
+        M(ox, y, oz),
+        {
+          color: 0x5b4632,
+          bevel: 0.006,
+          wear: 0.9,
+        },
+      );
       D.tube(
         mat.steel(),
         [
@@ -3078,14 +3392,27 @@ gl_Position = projectionMatrix * mvPosition;
             nz * 0.7 - nx * Math.sin(a),
           ),
           l = 0.13 + r() * 0.06;
-        leaf(strips, c, d, UP, l * 0.26, l, l * 0.45, cv([0.42, 0.72, 0.36], r, 0.12), ZERO, 9);
+        leaf(
+          strips,
+          c,
+          d,
+          UP,
+          l * 0.26,
+          l,
+          l * 0.45,
+          cv([0.42, 0.72, 0.36], r, 0.12),
+          ZERO,
+          9,
+        );
       }
       for (let i = 0; i < 4; i++) {
         const a = r() * 6.28;
         stems.tube(
           [
             c.clone(),
-            c.clone().add(new V3(Math.cos(a) * 0.03, -0.07, Math.sin(a) * 0.03)),
+            c
+              .clone()
+              .add(new V3(Math.cos(a) * 0.03, -0.07, Math.sin(a) * 0.03)),
             c
               .clone()
               .add(
@@ -3148,10 +3475,16 @@ gl_Position = projectionMatrix * mvPosition;
           const nLeaves = 3 + Math.floor(ri() * 4);
           for (let k = 0; k < nLeaves; k++) {
             const q = pts[i - 1].clone().lerp(pts[i], ri());
-            const side = new V3(-nrm.z, 0, nrm.x).multiplyScalar((ri() - 0.5) * 0.24);
+            const side = new V3(-nrm.z, 0, nrm.x).multiplyScalar(
+              (ri() - 0.5) * 0.24,
+            );
             q.add(side).addScaledVector(nrm, 0.02 + ri() * 0.06);
             const s = 0.05 + ri() * 0.05;
-            const d = new V3((ri() - 0.5) * 1.2, -0.4 - ri() * 0.6, 0).addScaledVector(nrm, 0.3);
+            const d = new V3(
+              (ri() - 0.5) * 1.2,
+              -0.4 - ri() * 0.6,
+              0,
+            ).addScaledVector(nrm, 0.3);
             const g = 0.7 + ri() * 0.45;
             leaf(
               quads,

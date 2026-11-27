@@ -5,14 +5,21 @@ import { fileURLToPath } from 'node:url';
 import { buildNavGraph } from '../graph.js';
 import { harvestControls } from '../controls.js';
 
-export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+export const ROOT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../../..',
+);
 
 let cached = null;
 export async function loadWorld() {
   if (cached) return cached;
   const realFetch = globalThis.fetch;
   globalThis.fetch = async (url) => {
-    const f = path.join(ROOT, 'public', String(url).replace(/^https?:\/\/[^/]+/, ''));
+    const f = path.join(
+      ROOT,
+      'public',
+      String(url).replace(/^https?:\/\/[^/]+/, ''),
+    );
     if (!fs.existsSync(f))
       return {
         ok: false,
@@ -27,7 +34,8 @@ export async function loadWorld() {
       ok: true,
       status: 200,
       json: async () => JSON.parse(buf.toString('utf8')),
-      arrayBuffer: async () => buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength),
+      arrayBuffer: async () =>
+        buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength),
     };
   };
   const { loadMiamiData } = await import('../../world/miami/data.js');

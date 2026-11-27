@@ -16,7 +16,8 @@ import * as THREE from 'three';
 import { inMapBuilding } from '../ground/occupancy.js';
 
 export const order = 61;
-const OFF = typeof location !== 'undefined' && /[?&]veggfix=0\b/.test(location.search);
+const OFF =
+  typeof location !== 'undefined' && /[?&]veggfix=0\b/.test(location.search);
 const R_FIX = 170,
   BUDGET_MS = 0.7;
 const WET_OK = /reed|rush|sawgrass|lily|cattail|spatter|pickerel|cypress/; // marsh plants grow in shallow water on purpose (glades)
@@ -49,7 +50,16 @@ export async function initV2(game) {
     ray.origin = { x, y: y0, z };
     let h = null;
     try {
-      h = W.castRay(ray, len, true, filt, undefined, undefined, undefined, notTrunk);
+      h = W.castRay(
+        ray,
+        len,
+        true,
+        filt,
+        undefined,
+        undefined,
+        undefined,
+        notTrunk,
+      );
     } catch (e) {
       return NaN;
     }
@@ -93,8 +103,13 @@ export async function initV2(game) {
     } catch (er) {
       return null;
     }
-    if (!e?.edge || !e.point || SOFT.test(String(e.edge.kind || ''))) return null;
-    return { gap: e.dist - (e.edge.width || 6) / 2, px: e.point.x, pz: e.point.z };
+    if (!e?.edge || !e.point || SOFT.test(String(e.edge.kind || '')))
+      return null;
+    return {
+      gap: e.dist - (e.edge.width || 6) / 2,
+      px: e.point.x,
+      pz: e.point.z,
+    };
   };
   const surf = (x, z) => {
     try {
@@ -113,7 +128,8 @@ export async function initV2(game) {
   const nearShore = (x, z) => {
     for (let a = 0; a < 8; a++)
       for (const d of [3, 6, 8])
-        if (!isW(x + Math.cos(a * 0.785) * d, z + Math.sin(a * 0.785) * d)) return true;
+        if (!isW(x + Math.cos(a * 0.785) * d, z + Math.sin(a * 0.785) * d))
+          return true;
     return false;
   };
 
@@ -123,13 +139,23 @@ export async function initV2(game) {
     const W = game.world;
     if (!W || !R) return Infinity;
     hray ||= new R.Ray({ x: 0, y: 0, z: 0 }, { x: 1, y: 0, z: 0 });
-    filt ||= R.QueryFilterFlags.EXCLUDE_DYNAMIC | R.QueryFilterFlags.EXCLUDE_KINEMATIC;
+    filt ||=
+      R.QueryFilterFlags.EXCLUDE_DYNAMIC | R.QueryFilterFlags.EXCLUDE_KINEMATIC;
     filt |= R.QueryFilterFlags.EXCLUDE_SENSORS;
     hray.origin = { x, y, z };
     hray.dir = { x: dx, y: 0, z: dz };
     let h = null;
     try {
-      h = W.castRay(hray, len, true, filt, undefined, undefined, undefined, notTrunk);
+      h = W.castRay(
+        hray,
+        len,
+        true,
+        filt,
+        undefined,
+        undefined,
+        undefined,
+        notTrunk,
+      );
     } catch (e) {
       return Infinity;
     }
@@ -139,7 +165,9 @@ export async function initV2(game) {
   // are hollow, so the down rays above (started inside a tall building) never saw them: 12 horizontal rays at trunk height
   // (anything within bark + 0.1 m: the trunk is in it) and at two crown heights (55 % of the model's crown radius; a wall spans
   // >= 2 neighbouring rays of 8, a lone pole (lamp, sign) at most one, so poles never drop a crown). ?vegwall=0 = old.
-  const WALL = !(typeof location !== 'undefined' && /[?&]vegwall=0\b/.test(location.search));
+  const WALL = !(
+    typeof location !== 'undefined' && /[?&]vegwall=0\b/.test(location.search)
+  );
   const DIRS = [...Array(8).keys()].map((k) => {
     const a = (k / 8) * Math.PI * 2;
     return [Math.cos(a), Math.sin(a)];
@@ -169,11 +197,14 @@ export async function initV2(game) {
       return { st: 'drop', why: 'water' };
     if (cls !== 'shrub' && !nr && game.placement?.onRoad?.(x, z, 0.25 * s))
       return { st: 'drop', why: 'road' };
-    if (cls !== 'shrub' && inMapBuilding(game, x, z, 0.3)) return { st: 'drop', why: 'building' };
+    if (cls !== 'shrub' && inMapBuilding(game, x, z, 0.3))
+      return { st: 'drop', why: 'building' };
     if (cls !== 'shrub' && !mv && !nr) {
       // (QA: a car pinned against palms at a Keys road edge) trunks keep ~1.5 m from a carriageway edge
       const q = roadGap(x, z),
-        need = q && (/sidewalk|pavers|concrete|plaza|tile/.test(surf(x, z)) ? 0.8 : 1.5); // behind a curb / on a sidewalk: 0.8 m
+        need =
+          q &&
+          (/sidewalk|pavers|concrete|plaza|tile/.test(surf(x, z)) ? 0.8 : 1.5); // behind a curb / on a sidewalk: 0.8 m
       if (q && q.gap < need) {
         const dx = x - q.px,
           dz = z - q.pz,
@@ -182,7 +213,8 @@ export async function initV2(game) {
         if (sh > 2.2) return { st: 'drop', why: 'road' };
         const nx = x + (dx / l) * sh,
           nz = z + (dz / l) * sh;
-        if (isW(nx, nz) || inMapBuilding(game, nx, nz, 0.3)) return { st: 'drop', why: 'road' };
+        if (isW(nx, nz) || inMapBuilding(game, nx, nz, 0.3))
+          return { st: 'drop', why: 'road' };
         const r2 = judge(nx, y, nz, s, cls, key, true);
         if (r2.st === 'wait' || r2.st === 'drop')
           return r2.st === 'drop' ? { ...r2, why: 'road' } : r2;
@@ -202,13 +234,15 @@ export async function initV2(game) {
     const gC = L.find((h) => h <= y + 1.2); // the first surface at or below the base (a deck / planter / mound counts)
     if (!Number.isFinite(gC)) return { st: 'wait' };
     const over = L.find((h) => h > gC + 0.4 && h < y + H * 0.92); // something solid across the trunk / crown
-    if (over !== undefined) return { st: 'drop', why: 'solid', over: +(over - y).toFixed(2) };
+    if (over !== undefined)
+      return { st: 'drop', why: 'solid', over: +(over - y).toFixed(2) };
     if (md && cls !== 'shrub' && !mangrove) {
       // trunk against a wall, crown through a facade
       const bark = (md.trunk?.[1]?.[3] || md.trunkR || 0.3) * s;
       const crownY = (md.crownY > 0 ? md.crownY : (H * 0.6) / s) * s;
       const crownR = (md.radius || CROWN_R[cls] || 2) * s;
-      if (touching(x, gC + 1.2, z, bark + 0.1)) return { st: 'drop', why: 'wall' };
+      if (touching(x, gC + 1.2, z, bark + 0.1))
+        return { st: 'drop', why: 'wall' };
       const reach = Math.max(bark + 0.4, crownR * 0.55);
       for (const yy of [gC + crownY + 0.4, gC + (crownY + H) * 0.5]) {
         if (walled(x, yy, z, reach)) return { st: 'drop', why: 'crown' };
@@ -223,10 +257,15 @@ export async function initV2(game) {
         [0, -cr],
       ]) {
         const h = down(x + dx, y + H, z + dz, H * 0.45);
-        if (Number.isFinite(h) && h > gC + 2.2) return { st: 'drop', why: 'crown' };
+        if (Number.isFinite(h) && h > gC + 2.2)
+          return { st: 'drop', why: 'crown' };
       }
     // footprint: lowest ground under the trunk (no gap on the downhill side)
-    const r = mangrove ? 0.9 : cls === 'shrub' ? 0.18 * s : Math.min(0.45, 0.3 * s);
+    const r = mangrove
+      ? 0.9
+      : cls === 'shrub'
+        ? 0.18 * s
+        : Math.min(0.45, 0.3 * s);
     let g = gC;
     for (const [dx, dz] of [
       [r, 0],
@@ -246,7 +285,12 @@ export async function initV2(game) {
     const d = y - g;
     if (cls === 'shrub' && d > 0.25) return { st: 'ok', g, d, raised: 1 }; // a pot / planter box (drawn, no collider): planted on purpose
     if (d > 0.02 || (!mangrove && y < gC - 0.3))
-      return { st: 'fix', y: g - (mangrove ? Math.min(sink, d + sink) : sink), g, d }; // floating, or buried past its flare
+      return {
+        st: 'fix',
+        y: g - (mangrove ? Math.min(sink, d + sink) : sink),
+        g,
+        d,
+      }; // floating, or buried past its flare
     return { st: 'ok', g, d };
   }
 
@@ -268,7 +312,9 @@ export async function initV2(game) {
     let r = memo.get(k);
     if (r && r.y0 === y) return r;
     if (r)
-      return (r.st === 'fix' || r.st === 'move') && Math.abs(r.y - y) < 1e-3 ? { st: 'ok' } : r;
+      return (r.st === 'fix' || r.st === 'move') && Math.abs(r.y - y) < 1e-3
+        ? { st: 'ok' }
+        : r;
     r = judge(x, y, z, s, cls, key, false, nr);
     if (r.st === 'wait') return r;
     r.y0 = y;
@@ -276,13 +322,25 @@ export async function initV2(game) {
     stats.checked++;
     if (r.st === 'fix') stats.fixed++;
     else if (r.st === 'move') stats.moved = (stats.moved || 0) + 1;
-    else if (r.st === 'drop') stats.dropped[r.why] = (stats.dropped[r.why] || 0) + 1;
+    else if (r.st === 'drop')
+      stats.dropped[r.why] = (stats.dropped[r.why] || 0) + 1;
     if (memo.size > 60000) memo.clear();
     return r;
   }
   const clsOf = (ud) =>
-    ud?.vegCls === 'palm' || ud?.vegCls === 'tree' || ud?.vegCls === 'shrub' ? ud.vegCls : null;
+    ud?.vegCls === 'palm' || ud?.vegCls === 'tree' || ud?.vegCls === 'shrub'
+      ? ud.vegCls
+      : null;
 
+  // perf (Nov 20): plants out of reach are skipped inside the sources, not yielded as a fresh job object + closure each
+  // (every not-yet-judged plant of the map was yielded every frame: ~7 MB/s of garbage). A null job now and then lets the
+  // consumer check its time budget during long skips.
+  let skipN = 0;
+  function far(x, z) {
+    const dx = x - cam.x;
+    const dz = z - cam.z;
+    return dx * dx + dz * dz > R_FIX * R_FIX;
+  }
   // ---- sources ----
   // (1) vegetation fields: items + mats4 (re-bucketed from mats4 every frame)
   function* fieldJobs() {
@@ -295,6 +353,10 @@ export async function initV2(game) {
       for (let i = 0; i < f.items.length; i++) {
         if (done[i]) continue;
         const e = f.mats4[i].elements;
+        if (far(e[12], e[14])) {
+          if ((++skipN & 4095) === 0) yield null;
+          continue;
+        }
         yield {
           x: e[12],
           y: e[13],
@@ -339,11 +401,18 @@ export async function initV2(game) {
               ? 'shrub'
               : null;
         if (!cls) continue;
-        const done = L._gfx && L._gfx.length === L.n ? L._gfx : (L._gfx = new Uint8Array(L.n));
+        const done =
+          L._gfx && L._gfx.length === L.n
+            ? L._gfx
+            : (L._gfx = new Uint8Array(L.n));
         for (let i = 0; i < L.n; i++) {
           if (done[i]) continue;
           const o = i * 16,
             M = L.m;
+          if (far(M[o + 12], M[o + 14])) {
+            if ((++skipN & 4095) === 0) yield null;
+            continue;
+          }
           yield {
             x: M[o + 12],
             y: M[o + 13],
@@ -358,7 +427,8 @@ export async function initV2(game) {
                 M[o + 14] = r.z;
               }
               if (r.st === 'fix' || r.st === 'move') M[o + 13] = r.y;
-              else if (r.st === 'drop') for (let k = 0; k < 15; k++) M[o + k] = 0;
+              else if (r.st === 'drop')
+                for (let k = 0; k < 15; k++) M[o + k] = 0;
               if (r.st !== 'ok') cs.touch();
             },
           };
@@ -377,7 +447,8 @@ export async function initV2(game) {
     const out = [];
     const walk = (o) => {
       if (skip.has(o) || o.name === 'vegCollars') return;
-      if (o.isInstancedMesh && o.count && clsOf(o.material?.userData)) out.push(o);
+      if (o.isInstancedMesh && o.count && clsOf(o.material?.userData))
+        out.push(o);
       for (const ch of o.children) walk(ch);
     };
     walk(game.scene);
@@ -413,6 +484,10 @@ export async function initV2(game) {
           y = _m.elements[13];
           z = _m.elements[14];
         }
+        if (far(x, z)) {
+          if ((++skipN & 4095) === 0) yield null;
+          continue;
+        }
         yield {
           x,
           y,
@@ -441,6 +516,13 @@ export async function initV2(game) {
   let gen = null,
     cam = new THREE.Vector3(),
     sweepT = 0;
+  // 60 fps overnight (Nov 22): a finished sweep starts again only after the camera has moved 12 m or 2.5 s have passed
+  // (it walked every planted entry of every countryside cell back to back, about 1 ms a frame, mostly re-checking plants
+  // that were already done). ?vgsweep=0 = old (sweep continuously).
+  const SWEEP_REST =
+    typeof location === 'undefined' || !/[?&]vgsweep=0\b/.test(location.search);
+  const sweepCam = new THREE.Vector3(1e9, 0, 0);
+  let sweepEnd = -1e9;
   const waitT = new Map();
   function* all() {
     yield* fieldJobs();
@@ -452,7 +534,15 @@ export async function initV2(game) {
     if (!C || !game.world) return;
     const t0 = performance.now();
     cam.copy(C.position);
+    if (
+      !gen &&
+      SWEEP_REST &&
+      t0 - sweepEnd < 2500 &&
+      (cam.x - sweepCam.x) ** 2 + (cam.z - sweepCam.z) ** 2 < 144
+    )
+      return;
     if (!gen) {
+      sweepCam.copy(cam);
       if (++tScan > 4) {
         tScan = 0;
         rescan();
@@ -467,9 +557,11 @@ export async function initV2(game) {
       const r = gen.next();
       if (r.done) {
         gen = null;
+        sweepEnd = performance.now();
         break;
       }
       const j = r.value;
+      if (!j) continue;
       if ((j.x - cam.x) ** 2 + (j.z - cam.z) ** 2 > R_FIX * R_FIX) continue;
       const wk = kq(j.x, j.z),
         wt = waitT.get(wk);
@@ -479,6 +571,9 @@ export async function initV2(game) {
         stats.waits++;
         waitT.set(wk, t0);
         if (waitT.size > 20000) waitT.clear();
+        // a judged plant casts up to ~30 rays: the budget is checked after every judgment, not only every 64 jobs
+        // (60 fps overnight, Nov 22; ?vgsweep=0 = old)
+        if (SWEEP_REST && performance.now() - t0 > BUDGET_MS) break;
         continue;
       }
       j.apply(d);
@@ -541,7 +636,8 @@ export async function initV2(game) {
       if (j.st === 'drop') {
         out[j.why]++;
         b.off++;
-        if (out.offenders.length < 60) out.offenders.push([j.why, ...e, j.over ?? '']);
+        if (out.offenders.length < 60)
+          out.offenders.push([j.why, ...e, j.over ?? '']);
         return;
       }
       if (j.st === 'move') {
@@ -574,14 +670,23 @@ export async function initV2(game) {
       im.updateWorldMatrix(true, false);
       const src = im.parent?.name?.startsWith('vegField_')
         ? 'field'
-        : im.parent?.parent?.name === 'countryside' || im.parent?.name === 'countryside'
+        : im.parent?.parent?.name === 'countryside' ||
+            im.parent?.name === 'countryside'
           ? 'countryside'
           : 'tile';
       for (let i = 0; i < im.count; i++) {
         im.getMatrixAt(i, m);
         m.premultiply(im.matrixWorld);
         const e = m.elements;
-        take(e[12], e[13], e[14], Math.hypot(e[0], e[1], e[2]), cls, ud.vegKey || '?', src);
+        take(
+          e[12],
+          e[13],
+          e[14],
+          Math.hypot(e[0], e[1], e[2]),
+          cls,
+          ud.vegKey || '?',
+          src,
+        );
       }
     });
     out.worstFloat.sort((a, b) => b[0] - a[0]);

@@ -19,7 +19,12 @@ import {
 
 const M = {
   get galv() {
-    return pbr('galv', '#9aa1a6', { metal: 0.75, rough: 0.5, streaks: 10, scuffs: 12 });
+    return pbr('galv', '#9aa1a6', {
+      metal: 0.75,
+      rough: 0.5,
+      streaks: 10,
+      scuffs: 12,
+    });
   },
   get dark() {
     return pbr('darkmetal', '#23262b', { metal: 0.6, rough: 0.55, scuffs: 18 });
@@ -40,7 +45,12 @@ const M = {
     return pbr('steel', '#c4c8cc', { metal: 0.95, rough: 0.28, scuffs: 20 });
   },
   get orange() {
-    return pbr('coneorange', '#f0621a', { rough: 0.7, streaks: 8, scuffs: 14, grain: 0.1 });
+    return pbr('coneorange', '#f0621a', {
+      rough: 0.7,
+      streaks: 8,
+      scuffs: 14,
+      grain: 0.1,
+    });
   },
   get concrete() {
     return pbr('concrete', '#8c8a84', { rough: 0.95, grain: 0.16, streaks: 6 });
@@ -201,12 +211,22 @@ export function buildTrafficCamera(THREE, o = {}) {
   for (let i = 0; i < 4; i++) {
     const a = (i * Math.PI) / 2 + 0.4;
     group.add(
-      mesh(cyl(0.018, 0.018, 0.06, 6), M.steel, Math.cos(a) * 0.16, 0.07, Math.sin(a) * 0.16),
+      mesh(
+        cyl(0.018, 0.018, 0.06, 6),
+        M.steel,
+        Math.cos(a) * 0.16,
+        0.07,
+        Math.sin(a) * 0.16,
+      ),
     );
   }
   const cab = mesh(
     box(0.42, 0.7, 0.26),
-    new THREE.MeshStandardMaterial({ map: cabTex, roughness: 0.55, metalness: 0.6 }),
+    new THREE.MeshStandardMaterial({
+      map: cabTex,
+      roughness: 0.55,
+      metalness: 0.6,
+    }),
     0.34,
     0.75,
     0,
@@ -215,17 +235,27 @@ export function buildTrafficCamera(THREE, o = {}) {
   group.add(mesh(box(0.46, 0.04, 0.3), galv, 0.34, 1.12, 0));
   group.add(mesh(box(0.3, 0.4, 0.2), M.concrete, 0.34, 0.2, 0));
   // arm toward the junction (+Z) with the camera housing, sunshield, flash and radar
-  const arm = mesh(cyl(0.05, 0.06, 2.4, 10), galv, 0, 5.35, 1.15, { rx: Math.PI / 2 });
+  const arm = mesh(cyl(0.05, 0.06, 2.4, 10), galv, 0, 5.35, 1.15, {
+    rx: Math.PI / 2,
+  });
   group.add(arm);
-  group.add(mesh(cyl(0.035, 0.035, 1.5, 8), galv, 0, 4.9, 0.6, { rx: Math.PI / 2 - 0.62 }));
+  group.add(
+    mesh(cyl(0.035, 0.035, 1.5, 8), galv, 0, 4.9, 0.6, {
+      rx: Math.PI / 2 - 0.62,
+    }),
+  );
   const head = new THREE.Group();
   head.position.set(0, 5.2, 2.2);
   head.rotation.x = 0.36;
   group.add(head);
   head.add(mesh(box(0.26, 0.22, 0.52), M.white, 0, 0, 0));
   head.add(mesh(box(0.3, 0.025, 0.62), M.white, 0, 0.125, 0.06));
-  head.add(mesh(cyl(0.07, 0.075, 0.08, 16), dark, 0, 0, 0.29, { rx: Math.PI / 2 }));
-  const lens = mesh(cyl(0.055, 0.055, 0.02, 16), M.lens, 0, 0, 0.335, { rx: Math.PI / 2 });
+  head.add(
+    mesh(cyl(0.07, 0.075, 0.08, 16), dark, 0, 0, 0.29, { rx: Math.PI / 2 }),
+  );
+  const lens = mesh(cyl(0.055, 0.055, 0.02, 16), M.lens, 0, 0, 0.335, {
+    rx: Math.PI / 2,
+  });
   head.add(lens);
   head.add(mesh(box(0.05, 0.1, 0.05), dark, 0, 0.16, -0.15));
   const flashMat = new THREE.MeshStandardMaterial({
@@ -242,7 +272,9 @@ export function buildTrafficCamera(THREE, o = {}) {
   fl.add(mesh(box(0.3, 0.2, 0.18), dark, 0, 0, 0));
   fl.add(mesh(box(0.26, 0.16, 0.02), flashMat, 0, 0, 0.1));
   group.add(mesh(box(0.5, 0.05, 0.05), galv, 0.2, 5.33, 2.1));
-  const radar = mesh(box(0.2, 0.2, 0.08), M.white, -0.36, 5.2, 2.1, { rx: 0.36 });
+  const radar = mesh(box(0.2, 0.2, 0.08), M.white, -0.36, 5.2, 2.1, {
+    rx: 0.36,
+  });
   group.add(radar);
   group.add(mesh(box(0.42, 0.05, 0.05), galv, -0.18, 5.33, 2.1));
   const sign = mesh(
@@ -259,7 +291,13 @@ export function buildTrafficCamera(THREE, o = {}) {
   );
   group.add(sign);
   group.add(mesh(box(0.66, 0.43, 0.012), galv, 0, 3.0, 0.09));
-  const led = mesh(sph(0.012, 6, 5), glow('tcled', 0xff2a2a, 3), 0.08, 0.06, 0.262);
+  const led = mesh(
+    sph(0.012, 6, 5),
+    glow('tcled', 0xff2a2a, 3),
+    0.08,
+    0.06,
+    0.262,
+  );
   head.add(led);
   const light = new THREE.PointLight(0xffffff, 0, 40, 1.6);
   light.position.set(0.42, 5.1, 2.3);
@@ -360,9 +398,16 @@ export function buildRecorder(THREE, o = {}) {
     0.151,
   );
   group.add(front);
-  for (const x of [-0.19, 0.19]) group.add(mesh(box(0.03, 0.012, 0.26), M.rubber, x, -0.004, 0));
+  for (const x of [-0.19, 0.19])
+    group.add(mesh(box(0.03, 0.012, 0.26), M.rubber, x, -0.004, 0));
   group.add(
-    mesh(box(0.4, 0.004, 0.2), pbr('vent', '#101114', { rough: 0.8, grain: 0.2 }), 0, 0.092, -0.02),
+    mesh(
+      box(0.4, 0.004, 0.2),
+      pbr('vent', '#101114', { rough: 0.8, grain: 0.2 }),
+      0,
+      0.092,
+      -0.02,
+    ),
   );
   const leds = [];
   for (let i = 0; i < 3; i++) {
@@ -379,12 +424,21 @@ export function buildRecorder(THREE, o = {}) {
   // cables out the back, one to the wall
   const cableMat = M.rubber;
   for (let i = 0; i < 3; i++) {
-    const c = mesh(cyl(0.006, 0.006, 0.22, 5), cableMat, -0.12 + i * 0.1, 0.03, -0.24, {
-      rx: Math.PI / 2 - 0.25 + i * 0.1,
-    });
+    const c = mesh(
+      cyl(0.006, 0.006, 0.22, 5),
+      cableMat,
+      -0.12 + i * 0.1,
+      0.03,
+      -0.24,
+      {
+        rx: Math.PI / 2 - 0.25 + i * 0.1,
+      },
+    );
     group.add(c);
   }
-  const dangle = mesh(cyl(0.006, 0.006, 0.3, 5), cableMat, 0.2, -0.05, -0.2, { rz: 0.5 });
+  const dangle = mesh(cyl(0.006, 0.006, 0.3, 5), cableMat, 0.2, -0.05, -0.2, {
+    rz: 0.5,
+  });
   dangle.visible = false;
   group.add(dangle);
   let dead = false,
@@ -415,8 +469,16 @@ export function buildSpikeStrip(THREE, o = {}) {
   const L = o.length || 7,
     group = new THREE.Group(),
     N = Math.round(L / 0.25);
-  const frameMat = pbr('spikeframe', '#2c2f33', { metal: 0.7, rough: 0.5, scuffs: 20 });
-  const caseMat = pbr('spikecase', '#c9871a', { rough: 0.6, scuffs: 16, streaks: 4 });
+  const frameMat = pbr('spikeframe', '#2c2f33', {
+    metal: 0.7,
+    rough: 0.5,
+    scuffs: 20,
+  });
+  const caseMat = pbr('spikecase', '#c9871a', {
+    rough: 0.6,
+    scuffs: 16,
+    streaks: 4,
+  });
   const links = new THREE.Group();
   group.add(links);
   // scissor links: two instanced sets of flat bars crossing, plus hollow spikes on the pivots
@@ -435,16 +497,26 @@ export function buildSpikeStrip(THREE, o = {}) {
   group.add(caseBox);
   group.add(mesh(box(0.36, 0.02, 0.44), M.dark, -L / 2 - 0.1, 0.13, 0));
   const handle = mesh(
-    geo('spikehandle', () => new THREE.TorusGeometry(0.05, 0.008, 6, 12, Math.PI)),
+    geo(
+      'spikehandle',
+      () => new THREE.TorusGeometry(0.05, 0.008, 6, 12, Math.PI),
+    ),
     M.dark,
     -L / 2 - 0.1,
     0.14,
     0,
   );
   group.add(handle);
-  const cord = mesh(cyl(0.004, 0.004, 1, 5), pbr('cord', '#e8e2c8', { rough: 0.9 }), 0, 0.012, 0, {
-    rz: Math.PI / 2,
-  });
+  const cord = mesh(
+    cyl(0.004, 0.004, 1, 5),
+    pbr('cord', '#e8e2c8', { rough: 0.9 }),
+    0,
+    0.012,
+    0,
+    {
+      rz: Math.PI / 2,
+    },
+  );
   group.add(cord);
   const endCap = mesh(box(0.05, 0.04, 0.4), M.dark, 0, 0.02, 0);
   group.add(endCap);
@@ -474,7 +546,11 @@ export function buildSpikeStrip(THREE, o = {}) {
       for (let s = 0; s < 3; s++) {
         e.set(s === 1 ? 0 : s === 0 ? -0.35 : 0.35, 0, 0);
         q.setFromEuler(e);
-        p.set(x + (s === 1 ? 0 : pitch / 2), 0.024, s === 1 ? 0 : s === 0 ? -hz : hz);
+        p.set(
+          x + (s === 1 ? 0 : pitch / 2),
+          0.024,
+          s === 1 ? 0 : s === 0 ? -hz : hz,
+        );
         m4.compose(p, q, s1);
         spikes.setMatrixAt(i * 3 + s, m4);
       }
@@ -524,20 +600,39 @@ export function buildBarrier(THREE, kind = 'sawhorse', o = {}) {
       },
       { clamp: true },
     );
-    const boardM = new THREE.MeshStandardMaterial({ map: stripe, roughness: 0.55 });
+    const boardM = new THREE.MeshStandardMaterial({
+      map: stripe,
+      roughness: 0.55,
+    });
     group.add(mesh(box(3, 0.24, 0.04), boardM, 0, 0.98, 0));
     group.add(mesh(box(3, 0.14, 0.03), boardM, 0, 0.6, 0));
-    const leg = pbr('sawleg', '#d8d4c4', { rough: 0.8, streaks: 6, scuffs: 10 });
+    const leg = pbr('sawleg', '#d8d4c4', {
+      rough: 0.8,
+      streaks: 6,
+      scuffs: 10,
+    });
     for (const x of [-1.25, 1.25])
       for (const s of [-1, 1])
-        group.add(mesh(box(0.07, 1.16, 0.045), leg, x, 0.56, s * 0.2, { rx: s * -0.33 }));
-    for (const x of [-1.25, 1.25]) group.add(mesh(box(0.07, 0.04, 0.3), leg, x, 0.42, 0));
+        group.add(
+          mesh(box(0.07, 1.16, 0.045), leg, x, 0.56, s * 0.2, {
+            rx: s * -0.33,
+          }),
+        );
+    for (const x of [-1.25, 1.25])
+      group.add(mesh(box(0.07, 0.04, 0.3), leg, x, 0.42, 0));
     const lamps = [];
     for (const x of [-1.25, 1.25]) {
       group.add(mesh(box(0.14, 0.08, 0.1), M.black, x, 1.15, 0));
-      const l = mesh(cyl(0.08, 0.08, 0.05, 12), glow('amber' + x, 0xffa010, 2.5), x, 1.24, 0.03, {
-        rx: Math.PI / 2,
-      });
+      const l = mesh(
+        cyl(0.08, 0.08, 0.05, 12),
+        glow('amber' + x, 0xffa010, 2.5),
+        x,
+        1.24,
+        0.03,
+        {
+          rx: Math.PI / 2,
+        },
+      );
       group.add(l);
       lamps.push(l);
     }
@@ -586,8 +681,11 @@ export function buildBarrier(THREE, kind = 'sawhorse', o = {}) {
       },
       {},
     );
-    group.add(mesh(prof, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6 })));
-    for (const x of [-0.6, 0.6]) group.add(mesh(cyl(0.05, 0.05, 0.03, 10), M.black, x, 0.915, 0));
+    group.add(
+      mesh(prof, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6 })),
+    );
+    for (const x of [-0.6, 0.6])
+      group.add(mesh(cyl(0.05, 0.05, 0.03, 10), M.black, x, 0.915, 0));
     size = { x: 2, y: 0.9, z: 0.6 };
   } else if (kind === 'cone') {
     const tex = canvasTex(
@@ -608,8 +706,15 @@ export function buildBarrier(THREE, kind = 'sawhorse', o = {}) {
     );
     group.add(
       mesh(
-        geo('coneg', () => new THREE.CylinderGeometry(0.035, 0.15, 0.66, 16, 1, true)),
-        new THREE.MeshStandardMaterial({ map: tex, roughness: 0.7, side: THREE.DoubleSide }),
+        geo(
+          'coneg',
+          () => new THREE.CylinderGeometry(0.035, 0.15, 0.66, 16, 1, true),
+        ),
+        new THREE.MeshStandardMaterial({
+          map: tex,
+          roughness: 0.7,
+          side: THREE.DoubleSide,
+        }),
         0,
         0.36,
         0,
@@ -619,11 +724,24 @@ export function buildBarrier(THREE, kind = 'sawhorse', o = {}) {
     size = { x: 0.38, y: 0.7, z: 0.38 };
   } else if (kind === 'flare') {
     group.add(
-      mesh(cyl(0.012, 0.012, 0.24, 8), pbr('flarebody', '#b01818', { rough: 0.7 }), 0, 0.014, 0, {
-        rz: Math.PI / 2,
-      }),
+      mesh(
+        cyl(0.012, 0.012, 0.24, 8),
+        pbr('flarebody', '#b01818', { rough: 0.7 }),
+        0,
+        0.014,
+        0,
+        {
+          rz: Math.PI / 2,
+        },
+      ),
     );
-    const tip = mesh(sph(0.03, 8, 6), glow('flare', 0xff3018, 12), 0.13, 0.03, 0);
+    const tip = mesh(
+      sph(0.03, 8, 6),
+      glow('flare', 0xff3018, 12),
+      0.13,
+      0.03,
+      0,
+    );
     group.add(tip);
     const sprMat = new THREE.SpriteMaterial({
       map: canvasTex(
@@ -648,7 +766,8 @@ export function buildBarrier(THREE, kind = 'sawhorse', o = {}) {
     spr.position.set(0.13, 0.08, 0);
     spr.scale.setScalar(0.5);
     group.add(spr);
-    const light = o.light === false ? null : new THREE.PointLight(0xff4020, 6, 9, 2);
+    const light =
+      o.light === false ? null : new THREE.PointLight(0xff4020, 6, 9, 2);
     if (light) {
       light.position.set(0.13, 0.25, 0);
       group.add(light);
@@ -686,7 +805,13 @@ export function buildBarrier(THREE, kind = 'sawhorse', o = {}) {
     const beacons = [];
     for (const x of [-W / 2 - 0.05, W / 2 + 0.05]) {
       group.add(mesh(cyl(0.07, 0.09, 1.1, 10), M.navy, x, 0.55, 0.6));
-      const b = mesh(sph(0.075, 10, 8), glow('wedgeb' + x, 0xff2020, 5), x, 1.16, 0.6);
+      const b = mesh(
+        sph(0.075, 10, 8),
+        glow('wedgeb' + x, 0xff2020, 5),
+        x,
+        1.16,
+        0.6,
+      );
       group.add(b);
       beacons.push(b);
     }
@@ -716,7 +841,11 @@ export function buildBarrier(THREE, kind = 'sawhorse', o = {}) {
 // ------------------------------------------------------------------ walk-through metal detector
 export function buildMetalDetector(THREE, o = {}) {
   const group = new THREE.Group();
-  const shell = pbr('mdshell', '#d9dcdf', { rough: 0.45, metal: 0.25, scuffs: 14 });
+  const shell = pbr('mdshell', '#d9dcdf', {
+    rough: 0.45,
+    metal: 0.25,
+    scuffs: 14,
+  });
   const stripTex = (state) =>
     canvasTex(
       'md:strip:' + state,
@@ -726,7 +855,12 @@ export function buildMetalDetector(THREE, o = {}) {
         g.fillStyle = '#0d0f12';
         g.fillRect(0, 0, w, h);
         for (let i = 0; i < 16; i++) {
-          g.fillStyle = state === 'alarm' ? '#ff2a2a' : state === 'ok' ? '#30ff70' : '#1d6a54';
+          g.fillStyle =
+            state === 'alarm'
+              ? '#ff2a2a'
+              : state === 'ok'
+                ? '#30ff70'
+                : '#1d6a54';
           g.fillRect(3, 6 + i * 15.6, w - 6, 9);
         }
       },
@@ -816,7 +950,8 @@ export function buildMetalDetector(THREE, o = {}) {
     update(dt, t) {
       if (at > 0) {
         at -= dt;
-        stripMat.emissiveIntensity = st === 'alarm' ? ((t * 6) % 1 < 0.5 ? 2.4 : 0.5) : 1.2;
+        stripMat.emissiveIntensity =
+          st === 'alarm' ? ((t * 6) % 1 < 0.5 ? 2.4 : 0.5) : 1.2;
         if (at <= 0) {
           st = 'idle';
           stripMat.map = stripMat.emissiveMap = stripTex('idle');
@@ -871,7 +1006,10 @@ export function buildImpoundLot(THREE, o = {}) {
     },
     {},
   );
-  const padMat = new THREE.MeshStandardMaterial({ map: padTex, roughness: 0.95 });
+  const padMat = new THREE.MeshStandardMaterial({
+    map: padTex,
+    roughness: 0.95,
+  });
   padMat.map.repeat.set(W / 12, D / 12);
   const pad = mesh(
     geo(`imp:pad${W},${D}`, () => new THREE.PlaneGeometry(W, D)),
@@ -888,7 +1026,11 @@ export function buildImpoundLot(THREE, o = {}) {
     lineM = pbr('stallpaint', '#e8e4d0', { rough: 0.85, grain: 0.2 });
   for (let i = 0; i <= nS; i++) {
     const x = -W / 2 + 4 + i * 3.1;
-    group.add(mesh(box(0.1, 0.012, 5.2), lineM, x, 0.04, -D / 2 + 3.6, { shadow: false }));
+    group.add(
+      mesh(box(0.1, 0.012, 5.2), lineM, x, 0.04, -D / 2 + 3.6, {
+        shadow: false,
+      }),
+    );
     if (i < nS) stalls.push({ x: x + 1.55, z: -D / 2 + 3.6, heading: 0 });
   }
   for (let i = 0; i < Math.min(nS, 9); i++) {
@@ -909,7 +1051,11 @@ export function buildImpoundLot(THREE, o = {}) {
     group.add(
       mesh(
         geo('impnum', () => new THREE.PlaneGeometry(0.9, 0.9)),
-        new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.9 }),
+        new THREE.MeshStandardMaterial({
+          map: t,
+          transparent: true,
+          roughness: 0.9,
+        }),
         stalls[i].x,
         0.045,
         -D / 2 + 6.8,
@@ -963,21 +1109,59 @@ export function buildImpoundLot(THREE, o = {}) {
     g.position.set(cx, 0, cz);
     g.rotation.y = ry;
     group.add(g);
-    g.add(mesh(new THREE.PlaneGeometry(len, 2.4), fenceMat(len), 0, 1.2, 0, { shadow: false }));
-    g.add(mesh(cyl(0.022, 0.022, len, 6), post, 0, 2.4, 0, { rz: Math.PI / 2 }));
+    g.add(
+      mesh(new THREE.PlaneGeometry(len, 2.4), fenceMat(len), 0, 1.2, 0, {
+        shadow: false,
+      }),
+    );
+    g.add(
+      mesh(cyl(0.022, 0.022, len, 6), post, 0, 2.4, 0, { rz: Math.PI / 2 }),
+    );
     for (let k = 0; k < 3; k++)
       g.add(
-        mesh(cyl(0.006, 0.006, len, 4), M.steel, 0, 2.5 + k * 0.07, 0.04 + k * 0.05, {
-          rz: Math.PI / 2,
-          shadow: false,
-        }),
+        mesh(
+          cyl(0.006, 0.006, len, 4),
+          M.steel,
+          0,
+          2.5 + k * 0.07,
+          0.04 + k * 0.05,
+          {
+            rz: Math.PI / 2,
+            shadow: false,
+          },
+        ),
       );
     const n = Math.max(1, Math.round(len / 3));
     for (let i = 0; i <= n; i++) {
-      g.add(mesh(cyl(0.035, 0.035, 2.5, 8), post, -len / 2 + (len / n) * i, 1.25, 0));
-      g.add(mesh(box(0.02, 0.26, 0.02), post, -len / 2 + (len / n) * i, 2.58, 0.07, { rx: 0.5 }));
+      g.add(
+        mesh(
+          cyl(0.035, 0.035, 2.5, 8),
+          post,
+          -len / 2 + (len / n) * i,
+          1.25,
+          0,
+        ),
+      );
+      g.add(
+        mesh(
+          box(0.02, 0.26, 0.02),
+          post,
+          -len / 2 + (len / n) * i,
+          2.58,
+          0.07,
+          { rx: 0.5 },
+        ),
+      );
     }
-    colliders.push({ x: cx, y: 1.25, z: cz, hx: len / 2, hy: 1.25, hz: 0.06, rotY: ry });
+    colliders.push({
+      x: cx,
+      y: 1.25,
+      z: cz,
+      hx: len / 2,
+      hy: 1.25,
+      hz: 0.06,
+      rotY: ry,
+    });
   }
   run(-W / 2, -D / 2, W / 2, -D / 2);
   run(-W / 2, -D / 2, -W / 2, D / 2);
@@ -989,12 +1173,20 @@ export function buildImpoundLot(THREE, o = {}) {
   gate.position.set(gateW / 2 + gateW / 2 + 0.3, 0, D / 2 + 0.25);
   group.add(gate);
   gate.add(
-    mesh(new THREE.PlaneGeometry(gateW, 2.2), fenceMat(gateW), 0, 1.2, 0, { shadow: false }),
+    mesh(new THREE.PlaneGeometry(gateW, 2.2), fenceMat(gateW), 0, 1.2, 0, {
+      shadow: false,
+    }),
   );
-  for (const y of [0.12, 2.3]) gate.add(mesh(box(gateW, 0.07, 0.07), post, 0, y, 0));
-  for (const x of [-gateW / 2, 0, gateW / 2]) gate.add(mesh(box(0.07, 2.2, 0.07), post, x, 1.2, 0));
+  for (const y of [0.12, 2.3])
+    gate.add(mesh(box(gateW, 0.07, 0.07), post, 0, y, 0));
+  for (const x of [-gateW / 2, 0, gateW / 2])
+    gate.add(mesh(box(0.07, 2.2, 0.07), post, x, 1.2, 0));
   for (const x of [-gateW / 2 + 0.4, gateW / 2 - 0.4])
-    gate.add(mesh(cyl(0.09, 0.09, 0.05, 12), M.rubber, x, 0.09, 0, { rx: Math.PI / 2 }));
+    gate.add(
+      mesh(cyl(0.09, 0.09, 0.05, 12), M.rubber, x, 0.09, 0, {
+        rx: Math.PI / 2,
+      }),
+    );
   // payment booth left of the gate
   const bx = -gateW / 2 - 1.3,
     bz = D / 2 - 0.2;
@@ -1016,7 +1208,10 @@ export function buildImpoundLot(THREE, o = {}) {
     },
     {},
   );
-  const wallM = new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.85 });
+  const wallM = new THREE.MeshStandardMaterial({
+    map: wallTex,
+    roughness: 0.85,
+  });
   const booth = new THREE.Group();
   booth.position.set(bx, 0, bz);
   group.add(booth);
@@ -1137,10 +1332,22 @@ export function buildImpoundLot(THREE, o = {}) {
     [W / 2 - 1, D / 2 - 1],
   ]) {
     group.add(mesh(cyl(0.07, 0.1, 7, 10), post, x, 3.5, z));
-    const hd = mesh(box(0.5, 0.12, 0.3), M.dark, x - Math.sign(x) * 0.3, 7, z - Math.sign(z) * 0.2);
+    const hd = mesh(
+      box(0.5, 0.12, 0.3),
+      M.dark,
+      x - Math.sign(x) * 0.3,
+      7,
+      z - Math.sign(z) * 0.2,
+    );
     group.add(hd);
     group.add(
-      mesh(box(0.42, 0.02, 0.24), lampMat, x - Math.sign(x) * 0.3, 6.93, z - Math.sign(z) * 0.2),
+      mesh(
+        box(0.42, 0.02, 0.24),
+        lampMat,
+        x - Math.sign(x) * 0.3,
+        6.93,
+        z - Math.sign(z) * 0.2,
+      ),
     );
     const sp = new THREE.SpotLight(0xfff0d0, 0, 34, 1.0, 0.6, 1.4);
     sp.position.set(x - Math.sign(x) * 0.3, 6.9, z - Math.sign(z) * 0.2);
@@ -1169,12 +1376,24 @@ export function buildImpoundLot(THREE, o = {}) {
 
 // ------------------------------------------------------------------ officer gear (attached to head / chest bones)
 export function buildSwatGear(THREE, o = {}) {
-  const hm = pbr('swathelmet', '#1d2126', { rough: 0.6, scuffs: 22, grain: 0.1 });
+  const hm = pbr('swathelmet', '#1d2126', {
+    rough: 0.6,
+    scuffs: 22,
+    grain: 0.1,
+  });
   const helmet = new THREE.Group();
   helmet.add(
     mesh(
       geo('swatdome', () => {
-        const g = new THREE.SphereGeometry(0.128, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.62);
+        const g = new THREE.SphereGeometry(
+          0.128,
+          18,
+          12,
+          0,
+          Math.PI * 2,
+          0,
+          Math.PI * 0.62,
+        );
         g.scale(1, 1.02, 1.12);
         return g;
       }),
@@ -1197,7 +1416,9 @@ export function buildSwatGear(THREE, o = {}) {
   for (const s of [-1, 1]) {
     helmet.add(mesh(box(0.012, 0.03, 0.09), M.dark, s * 0.13, 0.03, 0));
     helmet.add(
-      mesh(cyl(0.034, 0.034, 0.03, 12), M.black, s * 0.128, -0.045, 0.0, { rz: Math.PI / 2 }),
+      mesh(cyl(0.034, 0.034, 0.03, 12), M.black, s * 0.128, -0.045, 0.0, {
+        rz: Math.PI / 2,
+      }),
     );
   }
   helmet.add(mesh(box(0.05, 0.02, 0.03), M.dark, 0, 0.09, 0.12));
@@ -1267,7 +1488,11 @@ export function buildSwatGear(THREE, o = {}) {
   vest.add(
     mesh(
       vg,
-      new THREE.MeshStandardMaterial({ map: vestTex(0), roughness: 0.85, side: THREE.DoubleSide }),
+      new THREE.MeshStandardMaterial({
+        map: vestTex(0),
+        roughness: 0.85,
+        side: THREE.DoubleSide,
+      }),
       0,
       0,
       0.0,
@@ -1276,14 +1501,19 @@ export function buildSwatGear(THREE, o = {}) {
   vest.add(
     mesh(
       vg,
-      new THREE.MeshStandardMaterial({ map: vestTex(1), roughness: 0.85, side: THREE.DoubleSide }),
+      new THREE.MeshStandardMaterial({
+        map: vestTex(1),
+        roughness: 0.85,
+        side: THREE.DoubleSide,
+      }),
       0,
       0,
       0.0,
       { ry: Math.PI },
     ),
   );
-  for (const s of [-1, 1]) vest.add(mesh(box(0.07, 0.03, 0.2), M.black, s * 0.13, 0.235, 0));
+  for (const s of [-1, 1])
+    vest.add(mesh(box(0.07, 0.03, 0.2), M.black, s * 0.13, 0.235, 0));
   const shieldTex = canvasTex(
     'swatshield',
     256,
@@ -1309,11 +1539,24 @@ export function buildSwatGear(THREE, o = {}) {
   shield.add(
     mesh(
       geo('swatshieldg', () => {
-        const g = new THREE.CylinderGeometry(0.75, 0.75, 1.0, 14, 1, true, -0.4, 0.8);
+        const g = new THREE.CylinderGeometry(
+          0.75,
+          0.75,
+          1.0,
+          14,
+          1,
+          true,
+          -0.4,
+          0.8,
+        );
         g.translate(0, 0, -0.72);
         return g;
       }),
-      new THREE.MeshStandardMaterial({ map: shieldTex, roughness: 0.6, side: THREE.DoubleSide }),
+      new THREE.MeshStandardMaterial({
+        map: shieldTex,
+        roughness: 0.6,
+        side: THREE.DoubleSide,
+      }),
       0,
       0,
       0,
@@ -1343,7 +1586,10 @@ export function buildPatrolCap(THREE) {
         const s = new THREE.Shape();
         s.absarc(0, 0, 0.115, Math.PI * 0.12, Math.PI * 0.88, false);
         s.lineTo(0, 0);
-        const e = new THREE.ExtrudeGeometry(s, { depth: 0.008, bevelEnabled: false });
+        const e = new THREE.ExtrudeGeometry(s, {
+          depth: 0.008,
+          bevelEnabled: false,
+        });
         e.rotateX(Math.PI / 2 + 0.2);
         return e;
       }),
@@ -1353,7 +1599,15 @@ export function buildPatrolCap(THREE) {
       0.03,
     ),
   );
-  g.add(mesh(box(0.2, 0.014, 0.01), pbr('capband', '#0a0d16', { rough: 0.4 }), 0, 0.032, 0.105));
+  g.add(
+    mesh(
+      box(0.2, 0.014, 0.01),
+      pbr('capband', '#0a0d16', { rough: 0.4 }),
+      0,
+      0.032,
+      0.105,
+    ),
+  );
   const bt = canvasTex(
     'capbadge',
     64,

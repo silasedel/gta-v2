@@ -19,7 +19,10 @@
     const d = p.clone().sub(o);
     const hx = d.dot(ax),
       hz = d.dot(az);
-    return hx > Cn.x0 + 0.3 && hx < Cn.x1 - 0.3 && hz > P.wallZ - 3 && hz < Cn.z1 - 0.3
+    return hx > Cn.x0 + 0.3 &&
+      hx < Cn.x1 - 0.3 &&
+      hz > P.wallZ - 3 &&
+      hz < Cn.z1 - 0.3
       ? [hx, hz]
       : null;
   };

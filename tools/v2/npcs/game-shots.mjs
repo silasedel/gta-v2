@@ -28,10 +28,17 @@ const DIR = 'docs/v2/shots/people';
 fs.mkdirSync(DIR, { recursive: true });
 const rep = {};
 await withBrowser(
-  { width: +(o.w || 1920), height: +(o.h || 1080), maxSeconds: +(o.max || 1400) },
+  {
+    width: +(o.w || 1920),
+    height: +(o.h || 1080),
+    maxSeconds: +(o.max || 1400),
+  },
   async (b) => {
     await b.goto('http://127.0.0.1:5200/?mute' + (o.q || ''));
-    await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      480,
+    );
     if (!(await startGame(b))) console.log('WARN: title did not close');
     await b.eval(
       `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; return 1; })()`,
@@ -128,7 +135,11 @@ await withBrowser(
       }
       await b.eval('(game.cameraOverride = null, 1)');
     }
-    if (b.errors.length) console.log('ERRORS', [...new Set(b.errors)].slice(0, 30).join('\n'));
+    if (b.errors.length)
+      console.log('ERRORS', [...new Set(b.errors)].slice(0, 30).join('\n'));
   },
 );
-fs.writeFileSync(`docs/v2/reports/people-shots-${SET}.json`, JSON.stringify(rep, null, 1));
+fs.writeFileSync(
+  `docs/v2/reports/people-shots-${SET}.json`,
+  JSON.stringify(rep, null, 1),
+);

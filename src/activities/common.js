@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { help, notify, canAct, fmt, getPanel } from '../jobs/kit.js';
+import { oneLineParts } from '../story/ui.js';
 
 export { help, notify, canAct, fmt };
 export function getPanelSafe(game) {
@@ -165,9 +166,12 @@ export function getHub(game) {
     t -= dt;
     if (t <= 0) {
       t = 0.5;
+      // the story's free roam gate (src/story/freeRoam.js): no new activity sites while the intro is being played
+      const locked = !!game.story?.roamLocked?.();
       for (const s of H.sites) {
         const p = s.anchor ? s.anchor() : s;
         s.dist = p ? Math.hypot(p.x - pp.x, p.z - pp.z) : 1e9;
+        if (!s.active && locked && !s.force) continue;
         if (!s.active && (s.dist < s.on || s.force)) {
           s.active = true;
           try {
@@ -298,7 +302,8 @@ export function blip(
   return b;
 }
 export function unblip(game, b) {
-  if (b && Array.isArray(game.mapBlips)) game.mapBlips = game.mapBlips.filter((q) => q !== b);
+  if (b && Array.isArray(game.mapBlips))
+    game.mapBlips = game.mapBlips.filter((q) => q !== b);
 }
 
 // ---------------------------------------------------------------- subtitles (GTA style: "Name: line", bottom center)
@@ -313,12 +318,33 @@ function subtitle(game, who, text, ms = 3200, color = '#ffd25a', now = false) {
   if (!subEl) {
     subEl = document.createElement('div');
     subEl.style.cssText =
-      'position:fixed;left:50%;bottom:12%;transform:translateX(-50%);max-width:62vw;text-align:center;z-index:40;pointer-events:none;' +
-      'font:600 20px/1.35 Inter,system-ui,sans-serif;color:#fff;text-shadow:0 2px 3px #000,0 0 8px rgba(0,0,0,.8);opacity:0;transition:opacity .18s';
+      'position:fixed;left:50%;bottom:12%;transform:translateX(-50%);max-width:92vw;text-align:center;z-index:40;pointer-events:none;' +
+      'font:600 20px/1.35 Inter,system-ui,sans-serif;color:#fff;text-shadow:0 2px 3px #000,0 0 8px rgba(0,0,0,.8);opacity:0;transition:opacity .18s;' +
+      'white-space:nowrap;overflow:hidden';
     document.body.appendChild(subEl);
   }
-  subQ.push({ who, text, ms, color });
-  if (subQ.length > 4) subQ.shift();
+  // always one line (src/story/ui.js oneLineParts): a long line becomes consecutive parts, each its share of `ms`
+  const shownWho = who ? who + ':' : '';
+  const parts = oneLineParts(
+    shownWho,
+    String(text),
+    'Inter, system-ui, sans-serif',
+    {
+      px: 20,
+      minPx: 17,
+    },
+  );
+  const total = parts.reduce((n, p) => n + p.text.length, 0) || 1;
+  for (const p of parts) {
+    subQ.push({
+      who,
+      text: p.text,
+      px: p.px,
+      ms: (ms * p.text.length) / total,
+      color,
+    });
+  }
+  while (subQ.length > 8) subQ.shift();
   if (subT <= 0) nextSub();
 }
 function nextSub() {
@@ -329,7 +355,9 @@ function nextSub() {
     return;
   }
   subEl.innerHTML =
-    (s.who ? `<span style="color:${s.color}">${esc(s.who)}:</span> ` : '') + esc(s.text);
+    (s.who ? `<span style="color:${s.color}">${esc(s.who)}:</span> ` : '') +
+    esc(s.text);
+  subEl.style.fontSize = (s.px || 20) + 'px';
   subEl.style.opacity = '1';
   subT = s.ms / 1000;
 }
@@ -340,7 +368,10 @@ function subTick(dt) {
   }
 }
 const esc = (t) =>
-  String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  String(t).replace(
+    /[&<>]/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c],
+  );
 
 // ---------------------------------------------------------------- timer / status pill (top center; one owner at a time)
 let pillEl = null,
@@ -366,7 +397,9 @@ export function pill(owner, html, warn = false) {
     pillEl.innerHTML = html;
     pillEl._h = html;
   }
-  pillEl.style.borderColor = warn ? 'rgba(255,90,80,.8)' : 'rgba(255,255,255,.14)';
+  pillEl.style.borderColor = warn
+    ? 'rgba(255,90,80,.8)'
+    : 'rgba(255,255,255,.14)';
   pillEl.style.opacity = '1';
 }
 export const clock = (s) => {
@@ -380,7 +413,14 @@ export function sfx(game, name, pos, volume = 0.8) {
     game.audio?.play?.(
       name,
       pos
-        ? { position: { x: pos.x, y: (pos.y ?? game.player.position.y) + 1, z: pos.z }, volume }
+        ? {
+            position: {
+              x: pos.x,
+              y: (pos.y ?? game.player.position.y) + 1,
+              z: pos.z,
+            },
+            volume,
+          }
         : { volume },
     );
   } catch (e) {
@@ -395,7 +435,11 @@ function earn(game, amount, memo, from, category = 'activities') {
   sfx(game, 'cash', game.player.position, 0.7);
 }
 /** returns true when paid */
-function pay(game, amount, { to, memo, place, category = 'leisure', accepts } = {}) {
+function pay(
+  game,
+  amount,
+  { to, memo, place, category = 'leisure', accepts } = {},
+) {
   amount = Math.round(amount);
   if (!game.wallet?.pay) {
     if ((game.player.money || 0) < amount) return false;
@@ -447,8 +491,10 @@ export function findShore(game, x, z, o = {}) {
       }
     if (
       !open ||
-      depth(x + dx * (wet + (o.depthAt ?? 9)), z + dz * (wet + (o.depthAt ?? 9))) <
-        (o.minDepth ?? 0.7)
+      depth(
+        x + dx * (wet + (o.depthAt ?? 9)),
+        z + dz * (wet + (o.depthAt ?? 9)),
+      ) < (o.minDepth ?? 0.7)
     )
       continue;
     if (!best || wet < best.wet) best = { wet, dx, dz };
@@ -472,11 +518,16 @@ const NOT_STREET =
 const ACCEPT = {
   gang: (m) =>
     m.role === 'gang' ||
-    (m.g === 'm' && !NOT_STREET.test(m.role) && !/retiree/.test(m.role) && (m.years ?? 30) < 45),
+    (m.g === 'm' &&
+      !NOT_STREET.test(m.role) &&
+      !/retiree/.test(m.role) &&
+      (m.years ?? 30) < 45),
   rough: (m) =>
-    m.role === 'homeless' || (m.g === 'm' && !NOT_STREET.test(m.role) && (m.years ?? 40) > 24),
+    m.role === 'homeless' ||
+    (m.g === 'm' && !NOT_STREET.test(m.role) && (m.years ?? 40) > 24),
   security: (m) =>
-    m.g === 'm' && /security|bouncer|bodybuilder|police|gang|worker|construction/.test(m.role),
+    m.g === 'm' &&
+    /security|bouncer|bodybuilder|police|gang|worker|construction/.test(m.role),
 };
 export function castPed(game, pos, outfit, tries = 5, any = false) {
   const ok = ACCEPT[outfit] || (() => true);
@@ -516,7 +567,8 @@ export function castPed(game, pos, outfit, tries = 5, any = false) {
   return null;
 }
 /** is this ped still the one castPed gave us (the crowd recycles peds when its pool runs dry)? */
-export const stillOurs = (p) => !!(p && p.active && !p.dead && p._actChar && tok(p) === p._actChar);
+export const stillOurs = (p) =>
+  !!(p && p.active && !p.dead && p._actChar && tok(p) === p._actChar);
 function tok(p) {
   return p.identity || p.look || p.applied || p.char;
 }

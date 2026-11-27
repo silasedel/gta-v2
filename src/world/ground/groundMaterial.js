@@ -91,7 +91,12 @@ export function makeGroundMaterial(renderer, o = {}) {
 // user's ground scans, so city lots / verges match the terrain look (hex-tiled, no repeats). Recipes `keys` (2 or 3) are mixed by
 // two scales of world noise and texture height; earlier patches on the material (wear, edge blends) keep working.
 //   patchRecipeGround(mat, renderer, ['scrub', 'lawn', 'dirt'], { mix: [0.45, 0.72] })
-export function patchRecipeGround(mat, renderer, keys = ['scrub', 'lawn', 'dirt'], o = {}) {
+export function patchRecipeGround(
+  mat,
+  renderer,
+  keys = ['scrub', 'lawn', 'dirt'],
+  o = {},
+) {
   if (!mat || mat.userData.recipeGround) return mat;
   mat.userData.recipeGround = keys.join('+');
   const NC = keys.length,
@@ -104,7 +109,9 @@ export function patchRecipeGround(mat, renderer, keys = ['scrub', 'lawn', 'dirt'
     mat.needsUpdate = true;
   });
   const prev = mat.onBeforeCompile,
-    prevKey = mat.customProgramCacheKey ? mat.customProgramCacheKey.bind(mat) : () => '';
+    prevKey = mat.customProgramCacheKey
+      ? mat.customProgramCacheKey.bind(mat)
+      : () => '';
   mat.map = null;
   mat.normalMap = null;
   mat.roughnessMap = null;

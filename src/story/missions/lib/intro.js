@@ -10,16 +10,18 @@ export const PLACES = {
   // lib/marina.js): the crew meets here, the floatplane comes back here
   marina: { x: -1430, z: 5718, heading: -2.47 },
   // the drop plane comes in over the island from the ocean side and flies the drop line north-west over the
-  // turquoise flats of the bay
+  // turquoise flats of the bay. User (Nov 25): one dead straight line (no zigzag), down the open water between Key
+  // Largo and the islands; the bales go at points 2-7 (95 m apart), the first ~190 m out from the dock
   planeIn: { x: -1150, z: 6080 },
   dropLine: [
-    { x: -1470, z: 5640 },
-    { x: -1540, z: 5520 },
-    { x: -1600, z: 5410 },
-    { x: -1660, z: 5290 },
-    { x: -1720, z: 5180 },
-    { x: -1780, z: 5070 },
-    { x: -1830, z: 4980 },
+    { x: -1475, z: 5630 },
+    { x: -1520, z: 5546 },
+    { x: -1565, z: 5463 },
+    { x: -1610, z: 5379 },
+    { x: -1655, z: 5296 },
+    { x: -1701, z: 5212 },
+    { x: -1746, z: 5128 },
+    { x: -1791, z: 5045 },
   ],
   // the mouth of the mangrove channels on the north shore of the bay (the boat run to the Glades starts here)
   gladesMouth: { x: -2050, z: 4100, heading: Math.PI },
@@ -50,9 +52,9 @@ export const CAST = {
 // floatplane in golden light, home at night).
 export const HOURS = {
   marina: 15.2,
-  swamp: 17.4,
+  swamp: 17.9,
   seaplane: 18.1,
-  home: 21.4,
+  home: 20.5,
 };
 
 // Load the people a mission stages (under the black of its start), so spawnPosed gets the real person and not a
@@ -66,7 +68,8 @@ export function loadCast(ids, ms = 8000) {
 // Nico's house anchors in world space (src/world/setpieces/nicoHouse), with the set piece spot as a fallback
 export function house(game, name = 'spawnYard') {
   const a = game.nicoHouse?.anchors?.[name];
-  if (a?.pos) return { x: a.pos.x, y: a.pos.y, z: a.pos.z, heading: a.heading || 0 };
+  if (a?.pos)
+    return { x: a.pos.x, y: a.pos.y, z: a.pos.z, heading: a.heading || 0 };
   return { x: -1008, z: 5174, heading: 0.42 };
 }
 
@@ -143,7 +146,10 @@ export function placeBoat(boat, at, heading) {
     boat.body.setAngvel({ x: 0, y: 0, z: 0 }, true);
     if (heading !== undefined) {
       const h = heading / 2;
-      boat.body.setRotation({ x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, true);
+      boat.body.setRotation(
+        { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) },
+        true,
+      );
     }
   } catch (e) {
     console.warn('[intro2] place boat', e);
@@ -157,7 +163,12 @@ export async function spawnPlane(ctx, name, type, at, opts = {}) {
   const sea = game.city?.seaLevel ?? -0.12;
   let A = null;
   try {
-    A = await game.air?.spawn?.(type, { x: at.x, y: at.y ?? sea, z: at.z }, at.heading || 0, opts);
+    A = await game.air?.spawn?.(
+      type,
+      { x: at.x, y: at.y ?? sea, z: at.z },
+      at.heading || 0,
+      opts,
+    );
   } catch (e) {
     console.warn('[intro2] plane', e);
   }
@@ -192,7 +203,10 @@ export function takeBoat(ctx, name, at) {
     );
     return v;
   }
-  const b = ctx.spawnBoat(name, 'console', at, { color: 0xf4f4f0, keepOnPass: true });
+  const b = ctx.spawnBoat(name, 'console', at, {
+    color: 0xf4f4f0,
+    keepOnPass: true,
+  });
   if (b) b.intro2 = true;
   boardBoat(game, b);
   return b;
@@ -296,9 +310,15 @@ export function standAt(game, at) {
   }
 }
 
-// The gang's floatplane is white and red (storyboard panel 12): this plane's own copy of the livery material turns the
+// The gang's floatplane is white and blue now (user, Nov 20; was red, storyboard panel 12): this plane's own copy of the livery material turns the
 // blue trim red (a hue swap in the shader); the other floatplanes in the game keep theirs. Cleaned up with the mission.
 export function redLivery(ctx, A) {
+  // user (Nov 20): the gang's floatplane keeps its native blue trim instead of red; ?redplane=1 = the old red livery
+  if (
+    typeof location === 'undefined' ||
+    !/[?&]redplane=1\b/.test(location.search)
+  )
+    return;
   const mesh = A?.mesh;
   if (!mesh) return;
   const swapped = [];
@@ -331,4 +351,50 @@ export function redLivery(ctx, A) {
     },
     { keepOnPass: true },
   );
+}
+
+// ---------------------------------------------------------------- a mission-scoped grade (the swamp)
+// The swamp at golden hour read washed out: the haze veil (scene fog) and the late sun flattened the hammock. While a
+// mission holds it, the environment's per-frame update is followed by a moodier grade: less fog veil, a touch less
+// exposure. Several holders share one wrapper; if someone wraps the update on top of it, it stays in the chain as a
+// pass-through once nobody holds it.
+const mood = { holders: 0, fog: 1, exposure: 1, inner: null, wrapper: null };
+export function holdMood(ctx, { fog = 0.35, exposure = 0.82 } = {}) {
+  const game = ctx.game;
+  const E = game.env;
+  if (!E?.update) return () => {};
+  if (!mood.wrapper) {
+    const inner = E.update;
+    mood.inner = inner;
+    mood.wrapper = function envUpdateIntroMood(dt) {
+      const r = inner.call(this, dt);
+      if (mood.holders > 0) {
+        if (game.scene?.fog && 'density' in game.scene.fog)
+          game.scene.fog.density *= mood.fog;
+        if (game.renderer && mood.exposure !== 1) {
+          E.exposure *= mood.exposure;
+          game.renderer.toneMappingExposure = E.exposure;
+        }
+      }
+      return r;
+    };
+    E.update = mood.wrapper;
+  }
+  mood.fog = fog;
+  mood.exposure = exposure;
+  mood.holders++;
+  // let go early (or at the mission's cleanup, whichever comes first)
+  let held = true;
+  const release = () => {
+    if (!held) return;
+    held = false;
+    mood.holders = Math.max(0, mood.holders - 1);
+    if (mood.holders === 0 && E.update === mood.wrapper) {
+      E.update = mood.inner;
+      mood.wrapper = null;
+      mood.inner = null;
+    }
+  };
+  ctx.track(mood, release);
+  return release;
 }

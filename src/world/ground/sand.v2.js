@@ -7,7 +7,15 @@ import * as THREE from 'three';
 import { makeSandMaterial } from './sandMaterial.js';
 export const order = 60;
 const BASE = (import.meta.env && import.meta.env.BASE_URL) || '/';
-const SANDY = new Set(['sand', 'dune', 'beach', 'damp', 'shell', 'island', 'sandbar']);
+const SANDY = new Set([
+  'sand',
+  'dune',
+  'beach',
+  'damp',
+  'shell',
+  'island',
+  'sandbar',
+]);
 
 export async function initV2(game) {
   const areas = [],
@@ -38,8 +46,10 @@ export async function initV2(game) {
           lr = dx * s + dz * c,
           lz = lr - a.cz,
           ex = a.exclude;
-        if (ex && lx > ex[0] && lx < ex[1] && lr > ex[2] && lr < ex[3]) return null;
-        if ((lx * lx) / (a.rx * a.rx) + (lz * lz) / (a.rz * a.rz) <= 1) return { y: a.y, area: a };
+        if (ex && lx > ex[0] && lx < ex[1] && lr > ex[2] && lr < ex[3])
+          return null;
+        if ((lx * lx) / (a.rx * a.rx) + (lz * lz) / (a.rz * a.rz) <= 1)
+          return { y: a.y, area: a };
       }
       try {
         const k = game.surfaceAt?.(x, z) ?? game.city?.surfaceAt?.(x, z);

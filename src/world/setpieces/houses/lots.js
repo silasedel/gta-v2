@@ -46,7 +46,8 @@ function cellsOf(l) {
   l._bb = [x0, x1, z0, z1];
   const out = [];
   for (let i = Math.floor(x0 / CELL); i <= Math.floor(x1 / CELL); i++)
-    for (let j = Math.floor(z0 / CELL); j <= Math.floor(z1 / CELL); j++) out.push(key(i, j));
+    for (let j = Math.floor(z0 / CELL); j <= Math.floor(z1 / CELL); j++)
+      out.push(key(i, j));
   return out;
 }
 // distance from (x, z) to the lot rectangle (0 inside); the strip to the road (driveway apron) counts as part of the lot
@@ -67,13 +68,16 @@ function distTo(l, x, z) {
 }
 
 // ?nohouses in the page URL turns the generator off (A/B measurements): the city and world-dressing draw their own boxes again
-const OFF = typeof location !== 'undefined' && /[?&]nohouses\b/.test(location.search || '');
+const OFF =
+  typeof location !== 'undefined' &&
+  /[?&]nohouses\b/.test(location.search || '');
 export const lots = {
   enabled: !OFF,
   list: new Map(),
   // ---- map footprints the generator draws (city builder skips them) ----
   claims(b) {
-    if (!lots.enabled || !b || b.part || !b.rings || b.rings.length !== 1) return false;
+    if (!lots.enabled || !b || b.part || !b.rings || b.rings.length !== 1)
+      return false;
     if (b._houseClaim !== undefined) return b._houseClaim;
     const r = b.rings[0],
       st = b.style,
@@ -111,7 +115,13 @@ export const lots = {
         }
         bb = b._hbb = [a0, a1, c0, c1];
       }
-      if (x > bb[0] - pad && x < bb[1] + pad && z > bb[2] - pad && z < bb[3] + pad) return true;
+      if (
+        x > bb[0] - pad &&
+        x < bb[1] + pad &&
+        z > bb[2] - pad &&
+        z < bb[3] + pad
+      )
+        return true;
     }
     return false;
   },
@@ -135,7 +145,9 @@ export const lots = {
     return false;
   },
   townPending(x, z) {
-    return lots.towns.some((t) => !t.planned && Math.hypot(t.x - x, t.z - z) < (t.R || 400) + 250);
+    return lots.towns.some(
+      (t) => !t.planned && Math.hypot(t.x - x, t.z - z) < (t.R || 400) + 250,
+    );
   },
   add(l) {
     if (lots.list.has(l.id)) lots.remove(l.id);
@@ -163,8 +175,16 @@ export const lots = {
   near(x, z, r, out = []) {
     out.length = 0;
     const seen = new Set();
-    for (let i = Math.floor((x - r) / CELL); i <= Math.floor((x + r) / CELL); i++)
-      for (let j = Math.floor((z - r) / CELL); j <= Math.floor((z + r) / CELL); j++) {
+    for (
+      let i = Math.floor((x - r) / CELL);
+      i <= Math.floor((x + r) / CELL);
+      i++
+    )
+      for (
+        let j = Math.floor((z - r) / CELL);
+        j <= Math.floor((z + r) / CELL);
+        j++
+      ) {
         const a = grid.get(key(i, j));
         if (!a) continue;
         for (const l of a) {

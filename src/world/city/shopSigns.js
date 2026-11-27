@@ -88,7 +88,9 @@ export function shopSignAtlas() {
       y = Math.floor(i / COLS) * CH,
       st = STY[(hash(i * 3.7) * STY.length) | 0];
     const name =
-      A1[(hash(i * 1.3) * A1.length) | 0] + ' ' + A2[(hash(i * 2.9 + 5) * A2.length) | 0];
+      A1[(hash(i * 1.3) * A1.length) | 0] +
+      ' ' +
+      A2[(hash(i * 2.9 + 5) * A2.length) | 0];
     g.fillStyle = st[0];
     g.fillRect(x, y, CW, CH);
     g.strokeStyle = st[2];
@@ -151,9 +153,20 @@ export function signQuad(batch, A, cell, q, n, col) {
     [u0, v1],
   ];
   for (const k of [0, 1, 2, 0, 2, 3])
-    batch.vert(q[k][0], q[k][1], q[k][2], n[0], n[1], n[2], uv[k][0], uv[k][1], col);
+    batch.vert(
+      q[k][0],
+      q[k][1],
+      q[k][2],
+      n[0],
+      n[1],
+      n[2],
+      uv[k][0],
+      uv[k][1],
+      col,
+    );
 }
 // night glow: back-lit letters follow the street lamps
 export function updateSignGlow(lampI) {
-  if (atlas) atlas.mat.emissiveIntensity = 0.08 + Math.min(1, (lampI || 0) / 6) * 1.1;
+  if (atlas)
+    atlas.mat.emissiveIntensity = 0.08 + Math.min(1, (lampI || 0) / 6) * 1.1;
 }

@@ -60,14 +60,16 @@ function readAccessor(g, idx) {
     ? { 5120: 127, 5121: 255, 5122: 32767, 5123: 65535 }[acc.componentType] || 1
     : 1;
   for (let i = 0; i < acc.count; i++)
-    for (let c = 0; c < n; c++) out[i * n + c] = dv[rd](base + i * stride + c * es, true) / norm;
+    for (let c = 0; c < n; c++)
+      out[i * n + c] = dv[rd](base + i * stride + c * es, true) / norm;
   return { data: out, n, count: acc.count };
 }
 export function decodePrim(g, prim) {
   const ext = prim.extensions?.KHR_draco_mesh_compression;
   if (!ext) {
     const attrs = {};
-    for (const [k, ai] of Object.entries(prim.attributes)) attrs[k] = readAccessor(g, ai);
+    for (const [k, ai] of Object.entries(prim.attributes))
+      attrs[k] = readAccessor(g, ai);
     const count = attrs.POSITION.count;
     let idx;
     if (prim.indices !== undefined) {
@@ -77,7 +79,11 @@ export function decodePrim(g, prim) {
     return { attrs, idx, count };
   }
   const bv = g.json.bufferViews[ext.bufferView];
-  const data = new Int8Array(g.bin.buffer, g.bin.byteOffset + (bv.byteOffset || 0), bv.byteLength);
+  const data = new Int8Array(
+    g.bin.buffer,
+    g.bin.byteOffset + (bv.byteOffset || 0),
+    bv.byteLength,
+  );
   const dec = new D.Decoder(),
     buf = new D.DecoderBuffer();
   buf.Init(data, data.byteLength);
@@ -93,7 +99,11 @@ export function decodePrim(g, prim) {
     const bytes = np * n * 4,
       ptr = D._malloc(bytes);
     dec.GetAttributeDataArrayForAllPoints(mesh, at, D.DT_FLOAT32, bytes, ptr);
-    attrs[name] = { data: new Float32Array(D.HEAPF32.buffer, ptr, np * n).slice(), n, count: np };
+    attrs[name] = {
+      data: new Float32Array(D.HEAPF32.buffer, ptr, np * n).slice(),
+      n,
+      count: np,
+    };
     D._free(ptr);
   }
   const ib = nf * 3 * 4,
@@ -139,7 +149,12 @@ export function writeGlb(file, g, prims) {
       imgMap.set(
         im.bufferView,
         pushView(
-          Buffer.from(g.bin.subarray(bv.byteOffset || 0, (bv.byteOffset || 0) + bv.byteLength)),
+          Buffer.from(
+            g.bin.subarray(
+              bv.byteOffset || 0,
+              (bv.byteOffset || 0) + bv.byteLength,
+            ),
+          ),
         ),
       );
     im.bufferView = imgMap.get(im.bufferView);
@@ -172,8 +187,12 @@ export function writeGlb(file, g, prims) {
         accs.push(acc);
         attributes[k] = accs.length - 1;
       }
-      const ia = d.count < 65536 ? Uint16Array.from(d.idx) : Uint32Array.from(d.idx);
-      const iv = pushView(Buffer.from(ia.buffer, ia.byteOffset, ia.byteLength), 34963);
+      const ia =
+        d.count < 65536 ? Uint16Array.from(d.idx) : Uint32Array.from(d.idx);
+      const iv = pushView(
+        Buffer.from(ia.buffer, ia.byteOffset, ia.byteLength),
+        34963,
+      );
       accs.push({
         bufferView: iv,
         componentType: ia instanceof Uint16Array ? 5123 : 5125,
@@ -192,7 +211,9 @@ export function writeGlb(file, g, prims) {
   const binBuf = Buffer.concat(chunks);
   const binPad = Buffer.alloc((4 - (binBuf.length % 4)) % 4);
   J.buffers = [{ byteLength: binBuf.length + binPad.length }];
-  J.extensionsUsed = (J.extensionsUsed || []).filter((e) => e !== 'KHR_draco_mesh_compression');
+  J.extensionsUsed = (J.extensionsUsed || []).filter(
+    (e) => e !== 'KHR_draco_mesh_compression',
+  );
   J.extensionsRequired = (J.extensionsRequired || []).filter(
     (e) => e !== 'KHR_draco_mesh_compression',
   );
@@ -204,7 +225,8 @@ export function writeGlb(file, g, prims) {
   const head = Buffer.alloc(12);
   head.writeUInt32LE(0x46546c67, 0);
   head.writeUInt32LE(2, 4);
-  const total = 12 + 8 + js.length + jsPad.length + 8 + binBuf.length + binPad.length;
+  const total =
+    12 + 8 + js.length + jsPad.length + 8 + binBuf.length + binPad.length;
   head.writeUInt32LE(total, 8);
   const jh = Buffer.alloc(8);
   jh.writeUInt32LE(js.length + jsPad.length, 0);
@@ -212,5 +234,8 @@ export function writeGlb(file, g, prims) {
   const bh = Buffer.alloc(8);
   bh.writeUInt32LE(binBuf.length + binPad.length, 0);
   bh.writeUInt32LE(0x004e4942, 4);
-  fs.writeFileSync(file, Buffer.concat([head, jh, js, jsPad, bh, binBuf, binPad]));
+  fs.writeFileSync(
+    file,
+    Buffer.concat([head, jh, js, jsPad, bh, binBuf, binPad]),
+  );
 }

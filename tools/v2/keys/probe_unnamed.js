@@ -17,7 +17,8 @@
     const m = Array.isArray(o.material) ? o.material[0] : o.material;
     let path = [];
     let q = o;
-    for (let k = 0; k < 6 && q; k++, q = q.parent) path.push(q.type + ':' + (q.name || ''));
+    for (let k = 0; k < 6 && q; k++, q = q.parent)
+      path.push(q.type + ':' + (q.name || ''));
     out.push({
       n,
       count: o.count,

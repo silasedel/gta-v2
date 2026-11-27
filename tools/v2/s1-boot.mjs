@@ -44,7 +44,8 @@ await withBrowser({ width: 1920, height: 1080, maxSeconds: 900 }, async (b) => {
     const pr = (await b.send('Profiler.stop')).result.profile;
     const nodes = new Map(pr.nodes.map((n) => [n.id, n]));
     const parent = new Map();
-    for (const n of pr.nodes) for (const c of n.children || []) parent.set(c, n.id);
+    for (const n of pr.nodes)
+      for (const c of n.children || []) parent.set(c, n.id);
     const cnt = new Map();
     for (const sId of pr.samples) cnt.set(sId, (cnt.get(sId) || 0) + 1);
     const dt = (pr.endTime - pr.startTime) / 1000 / pr.samples.length; // ms per sample
@@ -151,7 +152,9 @@ await withBrowser({ width: 1920, height: 1080, maxSeconds: 900 }, async (b) => {
     sumOver200: fr.filter((x) => x > 200).reduce((p, c) => p + c, 0),
   };
   if (b.errors.length)
-    rep.errors = [...new Set(b.errors)].filter((e) => !/favicon/.test(e)).slice(0, 12);
+    rep.errors = [...new Set(b.errors)]
+      .filter((e) => !/favicon/.test(e))
+      .slice(0, 12);
 });
 const longs = rep.long.slice().sort((x, y) => y[1] - x[1]);
 console.log(
@@ -166,8 +169,13 @@ for (const s of rep.stages
   .slice()
   .sort((x, y) => y[2] - x[2])
   .slice(0, TOP))
-  console.log(`  ${String(s[2]).padStart(6)} ms  @${String(s[1]).padStart(6)}  ${s[0]}`);
-console.log('\nWorst long tasks [start, ms]:', JSON.stringify(longs.slice(0, 15)));
+  console.log(
+    `  ${String(s[2]).padStart(6)} ms  @${String(s[1]).padStart(6)}  ${s[0]}`,
+  );
+console.log(
+  '\nWorst long tasks [start, ms]:',
+  JSON.stringify(longs.slice(0, 15)),
+);
 console.log('\nLong animation frames (script attribution):');
 for (const f of rep.loaf
   .slice()
@@ -176,15 +184,19 @@ for (const f of rep.loaf
   console.log(`  @${f.t} ${f.ms} ms`, JSON.stringify(f.scripts));
 if (rep.slices?.length) {
   console.log('\nLong paced slices (ms, where the slice ended):');
-  for (const l of rep.slices.slice(0, 15)) console.log('  ' + l[0] + ' ms  ' + l[1]);
+  for (const l of rep.slices.slice(0, 15))
+    console.log('  ' + l[0] + ' ms  ' + l[1]);
 }
 if (rep.lines) {
   console.log('\nHot lines:');
   for (const l of rep.lines) console.log('  ' + l);
 }
 if (rep.busy) {
-  console.log('\nLongest busy stretches (profile), heaviest project functions inside:');
-  for (const b of rep.busy) console.log(`  @${b.t} ${b.ms} ms  ` + b.top.join(' | '));
+  console.log(
+    '\nLongest busy stretches (profile), heaviest project functions inside:',
+  );
+  for (const b of rep.busy)
+    console.log(`  @${b.t} ${b.ms} ms  ` + b.top.join(' | '));
 }
 if (rep.profIncl && o.full) {
   console.log('\nCPU inclusive (boot):');
@@ -194,4 +206,7 @@ if (rep.profIncl && o.full) {
 }
 if (rep.errors) console.log('\nERRORS', rep.errors.join('\n'));
 fs.mkdirSync('docs/v2/reports', { recursive: true });
-fs.writeFileSync(`docs/v2/reports/stage1-boot-${SET}.json`, JSON.stringify(rep, null, 1));
+fs.writeFileSync(
+  `docs/v2/reports/stage1-boot-${SET}.json`,
+  JSON.stringify(rep, null, 1),
+);

@@ -69,7 +69,14 @@ export function createPainter({ width, designW, designH, seed = 1 }) {
   // raise a pictorial shape: cls 'art' | 'back'; margin = dark cut edge kept around it (also part of the silhouette)
   P.raise = (
     path,
-    { level = 0.8, cls = 'art', margin = 0, edge = '#0c2533', sil = true, flatDetail = true } = {},
+    {
+      level = 0.8,
+      cls = 'art',
+      margin = 0,
+      edge = '#0c2533',
+      sil = true,
+      flatDetail = true,
+    } = {},
   ) => {
     const x = P[cls];
     x.fillStyle = gray(level);
@@ -166,7 +173,16 @@ export function createPainter({ width, designW, designH, seed = 1 }) {
     P.c.restore();
   };
   // airbrush-soft elliptical blob (use inside P.within)
-  P.blob = (x, y, rx, ry, color, alpha = 0.5, rot = 0, comp = 'source-over') => {
+  P.blob = (
+    x,
+    y,
+    rx,
+    ry,
+    color,
+    alpha = 0.5,
+    rot = 0,
+    comp = 'source-over',
+  ) => {
     const c = P.c;
     c.save();
     c.translate(x, y);
@@ -234,7 +250,9 @@ export function createPainter({ width, designW, designH, seed = 1 }) {
           ox = -Math.sin(a) * o,
           oy = Math.cos(a) * o,
           light = R() < 0.5;
-        c.strokeStyle = light ? `rgba(255,255,255,${al * 0.45})` : `rgba(0,0,0,${al * 0.4})`;
+        c.strokeStyle = light
+          ? `rgba(255,255,255,${al * 0.45})`
+          : `rgba(0,0,0,${al * 0.4})`;
         c.lineWidth = Math.max(0.35, ww * 0.1);
         c.beginPath();
         c.moveTo(x + ox, y + oy);
@@ -306,7 +324,11 @@ export function createPainter({ width, designW, designH, seed = 1 }) {
         t = i / (n - 1);
       let w = lerp(w0, w1, t) / 2;
       if (taper)
-        w *= Math.min(1, smooth(0, taper, t) * 0.85 + 0.15, smooth(0, taper, 1 - t) * 0.85 + 0.15);
+        w *= Math.min(
+          1,
+          smooth(0, taper, t) * 0.85 + 0.15,
+          smooth(0, taper, 1 - t) * 0.85 + 0.15,
+        );
       L.push([sp[i][0] - (dy / l) * w, sp[i][1] + (dx / l) * w]);
       Rr.push([sp[i][0] + (dy / l) * w, sp[i][1] - (dx / l) * w]);
     }
@@ -317,7 +339,13 @@ export function createPainter({ width, designW, designH, seed = 1 }) {
     p.closePath();
     return p;
   };
-  P.liner = (pts, w0, w1, color, { alpha = 1, taper = 0.25, groove = 0, seg = 12 } = {}) => {
+  P.liner = (
+    pts,
+    w0,
+    w1,
+    color,
+    { alpha = 1, taper = 0.25, groove = 0, seg = 12 } = {},
+  ) => {
     const p = P.linerPath(pts, w0, w1, { taper, seg });
     P.c.save();
     P.c.globalAlpha = alpha;
@@ -390,7 +418,8 @@ export function createPainter({ width, designW, designH, seed = 1 }) {
           const t = Math.min(1, dist[i] / bevelPx),
             prof = Math.sin((t * Math.PI) / 2);
           out[i] =
-            lv[i] * (0.25 + 0.75 * prof) + 0.045 * lv[i] * Math.min(1, dist[i] / (bevelPx * 4));
+            lv[i] * (0.25 + 0.75 * prof) +
+            0.045 * lv[i] * Math.min(1, dist[i] / (bevelPx * 4));
         }
       return { h: out, m };
     };
@@ -464,7 +493,9 @@ export function createPainter({ width, designW, designH, seed = 1 }) {
         let sh =
           1 +
           o.bake *
-            (facet * (gold > 0.5 ? 0.3 : 0.14) - Math.max(0, cav) * 0.5 + Math.max(0, -cav) * 0.12);
+            (facet * (gold > 0.5 ? 0.3 : 0.14) -
+              Math.max(0, cav) * 0.5 +
+              Math.max(0, -cav) * 0.12);
         // brush-wide streaks in the paint film
         const br = fbm(ux * 0.9, uy * 0.07, 3, sd + 5) - 0.5;
         sh *= 1 + br * 0.07;
@@ -473,7 +504,10 @@ export function createPainter({ width, designW, designH, seed = 1 }) {
         b *= sh;
         // sun fade: strongest high on the board, reds go first
         const fn = fbm(ux * 0.006, uy * 0.008, 3, sd + 11);
-        let fd = o.fade * (0.1 + 0.34 * fn + 0.2 * (1 - uy / designH)) * (1 - gold * 0.75);
+        let fd =
+          o.fade *
+          (0.1 + 0.34 * fn + 0.2 * (1 - uy / designH)) *
+          (1 - gold * 0.75);
         const lum = 0.3 * r + 0.59 * g + 0.11 * b,
           redness = clamp((r - Math.max(g, b)) / 110);
         fd *= 1 + redness * 0.9;
@@ -486,14 +520,23 @@ export function createPainter({ width, designW, designH, seed = 1 }) {
         let gr =
           o.grime *
           (Math.max(0, st - 0.52) * 1.5 * (0.45 + 0.55 * st2) +
-            0.3 * smooth(designH * 0.72, designH, uy) * fbm(ux * 0.02, uy * 0.03, 3, sd + 31));
-        gr += o.grime * 0.26 * Math.exp(-e / 14) * fbm(ux * 0.03, uy * 0.03, 2, sd + 33);
+            0.3 *
+              smooth(designH * 0.72, designH, uy) *
+              fbm(ux * 0.02, uy * 0.03, 3, sd + 31));
+        gr +=
+          o.grime *
+          0.26 *
+          Math.exp(-e / 14) *
+          fbm(ux * 0.03, uy * 0.03, 2, sd + 33);
         gr = clamp(gr, 0, 0.6);
         r = lerp(r, 58, gr);
         g = lerp(g, 62, gr);
         b = lerp(b, 50, gr);
         // salt bloom: pale haze in patches
-        const sa = o.salt * Math.max(0, fbm(ux * 0.012, uy * 0.016, 4, sd + 41) - 0.56) * 1.6;
+        const sa =
+          o.salt *
+          Math.max(0, fbm(ux * 0.012, uy * 0.016, 4, sd + 41) - 0.56) *
+          1.6;
         r = lerp(r, 232, sa * 0.5);
         g = lerp(g, 232, sa * 0.5);
         b = lerp(b, 226, sa * 0.5);
@@ -584,11 +627,22 @@ export function createPainter({ width, designW, designH, seed = 1 }) {
       oxx = oC.getContext('2d');
     oxx.putImageData(new ImageData(orm, W, H), 0, 0);
     // silhouette polygon in 0..1 UV (v down), grown slightly
-    const outline = traceOutline(mask, W, H, Math.max(2, Math.round(W / 700))).map(([px, py]) => [
-      px / W,
-      py / H,
-    ]);
-    return { color: bleed, colorCut: out, normal: nC, orm: oC, outline, width: W, height: H, mask };
+    const outline = traceOutline(
+      mask,
+      W,
+      H,
+      Math.max(2, Math.round(W / 700)),
+    ).map(([px, py]) => [px / W, py / H]);
+    return {
+      color: bleed,
+      colorCut: out,
+      normal: nC,
+      orm: oC,
+      outline,
+      width: W,
+      height: H,
+      mask,
+    };
   };
   return P;
 }

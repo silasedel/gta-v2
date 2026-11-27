@@ -18,9 +18,20 @@ import { buildTitleScenes } from './titleShots.js';
 import { openSettingsScreen } from './settingsScreen.js';
 import { openWardrobeStage } from './wardrobeStage.js';
 import { createLoadScreen } from './loadScreen.js';
+import {
+  STORY_LOAD,
+  measureFirstShot,
+  preloadIntro,
+  waitFirstStep,
+} from '../../story/storyLoad.js';
 import * as loadingMusic from '../../audio/loadingMusic.js';
 import { mountMusicMute } from './musicMute.js';
 import creditsText from '../../../CREDITS.md?raw';
+import {
+  SHOWCASE,
+  prepareShowcase,
+  runShowcase,
+} from '../../story/showcase.js';
 
 export const order = 950;
 
@@ -51,7 +62,8 @@ export async function initV2(game) {
   const params = new URLSearchParams(location.search);
   const forced = params.get('menu');
   const enabled =
-    forced === '1' || (forced !== '0' && !params.has('nomenu') && !navigator.webdriver);
+    forced === '1' ||
+    (forced !== '0' && !params.has('nomenu') && !navigator.webdriver);
   const ctx = createUIContext(game);
   try {
     if (game.quality?.name && ctx.settings.get('gfxPreset') !== 'custom')
@@ -75,8 +87,10 @@ export async function initV2(game) {
       },
     });
   };
-  fe.openSettings = (o = {}) => overPause(o, (x) => openSettingsScreen(game, ctx, x));
-  fe.openWardrobe = (o = {}) => overPause(o, (x) => openWardrobeStage(game, ctx, cin, x));
+  fe.openSettings = (o = {}) =>
+    overPause(o, (x) => openSettingsScreen(game, ctx, x));
+  fe.openWardrobe = (o = {}) =>
+    overPause(o, (x) => openWardrobeStage(game, ctx, cin, x));
   if (enabled) startTitle(game, ctx, cin, fe, params);
 }
 
@@ -183,7 +197,9 @@ function startTitle(game, ctx, cin, fe, params) {
   // wide establishing shots only on the title (no close-up of Nico until the character model is final)
   if (!only) scenes = scenes.filter((s) => s.id !== 'keys_hero');
   if (only)
-    scenes = scenes.filter((s) => s.id === only).concat(scenes.filter((s) => s.id !== only));
+    scenes = scenes
+      .filter((s) => s.id === only)
+      .concat(scenes.filter((s) => s.id !== only));
   let si = -1,
     sceneTimer = 0,
     switching = false,
@@ -225,7 +241,12 @@ function startTitle(game, ctx, cin, fe, params) {
       game.timeOfDay = sc.hour ?? TITLE_HOURS_FALLBACK;
       cin.shot(sc.shot);
     }
-    cin.setLook({ letterbox: true, dof: true, flare: true, flareGain: sc.flareGain ?? 1 });
+    cin.setLook({
+      letterbox: true,
+      dof: true,
+      flare: true,
+      flareGain: sc.flareGain ?? 1,
+    });
     if (fe.screen === 'wardrobe') {
       switching = false;
       sceneTimer = 0;
@@ -283,7 +304,10 @@ function startTitle(game, ctx, cin, fe, params) {
     }
     if (
       !lockShot &&
-      sceneTimer > (sc?.shot?.dur ? Math.min(sc.shot.dur - 0.3, SHOT_SECONDS) : SHOT_SECONDS)
+      sceneTimer >
+        (sc?.shot?.dur
+          ? Math.min(sc.shot.dur - 0.3, SHOT_SECONDS)
+          : SHOT_SECONDS)
     ) {
       sceneTimer = -999;
       nextScene(false);
@@ -338,32 +362,61 @@ function startTitle(game, ctx, cin, fe, params) {
   let hasSave = false;
   const isDesktop = !!window.portSolanaDesktop?.isDesktop;
   // Story menu (Phase A, Nov 19): one big Play; a first-time player sees Play and a short row of small options.
-  // User (Nov 19): the intro story is being rewritten to include Mari. Until it is ready, Play drops you into free roam
-  // at the house like Free Roam does. ?intro=1 plays the current intro missions.
-  const INTRO_ON = typeof location !== 'undefined' && /[?&]intro=1\b/.test(location.search);
+  // Play starts the intro v2 story (Mari, then Nico: 14 missions, src/story/intro.js); it is on since the whole chain
+  // passed end to end in one session (Nov 20, tools/v2/story/intro2_play.mjs). Free Roam still skips it.
+  // ?intro=0 = Play drops you into free roam like before. (Automated test browsers never see this menu: `enabled`.)
+  const INTRO_ON =
+    typeof location === 'undefined' || !/[?&]intro=0\b/.test(location.search);
   // Play starts the intro or continues the story at the saved stage (src/story, game.story.beginPlay).
+  // Continue (Nov 21): loads the newest autosave exactly as it was (src/story/freeRoam.js); greyed out without one.
   const ITEMS = () =>
     [
       {
+        id: 'continue',
+        label: 'Continue',
+        hero: hasSave,
+        disabled: !hasSave,
+        sub: hasSave ? 'Load your latest autosave' : 'No autosave yet',
+      },
+      {
         id: 'play',
         label: 'Play',
-        hero: true,
-        sub: hasSave ? 'Continue the story' : 'Start the story in the Keys',
+        hero: !hasSave,
+        sub: hasSave ? 'The next story mission' : 'Start the story in the Keys',
       },
-      { id: 'freeroam', label: 'Free Roam', sub: 'Spawn at Nico’s house with the whole map open' },
+      {
+        id: 'freeroam',
+        label: 'Free Roam',
+        sub: 'Spawn at Nico’s house with the whole map open',
+      },
+      {
+        id: 'showcase',
+        label: 'Showcase',
+        sub: 'Jump straight into the five best parts (nothing is saved)',
+      },
       hasSave && {
         id: 'restart',
         label: 'Restart Story',
         sub: 'Erase your progress and begin again',
       },
       { id: 'multiplayer', label: 'Multiplayer', sub: 'Play with friends' },
-      { id: 'settings', label: 'Settings', sub: 'Graphics, audio, controls, display' },
+      {
+        id: 'settings',
+        label: 'Settings',
+        sub: 'Graphics, audio, controls, display',
+      },
       { id: 'credits', label: 'Credits', sub: 'Who made this, and what with' },
       isDesktop && { id: 'quit', label: 'Quit', sub: 'Close the game' },
     ].filter(Boolean);
   async function refreshSave() {
     try {
-      hasSave = !params.has('newgame') && !!(await game.save?.hasContinue?.());
+      const latest = params.has('newgame')
+        ? null
+        : await (game.story?.latestAutosave?.() ?? null);
+      hasSave = game.story?.latestAutosave
+        ? !!latest
+        : !params.has('newgame') && !!(await game.save?.hasContinue?.());
+      fe.continueMeta = latest || null;
     } catch (e) {
       hasSave = false;
     }
@@ -386,9 +439,17 @@ function startTitle(game, ctx, cin, fe, params) {
     menu.innerHTML = items.map((it, i) => menuItemHTML(it, i)).join('');
   }
   function menuItemHTML(it, i) {
-    const desc = it.id === 'play' && hasSave && fe.saveMeta ? saveLine(fe.saveMeta) : it.sub;
-    const cls = it.hero ? 'pm-item pm-hero' : 'pm-item pm-minor';
-    return `<button class="${cls}" data-nav data-id="${it.id}" style="--i:${i}">
+    const cont = fe.continueMeta?.meta;
+    const desc =
+      it.id === 'continue' && cont
+        ? saveLine({ ...cont, savedAt: fe.continueMeta.savedAt })
+        : it.sub;
+    const cls =
+      (it.hero ? 'pm-item pm-hero' : 'pm-item pm-minor') +
+      (it.hero && it.label.length > 5 ? ' pm-hero-long' : '') +
+      (it.disabled ? ' is-disabled' : '');
+    const off = it.disabled ? ' disabled aria-disabled="true"' : '';
+    return `<button class="${cls}" data-nav data-id="${it.id}"${off} style="--i:${i}">
         <span class="pm-idx">${it.hero ? '' : String(i).padStart(2, '0')}</span>
         <span class="pm-lab">${esc(ctx.t(it.label))}</span>
         <span class="pm-desc">${esc(desc)}</span></button>`;
@@ -405,14 +466,19 @@ function startTitle(game, ctx, cin, fe, params) {
         bits.push(
           d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) +
             ' ' +
-            d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }),
+            d.toLocaleTimeString(undefined, {
+              hour: 'numeric',
+              minute: '2-digit',
+            }),
         );
     }
     return bits.join(' · ') || 'Pick up where you left off';
   }
   const glyph = (code) => ctx.bindings.codeGlyph(code);
   function setHints(list) {
-    hints.innerHTML = list.map(([k, l]) => `<span>${k}${esc(l)}</span>`).join('');
+    hints.innerHTML = list
+      .map(([k, l]) => `<span>${k}${esc(l)}</span>`)
+      .join('');
   }
   const hintsMenu = () => setHints([]); // no control legend in the menus (user: minimal, GTA-like)
 
@@ -458,18 +524,24 @@ function startTitle(game, ctx, cin, fe, params) {
   menu.addEventListener('nav:focus', (e) => {
     const b = e.target.closest('.pm-item');
     if (b) {
-      menu.querySelectorAll('.pm-item').forEach((x) => x.classList.toggle('cur', x === b));
+      menu
+        .querySelectorAll('.pm-item')
+        .forEach((x) => x.classList.toggle('cur', x === b));
     }
   });
   menu.addEventListener('click', (e) => {
     const b = e.target.closest('.pm-item');
-    if (b) choose(b.dataset.id);
+    if (b && !b.disabled) choose(b.dataset.id);
   });
 
   function choose(id, o = {}) {
     switch (id) {
+      case 'continue':
+        // the quick title (quickTitle.js) hands over 'continue' too; without an autosave it is a Play
+        ctx.sfx('start');
+        play(hasSave ? 'continue' : 'play', o);
+        break;
       case 'play':
-      case 'continue': // quick title (quickTitle.js) still hands over its old ids
       case 'new':
         ctx.sfx('start');
         play('play', o);
@@ -481,6 +553,10 @@ function startTitle(game, ctx, cin, fe, params) {
       case 'restart':
         ctx.sfx('open');
         openRestartConfirm();
+        break;
+      case 'showcase':
+        ctx.sfx('open');
+        openShowcase();
         break;
       case 'multiplayer':
       case 'online':
@@ -580,6 +656,36 @@ function startTitle(game, ctx, cin, fe, params) {
       }
     });
   }
+  // Showcase: the five parts of the showcase video, in its order (src/story/showcase.js); a throwaway game, no saves
+  function openShowcase() {
+    const rows = SHOWCASE.map(
+      (s, i) =>
+        `<button class="ps-btn ghost pm-show-row" data-nav data-show="${esc(s.key)}">
+          <b>${i + 1}. ${esc(s.label)}</b><small>${esc(s.sub)}</small></button>`,
+    ).join('');
+    const h = openSub(
+      `
+      <div class="pm-card pm-showcase">
+        <div class="pm-card-h"><span class="pm-kicker">${icon('star')} Showcase</span>
+        <h2>Jump in</h2>
+        <p>Each one starts a fresh game straight at that part. Nothing is saved until you restart the game, so your
+        story save stays as it is.</p></div>
+        <div class="pm-show-list">${rows}</div>
+        <div class="pm-card-act"><button class="ps-btn ghost" data-nav data-act="back">Back</button></div>
+      </div>`,
+      'pm-sub-showcase',
+    );
+    h.root.addEventListener('click', (e) => {
+      const key = e.target.closest('[data-show]')?.dataset.show;
+      if (key) {
+        h.close();
+        ctx.sfx('start');
+        play('showcase', { showcase: key });
+        return;
+      }
+      if (e.target.closest('[data-act=back]')) h.close();
+    });
+  }
   function openCredits() {
     const html = mdLite(creditsText);
     const h = openSub(
@@ -651,13 +757,16 @@ function startTitle(game, ctx, cin, fe, params) {
 
   // ---------------------------------------------------------------- into the game
   let playing = false;
+  let showcaseKey = null;
   async function play(kind, o = {}) {
     if (playing) return;
     playing = true;
+    showcaseKey = kind === 'showcase' ? o.showcase : null;
     fe.screen = 'loading';
     scope?.pop();
     root.classList.add('leaving');
     const load = createLoading(game, ctx, kind, o.from);
+    measureFirstShot(game);
     await cin.crossfade(900);
     live = false;
     await new Promise((r) => setTimeout(r, 380));
@@ -675,6 +784,36 @@ function startTitle(game, ctx, cin, fe, params) {
       character()?.lookAt?.(null);
     } catch (e) {
       /* */
+    }
+    // Play into the intro (user, Nov 20): no free-roam pan-in at the house first. From the loading screen straight to
+    // black, and the first intro part (or the one in progress) starts there; its ready gate fades in on the opening
+    // cutscene once that place is loaded. Free Roam keeps the pan-in below.
+    const story = game.story;
+    // Continue goes into the intro only when its save sits between two intro parts
+    const intoIntro =
+      (kind === 'showcase' && showcaseKey === 'intro') ||
+      (INTRO_ON &&
+        !!story &&
+        (kind === 'continue'
+          ? !!(story.state?.resume || story.roamLocked?.())
+          : (kind === 'play' || kind === 'restart') &&
+            !!(story.state?.resume || story.nextIntro?.())));
+    // the story loading screen (src/story/storyLoad.js): the intro loads behind the screen, and the screen stays up
+    // until the first part has set up under it (no long black before the first shot)
+    if (intoIntro && STORY_LOAD) {
+      await intoIntroLoaded(kind, load);
+      return;
+    }
+    if (intoIntro) {
+      await cin.black(true, 300);
+      game.menuMusic = null;
+      loadingMusic.stop(game, 1.6);
+      root.remove();
+      load.close();
+      cin.end();
+      finish();
+      afterReveal(kind);
+      return;
     }
     game.cameraYaw = P.heading + Math.PI;
     game.cameraPitch = 0.22;
@@ -695,7 +834,10 @@ function startTitle(game, ctx, cin, fe, params) {
       dur: 1e6,
       fov: 42,
       aperture: 0.4,
-      from: { pos: [px - back.x * 26, py + 16, pz - back.z * 26], look: [px, py + 1, pz] },
+      from: {
+        pos: [px - back.x * 26, py + 16, pz - back.z * 26],
+        look: [px, py + 1, pz],
+      },
     });
     try {
       await load.waitWorld(px, pz);
@@ -712,8 +854,14 @@ function startTitle(game, ctx, cin, fe, params) {
       fov: 42,
       aperture: 0.5,
       ease: (t) => 1 - Math.pow(1 - t, 3),
-      from: { pos: [px - back.x * 26, py + 16, pz - back.z * 26], look: [px, py + 1, pz] },
-      to: { pos: [px - back.x * 5.2, py + 2.6, pz - back.z * 5.2], look: [px, py + 1.5, pz] },
+      from: {
+        pos: [px - back.x * 26, py + 16, pz - back.z * 26],
+        look: [px, py + 1, pz],
+      },
+      to: {
+        pos: [px - back.x * 5.2, py + 2.6, pz - back.z * 5.2],
+        look: [px, py + 1.5, pz],
+      },
     });
     await new Promise((r) => setTimeout(r, 2300));
     cin.handoff?.(1100);
@@ -722,15 +870,59 @@ function startTitle(game, ctx, cin, fe, params) {
     afterReveal(kind);
   }
 
+  // New Game / Restart Story / Continue into the intro with the story loading screen: everything the intro needs
+  // loads behind the screen, then the first part starts under it and the screen goes once its first step begins
+  async function intoIntroLoaded(kind, load) {
+    const story = game.story;
+    const first = story.state?.resume?.id || story.nextIntro?.();
+    game.storyLoading = true;
+    try {
+      await preloadIntro(game, load, first, {
+        teleport: !story.state?.resume?.checkpoint,
+      });
+    } catch (e) {
+      console.warn('[frontend] story preload', e);
+    }
+    // the black under the screen, so nothing of the world shows when it goes
+    await cin.black(true, 10);
+    root.remove();
+    cin.end();
+    finish();
+    afterReveal(kind);
+    await waitFirstStep(game, load);
+    game.storyLoading = false;
+    game.menuMusic = null;
+    loadingMusic.stop(game, 1.6);
+    load.set(100, 'Ready');
+    load.close();
+  }
+
   // Before the world loads: load or create the game and put the player where this choice starts.
+  //   continue  the newest autosave or manual save, as it was (story.continueSave in src/story/freeRoam.js)
   //   play      continue the newest save (or a new game at the house); a mission in progress resumes at its checkpoint
   //   freeroam  same save (or a new one), every intro mission skipped, at the house
   //   restart   every save erased, a new game at the house
   async function startStory(kind) {
     const story = game.story;
+    if (kind === 'showcase') {
+      await prepareShowcase(game, showcaseKey);
+      return;
+    }
+    // Continue: the newest autosave (or manual save), exactly where it was taken
+    if (kind === 'continue') {
+      const r = story?.continueSave
+        ? await story.continueSave()
+        : await game.save.continue();
+      if (r?.ok) {
+        story?.preparePlay?.();
+        return;
+      }
+      console.warn('[frontend] continue failed', r);
+      kind = 'play';
+    }
     if (kind === 'restart' && story) {
       await story.restartStory({ save: false });
-      // the intro (Dex and the first jobs) stays off until the rewrite: a restart also lands in free roam
+      // with the intro off (?intro=0), a restart also lands in free roam
       if (!INTRO_ON) await story.skipIntro({ save: false });
       return;
     }
@@ -745,12 +937,13 @@ function startTitle(game, ctx, cin, fe, params) {
       if (story) story.toHouse();
       else toHouseFallback();
     }
-    if (kind === 'play' && !INTRO_ON) kind = 'freeroam'; // the intro is parked until the rewrite (see INTRO_ON)
+    if (kind === 'play' && !INTRO_ON) kind = 'freeroam'; // the intro is off (see INTRO_ON)
     if (kind === 'freeroam' && story) await story.skipIntro({ save: false });
     else if (kind === 'play' && story) story.preparePlay();
   }
   function toHouseFallback() {
-    const sp = game.nicoHouse?.anchors?.spawnYard || game.nicoHouse?.anchors?.spawn;
+    const sp =
+      game.nicoHouse?.anchors?.spawnYard || game.nicoHouse?.anchors?.spawn;
     if (sp?.pos) game.teleport(sp.pos.x, sp.pos.y, sp.pos.z, sp.heading);
     else if (game.city?.playerSpawn)
       game.teleport(
@@ -764,8 +957,25 @@ function startTitle(game, ctx, cin, fe, params) {
   async function afterReveal(kind) {
     const story = game.story;
     if (!story) return;
+    if (kind === 'showcase') {
+      // no autosave: a showcase run never writes (src/story/showcase.js)
+      if (showcaseKey === 'intro') await story.beginPlay();
+      else await runShowcase(game, showcaseKey);
+      return;
+    }
+    if (kind === 'continue') {
+      // a save taken between two intro parts goes on with the next one; free roam just carries on
+      if (story.state?.resume || story.roamLocked?.()) await story.beginPlay();
+      else
+        game.hud?.notify?.(
+          `Welcome back. ${game.time?.date?.text || ''} ${game.time?.clockText?.() || ''}`.trim(),
+          3500,
+        );
+      return;
+    }
     if ((kind === 'play' || kind === 'restart') && !INTRO_ON) kind = 'freeroam';
-    if (kind !== 'play' || !hasSave) await story.runner.autosave('menu:' + kind);
+    if (kind !== 'play' || !hasSave)
+      await story.runner.autosave('menu:' + kind);
     if (kind === 'freeroam')
       game.hud?.notify?.(
         'Free roam: the whole map is open. Mission markers show on the map.',
@@ -813,7 +1023,9 @@ function startTitle(game, ctx, cin, fe, params) {
       const b = id && menu.querySelector(`.pm-item[data-id="${id}"]`);
       if (b && scope?.focus) scope.focus(b);
       else if (b) {
-        menu.querySelectorAll('.pm-item').forEach((x) => x.classList.toggle('is-focus', x === b));
+        menu
+          .querySelectorAll('.pm-item')
+          .forEach((x) => x.classList.toggle('is-focus', x === b));
       }
     },
   };
@@ -840,11 +1052,16 @@ function createLoading(game, ctx, kind, from = 2) {
   const ls = createLoadScreen({ mount: ctx.layer('top'), fillTip: fill });
   const label = {
     play: 'Loading the story',
+    continue: 'Loading your autosave',
     freeroam: 'Heading to Nico’s house',
     restart: 'Starting the story over',
+    showcase: 'Loading the showcase',
   };
   ls.set(from, label[kind] || 'Loading');
   return {
+    // the story loading screen drives the bar itself (src/story/storyLoad.js)
+    set: (p, m) => ls.set(p, m),
+    place: (t) => ls.place(t),
     // real readiness: streamed tiles (colliders + full-detail meshes) within 220 m of the player
     async waitWorld(x, z) {
       const t0 = performance.now(),
@@ -873,7 +1090,10 @@ function createLoading(game, ctx, kind, from = 2) {
         const frac = around ? 1 : ready / Math.max(expected, seen);
         const pend = st?.pending?.() ?? 0;
         ls.set(
-          Math.min(around ? 100 : 92, 8 + frac * 80 + (pend < 3 ? 8 : 0) + Math.min(4, el2 / 500)),
+          Math.min(
+            around ? 100 : 92,
+            8 + frac * 80 + (pend < 3 ? 8 : 0) + Math.min(4, el2 / 500),
+          ),
           around
             ? 'Ready'
             : pend > 0

@@ -41,7 +41,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // physical footprint (MB) of the Electron renderer and GPU processes started by this run
 function footprints(rootPid) {
   const out = {};
-  const ps = execSync('ps -axo pid,ppid,command', { encoding: 'utf8', maxBuffer: 32e6 });
+  const ps = execSync('ps -axo pid,ppid,command', {
+    encoding: 'utf8',
+    maxBuffer: 32e6,
+  });
   const kids = new Map();
   for (const line of ps.split('\n').slice(1)) {
     const m = line.trim().match(/^(\d+)\s+(\d+)\s+(.*)$/);
@@ -64,9 +67,12 @@ function footprints(rootPid) {
     const ty = (p.cmd.match(/--type=(gpu-process|renderer)/) || [])[1];
     if (!ty) continue;
     try {
-      const vm = execSync(`vmmap --summary ${pid} 2>/dev/null | grep -E 'Physical footprint:'`, {
-        encoding: 'utf8',
-      });
+      const vm = execSync(
+        `vmmap --summary ${pid} 2>/dev/null | grep -E 'Physical footprint:'`,
+        {
+          encoding: 'utf8',
+        },
+      );
       const f = vm.match(/Physical footprint:\s+([\d.]+)([GMK])/);
       if (f) {
         const scale = f[2] === 'G' ? 1024 : f[2] === 'K' ? 1 / 1024 : 1;
@@ -165,7 +171,11 @@ const send = (method, params = {}) =>
   });
 async function ev(expr, timeout = 120000) {
   const r = await Promise.race([
-    send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }),
+    send('Runtime.evaluate', {
+      expression: expr,
+      awaitPromise: true,
+      returnByValue: true,
+    }),
     sleep(timeout).then(() => ({ timeout: true })),
   ]);
   if (r.timeout) throw new Error('eval timeout');
@@ -175,12 +185,18 @@ async function ev(expr, timeout = 120000) {
 }
 async function key(code) {
   for (const type of ['keyDown', 'keyUp'])
-    await send('Input.dispatchKeyEvent', { type, code, key: code, windowsVirtualKeyCode: 13 });
+    await send('Input.dispatchKeyEvent', {
+      type,
+      code,
+      key: code,
+      windowsVirtualKeyCode: 13,
+    });
 }
 
 const T0 = Date.now();
 const READY = `!!(window.game && game.ready === true && game.v2 && typeof game.teleport === 'function')`;
-for (let i = 0; i < 600 && !(await ev(READY).catch(() => false)); i++) await sleep(1000);
+for (let i = 0; i < 600 && !(await ev(READY).catch(() => false)); i++)
+  await sleep(1000);
 console.log('ready after', Math.round((Date.now() - T0) / 1000), 's');
 for (let i = 0; i < 120; i++) {
   if (await ev('!(game.ui && game.ui.title)')) break;
@@ -191,7 +207,9 @@ await sleep(2000);
 if (o.track)
   console.log(
     'tracker',
-    await ev(fs.readFileSync(new URL('./r3-leak.track.js', import.meta.url), 'utf8')),
+    await ev(
+      fs.readFileSync(new URL('./r3-leak.track.js', import.meta.url), 'utf8'),
+    ),
   );
 
 const rep = { set: SET, web, q, when: new Date().toISOString(), samples: [] };
@@ -208,7 +226,10 @@ for (let lap = 1; lap <= LAPS; lap++) {
     s.label = `${name}#${lap}`;
     s.wall = Math.round((Date.now() - T0) / 1000);
     rep.samples.push(s);
-    fs.writeFileSync(`docs/v2/reports/appdrive-${SET}.json`, JSON.stringify(rep, null, 1));
+    fs.writeFileSync(
+      `docs/v2/reports/appdrive-${SET}.json`,
+      JSON.stringify(rep, null, 1),
+    );
     console.log(
       `${s.label.padEnd(14)} ${String(s.wall).padStart(5)}s ren ${s.fp.ren} gpu ${s.fp.gpu} v8 ${s.v8MB} ab ${s.abMB} ` +
         `geo ${s.geo} tex ${s.tex} prog ${s.prog} objs ${s.objs} tiles ${s.tiles} q ${s.queued} col ${s.colliders} ` +
@@ -227,7 +248,10 @@ if (A && B && A !== B) {
     .filter((x) => x[1] !== 0)
     .sort((x, y) => y[1] - x[1])
     .slice(0, 20);
-  console.log('scene objects grown lap 1 -> last:', JSON.stringify(rep.groupGrowth));
+  console.log(
+    'scene objects grown lap 1 -> last:',
+    JSON.stringify(rep.groupGrowth),
+  );
 }
 if (o.track) {
   await send('HeapProfiler.collectGarbage');
@@ -236,7 +260,10 @@ if (o.track) {
   console.log('orphans', c.orphan, 'of', c.gpu, 'on the GPU');
   for (const [k, n] of c.top) console.log(String(n).padStart(6), k);
 }
-fs.writeFileSync(`docs/v2/reports/appdrive-${SET}.json`, JSON.stringify(rep, null, 1));
+fs.writeFileSync(
+  `docs/v2/reports/appdrive-${SET}.json`,
+  JSON.stringify(rep, null, 1),
+);
 console.log('wrote docs/v2/reports/appdrive-' + SET + '.json');
 ws.close();
 killApp();

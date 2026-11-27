@@ -7,19 +7,24 @@ const SQ = (x) => x * x;
 export function buildRoadNet(city) {
   const src = city?.roadGraph;
   const net =
-    src && src.nodes?.length && src.edges?.length ? fromGraph(src, city) : fromLegacy(city);
+    src && src.nodes?.length && src.edges?.length
+      ? fromGraph(src, city)
+      : fromLegacy(city);
   finalize(net, city);
   return net;
 }
 
 function fromGraph(g, city) {
   const nodes = new Map();
-  for (const n of g.nodes) nodes.set(n.id, { id: n.id, x: n.x, z: n.z, edges: [] });
+  for (const n of g.nodes)
+    nodes.set(n.id, { id: n.id, x: n.x, z: n.z, edges: [] });
   const edges = [];
   for (const e of g.edges) {
-    if (!e.pts || e.pts.length < 2 || !nodes.has(e.a) || !nodes.has(e.b)) continue;
+    if (!e.pts || e.pts.length < 2 || !nodes.has(e.a) || !nodes.has(e.b))
+      continue;
     const kind = e.kind || 'road';
-    if (/foot|path|cycle|steps|pedestrian|track|service_private/.test(kind)) continue;
+    if (/foot|path|cycle|steps|pedestrian|track|service_private/.test(kind))
+      continue;
     edges.push({
       id: e.id,
       a: e.a,
@@ -54,7 +59,13 @@ function fromLegacy(city) {
     const map = vert ? v : h,
       c = vert ? r.x1 : r.z1,
       key = Math.round(c * 2) / 2;
-    if (!map.has(key)) map.set(key, { axis: vert ? 'v' : 'h', c, width: r.width || W, segs: [] });
+    if (!map.has(key))
+      map.set(key, {
+        axis: vert ? 'v' : 'h',
+        c,
+        width: r.width || W,
+        segs: [],
+      });
     map
       .get(key)
       .segs.push(
@@ -75,7 +86,8 @@ function fromLegacy(city) {
     const others = l.axis === 'v' ? [...h.values()] : [...v.values()];
     for (const [a, b] of l.segs) {
       const stops = [a, b];
-      for (const o of others) if (covers(o, l.c) && o.c > a + 0.5 && o.c < b - 0.5) stops.push(o.c);
+      for (const o of others)
+        if (covers(o, l.c) && o.c > a + 0.5 && o.c < b - 0.5) stops.push(o.c);
       stops.sort((p, q) => p - q);
       for (let i = 0; i < stops.length - 1; i++) {
         const s0 = stops[i],
@@ -103,7 +115,13 @@ function fromLegacy(city) {
       }
     }
   }
-  return { nodes, edges, graph: null, legacy: true, laneOffsets: city?.grid?.laneOffsets };
+  return {
+    nodes,
+    edges,
+    graph: null,
+    legacy: true,
+    laneOffsets: city?.grid?.laneOffsets,
+  };
 }
 
 function finalize(net, city) {
@@ -113,7 +131,11 @@ function finalize(net, city) {
     const cum = [0];
     for (let i = 1; i < e.pts.length; i++)
       cum.push(
-        cum[i - 1] + Math.hypot(e.pts[i][0] - e.pts[i - 1][0], e.pts[i][1] - e.pts[i - 1][1]),
+        cum[i - 1] +
+          Math.hypot(
+            e.pts[i][0] - e.pts[i - 1][0],
+            e.pts[i][1] - e.pts[i - 1][1],
+          ),
       );
     e.cum = cum;
     e.len = cum[cum.length - 1] || 0.001;
@@ -132,7 +154,10 @@ function finalize(net, city) {
     for (let i = 0; i < e.pts.length - 1; i++) {
       const [x0, z0] = e.pts[i],
         [x1, z1] = e.pts[i + 1];
-      const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, z1 - z0) / (CELL * 0.5)));
+      const n = Math.max(
+        1,
+        Math.ceil(Math.hypot(x1 - x0, z1 - z0) / (CELL * 0.5)),
+      );
       for (let k = 0; k <= n; k++) {
         const x = x0 + ((x1 - x0) * k) / n,
           z = z0 + ((z1 - z0) * k) / n;
@@ -169,7 +194,8 @@ export function project(e, x, z, hintS = null) {
     blat = 0;
   const n = e.pts.length;
   for (let i = 0; i < n - 1; i++) {
-    if (hintS !== null && (e.cum[i + 1] < hintS - 40 || e.cum[i] > hintS + 40)) continue;
+    if (hintS !== null && (e.cum[i + 1] < hintS - 40 || e.cum[i] > hintS + 40))
+      continue;
     const [x0, z0] = e.pts[i],
       [x1, z1] = e.pts[i + 1];
     const dx = x1 - x0,
@@ -204,7 +230,8 @@ export function sampleEdge(e, s, out = {}) {
   out.z = z0 + (z1 - z0) * t;
   out.dx = (x1 - x0) / L;
   out.dz = (z1 - z0) / L;
-  if (e.y && e.y.length === e.pts.length) out.y = e.y[i] + (e.y[i + 1] - e.y[i]) * t;
+  if (e.y && e.y.length === e.pts.length)
+    out.y = e.y[i] + (e.y[i + 1] - e.y[i]) * t;
   else out.y = null;
   return out;
 }
@@ -262,7 +289,9 @@ export function exitsAt(net, nodeId, fromEdge) {
 // heading of edge leaving / arriving at node
 export function edgeDirAt(e, dir, atStart) {
   const p = {};
-  const d = atStart ? Math.min(3, e.len * 0.3) : Math.max(0, e.len - Math.min(3, e.len * 0.3));
+  const d = atStart
+    ? Math.min(3, e.len * 0.3)
+    : Math.max(0, e.len - Math.min(3, e.len * 0.3));
   sampleEdge(e, dir > 0 ? d : e.len - d, p);
   return { x: p.dx * dir, z: p.dz * dir };
 }
@@ -305,7 +334,16 @@ export function randomLane(net, near, rMin, rMax, filter, tries = 40) {
       if (dd < rMin || dd > rMax) continue;
     }
     if (typeof filter === 'function' && !filter(p, e)) continue;
-    return { edge: e, dir, d, lane, x: p.x, z: p.z, y: p.y, heading: Math.atan2(p.fx, p.fz) };
+    return {
+      edge: e,
+      dir,
+      d,
+      lane,
+      x: p.x,
+      z: p.z,
+      y: p.y,
+      heading: Math.atan2(p.fx, p.fz),
+    };
   }
   return null;
 }

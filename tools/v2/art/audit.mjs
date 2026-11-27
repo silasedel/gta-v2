@@ -27,15 +27,25 @@ const PLACES = {
   ...(o.places ? JSON.parse(fs.readFileSync(o.places, 'utf8')) : {}),
 };
 const only = o.only ? String(o.only).split(',') : Object.keys(PLACES);
-const page = fs.readFileSync(new URL('./audit.page.js', import.meta.url), 'utf8');
+const page = fs.readFileSync(
+  new URL('./audit.page.js', import.meta.url),
+  'utf8',
+);
 let stats = null;
 const views = [];
 let errors = [];
 await withBrowser(
-  { width: +(o.w || 1600), height: +(o.h || 900), maxSeconds: +(o.max || 1500) },
+  {
+    width: +(o.w || 1600),
+    height: +(o.h || 900),
+    maxSeconds: +(o.max || 1500),
+  },
   async (b) => {
     await b.goto('http://127.0.0.1:5200/?mute' + (o.q || ''));
-    await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      480,
+    );
     if (!(await startGame(b))) console.log('WARN: title did not close');
     await b.eval(
       `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; game.weather?.hold?.(true); game.weather?.set?.('clear', { instant: true }); game.lookAEInstant = true; if (game.intros?.places) game.intros.places.length = 0; const st = document.createElement('style'); st.textContent = '#ps-hud,#hud,#minimap,#radar,.ps-toast,[class*=toast],[class*=notif]{display:none!important}'; document.head.appendChild(st); game.timeOfDay = ${+(o.hour || 11)}; return 1; })()`,
@@ -91,11 +101,16 @@ await withBrowser(
         await b.eval(`(() => { const c = ${JSON.stringify(c)}; const g = (x, z) => { try { const v = game.city?.groundHeightAt?.(x, z); return Number.isFinite(v) ? v : 0; } catch (e) { return 0; } };
         const e = [c[0], g(c[0], c[2]) + c[1], c[2]], l = [c[3], g(c[3], c[5]) + c[4], c[5]];
         game.cameraOverride = (dt, cam) => { cam.position.fromArray(e); cam.lookAt(l[0], l[1], l[2]); return true; }; return 1; })()`);
-        if (o.cal !== undefined) await b.eval(`(globalThis.__artCal?.(${o.cal !== '0'}) ?? -1)`); // in-session A/B: 0 = library models as imported
+        if (o.cal !== undefined)
+          await b.eval(`(globalThis.__artCal?.(${o.cal !== '0'}) ?? -1)`); // in-session A/B: 0 = library models as imported
         await b.sleep(+(o.settle || 1600));
         const tag = id + ':' + cn;
-        const r = await b.eval(`window.__artCover(${JSON.stringify(tag)}, 0.5)`);
-        await b.screenshot(path.join(SHOTS, `${SET}_${id}_${cn}.jpg`), { quality: 80 });
+        const r = await b.eval(
+          `window.__artCover(${JSON.stringify(tag)}, 0.5)`,
+        );
+        await b.screenshot(path.join(SHOTS, `${SET}_${id}_${cn}.jpg`), {
+          quality: 80,
+        });
         views.push({
           ...r,
           place: id,

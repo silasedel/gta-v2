@@ -8,7 +8,12 @@ await run(
   'stars',
   async (t) => {
     const J = async (js, ms) =>
-      JSON.parse(await t.ev(`(async () => JSON.stringify(await (async () => { ${js} })()))()`, ms));
+      JSON.parse(
+        await t.ev(
+          `(async () => JSON.stringify(await (async () => { ${js} })()))()`,
+          ms,
+        ),
+      );
     const state = () =>
       J(`const W = game.wanted, po = game.police, r = po.response?.stats || {};
     return { level: W.level, phase: W.phase, seen: W.seen, evading: W.evading, units: po.units.filter(u => u.active && !u.dead).length,
@@ -37,8 +42,14 @@ await run(
       return 1;`);
       await t.ev('__t.wait(9000)');
       const s = await state();
-      t.ok(s.level === 0, 'crashes, other gunfire and 911 calls about them start no chase', s);
-      const ig = await J('return game.wanted.law.sense.S.stats.ignoredCalls || 0;');
+      t.ok(
+        s.level === 0,
+        'crashes, other gunfire and 911 calls about them start no chase',
+        s,
+      );
+      const ig = await J(
+        'return game.wanted.law.sense.S.stats.ignoredCalls || 0;',
+      );
       t.ok(ig >= 3, '911 calls without a player crime are ignored', ig);
       // 1b. a real crime with a cop watching does
       await J(
@@ -81,13 +92,22 @@ await run(
       t.ok(ok, 'hands up: the officer walks over and cuffs');
       await t.ev(`__t.until(() => game.police.arrest.cuff, 3000)`, 5000);
       await t.shot('star1_cuffed');
-      await t.ev(`__t.until(() => (game.police.arrest.jail?.stage || 0) >= 4, 15000)`, 18000);
+      await t.ev(
+        `__t.until(() => (game.police.arrest.jail?.stage || 0) >= 4, 15000)`,
+        18000,
+      );
       await t.ev('__t.wait(700)');
       await t.shot('star1_mugshot');
-      await t.ev(`__t.until(() => (game.police.arrest.jail?.stage || 0) >= 6, 5000)`, 7000);
+      await t.ev(
+        `__t.until(() => (game.police.arrest.jail?.stage || 0) >= 6, 5000)`,
+        7000,
+      );
       await t.ev('__t.wait(700)');
       await t.shot('star1_profile');
-      await t.ev(`__t.until(() => (game.police.arrest.jail?.stage || 0) >= 8, 6000)`, 8000);
+      await t.ev(
+        `__t.until(() => (game.police.arrest.jail?.stage || 0) >= 8, 6000)`,
+        8000,
+      );
       await t.ev('__t.wait(800)');
       await t.shot('star1_timeserved');
       await t.ev(`__t.until(() => !game.police.arrest.jail, 12000)`, 15000);
@@ -107,15 +127,22 @@ await run(
       );
       await t.shot('star2_taser');
       t.ok(tased, '2 stars: the officer tases the suspect');
-      await t.ev(`__t.until(() => game.ui.arrested || game.police.arrest.jail, 9000)`, 12000);
+      await t.ev(
+        `__t.until(() => game.ui.arrested || game.police.arrest.jail, 9000)`,
+        12000,
+      );
       await t.ev(`__t.until(() => !game.police.arrest.jail, 16000)`, 20000);
     }
 
     for (const lv of [3, 4, 5, 6]) {
       if (!want('s' + lv)) continue;
       await reset();
-      await t.ev(`(() => { game.timeOfDay = ${lv === 3 ? 22.5 : 14}; return 1; })()`);
-      await J(`game.wanted.set(${lv}, game.player.position, { visual: true }); return 1;`);
+      await t.ev(
+        `(() => { game.timeOfDay = ${lv === 3 ? 22.5 : 14}; return 1; })()`,
+      );
+      await J(
+        `game.wanted.set(${lv}, game.player.position, { visual: true }); return 1;`,
+      );
       // keep them on us for a while
       await t.ev(
         `(async () => { for (let i = 0; i < 60; i++) { game.player.health = 100; game.player.armor = 100; game.wanted.law.core.sighting(game.player.position, { visual: true, by: 'officer' }); await __t.wait(500); } return 1; })()`,
@@ -129,10 +156,14 @@ await run(
         units: s.units,
       });
       if (lv >= 3)
-        t.ok(s.helis >= (lv >= 6 ? 2 : 1), `${lv} stars: helicopter${lv >= 6 ? 's' : ''} up`, {
-          helis: s.helis,
-          on: s.heliOn,
-        });
+        t.ok(
+          s.helis >= (lv >= 6 ? 2 : 1),
+          `${lv} stars: helicopter${lv >= 6 ? 's' : ''} up`,
+          {
+            helis: s.helis,
+            on: s.heliOn,
+          },
+        );
       if (lv >= 4)
         t.ok(s.swatVans >= 1 || s.swat >= 1, `${lv} stars: SWAT dispatched`, {
           vans: s.swatVans,
@@ -152,7 +183,9 @@ await run(
     if (want('search')) {
       // 4. search: out of sight -> flashing stars, cars sweep the circle
       await reset();
-      await J(`game.wanted.set(2, game.player.position, { visual: false }); return 1;`);
+      await J(
+        `game.wanted.set(2, game.player.position, { visual: false }); return 1;`,
+      );
       await t.ev('__t.wait(4000)');
       const s = await state();
       t.ok(
@@ -160,7 +193,9 @@ await run(
         'reported without a sighting: search phase, stars pulse',
         s,
       );
-      const cls = await t.ev(`document.querySelector('.ps-corner')?.className || ''`);
+      const cls = await t.ev(
+        `document.querySelector('.ps-corner')?.className || ''`,
+      );
       t.ok(/evading/.test(cls), 'HUD stars pulse while searched', cls);
       await t.shot('search_hud');
     }

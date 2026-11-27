@@ -33,7 +33,10 @@ export function norm(g) {
   if (!g.attributes.uv)
     g.setAttribute(
       'uv',
-      new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2),
+      new THREE.BufferAttribute(
+        new Float32Array(g.attributes.position.count * 2),
+        2,
+      ),
     );
   g.morphAttributes = {};
   g.groups = [];
@@ -163,7 +166,9 @@ export class Bucket {
   /** add(key, geometry, transform?, mirror?)  mirror: true = also add the x-mirrored copy, 'only' = add only the mirrored copy */
   add(key, geo, t, mirror) {
     if (!geo) return this;
-    const g = t ? xf(geo, t) : norm(geo.index ? geo.toNonIndexed() : geo.clone());
+    const g = t
+      ? xf(geo, t)
+      : norm(geo.index ? geo.toNonIndexed() : geo.clone());
     const list = (this.parts[key] ||= []);
     if (mirror !== 'only') list.push(g);
     if (mirror) list.push(mirrorX(g));
@@ -171,7 +176,8 @@ export class Bucket {
   }
   /** Merge another bucket (optionally transformed / mirrored) into this one. */
   addBucket(b, t, mirror) {
-    for (const k in b.parts) for (const g of b.parts[k]) this.add(k, g, t, mirror);
+    for (const k in b.parts)
+      for (const g of b.parts[k]) this.add(k, g, t, mirror);
     return this;
   }
   box(key, sx, sy, sz, t, mirror) {
@@ -182,12 +188,15 @@ export class Bucket {
     for (const k in this.parts)
       if (this.parts[k].length)
         out[k] =
-          this.parts[k].length === 1 ? this.parts[k][0] : mergeGeometries(this.parts[k], false);
+          this.parts[k].length === 1
+            ? this.parts[k][0]
+            : mergeGeometries(this.parts[k], false);
     return out;
   }
   tris() {
     let n = 0;
-    for (const k in this.parts) for (const g of this.parts[k]) n += g.attributes.position.count / 3;
+    for (const k in this.parts)
+      for (const g of this.parts[k]) n += g.attributes.position.count / 3;
     return n;
   }
 }
@@ -227,7 +236,14 @@ export function cyl(r0, r1, len, seg = 20, axis = 'y', open = false) {
  * Lathe: profile = [[radius, h], ...] revolved around `axis` (h runs along the axis).
  * uv: u = 0..1 around, v = 0..1 along the profile.  crease in degrees (0 = fully smooth).
  */
-export function lathe(profile, seg = 48, axis = 'y', crease = 35, arc = Math.PI * 2, arcStart = 0) {
+export function lathe(
+  profile,
+  seg = 48,
+  axis = 'y',
+  crease = 35,
+  arc = Math.PI * 2,
+  arcStart = 0,
+) {
   const pts = profile.map((p) => new THREE.Vector2(Math.max(0, p[0]), p[1]));
   let g = new THREE.LatheGeometry(pts, seg, arcStart, arc);
   if (crease > 0) g = toCreasedNormals(g, crease * DEG);
@@ -294,7 +310,10 @@ export const sect = {
         x = Math.cos(a),
         s = Math.sin(a);
       const u = (x + 1) / 2; // 0 trailing .. 1 leading
-      const th = t * (0.25 + 0.75 * Math.pow(Math.sin(Math.PI * Math.pow(u, 0.75)), 0.9)) * 0.5;
+      const th =
+        t *
+        (0.25 + 0.75 * Math.pow(Math.sin(Math.PI * Math.pow(u, 0.75)), 0.9)) *
+        0.5;
       o.push([(x * c) / 2, s * th + camber * c * (1 - (2 * u - 1) ** 2)]);
     }
     return o;
@@ -380,8 +399,13 @@ export function loftRings(rings, opts = {}) {
     const a = rings[0][0],
       b = rings[0][1 % n],
       c = rings[1][0];
-    const nn = new THREE.Vector3().subVectors(c, a).cross(new THREE.Vector3().subVectors(b, a));
-    const out = new THREE.Vector3().addVectors(a, b).multiplyScalar(0.5).sub(ctr);
+    const nn = new THREE.Vector3()
+      .subVectors(c, a)
+      .cross(new THREE.Vector3().subVectors(b, a));
+    const out = new THREE.Vector3()
+      .addVectors(a, b)
+      .multiplyScalar(0.5)
+      .sub(ctr);
     if (nn.dot(out) < 0 !== !!opts.flip) g.setIndex(reverseIndex(idx));
   } else if (opts.flip) g.setIndex(reverseIndex(idx));
   g = toCreasedNormals(g, (opts.crease ?? 38) * DEG);
@@ -438,7 +462,10 @@ export function sweep(path, section, opts = {}) {
       sec.map(([x, y]) => {
         const xa = (x * ct - y * st) * sa,
           yb = (x * st + y * ct) * sb;
-        return new THREE.Vector3().copy(P[i]).addScaledVector(R, xa).addScaledVector(U, yb);
+        return new THREE.Vector3()
+          .copy(P[i])
+          .addScaledVector(R, xa)
+          .addScaledVector(U, yb);
       }),
     );
   }
@@ -473,16 +500,34 @@ export function resamplePath(pts, n) {
     const s =
       Array.isArray(sA) || Array.isArray(sB)
         ? [
-            lerp(Array.isArray(sA) ? sA[0] : sA, Array.isArray(sB) ? sB[0] : sB, k),
-            lerp(Array.isArray(sA) ? sA[1] : sA, Array.isArray(sB) ? sB[1] : sB, k),
+            lerp(
+              Array.isArray(sA) ? sA[0] : sA,
+              Array.isArray(sB) ? sB[0] : sB,
+              k,
+            ),
+            lerp(
+              Array.isArray(sA) ? sA[1] : sA,
+              Array.isArray(sB) ? sB[1] : sB,
+              k,
+            ),
           ]
         : lerp(sA, sB, k);
-    out.push({ p: [v.x, v.y, v.z], s, twist: lerp(a.twist || 0, b.twist || 0, k) });
+    out.push({
+      p: [v.x, v.y, v.z],
+      s,
+      twist: lerp(a.twist || 0, b.twist || 0, k),
+    });
   }
   return out;
 }
 /** Round tube through points (hoses, wires, piping, stitch beads). */
-export function tube(points, radius = 0.01, radial = 8, seg = 0, closed = false) {
+export function tube(
+  points,
+  radius = 0.01,
+  radial = 8,
+  seg = 0,
+  closed = false,
+) {
   const curve = new THREE.CatmullRomCurve3(
     points.map((p) => (p.isVector3 ? p : new THREE.Vector3(p[0], p[1], p[2]))),
     closed,
@@ -500,7 +545,8 @@ export function tube(points, radius = 0.01, radial = 8, seg = 0, closed = false)
 /** Flat extruded plate from a 2D outline ([[x,y],...]) with optional holes; lies in XY, thickness along +Z from 0. */
 export function plate(outline, depth, bevel = 0, holes = []) {
   const sh = new THREE.Shape(outline.map((p) => new THREE.Vector2(p[0], p[1])));
-  for (const h of holes) sh.holes.push(new THREE.Path(h.map((p) => new THREE.Vector2(p[0], p[1]))));
+  for (const h of holes)
+    sh.holes.push(new THREE.Path(h.map((p) => new THREE.Vector2(p[0], p[1]))));
   const g = new THREE.ExtrudeGeometry(
     sh,
     bevel > 0
@@ -547,7 +593,10 @@ export function triCount(obj) {
   let n = 0;
   obj.traverse((o) => {
     if (o.isMesh && o.geometry)
-      n += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+      n +=
+        (o.geometry.index
+          ? o.geometry.index.count
+          : o.geometry.attributes.position.count) / 3;
   });
   return Math.round(n);
 }

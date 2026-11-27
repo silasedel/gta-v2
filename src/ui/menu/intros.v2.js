@@ -41,7 +41,13 @@ const nearestStorefront = (game, re, near) => {
   let fx = (best.fx ?? best.x) - best.x,
     fz = (best.fz ?? best.z) - best.z;
   const l = Math.hypot(fx, fz) || 1;
-  return { x: best.fx ?? best.x, z: best.fz ?? best.z, fx: fx / l, fz: fz / l, name: best.name };
+  return {
+    x: best.fx ?? best.x,
+    z: best.fz ?? best.z,
+    fx: fx / l,
+    fz: fz / l,
+    name: best.name,
+  };
 };
 
 // standard grammar for a storefront arrival, shot like a film crew would: a crane down from above the roofline, a
@@ -108,7 +114,8 @@ const FRONT_SHOTS = [
 // rural places score their intro with the user's track (Epidemic Sound, licensed by the project owner for the web build):
 // a warm, wholesome adventure feel. Tempo measured from the file (onset autocorrelation): 167 BPM, first beat 0.21 s
 const RURAL = {
-  music: 'url:/assets/audio/music/cutscene/rural_frigga_do_you_really_wanna_be_in_love.mp3',
+  music:
+    'url:/assets/audio/music/cutscene/rural_frigga_do_you_really_wanna_be_in_love.mp3',
   beats: { bpm: 167, beat0: 0.209 },
 };
 
@@ -133,7 +140,8 @@ export const PLACES = [
     name: 'The Coralline',
     tagline: 'Deco lobby, ocean views, no questions.',
     station: 'lowtide',
-    frame: (game) => nearestStorefront(game, /hotel|resort|lodging/i, { x: 2400, z: -500 }),
+    frame: (game) =>
+      nearestStorefront(game, /hotel|resort|lodging/i, { x: 2400, z: -500 }),
     radius: 22,
     shots: FRONT_SHOTS,
   },
@@ -142,7 +150,8 @@ export const PLACES = [
     name: 'Bayside Marina',
     tagline: 'Where money ties up for the night.',
     station: 'latin',
-    frame: (game) => nearestStorefront(game, /marina|boat|yacht|ferry/i, { x: 1100, z: -300 }),
+    frame: (game) =>
+      nearestStorefront(game, /marina|boat|yacht|ferry/i, { x: 1100, z: -300 }),
     radius: 30,
     shots: [
       {
@@ -174,7 +183,14 @@ export const PLACES = [
         ease: 'inOut',
         len: 3.6,
       },
-      { ots: true, otsLook: [0, 1.5, -18], mm: 45, aperture: 1.8, ease: 'slider', len: 4 },
+      {
+        ots: true,
+        otsLook: [0, 1.5, -18],
+        mm: 45,
+        aperture: 1.8,
+        ease: 'slider',
+        len: 4,
+      },
       {
         pos: [12, 5, 4],
         to: [10, 4, 0],
@@ -222,7 +238,8 @@ export const PLACES = [
     name: 'Downtown',
     tagline: 'Glass, cranes and borrowed money.',
     station: 'neon',
-    trigger: (game, p) => /downtown/i.test(game.city?.districtAt?.(p.x, p.z) || ''),
+    trigger: (game, p) =>
+      /downtown/i.test(game.city?.districtAt?.(p.x, p.z) || ''),
     frame: (game) => ({ x: 407, z: -110, fx: 1, fz: 0 }), // stage 1 map v3: Downtown
     shots: [
       {
@@ -254,7 +271,14 @@ export const PLACES = [
         ease: 'inOut',
         len: 4,
       },
-      { ots: true, otsLook: [0, 40, -60], mm: 35, aperture: 1.2, ease: 'slider', len: 4 },
+      {
+        ots: true,
+        otsLook: [0, 40, -60],
+        mm: 35,
+        aperture: 1.2,
+        ease: 'slider',
+        len: 4,
+      },
       {
         pos: [200, 40, 0],
         to: [200, 48, -80],
@@ -277,6 +301,12 @@ export const PLACES = [
     ],
   },
 ];
+
+// User (Nov 21): no cutscene when the player arrives somewhere. Arriving at a place shows a quiet name card on the
+// HUD instead (the district card's look, with the place's name and tagline), once per save; the filmed arrival is
+// kept for review behind ?arrivals=film (and game.intros.play(id)).
+const FILMED = /[?&]arrivals=film\b/.test(globalThis.location?.search || '');
+const CARD_S = 4.6;
 
 export async function initV2(game) {
   if (!document.getElementById('pm-icard3-css')) {
@@ -340,14 +370,48 @@ export async function initV2(game) {
         ? pl.trigger(game, P.position)
         : (() => {
             const f = frameOf(pl);
-            return f && Math.hypot(P.position.x - f.x, P.position.z - f.z) < (pl.radius || 25);
+            return (
+              f &&
+              Math.hypot(P.position.x - f.x, P.position.z - f.z) <
+                (pl.radius || 25)
+            );
           })();
       if (hit) {
-        play(pl);
+        if (FILMED) play(pl);
+        else nameCard(pl);
         break;
       }
     }
   });
+  // the arrival name card: the HUD's own area card style, put up next to it (after the district card if that is up)
+  let cardEl = null;
+  let cardTimer = 0;
+  function nameCard(pl) {
+    const hud = document.querySelector('.ps-hud');
+    if (!hud || document.querySelector('.ps-hud .ps-area.on:not(.ps-place)'))
+      return;
+    seen.add(pl.id);
+    persist();
+    if (!cardEl) {
+      cardEl = document.createElement('div');
+      cardEl.className = 'ps-area ps-place';
+      cardEl.innerHTML =
+        '<small></small><span></span><em class="ps-area-street"></em>';
+    }
+    if (cardEl.parentNode !== hud) hud.appendChild(cardEl);
+    const f = frameOf(pl);
+    const district = (f && game.city?.districtAt?.(f.x, f.z)) || 'Southline';
+    cardEl.querySelector('small').textContent = String(district).toUpperCase();
+    cardEl.querySelector('span').textContent = pl.name;
+    cardEl.querySelector('em').textContent = pl.tagline || '';
+    cardEl.classList.remove('on');
+    void cardEl.offsetWidth;
+    cardEl.classList.add('on');
+    clearTimeout(cardTimer);
+    cardTimer = setTimeout(() => cardEl.classList.remove('on'), CARD_S * 1000);
+    game.emit?.('intro:card', { id: pl.id });
+  }
+
   game.intros = {
     places: PLACES,
     play: (id) => {
@@ -409,7 +473,9 @@ export async function initV2(game) {
   // Static colliders (buildings, walls, terrain) exist around the player, which is where an arrival intro plays.
   const STATIC = () => {
     const QF = game.RAPIER?.QueryFilterFlags;
-    return QF ? QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS : undefined;
+    return QF
+      ? QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS
+      : undefined;
   };
   function solid(x, y, z) {
     const R = game.RAPIER,
@@ -425,7 +491,12 @@ export async function initV2(game) {
       if (!h) return false;
       const t = h.timeOfImpact ?? h.toi;
       if (t >= 39.95) return false;
-      const up = Wd.castRay(new R.Ray({ x, y, z }, { x: 0, y: 1, z: 0 }), 0.01, true, STATIC());
+      const up = Wd.castRay(
+        new R.Ray({ x, y, z }, { x: 0, y: 1, z: 0 }),
+        0.01,
+        true,
+        STATIC(),
+      );
       return !!up && (up.timeOfImpact ?? up.toi) <= 0.001;
     } catch (e) {
       return false;
@@ -459,7 +530,10 @@ export async function initV2(game) {
         L = Math.hypot(dx, dy, dz);
       if (L > 1.5 && !solid(look[0], look[1], look[2])) {
         const h = Wd.castRay(
-          new R.Ray({ x: look[0], y: look[1], z: look[2] }, { x: dx / L, y: dy / L, z: dz / L }),
+          new R.Ray(
+            { x: look[0], y: look[1], z: look[2] },
+            { x: dx / L, y: dy / L, z: dz / L },
+          ),
           L,
           true,
           STATIC(),
@@ -484,7 +558,8 @@ export async function initV2(game) {
     if (s.ots) {
       const pp = P.position,
         gy = game.city?.groundHeightAt?.(pp.x, pp.z, pp.y);
-      const foot = Number.isFinite(gy) && Math.abs(gy - pp.y) < 2.5 ? gy : pp.y - 0.9;
+      const foot =
+        Number.isFinite(gy) && Math.abs(gy - pp.y) < 2.5 ? gy : pp.y - 0.9;
       const tgt = W(s.otsLook || [0, 1.8, 0]);
       let dx = tgt[0] - pp.x,
         dz = tgt[2] - pp.z;
@@ -530,7 +605,10 @@ export async function initV2(game) {
   function swellTick() {
     const mm = game.menuMusic;
     if (!mm || !swell) return;
-    const k = Math.min(1, (performance.now() - swell.t0) / 1000 / Math.max(0.01, swell.sec));
+    const k = Math.min(
+      1,
+      (performance.now() - swell.t0) / 1000 / Math.max(0.01, swell.sec),
+    );
     mm.gain = swell.g0 + (swell.v - swell.g0) * EASE.inOut(k);
     if (k >= 1) swell = null;
   }
@@ -562,7 +640,12 @@ export async function initV2(game) {
         tick();
       });
     const prevMusic = game.menuMusic;
-    game.menuMusic = { station: pl.music || pl.station, gain: 0.5, duck: 0.4, duckLP: 5200 };
+    game.menuMusic = {
+      station: pl.music || pl.station,
+      gain: 0.5,
+      duck: 0.4,
+      duckLP: 5200,
+    };
     musicT0 = performance.now();
     document.body.classList.add('pm-intro');
     // title card
@@ -583,6 +666,11 @@ export async function initV2(game) {
       vignette: 0.16,
       owner: 'intro',
     });
+    // [loading-hush hook] the world sound goes down with the picture while the pre-roll streams the shots under the
+    // black (src/audio/loadingHush.js); the intro's own music is on the menu bus and plays on
+    const hush = game.audio?.loadingHush;
+    const hushTag = 'intro:' + pl.id;
+    hush?.hold(hushTag);
     await cin.black(true, 420);
     // pre-roll under black: visit every shot's camera pose so the streamer (it follows the camera) builds that view,
     // shaders compile and LODs settle; nothing pops in once a shot is on screen. Capped so it never stalls long.
@@ -597,7 +685,9 @@ export async function initV2(game) {
         for (const end of [r.from, r.to]) {
           if (skipped || performance.now() > tEnd) break;
           cin.shot({ dur: 1, fov: r.fov, handheld: 0, from: end });
-          await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
+          await new Promise((res) =>
+            requestAnimationFrame(() => requestAnimationFrame(res)),
+          );
           await cin.waitStream(
             end.pos[0],
             end.pos[2],
@@ -626,18 +716,22 @@ export async function initV2(game) {
     try {
       if (plan.length && !skipped) {
         cin.shot({ ...shotSpec(0), dur: 30 });
-        await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
+        await new Promise((res) =>
+          requestAnimationFrame(() => requestAnimationFrame(res)),
+        );
       }
       cin.letterbox(true);
       for (let i = 0; i < plan.length && !skipped; i++) {
         const { s } = plan[i];
         const bars = Math.max(1, Math.round((s.len || 4) / clock.bar));
         const wait = clock.nextBarIn(clock.bar * bars * 0.8);
-        if (i > 0 && s.cut === 'dissolve') await cin.crossfade(Math.min(1400, wait * 450));
+        if (i > 0 && s.cut === 'dissolve')
+          await cin.crossfade(Math.min(1400, wait * 450));
         // the move runs a little past the cut so the camera is still travelling when the next shot lands (cut on motion)
         cin.shot({ ...shotSpec(i), dur: wait + 0.6 });
         if (i === 0) {
           cin.black(false, 900);
+          hush?.release(hushTag, { fadeIn: 0.9, grace: 0 }); // [loading-hush hook]
           gainTo(0.78, 2.5);
         }
         if (i === 1) {
@@ -653,6 +747,7 @@ export async function initV2(game) {
     }
     // hand back: settle the gameplay camera behind the player and blend into it
     card.classList.add('out');
+    hush?.release(hushTag, { fadeIn: 0.4, grace: 0 }); // [loading-hush hook] (skipped during the pre-roll)
     if (skipped) {
       cin.cancelFade();
       await cin.black(true, 220);
@@ -666,7 +761,10 @@ export async function initV2(game) {
     game.menuMusic = prevMusic || null;
     offNav?.();
     leaveUI?.();
-    P.script = wasScript && !wasScript.title && !wasScript.devTeleport ? wasScript : null; // never restore a dev-teleport hold (it was already released; restoring it pinned the player for good, QA)
+    P.script =
+      wasScript && !wasScript.title && !wasScript.devTeleport
+        ? wasScript
+        : null; // never restore a dev-teleport hold (it was already released; restoring it pinned the player for good, QA)
     document.body.classList.remove('pm-intro');
     setTimeout(() => card.remove(), 1200);
     playing = null;

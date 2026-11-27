@@ -5,7 +5,9 @@ await run('boot', async (t) => {
   );
   console.log(s);
   t.ok(JSON.parse(s).wanted, 'knowledge-model facade installed');
-  await t.ev(`game.emit('crime', { type: 'assault', position: game.player.position.clone() })`);
+  await t.ev(
+    `game.emit('crime', { type: 'assault', position: game.player.position.clone() })`,
+  );
   await t.ev('__t.wait(1500)');
   console.log(JSON.stringify(await t.snap()));
 });

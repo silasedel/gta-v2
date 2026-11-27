@@ -16,7 +16,8 @@ function makeRig(scene) {
     if (o.isBone && !bones[normBone(o.name)]) bones[normBone(o.name)] = o;
   });
   const rest = {};
-  for (const n in bones) rest[n] = { q: bones[n].quaternion.clone(), p: bones[n].position.clone() };
+  for (const n in bones)
+    rest[n] = { q: bones[n].quaternion.clone(), p: bones[n].position.clone() };
   return { root: scene, bones, rest, restClip: null };
 }
 function setRest(rig) {
@@ -51,7 +52,10 @@ function alignRestTo(rig, ref) {
   ref.root.updateMatrixWorld(true);
   setRest(rig);
   rig.root.updateMatrixWorld(true);
-  const C = new THREE.Quaternion().setFromAxisAngle(UP, facingYaw(rig) - facingYaw(ref));
+  const C = new THREE.Quaternion().setFromAxisAngle(
+    UP,
+    facingYaw(rig) - facingYaw(ref),
+  );
   const order = [
     'LeftShoulder',
     'RightShoulder',
@@ -88,7 +92,10 @@ function alignRestTo(rig, ref) {
     b.updateMatrixWorld(true);
   }
   for (const n in rig.bones)
-    rig.rest[n] = { q: rig.bones[n].quaternion.clone(), p: rig.bones[n].position.clone() };
+    rig.rest[n] = {
+      q: rig.bones[n].quaternion.clone(),
+      p: rig.bones[n].position.clone(),
+    };
 }
 function prepareHumanBase(gltf, entry, LIB) {
   const scene = gltf.scene;
@@ -111,7 +118,8 @@ function prepareHumanBase(gltf, entry, LIB) {
       o.computeBoundingBox();
       const bb = o.boundingBox.clone().applyMatrix4(o.matrixWorld);
       box.union(bb);
-      if (o.material?.name === 'Human.body' || o.material?.name === 'skinS') skin = bb;
+      if (o.material?.name === 'Human.body' || o.material?.name === 'skinS')
+        skin = bb;
     }
   });
   const headB = rig.bones.Head.getWorldPosition(new THREE.Vector3());
@@ -210,12 +218,15 @@ export async function unlockAllBodies(onProgress) {
   let added = 0;
   for (let i = 0; i < todo.length; i += 6) {
     const batch = todo.slice(i, i + 6);
-    const gl = await Promise.all(batch.map((e) => loadHumanGLB(e).catch(() => null)));
+    const gl = await Promise.all(
+      batch.map((e) => loadHumanGLB(e).catch(() => null)),
+    );
     for (let k = 0; k < batch.length; k++) {
       try {
         if (!gl[k] || LIB.humans.has(batch[k].id)) continue;
         const B = prepareHumanBase(gl[k], batch[k], LIB);
-        if (!B || B.rig.bones.Hips.name !== LIB.humanRef.rig.bones.Hips.name) continue;
+        if (!B || B.rig.bones.Hips.name !== LIB.humanRef.rig.bones.Hips.name)
+          continue;
         shareClips(LIB.humanRef, B);
         LIB.humans.set(batch[k].id, B);
         added++;
@@ -240,7 +251,10 @@ export function loadedBodies() {
   if (LIB?.humans instanceof Map)
     return [...LIB.humans.values()]
       .map((b) => b.entry)
-      .filter((e) => e && e.id !== 'player' && e.zone !== 'cop' && e.zone !== 'player');
+      .filter(
+        (e) =>
+          e && e.id !== 'player' && e.zone !== 'cop' && e.zone !== 'player',
+      );
   return [];
 }
 export async function allBodies() {

@@ -6,7 +6,10 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1200 }, async (b) => {
   for (const q of qs) {
     b.errors.length = 0;
     await b.goto('http://127.0.0.1:5200/?mute' + q);
-    await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 400);
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      400,
+    );
     await startGame(b);
     await b.eval(
       `(() => { game.timeExternal = true; game.timeOfDay = 11; window.__lf = []; let l = performance.now(); const t0 = l; const f = () => { const n = performance.now(); if (n - l > 1000) window.__lf.push([+((l - t0) / 1000).toFixed(1), +(n - l).toFixed(0)]); l = n; requestAnimationFrame(f); }; requestAnimationFrame(f); return 1; })()`,
@@ -19,8 +22,13 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1200 }, async (b) => {
       /shader|glsl|undeclared|ERROR|program/i.test(e),
     );
     console.log(
-      JSON.stringify({ q: q || '(default)', ...JSON.parse(r), shaderErrors: errs.length }),
+      JSON.stringify({
+        q: q || '(default)',
+        ...JSON.parse(r),
+        shaderErrors: errs.length,
+      }),
     );
-    for (const e of errs.slice(0, 8)) console.log('  ', String(e).slice(0, 300));
+    for (const e of errs.slice(0, 8))
+      console.log('  ', String(e).slice(0, 300));
   }
 });

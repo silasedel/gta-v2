@@ -22,7 +22,10 @@ await withBrowser(
   { width: +(o.w || 1600), height: +(o.h || 900), maxSeconds: +(o.max || 900) },
   async (b) => {
     await b.goto('http://127.0.0.1:5200/?mute' + (o.q || ''));
-    await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      480,
+    );
     await startGame(b);
     await b.eval(
       `(() => { game.timeExternal = true; game.timeOfDay = ${+(o.tod || (o.night ? 21.5 : 11.5))}; if (!window.__cbCss) { window.__cbCss = document.createElement('style'); window.__cbCss.textContent = 'body > *:not(canvas) { visibility: hidden !important; }'; document.head.appendChild(window.__cbCss); } game.teleport(${at[0]}, undefined, ${at[1]}, 0); return 1; })()`,
@@ -81,6 +84,9 @@ await withBrowser(
       }
     }
     if (b.errors.length)
-      console.log('ERRORS', [...new Set(b.errors)].filter((e) => !/favicon/.test(e)).slice(0, 12));
+      console.log(
+        'ERRORS',
+        [...new Set(b.errors)].filter((e) => !/favicon/.test(e)).slice(0, 12),
+      );
   },
 );

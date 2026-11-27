@@ -6,7 +6,8 @@ import { canvasEl, canvasTexture } from './materials.js';
 import { colorUtil } from './identity.js';
 
 const css = colorUtil.css;
-const rgba = (hex, a) => `rgba(${(hex >> 16) & 255},${(hex >> 8) & 255},${hex & 255},${a})`;
+const rgba = (hex, a) =>
+  `rgba(${(hex >> 16) & 255},${(hex >> 8) & 255},${hex & 255},${a})`;
 
 // ---------------------------------------------------------------- hull livery
 // Layout: top half = starboard side (x: stern -> bow), bottom half = port side (x: bow -> stern), y: height (LV range).
@@ -101,8 +102,15 @@ export function paintLivery(H, id, o = {}) {
       c.beginPath();
       const n = 40;
       const mid = (u) =>
-          lerp(H.sheerY(u) * (0.25 + g.a * 0.15), H.sheerY(u) * 0.82, Math.pow(u, 1.8 + g.b)) - k,
-        th = (u) => (0.02 + 0.16 * Math.sin(Math.PI * clamp((u - 0.05) / 0.95, 0, 1)) ** 0.8) * wd;
+          lerp(
+            H.sheerY(u) * (0.25 + g.a * 0.15),
+            H.sheerY(u) * 0.82,
+            Math.pow(u, 1.8 + g.b),
+          ) - k,
+        th = (u) =>
+          (0.02 +
+            0.16 * Math.sin(Math.PI * clamp((u - 0.05) / 0.95, 0, 1)) ** 0.8) *
+          wd;
       for (let i = 0; i <= n; i++) {
         const u = lerp(0.04, 0.97, i / n);
         c.lineTo(X(u), Y(mid(u) + th(u) / 2));
@@ -273,7 +281,9 @@ export function paintLivery(H, id, o = {}) {
       const rust = r() < 0.45;
       gg.addColorStop(
         0,
-        rust ? `rgba(120,62,24,${0.35 * wear + 0.1})` : `rgba(40,40,36,${0.3 * wear + 0.08})`,
+        rust
+          ? `rgba(120,62,24,${0.35 * wear + 0.1})`
+          : `rgba(40,40,36,${0.3 * wear + 0.08})`,
       );
       gg.addColorStop(1, 'rgba(60,50,40,0)');
       c.fillStyle = gg;
@@ -285,7 +295,9 @@ export function paintLivery(H, id, o = {}) {
       const u = r(),
         y = lerp(0.1, H.sheerY(u) - 0.05, r());
       c.strokeStyle =
-        r() < 0.5 ? `rgba(255,255,255,${0.12 + r() * 0.2})` : `rgba(30,30,30,${0.1 + r() * 0.18})`;
+        r() < 0.5
+          ? `rgba(255,255,255,${0.12 + r() * 0.2})`
+          : `rgba(30,30,30,${0.1 + r() * 0.18})`;
       c.lineWidth = 0.6 + r() * 1.6;
       c.beginPath();
       c.moveTo(X(u), Y(y));
@@ -329,7 +341,8 @@ const BUILDER_FONT = {
   stencil: '900 60px "Arial Black", Impact, sans-serif',
   sans: '800 64px "Helvetica Neue", Arial, sans-serif',
   script: 'italic 700 72px "Snell Roundhand", "Brush Script MT", cursive',
-  round: '800 64px "Arial Rounded MT Bold", "Helvetica Neue", Arial, sans-serif',
+  round:
+    '800 64px "Arial Rounded MT Bold", "Helvetica Neue", Arial, sans-serif',
   italic: 'italic 900 66px "Helvetica Neue", Arial, sans-serif',
   slab: '700 60px "Rockwell", "Courier New", serif',
 };
@@ -384,11 +397,34 @@ export function paintDecals(id, o = {}) {
     dark = colorUtil.lum(id.nameColor) < 0.5,
     edge = dark ? 'rgba(255,255,255,0.0)' : 'rgba(0,0,0,0.55)';
   const gold = id.r ? id.gfx.a > 0.7 : false;
-  put('name', id.name, NAME_FONTS[id.nameFont % NAME_FONTS.length], nc, 0, 0, 1024, 150, {
-    shadow: gold ? 'rgba(120,84,20,0.9)' : dark ? 'rgba(0,0,0,0.18)' : 'rgba(0,0,0,0.5)',
-    stroke: id.gfx.b > 0.75 ? edge : null,
-  });
-  put('port', id.port, '700 44px "Helvetica Neue", Arial, sans-serif', nc, 0, 150, 512, 60);
+  put(
+    'name',
+    id.name,
+    NAME_FONTS[id.nameFont % NAME_FONTS.length],
+    nc,
+    0,
+    0,
+    1024,
+    150,
+    {
+      shadow: gold
+        ? 'rgba(120,84,20,0.9)'
+        : dark
+          ? 'rgba(0,0,0,0.18)'
+          : 'rgba(0,0,0,0.5)',
+      stroke: id.gfx.b > 0.75 ? edge : null,
+    },
+  );
+  put(
+    'port',
+    id.port,
+    '700 44px "Helvetica Neue", Arial, sans-serif',
+    nc,
+    0,
+    150,
+    512,
+    60,
+  );
   put(
     'reg',
     id.reg,
@@ -409,7 +445,14 @@ export function paintDecals(id, o = {}) {
     230,
     512,
     80,
-    { underline: b.style === 'script' ? null : id.dark ? 'rgba(244,244,240,0.8)' : b.color },
+    {
+      underline:
+        b.style === 'script'
+          ? null
+          : id.dark
+            ? 'rgba(244,244,240,0.8)'
+            : b.color,
+    },
   );
   put(
     'model',
@@ -484,7 +527,10 @@ export function paintDecals(id, o = {}) {
     c.clip();
     fn(w, h);
     c.restore();
-    rects[key] = { uv: [x / W, 1 - (y + h) / Hh, (x + w) / W, 1 - y / Hh], aspect: w / h };
+    rects[key] = {
+      uv: [x / W, 1 - (y + h) / Hh, (x + w) / W, 1 - y / Hh],
+      aspect: w / h,
+    };
   };
   const ink = id.dark ? '#f4f4f0' : b.color,
     hpN = o.hp || 0,
@@ -506,7 +552,8 @@ export function paintDecals(id, o = {}) {
     for (let k = 0; k < 3; k++) {
       c.beginPath();
       for (let x = 34; x <= 146; x += 4) {
-        const y = 118 + k * 13 + Math.sin(((x - 34) / 112) * Math.PI * 3 + k) * 5;
+        const y =
+          118 + k * 13 + Math.sin(((x - 34) / 112) * Math.PI * 3 + k) * 5;
         x === 34 ? c.moveTo(x, y) : c.lineTo(x, y);
       }
       c.stroke();
@@ -656,7 +703,11 @@ export function paintDecals(id, o = {}) {
     c.fillStyle = lt;
     c.font = 'italic 800 24px "Helvetica Neue", Arial, sans-serif';
     c.fillText(
-      hpN >= 200 ? 'V6 · FOUR STROKE · DOHC' : hpN >= 40 ? 'FOUR STROKE · EFI' : 'FOUR STROKE',
+      hpN >= 200
+        ? 'V6 · FOUR STROKE · DOHC'
+        : hpN >= 40
+          ? 'FOUR STROKE · EFI'
+          : 'FOUR STROKE',
       250,
       138,
     );
@@ -714,7 +765,12 @@ export const SCREEN = {
 export const screenRect = (i) => {
   const cx = i % 4,
     cy = (i / 4) | 0;
-  return [cx / 4 + 0.004, 1 - (cy + 1) / 4 + 0.004, (cx + 1) / 4 - 0.004, 1 - cy / 4 - 0.004];
+  return [
+    cx / 4 + 0.004,
+    1 - (cy + 1) / 4 + 0.004,
+    (cx + 1) / 4 - 0.004,
+    1 - cy / 4 - 0.004,
+  ];
 };
 let SCREEN_TEX = null;
 export function screenAtlas() {
@@ -738,7 +794,15 @@ export function screenAtlas() {
     c.fillStyle = '#cfe6f5';
     for (let i = 0; i < 5; i++) {
       c.beginPath();
-      c.ellipse(r() * Z, r() * Z, 30 + r() * 60 * zoom, 18 + r() * 40 * zoom, r() * 3, 0, 7);
+      c.ellipse(
+        r() * Z,
+        r() * Z,
+        30 + r() * 60 * zoom,
+        18 + r() * 40 * zoom,
+        r() * 3,
+        0,
+        7,
+      );
       c.fill();
     } // shallows
     c.fillStyle = '#e9dfa8';
@@ -759,7 +823,8 @@ export function screenAtlas() {
     } // land
     c.fillStyle = '#35506a';
     c.font = '9px sans-serif';
-    for (let i = 0; i < 26; i++) c.fillText(String((2 + r() * 28) | 0), r() * Z, r() * Z); // soundings
+    for (let i = 0; i < 26; i++)
+      c.fillText(String((2 + r() * 28) | 0), r() * Z, r() * Z); // soundings
     c.strokeStyle = '#d0312d';
     c.setLineDash([5, 4]);
     c.beginPath();
@@ -863,7 +928,12 @@ export function screenAtlas() {
     for (let i = 0; i < 40; i++) {
       const a = r() * 7,
         d = 30 + r() * 90;
-      c.fillRect(128 + Math.cos(a) * d, 128 + Math.sin(a) * d, 2 + r() * 6, 2 + r() * 3);
+      c.fillRect(
+        128 + Math.cos(a) * d,
+        128 + Math.sin(a) * d,
+        2 + r() * 6,
+        2 + r() * 3,
+      );
     }
     c.strokeStyle = '#9dffb0';
     c.beginPath();
@@ -891,7 +961,11 @@ export function screenAtlas() {
       c.moveTo(128 + Math.cos(a) * 100, 128 + Math.sin(a) * 100);
       c.lineTo(128 + Math.cos(a) * 114, 128 + Math.sin(a) * 114);
       c.stroke();
-      c.fillText(String(i * (max > 8 ? 10 : 1)), 128 + Math.cos(a) * 80, 128 + Math.sin(a) * 80);
+      c.fillText(
+        String(i * (max > 8 ? 10 : 1)),
+        128 + Math.cos(a) * 80,
+        128 + Math.sin(a) * 80,
+      );
     }
     c.font = 'bold 15px sans-serif';
     c.fillText(label, 128, 180);
@@ -972,7 +1046,8 @@ export function screenAtlas() {
     c.fillStyle = '#c4161c';
     c.fillRect(190, 40, 46, 30);
     c.fillStyle = '#2b2e33';
-    for (let i = 0; i < 6; i++) c.fillRect(20 + (i % 3) * 52, 150 + ((i / 3) | 0) * 44, 40, 30);
+    for (let i = 0; i < 6; i++)
+      c.fillRect(20 + (i % 3) * 52, 150 + ((i / 3) | 0) * 44, 40, 30);
     c.beginPath();
     c.arc(212, 170, 26, 0, 7);
     c.fill();

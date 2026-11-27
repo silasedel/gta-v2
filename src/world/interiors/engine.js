@@ -2,16 +2,28 @@
 // registered store type gets a real floor plan, baked lighting, physical items, doors, staff and customers.
 // Public API (game.interiors.v2): see README.md.
 import * as THREE from 'three';
-import { typeFor, standoutFor, getStoreType, registerStoreType, storeTypes } from './registry.js';
+import {
+  typeFor,
+  standoutFor,
+  getStoreType,
+  registerStoreType,
+  storeTypes,
+} from './registry.js';
 import { baseProfile } from './variation.js';
+import { createLooseSeats } from './looseSeats.js';
 import { buildInterior, disposeBuilt } from './build.js';
 import { Plan } from './plan.js';
 import { FACADE_STYLES } from './facade.js';
-import { updateDoors } from './doors.js';
+import { updateDoors, poseLeafCollider } from './doors.js';
 import { updateSky, createLightPool } from './lighting.js';
 import { pumpBakes, bakesPending } from './kit/bake.js';
 import { GLOBAL } from './kit/atlas.js';
-import { setDesign, getProduct, allProducts, productCell } from './items/catalog.js';
+import {
+  setDesign,
+  getProduct,
+  allProducts,
+  productCell,
+} from './items/catalog.js';
 import { auditClerk, STAFF_TAGS, LANE_MIN } from './clerkLane.js';
 import { rng, hashStr, clamp } from './kit/util.js';
 import { probeJob, probePlaceholder } from './kit/probe.js';
@@ -20,7 +32,8 @@ import { setProbePlaceholder } from './kit/materials.js';
 import { surfaceTextures, surfacesPending } from './kit/surfaces.js';
 import { preloadModels, modelsReady } from './kit/models.js';
 
-const DEEP_OFF = typeof location !== 'undefined' && /[?&]deep=0\b/.test(location.search),
+const DEEP_OFF =
+    typeof location !== 'undefined' && /[?&]deep=0\b/.test(location.search),
   DEEP_CAP = 34; // ?deep=0: lots keep the 9 x 10 m city default (before/after)
 const ACTIVE_R = 70,
   DISPOSE_R = 140,
@@ -47,7 +60,8 @@ export function createEngine(game, opts = {}) {
     hooks = { people: null, interact: null },
     tmp = new THREE.Vector3();
   const fastS = { x: undefined, z: undefined, v: 0 }; // r2-perf: player ground speed (m/s, smoothed)
-  const INT_FAST_OLD = typeof location !== 'undefined' && /[?&]intfast=1\b/.test(location.search);
+  const INT_FAST_OLD =
+    typeof location !== 'undefined' && /[?&]intfast=1\b/.test(location.search);
   let current = null,
     pending = null,
     fitter = opts.fitter || null,
@@ -76,7 +90,10 @@ export function createEngine(game, opts = {}) {
     let i = 0;
     const step = (dl) => {
       const t0 = performance.now();
-      while (i < ids.length && performance.now() - t0 < Math.min(6, dl?.timeRemaining?.() ?? 6)) {
+      while (
+        i < ids.length &&
+        performance.now() - t0 < Math.min(6, dl?.timeRemaining?.() ?? 6)
+      ) {
         GLOBAL.direct = true;
         try {
           productCell(ids[i]);
@@ -96,14 +113,17 @@ export function createEngine(game, opts = {}) {
     /* */
   }
   try {
-    if (game.renderer) setProbePlaceholder(probePlaceholder(game.renderer, 256));
+    if (game.renderer)
+      setProbePlaceholder(probePlaceholder(game.renderer, 256));
   } catch (e) {
     console.warn('[interiors] probe placeholder', e);
   }
 
   // ---------------------------------------------------------------- store records
   const keyOf = (sf) =>
-    sf.id != null ? 'id' + sf.id : `${Math.round(sf.x * 10)},${Math.round(sf.z * 10)}`;
+    sf.id != null
+      ? 'id' + sf.id
+      : `${Math.round(sf.x * 10)},${Math.round(sf.z * 10)}`;
   function claims(sf) {
     if (claimed.has(sf)) return true;
     if (sf.v2 === false) return false;
@@ -112,25 +132,192 @@ export function createEngine(game, opts = {}) {
       ld = fit?.ok
         ? Math.max(
             fit.d,
-            !DEEP_OFF && fitter?.room && !(fit.grown >= 0) ? fitter.room(sf, DEEP_CAP) : 0,
+            !DEEP_OFF && fitter?.room && !(fit.grown >= 0)
+              ? fitter.room(sf, DEEP_CAP)
+              : 0,
           )
         : sf.d;
-    return !!typeFor(sf, Math.max(3, lw - 2 * WALL_T), Math.max(3, ld - WALL_T));
+    return !!typeFor(
+      sf,
+      Math.max(3, lw - 2 * WALL_T),
+      Math.max(3, ld - WALL_T),
+    );
+  }
+  // Nov 20 (world track, lead): a storefront whose host building is drawn as one of the user's library models (no city
+  // shell was cut there) is re-hosted on that model's street-facing door: the lot record moves to the model's front face
+  // center at ground level (fx / fz = the door, x / z = the room behind it, facing = out to the street, w / d / h fitted
+  // inside the model, doorX 0), so the store's own storefront, door and entry marker stand on the model's front and every
+  // reader of the record (missions, peds, markers) follows. One store per model (the building's first storefront); the
+  // model's collider has a door gap cut there (src/world/miami/bldmodels.js). game.interiorsRehost = { done, skipped }.
+  const rehostLog = (game.interiorsRehost = { done: [], skipped: [] });
+  const REHOST = !/[?&]rehost=0\b/.test(globalThis.location?.search || '');
+  // which store a model's own sign allows (the gun shop model says GUNS / BUY SELL TRADE, the stone shop an atelier,
+  // the strip diner a diner, the gas station its fuel brand); a model not listed (the bookshop) takes no store
+  const SIGN_OK = {
+    gun_shop: /^(gunshop|pawn)$/,
+    stone_shop: /^(boutique|shoes)$/,
+    strip_diner: /^(restaurant|fastfood|cafe)$/,
+    gas_station: /^gas_convenience$/,
+  };
+  // the lot record's position fields: what moves when two storefronts trade places
+  const POS_KEYS = [
+    'x',
+    'z',
+    'fx',
+    'fz',
+    'facing',
+    'w',
+    'd',
+    'h',
+    'y',
+    'doorX',
+    'doorW',
+    'buildingId',
+    'street',
+  ];
+  // put the store on the model's street door (bldmodels.js doorOf: snapped to the model's face plane, 2.5 cm proud, the
+  // width clipped to the face around the door)
+  function placeOn(sf, e, door) {
+    const fx = Math.sin(door.facing),
+      fz = Math.cos(door.facing),
+      w = Math.min(Math.max(sf.w || 6, 4), door.maxW),
+      d = Math.min(Math.max(sf.d || 8, 4), door.maxD);
+    Object.assign(sf, {
+      fx: door.x,
+      fz: door.z,
+      x: door.x - fx * (d / 2),
+      z: door.z - fz * (d / 2),
+      facing: door.facing,
+      w,
+      d,
+      y: door.y,
+      h: Math.min(Math.max(door.h, 3), 4.2),
+      doorX: 0,
+      doorW: Math.min(1.9, w - 1.2),
+      rehost: e.name,
+    });
+    rehostLog.done.push({
+      id: sf.id,
+      model: e.name,
+      type: typeFor(sf, w - 2 * WALL_T, d - WALL_T)?.type,
+      x: +door.x.toFixed(1),
+      z: +door.z.toFixed(1),
+      faceFit: !!door.fit,
+      w: +w.toFixed(1),
+    });
+  }
+  function rehost(sf) {
+    if (!REHOST || sf.rehost !== undefined || sf.buildingId == null) return;
+    const e = globalThis.__libBuildings?.entries?.get(sf.buildingId);
+    if (!e) return; // its tile is not built yet: the near pass retries
+    sf.rehost = null;
+    const door = !e._res && e.L?.door;
+    if (!door) return; // a hidden (reserved) model: the lot stays as it was
+    const skip = (why) =>
+      rehostLog.skipped.push({
+        id: sf.id,
+        model: e.name,
+        why,
+        maxW: +door.maxW?.toFixed?.(1),
+        maxD: +door.maxD?.toFixed?.(1),
+      });
+    if (door.sf != null && door.sf !== sf.id)
+      return skip('second storefront on one model');
+    if (door.maxW < 3.2 || door.maxD < 3.2)
+      return skip('model too small for a store');
+    // towers and mid-rises carry no shop sign of their own: any store fits their ground floor
+    const ok = SIGN_OK[e.name] || (/^(tower|mid)$/.test(e.cls) ? /./ : null);
+    if (!ok)
+      return skip('the model has its own sign and no store type fits it');
+    const W = Math.min(door.maxW, 8) - 2 * WALL_T,
+      D = Math.min(door.maxD, 10) - WALL_T;
+    const t = typeFor(sf, W, D)?.type;
+    if (door.maxW < 4)
+      return skip('the face around the door is narrower than a store front');
+    if (t && ok.test(t)) {
+      door.sf = sf.id;
+      return placeOn(sf, e, door);
+    }
+    // the store does not fit the model's sign: trade places with a storefront nearby whose store does (it moves onto
+    // this model, this one takes its old lot and shell); story-used shops and built stores never move
+    const all = city.storefronts || [];
+    let best = null;
+    for (const s2 of all) {
+      if (s2 === sf || s2.rehost !== undefined || s2.buildingId == null)
+        continue;
+      if (Math.abs(s2.fx - sf.fx) > 260 || Math.abs(s2.fz - sf.fz) > 260)
+        continue;
+      if (globalThis.__libBuildings?.entries?.get(s2.buildingId)) continue; // on a library lot itself
+      if (game.reserve?.hitBuilding?.({ id: s2.buildingId })) continue; // story-used
+      const st2 = byKey.get(keyOf(s2));
+      if (st2?.built) continue;
+      const t2 = typeFor(s2, W, D)?.type;
+      if (!t2 || !ok.test(t2)) continue;
+      const dd = Math.hypot(s2.fx - sf.fx, s2.fz - sf.fz);
+      if (!best || dd < best.dd) best = { s2, dd, st2 };
+    }
+    if (!best)
+      return skip(
+        'no ' +
+          ok.source.replace(/[\^$()]/g, '') +
+          ' storefront nearby to trade with',
+      );
+    const s2 = best.s2;
+    if (best.st2) {
+      byKey.delete(best.st2.key);
+      const i = list.indexOf(best.st2);
+      if (i >= 0) list.splice(i, 1);
+    }
+    for (const k of POS_KEYS) {
+      const v = sf[k];
+      sf[k] = s2[k];
+      s2[k] = v;
+    }
+    // this record now uses the other one's lot fit (its depth growth already settled)
+    if (fitter?.res) {
+      const f2 = fitter.res.get(s2);
+      if (f2) {
+        if (!(f2.grown >= 0)) f2.grown = 0;
+        fitter.res.set(sf, f2);
+      } else fitter.res.delete(sf);
+    }
+    s2.swappedWith = sf.id;
+    sf.swappedWith = s2.id;
+    door.sf = s2.id;
+    s2.rehost = null;
+    placeOn(s2, e, door);
+    rehostLog.swaps = (rehostLog.swaps || 0) + 1;
+    addStore(s2);
   }
   function addStore(sf) {
     const key = keyOf(sf);
     if (byKey.has(key)) return byKey.get(key);
-    const fit = fitter?.get ? fitter.get(sf) : null;
+    rehost(sf);
+    const fit = sf.rehost ? null : fitter?.get ? fitter.get(sf) : null;
     if (fit && !fit.ok) return null;
-    if (fit && fitter.room && !DEEP_OFF && sf.v2 !== false && !(fit.grown >= 0)) {
+    if (
+      fit &&
+      fitter.room &&
+      !DEEP_OFF &&
+      sf.v2 !== false &&
+      !(fit.grown >= 0)
+    ) {
       // r7: grow into the host building (real store depths), as deep as the type wants
       try {
         const room = fitter.room(sf, DEEP_CAP);
         fit.grown = 0;
         if (room > fit.d + 0.5) {
-          const t = typeFor(sf, Math.max(3, fit.w - 2 * WALL_T), Math.max(3, room - WALL_T));
+          const t = typeFor(
+            sf,
+            Math.max(3, fit.w - 2 * WALL_T),
+            Math.max(3, room - WALL_T),
+          );
           const want = t?.depth
-            ? t.depth(sf, { W: fit.w - 2 * WALL_T, room: room - WALL_T, seed: hashStr(keyOf(sf)) })
+            ? t.depth(sf, {
+                W: fit.w - 2 * WALL_T,
+                room: room - WALL_T,
+                seed: hashStr(keyOf(sf)),
+              })
             : 0;
           if (want > fit.d) fitter.grow(sf, Math.min(room, want + WALL_T));
         }
@@ -151,11 +338,16 @@ export function createEngine(game, opts = {}) {
     const cx = sf.x + sin * off,
       cz = sf.z + cos * off,
       seed =
-        (hashStr(key) ^ Math.imul(Math.round(sf.x * 7.3 + sf.z * 13.7), 2654435761)) >>> 0 || 1;
+        (hashStr(key) ^
+          Math.imul(Math.round(sf.x * 7.3 + sf.z * 13.7), 2654435761)) >>>
+          0 || 1;
     let baseY = sf.y ?? 0;
     if (!(sf.y > 0) && city.groundHeightAt) {
       try {
-        const gy = city.groundHeightAt(sf.x + sin * (D / 2 + 1.5), sf.z + cos * (D / 2 + 1.5));
+        const gy = city.groundHeightAt(
+          sf.x + sin * (D / 2 + 1.5),
+          sf.z + cos * (D / 2 + 1.5),
+        );
         if (Number.isFinite(gy) && gy > -2) baseY = gy;
       } catch (e) {
         /* */
@@ -182,7 +374,11 @@ export function createEngine(game, opts = {}) {
       open: true,
       v2: true,
     };
-    s.doorX = clamp(-(sf.doorX || 0), -W / 2 + s.doorW / 2 + 0.45, W / 2 - s.doorW / 2 - 0.45);
+    s.doorX = clamp(
+      -(sf.doorX || 0),
+      -W / 2 + s.doorW / 2 + 0.45,
+      W / 2 - s.doorW / 2 - 0.45,
+    );
     s.toWorld = (lx, lz, out = new THREE.Vector3()) =>
       out.set(cx + lx * cos + lz * sin, baseY, cz - lx * sin + lz * cos);
     s.toLocal = (wx, wz, out = {}) => {
@@ -192,8 +388,9 @@ export function createEngine(game, opts = {}) {
       out.z = dx * sin + dz * cos;
       return out;
     };
+    const inL = {}; // GC (Nov 22): isInside runs per store per frame (cullForView); one scratch object per store
     s.isInside = (p) => {
-      const l = s.toLocal(p.x, p.z);
+      const l = s.toLocal(p.x, p.z, inL);
       return (
         Math.abs(l.x) < W / 2 &&
         Math.abs(l.z) < D / 2 &&
@@ -229,7 +426,9 @@ export function createEngine(game, opts = {}) {
       const p = getProduct(pid);
       if (!p) return 0;
       const v = p.price * prof.priceK;
-      return p.price >= 1 && !p.scratch ? Math.max(0.49, Math.round(v * 10) / 10 - 0.01) : p.price;
+      return p.price >= 1 && !p.scratch
+        ? Math.max(0.49, Math.round(v * 10) / 10 - 0.01)
+        : p.price;
     };
     if (!state.has(key))
       state.set(key, {
@@ -288,16 +487,25 @@ export function createEngine(game, opts = {}) {
         return false;
       }
     }
-    return s.sf.h != null || s.sf.doorX != null || s.sf.doorW != null || s.sf.buildingId == null;
+    return (
+      s.sf.h != null ||
+      s.sf.doorX != null ||
+      s.sf.doorW != null ||
+      s.sf.buildingId == null
+    );
   };
 
   // ---------------------------------------------------------------- physics bodies (created while an interior is shown)
   const dead = [];
+  let looseSeats = null;
   // r7: colliders are added a few milliseconds per frame (a grocery has ~1500; all at once was a 0.3-1 s frame when it appeared)
   function makeBody(s) {
     const b = s.built;
     if (!b || b.body) return;
-    const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), s.facing);
+    const q = new THREE.Quaternion().setFromAxisAngle(
+      new THREE.Vector3(0, 1, 0),
+      s.facing,
+    );
     b.body = world.createRigidBody(
       RAPIER.RigidBodyDesc.fixed()
         .setTranslation(s.center.x, s.baseY, s.center.z)
@@ -305,6 +513,11 @@ export function createEngine(game, opts = {}) {
     );
     b.colI = 0;
     bodyTick(s, 1.5);
+    // chairs and stools: light dynamic bodies, asleep until something hits them (looseSeats.js)
+    if (b.loose?.length) {
+      looseSeats ||= createLooseSeats(game);
+      looseSeats.make(s);
+    }
   }
   function bodyTick(s, ms = 2) {
     const b = s.built;
@@ -314,33 +527,54 @@ export function createEngine(game, opts = {}) {
     while (b.colI < b.colliders.length && performance.now() - t0 < ms) {
       const [x, y, z, hx, hy, hz, ry] = b.colliders[b.colI++];
       if (hx < 0.004 || hy < 0.004 || hz < 0.004) continue;
-      const d = RAPIER.ColliderDesc.cuboid(hx, hy, hz).setTranslation(x, y, z).setFriction(0.6);
-      if (ry) d.setRotation({ x: 0, y: Math.sin(ry / 2), z: 0, w: Math.cos(ry / 2) });
+      const d = RAPIER.ColliderDesc.cuboid(hx, hy, hz)
+        .setTranslation(x, y, z)
+        .setFriction(0.6);
+      if (ry)
+        d.setRotation({ x: 0, y: Math.sin(ry / 2), z: 0, w: Math.cos(ry / 2) });
       world.createCollider(d, body);
     }
     if (b.colI < b.colliders.length) return;
     for (const d of b.doors) {
       if (!d.half) continue;
       d.col = world.createCollider(
-        RAPIER.ColliderDesc.cuboid(d.half[0], d.half[1], d.half[2]).setTranslation(
-          d.x,
-          d.y + d.h / 2,
-          d.z,
-        ),
+        RAPIER.ColliderDesc.cuboid(
+          d.half[0],
+          d.half[1],
+          d.half[2],
+        ).setTranslation(d.x, d.y + d.h / 2, d.z),
         body,
       );
       d.col.setEnabled(false);
       d.blocking = false;
+      // every swinging / sliding leaf is solid where it is (doors.js poseLeafCollider)
+      if (d.kind === 'pass' || d.kind === 'curtain') continue;
+      for (const g of d.leaves) {
+        const lw = g.userData.lw;
+        const lh = g.userData.lh;
+        if (!(lw > 0.05 && lh > 0.5)) continue;
+        g.userData.col = world.createCollider(
+          RAPIER.ColliderDesc.cuboid(lw / 2 - 0.02, lh / 2 - 0.02, 0.03),
+          body,
+        );
+        g.userData.solid = true;
+        g.userData.colShown = null;
+        poseLeafCollider(g);
+      }
     }
     b.colI = null;
   }
   function killBody(s) {
     const b = s.built;
+    looseSeats?.kill(s);
     if (b?.body) {
       dead.push(b.body);
       b.body = null;
       b.colI = null;
-      for (const d of b.doors) d.col = null;
+      for (const d of b.doors) {
+        d.col = null;
+        for (const g of d.leaves) g.userData.col = null;
+      }
     }
   }
   function flushBodies(max = 3) {
@@ -412,9 +646,16 @@ export function createEngine(game, opts = {}) {
       );
       const F = P.front;
       if (F) {
-        const st = { ...(FACADE_STYLES[F.style] || FACADE_STYLES.aluminum), ...(F.over || {}) },
+        const st = {
+            ...(FACADE_STYLES[F.style] || FACADE_STYLES.aluminum),
+            ...(F.over || {}),
+          },
           ext = (sp) =>
-            sp && add(sp, { ...w, ...(F.extC && sp[0] === 'stucco' ? { c: F.extC } : {}) });
+            sp &&
+            add(sp, {
+              ...w,
+              ...(F.extC && sp[0] === 'stucco' ? { c: F.extC } : {}),
+            });
         ext(F.pierSurf || st.pier);
         ext(F.bulkSurf || st.bulk);
       } // r7: storefront piers / bulkheads (the facade step drew them: ~500 ms)
@@ -447,7 +688,9 @@ export function createEngine(game, opts = {}) {
     let p = null;
     const viaPost = !!(game.post?.composer || opts.compileToTarget);
     if (viaPost && !compileRT)
-      compileRT = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
+      compileRT = new THREE.WebGLRenderTarget(4, 4, {
+        type: THREE.HalfFloatType,
+      });
     try {
       g.visible = true;
       r.setRenderTarget(viaPost ? compileRT : null);
@@ -468,7 +711,11 @@ export function createEngine(game, opts = {}) {
     // and upload its textures a few milliseconds per frame (first use would otherwise upload them all in one frame)
     const tex = new Set();
     g.traverse((o) => {
-      const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+      const ms = o.material
+        ? Array.isArray(o.material)
+          ? o.material
+          : [o.material]
+        : [];
       for (const m of ms)
         for (const k of [
           'map',
@@ -503,6 +750,16 @@ export function createEngine(game, opts = {}) {
     }
     if (!q.length) b.texQ = null;
   }
+  // A player placed inside a store before it was shown (a teleport, a loaded save) stood on the terrain under the lot,
+  // which can be a meter below the store floor on a slope (store 2131: floor 1.13, terrain 0.15): no floor collider yet,
+  // so he dropped below it, was never "inside" and could not reach the shelves. Once the floor exists, put him on it.
+  function liftOntoFloor(s) {
+    const P = game.player;
+    const p = P?.position;
+    if (!p || P.state?.inVehicle || !s.isInside(p)) return;
+    if (p.y > s.baseY - 0.3) return;
+    game.teleport?.(p.x, s.baseY, p.z, P.heading);
+  }
   function show(s) {
     const b = s.built;
     if (!b || b.visible || !b.ready || b.compiled === false) return;
@@ -531,6 +788,7 @@ export function createEngine(game, opts = {}) {
     } catch (e) {
       console.warn('[interiors] colliders', e);
     }
+    liftOntoFloor(s);
     if (!b.revealed) {
       b.revealQ = b.group.children.filter((o) => o.visible);
       for (const o of b.revealQ) o.visible = false;
@@ -616,7 +874,11 @@ export function createEngine(game, opts = {}) {
       const b = s.built;
       if (!b || !b.visible) continue;
       const l = s.toLocal(cam.x, cam.z, _lc);
-      const cull = on && l.z < -s.D / 2 - 0.5 && cam.y < s.baseY + s.H + 2 && !s.isInside(cam);
+      const cull =
+        on &&
+        l.z < -s.D / 2 - 0.5 &&
+        cam.y < s.baseY + s.H + 2 &&
+        !s.isInside(cam);
       if (cull) n++;
       if (!!b._viewCulled !== cull) {
         b._viewCulled = cull;
@@ -631,7 +893,9 @@ export function createEngine(game, opts = {}) {
   // shops perf pass (Nov 19): a store's fixtures and products are fine dressing. Beyond DETAIL_R m (player distance) its
   // merged meshes draw only their coarse prefix (shell, storefront, doors, lights: Geo `fine`), fixture-only meshes and
   // the product field are hidden. game.interiorDetailR = Infinity (or ?shopdetail=0) always draws everything.
-  const DETAIL_R = /[?&]shopdetail=0\b/.test(globalThis.location?.search || '') ? Infinity : 48;
+  const DETAIL_R = /[?&]shopdetail=0\b/.test(globalThis.location?.search || '')
+    ? Infinity
+    : 48;
   function applyDetail(s, b) {
     if (!b.fine || b.revealQ) return;
     const r = game.interiorDetailR ?? DETAIL_R,
@@ -657,7 +921,8 @@ export function createEngine(game, opts = {}) {
       if (prevBR) prevBR.call(this, r, sc, cam, ...rest);
     };
   }
-  const pinnedDist = (s) => (s.dist <= ACTIVE_R && pins.has(s.sf?.id) ? s.dist - 60 : s.dist);
+  const pinnedDist = (s) =>
+    s.dist <= ACTIVE_R && pins.has(s.sf?.id) ? s.dist - 60 : s.dist;
   function inner(dt) {
     const P = game.player;
     if (!P) return;
@@ -679,8 +944,26 @@ export function createEngine(game, opts = {}) {
           Math.abs(s.center.x - pp.x) < DISPOSE_R + 30 &&
           Math.abs(s.center.z - pp.z) < DISPOSE_R + 30,
       );
+      // stores were recorded at load, before most library models were placed: re-host the near ones now (once each)
+      for (const s of nearList.slice()) {
+        if (s.built || s._rh) continue;
+        s._rh = true;
+        const sf = s.sf;
+        if (sf.rehost !== undefined) continue;
+        const e = globalThis.__libBuildings?.entries?.get(sf.buildingId);
+        if (!e || e._res || !e.L?.door) continue;
+        byKey.delete(s.key);
+        const i = list.indexOf(s);
+        if (i >= 0) list.splice(i, 1);
+        const n = addStore(sf);
+        if (n) {
+          n._rh = true;
+          nearList[nearList.indexOf(s)] = n;
+        } else nearList.splice(nearList.indexOf(s), 1);
+      }
     }
-    for (const s of nearList) s.dist = Math.hypot(pp.x - s.center.x, pp.z - s.center.z);
+    for (const s of nearList)
+      s.dist = Math.hypot(pp.x - s.center.x, pp.z - s.center.z);
     // story pins (intro v2 robbery, Nov 19): a pinned lot takes an active slot before closer ones (still within ACTIVE_R)
     nearList.sort((a, b) => pinnedDist(a) - pinnedDist(b));
     // a lot the city never cut a shell for (overlapping / upper-level / part footprints: no h / doorX / doorW stamp) can never be
@@ -701,7 +984,8 @@ export function createEngine(game, opts = {}) {
       const v = dt > 0 ? Math.hypot(vx, vz) / dt : 0;
       fastS.v += (Math.min(v, 120) - fastS.v) * Math.min(1, dt * 3);
     }
-    const passing = !(game.intFastOld ?? INT_FAST_OLD) && fastS.v > 12 && !current; // game.intFastOld = true: old behavior (A/B)
+    const passing =
+      !(game.intFastOld ?? INT_FAST_OLD) && fastS.v > 12 && !current; // game.intFastOld = true: old behavior (A/B)
     if (!passing)
       for (const s of nearList) {
         if (s.dist > 160) break;
@@ -718,6 +1002,7 @@ export function createEngine(game, opts = {}) {
       if (s.built?.prints?.local?.deferQ?.length) s.built.prints.local.flush(2); // r7: deferred atlas cells, a few ms a frame
     for (const s of nearList) {
       if (s.built?.colI != null) bodyTick(s);
+      if (looseSeats && s.built?.body) looseSeats.update(s, dt);
       if (s.built?.revealQ) revealTick(s.built);
     } // r7: colliders and geometry trickle in
     if (pending && !passing) {
@@ -732,7 +1017,10 @@ export function createEngine(game, opts = {}) {
             pr.worst = Math.round(d1);
             pr.worstAfter = pr.last;
           }
-          note('step:' + (pr?.last || '?') + (pr?.fx != null ? '#' + pr.fx : ''), d1);
+          note(
+            'step:' + (pr?.last || '?') + (pr?.fx != null ? '#' + pr.fx : ''),
+            d1,
+          );
           if (r.done) {
             pending.s.built = r.value;
             scene.add(r.value.group);
@@ -754,17 +1042,22 @@ export function createEngine(game, opts = {}) {
     for (const s of list) {
       const b = s.built;
       if (!b) continue;
-      if (!nearList.includes(s)) s.dist = Math.hypot(pp.x - s.center.x, pp.z - s.center.z);
+      if (!nearList.includes(s))
+        s.dist = Math.hypot(pp.x - s.center.x, pp.z - s.center.z);
       if (
         b.visible &&
-        (s.dist > DISPOSE_R || (!wanted.includes(s) && s.dist > 30 && !s.isInside(pp)))
+        (s.dist > DISPOSE_R ||
+          (!wanted.includes(s) && s.dist > 30 && !s.isInside(pp)))
       )
         hide(s);
       if (!b.visible && b.ready) hidden++;
     }
     if (hidden > CACHE) {
       const far = list
-        .filter((s) => s.built && !s.built.visible && s.built.ready && !wanted.includes(s))
+        .filter(
+          (s) =>
+            s.built && !s.built.visible && s.built.ready && !wanted.includes(s),
+        )
         .sort((a, b) => b.dist - a.dist);
       while (far.length > CACHE) dispose(far.shift());
     }
@@ -825,7 +1118,9 @@ export function createEngine(game, opts = {}) {
     for (const s of nearList) {
       const b = s.built;
       if (!b || !b.visible) continue;
-      const open = isOpenAt(hour, s.hours) && !(s.state.robbedUntil > (game.day ?? 0) * 24 + hour);
+      const open =
+        isOpenAt(hour, s.hours) &&
+        !(s.state.robbedUntil > (game.day ?? 0) * 24 + hour);
       if (open !== s.open) {
         s.open = open;
         try {
@@ -860,6 +1155,7 @@ export function createEngine(game, opts = {}) {
         actors.push(l);
       }
       for (const p of b.people) if (!p.hidden) actors.push(p);
+      s.actorsNow = actors; // fixtures that react to people (elevator doors)
       const fd = b.doors.find((d) => d.def.frontDoor);
       if (fd) {
         const l = actors[0]?.player ? actors[0] : null;
@@ -921,7 +1217,10 @@ export function createEngine(game, opts = {}) {
       note('probe', dt);
       p.t0 += dt;
       p.slice = Math.max(p.slice || 0, dt);
-      (p.steps ||= []).push([r.value === undefined ? 'end' : String(r.value), Math.round(dt)]);
+      (p.steps ||= []).push([
+        r.value === undefined ? 'end' : String(r.value),
+        Math.round(dt),
+      ]);
       if (p.steps.length > 40) p.steps.shift();
       if (r.done) {
         p.rt?.dispose();
@@ -983,7 +1282,10 @@ export function createEngine(game, opts = {}) {
       if (!b) continue;
       const spots = (b.pois || [])
         .filter((q) => STAFF_TAGS.has(q.tag))
-        .map((q) => ({ ...auditClerk(q, b.colliders, { floor: 0.02 }), role: q.tag }));
+        .map((q) => ({
+          ...auditClerk(q, b.colliders, { floor: 0.02 }),
+          role: q.tag,
+        }));
       built.push({
         store: s.name,
         type: s.def?.type || s.type,
@@ -992,7 +1294,10 @@ export function createEngine(game, opts = {}) {
         D: +s.D.toFixed(1),
         overlaps: spots.filter((a) => a.hits > 0).length,
         narrow: spots.filter(
-          (a) => a.role !== 'door' && a.role !== 'serve' && a.lane < LANE_MIN - 0.005,
+          (a) =>
+            a.role !== 'door' &&
+            a.role !== 'serve' &&
+            a.lane < LANE_MIN - 0.005,
         ).length,
         spots,
       });

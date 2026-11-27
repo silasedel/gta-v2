@@ -54,10 +54,11 @@ def _leg_dir(pts, reach=20.0):
     return dx / L, dz / L
 
 
-def naturalize(roads, eligible, tube_of, log=print, pin=None, clear=None):
+def naturalize(roads, eligible, tube_of, log=print, pin=None, clear=None, pair=None):
     """roads: list of objects with .pts (list of (x, z)) and .y (deck / ramp heights per point or None).
     eligible(r) -> bool, tube_of(r) -> max lateral move (m), pin(x, z) -> True where the line must not move,
     clear(r, x, z, nx, nz) -> (room toward -n, room toward +n) in meters (e.g. to the nearest building), or None.
+    pair(ra, rb) -> False where two legs at a node must not be treated as one continuing road (optional).
     Ramp heights (.y) are carried over by arc position; bridge decks are never eligible. Rewrites .pts (and .y) of eligible
     roads in place. Returns a stats dict."""
     inc = defaultdict(list)
@@ -79,6 +80,7 @@ def naturalize(roads, eligible, tube_of, log=print, pin=None, clear=None):
             for b in range(a + 1, len(dirs)):
                 (ka, da), (kb, db) = dirs[a], dirs[b]
                 if ka[0] == kb[0]: continue
+                if pair is not None and not pair(roads[ka[0]], roads[kb[0]]): continue   # e.g. an undivided highway end never continues into ONE of its two carriageways
                 c = da[0] * db[0] + da[1] * db[1]
                 if c < cosmax: cand.append((c, ka, kb))
         cand.sort()

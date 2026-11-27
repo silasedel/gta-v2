@@ -46,6 +46,7 @@ function install() {
   }
 }
 if (typeof document !== 'undefined') {
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install);
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', install);
   else install();
 }

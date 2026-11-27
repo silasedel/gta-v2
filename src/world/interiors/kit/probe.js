@@ -6,9 +6,12 @@
 import * as THREE from 'three';
 
 const ENV_PARS = THREE.ShaderChunk.envmap_physical_pars_fragment;
-const HOOK = 'reflectVec = inverseTransformDirection( reflectVec, viewMatrix );';
+const HOOK =
+  'reflectVec = inverseTransformDirection( reflectVec, viewMatrix );';
 if (!ENV_PARS.includes(HOOK))
-  console.warn('[interiors] probe: envmap chunk changed, box projection disabled');
+  console.warn(
+    '[interiors] probe: envmap chunk changed, box projection disabled',
+  );
 const BOX = `${HOOK}
 		{ vec3 lp = clamp( ( uPrInv * vec4( vPrW, 1.0 ) ).xyz, uPrMin + 0.01, uPrMax - 0.01 ); vec3 ld = mat3( uPrInv ) * reflectVec;
 		  ld = vec3( abs( ld.x ) < 1e-4 ? 1e-4 : ld.x, abs( ld.y ) < 1e-4 ? 1e-4 : ld.y, abs( ld.z ) < 1e-4 ? 1e-4 : ld.z );
@@ -102,7 +105,9 @@ export function* probeJob(renderer, store, built, box, at, o = {}) {
       type: THREE.HalfFloatType,
       generateMipmaps: false,
     }),
-    face2d = new THREE.WebGLRenderTarget(size, size, { type: THREE.HalfFloatType });
+    face2d = new THREE.WebGLRenderTarget(size, size, {
+      type: THREE.HalfFloatType,
+    });
   const cam = new THREE.CubeCamera(0.05, 60, rt),
     tmp = new THREE.Scene(),
     C = copier();
@@ -151,7 +156,10 @@ export function* probeJob(renderer, store, built, box, at, o = {}) {
       }
       const hide = [];
       group.traverse((m) => {
-        if ((m.userData?.noProbe || m.material?.userData?.noProbe) && m.visible) {
+        if (
+          (m.userData?.noProbe || m.material?.userData?.noProbe) &&
+          m.visible
+        ) {
           hide.push(m);
           m.visible = false;
         }

@@ -23,7 +23,9 @@ function finish(c, renderer, srgb = true) {
   const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   if (srgb) t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = renderer ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 4;
+  t.anisotropy = renderer
+    ? Math.min(8, renderer.capabilities.getMaxAnisotropy())
+    : 4;
   t.generateMipmaps = true;
   t.minFilter = THREE.LinearMipmapLinearFilter;
   t.needsUpdate = true;
@@ -38,7 +40,15 @@ function noise(ctx, w, h, r, amt, n = 4000) {
   }
 }
 
-const LIT = ['#ffd9a0', '#ffe7c2', '#ffc98a', '#fff1d8', '#cfe3ff', '#ffb3d9', '#b0fff4'];
+const LIT = [
+  '#ffd9a0',
+  '#ffe7c2',
+  '#ffc98a',
+  '#fff1d8',
+  '#cfe3ff',
+  '#ffb3d9',
+  '#b0fff4',
+];
 
 // Punched-window office / plaster facade. Tile = 8 bays x 8 floors (bay 3m, floor 3.5m) => 24m x 28m
 export function officeFacade(renderer, seed = 1) {
@@ -257,7 +267,9 @@ export function frondTexture(renderer) {
     const t = i / n,
       y = 8 + t * (H - 16);
     const len =
-      (W / 2 - 6) * Math.sin(Math.PI * Math.min(1, 0.15 + t * 0.95)) * (0.85 + r() * 0.15);
+      (W / 2 - 6) *
+      Math.sin(Math.PI * Math.min(1, 0.15 + t * 0.95)) *
+      (0.85 + r() * 0.15);
     for (const s of [-1, 1]) {
       const g = 40 + r() * 50;
       x.strokeStyle = `rgb(${30 + r() * 30},${g + 70},${25 + r() * 20})`;
@@ -265,7 +277,12 @@ export function frondTexture(renderer) {
       x.lineCap = 'round';
       x.beginPath();
       x.moveTo(W / 2, y);
-      x.quadraticCurveTo(W / 2 + s * len * 0.5, y + 6, W / 2 + s * len, y + 26 + t * 10);
+      x.quadraticCurveTo(
+        W / 2 + s * len * 0.5,
+        y + 6,
+        W / 2 + s * len,
+        y + 26 + t * 10,
+      );
       x.stroke();
     }
   }
@@ -280,13 +297,48 @@ export function frondTexture(renderer) {
 
 // Billboard atlas: 4x2 ads, each 512x256
 export const ADS = [
-  { bg: ['#ff5f6d', '#ffc371'], t: 'SOLARA COLA', s: 'Taste the Sunset', fg: '#fff' },
-  { bg: ['#1fa2ff', '#12d8fa'], t: 'SOUTHLINE AIR', s: 'Fly the Coast · from $49', fg: '#fff' },
-  { bg: ['#f7971e', '#ffd200'], t: 'MANGO BAY', s: 'Island Spiced Rum', fg: '#3b1d00' },
-  { bg: ['#8e2de2', '#4a00e0'], t: 'WAVE 101.3', s: "Southline's Hit Music", fg: '#fff' },
-  { bg: ['#0f0c29', '#302b63'], t: 'CLUB VESPER', s: 'Neon Nights · Thu–Sun', fg: '#ff4fd8' },
-  { bg: ['#11998e', '#38ef7d'], t: 'TROPICOOL', s: 'Sunscreen SPF 50', fg: '#fff' },
-  { bg: ['#232526', '#414345'], t: 'VIPERA MOTORS', s: 'Feel the Bite', fg: '#ffcc00' },
+  {
+    bg: ['#ff5f6d', '#ffc371'],
+    t: 'SOLARA COLA',
+    s: 'Taste the Sunset',
+    fg: '#fff',
+  },
+  {
+    bg: ['#1fa2ff', '#12d8fa'],
+    t: 'SOUTHLINE AIR',
+    s: 'Fly the Coast · from $49',
+    fg: '#fff',
+  },
+  {
+    bg: ['#f7971e', '#ffd200'],
+    t: 'MANGO BAY',
+    s: 'Island Spiced Rum',
+    fg: '#3b1d00',
+  },
+  {
+    bg: ['#8e2de2', '#4a00e0'],
+    t: 'WAVE 101.3',
+    s: "Southline's Hit Music",
+    fg: '#fff',
+  },
+  {
+    bg: ['#0f0c29', '#302b63'],
+    t: 'CLUB VESPER',
+    s: 'Neon Nights · Thu–Sun',
+    fg: '#ff4fd8',
+  },
+  {
+    bg: ['#11998e', '#38ef7d'],
+    t: 'TROPICOOL',
+    s: 'Sunscreen SPF 50',
+    fg: '#fff',
+  },
+  {
+    bg: ['#232526', '#414345'],
+    t: 'VIPERA MOTORS',
+    s: 'Feel the Bite',
+    fg: '#ffcc00',
+  },
   {
     bg: ['#ee9ca7', '#ffdde1'],
     t: 'PELICAN BURGER',
@@ -386,8 +438,18 @@ const SHOPS = [
   { n: 'FARMACIA +', bg: '#0f3d26', fg: '#6dff9e', aw: ['#1f8f55', '#ffffff'] },
   { n: 'GELATO MIO', bg: '#fff0f5', fg: '#e0457b', aw: ['#ff9ec4', '#ffffff'] },
   { n: 'TACO REY', bg: '#401a00', fg: '#ffb703', aw: ['#e63946', '#ffb703'] },
-  { n: 'BOUTIQUE AZUL', bg: '#101d3a', fg: '#9ecbff', aw: ['#264b96', '#e8eefc'] },
-  { n: 'PALM LAUNDRY', bg: '#1c1c1c', fg: '#b6ff4f', aw: ['#2ec4b6', '#f1f1f1'] },
+  {
+    n: 'BOUTIQUE AZUL',
+    bg: '#101d3a',
+    fg: '#9ecbff',
+    aw: ['#264b96', '#e8eefc'],
+  },
+  {
+    n: 'PALM LAUNDRY',
+    bg: '#1c1c1c',
+    fg: '#b6ff4f',
+    aw: ['#2ec4b6', '#f1f1f1'],
+  },
 ];
 export function shopFacade(renderer, seed = 21) {
   const r = rng(seed),
@@ -553,10 +615,12 @@ export function finSignTexture(renderer) {
     x.shadowColor = cols[i];
     x.shadowBlur = 14;
     x.fillStyle = '#fff';
-    for (let k = 0; k < n.length; k++) x.fillText(n[k], X, 12 + step * (k + 0.5));
+    for (let k = 0; k < n.length; k++)
+      x.fillText(n[k], X, 12 + step * (k + 0.5));
     x.shadowBlur = 0;
     x.fillStyle = cols[i];
-    for (let k = 0; k < n.length; k++) x.fillText(n[k], X, 12 + step * (k + 0.5));
+    for (let k = 0; k < n.length; k++)
+      x.fillText(n[k], X, 12 + step * (k + 0.5));
   });
   const t = finish(c, renderer);
   t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;

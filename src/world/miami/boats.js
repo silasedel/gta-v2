@@ -28,7 +28,9 @@ function hull(L, B, D, sheer, colTop, colBottom, stripe) {
     const t = i / N,
       z = -L / 2 + t * L;
     const taper =
-      t < 0.55 ? 1 - 0.08 * (1 - t / 0.55) : Math.sqrt(Math.max(0, 1 - ((t - 0.55) / 0.45) ** 2.2));
+      t < 0.55
+        ? 1 - 0.08 * (1 - t / 0.55)
+        : Math.sqrt(Math.max(0, 1 - ((t - 0.55) / 0.45) ** 2.2));
     const w = (B / 2) * Math.max(taper, 0.02),
       keel = -D * (t < 0.7 ? 1 : 1 - (t - 0.7) * 1.6),
       gun = 0.35 + sheer + (t > 0.6 ? (t - 0.6) * 0.9 : 0);
@@ -72,7 +74,10 @@ function hull(L, B, D, sheer, colTop, colBottom, stripe) {
   g.dispose();
   ng.setAttribute(
     'uv',
-    new THREE.Float32BufferAttribute(new Float32Array(ng.attributes.position.count * 2), 2),
+    new THREE.Float32BufferAttribute(
+      new Float32Array(ng.attributes.position.count * 2),
+      2,
+    ),
   );
   const deckAt = (z) => {
     const t = Math.min(1, Math.max(0, (z + L / 2) / L)),
@@ -112,7 +117,8 @@ function deck(b, h, z0, z1, col, inset = 0.12) {
       [w2, y2] = h.deckAt(z2),
       y = Math.min(y1, y2) - 0.12;
     const w = Math.min(w1, w2) - inset;
-    if (w > 0.05) b.addGeometry(BOX, m4(0, y, (z + z2) / 2, 0, w * 2, 0.06, z2 - z), col);
+    if (w > 0.05)
+      b.addGeometry(BOX, m4(0, y, (z + z2) / 2, 0, w * 2, 0.06, z2 - z), col);
   }
 }
 function seg(b, a, c, r, col) {
@@ -120,10 +126,17 @@ function seg(b, a, c, r, col) {
   const d = new THREE.Vector3().subVectors(c, a),
     L = d.length();
   if (L < 1e-3) return;
-  const q = new THREE.Quaternion().setFromUnitVectors(UP, d.clone().normalize());
+  const q = new THREE.Quaternion().setFromUnitVectors(
+    UP,
+    d.clone().normalize(),
+  );
   b.addGeometry(
     CYL,
-    new THREE.Matrix4().compose(a.clone().addScaledVector(d, 0.5), q, new THREE.Vector3(r, L, r)),
+    new THREE.Matrix4().compose(
+      a.clone().addScaledVector(d, 0.5),
+      q,
+      new THREE.Vector3(r, L, r),
+    ),
     col,
   );
 }
@@ -178,7 +191,13 @@ export function boatVariants() {
       [-0.55, 1.0],
       [0.55, 1.0],
     ])
-      seg(b, new THREE.Vector3(x, yd, z), new THREE.Vector3(x * 0.95, yd + 2.0, z), 0.035, steel);
+      seg(
+        b,
+        new THREE.Vector3(x, yd, z),
+        new THREE.Vector3(x * 0.95, yd + 2.0, z),
+        0.035,
+        steel,
+      );
     b.addGeometry(BOX, m4(0, yd + 2.05, 0.35, 0, 1.4, 0.07, 1.8), 0x24476b);
     for (const x of [-0.45, 0.45]) {
       b.addGeometry(BOX, m4(x, 0.75, -3.95, 0, 0.42, 0.75, 0.5), black);
@@ -208,9 +227,11 @@ export function boatVariants() {
     for (const x of [-1.25, 1.25])
       b.addGeometry(BOX, m4(x, yd + 1.15, -1.0, 0, 0.06, 0.8, 1.6), glass);
     b.addGeometry(BOX, m4(0, yd + 1.9, -1.4, 0, 2.6, 0.12, 2.4), white);
-    for (const x of [-1.2, 1.2]) b.addGeometry(BOX, m4(x, yd + 1.5, -2.5, 0, 0.1, 0.8, 0.1), white);
+    for (const x of [-1.2, 1.2])
+      b.addGeometry(BOX, m4(x, yd + 1.5, -2.5, 0, 0.1, 0.8, 0.1), white);
     b.addGeometry(BOX, m4(0, yd + 0.78, 2.4, 0, 2.0, 0.12, 1.6), 0xe6dccb); // sun pad
-    for (const z of [0.4, 1.4]) b.addGeometry(BOX, m4(0, yd + 0.72, z, 0, 2.2, 0.05, 0.25), glass); // cabin ports
+    for (const z of [0.4, 1.4])
+      b.addGeometry(BOX, m4(0, yd + 0.72, z, 0, 2.2, 0.05, 0.25), glass); // cabin ports
     rail(b, h, 0.2, 4.4, 0.55, steel);
     out.push(finish(b));
   }
@@ -225,7 +246,13 @@ export function boatVariants() {
     for (const z of [-0.4, 0.6, 1.5])
       for (const x of [-0.96, 0.96])
         b.addGeometry(BOX, m4(x, yd + 0.36, z, 0, 0.03, 0.16, 0.5), glass);
-    seg(b, new THREE.Vector3(0, yd, 1.4), new THREE.Vector3(0, yd + 11.5, 1.4), 0.08, 0xc8ccd0);
+    seg(
+      b,
+      new THREE.Vector3(0, yd, 1.4),
+      new THREE.Vector3(0, yd + 11.5, 1.4),
+      0.08,
+      0xc8ccd0,
+    );
     seg(
       b,
       new THREE.Vector3(0, yd + 1.2, 1.3),
@@ -256,7 +283,13 @@ export function boatVariants() {
     );
     for (const s of [-1, 1]) {
       const [w] = h.deckAt(1.4);
-      seg(b, new THREE.Vector3(0, yd + 11, 1.4), new THREE.Vector3(s * w, yd, 1.4), 0.01, 0x9aa0a6);
+      seg(
+        b,
+        new THREE.Vector3(0, yd + 11, 1.4),
+        new THREE.Vector3(s * w, yd, 1.4),
+        0.01,
+        0x9aa0a6,
+      );
     }
     rail(b, h, -3.8, 3.9, 0.6, steel);
     out.push(finish(b));
@@ -280,8 +313,20 @@ export function boatVariants() {
     const V = (x, y, z) => new THREE.Vector3(x, y, z);
     for (const s of [-1, 1]) {
       for (let z = -4.5; z <= 2.5; z += 1)
-        seg(b, V(s * 1.75, yd + 2.12, z), V(s * 1.75, yd + 2.75, z), 0.025, steel);
-      seg(b, V(s * 1.75, yd + 2.75, -4.5), V(s * 1.75, yd + 2.75, 2.5), 0.025, steel);
+        seg(
+          b,
+          V(s * 1.75, yd + 2.12, z),
+          V(s * 1.75, yd + 2.75, z),
+          0.025,
+          steel,
+        );
+      seg(
+        b,
+        V(s * 1.75, yd + 2.75, -4.5),
+        V(s * 1.75, yd + 2.75, 2.5),
+        0.025,
+        steel,
+      );
     }
     rail(b, h, 3.4, 6.2, 0.7, steel);
     out.push(finish(b));

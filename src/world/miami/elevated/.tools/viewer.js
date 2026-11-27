@@ -12,14 +12,26 @@ document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xa8c8e8);
 scene.fog = new THREE.Fog(0xa8c8e8, 400, 1600);
-const cam = new THREE.PerspectiveCamera(num('fov', 55), innerWidth / innerHeight, 0.3, 4000);
+const cam = new THREE.PerspectiveCamera(
+  num('fov', 55),
+  innerWidth / innerHeight,
+  0.3,
+  4000,
+);
 scene.add(new THREE.HemisphereLight(0xdfefff, 0x6a6458, 1.1));
 const sun = new THREE.DirectionalLight(0xfff2dd, 2.2);
 sun.position.set(200, 300, 120);
 sun.castShadow = true;
 sun.shadow.mapSize.set(4096, 4096);
 const S = 260;
-Object.assign(sun.shadow.camera, { left: -S, right: S, top: S, bottom: -S, near: 1, far: 1200 });
+Object.assign(sun.shadow.camera, {
+  left: -S,
+  right: S,
+  top: S,
+  bottom: -S,
+  near: 1,
+  far: 1200,
+});
 scene.add(sun, sun.target);
 window.__log = [];
 (async () => {
@@ -129,7 +141,11 @@ window.__log = [];
   const TS = 200;
   let worst = 0;
   for (let i = Math.floor((cx - R) / TS); i <= Math.floor((cx + R) / TS); i++)
-    for (let j = Math.floor((cz - R) / TS); j <= Math.floor((cz + R) / TS); j++) {
+    for (
+      let j = Math.floor((cz - R) / TS);
+      j <= Math.floor((cz + R) / TS);
+      j++
+    ) {
       const a = performance.now();
       const r = el.buildTile(i, j, null, { colliders: false });
       worst = Math.max(worst, performance.now() - a);
@@ -142,8 +158,15 @@ window.__log = [];
         );
         p.position.set(l.x, l.y + 4, l.z);
         scene.add(p);
-        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 2.3), p.material);
-        arm.position.set(l.x + Math.sin(l.ry) * 1.1, l.y + 7.9, l.z + Math.cos(l.ry) * 1.1);
+        const arm = new THREE.Mesh(
+          new THREE.BoxGeometry(0.1, 0.1, 2.3),
+          p.material,
+        );
+        arm.position.set(
+          l.x + Math.sin(l.ry) * 1.1,
+          l.y + 7.9,
+          l.z + Math.cos(l.ry) * 1.1,
+        );
         arm.rotation.y = l.ry;
         scene.add(arm);
       }
@@ -164,7 +187,14 @@ window.__log = [];
     }
     renderer.render(scene, cam);
   };
-  window.__view(num('ex', cx + 60), num('ey', 40), num('ez', cz + 60), cx, num('ly', 5), cz);
+  window.__view(
+    num('ex', cx + 60),
+    num('ey', 40),
+    num('ez', cz + 60),
+    cx,
+    num('ly', 5),
+    cz,
+  );
   window.__ready = true;
 })().catch((e) => {
   window.__err = String(e.stack || e);

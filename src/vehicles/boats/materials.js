@@ -102,7 +102,10 @@ export function textures() {
         row = Math.floor(y),
         fx = ((((x + (row % 2) * 0.5) % 1) + 1) % 1) - 0.5,
         fy = (((y % 1) + 1) % 1) - 0.5;
-      return Math.max(0, 0.42 - Math.max(Math.abs(fx), Math.abs(fy))) * 2.2 + n1(u, v) * 0.05;
+      return (
+        Math.max(0, 0.42 - Math.max(Math.abs(fx), Math.abs(fy))) * 2.2 +
+        n1(u, v) * 0.05
+      );
     },
     2.6,
     { repeat: 7 },
@@ -118,16 +121,26 @@ export function textures() {
   TEX.weaveN = normalFromHeight(
     128,
     (u, v) =>
-      (Math.sin(u * Math.PI * 2 * 32) * 0.5 + 0.5) * (Math.sin(v * Math.PI * 2 * 32) * 0.5 + 0.5) +
+      (Math.sin(u * Math.PI * 2 * 32) * 0.5 + 0.5) *
+        (Math.sin(v * Math.PI * 2 * 32) * 0.5 + 0.5) +
       n1(u, v) * 0.25,
     1.2,
     { repeat: 12 },
   );
   // gelcoat: faint orange peel + chalking, drives roughness
-  TEX.gelR = grayTex(256, (u, v) => 0.62 + n2(u, v) * 0.22 + n1(u, v) * 0.1 + n3(u, v) * 0.06, {
-    repeat: 1.3,
-  });
-  TEX.gelN = normalFromHeight(256, (u, v) => n1(u, v) * 0.4 + n2(u, v) * 0.6, 0.35, { repeat: 3 });
+  TEX.gelR = grayTex(
+    256,
+    (u, v) => 0.62 + n2(u, v) * 0.22 + n1(u, v) * 0.1 + n3(u, v) * 0.06,
+    {
+      repeat: 1.3,
+    },
+  );
+  TEX.gelN = normalFromHeight(
+    256,
+    (u, v) => n1(u, v) * 0.4 + n2(u, v) * 0.6,
+    0.35,
+    { repeat: 3 },
+  );
   // brushed aluminum
   TEX.brushN = normalFromHeight(
     256,
@@ -135,13 +148,21 @@ export function textures() {
     1.1,
     { repeat: 4 },
   );
-  TEX.brushR = grayTex(128, (u, v) => 0.55 + n3(u * 0.06, v) * 0.3 + n2(u, v) * 0.15, {
-    repeat: 3,
-  });
+  TEX.brushR = grayTex(
+    128,
+    (u, v) => 0.55 + n3(u * 0.06, v) * 0.3 + n2(u, v) * 0.15,
+    {
+      repeat: 3,
+    },
+  );
   // polished metal micro-scratches (roughness)
-  TEX.steelR = grayTex(128, (u, v) => 0.45 + n3(u, v * 0.08) * 0.35 + n2(u, v) * 0.2, {
-    repeat: 6,
-  });
+  TEX.steelR = grayTex(
+    128,
+    (u, v) => 0.45 + n3(u, v * 0.08) * 0.35 + n2(u, v) * 0.2,
+    {
+      repeat: 6,
+    },
+  );
   // teak deck: 8 planks across the tile with black caulk seams and grain
   {
     const size = 512,
@@ -178,7 +199,8 @@ export function textures() {
       c.fillRect(p * pw, jy, pw, 2.5);
     }
     c.fillStyle = '#17130f';
-    for (let p = 0; p <= planks; p++) c.fillRect((p * pw - 2.5 + size) % size, 0, 5, size);
+    for (let p = 0; p <= planks; p++)
+      c.fillRect((p * pw - 2.5 + size) % size, 0, 5, size);
     TEX.teak = finish(cv, { srgb: true, repeat: 2.4 });
     TEX.teakN = normalFromHeight(
       256,
@@ -352,7 +374,12 @@ function protos() {
       side: THREE.DoubleSide,
       depthWrite: false,
     }),
-    sail: st({ map: T.sail, roughness: 0.85, metalness: 0, side: THREE.DoubleSide }),
+    sail: st({
+      map: T.sail,
+      roughness: 0.85,
+      metalness: 0,
+      side: THREE.DoubleSide,
+    }),
     lampOff: st({
       map: T.fixedPalette,
       roughness: 0.25,
@@ -412,7 +439,10 @@ export function makeBoatMaterials({
   else hull.map = pal;
   const set = {
     hull,
-    gel: cl(P.gel, { roughness: 0.3 + dull * 0.4, clearcoat: 0.9 - dull * 0.7 }),
+    gel: cl(P.gel, {
+      roughness: 0.3 + dull * 0.4,
+      clearcoat: 0.9 - dull * 0.7,
+    }),
     nonskid: cl(P.nonskid),
     vinyl: cl(P.vinyl, { roughness: 0.5 + dull * 0.3 }),
     matte: cl(P.matte),

@@ -10,7 +10,8 @@ export const NEON_FONTS = {
   script:
     '"Snell Roundhand", "Segoe Script", "Brush Script MT", "Lucida Handwriting", "Apple Chancery", cursive',
   casual: '"Marker Felt", "Segoe Print", "Comic Sans MS", cursive',
-  block: '"Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif',
+  block:
+    '"Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif',
   deco: '"Futura", "Century Gothic", "Avenir Next", Arial, sans-serif',
   serif: '"Didot", "Bodoni 72", Georgia, serif',
 };
@@ -68,7 +69,12 @@ function drawIcon(g, kind, x, y, s) {
           w = wd * 0.34;
         g.moveTo(cx, cy);
         g.quadraticCurveTo(mx + (nx / nl) * w, my + (ny / nl) * w, tx, ty);
-        g.quadraticCurveTo(mx - (nx / nl) * w * 0.4, my - (ny / nl) * w * 0.4 + 0.05, cx, cy);
+        g.quadraticCurveTo(
+          mx - (nx / nl) * w * 0.4,
+          my - (ny / nl) * w * 0.4 + 0.05,
+          cx,
+          cy,
+        );
       });
   } else if (kind === 'cocktail') {
     path(() => {
@@ -99,7 +105,10 @@ function drawIcon(g, kind, x, y, s) {
       path(() => {
         for (let k = 0; k <= 20; k++) {
           const t = k / 20;
-          g.lineTo(0.05 + t * 0.9, 0.35 + j * 0.2 + Math.sin(t * Math.PI * 2.5 + j) * 0.07);
+          g.lineTo(
+            0.05 + t * 0.9,
+            0.35 + j * 0.2 + Math.sin(t * Math.PI * 2.5 + j) * 0.07,
+          );
         }
       });
   } else if (kind === 'moon') {
@@ -145,7 +154,8 @@ export function neonCanvas(o = {}) {
       g.textAlign = 'center';
       g.textBaseline = 'middle';
       const x =
-          (o.icon ? textW / 2 + W * 0.02 : W / 2) + (n > 1 ? (i - (n - 1) / 2) * lh * 0.32 : 0),
+          (o.icon ? textW / 2 + W * 0.02 : W / 2) +
+          (n > 1 ? (i - (n - 1) / 2) * lh * 0.32 : 0),
         y = H * 0.07 + lh * (i + 0.55);
       if (o.font === 'block' || o.font === 'deco') g.strokeText(t, x, y);
       else {
@@ -189,7 +199,12 @@ export function neonSign(ctx, x, y, z, ry, o = {}) {
     polygonOffsetUnits: -4,
   });
   mat.userData.order = 4;
-  ctx.M.glows.push({ m: mat, base: new THREE.Color(k, k, k), ch: o.ch ?? 1, flicker: !!o.flicker });
+  ctx.M.glows.push({
+    m: mat,
+    base: new THREE.Color(k, k, k),
+    ch: o.ch ?? 1,
+    flicker: !!o.flicker,
+  });
   ctx.M.owned.push(mat);
   ctx.disposables.push(tex);
   ctx.G.at(

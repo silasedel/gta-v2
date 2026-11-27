@@ -55,7 +55,18 @@ export function polyFrame(pts) {
 
 // Ribbon between lateral offsets o0..o1 (o>0 = right of travel direction), from arc length sA to sB. ys: per-vertex heights or a number.
 // uvScale: world-space uv (x,z)*uvScale. Normal up. Winding chosen so faces point +Y.
-export function ribbon(batch, frame, ys, o0, o1, yOff, color, uvScale, sA = 0, sB = Infinity) {
+export function ribbon(
+  batch,
+  frame,
+  ys,
+  o0,
+  o1,
+  yOff,
+  color,
+  uvScale,
+  sA = 0,
+  sB = Infinity,
+) {
   const col = C(color).clone();
   const n = frame.length;
   const yAt = (i) => (typeof ys === 'number' ? ys : ys ? ys[i] : 0) + yOff;
@@ -99,11 +110,23 @@ export function quadUp(batch, a, b, c, d, col, uvScale) {
   const ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]);
   const P = ny >= 0 ? [a, b, c, a, c, d] : [a, c, b, a, d, c];
   void nx;
-  for (const p of P) batch.vert(p[0], p[1], p[2], 0, 1, 0, p[0] * uvScale, p[2] * uvScale, col);
+  for (const p of P)
+    batch.vert(p[0], p[1], p[2], 0, 1, 0, p[0] * uvScale, p[2] * uvScale, col);
 }
 
 // Vertical face along a polyline at lateral offset o, from y0 to y0+h (curb faces). Faces the side given by sign (+1 left).
-export function sideWall(batch, frame, ys, o, h, yOff, color, facing, sA = 0, sB = Infinity) {
+export function sideWall(
+  batch,
+  frame,
+  ys,
+  o,
+  h,
+  yOff,
+  color,
+  facing,
+  sA = 0,
+  sB = Infinity,
+) {
   const col = C(color).clone();
   const n = frame.length;
   const yAt = (i) => (typeof ys === 'number' ? ys : ys ? ys[i] : 0) + yOff;
@@ -158,7 +181,9 @@ export function sideWall(batch, frame, ys, o, h, yOff, color, facing, sA = 0, sB
 export function fillPoly(batch, rings, y, color, uvScale) {
   const col = C(color).clone();
   const contour = rings[0].map((p) => new THREE.Vector2(p[0], p[1]));
-  const holes = rings.slice(1).map((r) => r.map((p) => new THREE.Vector2(p[0], p[1])));
+  const holes = rings
+    .slice(1)
+    .map((r) => r.map((p) => new THREE.Vector2(p[0], p[1])));
   let tris;
   try {
     tris = THREE.ShapeUtils.triangulateShape(contour, holes);
@@ -176,7 +201,8 @@ export function fillPoly(batch, rings, y, color, uvScale) {
 function quadTri(batch, a, b, c, col, uvScale) {
   const ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]);
   const P = ny >= 0 ? [a, b, c] : [a, c, b];
-  for (const p of P) batch.vert(p[0], p[1], p[2], 0, 1, 0, p[0] * uvScale, p[2] * uvScale, col);
+  for (const p of P)
+    batch.vert(p[0], p[1], p[2], 0, 1, 0, p[0] * uvScale, p[2] * uvScale, col);
 }
 
 export function polyArea(r) {
@@ -200,7 +226,18 @@ export function batchToTrimesh(batch) {
 // Walls around an oriented ring (outward = (-dz,dx) per edge, see city/geo.js orient) from y0..y1 with door gaps.
 // gaps: [{x, z, w, h}] door centre on the facade; a gap applies to the edge it lies on (within 1.2 m).
 // UVs match wallStrip: u = perimeter/tileW + uOff, v = y/tileH + vOff.
-export function wallGaps(batch, pts, y0, y1, tileW, tileH, color, uOff, vOff, gaps) {
+export function wallGaps(
+  batch,
+  pts,
+  y0,
+  y1,
+  tileW,
+  tileH,
+  color,
+  uOff,
+  vOff,
+  gaps,
+) {
   const col = color && color.isColor ? color : new THREE.Color(color);
   let u = uOff;
   const quad = (ax, az, bx, bz, ya, yb, ua, ub, nx, nz) => {
@@ -238,17 +275,51 @@ export function wallGaps(batch, pts, y0, y1, tileW, tileH, color, uOff, vOff, ga
       if (c0 > s0) {
         const A = P(s0),
           Bq = P(c0);
-        quad(A[0], A[1], Bq[0], Bq[1], y0, y1, u + s0 / tileW, u + c0 / tileW, nx, nz);
+        quad(
+          A[0],
+          A[1],
+          Bq[0],
+          Bq[1],
+          y0,
+          y1,
+          u + s0 / tileW,
+          u + c0 / tileW,
+          nx,
+          nz,
+        );
       }
       const A = P(c0),
         Bq = P(c1);
-      if (ch < y1) quad(A[0], A[1], Bq[0], Bq[1], ch, y1, u + c0 / tileW, u + c1 / tileW, nx, nz);
+      if (ch < y1)
+        quad(
+          A[0],
+          A[1],
+          Bq[0],
+          Bq[1],
+          ch,
+          y1,
+          u + c0 / tileW,
+          u + c1 / tileW,
+          nx,
+          nz,
+        );
       s0 = c1;
     }
     if (s0 < L) {
       const A = P(s0),
         Bq = P(L);
-      quad(A[0], A[1], Bq[0], Bq[1], y0, y1, u + s0 / tileW, u + L / tileW, nx, nz);
+      quad(
+        A[0],
+        A[1],
+        Bq[0],
+        Bq[1],
+        y0,
+        y1,
+        u + s0 / tileW,
+        u + L / tileW,
+        nx,
+        nz,
+      );
     }
     u += L / tileW;
   }
@@ -258,7 +329,9 @@ export function wallGaps(batch, pts, y0, y1, tileW, tileH, color, uOff, vOff, ga
 export function fillPolyDown(batch, rings, y, color) {
   const col = color && color.isColor ? color : new THREE.Color(color);
   const contour = rings[0].map((p) => new THREE.Vector2(p[0], p[1])),
-    holes = rings.slice(1).map((r) => r.map((p) => new THREE.Vector2(p[0], p[1])));
+    holes = rings
+      .slice(1)
+      .map((r) => r.map((p) => new THREE.Vector2(p[0], p[1])));
   let tris;
   try {
     tris = THREE.ShapeUtils.triangulateShape(contour, holes);

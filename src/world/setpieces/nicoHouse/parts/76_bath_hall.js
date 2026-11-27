@@ -30,8 +30,16 @@ export function build(ctx) {
   const WD = imat.pbr('wood_cabinet_worn_long', { rep: 0.8, gain: 3.1 }),
     IP = imat.paint({ peel: 'a', fade: 0.1 }),
     TILE = imat.pbr('long_white_tiles', { rep: 1.8, gain: 1.5 });
-  const COT = imat.pbr('cotton_jersey', { rep: 0.35, side: THREE.DoubleSide, gain: 1.5 }),
-    TER = imat.pbr('terry_cloth', { rep: 0.3, side: THREE.DoubleSide, gain: 1.5 }),
+  const COT = imat.pbr('cotton_jersey', {
+      rep: 0.35,
+      side: THREE.DoubleSide,
+      gain: 1.5,
+    }),
+    TER = imat.pbr('terry_cloth', {
+      rep: 0.3,
+      side: THREE.DoubleSide,
+      gain: 1.5,
+    }),
     RUG = imat.pbr('tatami_mat', { rep: 0.5, gain: 1.5 });
   const PL = imat.plastic(),
     PLG = imat.plasticGloss(),
@@ -87,7 +95,11 @@ export function build(ctx) {
       ...o,
     });
   const cy = (bt, m, rt, rb, h, x, y, z, c, o = {}) =>
-    bt.cyl(m, rt, rb, h, M(x, y, z, o.rx || 0, o.ry || 0, o.rz || 0), { color: c, seg: 12, ...o });
+    bt.cyl(m, rt, rb, h, M(x, y, z, o.rx || 0, o.ry || 0, o.rz || 0), {
+      color: c,
+      seg: 12,
+      ...o,
+    });
   const add = (bt, m, g, m4, c, uw = 1, vh = 1, o = {}) =>
     bt.geo(m, g, m4, {
       color: c,
@@ -113,13 +125,18 @@ export function build(ctx) {
       return i < nb ? -e : e;
     };
     for (let i = 0; i < p.count; i++) {
-      const v = [remap(p.getX(i), h[0]), remap(p.getY(i), h[1]), remap(p.getZ(i), h[2])],
+      const v = [
+          remap(p.getX(i), h[0]),
+          remap(p.getY(i), h[1]),
+          remap(p.getZ(i), h[2]),
+        ],
         c = v.map((a, k) => Math.max(-(h[k] - rr), Math.min(h[k] - rr, a)));
       let d = [v[0] - c[0], v[1] - c[1], v[2] - c[2]];
       const l = Math.hypot(d[0], d[1], d[2]) || 1;
       d = [d[0] / l, d[1] / l, d[2] / l];
       let q = [c[0] + d[0] * rr, c[1] + d[1] * rr, c[2] + d[2] * rr];
-      const ax = Math.abs(nr.getX(i)) > 0.5 ? 0 : Math.abs(nr.getY(i)) > 0.5 ? 1 : 2;
+      const ax =
+        Math.abs(nr.getX(i)) > 0.5 ? 0 : Math.abs(nr.getY(i)) > 0.5 ? 1 : 2;
       uv.setXY(i, q[(ax + 1) % 3], q[(ax + 2) % 3]);
       if (o.def) q = o.def(q, d) || q;
       p.setXYZ(i, q[0], q[1], q[2]);
@@ -147,7 +164,8 @@ export function build(ctx) {
       m,
       blobG(
         (d) => {
-          const k = 1 + (vn(d[0] * 2.2 + s, d[1] * 2.2 + d[2] * 1.7 + s) - 0.5) * 2 * a;
+          const k =
+            1 + (vn(d[0] * 2.2 + s, d[1] * 2.2 + d[2] * 1.7 + s) - 0.5) * 2 * a;
           return [d[0] * rx * k, d[1] * ry * k, d[2] * rz * k];
         },
         14,
@@ -189,7 +207,8 @@ export function build(ctx) {
     const p = g.attributes.position,
       n = g.attributes.normal;
     let s = 0;
-    for (let i = 0; i < p.count; i++) s += p.getX(i) * n.getX(i) + p.getZ(i) * n.getZ(i);
+    for (let i = 0; i < p.count; i++)
+      s += p.getX(i) * n.getX(i) + p.getZ(i) * n.getZ(i);
     if (s < 0 !== !!inv) {
       const ix = g.index.array;
       for (let i = 0; i < ix.length; i += 3) {
@@ -197,7 +216,8 @@ export function build(ctx) {
         ix[i] = ix[i + 1];
         ix[i + 1] = t;
       }
-      for (let i = 0; i < n.count; i++) n.setXYZ(i, -n.getX(i), -n.getY(i), -n.getZ(i));
+      for (let i = 0; i < n.count; i++)
+        n.setXYZ(i, -n.getX(i), -n.getY(i), -n.getZ(i));
     }
     return g;
   };
@@ -246,7 +266,9 @@ export function build(ctx) {
             0.012 -
             Math.sqrt(d * d + 0.0002) +
             0.006 * Math.sin(s * 9 + 1) * Math.min(1, a / 0.3);
-        return axis === 'x' ? [cx + s, yy, cz + off, d, s] : [cx + off, yy, cz + s, d, s];
+        return axis === 'x'
+          ? [cx + s, yy, cz + off, d, s]
+          : [cx + off, yy, cz + s, d, s];
       },
       c,
     );
@@ -341,7 +363,11 @@ export function build(ctx) {
               x,
               y,
               16 + q() * 14,
-              ['rgba(240,130,70,0.75)', 'rgba(60,140,170,0.7)', 'rgba(240,200,80,0.75)'][i % 3],
+              [
+                'rgba(240,130,70,0.75)',
+                'rgba(60,140,170,0.7)',
+                'rgba(240,200,80,0.75)',
+              ][i % 3],
               q() > 0.5,
             );
         }
@@ -403,11 +429,15 @@ export function build(ctx) {
         T('HIGH', cx - 76, cy + 2, 11, '#556');
         T('HOURS TO', cx + 76, cy - 14, 11, '#556');
         T('LOW', cx + 76, cy + 2, 11, '#556');
-        T('Southline Bar', cx, cy + 56, 17, '#1c4458', { ff: SER, wt: 'italic 400' });
+        T('Southline Bar', cx, cy + 56, 17, '#1c4458', {
+          ff: SER,
+          wt: 'italic 400',
+        });
         g.strokeStyle = '#1c6a7a';
         g.lineWidth = 2;
         g.beginPath();
-        for (let x = -50; x <= 50; x += 4) g.lineTo(cx + x, cy + 80 + Math.sin(x * 0.2) * 5);
+        for (let x = -50; x <= 50; x += 4)
+          g.lineTo(cx + x, cy + 80 + Math.sin(x * 0.2) * 5);
         g.stroke();
         g.save();
         g.translate(cx, cy);
@@ -454,11 +484,18 @@ export function build(ctx) {
             cy = 40 + Math.floor(i / 2) * 41;
           g.strokeRect(cx, cy, w / 2 - 16, 38);
           T(String(i + 1), cx + 12, cy + 19, 12, '#222');
-          T(L[i], cx + 26, cy + 20, i === 14 ? 13 : 15, i === 14 ? '#b03030' : '#1f2a44', {
-            ff: HAND,
-            al: 'left',
-            rot: (q() - 0.5) * 0.05,
-          });
+          T(
+            L[i],
+            cx + 26,
+            cy + 20,
+            i === 14 ? 13 : 15,
+            i === 14 ? '#b03030' : '#1f2a44',
+            {
+              ff: HAND,
+              al: 'left',
+              rot: (q() - 0.5) * 0.05,
+            },
+          );
         }
       });
       const label = (k, bg, fn) =>
@@ -495,9 +532,16 @@ export function build(ctx) {
           g.fillRect(i * 85, 0, 84, h);
           g.fillStyle = ['#2a6ab0', '#b03a3a', '#3a8a5a'][i];
           g.fillRect(i * 85, 0, 84, 12);
-          T(['IBUPROFEN', 'ALLERGY', 'MOTION EASE'][i], i * 85 + 42, 26, 10, '#222');
+          T(
+            ['IBUPROFEN', 'ALLERGY', 'MOTION EASE'][i],
+            i * 85 + 42,
+            26,
+            10,
+            '#222',
+          );
           g.fillStyle = '#888';
-          for (let j = 0; j < 3; j++) g.fillRect(i * 85 + 8, 38 + j * 7, 50 + q() * 18, 2);
+          for (let j = 0; j < 3; j++)
+            g.fillRect(i * 85 + 8, 38 + j * 7, 50 + q() * 18, 2);
         }
       });
       label('sunscr', '#f2a23a', (w, h) => {
@@ -511,7 +555,10 @@ export function build(ctx) {
       label('note', '#f3ecd0', (w, h) => {
         T("DON'T OVERLOAD", w / 2, 40, 24, '#b03030', { ff: HAND });
         T('belt slips  -N', w / 2, 76, 20, '#1f2a44', { ff: HAND });
-        T('(kick it if it stops)', w / 2, 114, 16, '#1f2a44', { ff: HAND, rot: -0.04 });
+        T('(kick it if it stops)', w / 2, 114, 16, '#1f2a44', {
+          ff: HAND,
+          rot: -0.04,
+        });
         g.fillStyle = 'rgba(200,200,180,0.7)';
         g.fillRect(w / 2 - 30, 0, 60, 14);
       });
@@ -562,7 +609,12 @@ export function build(ctx) {
   };
   const art = (bt, k, g, m4, fl) => bt.geo(ART, g, m4, artOpt(k, fl));
   const cylLabel = (bt, k, rad, h, m4, arc = PI) =>
-    art(bt, k, new THREE.CylinderGeometry(rad, rad, h, 14, 1, true, -arc / 2, arc), m4);
+    art(
+      bt,
+      k,
+      new THREE.CylinderGeometry(rad, rad, h, 14, 1, true, -arc / 2, arc),
+      m4,
+    );
   const GR = {
     corner: [0, 0, 256, 256],
     speck: [256, 0, 256, 256],
@@ -581,7 +633,13 @@ export function build(ctx) {
           d = Math.pow(q(), 1.8) * 250;
         g.fillStyle = `rgba(${(38 + q() * 30) | 0},${(44 + q() * 26) | 0},${(30 + q() * 18) | 0},${0.04 + q() * 0.2 * (1 - d / 250)})`;
         g.beginPath();
-        g.arc(Math.cos(a) * d, Math.sin(a) * d, 1 + q() * 6 * (1 - d / 300), 0, 6.3);
+        g.arc(
+          Math.cos(a) * d,
+          Math.sin(a) * d,
+          1 + q() * 6 * (1 - d / 300),
+          0,
+          6.3,
+        );
         g.fill();
       }
       for (let i = 0; i < 420; i++) {
@@ -589,7 +647,13 @@ export function build(ctx) {
           y = 128 + (q() + q() + q() - 1.5) * 90;
         g.fillStyle = `rgba(${(30 + q() * 30) | 0},${(36 + q() * 26) | 0},${(24 + q() * 16) | 0},${0.1 + q() * 0.35})`;
         g.beginPath();
-        g.arc(Math.max(262, Math.min(506, x)), Math.max(6, Math.min(250, y)), 1 + q() * 4, 0, 6.3);
+        g.arc(
+          Math.max(262, Math.min(506, x)),
+          Math.max(6, Math.min(250, y)),
+          1 + q() * 4,
+          0,
+          6.3,
+        );
         g.fill();
       }
       for (let i = 0; i < 520; i++) {
@@ -623,11 +687,24 @@ export function build(ctx) {
   const night = (t) => t < 6.5 || t > 18.5,
     switches = [];
   const plate = (wallX, y, z, face) => {
-    bx(I, PLG, 0.007, 0.118, 0.072, wallX + face * 0.0035, y, z, 0xe9e4d6, { bevel: 0.003 });
-    bx(I, PLG, 0.014, 0.024, 0.011, wallX + face * 0.009, y + 0.005, z, 0xf4f1e8, {
-      rz: face * 0.35,
+    bx(I, PLG, 0.007, 0.118, 0.072, wallX + face * 0.0035, y, z, 0xe9e4d6, {
       bevel: 0.003,
     });
+    bx(
+      I,
+      PLG,
+      0.014,
+      0.024,
+      0.011,
+      wallX + face * 0.009,
+      y + 0.005,
+      z,
+      0xf4f1e8,
+      {
+        rz: face * 0.35,
+        bevel: 0.003,
+      },
+    );
   };
   const mkSwitch = (id, label, pos, lights, glowM, gi) => {
     const s = { manual: null, lights, on: false, glowM, gi };
@@ -662,7 +739,9 @@ export function build(ctx) {
     }
   });
   const dome = (x, z, GM, rad = 0.14) => {
-    cy(I, MP, rad + 0.012, rad + 0.02, 0.022, x, CE - 0.011, z, 0xd8d3c4, { seg: 24 });
+    cy(I, MP, rad + 0.012, rad + 0.02, 0.022, x, CE - 0.011, z, 0xd8d3c4, {
+      seg: 24,
+    });
     add(
       I,
       GM,
@@ -672,7 +751,9 @@ export function build(ctx) {
       0.8,
       0.2,
     );
-    cy(I, STL, 0.008, 0.008, 0.012, x, CE - 0.018 - rad * 0.55, z, 0xb0a070, { seg: 8 });
+    cy(I, STL, 0.008, 0.008, 0.012, x, CE - 0.018 - rad * 0.55, z, 0xb0a070, {
+      seg: 8,
+    });
   };
 
   // =====================================================================================================================
@@ -687,38 +768,92 @@ export function build(ctx) {
     TR = F + 0.42,
     WHITE = 0xe9e6dc;
   // wet wall at the west end of the tub (holds the valve and the shower head)
-  bx(I, IP, 0.1, P.ceilH, 0.78, TX0 - 0.05, F + P.ceilH / 2, TZC + 0.01, V(C.trim, 0.02), {
-    wear: 0.06,
-    grain: 1,
+  bx(
+    I,
+    IP,
+    0.1,
+    P.ceilH,
+    0.78,
+    TX0 - 0.05,
+    F + P.ceilH / 2,
+    TZC + 0.01,
+    V(C.trim, 0.02),
+    {
+      wear: 0.06,
+      grain: 1,
+    },
+  );
+  col.box(TX0 - 0.05, F + P.ceilH / 2, TZC + 0.01, 0.1, P.ceilH, 0.78, {
+    tag: 'wall',
   });
-  col.box(TX0 - 0.05, F + P.ceilH / 2, TZC + 0.01, 0.1, P.ceilH, 0.78, { tag: 'wall' });
   // tub
   rbox(I, CER, 1.52, 0.4, 0.03, 0.012, M(TXC, F + 0.2, TZ1 - 0.015), WHITE);
-  bx(I, CER, 1.3, 0.25, 0.008, TXC, F + 0.19, TZ1 + 0.001, 0xe2dfd4, { bevel: 0.004 });
-  rbox(I, CER, 1.52, 0.045, 0.1, 0.02, M(TXC, TR - 0.022, TZ1 - 0.05), WHITE, { ni: 3 });
+  bx(I, CER, 1.3, 0.25, 0.008, TXC, F + 0.19, TZ1 + 0.001, 0xe2dfd4, {
+    bevel: 0.004,
+  });
+  rbox(I, CER, 1.52, 0.045, 0.1, 0.02, M(TXC, TR - 0.022, TZ1 - 0.05), WHITE, {
+    ni: 3,
+  });
   rbox(I, CER, 1.52, 0.045, 0.07, 0.02, M(TXC, TR - 0.022, TZ0 + 0.035), WHITE);
   rbox(I, CER, 0.13, 0.045, 0.76, 0.02, M(TX0 + 0.065, TR - 0.022, TZC), WHITE);
   rbox(I, CER, 0.1, 0.045, 0.76, 0.02, M(TX1 - 0.05, TR - 0.022, TZC), WHITE);
   bx(I, CER, 1.32, 0.02, 0.58, TXC + 0.015, F + 0.075, TZC - 0.01, 0xe6e3d8);
-  bx(I, CER, 1.32, 0.35, 0.02, TXC + 0.015, F + 0.235, TZ1 - 0.11, WHITE, { rx: -0.08 });
-  bx(I, CER, 1.32, 0.35, 0.02, TXC + 0.015, F + 0.235, TZ0 + 0.075, WHITE, { rx: 0.06 });
-  bx(I, CER, 0.02, 0.35, 0.6, TX0 + 0.135, F + 0.235, TZC - 0.01, WHITE, { rz: 0.1 });
-  bx(I, CER, 0.02, 0.36, 0.6, TX1 - 0.13, F + 0.235, TZC - 0.01, WHITE, { rz: -0.3 });
-  cy(I, CHR, 0.026, 0.026, 0.004, TX0 + 0.3, F + 0.087, TZC, 0xd8d8d4, { seg: 14 });
-  cy(I, CHR, 0.03, 0.03, 0.008, TX0 + 0.15, F + 0.3, TZC, 0xd8d8d4, { rz: PI / 2 + 0.1, seg: 14 });
-  cy(I, RUB, 0.022, 0.018, 0.016, TX0 + 0.42, F + 0.093, TZC + 0.1, 0xe8e4d8, { seg: 10 });
+  bx(I, CER, 1.32, 0.35, 0.02, TXC + 0.015, F + 0.235, TZ1 - 0.11, WHITE, {
+    rx: -0.08,
+  });
+  bx(I, CER, 1.32, 0.35, 0.02, TXC + 0.015, F + 0.235, TZ0 + 0.075, WHITE, {
+    rx: 0.06,
+  });
+  bx(I, CER, 0.02, 0.35, 0.6, TX0 + 0.135, F + 0.235, TZC - 0.01, WHITE, {
+    rz: 0.1,
+  });
+  bx(I, CER, 0.02, 0.36, 0.6, TX1 - 0.13, F + 0.235, TZC - 0.01, WHITE, {
+    rz: -0.3,
+  });
+  cy(I, CHR, 0.026, 0.026, 0.004, TX0 + 0.3, F + 0.087, TZC, 0xd8d8d4, {
+    seg: 14,
+  });
+  cy(I, CHR, 0.03, 0.03, 0.008, TX0 + 0.15, F + 0.3, TZC, 0xd8d8d4, {
+    rz: PI / 2 + 0.1,
+    seg: 14,
+  });
+  cy(I, RUB, 0.022, 0.018, 0.016, TX0 + 0.42, F + 0.093, TZC + 0.1, 0xe8e4d8, {
+    seg: 10,
+  });
   for (let i = 0; i < 7; i++)
-    bx(I, RUB, 0.34, 0.002, 0.018, TXC + 0.1, F + 0.086, TZC - 0.2 + i * 0.065, 0xd8d5c8, {
-      bevel: 0,
-    }); // anti-slip strips
+    bx(
+      I,
+      RUB,
+      0.34,
+      0.002,
+      0.018,
+      TXC + 0.1,
+      F + 0.086,
+      TZC - 0.2 + i * 0.065,
+      0xd8d5c8,
+      {
+        bevel: 0,
+      },
+    ); // anti-slip strips
   col.box(TXC, F + 0.21, TZC, 1.52, 0.42, 0.76, { tag: 'furniture' });
   // tile surround (north wall with the window cut-out, east wall, wet wall) with a bullnose cap
   const TT = F + 2.05,
     tileH = TT - TR;
-  bx(I, TILE, 0.69, tileH, 0.012, 6.105, TR + tileH / 2, BZ0 + 0.006, 0xffffff, {
-    bevel: 0.002,
-    grain: 0,
-  });
+  bx(
+    I,
+    TILE,
+    0.69,
+    tileH,
+    0.012,
+    6.105,
+    TR + tileH / 2,
+    BZ0 + 0.006,
+    0xffffff,
+    {
+      bevel: 0.002,
+      grain: 0,
+    },
+  );
   bx(I, TILE, 0.83, 0.76, 0.012, 5.345, TR + 0.38, BZ0 + 0.006, 0xffffff, {
     bevel: 0.002,
     grain: 0,
@@ -731,29 +866,57 @@ export function build(ctx) {
     bevel: 0.002,
     grain: 2,
   });
-  bx(I, CER, 0.69, 0.022, 0.018, 6.105, TT + 0.011, BZ0 + 0.009, WHITE, { bevel: 0.008 });
-  bx(I, CER, 0.018, 0.022, 0.76, BX1 - 0.009, TT + 0.011, TZC, WHITE, { bevel: 0.008 });
-  bx(I, CER, 0.018, 0.022, 0.76, TX0 + 0.009, TT + 0.011, TZC, WHITE, { bevel: 0.008 });
+  bx(I, CER, 0.69, 0.022, 0.018, 6.105, TT + 0.011, BZ0 + 0.009, WHITE, {
+    bevel: 0.008,
+  });
+  bx(I, CER, 0.018, 0.022, 0.76, BX1 - 0.009, TT + 0.011, TZC, WHITE, {
+    bevel: 0.008,
+  });
+  bx(I, CER, 0.018, 0.022, 0.76, TX0 + 0.009, TT + 0.011, TZC, WHITE, {
+    bevel: 0.008,
+  });
   // ceramic soap dish with a worn bar of soap, shampoo bottles on the rim, a razor, a loofah on the shower arm
   rbox(I, CER, 0.14, 0.02, 0.09, 0.008, M(6.1, F + 1.12, BZ0 + 0.055), WHITE);
-  rbox(I, PLG, 0.075, 0.022, 0.05, 0.01, M(6.1, F + 1.14, BZ0 + 0.055, 0, 0.2, 0), 0xd9e6c0);
+  rbox(
+    I,
+    PLG,
+    0.075,
+    0.022,
+    0.05,
+    0.01,
+    M(6.1, F + 1.14, BZ0 + 0.055, 0, 0.2, 0),
+    0xd9e6c0,
+  );
   const bottle = (bt, x, y, z, rad, h, c, cap, lab) => {
     const m4 = M(x, y, z, 0, r() * 6, 0);
-    bt.geo(PLG, rboxG(rad * 2, h, rad * 1.5, rad * 0.6), mm(m4, M(0, h / 2, 0)), {
-      color: kit.rgb(c),
-    });
+    bt.geo(
+      PLG,
+      rboxG(rad * 2, h, rad * 1.5, rad * 0.6),
+      mm(m4, M(0, h / 2, 0)),
+      {
+        color: kit.rgb(c),
+      },
+    );
     bt.cyl(PL, rad * 0.45, rad * 0.45, h * 0.16, mm(m4, M(0, h * 1.08, 0)), {
       color: kit.rgb(cap),
       seg: 10,
     });
     if (lab)
-      art(bt, lab, new THREE.PlaneGeometry(rad * 1.5, h * 0.5), mm(m4, M(0, h * 0.5, rad * 0.76)));
+      art(
+        bt,
+        lab,
+        new THREE.PlaneGeometry(rad * 1.5, h * 0.5),
+        mm(m4, M(0, h * 0.5, rad * 0.76)),
+      );
   };
   bottle(I, 6.36, TR, BZ0 + 0.06, 0.036, 0.19, 0x2a8a7a, 0x1a1a1c, 'shamp');
   bottle(I, 6.25, TR, BZ0 + 0.05, 0.03, 0.16, 0xe8d8a0, 0xffffff);
   bottle(I, 6.38, TR, BZ0 + 0.16, 0.028, 0.13, 0x3a5a9a, 0x3a5a9a);
   cy(I, PLG, 0.03, 0.026, 0.07, 6.39, TR + 0.035, -2.52, 0xd8603a, { seg: 12 });
-  bx(I, PL, 0.012, 0.012, 0.11, 5.5, TR + 0.006, BZ0 + 0.04, 0x2a6a9a, { ry: 0.5, bevel: 0.004 });
+  bx(I, PL, 0.012, 0.012, 0.11, 5.5, TR + 0.006, BZ0 + 0.04, 0x2a6a9a, {
+    ry: 0.5,
+    bevel: 0.004,
+  });
   bx(I, STL, 0.04, 0.008, 0.014, 5.47, TR + 0.008, BZ0 + 0.085, 0xb9b6ac, {
     ry: 0.5,
     bevel: 0.002,
@@ -761,16 +924,33 @@ export function build(ctx) {
   // valve, spout, shower arm and head
   const SZ = TZC + 0.01,
     SXF = TX0 + 0.012;
-  cy(I, CHR, 0.075, 0.075, 0.008, SXF + 0.004, F + 1.1, SZ, 0xd8d8d4, { rz: PI / 2, seg: 20 });
-  cy(I, CHR, 0.03, 0.035, 0.05, SXF + 0.03, F + 1.1, SZ, 0xd8d8d4, { rz: PI / 2, seg: 14 });
+  cy(I, CHR, 0.075, 0.075, 0.008, SXF + 0.004, F + 1.1, SZ, 0xd8d8d4, {
+    rz: PI / 2,
+    seg: 20,
+  });
+  cy(I, CHR, 0.03, 0.035, 0.05, SXF + 0.03, F + 1.1, SZ, 0xd8d8d4, {
+    rz: PI / 2,
+    seg: 14,
+  });
   bx(I, CHR, 0.016, 0.1, 0.022, SXF + 0.06, F + 1.06, SZ + 0.02, 0xd8d8d4, {
     rx: -0.5,
     bevel: 0.006,
   });
-  cy(I, CHR, 0.024, 0.027, 0.13, SXF + 0.065, F + 0.58, SZ, 0xd8d8d4, { rz: PI / 2, seg: 12 });
-  cy(I, CHR, 0.036, 0.036, 0.006, SXF + 0.003, F + 0.58, SZ, 0xd8d8d4, { rz: PI / 2, seg: 14 });
-  cy(I, CHR, 0.008, 0.008, 0.03, SXF + 0.11, F + 0.615, SZ, 0xd8d8d4, { seg: 6 });
-  cy(I, CHR, 0.034, 0.034, 0.006, SXF + 0.003, F + 1.98, SZ, 0xd8d8d4, { rz: PI / 2, seg: 14 });
+  cy(I, CHR, 0.024, 0.027, 0.13, SXF + 0.065, F + 0.58, SZ, 0xd8d8d4, {
+    rz: PI / 2,
+    seg: 12,
+  });
+  cy(I, CHR, 0.036, 0.036, 0.006, SXF + 0.003, F + 0.58, SZ, 0xd8d8d4, {
+    rz: PI / 2,
+    seg: 14,
+  });
+  cy(I, CHR, 0.008, 0.008, 0.03, SXF + 0.11, F + 0.615, SZ, 0xd8d8d4, {
+    seg: 6,
+  });
+  cy(I, CHR, 0.034, 0.034, 0.006, SXF + 0.003, F + 1.98, SZ, 0xd8d8d4, {
+    rz: PI / 2,
+    seg: 14,
+  });
   I.tube(
     CHR,
     [
@@ -807,13 +987,25 @@ export function build(ctx) {
     0.002,
     { color: 0xe8e4d8, seg: 4 },
   );
-  blob(I, COT, 0.06, 0.06, 0.06, M(SXF + 0.08, F + 1.75, SZ + 0.045), 0xe07a9a, { amp: 0.3 });
+  blob(
+    I,
+    COT,
+    0.06,
+    0.06,
+    0.06,
+    M(SXF + 0.08, F + 1.75, SZ + 0.045),
+    0xe07a9a,
+    { amp: 0.3 },
+  );
   // curtain rod, rings and the curtain pushed back to the east end
   const RODZ = TZ1 - 0.03,
     RODY = F + 1.98;
   I.rod(CHR, [TX0, RODY, RODZ], [BX1, RODY, RODZ], 0.012, { color: 0xc8c8c4 });
   for (const x of [TX0 + 0.006, BX1 - 0.006])
-    cy(I, PL, 0.024, 0.024, 0.012, x, RODY, RODZ, 0xe8e4d8, { rz: PI / 2, seg: 12 });
+    cy(I, PL, 0.024, 0.024, 0.012, x, RODY, RODZ, 0xe8e4d8, {
+      rz: PI / 2,
+      seg: 12,
+    });
   {
     const cx0 = 5.74,
       cw = 0.68,
@@ -868,7 +1060,10 @@ export function build(ctx) {
     }
     const wg = new THREE.BufferGeometry();
     wg.setAttribute('position', new THREE.BufferAttribute(wp, 3));
-    wg.boundingSphere = new THREE.Sphere(new THREE.Vector3(TXC, F + 1.1, TZC), 1.8);
+    wg.boundingSphere = new THREE.Sphere(
+      new THREE.Vector3(TXC, F + 1.1, TZC),
+      1.8,
+    );
     const water = new THREE.LineSegments(
       wg,
       new THREE.LineBasicMaterial({
@@ -885,7 +1080,10 @@ export function build(ctx) {
       sp = new Float32Array(NS * 3),
       sg = new THREE.BufferGeometry();
     sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-    sg.boundingSphere = new THREE.Sphere(new THREE.Vector3(TXC, F + 1.4, TZC), 2.2);
+    sg.boundingSphere = new THREE.Sphere(
+      new THREE.Vector3(TXC, F + 1.4, TZC),
+      2.2,
+    );
     const puff = kit.canvasTex(
       64,
       64,
@@ -929,7 +1127,9 @@ export function build(ctx) {
       },
     });
     ctx.updaters.push((dt) => {
-      shower.k += ((shower.on ? 1 : 0) - shower.k) * Math.min(1, dt * (shower.on ? 0.5 : 0.8));
+      shower.k +=
+        ((shower.on ? 1 : 0) - shower.k) *
+        Math.min(1, dt * (shower.on ? 0.5 : 0.8));
       water.visible = shower.on;
       const vis = shower.k > 0.02;
       steam.visible = vis;
@@ -952,7 +1152,11 @@ export function build(ctx) {
       }
       for (let i = 0; i < NS; i++) {
         const ph = (shower.t * 0.11 + kit.hash(i, 3)) % 1;
-        sp[i * 3] = TX0 + 0.3 + kit.hash(i, 1) * 1.0 + Math.sin(shower.t * 0.5 + i) * 0.08;
+        sp[i * 3] =
+          TX0 +
+          0.3 +
+          kit.hash(i, 1) * 1.0 +
+          Math.sin(shower.t * 0.5 + i) * 0.08;
         sp[i * 3 + 1] = F + 0.45 + ph * 1.95;
         sp[i * 3 + 2] = TZ0 + 0.15 + kit.hash(i, 2) * 0.6;
       }
@@ -973,7 +1177,11 @@ export function build(ctx) {
         fl = sm(0.25, 0, u) * sm(0.3, 0, v);
       return [
         x + fl * 0.1,
-        F + 0.004 + 0.012 * sm(0, 0.08, e) + 0.008 * ridge(vn(x * 9, z * 9)) + fl * 0.05,
+        F +
+          0.004 +
+          0.012 * sm(0, 0.08, e) +
+          0.008 * ridge(vn(x * 9, z * 9)) +
+          fl * 0.05,
         z + fl * 0.06,
         x,
         z,
@@ -981,8 +1189,20 @@ export function build(ctx) {
     },
     0xf2efe6,
   );
-  rbox(I, PL, 0.3, 0.025, 0.3, 0.012, M(4.5, F + 0.013, -2.42, 0, 0.12, 0), 0xd8d8d4);
-  bx(I, RUB, 0.24, 0.003, 0.2, 4.5, F + 0.027, -2.4, 0x2a2d33, { ry: 0.12, bevel: 0 });
+  rbox(
+    I,
+    PL,
+    0.3,
+    0.025,
+    0.3,
+    0.012,
+    M(4.5, F + 0.013, -2.42, 0, 0.12, 0),
+    0xd8d8d4,
+  );
+  bx(I, RUB, 0.24, 0.003, 0.2, 4.5, F + 0.027, -2.4, 0x2a2d33, {
+    ry: 0.12,
+    bevel: 0,
+  });
   cy(I, PLG, 0.035, 0.035, 0.004, 4.5, F + 0.028, -2.53, 0xe8e8e0, { seg: 14 });
 
   // ---------- linen shelves in the north-west nook ----------
@@ -1008,11 +1228,23 @@ export function build(ctx) {
           { grain: 1, wear: 0.25 },
         );
     const ys = [0.12, 0.52, 0.92, 1.32, 1.7];
-    for (const y of ys) bx(I, IP, LW, 0.02, LD, LX, F + y, LZ, V(c0), { wear: 0.2 });
+    for (const y of ys)
+      bx(I, IP, LW, 0.02, LD, LX, F + y, LZ, V(c0), { wear: 0.2 });
     for (const s of [-1, 1])
-      bx(I, IP, 0.012, 0.05, LD - 0.07, LX + s * (LW / 2 - 0.012), F + 0.86, LZ, V(c0), {
-        wear: 0.2,
-      });
+      bx(
+        I,
+        IP,
+        0.012,
+        0.05,
+        LD - 0.07,
+        LX + s * (LW / 2 - 0.012),
+        F + 0.86,
+        LZ,
+        V(c0),
+        {
+          wear: 0.2,
+        },
+      );
     // towels (terry is blue by nature; tints vary), toilet paper, cleaning things, first aid, hamper
     for (let i = 0; i < 4; i++)
       rbox(
@@ -1022,7 +1254,14 @@ export function build(ctx) {
         0.05,
         0.3,
         0.022,
-        M(LX - 0.17, F + 0.555 + i * 0.05, LZ + (r() - 0.5) * 0.02, 0, (r() - 0.5) * 0.1, 0),
+        M(
+          LX - 0.17,
+          F + 0.555 + i * 0.05,
+          LZ + (r() - 0.5) * 0.02,
+          0,
+          (r() - 0.5) * 0.1,
+          0,
+        ),
         V([0xf2ead8, 0xd98a5a, 0x9ac0b0, 0xf2ead8][i], 0.04),
       );
     for (let i = 0; i < 2; i++)
@@ -1041,7 +1280,16 @@ export function build(ctx) {
       cy(I, PAPER, 0.055, 0.055, 0.1, x, y, LZ, 0xf4f2ea, { seg: 14 });
       cy(I, PAPER, 0.02, 0.02, 0.102, x, y, LZ, 0x9a8468, { seg: 8 });
     }
-    rbox(I, PAPER, 0.2, 0.13, 0.09, 0.01, M(LX + 0.2, F + 0.995, LZ + 0.02, 0, -0.15, 0), 0xf4f4f0);
+    rbox(
+      I,
+      PAPER,
+      0.2,
+      0.13,
+      0.09,
+      0.01,
+      M(LX + 0.2, F + 0.995, LZ + 0.02, 0, -0.15, 0),
+      0xf4f4f0,
+    );
     art(
       I,
       'firstaid',
@@ -1050,7 +1298,9 @@ export function build(ctx) {
     );
     cy(I, PL, 0.04, 0.045, 0.2, LX - 0.2, F + 1.43, LZ, 0x3a9ad0, { seg: 12 });
     cy(I, PL, 0.016, 0.02, 0.05, LX - 0.2, F + 1.555, LZ, 0xe8e4d8, { seg: 8 });
-    bx(I, PL, 0.02, 0.03, 0.07, LX - 0.2, F + 1.59, LZ + 0.03, 0xc0392b, { bevel: 0.006 });
+    bx(I, PL, 0.02, 0.03, 0.07, LX - 0.2, F + 1.59, LZ + 0.03, 0xc0392b, {
+      bevel: 0.006,
+    });
     rbox(I, PL, 0.1, 0.24, 0.07, 0.02, M(LX, F + 1.45, LZ), 0xe8e4d8);
     cy(I, PL, 0.018, 0.018, 0.03, LX, F + 1.585, LZ, 0x2a6ab0, { seg: 8 });
     add(
@@ -1062,7 +1312,16 @@ export function build(ctx) {
       0.3,
       0.2,
     );
-    rbox(I, PAPER, 0.24, 0.1, 0.2, 0.01, M(LX + 0.12, F + 1.76, LZ), V(0x8a7a5a));
+    rbox(
+      I,
+      PAPER,
+      0.24,
+      0.1,
+      0.2,
+      0.01,
+      M(LX + 0.12, F + 1.76, LZ),
+      V(0x8a7a5a),
+    );
     lathe(
       I,
       PL,
@@ -1086,7 +1345,14 @@ export function build(ctx) {
         0.13,
         0.06,
         0.1,
-        M(LX - 0.1 + i * 0.07, F + 0.44 + (i % 2) * 0.03, LZ + (r() - 0.5) * 0.08, 0, r() * 3, 0),
+        M(
+          LX - 0.1 + i * 0.07,
+          F + 0.44 + (i % 2) * 0.03,
+          LZ + (r() - 0.5) * 0.08,
+          0,
+          r() * 3,
+          0,
+        ),
         V([0xb04a3a, 0xffffff, 0x33404f, 0xf0d8b0][i]),
         { amp: 0.4 },
       );
@@ -1097,7 +1363,8 @@ export function build(ctx) {
   const WZ = -1.95,
     WXB = 5.98;
   {
-    const el = (x, y, z, sx = 1.32, sz = 0.95) => M(x, y, z, 0, 0, 0, sx, 1, sz);
+    const el = (x, y, z, sx = 1.32, sz = 0.95) =>
+      M(x, y, z, 0, 0, 0, sx, 1, sz);
     lathe(
       I,
       CER,
@@ -1149,17 +1416,26 @@ export function build(ctx) {
       0.2,
     );
     rbox(I, CER, 0.26, 0.37, 0.2, 0.03, M(6.25, F + 0.185, WZ), WHITE);
-    rbox(I, CER, 0.19, 0.37, 0.46, 0.025, M(6.345, F + 0.57, WZ), WHITE, { ni: 2 });
+    rbox(I, CER, 0.19, 0.37, 0.46, 0.025, M(6.345, F + 0.57, WZ), WHITE, {
+      ni: 2,
+    });
     rbox(I, CER, 0.21, 0.035, 0.48, 0.012, M(6.34, F + 0.772, WZ), WHITE);
     for (const s of [-1, 1]) {
-      cy(I, PL, 0.014, 0.014, 0.012, 6.15, F + 0.02, WZ + s * 0.1, 0xe8e4d8, { seg: 8 });
-      cy(I, PL, 0.016, 0.016, 0.02, 6.2, F + 0.412, WZ + s * 0.075, 0xe8e6de, { seg: 8 });
+      cy(I, PL, 0.014, 0.014, 0.012, 6.15, F + 0.02, WZ + s * 0.1, 0xe8e4d8, {
+        seg: 8,
+      });
+      cy(I, PL, 0.016, 0.016, 0.02, 6.2, F + 0.412, WZ + s * 0.075, 0xe8e6de, {
+        seg: 8,
+      });
     }
     add(
       I,
       PLG,
       new THREE.TorusGeometry(0.168, 0.028, 8, 26),
-      mm(el(WXB - 0.005, F + 0.412, WZ, 1.3, 0.93), M(0, 0, 0, PI / 2, 0, 0, 1, 1, 0.42)),
+      mm(
+        el(WXB - 0.005, F + 0.412, WZ, 1.3, 0.93),
+        M(0, 0, 0, PI / 2, 0, 0, 1, 1, 0.42),
+      ),
       0xf1eee6,
       1.2,
       0.15,
@@ -1174,7 +1450,10 @@ export function build(ctx) {
       0.006,
       { color: 0xb9b6ac, seg: 6 },
     );
-    cy(I, CHR, 0.02, 0.02, 0.03, 6.43, F + 0.15, WZ - 0.2, 0xd8d8d4, { rz: PI / 2, seg: 8 });
+    cy(I, CHR, 0.02, 0.02, 0.03, 6.43, F + 0.15, WZ - 0.2, 0xd8d8d4, {
+      rz: PI / 2,
+      seg: 8,
+    });
     // lid (hinged) and flush handle (dips)
     const lid = new THREE.Group();
     lid.name = 'toilet_lid';
@@ -1236,7 +1515,8 @@ export function build(ctx) {
     ctx.updaters.push((dt) => {
       if (wc.flush > 0) {
         wc.flush -= dt;
-        hnd.rotation.x = -0.55 * Math.sin(Math.min(1, (2.6 - wc.flush) / 0.7) * PI);
+        hnd.rotation.x =
+          -0.55 * Math.sin(Math.min(1, (2.6 - wc.flush) / 0.7) * PI);
         if (wc.flush <= 0) {
           wc.open = false;
           hnd.rotation.x = 0;
@@ -1250,9 +1530,16 @@ export function build(ctx) {
     });
     col.box(6.08, F + 0.4, WZ, 0.74, 0.8, 0.5, { tag: 'furniture' });
     // on the tank: a roll and a magazine; beside it: plunger, trash can, paper holder
-    cy(I, PAPER, 0.055, 0.055, 0.1, 6.36, F + 0.84, WZ - 0.12, 0xf4f2ea, { seg: 14 });
-    cy(I, PAPER, 0.02, 0.02, 0.102, 6.36, F + 0.84, WZ - 0.12, 0x9a8468, { seg: 8 });
-    bx(I, PAPER, 0.15, 0.006, 0.2, 6.34, F + 0.793, WZ + 0.1, 0xe8e4d8, { ry: 0.15, bevel: 0.001 });
+    cy(I, PAPER, 0.055, 0.055, 0.1, 6.36, F + 0.84, WZ - 0.12, 0xf4f2ea, {
+      seg: 14,
+    });
+    cy(I, PAPER, 0.02, 0.02, 0.102, 6.36, F + 0.84, WZ - 0.12, 0x9a8468, {
+      seg: 8,
+    });
+    bx(I, PAPER, 0.15, 0.006, 0.2, 6.34, F + 0.793, WZ + 0.1, 0xe8e4d8, {
+      ry: 0.15,
+      bevel: 0.001,
+    });
     art(
       I,
       'mag',
@@ -1268,8 +1555,13 @@ export function build(ctx) {
       0.4,
       0.1,
     );
-    cy(I, RUB, 0.066, 0.07, 0.012, 6.34, F + 0.006, -1.58, 0x8a2a22, { seg: 14 });
-    cy(I, WD, 0.011, 0.011, 0.5, 6.36, F + 0.31, -1.585, 0xc9a877, { rz: -0.08, seg: 8 });
+    cy(I, RUB, 0.066, 0.07, 0.012, 6.34, F + 0.006, -1.58, 0x8a2a22, {
+      seg: 14,
+    });
+    cy(I, WD, 0.011, 0.011, 0.5, 6.36, F + 0.31, -1.585, 0xc9a877, {
+      rz: -0.08,
+      seg: 8,
+    });
     lathe(
       I,
       MP,
@@ -1299,7 +1591,9 @@ export function build(ctx) {
       );
     const TPZ = -1.47,
       TPY = F + 0.68;
-    bx(I, CHR, 0.006, 0.05, 0.05, BX1 - 0.003, TPY, TPZ - 0.075, 0xd8d8d4, { bevel: 0.002 });
+    bx(I, CHR, 0.006, 0.05, 0.05, BX1 - 0.003, TPY, TPZ - 0.075, 0xd8d8d4, {
+      bevel: 0.002,
+    });
     I.tube(
       CHR,
       [
@@ -1311,7 +1605,10 @@ export function build(ctx) {
       0.005,
       { color: 0xd8d8d4, seg: 6 },
     );
-    cy(I, PAPER, 0.052, 0.052, 0.1, BX1 - 0.075, TPY, TPZ, 0xf4f2ea, { rx: PI / 2, seg: 14 });
+    cy(I, PAPER, 0.052, 0.052, 0.1, BX1 - 0.075, TPY, TPZ, 0xf4f2ea, {
+      rx: PI / 2,
+      seg: 14,
+    });
     surf(
       I,
       PAPER,
@@ -1339,27 +1636,70 @@ export function build(ctx) {
     SKX = VXC,
     SKZ = VZC - 0.02,
     VC = 0xd9d3c0;
-  bx(I, IP, VX1 - VX0 - 0.01, 0.1, 0.44, VXC, F + 0.05, VZC + 0.03, V(kit.mul(VC, 0.7)), {
-    wear: 0.3,
+  bx(
+    I,
+    IP,
+    VX1 - VX0 - 0.01,
+    0.1,
+    0.44,
+    VXC,
+    F + 0.05,
+    VZC + 0.03,
+    V(kit.mul(VC, 0.7)),
+    {
+      wear: 0.3,
+    },
+  );
+  bx(I, IP, 0.018, 0.71, 0.48, VX0 + 0.009, F + 0.455, VZC + 0.008, V(VC), {
+    wear: 0.2,
+    grain: 1,
   });
-  bx(I, IP, 0.018, 0.71, 0.48, VX0 + 0.009, F + 0.455, VZC + 0.008, V(VC), { wear: 0.2, grain: 1 });
-  bx(I, IP, VX1 - VX0, 0.018, 0.48, VXC, F + 0.109, VZC + 0.008, V(VC), { wear: 0.15 });
-  bx(I, IP, VX1 - VX0, 0.06, 0.02, VXC, F + 0.78, VZ0 + 0.012, V(VC), { wear: 0.2 });
-  bx(I, IP, 0.03, 0.62, 0.02, VXC, F + 0.44, VZ0 + 0.012, V(VC), { wear: 0.2, grain: 1 });
+  bx(I, IP, VX1 - VX0, 0.018, 0.48, VXC, F + 0.109, VZC + 0.008, V(VC), {
+    wear: 0.15,
+  });
+  bx(I, IP, VX1 - VX0, 0.06, 0.02, VXC, F + 0.78, VZ0 + 0.012, V(VC), {
+    wear: 0.2,
+  });
+  bx(I, IP, 0.03, 0.62, 0.02, VXC, F + 0.44, VZ0 + 0.012, V(VC), {
+    wear: 0.2,
+    grain: 1,
+  });
   for (const s of [-1, 1]) {
     bx(I, IP, 0.37, 0.61, 0.02, VXC + s * 0.2, F + 0.435, VZ0 - 0.006, V(VC), {
       wear: 0.26,
       bevel: 0.006,
       grain: 1,
     });
-    bx(I, IP, 0.27, 0.5, 0.006, VXC + s * 0.2, F + 0.435, VZ0 - 0.017, V(kit.mul(VC, 0.95)), {
-      wear: 0.2,
-      grain: 1,
-    });
-    cy(I, CHR, 0.012, 0.01, 0.022, VXC + s * 0.05, F + 0.62, VZ0 - 0.028, 0xc8c8c4, {
-      rx: PI / 2,
-      seg: 10,
-    });
+    bx(
+      I,
+      IP,
+      0.27,
+      0.5,
+      0.006,
+      VXC + s * 0.2,
+      F + 0.435,
+      VZ0 - 0.017,
+      V(kit.mul(VC, 0.95)),
+      {
+        wear: 0.2,
+        grain: 1,
+      },
+    );
+    cy(
+      I,
+      CHR,
+      0.012,
+      0.01,
+      0.022,
+      VXC + s * 0.05,
+      F + 0.62,
+      VZ0 - 0.028,
+      0xc8c8c4,
+      {
+        rx: PI / 2,
+        seg: 10,
+      },
+    );
   }
   surf(
     I,
@@ -1376,19 +1716,47 @@ export function build(ctx) {
     },
     0xe9e6dc,
   );
-  bx(I, CER, VX1 - VX0 + 0.012, 0.035, 0.014, VXC - 0.005, VT - 0.02, VZ0 - 0.02, WHITE, {
+  bx(
+    I,
+    CER,
+    VX1 - VX0 + 0.012,
+    0.035,
+    0.014,
+    VXC - 0.005,
+    VT - 0.02,
+    VZ0 - 0.02,
+    WHITE,
+    {
+      bevel: 0.006,
+    },
+  );
+  bx(
+    I,
+    CER,
+    0.014,
+    0.035,
+    VZ1 - VZ0 + 0.02,
+    VX0 - 0.011,
+    VT - 0.02,
+    VZC - 0.01,
+    WHITE,
+    {
+      bevel: 0.006,
+    },
+  );
+  bx(I, CER, VX1 - VX0, 0.09, 0.016, VXC, VT + 0.045, VZ1 - 0.008, WHITE, {
     bevel: 0.006,
   });
-  bx(I, CER, 0.014, 0.035, VZ1 - VZ0 + 0.02, VX0 - 0.011, VT - 0.02, VZC - 0.01, WHITE, {
-    bevel: 0.006,
-  });
-  bx(I, CER, VX1 - VX0, 0.09, 0.016, VXC, VT + 0.045, VZ1 - 0.008, WHITE, { bevel: 0.006 });
   cy(I, CHR, 0.02, 0.02, 0.004, SKX, VT - 0.124, SKZ, 0xc8c8c4, { seg: 12 });
   // faucet: two cross handles and a spout
   const FZc = VZ1 - 0.07;
-  bx(I, CHR, 0.2, 0.012, 0.05, SKX, VT + 0.006, FZc, 0xd8d8d4, { bevel: 0.005 });
+  bx(I, CHR, 0.2, 0.012, 0.05, SKX, VT + 0.006, FZc, 0xd8d8d4, {
+    bevel: 0.005,
+  });
   for (const s of [-1, 1]) {
-    cy(I, CHR, 0.016, 0.02, 0.04, SKX + s * 0.075, VT + 0.032, FZc, 0xd8d8d4, { seg: 10 });
+    cy(I, CHR, 0.016, 0.02, 0.04, SKX + s * 0.075, VT + 0.032, FZc, 0xd8d8d4, {
+      seg: 10,
+    });
     bx(I, CHR, 0.06, 0.01, 0.012, SKX + s * 0.075, VT + 0.057, FZc, 0xd8d8d4, {
       ry: 0.5 * s,
       bevel: 0.004,
@@ -1437,9 +1805,13 @@ export function build(ctx) {
       return tap.on;
     },
   });
-  col.box(VXC, F + 0.43, VZC, VX1 - VX0 + 0.02, 0.86, VZ1 - VZ0 + 0.03, { tag: 'furniture' });
+  col.box(VXC, F + 0.43, VZC, VX1 - VX0 + 0.02, 0.86, VZ1 - VZ0 + 0.03, {
+    tag: 'furniture',
+  });
   // counter clutter: toothbrush cup, toothpaste, soap pump, razor, hair gel, comb
-  cy(I, PLG, 0.034, 0.03, 0.095, VX0 + 0.1, VT + 0.048, VZ1 - 0.1, 0x7ab0c0, { seg: 12 });
+  cy(I, PLG, 0.034, 0.03, 0.095, VX0 + 0.1, VT + 0.048, VZ1 - 0.1, 0x7ab0c0, {
+    seg: 12,
+  });
   for (let i = 0; i < 2; i++) {
     cy(
       I,
@@ -1453,31 +1825,82 @@ export function build(ctx) {
       [0xd9583a, 0x2a6ab0][i],
       { rz: 0.2 - i * 0.4, rx: 0.1, seg: 6 },
     );
-    bx(I, PL, 0.01, 0.025, 0.008, VX0 + 0.08 + i * 0.045, VT + 0.19, VZ1 - 0.108, 0xf4f2ea, {
-      rz: 0.2 - i * 0.4,
-      bevel: 0.002,
-    });
+    bx(
+      I,
+      PL,
+      0.01,
+      0.025,
+      0.008,
+      VX0 + 0.08 + i * 0.045,
+      VT + 0.19,
+      VZ1 - 0.108,
+      0xf4f2ea,
+      {
+        rz: 0.2 - i * 0.4,
+        bevel: 0.002,
+      },
+    );
   }
-  rbox(I, PL, 0.04, 0.02, 0.14, 0.009, M(VX0 + 0.13, VT + 0.011, VZ0 + 0.1, 0, 0.5, 0), 0xe8e8f0, {
-    def: (q) => [q[0], q[1] * (0.4 + 0.6 * sm(-0.07, 0.07, q[2])), q[2]],
+  rbox(
+    I,
+    PL,
+    0.04,
+    0.02,
+    0.14,
+    0.009,
+    M(VX0 + 0.13, VT + 0.011, VZ0 + 0.1, 0, 0.5, 0),
+    0xe8e8f0,
+    {
+      def: (q) => [q[0], q[1] * (0.4 + 0.6 * sm(-0.07, 0.07, q[2])), q[2]],
+    },
+  );
+  cy(
+    I,
+    PL,
+    0.012,
+    0.012,
+    0.02,
+    VX0 + 0.164,
+    VT + 0.012,
+    VZ0 + 0.162,
+    0x2a6ab0,
+    {
+      rx: PI / 2,
+      ry: 0.5,
+      seg: 8,
+    },
+  );
+  cy(I, PLG, 0.033, 0.036, 0.13, VX1 - 0.09, VT + 0.065, VZ1 - 0.1, 0xe0c890, {
+    seg: 12,
   });
-  cy(I, PL, 0.012, 0.012, 0.02, VX0 + 0.164, VT + 0.012, VZ0 + 0.162, 0x2a6ab0, {
-    rx: PI / 2,
-    ry: 0.5,
-    seg: 8,
+  cy(I, PL, 0.01, 0.01, 0.05, VX1 - 0.09, VT + 0.155, VZ1 - 0.1, 0x2a2a2c, {
+    seg: 6,
   });
-  cy(I, PLG, 0.033, 0.036, 0.13, VX1 - 0.09, VT + 0.065, VZ1 - 0.1, 0xe0c890, { seg: 12 });
-  cy(I, PL, 0.01, 0.01, 0.05, VX1 - 0.09, VT + 0.155, VZ1 - 0.1, 0x2a2a2c, { seg: 6 });
-  bx(I, PL, 0.016, 0.01, 0.05, VX1 - 0.09, VT + 0.182, VZ1 - 0.118, 0x2a2a2c, { bevel: 0.003 });
+  bx(I, PL, 0.016, 0.01, 0.05, VX1 - 0.09, VT + 0.182, VZ1 - 0.118, 0x2a2a2c, {
+    bevel: 0.003,
+  });
   bx(I, PL, 0.012, 0.012, 0.12, VX1 - 0.12, VT + 0.008, VZ0 + 0.09, 0x30343a, {
     ry: -0.6,
     bevel: 0.004,
   });
-  bx(I, STL, 0.042, 0.008, 0.016, VX1 - 0.155, VT + 0.01, VZ0 + 0.04, 0xb9b6ac, {
-    ry: -0.6,
-    bevel: 0.002,
+  bx(
+    I,
+    STL,
+    0.042,
+    0.008,
+    0.016,
+    VX1 - 0.155,
+    VT + 0.01,
+    VZ0 + 0.04,
+    0xb9b6ac,
+    {
+      ry: -0.6,
+      bevel: 0.002,
+    },
+  );
+  cy(I, PL, 0.04, 0.04, 0.045, VX1 - 0.2, VT + 0.023, VZ1 - 0.13, 0x1c4a6a, {
+    seg: 14,
   });
-  cy(I, PL, 0.04, 0.04, 0.045, VX1 - 0.2, VT + 0.023, VZ1 - 0.13, 0x1c4a6a, { seg: 14 });
   bx(I, PL, 0.15, 0.004, 0.028, VX0 + 0.3, VT + 0.003, VZ0 + 0.06, 0x1a1a1c, {
     ry: 0.2,
     bevel: 0.001,
@@ -1495,44 +1918,104 @@ export function build(ctx) {
     bx(I, MP, MW, 0.01, MD, MX, MY + s * (MH / 2 - 0.005), MZ, 0xe2dfd4);
   }
   for (const y of [-0.09, 0.09])
-    bx(I, PLG, MW - 0.02, 0.005, MD - 0.02, MX, MY + y, MZ + 0.004, 0xcfe0e0, { bevel: 0.001 });
+    bx(I, PLG, MW - 0.02, 0.005, MD - 0.02, MX, MY + y, MZ + 0.004, 0xcfe0e0, {
+      bevel: 0.001,
+    });
   {
     const sh = (row) => MY + [-0.27, -0.087, 0.093][row],
       z = MZ + 0.005; // bottom shelf: razor can, deodorant, sunscreen; middle: pill bottles, bandages; top: toothpaste box, nail clipper, cotton swabs
-    cy(I, MP, 0.026, 0.026, 0.13, MX - 0.15, sh(0) + 0.07, z, 0x2a4a8a, { seg: 12 });
-    cy(I, PL, 0.02, 0.02, 0.025, MX - 0.15, sh(0) + 0.147, z, 0xe8e4d8, { seg: 10 });
-    rbox(I, PLG, 0.05, 0.12, 0.028, 0.012, M(MX - 0.07, sh(0) + 0.065, z), 0xf2a23a);
+    cy(I, MP, 0.026, 0.026, 0.13, MX - 0.15, sh(0) + 0.07, z, 0x2a4a8a, {
+      seg: 12,
+    });
+    cy(I, PL, 0.02, 0.02, 0.025, MX - 0.15, sh(0) + 0.147, z, 0xe8e4d8, {
+      seg: 10,
+    });
+    rbox(
+      I,
+      PLG,
+      0.05,
+      0.12,
+      0.028,
+      0.012,
+      M(MX - 0.07, sh(0) + 0.065, z),
+      0xf2a23a,
+    );
     art(
       I,
       'sunscr',
       new THREE.PlaneGeometry(0.044, 0.08),
       M(MX - 0.07, sh(0) + 0.07, z - 0.0145, 0, PI, 0),
     );
-    cy(I, PL, 0.012, 0.012, 0.016, MX - 0.07, sh(0) + 0.132, z, 0xf4f2ea, { seg: 8 });
-    cy(I, PL, 0.024, 0.024, 0.1, MX + 0.02, sh(0) + 0.055, z, 0x3a3d42, { seg: 12 });
-    cy(I, PL, 0.025, 0.025, 0.03, MX + 0.02, sh(0) + 0.12, z, 0x9aa0a8, { seg: 12 });
-    bx(I, PL, 0.012, 0.012, 0.1, MX + 0.11, sh(0) + 0.011, z, 0x2a6a9a, { ry: 1.2, bevel: 0.004 });
-    bx(I, STL, 0.014, 0.008, 0.04, MX + 0.155, sh(0) + 0.012, z + 0.018, 0xb9b6ac, {
-      ry: 1.2,
-      bevel: 0.002,
+    cy(I, PL, 0.012, 0.012, 0.016, MX - 0.07, sh(0) + 0.132, z, 0xf4f2ea, {
+      seg: 8,
     });
+    cy(I, PL, 0.024, 0.024, 0.1, MX + 0.02, sh(0) + 0.055, z, 0x3a3d42, {
+      seg: 12,
+    });
+    cy(I, PL, 0.025, 0.025, 0.03, MX + 0.02, sh(0) + 0.12, z, 0x9aa0a8, {
+      seg: 12,
+    });
+    bx(I, PL, 0.012, 0.012, 0.1, MX + 0.11, sh(0) + 0.011, z, 0x2a6a9a, {
+      ry: 1.2,
+      bevel: 0.004,
+    });
+    bx(
+      I,
+      STL,
+      0.014,
+      0.008,
+      0.04,
+      MX + 0.155,
+      sh(0) + 0.012,
+      z + 0.018,
+      0xb9b6ac,
+      {
+        ry: 1.2,
+        bevel: 0.002,
+      },
+    );
     for (let i = 0; i < 3; i++) {
       const x = MX - 0.14 + i * 0.07;
-      cy(I, PLG, 0.021, 0.021, 0.062, x, sh(1) + 0.036, z, 0xc97a2a, { seg: 12 });
-      cy(I, PL, 0.023, 0.023, 0.018, x, sh(1) + 0.076, z, 0xf4f2ea, { seg: 12 });
+      cy(I, PLG, 0.021, 0.021, 0.062, x, sh(1) + 0.036, z, 0xc97a2a, {
+        seg: 12,
+      });
+      cy(I, PL, 0.023, 0.023, 0.018, x, sh(1) + 0.076, z, 0xf4f2ea, {
+        seg: 12,
+      });
       art(
         I,
         'pills',
-        new THREE.CylinderGeometry(0.0216, 0.0216, 0.04, 12, 1, true, PI - 1.1, 2.2),
+        new THREE.CylinderGeometry(
+          0.0216,
+          0.0216,
+          0.04,
+          12,
+          1,
+          true,
+          PI - 1.1,
+          2.2,
+        ),
         M(x, sh(1) + 0.036, z),
         false,
       );
     }
-    bx(I, PAPER, 0.09, 0.06, 0.03, MX + 0.1, sh(1) + 0.035, z, 0xe8d8c0, { ry: 0.1, bevel: 0.002 });
-    bx(I, PAPER, 0.092, 0.012, 0.031, MX + 0.1, sh(1) + 0.05, z, 0xc0392b, { ry: 0.1, bevel: 0 });
-    bx(I, PAPER, 0.15, 0.04, 0.035, MX - 0.09, sh(2) + 0.025, z, 0xe8e8f0, { bevel: 0.002 });
-    bx(I, PAPER, 0.151, 0.014, 0.036, MX - 0.09, sh(2) + 0.025, z, 0xc0392b, { bevel: 0 });
-    cy(I, PLG, 0.03, 0.03, 0.07, MX + 0.05, sh(2) + 0.04, z, 0xd8e4ec, { seg: 12 });
+    bx(I, PAPER, 0.09, 0.06, 0.03, MX + 0.1, sh(1) + 0.035, z, 0xe8d8c0, {
+      ry: 0.1,
+      bevel: 0.002,
+    });
+    bx(I, PAPER, 0.092, 0.012, 0.031, MX + 0.1, sh(1) + 0.05, z, 0xc0392b, {
+      ry: 0.1,
+      bevel: 0,
+    });
+    bx(I, PAPER, 0.15, 0.04, 0.035, MX - 0.09, sh(2) + 0.025, z, 0xe8e8f0, {
+      bevel: 0.002,
+    });
+    bx(I, PAPER, 0.151, 0.014, 0.036, MX - 0.09, sh(2) + 0.025, z, 0xc0392b, {
+      bevel: 0,
+    });
+    cy(I, PLG, 0.03, 0.03, 0.07, MX + 0.05, sh(2) + 0.04, z, 0xd8e4ec, {
+      seg: 12,
+    });
     bx(I, STL, 0.05, 0.008, 0.012, MX + 0.14, sh(2) + 0.009, z, 0xb9b6ac, {
       ry: 0.6,
       bevel: 0.002,
@@ -1543,16 +2026,33 @@ export function build(ctx) {
   mdoor.position.set(MX + MW / 2, MY, BZ1 - MD - 0.004);
   {
     const bt = kit.batch('medicine_door');
-    bt.box(CHR, MW, MH, 0.012, M(-MW / 2, 0, 0), { color: kit.rgb(0xdfe4e2), bevel: 0.003 });
+    bt.box(CHR, MW, MH, 0.012, M(-MW / 2, 0, 0), {
+      color: kit.rgb(0xdfe4e2),
+      bevel: 0.003,
+    });
     for (const s of [-1, 1]) {
-      bt.box(CHR, MW + 0.004, 0.014, 0.016, M(-MW / 2, s * (MH / 2 - 0.007), -0.001), {
-        color: kit.rgb(0x8f9494),
-        bevel: 0.004,
-      });
-      bt.box(CHR, 0.014, MH, 0.016, M(-MW / 2 + s * (MW / 2 - 0.007), 0, -0.001), {
-        color: kit.rgb(0x8f9494),
-        bevel: 0.004,
-      });
+      bt.box(
+        CHR,
+        MW + 0.004,
+        0.014,
+        0.016,
+        M(-MW / 2, s * (MH / 2 - 0.007), -0.001),
+        {
+          color: kit.rgb(0x8f9494),
+          bevel: 0.004,
+        },
+      );
+      bt.box(
+        CHR,
+        0.014,
+        MH,
+        0.016,
+        M(-MW / 2 + s * (MW / 2 - 0.007), 0, -0.001),
+        {
+          color: kit.rgb(0x8f9494),
+          bevel: 0.004,
+        },
+      );
     }
     bt.build(mdoor);
     ctx.groups.dyn.add(mdoor);
@@ -1561,7 +2061,8 @@ export function build(ctx) {
   ctx.addInteract({
     id: 'medicine_cabinet',
     kind: 'cabinet',
-    label: () => (med.open ? 'Close medicine cabinet' : 'Open medicine cabinet'),
+    label: () =>
+      med.open ? 'Close medicine cabinet' : 'Open medicine cabinet',
     radius: 1.1,
     pos: [MX, MY, BZ1 - 0.2],
     use: () => (med.open = !med.open),
@@ -1574,12 +2075,25 @@ export function build(ctx) {
     mdoor.rotation.y = -1.75 * med.a;
   });
   // light bar over the cabinet
-  bx(I, CHR, 0.46, 0.06, 0.03, MX, F + 1.93, BZ1 - 0.015, 0xc8c8c4, { bevel: 0.008 });
+  bx(I, CHR, 0.46, 0.06, 0.03, MX, F + 1.93, BZ1 - 0.015, 0xc8c8c4, {
+    bevel: 0.008,
+  });
   for (let i = -1; i <= 1; i++) {
-    cy(I, CHR, 0.022, 0.03, 0.03, MX + i * 0.15, F + 1.93, BZ1 - 0.045, 0xc8c8c4, {
-      rx: PI / 2,
-      seg: 10,
-    });
+    cy(
+      I,
+      CHR,
+      0.022,
+      0.03,
+      0.03,
+      MX + i * 0.15,
+      F + 1.93,
+      BZ1 - 0.045,
+      0xc8c8c4,
+      {
+        rx: PI / 2,
+        seg: 10,
+      },
+    );
     add(
       I,
       GBATH,
@@ -1599,12 +2113,21 @@ export function build(ctx) {
     I.rod(CHR, [x, y, z0], [x, y, z1], 0.008, { color: 0xc8c8c4 });
     for (const z of [z0, z1]) {
       I.rod(CHR, [x, y, z], [BX1, y, z], 0.007, { color: 0xc8c8c4 });
-      cy(I, CHR, 0.02, 0.02, 0.006, BX1 - 0.003, y, z, 0xc8c8c4, { rz: PI / 2, seg: 10 });
+      cy(I, CHR, 0.02, 0.02, 0.006, BX1 - 0.003, y, z, 0xc8c8c4, {
+        rz: PI / 2,
+        seg: 10,
+      });
     }
     towel(I, x, y, -1.05, 'z', 0.26, 0.52, 0.3, -1, 0xe9e2cf);
     towel(I, x, y, -0.8, 'z', 0.18, 0.3, 0.22, -1, 0xffffff, TER);
-    cy(I, CHR, 0.006, 0.006, 0.05, 5.0, F + 1.72, BZ1 - 0.025, 0xc8c8c4, { rx: PI / 2, seg: 6 });
-    cy(I, CHR, 0.018, 0.018, 0.005, 5.0, F + 1.72, BZ1 - 0.003, 0xc8c8c4, { rx: PI / 2, seg: 10 });
+    cy(I, CHR, 0.006, 0.006, 0.05, 5.0, F + 1.72, BZ1 - 0.025, 0xc8c8c4, {
+      rx: PI / 2,
+      seg: 6,
+    });
+    cy(I, CHR, 0.018, 0.018, 0.005, 5.0, F + 1.72, BZ1 - 0.003, 0xc8c8c4, {
+      rx: PI / 2,
+      seg: 10,
+    });
     surf(
       I,
       COT,
@@ -1629,14 +2152,29 @@ export function build(ctx) {
     EZ = -1.95;
   bx(I, PL, 0.27, 0.012, 0.27, EX, CE - 0.006, EZ, 0x18181a, { bevel: 0 });
   for (const s of [-1, 1]) {
-    bx(I, PL, 0.3, 0.03, 0.022, EX, CE - 0.015, EZ + s * 0.139, 0xdcd8cc, { bevel: 0.004 });
-    bx(I, PL, 0.022, 0.03, 0.256, EX + s * 0.139, CE - 0.015, EZ, 0xdcd8cc, { bevel: 0.004 });
+    bx(I, PL, 0.3, 0.03, 0.022, EX, CE - 0.015, EZ + s * 0.139, 0xdcd8cc, {
+      bevel: 0.004,
+    });
+    bx(I, PL, 0.022, 0.03, 0.256, EX + s * 0.139, CE - 0.015, EZ, 0xdcd8cc, {
+      bevel: 0.004,
+    });
   }
   for (let i = 0; i < 8; i++)
-    bx(I, PL, 0.256, 0.004, 0.018, EX, CE - 0.027, EZ - 0.112 + i * 0.032, 0xd4d0c2, {
-      rx: 0.5,
-      bevel: 0,
-    });
+    bx(
+      I,
+      PL,
+      0.256,
+      0.004,
+      0.018,
+      EX,
+      CE - 0.027,
+      EZ - 0.112 + i * 0.032,
+      0xd4d0c2,
+      {
+        rx: 0.5,
+        bevel: 0,
+      },
+    );
   const exf = new THREE.Group();
   exf.name = 'bath_exhaust';
   exf.position.set(EX, CE - 0.016, EZ);
@@ -1651,7 +2189,10 @@ export function build(ctx) {
         mm(M(0, 0, 0, 0, (i / 5) * PI * 2, 0), M(0.06, 0, 0, 0.4, 0, 0)),
         { color: kit.rgb(0x6a6e72) },
       );
-    bt.cyl(PL, 0.025, 0.025, 0.012, M(0, 0, 0), { color: kit.rgb(0x8a8e92), seg: 10 });
+    bt.cyl(PL, 0.025, 0.025, 0.012, M(0, 0, 0), {
+      color: kit.rgb(0x8a8e92),
+      seg: 10,
+    });
     bt.build(exf);
     ctx.groups.dyn.add(exf);
   }
@@ -1689,9 +2230,26 @@ export function build(ctx) {
     exf.rotation.y += exSpd * dt;
   });
   // mildew, rust and water stains
-  grime('corner', 0.6, 0.5, M(BX1 - 0.3, CE - 0.25, BZ0 + 0.004, 0, 0, 0), true);
-  grime('corner', 0.5, 0.5, M(BX1 - 0.004, CE - 0.25, BZ0 + 0.25, 0, -PI / 2, 0));
-  grime('corner', 0.7, 0.7, M(BX1 - 0.35, CE - 0.003, BZ0 + 0.35, PI / 2, 0, 0), true);
+  grime(
+    'corner',
+    0.6,
+    0.5,
+    M(BX1 - 0.3, CE - 0.25, BZ0 + 0.004, 0, 0, 0),
+    true,
+  );
+  grime(
+    'corner',
+    0.5,
+    0.5,
+    M(BX1 - 0.004, CE - 0.25, BZ0 + 0.25, 0, -PI / 2, 0),
+  );
+  grime(
+    'corner',
+    0.7,
+    0.7,
+    M(BX1 - 0.35, CE - 0.003, BZ0 + 0.35, PI / 2, 0, 0),
+    true,
+  );
   grime('speck', 0.6, 0.6, M(5.6, CE - 0.003, -2.6, PI / 2, 0, 0));
   grime('corner', 0.5, 0.45, M(TX0 + 0.25, CE - 0.225, BZ0 + 0.004, 0, 0, 0));
   grime('strip', 1.5, 0.14, M(TXC, TR + 0.07, BZ0 + 0.0135));
@@ -1742,9 +2300,13 @@ export function build(ctx) {
       0.5,
       0.3,
     );
-    bx(I, MP, 0.03, 0.09, 0.03, LXC + 0.19, F + 0.5, fz + 0.02, 0xb9b6ac, { bevel: 0.01 });
+    bx(I, MP, 0.03, 0.09, 0.03, LXC + 0.19, F + 0.5, fz + 0.02, 0xb9b6ac, {
+      bevel: 0.01,
+    });
     bx(I, MP, 0.5, 0.1, 0.008, LXC, F + 0.11, fz, 0xd9d6cc, { bevel: 0.003 });
-    bx(I, MP, 0.44, 0.5, 0.012, LXC, F + 1.42, fz + 0.004, 0xdedbd0, { bevel: 0.01 });
+    bx(I, MP, 0.44, 0.5, 0.012, LXC, F + 1.42, fz + 0.004, 0xdedbd0, {
+      bevel: 0.01,
+    });
     add(
       I,
       MP,
@@ -1763,8 +2325,12 @@ export function build(ctx) {
       0.3,
       0.3,
     );
-    bx(I, PL, 0.02, 0.12, 0.02, LXC + 0.2, F + 1.42, fz + 0.016, 0x8a8a86, { bevel: 0.006 });
-    bx(I, PL, 0.5, 0.1, 0.006, LXC, F + 0.96, fz + 0.002, 0x30343a, { bevel: 0.002 });
+    bx(I, PL, 0.02, 0.12, 0.02, LXC + 0.2, F + 1.42, fz + 0.016, 0x8a8a86, {
+      bevel: 0.006,
+    });
+    bx(I, PL, 0.5, 0.1, 0.006, LXC, F + 0.96, fz + 0.002, 0x30343a, {
+      bevel: 0.002,
+    });
     for (const [dx, rr] of [
       [-0.17, 0.032],
       [0.02, 0.026],
@@ -1774,10 +2340,21 @@ export function build(ctx) {
         rx: PI / 2,
         seg: 14,
       });
-      bx(I, PL, 0.005, rr * 1.6, 0.006, LXC + dx, F + 0.96, fz + 0.029, 0x30343a, {
-        rz: dx * 9,
-        bevel: 0,
-      });
+      bx(
+        I,
+        PL,
+        0.005,
+        rr * 1.6,
+        0.006,
+        LXC + dx,
+        F + 0.96,
+        fz + 0.029,
+        0x30343a,
+        {
+          rz: dx * 9,
+          bevel: 0,
+        },
+      );
     }
     for (let i = 0; i < 3; i++)
       bx(
@@ -1843,7 +2420,14 @@ export function build(ctx) {
       I,
       STL,
       new THREE.TorusGeometry(0.052, 0.004, 4, 12),
-      M(LXC + 0.1 + Math.sin(i * 0.5) * 0.02, F + LH + 0.03 + i * 0.058, LZ0 + 0.115, PI / 2, 0, 0),
+      M(
+        LXC + 0.1 + Math.sin(i * 0.5) * 0.02,
+        F + LH + 0.03 + i * 0.058,
+        LZ0 + 0.115,
+        PI / 2,
+        0,
+        0,
+      ),
       0xdcdcd6,
       0.3,
       0.02,
@@ -1864,7 +2448,16 @@ export function build(ctx) {
     new THREE.PlaneGeometry(0.2, 0.12),
     M(LXC - 0.091, F + LH + 0.065, LZC + 0.2, 0, 0.15, 0),
   );
-  blob(I, TER, 0.16, 0.07, 0.13, M(LXC + 0.08, F + LH + 0.06, LZC + 0.02), 0xf7f0e0, { amp: 0.4 });
+  blob(
+    I,
+    TER,
+    0.16,
+    0.07,
+    0.13,
+    M(LXC + 0.08, F + LH + 0.06, LZC + 0.02),
+    0xf7f0e0,
+    { amp: 0.4 },
+  );
   for (const [dz, c] of [
     [0.1, 0xb0392b],
     [0.16, 0x2a5ab0],
@@ -1886,10 +2479,17 @@ export function build(ctx) {
     const SY = F + 1.42,
       SZc = -2.14,
       SXc = HX1 - 0.1;
-    bx(I, WD, 0.2, 0.022, 0.46, SXc, SY, SZc, V(0xa98a62), { bevel: 0.005, grain: 2 });
+    bx(I, WD, 0.2, 0.022, 0.46, SXc, SY, SZc, V(0xa98a62), {
+      bevel: 0.005,
+      grain: 2,
+    });
     for (const dz of [-0.17, 0.17]) {
-      bx(I, MP, 0.16, 0.006, 0.02, SXc + 0.01, SY - 0.014, SZc + dz, 0xd8d5ca, { bevel: 0.002 });
-      bx(I, MP, 0.006, 0.14, 0.02, HX1 - 0.004, SY - 0.08, SZc + dz, 0xd8d5ca, { bevel: 0.002 });
+      bx(I, MP, 0.16, 0.006, 0.02, SXc + 0.01, SY - 0.014, SZc + dz, 0xd8d5ca, {
+        bevel: 0.002,
+      });
+      bx(I, MP, 0.006, 0.14, 0.02, HX1 - 0.004, SY - 0.08, SZc + dz, 0xd8d5ca, {
+        bevel: 0.002,
+      });
       I.strut(
         MP,
         [HX1 - 0.01, SY - 0.14, SZc + dz],
@@ -1928,13 +2528,24 @@ export function build(ctx) {
         0.2,
         0.05,
       );
-      art(I, lab, new THREE.PlaneGeometry(0.1, 0.125), mm(m4, M(0.015, h * 0.42, 0.0515)));
+      art(
+        I,
+        lab,
+        new THREE.PlaneGeometry(0.1, 0.125),
+        mm(m4, M(0.015, h * 0.42, 0.0515)),
+      );
     };
     jug(SZc - 0.13, 0xe86a2a, 0x1c4aa0, 'deterg');
     jug(SZc + 0.02, 0xf4f4f0, 0x1c5ab0, 'bleach', 0.29);
-    cy(I, PL, 0.035, 0.04, 0.16, SXc, SY + 0.091, SZc + 0.15, 0x6ac0a0, { seg: 12 });
-    cy(I, PL, 0.014, 0.018, 0.04, SXc, SY + 0.19, SZc + 0.15, 0xe8e4d8, { seg: 8 });
-    bx(I, PL, 0.06, 0.028, 0.02, SXc - 0.025, SY + 0.22, SZc + 0.15, 0xe8e4d8, { bevel: 0.006 });
+    cy(I, PL, 0.035, 0.04, 0.16, SXc, SY + 0.091, SZc + 0.15, 0x6ac0a0, {
+      seg: 12,
+    });
+    cy(I, PL, 0.014, 0.018, 0.04, SXc, SY + 0.19, SZc + 0.15, 0xe8e4d8, {
+      seg: 8,
+    });
+    bx(I, PL, 0.06, 0.028, 0.02, SXc - 0.025, SY + 0.22, SZc + 0.15, 0xe8e4d8, {
+      bevel: 0.006,
+    });
     // hip basket on the floor
     const KX = 3.72,
       KZ = -2.13;
@@ -2005,21 +2616,51 @@ export function build(ctx) {
     PXF = HX0 + PD;
   bx(I, MP, 0.006, PH, PW, HX0 + 0.003, PY, PZ, 0x6f7578);
   for (const s of [-1, 1]) {
-    bx(I, MP, PD, PH, 0.006, HX0 + PD / 2, PY, PZ + s * (PW / 2 - 0.003), 0x7a8084, {
-      bevel: 0.002,
-    });
-    bx(I, MP, PD, 0.006, PW, HX0 + PD / 2, PY + s * (PH / 2 - 0.003), PZ, 0x7a8084, {
-      bevel: 0.002,
-    });
+    bx(
+      I,
+      MP,
+      PD,
+      PH,
+      0.006,
+      HX0 + PD / 2,
+      PY,
+      PZ + s * (PW / 2 - 0.003),
+      0x7a8084,
+      {
+        bevel: 0.002,
+      },
+    );
+    bx(
+      I,
+      MP,
+      PD,
+      0.006,
+      PW,
+      HX0 + PD / 2,
+      PY + s * (PH / 2 - 0.003),
+      PZ,
+      0x7a8084,
+      {
+        bevel: 0.002,
+      },
+    );
   }
-  bx(I, MP, 0.006, PH - 0.03, PW - 0.03, PXF - 0.03, PY, PZ, 0x3a3d40, { bevel: 0 });
-  bx(I, PL, 0.016, 0.07, 0.05, PXF - 0.022, PY + 0.2, PZ, 0x15171a, { bevel: 0.004 });
-  bx(I, PL, 0.012, 0.03, 0.022, PXF - 0.01, PY + 0.21, PZ, 0x2a2a2c, { bevel: 0.003 });
+  bx(I, MP, 0.006, PH - 0.03, PW - 0.03, PXF - 0.03, PY, PZ, 0x3a3d40, {
+    bevel: 0,
+  });
+  bx(I, PL, 0.016, 0.07, 0.05, PXF - 0.022, PY + 0.2, PZ, 0x15171a, {
+    bevel: 0.004,
+  });
+  bx(I, PL, 0.012, 0.03, 0.022, PXF - 0.01, PY + 0.21, PZ, 0x2a2a2c, {
+    bevel: 0.003,
+  });
   for (let i = 0; i < 16; i++) {
     const z = PZ + (i % 2 ? 0.045 : -0.045),
       y = PY + 0.13 - Math.floor(i / 2) * 0.04,
       tr = i === 5 || i === 12;
-    bx(I, PL, 0.016, 0.034, 0.075, PXF - 0.022, y, z, 0x1c1e22, { bevel: 0.003 });
+    bx(I, PL, 0.016, 0.034, 0.075, PXF - 0.022, y, z, 0x1c1e22, {
+      bevel: 0.003,
+    });
     bx(
       I,
       PL,
@@ -2045,7 +2686,18 @@ export function build(ctx) {
     0xa9a9a4,
     { seg: 8 },
   );
-  cy(I, STL, 0.01, 0.01, 0.5, HX0 + 0.025, PY - PH / 2 - 0.25, PZ + 0.1, 0xa9a9a4, { seg: 8 });
+  cy(
+    I,
+    STL,
+    0.01,
+    0.01,
+    0.5,
+    HX0 + 0.025,
+    PY - PH / 2 - 0.25,
+    PZ + 0.1,
+    0xa9a9a4,
+    { seg: 8 },
+  );
   const pdoor = new THREE.Group();
   pdoor.name = 'breaker_door';
   pdoor.position.set(PXF + 0.004, PY, PZ + PW / 2 + 0.006);
@@ -2059,7 +2711,10 @@ export function build(ctx) {
       color: kit.rgb(0x2a2d30),
       bevel: 0.004,
     });
-    bt.box(MP, 0.002, 0.07, 0.12, M(0.0052, 0.17, -PW / 2), { color: kit.rgb(0xd9c23a), bevel: 0 });
+    bt.box(MP, 0.002, 0.07, 0.12, M(0.0052, 0.17, -PW / 2), {
+      color: kit.rgb(0xd9c23a),
+      bevel: 0,
+    });
     art(
       bt,
       'breaker',
@@ -2100,8 +2755,14 @@ export function build(ctx) {
       0.1,
     );
     cy(I, STL, 0.016, 0.02, 0.05, ex, ey + 0.25, ez, 0xa9a9a4, { seg: 8 });
-    bx(I, PL, 0.02, 0.016, 0.1, ex, ey + 0.285, ez + 0.03, 0x1a1a1c, { rx: 0.2, bevel: 0.004 });
-    cy(I, PLG, 0.016, 0.016, 0.01, ex + 0.02, ey + 0.26, ez, 0xe8e4d8, { rz: PI / 2, seg: 10 });
+    bx(I, PL, 0.02, 0.016, 0.1, ex, ey + 0.285, ez + 0.03, 0x1a1a1c, {
+      rx: 0.2,
+      bevel: 0.004,
+    });
+    cy(I, PLG, 0.016, 0.016, 0.01, ex + 0.02, ey + 0.26, ez, 0xe8e4d8, {
+      rz: PI / 2,
+      seg: 10,
+    });
     I.tube(
       RUB,
       [
@@ -2112,8 +2773,12 @@ export function build(ctx) {
       0.008,
       { color: 0x15171a, seg: 6 },
     );
-    bx(I, STL, 0.004, 0.04, 0.12, HX0 + 0.004, ey + 0.05, ez, 0xa9a9a4, { bevel: 0.001 });
-    bx(I, PAPER, 0.001, 0.12, 0.085, ex + 0.056, ey + 0.02, ez, 0xe8e4d8, { bevel: 0 });
+    bx(I, STL, 0.004, 0.04, 0.12, HX0 + 0.004, ey + 0.05, ez, 0xa9a9a4, {
+      bevel: 0.001,
+    });
+    bx(I, PAPER, 0.001, 0.12, 0.085, ex + 0.056, ey + 0.02, ez, 0xe8e4d8, {
+      bevel: 0,
+    });
   }
   // coat hooks: rain jacket, hat, dive mask
   {
@@ -2121,7 +2786,10 @@ export function build(ctx) {
       z0 = -0.72,
       z1 = -0.12,
       zc = (z0 + z1) / 2;
-    bx(I, WD, 0.02, 0.09, z1 - z0, HX0 + 0.01, HY, zc, V(0x9a7d58), { grain: 2, bevel: 0.005 });
+    bx(I, WD, 0.02, 0.09, z1 - z0, HX0 + 0.01, HY, zc, V(0x9a7d58), {
+      grain: 2,
+      bevel: 0.005,
+    });
     const hz = [z0 + 0.08, z0 + 0.23, z0 + 0.38, z0 + 0.53];
     for (const z of hz) {
       I.tube(
@@ -2135,7 +2803,10 @@ export function build(ctx) {
         0.005,
         { color: 0x4a4a48, seg: 6 },
       );
-      cy(I, STL, 0.012, 0.012, 0.004, HX0 + 0.022, HY + 0.01, z, 0x4a4a48, { rz: PI / 2, seg: 8 });
+      cy(I, STL, 0.012, 0.012, 0.004, HX0 + 0.022, HY + 0.01, z, 0x4a4a48, {
+        rz: PI / 2,
+        seg: 8,
+      });
     }
     // yellow slicker on the second hook
     const sh = new THREE.Shape(),
@@ -2169,7 +2840,9 @@ export function build(ctx) {
         i,
         x * (0.55 + 0.25 * (1 - y / 0.9)),
         y,
-        p.getZ(i) + 0.03 * Math.sin(x * 14) * (1 - y / 0.95) + 0.012 * Math.sin(y * 17),
+        p.getZ(i) +
+          0.03 * Math.sin(x * 14) * (1 - y / 0.95) +
+          0.012 * Math.sin(y * 17),
       );
     }
     g.computeVertexNormals();
@@ -2178,17 +2851,28 @@ export function build(ctx) {
     add(
       I,
       PLG,
-      blobG((d) => [d[0] * 0.1, d[1] * 0.11 - 0.02 * d[2], d[2] * 0.055], 12, 8),
+      blobG(
+        (d) => [d[0] * 0.1, d[1] * 0.11 - 0.02 * d[2], d[2] * 0.055],
+        12,
+        8,
+      ),
       mm(jm, M(0, 0.9, 0.04)),
       0xcfa818,
       0.4,
       0.3,
     );
     for (let i = 0; i < 4; i++)
-      I.cyl(PL, 0.008, 0.008, 0.006, mm(jm, M(0.012, 0.2 + i * 0.16, 0.075, PI / 2, 0, 0)), {
-        color: kit.rgb(0x2a2a2c),
-        seg: 8,
-      });
+      I.cyl(
+        PL,
+        0.008,
+        0.008,
+        0.006,
+        mm(jm, M(0.012, 0.2 + i * 0.16, 0.075, PI / 2, 0, 0)),
+        {
+          color: kit.rgb(0x2a2a2c),
+          seg: 8,
+        },
+      );
     // straw hat, dive mask on its strap, a set of keys on a float
     lathe(
       I,
@@ -2232,9 +2916,14 @@ export function build(ctx) {
         color: kit.rgb(0x15171a),
       });
       for (const s of [-1, 1])
-        I.geo(PLG, rboxG(0.066, 0.06, 0.006, 0.02), mm(m4, M(s * 0.04, -0.018, 0.037)), {
-          color: kit.rgb(0x3a6a7a),
-        });
+        I.geo(
+          PLG,
+          rboxG(0.066, 0.06, 0.006, 0.02),
+          mm(m4, M(s * 0.04, -0.018, 0.037)),
+          {
+            color: kit.rgb(0x3a6a7a),
+          },
+        );
       I.geo(RUB, rboxG(0.04, 0.05, 0.05, 0.016), mm(m4, M(0, -0.055, 0.035)), {
         color: kit.rgb(0x15171a),
       });
@@ -2276,10 +2965,34 @@ export function build(ctx) {
   {
     const TXc = HX0 + 0.2,
       TZc = -0.46;
-    bx(I, RUB, 0.36, 0.008, 0.66, TXc, F + 0.004, TZc, 0x1c1c1e, { bevel: 0.002 });
+    bx(I, RUB, 0.36, 0.008, 0.66, TXc, F + 0.004, TZc, 0x1c1c1e, {
+      bevel: 0.002,
+    });
     for (const s of [-1, 1]) {
-      bx(I, RUB, 0.012, 0.024, 0.66, TXc + s * 0.176, F + 0.012, TZc, 0x1c1c1e, { bevel: 0.004 });
-      bx(I, RUB, 0.36, 0.024, 0.012, TXc, F + 0.012, TZc + s * 0.326, 0x1c1c1e, { bevel: 0.004 });
+      bx(
+        I,
+        RUB,
+        0.012,
+        0.024,
+        0.66,
+        TXc + s * 0.176,
+        F + 0.012,
+        TZc,
+        0x1c1c1e,
+        { bevel: 0.004 },
+      );
+      bx(
+        I,
+        RUB,
+        0.36,
+        0.024,
+        0.012,
+        TXc,
+        F + 0.012,
+        TZc + s * 0.326,
+        0x1c1c1e,
+        { bevel: 0.004 },
+      );
     }
     for (const [z, ry, lean] of [
       [-0.62, 1.45, 0],
@@ -2348,7 +3061,10 @@ export function build(ctx) {
     I.rod(WD, a, b, 0.012, { color: 0xc9a877 });
     const sp = kit.span(a, b),
       m4 = sp.m.clone().multiply(M(0, -sp.len / 2, 0));
-    I.box(PL, 0.3, 0.035, 0.05, mm(m4, M(0, 0.0, 0)), { color: kit.rgb(0x2a6a4a), bevel: 0.008 });
+    I.box(PL, 0.3, 0.035, 0.05, mm(m4, M(0, 0.0, 0)), {
+      color: kit.rgb(0x2a6a4a),
+      bevel: 0.008,
+    });
     for (let i = 0; i < 22; i++)
       I.box(
         PAPER,
@@ -2379,13 +3095,20 @@ export function build(ctx) {
   {
     const cs = [0x3a4a3a, 0x6a6a52, 0x3a4a3a, 0x6a6a52, 0x3a4a3a];
     cs.forEach((c, i) =>
-      I.box(RUG, 0.74, 0.01, 0.09, M(2.95, F + 0.005, -2.88 + i * 0.09, 0, 0.0, 0), {
-        color: V(c, 0.08),
-        bevel: 0.003,
-        grain: 0,
-        rand: r,
-        skip: 'ny',
-      }),
+      I.box(
+        RUG,
+        0.74,
+        0.01,
+        0.09,
+        M(2.95, F + 0.005, -2.88 + i * 0.09, 0, 0.0, 0),
+        {
+          color: V(c, 0.08),
+          bevel: 0.003,
+          grain: 0,
+          rand: r,
+          skip: 'ny',
+        },
+      ),
     );
   }
   I.tube(
@@ -2412,5 +3135,12 @@ export function build(ctx) {
     }),
   ];
   plate(HX1, F + 1.2, -1.85, -1);
-  mkSwitch('switch_hall', 'hall light', [HX1 - 0.1, F + 1.2, -1.85], hallL, GHALL, 2.4);
+  mkSwitch(
+    'switch_hall',
+    'hall light',
+    [HX1 - 0.1, F + 1.2, -1.85],
+    hallL,
+    GHALL,
+    2.4,
+  );
 }

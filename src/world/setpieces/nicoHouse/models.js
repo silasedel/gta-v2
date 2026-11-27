@@ -7,7 +7,8 @@
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-const BASE = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
+const BASE =
+  (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
 const FILES = {
   pier_kit: 'assets/models/docks/pier_kit.glb',
   mossy_pier: 'assets/models/docks/mossy_pier.glb',
@@ -21,6 +22,7 @@ const FILES = {
   utility_pole: 'assets/models/keys/utility_pole.glb',
   coolers: 'assets/models/keys/coolers.glb',
   patio_chair: 'assets/models/keys/patio_chair.glb',
+  crate_mossy: 'assets/models/mission/crate_mossy.glb', // Models/Crates/Crate 4 (mission props build)
   wicker_chair: 'assets/models/keys/wicker_chair.glb',
   fishing_gear: 'assets/models/keys/fishing_gear.glb',
   window_ac: 'assets/models/keys/window_ac.glb',
@@ -31,6 +33,7 @@ const FILES = {
   bath_set: 'assets/models/keys/bath_set.glb',
   step_ladder: 'assets/models/keys/step_ladder.glb',
   skiff_cc: 'assets/models/keys/skiff_cc.glb', // r4-house
+  boat_trailer: 'assets/models/keys/boat_trailer.glb', // front-door view: Models/Boats/Boat Trailer 1
   rowboat: 'assets/models/keys/rowboat.glb',
   skiff: 'assets/models/keys/skiff.glb',
   lifebuoy: 'assets/models/keys/lifebuoy.glb',
@@ -57,12 +60,15 @@ export function loadKeysModels(THREE, which = Object.keys(FILES)) {
           if (!o.isMesh) return;
           // a glTF primitive per material arrives as a child mesh of the node: group by the node name
           const node =
-              o.parent && !o.parent.isScene && o.name.startsWith(o.parent.name) ? o.parent : o,
+              o.parent && !o.parent.isScene && o.name.startsWith(o.parent.name)
+                ? o.parent
+                : o,
             name = norm(node.name || o.name);
           const geo = o.geometry.clone();
           geo.applyMatrix4(o.matrixWorld);
           for (const a of Object.keys(geo.attributes))
-            if (!['position', 'normal', 'uv'].includes(a)) geo.deleteAttribute(a);
+            if (!['position', 'normal', 'uv'].includes(a))
+              geo.deleteAttribute(a);
           if (!geo.attributes.normal) geo.computeVertexNormals();
           if (!geo.attributes.uv)
             geo.setAttribute(
@@ -137,7 +143,8 @@ export function loadKeysModels(THREE, which = Object.keys(FILES)) {
       m.color.setRGB(1.55, 1.48, 1.38);
       m.roughness = 1;
     } // the kit's albedo is very dark (wet look): dry, sun-bleached lumber
-    if (k === 'mossy_pier' || k === 'clean_pier') m.color.setRGB(1.12, 1.1, 1.05);
+    if (k === 'mossy_pier' || k === 'clean_pier')
+      m.color.setRGB(1.12, 1.1, 1.05);
     if (k === 'rocks') {
       m.color.setRGB(1.75, 1.72, 1.64);
       m.roughness = 1; // mossy brown boulders -> pale Keys limestone / coral rock:
@@ -200,7 +207,9 @@ export function loadKeysModels(THREE, which = Object.keys(FILES)) {
   const lib = {
     ready,
     names: (k) =>
-      [...S.pieces.keys()].filter((n) => n.startsWith(k + '/')).map((n) => n.slice(k.length + 1)),
+      [...S.pieces.keys()]
+        .filter((n) => n.startsWith(k + '/'))
+        .map((n) => n.slice(k.length + 1)),
     piece: (k, name) => S.pieces.get(k + '/' + name) || null,
     // pile / leg feet of a dock piece: vertices within 0.35 m of its lowest point, clustered (x, z, radius, bottom y)
     legs(k, name, opts) {
@@ -212,11 +221,14 @@ export function loadKeysModels(THREE, which = Object.keys(FILES)) {
       for (const q of p.parts) {
         const a = q.geometry.attributes.position;
         for (let i = 0; i < a.count; i++)
-          if (a.getY(i) < lo + (opts?.band ?? 0.35)) pts.push([a.getX(i), a.getZ(i), a.getY(i)]);
+          if (a.getY(i) < lo + (opts?.band ?? 0.35))
+            pts.push([a.getX(i), a.getZ(i), a.getY(i)]);
       }
       const cl = [];
       for (const [x, z, y] of pts) {
-        let c = cl.find((c) => Math.hypot(c.sx / c.n - x, c.sz / c.n - z) < 0.35);
+        let c = cl.find(
+          (c) => Math.hypot(c.sx / c.n - x, c.sz / c.n - z) < 0.35,
+        );
         if (!c) cl.push((c = { sx: 0, sz: 0, n: 0, r: 0, y: 1e9, pts: [] }));
         c.sx += x;
         c.sz += z;
@@ -255,7 +267,11 @@ export function loadKeysModels(THREE, which = Object.keys(FILES)) {
             c = new THREE.Color();
           for (const [p, l] of lists)
             for (const part of p.parts) {
-              const im = new THREE.InstancedMesh(part.geometry, part.material, l.length);
+              const im = new THREE.InstancedMesh(
+                part.geometry,
+                part.material,
+                l.length,
+              );
               im.name = tag + ':' + (part.material.name || 'mat');
               l.forEach((it, i) => {
                 im.setMatrixAt(i, it.m4);

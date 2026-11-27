@@ -19,7 +19,10 @@
     lib = {};
   for (let i = 0; i < 48; i++)
     for (let j = 0; j < 14; j++) {
-      rc.setFromCamera(new T.Vector2(-1 + (i + 0.5) / 24, 1 - ((j + 0.5) / 14) * 0.9), cam);
+      rc.setFromCamera(
+        new T.Vector2(-1 + (i + 0.5) / 24, 1 - ((j + 0.5) / 14) * 0.9),
+        cam,
+      );
       const h = rc
         .intersectObjects(game.scene.children, true)
         .find(
@@ -37,7 +40,8 @@
       }
       const k = path.join(' < ');
       hits[k] = (hits[k] || 0) + 1;
-      if (/^lib-/.test(h.object.name)) lib[h.object.name] = (lib[h.object.name] || 0) + 1;
+      if (/^lib-/.test(h.object.name))
+        lib[h.object.name] = (lib[h.object.name] || 0) + 1;
     }
   return {
     cam: [E.x, E.y, E.z],

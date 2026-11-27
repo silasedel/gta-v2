@@ -13,7 +13,13 @@
     p = (s.pitch * Math.PI) / 180,
     look = eye
       .clone()
-      .add(new T.Vector3(Math.sin(h) * Math.cos(p), Math.sin(p), -Math.cos(h) * Math.cos(p)));
+      .add(
+        new T.Vector3(
+          Math.sin(h) * Math.cos(p),
+          Math.sin(p),
+          -Math.cos(h) * Math.cos(p),
+        ),
+      );
   const cam = new T.PerspectiveCamera(s.fov, W / H, 0.1, 2000);
   cam.position.copy(eye);
   cam.lookAt(look);
@@ -42,22 +48,22 @@
     rc.setFromCamera(new T.Vector2((px / W) * 2 - 1, -((py / H) * 2 - 1)), cam);
     const hits = [];
     for (const m of meshes) {
-      const f = m.isInstancedMesh ? T.InstancedMesh.prototype.raycast : T.Mesh.prototype.raycast;
+      const f = m.isInstancedMesh
+        ? T.InstancedMesh.prototype.raycast
+        : T.Mesh.prototype.raycast;
       try {
         f.call(m, rc, hits);
       } catch (e) {}
     }
     hits.sort((a, b) => a.distance - b.distance);
-    out[px + ',' + py] = hits
-      .slice(0, 4)
-      .map((x) => ({
-        n: x.object.name,
-        mat: x.object.material?.name,
-        par: x.object.parent?.name,
-        d: +x.distance.toFixed(1),
-        y: +x.point.y.toFixed(2),
-        inst: x.instanceId,
-      }));
+    out[px + ',' + py] = hits.slice(0, 4).map((x) => ({
+      n: x.object.name,
+      mat: x.object.material?.name,
+      par: x.object.parent?.name,
+      d: +x.distance.toFixed(1),
+      y: +x.point.y.toFixed(2),
+      inst: x.instanceId,
+    }));
   }
   return JSON.stringify(out, null, 1);
 })();

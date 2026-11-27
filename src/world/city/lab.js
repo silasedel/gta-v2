@@ -6,7 +6,10 @@ import * as THREE from 'three';
 export async function createLab(o = {}) {
   const q = new URLSearchParams(location.search);
   const v = (k, d) => (q.get(k) || d).split(',').map(Number);
-  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  const renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    preserveDrawingBuffer: true,
+  });
   renderer.setPixelRatio(1);
   renderer.setSize(innerWidth, innerHeight);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -50,7 +53,10 @@ export async function createLab(o = {}) {
       const m = await import('../environment.js');
       env = await m.createEnvironment(game);
     } catch (e) {
-      console.warn('[lab] game sky unavailable, using fallback', e?.message || e);
+      console.warn(
+        '[lab] game sky unavailable, using fallback',
+        e?.message || e,
+      );
     }
   }
   if (!env) {
@@ -66,7 +72,8 @@ export async function createLab(o = {}) {
     sun.shadow.bias = -0.0005;
     sun.shadow.normalBias = 0.05;
     scene.add(sun, new THREE.HemisphereLight(0xbfd8ff, 0x8a7a60, 0.9));
-    const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+    const { RoomEnvironment } =
+      await import('three/addons/environments/RoomEnvironment.js');
     scene.environment = new THREE.PMREMGenerator(renderer).fromScene(
       new RoomEnvironment(),
       0.04,

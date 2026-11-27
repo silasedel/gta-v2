@@ -11,7 +11,12 @@ const RETRY_S = 6; // a failed spot (colliders / house solids not streamed yet) 
 const MAX_TRIES = 4;
 
 export function createUtilitySpots(game) {
-  const state = UTILITY_SPOTS.map(() => ({ done: false, busy: false, tries: 0, next: 0 }));
+  const state = UTILITY_SPOTS.map(() => ({
+    done: false,
+    busy: false,
+    tries: 0,
+    next: 0,
+  }));
   const placed = [];
 
   // world anchor { x, z, heading } of a spot, or null while Nico's house is not built yet
@@ -20,7 +25,11 @@ export function createUtilitySpots(game) {
     const NH = game.nicoHouse;
     if (!s.house || !NH?.toWorld) return null;
     const p = NH.toWorld(new THREE.Vector3(s.house[0], 0, s.house[1]));
-    return { x: p.x, z: p.z, heading: (s.heading || 0) + (NH.spot?.heading || 0) };
+    return {
+      x: p.x,
+      z: p.z,
+      heading: (s.heading || 0) + (NH.spot?.heading || 0),
+    };
   }
 
   // nearest free spot around the anchor: the anchor itself first, then rings at r/2 and r (8 directions each)
@@ -30,11 +39,22 @@ export function createUtilitySpots(game) {
     const tries = [[0, 0]];
     for (const d of [r / 2, r])
       for (let k = 0; k < 8; k++)
-        tries.push([Math.sin((k * Math.PI) / 4) * d, Math.cos((k * Math.PI) / 4) * d]);
+        tries.push([
+          Math.sin((k * Math.PI) / 4) * d,
+          Math.cos((k * Math.PI) / 4) * d,
+        ]);
     for (const [dx, dz] of tries) {
-      const q = PL.clearSpot(a.x + dx, a.z + dz, a.heading, L, W, Math.max(2, r / 2), {
-        cars: true,
-      });
+      const q = PL.clearSpot(
+        a.x + dx,
+        a.z + dz,
+        a.heading,
+        L,
+        W,
+        Math.max(2, r / 2),
+        {
+          cars: true,
+        },
+      );
       if (!q) continue;
       if (Math.hypot(q[0] - a.x, q[1] - a.z) > r * 1.5) continue;
       if (PL.footprintOnRoad?.(q[0], q[1], a.heading, W + 1, L + 1)) continue;
@@ -49,7 +69,11 @@ export function createUtilitySpots(game) {
     const T = V?.types?.[s.key];
     if (!a || !T || !V.spawnParked) return false;
     // the lots' solids (stairs, decks, bins) register with the houses module: wait for it near Nico's
-    for (let i = 0; s.house && i < 40 && game.lots?.enabled !== false && !game.houses; i++)
+    for (
+      let i = 0;
+      s.house && i < 40 && game.lots?.enabled !== false && !game.houses;
+      i++
+    )
       await new Promise((r) => setTimeout(r, 500));
     const q = freeSpot(a, T.L, T.W, s.r ?? 6);
     if (!q) return false;

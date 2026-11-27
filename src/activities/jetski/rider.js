@@ -48,7 +48,11 @@ export function twoBone(a, b, c, target, pole) {
   pv.addScaledVector(dir, -pv.dot(dir));
   if (pv.lengthSq() < 1e-8) return;
   pv.normalize();
-  const cosA = THREE.MathUtils.clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1),
+  const cosA = THREE.MathUtils.clamp(
+      (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d),
+      -1,
+      1,
+    ),
     sinA = Math.sqrt(1 - cosA * cosA);
   const knee = _e
     .copy(pa)
@@ -73,9 +77,13 @@ export function straddle(ch, shell, floorY, lean = 0) {
       F = B(side + 'Foot');
     if (!U || !Lg || !F) continue;
     // heel in the footwell: 36 cm out from the centerline, a little behind the handlebar, on the floor (+ ankle height)
-    const tgt = shell.localToWorld(_c.set(sg * (0.355 + lean * sg * 0.03), floorY + 0.09, -0.12));
+    const tgt = shell.localToWorld(
+      _c.set(sg * (0.355 + lean * sg * 0.03), floorY + 0.09, -0.12),
+    );
     const hip = wp(U, new THREE.Vector3());
-    const pole = shell.localToWorld(new THREE.Vector3(sg * 0.9, floorY + 0.9, 0.9));
+    const pole = shell.localToWorld(
+      new THREE.Vector3(sg * 0.9, floorY + 0.9, 0.9),
+    );
     void hip;
     twoBone(U, Lg, F, tgt.clone(), pole);
     // foot flat on the floor, toes forward
@@ -83,7 +91,9 @@ export function straddle(ch, shell, floorY, lean = 0) {
     if (T) {
       const toe = wp(T, new THREE.Vector3()),
         heel = wp(F, new THREE.Vector3());
-      const want = shell.localToWorld(new THREE.Vector3(sg * 0.36, floorY + 0.03, 0.06)).sub(heel);
+      const want = shell
+        .localToWorld(new THREE.Vector3(sg * 0.36, floorY + 0.03, 0.06))
+        .sub(heel);
       swing(F, toe.sub(heel), want);
     }
   }

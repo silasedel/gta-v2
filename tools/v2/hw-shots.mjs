@@ -32,7 +32,9 @@ const SPOTS = {
   join_air: { eye: [-2230, 26, -760], look: [-2330, 6, -830] }, // MacArthur / I-395 ramp split from above: barrier joins, lines
 };
 const HIDE = `(() => { game.timeExternal = true; game.timeOfDay = ${o.tod || 11}; if (!window.__hw) { window.__hw = document.createElement('style'); window.__hw.textContent = 'body > *:not(canvas) { visibility: hidden !important; } #title, #ps-hud, #ps-hud * { display: none !important; }'; document.head.appendChild(window.__hw); } return true; })()`;
-const CAM = (s) => `(() => { const s = ${JSON.stringify(s)}, C = game.city; let eye, look;
+const CAM = (
+  s,
+) => `(() => { const s = ${JSON.stringify(s)}, C = game.city; let eye, look;
   if (s.deck) { const [x, z] = s.deck, L = Math.hypot(s.dir[0], s.dir[1]), dx = s.dir[0] / L, dz = s.dir[1] / L; const y = C.groundHeightAt(x, z, 60);
     eye = [x, (Number.isFinite(y) ? y : 0) + s.h, z]; const y2 = C.groundHeightAt(x + dx * 80, z + dz * 80, 60); look = [x + dx * 80, (Number.isFinite(y2) ? y2 : 0) + s.h * 0.8, z + dz * 80]; }
   else { eye = s.eye; look = s.look; }
@@ -44,7 +46,10 @@ await withBrowser(
   { width: +(o.w || 1280), height: +(o.h || 720), maxSeconds: +(o.max || 900) },
   async (b) => {
     await b.goto((o.url || 'http://127.0.0.1:5200/') + '?mute' + (o.q || ''));
-    await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      480,
+    );
     await b.eval(HIDE);
     for (const id of Object.keys(SPOTS).filter(
       (k) => !o.only || String(o.only).split(',').includes(k),
@@ -55,7 +60,10 @@ await withBrowser(
       for (let attempt = 0; attempt < 3 && !info; attempt++) {
         // the dev server hot-reloads while other agents edit: re-wait and retry
         try {
-          await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+          await b.waitFor(
+            GAME_READY + " && typeof game.teleport === 'function'",
+            480,
+          );
           await b.eval(HIDE);
           const t0 = await b.eval('performance.timeOrigin');
           await b.eval(`game.teleport(${p[0]}, null, ${p[1]}, 0) || true`);
@@ -67,7 +75,9 @@ await withBrowser(
           await b.sleep(+(o.settle || 3000));
           if (
             (await b.eval('performance.timeOrigin')) !== t0 ||
-            !(await b.eval("typeof game !== 'undefined' && !!game.cameraOverride"))
+            !(await b.eval(
+              "typeof game !== 'undefined' && !!game.cameraOverride",
+            ))
           )
             throw new Error('page reloaded');
           info = r;
@@ -87,7 +97,8 @@ await withBrowser(
     }
     if (o.eval) console.log('EVAL', await b.eval(o.eval));
     await b.eval('game.cameraOverride = null; true');
-    if (b.errors.length) rep.consoleErrors = [...new Set(b.errors)].slice(0, 20);
+    if (b.errors.length)
+      rep.consoleErrors = [...new Set(b.errors)].slice(0, 20);
   },
 );
 fs.writeFileSync(

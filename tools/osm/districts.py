@@ -277,7 +277,7 @@ def stage_districts(land, land_real, edges, ww_lines, synth=None):
         if rest.any() and places:
             bestD = np.full(lab.shape, 1e18, np.float32)
             for p in places:
-                if p.get('kind') in ('lake', 'beach'):
+                if p.get('kind') in ('lake', 'beach', 'airport'):
                     continue
                 d2 = ((XX - p['x']) ** 2 + (ZZ - p['z']) ** 2) / max(1.0, float(p.get('r', 500))) ** 2
                 m = rest & (d2 < bestD)
@@ -291,6 +291,18 @@ def stage_districts(land, land_real, edges, ww_lines, synth=None):
             for p in seaP:
                 d2 = ((XX - p['x']) ** 2 + (ZZ - p['z']) ** 2) / max(1.0, float(p.get('r', 1500))) ** 2
                 m = wOut & (d2 < bestD) & (d2 <= 2.25)
+                lab[m] = did(p['name'])
+                bestD[m] = d2[m]
+        # inland water nobody named (the glades marsh is water here) takes the nearest land place, never an
+        # airport: label_fill below spread 'Miami International Airport' ~1.5 km over the Everglades (Nov 20)
+        wIn = ~landM & out & (lab == UNK)
+        if wIn.any() and places:
+            bestD = np.full(lab.shape, 1e18, np.float32)
+            for p in places:
+                if p.get('kind') in ('lake', 'beach', 'airport'):
+                    continue
+                d2 = ((XX - p['x']) ** 2 + (ZZ - p['z']) ** 2) / max(1.0, float(p.get('r', 500))) ** 2
+                m = wIn & (d2 < bestD) & (d2 <= 1.0)
                 lab[m] = did(p['name'])
                 bestD[m] = d2[m]
     # open water nobody named (outside the real rectangle) is ocean; land leftovers take the nearest label

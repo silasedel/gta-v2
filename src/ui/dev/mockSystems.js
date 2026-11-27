@@ -23,9 +23,15 @@ export function installMockSystems(game, opts = {}) {
       return (this.day + 4) % 7;
     },
     get weekdayName() {
-      return ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][
-        this.weekday
-      ];
+      return [
+        'Sunday',
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+      ][this.weekday];
     },
     get isWeekend() {
       return this.weekday === 0 || this.weekday === 6;
@@ -62,10 +68,18 @@ export function installMockSystems(game, opts = {}) {
         m = Math.floor((t - h) * 60);
       return o?.h24
         ? String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0')
-        : (h % 12 || 12) + ':' + String(m).padStart(2, '0') + (h >= 12 ? ' PM' : ' AM');
+        : (h % 12 || 12) +
+            ':' +
+            String(m).padStart(2, '0') +
+            (h >= 12 ? ' PM' : ' AM');
     },
     dayMinutes: 144,
-    moon: { phase: 0.42, illumination: 0.86, name: 'Waxing Gibbous', ageDays: 11 },
+    moon: {
+      phase: 0.42,
+      illumination: 0.86,
+      name: 'Waxing Gibbous',
+      ageDays: 11,
+    },
     tide: {
       height: 0.4,
       meters: 0.22,
@@ -94,7 +108,8 @@ export function installMockSystems(game, opts = {}) {
       clock: T.clockText(),
       account,
       amount,
-      balance: account === 'cash' ? cash : account === 'checking' ? checking : savings,
+      balance:
+        account === 'cash' ? cash : account === 'checking' ? checking : savings,
       category,
       memo,
       party,
@@ -165,7 +180,12 @@ export function installMockSystems(game, opts = {}) {
     get savings() {
       return savings;
     },
-    card: { last4: '4417', frozen: false, dailyLimit: 5000, spentToday: 212.95 },
+    card: {
+      last4: '4417',
+      frozen: false,
+      dailyLimit: 5000,
+      spentToday: 212.95,
+    },
     ledger,
     deposit(a) {
       if (a > cash) return { ok: false, reason: 'insufficient' };
@@ -344,7 +364,8 @@ export function installMockSystems(game, opts = {}) {
     },
     {
       id: 'n4',
-      headline: 'Boat parade this Saturday closes the Venetian Causeway drawbridge',
+      headline:
+        'Boat parade this Saturday closes the Venetian Causeway drawbridge',
       kind: 'event',
       priority: 0,
       at: T.now - 300,
@@ -381,7 +402,12 @@ export function installMockSystems(game, opts = {}) {
       return () => subs.delete(fn);
     },
     post(s) {
-      const st = { id: 'n' + (stories.length + 1), at: T.now, priority: 1, ...s };
+      const st = {
+        id: 'n' + (stories.length + 1),
+        at: T.now,
+        priority: 1,
+        ...s,
+      };
       stories.unshift(st);
       for (const f of subs) f(st);
       emit('news', { story: st });
@@ -477,10 +503,19 @@ export function installMockSystems(game, opts = {}) {
     newGame: async ({ slot } = {}) => ({ ok: true, slot: slot || 'slot1' }),
     save: async (o) => {
       emit('saved', { slot: 'slot1', kind: o?.kind || 'manual', meta });
-      return { ok: true, slot: 'slot1', kind: o?.kind || 'manual', bytes: 18200, meta };
+      return {
+        ok: true,
+        slot: 'slot1',
+        kind: o?.kind || 'manual',
+        bytes: 18200,
+        meta,
+      };
     },
     delete: async () => true,
-    exportFile: async () => ({ filename: 'port-solana-slot1.pssave', text: '{}' }),
+    exportFile: async () => ({
+      filename: 'port-solana-slot1.pssave',
+      text: '{}',
+    }),
     importText: async () => ({ ok: true, slot: 'slot3', meta }),
   };
   // ---------------- garage and property ----------------
@@ -496,7 +531,12 @@ export function installMockSystems(game, opts = {}) {
         condition: { health: 0.71, fuel: 0.4, dirt: 0.8 },
         location: { kind: 'world', pos: [320, 0, 6480] },
         keys: true,
-        stats: { class: 'Muscle pickup', topSpeedKmh: 178, accel: 0.62, handling: 0.48 },
+        stats: {
+          class: 'Muscle pickup',
+          topSpeedKmh: 178,
+          accel: 0.62,
+          handling: 0.48,
+        },
       },
       {
         id: 'v2',
@@ -508,7 +548,12 @@ export function installMockSystems(game, opts = {}) {
         condition: { health: 0.9, fuel: 0.75 },
         location: { kind: 'garage', propertyId: 'home' },
         keys: true,
-        stats: { class: 'Dirt bike', topSpeedKmh: 132, accel: 0.7, handling: 0.74 },
+        stats: {
+          class: 'Dirt bike',
+          topSpeedKmh: 132,
+          accel: 0.7,
+          handling: 0.74,
+        },
       },
       {
         id: 'v3',
@@ -520,7 +565,12 @@ export function installMockSystems(game, opts = {}) {
         condition: { health: 0.95, fuel: 0.6 },
         location: { kind: 'slip', propertyId: 'home' },
         keys: true,
-        stats: { class: 'Flats skiff', topSpeedKmh: 64, accel: 0.55, handling: 0.8 },
+        stats: {
+          class: 'Flats skiff',
+          topSpeedKmh: 64,
+          accel: 0.55,
+          handling: 0.8,
+        },
       },
       {
         id: 'v4',
@@ -546,7 +596,14 @@ export function installMockSystems(game, opts = {}) {
       name: "Nico's stilt house",
       district: 'Key Paloma',
       pos: [300, 3, 6500],
-      features: { bed: true, wardrobe: true, stash: true, mail: true, shower: true, kitchen: true },
+      features: {
+        bed: true,
+        wardrobe: true,
+        stash: true,
+        mail: true,
+        shower: true,
+        kitchen: true,
+      },
       garageSlots: 2,
       boatSlips: 1,
     },
@@ -657,9 +714,24 @@ export function installMockSystems(game, opts = {}) {
     ),
   ];
   const chapters = [
-    { id: 1, title: 'Salt and Rust', subtitle: 'Key Paloma', missions: ['m01', 'm02', 'm03'] },
-    { id: 2, title: 'The Mainland', subtitle: 'Miami', missions: ['m04', 'm05', 'm06'] },
-    { id: 3, title: 'High Water', subtitle: 'Brickell and the bay', missions: ['m07', 'm08'] },
+    {
+      id: 1,
+      title: 'Salt and Rust',
+      subtitle: 'Key Paloma',
+      missions: ['m01', 'm02', 'm03'],
+    },
+    {
+      id: 2,
+      title: 'The Mainland',
+      subtitle: 'Miami',
+      missions: ['m04', 'm05', 'm06'],
+    },
+    {
+      id: 3,
+      title: 'High Water',
+      subtitle: 'Brickell and the bay',
+      missions: ['m07', 'm08'],
+    },
   ];
   game.story = {
     chapters,
@@ -688,7 +760,18 @@ export function installMockSystems(game, opts = {}) {
     },
     progress: { done: 3, total: 21 },
   };
-  const J = (id, name, kind, employer, description, pay, x, z, place, state = 'available') => ({
+  const J = (
+    id,
+    name,
+    kind,
+    employer,
+    description,
+    pay,
+    x,
+    z,
+    place,
+    state = 'available',
+  ) => ({
     id,
     name,
     kind,
@@ -782,10 +865,25 @@ export function installMockSystems(game, opts = {}) {
   // ---------------- contacts / messages / social (story-jobs and npc-ai feed the phone through game.phone.* hooks) ----------------
   game.contactsSeed = [
     { id: 'lucia', name: 'Abuela Lucía', role: 'Family', place: 'Key Paloma' },
-    { id: 'rafa', name: 'Tío Rafa', role: 'Charter captain', place: 'Key Paloma dock' },
-    { id: 'mirta', name: 'Mirta', role: 'Walk-up window, Calle Ocho', place: 'Little Havana' },
+    {
+      id: 'rafa',
+      name: 'Tío Rafa',
+      role: 'Charter captain',
+      place: 'Key Paloma dock',
+    },
+    {
+      id: 'mirta',
+      name: 'Mirta',
+      role: 'Walk-up window, Calle Ocho',
+      place: 'Little Havana',
+    },
     { id: 'dre', name: 'Dre Castillo', role: 'Knows a guy', place: 'Overtown' },
-    { id: 'inez', name: 'Captain Inez', role: 'Yacht captain', place: 'Miami Beach Marina' },
+    {
+      id: 'inez',
+      name: 'Captain Inez',
+      role: 'Yacht captain',
+      place: 'Miami Beach Marina',
+    },
     {
       id: 'jeff',
       name: 'Jeff',
@@ -806,14 +904,19 @@ export function installMockSystems(game, opts = {}) {
       emit('wardrobe:open', o);
     },
     wear(id) {
-      this.currentOutfit = this.outfits.find((o) => o.id === id) || this.currentOutfit;
+      this.currentOutfit =
+        this.outfits.find((o) => o.id === id) || this.currentOutfit;
       emit('outfitChanged', { id });
     },
   };
   // ---------------- multiplayer (shape src/ui expects from game.net) ----------------
   const chat = [
     { from: 'marisol_k', text: 'anyone near the port?', t: Date.now() - 60000 },
-    { from: 'bigtuna', text: 'boat race at 8, buy-in 500', t: Date.now() - 20000 },
+    {
+      from: 'bigtuna',
+      text: 'boat race at 8, buy-in 500',
+      t: Date.now() - 20000,
+    },
   ];
   game.net = {
     status: opts.online ? 'online' : 'offline',
@@ -833,7 +936,14 @@ export function installMockSystems(game, opts = {}) {
     players: opts.online
       ? [
           { id: 'me', name: 'Nico', x: 0, z: 0, ping: 0, host: true },
-          { id: 'p2', name: 'marisol_k', x: 400, z: -300, ping: 48, talking: true },
+          {
+            id: 'p2',
+            name: 'marisol_k',
+            x: 400,
+            z: -300,
+            ping: 48,
+            talking: true,
+          },
           { id: 'p3', name: 'bigtuna', x: -900, z: 700, ping: 91 },
         ]
       : [],

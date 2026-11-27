@@ -778,8 +778,26 @@ const ZONE_TYPES = {
   industrial: ['auto', 'pawn', 'guns', 'bodega', 'restaurant'],
   port: ['bodega', 'restaurant', 'auto', 'bar'],
   // old-city lot zones
-  deco: ['convenience', 'restaurant', 'beauty', 'bodega', 'cafe', 'bar', 'liquor', 'clothing'],
-  mid: ['electronics', 'sport', 'guns', 'pharmacy', 'pawn', 'barber', 'auto', 'jewelry'],
+  deco: [
+    'convenience',
+    'restaurant',
+    'beauty',
+    'bodega',
+    'cafe',
+    'bar',
+    'liquor',
+    'clothing',
+  ],
+  mid: [
+    'electronics',
+    'sport',
+    'guns',
+    'pharmacy',
+    'pawn',
+    'barber',
+    'auto',
+    'jewelry',
+  ],
 };
 // old city lot index -> fixed type (keeps the known stores stable)
 export const OLD_LOT_TYPES = [
@@ -843,7 +861,12 @@ export function chooseType(sf, index, zone, seed) {
 }
 export function chooseName(type, sf, index, seed, oldCity) {
   if (sf.name) return sf.name;
-  if (oldCity && OLD_NAMES[type] && index < OLD_LOT_TYPES.length && OLD_LOT_TYPES[index] === type)
+  if (
+    oldCity &&
+    OLD_NAMES[type] &&
+    index < OLD_LOT_TYPES.length &&
+    OLD_LOT_TYPES[index] === type
+  )
     return OLD_NAMES[type];
   const r = srng(seed * 3 + 11);
   const t = TYPES[type];
@@ -858,7 +881,8 @@ export function isOpenAt(h, hrs) {
 }
 export function busyFactor(hour, profile) {
   const h = ((hour % 24) + 24) % 24;
-  const meal = (h >= 7 && h < 9.5) || (h >= 12 && h < 14) || (h >= 18.5 && h < 21);
+  const meal =
+    (h >= 7 && h < 9.5) || (h >= 12 && h < 14) || (h >= 18.5 && h < 21);
   switch (profile) {
     case 'meal':
       return meal ? 1 : h >= 22 || h < 7 ? 0.2 : 0.45;
@@ -875,6 +899,10 @@ export function busyFactor(hour, profile) {
     case 'evening':
       return h >= 17 && h < 22 ? 1 : 0.4;
     default:
-      return (h >= 11 && h < 14) || (h >= 17 && h < 20) ? 1 : h >= 8 && h < 22 ? 0.55 : 0.2;
+      return (h >= 11 && h < 14) || (h >= 17 && h < 20)
+        ? 1
+        : h >= 8 && h < 22
+          ? 0.55
+          : 0.2;
   }
 }

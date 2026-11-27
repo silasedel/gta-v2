@@ -14,7 +14,8 @@ globalThis.fetch = async (u) => {
   return {
     ok: true,
     json: async () => JSON.parse(b.toString('utf8')),
-    arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
+    arrayBuffer: async () =>
+      b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
   };
 };
 globalThis.document ??= {
@@ -32,6 +33,8 @@ globalThis.document ??= {
   }),
 };
 export async function loadData() {
-  const { loadMiamiData } = await import(path.join(projRoot, 'src/world/miami/data.js'));
+  const { loadMiamiData } = await import(
+    path.join(projRoot, 'src/world/miami/data.js')
+  );
   return loadMiamiData(null);
 }

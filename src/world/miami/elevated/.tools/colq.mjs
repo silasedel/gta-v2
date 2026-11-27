@@ -7,7 +7,8 @@ const require = createRequire(SP + 'hl/node_modules/');
 const puppeteer = require('puppeteer-core');
 const [x, y, z, hh = 2] = process.argv.slice(2).map(Number);
 const browser = await puppeteer.launch({
-  executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  executablePath:
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   headless: 'new',
   pipe: true,
   protocolTimeout: 0,
@@ -20,10 +21,13 @@ try {
     waitUntil: 'load',
     timeout: 180000,
   });
-  await page.waitForFunction('window.game && game.city && game.city.collidersReadyAt', {
-    timeout: 300000,
-    polling: 1000,
-  });
+  await page.waitForFunction(
+    'window.game && game.city && game.city.collidersReadyAt',
+    {
+      timeout: 300000,
+      polling: 1000,
+    },
+  );
   const r = await page.evaluate(
     async (x, y, z, hh) => {
       const g = window.game,
@@ -31,23 +35,29 @@ try {
         frame = () => new Promise((res) => requestAnimationFrame(() => res()));
       const a = { x, z };
       g.city.registerAnchor(a, 150);
-      for (let i = 0; i < 900 && !g.city.collidersReadyAt(x, z); i++) await frame();
+      for (let i = 0; i < 900 && !g.city.collidersReadyAt(x, z); i++)
+        await frame();
       for (let i = 0; i < 60; i++) await frame();
       const out = [];
       const shape = new R.Cuboid(hh, 0.6, hh);
       const out2 = [];
-      g.world.intersectionsWithShape({ x, y, z }, { x: 0, y: 0, z: 0, w: 1 }, shape, (c) => {
-        const p = c.parent();
-        const t = c.translation();
-        out.push({
-          type: c.shapeType(),
-          fixed: !p || p.isFixed(),
-          t: [+t.x.toFixed(1), +t.y.toFixed(1), +t.z.toFixed(1)],
-          he: c.halfExtents ? c.halfExtents() : null,
-          r: c.radius ? c.radius() : null,
-        });
-        return true;
-      });
+      g.world.intersectionsWithShape(
+        { x, y, z },
+        { x: 0, y: 0, z: 0, w: 1 },
+        shape,
+        (c) => {
+          const p = c.parent();
+          const t = c.translation();
+          out.push({
+            type: c.shapeType(),
+            fixed: !p || p.isFixed(),
+            t: [+t.x.toFixed(1), +t.y.toFixed(1), +t.z.toFixed(1)],
+            he: c.halfExtents ? c.halfExtents() : null,
+            r: c.radius ? c.radius() : null,
+          });
+          return true;
+        },
+      );
       const hits = [];
       const ray = new R.Ray({ x, y: y + 20, z }, { x: 0, y: -1, z: 0 });
       g.world.intersectionsWithRay(ray, 60, false, (h) => {
@@ -87,7 +97,11 @@ try {
             d = { x: Math.sin(a), y: 0, z: Math.cos(a) };
           const rr = new R.Ray({ x, y, z }, d);
           const h2 = g.world.castRay(rr, 6, true);
-          if (h2 && h2.collider.shapeType() === 6 && (!best || h2.timeOfImpact < best.t))
+          if (
+            h2 &&
+            h2.collider.shapeType() === 6 &&
+            (!best || h2.timeOfImpact < best.t)
+          )
             best = {
               t: h2.timeOfImpact,
               c: h2.collider,
@@ -100,8 +114,16 @@ try {
           const pts = [];
           for (let i = 0; i < v.length; i += 3)
             if (Math.hypot(v[i] - best.px, v[i + 2] - best.pz) < 1.5)
-              pts.push([+v[i].toFixed(2), +v[i + 1].toFixed(2), +v[i + 2].toFixed(2)]);
-          near = { hit: [best.px, best.pz], n: v.length / 3, pts: pts.slice(0, 40) };
+              pts.push([
+                +v[i].toFixed(2),
+                +v[i + 1].toFixed(2),
+                +v[i + 2].toFixed(2),
+              ]);
+          near = {
+            hit: [best.px, best.pz],
+            n: v.length / 3,
+            pts: pts.slice(0, 40),
+          };
         }
       }
       return { out, hits, horiz, near };

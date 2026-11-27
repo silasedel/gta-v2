@@ -32,7 +32,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
       `(async () => { const out = new Set(); for (let i = 0; i < 20; i++) { await new Promise((r) => requestAnimationFrame(r)); const s = [...document.querySelectorAll('.ps-corner .hc-star')]; out.add(s.length + ':' + s.map((e) => getComputedStyle(e).fill + getComputedStyle(e.closest('svg')).opacity + getComputedStyle(document.querySelector('.ps-corner')).opacity).join(',')); } return out.size; })()`,
     ),
   );
-  await b.screenshot(`${OUT}/e_minimap_n.jpg`, { clip: { x: 0, y: 470, width: 340, height: 250 } });
+  await b.screenshot(`${OUT}/e_minimap_n.jpg`, {
+    clip: { x: 0, y: 470, width: 340, height: 250 },
+  });
   // GPS: Nico's to the Overseas Hwy
   const A = { x: -865.7, z: 4836.5 },
     B = { x: -772.5, z: 4801.7 };

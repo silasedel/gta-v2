@@ -8,7 +8,8 @@ export const FOG_INSCATTER = 0.055;
 export const FOG_INSCATTER_POW = 7.0;
 // look track: daytime aerial-perspective floor (added to FogExp2 density while the sun is up) and the haze color model
 // ?lookoff in the URL restores the pre-look-track picture (fog, sky, grade, lights, ground detail) for matched before/after shots
-export const LOOK_OFF = typeof location !== 'undefined' && /[?&]lookoff\b/.test(location.search);
+export const LOOK_OFF =
+  typeof location !== 'undefined' && /[?&]lookoff\b/.test(location.search);
 export const FOG_DAY_HAZE = LOOK_OFF ? 0.0 : 0.00016;
 
 // Shared haze color (fog chunk and sky horizon use the same function, so geometry melts into the sky):

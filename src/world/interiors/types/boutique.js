@@ -4,7 +4,7 @@
 // resort wear (whitewashed wood, rattan, coral and teal), streetwear and sneakers (concrete, black, neon, sneaker wall), luxury
 // (pale stone with the reflection probe, brass rails, few pieces, chandelier).
 import { registerStoreType } from '../registry.js';
-import { libModel, hasModel } from '../kit/models.js';
+import { libModelWithout, libModel, hasModel } from '../kit/models.js';
 import { cut } from '../plan.js';
 import { clamp } from '../kit/util.js';
 import { neonSign } from '../kit/neon.js';
@@ -24,8 +24,10 @@ import {
   mannequin,
   fittingRooms,
   sneakerWall,
+  garment,
 } from '../fixtures/fashion.js';
 import { plantPot } from '../fixtures/dining.js';
+import { cctvDome } from '../fixtures/retail.js';
 
 const VARIANTS = [
   {
@@ -99,7 +101,10 @@ const VARIANTS = [
   {
     key: 'luxe',
     names: ['Maison Calloway', 'Atelier Brisa', 'Vela Couture', 'Casa Orsini'],
-    floor: ['stoneTile', { c: [214, 208, 198], c2: [170, 160, 150], probe: 0.9 }],
+    floor: [
+      'stoneTile',
+      { c: [214, 208, 198], c2: [170, 160, 150], probe: 0.9 },
+    ],
     ceil: { type: 'gyp', c: [240, 236, 228] },
     wall: { surf: ['plaster', { c: [232, 224, 212] }], base: '#b89a6a' },
     pal: {
@@ -131,6 +136,36 @@ const VARIANTS = [
   },
 ];
 
+// the user's rolling rail (its own printed shirts left off) hung full of draped shirts, jackets and pants in the store's
+// colors, with a few gaps (QA Nov 22: the rail carried three shirts with a printed web address)
+function dressedRack(ctx, x, z, cols) {
+  const R = ctx.R;
+  libModelWithout(ctx, 'clothing_rack', x, z, 0, ['Shirt']);
+  const kind = R.chance(0.5) ? 'shirt' : 'jacket';
+  for (let u = -0.7; u <= 0.71; u += 0.075) {
+    if (R.chance(0.12)) continue;
+    garment(
+      ctx,
+      x + R.jit(0.01),
+      1.57,
+      z + u,
+      Math.PI / 2 + R.jit(0.12),
+      R.chance(0.3)
+        ? {
+            c: R.pick(cols),
+            c2: R.chance(0.5) ? [244, 242, 236] : [34, 36, 44],
+            plaid: R.chance(0.4),
+          }
+        : R.pick(cols),
+      R.chance(0.2) ? 'pants' : kind,
+    );
+  }
+  ctx.G.at(x, z, 0, () => {
+    ctx.solid(-0.34, 0, -0.9, 0.34, 1.6, 0.9, { occ: false });
+    ctx.shadow(0, 0, 0.8, 2.0);
+  });
+}
+
 // ?noart in the URL keeps the legacy (v1) interiors for this category (before/after captures, safety valve)
 if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
   registerStoreType({
@@ -149,7 +184,10 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
     minSize: { w: 4.6, d: 5.5 },
     variants: VARIANTS.length,
     depth(sf, { room, seed }) {
-      return Math.min(room, /shoes/.test(sf.kind || '') ? 11 + (seed % 3) : 13 + (seed % 6));
+      return Math.min(
+        room,
+        /shoes/.test(sf.kind || '') ? 11 + (seed % 3) : 13 + (seed % 6),
+      );
     }, // r7: real clothing floors 13-18 m, shoe stores 11-13 m
     prewarm(p) {
       const out = [];
@@ -157,13 +195,18 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
         if (Array.isArray(c)) {
           out.push(
             ['fabric', { c, uvw: 0.35 }],
-            ['fabric', { c: c.map((v) => Math.max(0, Math.round(v * 0.88))), uvw: 0.35 }],
+            [
+              'fabric',
+              { c: c.map((v) => Math.max(0, Math.round(v * 0.88))), uvw: 0.35 },
+            ],
           );
         }
       return out;
     }, // r7: garment fabrics drawn in idle time (first group was a 1.5 s step)
     profile(base, { R, sf }) {
-      const v = /shoes/.test(sf?.kind || '') ? VARIANTS[1] : VARIANTS[base.variant],
+      const v = /shoes/.test(sf?.kind || '')
+          ? VARIANTS[1]
+          : VARIANTS[base.variant],
         pal = venuePalette({ ...v.pal });
       return {
         venueWear: true,
@@ -180,7 +223,10 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
         wall: v.wall,
         ceil: v.ceil,
         daylight: 1,
-        facade: { style: v.key === 'street' ? 'black' : v.key === 'luxe' ? 'bronze' : 'wood' },
+        facade: {
+          style:
+            v.key === 'street' ? 'black' : v.key === 'luxe' ? 'bronze' : 'wood',
+        },
         spillC: [1, 0.95, 0.85],
         lore: { story: `Open since ${base.since}.` },
       };
@@ -188,7 +234,9 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
     plan(P, ctx) {
       const p = ctx.profile,
         deep = P.D >= 7.5,
-        [back, front] = deep ? cut(P.lot, 'back', clamp(P.D * 0.18, 1.6, 2.2)) : [null, P.lot];
+        [back, front] = deep
+          ? cut(P.lot, 'back', clamp(P.D * 0.18, 1.6, 2.2))
+          : [null, P.lot];
       P.room('shop', 'sales', front, {
         h: Math.min(P.H - 0.25, 3.4),
         floor: p.floor,
@@ -202,8 +250,18 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
           wall: { surf: ['paint', { c: [200, 198, 190] }], base: '#3a3d42' },
           ceil: { type: 'drop' },
         });
-        P.door('shop', 'stock', { kind: 'hinged', w: 0.95, at: p.flip ? 0.15 : 0.85, staff: true });
-        P.door('stock', 'outside:back', { kind: 'hinged', w: 0.95, locked: true, sign: false });
+        P.door('shop', 'stock', {
+          kind: 'hinged',
+          w: 0.95,
+          at: p.flip ? 0.15 : 0.85,
+          staff: true,
+        });
+        P.door('stock', 'outside:back', {
+          kind: 'hinged',
+          w: 0.95,
+          locked: true,
+          sign: false,
+        });
       }
       P.storefront({
         style: p.facade.style,
@@ -249,7 +307,10 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
         for (let i = 0; i < n; i++) {
           const bz = z0 + ((i + 0.5) * (z1 - z0)) / n;
           if (v.sneakers && s === bs)
-            sneakerWall(ctx, wx, bz, ry, { l: (z1 - z0) / n - 0.1, led: '#eafff2' });
+            sneakerWall(ctx, wx, bz, ry, {
+              l: (z1 - z0) / n - 0.1,
+              led: '#eafff2',
+            });
           else
             wallBay(ctx, wx, bz, ry, {
               pal,
@@ -265,14 +326,22 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
         FIXTURES.track(ctx, s * (W / 2 - 1.1), ch, (z0 + z1) / 2, {
           ry: 0,
           l: z1 - z0,
-          heads: Array.from({ length: Math.max(2, Math.round((z1 - z0) / 1.1)) }, (_, k, a) => ({
-            u: -(z1 - z0) / 2 + ((k + 0.5) * (z1 - z0)) / Math.max(2, Math.round((z1 - z0) / 1.1)),
-            aim: [
-              s * 1.0,
-              -ch + 1.5,
-              -(z1 - z0) / 2 + ((k + 0.5) * (z1 - z0)) / Math.max(2, Math.round((z1 - z0) / 1.1)),
-            ],
-          })),
+          heads: Array.from(
+            { length: Math.max(2, Math.round((z1 - z0) / 1.1)) },
+            (_, k, a) => ({
+              u:
+                -(z1 - z0) / 2 +
+                ((k + 0.5) * (z1 - z0)) /
+                  Math.max(2, Math.round((z1 - z0) / 1.1)),
+              aim: [
+                s * 1.0,
+                -ch + 1.5,
+                -(z1 - z0) / 2 +
+                  ((k + 0.5) * (z1 - z0)) /
+                    Math.max(2, Math.round((z1 - z0) / 1.1)),
+              ],
+            }),
+          ),
           k: 3.2,
           lamp: v.lamp,
           c: v.key === 'street' ? '#16171a' : '#e8e6e0',
@@ -286,13 +355,13 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
       let z = zA,
         k = 0;
       while (z < zB) {
-        if (k % 4 === 2 && hasModel('clothing_rack') && hasModel('mannequin_m')) {
+        if (
+          k % 4 === 2 &&
+          hasModel('clothing_rack') &&
+          hasModel('mannequin_m')
+        ) {
           // r7: the user's rolling rail with shirts + a full mannequin on a plinth
-          libModel(ctx, 'clothing_rack', mx - 0.95, z, R.chance(0.5) ? 0 : Math.PI);
-          G.at(mx - 0.95, z, 0, () => {
-            ctx.solid(-0.34, 0, -0.9, 0.34, 1.6, 0.9, { occ: false });
-            ctx.shadow(0, 0, 0.8, 2.0);
-          });
+          dressedRack(ctx, mx - 0.95, z, cols);
           G.cylB(
             M.flat(v.key === 'street' ? '#16171a' : '#e8e4dc', { rough: 0.4 }),
             mx + 0.95,
@@ -302,7 +371,9 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
             0.12,
             { seg: 24 },
           );
-          G.at(mx + 0.95, z, 0, () => ctx.solid(-0.38, 0, -0.38, 0.38, 0.12, 0.38, { occ: false }));
+          G.at(mx + 0.95, z, 0, () =>
+            ctx.solid(-0.38, 0, -0.38, 0.38, 0.12, 0.38, { occ: false }),
+          );
           G.at(mx + 0.95, z, 0, () => {}, 0);
           libModel(
             ctx,
@@ -321,7 +392,13 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
             colors: cols,
             top: v.key === 'luxe' ? V.marble : undefined,
           });
-        else {
+        else if (hasModel('clothing_rack')) {
+          // QA Nov 22: the user's rolling rails, full, on both sides of the aisle instead of the code-built racks
+          // (thin flat garments fanned on a round rail read as paper panels)
+          for (const sx of [-1, 1]) {
+            dressedRack(ctx, mx + sx * 1.1, z, cols);
+          }
+        } else {
           garmentRack(ctx, mx - 1.1, z, Math.PI / 2, {
             pal,
             colors: cols,
@@ -343,7 +420,11 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
         yield;
       }
       for (const s of [-1, 1]) {
-        const mxs = clamp(P.doorX + s * (P.doorW / 2 + 0.9), -W / 2 + 0.5, W / 2 - 0.5);
+        const mxs = clamp(
+          P.doorX + s * (P.doorW / 2 + 0.9),
+          -W / 2 + 0.5,
+          W / 2 - 0.5,
+        );
         mannequin(ctx, mxs, S.z1 - 0.75, Math.PI + R.jit(0.3), {
           top: R.pick(cols),
           bottom: R.pick(cols),
@@ -382,7 +463,11 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
             g.font = `${v.key === 'luxe' ? '400' : '600'} 64px ${v.key === 'luxe' ? '"Didot", "Bodoni 72", Georgia, serif' : '"Snell Roundhand", "Segoe Script", cursive'}`;
             g.textAlign = 'center';
             g.textBaseline = 'middle';
-            g.fillText(v.key === 'luxe' ? p.name.toUpperCase() : p.name, w / 2, h / 2);
+            g.fillText(
+              v.key === 'luxe' ? p.name.toUpperCase() : p.name,
+              w / 2,
+              h / 2,
+            );
           },
           { alpha: true },
         );
@@ -392,7 +477,11 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
         n: W > 7 ? 2 : 1,
         pal,
         curtain:
-          v.key === 'street' ? [30, 30, 34] : v.key === 'luxe' ? [196, 180, 160] : [90, 160, 160],
+          v.key === 'street'
+            ? [30, 30, 34]
+            : v.key === 'luxe'
+              ? [196, 180, 160]
+              : [90, 160, 160],
         wallC: v.key === 'street' ? [40, 40, 44] : [236, 230, 220],
       });
       artFrame(ctx, 0, 1.25, S.z0 + 0.012, 0, 0.7, 1.9, {
@@ -439,7 +528,34 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
           at: { x: 0, y: 1.4, z: (S.z0 + S.z1) / 2 },
           size: 256,
         };
-      ctx.poi('counter', cx, S.z0 + 0.4, 0, {});
+      // the till on the cash wrap: pay for clothes, hats and masks (E opens the counter menu: counters.js); it can be robbed
+      const reg = ctx.use(cx + 0.4, 1.05, S.z0 + 1.0, {
+        kind: 'register',
+        r: 1.7,
+        drawer: { cash: Math.round(R.range(150, 450)), open: 0 },
+      });
+      G.box(
+        M.flat('#1a1b1e', { rough: 0.4 }),
+        cx + 0.4,
+        1.04,
+        S.z0 + 0.95,
+        0.32,
+        0.08,
+        0.26,
+      );
+      G.box(
+        M.glow('#bfe8ff', 1.1, 1),
+        cx + 0.4,
+        1.2,
+        S.z0 + 0.86,
+        0.26,
+        0.17,
+        0.01,
+        { rx: -0.25 },
+      );
+      ctx.poi('counter', cx, S.z0 + 0.4, 0, { register: reg });
+      cctvDome(ctx, cx, ch - 0.05, S.z0 + 1.9);
+      ctx.store.counter = 'clothes';
       ctx.store.venue = { kind: 'shop', pal, busy: [11, 20] };
     },
     staff() {

@@ -44,7 +44,8 @@ function dBlob(lx, ly, wx, wz, rough) {
     r = Math.hypot(qx, qy),
     a = Math.atan2(qy, qx);
   const lobe =
-    Math.sin(a * 3 + dH1(Math.floor(wx * 0.2), Math.floor(wz * 0.2)) * 6) * 0.07 +
+    Math.sin(a * 3 + dH1(Math.floor(wx * 0.2), Math.floor(wz * 0.2)) * 6) *
+      0.07 +
     Math.sin(a * 5 + 1.3) * 0.04;
   return (
     r +
@@ -62,9 +63,20 @@ function add(e) {
   const len = e.len || 1.4,
     wid = e.wid || len,
     R = Math.max(len, wid) / 2;
-  const rec = { ...e, len, wid, R, bx: -(e.az ?? 1), bz: e.ax ?? 0, ax: e.ax ?? 0, az: e.az ?? 1 };
+  const rec = {
+    ...e,
+    len,
+    wid,
+    R,
+    bx: -(e.az ?? 1),
+    bz: e.ax ?? 0,
+    ax: e.ax ?? 0,
+    az: e.az ?? 1,
+  };
   if (rec.kind === 'pothole' && rec.D == null)
-    rec.D = 0.035 + 0.035 * dH1(Math.floor(e.x * 0.5) + 3.3, Math.floor(e.z * 0.5) + 3.3);
+    rec.D =
+      0.035 +
+      0.035 * dH1(Math.floor(e.x * 0.5) + 3.3, Math.floor(e.z * 0.5) + 3.3);
   const c0x = Math.floor((e.x - R) / CELL),
     c1x = Math.floor((e.x + R) / CELL),
     c0z = Math.floor((e.z - R) / CELL),
@@ -91,7 +103,9 @@ function dipOf(rec, x, z) {
   switch (rec.kind) {
     case 'pothole': {
       const e = dBlob(lx, ly, x, z, 1);
-      return rec.D * (1 - smooth(0.42, 0.66, e)) * (0.82 + 0.18 * dN(x * 6, z * 6));
+      return (
+        rec.D * (1 - smooth(0.42, 0.66, e)) * (0.82 + 0.18 * dN(x * 6, z * 6))
+      );
     }
     case 'patched': {
       const e = dBlob(lx, ly, x, z, 0.8);
@@ -153,8 +167,16 @@ export function installRelief(game) {
   P.reliefNear = (x, z, rad = 30) => {
     const out = [];
     const seen = new Set();
-    for (let cx = Math.floor((x - rad) / CELL); cx <= Math.floor((x + rad) / CELL); cx++)
-      for (let cz = Math.floor((z - rad) / CELL); cz <= Math.floor((z + rad) / CELL); cz++)
+    for (
+      let cx = Math.floor((x - rad) / CELL);
+      cx <= Math.floor((x + rad) / CELL);
+      cx++
+    )
+      for (
+        let cz = Math.floor((z - rad) / CELL);
+        cz <= Math.floor((z + rad) / CELL);
+        cz++
+      )
         for (const r0 of cells.get(cx + ',' + cz) || [])
           if (!seen.has(r0) && Math.hypot(r0.x - x, r0.z - z) < rad) {
             seen.add(r0);

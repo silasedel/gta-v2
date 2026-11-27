@@ -199,8 +199,16 @@ const PRICE = {
   hero_orange_mid: 318000,
 };
 const SPAWN = {
-  hero_green_suv: { zones: ['brickell', 'miami-beach', 'business'], weight: 0.25, valet: true },
-  hero_red_v10: { zones: ['miami-beach', 'brickell', 'design-district'], weight: 0.2, valet: true },
+  hero_green_suv: {
+    zones: ['brickell', 'miami-beach', 'business'],
+    weight: 0.25,
+    valet: true,
+  },
+  hero_red_v10: {
+    zones: ['miami-beach', 'brickell', 'design-district'],
+    weight: 0.2,
+    valet: true,
+  },
   hero_graphite_v12: {
     zones: ['miami-beach', 'bay-islands'],
     weight: 0.08,
@@ -213,7 +221,11 @@ const SPAWN = {
     valet: true,
     parkedAt: 'luxury hotel forecourt',
   },
-  hero_orange_mid: { zones: ['brickell', 'miami-beach', 'bay-islands'], weight: 0.25, valet: true },
+  hero_orange_mid: {
+    zones: ['brickell', 'miami-beach', 'bay-islands'],
+    weight: 0.25,
+    valet: true,
+  },
 };
 
 function entryFor(key) {
@@ -319,7 +331,8 @@ export function buildHeroCar(_THREE, key, opts = {}) {
     tris: c.tris,
     update() {
       for (const w of c.wheels)
-        if (w.calHold && w.node.parent) w.calHold.rotation.x = -(w.node.parent.rotation.x || 0);
+        if (w.calHold && w.node.parent)
+          w.calHold.rotation.x = -(w.node.parent.rotation.x || 0);
     },
     dispose() {
       for (const k in L) L[k].dispose();

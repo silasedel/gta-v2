@@ -113,11 +113,18 @@ function barkSample(col, u, v) {
       f = ry - Math.floor(ry);
     const groove = smooth(0.0, 0.08, f) * (1 - smooth(0.82, 1.0, f)),
       lip = smooth(0.06, 0.16, f) * (1 - smooth(0.16, 0.3, f));
-    const h = 0.25 + 0.55 * groove + 0.12 * lip - 0.22 * smooth(0.55, 0.8, fis) + 0.1 * n;
+    const h =
+      0.25 +
+      0.55 * groove +
+      0.12 * lip -
+      0.22 * smooth(0.55, 0.8, fis) +
+      0.1 * n;
     const gray = smooth(0.45, 0.75, fbm(u * 3, v * 2, 3, 2, s + 9)),
       base = [0.47, 0.41, 0.34],
       g2 = [0.6, 0.58, 0.54],
-      lich = smooth(0.68, 0.78, fbm(u * 7, v * 9, 7, 9, s + 21)) * smooth(0.3, 0.6, n);
+      lich =
+        smooth(0.68, 0.78, fbm(u * 7, v * 9, 7, 9, s + 21)) *
+        smooth(0.3, 0.6, n);
     const k = 0.75 + 0.35 * h + 0.08 * (n - 0.5);
     const c = [
       mix(base[0], g2[0], gray) * k,
@@ -144,8 +151,13 @@ function barkSample(col, u, v) {
     const ry = v * 7 + (n - 0.5) * 0.2,
       f = ry - Math.floor(ry),
       ring = smooth(0.0, 0.03, f) * (1 - smooth(0.97, 1.0, f));
-    const h = 0.6 + 0.1 * n - 0.07 * (1 - ring) + 0.05 * fbm(u * 64, v * 64, 64, 64, s + 2, 2);
-    const k = 0.92 + 0.12 * n - 0.18 * smooth(0.6, 0.85, streak) - 0.05 * (1 - ring);
+    const h =
+      0.6 +
+      0.1 * n -
+      0.07 * (1 - ring) +
+      0.05 * fbm(u * 64, v * 64, 64, 64, s + 2, 2);
+    const k =
+      0.92 + 0.12 * n - 0.18 * smooth(0.6, 0.85, streak) - 0.05 * (1 - ring);
     return { h, c: [0.72 * k, 0.7 * k, 0.66 * k], r: 0.62 + 0.2 * n };
   }
   if (col === 2) {
@@ -171,7 +183,11 @@ function barkSample(col, u, v) {
       b = u * 7 - v * 9,
       fa = a - Math.floor(a),
       fb = b - Math.floor(b);
-    const cell = hash2(((Math.floor(a) % 7) + 7) % 7, ((Math.floor(b) % 7) + 7) % 7, s),
+    const cell = hash2(
+        ((Math.floor(a) % 7) + 7) % 7,
+        ((Math.floor(b) % 7) + 7) % 7,
+        s,
+      ),
       n = fbm(u * 50, v * 12, 50, 12, s + 2, 3);
     const edge = Math.min(fa, 1 - fa, fb, 1 - fb),
       raise = smooth(0.02, 0.16, edge),
@@ -191,7 +207,11 @@ function barkSample(col, u, v) {
     const k = 0.86 + 0.16 * ring + 0.1 * (n - 0.5);
     return {
       h,
-      c: [mix(0.6, 0.55, li) * k, mix(0.58, 0.62, li) * k, mix(0.54, 0.45, li) * k],
+      c: [
+        mix(0.6, 0.55, li) * k,
+        mix(0.58, 0.62, li) * k,
+        mix(0.54, 0.45, li) * k,
+      ],
       r: 0.78,
     };
   }
@@ -203,7 +223,11 @@ function barkSample(col, u, v) {
       k = 0.85 + 0.2 * n;
     return {
       h,
-      c: [mix(0.4, 0.5, bl) * k, mix(0.46, 0.53, bl) * k, mix(0.37, 0.45, bl) * k],
+      c: [
+        mix(0.4, 0.5, bl) * k,
+        mix(0.46, 0.53, bl) * k,
+        mix(0.37, 0.45, bl) * k,
+      ],
       r: 0.5 + 0.2 * bl,
     }; // muted green-grey with a waxy bloom
   }
@@ -222,7 +246,8 @@ function barkSample(col, u, v) {
   const ridge = 1 - Math.abs(fx - 0.5) * 2,
     cross = fbm(u * 9, v * 14, 9, 14, s + 2, 3),
     n = fbm(u * 70, v * 70, 70, 70, s + 4, 2);
-  const plate = smooth(0.15, 0.5, ridge) * (0.7 + 0.3 * smooth(0.35, 0.6, cross));
+  const plate =
+    smooth(0.15, 0.5, ridge) * (0.7 + 0.3 * smooth(0.35, 0.6, cross));
   const h = 0.1 + 0.75 * plate + 0.12 * n,
     k = 0.55 + 0.55 * plate + 0.1 * n;
   return { h, c: [0.48 * k, 0.43 * k, 0.38 * k], r: 0.92 };
@@ -292,7 +317,8 @@ function* barkAtlasSteps() {
     yield;
     for (let y = 0; y < H; y++)
       for (let xx = 0; xx < CW; xx++) {
-        const at = (dx, dy) => hgt[((y + dy + H) % H) * W + col * CW + ((xx + dx + CW) % CW)];
+        const at = (dx, dy) =>
+          hgt[((y + dy + H) % H) * W + col * CW + ((xx + dx + CW) % CW)];
         const gx = (at(1, 0) - at(-1, 0)) * 6,
           gy = (at(0, 1) - at(0, -1)) * 6,
           l = Math.hypot(gx, gy, 1),
@@ -339,7 +365,12 @@ function leafCells(x, r) {
     x.fillStyle = g;
     x.beginPath();
     x.moveTo(0, -w * 0.3);
-    x.quadraticCurveTo(L2 * 0.45, -w * 1.15 + curl, L2, curl * 1.6 + (torn ? -w * 0.4 : 0));
+    x.quadraticCurveTo(
+      L2 * 0.45,
+      -w * 1.15 + curl,
+      L2,
+      curl * 1.6 + (torn ? -w * 0.4 : 0),
+    );
     if (torn) x.lineTo(L2 * 0.97, curl * 1.6 + w * 0.3);
     x.quadraticCurveTo(L2 * 0.45, w * 1.0 + curl, 0, w * 0.3);
     x.closePath();
@@ -408,13 +439,25 @@ function leafCells(x, r) {
       for (let k = 0; k < opts.spots; k++) {
         x.fillStyle = `rgba(${90 + r() * 60},${60 + r() * 30},20,${0.5 + r() * 0.4})`;
         x.beginPath();
-        x.arc(L * (0.2 + r() * 0.7), (r() - 0.5) * w, 1.5 + r() * w * 0.12, 0, 7);
+        x.arc(
+          L * (0.2 + r() * 0.7),
+          (r() - 0.5) * w,
+          1.5 + r() * w * 0.12,
+          0,
+          7,
+        );
         x.fill();
       }
     if (opts.hole && r() < opts.hole) {
       x.globalCompositeOperation = 'destination-out';
       x.beginPath();
-      x.arc(L * (0.3 + r() * 0.5), (r() - 0.5) * w, w * (0.1 + r() * 0.2), 0, 7);
+      x.arc(
+        L * (0.3 + r() * 0.5),
+        (r() - 0.5) * w,
+        w * (0.1 + r() * 0.2),
+        0,
+        7,
+      );
       x.fill();
       x.globalCompositeOperation = 'source-over';
     }
@@ -426,7 +469,12 @@ function leafCells(x, r) {
     x.lineCap = 'round';
     x.beginPath();
     x.moveTo(x0, y0);
-    x.quadraticCurveTo((x0 + x1) / 2 + (r() - 0.5) * 30, (y0 + y1) / 2 + (r() - 0.5) * 30, x1, y1);
+    x.quadraticCurveTo(
+      (x0 + x1) / 2 + (r() - 0.5) * 30,
+      (y0 + y1) / 2 + (r() - 0.5) * 30,
+      x1,
+      y1,
+    );
     x.stroke();
   };
   const cellOrigin = (i) => [(i % 4) * S, Math.floor(i / 4) * S];
@@ -441,7 +489,9 @@ function leafCells(x, r) {
     x.translate(ox, oy);
     for (let i = 0; i < o.n; i++) {
       const v = 0.03 + ((i + r() * 0.6) / o.n) * 0.95,
-        prof = Math.pow(Math.sin(Math.PI * Math.min(1, 0.22 + v * 0.86)), 0.8) * (1 - 0.35 * v);
+        prof =
+          Math.pow(Math.sin(Math.PI * Math.min(1, 0.22 + v * 0.86)), 0.8) *
+          (1 - 0.35 * v);
       const L = o.len * prof * (0.72 + r() * 0.36) * S,
         a = o.ang + (r() - 0.5) * o.jit,
         light = o.l + (r() - 0.5) * 8 + (v > 0.85 ? 4 : 0);
@@ -453,7 +503,11 @@ function leafCells(x, r) {
         a,
         L,
         o.w * (0.8 + r() * 0.4) * (1 - v * 0.4),
-        [hsl(o.h + 4, o.s, light - 6), hsl(o.h, o.s, light), hsl(tipHue, o.s - 6, light + 2)],
+        [
+          hsl(o.h + 4, o.s, light - 6),
+          hsl(o.h, o.s, light),
+          hsl(tipHue, o.s - 6, light + 2),
+        ],
         hsl(o.h - 10, o.s - 15, light + 14, 0.7),
         (r() - 0.5) * o.curl,
         torn,
@@ -465,7 +519,11 @@ function leafCells(x, r) {
           a + 0.35 + r() * 0.2,
           L * 0.85,
           o.w * 0.8,
-          [hsl(o.h + 4, o.s, light - 10), hsl(o.h, o.s, light - 4), hsl(o.h - 4, o.s, light + 2)],
+          [
+            hsl(o.h + 4, o.s, light - 10),
+            hsl(o.h, o.s, light - 4),
+            hsl(o.h - 4, o.s, light + 2),
+          ],
           null,
           (r() - 0.5) * o.curl,
           0,
@@ -569,11 +627,23 @@ function leafCells(x, r) {
       x.fillStyle = g;
       x.beginPath();
       x.moveTo(0, 0);
-      x.lineTo(Math.cos(a - da * 0.5) * Rk * split, Math.sin(a - da * 0.5) * Rk * split);
+      x.lineTo(
+        Math.cos(a - da * 0.5) * Rk * split,
+        Math.sin(a - da * 0.5) * Rk * split,
+      );
       x.lineTo(Math.cos(a - da * 0.12) * Rk, Math.sin(a - da * 0.12) * Rk);
-      x.lineTo(Math.cos(a) * Rk * (split + 0.06), Math.sin(a) * Rk * (split + 0.06));
-      x.lineTo(Math.cos(a + da * 0.12) * Rk * 0.97, Math.sin(a + da * 0.12) * Rk * 0.97);
-      x.lineTo(Math.cos(a + da * 0.5) * Rk * split, Math.sin(a + da * 0.5) * Rk * split);
+      x.lineTo(
+        Math.cos(a) * Rk * (split + 0.06),
+        Math.sin(a) * Rk * (split + 0.06),
+      );
+      x.lineTo(
+        Math.cos(a + da * 0.12) * Rk * 0.97,
+        Math.sin(a + da * 0.12) * Rk * 0.97,
+      );
+      x.lineTo(
+        Math.cos(a + da * 0.5) * Rk * split,
+        Math.sin(a + da * 0.5) * Rk * split,
+      );
       x.closePath();
       x.fill();
       x.strokeStyle = hsl(o.h, o.s - 10, l + 12, 0.5);
@@ -694,13 +764,21 @@ function leafCells(x, r) {
     x.clip();
     x.translate(ox, oy);
     for (let k = 0; k < (o.twigs ?? 6); k++)
-      twig(256 + (r() - 0.5) * 40, 512, 60 + r() * 392, 80 + r() * 300, 2 + r() * 4, o.twigCol);
+      twig(
+        256 + (r() - 0.5) * 40,
+        512,
+        60 + r() * 392,
+        80 + r() * 300,
+        2 + r() * 4,
+        o.twigCol,
+      );
     for (let i = 0; i < o.n; i++) {
       const a = r() * Math.PI * 2,
         d = Math.sqrt(r()) * 0.9,
         cx = o.fill ? 6 + r() * 500 : 256 + Math.cos(a) * d * 230,
         cy = o.fill ? 6 + r() * 500 : 270 + Math.sin(a) * d * 210;
-      if (o.envelope && Math.hypot((cx - 256) / 240, (cy - 270) / 220) > 1) continue;
+      if (o.envelope && Math.hypot((cx - 256) / 240, (cy - 270) / 220) > 1)
+        continue;
       const depth = 0.5 + 0.5 * (1 - d),
         lit = (cy < 220 ? 6 : 0) + depth * 10;
       o.leaf(cx, cy, r() * 6.28, depth, lit);
@@ -799,7 +877,13 @@ function leafCells(x, r) {
         x.fillStyle = hsl(50, 90, 55, 0.7);
         for (let k = 0; k < 5; k++) {
           x.beginPath();
-          x.arc(cx + (r() - 0.5) * 40, cy + (r() - 0.5) * 40, 2 + r() * 3, 0, 7);
+          x.arc(
+            cx + (r() - 0.5) * 40,
+            cy + (r() - 0.5) * 40,
+            2 + r() * 3,
+            0,
+            7,
+          );
           x.fill();
         }
       }
@@ -825,7 +909,15 @@ function leafCells(x, r) {
           const aa = a + p * 2.09;
           x.fillStyle = hsl(hue, 78 + r() * 12, 44 + r() * 14 + lit * 0.3);
           x.beginPath();
-          x.ellipse(cx + Math.cos(aa) * 7, cy + Math.sin(aa) * 7, 9, 6.5, aa, 0, 7);
+          x.ellipse(
+            cx + Math.cos(aa) * 7,
+            cy + Math.sin(aa) * 7,
+            9,
+            6.5,
+            aa,
+            0,
+            7,
+          );
           x.fill();
           x.strokeStyle = hsl(hue, 60, 30, 0.4);
           x.lineWidth = 0.8;
@@ -896,7 +988,15 @@ function leafCells(x, r) {
       ),
     after: () => {
       /* sparse brown leaves */ for (let i = 0; i < 60; i++)
-        broad(40 + r() * 432, 40 + r() * 432, r() * 6.28, 14, 6, hsl(38, 45, 38), null);
+        broad(
+          40 + r() * 432,
+          40 + r() * 432,
+          r() * 6.28,
+          14,
+          6,
+          hsl(38, 45, 38),
+          null,
+        );
     },
   });
   {
@@ -932,7 +1032,8 @@ function leafCells(x, r) {
         x.fillStyle = hsl(20 + r() * 20, 30 + r() * 20, 62 + r() * 15, 0.85);
         x.beginPath();
         x.ellipse(
-          Math.max(6, Math.min(250, bx + lean * (0.3 + k / 60))) + (r() - 0.5) * 10,
+          Math.max(6, Math.min(250, bx + lean * (0.3 + k / 60))) +
+            (r() - 0.5) * 10,
           top + k * 3.2,
           2,
           6,
@@ -1063,7 +1164,16 @@ function leafCells(x, r) {
         );
       else if (k < 0.55) broad(cx, cy, a, 16, 6, hsl(45, 30, 40), null);
       else if (k < 0.62)
-        leaflet(cx, cy, a, 80, 4, [hsl(35, 40, 40), hsl(38, 40, 50), hsl(40, 40, 58)], null, 10);
+        leaflet(
+          cx,
+          cy,
+          a,
+          80,
+          4,
+          [hsl(35, 40, 40), hsl(38, 40, 50), hsl(40, 40, 58)],
+          null,
+          10,
+        );
     },
   });
   cluster(CELL.cypress, {
@@ -1111,7 +1221,15 @@ function leafCells(x, r) {
             py = cy + sa * L * t;
           for (const sg of [-1, 1]) {
             x.beginPath();
-            x.ellipse(px - sa * sg * 5, py + ca * sg * 5, 4, 1.8, a + sg * 1.2, 0, 7);
+            x.ellipse(
+              px - sa * sg * 5,
+              py + ca * sg * 5,
+              4,
+              1.8,
+              a + sg * 1.2,
+              0,
+              7,
+            );
             x.fill();
           }
         }
@@ -1120,7 +1238,11 @@ function leafCells(x, r) {
           R = 7 + r() * 5;
         for (let p = 0; p < 5; p++) {
           const aa = a + p * 1.2566;
-          x.fillStyle = hsl(hue % 360, 88 + r() * 10, 42 + r() * 12 + lit * 0.3);
+          x.fillStyle = hsl(
+            hue % 360,
+            88 + r() * 10,
+            42 + r() * 12 + lit * 0.3,
+          );
           x.beginPath();
           x.ellipse(
             cx + Math.cos(aa) * R * 0.7,
@@ -1160,7 +1282,11 @@ function leafCells(x, r) {
               a + sg * 1.2,
               26 * (1 - t * 0.7),
               4,
-              [hsl(100, 50, 20 + lit), hsl(95, 50, 28 + lit), hsl(90, 45, 34 + lit)],
+              [
+                hsl(100, 50, 20 + lit),
+                hsl(95, 50, 28 + lit),
+                hsl(90, 45, 34 + lit),
+              ],
               null,
               3,
             );

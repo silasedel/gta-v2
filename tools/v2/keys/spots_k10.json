@@ -1,0 +1,136 @@
+{
+ "r0b_deck": {
+  "eye": [
+   1.4,
+   4.9,
+   6.9
+  ],
+  "look": [
+   -6.5,
+   0.0,
+   23.0
+  ],
+  "tod": 11,
+  "fov": 62,
+  "ref": "docs/v2/plan/nico_house/0_front_deck_mockup.webp"
+ },
+ "r2_back": {
+  "eye": [
+   2.5,
+   1.3,
+   -47.0
+  ],
+  "look": [
+   1.0,
+   3.0,
+   -4.0
+  ],
+  "tod": 10,
+  "fov": 52,
+  "ref": "docs/v2/plan/nico_house/2_back_dock.webp"
+ },
+ "r7_dock_close": {
+  "eye": [
+   5.0,
+   1.6,
+   -14.0
+  ],
+  "look": [
+   1.8,
+   0.3,
+   -24.0
+  ],
+  "tod": 11,
+  "fov": 60,
+  "ref": "docs/v2/plan/nico_house/2_back_dock.webp"
+ },
+ "r6_yard_rain": {
+  "eye": [
+   -6.0,
+   2.4,
+   30.0
+  ],
+  "look": [
+   -3.0,
+   0.0,
+   18.0
+  ],
+  "tod": 11,
+  "fov": 60,
+  "weather": "afterrain",
+  "ref": "docs/v2/plan/nico_house/0_front_deck_mockup.webp"
+ },
+ "docktop": {
+  "eye": [
+   1.8,
+   30.0,
+   -20.0
+  ],
+  "look": [
+   1.8,
+   0.0,
+   -20.5
+  ],
+  "tod": 11,
+  "fov": 60
+ },
+ "dockside": {
+  "eye": [
+   16.0,
+   2.5,
+   -20.0
+  ],
+  "look": [
+   1.8,
+   0.4,
+   -20.0
+  ],
+  "tod": 11,
+  "fov": 60
+ },
+ "r1_front": {
+  "eye": [
+   -1.5,
+   1.6,
+   34.5
+  ],
+  "look": [
+   -1.5,
+   3.4,
+   2.0
+  ],
+  "tod": 10,
+  "fov": 52,
+  "ref": "docs/v2/plan/nico_house/1_front_street.webp"
+ },
+ "r5_aerial": {
+  "eye": [
+   -70.0,
+   48.0,
+   95.0
+  ],
+  "look": [
+   -5.0,
+   0.0,
+   5.0
+  ],
+  "tod": 11,
+  "fov": 50,
+  "ref": "docs/v2/plan/nico_house/5_aerial_neighborhood.webp"
+ },
+ "r0_deck_dusk": {
+  "eye": [
+   -7.4,
+   4.8,
+   2.6
+  ],
+  "look": [
+   -18.0,
+   0.0,
+   19.0
+  ],
+  "tod": 18.5,
+  "fov": 60,
+  "ref": "docs/v2/plan/nico_house/0_front_deck_mockup.webp"
+ }
+}

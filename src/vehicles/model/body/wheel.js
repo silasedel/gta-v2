@@ -49,7 +49,16 @@ function attrs(g, color, rm, pat, tint, fix, uvMap) {
   return out;
 }
 function merge(list) {
-  const names = ['position', 'normal', 'uv', 'color', 'aRM', 'aPat', 'aTint', 'aFix'];
+  const names = [
+    'position',
+    'normal',
+    'uv',
+    'color',
+    'aRM',
+    'aPat',
+    'aTint',
+    'aFix',
+  ];
   let n = 0;
   for (const g of list) n += g.attributes.position.count;
   const out = new THREE.BufferGeometry();
@@ -68,22 +77,34 @@ function merge(list) {
 }
 /** -> { hi, lo } merged wheel geometries (cached; shared by every car using the same design) */
 export function wheelGeometry({ r, tw, style, tire, caliper }) {
-  const key = [r.toFixed(3), tw.toFixed(3), style, tire, caliper ?? 'x'].join('|');
+  const key = [r.toFixed(3), tw.toFixed(3), style, tire, caliper ?? 'x'].join(
+    '|',
+  );
   if (cache.has(key)) return cache.get(key);
   const W = wheelGeos({ r, tw, style, tire });
   const parts = [];
   // tire: lathe profile; uv.y re-mapped so 0..1 spans the tread and the sidewalls fall outside (lettering rings there)
   parts.push(
-    attrs(W.tire.clone(), [0.034, 0.034, 0.036], [0.86, 0], PAT.tread, 0, 0, (u, v) => [
-      u,
-      (v - 0.36) / 0.28,
-    ]),
+    attrs(
+      W.tire.clone(),
+      [0.034, 0.034, 0.036],
+      [0.86, 0],
+      PAT.tread,
+      0,
+      0,
+      (u, v) => [u, (v - 0.36) / 0.28],
+    ),
   );
   // rim: shades from wheels.js (1 face, 0.9 hub, 0.7 lugs, 0.34 disc, 0.2 hub throat, 0.12 back plate)
   parts.push(
     attrs(
       W.rim.clone(),
-      (s) => (s > 0.5 ? [s, s, s] : s > 0.3 ? [0.42, 0.43, 0.44] : [s * 0.25, s * 0.25, s * 0.26]),
+      (s) =>
+        s > 0.5
+          ? [s, s, s]
+          : s > 0.3
+            ? [0.42, 0.43, 0.44]
+            : [s * 0.25, s * 0.25, s * 0.26],
       (s) => (s > 0.5 ? [0.3, 0.9] : s > 0.3 ? [0.45, 0.85] : [0.8, 0.2]),
       0,
       (s) => (s > 0.5 ? 1 : 0),
@@ -256,10 +277,16 @@ const _m = new THREE.Matrix4(),
 export function wheelSet(geo, mat, L) {
   const im = new THREE.InstancedMesh(geo, mat, 4);
   im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-  im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(12), 3);
+  im.instanceColor = new THREE.InstancedBufferAttribute(
+    new Float32Array(12),
+    3,
+  );
   im.instanceColor.setUsage(THREE.DynamicDrawUsage);
   im.castShadow = true;
-  im.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.4, 0), L / 2 + 0.8);
+  im.boundingSphere = new THREE.Sphere(
+    new THREE.Vector3(0, 0.4, 0),
+    L / 2 + 0.8,
+  );
   im.frustumCulled = true;
   im.userData.isWheelSet = true;
   return im;

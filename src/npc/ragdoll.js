@@ -17,6 +17,12 @@
 //    caller can blend into a get-up clip, or `recovered` when they kept their feet.
 //  - Physics runs in game.fixedHooks (every fixed substep). Hard cap on simultaneously simulated ragdolls (oldest
 //    frozen first).
+//  - Nov 20 (user: "arms don't bend back unless there's enough force, and then it snaps in a certain way and doesn't
+//    just fold all the way"): 16 parts (hands on wrist joints). Every joint watches how fast it is driven into its
+//    limit; past a per-joint threshold (a car at speed, a long fall, a train) that side of the limit opens to a
+//    "broken" range (a limited hyperextension, never a full fold), the joint's muscle goes limp and HOOKS.onBreak
+//    reports it (bone-snap sound, injuries: src/npc/ragdollApi.v2.js). A limit guard keeps every joint inside its
+//    current range; stats.maxOver / maxStretch / nan measure it. Ragdoll landings emit 'bodyfall' (surface sounds).
 import * as THREE from 'three';
 
 // key, bone, end bone, radius, parent, mass (kg), joint, collision class
@@ -26,9 +32,29 @@ const PARTS = [
   ['chest', 'Spine2', 'Neck', 0.115, 'abdomen', 17.0, 'chest', 'T'],
   ['head', 'Head', 'HeadTop_End', 0.095, 'chest', 5.5, 'neck', 'T'],
   ['uArmL', 'LeftArm', 'LeftForeArm', 0.047, 'chest', 2.1, 'shoulderL', 'AL'],
-  ['lArmL', 'LeftForeArm', 'LeftHand', 0.04, 'uArmL', 1.6, 'elbow', 'AL'],
+  ['lArmL', 'LeftForeArm', 'LeftHand', 0.04, 'uArmL', 1.2, 'elbow', 'AL'],
+  [
+    'handL',
+    'LeftHand',
+    'LeftHandMiddle1',
+    0.034,
+    'lArmL',
+    0.45,
+    'wristL',
+    'AL',
+  ],
   ['uArmR', 'RightArm', 'RightForeArm', 0.047, 'chest', 2.1, 'shoulderR', 'AR'],
-  ['lArmR', 'RightForeArm', 'RightHand', 0.04, 'uArmR', 1.6, 'elbow', 'AR'],
+  ['lArmR', 'RightForeArm', 'RightHand', 0.04, 'uArmR', 1.2, 'elbow', 'AR'],
+  [
+    'handR',
+    'RightHand',
+    'RightHandMiddle1',
+    0.034,
+    'lArmR',
+    0.45,
+    'wristR',
+    'AR',
+  ],
   ['thighL', 'LeftUpLeg', 'LeftLeg', 0.068, 'pelvis', 8.0, 'hipL', 'LL'],
   ['shinL', 'LeftLeg', 'LeftFoot', 0.05, 'thighL', 3.7, 'knee', 'LL'],
   ['footL', 'LeftFoot', 'LeftToeBase', 0.04, 'shinL', 1.2, 'ankle', 'LL'],
@@ -50,9 +76,46 @@ const LIMITS = {
   hipL: [-2.0, 0.35, -0.5, 0.5, -0.3, 0.8],
   hipR: [-2.0, 0.35, -0.5, 0.5, -0.8, 0.3],
   ankle: [-0.4, 0.8, -0.3, 0.3, -0.3, 0.3],
+  // wrists (arm along +-X): X twists (mostly the forearm's job), Y deviates the hand sideways, Z flexes / extends it
+  wristL: [-0.3, 0.3, -0.45, 0.35, -1.2, 0.95],
+  wristR: [-0.3, 0.3, -0.35, 0.45, -0.95, 1.2],
   knee: [-0.03, 2.4],
   elbow: [-0.03, 2.5],
 };
+// Breakable limits. A joint driven into one of its limits has to absorb the relative motion of the two halves of the
+// body: E = 1/2 I w^2 (I = the effective inertia of the two halves about the joint, w = the speed into the limit).
+// Above `e` joules that side of the limit breaks and opens by `open` rad (a limited hyperextension, never a fold).
+// A dead body crumpling peaks at 5 - 40 J on the big joints; a bumper at 50+ km/h, a 10 m fall or a train go far past.
+// axes: which limited axes can break (spherical: 0 = X, 1 = Y, 2 = Z of the parent's rest frame; twist never breaks);
+// sides: hinges only break the wrong way (extension).
+const BREAK = {
+  elbow: { e: 28, open: 0.55, sides: 'lo' },
+  knee: { e: 110, open: 0.45, sides: 'lo' },
+  wristL: { e: 30, open: 0.5, axes: [2] },
+  wristR: { e: 30, open: 0.5, axes: [2] },
+  ankle: { e: 22, open: 0.5, axes: [0] },
+  shoulderL: { e: 260, open: 0.6, axes: [1, 2] },
+  shoulderR: { e: 260, open: 0.6, axes: [1, 2] },
+  hipL: { e: 400, open: 0.4, axes: [0, 2] },
+  hipR: { e: 400, open: 0.4, axes: [0, 2] },
+  neck: { e: 160, open: 0.35, axes: [0, 2] },
+  spine: { e: 3000, open: 0.18, axes: [0] },
+  chest: { e: 3000, open: 0.18, axes: [0] },
+};
+// module hooks, set by the game.ragdoll API (src/npc/ragdollApi.v2.js) so every ragdoll system instance reports to it
+export const HOOKS = { onBreak: null, onFall: null, onStart: null };
+// Kids and teens (the same rule as the jiggle, src/npc/people/softFactors.js): no wounds, blood or broken bones, ever.
+// character.human is the person entry ({ age: 'kid' | 'teen' | ..., years }); owner = the ped (identity.ageGroup).
+export function isMinor(character, owner) {
+  const h = character?.human;
+  if (h && (h.age === 'kid' || h.age === 'teen' || (h.years && h.years < 18)))
+    return true;
+  const g = owner?.identity?.ageGroup;
+  return g === 'kid' || g === 'teen';
+}
+// every ragdoll system and the live ragdoll of each character (for game.ragdoll.hit on someone already down)
+export const SYSTEMS = new Set();
+export const BY_CHAR = new WeakMap();
 const BRACED = {
   hipL: [-2.0, 0.15, -0.5, 0.5, -0.3, 0.8],
   hipR: [-2.0, 0.15, -0.5, 0.5, -0.8, 0.3],
@@ -68,13 +131,20 @@ const MUSCLE = {
   shoulderL: [11, 'arm'],
   shoulderR: [11, 'arm'],
   elbow: [10, 'arm'],
+  wristL: [8, 'arm'],
+  wristR: [8, 'arm'],
   hipL: [15, 'leg'],
   hipR: [15, 'leg'],
   knee: [15, 'leg'],
   ankle: [12, 'leg'],
 };
 // hinge fallback axes (rest frame) for straight limbs: positive rotation = flexion
-const HINGE_AXIS = { shinL: [1, 0, 0], shinR: [1, 0, 0], lArmL: [0, -1, 0], lArmR: [0, 1, 0] };
+const HINGE_AXIS = {
+  shinL: [1, 0, 0],
+  shinR: [1, 0, 0],
+  lArmL: [0, -1, 0],
+  lArmR: [0, 1, 0],
+};
 const REST_PARENT = {
   Spine: 'Hips',
   Spine1: 'Spine',
@@ -112,11 +182,11 @@ export const LIMB_PARTS = {
   leftarm: 'uArmL',
   leftupperarm: 'uArmL',
   leftforearm: 'lArmL',
-  lefthand: 'lArmL',
+  lefthand: 'handL',
   rightarm: 'uArmR',
   rightupperarm: 'uArmR',
   rightforearm: 'lArmR',
-  righthand: 'lArmR',
+  righthand: 'handR',
   leftleg: 'thighL',
   leftthigh: 'thighL',
   leftshin: 'shinL',
@@ -132,19 +202,23 @@ export const LIMB_PARTS = {
 const G = { T: 0x0004, AL: 0x0008, AR: 0x0010, LL: 0x0020, LR: 0x0040 };
 export const RAG_GROUP_MASK = 0x007c;
 const WORLD_BITS = 0xffff & ~RAG_GROUP_MASK;
-const groupsFor = (cls) => ((G[cls] << 16) | WORLD_BITS | (RAG_GROUP_MASK & ~G[cls])) >>> 0;
+const groupsFor = (cls) =>
+  ((G[cls] << 16) | WORLD_BITS | (RAG_GROUP_MASK & ~G[cls])) >>> 0;
 const AXIS = { x: 3, y: 4, z: 5 };
 const GRAV = 9.81;
+const FALL_PARTS = ['pelvis', 'chest', 'head', 'footL', 'footR'];
 
 // how long muscles keep their strength, by kind of hit (seconds), harder hits fade faster
 function fadeTime(kind, strength, lethal) {
   const s = THREE.MathUtils.clamp(strength ?? 0.6, 0, 1);
-  if (kind === 'car' || kind === 'explosion') return 0.5 + 0.2 * (1 - s);
-  if (kind === 'bullet') return lethal ? 0.75 - 0.25 * s : 0.9 - 0.3 * s;
   if (kind === 'fall') return 1.0;
+  if (HEAVY.has(kind)) return 0.5 + 0.2 * (1 - s);
+  if (kind === 'bullet') return lethal ? 0.75 - 0.25 * s : 0.9 - 0.3 * s;
   return 1.5 - 0.5 * s; // melee / push
 }
 const lethalOpt = (o) => o.lethal !== false;
+// violent whole-body impacts: short muscle fade, extra solver iterations, hard landing damping
+const HEAVY = new Set(['car', 'explosion', 'train', 'fall']);
 const smooth = (x) => {
   const t = Math.min(1, Math.max(0, x));
   return t * t * (3 - 2 * t);
@@ -186,13 +260,36 @@ function segFrame(dir, side) {
   }
   x.normalize();
   const z = new THREE.Vector3().crossVectors(x, y).normalize();
-  return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
+  return new THREE.Quaternion().setFromRotationMatrix(
+    new THREE.Matrix4().makeBasis(x, y, z),
+  );
+}
+
+// the hand capsule runs on along the forearm (palm length) when the rig has no finger bones to end it
+function handEnd(wrist, forearm) {
+  const dir = wrist.clone().sub(forearm.anchor);
+  if (dir.lengthSq() < 1e-6) dir.copy(forearm.dir);
+  return wrist.clone().addScaledVector(dir.normalize(), 0.09);
 }
 
 export function createRagdollSystem(game, maxActive = 6) {
   const { world, RAPIER } = game;
   const active = [];
-  const stats = { started: 0, frozen: 0, evicted: 0, recovered: 0 };
+  const stats = {
+    started: 0,
+    frozen: 0,
+    evicted: 0,
+    recovered: 0,
+    breaks: 0,
+    maxOver: 0,
+    overSteps: 0,
+    maxStretch: 0,
+    nan: 0,
+    blowups: 0,
+    gapFixes: 0,
+    hingeFixes: 0,
+    coneFixes: 0,
+  };
 
   function freeze(rd) {
     if (!rd || rd.frozen) return;
@@ -203,7 +300,10 @@ export function createRagdollSystem(game, maxActive = 6) {
     }
     rd.frozen = true;
     rd.settled = true;
-    rd.worldPose = rd.parts.map((p) => ({ b: p.bone, m: p.bone.matrixWorld.clone() }));
+    rd.worldPose = rd.parts.map((p) => ({
+      b: p.bone,
+      m: p.bone.matrixWorld.clone(),
+    }));
     for (const p of rd.parts) {
       try {
         world.removeRigidBody(p.body);
@@ -254,10 +354,13 @@ export function createRagdollSystem(game, maxActive = 6) {
     }
     character.root.updateMatrixWorld(true);
     const kind =
-      opts.kind || (opts.vel && Math.hypot(opts.vel.x, opts.vel.z) > 4 ? 'car' : 'melee');
+      opts.kind ||
+      (opts.vel && Math.hypot(opts.vel.x, opts.vel.z) > 4 ? 'car' : 'melee');
     const lethal = opts.lethal !== false; // callers say so; unknown = dead (no protective reflexes)
     const strength = opts.strength ?? 0.7;
     const vel = opts.vel || { x: 0, y: 0, z: 0 };
+    // momentum the body already had from its animation (walking, running, a throw): every part keeps it
+    const carry = opts.carry || { x: 0, y: 0, z: 0 };
     const rootQ = character.root.getWorldQuaternion(new THREE.Quaternion());
     const left = new THREE.Vector3(1, 0, 0).applyQuaternion(rootQ); // character faces +Z, its left is +X
     const rest = restWorld(character);
@@ -269,7 +372,9 @@ export function createRagdollSystem(game, maxActive = 6) {
       const b = character.getBone(n);
       if (b) feetY.push(b.getWorldPosition(_v).y);
     }
-    const groundY = feetY.length ? Math.min(...feetY) - 0.05 : character.root.position.y;
+    const groundY = feetY.length
+      ? Math.min(...feetY) - 0.05
+      : character.root.position.y;
     try {
       for (const [key, bn, en, rad0, parentKey, mass0, jt, cls] of PARTS) {
         // optional per-character fit (e.g. the player's mesh-fitted radii): character.ragdollRadii = { chest: 0.14, ... }
@@ -291,11 +396,9 @@ export function createRagdollSystem(game, maxActive = 6) {
             .clone()
             .add(new THREE.Vector3(0, 0, 0.14).applyQuaternion(rootQ))
             .setY(groundY + 0.04);
+        else if (key.startsWith('hand') && byKey[parentKey])
+          b = handEnd(a, byKey[parentKey]);
         else continue;
-        if (key.startsWith('lArm')) {
-          const hd = character.getBone(bn.replace('ForeArm', 'Hand'));
-          if (hd) b.addScaledVector(b.clone().sub(a).normalize(), 0.07);
-        } // forearm capsule covers the hand
         const dir = b.clone().sub(a);
         let len = dir.length();
         if (len < 0.02) {
@@ -307,10 +410,16 @@ export function createRagdollSystem(game, maxActive = 6) {
         // body orientation: rotation of the bone away from its rest pose, applied to the root frame
         bone.getWorldQuaternion(_q2);
         let B;
-        if (rest && rest[bn]) B = _q2.clone().multiply(rest[bn].clone().invert()).multiply(rootQ);
+        if (rest && rest[bn])
+          B = _q2.clone().multiply(rest[bn].clone().invert()).multiply(rootQ);
         else
           B = segFrame(dir, left)
-            .multiply(segFrame(new THREE.Vector3(0, 1, 0).applyQuaternion(rootQ), left).invert())
+            .multiply(
+              segFrame(
+                new THREE.Vector3(0, 1, 0).applyQuaternion(rootQ),
+                left,
+              ).invert(),
+            )
             .multiply(rootQ); // fallback: impact pose is neutral
         const pa = parentKey ? byKey[parentKey] : null;
         let hingeAxis = null,
@@ -320,18 +429,35 @@ export function createRagdollSystem(game, maxActive = 6) {
           // hinge: child frame = parent frame turned about the flexion axis only (forearm / shin twist goes to the bone offset)
           const pDir = pa.dir;
           const fb = HINGE_AXIS[key];
-          const fallbackW = new THREE.Vector3(fb[0], fb[1], fb[2]).applyQuaternion(pa.B0);
+          const fallbackW = new THREE.Vector3(
+            fb[0],
+            fb[1],
+            fb[2],
+          ).applyQuaternion(pa.B0);
           let ax = new THREE.Vector3().crossVectors(pDir, dir);
           const ang = Math.acos(THREE.MathUtils.clamp(pDir.dot(dir), -1, 1));
-          if (ang < 0.12 || ax.lengthSq() < 1e-6 || ax.clone().normalize().dot(fallbackW) < 0.3) {
+          if (
+            ang < 0.12 ||
+            ax.lengthSq() < 1e-6 ||
+            ax.clone().normalize().dot(fallbackW) < 0.3
+          ) {
             ax = fallbackW.clone();
-            hinge0 = ang * Math.sign(new THREE.Vector3().crossVectors(pDir, dir).dot(ax) || 1);
+            hinge0 =
+              ang *
+              Math.sign(
+                new THREE.Vector3().crossVectors(pDir, dir).dot(ax) || 1,
+              );
           } else {
             ax.normalize();
             hinge0 = ang;
           }
-          hingeAxis = ax.clone().applyQuaternion(pa.B0.clone().invert()).normalize(); // parent-local
-          B = pa.B0.clone().multiply(new THREE.Quaternion().setFromAxisAngle(hingeAxis, hinge0));
+          hingeAxis = ax
+            .clone()
+            .applyQuaternion(pa.B0.clone().invert())
+            .normalize(); // parent-local
+          B = pa.B0.clone().multiply(
+            new THREE.Quaternion().setFromAxisAngle(hingeAxis, hinge0),
+          );
         }
         const center = a.clone().addScaledVector(dir, len * 0.5);
         let colQ, half;
@@ -339,14 +465,20 @@ export function createRagdollSystem(game, maxActive = 6) {
           // wide torso pieces: capsule across the body (left-right)
           const across = left.clone();
           const up = dir.clone();
-          center.copy(a).addScaledVector(up, key === 'pelvis' ? len * 0.15 : len * 0.42);
+          center
+            .copy(a)
+            .addScaledVector(up, key === 'pelvis' ? len * 0.15 : len * 0.42);
           colQ = segFrame(across, up);
           half = key === 'pelvis' ? 0.075 : 0.085;
         } else {
           colQ = segFrame(dir, left);
           half = Math.max(0.02, len * 0.5 - rad * 0.6);
         }
-        const lv = new THREE.Vector3(vel.x, vel.y, vel.z);
+        const lv = new THREE.Vector3(
+          vel.x + carry.x,
+          vel.y + carry.y,
+          vel.z + carry.z,
+        );
         if (kind === 'car') {
           // bumper sweeps the legs, the upper body lags behind: the body rotates onto the hood
           const h = center.y - groundY,
@@ -359,16 +491,22 @@ export function createRagdollSystem(game, maxActive = 6) {
           .setLinvel(lv.x, lv.y, lv.z)
           .setLinearDamping(0.05)
           .setAngularDamping(
-            key.startsWith('foot') ? 3 : key.startsWith('lArm') || key === 'head' ? 1.0 : 0.5,
+            key.startsWith('foot')
+              ? 3
+              : key.startsWith('lArm') || key === 'head'
+                ? 1.0
+                : 0.5,
           )
           .setCcdEnabled(true)
           .setCanSleep(true); // user: a ragdoll lay half inside the road: CCD for every ragdoll so limbs cannot tunnel the thin road deck
         try {
-          desc.setAdditionalSolverIterations?.(kind === 'car' || kind === 'explosion' ? 6 : 2);
+          desc.setAdditionalSolverIterations?.(HEAVY.has(kind) ? 6 : 2);
         } catch (e) {
           /* older rapier */
         }
         const body = world.createRigidBody(desc);
+        // in the water (src/fx/water/buoyancy.js): a body barely floats; the thin capsules stand in for the full limb
+        body.userData = { buoyancy: { density: 990, drag: 1.4, angDrag: 1.5 } };
         const Binv = B.clone().invert();
         const cq = Binv.clone().multiply(colQ);
         const col = RAPIER.ColliderDesc.capsule(half, rad)
@@ -396,7 +534,10 @@ export function createRagdollSystem(game, maxActive = 6) {
           offP: _p.clone().sub(center).applyQuaternion(Binv),
           scale: _s.clone(),
           axisL: new THREE.Vector3(0, 1, 0).applyQuaternion(cq),
-          twistK: Math.min(1, (rad * rad) / 2 / ((len * len) / 12 + (rad * rad) / 4)),
+          twistK: Math.min(
+            1,
+            (rad * rad) / 2 / ((len * len) / 12 + (rad * rad) / 4),
+          ),
           parent: null,
           joint: null,
           rel0: null,
@@ -407,11 +548,21 @@ export function createRagdollSystem(game, maxActive = 6) {
           group: 'core',
           hingeAxis,
           hingeLim: null,
+          lim: null,
+          broken: null,
+          a1: null,
+          a2: null,
+          vyPrev: 0,
         };
         if (pa) {
           part.parent = pa;
-          const a1 = a.clone().sub(pa.c0).applyQuaternion(pa.B0.clone().invert());
+          const a1 = a
+            .clone()
+            .sub(pa.c0)
+            .applyQuaternion(pa.B0.clone().invert());
           const a2 = a.clone().sub(center).applyQuaternion(Binv);
+          part.a1 = a1.clone();
+          part.a2 = a2.clone();
           let jd;
           if (hingeAxis) {
             jd = RAPIER.JointData.revolute(
@@ -420,15 +571,19 @@ export function createRagdollSystem(game, maxActive = 6) {
               { x: hingeAxis.x, y: hingeAxis.y, z: hingeAxis.z },
             );
             const L = LIMITS[jt];
-            jd.limitsEnabled = true;
-            jd.limits = [Math.min(L[0], hinge0 - 0.05), Math.max(L[1], hinge0 + 0.05)];
-            hingeLim = jd.limits.slice();
+            hingeLim = [
+              Math.min(L[0], hinge0 - 0.05),
+              Math.max(L[1], hinge0 + 0.05),
+            ];
           } else
             jd = RAPIER.JointData.spherical(
               { x: a1.x, y: a1.y, z: a1.z },
               { x: a2.x, y: a2.y, z: a2.z },
             );
           const j = world.createImpulseJoint(jd, pa.body, body, true);
+          // Nov 20: limits on the JointData (jd.limitsEnabled / jd.limits) are ignored by this Rapier build, so knees
+          // and elbows had no hard stop at all (only the velocity guard). They are set on the joint itself.
+          if (hingeLim) j.setLimits(hingeLim[0], hingeLim[1]);
           try {
             j.setContactsEnabled(false);
           } catch (e) {
@@ -441,16 +596,25 @@ export function createRagdollSystem(game, maxActive = 6) {
             const L = opts.balance && BRACED[jt] ? BRACED[jt] : LIMITS[jt],
               r =
                 part.rel0.w < 0
-                  ? part.rel0.clone().set(-part.rel0.x, -part.rel0.y, -part.rel0.z, -part.rel0.w)
+                  ? part.rel0
+                      .clone()
+                      .set(
+                        -part.rel0.x,
+                        -part.rel0.y,
+                        -part.rel0.z,
+                        -part.rel0.w,
+                      )
                   : part.rel0;
             const cur = [
               2 * Math.asin(THREE.MathUtils.clamp(r.x, -1, 1)),
               2 * Math.asin(THREE.MathUtils.clamp(r.y, -1, 1)),
               2 * Math.asin(THREE.MathUtils.clamp(r.z, -1, 1)),
             ];
+            part.lim = [];
             ['x', 'y', 'z'].forEach((k, i) => {
               const lo = Math.min(L[i * 2], cur[i] - 0.05),
                 hi = Math.max(L[i * 2 + 1], cur[i] + 0.05);
+              part.lim.push([lo, hi]);
               try {
                 j.rawSet.jointSetLimits(j.handle, AXIS[k], lo, hi);
               } catch (e) {
@@ -507,6 +671,8 @@ export function createRagdollSystem(game, maxActive = 6) {
       // effective inertia at a few times the child's own keeps the impulses inside what 4+2 solver iterations resolve
       const Icom = p.mass * ((p.len * p.len) / 12 + (p.rad * p.rad) / 4);
       p.Ired = Math.max(0.002, Math.min((Ic * Ip) / (Ic + Ip), Icom * 1.5));
+      // uncapped effective inertia: what a break has to stop (energy at the limit)
+      p.Ieff = (Ic * Ip) / (Ic + Ip);
       p.sub = [...sub];
     }
     if (opts.spin && byKey.pelvis && kind !== 'car')
@@ -543,7 +709,12 @@ export function createRagdollSystem(game, maxActive = 6) {
           z: opts.hit.impulse.z * share,
         };
         try {
-          if (pt) tgt.body.applyImpulseAtPoint(I, { x: pt.x, y: pt.y, z: pt.z }, true);
+          if (pt)
+            tgt.body.applyImpulseAtPoint(
+              I,
+              { x: pt.x, y: pt.y, z: pt.z },
+              true,
+            );
           else tgt.body.applyImpulse(I, true);
         } catch (e) {
           /* ignore */
@@ -577,7 +748,9 @@ export function createRagdollSystem(game, maxActive = 6) {
       const d = opts.hit?.impulse
         ? vec(opts.hit.impulse).setY(0)
         : new THREE.Vector3(vel.x, 0, vel.z);
-      const side = opts.hit?.point ? opts.hit.point.clone().sub(byKey.pelvis.c0).dot(left) : 0;
+      const side = opts.hit?.point
+        ? opts.hit.point.clone().sub(byKey.pelvis.c0).dot(left)
+        : 0;
       if (hitPart && /R$/.test(hitPart.key)) weak = 'R';
       else if (hitPart && /L$/.test(hitPart.key)) weak = 'L';
       else if (Math.abs(side) > 0.04) weak = side > 0 ? 'L' : 'R';
@@ -614,9 +787,26 @@ export function createRagdollSystem(game, maxActive = 6) {
         0,
         1,
       ),
+      breaks: [],
+      peakE: {},
+      overBy: {}, // diagnostics: worst limit overshoot / anchor gap per part
+      stretchBy: {},
+      canBreak: opts.breaks !== false && !isMinor(character, opts.owner),
+      toughness: opts.toughness || 1,
+      maxOver: 0,
+      maxStretch: 0,
+      fallT: -1,
+      falls: 0,
     };
     active.push(rd);
     stats.started++;
+    BY_CHAR.set(character, rd);
+    rd.sys = api;
+    try {
+      HOOKS.onStart?.(rd, opts);
+    } catch (e) {
+      console.warn('[ragdoll] onStart hook', e);
+    }
     return rd;
   }
 
@@ -627,7 +817,7 @@ export function createRagdollSystem(game, maxActive = 6) {
     _pq = new THREE.Quaternion(),
     _cq = new THREE.Quaternion();
   function strengthOf(rd, p) {
-    if (rd.mode === 'balance') return p.gain;
+    if (rd.mode === 'balance') return p.gain * (p.broken ? 0.1 : 1);
     const t = rd.modeT;
     let F = rd.fade;
     if (rd.lethal && p.group === 'leg')
@@ -635,7 +825,8 @@ export function createRagdollSystem(game, maxActive = 6) {
     else if (rd.lethal && p.group === 'arm') F *= 0.8;
     else if (p.group === 'neck') F *= 1.15;
     const s = rd.floor + (1 - rd.floor) * (1 - smooth(t / F));
-    return s * p.gain;
+    // a broken joint has no muscle left to hold it
+    return s * p.gain * (p.broken ? 0.1 : 1);
   }
   function muscles(rd, h) {
     for (const p of rd.parts) {
@@ -682,7 +873,9 @@ export function createRagdollSystem(game, maxActive = 6) {
     const fL = rd.byKey.footL,
       fR = rd.byKey.footR;
     const planted = [fL, fR].filter(
-      (f) => footDown(rd, f) && !(rd.step && rd.step.foot === f && rd.step.t < rd.step.dur),
+      (f) =>
+        footDown(rd, f) &&
+        !(rd.step && rd.step.foot === f && rd.step.t < rd.step.dur),
     );
     const sup = (1 - smooth((rd.modeT - 1.2) / 0.5)) * (1 - 0.35 * rd.severity);
     if (!planted.length || sup <= 0) return;
@@ -758,10 +951,17 @@ export function createRagdollSystem(game, maxActive = 6) {
         Fsy = m * (160 * (ty - ft.y) - 22 * fv.y),
         Fsz = m * (160 * (tz - ft.z) - 22 * fv.z);
       const kf = sh ? f.mass / m : 1;
-      f.body.applyImpulse({ x: Fsx * h * kf, y: Fsy * h * kf, z: Fsz * h * kf }, true);
+      f.body.applyImpulse(
+        { x: Fsx * h * kf, y: Fsy * h * kf, z: Fsz * h * kf },
+        true,
+      );
       if (sh)
         sh.body.applyImpulse(
-          { x: Fsx * h * (1 - kf), y: Fsy * h * (1 - kf), z: Fsz * h * (1 - kf) },
+          {
+            x: Fsx * h * (1 - kf),
+            y: Fsy * h * (1 - kf),
+            z: Fsz * h * (1 - kf),
+          },
           true,
         );
       P.body.applyImpulse({ x: -Fsx * h, y: -Fsy * h, z: -Fsz * h }, true);
@@ -789,31 +989,352 @@ export function createRagdollSystem(game, maxActive = 6) {
     }
     return out.multiplyScalar(1 / rd.Mtot);
   }
-  // hinge guard: under heavy contact (a car on the legs) the solver can be overpowered and a knee / elbow pushed past
-  // its limit. Remove the child's relative spin that drives it further out and pull it back, every substep.
-  function hingeGuard(rd) {
+  // ---------------- joint watch (every fixed substep): breaks, limit guard, measurements
+  const _rq = new THREE.Quaternion(),
+    _pqi = new THREE.Quaternion(),
+    _wr = new THREE.Vector3(),
+    _wax = new THREE.Vector3();
+  const _ang = [0, 0, 0];
+  const UNIT = [
+    new THREE.Vector3(1, 0, 0),
+    new THREE.Vector3(0, 1, 0),
+    new THREE.Vector3(0, 0, 1),
+  ];
+  const OVER_TOL = 0.087; // 5 degrees: what counts as "past the limit" in stats.overSteps
+  // relative rotation of a part in its parent's frame (_rq, w >= 0) and the relative spin in that frame (_wr)
+  function relState(p) {
+    const pr = p.parent.body.rotation(),
+      cr = p.body.rotation();
+    _pqi.set(pr.x, pr.y, pr.z, pr.w).invert();
+    _rq.set(cr.x, cr.y, cr.z, cr.w).premultiply(_pqi);
+    if (_rq.w < 0) _rq.set(-_rq.x, -_rq.y, -_rq.z, -_rq.w);
+    const wc = p.body.angvel(),
+      wp = p.parent.body.angvel();
+    _wr.set(wc.x - wp.x, wc.y - wp.y, wc.z - wp.z).applyQuaternion(_pqi);
+  }
+  // Rapier limits a spherical axis on the imaginary part of the relative quaternion: angle = 2 asin(q[axis])
+  function axisAngles() {
+    _ang[0] = 2 * Math.asin(THREE.MathUtils.clamp(_rq.x, -1, 1));
+    _ang[1] = 2 * Math.asin(THREE.MathUtils.clamp(_rq.y, -1, 1));
+    _ang[2] = 2 * Math.asin(THREE.MathUtils.clamp(_rq.z, -1, 1));
+  }
+  function hingeAngle(p) {
+    const s = Math.sqrt(Math.max(0, 1 - _rq.w * _rq.w));
+    if (s < 1e-5) return 0;
+    const sign = Math.sign(
+      _rq.x * p.hingeAxis.x + _rq.y * p.hingeAxis.y + _rq.z * p.hingeAxis.z,
+    );
+    return 2 * Math.acos(Math.min(1, _rq.w)) * sign;
+  }
+  // one limited axis: break it when it is driven into a breakable side hard enough, then keep it inside its range
+  function watchAxis(rd, p, axis, a, rate, lim, localAxis, h) {
+    const B = BREAK[p.jt];
+    if (B && !p.broken && (!B.axes || B.axes.includes(axis))) {
+      const next = a + rate * h;
+      const into =
+        rate > 0
+          ? next > lim[1] - 0.05 && B.sides !== 'lo'
+          : next < lim[0] + 0.05;
+      if (into) {
+        const E = 0.5 * (p.Ieff || p.Ired) * rate * rate;
+        if (E > (rd.peakE[p.jt] || 0)) rd.peakE[p.jt] = +E.toFixed(1);
+        // not in the first two substeps: a hit lands on one part before the solver spreads it through the body
+        if (rd.canBreak && rd.substeps > 2 && E > B.e * rd.toughness)
+          breakAt(rd, p, axis, rate > 0 ? 'hi' : 'lo', rate, E);
+      }
+    }
+    const over = a > lim[1] ? a - lim[1] : a < lim[0] ? a - lim[0] : 0;
+    if (over === 0) return;
+    const ao = Math.abs(over);
+    if (ao > (rd.overBy[p.key]?.[0] || 0))
+      rd.overBy[p.key] = [
+        +ao.toFixed(3),
+        axis,
+        +rd.age.toFixed(2),
+        +a.toFixed(2),
+        lim.slice(),
+      ];
+    if (ao > rd.maxOver) rd.maxOver = ao;
+    if (ao > stats.maxOver) stats.maxOver = ao;
+    if (ao > OVER_TOL) stats.overSteps++;
+    // hinges are guarded from 0.02 rad; spherical limits only when Rapier has clearly lost them (its own soft
+    // limit sits a little outside and an early push would fight it and add energy)
+    const spherical = !p.hingeLim;
+    if (ao < (spherical ? 0.1 : 0.02)) return;
+    // heavy contact (a car on the legs) can overpower the solver: stop the spin that drives the joint further out
+    // and pull it back, on the child only (rad/s)
+    let dw = 0;
+    if (rate * over > 0) dw -= rate;
+    dw -= over * (spherical ? 6 : 12);
+    const pr = p.parent.body.rotation();
+    _wax.copy(localAxis).applyQuaternion(_q.set(pr.x, pr.y, pr.z, pr.w));
+    const wc = p.body.angvel();
+    p.body.setAngvel(
+      { x: wc.x + _wax.x * dw, y: wc.y + _wax.y * dw, z: wc.z + _wax.z * dw },
+      true,
+    );
+  }
+  // joints are soft under car / train sized impulses: a child whose anchor drifted more than 4 cm from its parent's is
+  // moved back onto it and loses the velocity that pulls them apart (parents come first in PARTS, so the fix carries
+  // down each limb). Keeps a ragdoll from stretching.
+  const GAP = 0.04;
+  function closeGap(p) {
+    const pt = p.parent.body.translation();
+    const pr = p.parent.body.rotation();
+    const ct = p.body.translation();
+    const cr = p.body.rotation();
+    _v.copy(p.a1)
+      .applyQuaternion(_q2.set(pr.x, pr.y, pr.z, pr.w))
+      .add(_v3.set(pt.x, pt.y, pt.z));
+    _v2
+      .copy(p.a2)
+      .applyQuaternion(_q2.set(cr.x, cr.y, cr.z, cr.w))
+      .add(_v3.set(ct.x, ct.y, ct.z));
+    _v.sub(_v2); // child anchor -> parent anchor
+    const gap = _v.length();
+    if (gap < GAP) return;
+    const k = (gap - GAP * 0.5) / gap;
+    p.body.setTranslation(
+      { x: ct.x + _v.x * k, y: ct.y + _v.y * k, z: ct.z + _v.z * k },
+      true,
+    );
+    _v.multiplyScalar(1 / gap);
+    const vc = p.body.linvel();
+    const vp = p.parent.body.linvel();
+    const away =
+      (vp.x - vc.x) * _v.x + (vp.y - vc.y) * _v.y + (vp.z - vc.z) * _v.z;
+    if (away > 0)
+      p.body.setLinvel(
+        { x: vc.x + _v.x * away, y: vc.y + _v.y * away, z: vc.z + _v.z * away },
+        true,
+      );
+    stats.gapFixes++;
+  }
+  // a hinge the solver let past its range (a car on the arm) is turned back into it about the joint's anchor,
+  // so a knee or elbow is never seen folded the wrong way (a broken one stays within its broken range)
+  const _hq = new THREE.Quaternion();
+  function clampHinge(p) {
+    relState(p);
+    const a = hingeAngle(p);
+    const L = p.hingeLim;
+    const over = a > L[1] ? a - L[1] : a < L[0] ? a - L[0] : 0;
+    if (Math.abs(over) < 0.06) return;
+    const pr = p.parent.body.rotation();
+    _q2.set(pr.x, pr.y, pr.z, pr.w);
+    _wax.copy(p.hingeAxis).applyQuaternion(_q2);
+    _hq.setFromAxisAngle(_wax, -over);
+    // pivot: the child's anchor in the world
+    const ct = p.body.translation();
+    const cr = p.body.rotation();
+    _q.set(cr.x, cr.y, cr.z, cr.w);
+    _v.copy(p.a2)
+      .applyQuaternion(_q)
+      .add(_v3.set(ct.x, ct.y, ct.z));
+    _v2.set(ct.x, ct.y, ct.z).sub(_v).applyQuaternion(_hq).add(_v);
+    _q.premultiply(_hq);
+    p.body.setTranslation({ x: _v2.x, y: _v2.y, z: _v2.z }, true);
+    p.body.setRotation({ x: _q.x, y: _q.y, z: _q.z, w: _q.w }, true);
+    // no spin further out
+    const wc = p.body.angvel();
+    const wp = p.parent.body.angvel();
+    const rel =
+      (wc.x - wp.x) * _wax.x + (wc.y - wp.y) * _wax.y + (wc.z - wp.z) * _wax.z;
+    if (rel * over > 0)
+      p.body.setAngvel(
+        {
+          x: wc.x - _wax.x * rel,
+          y: wc.y - _wax.y * rel,
+          z: wc.z - _wax.z * rel,
+        },
+        true,
+      );
+    stats.hingeFixes++;
+  }
+  // the same for cones and twists (shoulders, hips, wrists, ankles, spine, neck): Rapier limits each axis on the
+  // relative quaternion's imaginary part (sin of half the angle), so clamping those parts is the exact limit
+  const _cq2 = new THREE.Quaternion();
+  function clampCone(p) {
+    relState(p);
+    let changed = false;
+    const c = [_rq.x, _rq.y, _rq.z];
+    for (let i = 0; i < 3; i++) {
+      const lo = Math.sin(p.lim[i][0] / 2) - 0.03;
+      const hi = Math.sin(p.lim[i][1] / 2) + 0.03;
+      if (c[i] < lo) {
+        c[i] = lo;
+        changed = true;
+      } else if (c[i] > hi) {
+        c[i] = hi;
+        changed = true;
+      }
+    }
+    if (!changed) return;
+    const n2 = c[0] * c[0] + c[1] * c[1] + c[2] * c[2];
+    const k = n2 > 0.999 ? Math.sqrt(0.999 / n2) : 1;
+    _cq2.set(
+      c[0] * k,
+      c[1] * k,
+      c[2] * k,
+      Math.sqrt(Math.max(0, 1 - n2 * k * k)),
+    );
+    const pr = p.parent.body.rotation();
+    _q2.set(pr.x, pr.y, pr.z, pr.w);
+    const target = _q2.clone().multiply(_cq2);
+    const ct = p.body.translation();
+    const cr = p.body.rotation();
+    _q.set(cr.x, cr.y, cr.z, cr.w);
+    // pivot about the child's anchor
+    _v.copy(p.a2)
+      .applyQuaternion(_q)
+      .add(_v3.set(ct.x, ct.y, ct.z));
+    _hq.copy(target).multiply(_q.invert()); // world delta
+    _v2.set(ct.x, ct.y, ct.z).sub(_v).applyQuaternion(_hq).add(_v);
+    p.body.setTranslation({ x: _v2.x, y: _v2.y, z: _v2.z }, true);
+    p.body.setRotation(
+      { x: target.x, y: target.y, z: target.z, w: target.w },
+      true,
+    );
+    stats.coneFixes++;
+  }
+  // what the bones show each frame: joints closed and every joint inside its range (children follow their parents)
+  function settlePose(rd) {
     for (const p of rd.parts) {
-      if (!p.hingeLim || p.body.isSleeping()) continue;
-      const a = relAngle(p),
-        lo = p.hingeLim[0],
-        hi = p.hingeLim[1];
-      const over = a > hi ? a - hi : a < lo ? a - lo : 0;
-      if (Math.abs(over) < 0.02) continue;
-      _v2.copy(p.hingeAxis).applyQuaternion(quat(p.parent.body.rotation())); // world hinge axis
-      const wc = p.body.angvel(),
-        wp = p.parent.body.angvel();
-      const rel = (wc.x - wp.x) * _v2.x + (wc.y - wp.y) * _v2.y + (wc.z - wp.z) * _v2.z;
-      let dw = 0;
-      if (rel * over > 0) dw -= rel; // stop moving further past the limit
-      dw -= over * 12; // and come back (rad/s)
-      p.body.setAngvel({ x: wc.x + _v2.x * dw, y: wc.y + _v2.y * dw, z: wc.z + _v2.z * dw }, true);
+      if (!p.parent || !p.a1) continue;
+      if (p.body.isSleeping()) continue;
+      if (p.hingeLim) clampHinge(p);
+      else if (p.lim) clampCone(p);
+      closeGap(p);
+    }
+  }
+  function watchJoints(rd, h) {
+    rd.substeps = (rd.substeps || 0) + 1;
+    for (const p of rd.parts) {
+      if (!p.parent || !p.joint) continue;
+      if (p.body.isSleeping() && p.parent.body.isSleeping()) continue;
+      if (p.a1) closeGap(p);
+      relState(p);
+      if (p.hingeLim) {
+        const rate = _wr.dot(p.hingeAxis);
+        watchAxis(rd, p, 0, hingeAngle(p), rate, p.hingeLim, p.hingeAxis, h);
+      } else if (p.lim) {
+        axisAngles();
+        for (let i = 0; i < 3; i++) {
+          const rate = i === 0 ? _wr.x : i === 1 ? _wr.y : _wr.z;
+          watchAxis(rd, p, i, _ang[i], rate, p.lim[i], UNIT[i], h);
+        }
+      }
+    }
+  }
+  // open one side of a joint's limit to its broken range (a limited hyperextension) and report it
+  function breakAt(rd, p, axis, side, rate, energy = 0) {
+    const B = BREAK[p.jt];
+    if (!B || p.broken) return false;
+    try {
+      if (p.hingeLim) {
+        const L = p.hingeLim;
+        if (side === 'lo') L[0] -= B.open;
+        else L[1] += B.open;
+        if (p.joint.setLimits) p.joint.setLimits(L[0], L[1]);
+        else p.joint.rawSet.jointSetLimits(p.joint.handle, AXIS.x, L[0], L[1]);
+      } else if (p.lim) {
+        const L = p.lim[axis];
+        if (side === 'lo') L[0] = Math.max(-3.0, L[0] - B.open);
+        else L[1] = Math.min(3.0, L[1] + B.open);
+        const k = axis === 0 ? 'x' : axis === 1 ? 'y' : 'z';
+        p.joint.rawSet.jointSetLimits(p.joint.handle, AXIS[k], L[0], L[1]);
+      } else return false;
+    } catch (e) {
+      return false;
+    }
+    p.broken = { axis, side, t: rd.age, rate: Math.abs(rate) };
+    const rec = {
+      part: p.key,
+      joint: p.jt,
+      axis,
+      side,
+      rate: +Math.abs(rate).toFixed(1),
+      energy: Math.round(energy),
+      over: +(energy / (B.e * rd.toughness)).toFixed(2), // how far past the threshold (0 = scripted)
+      t: +rd.age.toFixed(2),
+    };
+    rd.breaks.push(rec);
+    stats.breaks++;
+    try {
+      const pt = p.parent.body.translation(),
+        pr = p.parent.body.rotation();
+      const at = p.a1
+        .clone()
+        .applyQuaternion(_q2.set(pr.x, pr.y, pr.z, pr.w))
+        .add(_v3.set(pt.x, pt.y, pt.z));
+      HOOKS.onBreak?.(rd, p, Object.assign({ point: at }, rec));
+    } catch (e) {
+      console.warn('[ragdoll] onBreak hook', e);
+    }
+    return true;
+  }
+  // scripted break (a grapple arm-bar, a train): the joint opens its broken range now, the impact supplies the motion
+  function breakJoint(rd, key, side = 'lo') {
+    const p = rd?.byKey?.[key];
+    if (!p || !p.parent || rd.frozen) return false;
+    const axis = p.hingeLim
+      ? 0
+      : p.jt === 'shoulderL' || p.jt === 'shoulderR'
+        ? 2
+        : 0;
+    return breakAt(rd, p, axis, side, 0);
+  }
+  // how far apart the two anchors of every joint are (a stretched ragdoll shows up here), metres
+  function stretchOf(rd) {
+    let worst = 0;
+    for (const p of rd.parts) {
+      if (!p.parent || !p.a1) continue;
+      const pt = p.parent.body.translation(),
+        pr = p.parent.body.rotation();
+      const ct = p.body.translation(),
+        cr = p.body.rotation();
+      _v.copy(p.a1)
+        .applyQuaternion(_q2.set(pr.x, pr.y, pr.z, pr.w))
+        .add(_v3.set(pt.x, pt.y, pt.z));
+      _v2
+        .copy(p.a2)
+        .applyQuaternion(_q2.set(cr.x, cr.y, cr.z, cr.w))
+        .add(_v3.set(ct.x, ct.y, ct.z));
+      const d = _v.distanceTo(_v2);
+      if (d > (rd.stretchBy[p.key]?.[0] || 0))
+        rd.stretchBy[p.key] = [+d.toFixed(3), +rd.age.toFixed(2)];
+      if (d > worst) worst = d;
+    }
+    return worst;
+  }
+  // landings: a core part whose fall is stopped hard reports one impact (bodyfall sound, blood smear)
+  function watchFalls(rd) {
+    for (const key of FALL_PARTS) {
+      const p = rd.byKey[key];
+      if (!p) continue;
+      const vy = p.body.linvel().y;
+      // a hard landing is stopped over two or three frames: keep the fastest fall speed until the part comes to rest
+      if (vy < -1.2) {
+        p.vyPrev = Math.min(p.vyPrev, vy);
+        continue;
+      }
+      const fall = p.vyPrev;
+      p.vyPrev = 0;
+      if (fall > -2.4) continue;
+      if (rd.age - rd.fallT < 0.18 || rd.falls >= 6) continue;
+      rd.fallT = rd.age;
+      rd.falls++;
+      try {
+        HOOKS.onFall?.(rd, p, p.body.translation(), -fall);
+      } catch (e) {
+        /* sound only */
+      }
     }
   }
   function ragdollFixed(h) {
     for (const rd of active) {
       if (rd.frozen) continue;
       try {
-        hingeGuard(rd);
+        watchJoints(rd, h);
         muscles(rd, h);
         if (rd.mode === 'balance') balanceForces(rd, h);
       } catch (e) {
@@ -840,7 +1361,10 @@ export function createRagdollSystem(game, maxActive = 6) {
         .applyQuaternion(ur)
         .add(vec(ut));
     cur.copy(vec(ut)).sub(ua).normalize();
-    const R = new THREE.Quaternion().setFromUnitVectors(cur, dirW.clone().normalize());
+    const R = new THREE.Quaternion().setFromUnitVectors(
+      cur,
+      dirW.clone().normalize(),
+    );
     const tgtW = R.multiply(ur);
     U.relT.copy(quat(ch.body.rotation()).invert().multiply(tgtW));
     U.gain = gain;
@@ -852,10 +1376,15 @@ export function createRagdollSystem(game, maxActive = 6) {
   function behave(rd, dt) {
     const P = rd.byKey.pelvis,
       C = rd.byKey.chest;
-    const chestUp = new THREE.Vector3(0, 1, 0).applyQuaternion(quat(C.body.rotation())).y;
+    const chestUp = new THREE.Vector3(0, 1, 0).applyQuaternion(
+      quat(C.body.rotation()),
+    ).y;
     const hgt = P.body.translation().y - rd.groundY;
     if (rd.mode === 'balance') {
-      const legs = { L: ['thighL', 'shinL', 'footL'], R: ['thighR', 'shinR', 'footR'] };
+      const legs = {
+        L: ['thighL', 'shinL', 'footL'],
+        R: ['thighR', 'shinR', 'footR'],
+      };
       const t = rd.modeT;
       // hit leg goes weak for a moment (knee gives), the other braces
       const weakK = t < 0.35 ? 0.4 : 1;
@@ -875,10 +1404,15 @@ export function createRagdollSystem(game, maxActive = 6) {
       const cap = new THREE.Vector3(cp.x + cv.x * tc, 0, cp.z + cv.z * tc);
       const fLp = rd.byKey.footL.body.translation(),
         fRp = rd.byKey.footR.body.translation();
-      const sup = new THREE.Vector3((fLp.x + fRp.x) / 2, 0, (fLp.z + fRp.z) / 2);
+      const sup = new THREE.Vector3(
+        (fLp.x + fRp.x) / 2,
+        0,
+        (fLp.z + fRp.z) / 2,
+      );
       const off = cap.clone().sub(sup);
       if (
-        (!rd.step || (rd.step.t >= rd.step.dur + 0.05 && (rd.steps || 0) < 3)) &&
+        (!rd.step ||
+          (rd.step.t >= rd.step.dur + 0.05 && (rd.steps || 0) < 3)) &&
         t > 0.08 &&
         (off.length() > 0.16 || vh > 0.45)
       ) {
@@ -935,7 +1469,9 @@ export function createRagdollSystem(game, maxActive = 6) {
       if (falling) {
         let fd = new THREE.Vector3(cv.x, 0, cv.z);
         if (fd.lengthSq() < 0.04)
-          fd = new THREE.Vector3(0, 0, 1).applyQuaternion(quat(C.body.rotation())).setY(0);
+          fd = new THREE.Vector3(0, 0, 1)
+            .applyQuaternion(quat(C.body.rotation()))
+            .setY(0);
         if (fd.lengthSq() < 1e-4) fd.set(0, 0, 1);
         fd.normalize();
         const fwdBody = new THREE.Vector3(0, 0, 1)
@@ -943,18 +1479,25 @@ export function createRagdollSystem(game, maxActive = 6) {
           .setY(0)
           .normalize();
         const back = fwdBody.dot(fd) < -0.3;
-        const leftW = new THREE.Vector3(1, 0, 0).applyQuaternion(quat(C.body.rotation()));
+        const leftW = new THREE.Vector3(1, 0, 0).applyQuaternion(
+          quat(C.body.rotation()),
+        );
         for (const s of ['L', 'R']) {
           const d = fd
             .clone()
             .multiplyScalar(back ? 0.45 : 0.75)
             .add(new THREE.Vector3(0, -0.85, 0))
-            .addScaledVector(leftW, (s === 'L' ? 1 : -1) * (back ? 0.55 : 0.25));
+            .addScaledVector(
+              leftW,
+              (s === 'L' ? 1 : -1) * (back ? 0.55 : 0.25),
+            );
           setArmReach(rd, s, d, back ? 0.2 : 0.35, 1.6);
         }
         const H = rd.byKey.head;
         if (H && back) {
-          H.relT.copy(H.rel0).multiply(_q2.setFromAxisAngle(new THREE.Vector3(1, 0, 0), 0.45));
+          H.relT
+            .copy(H.rel0)
+            .multiply(_q2.setFromAxisAngle(new THREE.Vector3(1, 0, 0), 0.45));
           H.gain = 1.4;
         }
       } else if (!rd.protectDone) {
@@ -970,7 +1513,9 @@ export function createRagdollSystem(game, maxActive = 6) {
   }
   function relAngle(p) {
     const r = p.parent
-      ? quat(p.parent.body.rotation()).invert().multiply(quat(p.body.rotation()))
+      ? quat(p.parent.body.rotation())
+          .invert()
+          .multiply(quat(p.body.rotation()))
       : null;
     if (!r) return 0;
     if (r.w < 0) r.set(-r.x, -r.y, -r.z, -r.w);
@@ -978,7 +1523,10 @@ export function createRagdollSystem(game, maxActive = 6) {
     const ang = 2 * Math.acos(Math.min(1, r.w));
     return s < 1e-5
       ? 0
-      : ang * Math.sign(r.x * p.hingeAxis.x + r.y * p.hingeAxis.y + r.z * p.hingeAxis.z);
+      : ang *
+          Math.sign(
+            r.x * p.hingeAxis.x + r.y * p.hingeAxis.y + r.z * p.hingeAxis.z,
+          );
   }
 
   function drive(rd) {
@@ -1014,7 +1562,8 @@ export function createRagdollSystem(game, maxActive = 6) {
         if (t.y < min) {
           p.body.setTranslation({ x: t.x, y: min, z: t.z }, true);
           const v = p.body.linvel();
-          if (v.y < 0) p.body.setLinvel({ x: v.x * 0.8, y: 0, z: v.z * 0.8 }, true);
+          if (v.y < 0)
+            p.body.setLinvel({ x: v.x * 0.8, y: 0, z: v.z * 0.8 }, true);
         }
       } catch (e) {
         /* query only */
@@ -1028,15 +1577,18 @@ export function createRagdollSystem(game, maxActive = 6) {
   function unstable(rd) {
     const c = rd.byKey.pelvis.body.translation();
     if (!Number.isFinite(c.x + c.y + c.z)) return 'nan';
-    if (Math.abs(c.y - rd.groundY) > 60) return 'flung ' + (c.y - rd.groundY).toFixed(0);
+    if (Math.abs(c.y - rd.groundY) > 60)
+      return 'flung ' + (c.y - rd.groundY).toFixed(0);
     for (const p of rd.parts) {
       const t = p.body.translation(),
         v = p.body.linvel(),
         r = p.body.rotation(),
         sp = Math.hypot(v.x, v.y, v.z);
-      if (!Number.isFinite(t.x + t.y + t.z + r.x + r.y + r.z + r.w + sp)) return 'nan';
+      if (!Number.isFinite(t.x + t.y + t.z + r.x + r.y + r.z + r.w + sp))
+        return 'nan';
       if (sp > 70) return 'speed ' + sp.toFixed(0);
-      if (Math.hypot(t.x - c.x, t.y - c.y, t.z - c.z) > 2.6) return 'stretched ' + p.key; // no body part is 2.6 m from the pelvis
+      if (Math.hypot(t.x - c.x, t.y - c.y, t.z - c.z) > 2.6)
+        return 'stretched ' + p.key; // no body part is 2.6 m from the pelvis
     }
     return null;
   }
@@ -1056,7 +1608,10 @@ export function createRagdollSystem(game, maxActive = 6) {
       rd.parts.forEach((p, i) => {
         const o = i * 7;
         p.body.setTranslation({ x: a[o], y: a[o + 1], z: a[o + 2] }, false);
-        p.body.setRotation({ x: a[o + 3], y: a[o + 4], z: a[o + 5], w: a[o + 6] }, false);
+        p.body.setRotation(
+          { x: a[o + 3], y: a[o + 4], z: a[o + 5], w: a[o + 6] },
+          false,
+        );
         p.body.setLinvel({ x: 0, y: 0, z: 0 }, false);
         p.body.setAngvel({ x: 0, y: 0, z: 0 }, false);
       });
@@ -1077,8 +1632,13 @@ export function createRagdollSystem(game, maxActive = 6) {
       }
       if (bad) {
         rd.why = 'blowup ' + bad;
-        stats.blowups = (stats.blowups || 0) + 1;
-        console.warn('[ragdoll] unstable (' + bad + '), back to the last sane pose and frozen');
+        stats.blowups++;
+        if (bad === 'nan') stats.nan++;
+        console.warn(
+          '[ragdoll] unstable (' +
+            bad +
+            '), back to the last sane pose and frozen',
+        );
         try {
           if (backToSane(rd)) drive(rd);
         } catch (e) {
@@ -1092,10 +1652,19 @@ export function createRagdollSystem(game, maxActive = 6) {
       } catch (e) {
         console.warn('[ragdoll] behave', e);
       }
+      try {
+        settlePose(rd);
+      } catch (e) {
+        /* body removed mid-frame */
+      }
       drive(rd);
       floorGuard(rd);
       try {
         keepSane(rd);
+        watchFalls(rd);
+        const st = stretchOf(rd);
+        if (st > rd.maxStretch) rd.maxStretch = st;
+        if (st > stats.maxStretch) stats.maxStretch = st;
       } catch (e) {
         /* */
       }
@@ -1111,11 +1680,19 @@ export function createRagdollSystem(game, maxActive = 6) {
       }
       if (rd.mode === 'balance') {
         rd.still = 0;
+        // perf (Nov 20): a ragdoll that kept its balance was never frozen (the age limits below are skipped here): its 14
+        // bodies twitched awake for good, ~100 m away after the player left (Rapier step census near Nico's house).
+        // After 15 s it is frozen like the others (it then reads as settled and the ped gets up from that pose).
+        if (rd.age > 15) {
+          rd.why = 'balance timeout ' + rd.age.toFixed(2);
+          freeze(rd);
+        }
         continue;
       }
       // car victims: once down on the road the tumble is damped hard (no cartwheeling across the street)
       if (
-        (rd.kind === 'car' || rd.kind === 'explosion') &&
+        HEAVY.has(rd.kind) &&
+        rd.kind !== 'fall' &&
         !rd.landDamped &&
         rd.modeT > 0.6 &&
         rd.byKey.pelvis.body.translation().y - rd.groundY < 0.45
@@ -1142,7 +1719,9 @@ export function createRagdollSystem(game, maxActive = 6) {
     const ch = rd?.byKey?.chest;
     if (!ch) return null;
     if (rd.frozen) return rd.lastChestFwd || null;
-    return (rd.lastChestFwd = new THREE.Vector3(0, 0, 1).applyQuaternion(quat(ch.body.rotation())));
+    return (rd.lastChestFwd = new THREE.Vector3(0, 0, 1).applyQuaternion(
+      quat(ch.body.rotation()),
+    ));
   }
   // pose summary for get-up / recovery: pelvis + head world positions, lying face up?, facing yaw
   function poseInfo(rd) {
@@ -1186,9 +1765,62 @@ export function createRagdollSystem(game, maxActive = 6) {
   }
   const isSettled = (rd) => !!rd && (rd.frozen || rd.settled);
   // ready to get up: lying still for half a second (the get-up starts from a settled pose, not from a timer)
-  const readyToGetUp = (rd) => !!rd && !rd.lethal && (rd.frozen || (rd.settled && rd.still > 0.5));
-  return {
+  const readyToGetUp = (rd) =>
+    !!rd && !rd.lethal && (rd.frozen || (rd.settled && rd.still > 0.5));
+  // a hit on a body that is already down: the impulse lands on the nearest part, opts.vel moves every part
+  function push(rd, impulse, point, opts = {}) {
+    if (!rd || rd.frozen) return false;
+    let tgt = opts.part ? rd.byKey[opts.part] : null;
+    if (!tgt && point) {
+      let bd = Infinity;
+      for (const p of rd.parts) {
+        const t = p.body.translation();
+        const d =
+          (t.x - point.x) ** 2 + (t.y - point.y) ** 2 + (t.z - point.z) ** 2;
+        if (d < bd) {
+          bd = d;
+          tgt = p;
+        }
+      }
+    }
+    tgt ||= rd.byKey.chest || rd.parts[0];
+    try {
+      for (const p of rd.parts) {
+        if (opts.vel) {
+          const v = p.body.linvel();
+          p.body.setLinvel(
+            { x: v.x + opts.vel.x, y: v.y + opts.vel.y, z: v.z + opts.vel.z },
+            true,
+          );
+        } else p.body.wakeUp();
+      }
+      if (impulse) {
+        const I = { x: impulse.x, y: impulse.y, z: impulse.z };
+        if (point)
+          tgt.body.applyImpulseAtPoint(
+            I,
+            { x: point.x, y: point.y, z: point.z },
+            true,
+          );
+        else tgt.body.applyImpulse(I, true);
+      }
+    } catch (e) {
+      return false;
+    }
+    rd.still = 0;
+    rd.settled = false;
+    rd.landDamped = false;
+    if (opts.kind) rd.kind = opts.kind;
+    if (opts.lethal) {
+      rd.lethal = true;
+      rd.protect = false;
+    }
+    return true;
+  }
+  const api = {
     start,
+    push,
+    breakJoint,
     update,
     remove,
     handoff,
@@ -1202,4 +1834,6 @@ export function createRagdollSystem(game, maxActive = 6) {
     stats,
     maxActive,
   };
+  SYSTEMS.add(api);
+  return api;
 }

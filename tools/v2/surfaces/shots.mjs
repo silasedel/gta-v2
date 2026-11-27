@@ -74,10 +74,17 @@ const only = o.only ? String(o.only).split(',') : Object.keys(SPOTS);
 const rep = { set: SET, when: new Date().toISOString(), shots: {} };
 
 await withBrowser(
-  { width: +(o.w || 1920), height: +(o.h || 1080), maxSeconds: +(o.max || 1800) },
+  {
+    width: +(o.w || 1920),
+    height: +(o.h || 1080),
+    maxSeconds: +(o.max || 1800),
+  },
   async (b) => {
     await b.goto('http://127.0.0.1:5200/?mute' + (o.q || ''));
-    await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      480,
+    );
     if (!(await startGame(b))) console.log('WARN: title did not close');
     await b.eval(
       `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; return 1; })()`,
@@ -120,7 +127,9 @@ await withBrowser(
         await b.sleep(1500);
       }
       r.on = await perf();
-      await b.screenshot(path.join(DIR, `${SET}_${id}${o.ab ? '_on' : ''}.png`));
+      await b.screenshot(
+        path.join(DIR, `${SET}_${id}${o.ab ? '_on' : ''}.png`),
+      );
       if (o.still) {
         await b.sleep(700);
         await b.screenshot(path.join(DIR, `${SET}_${id}_still.png`));
@@ -129,10 +138,15 @@ await withBrowser(
       console.log(id, JSON.stringify(r));
     }
     rep.errors = [...new Set(b.errors)].slice(0, 30);
-    rep.warn = b.logs.filter((l) => /surfaces|shader|THREE\.WebGLProgram/i.test(l)).slice(0, 20);
+    rep.warn = b.logs
+      .filter((l) => /surfaces|shader|THREE\.WebGLProgram/i.test(l))
+      .slice(0, 20);
     if (rep.errors.length) console.log('ERRORS', rep.errors.join('\n'));
     if (rep.warn.length) console.log('WARN', rep.warn.join('\n'));
   },
 );
 fs.mkdirSync('docs/v2/reports', { recursive: true });
-fs.writeFileSync(`docs/v2/reports/surfaces-${SET}.json`, JSON.stringify(rep, null, 2));
+fs.writeFileSync(
+  `docs/v2/reports/surfaces-${SET}.json`,
+  JSON.stringify(rep, null, 2),
+);

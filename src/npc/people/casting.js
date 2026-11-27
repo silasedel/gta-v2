@@ -14,6 +14,7 @@ export const LOOKS = [
   'swim',
   'sport',
   'rugged',
+  'redneck',
   'worker',
   'street',
   'gang',
@@ -89,11 +90,12 @@ const PATTERNS = [
 //   business: suits, office shirts, blazers         evening: club dresses, dressed-up night people
 //   casual:   plain everyday clothes (the neutral pool)   tourist: resort shirts, sundresses, vacation wear
 //   beach:    beachwear that walks the street        swim: swimsuits (sand and water only, see lookWeight)
-//   sport:    joggers, gym people                    rugged: fishermen, farmers, hunters, worn outdoor work clothes
+//   sport:    joggers, gym people                    rugged: fishermen, boat owners, guides, worn outdoor clothes
+//   redneck:  hunters, farmers, swamp poachers (Nov 20: the rural areas only)
 //   worker:   trades in work gear (construction, delivery, mechanics, boat captains)
 //   street:   rough city looks (hoodies, leather, worn layers)    gang: crews (placed by their own role only)
 //   staff:    service uniforms off shift (cashier, cook, maid)    uniform: medics, guards (police have their own hook)
-export const ALLOW = {
+export const ALLOW_OLD = {
   upscale: {
     business: 1,
     evening: 0.6,
@@ -115,7 +117,14 @@ export const ALLOW = {
     uniform: 0.2,
     beach: 0.1,
   },
-  rough: { street: 1, casual: 0.8, worker: 0.7, sport: 0.3, staff: 0.2, uniform: 0.1 },
+  rough: {
+    street: 1,
+    casual: 0.8,
+    worker: 0.7,
+    sport: 0.3,
+    staff: 0.2,
+    uniform: 0.1,
+  },
   beach: {
     tourist: 1,
     beach: 1,
@@ -146,10 +155,111 @@ export const ALLOW = {
     street: 0.15,
     staff: 0.15,
   },
-  rural: { rugged: 1, worker: 0.8, casual: 0.5, tourist: 0.15, sport: 0.1, street: 0.1 },
+  rural: {
+    rugged: 1,
+    worker: 0.8,
+    casual: 0.5,
+    tourist: 0.15,
+    sport: 0.1,
+    street: 0.1,
+  },
   industrial: { worker: 1, casual: 0.3, street: 0.3, staff: 0.1, uniform: 0.1 },
-  airport: { tourist: 1, casual: 0.8, worker: 0.4, staff: 0.3, uniform: 0.2, sport: 0.1 },
+  airport: {
+    tourist: 1,
+    casual: 0.8,
+    worker: 0.4,
+    staff: 0.3,
+    uniform: 0.2,
+    sport: 0.1,
+  },
 };
+
+// Nov 20 (user, npc_group_keys: "rednecks only in the Everglades, business people downtown and in Brickell, beach
+// and tourist types on the beaches, locals and fishermen in the Keys; strict, with a small chance of outsiders").
+// These weights are the SHARE of each look class among the people cast at a spot (cast.js picks the class first,
+// in proportion to these numbers, then the person), so they read as percentages. Values of 1-3 are the outsiders.
+//   redneck: hunters, farmers, swamp poachers (rugged people whose role is hunter / farmer / poacher)
+//   rugged:  the coastal rugged people left: fishermen, boat owners, airboat guides, rangers, rough locals
+// '?npc20=0' = the previous table (ALLOW_OLD) and the previous best-score pick.
+export const ALLOW = {
+  upscale: {
+    business: 46,
+    casual: 16,
+    evening: 8,
+    tourist: 9,
+    sport: 8,
+    staff: 6,
+    worker: 4,
+    uniform: 2,
+    street: 1,
+  },
+  urban: {
+    casual: 34,
+    tourist: 16,
+    street: 14,
+    sport: 10,
+    evening: 8,
+    worker: 8,
+    staff: 5,
+    business: 3,
+    uniform: 2,
+  },
+  rough: { street: 40, casual: 30, worker: 18, sport: 6, staff: 4, uniform: 2 },
+  beach: {
+    tourist: 34,
+    beach: 30,
+    casual: 14,
+    sport: 12,
+    evening: 5,
+    staff: 3,
+    street: 1,
+    business: 1,
+  },
+  suburb: {
+    casual: 50,
+    sport: 14,
+    worker: 12,
+    tourist: 6,
+    street: 6,
+    staff: 6,
+    uniform: 3,
+    business: 3,
+  },
+  keys: {
+    rugged: 32,
+    casual: 26,
+    tourist: 22,
+    beach: 9,
+    worker: 7,
+    sport: 2,
+    // (0.3: a redneck is about 1 in 300 people here; in a group of locals about 1 in 100)
+    redneck: 0.3,
+    business: 1,
+  },
+  rural: {
+    redneck: 40,
+    rugged: 26,
+    worker: 16,
+    casual: 14,
+    tourist: 3,
+    sport: 1,
+  },
+  industrial: { worker: 60, casual: 20, street: 12, staff: 5, uniform: 3 },
+  airport: {
+    tourist: 44,
+    casual: 26,
+    worker: 12,
+    staff: 8,
+    business: 6,
+    uniform: 4,
+  },
+};
+// '?npc20=0': every Nov 20 NPC change off (casting, groups, conversation poses, chats, rural people)
+export const NPC20 = !(
+  typeof location !== 'undefined' && /[?&]npc20=0\b/.test(location.search)
+);
+const TABLE = NPC20 ? ALLOW : ALLOW_OLD;
+const REDNECK_ROLE = /^(hunter|farmer|poacher)$/;
 
 // zones where anybody may walk (the look rules apply); every other "zone" is a job / venue role with its own people
 const PUBLIC =
@@ -177,7 +287,8 @@ export function areaType(district, zone, pos) {
   if (a) return a;
   // open water / unnamed ground: the zone decides
   if (zone === 'business' || zone === 'downtown') return 'upscale';
-  if (zone === 'nightlife' || zone === 'night' || zone === 'commercial') return 'urban';
+  if (zone === 'nightlife' || zone === 'night' || zone === 'commercial')
+    return 'urban';
   if (zone === 'water') return 'beach';
   return 'suburb';
 }
@@ -185,6 +296,8 @@ export function areaType(district, zone, pos) {
 /** look class of an index row (rows without a "look" get one from their role / places, so a new model is never unclassed) */
 export function lookOf(p) {
   if (!p) return NEUTRAL;
+  if (p.look === 'rugged' && NPC20 && REDNECK_ROLE.test(String(p.role || '')))
+    return 'redneck';
   if (p.look) return p.look;
   const pl = p.places || [],
     role = String(p.role || ''),
@@ -199,7 +312,8 @@ export function lookOf(p) {
   )
     return 'uniform';
   if (role === 'gang' || has('gang')) return 'gang';
-  if (/business|office|finance|detective/.test(role) || pl[0] === 'business') return 'business';
+  if (/business|office|finance|detective/.test(role) || pl[0] === 'business')
+    return 'business';
   if (
     /fisher|farmer|hunter|guide|ranger/.test(role) ||
     pl[0] === 'rural' ||
@@ -209,9 +323,19 @@ export function lookOf(p) {
     return 'rugged';
   if (has('swim')) return 'swim';
   if (pl[0] === 'beach') return 'beach';
-  if (pl[0] === 'work' || pl[0] === 'port' || pl[0] === 'industrial' || pl[0] === 'dock')
+  if (
+    pl[0] === 'work' ||
+    pl[0] === 'port' ||
+    pl[0] === 'industrial' ||
+    pl[0] === 'dock'
+  )
     return 'worker';
-  if (pl[0] === 'shop_staff' || pl[0] === 'kitchen' || pl[0] === 'bar' || pl[0] === 'hotel_staff')
+  if (
+    pl[0] === 'shop_staff' ||
+    pl[0] === 'kitchen' ||
+    pl[0] === 'bar' ||
+    pl[0] === 'hotel_staff'
+  )
     return 'staff';
   if (pl[0] === 'nightlife') return 'evening';
   if (pl[0] === 'sport') return 'sport';
@@ -226,12 +350,31 @@ export function lookWeight(look, ctx = {}) {
     act = ctx.act;
   if (!isPublicZone(zone)) return 1; // job / venue roles: the role's own people
   if (look === 'gang') return 0; // crews only through their own role
-  const sand = zone === 'beach' || zone === 'water' || BEACH_ACT.test(act || '');
-  if (look === 'swim') return sand ? 1 : 0; // swimsuits never leave the sand
+  const sand =
+    zone === 'beach' || zone === 'water' || BEACH_ACT.test(act || '');
+  // (Nov 20 table: shares in percent, returned as 0..1 like the old table)
+  const unit = NPC20 ? 0.01 : 1;
+  const sandShare = NPC20 ? 0.3 : 1;
+  if (look === 'swim') return sand ? sandShare : 0; // swimsuits never leave the sand
   if (BEACH_ACT.test(act || '')) return look === 'beach' ? 1 : 0;
-  const T = ALLOW[ctx.area] || ALLOW.suburb;
-  let w = T[look] || 0;
+  const T = TABLE[ctx.area] || TABLE.suburb;
+  let w = (T[look] || 0) * unit;
   if (look === 'evening' && !ctx.night) w *= 0.35; // dressed-up people mostly after dark
-  if (look === 'beach' && sand && ctx.area !== 'rural') w = Math.max(w, 1);
+  if (look === 'beach' && sand && ctx.area !== 'rural')
+    w = Math.max(w, sandShare);
   return w;
+}
+
+// Nov 20: the look class of the next person at a spot, rolled in proportion to its share there (ALLOW). `looks` and
+// `weights` are parallel arrays of the classes that have at least one fitting person; returns an index into them.
+export function rollLook(looks, weights, n = looks.length) {
+  let sum = 0;
+  for (let i = 0; i < n; i++) sum += weights[i];
+  if (!(sum > 0)) return -1;
+  let r = Math.random() * sum;
+  for (let i = 0; i < n; i++) {
+    r -= weights[i];
+    if (r <= 0) return i;
+  }
+  return n - 1;
 }

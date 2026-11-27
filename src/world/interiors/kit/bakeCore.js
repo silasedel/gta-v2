@@ -100,7 +100,11 @@ export function* bakeGen(input, slice = 4000) {
   for (const L of lights) {
     let ri = roomOf(L.p[0], L.p[1], L.p[2]);
     if (ri < 0 && L.d)
-      ri = roomOf(L.p[0] + L.d[0] * 0.4, L.p[1] + L.d[1] * 0.4, L.p[2] + L.d[2] * 0.4);
+      ri = roomOf(
+        L.p[0] + L.d[0] * 0.4,
+        L.p[1] + L.d[1] * 0.4,
+        L.p[2] + L.d[2] * 0.4,
+      );
     if (ri < 0) continue;
     const r = rooms[ri],
       w = r.x1 - r.x0,
@@ -108,7 +112,11 @@ export function* bakeGen(input, slice = 4000) {
       h = r.y1 - r.y0,
       A = 2 * (w * d + w * h + d * h);
     const flux =
-      ((L.type === 'omni' ? 12.57 : L.type === 'area' ? 3.14 : 6.28 * (1 - (L.cone || 0.7))) *
+      ((L.type === 'omni'
+        ? 12.57
+        : L.type === 'area'
+          ? 3.14
+          : 6.28 * (1 - (L.cone || 0.7))) *
         bounce *
         (L.amb ?? 1)) /
       A;

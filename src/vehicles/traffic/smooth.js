@@ -42,7 +42,11 @@ export function smoothAiControls(v, dt) {
   } catch (e) {
     yawRate = 0;
   }
-  const want = clamp((c.steer || 0) - yawRate * clamp(spd / 30, 0, 0.35), -1, 1);
+  const want = clamp(
+    (c.steer || 0) - yawRate * clamp(spd / 30, 0, 0.35),
+    -1,
+    1,
+  );
   const tau = spd > 12 ? 0.22 : 0.12; // seconds; slower hands at speed
   const k = 1 - Math.exp(-dt / tau);
   let next = sm.steer + (want - sm.steer) * k;

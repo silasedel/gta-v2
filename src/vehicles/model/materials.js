@@ -76,14 +76,17 @@ export function grimeTexture() {
         tot2 += amp;
         amp *= 0.5;
       }
-      data[o] = Math.round(255 * Math.min(1, Math.max(0, (f / tot - 0.2) / 0.6)));
+      data[o] = Math.round(
+        255 * Math.min(1, Math.max(0, (f / tot - 0.2) / 0.6)),
+      );
       data[o + 1] = Math.round(255 * sample(speck, 128, u * 128, v * 128));
       // streaks: strongly stretched along v (use as vertical run-off when sampled with (z, y))
       data[o + 2] = Math.round(
         255 *
           Math.min(
             1,
-            sample(streak, 64, u * 64, v * 3) * 0.7 + sample(streak2, 16, u * 16, v * 2) * 0.5,
+            sample(streak, 64, u * 64, v * 3) * 0.7 +
+              sample(streak2, 16, u * 16, v * 2) * 0.5,
           ),
       );
       // rust cells: ridged noise -> blotchy islands with hard-ish edges
@@ -319,7 +322,9 @@ function injectWear(mat) {
     shader.fragmentShader = shader.fragmentShader
       .replace(
         '#include <common>',
-        '#include <common>\n' + (R3PAINT ? '#define R3PAINT\n' : '') + WEAR_FRAG_DECL,
+        '#include <common>\n' +
+          (R3PAINT ? '#define R3PAINT\n' : '') +
+          WEAR_FRAG_DECL,
       )
       .replace(
         '#include <color_fragment>',
@@ -346,7 +351,8 @@ function injectWear(mat) {
         '#include <clearcoat_normal_fragment_maps>\n  #ifdef USE_CLEARCOAT\n  if (wetBead > 0.0) clearcoatNormal = normalize(clearcoatNormal + vec3(wetGrad * 0.9, 0.0));\n  { float opd = 1.0 - smoothstep(2.5, 7.0, length(vViewPosition)); if (opd > 0.0) { vec4 op = texture2D(uGrime, vWearPos.xz * 37.0 + vWearPos.yy * 23.0); clearcoatNormal = normalize(clearcoatNormal + vec3((op.gb - 0.5) * 0.012 * opd, 0.0)); } }\n  #endif',
       );
   };
-  mat.customProgramCacheKey = () => (R3PAINT ? 'ps-wear-v12-r3' : 'ps-wear-v10');
+  mat.customProgramCacheKey = () =>
+    R3PAINT ? 'ps-wear-v12-r3' : 'ps-wear-v10';
 }
 
 // Shared wetness for every car paint (0 dry .. 1 soaked, with beads).  Weather drives it: setPaintWetness(w).
@@ -377,10 +383,25 @@ export function carPaint(opts = {}) {
   const finish = opts.finish || 'metallic';
   const F =
     {
-      gloss: { metalness: 0.05, roughness: 0.24, clearcoat: 1, clearcoatRoughness: 0.03 },
-      metallic: { metalness: 0.6, roughness: 0.36, clearcoat: 1, clearcoatRoughness: 0.045 },
+      gloss: {
+        metalness: 0.05,
+        roughness: 0.24,
+        clearcoat: 1,
+        clearcoatRoughness: 0.03,
+      },
+      metallic: {
+        metalness: 0.6,
+        roughness: 0.36,
+        clearcoat: 1,
+        clearcoatRoughness: 0.045,
+      },
       // old single-stage enamel (classics, beaters): no metal flake, a thin tired clear coat that blurs the sky
-      solid: { metalness: 0, roughness: 0.46, clearcoat: 0.38, clearcoatRoughness: 0.17 },
+      solid: {
+        metalness: 0,
+        roughness: 0.46,
+        clearcoat: 0.38,
+        clearcoatRoughness: 0.17,
+      },
       // r3: no sheen (a cloth lobe: a pale veil over the body at grazing angles) and only a hint of thin-film color flop
       pearl: R3PAINT
         ? {
@@ -398,11 +419,36 @@ export function carPaint(opts = {}) {
             sheen: 0.6,
             iridescence: 0.35,
           },
-      matte: { metalness: 0.2, roughness: 0.78, clearcoat: 0, clearcoatRoughness: 0.5 },
-      satin: { metalness: 0.4, roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.35 },
-      chrome: { metalness: 1, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.02 },
-      primer: { metalness: 0, roughness: 0.9, clearcoat: 0, clearcoatRoughness: 0.6 },
-      plastic: { metalness: 0, roughness: 0.62, clearcoat: 0, clearcoatRoughness: 0.5 },
+      matte: {
+        metalness: 0.2,
+        roughness: 0.78,
+        clearcoat: 0,
+        clearcoatRoughness: 0.5,
+      },
+      satin: {
+        metalness: 0.4,
+        roughness: 0.5,
+        clearcoat: 0.35,
+        clearcoatRoughness: 0.35,
+      },
+      chrome: {
+        metalness: 1,
+        roughness: 0.06,
+        clearcoat: 1,
+        clearcoatRoughness: 0.02,
+      },
+      primer: {
+        metalness: 0,
+        roughness: 0.9,
+        clearcoat: 0,
+        clearcoatRoughness: 0.6,
+      },
+      plastic: {
+        metalness: 0,
+        roughness: 0.62,
+        clearcoat: 0,
+        clearcoatRoughness: 0.5,
+      },
     }[finish] || {};
   const m = new THREE.MeshPhysicalMaterial({
     color: paintAlbedo(opts.color ?? 0x888888),
@@ -459,13 +505,22 @@ export function carPaint(opts = {}) {
         ? new THREE.Vector4(pt.min[0], pt.min[1], pt.min[2], pt.strength ?? 1)
         : new THREE.Vector4(0, 0, 0, 0),
     },
-    uPatchMax: { value: pt ? new THREE.Vector3(...pt.max) : new THREE.Vector3() },
+    uPatchMax: {
+      value: pt ? new THREE.Vector3(...pt.max) : new THREE.Vector3(),
+    },
     uPatch2Min: {
       value: pt?.min2
-        ? new THREE.Vector4(pt.min2[0], pt.min2[1], pt.min2[2], pt.strength ?? 1)
+        ? new THREE.Vector4(
+            pt.min2[0],
+            pt.min2[1],
+            pt.min2[2],
+            pt.strength ?? 1,
+          )
         : new THREE.Vector4(0, 0, 0, 0),
     },
-    uPatch2Max: { value: pt?.max2 ? new THREE.Vector3(...pt.max2) : new THREE.Vector3() },
+    uPatch2Max: {
+      value: pt?.max2 ? new THREE.Vector3(...pt.max2) : new THREE.Vector3(),
+    },
     uPatchColor: { value: hex(pt?.color ?? 0x6a6d70) },
     uPatchSatin: { value: pt?.satin ? 1 : 0 },
     uPatchLine: {
@@ -475,26 +530,42 @@ export function carPaint(opts = {}) {
     },
     uFlare: {
       value: opts.flare
-        ? new THREE.Vector4(opts.flare.rIn, opts.flare.rOut, opts.flare.xMin, opts.flare.zF)
+        ? new THREE.Vector4(
+            opts.flare.rIn,
+            opts.flare.rOut,
+            opts.flare.xMin,
+            opts.flare.zF,
+          )
         : new THREE.Vector4(0, 0, 0, 0),
     },
     uFlare2: {
-      value: opts.flare ? new THREE.Vector2(opts.flare.zR, opts.flare.y) : new THREE.Vector2(),
+      value: opts.flare
+        ? new THREE.Vector2(opts.flare.zR, opts.flare.y)
+        : new THREE.Vector2(),
     },
     uWearOffset: { value: new THREE.Vector3() },
     uRoofTone: {
       value: opts.roofTone
-        ? new THREE.Vector4(...hex(opts.roofTone.color).toArray(), opts.roofTone.y)
+        ? new THREE.Vector4(
+            ...hex(opts.roofTone.color).toArray(),
+            opts.roofTone.y,
+          )
         : new THREE.Vector4(0, 0, 0, 0),
     },
-    uFlake: { value: opts.flakeAmt ?? ({ metallic: 0.22, pearl: 0.16, satin: 0.12 }[finish] || 0) },
+    uFlake: {
+      value:
+        opts.flakeAmt ??
+        ({ metallic: 0.22, pearl: 0.16, satin: 0.12 }[finish] || 0),
+    },
   };
   injectWear(m);
   return linkEnv(m);
 }
 /** A companion material that shares the wear uniforms of `paint` (same dirt on bumpers, cladding, trim, bed liner...). */
 export function wornMaterial(paint, params) {
-  const m = linkEnv(new THREE.MeshPhysicalMaterial({ envMapIntensity: 1, ...params }));
+  const m = linkEnv(
+    new THREE.MeshPhysicalMaterial({ envMapIntensity: 1, ...params }),
+  );
   m.userData.wearUniforms = {
     ...paint.userData.wearUniforms,
     uRoofTone: { value: new THREE.Vector4(0, 0, 0, 0) },
@@ -543,7 +614,9 @@ export function setWear(mat, { dirt, rust, fade, dirtColor } = {}) {
   if (fade != null) u.uWear.value.z = fade;
   if (dirtColor != null)
     u.uDirtColor.value.set(
-      typeof dirtColor === 'string' ? (DIRT_COLORS[dirtColor] ?? DIRT_COLORS.dust) : dirtColor,
+      typeof dirtColor === 'string'
+        ? (DIRT_COLORS[dirtColor] ?? DIRT_COLORS.dust)
+        : dirtColor,
     );
 }
 export function setWearOffset(mat, x, y, z) {
@@ -557,7 +630,12 @@ export function sharedMats() {
   const std = (p) => linkEnv(new THREE.MeshStandardMaterial(p));
   const phys = (p) => linkEnv(new THREE.MeshPhysicalMaterial(p));
   S = {
-    chrome: std({ color: 0xe9edf0, metalness: 1, roughness: 0.07, envMapIntensity: 1.4 }),
+    chrome: std({
+      color: 0xe9edf0,
+      metalness: 1,
+      roughness: 0.07,
+      envMapIntensity: 1.4,
+    }),
     chromeDark: std({ color: 0x4a4e53, metalness: 1, roughness: 0.16 }),
     brushed: std({ color: 0xb9bdc2, metalness: 1, roughness: 0.34 }),
     steel: std({ color: 0x7c8187, metalness: 0.9, roughness: 0.5 }),
@@ -591,7 +669,12 @@ export function sharedMats() {
     clothBlack: std({ color: 0x1c1d20, roughness: 0.96 }),
     vinyl: std({ color: 0x2a2b2e, roughness: 0.7 }),
     brakeDisc: std({ color: 0x5c6064, metalness: 0.9, roughness: 0.42 }),
-    mirror: std({ color: 0xdfe6ec, metalness: 1, roughness: 0.02, envMapIntensity: 1.6 }),
+    mirror: std({
+      color: 0xdfe6ec,
+      metalness: 1,
+      roughness: 0.02,
+      envMapIntensity: 1.6,
+    }),
     lensClear: phys({
       color: 0xffffff,
       metalness: 0,
@@ -684,7 +767,12 @@ export function caliperMat(color = 0x333333) {
 export function lampMat(kind = 'head', extra = {}) {
   const P =
     {
-      head: { color: 0x8f989f, emissive: 0xfff2dc, metalness: 0.9, roughness: 0.1 }, // chrome reflector seen through a clear lens, not a white blob
+      head: {
+        color: 0x8f989f,
+        emissive: 0xfff2dc,
+        metalness: 0.9,
+        roughness: 0.1,
+      }, // chrome reflector seen through a clear lens, not a white blob
       drl: { color: 0xffffff, emissive: 0xe8f2ff, roughness: 0.2 },
       tail: { color: 0x5a0606, emissive: 0xff1a0a, roughness: 0.25 },
       amber: { color: 0x8a4a00, emissive: 0xff8a00, roughness: 0.3 },

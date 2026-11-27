@@ -30,7 +30,13 @@ const NAMES = [
   'Nadia Quill',
   'Hollis Reef',
 ];
-const SHOPS = ['a corner bodega', 'a liquor store', 'a gas station', 'a pawn shop', 'a 24/7 mart'];
+const SHOPS = [
+  'a corner bodega',
+  'a liquor store',
+  'a gas station',
+  'a pawn shop',
+  'a 24/7 mart',
+];
 
 export function createActivities(game, G) {
   const { scene, world, RAPIER } = game;
@@ -55,7 +61,11 @@ export function createActivities(game, G) {
       icon: opts.icon,
       iconY: opts.iconY,
     });
-    g.position.set(pos.x, (pos.y ?? C.groundHeight(pos.x, pos.z)) + 0.02, pos.z);
+    g.position.set(
+      pos.x,
+      (pos.y ?? C.groundHeight(pos.x, pos.z)) + 0.02,
+      pos.z,
+    );
     scene.add(g);
     return g;
   }
@@ -70,7 +80,11 @@ export function createActivities(game, G) {
       iconSize: 2.2,
       dir: { x: Math.sin(heading), z: Math.cos(heading) },
     });
-    g.position.set(pos.x, (pos.y ?? C.groundHeight(pos.x, pos.z)) + 0.02, pos.z);
+    g.position.set(
+      pos.x,
+      (pos.y ?? C.groundHeight(pos.x, pos.z)) + 0.02,
+      pos.z,
+    );
     scene.add(g);
     return g;
   }
@@ -82,7 +96,9 @@ export function createActivities(game, G) {
   function pay(amount, why) {
     P.money = (P.money || 0) + Math.round(amount);
     sfx(game, 'cash', P.position, 0.8);
-    tryCall('notify', () => game.hud?.notify?.(`${why}: +${fmt(amount)}`, 3200));
+    tryCall('notify', () =>
+      game.hud?.notify?.(`${why}: +${fmt(amount)}`, 3200),
+    );
   }
   function mission(text) {
     tryCall('mission', () => game.hud?.setMission?.(text));
@@ -156,9 +172,16 @@ export function createActivities(game, G) {
     char.root.visible = true;
     scene.add(char.root);
     const body = world.createRigidBody(
-      RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(pos.x, pos.y + 0.9, pos.z),
+      RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(
+        pos.x,
+        pos.y + 0.9,
+        pos.z,
+      ),
     );
-    const collider = world.createCollider(RAPIER.ColliderDesc.capsule(0.6, 0.28), body);
+    const collider = world.createCollider(
+      RAPIER.ColliderDesc.capsule(0.6, 0.28),
+      body,
+    );
     const kcc = world.createCharacterController(0.03);
     kcc.setUp({ x: 0, y: 1, z: 0 });
     kcc.enableSnapToGround(0.4);
@@ -221,14 +244,22 @@ export function createActivities(game, G) {
       n.vy = Math.max(-20, n.vy - 18 * dt);
       let mv = { x: mx, y: n.vy * dt, z: mz };
       try {
-        n.kcc.computeColliderMovement(n.collider, mv, RAPIER.QueryFilterFlags.EXCLUDE_SENSORS);
+        n.kcc.computeColliderMovement(
+          n.collider,
+          mv,
+          RAPIER.QueryFilterFlags.EXCLUDE_SENSORS,
+        );
         mv = n.kcc.computedMovement();
         if (n.kcc.computedGrounded()) n.vy = -1;
       } catch (e) {
         /* ignore */
       }
       const t = n.body.translation();
-      n.body.setNextKinematicTranslation({ x: t.x + mv.x, y: t.y + mv.y, z: t.z + mv.z });
+      n.body.setNextKinematicTranslation({
+        x: t.x + mv.x,
+        y: t.y + mv.y,
+        z: t.z + mv.z,
+      });
       n.speed = Math.hypot(mv.x, mv.z) / Math.max(dt, 1e-4);
       n.pos.set(t.x + mv.x, t.y + mv.y - 0.88, t.z + mv.z);
       if (n.wave && n.speed < 0.2) {
@@ -314,7 +345,13 @@ export function createActivities(game, G) {
     if (npc) {
       npc.wave = true;
     }
-    a.fare = { npc, pos: p, stage: 'pickup', mk: marker(p, 0xffd25a, { r: 0.6 }), t: 0 };
+    a.fare = {
+      npc,
+      pos: p,
+      stage: 'pickup',
+      mk: marker(p, 0xffd25a, { r: 0.6 }),
+      t: 0,
+    };
     setWaypoint(p, 'Fare');
     mission('Pick up the fare waving at the curb.');
   }
@@ -357,8 +394,12 @@ export function createActivities(game, G) {
           f.dmk = marker(dst, 0x2fe0d0, { r: 0.8 });
           setWaypoint(dst, 'Drop-off');
           const where =
-            C.districtAt(dst.x, dst.z) || C.city?.streetNameAt?.(dst.x, dst.z) || 'across town';
-          mission(`Take the fare to ${where}. Tip if you're there in ${Math.round(f.limit)}s.`);
+            C.districtAt(dst.x, dst.z) ||
+            C.city?.streetNameAt?.(dst.x, dst.z) ||
+            'across town';
+          mission(
+            `Take the fare to ${where}. Tip if you're there in ${Math.round(f.limit)}s.`,
+          );
           sfx(game, 'door', v.position, 0.6);
         }
       } else f.boardT = 0;
@@ -367,13 +408,20 @@ export function createActivities(game, G) {
       if (distXZ(v.position, f.dst) < 10 && carSpeed() < 8) {
         rm(f.dmk);
         const base = 8 + f.dist * 0.018,
-          tip = f.rideT < f.limit ? base * (0.25 + 0.5 * (1 - f.rideT / f.limit)) : 0;
-        pay(base + tip, tip > 0 ? `Fare + tip (${Math.round(f.rideT)}s)` : 'Fare');
+          tip =
+            f.rideT < f.limit
+              ? base * (0.25 + 0.5 * (1 - f.rideT / f.limit))
+              : 0;
+        pay(
+          base + tip,
+          tip > 0 ? `Fare + tip (${Math.round(f.rideT)}s)` : 'Fare',
+        );
         A.stats.taxiFares++;
         const out = makeNpc(f.dst.clone(), 9500 + ((Math.random() * 400) | 0));
         if (out) {
           out.goal =
-            C.sidewalkPoint(f.dst, 10, 30) || f.dst.clone().add(new THREE.Vector3(8, 0, 0));
+            C.sidewalkPoint(f.dst, 10, 30) ||
+            f.dst.clone().add(new THREE.Vector3(8, 0, 0));
           setTimeout(() => removeNpc(out), 12000);
         }
         a.fare = null;
@@ -384,7 +432,9 @@ export function createActivities(game, G) {
 
   // ---------------------------------------------------------------- DELIVERY
   function startDelivery() {
-    const pickupFront = C.storefrontsNear(P.position, 500).sort(() => Math.random() - 0.5)[0];
+    const pickupFront = C.storefrontsNear(P.position, 500).sort(
+      () => Math.random() - 0.5,
+    )[0];
     const pp = pickupFront
       ? new THREE.Vector3(
           pickupFront.x,
@@ -415,13 +465,21 @@ export function createActivities(game, G) {
   function tickDelivery(a, dt) {
     a.t += dt;
     if (a.stage === 'pickup') {
-      if (distXZ(P.position, a.pickupPos) < 4.5 && (!inCar() || carSpeed() < 10)) {
+      if (
+        distXZ(P.position, a.pickupPos) < 4.5 &&
+        (!inCar() || carSpeed() < 10)
+      ) {
         rm(a.mk);
         a.mk = null;
         const n = 3;
         for (let i = 0; i < n; i++) {
           const d = farPoint(150 * C.mapScale, 600 * C.mapScale);
-          if (d) a.drops.push({ pos: d, mk: marker(d, 0xff9a3a, { r: 0.55 }), done: false });
+          if (d)
+            a.drops.push({
+              pos: d,
+              mk: marker(d, 0xff9a3a, { r: 0.55 }),
+              done: false,
+            });
         }
         if (!a.drops.length) {
           end(false, 'No addresses on the manifest.');
@@ -436,7 +494,10 @@ export function createActivities(game, G) {
     } else {
       a.timer -= dt;
       const d = a.drops.find(
-        (x) => !x.done && distXZ(P.position, x.pos) < 6 && (!inCar() || carSpeed() < 15),
+        (x) =>
+          !x.done &&
+          distXZ(P.position, x.pos) < 6 &&
+          (!inCar() || carSpeed() < 15),
       );
       if (d) {
         d.done = true;
@@ -449,7 +510,8 @@ export function createActivities(game, G) {
         end(true, 'All parcels delivered. Southline Express thanks you.');
         return;
       }
-      if (a.timer <= 0) end(false, 'Too slow — the depot reassigned the route.');
+      if (a.timer <= 0)
+        end(false, 'Too slow — the depot reassigned the route.');
       else
         mission(
           `Deliver parcels: ${a.drops.filter((x) => x.done).length}/${a.drops.length} · ${Math.ceil(a.timer)}s`,
@@ -488,7 +550,8 @@ export function createActivities(game, G) {
       total += seg;
       pos = { x: step.x, z: step.z };
       d = step.dir;
-      if (Math.random() < 0.35) d = Math.random() < 0.5 ? { x: -d.z, z: d.x } : { x: d.z, z: -d.x };
+      if (Math.random() < 0.35)
+        d = Math.random() < 0.5 ? { x: -d.z, z: d.x } : { x: d.z, z: -d.x };
       const nd = C.roadAhead(pos, d, 15);
       if (!nd || Math.hypot(nd.x - pos.x, nd.z - pos.z) < 5) d = step.dir;
     }
@@ -542,7 +605,10 @@ export function createActivities(game, G) {
       rand(1200, 2000) * Math.sqrt(C.mapScale),
     );
     if (!course) {
-      game.hud?.notify?.('No good race line from here. Try a bigger street.', 2600);
+      game.hud?.notify?.(
+        'No good race line from here. Try a bigger street.',
+        2600,
+      );
       return false;
     }
     P.money -= buyIn;
@@ -577,7 +643,10 @@ export function createActivities(game, G) {
         );
     });
     // rivals line up beside/behind the player
-    const right = { x: Math.cos(Math.atan2(fwd.x, fwd.z)), z: -Math.sin(Math.atan2(fwd.x, fwd.z)) };
+    const right = {
+      x: Math.cos(Math.atan2(fwd.x, fwd.z)),
+      z: -Math.sin(Math.atan2(fwd.x, fwd.z)),
+    };
     const spots = [
       [3.2, 0],
       [0, -8],
@@ -622,7 +691,9 @@ export function createActivities(game, G) {
         sfx(game, 'beep', P.position, 0.7);
       }
       for (const r of a.rivals)
-        tryCall('hold', () => r.v.setControls?.({ throttle: 0, steer: 0, brake: 1 }));
+        tryCall('hold', () =>
+          r.v.setControls?.({ throttle: 0, steer: 0, brake: 1 }),
+        );
       return;
     }
     if (!a.go) {
@@ -636,7 +707,8 @@ export function createActivities(game, G) {
       const t = r.v.body.translation(),
         c = cps[r.cp];
       r.tgt.set(c.x, 0, c.z);
-      if (r.v.chaseTarget !== r.tgt) tryCall('chase', () => r.v.setChaseTarget?.(r.tgt));
+      if (r.v.chaseTarget !== r.tgt)
+        tryCall('chase', () => r.v.setChaseTarget?.(r.tgt));
       if (Math.hypot(t.x - c.x, t.z - c.z) < 16) {
         r.cp++;
         if (r.cp >= cps.length) {
@@ -670,10 +742,14 @@ export function createActivities(game, G) {
         );
       if (a.cp >= cps.length) {
         const place = 1 + a.rivals.filter((r) => r.done).length;
-        const prize = place === 1 ? a.buyIn * 4 : place === 2 ? a.buyIn * 1.5 : 0;
+        const prize =
+          place === 1 ? a.buyIn * 4 : place === 2 ? a.buyIn * 1.5 : 0;
         if (prize) pay(prize, `Finished P${place} (${a.t.toFixed(1)}s)`);
         if (place === 1) A.stats.racesWon++;
-        end(place === 1, place === 1 ? 'You won the street race!' : `You finished P${place}.`);
+        end(
+          place === 1,
+          place === 1 ? 'You won the street race!' : `You finished P${place}.`,
+        );
         return;
       }
       setWaypoint(cps[a.cp], cps[a.cp].finish ? 'Finish' : 'Checkpoint');
@@ -683,8 +759,10 @@ export function createActivities(game, G) {
         r.cp > a.cp ||
         (r.cp === a.cp &&
           vAlive(game, r.v) &&
-          Math.hypot(r.v.body.translation().x - c.x, r.v.body.translation().z - c.z) <
-            distXZ(v.position, c)),
+          Math.hypot(
+            r.v.body.translation().x - c.x,
+            r.v.body.translation().z - c.z,
+          ) < distXZ(v.position, c)),
     ).length;
     mission(
       `Street race · P${ahead + 1}/${a.rivals.length + 1} · CP ${a.cp}/${cps.length} · ${a.t.toFixed(1)}s`,
@@ -695,15 +773,19 @@ export function createActivities(game, G) {
   // ---------------------------------------------------------------- STORE HIT LIST
   function startHit() {
     const shops = (game.interiors?.list || []).filter(
-      (s) => s.center && s.open !== false && !s.robbed && distXZ(s.center, P.position) < 900,
+      (s) =>
+        s.center &&
+        s.open !== false &&
+        !s.robbed &&
+        distXZ(s.center, P.position) < 900,
     );
     if (!shops.length) {
       game.hud?.notify?.('No soft targets nearby right now.', 2600);
       return false;
     }
-    const s = shops.sort((x, y) => distXZ(x.center, P.position) - distXZ(y.center, P.position))[
-      Math.min(shops.length - 1, (Math.random() * 3) | 0)
-    ];
+    const s = shops.sort(
+      (x, y) => distXZ(x.center, P.position) - distXZ(y.center, P.position),
+    )[Math.min(shops.length - 1, (Math.random() * 3) | 0)];
     const a = {
       id: 'hit',
       title: 'Hit list',
@@ -751,7 +833,11 @@ export function createActivities(game, G) {
     if (!r) return false;
     const v = tryCall(
       'spawn armored',
-      () => game.vehicles?.spawn?.('van', r.position, r.heading, { ai: true, color: 0x8a8f86 }),
+      () =>
+        game.vehicles?.spawn?.('van', r.position, r.heading, {
+          ai: true,
+          color: 0x8a8f86,
+        }),
       null,
     );
     if (!v) {
@@ -774,7 +860,9 @@ export function createActivities(game, G) {
       },
     };
     A.active = a;
-    mission('Intercept the SolGuard armored truck. Disable it to crack the rear doors.');
+    mission(
+      'Intercept the SolGuard armored truck. Disable it to crack the rear doors.',
+    );
     return true;
   }
   function tickArmored(a, dt) {
@@ -785,7 +873,8 @@ export function createActivities(game, G) {
     }
     const t = v.body.translation();
     setWaypoint({ x: t.x, z: t.z }, 'Armored truck');
-    if (!a.mk) a.mk = marker({ x: t.x, z: t.z }, 0xff4d5e, { radius: 2.6, iconY: 3.4 });
+    if (!a.mk)
+      a.mk = marker({ x: t.x, z: t.z }, 0xff4d5e, { radius: 2.6, iconY: 3.4 });
     a.mk.position.set(t.x, t.y - 0.6, t.z);
     if (a.stage === 'chase') {
       const disabled =
@@ -793,7 +882,9 @@ export function createActivities(game, G) {
         ((v.speedKmh || 0) < 2 && distXZ(t, P.position) < 25 && a.hitOnce);
       if ((v.health ?? 1000) < a.startHp - 50 && !a.hitOnce) {
         a.hitOnce = true;
-        G.reportCrime?.('robbery', new THREE.Vector3(t.x, t.y, t.z), null, { police: true });
+        G.reportCrime?.('robbery', new THREE.Vector3(t.x, t.y, t.z), null, {
+          police: true,
+        });
         if (v.ai) v.ai.cruise = 22;
       }
       if (disabled) {
@@ -823,7 +914,8 @@ export function createActivities(game, G) {
         mission('The rear doors are open — grab the cash bags!');
         a.lootT = 0;
       }
-      if (distXZ(t, P.position) > 600 * C.mapScale) end(false, 'You lost the armored truck.');
+      if (distXZ(t, P.position) > 600 * C.mapScale)
+        end(false, 'You lost the armored truck.');
     } else {
       a.lootT += dt;
       if (a.lootT > 30) end(true, 'Armored-car job done. Now get clear.');
@@ -832,7 +924,10 @@ export function createActivities(game, G) {
 
   // ---------------------------------------------------------------- BOUNTY
   function startBounty() {
-    const p = farPoint(250 * Math.sqrt(C.mapScale), 600 * Math.sqrt(C.mapScale));
+    const p = farPoint(
+      250 * Math.sqrt(C.mapScale),
+      600 * Math.sqrt(C.mapScale),
+    );
     if (!p) return false;
     const name = pick(NAMES),
       reward = 600 + ((Math.random() * 1200) | 0);
@@ -894,7 +989,13 @@ export function createActivities(game, G) {
             null,
             { tries: 4 },
           );
-          n.goal = q || new THREE.Vector3(n.pos.x + away.x * 20, n.pos.y, n.pos.z + away.z * 20);
+          n.goal =
+            q ||
+            new THREE.Vector3(
+              n.pos.x + away.x * 20,
+              n.pos.y,
+              n.pos.z + away.z * 20,
+            );
         }
       } else if (!n.goal && Math.random() < dt * 0.2) {
         n.goal = C.sidewalkPoint(n.pos, 5, 25, null, { tries: 3 });
@@ -902,101 +1003,127 @@ export function createActivities(game, G) {
       if (d > 700 * C.mapScale) end(false, `${a.name} slipped away.`);
     } else {
       const melee = game.clock.elapsed - (G.lastMeleeHitT ?? -99) < 1.5;
-      pay(a.reward * (melee ? 1.25 : 1), `Bounty on ${a.name}${melee ? ' (taken alive)' : ''}`);
+      pay(
+        a.reward * (melee ? 1.25 : 1),
+        `Bounty on ${a.name}${melee ? ' (taken alive)' : ''}`,
+      );
       A.stats.bounties++;
       end(true, null);
     }
   }
 
   // ---------------------------------------------------------------- COLLECTIBLES: "Southline Shells"
+  // Off: BIG_UPDATE_PLAN §13 says no collectibles, secrets or easter eggs (Nov 20). Nothing is spawned, saved or paid
+  // unless ?shells=1 (kept for a later decision); the side-hustle menu no longer counts them.
+  const SHELLS_ON = /[?&]shells=1\b/.test(globalThis.location?.search || '');
   const shellKey = 'portsolana.shells.v1';
   let found = new Set();
   try {
-    found = new Set(JSON.parse(localStorage.getItem(shellKey) || '[]'));
+    if (SHELLS_ON)
+      found = new Set(JSON.parse(localStorage.getItem(shellKey) || '[]'));
   } catch (e) {
     /* ignore */
   }
-  A.stats.shells = found.size;
-  const shellGeo = (() => {
-    // fan-shaped scallop shell
-    const s = new THREE.Shape();
-    s.moveTo(0, 0);
-    for (let i = 0; i <= 12; i++) {
-      const a = Math.PI * 0.15 + (i / 12) * Math.PI * 0.7;
-      const r = 0.22 + (i % 2 ? 0.015 : 0);
-      s.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-    }
-    s.lineTo(0, 0);
-    const g = new THREE.ExtrudeGeometry(s, {
-      depth: 0.04,
-      bevelEnabled: true,
-      bevelThickness: 0.02,
-      bevelSize: 0.02,
-      bevelSegments: 2,
-    });
-    g.center();
-    return g;
-  })();
-  const shellMat = new THREE.MeshPhysicalMaterial({
-    color: 0xffd2b8,
-    roughness: 0.25,
-    metalness: 0.1,
-    iridescence: 1,
-    iridescenceIOR: 1.5,
-    emissive: 0x552211,
-    emissiveIntensity: 0.4,
-  });
-  const shellStream = createCellStreamer(game, {
-    cell: 200,
-    loadR: 220,
-    unloadR: 380,
-    perTick: 1,
-    generate(cell) {
-      const id = `${cell.i}:${cell.j}`;
-      const zone = C.zoneAt(cell.cx, cell.cz);
-      const chance = zone === 'beach' ? 0.55 : zone === 'park' ? 0.4 : zone === 'water' ? 0 : 0.18;
-      if (Math.random() > chance) return { shell: null };
-      for (let k = 0; k < 20; k++) {
-        // hidden: off-road, open ground, ideally tucked away
-        const x = cell.cx + rand(-90, 90),
-          z = cell.cz + rand(-90, 90);
-        if (!C.inBounds({ x, z }) || C.isWater(x, z)) continue;
-        const ne = C.nearestEdge(x, z);
-        if (ne && ne.dist < (ne.edge?.width || 10) / 2 + 3) continue;
-        const gh = C.groundHeight(x, z);
-        if (groundAt(game, x, z, gh + 40) > gh + 0.8) continue;
-        return { shell: { id, x, y: gh, z } };
-      }
-      return { shell: null };
-    },
-    load(cell) {
-      const s = cell.data.shell;
-      if (!s || found.has(s.id)) return;
-      const m = new THREE.Mesh(shellGeo, shellMat);
-      m.castShadow = true;
-      m.position.set(s.x, s.y + 0.45, s.z);
-      scene.add(m);
-      cell.data.mesh = m;
-      shells.push(cell.data);
-    },
-    unload(cell) {
-      if (cell.data.mesh) {
-        scene.remove(cell.data.mesh);
-        cell.data.mesh = null;
-      }
-      const i = shells.indexOf(cell.data);
-      if (i >= 0) shells.splice(i, 1);
-    },
-  });
+  if (SHELLS_ON) A.stats.shells = found.size;
+  else delete A.stats.shells;
+  const shellGeo = !SHELLS_ON
+    ? null
+    : (() => {
+        // fan-shaped scallop shell
+        const s = new THREE.Shape();
+        s.moveTo(0, 0);
+        for (let i = 0; i <= 12; i++) {
+          const a = Math.PI * 0.15 + (i / 12) * Math.PI * 0.7;
+          const r = 0.22 + (i % 2 ? 0.015 : 0);
+          s.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        s.lineTo(0, 0);
+        const g = new THREE.ExtrudeGeometry(s, {
+          depth: 0.04,
+          bevelEnabled: true,
+          bevelThickness: 0.02,
+          bevelSize: 0.02,
+          bevelSegments: 2,
+        });
+        g.center();
+        return g;
+      })();
+  const shellMat = !SHELLS_ON
+    ? null
+    : new THREE.MeshPhysicalMaterial({
+        color: 0xffd2b8,
+        roughness: 0.25,
+        metalness: 0.1,
+        iridescence: 1,
+        iridescenceIOR: 1.5,
+        emissive: 0x552211,
+        emissiveIntensity: 0.4,
+      });
+  const shellStream = !SHELLS_ON
+    ? null
+    : createCellStreamer(game, {
+        cell: 200,
+        loadR: 220,
+        unloadR: 380,
+        perTick: 1,
+        generate(cell) {
+          const id = `${cell.i}:${cell.j}`;
+          const zone = C.zoneAt(cell.cx, cell.cz);
+          const chance =
+            zone === 'beach'
+              ? 0.55
+              : zone === 'park'
+                ? 0.4
+                : zone === 'water'
+                  ? 0
+                  : 0.18;
+          if (Math.random() > chance) return { shell: null };
+          for (let k = 0; k < 20; k++) {
+            // hidden: off-road, open ground, ideally tucked away
+            const x = cell.cx + rand(-90, 90),
+              z = cell.cz + rand(-90, 90);
+            if (!C.inBounds({ x, z }) || C.isWater(x, z)) continue;
+            const ne = C.nearestEdge(x, z);
+            if (ne && ne.dist < (ne.edge?.width || 10) / 2 + 3) continue;
+            const gh = C.groundHeight(x, z);
+            if (groundAt(game, x, z, gh + 40) > gh + 0.8) continue;
+            return { shell: { id, x, y: gh, z } };
+          }
+          return { shell: null };
+        },
+        load(cell) {
+          const s = cell.data.shell;
+          if (!s || found.has(s.id)) return;
+          const m = new THREE.Mesh(shellGeo, shellMat);
+          m.castShadow = true;
+          m.position.set(s.x, s.y + 0.45, s.z);
+          scene.add(m);
+          cell.data.mesh = m;
+          shells.push(cell.data);
+        },
+        unload(cell) {
+          if (cell.data.mesh) {
+            scene.remove(cell.data.mesh);
+            cell.data.mesh = null;
+          }
+          const i = shells.indexOf(cell.data);
+          if (i >= 0) shells.splice(i, 1);
+        },
+      });
   const shells = [];
   function shellTick(dt) {
+    if (!shellStream) return;
     shellStream.tick(dt);
     for (const d of shells.slice()) {
       const m = d.mesh;
       if (!m) continue;
       m.rotation.y += dt * 1.2;
-      m.position.y = d.shell.y + 0.45 + Math.sin(game.clock.elapsed * 2 + d.shell.x) * 0.06;
-      if (distXZ(m.position, P.position) < 1.3 && Math.abs(m.position.y - P.position.y) < 2) {
+      m.position.y =
+        d.shell.y + 0.45 + Math.sin(game.clock.elapsed * 2 + d.shell.x) * 0.06;
+      if (
+        distXZ(m.position, P.position) < 1.3 &&
+        Math.abs(m.position.y - P.position.y) < 2
+      ) {
         found.add(d.shell.id);
         scene.remove(m);
         d.mesh = null;
@@ -1073,7 +1200,10 @@ export function createActivities(game, G) {
     });
   A.start = (id) => {
     if (A.active) {
-      game.hud?.notify?.('Finish or cancel your current activity first (J).', 2500);
+      game.hud?.notify?.(
+        'Finish or cancel your current activity first (J).',
+        2500,
+      );
       return false;
     }
     const r = REG.find((x) => x.id === id);
@@ -1087,7 +1217,8 @@ export function createActivities(game, G) {
     }
     return !!ok;
   };
-  A.collectibles = () => ({ found: found.size, kind: 'Southline Shells' });
+  if (SHELLS_ON)
+    A.collectibles = () => ({ found: found.size, kind: 'Southline Shells' });
 
   // minimal on-screen menu (J) in case the phone app isn't wired: lists activities, 1-6 to start, J again to cancel
   const menu = document.createElement('div');
@@ -1102,7 +1233,7 @@ export function createActivities(game, G) {
         (r, i) =>
           `<div style="padding:7px 0;border-top:1px solid rgba(255,255,255,.08)"><b style="color:#ffd25a">${i + 1}</b>&nbsp; <b>${r.name}</b><br><span style="opacity:.7;font-size:12.5px">${r.desc}</span></div>`,
       ).join('') +
-      `<div style="margin-top:8px;opacity:.6;font-size:12px">Southline Shells found: ${found.size} · Fares ${A.stats.taxiFares} · Races won ${A.stats.racesWon} · Bounties ${A.stats.bounties}</div>`;
+      `<div style="margin-top:8px;opacity:.6;font-size:12px">${SHELLS_ON ? `Southline Shells found: ${found.size} · ` : ''}Fares ${A.stats.taxiFares} · Races won ${A.stats.racesWon} · Bounties ${A.stats.bounties}</div>`;
   }
   function toggleMenu(on) {
     menuOpen = on;
@@ -1118,15 +1249,29 @@ export function createActivities(game, G) {
     perTick: 1,
     generate(cell) {
       if (Math.random() > 0.45) return { flag: null };
-      const r = C.roadPoint(new THREE.Vector3(cell.cx, 0, cell.cz), 0, 180, { tries: 6 });
+      const r = C.roadPoint(new THREE.Vector3(cell.cx, 0, cell.cz), 0, 180, {
+        tries: 6,
+      });
+      // not in a gas station's driveway (vehicles/ownership/stations.js: E there is the pump)
+      if (
+        r &&
+        game.ownership?.stations?.near?.(r.position.x, r.position.z, 45).length
+      )
+        return { flag: null };
       return {
-        flag: r ? { x: r.position.x, y: r.position.y, z: r.position.z, h: r.heading } : null,
+        flag: r
+          ? { x: r.position.x, y: r.position.y, z: r.position.z, h: r.heading }
+          : null,
       };
     },
     load(cell) {
       const f = cell.data.flag;
       if (!f) return;
-      cell.data.mk = marker(f, 0x2fe0d0, { radius: 3.2, icon: 'flag', iconY: 2.4 });
+      cell.data.mk = marker(f, 0x2fe0d0, {
+        radius: 3.2,
+        icon: 'flag',
+        iconY: 2.4,
+      });
       flags.push(cell.data);
     },
     unload(cell) {
@@ -1169,24 +1314,39 @@ export function createActivities(game, G) {
     tryCall('races', () => raceStream.tick(dt));
     // race flag trigger
     let help = null;
+    let helpAt; // world prompt anchor: the race flag
     if (!A.active && inCar() && free) {
       const v = P.state.vehicle;
       const f = flags.find((x) => distXZ(x.flag, v.position) < 14);
       if (f && carSpeed() < 25) {
         help = 'Press <b>E</b> to start a street race ($100 buy-in)';
+        helpAt = {
+          x: f.flag.x,
+          y: (f.flag.y ?? v.position.y) + 1.6,
+          z: f.flag.z,
+        };
         if (inp.pressed('KeyE')) A.start('race');
       } else if (isTaxi(v) && !taxiHinted) {
         taxiHinted = true;
-        game.hud?.notify?.('Taxi: press J and pick "Taxi fares" to go on duty.', 3500);
+        game.hud?.notify?.(
+          'Taxi: press J and pick "Taxi fares" to go on duty.',
+          3500,
+        );
       }
     }
     if (help) {
-      tryCall('help', () => game.hud?.help?.(help));
+      tryCall('help', () => game.hud?.help?.(help, helpAt));
       helpOwned = true;
     } else if (helpOwned) {
       tryCall('help', () => game.hud?.help?.(null));
       helpOwned = false;
     }
   }
-  return (A.api = { update, list: A.list, start: A.start, cancel: A.cancel, npcs });
+  return (A.api = {
+    update,
+    list: A.list,
+    start: A.start,
+    cancel: A.cancel,
+    npcs,
+  });
 }

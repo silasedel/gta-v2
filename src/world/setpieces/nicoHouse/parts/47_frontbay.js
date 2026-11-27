@@ -71,7 +71,13 @@ export async function build(ctx) {
       for (let i = 0; i < 40; i++) {
         g.fillStyle = `rgba(15,12,10,${q() * 0.3})`;
         g.beginPath();
-        g.arc(w / 2 + (q() - 0.5) * w * 0.6, h / 2 + (q() - 0.5) * h * 0.6, 3 + q() * 14, 0, 7);
+        g.arc(
+          w / 2 + (q() - 0.5) * w * 0.6,
+          h / 2 + (q() - 0.5) * h * 0.6,
+          3 + q() * 14,
+          0,
+          7,
+        );
         g.fill();
       }
     },
@@ -104,7 +110,14 @@ export async function build(ctx) {
         len + 0.01,
         0.012,
         0.008 + r() * 0.006,
-        M((ax + bx) / 2, 0.05, (az + bz) / 2, 0, Math.atan2(-(bz - az), bx - ax), 0),
+        M(
+          (ax + bx) / 2,
+          0.05,
+          (az + bz) / 2,
+          0,
+          Math.atan2(-(bz - az), bx - ax),
+          0,
+        ),
         {
           color: 0x2c2a26,
         },
@@ -141,18 +154,28 @@ export async function build(ctx) {
     [-6.9, -0.6],
     [-0.5, 4.95],
   ]; // only along the outer slab edge: nothing grows through the slab
-  col.box(-3.8, -0.02, 0.9, 6.4, 0.1, 8.2, { tag: 'ground', surface: 'concrete' });
+  col.box(-3.8, -0.02, 0.9, 6.4, 0.1, 8.2, {
+    tag: 'ground',
+    surface: 'concrete',
+  });
 
   // ---------- heavy piers: concrete-sleeved piles, peeling white paint, grime at the foot ----------
   const pier = (x, z, s, h = girBot) => {
     const ry = rs(0.015);
-    B.box(CONC, s, h - 0.25, s, M(x, 0.25 + (h - 0.25) / 2, z, rs(0.004), ry, rs(0.004)), {
-      color: V(0xf0ede4, 0.03),
-      wear: 0.9,
-      bevel: 0.02,
-      rand: r,
-      shade: [0.78, 1.05],
-    });
+    B.box(
+      CONC,
+      s,
+      h - 0.25,
+      s,
+      M(x, 0.25 + (h - 0.25) / 2, z, rs(0.004), ry, rs(0.004)),
+      {
+        color: V(0xf0ede4, 0.03),
+        wear: 0.9,
+        bevel: 0.02,
+        rand: r,
+        shade: [0.78, 1.05],
+      },
+    );
     // whitewash skin flaking off in sheets (thin peeling paint boxes on each face)
     for (const [fx, fz, ry2] of [
       [0, 1, 0],
@@ -165,7 +188,14 @@ export async function build(ctx) {
         s * 0.98,
         h - 0.5,
         0.006,
-        M(x + fx * (s / 2 + 0.003), 0.45 + (h - 0.5) / 2, z + fz * (s / 2 + 0.003), 0, ry + ry2, 0),
+        M(
+          x + fx * (s / 2 + 0.003),
+          0.45 + (h - 0.5) / 2,
+          z + fz * (s / 2 + 0.003),
+          0,
+          ry + ry2,
+          0,
+        ),
         {
           grain: 1,
           color: V(0xe9e6dc, 0.03),
@@ -224,7 +254,8 @@ export async function build(ctx) {
 
   // ---------- under-joist services: white PVC drains, gray conduit, loose wiring ----------
   const PVC = 0xe2e0d6;
-  const pipe = (pts, rad, c = PVC) => B.tube(PL, pts, rad, { seg: 10, color: V(c, 0.03) });
+  const pipe = (pts, rad, c = PVC) =>
+    B.tube(PL, pts, rad, { seg: 10, color: V(c, 0.03) });
   const yJ = girTop - 0.07;
   pipe(
     [
@@ -317,7 +348,10 @@ export async function build(ctx) {
   wb.build(wires);
   ctx.groups.dyn.add(wires);
   // a bare bulb socket on the joists
-  B.cyl(PL, 0.04, 0.05, 0.08, M(-3.0, yJ - 0.02, 0.4), { color: 0xd8d0b8, seg: 10 });
+  B.cyl(PL, 0.04, 0.05, 0.08, M(-3.0, yJ - 0.02, 0.4), {
+    color: 0xd8d0b8,
+    seg: 10,
+  });
   B.geo(
     mat.emissive(0xffd9a0, 0.3, 'fb_bulb'),
     new THREE.SphereGeometry(0.035, 10, 8),
@@ -366,7 +400,13 @@ export async function build(ctx) {
     for (let i = 0; i < 22; i++) {
       g.fillStyle = `rgba(80,70,55,${0.06 + q() * 0.1})`;
       g.beginPath();
-      g.arc(w / 2 + (q() - 0.5) * 240, h * 0.55 + (q() - 0.5) * 180, 18 + q() * 10, 0, 7);
+      g.arc(
+        w / 2 + (q() - 0.5) * 240,
+        h * 0.55 + (q() - 0.5) * 180,
+        18 + q() * 10,
+        0,
+        7,
+      );
       g.fill();
     }
   });
@@ -386,11 +426,18 @@ export async function build(ctx) {
       rand: r,
     });
   }
-  B.box(mat.pbr('plywood', { rep: 1.2 }), 1.22, 0.86, 0.02, M(bbx, bby, bbz, 0, 0, 0.012), {
-    color: V(0xd9d2c0),
-    wear: 0.85,
-    bevel: 0.003,
-  });
+  B.box(
+    mat.pbr('plywood', { rep: 1.2 }),
+    1.22,
+    0.86,
+    0.02,
+    M(bbx, bby, bbz, 0, 0, 0.012),
+    {
+      color: V(0xd9d2c0),
+      wear: 0.85,
+      bevel: 0.003,
+    },
+  );
   {
     const g = new THREE.PlaneGeometry(1.22, 0.86);
     B.geo(BOARD, g, M(bbx, bby, bbz + 0.0105, 0, 0, 0.012), {});
@@ -402,12 +449,22 @@ export async function build(ctx) {
     [-0.4, -0.3],
     [0.4, -0.3],
   ]) {
-    B.cyl(RUST, 0.012, 0.012, 0.012, M(bbx + dx, bby + dy, bbz + 0.015, PI / 2), {
-      color: 0x8a7a6a,
-      seg: 8,
-    });
+    B.cyl(
+      RUST,
+      0.012,
+      0.012,
+      0.012,
+      M(bbx + dx, bby + dy, bbz + 0.015, PI / 2),
+      {
+        color: 0x8a7a6a,
+        seg: 8,
+      },
+    );
   }
-  col.box(bbx, bby, bbz, 1.22, 0.86, 0.06, { tag: 'backboard', surface: 'wood' });
+  col.box(bbx, bby, bbz, 1.22, 0.86, 0.06, {
+    tag: 'backboard',
+    surface: 'wood',
+  });
   // rim: bent, on a rusty bracket
   const OR = 0xc4531c;
   const rimY = bby - 0.36;
@@ -418,7 +475,9 @@ export async function build(ctx) {
     M(bbx, rimY, rimZ, PI / 2 + 0.06, 0, 0.03),
     { color: OR },
   );
-  B.box(MP, 0.15, 0.13, 0.008, M(bbx, rimY - 0.04, bbz + 0.02), { color: kit.mul(OR, 0.8) });
+  B.box(MP, 0.15, 0.13, 0.008, M(bbx, rimY - 0.04, bbz + 0.02), {
+    color: kit.mul(OR, 0.8),
+  });
   B.box(MP, 0.12, 0.008, 0.06, M(bbx, rimY, bbz + 0.05), { color: OR });
   for (const s of [-1, 1]) {
     B.rod(
@@ -430,7 +489,9 @@ export async function build(ctx) {
     );
   }
   // rust runs under the bracket
-  B.box(RUST, 0.03, 0.12, 0.002, M(bbx + 0.03, rimY - 0.15, bbz + 0.012), { color: 0x9a6a48 });
+  B.box(RUST, 0.03, 0.12, 0.002, M(bbx + 0.03, rimY - 0.15, bbz + 0.012), {
+    color: 0x9a6a48,
+  });
   // net: its own swaying group, frayed and torn on one side
   {
     const net = new THREE.Group();
@@ -451,11 +512,16 @@ export async function build(ctx) {
       const j = k ? 0.008 : 0;
       return [Math.cos(a) * rad + rs(j), y + rs(j), Math.sin(a) * rad + rs(j)];
     };
-    const N = rings.map((_, k) => Array.from({ length: 12 }, (_, i) => pt(k, i)));
+    const N = rings.map((_, k) =>
+      Array.from({ length: 12 }, (_, i) => pt(k, i)),
+    );
     for (let k = 0; k < rings.length - 1; k++) {
       for (let i = 0; i < 12; i++) {
         if ((k >= 2 && i >= 7 && i <= 9) || (k >= 3 && r() < 0.25)) continue;
-        nb.rod(MP, N[k][i], N[k + 1][i], 0.003, { seg: 4, color: kit.vary(NC, r, 0.05) });
+        nb.rod(MP, N[k][i], N[k + 1][i], 0.003, {
+          seg: 4,
+          color: kit.vary(NC, r, 0.05),
+        });
         nb.rod(MP, N[k][i], N[k + 1][(i + 11) % 12], 0.003, {
           seg: 4,
           color: kit.vary(NC, r, 0.05),
@@ -467,7 +533,11 @@ export async function build(ctx) {
       const a = N[2][i];
       nb.tube(
         MP,
-        [a, [a[0] * 1.05, -0.36, a[2] * 1.05], [a[0] * 0.95, -0.5 - r() * 0.08, a[2] * 1.1]],
+        [
+          a,
+          [a[0] * 1.05, -0.36, a[2] * 1.05],
+          [a[0] * 0.95, -0.5 - r() * 0.08, a[2] * 1.1],
+        ],
         0.0028,
         { seg: 4, color: NC },
       );
@@ -500,7 +570,12 @@ export async function build(ctx) {
     g.fillStyle = 'rgba(70,60,45,0.35)';
     g.fillRect(0, h * 0.62, w, h * 0.38);
   });
-  D.geo(BALL, new THREE.SphereGeometry(0.12, 28, 18), M(-2.7, 0.17, 4.1, 0.4, 2.2, 0.3), {});
+  D.geo(
+    BALL,
+    new THREE.SphereGeometry(0.12, 28, 18),
+    M(-2.7, 0.17, 4.1, 0.4, 2.2, 0.3),
+    {},
+  );
   ctx.addInteract({
     id: 'hoop',
     kind: 'activity',
@@ -514,7 +589,10 @@ export async function build(ctx) {
   ctx.anchors.hoop = { pos: new THREE.Vector3(bbx, 0, 6.2), heading: PI };
   // player spawn outside: in the yard beside the pickup, facing the street (the camera then sits under the deck edge and frames
   // the yard, both of Nico's cars and the STOP corner like the front-deck mock-up)
-  ctx.anchors.spawnYard = { pos: new THREE.Vector3(-12.6, 0, 5.4), heading: -0.4 }; // r2-keys: Nico's spot in the mock-up, at the pickup's driver door, facing the STOP corner
+  ctx.anchors.spawnYard = {
+    pos: new THREE.Vector3(-12.6, 0, 5.4),
+    heading: -0.4,
+  }; // r2-keys: Nico's spot in the mock-up, at the pickup's driver door, facing the STOP corner
   // test tools (s1-tour `house` spot) look for anchors.front: the same yard spot, so shots land in the yard, never in the bay
   ctx.anchors.front = { pos: new THREE.Vector3(-10.5, 0, 9.5), heading: 2.3 };
   ctx.anchors.hoopRim = { pos: new THREE.Vector3(bbx, rimY, rimZ), heading: 0 };
@@ -569,7 +647,14 @@ export async function build(ctx) {
         len,
         0.09,
         0.04,
-        M((ax + bx) / 2 - Math.sin(ry) * 0, y, (az + bz) / 2, 0, ry, 0).multiply(M(0, 0, -0.035)),
+        M(
+          (ax + bx) / 2 - Math.sin(ry) * 0,
+          y,
+          (az + bz) / 2,
+          0,
+          ry,
+          0,
+        ).multiply(M(0, 0, -0.035)),
         {
           grain: 0,
           color: 0x4a4238,
@@ -578,7 +663,10 @@ export async function build(ctx) {
       );
     }
     if (o.collide !== false) {
-      col.box((ax + bx) / 2, (y0 + y1) / 2, (az + bz) / 2, len, y1 - y0, 0.1, { ry, tag: 'wall' });
+      col.box((ax + bx) / 2, (y0 + y1) / 2, (az + bz) / 2, len, y1 - y0, 0.1, {
+        ry,
+        tag: 'wall',
+      });
     }
   };
   const roomTop = girBot;
@@ -590,10 +678,17 @@ export async function build(ctx) {
   wall(6.5, 4.4, 6.5, -0.2, 0.06, roomTop);
   wall(6.5, -0.2, -1.0, -0.2, 0.06, roomTop);
   // dark inside: a plywood ceiling under the joists so no daylight leaks in from above
-  B.box(mat.pbr('plywood', { rep: 1.2 }), 7.5, 0.02, 4.6, M(2.75, roomTop - 0.01, 2.1), {
-    color: 0x6a6258,
-    wear: 0.4,
-  });
+  B.box(
+    mat.pbr('plywood', { rep: 1.2 }),
+    7.5,
+    0.02,
+    4.6,
+    M(2.75, roomTop - 0.01, 2.1),
+    {
+      color: 0x6a6258,
+      wear: 0.4,
+    },
+  );
   // door: six-panel white door, grimy at the latch and the bottom, in a weathered casing
   {
     const dx = -0.97 + 1.81;
@@ -637,13 +732,27 @@ export async function build(ctx) {
       wear: 0.8,
       bevel: 0.004,
     });
-    B.cyl(mat.chrome(), 0.028, 0.028, 0.05, M(dx + 0.33, 1.0, dz + 0.04, PI / 2), {
-      color: 0x8a8070,
-      seg: 12,
+    B.cyl(
+      mat.chrome(),
+      0.028,
+      0.028,
+      0.05,
+      M(dx + 0.33, 1.0, dz + 0.04, PI / 2),
+      {
+        color: 0x8a8070,
+        seg: 12,
+      },
+    );
+    B.box(MP, 0.06, 0.14, 0.006, M(dx + 0.33, 1.0, dz + 0.023), {
+      color: 0x7a7266,
     });
-    B.box(MP, 0.06, 0.14, 0.006, M(dx + 0.33, 1.0, dz + 0.023), { color: 0x7a7266 });
-    B.box(STAIN, 0.3, 0.4, 0.002, M(dx + 0.3, 1.05, dz + 0.031), { color: 0xffffff });
-    B.box(CONC, 1.0, 0.06, 0.28, M(dx, 0.03, dz + 0.16), { color: 0xa8a294, bevel: 0.01 });
+    B.box(STAIN, 0.3, 0.4, 0.002, M(dx + 0.3, 1.05, dz + 0.031), {
+      color: 0xffffff,
+    });
+    B.box(CONC, 1.0, 0.06, 0.28, M(dx, 0.03, dz + 0.16), {
+      color: 0xa8a294,
+      bevel: 0.01,
+    });
   }
   // window in the forward wall: white frame, fixed left sash, right sash hanging open off one hinge
   {
@@ -653,12 +762,19 @@ export async function build(ctx) {
     const y1 = 2.08;
     const FR = 0xe1ddd1;
     for (const s of [-1, 1]) {
-      B.box(PAINT, 0.07, y1 - y0 + 0.1, 0.06, M(wx + s * 0.63, (y0 + y1) / 2, wz + 0.02), {
-        grain: 1,
-        color: V(FR),
-        wear: 0.75,
-        rand: r,
-      });
+      B.box(
+        PAINT,
+        0.07,
+        y1 - y0 + 0.1,
+        0.06,
+        M(wx + s * 0.63, (y0 + y1) / 2, wz + 0.02),
+        {
+          grain: 1,
+          color: V(FR),
+          wear: 0.75,
+          rand: r,
+        },
+      );
     }
     B.box(PAINT, 1.36, 0.07, 0.06, M(wx, y1 + 0.03, wz + 0.02), {
       grain: 0,
@@ -697,7 +813,12 @@ export async function build(ctx) {
           wear: 0.7,
           rand: r,
         });
-      B.box(PAINT, sw, 0.025, 0.02, L(0, 0, 0), { grain: 0, color: V(FR), wear: 0.6, rand: r });
+      B.box(PAINT, sw, 0.025, 0.02, L(0, 0, 0), {
+        grain: 0,
+        color: V(FR),
+        wear: 0.6,
+        rand: r,
+      });
       B.box(GLASS, sw - 0.08, sh - 0.08, 0.004, L(0, 0, 0), {});
     };
     sash(wx - 0.3, wz + 0.01, 0, 0);
@@ -708,9 +829,18 @@ export async function build(ctx) {
       sash(hx - Math.cos(a) * 0.28, wz + 0.03 + Math.sin(a) * 0.28, a, -0.06);
     }
     // what is inside: a dark room with shelves (only shapes show)
-    B.box(W, 1.2, 0.03, 0.4, M(wx, 1.6, wz - 0.4), { grain: 0, color: 0x3a3228 });
-    B.box(PL, 0.35, 0.25, 0.3, M(wx - 0.3, 1.75, wz - 0.42), { color: 0x2f4f6a, bevel: 0.01 });
-    B.box(PL, 0.3, 0.2, 0.3, M(wx + 0.25, 1.72, wz - 0.42), { color: 0x7a5a2a, bevel: 0.01 });
+    B.box(W, 1.2, 0.03, 0.4, M(wx, 1.6, wz - 0.4), {
+      grain: 0,
+      color: 0x3a3228,
+    });
+    B.box(PL, 0.35, 0.25, 0.3, M(wx - 0.3, 1.75, wz - 0.42), {
+      color: 0x2f4f6a,
+      bevel: 0.01,
+    });
+    B.box(PL, 0.3, 0.2, 0.3, M(wx + 0.25, 1.72, wz - 0.42), {
+      color: 0x7a5a2a,
+      bevel: 0.01,
+    });
   }
   // lattice infill in the triangles between the room, the pier and the deck above
   {
@@ -753,7 +883,14 @@ export async function build(ctx) {
             base
               .clone()
               .multiply(
-                M((xa + xb) / 2, (ya + yb) / 2, s * 0.004, 0, 0, Math.atan2(yb - ya, xb - xa)),
+                M(
+                  (xa + xb) / 2,
+                  (ya + yb) / 2,
+                  s * 0.004,
+                  0,
+                  0,
+                  Math.atan2(yb - ya, xb - xa),
+                ),
               ),
             {
               color: V(L, 0.04),
@@ -777,12 +914,27 @@ export async function build(ctx) {
   {
     const px = 2.0;
     const pz = frontZ + 0.26;
-    B.box(MP, 0.4, 0.56, 0.12, M(px, 1.42, pz + 0.06), { color: 0xc9c7bc, bevel: 0.01, wear: 0.6 });
-    B.box(MP, 0.34, 0.48, 0.012, M(px, 1.42, pz + 0.125), { color: 0xd2d0c4, bevel: 0.004 });
+    B.box(MP, 0.4, 0.56, 0.12, M(px, 1.42, pz + 0.06), {
+      color: 0xc9c7bc,
+      bevel: 0.01,
+      wear: 0.6,
+    });
+    B.box(MP, 0.34, 0.48, 0.012, M(px, 1.42, pz + 0.125), {
+      color: 0xd2d0c4,
+      bevel: 0.004,
+    });
     B.box(RUST, 0.38, 0.06, 0.01, M(px, 1.16, pz + 0.123), { color: 0x9a7050 });
-    B.box(MP, 0.04, 0.06, 0.02, M(px + 0.14, 1.42, pz + 0.135), { color: 0x2a2a28 });
-    B.cyl(ST, 0.016, 0.016, 1.0, M(px - 0.12, 0.65, pz + 0.04), { color: 0x8f938f, seg: 8 });
-    B.cyl(ST, 0.016, 0.016, 0.9, M(px + 0.12, 2.1, pz + 0.04), { color: 0x8f938f, seg: 8 });
+    B.box(MP, 0.04, 0.06, 0.02, M(px + 0.14, 1.42, pz + 0.135), {
+      color: 0x2a2a28,
+    });
+    B.cyl(ST, 0.016, 0.016, 1.0, M(px - 0.12, 0.65, pz + 0.04), {
+      color: 0x8f938f,
+      seg: 8,
+    });
+    B.cyl(ST, 0.016, 0.016, 0.9, M(px + 0.12, 2.1, pz + 0.04), {
+      color: 0x8f938f,
+      seg: 8,
+    });
     // AC: cream steel case, louvered sides, rust at the drip edge, on two 2x6 brackets with knee struts
     const ax = 2.15;
     const ay = girBot - 0.3;
@@ -794,13 +946,24 @@ export async function build(ctx) {
         wear: 0.7,
         rand: r,
       });
-      B.strut(W, [ax + s, ay - 0.36, az + 0.2], [ax + s, ay - 0.95, pz + 0.04], 0.045, 0.09, {
-        color: V(0x8a8072),
-        wear: 0.7,
-        rand: r,
-      });
+      B.strut(
+        W,
+        [ax + s, ay - 0.36, az + 0.2],
+        [ax + s, ay - 0.95, pz + 0.04],
+        0.045,
+        0.09,
+        {
+          color: V(0x8a8072),
+          wear: 0.7,
+          rand: r,
+        },
+      );
     }
-    B.box(MP, 0.66, 0.46, 0.6, M(ax, ay, az), { color: 0xd3d0c3, bevel: 0.02, wear: 0.7 });
+    B.box(MP, 0.66, 0.46, 0.6, M(ax, ay, az), {
+      color: 0xd3d0c3,
+      bevel: 0.02,
+      wear: 0.7,
+    });
     const LOUV = mat.art('fb_acl', 128, 128, (g, w, h) => {
       g.fillStyle = '#b9b6aa';
       g.fillRect(0, 0, w, h);
@@ -811,9 +974,12 @@ export async function build(ctx) {
       g.fillStyle = 'rgba(130,70,30,0.4)';
       g.fillRect(0, h - 14, w, 14);
     });
-    for (const s of [-1, 1]) B.box(LOUV, 0.004, 0.36, 0.5, M(ax + s * 0.332, ay, az), {});
+    for (const s of [-1, 1])
+      B.box(LOUV, 0.004, 0.36, 0.5, M(ax + s * 0.332, ay, az), {});
     B.box(LOUV, 0.6, 0.38, 0.004, M(ax, ay, az + 0.302), {});
-    B.box(RUST, 0.62, 0.03, 0.02, M(ax, ay - 0.22, az + 0.3), { color: 0x9a6a44 });
+    B.box(RUST, 0.62, 0.03, 0.02, M(ax, ay - 0.22, az + 0.3), {
+      color: 0x9a6a44,
+    });
     B.tube(
       RUB,
       [
@@ -838,13 +1004,25 @@ export async function build(ctx) {
     const bm = M(bx, 0.62, bz, 0, 0.12, 0);
     B.geo(PL, body, bm, { color: V(G, 0.05) });
     body.dispose();
-    B.box(PL, 0.5, 0.012, 0.6, M(bx, 0.13, bz, 0, 0.12, 0), { color: kit.mul(G, 0.8) });
-    B.box(PL, 0.5, 0.05, 0.62, M(bx, 1.14, bz, 0.05, 0.12, 0), { color: V(G, 0.05), bevel: 0.015 });
+    B.box(PL, 0.5, 0.012, 0.6, M(bx, 0.13, bz, 0, 0.12, 0), {
+      color: kit.mul(G, 0.8),
+    });
+    B.box(PL, 0.5, 0.05, 0.62, M(bx, 1.14, bz, 0.05, 0.12, 0), {
+      color: V(G, 0.05),
+      bevel: 0.015,
+    });
     for (const s of [-1, 1])
-      B.cyl(RUB, 0.1, 0.1, 0.05, M(bx + s * 0.22, 0.1, bz - 0.32, 0, 0, PI / 2), {
-        color: 0x1c1c1c,
-        seg: 14,
-      });
+      B.cyl(
+        RUB,
+        0.1,
+        0.1,
+        0.05,
+        M(bx + s * 0.22, 0.1, bz - 0.32, 0, 0, PI / 2),
+        {
+          color: 0x1c1c1c,
+          seg: 14,
+        },
+      );
     B.box(STAIN, 0.4, 0.5, 0.002, M(bx, 0.55, bz + 0.37, 0, 0.12, 0), {});
     col.box(bx, 0.6, bz, 0.6, 1.2, 0.7, { tag: 'prop' });
     // drum
@@ -852,10 +1030,18 @@ export async function build(ctx) {
     const dz = fz + 0.4;
     B.cyl(RUST, 0.29, 0.29, 0.88, M(dx, 0.5, dz), { color: 0xa07a5c, seg: 22 });
     for (const y of [0.3, 0.7])
-      B.geo(RUST, new THREE.TorusGeometry(0.292, 0.012, 5, 22), M(dx, y, dz, PI / 2, 0, 0), {
-        color: 0x7a5a40,
-      });
-    B.cyl(RUST, 0.28, 0.28, 0.01, M(dx, 0.945, dz), { color: 0x6a4a34, seg: 22 });
+      B.geo(
+        RUST,
+        new THREE.TorusGeometry(0.292, 0.012, 5, 22),
+        M(dx, y, dz, PI / 2, 0, 0),
+        {
+          color: 0x7a5a40,
+        },
+      );
+    B.cyl(RUST, 0.28, 0.28, 0.01, M(dx, 0.945, dz), {
+      color: 0x6a4a34,
+      seg: 22,
+    });
     col.cyl(dx, 0.5, dz, 0.3, 0.95, { tag: 'prop' });
   }
 
@@ -864,15 +1050,32 @@ export async function build(ctx) {
   const railY = P.F + (P.rail?.h ?? 1.07) + 0.02;
   for (const [x, z, s] of [[0.67, 5.9, 1.0]]) {
     // (the pots at the deck corner sat in the mock-up camera's face: removed)   // (the corner pot at (1.4, 7.88) sat in the mock-up camera's face: removed)
-    B.cyl(mat.ceramic(), 0.11 * s, 0.08 * s, 0.17 * s, M(x, railY + 0.085 * s, z), {
-      color: V(0xb05f3a, 0.06),
-      seg: 16,
+    B.cyl(
+      mat.ceramic(),
+      0.11 * s,
+      0.08 * s,
+      0.17 * s,
+      M(x, railY + 0.085 * s, z),
+      {
+        color: V(0xb05f3a, 0.06),
+        seg: 16,
+      },
+    );
+    B.cyl(
+      mat.ceramic(),
+      0.118 * s,
+      0.118 * s,
+      0.03 * s,
+      M(x, railY + 0.16 * s, z),
+      {
+        color: V(0xa0583a, 0.06),
+        seg: 16,
+      },
+    );
+    B.cyl(TERRA, 0.1 * s, 0.1 * s, 0.01, M(x, railY + 0.15 * s, z), {
+      color: 0x3a2c20,
+      seg: 14,
     });
-    B.cyl(mat.ceramic(), 0.118 * s, 0.118 * s, 0.03 * s, M(x, railY + 0.16 * s, z), {
-      color: V(0xa0583a, 0.06),
-      seg: 16,
-    });
-    B.cyl(TERRA, 0.1 * s, 0.1 * s, 0.01, M(x, railY + 0.15 * s, z), { color: 0x3a2c20, seg: 14 });
     fb.pots.push([x, railY + 0.155 * s, z, s]);
   }
 
@@ -891,7 +1094,8 @@ export async function build(ctx) {
   climb(-6.4 + 0.18, frontZ + 0.26, 0, 1, 2.3, 0.05, 2);
   climb(-6.66, frontZ + 0.1, -1, 0, 1.9, 0.04, 1);
   climb(2.0 - 0.16, frontZ + 0.26, 0, 1, 1.4, 0.04, 1);
-  for (let k = 0; k < 5; k++) climb(2.35 + k * 0.14, 4.43, 0, 1, 1.4 + r() * 1.0, 0.05, 1);
+  for (let k = 0; k < 5; k++)
+    climb(2.35 + k * 0.14, 4.43, 0, 1, 1.4 + r() * 1.0, 0.05, 1);
 
   // ---------- the old pickup in the left bay (shared car bodies; static, parked) ----------
   ctx.async.push(
@@ -901,7 +1105,13 @@ export async function build(ctx) {
         const key = cm.CAR_TYPES.ridgeback_mid ? 'ridgeback_mid' : 'pickup';
         const look = cm.rollLook(key, 4318);
         look.color = 0x23494a;
-        look.wear = { ...(look.wear || {}), dirt: 0.4, rust: 0.45, fade: 0.3, seed: 7 };
+        look.wear = {
+          ...(look.wear || {}),
+          dirt: 0.4,
+          rust: 0.45,
+          fade: 0.3,
+          seed: 7,
+        };
         look.twoTone = null;
         const car = cm.buildCar(key, look, {});
         car.root.position.set(-5.2, 0.055, -0.1);
@@ -932,7 +1142,9 @@ export async function build(ctx) {
   ctx.updaters.push((dt, env) => {
     const t = (performance.now() - t0) / 1000;
     const w = env.game?.wind;
-    const sp = w ? (w.speed ?? 3) * (0.6 + (w.gust ?? 0.4)) : 3 + Math.sin(t * 0.3) * 1.5;
+    const sp = w
+      ? (w.speed ?? 3) * (0.6 + (w.gust ?? 0.4))
+      : 3 + Math.sin(t * 0.3) * 1.5;
     const dx = w?.dir?.x ?? 0.7;
     const dz = w?.dir?.y ?? 0.7;
     const k = Math.min(1, sp / 8);

@@ -17,7 +17,8 @@ CFG_ALL = json.load(open(A[0])); KEY = A[1]; OUT = A[2]
 C = CFG_ALL['models'][KEY]; LIB = CFG_ALL['library']
 SRC = os.path.join(LIB, C['dir'], C.get('file', C['dir'].split(' - ')[0] + '.blend'))
 TEXDIR = os.path.join(LIB, C['dir'], 'textures')
-RES = C.get('res', 1024)
+# WEAPON_RES (Nov 25, full-resolution pass): rebuild at a bigger texture size than the config's (default 1K)
+RES = int(os.environ.get('WEAPON_RES') or C.get('res', 1024))
 STAGE = A[3] if len(A) > 3 else 'final'   # 'raw' = no grip move (first look)
 
 bpy.ops.wm.open_mainfile(filepath=SRC, load_ui=False, use_scripts=False)

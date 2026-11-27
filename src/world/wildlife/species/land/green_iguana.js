@@ -120,7 +120,11 @@ function paint(Tx, v) {
     [0.6, pal.head, 0.5],
     [1, pal.belly, 0.4],
   ]);
-  s.noise(BODY, { cells: 6, amount: 0.38 }).noise(BODY, { cells: 20, amount: 0.22, seed: 2 });
+  s.noise(BODY, { cells: 6, amount: 0.38 }).noise(BODY, {
+    cells: 20,
+    amount: 0.22,
+    seed: 2,
+  });
   s.bands([0.6, 0, 1, 0.6], {
     at: [0.04, 0.15, 0.27, 0.39, 0.51, 0.63, 0.75, 0.87, 0.97],
     width: 0.045,
@@ -138,7 +142,8 @@ function paint(Tx, v) {
   s.spots([0.2, 0.05, 0.58, 0.5], {
     n: 40,
     r: [0.008, 0.02],
-    color: (u, vv, R2) => (R2() < 0.5 ? Tx.shade(pal.top, 0.6) : Tx.mix(pal.mid, '#cfc890', 0.5)),
+    color: (u, vv, R2) =>
+      R2() < 0.5 ? Tx.shade(pal.top, 0.6) : Tx.mix(pal.mid, '#cfc890', 0.5),
     alpha: 0.3,
     soft: 0.9,
     squash: 2,
@@ -267,7 +272,14 @@ function paint(Tx, v) {
     alpha: 0.4,
     wobble: 0.8,
   });
-  s.scales(LEG, { cols: 46, rows: 16, shape: 'bead', edge: 0.36, bump: 0.6, jitter: 0.3 });
+  s.scales(LEG, {
+    cols: 46,
+    rows: 16,
+    shape: 'bead',
+    edge: 0.36,
+    bump: 0.6,
+    jitter: 0.3,
+  });
   s.gradient(TOE, 'h', [
     [0, Tx.shade(pal.mid, 0.8)],
     [0.78, Tx.shade(pal.top, 0.6)],
@@ -281,7 +293,11 @@ function paint(Tx, v) {
     edge: 0.4,
     bump: 0.5,
   });
-  s.fill([TOE[0] + (TOE[2] - TOE[0]) * 0.8, TOE[1], TOE[2], TOE[3]], '#15110c', { rough: 0.25 });
+  s.fill(
+    [TOE[0] + (TOE[2] - TOE[0]) * 0.8, TOE[1], TOE[2], TOE[3]],
+    '#15110c',
+    { rough: 0.25 },
+  );
   // eye
   s.eye(EYE, {
     iris: v.morph === 'orange' ? '#c8741c' : '#a8791f',
@@ -295,10 +311,20 @@ function paint(Tx, v) {
     [0, pal.dew],
     [1, Tx.mix(pal.dew, pal.shield, 0.5)],
   ]).noise(DEW, { cells: 8, amount: 0.3 });
-  s.scales(DEW, { cols: 26, rows: 18, shape: 'bead', edge: 0.3, bump: 0.5, tint: 0.2 }).wrinkles(
-    DEW,
-    { n: 26, dir: 'v', len: [0.3, 0.8], depth: 0.2, alpha: 0.2 },
-  );
+  s.scales(DEW, {
+    cols: 26,
+    rows: 18,
+    shape: 'bead',
+    edge: 0.3,
+    bump: 0.5,
+    tint: 0.2,
+  }).wrinkles(DEW, {
+    n: 26,
+    dir: 'v',
+    len: [0.3, 0.8],
+    depth: 0.2,
+    alpha: 0.2,
+  });
   // crest: a strip of spines on a transparent background (cut out by alphaTest)
   s.clear([0, 0.805, 1, 0.94]);
   s.paint(
@@ -313,8 +339,18 @@ function paint(Tx, v) {
           lean = bw * (0.5 + R2() * 0.5);
         c.beginPath();
         c.moveTo(cx - bw / 2, y + h);
-        c.quadraticCurveTo(cx - bw * 0.2 + lean * 0.5, y + h - tall * 0.6, cx + lean, y + h - tall);
-        c.quadraticCurveTo(cx + bw * 0.35 + lean * 0.3, y + h - tall * 0.5, cx + bw / 2, y + h);
+        c.quadraticCurveTo(
+          cx - bw * 0.2 + lean * 0.5,
+          y + h - tall * 0.6,
+          cx + lean,
+          y + h - tall,
+        );
+        c.quadraticCurveTo(
+          cx + bw * 0.35 + lean * 0.3,
+          y + h - tall * 0.5,
+          cx + bw / 2,
+          y + h,
+        );
         c.closePath();
         if (k === 'a') {
           const g = c.createLinearGradient(0, y + h, 0, y);
@@ -372,7 +408,11 @@ function build(THREE, tex, v) {
   for (const s of [1, -1]) {
     const e = L.surfacePoint(body, 0.1, 1.02, s),
       r = 0.0078,
-      c = [e.p[0] - e.n[0] * r * 0.45, e.p[1] - e.n[1] * r * 0.45, e.p[2] - e.n[2] * r * 0.45];
+      c = [
+        e.p[0] - e.n[0] * r * 0.45,
+        e.p[1] - e.n[1] * r * 0.45,
+        e.p[2] - e.n[2] * r * 0.45,
+      ];
     parts.push(
       R.bindRigid(
         THREE,
@@ -416,13 +456,25 @@ function build(THREE, tex, v) {
       THREE,
       [
         { p: mid(a, b, -0.25), w: radii[0] * 0.9, h: radii[0] * 0.9 },
-        { p: mid(a, b, 0.3, [0, 0.004, 0]), w: radii[0] * fat, h: radii[0] * fat },
+        {
+          p: mid(a, b, 0.3, [0, 0.004, 0]),
+          w: radii[0] * fat,
+          h: radii[0] * fat,
+        },
         { p: mid(a, b, 0.75), w: radii[1] * 1.05, h: radii[1] * 1.05 },
         { p: b, w: radii[1], h: radii[1] },
-        { p: mid(b, c, 0.35, [0.004, 0, 0]), w: radii[1] * 1.12, h: radii[1] * 1.12 },
+        {
+          p: mid(b, c, 0.35, [0.004, 0, 0]),
+          w: radii[1] * 1.12,
+          h: radii[1] * 1.12,
+        },
         { p: mid(b, c, 0.8), w: radii[2] * 1.15, h: radii[2] * 1.15 },
         { p: c, w: radii[2], h: radii[2] },
-        { p: [c[0], c[1] - 0.008, c[2] + 0.004], w: radii[2] * 0.9, h: radii[2] * 0.7 },
+        {
+          p: [c[0], c[1] - 0.008, c[2] + 0.004],
+          w: radii[2] * 0.9,
+          h: radii[2] * 0.7,
+        },
       ],
       { around: 10, subdiv: 2, uv: LEG },
     );
@@ -463,7 +515,9 @@ function build(THREE, tex, v) {
         }),
       );
       for (const t of ts)
-        parts.push(R.bindRigid(THREE, s > 0 ? t : L.mirrorX(THREE, t), rig, n + '_foot'));
+        parts.push(
+          R.bindRigid(THREE, s > 0 ? t : L.mirrorX(THREE, t), rig, n + '_foot'),
+        );
     }
   };
   mkLimb(
@@ -488,7 +542,11 @@ function build(THREE, tex, v) {
   );
 
   const geo = L.merge(THREE, parts),
-    mat = M.skinMaterial(THREE, tex, { alphaTest: 0.5, doubleSide: true, normalScale: 0.85 });
+    mat = M.skinMaterial(THREE, tex, {
+      alphaTest: 0.5,
+      doubleSide: true,
+      normalScale: 0.85,
+    });
   if (v.tint) mat.color.setRGB(v.tint[0], v.tint[1], v.tint[2]);
   const mesh = R.skinMesh(THREE, geo, mat, rig),
     group = new THREE.Group();
@@ -530,21 +588,42 @@ function build(THREE, tex, v) {
     update(dt, a = {}) {
       const st = a.state || 'idle',
         moving = st === 'walk' || st === 'run',
-        speed = (moving ? (a.speed ?? (st === 'run' ? 3.6 : 0.45)) : st === 'swim' ? 0.8 : 0) / sc;
+        speed =
+          (moving
+            ? (a.speed ?? (st === 'run' ? 3.6 : 0.45))
+            : st === 'swim'
+              ? 0.8
+              : 0) / sc;
       P.t += dt;
       P.move = R.damp(P.move, moving ? 1 : 0, 9, dt);
       P.flat = R.damp(P.flat, st === 'bask' ? 1 : 0, 3, dt);
       P.up = R.damp(
         P.up,
-        st === 'run' ? 1 : st === 'idle' || st === 'bob' ? 0.45 : st === 'walk' ? 0.25 : 0,
+        st === 'run'
+          ? 1
+          : st === 'idle' || st === 'bob'
+            ? 0.45
+            : st === 'walk'
+              ? 0.25
+              : 0,
         5,
         dt,
       );
       P.swim = R.damp(P.swim, st === 'swim' ? 1 : 0, 5, dt);
-      P.stun = R.damp(P.stun, st === 'stunned' ? 1 : 0, st === 'stunned' ? 30 : 1.2, dt);
+      P.stun = R.damp(
+        P.stun,
+        st === 'stunned' ? 1 : 0,
+        st === 'stunned' ? 30 : 1.2,
+        dt,
+      );
       P.dew = R.damp(P.dew, st === 'bob' ? 1 : 0.15, 5, dt);
       P.bobT = st === 'bob' ? P.bobT + dt : 0;
-      P.lookY = R.damp(P.lookY, a.lookYaw ?? Math.sin(P.t * 0.37) * 0.3 * (1 - P.move), 4, dt);
+      P.lookY = R.damp(
+        P.lookY,
+        a.lookYaw ?? Math.sin(P.t * 0.37) * 0.3 * (1 - P.move),
+        4,
+        dt,
+      );
       const stride = Math.min(0.3, 0.1 + speed * 0.055);
       if (speed > 0.01) P.phase += (dt * speed * G.duty) / stride;
       const run = Math.min(1, speed / 3),
@@ -553,7 +632,10 @@ function build(THREE, tex, v) {
       const und = (0.13 + 0.12 * run) * Math.max(P.move, P.swim * 0.7);
       rig.reset();
       // trunk: lateral standing wave between the girdles, height, alert pitch
-      const hipsY = -0.05 * P.flat + 0.022 * P.up * (1 - P.flat) + Math.sin(w * 2) * 0.003 * P.move,
+      const hipsY =
+          -0.05 * P.flat +
+          0.022 * P.up * (1 - P.flat) +
+          Math.sin(w * 2) * 0.003 * P.move,
         pitch = -0.1 * P.up * (1 - P.flat) * (1 - P.swim);
       const breathe = Math.sin(P.t * 1.6) * 0.012;
       rig.set('hips', pitch, -und * cw, 0).move('hips', 0, hipsY, 0);
@@ -574,26 +656,44 @@ function build(THREE, tex, v) {
               ? Math.max(0, Math.sin((bt - 1.5) * Math.PI * 2 * 1.45)) * 0.9
               : 0;
       }
-      const headUp = -0.22 * P.up - 0.3 * P.flat - bob * 0.42 + (a.lookPitch || 0);
+      const headUp =
+        -0.22 * P.up - 0.3 * P.flat - bob * 0.42 + (a.lookPitch || 0);
       rig
-        .set('neck', headUp * 0.55 - pitch * 0.6, -und * cw * 0.5 + P.lookY * 0.4, 0)
+        .set(
+          'neck',
+          headUp * 0.55 - pitch * 0.6,
+          -und * cw * 0.5 + P.lookY * 0.4,
+          0,
+        )
         .set('head', headUp * 0.45 + 0.08, -und * cw * 0.5 + P.lookY * 0.6, 0);
-      rig.bones.dewlap.scale.set(1, 0.55 + 0.6 * P.dew + bob * 0.1, 0.8 + 0.25 * P.dew);
+      rig.bones.dewlap.scale.set(
+        1,
+        0.55 + 0.6 * P.dew + bob * 0.1,
+        0.8 + 0.25 * P.dew,
+      );
       // tail: traveling wave when moving, a lazy resting curve otherwise, lifted off the ground at a run
       const curl = (v.tailCurl ?? 0.5) * (1 - P.move) * (1 - P.swim),
         tw = 0.2 + 0.25 * run + 0.35 * P.swim;
       for (let i = 1; i <= 6; i++) {
         const wave =
-          Math.sin(w - i * 0.85 + 0.6) * tw * Math.max(P.move, P.swim) * (0.5 + i * 0.12);
+          Math.sin(w - i * 0.85 + 0.6) *
+          tw *
+          Math.max(P.move, P.swim) *
+          (0.5 + i * 0.12);
         rig.set(
           'tail' + i,
-          (i === 1 ? 0.1 * run + 0.06 * P.up - pitch : 0.03 * run) + (i < 3 ? 0.07 * P.flat : 0),
-          wave + curl * 0.16 * (i > 1 ? 1 : 0.3) + Math.sin(P.t * 0.5 + i) * 0.015,
+          (i === 1 ? 0.1 * run + 0.06 * P.up - pitch : 0.03 * run) +
+            (i < 3 ? 0.07 * P.flat : 0),
+          wave +
+            curl * 0.16 * (i > 1 ? 1 : 0.3) +
+            Math.sin(P.t * 0.5 + i) * 0.015,
           0,
         );
       }
       if (P.stun > 0.01) {
-        rig.add('hips', 0, 0, P.stun * 2.85).move('hips', 0.02 * P.stun, hipsY - 0.045 * P.stun, 0);
+        rig
+          .add('hips', 0, 0, P.stun * 2.85)
+          .move('hips', 0.02 * P.stun, hipsY - 0.045 * P.stun, 0);
       }
       // legs: IK to planted feet (sprawl gait); tucked along the body when swimming; rigid when stunned
       rig.fk();
@@ -605,13 +705,17 @@ function build(THREE, tex, v) {
           tgt.set(
             J[2][0] * s * (1 + 0.22 * P.flat),
             J[2][1] + f.lift * (0.022 + 0.02 * run) * P.move,
-            J[2][2] + f.x * stride * 0.5 * P.move + (hind ? 0.02 : -0.01) * P.flat,
+            J[2][2] +
+              f.x * stride * 0.5 * P.move +
+              (hind ? 0.02 : -0.01) * P.flat,
           );
           pole.set(s * 0.8, 0.6, hind ? 0.5 : -0.45);
           rig.ikLeg(n + '_up', n + '_lo', n + '_foot', tgt, pole);
           rig.setArmQ(
             n + '_foot',
-            q.setFromEuler(e.set(f.lift * 0.7 * P.move, s * (hind ? 0.25 : 0.1), 0, 'YXZ')),
+            q.setFromEuler(
+              e.set(f.lift * 0.7 * P.move, s * (hind ? 0.25 : 0.1), 0, 'YXZ'),
+            ),
           );
         }
         if (loose > 0.02) {
@@ -629,7 +733,10 @@ function build(THREE, tex, v) {
               ),
             );
           U.quaternion.slerp(uq, loose);
-          Lo.quaternion.slerp(q.setFromEuler(e.set(0, s * (sw ? 0.5 : -0.3), 0, 'YXZ')), loose);
+          Lo.quaternion.slerp(
+            q.setFromEuler(e.set(0, s * (sw ? 0.5 : -0.3), 0, 'YXZ')),
+            loose,
+          );
           F.quaternion.slerp(q.identity(), loose);
         }
       }
@@ -669,7 +776,9 @@ function spawn(THREE, world, site, make) {
       it.state = 'frozen';
       it.m.pos.set(
         site.x + (world.rand() - 0.5) * 1.6,
-        (site.y ?? world.groundY(site.x, site.z)) + (site.height || 6) - world.rand(),
+        (site.y ?? world.groundY(site.x, site.z)) +
+          (site.height || 6) -
+          world.rand(),
         site.z + (world.rand() - 0.5) * 1.6,
       );
       it.anim = 'stunned';
@@ -699,7 +808,11 @@ function spawn(THREE, world, site, make) {
         const dCam = world.cam.distanceTo(p);
         if (it.state === 'frozen') {
           // rigid in a palm crown on a cold morning: lets go when someone walks under, or at random
-          if ((Math.hypot(pl.x - p.x, pl.z - p.z) < 5 && world.rand() < dt * 0.6) || it.t < 0) {
+          if (
+            (Math.hypot(pl.x - p.x, pl.z - p.z) < 5 &&
+              world.rand() < dt * 0.6) ||
+            it.t < 0
+          ) {
             it.state = 'fall';
             it.vy = 0;
             it.spin = (world.rand() - 0.5) * 6;
@@ -737,7 +850,13 @@ function spawn(THREE, world, site, make) {
           }
           if (world.isWater(p.x, p.z)) p.y = world.seaLevel - 0.04;
         } else {
-          const th = B.threatCheck(world, p, { player: 3.2, run: 7, car: 5, dog: 10, ped: 2 });
+          const th = B.threatCheck(world, p, {
+            player: 3.2,
+            run: 7,
+            car: 5,
+            dog: 10,
+            ped: 2,
+          });
           const car =
             it.state === 'cross' || world.onRoad(p.x, p.z)
               ? B.carDanger(world, p, { horizon: 2.2 })
@@ -750,17 +869,27 @@ function spawn(THREE, world, site, make) {
               p.x + car.dir[1] * car.side * 5 + car.dir[0] * 1.5,
               p.z - car.dir[0] * car.side * 5 + car.dir[1] * 1.5,
             ];
-          } else if (th && it.state !== 'flee' && it.state !== 'dodge' && it.state !== 'swim') {
+          } else if (
+            th &&
+            it.state !== 'flee' &&
+            it.state !== 'dodge' &&
+            it.state !== 'swim'
+          ) {
             it.state = 'flee';
             it.t = 2.5 + world.rand() * 2;
             it.from = th.from;
             // head for water if it is close, otherwise straight away from the threat
             let gx = p.x + ((p.x - th.from.x) / (th.dist + 0.5)) * 14,
               gz = p.z + ((p.z - th.from.z) / (th.dist + 0.5)) * 14;
-            const wpt = B.pickPoint(world, p.x, p.z, 16, { water: true, tries: 8 });
+            const wpt = B.pickPoint(world, p.x, p.z, 16, {
+              water: true,
+              tries: 8,
+            });
             if (
               wpt &&
-              (wpt[0] - p.x) * (p.x - th.from.x) + (wpt[1] - p.z) * (p.z - th.from.z) > 0
+              (wpt[0] - p.x) * (p.x - th.from.x) +
+                (wpt[1] - p.z) * (p.z - th.from.z) >
+                0
             ) {
               gx = wpt[0];
               gz = wpt[1];
@@ -794,13 +923,22 @@ function spawn(THREE, world, site, make) {
           } else if (it.state === 'swim') {
             // paddle about, then climb out somewhere dry
             if (!it.goal || it.t < 0) {
-              it.goal = B.pickPoint(world, p.x, p.z, 18, { water: false, tries: 10 }) || it.home;
+              it.goal =
+                B.pickPoint(world, p.x, p.z, 18, { water: false, tries: 10 }) ||
+                it.home;
               it.t = 30;
             }
-            const left = m.seek(dt, world, it.goal[0], it.goal[1], m.inWater ? 0.9 : 0.5, {
-              turn: 2.5,
-              swim: true,
-            });
+            const left = m.seek(
+              dt,
+              world,
+              it.goal[0],
+              it.goal[1],
+              m.inWater ? 0.9 : 0.5,
+              {
+                turn: 2.5,
+                swim: true,
+              },
+            );
             it.anim = m.inWater ? 'swim' : 'walk';
             if (!m.inWater && (left < 0.5 || m.blocked > 1)) {
               it.state = 'bask';
@@ -851,20 +989,29 @@ function spawn(THREE, world, site, make) {
               it.t = 5 + world.rand() * 12;
             } else if (it.t < 0) {
               const k = world.rand(),
-                near = Math.hypot(pl.x - p.x, pl.z - p.z) < 14 || list.length > 1;
+                near =
+                  Math.hypot(pl.x - p.x, pl.z - p.z) < 14 || list.length > 1;
               if (k < (near ? 0.45 : 0.2)) {
                 it.anim = 'bob';
                 it.t = 3.3;
                 world.sound('iguana_hiss', p, { volume: 0.15 });
               } else if (k < 0.62) {
-                const g = B.pickPoint(world, it.home[0], it.home[1], 7, { minR: 1.5 });
+                const g = B.pickPoint(world, it.home[0], it.home[1], 7, {
+                  minR: 1.5,
+                });
                 if (g) {
                   it.state = 'walk';
                   it.goal = g;
                   it.t = 0;
                 } else it.t = 5;
               } else if (k < 0.74) {
-                const far = B.farSideOfRoad(world, p.x, p.z, world.rand() * 6.28, 36);
+                const far = B.farSideOfRoad(
+                  world,
+                  p.x,
+                  p.z,
+                  world.rand() * 6.28,
+                  36,
+                );
                 if (far) {
                   it.state = 'cross';
                   it.goal = far;
@@ -912,7 +1059,8 @@ export default {
     keys_scrub: 2,
     beach: 0.3,
   },
-  when: (w) => (w.hour > 7.5 && w.hour < 19 ? (w.weather.rain > 0.5 ? 0.3 : 1) : 0.08), // diurnal baskers
+  when: (w) =>
+    w.hour > 7.5 && w.hour < 19 ? (w.weather.rain > 0.5 ? 0.3 : 1) : 0.08, // diurnal baskers
   group: [1, 3],
   variant(rand) {
     const k = rand(),

@@ -37,7 +37,11 @@ export function createMoss(game, G) {
           y = -v,
           bow = Math.sin(v * Math.PI) * 0.08;
         for (const s of [-1, 1]) {
-          P.push(dx * s * (1 - 0.35 * v) - dz * bow, y, dz * s * (1 - 0.35 * v) + dx * bow);
+          P.push(
+            dx * s * (1 - 0.35 * v) - dz * bow,
+            y,
+            dz * s * (1 - 0.35 * v) + dx * bow,
+          );
           U.push(s < 0 ? 0 : 1, 1 - v);
         }
       }
@@ -77,12 +81,15 @@ export function createMoss(game, G) {
       );
   };
   mat.customProgramCacheKey = () => 'gl7-moss';
-  new THREE.TextureLoader().load(BASE + 'assets/models/everglades/moss_clump.png', (t) => {
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 16;
-    /* W4: crisp at grazing angles */ mat.map = t;
-    mat.needsUpdate = true;
-  });
+  new THREE.TextureLoader().load(
+    BASE + 'assets/models/everglades/moss_clump.png',
+    (t) => {
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 16;
+      /* W4: crisp at grazing angles */ mat.map = t;
+      mat.needsUpdate = true;
+    },
+  );
   const mesh = new THREE.InstancedMesh(geo, mat, MAX);
   mesh.count = 0;
   mesh.frustumCulled = false;
@@ -115,12 +122,23 @@ export function createMoss(game, G) {
       for (const tr of cy.treesNear(cam.x, cam.z, R)) {
         const ix = Math.round(tr.x * 3),
           iz = Math.round(tr.z * 3);
-        if (hash2(ix, iz, 2) < 0.25) continue;
-        const cnt = 1 + Math.floor(hash2(ix, iz, 1) * 4 * Math.min(1, tr.H / 20)); // the model carries its own clumps
+        // nov20: the gallery's live oaks (no clumps of their own) get full curtains across the wide crown
+        const oak = tr.kind === 'oak';
+        if (hash2(ix, iz, 2) < (oak ? 0.08 : 0.25)) continue;
+        const cnt = oak
+          ? 9 + Math.floor(hash2(ix, iz, 1) * 9)
+          : 1 + Math.floor(hash2(ix, iz, 1) * 4 * Math.min(1, tr.H / 20)); // the model carries its own clumps
         for (let q = 0; q < cnt && n < MAX; q++) {
           const a = hash2(ix, iz, 10 + q) * 6.283,
-            rr = tr.H * 0.13 * (0.3 + 0.7 * Math.sqrt(hash2(iz, ix, 30 + q))),
-            hy = tr.H * (0.48 + 0.42 * hash2(ix + q, iz, 50));
+            rr =
+              tr.H *
+              (oak ? 0.42 : 0.13) *
+              (0.3 + 0.7 * Math.sqrt(hash2(iz, ix, 30 + q))),
+            hy =
+              tr.H *
+              (oak
+                ? 0.42 + 0.36 * hash2(ix + q, iz, 50)
+                : 0.48 + 0.42 * hash2(ix + q, iz, 50));
           const len = (1.0 + hash2(q, ix, iz) * 2.2) * (0.6 + tr.H / 40),
             wid = 0.5 + hash2(iz, q, ix) * 0.5;
           _p.set(tr.x + Math.cos(a) * rr, tr.y + hy, tr.z + Math.sin(a) * rr);
@@ -134,7 +152,10 @@ export function createMoss(game, G) {
     for (const tr of trees) {
       if (tr.palm || n >= MAX) continue;
       const base = tr.kind.replace(/_.*$/, ''),
-        K = KIND[tr.kind] || KIND[base] || (/oak/.test(tr.kind) ? KIND.oak : null);
+        K =
+          KIND[tr.kind] ||
+          KIND[base] ||
+          (/oak/.test(tr.kind) ? KIND.oak : null);
       if (!K) continue;
       if (!G.inGlades(tr.x, tr.z)) continue;
       const H = heightOf(tr.kind) * (tr.s || 1),

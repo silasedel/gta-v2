@@ -12,13 +12,24 @@
     T = g.THREE || window.THREE,
     R = g.RAPIER,
     W = g.world;
-  const L = (window.__lab = { spot: null, obst: [], rec: [], v: null, done: false });
+  const L = (window.__lab = {
+    spot: null,
+    obst: [],
+    rec: [],
+    v: null,
+    done: false,
+  });
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   L.findSpot = (x, z, minLen = 140) => {
     const G = g.city.roadGraph;
     let best = null;
     for (const e of G.edges) {
-      if (!/residential|tertiary|secondary|unclassified|primary/.test(e.kind || '') || e.bridge)
+      if (
+        !/residential|tertiary|secondary|unclassified|primary/.test(
+          e.kind || '',
+        ) ||
+        e.bridge
+      )
         continue;
       const p = e.pts;
       if (!p || p.length < 2) continue;
@@ -89,7 +100,10 @@
     return h ? y0 - (h.timeOfImpact ?? h.toi) : (L.spot?.y ?? 0);
   };
   L.groundY = groundY;
-  const concrete = new T.MeshStandardMaterial({ color: 0x8f8a82, roughness: 0.92 });
+  const concrete = new T.MeshStandardMaterial({
+    color: 0x8f8a82,
+    roughness: 0.92,
+  });
   const rockMat = new T.MeshStandardMaterial({
     color: 0x77706a,
     roughness: 0.95,
@@ -115,7 +129,10 @@
     const S = L.spot,
       s = o.s ?? 45,
       hd = S.h;
-    const q = new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), hd + (o.yaw || 0)); // o.yaw: obstacle turned against the lane (angled curb hit)
+    const q = new T.Quaternion().setFromAxisAngle(
+      new T.Vector3(0, 1, 0),
+      hd + (o.yaw || 0),
+    ); // o.yaw: obstacle turned against the lane (angled curb hit)
     if (kind === 'curb') {
       // 15 cm high block across both wheel paths, 7 m long: curb up, then the drop off its far edge
       const H = o.h ?? 0.15,
@@ -145,7 +162,12 @@
       const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
       for (let i = 0; i < P.count; i++) {
         const k = 0.82 + rnd() * 0.3;
-        P.setXYZ(i, P.getX(i) * 0.34 * k, P.getY(i) * 0.24 * k, P.getZ(i) * 0.28 * k);
+        P.setXYZ(
+          i,
+          P.getX(i) * 0.34 * k,
+          P.getY(i) * 0.24 * k,
+          P.getZ(i) * 0.28 * k,
+        );
       }
       geo.computeVertexNormals();
       const mesh = new T.Mesh(geo, rockMat);
@@ -174,7 +196,10 @@
         hz = o.hz ?? 0.15;
       const mesh = new T.Mesh(
         new T.BoxGeometry(hx * 2, hy * 2, hz * 2),
-        new T.MeshStandardMaterial({ color: o.color ?? 0x888888, roughness: 0.7 }),
+        new T.MeshStandardMaterial({
+          color: o.color ?? 0x888888,
+          roughness: 0.7,
+        }),
       );
       mesh.position.set(c.x, y + hy, c.z);
       mesh.quaternion.copy(q);
@@ -217,12 +242,20 @@
         grp = new T.Group();
       const post = new T.Mesh(
         new T.BoxGeometry(0.07, 2.3, 0.07),
-        new T.MeshStandardMaterial({ color: 0x8b9196, roughness: 0.45, metalness: 0.7 }),
+        new T.MeshStandardMaterial({
+          color: 0x8b9196,
+          roughness: 0.45,
+          metalness: 0.7,
+        }),
       );
       post.position.y = 1.15;
       const plate = new T.Mesh(
         new T.BoxGeometry(0.62, 0.62, 0.02),
-        new T.MeshStandardMaterial({ color: 0xb8231c, roughness: 0.5, metalness: 0.2 }),
+        new T.MeshStandardMaterial({
+          color: 0xb8231c,
+          roughness: 0.5,
+          metalness: 0.2,
+        }),
       );
       plate.position.set(0, 2.05, -0.04);
       plate.rotation.z = Math.PI / 8;
@@ -348,7 +381,11 @@
     v.engineOn = true;
     L.v = v;
     await new Promise((r) => setTimeout(r, 1500));
-    return { key: v.typeKey, params: v.vc?.params || null, mode: v.vc?.isShapeVehicle ? 2 : 1 };
+    return {
+      key: v.typeKey,
+      params: v.vc?.params || null,
+      mode: v.vc?.isShapeVehicle ? 2 : 1,
+    };
   };
   L.run = (o = {}) =>
     new Promise((resolve) => {
@@ -371,8 +408,11 @@
         // cruise + lane hold (bang-free P control; no throttle change inside the obstacle zone so the plot shows the suspension)
         const sp = v.speed,
           err = target - sp,
-          inObs = L.obst.some((ob) => s > ob.s - 6 && s < ob.s + (ob.len || 2) + 6);
-        const thr = inObs && o.coast ? 0 : clamp(err * 0.9 + (0.15 * target) / 10, -1, 1);
+          inObs = L.obst.some(
+            (ob) => s > ob.s - 6 && s < ob.s + (ob.len || 2) + 6,
+          );
+        const thr =
+          inObs && o.coast ? 0 : clamp(err * 0.9 + (0.15 * target) / 10, -1, 1);
         const a = attitude(v);
         let dh = a.yaw - S.h;
         dh = Math.atan2(Math.sin(dh), Math.cos(dh));
@@ -387,7 +427,9 @@
         const lv = v.body.linvel(),
           ay = (lv.y - prevVy) / dt;
         prevVy = lv.y;
-        const ws = v.vc?.wheelState ? [0, 1, 2, 3].map((i) => v.vc.wheelState(i)) : null;
+        const ws = v.vc?.wheelState
+          ? [0, 1, 2, 3].map((i) => v.vc.wheelState(i))
+          : null;
         const r = v.body.rotation();
         L.rec.push({
           t: +t.toFixed(4),
@@ -431,7 +473,12 @@
         L.done = true;
         const i = g.fixedHooks.indexOf(hook);
         if (i >= 0) g.fixedHooks.splice(i, 1);
-        resolve({ timeout: true, n: L.rec.length, t, physicsDead: g.physicsDead || null });
+        resolve({
+          timeout: true,
+          n: L.rec.length,
+          t,
+          physicsDead: g.physicsDead || null,
+        });
       }, 75000);
     });
   // replay: pose the car exactly as recorded (body kinematic-frozen, wheels from the sample)
@@ -497,23 +544,41 @@
           p.y + (o.up ?? 0.15),
           p.z + rz * d + fz * (o.ahead ?? 0.3),
         );
-        cam.lookAt(p.x + fx * (o.ahead ?? 0.3), p.y - 0.25, p.z + fz * (o.ahead ?? 0.3));
+        cam.lookAt(
+          p.x + fx * (o.ahead ?? 0.3),
+          p.y - 0.25,
+          p.z + fz * (o.ahead ?? 0.3),
+        );
       } else if (mode === 'leftside') {
         const d = o.d ?? 6.2;
         cam.position.set(p.x - rx * d, p.y + (o.up ?? 0.15), p.z - rz * d);
         cam.lookAt(p.x, p.y - 0.25, p.z);
       } else if (mode === 'rear3q') {
-        cam.position.set(p.x - fx * 6.5 + rx * 3.2, p.y + 1.3, p.z - fz * 6.5 + rz * 3.2);
+        cam.position.set(
+          p.x - fx * 6.5 + rx * 3.2,
+          p.y + 1.3,
+          p.z - fz * 6.5 + rz * 3.2,
+        );
         cam.lookAt(p.x + fx * 1.5, p.y - 0.1, p.z + fz * 1.5);
       } else if (mode === 'front3q') {
-        cam.position.set(p.x + fx * 6.8 + rx * 3.4, p.y + 0.9, p.z + fz * 6.8 + rz * 3.4);
+        cam.position.set(
+          p.x + fx * 6.8 + rx * 3.4,
+          p.y + 0.9,
+          p.z + fz * 6.8 + rz * 3.4,
+        );
         cam.lookAt(p.x, p.y - 0.15, p.z);
       } else if (mode === 'damage') {
         // close-up of the recorded contact point (shell space, game.physics.impactLog) or the front corner
         const sh = v.car.shell;
         sh.updateMatrixWorld(true);
-        const at = o.at || [(o.side ?? 1) * (v.spec.W / 2 - 0.2), 0.5, v.spec.L / 2 - 0.1];
-        const cp = new T.Vector3(at[0], at[1], at[2]).applyMatrix4(sh.matrixWorld),
+        const at = o.at || [
+          (o.side ?? 1) * (v.spec.W / 2 - 0.2),
+          0.5,
+          v.spec.L / 2 - 0.1,
+        ];
+        const cp = new T.Vector3(at[0], at[1], at[2]).applyMatrix4(
+            sh.matrixWorld,
+          ),
           out = new T.Vector3(at[0] * 0.6, 0, Math.sign(at[2] || 1) * 1)
             .normalize()
             .transformDirection(sh.matrixWorld);
@@ -529,7 +594,9 @@
       } else if (mode === 'wheel') {
         const w = o.wheel ?? 1,
           wx = v.car.wheels[w];
-        const wp = new T.Vector3(wx.x, 0, wx.z).applyQuaternion(v.mesh.quaternion).add(p);
+        const wp = new T.Vector3(wx.x, 0, wx.z)
+          .applyQuaternion(v.mesh.quaternion)
+          .add(p);
         const sd = wx.x > 0 ? -1 : 1;
         cam.position.set(
           wp.x + rx * sd * 2.4 + fx * 1.2,

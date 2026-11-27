@@ -2,13 +2,18 @@
 // Built from OpenStreetMap (c) OpenStreetMap contributors, ODbL, by tools/osm/build.py -> public/assets/miami/*.
 // Frame (CONTRACT4): x east, z south (+Z), y up, metres. Heading 0 faces +Z; direction of heading h = (sin h, cos h).
 // Format notes: tools/osm/README.md
-const GC_OFF = typeof location !== 'undefined' && /[?&]groundfix=0/.test(location.search); // ground-continuity before/after switch (audit only)
+const GC_OFF =
+  typeof location !== 'undefined' && /[?&]groundfix=0/.test(location.search); // ground-continuity before/after switch (audit only)
 import * as THREE from 'three';
 import { breathe } from '../../core/pace.js';
 import { withRelief } from '../terrain/relief.js';
 
 const DEFAULT_BASE = '/assets/miami/';
-const SURF_PUBLIC = { sidewalk: 'concrete', pier: 'wood', building: 'concrete' };
+const SURF_PUBLIC = {
+  sidewalk: 'concrete',
+  pier: 'wood',
+  building: 'concrete',
+};
 
 async function getJSON(url) {
   const r = await fetch(url);
@@ -19,7 +24,9 @@ async function getJSON(url) {
 // grid.bin layers are zlib-deflated one by one
 async function inflate(bytes) {
   if (typeof DecompressionStream === 'undefined')
-    throw new Error('miami data: DecompressionStream is not available in this browser');
+    throw new Error(
+      'miami data: DecompressionStream is not available in this browser',
+    );
   const ds = new DecompressionStream('deflate');
   const w = ds.writable.getWriter();
   w.write(bytes);
@@ -108,14 +115,16 @@ function buildHash(minX, minZ, maxX, maxZ, cell, count, bboxOf) {
   const nz = Math.max(1, Math.ceil((maxZ - minZ) / cell));
   const cnt = new Int32Array(nx * nz + 1);
   const bb = new Float64Array(4);
-  const ci = (v, o, n) => Math.min(n - 1, Math.max(0, Math.floor((v - o) / cell)));
+  const ci = (v, o, n) =>
+    Math.min(n - 1, Math.max(0, Math.floor((v - o) / cell)));
   for (let k = 0; k < count; k++) {
     bboxOf(k, bb);
     const i0 = ci(bb[0], minX, nx),
       i1 = ci(bb[2], minX, nx),
       j0 = ci(bb[1], minZ, nz),
       j1 = ci(bb[3], minZ, nz);
-    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) cnt[j * nx + i + 1]++;
+    for (let j = j0; j <= j1; j++)
+      for (let i = i0; i <= i1; i++) cnt[j * nx + i + 1]++;
   }
   for (let c = 1; c <= nx * nz; c++) cnt[c] += cnt[c - 1];
   const items = new Int32Array(cnt[nx * nz]);
@@ -126,33 +135,37 @@ function buildHash(minX, minZ, maxX, maxZ, cell, count, bboxOf) {
       i1 = ci(bb[2], minX, nx),
       j0 = ci(bb[1], minZ, nz),
       j1 = ci(bb[3], minZ, nz);
-    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) items[fill[j * nx + i]++] = k;
+    for (let j = j0; j <= j1; j++)
+      for (let i = i0; i <= i1; i++) items[fill[j * nx + i]++] = k;
   }
   return { minX, minZ, cell, nx, nz, start: cnt, items };
 }
 
-const MAPFIX_OFF = typeof location !== 'undefined' && /[?&]mapfix=0\b/.test(location.search); // map audit fixes A/B (tools/v2/map-audit.mjs)
+const MAPFIX_OFF =
+  typeof location !== 'undefined' && /[?&]mapfix=0\b/.test(location.search); // map audit fixes A/B (tools/v2/map-audit.mjs)
 export async function loadMiamiData(game, opts = {}) {
   const root = opts.base || DEFAULT_BASE;
   const t0 = performance.now();
   // world.json is the manifest of the published build; `dir` is that build's folder (builds are swapped atomically)
   // ?mapbuild=b2026...: load a kept build folder instead of the published one (audits compare fixes on one fixed map)
   const MB =
-    typeof location !== 'undefined' && (location.search.match(/[?&]mapbuild=(b[\d-]+)/) || [])[1];
+    typeof location !== 'undefined' &&
+    (location.search.match(/[?&]mapbuild=(b[\d-]+)/) || [])[1];
   const man = await getJSON(root + (MB ? MB + '/manifest.json' : 'world.json'));
   if (MB && !man.dir) man.dir = MB + '/';
   const base = root + (man.dir || '');
   const F = man.files;
-  const [rg, peds, spots, map, names, placesJ, transitJ, gridBuf] = await Promise.all([
-    getJSON(base + F.roadgraph),
-    getJSON(base + F.peds),
-    getJSON(base + F.spots),
-    getJSON(base + F.map),
-    getJSON(base + F.names),
-    getJSON(base + F.places),
-    getJSON(base + F.transit),
-    fetch(base + F.grid).then((r) => r.arrayBuffer()),
-  ]);
+  const [rg, peds, spots, map, names, placesJ, transitJ, gridBuf] =
+    await Promise.all([
+      getJSON(base + F.roadgraph),
+      getJSON(base + F.peds),
+      getJSON(base + F.spots),
+      getJSON(base + F.map),
+      getJSON(base + F.names),
+      getJSON(base + F.places),
+      getJSON(base + F.transit),
+      fetch(base + F.grid).then((r) => r.arrayBuffer()),
+    ]);
   const tFetched = performance.now();
   const Q = 1 / (man.q || 10);
   const B = man.bounds;
@@ -187,7 +200,10 @@ export async function loadMiamiData(game, opts = {}) {
       if (g.enc === 'rows') G[g.name] = rowGrid(g, raw);
       else if (g.enc === 'u8') G[g.name] = { ...g, data: raw };
       else if (g.enc === 'i16')
-        G[g.name] = { ...g, data: new Int16Array(raw.buffer, raw.byteOffset, g.w * g.h) };
+        G[g.name] = {
+          ...g,
+          data: new Int16Array(raw.buffer, raw.byteOffset, g.w * g.h),
+        };
     }),
   );
   const surfRaw = G.surface,
@@ -199,7 +215,11 @@ export async function loadMiamiData(game, opts = {}) {
   // ground-continuity: thin 'sea' / 'lake' slivers (<= 12 m across, land on both sides) are rasterisation gaps between land
   // polygons (e.g. the strip that ran along South Beach): they count as the land beside them, so the water mask, the drawn
   // ground and the colliders all agree (tilebuild fills these cells with ground). Canals, rivers, ponds and marsh keep their water.
-  const SM = man.grids.find((g) => g.name === 'surface') || { res: 2, x0: 0, z0: 0 };
+  const SM = man.grids.find((g) => g.name === 'surface') || {
+    res: 2,
+    x0: 0,
+    z0: 0,
+  };
   const S_SAND = SURF.indexOf('sand'),
     SLIVER_SAND = 30,
     SLIVER_W = 12,
@@ -295,7 +315,11 @@ export async function loadMiamiData(game, opts = {}) {
         d[q] = h;
       }
       v =
-        ok && d[0] + d[1] <= 260 && d[2] + d[3] <= 260 && d[4] + d[5] <= 260 && d[6] + d[7] <= 260;
+        ok &&
+        d[0] + d[1] <= 260 &&
+        d[2] + d[3] <= 260 &&
+        d[4] + d[5] <= 260 &&
+        d[6] + d[7] <= 260;
     }
     if (isletCache.size > 200000) isletCache.clear();
     isletCache.set(k, v);
@@ -326,7 +350,12 @@ export async function loadMiamiData(game, opts = {}) {
       }
       d[q] = h;
     }
-    if (v) v = d[0] + d[1] <= 90 && d[2] + d[3] <= 90 && d[4] + d[5] <= 90 && d[6] + d[7] <= 90;
+    if (v)
+      v =
+        d[0] + d[1] <= 90 &&
+        d[2] + d[3] <= 90 &&
+        d[4] + d[5] <= 90 &&
+        d[6] + d[7] <= 90;
     if (pocketCache.size > 200000) pocketCache.clear();
     pocketCache.set(k, v);
     return v;
@@ -334,14 +363,16 @@ export async function loadMiamiData(game, opts = {}) {
   const surfCode = (x, z) => {
     const s = surfRaw(x, z);
     if (GC_OFF) return s;
-    if (s !== S_WATER) return s !== S_BUILDING && s !== S_PIER && isIslet(x, z) ? S_WATER : s;
+    if (s !== S_WATER)
+      return s !== S_BUILDING && s !== S_PIER && isIslet(x, z) ? S_WATER : s;
     const l = sliverLand(x, z);
     return l >= 0 ? l : isPocket(x, z) ? S_GRASS : s;
   };
   surfCode.cell = surfRaw.cell;
   const isSliver = (x, z) => surfRaw(x, z) === S_WATER && sliverLand(x, z) >= 0;
   const isWaterRaw = (x, z) => surfRaw(x, z) === S_WATER;
-  const isIsletAt = (x, z) => !GC_OFF && surfRaw(x, z) !== S_WATER && isIslet(x, z);
+  const isIsletAt = (x, z) =>
+    !GC_OFF && surfRaw(x, z) !== S_WATER && isIslet(x, z);
   const gD = G.depth,
     gH = G.height || null;
   // terrain height above y = 0 (bilinear, node-registered 16 m grid). Zero everywhere in real Miami; hills and dunes outside.
@@ -362,7 +393,10 @@ export async function loadMiamiData(game, opts = {}) {
           c = d[o + W],
           e = d[o + W + 1];
         if (!(a | b | c | e)) return 0;
-        return ((a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + e * u) * v) * gH.unit;
+        return (
+          ((a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + e * u) * v) *
+          gH.unit
+        );
       }
     : () => 0;
   // r2-ground: micro-relief (mounds, swales, drainage lows) folded into the terrain height, so mesh, colliders, groundHeightAt and
@@ -374,7 +408,9 @@ export async function loadMiamiData(game, opts = {}) {
       s3 = NE.d2,
       s4 = NE.px,
       s5 = NE.pz; // keep the shared scratch intact for callers
-    const r = nearestSeg(x, z, m + 12) ? Math.sqrt(NE.d2) - (edges[NE.e].width || 6) / 2 : m;
+    const r = nearestSeg(x, z, m + 12)
+      ? Math.sqrt(NE.d2) - (edges[NE.e].width || 6) / 2
+      : m;
     NE.e = s0;
     NE.seg = s1;
     NE.u = s2;
@@ -396,16 +432,21 @@ export async function loadMiamiData(game, opts = {}) {
   const terrainHeightAt =
     reliefH === baseTerrainHeightAt
       ? baseTerrainHeightAt
-      : Object.assign((x, z) => (reliefLive ? reliefH(x, z) : baseTerrainHeightAt(x, z)), {
-          relief: (x, z) => (reliefLive ? reliefH.relief(x, z) : 0),
-          lowAt: (x, z) => (reliefLive ? reliefH.lowAt(x, z) : 0),
-          reliefStats: reliefH.reliefStats,
-          base: baseTerrainHeightAt,
-        });
+      : Object.assign(
+          (x, z) => (reliefLive ? reliefH(x, z) : baseTerrainHeightAt(x, z)),
+          {
+            relief: (x, z) => (reliefLive ? reliefH.relief(x, z) : 0),
+            lowAt: (x, z) => (reliefLive ? reliefH.lowAt(x, z) : 0),
+            reliefStats: reliefH.reliefStats,
+            base: baseTerrainHeightAt,
+          },
+        );
   // swimmable water: at least MIN_DEPTH (5 m) everywhere except where the water meets a beach, which keeps its
   // gentle slope (the clamp ramps in from 8 m to 56 m off the sand). Cached per surface cell.
   const MIN_DEPTH = 5.0; // deep enough to dive under and swim along the bottom
-  const S_SANDS = SURF.map((s, i) => (/sand|beach/i.test(s) ? i : -1)).filter((i) => i >= 0);
+  const S_SANDS = SURF.map((s, i) => (/sand|beach/i.test(s) ? i : -1)).filter(
+    (i) => i >= 0,
+  );
   const minDepthCache = new Map();
   function minDepthAt(x, z) {
     if (!S_SANDS.length) return MIN_DEPTH;
@@ -416,12 +457,19 @@ export async function loadMiamiData(game, opts = {}) {
       for (let r = 8; r <= 56 && dB === Infinity; r += 8)
         for (let a = 0; a < 12; a++) {
           const ang = (a / 12) * Math.PI * 2;
-          if (S_SANDS.includes(surfCode(x + Math.cos(ang) * r, z + Math.sin(ang) * r))) {
+          if (
+            S_SANDS.includes(
+              surfCode(x + Math.cos(ang) * r, z + Math.sin(ang) * r),
+            )
+          ) {
             dB = r;
             break;
           }
         }
-      v = dB === Infinity ? MIN_DEPTH : MIN_DEPTH * Math.min(1, Math.max(0, (dB - 8) / 48));
+      v =
+        dB === Infinity
+          ? MIN_DEPTH
+          : MIN_DEPTH * Math.min(1, Math.max(0, (dB - 8) / 48));
       if (minDepthCache.size > 400000) minDepthCache.clear();
       minDepthCache.set(k, v);
     }
@@ -438,8 +486,13 @@ export async function loadMiamiData(game, opts = {}) {
   };
   // 'sea' | 'lake' | 'canal' | 'river' | 'pond' | 'marsh' over water, null on land
   const waterKindAt = (x, z) =>
-    surfCode(x, z) === S_WATER ? (wkCode ? WKINDS[wkCode(x, z)] || 'sea' : 'sea') : null;
-  const inReal = (x, z) => x >= RR.minX && x < RR.maxX && z >= RR.minZ && z < RR.maxZ;
+    surfCode(x, z) === S_WATER
+      ? wkCode
+        ? WKINDS[wkCode(x, z)] || 'sea'
+        : 'sea'
+      : null;
+  const inReal = (x, z) =>
+    x >= RR.minX && x < RR.maxX && z >= RR.minZ && z < RR.maxZ;
   function depthAt(x, z) {
     // bilinear seabed depth (m, positive)
     const fx = (x - gD.x0) / gD.res - 0.5,
@@ -507,9 +560,13 @@ export async function loadMiamiData(game, opts = {}) {
     for (let i = 0; i < n; i++) {
       pts[i] = [pf[2 * i], pf[2 * i + 1]];
       if (i)
-        cum[i] = cum[i - 1] + Math.hypot(pf[2 * i] - pf[2 * i - 2], pf[2 * i + 1] - pf[2 * i - 1]);
+        cum[i] =
+          cum[i - 1] +
+          Math.hypot(pf[2 * i] - pf[2 * i - 2], pf[2 * i + 1] - pf[2 * i - 1]);
     }
-    const y = r.y ? Float32Array.from(r.y, (v) => v / (rg.yq || 100)) : new Float32Array(n);
+    const y = r.y
+      ? Float32Array.from(r.y, (v) => v / (rg.yq || 100))
+      : new Float32Array(n);
     // y is the ABSOLUTE road surface height. elevated = a structure (bridge, overpass, ramp); terrain = the road just
     // follows non-flat ground (hills outside real Miami) and is not a deck.
     const e = {
@@ -559,8 +616,10 @@ export async function loadMiamiData(game, opts = {}) {
     nodes[e.a].edges.push(k);
     if (e.b !== e.a) nodes[e.b].edges.push(k);
     // node.control: 'signal' | 'stop' | 'yield' | null (strongest control on any approach)
-    if (e.controlB && nodes[e.b].control !== 'signal') nodes[e.b].control = e.controlB;
-    if (e.controlA && nodes[e.a].control !== 'signal') nodes[e.a].control = e.controlA;
+    if (e.controlB && nodes[e.b].control !== 'signal')
+      nodes[e.b].control = e.controlB;
+    if (e.controlA && nodes[e.a].control !== 'signal')
+      nodes[e.a].control = e.controlA;
     if (r.y) {
       nodes[e.a].y = Math.max(nodes[e.a].y, y[0]);
       nodes[e.b].y = Math.max(nodes[e.b].y, y[n - 1]);
@@ -592,18 +651,31 @@ export async function loadMiamiData(game, opts = {}) {
     bb[1] = Math.min(p[i + 1], p[i + 3]) - pad;
     bb[3] = Math.max(p[i + 1], p[i + 3]) + pad;
   };
-  const edgeHash = buildHash(B.minX, B.minZ, B.maxX, B.maxZ, 40, segCount, (k, bb) =>
-    segBBox(k, bb, edges[segE[k]].width / 2),
+  const edgeHash = buildHash(
+    B.minX,
+    B.minZ,
+    B.maxX,
+    B.maxZ,
+    40,
+    segCount,
+    (k, bb) => segBBox(k, bb, edges[segE[k]].width / 2),
   );
   // elevated segments only (for groundHeightAt / surfaceAt on bridges)
   await breathe(); // stage 1 boot pacing (src/core/pace.js)
   const elevSegs = [];
   for (let k = 0; k < segCount; k++) {
     const e = edges[segE[k]];
-    if (e.elevated && (e.y[segI[k]] > 0.25 || e.y[segI[k] + 1] > 0.25)) elevSegs.push(k);
+    if (e.elevated && (e.y[segI[k]] > 0.25 || e.y[segI[k] + 1] > 0.25))
+      elevSegs.push(k);
   }
-  const elevHash = buildHash(B.minX, B.minZ, B.maxX, B.maxZ, 32, elevSegs.length, (k, bb) =>
-    segBBox(elevSegs[k], bb, edges[segE[elevSegs[k]]].width / 2 + 1),
+  const elevHash = buildHash(
+    B.minX,
+    B.minZ,
+    B.maxX,
+    B.maxZ,
+    32,
+    elevSegs.length,
+    (k, bb) => segBBox(elevSegs[k], bb, edges[segE[elevSegs[k]]].width / 2 + 1),
   );
 
   // nearest segment search (allocation-free; writes into `out`)
@@ -806,11 +878,16 @@ export async function loadMiamiData(game, opts = {}) {
   const COVER_PLAZA = COVER.indexOf('plaza');
   // road surface top over the land (tilebuild draws road ribbons at 0.05; ?plazaclip=0 = old height 0)
   const ROAD_TOP =
-    typeof location !== 'undefined' && /[?&]plazaclip=0\b/.test(location.search) ? 0 : 0.05;
+    typeof location !== 'undefined' && /[?&]plazaclip=0\b/.test(location.search)
+      ? 0
+      : 0.05;
   const isWater = (x, z) => surfCode(x, z) === S_WATER;
   function surfaceAt(x, z, y) {
     const s = surfCode(x, z);
-    if ((s === S_WATER || y !== undefined) && deckAt(x, z, y === undefined ? Infinity : y + 1.5))
+    if (
+      (s === S_WATER || y !== undefined) &&
+      deckAt(x, z, y === undefined ? Infinity : y + 1.5)
+    )
       return 'asphalt';
     return surfNames[s];
   }
@@ -915,17 +992,31 @@ export async function loadMiamiData(game, opts = {}) {
         p.kind === 'cycleway'),
   );
   const namedPathHash = namedPaths.length
-    ? buildHash(B.minX, B.minZ, B.maxX, B.maxZ, 60, namedPaths.length, (k, bb) => {
-        lineBBox(namedPaths[k].pf, bb);
-        bb[0] -= 60;
-        bb[1] -= 60;
-        bb[2] += 60;
-        bb[3] += 60;
-      })
+    ? buildHash(
+        B.minX,
+        B.minZ,
+        B.maxX,
+        B.maxZ,
+        60,
+        namedPaths.length,
+        (k, bb) => {
+          lineBBox(namedPaths[k].pf, bb);
+          bb[0] -= 60;
+          bb[1] -= 60;
+          bb[2] += 60;
+          bb[3] += 60;
+        },
+      )
     : null;
   await breathe(); // stage 1 boot pacing (src/core/pace.js)
-  const swHash = buildHash(B.minX, B.minZ, B.maxX, B.maxZ, 50, swLines.length, (k, bb) =>
-    lineBBox(swLines[k].pf, bb),
+  const swHash = buildHash(
+    B.minX,
+    B.minZ,
+    B.maxX,
+    B.maxZ,
+    50,
+    swLines.length,
+    (k, bb) => lineBBox(swLines[k].pf, bb),
   );
   const pedPaths = paths.filter(
     (p) =>
@@ -936,11 +1027,19 @@ export async function loadMiamiData(game, opts = {}) {
         p.kind === 'path'),
   );
   await breathe(); // stage 1 boot pacing (src/core/pace.js)
-  const pathHash = buildHash(B.minX, B.minZ, B.maxX, B.maxZ, 50, pedPaths.length, (k, bb) =>
-    lineBBox(pedPaths[k].pf, bb),
+  const pathHash = buildHash(
+    B.minX,
+    B.minZ,
+    B.maxX,
+    B.maxZ,
+    50,
+    pedPaths.length,
+    (k, bb) => lineBBox(pedPaths[k].pf, bb),
   );
   const CAND = new Int32Array(8192);
-  const seenStamp = new Int32Array(Math.max(swLines.length, pedPaths.length, 1));
+  const seenStamp = new Int32Array(
+    Math.max(swLines.length, pedPaths.length, 1),
+  );
   let stamp = 0;
   function gather(hash, lines, x, z, r, zoneSet) {
     stamp++;
@@ -952,7 +1051,11 @@ export async function loadMiamiData(game, opts = {}) {
     for (let j = j0; j <= j1; j++)
       for (let i = i0; i <= i1; i++) {
         const c = j * hash.nx + i;
-        for (let s = hash.start[c], end = hash.start[c + 1]; s < end && n < CAND.length; s++) {
+        for (
+          let s = hash.start[c], end = hash.start[c + 1];
+          s < end && n < CAND.length;
+          s++
+        ) {
           const k = hash.items[s];
           if (seenStamp[k] === stamp) continue;
           seenStamp[k] = stamp;
@@ -1009,7 +1112,8 @@ export async function loadMiamiData(game, opts = {}) {
         for (let a = 0; a < 12 && n > 0; a++) {
           const ln = lines[CAND[(rnd() * n) | 0]];
           pointOnLine(ln.pf, rnd(), TMP);
-          if (near && (TMP.x - near.x) ** 2 + (TMP.z - near.z) ** 2 > r * r) continue;
+          if (near && (TMP.x - near.x) ** 2 + (TMP.z - near.z) ** 2 > r * r)
+            continue;
           out.set(TMP.x, groundHeightAt(TMP.x, TMP.z, 0.5), TMP.z);
           return out;
         }
@@ -1033,7 +1137,10 @@ export async function loadMiamiData(game, opts = {}) {
     const nl = e.lanesFwd + e.lanesBack;
     const lw = Math.min(
       3.7,
-      Math.max(2.6, (e.width - (e.kind === 'motorway' ? 0 : 1)) / Math.max(1, nl)),
+      Math.max(
+        2.6,
+        (e.width - (e.kind === 'motorway' ? 0 : 1)) / Math.max(1, nl),
+      ),
     );
     const myLanes = Math.max(1, dir > 0 ? e.lanesFwd : e.lanesBack);
     lane = Math.min(Math.max(0, lane), myLanes - 1);
@@ -1054,8 +1161,14 @@ export async function loadMiamiData(game, opts = {}) {
         cand = edges[NE.e];
         const p = cand.pf,
           oo = NE.seg * 2;
-        s = cand.cum[NE.seg] + Math.hypot(p[oo + 2] - p[oo], p[oo + 3] - p[oo + 1]) * NE.u;
-        if ((NE.px - near.x) ** 2 + (NE.pz - near.z) ** 2 > radius * radius * 1.2) continue;
+        s =
+          cand.cum[NE.seg] +
+          Math.hypot(p[oo + 2] - p[oo], p[oo + 3] - p[oo + 1]) * NE.u;
+        if (
+          (NE.px - near.x) ** 2 + (NE.pz - near.z) ** 2 >
+          radius * radius * 1.2
+        )
+          continue;
       } else {
         cand = edges[(rnd() * edges.length) | 0];
         if (!filter(cand)) continue;
@@ -1077,8 +1190,20 @@ export async function loadMiamiData(game, opts = {}) {
       tz = TMP2.dz * dir; // travel direction
     const rx = -tz,
       rz = tx; // right-hand vector
-    const position = new THREE.Vector3(TMP2.x + rx * off, TMP2.y, TMP2.z + rz * off);
-    return { position, heading: Math.atan2(tx, tz), edgeId: e.id, laneOffset: off, dir, s, lane };
+    const position = new THREE.Vector3(
+      TMP2.x + rx * off,
+      TMP2.y,
+      TMP2.z + rz * off,
+    );
+    return {
+      position,
+      heading: Math.atan2(tx, tz),
+      edgeId: e.id,
+      laneOffset: off,
+      dir,
+      s,
+      lane,
+    };
   }
   const TMP2 = { x: 0, y: 0, z: 0, dx: 0, dz: 0 };
 
@@ -1087,7 +1212,12 @@ export async function loadMiamiData(game, opts = {}) {
   const storefronts = spots.storefronts.map((s) => {
     const c = Math.abs(Math.cos(s.facing)),
       sn = Math.abs(Math.sin(s.facing));
-    return { ...s, sx: s.w * c + s.d * sn, sz: s.w * sn + s.d * c, district: districtAt(s.x, s.z) };
+    return {
+      ...s,
+      sx: s.w * c + s.d * sn,
+      sz: s.w * sn + s.d * c,
+      district: districtAt(s.x, s.z),
+    };
   });
   const benches = spots.benches.map((b) => ({
     pos: new THREE.Vector3(b.x, groundHeightAt(b.x, b.z, 0.5), b.z),
@@ -1098,10 +1228,18 @@ export async function loadMiamiData(game, opts = {}) {
     heading: b.heading,
   }));
   function pointIndex(list, getX, getZ, cell = 50) {
-    const h = buildHash(B.minX, B.minZ, B.maxX, B.maxZ, cell, list.length, (k, bb) => {
-      bb[0] = bb[2] = getX(list[k]);
-      bb[1] = bb[3] = getZ(list[k]);
-    });
+    const h = buildHash(
+      B.minX,
+      B.minZ,
+      B.maxX,
+      B.maxZ,
+      cell,
+      list.length,
+      (k, bb) => {
+        bb[0] = bb[2] = getX(list[k]);
+        bb[1] = bb[3] = getZ(list[k]);
+      },
+    );
     return (x, z, r, out = []) => {
       out.length = 0;
       const i0 = Math.max(0, Math.floor((x - r - h.minX) / cell)),
@@ -1157,8 +1295,12 @@ export async function loadMiamiData(game, opts = {}) {
     for (let i = 0; i < r.length; i++) r[i] = [a[2 * i] * Q, a[2 * i + 1] * Q];
     return r;
   };
-  const polyL = (lst) => lst.map((p) => ({ outer: ring(p.p), holes: (p.ho || []).map(ring) }));
-  const buildingPolys = map.buildings.map((b) => ({ outer: ring(b.p), h: b.h }));
+  const polyL = (lst) =>
+    lst.map((p) => ({ outer: ring(p.p), holes: (p.ho || []).map(ring) }));
+  const buildingPolys = map.buildings.map((b) => ({
+    outer: ring(b.p),
+    h: b.h,
+  }));
   const buildings = buildingPolys.map((b) => {
     let x0 = Infinity,
       z0 = Infinity,
@@ -1170,7 +1312,13 @@ export async function loadMiamiData(game, opts = {}) {
       if (z < z0) z0 = z;
       if (z > z1) z1 = z;
     }
-    return { x: (x0 + x1) / 2, z: (z0 + z1) / 2, w: x1 - x0, d: z1 - z0, h: b.h };
+    return {
+      x: (x0 + x1) / 2,
+      z: (z0 + z1) / 2,
+      w: x1 - x0,
+      d: z1 - z0,
+      h: b.h,
+    };
   });
   const coverLayers = {};
   for (const k in map.cover || {}) coverLayers[k] = polyL(map.cover[k]);
@@ -1185,7 +1333,11 @@ export async function loadMiamiData(game, opts = {}) {
     // V2: land cover polygons by class (forest, sawgrass, wetland, mangrove, farmland, grove, runway, taxiway, apron, ...),
     // rail lines [{ kind, pts, elevated }], and the 1:1 real-Miami rectangle
     cover: coverLayers,
-    rails: (map.rails || []).map((r) => ({ kind: r.k, pts: ring(r.p), elevated: !!r.el })),
+    rails: (map.rails || []).map((r) => ({
+      kind: r.k,
+      pts: ring(r.p),
+      elevated: !!r.el,
+    })),
     realRect: { ...RR },
   };
 
@@ -1200,7 +1352,8 @@ export async function loadMiamiData(game, opts = {}) {
   const regionSet = new Set(man.regions);
   const bootRegions = new Set(man.bootRegions || []);
   const tileKey = (tx, tz) => `${tx}_${tz}`;
-  const regionKeyOf = (tx, tz) => `${Math.floor(tx / RT)}_${Math.floor(tz / RT)}`;
+  const regionKeyOf = (tx, tz) =>
+    `${Math.floor(tx / RT)}_${Math.floor(tz / RT)}`;
   const regions = new Map(); // key -> { key, state: 'loading' | 'ready' | 'failed', tiles: {tileKey: raw}, promise, used, bytes, ms }
   const regionStats = {
     loaded: 0,
@@ -1254,7 +1407,12 @@ export async function loadMiamiData(game, opts = {}) {
       })
       .catch((err) => {
         // a failed region is forgotten so the next request retries it (never cache a hole)
-        console.warn('[miami data] region', rk, 'failed to load:', err?.message || err);
+        console.warn(
+          '[miami data] region',
+          rk,
+          'failed to load:',
+          err?.message || err,
+        );
         regions.delete(rk);
         regionStats.loading--;
         regionStats.failed++;
@@ -1262,7 +1420,8 @@ export async function loadMiamiData(game, opts = {}) {
       });
     return R.promise;
   }
-  const regionReady = (rk) => !regionSet.has(rk) || regions.get(rk)?.state === 'ready';
+  const regionReady = (rk) =>
+    !regionSet.has(rk) || regions.get(rk)?.state === 'ready';
   // true when tile (tx,tz) and its 8 neighbors can be read synchronously (the renderer looks at neighbors for seams)
   function tileReady(tx, tz, ring = 1) {
     for (let j = -ring; j <= ring; j++)
@@ -1279,7 +1438,8 @@ export async function loadMiamiData(game, opts = {}) {
         const rk = regionKeyOf(tx + i, tz + j);
         if (rk === last) continue;
         last = rk;
-        if (regionSet.has(rk) && regions.get(rk)?.state !== 'ready') ps.push(loadRegion(rk));
+        if (regionSet.has(rk) && regions.get(rk)?.state !== 'ready')
+          ps.push(loadRegion(rk));
       }
     return ps.length ? Promise.all(ps) : null;
   }
@@ -1307,7 +1467,12 @@ export async function loadMiamiData(game, opts = {}) {
   }
   // Streaming driver. focus = [{x, z, vx?, vz?}] (player, camera, car). Loads regions within loadR of each focus and of
   // the point it will reach in `ahead` seconds; frees regions farther than keepR from every focus.
-  const STREAM = { loadR: opts.loadR ?? 2600, keepR: opts.keepR ?? 4800, ahead: 8, maxParallel: 6 };
+  const STREAM = {
+    loadR: opts.loadR ?? 2600,
+    keepR: opts.keepR ?? 4800,
+    ahead: 8,
+    maxParallel: 6,
+  };
   const _ra = [],
     _want = new Set();
   function update(focus) {
@@ -1336,7 +1501,12 @@ export async function loadMiamiData(game, opts = {}) {
     if (regions.size > 12) {
       const RS = TS * RT;
       for (const [k, R] of regions) {
-        if (R.state !== 'ready' || bootRegions.has(k) || _want.has(k) || now - R.used < 20000)
+        if (
+          R.state !== 'ready' ||
+          bootRegions.has(k) ||
+          _want.has(k) ||
+          now - R.used < 20000
+        )
           continue;
         const [a, b] = k.split('_').map(Number);
         let near = false;
@@ -1372,7 +1542,14 @@ export async function loadMiamiData(game, opts = {}) {
   };
   const tileBounds = (key) => {
     const [i, j] = key.split('_').map(Number);
-    return { minX: i * TS, minZ: j * TS, maxX: (i + 1) * TS, maxZ: (j + 1) * TS, tx: i, tz: j };
+    return {
+      minX: i * TS,
+      minZ: j * TS,
+      maxX: (i + 1) * TS,
+      maxZ: (j + 1) * TS,
+      tx: i,
+      tz: j,
+    };
   };
   function tilesAround(x, z, r, out = []) {
     out.length = 0;
@@ -1413,14 +1590,20 @@ export async function loadMiamiData(game, opts = {}) {
   // the lot (user: "remove this floating random concrete slab", Keys Conch Stop). A canopy may only exist together with
   // its posts and pumps; until a builder makes all three (it then sets game.canopyKit = true before the map loads) the
   // lot is left out of the tile: no slab, no collider, no footprint. ?canopyslab=1 = old.
-  const CANOPY_OLD = typeof location !== 'undefined' && /[?&]canopyslab=1/.test(location.search);
+  const CANOPY_OLD =
+    typeof location !== 'undefined' && /[?&]canopyslab=1/.test(location.search);
   const canopySkips = [];
   if (typeof window !== 'undefined') window.__canopySkips = canopySkips;
   const canopyOk = (r) => {
     if (r.st !== 'canopy') return true;
     if (canopySkips.length < 4000 && !canopySkips.some((c) => c.id === r.id)) {
       const p = r.p || [];
-      canopySkips.push({ id: r.id, x: (p[0] || 0) * Q, z: (p[1] || 0) * Q, h: r.h });
+      canopySkips.push({
+        id: r.id,
+        x: (p[0] || 0) * Q,
+        z: (p[1] || 0) * Q,
+        h: r.h,
+      });
     }
     return CANOPY_OLD || !!game?.canopyKit;
   };
@@ -1492,7 +1675,11 @@ export async function loadMiamiData(game, opts = {}) {
       })),
       land: (T.ld || []).map(polyT),
       sidewalks: (T.sw || []).map(polyT),
-      landcover: (T.lu || []).map((r) => ({ cls: r.c, surface: r.s, ...polyT(r) })),
+      landcover: (T.lu || []).map((r) => ({
+        cls: r.c,
+        surface: r.s,
+        ...polyT(r),
+      })),
       sites: (T.st || []).map((r) => ({
         use: r.u,
         kind: r.kd || null,
@@ -1514,7 +1701,12 @@ export async function loadMiamiData(game, opts = {}) {
         y: Math.min(r.y ?? PIER_Y, PIER_Y),
         ...polyT(r),
       })),
-      rails: (T.rl || []).map((r) => ({ kind: r.k, pts: f32(r.p), y: yArr(r.y), bridge: !!r.br })),
+      rails: (T.rl || []).map((r) => ({
+        kind: r.k,
+        pts: f32(r.p),
+        y: yArr(r.y),
+        bridge: !!r.br,
+      })),
       barriers: (T.bar || []).map((r) => ({
         kind: r.k,
         pts: f32(r.p),
@@ -1528,7 +1720,12 @@ export async function loadMiamiData(game, opts = {}) {
       leanSpots: (T.ls || []).map((k) => leanSpots[k]),
       props: decodeProps(T.pp || [], T.ph),
       pois: (T.poi || []).map(poiT),
-      setpieces: (T.sp || []).map((p) => ({ id: p.id, x: p.x, z: p.z, heading: p.h || 0 })),
+      setpieces: (T.sp || []).map((p) => ({
+        id: p.id,
+        x: p.x,
+        z: p.z,
+        heading: p.h || 0,
+      })),
       relief: T.hm ? { min: T.hm[0] * 0.1, max: T.hm[1] * 0.1 } : null,
     };
   }
@@ -1541,7 +1738,9 @@ export async function loadMiamiData(game, opts = {}) {
       p = loadRegion(regionKeyOf(i, j)).then((R) => {
         if (!R) {
           tileCache.delete(key);
-          throw new Error('miami data: region for tile ' + key + ' failed to load');
+          throw new Error(
+            'miami data: region for tile ' + key + ' failed to load',
+          );
         }
         return R.tiles[key] ? decodeTile(R.tiles[key]) : null;
       });
@@ -1749,7 +1948,13 @@ export async function loadMiamiData(game, opts = {}) {
         const q = atA ? p[0] : p[p.length - 1],
           r = atA ? p[1] : p[p.length - 2];
         const L = Math.hypot(r[0] - q[0], r[1] - q[1]) || 1;
-        dirs.push([(r[0] - q[0]) / L, (r[1] - q[1]) / L, e.width, e.kind, e.name]);
+        dirs.push([
+          (r[0] - q[0]) / L,
+          (r[1] - q[1]) / L,
+          e.width,
+          e.kind,
+          e.name,
+        ]);
         if (e.a === e.b)
           dirs.push([
             (p[p.length - 2][0] - q[0]) / L,
@@ -1820,10 +2025,16 @@ export async function loadMiamiData(game, opts = {}) {
       .filter((b) => {
         // map audit (user: houses / buildings standing sunk in the sea): a footprint mostly over water (stale data on a
         // moved coastline) is not built; piers, boathouses and marinas stand on the water on purpose. ?mapfix=0 = old
-        if (MAPFIX_OFF || /pier|dock|boat|marina|houseboat/.test(String(b.kind || ''))) return true;
+        if (
+          MAPFIX_OFF ||
+          /pier|dock|boat|marina|houseboat/.test(String(b.kind || ''))
+        )
+          return true;
         const o = b.rings[0];
         let w = isWater(b.cx, b.cz) ? 1 : 0;
-        for (const q of o) if (isWater(b.cx + (q[0] - b.cx) * 0.8, b.cz + (q[1] - b.cz) * 0.8)) w++;
+        for (const q of o)
+          if (isWater(b.cx + (q[0] - b.cx) * 0.8, b.cz + (q[1] - b.cz) * 0.8))
+            w++;
         return w / (o.length + 1) < 0.5;
       });
     const tile = {
@@ -1884,7 +2095,12 @@ export async function loadMiamiData(game, opts = {}) {
         material: r.m || null,
       })),
       underwater: (T.xa || []).map((r) => ({ kind: r.k, rings: ringsA(r) })),
-      setpieces: (T.sp || []).map((p) => ({ id: p.id, x: p.x, z: p.z, heading: p.h || 0 })),
+      setpieces: (T.sp || []).map((p) => ({
+        id: p.id,
+        x: p.x,
+        z: p.z,
+        heading: p.h || 0,
+      })),
       relief: T.hm ? { min: T.hm[0] * 0.1, max: T.hm[1] * 0.1 } : null,
     };
     cityTiles.set(key, tile);
@@ -1916,7 +2132,8 @@ export async function loadMiamiData(game, opts = {}) {
     // people mover / metro / rail lines: { kind, name, ref, pts: [[x,z]], y: Float32Array (track height), stations: [station index], loop }
     lines: (transitJ.lines || []).map((l) => {
       const pts = new Array(l.p.length / 2);
-      for (let i = 0; i < pts.length; i++) pts[i] = [l.p[2 * i] * TQ, l.p[2 * i + 1] * TQ];
+      for (let i = 0; i < pts.length; i++)
+        pts[i] = [l.p[2 * i] * TQ, l.p[2 * i + 1] * TQ];
       return {
         kind: l.kind,
         name: l.name,
@@ -1932,7 +2149,11 @@ export async function loadMiamiData(game, opts = {}) {
     stations: transitJ.stations || [],
   };
 
-  const spawn = new THREE.Vector3(man.playerSpawn.x, man.playerSpawn.y, man.playerSpawn.z);
+  const spawn = new THREE.Vector3(
+    man.playerSpawn.x,
+    man.playerSpawn.y,
+    man.playerSpawn.z,
+  );
   const data = {
     source: 'osm-miami',
     manifest: man,
@@ -1944,6 +2165,8 @@ export async function loadMiamiData(game, opts = {}) {
     seaLevel: SEA,
     curbHeight: CURB,
     pierHeight: PIER_Y,
+    // a pier / dock deck from the map (it stands on piles over the water; isWater is false under it)
+    isPierAt: (x, z) => surfCode(x, z) === S_PIER,
     playerSpawn: spawn,
     playerSpawnHeading: man.playerSpawnHeading,
     groundHeightAt,
@@ -1952,7 +2175,8 @@ export async function loadMiamiData(game, opts = {}) {
     zoneAt,
     districtAt,
     streetNameAt,
-    seabedDepthAt: (x, z) => (surfCode(x, z) === S_WATER ? swimDepthAt(x, z) : depthAt(x, z)),
+    seabedDepthAt: (x, z) =>
+      surfCode(x, z) === S_WATER ? swimDepthAt(x, z) : depthAt(x, z),
     terrainHeightAt,
     coverAt,
     waterKindAt,
@@ -1962,7 +2186,15 @@ export async function loadMiamiData(game, opts = {}) {
     isWaterRaw,
     isIsletAt,
     heightField: gH
-      ? { cell: gH.res, minX: gH.x0, minZ: gH.z0, nx: gH.w, nz: gH.h, unit: gH.unit, data: gH.data }
+      ? {
+          cell: gH.res,
+          minX: gH.x0,
+          minZ: gH.z0,
+          nx: gH.w,
+          nz: gH.h,
+          unit: gH.unit,
+          data: gH.data,
+        }
       : null,
     roadGraph,
     roads,
@@ -2020,9 +2252,11 @@ export async function loadMiamiData(game, opts = {}) {
   const tBoot = performance.now();
   if (opts.bundle !== false) {
     const first = new Set(bootRegions);
-    for (const k of regionsAround(spawn.x, spawn.z, opts.bootR ?? 700)) first.add(k);
+    for (const k of regionsAround(spawn.x, spawn.z, opts.bootR ?? 700))
+      first.add(k);
     if (opts.at)
-      for (const k of regionsAround(opts.at.x, opts.at.z, opts.bootR ?? 700)) first.add(k);
+      for (const k of regionsAround(opts.at.x, opts.at.z, opts.bootR ?? 700))
+        first.add(k);
     await Promise.all([...first].map(loadRegion));
   }
   // keep the regions around the player in memory (ahead of the streamer, which needs tiles out to ~2.3 km)

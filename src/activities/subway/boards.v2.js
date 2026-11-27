@@ -16,6 +16,7 @@ export async function initV2(game) {
     annT = 0,
     lastPhase = '',
     lastHere = -1,
+    welcomed = -1,
     scroll = 0;
   const M = () => game.metro;
   function dest() {
@@ -38,7 +39,8 @@ export async function initV2(game) {
     g.fillRect(0, 0, w, h);
     // LED dot grid
     g.fillStyle = 'rgba(255,178,58,0.05)';
-    for (let y = 6; y < h; y += 8) for (let x = 6; x < w; x += 8) g.fillRect(x, y, 3, 3);
+    for (let y = 6; y < h; y += 8)
+      for (let x = 6; x < w; x += 8) g.fillRect(x, y, 3, 3);
     g.shadowColor = AMBER;
     g.shadowBlur = 10;
     g.fillStyle = AMBER;
@@ -96,7 +98,10 @@ export async function initV2(game) {
         g.add(p);
       }
       for (const sx of [-1.2, 1.2]) {
-        const r = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.95, 6), rodM);
+        const r = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.02, 0.02, 0.95, 6),
+          rodM,
+        );
         r.position.set(sx, 0.83, 0);
         g.add(r);
       }
@@ -158,8 +163,18 @@ export async function initV2(game) {
   }
   game.updaters.push(function metroBoardsTick(dt) {
     const m = M();
+    // no station PA over WASTED / BUSTED (or while the player lies dead on the tracks)
+    if (
+      game.ui?.dead ||
+      game.ui?.arrested ||
+      game.ui?.busted ||
+      game.busted ||
+      (game.player?.health ?? 1) <= 0
+    )
+      return;
     if (!m || m.mode === 'street' || !m.kit) {
       lastHere = -1;
+      welcomed = -1;
       return;
     }
     if (!built) {
@@ -169,14 +184,18 @@ export async function initV2(game) {
     if (m.here !== lastHere) {
       lastHere = m.here;
       relabel();
-      if (m.mode === 'platform')
-        say(
-          game,
-          'Station PA',
-          `Welcome to ${m.stations[m.here].name}. Please mind the gap and keep your belongings with you.`,
-          3600,
-          LINE,
-        );
+    }
+    // the welcome plays once on reaching the platform (the walk-in metro passes 'station' on the stairs first)
+    if (m.mode === 'ride') welcomed = -1;
+    if (m.mode === 'platform' && welcomed !== m.here) {
+      welcomed = m.here;
+      say(
+        game,
+        'Station PA',
+        `Welcome to ${m.stations[m.here].name}. Please mind the gap and keep your belongings with you.`,
+        3600,
+        LINE,
+      );
     }
     if (m.mode !== 'platform') return;
     const T = m.T;
@@ -189,7 +208,7 @@ export async function initV2(game) {
     else if (T.phase === 'stopped') right = 'BOARDING';
     else if (T.phase === 'closing') right = 'DOORS CLOSING';
     else right = 'DEPARTED';
-    const l3 = `Stand behind the yellow line  ·  Fare $2.75 cash or card  ·  See something, say something  ·  Next stop ${m.stations[Math.min(m.stations.length - 1, m.here + (m.here < m.stations.length - 1 ? 1 : -1))]?.name || ''}  ·  `;
+    const l3 = `Stand behind the yellow line  ·  Tickets at the machines: single $3, day pass $10  ·  See something, say something  ·  Next stop ${m.stations[Math.min(m.stations.length - 1, m.here + (m.here < m.stations.length - 1 ? 1 : -1))]?.name || ''}  ·  `;
     if ((annT -= dt) <= 0 || right !== lastKey.split('|')[1]) {
       annT = 0.25;
       const key = dest() + '|' + right + '|' + Math.floor(scroll * 4);
@@ -211,7 +230,13 @@ export async function initV2(game) {
           LINE,
         );
       if (T.phase === 'closing')
-        say(game, 'Station PA', 'Stand clear of the closing doors, please.', 2600, LINE);
+        say(
+          game,
+          'Station PA',
+          'Stand clear of the closing doors, please.',
+          2600,
+          LINE,
+        );
       lastPhase = T.phase;
     }
   });

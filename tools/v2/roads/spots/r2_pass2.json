@@ -1,0 +1,12 @@
+[
+  { "id": "p2_pier_ladder", "eye": [-1052, 3.5, 5015], "look": [-1065.5, 0.5, 5026] },
+  { "id": "p2_keys_hwy", "road": { "x": -1150, "z": 5420, "dir": 1, "back": 2, "up": 1.7, "ahead": 40, "side": 1.8 } },
+  { "id": "p2_keys_lane", "road": { "x": -900, "z": 4900, "dir": 1, "back": 2, "up": 1.7, "ahead": 30, "side": 0.8 } },
+  { "id": "p2_downtown_xwalk", "node": { "x": 407, "z": -110, "dist": 22, "up": 1.7, "yaw": 20 } },
+  { "id": "p2_downtown_corner", "node": { "x": 300, "z": -250, "dist": 9, "up": 1.7, "yaw": 135 } },
+  { "id": "p2_havana_street", "road": { "x": -660, "z": -55, "dir": 1, "back": 2, "up": 1.7, "ahead": 30, "side": 1.5 } },
+  { "id": "p2_havana_corner", "node": { "x": -660, "z": -55, "dist": 10, "up": 1.7, "yaw": 225 } },
+  { "id": "p2_beach_xwalk", "node": { "x": 2332, "z": -660, "dist": 18, "up": 1.7, "yaw": 60 } },
+  { "id": "p2_brickell", "road": { "x": 0, "z": 1760, "dir": 1, "back": 2, "up": 1.7, "ahead": 35, "side": 2 } },
+  { "id": "p2_homestead_corner", "node": { "x": -1320, "z": 3190, "dist": 9, "up": 1.7, "yaw": 300 } }
+]

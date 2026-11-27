@@ -2,7 +2,8 @@
 //   TAG=f1 CARS=a,b,... node tools/v2/cars/r2.mjs tools/v2/cars/r2/sheet12.mjs -> docs/v2/shots/cars/r2/<TAG>_<car>.png
 const TAG = process.env.TAG || 'f1';
 const CARS = (
-  process.env.CARS || 'sedan1,sedan5,sedan8,hatch1,suv4,suv7,suv12,van6,van7,coupe2,police1,truck9'
+  process.env.CARS ||
+  'sedan1,sedan5,sedan8,hatch1,suv4,suv7,suv12,van6,van7,coupe2,police1,truck9'
 ).split(',');
 const AT = (process.env.AT || '407,-110').split(',').map(Number);
 const steps = [

@@ -10,7 +10,12 @@ import net from 'node:net';
 import fs from 'node:fs';
 import { startServer } from '../../server/server.js';
 import { NetClient } from '../../src/net/clientCore.js';
-import { SEAT_NONE, F_IN_VEHICLE, F_GROUNDED, weaponIndex } from '../../src/net/protocol.js';
+import {
+  SEAT_NONE,
+  F_IN_VEHICLE,
+  F_GROUNDED,
+  weaponIndex,
+} from '../../src/net/protocol.js';
 
 const args = process.argv.slice(2);
 const opt = (k, d) => {
@@ -80,8 +85,21 @@ async function runPass(label, link) {
   const bots = [];
   for (let i = 0; i < 3; i++) {
     const c = new NetClient({ url, link });
-    const w = await c.connect({ name: 'Bot ' + (i + 1), room: 'TEST1', outfit: [], body: {} });
-    bots.push({ c, i, welcome: w, hits: 0, kills: 0, corrections: [], hitsTaken: 0 });
+    const w = await c.connect({
+      name: 'Bot ' + (i + 1),
+      room: 'TEST1',
+      outfit: [],
+      body: {},
+    });
+    bots.push({
+      c,
+      i,
+      welcome: w,
+      hits: 0,
+      kills: 0,
+      corrections: [],
+      hitsTaken: 0,
+    });
   }
   for (const b of bots) {
     b.c.on('correct', (m) => b.corrections.push(m));
@@ -232,7 +250,11 @@ async function runPass(label, link) {
       const tb = bots.find((x) => x.c.id === id);
       ob.c.sample(r, ob.c.advance(0), view);
       truth(tb.i, SECONDS, tr);
-      conv.push({ observer: ob.i, target: tb.i, err: Math.hypot(view.x - tr.x, view.z - tr.z) });
+      conv.push({
+        observer: ob.i,
+        target: tb.i,
+        err: Math.hypot(view.x - tr.x, view.z - tr.z),
+      });
     }
   }
   const secs = (performance.now() - t0) / 1000;
@@ -241,7 +263,9 @@ async function runPass(label, link) {
     downBps: Math.round(b.c.bytesIn / secs),
     upBps: Math.round(b.c.bytesOut / secs),
   }));
-  const statsRes = await fetch(`http://127.0.0.1:${port}/stats`).then((r) => r.json());
+  const statsRes = await fetch(`http://127.0.0.1:${port}/stats`).then((r) =>
+    r.json(),
+  );
   const res = {
     label,
     link,
@@ -278,7 +302,8 @@ function pct(a) {
     return null;
   }
   const s = [...a].sort((x, y) => x - y);
-  const q = (p) => +s[Math.min(s.length - 1, Math.floor(p * s.length))].toFixed(3);
+  const q = (p) =>
+    +s[Math.min(s.length - 1, Math.floor(p * s.length))].toFixed(3);
   return {
     mean: +(a.reduce((x, y) => x + y, 0) / a.length).toFixed(3),
     p50: q(0.5),
@@ -291,7 +316,11 @@ function pct(a) {
 const results = [];
 results.push(await runPass('clean link', {}));
 results.push(
-  await runPass('100 ms lag, 30 ms jitter, 2 % loss', { lag: 100, jitter: 30, loss: 0.02 }),
+  await runPass('100 ms lag, 30 ms jitter, 2 % loss', {
+    lag: 100,
+    jitter: 30,
+    loss: 0.02,
+  }),
 );
 let ok = true;
 for (const r of results) {

@@ -1,6 +1,12 @@
 import * as THREE from 'three';
 import { patchFogChunks } from './env/fogChunks.js';
 import { createSkyMaterial } from './env/skyShader.js';
+
+// the moon's strength in the reflection probe (glass / env-map highlights at night); ?moonenv=1 = full (old)
+const MOON_ENV =
+  typeof location !== 'undefined' && /[?&]moonenv=1\b/.test(location.search)
+    ? 1
+    : 0.08;
 import { createDistant } from './env/distant.js';
 import { createFX } from '/src/fx/fx.js';
 import { createLampSystem } from './env/lamps.js';
@@ -85,8 +91,14 @@ const FOG_COLOR = [
   [0.4, [0.42, 0.5, 0.6]],
   [1.0, [0.36, 0.48, 0.64]],
 ];
+// polish (Nov 20, lead: "night grades cinematic, with motivated light"): at night the beach sand and the glades read as
+// flat black under a bright moon. The moon is the motivated key (cool, ~2.4x stronger) and the night sky fill a little
+// bluer and brighter, so moonlit ground keeps its form; street and window lights stay the warm accents. ?nightlift=0 = old.
+const NIGHT_LIFT = !(
+  typeof location !== 'undefined' && /[?&]nightlift=0\b/.test(location.search)
+);
 const HEMI_SKY = [
-  [-0.3, [0.03, 0.045, 0.095]],
+  [-0.3, NIGHT_LIFT ? [0.075, 0.1, 0.19] : [0.03, 0.045, 0.095]],
   [-0.05, [0.08, 0.07, 0.15]],
   [0.05, [0.4, 0.34, 0.5]],
   [0.12, [0.46, 0.42, 0.6]],
@@ -94,7 +106,7 @@ const HEMI_SKY = [
   [1.0, [0.4, 0.6, 0.95]],
 ];
 const HEMI_GROUND = [
-  [-0.3, [0.008, 0.008, 0.012]],
+  [-0.3, NIGHT_LIFT ? [0.025, 0.026, 0.036] : [0.008, 0.008, 0.012]],
   [0.0, [0.08, 0.05, 0.05]],
   [0.12, [0.24, 0.15, 0.14]],
   [0.3, [0.3, 0.25, 0.19]],
@@ -227,10 +239,79 @@ const CLOUD_BASE_M = 1100; // r2-look: fair-weather cumulus base height (m) for 
 const cloudWind = new THREE.Vector2();
 const NIGHT_WATER = new THREE.Color().setRGB(0.002, 0.008, 0.016);
 
+// Moon glint (Nov 21): at night the same DirectionalLight plays the moon. Its GGX highlight on near-mirror glass
+// (roughness ~0.05) read as a blown-out white beam down curved towers. For the directional light only, the specular it
+// adds is capped to a soft, dim level while the light is moon-bright (intensity < ~1.6); by day (sun 3.4+) the cap is
+// lifted completely, so the sun's glints are unchanged. Anchors used by the NPC / Nico skin patches stay intact.
+// ?moonspec=1 restores the old full-strength moon glint (A/B).
+function patchMoonSpecular() {
+  if (
+    typeof location !== 'undefined' &&
+    /[?&]moonspec=1\b/.test(location.search)
+  )
+    return false;
+  const C = THREE.ShaderChunk;
+  const IRR = 'vec3 irradiance = dotNL * directLight.color;';
+  const SPEC =
+    'reflectedLight.directSpecular += irradiance * BRDF_GGX( directLight.direction, geometryViewDir, geometryNormal, material );';
+  const DIR = 'DirectionalLight directionalLight;';
+  let p = C.lights_physical_pars_fragment;
+  let b = C.lights_fragment_begin;
+  if (
+    !p.includes(IRR) ||
+    !p.includes(SPEC) ||
+    !b.includes(DIR) ||
+    p.includes('SL_MOONSPEC')
+  )
+    return false;
+  p = '#define SL_MOONSPEC\nfloat gDirSpec = 0.0;\n' + p;
+  p = p.replace(IRR, IRR + '\n\tvec3 slSpec0 = reflectedLight.directSpecular;');
+  p = p.replace(
+    SPEC,
+    SPEC +
+      `
+	if ( gDirSpec > 0.5 ) {
+		float slLi = max( directLight.color.r, max( directLight.color.g, directLight.color.b ) );
+		float slCap = slLi * mix( 0.22, 1e4, smoothstep( 1.6, 3.0, slLi ) );
+		reflectedLight.directSpecular = slSpec0 + min( reflectedLight.directSpecular - slSpec0, vec3( slCap ) );
+	}`,
+  );
+  b = b.replace(
+    DIR,
+    DIR + '\n\t#ifdef SL_MOONSPEC\n\tgDirSpec = 1.0;\n\t#endif',
+  );
+  C.lights_physical_pars_fragment = p;
+  C.lights_fragment_begin = b;
+  return true;
+}
+
+// city light by district (Nov 21): Miami proper 1, towns a little, wilderness, the Keys and open water off them 0.
+// ?urban=0..1 forces it (A/B).
+const URBAN_FORCE = (() => {
+  const m =
+    typeof location !== 'undefined' &&
+    /[?&]urban=([0-9.]+)/.exec(location.search);
+  return m ? Math.min(1, Math.max(0, +m[1])) : null;
+})();
+const RURAL =
+  /Everglades|Big Cypress|Okeechobee|Clewiston|Florida Bay|Gulf of Mexico|Charlotte Harbor|Sanibel|Marathon|Key Largo|Key West/i;
+const TOWN = /Homestead|Florida City|Naples|Fort Myers|Port Charlotte/i;
+function urbanOf(d) {
+  if (!d) return 1;
+  if (RURAL.test(d)) return 0;
+  if (TOWN.test(d)) return 0.3;
+  return 1;
+}
+let urbanT = 0,
+  urbanTarget = 1,
+  urbanX = 0,
+  urbanZ = 0;
+
 export async function createEnvironment(game) {
   const { scene, renderer, camera } = game;
   patchFogChunks();
   const splitOK = patchShadowChunks();
+  patchMoonSpecular();
   const lamps = createLampSystem(game);
   // shared wind field (game.wind): exists before every other system so anything can read it
   let wind = null;
@@ -417,7 +498,8 @@ export async function createEnvironment(game) {
   // patched shader (env/shadows.js) multiplies it into the sun. Re-rendered with the far map, and when the camera's
   // aim point leaves a 10 m cell (at most every 0.3 s). game.shadowNear = false turns it off (before load: ?nonear).
   const NEAR_ON =
-    splitOK && !(typeof location !== 'undefined' && /[?&]nonear\b/.test(location.search));
+    splitOK &&
+    !(typeof location !== 'undefined' && /[?&]nonear\b/.test(location.search));
   let NEAR_SIZE = 4096,
     NEAR_R = 40;
   const sunNear = new THREE.DirectionalLight(0xffffff, 0);
@@ -439,8 +521,23 @@ export async function createEnvironment(game) {
   sunNear.shadow.autoUpdate = false;
   if (NEAR_ON) scene.add(sunNear, sunNear.target);
   let nearT = 0;
+  let nearKick = false,
+    farNow = false;
+  const NEAR_STAGGER = !(
+    typeof location !== 'undefined' &&
+    /[?&]nearstagger=0\b/.test(location.search)
+  );
   const nearCell = new THREE.Vector3(1e9, 0, 0);
-  const split = splitOK ? createSplitShadows(game, sun, sunDyn, NEAR_ON ? sunNear : null) : null;
+  // static shadow refresh: cell sizes (m) and minimum intervals (s); env.shadowTune overrides (60 FPS mode)
+  const SHADOW_TUNE_HIGH = {
+    nearCell: 10,
+    nearMinT: 0.3,
+    farMinT: 0.4,
+    farCell: 24,
+  };
+  const split = splitOK
+    ? createSplitShadows(game, sun, sunDyn, NEAR_ON ? sunNear : null)
+    : null;
   game.__psSplit = split;
   if (split) sun.shadow.autoUpdate = false;
   let staticT = 0,
@@ -481,6 +578,7 @@ export async function createEnvironment(game) {
   let time = 0;
 
   const env = {
+    urban: 1,
     sun,
     sunDyn,
     sunNear,
@@ -519,7 +617,12 @@ export async function createEnvironment(game) {
             light.shadow.map = null;
           }
         }
-        Object.assign(light.shadow.camera, { left: -R, right: R, top: R, bottom: -R });
+        Object.assign(light.shadow.camera, {
+          left: -R,
+          right: R,
+          top: R,
+          bottom: -R,
+        });
         light.shadow.radius = 2 * R; // look3 soft shadows: frustum width in meters
         light.shadow.camera.updateProjectionMatrix();
       };
@@ -582,23 +685,54 @@ export async function createEnvironment(game) {
       const nightF = THREE.MathUtils.smoothstep(-s, 0.0, 0.16);
       env.dayFactor = dayF;
       env.nightFactor = nightF;
+      // urban 0..1 (Nov 21): how much city light the camera's district has. Night sky glow and the warm glow an
+      // overcast deck throws back down scale with it, so the Everglades and the Keys stay dark, moonlit and cool
+      // instead of reading as brown overcast dusk. Re-read about once a second, eased over ~3 s.
+      const cp = game.camera?.position;
+      const jump = cp ? Math.hypot(cp.x - urbanX, cp.z - urbanZ) > 150 : false; // teleport / respawn: snap
+      urbanT -= dt;
+      if (urbanT <= 0 || jump) {
+        urbanT = 1;
+        const d = cp ? String(game.city?.districtAt?.(cp.x, cp.z) || '') : '';
+        urbanTarget = URBAN_FORCE ?? urbanOf(d);
+      }
+      if (cp) {
+        urbanX = cp.x;
+        urbanZ = cp.z;
+      }
+      env.urban = jump
+        ? urbanTarget
+        : env.urban + (urbanTarget - env.urban) * Math.min(1, dt / 3);
 
       // --- light: sun by day, moon by night ---
       const useMoon = s < -0.03;
       lightDir.copy(useMoon ? moonDir : sunDir);
       if (useMoon) {
         sun.color.setRGB(0.6, 0.72, 1.0);
-        sun.intensity = 0.55 * nightF * THREE.MathUtils.smoothstep(moonDir.y, 0.0, 0.15);
+        sun.intensity =
+          (NIGHT_LIFT ? 1.3 : 0.55) *
+          nightF *
+          THREE.MathUtils.smoothstep(moonDir.y, 0.0, 0.15);
       } else {
-        ramp(game.look3 === true && game.lookR2 !== false ? L3_SUN_COLOR : SUN_COLOR, s, sun.color);
-        sun.intensity = dayF * (3.9 + 1.1 * (1 - THREE.MathUtils.smoothstep(s, 0.05, 0.4)));
+        ramp(
+          game.look3 === true && game.lookR2 !== false
+            ? L3_SUN_COLOR
+            : SUN_COLOR,
+          s,
+          sun.color,
+        );
+        sun.intensity =
+          dayF * (3.9 + 1.1 * (1 - THREE.MathUtils.smoothstep(s, 0.05, 0.4)));
       }
 
       // grazing light (low sun / moon): scale receiver offsets so ground/sidewalks don't get acne bands
       {
         // from the direction the shadow maps were rendered with (constant between static re-renders), so the
         // bias never changes under a shadow map that was not redrawn (that made edges pulse while moving)
-        const el = Math.max((staticSun.lengthSq() > 0.5 ? staticSun : lightDir).y, 0.1);
+        const el = Math.max(
+          (staticSun.lengthSq() > 0.5 ? staticSun : lightDir).y,
+          0.1,
+        );
         sun.shadow.normalBias = Math.min(0.45, 0.065 / el);
         sun.shadow.bias = -0.0003 - 0.0004 * (1 - Math.min(1, el / 0.4));
         sunDyn.shadow.normalBias = Math.min(0.25, 0.035 / el);
@@ -636,47 +770,70 @@ export async function createEnvironment(game) {
           camFwd.normalize();
         }
         staticAim.copy(focus).addScaledVector(camFwd, SHADOW_R * 0.35);
-        const cx = Math.round(staticAim.x / 24) * 24;
-        const cz = Math.round(staticAim.z / 24) * 24;
+        // 60 FPS mode (src/render/perf60.js): bigger cells and longer minimum intervals between static re-renders
+        const tune = env.shadowTune || SHADOW_TUNE_HIGH;
+        const fc = tune.farCell;
+        const cx = Math.round(staticAim.x / fc) * fc;
+        const cz = Math.round(staticAim.z / fc) * fc;
         const tS = performance.now();
         const dirty = split.update(dt);
         prof('shadowTags', tS);
         if (dirty) {
           staticPending = true;
         }
+        farNow = false;
         const moved = cx !== staticCell.x || cz !== staticCell.z;
         const sunDrift = staticSun.dot(lightDir) < 0.99999;
         // capped: at most one static re-render per 0.4 s (moving), 1.5 s (streamed geometry), 2 s (sun drift)
         if (
-          (moved && staticT > 0.4) ||
+          (moved && staticT > tune.farMinT) ||
           (staticPending && staticT > 1.5) ||
           (sunDrift && staticT > 2) ||
           staticT > 12
         ) {
           staticPending = false;
           staticCell.set(cx, focus.y, cz);
+          let newDir = false;
           if (sunDrift || staticSun.lengthSq() < 0.5) {
             staticSun.copy(lightDir);
+            newDir = true;
           }
           staticT = 0;
           place(sun, staticCell, SHADOW_R, SHADOW_SIZE, staticSun);
           sun.shadow.needsUpdate = true;
-          nearT = 1e9; // the near map always follows a far re-render (same light direction, same streamed geometry)
+          // the near map always follows a far re-render (same light direction, same streamed geometry). Overnight 60 fps
+          // (Nov 22): one frame later unless the light direction changed, so the two biggest shadow renders (about 450
+          // draws each at the Keys) never land in the same frame. ?nearstagger=0 = same frame (old).
+          if (NEAR_STAGGER && !newDir) {
+            farNow = true;
+            nearKick = true;
+          } else {
+            nearT = 1e9;
+          }
         }
         if (NEAR_ON) {
           nearT += dt;
+          if (nearKick && !farNow) {
+            nearKick = false;
+            nearT = 1e9;
+          }
           const nOn = game.shadowNear !== false && game.lookR2 !== false;
           if (sunNear.castShadow !== nOn) {
             sunNear.castShadow = nOn;
           } // (changes the shader variant: A/B only)
           const ax = focus.x + camFwd.x * NEAR_R * 0.3,
             az = focus.z + camFwd.z * NEAR_R * 0.3;
-          const nx = Math.round(ax / 10) * 10,
-            nz = Math.round(az / 10) * 10;
+          const nc = tune.nearCell;
+          const nx = Math.round(ax / nc) * nc,
+            nz = Math.round(az / nc) * nc;
           if (
             nOn &&
+            !farNow &&
             staticSun.lengthSq() > 0.5 &&
-            (nearT > 1e8 || ((nx !== nearCell.x || nz !== nearCell.z) && nearT > 0.3) || nearT > 12)
+            (nearT > 1e8 ||
+              ((nx !== nearCell.x || nz !== nearCell.z) &&
+                nearT > tune.nearMinT) ||
+              nearT > 12)
           ) {
             nearT = 0;
             nearCell.set(nx, focus.y, nz);
@@ -685,7 +842,13 @@ export async function createEnvironment(game) {
           }
         }
         // the per-frame dynamic map uses the same direction as the static one, so the two always agree
-        place(sunDyn, focus, DYN_R, DYN_SIZE, staticSun.lengthSq() > 0.5 ? staticSun : lightDir);
+        place(
+          sunDyn,
+          focus,
+          DYN_R,
+          DYN_SIZE,
+          staticSun.lengthSq() > 0.5 ? staticSun : lightDir,
+        );
       } else {
         place(sun, focus, SHADOW_R, SHADOW_SIZE, lightDir);
       }
@@ -696,13 +859,18 @@ export async function createEnvironment(game) {
       hemi.intensity = 0.52 - 0.04 * dayF;
       const L3 = game.look3 === true;
       if (!scene.fog) scene.fog = new THREE.FogExp2(0xffffff, 0.0012); // a tool or cutscene that cleared it must not stop the env update
-      ramp(L3 ? L3_SKY_HORIZON : SKY_HORIZON, s, scene.fog.color).multiplyScalar(0.9);
+      ramp(
+        L3 ? L3_SKY_HORIZON : SKY_HORIZON,
+        s,
+        scene.fog.color,
+      ).multiplyScalar(0.9);
       scene.fog.density = ramp(FOG_DENSITY, s) * (1 - 0.8 * env.indoor);
       const wantIndoor = env._indoorFlag || !!game.player?.state?.indoor;
       env.indoor += ((wantIndoor ? 1 : 0) - env.indoor) * Math.min(1, dt * 2.5);
       env.exposure = ramp(EXPOSURE, s) * (1 + 0.35 * env.indoor);
       renderer.toneMappingExposure = env.exposure;
-      if ('environmentIntensity' in scene) scene.environmentIntensity = 0.85 + 0.25 * dayF;
+      if ('environmentIntensity' in scene)
+        scene.environmentIntensity = 0.85 + 0.25 * dayF;
 
       // --- sky uniforms ---
       const u = skyMat.uniforms;
@@ -712,19 +880,28 @@ export async function createEnvironment(game) {
       u.lightColor.value.copy(sun.color).multiplyScalar(sun.intensity);
       u.uTime.value = time;
       u.uNight.value = nightF;
+      if (u.uCityGlow) u.uCityGlow.value = 0.15 + 0.85 * env.urban;
       u.uFogColor.value.copy(scene.fog.color);
       u.uSkyExposure.value = ramp(SKY_EXPOSURE, s);
-      u.rayleigh.value = 1.5 + 2.5 * (1 - THREE.MathUtils.smoothstep(s, 0.0, 0.4));
-      u.mieCoefficient.value = 0.005 + 0.004 * (1 - THREE.MathUtils.smoothstep(s, 0.0, 0.3));
-      u.turbidity.value = 5.5 + 4.5 * (1 - THREE.MathUtils.smoothstep(s, 0.0, 0.3));
+      u.rayleigh.value =
+        1.5 + 2.5 * (1 - THREE.MathUtils.smoothstep(s, 0.0, 0.4));
+      u.mieCoefficient.value =
+        0.005 + 0.004 * (1 - THREE.MathUtils.smoothstep(s, 0.0, 0.3));
+      u.turbidity.value =
+        5.5 + 4.5 * (1 - THREE.MathUtils.smoothstep(s, 0.0, 0.3));
       ramp(L3 ? L3_CLOUD_AMB : CLOUD_AMB, s, u.uCloudAmbient.value);
       u.uCloudSun.value
         .copy(sun.color)
-        .multiplyScalar(useMoon ? 0.25 * nightF : 0.75 * THREE.MathUtils.smoothstep(s, -0.1, 0.02));
+        .multiplyScalar(
+          useMoon
+            ? 0.25 * nightF
+            : 0.75 * THREE.MathUtils.smoothstep(s, -0.1, 0.02),
+        );
       ramp(L3 ? L3_CIRRUS : CIRRUS, s, u.uCirrusColor.value);
       // sunset: clouds catch pink-rose light rather than plain orange (backlit rims stay warm through the forward-scatter term)
       env.golden = dayF * (1 - THREE.MathUtils.smoothstep(s, 0.06, 0.3));
-      if (!useMoon && !L3) u.uCloudSun.value.lerp(tmpC.setRGB(0.95, 0.56, 0.6), 0.55 * env.golden);
+      if (!useMoon && !L3)
+        u.uCloudSun.value.lerp(tmpC.setRGB(0.95, 0.56, 0.6), 0.55 * env.golden);
       // look3: clouds catch gold, a pink hint only in the last minutes before the sun touches the horizon
       if (!useMoon && L3)
         u.uCloudSun.value
@@ -770,15 +947,20 @@ export async function createEnvironment(game) {
       if (game.city && env._distantT <= 0) {
         env._distantT = 3;
         const bb = game.city.bounds;
-        distant.group.visible = !!bb && Math.max(bb.maxX - bb.minX, bb.maxZ - bb.minZ) < 3000;
+        distant.group.visible =
+          !!bb && Math.max(bb.maxX - bb.minX, bb.maxZ - bb.minZ) < 3000;
       }
       distant.setNight(Math.max(nightF, 1 - dayF) * 0.9 + 0.1 * (1 - dayF));
 
       // --- underwater (camera below the ocean surface) ---
       const sea = game.city?.seaLevel ?? env.seaLevel;
+      // (the Southline metro's tunnels pass under the bay: inside them the camera is not underwater)
       const under =
+        !game.metro?.cameraInside &&
         camera.position.y < sea - 0.02 &&
-        (game.city?.isWater ? game.city.isWater(camera.position.x, camera.position.z) : true)
+        (game.city?.isWater
+          ? game.city.isWater(camera.position.x, camera.position.z)
+          : true)
           ? 1
           : 0;
       env.underwater = under;
@@ -811,9 +993,13 @@ export async function createEnvironment(game) {
       if (envPhase === 1) {
         // step 2 (next frame): prefilter into the reused PMREM target (no allocation, no recompiles)
         envRT = pmrem.fromCubemap(envCubeRT.texture, envRT);
-        if (scene.environment !== envRT.texture) scene.environment = envRT.texture;
+        if (scene.environment !== envRT.texture)
+          scene.environment = envRT.texture;
         envPhase = 0;
-      } else if (envTimer > 6 || lastEnvSun.distanceToSquared(sunDir) > 0.0006) {
+      } else if (
+        envTimer > 6 ||
+        lastEnvSun.distanceToSquared(sunDir) > 0.0006
+      ) {
         // step 1: render the sky into a small cube
         envTimer = 0;
         lastEnvSun.copy(sunDir);
@@ -830,7 +1016,9 @@ export async function createEnvironment(game) {
           envGroundMat.color.copy(envGroundCol).lerp(scene.fog.color, 0.25);
         }
         envRing.visible =
-          game.look3 === true && game.lookR2 !== false && envRing.userData.on !== false;
+          game.look3 === true &&
+          game.lookR2 !== false &&
+          envRing.userData.on !== false;
         if (envRing.visible) {
           // per-vertex radiance: albedo x (sun on the faces turned toward the sun + sky fill), a little haze at the top
           const sunE = (sun.intensity * Math.max(0, lightDir.y)) / Math.PI,
@@ -846,19 +1034,35 @@ export async function createEnvironment(game) {
               pz = P.getZ(i),
               pl = Math.hypot(px, pz) || 1;
             const facing = Math.max(0, -(px * lx + pz * lz) / (pl * ll)); // inner face lit when the sun is behind the viewer
-            const e = 0.25 + 0.75 * facing * (0.45 + 0.55 * Math.max(0, 1 - lightDir.y)); // vertical faces: less sun at noon
+            const e =
+              0.25 +
+              0.75 * facing * (0.45 + 0.55 * Math.max(0, 1 - lightDir.y)); // vertical faces: less sun at noon
             const hf = i & 1 ? 0.45 : 0.18; // aerial haze (the band sits ~300 m out): lighter and bluer toward the crown line
             for (let c = 0; c < 3; c++) {
-              const sc = c === 0 ? sun.color.r : c === 1 ? sun.color.g : sun.color.b,
-                hc = c === 0 ? hemi.color.r : c === 1 ? hemi.color.g : hemi.color.b;
+              const sc =
+                  c === 0 ? sun.color.r : c === 1 ? sun.color.g : sun.color.b,
+                hc =
+                  c === 0
+                    ? hemi.color.r
+                    : c === 1
+                      ? hemi.color.g
+                      : hemi.color.b;
               const hzc = c === 0 ? hz.r : c === 1 ? hz.g : hz.b;
-              const v = A.getComponent(i, c) * (sc * sunE * e + hc * hemi.intensity * 0.9);
+              const v =
+                A.getComponent(i, c) *
+                (sc * sunE * e + hc * hemi.intensity * 0.9);
               C.setComponent(i, c, v * (1 - hf) + hzc * hf * 0.85);
             }
           }
           C.needsUpdate = true;
         }
+        // Nov 20: the moon disc (5x the sky, a few pixels wide) went into the reflection probe at full strength, and every
+        // smooth glass skin mirrored it as a hard white streak (a vertical beam on curved towers). In the probe it is a
+        // soft, dim glow; the visible sky keeps the real moon. The sun never passes through here (uMoonK is night only).
+        const moonK0 = skyMat.uniforms.uMoonK.value;
+        skyMat.uniforms.uMoonK.value = MOON_ENV;
         envCubeCam.update(renderer, envScene);
+        skyMat.uniforms.uMoonK.value = moonK0;
         envPhase = 1;
       }
       prof('envmap', tE);

@@ -16,7 +16,13 @@ import { buildStructures } from './structures.js';
 import { buildTerminal } from './terminal.js';
 import { buildFence } from './fence.js';
 import { createClimb } from './climb.js';
-import { planBase, buildBase, zoneConfig, fenceOpts, BASE_NAME } from './base.js';
+import {
+  planBase,
+  buildBase,
+  zoneConfig,
+  fenceOpts,
+  BASE_NAME,
+} from './base.js';
 import { airportZoneConfig } from './security.js';
 import { createCrew, miamiBeats, baseBeats } from './crew.js';
 import { createZone } from '../../gameplay/stealth/zone.js';
@@ -101,7 +107,12 @@ export async function initV2(game) {
           x1 = Math.max(x1, x);
           z1 = Math.max(z1, z);
         }
-        game.vegetation?.block?.({ x0: x0 - 4, z0: z0 - 4, x1: x1 + 4, z1: z1 + 4 });
+        game.vegetation?.block?.({
+          x0: x0 - 4,
+          z0: z0 - 4,
+          x1: x1 + 4,
+          z1: z1 + 4,
+        });
       }
   } catch (e) {
     console.warn('[airport] vegetation block', e);
@@ -133,7 +144,9 @@ export async function initV2(game) {
     if (A.military) {
       // military air base: no terminal, no airline ground equipment; a tall razor-wire fence climbable at a few spots
       A.plan = planBase(ap, ctx);
-      await step('structures', () => buildStructures({ ...ap, stands: [] }, ctx));
+      await step('structures', () =>
+        buildStructures({ ...ap, stands: [] }, ctx),
+      );
       await step('fence', () =>
         buildFence({
           group,
@@ -169,9 +182,12 @@ export async function initV2(game) {
     }
     if (!STEALTH_OFF) await step('zone', () => makeZone(A));
     // the user's pilots and ground crew on the Miami aprons, the base's mechanic / off-duty soldier (crew.js)
-    if (ap.id === 'mia') await step('crew', () => createCrew(game, miamiBeats(ap), A.cx, A.cz));
+    if (ap.id === 'mia')
+      await step('crew', () => createCrew(game, miamiBeats(ap), A.cx, A.cz));
     if (A.military && A.parts.base)
-      await step('crew', () => createCrew(game, baseBeats(A.parts.base), A.cx, A.cz));
+      await step('crew', () =>
+        createCrew(game, baseBeats(A.parts.base), A.cx, A.cz),
+      );
     if (A.parts.terminal && traffic) {
       const tA = traffic.AP.find((x) => x.ap.id === ap.id);
       if (tA) tA.onBoard = (rows) => A.parts.terminal.drawBoard(rows);
@@ -237,7 +253,12 @@ export async function initV2(game) {
     list.filter((a) => a.parts.fence).map((a) => a.parts.fence),
   );
   game.fixedHooks.unshift(function airportClimbInput() {
-    if (game.ui?.paused || game.ui?.phoneOpen || climb.active || !game.input?.pressed?.('Space'))
+    if (
+      game.ui?.paused ||
+      game.ui?.phoneOpen ||
+      climb.active ||
+      !game.input?.pressed?.('Space')
+    )
       return;
     climb.tryClimb();
   });
@@ -245,7 +266,14 @@ export async function initV2(game) {
     climb.fixed(dt);
   });
 
-  const sec = { inside: null, t: 0, reported: false, outT: 0, pass: null, onTrespass: [] };
+  const sec = {
+    inside: null,
+    t: 0,
+    reported: false,
+    outT: 0,
+    pass: null,
+    onTrespass: [],
+  };
   function security(dt) {
     const P = game.player;
     if (!P) return;
@@ -262,7 +290,10 @@ export async function initV2(game) {
       sec.outT = 0;
       if (sec.t > 1.5 && !sec.reported) {
         sec.reported = true;
-        game.hud?.notify?.('Restricted area: airport security has been alerted', 3500);
+        game.hud?.notify?.(
+          'Restricted area: airport security has been alerted',
+          3500,
+        );
         game.emit?.('crime', {
           type: 'trespass',
           position: P.position.clone(),
@@ -327,7 +358,10 @@ export async function initV2(game) {
       const T = a.parts.terminal;
       if (!T || !T.inside(P.position.x, P.position.z)) continue;
       for (const g of T.gates) {
-        const d = Math.hypot(P.position.x - g.podium.x, P.position.z - g.podium.z);
+        const d = Math.hypot(
+          P.position.x - g.podium.x,
+          P.position.z - g.podium.z,
+        );
         if (d < 3.2) return { a, g };
       }
     }
@@ -486,7 +520,10 @@ export async function initV2(game) {
     // far from both airports (and no flight with the player aboard): nothing else runs
     let near = false;
     for (const A of list)
-      if (Math.abs(pp.x - A.cx) < HIDE_R + 1500 && Math.abs(pp.z - A.cz) < HIDE_R + 1500)
+      if (
+        Math.abs(pp.x - A.cx) < HIDE_R + 1500 &&
+        Math.abs(pp.z - A.cz) < HIDE_R + 1500
+      )
         near = true;
     if (!near && !boarding.active) {
       for (const A of list) A.parts.crew?.remove();
@@ -521,18 +558,31 @@ export async function initV2(game) {
       const np = nearPodium();
       const npDest = np && list.find((x) => x !== np.a && !x.military);
       if (np && !npDest)
-        help(game, 'airport', 'No departures today: Key West is a military airfield now');
+        help(
+          game,
+          'airport',
+          'No departures today: Key West is a military airfield now',
+        );
       else if (np) {
         const dest = npDest;
         help(
           game,
           'airport',
           `Press <b>E</b> to board the flight to ${dest.name} ($${FARE[np.a.id]})`,
+          { x: np.g.podium.x, y: np.g.podium.y + 1.1, z: np.g.podium.z }, // on the gate podium
         );
         if (game.input?.pressed?.('KeyE')) board(np.a, np.g);
-      } else if (!climb.active && !P.state?.inVehicle && climb.probe())
-        help(game, 'airport', 'Press <b>SPACE</b> to climb the fence');
-      else help(game, 'airport', null);
+      } else {
+        const c = !climb.active && !P.state?.inVehicle ? climb.probe() : null;
+        // world prompt on the fence, a little under its top
+        if (c)
+          help(game, 'airport', 'Press <b>SPACE</b> to climb the fence', {
+            x: c.fence.x,
+            y: c.top - 0.6,
+            z: c.fence.z,
+          });
+        else help(game, 'airport', null);
+      }
     }
   }
   game.updaters.push(update);
@@ -566,7 +616,9 @@ export async function initV2(game) {
             return j && { x: j.mesh.position.x + 4, z: j.mesh.position.z + 6 };
           }
           const g = B?.gate;
-          return g ? { x: g.x + g.ox * 30, z: g.z + g.oz * 30 } : { x: P0.main.x, z: P0.main.z };
+          return g
+            ? { x: g.x + g.ox * 30, z: g.z + g.oz * 30 }
+            : { x: P0.main.x, z: P0.main.z };
         },
         tp(name = 'gate') {
           const s = this.spot(name) || { x: -4470, z: 6040 };
@@ -586,7 +638,9 @@ export async function initV2(game) {
     data: DATA,
     onTrespass: (fn) => sec.onTrespass.push(fn),
     fenceStats: () =>
-      list.filter((a) => a.parts.fence).map((a) => ({ id: a.id, ...a.parts.fence.stats })),
+      list
+        .filter((a) => a.parts.fence)
+        .map((a) => ({ id: a.id, ...a.parts.fence.stats })),
     stats: () => list.map((a) => ({ id: a.id, state: a.state, ...a.stats })),
     build: (id) => {
       const A = list.find((a) => a.id === id);

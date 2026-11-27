@@ -12,8 +12,13 @@ export function installSolidCars(game) {
   if (!KCC || KCC.prototype.__r2Solid) return false;
   const orig = KCC.prototype.computeColliderMovement;
   const snap = [];
-  KCC.prototype.computeColliderMovement = function (collider, desired, ...rest) {
-    if (P.solidCars === false) return orig.call(this, collider, desired, ...rest);
+  KCC.prototype.computeColliderMovement = function (
+    collider,
+    desired,
+    ...rest
+  ) {
+    if (P.solidCars === false)
+      return orig.call(this, collider, desired, ...rest);
     let n = 0;
     try {
       const c = collider.translation(),
@@ -32,7 +37,16 @@ export function installSolidCars(game) {
           av = b.angvel();
         const s =
           snap[n] ||
-          (snap[n] = { b: null, lx: 0, ly: 0, lz: 0, ax: 0, ay: 0, az: 0, sleep: false });
+          (snap[n] = {
+            b: null,
+            lx: 0,
+            ly: 0,
+            lz: 0,
+            ax: 0,
+            ay: 0,
+            az: 0,
+            sleep: false,
+          });
         s.b = b;
         s.lx = lv.x;
         s.ly = lv.y;
@@ -84,7 +98,8 @@ export function installSolidCars(game) {
     if (!pp || !list) return;
     for (const v of list) {
       const b = v.body;
-      if (!b || v.playerDriven || v.ai || v.ghost || v.frozen || v.disabled) continue;
+      if (!b || v.playerDriven || v.ai || v.ghost || v.frozen || v.disabled)
+        continue;
       let t;
       try {
         t = b.translation();
@@ -97,7 +112,15 @@ export function installSolidCars(game) {
       if (b.isSleeping()) {
         if (near) {
           const r = b.rotation();
-          rest.set(v, { x: t.x, y: t.y, z: t.z, qx: r.x, qy: r.y, qz: r.z, qw: r.w });
+          rest.set(v, {
+            x: t.x,
+            y: t.y,
+            z: t.z,
+            qx: r.x,
+            qy: r.y,
+            qz: r.z,
+            qw: r.w,
+          });
         }
         continue;
       }

@@ -19,7 +19,10 @@ const isApp = (() => {
 })();
 const isDev = (() => {
   try {
-    return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !!import.meta.env?.DEV;
+    return (
+      /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) &&
+      !!import.meta.env?.DEV
+    );
   } catch (e) {
     return false;
   }

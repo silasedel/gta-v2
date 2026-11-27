@@ -249,7 +249,7 @@ const FIRST = {
     'Isaiah',
     'Jerome',
     'Kendrick',
-    'Lamar',
+    'Desmond',
     'Maurice',
     'Nathaniel',
     'Omari',
@@ -263,7 +263,7 @@ const FIRST = {
     'Cedric',
     'Darnell',
     'Elijah',
-    'Franklin',
+    'Clarence',
     'Garrett',
     'Harold',
     'Jalen',
@@ -325,7 +325,7 @@ const FIRST = {
     'Preston',
     'Russ',
     'Stuart',
-    'Trevor',
+    'Garrett',
     'Vince',
     'Warren',
     'Zach',
@@ -736,8 +736,16 @@ export const HERITAGE = {
     last: ['latino', 'latino', 'cuban'],
     race: { latino: 5, latino2: 4, mixed: 2, white: 1 },
   },
-  haitian: { first: 'haitian', last: ['haitian'], race: { black: 9, mixed: 1 } },
-  black: { first: 'black', last: ['black', 'black', 'white'], race: { black: 8, mixed: 2 } },
+  haitian: {
+    first: 'haitian',
+    last: ['haitian'],
+    race: { black: 9, mixed: 1 },
+  },
+  black: {
+    first: 'black',
+    last: ['black', 'black', 'white'],
+    race: { black: 8, mixed: 2 },
+  },
   white: { first: 'white', last: ['white'], race: { white: 9, mixed: 1 } },
   asian: { first: 'asian', last: ['asian'], race: { asian: 9, mixed: 1 } },
   euro: { first: 'euro', last: ['euro'], race: { white: 9, mixed: 1 } },
@@ -749,11 +757,42 @@ export const HERITAGE = {
 };
 // who lives / works / visits where (weights by district flavor)
 export const DISTRICT_MIX = {
-  havana: { cuban: 55, latino: 30, white: 4, black: 4, haitian: 2, mixed: 4, asian: 1 },
-  overtown: { black: 50, haitian: 18, latino: 16, cuban: 6, white: 5, mixed: 5 },
+  havana: {
+    cuban: 55,
+    latino: 30,
+    white: 4,
+    black: 4,
+    haitian: 2,
+    mixed: 4,
+    asian: 1,
+  },
+  overtown: {
+    black: 50,
+    haitian: 18,
+    latino: 16,
+    cuban: 6,
+    white: 5,
+    mixed: 5,
+  },
   haiti: { haitian: 55, black: 20, latino: 12, cuban: 4, white: 4, mixed: 5 },
-  wynwood: { latino: 28, white: 26, cuban: 14, black: 12, mixed: 10, asian: 6, euro: 4 },
-  brickell: { latino: 30, white: 24, cuban: 16, euro: 8, asian: 8, mixed: 8, black: 6 },
+  wynwood: {
+    latino: 28,
+    white: 26,
+    cuban: 14,
+    black: 12,
+    mixed: 10,
+    asian: 6,
+    euro: 4,
+  },
+  brickell: {
+    latino: 30,
+    white: 24,
+    cuban: 16,
+    euro: 8,
+    asian: 8,
+    mixed: 8,
+    black: 6,
+  },
   downtown: {
     latino: 28,
     cuban: 18,
@@ -764,12 +803,45 @@ export const DISTRICT_MIX = {
     haitian: 4,
     euro: 3,
   },
-  beach: { white: 26, latino: 22, euro: 14, cuban: 12, mixed: 10, black: 8, asian: 8 },
+  beach: {
+    white: 26,
+    latino: 22,
+    euro: 14,
+    cuban: 12,
+    mixed: 10,
+    black: 8,
+    asian: 8,
+  },
   port: { latino: 30, black: 22, cuban: 20, haitian: 10, white: 12, mixed: 6 },
-  keys: { white: 50, cuban: 14, latino: 14, black: 8, mixed: 8, euro: 4, asian: 2 },
-  suburb: { latino: 28, cuban: 22, white: 22, black: 12, haitian: 5, mixed: 7, asian: 4 },
+  keys: {
+    white: 50,
+    cuban: 14,
+    latino: 14,
+    black: 8,
+    mixed: 8,
+    euro: 4,
+    asian: 2,
+  },
+  suburb: {
+    latino: 28,
+    cuban: 22,
+    white: 22,
+    black: 12,
+    haitian: 5,
+    mixed: 7,
+    asian: 4,
+  },
   rural: { white: 44, latino: 30, black: 14, cuban: 4, mixed: 6, haitian: 2 },
-  default: { latino: 26, cuban: 20, white: 20, black: 14, haitian: 6, mixed: 8, asian: 4, euro: 2 },
+  default: {
+    latino: 26,
+    cuban: 20,
+    white: 20,
+    black: 14,
+    haitian: 6,
+    mixed: 8,
+    asian: 4,
+    euro: 2,
+  },
 };
 
 // ---------------------------------------------------------------- jobs
@@ -777,9 +849,27 @@ export const DISTRICT_MIX = {
 // outfit: wardrobe archetype (look.js). street: activity performed outdoors during the shift (activities.js), if any.
 // income: 0 low .. 2 high.  ages: [min, max].  w: weights by zone flavor (see zoneFlavor()).
 export const JOBS = {
-  accountant: { t: 'accountant', kind: 'office', shift: [9, 17.5], outfit: 'business', income: 2 },
-  paralegal: { t: 'paralegal', kind: 'office', shift: [8.5, 17.5], outfit: 'business', income: 1 },
-  attorney: { t: 'attorney', kind: 'office', shift: [9, 19], outfit: 'business', income: 2 },
+  accountant: {
+    t: 'accountant',
+    kind: 'office',
+    shift: [9, 17.5],
+    outfit: 'business',
+    income: 2,
+  },
+  paralegal: {
+    t: 'paralegal',
+    kind: 'office',
+    shift: [8.5, 17.5],
+    outfit: 'business',
+    income: 1,
+  },
+  attorney: {
+    t: 'attorney',
+    kind: 'office',
+    shift: [9, 19],
+    outfit: 'business',
+    income: 2,
+  },
   analyst: {
     t: 'financial analyst',
     kind: 'office',
@@ -787,7 +877,13 @@ export const JOBS = {
     outfit: 'business',
     income: 2,
   },
-  broker: { t: 'yacht broker', kind: 'office', shift: [10, 18], outfit: 'business', income: 2 },
+  broker: {
+    t: 'yacht broker',
+    kind: 'office',
+    shift: [10, 18],
+    outfit: 'business',
+    income: 2,
+  },
   realtor: {
     t: 'real estate agent',
     kind: 'office',
@@ -802,9 +898,27 @@ export const JOBS = {
     outfit: 'business',
     income: 1,
   },
-  itsupport: { t: 'IT technician', kind: 'office', shift: [9, 17.5], outfit: 'smart', income: 1 },
-  teller: { t: 'bank teller', kind: 'office', shift: [8.5, 16.5], outfit: 'business', income: 1 },
-  architect: { t: 'architect', kind: 'office', shift: [9.5, 18.5], outfit: 'smart', income: 2 },
+  itsupport: {
+    t: 'IT technician',
+    kind: 'office',
+    shift: [9, 17.5],
+    outfit: 'smart',
+    income: 1,
+  },
+  teller: {
+    t: 'bank teller',
+    kind: 'office',
+    shift: [8.5, 16.5],
+    outfit: 'business',
+    income: 1,
+  },
+  architect: {
+    t: 'architect',
+    kind: 'office',
+    shift: [9.5, 18.5],
+    outfit: 'smart',
+    income: 2,
+  },
   adjuster: {
     t: 'insurance adjuster',
     kind: 'office',
@@ -812,10 +926,34 @@ export const JOBS = {
     outfit: 'smart',
     income: 1,
   },
-  barista: { t: 'barista', kind: 'service', shift: [6, 14], outfit: 'service', income: 0 },
-  cook: { t: 'line cook', kind: 'service', shift: [10, 22], outfit: 'kitchen', income: 0 },
-  server: { t: 'server', kind: 'service', shift: [11, 21], outfit: 'service', income: 0 },
-  bartender: { t: 'bartender', kind: 'service', shift: [17, 27], outfit: 'night', income: 1 },
+  barista: {
+    t: 'barista',
+    kind: 'service',
+    shift: [6, 14],
+    outfit: 'service',
+    income: 0,
+  },
+  cook: {
+    t: 'line cook',
+    kind: 'service',
+    shift: [10, 22],
+    outfit: 'kitchen',
+    income: 0,
+  },
+  server: {
+    t: 'server',
+    kind: 'service',
+    shift: [11, 21],
+    outfit: 'service',
+    income: 0,
+  },
+  bartender: {
+    t: 'bartender',
+    kind: 'service',
+    shift: [17, 27],
+    outfit: 'night',
+    income: 1,
+  },
   housekeeper: {
     t: 'hotel housekeeper',
     kind: 'service',
@@ -830,10 +968,34 @@ export const JOBS = {
     outfit: 'business',
     income: 1,
   },
-  cashier: { t: 'cashier', kind: 'service', shift: [9, 18], outfit: 'service', income: 0 },
-  retail: { t: 'sales associate', kind: 'service', shift: [10, 19], outfit: 'smart', income: 0 },
-  barber: { t: 'barber', kind: 'service', shift: [9, 19], outfit: 'casual', income: 1 },
-  nailtech: { t: 'nail technician', kind: 'service', shift: [10, 19], outfit: 'casual', income: 0 },
+  cashier: {
+    t: 'cashier',
+    kind: 'service',
+    shift: [9, 18],
+    outfit: 'service',
+    income: 0,
+  },
+  retail: {
+    t: 'sales associate',
+    kind: 'service',
+    shift: [10, 19],
+    outfit: 'smart',
+    income: 0,
+  },
+  barber: {
+    t: 'barber',
+    kind: 'service',
+    shift: [9, 19],
+    outfit: 'casual',
+    income: 1,
+  },
+  nailtech: {
+    t: 'nail technician',
+    kind: 'service',
+    shift: [10, 19],
+    outfit: 'casual',
+    income: 0,
+  },
   pharmtech: {
     t: 'pharmacy technician',
     kind: 'care',
@@ -841,7 +1003,13 @@ export const JOBS = {
     outfit: 'scrubs',
     income: 1,
   },
-  nurse: { t: 'nurse', kind: 'care', shift: [7, 19.5], outfit: 'scrubs', income: 1 },
+  nurse: {
+    t: 'nurse',
+    kind: 'care',
+    shift: [7, 19.5],
+    outfit: 'scrubs',
+    income: 1,
+  },
   nurse_night: {
     t: 'night-shift nurse',
     kind: 'care',
@@ -849,9 +1017,27 @@ export const JOBS = {
     outfit: 'scrubs',
     income: 1,
   },
-  doctor: { t: 'physician', kind: 'care', shift: [8, 18], outfit: 'scrubs', income: 2 },
-  dental: { t: 'dental hygienist', kind: 'care', shift: [8, 16.5], outfit: 'scrubs', income: 1 },
-  teacher: { t: 'teacher', kind: 'office', shift: [7.25, 15.5], outfit: 'smart', income: 1 },
+  doctor: {
+    t: 'physician',
+    kind: 'care',
+    shift: [8, 18],
+    outfit: 'scrubs',
+    income: 2,
+  },
+  dental: {
+    t: 'dental hygienist',
+    kind: 'care',
+    shift: [8, 16.5],
+    outfit: 'scrubs',
+    income: 1,
+  },
+  teacher: {
+    t: 'teacher',
+    kind: 'office',
+    shift: [7.25, 15.5],
+    outfit: 'smart',
+    income: 1,
+  },
   guard: {
     t: 'security guard',
     kind: 'street',
@@ -909,7 +1095,13 @@ export const JOBS = {
     income: 1,
     street: 'construction',
   },
-  electrician: { t: 'electrician', kind: 'trade', shift: [7, 16], outfit: 'trade', income: 1 },
+  electrician: {
+    t: 'electrician',
+    kind: 'trade',
+    shift: [7, 16],
+    outfit: 'trade',
+    income: 1,
+  },
   landscaper: {
     t: 'landscaper',
     kind: 'street',
@@ -918,7 +1110,13 @@ export const JOBS = {
     income: 0,
     street: 'landscape',
   },
-  painter: { t: 'house painter', kind: 'trade', shift: [7.5, 16], outfit: 'trade', income: 0 },
+  painter: {
+    t: 'house painter',
+    kind: 'trade',
+    shift: [7.5, 16],
+    outfit: 'trade',
+    income: 0,
+  },
   dockworker: {
     t: 'dock worker',
     kind: 'street',
@@ -927,7 +1125,13 @@ export const JOBS = {
     income: 1,
     street: 'dock_work',
   },
-  mechanic: { t: 'mechanic', kind: 'trade', shift: [8, 17.5], outfit: 'trade', income: 1 },
+  mechanic: {
+    t: 'mechanic',
+    kind: 'trade',
+    shift: [8, 17.5],
+    outfit: 'trade',
+    income: 1,
+  },
   delivery: {
     t: 'delivery driver',
     kind: 'street',
@@ -1040,9 +1244,27 @@ export const JOBS = {
     income: 0,
     street: 'tour',
   },
-  paramedic: { t: 'paramedic', kind: 'care', shift: [7, 19], outfit: 'medic', income: 1 },
-  rideshare: { t: 'rideshare driver', kind: 'trade', shift: [15, 26], outfit: 'casual', income: 0 },
-  yachtcrew: { t: 'yacht deckhand', kind: 'trade', shift: [7, 17], outfit: 'crew', income: 1 },
+  paramedic: {
+    t: 'paramedic',
+    kind: 'care',
+    shift: [7, 19],
+    outfit: 'medic',
+    income: 1,
+  },
+  rideshare: {
+    t: 'rideshare driver',
+    kind: 'trade',
+    shift: [15, 26],
+    outfit: 'casual',
+    income: 0,
+  },
+  yachtcrew: {
+    t: 'yacht deckhand',
+    kind: 'trade',
+    shift: [7, 17],
+    outfit: 'crew',
+    income: 1,
+  },
   fisher: {
     t: 'charter fisherman',
     kind: 'street',
@@ -1075,13 +1297,55 @@ export const JOBS = {
     income: 0,
     street: 'hustle',
   },
-  student: { t: 'student', kind: 'none', shift: [8, 15], outfit: 'casual', income: 0 },
-  college: { t: 'college student', kind: 'none', shift: [10, 16], outfit: 'casual', income: 0 },
-  retired: { t: 'retiree', kind: 'none', shift: [0, 0], outfit: 'retiree', income: 1 },
-  parent: { t: 'stay-at-home parent', kind: 'none', shift: [0, 0], outfit: 'casual', income: 1 },
-  unemployed: { t: 'between jobs', kind: 'none', shift: [0, 0], outfit: 'casual', income: 0 },
-  tourist: { t: 'on vacation', kind: 'none', shift: [0, 0], outfit: 'tourist', income: 1 },
-  heir: { t: 'living off investments', kind: 'none', shift: [0, 0], outfit: 'resort', income: 2 },
+  student: {
+    t: 'student',
+    kind: 'none',
+    shift: [8, 15],
+    outfit: 'casual',
+    income: 0,
+  },
+  college: {
+    t: 'college student',
+    kind: 'none',
+    shift: [10, 16],
+    outfit: 'casual',
+    income: 0,
+  },
+  retired: {
+    t: 'retiree',
+    kind: 'none',
+    shift: [0, 0],
+    outfit: 'retiree',
+    income: 1,
+  },
+  parent: {
+    t: 'stay-at-home parent',
+    kind: 'none',
+    shift: [0, 0],
+    outfit: 'casual',
+    income: 1,
+  },
+  unemployed: {
+    t: 'between jobs',
+    kind: 'none',
+    shift: [0, 0],
+    outfit: 'casual',
+    income: 0,
+  },
+  tourist: {
+    t: 'on vacation',
+    kind: 'none',
+    shift: [0, 0],
+    outfit: 'tourist',
+    income: 1,
+  },
+  heir: {
+    t: 'living off investments',
+    kind: 'none',
+    shift: [0, 0],
+    outfit: 'resort',
+    income: 2,
+  },
 };
 const JOB_W = {
   // flavor: weights
@@ -1447,7 +1711,9 @@ export function districtKey(zone, district = '') {
   if (/brickell/.test(d)) return 'brickell';
   if (/downtown|omni|park west|financial/.test(d)) return 'downtown';
   if (
-    /beach|collins|ocean|fisher|star island|venetian|sunset|bay harbor/.test(d) ||
+    /beach|collins|ocean|fisher|star island|venetian|sunset|bay harbor/.test(
+      d,
+    ) ||
     zone === 'beach'
   )
     return 'beach';
@@ -1496,14 +1762,17 @@ function makeName(r, heritage, gender, seed) {
       if (l2 !== last) last = last + ' ' + l2;
     }
     let full = first + ' ' + last;
-    if (tries > 6) full = first + ' ' + String.fromCharCode(65 + r.int(0, 25)) + '. ' + last;
+    if (tries > 6)
+      full = first + ' ' + String.fromCharCode(65 + r.int(0, 25)) + '. ' + last;
     const prev = usedNames.get(full);
     if (prev === undefined || prev === seed) {
       usedNames.set(full, seed);
       return { first, last, full };
     }
   }
-  const first = r.pick(FIRST[(Array.isArray(H.first) ? H.first[0] : H.first) + '_' + gender]);
+  const first = r.pick(
+    FIRST[(Array.isArray(H.first) ? H.first[0] : H.first) + '_' + gender],
+  );
   const full = first + ' ' + r.pick(LAST[H.last[0]]) + ' ' + (seed % 9973);
   usedNames.set(full, seed);
   return { first, last: full.slice(first.length + 1), full };
@@ -1544,7 +1813,15 @@ export function makeIdentity(seed, ctx = {}) {
   // heritage: visitors on the beach skew to out-of-towners
   let mix = DISTRICT_MIX[dk] || DISTRICT_MIX.default;
   if (role === 'visitor' && (dk === 'beach' || dk === 'keys'))
-    mix = { white: 30, euro: 18, latino: 18, black: 10, asian: 10, mixed: 8, cuban: 6 };
+    mix = {
+      white: 30,
+      euro: 18,
+      latino: 18,
+      black: 10,
+      asian: 10,
+      mixed: 8,
+      cuban: 6,
+    };
   const heritage = ctx.heritage || r.weighted(mix);
   // job
   let jobKey = ctx.job;
@@ -1573,9 +1850,14 @@ export function makeIdentity(seed, ctx = {}) {
   } else if (jobKey === 'student') age = r.int(6, 17);
   else if (jobKey === 'college') age = r.int(18, 24);
   else if (jobKey === 'retired') age = r.int(63, 88);
-  else if (jobKey === 'tourist') age = Math.round(clamp(r.norm(38, 16), 18, 78));
+  else if (jobKey === 'tourist')
+    age = Math.round(clamp(r.norm(38, 16), 18, 78));
   else if (jobKey === 'parent') age = r.int(24, 44);
-  else if (jobKey === 'lifeguard' || jobKey === 'influencer' || jobKey === 'promoter')
+  else if (
+    jobKey === 'lifeguard' ||
+    jobKey === 'influencer' ||
+    jobKey === 'promoter'
+  )
     age = r.int(19, 34);
   else age = Math.round(clamp(r.norm(job.income === 2 ? 43 : 37, 12), 18, 66));
   const ageGroup = ageGroupOf(age);
@@ -1632,40 +1914,66 @@ export function makeIdentity(seed, ctx = {}) {
     T.vanity = clamp(T.vanity * 0.5 + 0.5);
     T.talk = clamp(T.talk * 0.6 + 0.4);
   }
-  if (['nurse', 'nurse_night', 'paramedic', 'doctor', 'teacher', 'lifeguard'].includes(jobKey))
+  if (
+    [
+      'nurse',
+      'nurse_night',
+      'paramedic',
+      'doctor',
+      'teacher',
+      'lifeguard',
+    ].includes(jobKey)
+  )
     T.kindness = clamp(T.kindness * 0.5 + 0.5);
   if (jobKey === 'hustler') {
     T.honesty *= 0.45;
     T.talk = clamp(T.talk * 0.5 + 0.5);
   }
   const income =
-    ctx.income ?? clamp(job.income + (r.chance(0.12) ? 1 : 0) - (r.chance(0.12) ? 1 : 0), 0, 2);
+    ctx.income ??
+    clamp(
+      job.income + (r.chance(0.12) ? 1 : 0) - (r.chance(0.12) ? 1 : 0),
+      0,
+      2,
+    );
   const drinker =
     ageGroup !== 'kid' && ageGroup !== 'teen'
-      ? r() * (flavor === 'nightlife' || flavor === 'beach' || flavor === 'keys' ? 1 : 0.7)
+      ? r() *
+        (flavor === 'nightlife' || flavor === 'beach' || flavor === 'keys'
+          ? 1
+          : 0.7)
       : 0;
   // voice: how they talk (line bank)
   let voice;
   if (ageGroup === 'kid') voice = 'kid';
   else if (jobKey === 'tourist')
-    voice = r.chance(0.75) ? 'tourist' : r.pick(['warm', 'chill', 'bro', 'snob']);
+    voice = r.chance(0.75)
+      ? 'tourist'
+      : r.pick(['warm', 'chill', 'bro', 'snob']);
   else if (jobKey === 'influencer') voice = 'influencer';
   else if (jobKey === 'hustler') voice = 'hustler';
-  else if (heritage === 'cuban' && age >= 58) voice = r.chance(0.8) ? 'elder_cuban' : 'gruff';
+  else if (heritage === 'cuban' && age >= 58)
+    voice = r.chance(0.8) ? 'elder_cuban' : 'gruff';
   else if (heritage === 'haitian' && r.chance(0.65)) voice = 'kreyol';
   else if (income === 2 && T.kindness < 0.45 && r.chance(0.7)) voice = 'snob';
-  else if (job.kind === 'office' && T.patience < 0.5 && r.chance(0.6)) voice = 'pro';
+  else if (job.kind === 'office' && T.patience < 0.5 && r.chance(0.6))
+    voice = 'pro';
   else if (
-    (job.kind === 'trade' || (job.kind === 'street' && job.outfit === 'construction')) &&
+    (job.kind === 'trade' ||
+      (job.kind === 'street' && job.outfit === 'construction')) &&
     r.chance(0.6)
   )
     voice = 'worker';
-  else if (flavor === 'arts' && T.curiosity > 0.5 && r.chance(0.5)) voice = 'artsy';
+  else if (flavor === 'arts' && T.curiosity > 0.5 && r.chance(0.5))
+    voice = 'artsy';
   else if (T.courage > 0.78 && T.kindness < 0.5) voice = 'tough';
-  else if (T.nerve < 0.2 || (T.courage < 0.22 && T.patience < 0.6)) voice = 'anxious';
+  else if (T.nerve < 0.2 || (T.courage < 0.22 && T.patience < 0.6))
+    voice = 'anxious';
   else if (T.temper > 0.72 && T.kindness < 0.55) voice = 'gruff';
-  else if (age < 36 && T.energy > 0.7 && T.sociability > 0.55 && r.chance(0.6)) voice = 'bro';
-  else if (T.vanity > 0.62 && T.sociability > 0.6 && age < 50 && r.chance(0.6)) voice = 'flirty';
+  else if (age < 36 && T.energy > 0.7 && T.sociability > 0.55 && r.chance(0.6))
+    voice = 'bro';
+  else if (T.vanity > 0.62 && T.sociability > 0.6 && age < 50 && r.chance(0.6))
+    voice = 'flirty';
   else if (T.energy < 0.38 && T.temper < 0.5) voice = 'chill';
   else if (T.talk > 0.7 && T.honesty < 0.4 && r.chance(0.5)) voice = 'hustler';
   else voice = T.kindness > 0.45 ? 'warm' : 'gruff';
@@ -1708,7 +2016,9 @@ export function makeIdentity(seed, ctx = {}) {
         (age > 60 ? 0.2 : 0),
     ),
     dogOwner: r.chance(ageGroup === 'kid' ? 0 : 0.2),
-    phoneAddict: clamp(r() * 0.8 + (age < 30 ? 0.25 : 0) - (age > 65 ? 0.3 : 0)),
+    phoneAddict: clamp(
+      r() * 0.8 + (age < 30 ? 0.25 : 0) - (age > 65 ? 0.3 : 0),
+    ),
     mobility:
       age >= 74
         ? r.weighted({ none: 5, cane: 2, walker: 1.5, scooter: 1.2 })
@@ -1736,7 +2046,11 @@ export function makeIdentity(seed, ctx = {}) {
           ? r.chance(0.3)
           : false,
       deal: jobKey === 'hustler' || r.chance(0.06),
-      flirt: ageGroup !== 'kid' && ageGroup !== 'teen' && T.vanity > 0.55 && T.sociability > 0.55,
+      flirt:
+        ageGroup !== 'kid' &&
+        ageGroup !== 'teen' &&
+        T.vanity > 0.55 &&
+        T.sociability > 0.55,
     },
   };
   return id;
@@ -1746,7 +2060,8 @@ export function moodToday(identity, day, weather = 'clear') {
   const r = rng(hashInts(identity.seed, day, 0x77));
   let m = identity.mood + (r() - 0.5) * 0.35;
   if (weather === 'rain' || weather === 'storm') m -= 0.12;
-  if (weather === 'hot') m -= identity.dislikes.includes('humidity') ? 0.15 : 0.04;
+  if (weather === 'hot')
+    m -= identity.dislikes.includes('humidity') ? 0.15 : 0.04;
   return clamp(m);
 }
 export const isOutdoorJob = (k) => OUTDOOR_JOBS.includes(k);

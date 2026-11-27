@@ -157,11 +157,13 @@ export function buildMarkings(ap, { ground, group }) {
       numH = 18;
     const cw = prec ? 0.9 : 0.45,
       c0 = numS + numH + 12;
-    for (let s = c0; s + 36 <= L - c0; s += 60) rect(F, s, s + 36, -cw / 2, cw / 2, 'white');
+    for (let s = c0; s + 36 <= L - c0; s += 60)
+      rect(F, s, s + 36, -cw / 2, cw / 2, 'white');
     for (const end of [0, 1]) {
       const d2s = (d) => (end === 0 ? d : L - d),
         qs = end === 0 ? 1 : -1;
-      const R = (d0, d1, q0, q1, col = 'white') => rect(F, d2s(d0), d2s(d1), qs * q0, qs * q1, col);
+      const R = (d0, d1, q0, q1, col = 'white') =>
+        rect(F, d2s(d0), d2s(d1), qs * q0, qs * q1, col);
       for (let k = 0; k < nb; k++) {
         const q0 = 1.75 + k * 3.5;
         R(6, 6 + barL, q0, q0 + 1.75);
@@ -208,7 +210,11 @@ export function buildMarkings(ap, { ground, group }) {
     RW.some(({ r, F }) => {
       const s = F.s(x, z),
         q = F.q(x, z);
-      return s > -(r.blast || 60) && s < F.L + (r.blast || 60) && Math.abs(q) < r.w / 2 + pad;
+      return (
+        s > -(r.blast || 60) &&
+        s < F.L + (r.blast || 60) &&
+        Math.abs(q) < r.w / 2 + pad
+      );
     });
   const nearRunway = (x, z) => {
     let best = null;
@@ -268,7 +274,10 @@ export function buildMarkings(ap, { ground, group }) {
         const bar = (o, col, dash) => {
           for (let k = -hw; k < hw - 0.01; k += dash ? 1.8 : 2 * hw) {
             const k1 = Math.min(hw, k + (dash ? 0.9 : 2 * hw));
-            const p = (oo, kk) => [A.x + tx * oo + nx * kk, A.z + tz * oo + nz * kk];
+            const p = (oo, kk) => [
+              A.x + tx * oo + nx * kk,
+              A.z + tz * oo + nz * kk,
+            ];
             quad(col, [p(o, k), p(o, k1), p(o + 0.3, k1), p(o + 0.3, k)]);
           }
         };
@@ -342,7 +351,8 @@ export function buildMarkings(ap, { ground, group }) {
       Lf = F.L;
     rect(F, 0, Lf, sg * 6.0, sg * 6.25, 'white');
     for (const q of [9.6, 13.2, 16.8])
-      for (let s = 2; s < Lf - 2; s += 6) rect(F, s, s + 3, sg * q, sg * (q + 0.15), 'white');
+      for (let s = 2; s < Lf - 2; s += 6)
+        rect(F, s, s + 3, sg * q, sg * (q + 0.15), 'white');
     for (const sc of [Lf * 0.3, Lf * 0.7])
       for (let q = 6.5; q < Math.min(dep - 1, 20.5); q += 1.2)
         rect(F, sc - 2, sc + 2, sg * q, sg * (q + 0.6), 'white');

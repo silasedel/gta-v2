@@ -8,7 +8,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
 const BASE = '/assets/models/animals/';
-const OFF = typeof location !== 'undefined' && /[?&]libdog=0/.test(location.search);
+const OFF =
+  typeof location !== 'undefined' && /[?&]libdog=0/.test(location.search);
 let tpl = null,
   mats = null,
   started = false;
@@ -51,7 +52,9 @@ export function preloadDog() {
       }
       tpl = g.scene;
     })
-    .catch((e) => console.warn('[dog] library dog missing, code dog used', e?.message));
+    .catch((e) =>
+      console.warn('[dog] library dog missing, code dog used', e?.message),
+    );
 }
 
 // bone names as GLTFLoader sanitizes them ("front_thigh.L" -> "front_thighL")
@@ -93,7 +96,10 @@ export function createLibDog(scene, rnd = Math.random) {
   const J = (n) => {
     const b = bones[n];
     if (!b) return null;
-    const qw = b.getWorldQuaternion(new THREE.Quaternion()).premultiply(rootQi).invert();
+    const qw = b
+      .getWorldQuaternion(new THREE.Quaternion())
+      .premultiply(rootQi)
+      .invert();
     return {
       b,
       rest: b.quaternion.clone(),
@@ -101,12 +107,24 @@ export function createLibDog(scene, rnd = Math.random) {
       y: Y.clone().applyQuaternion(qw),
     };
   };
-  const legs = LEGS.map(([u, l, f, off, hind]) => ({ u: J(u), l: J(l), f: J(f), off, hind }));
+  const legs = LEGS.map(([u, l, f, off, hind]) => ({
+    u: J(u),
+    l: J(l),
+    f: J(f),
+    off,
+    hind,
+  }));
   const neck = J('spine011'),
     head = J('spine012'),
     chest = J('spine008'),
     hips = J('spine005');
-  const all = [...legs.flatMap((L) => [L.u, L.l, L.f]), neck, head, chest, hips].filter(Boolean);
+  const all = [
+    ...legs.flatMap((L) => [L.u, L.l, L.f]),
+    neck,
+    head,
+    chest,
+    hips,
+  ].filter(Boolean);
   const set = (j, ax, ay = 0) => {
     if (!j) return;
     j.b.quaternion.copy(j.rest);

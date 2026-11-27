@@ -48,7 +48,8 @@ export function pchip(keys) {
   };
 }
 /** Curve from keys, or pass a number for a constant, or a function through unchanged. */
-export const C = (k) => (typeof k === 'function' ? k : typeof k === 'number' ? () => k : pchip(k));
+export const C = (k) =>
+  typeof k === 'function' ? k : typeof k === 'number' ? () => k : pchip(k);
 export const clamp01 = (x) => Math.max(0, Math.min(1, x));
 export const mix = (a, b, t) => a + (b - a) * t;
 export const sstep = (a, b, x) => {
@@ -133,14 +134,23 @@ export function makeSkin(spec) {
     for (let i = 1; i < n; i++) out.push(row((Math.PI / 2) * (i / n), 1));
     // tangency rows: same silhouette z / y, small x, then the centerline row itself
     const last = out[out.length - 1];
-    out.push(sec.map((_, k) => [last[k][0] * 0.45, cap.sil[k][1], cap.sil[k][0]]));
+    out.push(
+      sec.map((_, k) => [last[k][0] * 0.45, cap.sil[k][1], cap.sil[k][0]]),
+    );
     out.push(sec.map((_, k) => [0, cap.sil[k][1], cap.sil[k][0]]));
     return rev ? out.reverse() : out;
   };
   const secs = zs.map((z) => spec.section(z).map(([x, y]) => [x, y, z]));
   rows.push(...capRows(zs[0], spec.section(zs[0]), spec.tail, true));
   rows.push(...secs);
-  rows.push(...capRows(zs[zs.length - 1], spec.section(zs[zs.length - 1]), spec.nose, false));
+  rows.push(
+    ...capRows(
+      zs[zs.length - 1],
+      spec.section(zs[zs.length - 1]),
+      spec.nose,
+      false,
+    ),
+  );
   const R = rows.length;
   const Tu = knotVec(K),
     Tv = knotVec(R),
@@ -160,9 +170,11 @@ export function makeSkin(spec) {
     Dv = [0, 0, 0, 0];
   const deform = spec.deform || [];
   const grev = [];
-  for (let k = 0; k < K; k++) grev.push((Tu[k + 1] + Tu[k + 2] + Tu[k + 3]) / 3 / su);
+  for (let k = 0; k < K; k++)
+    grev.push((Tu[k + 1] + Tu[k + 2] + Tu[k + 3]) / 3 / su);
   const grevV = [];
-  for (let j = 0; j < R; j++) grevV.push((Tv[j + 1] + Tv[j + 2] + Tv[j + 3]) / 3 / sv);
+  for (let j = 0; j < R; j++)
+    grevV.push((Tv[j + 1] + Tv[j + 2] + Tv[j + 3]) / 3 / sv);
   const ctx = { u: 0, v: 0, ring: 0 };
   /** ring coordinate (0..K-1, continuous) of a normalized u */
   const ringOf = (u) => {
@@ -316,7 +328,22 @@ export function makeSkin(spec) {
     }
     return { nU, nV, P, N, UV, M };
   }
-  return { K, R, rows, zs, point, base, normal, grid, ringOf, uOfRing, grev, grevV, deform, spec };
+  return {
+    K,
+    R,
+    rows,
+    zs,
+    point,
+    base,
+    normal,
+    grid,
+    ringOf,
+    uOfRing,
+    grev,
+    grevV,
+    deform,
+    spec,
+  };
 }
 
 // ---------------------------------------------------------------- 2D signed-distance shapes (negative inside)
@@ -415,7 +442,11 @@ export const sd = {
     return (x, y) => {
       const dx = Math.abs(x - cx) - hx + r,
         dy = Math.abs(y - cy) - hy + r;
-      return Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) + Math.min(Math.max(dx, dy), 0) - r;
+      return (
+        Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) +
+        Math.min(Math.max(dx, dy), 0) -
+        r
+      );
     };
   },
   /** capsule from (x0,y0) to (x1,y1) with radius r */
@@ -507,12 +538,14 @@ export function heightMaps(g, res = 0.01) {
             w1 = ((B2 - B0) * (a - A2) + (A0 - A2) * (b - B2)) / den,
             w2 = 1 - w0 - w1;
           if (w0 < -1e-4 || w1 < -1e-4 || w2 < -1e-4) continue;
-          const c = w0 * P[q0 * 3 + ic] + w1 * P[q1 * 3 + ic] + w2 * P[q2 * 3 + ic],
+          const c =
+              w0 * P[q0 * 3 + ic] + w1 * P[q1 * 3 + ic] + w2 * P[q2 * 3 + ic],
             k = y * W + x;
           if (Number.isNaN(D[k]) || c * sign > D[k] * sign) {
             D[k] = c;
             for (let m = 0; m < 3; m++)
-              NN[k * 3 + m] = w0 * N[q0 * 3 + m] + w1 * N[q1 * 3 + m] + w2 * N[q2 * 3 + m];
+              NN[k * 3 + m] =
+                w0 * N[q0 * 3 + m] + w1 * N[q1 * 3 + m] + w2 * N[q2 * 3 + m];
           }
         }
     };
@@ -540,11 +573,19 @@ export function heightMaps(g, res = 0.01) {
         d10 = D[k + 1],
         d01 = D[k + W],
         d11 = D[k + W + 1];
-      if (Number.isNaN(d00) || Number.isNaN(d10) || Number.isNaN(d01) || Number.isNaN(d11)) {
+      if (
+        Number.isNaN(d00) ||
+        Number.isNaN(d10) ||
+        Number.isNaN(d01) ||
+        Number.isNaN(d11)
+      ) {
         const kk = idx(a, b);
         return kk < 0 ? NaN : D[kk];
       }
-      return (d00 * (1 - tx) + d10 * tx) * (1 - ty) + (d01 * (1 - tx) + d11 * tx) * ty;
+      return (
+        (d00 * (1 - tx) + d10 * tx) * (1 - ty) +
+        (d01 * (1 - tx) + d11 * tx) * ty
+      );
     };
     f.n = (a, b) => {
       const k = idx(a, b);

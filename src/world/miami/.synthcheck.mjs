@@ -16,7 +16,8 @@ globalThis.fetch = async (u) => {
   return {
     ok: true,
     json: async () => JSON.parse(b.toString('utf8')),
-    arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
+    arrayBuffer: async () =>
+      b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
   };
 };
 globalThis.document ??= {
@@ -88,7 +89,8 @@ const b = createTileBuilder({
   world,
   RAPIER,
   zoneAt: data.zoneAt,
-  nodeAt: (p) => nodeIdx.get(Math.round(p[0] * 2) + ',' + Math.round(p[1] * 2)) || null,
+  nodeAt: (p) =>
+    nodeIdx.get(Math.round(p[0] * 2) + ',' + Math.round(p[1] * 2)) || null,
   onSidewalk: (x, z) => Math.abs(data.groundHeightAt(x, z) - 0.15) < 0.02,
   groundAt: (x, z) => Math.max(0, data.groundHeightAt(x, z)),
   isWater: (x, z) => data.isWater(x, z),
@@ -122,7 +124,8 @@ const inP = (r, x, z) => {
       zi = r[i][1],
       xj = r[j][0],
       zj = r[j][1];
-    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c;
+    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi)
+      c = !c;
   }
   return c;
 };
@@ -159,9 +162,15 @@ for (const e of allB) {
       grid.get(k).push(e);
     }
 }
-const near = (x, z) => grid.get(Math.floor(x / 50) + ',' + Math.floor(z / 50)) || [];
+const near = (x, z) =>
+  grid.get(Math.floor(x / 50) + ',' + Math.floor(z / 50)) || [];
 let n = 0;
-const bad = { notOnWall: [], frontInOther: [], boxInOther: [], dupBuilding: [] };
+const bad = {
+  notOnWall: [],
+  frontInOther: [],
+  boxInOther: [],
+  dupBuilding: [],
+};
 for (const [tx, tz] of tileList) {
   const t = {
     tx,
@@ -192,8 +201,16 @@ for (const [tx, tz] of tileList) {
       const dw = segD(bb.rings[0], sf.fx, sf.fz);
       if (dw > 0.3) bad.notOnWall.push({ ...rec, dw });
       for (const e of near(sf.fx + ox, sf.fz + oz))
-        if (e.b !== bb && inP(e.b.rings[0], sf.fx + ox * 1.0, sf.fz + oz * 1.0)) {
-          bad.frontInOther.push({ ...rec, other: e.b.id, otherH: e.b.h, part: !!e.b.part });
+        if (
+          e.b !== bb &&
+          inP(e.b.rings[0], sf.fx + ox * 1.0, sf.fz + oz * 1.0)
+        ) {
+          bad.frontInOther.push({
+            ...rec,
+            other: e.b.id,
+            otherH: e.b.h,
+            part: !!e.b.part,
+          });
           break;
         }
       const rx = -oz,
@@ -228,7 +245,10 @@ for (const [tx, tz] of tileList) {
         }
       const same = allB.filter((e) => e.b.id === bb.id);
       if (same.length > 1)
-        bad.dupBuilding.push({ ...rec, tiles: same.map((e) => e.tx + ',' + e.tz) });
+        bad.dupBuilding.push({
+          ...rec,
+          tiles: same.map((e) => e.tx + ',' + e.tz),
+        });
     }
   b.dispose(g);
 }

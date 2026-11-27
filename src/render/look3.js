@@ -56,7 +56,10 @@ const SUN_DEPTH_M = 899.0;
   // Active in round 2 only (uLookW.x > 0 by day).
   {
     const f = 'material.roughness = min( material.roughness, 1.0 );';
-    if (C.lights_physical_fragment.includes(f) && !C.lights_physical_fragment.includes('psGlare')) {
+    if (
+      C.lights_physical_fragment.includes(f) &&
+      !C.lights_physical_fragment.includes('psGlare')
+    ) {
       C.lights_physical_fragment = C.lights_physical_fragment.replace(
         f,
         `${f}

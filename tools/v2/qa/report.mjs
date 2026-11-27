@@ -10,12 +10,15 @@ for (let i = 0; i < a.length; i++)
     o[k] = a[i + 1] && !a[i + 1].startsWith('--') ? a[++i] : true;
   }
 const TAG = o.tag ? '-' + o.tag : '';
-const R = JSON.parse(fs.readFileSync(`docs/v2/reports/qa-r2${TAG}.json`, 'utf8'));
+const R = JSON.parse(
+  fs.readFileSync(`docs/v2/reports/qa-r2${TAG}.json`, 'utf8'),
+);
 const bugs = [];
 let id = 0;
 const SEV = { high: 0, medium: 1, low: 2 };
 const add = (b) => bugs.push({ id: 0, ...b });
-const fmt = (x, z, y) => (x == null ? '' : `${x}, ${y != null ? y + ', ' : ''}${z}`);
+const fmt = (x, z, y) =>
+  x == null ? '' : `${x}, ${y != null ? y + ', ' : ''}${z}`;
 const ownerOfFile = (u) => {
   if (/vegetation|flora|palm/.test(u)) return 'r2-veg';
   if (/vehicles\/physics|physics/.test(u)) return 'r2-physics';
@@ -67,16 +70,29 @@ for (const [area, A] of Object.entries(R.areas || {})) {
     L.sort((p, q) => q.pen - p.pen);
     const w = L[0],
       through = L.filter((f) => f.through).length;
-    const labels = [...new Set(L.map((f) => f.label.split('|')[0]))].slice(0, 4).join(', ');
+    const labels = [...new Set(L.map((f) => f.label.split('|')[0]))]
+      .slice(0, 4)
+      .join(', ');
     add({
       area,
       cat: 'hitbox',
-      sev: kind === 'shrub' ? 'low' : through ? 'high' : w.pen > 0.3 ? 'medium' : 'low',
+      sev:
+        kind === 'shrub'
+          ? 'low'
+          : through
+            ? 'high'
+            : w.pen > 0.3
+              ? 'medium'
+              : 'low',
       what: `${kind}${kind === 'shrub' ? ' (walk-through may be intended; flagged for the big ones)' : kind === 'countryside veg' ? " (the 'countryside' instanced layer: trees and shrubs drawn near the player with no colliders)" : ''}: ${L.length}${A.tested?.[kind] ? '/' + A.tested[kind] : ''} tested objects let the player capsule into the visual mesh (${through} fully through, worst ${w.pen} m past the surface; meshes: ${labels})`,
       at: fmt(w.x, w.z, w.y),
       shot:
         sh['hit_' + kind] ||
-        (kind === 'countryside veg' ? sh.hit_other : kind === 'shrub' ? sh.hit_tree : null),
+        (kind === 'countryside veg'
+          ? sh.hit_other
+          : kind === 'shrub'
+            ? sh.hit_tree
+            : null),
       owner: /tree|shrub|countryside/.test(kind)
         ? 'r2-veg'
         : kind === 'deck' && area === 'spawn'
@@ -84,7 +100,9 @@ for (const [area, A] of Object.entries(R.areas || {})) {
           : kind === 'wall'
             ? 'r2-physics'
             : 'r2-physics',
-      ex: L.slice(0, 5).map((f) => `${f.label.split('|')[0]} @ ${f.x},${f.z} pen ${f.pen}`),
+      ex: L.slice(0, 5).map(
+        (f) => `${f.label.split('|')[0]} @ ${f.x},${f.z} pen ${f.pen}`,
+      ),
     });
   }
   if (A.carHitbox?.length) {
@@ -97,12 +115,15 @@ for (const [area, A] of Object.entries(R.areas || {})) {
       at: fmt(w.x, w.z),
       shot: sh.hit_car,
       owner: 'r2-physics',
-      ex: A.carHitbox.slice(0, 5).map((f) => `${f.car} @ ${f.x},${f.z} pen ${f.pen}`),
+      ex: A.carHitbox
+        .slice(0, 5)
+        .map((f) => `${f.car} @ ${f.x},${f.z} pen ${f.pen}`),
     });
   }
   // real walks
   for (const w of (A.walks || []).filter(
-    (w) => w.pen > 0.15 && w.maxLat !== undefined && !/npc|people/i.test(w.label),
+    (w) =>
+      w.pen > 0.15 && w.maxLat !== undefined && !/npc|people/i.test(w.label),
   ))
     add({
       area,
@@ -118,7 +139,9 @@ for (const [area, A] of Object.entries(R.areas || {})) {
       at: fmt(w.x, w.z),
       shot: sh['walk_' + w.kind],
       owner:
-        /tree/.test(w.kind) || SHRUB.test(w.label) || /countryside/.test(w.label)
+        /tree/.test(w.kind) ||
+        SHRUB.test(w.label) ||
+        /countryside/.test(w.label)
           ? 'r2-veg'
           : 'r2-physics',
     });
@@ -154,13 +177,19 @@ for (const [area, A] of Object.entries(R.areas || {})) {
       at: fmt(w.x, w.z, w.base),
       shot:
         sh['float_' + kind] ||
-        (kind === 'countryside veg' ? sh.float_other : kind === 'shrub' ? sh.float_tree : null),
+        (kind === 'countryside veg'
+          ? sh.float_other
+          : kind === 'shrub'
+            ? sh.float_tree
+            : null),
       owner: /tree|shrub|countryside/.test(kind)
         ? 'r2-veg'
         : area === 'spawn'
           ? 'r2-keys'
           : 'r2-ground',
-      ex: L.slice(0, 5).map((f) => `${f.label.split('|')[0]} @ ${f.x},${f.z} gap ${f.gap}`),
+      ex: L.slice(0, 5).map(
+        (f) => `${f.label.split('|')[0]} @ ${f.x},${f.z} gap ${f.gap}`,
+      ),
     });
   }
   for (const [kind, L] of Object.entries(grp(A.sink, 'kind'))) {
@@ -174,7 +203,9 @@ for (const [area, A] of Object.entries(R.areas || {})) {
       at: fmt(w.x, w.z, w.base),
       shot: sh['sink_' + kind],
       owner: /tree|shrub|countryside/.test(kind) ? 'r2-veg' : 'r2-ground',
-      ex: L.slice(0, 5).map((f) => `${f.label.split('|')[0]} @ ${f.x},${f.z} sunk ${f.sunk}`),
+      ex: L.slice(0, 5).map(
+        (f) => `${f.label.split('|')[0]} @ ${f.x},${f.z} sunk ${f.sunk}`,
+      ),
     });
   }
   if (A.plantsInCars?.length)
@@ -205,7 +236,10 @@ for (const [area, A] of Object.entries(R.areas || {})) {
         owner: 'r2-ground',
         ex: G.missing
           .slice(0, 5)
-          .map((m) => `${m.x},${m.z} render ${m.render} phys ${m.phys} (${m.mesh})`),
+          .map(
+            (m) =>
+              `${m.x},${m.z} render ${m.render} phys ${m.phys} (${m.mesh})`,
+          ),
       });
     if (G.waterMissing?.length)
       add({
@@ -213,13 +247,19 @@ for (const [area, A] of Object.entries(R.areas || {})) {
         cat: 'ground',
         sev: 'high',
         what: `${G.waterMissing.length} shallow-water points (< 1.5 m) have no seabed collider`,
-        at: fmt(G.waterMissing[0].x, G.waterMissing[0].z, G.waterMissing[0].render),
+        at: fmt(
+          G.waterMissing[0].x,
+          G.waterMissing[0].z,
+          G.waterMissing[0].render,
+        ),
         shot: sh.noCollider,
         owner: 'r2-ground',
       });
     const ROOF =
       /houses|tin|chunk-mid|chunk-far|npc|ext:|facade|miami-city|library|lib-|countryside|veg|plants/i;
-    const roofs = (G.mismatch || []).concat(G.missing || []).filter((m) => ROOF.test(m.mesh));
+    const roofs = (G.mismatch || [])
+      .concat(G.missing || [])
+      .filter((m) => ROOF.test(m.mesh));
     if (roofs.length)
       add({
         area,
@@ -234,7 +274,10 @@ for (const [area, A] of Object.entries(R.areas || {})) {
             : 'r2-art',
         ex: roofs
           .slice(0, 5)
-          .map((m) => `${m.x},${m.z} render ${m.render} phys ${m.phys} (${m.mesh})`),
+          .map(
+            (m) =>
+              `${m.x},${m.z} render ${m.render} phys ${m.phys} (${m.mesh})`,
+          ),
       });
     G.missing = (G.missing || []).filter((m) => !ROOF.test(m.mesh));
     _miss();
@@ -252,7 +295,9 @@ for (const [area, A] of Object.entries(R.areas || {})) {
       });
     const mm = (G.mismatch || []).filter(
       (m) =>
-        !m.water && !ROOF.test(m.mesh) && !(/land-base/.test(m.mesh) && Math.abs(m.diff) <= 0.15),
+        !m.water &&
+        !ROOF.test(m.mesh) &&
+        !(/land-base/.test(m.mesh) && Math.abs(m.diff) <= 0.15),
     );
     if (mm.length) {
       const big = mm.filter((m) => Math.abs(m.diff) > 0.15);
@@ -271,10 +316,15 @@ for (const [area, A] of Object.entries(R.areas || {})) {
           .join(', ')})`,
         at: fmt(mm[0].x, mm[0].z, mm[0].render),
         shot: sh.groundMismatch,
-        owner: /road|curb|sidewalk|lane/i.test(mm[0].mesh) ? 'r2-roads' : 'r2-ground',
+        owner: /road|curb|sidewalk|lane/i.test(mm[0].mesh)
+          ? 'r2-roads'
+          : 'r2-ground',
         ex: mm
           .slice(0, 5)
-          .map((m) => `${m.x},${m.z} render ${m.render} phys ${m.phys} (${m.mesh}, ${m.src})`),
+          .map(
+            (m) =>
+              `${m.x},${m.z} render ${m.render} phys ${m.phys} (${m.mesh}, ${m.src})`,
+          ),
       });
     }
     const wm = (G.mismatch || []).filter((m) => m.water);
@@ -325,7 +375,9 @@ for (const V of R.vehicles || []) {
     add({
       area: 'vehicles',
       cat: 'vehicle',
-      sev: /NaN|rolled|through|launched|head|inside/.test(f.what) ? 'high' : 'medium',
+      sev: /NaN|rolled|through|launched|head|inside/.test(f.what)
+        ? 'high'
+        : 'medium',
       what: `${V.key}: ${f.what}${f.label ? ' (' + f.label + ')' : ''}${f.kmh != null ? ` at ${f.kmh} km/h, up ${f.up}` : ''}${head ? ` (head ${f.head}, skull top ${f.skullTop}, roof outer ${f.roofOuter} on ${f.roofMesh})` : ''}${f.wheelSink != null ? `, wheel sink ${f.wheelSink}` : ''}`,
       at: f.at ? f.at.join(', ') : '',
       shot: head ? V.headShot : V.shot,
@@ -347,7 +399,9 @@ for (const V of R.vehicles || []) {
     });
 }
 for (const c of R.console || []) {
-  const m = /fell below ground, restored at (-?[0-9.]+) (-?[0-9.]+)/.exec(c.text);
+  const m = /fell below ground, restored at (-?[0-9.]+) (-?[0-9.]+)/.exec(
+    c.text,
+  );
   if (m)
     add({
       area: c.phase,
@@ -361,7 +415,12 @@ for (const c of R.console || []) {
 const W = R.water || {};
 for (const k of ['drive_truck9', 'drive_sedan3']) {
   const d = W[k];
-  if (d && d.bedPhys != null && d.bedDrawn != null && Math.abs(d.bedPhys - d.bedDrawn) > 0.1)
+  if (
+    d &&
+    d.bedPhys != null &&
+    d.bedDrawn != null &&
+    Math.abs(d.bedPhys - d.bedDrawn) > 0.1
+  )
     add({
       area: 'water',
       cat: 'water',
@@ -475,7 +534,9 @@ const U = R.ui || {};
 const mm = U.spawn?.minimap;
 if (
   U.spawn &&
-  (!mm?.found || !mm.visible || (mm.colors != null && (mm.colors < 6 || mm.lumStd < 6)))
+  (!mm?.found ||
+    !mm.visible ||
+    (mm.colors != null && (mm.colors < 6 || mm.lumStd < 6)))
 )
   add({
     area: 'spawn',
@@ -514,7 +575,14 @@ if (U.phoneOpen && U.phoneClosed === false)
     owner: 'r2-mapui',
   });
 if (U.pauseOpen === false)
-  add({ area: 'ui', cat: 'ui', sev: 'high', what: 'Esc did not pause', at: '', owner: 'r2-mapui' });
+  add({
+    area: 'ui',
+    cat: 'ui',
+    sev: 'high',
+    what: 'Esc did not pause',
+    at: '',
+    owner: 'r2-mapui',
+  });
 if (U.pauseOpen && U.devOn === false)
   add({
     area: 'ui',
@@ -536,7 +604,8 @@ if (U.unpaused === false)
 if (
   U.devTeleport &&
   (U.devTeleport.dist > 60 ||
-    (U.devTeleport.feetAboveGround != null && Math.abs(U.devTeleport.feetAboveGround) > 0.3))
+    (U.devTeleport.feetAboveGround != null &&
+      Math.abs(U.devTeleport.feetAboveGround) > 0.3))
 )
   add({
     area: 'ui',
@@ -595,7 +664,10 @@ const esc = (s) =>
 let md = `# r2-qa playtest report (${R.when})\n\nScript: \`node tools/v2/qa/tour.mjs\` (raw: docs/v2/reports/qa-r2${TAG}.json). Boot ${R.bootS} s. Areas: ${Object.entries(
   R.areas || {},
 )
-  .map(([k, A]) => `${k} (${A.center.join(', ')}, ${A.labels?.district || A.labels?.zone || ''})`)
+  .map(
+    ([k, A]) =>
+      `${k} (${A.center.join(', ')}, ${A.labels?.district || A.labels?.zone || ''})`,
+  )
   .join('; ')}.\n\n`;
 md += `Method: hitboxes = player capsule shape-cast from 4 sides at every object (nearest 30 per kind) vs the rendered mesh at 0.5 / 1.1 m, plus real sprints (keyboard) into 2 per kind and 4 parked cars; ground = rendered-surface raycast vs physics raycast at 280 points per area; floating = object base vs ground collider, confirmed by a rendered-surface ray; vehicles = 20 s scripted drive, curb at 30 km/h, pole/sign at ~40 km/h, enter/exit; water = shallow drive (truck9, sedan3), wade, swim.\n\n`;
 md += `Counts: ${bugs.filter((b) => b.sev === 'high').length} high, ${bugs.filter((b) => b.sev === 'medium').length} medium, ${bugs.filter((b) => b.sev === 'low').length} low.\n\n`;
@@ -616,10 +688,17 @@ for (const b of bugs)
     .replace(/-?\d+(\.\d+)?/g, '#')
     .replace(/\s+/g, ' ')
     .slice(0, 70)}`;
-fs.writeFileSync(`docs/v2/reports/qa-r2${TAG}-bugs.json`, JSON.stringify(bugs, null, 1));
+fs.writeFileSync(
+  `docs/v2/reports/qa-r2${TAG}-bugs.json`,
+  JSON.stringify(bugs, null, 1),
+);
 const byOwner = {};
 for (const b of bugs) (byOwner[b.owner] ||= []).push(b);
-if (!o.out) fs.writeFileSync('docs/v2/reports/qa-r2-owners.json', JSON.stringify(byOwner, null, 1));
+if (!o.out)
+  fs.writeFileSync(
+    'docs/v2/reports/qa-r2-owners.json',
+    JSON.stringify(byOwner, null, 1),
+  );
 console.log(
   bugs.length,
   'bugs;',

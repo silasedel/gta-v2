@@ -30,9 +30,14 @@
       mat: m.name || m.type,
       center: c.toArray().map((v) => +v.toFixed(1)),
       size: s.toArray().map((v) => +v.toFixed(2)),
-      tris: (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3,
+      tris:
+        (o.geometry.index
+          ? o.geometry.index.count
+          : o.geometry.attributes.position.count) / 3,
       chain: chain.slice(0, 7).join(' < '),
     });
   });
-  return out.filter((x) => x.size[1] > 0.8 && (x.size[0] > 1 || x.size[2] > 1)).slice(0, 30);
+  return out
+    .filter((x) => x.size[1] > 0.8 && (x.size[0] > 1 || x.size[2] > 1))
+    .slice(0, 30);
 })();

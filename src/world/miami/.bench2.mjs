@@ -16,7 +16,8 @@ globalThis.fetch = async (u) => {
   return {
     ok: true,
     json: async () => JSON.parse(b.toString('utf8')),
-    arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
+    arrayBuffer: async () =>
+      b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
   };
 };
 globalThis.document ??= {
@@ -36,9 +37,15 @@ globalThis.document ??= {
 await RAPIER.init();
 const sfx = process.argv[3] === 'live' ? '' : '_next';
 const { loadMiamiData } = await import('./data.js');
-const { createDataProvider } = await import(sfx ? './.dataProvider_next.js' : './dataProvider.js');
-const { createTileBuilder } = await import(sfx ? './.tilebuild_next.js' : './tilebuild.js');
-const { createStreamer } = await import(sfx ? './.stream_next.js' : './stream.js');
+const { createDataProvider } = await import(
+  sfx ? './.dataProvider_next.js' : './dataProvider.js'
+);
+const { createTileBuilder } = await import(
+  sfx ? './.tilebuild_next.js' : './tilebuild.js'
+);
+const { createStreamer } = await import(
+  sfx ? './.stream_next.js' : './stream.js'
+);
 const t0 = performance.now();
 const data = await loadMiamiData(null);
 const provider = createDataProvider(data);
@@ -86,7 +93,8 @@ const b = createTileBuilder({
   world,
   RAPIER,
   zoneAt: data.zoneAt,
-  nodeAt: (p) => nodeIdx.get(Math.round(p[0] * 2) + ',' + Math.round(p[1] * 2)) || null,
+  nodeAt: (p) =>
+    nodeIdx.get(Math.round(p[0] * 2) + ',' + Math.round(p[1] * 2)) || null,
   onSidewalk: (x, z) => Math.abs(data.groundHeightAt(x, z) - 0.15) < 0.02,
   groundAt: (x, z) => Math.max(0, data.groundHeightAt(x, z)),
   isWater: (x, z) => data.isWater(x, z),
@@ -135,7 +143,11 @@ console.log(
 );
 world.step();
 const ray = (x, z) => {
-  const h = world.castRay(new RAPIER.Ray({ x, y: 200, z }, { x: 0, y: -1, z: 0 }), 400, true);
+  const h = world.castRay(
+    new RAPIER.Ray({ x, y: 200, z }, { x: 0, y: -1, z: 0 }),
+    400,
+    true,
+  );
   return h ? +(200 - h.timeOfImpact).toFixed(2) : null;
 };
 console.log(
@@ -161,7 +173,13 @@ for (let k = 0; k < 300; k++) {
   n++;
   if (r !== null && (Math.abs(r - g) < 0.2 || r > g + 2)) agree++;
   else if (bad.length < 6)
-    bad.push([x.toFixed(0), z.toFixed(0), r, g.toFixed(2), data.surfaceAt(x, z)]);
+    bad.push([
+      x.toFixed(0),
+      z.toFixed(0),
+      r,
+      g.toFixed(2),
+      data.surfaceAt(x, z),
+    ]);
 }
 console.log(
   'land points with matching collider (or building above):',
@@ -263,7 +281,9 @@ console.log(
   spikes,
   'maxStep',
   JSON.stringify(
-    Object.fromEntries(Object.entries(st.stats.maxStep).map(([k, v]) => [k, +v.toFixed(1)])),
+    Object.fromEntries(
+      Object.entries(st.stats.maxStep).map(([k, v]) => [k, +v.toFixed(1)]),
+    ),
   ),
   'colliders',
   world.colliders.len(),
@@ -272,4 +292,9 @@ console.log(
   'mid',
   st.stats.mid,
 );
-console.log('trimesh', JSON.stringify(b.colStats), 'placement', JSON.stringify(b.placeStats));
+console.log(
+  'trimesh',
+  JSON.stringify(b.colStats),
+  'placement',
+  JSON.stringify(b.placeStats),
+);

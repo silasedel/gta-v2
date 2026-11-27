@@ -90,7 +90,8 @@ export function swimMaterial(
       }`,
       );
   };
-  m.customProgramCacheKey = () => `swim|${head}|${len}|${amp}|${wave}|${hz}|${vertical}`;
+  m.customProgramCacheKey = () =>
+    `swim|${head}|${len}|${amp}|${wave}|${hz}|${vertical}`;
   return m;
 }
 
@@ -99,7 +100,14 @@ export function swimMaterial(
 export function flapMaterial(
   THREE,
   tex,
-  { hz = 3, amp = 0.9, dihedral = 0.12, alphaTest = 0.4, bodyHalf = 0.05, color = 0xffffff } = {},
+  {
+    hz = 3,
+    amp = 0.9,
+    dihedral = 0.12,
+    alphaTest = 0.4,
+    bodyHalf = 0.05,
+    color = 0xffffff,
+  } = {},
 ) {
   const m = new THREE.MeshStandardMaterial({
     map: tex?.map || null,

@@ -59,4 +59,7 @@ await withBrowser({ width: 1920, height: 1080, maxSeconds: 900 }, async (b) => {
   if (b.errors.length) rep.errors = [...new Set(b.errors)].slice(0, 20);
 });
 fs.mkdirSync('docs/v2/reports', { recursive: true });
-fs.writeFileSync(`docs/v2/reports/stage1-green-perf-${SET}.json`, JSON.stringify(rep, null, 2));
+fs.writeFileSync(
+  `docs/v2/reports/stage1-green-perf-${SET}.json`,
+  JSON.stringify(rep, null, 2),
+);

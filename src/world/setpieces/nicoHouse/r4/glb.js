@@ -8,7 +8,9 @@ export function glb(kit, file, o = {}) {
     cache.set(
       file,
       new GLTFLoader()
-        .loadAsync((import.meta.env?.BASE_URL ?? '/') + 'assets/models/keys/' + file)
+        .loadAsync(
+          (import.meta.env?.BASE_URL ?? '/') + 'assets/models/keys/' + file,
+        )
         .then((g) => g.scene)
         .catch((e) => {
           console.warn('[nicoHouse] model', file, e?.message || e);
@@ -32,7 +34,10 @@ export function glb(kit, file, o = {}) {
     if (o.pos) c.position.set(...o.pos);
     if (o.ry) c.rotation.y = o.ry;
     if (o.rx) c.rotation.x = o.rx;
-    if (o.scale) c.scale.set(...(Array.isArray(o.scale) ? o.scale : [o.scale, o.scale, o.scale]));
+    if (o.scale)
+      c.scale.set(
+        ...(Array.isArray(o.scale) ? o.scale : [o.scale, o.scale, o.scale]),
+      );
     if (o.parent) o.parent.add(c);
     return c;
   });

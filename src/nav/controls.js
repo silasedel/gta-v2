@@ -11,7 +11,11 @@ export async function harvestControls(data, slice = null) {
   const signals = [],
     stops = [],
     crossings = [];
-  if (!data || !Array.isArray(data.tileKeys) || typeof data.loadTile !== 'function')
+  if (
+    !data ||
+    !Array.isArray(data.tileKeys) ||
+    typeof data.loadTile !== 'function'
+  )
     return { signals, stops, crossings };
   let n = 0;
   for (const key of data.tileKeys) {

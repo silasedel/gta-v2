@@ -3,7 +3,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-const GAME = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+const GAME = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../../..',
+);
 const ROOT = path.join(GAME, 'public/assets/miami');
 globalThis.fetch = async (url) => {
   // same shim as tools/osm/audit.mjs
@@ -33,7 +36,8 @@ globalThis.fetch = async (url) => {
     status: 200,
     json: async () => JSON.parse(buf.toString('utf8')),
     text: async () => buf.toString('utf8'),
-    arrayBuffer: async () => buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength),
+    arrayBuffer: async () =>
+      buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength),
   };
 };
 const { loadMiamiData } = await import(
@@ -116,7 +120,10 @@ if (!process.argv.includes('--nocov')) {
       for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
         const a = r[i],
           b = r[j];
-        if (a[1] > z !== b[1] > z && x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0])
+        if (
+          a[1] > z !== b[1] > z &&
+          x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0]
+        )
           inside = !inside;
       }
     }
@@ -135,12 +142,17 @@ if (!process.argv.includes('--nocov')) {
           data.isWater(x, z + 3) !== w ||
           data.isWater(x, z - 3) !== w;
       if (near) continue;
-      if ((data.isIsletAt && data.isIsletAt(x, z)) || (data.isSliver && data.isSliver(x, z)))
+      if (
+        (data.isIsletAt && data.isIsletAt(x, z)) ||
+        (data.isSliver && data.isSliver(x, z))
+      )
         continue;
       const sf = data.surfaceAt(x, z);
       if (!w && (sf === 'wood' || sf === 'gravel')) continue;
-      const cov = !!t && t.areas.some((a) => a.kind === 'land' && pip(a.rings, x, z));
-      const bad = !w && !cov ? 'landNotCovered' : w && cov ? 'waterCovered' : null;
+      const cov =
+        !!t && t.areas.some((a) => a.kind === 'land' && pip(a.rings, x, z));
+      const bad =
+        !w && !cov ? 'landNotCovered' : w && cov ? 'waterCovered' : null;
       if (!bad) continue;
       const k = bad + ' ' + Math.round(x / 1000) + ',' + Math.round(z / 1000);
       const c = cl.get(k) || {
@@ -152,6 +164,8 @@ if (!process.argv.includes('--nocov')) {
       c.n++;
       cl.set(k, c);
     }
-  for (const [k, c] of [...cl.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 30))
+  for (const [k, c] of [...cl.entries()]
+    .sort((a, b) => b[1].n - a[1].n)
+    .slice(0, 30))
     console.log('COV', k, c.n, 'eg', c.ex, c.wk, c.sf);
 }

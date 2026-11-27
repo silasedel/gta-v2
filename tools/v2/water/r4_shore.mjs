@@ -24,7 +24,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
   await startGame(b);
   const rep = { tag: TAG, q: Q, spots: null, probe: {}, shots: [] };
   // ---- spots: cached so before / after shoot the very same cameras
-  let spots = fs.existsSync(SPOTS_F) ? JSON.parse(fs.readFileSync(SPOTS_F, 'utf8')) : null;
+  let spots = fs.existsSync(SPOTS_F)
+    ? JSON.parse(fs.readFileSync(SPOTS_F, 'utf8'))
+    : null;
   if (spots && process.argv.includes('--respot')) {
     for (const k of ['inland1', 'inland2', 'inland3']) delete spots[k];
     spots._keep = true;
@@ -100,9 +102,17 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
         -0.3,
         s.z + uz * 25,
       ],
-      top: [s.lx + ux * 2 + 0.01, 38, s.lz + uz * 2, s.lx + ux * 2, -0.2, s.lz + uz * 2],
+      top: [
+        s.lx + ux * 2 + 0.01,
+        38,
+        s.lz + uz * 2,
+        s.lx + ux * 2,
+        -0.2,
+        s.lz + uz * 2,
+      ],
     };
-    if (name === 'brickell') cams.user = [s.lx + 8, 5.5, s.lz + 22, s.x - 18, -0.4, s.z - 6];
+    if (name === 'brickell')
+      cams.user = [s.lx + 8, 5.5, s.lz + 22, s.x - 18, -0.4, s.z - 6];
     await b.eval(
       `(async () => { const P = game.player, x = ${s.lx - ux * 6}, z = ${s.lz - uz * 6}, y = game.miamiData.groundHeightAt(x, z) + 1.2;
       P.body.setTranslation({ x, y, z }, true); P.position.set(x, y, z);

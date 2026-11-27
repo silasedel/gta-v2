@@ -1,8 +1,8 @@
 // every library model parked in a row with a driver, glass hidden, side close-up each: docs/v2/shots/cars/r2/seat_<key>.png
 const D = 'docs/v2/shots/cars/r2';
-const KEYS = (process.env.KEYS || 'sedan10,suv12,sedan3,truck2,conv1,hatch2,police1,suv7').split(
-  ',',
-);
+const KEYS = (
+  process.env.KEYS || 'sedan10,suv12,sedan3,truck2,conv1,hatch2,police1,suv7'
+).split(',');
 const steps = [
   {
     eval: `(() => { game.timeOfDay = 12; game.teleport(407, undefined, -110, 0); return 1; })()`,

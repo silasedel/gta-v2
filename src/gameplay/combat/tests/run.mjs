@@ -21,10 +21,17 @@ const url =
 const out = {};
 let bad = false;
 await withBrowser(
-  { width: sc.width || 1280, height: sc.height || 720, maxSeconds: sc.maxSeconds || 230 },
+  {
+    width: sc.width || 1280,
+    height: sc.height || 720,
+    maxSeconds: sc.maxSeconds || 230,
+  },
   async (b) => {
     await b.goto(url);
-    await b.waitFor(full ? GAME_READY : 'window.rangeReady === true', full ? 170 : 90);
+    await b.waitFor(
+      full ? GAME_READY : 'window.rangeReady === true',
+      full ? 170 : 90,
+    );
     const ev = (code) => b.eval(`(async () => { ${code} })()`);
     const shot = async (file) => {
       await b.sleep(120);
@@ -45,7 +52,12 @@ await withBrowser(
     }
     const errs = [...new Set(b.errors)].filter((e) => !/favicon/.test(e));
     if (errs.length) {
-      console.log('CONSOLE ERRORS (' + errs.length + '):\n' + errs.slice(0, 20).join('\n'));
+      console.log(
+        'CONSOLE ERRORS (' +
+          errs.length +
+          '):\n' +
+          errs.slice(0, 20).join('\n'),
+      );
     }
   },
 );

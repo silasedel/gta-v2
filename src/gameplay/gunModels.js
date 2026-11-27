@@ -103,7 +103,10 @@ function wornMetal(base, wear, rust = 0) {
         y = Math.random() * h,
         r = rnd(6, 40);
       const gr = g.createRadialGradient(x, y, 0, x, y, r);
-      gr.addColorStop(0, `rgba(${rnd(120, 170)},${rnd(50, 80)},${rnd(15, 30)},0.85)`);
+      gr.addColorStop(
+        0,
+        `rgba(${rnd(120, 170)},${rnd(50, 80)},${rnd(15, 30)},0.85)`,
+      );
       gr.addColorStop(0.6, 'rgba(110,52,20,0.35)');
       gr.addColorStop(1, 'rgba(90,40,15,0)');
       g.fillStyle = gr;
@@ -121,7 +124,13 @@ function textures() {
       const v = Math.random() < 0.5 ? 40 : 215;
       g.fillStyle = `rgb(${v},${v},${v})`;
       g.beginPath();
-      g.arc(Math.random() * w, Math.random() * h, 0.7 + Math.random() * 1.3, 0, 6.3);
+      g.arc(
+        Math.random() * w,
+        Math.random() * h,
+        0.7 + Math.random() * 1.3,
+        0,
+        6.3,
+      );
       g.fill();
     }
   });
@@ -189,7 +198,15 @@ function textures() {
     for (let i = 0; i < 30; i++) {
       g.fillStyle = `rgba(30,15,6,${rnd(0.2, 0.5)})`;
       g.beginPath();
-      g.ellipse(Math.random() * w, Math.random() * h, rnd(1, 4), rnd(1, 2), rnd(0, 3), 0, 6.3);
+      g.ellipse(
+        Math.random() * w,
+        Math.random() * h,
+        rnd(1, 4),
+        rnd(1, 2),
+        rnd(0, 3),
+        0,
+        6.3,
+      );
       g.fill();
     } // dents
   });
@@ -202,7 +219,8 @@ function textures() {
       g.beginPath();
       const y = Math.random() * h;
       g.moveTo(0, y);
-      for (let x = 0; x <= w; x += 16) g.lineTo(x, y + Math.sin(x * 0.04 + i) * 3);
+      for (let x = 0; x <= w; x += 16)
+        g.lineTo(x, y + Math.sin(x * 0.04 + i) * 3);
       g.stroke();
     }
   });
@@ -213,7 +231,12 @@ function textures() {
         noise(g, w, h, 150, 70, 2);
         for (let i = 0; i < 60; i++) {
           g.fillStyle = `rgba(70,70,70,${Math.random() * 0.5})`;
-          g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 40, 1);
+          g.fillRect(
+            Math.random() * w,
+            Math.random() * h,
+            1 + Math.random() * 40,
+            1,
+          );
         }
       }),
       false,
@@ -320,7 +343,10 @@ function textures() {
         g.lineWidth = 2 + (k % 4);
         g.beginPath();
         for (let x = 0; x <= w; x += 8) {
-          const y = k * 40 + Math.sin(x * 0.03 + k) * 16 + Math.sin(x * 0.011 + k * 2) * 22;
+          const y =
+            k * 40 +
+            Math.sin(x * 0.03 + k) * 16 +
+            Math.sin(x * 0.011 + k * 2) * 22;
           x ? g.lineTo(x, y) : g.moveTo(x, y);
         }
         g.stroke();
@@ -358,7 +384,12 @@ function textures() {
       for (let y = 0; y < h; y += 16)
         for (let x = 0; x < w; x += 16) {
           const f = ((x + y) / 16) % 2 === 0;
-          const gr = g.createLinearGradient(x, y, x + (f ? 16 : 0), y + (f ? 0 : 16));
+          const gr = g.createLinearGradient(
+            x,
+            y,
+            x + (f ? 16 : 0),
+            y + (f ? 0 : 16),
+          );
           gr.addColorStop(0, '#0d0e10');
           gr.addColorStop(0.5, '#3b3e44');
           gr.addColorStop(1, '#0d0e10');
@@ -512,7 +543,12 @@ function materials(skin = 'factory', wear = 0.6) {
       normalScale: nS,
       metalness: 0,
     }),
-    woodChecker: new S({ map: T.wood, roughness: 0.62, normalMap: T.checkerN, normalScale: nB }),
+    woodChecker: new S({
+      map: T.wood,
+      roughness: 0.62,
+      normalMap: T.checkerN,
+      normalScale: nB,
+    }),
     rubber: new S({
       color: 0x161616,
       map: T.polyAlb,
@@ -528,7 +564,12 @@ function materials(skin = 'factory', wear = 0.6) {
       normalMap: T.knurlN,
       normalScale: nB,
     }),
-    brass: new S({ color: 0xc9a14f, metalness: 1, roughness: 0.3, roughnessMap: T.parkRough }),
+    brass: new S({
+      color: 0xc9a14f,
+      metalness: 1,
+      roughness: 0.3,
+      roughnessMap: T.parkRough,
+    }),
     copper: new S({ color: 0xb87333, metalness: 1, roughness: 0.35 }),
     lens: new Ph({
       color: 0x5577aa,
@@ -586,7 +627,12 @@ function materials(skin = 'factory', wear = 0.6) {
       normalMap: T.stippleN,
       normalScale: nS,
     }),
-    tape: new S({ color: 0x151515, roughness: 0.92, normalMap: T.checkerN, normalScale: nS }),
+    tape: new S({
+      color: 0x151515,
+      roughness: 0.92,
+      normalMap: T.checkerN,
+      normalScale: nS,
+    }),
     crowbar: new Ph({
       color: 0xffffff,
       map: tex(wornMetal('#7a1d16', 1.6, 0.25), true, 1),
@@ -612,8 +658,18 @@ function materials(skin = 'factory', wear = 0.6) {
       clearcoat: 1,
       envMapIntensity: 1.6,
     }),
-    liquid: new S({ color: 0xc9a14f, roughness: 0.2, transparent: true, opacity: 0.8 }),
-    rag: new S({ color: 0xd8d2c2, roughness: 1, normalMap: T.stippleN, normalScale: nS }),
+    liquid: new S({
+      color: 0xc9a14f,
+      roughness: 0.2,
+      transparent: true,
+      opacity: 0.8,
+    }),
+    rag: new S({
+      color: 0xd8d2c2,
+      roughness: 1,
+      normalMap: T.stippleN,
+      normalScale: nS,
+    }),
     label: null,
     furn: null,
     furnGrip: null,
@@ -647,7 +703,12 @@ function materials(skin = 'factory', wear = 0.6) {
     });
   } else if (skin === 'odg') {
     M.polymer = M.odg;
-    M.stipple = new S({ color: 0x454b33, roughness: 0.9, normalMap: T.stippleN, normalScale: nB });
+    M.stipple = new S({
+      color: 0x454b33,
+      roughness: 0.9,
+      normalMap: T.stippleN,
+      normalScale: nB,
+    });
     M.furn = M.odg;
     M.furnGrip = M.stipple;
   } else if (skin === 'nickel') {
@@ -703,8 +764,18 @@ function materials(skin = 'factory', wear = 0.6) {
     M.steel = c;
     M.alu = c;
     M.blued = c;
-    M.furn = new S({ color: 0xf3e6d6, roughness: 0.7, normalMap: T.parkN, normalScale: nS });
-    M.furnGrip = new S({ color: 0x2e8f9a, roughness: 0.9, normalMap: T.stippleN, normalScale: nB });
+    M.furn = new S({
+      color: 0xf3e6d6,
+      roughness: 0.7,
+      normalMap: T.parkN,
+      normalScale: nS,
+    });
+    M.furnGrip = new S({
+      color: 0x2e8f9a,
+      roughness: 0.9,
+      normalMap: T.stippleN,
+      normalScale: nB,
+    });
     M.stipple = M.furnGrip;
     M.polymer = M.furn;
   } else if (skin === 'carbon') {
@@ -780,7 +851,11 @@ class Builder {
     this.piv = [0, 0, 0];
   }
   // start a moving part: geometry added until end() belongs to it. anim: { kind: 'slide', axis, travel } | { kind: 'rot', axis, angle } | { kind: 'bolt', ... }
-  begin(name, pivot = [0, 0, 0], anim = { kind: 'slide', axis: [0, 0, -1], travel: 0.04 }) {
+  begin(
+    name,
+    pivot = [0, 0, 0],
+    anim = { kind: 'slide', axis: [0, 0, -1], travel: 0.04 },
+  ) {
     const n = { name, pivot, anim, parts: new Map(), marks: [] };
     this.root.kids.push(n);
     this.cur = n;
@@ -803,7 +878,10 @@ class Builder {
     if (!g.attributes.uv)
       g.setAttribute(
         'uv',
-        new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2),
+        new THREE.BufferAttribute(
+          new Float32Array(g.attributes.position.count * 2),
+          2,
+        ),
       );
     for (const k of Object.keys(g.attributes))
       if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k);
@@ -814,7 +892,18 @@ class Builder {
   box(w, h, d, mat, x, y, z, rx, ry, rz) {
     return this.add(new THREE.BoxGeometry(w, h, d), mat, x, y, z, rx, ry, rz);
   }
-  cyl(r1, r2, len, mat, x = 0, y = 0, z = 0, seg = 16, axis = 'z', open = false) {
+  cyl(
+    r1,
+    r2,
+    len,
+    mat,
+    x = 0,
+    y = 0,
+    z = 0,
+    seg = 16,
+    axis = 'z',
+    open = false,
+  ) {
     const g = new THREE.CylinderGeometry(
       r1,
       r2,
@@ -849,7 +938,11 @@ class Builder {
     if (holes)
       for (const h of holes)
         sh.holes.push(
-          new THREE.Path(h.map(([u, v]) => new THREE.Vector2(u - this.piv[2], v - this.piv[1]))),
+          new THREE.Path(
+            h.map(
+              ([u, v]) => new THREE.Vector2(u - this.piv[2], v - this.piv[1]),
+            ),
+          ),
         );
     const g = new THREE.ExtrudeGeometry(sh, {
       depth: Math.max(0.001, thick - bevel * 2),
@@ -877,7 +970,14 @@ class Builder {
   // receiver / slide: the ejection port is cut only into the right-hand (-X) half
   recv(pts, thick, mat, port, bevel = 0.003) {
     this.prof(pts, thick / 2 + 0.0005, mat, thick / 4, bevel);
-    return this.prof(pts, thick / 2 + 0.0005, mat, -thick / 4, bevel, port ? [port] : null);
+    return this.prof(
+      pts,
+      thick / 2 + 0.0005,
+      mat,
+      -thick / 4,
+      bevel,
+      port ? [port] : null,
+    );
   }
   rail(z0, z1, y, mat, width = 0.021) {
     const len = z1 - z0;
@@ -931,7 +1031,10 @@ class Builder {
       g.add(m);
     }
     for (const mk of marks) {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(mk.w, mk.h), markMat(mk.text, mk.color));
+      const m = new THREE.Mesh(
+        new THREE.PlaneGeometry(mk.w, mk.h),
+        markMat(mk.text, mk.color),
+      );
       m.position.set(mk.x, mk.y, mk.z);
       m.rotation.y = mk.x >= 0 ? Math.PI / 2 : -Math.PI / 2;
       g.add(m);
@@ -1055,7 +1158,15 @@ function flipIrons(b, M, zr, zf, y) {
     b.box(0.022, 0.008, 0.016, M.steelDark, 0, y + 0.004, z);
     b.box(0.004, 0.026, 0.006, M.steelDark, 0.008, y + 0.02, z);
     b.box(0.004, 0.026, 0.006, M.steelDark, -0.008, y + 0.02, z);
-    b.box(w, z === zr ? 0.012 : 0.02, 0.004, M.steelDark, 0, y + (z === zr ? 0.027 : 0.02), z);
+    b.box(
+      w,
+      z === zr ? 0.012 : 0.02,
+      0.004,
+      M.steelDark,
+      0,
+      y + (z === zr ? 0.027 : 0.02),
+      z,
+    );
   }
 }
 function optic(b, M, kind, z, y, o = {}) {
@@ -1074,7 +1185,13 @@ function optic(b, M, kind, z, y, o = {}) {
       0.021,
     );
   return (
-    { reddot: 0.026, holo: 0.024, acog: 0.03, scope: o.sy ?? 0.034, irons: 0.012 }[kind] ?? 0.012
+    {
+      reddot: 0.026,
+      holo: 0.024,
+      acog: 0.03,
+      scope: o.sy ?? 0.034,
+      irons: 0.012,
+    }[kind] ?? 0.012
   );
 }
 // muzzle device at the barrel end (z, y); returns the extra length
@@ -1082,8 +1199,26 @@ function muzzleDev(b, M, kind, y, z, r = 0.017, len = 0.17) {
   if (kind === 'suppressor') {
     b.cyl(r * 0.55, r * 0.55, 0.012, M.steelDark, 0, y, z + 0.006, 14);
     b.cyl(r, r, len, M.steelDark, 0, y, z + 0.012 + len / 2, 22);
-    b.cyl(r * 1.02, r * 1.02, len * 0.14, M.knurl, 0, y, z + 0.012 + len * 0.1, 22);
-    b.cyl(r * 1.02, r * 1.02, 0.006, M.knurl, 0, y, z + 0.012 + len - 0.003, 22);
+    b.cyl(
+      r * 1.02,
+      r * 1.02,
+      len * 0.14,
+      M.knurl,
+      0,
+      y,
+      z + 0.012 + len * 0.1,
+      22,
+    );
+    b.cyl(
+      r * 1.02,
+      r * 1.02,
+      0.006,
+      M.knurl,
+      0,
+      y,
+      z + 0.012 + len - 0.003,
+      22,
+    );
     b.cyl(r * 0.42, r * 0.42, 0.003, M.bore, 0, y, z + 0.0125 + len, 14);
     b.mark(
       'SALTWORKS  QD-9  SOUTHLINE FL',
@@ -1121,7 +1256,17 @@ function under(b, M, A, z, y, o = {}) {
   let left = null;
   if (A.grip === 'vertical') {
     b.box(0.022, 0.008, 0.03, M.alu, 0, y - 0.004, z);
-    b.cyl(0.0125, 0.0145, 0.085, M.furnGrip || M.stipple, 0, y - 0.05, z, 14, 'y');
+    b.cyl(
+      0.0125,
+      0.0145,
+      0.085,
+      M.furnGrip || M.stipple,
+      0,
+      y - 0.05,
+      z,
+      14,
+      'y',
+    );
     b.cyl(0.015, 0.015, 0.006, M.polymer, 0, y - 0.094, z, 14, 'y');
     left = [0, y - 0.05, z];
   } else if (A.grip === 'angled') {
@@ -1176,9 +1321,25 @@ function curvedMag(b, M, mat, z, y, h, w, depth, curve, ribs = true) {
   if (ribs && !b.lo)
     for (let i = 1; i < 5; i++) {
       const t = i / 5;
-      b.box(w + 0.002, 0.003, depth * 0.85, mat, 0, y - h * t, z + curve * t * t);
+      b.box(
+        w + 0.002,
+        0.003,
+        depth * 0.85,
+        mat,
+        0,
+        y - h * t,
+        z + curve * t * t,
+      );
     }
-  b.box(w + 0.004, 0.008, depth + 0.006, M.polymer, 0, y - h - 0.002, z + curve);
+  b.box(
+    w + 0.004,
+    0.008,
+    depth + 0.006,
+    M.polymer,
+    0,
+    y - h - 0.002,
+    z + curve,
+  );
   b.cyl(0.0045, 0.0045, depth * 0.7, M.brass, 0, y + 0.004, z, 8);
   b.cyl(0.003, 0.0045, 0.012, M.copper, 0, y + 0.004, z + depth * 0.4, 8); // top round
 }
@@ -1274,7 +1435,11 @@ const BUILD = {
       0.007,
       'rgba(160,160,160,0.6)',
     );
-    b.begin('trigger', [0, -0.026, 0.031], { kind: 'rot', axis: [1, 0, 0], angle: 0.32 });
+    b.begin('trigger', [0, -0.026, 0.031], {
+      kind: 'rot',
+      axis: [1, 0, 0],
+      angle: 0.32,
+    });
     b.prof(
       [
         [0.028, -0.026],
@@ -1304,7 +1469,11 @@ const BUILD = {
     );
     b.cyl(0.0046, 0.0046, 0.024, M.brass, 0, -0.008, -0.012, 8);
     b.end();
-    b.begin('slide', [0, 0, 0], { kind: 'slide', axis: [0, 0, -1], travel: 0.045 });
+    b.begin('slide', [0, 0, 0], {
+      kind: 'slide',
+      axis: [0, 0, -1],
+      travel: 0.045,
+    });
     b.recv(
       [
         [-0.058, 0.0],
@@ -1399,12 +1568,18 @@ const BUILD = {
     const gp = [];
     for (let i = 0; i <= 10; i++) {
       const t = i / 10;
-      gp.push([-0.012 - t * 0.028 - Math.sin(t * Math.PI) * 0.006, -0.01 - t * 0.1]);
+      gp.push([
+        -0.012 - t * 0.028 - Math.sin(t * Math.PI) * 0.006,
+        -0.01 - t * 0.1,
+      ]);
     }
     for (let i = 10; i >= 0; i--) {
       const t = i / 10;
       gp.push([
-        -0.05 - t * 0.026 + Math.sin(t * Math.PI) * 0.01 - (t > 0.85 ? (t - 0.85) * 0.06 : 0),
+        -0.05 -
+          t * 0.026 +
+          Math.sin(t * Math.PI) * 0.01 -
+          (t > 0.85 ? (t - 0.85) * 0.06 : 0),
         -0.004 - t * 0.106,
       ]);
     }
@@ -1433,7 +1608,8 @@ const BUILD = {
       M.stainless,
     );
     if (!b.lo)
-      for (let z = 0.1; z < 0.26; z += 0.02) b.box(0.0085, 0.003, 0.009, M.bore, 0, 0.0435, z);
+      for (let z = 0.1; z < 0.26; z += 0.02)
+        b.box(0.0085, 0.003, 0.009, M.bore, 0, 0.0435, z);
     b.prof(
       [
         [0.25, 0.044],
@@ -1449,7 +1625,15 @@ const BUILD = {
     b.box(0.005, 0.005, 0.013, M.bore, 0, 0.05, -0.025);
     b.cyl(0.004, 0.004, 0.08, M.stainless, 0, 0.004, 0.105, 10);
     b.cyl(0.003, 0.003, 0.008, M.steel, 0.016, 0.03, 0.01, 8, 'x');
-    b.mark('CABALLO .44 MAG', 0.0098, 0.018, 0.175, 0.08, 0.009, 'rgba(40,40,44,0.8)');
+    b.mark(
+      'CABALLO .44 MAG',
+      0.0098,
+      0.018,
+      0.175,
+      0.08,
+      0.009,
+      'rgba(40,40,44,0.8)',
+    );
     b.mark(
       'CABALLO FIREARMS  HIALEAH FL  C44-20931',
       -0.0098,
@@ -1459,7 +1643,11 @@ const BUILD = {
       0.007,
       'rgba(40,40,44,0.8)',
     );
-    b.begin('cylinder', [0, 0.02, 0.035], { kind: 'rot', axis: [0, 0, 1], angle: 1 });
+    b.begin('cylinder', [0, 0.02, 0.035], {
+      kind: 'rot',
+      axis: [0, 0, 1],
+      angle: 1,
+    });
     b.cyl(0.0275, 0.0275, 0.058, M.stainless, 0, 0.02, 0.035, 28);
     for (let i = 0; i < 6; i++) {
       const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
@@ -1510,7 +1698,11 @@ const BUILD = {
       );
     }
     b.end();
-    b.begin('hammer', [0, 0.03, -0.036], { kind: 'rot', axis: [1, 0, 0], angle: -0.75 });
+    b.begin('hammer', [0, 0.03, -0.036], {
+      kind: 'rot',
+      axis: [1, 0, 0],
+      angle: -0.75,
+    });
     b.prof(
       [
         [-0.052, 0.034],
@@ -1521,7 +1713,11 @@ const BUILD = {
       0.008,
       M.stainless,
     ).end();
-    b.begin('trigger', [0, -0.012, 0.016], { kind: 'rot', axis: [1, 0, 0], angle: 0.4 });
+    b.begin('trigger', [0, -0.012, 0.016], {
+      kind: 'rot',
+      axis: [1, 0, 0],
+      angle: 0.4,
+    });
     b.prof(
       [
         [0.012, -0.012],
@@ -1538,7 +1734,11 @@ const BUILD = {
     }
     const ml = muzzleDev(b, M, A.muzzle, 0.027, 0.275, 0.014);
     if (A.laser)
-      under(b, M, { laser: true }, 0.12, 0.004, { laserX: 0, laserY: -0.006, laserZ: 0.16 });
+      under(b, M, { laser: true }, 0.12, 0.004, {
+        laserX: 0,
+        laserY: -0.006,
+        laserZ: 0.16,
+      });
     return {
       muzzle: [0, 0.027, 0.277 + ml],
       eject: null,
@@ -1604,14 +1804,35 @@ const BUILD = {
     b.cyl(0.006, 0.006, 0.17, M.steel, -0.022, 0.012, -0.12, 10);
     b.box(0.05, 0.07, 0.012, M.rubber, 0, -0.01, -0.21);
     b.box(0.006, 0.012, 0.02, M.steelDark, 0.02, 0.012, 0.01);
-    b.pin(0.0192, 0.02, 0.1, 0.003, M.steelDark).pin(0.0192, 0.02, -0.03, 0.003, M.steelDark);
+    b.pin(0.0192, 0.02, 0.1, 0.003, M.steelDark).pin(
+      0.0192,
+      0.02,
+      -0.03,
+      0.003,
+      M.steelDark,
+    );
     b.mark('WASP MP-9K  9x19', 0.0192, 0.014, 0.085, 0.07, 0.008);
-    b.mark('WASP ORDNANCE  OPA-LOCKA FL  W9-7731', -0.0192, 0.014, 0.05, 0.11, 0.007);
-    b.begin('bolt', [0, 0, 0], { kind: 'slide', axis: [0, 0, -1], travel: 0.045 });
+    b.mark(
+      'WASP ORDNANCE  OPA-LOCKA FL  W9-7731',
+      -0.0192,
+      0.014,
+      0.05,
+      0.11,
+      0.007,
+    );
+    b.begin('bolt', [0, 0, 0], {
+      kind: 'slide',
+      axis: [0, 0, -1],
+      travel: 0.045,
+    });
     b.box(0.034, 0.016, 0.048, M.stainless, 0, 0.035, 0.06);
     b.cyl(0.006, 0.006, 0.022, M.knurl, 0, 0.058, 0.09, 10, 'y');
     b.end();
-    b.begin('trigger', [0, -0.004, 0.05], { kind: 'rot', axis: [1, 0, 0], angle: 0.3 });
+    b.begin('trigger', [0, -0.004, 0.05], {
+      kind: 'rot',
+      axis: [1, 0, 0],
+      angle: 0.3,
+    });
     b.prof(
       [
         [0.047, -0.004],
@@ -1624,10 +1845,31 @@ const BUILD = {
       0,
       0.001,
     ).end();
-    b.begin('mag', [0, 0, 0], { kind: 'slide', axis: [0, -0.993, -0.12], travel: 0.2 });
+    b.begin('mag', [0, 0, 0], {
+      kind: 'slide',
+      axis: [0, -0.993, -0.12],
+      travel: 0.2,
+    });
     const mh = A.mag === 'ext' ? 0.25 : 0.18;
-    b.box(0.024, mh, 0.026, M.steelDark, 0, -mh / 2 + 0.02, 0.0 - (mh - 0.18) * 0.06, 0.12);
-    b.box(0.03, 0.012, 0.032, M.polymer, 0, -mh + 0.015, -0.012 - (mh - 0.18) * 0.12);
+    b.box(
+      0.024,
+      mh,
+      0.026,
+      M.steelDark,
+      0,
+      -mh / 2 + 0.02,
+      0.0 - (mh - 0.18) * 0.06,
+      0.12,
+    );
+    b.box(
+      0.03,
+      0.012,
+      0.032,
+      M.polymer,
+      0,
+      -mh + 0.015,
+      -0.012 - (mh - 0.18) * 0.12,
+    );
     b.end();
     if (A.sight === 'irons') irons(b, M, -0.03, 0.125, 0.06, false);
     else optic(b, M, A.sight, 0.03, 0.055);
@@ -1738,15 +1980,34 @@ const BUILD = {
       .pin(0.0222, 0.03, -0.06, 0.003, M.steelDark)
       .pin(0.0222, 0.008, -0.05, 0.003, M.steelDark);
     b.mark('KESTREL K-5  9x19', 0.0222, 0.018, 0.115, 0.07, 0.009);
-    b.mark('KESTREL DEFENSE  MEDLEY FL  K5-44102', -0.0222, 0.018, 0.06, 0.11, 0.007);
-    b.begin('bolt', [0, 0, 0], { kind: 'slide', axis: [0, 0, -1], travel: 0.05 });
+    b.mark(
+      'KESTREL DEFENSE  MEDLEY FL  K5-44102',
+      -0.0222,
+      0.018,
+      0.06,
+      0.11,
+      0.007,
+    );
+    b.begin('bolt', [0, 0, 0], {
+      kind: 'slide',
+      axis: [0, 0, -1],
+      travel: 0.05,
+    });
     b.box(0.04, 0.016, 0.058, M.stainless, 0, 0.039, 0.05);
     b.end();
-    b.begin('charging', [0, 0, 0], { kind: 'slide', axis: [0, 0, -1], travel: 0.09 });
+    b.begin('charging', [0, 0, 0], {
+      kind: 'slide',
+      axis: [0, 0, -1],
+      travel: 0.09,
+    });
     b.box(0.01, 0.014, 0.02, M.steelDark, 0.034, 0.045, 0.25);
     b.cyl(0.006, 0.006, 0.016, M.knurl, 0.044, 0.045, 0.25, 10, 'x');
     b.end();
-    b.begin('trigger', [0, -0.004, 0.05], { kind: 'rot', axis: [1, 0, 0], angle: 0.3 });
+    b.begin('trigger', [0, -0.004, 0.05], {
+      kind: 'rot',
+      axis: [1, 0, 0],
+      angle: 0.3,
+    });
     b.prof(
       [
         [0.047, -0.004],
@@ -1759,7 +2020,11 @@ const BUILD = {
       0,
       0.001,
     ).end();
-    b.begin('mag', [0, 0, 0], { kind: 'slide', axis: [0, -0.97, 0.24], travel: 0.2 });
+    b.begin('mag', [0, 0, 0], {
+      kind: 'slide',
+      axis: [0, -0.97, 0.24],
+      travel: 0.2,
+    });
     if (A.mag === 'drum') drumMag(b, M, 0.1, 0.0, 0.05, 0.03);
     else
       curvedMag(
@@ -1778,7 +2043,8 @@ const BUILD = {
     if (A.sight === 'irons') flipIrons(b, M, -0.04, 0.3, top - 0.004);
     else optic(b, M, A.sight, 0.02, top, { len: 0.24 });
     const ml = muzzleDev(b, M, A.muzzle, 0.028, 0.38, 0.019, 0.16);
-    if (A.muzzle === 'none') b.cyl(0.014, 0.011, 0.03, M.steelDark, 0, 0.028, 0.385, 8);
+    if (A.muzzle === 'none')
+      b.cyl(0.014, 0.011, 0.03, M.steelDark, 0, 0.028, 0.385, 8);
     const lg = under(b, M, A, 0.25, -0.004, {
       laserX: 0.032,
       laserY: 0.03,
@@ -1883,19 +2149,60 @@ const BUILD = {
     b.box(0.042, 0.11, 0.016, M.rubber, 0, -0.028, -0.405, -0.12);
     b.cyl(0.0025, 0.0025, 0.004, M.brass, 0, 0.056, 0.705, 8, 'y');
     b.box(0.006, 0.006, 0.012, M.steelDark, 0, 0.063, -0.03);
-    b.pin(0.0232, 0.0, 0.1, 0.003, M.steelDark).pin(0.0232, 0.0, 0.0, 0.003, M.steelDark);
+    b.pin(0.0232, 0.0, 0.1, 0.003, M.steelDark).pin(
+      0.0232,
+      0.0,
+      0.0,
+      0.003,
+      M.steelDark,
+    );
     b.mark('BREAKER 12 GA  3 IN', 0.0232, 0.006, 0.09, 0.08, 0.009);
-    b.mark('BREAKER GUN CO.  KEY PALOMA FL  B12-5567', -0.0232, 0.006, 0.06, 0.12, 0.007);
+    b.mark(
+      'BREAKER GUN CO.  KEY PALOMA FL  B12-5567',
+      -0.0232,
+      0.006,
+      0.06,
+      0.12,
+      0.007,
+    );
     if (!b.lo)
       for (let i = 0; i < 4; i++) {
-        b.cyl(0.0098, 0.0098, 0.06, M.red, 0.034, 0.03, -0.01 + i * 0.026, 12, 'y');
-        b.cyl(0.01, 0.01, 0.012, M.brass, 0.034, 0.0, -0.01 + i * 0.026, 12, 'y');
+        b.cyl(
+          0.0098,
+          0.0098,
+          0.06,
+          M.red,
+          0.034,
+          0.03,
+          -0.01 + i * 0.026,
+          12,
+          'y',
+        );
+        b.cyl(
+          0.01,
+          0.01,
+          0.012,
+          M.brass,
+          0.034,
+          0.0,
+          -0.01 + i * 0.026,
+          12,
+          'y',
+        );
       } // side saddle shells
     if (!b.lo) b.box(0.012, 0.064, 0.11, M.polymer, 0.027, 0.02, 0.03);
-    b.begin('bolt', [0, 0, 0], { kind: 'slide', axis: [0, 0, -1], travel: 0.05 });
+    b.begin('bolt', [0, 0, 0], {
+      kind: 'slide',
+      axis: [0, 0, -1],
+      travel: 0.05,
+    });
     b.box(0.04, 0.02, 0.048, M.stainless, 0, 0.033, 0.06);
     b.end();
-    b.begin('pump', [0, 0, 0], { kind: 'slide', axis: [0, 0, -1], travel: 0.085 });
+    b.begin('pump', [0, 0, 0], {
+      kind: 'slide',
+      axis: [0, 0, -1],
+      travel: 0.085,
+    });
     b.prof(
       [
         [0.22, -0.01],
@@ -1909,11 +2216,16 @@ const BUILD = {
       0.008,
     );
     if (!b.lo)
-      for (let z = 0.235; z < 0.39; z += 0.016) b.box(0.052, 0.036, 0.004, M.bore, 0, 0.011, z);
+      for (let z = 0.235; z < 0.39; z += 0.016)
+        b.box(0.052, 0.036, 0.004, M.bore, 0, 0.011, z);
     b.box(0.004, 0.006, 0.14, M.steelDark, 0.016, 0.011, 0.16);
     b.box(0.004, 0.006, 0.14, M.steelDark, -0.016, 0.011, 0.16);
     b.end();
-    b.begin('trigger', [0, -0.018, 0.03], { kind: 'rot', axis: [1, 0, 0], angle: 0.3 });
+    b.begin('trigger', [0, -0.018, 0.03], {
+      kind: 'rot',
+      axis: [1, 0, 0],
+      angle: 0.3,
+    });
     b.prof(
       [
         [0.027, -0.018],
@@ -1933,7 +2245,11 @@ const BUILD = {
     const ml = muzzleDev(b, M, A.muzzle, 0.042, 0.71, 0.014);
     if (A.light) {
       b.box(0.034, 0.02, 0.02, M.alu, 0, 0.0, 0.6);
-      under(b, M, { light: true }, 0.6, 0.0, { lightX: 0, lightY: -0.014, lightZ: 0.62 });
+      under(b, M, { light: true }, 0.6, 0.0, {
+        lightX: 0,
+        lightY: -0.014,
+        lightZ: 0.62,
+      });
     }
     return {
       muzzle: [0, 0.042, 0.712 + ml],
@@ -1993,7 +2309,13 @@ const BUILD = {
       ],
     );
     b.box(0.014, 0.006, 0.03, M.steelDark, 0, 0.05, -0.01);
-    b.pin(0.0302, 0.018, 0.02, 0.004, M.steelDark).pin(0.0302, 0.005, -0.02, 0.003, M.steelDark); // top lever
+    b.pin(0.0302, 0.018, 0.02, 0.004, M.steelDark).pin(
+      0.0302,
+      0.005,
+      -0.02,
+      0.003,
+      M.steelDark,
+    ); // top lever
     b.mark('HACKSAW  12 GA', 0.0302, 0.03, 0.02, 0.05, 0.008);
     for (const x of [-0.016, 0.016]) {
       b.begin(x < 0 ? 'hammer' : 'hammerR', [x, 0.04, -0.04], {
@@ -2013,7 +2335,11 @@ const BUILD = {
         x,
       ).end();
     }
-    b.begin('trigger', [0, -0.012, 0.022], { kind: 'rot', axis: [1, 0, 0], angle: 0.3 });
+    b.begin('trigger', [0, -0.012, 0.022], {
+      kind: 'rot',
+      axis: [1, 0, 0],
+      angle: 0.3,
+    });
     b.prof(
       [
         [0.02, -0.012],
@@ -2038,7 +2364,11 @@ const BUILD = {
       -0.006,
       0.001,
     ).end();
-    b.begin('breech', [0, -0.008, 0.075], { kind: 'rot', axis: [1, 0, 0], angle: 0.6 });
+    b.begin('breech', [0, -0.008, 0.075], {
+      kind: 'rot',
+      axis: [1, 0, 0],
+      angle: 0.6,
+    });
     for (const x of [-0.0155, 0.0155]) {
       b.cyl(0.0155, 0.0155, 0.3, M.blued, x, 0.028, 0.22, 18);
       b.cyl(0.0112, 0.0112, 0.003, M.bore, x, 0.028, 0.3712, 14);
@@ -2181,12 +2511,30 @@ const BUILD = {
     b.rail(-0.08, 0.17, 0.05, M.alu);
     b.rail(0.24, 0.46, -0.012, M.alu, 0.02);
     for (const s of [-1, 1]) {
-      b.box(0.008, 0.16, 0.008, M.alu, s * 0.027, -0.09, 0.44, 0.35, 0, s * 0.18);
+      b.box(
+        0.008,
+        0.16,
+        0.008,
+        M.alu,
+        s * 0.027,
+        -0.09,
+        0.44,
+        0.35,
+        0,
+        s * 0.18,
+      );
       b.box(0.014, 0.012, 0.02, M.rubber, s * 0.042, -0.166, 0.412);
     }
     b.box(0.05, 0.014, 0.024, M.alu, 0, -0.016, 0.47); // bipod
     b.mark('LONGSHOT M-308  7.62', 0.0222, 0.014, 0.1, 0.08, 0.009);
-    b.mark('LONGSHOT PRECISION  PORT CASSIA FL  L3-00782', -0.0222, 0.014, 0.07, 0.13, 0.007);
+    b.mark(
+      'LONGSHOT PRECISION  PORT CASSIA FL  L3-00782',
+      -0.0222,
+      0.014,
+      0.07,
+      0.13,
+      0.007,
+    );
     b.begin('boltHandle', [0, 0.036, -0.02], {
       kind: 'bolt',
       axis: [0, 0, -1],
@@ -2195,10 +2543,20 @@ const BUILD = {
     });
     b.cyl(0.0098, 0.0098, 0.13, M.stainless, 0, 0.036, 0.03, 14);
     b.cyl(0.0075, 0.0075, 0.04, M.steel, -0.034, 0.03, -0.02, 10, 'x');
-    b.add(new THREE.SphereGeometry(0.011, 14, 10), M.knurl, -0.058, 0.026, -0.02);
+    b.add(
+      new THREE.SphereGeometry(0.011, 14, 10),
+      M.knurl,
+      -0.058,
+      0.026,
+      -0.02,
+    );
     b.cyl(0.0105, 0.0105, 0.016, M.steelDark, 0, 0.036, -0.045, 14);
     b.end();
-    b.begin('trigger', [0, -0.012, 0.04], { kind: 'rot', axis: [1, 0, 0], angle: 0.25 });
+    b.begin('trigger', [0, -0.012, 0.04], {
+      kind: 'rot',
+      axis: [1, 0, 0],
+      angle: 0.25,
+    });
     b.prof(
       [
         [0.037, -0.012],
@@ -2211,13 +2569,18 @@ const BUILD = {
       0,
       0.001,
     ).end();
-    b.begin('mag', [0, 0, 0], { kind: 'slide', axis: [0, -1, 0], travel: 0.13 });
+    b.begin('mag', [0, 0, 0], {
+      kind: 'slide',
+      axis: [0, -1, 0],
+      travel: 0.13,
+    });
     const mh = A.mag === 'ext' ? 0.125 : 0.085;
     b.box(0.03, mh, 0.07, M.steelDark, 0, -0.01 - mh / 2, 0.1);
     b.box(0.034, 0.008, 0.074, M.polymer, 0, -0.012 - mh, 0.1);
     b.cyl(0.0058, 0.0058, 0.05, M.brass, 0, -0.006, 0.1, 8);
     b.end();
-    if (A.sight === 'scope') scope(b, M, 0.03, 0.098, 0.36, 0.017, 0.031, 0.022);
+    if (A.sight === 'scope')
+      scope(b, M, 0.03, 0.098, 0.36, 0.017, 0.031, 0.022);
     else if (A.sight === 'acog') optic(b, M, 'acog', 0.04, 0.059);
     else flipIrons(b, M, -0.06, 0.15, 0.055);
     let ml = muzzleDev(b, M, A.muzzle, 0.026, 0.99, 0.022, 0.22);
@@ -2232,7 +2595,8 @@ const BUILD = {
         0.03,
         M.steelDark,
       );
-      for (const z of [1.005, 1.025, 1.045]) b.box(0.031, 0.008, 0.007, M.bore, 0, 0.034, z);
+      for (const z of [1.005, 1.025, 1.045])
+        b.box(0.031, 0.008, 0.007, M.bore, 0, 0.034, z);
       b.cyl(0.0058, 0.0058, 0.003, M.bore, 0, 0.026, 1.0605, 12);
       ml = 0.07;
     }
@@ -2246,7 +2610,11 @@ const BUILD = {
   },
   grenade(b, M) {
     b.add(
-      new THREE.SphereGeometry(0.036, b.lo ? 10 : 22, b.lo ? 8 : 16).scale(1, 1.2, 1),
+      new THREE.SphereGeometry(0.036, b.lo ? 10 : 22, b.lo ? 8 : 16).scale(
+        1,
+        1.2,
+        1,
+      ),
       M.grenade,
     );
     for (let i = 0; i < 5; i++)
@@ -2264,7 +2632,15 @@ const BUILD = {
     if (!b.lo)
       for (let i = 0; i < 8; i++) {
         const a = (i / 8) * 6.283;
-        b.box(0.003, 0.07, 0.003, M.steelDark, Math.cos(a) * 0.036, 0, Math.sin(a) * 0.036);
+        b.box(
+          0.003,
+          0.07,
+          0.003,
+          M.steelDark,
+          Math.cos(a) * 0.036,
+          0,
+          Math.sin(a) * 0.036,
+        );
       }
     b.cyl(0.013, 0.015, 0.03, M.steel, 0, 0.052, 0, 14, 'y');
     b.prof(
@@ -2288,7 +2664,15 @@ const BUILD = {
       Math.PI / 2,
       0,
     );
-    b.mark('FRAG  M-33  LOT PS-12', 0.037, 0.0, 0.0, 0.05, 0.008, 'rgba(230,200,60,0.85)');
+    b.mark(
+      'FRAG  M-33  LOT PS-12',
+      0.037,
+      0.0,
+      0.0,
+      0.05,
+      0.008,
+      'rgba(230,200,60,0.85)',
+    );
     return { muzzle: [0, 0, 0], eject: null };
   },
   bat(b, M) {
@@ -2310,7 +2694,15 @@ const BUILD = {
     g.translate(0, 0, -0.08);
     b.add(g, M.wood);
     b.cyl(0.0165, 0.0165, 0.17, M.tape, 0, 0, 0.02, 16);
-    b.mark('ASH 34   SOUTHLINE SLUGGER', 0.0338, 0, 0.6, 0.16, 0.014, 'rgba(30,20,12,0.85)');
+    b.mark(
+      'ASH 34   SOUTHLINE SLUGGER',
+      0.0338,
+      0,
+      0.6,
+      0.16,
+      0.014,
+      'rgba(30,20,12,0.85)',
+    );
     b.cyl(0.0344, 0.0344, 0.004, M.red, 0, 0, 0.48, 20);
     return { muzzle: [0, 0, 0.7], eject: null, leftGrip: [0, 0, 0.1] };
   },
@@ -2368,14 +2760,30 @@ const BUILD = {
   crowbar(b, M) {
     // gooseneck wrecking bar: hex shank, claw, chisel tip
     const hex = (len, z) =>
-      b.add(new THREE.CylinderGeometry(0.0105, 0.0105, len, 6), M.crowbar, 0, 0, z, Math.PI / 2);
+      b.add(
+        new THREE.CylinderGeometry(0.0105, 0.0105, len, 6),
+        M.crowbar,
+        0,
+        0,
+        z,
+        Math.PI / 2,
+      );
     hex(0.62, 0.21);
     const pts = [];
     for (let i = 0; i <= 10; i++) {
       const a = (i / 10) * 2.7;
-      pts.push(new THREE.Vector3(0, 0.05 - Math.cos(a) * 0.05, 0.52 + Math.sin(a) * 0.05));
+      pts.push(
+        new THREE.Vector3(
+          0,
+          0.05 - Math.cos(a) * 0.05,
+          0.52 + Math.sin(a) * 0.05,
+        ),
+      );
     }
-    b.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.0105, 6), M.crowbar);
+    b.add(
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.0105, 6),
+      M.crowbar,
+    );
     b.prof(
       [
         [0.535, 0.092],
@@ -2408,7 +2816,15 @@ const BUILD = {
       0,
       0.001,
     ); // chisel
-    b.mark('BREAKER TOOL  30 IN  FORGED', 0.0094, 0.0, 0.2, 0.14, 0.009, 'rgba(240,230,210,0.7)');
+    b.mark(
+      'BREAKER TOOL  30 IN  FORGED',
+      0.0094,
+      0.0,
+      0.2,
+      0.14,
+      0.009,
+      'rgba(240,230,210,0.7)',
+    );
     return { muzzle: [0, 0.05, 0.56], eject: null, leftGrip: [0, 0, 0.2] };
   },
   bottle(b, M, A, opts) {
@@ -2447,14 +2863,28 @@ const BUILD = {
           new THREE.Vector2(0.011, 0),
           new THREE.Vector2(((i % 3) - 1) * 0.006, h),
         ]);
-        const sg = new THREE.ExtrudeGeometry(sh, { depth: 0.002, bevelEnabled: false });
+        const sg = new THREE.ExtrudeGeometry(sh, {
+          depth: 0.002,
+          bevelEnabled: false,
+        });
         sg.rotateX(Math.PI / 2);
         sg.rotateZ(a + Math.PI / 2);
         sg.translate(Math.cos(a) * 0.03, Math.sin(a) * 0.03, 0.089);
         b.add(sg, glass);
       }
     } else {
-      b.cyl(0.0315, 0.0315, 0.07, M.label || (M.label = labelMat()), 0, 0, 0.14, 24, 'z', true);
+      b.cyl(
+        0.0315,
+        0.0315,
+        0.07,
+        M.label || (M.label = labelMat()),
+        0,
+        0,
+        0.14,
+        24,
+        'z',
+        true,
+      );
       b.cyl(0.0142, 0.0142, 0.006, M.brass, 0, 0, -0.043, 14);
       b.cyl(0.0285, 0.0285, 0.06, M.liquid, 0, 0, 0.17, 16);
     }
@@ -2480,7 +2910,18 @@ const BUILD = {
     g.translate(0, 0, 0.12);
     b.add(g, M.bottle);
     b.cyl(0.033, 0.033, 0.07, M.liquid, 0, 0, -0.03, 16);
-    b.cyl(0.0365, 0.0365, 0.05, M.label || (M.label = labelMat()), 0, 0, -0.03, 24, 'z', true);
+    b.cyl(
+      0.0365,
+      0.0365,
+      0.05,
+      M.label || (M.label = labelMat()),
+      0,
+      0,
+      -0.03,
+      24,
+      'z',
+      true,
+    );
     b.cyl(0.011, 0.014, 0.05, M.rag, 0, 0, 0.14, 10);
     b.box(0.02, 0.004, 0.06, M.rag, 0.004, 0.006, 0.19, 0.3, 0.2, 0.4);
     b.box(0.016, 0.004, 0.05, M.rag, -0.005, -0.004, 0.185, -0.4, -0.2, 0.1);
@@ -2509,7 +2950,11 @@ function labelMat() {
   t.colorSpace = THREE.SRGBColorSpace;
   t.wrapS = THREE.RepeatWrapping;
   t.repeat.set(2, 1);
-  return new THREE.MeshStandardMaterial({ map: t, roughness: 0.75, side: THREE.DoubleSide });
+  return new THREE.MeshStandardMaterial({
+    map: t,
+    roughness: 0.75,
+    side: THREE.DoubleSide,
+  });
 }
 // shared AR-pattern builder (assault rifle and carbine differ in furniture, barrel, magazine and stock)
 function arPattern(b, M, A, o) {
@@ -2644,23 +3089,48 @@ function arPattern(b, M, A, o) {
       0.042,
       o.furn,
     );
-  b.box(0.042, 0.1, 0.012, M.rubber, 0, 0.0, -0.332 + (o.stock === 'adj' ? 0 : 0.02));
+  b.box(
+    0.042,
+    0.1,
+    0.012,
+    M.rubber,
+    0,
+    0.0,
+    -0.332 + (o.stock === 'adj' ? 0 : 0.02),
+  );
   b.mark(o.name, 0.0222, -0.012, 0.1, 0.06, 0.008);
   b.mark(o.maker, -0.0222, -0.012, 0.03, 0.12, 0.007);
   b.mark('SAFE   SEMI   AUTO', 0.0222, -0.016, 0.02, 0.04, 0.005);
-  b.begin('bolt', [0, 0, 0], { kind: 'slide', axis: [0, 0, -1], travel: 0.055 });
+  b.begin('bolt', [0, 0, 0], {
+    kind: 'slide',
+    axis: [0, 0, -1],
+    travel: 0.055,
+  });
   b.box(0.038, 0.016, 0.058, M.stainless, 0, 0.031, 0.05);
   if (!b.lo)
-    for (let i = 0; i < 4; i++) b.box(0.039, 0.003, 0.004, M.steelDark, 0, 0.036, 0.03 + i * 0.012);
+    for (let i = 0; i < 4; i++)
+      b.box(0.039, 0.003, 0.004, M.steelDark, 0, 0.036, 0.03 + i * 0.012);
   b.end();
-  b.begin('charging', [0, 0, 0], { kind: 'slide', axis: [0, 0, -1], travel: 0.07 });
+  b.begin('charging', [0, 0, 0], {
+    kind: 'slide',
+    axis: [0, 0, -1],
+    travel: 0.07,
+  });
   b.box(0.03, 0.008, 0.024, M.alu, 0, 0.054, -0.098);
   b.box(0.044, 0.008, 0.008, M.alu, 0, 0.054, -0.108);
   b.end();
-  b.begin('ejectionCover', [-0.022, 0.022, 0.05], { kind: 'rot', axis: [0, 0, 1], angle: 1.5 });
+  b.begin('ejectionCover', [-0.022, 0.022, 0.05], {
+    kind: 'rot',
+    axis: [0, 0, 1],
+    angle: 1.5,
+  });
   b.box(0.002, 0.02, 0.062, M.alu, -0.023, 0.012, 0.05);
   b.end();
-  b.begin('trigger', [0, -0.02, 0.04], { kind: 'rot', axis: [1, 0, 0], angle: 0.3 });
+  b.begin('trigger', [0, -0.02, 0.04], {
+    kind: 'rot',
+    axis: [1, 0, 0],
+    angle: 0.3,
+  });
   b.prof(
     [
       [0.037, -0.02],
@@ -2673,7 +3143,11 @@ function arPattern(b, M, A, o) {
     0,
     0.001,
   ).end();
-  b.begin('mag', [0, 0, 0], { kind: 'slide', axis: [0, -0.98, 0.2], travel: 0.22 });
+  b.begin('mag', [0, 0, 0], {
+    kind: 'slide',
+    axis: [0, -0.98, 0.2],
+    travel: 0.22,
+  });
   if (A.mag === 'drum') drumMag(b, M, 0.1, -0.05, 0.058, 0.03);
   else if (o.mag === 'curved')
     curvedMag(
@@ -2695,7 +3169,13 @@ function arPattern(b, M, A, o) {
   }
   b.end();
   if (A.sight === 'irons') flipIrons(b, M, -0.07, o.hg - 0.04, 0.059);
-  else optic(b, M, A.sight, o.defOptic, 0.059, { len: 0.26, obj: 0.0215, r: 0.0152, sz: 0.01 });
+  else
+    optic(b, M, A.sight, o.defOptic, 0.059, {
+      len: 0.26,
+      obj: 0.0215,
+      r: 0.0152,
+      sz: 0.01,
+    });
   let ml = muzzleDev(b, M, A.muzzle, 0.026, o.barrel, 0.02, 0.16);
   if (A.muzzle === 'none') {
     b.prof(
@@ -2819,8 +3299,21 @@ for (const k of Object.keys(BUILD))
 // library guns: what fits the real models (built-in optics stay as modeled)
 {
   const P = WEAPON_ATTACH.pistol,
-    base = { sight: 'irons', mag: 'std', muzzle: 'none', grip: 'none', laser: false, light: false };
-  for (const k of ['compactpistol', 'slimpistol', 'chromepistol', 'snspistol', 'tacpistol'])
+    base = {
+      sight: 'irons',
+      mag: 'std',
+      muzzle: 'none',
+      grip: 'none',
+      laser: false,
+      light: false,
+    };
+  for (const k of [
+    'compactpistol',
+    'slimpistol',
+    'chromepistol',
+    'snspistol',
+    'tacpistol',
+  ])
     WEAPON_ATTACH[k] = P;
   WEAPON_ATTACH.heavypistol = {
     sight: ['irons', 'reddot'],
@@ -2897,7 +3390,8 @@ for (const k of Object.keys(BUILD))
   ])
     DEFAULT_ATTACH[k].sight = sight;
   DEFAULT_ATTACH.specialrifle.muzzle = 'suppressor';
-  for (const k of ['nailbat', 'machete']) DEFAULT_ATTACH[k] = Object.assign({}, base);
+  for (const k of ['nailbat', 'machete'])
+    DEFAULT_ATTACH[k] = Object.assign({}, base);
 }
 // keep only options this weapon accepts
 export function normalizeAttach(type, att = {}) {
@@ -2919,17 +3413,64 @@ export function normalizeAttach(type, att = {}) {
 // kind: pistol | long | melee (how the hands hold it, see holdWeapon); proc: procedural stand-in for keys without a BUILD
 export const LIB = {
   pistol: { models: ['h7_service'], kind: 'pistol', flash: 'pistol' },
-  compactpistol: { models: ['h1_compact'], kind: 'pistol', flash: 'pistol', proc: 'pistol' },
-  slimpistol: { models: ['h2_slim'], kind: 'pistol', flash: 'pistol', proc: 'pistol' },
-  chromepistol: { models: ['h3_chrome'], kind: 'pistol', flash: 'pistol', proc: 'pistol' },
-  snspistol: { models: ['h4_compact'], kind: 'pistol', flash: 'pistol', proc: 'pistol' },
-  tacpistol: { models: ['h5_grey'], kind: 'pistol', flash: 'pistol', proc: 'pistol' },
-  heavypistol: { models: ['h6_heavy'], kind: 'pistol', flash: 'revolver', proc: 'pistol' },
-  microsmg: { models: ['smg2'], kind: 'pistol', flash: 'pistol', twoHand: true },
+  compactpistol: {
+    models: ['h1_compact'],
+    kind: 'pistol',
+    flash: 'pistol',
+    proc: 'pistol',
+  },
+  slimpistol: {
+    models: ['h2_slim'],
+    kind: 'pistol',
+    flash: 'pistol',
+    proc: 'pistol',
+  },
+  chromepistol: {
+    models: ['h3_chrome'],
+    kind: 'pistol',
+    flash: 'pistol',
+    proc: 'pistol',
+  },
+  snspistol: {
+    models: ['h4_compact'],
+    kind: 'pistol',
+    flash: 'pistol',
+    proc: 'pistol',
+  },
+  // Nov 21 download beretta-apx-a1-compact-tactical-green.zip (tools/v2/weapons h8_apx) replaces the gray h5_grey
+  tacpistol: {
+    models: ['h8_apx'],
+    kind: 'pistol',
+    flash: 'pistol',
+    proc: 'pistol',
+  },
+  heavypistol: {
+    models: ['h6_heavy'],
+    kind: 'pistol',
+    flash: 'revolver',
+    proc: 'pistol',
+  },
+  microsmg: {
+    models: ['smg2'],
+    kind: 'pistol',
+    flash: 'pistol',
+    twoHand: true,
+  },
   smg: { models: ['smg1'], kind: 'pistol', flash: 'rifle', twoHand: true },
-  rifle: { models: ['r4_modern'], kind: 'long', flash: 'rifle', optic: 'builtin' },
+  // Nov 21 download ak-74m-assault-rifle.zip (tools/v2/weapons r8_ak) replaces the gray r4_modern; iron sights,
+  // so the optic attachments go on it again
+  rifle: {
+    models: ['r8_ak'],
+    kind: 'long',
+    flash: 'rifle',
+  },
   carbine: { models: ['r3_slim'], kind: 'long', flash: 'rifle' },
-  assaultrifle: { models: ['r2_wood'], kind: 'long', flash: 'rifle', proc: 'rifle' },
+  assaultrifle: {
+    models: ['r2_wood'],
+    kind: 'long',
+    flash: 'rifle',
+    proc: 'rifle',
+  },
   specialrifle: {
     models: ['r5_blue'],
     kind: 'long',
@@ -2952,17 +3493,92 @@ export const LIB = {
     proc: 'sniper',
     optic: 'builtin',
   },
-  sniper: { models: ['r7_sniper'], kind: 'long', flash: 'rifle', optic: 'builtin' },
+  sniper: {
+    models: ['r7_sniper'],
+    kind: 'long',
+    flash: 'rifle',
+    optic: 'builtin',
+  },
   lmg: { models: ['mg1'], kind: 'long', flash: 'rifle', proc: 'rifle' },
+  // Nov 21 downloads (tools/v2/weapons: shotgun1 = Models/Weapons/Shotgun 1, a wood-stock pump-action)
+  shotgun: {
+    models: ['shotgun1'],
+    kind: 'long',
+    flash: 'shotgun',
+    proc: 'shotgun',
+  },
+  sawnoff: {
+    models: ['sawnoff1'],
+    kind: 'long',
+    flash: 'shotgun',
+    proc: 'sawnoff',
+  },
+  revolver: {
+    models: ['revolver1'],
+    kind: 'pistol',
+    flash: 'revolver',
+    proc: 'revolver',
+  },
   bat: { models: ['bat2_tape', 'bat1_white', 'bat3_dark'], kind: 'melee' },
   nailbat: { models: ['bat4_nails'], kind: 'melee', proc: 'bat' },
-  crowbar: { models: ['crow1_red', 'crow2_small', 'crow3_black'], kind: 'melee' },
+  crowbar: {
+    models: ['crow1_red', 'crow2_small', 'crow3_black'],
+    kind: 'melee',
+  },
   machete: { models: ['machete'], kind: 'melee', proc: 'knife' },
+  // Nov 21 download switchblade.zip: a black stiletto switchblade, open (tools/v2/weapons switchblade1)
+  knife: { models: ['switchblade1'], kind: 'melee', proc: 'knife' },
+  // Nov 21 downloads: molotov-cocktail (1).zip with its beer labels repainted as the game's own Tern Key lager
+  // (molotov1), and glass-bottle.zip (bottle1, green glass; a broken bottle stays code-built)
+  molotov: { models: ['molotov1'], kind: 'melee', proc: 'molotov' },
+  bottle: { models: ['bottle1'], kind: 'melee', proc: 'bottle' },
+  // the user's frag grenade (Grenade 1); the code-built one stands in while it loads and stays if the
+  // load fails
+  grenade: { models: ['grenade_frag'], kind: 'melee' },
+};
+// library models drawn as bottle glass (their converted material is an opaque pale tint)
+const LIB_GLASS = new Set(['bottle1']);
+// library models converted outside public/assets/weapons (no manifest entry): where the GLB is, and how it sits in the
+// weapon frame. grenade_frag: modeled in meters standing on its base (0.057 x 0.114 x 0.064 m, spoon and pin on top);
+// the body's center (0.042 m up) goes to the palm point, as on the code-built grenade
+const LIB_EXTRA = {
+  grenade_frag: {
+    url: '/assets/models/mission/grenade_frag.glb',
+    scale: 1,
+    offset: [0, -0.042, 0],
+    info: {
+      src: 'Grenade 1',
+      length: 0.114,
+      bbox: { min: [-0.029, -0.042, -0.033], max: [0.029, 0.072, 0.033] },
+      points: {},
+      parts: {},
+    },
+  },
 };
 const LIB_BASE = '/assets/weapons/';
-const LIBC = { man: null, manP: null, tpl: new Map(), wait: new Map(), off: false };
+// support-hand sockets per library model (model frame, meters from the pistol grip): x, y (bore = ~0), z forward
+const SUPPORT_SOCKET = {
+  smg1: [0, -0.055, 0.075],
+  // the default rifle's vertical foregrip, read off in-game close-ups with the model's frame drawn on them (Nov 21):
+  // 0.28 - 0.33 m forward, from under the handguard (+0.08 m) down to -0.015 m; the deep part at 0.15 - 0.25 m is the
+  // magazine. The support hand wraps the post like a pistol grip (foregrip mode)
+  r4_modern: [0, 0.03, 0.305],
+  // the LMG's own point is at the front of its long handguard (0.485 m): the rear half, still on the handguard
+  mg1: [0, 0.045, 0.36],
+};
+// models whose support hand closes around a vertical post (a forward magazine, a vertical foregrip) instead of under a
+// handguard
+const SUPPORT_POST = new Set(['smg1', 'r4_modern']);
+const LIBC = {
+  man: null,
+  manP: null,
+  tpl: new Map(),
+  wait: new Map(),
+  off: false,
+};
 try {
-  LIBC.off = typeof location !== 'undefined' && /[?&]libguns=0/.test(location.search);
+  LIBC.off =
+    typeof location !== 'undefined' && /[?&]libguns=0/.test(location.search);
 } catch (e) {
   /* */
 }
@@ -2982,17 +3598,38 @@ function libManifest() {
   return LIBC.manP;
 }
 let _gl = null;
+// bottle glass: green, glossy and a little see-through (a pale clear tint read as paper in game)
+function makeGlass(m) {
+  m.transparent = true;
+  m.opacity = 0.78;
+  m.roughness = 0.04;
+  m.metalness = 0.05;
+  m.roughnessMap = null;
+  m.metalnessMap = null;
+  m.envMapIntensity = 2.2;
+  m.color.setRGB(0.1, 0.26, 0.13);
+}
 function loadLib(id) {
   if (LIBC.tpl.has(id)) return Promise.resolve(LIBC.tpl.get(id));
   if (LIBC.wait.has(id)) return LIBC.wait.get(id);
   const p = libManifest()
     .then(async (man) => {
-      if (!man[id]) return null;
+      const ex = LIB_EXTRA[id];
+      if (!man[id] && !ex) return null;
       if (!_gl) {
-        const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+        const { GLTFLoader } =
+          await import('three/addons/loaders/GLTFLoader.js');
         _gl = new GLTFLoader();
       }
-      const s = (await _gl.loadAsync(LIB_BASE + id + '.glb')).scene;
+      let s = (await _gl.loadAsync(ex ? ex.url : LIB_BASE + id + '.glb')).scene;
+      if (ex) {
+        // to the weapon frame: scaled, its grip point at the origin
+        const w = new THREE.Group();
+        s.scale.setScalar(ex.scale || 1);
+        s.position.set(...ex.offset);
+        w.add(s);
+        s = w;
+      }
       s.traverse((o) => {
         if (!o.isMesh) return;
         o.castShadow = true;
@@ -3001,9 +3638,10 @@ function loadLib(id) {
         if (m) {
           m.envMapIntensity = 1.0;
           if (m.map) m.map.anisotropy = 8;
+          if (LIB_GLASS.has(id)) makeGlass(m);
         }
       });
-      const tpl = { scene: s, info: man[id] };
+      const tpl = { scene: s, info: man[id] || ex.info };
       LIBC.tpl.set(id, tpl);
       return tpl;
     })
@@ -3018,7 +3656,8 @@ function loadLib(id) {
 // warm the cache (all library models, or the given weapon keys)
 export function preloadWeaponLibrary(keys) {
   const ids = new Set();
-  for (const k of keys || Object.keys(LIB)) for (const id of LIB[k]?.models || []) ids.add(id);
+  for (const k of keys || Object.keys(LIB))
+    for (const id of LIB[k]?.models || []) ids.add(id);
   return Promise.all([...ids].map(loadLib));
 }
 export const libVariants = (type) => LIB[type]?.models || null;
@@ -3063,7 +3702,12 @@ function skinMaterial(m, skin) {
       s.metalness = 0.5;
       s.roughness = 0.85;
       s.roughnessMap = null;
-    } else if (skin === 'camo' || skin === 'tide' || skin === 'deco' || skin === 'carbon') {
+    } else if (
+      skin === 'camo' ||
+      skin === 'tide' ||
+      skin === 'deco' ||
+      skin === 'carbon'
+    ) {
       const t = T[skin].clone();
       t.repeat.set(4, 4);
       t.needsUpdate = true;
@@ -3078,7 +3722,10 @@ function skinMaterial(m, skin) {
 }
 function libWeapon(type, opts, A) {
   const L = LIB[type],
-    id = opts.variant && L.models.includes(opts.variant) ? opts.variant : L.models[0];
+    id =
+      opts.variant && L.models.includes(opts.variant)
+        ? opts.variant
+        : L.models[0];
   const g = new THREE.Group();
   g.name = 'weapon-' + type;
   const ud = g.userData;
@@ -3111,7 +3758,8 @@ function libWeapon(type, opts, A) {
     if (sl && s.slide != null)
       sl.position.z = -0.022 * (type === 'heavypistol' ? 1.3 : 1) * s.slide;
     const mg = parts.mag;
-    if (mg && s.magOut != null) mg.position.set(0, -0.14 * s.magOut, -0.03 * s.magOut);
+    if (mg && s.magOut != null)
+      mg.position.set(0, -0.14 * s.magOut, -0.03 * s.magOut);
   });
   hide('magClone', () => {
     const m = parts.mag;
@@ -3143,8 +3791,16 @@ function libWeapon(type, opts, A) {
     if (P.eject) ud.eject.set(...P.eject);
     if (P.sight) ud.sightLine.set(...P.sight);
     if (P.lgrip) ud.leftGrip.set(...P.lgrip);
+    // support-hand socket overrides (the rifles keep their own handguard midpoints, reached with a blade stance)
+    const SUPPORT = SUPPORT_SOCKET[id];
+    if (SUPPORT) ud.leftGrip.set(...SUPPORT);
+    if (SUPPORT_POST.has(id)) ud.supportStyle = 'post';
     if (L.kind === 'long' && bb)
-      ud.butt = new THREE.Vector3(0, (P.sight ? P.sight[1] : 0.06) * 0.42, bb.min[2] + 0.012);
+      ud.butt = new THREE.Vector3(
+        0,
+        (P.sight ? P.sight[1] : 0.06) * 0.42,
+        bb.min[2] + 0.012,
+      );
     ud.bbox = bb;
     ud.libInfo = tpl.info;
     s.traverse((o) => {
@@ -3159,14 +3815,35 @@ function libWeapon(type, opts, A) {
       const r = L.kind === 'pistol' ? 0.014 : 0.019,
         len = L.kind === 'pistol' ? 0.13 : 0.17;
       let ml = 0;
-      if (L.muzzle !== 'builtin' && (A.muzzle === 'suppressor' || A.muzzle === 'comp'))
+      if (
+        L.muzzle !== 'builtin' &&
+        (A.muzzle === 'suppressor' || A.muzzle === 'comp')
+      )
         ml = muzzleDev(b, M, A.muzzle, y, z, r, len);
-      if (L.optic !== 'builtin' && A.sight && A.sight !== 'irons' && A.sight !== 'scope' && P.sight)
-        optic(b, M, A.sight, P.sight[2] + (L.kind === 'pistol' ? 0.03 : 0.07), P.sight[1] - 0.006, {
-          mini: L.kind === 'pistol',
-        });
+      if (
+        L.optic !== 'builtin' &&
+        A.sight &&
+        A.sight !== 'irons' &&
+        A.sight !== 'scope' &&
+        P.sight
+      )
+        optic(
+          b,
+          M,
+          A.sight,
+          P.sight[2] + (L.kind === 'pistol' ? 0.03 : 0.07),
+          P.sight[1] - 0.006,
+          {
+            mini: L.kind === 'pistol',
+          },
+        );
       if (A.laser || A.light) {
-        const uz = L.kind === 'pistol' ? z - 0.06 : P.lgrip ? P.lgrip[2] + 0.12 : z - 0.2,
+        const uz =
+            L.kind === 'pistol'
+              ? z - 0.06
+              : P.lgrip
+                ? P.lgrip[2] + 0.12
+                : z - 0.2,
           uy =
             L.kind === 'pistol'
               ? y - 0.03
@@ -3186,6 +3863,14 @@ function libWeapon(type, opts, A) {
       hide('laser', g.getObjectByName('fx_laser') || null);
       hide('light', g.getObjectByName('fx_light') || null);
     }
+    // the molotov's flame rides on the rag tip (the model's front point)
+    if (type === 'molotov') {
+      const wick = new THREE.Object3D();
+      wick.name = 'fx_wick';
+      wick.position.copy(ud.muzzle);
+      g.add(wick);
+      hide('wick', wick);
+    }
     let tris = 0;
     g.traverse((m) => {
       if (m.isMesh) {
@@ -3203,7 +3888,10 @@ function libWeapon(type, opts, A) {
     const pk = L.proc || type;
     if (BUILD[pk]) {
       try {
-        stand = buildProcedural(pk, Object.assign({}, opts, { attachments: undefined, lod: 1 }));
+        stand = buildProcedural(
+          pk,
+          Object.assign({}, opts, { attachments: undefined, lod: 1 }),
+        );
         stand.userData = {};
         g.add(stand);
       } catch (e) {
@@ -3264,14 +3952,18 @@ function runtime(g, info, A) {
           a.rest[2] + a.axis[2] * a.travel * v,
         );
       else if (a.kind === 'rot')
-        p.quaternion.setFromAxisAngle(_ax.set(a.axis[0], a.axis[1], a.axis[2]), a.angle * v);
+        p.quaternion.setFromAxisAngle(
+          _ax.set(a.axis[0], a.axis[1], a.axis[2]),
+          a.angle * v,
+        );
       else if (a.kind === 'bolt') {
         const lift = Math.min(1, v / 0.3),
           back = Math.max(0, (v - 0.3) / 0.7);
         p.quaternion.setFromAxisAngle(_ax.set(0, 0, 1), a.lift * lift);
         p.position.set(a.rest[0], a.rest[1], a.rest[2] - a.travel * back);
       }
-      if (k === 'hammer' && parts.hammerR) parts.hammerR.quaternion.copy(p.quaternion);
+      if (k === 'hammer' && parts.hammerR)
+        parts.hammerR.quaternion.copy(p.quaternion);
       if (k === 'slide' && parts.bolt && !('bolt' in s)) {
         const ba = parts.bolt.userData.anim;
         parts.bolt.position.z = ba.rest[2] - ba.travel * v;
@@ -3301,9 +3993,15 @@ function runtime(g, info, A) {
 }
 // opts: { attachments, skin, wear (0..1), broken (bottle), lod (0 | 1), variant (library model id), procedural (force the code-built model) }
 export function buildWeaponModel(type, opts = {}) {
-  if (LIB[type] && !opts.procedural && !LIBC.off)
+  // a broken bottle has no library model: the code-built jagged one
+  const codeBuilt = opts.procedural || (type === 'bottle' && opts.broken);
+  if (LIB[type] && !codeBuilt && !LIBC.off)
     return libWeapon(type, opts, normalizeAttach(type, opts.attachments));
-  return buildProcedural(BUILD[type] ? type : LIB[type]?.proc || 'pistol', opts, type);
+  return buildProcedural(
+    BUILD[type] ? type : LIB[type]?.proc || 'pistol',
+    opts,
+    type,
+  );
 }
 function buildProcedural(type, opts = {}, as = type) {
   const key = BUILD[type] ? type : 'pistol';
@@ -3375,7 +4073,9 @@ const PROC_GRIP = {
   sawnoff: [0, -0.04, -0.03],
   sniper: [0, -0.04, -0.03],
 };
-export const MODEL_KEYS = [...new Set([...Object.keys(BUILD), ...Object.keys(LIB)])];
+export const MODEL_KEYS = [
+  ...new Set([...Object.keys(BUILD), ...Object.keys(LIB)]),
+];
 export function disposeWeaponCaches() {
   for (const p of cache.values())
     p.group.traverse((m) => {

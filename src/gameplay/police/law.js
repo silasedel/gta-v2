@@ -29,14 +29,20 @@ export function createLaw(game, G) {
     return h * ((144 * 60) / 24);
   };
   const ev = createEvidence({ now, dayLeft });
-  const core = createWantedCore({ now, evidence: ev, emit: (n, d) => game.emit?.(n, d) });
+  const core = createWantedCore({
+    now,
+    evidence: ev,
+    emit: (n, d) => game.emit?.(n, d),
+  });
   const S = core.S;
   const notify = (text, ms = 2600, o = {}) =>
     tryCall('notify', () => game.hud?.notify?.(text, ms, o));
   // cash vs. bank (CORE-SYSTEMS): fines and bribes come out of carried cash; fall back to player.money
   const money = {
     cash: () =>
-      tryCall('cash', () => game.wallet?.cash ?? game.money?.cash, undefined) ?? P.money ?? 0,
+      tryCall('cash', () => game.wallet?.cash ?? game.money?.cash, undefined) ??
+      P.money ??
+      0,
     pay(n, why) {
       n = Math.round(n);
       if (n <= 0) return true;
@@ -100,7 +106,11 @@ export function createLaw(game, G) {
     },
     get searchCenter() {
       return S.search
-        ? searchCenter.set(S.search.center.x, S.search.center.y, S.search.center.z)
+        ? searchCenter.set(
+            S.search.center.x,
+            S.search.center.y,
+            S.search.center.z,
+          )
         : null;
     },
     get searchRadius() {
@@ -138,7 +148,9 @@ export function createLaw(game, G) {
     add(stars, position) {
       core.addStars(
         stars,
-        position ? { x: position.x, y: position.y || 0, z: position.z } : { ...P.position },
+        position
+          ? { x: position.x, y: position.y || 0, z: position.z }
+          : { ...P.position },
         { visual: true },
       );
     },
@@ -152,13 +164,17 @@ export function createLaw(game, G) {
     evidence: ev,
     snapshot: () => ev.snapshot(),
     believed: () => ev.believed(),
-    description: (o) => describe(ev.believed(), { sex: sense.reality().sex, ...o }),
+    description: (o) =>
+      describe(ev.believed(), { sex: sense.reality().sex, ...o }),
     descriptionParts: (o) => describeParts(ev.believed(), o),
     factLine,
     changeLine,
     reality: () => sense.reality(),
     matchScore: (ctx) =>
-      ev.match(sense.reality(), ctx || { kind: 'foot', dist: 12, inVehicle: !!P.state.inVehicle }),
+      ev.match(
+        sense.reality(),
+        ctx || { kind: 'foot', dist: 12, inVehicle: !!P.state.inVehicle },
+      ),
     // escape tools other tracks call
     shower: () => sense.shower(),
     ditchWeapon: (k) => sense.ditchWeapon(k),
@@ -208,13 +224,28 @@ export function createLaw(game, G) {
   // ------------------------------------------------------------------ take over from the v1 wanted code (gameplay.js keeps its own `W`; pin it at zero)
   const legacy = G.wanted;
   if (legacy && legacy !== W) {
-    for (const k of ['level', 'heat', 'unseenT', 'clearT', 'searchRadius', 'clearProgress'])
+    for (const k of [
+      'level',
+      'heat',
+      'unseenT',
+      'clearT',
+      'searchRadius',
+      'clearProgress',
+    ])
       tryCall('pin ' + k, () =>
-        Object.defineProperty(legacy, k, { configurable: true, get: () => 0, set() {} }),
+        Object.defineProperty(legacy, k, {
+          configurable: true,
+          get: () => 0,
+          set() {},
+        }),
       );
     for (const k of ['evading', 'seen'])
       tryCall('pin ' + k, () =>
-        Object.defineProperty(legacy, k, { configurable: true, get: () => false, set() {} }),
+        Object.defineProperty(legacy, k, {
+          configurable: true,
+          get: () => false,
+          set() {},
+        }),
       );
     tryCall('pin sc', () =>
       Object.defineProperty(legacy, 'searchCenter', {
@@ -293,16 +324,29 @@ export function createLaw(game, G) {
           : w
             ? `${w.name} called it in`
             : `${src?.label || 'A witness'} called it in`;
-    notify(`Reported: ${crimeName(inc.type)}. ${who}.`, 3400, { kind: 'crime', severity: inc.sev });
+    notify(`Reported: ${crimeName(inc.type)}. ${who}.`, 3400, {
+      kind: 'crime',
+      severity: inc.sev,
+    });
     if (by !== 'officer') sfx(game, 'ring', null, 0.35);
     tryCall('radio.dispatch', () => law.radio?.say('dispatch', { inc, by }));
-    game.emit?.('crime:reported', { type: inc.type, by, position: inc.pos, level: S.level });
+    game.emit?.('crime:reported', {
+      type: inc.type,
+      by,
+      position: inc.pos,
+      level: S.level,
+    });
     tryCall('gangs', () =>
-      game.gangs?.onCrime?.({ type: inc.type, position: inc.pos, level: S.level }),
+      game.gangs?.onCrime?.({
+        type: inc.type,
+        position: inc.pos,
+        level: S.level,
+      }),
     );
   };
   game.on?.('wantedChange', (d) => {
-    if (d.level > (d.before ?? 0) && (d.before ?? 0) === 0) sfx(game, 'whistle', null, 0.5);
+    if (d.level > (d.before ?? 0) && (d.before ?? 0) === 0)
+      sfx(game, 'whistle', null, 0.5);
   });
   game.on?.('wanted:escaped', (d) => {
     notify(
@@ -370,7 +414,9 @@ export function createLaw(game, G) {
         if (!o._called) {
           o._called = true;
           callers.add(o);
-          tryCall('radio.spot', () => law.radio?.say('spotted', { unit: ob.name, kind: ob.kind }));
+          tryCall('radio.spot', () =>
+            law.radio?.say('spotted', { unit: ob.name, kind: ob.kind }),
+          );
         }
       }
     }
@@ -385,8 +431,14 @@ export function createLaw(game, G) {
         // cold recognition: the description on file was enough
         const stars = Math.max(1, Math.min(3, (S.peak || 1) - 1));
         core.reopen({ ...P.position }, stars);
-        notify('An officer recognized you from the description on file.', 3200, { kind: 'crime' });
-        tryCall('radio', () => law.radio?.say('recognized', { unit: nearestObs?.name }));
+        notify(
+          'An officer recognized you from the description on file.',
+          3200,
+          { kind: 'crime' },
+        );
+        tryCall('radio', () =>
+          law.radio?.say('recognized', { unit: nearestObs?.name }),
+        );
       } else {
         _sInfo.by = nearestObs?.kind === 'heli' ? 'heli' : 'officer';
         core.sighting(P.position, _sInfo);
@@ -402,7 +454,11 @@ export function createLaw(game, G) {
           label: nearestObs.name || (heli ? 'Skywatch' : 'Pursuing officer'),
           reliability: 1,
         });
-        sense.observe(src, { dist: nearest, kind: heli ? 'heli' : 'officer', k: 1 });
+        sense.observe(src, {
+          dist: nearest,
+          kind: heli ? 'heli' : 'officer',
+          k: 1,
+        });
         // followed home: they now know where the safehouse is
         const home = tryCall(
           'home',
@@ -435,7 +491,13 @@ export function createLaw(game, G) {
     if (
       S.seen &&
       S.level >= 2 &&
-      now() - Math.max(G.copAggroT ?? -99, G.lastShotT ?? -99, G.lastConfirmedHit ?? -99) < 4
+      now() -
+        Math.max(
+          G.copAggroT ?? -99,
+          G.lastShotT ?? -99,
+          G.lastConfirmedHit ?? -99,
+        ) <
+        4
     )
       core.escalate(dt * 0.12);
     for (const h of law.hooks) tryCall('law.hook', () => h(dt));
@@ -443,7 +505,9 @@ export function createLaw(game, G) {
     P.wantedEvading = W.evading;
     const help = sense.help() || law.help;
     if (help) {
-      G.setHelp?.(help);
+      // world prompt anchors: the witness / recorder, or Nico himself for hands up
+      const at = sense.help() ? sense.helpAt?.() : 'player';
+      G.setHelp?.(help, at || undefined);
       law._helpOn = true;
     } else if (law._helpOn) {
       G.setHelp?.(null);

@@ -20,7 +20,8 @@ function trace(g, line, i0, i1, sx, sz) {
   g.beginPath();
   if (sx !== undefined) g.moveTo(sx, sz);
   else g.moveTo(line[2 * i0], line[2 * i0 + 1]);
-  for (let i = sx !== undefined ? i0 : i0 + 1; i <= i1; i++) g.lineTo(line[2 * i], line[2 * i + 1]);
+  for (let i = sx !== undefined ? i0 : i0 + 1; i <= i1; i++)
+    g.lineTo(line[2 * i], line[2 * i + 1]);
 }
 
 /**
@@ -125,7 +126,8 @@ export function drawRoute(g, route, opts = {}) {
     // light center line gives the direction of travel a little motion
     trace(g, line, prog ? i0 + 1 : 0, m - 1, sx, sz);
     g.setLineDash([2 * px, 9 * px]);
-    g.lineDashOffset = -((typeof performance !== 'undefined' ? performance.now() : 0) / 70) * px;
+    g.lineDashOffset =
+      -((typeof performance !== 'undefined' ? performance.now() : 0) / 70) * px;
     g.strokeStyle = 'rgba(255,255,255,.75)';
     g.lineWidth = Math.max(px, w * 0.28);
     g.stroke();

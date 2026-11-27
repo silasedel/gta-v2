@@ -76,8 +76,11 @@ export function createContainer(sys, opts = {}) {
     return n;
   };
   C.find = (uidOrId) =>
-    C.items.find((it) => it.uid === uidOrId) || C.items.find((it) => it.id === uidOrId) || null;
-  C.count = (id) => C.items.reduce((s, it) => s + (it.id === id ? it.qty : 0), 0);
+    C.items.find((it) => it.uid === uidOrId) ||
+    C.items.find((it) => it.id === uidOrId) ||
+    null;
+  C.count = (id) =>
+    C.items.reduce((s, it) => s + (it.id === id ? it.qty : 0), 0);
   // remove qty from a stack (by uid) or across stacks (by id); returns removed item instances
   C.take = (uidOrId, qty = 1) => {
     const out = [];
@@ -166,9 +169,12 @@ export function createInventory(sys) {
   const V = { pockets, containers };
   Object.defineProperty(V, 'held', { get: () => hand });
   Object.defineProperty(V, 'bag', { get: () => bag });
-  Object.defineProperty(V, 'handsBusy', { get: () => !!hand && I.def(hand.id)?.hand === 'two' });
+  Object.defineProperty(V, 'handsBusy', {
+    get: () => !!hand && I.def(hand.id)?.hand === 'two',
+  });
   Object.defineProperty(V, 'weight', {
-    get: () => pockets.weight() + (bag ? bag.weight() : 0) + (hand ? I.weight(hand) : 0),
+    get: () =>
+      pockets.weight() + (bag ? bag.weight() : 0) + (hand ? I.weight(hand) : 0),
   });
   Object.defineProperty(V, 'capacity', {
     get: () => {
@@ -178,7 +184,9 @@ export function createInventory(sys) {
         bag: bag ? { used: bag.used(), max: bag.units } : null,
         weight: w,
         maxWeight: MAX_WEIGHT,
-        encumbrance: clamp((w - COMFORT_WEIGHT) / (MAX_WEIGHT - COMFORT_WEIGHT)),
+        encumbrance: clamp(
+          (w - COMFORT_WEIGHT) / (MAX_WEIGHT - COMFORT_WEIGHT),
+        ),
       };
     },
   });
@@ -226,7 +234,10 @@ export function createInventory(sys) {
     if (V.weight + def.weight * n > MAX_WEIGHT + 1e-9)
       return {
         ok: false,
-        room: Math.max(0, Math.floor((MAX_WEIGHT - V.weight) / Math.max(def.weight, 1e-6))),
+        room: Math.max(
+          0,
+          Math.floor((MAX_WEIGHT - V.weight) / Math.max(def.weight, 1e-6)),
+        ),
         reason: 'too_heavy',
       };
     if (def.size >= SIZE.HUGE)
@@ -235,11 +246,18 @@ export function createInventory(sys) {
         room: hand ? 0 : 1,
         reason: hand ? 'hands_full' : n > 1 ? 'too_big' : null,
       };
-    let room = pockets.room({ ...item, qty: n }) + (bag ? bag.room({ ...item, qty: n }) : 0);
+    let room =
+      pockets.room({ ...item, qty: n }) +
+      (bag ? bag.room({ ...item, qty: n }) : 0);
     if (!hand && def.size <= SIZE.LARGE) room += 1;
     if (room >= n) return { ok: true, room, reason: null };
-    const fitsSomewhere = def.size <= pockets.maxSize || (bag && def.size <= bag.maxSize);
-    return { ok: false, room, reason: fitsSomewhere || !hand ? 'full' : 'too_big' };
+    const fitsSomewhere =
+      def.size <= pockets.maxSize || (bag && def.size <= bag.maxSize);
+    return {
+      ok: false,
+      room,
+      reason: fitsSomewhere || !hand ? 'full' : 'too_big',
+    };
   };
 
   function placeAuto(item, allowHand = true) {
@@ -262,17 +280,26 @@ export function createInventory(sys) {
 
   V.add = (x, opts = {}) => {
     const item = asItem(x, opts);
-    if (!item) return { ok: false, added: 0, left: opts.qty || 1, reason: 'unknown_item' };
+    if (!item)
+      return {
+        ok: false,
+        added: 0,
+        left: opts.qty || 1,
+        reason: 'unknown_item',
+      };
     if (typeof x !== 'string') {
       if (opts.qty) item.qty = opts.qty;
       if (opts.stolen !== undefined) item.stolen = !!opts.stolen;
     }
     const def = I.def(item.id);
-    if (!def) return { ok: false, added: 0, left: item.qty, reason: 'unknown_item' };
+    if (!def)
+      return { ok: false, added: 0, left: item.qty, reason: 'unknown_item' };
     const want = item.qty,
       to = opts.to || 'auto';
     const maxByWeight =
-      def.weight > 0 ? Math.floor((MAX_WEIGHT - V.weight + 1e-9) / def.weight) : want;
+      def.weight > 0
+        ? Math.floor((MAX_WEIGHT - V.weight + 1e-9) / def.weight)
+        : want;
     let added = 0,
       reason = null,
       where = null;
@@ -286,7 +313,10 @@ export function createInventory(sys) {
           where = 'hand';
           emit('itemHeld', { item: hand, previous: null });
           if (piece.qty > 1)
-            added += placeAuto({ ...piece, uid: sys.uid('i'), qty: piece.qty - 1 }, false);
+            added += placeAuto(
+              { ...piece, uid: sys.uid('i'), qty: piece.qty - 1 },
+              false,
+            );
         } else reason = 'hands_full';
       } else if (to === 'pockets') {
         added = pockets.add(piece);
@@ -344,7 +374,9 @@ export function createInventory(sys) {
     return null;
   };
   V.count = (id) =>
-    pockets.count(id) + (bag ? bag.count(id) : 0) + (hand && hand.id === id ? 1 : 0);
+    pockets.count(id) +
+    (bag ? bag.count(id) : 0) +
+    (hand && hand.id === id ? 1 : 0);
   V.has = (id, n = 1) => V.count(id) >= n;
   V.list = (where = 'all') =>
     where === 'pockets'
@@ -357,7 +389,11 @@ export function createInventory(sys) {
           ? hand
             ? [hand]
             : []
-          : [...(hand ? [hand] : []), ...pockets.list(), ...(bag ? bag.list() : [])];
+          : [
+              ...(hand ? [hand] : []),
+              ...pockets.list(),
+              ...(bag ? bag.list() : []),
+            ];
 
   // take pieces out of the inventory (hand first when it matches) without emitting drop events
   function takeOut(uidOrId, qty = 1) {
@@ -454,7 +490,13 @@ export function createInventory(sys) {
         quiet: true,
       });
     }
-    emit('consumeEnd', { item: a.item, def: a.def, finished, leftover, kind: a.kind });
+    emit('consumeEnd', {
+      item: a.item,
+      def: a.def,
+      finished,
+      leftover,
+      kind: a.kind,
+    });
   }
   consume.next = () => {
     const a = consume.active;
@@ -467,7 +509,8 @@ export function createInventory(sys) {
       item = a.item;
     const spoiled = I.isSpoiled(item);
     const share = {};
-    for (const k of Object.keys(def.nutrition)) share[k] = def.nutrition[k] / def.portions;
+    for (const k of Object.keys(def.nutrition))
+      share[k] = def.nutrition[k] / def.portions;
     const res = sys.needs
       ? sys.needs.ingest(share, {
           quality: def.quality,
@@ -511,7 +554,8 @@ export function createInventory(sys) {
       if (consume.active.item === item) return { ok: true, already: true };
       endConsume(false);
     }
-    if (hand !== item && !V.hold(item.uid)) return { ok: false, reason: 'hands_full' };
+    if (hand !== item && !V.hold(item.uid))
+      return { ok: false, reason: 'hands_full' };
     const it = hand;
     if (sys.needs?.canIngest) {
       const c = sys.needs.canIngest(def, kind);
@@ -520,7 +564,13 @@ export function createInventory(sys) {
         return c;
       }
     }
-    consume.active = { item: it, def, kind, portion: it.state.used || 0, portions: def.portions };
+    consume.active = {
+      item: it,
+      def,
+      kind,
+      portion: it.state.used || 0,
+      portions: def.portions,
+    };
     consume.t = FIRST_DELAY;
     emit('consumeStart', {
       item: it,
@@ -545,7 +595,8 @@ export function createInventory(sys) {
       console.error(`[inventory] use '${def.use}' failed`, e);
       return { ok: false, reason: 'error' };
     }
-    if (res && res.ok !== false) emit('itemUsed', { item: f.item, def, kind: def.use });
+    if (res && res.ok !== false)
+      emit('itemUsed', { item: f.item, def, kind: def.use });
     return res || { ok: true };
   };
 
@@ -571,7 +622,8 @@ export function createInventory(sys) {
       // drop the oldest thing nobody asked to keep
       let oldest = null;
       for (const x of world.values())
-        if (!x.keep && x.resting && (!oldest || x.droppedAt < oldest.droppedAt)) oldest = x;
+        if (!x.keep && x.resting && (!oldest || x.droppedAt < oldest.droppedAt))
+          oldest = x;
       if (oldest && oldest !== w) {
         world.delete(oldest.uid);
         emit('worldItemRemoved', { worldItem: oldest, reason: 'cap' });
@@ -593,7 +645,8 @@ export function createInventory(sys) {
     return w;
   }
   V.drop = (uidOrId, opts = {}) => {
-    if (consume.active && (!uidOrId || consume.active.item.uid === uidOrId)) endConsume(false);
+    if (consume.active && (!uidOrId || consume.active.item.uid === uidOrId))
+      endConsume(false);
     const pieces = takeOut(uidOrId, opts.qty || 1);
     if (!pieces.length) return null;
     let last = null;
@@ -601,7 +654,8 @@ export function createInventory(sys) {
     return last;
   };
   V.throw = (uidOrId, opts = {}) => {
-    if (consume.active && (!uidOrId || consume.active.item.uid === uidOrId)) endConsume(false);
+    if (consume.active && (!uidOrId || consume.active.item.uid === uidOrId))
+      endConsume(false);
     const f = V.find(uidOrId);
     if (!f) return null;
     const def = I.def(f.item.id);
@@ -614,7 +668,8 @@ export function createInventory(sys) {
     const len = Math.hypot(d[0], d[1], d[2]) || 1;
     d = d.map((v) => v / len);
     // heavier things do not fly as fast: a can leaves the hand at up to ~17 m/s, a 5 kg bag at ~7 m/s
-    const speed = (6 + 12 * power) / Math.sqrt(Math.max(0.35, (def?.weight || 0.3) / 0.35));
+    const speed =
+      (6 + 12 * power) / Math.sqrt(Math.max(0.35, (def?.weight || 0.3) / 0.35));
     const p = playerPos();
     p[1] += 1.45;
     p[0] += d[0] * 0.4;
@@ -622,10 +677,18 @@ export function createInventory(sys) {
     const pv = host.player?.velocity;
     const w = addWorld(piece, p, {
       resting: false,
-      vel: [d[0] * speed + num(pv?.x) * 0.5, d[1] * speed + 1.2, d[2] * speed + num(pv?.z) * 0.5],
+      vel: [
+        d[0] * speed + num(pv?.x) * 0.5,
+        d[1] * speed + 1.2,
+        d[2] * speed + num(pv?.z) * 0.5,
+      ],
     });
     w.spin = 4 + 8 * power;
-    emit('itemThrown', { worldItem: w, dir: { x: d[0], y: d[1], z: d[2] }, power });
+    emit('itemThrown', {
+      worldItem: w,
+      dir: { x: d[0], y: d[1], z: d[2] },
+      power,
+    });
     sys.stats?.add('itemsThrown', 1);
     return w;
   };
@@ -634,7 +697,10 @@ export function createInventory(sys) {
     if (!f) return false;
     const qty = Math.min(opts.qty || 1, f.item.qty);
     const offer = { ...f.item, qty };
-    if (emit('itemGiven', { item: offer, to: target, def: I.def(offer.id) }) === false)
+    if (
+      emit('itemGiven', { item: offer, to: target, def: I.def(offer.id) }) ===
+      false
+    )
       return false;
     if (consume.active && consume.active.item === f.item) endConsume(false);
     const pieces = takeOut(f.item.uid, qty);
@@ -648,7 +714,9 @@ export function createInventory(sys) {
   };
   V.nearby = (radius = 2) => {
     const p = playerPos();
-    return V.world.near(p[0], p[2], radius).filter((w) => Math.abs(w.pos[1] - p[1]) < 2.5);
+    return V.world
+      .near(p[0], p[2], radius)
+      .filter((w) => Math.abs(w.pos[1] - p[1]) < 2.5);
   };
   V.pickUp = (worldUid) => {
     const w = world.get(worldUid);
@@ -671,8 +739,12 @@ export function createInventory(sys) {
     near: (x, z, r) => {
       const out = [],
         r2 = r * r;
-      for (const w of world.values()) if (dist2(w.pos[0], w.pos[2], x, z) <= r2) out.push(w);
-      return out.sort((a, b) => dist2(a.pos[0], a.pos[2], x, z) - dist2(b.pos[0], b.pos[2], x, z));
+      for (const w of world.values())
+        if (dist2(w.pos[0], w.pos[2], x, z) <= r2) out.push(w);
+      return out.sort(
+        (a, b) =>
+          dist2(a.pos[0], a.pos[2], x, z) - dist2(b.pos[0], b.pos[2], x, z),
+      );
     },
     place: (item, pos, extra = {}) => {
       const it = asItem(item, extra);
@@ -808,7 +880,9 @@ export function createInventory(sys) {
           p[1] = ny;
           p[2] = nz;
         }
-        const g = sys.physics?.ground ? sys.physics.ground(p[0], p[2], p[1] + 0.5) : 0;
+        const g = sys.physics?.ground
+          ? sys.physics.ground(p[0], p[2], p[1] + 0.5)
+          : 0;
         if (Number.isFinite(g) && p[1] <= g + 0.02) {
           p[1] = g + 0.02;
           if (Math.abs(v[1]) > 1.6 && (w.bounces || 0) < 4) {
@@ -843,7 +917,9 @@ export function createInventory(sys) {
           worldItem: w,
           position: { x: p[0], y: p[1], z: p[2] },
           noise: clamp(
-            0.25 + (def?.weight || 0.3) * 0.5 + (def?.tags?.includes('glass') ? 0.4 : 0),
+            0.25 +
+              (def?.weight || 0.3) * 0.5 +
+              (def?.tags?.includes('glass') ? 0.4 : 0),
           ),
         });
       }
@@ -893,8 +969,14 @@ export function createInventory(sys) {
     pockets: pockets.toSave(),
     bag: bag ? { info: bagInfo, c: bag.toSave() } : null,
     hand: clone(hand),
-    containers: [...containers.values()].filter((c) => c.items.length).map((c) => c.toSave()),
-    world: [...world.values()].map((w) => ({ ...clone(w), resting: true, vel: null })),
+    containers: [...containers.values()]
+      .filter((c) => c.items.length)
+      .map((c) => c.toSave()),
+    world: [...world.values()].map((w) => ({
+      ...clone(w),
+      resting: true,
+      vel: null,
+    })),
   });
   V.fromSave = (d) => {
     V.reset();

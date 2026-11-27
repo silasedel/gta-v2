@@ -1,14 +1,18 @@
 (() => {
   if (!window.__noCrime) {
     const e0 = game.emit;
-    game.emit = (n, d) => (n === 'crime' || n === 'witness' ? 0 : e0.call(game, n, d));
+    game.emit = (n, d) =>
+      n === 'crime' || n === 'witness' ? 0 : e0.call(game, n, d);
     window.__noCrime = 1;
   }
   const p = game.player.position;
   const L = game.regSigns
     .list(p.x, p.z, 150)
     .filter((s) => s.kind === 'stop')
-    .sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z));
+    .sort(
+      (a, b) =>
+        Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z),
+    );
   const s = L[0];
   if (!s) return 'no stop sign';
   const e = game.city.roadGraph.nearestEdge(s.x, s.z, {}, 40);
@@ -31,7 +35,10 @@
   );
   window.__car = v;
   window.__rec = { px: s.x, pz: s.z };
-  const C = { x: e.point.x - ox * 7 + d.x * 7, z: e.point.z - oz * 7 + d.z * 7 };
+  const C = {
+    x: e.point.x - ox * 7 + d.x * 7,
+    z: e.point.z - oz * 7 + d.z * 7,
+  };
   window.__cam(C.x, gy(C) + 2.5, C.z, s.x, s.y + 1.4, s.z);
   return JSON.stringify({
     s: [+s.x.toFixed(1), +s.z.toFixed(1)],

@@ -57,7 +57,9 @@
   out.veg = !!game.vegetation?.place;
   out.vegKeys = game.vegetation ? Object.keys(game.vegetation) : null;
   out.vehicles = game.vehicles
-    ? Object.keys(game.vehicles).filter((k) => typeof game.vehicles[k] === 'function')
+    ? Object.keys(game.vehicles).filter(
+        (k) => typeof game.vehicles[k] === 'function',
+      )
     : null;
   out.dressing = game.dressing?.stats?.();
   return JSON.stringify(out);

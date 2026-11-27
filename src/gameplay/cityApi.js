@@ -47,7 +47,8 @@ class Heap {
 export function createCityAdapter(game) {
   const city = game.city || {};
   const g = city.grid && city.grid.xs && city.grid.zs ? city.grid : null;
-  const isNew = typeof city.zoneAt === 'function' || !!city.roadGraph || !!city.bounds;
+  const isNew =
+    typeof city.zoneAt === 'function' || !!city.roadGraph || !!city.bounds;
 
   const bounds =
     city.bounds ||
@@ -108,7 +109,8 @@ export function createCityAdapter(game) {
     })();
     if (s === 'water') return 'water';
     if (s === 'sand') return 'beach';
-    if (s === 'grass' || s === 'grass_short' || s === 'grass_long') return 'park';
+    if (s === 'grass' || s === 'grass_short' || s === 'grass_long')
+      return 'park';
     return 'commercial';
   }
   function districtAt(x, z) {
@@ -139,7 +141,9 @@ export function createCityAdapter(game) {
       for (let i = 0; i < tries; i++) {
         let p = null;
         try {
-          p = isNew ? city.randomSidewalkPoint(near, rMax, zone || undefined) : null;
+          p = isNew
+            ? city.randomSidewalkPoint(near, rMax, zone || undefined)
+            : null;
         } catch (e) {
           p = null;
         }
@@ -162,7 +166,12 @@ export function createCityAdapter(game) {
           !!opts.avoidView,
           20,
         );
-        if (r && (!zone || opts.zoneLoose || zoneAt(r.position.x, r.position.z) === zone)) {
+        if (
+          r &&
+          (!zone ||
+            opts.zoneLoose ||
+            zoneAt(r.position.x, r.position.z) === zone)
+        ) {
           r.position.heading = r.heading;
           return Object.assign(r.position, { heading: r.heading });
         }
@@ -172,7 +181,10 @@ export function createCityAdapter(game) {
       // legacy: rejection-sample the global function
       for (let i = 0; i < 300; i++) {
         const p = city.randomSidewalkPoint();
-        if (okPoint(p, near, rMin, rMax) && (!zone || opts.zoneLoose || zoneAt(p.x, p.z) === zone))
+        if (
+          okPoint(p, near, rMin, rMax) &&
+          (!zone || opts.zoneLoose || zoneAt(p.x, p.z) === zone)
+        )
           return p.clone();
       }
     }
@@ -287,7 +299,10 @@ export function createCityAdapter(game) {
       if (!e.pts || e.pts.length < 2) continue;
       let len = 0;
       for (let i = 1; i < e.pts.length; i++)
-        len += Math.hypot(e.pts[i][0] - e.pts[i - 1][0], e.pts[i][1] - e.pts[i - 1][1]);
+        len += Math.hypot(
+          e.pts[i][0] - e.pts[i - 1][0],
+          e.pts[i][1] - e.pts[i - 1][1],
+        );
       e._len = len;
       if (!adj.has(e.a)) adj.set(e.a, []);
       if (!adj.has(e.b)) adj.set(e.b, []);
@@ -326,7 +341,14 @@ export function createCityAdapter(game) {
       for (let i = 1; i < p.length; i++) {
         const c = segClosest(x, z, p[i - 1][0], p[i - 1][1], p[i][0], p[i][1]);
         if (!best || c.d < best.dist)
-          best = { edge: e, seg: i, t: c.t, dist: c.d, point: { x: c.x, z: c.z }, dir: c.dir };
+          best = {
+            edge: e,
+            seg: i,
+            t: c.t,
+            dist: c.d,
+            point: { x: c.x, z: c.z },
+            dir: c.dir,
+          };
       }
     }
     return best;
@@ -396,7 +418,9 @@ export function createCityAdapter(game) {
       if (sn) {
         const ep = ea.edge.pts,
           fromA = cur === ea.edge.a;
-        const seq = fromA ? ep.slice(0, ea.seg ?? 1).reverse() : ep.slice(ea.seg ?? 1);
+        const seq = fromA
+          ? ep.slice(0, ea.seg ?? 1).reverse()
+          : ep.slice(ea.seg ?? 1);
         for (const q of seq) pts.push({ x: q[0], z: q[1] });
         if (!seq.length) pts.push({ x: sn.x, z: sn.z });
       }
@@ -404,7 +428,8 @@ export function createCityAdapter(game) {
     for (const c of chain) {
       const p = c.link.e.pts;
       const seq = c.link.fwd ? p : p.slice().reverse();
-      for (let i = 1; i < seq.length; i++) pts.push({ x: seq[i][0], z: seq[i][1] });
+      for (let i = 1; i < seq.length; i++)
+        pts.push({ x: seq[i][0], z: seq[i][1] });
     }
     pts.push({ x: eb.point.x, z: eb.point.z });
     return pts;
@@ -457,7 +482,8 @@ export function createCityAdapter(game) {
           best = l;
         }
       }
-      if (!best || bs < 0.2) return { x: at.x, z: at.z, dir, width: e.width || 10, edge: e };
+      if (!best || bs < 0.2)
+        return { x: at.x, z: at.z, dir, width: e.width || 10, edge: e };
       e = best.e;
       toward = best.to;
     }
@@ -490,9 +516,12 @@ export function createCityAdapter(game) {
     );
     if (fronts.length) {
       fronts.sort(
-        (a, b) => Math.hypot(a.x - near.x, a.z - near.z) - Math.hypot(b.x - near.x, b.z - near.z),
+        (a, b) =>
+          Math.hypot(a.x - near.x, a.z - near.z) -
+          Math.hypot(b.x - near.x, b.z - near.z),
       );
-      const s = fronts[Math.min(fronts.length - 1, kind === 'hospital' ? 1 : 2)];
+      const s =
+        fronts[Math.min(fronts.length - 1, kind === 'hospital' ? 1 : 2)];
       const f = s.facing ?? 0;
       return new THREE.Vector3(
         s.x + Math.sin(f) * ((s.d || 10) / 2 + 2),

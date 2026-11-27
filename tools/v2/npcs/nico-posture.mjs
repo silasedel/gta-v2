@@ -80,7 +80,10 @@ await withBrowser({ width: 1280, height: 800, maxSeconds: 1500 }, async (b) => {
         `JSON.stringify((() => { const c = game.playerCharacter; const s = c?._seat; if (!s) return null; const sh = window.__cv.car.shell; const g = (n) => sh.worldToLocal(c.getBone(n).getWorldPosition(new (game.player.position.constructor)())); const hd = g('Head'), nk = g('Neck'); const crown = hd.clone().add(hd.clone().sub(nk).normalize().multiplyScalar(0.17)); return { probe: s.probe, hipY: s.hip ? +s.hip.y.toFixed(3) : null, anchorHipY: +s.anchor.hip.y.toFixed(3), roofUsed: s.roofY ?? s.anchor.roofY, crownToRoofUsed: +((s.roofY ?? s.anchor.roofY) - crown.y).toFixed(3), sink: s.sink, chin: s.chin, crownToRoof: +(s.anchor.roofY - crown.y).toFixed(3), slide: s.slide, recl: s.extraRecline, lean: s.reachLean, open: s.open, lh: g('LeftHand').toArray().map((x) => +x.toFixed(2)), wheel: s.anchor.wheel?.c.toArray().map((x) => +x.toFixed(2)) }; })())`,
       );
       console.log('nico in', r, fit);
-      for (const [vn, off] of Object.entries({ win: [2.4, 0.3, 0.25], chase: [0, 2.0, -6.2] })) {
+      for (const [vn, off] of Object.entries({
+        win: [2.4, 0.3, 0.25],
+        chase: [0, 2.0, -6.2],
+      })) {
         await b.eval(`(() => { const T = game.player.position.constructor; const v = window.__cv; const a = v.seatAnchor(0); const off = [${off.join(',')}];
           game.cameraOverride = (dt, cam) => { const sh = v.car.shell; sh.updateWorldMatrix(true, false);
             const look = '${vn}' === 'chase' ? new T(0, a.hip.y + 0.3, a.hip.z + 1.5) : new T(0.25, a.hip.y + 0.22, a.hip.z + 0.2);
@@ -93,6 +96,8 @@ await withBrowser({ width: 1280, height: 800, maxSeconds: 1500 }, async (b) => {
     }
   }
   await b.eval('(game.cameraOverride = null, 1)');
-  const errs = [...new Set(b.errors)].filter((e) => !/favicon|PortSolanaOcean/.test(e));
+  const errs = [...new Set(b.errors)].filter(
+    (e) => !/favicon|PortSolanaOcean/.test(e),
+  );
   console.log('errors', JSON.stringify(errs.slice(0, 10)));
 });

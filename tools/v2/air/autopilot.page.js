@@ -90,7 +90,8 @@ window.__airAP = function (A, rw, opts = {}) {
         c.flaps = 0.5;
         holdHdg(hdgRW + Math.PI, 0.6);
         holdAlt(200); // fly back past the start of the runway, offset 900 m
-        if (Math.abs(wrap(hdgRW + Math.PI - hdg)) < 0.15 && along < -1400) go('base');
+        if (Math.abs(wrap(hdgRW + Math.PI - hdg)) < 0.15 && along < -1400)
+          go('base');
         break;
       }
       case 'base': {
@@ -98,8 +99,12 @@ window.__airAP = function (A, rw, opts = {}) {
         c.flaps = 1;
         holdAlt(170);
         const carrot = along + 900;
-        holdHdg(Math.atan2(ax + ux * carrot - S.pos.x, az + uz * carrot - S.pos.z), 0.55);
-        if (Math.abs(cross) < 80 && Math.abs(wrap(hdgRW - hdg)) < 0.3) go('final');
+        holdHdg(
+          Math.atan2(ax + ux * carrot - S.pos.x, az + uz * carrot - S.pos.z),
+          0.55,
+        );
+        if (Math.abs(cross) < 80 && Math.abs(wrap(hdgRW - hdg)) < 0.3)
+          go('final');
         break;
       }
       case 'final': {
@@ -116,7 +121,13 @@ window.__airAP = function (A, rw, opts = {}) {
         c.flaps = 1;
         if (T.retract) c.gearDown = true;
         c.throttle = clamp(0.35 + (vApp - sp) * 0.08, 0, 1);
-        holdVs(clamp((gsAlt - alt) * 0.3 - sp * Math.tan((4.5 * Math.PI) / 180), -7, 2));
+        holdVs(
+          clamp(
+            (gsAlt - alt) * 0.3 - sp * Math.tan((4.5 * Math.PI) / 180),
+            -7,
+            2,
+          ),
+        );
         if (alt < 6 && dist < 400) go('flare');
         break;
       }

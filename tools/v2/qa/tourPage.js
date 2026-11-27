@@ -75,7 +75,8 @@
       .slice(0, 90);
   function excluded() {
     const s = new Set();
-    for (const v of g.vehicles.all ? g.vehicles.all() : g.vehicles.list) if (v.mesh) s.add(v.mesh);
+    for (const v of g.vehicles.all ? g.vehicles.all() : g.vehicles.list)
+      if (v.mesh) s.add(v.mesh);
     if (g.playerCharacter?.root) s.add(g.playerCharacter.root);
     return s;
   }
@@ -109,7 +110,12 @@
         box.getSize(sz);
         box.getCenter(v);
         if (Math.hypot(v.x - cx, v.z - cz) > rad) return;
-        if (Math.max(sz.x, sz.z) > (kind === 'other' ? 6 : 12) || sz.y < 0.45 || sz.y > 40) return;
+        if (
+          Math.max(sz.x, sz.z) > (kind === 'other' ? 6 : 12) ||
+          sz.y < 0.45 ||
+          sz.y > 40
+        )
+          return;
         const org = new T.Vector3().setFromMatrixPosition(Mw);
         const ox = o.isInstancedMesh ? org.x : v.x,
           oz = o.isInstancedMesh ? org.z : v.z;
@@ -130,7 +136,12 @@
           step = o.count > 6000 ? Math.ceil(o.count / 6000) : 1;
         for (let i = 0; i < o.count; i += step) {
           o.getMatrixAt(i, M);
-          if (M.elements[0] === 0 && M.elements[5] === 0 && M.elements[10] === 0) continue;
+          if (
+            M.elements[0] === 0 &&
+            M.elements[5] === 0 &&
+            M.elements[10] === 0
+          )
+            continue;
           Mw.multiplyMatrices(o.matrixWorld, M);
           add(i, Mw);
         }
@@ -153,13 +164,18 @@
         )
       )
         return;
-      if ((m.transparent && m.opacity < 0.5) || m.visible === false || m.colorWrite === false)
+      if (
+        (m.transparent && m.opacity < 0.5) ||
+        m.visible === false ||
+        m.colorWrite === false
+      )
         return;
       if (under(o, ex)) return;
       if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
       if (!o.isInstancedMesh) {
         s.copy(o.geometry.boundingSphere).applyMatrix4(o.matrixWorld);
-        if (Math.hypot(s.center.x - cx, s.center.z - cz) - s.radius > rad) return;
+        if (Math.hypot(s.center.x - cx, s.center.z - cz) - s.radius > rad)
+          return;
       }
       out.push(o);
     });
@@ -173,7 +189,11 @@
     const hits = [];
     for (const m of cands) {
       try {
-        (m.isInstancedMesh ? T.InstancedMesh : T.Mesh).prototype.raycast.call(m, rc, hits);
+        (m.isInstancedMesh ? T.InstancedMesh : T.Mesh).prototype.raycast.call(
+          m,
+          rc,
+          hits,
+        );
       } catch (e) {
         /* */
       }
@@ -191,20 +211,27 @@
     rc.far = far;
     const hits = [];
     try {
-      (ob.o.isInstancedMesh ? T.InstancedMesh : T.Mesh).prototype.raycast.call(ob.o, rc, hits);
+      (ob.o.isInstancedMesh ? T.InstancedMesh : T.Mesh).prototype.raycast.call(
+        ob.o,
+        rc,
+        hits,
+      );
     } catch (e) {
       /* */
     }
     let best = Infinity;
     for (const h of hits)
-      if ((ob.i < 0 || h.instanceId === ob.i) && h.distance < best) best = h.distance;
+      if ((ob.i < 0 || h.instanceId === ob.i) && h.distance < best)
+        best = h.distance;
     return best;
   }
   function castTree(root, org, dir, far) {
     rc.set(org, dir);
     rc.near = 0;
     rc.far = far;
-    const h = rc.intersectObject(root, true).filter((x) => x.object.visible !== false);
+    const h = rc
+      .intersectObject(root, true)
+      .filter((x) => x.object.visible !== false);
     return h.length ? h[0] : null;
   }
 
@@ -212,8 +239,11 @@
   const CAP = new R.Capsule(P.capsule?.half ?? 0.62, P.capsule?.r ?? 0.28),
     CR = P.capsule?.r ?? 0.28;
   function hitbox(ob, carV) {
-    const gy = physY(ob.x, ob.z, (ob.box?.min.y ?? 0) + 4, true) ?? ob.box?.min.y ?? 0;
-    const sz = ob.box ? ob.box.getSize(new T.Vector3()) : new T.Vector3(4, 1.5, 4);
+    const gy =
+      physY(ob.x, ob.z, (ob.box?.min.y ?? 0) + 4, true) ?? ob.box?.min.y ?? 0;
+    const sz = ob.box
+      ? ob.box.getSize(new T.Vector3())
+      : new T.Vector3(4, 1.5, 4);
     const rStart = Math.max(sz.x, sz.z) / 2 + 1.6,
       seed = (ob.x * 7.13 + ob.z * 3.7) % 6.283;
     const res = { pen: -9, dir: null, dm: null, dc: null, tested: 0 };
@@ -275,7 +305,11 @@
   // ------------------------------------------------------------------ real walk (player input)
   const key = (code, down) =>
     window.dispatchEvent(
-      new KeyboardEvent(down ? 'keydown' : 'keyup', { code, key: code, bubbles: true }),
+      new KeyboardEvent(down ? 'keydown' : 'keyup', {
+        code,
+        key: code,
+        bubbles: true,
+      }),
     );
   async function realWalk(start, dir, dm, car) {
     const h = Math.atan2(dir[0], dir[1]);
@@ -297,7 +331,9 @@
       g.cameraYaw = h + Math.PI;
       await new Promise((r) => requestAnimationFrame(r));
       const a = (P.position.x - s0.x) * dir[0] + (P.position.z - s0.z) * dir[1],
-        lat = Math.abs(-(P.position.x - s0.x) * dir[1] + (P.position.z - s0.z) * dir[0]);
+        lat = Math.abs(
+          -(P.position.x - s0.x) * dir[1] + (P.position.z - s0.z) * dir[0],
+        );
       if (lat < 0.25 && a > maxAlong) maxAlong = a;
       if (lat > maxLat) maxLat = lat;
     }
@@ -314,11 +350,18 @@
       const t2 = car.body.translation(),
         q2 = car.body.rotation();
       out.carMovedMm =
-        Math.round(Math.hypot(t2.x - t1.x, t2.y - t1.y, t2.z - t1.z) * 1000 * 10) / 10;
+        Math.round(
+          Math.hypot(t2.x - t1.x, t2.y - t1.y, t2.z - t1.z) * 1000 * 10,
+        ) / 10;
       out.driftMm = Math.round(drift * 10000) / 10;
       out.carTurnDeg = r2(
         2 *
-          Math.acos(Math.min(1, Math.abs(q0.x * q2.x + q0.y * q2.y + q0.z * q2.z + q0.w * q2.w))) *
+          Math.acos(
+            Math.min(
+              1,
+              Math.abs(q0.x * q2.x + q0.y * q2.y + q0.z * q2.z + q0.w * q2.w),
+            ),
+          ) *
           57.3,
       );
     }
@@ -368,7 +411,13 @@
       x: a[0] - (dz / L) * off,
       z: a[1] + (dx / L) * off,
       h: Math.atan2(dx, dz),
-      road: { x: a[0], z: a[1], h: Math.atan2(dx, dz), w: e.width || 7, kind: e.kind },
+      road: {
+        x: a[0],
+        z: a[1],
+        h: Math.atan2(dx, dz),
+        w: e.width || 7,
+        kind: e.kind,
+      },
     };
   }
 
@@ -393,7 +442,8 @@
     }
     for (const ob of obs) {
       const l = ob.label.split('|')[0] || ob.label;
-      res.labelHist[ob.kind + ':' + l] = (res.labelHist[ob.kind + ':' + l] || 0) + 1;
+      res.labelHist[ob.kind + ':' + l] =
+        (res.labelHist[ob.kind + ':' + l] || 0) + 1;
     }
     // hitbox: nearest perKind per kind (one instance per (mesh, cell) so 30 trees are 30 different trees)
     const cands = rayCands(cx, cz, rad + 10);
@@ -463,7 +513,8 @@
       if (fseen.has(kk)) continue;
       fseen.add(kk);
       res.floatChecked++;
-      const self = (h) => h.object === ob.o && (ob.i < 0 || h.instanceId === ob.i);
+      const self = (h) =>
+        h.object === ob.o && (ob.i < 0 || h.instanceId === ob.i);
       if (d > 0) {
         // anything rendered under the base? (a mailbox box on its post, a sign on a pole, a pot on a wall)
         const hb = castMeshes(
@@ -484,7 +535,8 @@
           d + 0.02,
           self,
         );
-        if ((hb && hb.distance < d - 0.06) || (hb2 && hb2.distance < d - 0.06)) continue;
+        if ((hb && hb.distance < d - 0.06) || (hb2 && hb2.distance < d - 0.06))
+          continue;
         res.float.push({
           kind: ob.kind,
           label: ob.label,
@@ -525,7 +577,9 @@
     g.scene.traverseVisible((o) => {
       if (!o.isInstancedMesh || !o.count) return;
       if (
-        !/veg|palm|tree|plant|flora|bush|shrub|fern|flower|hedge/i.test(labelOf(o)) ||
+        !/veg|palm|tree|plant|flora|bush|shrub|fern|flower|hedge/i.test(
+          labelOf(o),
+        ) ||
         /grass|blade|lawn|weed/i.test(labelOf(o))
       )
         return;
@@ -560,13 +614,28 @@
         }
       }
       if (hits)
-        res.plantsInCars.push({ car: v.typeKey, x: r2(t.x), z: r2(t.z), plants: hits, label: lbl });
-      res.cars.push({ v, key: v.typeKey, x: t.x, z: t.z, d: Math.hypot(t.x - cx, t.z - cz) });
+        res.plantsInCars.push({
+          car: v.typeKey,
+          x: r2(t.x),
+          z: r2(t.z),
+          plants: hits,
+          label: lbl,
+        });
+      res.cars.push({
+        v,
+        key: v.typeKey,
+        x: t.x,
+        z: t.z,
+        d: Math.hypot(t.x - cx, t.z - cz),
+      });
     }
     res.cars.sort((a, b) => a.d - b.d);
     res.carHitbox = [];
     for (const c of res.cars.slice(0, 30)) {
-      const hb = hitbox({ x: c.x, z: c.z, box: new T.Box3().setFromObject(c.v.mesh), i: -1 }, c.v);
+      const hb = hitbox(
+        { x: c.x, z: c.z, box: new T.Box3().setFromObject(c.v.mesh), i: -1 },
+        c.v,
+      );
       if (hb.tested && hb.pen > 0.12)
         res.carHitbox.push({ car: c.key, x: r2(c.x), z: r2(c.z), ...hb });
     }
@@ -597,7 +666,14 @@
   // ground: physics vs rendered surface at random points (and road-side points)
   function groundScan(cx, cz, n = 220, rad = 70) {
     const cands = rayCands(cx, cz, rad + 5);
-    const out = { n: 0, mismatch: [], missing: [], water: 0, waterMissing: [], hist: {} };
+    const out = {
+      n: 0,
+      mismatch: [],
+      missing: [],
+      water: 0,
+      waterMissing: [],
+      hist: {},
+    };
     const sea = g.city.seaLevel ?? 0;
     const G = g.city.roadGraph;
     let seed = 1 + (Math.abs(Math.round(cx * 13 + cz * 7)) % 1000);
@@ -611,7 +687,12 @@
     for (let i = 0; i < 60; i++) {
       const a = rnd() * 6.283,
         r = Math.sqrt(rnd()) * rad;
-      const e = G?.nearestEdge?.(cx + Math.cos(a) * r, cz + Math.sin(a) * r, {}, 60);
+      const e = G?.nearestEdge?.(
+        cx + Math.cos(a) * r,
+        cz + Math.sin(a) * r,
+        {},
+        60,
+      );
       if (!e) continue;
       const p = e.edge.pts[Math.floor(rnd() * (e.edge.pts.length - 1))],
         q = e.edge.pts[e.edge.pts.indexOf(p) + 1] || p;
@@ -620,15 +701,27 @@
         L = Math.hypot(dx, dz) || 1,
         off = (e.edge.width || 7) / 2 + 0.4 + rnd() * 2.5,
         s = rnd() < 0.5 ? 1 : -1;
-      pts.push([p[0] - (dz / L) * off * s, p[1] + (dx / L) * off * s, 'curbside']);
+      pts.push([
+        p[0] - (dz / L) * off * s,
+        p[1] + (dx / L) * off * s,
+        'curbside',
+      ]);
     }
     for (const [x, z, src] of pts) {
-      const hr = castMeshes(cands, new T.Vector3(x, 80, z), new T.Vector3(0, -1, 0), 160);
+      const hr = castMeshes(
+        cands,
+        new T.Vector3(x, 80, z),
+        new T.Vector3(0, -1, 0),
+        160,
+      );
       if (!hr) continue;
       const ry = 80 - hr.distance;
       const py = physY(x, z, 80);
       out.n++;
-      const lbl = (hr.object.name || hr.object.parent?.name || '?').slice(0, 40);
+      const lbl = (hr.object.name || hr.object.parent?.name || '?').slice(
+        0,
+        40,
+      );
       out.hist[lbl] = (out.hist[lbl] || 0) + 1;
       const wat = g.city.isWater ? g.city.isWater(x, z) : false;
       const depth = sea - ry;
@@ -644,7 +737,9 @@
           water: wat,
           depth: r2(depth),
         };
-        (wat && depth > 0 && depth < 1.5 ? out.waterMissing : out.missing).push(rec);
+        (wat && depth > 0 && depth < 1.5 ? out.waterMissing : out.missing).push(
+          rec,
+        );
         continue;
       }
       const d = py - ry;
@@ -685,7 +780,12 @@
   function headBone() {
     let hb = null;
     g.playerCharacter?.root?.traverse((o) => {
-      if (!hb && o.isBone && /head$|^head|Head$/i.test(o.name) && !/top|end|nub/i.test(o.name))
+      if (
+        !hb &&
+        o.isBone &&
+        /head$|^head|Head$/i.test(o.name) &&
+        !/top|end|nub/i.test(o.name)
+      )
         hb = o;
     });
     return hb;
@@ -695,13 +795,20 @@
     if (!hb) return { err: 'no head bone' };
     const hp = hb.getWorldPosition(new T.Vector3());
     const skull = hp.y + 0.2;
-    const h = castTree(v.mesh, new T.Vector3(hp.x, hp.y + 2.5, hp.z), new T.Vector3(0, -1, 0), 3.2);
+    const h = castTree(
+      v.mesh,
+      new T.Vector3(hp.x, hp.y + 2.5, hp.z),
+      new T.Vector3(0, -1, 0),
+      3.2,
+    );
     const roofY = h ? hp.y + 2.5 - h.distance : null;
     return {
       head: r2(hp.y),
       skullTop: r2(skull),
       roofOuter: roofY === null ? null : r2(roofY),
-      roofMesh: h ? (h.object.name || h.object.parent?.name || '').slice(0, 40) : null,
+      roofMesh: h
+        ? (h.object.name || h.object.parent?.name || '').slice(0, 40)
+        : null,
       clip: roofY !== null && roofY > hp.y - 0.35 && roofY < skull + 0.0,
     };
   }
@@ -709,7 +816,9 @@
     const t = v.body.translation(),
       q = v.body.rotation(),
       lv = v.body.linvel();
-    const up = new T.Vector3(0, 1, 0).applyQuaternion(new T.Quaternion(q.x, q.y, q.z, q.w)).y;
+    const up = new T.Vector3(0, 1, 0).applyQuaternion(
+      new T.Quaternion(q.x, q.y, q.z, q.w),
+    ).y;
     const gy = physY(t.x, t.z, t.y + 1.5, true);
     let wheelSink = 0,
       wheelAir = 0,
@@ -722,7 +831,10 @@
       const hy = (() => {
         try {
           const h = W.castRay(
-            new R.Ray({ x: v3.x, y: v3.y + 0.4, z: v3.z }, { x: 0, y: -1, z: 0 }),
+            new R.Ray(
+              { x: v3.x, y: v3.y + 0.4, z: v3.z },
+              { x: 0, y: -1, z: 0 },
+            ),
             3,
             true,
             STATIC,
@@ -773,7 +885,10 @@
         rec.push({
           t: r2(t),
           ...Object.fromEntries(
-            Object.entries(s).map(([k, x]) => [k, typeof x === 'number' ? r2(x) : x]),
+            Object.entries(s).map(([k, x]) => [
+              k,
+              typeof x === 'number' ? r2(x) : x,
+            ]),
           ),
         });
       }
@@ -801,7 +916,8 @@
       if (s.wheelSink < -0.12) f.push(['wheel in ground', s]);
       if (s.nW && s.wheelAir >= 4 && s.kmh > 5) {
         airT += last ? s.t - last.t : 0;
-        if (airT > 1.2 && !opts.allowAir) f.push(['all wheels airborne > 1.2 s', s]);
+        if (airT > 1.2 && !opts.allowAir)
+          f.push(['all wheels airborne > 1.2 s', s]);
       } else airT = 0;
       if (opts.stuck && s.t > 2.5 && s.kmh < 2 && opts.stuck(s.t)) {
         stuckT += last ? s.t - last.t : 0;

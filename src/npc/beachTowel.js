@@ -25,7 +25,8 @@ function canvas(w, h) {
 // r7-towels: the terry pile comes from the user's downloaded towel scan (Models/_Inbox/towel-laying-flat-on-the-ground:
 // "towel Material" base color + normal, 1024 px in public/assets/npc/towel/). The albedo is near-white loops: it is
 // multiplied into each towel's own design (stripes / border bands / a print) so every towel is real terry cloth.
-const BASE = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
+const BASE =
+  (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
 let TERRY = null,
   TERRY_WAIT = null;
 function terryImage() {
@@ -40,8 +41,8 @@ function terryImage() {
   return null;
 }
 const PAL = [
-  0xe07f68, 0x2f8a86, 0xf0ede6, 0xe8d78a, 0x9cc1de, 0xb8a8d2, 0xe6b3b5, 0x3b6fb6, 0xf2a541,
-  0x5fb49c, 0xd94f5c, 0x24416b,
+  0xe07f68, 0x2f8a86, 0xf0ede6, 0xe8d78a, 0x9cc1de, 0xb8a8d2, 0xe6b3b5,
+  0x3b6fb6, 0xf2a541, 0x5fb49c, 0xd94f5c, 0x24416b,
 ];
 const hex = (c) => '#' + new THREE.Color(c).getHexString();
 // a towel design, 256 x 512 (u across the width, v along the length); v 0..FR and 1-FR..1 are the fringe
@@ -117,7 +118,8 @@ function drawDesign(g, W, H, color, kind, seed) {
   if (TERRY) {
     g.globalCompositeOperation = 'multiply';
     for (let ty = 0; ty < 4; ty++)
-      for (let tx = 0; tx < 2; tx++) g.drawImage(TERRY, (tx * W) / 2, (ty * H) / 4, W / 2, H / 4);
+      for (let tx = 0; tx < 2; tx++)
+        g.drawImage(TERRY, (tx * W) / 2, (ty * H) / 4, W / 2, H / 4);
     g.globalCompositeOperation = 'source-over';
   } else {
     const img = g.getImageData(0, 0, W, H),
@@ -159,7 +161,9 @@ function terryMap(color, kind, seed) {
 }
 function terryNormal() {
   if (NORMAL) return NORMAL;
-  NORMAL = new THREE.TextureLoader().load(BASE + 'assets/npc/towel/terry_normal.jpg');
+  NORMAL = new THREE.TextureLoader().load(
+    BASE + 'assets/npc/towel/terry_normal.jpg',
+  );
   NORMAL.wrapS = NORMAL.wrapT = THREE.RepeatWrapping;
   NORMAL.repeat.set(2, 4);
   NORMAL.anisotropy = 4;
@@ -203,8 +207,14 @@ export function makeTowel(x, z, heading, color, groundAt, seed = 1) {
   g.rotateX(-Math.PI / 2);
   // thickness: a band of side faces around the rim (the cloth edge, ~5 mm, reaching into the sand: never a gap under it)
   const n = g.attributes.position.count;
-  g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
-  const m = new THREE.Mesh(g, towelMat(color, KINDS[seed % KINDS.length], seed));
+  g.setAttribute(
+    'color',
+    new THREE.BufferAttribute(new Float32Array(n * 3), 3),
+  );
+  const m = new THREE.Mesh(
+    g,
+    towelMat(color, KINDS[seed % KINDS.length], seed),
+  );
   m.receiveShadow = true;
   m.castShadow = false;
   m.name = 'beach-towel';
@@ -247,7 +257,13 @@ export function drapeTowel(m, x, z, heading) {
   const waves = [];
   for (let k = 0; k < 4; k++) {
     const a = r() * Math.PI;
-    waves.push([Math.cos(a), Math.sin(a), 7 + r() * 12, r() * 6.28, 0.0015 + r() * 0.003]);
+    waves.push([
+      Math.cos(a),
+      Math.sin(a),
+      7 + r() * 12,
+      r() * 6.28,
+      0.0015 + r() * 0.003,
+    ]);
   }
   // one or two soft long ridges (where it was pulled / sat on) and a slight puff along one side
   const folds = [];
@@ -267,7 +283,8 @@ export function drapeTowel(m, x, z, heading) {
     let y = groundAt(wx, wz) - y0 + THICK;
     for (const [dx, dz, f, p, a] of waves)
       y += (Math.sin((lx * dx + lz * dz) * f + p) * 0.5 + 0.5) * a;
-    for (const F of folds) y += Math.exp(-Math.pow((lz - F.z - lx * F.tilt) / F.w, 2)) * F.h;
+    for (const F of folds)
+      y += Math.exp(-Math.pow((lz - F.z - lx * F.tilt) / F.w, 2)) * F.h;
     // the rim sits on the sand (only the cloth thickness), the fringe lies flat on it
     const ex = 1 - Math.min(1, (TW / 2 - Math.abs(lx)) / 0.06),
       ez = 1 - Math.min(1, (TL / 2 - Math.abs(lz)) / 0.08);
@@ -323,7 +340,8 @@ export function drapeTowel(m, x, z, heading) {
   }
   m.userData.skirt = towelSkirt(TW, TL, x, z, y0, s, c, groundAt);
   m.add(m.userData.skirt);
-  if (m.userData.things) placeThings(m.userData.things, x, z, heading, groundAt);
+  if (m.userData.things)
+    placeThings(m.userData.things, x, z, heading, groundAt);
   m.userData.at = [x, z, heading];
 }
 // a soft contact shadow on the sand around (and just under) the towel rim: sand darkens where the cloth meets it
@@ -344,10 +362,16 @@ function towelSkirt(W, L, x, z, y0, s, c, groundAt) {
     // signed distance to the towel rectangle (negative inside)
     const qx = Math.abs(lx) - W / 2,
       qz = Math.abs(lz) - L / 2;
-    const sd = Math.hypot(Math.max(qx, 0), Math.max(qz, 0)) + Math.min(Math.max(qx, qz), 0);
+    const sd =
+      Math.hypot(Math.max(qx, 0), Math.max(qz, 0)) +
+      Math.min(Math.max(qx, qz), 0);
     col[i * 4] = col[i * 4 + 1] = col[i * 4 + 2] = 1;
     col[i * 4 + 3] =
-      sd < -0.06 ? 0 : 0.42 * Math.exp(-Math.max(sd, 0) / 0.045) * Math.min(1, (sd + 0.06) / 0.04);
+      sd < -0.06
+        ? 0
+        : 0.42 *
+          Math.exp(-Math.max(sd, 0) / 0.045) *
+          Math.min(1, (sd + 0.06) / 0.04);
   }
   g.setAttribute('color', new THREE.BufferAttribute(col, 4));
   SKIRT_MAT ||= new THREE.MeshBasicMaterial({
@@ -415,7 +439,10 @@ export function bakeTowelContact(ped) {
       _ab.subVectors(B, A);
       const L2 = _ab.lengthSq() || 1e-6;
       const u = THREE.MathUtils.clamp(_a.subVectors(_p, A).dot(_ab) / L2, 0, 1);
-      const gap = Math.max(0, _b.copy(A).addScaledVector(_ab, u).distanceTo(_p) - rad);
+      const gap = Math.max(
+        0,
+        _b.copy(A).addScaledVector(_ab, u).distanceTo(_p) - rad,
+      );
       occ = Math.max(occ, Math.exp(-gap / 0.07));
     }
     const k = 1 - 0.68 * occ;
@@ -478,7 +505,9 @@ export function makeBeachThings(x, z, heading, groundAt, seed = 1) {
   }
   if (r() < 0.65) {
     // a soft canvas / straw tote lying on its side, handles flopped over
-    const col = [0xe8d9b5, 0x6aa6b5, 0xc96f5a, 0xd9c08a, 0x2f5f8a][(r() * 5) | 0];
+    const col = [0xe8d9b5, 0x6aa6b5, 0xc96f5a, 0xd9c08a, 0x2f5f8a][
+      (r() * 5) | 0
+    ];
     const bg = new THREE.BoxGeometry(0.4, 0.13, 0.3, 6, 3, 6),
       bp = bg.attributes.position;
     for (let i = 0; i < bp.count; i++) {
@@ -510,18 +539,29 @@ export function makeBeachThings(x, z, heading, groundAt, seed = 1) {
     // a paperback, face down and open or closed
     const bk = new THREE.Group(),
       cover = new THREE.MeshStandardMaterial({
-        color: [0x2a4f7a, 0xc0392b, 0xf2c14e, 0x1f8a70, 0x6c3483][(r() * 5) | 0],
+        color: [0x2a4f7a, 0xc0392b, 0xf2c14e, 0x1f8a70, 0x6c3483][
+          (r() * 5) | 0
+        ],
         roughness: 0.7,
       }),
-      paper = new THREE.MeshStandardMaterial({ color: 0xf2ecd9, roughness: 0.9 });
+      paper = new THREE.MeshStandardMaterial({
+        color: 0xf2ecd9,
+        roughness: 0.9,
+      });
     const open = r() < 0.5;
     if (open) {
       for (const k of [-1, 1]) {
-        const pg = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.012, 0.18), paper);
+        const pg = new THREE.Mesh(
+          new THREE.BoxGeometry(0.11, 0.012, 0.18),
+          paper,
+        );
         pg.position.set(k * 0.058, 0.008, 0);
         pg.rotation.z = -k * 0.08;
         bk.add(pg);
-        const cv = new THREE.Mesh(new THREE.BoxGeometry(0.113, 0.002, 0.182), cover);
+        const cv = new THREE.Mesh(
+          new THREE.BoxGeometry(0.113, 0.002, 0.182),
+          cover,
+        );
         cv.position.set(k * 0.058, 0.015, 0);
         cv.rotation.z = -k * 0.08;
         bk.add(cv);
@@ -531,7 +571,10 @@ export function makeBeachThings(x, z, heading, groundAt, seed = 1) {
       pg.position.y = 0.011;
       bk.add(pg);
       for (const y of [0.001, 0.022]) {
-        const cv = new THREE.Mesh(new THREE.BoxGeometry(0.113, 0.002, 0.182), cover);
+        const cv = new THREE.Mesh(
+          new THREE.BoxGeometry(0.113, 0.002, 0.182),
+          cover,
+        );
         cv.position.y = y;
         bk.add(cv);
       }
@@ -636,7 +679,9 @@ export function restOnTowel(ped, groundAt) {
 // r7-towels: on again. The V came from frames without an animation update (LOD / off-screen skips): the correction was
 // applied on top of the previous frame's corrected bone and accumulated. Now a leg is only corrected when its bone holds
 // a fresh clip value (not the quaternion we wrote last time).
-const LOWER_LEGS = !(typeof location !== 'undefined' && /[?&]lowerlegs=0\b/.test(location.search));
+const LOWER_LEGS = !(
+  typeof location !== 'undefined' && /[?&]lowerlegs=0\b/.test(location.search)
+);
 const _H = new THREE.Vector3(),
   _F = new THREE.Vector3(),
   _ax = new THREE.Vector3(),

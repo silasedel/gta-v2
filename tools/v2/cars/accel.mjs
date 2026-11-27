@@ -13,8 +13,13 @@ for (let i = 0; i < a.length; i++)
     o[k] = a[i + 1] && !a[i + 1].startsWith('--') ? a[++i] : true;
   }
 await withBrowser({ width: 640, height: 360, maxSeconds: 280 }, async (b) => {
-  await b.goto('http://127.0.0.1:5200/src/vehicles/drive.html?t=12&preload=all');
-  await b.waitFor('window.game && game.vehicles && game.vehicles.list.length > 0', 120);
+  await b.goto(
+    'http://127.0.0.1:5200/src/vehicles/drive.html?t=12&preload=all',
+  );
+  await b.waitFor(
+    'window.game && game.vehicles && game.vehicles.list.length > 0',
+    120,
+  );
   await b.sleep(1500);
   const res = await b.eval(`(async () => {
     const { PERF } = await import('/src/vehicles/glb/perf.js');
@@ -56,6 +61,9 @@ await withBrowser({ width: 640, height: 360, maxSeconds: 280 }, async (b) => {
         : `${r.key.padEnd(8)} 0-100 ${String(r.t100).padStart(5)} (target ${r.target})  0-160 ${String(r.t160).padStart(5)}  top ${r.top} (${r.targetTop})  brake100 ${r.brake100} m  dev ${r.dev}  F ${r.force} N  ${r.mass} kg ${r.drive}`,
     );
   fs.mkdirSync('docs/v2/reports', { recursive: true });
-  fs.writeFileSync('docs/v2/reports/cars-accel.json', JSON.stringify(rows, null, 1));
+  fs.writeFileSync(
+    'docs/v2/reports/cars-accel.json',
+    JSON.stringify(rows, null, 1),
+  );
   if (b.errors.length) console.log('CONSOLE ERRORS', b.errors.slice(0, 8));
 });

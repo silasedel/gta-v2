@@ -24,7 +24,8 @@ export function createCarWater(game) {
     const sb = city?.seabed?.heightAt?.(x, z);
     return Number.isFinite(sb) ? Math.max(g, sb) : g;
   }; // r2-ground's seabed floor
-  const surfY = (x, z) => SEA + (game.waves?.shaderOn ? game.waves.heightAt(x, z) : 0);
+  const surfY = (x, z) =>
+    SEA + (game.waves?.shaderOn ? game.waves.heightAt(x, z) : 0);
   function points(v) {
     const s = v.spec,
       L = s.L,
@@ -41,7 +42,11 @@ export function createCarWater(game) {
       [-0.42, 2],
     ])
       for (const sx of [1, -1]) {
-        P.push({ p: new THREE.Vector3(sx * W * 0.4, lo, zf * L), top: roof, zone });
+        P.push({
+          p: new THREE.Vector3(sx * W * 0.4, lo, zf * L),
+          top: roof,
+          zone,
+        });
       }
     return P;
   }
@@ -53,7 +58,9 @@ export function createCarWater(game) {
     const sy = surfY(t.x, t.z),
       floor = t.y - v.groundOff; // the car's ground-contact level (wheel bottoms at rest)
     const onCar = sy - floor; // water depth over the wheel bottoms
-    v.submerged = v.inWater ? clamp((sy - (floor + v.spec.roofY)) / 0.3, 0, 1) : 0;
+    v.submerged = v.inWater
+      ? clamp((sy - (floor + v.spec.roofY)) / 0.3, 0, 1)
+      : 0;
     v.waterDepth = wet ? Math.max(0, onCar) : 0;
     if (!wet || onCar <= 0.02) {
       if (v.inWater && !isWater(t.x, t.z)) {
@@ -80,7 +87,11 @@ export function createCarWater(game) {
         d = Math.min(onCar, intake);
       const k = m0 * (0.32 * d) * (1 + 0.15 * sp);
       body.applyImpulse(
-        { x: -lv.x * k * dt, y: m0 * 9.81 * 0.12 * (d / intake) * dt, z: -lv.z * k * dt },
+        {
+          x: -lv.x * k * dt,
+          y: m0 * 9.81 * 0.12 * (d / intake) * dt,
+          z: -lv.z * k * dt,
+        },
         true,
       );
       v.wading = d;
@@ -136,11 +147,19 @@ export function createCarWater(game) {
       if (!v.inWater) {
         const lv = body.linvel(),
           sp = Math.hypot(lv.x, lv.y, lv.z);
-        game.fx?.splash?.(new THREE.Vector3(t.x, SEA, t.z), clamp(sp / 15, 0.3, 3));
-        game.audio?.play?.('splash', {
-          position: new THREE.Vector3(t.x, SEA, t.z),
-          volume: clamp(sp / 20, 0.3, 1),
-        });
+        // the shared water module sizes the splash by the impact energy (and rings the ripple field)
+        if (game.water?.splash)
+          game.water.splash(t.x, SEA, t.z, 0.5 * m * sp * sp, v.spec.W * 0.6);
+        else {
+          game.fx?.splash?.(
+            new THREE.Vector3(t.x, SEA, t.z),
+            clamp(sp / 15, 0.3, 3),
+          );
+          game.audio?.play?.('splash', {
+            position: new THREE.Vector3(t.x, SEA, t.z),
+            volume: clamp(sp / 20, 0.3, 1),
+          });
+        }
         if (v.engineOn) {
           v.engineOn = false;
           game.emit?.('engineStop', { vehicle: v });
@@ -195,7 +214,9 @@ export function createCarWater(game) {
       const by = bedY(px, pz);
       if (py < by + 0.02) {
         const pen = Math.min(0.5, by + 0.02 - py);
-        fy += ((m * g) / C.P.length) * (pen / 0.05) - (m / C.P.length) * 4 * Math.min(0, vy);
+        fy +=
+          ((m * g) / C.P.length) * (pen / 0.05) -
+          (m / C.P.length) * 4 * Math.min(0, vy);
         fx -= (vx * m * 0.4) / C.P.length;
         fz -= (vz * m * 0.4) / C.P.length;
       }
@@ -220,13 +241,20 @@ export function createCarWater(game) {
     const airLeft = (C.air[0] + C.air[1] + C.air[2]) / 3;
     if (C.bubbleT <= 0 && airLeft > 0.04 && sub > 0.2) {
       C.bubbleT = 0.25 + (1 - airLeft) * 0.6;
-      game.fx?.ripple?.(
-        new THREE.Vector3(
-          t.x + (Math.random() - 0.5) * v.spec.W,
-          SEA,
-          t.z + (Math.random() - 0.5) * v.spec.L * 0.6,
-        ),
-      );
+      if (game.water?.bubbles) {
+        const r = Math.max(v.spec.W, v.spec.L * 0.6) * 0.5;
+        game.water.bubbles(t.x, t.z, r);
+        // a big gulp now and then while the cabin floods
+        if (Math.random() < 0.3 * (1 - airLeft))
+          game.water.bubbles(t.x, t.z, r * 0.5);
+      } else
+        game.fx?.ripple?.(
+          new THREE.Vector3(
+            t.x + (Math.random() - 0.5) * v.spec.W,
+            SEA,
+            t.z + (Math.random() - 0.5) * v.spec.L * 0.6,
+          ),
+        );
     }
     v.engineOn = false;
     return true;

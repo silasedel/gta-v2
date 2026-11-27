@@ -438,11 +438,17 @@ export const BRANDS = [
 const P = {
   // colour palettes
   std: [
-    0xeeeeea, 0x101214, 0xa9aeb4, 0x5a6470, 0x173b8f, 0xb3121b, 0x2f6d3a, 0xe7dcc4, 0x0e5e7a,
-    0x7a1f2b,
+    0xeeeeea, 0x101214, 0xa9aeb4, 0x5a6470, 0x173b8f, 0xb3121b, 0x2f6d3a,
+    0xe7dcc4, 0x0e5e7a, 0x7a1f2b,
   ],
-  fun: [0xff6a2b, 0x1fb5b0, 0xf0b62a, 0xd9447a, 0x7c2fbf, 0x9be22d, 0x2a8cff, 0xeeeeea],
-  sport: [0xff5a1f, 0xffc21a, 0xb3121b, 0x101214, 0xeeeeea, 0x1d3f8f, 0x9be22d, 0x2a8cff],
+  fun: [
+    0xff6a2b, 0x1fb5b0, 0xf0b62a, 0xd9447a, 0x7c2fbf, 0x9be22d, 0x2a8cff,
+    0xeeeeea,
+  ],
+  sport: [
+    0xff5a1f, 0xffc21a, 0xb3121b, 0x101214, 0xeeeeea, 0x1d3f8f, 0x9be22d,
+    0x2a8cff,
+  ],
   lux: [0x101214, 0x3a3f46, 0xe7dcc4, 0x2a2140, 0xeeeeea, 0x1c2a3a, 0x5b1a22],
   work: [0xf2f2f2, 0xeeeeea, 0xa9aeb4, 0x2f6d3a, 0x173b8f, 0xd8cdb0],
 };
@@ -598,10 +604,21 @@ const m = (key, brand, name, cls, arch, eng, pal, o = {}) =>
 
 // city cars + hatches
 m('compact', 'Pico', 'Uno', 'compact', 'hatch', 'i4', 'fun', { sz: 0.96 });
-m('pico_volt', 'Pico', 'Volt', 'compact', 'citycar', 'ev', 'fun', { engine: 5200, vmax: 150 });
-m('mirabel_dot', 'Mirabel', 'Dot', 'compact', 'citycar', 'i3', 'fun', { sz: 0.94, sy: 1.02 });
-m('tarpon_go', 'Tarpon', 'Go', 'compact', 'citycar', 'i3', 'std', { sz: 1.04, sx: 1.02 });
-m('marlin_hatch', 'Marlin', 'Coast 5', 'compact', 'hatch', 'i4', 'std', { sz: 1.03 });
+m('pico_volt', 'Pico', 'Volt', 'compact', 'citycar', 'ev', 'fun', {
+  engine: 5200,
+  vmax: 150,
+});
+m('mirabel_dot', 'Mirabel', 'Dot', 'compact', 'citycar', 'i3', 'fun', {
+  sz: 0.94,
+  sy: 1.02,
+});
+m('tarpon_go', 'Tarpon', 'Go', 'compact', 'citycar', 'i3', 'std', {
+  sz: 1.04,
+  sx: 1.02,
+});
+m('marlin_hatch', 'Marlin', 'Coast 5', 'compact', 'hatch', 'i4', 'std', {
+  sz: 1.03,
+});
 m('kestrel_line_h', 'Kestrel', 'Line H', 'compact', 'hatch', 'i4t', 'std', {
   sx: 1.02,
   engine: 6600,
@@ -633,7 +650,10 @@ m('kestrel_rally', 'Kestrel', 'Terra R', 'sports', 'hatch', 'i4t', 'sport', {
   rimColor: 0xeeeeee,
 });
 // sedans
-m('kestrel_line', 'Kestrel', 'Line', 'sedan', 'sedan', 'i4', 'std', { sz: 0.93, sx: 0.97 });
+m('kestrel_line', 'Kestrel', 'Line', 'sedan', 'sedan', 'i4', 'std', {
+  sz: 0.93,
+  sx: 0.97,
+});
 m('sedan', 'Marlin', 'Coastline', 'sedan', 'sedan', 'i4', 'std', {});
 m('osprey_mid', 'Osprey', 'Meridian', 'sedan', 'sedan', 'v6', 'std', {
   sz: 1.02,
@@ -694,15 +714,24 @@ m('pico_spider', 'Pico', 'Spider', 'sports', 'roadster', 'i4', 'fun', {
   vmax: 205,
   mass: 1000,
 });
-m('vireo_barchetta', 'Vireo', 'Barchetta', 'super', 'roadster', 'v10', 'sport', {
-  sx: 1.06,
-  engine: 12500,
-  vmax: 310,
-  drive: 'awd',
-  intakes: true,
-  grip: 3.0,
-  downforce: 1.2,
-});
+m(
+  'vireo_barchetta',
+  'Vireo',
+  'Barchetta',
+  'super',
+  'roadster',
+  'v10',
+  'sport',
+  {
+    sx: 1.06,
+    engine: 12500,
+    vmax: 310,
+    drive: 'awd',
+    intakes: true,
+    grip: 3.0,
+    downforce: 1.2,
+  },
+);
 // muscle
 m('muscle', 'Brava', 'Thunder 6.4', 'muscle', 'muscle', 'v8', 'sport', {});
 m('brava_stallion', 'Brava', 'Stallion', 'muscle', 'muscle', 'v8s', 'sport', {
@@ -775,23 +804,44 @@ m('ridgeback_dune', 'Ridgeback', 'Dune 2', 'suv', 'offroad', 'v8', 'fun', {
   zD: -1.4,
 });
 // pickups
-m('ridgeback_mid', 'Ridgeback', '1500 Trail', 'pickup', 'pickup', 'v6', 'work', {
-  sz: 0.94,
-  sx: 0.96,
-  mass: 1900,
-});
+m(
+  'ridgeback_mid',
+  'Ridgeback',
+  '1500 Trail',
+  'pickup',
+  'pickup',
+  'v6',
+  'work',
+  {
+    sz: 0.94,
+    sx: 0.96,
+    mass: 1900,
+  },
+);
 m('pickup', 'Ridgeback', '2500 HD', 'pickup', 'pickup', 'dsl', 'work', {});
-m('ridgeback_3500', 'Ridgeback', '3500 Dually', 'pickup', 'pickup', 'dsl', 'work', {
-  sz: 1.08,
-  sx: 1.06,
-  sy: 1.04,
-  mass: 2900,
-  engine: 11500,
-  vmax: 165,
-});
+m(
+  'ridgeback_3500',
+  'Ridgeback',
+  '3500 Dually',
+  'pickup',
+  'pickup',
+  'dsl',
+  'work',
+  {
+    sz: 1.08,
+    sx: 1.06,
+    sy: 1.04,
+    mass: 2900,
+    engine: 11500,
+    vmax: 165,
+  },
+);
 // vans / buses / trucks
 m('van', 'Corvo', 'Cargo', 'van', 'van', 'dsl', 'work', {});
-m('corvo_shuttle', 'Corvo', 'Shuttle', 'van', 'van', 'dsl', 'work', { windows: true, sz: 1.05 });
+m('corvo_shuttle', 'Corvo', 'Shuttle', 'van', 'van', 'dsl', 'work', {
+  windows: true,
+  sz: 1.05,
+});
 m('corvo_minibus', 'Corvo', 'Metro 16', 'van', 'van', 'dsl', 'work', {
   windows: true,
   sz: 1.35,
@@ -814,10 +864,17 @@ m('atlas_step', 'Atlas', 'Step Van', 'truck', 'box', 'dsl', 'work', {
   noseY: 1.15,
   mass: 4000,
 });
-m('citybus', 'Southline Transit', 'Metro S12', 'bus', 'bus', 'dslH', 'work', { busLivery: true });
+m('citybus', 'Southline Transit', 'Metro S12', 'bus', 'bus', 'dslH', 'work', {
+  busLivery: true,
+});
 // service vehicles
-m('taxi', 'Marlin', 'Coastline Cab', 'taxi', 'sedan', 'i4', 'std', { taxi: true, vmax: 170 });
-m('taxi_xl', 'Cayo', 'Trail Cab XL', 'taxi', 'suv', 'v6', 'std', { taxi: true });
+m('taxi', 'Marlin', 'Coastline Cab', 'taxi', 'sedan', 'i4', 'std', {
+  taxi: true,
+  vmax: 170,
+});
+m('taxi_xl', 'Cayo', 'Trail Cab XL', 'taxi', 'suv', 'v6', 'std', {
+  taxi: true,
+});
 m('police', 'Marlin', 'Interceptor', 'police', 'sedan', 'v8', 'std', {
   police: 'bar',
   engine: 8800,
@@ -898,7 +955,9 @@ for (const d of DEFS) {
   spec.vmax = (o.vmax ?? base.vmax) / 3.6;
   spec.cls = d.cls;
   spec.arch = d.arch;
-  spec.rimColor ??= [0xc9ced3, 0xd8dcdf, 0x9da2a6, 0x2b2e33][(d.key.length * 7) % 4];
+  spec.rimColor ??= [0xc9ced3, 0xd8dcdf, 0x9da2a6, 0x2b2e33][
+    (d.key.length * 7) % 4
+  ];
   spec.caliper ??= spec.coupe ? 0xd8261b : 0x333333;
   spec.spokes ??= [5, 6, 8, 10, 12][(d.key.charCodeAt(0) + d.key.length) % 5];
   spec.palette = PAL_SPECIAL[d.key] || P[d.pal] || P.std;
@@ -943,7 +1002,10 @@ export function rollVariant(key, rnd = Math.random) {
       ? { spokes: t.spokes, rimColor: t.rimColor }
       : rnd() < 0.5
         ? { spokes: t.spokes, rimColor: t.rimColor }
-        : { spokes: spokesOpts[(rnd() * 5) | 0], rimColor: rimOpts[(rnd() * rimOpts.length) | 0] };
+        : {
+            spokes: spokesOpts[(rnd() * 5) | 0],
+            rimColor: rimOpts[(rnd() * rimOpts.length) | 0],
+          };
   const twoTone = !t.heavy && !t.police && !t.taxi && rnd() < 0.15;
   return { color, kit, wheel, blackRoof: twoTone };
 }

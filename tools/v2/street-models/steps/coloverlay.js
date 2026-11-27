@@ -21,10 +21,15 @@
       t = new THREE.Vector3(),
       v = new THREE.Vector3(),
       w = new THREE.Vector3();
-    W.intersectionsWithShape({ x, y, z }, { x: 0, y: 0, z: 0, w: 1 }, new R.Ball(r), (c) => {
-      seen.add(c);
-      return true;
-    });
+    W.intersectionsWithShape(
+      { x, y, z },
+      { x: 0, y: 0, z: 0, w: 1 },
+      new R.Ball(r),
+      (c) => {
+        seen.add(c);
+        return true;
+      },
+    );
     let n = 0;
     for (const c of seen) {
       const tr = c.translation(),
@@ -35,10 +40,15 @@
         dyn = body && body.isDynamic && body.isDynamic(),
         col = dyn
           ? [0.1, 1, 0.2]
-          : body && body.isFixed && body.isFixed() && body.numColliders && body.numColliders() < 6
+          : body &&
+              body.isFixed &&
+              body.isFixed() &&
+              body.numColliders &&
+              body.numColliders() < 6
             ? [1, 0.85, 0.1]
             : [1, 0.15, 0.1];
-      const L = (lx, ly, lz) => new THREE.Vector3(lx, ly, lz).applyQuaternion(q).add(t);
+      const L = (lx, ly, lz) =>
+        new THREE.Vector3(lx, ly, lz).applyQuaternion(q).add(t);
       const st = c.shapeType();
       if (st === R.ShapeType.Cuboid) {
         const h = c.halfExtents();
@@ -122,16 +132,31 @@
             return (v.x - x) ** 2 + (v.z - z) ** 2 < rr2 && v.y > y - 1.2;
           });
           if (!ok) continue;
-          const a = new THREE.Vector3(V[I[i] * 3], V[I[i] * 3 + 1], V[I[i] * 3 + 2])
+          const a = new THREE.Vector3(
+              V[I[i] * 3],
+              V[I[i] * 3 + 1],
+              V[I[i] * 3 + 2],
+            )
               .applyQuaternion(q)
               .add(t),
-            b = new THREE.Vector3(V[I[i + 1] * 3], V[I[i + 1] * 3 + 1], V[I[i + 1] * 3 + 2])
+            b = new THREE.Vector3(
+              V[I[i + 1] * 3],
+              V[I[i + 1] * 3 + 1],
+              V[I[i + 1] * 3 + 2],
+            )
               .applyQuaternion(q)
               .add(t),
-            d = new THREE.Vector3(V[I[i + 2] * 3], V[I[i + 2] * 3 + 1], V[I[i + 2] * 3 + 2])
+            d = new THREE.Vector3(
+              V[I[i + 2] * 3],
+              V[I[i + 2] * 3 + 1],
+              V[I[i + 2] * 3 + 2],
+            )
               .applyQuaternion(q)
               .add(t);
-          if (Math.max(a.y, b.y, d.y) - Math.min(a.y, b.y, d.y) < 0.02 && Math.abs(a.y - y) < 0.3)
+          if (
+            Math.max(a.y, b.y, d.y) - Math.min(a.y, b.y, d.y) < 0.02 &&
+            Math.abs(a.y - y) < 0.3
+          )
             continue; // skip flat ground triangles
           push(a, b, [1, 0.15, 0.1]);
           push(b, d, [1, 0.15, 0.1]);

@@ -13,7 +13,8 @@ globalThis.fetch = async (u) => {
   return {
     ok: true,
     json: async () => JSON.parse(b.toString('utf8')),
-    arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
+    arrayBuffer: async () =>
+      b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
   };
 };
 const { loadMiamiData } = await import('./data.js');
@@ -45,7 +46,8 @@ console.log(
   JSON.stringify(worst.slice(0, 5).map((w) => [w[0].toFixed(1), w[1], w[2]])),
 );
 const z0 = performance.now();
-for (let k = 0; k < 2000; k++) d.zoneAt(Math.random() * 8000 - 3700, Math.random() * 5000 - 2600);
+for (let k = 0; k < 2000; k++)
+  d.zoneAt(Math.random() * 8000 - 3700, Math.random() * 5000 - 2600);
 console.log('zoneAt x2000 ms', (performance.now() - z0).toFixed(1));
 const kinds = {},
   piers = {},
@@ -59,13 +61,20 @@ for (const k of keys) {
   const pz = d.zoneAt(t.x0 + 100, t.z0 + 100) === 'port';
   if (pz) portT++;
   for (const b of t.buildings) {
-    if (pz) kinds[b.kind + '/' + b.style] = (kinds[b.kind + '/' + b.style] || 0) + 1;
+    if (pz)
+      kinds[b.kind + '/' + b.style] = (kinds[b.kind + '/' + b.style] || 0) + 1;
     if (/cruise|terminal|ferry/.test(String(b.kind)))
-      terms.push([Math.round(b.cx), Math.round(b.cz), b.kind, Math.round(b.area)]);
+      terms.push([
+        Math.round(b.cx),
+        Math.round(b.cz),
+        b.kind,
+        Math.round(b.area),
+      ]);
   }
   for (const p of t.piers) piers[p.kind] = (piers[p.kind] || 0) + 1;
   for (const a of t.areas)
-    lc[(a.cls || '') + ':' + a.kind] = (lc[(a.cls || '') + ':' + a.kind] || 0) + 1;
+    lc[(a.cls || '') + ':' + a.kind] =
+      (lc[(a.cls || '') + ':' + a.kind] || 0) + 1;
 }
 console.log('portTiles', portT, JSON.stringify(kinds));
 console.log('terminals', JSON.stringify(terms));

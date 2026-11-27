@@ -186,9 +186,16 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
             v: VARIANTS[0],
             pal: venuePalette({ ...VARIANTS[0].pal }),
             flip: false,
-            neon: { lines: ['Velvet', 'Undertow'], icon: 'palm', font: 'script' },
+            neon: {
+              lines: ['Velvet', 'Undertow'],
+              icon: 'palm',
+              font: 'script',
+            },
           });
-          p.floor = ['stoneTile', { c: p.pal.stone[0], c2: p.pal.stone[1], probe: 1.5 }];
+          p.floor = [
+            'stoneTile',
+            { c: p.pal.stone[0], c2: p.pal.stone[1], probe: 1.5 },
+          ];
           p.wall = { surf: ['plaster', { c: p.pal.wall }], base: '#0b090d' };
         },
       },
@@ -219,7 +226,12 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
           [-W / 2, dx - dw / 2 - 0.08],
           [dx + dw / 2 + 0.08, W / 2],
         ],
-        awning: { type: 'canopy', w: Math.min(W - 0.6, dw + 2.6), x: dx, c: '#0d0c10' },
+        awning: {
+          type: 'canopy',
+          w: Math.min(W - 0.6, dw + 2.6),
+          x: dx,
+          c: '#0d0c10',
+        },
         tintGlass: '#120a14',
         frameC: '#0d0c10',
       });
@@ -265,7 +277,12 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
       });
       const cxBar = bs * (W / 2 - 1.95),
         Lc = Lb - 0.95;
-      barCounter(ctx, cxBar, zB - Lc / 2, ryW, { l: Lc, pal, bottles: B, stools: 0.64 });
+      barCounter(ctx, cxBar, zB - Lc / 2, ryW, {
+        l: Lc,
+        pal,
+        bottles: B,
+        stools: 0.64,
+      });
       yield;
       // ---- back wall feature: fluted panels + uplights, neon sign, glowing host / DJ stand, palms
       const freeL = bs < 0 ? -W / 2 + 1.3 : -W / 2 + 0.5,
@@ -281,9 +298,10 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
       });
       const lines =
         p.neon.lines ||
-        [p.name.split(' ').slice(0, -1).join(' ') || p.name, p.name.split(' ').slice(-1)[0]].filter(
-          Boolean,
-        );
+        [
+          p.name.split(' ').slice(0, -1).join(' ') || p.name,
+          p.name.split(' ').slice(-1)[0],
+        ].filter(Boolean);
       const nh = clamp(fw * 0.19, 0.75, 1.05),
         ny = Math.min(yb - 0.25 - nh / 2, 2.95);
       neonSign(ctx, xc, ny, zw + 0.16, 0, {
@@ -338,12 +356,14 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
           const tz = z0 + ((i + 0.5) * Ll) / nT,
             tx = lx + bs * 0.98;
           cocktailTable(ctx, tx, tz, { pal, r: 0.3, bottles: B, bucket: true });
-          if (W > 7.2) armchair(ctx, tx + bs * 0.85, tz + R.jit(0.1), -ryL, { pal });
+          if (W > 7.2)
+            armchair(ctx, tx + bs * 0.85, tz + R.jit(0.1), -ryL, { pal });
         }
         const rx = lx + bs * (W > 7.2 ? 2.45 : 1.6),
           pts = [];
         const nP = Math.max(2, Math.round(Ll / 1.4) + 1);
-        for (let i = 0; i < nP; i++) pts.push([rx, z0 - 0.2 + (i * (Ll + 0.2)) / (nP - 1)]);
+        for (let i = 0; i < nP; i++)
+          pts.push([rx, z0 - 0.2 + (i * (Ll + 0.2)) / (nP - 1)]);
         stanchions(ctx, pts, {
           pal,
           rope: pal.rope,
@@ -352,17 +372,38 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
         for (let i = 0; i <= nT; i++) {
           const sz = z0 + (i * Ll) / nT;
           if (i > 0 && i < nT)
-            venueSconce(ctx, lx - bs * 0.004, 2.05, sz, ryL, { pal, color: pal.warm, k: 1.3 });
+            venueSconce(ctx, lx - bs * 0.004, 2.05, sz, ryL, {
+              pal,
+              color: pal.warm,
+              k: 1.3,
+            });
         }
-        venueSconce(ctx, lx - bs * 0.004, 2.05, z0 - 0.35, ryL, { pal, color: pal.warm, k: 1.2 });
-        venueSconce(ctx, lx - bs * 0.004, 2.05, z1 + 0.35, ryL, { pal, color: pal.warm, k: 1.2 });
+        venueSconce(ctx, lx - bs * 0.004, 2.05, z0 - 0.35, ryL, {
+          pal,
+          color: pal.warm,
+          k: 1.2,
+        });
+        venueSconce(ctx, lx - bs * 0.004, 2.05, z1 + 0.35, ryL, {
+          pal,
+          color: pal.warm,
+          k: 1.2,
+        });
         const art = artPrint(ctx, 31 + p.variant, [
           '#2a0f2e',
           '#0c1030',
           mixHex(pal.accent, '#ffffff', 0.2),
           '#ffd0a0',
         ]);
-        artFrame(ctx, lx - bs * 0.004, 2.45 + 0.35, (z0 + z1) / 2, ryL, 1.1, 0.75, { page: art });
+        artFrame(
+          ctx,
+          lx - bs * 0.004,
+          2.45 + 0.35,
+          (z0 + z1) / 2,
+          ryL,
+          1.1,
+          0.75,
+          { page: art },
+        );
       }
       yield;
       // ---- entry: dark portal around the door, pillars framing the room, a speaker pair, exit sign
@@ -375,20 +416,34 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
         pR = Math.max(1.75, dX + dW / 2 + 0.9);
       for (const px of [pL, pR])
         if (Math.abs(px) < W / 2 - 0.5)
-          pillar(ctx, px, pz, { pal, h: ch, w: 0.44, led: pal.accent, ledFaces: [[0, -1]] });
+          pillar(ctx, px, pz, {
+            pal,
+            h: ch,
+            w: 0.44,
+            led: pal.accent,
+            ledFaces: [[0, -1]],
+          });
       for (const s of [-1, 1]) {
         const sx = xc + s * (fw / 2 + 0.05);
-        if (Math.abs(sx) < W / 2 - 0.4) speakerStack(ctx, sx, zw + 0.35, 0, { h: 1.2 });
+        if (Math.abs(sx) < W / 2 - 0.4)
+          speakerStack(ctx, sx, zw + 0.35, 0, { h: 1.2 });
       }
       {
         const ex = (p.flip ? -1 : 1) * (W / 2 - 0.7);
         exitSign(ctx, ex, 2.4, -D / 2 + 0.005, 0);
       }
-      venueSconce(ctx, freeL - 0.15 + (bs < 0 ? 0 : 0), 2.1, -D / 2 + 0.004, 0, {
-        pal,
-        color: pal.accent,
-        k: 0.9,
-      });
+      venueSconce(
+        ctx,
+        freeL - 0.15 + (bs < 0 ? 0 : 0),
+        2.1,
+        -D / 2 + 0.004,
+        0,
+        {
+          pal,
+          color: pal.accent,
+          k: 0.9,
+        },
+      );
       yield;
       // ---- atmosphere: mirror ball + moving spots, haze in the downlights, a few cones of colored light
       const ballX = xc * 0.55 + bs * 0.2,
@@ -396,8 +451,22 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
         ballY = yb - 0.55,
         sf = [...cof.surfaces];
       sf.push({ x: xc, y: 2.0, z: zw + 0.18, w: fw, h: yb - 0.2, rx: 0 });
-      sf.push({ x: lx - bs * 0.012, y: 2.4, z: 0, w: D, h: yb - 0.9, ry: (-bs * Math.PI) / 2 });
-      sf.push({ x: 0, y: 2.4, z: D / 2 - 0.24, w: W, h: yb - 0.9, ry: Math.PI });
+      sf.push({
+        x: lx - bs * 0.012,
+        y: 2.4,
+        z: 0,
+        w: D,
+        h: yb - 0.9,
+        ry: (-bs * Math.PI) / 2,
+      });
+      sf.push({
+        x: 0,
+        y: 2.4,
+        z: D / 2 - 0.24,
+        w: W,
+        h: yb - 0.9,
+        ry: Math.PI,
+      });
       sf.push({ x: 0, y: 0.03, z: 0, w: W, h: D, rx: -Math.PI / 2 });
       discoBall(ctx, ballX, ballY, ballZ, {
         r: 0.23,
@@ -416,10 +485,18 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
         k: 0.08,
       });
       for (const c of cof.cans) {
-        if (Math.abs(c.x - cxBar) < 0.8 || (c.z > zA && c.z < zB && Math.abs(c.x - wx) < 1.2))
+        if (
+          Math.abs(c.x - cxBar) < 0.8 ||
+          (c.z > zA && c.z < zB && Math.abs(c.x - wx) < 1.2)
+        )
           continue;
         if (R.chance(0.55))
-          hazeCone(ctx, c.x, yb - 0.02, c.z, { r2: 0.75, color: '#ffd8b0', k: 0.03, ch: 0 });
+          hazeCone(ctx, c.x, yb - 0.02, c.z, {
+            r2: 0.75,
+            color: '#ffd8b0',
+            k: 0.03,
+            ch: 0,
+          });
       }
       for (const s of [-1, 1])
         hazeCone(ctx, xc + s * (hl / 2 + 0.7) + 0.1, 0.64, zw + 0.55, {
@@ -438,7 +515,8 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
         size: 256,
       };
       // ---- people spots (bartenders, DJ, door, dancers in the open floor)
-      for (let i = 0; i < 6; i++) ctx.poi('dance', xc + R.jit(1.2), -0.3 + R.jit(1.2), R() * 6.28);
+      for (let i = 0; i < 6; i++)
+        ctx.poi('dance', xc + R.jit(1.2), -0.3 + R.jit(1.2), R() * 6.28);
       ctx.poi('door', dX + 0.9, zf - 0.8, Math.PI);
       ctx.poi('lean', pR - 0.35, pz - 0.1, -Math.PI / 2);
       ctx.poi('lean', pL + 0.35, pz - 0.1, Math.PI / 2);

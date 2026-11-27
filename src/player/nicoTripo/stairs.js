@@ -19,14 +19,31 @@ function houseFlights(game) {
   // the same flight calls as src/world/setpieces/nicoHouse/parts/10_structure.js (house-local)
   const local = [
     { x: -8.6, z: 3.6, y: P.F, dir: [-1, 0], n: 7, w: P.stairW.w },
-    { x: (Lw.x0 + Lw.x1) / 2, z: Lw.z1, y: Lw.y, dir: [0, 1], n: 7, w: P.stairW.w },
-    { x: T.x0, z: (T.z0 + T.z1) / 2 - 0.03, y: P.F, dir: [-1, 0], n: 15, w: P.stairN.w },
+    {
+      x: (Lw.x0 + Lw.x1) / 2,
+      z: Lw.z1,
+      y: Lw.y,
+      dir: [0, 1],
+      n: 7,
+      w: P.stairW.w,
+    },
+    {
+      x: T.x0,
+      z: (T.z0 + T.z1) / 2 - 0.03,
+      y: P.F,
+      dir: [-1, 0],
+      n: 15,
+      w: P.stairN.w,
+    },
   ];
   H.group.updateMatrixWorld(true);
   const q = H.group.getWorldQuaternion(new THREE.Quaternion());
   return local.map((f) => {
     const o = H.toWorld(_v.set(f.x, f.y, f.z));
-    const d = new THREE.Vector3(f.dir[0], 0, f.dir[1]).applyQuaternion(q).setY(0).normalize();
+    const d = new THREE.Vector3(f.dir[0], 0, f.dir[1])
+      .applyQuaternion(q)
+      .setY(0)
+      .normalize();
     return {
       o: o.clone(),
       dir: d,
@@ -58,7 +75,11 @@ export function createStairs(game) {
           dz = z - f.o.z;
         const along = dx * f.dir.x + dz * f.dir.z,
           across = dx * f.side.x + dz * f.side.z;
-        if (Math.abs(across) > f.w / 2 + 0.05 || along < -0.02 || along > f.run * (f.n + 0.5))
+        if (
+          Math.abs(across) > f.w / 2 + 0.05 ||
+          along < -0.02 ||
+          along > f.run * (f.n + 0.5)
+        )
           continue;
         const i = Math.min(f.n + 1, Math.max(1, Math.ceil(along / f.run)));
         const y = f.yTop - f.rise * i;

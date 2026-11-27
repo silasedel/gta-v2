@@ -12,7 +12,8 @@ const cnt = {},
 const bump = (k, x, z, info) => {
   cnt[k] = (cnt[k] || 0) + 1;
   allF.push([k, x, z, info && info[0]]);
-  (ex[k] ||= []).length < 4000 && ex[k].push([+x.toFixed(1), +z.toFixed(1), info]);
+  (ex[k] ||= []).length < 4000 &&
+    ex[k].push([+x.toFixed(1), +z.toFixed(1), info]);
 };
 const ray = new RAPIER.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 });
 function castDown(x, z, yTop) {
@@ -51,7 +52,10 @@ for (const c of net.chains) {
         const sc = Math.max(0, Math.min(c.length, s));
         net.framesAt(c, sc, F);
         const o = mid[k].o + track;
-        if (Math.abs(mid[k].o) > F.hw - 1.0 + 1e-6 && Math.abs(mid[k].o) > 0.01) {
+        if (
+          Math.abs(mid[k].o) > F.hw - 1.0 + 1e-6 &&
+          Math.abs(mid[k].o) > 0.01
+        ) {
           prev = null;
           prev2 = null;
           continue;
@@ -95,16 +99,27 @@ for (const c of net.chains) {
           }
           if (skipStep) skipStep = false;
           else if (d > 0.05) {
-            bump('step>5cm', x, z, [c.id, c.name, +s.toFixed(1), +(h.y - prev.y).toFixed(3)]);
+            bump('step>5cm', x, z, [
+              c.id,
+              c.name,
+              +s.toFixed(1),
+              +(h.y - prev.y).toFixed(3),
+            ]);
             skipStep = true;
           } else if (d > 0.02) {
-            bump('step>2cm', x, z, [c.id, c.name, +s.toFixed(1), +(h.y - prev.y).toFixed(3)]);
+            bump('step>2cm', x, z, [
+              c.id,
+              c.name,
+              +s.toFixed(1),
+              +(h.y - prev.y).toFixed(3),
+            ]);
             skipStep = true;
           }
           if (prev2) {
             const kk = Math.abs(h.y - 2 * prev.y + prev2.y) / (0.25 * 0.25);
             if (kk > maxKink) maxKink = kk;
-            if (kk > 0.25) bump('kink', x, z, [c.id, c.name, +s.toFixed(1), +kk.toFixed(3)]);
+            if (kk > 0.25)
+              bump('kink', x, z, [c.id, c.name, +s.toFixed(1), +kk.toFixed(3)]);
           }
         }
         if (h.k === 'ground') {
@@ -126,7 +141,8 @@ for (const c of net.chains) {
         z = F.z + F.tx * o,
         y = F.y + P.ROAD_Y + F.bank * o + 0.12 + 0.42;
       const pitch = Math.atan2(
-        net.framesAt(c, Math.min(c.length, s + 1)).y - net.framesAt(c, Math.max(0, s - 1)).y,
+        net.framesAt(c, Math.min(c.length, s + 1)).y -
+          net.framesAt(c, Math.max(0, s - 1)).y,
         2,
       );
       nBox++;
@@ -170,7 +186,8 @@ for (const c of net.chains) {
       for (let s = 0; s < L; s += 1.5) {
         const cx = ax + dx * s,
           cz = az + dz * s;
-        if (!near.has(Math.floor(cx / 40) * 100000 + Math.floor(cz / 40))) continue;
+        if (!near.has(Math.floor(cx / 40) * 100000 + Math.floor(cz / 40)))
+          continue;
         for (let k = 0; k < tot; k++) {
           const o = -e.width / 2 + lw * (k + 0.5),
             x = cx - dz * o,
@@ -199,7 +216,13 @@ for (const c of net.chains) {
 // structure checks
 for (const p of net.piers)
   for (const [cx, cz] of p.cols) {
-    const r = W.data.roadGraph.nearestEdge(cx, cz, {}, 30, (e) => !net.own[e.id]);
+    const r = W.data.roadGraph.nearestEdge(
+      cx,
+      cz,
+      {},
+      30,
+      (e) => !net.own[e.id],
+    );
     if (r && r.dist < r.edge.width / 2 + p.r + 0.3)
       bump('pierInRoad', cx, cz, [p.chain, r.edge.name]);
   }
@@ -212,7 +235,8 @@ for (const c of net.chains)
       maxGrade = g;
       gradeAt = [c.id, c.name, c.x[i] | 0, c.z[i] | 0];
     }
-    if (g > 0.08) bump('grade>8%', c.x[i], c.z[i], [c.id, c.name, +g.toFixed(3)]);
+    if (g > 0.08)
+      bump('grade>8%', c.x[i], c.z[i], [c.id, c.name, +g.toFixed(3)]);
   }
 const out = {
   network: {
@@ -248,7 +272,10 @@ if (process.argv[2] === 'ex') {
       );
   }
 }
-fs.writeFileSync(new URL('./last_audit.json', import.meta.url), JSON.stringify({ out, ex }));
+fs.writeFileSync(
+  new URL('./last_audit.json', import.meta.url),
+  JSON.stringify({ out, ex }),
+);
 
 // failure map (whole network) + per-cluster summary
 {
@@ -280,7 +307,12 @@ fs.writeFileSync(new URL('./last_audit.json', import.meta.url), JSON.stringify({
     'grade>8%': [0, 255, 0],
   };
   for (const [k, x, z] of allF)
-    cv.dot((x - B.minX) * sc, (z - B.minZ) * sc, 2, colOf[k] || [255, 255, 255]);
+    cv.dot(
+      (x - B.minX) * sc,
+      (z - B.minZ) * sc,
+      2,
+      colOf[k] || [255, 255, 255],
+    );
   cv.save(process.env.SP + 'audit_map.png');
   const byChain = {};
   for (const [k, x, z, cid] of allF) {
@@ -295,7 +327,15 @@ fs.writeFileSync(new URL('./last_audit.json', import.meta.url), JSON.stringify({
     const c = net.chains[cid];
     console.log(
       cid,
-      c ? c.name + ' ' + c.kind + ' ' + c.x[0].toFixed(0) + ',' + c.z[0].toFixed(0) : '',
+      c
+        ? c.name +
+            ' ' +
+            c.kind +
+            ' ' +
+            c.x[0].toFixed(0) +
+            ',' +
+            c.z[0].toFixed(0)
+        : '',
       JSON.stringify(o.k),
     );
   }

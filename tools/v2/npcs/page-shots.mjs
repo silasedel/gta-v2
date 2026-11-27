@@ -18,7 +18,10 @@ await withBrowser({ width: o.w, height: o.h, maxSeconds: 400 }, async (b) => {
     await b.waitFor('window.ready === true', 240);
     await b.sleep(300);
     await b.screenshot(`${out}_${i}.png`);
-    console.log(`${out}_${i}.png`, await b.eval('JSON.stringify(window.stats)'));
+    console.log(
+      `${out}_${i}.png`,
+      await b.eval('JSON.stringify(window.stats)'),
+    );
   }
   const errs = [...new Set(b.errors)].filter((e) => !/favicon/.test(e));
   if (errs.length) console.log('ERRORS', errs.slice(0, 20).join('\n'));

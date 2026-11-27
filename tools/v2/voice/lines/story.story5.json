@@ -1,0 +1,324 @@
+{
+  "group": "story",
+  "from": "src/story/missions/lib/story5Lines.js (tools/v2/story/story5_voice_lines.mjs)",
+  "lines": [
+    {
+      "id": "s5_race_text_01",
+      "mission": "story5",
+      "who": "Benny",
+      "t": "Heard you can handle a boat. Southline Cup, three races, cash prizes. Bayfront dock when you’re ready."
+    },
+    {
+      "id": "s5_race_bay_brief_01",
+      "mission": "story5",
+      "who": "Benny",
+      "t": "Welcome to the Southline Cup. Five boats, one lap around the bay, every gate in order."
+    },
+    {
+      "id": "s5_race_bay_brief_02",
+      "mission": "story5",
+      "who": "Benny",
+      "t": "Buy-in’s on me this time. Finish on the podium and you’re in the series."
+    },
+    {
+      "id": "s5_race_bay_brief_03",
+      "mission": "story5",
+      "who": "Nico",
+      "t": "Just point me at the finish line."
+    },
+    {
+      "id": "s5_race_keys_brief_01",
+      "mission": "story5",
+      "who": "Benny",
+      "t": "Round two. Offshore boats, around the tip of Key Largo and back up the ocean side."
+    },
+    {
+      "id": "s5_race_keys_brief_02",
+      "mission": "story5",
+      "who": "Benny",
+      "t": "The swell past the point throws boats around. Keep the nose down and don’t cut the buoys."
+    },
+    {
+      "id": "s5_race_keys_brief_03",
+      "mission": "story5",
+      "who": "Nico",
+      "t": "Bigger boat, bigger prize?"
+    },
+    {
+      "id": "s5_race_keys_brief_04",
+      "mission": "story5",
+      "who": "Benny",
+      "t": "Bigger boat, bigger prize."
+    },
+    {
+      "id": "s5_race_glades_brief_01",
+      "mission": "story5",
+      "who": "Benny",
+      "t": "Last round, and it’s airboats. No keel, no brakes, all fan."
+    },
+    {
+      "id": "s5_race_glades_brief_02",
+      "mission": "story5",
+      "who": "Benny",
+      "t": "The course cuts the sawgrass. If you can’t see water, you’re probably still on the line."
+    },
+    {
+      "id": "s5_race_glades_brief_03",
+      "mission": "story5",
+      "who": "Nico",
+      "t": "And the gators?"
+    },
+    {
+      "id": "s5_race_glades_brief_04",
+      "mission": "story5",
+      "who": "Benny",
+      "t": "The gators don’t get a vote."
+    },
+    {
+      "id": "s5_race_go_01",
+      "mission": "story5",
+      "who": "Benny",
+      "t": "Engines up. On my count."
+    },
+    {
+      "id": "s5_race_win_01",
+      "mission": "story5",
+      "who": "Benny",
+      "t": "First across the line! I knew you had it in you."
+    },
+    {
+      "id": "s5_race_podium_01",
+      "mission": "story5",
+      "who": "Benny",
+      "t": "On the podium. Not bad, but first place pays the real money."
+    },
+    {
+      "id": "s5_race_champ_01",
+      "mission": "story5",
+      "who": "Benny",
+      "t": "Series champion! The bay, the Keys and the swamp. Drinks are on you."
+    },
+    {
+      "id": "s5_gator_text_01",
+      "mission": "story5",
+      "who": "Ortiz",
+      "t": "This is Ortiz, park service. I hear you know the old island camp. I need a favor. Gator Gus’s dock."
+    },
+    {
+      "id": "s5_gator_brief_01",
+      "mission": "story5",
+      "who": "Ortiz",
+      "t": "Somebody’s pulling gators out of the sloughs. Forty this month. Skins, meat, eggs."
+    },
+    {
+      "id": "s5_gator_brief_02",
+      "mission": "story5",
+      "who": "Ortiz",
+      "t": "They’re on the island hammock where that gang used to sit. My boss wants proof before he sends a boat."
+    },
+    {
+      "id": "s5_gator_brief_03",
+      "mission": "story5",
+      "who": "Ortiz",
+      "t": "Get me pictures. Or get them gone. I’m not asking how."
+    },
+    {
+      "id": "s5_gator_brief_04",
+      "mission": "story5",
+      "who": "Nico",
+      "t": "Your boat, your gas."
+    },
+    {
+      "id": "s5_gator_arrive_01",
+      "mission": "story5",
+      "who": "Nico",
+      "t": "Cages, skins, a scale. They’re running a business out here."
+    },
+    {
+      "id": "s5_gator_plan_01",
+      "mission": "story5",
+      "who": "Nico",
+      "t": "Pictures first. If they spot me, it gets loud."
+    },
+    {
+      "id": "s5_gator_photo_01",
+      "mission": "story5",
+      "who": "Nico",
+      "t": "Got the cages."
+    },
+    {
+      "id": "s5_gator_photo_02",
+      "mission": "story5",
+      "who": "Nico",
+      "t": "And the skins."
+    },
+    {
+      "id": "s5_gator_photo_03",
+      "mission": "story5",
+      "who": "Nico",
+      "t": "There’s the man who signs for it."
+    },
+    {
+      "id": "s5_gator_twist_01",
+      "mission": "story5",
+      "who": "Poacher",
+      "t": "Hale says the north slough’s clear all week. Ranger’s got it handled."
+    },
+    {
+      "id": "s5_gator_twist_02",
+      "mission": "story5",
+      "who": "Nico",
+      "t": "A ranger on the payroll. Ortiz is going to love this."
+    },
+    {
+      "id": "s5_gator_loud_01",
+      "mission": "story5",
+      "who": "Nico",
+      "t": "Party’s over. Everybody out of the swamp."
+    },
+    {
+      "id": "s5_gator_made_01",
+      "mission": "story5",
+      "who": "Poacher",
+      "t": "Somebody’s in the trees! Get the guns!"
+    },
+    {
+      "id": "s5_gator_release_01",
+      "mission": "story5",
+      "who": "Nico",
+      "t": "Go on. Back to the water."
+    },
+    {
+      "id": "s5_gator_end_photo_01",
+      "mission": "story5",
+      "who": "Ortiz",
+      "t": "Hale? Twelve years I rode with him. These go to the state, not to my boss."
+    },
+    {
+      "id": "s5_gator_end_photo_02",
+      "mission": "story5",
+      "who": "Ortiz",
+      "t": "You did good. Money’s in your account. Stay out of the north slough for a while."
+    },
+    {
+      "id": "s5_gator_end_loud_01",
+      "mission": "story5",
+      "who": "Ortiz",
+      "t": "Heard the shooting from the tower. Their camp’s empty. I didn’t see a thing."
+    },
+    {
+      "id": "s5_wings_text_01",
+      "mission": "story5",
+      "who": "Rusty",
+      "t": "Name’s Rusty. I move things that fly, and some that drive. Come see me by the air station gate in Key West."
+    },
+    {
+      "id": "s5_wings_brief_01",
+      "mission": "story5",
+      "who": "Rusty",
+      "t": "The air station has two fighters on the flight line and a row of Humvees by the motor pool."
+    },
+    {
+      "id": "s5_wings_brief_02",
+      "mission": "story5",
+      "who": "Rusty",
+      "t": "My buyer takes either one. The jet pays triple, but you have to land it at Miami International in one piece."
+    },
+    {
+      "id": "s5_wings_brief_03",
+      "mission": "story5",
+      "who": "Nico",
+      "t": "And the Humvee?"
+    },
+    {
+      "id": "s5_wings_brief_04",
+      "mission": "story5",
+      "who": "Rusty",
+      "t": "Up the highway to my hangar in Marathon. Lose the military first."
+    },
+    {
+      "id": "s5_wings_alert_01",
+      "mission": "story5",
+      "who": "Guard",
+      "t": "Unauthorized vehicle on the flight line! Lock the base down!"
+    },
+    {
+      "id": "s5_wings_jet_01",
+      "mission": "story5",
+      "who": "Rusty",
+      "t": "You’re in the air? Okay. Miami International, the cargo apron. Put it down gently."
+    },
+    {
+      "id": "s5_wings_hum_01",
+      "mission": "story5",
+      "who": "Rusty",
+      "t": "Humvee’s good. Get off the base, lose them, then Marathon."
+    },
+    {
+      "id": "s5_wings_jet_done_01",
+      "mission": "story5",
+      "who": "Rusty",
+      "t": "You landed a stolen fighter at an international airport. I need a drink."
+    },
+    {
+      "id": "s5_wings_hum_done_01",
+      "mission": "story5",
+      "who": "Rusty",
+      "t": "Military plates and all. My buyer is going to love this."
+    },
+    {
+      "id": "s5_hop_text_01",
+      "mission": "story5",
+      "who": "Cisco",
+      "t": "Got a floatplane full of boxes and three islands that want them before dark. Vale’s dock in Key Largo."
+    },
+    {
+      "id": "s5_hop_brief_01",
+      "mission": "story5",
+      "who": "Cisco",
+      "t": "Three stops: Marathon, the flats off Bahia Honda, and Key West harbor. Medicine, mail and a crate of rum."
+    },
+    {
+      "id": "s5_hop_brief_02",
+      "mission": "story5",
+      "who": "Cisco",
+      "t": "Land on the water and taxi up to the dock. They unload you. The clock runs the whole way."
+    },
+    {
+      "id": "s5_hop_brief_03",
+      "mission": "story5",
+      "who": "Nico",
+      "t": "What’s the rum for?"
+    },
+    {
+      "id": "s5_hop_brief_04",
+      "mission": "story5",
+      "who": "Cisco",
+      "t": "Key West. Don’t ask, and don’t drink it."
+    },
+    {
+      "id": "s5_hop_drop_01",
+      "mission": "story5",
+      "who": "Dockhand",
+      "t": "That’s the medicine. Go, go, you’re on the clock."
+    },
+    {
+      "id": "s5_hop_drop_02",
+      "mission": "story5",
+      "who": "Dockhand",
+      "t": "Mail’s in. Thanks, pilot."
+    },
+    {
+      "id": "s5_hop_drop_03",
+      "mission": "story5",
+      "who": "Dockhand",
+      "t": "Rum’s here! Tell Cisco we’re square."
+    },
+    {
+      "id": "s5_hop_done_01",
+      "mission": "story5",
+      "who": "Cisco",
+      "t": "Three for three, before dark. You might be a better pilot than me."
+    }
+  ]
+}

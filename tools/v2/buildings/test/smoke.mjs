@@ -2,7 +2,8 @@ import * as THREE from 'three';
 globalThis.fetch = async () => {
   throw new Error('offline');
 };
-const { createBuildingModels, LIB } = await import('../../../../src/world/miami/bldmodels.js');
+const { createBuildingModels, LIB } =
+  await import('../../../../src/world/miami/bldmodels.js');
 const root = new THREE.Group();
 const api = createBuildingModels({
   root,
@@ -41,7 +42,8 @@ for (let i = 0; i < 400; i++) {
         : t === 2
           ? mk(1000 + i, -100, 100, 11, 14, 6, 'lowrise', 'apartments')
           : mk(1000 + i, 100, 100, 12, 15, 5, 'strip', 'retail');
-  const style = t === 0 ? 'glass' : t === 1 ? 'office' : t === 2 ? 'house' : 'deco',
+  const style =
+      t === 0 ? 'glass' : t === 1 ? 'office' : t === 2 ? 'house' : 'deco',
     zone = t === 2 ? 'residential' : 'downtown';
   const L = api.pick(b, style, zone);
   if (L) {

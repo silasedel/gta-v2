@@ -33,7 +33,12 @@ const scene = new THREE.Scene();
   scene.background = t;
 }
 scene.fog = new THREE.Fog(0xc8dbe8, 120, 900);
-const camera = new THREE.PerspectiveCamera(num('fov', 50), innerWidth / innerHeight, 0.05, 3000);
+const camera = new THREE.PerspectiveCamera(
+  num('fov', 50),
+  innerWidth / innerHeight,
+  0.05,
+  3000,
+);
 scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x8a7a5a, 1.1));
 const sun = new THREE.DirectionalLight(0xfff0d8, 3.2);
 const [saz, sel] = vec('sun', '0.8,0.75');
@@ -95,12 +100,18 @@ if (q.get('field')) {
         ry: r() * 6.28,
         s: 0.85 + r() * 0.3,
       });
-    const f = createVegField(renderer, kind, items, { variants: num('variants', 4) });
+    const f = createVegField(renderer, kind, items, {
+      variants: num('variants', 4),
+    });
     scene.add(f.group);
     fields.push(f);
   }
 }
-const kinds = (q.get('field') ? '' : q.get('kinds') || 'coconut,royal,sabal,date,queen,palmetto')
+const kinds = (
+  q.get('field')
+    ? ''
+    : q.get('kinds') || 'coconut,royal,sabal,date,queen,palmetto'
+)
   .split(',')
   .filter((k) => KIND_TYPE[k]);
 const n = num('n', 1),
@@ -136,7 +147,9 @@ if (q.get('focus')) {
   let tgt = c.clone(),
     R = Math.max(sz.x, sz.z) * 1.1 * d;
   if (f === 'crown') {
-    const lb = new THREE.Box3().setFromObject(g0.children[g0.children.length - 1]);
+    const lb = new THREE.Box3().setFromObject(
+      g0.children[g0.children.length - 1],
+    );
     tgt = lb.getCenter(new THREE.Vector3());
     R = Math.max(lb.max.x - lb.min.x, lb.max.z - lb.min.z) * 0.95 * d;
   }
@@ -154,7 +167,9 @@ if (q.get('focus')) {
   focusSet = true;
 }
 if (!focusSet)
-  camera.position.set(...vec('cam', `0,6,${Math.max(18, kinds.length * n * gap * 0.75)}`));
+  camera.position.set(
+    ...vec('cam', `0,6,${Math.max(18, kinds.length * n * gap * 0.75)}`),
+  );
 if (!focusSet) camera.lookAt(...vec('look', '0,5,0'));
 const info = document.getElementById('i');
 info.textContent = stats.join('\n') + `\ntotal tris ${tris}`;
@@ -185,16 +200,23 @@ function renderSheet() {
       R = num('dist', 2.4);
     } else if (sheet === 'crown') {
       tgt = lb.getCenter(new THREE.Vector3());
-      R = Math.max(lb.max.x - lb.min.x, lb.max.z - lb.min.z, 2) * 0.9 * num('dist', 1);
+      R =
+        Math.max(lb.max.x - lb.min.x, lb.max.z - lb.min.z, 2) *
+        0.9 *
+        num('dist', 1);
     } else {
       tgt = bb.getCenter(new THREE.Vector3());
-      R = Math.max(bb.max.y - bb.min.y, bb.max.x - bb.min.x) * 1.15 * num('dist', 1);
+      R =
+        Math.max(bb.max.y - bb.min.y, bb.max.x - bb.min.x) *
+        1.15 *
+        num('dist', 1);
     }
     camera.aspect = tw / th;
     camera.updateProjectionMatrix();
     camera.position.set(
       tgt.x + Math.cos(ang) * R,
-      tgt.y + (sheet === 'crown' ? -R * 0.22 : sheet === 'trunk' ? 0.25 : R * 0.1),
+      tgt.y +
+        (sheet === 'crown' ? -R * 0.22 : sheet === 'trunk' ? 0.25 : R * 0.1),
       tgt.z + Math.sin(ang) * R,
     );
     camera.lookAt(tgt);
@@ -208,10 +230,17 @@ function renderSheet() {
 }
 if (sheet) plants.forEach((g, i) => g.position.set(0, 0, 0));
 function loop() {
-  updateVegetation(T + (frames / 60) * (q.get('anim') === '1' ? 1 : 0), scene, sun);
+  updateVegetation(
+    T + (frames / 60) * (q.get('anim') === '1' ? 1 : 0),
+    scene,
+    sun,
+  );
   for (const f of fields) f.update(camera);
   if (fields.length && frames === 2) {
-    window.vegStats = { fields: fields.map((f) => f.stats()), renderer: renderer.info.render };
+    window.vegStats = {
+      fields: fields.map((f) => f.stats()),
+      renderer: renderer.info.render,
+    };
     info.textContent =
       JSON.stringify(
         window.vegStats.fields.map((s) => [

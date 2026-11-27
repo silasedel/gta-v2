@@ -19,7 +19,15 @@
 //
 // CONDITION TOKENS
 export const TOKENS = {
-  time: ['dawn', 'morning', 'noon', 'afternoon', 'evening', 'night', 'latenight'],
+  time: [
+    'dawn',
+    'morning',
+    'noon',
+    'afternoon',
+    'evening',
+    'night',
+    'latenight',
+  ],
   weather: ['hot', 'rain', 'storm', 'clear', 'windy', 'chilly'],
   relation: ['stranger', 'known', 'friend', 'enemy', 'regular'],
   place: [
@@ -61,7 +69,8 @@ export const VOICES = {
   hustler: 'Always working an angle. Fast talker, sells, flatters, bargains.',
   elder_cuban:
     'Cuban grandmother or grandfather of Little Havana. Heavy Spanglish, opinions on everything, feeds or scolds you.',
-  tourist: 'Out-of-towner. Amazed, sunburned, lost, loud about prices and heat.',
+  tourist:
+    'Out-of-towner. Amazed, sunburned, lost, loud about prices and heat.',
   influencer:
     'Lives on camera. Talks to "chat", content brain, brand-speak for made-up things only.',
   bro: 'Loud gym and party guy or girl. Hype, protein, "bro", big energy.',
@@ -71,8 +80,10 @@ export const VOICES = {
     'Haitian-American of Little Haiti. English with natural Haitian Creole phrases, proverbs, proud and warm.',
   drunk: 'Had a few. Slurry, sentimental, overconfident, loses the thread.',
   snob: 'Wealthy and condescending. Judges your car, your shoes, the neighborhood.',
-  worker: 'Blue-collar trades and service. Dry humor, tired, practical, union break energy.',
-  artsy: 'Wynwood creative. Earnest about murals, vinyl, oat milk, "the scene".',
+  worker:
+    'Blue-collar trades and service. Dry humor, tired, practical, union break energy.',
+  artsy:
+    'Wynwood creative. Earnest about murals, vinyl, oat milk, "the scene".',
 };
 // CONTEXTS: when a line is said. Writers cover every context for every voice (3 to 5 lines each, more is welcome).
 export const CONTEXTS = {
@@ -84,13 +95,15 @@ export const CONTEXTS = {
   farewell: 'Ends a conversation.',
   remark_weather_hot: 'Comment on brutal heat and humidity.',
   remark_weather_rain: 'Comment on rain.',
-  remark_weather_storm: 'Comment on a thunderstorm or approaching hurricane weather.',
+  remark_weather_storm:
+    'Comment on a thunderstorm or approaching hurricane weather.',
   remark_nice_day: 'Comment on a beautiful day or evening.',
   remark_late_night: 'Comment on being out very late.',
   remark_early_morning: 'Comment on being up at dawn.',
   remark_outfit_good: 'Compliments what the player wears (may use {top}).',
   remark_outfit_bad: 'Mocks or questions what the player wears.',
-  remark_outfit_shirtless: 'Reacts to the player walking around shirtless away from the beach.',
+  remark_outfit_shirtless:
+    'Reacts to the player walking around shirtless away from the beach.',
   remark_outfit_suit: 'Reacts to the player in a suit.',
   remark_car_fancy:
     'Reacts to the player getting out of or driving an expensive car (may use {car}, {carColor}).',
@@ -108,10 +121,13 @@ export const CONTEXTS = {
   honked_angry: 'Yells back at a driver who honked at them.',
   near_miss_car: 'A car almost hits them.',
   gunfire_flee: 'Gunshots nearby: they run. Shouted, short.',
-  gunfire_freeze: 'Gunshots nearby: they freeze or duck. Whispered or panicked.',
-  gunfire_fight: 'Gunshots nearby: they stand their ground or go at the shooter.',
+  gunfire_freeze:
+    'Gunshots nearby: they freeze or duck. Whispered or panicked.',
+  gunfire_fight:
+    'Gunshots nearby: they stand their ground or go at the shooter.',
   gun_pointed_at: 'The player aims a gun at them.',
-  call_911: 'On the phone with the emergency operator, describing what is happening.',
+  call_911:
+    'On the phone with the emergency operator, describing what is happening.',
   filming: 'Filming an incident on their phone, narrating.',
   crash_gawk: 'Standing at a car crash, looking on.',
   help_injured: 'Kneeling by an injured person, helping.',
@@ -123,7 +139,8 @@ export const CONTEXTS = {
   threat_backdown: 'The player threatened them and they give in.',
   threat_standup: 'The player threatened them and they refuse to be scared.',
   intruder_scream: 'Finds the player inside their home. Terrified.',
-  intruder_confront: 'Finds the player inside their home. Grabs a bat, stands their ground.',
+  intruder_confront:
+    'Finds the player inside their home. Grabs a bat, stands their ground.',
   tell_police: 'Telling an arriving police officer what they saw.',
   // ---- approaching the player with a purpose
   offer_job:
@@ -131,13 +148,15 @@ export const CONTEXTS = {
   offer_deal: 'Offers to sell something, buy something or a discount.',
   flirt_open: 'Opens a flirt with the player.',
   ask_help: 'Asks the player for a small favor or help.',
-  warn_player: 'Warns the player about something nearby: police, a bad block, a scam, weather.',
+  warn_player:
+    'Warns the player about something nearby: police, a bad block, a scam, weather.',
   ask_directions: 'Asks the player for directions.',
   compliment: 'A sincere compliment to the player, not about clothes.',
   // ---- answers to the dialogue wheel
   reply_friendly: 'The player said something friendly.',
   reply_rude: 'The player was rude to them.',
-  reply_ask_area: 'The player asked what is good around here (may use {district}).',
+  reply_ask_area:
+    'The player asked what is good around here (may use {district}).',
   reply_ask_self: 'The player asked about them (may use {job}, {me}).',
   reply_ask_rumor:
     'The player asked if they heard anything interesting lately. Local gossip, small mysteries.',
@@ -153,7 +172,8 @@ export const CONTEXTS = {
   // ---- alone
   phone_call: 'One side of a phone call overheard on the street.',
   mutter: 'Talking to themselves.',
-  idle_wait: 'Waiting in a line or at a bus stop, making a remark to nobody in particular.',
+  idle_wait:
+    'Waiting in a line or at a bus stop, making a remark to nobody in particular.',
   selfie: 'Taking a selfie or filming themselves.',
 };
 // ROLE BANK (file roles.js): lines tied to what a person is doing for work, any voice.  { <role>: { <context>: [lines] } }
@@ -163,15 +183,38 @@ export const ROLES = {
   coconut_vendor: ['pitch', 'price', 'thanks'],
   icecream_vendor: ['pitch', 'price', 'thanks'],
   churro_vendor: ['pitch', 'price', 'thanks'],
-  coffee_window: ['call_order', 'greet_regular', 'take_order', 'banter', 'closing'],
-  lifeguard: ['whistle_warning', 'all_clear', 'chat', 'rescue', 'tower_off_limits'],
+  coffee_window: [
+    'call_order',
+    'greet_regular',
+    'take_order',
+    'banter',
+    'closing',
+  ],
+  lifeguard: [
+    'whistle_warning',
+    'all_clear',
+    'chat',
+    'rescue',
+    'tower_off_limits',
+  ],
   street_performer: ['patter', 'thanks_tip', 'heckled', 'between_songs'],
   construction: ['banter', 'warn_keep_back', 'lunch', 'complain_boss'],
   delivery_driver: ['in_a_hurry', 'blocked', 'banter', 'wrong_address'],
   car_washer: ['working', 'pitch', 'banter'],
-  domino_player: ['slam', 'trash_talk', 'accuse', 'politics_free_banter', 'invite'],
+  domino_player: [
+    'slam',
+    'trash_talk',
+    'accuse',
+    'politics_free_banter',
+    'invite',
+  ],
   fisherman: ['patience', 'brag', 'nothing_biting', 'advice'],
-  shop_owner_opening: ['hosing_sidewalk', 'greet_morning', 'complain_rent', 'invite_in'],
+  shop_owner_opening: [
+    'hosing_sidewalk',
+    'greet_morning',
+    'complain_rent',
+    'invite_in',
+  ],
   garbage_crew: ['banter', 'early', 'warn'],
   paramedic: ['arrive', 'treating', 'crowd_back', 'leaving'],
   bouncer: ['line_control', 'dress_code', 'refuse', 'vip'],

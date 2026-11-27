@@ -6,7 +6,9 @@ import { withBrowser, startGame } from '../browser.mjs';
 await withBrowser({ width: 1280, height: 720, maxSeconds: 700 }, async (b) => {
   await b.goto('http://127.0.0.1:5200/?mute');
   await startGame(b);
-  await b.eval('(() => { game.timeOfDay = 10.5; game.timeExternal = true; return 1; })()');
+  await b.eval(
+    '(() => { game.timeOfDay = 10.5; game.timeExternal = true; return 1; })()',
+  );
   const spotsOnly = process.argv.includes('--canal');
   const spots = JSON.parse(
     await b.eval(
@@ -76,6 +78,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 700 }, async (b) => {
   rep.freshOn = await b.eval('!!game.waves?.freshOn');
   rep.builds = await b.eval('game.waves?.fresh?.builds');
   rep.errors = [...new Set(b.errors)].slice(0, 10);
-  fs.writeFileSync('docs/v2/reports/water-fresh-ab.json', JSON.stringify(rep, null, 1));
+  fs.writeFileSync(
+    'docs/v2/reports/water-fresh-ab.json',
+    JSON.stringify(rep, null, 1),
+  );
   console.log(JSON.stringify(rep));
 });

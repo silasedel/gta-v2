@@ -15,19 +15,86 @@ import { loadArray } from './pbr.js';
 
 export const WALL_LAYERS = [
   { key: 'stucco', name: 'user_plaster1', neutral: 1, level: 0.86, tile: 1.8 }, // the user's hand-troweled plaster scan (Plaster 1), real-size swirl
-  { key: 'stuccoRough', name: 'user_plaster2', neutral: 0.92, level: 0.8, tile: 1.4 }, // the user's fine sand-finish stucco scan (Plaster 2), tint sets the color
-  { key: 'plaster', name: 'painted_plaster_wall', neutral: 1, level: 0.84, tile: 2.0 },
-  { key: 'plasterWorn', name: 'worn_plaster_wall', neutral: 0.8, level: 0.74, tile: 2.6 },
-  { key: 'paintPeel', name: 'peeling_painted_wall', neutral: 0.75, level: 0.78, tile: 3.2 },
-  { key: 'concrete', name: 'concrete_wall_008', neutral: 0.9, level: 0.74, tile: 3.2 },
-  { key: 'precast', name: 'concrete_panels', neutral: 0.9, level: 0.76, tile: 4.2 },
-  { key: 'brickPaint', name: 'painted_brick', neutral: 1, level: 0.82, tile: 2.2 },
+  {
+    key: 'stuccoRough',
+    name: 'user_plaster2',
+    neutral: 0.92,
+    level: 0.8,
+    tile: 1.4,
+  }, // the user's fine sand-finish stucco scan (Plaster 2), tint sets the color
+  {
+    key: 'plaster',
+    name: 'painted_plaster_wall',
+    neutral: 1,
+    level: 0.84,
+    tile: 2.0,
+  },
+  {
+    key: 'plasterWorn',
+    name: 'worn_plaster_wall',
+    neutral: 0.8,
+    level: 0.74,
+    tile: 2.6,
+  },
+  {
+    key: 'paintPeel',
+    name: 'peeling_painted_wall',
+    neutral: 0.75,
+    level: 0.78,
+    tile: 3.2,
+  },
+  {
+    key: 'concrete',
+    name: 'concrete_wall_008',
+    neutral: 0.9,
+    level: 0.74,
+    tile: 3.2,
+  },
+  {
+    key: 'precast',
+    name: 'concrete_panels',
+    neutral: 0.9,
+    level: 0.76,
+    tile: 4.2,
+  },
+  {
+    key: 'brickPaint',
+    name: 'painted_brick',
+    neutral: 1,
+    level: 0.82,
+    tile: 2.2,
+  },
   { key: 'brick', name: 'user_brick2', neutral: 0.15, level: 0.46, tile: 0.95 }, // the user's weathered brick scan (Brick 2): ~8 cm courses
-  { key: 'coral', name: 'coral_stone_wall', neutral: 0.35, level: 0.7, tile: 2.6 },
+  {
+    key: 'coral',
+    name: 'coral_stone_wall',
+    neutral: 0.35,
+    level: 0.7,
+    tile: 2.6,
+  },
   { key: 'tile', name: 'square_tiled_wall', neutral: 1, level: 0.8, tile: 1.6 },
-  { key: 'corrugated', name: 'corrugated_iron', neutral: 1, level: 0.8, tile: 2.4, metal: 0.55 },
-  { key: 'siding', name: 'white_planks_clean', neutral: 1, level: 0.84, tile: 2.2 },
-  { key: 'cmu', name: 'concrete_block_wall', neutral: 0.9, level: 0.7, tile: 2.4 },
+  {
+    key: 'corrugated',
+    name: 'corrugated_iron',
+    neutral: 1,
+    level: 0.8,
+    tile: 2.4,
+    metal: 0.55,
+  },
+  {
+    key: 'siding',
+    name: 'white_planks_clean',
+    neutral: 1,
+    level: 0.84,
+    tile: 2.2,
+  },
+  {
+    key: 'cmu',
+    name: 'concrete_block_wall',
+    neutral: 0.9,
+    level: 0.7,
+    tile: 2.4,
+  },
   {
     key: 'cladding',
     name: 'exterior_wall_cladding',
@@ -36,14 +103,66 @@ export const WALL_LAYERS = [
     tile: 3.0,
     metal: 0.35,
   },
-  { key: 'marble', name: 'marble_01', neutral: 0.2, level: 0.8, tile: 3.0, rough: 0.6 },
-  { key: 'granite', name: 'granite_tile', neutral: 0.3, level: 0.34, tile: 2.4, rough: 0.6 },
-  { key: 'shutter', name: 'painted_metal_shutter', neutral: 1, level: 0.78, tile: 2.4, metal: 0.4 },
-  { key: 'roofGravel', name: 'tarred_gravel', neutral: 0.3, level: 0.42, tile: 3.0 },
-  { key: 'roofTile', name: 'clay_roof_tiles_02', neutral: 0, level: 0.5, tile: 2.6 },
-  { key: 'roofMetal', name: 'corrugated_iron_02', neutral: 1, level: 0.74, tile: 3.0, metal: 0.6 },
-  { key: 'roofConcrete', name: 'gravel_concrete', neutral: 0.8, level: 0.6, tile: 4.0 },
-  { key: 'roofCoat', name: 'painted_concrete', neutral: 1, level: 0.84, tile: 4.0 },
+  {
+    key: 'marble',
+    name: 'marble_01',
+    neutral: 0.2,
+    level: 0.8,
+    tile: 3.0,
+    rough: 0.6,
+  },
+  {
+    key: 'granite',
+    name: 'granite_tile',
+    neutral: 0.3,
+    level: 0.34,
+    tile: 2.4,
+    rough: 0.6,
+  },
+  {
+    key: 'shutter',
+    name: 'painted_metal_shutter',
+    neutral: 1,
+    level: 0.78,
+    tile: 2.4,
+    metal: 0.4,
+  },
+  {
+    key: 'roofGravel',
+    name: 'tarred_gravel',
+    neutral: 0.3,
+    level: 0.42,
+    tile: 3.0,
+  },
+  {
+    key: 'roofTile',
+    name: 'clay_roof_tiles_02',
+    neutral: 0,
+    level: 0.5,
+    tile: 2.6,
+  },
+  {
+    key: 'roofMetal',
+    name: 'corrugated_iron_02',
+    neutral: 1,
+    level: 0.74,
+    tile: 3.0,
+    metal: 0.6,
+  },
+  {
+    key: 'roofConcrete',
+    name: 'gravel_concrete',
+    neutral: 0.8,
+    level: 0.6,
+    tile: 4.0,
+  },
+  {
+    key: 'roofCoat',
+    name: 'painted_concrete',
+    neutral: 1,
+    level: 0.84,
+    tile: 4.0,
+  },
   {
     key: 'facadeTile',
     name: 'rectangular_facade_tiles',
@@ -53,7 +172,8 @@ export const WALL_LAYERS = [
     rough: 0.7,
   },
 ];
-const ART_GEO_OFF = typeof location !== 'undefined' && /[?&]artgeo=0\b/.test(location.search); // r2-art before/after: palette fade, patchiness, base course off
+const ART_GEO_OFF =
+  typeof location !== 'undefined' && /[?&]artgeo=0\b/.test(location.search); // r2-art before/after: palette fade, patchiness, base course off
 export const WL = Object.fromEntries(WALL_LAYERS.map((l, i) => [l.key, i]));
 export const WIN = {
   punched: 0,
@@ -240,7 +360,9 @@ export function facadeWalls(batch, ring, y0, y1, S, vBase = 0, coll = null) {
       j++;
     } while (j < n && !turn((start + j) % n));
     const minLen =
-      S.type === WIN.curtain || S.type === WIN.ribbon ? 0.9 : Math.max(1.5, S.bayW * 0.62);
+      S.type === WIN.curtain || S.type === WIN.ribbon
+        ? 0.9
+        : Math.max(1.5, S.bayW * 0.62);
     const blank = Lr < minLen || S.type === WIN.blank,
       nb = blank ? 1 : Math.max(1, Math.round(Lr / S.bayW)),
       bw = Lr / nb;
@@ -414,21 +536,22 @@ void facadeEval() {
     float lit = 0.0; vec3 litC = vec3(1.0);
     { // night lighting: each window has a threshold; the lit fraction per building type follows the hour
       float lf = uFLit[prof]; float thr = h4;
-      if (prof == 0) thr = mix(h4, fH2(vec2(cell.y, seed)), 0.65);            // offices: whole floors stay on
+      if (prof == 0) thr = mix(h4, fH2(vec2(cell.y, seed)), 0.3);             // offices: floors lean together, windows still vary (Nov 20: 0.65 lit whole floors as bands)
       // sub-pixel windows (mid / far LOD): light whole clusters of windows (power-of-two groups at least ~1.5 px wide) so a
       // distant tower keeps a random lit pattern instead of averaging to a flat glow
       float farF = smoothstep(0.6, 2.5, px / min(cs.x, cs.y));
-      vec2 kg = min(exp2(ceil(log2(max(vec2(1.0), px * 1.6 / cs)))), vec2(4.0)); // stage 1: clusters at most 4x4 windows (bigger groups lit whole towers white)
+      vec2 kg = min(exp2(ceil(log2(max(vec2(1.0), px * 1.6 / cs)))), vec2(2.0)); // clusters at most 2x2 windows (Nov 20: 4x4 read as blotches)
       vec2 cg = floor(cell / kg);
-      float thrG = prof == 0 ? mix(fH2(cg * 1.31 + seed * 7.0), fH2(vec2(cg.y * 1.7, seed)), 0.6) : fH2(cg * 1.31 + seed * 7.0);
+      float thrG = prof == 0 ? mix(fH2(cg * 1.31 + seed * 7.0), fH2(vec2(cg.y * 1.7, seed)), 0.25) : fH2(cg * 1.31 + seed * 7.0);
       lit = mix(step(thr, lf), step(thrG, lf), farF) * uFNight;
       // stage 1: very far (windows well under a pixel even in clusters): average lit coverage (lit share x glazed share)
       float avgF = smoothstep(4.0, 10.0, px / min(cs.x, cs.y));
-      lit = mix(lit, lf * 0.45 * uFNight, avgF);
+      lit = mix(lit, lf * 0.3 * uFNight, avgF);
       gFFar = smoothstep(0.3, 1.6, px / min(cs.x, cs.y));
       gFLit = lit;
       float warm = fH2(cell * 3.1 + seed + 5.0);
-      litC = prof == 0 || prof == 5 || prof == 4 ? mix(vec3(0.82, 0.92, 1.0), vec3(1.0, 0.95, 0.84), warm * 0.7) : mix(vec3(1.0, 0.66, 0.36), vec3(1.0, 0.88, 0.70), warm);
+      litC = prof == 0 || prof == 5 || prof == 4 ? mix(vec3(0.78, 0.88, 1.0), vec3(1.0, 0.92, 0.78), warm * 0.8) : mix(vec3(1.0, 0.66, 0.36), vec3(1.0, 0.88, 0.70), warm);
+      if ((prof == 0 || prof == 5 || prof == 4) && warm > 0.8) litC = vec3(1.0, 0.72, 0.45); // a few warm desk lamps in the offices
       gFLitC = litC;
       if ((bits & 131072) != 0) { lit = 0.0; gFLit = 0.0; } // abandoned: dark
       if (prof == 1 && warm > 0.84) litC = mix(litC, vec3(0.45, 0.6, 1.0) * (0.75 + 0.5 * fH2(vec2(floor(uFTime * 5.0), h1 * 91.0))), 0.75); // TV glow
@@ -462,6 +585,7 @@ void facadeEval() {
       alb = mix(alb, vec3(0.8, 0.82, 0.84), fin * 0.8);
       rough = mix(mix(0.05 + 0.1 * fVN(pm * 2.0 + cell), 0.14, sp), 0.42, max(mull, fin));
       metal = mix(mix(max(refl, 0.72), 0.55, sp), 0.75, max(mull, fin)); ao = 1.0 - 0.25 * mull; // glass reads as a tinted mirror of the sky
+      rough = max(rough, 0.04 + 0.12 * uFNight * (1.0 - max(mull, fin))); // Nov 20: at night a mirror-smooth curved skin drew the moon / lamps as a hard white vertical streak
       nT = vec3((fVN(cell * 3.7 + seed) - 0.5) * 0.035, (fVN(cell * 5.1 + seed) - 0.5) * 0.035, 1.0); // panes are never perfectly coplanar
       emi = I * tr * (1.0 - mull) * (1.0 - blind * 0.7) * (uFDay * 0.16 + lit * litC * uFGlow) + blindC * blind * lit * litC * 0.35 * uFGlow * (1.0 - mull);
     } else {
@@ -620,7 +744,8 @@ void facadeEval() {
   gFNw = normalize(T * nT.x + Bt * nT.y + Nw * max(nT.z, 0.05));
   { float fMx = max(max(alb.r, alb.g), alb.b), fMn = min(min(alb.r, alb.g), alb.b), fS = (fMx - fMn) / max(fMx, 1e-4); // r2-art: sun-faded paint, linear saturation <= 0.72 (~HSV 0.45 sRGB)
     if (fS > 0.72) alb = mix(vec3(dot(alb, vec3(0.2126, 0.7152, 0.0722))), alb, 0.72 / fS); }
-  gFAlb = min(alb, vec3(0.78)); gFRough = clamp(rough, 0.03, 1.0); gFMetal = clamp(metal, 0.0, 1.0); gFAO = ao; gFEmi = emi * mix(1.0, 0.45, gFFar) + gFFar * gFLit * gFLitC * 0.12 * uFGlow; // distant facades: average glow = lit share x glazed share (the old 1.6x / 0.95 boost lit mid/far blocks solid white at night)
+  gFAlb = min(alb, vec3(0.78)); gFRough = clamp(rough, 0.03, 1.0); gFMetal = clamp(metal, 0.0, 1.0); gFAO = ao; gFEmi = emi * mix(1.0, 0.45, gFFar) + gFFar * gFLit * gFLitC * 0.12 * uFGlow;
+  gFEmi = gFEmi / (1.0 + max(max(gFEmi.r, gFEmi.g), gFEmi.b) * 1.25); // Nov 20: soft limit (~0.8): a lit window never clips to white // distant facades: average glow = lit share x glazed share (the old 1.6x / 0.95 boost lit mid/far blocks solid white at night)
 }
 `;
 
@@ -653,11 +778,18 @@ export function createFacadeMaterial(wall, rooms, shared, extra = null) {
       uFNrm: { value: wall.nrmAO },
       uFRooms: { value: rooms.texture },
       uFGrid: {
-        value: new THREE.Vector4(rooms.cols, rooms.rows, 0.6 / rooms.cell, rooms.cols * rooms.rows),
+        value: new THREE.Vector4(
+          rooms.cols,
+          rooms.rows,
+          0.6 / rooms.cell,
+          rooms.cols * rooms.rows,
+        ),
       },
       uFRoomKind: { value: kinds },
       uFTile: { value: wall.tiles },
-      uFGlass: { value: GLASS_TINTS.map((c) => new THREE.Vector3(c[0], c[1], c[2])) },
+      uFGlass: {
+        value: GLASS_TINTS.map((c) => new THREE.Vector3(c[0], c[1], c[2])),
+      },
       uFLit: shared.uFLit,
       uFNight: shared.uFNight,
       uFDay: shared.uFDay,
@@ -680,10 +812,19 @@ export function createFacadeMaterial(wall, rooms, shared, extra = null) {
           (ART_GEO_OFF ? '#define ART_GEO_OFF\n' : '') +
           FRAG_HEAD.replace('NUM_FLAYERS', String(wall.count)),
       )
-      .replace('#include <map_fragment>', '#include <map_fragment>\n  facadeEval();')
+      .replace(
+        '#include <map_fragment>',
+        '#include <map_fragment>\n  facadeEval();',
+      )
       .replace('#include <color_fragment>', 'diffuseColor.rgb = gFAlb;')
-      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = gFRough;')
-      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = gFMetal;')
+      .replace(
+        '#include <roughnessmap_fragment>',
+        'float roughnessFactor = gFRough;',
+      )
+      .replace(
+        '#include <metalnessmap_fragment>',
+        'float metalnessFactor = gFMetal;',
+      )
       .replace(
         '#include <normal_fragment_maps>',
         '#include <normal_fragment_maps>\n  normal = normalize((viewMatrix * vec4(gFNw, 0.0)).xyz);',
@@ -698,6 +839,7 @@ export function createFacadeMaterial(wall, rooms, shared, extra = null) {
       );
     if (extra) extra(sh, r);
   };
-  mat.customProgramCacheKey = () => 'ps-facade-' + wall.count + (extra ? '-x' : '');
+  mat.customProgramCacheKey = () =>
+    'ps-facade-' + wall.count + (extra ? '-x' : '');
   return mat;
 }

@@ -6,7 +6,16 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { buildProceduralClips } from './proceduralClips.js';
-const R4GAIT = !(typeof location !== 'undefined' && /[?&]r4gait=0/.test(location.search));
+import {
+  canonicalClips,
+  makeFrames,
+  bindClip,
+  groundAndSpeed,
+} from '../npc/arch/anim.js';
+import { trackContact, untrackContact } from '../render/contactShadows.v2.js';
+const R4GAIT = !(
+  typeof location !== 'undefined' && /[?&]r4gait=0/.test(location.search)
+);
 import { addHairShell, makeHairMaterial } from './hairShell.js';
 import {
   loadHumanManifest,
@@ -64,13 +73,17 @@ function makeRig(scene, restClip = null) {
     if (o.isBone && !bones[normBone(o.name)]) bones[normBone(o.name)] = o;
   });
   const rest = {};
-  for (const n in bones) rest[n] = { q: bones[n].quaternion.clone(), p: bones[n].position.clone() };
+  for (const n in bones)
+    rest[n] = { q: bones[n].quaternion.clone(), p: bones[n].position.clone() };
   const rig = { root: scene, bones, rest, restClip };
   if (restClip) {
     // bake the rest clip's first frame into "rest"
     applyClip(rig, restClip, 0);
     for (const n in bones)
-      rest[n] = { q: bones[n].quaternion.clone(), p: bones[n].position.clone() };
+      rest[n] = {
+        q: bones[n].quaternion.clone(),
+        p: bones[n].position.clone(),
+      };
   }
   return rig;
 }
@@ -97,7 +110,8 @@ function applyClip(rig, clip, t) {
   for (const it of clipInterps(clip)) {
     const b = rig.bones[it.node];
     if (!b) continue;
-    if (it.prop === 'quaternion') b.quaternion.fromArray(it.interp.evaluate(t)).normalize();
+    if (it.prop === 'quaternion')
+      b.quaternion.fromArray(it.interp.evaluate(t)).normalize();
     else if (it.prop === 'position' && it.node === 'Hips')
       b.position.fromArray(it.interp.evaluate(t));
   }
@@ -141,7 +155,10 @@ function alignRestTo(rig, ref) {
   ref.root.updateMatrixWorld(true);
   setRest(rig);
   rig.root.updateMatrixWorld(true);
-  const C = new THREE.Quaternion().setFromAxisAngle(UP, facingYaw(rig) - facingYaw(ref));
+  const C = new THREE.Quaternion().setFromAxisAngle(
+    UP,
+    facingYaw(rig) - facingYaw(ref),
+  );
   const order = [
     'LeftShoulder',
     'RightShoulder',
@@ -178,7 +195,10 @@ function alignRestTo(rig, ref) {
     b.updateMatrixWorld(true);
   }
   for (const n in rig.bones)
-    rig.rest[n] = { q: rig.bones[n].quaternion.clone(), p: rig.bones[n].position.clone() };
+    rig.rest[n] = {
+      q: rig.bones[n].quaternion.clone(),
+      p: rig.bones[n].position.clone(),
+    };
 }
 
 // World-space delta retarget: target_world = C * src_world(t) * src_rest^-1 * C^-1 * tgt_rest
@@ -194,11 +214,16 @@ function retarget(src, clip, tgt, opts = {}) {
   setRest(tgt);
   tgt.root.updateMatrixWorld(true);
   const tRest = {};
-  for (const n in tgt.bones) tRest[n] = tgt.bones[n].getWorldQuaternion(new THREE.Quaternion());
+  for (const n in tgt.bones)
+    tRest[n] = tgt.bones[n].getWorldQuaternion(new THREE.Quaternion());
   const tHip0 = tgt.bones.Hips.getWorldPosition(new THREE.Vector3());
   const tYaw = facingYaw(tgt);
-  const hipParentQ = tgt.bones.Hips.parent.getWorldQuaternion(new THREE.Quaternion());
-  const hipParentInv = new THREE.Matrix4().copy(tgt.bones.Hips.parent.matrixWorld).invert();
+  const hipParentQ = tgt.bones.Hips.parent.getWorldQuaternion(
+    new THREE.Quaternion(),
+  );
+  const hipParentInv = new THREE.Matrix4()
+    .copy(tgt.bones.Hips.parent.matrixWorld)
+    .invert();
   const C = new THREE.Quaternion().setFromAxisAngle(UP, tYaw - sYaw),
     Ci = C.clone().invert();
   const ratio = tHip0.y / sHip0.y;
@@ -219,12 +244,17 @@ function retarget(src, clip, tgt, opts = {}) {
     world.clear();
     order.forEach((b, bi) => {
       const n = normBone(b.name);
-      const parentW = b === tgt.bones.Hips ? hipParentQ : world.get(b.parent) || hipParentQ;
+      const parentW =
+        b === tgt.bones.Hips ? hipParentQ : world.get(b.parent) || hipParentQ;
       const w = new THREE.Quaternion();
       const sb = src.bones[n];
       if (sb && (!opts.skip || !opts.skip(n))) {
         sb.getWorldQuaternion(_q1);
-        w.copy(C).multiply(_q1).multiply(sRest[n]).multiply(Ci).multiply(tRest[n]);
+        w.copy(C)
+          .multiply(_q1)
+          .multiply(sRest[n])
+          .multiply(Ci)
+          .multiply(tRest[n]);
       } else {
         w.copy(parentW).multiply(tgt.rest[n].q);
       }
@@ -245,7 +275,10 @@ function retarget(src, clip, tgt, opts = {}) {
         .sub(src.bones.Hips.getWorldPosition(new THREE.Vector3()))
         .applyQuaternion(C)
         .multiplyScalar(ratio);
-      feet[s].push({ z: fp.dot(fwd), y: fb.getWorldPosition(new THREE.Vector3()).y * ratio });
+      feet[s].push({
+        z: fp.dot(fwd),
+        y: fb.getWorldPosition(new THREE.Vector3()).y * ratio,
+      });
     }
   }
   // remove horizontal drift (in-place locomotion)
@@ -262,7 +295,13 @@ function retarget(src, clip, tgt, opts = {}) {
   order.forEach((b, bi) => {
     const n = normBone(b.name);
     if (opts.filter && !opts.filter(n)) return;
-    tracks.push(new THREE.QuaternionKeyframeTrack(b.name + '.quaternion', times, qData[bi]));
+    tracks.push(
+      new THREE.QuaternionKeyframeTrack(
+        b.name + '.quaternion',
+        times,
+        qData[bi],
+      ),
+    );
   });
   if (!opts.filter || opts.filter('Hips')) {
     const pd = new Float32Array(N * 3);
@@ -273,9 +312,19 @@ function retarget(src, clip, tgt, opts = {}) {
         .applyMatrix4(hipParentInv)
         .toArray(pd, i * 3);
     });
-    tracks.push(new THREE.VectorKeyframeTrack(tgt.bones.Hips.name + '.position', times, pd));
+    tracks.push(
+      new THREE.VectorKeyframeTrack(
+        tgt.bones.Hips.name + '.position',
+        times,
+        pd,
+      ),
+    );
   }
-  const out = new THREE.AnimationClip(opts.name || clip.name, clip.duration, tracks);
+  const out = new THREE.AnimationClip(
+    opts.name || clip.name,
+    clip.duration,
+    tracks,
+  );
   out.userData = out.userData || {};
   // gait analysis: stance-foot backward speed (m/s) and phase of left-foot-forward
   if (opts.gait && feet.L.length) {
@@ -374,7 +423,9 @@ async function loadAll() {
 
 function prepareBase(gltf, restClipName, kind, ref) {
   const scene = gltf.scene;
-  const restClip = restClipName ? gltf.animations.find((c) => c.name === restClipName) : null;
+  const restClip = restClipName
+    ? gltf.animations.find((c) => c.name === restClipName)
+    : null;
   const rig = makeRig(scene, restClip);
   if (ref) alignRestTo(rig, ref);
   if (kind === 'male') {
@@ -391,7 +442,8 @@ function prepareBase(gltf, restClipName, kind, ref) {
   // bounds in rest pose (bind geometry)
   const box = new THREE.Box3();
   scene.traverse((o) => {
-    if (!o.isMesh || !o.visible || /Headwear/.test(o.material?.name || '')) return;
+    if (!o.isMesh || !o.visible || /Headwear/.test(o.material?.name || ''))
+      return;
     if (o.isSkinnedMesh) {
       o.skeleton.update();
       o.computeBoundingBox();
@@ -438,10 +490,29 @@ const STY = [
   'kneel',
   'volley',
   'swim',
+  'swimTread',
+  'swimUnder',
 ];
 const _qa = new THREE.Quaternion();
-const GETUP_CLIP = { back: 'getUpBack', fwd: 'getUpFwd', roll: 'getUpRoll', prone: 'getUpProne' };
-const GETUPS = ['getUpBack', 'getUpFwd', 'getUpRoll', 'getUpProne'],
+const GETUP_CLIP = {
+  back: 'getUpBack',
+  fwd: 'getUpFwd',
+  roll: 'getUpRoll',
+  prone: 'getUpProne',
+  lay: 'getUpLay',
+  landHard: 'landHard',
+  landRoll: 'landRoll',
+};
+const ALT_WALKS = ['crouchWalk', 'wadeWalk', 'limpWalk'];
+const GETUPS = [
+    'getUpBack',
+    'getUpFwd',
+    'getUpRoll',
+    'getUpProne',
+    'getUpLay',
+    'landHard',
+    'landRoll',
+  ],
   DEADS = ['deadBack', 'deadFwd'],
   PUNCHES = ['punchR', 'punchL'];
 const FULL_STYLES = new Set([
@@ -454,6 +525,8 @@ const FULL_STYLES = new Set([
   'kneel',
   'volley',
   'swim',
+  'swimTread',
+  'swimUnder',
 ]);
 const findClip = (gl, name) =>
   gl?.animations.find((c) => c.name.toLowerCase() === name.toLowerCase());
@@ -488,9 +561,96 @@ function buildClipsFor(B, g, sources, procClips) {
         console.warn('[characters] proc retarget failed', name, e);
       }
     }
+  // Nov 21 (NPC agent's recipe, docs/v2/CONVENTIONS.md): swim with the captured Quaternius crawl the NPC swimmers use,
+  // bound to this rig. The default since the South Beach shelf check (polish Nov 21, tools/v2/combat/swim.mjs); the
+  // body rides 5 cm higher with it (main.js, PLAYER_CRAWL) so the head stays out of the water. ?playerswim=proc = old
+  if (CRAWL_SWIM) {
+    try {
+      tgt.root.updateMatrixWorld(true);
+      const hipH = tgt.bones.Hips
+        ? tgt.bones.Hips.getWorldPosition(_v1).y
+        : 0.98;
+      const F = makeFrames({ bones: tgt.bones, root: tgt.root });
+      const c = bindClip(
+        { bones: tgt.bones, root: tgt.root },
+        F,
+        swimTake(),
+        hipH,
+      );
+      if (c) C.swim = c;
+    } catch (e) {
+      console.warn('[characters] swim crawl bind failed', e);
+    }
+  }
+  // Nov 21 pm captured takes (anim.js addCapturedNov21, tools/v2/npcs/bake_cmu.mjs / bake_ual.mjs) bound to this rig:
+  // treading water and the breaststroke under water, the crouch (sneak) walk and idle, wading, a limp, the ladder
+  // and the grapple base clips
+  if (CAPTURED_NOV21) {
+    try {
+      tgt.root.updateMatrixWorld(true);
+      const hipH = tgt.bones.Hips
+        ? tgt.bones.Hips.getWorldPosition(_v1).y
+        : 0.98;
+      const rig = { bones: tgt.bones, root: tgt.root };
+      const F = makeFrames(rig);
+      const inv = new THREE.Matrix4().copy(tgt.root.matrixWorld).invert();
+      const restFoot = tgt.bones.LeftFoot &&
+        tgt.bones.LeftToeBase && {
+          ankle: tgt.bones.LeftFoot.getWorldPosition(
+            new THREE.Vector3(),
+          ).applyMatrix4(inv).y,
+          toe: tgt.bones.LeftToeBase.getWorldPosition(
+            new THREE.Vector3(),
+          ).applyMatrix4(inv).y,
+        };
+      const canon = canonicalClips();
+      for (const [name, src] of PLAYER_CAPTURED) {
+        if (!canon[src]) continue;
+        const c = bindClip(rig, F, { ...canon[src], name }, hipH);
+        if (restFoot && canon[src].ground) groundAndSpeed(rig, F, c, restFoot);
+        C[name] = c;
+      }
+    } catch (e) {
+      console.warn('[characters] captured Nov 21 bind failed', e);
+    }
+  }
   if (!C.idle && C.idle2) C.idle = C.idle2;
   if (!C.walk && C.walk2) C.walk = C.walk2;
   if (!C.sprint && C.run) C.sprint = C.run;
+}
+const CRAWL_SWIM = !/[?&]playerswim=proc\b/.test(
+  globalThis.location?.search || '',
+);
+export const PLAYER_CRAWL = CRAWL_SWIM;
+// '?capanim=0': without the Nov 21 pm captured takes on the player (no tread / under-water strokes, crouch, wade, limp)
+const CAPTURED_NOV21 = !/[?&]capanim=0\b/.test(
+  globalThis.location?.search || '',
+);
+// [player clip name, canonical clip (anim.js)]
+const PLAYER_CAPTURED = [
+  ['swimTread', 'swim_idle'],
+  ['swimUnder', 'swim_under'],
+  ['crouchWalk', 'crouch_walk'],
+  ['crouchIdle', 'crouch_idle'],
+  ['wadeWalk', 'walk_wade'],
+  ['limpWalk', 'walk_limp'],
+  ['ladderClimb', 'ladder_climb'],
+  ['grabPull', 'grab_pull'],
+  ['struggle', 'struggle'],
+  ['breakFree', 'break_free'],
+  ['shovedCap', 'shoved_cap'],
+  ['thrown', 'thrown'],
+  ['diveTackle', 'dive_tackle'],
+  // Nov 22 falls (ragdoll.v2.js): the captured face-up get-up, the hard landing and the landing roll
+  ['getUpLay', 'lay_to_idle'],
+  ['landHard', 'land_hard'],
+  ['landRoll', 'roll_land'],
+];
+let _swimTake = null;
+// the captured crawl, converted once
+function swimTake() {
+  if (!_swimTake) _swimTake = canonicalClips().swim_ual;
+  return _swimTake;
 }
 
 // ---------- MPFB human library ----------
@@ -515,7 +675,8 @@ function prepareHumanBase(gltf, entry) {
       o.computeBoundingBox();
       const bb = o.boundingBox.clone().applyMatrix4(o.matrixWorld);
       box.union(bb);
-      if (o.material?.name === 'Human.body' || o.material?.name === 'skinS') skin = bb;
+      if (o.material?.name === 'Human.body' || o.material?.name === 'skinS')
+        skin = bb;
     }
   });
   const headB = rig.bones.Head.getWorldPosition(new THREE.Vector3());
@@ -567,7 +728,8 @@ async function ensureHuman(entry) {
   // all MPFB people share one skeleton layout: retarget once (reference person), then share the rotation
   // tracks and only rescale the hips translation per person -> ~1 ms instead of ~150 ms per person
   const ref = LIB.humanRef;
-  if (ref && ref.rig.bones.Hips.name === B.rig.bones.Hips.name) shareClips(ref, B);
+  if (ref && ref.rig.bones.Hips.name === B.rig.bones.Hips.name)
+    shareClips(ref, B);
   else {
     buildClipsFor(B, LIB.srcG, LIB.sources, LIB.procClips);
     if (!LIB.humanRef) LIB.humanRef = B;
@@ -645,7 +807,8 @@ async function initHumans() {
   const t0 = performance.now();
   // initial set: the player + a spread of every zone, rest streams in the background
   const byZone = {};
-  for (const p of people) if (p.id !== 'player') (byZone[p.zone] ||= []).push(p);
+  for (const p of people)
+    if (p.id !== 'player') (byZone[p.zone] ||= []).push(p);
   const first = [people.find((p) => p.id === 'player')].filter(Boolean);
   const zones = Object.keys(byZone);
   for (let i = 0; first.length < INITIAL_HUMANS; i++) {
@@ -660,7 +823,9 @@ async function initHumans() {
     if (!added) break;
   }
   if (first[0]) await ensureHuman(first[0]).catch(() => null); // the reference skeleton (player) first
-  await Promise.all(first.slice(1).map((e) => ensureHuman(e).catch(() => null)));
+  await Promise.all(
+    first.slice(1).map((e) => ensureHuman(e).catch(() => null)),
+  );
   console.log(
     '[humans] initial',
     LIB.humans.size,
@@ -700,7 +865,9 @@ function pickHuman(variant, seed, opts) {
   if (!LIB.humans || !LIB.humans.size) return null;
   if (variant === 'player') return LIB.humans.get('player') || null;
   const r = rng(seed * 11 + 1);
-  const want = zonePool(opts.outfit || opts.zone || (opts.beach ? 'beach' : 'casual'));
+  const want = zonePool(
+    opts.outfit || opts.zone || (opts.beach ? 'beach' : 'casual'),
+  );
   const zsel = want[Math.floor(r() * want.length)];
   const pool = [...LIB.humans.values()].filter((b) => b.entry.id !== 'player');
   let cands = pool.filter((b) => b.entry.zone === zsel);
@@ -713,7 +880,10 @@ function pickHuman(variant, seed, opts) {
   const g = opts.gender ? (String(opts.gender)[0] === 'f' ? 'f' : 'm') : null;
   if (g) {
     let gc = cands.filter((b) => b.entry.gender === g);
-    if (!gc.length) gc = pool.filter((b) => b.entry.gender === g && want.includes(b.entry.zone));
+    if (!gc.length)
+      gc = pool.filter(
+        (b) => b.entry.gender === g && want.includes(b.entry.zone),
+      );
     if (!gc.length) gc = pool.filter((b) => b.entry.gender === g);
     if (gc.length) cands = gc;
   }
@@ -722,7 +892,10 @@ function pickHuman(variant, seed, opts) {
     let ex = cands.filter((b) => !opts.exclude.has(b.entry.id));
     if (!ex.length)
       ex = pool.filter(
-        (b) => want.includes(b.entry.zone) && okG(b) && !opts.exclude.has(b.entry.id),
+        (b) =>
+          want.includes(b.entry.zone) &&
+          okG(b) &&
+          !opts.exclude.has(b.entry.id),
       );
     if (!ex.length && opts.outfit !== 'business' && opts.outfit !== 'beach')
       ex = pool.filter(
@@ -743,21 +916,25 @@ const HAIR_NATURAL = {
   grey: [0x8f8a80, 0xb5b0a6, 0x6e6a64],
 };
 const G_BRIGHT = [
-  0xe07f68, 0x2f8a86, 0xe6b3b5, 0xa6d3bf, 0x9cc1de, 0xe8d78a, 0xb8a8d2, 0x5fb3b8, 0xe89a85,
-  0xb5443e, 0xc9a043, 0x2a6fb5, 0xf0ede6,
+  0xe07f68, 0x2f8a86, 0xe6b3b5, 0xa6d3bf, 0x9cc1de, 0xe8d78a, 0xb8a8d2,
+  0x5fb3b8, 0xe89a85, 0xb5443e, 0xc9a043, 0x2a6fb5, 0xf0ede6,
 ];
 const G_NEUTRAL = [
-  0xf0ede6, 0xe9e1cf, 0xd6c4a0, 0x2a3442, 0x5a6450, 0x3a3a3c, 0xb5a385, 0x1f1f21, 0x8e9094,
-  0xa95d3d, 0x6b7a8f,
+  0xf0ede6, 0xe9e1cf, 0xd6c4a0, 0x2a3442, 0x5a6450, 0x3a3a3c, 0xb5a385,
+  0x1f1f21, 0x8e9094, 0xa95d3d, 0x6b7a8f,
 ];
 const G_SHORTS = [
-  0xb5a385, 0x5d7598, 0x1f2a3c, 0x5a6450, 0x2a3442, 0x1f1f21, 0xd6c4a0, 0xf0ede6, 0x8e9094,
+  0xb5a385, 0x5d7598, 0x1f2a3c, 0x5a6450, 0x2a3442, 0x1f1f21, 0xd6c4a0,
+  0xf0ede6, 0x8e9094,
 ];
 function humanGarment(kind, r, zone) {
   const p = (a) => a[Math.floor(r() * a.length) % a.length];
   if (zone === 'cop' || kind === 'copshirt' || kind === 'coptrousers')
     return {
-      c: kind === 'coptrousers' || kind === 'shorts' || kind === 'trousers' ? 0x151c2c : 0x1d2a45,
+      c:
+        kind === 'coptrousers' || kind === 'shorts' || kind === 'trousers'
+          ? 0x151c2c
+          : 0x1d2a45,
       pat: 0,
     };
   if (/bikini|briefs|trunks|boardshorts/.test(kind)) {
@@ -770,7 +947,10 @@ function humanGarment(kind, r, zone) {
   }
   if (kind === 'shorts') return { c: p(G_SHORTS), pat: 0 };
   if (zone === 'nightlife' || zone === 'night')
-    return { c: p([0x1f1f21, 0x3a3a3c, 0x5a1f2e, 0x2a3442, 0xf0ede6, 0x3b2a4a]), pat: 0 };
+    return {
+      c: p([0x1f1f21, 0x3a3a3c, 0x5a1f2e, 0x2a3442, 0xf0ede6, 0x3b2a4a]),
+      pat: 0,
+    };
   return {
     c: r() < 0.5 ? p(G_BRIGHT) : p(G_NEUTRAL),
     pat: r() < 0.18 ? 1 : 0,
@@ -794,12 +974,18 @@ function humanMaterials(base, seed, zone, variant) {
           : r() < 0.7
             ? HAIR_NATURAL.dark
             : HAIR_NATURAL.brown;
-    const hairC = variant === 'player' ? 0x15100c : hairSet[Math.floor(r() * hairSet.length)];
+    const hairC =
+      variant === 'player'
+        ? 0x15100c
+        : hairSet[Math.floor(r() * hairSet.length)];
     const pal = [];
     pal[2] = hairC;
     const garments = {};
     for (const g of e.garments || []) {
-      const c = g.kind === 'vest' ? { c: 0xc8f020, pat: 0 } : humanGarment(g.kind, r, zone);
+      const c =
+        g.kind === 'vest'
+          ? { c: 0xc8f020, pat: 0 }
+          : humanGarment(g.kind, r, zone);
       if (pal[g.slot] === undefined) pal[g.slot] = c.c;
       garments[g.slot] = g.kind;
     }
@@ -831,7 +1017,8 @@ function humanMaterials(base, seed, zone, variant) {
         : r() < 0.7
           ? HAIR_NATURAL.dark
           : HAIR_NATURAL.brown;
-  const hairC = variant === 'player' ? 0x15100c : hairSet[Math.floor(r() * hairSet.length)];
+  const hairC =
+    variant === 'player' ? 0x15100c : hairSet[Math.floor(r() * hairSet.length)];
   for (const [name, em] of Object.entries(e.materials || {})) {
     if (em.k === 'skin') out[name] = base.shared[name] ||= makeSkinMat(em);
     else if (em.k === 'hair') out[name] = makeHairMat(em, hairC);
@@ -855,7 +1042,9 @@ function restyleHuman(garments, seed, zone) {
     for (const slot in garments.slots) {
       const k = garments.slots[slot];
       if (k === 'vest') continue;
-      pal[+slot].setHex((zone === 'cop' ? { c: 0x1c2a44 } : humanGarment(k, r, zone)).c);
+      pal[+slot].setHex(
+        (zone === 'cop' ? { c: 0x1c2a44 } : humanGarment(k, r, zone)).c,
+      );
     }
     return;
   }
@@ -882,11 +1071,13 @@ export async function preloadCharacters(game) {
       g.soldier.animations.find((c) => c.name === 'TPose'),
     );
   if (g.xbot) sources.xbot = makeRig(g.xbot.scene, null);
-  if (sources.soldier && sources.xbot) alignRestTo(sources.soldier, sources.xbot);
+  if (sources.soldier && sources.xbot)
+    alignRestTo(sources.soldier, sources.xbot);
   const procClips = sources.xbot ? buildProceduralClips(sources.xbot) : {};
   const bases = {};
   if (g.rpm) bases.male = prepareBase(g.rpm, null, 'male', sources.xbot);
-  if (g.michelle) bases.female = prepareBase(g.michelle, 'TPose', 'female', sources.xbot);
+  if (g.michelle)
+    bases.female = prepareBase(g.michelle, 'TPose', 'female', sources.xbot);
   for (const key in bases) buildClipsFor(bases[key], g, sources, procClips);
   LIB = {
     bases,
@@ -974,7 +1165,9 @@ export async function preloadCharacters(game) {
         Object.fromEntries(
           Object.entries(b.clips).map(([n, c]) => [
             n,
-            c.userData.speed ? +c.userData.speed.toFixed(2) : +c.duration.toFixed(2),
+            c.userData.speed
+              ? +c.userData.speed.toFixed(2)
+              : +c.duration.toFixed(2),
           ]),
         ),
       ]),
@@ -986,8 +1179,34 @@ export async function preloadCharacters(game) {
 // Another hero on the Nico rig (Mari, src/player/mari): loaded on demand after boot, the same way as the Tripo Nico
 // above (rest aligned to the clip source, every clip retargeted). preload() returns { gltf, meta, tex }.
 // createCharacter(game, { variant: 'player', hero: id }) then builds that hero.
-export async function loadHeroBase(id, preload) {
-  if (!LIB || LIB.failed || !LIB.sources?.xbot) return null;
+// The shared library a hero is retargeted onto: loaded if it is not yet, and repaired if a fetch failed. Nov 21: a
+// single failed Xbot.glb fetch (the dev server loaded by many test browsers) left no reference rig, and Mari stayed
+// "unavailable" for the whole session. Returns the reason it is still missing, or '' when it is ready.
+async function ensureLibrary(game) {
+  if (LIB?.failed) LIB = null; // every base model failed: try the whole load once more
+  if (!LIB) await preloadCharacters(game || null);
+  if (!LIB || LIB.failed) return 'character library failed to load';
+  if (!LIB.sources?.xbot) {
+    const g = await new GLTFLoader().loadAsync(BASE + 'Xbot.glb').catch((e) => {
+      console.warn('[characters] Xbot.glb retry failed', e);
+      return null;
+    });
+    if (!g) return 'Xbot.glb (reference rig) did not load';
+    LIB.sources ||= {};
+    LIB.sources.xbot = makeRig(g.scene, null);
+    if (LIB.srcG) LIB.srcG.xbot = g;
+    if (!LIB.procClips || !Object.keys(LIB.procClips).length)
+      LIB.procClips = buildProceduralClips(LIB.sources.xbot);
+  }
+  return '';
+}
+
+export async function loadHeroBase(id, preload, game) {
+  const missing = await ensureLibrary(game || LIB?.game);
+  if (missing) {
+    console.warn('[hero]', id, 'not loaded:', missing);
+    return null;
+  }
   LIB.heroes ||= {};
   if (LIB.heroes[id]) return LIB.heroes[id];
   const A = await preload();
@@ -1086,11 +1305,17 @@ function buildMaleSet(base, o) {
     if (!m.isMesh) return;
     const mat = m.material;
     const n = mat.name || '';
-    if (n === 'CharHair') set[n] = o.hairStyle ? makeHairMaterial(o.hair) : null;
+    if (n === 'CharHair')
+      set[n] = o.hairStyle ? makeHairMaterial(o.hair) : null;
     else if (/Headwear/.test(n))
       set[n] = null; // hide the hat
     else if (/Outfit_Top/.test(n))
-      set[n] = set.__top = makeTopMaterial(mat, m.geometry, o, limbIndices(m.skeleton));
+      set[n] = set.__top = makeTopMaterial(
+        mat,
+        m.geometry,
+        o,
+        limbIndices(m.skeleton),
+      );
     else if (/Outfit_Bottom/.test(n))
       set[n] = set.__bottom = makeRecolorMaterial(
         mat,
@@ -1265,7 +1490,8 @@ export function createCharacter(game, opts = {}) {
   const seed = opts.seed ?? 0;
   if (!LIB || LIB.failed) return fallbackCharacter(variant);
   const r = rng(seed * 7 + 3);
-  const zone0 = opts.outfit || opts.zone || (opts.beach ? 'beach' : 'residential');
+  const zone0 =
+    opts.outfit || opts.zone || (opts.beach ? 'beach' : 'residential');
   const personaName = opts.personality || null;
   let persona = personaName ? PERSONAS[personaName] || PERSONAS.calm : null;
   let base = opts.noHuman ? null : pickHuman(variant, seed, opts);
@@ -1275,7 +1501,8 @@ export function createCharacter(game, opts = {}) {
   const isHuman = !!base && !isNico;
   if (!base) {
     base = LIB.bases.male;
-    if (variant === 'ped' && LIB.bases.female && (r() < 0.3 || !base)) base = LIB.bases.female;
+    if (variant === 'ped' && LIB.bases.female && (r() < 0.3 || !base))
+      base = LIB.bases.female;
     if (!base) base = LIB.bases.female;
   }
   const model = SkeletonUtils.clone(base.scene);
@@ -1342,7 +1569,10 @@ export function createCharacter(game, opts = {}) {
     variant === 'player'
       ? base.targetH || 1.8
       : isHuman
-        ? (base.entry.gender === 'f' ? 1.53 + hmac * 0.42 : 1.63 + hmac * 0.42) + (r() - 0.5) * 0.03
+        ? (base.entry.gender === 'f'
+            ? 1.53 + hmac * 0.42
+            : 1.63 + hmac * 0.42) +
+          (r() - 0.5) * 0.03
         : base.kind === 'female'
           ? 1.55 + r() * 0.23
           : 1.64 + r() * 0.31;
@@ -1358,22 +1588,30 @@ export function createCharacter(game, opts = {}) {
   let accGroup = null;
   let copGear = null;
   let carryCase = null;
-  const headBone = base.rig.bones.Head ? model.getObjectByName(base.rig.bones.Head.name) : null;
+  const headBone = base.rig.bones.Head
+    ? model.getObjectByName(base.rig.bones.Head.name)
+    : null;
   // female base: tone down the stylised head size + vary proportions (bone scale is not animated)
-  if (base.kind === 'female' && headBone) headBone.scale.setScalar(0.8 + r() * 0.1);
+  if (base.kind === 'female' && headBone)
+    headBone.scale.setScalar(0.8 + r() * 0.1);
   if (base.kind === 'female') {
-    const sp = base.rig.bones.Spine1 ? model.getObjectByName(base.rig.bones.Spine1.name) : null;
+    const sp = base.rig.bones.Spine1
+      ? model.getObjectByName(base.rig.bones.Spine1.name)
+      : null;
     if (sp) {
       const k = 0.92 + r() * 0.18;
       sp.scale.set(k, 1, k);
-      const s2 = base.rig.bones.Spine2 ? model.getObjectByName(base.rig.bones.Spine2.name) : null;
+      const s2 = base.rig.bones.Spine2
+        ? model.getObjectByName(base.rig.bones.Spine2.name)
+        : null;
       if (s2) s2.scale.set(1 / k, 1, 1 / k);
     }
   }
   const handBone = base.rig.bones.RightHand
     ? model.getObjectByName(base.rig.bones.RightHand.name)
     : null;
-  const shortHair = isHuman && (!base.entry.hair || /^short/.test(base.entry.hair));
+  const shortHair =
+    isHuman && (!base.entry.hair || /^short/.test(base.entry.hair));
   if (
     variant === 'ped' &&
     (base.kind === 'male' || (isHuman && shortHair)) &&
@@ -1381,10 +1619,19 @@ export function createCharacter(game, opts = {}) {
     base.headTop
   ) {
     try {
-      const acc = makeHeadAccessories(rng(seed * 13 + 5), zone0 === 'beach', true);
+      const acc = makeHeadAccessories(
+        rng(seed * 13 + 5),
+        zone0 === 'beach',
+        true,
+      );
       if (zone0 === 'business' || zone0 === 'cop') acc.group.clear();
       if (acc.group.children.length)
-        attachToBone(headBone, base.rig.bones.Head.matrixWorld, base.headTop, acc.group);
+        attachToBone(
+          headBone,
+          base.rig.bones.Head.matrixWorld,
+          base.headTop,
+          acc.group,
+        );
       accGroup = acc.group;
       if (acc.kinds.some((k) => k !== 'sunglasses' && k !== 'headphones'))
         model.traverse((m) => {
@@ -1533,7 +1780,8 @@ export function createCharacter(game, opts = {}) {
     const airborne = !dead && !driving && anim.grounded === false;
     const speed = dead || driving ? 0 : Math.max(0, anim.speed || 0);
     // low-pass anim speed; ignore brief dips (prevents 'pausing in place' when the controller speed flickers)
-    if (speed < st.s * 0.6 && !dead && !driving && !airborne) st.dipT = (st.dipT || 0) + dt;
+    if (speed < st.s * 0.6 && !dead && !driving && !airborne)
+      st.dipT = (st.dipT || 0) + dt;
     else st.dipT = 0;
     const sIn = st.dipT > 0 && st.dipT < 0.18 ? st.s : speed;
     st.s = approach(st.s, sIn, sIn > st.s ? 8 : 5, dt);
@@ -1570,7 +1818,13 @@ export function createCharacter(game, opts = {}) {
 
     // punch trigger (alternating jabs)
     const p = !!anim.punch;
-    if (p && !st.prevPunch && !dead && !driving && (st.punchT < 0 || st.punchT > 0.22)) {
+    if (
+      p &&
+      !st.prevPunch &&
+      !dead &&
+      !driving &&
+      (st.punchT < 0 || st.punchT > 0.22)
+    ) {
       st.punchT = 0;
       st.punchName = st.punchName === 'punchR' ? 'punchL' : 'punchR';
     }
@@ -1581,7 +1835,9 @@ export function createCharacter(game, opts = {}) {
       const dur = pc ? pc.duration : 0.5;
       st.punchT += dt;
       if (st.punchT > dur) st.punchT = -1;
-      else punchW = Math.min(1, st.punchT / 0.05) * Math.min(1, (dur - st.punchT) / 0.14);
+      else
+        punchW =
+          Math.min(1, st.punchT / 0.05) * Math.min(1, (dur - st.punchT) / 0.14);
     }
 
     // locomotion weights by speed
@@ -1590,19 +1846,22 @@ export function createCharacter(game, opts = {}) {
     const guN = anim.getUp ? GETUP_CLIP[anim.getUp] || 'getUpBack' : null;
     if (guN && anim.getUp !== st.getUpPrev && A[guN]) {
       st.getUpName = guN;
-      st.getUpT = 0;
+      st.getUpT = anim.getUpStart || 0; // ragdoll.v2.js: the landing roll starts past its dive
     }
     st.getUpPrev = anim.getUp || null;
     let gw = 0;
     if (st.getUpName) {
       const gd = C[st.getUpName].duration;
-      st.getUpT += dt;
+      st.getUpT += dt * (anim.getUpRate || 1); // ragdoll.v2.js hurry()
       gw = st.getUpT < gd - 0.3 ? 1 : Math.max(0, (gd - st.getUpT) / 0.3);
       if (st.getUpT > gd) st.getUpName = null;
     }
     for (const gn of GETUPS)
       if (A[gn]) {
-        setT(A[gn], gn === st.getUpName ? Math.min(st.getUpT, C[gn].duration - 0.001) : 0);
+        setT(
+          A[gn],
+          gn === st.getUpName ? Math.min(st.getUpT, C[gn].duration - 0.001) : 0,
+        );
         setW(A[gn], gn === st.getUpName ? gw : 0);
       }
     const base = (1 - st.dead) * (1 - st.drive) * (1 - gw);
@@ -1652,9 +1911,18 @@ export function createCharacter(game, opts = {}) {
       st.phase = (st.phase + (dt * effS) / Math.max(D, 0.3)) % 1;
       if (character) character.gaitPhase = st.phase; // phase 0 = left foot plant, 0.5 = right (nico/pose.js layers on it)
       // foot plants at phase 0 (left) and 0.5 (right) -> footstep events for the player
-      if (variant === 'player' && game?.emit && locoW * wsum > 0.35 && anim.grounded !== false) {
-        const crossed = (a, b, x) => (a <= b ? a < x && b >= x : a < x || b >= x);
-        if (crossed(prevPh, st.phase, 0.5) || crossed(prevPh, st.phase, 0.999)) {
+      if (
+        variant === 'player' &&
+        game?.emit &&
+        locoW * wsum > 0.35 &&
+        anim.grounded !== false
+      ) {
+        const crossed = (a, b, x) =>
+          a <= b ? a < x && b >= x : a < x || b >= x;
+        if (
+          crossed(prevPh, st.phase, 0.5) ||
+          crossed(prevPh, st.phase, 0.999)
+        ) {
           const pp = root.position;
           let surface = 'concrete';
           try {
@@ -1678,6 +1946,32 @@ export function createCharacter(game, opts = {}) {
         }
       }
     }
+    // alternate walk / idle (captured, Nov 21 pm): crouched (sneak), wading deep, or limping on a hurt leg; cross-faded
+    // over the regular walk and idle at the same gait phase
+    const altWalk =
+      anim.crouch && A.crouchWalk
+        ? 'crouchWalk'
+        : anim.wading && A.wadeWalk
+          ? 'wadeWalk'
+          : anim.limp && A.limpWalk
+            ? 'limpWalk'
+            : null;
+    if (altWalk) st.altWalk = altWalk;
+    st.altW = approach(st.altW || 0, altWalk ? 1 : 0, 6, dt);
+    if (st.altW < 0.01 && !altWalk) st.altWalk = null;
+    const altW = st.altW;
+    for (const an of ALT_WALKS)
+      if (A[an]) {
+        const on = an === st.altWalk && altW > 0.001;
+        if (on) setT(A[an], st.phase * C[an].duration);
+        setW(A[an], on ? ws[0] * locoW * altW : 0);
+      }
+    const crouchIdleW = anim.crouch || st.altWalk === 'crouchWalk' ? altW : 0;
+    if (A.crouchIdle) {
+      setT(A.crouchIdle, st.idleT % C.crouchIdle.duration);
+      setW(A.crouchIdle, idleW * locoW * crouchIdleW);
+    }
+    if (altW > 0.001) ws[0] *= 1 - altW;
     for (let i = 0; i < loco.length; i++) {
       const l = loco[i],
         a = A[l.n];
@@ -1695,7 +1989,8 @@ export function createCharacter(game, opts = {}) {
       }
       anim = Object.assign({}, anim, { idleStyle: st.pIdle });
     }
-    const wantStyle = STY.includes(anim.idleStyle) && A[anim.idleStyle] ? anim.idleStyle : null;
+    const wantStyle =
+      STY.includes(anim.idleStyle) && A[anim.idleStyle] ? anim.idleStyle : null;
     if (wantStyle && wantStyle !== st.styleName) {
       if (st.styleW < 0.05 || !st.styleName) st.styleName = wantStyle;
     }
@@ -1717,11 +2012,12 @@ export function createCharacter(game, opts = {}) {
       ws.forEach((w, i) => {
         ws[i] = w * (1 - st.styleW);
       });
-    if (cower) for (let i = 0; i < loco.length; i++) setW(A[loco[i].n], ws[i] * locoW);
+    if (cower)
+      for (let i = 0; i < loco.length; i++) setW(A[loco[i].n], ws[i] * locoW);
     const idleA = A[idleName];
     if (idleA) {
       setT(idleA, st.idleT % idleA.getClip().duration);
-      setW(idleA, idleW * locoW * (1 - styleW));
+      setW(idleA, idleW * locoW * (1 - styleW) * (1 - crouchIdleW));
     }
     // upper-body overlays: phone call, dog leash; one-shots: hit reaction, throw
     st.callW = approach(st.callW || 0, anim.call ? 1 : 0, 4, dt);
@@ -1753,7 +2049,8 @@ export function createCharacter(game, opts = {}) {
       if (st.hitT >= 0) {
         st.hitT += dt;
         if (st.hitT > d) st.hitT = -1;
-        else hw = Math.min(1, st.hitT / 0.04) * Math.min(1, (d - st.hitT) / 0.2);
+        else
+          hw = Math.min(1, st.hitT / 0.04) * Math.min(1, (d - st.hitT) / 0.2);
       }
       setT(A.hitReact, Math.max(0, Math.min(st.hitT, d - 0.001)));
       setW(A.hitReact, hw * 6 * base);
@@ -1766,14 +2063,17 @@ export function createCharacter(game, opts = {}) {
       if (st.throwT >= 0) {
         st.throwT += dt;
         if (st.throwT > d) st.throwT = -1;
-        else tw = Math.min(1, st.throwT / 0.15) * Math.min(1, (d - st.throwT) / 0.3);
+        else
+          tw =
+            Math.min(1, st.throwT / 0.15) * Math.min(1, (d - st.throwT) / 0.3);
       }
       setT(A.throwDisc, Math.max(0, Math.min(st.throwT, d - 0.001)));
       setW(A.throwDisc, tw * 5 * base);
     }
     if (phone)
       phone.visible =
-        ((st.styleName === 'phone' || st.styleName === 'film') && st.styleW > 0.4) ||
+        ((st.styleName === 'phone' || st.styleName === 'film') &&
+          st.styleW > 0.4) ||
         st.callW > 0.4;
     // hands-up flailing while fleeing (upper-body overlay)
     st.upW = approach(st.upW, anim.handsUp && s > 1 ? 1 : 0, 6, dt);
@@ -1784,7 +2084,9 @@ export function createCharacter(game, opts = {}) {
 
     // air
     const airW = base * st.air;
-    const jf = anim.jumping ? THREE.MathUtils.smoothstep(st.airT, 0.45, 0.9) : 1;
+    const jf = anim.jumping
+      ? THREE.MathUtils.smoothstep(st.airT, 0.45, 0.9)
+      : 1;
     if (A.jump) {
       setT(A.jump, Math.min(st.jumpT, C.jump.duration - 0.001));
       setW(A.jump, airW * (1 - jf));
@@ -1808,7 +2110,10 @@ export function createCharacter(game, opts = {}) {
     for (const pn of PUNCHES)
       if (A[pn]) {
         setT(A[pn], pn === st.punchName && st.punchT >= 0 ? st.punchT : 0);
-        setW(A[pn], pn === st.punchName ? punchW * 8 * (1 - st.dead) * (1 - st.drive) : 0);
+        setW(
+          A[pn],
+          pn === st.punchName ? punchW * 8 * (1 - st.dead) * (1 - st.drive) : 0,
+        );
       }
     // squared-up guard stance (peds fighting back)
     st.guardW = approach(st.guardW, anim.guard && !dead ? 1 : 0, 8, dt);
@@ -1830,11 +2135,18 @@ export function createCharacter(game, opts = {}) {
     // drunk weave (on the holder, keeps the root clean)
     holder.rotation.z =
       st.lean +
-      (persona?.sway ? Math.sin(st.idleT * 1.7) * persona.sway * 0.12 * Math.min(1, 0.3 + s) : 0);
+      (persona?.sway
+        ? Math.sin(st.idleT * 1.7) * persona.sway * 0.12 * Math.min(1, 0.3 + s)
+        : 0);
     // weight: pitch forward when accelerating / sprinting, rock back when braking
     const rawAcc = dt > 0 ? (speed - (st.prevSpeed ?? speed)) / dt : 0;
     st.prevSpeed = speed;
-    st.acc = approach(st.acc || 0, THREE.MathUtils.clamp(rawAcc, -12, 12), 5, dt);
+    st.acc = approach(
+      st.acc || 0,
+      THREE.MathUtils.clamp(rawAcc, -12, 12),
+      5,
+      dt,
+    );
     const pitchT =
       (THREE.MathUtils.clamp(st.acc * 0.011, -0.07, 0.08) +
         0.045 * THREE.MathUtils.smoothstep(s, 3.5, 7)) *
@@ -1904,7 +2216,9 @@ export function createCharacter(game, opts = {}) {
       root.visible = v;
     },
     getBone(name) {
-      return base.rig.bones[name] ? model.getObjectByName(base.rig.bones[name].name) : null;
+      return base.rig.bones[name]
+        ? model.getObjectByName(base.rig.bones[name].name)
+        : null;
     },
     getRest(name) {
       return base.rig.rest?.[name] || null;
@@ -1917,12 +2231,16 @@ export function createCharacter(game, opts = {}) {
         restyleSet(mats, o);
       }
       character.setCopGear(z === 'cop');
-      if (accGroup) accGroup.visible = z !== 'business' && z !== 'cop' && z !== 'downtown';
+      if (accGroup)
+        accGroup.visible = z !== 'business' && z !== 'cop' && z !== 'downtown';
       const wantCase =
-        (z === 'business' || (z === 'downtown' && seed % 2 === 0)) && variant === 'ped';
+        (z === 'business' || (z === 'downtown' && seed % 2 === 0)) &&
+        variant === 'ped';
       if (wantCase && !carryCase && handBone) {
         try {
-          const hp = base.rig.bones.RightHand.getWorldPosition(new THREE.Vector3());
+          const hp = base.rig.bones.RightHand.getWorldPosition(
+            new THREE.Vector3(),
+          );
           carryCase = attachToBone(
             handBone,
             base.rig.bones.RightHand.matrixWorld,
@@ -1941,8 +2259,16 @@ export function createCharacter(game, opts = {}) {
         try {
           const cap = makeCopCap();
           if (isHuman) cap.position.y -= 0.012;
-          if (rng(seed * 3 + 7)() < 0.45) cap.add(makeSunglasses(isHuman ? -0.022 : 0));
-          copGear = [attachToBone(headBone, base.rig.bones.Head.matrixWorld, base.headTop, cap)];
+          if (rng(seed * 3 + 7)() < 0.45)
+            cap.add(makeSunglasses(isHuman ? -0.022 : 0));
+          copGear = [
+            attachToBone(
+              headBone,
+              base.rig.bones.Head.matrixWorld,
+              base.headTop,
+              cap,
+            ),
+          ];
           const hb = base.rig.bones.Hips;
           const hp = hb
             .getWorldPosition(new THREE.Vector3())
@@ -1996,6 +2322,7 @@ export function createCharacter(game, opts = {}) {
     },
     dispose() {
       _lodReg.delete(character);
+      untrackContact(character);
       try {
         mixer.stopAllAction();
         mixer.uncacheRoot(model);
@@ -2032,10 +2359,15 @@ export function createCharacter(game, opts = {}) {
       });
     },
     // capture the current bone pose (e.g. from a ragdoll) and blend from it into animation over `dur` seconds
+    // seconds of a bound clip (0 when this rig has none): ragdoll.v2.js times its get-ups and landings with it
+    clipDuration(name) {
+      return C[name]?.duration || 0;
+    },
     snapshotPose(dur = 0.35) {
       const arr = [];
       model.traverse((o) => {
-        if (o.isBone) arr.push({ b: o, q: o.quaternion.clone(), p: o.position.clone() });
+        if (o.isBone)
+          arr.push({ b: o, q: o.quaternion.clone(), p: o.position.clone() });
       });
       st.snap = arr;
       st.snapT = 0;
@@ -2055,7 +2387,11 @@ export function createCharacter(game, opts = {}) {
   update(0, { speed: 0, grounded: true });
   if (isNico) {
     try {
-      const decorate = base.hero ? decorateHero : base.tripo ? decorateNicoTripo : decorateNico;
+      const decorate = base.hero
+        ? decorateHero
+        : base.tripo
+          ? decorateNicoTripo
+          : decorateNico;
       decorate(character, {
         game,
         model,
@@ -2081,6 +2417,8 @@ export function createCharacter(game, opts = {}) {
     };
     _lodReg.add(character);
   }
+  // soft contact shadows under the feet (src/render/contactShadows.v2.js; ?contactsh=0 = off)
+  trackContact(character);
   return character;
 }
 
@@ -2088,7 +2426,9 @@ function fallbackCharacter(variant) {
   const root = new THREE.Group();
   const body = new THREE.Mesh(
     new THREE.CapsuleGeometry(0.28, 1.1, 4, 8),
-    new THREE.MeshStandardMaterial({ color: variant === 'ped' ? 0x3366aa : 0xcc6644 }),
+    new THREE.MeshStandardMaterial({
+      color: variant === 'ped' ? 0x3366aa : 0xcc6644,
+    }),
   );
   body.position.y = 0.85;
   body.castShadow = true;

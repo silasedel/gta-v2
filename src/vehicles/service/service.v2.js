@@ -22,8 +22,16 @@ const hash = (s) => {
 export function initV2(game) {
   const V = game.vehicles;
   if (!V) return;
-  const OFF = typeof location !== 'undefined' && /[?&]svc=0\b/.test(location.search);
-  const stats = { dressed: 0, fitted: 0, garbage: 0, tow: 0, stops: 0, errors: 0 };
+  const OFF =
+    typeof location !== 'undefined' && /[?&]svc=0\b/.test(location.search);
+  const stats = {
+    dressed: 0,
+    fitted: 0,
+    garbage: 0,
+    tow: 0,
+    stops: 0,
+    errors: 0,
+  };
   const svc = { stats, garbage: [], tow: [], dress: (v) => dress(v) };
   game.service = svc;
 
@@ -65,7 +73,8 @@ export function initV2(game) {
         o.geometry?.getAttribute('position')
       ) {
         const p = o.geometry.getAttribute('position');
-        for (let i = 0; i < p.count; i++) P.push(p.getX(i), p.getY(i), p.getZ(i));
+        for (let i = 0; i < p.count; i++)
+          P.push(p.getX(i), p.getY(i), p.getZ(i));
       }
     });
     if (P.length < 300) return null;
@@ -180,11 +189,18 @@ export function initV2(game) {
     _fr.setFromProjectionMatrix(_pm);
     _sp.center.set(x, y, z);
     _sp.radius = r;
-    return _fr.intersectsSphere(_sp) && Math.hypot(x - cam.position.x, z - cam.position.z) < 600;
+    return (
+      _fr.intersectsSphere(_sp) &&
+      Math.hypot(x - cam.position.x, z - cam.position.z) < 600
+    );
   }
   const playerPos = () => game.player?.position || null;
   const inside = () =>
-    !!(game.interiors?.inside || game.interior?.active || game.player?.state?.interior);
+    !!(
+      game.interiors?.inside ||
+      game.interior?.active ||
+      game.player?.state?.interior
+    );
   const loaded = (k) => !V.fleet || V.fleet.loaded?.(k);
   async function ensure(k) {
     if (loaded(k)) return true;
@@ -217,7 +233,8 @@ export function initV2(game) {
           if (!first) first = it;
           else if (Math.hypot(it.x - first.x, it.z - first.z) < 1.5) continue;
         }
-      if (first && Math.hypot(first.x - pp.x, first.z - pp.z) < 420) cartCache.push(first);
+      if (first && Math.hypot(first.x - pp.x, first.z - pp.z) < 420)
+        cartCache.push(first);
     }
     return cartCache;
   }
@@ -243,13 +260,16 @@ export function initV2(game) {
     )
       return;
     if (!(await ensure('truck13'))) return;
-    const heading = Math.atan2(r.dir.x, r.dir.z) + (Math.random() < 0.5 ? Math.PI : 0);
+    const heading =
+      Math.atan2(r.dir.x, r.dir.z) + (Math.random() < 0.5 ? Math.PI : 0);
     // start 25-40 m short of the cart along the street, so it is seen driving up to it
     const back = 25 + Math.random() * 15,
       x = r.point.x - Math.sin(heading) * back,
       z = r.point.z - Math.cos(heading) * back;
     if (inView(x, 0, z, 10)) return;
-    const v = V.spawn('truck13', new THREE.Vector3(x, r.y ?? 0, z), heading, { ai: true });
+    const v = V.spawn('truck13', new THREE.Vector3(x, r.y ?? 0, z), heading, {
+      ai: true,
+    });
     if (!v) return;
     v.svcRole = 'garbage';
     v.svc = { stopT: 0, slowT: 0, idleT: 0 };
@@ -334,7 +354,10 @@ export function initV2(game) {
     ].filter((p) => p.distance > 70 && p.distance < 260);
     for (const p of cand) {
       if (towAt.has(p.id)) continue;
-      if (hash(p.id) > (p.category === 'garage' ? 0.75 : 0.45) || svc.tow.length >= 3) {
+      if (
+        hash(p.id) > (p.category === 'garage' ? 0.75 : 0.45) ||
+        svc.tow.length >= 3
+      ) {
         towAt.set(p.id, 'none');
         continue;
       }
@@ -370,7 +393,10 @@ export function initV2(game) {
       if (off > nl + 3) break;
       const x = r.point.x + nx * off,
         z = r.point.z + nz * off;
-      if (game.placement?.footprintOnRoad?.(x, z, heading, t.W + 0.4, t.L + 0.5)) continue;
+      if (
+        game.placement?.footprintOnRoad?.(x, z, heading, t.W + 0.4, t.L + 0.5)
+      )
+        continue;
       const v = await V.spawnParked('truck12', {
         x,
         z,
@@ -427,7 +453,13 @@ export function initV2(game) {
     if (gT <= 0) {
       gT = 3;
       const want =
-        morning() && !inside() ? (carts(pp).length > 30 ? 2 : carts(pp).length > 4 ? 1 : 0) : 0;
+        morning() && !inside()
+          ? carts(pp).length > 30
+            ? 2
+            : carts(pp).length > 4
+              ? 1
+              : 0
+          : 0;
       if (svc.garbage.length < want && !spawning) {
         spawning = true;
         spawnGarbage(pp)
@@ -445,7 +477,10 @@ export function initV2(game) {
         continue;
       }
       const t = pos(v);
-      if (Math.hypot(t.x - pp.x, t.z - pp.z) > 420 && !inView(t.x, t.y, t.z, 10)) {
+      if (
+        Math.hypot(t.x - pp.x, t.z - pp.z) > 420 &&
+        !inView(t.x, t.y, t.z, 10)
+      ) {
         towAt.delete(v.svcPlace);
         try {
           V.remove(v);
@@ -455,13 +490,17 @@ export function initV2(game) {
         svc.tow.splice(i, 1);
       }
     }
-    for (const [id, s] of towAt) if (s === 'none' && towAt.size > 60) towAt.delete(id);
+    for (const [id, s] of towAt)
+      if (s === 'none' && towAt.size > 60) towAt.delete(id);
     if (tT <= 0) {
       tT = 4;
       if (!inside()) parkTows(pp).catch(() => {});
     }
     // amber flashers while a garbage truck works a stop (after the core's own blinker pass)
-    const blink = ((game.clock?.elapsed ?? performance.now() / 1000) * 1.6) % 1 < 0.5 ? 6 : 0;
+    const blink =
+      ((game.clock?.elapsed ?? performance.now() / 1000) * 1.6) % 1 < 0.5
+        ? 6
+        : 0;
     for (const v of svc.garbage)
       if (v.svcFlash && v.car?.lightMats) {
         const lm = v.car.lightMats;

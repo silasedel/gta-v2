@@ -64,7 +64,11 @@ export function createWorkerCore(post) {
           const raw = router ? router.route(m.from, m.to, m.opts || {}) : null;
           post({ type: 'planRoute', id: m.id, raw });
           const tree = router ? router.tree(m.to, m.opts || {}) : null;
-          if (tree) post({ type: 'planTree', id: m.id, tree }, [tree.D.buffer, tree.next.buffer]);
+          if (tree)
+            post({ type: 'planTree', id: m.id, tree }, [
+              tree.D.buffer,
+              tree.next.buffer,
+            ]);
           else post({ type: 'planTree', id: m.id, tree: null });
           break;
         }
@@ -87,7 +91,11 @@ export function createWorkerCore(post) {
           break;
       }
     } catch (err) {
-      post({ type: 'error', id: m.id, message: String((err && err.stack) || err) });
+      post({
+        type: 'error',
+        id: m.id,
+        message: String((err && err.stack) || err),
+      });
     }
     void strip;
   };

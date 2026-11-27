@@ -84,8 +84,16 @@ export async function initV2(game) {
   // when frames run long the screen-size threshold rises (tiny props a few pixels wide go first) and the shadow pass
   // drops small casters and its far range. It relaxes back to the base values once frames are fast again.
   // ?dcgov=0 turns it off.
-  const GOV = !(typeof location !== 'undefined' && /[?&]dcgov=0\b/.test(location.search));
-  const base = { mainPx: cfg.mainPx, shadowPx: cfg.shadowPx, shadowFar: cfg.shadowFar };
+  const GOV = !(
+    typeof location !== 'undefined' && /[?&]dcgov=0\b/.test(location.search)
+  );
+  const base = {
+    mainPx: cfg.mainPx,
+    shadowPx: cfg.shadowPx,
+    shadowFar: cfg.shadowFar,
+  };
+  // the 60 FPS mode (src/render/perf60.js) changes these base values
+  cfg.base = base;
   const gov = (cfg.gov = { on: GOV, k: 0, ema: 1 / 60, last: 0 });
   game.updaters.push(function detailCullGov() {
     if (!gov.on || !cfg.on) return;

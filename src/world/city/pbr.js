@@ -16,7 +16,9 @@ function loadImage(url) {
     p = (async () => {
       const r = await fetch(url);
       if (!r.ok) throw new Error('pbr: ' + url + ' ' + r.status);
-      return createImageBitmap(await r.blob(), { colorSpaceConversion: 'none' });
+      return createImageBitmap(await r.blob(), {
+        colorSpaceConversion: 'none',
+      });
     })();
     imgCache.set(url, p);
   }
@@ -74,6 +76,19 @@ function pixels(bitmap, S, ctx) {
   return ctx.getImageData(0, 0, S, S).data;
 }
 
+// Uploaded once, an array texture lives on the GPU: its CPU copy (~200 MB for the facade walls, ~35 MB for the props)
+// is let go after the upload (Nov 25 memory pass). Array textures are never re-uploaded: the texture janitor leaves
+// them alone (texJanitor.v2.js reuploadable) and nothing sets needsUpdate on them again. ?arraykeep=1 keeps the copy.
+const KEEP_CPU =
+  typeof location !== 'undefined' && /[?&]arraykeep=1\b/.test(location.search);
+function dropAfterUpload(t) {
+  if (KEEP_CPU) return;
+  t.onUpdate = () => {
+    t.image.data = null;
+    t.onUpdate = null;
+  };
+}
+
 // layers: [{ name, neutral?: 0..1 (desaturate toward grey so the vertex tint sets the colour), level?: target mean luma (sRGB 0..1),
 //            rough?: multiplier, metal?: constant metalness override, synth?: (S) => { col, nrm, arm } Uint8ClampedArray RGBA }]
 export async function loadArray(renderer, layers, { size = 768 } = {}) {
@@ -91,7 +106,9 @@ export async function loadArray(renderer, layers, { size = 768 } = {}) {
     if (ly.synth) ({ col: c, nrm: n, arm: a } = ly.synth(S));
     else {
       const [bc, bn, ba] = await Promise.all(
-        ['col', 'nrm', 'arm'].map((k) => loadImage(`${BASE}${ly.name}_${k}.jpg`)),
+        ['col', 'nrm', 'arm'].map((k) =>
+          loadImage(`${BASE}${ly.name}_${k}.jpg`),
+        ),
       );
       c = pixels(bc, S, ctx).slice();
       n = pixels(bn, S, ctx).slice();
@@ -139,6 +156,7 @@ export async function loadArray(renderer, layers, { size = 768 } = {}) {
     t.magFilter = THREE.LinearFilter;
     t.anisotropy = renderer ? renderer.capabilities.getMaxAnisotropy() : 8;
     t.needsUpdate = true;
+    dropAfterUpload(t);
     return t;
   };
   return {
@@ -183,7 +201,13 @@ export async function atlasCells(urls, cols, rows) {
 }
 
 // A flat synthetic layer (plastic, rubber, enamel): fine grain only.
-export function flatLayer({ luma = 150, grain = 10, rough = 150, bump = 6, seed = 1 } = {}) {
+export function flatLayer({
+  luma = 150,
+  grain = 10,
+  rough = 150,
+  bump = 6,
+  seed = 1,
+} = {}) {
   return (S) => {
     const col = new Uint8ClampedArray(S * S * 4),
       nrm = new Uint8ClampedArray(S * S * 4),

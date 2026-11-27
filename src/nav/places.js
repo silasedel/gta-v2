@@ -18,7 +18,11 @@ export const CATEGORIES = {
     kinds: ['clothes', 'boutique', 'fashion', 'tailor'],
     words: ['clothes', 'clothing', 'clothing store', 'fashion', 'outfit'],
   },
-  shoes: { label: 'Shoe store', kinds: ['shoes'], words: ['shoes', 'shoe store', 'sneakers'] },
+  shoes: {
+    label: 'Shoe store',
+    kinds: ['shoes'],
+    words: ['shoes', 'shoe store', 'sneakers'],
+  },
   food: {
     label: 'Restaurant',
     kinds: ['restaurant', 'fast_food', 'food_court'],
@@ -29,9 +33,17 @@ export const CATEGORIES = {
     kinds: ['fast_food'],
     words: ['fast food', 'burger', 'drive thru', 'drive-thru'],
   },
-  coffee: { label: 'Coffee', kinds: ['cafe', 'coffee'], words: ['coffee', 'cafe', 'cafecito'] },
+  coffee: {
+    label: 'Coffee',
+    kinds: ['cafe', 'coffee'],
+    words: ['coffee', 'cafe', 'cafecito'],
+  },
   bar: { label: 'Bar', kinds: ['bar', 'pub'], words: ['bar', 'drink', 'pub'] },
-  club: { label: 'Nightclub', kinds: ['nightclub'], words: ['club', 'nightclub'] },
+  club: {
+    label: 'Nightclub',
+    kinds: ['nightclub'],
+    words: ['club', 'nightclub'],
+  },
   store: {
     label: 'Convenience store',
     kinds: ['convenience', 'general', 'kiosk'],
@@ -52,8 +64,16 @@ export const CATEGORIES = {
     kinds: ['hospital', 'clinic', 'doctors'],
     words: ['hospital', 'clinic', 'doctor', 'er'],
   },
-  police: { label: 'Police station', kinds: ['police'], words: ['police', 'police station'] },
-  hotel: { label: 'Hotel', kinds: ['hotel', 'motel', 'hostel'], words: ['hotel', 'motel', 'room'] },
+  police: {
+    label: 'Police station',
+    kinds: ['police'],
+    words: ['police', 'police station'],
+  },
+  hotel: {
+    label: 'Hotel',
+    kinds: ['hotel', 'motel', 'hostel'],
+    words: ['hotel', 'motel', 'room'],
+  },
   liquor: {
     label: 'Liquor store',
     kinds: ['liquor', 'alcohol', 'wine'],
@@ -75,7 +95,11 @@ export const CATEGORIES = {
     words: ['barber', 'salon', 'haircut'],
   },
   tattoo: { label: 'Tattoo', kinds: ['tattoo'], words: ['tattoo'] },
-  gym: { label: 'Gym', kinds: ['gym', 'fitness_centre', 'fitness'], words: ['gym', 'workout'] },
+  gym: {
+    label: 'Gym',
+    kinds: ['gym', 'fitness_centre', 'fitness'],
+    words: ['gym', 'workout'],
+  },
   garage: {
     label: 'Car repair',
     kinds: ['car_repair', 'car_parts', 'tyres'],
@@ -86,7 +110,11 @@ export const CATEGORIES = {
     kinds: ['car', 'car_rental', 'motorcycle'],
     words: ['dealer', 'car dealer', 'rental'],
   },
-  carwash: { label: 'Car wash', kinds: ['car_wash'], words: ['car wash', 'wash'] },
+  carwash: {
+    label: 'Car wash',
+    kinds: ['car_wash'],
+    words: ['car wash', 'wash'],
+  },
   guns: {
     label: 'Gun store',
     kinds: ['weapons', 'gun', 'guns'],
@@ -112,7 +140,11 @@ export const CATEGORIES = {
     kinds: ['airport', 'airfield', 'aerodrome'],
     words: ['airport', 'airfield', 'flights'],
   },
-  home: { label: 'Home', kinds: ['home', 'safehouse'], words: ['home', 'safehouse', 'house'] },
+  home: {
+    label: 'Home',
+    kinds: ['home', 'safehouse'],
+    words: ['home', 'safehouse', 'house'],
+  },
 };
 const KIND_CAT = {};
 for (const [c, d] of Object.entries(CATEGORIES))
@@ -300,15 +332,23 @@ export function createPlaces(game, G) {
       else if (p.n.includes(n)) score = 0.7;
       else {
         let hit = 0;
-        for (const t of toks) if (t.length > 1 && ` ${p.n}`.includes(` ${t}`)) hit++;
+        for (const t of toks)
+          if (t.length > 1 && ` ${p.n}`.includes(` ${t}`)) hit++;
         if (hit === toks.length) score = 0.6;
         else if (hit && toks.length > 1 && hit >= toks.length - 1) score = 0.35;
       }
       if (!score) continue;
-      if (p.source === 'street' || p.source === 'district' || p.source === 'world') score += 0.05;
+      if (
+        p.source === 'street' ||
+        p.source === 'district' ||
+        p.source === 'world'
+      )
+        score += 0.05;
       out.push({ ...p, score, distance: dist(p) });
     }
-    out.sort((a, b) => b.score - a.score || (a.distance || 0) - (b.distance || 0));
+    out.sort(
+      (a, b) => b.score - a.score || (a.distance || 0) - (b.distance || 0),
+    );
     return out.slice(0, limit);
   }
   /** Nearest places of a category by straight-line distance. Use nav.nearest() for drive-time ranking. */
@@ -317,8 +357,16 @@ export function createPlaces(game, G) {
       out = [];
     const kinds = CATEGORIES[category]?.kinds;
     for (const p of list)
-      if (p.category === category || (kinds && kinds.includes(p.kind)) || p.kind === category)
-        out.push({ ...p, score: 1, distance: Math.hypot(p.x - from.x, p.z - from.z) });
+      if (
+        p.category === category ||
+        (kinds && kinds.includes(p.kind)) ||
+        p.kind === category
+      )
+        out.push({
+          ...p,
+          score: 1,
+          distance: Math.hypot(p.x - from.x, p.z - from.z),
+        });
     out.sort((a, b) => a.distance - b.distance);
     return out.slice(0, limit);
   }

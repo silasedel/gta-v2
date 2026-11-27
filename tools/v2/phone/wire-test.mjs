@@ -17,7 +17,11 @@ const ok = (c, msg) => {
 const near = (a, b) => Math.abs(a - b) < 0.005;
 
 function boot(storage) {
-  const host = { player: { position: { x: 0, y: 0, z: 0 } }, settings: {}, ui: {} };
+  const host = {
+    player: { position: { x: 0, y: 0, z: 0 } },
+    settings: {},
+    ui: {},
+  };
   const sys = createSystems(host, { storage, syncLocal: null, seed: 7 });
   sys.attach();
   const data = createPhoneData(host);
@@ -37,7 +41,10 @@ ok(!!rafa && rafa.kind === 'family', 'contact Tío Rafa exists');
 // 1. wire
 const r = A.wire.send(rafa, 250, 'Cooler money');
 ok(r.ok, `send $250 to ${rafa.name} ok (${r.reasonText || r.confirmation})`);
-ok(near(A.host.bank.balance, c0 - 250), `checking ${c0} -> ${A.host.bank.balance} (-250)`);
+ok(
+  near(A.host.bank.balance, c0 - 250),
+  `checking ${c0} -> ${A.host.bank.balance} (-250)`,
+);
 const e = A.host.bank.ledger[A.host.bank.ledger.length - 1];
 ok(
   e.category === 'wire' &&
@@ -70,7 +77,11 @@ ok(!q.ok && q.reason === 'bad_amount', 'zero amount refused');
 
 // 4. limits and fees
 A.host.bank.transfer(0, 'checking', 'savings');
-A.host.wallet.earn(60000, { method: 'deposit', category: 'income', memo: 'test' });
+A.host.wallet.earn(60000, {
+  method: 'deposit',
+  category: 'income',
+  memo: 'test',
+});
 const big = A.wire.quote(rafa, 6000);
 ok(
   !big.ok && big.reason === 'per_transfer',
@@ -106,9 +117,15 @@ ok(
 );
 A.host.wanted = null;
 
-ok(A.wire.send(rafa, 5000).ok && A.wire.send(rafa, 3950).ok, 'instant sends up to the daily limit');
+ok(
+  A.wire.send(rafa, 5000).ok && A.wire.send(rafa, 3950).ok,
+  'instant sends up to the daily limit',
+);
 const over = A.wire.quote(rafa, 1);
-ok(!over.ok && over.reason === 'daily', `daily instant limit reached (${over.reason})`);
+ok(
+  !over.ok && over.reason === 'daily',
+  `daily instant limit reached (${over.reason})`,
+);
 
 // 2. save -> load
 const balSaved = A.host.bank.balance,
@@ -119,14 +136,20 @@ ok(sv.ok, 'saved');
 const B = boot(storage);
 const ld = await B.sys.save.load('slot1', 'manual');
 ok(ld.ok, 'loaded into a fresh game');
-ok(near(B.host.bank.balance, balSaved), `balance after load ${B.host.bank.balance} == ${balSaved}`);
+ok(
+  near(B.host.bank.balance, balSaved),
+  `balance after load ${B.host.bank.balance} == ${balSaved}`,
+);
 ok(
   B.host.bank.ledger.length === ledSaved &&
-    B.host.bank.ledger.some((x) => x.category === 'wire' && x.memo === 'Cooler money'),
+    B.host.bank.ledger.some(
+      (x) => x.category === 'wire' && x.memo === 'Cooler money',
+    ),
   'ledger (with the wire) survives',
 );
 ok(
-  B.data.S.wires.instant === usageSaved.instant && B.data.S.wires.day === usageSaved.day,
+  B.data.S.wires.instant === usageSaved.instant &&
+    B.data.S.wires.day === usageSaved.day,
   'daily limit usage survives',
 );
 ok(
@@ -134,7 +157,10 @@ ok(
   'Messages thread survives',
 );
 const still = B.wire.quote(B.data.contact('rafa'), 1);
-ok(!still.ok && still.reason === 'daily', 'daily limit still enforced after load');
+ok(
+  !still.ok && still.reason === 'daily',
+  'daily limit still enforced after load',
+);
 
 console.log(fails ? `\n${fails} FAILED` : '\nALL PASS');
 process.exit(fails ? 1 : 0);

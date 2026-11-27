@@ -12,9 +12,12 @@ export const rect = (x0, z0, x1, z1) => ({
 });
 // cut(rect, side, amount) -> [piece, rest]. side: 'back' (-z), 'front' (+z), 'left' (-x), 'right' (+x)
 export function cut(r, side, d) {
-  if (side === 'back') return [rect(r.x0, r.z0, r.x1, r.z0 + d), rect(r.x0, r.z0 + d, r.x1, r.z1)];
-  if (side === 'front') return [rect(r.x0, r.z1 - d, r.x1, r.z1), rect(r.x0, r.z0, r.x1, r.z1 - d)];
-  if (side === 'left') return [rect(r.x0, r.z0, r.x0 + d, r.z1), rect(r.x0 + d, r.z0, r.x1, r.z1)];
+  if (side === 'back')
+    return [rect(r.x0, r.z0, r.x1, r.z0 + d), rect(r.x0, r.z0 + d, r.x1, r.z1)];
+  if (side === 'front')
+    return [rect(r.x0, r.z1 - d, r.x1, r.z1), rect(r.x0, r.z0, r.x1, r.z1 - d)];
+  if (side === 'left')
+    return [rect(r.x0, r.z0, r.x0 + d, r.z1), rect(r.x0 + d, r.z0, r.x1, r.z1)];
   return [rect(r.x1 - d, r.z0, r.x1, r.z1), rect(r.x0, r.z0, r.x1 - d, r.z1)];
 }
 export const rw = (r) => r.x1 - r.x0,
@@ -70,7 +73,15 @@ export class Plan {
   }
   // doorway between two adjacent rooms. o: { at (0..1 along the shared edge, default 0.5), w, h, kind: 'hinged'|'double'|'swing'|'open'|'curtain'|'pass', sill (pass-through), glass, staff, locked, auto }
   door(a, b, o = {}) {
-    const d = { a: a.id || a, b: b.id || b, w: 0.92, h: 2.06, kind: 'hinged', at: 0.5, ...o };
+    const d = {
+      a: a.id || a,
+      b: b.id || b,
+      w: 0.92,
+      h: 2.06,
+      kind: 'hinged',
+      at: 0.5,
+      ...o,
+    };
     this.doors.push(d);
     return d;
   }
@@ -86,7 +97,13 @@ export class Plan {
       transom: 0.5,
       glazing: 1,
       ...o,
-      door: { kind: 'double', w: this.doorW, x: this.doorX, h: 2.15, ...(o.door || {}) },
+      door: {
+        kind: 'double',
+        w: this.doorW,
+        x: this.doorX,
+        h: 2.15,
+        ...(o.door || {}),
+      },
     };
     return this.front;
   }
@@ -117,9 +134,13 @@ export class Plan {
       walls = this.walls;
     walls.length = 0;
     const isOpen = (a, b) =>
-      this.opens.some(([p, q]) => (p === a.id && q === b.id) || (p === b.id && q === a.id));
+      this.opens.some(
+        ([p, q]) => (p === a.id && q === b.id) || (p === b.id && q === a.id),
+      );
     const doorsOf = (a, b) =>
-      this.doors.filter((d) => (d.a === a.id && d.b === b.id) || (d.a === b.id && d.b === a.id));
+      this.doors.filter(
+        (d) => (d.a === a.id && d.b === b.id) || (d.a === b.id && d.b === a.id),
+      );
     // ---- interior partitions between adjacent rooms on the same level
     for (let i = 0; i < this.rooms.length; i++)
       for (let j = i + 1; j < this.rooms.length; j++) {
@@ -162,12 +183,21 @@ export class Plan {
         for (const d of doorsOf(A, B)) {
           const L = seg.b - seg.a,
             w = Math.min(d.w, L - 0.3),
-            m = seg.a + clamp(d.at <= 1 ? d.at * L : d.at - seg.a, w / 2 + 0.15, L - w / 2 - 0.15);
+            m =
+              seg.a +
+              clamp(
+                d.at <= 1 ? d.at * L : d.at - seg.a,
+                w / 2 + 0.15,
+                L - w / 2 - 0.15,
+              );
           const op = {
             a: m - w / 2,
             b: m + w / 2,
             y0: d.kind === 'pass' ? (d.sill ?? 1.0) : 0,
-            y1: d.kind === 'pass' ? (d.sill ?? 1.0) + (d.h < 1.9 ? d.h : 1.0) : d.h,
+            y1:
+              d.kind === 'pass'
+                ? (d.sill ?? 1.0) + (d.h < 1.9 ? d.h : 1.0)
+                : d.h,
             door: d,
             mid: m,
           };
@@ -191,7 +221,15 @@ export class Plan {
       if (Math.abs(R.z0 - this.lot.z0) < EPS)
         per.push({ axis: 'z', c: R.z0, a: R.x0, b: R.x1, pos: R, neg: null });
       if (Math.abs(R.z1 - this.lot.z1) < EPS)
-        per.push({ axis: 'z', c: R.z1, a: R.x0, b: R.x1, neg: R, pos: null, front: R.level === 0 });
+        per.push({
+          axis: 'z',
+          c: R.z1,
+          a: R.x0,
+          b: R.x1,
+          neg: R,
+          pos: null,
+          front: R.level === 0,
+        });
       for (const s of per) {
         s.t = 0.25;
         s.ext = true;
@@ -217,12 +255,24 @@ export class Plan {
                 (side === 'back'
                   ? w.axis === 'z' && Math.abs(w.c - this.lot.z0) < EPS
                   : w.axis === 'x' &&
-                    Math.abs(w.c - (side === 'left' ? this.lot.x0 : this.lot.x1)) < EPS),
+                    Math.abs(
+                      w.c - (side === 'left' ? this.lot.x0 : this.lot.x1),
+                    ) < EPS),
             );
       if (!s) continue;
       const L = s.b - s.a,
-        m = d.atX != null ? d.atX : s.a + clamp(d.at * L, d.w / 2 + 0.2, L - d.w / 2 - 0.2);
-      const op = { a: m - d.w / 2, b: m + d.w / 2, y0: 0, y1: d.h, door: d, mid: m };
+        m =
+          d.atX != null
+            ? d.atX
+            : s.a + clamp(d.at * L, d.w / 2 + 0.2, L - d.w / 2 - 0.2);
+      const op = {
+        a: m - d.w / 2,
+        b: m + d.w / 2,
+        y0: 0,
+        y1: d.h,
+        door: d,
+        mid: m,
+      };
       s.openings.push(op);
       d.seg = s;
       d.op = op;
@@ -253,7 +303,14 @@ export class Plan {
           front: !!s.front,
         };
         f.len = f.b - f.a;
-        f.side = s.axis === 'x' ? (sign > 0 ? 'left' : 'right') : sign > 0 ? 'back' : 'front';
+        f.side =
+          s.axis === 'x'
+            ? sign > 0
+              ? 'left'
+              : 'right'
+            : sign > 0
+              ? 'back'
+              : 'front';
         R.faces.push(f);
       }
     return this;
@@ -264,7 +321,10 @@ export class Plan {
     for (const f of room.faces) {
       if (side && f.side !== side) continue;
       if (f.front) continue;
-      const blocks = [...f.openings.map((o) => [o.a - 0.12, o.b + 0.12]), ...f.used]
+      const blocks = [
+        ...f.openings.map((o) => [o.a - 0.12, o.b + 0.12]),
+        ...f.used,
+      ]
         .filter((b) => b[1] > f.a && b[0] < f.b)
         .sort((p, q) => p[0] - q[0]);
       let a = f.a;

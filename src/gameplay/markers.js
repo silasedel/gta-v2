@@ -38,7 +38,8 @@ function kit(THREE) {
         const inner = Math.exp(-(((r - 0.6) / 0.03) ** 2)) * 0.22;
         const fill = r < 0.84 ? 0.1 + 0.12 * (r / 0.84) ** 3 : 0;
         const glow = r > 0.84 ? Math.exp(-((r - 0.84) / 0.07)) * 0.35 : 0;
-        const a = Math.min(1, band * 0.95 + inner + fill + glow) * (r < 1 ? 1 : 0);
+        const a =
+          Math.min(1, band * 0.95 + inner + fill + glow) * (r < 1 ? 1 : 0);
         const k = (j * w + i) * 4;
         d[k] = d[k + 1] = d[k + 2] = 255;
         d[k + 3] = Math.round(a * 255);
@@ -120,7 +121,11 @@ function kit(THREE) {
     flag,
     chevron,
     discGeo: new THREE.CircleGeometry(1, 64).rotateX(-Math.PI / 2),
-    wallGeo: new THREE.CylinderGeometry(1, 1, 1, 48, 1, true).translate(0, 0.5, 0),
+    wallGeo: new THREE.CylinderGeometry(1, 1, 1, 48, 1, true).translate(
+      0,
+      0.5,
+      0,
+    ),
     planeGeo: new THREE.PlaneGeometry(1, 1),
     mats: new Map(),
   };
@@ -176,7 +181,12 @@ function mat(THREE, kind, color) {
   const k = kind + ':' + color;
   let m = K.mats.get(k);
   if (m) return m;
-  const base = { color, transparent: true, depthWrite: false, toneMapped: false };
+  const base = {
+    color,
+    transparent: true,
+    depthWrite: false,
+    toneMapped: false,
+  };
   if (kind === 'disc')
     m = new THREE.MeshBasicMaterial({
       ...base,
@@ -216,7 +226,9 @@ function mat(THREE, kind, color) {
   else if (kind === 'flag')
     m = new THREE.MeshBasicMaterial({
       map: K.flag,
-      color: new THREE.Color(color).lerp(new THREE.Color(0xffffff), 0.55).multiplyScalar(0.92),
+      color: new THREE.Color(color)
+        .lerp(new THREE.Color(0xffffff), 0.55)
+        .multiplyScalar(0.92),
       transparent: true,
       depthWrite: false,
       toneMapped: false,
@@ -266,7 +278,10 @@ export function createMarker(THREE, opts = {}) {
   const baseMat = ring.material;
   const dir = { x: opts.dir?.x ?? 0, z: opts.dir?.z ?? 1 };
   if (icon === 'chevron') {
-    iconMesh = new THREE.Mesh(K.chevron, [mat(THREE, 'cap', color), mat(THREE, 'side', color)]);
+    iconMesh = new THREE.Mesh(K.chevron, [
+      mat(THREE, 'cap', color),
+      mat(THREE, 'side', color),
+    ]);
     iconMesh.position.y = opts.iconY ?? 2.1;
   } else if (icon === 'arrow' || icon === 'flag') {
     iconMesh = new THREE.Mesh(K.planeGeo, mat(THREE, icon, color));
@@ -278,7 +293,9 @@ export function createMarker(THREE, opts = {}) {
     iconMesh.renderOrder = 5;
     const y0 = iconMesh.position.y,
       phase = Math.random() * 6.28,
-      size = opts.iconSize ?? (icon === 'chevron' ? 1 : icon === 'flag' ? 0.95 : 1.5);
+      size =
+        opts.iconSize ??
+        (icon === 'chevron' ? 1 : icon === 'flag' ? 0.95 : 1.5);
     iconMesh.onBeforeRender = (renderer, scene, camera) => {
       const t = performance.now() / 1000;
       g.getWorldPosition(_v.p);
@@ -298,7 +315,10 @@ export function createMarker(THREE, opts = {}) {
           _v.f.set(0, 0, -1).applyQuaternion(_v.q);
           _v.f.y = 0;
           _v.f.normalize();
-          roll = Math.atan2(-(dir.x * _v.r.x + dir.z * _v.r.z), dir.x * _v.f.x + dir.z * _v.f.z);
+          roll = Math.atan2(
+            -(dir.x * _v.r.x + dir.z * _v.r.z),
+            dir.x * _v.f.x + dir.z * _v.f.z,
+          );
         }
         _v.z.setFromAxisAngle(_v.ax, roll);
         if (g.parent) {

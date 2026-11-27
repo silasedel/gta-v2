@@ -19,7 +19,7 @@ import * as THREE from 'three';
 import { loadModel } from './models.js';
 import { pip } from './geom.js';
 import { buildHelipad } from './heli.v2.js';
-import { dressBase } from './dressing.js';
+import { dressBase, instanceProp } from './dressing.js';
 import { buildPier } from './pier.js';
 
 export const BASE_NAME = 'Southline Air Station';
@@ -78,8 +78,12 @@ export function planBase(ap, ctx) {
       const dx = r.b[0] - r.a[0],
         dz = r.b[1] - r.a[1],
         L2 = dx * dx + dz * dz,
-        t = Math.max(0, Math.min(1, ((p.x - r.a[0]) * dx + (p.z - r.a[1]) * dz) / L2));
-      if (Math.hypot(r.a[0] + dx * t - p.x, r.a[1] + dz * t - p.z) < 90) return false;
+        t = Math.max(
+          0,
+          Math.min(1, ((p.x - r.a[0]) * dx + (p.z - r.a[1]) * dz) / L2),
+        );
+      if (Math.hypot(r.a[0] + dx * t - p.x, r.a[1] + dz * t - p.z) < 90)
+        return false;
     }
     return true;
   };
@@ -91,7 +95,10 @@ export function planBase(ap, ctx) {
       bd = 1e9;
     for (const p of cands) {
       const d = Math.abs(p.s - f * W.L);
-      if (d < bd && climbSpots.every((c) => Math.hypot(c.x - p.x, c.z - p.z) > 400)) {
+      if (
+        d < bd &&
+        climbSpots.every((c) => Math.hypot(c.x - p.x, c.z - p.z) > 400)
+      ) {
         bd = d;
         best = p;
       }
@@ -136,7 +143,11 @@ function signMesh(w, h, draw) {
   t.anisotropy = 4;
   return new THREE.Mesh(
     new THREE.PlaneGeometry(w, h),
-    new THREE.MeshStandardMaterial({ map: t, roughness: 0.7, side: THREE.DoubleSide }),
+    new THREE.MeshStandardMaterial({
+      map: t,
+      roughness: 0.7,
+      side: THREE.DoubleSide,
+    }),
   );
 }
 
@@ -145,7 +156,10 @@ export async function buildBase(ap, ctx, plan, F) {
   const body = world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
   const out = { jets: [], humvees: [], statics: [] };
   const boxCol = (cx, cy, cz, hx, hy, hz, rotY = 0) => {
-    const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
+    const q = new THREE.Quaternion().setFromAxisAngle(
+      new THREE.Vector3(0, 1, 0),
+      rotY,
+    );
     try {
       world.createCollider(
         RAPIER.ColliderDesc.cuboid(hx, hy, hz)
@@ -163,7 +177,10 @@ export async function buildBase(ap, ctx, plan, F) {
     fz = Math.cos(th),
     axx = Math.sin(th + Math.PI / 2),
     axz = Math.cos(th + Math.PI / 2);
-  const at = (f, a) => ({ x: T.x + fx * f + axx * a, z: T.z + fz * f + axz * a });
+  const at = (f, a) => ({
+    x: T.x + fx * f + axx * a,
+    z: T.z + fz * f + axz * a,
+  });
   const grey = (o, hex = 0x6d7379, keepMap = false) =>
     o.traverse((m) => {
       if (!m.isMesh) return;
@@ -177,7 +194,15 @@ export async function buildBase(ap, ctx, plan, F) {
       });
       if (m.material.length === 1) m.material = m.material[0];
     });
-  async function place(path, x, z, heading, scale = 1, col = true, tint = null) {
+  async function place(
+    path,
+    x,
+    z,
+    heading,
+    scale = 1,
+    col = true,
+    tint = null,
+  ) {
     const src = await loadModel(path);
     if (!src) return null;
     const o = src.clone(true),
@@ -230,9 +255,15 @@ export async function buildBase(ap, ctx, plan, F) {
       const dz = r.b[1] - r.a[1];
       const t = Math.max(
         0,
-        Math.min(1, ((x - r.a[0]) * dx + (z - r.a[1]) * dz) / (dx * dx + dz * dz)),
+        Math.min(
+          1,
+          ((x - r.a[0]) * dx + (z - r.a[1]) * dz) / (dx * dx + dz * dz),
+        ),
       );
-      best = Math.min(best, Math.hypot(r.a[0] + dx * t - x, r.a[1] + dz * t - z));
+      best = Math.min(
+        best,
+        Math.hypot(r.a[0] + dx * t - x, r.a[1] + dz * t - z),
+      );
     }
     return best;
   }
@@ -242,8 +273,10 @@ export async function buildBase(ap, ctx, plan, F) {
     const s = Math.sin(heading);
     const g0 = ground(x, z);
     const radius = Math.hypot(halfLength, halfWidth);
-    if (runwayDistance(x, z) < Math.max(halfLength, halfWidth) + 60) return false;
-    if (taken.some((t) => Math.hypot(t.x - x, t.z - z) < t.r + radius * 0.85)) return false;
+    if (runwayDistance(x, z) < Math.max(halfLength, halfWidth) + 60)
+      return false;
+    if (taken.some((t) => Math.hypot(t.x - x, t.z - z) < t.r + radius * 0.85))
+      return false;
     for (const a of [-1, -0.5, 0, 0.5, 1]) {
       for (const b of [-1, 0, 1]) {
         const px = x + s * a * halfLength + c * b * halfWidth;
@@ -257,7 +290,13 @@ export async function buildBase(ap, ctx, plan, F) {
   }
 
   // The first preferred spot that fits, else the nearest free patch on a 12 m grid around it.
-  function freeSpot(candidates, heading, halfLength, halfWidth, searchRadius = 320) {
+  function freeSpot(
+    candidates,
+    heading,
+    halfLength,
+    halfWidth,
+    searchRadius = 320,
+  ) {
     const take = (p) => {
       reserve(p.x, p.z, Math.hypot(halfLength, halfWidth));
       return p;
@@ -294,11 +333,183 @@ export async function buildBase(ap, ctx, plan, F) {
     }
   }
 
+  // gate checkpoint: big sign, sandbag walls, a stop sign and a second barrier inside the gate
+  // (QA Nov 22: built first, before the hangars and aircraft, so a player driving up never sees a bare booth)
+  const mg = plan.main,
+    gs = F?.gates?.find(
+      (s) =>
+        Math.hypot((s.a.x + s.b.x) / 2 - mg.x, (s.a.z + s.b.z) / 2 - mg.z) < 15,
+    );
+  if (gs) {
+    const mx = (gs.a.x + gs.b.x) / 2,
+      mz = (gs.a.z + gs.b.z) / 2,
+      dx = gs.b.x - gs.a.x,
+      dz = gs.b.z - gs.a.z,
+      L = Math.hypot(dx, dz),
+      ux = dx / L,
+      uz = dz / L;
+    let ox = -uz,
+      oz = ux;
+    if (pip(ap.airside, mx + ox * 3, mz + oz * 3)) {
+      ox = -ox;
+      oz = -oz;
+    } // outward
+    out.gate = { x: mx, z: mz, ox, oz, ux, uz };
+    const big = signMesh(6, 2.2, (g, w, h) => {
+      g.fillStyle = '#2d3324';
+      g.fillRect(0, 0, w, h);
+      g.strokeStyle = '#d9c78a';
+      g.lineWidth = 10;
+      g.strokeRect(10, 10, w - 20, h - 20);
+      g.fillStyle = '#e8dcb0';
+      g.textAlign = 'center';
+      g.font = 'bold 50px Arial';
+      g.fillText('SOUTHLINE AIR STATION', w / 2, h * 0.42);
+      g.font = 'bold 28px Arial';
+      g.fillText(
+        'MAIN GATE  ·  ALL VISITORS STOP FOR INSPECTION',
+        w / 2,
+        h * 0.72,
+      );
+    });
+    const sx = mx + ox * 14 + ux * (L / 2 + 7),
+      sz = mz + oz * 14 + uz * (L / 2 + 7);
+    big.position.set(sx, ground(sx, sz) + 2.2, sz);
+    big.rotation.y = Math.atan2(ox, oz);
+    group.add(big);
+    const legM = new THREE.MeshStandardMaterial({ color: 0x3a3d33 });
+    for (const k of [-2.6, 2.6]) {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.2, 0.18), legM);
+      leg.position.set(sx + ux * k, ground(sx, sz) + 1.1, sz + uz * k);
+      group.add(leg);
+    }
+    const stop = signMesh(1, 1, (g, w, h) => {
+      g.fillStyle = '#c3121b';
+      g.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const a = Math.PI / 8 + (i * Math.PI) / 4;
+        g.lineTo(w / 2 + (Math.cos(a) * w) / 2, h / 2 + (Math.sin(a) * h) / 2);
+      }
+      g.fill();
+      g.fillStyle = '#fff';
+      g.font = 'bold 150px Arial';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText('STOP', w / 2, h / 2 + 8);
+    });
+    const px = mx + ox * 9 - ux * (L / 2 + 1.5),
+      pz = mz + oz * 9 - uz * (L / 2 + 1.5);
+    stop.position.set(px, ground(px, pz) + 2.0, pz);
+    stop.rotation.y = Math.atan2(ox, oz);
+    group.add(stop);
+    // sandbag walls (rounded boxes) flanking the approach
+    const bagM = new THREE.MeshStandardMaterial({
+        color: 0x8c7c5a,
+        roughness: 1,
+      }),
+      bagG = new THREE.BoxGeometry(0.62, 0.24, 0.36);
+    const bags = [];
+    const segs = [];
+    const wall = (cx, cz, along, n, rows) => {
+      // QA Nov 22: the library sandbag-wall model (3.2 m segments) instead of code-built boxes; ?gatebags=0 = the old boxes
+      const nSeg = Math.max(1, Math.round((n * 0.64) / 3.2));
+      for (let i = 0; i < nSeg; i++) {
+        const k = (i - (nSeg - 1) / 2) * 3.2,
+          sx = cx + along[0] * k,
+          sz = cz + along[1] * k;
+        segs.push({
+          x: sx,
+          y: ground(sx, sz),
+          z: sz,
+          h: Math.atan2(along[0], along[1]) + Math.PI / 2,
+        });
+      }
+      for (let r = 0; r < rows; r++)
+        for (let i = 0; i < n - (r % 2); i++) {
+          const k = (i - (n - 1) / 2 + (r % 2) * 0.5) * 0.64;
+          bags.push([
+            cx + along[0] * k,
+            ground(cx, cz) + 0.12 + r * 0.24,
+            cz + along[1] * k,
+            Math.atan2(along[0], along[1]) + Math.PI / 2,
+          ]);
+        }
+      boxCol(
+        cx,
+        ground(cx, cz) + rows * 0.12,
+        cz,
+        0.2,
+        rows * 0.12,
+        n * 0.32,
+        Math.atan2(along[0], along[1]),
+      );
+    };
+    for (const s of [-1, 1])
+      wall(
+        mx + ox * 18 + ux * s * (L / 2 + 3),
+        mz + oz * 18 + uz * s * (L / 2 + 3),
+        [ox, oz],
+        7,
+        4,
+      );
+    wall(
+      mx - ox * 10 + ux * (L / 2 + 4),
+      mz - oz * 10 + uz * (L / 2 + 4),
+      [ox, oz],
+      6,
+      4,
+    );
+    const libBags =
+      !/[?&]gatebags=0\b/.test(location.search) &&
+      (await instanceProp(group, 'airport/base_sb_wall', segs));
+    const im = new THREE.InstancedMesh(bagG, bagM, libBags ? 0 : bags.length);
+    const M = new THREE.Matrix4(),
+      Q = new THREE.Quaternion();
+    if (!libBags)
+      bags.forEach(([x, y, z, r], i) => {
+        Q.setFromAxisAngle(
+          new THREE.Vector3(0, 1, 0),
+          r + (Math.random() - 0.5) * 0.12,
+        );
+        M.compose(new THREE.Vector3(x, y, z), Q, new THREE.Vector3(1, 1, 1));
+        im.setMatrixAt(i, M);
+      });
+    im.castShadow = true;
+    im.receiveShadow = true;
+    if (!libBags) group.add(im);
+    // a second barrier arm inside the gate (red / white, with a collider: no driving straight through)
+    const armT = (() => {
+      const c = document.createElement('canvas');
+      c.width = 128;
+      c.height = 8;
+      const g = c.getContext('2d');
+      for (let i = 0; i < 8; i++) {
+        g.fillStyle = i % 2 ? '#fff' : '#d01a1a';
+        g.fillRect(i * 16, 0, 16, 8);
+      }
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      return t;
+    })();
+    const ix = mx - ox * 7,
+      iz = mz - oz * 7,
+      arm = new THREE.Mesh(
+        new THREE.BoxGeometry(0.12, 0.12, L),
+        new THREE.MeshStandardMaterial({ map: armT }),
+      );
+    arm.position.set(ix, ground(ix, iz) + 1.0, iz);
+    arm.rotation.y = Math.atan2(ux, uz);
+    group.add(arm);
+    boxCol(ix, ground(ix, iz) + 0.6, iz, 0.15, 0.6, L / 2, Math.atan2(ux, uz));
+    await dressGate({ mx, mz, ox, oz, ux, uz, L });
+  }
   // Hangar 1 where the terminal stood (long side along the old terminal front, doors to the
   // apron); Hangar 2 (quonset) and Hangar 4 (long multi-bay block) on free ground beside it.
   const hangarHeading = th + Math.PI / 2;
   const hc = at(6, 0);
-  out.statics.push(await place('buildings/hangar_arch', hc.x, hc.z, hangarHeading, 1, true));
+  out.statics.push(
+    await place('buildings/hangar_arch', hc.x, hc.z, hangarHeading, 1, true),
+  );
   reserve(hc.x, hc.z, 33);
   reserve(plan.pad.x, plan.pad.z, 22);
   reserve(ap.tower.x, ap.tower.z, 14);
@@ -314,10 +525,26 @@ export async function buildBase(ap, ctx, plan, F) {
     for (let d = -6; d <= 40; d += 8) reserve(j.x + ux * d, j.z + uz * d, 10);
   }
 
-  const quonsetSpots = [at(6, -52), at(6, 56), at(-6, -54), at(-6, 58), at(-20, -40), at(-20, 40)];
+  const quonsetSpots = [
+    at(6, -52),
+    at(6, 56),
+    at(-6, -54),
+    at(-6, 58),
+    at(-20, -40),
+    at(-20, 40),
+  ];
   const hq = freeSpot(quonsetSpots, hangarHeading, 14.5, 10.5);
   if (hq) {
-    out.statics.push(await place('buildings/hangar_quonset', hq.x, hq.z, hangarHeading, 1, true));
+    out.statics.push(
+      await place(
+        'buildings/hangar_quonset',
+        hq.x,
+        hq.z,
+        hangarHeading,
+        1,
+        true,
+      ),
+    );
   }
   const longSpots = [
     at(0, -120),
@@ -398,142 +625,11 @@ export async function buildBase(ap, ctx, plan, F) {
     out.cargo = { x: cs.x, z: cs.z, heading: h };
     lodSwap(cargo, 'airport/cargo_jet_lod1', 380);
   }
-  // gate checkpoint: big sign, sandbag walls, a stop sign and a second barrier inside the gate
-  const mg = plan.main,
-    gs = F?.gates?.find(
-      (s) => Math.hypot((s.a.x + s.b.x) / 2 - mg.x, (s.a.z + s.b.z) / 2 - mg.z) < 15,
-    );
-  if (gs) {
-    const mx = (gs.a.x + gs.b.x) / 2,
-      mz = (gs.a.z + gs.b.z) / 2,
-      dx = gs.b.x - gs.a.x,
-      dz = gs.b.z - gs.a.z,
-      L = Math.hypot(dx, dz),
-      ux = dx / L,
-      uz = dz / L;
-    let ox = -uz,
-      oz = ux;
-    if (pip(ap.airside, mx + ox * 3, mz + oz * 3)) {
-      ox = -ox;
-      oz = -oz;
-    } // outward
-    out.gate = { x: mx, z: mz, ox, oz, ux, uz };
-    const big = signMesh(6, 2.2, (g, w, h) => {
-      g.fillStyle = '#2d3324';
-      g.fillRect(0, 0, w, h);
-      g.strokeStyle = '#d9c78a';
-      g.lineWidth = 10;
-      g.strokeRect(10, 10, w - 20, h - 20);
-      g.fillStyle = '#e8dcb0';
-      g.textAlign = 'center';
-      g.font = 'bold 50px Arial';
-      g.fillText('SOUTHLINE AIR STATION', w / 2, h * 0.42);
-      g.font = 'bold 28px Arial';
-      g.fillText('MAIN GATE  ·  ALL VISITORS STOP FOR INSPECTION', w / 2, h * 0.72);
-    });
-    const sx = mx + ox * 14 + ux * (L / 2 + 7),
-      sz = mz + oz * 14 + uz * (L / 2 + 7);
-    big.position.set(sx, ground(sx, sz) + 2.2, sz);
-    big.rotation.y = Math.atan2(ox, oz);
-    group.add(big);
-    const legM = new THREE.MeshStandardMaterial({ color: 0x3a3d33 });
-    for (const k of [-2.6, 2.6]) {
-      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.2, 0.18), legM);
-      leg.position.set(sx + ux * k, ground(sx, sz) + 1.1, sz + uz * k);
-      group.add(leg);
-    }
-    const stop = signMesh(1, 1, (g, w, h) => {
-      g.fillStyle = '#c3121b';
-      g.beginPath();
-      for (let i = 0; i < 8; i++) {
-        const a = Math.PI / 8 + (i * Math.PI) / 4;
-        g.lineTo(w / 2 + (Math.cos(a) * w) / 2, h / 2 + (Math.sin(a) * h) / 2);
-      }
-      g.fill();
-      g.fillStyle = '#fff';
-      g.font = 'bold 150px Arial';
-      g.textAlign = 'center';
-      g.textBaseline = 'middle';
-      g.fillText('STOP', w / 2, h / 2 + 8);
-    });
-    const px = mx + ox * 9 - ux * (L / 2 + 1.5),
-      pz = mz + oz * 9 - uz * (L / 2 + 1.5);
-    stop.position.set(px, ground(px, pz) + 2.0, pz);
-    stop.rotation.y = Math.atan2(ox, oz);
-    group.add(stop);
-    // sandbag walls (rounded boxes) flanking the approach
-    const bagM = new THREE.MeshStandardMaterial({ color: 0x8c7c5a, roughness: 1 }),
-      bagG = new THREE.BoxGeometry(0.62, 0.24, 0.36);
-    const bags = [];
-    const wall = (cx, cz, along, n, rows) => {
-      for (let r = 0; r < rows; r++)
-        for (let i = 0; i < n - (r % 2); i++) {
-          const k = (i - (n - 1) / 2 + (r % 2) * 0.5) * 0.64;
-          bags.push([
-            cx + along[0] * k,
-            ground(cx, cz) + 0.12 + r * 0.24,
-            cz + along[1] * k,
-            Math.atan2(along[0], along[1]) + Math.PI / 2,
-          ]);
-        }
-      boxCol(
-        cx,
-        ground(cx, cz) + rows * 0.12,
-        cz,
-        0.2,
-        rows * 0.12,
-        n * 0.32,
-        Math.atan2(along[0], along[1]),
-      );
-    };
-    for (const s of [-1, 1])
-      wall(
-        mx + ox * 18 + ux * s * (L / 2 + 3),
-        mz + oz * 18 + uz * s * (L / 2 + 3),
-        [ox, oz],
-        7,
-        4,
-      );
-    wall(mx - ox * 10 + ux * (L / 2 + 4), mz - oz * 10 + uz * (L / 2 + 4), [ox, oz], 6, 4);
-    const im = new THREE.InstancedMesh(bagG, bagM, bags.length);
-    const M = new THREE.Matrix4(),
-      Q = new THREE.Quaternion();
-    bags.forEach(([x, y, z, r], i) => {
-      Q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), r + (Math.random() - 0.5) * 0.12);
-      M.compose(new THREE.Vector3(x, y, z), Q, new THREE.Vector3(1, 1, 1));
-      im.setMatrixAt(i, M);
-    });
-    im.castShadow = true;
-    im.receiveShadow = true;
-    group.add(im);
-    // a second barrier arm inside the gate (red / white, with a collider: no driving straight through)
-    const armT = (() => {
-      const c = document.createElement('canvas');
-      c.width = 128;
-      c.height = 8;
-      const g = c.getContext('2d');
-      for (let i = 0; i < 8; i++) {
-        g.fillStyle = i % 2 ? '#fff' : '#d01a1a';
-        g.fillRect(i * 16, 0, 16, 8);
-      }
-      const t = new THREE.CanvasTexture(c);
-      t.colorSpace = THREE.SRGBColorSpace;
-      return t;
-    })();
-    const ix = mx - ox * 7,
-      iz = mz - oz * 7,
-      arm = new THREE.Mesh(
-        new THREE.BoxGeometry(0.12, 0.12, L),
-        new THREE.MeshStandardMaterial({ map: armT }),
-      );
-    arm.position.set(ix, ground(ix, iz) + 1.0, iz);
-    arm.rotation.y = Math.atan2(ux, uz);
-    group.add(arm);
-    boxCol(ix, ground(ix, iz) + 0.6, iz, 0.15, 0.6, L / 2, Math.atan2(ux, uz));
-    await dressGate({ mx, mz, ox, oz, ux, uz, L });
-  }
   // climb spots: pallets and crates stacked against the outside of the fence (no colliders: the climb needs the fence face)
-  const crateM = new THREE.MeshStandardMaterial({ color: 0x8a6a42, roughness: 0.9 }),
+  const crateM = new THREE.MeshStandardMaterial({
+      color: 0x8a6a42,
+      roughness: 0.9,
+    }),
     palM = new THREE.MeshStandardMaterial({ color: 0xa88a5c, roughness: 1 });
   for (const c of plan.climbSpots) {
     const ox = -c.nx,
@@ -593,7 +689,9 @@ export async function buildBase(ap, ctx, plan, F) {
   let hkey = 'suv1';
   try {
     const idx = await (
-      await fetch((import.meta.env?.BASE_URL || '/') + 'assets/vehicles/cars/index.json')
+      await fetch(
+        (import.meta.env?.BASE_URL || '/') + 'assets/vehicles/cars/index.json',
+      )
     ).json();
     if (idx.humvee1) hkey = 'humvee1';
   } catch (e) {
@@ -642,14 +740,35 @@ export async function buildBase(ap, ctx, plan, F) {
     const laneHeading = Math.atan2(ux, uz);
 
     const booth = point(6, L / 2 + 2.4);
-    out.booth = await place('airport/guard_booth', booth.x, booth.z, Math.atan2(-ux, -uz), 1, true);
+    out.booth = await place(
+      'airport/guard_booth',
+      booth.x,
+      booth.z,
+      Math.atan2(-ux, -uz),
+      1,
+      true,
+    );
 
     const post = point(-11, L / 2 + 7);
-    out.post = await place('airport/mil_outpost', post.x, post.z, Math.atan2(-ux, -uz), 1, true);
+    out.post = await place(
+      'airport/mil_outpost',
+      post.x,
+      post.z,
+      Math.atan2(-ux, -uz),
+      1,
+      true,
+    );
     if (out.post) lodSwap(out.post, 'airport/mil_outpost_lod1', 220);
 
     const tower = point(-5, -(L / 2 + 4));
-    const t = await place('airport/mil_watchtower', tower.x, tower.z, Math.atan2(ox, oz), 1, true);
+    const t = await place(
+      'airport/mil_watchtower',
+      tower.x,
+      tower.z,
+      Math.atan2(ox, oz),
+      1,
+      true,
+    );
     if (t) {
       lodSwap(t, 'airport/mil_watchtower_lod1', 260);
       out.towers = [tower];
@@ -663,7 +782,14 @@ export async function buildBase(ap, ctx, plan, F) {
     ]) {
       for (let i = 0; i < perRow; i++) {
         const p = point(distance, side * (L / 2 - 1.1 - i * 2.15));
-        await place('airport/jersey_barrier', p.x, p.z, laneHeading + Math.PI / 2, 1, true);
+        await place(
+          'airport/jersey_barrier',
+          p.x,
+          p.z,
+          laneHeading + Math.PI / 2,
+          1,
+          true,
+        );
       }
     }
 
@@ -671,7 +797,14 @@ export async function buildBase(ap, ctx, plan, F) {
       for (const k of [L / 2 + 5, L / 2 + 10.5, L / 2 + 16]) {
         const p = point(2.4, side * k);
         if (Math.abs(ground(p.x, p.z) - ground(mx, mz)) > 1.2) continue;
-        await place('airport/barbed_barrier', p.x, p.z, laneHeading + Math.PI / 2, 1, false);
+        await place(
+          'airport/barbed_barrier',
+          p.x,
+          p.z,
+          laneHeading + Math.PI / 2,
+          1,
+          false,
+        );
       }
     }
   }
@@ -682,7 +815,14 @@ export async function buildBase(ap, ctx, plan, F) {
       const x = c.x + c.nx * 9 - c.ux * 22;
       const z = c.z + c.nz * 9 - c.uz * 22;
       if (!pip(ap.airside, x, z) || game.city.isWater?.(x, z)) continue;
-      const t = await place('airport/mil_watchtower', x, z, Math.atan2(-c.nx, -c.nz), 1, true);
+      const t = await place(
+        'airport/mil_watchtower',
+        x,
+        z,
+        Math.atan2(-c.nx, -c.nz),
+        1,
+        true,
+      );
       if (!t) continue;
       lodSwap(t, 'airport/mil_watchtower_lod1', 260);
       (out.towers ||= []).push({ x, z });
@@ -704,17 +844,27 @@ export async function buildBase(ap, ctx, plan, F) {
       const bz = garage.z + Math.cos(h) * 7;
       await place('airport/mil_barrels', bx, bz, h, 1, false);
     }
-    const tank = freeSpot([at(-18, -62), at(-18, 66), at(-30, -50), at(-30, 50)], h, 5, 4);
+    const tank = freeSpot(
+      [at(-18, -62), at(-18, 66), at(-30, -50), at(-30, 50)],
+      h,
+      5,
+      4,
+    );
     if (tank) await place('airport/mil_tank', tank.x, tank.z, h, 1, true);
   }
 
   // The base's Black Hawk on its pad (flyable through heli.v2.js).
   function spawnPadHeli(pad) {
     try {
-      const heading = Math.atan2(ap.tower.x - pad.x, ap.tower.z - pad.z) + Math.PI / 2;
+      const heading =
+        Math.atan2(ap.tower.x - pad.x, ap.tower.z - pad.z) + Math.PI / 2;
       const pos = new THREE.Vector3(pad.x, pad.y + 1, pad.z);
       return (
-        game.heli?.spawn?.(pos, heading, { model: 'blackhawk', y: pad.y, home: 'base-pad' }) || null
+        game.heli?.spawn?.(pos, heading, {
+          model: 'blackhawk',
+          y: pad.y,
+          home: 'base-pad',
+        }) || null
       );
     } catch (e) {
       console.warn('[base] heli', e);
@@ -726,12 +876,18 @@ export async function buildBase(ap, ctx, plan, F) {
   // (types.js lod1) past 260 m.
   async function spawnJet(key, x, z, heading) {
     try {
-      const A = await game.air?.spawn?.(key, new THREE.Vector3(x, 0, z), heading, {
-        home: { id: 'base' },
-      });
+      const A = await game.air?.spawn?.(
+        key,
+        new THREE.Vector3(x, 0, z),
+        heading,
+        {
+          home: { id: 'base' },
+        },
+      );
       if (!A) return;
       A.military = true;
-      A.name = A.T.model + ' (base)';
+      // the plain model name: it is the vehicle name card when he climbs in (a '(base)' tag read like debug text)
+      A.name = A.T.model;
       out.jets.push(A);
       await addJetLod(A);
     } catch (e) {
@@ -741,7 +897,9 @@ export async function buildBase(ap, ctx, plan, F) {
 
   async function addJetLod(A) {
     const farSrc = A.T.lod1 && (await loadModel('../vehicles/air/' + A.T.lod1));
-    const model = A.mesh.children.find((c) => c.name !== 'air-gear' && !c.isLOD);
+    const model = A.mesh.children.find(
+      (c) => c.name !== 'air-gear' && !c.isLOD,
+    );
     if (!farSrc || !model) return;
     const lod = new THREE.LOD();
     lod.position.copy(model.position);
@@ -757,7 +915,7 @@ export async function buildBase(ap, ctx, plan, F) {
   }
 
   // Where the fighters park: the F-22 on the apron end of connector A3, nose down A3 to runway 17/35 (about
-  // 100 m of clear pavement); the F-16 and F-35 on the GA apron, noses to taxiway A.
+  // 100 m of clear pavement); the F-16 on the GA apron, nose to taxiway A.
   function planJetSpots() {
     const spots = [];
     const a3 = ap.taxiways.find((t) => t.id === 'A3');
@@ -773,18 +931,19 @@ export async function buildBase(ap, ctx, plan, F) {
         heading: Math.atan2(ux, uz),
       });
     }
+    // two fighters on the line, as Rusty's recorded briefing says (Nov 24: the F-35 beside the F-16 made three)
     const ga = (ap.gaStands || [])[2];
     if (ga) {
-      const rx = Math.cos(ga.heading);
-      const rz = -Math.sin(ga.heading);
       spots.push({ key: 'jet_f16', x: ga.x - 6, z: ga.z, heading: ga.heading });
-      spots.push({ key: 'jet_f35', x: ga.x - 6 + rx * 22, z: ga.z + rz * 22, heading: ga.heading });
     }
     return spots;
   }
 
   async function spawnFighters() {
-    for (const j of jetSpots) await spawnJet(j.key, j.x, j.z, j.heading);
+    // over a copy: out.jets IS jetSpots (crew.js reads the spots) and spawnJet pushes each fighter onto it, so the
+    // loop over the live array never ended (an endless stream of planes at NaN, the intro / free-roam freezes)
+    for (const j of jetSpots.slice())
+      await spawnJet(j.key, j.x, j.z, j.heading);
   }
 }
 
@@ -853,19 +1012,33 @@ export function zoneConfig(ap, plan, built, F) {
     if (r.length === 2) guards.push({ route: r, speed: 1.3 });
   }
   // apron patrols (two out of phase), the hangars, the helipad and the tower
-  const apron = [at(18, -55), at(18, 55), at(40, 55), at(40, -55)].filter(([x, z]) => inside(x, z));
+  const apron = [at(18, -55), at(18, 55), at(40, 55), at(40, -55)].filter(
+    ([x, z]) => inside(x, z),
+  );
   if (apron.length >= 3) {
     guards.push({ route: apron });
     guards.push({ route: apron.slice(2).concat(apron.slice(0, 2)) });
   }
   const ga = ap.aprons.find((a) => a.id === 'GA');
   if (ga) {
-    const cxz = ga.poly.reduce((s, p) => [s[0] + p[0] / 4, s[1] + p[1] / 4], [0, 0]);
-    const r = ga.poly.map(([x, z]) => [x + (cxz[0] - x) * 0.25, z + (cxz[1] - z) * 0.25]);
+    const cxz = ga.poly.reduce(
+      (s, p) => [s[0] + p[0] / 4, s[1] + p[1] / 4],
+      [0, 0],
+    );
+    const r = ga.poly.map(([x, z]) => [
+      x + (cxz[0] - x) * 0.25,
+      z + (cxz[1] - z) * 0.25,
+    ]);
     guards.push({ route: r });
   }
   const pd = plan.pad;
-  guards.push({ x: pd.x + 14, z: pd.z + 6, heading: Math.atan2(-14, -6), range: 50, who: 2 });
+  guards.push({
+    x: pd.x + 14,
+    z: pd.z + 6,
+    heading: Math.atan2(-14, -6),
+    range: 50,
+    who: 2,
+  });
   cams.push({
     x: pd.x + 16,
     z: pd.z - 12,
@@ -876,14 +1049,33 @@ export function zoneConfig(ap, plan, built, F) {
   });
   const tw = ap.tower;
   guards.push({ x: tw.x + 9, z: tw.z - 3, heading: -1.3, range: 50, who: 2 });
-  cams.push({ x: at(26, -30)[0], z: at(26, -30)[1], yaw: th, sweep: 1.1, period: 14, range: 40 });
-  cams.push({ x: at(26, 32)[0], z: at(26, 32)[1], yaw: th, sweep: 1.1, period: 12, range: 40 });
+  cams.push({
+    x: at(26, -30)[0],
+    z: at(26, -30)[1],
+    yaw: th,
+    sweep: 1.1,
+    period: 14,
+    range: 40,
+  });
+  cams.push({
+    x: at(26, 32)[0],
+    z: at(26, 32)[1],
+    yaw: th,
+    sweep: 1.1,
+    period: 12,
+    range: 40,
+  });
   if (plan.back) {
     const b = plan.back,
       p = F?.nearest?.(b.x, b.z, 20);
     const nx = p ? -p.nx : 0,
       nz = p ? -p.nz : 0;
-    guards.push({ x: b.x + nx * 8, z: b.z + nz * 8, heading: Math.atan2(-nx, -nz), range: 45 });
+    guards.push({
+      x: b.x + nx * 8,
+      z: b.z + nz * 8,
+      heading: Math.atan2(-nx, -nz),
+      range: 45,
+    });
     cams.push({
       x: b.x + nx * 12 + 6,
       z: b.z + nz * 12,

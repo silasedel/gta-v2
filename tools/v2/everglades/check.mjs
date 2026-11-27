@@ -29,14 +29,20 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
     if (i % 10 === 0) console.log(i, s);
     if (s && JSON.parse(s)?.sites && i > 15) break;
   }
-  console.log('STATS', await b.eval('JSON.stringify(game.everglades?.stats())'));
+  console.log(
+    'STATS',
+    await b.eval('JSON.stringify(game.everglades?.stats())'),
+  );
   const sites = JSON.parse(
     await b.eval(
       'JSON.stringify((game.everglades?.parts.camps?.sites || []).map((s) => ({ id: s.id, kind: s.kind, x: +s.x.toFixed(1), z: +s.z.toFixed(1), heading: +s.heading.toFixed(3), dW: s.dW, rd: Math.round(s.rd) })))',
     ),
   );
   console.log('SITES', JSON.stringify(sites));
-  fs.writeFileSync('docs/v2/reports/everglades-r7-sites.json', JSON.stringify(sites, null, 1));
+  fs.writeFileSync(
+    'docs/v2/reports/everglades-r7-sites.json',
+    JSON.stringify(sites, null, 1),
+  );
   if (o.sites !== '0')
     for (const s of sites) {
       const fx = Math.sin(s.heading),
@@ -46,9 +52,14 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
       await b.eval(`(() => { game.teleport(${s.x - fx * 30}, undefined, ${s.z - fz * 30}, 0); const e = new game.THREE.Vector3(${cx - fx * 40 + fz * 25}, 22, ${cz - fz * 40 - fx * 25}), l = new game.THREE.Vector3(${cx}, 0, ${cz});
       game.cameraOverride = (dt, cam) => { cam.position.copy(e); cam.lookAt(l); if (cam.fov !== 55) { cam.fov = 55; cam.updateProjectionMatrix(); } return true; }; if (game.player?.mesh) game.player.mesh.visible = false; return 1; })()`);
       await b.sleep(14000);
-      console.log(s.id, await b.eval('JSON.stringify(game.everglades?.stats())'));
+      console.log(
+        s.id,
+        await b.eval('JSON.stringify(game.everglades?.stats())'),
+      );
       await b.screenshot(`${DIR}/${SET}_${s.id}.png`);
     }
-  const errs = [...new Set(b.errors.filter((e) => !/favicon|nicoHouse/.test(e)))];
+  const errs = [
+    ...new Set(b.errors.filter((e) => !/favicon|nicoHouse/.test(e))),
+  ];
   if (errs.length) console.log('ERRORS', errs.slice(0, 12).join('\n'));
 });

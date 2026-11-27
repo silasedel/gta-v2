@@ -39,7 +39,9 @@ let ws = null;
 for (let i = 0; i < 120 && !ws; i++) {
   await sleep(1000);
   try {
-    const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
+    const list = await (
+      await fetch(`http://127.0.0.1:${PORT}/json/list`)
+    ).json();
     const t = list.find((x) => x.type === 'page' && /index\.html/.test(x.url));
     if (t) ws = new WebSocket(t.webSocketDebuggerUrl);
   } catch (e) {
@@ -68,7 +70,8 @@ const send = (method, params = {}) =>
     ws.send(JSON.stringify({ id: i, method, params }));
   });
 const ev = async (expr) =>
-  (await send('Runtime.evaluate', { expression: expr, returnByValue: true })).result?.result?.value;
+  (await send('Runtime.evaluate', { expression: expr, returnByValue: true }))
+    .result?.result?.value;
 const nm = (cf) =>
   `${cf.functionName || '(anon)'} ${String(cf.url).split('/').slice(-1)[0].replace(/\?.*$/, '')}:${cf.lineNumber + 1}`;
 function cpuAgg(prof) {
@@ -76,18 +79,39 @@ function cpuAgg(prof) {
     parent = new Map(),
     self = new Map(),
     tot = new Map(),
-    cnt = new Map();
+    cnt = new Map(),
+    callers = new Map();
   for (const nd of prof.nodes) {
     byId.set(nd.id, nd);
     for (const c of nd.children || []) parent.set(c, nd.id);
   }
   for (let i = 0; i < prof.samples.length; i++)
-    cnt.set(prof.samples[i], (cnt.get(prof.samples[i]) || 0) + (prof.timeDeltas[i] || 0));
+    cnt.set(
+      prof.samples[i],
+      (cnt.get(prof.samples[i]) || 0) + (prof.timeDeltas[i] || 0),
+    );
   let all = 0;
   for (const [nid, us] of cnt) {
     all += us;
     const k = nm(byId.get(nid).callFrame);
     self.set(k, (self.get(k) || 0) + us);
+    // first non-wasm, non-three ancestor chain (who is calling the hot leaf)
+    {
+      const chain = [];
+      let c = parent.get(nid);
+      while (c !== undefined && chain.length < 5) {
+        const n = nm(byId.get(c).callFrame);
+        if (
+          !/^wasm-|^\(|index-[^ ]+:(1[0-9]{3,4}|[0-9]{1,4})$|^(set|get|apply|call) /.test(
+            n,
+          )
+        )
+          chain.push(n);
+        c = parent.get(c);
+      }
+      const ck = k + ' <= ' + chain.slice(0, 3).join(' < ');
+      callers.set(ck, (callers.get(ck) || 0) + us);
+    }
     const seen = new Set();
     let cur = nid;
     while (cur !== undefined) {
@@ -148,6 +172,7 @@ function cpuAgg(prof) {
     secs: +secs.toFixed(1),
     unit: 'ms per second',
     self: f(self),
+    callers: f(callers),
     total: f(tot),
     long: longOut,
   };
@@ -191,7 +216,9 @@ if (o.live) {
 for (const s of segs) {
   console.log('waiting for', s);
   for (;;) {
-    const cur = await ev('game?.bench?.seg?.id || (game?.bench?.done ? "DONE" : "")');
+    const cur = await ev(
+      'game?.bench?.seg?.id || (game?.bench?.done ? "DONE" : "")',
+    );
     if (cur === s || cur === 'DONE') break;
     await sleep(200);
   }
@@ -216,7 +243,10 @@ for (const s of segs) {
   const secs = (Date.now() - t0) / 1000;
   rep.segs[s] = { cpu: cpuAgg((await send('Profiler.stop')).result.profile) };
   if (o.heap && !o.live)
-    rep.segs[s].alloc = heapAgg((await send('HeapProfiler.stopSampling')).result.profile, secs);
+    rep.segs[s].alloc = heapAgg(
+      (await send('HeapProfiler.stopSampling')).result.profile,
+      secs,
+    );
   console.log(s, 'done', secs.toFixed(1), 's');
 }
 if (o.live) {
@@ -224,7 +254,10 @@ if (o.live) {
     if (await ev('!!game?.bench?.done')) break;
     await sleep(1000);
   }
-  rep.live = heapAgg((await send('HeapProfiler.stopSampling')).result.profile, 0);
+  rep.live = heapAgg(
+    (await send('HeapProfiler.stopSampling')).result.profile,
+    0,
+  );
 }
 rep.mem = await ev(
   'JSON.stringify({ heapMB: Math.round(performance.memory.usedJSHeapSize/1048576), totalMB: Math.round(performance.memory.totalJSHeapSize/1048576), geo: game.renderer.info.memory })',

@@ -34,7 +34,12 @@ import { mixHex } from './nightclub.js';
 const VARIANTS = [
   {
     key: 'ventanita',
-    names: ['La Ventanita de Mima', 'Café Colada', 'El Cafecito', 'Ventanita Azul'],
+    names: [
+      'La Ventanita de Mima',
+      'Café Colada',
+      'El Cafecito',
+      'Ventanita Azul',
+    ],
     floor: ['cubanTile', { c: [226, 214, 190], c2: [40, 90, 120] }],
     ceil: { type: 'gyp', c: [240, 236, 226] },
     wall: {
@@ -62,7 +67,12 @@ const VARIANTS = [
   },
   {
     key: 'roaster',
-    names: ['Pale Oak Coffee', 'Grind & Tide', 'Bayline Roasters', 'Second Shot'],
+    names: [
+      'Pale Oak Coffee',
+      'Grind & Tide',
+      'Bayline Roasters',
+      'Second Shot',
+    ],
     floor: ['concrete', { c: [168, 164, 156] }],
     ceil: { type: 'gyp', c: [246, 246, 242] },
     wall: { surf: ['paint', { c: [240, 238, 232] }], base: '#c8b8a0' },
@@ -86,7 +96,12 @@ const VARIANTS = [
   },
   {
     key: 'cozy',
-    names: ['The Reading Room', 'Bookend Café', 'Morning Ledger', 'Copper Kettle'],
+    names: [
+      'The Reading Room',
+      'Bookend Café',
+      'Morning Ledger',
+      'Copper Kettle',
+    ],
     floor: ['wood', { c: [110, 72, 44] }],
     ceil: { type: 'gyp', c: [70, 52, 40] },
     wall: { surf: ['brick', { c: [140, 80, 60] }], base: '#2a1a10' },
@@ -142,7 +157,14 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
         wall: v.wall,
         ceil: v.ceil,
         daylight: 1.1,
-        facade: { style: v.key === 'ventanita' ? 'tile' : v.key === 'roaster' ? 'black' : 'wood' },
+        facade: {
+          style:
+            v.key === 'ventanita'
+              ? 'tile'
+              : v.key === 'roaster'
+                ? 'black'
+                : 'wood',
+        },
         spillC: [1, 0.9, 0.7],
         lore: { story: `Coffee since ${base.since}.` },
       };
@@ -150,7 +172,9 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
     plan(P, ctx) {
       const p = ctx.profile,
         deep = P.D >= 7.5,
-        [back, front] = deep ? cut(P.lot, 'back', clamp(P.D * 0.22, 1.8, 2.4)) : [null, P.lot];
+        [back, front] = deep
+          ? cut(P.lot, 'back', clamp(P.D * 0.22, 1.8, 2.4))
+          : [null, P.lot];
       P.room('cafe', 'sales', front, {
         h: Math.min(P.H - 0.2, 3.3),
         floor: p.floor,
@@ -164,14 +188,28 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
           wall: { surf: ['frp', {}], base: '#2a2c30' },
           ceil: { type: 'drop' },
         });
-        P.door('cafe', 'back', { kind: 'swing', w: 0.95, at: p.flip ? 0.85 : 0.15, staff: true });
-        P.door('back', 'outside:back', { kind: 'hinged', w: 0.95, locked: true, sign: false });
+        P.door('cafe', 'back', {
+          kind: 'swing',
+          w: 0.95,
+          at: p.flip ? 0.85 : 0.15,
+          staff: true,
+        });
+        P.door('back', 'outside:back', {
+          kind: 'hinged',
+          w: 0.95,
+          locked: true,
+          sign: false,
+        });
       }
       const W = P.W,
         dx = P.doorX,
         wu = p.v.walkup
           ? {
-              x: clamp(dx + (dx > 0 ? -1 : 1) * (P.doorW / 2 + 1.0), -W / 2 + 0.9, W / 2 - 0.9),
+              x: clamp(
+                dx + (dx > 0 ? -1 : 1) * (P.doorW / 2 + 1.0),
+                -W / 2 + 0.9,
+                W / 2 - 0.9,
+              ),
               w: 1.2,
               sill: 1.05,
               h: 1.0,
@@ -229,10 +267,21 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
           c: v.key === 'roaster' ? '#d8d6d0' : '#b8bcc2',
         });
         pastryCase(ctx, cl / 2 - 0.65, 1.04, 0.0, 0, { w: 1.0 });
-        G.boxB(M.flat('#1a1b1e', { rough: 0.4 }), 0, 1.04, 0.1, 0.28, 0.08, 0.22);
-        G.box(M.glow('#9fe0ff', 0.8, 0), 0, 1.2, 0.12, 0.24, 0.16, 0.01, { rx: -0.3 });
+        G.boxB(
+          M.flat('#1a1b1e', { rough: 0.4 }),
+          0,
+          1.04,
+          0.1,
+          0.28,
+          0.08,
+          0.22,
+        );
+        G.box(M.glow('#9fe0ff', 0.8, 0), 0, 1.2, 0.12, 0.24, 0.16, 0.01, {
+          rx: -0.3,
+        });
         ctx.poi('counter', 0, -0.7, 0, {});
-        for (let k = 0; k < 3; k++) ctx.poi('queue', 0.3 + k * 0.1, 0.8 + k * 0.7, Math.PI, {});
+        for (let k = 0; k < 3; k++)
+          ctx.poi('queue', 0.3 + k * 0.1, 0.8 + k * 0.7, Math.PI, {});
       });
       menuBoard(ctx, cx, 2.15, S.z0 + 0.01, 0, Math.min(cl, 2.4), 0.8, {
         style: v.menu,
@@ -240,13 +289,34 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
           v.key === 'ventanita'
             ? undefined
             : [
-                ['Coffee', ['Espresso 3.00', 'Cortado 4.25', 'Flat white 4.75', 'Pour over 5.50']],
-                ['Bakery', ['Croissant 3.75', 'Guava roll 3.50', 'Banana bread 4.00']],
+                [
+                  'Coffee',
+                  [
+                    'Espresso 3.00',
+                    'Cortado 4.25',
+                    'Flat white 4.75',
+                    'Pour over 5.50',
+                  ],
+                ],
+                [
+                  'Bakery',
+                  ['Croissant 3.75', 'Guava roll 3.50', 'Banana bread 4.00'],
+                ],
               ],
       });
-      G.boxB(M.surf('walnut', { c: pal.wood }), cx, 0, S.z0 + 0.3, cl, 0.9, 0.55);
+      G.boxB(
+        M.surf('walnut', { c: pal.wood }),
+        cx,
+        0,
+        S.z0 + 0.3,
+        cl,
+        0.9,
+        0.55,
+      );
       ctx.solid(cx - cl / 2, 0, S.z0, cx + cl / 2, 0.9, S.z0 + 0.6);
-      wallShelf(ctx, cx, 1.55, S.z0 + 0.01, 0, Math.min(cl, 2.2), { c: pal.wood });
+      wallShelf(ctx, cx, 1.55, S.z0 + 0.01, 0, Math.min(cl, 2.2), {
+        c: pal.wood,
+      });
       hangingBulbs(ctx, [cx - cl / 2 + 0.4, cz], [cx + cl / 2 - 0.4, cz], ch, {
         shade: v.pend,
         drop: ch - 2.05,
@@ -268,7 +338,12 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
           (wu && Math.abs(x - wu.x) < wu.w / 2 + 0.3)
         )
           continue;
-        stool(ctx, x, fz - 0.2, 0, { pal, h: 0.74, seat: 'leather', seatC: pal.wood });
+        stool(ctx, x, fz - 0.2, 0, {
+          pal,
+          h: 0.74,
+          seat: 'leather',
+          seatC: pal.wood,
+        });
         ctx.poi('sit', x, fz - 0.2, 0, { seatY: 0.74, stool: true });
       }
       const tz0 = cz + 1.4,
@@ -306,14 +381,22 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
       yield;
       // ---- decor, light, plants, sign
       if (v.key === 'roaster') {
-        flutedWall(ctx, cx - cl / 2 - 0.25, cx + cl / 2 + 0.25, 0.92, ch - 0.04, S.z0 + 0.012, {
-          pal,
-          c: '#a8835c',
-          light: '#ffe2b8',
-          k: 0.9,
-          top: false,
-          pitch: 0.06,
-        });
+        flutedWall(
+          ctx,
+          cx - cl / 2 - 0.25,
+          cx + cl / 2 + 0.25,
+          0.92,
+          ch - 0.04,
+          S.z0 + 0.012,
+          {
+            pal,
+            c: '#a8835c',
+            light: '#ffe2b8',
+            k: 0.9,
+            top: false,
+            pitch: 0.06,
+          },
+        );
         const sideX = p.flip ? S.x0 : S.x1,
           sry = p.flip ? Math.PI / 2 : -Math.PI / 2;
         banquette(ctx, sideX, (cz + 1.2 + fz - 0.9) / 2, sry, {
@@ -329,7 +412,10 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
           pot: 'stone',
           potR: 0.24,
         });
-        plantPot(ctx, sideX + (p.flip ? 0.3 : -0.3), 0.02, fz - 0.4, { s: 2.4, potC: '#e8e2d4' });
+        plantPot(ctx, sideX + (p.flip ? 0.3 : -0.3), 0.02, fz - 0.4, {
+          s: 2.4,
+          potC: '#e8e2d4',
+        });
       }
       if (v.key === 'ventanita') {
         ceilingFan(ctx, 0, ch, (cz + S.z1) / 2 + 0.3, {
@@ -337,23 +423,53 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
           metalC: '#d8d0c0',
           light: false,
         });
-        const mural = artPrint(ctx, 911, ['#ffb36a', '#1d6a8a', '#ff5a3a', '#fff3d8'], {
-          aspect: 0.62,
-        });
-        artFrame(ctx, S.x0 + 0.004, 1.85, (S.z0 + S.z1) / 2 + 0.5, Math.PI / 2, 2.0, 1.24, {
-          page: mural,
-          frame: 'black',
-        });
+        const mural = artPrint(
+          ctx,
+          911,
+          ['#ffb36a', '#1d6a8a', '#ff5a3a', '#fff3d8'],
+          {
+            aspect: 0.62,
+          },
+        );
+        artFrame(
+          ctx,
+          S.x0 + 0.004,
+          1.85,
+          (S.z0 + S.z1) / 2 + 0.5,
+          Math.PI / 2,
+          2.0,
+          1.24,
+          {
+            page: mural,
+            frame: 'black',
+          },
+        );
         for (let k = 0; k < 2; k++)
-          wallShelf(ctx, S.x1 - 0.01, 1.45 + k * 0.5, cz + 2.2, -Math.PI / 2, 1.1, {
-            c: [150, 100, 60],
-          });
+          wallShelf(
+            ctx,
+            S.x1 - 0.01,
+            1.45 + k * 0.5,
+            cz + 2.2,
+            -Math.PI / 2,
+            1.1,
+            {
+              c: [150, 100, 60],
+            },
+          );
       }
       if (v.books)
         for (let k = 0; k < 3; k++)
-          wallShelf(ctx, S.x0 + 0.01, 1.2 + k * 0.42, (S.z0 + S.z1) / 2 + 0.4, Math.PI / 2, 1.6, {
-            c: pal.wood,
-          });
+          wallShelf(
+            ctx,
+            S.x0 + 0.01,
+            1.2 + k * 0.42,
+            (S.z0 + S.z1) / 2 + 0.4,
+            Math.PI / 2,
+            1.6,
+            {
+              c: pal.wood,
+            },
+          );
       for (let z = cz + 1.6; z < S.z1 - 0.6; z += 2.0)
         FIXTURES.can(ctx, 0, ch, z, { lamp: v.lamp, k: 4.5, cone: 0.55 });
       plantPot(ctx, S.x1 - 0.3, 0.02, cz + 0.9, { s: 2.6 });
@@ -369,10 +485,19 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
         ],
         { aspect: 1.3 },
       );
-      artFrame(ctx, S.x1 - 0.004, 1.9, (S.z0 + S.z1) / 2, -Math.PI / 2, 0.7, 0.9, {
-        page: art,
-        frame: v.key === 'roaster' ? 'black' : 'gold',
-      });
+      artFrame(
+        ctx,
+        S.x1 - 0.004,
+        1.9,
+        (S.z0 + S.z1) / 2,
+        -Math.PI / 2,
+        0.7,
+        0.9,
+        {
+          page: art,
+          frame: v.key === 'roaster' ? 'black' : 'gold',
+        },
+      );
       if (v.icon)
         neonSign(ctx, -cx * 0.3, ch - 0.36, S.z0 + 0.02, 0, {
           lines: ['Café'],

@@ -26,7 +26,8 @@ export function createServices(game, settings) {
         stamina: p.stamina == null ? null : clamp(num(p.stamina, 100), 0, 100),
         breath: p.breath == null ? null : clamp(num(p.breath, 100), 0, 100),
         swimming: !!p.swimming,
-        underwater: !!(p.swimming && num(p.breath, 100) < 100) || !!p.underwater,
+        underwater:
+          !!(p.swimming && num(p.breath, 100) < 100) || !!p.underwater,
         dead: !!game.ui?.dead || num(p.health, 100) <= 0,
         inVehicle: !!(st.inVehicle && st.vehicle),
         speed: num(st.speed),
@@ -75,7 +76,9 @@ export function createServices(game, settings) {
         h24,
         day: tryGet(() => T?.day),
         weekday,
-        weekdayName: tryGet(() => T?.weekdayName) || (weekday != null ? DAY_NAMES[weekday] : null),
+        weekdayName:
+          tryGet(() => T?.weekdayName) ||
+          (weekday != null ? DAY_NAMES[weekday] : null),
         dateText: date?.text || null,
         dateLong: date?.long || null,
         hasCalendar: !!date,
@@ -89,14 +92,22 @@ export function createServices(game, settings) {
     // ---- weather (environment track) ----
     weather() {
       const W = game.weather || game.env?.weather;
-      if (!W) return { available: false, kind: 'clear', label: 'Clear', tempF: null };
+      if (!W)
+        return { available: false, kind: 'clear', label: 'Clear', tempF: null };
       const kind = String(
-        tryGet(() => W.kind ?? W.current?.kind ?? W.state?.kind ?? W.current ?? W.state, 'clear') ||
+        tryGet(
+          () =>
+            W.kind ?? W.current?.kind ?? W.state?.kind ?? W.current ?? W.state,
           'clear',
+        ) || 'clear',
       );
       const tempC = tryGet(() => W.tempC ?? W.current?.tempC ?? W.state?.tempC),
         tempF0 = tryGet(() => W.tempF ?? W.current?.tempF ?? W.state?.tempF);
-      const tempF = isFinite(tempF0) ? tempF0 : isFinite(tempC) ? (tempC * 9) / 5 + 32 : null;
+      const tempF = isFinite(tempF0)
+        ? tempF0
+        : isFinite(tempC)
+          ? (tempC * 9) / 5 + 32
+          : null;
       const LABEL = {
         clear: 'Clear',
         sunny: 'Sunny',
@@ -166,8 +177,13 @@ export function createServices(game, settings) {
         level: lvl,
         evading: lvl > 0 && !!W?.evading,
         search:
-          c && r > 0 && isFinite(c.x) ? { x: c.x, z: isFinite(c.z) ? c.z : num(c.y), r } : null,
-        units: tryGet(() => W?.unitsSearching ?? game.police?.units?.length, null),
+          c && r > 0 && isFinite(c.x)
+            ? { x: c.x, z: isFinite(c.z) ? c.z : num(c.y), r }
+            : null,
+        units: tryGet(
+          () => W?.unitsSearching ?? game.police?.units?.length,
+          null,
+        ),
       };
     },
     // ---- the vehicle being driven ----
@@ -189,7 +205,11 @@ export function createServices(game, settings) {
       );
       const health =
         v.health != null
-          ? clamp(v.health > 1 ? v.health / (v.maxHealth || 100) : v.health, 0, 1)
+          ? clamp(
+              v.health > 1 ? v.health / (v.maxHealth || 100) : v.health,
+              0,
+              1,
+            )
           : null;
       const warn = [];
       const flag = (cond, id, label, level = 'warn') => {
@@ -202,7 +222,9 @@ export function createServices(game, settings) {
         fuel != null && fuel < 0.04 ? 'crit' : 'warn',
       );
       flag(
-        num(d.engine, 1) < 0.5 || num(v.engineHealth, 1) < 0.5 || (health != null && health < 0.35),
+        num(d.engine, 1) < 0.5 ||
+          num(v.engineHealth, 1) < 0.5 ||
+          (health != null && health < 0.35),
         'engine',
         'Engine damage',
         health != null && health < 0.15 ? 'crit' : 'warn',
@@ -222,7 +244,11 @@ export function createServices(game, settings) {
         'tire',
         'Flat tire',
       );
-      flag(!!(d.steering || num(d.steerPull, 0) !== 0), 'steering', 'Steering damaged');
+      flag(
+        !!(d.steering || num(d.steerPull, 0) !== 0),
+        'steering',
+        'Steering damaged',
+      );
       flag(!!(d.fuelLeak || v.fuelLeak), 'leak', 'Fuel leak', 'crit');
       flag(!!(v.onFire || d.fire), 'fire', 'Fire', 'crit');
       flag(num(v.submerged, 0) > 0.3, 'water', 'Taking on water', 'crit');
@@ -243,10 +269,9 @@ export function createServices(game, settings) {
         fuel: fuel == null ? null : clamp(fuel, 0, 1),
         health,
         warnings: warn,
-        name: String(v.displayName || m.name || v.name || v.spec?.label || 'Vehicle').replace(
-          /\s*#\d+$/,
-          '',
-        ),
+        name: String(
+          v.displayName || m.name || v.name || v.spec?.label || 'Vehicle',
+        ).replace(/\s*#\d+$/, ''),
         brand: m.brand || null,
         kind,
         electric: m.engine === 'electric',
@@ -280,7 +305,10 @@ export function createServices(game, settings) {
         session: tryGet(() => n?.session),
         players:
           tryGet(
-            () => n?.players && [...(n.players.values ? n.players.values() : n.players)],
+            () =>
+              n?.players && [
+                ...(n.players.values ? n.players.values() : n.players),
+              ],
             [],
           ) || [],
         friends: tryGet(() => n?.friends?.list?.() ?? n?.friends, []) || [],
@@ -293,7 +321,11 @@ export function createServices(game, settings) {
         available: !!s,
         api: s || null,
         chapters: tryGet(() => s?.chapters?.() ?? s?.chapters, []) || [],
-        missions: tryGet(() => s?.missions?.() ?? s?.missions?.list?.() ?? s?.list?.(), []) || [],
+        missions:
+          tryGet(
+            () => s?.missions?.() ?? s?.missions?.list?.() ?? s?.list?.(),
+            [],
+          ) || [],
         active: tryGet(() => s?.active ?? s?.current),
         objective: tryGet(() => s?.objective),
       };
@@ -303,7 +335,8 @@ export function createServices(game, settings) {
       return {
         available: !!j,
         api: j || null,
-        list: tryGet(() => j?.list?.() ?? j?.available?.() ?? j?.jobs, []) || [],
+        list:
+          tryGet(() => j?.list?.() ?? j?.available?.() ?? j?.jobs, []) || [],
         active: tryGet(() => j?.active ?? j?.current),
       };
     },
@@ -312,13 +345,20 @@ export function createServices(game, settings) {
       return {
         available: !!w && typeof w.openUI === 'function',
         api: w || null,
-        outfitName: tryGet(() => w?.currentOutfit?.name ?? w?.outfitName ?? w?.current?.name),
-        outfits: tryGet(() => w?.outfits?.() ?? w?.saved ?? w?.outfits, []) || [],
+        outfitName: tryGet(
+          () => w?.currentOutfit?.name ?? w?.outfitName ?? w?.current?.name,
+        ),
+        outfits:
+          tryGet(() => w?.outfits?.() ?? w?.saved ?? w?.outfits, []) || [],
       };
     },
     garage() {
       const g = game.garage;
-      return { available: !!g, api: g || null, records: tryGet(() => g?.records, []) || [] };
+      return {
+        available: !!g,
+        api: g || null,
+        records: tryGet(() => g?.records, []) || [],
+      };
     },
     property() {
       const p = game.property;
@@ -335,11 +375,19 @@ export function createServices(game, settings) {
     },
     news() {
       const n = game.news;
-      return { available: !!n, api: n || null, feed: (o) => tryGet(() => n?.feed?.(o), []) || [] };
+      return {
+        available: !!n,
+        api: n || null,
+        feed: (o) => tryGet(() => n?.feed?.(o), []) || [],
+      };
     },
     stats() {
       const s = game.stats;
-      return { available: !!s, api: s || null, all: tryGet(() => s?.all?.(), {}) || {} };
+      return {
+        available: !!s,
+        api: s || null,
+        all: tryGet(() => s?.all?.(), {}) || {},
+      };
     },
     brands() {
       const d = game.design;

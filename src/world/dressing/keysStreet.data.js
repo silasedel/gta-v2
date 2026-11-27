@@ -16,6 +16,14 @@
 //         = direction from the shore out over the water.
 export const HAND_R = 115; // auto lots (dressing.v2.js spawn street) stay this far from Nico's house
 
+// Nov 20 (user, front-door view: "no neighbors visible, palms and dense tropical greenery all round"): the cottages straight
+// across the front road from Nico's front door are cleared; Nico's PLANTING (nicoHouse/yard.data.js) grows a jungle there.
+// ?keyslots=all brings them back for A/B.
+const CLEARED_LOTS =
+  typeof location !== 'undefined' && /[?&]keyslots=all\b/.test(location.search)
+    ? new Set()
+    : new Set(['pp_white', 'pp_yellow', 'pp_orange']);
+
 export const KEYS_LOTS = [
   {
     // A: the white cottage across the street (mock-up: white siding, board fence and a clipped hedge along the front). r2-keys: with
@@ -34,7 +42,12 @@ export const KEYS_LOTS = [
     side: 3.2,
     back: 6,
     over: {
-      colors: { body: 0xf1ede2, trim: 0xfbfaf6, accent: 0x2f7d82, roof: 0xc3c6c8 },
+      colors: {
+        body: 0xf1ede2,
+        trim: 0xfbfaf6,
+        accent: 0x2f7d82,
+        roof: 0xc3c6c8,
+      },
       fence: 'wood',
       frontHedge: true,
       hedge: false,
@@ -59,9 +72,9 @@ export const KEYS_LOTS = [
     // bungalow with a dark roof, a board fence along the road and a hedge, palms and red poincianas round it (Nico's PLANTING)
     // (was the yellow stilt house; the id is kept)
     id: 'pp_yellow',
-    x: 5.71,
-    z: 36.23,
-    face: -2.9,
+    x: 11.68,
+    z: 36.05,
+    face: -2.475,
     w: 9.0,
     d: 7.6,
     style: 'keys',
@@ -71,7 +84,12 @@ export const KEYS_LOTS = [
     side: 4.5,
     back: 5,
     over: {
-      colors: { body: 0xa9cf9c, trim: 0xf2f0ea, accent: 0x3d5a46, roof: 0x34383d },
+      colors: {
+        body: 0xa9cf9c,
+        trim: 0xf2f0ea,
+        accent: 0x3d5a46,
+        roof: 0x34383d,
+      },
       fence: 'wood',
       frontHedge: true,
       hedge: true,
@@ -87,7 +105,6 @@ export const KEYS_LOTS = [
       { k: 'crabTraps', u: 5.8, v: -3.5, h: 0.4 },
       { k: 'buoys', u: 6.4, v: -2.4 },
     ],
-    car: { kind: 'pickup', look: 'work', u: 4.2, v: 6.5, h: Math.PI + 0.1 },
   },
   {
     // C: pink cottage west of Nico's lot (the roll-off is for its tear-out), carport, picket fence, lawn flamingos
@@ -104,7 +121,12 @@ export const KEYS_LOTS = [
     side: 3.0,
     back: 6,
     over: {
-      colors: { body: 0xe8b8a8, trim: 0xf6f3ec, accent: 0x6a2a3a, roof: 0x8e9a8e },
+      colors: {
+        body: 0xe8b8a8,
+        trim: 0xf6f3ec,
+        accent: 0x6a2a3a,
+        roof: 0x8e9a8e,
+      },
       fence: 'picket',
       frontHedge: false,
       hedge: false,
@@ -126,8 +148,9 @@ export const KEYS_LOTS = [
   {
     // D: mint cottage on the bend, no fence, a hedge on the quiet side, picnic table under the tree
     id: 'pp_mint',
-    x: -33.0,
-    z: 41.0,
+    // front-door view (Nov 19): 4.5 m further back, its front yard stood on Nico's new road
+    x: -31.84,
+    z: 45.59,
     face: -2.57,
     w: 8.4,
     d: 7.4,
@@ -138,7 +161,12 @@ export const KEYS_LOTS = [
     side: 3.5,
     back: 7,
     over: {
-      colors: { body: 0xc8d8a0, trim: 0xf2f0ea, accent: 0x2a4a6a, roof: 0xb8bcc0 },
+      colors: {
+        body: 0xc8d8a0,
+        trim: 0xf2f0ea,
+        accent: 0x2a4a6a,
+        roof: 0xb8bcc0,
+      },
       fence: 'none',
       frontHedge: false,
       hedge: true,
@@ -170,7 +198,12 @@ export const KEYS_LOTS = [
     side: 3.5,
     back: 6,
     over: {
-      colors: { body: 0x9ab8d0, trim: 0xf2f0ea, accent: 0x2a4a6a, roof: 0x9aa0a8 },
+      colors: {
+        body: 0x9ab8d0,
+        trim: 0xf2f0ea,
+        accent: 0x2a4a6a,
+        roof: 0x9aa0a8,
+      },
       fence: 'none',
       frontHedge: false,
       hedge: false,
@@ -203,7 +236,12 @@ export const KEYS_LOTS = [
     side: 3.0,
     back: 8,
     over: {
-      colors: { body: 0xe8b8a0, trim: 0xf4efe2, accent: 0x2a6a8a, roof: 0x9aa0a8 },
+      colors: {
+        body: 0xe8b8a0,
+        trim: 0xf4efe2,
+        accent: 0x2a6a8a,
+        roof: 0x9aa0a8,
+      },
       fence: 'picket',
       frontHedge: true,
       hedge: false,
@@ -234,7 +272,12 @@ export const KEYS_LOTS = [
     side: 3.2,
     back: 7,
     over: {
-      colors: { body: 0x7fb5b0, trim: 0xf2f0ea, accent: 0x2a4a6a, roof: 0x9aa0a8 },
+      colors: {
+        body: 0x7fb5b0,
+        trim: 0xf2f0ea,
+        accent: 0x2a4a6a,
+        roof: 0x9aa0a8,
+      },
       fence: 'chain',
       frontHedge: false,
       hedge: true,
@@ -265,7 +308,12 @@ export const KEYS_LOTS = [
     side: 3.0,
     back: 6,
     over: {
-      colors: { body: 0xf0ece0, trim: 0xffffff, accent: 0xa0524a, roof: 0xb8bcc0 },
+      colors: {
+        body: 0xf0ece0,
+        trim: 0xffffff,
+        accent: 0xa0524a,
+        roof: 0xb8bcc0,
+      },
       fence: 'picket',
       frontHedge: false,
       hedge: false,
@@ -293,7 +341,12 @@ export const KEYS_LOTS = [
     side: 3.5,
     back: 6,
     over: {
-      colors: { body: 0xe8b8a0, trim: 0xf2f0ea, accent: 0x3a5a4a, roof: 0x8e9a8e },
+      colors: {
+        body: 0xe8b8a0,
+        trim: 0xf2f0ea,
+        accent: 0x3a5a4a,
+        roof: 0x8e9a8e,
+      },
       fence: 'none',
       frontHedge: false,
       hedge: false,
@@ -325,7 +378,12 @@ export const KEYS_LOTS = [
     side: 3.0,
     back: 6,
     over: {
-      colors: { body: 0xc8d8a0, trim: 0xf6f3ec, accent: 0x6a5a4a, roof: 0x9aa0a8 },
+      colors: {
+        body: 0xc8d8a0,
+        trim: 0xf6f3ec,
+        accent: 0x6a5a4a,
+        roof: 0x9aa0a8,
+      },
       fence: 'picket',
       frontHedge: true,
       hedge: false,
@@ -340,7 +398,7 @@ export const KEYS_LOTS = [
     ],
     car: { kind: 'sedan', look: 'sun_faded', u: 6.0, v: 5.0, h: Math.PI },
   },
-];
+].filter((L) => !CLEARED_LOTS.has(L.id));
 
 // Waterfront lots on the bay shore north-west of Nico's (the shore runs at about z = -55 there) and the docks along that shore
 // (keys_detail.webp shows a dock behind nearly every bay-side house). Lots: same fields as above.
@@ -360,7 +418,12 @@ export const KEYS_SHORE_LOTS = [
     side: 3.5,
     back: 8,
     over: {
-      colors: { body: 0xb0c8c0, trim: 0xf2f0ea, accent: 0x3a5a4a, roof: 0x8e9a8e },
+      colors: {
+        body: 0xb0c8c0,
+        trim: 0xf2f0ea,
+        accent: 0x3a5a4a,
+        roof: 0x8e9a8e,
+      },
       fence: 'none',
       hedge: true,
       car: false,
@@ -391,7 +454,12 @@ export const KEYS_SHORE_LOTS = [
     side: 4.0,
     back: 8,
     over: {
-      colors: { body: 0xd9c1e0, trim: 0xf6f3ec, accent: 0x2a4a6a, roof: 0xb8bcc0 },
+      colors: {
+        body: 0xd9c1e0,
+        trim: 0xf6f3ec,
+        accent: 0x2a4a6a,
+        roof: 0xb8bcc0,
+      },
       fence: 'picket',
       frontHedge: false,
       hedge: false,

@@ -24,9 +24,21 @@ const KILL_DB = -26;
 const MOODS = [
   // [fromHour, toHour, tags, energy, bpm]
   [6, 18, ['Groovy', 'Funky', 'Fun', 'Simple', 'Disco', 'Happy'], 0.62, 124],
-  [18, 22, ['Groovy', 'Funky', 'Fun', 'Disco', 'Simple', 'Happy', 'Euphoric', 'Deep'], 0.66, 126],
+  [
+    18,
+    22,
+    ['Groovy', 'Funky', 'Fun', 'Disco', 'Simple', 'Happy', 'Euphoric', 'Deep'],
+    0.66,
+    126,
+  ],
   [22, 24, ['Deep', 'Modern', 'Euphoric', 'Groovy', 'Electric'], 0.74, 128],
-  [0, 3, ['Dark', 'Fast', 'Grimey', 'Intense', 'Edm', 'Hard', 'Dubstep', 'Electric'], 0.82, 130],
+  [
+    0,
+    3,
+    ['Dark', 'Fast', 'Grimey', 'Intense', 'Edm', 'Hard', 'Dubstep', 'Electric'],
+    0.82,
+    130,
+  ],
   [3, 6, ['Deep', 'Simple', 'Modern', 'Euphoric'], 0.68, 126],
 ];
 
@@ -81,7 +93,9 @@ export function createClubDJ(ctx, opts = {}) {
     ready: fetch(BASE + 'index.json')
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
-        const ok = (j?.tracks || []).filter((t) => t.period > 0 && t.duration > 60);
+        const ok = (j?.tracks || []).filter(
+          (t) => t.period > 0 && t.duration > 60,
+        );
         lib.tracks = ok;
         for (const t of ok) lib.byId.set(t.id, t);
         api.available = ok.length >= 2;
@@ -173,7 +187,19 @@ export function createClubDJ(ctx, opts = {}) {
     src.connect(trim).connect(low).connect(hp).connect(fader).connect(sum);
     fader.connect(send).connect(echo);
     src.start(t, Math.max(0, offset));
-    const deck = { track, buf, src, rate, T: t, O: offset, trim, low, hp, fader, send };
+    const deck = {
+      track,
+      buf,
+      src,
+      rate,
+      T: t,
+      O: offset,
+      trim,
+      low,
+      hp,
+      fader,
+      send,
+    };
     src.onended = () => {
       if (cur === deck && running) {
         // ran out without a planned transition (should not happen): restart the set
@@ -189,7 +215,10 @@ export function createClubDJ(ctx, opts = {}) {
   function fixAt(tr, x) {
     const f = tr.phaseFix;
     if (!f || !f.length) return 0;
-    const i = Math.max(0, Math.min(f.length - 1, Math.floor((x - tr.phrase0) / (32 * tr.period))));
+    const i = Math.max(
+      0,
+      Math.min(f.length - 1, Math.floor((x - tr.phrase0) / (32 * tr.period))),
+    );
     return f[i] || 0;
   }
   const ctxAt = (d, x) => d.T + (x - d.O) / d.rate;
@@ -201,7 +230,10 @@ export function createClubDJ(ctx, opts = {}) {
     const k = (x - tr.beat0) / tr.period;
     const beat = Math.floor(k);
     const bib =
-      ((Math.round((tr.beat0 + beat * tr.period - tr.downbeat0) / tr.period) % 4) + 4) % 4;
+      ((Math.round((tr.beat0 + beat * tr.period - tr.downbeat0) / tr.period) %
+        4) +
+        4) %
+      4;
     return {
       beat,
       beatInBar: bib,
@@ -254,7 +286,10 @@ export function createClubDJ(ctx, opts = {}) {
       best = {
         t: lib.tracks
           .filter((t) => t.id !== prev.track.id)
-          .sort((a, b) => Math.abs(masterBpm / a.bpm - 1) - Math.abs(masterBpm / b.bpm - 1))[0],
+          .sort(
+            (a, b) =>
+              Math.abs(masterBpm / a.bpm - 1) - Math.abs(masterBpm / b.bpm - 1),
+          )[0],
       };
     }
     return best?.t || null;
@@ -269,22 +304,33 @@ export function createClubDJ(ctx, opts = {}) {
     const now = o.now ?? ctx.currentTime;
     let xA = o.at ?? ta.transStart;
     const minX = tau(A, now) + 3 * A.rate;
-    if (xA < minX) xA = ta.phrase0 + Math.ceil((minX - ta.phrase0) / phraseLen) * phraseLen;
+    if (xA < minX)
+      xA = ta.phrase0 + Math.ceil((minX - ta.phrase0) / phraseLen) * phraseLen;
     let L = XFADE_BEATS;
     if (xA + L * P > A.buf.duration - 0.3) L = 16;
-    if (xA + L * P > A.buf.duration - 0.3) xA = Math.max(ta.phrase0, A.buf.duration - 0.3 - L * P);
+    if (xA + L * P > A.buf.duration - 0.3)
+      xA = Math.max(ta.phrase0, A.buf.duration - 0.3 - L * P);
     const tx = ctxAt(A, xA);
     const masterBpm = ta.bpm * A.rate;
-    const rate = Math.max(1 - MAX_STRETCH, Math.min(1 + MAX_STRETCH, masterBpm / track.bpm));
+    const rate = Math.max(
+      1 - MAX_STRETCH,
+      Math.min(1 + MAX_STRETCH, masterBpm / track.bpm),
+    );
     const beat = 60 / masterBpm;
     const mid = tx + (L / 2) * beat;
     const end = tx + L * beat;
     // phase-lock real kicks, not just the grids: shift the incoming start by both local corrections
     const xB =
-      (o.offset ?? track.cueIn) + fixAt(track, o.offset ?? track.cueIn) - fixAt(ta, xA) * rate;
+      (o.offset ?? track.cueIn) +
+      fixAt(track, o.offset ?? track.cueIn) -
+      fixAt(ta, xA) * rate;
     const B = makeDeck(track, buf, tx, xB, rate, 0);
-    const curveUp = new Float32Array(64).map((_, i) => Math.sin(((i / 63) * Math.PI) / 2));
-    const curveDown = new Float32Array(64).map((_, i) => Math.cos(((i / 63) * Math.PI) / 2));
+    const curveUp = new Float32Array(64).map((_, i) =>
+      Math.sin(((i / 63) * Math.PI) / 2),
+    );
+    const curveDown = new Float32Array(64).map((_, i) =>
+      Math.cos(((i / 63) * Math.PI) / 2),
+    );
     // incoming: fade up over the first half with its bass killed; bass in on the middle downbeat
     B.fader.gain.setValueAtTime(0, tx);
     B.fader.gain.setValueCurveAtTime(curveUp, tx, mid - tx);
@@ -336,7 +382,8 @@ export function createClubDJ(ctx, opts = {}) {
     const P = first.period;
     const phrase = 32 * P;
     const span = Math.max(0, first.transStart - 2 * phrase - first.cueIn);
-    const off = first.cueIn + Math.floor((Math.random() * span) / phrase) * phrase;
+    const off =
+      first.cueIn + Math.floor((Math.random() * span) / phrase) * phrase;
     const t = ctx.currentTime + 0.1;
     cur = makeDeck(first, buf, t, off, 1, 0);
     cur.fader.gain.setValueAtTime(0, t);

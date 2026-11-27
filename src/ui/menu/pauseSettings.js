@@ -4,7 +4,7 @@
 // left, the focused row's description at the bottom, and Codes (dev mode) as the last section.
 // Navigation: the pause menu's focus scope (src/ui/hud.js) drives these rows (keyboard and controller).
 import { esc } from '../core/dom.js';
-import { settingRowHTML, bindingsHTML } from './settingsScreen.js';
+import { settingRowHTML, bindingsHTML, textInput } from './settingsScreen.js';
 
 export const PAUSE_SECTIONS = [
   {
@@ -27,7 +27,14 @@ export const PAUSE_SECTIONS = [
   {
     id: 'effects',
     title: 'Effects',
-    keys: ['ambientOcclusion', 'bloom', 'motionBlur', 'depthOfField', 'lensFlare', 'filmGrain'],
+    keys: [
+      'ambientOcclusion',
+      'bloom',
+      'motionBlur',
+      'depthOfField',
+      'lensFlare',
+      'filmGrain',
+    ],
   },
   {
     id: 'audio',
@@ -102,12 +109,27 @@ export const PAUSE_SECTIONS = [
   {
     id: 'access',
     title: 'Accessibility',
-    keys: ['colorblind', 'highContrast', 'reducedMotion', 'reduceFlashes', 'phoneWalk'],
+    keys: [
+      'colorblind',
+      'highContrast',
+      'reducedMotion',
+      'reduceFlashes',
+      'phoneWalk',
+    ],
   },
   {
     id: 'game',
     title: 'Game',
-    keys: ['units', 'clock24h', 'language', 'autosaveMinutes', 'resetAll'],
+    keys: [
+      'units',
+      'clock24h',
+      'maleName',
+      'femaleName',
+      'resetNames',
+      'language',
+      'autosaveMinutes',
+      'resetAll',
+    ],
   },
   { id: 'codes', title: 'Codes', keys: ['devMode', 'codes'] },
 ];
@@ -190,7 +212,10 @@ export function mountPauseSettings(game, ctx, host) {
     const y = body.scrollTop + 40;
     let cur = secs[0]?.dataset.sec;
     for (const s of secs) if (s.offsetTop <= y) cur = s.dataset.sec;
-    if (body.scrollTop + body.clientHeight >= body.scrollHeight - 4 && secs.length)
+    if (
+      body.scrollTop + body.clientHeight >= body.scrollHeight - 4 &&
+      secs.length
+    )
       cur = secs[secs.length - 1].dataset.sec;
     rail.forEach((b) => b.classList.toggle('on', b.dataset.sec === cur));
   }
@@ -208,7 +233,10 @@ export function mountPauseSettings(game, ctx, host) {
       const f = s?.querySelector('[data-nav]');
       if (f)
         host.dispatchEvent(
-          new CustomEvent('pz:refocus', { bubbles: true, detail: { el: f, how: 'mouse' } }),
+          new CustomEvent('pz:refocus', {
+            bubbles: true,
+            detail: { el: f, how: 'mouse' },
+          }),
         );
     }
   });
@@ -225,7 +253,9 @@ export function mountPauseSettings(game, ctx, host) {
     if (k === 'codes') {
       descB.textContent = t('Codes');
       descP.textContent = game?.dev?.on
-        ? t('Dev mode is on. The code panel has the dev switches and turns it off.')
+        ? t(
+            'Dev mode is on. The code panel has the dev switches and turns it off.',
+          )
         : t('Type a code with the keyboard, the number keys or the keypad.');
       return;
     }
@@ -259,7 +289,9 @@ export function mountPauseSettings(game, ctx, host) {
     const r = e.target.closest?.('[data-key]');
     if (r) describe(r);
   });
+  host.addEventListener('change', (e) => textInput(S, e));
   host.addEventListener('input', (e) => {
+    if (textInput(S, e)) return;
     const r = e.target.closest('[data-key]');
     if (r && e.target.type === 'range') {
       ctx.sfx('move');
@@ -280,6 +312,10 @@ export function mountPauseSettings(game, ctx, host) {
       return;
     }
     const it = def(r.dataset.key);
+    if (r.dataset.kind === 'text') {
+      r.querySelector('input')?.focus();
+      return;
+    }
     if (r.dataset.kind === 'toggle') {
       S.set(r.dataset.key, !S.get(r.dataset.key));
       ctx.sfx('select');
@@ -300,10 +336,14 @@ export function mountPauseSettings(game, ctx, host) {
       } else if (it?.action === 'resetAll') {
         S.reset();
         ctx.notify?.('Every setting is back to its default', 2200);
+      } else if (it?.action === 'resetNames') {
+        S.resetNames();
       }
       render(r.dataset.key);
     } else if (e.target.closest('.pm-pick i')) {
-      const i = [...r.querySelectorAll('.pm-pick i')].indexOf(e.target.closest('.pm-pick i'));
+      const i = [...r.querySelectorAll('.pm-pick i')].indexOf(
+        e.target.closest('.pm-pick i'),
+      );
       adjust(r, i === 0 ? -1 : 1);
     }
   });
@@ -315,6 +355,9 @@ export function mountPauseSettings(game, ctx, host) {
       return;
     }
     const old = body.querySelector(`[data-key="${key}"]`);
+    // a name field being typed in keeps its element (re-rendering it would drop the focus and the caret)
+    if (old.contains(document.activeElement) && def(key)?.type === 'text')
+      return;
     const tmp = document.createElement('div');
     tmp.innerHTML = row(key);
     const n = tmp.firstElementChild;
@@ -322,7 +365,9 @@ export function mountPauseSettings(game, ctx, host) {
       const foc = old.classList.contains('is-focus');
       old.replaceWith(n);
       if (foc)
-        host.dispatchEvent(new CustomEvent('pz:refocus', { bubbles: true, detail: { el: n } }));
+        host.dispatchEvent(
+          new CustomEvent('pz:refocus', { bubbles: true, detail: { el: n } }),
+        );
     }
     if (key.startsWith('subtitle')) {
       const sp = body.querySelector('.pm-subprev');
@@ -345,7 +390,10 @@ export function mountPauseControls(game, ctx, host) {
   const B = ctx.bindings;
   function render(sel) {
     host.innerHTML = `<div class="pz-ctl-head"><span>${esc(ctx.t('Click a key to change it. Esc cancels.'))}</span><button class="pz-btn ghost" data-nav data-reset-binds>${esc(ctx.t('Restore default keys'))}</button></div><div class="pz-ctl-body ps-scroll">${bindingsHTML(B)}</div>`;
-    if (sel) host.dispatchEvent(new CustomEvent('pz:refocus', { bubbles: true, detail: { sel } }));
+    if (sel)
+      host.dispatchEvent(
+        new CustomEvent('pz:refocus', { bubbles: true, detail: { sel } }),
+      );
   }
   host.addEventListener('click', async (e) => {
     if (e.target.closest('[data-reset-binds]')) {
@@ -365,7 +413,11 @@ export function mountPauseControls(game, ctx, host) {
     const code = await B.capture('key');
     if (code) {
       const lost = B.setKey(kb.dataset.bind, +kb.dataset.slot, code);
-      if (lost.length) ctx.notify?.(`Moved from: ${lost.map((x) => x.label).join(', ')}`, 2500);
+      if (lost.length)
+        ctx.notify?.(
+          `Moved from: ${lost.map((x) => x.label).join(', ')}`,
+          2500,
+        );
     }
     render(`[data-bind="${kb.dataset.bind}"][data-slot="${kb.dataset.slot}"]`);
   });

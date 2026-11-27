@@ -11,7 +11,8 @@
     for (let k = 0; k < 24 && !bis; k++) {
       const x = Math.cos((k / 24) * 6.283) * r,
         z = Math.sin((k / 24) * 6.283) * r;
-      if (D.inRealMiami(x, z) && c.isWater(x, z) && !c.isWater(x + 30, z)) bis = [x, z];
+      if (D.inRealMiami(x, z) && c.isWater(x, z) && !c.isWater(x + 30, z))
+        bis = [x, z];
     }
   const places = [
     ['keys', -1016, 4968],
@@ -30,7 +31,10 @@
         !o.isInstancedMesh &&
         o.visible &&
         (o.name === 'seabed' ||
-          /^terrain/.test((Array.isArray(o.material) ? o.material[0] : o.material)?.name || ''))
+          /^terrain/.test(
+            (Array.isArray(o.material) ? o.material[0] : o.material)?.name ||
+              '',
+          ))
       )
         vis.push(o);
     });
@@ -60,7 +64,11 @@
       res.tested++;
       let py = null;
       try {
-        const hit = game.world.castRay(new R.Ray({ x, y: 10, z }, { x: 0, y: -1, z: 0 }), 30, true);
+        const hit = game.world.castRay(
+          new R.Ray({ x, y: 10, z }, { x: 0, y: -1, z: 0 }),
+          30,
+          true,
+        );
         if (hit) py = 10 - (hit.timeOfImpact ?? hit.toi);
       } catch (e) {}
       if (py === null || py < vy - 1.0) {
@@ -76,7 +84,13 @@
       } else if (Math.abs(py - vy) > 0.05) {
         res.off++;
         if (res.worst.length < 6)
-          res.worst.push(['off', +x.toFixed(1), +z.toFixed(1), +vy.toFixed(2), +py.toFixed(2)]);
+          res.worst.push([
+            'off',
+            +x.toFixed(1),
+            +z.toFixed(1),
+            +vy.toFixed(2),
+            +py.toFixed(2),
+          ]);
       }
     }
     out.places.push(res);

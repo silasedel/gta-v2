@@ -11,7 +11,9 @@
 import * as THREE from 'three';
 import { LOOK_V } from './look3.js';
 
-const CINE_PAGE = !(typeof location !== 'undefined' && /[?&]cine=0\b/.test(location.search));
+const CINE_PAGE = !(
+  typeof location !== 'undefined' && /[?&]cine=0\b/.test(location.search)
+);
 const ss = THREE.MathUtils.smoothstep;
 
 // 0..1 bump: rises a..b, holds, falls c..d
@@ -31,7 +33,13 @@ export function cineWeights(game) {
   const gold = Math.max(morning, evening);
   const day = env?.dayFactor ?? 1;
   const indoor = env?.indoor || 0;
-  return { gold: gold * (0.35 + 0.65 * clear), clear, day, indoor, midday: day * (1 - gold) };
+  return {
+    gold: gold * (0.35 + 0.65 * clear),
+    clear,
+    day,
+    indoor,
+    midday: day * (1 - gold),
+  };
 }
 
 // ctx: { game, gu (grade uniforms), bloom, sunRays, sunOn (0..1, sun in / near the view), sunPos (uv), exposure }
@@ -47,7 +55,9 @@ export function applyCine(ctx) {
   }
   const w = cineWeights(game);
   const g = w.gold * (1 - w.indoor);
-  const C = game.cine || (game.cine = { rays: 0.42, raysDay: 0.16, haze: 0.00022, vignette: 0.33 });
+  const C =
+    game.cine ||
+    (game.cine = { rays: 0.42, raysDay: 0.16, haze: 0.00022, vignette: 0.33 });
 
   // grade: warm gold highlights and gain at golden hour, shadows stay a touch cool so they read deep, not muddy
   gu.uGain.value.x *= 1 + 0.05 * g;
@@ -73,7 +83,11 @@ export function applyCine(ctx) {
 
   // sun shafts while the sun is in / near the view (sunRays.js mask + blur, added in the grade)
   const k =
-    ctx.sunOn * w.day * w.clear * (1 - w.indoor) * (C.raysDay + (C.rays - C.raysDay) * w.gold);
+    ctx.sunOn *
+    w.day *
+    w.clear *
+    (1 - w.indoor) *
+    (C.raysDay + (C.rays - C.raysDay) * w.gold);
   sunRays.enabled = k > 0.002;
   sunRays.k = k;
   if (sunRays.enabled) {
@@ -82,7 +96,11 @@ export function applyCine(ctx) {
     const c = game.env.sun.color;
     const m = Math.max(c.r, c.g, c.b, 1e-3);
     gu.tRays.value = sunRays.texture;
-    gu.uRaysCol.value.set((c.r / m) * k, (c.g / m) * 0.93 * k, (c.b / m) * 0.78 * k);
+    gu.uRaysCol.value.set(
+      (c.r / m) * k,
+      (c.g / m) * 0.93 * k,
+      (c.b / m) * 0.78 * k,
+    );
     gu.uRays.value = 0; // the old full-resolution grade rays are replaced
   } else gu.uRaysCol.value.set(0, 0, 0);
 }

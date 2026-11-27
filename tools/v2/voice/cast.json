@@ -1,0 +1,378 @@
+{
+  "about": "Who speaks with which Fish Audio voice. 'ref' is a Fish Audio voice model id (reference_id) from the public voice library (fish.audio). Every ref below was picked through the public library API (GET /model, no key needed) on 2026-11-20 by its description: listen before you generate (node tools/v2/voice/cast.mjs samples) and swap any you dislike (node tools/v2/voice/cast.mjs search \"southern woman\"). 'say' is the macOS voice used for the dev placeholders (generate.mjs --engine say). Characters in 'story' keep one voice everywhere; ambient groups have a male (m) and a female (f) voice and each line is generated in both.",
+  "model": "s2.1-pro",
+  "groups": {
+    "local": {
+      "describe": "Everyday Miami residents, warm, light Spanglish",
+      "m": {
+        "ref": "2cca58db530f4192afba0b2f5826b0f4",
+        "title": "Warm Spanish Accent",
+        "say": "Eddy (English (US))"
+      },
+      "f": {
+        "ref": "43786f5eeeea4f9aa6ca5061c8276f90",
+        "title": "Latina",
+        "say": "Flo (English (US))"
+      }
+    },
+    "elder": {
+      "describe": "Older locals, Cuban abuelos and retirees",
+      "m": {
+        "ref": "245aac5cae7640d88a0e81da89c1e0f3",
+        "title": "Grandpa Spencer",
+        "say": "Grandpa (English (US))"
+      },
+      "f": {
+        "ref": "4fce39efdd8543a8b413704c2fd8dfcb",
+        "title": "old lady",
+        "say": "Grandma (English (US))"
+      }
+    },
+    "nervous": {
+      "describe": "Anxious, jumpy, apologetic people",
+      "m": {
+        "ref": "7e1cc83030724b50b2144a2fbe32e92c",
+        "title": "Anxious Young Male",
+        "say": "Junior"
+      },
+      "f": {
+        "ref": "43f918a337554e039c075d69f33000c4",
+        "title": "Anxious Young Woman",
+        "say": "Kathy"
+      }
+    },
+    "business": {
+      "describe": "Brickell professionals, clipped and busy",
+      "m": {
+        "ref": "8845e8c97807401ea8ff571a62e6f2ab",
+        "title": "Valentino",
+        "say": "Daniel (English (UK))"
+      },
+      "f": {
+        "ref": "42e70f5bc7b34a9e84abbbd6ec5572d0",
+        "title": "Female voice - Sassy",
+        "say": "Samantha (English (US))"
+      }
+    },
+    "tourist": {
+      "describe": "Out-of-towners and snowbirds, polite and lost",
+      "m": {
+        "ref": "4c26db2c00a346f687aa8ed984c418b5",
+        "title": "Jack (Australian)",
+        "say": "Reed (English (UK))"
+      },
+      "f": {
+        "ref": "e107ce68d2a64e928c3a674781ce9d56",
+        "title": "Upbeat Woman",
+        "say": "Karen"
+      }
+    },
+    "beach": {
+      "describe": "Surfers, bartenders, party people, laid-back",
+      "m": {
+        "ref": "683788ea516848b2ba8f9c2cedbc4b45",
+        "title": "Main man voice",
+        "say": "Rocko (English (US))"
+      },
+      "f": {
+        "ref": "3b3698528082474791f9dd22f024fd3c",
+        "title": "e girl",
+        "say": "Shelley (English (US))"
+      }
+    },
+    "rural": {
+      "describe": "Glades and Keys folks, Southern drawl",
+      "m": {
+        "ref": "fee420f4813d4318bfea84f8f6cac53f",
+        "title": "redneck",
+        "say": "Ralph"
+      },
+      "f": {
+        "ref": "2d8e24ba89f84b96b3b04474fd50f058",
+        "title": "Friendly Southern Accent",
+        "say": "Sandy (English (US))"
+      }
+    },
+    "street": {
+      "describe": "Tough street characters, confident and quick",
+      "m": {
+        "ref": "de9e689e8fcd4f43b85e745ddfb78bf5",
+        "title": "tRAP HOLICS VOICES",
+        "say": "Fred"
+      },
+      "f": {
+        "ref": "88104ebca52c4f26bfd778624cebd1cb",
+        "title": "Black girl voice",
+        "say": "Tessa"
+      }
+    },
+    "cop": {
+      "describe": "Southline PD patrol officers",
+      "m": {
+        "ref": "240654340eb94b18a36cd0df4f937acc",
+        "title": "Police",
+        "say": "Albert"
+      },
+      "f": {
+        "ref": "38de3bb8dbf4469cafa3711183e8a748",
+        "title": "Woman (professional)",
+        "say": "Moira"
+      }
+    },
+    "shop": {
+      "describe": "Shopkeepers and clerks",
+      "m": {
+        "ref": "e821438f11794935840bb9269c1908f1",
+        "title": "Man (Man)",
+        "say": "Eddy (English (UK))"
+      },
+      "f": {
+        "ref": "3f4d9a54c5494d4bbf5d52b7254220c2",
+        "title": "Middle age woman",
+        "say": "Flo (English (UK))"
+      }
+    }
+  },
+  "story": {
+    "Mari": {
+      "ref": "a977507705634a59a63ee8dfd52939e2",
+      "title": "Deep Expressive Female",
+      "say": "Samantha (English (US))",
+      "describe": "Mari, late 20s, Miami, dry and guarded, cracks under pressure"
+    },
+    "Nico": {
+      "ref": "48b83695ea7f4b2d8ebcd63a0775a3bd",
+      "title": "Man - Mae",
+      "say": "Reed (English (US))",
+      "describe": "Nico, early 30s, Key Largo, calm, quiet humor"
+    },
+    "Ms. Harlow": {
+      "ref": "06366bd48deb46d98e0df6160f798cb3",
+      "title": "Middle Aged Woman (measured)",
+      "say": "Shelley (English (UK))",
+      "describe": "Prison counselor, 50s, patient but firm"
+    },
+    "Dolores": {
+      "ref": "0c55ceb51fca40319d40eb148bc6d3ce",
+      "title": "Respectful Black Woman (deep, warm)",
+      "say": "Sandy (English (UK))",
+      "describe": "Mari's cellmate, 50s, warm, has seen it all"
+    },
+    "Officer Pratt": {
+      "ref": "7e4e03f62eef4d83ad92182a5ba02601",
+      "title": "Police (commanding)",
+      "say": "Rocko (English (UK))",
+      "describe": "Prison guard, bored authority"
+    },
+    "Officer Reyes": {
+      "ref": "4d52512d451949be88c22b15b3bbb957",
+      "title": "Matured woman",
+      "say": "Moira",
+      "describe": "Southline PD officer at the arrest"
+    },
+    "Officer Dunn": {
+      "ref": "be83f24215b84931b42f63996ee1f165",
+      "title": "Police Officer (calm, serious)",
+      "say": "Albert",
+      "describe": "Southline PD officer, dry"
+    },
+    "Cashier": {
+      "ref": "e422370a73e4439b8ccc10d58b78819b",
+      "title": "Deep Voice (middle-aged male)",
+      "say": "Grandpa (English (UK))",
+      "describe": "Walter, the payday-loan cashier, heavy-set, middle-aged, nervous"
+    },
+    "Customer": {
+      "ref": "283a6de1363c41af92865a8efb54c3f5",
+      "title": "Playful Middle-Aged Woman",
+      "say": "Grandma (English (UK))",
+      "describe": "Customer at the loan store"
+    },
+    "Lou": {
+      "ref": "f8dfe9c83081432386f143e2fe9767ef",
+      "title": "BOOK RECORD REGULAR",
+      "say": "Ralph",
+      "describe": "Smuggler, older, gravel voice, on the phone a lot"
+    },
+    "Vale": {
+      "ref": "d4b8fa31c9984346a741ea3362de10e7",
+      "title": "Valentino New",
+      "say": "Daniel (English (UK))",
+      "describe": "Smooth boss, quiet menace"
+    },
+    "Cisco": {
+      "ref": "423dcb071c0d4447952691623e9f53de",
+      "title": "Campagnard (Southern)",
+      "say": "Fred",
+      "describe": "Glades bush pilot, heavy Southern drawl"
+    },
+    "Keisha": {
+      "ref": "41e720a2116c4ace8f9d1da1630f4d27",
+      "title": "Black woman accent",
+      "say": "Tessa",
+      "describe": "Inmate, teasing"
+    },
+    "Tina": {
+      "ref": "8e2534d7a703469e9b732385bb999af9",
+      "title": "Sassy Young Adult",
+      "say": "Kathy",
+      "describe": "Inmate, sarcastic"
+    },
+    "Rosa": {
+      "ref": "7fd27374803948688ee215dae34cb063",
+      "title": "Latina",
+      "say": "Flo (English (US))",
+      "describe": "Inmate, wry"
+    },
+    "Police": {
+      "ref": "240654340eb94b18a36cd0df4f937acc",
+      "title": "Police (cop_m)",
+      "say": "Albert",
+      "describe": "Prison yard officer shouting"
+    },
+    "Dex": {
+      "ref": "bb742915b1fa41b389a850b11efae0c8",
+      "title": "Deep (middle-aged male)",
+      "say": "Eddy (English (UK))",
+      "describe": "Nico's associate on the dock, easygoing"
+    },
+    "Jules": {
+      "ref": "683788ea516848b2ba8f9c2cedbc4b45",
+      "title": "Main man voice",
+      "say": "Rocko (English (US))",
+      "describe": "Jules, South Beach club promoter, 30s, smooth and quick"
+    },
+    "Coco": {
+      "ref": "8e2534d7a703469e9b732385bb999af9",
+      "title": "Sassy Young Adult",
+      "say": "Kathy",
+      "describe": "Coco Reyes, pop singer, 20s, sharp and scared"
+    },
+    "Zamora man": {
+      "ref": "de9e689e8fcd4f43b85e745ddfb78bf5",
+      "title": "tRAP HOLICS VOICES",
+      "say": "Fred",
+      "describe": "Zamora brothers enforcer, threatening"
+    },
+    "Bodyguard": {
+      "ref": "bb742915b1fa41b389a850b11efae0c8",
+      "title": "Deep (middle-aged male)",
+      "say": "Eddy (English (UK))",
+      "describe": "Councilman Voss's bodyguard, gruff"
+    },
+    "Voss": {
+      "ref": "8845e8c97807401ea8ff571a62e6f2ab",
+      "title": "Valentino",
+      "say": "Daniel (English (UK))",
+      "describe": "Councilman Harlan Voss, 50s, smooth politician"
+    },
+    "Reporter": {
+      "ref": "42e70f5bc7b34a9e84abbbd6ec5572d0",
+      "title": "Female voice - Sassy",
+      "say": "Samantha (English (US))",
+      "describe": "Miami newspaper reporter, brisk"
+    },
+    "Manny": {
+      "ref": "2cca58db530f4192afba0b2f5826b0f4",
+      "title": "Warm Spanish Accent",
+      "say": "Eddy (English (US))",
+      "describe": "Manny, Little Havana tow-yard boss, 40s, warm Cuban-American"
+    },
+    "Rafi": {
+      "ref": "de9e689e8fcd4f43b85e745ddfb78bf5",
+      "title": "tRAP HOLICS VOICES",
+      "say": "Fred",
+      "describe": "Rafi, rival tow crew boss, cocky"
+    },
+    "Debtor": {
+      "ref": "7e1cc83030724b50b2144a2fbe32e92c",
+      "title": "Anxious Young Male",
+      "say": "Junior",
+      "describe": "A man who owes money, panicky"
+    },
+    "Doorman": {
+      "ref": "e821438f11794935840bb9269c1908f1",
+      "title": "Man (Man)",
+      "say": "Eddy (English (UK))",
+      "describe": "Club doorman, flat"
+    },
+    "Driver": {
+      "ref": "7e1cc83030724b50b2144a2fbe32e92c",
+      "title": "Anxious Young Male",
+      "say": "Junior",
+      "describe": "A frightened driver"
+    },
+    "Owner": {
+      "ref": "2cca58db530f4192afba0b2f5826b0f4",
+      "title": "Warm Spanish Accent",
+      "say": "Eddy (English (US))",
+      "describe": "Car owner, upset"
+    },
+    "Clerk": {
+      "ref": "e821438f11794935840bb9269c1908f1",
+      "title": "Man (Man)",
+      "say": "Eddy (English (UK))",
+      "describe": "Store clerk shouting after a thief"
+    },
+    "Thief": {
+      "ref": "de9e689e8fcd4f43b85e745ddfb78bf5",
+      "title": "tRAP HOLICS VOICES",
+      "say": "Fred",
+      "describe": "Shoplifter, caught"
+    },
+    "Witness": {
+      "ref": "43786f5eeeea4f9aa6ca5061c8276f90",
+      "title": "Latina",
+      "say": "Flo (English (US))",
+      "describe": "Bystander calling 911"
+    },
+    "Guard": {
+      "ref": "240654340eb94b18a36cd0df4f937acc",
+      "title": "Police",
+      "say": "Albert",
+      "describe": "Armored van guard / port gate security, shouting"
+    },
+    "Security": {
+      "ref": "de9e689e8fcd4f43b85e745ddfb78bf5",
+      "title": "tRAP HOLICS VOICES",
+      "say": "Fred",
+      "describe": "Yacht deck security, angry"
+    },
+    "Benny": {
+      "ref": "8845e8c97807401ea8ff571a62e6f2ab",
+      "title": "Valentino",
+      "say": "Daniel (English (UK))",
+      "describe": "Benny Marlin, 50s, runs the Southline Cup boat races, showman"
+    },
+    "Ortiz": {
+      "ref": "4d52512d451949be88c22b15b3bbb957",
+      "title": "Matured woman",
+      "say": "Moira",
+      "describe": "Ranger Ortiz, park service, 40s, tired and honest"
+    },
+    "Poacher": {
+      "ref": "423dcb071c0d4447952691623e9f53de",
+      "title": "Campagnard (Southern)",
+      "say": "Fred",
+      "describe": "Everglades gator poacher, rough Southern voice"
+    },
+    "Rusty": {
+      "ref": "42e70f5bc7b34a9e84abbbd6ec5572d0",
+      "title": "Female voice - Sassy",
+      "say": "Samantha (English (US))",
+      "describe": "Rusty, broker for stolen aircraft and vehicles, 40s"
+    },
+    "Dockhand": {
+      "ref": "bb742915b1fa41b389a850b11efae0c8",
+      "title": "Deep (middle-aged male)",
+      "say": "Eddy (English (UK))",
+      "describe": "Island dockhand unloading cargo, easygoing"
+    },
+    "Officer": {
+      "ref": "240654340eb94b18a36cd0df4f937acc",
+      "title": "Police (cop_m)",
+      "say": "Albert",
+      "describe": "Backup corrections officer in the prison chase, shouting"
+    }
+  }
+}

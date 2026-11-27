@@ -13,7 +13,11 @@ const _m = new THREE.Matrix4(),
 const HELD = new Map(); // atlas page texture id -> shared material for items in hands
 const heldMat = (tex) => {
   let m = HELD.get(tex.id);
-  if (!m) HELD.set(tex.id, (m = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.5 })));
+  if (!m)
+    HELD.set(
+      tex.id,
+      (m = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.5 })),
+    );
   return m;
 };
 
@@ -73,7 +77,11 @@ export class ItemField {
   }
   _matrix(s, out = _m) {
     _e.set(s.rx, s.ry, s.rz, 'YXZ');
-    return out.compose(_p.set(s.x, s.y, s.z), _q.setFromEuler(_e), _s.set(s.s, s.s, s.s));
+    return out.compose(
+      _p.set(s.x, s.y, s.z),
+      _q.setFromEuler(_e),
+      _s.set(s.s, s.s, s.s),
+    );
   }
   // -> { pos, nor, gain, count } bake sample points (one per instance), in the order applyBake expects
   build(group) {
@@ -120,7 +128,10 @@ export class ItemField {
       });
       geo.setAttribute('iUv', new THREE.InstancedBufferAttribute(uv, 4));
       for (const a of ['bk0', 'bk1', 'bk2'])
-        geo.setAttribute(a, new THREE.InstancedBufferAttribute(new Float32Array(cnt * 3), 3));
+        geo.setAttribute(
+          a,
+          new THREE.InstancedBufferAttribute(new Float32Array(cnt * 3), 3),
+        );
       im.instanceMatrix.needsUpdate = true;
       im.computeBoundingSphere();
       im.castShadow = false;
@@ -155,7 +166,11 @@ export class ItemField {
       U = g.attributes.uv,
       r = cell.rect;
     for (let i = 0; i < U.count; i++)
-      U.setXY(i, r[0] + U.getX(i) * (r[2] - r[0]), r[1] + U.getY(i) * (r[3] - r[1]));
+      U.setXY(
+        i,
+        r[0] + U.getX(i) * (r[2] - r[0]),
+        r[1] + U.getY(i) * (r[3] - r[1]),
+      );
     const m = new THREE.Mesh(g, heldMat(cell.tex));
     m.userData = {
       productId: pid,

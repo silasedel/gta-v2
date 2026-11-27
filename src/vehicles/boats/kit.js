@@ -129,10 +129,27 @@ const _e = new THREE.Euler(),
   _q = new THREE.Quaternion(),
   _s = new THREE.Vector3(1, 1, 1),
   _p = new THREE.Vector3();
-const NO_SHADOW = new Set(['glass', 'decal', 'screen', 'lamp', 'beaconA', 'beaconB']);
+const NO_SHADOW = new Set([
+  'glass',
+  'decal',
+  'screen',
+  'lamp',
+  'beaconA',
+  'beaconB',
+]);
 const KEEP_UV = new Set(['hull', 'screen', 'decal']);
 
-export function mat4(x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) {
+export function mat4(
+  x = 0,
+  y = 0,
+  z = 0,
+  rx = 0,
+  ry = 0,
+  rz = 0,
+  sx = 1,
+  sy = 1,
+  sz = 1,
+) {
   return new THREE.Matrix4().compose(
     _p.set(x, y, z),
     _q.setFromEuler(_e.set(rx, ry, rz, 'YXZ')),
@@ -186,7 +203,10 @@ export class Kit {
     return k;
   }
   bucket(name) {
-    return this.buckets[name] || (this.buckets[name] = { chunks: [], verts: 0, idx: 0 });
+    return (
+      this.buckets[name] ||
+      (this.buckets[name] = { chunks: [], verts: 0, idx: 0 })
+    );
   }
 
   // Append a THREE.BufferGeometry (consumed: do not reuse it). m = extra local matrix (optional).
@@ -207,10 +227,17 @@ export class Kit {
     while (this.ti < this.tasks.length) {
       const t = this.tasks[this.ti];
       this.tasks[this.ti++] = null;
-      this._add(t.bucket, t.slot, typeof t.geo === 'function' ? t.geo() : t.geo, t.M, t.opts);
+      this._add(
+        t.bucket,
+        t.slot,
+        typeof t.geo === 'function' ? t.geo() : t.geo,
+        t.M,
+        t.opts,
+      );
       if (performance.now() - t0 > budgetMs) return false;
     }
-    for (const p of this.parts) if (!p.flush(budgetMs - (performance.now() - t0))) return false;
+    for (const p of this.parts)
+      if (!p.flush(budgetMs - (performance.now() - t0))) return false;
     return true;
   }
   _add(bucket, slot, geo, M0, opts = {}) {
@@ -288,13 +315,29 @@ export class Kit {
     );
   }
   // rounded box: r = edge radius
-  rbox(bucket, slot, sx, sy, sz, r, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, seg = 1) {
+  rbox(
+    bucket,
+    slot,
+    sx,
+    sy,
+    sz,
+    r,
+    x = 0,
+    y = 0,
+    z = 0,
+    rx = 0,
+    ry = 0,
+    rz = 0,
+    seg = 1,
+  ) {
     r = Math.min(r, sx / 2 - 1e-4, sy / 2 - 1e-4, sz / 2 - 1e-4);
     return this.add(
       bucket,
       slot,
       () =>
-        r > 0.002 ? new RoundedBoxGeometry(sx, sy, sz, seg, r) : new THREE.BoxGeometry(sx, sy, sz),
+        r > 0.002
+          ? new RoundedBoxGeometry(sx, sy, sz, seg, r)
+          : new THREE.BoxGeometry(sx, sy, sz),
       mat4(x, y, z, rx, ry, rz),
     );
   }
@@ -321,7 +364,18 @@ export class Kit {
       mat4(x, y, z, rx, ry, rz),
     );
   }
-  sphere(bucket, slot, r, x = 0, y = 0, z = 0, sx = 1, sy = 1, sz = 1, seg = 14) {
+  sphere(
+    bucket,
+    slot,
+    r,
+    x = 0,
+    y = 0,
+    z = 0,
+    sx = 1,
+    sy = 1,
+    sz = 1,
+    seg = 14,
+  ) {
     return this.add(
       bucket,
       slot,
@@ -360,17 +414,28 @@ export class Kit {
     if (L < 1e-5) return this;
     const m = new THREE.Matrix4().compose(
       A.clone().addScaledVector(d, 0.5),
-      new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()),
+      new THREE.Quaternion().setFromUnitVectors(
+        new THREE.Vector3(0, 1, 0),
+        d.normalize(),
+      ),
       new THREE.Vector3(1, 1, 1),
     );
-    return this.add(bucket, slot, () => new THREE.CylinderGeometry(r, r, L, seg, 1, false), m);
+    return this.add(
+      bucket,
+      slot,
+      () => new THREE.CylinderGeometry(r, r, L, seg, 1, false),
+      m,
+    );
   }
   // bent tube through points (smooth corners). pts = [[x,y,z], ...]; tension 0 = sharp, 0.5 = flowing
   tube(bucket, slot, pts, r, o = {}) {
     if (pts.length < 2) return this;
-    if (pts.length === 2) return this.rod(bucket, slot, pts[0], pts[1], r, o.seg || 8);
+    if (pts.length === 2)
+      return this.rod(bucket, slot, pts[0], pts[1], r, o.seg || 8);
     return this.add(bucket, slot, () => {
-      const P = (o.fillet ? filletPath(pts, o.fillet) : pts).map((p) => new THREE.Vector3(...p));
+      const P = (o.fillet ? filletPath(pts, o.fillet) : pts).map(
+        (p) => new THREE.Vector3(...p),
+      );
       const curve = new THREE.CatmullRomCurve3(
         P,
         !!o.closed,
@@ -387,7 +452,18 @@ export class Kit {
     });
   }
   // surface of revolution about local Y. profile = [[radius, y], ...] bottom -> top
-  lathe(bucket, slot, profile, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, seg = 20) {
+  lathe(
+    bucket,
+    slot,
+    profile,
+    x = 0,
+    y = 0,
+    z = 0,
+    rx = 0,
+    ry = 0,
+    rz = 0,
+    seg = 20,
+  ) {
     return this.add(
       bucket,
       slot,
@@ -405,9 +481,13 @@ export class Kit {
       bucket,
       slot,
       () => {
-        const sh = new THREE.Shape(pts.map((p) => new THREE.Vector2(p[0], p[1])));
+        const sh = new THREE.Shape(
+          pts.map((p) => new THREE.Vector2(p[0], p[1])),
+        );
         for (const h of o.holes || [])
-          sh.holes.push(new THREE.Path(h.map((p) => new THREE.Vector2(p[0], p[1]))));
+          sh.holes.push(
+            new THREE.Path(h.map((p) => new THREE.Vector2(p[0], p[1]))),
+          );
         return new THREE.ExtrudeGeometry(sh, {
           depth,
           bevelEnabled: !!o.bevel,
@@ -423,11 +503,19 @@ export class Kit {
   // flat plate from a plan outline [[x, z], ...] at height y (top surface), thickness t (0 = single sided, faces up)
   plate(bucket, slot, outline, y, t = 0.02, o = {}) {
     const mk = () => {
-      const sh = new THREE.Shape(outline.map((p) => new THREE.Vector2(p[0], -p[1])));
+      const sh = new THREE.Shape(
+        outline.map((p) => new THREE.Vector2(p[0], -p[1])),
+      );
       for (const h of o.holes || [])
-        sh.holes.push(new THREE.Path(h.map((p) => new THREE.Vector2(p[0], -p[1]))));
+        sh.holes.push(
+          new THREE.Path(h.map((p) => new THREE.Vector2(p[0], -p[1]))),
+        );
       return t > 0
-        ? new THREE.ExtrudeGeometry(sh, { depth: t, bevelEnabled: false, curveSegments: 6 })
+        ? new THREE.ExtrudeGeometry(sh, {
+            depth: t,
+            bevelEnabled: false,
+            curveSegments: 6,
+          })
         : new THREE.ShapeGeometry(sh, 6);
     };
     // shape is in XY (y = -z); rotate so it lies in XZ facing up, top at y
@@ -505,7 +593,8 @@ export class Kit {
         if (cols[b] === cols[b + 1]) continue;
         quad(a * C + b, a * C + b + 1, (a + 1) * C + b, (a + 1) * C + b + 1);
       }
-      if (o.closed) quad(a * C + C - 1, a * C, (a + 1) * C + C - 1, (a + 1) * C);
+      if (o.closed)
+        quad(a * C + C - 1, a * C, (a + 1) * C + C - 1, (a + 1) * C);
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -548,14 +637,22 @@ export class Kit {
       uv[1] = t0[1];
       g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
     }
-    return this.add(bucket, slot, g, o.m || null, { keepUV: !!o.uv || undefined });
+    return this.add(bucket, slot, g, o.m || null, {
+      keepUV: !!o.uv || undefined,
+    });
   }
   // textured quad (screens, decals). Corners a,b,c,d = bottom-left, bottom-right, top-right, top-left; uv rect [u0, v0, u1, v1]
   quad(bucket, slot, a, b, c, d, uvRect = [0, 0, 1, 1]) {
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute([...a, ...b, ...c, ...d], 3));
+    g.setAttribute(
+      'position',
+      new THREE.Float32BufferAttribute([...a, ...b, ...c, ...d], 3),
+    );
     const [u0, v0, u1, v1] = uvRect;
-    g.setAttribute('uv', new THREE.Float32BufferAttribute([u0, v0, u1, v0, u1, v1, u0, v1], 2));
+    g.setAttribute(
+      'uv',
+      new THREE.Float32BufferAttribute([u0, v0, u1, v0, u1, v1, u0, v1], 2),
+    );
     g.setIndex([0, 1, 2, 0, 2, 3]);
     g.computeVertexNormals();
     return this.add(bucket, slot, g, null, { keepUV: true });
@@ -578,7 +675,8 @@ export class Kit {
         nor = new Float32Array(B.verts * 3),
         uv = new Float32Array(B.verts * 2),
         uv1 = new Float32Array(B.verts * 2);
-      const idx = B.verts > 65535 ? new Uint32Array(B.idx) : new Uint16Array(B.idx);
+      const idx =
+        B.verts > 65535 ? new Uint32Array(B.idx) : new Uint16Array(B.idx);
       let vo = 0,
         io = 0;
       for (const c of B.chunks) {
@@ -668,7 +766,11 @@ export function filletPath(pts, r) {
     const k = Math.min(r, l1 * 0.45, l2 * 0.45);
     const p1 = b.clone().addScaledVector(d1, k),
       p2 = b.clone().addScaledVector(d2, k),
-      mid = b.clone().multiplyScalar(0.5).addScaledVector(p1, 0.25).addScaledVector(p2, 0.25);
+      mid = b
+        .clone()
+        .multiplyScalar(0.5)
+        .addScaledVector(p1, 0.25)
+        .addScaledVector(p2, 0.25);
     out.push([p1.x, p1.y, p1.z], [mid.x, mid.y, mid.z], [p2.x, p2.y, p2.z]);
   }
   out.push(pts[pts.length - 1]);

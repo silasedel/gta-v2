@@ -4,7 +4,14 @@
 // laser and flashlight. Camera, reticles and lock-on live in combat/aim.v2.js; melee in combat/melee.v2.js
 // (a small built-in swing remains as a fallback when that module is not loaded).
 import * as THREE from 'three';
-import { rand, sfx, tryCall, findBone, aimArm, removeBodySafe } from './util.js';
+import {
+  rand,
+  sfx,
+  tryCall,
+  findBone,
+  aimArm,
+  removeBodySafe,
+} from './util.js';
 import {
   buildWeaponModel,
   WEAPON_ATTACH,
@@ -15,6 +22,8 @@ import {
   libVariants,
 } from './gunModels.js';
 import { rayLimbs, segLimbs, hitTargets } from './hitZones.js';
+import { createAimAssist } from './combat/aimAssist.js';
+import { createRecoil } from './combat/recoil.js';
 import { createGunFX } from './gunfx.js';
 import { holdWeapon, rigOf, releaseHands } from './gunHold.js';
 import {
@@ -28,7 +37,14 @@ import {
 
 // snd = name for game.audio; pen = penetration power (x material depth); loud = how far (m) people hear it
 export const WEAP = {
-  fist: { name: 'Fists', cls: 'melee', melee: true, dmg: 0, range: 1.35, hud: 'fist' },
+  fist: {
+    name: 'Fists',
+    cls: 'melee',
+    melee: true,
+    dmg: 0,
+    range: 1.35,
+    hud: 'fist',
+  },
   knife: {
     name: 'Switchblade',
     cls: 'melee',
@@ -628,19 +644,56 @@ for (const k of ORDER) {
 }
 const isGun = (k) => !!WEAP[k] && !WEAP[k].melee && !WEAP[k].throw;
 
+// Carry limit (BIG_UPDATE_PLAN §6c "limited carrying: only a few weapons at once"): one melee weapon, two handguns,
+// two long guns (SMG, rifle, shotgun, sniper, LMG) and two kinds of throwables. Taking one more of a full group drops
+// the oldest of that group at your feet (GTA swap); the gun store trades it in instead. ?carry=0 = no limit.
+export const CARRY_LIMIT = { melee: 1, handgun: 2, long: 2, throw: 2 };
+export const CARRY_NAMES = {
+  melee: 'melee weapon',
+  handgun: 'handguns',
+  long: 'long guns',
+  throw: 'kinds of throwables',
+};
+const CARRY_OFF = /[?&]carry=0\b/.test(globalThis.location?.search || '');
+export function carryGroup(k) {
+  const d = WEAP[k];
+  if (!d || k === 'fist') return null;
+  if (d.melee) return 'melee';
+  if (d.throw) return 'throw';
+  if (d.cls === 'handgun') return 'handgun';
+  return 'long';
+}
+
 // attachment catalog: display names, prices, and what they change
 export const ATTACH_INFO = {
   sight: {
     irons: { name: 'Iron sights', price: 0 },
     reddot: { name: 'Halcyon red dot', price: 420, ads: 0.82 },
     holo: { name: 'Halcyon holo sight', price: 650, ads: 0.86, sway: 0.75 },
-    acog: { name: 'Tern 4x prism', price: 1100, ads: 0.72, zoom: 0.36, sway: 1.15 },
-    scope: { name: 'Saltworks 6-12x scope', price: 1900, scope: true, ads: 0.5 },
+    acog: {
+      name: 'Tern 4x prism',
+      price: 1100,
+      ads: 0.72,
+      zoom: 0.36,
+      sway: 1.15,
+    },
+    scope: {
+      name: 'Saltworks 6-12x scope',
+      price: 1900,
+      scope: true,
+      ads: 0.5,
+    },
   },
   mag: {
     std: { name: 'Standard magazine', price: 0 },
     ext: { name: 'Extended magazine', price: 380, clip: 1.5, reload: 1.1 },
-    drum: { name: 'Drum magazine', price: 950, clip: 2.5, reload: 1.35, hip: 1.1 },
+    drum: {
+      name: 'Drum magazine',
+      price: 950,
+      clip: 2.5,
+      reload: 1.35,
+      hip: 1.1,
+    },
   },
   muzzle: {
     none: { name: 'Factory muzzle', price: 0 },
@@ -652,7 +705,12 @@ export const ATTACH_INFO = {
       range: 0.9,
       kick: 0.92,
     },
-    comp: { name: 'Three-port compensator', price: 520, kick: 0.74, loud: 1.15 },
+    comp: {
+      name: 'Three-port compensator',
+      price: 520,
+      kick: 0.74,
+      loud: 1.15,
+    },
   },
   grip: {
     none: { name: 'No foregrip', price: 0 },
@@ -663,50 +721,6 @@ export const ATTACH_INFO = {
   light: { name: 'Weapon light', price: 260 },
 };
 // successive-shot recoil: [yaw, pitch] multipliers of the weapon's kick; loops from `loop`
-const PATTERN = {
-  handgun: {
-    p: [
-      [0, 1],
-      [0.15, 0.9],
-      [-0.2, 0.9],
-      [0.1, 0.85],
-    ],
-    loop: 1,
-  },
-  smg: {
-    p: [
-      [0, 1],
-      [0.2, 0.9],
-      [0.35, 0.8],
-      [0.1, 0.75],
-      [-0.3, 0.7],
-      [-0.5, 0.65],
-      [-0.2, 0.6],
-      [0.3, 0.6],
-      [0.5, 0.55],
-    ],
-    loop: 4,
-  },
-  rifle: {
-    p: [
-      [0, 1.2],
-      [0.05, 1.1],
-      [0.1, 1],
-      [0.3, 0.9],
-      [0.55, 0.8],
-      [0.6, 0.7],
-      [0.2, 0.6],
-      [-0.4, 0.6],
-      [-0.7, 0.55],
-      [-0.5, 0.5],
-      [0.1, 0.5],
-      [0.5, 0.5],
-    ],
-    loop: 6,
-  },
-  shotgun: { p: [[0, 1]], loop: 0 },
-  sniper: { p: [[0, 1]], loop: 0 },
-};
 const BLOOM = {
   handgun: [0.006, 6],
   smg: [0.0035, 5],
@@ -726,7 +740,11 @@ export function createWeapons(game, G) {
   P.weaponMods = P.weaponMods || {}; // { [weapon]: { sight, mag, muzzle, grip, laser, light, skin, owned: { 'sight:reddot': true } } }  (save-game friendly)
   if (!P.inventory.includes(P.weapon)) P.weapon = 'fist';
   P.aiming = false;
-  const vin = (game.combatInput = game.combatInput || { aim: null, fire: null, fireOnce: false }); // scripted input for tests / other modules
+  const vin = (game.combatInput = game.combatInput || {
+    aim: null,
+    fire: null,
+    fireOnce: false,
+  }); // scripted input for tests / other modules
 
   // ---- input (RMB + wheel are not tracked by core input). RMB is re-derived from real button masks.
   let rmb = false;
@@ -768,7 +786,8 @@ export function createWeapons(game, G) {
   addEventListener(
     'wheel',
     (e) => {
-      if (document.pointerLockElement && !game.ui?.weaponWheel) wheelAcc += Math.sign(e.deltaY);
+      if (document.pointerLockElement && !game.ui?.weaponWheel)
+        wheelAcc += Math.sign(e.deltaY);
     },
     { passive: true },
   );
@@ -793,7 +812,10 @@ export function createWeapons(game, G) {
   function mods(k) {
     let m = P.weaponMods[k];
     if (!m)
-      m = P.weaponMods[k] = Object.assign({ skin: 'factory', owned: {} }, DEFAULT_ATTACH[k] || {});
+      m = P.weaponMods[k] = Object.assign(
+        { skin: 'factory', owned: {} },
+        DEFAULT_ATTACH[k] || {},
+      );
     if (!m.owned) m.owned = {};
     return m;
   }
@@ -850,7 +872,9 @@ export function createWeapons(game, G) {
     select(own[(i + d + own.length) % own.length]);
   }
   function selectSlot(n) {
-    const own = ORDER.filter((w) => P.inventory.includes(w) && WEAP[w].slot === n);
+    const own = ORDER.filter(
+      (w) => P.inventory.includes(w) && WEAP[w].slot === n,
+    );
     if (!own.length) return;
     select(own[(own.indexOf(P.weapon) + 1) % own.length]);
   }
@@ -860,11 +884,53 @@ export function createWeapons(game, G) {
     P.clip[k] = Math.min(eff(k).clip || 1, P.ammo[k] || 0);
   }
 
+  // ---- carry limit
+  // the weapon that has to go if `key` is added: the oldest of its group, preferring one not in your hands
+  function displacedBy(key) {
+    if (CARRY_OFF || !game.gameplay || P.inventory.includes(key)) return null;
+    const g = carryGroup(key);
+    if (!g) return null;
+    const same = P.inventory.filter((k) => carryGroup(k) === g);
+    if (same.length < CARRY_LIMIT[g]) return null;
+    return same.find((k) => k !== P.weapon) || same[0];
+  }
+  // drop a weapon with its ammo as a pickup at the player's feet (not collectable until they step away)
+  function dropForLimit(k) {
+    const d = WEAP[k];
+    const ammo = d.melee ? 0 : P.ammo[k] || 0;
+    take(k);
+    if (!d.melee) {
+      P.ammo[k] = 0;
+      P.clip[k] = 0;
+    }
+    tryCall('carry drop', () => {
+      const pos = P.position.clone();
+      pos.x -= Math.sin(P.heading || 0) * 0.6;
+      pos.z -= Math.cos(P.heading || 0) * 0.6;
+      const p = game.pickups?.spawn?.(k, pos, { temp: true, life: 120, ammo });
+      if (p) p.holdOff = true;
+    });
+    const g = carryGroup(k);
+    tryCall('notify', () =>
+      game.hud?.notify?.(
+        `Dropped ${d.name}: you carry ${CARRY_LIMIT[g]} ${CARRY_NAMES[g]} at most`,
+        3000,
+      ),
+    );
+    return k;
+  }
+
   // ---- public API (gun store, pickups, police trunks, interiors bench)
+  // opts: { select, variant, noLimit (skip the carry limit), tradeIn (the caller takes the displaced weapon) }
   function give(key, ammo, opts = {}) {
     const d = WEAP[key];
     if (!d) return false;
     const had = P.inventory.includes(key);
+    const out = opts.noLimit ? null : displacedBy(key);
+    if (out) {
+      if (opts.tradeIn) take(out);
+      else dropForLimit(out);
+    }
     if (!had) P.inventory.push(key);
     if (!d.melee) {
       P.ammo[key] = (P.ammo[key] || 0) + (ammo ?? d.ammoPick ?? 30);
@@ -962,7 +1028,8 @@ export function createWeapons(game, G) {
           : slot === 'laser' || slot === 'light'
             ? ATTACH_INFO[slot]
             : ATTACH_INFO[slot][value];
-    if (value !== false && info.price > 0 && !m.owned[id] && !opts.free) return false;
+    if (value !== false && info.price > 0 && !m.owned[id] && !opts.free)
+      return false;
     if (opts.free && value !== false) m.owned[id] = true;
     m[slot] = value;
     effCache.delete(k);
@@ -995,6 +1062,9 @@ export function createWeapons(game, G) {
     give,
     take,
     buyAmmo,
+    displacedBy,
+    carryGroup,
+    carryLimit: CARRY_LIMIT,
     select,
     has: (k) => P.inventory.includes(k),
     isGun,
@@ -1013,10 +1083,21 @@ export function createWeapons(game, G) {
     buildModel: (k, o) =>
       buildWeaponModel(
         k,
-        Object.assign({ attachments: mods(k), skin: mods(k).skin, variant: mods(k).variant }, o),
+        Object.assign(
+          {
+            attachments: mods(k),
+            skin: mods(k).skin,
+            variant: mods(k).variant,
+          },
+          o,
+        ),
       ),
     heldModel: () => held[P.weapon] || null,
     spread: () => curSpread,
+    aimInfo: () => aimInfo,
+    get lockTarget() {
+      return assist.target;
+    },
     aimState: () => ({
       aiming: P.aiming,
       scoped,
@@ -1030,7 +1111,11 @@ export function createWeapons(game, G) {
   setTimeout(
     () =>
       tryCall('gunPreload', () =>
-        preloadWeaponLibrary(['pistol', 'bat', ...P.inventory.filter((x) => x !== 'fist')]),
+        preloadWeaponLibrary([
+          'pistol',
+          'bat',
+          ...P.inventory.filter((x) => x !== 'fist'),
+        ]),
       ),
     1500,
   );
@@ -1055,7 +1140,12 @@ export function createWeapons(game, G) {
     }
     if (!m) {
       const mm = mods(k);
-      m = buildWeaponModel(k, { attachments: mm, skin: mm.skin, broken, variant: mm.variant });
+      m = buildWeaponModel(k, {
+        attachments: mm,
+        skin: mm.skin,
+        broken,
+        variant: mm.variant,
+      });
       m.userData._broken = broken;
       m.visible = false;
       scene.add(m);
@@ -1079,6 +1169,8 @@ export function createWeapons(game, G) {
   G.gfx = gfx;
   C.gfx = gfx;
   let recoilAnim = 0;
+  // visual recoil of the gun and arms: per-class springs (combat/recoil.js); recoilAnim stays for the legacy arm path
+  const visRecoil = createRecoil();
   const _ej = new THREE.Vector3(),
     _rv = new THREE.Vector3(),
     _fv = new THREE.Vector3();
@@ -1152,7 +1244,8 @@ export function createWeapons(game, G) {
     const cop = G.police?.byHandle?.get(h);
     if (cop) return { kind: 'cop', obj: cop };
     for (const ped of game.peds?.list || [])
-      if (ped.collider && ped.collider.handle === h) return { kind: 'ped', obj: ped };
+      if (ped.collider && ped.collider.handle === h)
+        return { kind: 'ped', obj: ped };
     let body = null;
     try {
       body = col.parent();
@@ -1161,14 +1254,16 @@ export function createWeapons(game, G) {
     }
     if (body)
       for (const v of game.vehicles?.list || [])
-        if (v.body && v.body.handle === body.handle) return { kind: 'vehicle', obj: v };
+        if (v.body && v.body.handle === body.handle)
+          return { kind: 'vehicle', obj: v };
     return { kind: 'world', body };
   }
   G.resolveCollider = resolveCollider;
 
   // ---- scope overlay (original design: amber ring, ranging ticks)
   const scopeEl = document.createElement('div');
-  scopeEl.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:40;display:none;';
+  scopeEl.style.cssText =
+    'position:fixed;inset:0;pointer-events:none;z-index:40;display:none;';
   scopeEl.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0">
     <defs><mask id="gpScopeMask"><rect width="1000" height="1000" fill="white"/><circle cx="500" cy="500" r="330" fill="black"/></mask>
     <radialGradient id="gpScopeVig" cx="50%" cy="50%" r="50%"><stop offset="78%" stop-color="rgba(0,0,0,0)"/><stop offset="100%" stop-color="rgba(0,0,0,0.55)"/></radialGradient></defs>
@@ -1198,8 +1293,6 @@ export function createWeapons(game, G) {
   // ---- firing
   let cd = 0,
     lastShootCrime = -99,
-    recoilV = 0,
-    recoilAcc = 0,
     burst = 0,
     lastShotT = -9,
     bloom = 0,
@@ -1208,35 +1301,63 @@ export function createWeapons(game, G) {
   function camDir(out) {
     return camera.getWorldDirection(out);
   }
-  // where the crosshair points in the world (first thing along the camera ray beyond the player), or a far point
-  function aimPoint(out, range) {
-    const cam = camera.position,
-      d = camDir(_fwd);
+  // People's movement capsules are not what bullets hit: their limbs are tested exactly against the animated skeleton
+  // (hitZones.js). Every other collider counts, kinematic ones too (doors, boats, aircraft), so nothing solid is
+  // skipped and nothing invisible is added.
+  const charHandles = new Set();
+  function refreshCharHandles() {
+    charHandles.clear();
+    if (P.collider) charHandles.add(P.collider.handle);
+    for (const ped of game.peds?.list || [])
+      if (ped.collider) charHandles.add(ped.collider.handle);
+    for (const u of G.police?.units || [])
+      if (u.collider) charHandles.add(u.collider.handle);
+    for (const n of G.extraTargets || [])
+      if (n.collider) charHandles.add(n.collider.handle);
+  }
+  // sealed spaces (the metro) hide the street ground over them from the player; bullets see what he sees
+  const notCharacter = (c) =>
+    !charHandles.has(c.handle) &&
+    (!game.playerColliderFilter || game.playerColliderFilter(c));
+  const _ro = new THREE.Vector3();
+  // What the crosshair is on along a camera ray: the first limb or surface past the player (things between the lens
+  // and Nico's chest are ignored, the camera may sit behind a corner he is not behind). Returns { point, t, limb }.
+  function crosshairHit(d, range, targets) {
+    const cam = camera.position;
     const chestT = Math.max(
       0,
       (P.position.x - cam.x) * d.x +
         (P.position.y + 1.3 - cam.y) * d.y +
         (P.position.z - cam.z) * d.z,
     );
+    _ro.set(cam.x + d.x * chestT, cam.y + d.y * chestT, cam.z + d.z * chestT);
     let t = range;
     try {
-      const o = { x: cam.x + d.x * chestT, y: cam.y + d.y * chestT, z: cam.z + d.z * chestT };
       const h = world.castRay(
-        new RAPIER.Ray(o, { x: d.x, y: d.y, z: d.z }),
+        new RAPIER.Ray(_ro, d),
         range,
         true,
         F.EXCLUDE_SENSORS,
         undefined,
         P.collider || undefined,
         (P.state.inVehicle && P.state.vehicle?.body) || undefined,
+        notCharacter,
       );
-      if (h) t = Math.max(1.2, h.timeOfImpact ?? h.toi);
-      const lim = rayLimbs(o, d, t, hitTargets(game, G, null, 0));
-      if (lim) t = Math.max(1.0, lim.t);
-      return out.set(o.x + d.x * t, o.y + d.y * t, o.z + d.z * t);
+      if (h) t = h.timeOfImpact ?? h.toi;
     } catch (e) {
-      return out.copy(cam).addScaledVector(d, range);
+      /* keep the far point */
     }
+    const limb = rayLimbs(_ro, d, t, targets);
+    if (limb) return { point: limb.point.clone(), t: limb.t, limb };
+    return { point: _ro.clone().addScaledVector(d, t), t, limb: null };
+  }
+  // where the crosshair points in the world (first thing along the camera ray beyond the player), or a far point
+  function aimPoint(out, range) {
+    refreshCharHandles();
+    const ch = crosshairHit(camDir(_fwd), range, hitTargets(game, G, null, 0));
+    // never closer than arm's length: the arm and laser would fold back into him
+    if (ch.t < 1.0) return out.copy(ch.point).addScaledVector(_fwd, 1.0 - ch.t);
+    return out.copy(ch.point);
   }
   function muzzlePos(out) {
     const veh = P.state.inVehicle && P.state.vehicle;
@@ -1250,7 +1371,8 @@ export function createWeapons(game, G) {
       }
     }
     const m = held[P.weapon];
-    if (m && m.visible && m.userData.muzzle) return m.localToWorld(out.copy(m.userData.muzzle));
+    if (m && m.visible && m.userData.muzzle)
+      return m.localToWorld(out.copy(m.userData.muzzle));
     return out.set(P.position.x, P.position.y + 1.4, P.position.z);
   }
   // bullets leave from inside the player's capsule at shoulder height (never from inside a wall the gun pokes into)
@@ -1267,7 +1389,9 @@ export function createWeapons(game, G) {
     if (now - lastShootCrime < 2.5) return;
     if (e.suppressed) {
       // only someone close enough to hear the action cycle reports it
-      const near = livingNear(game, P.position, e.loud).some((t) => t.kind !== 'npc');
+      const near = livingNear(game, P.position, e.loud).some(
+        (t) => t.kind !== 'npc',
+      );
       if (!near) return;
     }
     lastShootCrime = now;
@@ -1277,16 +1401,20 @@ export function createWeapons(game, G) {
     const k = P.weapon,
       d = eff(k);
     if (!isGun(k) || reloadT > 0) return;
-    if ((P.clip[k] || 0) >= d.clip || (P.ammo[k] || 0) <= (P.clip[k] || 0)) return;
+    if ((P.clip[k] || 0) >= d.clip || (P.ammo[k] || 0) <= (P.clip[k] || 0))
+      return;
     reloadT = d.reload;
     reloadKey = k;
     reloadStage = 0;
     sfx(game, 'reload', P.position, 0.7);
     game.emit?.('reload', { weapon: k });
   }
-  // one bullet / pellet: muzzle -> ... through whatever it can penetrate, with at most one ricochet
+  // one bullet / pellet: muzzle -> ... through whatever it can penetrate, with at most one ricochet.
+  // want = the limb the crosshair was on (camera ray). When nothing solid stands between the gun and that point, the
+  // bullet hits that limb: what the player aimed at is what gets hit, the gun's offset from the camera never turns
+  // a hit into a graze. A wall in the gun's way still stops it (and the crosshair shows that, see aimInfo).
   const _n = new THREE.Vector3();
-  function shootRay(o, dir, w, k, targets, visFrom) {
+  function shootRay(o, dir, w, k, targets, visFrom, want = null) {
     let ox = o.x,
       oy = o.y,
       oz = o.z,
@@ -1311,16 +1439,17 @@ export function createWeapons(game, G) {
       const O = { x: ox, y: oy, z: oz },
         D = { x: dx, y: dy, z: dz };
       let hit = null;
-      // world + vehicles + ragdolls (kinematic character capsules are skipped: limbs are tested analytically)
+      // world + vehicles + ragdolls (character capsules are skipped: limbs are tested analytically)
       try {
         hit = world.castRayAndGetNormal(
           new RAPIER.Ray(O, D),
           range,
           true,
-          F.EXCLUDE_SENSORS | F.EXCLUDE_KINEMATIC,
+          F.EXCLUDE_SENSORS,
           undefined,
           P.collider || undefined,
           excludeBody,
+          notCharacter,
         );
       } catch (e) {
         hit = null;
@@ -1357,13 +1486,34 @@ export function createWeapons(game, G) {
           }
         }
       }
-      const live = done.size ? targets.filter((t) => !done.has(t.obj)) : targets;
-      const limb = live.length ? rayLimbs(O, D, toi, live) : null;
+      const live = done.size
+        ? targets.filter((t) => !done.has(t.obj))
+        : targets;
+      let limb = null;
+      if (want && segs === 1 && !done.has(want.target.obj)) {
+        const tw = Math.hypot(
+          want.point.x - ox,
+          want.point.y - oy,
+          want.point.z - oz,
+        );
+        if (tw <= toi + 0.02) {
+          // someone stepping into the line of fire before the aimed limb still takes the bullet
+          const others = live.filter((t) => t.obj !== want.target.obj);
+          limb = (others.length &&
+            rayLimbs(O, D, Math.max(0, tw - 0.05), others)) || {
+            ...want,
+            t: tw,
+          };
+        }
+      }
+      if (!limb && live.length) limb = rayLimbs(O, D, toi, live);
       if (limb) {
         let dmg =
           w.dmg *
           scale *
-          (w.cls === 'shotgun' ? Math.max(0.25, 1 - (travelled + limb.t) / w.range) : 1) *
+          (w.cls === 'shotgun'
+            ? Math.max(0.25, 1 - (travelled + limb.t) / w.range)
+            : 1) *
           limb.mult;
         const strength = Math.min(1, dmg / 100),
           dv = new THREE.Vector3(dx, dy, dz);
@@ -1410,13 +1560,21 @@ export function createWeapons(game, G) {
         end.set(ox + dx * toi, oy + dy * toi, oz + dz * toi);
         break;
       }
-      const point = new THREE.Vector3(ox + dx * toi, oy + dy * toi, oz + dz * toi);
+      const point = new THREE.Vector3(
+        ox + dx * toi,
+        oy + dy * toi,
+        oz + dz * toi,
+      );
       const nrm = hit.normal
         ? new THREE.Vector3(hit.normal.x, hit.normal.y, hit.normal.z)
         : new THREE.Vector3(-dx, -dy, -dz);
       const dv = new THREE.Vector3(dx, dy, dz);
       const dmg =
-        w.dmg * scale * (w.cls === 'shotgun' ? Math.max(0.25, 1 - (travelled + toi) / w.range) : 1);
+        w.dmg *
+        scale *
+        (w.cls === 'shotgun'
+          ? Math.max(0.25, 1 - (travelled + toi) / w.range)
+          : 1);
       let material = materialOf(game, hit.collider, point, nrm);
       const dres = tryCall(
         'destructibles.hit',
@@ -1436,7 +1594,14 @@ export function createWeapons(game, G) {
       const tag = C.materials.get(hit.collider.handle);
       if (tag?.onHit)
         tryCall('material.onHit', () =>
-          tag.onHit({ point, normal: nrm, dir: dv, damage: dmg, kind: 'bullet', weapon: k }),
+          tag.onHit({
+            point,
+            normal: nrm,
+            dir: dv,
+            damage: dmg,
+            kind: 'bullet',
+            weapon: k,
+          }),
         );
       const M = MATERIALS[material] || MATERIALS.concrete;
       const r = resolveCollider(hit.collider);
@@ -1446,7 +1611,13 @@ export function createWeapons(game, G) {
         dynamic = true;
         v.health = (v.health ?? 1000) - dmg * 2;
         tryCall('v.damage', () =>
-          v.damage?.(dmg * 2, null, { point, normal: nrm, dir: dv, kind: 'bullet', weapon: k }),
+          v.damage?.(dmg * 2, null, {
+            point,
+            normal: nrm,
+            dir: dv,
+            kind: 'bullet',
+            weapon: k,
+          }),
         );
         if (w.cls === 'sniper' || w.cls === 'shotgun')
           tryCall('impulse', () =>
@@ -1506,7 +1677,13 @@ export function createWeapons(game, G) {
         gfx.decal('blood', point, nrm, rand(0.35, 0.7), 50);
         exitBlood = false;
       }
-      game.emit?.('bulletImpact', { point, normal: nrm, material, weapon: k, byPlayer: true });
+      game.emit?.('bulletImpact', {
+        point,
+        normal: nrm,
+        material,
+        weapon: k,
+        byPlayer: true,
+      });
       // ricochet off hard surfaces at a grazing angle
       const cosI = -(dx * nrm.x + dy * nrm.y + dz * nrm.z);
       if (
@@ -1533,7 +1710,11 @@ export function createWeapons(game, G) {
         scale *= 0.5;
         bounced = true;
         sfx(game, 'ricochet', point, 0.7);
-        game.emit?.('ricochet', { point, dir: new THREE.Vector3(dx, dy, dz), weapon: k });
+        game.emit?.('ricochet', {
+          point,
+          dir: new THREE.Vector3(dx, dy, dz),
+          weapon: k,
+        });
         continue;
       }
       // penetration: how thick is this thing along the bullet's path?
@@ -1542,7 +1723,11 @@ export function createWeapons(game, G) {
       try {
         exitT = hit.collider.castRay(
           new RAPIER.Ray(
-            { x: point.x + dx * 0.012, y: point.y + dy * 0.012, z: point.z + dz * 0.012 },
+            {
+              x: point.x + dx * 0.012,
+              y: point.y + dy * 0.012,
+              z: point.z + dz * 0.012,
+            },
             D,
           ),
           maxPen + 0.3,
@@ -1580,7 +1765,13 @@ export function createWeapons(game, G) {
         oz = ex.z;
         travelled += toi + th;
         range -= toi + th;
-        game.emit?.('penetrate', { point, exit: ex, material, thickness: th, weapon: k });
+        game.emit?.('penetrate', {
+          point,
+          exit: ex,
+          material,
+          thickness: th,
+          weapon: k,
+        });
         continue;
       }
       end.copy(point);
@@ -1604,12 +1795,23 @@ export function createWeapons(game, G) {
         if (L2 < 1) continue;
         const tt = Math.max(
           0,
-          Math.min(1, ((hx - from.x) * ax + (hy - from.y) * ay + (hz - from.z) * az) / L2),
+          Math.min(
+            1,
+            ((hx - from.x) * ax + (hy - from.y) * ay + (hz - from.z) * az) / L2,
+          ),
         );
-        const d = Math.hypot(from.x + ax * tt - hx, from.y + ay * tt - hy, from.z + az * tt - hz);
+        const d = Math.hypot(
+          from.x + ax * tt - hx,
+          from.y + ay * tt - hy,
+          from.z + az * tt - hz,
+        );
         if (d < 1.3) {
           nearMiss(
-            new THREE.Vector3(from.x + ax * tt, from.y + ay * tt, from.z + az * tt),
+            new THREE.Vector3(
+              from.x + ax * tt,
+              from.y + ay * tt,
+              from.z + az * tt,
+            ),
             dir.clone(),
             d,
             t,
@@ -1682,7 +1884,11 @@ export function createWeapons(game, G) {
           o.pos
             .clone()
             .add(
-              new THREE.Vector3(dir.x * 0.8 + rand(-0.3, 0.3), 0.05, dir.z * 0.8 + rand(-0.3, 0.3)),
+              new THREE.Vector3(
+                dir.x * 0.8 + rand(-0.3, 0.3),
+                0.05,
+                dir.z * 0.8 + rand(-0.3, 0.3),
+              ),
             ),
           { temp: true, life: 40, ammo: 12 },
         ),
@@ -1699,7 +1905,11 @@ export function createWeapons(game, G) {
           { temp: true, life: 40, ammo: 10 },
         ),
       );
-      game.emit?.('combat:disarm', { target: o, kind: target.kind, weapon: key });
+      game.emit?.('combat:disarm', {
+        target: o,
+        kind: target.kind,
+        weapon: key,
+      });
     }
   }
   // limp / flinch / arm-hang poses, applied after everyone's animation update (see update())
@@ -1719,7 +1929,14 @@ export function createWeapons(game, G) {
       const o = t.obj,
         R = o._react,
         ch = t.char || o.char;
-      if (!R || !ch?.getBone || o.dead || o.state === 'dead' || o.state === 'down' || o.rag) {
+      if (
+        !R ||
+        !ch?.getBone ||
+        o.dead ||
+        o.state === 'dead' ||
+        o.state === 'down' ||
+        o.rag
+      ) {
         if (o.dead || !R) reacting.delete(t);
         continue;
       }
@@ -1749,7 +1966,9 @@ export function createWeapons(game, G) {
         rot(ch.getBone(bone), right, -0.16);
         rot(ch.getBone(shin), right, 0.3);
         const hips = ch.getBone('Hips');
-        if (hips) hips.position.y -= 0.035 * (1 + ph) * (hips.position.y > 10 ? 100 : 1) * 0.5;
+        if (hips)
+          hips.position.y -=
+            0.035 * (1 + ph) * (hips.position.y > 10 ? 100 : 1) * 0.5;
       }
       if (hang) {
         const arm = ch.getBone('RightArm'),
@@ -1773,9 +1992,92 @@ export function createWeapons(game, G) {
       }
     }
   }
+  // Spread: the half-angle (rad) of the cone around the crosshair; the reticle draws exactly this (api.spread).
+  //   aimed: the weapon's aimed spread; from the hip: its hip spread (a laser tightens it)
+  //   settled: aimed and standing still on the ground for 0.3 s -> handguns and rifles tighten to 15 %, snipers 10 %
+  //   (a careful first shot goes where the crosshair is), SMGs to 40 %, shotguns keep their pattern
+  //   moving: + up to 0.03 with speed; in the air: + 0.03; bloom: + a little per shot, gone within a second
+  let aimHeldT = 0;
+  const SETTLE = {
+    handgun: 0.15,
+    rifle: 0.15,
+    sniper: 0.1,
+    smg: 0.4,
+    shotgun: 1,
+  };
+  function settleK(w) {
+    const still = (P.state.speed || 0) < 0.35 && P.state.grounded !== false;
+    if (!still) return 1;
+    const k = SETTLE[w.cls] ?? 1;
+    return 1 + (k - 1) * Math.min(1, aimHeldT / 0.3);
+  }
+  function spreadNow(w) {
+    const speed = P.state.speed || 0;
+    if (scoped)
+      return (
+        w.spread * settleK(w) + Math.min(0.02, speed * 0.006) + bloom * 0.3
+      );
+    if (C.blindFire) return w.hip * 1.7 + bloom;
+    const laserOn = w.laser && laserWanted;
+    const base = P.aiming
+      ? w.spread * settleK(w)
+      : w.hip * (laserOn ? w.laserHip : 1);
+    return (
+      base +
+      bloom +
+      Math.min(0.03, speed * 0.004) +
+      (P.state.grounded === false ? 0.03 : 0)
+    );
+  }
+  // what the reticle should tell the player this frame: on a person (and which zone), or the gun's line blocked
+  const aimInfo = { on: false, zone: null, blocked: false };
+  const assist = createAimAssist(game, G);
+  G.aimAssist = assist;
+  const _ao = new THREE.Vector3();
+  function updateAimInfo(w) {
+    refreshCharHandles();
+    const ch = crosshairHit(
+      camDir(_fwd),
+      w.range,
+      hitTargets(game, G, null, 0),
+    );
+    aimInfo.on = true;
+    aimInfo.zone = ch.limb ? ch.limb.zone : null;
+    aimInfo.blocked = false;
+    const o = fireOrigin(_ao, ch.point);
+    const d = _v.subVectors(ch.point, o);
+    const L = d.length();
+    if (L < 0.3) return;
+    d.multiplyScalar(1 / L);
+    try {
+      const h = world.castRay(
+        new RAPIER.Ray(o, d),
+        L - 0.15,
+        true,
+        F.EXCLUDE_SENSORS,
+        undefined,
+        P.collider || undefined,
+        (P.state.inVehicle && P.state.vehicle?.body) || undefined,
+        notCharacter,
+      );
+      aimInfo.blocked = !!h;
+    } catch (e) {
+      /* not blocked */
+    }
+  }
   function fire() {
     const k = P.weapon,
       w = eff(k);
+    // a broken arm (src/npc/ragdollApi.js): two-handed guns cannot be fired until it heals
+    if (game.ragdoll && !game.ragdoll.canFire(k, w.cls)) {
+      sfx(game, 'empty');
+      cd = 0.5;
+      if (!G.brokenArmT || game.clock.elapsed - G.brokenArmT > 4) {
+        G.brokenArmT = game.clock.elapsed;
+        game.hud?.notify?.('Broken arm: you can only fire a pistol', 2500);
+      }
+      return;
+    }
     if ((P.clip[k] || 0) <= 0) {
       if ((P.ammo[k] || 0) > 0) startReload();
       else {
@@ -1792,39 +2094,42 @@ export function createWeapons(game, G) {
     const now = game.clock.elapsed;
     burst = now - lastShotT < Math.max(0.3, w.rate * 2.2) ? burst + 1 : 0;
     lastShotT = now;
-    const laserOn = w.laser && laserWanted;
-    let spreadBase =
-      (P.aiming ? w.spread : w.hip * (laserOn ? w.laserHip : 1)) +
-      bloom +
-      Math.min(0.03, (P.state.speed || 0) * 0.004) +
-      (P.state.grounded === false ? 0.03 : 0);
-    if (scoped) spreadBase = w.spread + Math.min(0.02, (P.state.speed || 0) * 0.006) + bloom * 0.3;
-    if (C.blindFire) spreadBase = w.hip * 1.7 + bloom;
+    const spreadBase = spreadNow(w, true);
     curSpread = spreadBase;
-    const aim = aimPoint(new THREE.Vector3(), w.range);
+    refreshCharHandles();
+    const targets = hitTargets(game, G, null, 0);
     const hm = held[k];
     if (hm) hm.updateMatrixWorld(true);
     const muzzle = muzzlePos(new THREE.Vector3());
-    const o = fireOrigin(new THREE.Vector3(), aim);
-    const base = new THREE.Vector3().subVectors(aim, o);
-    if (base.lengthSq() < 0.01) camDir(base);
-    base.normalize();
-    const targets = hitTargets(game, G, null, 0);
-    // perpendicular basis for an angular spread disc
-    const up = Math.abs(base.y) > 0.95 ? _a.set(1, 0, 0) : _a.set(0, 1, 0),
-      sx = new THREE.Vector3().crossVectors(base, up).normalize(),
-      sy = new THREE.Vector3().crossVectors(sx, base);
+    // Spread is a cone around the crosshair (camera ray), the same cone the reticle draws. Each pellet finds what
+    // its own camera ray is on, then the bullet flies from the gun to that point.
+    const camF = camDir(new THREE.Vector3());
+    const up = Math.abs(camF.y) > 0.95 ? _a.set(1, 0, 0) : _a.set(0, 1, 0),
+      sx = new THREE.Vector3().crossVectors(camF, up).normalize(),
+      sy = new THREE.Vector3().crossVectors(sx, camF);
+    let base = null;
     for (let n = 0; n < w.pellets; n++) {
       const a = Math.random() * Math.PI * 2,
-        r = Math.sqrt(Math.random()) * spreadBase * (w.pellets > 1 ? 1 : 1);
-      const dir = base
+        r = Math.sqrt(Math.random()) * spreadBase;
+      const dirC = camF
         .clone()
         .addScaledVector(sx, Math.cos(a) * r)
         .addScaledVector(sy, Math.sin(a) * r)
         .normalize();
-      shootRay(o, dir, w, k, targets, muzzle);
+      const ch = crosshairHit(dirC, w.range, targets);
+      const aim =
+        ch.t < 1.0
+          ? ch.point.clone().addScaledVector(dirC, 1.0 - ch.t)
+          : ch.point;
+      const o = fireOrigin(new THREE.Vector3(), aim);
+      const dir = new THREE.Vector3().subVectors(aim, o);
+      if (dir.lengthSq() < 0.01) dir.copy(dirC);
+      dir.normalize();
+      if (!base) base = dir.clone();
+      shootRay(o, dir, w, k, targets, muzzle, ch.limb);
     }
-    if (!game.audio?.play) sfx(game, w.snd, muzzle, w.suppressed ? 0.25 : 1, w.tone);
+    if (!game.audio?.play)
+      sfx(game, w.snd, muzzle, w.suppressed ? 0.25 : 1, w.tone);
     if (hm && hm.visible) {
       gfx.flash(hm, hm.userData.flash || 'pistol');
       gfxRigOwner = hm;
@@ -1843,6 +2148,7 @@ export function createWeapons(game, G) {
       act.hammer = 0;
     }
     recoilAnim = Math.min(1.5, recoilAnim + 1);
+    visRecoil.kick(k, w);
     const ev = {
       origin: muzzle.clone(),
       dir: base.clone(),
@@ -1856,26 +2162,23 @@ export function createWeapons(game, G) {
     if (w.suppressed) {
       // quiet shot: no global 'shot' event (peds panic on it from 40 m); only people within earshot react
       game.emit?.('shot:suppressed', ev);
+      // the recorded suppressed pop (combat:gun_suppressed, pitched by class in core/audio.js), not the open shot
+      // turned down
       tryCall('audio', () =>
-        game.audio?.play?.(w.snd, {
+        game.audio?.play?.('gun_suppressed', {
           position: { x: muzzle.x, y: muzzle.y, z: muzzle.z },
-          volume: 0.2,
+          volume: 0.25,
+          cls: w.cls,
           nodedupe: true,
         }),
       );
-      tryCall('panic', () => game.peds?.panic?.(muzzle.x, muzzle.z, w.loud, 'shot'));
+      tryCall('panic', () =>
+        game.peds?.panic?.(muzzle.x, muzzle.z, w.loud, 'shot'),
+      );
     } else game.emit?.('shot', ev);
     C.noise(muzzle, w.loud, 'shot');
-    // recoil pattern
-    const pt = PATTERN[w.cls] || PATTERN.handgun,
-      idx =
-        burst < pt.p.length
-          ? burst
-          : pt.loop + ((burst - pt.loop) % Math.max(1, pt.p.length - pt.loop));
-    const [py, pp] = pt.p[idx] || pt.p[0],
-      aimMul = (P.aiming ? 0.8 : 1) * (scoped ? 1.6 : 1) * (P.state.inVehicle ? 0.7 : 1);
-    recoilV += w.kick * pp * aimMul;
-    game.cameraYaw += (py * 0.55 + rand(-0.12, 0.12)) * w.kick * aimMul;
+    // Nov 21 (user): recoil is visual only, on the gun and the arms (combat/recoil.js); the camera and the aim point
+    // never move from firing. Sustained fire is held in check by spread bloom instead.
     bloom = Math.min(0.06, bloom + w.bloomPer);
     shootCrime(ev);
     if ((P.clip[k] || 0) <= 0 && (P.ammo[k] || 0) > 0)
@@ -1952,7 +2255,11 @@ export function createWeapons(game, G) {
       w.cls === 'smg' ||
       (w.cls === 'rifle' && k !== 'tacrifle')
     ) {
-      const back = Math.max(empty ? 1 : 0, act.slide, reloadT > 0 && (P.clip[k] || 0) <= 0 ? 1 : 0);
+      const back = Math.max(
+        empty ? 1 : 0,
+        act.slide,
+        reloadT > 0 && (P.clip[k] || 0) <= 0 ? 1 : 0,
+      );
       s.slide = back;
       s.bolt = back;
       s.magOut = magOut;
@@ -1977,7 +2284,10 @@ export function createWeapons(game, G) {
   const thrown = [];
   function throwVel(out) {
     camDir(_fwd);
-    const pitch = Math.max(-0.2, Math.asin(THREE.MathUtils.clamp(_fwd.y, -1, 1)) + 0.32),
+    const pitch = Math.max(
+        -0.2,
+        Math.asin(THREE.MathUtils.clamp(_fwd.y, -1, 1)) + 0.32,
+      ),
       yaw = Math.atan2(_fwd.x, _fwd.z),
       sp = 17;
     return out.set(
@@ -2097,7 +2407,10 @@ export function createWeapons(game, G) {
           ddz = nz - pz,
           l = Math.hypot(ddx, ddy, ddz);
         const h = world.castRay(
-          new RAPIER.Ray({ x: px, y: py, z: pz }, { x: ddx / l, y: ddy / l, z: ddz / l }),
+          new RAPIER.Ray(
+            { x: px, y: py, z: pz },
+            { x: ddx / l, y: ddy / l, z: ddz / l },
+          ),
           l,
           true,
           F.EXCLUDE_SENSORS,
@@ -2106,7 +2419,11 @@ export function createWeapons(game, G) {
         );
         if (h) {
           const t = h.timeOfImpact ?? h.toi;
-          end = new THREE.Vector3(px + (ddx / l) * t, py + (ddy / l) * t, pz + (ddz / l) * t);
+          end = new THREE.Vector3(
+            px + (ddx / l) * t,
+            py + (ddy / l) * t,
+            pz + (ddz / l) * t,
+          );
           break;
         }
       } catch (e) {
@@ -2153,7 +2470,10 @@ export function createWeapons(game, G) {
         if (L < 0.6) return 1;
         d.multiplyScalar(1 / L);
         const h = world.castRay(
-          new RAPIER.Ray({ x: pos.x, y: pos.y + 0.25, z: pos.z }, { x: d.x, y: d.y, z: d.z }),
+          new RAPIER.Ray(
+            { x: pos.x, y: pos.y + 0.25, z: pos.z },
+            { x: d.x, y: d.y, z: d.z },
+          ),
           L - 0.3,
           true,
           F.EXCLUDE_SENSORS | F.EXCLUDE_DYNAMIC | F.EXCLUDE_KINEMATIC,
@@ -2173,7 +2493,11 @@ export function createWeapons(game, G) {
         t,
         DMG * k + 20 * k,
         dir,
-        t.kind === 'ped' ? 'explosion' : t.kind === 'npc' ? 'explosion' : 'bullet',
+        t.kind === 'ped'
+          ? 'explosion'
+          : t.kind === 'npc'
+            ? 'explosion'
+            : 'bullet',
         { zone: 'torso', strength: 1, byPlayer, explosion: true },
       );
       if (t.obj.knock?.set && !t.obj.dead)
@@ -2228,7 +2552,11 @@ export function createWeapons(game, G) {
           const m = b.mass();
           const k = (1 - d / R) * 9 * m;
           b.applyImpulse(
-            { x: ((t.x - pos.x) / d) * k, y: k * 0.8, z: ((t.z - pos.z) / d) * k },
+            {
+              x: ((t.x - pos.x) / d) * k,
+              y: k * 0.8,
+              z: ((t.z - pos.z) / d) * k,
+            },
             true,
           );
         } catch (e) {
@@ -2243,10 +2571,16 @@ export function createWeapons(game, G) {
       G.damagePlayer
         ? G.damagePlayer(DMG * k * (P.state.inVehicle ? 0.5 : 1), 'explosion')
         : (P.health = Math.max(0, P.health - DMG * k));
-      game.emit?.('playerBlast', { position: pos.clone(), radius: R, strength: k });
+      game.emit?.('playerBlast', {
+        position: pos.clone(),
+        radius: R,
+        strength: k,
+      });
     }
     if (opts.fire)
-      tryCall('fire', () => game.fire?.ignite?.(pos, { radius: Math.min(4, R * 0.5), byPlayer }));
+      tryCall('fire', () =>
+        game.fire?.ignite?.(pos, { radius: Math.min(4, R * 0.5), byPlayer }),
+      );
     if (byPlayer) {
       lastShootCrime = -99;
       G.reportCrime?.('shooting', pos.clone());
@@ -2334,6 +2668,37 @@ export function createWeapons(game, G) {
   let combo = 0,
     lastSwingT = -9,
     swing = null;
+  // Melee targeting, GTA style: a swing picks the closest person in front of Nico (within the weapon's reach plus
+  // the two bodies, inside a 75 deg half-cone of where he faces or the camera looks), turns him to face that person,
+  // and connects if they are still in reach and in front when the blow lands. Point blank always connects; a step
+  // back out of reach (or behind him) is a clean miss. With nobody picked, the swept arc below still hits whoever
+  // walks into it.
+  const MELEE_BODY = 0.6; // center-to-center slack for the two bodies (m)
+  const MELEE_CONE = 1.31; // rad, half-angle
+  function meleeAngle(tg, heading) {
+    const a = Math.atan2(tg.pos.x - P.position.x, tg.pos.z - P.position.z);
+    return Math.abs(Math.atan2(Math.sin(a - heading), Math.cos(a - heading)));
+  }
+  function meleeTarget(m) {
+    const reach = m.reach + MELEE_BODY;
+    const camYaw = Math.atan2(
+      -Math.sin(game.cameraYaw),
+      -Math.cos(game.cameraYaw),
+    );
+    let best = null;
+    for (const tg of hitTargets(game, G, P.position, reach + 0.5)) {
+      const o = tg.obj;
+      if (!o || o.dead || o.state === 'dead' || o.rag) continue;
+      if (Math.abs(tg.pos.y - P.position.y) > 1.2) continue;
+      const d = Math.hypot(tg.pos.x - P.position.x, tg.pos.z - P.position.z);
+      if (d > reach) continue;
+      const ang = Math.min(meleeAngle(tg, P.heading), meleeAngle(tg, camYaw));
+      if (ang > MELEE_CONE) continue;
+      const score = d + ang * 0.6;
+      if (!best || score < best.score) best = { tg, score };
+    }
+    return best ? best.tg : null;
+  }
   function meleeFallback() {
     const k = WEAP[P.weapon]?.melee ? P.weapon : 'fist',
       m = MELEE[k] || MELEE.fist,
@@ -2342,8 +2707,81 @@ export function createWeapons(game, G) {
     lastSwingT = now;
     const heavy = combo === 3 || (P.state.sprint && (P.state.speed || 0) > 4);
     if (k !== 'fist') sfx(game, 'swing', P.position, heavy ? 0.9 : 0.6);
-    swing = { k, m, heavy, t: 0, hit: new Set(), side: combo % 2 ? 1 : -1 };
+    const target = meleeTarget(m);
+    if (target)
+      P.heading = Math.atan2(
+        target.pos.x - P.position.x,
+        target.pos.z - P.position.z,
+      );
+    swing = {
+      k,
+      m,
+      heavy,
+      t: 0,
+      hit: new Set(),
+      side: combo % 2 ? 1 : -1,
+      target,
+    };
     G.combatT = 0;
+  }
+  function meleeConnect(sw, tg, h2) {
+    sw.hit.add(tg.obj);
+    const dir = new THREE.Vector3(
+      tg.pos.x - P.position.x,
+      0,
+      tg.pos.z - P.position.z,
+    ).normalize();
+    const m = sw.m;
+    const dmg =
+      (sw.heavy ? m.heavy : m.light) *
+      (h2.zone === 'head' ? 1.6 : h2.zone === 'torso' ? 1 : 0.8);
+    damageTarget(game, tg, dmg, dir, sw.k === 'fist' ? 'punch' : 'melee', {
+      zone: h2.zone,
+      limb: h2.limb,
+      point: h2.point,
+      strength: sw.heavy ? 1 : 0.45,
+      byPlayer: true,
+      weapon: sw.k,
+      heavy: sw.heavy,
+    });
+    if (tg.kind === 'ped' && !(tg.obj.dead || tg.obj.state === 'dead'))
+      G.reportCrime?.('assault', tg.obj.pos.clone(), tg.obj);
+    G.lastConfirmedHit = game.clock.elapsed;
+    G.lastMeleeHitT = game.clock.elapsed;
+    game.emit?.('hitConfirm', {
+      zone: h2.zone,
+      limb: h2.limb,
+      kill: !!(tg.obj.dead || (tg.obj.health ?? 1) <= 0),
+      damage: dmg,
+      target: tg,
+      point: h2.point,
+      melee: true,
+    });
+    sfx(
+      game,
+      sw.k === 'fist' ? 'punch_hit' : 'bat_hit',
+      h2.point,
+      sw.heavy ? 1 : 0.7,
+    );
+  }
+  // the picked target at the moment of impact: still in reach (a little slack for the lunge) and in front of him
+  function meleeLanded(sw) {
+    const tg = sw.target;
+    if (!tg || sw.hit.has(tg.obj)) return;
+    const o = tg.obj;
+    if (!o || o.dead || o.state === 'dead' || o.rag) return;
+    const d = Math.hypot(tg.pos.x - P.position.x, tg.pos.z - P.position.z);
+    if (d > sw.m.reach + MELEE_BODY + 0.25 || meleeAngle(tg, P.heading) > 1.4)
+      return;
+    // the zone the fist / blade passes through; a blow that lands inside the body counts as the torso
+    _tip.set(tg.pos.x, P.position.y + 1.32, tg.pos.z);
+    _base.set(P.position.x, P.position.y + 1.36, P.position.z);
+    const h2 = segLimbs(_base, _tip, sw.m.r, tg) || {
+      zone: 'torso',
+      limb: 'torso_upper',
+      point: new THREE.Vector3(tg.pos.x, tg.pos.y + 1.2, tg.pos.z),
+    };
+    meleeConnect(sw, tg, h2);
   }
   const _sh = new THREE.Vector3(),
     _tip = new THREE.Vector3(),
@@ -2371,42 +2809,27 @@ export function createWeapons(game, G) {
     const targets = hitTargets(game, G, P.position, m.reach + 1.2);
     for (let i = 0; i <= 3; i++) {
       const ph = ph0 + (ph1 - ph0) * (i / 3),
-        ang = (sw.side > 0 ? 1.1 : -1.1) * (1 - ph) - (sw.side > 0 ? 0.35 : -0.35) * ph,
+        ang =
+          (sw.side > 0 ? 1.1 : -1.1) * (1 - ph) -
+          (sw.side > 0 ? 0.35 : -0.35) * ph,
         ca = Math.cos(ang),
         sa = Math.sin(ang);
       const ddx = fx * ca + rx * sa,
         ddz = fz * ca + rz * sa;
-      _tip.set(_sh.x + ddx * m.reach, P.position.y + 1.32 - ph * 0.12, _sh.z + ddz * m.reach);
+      _tip.set(
+        _sh.x + ddx * m.reach,
+        P.position.y + 1.32 - ph * 0.12,
+        _sh.z + ddz * m.reach,
+      );
       _base.copy(_sh).lerp(_tip, sw.k === 'fist' ? 0.82 : 0.4);
       for (const tg of targets) {
         if (sw.hit.has(tg.obj)) continue;
         const h2 = segLimbs(_base, _tip, m.r, tg);
         if (!h2) continue;
-        sw.hit.add(tg.obj);
-        const dir = new THREE.Vector3(
-          tg.pos.x - P.position.x,
-          0,
-          tg.pos.z - P.position.z,
-        ).normalize();
-        const dmg =
-          (sw.heavy ? m.heavy : m.light) *
-          (h2.zone === 'head' ? 1.6 : h2.zone === 'torso' ? 1 : 0.8);
-        damageTarget(game, tg, dmg, dir, sw.k === 'fist' ? 'punch' : 'melee', {
-          zone: h2.zone,
-          limb: h2.limb,
-          point: h2.point,
-          strength: sw.heavy ? 1 : 0.45,
-          byPlayer: true,
-          weapon: sw.k,
-          heavy: sw.heavy,
-        });
-        if (tg.kind === 'ped' && !(tg.obj.dead || tg.obj.state === 'dead'))
-          G.reportCrime?.('assault', tg.obj.pos.clone(), tg.obj);
-        G.lastConfirmedHit = game.clock.elapsed;
-        G.lastMeleeHitT = game.clock.elapsed;
-        sfx(game, sw.k === 'fist' ? 'punch_hit' : 'bat_hit', h2.point, sw.heavy ? 1 : 0.7);
+        meleeConnect(sw, tg, h2);
       }
     }
+    if (ph1 >= 0.5) meleeLanded(sw);
     if (ph1 >= 1) {
       G.props?.meleeHit?.(
         P.position,
@@ -2436,7 +2859,10 @@ export function createWeapons(game, G) {
       cam = camera.position;
     try {
       const hit = world.castRay(
-        new RAPIER.Ray({ x: cam.x, y: cam.y, z: cam.z }, { x: dir.x, y: dir.y, z: dir.z }),
+        new RAPIER.Ray(
+          { x: cam.x, y: cam.y, z: cam.z },
+          { x: dir.x, y: dir.y, z: dir.z },
+        ),
         scoped ? 300 : 40,
         true,
         F.EXCLUDE_SENSORS,
@@ -2447,13 +2873,16 @@ export function createWeapons(game, G) {
         if (scoped) scopeTxt.textContent = '---m';
         return;
       }
-      if (scoped) scopeTxt.textContent = `${Math.round(hit.timeOfImpact ?? hit.toi)}m`;
+      if (scoped)
+        scopeTxt.textContent = `${Math.round(hit.timeOfImpact ?? hit.toi)}m`;
       const r = resolveCollider(hit.collider);
       if (r.kind === 'ped' && !r.obj.dead) {
         const ped = r.obj;
         ped._gpScaredT = game.clock.elapsed;
         if (
-          (ped.state === 'walk' || ped.state === 'talk' || ped.state === 'film') &&
+          (ped.state === 'walk' ||
+            ped.state === 'talk' ||
+            ped.state === 'film') &&
           ped.pos.distanceTo(P.position) < 40
         ) {
           ped.state = 'cower';
@@ -2555,7 +2984,10 @@ export function createWeapons(game, G) {
         nrm = null;
       try {
         const h = world.castRayAndGetNormal(
-          new RAPIER.Ray({ x: _a.x, y: _a.y, z: _a.z }, { x: _b.x, y: _b.y, z: _b.z }),
+          new RAPIER.Ray(
+            { x: _a.x, y: _a.y, z: _a.z },
+            { x: _b.x, y: _b.y, z: _b.z },
+          ),
           80,
           true,
           F.EXCLUDE_SENSORS,
@@ -2610,7 +3042,11 @@ export function createWeapons(game, G) {
       if (wheelAcc) cycle(wheelAcc > 0 ? 1 : -1);
     }
     if (scoped && wheelAcc)
-      scopeZoom = THREE.MathUtils.clamp(scopeZoom + (wheelAcc > 0 ? 0.25 : -0.25), 0.5, 2);
+      scopeZoom = THREE.MathUtils.clamp(
+        scopeZoom + (wheelAcc > 0 ? 0.25 : -0.25),
+        0.5,
+        2,
+      );
     wheelAcc = 0;
     if (!blocked() && inp.pressed(KEYS.reload)) startReload();
     if (!blocked() && inp.pressed(KEYS.light) && w.light) {
@@ -2636,10 +3072,16 @@ export function createWeapons(game, G) {
             ejectFrom(
               hm,
               reloadKey === 'revolver' ? 'pistol' : 'shell',
-              reloadKey === 'revolver' ? Math.max(1, w.clip - (P.clip.revolver || 0)) : 2,
+              reloadKey === 'revolver'
+                ? Math.max(1, w.clip - (P.clip.revolver || 0))
+                : 2,
               true,
             );
-          else if (hm?.visible && hm.userData.parts?.mag && reloadKey !== 'shotgun') {
+          else if (
+            hm?.visible &&
+            hm.userData.parts?.mag &&
+            reloadKey !== 'shotgun'
+          ) {
             const mc = hm.userData.magClone();
             hm.userData.parts.mag.getWorldPosition(_a);
             gfx.dropMag(
@@ -2682,7 +3124,10 @@ export function createWeapons(game, G) {
     game.cameraZoom = aimZoom;
     // hold breath to steady a scope
     C.steady = scoped && inp.down(KEYS.steady) && (C.breath ?? 1) > 0.02;
-    C.breath = Math.max(0, Math.min(1, (C.breath ?? 1) + (C.steady ? -dt / 5.5 : dt / 3.5)));
+    C.breath = Math.max(
+      0,
+      Math.min(1, (C.breath ?? 1) + (C.steady ? -dt / 5.5 : dt / 3.5)),
+    );
     if (scoped)
       scopeBreath.textContent = C.steady
         ? 'STEADY ' + Math.round(C.breath * 100)
@@ -2706,11 +3151,18 @@ export function createWeapons(game, G) {
     // firing
     cd -= dt;
     bloom *= Math.exp(-dt * (w.bloomRec || 5));
-    curSpread = gun
-      ? (aiming ? w.spread : w.hip * (w.laser && laserWanted ? w.laserHip : 1)) +
-        bloom +
-        Math.min(0.03, (P.state.speed || 0) * 0.004)
-      : 0;
+    // aim settle: standing still while aiming tightens the cone (spreadNow); moving starts it over
+    if (aiming && (P.state.speed || 0) < 0.35) aimHeldT += dt;
+    else aimHeldT = 0;
+    curSpread = gun ? spreadNow(w) : 0;
+    if (gun && aiming && !inCar) updateAimInfo(w);
+    else aimInfo.on = false;
+    assist.update(
+      dt,
+      aiming && gun && !inCar && !scoped,
+      w.range,
+      aiming && inp.pressed(KEYS.lock),
+    );
     const trig =
       vin.fire != null
         ? vin.fire
@@ -2719,7 +3171,8 @@ export function createWeapons(game, G) {
           : inp.mouseClicked;
     const once = vin.fireOnce;
     vin.fireOnce = false;
-    const canFire = (!P.script || C.allowAim) && !blocked() && cd <= 0 && reloadT <= 0;
+    const canFire =
+      (!P.script || C.allowAim) && !blocked() && cd <= 0 && reloadT <= 0;
     if (gun && (!inCar || driveBy) && canFire && (trig || once)) {
       fire();
       if (!w.auto && vin.fire) vin.fire = false;
@@ -2740,18 +3193,6 @@ export function createWeapons(game, G) {
     }
     tryCall('thrown', () => thrownTick(dt));
     tryCall('swing', () => swingTick(dt));
-    // recoil: kick, then recover a little over half of it when the trigger is released
-    if (recoilV > 0) {
-      const kk = Math.min(recoilV, dt * 0.6 + recoilV * 0.5);
-      game.cameraPitch -= kk * 0.6;
-      recoilAcc += kk * 0.6;
-      recoilV -= kk;
-    }
-    if (recoilAcc > 0 && game.clock.elapsed - lastShotT > Math.max(0.14, w.rate * 1.3)) {
-      const back = Math.min(recoilAcc, recoilAcc * dt * 6 + dt * 0.01);
-      game.cameraPitch += back * 0.55;
-      recoilAcc -= back;
-    }
     if (G.shake > 0) {
       game.cameraPitch += rand(-1, 1) * G.shake;
       game.cameraYaw += rand(-1, 1) * G.shake;
@@ -2765,9 +3206,14 @@ export function createWeapons(game, G) {
       }
     }
 
-    // held model + arm pose
-    if (!playerRoot || !playerRoot.parent) {
-      playerRoot = game.playerCharacter?.root || scene.getObjectByName('character-player');
+    // held model + arm pose. Follows the played character: after a switch (Mari's robbery flashback) the other hero
+    // stays in the scene as a double, and the gun kept going to his hands while she aimed empty-handed (Nov 21)
+    const curRoot = game.playerCharacter?.root;
+    if (!playerRoot || !playerRoot.parent || (curRoot && curRoot !== playerRoot)) {
+      if (playerRoot && playerRoot !== curRoot && playerRoot.userData.__gunRig?.curled)
+        releaseHands(playerRoot);
+      playerRoot =
+        game.playerCharacter?.root || scene.getObjectByName('character-player');
       handBone = playerRoot ? findBone(playerRoot, /RightHand$/i) : null;
       bones.rArm = playerRoot ? findBone(playerRoot, /RightArm$/i) : null;
       bones.lArm = playerRoot ? findBone(playerRoot, /LeftArm$/i) : null;
@@ -2775,10 +3221,14 @@ export function createWeapons(game, G) {
     }
     const reloading = reloadT > 0;
     const twoHand =
-      w.cls === 'smg' || w.cls === 'rifle' || w.cls === 'shotgun' || w.cls === 'sniper';
+      w.cls === 'smg' ||
+      w.cls === 'rifle' ||
+      w.cls === 'shotgun' ||
+      w.cls === 'sniper';
     const pose = C.weaponPose; // another module (cover, melee, traversal) may place the weapon itself: { hide } | { position, quaternion }
     const armsFree = !P.script || C.allowAim;
-    const rigOk = !!(playerRoot && rigOf(playerRoot)?.ok) && !game.legacyGunHold; // gunHold.js: IK arms + hand-aligned grips
+    const rigOk =
+      !!(playerRoot && rigOf(playerRoot)?.ok) && !game.legacyGunHold; // gunHold.js: IK arms + hand-aligned grips
     if (
       !rigOk &&
       gun &&
@@ -2812,8 +3262,13 @@ export function createWeapons(game, G) {
             m0.updateMatrixWorld(true);
             m0.localToWorld(_o.copy(m0.userData.leftGrip));
           } else {
-            const reach = reloading ? 0.02 + Math.abs(Math.sin(reloadT * 6)) * 0.12 : 0.04;
-            _o.copy(_hand).addScaledVector(reloading ? _v.set(0, -1, 0) : _fwd, reach);
+            const reach = reloading
+              ? 0.02 + Math.abs(Math.sin(reloadT * 6)) * 0.12
+              : 0.04;
+            _o.copy(_hand).addScaledVector(
+              reloading ? _v.set(0, -1, 0) : _fwd,
+              reach,
+            );
           }
           aimArm(bones.lArm, bones.lHand, _o, 1);
         }
@@ -2839,7 +3294,12 @@ export function createWeapons(game, G) {
         placed = true;
       } else if (rigOk) {
         const holdAim =
-          gun && armsFree && (aiming || lookT > 0) && !reloading && !G.jack && !scoped;
+          gun &&
+          armsFree &&
+          (aiming || lookT > 0) &&
+          !reloading &&
+          !G.jack &&
+          !scoped;
         if (holdAim) {
           aimPoint(_o, 80);
           if (C.aimTarget) _o.copy(C.aimTarget);
@@ -2849,8 +3309,7 @@ export function createWeapons(game, G) {
           () =>
             holdWeapon(m, playerRoot, {
               aim: holdAim ? _o : null,
-              recoil: recoilAnim,
-              kick: w.kick,
+              recoilPose: visRecoil.pose,
               reload: reloading && gun,
               dt,
               time: game.clock.elapsed,
@@ -2874,15 +3333,18 @@ export function createWeapons(game, G) {
           if (C.aimTarget) _o.copy(C.aimTarget);
           _fwd.subVectors(_o, _hand).normalize();
           m.rotation.set(
-            -Math.asin(THREE.MathUtils.clamp(_fwd.y, -1, 1)) - recoilAnim * (w.kick || 0.02) * 6,
+            -Math.asin(THREE.MathUtils.clamp(_fwd.y, -1, 1)) -
+              recoilAnim * (w.kick || 0.02) * 6,
             Math.atan2(_fwd.x, _fwd.z),
             0,
             'YXZ',
           );
           m.translateZ(-recoilAnim * Math.min(0.06, (w.kick || 0.02) * 1.4));
-        } else if (k === 'bat' || k === 'crowbar') m.rotation.set(-1.0, P.heading, 0, 'YXZ');
+        } else if (k === 'bat' || k === 'crowbar')
+          m.rotation.set(-1.0, P.heading, 0, 'YXZ');
         else if (k === 'knife') m.rotation.set(0.3, P.heading, 0, 'YXZ');
-        else if (k === 'bottle' || k === 'molotov') m.rotation.set(-0.9, P.heading, 0, 'YXZ');
+        else if (k === 'bottle' || k === 'molotov')
+          m.rotation.set(-0.9, P.heading, 0, 'YXZ');
         else if (k === 'grenade') m.rotation.set(0, P.heading, 0, 'YXZ');
         else m.rotation.set(twoHand ? 0.9 : 1.15, P.heading, 0, 'YXZ');
       }
@@ -2892,10 +3354,14 @@ export function createWeapons(game, G) {
         gfx.flame(_v, 0.12, dt);
       }
     }
-    if (!m && rigOk && playerRoot.userData.__gunRig?.curled) releaseHands(playerRoot);
+    if (!m && rigOk && playerRoot.userData.__gunRig?.curled)
+      releaseHands(playerRoot);
     tryCall('action', () => actionTick(dt, k, w, m));
-    tryCall('accessories', () => accessoriesTick(m, w, !!m && gun && !reloading));
+    tryCall('accessories', () =>
+      accessoriesTick(m, w, !!m && gun && !reloading),
+    );
     recoilAnim = Math.max(0, recoilAnim - dt * (6 + recoilAnim * 8));
+    visRecoil.update(dt);
     tryCall('reactions', () => reactionsTick(dt));
     for (const f of C.late || []) {
       try {
@@ -2927,5 +3393,15 @@ export function createWeapons(game, G) {
   api.muzzlePos = muzzlePos;
   api.aimPoint = aimPoint;
   api.shootRay = shootRay;
-  return { update, select, strip, give, buyAmmo, WEAP, ORDER, muzzlePos, explode };
+  return {
+    update,
+    select,
+    strip,
+    give,
+    buyAmmo,
+    WEAP,
+    ORDER,
+    muzzlePos,
+    explode,
+  };
 }

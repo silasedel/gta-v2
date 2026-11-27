@@ -32,7 +32,9 @@ export default function workApp(os) {
                   tile: '#f28a1b',
                   title: esc(d.name),
                   sub: esc(`${d.client || ''}${d.pay ? ' · ' + d.pay : ''}`),
-                  right: act ? '' : '<span class="bk-pill wk-pill">Start</span>',
+                  right: act
+                    ? ''
+                    : '<span class="bk-pill wk-pill">Start</span>',
                   act: act ? null : 'start',
                   data: { id: d.id },
                   chevron: false,
@@ -50,7 +52,9 @@ export default function workApp(os) {
                   const t = b.today || {},
                     m = b.staff?.length
                       ? Math.round(
-                          (b.staff.reduce((s, p) => s + (p.morale || 0), 0) / b.staff.length) * 100,
+                          (b.staff.reduce((s, p) => s + (p.morale || 0), 0) /
+                            b.staff.length) *
+                            100,
                         )
                       : null;
                   return {
@@ -104,7 +108,9 @@ export default function workApp(os) {
   function bizPage(app, id) {
     const b = owned().find((x) => x.id === id);
     if (!b) return { title: 'Business', back: 'Work', body: '' };
-    const hist = (game.business?.report?.(id, 7) || []).map((r) => Number(r.revenue || 0)),
+    const hist = (game.business?.report?.(id, 7) || []).map((r) =>
+        Number(r.revenue || 0),
+      ),
       mx = Math.max(1, ...hist);
     return {
       title: b.name,
@@ -113,8 +119,14 @@ export default function workApp(os) {
       body: `<div class="bk-card wk-chart"><small>Revenue, last ${hist.length} days</small><div class="wk-bars">${hist.map((v) => `<i style="--h:${((v / mx) * 100).toFixed(1)}%"></i>`).join('')}</div></div>
         ${os.rowsHTML([
           { title: 'In the safe', value: os.money(Number(b.safe) || 0) },
-          { title: 'Value', value: os.money(Number(b.value) || 0, { cents: false }) },
-          { title: 'Reputation', value: `${Math.round((b.reputation || 0) * 100)}%` },
+          {
+            title: 'Value',
+            value: os.money(Number(b.value) || 0, { cents: false }),
+          },
+          {
+            title: 'Reputation',
+            value: `${Math.round((b.reputation || 0) * 100)}%`,
+          },
         ])}
         <div class="kp-sec">Staff</div>
         ${b.staff?.length ? os.rowsHTML(b.staff.map((s) => ({ avatar: os.contactAvatar(os.data.contact(`staff:${b.id}:${s.id}`), 36), title: esc(s.name), sub: esc(`${s.role} · $${s.wage}/h · ${Math.round((s.morale || 0) * 100)}% morale`), right: '<span class="bk-pill wk-pill">Bonus</span>', act: 'bonus', data: { id: `staff:${b.id}:${s.id}` }, chevron: false }))) : '<div class="kp-group"><div class="kp-empty" style="padding:22px">No staff hired.</div></div>'}
@@ -122,7 +134,10 @@ export default function workApp(os) {
       acts: {
         bonus: (el) => {
           os.closeApp();
-          setTimeout(() => os.openApp('bank', { send: true, to: el.dataset.id }), 80);
+          setTimeout(
+            () => os.openApp('bank', { send: true, to: el.dataset.id }),
+            80,
+          );
         },
       },
     };

@@ -48,7 +48,10 @@ export function build(ctx) {
     ST = mat.steel(),
     MATTE = mat.matte(),
     RUB = MATTE;
-  ctx.anchors.carSpots = CAR_SPOTS.map((c) => ({ ...c, pos: new THREE.Vector3(c.x, 0, c.z) }));
+  ctx.anchors.carSpots = CAR_SPOTS.map((c) => ({
+    ...c,
+    pos: new THREE.Vector3(c.x, 0, c.z),
+  }));
   // r2-keys: every prop stands on what is under it: the yard sheet's swells (part 05 ctx.yardY) or, off the sheet, the terrain
   const yG = ctx.yardY || (() => 0),
     gT = ctx.opts.groundAt || (() => 0),
@@ -68,13 +71,24 @@ export function build(ctx) {
         [1, -1],
         [1, 1],
         [-1, 1],
-      ].map(([a, b]) => [x + a * hw * c + b * hl * sn, z - a * hw * sn + b * hl * c]);
+      ].map(([a, b]) => [
+        x + a * hw * c + b * hl * sn,
+        z - a * hw * sn + b * hl * c,
+      ]);
     let x = d.x;
-    for (let k = 0; k < 16 && corners(x, d.z).some(([px, pz]) => rd(px, pz) < 0.4); k++) x += 0.25;
+    for (
+      let k = 0;
+      k < 16 && corners(x, d.z).some(([px, pz]) => rd(px, pz) < 0.4);
+      k++
+    )
+      x += 0.25;
     return {
       x,
       z: d.z,
-      y: Math.min(...[...corners(x, d.z), [x, d.z]].map(([px, pz]) => yS(px, pz))) - 0.02,
+      y:
+        Math.min(
+          ...[...corners(x, d.z), [x, d.z]].map(([px, pz]) => yS(px, pz)),
+        ) - 0.02,
       dx: x - d.x,
     };
   })();
@@ -86,7 +100,12 @@ export function build(ctx) {
     const MY = (x, y, z, ...a) => M(x, y + oy, z, ...a);
     const H = PLANTER.h,
       Dp = PLANTER.depth,
-      white = () => ({ color: V(0xe6e1d2, 0.04), wear: 0.35 + r() * 0.35, bevel: 0.003, rand: r });
+      white = () => ({
+        color: V(0xe6e1d2, 0.04),
+        wear: 0.35 + r() * 0.35,
+        bevel: 0.003,
+        rand: r,
+      });
     const lattice = (base, len, h) => {
       // diagonal strips, two layers, on a panel of length len (local +X) and height h, facing local +Z
       const sp = 0.105 * Math.SQRT2,
@@ -120,7 +139,12 @@ export function build(ctx) {
             l,
             0.034,
             0.007,
-            L((xa + xb) / 2, (ya + yb) / 2, s * 0.0045, Math.atan2(yb - ya, xb - xa)),
+            L(
+              (xa + xb) / 2,
+              (ya + yb) / 2,
+              s * 0.0045,
+              Math.atan2(yb - ya, xb - xa),
+            ),
             { grain: 0, ...white(), bevel: 0 },
           );
         }
@@ -137,21 +161,39 @@ export function build(ctx) {
       for (const side of [1, -1]) {
         const ox = (nx * side * Dp) / 2,
           oz = (nz * side * Dp) / 2;
-        lattice(MY(ax + ox, 0.06, az + oz, 0, ry + (side < 0 ? 0 : 0), 0), len, H - 0.12);
-        B.box(PEEL, len, 0.09, 0.035, MY(cx + ox, H - 0.02, cz + oz, 0, ry, 0), {
-          grain: 0,
-          ...white(),
-        });
+        lattice(
+          MY(ax + ox, 0.06, az + oz, 0, ry + (side < 0 ? 0 : 0), 0),
+          len,
+          H - 0.12,
+        );
+        B.box(
+          PEEL,
+          len,
+          0.09,
+          0.035,
+          MY(cx + ox, H - 0.02, cz + oz, 0, ry, 0),
+          {
+            grain: 0,
+            ...white(),
+          },
+        );
         B.box(PEEL, len, 0.07, 0.035, MY(cx + ox, 0.05, cz + oz, 0, ry, 0), {
           grain: 0,
           ...white(),
           wear: 0.8,
         });
       }
-      B.box(PEEL, len + 0.06, 0.035, Dp + 0.08, MY(cx, H + 0.03, cz, 0, ry, 0), {
-        grain: 0,
-        ...white(),
-      }); // cap
+      B.box(
+        PEEL,
+        len + 0.06,
+        0.035,
+        Dp + 0.08,
+        MY(cx, H + 0.03, cz, 0, ry, 0),
+        {
+          grain: 0,
+          ...white(),
+        },
+      ); // cap
       for (const t of [0, 1])
         for (const side of [1, -1])
           B.box(
@@ -172,11 +214,21 @@ export function build(ctx) {
       B.box(CONC, len - 0.05, 0.04, Dp - 0.06, MY(cx, H - 0.1, cz, 0, ry, 0), {
         color: [0.32, 0.25, 0.18],
       }); // potting soil (dark, damp)
-      B.box(CONC, len - 0.08, H - 0.18, Dp - 0.12, MY(cx, (H - 0.18) / 2, cz, 0, ry, 0), {
-        color: 0x3a3028,
-        wear: 1,
-      }); // liner, dark behind the lattice
-      col.box(cx, H / 2 + oy, cz, len + 0.06, H + 0.06, Dp + 0.08, { ry, tag: 'planter' });
+      B.box(
+        CONC,
+        len - 0.08,
+        H - 0.18,
+        Dp - 0.12,
+        MY(cx, (H - 0.18) / 2, cz, 0, ry, 0),
+        {
+          color: 0x3a3028,
+          wear: 1,
+        },
+      ); // liner, dark behind the lattice
+      col.box(cx, H / 2 + oy, cz, len + 0.06, H + 0.06, Dp + 0.08, {
+        ry,
+        tag: 'planter',
+      });
     }
   }
 
@@ -186,11 +238,16 @@ export function build(ctx) {
   const DYNBINS =
     R8 &&
     !!ctx.opts.game?.world &&
-    !(typeof location !== 'undefined' && /[?&]dynbins=0\b/.test(location.search)); // r8 (SPEC: hitting a bin must not explode it into blocks): real rigid-body bins
+    !(
+      typeof location !== 'undefined' && /[?&]dynbins=0\b/.test(location.search)
+    ); // r8 (SPEC: hitting a bin must not explode it into blocks): real rigid-body bins
   for (const b of BINS)
     if (b.can === 'galv' && LIBGALV && !DYNBINS) {
       const gy = yG(b.x, b.z);
-      (ctx.libProps ||= []).push(['galv_can', M(b.x, gy, b.z, 0, (b.h || 0) + b.x * 1.7, 0)]);
+      (ctx.libProps ||= []).push([
+        'galv_can',
+        M(b.x, gy, b.z, 0, (b.h || 0) + b.x * 1.7, 0),
+      ]);
       col.cyl(b.x, 0.38 + gy, b.z, 0.28, 0.76, { tag: 'bin' });
     }
   for (const b of BINS)
@@ -199,10 +256,15 @@ export function build(ctx) {
         z = b.z,
         gy = yG(x, z),
         M = (x2, y2, z2, ...a) => kit.M(x2, y2 + gy, z2, ...a);
-      D.geo(ST, new THREE.CylinderGeometry(0.27, 0.24, 0.72, 18, 3, true), M(x, 0.37, z), {
-        color: 0xa4a7a1,
-        wear: 0.6,
-      });
+      D.geo(
+        ST,
+        new THREE.CylinderGeometry(0.27, 0.24, 0.72, 18, 3, true),
+        M(x, 0.37, z),
+        {
+          color: 0xa4a7a1,
+          wear: 0.6,
+        },
+      );
       for (const y of [0.16, 0.38, 0.6])
         D.geo(
           ST,
@@ -217,9 +279,16 @@ export function build(ctx) {
         M(x + 0.06, 0.765, z - 0.03, 0.12, 0.3, 0.06),
         { color: 0xb0b2ac },
       ); // lid ajar
-      D.box(ST, 0.12, 0.03, 0.02, M(x + 0.06, 0.81, z - 0.03, 0.12, 0.3, 0.06), {
-        color: 0x8f918c,
-      });
+      D.box(
+        ST,
+        0.12,
+        0.03,
+        0.02,
+        M(x + 0.06, 0.81, z - 0.03, 0.12, 0.3, 0.06),
+        {
+          color: 0x8f918c,
+        },
+      );
       col.cyl(x, 0.38 + gy, z, 0.28, 0.76, { tag: 'bin' });
     }
 
@@ -236,7 +305,19 @@ export function build(ctx) {
       h = h0 + gy; // h: crossarm height above the yard grade
     const ry = arm ?? 0.31 + i * 0.05; // cross arms square to the wires
     const sy = (h0 - 0.35) / 5.906;
-    POLE_M.push(M(x - PZ * Math.sin(ry), gy - 0.06, z - PZ * Math.cos(ry), 0, ry, 0, PS, sy, PS));
+    POLE_M.push(
+      M(
+        x - PZ * Math.sin(ry),
+        gy - 0.06,
+        z - PZ * Math.cos(ry),
+        0,
+        ry,
+        0,
+        PS,
+        sy,
+        PS,
+      ),
+    );
     const ins = [];
     for (const s of [-1.0, 0, 1.0])
       ins.push([
@@ -254,9 +335,16 @@ export function build(ctx) {
         seg: 16,
       });
     }
-    B.box(mat.metalPaint(), 0.1, 0.16, 0.02, M(x, gy + 1.9, z + 0.09, 0, 0, 0), {
-      color: 0xc9b23a,
-    }); // pole tag (on the library pole face)
+    B.box(
+      mat.metalPaint(),
+      0.1,
+      0.16,
+      0.02,
+      M(x, gy + 1.9, z + 0.09, 0, 0, 0),
+      {
+        color: 0xc9b23a,
+      },
+    ); // pole tag (on the library pole face)
     if (i === 0) {
       // street lamp over the corner (mock-up): a pipe arm toward the junction and a gray cobra head
       const la = Math.atan2(-20.9 - x, 23.8 - z),
@@ -341,10 +429,20 @@ export function build(ctx) {
       rim = at(0, (R * R) / (4 * f), -R * 0.96),
       foc = at(0, f, 0),
       back = at(0, -0.05, 0);
-    B.rod(ST, [rim.x, rim.y, rim.z], [foc.x, foc.y, foc.z], 0.011, { color: 0x8f918c });
-    B.box(PLG, 0.07, 0.11, 0.07, M(foc.x, foc.y, foc.z, 0, 0, 0), { color: 0xdedcd4, bevel: 0.01 });
-    B.rod(ST, [back.x, back.y, back.z], [mx, F + 0.72, mz], 0.022, { color: 0x8f918c }); // bracket to the mast
-    B.cyl(ST, 0.024, 0.024, 0.95, M(mx, F + 0.5, mz), { color: 0x8f918c, seg: 10 }); // short mast on the rail post
+    B.rod(ST, [rim.x, rim.y, rim.z], [foc.x, foc.y, foc.z], 0.011, {
+      color: 0x8f918c,
+    });
+    B.box(PLG, 0.07, 0.11, 0.07, M(foc.x, foc.y, foc.z, 0, 0, 0), {
+      color: 0xdedcd4,
+      bevel: 0.01,
+    });
+    B.rod(ST, [back.x, back.y, back.z], [mx, F + 0.72, mz], 0.022, {
+      color: 0x8f918c,
+    }); // bracket to the mast
+    B.cyl(ST, 0.024, 0.024, 0.95, M(mx, F + 0.5, mz), {
+      color: 0x8f918c,
+      seg: 10,
+    }); // short mast on the rail post
     for (const y of [F + 0.2, F + 0.86])
       B.box(ST, 0.07, 0.05, 0.07, M(mx, y, mz), { color: 0x7d7f7a }); // U-bolt clamps
     B.tube(
@@ -384,16 +482,25 @@ export function build(ctx) {
         D.box(W, 0.09, 0.09, 1.0, L(lx, 0.067, 0), { grain: 2, ...wood() });
       for (let k = 0; k < 7; k++)
         if (r() > 0.1)
-          D.box(W, 1.2, 0.02, 0.1, L(0, 0.122, -0.45 + k * 0.15, 0, 0, rs(0.01)), {
-            grain: 0,
-            ...wood(),
-          });
+          D.box(
+            W,
+            1.2,
+            0.02,
+            0.1,
+            L(0, 0.122, -0.45 + k * 0.15, 0, 0, rs(0.01)),
+            {
+              grain: 0,
+              ...wood(),
+            },
+          );
       col.box(x, y0 + 0.07, z, 1.2, 0.14, 1.0, { ry: h, tag: 'prop' });
     } else if (d.k === 'drywall') {
       D.box(MATTE, 1.2, 0.013, 0.86, L(0, 0.02, 0, 0.05, 0, rs(0.08)), {
         color: V(0xd8d4cb, 0.03),
       });
-      D.box(MATTE, 0.5, 0.013, 0.4, L(0.5, 0.05, 0.4, rs(0.3), 0.4, 0.2), { color: 0xcfcac0 });
+      D.box(MATTE, 0.5, 0.013, 0.4, L(0.5, 0.05, 0.4, rs(0.3), 0.4, 0.2), {
+        color: 0xcfcac0,
+      });
     } else if (d.k === 'lumber') {
       for (let k = 0; k < 7; k++)
         D.box(
@@ -401,23 +508,45 @@ export function build(ctx) {
           2.4 + rs(0.8),
           0.09,
           0.04,
-          L(rs(0.2), 0.045 + (k % 3) * 0.09, -0.15 + (k % 4) * 0.08, 0, rs(0.06), 0),
+          L(
+            rs(0.2),
+            0.045 + (k % 3) * 0.09,
+            -0.15 + (k % 4) * 0.08,
+            0,
+            rs(0.06),
+            0,
+          ),
           { grain: 0, color: V(0xc9b28a, 0.08), wear: 0.3 },
         );
       col.box(x, 0.15, z, 2.6, 0.3, 0.4, { ry: h, tag: 'prop' });
     } else if (d.k === 'bucket') {
       const c = d.color ?? 0xece8de;
-      D.geo(PL, new THREE.CylinderGeometry(0.15, 0.13, 0.36, 16, 1, true), L(0, 0.18, 0), {
-        color: c,
-      });
+      D.geo(
+        PL,
+        new THREE.CylinderGeometry(0.15, 0.13, 0.36, 16, 1, true),
+        L(0, 0.18, 0),
+        {
+          color: c,
+        },
+      );
       D.cyl(PL, 0.13, 0.13, 0.01, L(0, 0.01, 0), { color: kit.mul(c, 0.7) });
-      D.geo(ST, new THREE.TorusGeometry(0.15, 0.004, 4, 16, PI), L(0, 0.36, 0, 0, 0, 0.4), {
-        color: 0x9a9a96,
-      });
+      D.geo(
+        ST,
+        new THREE.TorusGeometry(0.15, 0.004, 4, 16, PI),
+        L(0, 0.36, 0, 0, 0, 0.4),
+        {
+          color: 0x9a9a96,
+        },
+      );
     } else if (d.k === 'tire') {
-      D.geo(RUB, new THREE.TorusGeometry(0.29, 0.1, 10, 22), L(0, 0.1, 0, PI / 2, 0, 0, 1), {
-        color: 0x1d1d1c,
-      });
+      D.geo(
+        RUB,
+        new THREE.TorusGeometry(0.29, 0.1, 10, 22),
+        L(0, 0.1, 0, PI / 2, 0, 0, 1),
+        {
+          color: 0x1d1d1c,
+        },
+      );
       col.cyl(x, 0.1, z, 0.39, 0.2, { tag: 'prop' });
     } else if (d.k === 'cinder') {
       const cb = (lx, ly, lz, a) => {
@@ -439,21 +568,36 @@ export function build(ctx) {
       col.box(x, y0 + 0.45, z, 0.8, 0.9, 0.64, { ry: h, tag: 'prop' });
     } else if (d.k === 'chair') {
       // white resin patio chair (tipped: lying on its back)
-      const cb = d.tipped ? kit.mulM(base, M(0, 0.42, 0, -PI / 2 + 0.1, 0, 0)) : base,
-        C2 = (lx, ly, lz, a = 0, b = 0, c = 0) => kit.mulM(cb, M(lx, ly, lz, a, b, c));
+      const cb = d.tipped
+          ? kit.mulM(base, M(0, 0.42, 0, -PI / 2 + 0.1, 0, 0))
+          : base,
+        C2 = (lx, ly, lz, a = 0, b = 0, c = 0) =>
+          kit.mulM(cb, M(lx, ly, lz, a, b, c));
       const c = V(0xeeeae0, 0.03);
       D.box(PLG, 0.46, 0.03, 0.44, C2(0, 0.42, 0), { color: c, bevel: 0.015 });
-      D.box(PLG, 0.46, 0.5, 0.03, C2(0, 0.7, -0.21, -0.18, 0, 0), { color: c, bevel: 0.015 });
+      D.box(PLG, 0.46, 0.5, 0.03, C2(0, 0.7, -0.21, -0.18, 0, 0), {
+        color: c,
+        bevel: 0.015,
+      });
       for (const [lx, lz] of [
         [-0.21, -0.19],
         [0.21, -0.19],
         [-0.21, 0.2],
         [0.21, 0.2],
       ])
-        D.box(PLG, 0.04, 0.42, 0.04, C2(lx, 0.21, lz), { color: c, bevel: 0.01 });
+        D.box(PLG, 0.04, 0.42, 0.04, C2(lx, 0.21, lz), {
+          color: c,
+          bevel: 0.01,
+        });
       for (const s of [-1, 1])
-        D.box(PLG, 0.04, 0.03, 0.44, C2(s * 0.24, 0.62, 0), { color: c, bevel: 0.01 });
-      col.box(x, d.tipped ? 0.25 : 0.45, z, 0.5, d.tipped ? 0.5 : 0.9, 0.5, { ry: h, tag: 'prop' });
+        D.box(PLG, 0.04, 0.03, 0.44, C2(s * 0.24, 0.62, 0), {
+          color: c,
+          bevel: 0.01,
+        });
+      col.box(x, d.tipped ? 0.25 : 0.45, z, 0.5, d.tipped ? 0.5 : 0.9, 0.5, {
+        ry: h,
+        tag: 'prop',
+      });
     } else if (d.k === 'husks') {
       for (let k = 0; k < 6; k++) {
         const a = r() * 6.28,
@@ -500,8 +644,19 @@ export function build(ctx) {
             0.18 + q() * 0.45,
             0.012 + q() * 0.01,
             0.014 + q() * 0.01,
-            M(x, y + 0.012, z, (q() - 0.5) * 0.2, q() * 6.28, (q() - 0.5) * 0.1),
-            { grain: 0, color: V(k < 0.3 ? 0x6b5640 : 0x8f7a5e, 0.15), wear: 0.8 },
+            M(
+              x,
+              y + 0.012,
+              z,
+              (q() - 0.5) * 0.2,
+              q() * 6.28,
+              (q() - 0.5) * 0.1,
+            ),
+            {
+              grain: 0,
+              color: V(k < 0.3 ? 0x6b5640 : 0x8f7a5e, 0.15),
+              wear: 0.8,
+            },
           ); // twigs
         else if (k < 0.8)
           D.box(
@@ -526,14 +681,20 @@ export function build(ctx) {
 
   // ======================================================================= the roll-off's load (r2-keys, lead review): real tear-out at real sizes, lying
   // INSIDE the bin just under the rim: broken drywall with thickness and torn edges, 2x4 studs, a bent sheet of roofing tin, a folded tarp
-  {
+  // (front-door view, Nov 19: DUMPSTER.load === false = an empty bin like the reference)
+  if (DUMPSTER.load !== false) {
     const d = DUMPSTER,
       sc = d.scale,
       sy = d.sy ?? 1,
       base = M(DP.x, DP.y, DP.z, 0, d.heading, 0),
       L = (x, y, z, a = 0, b = 0, c = 0) => kit.mulM(base, M(x, y, z, a, b, c)),
       q = kit.rng(5577);
-    const GYP = mat.pbr('concrete_wall_008', { rep: 0.7, tint: 0xdfe8ff, gain: 2.6, grunge: true }); // (the scan is warm: a blue tint lands it on off-white)   // gypsum board: paper face with a chalky grain
+    const GYP = mat.pbr('concrete_wall_008', {
+      rep: 0.7,
+      tint: 0xdfe8ff,
+      gain: 2.6,
+      grunge: true,
+    }); // (the scan is warm: a blue tint lands it on off-white)   // gypsum board: paper face with a chalky grain
     const rim = 3.37 * sc * sy,
       hx = (3.26 * sc) / 2 - 0.16,
       hz = (8.81 * sc) / 2 - 0.2,
@@ -541,10 +702,16 @@ export function build(ctx) {
     // a real heap: a mound that rises from just under the rim at the walls to above it in the middle, and every piece is stacked on
     // that surface (partly buried, tilted), so no floor shows
     const mound = (x, z) => {
-      const e = Math.max(0, Math.min(1, (hx - Math.abs(x)) / 0.6, (hz - Math.abs(z)) / 1.0));
+      const e = Math.max(
+        0,
+        Math.min(1, (hx - Math.abs(x)) / 0.6, (hz - Math.abs(z)) / 1.0),
+      );
       return (
         fill +
-        e * (0.45 + 0.12 * Math.sin(x * 2.3 + z * 0.9) + 0.1 * Math.sin(z * 1.7 - x * 3.1)) +
+        e *
+          (0.45 +
+            0.12 * Math.sin(x * 2.3 + z * 0.9) +
+            0.1 * Math.sin(z * 1.7 - x * 3.1)) +
         0.025 * Math.sin(x * 9 + z * 7)
       );
     };
@@ -552,7 +719,8 @@ export function build(ctx) {
       const g = new THREE.PlaneGeometry(hx * 2, hz * 2, 24, 56),
         pp = g.attributes.position;
       g.rotateX(-PI / 2);
-      for (let i = 0; i < pp.count; i++) pp.setY(i, mound(pp.getX(i), pp.getZ(i)) - 0.06);
+      for (let i = 0; i < pp.count; i++)
+        pp.setY(i, mound(pp.getX(i), pp.getZ(i)) - 0.06);
       g.computeVertexNormals();
       D.geo(GYP, g, L(0, 0, 0), { color: 0x6a6258, wear: 0.9 });
       g.dispose();
@@ -562,7 +730,8 @@ export function build(ctx) {
         n = 9;
       for (let i = 0; i <= n; i++) {
         const t = (i / n) * 6.283,
-          rr = 0.82 + 0.22 * Math.sin(t * 3 + k) * q() + (q() < 0.3 ? -0.15 : 0);
+          rr =
+            0.82 + 0.22 * Math.sin(t * 3 + k) * q() + (q() < 0.3 ? -0.15 : 0);
         const px = ((Math.cos(t) * w) / 2) * rr,
           py = ((Math.sin(t) * h) / 2) * rr;
         i ? sh.lineTo(px, py) : sh.moveTo(px, py);
@@ -587,7 +756,14 @@ export function build(ctx) {
       D.geo(
         GYP,
         g,
-        L(x, onHeap(x, z, 0.02 + q() * 0.08), z, (q() - 0.5) * 1.4, q() * 6.28, (q() - 0.5) * 1.1),
+        L(
+          x,
+          onHeap(x, z, 0.02 + q() * 0.08),
+          z,
+          (q() - 0.5) * 1.4,
+          q() * 6.28,
+          (q() - 0.5) * 1.1,
+        ),
         { color: V(q() < 0.7 ? 0xece8df : 0xd2cdc2, 0.04), wear: 0.5 },
       );
       g.dispose();
@@ -602,7 +778,14 @@ export function build(ctx) {
         0.038,
         0.089,
         len,
-        L(x, onHeap(x, z, 0.08 + Math.abs(a) * 0.35), z, a, (q() - 0.5) * 0.9, (q() - 0.5) * 0.6),
+        L(
+          x,
+          onHeap(x, z, 0.08 + Math.abs(a) * 0.35),
+          z,
+          a,
+          (q() - 0.5) * 0.9,
+          (q() - 0.5) * 0.6,
+        ),
         { grain: 2, color: V(q() < 0.3 ? 0xb39a74 : 0x9a8e7a, 0.1), wear: 0.6 },
       );
     }
@@ -618,7 +801,14 @@ export function build(ctx) {
       D.geo(
         mat.tin(),
         g,
-        L(hx * 0.35, onHeap(hx * 0.35, -hz * 0.3, 0.25), -hz * 0.3, -PI / 2 + 0.35, 0.4, 0.15),
+        L(
+          hx * 0.35,
+          onHeap(hx * 0.35, -hz * 0.3, 0.25),
+          -hz * 0.3,
+          -PI / 2 + 0.35,
+          0.4,
+          0.15,
+        ),
         { color: 0xb9bcbd, wear: 0.8 },
       );
       g.dispose();
@@ -640,9 +830,21 @@ export function build(ctx) {
         );
       }
       g.computeVertexNormals();
-      D.geo(PLG, g, L(-hx * 0.3, onHeap(-hx * 0.3, hz * 0.45, 0.1), hz * 0.45, -PI / 2, 1.1, 0), {
-        color: 0x2c5b94,
-      });
+      D.geo(
+        PLG,
+        g,
+        L(
+          -hx * 0.3,
+          onHeap(-hx * 0.3, hz * 0.45, 0.1),
+          hz * 0.45,
+          -PI / 2,
+          1.1,
+          0,
+        ),
+        {
+          color: 0x2c5b94,
+        },
+      );
       g.dispose();
     }
     for (let i = 0; i < 5; i++) {
@@ -659,13 +861,30 @@ export function build(ctx) {
             1 +
             0.16 * Math.sin(px * 11 + k0) * Math.cos(pz * 9 - k0) +
             0.08 * Math.sin(py * 19 + px * 7);
-        pp.setXYZ(j, px * w * 1.05, Math.max(-0.17, py * w * 0.72), pz * w * 1.25);
+        pp.setXYZ(
+          j,
+          px * w * 1.05,
+          Math.max(-0.17, py * w * 0.72),
+          pz * w * 1.25,
+        );
       }
       pp.needsUpdate = true;
       g.computeVertexNormals();
-      D.geo(PLG, g, L(x, onHeap(x, z, 0.12), z, (q() - 0.5) * 0.4, q() * 6.28, (q() - 0.5) * 0.3), {
-        color: V(0x141414, 0.05),
-      });
+      D.geo(
+        PLG,
+        g,
+        L(
+          x,
+          onHeap(x, z, 0.12),
+          z,
+          (q() - 0.5) * 0.4,
+          q() * 6.28,
+          (q() - 0.5) * 0.3,
+        ),
+        {
+          color: V(0x141414, 0.05),
+        },
+      );
       g.dispose();
     }
     for (let i = 0; i < 6; i++) {
@@ -691,7 +910,14 @@ export function build(ctx) {
           0.038,
           0.089,
           0.3 + q() * 0.4,
-          L(-sd * (hx + 0.3 + q() * 0.6), 0.05, (q() - 0.5) * hz * 1.4, 0, q() * 3, PI / 2),
+          L(
+            -sd * (hx + 0.3 + q() * 0.6),
+            0.05,
+            (q() - 0.5) * hz * 1.4,
+            0,
+            q() * 3,
+            PI / 2,
+          ),
           { grain: 2, color: V(0x9a8e7a, 0.1), wear: 0.7 },
         );
     }
@@ -720,9 +946,15 @@ export function build(ctx) {
           '#include <common>',
           '#include <common>\nattribute float aWear;\nvarying float vKFade;',
         )
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvKFade = aWear;');
+        .replace(
+          '#include <begin_vertex>',
+          '#include <begin_vertex>\nvKFade = aWear;',
+        );
       sh.fragmentShader = sh.fragmentShader
-        .replace('#include <common>', '#include <common>\nvarying float vKFade;')
+        .replace(
+          '#include <common>',
+          '#include <common>\nvarying float vKFade;',
+        )
         .replace(
           '#include <alphamap_fragment>',
           '#include <alphamap_fragment>\n  diffuseColor.a *= vKFade;',
@@ -876,7 +1108,10 @@ export function build(ctx) {
         py = p.getY(i),
         d = Math.hypot(px, py) / rad,
         ang = Math.atan2(py, px),
-        k = 1 + 0.28 * Math.sin(ang * 3 + seed) + 0.16 * Math.sin(ang * 7 + seed * 2);
+        k =
+          1 +
+          0.28 * Math.sin(ang * 3 + seed) +
+          0.16 * Math.sin(ang * 7 + seed * 2);
       p.setX(i, px * k);
       p.setY(i, py * k);
       const ux = px * k,
@@ -899,7 +1134,10 @@ export function build(ctx) {
     D.geo(m, g, null, {
       keepColor: false,
       wear: (vx, vy, vz) =>
-        Math.max(0, Math.min(1, (1 - Math.hypot(vx - x, vz - z) / (rad * 1.3)) * 2.4)) * dens,
+        Math.max(
+          0,
+          Math.min(1, (1 - Math.hypot(vx - x, vz - z) / (rad * 1.3)) * 2.4),
+        ) * dens,
     });
     g.dispose();
   };
@@ -939,9 +1177,15 @@ export function build(ctx) {
       for (let i = 0; i < t.pts.length - 1; i++) {
         const a = t.pts[i],
           b = t.pts[i + 1],
-          n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.5));
+          n = Math.max(
+            1,
+            Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.5),
+          );
         for (let k = 0; k < n; k++)
-          P.push([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]);
+          P.push([
+            a[0] + ((b[0] - a[0]) * k) / n,
+            a[1] + ((b[1] - a[1]) * k) / n,
+          ]);
       }
       P.push(t.pts[t.pts.length - 1]);
       const pos = [],
@@ -1018,7 +1262,11 @@ export function build(ctx) {
               [4, 0.5],
               [9, 0.3],
               [21, 0.2],
-            ].map(([f, a]) => ({ f, a, ph: [q() * 6, q() * 6, q() * 6, q() * 6] }));
+            ].map(([f, a]) => ({
+              f,
+              a,
+              ph: [q() * 6, q() * 6, q() * 6, q() * 6],
+            }));
           for (let y = 0; y < h; y++)
             for (let x = 0; x < w; x++) {
               const u = (x / w) * 2 - 1,
@@ -1028,7 +1276,9 @@ export function build(ctx) {
               for (const o of oct)
                 n +=
                   o.a *
-                  Math.sin(u * o.f + o.ph[0] + Math.sin(v * o.f * 0.7 + o.ph[1])) *
+                  Math.sin(
+                    u * o.f + o.ph[0] + Math.sin(v * o.f * 0.7 + o.ph[1]),
+                  ) *
                   Math.cos(v * o.f + o.ph[2]);
               const val = Math.max(0, Math.min(1, (1 - d) * 1.25 + n * 0.35));
               const j = (y * w + x) * 4;
@@ -1072,7 +1322,8 @@ export function build(ctx) {
       g.rotateX(-PI / 2);
       g.applyMatrix4(M(x, 0, z, 0, rot, 0));
       const pp = g.attributes.position;
-      for (let i = 0; i < pp.count; i++) pp.setY(i, yY(pp.getX(i), pp.getZ(i)) + 0.024);
+      for (let i = 0; i < pp.count; i++)
+        pp.setY(i, yY(pp.getX(i), pp.getZ(i)) + 0.024);
       D.geo(PUD, g, null, {});
       g.dispose();
     }
@@ -1118,11 +1369,17 @@ export function build(ctx) {
       MUD.map.wrapS = MUD.map.wrapT = THREE.ClampToEdgeWrapping;
       for (const CP of RIMS) {
         const mk = (m, sx, sy, dy) => {
-          const g = new THREE.PlaneGeometry(CP.a * 2 * sx, CP.b * 2 * sy, 10, 5);
+          const g = new THREE.PlaneGeometry(
+            CP.a * 2 * sx,
+            CP.b * 2 * sy,
+            10,
+            5,
+          );
           g.rotateX(-PI / 2);
           g.applyMatrix4(M(CP.x, 0, CP.z, 0, CP.rot, 0));
           const pp = g.attributes.position;
-          for (let i = 0; i < pp.count; i++) pp.setY(i, surf(pp.getX(i), pp.getZ(i)) + dy);
+          for (let i = 0; i < pp.count; i++)
+            pp.setY(i, surf(pp.getX(i), pp.getZ(i)) + dy);
           D.geo(m, g, null, { wear: 1 });
           g.dispose();
         };
@@ -1161,7 +1418,10 @@ export function build(ctx) {
         g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
         g.setAttribute(
           'uv',
-          new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2).fill(0.5), 2),
+          new THREE.Float32BufferAttribute(
+            new Float32Array((pos.length / 3) * 2).fill(0.5),
+            2,
+          ),
         );
         g.setIndex(idx);
         g.computeVertexNormals();
@@ -1182,7 +1442,9 @@ export function build(ctx) {
         for (let i = 0; i < P.length - 1; i++) {
           const n2 = Math.max(
             1,
-            Math.ceil(Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]) / step),
+            Math.ceil(
+              Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]) / step,
+            ),
           );
           for (let k = 0; k < n2; k++)
             out.push([
@@ -1207,7 +1469,13 @@ export function build(ctx) {
       const patchy = (x, z) =>
         Math.max(
           0,
-          Math.min(1, 0.55 + 0.45 * Math.sin(x * 0.37 + z * 0.21) * Math.cos(z * 0.29 - x * 0.13)),
+          Math.min(
+            1,
+            0.55 +
+              0.45 *
+                Math.sin(x * 0.37 + z * 0.21) *
+                Math.cos(z * 0.29 - x * 0.13),
+          ),
         );
       ribbon(WETS, EAST, -1, 2.45, 3.2, 0.004, patchy);
       ribbon(WETS, WEST, -1, 2.45, 3.2, 0.004, patchy); // the yard-side gutter of each leg
@@ -1221,7 +1489,8 @@ export function build(ctx) {
         g.rotateX(-PI / 2);
         g.applyMatrix4(M(x, 0, z, 0, rot, 0));
         const pp = g.attributes.position;
-        for (let i = 0; i < pp.count; i++) pp.setY(i, surf(pp.getX(i), pp.getZ(i)) + 0.008);
+        for (let i = 0; i < pp.count; i++)
+          pp.setY(i, surf(pp.getX(i), pp.getZ(i)) + 0.008);
         D.geo(P2, g, null, { wear: 1 });
         g.dispose();
       }
@@ -1229,7 +1498,13 @@ export function build(ctx) {
     ctx.updaters.push((dt, env) => {
       const w = env?.game?.weather;
       uWet.value = w
-        ? Math.max(0.25, Math.min(1, 0.25 + (w.puddles || 0) * 0.9 + (w.wetness || 0) * 0.25))
+        ? Math.max(
+            0.25,
+            Math.min(
+              1,
+              0.25 + (w.puddles || 0) * 0.9 + (w.wetness || 0) * 0.25,
+            ),
+          )
         : 0.25;
     });
   }
@@ -1241,7 +1516,10 @@ export function build(ctx) {
   if (!BRK && !DYNBINS)
     for (const b of BINS)
       if (b.piece)
-        col.box(b.x, 0.56 + yG(b.x, b.z), b.z, 0.6, 1.12, 0.62, { ry: b.h || 0, tag: 'bin' });
+        col.box(b.x, 0.56 + yG(b.x, b.z), b.z, 0.6, 1.12, 0.62, {
+          ry: b.h || 0,
+          tag: 'bin',
+        });
   {
     const d = DUMPSTER,
       sy = d.sy ?? 1;
@@ -1268,7 +1546,9 @@ export function build(ctx) {
   const STOPS_OK = []; // the yard STOP signs marked the OLD lot's T corner; on the new Keys lot the street signs come from the road sign system (user: a stop sign in the middle of the sand)
   // front-door view (Nov 19): the rocks line the right edge of the dirt; only the ones in the house footprint or on the drive drop
   const ROCKS_OK = ROCKS.filter(
-    ([x, z]) => !r4Blocked(x, z, 0.5) && !(ctx.driveD && ctx.driveD(x, z) < DRIVE.halfWidth + 0.2),
+    ([x, z]) =>
+      !r4Blocked(x, z, 0.5) &&
+      !(ctx.driveD && ctx.driveD(x, z) < DRIVE.halfWidth + 0.2),
   );
   for (const [x, z, k, sc, h, sink] of ROCKS_OK) {
     const q = ROCK_SZ[[0, 1, 2, 0, 1, 2][(k - 1) % 6]];
@@ -1282,7 +1562,8 @@ export function build(ctx) {
       { ry: h, tag: 'rock' },
     );
   }
-  for (const st of STOPS_OK) col.cyl(st.x, 1.3 + yS(st.x, st.z), st.z, 0.05, 2.6, { tag: 'sign' });
+  for (const st of STOPS_OK)
+    col.cyl(st.x, 1.3 + yS(st.x, st.z), st.z, 0.05, 2.6, { tag: 'sign' });
   const lib = loadKeysModels(THREE, [
     'bins',
     'rolloff',
@@ -1301,27 +1582,48 @@ export function build(ctx) {
       if (!DYNBINS)
         for (const b of BINS)
           if (b.piece)
-            I.add('bins', b.piece, M(b.x, yG(b.x, b.z), b.z, 0, (b.h || 0) + PI / 2, 0), {
-              tint: b.tint,
-            });
+            I.add(
+              'bins',
+              b.piece,
+              M(b.x, yG(b.x, b.z), b.z, 0, (b.h || 0) + PI / 2, 0),
+              {
+                tint: b.tint,
+              },
+            );
       if (DYNBINS) dynamicBins(ctx, lib, yG);
       for (const m of POLE_M) I.add('utility_pole', 'dock', m);
-      for (const [k, m] of [...LIBP, ...(ctx.libProps || [])]) I.add(k, 'dock', m);
+      for (const [k, m] of [...LIBP, ...(ctx.libProps || [])])
+        I.add(k, 'dock', m);
       {
         const d = DUMPSTER;
         I.add(
           'rolloff',
           'dock',
-          M(DP.x, DP.y, DP.z, 0, d.heading, 0, d.scale, d.scale * (d.sy ?? 1), d.scale),
+          M(
+            DP.x,
+            DP.y,
+            DP.z,
+            0,
+            d.heading,
+            0,
+            d.scale,
+            d.scale * (d.sy ?? 1),
+            d.scale,
+          ),
           { tint: d.tint },
         );
       }
       const rockNames = lib.names('rocks').sort(); // three rock shapes (3 draw calls), varied by scale / yaw / tint
       for (const [x, z, k, sc, h, sink] of ROCKS_OK) {
         const n = rockNames[[0, 1, 2, 0, 1, 2][(k - 1) % 6] % rockNames.length];
-        I.add('rocks', n, M(x, -sink + yS(x, z), z, 0, h, 0, sc, sc * 0.8, sc), {
-          tint: [0.95 + r() * 0.1, 0.95 + r() * 0.08, 0.92 + r() * 0.08],
-        });
+        I.add(
+          'rocks',
+          n,
+          M(x, -sink + yS(x, z), z, 0, h, 0, sc, sc * 0.8, sc),
+          {
+            tint: [0.95 + r() * 0.1, 0.95 + r() * 0.08, 0.92 + r() * 0.08],
+          },
+        );
       }
       const meshes = I.build(ctx.groups.site);
       for (const m of meshes) m.raycast = () => {};
@@ -1329,7 +1631,9 @@ export function build(ctx) {
         // register the carts in world space once the house group is placed; hiding a cart collapses its instance
         const binMeshes = (piece) =>
             meshes.filter((m) =>
-              lib.piece('bins', piece)?.parts.some((q) => q.geometry === m.geometry),
+              lib
+                .piece('bins', piece)
+                ?.parts.some((q) => q.geometry === m.geometry),
             ),
           idx = {},
           zero = new THREE.Matrix4().makeScale(0, 0, 0);
@@ -1342,9 +1646,13 @@ export function build(ctx) {
           if (done) return;
           done = true;
           ctx.group.updateMatrixWorld(true);
-          const yaw = new THREE.Euler().setFromRotationMatrix(ctx.group.matrixWorld).y;
+          const yaw = new THREE.Euler().setFromRotationMatrix(
+            ctx.group.matrixWorld,
+          ).y;
           for (const { b, i } of recs) {
-            const p = new THREE.Vector3(b.x, yG(b.x, b.z), b.z).applyMatrix4(ctx.group.matrixWorld);
+            const p = new THREE.Vector3(b.x, yG(b.x, b.z), b.z).applyMatrix4(
+              ctx.group.matrixWorld,
+            );
             breakables.add({
               x: p.x,
               y: p.y,
@@ -1366,7 +1674,11 @@ export function build(ctx) {
           }
         });
       }
-      ctx.stats.keysYard = { instances: I.count(), meshes: meshes.length, rocks: rockNames };
+      ctx.stats.keysYard = {
+        instances: I.count(),
+        meshes: meshes.length,
+        rocks: rockNames,
+      };
     }),
   );
   // STOP plates and posts from the street kit (the library plate on its U-channel post, as regulatory.v2.js uses them)
@@ -1382,7 +1694,11 @@ export function build(ctx) {
         g.name = 'keysStops';
         // one instanced mesh per part for the three signs (post, plate)
         const inst = (part, mats) => {
-          const im = new THREE.InstancedMesh(part.geometry, part.material, mats.length);
+          const im = new THREE.InstancedMesh(
+            part.geometry,
+            part.material,
+            mats.length,
+          );
           mats.forEach((m, i) => im.setMatrixAt(i, m));
           im.instanceMatrix.needsUpdate = true;
           im.castShadow = true;
@@ -1409,18 +1725,25 @@ export function build(ctx) {
             return { x: 0, z: 0, d: 0 };
           }
         };
-        const pc = SK.signs.post ? ctr(SK.signs.post.geometry) : { x: 0, z: 0, d: 0 },
+        const pc = SK.signs.post
+            ? ctr(SK.signs.post.geometry)
+            : { x: 0, z: 0, d: 0 },
           sc = ctr(SK.signs.stop.geometry);
         if (SK.signs.post)
           inst(
             SK.signs.post,
             bases.map((b) =>
-              kit.mulM(b, M(-pc.x * 2.4, -0.12, -pc.z * 2.4, 0, 0, 0, 2.4, 2.9, 2.4)),
+              kit.mulM(
+                b,
+                M(-pc.x * 2.4, -0.12, -pc.z * 2.4, 0, 0, 0, 2.4, 2.9, 2.4),
+              ),
             ),
           );
         inst(
           SK.signs.stop,
-          bases.map((b) => kit.mulM(b, M(-sc.x, 2.33, -sc.z + (pc.d * 2.4) / 2 + 0.012))),
+          bases.map((b) =>
+            kit.mulM(b, M(-sc.x, 2.33, -sc.z + (pc.d * 2.4) / 2 + 0.012)),
+          ),
         );
         ctx.groups.site.add(g);
       })(),
@@ -1468,12 +1791,20 @@ function dynamicBins(ctx, lib, yG) {
     if (!placed) {
       placed = true;
       ctx.group.updateMatrixWorld(true);
-      const yaw = new THREE.Euler().setFromRotationMatrix(ctx.group.matrixWorld, 'YXZ').y;
+      const yaw = new THREE.Euler().setFromRotationMatrix(
+        ctx.group.matrixWorld,
+        'YXZ',
+      ).y;
       for (const it of list) {
         const { b } = it,
-          p = new THREE.Vector3(b.x, yG(b.x, b.z) + 0.01, b.z).applyMatrix4(ctx.group.matrixWorld),
+          p = new THREE.Vector3(b.x, yG(b.x, b.z) + 0.01, b.z).applyMatrix4(
+            ctx.group.matrixWorld,
+          ),
           h = (b.h || 0) + (b.piece ? 0 : b.x * 1.7) + yaw,
-          q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), h);
+          q = new THREE.Quaternion().setFromAxisAngle(
+            new THREE.Vector3(0, 1, 0),
+            h,
+          );
         const body = world.createRigidBody(
           RAPIER.RigidBodyDesc.dynamic()
             .setTranslation(p.x, p.y, p.z)
@@ -1484,7 +1815,11 @@ function dynamicBins(ctx, lib, yG) {
             .setCcdEnabled(false),
         );
         const cd = it.cart
-          ? RAPIER.ColliderDesc.cuboid(0.3, 0.56, 0.31).setTranslation(0, 0.56, 0)
+          ? RAPIER.ColliderDesc.cuboid(0.3, 0.56, 0.31).setTranslation(
+              0,
+              0.56,
+              0,
+            )
           : RAPIER.ColliderDesc.cylinder(0.38, 0.28).setTranslation(0, 0.38, 0);
         world.createCollider(
           cd
@@ -1523,7 +1858,11 @@ function dynamicBins(ctx, lib, yG) {
     }
   });
   // the spill: two or three black bags and paper / can litter on the ground in front of the bin's mouth (static: no physics cost)
-  const BAG = new THREE.MeshStandardMaterial({ color: 0x141416, roughness: 0.35, metalness: 0 }),
+  const BAG = new THREE.MeshStandardMaterial({
+      color: 0x141416,
+      roughness: 0.35,
+      metalness: 0,
+    }),
     LIT = new THREE.MeshStandardMaterial({ color: 0xd9d4c4, roughness: 0.9 });
   function spill(it) {
     const grp = new THREE.Group(),
@@ -1541,7 +1880,8 @@ function dynamicBins(ctx, lib, yG) {
       m.position.copy(base).addScaledVector(up, d);
       m.position.x += (r() - 0.5) * 0.4;
       m.position.z += (r() - 0.5) * 0.4;
-      m.position.y = (Number.isFinite(gy) ? Math.max(gy, base.y - 0.3) : base.y) + s * 0.7;
+      m.position.y =
+        (Number.isFinite(gy) ? Math.max(gy, base.y - 0.3) : base.y) + s * 0.7;
       m.castShadow = true;
       grp.add(m);
     }
@@ -1553,7 +1893,8 @@ function dynamicBins(ctx, lib, yG) {
       m.position.copy(base).addScaledVector(up, 0.6 + r() * 1.6);
       m.position.x += (r() - 0.5) * 1.2;
       m.position.z += (r() - 0.5) * 1.2;
-      m.position.y = (Number.isFinite(gy) ? Math.max(gy, base.y - 0.3) : base.y) + 0.01;
+      m.position.y =
+        (Number.isFinite(gy) ? Math.max(gy, base.y - 0.3) : base.y) + 0.01;
       m.rotation.y = r() * 6;
       grp.add(m);
     }

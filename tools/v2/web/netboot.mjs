@@ -78,7 +78,9 @@ const onEvent = (m, p) => {
     r.sw = !!p.response.fromServiceWorker;
     r.disk = !!p.response.fromDiskCache;
     r.enc =
-      p.response.headers?.['content-encoding'] || p.response.headers?.['Content-Encoding'] || '';
+      p.response.headers?.['content-encoding'] ||
+      p.response.headers?.['Content-Encoding'] ||
+      '';
     r.len = +(
       p.response.headers?.['content-length'] ||
       p.response.headers?.['Content-Length'] ||
@@ -110,7 +112,9 @@ const rep = {
 const ev = (b, expr, ms = 8000) =>
   Promise.race([
     b.eval(expr, ms),
-    new Promise((_, j) => setTimeout(() => j(new Error('eval timeout')), ms + 2000)),
+    new Promise((_, j) =>
+      setTimeout(() => j(new Error('eval timeout')), ms + 2000),
+    ),
   ]);
 async function oneVisit(b, label, cacheDisabled) {
   reqs.clear();
@@ -157,14 +161,20 @@ async function oneVisit(b, label, cacheDisabled) {
             b.sleep(15000),
           ]).catch(() => {});
         }
-    if (o.shots && pressed != null && !shot[label + 'menu'] && Date.now() - tPress > 2500) {
+    if (
+      o.shots &&
+      pressed != null &&
+      !shot[label + 'menu'] &&
+      Date.now() - tPress > 2500
+    ) {
       shot[label + 'menu'] = 1;
       await Promise.race([
         b.screenshot(`${o.shots}/${SET}_${label}_afterpress.jpg`),
         b.sleep(15000),
       ]).catch(() => {});
     }
-    if (M[want] != null && (want !== 'ready' || M.title != null || i > 20)) break;
+    if (M[want] != null && (want !== 'ready' || M.title != null || i > 20))
+      break;
     // play like a player: Enter as soon as the title answers, then Enter on the menu (New Game / Continue)
     if (o.play && M.title != null && (pressed == null || i % 3 === 0)) {
       if (pressed == null) {
@@ -185,7 +195,9 @@ async function oneVisit(b, label, cacheDisabled) {
   let marks = {},
     boot = { stages: [] };
   try {
-    marks = JSON.parse(await ev(b, 'JSON.stringify(window.__web.marks)', 30000));
+    marks = JSON.parse(
+      await ev(b, 'JSON.stringify(window.__web.marks)', 30000),
+    );
   } catch (e) {
     console.log('  marks unavailable', e.message);
   }
@@ -223,7 +235,10 @@ async function oneVisit(b, label, cacheDisabled) {
   const sum = {};
   for (const k of ['fcp', 'art', 'title', 'ready', 'control'])
     if (marks[k] != null) sum[k] = { ms: marks[k], ...before(marks[k]) };
-  const all = { requests: list.length, bytes: list.reduce((s, r) => s + r.bytes, 0) };
+  const all = {
+    requests: list.length,
+    bytes: list.reduce((s, r) => s + r.bytes, 0),
+  };
   const errs = list.filter((r) => r.status >= 400 || r.failed);
   const crit = (t) =>
     list
@@ -257,7 +272,9 @@ async function oneVisit(b, label, cacheDisabled) {
     sw: boot.sw,
     streamerPending: boot.streamer,
     errors404: errs.map((r) => `${r.status || r.failed} ${r.url}`),
-    consoleErrors: [...new Set(b.errors)].filter((e) => !/favicon/.test(e)).slice(0, 30),
+    consoleErrors: [...new Set(b.errors)]
+      .filter((e) => !/favicon/.test(e))
+      .slice(0, 30),
     critTitle: marks.title != null ? crit(marks.title) : [],
     critControl: crit(end),
     dirsControl: byDir(end),
@@ -272,7 +289,10 @@ await withBrowser(
   { width: 1600, height: 900, maxSeconds: TIMEOUT * (o.repeat ? 2 : 1) + 900 },
   async (b) => {
     b.on(onEvent);
-    await b.send('Network.enable', { maxTotalBufferSize: 10e6, maxResourceBufferSize: 1e6 });
+    await b.send('Network.enable', {
+      maxTotalBufferSize: 10e6,
+      maxResourceBufferSize: 1e6,
+    });
     if (!o.nothrottle)
       await b.send('Network.emulateNetworkConditions', {
         offline: false,
@@ -300,21 +320,37 @@ for (const v of rep.visits) {
     console.log(
       `  ${k.padEnd(8)} ${String(s.ms).padStart(7)} ms   ${String(s.requests).padStart(5)} requests  ${MB(s.bytes).padStart(10)}`,
     );
-  if (v.pressedAt != null) console.log(`  (Enter pressed at ${v.pressedAt} ms)`);
+  if (v.pressedAt != null)
+    console.log(`  (Enter pressed at ${v.pressedAt} ms)`);
   console.log(
     `  total    ${String(v.all.requests).padStart(16)} requests  ${MB(v.all.bytes).padStart(10)}   streamer pending at end: ${v.streamerPending}`,
   );
-  console.log('  404 / failed:', v.errors404.length, v.errors404.slice(0, 20).join('\n    '));
+  console.log(
+    '  404 / failed:',
+    v.errors404.length,
+    v.errors404.slice(0, 20).join('\n    '),
+  );
   console.log(
     '  console errors:',
     v.consoleErrors.length,
     v.consoleErrors.slice(0, 10).join('\n    '),
   );
-  console.log('  bytes by directory before control/ready:\n    ' + v.dirsControl.join('\n    '));
-  console.log('  largest before control/ready:\n    ' + v.critControl.slice(0, 15).join('\n    '));
+  console.log(
+    '  bytes by directory before control/ready:\n    ' +
+      v.dirsControl.join('\n    '),
+  );
+  console.log(
+    '  largest before control/ready:\n    ' +
+      v.critControl.slice(0, 15).join('\n    '),
+  );
   if (v.critTitle.length)
-    console.log('  largest before title:\n    ' + v.critTitle.slice(0, 10).join('\n    '));
+    console.log(
+      '  largest before title:\n    ' + v.critTitle.slice(0, 10).join('\n    '),
+    );
 }
 fs.mkdirSync('docs/v2/reports', { recursive: true });
-fs.writeFileSync(`docs/v2/reports/web-boot-${SET}.json`, JSON.stringify(rep, null, 1));
+fs.writeFileSync(
+  `docs/v2/reports/web-boot-${SET}.json`,
+  JSON.stringify(rep, null, 1),
+);
 console.log(`\nwrote docs/v2/reports/web-boot-${SET}.json`);

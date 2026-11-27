@@ -18,5 +18,8 @@
     v.body.setLinvel({ x: ux * sp, y: lv.y, z: uz * sp }, true);
   };
   game.updaters.push(f);
-  return JSON.stringify({ car: [+p0.x.toFixed(1), +p0.z.toFixed(1)], dist: +L.toFixed(1) });
+  return JSON.stringify({
+    car: [+p0.x.toFixed(1), +p0.z.toFixed(1)],
+    dist: +L.toFixed(1),
+  });
 })();

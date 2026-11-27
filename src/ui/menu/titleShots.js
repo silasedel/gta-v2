@@ -12,7 +12,13 @@ function ground(game, x, z, y = 40) {
 function road(game, x, z, re) {
   try {
     const g = game.city?.roadGraph;
-    const r = g?.nearestEdge?.(x, z, {}, 900, re ? (e) => re.test(e.name || '') : undefined);
+    const r = g?.nearestEdge?.(
+      x,
+      z,
+      {},
+      900,
+      re ? (e) => re.test(e.name || '') : undefined,
+    );
     if (r)
       return {
         x: r.point.x,
@@ -50,7 +56,9 @@ export function buildTitleScenes(game) {
     const nico = v3(yard.x, ny, yard.z);
     // hero: Nico at the end of his dock with the low sun behind him (sun sets toward -X, a little south)
     const dock = A.dock?.pos;
-    const hp = dock ? v3(dock.x, ground(game, dock.x, dock.z, (dock.y ?? 0) + 3), dock.z) : nico;
+    const hp = dock
+      ? v3(dock.x, ground(game, dock.x, dock.z, (dock.y ?? 0) + 3), dock.z)
+      : nico;
     if (dock && Number.isFinite(dock.y)) hp.y = Math.max(hp.y, dock.y);
     const sunAway = Math.atan2(0.94, 0.34);
     out.push({
@@ -59,7 +67,13 @@ export function buildTitleScenes(game) {
       sub: 'The Keys',
       hour: 18.75,
       flareGain: 0.55,
-      player: { x: hp.x, z: hp.z, heading: sunAway - 0.45, visible: true, pose: 'hero' },
+      player: {
+        x: hp.x,
+        z: hp.z,
+        heading: sunAway - 0.45,
+        visible: true,
+        pose: 'hero',
+      },
       shot: {
         dur: 14,
         fov: 30,
@@ -140,7 +154,12 @@ export function buildTitleScenes(game) {
     let sx = dt.x;
     for (let i = 0; i < 80; i++) {
       sx += 25;
-      if (water(game, sx, dt.z) && water(game, sx + 25, dt.z) && water(game, sx + 50, dt.z)) break;
+      if (
+        water(game, sx, dt.z) &&
+        water(game, sx + 25, dt.z) &&
+        water(game, sx + 50, dt.z)
+      )
+        break;
     }
     const cx = sx + 130,
       cz = dt.z + 40;
@@ -159,7 +178,10 @@ export function buildTitleScenes(game) {
         maxCoc: 6,
         focus: 900,
         from: { pos: v3(cx, 3.2, cz + 70), look: v3(sx - 260, 58, dt.z + 30) },
-        to: { pos: v3(cx - 50, 4.2, cz - 40), look: v3(sx - 260, 55, dt.z - 40) },
+        to: {
+          pos: v3(cx - 50, 4.2, cz - 40),
+          look: v3(sx - 260, 55, dt.z - 40),
+        },
         handheld: 0.3,
       },
     });
@@ -179,8 +201,16 @@ export function buildTitleScenes(game) {
       nz = r.dx;
     // on the sidewalk in front of the deco fronts, low, looking up the street under the palms and string lights
     const off = -(side + 2.4);
-    const p0 = v3(r.x - r.dx * 12 + nx * off, gy + 1.05, r.z - r.dz * 12 + nz * off);
-    const p1 = v3(r.x + r.dx * 4 + nx * off, gy + 1.25, r.z + r.dz * 4 + nz * off);
+    const p0 = v3(
+      r.x - r.dx * 12 + nx * off,
+      gy + 1.05,
+      r.z - r.dz * 12 + nz * off,
+    );
+    const p1 = v3(
+      r.x + r.dx * 4 + nx * off,
+      gy + 1.25,
+      r.z + r.dz * 4 + nz * off,
+    );
     out.push({
       id: 'ocean',
       place: 'Ocean Drive',
@@ -200,11 +230,19 @@ export function buildTitleScenes(game) {
         focus: 28,
         from: {
           pos: p0,
-          look: v3(r.x + r.dx * 60 - nx * side * 0.2, gy + 4.6, r.z + r.dz * 60 - nz * side * 0.2),
+          look: v3(
+            r.x + r.dx * 60 - nx * side * 0.2,
+            gy + 4.6,
+            r.z + r.dz * 60 - nz * side * 0.2,
+          ),
         },
         to: {
           pos: p1,
-          look: v3(r.x + r.dx * 76 - nx * side * 0.1, gy + 5.2, r.z + r.dz * 76 - nz * side * 0.1),
+          look: v3(
+            r.x + r.dx * 76 - nx * side * 0.1,
+            gy + 5.2,
+            r.z + r.dz * 76 - nz * side * 0.1,
+          ),
         },
       },
     });

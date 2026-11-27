@@ -28,14 +28,16 @@ const rep = {
   frameMsAvg: 0,
   route: [],
 };
-await withBrowser({ width: 1920, height: 1080, maxSeconds: SECS + 600 }, async (b) => {
-  await b.goto('http://127.0.0.1:5200/?mute');
-  await b.waitFor(GAME_READY, 480);
-  await startGame(b);
-  // build the route in the page: from the start node keep going, preferring the straightest continuation on big roads,
-  // never reusing an edge, until the route is long enough for the whole drive
-  const from = o.from ? String(o.from).split(',').map(Number) : null;
-  const n = await b.eval(`(() => {
+await withBrowser(
+  { width: 1920, height: 1080, maxSeconds: SECS + 600 },
+  async (b) => {
+    await b.goto('http://127.0.0.1:5200/?mute');
+    await b.waitFor(GAME_READY, 480);
+    await startGame(b);
+    // build the route in the page: from the start node keep going, preferring the straightest continuation on big roads,
+    // never reusing an edge, until the route is long enough for the whole drive
+    const from = o.from ? String(o.from).split(',').map(Number) : null;
+    const n = await b.eval(`(() => {
     const G = game.city.roadGraph, need = ${SECS * SPEED + 500}; const P = game.player.position;
     const start = ${from ? `{ x: ${from[0]}, z: ${from[1]} }` : 'P'};
     let e = G.nearestEdge(start.x, start.z, {}, 2000).edge, node = e.a, used = new Set(), pts = [], len = 0;
@@ -54,45 +56,52 @@ await withBrowser({ width: 1920, height: 1080, maxSeconds: SECS + 600 }, async (
       e = best[1];
     }
     window.__route = pts; window.__routeLen = len; return pts.length; })()`);
-  rep.routePoints = n;
-  rep.routeLen = await b.eval('Math.round(window.__routeLen)');
-  // drive: the camera follows the route by time; samples run from the page clock
-  await b.eval(`(() => { const R = window.__route, cum = [0]; for (let i = 1; i < R.length; i++) cum.push(cum[i - 1] + Math.hypot(R[i][0] - R[i - 1][0], R[i][2] - R[i - 1][2]));
+    rep.routePoints = n;
+    rep.routeLen = await b.eval('Math.round(window.__routeLen)');
+    // drive: the camera follows the route by time; samples run from the page clock
+    await b.eval(`(() => { const R = window.__route, cum = [0]; for (let i = 1; i < R.length; i++) cum.push(cum[i - 1] + Math.hypot(R[i][0] - R[i - 1][0], R[i][2] - R[i - 1][2]));
     window.__drive = { t0: performance.now(), cum, R, samples: [], last: performance.now(), ft: [] };
     const at = (s) => { let i = 1; while (i < cum.length - 1 && cum[i] < s) i++; const u = (s - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1); const p = R[i - 1], q = R[i]; return [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, p[2] + (q[2] - p[2]) * u]; };
     window.__driveAt = at;
     game.cameraOverride = (dt, cam) => { const D = window.__drive, s = (performance.now() - D.t0) / 1000 * ${SPEED}; const p = at(s), q = at(s + 30);
       cam.position.set(p[0], p[1] + 1.5, p[2]); cam.lookAt(q[0], q[1] + 1.2, q[2]); return true; };
     return 1; })()`);
-  const t0 = Date.now();
-  let shot = 0,
-    lastShot = 0;
-  while ((Date.now() - t0) / 1000 < SECS) {
-    await b.sleep(500);
-    const smp =
-      await b.eval(`(() => { const D = window.__drive, c = game.camera.position, now = performance.now();
+    const t0 = Date.now();
+    let shot = 0,
+      lastShot = 0;
+    while ((Date.now() - t0) / 1000 < SECS) {
+      await b.sleep(500);
+      const smp =
+        await b.eval(`(() => { const D = window.__drive, c = game.camera.position, now = performance.now();
       const R = game.RAPIER || window.RAPIER; let hitY = null; try { const ray = new R.Ray({ x: c.x, y: c.y + 1, z: c.z }, { x: 0, y: -1, z: 0 }); const h = game.world.castRay(ray, 6, true); if (h) hitY = c.y + 1 - (h.timeOfImpact ?? h.toi); } catch (e) {}
       const roadY = c.y - 1.5; const st = game.city.streamer; let backlog = 0;
       if (st) for (const t of st.tiles.values()) if (!t.near && Math.hypot(t.cx - c.x, t.cz - c.z) < 120) backlog++;
       return JSON.stringify({ x: +c.x.toFixed(1), z: +c.z.toFixed(1), roadY: +roadY.toFixed(2), hitY: hitY === null ? null : +hitY.toFixed(2), backlog, fps: game.perf?.fps ? +game.perf.fps.toFixed(1) : null, water: !!game.city.isWater?.(c.x, c.z) }); })()`);
-    const s = JSON.parse(smp);
-    rep.samples++;
-    rep.route.push([s.x, s.z]);
-    if (s.hitY === null && !s.water) rep.gaps.push(s);
-    else if (s.hitY !== null && Math.abs(s.hitY - s.roadY) > 0.45) rep.floating.push(s);
-    if (s.backlog > 0) rep.popRisk.push(s);
-    if (s.fps && s.fps < 55) rep.slowFrames++;
-    rep.frameMsAvg += s.fps ? 1000 / s.fps : 0;
-    if ((Date.now() - lastShot) / 1000 >= 20) {
-      lastShot = Date.now();
-      await b.screenshot(`docs/v2/shots/stage1/drive_${String(shot++).padStart(2, '0')}.png`);
+      const s = JSON.parse(smp);
+      rep.samples++;
+      rep.route.push([s.x, s.z]);
+      if (s.hitY === null && !s.water) rep.gaps.push(s);
+      else if (s.hitY !== null && Math.abs(s.hitY - s.roadY) > 0.45)
+        rep.floating.push(s);
+      if (s.backlog > 0) rep.popRisk.push(s);
+      if (s.fps && s.fps < 55) rep.slowFrames++;
+      rep.frameMsAvg += s.fps ? 1000 / s.fps : 0;
+      if ((Date.now() - lastShot) / 1000 >= 20) {
+        lastShot = Date.now();
+        await b.screenshot(
+          `docs/v2/shots/stage1/drive_${String(shot++).padStart(2, '0')}.png`,
+        );
+      }
     }
-  }
-  rep.frameMsAvg = +(rep.frameMsAvg / Math.max(1, rep.samples)).toFixed(2);
-  if (b.errors.length) rep.errors = [...new Set(b.errors)].slice(0, 20);
-});
+    rep.frameMsAvg = +(rep.frameMsAvg / Math.max(1, rep.samples)).toFixed(2);
+    if (b.errors.length) rep.errors = [...new Set(b.errors)].slice(0, 20);
+  },
+);
 rep.route = rep.route.filter((_, i) => i % 4 === 0);
-fs.writeFileSync('docs/v2/reports/stage1-drive.json', JSON.stringify(rep, null, 1));
+fs.writeFileSync(
+  'docs/v2/reports/stage1-drive.json',
+  JSON.stringify(rep, null, 1),
+);
 console.log(
   JSON.stringify({
     samples: rep.samples,

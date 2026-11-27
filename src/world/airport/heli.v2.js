@@ -18,7 +18,8 @@ export const order = 187;
 const Q = typeof location !== 'undefined' ? location.search : '';
 const OFF = /[?&]heli=0\b/.test(Q);
 const OLD = /[?&]heli=old\b/.test(Q);
-const BASE_URL = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
+const BASE_URL =
+  (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
 const AIRB = BASE_URL + 'assets/vehicles/air/';
 
 // Per model: GLB, rotor disc radius, colliders [hx, hy, hz, x, y, z] (nose +z, origin under the
@@ -115,7 +116,10 @@ function tourParts(THREE_, src, group, discR = 3.85) {
     depthWrite: false,
     side: THREE_.DoubleSide,
   });
-  const disc = new THREE_.Mesh(new THREE_.CircleGeometry(discR, 40).rotateX(-Math.PI / 2), discMat);
+  const disc = new THREE_.Mesh(
+    new THREE_.CircleGeometry(discR, 40).rotateX(-Math.PI / 2),
+    discMat,
+  );
   disc.renderOrder = 2;
   if (main) {
     disc.position.copy(main.position);
@@ -276,7 +280,11 @@ export async function initV2(game) {
   const sea = () => city.seaLevel ?? -0.12;
   const list = [];
   const livery = liveryCanvas();
-  const teal = new THREE.MeshStandardMaterial({ color: 0x137a7f, roughness: 0.4, metalness: 0.35 });
+  const teal = new THREE.MeshStandardMaterial({
+    color: 0x137a7f,
+    roughness: 0.4,
+    metalness: 0.35,
+  });
   const _v = new THREE.Vector3(),
     _q = new THREE.Quaternion(),
     _e = new THREE.Euler();
@@ -337,11 +345,17 @@ export async function initV2(game) {
     }
     const y0 = opts.y ?? floorAt(pos.x, pos.z, (pos.y ?? 0) + 3);
     const body = world.createRigidBody(
-      RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(pos.x, y0 + SKID, pos.z),
+      RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(
+        pos.x,
+        y0 + SKID,
+        pos.z,
+      ),
     );
     if (OLD) {
       world.createCollider(
-        RAPIER.ColliderDesc.cuboid(0.9, 0.85, 2.4).setTranslation(0, 1.45, 0.1).setFriction(0.6),
+        RAPIER.ColliderDesc.cuboid(0.9, 0.85, 2.4)
+          .setTranslation(0, 1.45, 0.1)
+          .setFriction(0.6),
         body,
       );
       world.createCollider(
@@ -374,7 +388,12 @@ export async function initV2(game) {
         gears: 1,
         sound: 'electric',
       },
-      spec: { brand: 'Okeelanta', model: 'Anhinga 5T', label: 'Okeelanta Anhinga 5T', heli: true },
+      spec: {
+        brand: 'Okeelanta',
+        model: 'Anhinga 5T',
+        label: 'Okeelanta Anhinga 5T',
+        heli: true,
+      },
       pos: new THREE.Vector3(pos.x, y0 + SKID, pos.z),
       position: mesh.position,
       velocity: new THREE.Vector3(),
@@ -408,14 +427,20 @@ export async function initV2(game) {
       exitPosition() {
         const s = Math.cos(this.heading),
           c = Math.sin(this.heading);
-        const p = new THREE.Vector3(this.pos.x - s * 2.3, 0, this.pos.z + c * 2.3);
+        const p = new THREE.Vector3(
+          this.pos.x - s * 2.3,
+          0,
+          this.pos.z + c * 2.3,
+        );
         p.y = floorAt(p.x, p.z, this.pos.y + 1);
         return p;
       },
       seatPosition() {
         return _v
           .set(...(OLD ? [-0.36, 1.0, 1.1] : HM.seat))
-          .applyQuaternion(_q.setFromEuler(_e.set(this.pitch, this.heading, this.roll, 'YXZ')))
+          .applyQuaternion(
+            _q.setFromEuler(_e.set(this.pitch, this.heading, this.roll, 'YXZ')),
+          )
           .add(this.pos)
           .clone();
       },
@@ -533,7 +558,9 @@ export async function initV2(game) {
         as = (H.roll / 0.42) * 11 * lift;
       v.x += (fx * af + rx * as) * h;
       v.z += (fz * af + rz * as) * h;
-      H.heading = wrap(H.heading - H.roll * 0.35 * h * clamp(Math.hypot(v.x, v.z) / 20, 0, 1));
+      H.heading = wrap(
+        H.heading - H.roll * 0.35 * h * clamp(Math.hypot(v.x, v.z) / 20, 0, 1),
+      );
       const k = Math.exp(-0.27 * h);
       v.x *= k;
       v.z *= k;
@@ -544,7 +571,8 @@ export async function initV2(game) {
     }
     // vertical: collective sets the climb rate; hands off it holds height (when spooled)
     const vyT = lift > 0.05 ? c.col * (c.col > 0 ? 8.5 : 7) : -12;
-    if (lift > 0.05) v.y += (vyT - v.y) * Math.min(1, h * 1.8 * lift) + (1 - lift) * -9.81 * h;
+    if (lift > 0.05)
+      v.y += (vyT - v.y) * Math.min(1, h * 1.8 * lift) + (1 - lift) * -9.81 * h;
     else v.y -= 9.81 * h;
     // integrate with collision probes
     const np = _v.set(H.pos.x + v.x * h, H.pos.y + v.y * h, H.pos.z + v.z * h);
@@ -578,7 +606,8 @@ export async function initV2(game) {
     const fl = floorAt(np.x, np.z, Math.max(np.y, H.pos.y) + 1.5);
     H.agl = Math.max(0, np.y - fl);
     if (np.y <= fl + SKID) {
-      if (!H.onGround && v.y < -9) damage(H, (-v.y - 9) * 110 + 150, 'hard landing');
+      if (!H.onGround && v.y < -9)
+        damage(H, (-v.y - 9) * 110 + 150, 'hard landing');
       else if (!H.onGround)
         game.emit?.('aircraft:touchdown', {
           vehicle: H,
@@ -611,12 +640,23 @@ export async function initV2(game) {
     if (H.disabled) return;
     H.health -= amt;
     if (H.playerDriven && amt > 60)
-      game.hud?.notify?.(H.health < 350 ? 'Helicopter badly damaged' : 'Helicopter damaged', 1500);
+      game.hud?.notify?.(
+        H.health < 350 ? 'Helicopter badly damaged' : 'Helicopter damaged',
+        1500,
+      );
     if (H.health <= 0) {
       H.disabled = true;
       H.rotor = 0;
-      game.emit?.('explosion', { position: H.pos.clone(), radius: 9, source: H });
-      game.emit?.('aircraft:destroyed', { vehicle: H, position: H.pos.clone(), cause: why });
+      game.emit?.('explosion', {
+        position: H.pos.clone(),
+        radius: 9,
+        source: H,
+      });
+      game.emit?.('aircraft:destroyed', {
+        vehicle: H,
+        position: H.pos.clone(),
+        cause: why,
+      });
       H.mesh.traverse((o) => {
         if (o.isMesh && !o.userData.burnt) {
           o.userData.burnt = true;
@@ -714,10 +754,18 @@ export async function initV2(game) {
       }
       const r = H ? H.rotor : 0,
         t = snd.ctx.currentTime;
-      snd.out.gain.setTargetAtTime(H ? 0.22 * r * (game.audio?.muted ? 0 : 1) : 0, t, 0.15);
+      snd.out.gain.setTargetAtTime(
+        H ? 0.22 * r * (game.audio?.muted ? 0 : 1) : 0,
+        t,
+        0.15,
+      );
       snd.lfo.frequency.setTargetAtTime(4 + r * 13, t, 0.2);
       snd.whine.frequency.setTargetAtTime(500 + r * 900, t, 0.2);
-      snd.lp.frequency.setTargetAtTime(250 + r * 400 + (H?.throttle || 0) * 300, t, 0.2);
+      snd.lp.frequency.setTargetAtTime(
+        250 + r * 400 + (H?.throttle || 0) * 300,
+        t,
+        0.2,
+      );
     } catch (e) {
       /* */
     }
@@ -726,7 +774,8 @@ export async function initV2(game) {
   const impl = {
     types: ['heli', 'helicopter'],
     list,
-    spawn: (type, pos, heading, opts) => spawn(pos || P.position, heading || 0, opts || {}),
+    spawn: (type, pos, heading, opts) =>
+      spawn(pos || P.position, heading || 0, opts || {}),
     remove,
     nearest(pos, maxDist) {
       let best = null,
@@ -744,10 +793,12 @@ export async function initV2(game) {
       }
       return best;
     },
-    distance: (H, pos) => Math.max(0, Math.hypot(H.pos.x - pos.x, H.pos.z - pos.z) - 1.8),
+    distance: (H, pos) =>
+      Math.max(0, Math.hypot(H.pos.x - pos.x, H.pos.z - pos.z) - 1.8),
     fixed(h) {
       for (const H of list) {
-        if (!H.playerDriven && H.onGround && H.rotor <= 0 && !H.disabled) continue;
+        if (!H.playerDriven && H.onGround && H.rotor <= 0 && !H.disabled)
+          continue;
         step(H, h);
       }
     },
@@ -772,7 +823,10 @@ export async function initV2(game) {
       let loud = drv;
       if (!loud)
         for (const H of list)
-          if (H.rotor > 0.05 && Math.hypot(H.pos.x - P.position.x, H.pos.z - P.position.z) < 120)
+          if (
+            H.rotor > 0.05 &&
+            Math.hypot(H.pos.x - P.position.x, H.pos.z - P.position.z) < 120
+          )
             loud = H;
       if (loud || snd) sound(loud);
     },
@@ -807,7 +861,10 @@ export async function initV2(game) {
           const b = (k / 12) * Math.PI * 2,
             px = x + Math.cos(b) * 14,
             pz = z + Math.sin(b) * 14;
-          if (city.isWater?.(px, pz) || Math.abs(city.groundHeightAt(px, pz) - g0) > 0.8)
+          if (
+            city.isWater?.(px, pz) ||
+            Math.abs(city.groundHeightAt(px, pz) - g0) > 0.8
+          )
             ok = false;
         }
         if (!ok) continue;
@@ -823,12 +880,16 @@ export async function initV2(game) {
             [0, -8],
           ]) {
             const h = world.castRay(
-              new RAPIER.Ray({ x: x + ox, y: g0 + 40, z: z + oz }, { x: 0, y: -1, z: 0 }),
+              new RAPIER.Ray(
+                { x: x + ox, y: g0 + 40, z: z + oz },
+                { x: 0, y: -1, z: 0 },
+              ),
               45,
               true,
               STATIC,
             );
-            if (h && g0 + 40 - (h.timeOfImpact ?? h.toi) > g0 + 0.8) blocked = true;
+            if (h && g0 + 40 - (h.timeOfImpact ?? h.toi) > g0 + 0.8)
+              blocked = true;
           }
         } catch (e) {
           /* */
@@ -844,7 +905,11 @@ export async function initV2(game) {
   }
   async function placePad() {
     pad.state = 'busy';
-    for (let i = 0; i < 40 && city.collidersReadyAt && !city.collidersReadyAt(NICO.x, NICO.z); i++)
+    for (
+      let i = 0;
+      i < 40 && city.collidersReadyAt && !city.collidersReadyAt(NICO.x, NICO.z);
+      i++
+    )
       await new Promise((r) => setTimeout(r, 500));
     const s = findPadSpot() || { x: NICO.x + 160, z: NICO.z - 120 };
     pad.x = s.x;
@@ -888,7 +953,11 @@ export async function initV2(game) {
       { y: hp.y, home: 'keys-pad' },
     );
     pad.state = 'live';
-    console.log('[heli] Key Largo helipad at', Math.round(s.x), Math.round(s.z));
+    console.log(
+      '[heli] Key Largo helipad at',
+      Math.round(s.x),
+      Math.round(s.z),
+    );
   }
   game.updaters.push(function heliPadStream() {
     const pp = P?.position;
@@ -902,7 +971,8 @@ export async function initV2(game) {
   game.heli = {
     list,
     pad,
-    spawn: (pos, heading, opts) => spawn(pos || P.position, heading || 0, opts || {}),
+    spawn: (pos, heading, opts) =>
+      spawn(pos || P.position, heading || 0, opts || {}),
     tp: () =>
       pad.x != null && game.dev?.teleportTo
         ? game.dev.teleportTo(pad.x + 16, pad.z)

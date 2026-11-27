@@ -11,7 +11,9 @@ const arg = (n, d) => {
   return i > 0 ? process.argv[i + 1] : d;
 };
 const ROOT = path.resolve(arg('root', path.join(GAME, 'public/assets/miami')));
-let DATA = path.resolve(arg('data', path.join(GAME, 'src/world/miami/data.js')));
+let DATA = path.resolve(
+  arg('data', path.join(GAME, 'src/world/miami/data.js')),
+);
 const OUT = arg('out', null);
 if (!DATA.endsWith('.js') && !DATA.endsWith('.mjs')) {
   // a .tmp candidate: copy next to the project so 'three' resolves
@@ -45,7 +47,8 @@ globalThis.fetch = async (url) => {
     status: 200,
     json: async () => JSON.parse(buf.toString('utf8')),
     text: async () => buf.toString('utf8'),
-    arrayBuffer: async () => buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength),
+    arrayBuffer: async () =>
+      buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength),
   };
 };
 const { loadMiamiData } = await import(pathToFileURL(DATA).href);
@@ -101,12 +104,16 @@ R.boot = {
     if (!(e.length > 0.5)) degenerate++;
     for (let i = 0; i < e.pf.length; i++) if (!Number.isFinite(e.pf[i])) nan++;
     for (let i = 1; i < e.pts.length; i++)
-      if (e.pts[i][0] === e.pts[i - 1][0] && e.pts[i][1] === e.pts[i - 1][1]) dupPts++;
+      if (e.pts[i][0] === e.pts[i - 1][0] && e.pts[i][1] === e.pts[i - 1][1])
+        dupPts++;
     const a = N[e.a],
       b = N[e.b],
       p0 = e.pts[0],
       p1 = e.pts[e.pts.length - 1];
-    if (Math.hypot(a.x - p0[0], a.z - p0[1]) > 0.11 || Math.hypot(b.x - p1[0], b.z - p1[1]) > 0.11)
+    if (
+      Math.hypot(a.x - p0[0], a.z - p0[1]) > 0.11 ||
+      Math.hypot(b.x - p1[0], b.z - p1[1]) > 0.11
+    )
       endMismatch++;
     if (e.y.length !== e.pts.length) yLen++;
     if (e.lanesFwd + e.lanesBack < 1 || !(e.width > 1)) zeroLanes++;
@@ -130,7 +137,13 @@ R.boot = {
   }
   ok(
     'roads.geometry',
-    !degenerate && !nan && !dupPts && !endMismatch && !yLen && !zeroLanes && !dupEdges,
+    !degenerate &&
+      !nan &&
+      !dupPts &&
+      !endMismatch &&
+      !yLen &&
+      !zeroLanes &&
+      !dupEdges,
     {
       edges: E.length,
       nodes: N.length,
@@ -179,7 +192,9 @@ R.boot = {
     });
   R.roadComponents = others;
   // islands without a road link in reality (ferry only) are separate by design
-  const unexplained = others.filter((o) => !/Fisher Island/.test(o.district || ''));
+  const unexplained = others.filter(
+    (o) => !/Fisher Island/.test(o.district || ''),
+  );
   ok('roads.connected', unexplained.length === 0, {
     components: comps.length,
     mainKm: +(comps[0] / 1000).toFixed(1),
@@ -239,7 +254,8 @@ R.boot = {
   for (const [a, n, b] of [...rg.turns.no, ...rg.turns.only]) {
     const ea = E[a],
       eb = E[b];
-    if (!ea || !eb || (ea.a !== n && ea.b !== n) || (eb.a !== n && eb.b !== n)) badTurn++;
+    if (!ea || !eb || (ea.a !== n && ea.b !== n) || (eb.a !== n && eb.b !== n))
+      badTurn++;
   }
   const ctl = { signal: 0, stop: 0, yield: 0 };
   for (const e of E) for (const c of [e.controlA, e.controlB]) if (c) ctl[c]++;
@@ -247,19 +263,23 @@ R.boot = {
     withRef = E.filter((e) => e.ref).length,
     posted = E.filter((e) => e.speedPosted).length,
     oneway = E.filter((e) => e.oneway).length;
-  ok('roads.rules', badTurn === 0 && rg.turns.no.length + rg.turns.only.length > 0, {
-    turnNo: rg.turns.no.length,
-    turnOnly: rg.turns.only.length,
-    turnVia: rg.turns.via.length,
-    badTurn,
-    signalNodes: N.filter((n) => n.signal).length,
-    approaches: ctl,
-    named,
-    withRef,
-    postedSpeed: posted,
-    oneway,
-    refs: rg.refs.slice(0, 30),
-  });
+  ok(
+    'roads.rules',
+    badTurn === 0 && rg.turns.no.length + rg.turns.only.length > 0,
+    {
+      turnNo: rg.turns.no.length,
+      turnOnly: rg.turns.only.length,
+      turnVia: rg.turns.via.length,
+      badTurn,
+      signalNodes: N.filter((n) => n.signal).length,
+      approaches: ctl,
+      named,
+      withRef,
+      postedSpeed: posted,
+      oneway,
+      refs: rg.refs.slice(0, 30),
+    },
+  );
 }
 
 // ------------------------------------------------------------------ storefronts
@@ -298,7 +318,10 @@ R.boot = {
   const top = Object.entries(kinds).sort((a, b) => b[1] - a[1]);
   ok(
     'storefronts.typedAndFacing',
-    noKind === 0 && noFacing === 0 && noStreet === 0 && facingWrong / S.length < 0.01,
+    noKind === 0 &&
+      noFacing === 0 &&
+      noStreet === 0 &&
+      facingWrong / S.length < 0.01,
     {
       count: S.length,
       typedFromOSM: typed,
@@ -336,7 +359,10 @@ R.boot = {
       for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
         const a = r[i],
           b = r[j];
-        if (a[1] > z !== b[1] > z && x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0])
+        if (
+          a[1] > z !== b[1] > z &&
+          x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0]
+        )
           inside = !inside;
       }
     }
@@ -369,11 +395,15 @@ R.boot = {
       if (near) continue;
       // ground-continuity reclassifies tiny bare islets as open water and rasterisation slivers as land at runtime (data.js); tilebuild
       // and the colliders follow that, so those cells are not coverage holes (maproads track, Nov 14)
-      if ((data.isIsletAt && data.isIsletAt(x, z)) || (data.isSliver && data.isSliver(x, z)))
+      if (
+        (data.isIsletAt && data.isIsletAt(x, z)) ||
+        (data.isSliver && data.isSliver(x, z))
+      )
         continue;
       const sf = data.surfaceAt(x, z);
       if (!w && (sf === 'wood' || sf === 'gravel')) continue; // piers and breakwaters stand over water, not on land polygons
-      const covered = !!t && t.areas.some((a) => a.kind === 'land' && pip(a.rings, x, z));
+      const covered =
+        !!t && t.areas.some((a) => a.kind === 'land' && pip(a.rings, x, z));
       if (!w) {
         landPts++;
         if (!t) {
@@ -496,10 +526,15 @@ R.boot = {
       t.crossings.length +
       t.stops.length;
   }
-  for (const s of data.storefronts) if (!bIds.has(s.buildingId)) sfMissingBuilding++;
+  for (const s of data.storefronts)
+    if (!bIds.has(s.buildingId)) sfMissingBuilding++;
   ok(
     'tiles.buildings',
-    missing === 0 && dupB === 0 && badRing === 0 && noStyle === 0 && sfMissingBuilding === 0,
+    missing === 0 &&
+      dupB === 0 &&
+      badRing === 0 &&
+      noStyle === 0 &&
+      sfMissingBuilding === 0,
     {
       tilesMissing: missing,
       buildings: bCount,
@@ -511,7 +546,9 @@ R.boot = {
       attrs,
     },
   );
-  R.buildingUses = Object.fromEntries(Object.entries(uses).sort((a, b) => b[1] - a[1]));
+  R.buildingUses = Object.fromEntries(
+    Object.entries(uses).sort((a, b) => b[1] - a[1]),
+  );
   R.landcoverClasses = lc;
   R.tileExtras = {
     railPieces: rails,
@@ -551,7 +588,11 @@ R.boot = {
     ).length;
   const lu = Object.fromEntries(need.map((u) => [u, have(u)]));
   lu.park = (data.mapLayers.park || []).length;
-  ok('landuse.realTypesPresent', need.every((u) => lu[u] > 0) && lu.park > 0, lu);
+  ok(
+    'landuse.realTypesPresent',
+    need.every((u) => lu[u] > 0) && lu.park > 0,
+    lu,
+  );
 }
 
 // ------------------------------------------------------------------ height field
@@ -595,7 +636,8 @@ R.boot = {
   let gN = 0,
     gStep = 0;
   let seed = 12345;
-  const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+  const rnd = () =>
+    (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
   for (let k = 0; k < 200000; k++) {
     const x = B.minX + rnd() * (B.maxX - B.minX),
       z = B.minZ + rnd() * (B.maxZ - B.minZ);
@@ -660,7 +702,9 @@ R.boot = {
         maxY: +Math.max(...l.y).toFixed(1),
       })),
       stations: T.stations.length,
-      moverStations: T.stations.filter((s) => s.kind === 'people_mover').map((s) => s.name),
+      moverStations: T.stations
+        .filter((s) => s.kind === 'people_mover')
+        .map((s) => s.name),
     },
   );
 }
@@ -669,7 +713,8 @@ R.boot = {
 {
   const N = 400000;
   let seed = 7;
-  const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+  const rnd = () =>
+    (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
   const xs = new Float64Array(N),
     zs = new Float64Array(N);
   for (let i = 0; i < N; i++) {
@@ -685,7 +730,8 @@ R.boot = {
   const coherent = (fn) => {
     const t = performance.now();
     let s = 0;
-    for (let i = 0; i < N; i++) s += fn(xs[i & 1023] + (i % 50) * 0.5, zs[i & 1023]) ? 1 : 0;
+    for (let i = 0; i < N; i++)
+      s += fn(xs[i & 1023] + (i % 50) * 0.5, zs[i & 1023]) ? 1 : 0;
     return +(((performance.now() - t) / N) * 1e6).toFixed(0);
   };
   R.queryNs = {
@@ -709,14 +755,21 @@ R.boot = {
         : { MB: +(g.data.byteLength / 1e6).toFixed(2) },
     ]),
   );
-  console.log('query ns', JSON.stringify(R.queryNs), 'grid memory', JSON.stringify(R.gridMemory));
+  console.log(
+    'query ns',
+    JSON.stringify(R.queryNs),
+    'grid memory',
+    JSON.stringify(R.gridMemory),
+  );
 }
 R.stats = man.stats;
 R.districts = man.districts;
 R.places = data.places.length;
 R.setpieces = data.setpieces.map((s) => s.id);
 console.log('regions', JSON.stringify(R.regions));
-console.log(R.fail.length ? 'FAILED: ' + R.fail.join(', ') : 'ALL CHECKS PASSED');
+console.log(
+  R.fail.length ? 'FAILED: ' + R.fail.join(', ') : 'ALL CHECKS PASSED',
+);
 if (OUT) {
   fs.mkdirSync(path.dirname(path.resolve(OUT)), { recursive: true });
   fs.writeFileSync(path.resolve(OUT), JSON.stringify(R, null, 1));

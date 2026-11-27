@@ -64,12 +64,16 @@ export function buildHeroCar(_THREE, key, opts = {}) {
       const pg = new THREE.Group();
       pg.name = pn;
       for (const mn in body.parts[pn]) {
-        const mat = mn === 'glass' && pn === 'body' ? mats.glass : mats[mn] || mats.trim;
+        const mat =
+          mn === 'glass' && pn === 'body' ? mats.glass : mats[mn] || mats.trim;
         const mesh = new THREE.Mesh(body.parts[pn][mn], mat);
         mesh.name = pn + ':' + mn;
-        mesh.castShadow = L < 2 && mn !== 'glass' && mn !== 'lens' && mn !== 'gap';
-        mesh.receiveShadow = L === 0 && (mn === 'paint' || mn === 'paint2' || mn === 'carbon');
-        if (mn === 'glass' || mn === 'lens' || mn === 'lensRed') mesh.renderOrder = 2;
+        mesh.castShadow =
+          L < 2 && mn !== 'glass' && mn !== 'lens' && mn !== 'gap';
+        mesh.receiveShadow =
+          L === 0 && (mn === 'paint' || mn === 'paint2' || mn === 'carbon');
+        if (mn === 'glass' || mn === 'lens' || mn === 'lensRed')
+          mesh.renderOrder = 2;
         if (mn === 'paint' || mn === 'paint2') paintMeshes.push(mesh);
         if (mn === 'glass') glass.push(mesh);
         pg.add(mesh);
@@ -126,7 +130,9 @@ export function buildHeroCar(_THREE, key, opts = {}) {
         r: a.r,
         calHold: hold,
       });
-      const arch = (def.p.arches || []).find((q) => q.z > 0 === (axle === 'front'));
+      const arch = (def.p.arches || []).find(
+        (q) => q.z > 0 === (axle === 'front'),
+      );
       if (arch) {
         const lg = wellLiner(
           a.z,

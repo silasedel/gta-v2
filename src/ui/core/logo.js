@@ -31,7 +31,8 @@ const TOWERS = [
 ];
 function skyline(base) {
   let d = '';
-  for (const [x, w, h] of TOWERS) d += `M${x} ${base}V${base - h}h${w}V${base}z`;
+  for (const [x, w, h] of TOWERS)
+    d += `M${x} ${base}V${base - h}h${w}V${base}z`;
   d += `M519 ${base - 168}l2-26 2 26z`; // spire
   d += `M300 ${base}h400v7H300z`; // ground
   return `<path d="${d}" fill="${INK}"/>`;

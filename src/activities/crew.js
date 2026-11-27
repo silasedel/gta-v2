@@ -3,7 +3,16 @@
 //   const c = createCrew(game, { peds, lines, knife: 0..1, mug: true, name, onEnd(outcome) })
 //   c.tick(dt) each frame while active; c.release() when the area is dropped; c.state: 'idle' | 'watch' | 'mug' | 'fight' | 'done'
 // Outcomes: 'paid' (you handed over cash), 'beaten' (all of them down: they drop cash), 'fled' (you got away), 'calm'.
-import { help, notify, canAct, say, earnCash, sfx, fmt, stillOurs } from './common.js';
+import {
+  help,
+  notify,
+  canAct,
+  say,
+  earnCash,
+  sfx,
+  fmt,
+  stillOurs,
+} from './common.js';
 import { keepFighting, pedOut, release } from '../jobs/kit.js';
 
 const DEF_LINES = {
@@ -31,6 +40,12 @@ export function createCrew(game, o) {
   const pick = (a) => a[(Math.random() * a.length) | 0];
   const C = { state: 'idle', t: 0, peds, near: 0, knifeT: 0 };
   const P = () => game.player.position;
+  // world prompt anchor: the first standing crew member's shoulders
+  const crewPt = () => {
+    const p = alive()[0];
+    const q = p?.pos || p?.root?.position;
+    return q ? { x: q.x, y: (q.y ?? 0) + 1.5, z: q.z } : undefined;
+  };
   const alive = () =>
     peds.filter(
       (p) =>
@@ -50,8 +65,11 @@ export function createCrew(game, o) {
     if (p.root) p.root.rotation.y = p.heading;
   };
   const hurt = () =>
-    peds.some((p) => pedOut(p) || (p.health ?? 100) < 96 || p.state === 'down' || p.rag);
-  const knifer = o.knife && Math.random() < o.knife ? peds[peds.length - 1] : null;
+    peds.some(
+      (p) => pedOut(p) || (p.health ?? 100) < 96 || p.state === 'down' || p.rag,
+    );
+  const knifer =
+    o.knife && Math.random() < o.knife ? peds[peds.length - 1] : null;
 
   function fight(line = true) {
     if (C.state === 'fight') return;
@@ -126,7 +144,10 @@ export function createCrew(game, o) {
         C.t = 0;
         C.cash = Math.min(
           400,
-          Math.max(20, Math.round((game.wallet?.cash ?? game.player.money ?? 0) * 0.35)),
+          Math.max(
+            20,
+            Math.round((game.wallet?.cash ?? game.player.money ?? 0) * 0.35),
+          ),
         );
         say(game, who, pick(L.mug), 2800, '#ff6b5a', true);
         for (const p of alive()) {
@@ -144,10 +165,14 @@ export function createCrew(game, o) {
         cash >= 1
           ? `Press <b>E</b> to hand over ${fmt(Math.min(cash, C.cash))} · or fight / run`
           : 'You have no cash on you. Fight or run.',
+        crewPt(), // world prompt on the mugger
       );
       if (canAct(game) && game.input.pressed('KeyE') && cash >= 1) {
         const amt = game.wallet?.lose
-          ? game.wallet.lose(Math.min(cash, C.cash), { reason: 'mugged', by: who })
+          ? game.wallet.lose(Math.min(cash, C.cash), {
+              reason: 'mugged',
+              by: who,
+            })
           : Math.min(cash, C.cash);
         if (!game.wallet?.lose) game.player.money = Math.max(0, cash - amt);
         sfx(game, 'cloth_move', P(), 0.6);
@@ -173,7 +198,12 @@ export function createCrew(game, o) {
     if (C.state === 'fight') {
       for (const p of alive()) keepFighting(p);
       // the one with the knife cuts deeper than a punch
-      if (knifer && !pedOut(knifer) && d2(knifer) < 1.5 && (C.knifeT -= dt) <= 0) {
+      if (
+        knifer &&
+        !pedOut(knifer) &&
+        d2(knifer) < 1.5 &&
+        (C.knifeT -= dt) <= 0
+      ) {
         C.knifeT = 1.3 + Math.random() * 0.6;
         const G = game.gameplay?.G;
         if (G?.damagePlayer) G.damagePlayer(7, { kind: 'knife' });

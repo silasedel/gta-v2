@@ -245,7 +245,10 @@ export function createDriverStats() {
           km: +(s.meters / 1000).toFixed(2),
           avgGapM: s.gapN ? +(s.gapSum / s.gapN).toFixed(1) : null,
           speedVsLimit: s.ratioN ? +(s.ratioSum / s.ratioN).toFixed(2) : null,
-          laneChangesPerKm: s.meters > 50 ? +(s.laneChanges / (s.meters / 1000)).toFixed(2) : null,
+          laneChangesPerKm:
+            s.meters > 50
+              ? +(s.laneChanges / (s.meters / 1000)).toFixed(2)
+              : null,
           laneChanges: s.laneChanges,
           redLights: s.redApproach,
           redRun: s.redRun,

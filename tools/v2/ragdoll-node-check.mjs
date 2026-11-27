@@ -5,7 +5,9 @@ import RAPIER from '@dimforge/rapier3d-compat';
 import { createRagdollSystem } from '../../src/npc/ragdoll.js';
 await RAPIER.init();
 const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
-world.createCollider(RAPIER.ColliderDesc.cuboid(50, 0.5, 50).setTranslation(0, -0.5, 0));
+world.createCollider(
+  RAPIER.ColliderDesc.cuboid(50, 0.5, 50).setTranslation(0, -0.5, 0),
+);
 const stairs = process.argv.includes('stairs');
 if (stairs)
   for (let i = 0; i < 9; i++)
@@ -61,8 +63,14 @@ function makeChar(x, y, z, heading) {
   // idle pose: arms down, slight elbow + knee bend
   bones.LeftArm.quaternion.setFromAxisAngle(new THREE.Vector3(0, 0, 1), -1.3);
   bones.RightArm.quaternion.setFromAxisAngle(new THREE.Vector3(0, 0, 1), 1.3);
-  bones.LeftForeArm.quaternion.setFromAxisAngle(new THREE.Vector3(0, 1, 0), -0.3);
-  bones.RightForeArm.quaternion.setFromAxisAngle(new THREE.Vector3(0, 1, 0), 0.3);
+  bones.LeftForeArm.quaternion.setFromAxisAngle(
+    new THREE.Vector3(0, 1, 0),
+    -0.3,
+  );
+  bones.RightForeArm.quaternion.setFromAxisAngle(
+    new THREE.Vector3(0, 1, 0),
+    0.3,
+  );
   bones.LeftLeg.quaternion.setFromAxisAngle(new THREE.Vector3(1, 0, 0), 0.1);
   bones.RightLeg.quaternion.setFromAxisAngle(new THREE.Vector3(1, 0, 0), 0.1);
   root.updateMatrixWorld(true);
@@ -76,7 +84,12 @@ function makeChar(x, y, z, heading) {
 }
 const rag = createRagdollSystem(game, 6);
 const mode = process.argv[2] || 'gun';
-const ch = makeChar(0, stairs ? 0.81 + 0.0 : 0, stairs ? 1.2 : 0, stairs ? Math.PI : 0);
+const ch = makeChar(
+  0,
+  stairs ? 0.81 + 0.0 : 0,
+  stairs ? 1.2 : 0,
+  stairs ? Math.PI : 0,
+);
 if (stairs) {
   /* landing */ world.createCollider(
     RAPIER.ColliderDesc.cuboid(1.5, 0.405, 1).setTranslation(0, 0.405, 0.85),
@@ -88,7 +101,10 @@ const O = {
     strength: 0.6,
     lethal: true,
     vel: { x: 0, y: 0, z: -0.6 },
-    hit: { impulse: new THREE.Vector3(0, 2, -18), point: new THREE.Vector3(0, 1.35, 0.1) },
+    hit: {
+      impulse: new THREE.Vector3(0, 2, -18),
+      point: new THREE.Vector3(0, 1.35, 0.1),
+    },
   },
   punch: {
     kind: 'melee',
@@ -96,14 +112,20 @@ const O = {
     lethal: false,
     balance: true,
     vel: { x: 0, y: 0.3, z: -1.5 },
-    hit: { impulse: new THREE.Vector3(0, 3, -30), point: new THREE.Vector3(0, 1.6, 0.1) },
+    hit: {
+      impulse: new THREE.Vector3(0, 3, -30),
+      point: new THREE.Vector3(0, 1.6, 0.1),
+    },
   },
   car: {
     kind: 'car',
     strength: 0.7,
     lethal: true,
     vel: { x: 0, y: 1.8, z: -8.9 },
-    hit: { impulse: new THREE.Vector3(0, 0, -53), point: new THREE.Vector3(0, 0.5, 0.1) },
+    hit: {
+      impulse: new THREE.Vector3(0, 0, -53),
+      point: new THREE.Vector3(0, 0.5, 0.1),
+    },
   },
   stairs: {
     kind: 'melee',
@@ -111,7 +133,10 @@ const O = {
     lethal: false,
     balance: true,
     vel: { x: 0, y: 0.3, z: 1.5 },
-    hit: { impulse: new THREE.Vector3(0, 3, 30), point: new THREE.Vector3(0, 2.2, 1.2) },
+    hit: {
+      impulse: new THREE.Vector3(0, 3, 30),
+      point: new THREE.Vector3(0, 2.2, 1.2),
+    },
   },
 }[mode];
 const rd = rag.start(ch, O);
@@ -146,7 +171,8 @@ for (let i = 0; i < 300; i++) {
     }
   }
   if (
-    i % (process.env.EVERY ? +process.env.EVERY : 15) === (process.env.EVERY ? 0 : 14) ||
+    i % (process.env.EVERY ? +process.env.EVERY : 15) ===
+      (process.env.EVERY ? 0 : 14) ||
     rd.frozen
   ) {
     let mv = 0,
@@ -163,7 +189,13 @@ for (let i = 0; i < 300; i++) {
           wk = p.key;
         }
       }
-    mv = mv.toFixed(2) + ' w' + mw.toFixed(2) + wk + ' still' + rd.still.toFixed(2);
+    mv =
+      mv.toFixed(2) +
+      ' w' +
+      mw.toFixed(2) +
+      wk +
+      ' still' +
+      rd.still.toFixed(2);
     const hp = P('Hips'),
       hd = P('Head');
     console.log(

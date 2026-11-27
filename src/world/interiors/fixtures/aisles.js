@@ -31,15 +31,28 @@ export function aisleSign(ctx, x, z, yCeil, num, cats, o = {}) {
         g.font = '700 30px Arial';
         cats
           .slice(0, 4)
-          .forEach((c, i) => g.fillText(c.toUpperCase(), w / 2, 118 + i * 38, w - 20));
+          .forEach((c, i) =>
+            g.fillText(c.toUpperCase(), w / 2, 118 + i * 38, w - 20),
+          );
       },
       { global: true },
     );
   const y = yCeil - (o.drop ?? 0.75);
   G.at(x, z, o.ry || 0, () => {
     for (const s of [1, -1])
-      G.plane(p.mat, 0, y, s * 0.012, 0.9, 0.65, { ry: s > 0 ? 0 : Math.PI, uvRect: p.rect });
-    G.box(M.flat('#d9dcdf', { metal: 0.6, rough: 0.35 }), 0, y + 0.335, 0, 0.94, 0.03, 0.03);
+      G.plane(p.mat, 0, y, s * 0.012, 0.9, 0.65, {
+        ry: s > 0 ? 0 : Math.PI,
+        uvRect: p.rect,
+      });
+    G.box(
+      M.flat('#d9dcdf', { metal: 0.6, rough: 0.35 }),
+      0,
+      y + 0.335,
+      0,
+      0.94,
+      0.03,
+      0.03,
+    );
     for (const s of [-0.4, 0.4])
       G.cyl(
         M.flat('#c9ccd0', { metal: 0.8 }),
@@ -83,7 +96,10 @@ export function* aisleBlock(ctx, xs, z0, z1, o = {}) {
             ? xs[xs.length - 1] + (o.gap ?? 1.0)
             : (xs[k - 1] + xs[k]) / 2;
       if (o.inRoom && !o.inRoom(ax)) continue;
-      aisleSign(ctx, ax, cz, o.yCeil, k + 1, o.signs[k], { c: o.signC, ry: Math.PI / 2 });
+      aisleSign(ctx, ax, cz, o.yCeil, k + 1, o.signs[k], {
+        c: o.signC,
+        ry: Math.PI / 2,
+      });
     }
 }
 
@@ -103,11 +119,29 @@ export function checkoutLane(ctx, x, z, ry, o = {}) {
     });
   G.at(x, z, ry, () => {
     G.box(belt, -l * 0.18, 0.955, 0.04, l * 0.52, 0.012, 0.42);
-    for (const s of [-1, 1]) G.box(steel, -l * 0.18, 0.97, 0.04 + s * 0.22, l * 0.52, 0.03, 0.02);
-    G.box(M.flat(o.barC || '#2a6bd8', { rough: 0.4 }), -l * 0.3, 0.98, 0.04, 0.32, 0.03, 0.03, {
-      ry: Math.PI / 2,
-    });
-    G.box(M.glass({ opacity: 0.4, tint: '#9fd8ff' }), l * 0.12, 0.952, 0.05, 0.28, 0.006, 0.2);
+    for (const s of [-1, 1])
+      G.box(steel, -l * 0.18, 0.97, 0.04 + s * 0.22, l * 0.52, 0.03, 0.02);
+    G.box(
+      M.flat(o.barC || '#2a6bd8', { rough: 0.4 }),
+      -l * 0.3,
+      0.98,
+      0.04,
+      0.32,
+      0.03,
+      0.03,
+      {
+        ry: Math.PI / 2,
+      },
+    );
+    G.box(
+      M.glass({ opacity: 0.4, tint: '#9fd8ff' }),
+      l * 0.12,
+      0.952,
+      0.05,
+      0.28,
+      0.006,
+      0.2,
+    );
     // lane pole with a lit number
     const ln = ctx.prints.make(
       'lane' + n,
@@ -175,7 +209,9 @@ export function produceTable(ctx, x, z, ry, o = {}) {
         const bx = -l / 2 + (b + 0.5) * bw,
           sz = productSize(pid),
           r = sz.w / 2 + 0.002;
-        G.box(wood, bx, 0.62, d / 4, bw - 0.02, 0.02, d / 2 - 0.02, { rx: -0.22 });
+        G.box(wood, bx, 0.62, d / 4, bw - 0.02, 0.02, d / 2 - 0.02, {
+          rx: -0.22,
+        });
         G.box(wood, bx - bw / 2 + 0.01, 0.68, d / 4, 0.02, 0.12, d / 2);
         for (let row = 0; row < 3; row++)
           for (let c = 0; c < Math.floor((bw - 0.04) / (2 * r)); c++)
@@ -183,14 +219,23 @@ export function produceTable(ctx, x, z, ry, o = {}) {
               if (R.chance(0.08)) continue;
               const zz = d / 2 - 0.06 - row * 2 * r * 1.05,
                 yy = 0.63 + (d / 2 - zz) * Math.tan(0.22) * 0.9 + lay * r * 1.5;
-              ctx.item(pid, bx - bw / 2 + 0.03 + r + c * 2 * r + (lay ? r : 0), yy, zz, R() * 6.3, {
-                rx: R.jit(0.4),
-                zone: 'produce',
-                row: row + lay,
-              });
+              ctx.item(
+                pid,
+                bx - bw / 2 + 0.03 + r + c * 2 * r + (lay ? r : 0),
+                yy,
+                zz,
+                R() * 6.3,
+                {
+                  rx: R.jit(0.4),
+                  zone: 'produce',
+                  row: row + lay,
+                },
+              );
             }
         const t = ctx.prints.tag(pid);
-        G.cyl(M.flat('#16181c', {}), bx, 0.85, d / 2 - 0.02, 0.003, 0.2, { seg: 4 });
+        G.cyl(M.flat('#16181c', {}), bx, 0.85, d / 2 - 0.02, 0.003, 0.2, {
+          seg: 4,
+        });
         G.plane(t.mat, bx, 0.98, d / 2 - 0.018, 0.1, 0.065, { uvRect: t.rect });
       }
       ctx.poi('browse', 0, d / 2 + 0.6, Math.PI, { zone: 'produce' });
@@ -217,11 +262,18 @@ export function magRack(ctx, x, z, ry, o = {}) {
       for (let u = -l / 2 + 0.12, j = 0; u < l / 2 - 0.1; u += 0.235, j++) {
         const pid = pids[(k * 5 + j) % pids.length];
         for (let n = 0; n < 3; n++)
-          ctx.item(pid, u + R.jit(0.01), y + 0.008, zz + 0.02 - n * 0.012, R.jit(0.04), {
-            rx: -0.2,
-            zone: 'mags',
-            row: n,
-          });
+          ctx.item(
+            pid,
+            u + R.jit(0.01),
+            y + 0.008,
+            zz + 0.02 - n * 0.012,
+            R.jit(0.04),
+            {
+              rx: -0.2,
+              zone: 'mags',
+              row: n,
+            },
+          );
       }
     }
     if (o.paper)
@@ -251,21 +303,34 @@ export function tallWall(ctx, x, z, ry, o = {}) {
   G.at(x, z, ry, () => {
     G.boxB(o.back || F.back, 0, 0, 0.015, l, h, 0.03);
     G.boxB(F.kick, 0, 0, d / 2 + 0.03, l, 0.12, d + 0.02);
-    for (let u = -l / 2; u <= l / 2 + 0.01; u += l / Math.max(1, Math.round(l / 0.92)))
+    for (
+      let u = -l / 2;
+      u <= l / 2 + 0.01;
+      u += l / Math.max(1, Math.round(l / 0.92))
+    )
       G.boxB(F.upright, u, 0, d / 2 + 0.02, 0.03, h, d);
     for (let k = 0; k < levels; k++) {
       const y = 0.12 + (k * (h - 0.35)) / levels + (k ? 0.03 : 0);
       G.box(o.shelf || F.shelf, 0, y - 0.01, 0.035 + d / 2, l - 0.01, 0.02, d);
       G.box(F.edge, 0, y - 0.016, 0.035 + d + 0.004, l - 0.01, 0.03, 0.008);
       if (plan[k])
-        shelfRun(ctx, -l / 2 + 0.03, l / 2 - 0.03, y, 0.035 + d, d - 0.02, plan[k], {
-          zone,
-          start: k * 3,
-          rows: o.rows ?? 2,
-          block: o.block ?? 0.3,
-          shade: 0.03 * Math.abs(k - 3),
-          jitter: 0.04,
-        });
+        shelfRun(
+          ctx,
+          -l / 2 + 0.03,
+          l / 2 - 0.03,
+          y,
+          0.035 + d,
+          d - 0.02,
+          plan[k],
+          {
+            zone,
+            start: k * 3,
+            rows: o.rows ?? 2,
+            block: o.block ?? 0.3,
+            shade: 0.03 * Math.abs(k - 3),
+            jitter: 0.04,
+          },
+        );
       if (o.led && k > 0)
         LIGHT.led(
           ctx,
@@ -275,7 +340,9 @@ export function tallWall(ctx, x, z, ry, o = {}) {
         );
     }
     if (o.header) {
-      G.plane(o.header.mat, 0, h + 0.17, 0.05, l - 0.1, 0.3, { uvRect: o.header.rect });
+      G.plane(o.header.mat, 0, h + 0.17, 0.05, l - 0.1, 0.3, {
+        uvRect: o.header.rect,
+      });
     }
     ctx.solid(-l / 2, 0, 0, l / 2, h, d + 0.05);
     ctx.shadow(0, d / 2, l + 0.2, d + 0.4);
@@ -295,7 +362,15 @@ export function chestFreezer(ctx, x, z, ry, o = {}) {
   G.at(x, z, ry, () => {
     G.boxB(body, 0, 0.1, 0, l, h - 0.1, d);
     G.boxB(M.flat('#2a2c30', {}), 0, 0, 0, l - 0.06, 0.1, d - 0.06);
-    G.box(M.flat('#9fb4c4', { rough: 0.5 }), 0, h - 0.18, 0, l - 0.1, 0.01, d - 0.1);
+    G.box(
+      M.flat('#9fb4c4', { rough: 0.5 }),
+      0,
+      h - 0.18,
+      0,
+      l - 0.1,
+      0.01,
+      d - 0.1,
+    );
     for (const s of [-1, 1])
       G.box(
         M.glass({ opacity: 0.18, tint: '#dff2ff' }),
@@ -306,7 +381,15 @@ export function chestFreezer(ctx, x, z, ry, o = {}) {
         0.008,
         d - 0.08,
       );
-    G.box(M.flat('#b9bec3', { metal: 0.8, rough: 0.3 }), 0, h, 0, l, 0.02, 0.02);
+    G.box(
+      M.flat('#b9bec3', { metal: 0.8, rough: 0.3 }),
+      0,
+      h,
+      0,
+      l,
+      0.02,
+      0.02,
+    );
     let k = 0;
     for (let u = -l / 2 + 0.16; u < l / 2 - 0.12; u += 0.3)
       for (let v = -d / 2 + 0.15; v < d / 2 - 0.1; v += 0.3, k++) {
@@ -331,7 +414,9 @@ export function chestFreezer(ctx, x, z, ry, o = {}) {
     ctx.solid(-l / 2, 0, -d / 2, l / 2, h + 0.03, d / 2, { occ: false });
     ctx.shadow(0, 0, l + 0.2, d + 0.2);
     for (const s of [1, -1])
-      ctx.poi('browse', 0, s * (d / 2 + 0.55), s > 0 ? Math.PI : 0, { zone: 'freezer' });
+      ctx.poi('browse', 0, s * (d / 2 + 0.55), s > 0 ? Math.PI : 0, {
+        zone: 'freezer',
+      });
   });
 }
 
@@ -356,16 +441,27 @@ export function cart(ctx, x, z, ry, o = {}) {
     for (const s of [-1, 1]) {
       G.box(w, (s * W) / 2, y0 + H / 2, 0, 0.012, H, L);
       G.box(w, ((s * W) / 2) * 0.85, 0.2, -0.02, 0.016, 0.016, L - 0.1);
-      G.cyl(w, ((s * W) / 2) * 0.85, y0 / 2 + 0.03, L / 2 - 0.08, 0.009, y0, { seg: 5 });
-      G.cyl(w, ((s * W) / 2) * 0.85, y0 / 2 + 0.03, -L / 2 + 0.06, 0.009, y0, { seg: 5 });
+      G.cyl(w, ((s * W) / 2) * 0.85, y0 / 2 + 0.03, L / 2 - 0.08, 0.009, y0, {
+        seg: 5,
+      });
+      G.cyl(w, ((s * W) / 2) * 0.85, y0 / 2 + 0.03, -L / 2 + 0.06, 0.009, y0, {
+        seg: 5,
+      });
     }
-    for (let k = 0; k < 6; k++) G.box(w, 0, y0 + 0.04 + k * 0.07, L / 2, W, 0.006, 0.006);
-    for (let k = 0; k < 7; k++) G.box(w, -W / 2 + (k * W) / 6, y0 + H / 2, L / 2, 0.006, H, 0.006);
     for (let k = 0; k < 6; k++)
-      G.box(w, -W / 2 + (k * W) / 5, y0 + H / 2, -L / 2, 0.006, H, 0.006, { rx: 0.18 });
-    for (let k = 0; k < 8; k++) G.box(w, 0, y0, -L / 2 + (k * L) / 7, W, 0.006, 0.008);
+      G.box(w, 0, y0 + 0.04 + k * 0.07, L / 2, W, 0.006, 0.006);
+    for (let k = 0; k < 7; k++)
+      G.box(w, -W / 2 + (k * W) / 6, y0 + H / 2, L / 2, 0.006, H, 0.006);
     for (let k = 0; k < 6; k++)
-      G.box(w, 0, y0 + H / 2, -L / 2 + (k * L) / 5, W, 0.006, 0.006, { rx: Math.PI / 2 });
+      G.box(w, -W / 2 + (k * W) / 5, y0 + H / 2, -L / 2, 0.006, H, 0.006, {
+        rx: 0.18,
+      });
+    for (let k = 0; k < 8; k++)
+      G.box(w, 0, y0, -L / 2 + (k * L) / 7, W, 0.006, 0.008);
+    for (let k = 0; k < 6; k++)
+      G.box(w, 0, y0 + H / 2, -L / 2 + (k * L) / 5, W, 0.006, 0.006, {
+        rx: Math.PI / 2,
+      });
     G.box(red, 0, y0 + H + 0.08, -L / 2 - 0.08, W + 0.04, 0.035, 0.035);
     G.box(red, 0, y0 + H - 0.02, -L / 2 - 0.02, W, 0.16, 0.012, { rx: 0.3 });
     for (const [a, b] of [
@@ -379,14 +475,19 @@ export function cart(ctx, x, z, ry, o = {}) {
         seg: 10,
       });
     }
-    if (!o.noCol) ctx.solid(-W / 2, 0, -L / 2, W / 2, 0.95, L / 2, { occ: false });
+    if (!o.noCol)
+      ctx.solid(-W / 2, 0, -L / 2, W / 2, 0.95, L / 2, { occ: false });
     ctx.shadow(0, 0, W + 0.1, L + 0.1);
   });
 }
 export function cartCorral(ctx, x, z, ry, n = 4) {
   for (let i = 0; i < n; i++)
-    cart(ctx, x + Math.sin(ry) * i * 0.3, z + Math.cos(ry) * i * 0.3, ry, { noCol: true });
-  ctx.G.at(x, z, ry, () => ctx.solid(-0.32, 0, -0.45, 0.32, 1.0, 0.45 + (n - 1) * 0.3));
+    cart(ctx, x + Math.sin(ry) * i * 0.3, z + Math.cos(ry) * i * 0.3, ry, {
+      noCol: true,
+    });
+  ctx.G.at(x, z, ry, () =>
+    ctx.solid(-0.32, 0, -0.45, 0.32, 1.0, 0.45 + (n - 1) * 0.3),
+  );
 }
 export function basketStack(ctx, x, z, o = {}) {
   const { G, M } = ctx,
@@ -400,7 +501,15 @@ export function basketStack(ctx, x, z, o = {}) {
         G.box(c, 0, y + 0.06, s * 0.15, 0.44, 0.12, 0.012, { rx: -s * 0.1 });
       }
     }
-    G.box(M.flat('#16181c', {}), 0, (o.n || 7) * 0.045 + 0.2, 0, 0.012, 0.012, 0.3);
+    G.box(
+      M.flat('#16181c', {}),
+      0,
+      (o.n || 7) * 0.045 + 0.2,
+      0,
+      0.012,
+      0.012,
+      0.3,
+    );
     ctx.solid(-0.23, 0, -0.16, 0.23, 0.5, 0.16, { occ: false });
     ctx.shadow(0, 0, 0.5, 0.36);
   });
@@ -412,8 +521,15 @@ export function pallet(ctx, x, z, ry, o = {}) {
     wood = M.surf('wood', { c: [170, 140, 100], wear: 0.7 }),
     cb = M.surf('cardboard', { wear: 0.5 });
   G.at(x, z, ry, () => {
-    for (let k = 0; k < 5; k++) G.boxB(wood, -0.5 + k * 0.25, 0.1, 0, 0.1, 0.022, 1.2);
-    for (const s of [-0.5, 0, 0.5]) G.boxB(wood, 0, 0, s, 1.0, 0.1, 0.1);
+    // libswap (Nov 21): the user's wooden pallet (Pallet 1, street/pallet.glb: 1.2 x 1.0 x 0.16 m, turned so its 1.2 m side
+    // runs along z like the code one); code-built deck boards only while the file is missing
+    const lib = libModel(ctx, 'pallet', 0, 0, Math.PI / 2),
+      y0 = lib ? 0.162 : 0.122;
+    if (!lib) {
+      for (let k = 0; k < 5; k++)
+        G.boxB(wood, -0.5 + k * 0.25, 0.1, 0, 0.1, 0.022, 1.2);
+      for (const s of [-0.5, 0, 0.5]) G.boxB(wood, 0, 0, s, 1.0, 0.1, 0.1);
+    }
     const lay = o.layers ?? R.int(1, 4);
     for (let l = 0; l < lay; l++)
       for (let i = 0; i < 2; i++)
@@ -422,7 +538,7 @@ export function pallet(ctx, x, z, ry, o = {}) {
           G.boxB(
             cb,
             -0.25 + i * 0.5 + R.jit(0.01),
-            0.122 + l * 0.3,
+            y0 + l * 0.3,
             -0.4 + j * 0.4 + R.jit(0.01),
             0.48,
             0.29,
@@ -434,14 +550,23 @@ export function pallet(ctx, x, z, ry, o = {}) {
       G.boxB(
         M.glass({ opacity: 0.22, tint: '#e8eef2', rough: 0.25 }),
         0,
-        0.12,
+        y0 - 0.002,
         0,
         1.01,
         lay * 0.3 - 0.02,
         1.21,
       );
-    if (o.pid) stack(ctx, o.pid, 0, 0.122 + lay * 0.3, 0, 2, 3, 3, { zone: 'pallet' });
-    ctx.solid(-0.5, 0, -0.6, 0.5, 0.12 + Math.max(lay, o.pid ? 1 : 0) * 0.3, 0.6, { occ: false });
+    if (o.pid)
+      stack(ctx, o.pid, 0, y0 + lay * 0.3, 0, 2, 3, 3, { zone: 'pallet' });
+    ctx.solid(
+      -0.5,
+      0,
+      -0.6,
+      0.5,
+      y0 + Math.max(lay, o.pid ? 1 : 0) * 0.3,
+      0.6,
+      { occ: false },
+    );
     ctx.shadow(0, 0, 1.2, 1.4);
   });
 }
@@ -463,7 +588,15 @@ export function displayCase(ctx, x, z, ry, o = {}) {
     G.box(glass, 0, 0.5 + (h - 0.5) / 2, d / 2 - 0.01, l, h - 0.5, 0.01);
     G.box(glass, 0, h, 0, l, 0.012, d);
     for (const s of [-1, 1])
-      G.box(glass, s * (l / 2 - 0.005), 0.5 + (h - 0.5) / 2, 0, 0.01, h - 0.5, d);
+      G.box(
+        glass,
+        s * (l / 2 - 0.005),
+        0.5 + (h - 0.5) / 2,
+        0,
+        0.01,
+        h - 0.5,
+        d,
+      );
     const fr = M.flat(o.frame || '#b9bec3', { metal: 0.8, rough: 0.3 });
     for (const s of [-1, 1]) {
       G.box(fr, (s * l) / 2, h / 2 + 0.25, d / 2, 0.02, h - 0.5, 0.02);
@@ -480,13 +613,18 @@ export function displayCase(ctx, x, z, ry, o = {}) {
       h - 0.5,
       0.01,
     );
-    LIGHT.led(ctx, [-l / 2 + 0.05, h - 0.03, 0.15], [l / 2 - 0.05, h - 0.03, 0.15], {
-      color: o.led || '#fff4e0',
-      k: 0.9,
-      every: 0.9,
-      d: [0, -1, 0],
-      amb: 0.5,
-    });
+    LIGHT.led(
+      ctx,
+      [-l / 2 + 0.05, h - 0.03, 0.15],
+      [l / 2 - 0.05, h - 0.03, 0.15],
+      {
+        color: o.led || '#fff4e0',
+        k: 0.9,
+        every: 0.9,
+        d: [0, -1, 0],
+        amb: 0.5,
+      },
+    );
     if (o.fill) o.fill(-l / 2 + 0.08, l / 2 - 0.08, 0.52, 0);
     ctx.solid(-l / 2, 0, -d / 2, l / 2, h, d / 2, { occ: false });
     ctx.shadow(0, 0, l + 0.2, d + 0.3);
@@ -498,8 +636,10 @@ export function displayCase(ctx, x, z, ry, o = {}) {
 export function cagePartition(ctx, x0, x1, z, h, o = {}) {
   const { G, M } = ctx,
     st = M.flat(o.c || '#3a3d42', { metal: 0.6, rough: 0.45 });
-  for (let x = x0; x <= x1 + 0.001; x += 0.12) G.box(st, x, h / 2, z, 0.012, h, 0.012);
-  for (const y of [0.05, h / 2, h - 0.02]) G.box(st, (x0 + x1) / 2, y, z, x1 - x0, 0.03, 0.03);
+  for (let x = x0; x <= x1 + 0.001; x += 0.12)
+    G.box(st, x, h / 2, z, 0.012, h, 0.012);
+  for (const y of [0.05, h / 2, h - 0.02])
+    G.box(st, (x0 + x1) / 2, y, z, x1 - x0, 0.03, 0.03);
 }
 
 // hanging fluorescent fixtures in long continuous rows (big-box look), aligned over aisles. Returns the light count.

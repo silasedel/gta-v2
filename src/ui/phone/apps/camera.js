@@ -24,7 +24,8 @@ export default function cameraApp(os) {
       };
       R.render = function (...a) {
         orig.apply(this, a);
-        if (done || (this.getRenderTarget && this.getRenderTarget() !== null)) return;
+        if (done || (this.getRenderTarget && this.getRenderTarget() !== null))
+          return;
         try {
           const src = this.domElement,
             sw = src.width,
@@ -41,7 +42,17 @@ export default function cameraApp(os) {
             out = 420;
           c.width = out;
           c.height = Math.round((out * h) / Math.max(1, w));
-          c.getContext('2d').drawImage(src, sx, sy, w, h, 0, 0, c.width, c.height);
+          c.getContext('2d').drawImage(
+            src,
+            sx,
+            sy,
+            w,
+            h,
+            0,
+            0,
+            c.width,
+            c.height,
+          );
           finish(c.toDataURL('image/jpeg', 0.86));
         } catch (e) {
           finish(null);
@@ -64,7 +75,10 @@ export default function cameraApp(os) {
       acts: {
         shoot: async () => {
           const r = os.app.el.getBoundingClientRect(),
-            cv = game.renderer?.domElement?.getBoundingClientRect?.() || { left: 0, top: 0 };
+            cv = game.renderer?.domElement?.getBoundingClientRect?.() || {
+              left: 0,
+              top: 0,
+            };
           os.flash();
           os.sound('select', 0.7);
           const url = await grab({
@@ -82,10 +96,13 @@ export default function cameraApp(os) {
           const t = os.app?.stack?.[0]?.querySelector?.('.cm-thumb');
           if (t) {
             t.innerHTML = `<img src="${url}" alt="">`;
-            t.animate([{ transform: 'scale(1.5)' }, { transform: 'scale(1)' }], {
-              duration: 300,
-              easing: 'cubic-bezier(.2,1.3,.4,1)',
-            });
+            t.animate(
+              [{ transform: 'scale(1.5)' }, { transform: 'scale(1)' }],
+              {
+                duration: 300,
+                easing: 'cubic-bezier(.2,1.3,.4,1)',
+              },
+            );
           }
         },
         roll: () => {
@@ -114,7 +131,11 @@ export default function cameraApp(os) {
       acts: {
         pick: (el) => os.replaceTop(rollPage(app, Number(el.dataset.i))),
         post: () => {
-          (os.posts ||= []).unshift({ img: roll[i], t: os.data.now(), likes: 0 });
+          (os.posts ||= []).unshift({
+            img: roll[i],
+            t: os.data.now(),
+            likes: 0,
+          });
           os.toast('Posted to Wavvy', 'good');
           os.sound('confirm', 0.5);
         },

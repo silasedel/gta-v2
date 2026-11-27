@@ -19,16 +19,22 @@ export function makeGeo(THREE, kit) {
       [3, 0, 4, 7],
     ];
     const P = c.map(V),
-      ctr = P.reduce((a, b) => a.add(b), new THREE.Vector3()).multiplyScalar(1 / 8);
+      ctr = P.reduce((a, b) => a.add(b), new THREE.Vector3()).multiplyScalar(
+        1 / 8,
+      );
     for (const f of faces) {
       const p = f.map((i) => P[i]),
         n = new THREE.Vector3()
           .subVectors(p[1], p[0])
           .cross(new THREE.Vector3().subVectors(p[2], p[0]));
       if (n.lengthSq() < 1e-12)
-        n.subVectors(p[2], p[1]).cross(new THREE.Vector3().subVectors(p[3], p[1]));
+        n.subVectors(p[2], p[1]).cross(
+          new THREE.Vector3().subVectors(p[3], p[1]),
+        );
       n.normalize();
-      const fc = p.reduce((a, b) => a.clone().add(b), new THREE.Vector3()).multiplyScalar(0.25);
+      const fc = p
+        .reduce((a, b) => a.clone().add(b), new THREE.Vector3())
+        .multiplyScalar(0.25);
       let flip = n.dot(new THREE.Vector3().subVectors(fc, ctr)) < 0;
       if (flip) n.negate();
       // uv: project on the face's dominant plane (meters / S), grain along o.grain axis when given

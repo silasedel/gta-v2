@@ -15,6 +15,7 @@
 //      POINT_TARGET point lights and SPOT_TARGET spot lights: zero-intensity spares fill the gaps and, if
 //      more real lights are present, the farthest ones sit out that frame.
 // The owners (interiors-engine, city-look) should adopt 1 and 2 natively; see docs/v2/reports/playtest-fixes.md.
+import { PERF60, knobOn } from './perf60.js';
 import * as THREE from 'three';
 import { FBatch } from '../world/city/facade.js';
 import { Batch } from '../world/city/geo.js';
@@ -45,7 +46,12 @@ function guardInteriorsList(game) {
       const b = it.legacy?.list || null;
       const na = a ? a.length : 0;
       const nb = b ? b.length : 0;
-      if (a !== cache.a || b !== cache.b || na !== cache.na || nb !== cache.nb) {
+      if (
+        a !== cache.a ||
+        b !== cache.b ||
+        na !== cache.na ||
+        nb !== cache.nb
+      ) {
         cache.a = a;
         cache.b = b;
         cache.na = na;
@@ -69,6 +75,13 @@ function guardInteriorsList(game) {
 }
 
 let fbatchPatched = false;
+// Overnight Nov 22 (agent S): the facade attribute array (16 floats a vertex) was the game's biggest source of large
+// ArrayBuffers while streaming (headless downtown drive, ?abtrace=1: about 450 of 1,270 MB of 64 KB+ typed arrays in 40 s,
+// plus 126 MB for the exact-length copy in attach). Their garbage is external memory, and V8 answers it with full
+// "external memory pressure" collections of 100-270 ms inside streaming steps. The growing array now comes from a small
+// pool and goes back after attach, which makes the one exact-length copy itself. ?fxpool=0 = old.
+const FX_POOL = !/[?&]fxpool=0\b/.test(globalThis.location?.search || '');
+const fxPool = [];
 function guardFacadeBatch() {
   if (fbatchPatched || !FBatch?.prototype || !Batch?.prototype) {
     return false;
@@ -79,8 +92,14 @@ function guardFacadeBatch() {
     baseVert.call(this, x, y, z, nx, ny, nz, u, v, col);
     let a = this._fxa;
     const n = this._fxn || 0;
+    if (!a && FX_POOL && fxPool.length) {
+      a = fxPool.pop();
+      this._fxa = a;
+    }
     if (!a || n + 16 > a.length) {
-      const grown = new Float32Array(Math.max(1024, a ? a.length * 2 : 0, n + 16));
+      const grown = new Float32Array(
+        Math.max(FX_POOL ? 1 << 16 : 1024, a ? a.length * 2 : 0, n + 16),
+      );
       if (a) {
         grown.set(a.subarray(0, n));
       }
@@ -98,11 +117,40 @@ function guardFacadeBatch() {
     if (!this._fxa) {
       return origAttach.call(this, g);
     }
-    // hand the exact-length data to the original attach (it copies arrays into a new Float32Array)
-    this.fx = this._fxa.subarray(0, this._fxn);
+    if (!FX_POOL) {
+      // hand the exact-length data to the original attach (it copies arrays into a new Float32Array)
+      this.fx = this._fxa.subarray(0, this._fxn);
+      this._fxa = null;
+      this._fxn = 0;
+      return origAttach.call(this, g);
+    }
+    // the same attributes as FBatch.attach (world/city/facade.js), from one exact-length copy
+    const n = this.p.length / 3;
+    const fx =
+      this._fxn === n * 16
+        ? this._fxa.slice(0, this._fxn)
+        : new Float32Array(n * 16);
+    if (this._fxn !== n * 16 && this._fxn) {
+      fx.set(this._fxa.subarray(0, Math.min(this._fxn, n * 16)));
+    }
+    // keep a few staging arrays (at most 4, the largest ones)
+    if (fxPool.length < 4) {
+      fxPool.push(this._fxa);
+    } else {
+      fxPool.sort((p, q) => p.length - q.length);
+      if (fxPool[0].length < this._fxa.length) {
+        fxPool[0] = this._fxa;
+      }
+    }
     this._fxa = null;
     this._fxn = 0;
-    return origAttach.call(this, g);
+    this.fx = [];
+    const ib = new THREE.InterleavedBuffer(fx, 16);
+    g.setAttribute('aFa', new THREE.InterleavedBufferAttribute(ib, 4, 0));
+    g.setAttribute('aFb', new THREE.InterleavedBufferAttribute(ib, 4, 4));
+    g.setAttribute('aFc', new THREE.InterleavedBufferAttribute(ib, 4, 8));
+    g.setAttribute('aFd', new THREE.InterleavedBufferAttribute(ib, 4, 12));
+    return g;
   };
   return true;
 }
@@ -111,8 +159,14 @@ function guardFacadeBatch() {
 // them on every program switch (~3800 uniform3f calls a frame downtown, 180 programs a frame). Measured live: 3-6 real point
 // lights downtown by day and night, interiors pool 4. ?pointlights=16 = old.
 const POINT_TARGET = (() => {
-  const m = typeof location !== 'undefined' && /[?&]pointlights=(\d+)/.exec(location.search);
-  return m ? Math.max(4, Math.min(32, +m[1])) : 10;
+  const m =
+    typeof location !== 'undefined' &&
+    /[?&]pointlights=(\d+)/.exec(location.search);
+  if (m) {
+    return Math.max(4, Math.min(32, +m[1]));
+  }
+  // 60 FPS mode (src/render/perf60.js): the 6 nearest point lights (?p60lights=0 = 10)
+  return PERF60 && knobOn('p60lights') ? 6 : 10;
 })();
 const SPOT_TARGET = 4;
 let addPatched = false;
@@ -129,7 +183,12 @@ function trackedList() {
 }
 
 function register(o) {
-  if (o && (o.isPointLight || o.isSpotLight) && !o.userData.psSpareLight && !tracked.has(o)) {
+  if (
+    o &&
+    (o.isPointLight || o.isSpotLight) &&
+    !o.userData.psSpareLight &&
+    !tracked.has(o)
+  ) {
     tracked.add(o);
     trackedDirty = true;
   }
@@ -157,10 +216,19 @@ function stabilizeLights(game) {
   }
   addPatched = true;
   // every light that is ever attached anywhere gets tracked (lights inside groups are added to the group first)
+  // Nov 25 (combat stalls, the swamp crash): lights put into a group before this patch existed were missed when the
+  // group itself was added later. The muzzle-flash rig's light (built with the gameplay, before the v2 modules) was one:
+  // the first shot on foot made it the 7th point light of a 6-light budget, the count every lit program is built for,
+  // so every material on screen recompiled inside that frame (60 programs, a 9.8 s frame headless), and again whenever
+  // it went out of view. The first time an object with children is attached, its whole subtree is registered.
   const origAdd = THREE.Object3D.prototype.add;
   THREE.Object3D.prototype.add = function add(...objs) {
     for (const o of objs) {
       register(o);
+      if (o && o.children && o.children.length && !o.__psLightScan) {
+        o.__psLightScan = true;
+        o.traverse(register);
+      }
     }
     return origAdd.apply(this, objs);
   };
@@ -206,7 +274,9 @@ function stabilizeLights(game) {
   // moved. Now: a ranked-in light keeps a 40% bonus (hysteresis), and a light that changes sides fades over ~0.3 s
   // (intensity scaled for this render, restored after). A light seen for the first time appears at once (muzzle flashes).
   // If a newcomer needs a slot while one is still fading out, the weakest fading light gives way. ?lightfade=0 = old.
-  const FADE = !(typeof location !== 'undefined' && /[?&]lightfade=0\b/.test(location.search));
+  const FADE = !(
+    typeof location !== 'undefined' && /[?&]lightfade=0\b/.test(location.search)
+  );
   const scaled = [];
   function fit(list, target, spareList, cam, noFade) {
     let active = list.length;
@@ -215,7 +285,8 @@ function stabilizeLights(game) {
         const l = list[i];
         l.getWorldPosition(camPos);
         l.userData.psD2 =
-          (camPos.distanceToSquared(cam.position) / Math.max(0.05, l.intensity || 0.05)) *
+          (camPos.distanceToSquared(cam.position) /
+            Math.max(0.05, l.intensity || 0.05)) *
           (FADE && l.userData.psIn ? 0.6 : 1);
       }
       list.sort(byDistance);
@@ -232,11 +303,15 @@ function stabilizeLights(game) {
           const l = list[i],
             u = l.userData,
             want = i < target;
-          const h = u.psT === undefined ? 0 : Math.min(0.1, Math.max(0, now - u.psT));
+          const h =
+            u.psT === undefined ? 0 : Math.min(0.1, Math.max(0, now - u.psT));
           u.psT = now;
           u.psIn = want;
           if (u.psW === undefined) u.psW = want ? 1 : 0;
-          else u.psW = want ? Math.min(1, u.psW + h * 3.3) : Math.max(0, u.psW - h * 3.3);
+          else
+            u.psW = want
+              ? Math.min(1, u.psW + h * 3.3)
+              : Math.max(0, u.psW - h * 3.3);
           if (u.psW > 0) active++;
         }
         // over the budget while lights cross over: the weakest fading-out lights give way
@@ -289,6 +364,16 @@ function stabilizeLights(game) {
   }
 
   let pruneT = 0;
+  // safety net for lights attached some other way (children.push, a subtree changed after its first attach): the scene
+  // is searched for untracked lights every few seconds (~0.3 ms for the whole scene)
+  let sweepAt = 0;
+  const sweepLights = (now) => {
+    if (now < sweepAt) {
+      return;
+    }
+    sweepAt = now + 3000;
+    scene.traverse(register);
+  };
   const prevBefore = scene.onBeforeRender;
   const prevAfter = scene.onAfterRender;
   scene.onBeforeRender = function onBeforeRender(renderer, sc, cam, rt) {
@@ -297,6 +382,7 @@ function stabilizeLights(game) {
       liveSpot.length = 0;
       const layers = cam.layers;
       restoreScaled(); // (a render that threw skipped onAfterRender: never compound the fade)
+      sweepLights(performance.now());
       const TL = trackedList();
       for (let ti = 0; ti < TL.length; ti++) {
         const l = TL[ti];
@@ -357,7 +443,10 @@ function stabilizeLights(game) {
   // scene.onBeforeRender, so they compiled with the spare lights still hidden (1 point / 0 spot instead of 16 / 4) and the
   // real program compiled synchronously on first draw (a drive measured 1.2-4.5 s of link stalls, frames up to 8.7 s).
   // compile now sees the same light set as the render. ?compilelights=0 = old behavior.
-  if (!(typeof location !== 'undefined' && /[?&]compilelights=0\b/.test(location.search))) {
+  if (!(
+    typeof location !== 'undefined' &&
+    /[?&]compilelights=0\b/.test(location.search)
+  )) {
     const r = game.renderer,
       comp0 = r.compile.bind(r);
     r.compile = function compile(sc, cam, target = null) {
@@ -396,7 +485,11 @@ function stabilizeLights(game) {
 // display refresh when the display runs at 90 Hz or more, so frames present at an even 16.7 ms.
 let pacingOn = false;
 function evenPacing(game) {
-  if (pacingOn || typeof window === 'undefined' || !window.requestAnimationFrame) {
+  if (
+    pacingOn ||
+    typeof window === 'undefined' ||
+    !window.requestAnimationFrame
+  ) {
     return false;
   }
   pacingOn = true;
@@ -423,7 +516,10 @@ function evenPacing(game) {
     d.sort((x, y) => x - y);
     const med = d[d.length >> 1];
     pace.hz = Math.round(1000 / med);
-    pace.on = pace.hz >= 90 && game.settings?.fpsLimit !== 0 && game.settings?.evenPacing !== false;
+    pace.on =
+      pace.hz >= 90 &&
+      game.settings?.fpsLimit !== 0 &&
+      game.settings?.evenPacing !== false;
   };
   nativeRAF(measure);
 
@@ -431,6 +527,22 @@ function evenPacing(game) {
   let ids = 0;
   let scheduled = false;
   let lastFire = 0;
+  // Nov 19 (user: the Mac is unusable while the game runs in the background): an unfocused window runs at about
+  // 10 fps and a hidden / minimized one at about 4 fps (the desktop app keeps rAF running in the background on
+  // purpose, so nothing else throttled it). ?bgfps=0 = full speed in the background.
+  // Nov 22 (agent S): never in the built-in benchmark (?bench=). A bench run whose window lost focus to another app
+  // (an agent's browser, a dialog) ran whole segments at ~105 ms a frame with the CPU idle: this throttle, not the game.
+  const BG_THROTTLE =
+    !/[?&]bgfps=0\b/.test(location.search) &&
+    !/[?&]bench=/.test(location.search);
+  let focused = true;
+  window.addEventListener('blur', () => {
+    focused = false;
+  });
+  window.addEventListener('focus', () => {
+    focused = true;
+  });
+  pace.background = 0;
   // perf (Nov 19): the boot-time probe ran during loading (slow frames) and could read a 120 Hz panel as 60 Hz; the refresh is
   // re-estimated all the time from the shortest native tick intervals (any 8.3 ms pair means a 120 Hz display)
   let lastNative = 0,
@@ -446,10 +558,14 @@ function evenPacing(game) {
           hzWin.sort((x, y) => x - y);
           const lo = hzWin[Math.floor(hzWin.length * 0.1)];
           const hz = Math.round(1000 / lo);
-          if (hz >= 90) {
+          // morning Nov 20: the bench reported a 40 Hz display on a 120 Hz panel. While the game runs slower than the
+          // display, the shortest tick interval is the frame time, not the refresh (a 120 Hz panel at 17-25 ms frames
+          // looks like 60 Hz), so a window only ever raises the estimate, and lowers it only when it saw ticks under
+          // 12 ms (a real refresh change, e.g. a move to another display, shows up as the lower rate at full speed).
+          if (hz >= pace.hz || hz >= 90) {
             pace.hz = hz;
             hzN = 0;
-          } else if (++hzN >= 8) {
+          } else if (lo < 12 && ++hzN >= 8) {
             pace.hz = hz;
             hzN = 0;
           }
@@ -465,7 +581,15 @@ function evenPacing(game) {
       game.settings?.fpsLimit !== 0 &&
       game.settings?.fpsLimit !== 120 &&
       game.settings?.evenPacing !== false;
-    if (pace.on && now - lastFire < 12.5) {
+    const hidden = BG_THROTTLE && document.visibilityState === 'hidden';
+    // Nov 22 (user filming; the game dropped to ~10 fps whenever another window had focus, e.g. this chat or the
+    // recorder): a visible window always runs at full speed. Only a hidden / minimized window is throttled.
+    // ?bgfps=unfocused brings back the old 10 fps cap for an unfocused window.
+    const unfocusedCap =
+      BG_THROTTLE && !focused && /[?&]bgfps=unfocused\b/.test(location.search);
+    const minGap = hidden ? 250 : unfocusedCap ? 100 : pace.on ? 12.5 : 0;
+    pace.background = hidden ? 2 : unfocusedCap ? 1 : 0;
+    if (now - lastFire < minGap) {
       pace.skipped++;
       scheduled = true;
       nativeRAF(pump);
@@ -508,7 +632,9 @@ function evenPacing(game) {
 // their shader programs have compiled in parallel (KHR_parallel_shader_compile through compileAsync), so a tile
 // that needs a new program no longer stalls a frame for 100-250 ms. Usually that takes a frame or two.
 let warmOn = false;
-const POPFIX = !(typeof location !== 'undefined' && /[?&]popfix=0/.test(location.search));
+const POPFIX = !(
+  typeof location !== 'undefined' && /[?&]popfix=0/.test(location.search)
+);
 function warmStreamedShaders(game) {
   const { renderer, scene, camera } = game;
   const root = game.city?.root;
@@ -541,7 +667,10 @@ function warmStreamedShaders(game) {
         }
         const hidden = [];
         o.traverse((m) => {
-          if ((m.isMesh || m.isInstancedMesh || m.isPoints || m.isLine) && m.layers.isEnabled(0)) {
+          if (
+            (m.isMesh || m.isInstancedMesh || m.isPoints || m.isLine) &&
+            m.layers.isEnabled(0)
+          ) {
             m.layers.disable(0);
             hidden.push(m);
           }
@@ -594,7 +723,8 @@ function warmStreamedShaders(game) {
               if (
                 mats.every((mt) => {
                   const p = mt && props.get(mt).currentProgram;
-                  return p && p.isReady && p.isReady();
+                  const poll = game.progPoll;
+                  return p && p.isReady && (poll ? poll.ok(p) : p.isReady());
                 })
               ) {
                 m.layers.enable(0);
@@ -633,7 +763,8 @@ function warmStreamedShaders(game) {
 // site (plain arrays and Float32Arrays), and that path boxes each double into a fresh heap number. A typed target now
 // takes one TypedArray.set (no per-element stores, no garbage); plain arrays keep the original. ?m4fast=0 = off.
 function fastMatrixToArray() {
-  if (typeof location !== 'undefined' && /[?&]m4fast=0\b/.test(location.search)) return false;
+  if (typeof location !== 'undefined' && /[?&]m4fast=0\b/.test(location.search))
+    return false;
   const P = THREE.Matrix4.prototype;
   if (P._psFast) return true;
   const orig = P.toArray;
@@ -648,7 +779,66 @@ function fastMatrixToArray() {
   return true;
 }
 
+// Safe compileAsync (Nov 22): three.js polls the compiled materials from a setTimeout and calls
+// properties.get(material).currentProgram.isReady(). A material disposed in between (a streamed tile unloaded mid warm-up
+// while teleporting) has no program any more, so that threw an uncaught TypeError from the timer and the promise never
+// resolved. Same behavior, but a material without a program (disposed, removed) counts as done and each check is guarded.
+// ?safecompile=0 = three.js's own.
+function safeCompileAsync(renderer) {
+  if (/[?&]safecompile=0\b/.test(globalThis.location?.search || ''))
+    return false;
+  if (!renderer?.compile || renderer.__psSafeCompile) return false;
+  renderer.__psSafeCompile = true;
+  const props = renderer.properties;
+  renderer.compileAsync = function (scene, camera, targetScene = null) {
+    let materials;
+    try {
+      materials = this.compile(scene, camera, targetScene);
+    } catch (e) {
+      console.warn('[perfGuards] compile', e);
+      return Promise.resolve(scene);
+    }
+    const parallel = !!renderer.extensions?.get?.(
+      'KHR_parallel_shader_compile',
+    );
+    return new Promise((resolve) => {
+      const check = () => {
+        for (const material of materials) {
+          let ready = true;
+          try {
+            const program = props.get(material)?.currentProgram;
+            // Nov 22: through the off-frame poller (perf/shaderGate.v2.js) when it exists: isReady() is a synchronous
+            // GPU-process round trip, and this timer polled every 10 ms while the GPU was busy
+            const poll = globalThis.game?.progPoll;
+            ready =
+              !program ||
+              !program.isReady ||
+              !program.program ||
+              (poll ? poll.ok(program) : program.isReady());
+          } catch (e) {
+            ready = true;
+          }
+          if (ready) materials.delete(material);
+        }
+        if (materials.size === 0) {
+          resolve(scene);
+          return;
+        }
+        setTimeout(check, globalThis.game?.progPoll ? 16 : 10);
+      };
+      if (parallel && !globalThis.game?.progPoll) check();
+      else setTimeout(check, 10);
+    });
+  };
+  return true;
+}
+
 export async function initV2(game) {
+  try {
+    safeCompileAsync(game.renderer);
+  } catch (e) {
+    console.warn('[perfGuards] safe compileAsync', e);
+  }
   try {
     fastMatrixToArray();
   } catch (e) {

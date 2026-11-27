@@ -189,10 +189,16 @@ export const ELECTRONICS = {
   fathomline: { name: 'Fathomline' },
   sondeo: { name: 'SONDEO' },
 };
-export const COOLERS = { glacera: { name: 'GLACERA' }, frionorte: { name: 'Frio Norte' } };
+export const COOLERS = {
+  glacera: { name: 'GLACERA' },
+  frionorte: { name: 'Frio Norte' },
+};
 export function resolveBrands(game) {
   const d = game?.design?.brands?.marine;
   return d
-    ? { BUILDERS: { ...BUILDERS, ...d.builders }, OUTBOARDS: { ...OUTBOARDS, ...d.outboards } }
+    ? {
+        BUILDERS: { ...BUILDERS, ...d.builders },
+        OUTBOARDS: { ...OUTBOARDS, ...d.outboards },
+      }
     : { BUILDERS, OUTBOARDS };
 }

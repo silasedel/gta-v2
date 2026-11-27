@@ -12,7 +12,9 @@ export function createRegion(game) {
     const k = Math.round(x / 32) * 100003 + Math.round(z / 32);
     let v = dCache.get(k);
     if (v === undefined) {
-      v = GL.test(city.districtAt(Math.round(x / 32) * 32, Math.round(z / 32) * 32) || '');
+      v = GL.test(
+        city.districtAt(Math.round(x / 32) * 32, Math.round(z / 32) * 32) || '',
+      );
       if (dCache.size > 200000) dCache.clear();
       dCache.set(k, v);
     }
@@ -22,12 +24,14 @@ export function createRegion(game) {
   function nearGlades(x, z, r = 400) {
     if (inGlades(x, z)) return true;
     for (let a = 0; a < 8; a++)
-      if (inGlades(x + Math.cos(a * 0.785) * r, z + Math.sin(a * 0.785) * r)) return true;
+      if (inGlades(x + Math.cos(a * 0.785) * r, z + Math.sin(a * 0.785) * r))
+        return true;
     return false;
   }
   const isWater = (x, z) => city.isWater(x, z);
   const ground = (x, z) => city.groundHeightAt(x, z, 3);
-  const layer = (x, z) => (city.terrain?.layerAt ? LK[city.terrain.layerAt(x, z)] : null);
+  const layer = (x, z) =>
+    city.terrain?.layerAt ? LK[city.terrain.layerAt(x, z)] : null;
   const wetLayer = (x, z) => {
     const k = layer(x, z);
     return k === 'sawgrass' || k === 'marsh' || k === 'damp';

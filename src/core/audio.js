@@ -15,18 +15,38 @@
 // Listens to game events: 'footstep','punch','hit','shot','crash'.
 // Engines read vehicle.model.{engine,maxRpm,idleRpm}, vehicle.rpm/gear/throttle/load/slip (CONTRACT3) with fallbacks.
 import { createRadioStreams } from '../audio/radio.js';
+import {
+  HOLD as GATE_HOLD,
+  FADE_OUT as GATE_FADE_OUT,
+  FADE_IN as GATE_FADE_IN,
+  HUSH_HOLD as GATE_HUSH_HOLD,
+  HUSH_OUT as GATE_HUSH_OUT,
+  HUSH_IN as GATE_HUSH_IN,
+} from '../audio/audioGate.js';
 import { createClubDJ } from '../audio/clubdj.js';
+import { createCraftAudio, craftKind } from '../audio/craft.js';
+import { createPoliceRadio } from '../audio/policeRadio.js';
+import {
+  createLoadingHush,
+  FLOOR as HUSH_FLOOR,
+} from '../audio/loadingHush.js';
 const NANLOG = { n: 0, first: null };
 (function guardAudioParams() {
-  if (typeof AudioParam === 'undefined' || AudioParam.prototype.__psGuard) return;
+  if (typeof AudioParam === 'undefined' || AudioParam.prototype.__psGuard)
+    return;
   const P = AudioParam.prototype;
   P.__psGuard = true;
   const note = (v) => {
     NANLOG.n++;
     if (!NANLOG.first) {
       NANLOG.first =
-        String(v) + ' @ ' + (new Error().stack || '').split('\n').slice(2, 5).join(' | ');
-      console.warn('[audio] non-finite AudioParam write ignored:', NANLOG.first);
+        String(v) +
+        ' @ ' +
+        (new Error().stack || '').split('\n').slice(2, 5).join(' | ');
+      console.warn(
+        '[audio] non-finite AudioParam write ignored:',
+        NANLOG.first,
+      );
     }
   };
   const d = Object.getOwnPropertyDescriptor(P, 'value');
@@ -46,7 +66,11 @@ const NANLOG = { n: 0, first: null };
   ]) {
     const f = P[m];
     P[m] = function (v, t, k) {
-      if (!Number.isFinite(v) || !Number.isFinite(t) || (k !== undefined && !Number.isFinite(k))) {
+      if (
+        !Number.isFinite(v) ||
+        !Number.isFinite(t) ||
+        (k !== undefined && !Number.isFinite(k))
+      ) {
         note(v);
         return this;
       }
@@ -60,6 +84,7 @@ const MIXK = {
   aiEngine: 0.2, // traffic engine voices (positional, full level inside 3.5 m)
   aiLoud: 2.2, // traffic supercars, sports and muscle cars
   ambInCar: 0.5, // ambience duck while the player drives
+  ambUnderVoice: 0.63, // ambience duck under dialogue (-4 dB)
   vehOut: 0.9, // vehicle bus make-up after its compressor / limiter
   bed: 0.6, // ambience bed send (beds are normalized to -23 LUFS)
   amb: 1, // ambience bus base
@@ -84,7 +109,16 @@ export function createAudio(game) {
     uiBus = null,
     musicBus = null;
   let menuBus = null;
+  let craft = null,
+    policeRadio = null;
   const menuDuck = { on: false }; // [main-menu hook] title-screen radio skips the world duck
+  // [loading-hush hook] the world path under the loading black (src/audio/loadingHush.js): the gain after worldG
+  let hushG = null;
+  const hush = createLoadingHush({
+    getCtx: () => ctx,
+    getNode: () => hushG,
+  });
+  let radioScoreK = 1; // [music-nov20 hook] the car radio under the story score (src/audio/score.v2.js): 0..1
   let radioBus = null,
     voiceBus = null,
     vehOut = null,
@@ -125,7 +159,9 @@ export function createAudio(game) {
   // test/automation mute: ?mute in the URL or localStorage 'ps-mute' = '1' keeps master gain at 0
   let MUTED = false;
   try {
-    MUTED = /[?&]mute\b/.test(location.search) || localStorage.getItem('ps-mute') === '1';
+    MUTED =
+      /[?&]mute\b/.test(location.search) ||
+      localStorage.getItem('ps-mute') === '1';
   } catch (e) {
     /* */
   }
@@ -153,9 +189,16 @@ export function createAudio(game) {
     b.buf.set(file, null);
     fetch(`/assets/audio/${cat}/${file}`)
       .then((r) => (r.ok ? r.arrayBuffer() : null))
-      .then((ab) => ab && new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej)))
+      .then(
+        (ab) =>
+          ab && new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej)),
+      )
       .then((x) => {
-        if (x) b.buf.set(file, x);
+        if (x) {
+          b.buf.set(file, x);
+          bankBytes += x.length * x.numberOfChannels * 4;
+          bankUse.set(x, bankNow());
+        }
       })
       .catch(() => {
         /* synth fallback */
@@ -180,13 +223,62 @@ export function createAudio(game) {
       }
     }
     if (!n) return null;
-    const [buf, i] = ok[Math.floor(Math.random() * ok.length)];
+    // no variant twice in a row when there are three or more (repeats are what makes a sound feel canned)
+    let pickI = Math.floor(Math.random() * ok.length);
+    if (ok.length >= 3 && ok[pickI][1] === b.last?.[key])
+      pickI = (pickI + 1) % ok.length;
+    const [buf, i] = ok[pickI];
+    bankUse.set(buf, bankNow());
+    b.last ||= {};
+    b.last[key] = i;
     return { buf, e, i };
   }
+  // crash pass (Nov 21): decoded recordings stayed in memory for good. Decoded at the context rate as 32-bit float,
+  // the banks are ~10x their files (ambience 433 MB, vehicles 139 MB if all of it is ever heard): a soak through the
+  // intro, interiors and a drive held 700 MB of decoded audio. Past BANK_CAP, the least recently played recordings of
+  // the lazily loaded banks (not the small preloaded footsteps / voices / combat sets) are dropped once unused for
+  // BANK_IDLE_S; a source still playing keeps its buffer until it ends, and a dropped recording loads again when asked
+  // for. ?audiocap=0 = keep everything (old).
+  const BANK_CAP = /[?&]audiocap=0\b/.test(globalThis.location?.search || '')
+    ? Infinity
+    : 160 * 1048576;
+  const BANK_IDLE_S = 90;
+  const BANK_KEEP = new Set(['footsteps', 'voices', 'combat']);
+  let bankBytes = 0;
+  const bankUse = new WeakMap(); // AudioBuffer -> last time handed out (ms)
+  const bankNow = () => performance.now();
+  function pruneBanks() {
+    if (bankBytes <= BANK_CAP) return;
+    const idle = bankNow() - BANK_IDLE_S * 1000;
+    const list = [];
+    for (const cat in BANK) {
+      if (BANK_KEEP.has(cat)) continue;
+      for (const [file, x] of BANK[cat].buf)
+        if (x && (bankUse.get(x) ?? 0) < idle)
+          list.push([cat, file, x, bankUse.get(x) ?? 0]);
+    }
+    list.sort((a, b) => a[3] - b[3]);
+    for (const [cat, file, x] of list) {
+      if (bankBytes <= BANK_CAP * 0.8) break;
+      BANK[cat].buf.delete(file);
+      bankBytes -= x.length * x.numberOfChannels * 4;
+      bankStats.dropped++;
+    }
+  }
+  const bankStats = { dropped: 0 };
+  setInterval(() => {
+    try {
+      pruneBanks();
+    } catch (e) {
+      /* never break audio */
+    }
+    bankStats.mb = Math.round(bankBytes / 1048576);
+  }, 10000);
   function preload(cat, filter) {
     const b = bank(cat);
     b.p.then(() => {
-      for (const k of Object.keys(b.idx)) if (!filter || filter(k)) getVar(cat, k);
+      for (const k of Object.keys(b.idx))
+        if (!filter || filter(k)) getVar(cat, k);
     });
   }
   // play a real recording into dst; false if not (yet) available
@@ -215,8 +307,12 @@ export function createAudio(game) {
     g.gain.value = gain * (v.e.gain ?? 1) * (v.e.norm?.[v.i] ?? 1);
     n.connect(g).connect(dst);
     s.start(t);
+    // the last 64 recordings played (audio.debug.recent: tests check which sounds an event actually reached)
+    recent.push(cat + ':' + v.e.files[v.i]);
+    if (recent.length > 64) recent.shift();
     return true;
   }
+  const recent = [];
   const SAMPLE_FILES = {
     i4_idle: 'engines/i4_idle',
     i4_mid: 'engines/i4_mid',
@@ -246,7 +342,10 @@ export function createAudio(game) {
     for (const [k, f] of Object.entries(SAMPLE_FILES)) {
       fetch(`/assets/audio/${f}.wav`)
         .then((r) => (r.ok ? r.arrayBuffer() : null))
-        .then((ab) => ab && new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej)))
+        .then(
+          (ab) =>
+            ab && new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej)),
+        )
         .then((b) => {
           if (b) BUF[k] = b;
         })
@@ -263,7 +362,11 @@ export function createAudio(game) {
   let volume = 0.5;
 
   function makeNoise(seconds, brown) {
-    const n = ctx.createBuffer(1, Math.floor(ctx.sampleRate * seconds), ctx.sampleRate);
+    const n = ctx.createBuffer(
+      1,
+      Math.floor(ctx.sampleRate * seconds),
+      ctx.sampleRate,
+    );
     const d = n.getChannelData(0);
     let b = 0;
     for (let i = 0; i < d.length; i++) {
@@ -280,7 +383,8 @@ export function createAudio(game) {
     const b = ctx.createBuffer(2, len, ctx.sampleRate);
     for (let c = 0; c < 2; c++) {
       const d = b.getChannelData(c);
-      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+      for (let i = 0; i < len; i++)
+        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
     }
     return b;
   }
@@ -291,11 +395,22 @@ export function createAudio(game) {
   // never plays. When frames stop (main-thread stall, loading or GC hitch, a blocked tab) nothing renews it and the audio
   // thread fades everything out by itself, which works even when no JavaScript can run. The first frame after a stall
   // fades back in over FREEZE_IN s. ?freezemute=0 = off. game.audio.freeze = { gain(), stalls, on }.
-  const FREEZE_HOLD = 0.2,
-    FREEZE_OUT = 0.03,
-    FREEZE_IN = 0.15;
+  // user (Nov 22): "audio cutting in and out, making the cutscenes terrible": 0.2 s muted every slow frame. Same
+  // constants as the audio gate now (hold 1.5 s, soft fade), so only a real freeze goes quiet.
+  const FREEZE_HOLD = GATE_HOLD,
+    FREEZE_OUT = GATE_FADE_OUT,
+    FREEZE_IN = GATE_FADE_IN;
+  // under the loading black a long frame is expected and nothing is on screen: hold longer and fade slowly, so the
+  // stalls of the ready gate (model parsing, shader compiles) do not chop the music in and out
+  // [loading-hush hook]
+  const HUSH_HOLD = GATE_HUSH_HOLD,
+    HUSH_OUT = GATE_HUSH_OUT,
+    HUSH_IN = GATE_HUSH_IN;
   const freeze = {
-    on: !(typeof location !== 'undefined' && /[?&]freezemute=0/.test(location.search)),
+    on: !(
+      typeof location !== 'undefined' &&
+      /[?&]freezemute=0/.test(location.search)
+    ),
     node: null,
     stalls: 0,
     last: 0,
@@ -329,27 +444,35 @@ export function createAudio(game) {
           return;
         }
         let cur = 1;
+        // the constants the last renewal scheduled with (a stall is measured against what was scheduled)
+        const was = freeze.soft;
+        const HOLD = was ? HUSH_HOLD : FREEZE_HOLD;
+        const OUT = was ? HUSH_OUT : FREEZE_OUT;
+        const IN = was ? HUSH_IN : FREEZE_IN;
         if (!freeze.held && freeze.last > 0) {
           const gap = t - freeze.last;
-          if (gap >= FREEZE_HOLD + FREEZE_OUT) {
+          if (gap >= HOLD + OUT) {
             cur = 0;
             freeze.stalls++;
-            freeze.recEnd = t + FREEZE_IN;
+            freeze.recEnd = t + IN;
           } // the fade-out played out: start the fade-in
-          else if (gap > FREEZE_HOLD) {
-            cur = 1 - (gap - FREEZE_HOLD) / FREEZE_OUT;
-            freeze.recEnd = t + FREEZE_IN * (1 - cur);
+          else if (gap > HOLD) {
+            cur = 1 - (gap - HOLD) / OUT;
+            freeze.recEnd = t + IN * (1 - cur);
           } // caught mid-fade
-          else if (t < freeze.recEnd) cur = 1 - (freeze.recEnd - t) / FREEZE_IN; // still fading back in
+          else if (t < freeze.recEnd) cur = 1 - (freeze.recEnd - t) / IN; // still fading back in
         }
         freeze.held = false;
         freeze.last = t;
-        const end = Math.max(freeze.recEnd, t + FREEZE_HOLD);
+        freeze.soft = hush.on;
+        const hold = freeze.soft ? HUSH_HOLD : FREEZE_HOLD;
+        const out = freeze.soft ? HUSH_OUT : FREEZE_OUT;
+        const end = Math.max(freeze.recEnd, t + hold);
         g.cancelScheduledValues(t);
         g.setValueAtTime(Math.max(0, Math.min(1, cur)), t);
         if (t < freeze.recEnd) g.linearRampToValueAtTime(1, freeze.recEnd);
         g.setValueAtTime(1, end);
-        g.linearRampToValueAtTime(0, end + FREEZE_OUT);
+        g.linearRampToValueAtTime(0, end + out);
       } catch (e) {
         /* */
       }
@@ -378,7 +501,10 @@ export function createAudio(game) {
       if (ctx.state === 'suspended') ctx.resume();
       return;
     }
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    // 'playback': a bigger render buffer, so a busy renderer does not underrun (user, Nov 22: audio cut out)
+    ctx = new (window.AudioContext || window.webkitAudioContext)({
+      latencyHint: 'playback',
+    });
     setTimeout(() => {
       try {
         loadFile('ui', 'soft_button.wav');
@@ -419,9 +545,12 @@ export function createAudio(game) {
     masterComp = comp;
     masterMakeup = ctx.createGain();
     masterMakeup.gain.value = 1;
+    hushG = ctx.createGain();
+    hushG.gain.value = hush.on ? HUSH_FLOOR : 1;
     master
       .connect(worldLP)
       .connect(worldG)
+      .connect(hushG) // [loading-hush hook]
       .connect(comp)
       .connect(masterMakeup)
       .connect(lim)
@@ -568,13 +697,39 @@ export function createAudio(game) {
     wg2.gain.value = 0;
     w2.connect(wf2).connect(wg2).connect(carBus._wind);
     eng = { cabin, wg, wf, wg2, ambG, ambF, wvG, wvF, wvP };
+    // boats / aircraft engines and the police radio (src/audio/craft.js, policeRadio.js)
+    const extApi = {
+      game,
+      ctx,
+      vehBus,
+      carBus,
+      ambBus,
+      camVel,
+      panner,
+      setPos,
+      getVar,
+      hasKey,
+      real,
+      out,
+    };
+    craft = createCraftAudio(extApi);
+    policeRadio = createPoliceRadio(extApi);
     loadSamples();
     // real banks: footsteps + combat fully preloaded (small); vehicles one-shots; ambience lazily per zone
     preload('footsteps');
     preload('voices');
     bank('venues');
     preload('combat');
-    preload('vehicles', (k) => !/_(idle|low|mid|high|off_low|off_high)$/.test(k));
+    // one-shots only: loops (engines, fire, boats, the police radio) and the long aircraft one-shots load on demand
+    bank('vehicles').p.then(() => {
+      const idx = BANK.vehicles.idx || {};
+      for (const k of Object.keys(idx)) {
+        const lazy =
+          idx[k].loop || /_(idle|low|mid|high|off_low|off_high)$/.test(k);
+        if (!lazy && !/^(jet_|prop_)/.test(k)) getVar('vehicles', k);
+      }
+      getVar('vehicles', 'fire_car_loop'); // a fire must not start on the synthesized stand-in
+    });
     bank('ambience').p.then(() => {
       getVar('ambience', 'ir_medium_room');
       getVar('ambience', 'ir_small_room');
@@ -591,7 +746,8 @@ export function createAudio(game) {
   if (typeof document !== 'undefined') {
     document.addEventListener('visibilitychange', () => {
       const offline =
-        typeof OfflineAudioContext !== 'undefined' && ctx instanceof OfflineAudioContext;
+        typeof OfflineAudioContext !== 'undefined' &&
+        ctx instanceof OfflineAudioContext;
       if (!ctx || offline) return;
       if (document.hidden) {
         const keepPlaying = game.settings?.muteOnFocusLoss === false;
@@ -638,7 +794,11 @@ export function createAudio(game) {
     busVol[key] = x;
     if (!ctx) return true;
     const node = key === 'vehicles' ? vehOut : busNode(key);
-    node?.gain.setTargetAtTime(x * busBase(key), ctx.currentTime, 0.05);
+    node?.gain.setTargetAtTime(
+      x * busBase(key) * (key === 'radio' ? radioScoreK : 1), // [music-nov20 hook]
+      ctx.currentTime,
+      0.05,
+    );
     if (key === 'music' && menuBus)
       menuBus.gain.setTargetAtTime(x * busBase(key), ctx.currentTime, 0.05); // [main-menu hook]
     return true;
@@ -668,7 +828,8 @@ export function createAudio(game) {
     // mono: fold the master down to one channel; other modes keep stereo
     try {
       const d = ctx.destination;
-      const want = outMode.output === 'mono' ? 1 : Math.min(2, d.maxChannelCount || 2);
+      const want =
+        outMode.output === 'mono' ? 1 : Math.min(2, d.maxChannelCount || 2);
       if (d.channelCount !== want) d.channelCount = want;
       d.channelInterpretation = 'speakers';
     } catch (e) {
@@ -682,7 +843,8 @@ export function createAudio(game) {
     const A = S.audio;
     if (A) {
       for (const k of Object.keys(busVol)) {
-        if (typeof A[k] === 'number' && Math.abs(A[k] - busVol[k]) > 1e-4) setBusVolume(k, A[k]);
+        if (typeof A[k] === 'number' && Math.abs(A[k] - busVol[k]) > 1e-4)
+          setBusVolume(k, A[k]);
       }
     }
     const output = S.audioOutput || 'headphones';
@@ -741,7 +903,11 @@ export function createAudio(game) {
     // distance air absorption: far shots/explosions lose their crack (lowpass falls with distance)
     if (o.far && o.position && game.camera) {
       const c = game.camera.position,
-        d = Math.hypot(o.position.x - c.x, (o.position.y ?? 1) - c.y, o.position.z - c.z);
+        d = Math.hypot(
+          o.position.x - c.x,
+          (o.position.y ?? 1) - c.y,
+          o.position.z - c.z,
+        );
       if (d > 15) {
         const lp = ctx.createBiquadFilter();
         lp.type = 'lowpass';
@@ -796,7 +962,10 @@ export function createAudio(game) {
     fl.frequency.setValueAtTime(freq, t);
     fl.Q.value = q;
     if (freqEnd)
-      fl.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), t + attack + decay);
+      fl.frequency.exponentialRampToValueAtTime(
+        Math.max(20, freqEnd),
+        t + attack + decay,
+      );
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(gain, t + attack);
@@ -809,13 +978,25 @@ export function createAudio(game) {
   function tone(
     dst,
     t,
-    { type = 'sine', f0 = 200, f1 = null, attack = 0.002, decay = 0.2, gain = 1, detune = 0 },
+    {
+      type = 'sine',
+      f0 = 200,
+      f1 = null,
+      attack = 0.002,
+      decay = 0.2,
+      gain = 1,
+      detune = 0,
+    },
   ) {
     const o = ctx.createOscillator();
     o.type = type;
     o.detune.value = detune;
     o.frequency.setValueAtTime(f0, t);
-    if (f1) o.frequency.exponentialRampToValueAtTime(Math.max(10, f1), t + attack + decay);
+    if (f1)
+      o.frequency.exponentialRampToValueAtTime(
+        Math.max(10, f1),
+        t + attack + decay,
+      );
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(gain, t + attack);
@@ -862,15 +1043,37 @@ export function createAudio(game) {
   const STEP = {
     concrete(d, t, run) {
       // sharp heel tap + scuff
-      burst(d, t, { type: 'bandpass', freq: rnd(2600, 3400), q: 1.4, decay: 0.035, gain: 0.9 });
+      burst(d, t, {
+        type: 'bandpass',
+        freq: rnd(2600, 3400),
+        q: 1.4,
+        decay: 0.035,
+        gain: 0.9,
+      });
       tone(d, t, { f0: rnd(150, 180), f1: 70, decay: 0.05, gain: 0.5 });
-      burst(d, t + 0.035, { type: 'highpass', freq: 3500, decay: run ? 0.06 : 0.04, gain: 0.18 });
+      burst(d, t + 0.035, {
+        type: 'highpass',
+        freq: 3500,
+        decay: run ? 0.06 : 0.04,
+        gain: 0.18,
+      });
     },
     asphalt(d, t, run) {
       // duller, grittier
-      burst(d, t, { type: 'bandpass', freq: rnd(1100, 1500), q: 0.9, decay: 0.05, gain: 0.8 });
+      burst(d, t, {
+        type: 'bandpass',
+        freq: rnd(1100, 1500),
+        q: 0.9,
+        decay: 0.05,
+        gain: 0.8,
+      });
       tone(d, t, { f0: rnd(120, 140), f1: 60, decay: 0.06, gain: 0.45 });
-      burst(d, t + 0.02, { type: 'highpass', freq: 5000, decay: 0.05, gain: 0.25 });
+      burst(d, t + 0.02, {
+        type: 'highpass',
+        freq: 5000,
+        decay: 0.05,
+        gain: 0.25,
+      });
     },
     sand(d, t, run) {
       // soft crunchy shh: granular high bursts, slow attack
@@ -947,8 +1150,18 @@ export function createAudio(game) {
     metal(d, t, run) {
       // clang ring
       for (const fq of [820, 1310, 2140, 3170])
-        tone(d, t, { f0: fq * rnd(0.97, 1.03), decay: rnd(0.15, 0.3), gain: 0.12 });
-      burst(d, t, { type: 'bandpass', freq: 2500, q: 2, decay: 0.03, gain: 0.6 });
+        tone(d, t, {
+          f0: fq * rnd(0.97, 1.03),
+          decay: rnd(0.15, 0.3),
+          gain: 0.12,
+        });
+      burst(d, t, {
+        type: 'bandpass',
+        freq: 2500,
+        q: 2,
+        decay: 0.03,
+        gain: 0.6,
+      });
     },
     water(d, t, run) {
       // slosh
@@ -1016,7 +1229,13 @@ export function createAudio(game) {
     impact_wood(d, t, o) {
       const k = Math.min(1, Math.max(0.15, o.strength ?? 0.5));
       tone(d, t, { f0: 180, f1: 90, decay: 0.12, gain: 0.7 * k });
-      burst(d, t, { type: 'lowpass', freq: 1400, decay: 0.08, gain: 0.9 * k, brown: true });
+      burst(d, t, {
+        type: 'lowpass',
+        freq: 1400,
+        decay: 0.08,
+        gain: 0.9 * k,
+        brown: true,
+      });
       for (let i = 0; i < 4 + Math.round(4 * k); i++)
         burst(d, t + 0.01 + Math.random() * 0.18, {
           type: 'bandpass',
@@ -1041,13 +1260,31 @@ export function createAudio(game) {
     impact_thud(d, t, o) {
       const k = Math.min(1, Math.max(0.2, o.strength ?? 0.6));
       tone(d, t, { f0: 70, f1: 38, decay: 0.3, gain: 1.4 * k });
-      burst(d, t, { type: 'lowpass', freq: 700, decay: 0.16, gain: 1.1 * k, brown: true });
+      burst(d, t, {
+        type: 'lowpass',
+        freq: 700,
+        decay: 0.16,
+        gain: 1.1 * k,
+        brown: true,
+      });
     },
     punch_hit(d, t) {
       // meaty thud
       tone(d, t, { f0: 110, f1: 40, decay: 0.18, gain: 1.4 });
-      burst(d, t, { type: 'lowpass', freq: 900, decay: 0.09, gain: 1.2, brown: true });
-      burst(d, t, { type: 'bandpass', freq: 2500, q: 1, decay: 0.025, gain: 0.6 });
+      burst(d, t, {
+        type: 'lowpass',
+        freq: 900,
+        decay: 0.09,
+        gain: 1.2,
+        brown: true,
+      });
+      burst(d, t, {
+        type: 'bandpass',
+        freq: 2500,
+        q: 1,
+        decay: 0.025,
+        gain: 0.6,
+      });
     },
     punch_swing(d, t) {
       burst(d, t, {
@@ -1061,9 +1298,21 @@ export function createAudio(game) {
       });
     },
     bullet_hit_flesh(d, t) {
-      burst(d, t, { type: 'bandpass', freq: 700, q: 1.2, decay: 0.07, gain: 1.4 });
+      burst(d, t, {
+        type: 'bandpass',
+        freq: 700,
+        q: 1.2,
+        decay: 0.07,
+        gain: 1.4,
+      });
       tone(d, t, { f0: 90, f1: 45, decay: 0.12, gain: 0.9 });
-      burst(d, t + 0.01, { type: 'lowpass', freq: 1500, freqEnd: 300, decay: 0.12, gain: 0.5 });
+      burst(d, t + 0.01, {
+        type: 'lowpass',
+        freq: 1500,
+        freqEnd: 300,
+        decay: 0.12,
+        gain: 0.5,
+      });
     },
     bullet_hit_world(d, t) {
       burst(d, t, { type: 'highpass', freq: 2500, decay: 0.05, gain: 0.9 });
@@ -1083,8 +1332,21 @@ export function createAudio(game) {
         tone(d, t, { f0: 130, f1: 45, decay: 0.14, gain: 0.9 });
         return;
       }
-      burst(d, t, { type: 'highpass', freq: 200, attack: 0.0005, decay: 0.012, gain: 2.5 });
-      burst(d, t, { type: 'bandpass', freq: 1400, q: 0.8, attack: 0.001, decay: 0.12, gain: 1.6 });
+      burst(d, t, {
+        type: 'highpass',
+        freq: 200,
+        attack: 0.0005,
+        decay: 0.012,
+        gain: 2.5,
+      });
+      burst(d, t, {
+        type: 'bandpass',
+        freq: 1400,
+        q: 0.8,
+        attack: 0.001,
+        decay: 0.12,
+        gain: 1.6,
+      });
       tone(d, t, { f0: 140, f1: 45, decay: 0.16, gain: 1.4 });
       burst(d, t + 0.02, {
         type: 'lowpass',
@@ -1110,14 +1372,28 @@ export function createAudio(game) {
         tone(d, t, { f0: 170, f1: 70, decay: 0.07, gain: 0.6 });
         return;
       }
-      burst(d, t, { type: 'highpass', freq: 400, attack: 0.0005, decay: 0.008, gain: 2.0 });
-      burst(d, t, { type: 'bandpass', freq: 2100, q: 1, attack: 0.001, decay: 0.06, gain: 1.3 });
+      burst(d, t, {
+        type: 'highpass',
+        freq: 400,
+        attack: 0.0005,
+        decay: 0.008,
+        gain: 2.0,
+      });
+      burst(d, t, {
+        type: 'bandpass',
+        freq: 2100,
+        q: 1,
+        attack: 0.001,
+        decay: 0.06,
+        gain: 1.3,
+      });
       tone(d, t, { f0: 180, f1: 70, decay: 0.08, gain: 0.9 });
     },
     microsmg(d, t) {
       // snappier, thinner
       const s = pick('auto_b', 'pistol_b');
-      if (s && samp(d, t, s, { rate: rnd(1.12, 1.22), gain: 0.85, hp: 180 })) return;
+      if (s && samp(d, t, s, { rate: rnd(1.12, 1.22), gain: 0.85, hp: 180 }))
+        return;
       SFX.smg(d, t);
     },
     rifle(d, t) {
@@ -1157,16 +1433,41 @@ export function createAudio(game) {
         brown: true,
       });
       if (!a && !b) {
-        burst(d, t, { type: 'highpass', freq: 300, attack: 0.0005, decay: 0.02, gain: 3 });
-        burst(d, t, { type: 'bandpass', freq: 1100, q: 0.6, decay: 0.3, gain: 2 });
+        burst(d, t, {
+          type: 'highpass',
+          freq: 300,
+          attack: 0.0005,
+          decay: 0.02,
+          gain: 3,
+        });
+        burst(d, t, {
+          type: 'bandpass',
+          freq: 1100,
+          q: 0.6,
+          decay: 0.3,
+          gain: 2,
+        });
       }
     },
     shotgun(d, t, o) {
       const a = samp(d, t, 'rifle_a', { rate: rnd(0.68, 0.74), gain: 1.2 });
       if (a) samp(d, t, 'heavy_a', { rate: 0.62, gain: 0.7, lp: 2500 });
       else {
-        burst(d, t, { type: 'highpass', freq: 120, attack: 0.0005, decay: 0.02, gain: 3 });
-        burst(d, t, { type: 'bandpass', freq: 900, q: 0.6, attack: 0.002, decay: 0.25, gain: 2 });
+        burst(d, t, {
+          type: 'highpass',
+          freq: 120,
+          attack: 0.0005,
+          decay: 0.02,
+          gain: 3,
+        });
+        burst(d, t, {
+          type: 'bandpass',
+          freq: 900,
+          q: 0.6,
+          attack: 0.002,
+          decay: 0.25,
+          gain: 2,
+        });
       }
       tone(d, t, { f0: 85, f1: 30, decay: 0.35, gain: 2 });
       burst(d, t + 0.03, {
@@ -1178,8 +1479,20 @@ export function createAudio(game) {
         brown: true,
       });
       if (o?.noPump) return;
-      burst(d, t + 0.45, { type: 'bandpass', freq: 1800, q: 4, decay: 0.03, gain: 0.25 }); // pump
-      burst(d, t + 0.58, { type: 'bandpass', freq: 1400, q: 4, decay: 0.04, gain: 0.3 });
+      burst(d, t + 0.45, {
+        type: 'bandpass',
+        freq: 1800,
+        q: 4,
+        decay: 0.03,
+        gain: 0.25,
+      }); // pump
+      burst(d, t + 0.58, {
+        type: 'bandpass',
+        freq: 1400,
+        q: 4,
+        decay: 0.04,
+        gain: 0.3,
+      });
     },
     sawnoff(d, t) {
       SFX.shotgun(d, t, { noPump: true });
@@ -1211,14 +1524,44 @@ export function createAudio(game) {
     },
     reload(d, t) {
       // mag out, mag in, slide
-      burst(d, t, { type: 'bandpass', freq: 2400, q: 5, decay: 0.03, gain: 0.5 });
+      burst(d, t, {
+        type: 'bandpass',
+        freq: 2400,
+        q: 5,
+        decay: 0.03,
+        gain: 0.5,
+      });
       if (!samp(d, t + 0.28, 'mech_a', { rate: 1.6, gain: 0.5, hp: 600 }))
-        burst(d, t + 0.28, { type: 'bandpass', freq: 1200, q: 3, decay: 0.06, gain: 0.6 });
-      burst(d, t + 0.55, { type: 'bandpass', freq: 3200, q: 6, decay: 0.025, gain: 0.6 });
-      burst(d, t + 0.62, { type: 'bandpass', freq: 1800, q: 4, decay: 0.04, gain: 0.5 });
+        burst(d, t + 0.28, {
+          type: 'bandpass',
+          freq: 1200,
+          q: 3,
+          decay: 0.06,
+          gain: 0.6,
+        });
+      burst(d, t + 0.55, {
+        type: 'bandpass',
+        freq: 3200,
+        q: 6,
+        decay: 0.025,
+        gain: 0.6,
+      });
+      burst(d, t + 0.62, {
+        type: 'bandpass',
+        freq: 1800,
+        q: 4,
+        decay: 0.04,
+        gain: 0.5,
+      });
     },
     empty(d, t) {
-      burst(d, t, { type: 'bandpass', freq: 3800, q: 8, decay: 0.02, gain: 0.7 });
+      burst(d, t, {
+        type: 'bandpass',
+        freq: 3800,
+        q: 8,
+        decay: 0.02,
+        gain: 0.7,
+      });
       tone(d, t, { f0: 2400, f1: 1800, decay: 0.03, gain: 0.08 });
     },
     ricochet(d, t) {
@@ -1232,7 +1575,10 @@ export function createAudio(game) {
       });
     },
     car_crash(d, t, o) {
-      const k = Math.min(1, Math.max(0.15, o.impulse ? o.impulse / 15000 : (o.strength ?? 0.6)));
+      const k = Math.min(
+        1,
+        Math.max(0.15, o.impulse ? o.impulse / 15000 : (o.strength ?? 0.6)),
+      );
       tone(d, t, { f0: 70, f1: 30, decay: 0.3 + k * 0.3, gain: 1.5 * k + 0.3 });
       burst(d, t, {
         type: 'lowpass',
@@ -1280,7 +1626,13 @@ export function createAudio(game) {
         });
     },
     door(d, t) {
-      burst(d, t, { type: 'bandpass', freq: 2200, q: 6, decay: 0.03, gain: 0.6 }); // latch
+      burst(d, t, {
+        type: 'bandpass',
+        freq: 2200,
+        q: 6,
+        decay: 0.03,
+        gain: 0.6,
+      }); // latch
       burst(d, t + 0.06, {
         type: 'bandpass',
         freq: rnd(400, 600),
@@ -1290,11 +1642,23 @@ export function createAudio(game) {
         gain: 0.25,
       }); // swing
       tone(d, t + 0.32, { f0: 120, f1: 60, decay: 0.12, gain: 0.7 }); // close thump
-      burst(d, t + 0.32, { type: 'bandpass', freq: 250, q: 5, decay: 0.12, gain: 1.2 });
+      burst(d, t + 0.32, {
+        type: 'bandpass',
+        freq: 250,
+        q: 5,
+        decay: 0.12,
+        gain: 1.2,
+      });
     },
     cash(d, t) {
       // register: drawer + bell
-      burst(d, t, { type: 'bandpass', freq: 1500, q: 3, decay: 0.04, gain: 0.6 });
+      burst(d, t, {
+        type: 'bandpass',
+        freq: 1500,
+        q: 3,
+        decay: 0.04,
+        gain: 0.6,
+      });
       burst(d, t + 0.05, {
         type: 'bandpass',
         freq: 400,
@@ -1346,7 +1710,14 @@ export function createAudio(game) {
       vib.start(t);
       o.stop(t + 1.2);
       vib.stop(t + 1.2);
-      burst(d, t, { type: 'bandpass', freq: 3000, q: 1, attack: 0.05, decay: 0.9, gain: 0.08 });
+      burst(d, t, {
+        type: 'bandpass',
+        freq: 3000,
+        q: 1,
+        attack: 0.05,
+        decay: 0.9,
+        gain: 0.08,
+      });
     },
     splash(d, t, o) {
       const k = o.volume ?? 1;
@@ -1358,7 +1729,13 @@ export function createAudio(game) {
         decay: 0.55,
         gain: 1.2,
       });
-      burst(d, t, { type: 'highpass', freq: 2500, attack: 0.005, decay: 0.3, gain: 0.5 });
+      burst(d, t, {
+        type: 'highpass',
+        freq: 2500,
+        attack: 0.005,
+        decay: 0.3,
+        gain: 0.5,
+      });
       tone(d, t, { f0: 120, f1: 50, decay: 0.2, gain: 0.6 * k });
       for (let i = 0; i < 10; i++)
         tone(d, t + 0.1 + Math.random() * 0.6, {
@@ -1420,7 +1797,8 @@ export function createAudio(game) {
           brown: true,
         });
       tone(d, t, { f0: 90, f1: 40, decay: 0.12, gain: 1.2 });
-      for (let i = 0; i < 3; i++) crackle(d, t + 0.06 + i * rnd(0.04, 0.09), rnd(0.3, 0.7));
+      for (let i = 0; i < 3; i++)
+        crackle(d, t + 0.06 + i * rnd(0.04, 0.09), rnd(0.3, 0.7));
     },
     crackle(d, t) {
       crackle(d, t, 1);
@@ -1446,7 +1824,13 @@ export function createAudio(game) {
     },
     heartbeat(d, t) {
       tone(d, t, { f0: 62, f1: 40, attack: 0.01, decay: 0.16, gain: 0.9 });
-      tone(d, t + 0.22, { f0: 55, f1: 38, attack: 0.01, decay: 0.2, gain: 0.6 });
+      tone(d, t + 0.22, {
+        f0: 55,
+        f1: 38,
+        attack: 0.01,
+        decay: 0.2,
+        gain: 0.6,
+      });
     },
     whistle(d, t) {
       tone(d, t, { f0: 2400, f1: 2600, attack: 0.02, decay: 0.3, gain: 0.15 });
@@ -1593,7 +1977,7 @@ export function createAudio(game) {
     horn: 8,
     backfire: 8,
   };
-  for (const k of ['grenade', 'rocket']) {
+  for (const k of ['grenade', 'rocket', 'car_explosion']) {
     ROOM[k] = ROOM.explosion;
     ECHO[k] = ECHO.explosion;
     REF[k] = REF.explosion;
@@ -1609,10 +1993,51 @@ export function createAudio(game) {
     ECHO[k] = ECHO[b];
     REF[k] = REF[b];
   }
-  const FAR = new Set([...GUNS, 'car_crash', 'backfire', 'crackle']);
+  // suppressed shots: a little room, hardly any echo off the street; the fatal layer sits with the body hits
+  Object.assign(ROOM, {
+    gun_suppressed: 0.35,
+    fatal_hit: 0.3,
+    punch_hard: 0.3,
+  });
+  Object.assign(ECHO, { gun_suppressed: 0.12 });
+  Object.assign(REF, { gun_suppressed: 6, fatal_hit: 4, metal_impact: 8 });
+  const FAR = new Set([
+    ...GUNS,
+    'car_crash',
+    'backfire',
+    'crackle',
+    'car_explosion',
+  ]);
+
+  // ---- far explosions ----
+  // A blast more than FAR_BLAST m away: the distant recording (low rumble, no debris), arriving late by the speed of
+  // sound (capped at 1.2 s), low-passed by out()'s air absorption, and a duller slapback off the buildings after it.
+  const FAR_BLAST = 140;
+  function distToCam(p) {
+    const c = game.camera?.position;
+    if (!p || !c) return 0;
+    return Math.hypot(p.x - c.x, (p.y ?? 1) - c.y, p.z - c.z);
+  }
+  function farBlast(dst, t, d) {
+    const tt = t + Math.min(1.2, d / 343);
+    real(dst, tt, 'combat', 'explosion_distant', { rate: rnd(0.9, 1.05) });
+    real(dst, tt + rnd(0.25, 0.5), 'combat', 'explosion_distant', {
+      rate: rnd(0.8, 0.9),
+      gain: 0.3,
+      lp: 600,
+    });
+    return true;
+  }
 
   // ---- real-recording routing ----
-  const CATS = ['combat', 'vehicles', 'footsteps', 'ambience', 'voices', 'venues'];
+  const CATS = [
+    'combat',
+    'vehicles',
+    'footsteps',
+    'ambience',
+    'voices',
+    'venues',
+  ];
   const REAL = {
     pistol: ['combat', 'gun_pistol'],
     revolver: ['combat', 'gun_revolver'],
@@ -1653,9 +2078,17 @@ export function createAudio(game) {
     blowoff: ['vehicles', 'blowoff', { gain: VMIX.blowoff }],
     shift: ['vehicles', 'shift', { gain: VMIX.shift }],
     scream: (dst, t, o) =>
-      real(dst, t, 'combat', (o.female ?? Math.random() < 0.5) ? 'scream_female' : 'scream_male'),
+      real(
+        dst,
+        t,
+        'combat',
+        (o.female ?? Math.random() < 0.5) ? 'scream_female' : 'scream_male',
+      ),
     car_crash(dst, t, o) {
-      const k = Math.min(1, Math.max(0.1, o.impulse ? o.impulse / 15000 : (o.strength ?? 0.6)));
+      const k = Math.min(
+        1,
+        Math.max(0.1, o.impulse ? o.impulse / 15000 : (o.strength ?? 0.6)),
+      );
       // layered by impulse: body thump (low end) + metal crunch + glass + falling debris
       const ok = real(
         dst,
@@ -1665,7 +2098,13 @@ export function createAudio(game) {
         { rate: rnd(0.92, 1.06), gain: (0.5 + 0.6 * k) * MIXK.crash },
       );
       if (!ok) return false;
-      tone(dst, t, { f0: 95, f1: 32, attack: 0.004, decay: 0.28 + 0.25 * k, gain: 0.55 * k * k });
+      tone(dst, t, {
+        f0: 95,
+        f1: 32,
+        attack: 0.004,
+        decay: 0.28 + 0.25 * k,
+        gain: 0.55 * k * k,
+      });
       burst(dst, t, {
         type: 'lowpass',
         freq: 260,
@@ -1681,12 +2120,110 @@ export function createAudio(game) {
           gain: 0.35 * k * MIXK.crash,
         });
       if (k > 0.45)
-        real(dst, t + 0.02, 'vehicles', 'glass_shatter', { gain: 0.6 * k * MIXK.crash });
+        real(dst, t + 0.02, 'vehicles', 'glass_shatter', {
+          gain: 0.6 * k * MIXK.crash,
+        });
       if (k > 0.3)
-        real(dst, t + rnd(0.18, 0.32), 'vehicles', 'clunk', { rate: rnd(1.1, 1.4), gain: 0.3 * k });
+        real(dst, t + rnd(0.18, 0.32), 'vehicles', 'clunk', {
+          rate: rnd(1.1, 1.4),
+          gain: 0.3 * k,
+        });
       return true;
     },
+    // a car going up (src/fx/carFire.v2.js), on top of the plain 'explosion' boom. Close: the recorded car
+    // explosion (fuel blast with metal debris, combat:explosion_car) as the body, the sub-bass thump under it,
+    // tearing metal and glass, a few parts landing late, and a rolling tail off the buildings. Far: see farBlast.
+    car_explosion(dst, t, o) {
+      const d = distToCam(o.position);
+      if (d > FAR_BLAST && hasKey('combat', 'explosion_distant'))
+        return farBlast(dst, t, d);
+      // a truck, bus or tanker (o.big, src/fx/carFire.v2.js): the huge blast with the long low rumble
+      const big = !!o.big && hasKey('combat', 'explosion_big');
+      if (
+        !real(dst, t, 'combat', big ? 'explosion_big' : 'explosion_car', {
+          rate: big ? rnd(0.92, 1.0) : rnd(0.9, 1.04),
+          gain: 0.95,
+        })
+      )
+        real(dst, t, 'combat', 'explosion', {
+          rate: rnd(0.66, 0.76),
+          gain: 0.9,
+          lp: 2400,
+        });
+      if (big)
+        real(dst, t + 0.04, 'vehicles', 'metal_impact', {
+          rate: rnd(0.7, 0.8),
+          gain: 0.4,
+          lp: 3000,
+        });
+      tone(dst, t, { f0: 52, f1: 19, attack: 0.004, decay: 1.6, gain: 1.5 });
+      burst(dst, t, {
+        type: 'lowpass',
+        freq: 900,
+        freqEnd: 60,
+        attack: 0.003,
+        decay: 1.1,
+        gain: 0.7,
+        brown: true,
+      });
+      real(dst, t + 0.03, 'vehicles', 'crash_heavy', {
+        rate: rnd(0.8, 0.9),
+        gain: 0.55 * MIXK.crash,
+      });
+      real(dst, t + 0.05, 'vehicles', 'glass_shatter', {
+        rate: rnd(0.9, 1.05),
+        gain: 0.55,
+      });
+      // the recording's own debris covers the first second; a few parts land after it (steel pieces ringing,
+      // a panel or two)
+      const metal = hasKey('vehicles', 'debris_metal');
+      for (let i = 0; i < (big ? 5 : 3); i++) {
+        const tt = t + rnd(1.1, big ? 3.0 : 2.2);
+        if (metal && i !== 1)
+          real(dst, tt, 'vehicles', 'debris_metal', {
+            rate: rnd(0.85, 1.2),
+            gain: rnd(0.3, 0.6),
+          });
+        else
+          real(dst, tt, 'vehicles', i % 2 ? 'clunk' : 'crash_light', {
+            rate: rnd(1.1, 1.5),
+            gain: rnd(0.08, 0.18),
+          });
+      }
+      real(dst, t + 0.35, 'combat', 'explosion_distant', {
+        rate: rnd(0.8, 0.9),
+        gain: 0.3,
+        lp: 600,
+      });
+      return true;
+    },
+    // a suppressed shot (src/gameplay/weapons.js): the recorded pop, lower for rifles, a touch higher for SMGs
+    gun_suppressed(dst, t, o) {
+      const c = String(o.cls || '');
+      const r = /rifle|carb|assault|marks|snip/.test(c)
+        ? 0.9
+        : /smg|sub|pdw/.test(c)
+          ? 1.04
+          : 1;
+      return real(dst, t, 'combat', 'gun_suppressed', {
+        rate: r * rnd(0.97, 1.03),
+      });
+    },
+    // the heavy layer under a killing blow, a car hitting someone at speed or a deadly fall (Lethal / Brutal Lethal /
+    // Hard Instant Kill recordings). Sparing: one at a time (0.9 s apart), and with gore 'off' it is low-passed (the
+    // crunch in two of the takes goes, the weight stays).
+    fatal_hit(dst, t, o) {
+      if (t - fatalT < 0.9) return true;
+      fatalT = t;
+      const off = game.gore?.level?.() === 'off';
+      return real(dst, t, 'combat', 'hit_fatal', {
+        rate: rnd(0.93, 1.05),
+        gain: o.k ?? 1,
+        lp: off ? 1800 : 0,
+      });
+    },
   };
+  let fatalT = -9;
   const SURF_ALIAS = {
     sand: 'sand_dry',
     grass: 'grass_short',
@@ -1701,7 +2238,14 @@ export function createAudio(game) {
     grate: 'metal',
     mud: 'dirt',
   };
-  const HARD = new Set(['asphalt', 'concrete', 'pavers', 'tile', 'wood', 'metal']);
+  const HARD = new Set([
+    'asphalt',
+    'concrete',
+    'pavers',
+    'tile',
+    'wood',
+    'metal',
+  ]);
   function surfName(surface, pos) {
     let s = surface;
     if (!s && pos) {
@@ -1735,14 +2279,23 @@ export function createAudio(game) {
     let key;
     if (kind === 'step') {
       const gait = o.run || o.sprint ? 'run' : 'walk';
+      // hollow steel underfoot (fire escapes, metal stairs, catwalks, raised grates): the ringing stair steps
+      if (surface === 'metal' && o.stairs && fb('step_metal_stairs'))
+        return real(dst, t, 'footsteps', 'step_metal_stairs', {
+          rate: rnd(0.95, 1.05) * (gait === 'run' ? 1.05 : 1),
+          gain: o.sprint ? 1.2 : gait === 'run' ? 1.1 : 1,
+        });
       if (o.shoe && o.shoe !== 'sneaker' && HARD.has(surface))
-        key = fb(`step_${o.shoe}_hard`) || (o.shoe === 'flipflop' ? fb('step_flipflop') : null);
+        key =
+          fb(`step_${o.shoe}_hard`) ||
+          (o.shoe === 'flipflop' ? fb('step_flipflop') : null);
       key =
         key ||
         fb(`step_${surface}_${gait}`) ||
         fb(`step_${surface}_walk`) ||
         fb(`step_concrete_${gait}`);
-    } else if (kind === 'land') key = fb(`land_${surface}`) || fb('land_concrete');
+    } else if (kind === 'land')
+      key = fb(`land_${surface}`) || fb('land_concrete');
     else {
       const s2 =
         surface === 'grass_short' ||
@@ -1758,7 +2311,10 @@ export function createAudio(game) {
       key = fb(`bodyfall_${s2}`) || fb('bodyfall_concrete');
     }
     if (!key) return false;
-    return real(dst, t, 'footsteps', key, { rate: rnd(0.94, 1.06), gain: o.sprint ? 1.25 : 1 });
+    return real(dst, t, 'footsteps', key, {
+      rate: rnd(0.94, 1.06),
+      gain: o.sprint ? 1.25 : 1,
+    });
   }
 
   function play(name, o = {}) {
@@ -1768,7 +2324,8 @@ export function createAudio(game) {
       ctx.currentTime - (lastPlay.get('_pop')?.t ?? -99) < 2.5
     )
       return; // keep pops rare
-    if (name === 'backfire' || name === 'crackle') lastPlay.set('_pop', { t: ctx.currentTime });
+    if (name === 'backfire' || name === 'crackle')
+      lastPlay.set('_pop', { t: ctx.currentTime });
     if (game.ui?.paused) return;
     let fn = SFX[name],
       surface = o.surface,
@@ -1788,7 +2345,11 @@ export function createAudio(game) {
       const m = /^(?:step|footstep|land|bodyfall)_?(\w*)$/.exec(name);
       if (m) {
         surface = m[1] || surface || '';
-        stepKind = /^land/.test(name) ? 'land' : /^bodyfall/.test(name) ? 'bodyfall' : 'step';
+        stepKind = /^land/.test(name)
+          ? 'land'
+          : /^bodyfall/.test(name)
+            ? 'bodyfall'
+            : 'step';
       } else if (
         STEP[name] ||
         SURF_ALIAS[name] ||
@@ -1819,7 +2380,8 @@ export function createAudio(game) {
     if (pos) {
       const c = game.camera.position;
       dist = Math.hypot(pos.x - c.x, pos.z - c.z);
-      if (dist > (GUNS.includes(name) ? 600 : 260)) return;
+      if (dist > (GUNS.includes(name) || name === 'car_explosion' ? 600 : 260))
+        return;
     }
     // far gunfire: real distant-shot recordings instead of the close crack
     if (
@@ -1829,18 +2391,27 @@ export function createAudio(game) {
       !/explo|gren|rocket/.test(name)
     )
       rk = ['combat', 'distant_gunfire', { gain: Math.min(1, 220 / dist) }];
+    // far explosions: the distant recording, late by the speed of sound (car_explosion does the same itself)
+    if (
+      /^(explosion|rocket|grenade)$/.test(name) &&
+      dist > FAR_BLAST &&
+      hasKey('combat', 'explosion_distant')
+    )
+      rk = (dst, t) => farBlast(dst, t, dist);
     if (fn === 'step') surface = surfName(surface, pos);
     const sk = fn === 'step' ? 'step' : name;
     const room =
       fn === 'step'
-        ? (surface === 'tile' ? 0.35 : ROOM.step) * (stepKind === 'bodyfall' ? 2 : 1)
+        ? (surface === 'tile' ? 0.35 : ROOM.step) *
+          (stepKind === 'bodyfall' ? 2 : 1)
         : (ROOM[name] ??
           (rk && /^(gun_|explosion)/.test(rk[1])
             ? 0.7
             : rk && /^(punch|kick|slap|bat_|knife|bullet_)/.test(rk[1])
               ? 0.3
               : 0));
-    const echoK = ECHO[sk] ?? (rk && /^(gun_|explosion)/.test(rk[1]) ? 0.45 : 0);
+    const echoK =
+      ECHO[sk] ?? (rk && /^(gun_|explosion)/.test(rk[1]) ? 0.45 : 0);
     const ref =
       fn === 'step'
         ? stepKind === 'bodyfall'
@@ -1861,8 +2432,15 @@ export function createAudio(game) {
     });
     const t = now + 0.005;
     if (fn === 'step') {
-      if (!stepReal(dst, t, stepKind || 'step', surface, o) && (stepKind || 'step') === 'step')
-        (STEP[surface] || STEP[surface.split('_')[0]] || STEP.concrete)(dst, t, !!o.run);
+      if (
+        !stepReal(dst, t, stepKind || 'step', surface, o) &&
+        (stepKind || 'step') === 'step'
+      )
+        (STEP[surface] || STEP[surface.split('_')[0]] || STEP.concrete)(
+          dst,
+          t,
+          !!o.run,
+        );
       return;
     }
     if (rk) {
@@ -1876,6 +2454,117 @@ export function createAudio(game) {
       if (ok) return;
     }
     if (typeof fn === 'function') fn(dst, t, o);
+  }
+
+  // ---------- burning cars (src/fx/carFire.v2.js) ----------
+  // A crackling fire loop per burning thing: a low roar with random pops and snaps, synthesized once (3 s, looped).
+  // fireLoop(id, true, position, k) every frame while it burns (k = 0..1 size); fireLoop(id, false) stops it.
+  const fires = new Map();
+  let fireBuf = null;
+  // ---------- dialogue ducking ----------
+  // while somebody speaks on the voice bus (cutscene lines, ped voices) the ambience sits lower and the police
+  // radio pauses, so lines are never fighting a bed; a short hold keeps it from pumping between words
+  const dialogue = { on: false, hold: 0, buf: null };
+  function updateDialogue(dt) {
+    const a = meters.voice;
+    if (!a) return;
+    dialogue.buf ||= new Float32Array(1024);
+    a.getFloatTimeDomainData(dialogue.buf);
+    let s2 = 0;
+    for (let i = 0; i < 1024; i++) s2 += dialogue.buf[i] * dialogue.buf[i];
+    if (Math.sqrt(s2 / 1024) > 0.006) dialogue.hold = 0.8;
+    else dialogue.hold -= dt;
+    dialogue.on = dialogue.hold > 0;
+  }
+  const FIRE_REC = 1.0; // recorded fire loop level (it is normalized to -20 LUFS), tuned with offline renders
+  function makeFireBuffer() {
+    const sr = ctx.sampleRate,
+      len = Math.floor(sr * 3),
+      b = ctx.createBuffer(1, len, sr),
+      d = b.getChannelData(0);
+    let br = 0,
+      lo = 0;
+    for (let i = 0; i < len; i++) {
+      // roar: brown noise with a slow surge
+      br = 0.985 * br + 0.015 * (Math.random() * 2 - 1);
+      lo = 0.9 * lo + 0.1 * br;
+      const surge = 0.7 + 0.3 * Math.sin((i / sr) * Math.PI * 2 * 0.66);
+      d[i] = lo * 5 * surge;
+    }
+    // pops and snaps: short decaying noise bursts at random times (seamless: none crosses the loop point)
+    const pops = 140;
+    for (let k = 0; k < pops; k++) {
+      const at = Math.floor(Math.random() * (len - sr * 0.05)),
+        big = Math.random() < 0.12,
+        amp = big ? 0.9 : 0.15 + Math.random() * 0.35,
+        n = Math.floor(sr * (big ? 0.03 : 0.004 + Math.random() * 0.01));
+      let hp = 0;
+      for (let j = 0; j < n; j++) {
+        const w = Math.random() * 2 - 1;
+        hp = w - hp * 0.5;
+        d[at + j] += hp * amp * Math.exp(-j / (n * 0.25));
+      }
+    }
+    return b;
+  }
+  function fireLoop(id, on, position, k = 1) {
+    if (!ctx) return;
+    let f = fires.get(id);
+    if (!on) {
+      if (f) {
+        f.g.gain.setTargetAtTime(0, ctx.currentTime, 0.25);
+        const ff = f;
+        setTimeout(() => {
+          try {
+            ff.src.stop();
+          } catch (e) {
+            /* already stopped */
+          }
+        }, 1500);
+        fires.delete(id);
+      }
+      return;
+    }
+    if (!f) {
+      if (fires.size >= 4) return; // the nearest few are enough
+      // the recorded fire loop (vehicles:fire_car_loop, a seamless 14 s cut) once it has loaded, else synthesized
+      const rec = getVar('vehicles', 'fire_car_loop');
+      fireBuf ||= rec ? null : makeFireBuffer();
+      const buf = rec ? rec.buf : fireBuf;
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+      src.playbackRate.value = rnd(0.9, 1.1);
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 2400;
+      const g = ctx.createGain();
+      g.gain.value = 0;
+      const p = panner(5, 1.1, 160);
+      src.connect(lp).connect(g).connect(p).connect(sfx);
+      src.start(ctx.currentTime, Math.random() * buf.duration);
+      const recK = rec
+        ? (rec.e.gain ?? 1) * (rec.e.norm?.[rec.i] ?? 1) * FIRE_REC
+        : 0;
+      f = { src, lp, g, p, recK, born: ctx.currentTime };
+      fires.set(id, f);
+    }
+    if (position) setPos(f.p, position);
+    const t = ctx.currentTime;
+    if (f.recK) {
+      // the fire grows into it: a small fire is quieter and darker (the roar's top end comes with size); the first
+      // second fades in slowly so a fire never starts with a step
+      const tc = t - f.born < 1.5 ? 0.6 : 0.25;
+      f.g.gain.setTargetAtTime(
+        f.recK * (0.18 + 0.82 * Math.pow(k, 1.3)),
+        t,
+        tc,
+      );
+      f.lp.frequency.setTargetAtTime(900 + 6500 * k * k, t, 0.4);
+      return;
+    }
+    f.g.gain.setTargetAtTime(0.25 + 0.75 * k, t, 0.2);
+    f.lp.frequency.setTargetAtTime(1200 + 3200 * k, t, 0.3);
   }
 
   // ---------- sirens ----------
@@ -1909,7 +2598,12 @@ export function createAudio(game) {
       sirens.set(id, s);
       g.gain.setTargetAtTime(1, ctx.currentTime, 0.05);
     }
-    const key = mode === 'yelp' ? 'siren_yelp' : mode === 'hilo' ? 'siren_hilo' : 'siren_wail';
+    const key =
+      mode === 'yelp'
+        ? 'siren_yelp'
+        : mode === 'hilo'
+          ? 'siren_hilo'
+          : 'siren_wail';
     const rv = s.mode !== mode || !s.real ? getVar('vehicles', key) : null;
     if (s.mode !== mode || (!s.real && rv)) {
       const old = { src: s.src, o: s.o, lfo: s.lfo };
@@ -1971,6 +2665,7 @@ export function createAudio(game) {
   // ---------- event wiring (single source per sound) ----------
   game.on?.('footstep', (e) => {
     if (!e || game.player?.swimming) return;
+    if (hush.on) return; // [loading-hush hook] no steps on the loading black
     const pp = e.position || game.player.position;
     let surface = e.surface || null;
     // footSurface.v2.js already decided from the real floor (a dock over water is wood, not water); only unresolved events guess
@@ -1981,6 +2676,29 @@ export function createAudio(game) {
       pp.distanceTo?.(game.player.position) < 2
     )
       surface = 'water';
+    // stairs / raised steel: the step climbs or drops against the last one, or the feet are well above the terrain
+    // (a fire escape, a catwalk, a gangway); on metal that picks the hollow, ringing stair steps
+    let stairs = false;
+    if (pp && Number.isFinite(pp.y)) {
+      const l = stepLast;
+      const near =
+        l.t > 0 &&
+        performance.now() - l.t < 1500 &&
+        Math.hypot(pp.x - l.x, pp.z - l.z) < 3;
+      if (near && Math.abs(pp.y - l.y) > 0.07) stairs = true;
+      if (!stairs) {
+        try {
+          const gy = game.city?.groundHeightAt?.(pp.x, pp.z);
+          if (Number.isFinite(gy) && pp.y - gy > 1.0) stairs = true;
+        } catch (er) {
+          /* */
+        }
+      }
+      stepLast.x = pp.x;
+      stepLast.y = pp.y;
+      stepLast.z = pp.z;
+      stepLast.t = performance.now();
+    }
     play('step', {
       surface,
       position: { x: pp.x, y: (pp.y || 0) + 0.05, z: pp.z },
@@ -1988,25 +2706,47 @@ export function createAudio(game) {
       run: !!(e.run || e.sprint),
       sprint: !!e.sprint,
       shoe: e.shoe,
+      stairs,
     });
   });
+  const stepLast = { x: 0, y: 0, z: 0, t: 0 };
+  // the swing: a heavy one (the third quick punch in a row, or a punch out of a sprint: the same rule as the melee in
+  // src/gameplay/weapons.js) gets the long whoosh that ends where the blow lands
+  const punchCombo = { n: 0, t: -9 };
   game.on?.('punch', (e) => {
-    if (e?.position)
-      play('punch_swing', {
+    if (!e?.position) return;
+    const P = game.player || {};
+    const now = game.clock?.elapsed ?? performance.now() / 1000;
+    punchCombo.n =
+      now - punchCombo.t < 0.75 ? Math.min(3, punchCombo.n + 1) : 1;
+    punchCombo.t = now;
+    const fist = !P.weapon || P.weapon === 'fist';
+    const heavy =
+      punchCombo.n === 3 || (!!P.state?.sprint && (P.state.speed || 0) > 4);
+    play(
+      fist && heavy && hasKey('combat', 'swing_heavy')
+        ? 'swing_heavy'
+        : 'punch_swing',
+      {
         position: { x: e.position.x, y: e.position.y + 1.3, z: e.position.z },
-        volume: 0.5,
-      });
+        volume: fist && heavy ? 0.55 : 0.5,
+      },
+    );
   });
   game.on?.('hit', (e) => {
     if (!e) return;
-    const p = e.point || e.object?.pos || e.object?.position || game.player.position;
+    const p =
+      e.point || e.object?.pos || e.object?.position || game.player.position;
     const position = { x: p.x, y: p.y ?? 1, z: p.z };
     const zone = String(e.zone || e.part || e.limb || e.bodyPart || '');
     const head = /head|neck|face/.test(zone),
       dmg = e.damage || 20,
       ped = e.target === 'ped';
     const realOK = (k) => hasKey('combat', k);
-    if (e.kind === 'punch')
+    // a heavy punch (strength 1: src/gameplay/weapons.js) lands with the big crack-and-boom
+    if (e.kind === 'punch' && (e.strength ?? 0) >= 1 && realOK('punch_hard'))
+      play('punch_hard', { position, volume: Math.min(1, 0.55 + dmg / 90) });
+    else if (e.kind === 'punch')
       play(
         realOK('punch_head')
           ? head
@@ -2036,7 +2776,8 @@ export function createAudio(game) {
     } else if (e.kind === 'bullet') {
       let k;
       if (ped) k = 'bullet_impact_flesh';
-      else if (e.target === 'vehicle') k = e.glass ? 'bullet_impact_glass' : 'bullet_impact_car';
+      else if (e.target === 'vehicle')
+        k = e.glass ? 'bullet_impact_glass' : 'bullet_impact_car';
       else {
         let s = String(e.surface || e.material || '');
         if (!s) {
@@ -2058,7 +2799,10 @@ export function createAudio(game) {
                 : /sand|grass|dirt|gravel|mud/.test(s)
                   ? 'bullet_impact_dirt'
                   : 'bullet_impact_concrete';
-        if ((k === 'bullet_impact_concrete' || k === 'bullet_impact_metal') && Math.random() < 0.18)
+        if (
+          (k === 'bullet_impact_concrete' || k === 'bullet_impact_metal') &&
+          Math.random() < 0.18
+        )
           play('ricochet', { position, volume: 0.6 });
       }
       play(
@@ -2072,18 +2816,35 @@ export function createAudio(game) {
         { position, volume: ped ? 0.55 : 0.6, strength: 0.2 },
       );
       if (ped && realOK('punch_head')) {
-        const heavy = /shot|saw|snip|rifle|carb|magnum|revol/.test(String(e.weapon || ''));
+        const heavy = /shot|saw|snip|rifle|carb|magnum|revol/.test(
+          String(e.weapon || ''),
+        );
         play(head ? 'punch_head' : heavy ? 'punch_heavy' : 'punch_body', {
           position,
           volume: heavy ? 0.45 : 0.32,
         });
       }
     } else if (e.kind === 'car')
-      play(ped ? (realOK('punch_heavy') ? 'punch_heavy' : 'punch_hit') : 'car_crash', {
-        position,
-        volume: 1,
-        strength: Math.min(1, dmg / 80),
-      });
+      play(
+        ped
+          ? realOK('punch_heavy')
+            ? 'punch_heavy'
+            : 'punch_hit'
+          : 'car_crash',
+        {
+          position,
+          volume: 1,
+          strength: Math.min(1, dmg / 80),
+        },
+      );
+    // a killing blow with fists or a melee weapon: the heavy fatal layer under the punch (fatal_hit rate-limits)
+    if (
+      ped &&
+      (e.kind === 'punch' || e.kind === 'melee') &&
+      (e.killed || e.fatal || e.object?.dead || (e.object?.health ?? 1) <= 0) &&
+      realOK('hit_fatal')
+    )
+      play('fatal_hit', { position, volume: 0.75, nodedupe: true });
     // pain vocals for people (not every hit)
     if (ped && realOK('pain_male') && e.object !== game.player) {
       const o = e.object || {};
@@ -2091,8 +2852,14 @@ export function createAudio(game) {
         o.female ??
         (o.gender ? /^f/i.test(o.gender) : o.sex ? /^f/i.test(o.sex) : null) ??
         (o._vf ??= Math.random() < 0.5);
-      const dead = e.killed || e.fatal || (o.health !== undefined && o.health <= 0) || o.dead;
-      const k = (dead ? 'death_' : dmg > 30 ? 'pain_' : 'grunt_') + (fem ? 'female' : 'male');
+      const dead =
+        e.killed ||
+        e.fatal ||
+        (o.health !== undefined && o.health <= 0) ||
+        o.dead;
+      const k =
+        (dead ? 'death_' : dmg > 30 ? 'pain_' : 'grunt_') +
+        (fem ? 'female' : 'male');
       if (dead || Math.random() < 0.65)
         play(k, {
           position: { x: position.x, y: position.y + 0.3, z: position.z },
@@ -2103,7 +2870,10 @@ export function createAudio(game) {
   // ---- pedestrian vocalisations (non-verbal / generic), rate-limited, 3D, quieter than guns & engines ----
   const pedVoiceT = [];
   const PV = {
-    greet: { friendly: ['hum', 'laugh', 'hey'], default: ['hum', 'hum', 'hey'] },
+    greet: {
+      friendly: ['hum', 'laugh', 'hey'],
+      default: ['hum', 'hum', 'hey'],
+    },
     apologise: { default: ['hum', 'gasp', 'oof'] },
     insult: { default: ['grunt_annoyed', 'hey', 'shout'] },
     argue: { default: ['shout', 'shout', 'grunt_annoyed', 'hey'] },
@@ -2139,7 +2909,9 @@ export function createAudio(game) {
     const fem = /^f/i.test(String(e.gender || '')) || e.female === true;
     const pers = String(e.personality || '');
     const tbl = PV[e.kind] || PV.mumble;
-    let list = tbl[/friend|cheer|happy|kind/.test(pers) ? 'friendly' : 'default'] || tbl.default;
+    let list =
+      tbl[/friend|cheer|happy|kind/.test(pers) ? 'friendly' : 'default'] ||
+      tbl.default;
     if (/rude|aggress|angry|grump|tough/.test(pers) && e.kind === 'greet')
       list = ['grunt_annoyed', 'hum'];
     const base = list[Math.floor(Math.random() * list.length)];
@@ -2159,7 +2931,9 @@ export function createAudio(game) {
     const vid = String(e.voice ?? e.ped?.id ?? '');
     let h = 0;
     for (let i = 0; i < vid.length; i++) h = (h * 31 + vid.charCodeAt(i)) | 0;
-    const rate = vid ? 0.93 + ((Math.abs(h) % 1000) / 1000) * 0.14 : rnd(0.95, 1.05);
+    const rate = vid
+      ? 0.93 + ((Math.abs(h) % 1000) / 1000) * 0.14
+      : rnd(0.95, 1.05);
     const dst = out({
       bus: voiceBus,
       position: { x: p.x, y: (p.y || 0) + 1.6, z: p.z },
@@ -2174,9 +2948,20 @@ export function createAudio(game) {
   game.on?.('pedShove', (e) => {
     const p = e?.position || e?.victim?.position || e?.target?.position;
     if (!p) return;
-    play('punch_body', { position: { x: p.x, y: (p.y || 0) + 1.1, z: p.z }, volume: 0.22 });
-    play('cloth_move', { position: { x: p.x, y: (p.y || 0) + 1.1, z: p.z }, volume: 0.4 });
-    pedVoice({ kind: 'shove', position: p, gender: e?.gender ?? e?.victimGender, voice: e?.voice });
+    play('punch_body', {
+      position: { x: p.x, y: (p.y || 0) + 1.1, z: p.z },
+      volume: 0.22,
+    });
+    play('cloth_move', {
+      position: { x: p.x, y: (p.y || 0) + 1.1, z: p.z },
+      volume: 0.4,
+    });
+    pedVoice({
+      kind: 'shove',
+      position: p,
+      gender: e?.gender ?? e?.victimGender,
+      voice: e?.voice,
+    });
   });
   // ---- venue ambience requests (INTERIORS): audio.venue(id, kind, position|null, on) or game event 'venueAmbience' ----
   const VENUE_BED = {
@@ -2244,7 +3029,15 @@ export function createAudio(game) {
   }
   game.on?.(
     'venueAmbience',
-    (e) => e && venue(e.id ?? e.kind, e.kind, e.position || null, e.on !== false, e.gain ?? 1),
+    (e) =>
+      e &&
+      venue(
+        e.id ?? e.kind,
+        e.kind,
+        e.position || null,
+        e.on !== false,
+        e.gain ?? 1,
+      ),
   );
   game.on?.('land', (e) => {
     const p = e?.position || game.player?.position;
@@ -2255,13 +3048,30 @@ export function createAudio(game) {
         volume: Math.min(1, 0.5 + (e?.speed || 4) / 12),
       });
   });
+  // ragdoll landings (src/npc/ragdollApi.js: speed = how fast the part was falling, m/s; up to 6 per body): louder
+  // with speed; onto a car or other raised steel ('metal') the panel rings under it; a deadly fall (15+ m/s, the
+  // ragdoll's LAND_FATAL) gets the heavy fatal layer
   game.on?.('bodyfall', (e) => {
     const p = e?.position;
-    if (p)
-      play('bodyfall', {
-        position: { x: p.x, y: (p.y || 0) + 0.1, z: p.z },
-        surface: e?.surface,
-        volume: 0.9,
+    if (!p) return;
+    const sp = Number.isFinite(e.speed) ? e.speed : 6;
+    const pos = { x: p.x, y: (p.y || 0) + 0.1, z: p.z };
+    play('bodyfall', {
+      position: pos,
+      surface: e?.surface,
+      volume: Math.min(1.1, 0.45 + sp / 14),
+      nodedupe: true,
+    });
+    if (e.surface === 'metal' && sp > 5 && hasKey('vehicles', 'metal_impact'))
+      play('metal_impact', {
+        position: pos,
+        volume: Math.min(0.45, (sp - 4) / 20),
+      });
+    // (Nov 22: only when the fall kills; a survivor's landing is the body fall alone)
+    if (sp >= 15 && e.lethal !== false)
+      play('fatal_hit', {
+        position: pos,
+        volume: Math.min(1, 0.5 + (sp - 15) / 20),
       });
   });
   game.on?.('engineStart', (e) => engineOneShot(e?.vehicle || e, 'start'));
@@ -2270,7 +3080,8 @@ export function createAudio(game) {
   game.on?.('shot', (e) => {
     if (!e) return;
     const wk = String(e.weapon || 'pistol').toLowerCase();
-    if (wk === 'fist' || wk === 'bat' || wk === 'knife' || wk === 'melee') return;
+    if (wk === 'fist' || wk === 'bat' || wk === 'knife' || wk === 'melee')
+      return;
     const w =
       SFX[wk] && GUNS.includes(wk)
         ? wk
@@ -2294,7 +3105,11 @@ export function createAudio(game) {
                           ? 'explosion'
                           : 'pistol';
     const p = e.origin || game.player.position;
-    const npc = !(e.byPlayer || e.source === 'player' || e.shooter === game.player);
+    const npc = !(
+      e.byPlayer ||
+      e.source === 'player' ||
+      e.shooter === game.player
+    );
     if (npc) {
       const now = ctx ? ctx.currentTime : 0;
       while (npcShots.length && now - npcShots[0] > 0.7) npcShots.shift();
@@ -2307,14 +3122,20 @@ export function createAudio(game) {
         ref: 8,
         nodedupe: true,
       });
-    } else play(w, { position: { x: p.x, y: p.y ?? 1.4, z: p.z }, volume: 1, nodedupe: true });
+    } else
+      play(w, {
+        position: { x: p.x, y: p.y ?? 1.4, z: p.z },
+        volume: 1,
+        nodedupe: true,
+      });
     // ejected casing tinkle (nearby shooters only)
     if (
       w !== 'shotgun' &&
       w !== 'sawnoff' &&
       w !== 'explosion' &&
       game.camera &&
-      Math.hypot(p.x - game.camera.position.x, p.z - game.camera.position.z) < 25 &&
+      Math.hypot(p.x - game.camera.position.x, p.z - game.camera.position.z) <
+        25 &&
       Math.random() < 0.7
     ) {
       let s = '';
@@ -2331,7 +3152,11 @@ export function createAudio(game) {
       const t0 = ctx ? ctx.currentTime : 0;
       if (ctx && hasKey('combat', k)) {
         const d = out({
-          position: { x: p.x + rnd(-0.6, 0.6), y: 0.05, z: p.z + rnd(-0.6, 0.6) },
+          position: {
+            x: p.x + rnd(-0.6, 0.6),
+            y: 0.05,
+            z: p.z + rnd(-0.6, 0.6),
+          },
           volume: 0.35,
           ref: 1.5,
         });
@@ -2350,9 +3175,20 @@ export function createAudio(game) {
   });
 
   // ---------- ambience ----------
-  const amb = { birdT: 1, cricketT: 0.5, music: null, musicBeat: 0, musicNext: 0 };
+  const amb = {
+    birdT: 1,
+    cricketT: 0.5,
+    music: null,
+    musicBeat: 0,
+    musicNext: 0,
+  };
   function chirp(t, pos) {
-    const d = out({ position: pos, volume: rnd(0.12, 0.25), ref: 6, rolloff: 1 });
+    const d = out({
+      position: pos,
+      volume: rnd(0.12, 0.25),
+      ref: 6,
+      rolloff: 1,
+    });
     const base = rnd(2800, 4800),
       n = 2 + Math.floor(Math.random() * 4);
     for (let i = 0; i < n; i++)
@@ -2365,12 +3201,22 @@ export function createAudio(game) {
       });
   }
   function cricket(t, pos) {
-    const d = out({ position: pos, volume: rnd(0.05, 0.1), ref: 5, rolloff: 1 });
+    const d = out({
+      position: pos,
+      volume: rnd(0.05, 0.1),
+      ref: 5,
+      rolloff: 1,
+    });
     const fq = rnd(4300, 4900);
     for (let i = 0; i < 3; i++) {
       const tt = t + i * 0.06;
       for (let j = 0; j < 4; j++)
-        tone(d, tt + j * 0.012, { f0: fq, attack: 0.002, decay: 0.008, gain: 0.5 });
+        tone(d, tt + j * 0.012, {
+          f0: fq,
+          attack: 0.002,
+          decay: 0.008,
+          gain: 0.5,
+        });
     }
   }
   // tiny procedural club loop played from the nearest shop at night (muffled through walls)
@@ -2381,10 +3227,26 @@ export function createAudio(game) {
         i = amb.musicBeat++;
       tone(src.in, t, { f0: 110, f1: 45, decay: 0.18, gain: 1.0 }); // kick
       if (i % 2 === 1)
-        burst(src.in, t, { type: 'bandpass', freq: 1800, q: 0.8, decay: 0.12, gain: 0.35 }); // clap
-      burst(src.in, t + beat / 2, { type: 'highpass', freq: 7000, decay: 0.03, gain: 0.25 }); // hat
+        burst(src.in, t, {
+          type: 'bandpass',
+          freq: 1800,
+          q: 0.8,
+          decay: 0.12,
+          gain: 0.35,
+        }); // clap
+      burst(src.in, t + beat / 2, {
+        type: 'highpass',
+        freq: 7000,
+        decay: 0.03,
+        gain: 0.25,
+      }); // hat
       const roots = [55, 55, 49, 41.2][Math.floor(i / 4) % 4];
-      tone(src.in, t + beat / 2, { type: 'sawtooth', f0: roots * 2, decay: 0.2, gain: 0.35 }); // bass
+      tone(src.in, t + beat / 2, {
+        type: 'sawtooth',
+        f0: roots * 2,
+        decay: 0.2,
+        gain: 0.35,
+      }); // bass
       amb.musicNext += beat;
     }
   }
@@ -2472,7 +3334,13 @@ export function createAudio(game) {
   ENGINE.i4turbo = { ...ENGINE.i4, turbo: true, pops: 0.5, bright: 1.15 };
   ENGINE.flat6 = { ...ENGINE.v6, pitch: 1.1, pops: 0.5, bright: 1.2 };
   ENGINE.bus = { ...ENGINE.diesel, pitch: 0.85, turbo: false, gain: 1.25 };
-  ENGINE.moto = { ...ENGINE.i4, pitch: 1.35, pops: 0.4, bright: 1.3, gain: 0.9 };
+  ENGINE.moto = {
+    ...ENGINE.i4,
+    pitch: 1.35,
+    pops: 0.4,
+    bright: 1.3,
+    gain: 0.9,
+  };
   const CLASS_ENGINE = {
     compact: 'i3',
     hatch: 'i3',
@@ -2523,7 +3391,11 @@ export function createAudio(game) {
         pending = true;
         continue;
       }
-      out.push({ buf: v.buf, rpm: e.rpm || 1000, gain: (e.gain ?? 1) * (e.norm?.[v.i] ?? 1) });
+      out.push({
+        buf: v.buf,
+        rpm: e.rpm || 1000,
+        gain: (e.gain ?? 1) * (e.norm?.[v.i] ?? 1),
+      });
     }
     if (pending || !out.length) return null;
     return out.sort((a, c) => a.rpm - c.rpm);
@@ -2531,7 +3403,12 @@ export function createAudio(game) {
   function engineOneShot(car, which) {
     if (!ctx || !car?.mesh) return;
     const now = ctx.currentTime;
-    if (car._sndOneShot && car._sndOneShot.w === which && now - car._sndOneShot.t < 1.5) return;
+    if (
+      car._sndOneShot &&
+      car._sndOneShot.w === which &&
+      now - car._sndOneShot.t < 1.5
+    )
+      return;
     car._sndOneShot = { w: which, t: now };
     const kind = engineKind(car);
     // electric cars have no crank or shutdown (user: "electric cars don't have a startup"): no one-shot at all
@@ -2542,11 +3419,23 @@ export function createAudio(game) {
       car.spec?.engineProfile === 'ev'
     )
       return;
-    const key = hasKey('vehicles', `${kind}_${which}`)
+    // aircraft play their own start / stop (src/audio/craft.js); boats keep the generic small-engine start
+    const ck = craftKind(car);
+    if (ck === 'prop' || ck === 'jet') return;
+    let key = hasKey('vehicles', `${kind}_${which}`)
       ? `${kind}_${which}`
       : kind === 'bus' && hasKey('vehicles', `diesel_${which}`)
         ? `diesel_${which}`
         : `car_${which}`;
+    if (ck) key = `car_${which}`;
+    // an old or beaten-up car cranks long and catches rough (the exotic and diesel starts stay their own)
+    else if (
+      which === 'start' &&
+      isTired(car) &&
+      !isExotic(car, kind) &&
+      !/diesel|bus/.test(kind)
+    )
+      key = hasKey('vehicles', 'old_start') ? 'old_start' : key;
     const p = car.mesh.position;
     const isP = car === game.player?.state?.vehicle;
     const dst = isP
@@ -2556,17 +3445,36 @@ export function createAudio(game) {
           g.connect(carBus._fx);
           return g;
         })()
-      : out({ position: { x: p.x, y: p.y + 0.5, z: p.z }, volume: 0.8, ref: 5, bus: vehBus });
+      : out({
+          position: { x: p.x, y: p.y + 0.5, z: p.z },
+          volume: 0.8,
+          ref: 5,
+          bus: vehBus,
+        });
     real(dst, now + 0.01, 'vehicles', key);
+  }
+  // worn out: a beater (wear age, the catalog's tier 1, an old model year) or a badly damaged car
+  function isTired(car) {
+    const m = car.model || {};
+    const age = car.look?.wear?.age;
+    const tier = m.tier ?? car.spec?.tier;
+    const year = m.year ?? car.spec?.year;
+    if (car.health !== undefined && car.health < 400) return true;
+    if (age !== undefined && age > 0.72) return true;
+    if (tier !== undefined && tier <= 1) return true;
+    return !!year && year < 1992;
   }
   const voices = new Map(); // car -> voice
   const MAX_AI_VOICES = 4;
-  const carClass = (car) => car.model?.class || car.typeKey || car.type || 'sedan';
+  const carClass = (car) =>
+    car.model?.class || car.typeKey || car.type || 'sedan';
   function engineKind(car) {
     const m = car.model || {},
       cls = carClass(car);
     let k = m.engine;
-    if (cls === 'bus' || cls === 'moto' || cls === 'motorcycle') return CLASS_ENGINE[cls];
+    if (cls === 'bus' || cls === 'moto' || cls === 'motorcycle')
+      return CLASS_ENGINE[cls];
+    if (cls === 'boat' && k === 'airboat') return 'v8'; // a big-block V8 under the fan (the fan is its own layer)
     if (m.sound?.voice && ENGINE[m.sound.voice]) return m.sound.voice; // per-model voice (src/vehicles/glb/perf.js)
     if (k === 'i4' && (m.turbo || cls === 'sports')) k = 'i4turbo';
     if (k === 'diesel' && cls === 'bus') k = 'bus';
@@ -2576,9 +3484,15 @@ export function createAudio(game) {
   // r6 (user: wedge supercars need their own sound): a naturally aspirated V10 / V12 in a super or sports car is an "exotic"
   // voice: deep loud idle, a shriek that opens toward the redline, a burst of crackles and a backfire on every lift-off,
   // no turbo whine or blow-off. The loops are the real V10 / V12 recordings of the vehicles bank. ?exotic=0 = old.
-  const EXOTIC_OFF = typeof location !== 'undefined' && /[?&]exotic=0/.test(location.search);
+  const EXOTIC_OFF =
+    typeof location !== 'undefined' && /[?&]exotic=0/.test(location.search);
   function isExotic(car, kind = engineKind(car)) {
-    if (EXOTIC_OFF || !ENGINE[kind]?.exotic || !/super|sports/.test(carClass(car))) return false;
+    if (
+      EXOTIC_OFF ||
+      !ENGINE[kind]?.exotic ||
+      !/super|sports/.test(carClass(car))
+    )
+      return false;
     const a = car.model?.sound?.aspiration;
     return !a || a === 'na';
   }
@@ -2737,7 +3651,9 @@ export function createAudio(game) {
       const rl = realEngineLayers(kind);
       const src = rl
         ? rl.map((x) => [x.buf, x.rpm, x.gain])
-        : E.layers.map(([name, rpm]) => [BUF[name], rpm, 1]).filter((x) => x[0]);
+        : E.layers
+            .map(([name, rpm]) => [BUF[name], rpm, 1])
+            .filter((x) => x[0]);
       v.src = rl ? 'real' : src.length ? 'legacy' : 'synth';
       for (const [b, recRpm, lg] of src) {
         const s = ctx.createBufferSource();
@@ -2765,7 +3681,10 @@ export function createAudio(game) {
         v.synth = { o1, o2, g };
       }
     }
-    if (!exo && (E.turbo || carClass(car) === 'sports' || carClass(car) === 'super')) {
+    if (
+      !exo &&
+      (E.turbo || carClass(car) === 'sports' || carClass(car) === 'super')
+    ) {
       const o = ctx.createOscillator();
       o.type = 'sine';
       o.frequency.value = 2000;
@@ -2793,7 +3712,16 @@ export function createAudio(game) {
     n.connect(b2).connect(sg);
     sg.connect(isPlayer ? carBus._squeal : pan);
     n.start(ctx.currentTime, Math.random());
-    v.squeal = { n, b1, b2, g: sg, amt: 0, surfT: 0, hard: 'asphalt', real: null };
+    v.squeal = {
+      n,
+      b1,
+      b2,
+      g: sg,
+      amt: 0,
+      surfT: 0,
+      hard: 'asphalt',
+      real: null,
+    };
     const ra = getVar('vehicles', 'squeal_asphalt'),
       rc = getVar('vehicles', 'skid_concrete'),
       rg = getVar('vehicles', 'skid_gravel');
@@ -2858,7 +3786,9 @@ export function createAudio(game) {
       max = m.maxRpm || defMax;
     let thr = car.throttle;
     if (typeof thr !== 'number')
-      thr = car.ctrl?.throttle ?? (v.isPlayer && game.input?.down?.('KeyW') ? 1 : 0);
+      thr =
+        car.ctrl?.throttle ??
+        (v.isPlayer && game.input?.down?.('KeyW') ? 1 : 0);
     thr = Math.min(1, Math.abs(thr || 0));
     const kmh = Math.abs(car.speedKmh ?? (car.speed || 0) * 3.6);
     let rpm, gear, load;
@@ -2879,7 +3809,9 @@ export function createAudio(game) {
         hi = top(Math.max(1, gear));
       const frac = Math.max(0, Math.min(1, (kmh - lo) / Math.max(1, hi - lo)));
       let target =
-        gear === 1 || gear === -1 ? idle + (max * 0.85 - idle) * frac : max * (0.5 + 0.42 * frac);
+        gear === 1 || gear === -1
+          ? idle + (max * 0.85 - idle) * frac
+          : max * (0.5 + 0.42 * frac);
       if (kmh < 12) target = Math.max(target, idle + thr * (max - idle) * 0.55); // revving / launching
       if (thr < 0.05 && kmh < 3) target = idle;
       const k = target > v.rpm ? 5 + thr * 6 : 3.5;
@@ -2889,13 +3821,27 @@ export function createAudio(game) {
     if (gear !== v.gear) {
       if (gear > v.gear && v.gear >= 1 && thr > 0.3) {
         v.shiftT = 0.16;
-        if (ctx) real(fxDst(v, VMIX.shift), ctx.currentTime + 0.01, 'vehicles', 'shift');
+        if (ctx)
+          real(
+            fxDst(v, VMIX.shift),
+            ctx.currentTime + 0.01,
+            'vehicles',
+            'shift',
+          );
       } // upshift: torque cut + clunk
       v.prevGear = v.gear;
       v.gear = gear;
     }
     v.rpm = Math.max(idle * 0.9, Math.min(max * 1.02, v.rpm));
-    return { rpm: v.rpm, idle, max, thr, load: Math.max(0, Math.min(1, load)), kmh, gear };
+    return {
+      rpm: v.rpm,
+      idle,
+      max,
+      thr,
+      load: Math.max(0, Math.min(1, load)),
+      kmh,
+      gear,
+    };
   }
   function lateralSlip(car) {
     if (typeof car.slip === 'number') return car.slip;
@@ -2935,20 +3881,35 @@ export function createAudio(game) {
       }
     }
     const r = (st.rpm - st.idle) / Math.max(1, st.max - st.idle); // 0..1
-    const disabled = car.disabled || car.destroyed || (car.health !== undefined && car.health <= 0);
+    const disabled =
+      car.disabled ||
+      car.destroyed ||
+      (car.health !== undefined && car.health <= 0);
     v.shiftT = Math.max(0, v.shiftT - dt);
     const shiftDip = v.shiftT > 0 ? 0.45 : 1;
     const load = st.load * (v.shiftT > 0 ? 0.2 : 1);
     // overrun crackle: big throttle lift at high rpm
-    if (v.exo && v.prevThr > 0.6 && st.thr < 0.15 && r > 0.4 && t - (v.popLast || -99) > 0.9) {
+    if (
+      v.exo &&
+      v.prevThr > 0.6 &&
+      st.thr < 0.15 &&
+      r > 0.4 &&
+      t - (v.popLast || -99) > 0.9
+    ) {
       // exotic: every lift-off crackles, hard ones backfire
       v.popN = 3 + Math.floor(Math.random() * 4 + r * 3);
       v.popT = 0.05;
       v.popLast = t;
       if (r > 0.7)
-        real(fxDst(v, VMIX.backfire * rnd(0.8, 1.1)), t + 0.03, 'vehicles', 'backfire', {
-          rate: rnd(0.95, 1.08),
-        });
+        real(
+          fxDst(v, VMIX.backfire * rnd(0.8, 1.1)),
+          t + 0.03,
+          'vehicles',
+          'backfire',
+          {
+            rate: rnd(0.95, 1.08),
+          },
+        );
     } else if (
       E.pops &&
       v.prevThr > 0.6 &&
@@ -2961,7 +3922,10 @@ export function createAudio(game) {
       v.popT = 0.06;
       v.popLast = t;
     }
-    if (E.turbo && v.turbo && v.prevThr > 0.6 && st.thr < 0.15 && r > 0.35) blowOff(v, t);
+    if (E.turbo && v.turbo && v.prevThr > 0.6 && st.thr < 0.15 && r > 0.35)
+      blowOff(v, t);
+    if (v.exo && v.isPlayer && v.prevThr < 0.15 && st.thr > 0.6)
+      revBlip(v, st, t);
     v.prevThr = st.thr;
     if (v.popN > 0) {
       v.popT -= dt;
@@ -2969,14 +3933,17 @@ export function createAudio(game) {
         v.popN--;
         v.popT = rnd(0.05, 0.16);
         const dst = fxDst(v, VMIX.pops * rnd(0.6, 1));
-        if (!real(dst, t + 0.01, 'vehicles', 'crackle', { rate: rnd(0.9, 1.1) }))
+        if (
+          !real(dst, t + 0.01, 'vehicles', 'crackle', { rate: rnd(0.9, 1.1) })
+        )
           crackle(dst, t + 0.01, 1);
       }
     }
     const vol =
       (v.isPlayer
         ? VMIX.engine
-        : VMIX.aiEngine * (/super|sports|muscle/.test(carClass(car)) ? MIXK.aiLoud : 1)) *
+        : VMIX.aiEngine *
+          (/super|sports|muscle/.test(carClass(car)) ? MIXK.aiLoud : 1)) *
       (v.src === 'real' ? 1 : 0.35) *
       (disabled ? 0 : 1);
     if (v.el) {
@@ -2989,7 +3956,8 @@ export function createAudio(game) {
       v.el.hg.gain.setTargetAtTime(0.15 + 0.2 * st.thr, t, 0.08);
       v.lp.frequency.setTargetAtTime(4000, t, 0.1);
     } else if (v.synth) {
-      const hz = (st.rpm / 60) * (v.kind === 'v8' ? 4 : v.kind === 'i4' ? 2 : 3);
+      const hz =
+        (st.rpm / 60) * (v.kind === 'v8' ? 4 : v.kind === 'i4' ? 2 : 3);
       v.synth.o1.frequency.setTargetAtTime(hz, t, 0.03);
       v.synth.o2.frequency.setTargetAtTime(hz / 2, t, 0.03);
       v.synth.g.gain.setTargetAtTime(0.12 + 0.12 * load, t, 0.05);
@@ -3003,7 +3971,8 @@ export function createAudio(game) {
         const a = L[i - 1]?.recRpm,
           b = L[i].recRpm,
           c = L[i + 1]?.recRpm;
-        if (rpmP <= b) w = a === undefined ? 1 : Math.max(0, (rpmP - a) / (b - a));
+        if (rpmP <= b)
+          w = a === undefined ? 1 : Math.max(0, (rpmP - a) / (b - a));
         else w = c === undefined ? 1 : Math.max(0, (c - rpmP) / (c - b));
         w = Math.sin((Math.min(1, w) * Math.PI) / 2);
         // on-load layers louder; idle layer fades when the car is pulling hard
@@ -3015,14 +3984,22 @@ export function createAudio(game) {
       }
       const bright = E.bright || 1;
       v.lp.frequency.setTargetAtTime(
-        Math.min(16000, (900 + 5200 * (0.25 + 0.75 * load) * (0.4 + 0.6 * r)) * bright),
+        Math.min(
+          16000,
+          (900 + 5200 * (0.25 + 0.75 * load) * (0.4 + 0.6 * r)) * bright,
+        ),
         t,
         0.05,
       );
     }
-    const lift = v.exo ? Math.max(0.6 + 0.4 * load, 0.92 - 0.5 * r) : 0.6 + 0.4 * load; // off-load / idle sit ~3 dB under on-load (exotic: a loud idle)
+    const lift = v.exo
+      ? Math.max(0.6 + 0.4 * load, 0.92 - 0.5 * r)
+      : 0.6 + 0.4 * load; // off-load / idle sit ~3 dB under on-load (exotic: a loud idle)
     v.out.gain.setTargetAtTime(
-      vol * lift * shiftDip * (v.isPlayer ? 1 : Math.min(1, 0.35 + st.kmh / 40)),
+      vol *
+        lift *
+        shiftDip *
+        (v.isPlayer ? 1 : Math.min(1, 0.35 + st.kmh / 40)),
       t,
       v.shiftT > 0 ? 0.02 : 0.06,
     );
@@ -3033,23 +4010,38 @@ export function createAudio(game) {
       v.sub.s2.frequency.setTargetAtTime(ff / 2, t, 0.03);
       const sg =
         0.035 *
-        (v.exo ? Math.max(0.35 + 0.65 * load, 1.5 - 2.2 * r) : 0.35 + 0.65 * load) *
+        (v.exo
+          ? Math.max(0.35 + 0.65 * load, 1.5 - 2.2 * r)
+          : 0.35 + 0.65 * load) *
         (ff < 160 ? 1 : 160 / ff); // exotic: deep idle
       v.sub.g1.gain.setTargetAtTime(sg, t, 0.05);
       v.sub.g2.gain.setTargetAtTime(v.sub.oct ? sg * 0.8 : 0, t, 0.05);
     }
-    if (v.intake) v.intake.ig.gain.setTargetAtTime(0.35 * load * (0.3 + 0.7 * r), t, 0.06);
+    if (v.intake)
+      v.intake.ig.gain.setTargetAtTime(0.35 * load * (0.3 + 0.7 * r), t, 0.06);
     if (v.shriek) {
       // 4th harmonic of the firing frequency (V12 at 9000 rpm: 3.6 kHz); silent under 60 % of the rev range
       const ff = ((st.rpm / 60) * (v.sub?.cyl || 10)) / 2,
         k = Math.max(0, Math.min(1, (r - 0.6) / 0.35));
-      v.shriek.f.frequency.setTargetAtTime(Math.max(1400, Math.min(5200, ff * 4)), t, 0.03);
-      v.shriek.g.gain.setTargetAtTime(1.6 * k * k * (0.25 + 0.75 * load), t, 0.05);
+      v.shriek.f.frequency.setTargetAtTime(
+        Math.max(1400, Math.min(5200, ff * 4)),
+        t,
+        0.03,
+      );
+      v.shriek.g.gain.setTargetAtTime(
+        1.6 * k * k * (0.25 + 0.75 * load),
+        t,
+        0.05,
+      );
     }
     if (v.turbo) {
       const spool = load * Math.max(0, r - 0.2);
       v.turbo.o.frequency.setTargetAtTime(1800 + r * 4200, t, 0.1);
-      v.turbo.g.gain.setTargetAtTime(spool * 0.012 * VMIX.turbo * VMIX.engine, t, 0.15);
+      v.turbo.g.gain.setTargetAtTime(
+        spool * 0.012 * VMIX.turbo * VMIX.engine,
+        t,
+        0.15,
+      );
     }
     if (!v.isPlayer)
       setPos(v.pan, {
@@ -3060,7 +4052,8 @@ export function createAudio(game) {
     // tires
     let sq = lateralSlip(car);
     if (car.ctrl?.handbrake && st.kmh > 15) sq = Math.max(sq, 0.55);
-    if (car.braking && st.kmh > 45 && (car.ctrl?.brake ?? 0) > 0.8) sq = Math.max(sq, 0.3);
+    if (car.braking && st.kmh > 45 && (car.ctrl?.brake ?? 0) > 0.8)
+      sq = Math.max(sq, 0.3);
     if (v.rpm > st.max * 0.6 && st.kmh < 20 && st.thr > 0.9 && st.gear === 1)
       sq = Math.max(sq, 0.5); // burnout / launch
     if (st.kmh < 6) sq *= st.kmh / 6;
@@ -3074,7 +4067,9 @@ export function createAudio(game) {
         v.squeal.surfT = 0.3;
         let su = 'asphalt';
         try {
-          su = game.city?.surfaceAt?.(car.mesh.position.x, car.mesh.position.z) || 'asphalt';
+          su =
+            game.city?.surfaceAt?.(car.mesh.position.x, car.mesh.position.z) ||
+            'asphalt';
         } catch (e) {
           /* */
         }
@@ -3087,11 +4082,20 @@ export function createAudio(game) {
       const sel = R[v.squeal.hard] ? v.squeal.hard : 'asphalt';
       for (const [k, x] of Object.entries(R))
         if (x) {
-          x.g.gain.setTargetAtTime(k === sel ? sa * x.k * VMIX.squeal * VMIX.engine : 0, t, 0.06);
-          x.s.playbackRate.setTargetAtTime(0.9 + 0.2 * sa + Math.min(0.15, st.kmh / 800), t, 0.1);
+          x.g.gain.setTargetAtTime(
+            k === sel ? sa * x.k * VMIX.squeal * VMIX.engine : 0,
+            t,
+            0.06,
+          );
+          x.s.playbackRate.setTargetAtTime(
+            0.9 + 0.2 * sa + Math.min(0.15, st.kmh / 800),
+            t,
+            0.1,
+          );
         }
       v.squeal.g.gain.setTargetAtTime(0, t, 0.05);
-    } else v.squeal.g.gain.setTargetAtTime(sa * (v.isPlayer ? 0.22 : 0.3), t, 0.05);
+    } else
+      v.squeal.g.gain.setTargetAtTime(sa * (v.isPlayer ? 0.22 : 0.3), t, 0.05);
     const wob = Math.sin(t * 7.3 + v.rpm * 0.001) * 120;
     v.squeal.b1.frequency.setTargetAtTime(1700 + sa * 500 + wob, t, 0.05);
     v.squeal.b2.frequency.setTargetAtTime(2700 + sa * 600 - wob, t, 0.05);
@@ -3103,12 +4107,30 @@ export function createAudio(game) {
     g.connect(v.isPlayer ? carBus._fx : v.pan);
     return g;
   }
+  // an exotic held on the brake or handbrake at a standstill, throttle stabbed: the recorded V12 bark and rev
+  // (vehicles:v12_blip, the lambo rev without its starter) over the loops, which rise with it
+  function revBlip(v, st, t) {
+    const c = v.car.ctrl || {};
+    const held = c.handbrake || (c.brake ?? 0) > 0.3;
+    if (!held || st.kmh > 3 || t - (v.blipT || -9) < 2.2) return;
+    v.blipT = t;
+    real(fxDst(v, 0.5), t + 0.01, 'vehicles', 'v12_blip', {
+      rate: rnd(0.96, 1.04),
+    });
+  }
   function blowOff(v, t) {
     if (t - (v.boT || -9) < 1.5) return;
     v.boT = t;
     const dst = fxDst(v, VMIX.blowoff);
-    if (real(dst, t + 0.02, 'vehicles', 'blowoff', { rate: rnd(0.95, 1.05) })) return;
-    burst(dst, t + 0.02, { type: 'highpass', freq: 2500, attack: 0.01, decay: 0.35, gain: 0.12 });
+    if (real(dst, t + 0.02, 'vehicles', 'blowoff', { rate: rnd(0.95, 1.05) }))
+      return;
+    burst(dst, t + 0.02, {
+      type: 'highpass',
+      freq: 2500,
+      attack: 0.01,
+      decay: 0.35,
+      gain: 0.12,
+    });
     burst(dst, t + 0.02, {
       type: 'bandpass',
       freq: 5000,
@@ -3122,7 +4144,8 @@ export function createAudio(game) {
   const camVel = { x: 0, y: 0, z: 0 },
     camPrev = { x: 0, y: 0, z: 0, ok: false };
   let lastPc = null;
-  const RECRANK = typeof location !== 'undefined' && /[?&]recrank=1/.test(location.search);
+  const RECRANK =
+    typeof location !== 'undefined' && /[?&]recrank=1/.test(location.search);
   function updateEngines(dt, t, muted) {
     const st = game.player?.state;
     const pc = st?.inVehicle && st.vehicle && !muted ? st.vehicle : null;
@@ -3134,7 +4157,8 @@ export function createAudio(game) {
         camVel.y += ((cam.y - camPrev.y) / dt - camVel.y) * k;
         camVel.z += ((cam.z - camPrev.z) / dt - camVel.z) * k;
       }
-      if (Math.hypot(cam.x - camPrev.x, cam.z - camPrev.z) > 50) camVel.x = camVel.y = camVel.z = 0; // teleport
+      if (Math.hypot(cam.x - camPrev.x, cam.z - camPrev.z) > 50)
+        camVel.x = camVel.y = camVel.z = 0; // teleport
       camPrev.x = cam.x;
       camPrev.y = cam.y;
       camPrev.z = cam.z;
@@ -3148,13 +4172,18 @@ export function createAudio(game) {
       // a car whose engine is already running (NPC was driving it, or the player left it running a moment ago) gets no
       // startup crank. Cars that really start emit 'engineStart' (vehicles.js), which plays it; only vehicles without an
       // engineOn state (boats, aircraft) still crank here. ?recrank=1 = old.
-      if (inCar && (RECRANK ? inCar.engineOn !== false : inCar.engineOn === undefined))
+      if (
+        inCar &&
+        (RECRANK ? inCar.engineOn !== false : inCar.engineOn === undefined)
+      )
         engineOneShot(inCar, 'start');
-      if (lastPc && !inCar && lastPc.engineOn !== true) engineOneShot(lastPc, 'stop');
+      if (lastPc && !inCar && lastPc.engineOn !== true)
+        engineOneShot(lastPc, 'stop');
       lastPc = inCar;
     }
     const want = new Set();
-    if (pc) want.add(pc);
+    // boats and aircraft: src/audio/craft.js
+    if (pc && !craft?.handles(pc)) want.add(pc);
     if (cam && !muted) {
       const near = [];
       for (const c of game.vehicles?.list || []) {
@@ -3165,11 +4194,13 @@ export function createAudio(game) {
         if (d < 70) near.push([d, c]);
       }
       near.sort((a, b) => a[0] - b[0]);
-      for (let i = 0; i < Math.min(MAX_AI_VOICES, near.length); i++) want.add(near[i][1]);
+      for (let i = 0; i < Math.min(MAX_AI_VOICES, near.length); i++)
+        if (!craft?.handles(near[i][1])) want.add(near[i][1]);
       for (const c of want) if (c.engineOn === false) want.delete(c);
     }
     for (const [car, v] of voices) {
-      const upgrade = v.src !== 'real' && !v.E.electric && realEngineLayers(v.kind);
+      const upgrade =
+        v.src !== 'real' && !v.E.electric && realEngineLayers(v.kind);
       if (
         !want.has(car) ||
         v.isPlayer !== (car === pc) ||
@@ -3191,13 +4222,24 @@ export function createAudio(game) {
       const s = updateVoice(v, dt, t);
       if (car === pc) pst = s;
     }
+    craft?.update(dt, t, pc, muted);
+    policeRadio?.update(dt, t, pc, muted || dialogue.on);
     // wind + cabin muffling for the player car
     if (pc && pst) {
       const sp = Math.pow(Math.min(1, pst.kmh / 220), 1.25); // gentle under ~100 km/h, a soft rush only at real speed
-      const inside = cam && pc.mesh ? cam.distanceTo?.(pc.mesh.position) < 2.6 : false;
-      eng.wg.gain.setTargetAtTime(sp * sp * (inside ? 0.4 : 1) * VMIX.wind, t, 0.2);
+      const inside =
+        cam && pc.mesh ? cam.distanceTo?.(pc.mesh.position) < 2.6 : false;
+      eng.wg.gain.setTargetAtTime(
+        sp * sp * (inside ? 0.4 : 1) * VMIX.wind,
+        t,
+        0.2,
+      );
       eng.wf.frequency.setTargetAtTime(500 + sp * 900, t, 0.3);
-      eng.wg2.gain.setTargetAtTime(sp * sp * (inside ? 0.05 : 0.16) * VMIX.wind, t, 0.2);
+      eng.wg2.gain.setTargetAtTime(
+        sp * sp * (inside ? 0.05 : 0.16) * VMIX.wind,
+        t,
+        0.2,
+      );
       eng.cabin.frequency.setTargetAtTime(inside ? 1400 : 20000, t, 0.15);
     } else {
       eng.wg.gain.setTargetAtTime(0, t, 0.2);
@@ -3216,17 +4258,25 @@ export function createAudio(game) {
     residential: { bed_residential: 1 },
     park: { bed_park_day: 1 },
     port: { bed_port: 1, bed_wind_coast: 0.2 },
-    industrial: { bed_port: 0.6, bed_downtown: 0.4 },
+    industrial: { bed_port: 0.6, bed_downtown: 0.4, bed_industrial: 0.35 }, // the ominous drone under the yards
     causeway: { bed_wind_coast: 1, bed_downtown: 0.3 },
     water: { bed_wind_coast: 0.6, bed_beach: 0.15, bed_port: 0.3 },
+    // the swamp by day: birds, cicadas in the heat, a little wind over the sawgrass
+    glades: { bed_park_day: 0.7, bed_swamp_night: 0.3, bed_wind_coast: 0.2 },
   };
   const NIGHT_BEDS = {
     residential: { bed_night_crickets: 0.9, bed_residential: 0.3 },
     park: { bed_night_crickets: 1, bed_frogs: 0.7 },
     beach: { bed_beach: 0.5, bed_wind_coast: 0.2, bed_night_crickets: 0.15 },
+    // the swamp at night: crickets and cicadas, frogs close and further off
+    glades: { bed_swamp_night: 1, bed_swamp_frogs: 0.75, bed_frogs: 0.3 },
   };
   const ZONE_SHOTS = {
     beach: [['gull', 1]],
+    glades: [
+      ['songbird', 1],
+      ['parrot', 0.2],
+    ],
     port: [
       ['gull', 1],
       ['ship_horn', 0.15],
@@ -3292,11 +4342,122 @@ export function createAudio(game) {
     } catch (e) {
       /* */
     }
-    return x > 505 ? 'water' : x > 440 ? 'beach' : Math.abs(x) < 150 ? 'downtown' : 'residential';
+    return x > 505
+      ? 'water'
+      : x > 440
+        ? 'beach'
+        : Math.abs(x) < 150
+          ? 'downtown'
+          : 'residential';
+  }
+  // the Everglades districts (src/world/env/gladesWater.js uses the same names)
+  const GLADES = /^(Everglades|Everglades City|Big Cypress)$/;
+  function inGlades(x, z) {
+    try {
+      const d = game.city?.districtAt?.(x, z);
+      return !!d && GLADES.test(d);
+    } catch (e) {
+      return false;
+    }
+  }
+  // ---------- water lapping (docks, sea walls, canal edges, boats tied up) ----------
+  // The lapping loop (ambience:water_lap, -20 LUFS) placed on the nearest water the map knows: rings of samples
+  // around the listener (3 / 7 / 13 / 22 m, 12 directions, twice a second) find the closest water cell; one panner
+  // sits there at the waterline, so it comes from the right side and fades with distance. Two copies of the loop
+  // (offset, rate 1 and 0.94) run under it so the 14.6 s loop never repeats audibly. Off indoors, underground,
+  // under water, high above the water (bridges) and in a moving vehicle.
+  const lap = { t: 0, srcs: null, g: null, pan: null, want: 0, at: null };
+  const LAP_R = [3, 7, 13, 22];
+  function updateWaterLap(dt, pp, indoor, muted) {
+    if (!pp || !ctx || !hasKey('ambience', 'water_lap')) return;
+    lap.t -= dt;
+    if (lap.t <= 0) {
+      lap.t = 0.5;
+      let best = null;
+      const c = game.city;
+      const sea = c?.seaLevel ?? -0.12;
+      const veh = game.player?.state?.vehicle;
+      const vs = Math.abs(veh?.speed ?? (veh?.speedKmh ?? 0) / 3.6) || 0;
+      const moving = !!game.player?.state?.inVehicle && vs > 6;
+      const ok =
+        !muted &&
+        !indoor &&
+        !moving &&
+        !game.metro?.cameraInside &&
+        !game.player?.swimming &&
+        !game.audioBedOverride &&
+        (pp.y ?? 0) - sea < 9 &&
+        !(game.camera && game.camera.position.y < sea - 0.2);
+      if (ok && (c?.isWater || c?.surfaceAt)) {
+        const wet = (x, z) => {
+          try {
+            return c.isWater
+              ? !!c.isWater(x, z)
+              : c.surfaceAt(x, z) === 'water';
+          } catch (e) {
+            return false;
+          }
+        };
+        if (wet(pp.x, pp.z)) best = { x: pp.x, z: pp.z, d: 1.5 };
+        for (let i = 0; !best && i < LAP_R.length; i++) {
+          const r = LAP_R[i];
+          for (let a = 0; a < 12; a++) {
+            const x = pp.x + r * Math.cos((a * Math.PI) / 6),
+              z = pp.z + r * Math.sin((a * Math.PI) / 6);
+            if (wet(x, z)) {
+              best = { x, z, d: r };
+              break;
+            }
+          }
+        }
+      }
+      lap.want = best ? 1 : 0;
+      if (best) lap.at = { x: best.x, y: sea + 0.1, z: best.z };
+    }
+    if (!lap.srcs && lap.want > 0) {
+      const v1 = getVar('ambience', 'water_lap');
+      if (!v1) return;
+      lap.g = ctx.createGain();
+      lap.g.gain.value = 0;
+      lap.pan = panner(3, 1, 80);
+      lap.g.connect(lap.pan).connect(ambBus);
+      lap.k = (v1.e.gain ?? 1) * (v1.e.norm?.[v1.i] ?? 1);
+      lap.srcs = [1, 0.94].map((r, i) => {
+        const s = ctx.createBufferSource();
+        s.buffer = v1.buf;
+        s.loop = true;
+        s.playbackRate.value = r;
+        const g = ctx.createGain();
+        g.gain.value = 0.62;
+        s.connect(g).connect(lap.g);
+        s.start(
+          ctx.currentTime,
+          ((Math.random() + i * 0.5) % 1) * v1.buf.duration,
+        );
+        return s;
+      });
+    }
+    if (!lap.srcs) return;
+    if (lap.at) setPos(lap.pan, lap.at);
+    lap.g.gain.setTargetAtTime(lap.want * 0.5 * lap.k, ctx.currentTime, 1.5);
+    lap.idle = lap.want ? 0 : (lap.idle || 0) + dt;
+    if (lap.idle > 8) {
+      for (const s of lap.srcs) {
+        try {
+          s.stop();
+        } catch (e) {
+          /* */
+        }
+      }
+      lap.g.disconnect();
+      lap.srcs = null;
+      lap.idle = 0;
+    }
   }
   function updateBeds(dt, t, pp, indoor, night, day, muted) {
     if (!pp || !Number.isFinite(pp.x + pp.z)) return beds.size > 0;
-    if (!BANK.ambience?.idx || !Object.keys(BANK.ambience.idx).length) return false;
+    if (!BANK.ambience?.idx || !Object.keys(BANK.ambience.idx).length)
+      return false;
     bedState.t -= dt;
     if (bedState.t <= 0) {
       // sample zones around the listener -> smooth blended mix
@@ -3311,16 +4472,22 @@ export function createAudio(game) {
         [0, -70, 1],
       ];
       for (const [dx, dz, w] of pts) {
-        const zn = zoneAt(pp.x + dx, pp.z + dz);
+        const zn = inGlades(pp.x + dx, pp.z + dz)
+          ? 'glades'
+          : zoneAt(pp.x + dx, pp.z + dz);
         if (dx === 0 && dz === 0) bedState.zone = zn;
-        const set = (night && NIGHT_BEDS[zn]) || ZONE_BEDS[zn] || ZONE_BEDS.residential;
-        for (const [k, g] of Object.entries(set)) mix[k] = (mix[k] || 0) + g * w;
+        const set =
+          (night && NIGHT_BEDS[zn]) || ZONE_BEDS[zn] || ZONE_BEDS.residential;
+        for (const [k, g] of Object.entries(set))
+          mix[k] = (mix[k] || 0) + g * w;
         wsum += w;
       }
       for (const k in mix) mix[k] /= wsum;
       if (night) {
-        if (mix.bed_downtown) mix.bed_downtown *= bedState.zone === 'nightlife' ? 0.9 : 0.6;
-        if (mix.bed_crowd && bedState.zone !== 'nightlife') mix.bed_crowd *= 0.3;
+        if (mix.bed_downtown)
+          mix.bed_downtown *= bedState.zone === 'nightlife' ? 0.9 : 0.6;
+        if (mix.bed_crowd && bedState.zone !== 'nightlife')
+          mix.bed_crowd *= 0.3;
       }
       let sea = -0.12;
       try {
@@ -3328,15 +4495,27 @@ export function createAudio(game) {
       } catch (e) {
         /* */
       }
-      if (game.camera && game.camera.position.y < sea - 0.2) {
+      if (
+        game.camera &&
+        game.camera.position.y < sea - 0.2 &&
+        !game.metro?.cameraInside
+      ) {
         for (const k in mix) mix[k] *= 0.06;
         mix.bed_underwater = 1;
+      }
+      // underground (src/world/metro: the tunnels, platforms and concourses): the street fades to a murmur through
+      // the stairwells and the industrial drone fills the tunnels
+      if (game.metro?.cameraInside) {
+        for (const k in mix) mix[k] *= 0.08;
+        mix.bed_industrial = 0.85;
       }
       if (indoor) {
         for (const k in mix) mix[k] *= 0.12;
         let ty = '';
         try {
-          const sh = (game.interiors?.list || []).find((x) => x.isInside?.(game.player?.position));
+          const sh = (game.interiors?.list || []).find((x) =>
+            x.isInside?.(game.player?.position),
+          );
           ty = String(sh?.type || sh?.kind || sh?.name || '');
         } catch (e) {
           /* */
@@ -3347,7 +4526,9 @@ export function createAudio(game) {
             ? 'venues:bed_kitchen'
             : /bar|club|lounge|pub|cantina/i.test(ty)
               ? 'venues:bed_bar_chatter'
-              : /store|market|grocery|convenience|liquor|gas|pharm|shop/i.test(ty)
+              : /store|market|grocery|convenience|liquor|gas|pharm|shop/i.test(
+                    ty,
+                  )
                 ? 'venues:bed_store'
                 : null;
         mix.bed_interior_shop = vb ? 0.35 : 0.9;
@@ -3355,12 +4536,19 @@ export function createAudio(game) {
       }
       bedState.mix = mix;
     }
+    // a story scene plays its own sound (src/story/soundscape.js): the zone beds and their spot sounds stay off
+    const storyScene = !!game.audioBedOverride;
+    if (storyScene) bedState.mix = game.audioBedOverride;
     const idx = BANK.ambience.idx;
     for (const k of new Set([...Object.keys(bedState.mix), ...beds.keys()])) {
       const want = muted ? 0 : bedState.mix[k] || 0;
       let b = beds.get(k);
       const [bc, bk] = k.includes(':') ? k.split(':') : ['ambience', k];
-      if (!b && want > 0.02 && (bc === 'ambience' ? idx[k] : (bank(bc), hasKey(bc, bk)))) {
+      if (
+        !b &&
+        want > 0.02 &&
+        (bc === 'ambience' ? idx[k] : (bank(bc), hasKey(bc, bk)))
+      ) {
         const v = getVar(bc, bk);
         if (v) {
           const src = ctx.createBufferSource();
@@ -3388,7 +4576,7 @@ export function createAudio(game) {
       }
     }
     // positional one-shots for the current zone
-    if (!muted && !indoor) {
+    if (!muted && !indoor && !storyScene) {
       bedState.shotT -= dt;
       if (bedState.shotT <= 0) {
         bedState.shotT = rnd(3, 9);
@@ -3424,7 +4612,11 @@ export function createAudio(game) {
         bedState.airT = rnd(70, 160);
         if (idx.airplane) {
           const d = out({
-            position: { x: pp.x + rnd(-300, 300), y: 300, z: pp.z + rnd(-300, 300) },
+            position: {
+              x: pp.x + rnd(-300, 300),
+              y: 300,
+              z: pp.z + rnd(-300, 300),
+            },
             volume: 0.6,
             ref: 120,
             rolloff: 1,
@@ -3444,11 +4636,19 @@ export function createAudio(game) {
       let area = 150;
       try {
         const s = (game.interiors?.list || []).find((x) => x.isInside?.(pp));
-        if (s) area = s.area || (s.w && s.d ? s.w * s.d : s.size ? s.size.x * s.size.z : 150);
+        if (s)
+          area =
+            s.area ||
+            (s.w && s.d ? s.w * s.d : s.size ? s.size.x * s.size.z : 150);
       } catch (e) {
         /* */
       }
-      key = area < 90 ? 'ir_small_room' : area < 500 ? 'ir_medium_room' : 'ir_large_hall';
+      key =
+        area < 90
+          ? 'ir_small_room'
+          : area < 500
+            ? 'ir_medium_room'
+            : 'ir_large_hall';
     } else {
       // under a bridge / overpass: concrete underpass reflections
       try {
@@ -3533,7 +4733,13 @@ export function createAudio(game) {
           );
       },
       hat(d, t, g = 0.18, open = false) {
-        nz(t, open ? 0.2 : 0.05, env(d, t, 0.001, open ? 0.18 : 0.035, g), 'highpass', 7500);
+        nz(
+          t,
+          open ? 0.2 : 0.05,
+          env(d, t, 0.001, open ? 0.18 : 0.035, g),
+          'highpass',
+          7500,
+        );
       },
       bass(d, t, m, dur, g = 0.5, type = 'sawtooth', cut = 380) {
         const f = c.createBiquadFilter();
@@ -3551,12 +4757,24 @@ export function createAudio(game) {
       pluck(d, t, m, g = 0.22, dec = 0.28) {
         const e = env(d, t, 0.002, dec, g);
         osc('triangle', midi(m), t, dec, e);
-        osc('sine', midi(m) * 2, t, dec * 0.6, env(d, t, 0.002, dec * 0.5, g * 0.5));
+        osc(
+          'sine',
+          midi(m) * 2,
+          t,
+          dec * 0.6,
+          env(d, t, 0.002, dec * 0.5, g * 0.5),
+        );
       },
       keys(d, t, ms, dur, g = 0.09) {
         for (const m of ms) {
           osc('sine', midi(m), t, dur, env(d, t, 0.01, dur, g));
-          osc('sine', midi(m) * 2.002, t, dur * 0.4, env(d, t, 0.005, dur * 0.35, g * 0.35));
+          osc(
+            'sine',
+            midi(m) * 2.002,
+            t,
+            dur * 0.4,
+            env(d, t, 0.005, dur * 0.35, g * 0.35),
+          );
         }
       },
       pad(d, t, ms, dur, g = 0.05, cut = 1400) {
@@ -3648,7 +4866,13 @@ export function createAudio(game) {
           );
           for (let s = 0; s < 16; s++)
             if (b >= 4 && R() > 0.35)
-              k.pluck(d, t0 + (s * spb) / 4, ch[s % 3] + 12 + (R() > 0.8 ? 12 : 0), 0.13, 0.22);
+              k.pluck(
+                d,
+                t0 + (s * spb) / 4,
+                ch[s % 3] + 12 + (R() > 0.8 ? 12 : 0),
+                0.13,
+                0.22,
+              );
           if (b % 2 === 0) k.pad(d, t0, ch, 8 * spb, 0.035, 1600);
         }
       },
@@ -3668,12 +4892,20 @@ export function createAudio(game) {
             k.kick(d, t, 0.95);
             k.hat(d, t + spb / 2, 0.12);
           }
-          for (const x of [0.75, 1.5, 2.75, 3.5]) k.snare(d, t0 + x * spb, 0.38, 0.12);
+          for (const x of [0.75, 1.5, 2.75, 3.5])
+            k.snare(d, t0 + x * spb, 0.38, 0.12);
           for (const x of [0, 0.75, 1.5, 2, 2.75, 3.5])
             k.sub(d, t0 + x * spb, ch[0] - 24, spb * 0.5, 0.42);
           if (b >= 4)
             for (let s = 0; s < 8; s++)
-              if (R() > 0.3) k.pluck(d, t0 + (s * spb) / 2, ch[0] + 12 + (mot[s] || 0), 0.12, 0.2);
+              if (R() > 0.3)
+                k.pluck(
+                  d,
+                  t0 + (s * spb) / 2,
+                  ch[0] + 12 + (mot[s] || 0),
+                  0.12,
+                  0.2,
+                );
           if (b % 4 === 0) k.pad(d, t0, ch, 16 * spb, 0.025, 1100);
         }
       },
@@ -3704,7 +4936,13 @@ export function createAudio(game) {
               420,
             );
           for (let s = 0; s < 16; s++)
-            k.lead(d, t0 + (s * spb) / 4, ch[[0, 1, 2, 1][s % 4]] + 12, (spb / 4) * 0.8, 0.035);
+            k.lead(
+              d,
+              t0 + (s * spb) / 4,
+              ch[[0, 1, 2, 1][s % 4]] + 12,
+              (spb / 4) * 0.8,
+              0.035,
+            );
           k.pad(d, t0, ch.map((m) => m - 12).concat(ch), 4 * spb, 0.03, 1800);
           if (b >= 8 && b % 2 === 0) k.lead(d, t0, ch[2] + 24, 2 * spb, 0.05);
         }
@@ -3722,11 +4960,14 @@ export function createAudio(game) {
             t0 = b * 4 * spb;
           for (const x of [0, 1.75, 2.5]) k.kick(d, t0 + x * spb, 0.95);
           for (const x of [1, 3]) k.snare(d, t0 + x * spb, 0.5, 0.18);
-          for (let h = 0; h < 8; h++) k.hat(d, t0 + sw(h / 2) * spb, h % 2 ? 0.07 : 0.11);
+          for (let h = 0; h < 8; h++)
+            k.hat(d, t0 + sw(h / 2) * spb, h % 2 ? 0.07 : 0.11);
           k.keys(d, t0, ch, 2.2 * spb, 0.06);
           k.keys(d, t0 + 2.5 * spb, ch, 1.4 * spb, 0.05);
-          for (const x of [0, 1.75, 2.5]) k.sub(d, t0 + x * spb, ch[0] - 24, spb * 0.8, 0.45);
-          if (b >= 8 && R() > 0.4) k.pluck(d, t0 + 3.5 * spb, ch[3] + 12, 0.08, 0.5);
+          for (const x of [0, 1.75, 2.5])
+            k.sub(d, t0 + x * spb, ch[0] - 24, spb * 0.8, 0.45);
+          if (b >= 8 && R() > 0.4)
+            k.pluck(d, t0 + 3.5 * spb, ch[3] + 12, 0.08, 0.5);
         }
       },
     },
@@ -3769,7 +5010,15 @@ export function createAudio(game) {
             if (i % 2) k.clap(d, t, 0.3);
           }
           for (let i = 0; i < 4; i++)
-            k.bass(d, t0 + (i + 0.5) * spb, ch[0] - 24, spb * 0.35, 0.38, 'sawtooth', 260);
+            k.bass(
+              d,
+              t0 + (i + 0.5) * spb,
+              ch[0] - 24,
+              spb * 0.35,
+              0.38,
+              'sawtooth',
+              260,
+            );
           for (const x of [0.5, 1.75, 3.25]) k.stab(d, t0 + x * spb, ch, 0.05);
         }
       },
@@ -3826,7 +5075,10 @@ export function createAudio(game) {
   let djInst = null;
   function clubDJ() {
     if (djInst || !ctx) return djInst;
-    if (typeof OfflineAudioContext !== 'undefined' && ctx instanceof OfflineAudioContext)
+    if (
+      typeof OfflineAudioContext !== 'undefined' &&
+      ctx instanceof OfflineAudioContext
+    )
       return null;
     djInst = createClubDJ(ctx, {
       hour: () => game.timeOfDay ?? 23,
@@ -3863,7 +5115,8 @@ export function createAudio(game) {
   function musicSource(id, stationId, positional, ref = 6, rolloff = 1.3) {
     let m = musicSrc.get(id);
     // a venue that started on a radio station switches to the club DJ once its library has loaded
-    const djLate = m && !m.dj && String(id).startsWith('venue') && clubDJ()?.available;
+    const djLate =
+      m && !m.dj && String(id).startsWith('venue') && clubDJ()?.available;
     if (m && m.station === stationId && !djLate) return m;
     const realId = realRadio.alias(stationId);
     let stream = null;
@@ -3910,7 +5163,8 @@ export function createAudio(game) {
         }
         // loop forever: jump back just before the end, and if timeupdate missed it, restart on 'ended'
         el.addEventListener('timeupdate', () => {
-          if (el.duration && el.currentTime > el.duration - 0.35) el.currentTime = loopAt;
+          if (el.duration && el.currentTime > el.duration - 0.35)
+            el.currentTime = loopAt;
         });
         el.addEventListener('ended', () => {
           el.currentTime = loopAt;
@@ -3939,7 +5193,9 @@ export function createAudio(game) {
     }
     if (!stream && realId) {
       const onTrack =
-        id === 'radio' ? (tr, s) => notify(`♪ ${s.name} · ${tr.title} (${tr.artist})`) : null;
+        id === 'radio'
+          ? (tr, s) => notify(`♪ ${s.name} · ${tr.title} (${tr.artist})`)
+          : null;
       stream = realRadio.source(ctx, realId, onTrack);
     }
     if (!stream) {
@@ -3978,7 +5234,17 @@ export function createAudio(game) {
       g.connect(pan).connect(mbus);
     } else g.connect(mbus);
     if (!stream) src.start(ctx.currentTime, ctx.currentTime % buf.duration); // stations feel "live": shared clock
-    m = { src, g, lp, hs, pan, station: stationId, real: !!stream && !isDJ, dj: isDJ, seen: 0 };
+    m = {
+      src,
+      g,
+      lp,
+      hs,
+      pan,
+      station: stationId,
+      real: !!stream && !isDJ,
+      dj: isDJ,
+      seen: 0,
+    };
     musicSrc.set(id, m);
     return m;
   }
@@ -4000,7 +5266,11 @@ export function createAudio(game) {
   const radio = { idx: -1, lastCar: null };
   function notify(text) {
     try {
-      (game.hud?.notify || game.ui?.notify)?.call(game.hud || game.ui, text, 2200);
+      (game.hud?.notify || game.ui?.notify)?.call(
+        game.hud || game.ui,
+        text,
+        2200,
+      );
     } catch (e) {
       /* */
     }
@@ -4018,11 +5288,20 @@ export function createAudio(game) {
     }
     const sel = L[radio.idx];
     const np = realRadio.nowPlaying(sel.id);
-    notify(np ? `♪ ${sel.name} · ${np.track.title} (${np.track.artist})` : '♪ ' + sel.name);
+    notify(
+      np
+        ? `♪ ${sel.name} · ${np.track.title} (${np.track.artist})`
+        : '♪ ' + sel.name,
+    );
     if (!realRadio.has(sel.id)) renderStation(stationById(sel.id));
   });
   const VENUE_RE = /club|bar|lounge|disco|night|pub|cantina/i;
-  const party = { pos: null, station: 'house', beach: null, beachStation: 'reggaeton' };
+  const party = {
+    pos: null,
+    station: 'house',
+    beach: null,
+    beachStation: 'reggaeton',
+  };
   function updateMusic(dt, t, pp, indoor, night, zone, quiet) {
     if (!pp || !Number.isFinite(pp.x + pp.z)) return;
     const want = new Map(); // id -> fn(m) param update
@@ -4032,7 +5311,9 @@ export function createAudio(game) {
     if (pc && radio.idx >= 0 && radioList()[radio.idx] && !quiet) {
       // a damaged car's speakers lose their top end
       const hp =
-        typeof pc.health === 'number' && typeof pc.maxHealth === 'number' && pc.maxHealth > 0
+        typeof pc.health === 'number' &&
+        typeof pc.maxHealth === 'number' &&
+        pc.maxHealth > 0
           ? pc.health / pc.maxHealth
           : 1;
       want.set('radio', {
@@ -4060,28 +5341,39 @@ export function createAudio(game) {
       }
       // the player's club (business track) only plays while it is open, once owned
       const ownClub =
-        game.club?.pos && Math.hypot(game.club.pos.x - c.x, game.club.pos.z - c.z) < 30;
+        game.club?.pos &&
+        Math.hypot(game.club.pos.x - c.x, game.club.pos.z - c.z) < 30;
       if (ownClub) isClub = !game.club.owned || !!game.club.open;
       if (isClub) venues.push([d, s]);
     }
     venues.sort((a, b) => a[0] - b[0]);
     const inShop = indoor
-      ? (game.interiors?.list || []).find((s) => s.isInside?.(game.player?.position))
+      ? (game.interiors?.list || []).find((s) =>
+          s.isInside?.(game.player?.position),
+        )
       : null;
     venues.slice(0, 2).forEach(([d, s], i) => {
       const inside = inShop === s;
       const stn = ['house', 'reggaeton', 'tropical', 'hiphop'][
         Math.abs(Math.floor(s.center.x * 7 + s.center.z * 13)) % 4
       ];
-      want.set('venue' + i + ':' + Math.round(s.center.x) + ',' + Math.round(s.center.z), {
-        station: stn,
-        pos: { x: s.center.x, y: 2, z: s.center.z },
-        gain: inside ? 0.5 : night ? 0.9 : 0.35,
-        lp: inside ? 14000 : Math.max(180, 700 * Math.exp(-d / 60)),
-        bass: inside ? 3 : 9,
-        ref: inside ? 30 : 8,
-        rolloff: 1.1,
-      });
+      want.set(
+        'venue' +
+          i +
+          ':' +
+          Math.round(s.center.x) +
+          ',' +
+          Math.round(s.center.z),
+        {
+          station: stn,
+          pos: { x: s.center.x, y: 2, z: s.center.z },
+          gain: inside ? 0.5 : night ? 0.9 : 0.35,
+          lp: inside ? 14000 : Math.max(180, 700 * Math.exp(-d / 60)),
+          bass: inside ? 3 : 9,
+          ref: inside ? 30 : 8,
+          rolloff: 1.1,
+        },
+      );
     });
     // store background music (inside a non-club shop)
     if (inShop && !VENUE_RE.test(String(inShop.type || inShop.kind || '')))
@@ -4120,9 +5412,16 @@ export function createAudio(game) {
     }
     // beach boombox (daytime)
     if (zone === 'beach' && !night && !indoor) {
-      if (!party.beach || Math.hypot(party.beach.x - pp.x, party.beach.z - pp.z) > 140) {
+      if (
+        !party.beach ||
+        Math.hypot(party.beach.x - pp.x, party.beach.z - pp.z) > 140
+      ) {
         const a = Math.random() * 6.283;
-        party.beach = { x: pp.x + Math.cos(a) * 30, y: 0.6, z: pp.z + Math.sin(a) * 30 };
+        party.beach = {
+          x: pp.x + Math.cos(a) * 30,
+          y: 0.6,
+          z: pp.z + Math.sin(a) * 30,
+        };
         party.beachStation = Math.random() < 0.5 ? 'reggaeton' : 'tropical';
       }
       want.set('boombox', {
@@ -4136,10 +5435,21 @@ export function createAudio(game) {
       });
     }
     // distant party at night
-    if (night && !indoor && /residential|beach|park|nightlife/.test(zone || '')) {
-      if (!party.pos || Math.hypot(party.pos.x - pp.x, party.pos.z - pp.z) > 320) {
+    if (
+      night &&
+      !indoor &&
+      /residential|beach|park|nightlife/.test(zone || '')
+    ) {
+      if (
+        !party.pos ||
+        Math.hypot(party.pos.x - pp.x, party.pos.z - pp.z) > 320
+      ) {
         const a = Math.random() * 6.283;
-        party.pos = { x: pp.x + Math.cos(a) * 160, y: 3, z: pp.z + Math.sin(a) * 160 };
+        party.pos = {
+          x: pp.x + Math.cos(a) * 160,
+          y: 3,
+          z: pp.z + Math.sin(a) * 160,
+        };
         party.station = Math.random() < 0.5 ? 'house' : 'reggaeton';
       }
       want.set('party', {
@@ -4163,7 +5473,8 @@ export function createAudio(game) {
           lp: mm.lp ?? 16000,
         });
     }
-    for (const id of [...musicSrc.keys()]) if (!want.has(id) || quiet) dropMusic(id);
+    for (const id of [...musicSrc.keys()])
+      if (!want.has(id) || quiet) dropMusic(id);
     if (quiet) return;
     for (const [id, w] of want) {
       const m = musicSource(id, w.station, !!w.pos, w.ref, w.rolloff);
@@ -4172,7 +5483,8 @@ export function createAudio(game) {
       m.g.gain.setTargetAtTime(w.gain, t, 0.5);
       m.lp.frequency.setTargetAtTime(w.lp, t, 0.3);
       m.hs.gain.setTargetAtTime(w.bass || 0, t, 0.3);
-      if (w.rate && m.src?.playbackRate) m.src.playbackRate.setTargetAtTime(w.rate, t, 0.1); // media-element music has no AudioParam rate
+      if (w.rate && m.src?.playbackRate)
+        m.src.playbackRate.setTargetAtTime(w.rate, t, 0.1); // media-element music has no AudioParam rate
     }
   }
 
@@ -4183,6 +5495,7 @@ export function createAudio(game) {
       return ctx;
     },
     freeze, // r6 freeze watchdog: { on, stalls, gain() }
+    loadingHush: hush, // [loading-hush hook] hold(tag) / release(tag) around loading under black
     engineProfile(car) {
       const kind = engineKind(car),
         v = voices.get(car);
@@ -4224,7 +5537,11 @@ export function createAudio(game) {
       return o;
     },
     get stations() {
-      return radioList().map((s) => ({ id: s.id, name: s.name, genre: s.genre }));
+      return radioList().map((s) => ({
+        id: s.id,
+        name: s.name,
+        genre: s.genre,
+      }));
     },
     nowPlaying(id) {
       const np = realRadio.nowPlaying(id ?? radioList()[radio.idx]?.id);
@@ -4246,6 +5563,17 @@ export function createAudio(game) {
     },
     get debug() {
       return {
+        recent: recent.slice(),
+        bank: { ...bankStats, cap: Math.round(BANK_CAP / 1048576) },
+        beds: Object.fromEntries(
+          [...beds].map(([k, b]) => [
+            k,
+            +(b.g.gain.value / (MIXK.bed * b.k || 1)).toFixed(2),
+          ]),
+        ),
+        waterLap: lap.srcs
+          ? { want: lap.want, gain: +lap.g.gain.value.toFixed(3), at: lap.at }
+          : null,
         nan: { ...NANLOG },
         music: [...musicSrc].map(([k, m]) => ({
           id: k,
@@ -4254,6 +5582,7 @@ export function createAudio(game) {
           dj: !!m.dj,
           t: m.real ? +m.src.el.currentTime.toFixed(1) : null,
           gain: +m.g.gain.value.toFixed(3),
+          decks: m.real ? m.src.decks : undefined,
         })),
         radio: radio.idx,
         deathFx: deathFx.state,
@@ -4267,10 +5596,15 @@ export function createAudio(game) {
             },
           ]),
         ),
-        beds: Object.fromEntries([...beds].map(([k, b]) => [k, +b.g.gain.value.toFixed(3)])),
+        beds: Object.fromEntries(
+          [...beds].map(([k, b]) => [k, +b.g.gain.value.toFixed(3)]),
+        ),
         zone: bedState.zone,
         ir: roomState.ir,
-        sirens: [...sirens.values()].map((x) => ({ mode: x.mode, real: x.real })),
+        sirens: [...sirens.values()].map((x) => ({
+          mode: x.mode,
+          real: x.real,
+        })),
         samples: Object.keys(BUF),
         engines: [...voices.values()].map((v) => ({
           kind: v.kind,
@@ -4294,7 +5628,12 @@ export function createAudio(game) {
       const t = ctx.currentTime + 0.004,
         d = out({ bus: uiBus, volume: 0.55 * (o.volume ?? 1) });
       // user (Nov 18): button presses use the user's "Soft Button" sound (SFX/00_Essentials), not the synth sweeps
-      if (name === 'select' || name === 'confirm' || name === 'start' || name === 'open') {
+      if (
+        name === 'select' ||
+        name === 'confirm' ||
+        name === 'start' ||
+        name === 'open'
+      ) {
         const buf = loadFile('ui', 'soft_button.wav');
         if (buf) {
           try {
@@ -4314,16 +5653,33 @@ export function createAudio(game) {
       switch (name) {
         case 'move':
           tone(d, t, { f0: 1760, f1: 1480, decay: 0.05, gain: 0.13 });
-          burst(d, t, { type: 'highpass', freq: 7000, decay: 0.018, gain: 0.05 });
+          burst(d, t, {
+            type: 'highpass',
+            freq: 7000,
+            decay: 0.018,
+            gain: 0.05,
+          });
           break;
         case 'tick':
           tone(d, t, { type: 'triangle', f0: 2300, decay: 0.022, gain: 0.07 });
           break;
         case 'select':
         case 'confirm':
-          tone(d, t, { f0: 660, f1: 990, attack: 0.004, decay: 0.11, gain: 0.2 });
+          tone(d, t, {
+            f0: 660,
+            f1: 990,
+            attack: 0.004,
+            decay: 0.11,
+            gain: 0.2,
+          });
           tone(d, t + 0.055, { f0: 990, f1: 1320, decay: 0.18, gain: 0.13 });
-          burst(d, t, { type: 'bandpass', freq: 3200, q: 1.2, decay: 0.05, gain: 0.05 });
+          burst(d, t, {
+            type: 'bandpass',
+            freq: 3200,
+            q: 1.2,
+            decay: 0.05,
+            gain: 0.05,
+          });
           break;
         case 'back':
           tone(d, t, { f0: 880, f1: 520, decay: 0.12, gain: 0.16 });
@@ -4342,7 +5698,12 @@ export function createAudio(game) {
           break;
         case 'deny':
           tone(d, t, { type: 'square', f0: 196, decay: 0.09, gain: 0.05 });
-          tone(d, t + 0.1, { type: 'square', f0: 165, decay: 0.12, gain: 0.05 });
+          tone(d, t + 0.1, {
+            type: 'square',
+            f0: 165,
+            decay: 0.12,
+            gain: 0.05,
+          });
           break;
         case 'open':
         case 'whoosh':
@@ -4381,14 +5742,27 @@ export function createAudio(game) {
             decay: 0.35,
             gain: 0.26,
           });
-          tone(d, t + 0.55, { f0: 72, f1: 38, attack: 0.005, decay: 1.4, gain: 0.55 });
-          tone(d, t + 0.55, { f0: 660, f1: 640, attack: 0.01, decay: 1.1, gain: 0.08 });
+          tone(d, t + 0.55, {
+            f0: 72,
+            f1: 38,
+            attack: 0.005,
+            decay: 1.4,
+            gain: 0.55,
+          });
+          tone(d, t + 0.55, {
+            f0: 660,
+            f1: 640,
+            attack: 0.01,
+            decay: 1.1,
+            gain: 0.08,
+          });
           break;
         default:
           tone(d, t, { f0: 1200, decay: 0.05, gain: 0.08 });
       }
     },
     siren,
+    fireLoop,
     setVolume(v) {
       volume = Math.max(0, Math.min(1, v));
       if (outGain) outGain.gain.value = MUTED ? 0 : volume;
@@ -4418,6 +5792,28 @@ export function createAudio(game) {
     get ambienceBus() {
       return ambBus;
     },
+    // voice lines (src/audio/voice.v2.js) play through the voice bus: dialogue volume, mute, master
+    get voiceBus() {
+      return voiceBus;
+    },
+    // [music-nov20 hook] the story score (src/audio/score.v2.js) plays on the menu-music bus: Music volume, mute and
+    // master, but not muffled or ducked with the world (death, arrest, menus), as a film score would be. It reads
+    // whether someone is speaking (to sit under the line) and holds the car radio down while it plays.
+    get scoreBus() {
+      return menuBus;
+    },
+    get dialogueOn() {
+      return dialogue.on;
+    },
+    duckRadioForScore(k, tau = 0.4) {
+      radioScoreK = Math.max(0, Math.min(1, Number.isFinite(+k) ? +k : 1));
+      if (ctx && radioBus)
+        radioBus.gain.setTargetAtTime(
+          busVol.radio * MIXK.music * radioScoreK,
+          ctx.currentTime,
+          tau,
+        );
+    },
     horn(position, vehicle) {
       if (!ctx) return;
       const car = vehicle || (position ? null : game.player?.state?.vehicle);
@@ -4441,7 +5837,10 @@ export function createAudio(game) {
           g.connect(carBus._fx);
           if (real(g, ctx.currentTime + 0.005, 'vehicles', hk)) return;
         }
-        play(hk, { position: position || (cp && { x: cp.x, y: cp.y + 0.8, z: cp.z }), volume: 1 });
+        play(hk, {
+          position: position || (cp && { x: cp.x, y: cp.y + 0.8, z: cp.z }),
+          volume: 1,
+        });
         return;
       }
       if (position) {
@@ -4469,7 +5868,9 @@ export function createAudio(game) {
         t = ctx.currentTime;
       const dead = !!game.ui?.dead,
         busted = !!(game.ui?.arrested || game.ui?.busted);
-      const muted = game.ui?.paused || dead;
+      // [loading-hush hook] under the loading black the world is treated as paused: engines, beds, one-shots,
+      // the radio and the club music are suspended (nothing new starts while the world gain is down)
+      const muted = game.ui?.paused || dead || hush.on;
       {
         // death / arrest: muffle + duck world, keep ui bus (death_hit, heartbeat)
         const lvl = dead ? 2 : busted ? 1 : 0;
@@ -4490,7 +5891,13 @@ export function createAudio(game) {
           );
           if (lvl === 2) {
             const d0 = out({ bus: uiBus, volume: 0.05 });
-            tone(d0, tt + 0.05, { f0: 3900, f1: 3700, attack: 0.05, decay: 3.5, gain: 1 });
+            tone(d0, tt + 0.05, {
+              f0: 3900,
+              f1: 3700,
+              attack: 0.05,
+              decay: 3.5,
+              gain: 1,
+            });
           }
           deathFx.state = lvl;
           deathFx.hbT = 0.3;
@@ -4507,7 +5914,10 @@ export function createAudio(game) {
       // listener = camera
       const cam = game.camera,
         L = ctx.listener;
-      if (cam && Number.isFinite(cam.position.x + cam.position.y + cam.position.z)) {
+      if (
+        cam &&
+        Number.isFinite(cam.position.x + cam.position.y + cam.position.z)
+      ) {
         const e = cam.matrixWorld.elements;
         const fx = -e[8],
           fy = -e[9],
@@ -4531,8 +5941,18 @@ export function createAudio(game) {
         }
       }
       readSettings();
-      ambDuck.gain.setTargetAtTime(st?.inVehicle && !muted ? MIXK.ambInCar : 1, t, 0.6);
-      outGain.gain.setTargetAtTime(MUTED ? 0 : game.ui?.paused ? volume * 0.25 : volume, t, 0.1);
+      updateDialogue(dt);
+      ambDuck.gain.setTargetAtTime(
+        (st?.inVehicle && !(game.ui?.paused || dead) ? MIXK.ambInCar : 1) *
+          (dialogue.on ? MIXK.ambUnderVoice : 1),
+        t,
+        dialogue.on ? 0.15 : 0.6,
+      );
+      outGain.gain.setTargetAtTime(
+        MUTED ? 0 : game.ui?.paused ? volume * 0.25 : volume,
+        t,
+        0.1,
+      );
       {
         // [main-menu hook] menus duck and muffle the world (menu music and UI cues bypass it)
         // user (Nov 18): no game sounds at all before you are in the game (loading, title, front end): world fully silent
@@ -4546,7 +5966,11 @@ export function createAudio(game) {
         const dk = preGame ? 0 : game.menuMusic?.duck;
         if (dk != null && deathFx.state === 0) {
           worldG.gain.setTargetAtTime(dk, t, 0.5);
-          worldLP.frequency.setTargetAtTime(game.menuMusic?.duckLP ?? 20000, t, 0.5);
+          worldLP.frequency.setTargetAtTime(
+            game.menuMusic?.duckLP ?? 20000,
+            t,
+            0.5,
+          );
           menuDuck.on = true;
         } else if (menuDuck.on && deathFx.state === 0) {
           worldG.gain.setTargetAtTime(1, t, 0.6);
@@ -4572,6 +5996,7 @@ export function createAudio(game) {
       let realAmb = false;
       try {
         realAmb = updateBeds(dt, t, pp, indoor, night, day, muted);
+        updateWaterLap(dt, pp, indoor, muted);
       } catch (e) {
         if (!eng.ambErr) {
           eng.ambErr = true;
@@ -4586,7 +6011,10 @@ export function createAudio(game) {
       const shoreD = realAmb ? 1e9 : Math.abs(pp.x - 505);
       // waves: swash cycle ~7s
       const swash =
-        0.55 + 0.45 * Math.sin(game.clock.elapsed * 0.9) * Math.sin(game.clock.elapsed * 0.37 + 1);
+        0.55 +
+        0.45 *
+          Math.sin(game.clock.elapsed * 0.9) *
+          Math.sin(game.clock.elapsed * 0.37 + 1);
       const waveG =
         Math.pow(Math.max(0, 1 - shoreD / 170), 2) *
         0.17 *
@@ -4601,7 +6029,8 @@ export function createAudio(game) {
       eng.ambG.gain.setTargetAtTime(
         realAmb
           ? 0
-          : (muted ? 0.01 : (0.03 + 0.08 * cityK) * (night ? 0.55 : 1)) * (indoor ? 0.35 : 1),
+          : (muted ? 0.01 : (0.03 + 0.08 * cityK) * (night ? 0.55 : 1)) *
+              (indoor ? 0.35 : 1),
         t,
         0.4,
       );
@@ -4622,7 +6051,11 @@ export function createAudio(game) {
           amb.cricketT = rnd(0.25, 1.2);
           const a = Math.random() * Math.PI * 2,
             r = rnd(5, 20);
-          cricket(t + 0.01, { x: pp.x + Math.cos(a) * r, y: 0.2, z: pp.z + Math.sin(a) * r });
+          cricket(t + 0.01, {
+            x: pp.x + Math.cos(a) * r,
+            y: 0.2,
+            z: pp.z + Math.sin(a) * r,
+          });
         }
       }
       try {

@@ -49,7 +49,9 @@ function collect(game, cx, cz, R) {
       Mw = o.matrixWorld;
     for (let t = 0; t < n; t += 3) {
       for (let k = 0; k < 3; k++)
-        v[k].fromBufferAttribute(P, idx ? idx.getX(t + k) : t + k).applyMatrix4(Mw);
+        v[k]
+          .fromBufferAttribute(P, idx ? idx.getX(t + k) : t + k)
+          .applyMatrix4(Mw);
       const x0 = Math.min(v[0].x, v[1].x, v[2].x),
         x1 = Math.max(v[0].x, v[1].x, v[2].x),
         z0 = Math.min(v[0].z, v[1].z, v[2].z),
@@ -130,7 +132,12 @@ export function seamProbe(game, id) {
   const flag = (k, x, z, y, extra) => {
     rep[k]++;
     if (rep.at[k].length < 12)
-      rep.at[k].push([+x.toFixed(2), +z.toFixed(2), y == null ? null : +y.toFixed(3), extra || '']);
+      rep.at[k].push([
+        +x.toFixed(2),
+        +z.toFixed(2),
+        y == null ? null : +y.toFixed(3),
+        extra || '',
+      ]);
   };
   const lines = [];
   const frAt = (L, s) => {
@@ -163,7 +170,8 @@ export function seamProbe(game, id) {
           const q = frAt(L, s);
           pts.push([q.x + q.nx * side * L.hw, q.z + q.nz * side * L.hw]);
         }
-        if (pts.length > 1) lines.push({ pts, kind: 'leg', curbed: (L.sw || 0) > 0 });
+        if (pts.length > 1)
+          lines.push({ pts, kind: 'leg', curbed: (L.sw || 0) > 0 });
       }
   } else
     for (const k of n.edges) {
@@ -179,7 +187,10 @@ export function seamProbe(game, id) {
             dz = P[i + 1][1] - az,
             L = Math.hypot(dx, dz) || 1;
           acc += L;
-          pts.push([ax - ((dz / L) * side * e.width) / 2, az + ((dx / L) * side * e.width) / 2]);
+          pts.push([
+            ax - ((dz / L) * side * e.width) / 2,
+            az + ((dx / L) * side * e.width) / 2,
+          ]);
         }
         lines.push({ pts, kind: 'end', curbed: (e.sidewalk || 0) > 0 });
       }
@@ -196,7 +207,8 @@ export function seamProbe(game, id) {
           L2 = dx * dx + dz * dz || 1;
         const t = ((x - ax) * dx + (z - az) * dz) / L2;
         if (t < 0 || t > 1) continue;
-        if (Math.hypot(ax + dx * t - x, az + dz * t - z) < e.width / 2 - 0.25) return true;
+        if (Math.hypot(ax + dx * t - x, az + dz * t - z) < e.width / 2 - 0.25)
+          return true;
       }
     }
     if (J) {
@@ -207,7 +219,8 @@ export function seamProbe(game, id) {
           za = P[a][1],
           xb = P[b][0],
           zb = P[b][1];
-        if (za > z !== zb > z && x < ((xb - xa) * (z - za)) / (zb - za) + xa) ins = !ins;
+        if (za > z !== zb > z && x < ((xb - xa) * (z - za)) / (zb - za) + xa)
+          ins = !ins;
       }
       if (ins) {
         let bd = 9;
@@ -241,7 +254,10 @@ export function seamProbe(game, id) {
         oz = ux;
       const mx = ax + dx / 2,
         mz = az + dz / 2;
-      if (inRoad(mx + ox * 0.6, mz + oz * 0.6) && !inRoad(mx - ox * 0.6, mz - oz * 0.6)) {
+      if (
+        inRoad(mx + ox * 0.6, mz + oz * 0.6) &&
+        !inRoad(mx - ox * 0.6, mz - oz * 0.6)
+      ) {
         ox = -ox;
         oz = -oz;
       } // +o: away from the carriageway
@@ -256,9 +272,14 @@ export function seamProbe(game, id) {
           rep.samples++;
           const y = h.length ? h[0].y : null;
           if (off === 0.3) yIn = y;
-          if ((off === -0.3 || off === -0.1) && ln.curbed && /^return/.test(ln.kind)) {
+          if (
+            (off === -0.3 || off === -0.1) &&
+            ln.curbed &&
+            /^return/.test(ln.kind)
+          ) {
             rep.gutterN = (rep.gutterN || 0) + 1;
-            if (y != null && y > 0.051 && y < 0.057) rep.gutterHit = (rep.gutterHit || 0) + 1;
+            if (y != null && y > 0.051 && y < 0.057)
+              rep.gutterHit = (rep.gutterHit || 0) + 1;
           } // gutter pan strip along curbed returns
           if (y != null && y > 0.11 && y < 0.6 && off <= -0.3 && inRoad(x, z))
             flag('raised', x, z, y, ln.kind + ':' + h[0].mat);
@@ -269,7 +290,12 @@ export function seamProbe(game, id) {
               const pk = [A.mat, B.mat].sort().join(' | ');
               rep.pairs[pk] = (rep.pairs[pk] || 0) + 1;
               if (rep.pairs[pk] <= 3)
-                rep.at.zfight.push([+x.toFixed(2), +z.toFixed(2), +A.y.toFixed(3), pk]);
+                rep.at.zfight.push([
+                  +x.toFixed(2),
+                  +z.toFixed(2),
+                  +A.y.toFixed(3),
+                  pk,
+                ]);
               rep.zfight++;
               break;
             }
@@ -327,7 +353,9 @@ export function railAudit(game, x, z, R = 120) {
       n = idx ? idx.count : P.count;
     for (let t = 0; t < n; t += 3) {
       for (let k = 0; k < 3; k++)
-        v[k].fromBufferAttribute(P, idx ? idx.getX(t + k) : t + k).applyMatrix4(o.matrixWorld);
+        v[k]
+          .fromBufferAttribute(P, idx ? idx.getX(t + k) : t + k)
+          .applyMatrix4(o.matrixWorld);
       const cx = (v[0].x + v[1].x + v[2].x) / 3,
         cz = (v[0].z + v[1].z + v[2].z) / 3;
       if (Math.hypot(cx - x, cz - z) > R) continue;
@@ -336,7 +364,8 @@ export function railAudit(game, x, z, R = 120) {
       if (ymin > 3) continue; // decks / wires overhead
       out.tris++;
       const gy = C.groundHeightAt ? C.groundHeightAt(cx, cz) || 0 : 0,
-        wet = (C.isWater && C.isWater(cx, cz)) || /sand|water/.test(surf(cx, cz));
+        wet =
+          (C.isWater && C.isWater(cx, cz)) || /sand|water/.test(surf(cx, cz));
       const e1 = v[1].clone().sub(v[0]),
         e2 = v[2].clone().sub(v[0]),
         nrm = e1.clone().cross(e2),

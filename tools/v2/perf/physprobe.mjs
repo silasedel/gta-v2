@@ -49,7 +49,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 400 }, async (b) => {
     return 1;
   })()`);
   await b.sleep(3000);
-  await b.eval(`(() => { const secs = (performance.now() - window.__qT0) / 1000; window.__q = Object.entries(window.__qs).map(([k, v]) => [k, Math.round(v[0] / secs), +(v[1] / secs).toFixed(1)]).sort((a, b) => b[2] - a[2]).slice(0, 25); return 1; })()`);
+  await b.eval(
+    `(() => { const secs = (performance.now() - window.__qT0) / 1000; window.__q = Object.entries(window.__qs).map(([k, v]) => [k, Math.round(v[0] / secs), +(v[1] / secs).toFixed(1)]).sort((a, b) => b[2] - a[2]).slice(0, 25); return 1; })()`,
+  );
   const out = await b.eval(`(() => {
     const w = game.world, R = game.RAPIER;
     const shapes = {};

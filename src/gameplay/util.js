@@ -111,7 +111,8 @@ export function sfx(game, name, pos = null, volume = 1, flavour = null) {
   const c = ac();
   if (!c) return;
   let v = volume;
-  if (pos && game.camera) v *= 1 / (1 + game.camera.position.distanceTo(pos) * 0.05);
+  if (pos && game.camera)
+    v *= 1 / (1 + game.camera.position.distanceTo(pos) * 0.05);
   if (v < 0.01) return;
   try {
     switch (name) {
@@ -232,7 +233,10 @@ export function hasLOS(game, a, b) {
       dz = b.z - a.z;
     const d = Math.hypot(dx, dy, dz);
     if (d < 0.5) return true;
-    const ray = new RAPIER.Ray({ x: a.x, y: a.y, z: a.z }, { x: dx / d, y: dy / d, z: dz / d });
+    const ray = new RAPIER.Ray(
+      { x: a.x, y: a.y, z: a.z },
+      { x: dx / d, y: dy / d, z: dz / d },
+    );
     const h = world.castRay(ray, d, true, fixedOnlyFlags(RAPIER));
     if (!h) return true;
     return (h.timeOfImpact ?? h.toi) >= d - 0.4;
@@ -313,7 +317,8 @@ export function pointNear(
         if (kind === 'wall') {
           // keep away from intersections
           const cross = vertical ? g.zs : g.xs;
-          if (cross.some((c) => Math.abs(c - along) < RW / 2 + SW + 3)) continue;
+          if (cross.some((c) => Math.abs(c - along) < RW / 2 + SW + 3))
+            continue;
         }
       }
     } else if (kind !== 'road' && city.randomSidewalkPoint) {
@@ -429,7 +434,10 @@ export function aimArm(arm, hand, target, weight = 1) {
 export function bodyAlive(game, body) {
   if (!body) return false;
   try {
-    return game.world.bodies.contains(body.handle) && game.world.getRigidBody(body.handle) === body;
+    return (
+      game.world.bodies.contains(body.handle) &&
+      game.world.getRigidBody(body.handle) === body
+    );
   } catch (e) {
     return false;
   }

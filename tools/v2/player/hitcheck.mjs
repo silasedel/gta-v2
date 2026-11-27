@@ -16,7 +16,10 @@ for (let i = 0; i < a.length; i++)
   }
 const SET = o.set || 'h';
 const lim = (p, ms) =>
-  Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+  Promise.race([
+    p,
+    new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms)),
+  ]);
 const CHECK = `(async () => {
   const T = game.THREE, HZ = await import('/src/gameplay/hitZones.js');
   const chars = [{ name: 'player', ch: game.playerCharacter }];
@@ -84,12 +87,19 @@ await withBrowser({ width: 960, height: 540, maxSeconds: 600 }, async (b) => {
   await startGame(b);
   if (o.at) {
     const [x, z] = o.at.split(',').map(Number);
-    await b.eval(`(() => { game.teleport(${x}, undefined, ${z}, 0); return 1; })()`);
+    await b.eval(
+      `(() => { game.teleport(${x}, undefined, ${z}, 0); return 1; })()`,
+    );
   }
   await b.sleep(6000);
   const r = JSON.parse(await lim(b.eval(CHECK, 300000), 320000));
-  for (const c of r) console.log(c.name, JSON.stringify({ front: c.front, side: c.side }));
+  for (const c of r)
+    console.log(c.name, JSON.stringify({ front: c.front, side: c.side }));
   fs.mkdirSync('docs/v2/reports', { recursive: true });
-  fs.writeFileSync(`docs/v2/reports/player-hitcheck-${SET}.json`, JSON.stringify(r, null, 2));
-  if (b.errors.length) console.log('ERRORS', [...new Set(b.errors)].slice(0, 6).join('\n'));
+  fs.writeFileSync(
+    `docs/v2/reports/player-hitcheck-${SET}.json`,
+    JSON.stringify(r, null, 2),
+  );
+  if (b.errors.length)
+    console.log('ERRORS', [...new Set(b.errors)].slice(0, 6).join('\n'));
 });

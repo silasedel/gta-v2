@@ -83,7 +83,10 @@ await withBrowser(
         }
         await b.sleep(+(o.settle || 2500));
         const m = await b.eval(MEASURE);
-        const file = path.join(OUT, `${id}_${TAG}_${String(hour).replace('.', 'h')}.png`);
+        const file = path.join(
+          OUT,
+          `${id}_${TAG}_${String(hour).replace('.', 'h')}.png`,
+        );
         let ok = false;
         for (let k = 0; k < 4 && !ok; k++) {
           try {
@@ -98,7 +101,9 @@ await withBrowser(
       }
     }
     if (b.errors.length) {
-      console.log('CONSOLE ERRORS:\n' + [...new Set(b.errors)].slice(0, 20).join('\n'));
+      console.log(
+        'CONSOLE ERRORS:\n' + [...new Set(b.errors)].slice(0, 20).join('\n'),
+      );
       bad = !o.allowErrors;
     }
   },

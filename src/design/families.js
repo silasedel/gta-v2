@@ -3,7 +3,9 @@
 import { brands } from './brands/index.js';
 import { rng } from './util.js';
 
-export const families = brands.filter((b) => b.family && Array.isArray(b.family.makes));
+export const families = brands.filter(
+  (b) => b.family && Array.isArray(b.family.makes),
+);
 export function getFamily(id) {
   return families.find((b) => b.id === id) || null;
 }
@@ -12,10 +14,14 @@ export function familiesFor(kind, query = {}) {
     (b) =>
       b.family.makes.includes(kind) &&
       (!query.tier || b.tier === query.tier) &&
-      (!query.district || b.districts.includes('*') || b.districts.includes(query.district)),
+      (!query.district ||
+        b.districts.includes('*') ||
+        b.districts.includes(query.district)),
   );
 }
-export const familyKinds = [...new Set(families.flatMap((b) => b.family.makes))].sort();
+export const familyKinds = [
+  ...new Set(families.flatMap((b) => b.family.makes)),
+].sort();
 // Deterministic pick: use the building, block or dock seed so neighbors differ but a building stays consistent.
 export function pickFamily(seed, kind, query = {}, opts = {}) {
   let list = familiesFor(kind, query);

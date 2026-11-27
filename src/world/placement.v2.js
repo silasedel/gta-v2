@@ -9,9 +9,12 @@
 // Turn off with ?placement=0 (A/B).
 export const order = 5; // before the world dressers and the vegetation fields
 import { occupancy } from './ground/occupancy.js';
-const SOFT = /service|track|path|driveway|footway|dirt|cycleway|steps|pedestrian/;
+const SOFT =
+  /service|track|path|driveway|footway|dirt|cycleway|steps|pedestrian/;
 export async function initV2(game) {
-  const OFF = typeof location !== 'undefined' && /[?&]placement=0\b/.test(location.search);
+  const OFF =
+    typeof location !== 'undefined' &&
+    /[?&]placement=0\b/.test(location.search);
   const RG = () => game.miamiData?.roadGraph || game.city?.roadGraph || null,
     _o = {};
   function onRoad(x, z, r = 0) {
@@ -83,7 +86,8 @@ export async function initV2(game) {
     }
     return b;
   }
-  const MF_OFF = typeof location !== 'undefined' && /[?&]mapfix=0\b/.test(location.search); // ?mapfix=0 = old (audit before / after)
+  const MF_OFF =
+    typeof location !== 'undefined' && /[?&]mapfix=0\b/.test(location.search); // ?mapfix=0 = old (audit before / after)
   function parkOk(x, z, heading = 0, L = 4.8, W = 2.0, edge = null) {
     if (OFF || MF_OFF) return true;
     if (edge && narrow(edge)) return false;
@@ -129,7 +133,8 @@ export async function initV2(game) {
           if (dx * dx + dz * dz > 100) continue;
           const u = dx * c - dz * s,
             w = dx * s + dz * c;
-          if (Math.abs(u) < W / 2 + 1.25 && Math.abs(w) < L / 2 + 2.7) return false;
+          if (Math.abs(u) < W / 2 + 1.25 && Math.abs(w) < L / 2 + 2.7)
+            return false;
         } catch (e) {
           /* */
         }
@@ -157,7 +162,15 @@ export async function initV2(game) {
     }
     return true;
   }
-  function clearSpot(x, z, heading = 0, L = 4.8, W = 2.0, maxShift = 6, o = {}) {
+  function clearSpot(
+    x,
+    z,
+    heading = 0,
+    L = 4.8,
+    W = 2.0,
+    maxShift = 6,
+    o = {},
+  ) {
     if (spotOk(x, z, heading, L, W, o)) return [x, z];
     const fx = Math.sin(heading),
       fz = Math.cos(heading),

@@ -99,7 +99,9 @@ export default {
       margin: { w: 0.14 },
     });
     const fore = hull.deckPoly(FD, { inset: 0.08, z0: 2.6 });
-    const hole = fullPoly(housePlan.filter((p) => p[1] >= 2.6).map((p) => [p[0] + 0.01, p[1]]));
+    const hole = fullPoly(
+      housePlan.filter((p) => p[1] >= 2.6).map((p) => [p[0] + 0.01, p[1]]),
+    );
     hole.unshift([0, 2.61]);
     deck(ctx, {
       id: 'fore',
@@ -109,7 +111,12 @@ export default {
       top: 'teak',
       margin: { w: 0.14 },
     });
-    ctx.lod(1, () => hull.bulwark(ctx, { deckY: (z) => (z < 2.6 ? MD : FD), capMat: 'teakCap' }));
+    ctx.lod(1, () =>
+      hull.bulwark(ctx, {
+        deckY: (z) => (z < 2.6 ? MD : FD),
+        capMat: 'teakCap',
+      }),
+    );
     hull.bowCap(ctx, { deckY: FD });
     const h = house(ctx, {
       plan: housePlan,
@@ -124,7 +131,9 @@ export default {
       ],
       doors: [{ face: 'aft', a: 0, b: 1.0, h: 2.0 }],
     });
-    const flyPoly = fullPoly(planHalf({ zAft: -7.4, zFore: 3.3, w: 2.5, aftR: 0.5, foreLen: 1.8 }));
+    const flyPoly = fullPoly(
+      planHalf({ zAft: -7.4, zFore: 3.3, w: 2.5, aftR: 0.5, foreLen: 1.8 }),
+    );
     deck(ctx, {
       id: 'fly',
       name: 'Flybridge',
@@ -134,7 +143,12 @@ export default {
       margin: { w: 0.12 },
       bottom: 'gel',
     });
-    stairs(ctx, { from: [1.6, MD, -6.95], to: [1.6, FLY, -4.6], w: 0.8, rail: 'left' });
+    stairs(ctx, {
+      from: [1.6, MD, -6.95],
+      to: [1.6, FLY, -4.6],
+      w: 0.8,
+      rail: 'left',
+    });
     ctx.lod(1, () => {
       const pts = [];
       for (const [x, z] of planHalf({
@@ -153,7 +167,13 @@ export default {
       );
       coaming(
         ctx,
-        planHalf({ zAft: -1, zFore: 3.1, w: 2.4, aftR: 0.01, foreLen: 1.7 }).slice(1, -1),
+        planHalf({
+          zAft: -1,
+          zFore: 3.1,
+          w: 2.4,
+          aftR: 0.01,
+          foreLen: 1.7,
+        }).slice(1, -1),
         { y0: FLY, h: 0.75, cap: 'gel' },
       );
       coaming(
@@ -189,7 +209,9 @@ export default {
         0.08,
       );
       hardtop(ctx, {
-        poly: fullPoly(planHalf({ zAft: -4.4, zFore: 1.8, w: 2.5, aftR: 0.5, foreLen: 1.2 })),
+        poly: fullPoly(
+          planHalf({ zAft: -4.4, zFore: 1.8, w: 2.5, aftR: 0.5, foreLen: 1.2 }),
+        ),
         y: 6.1,
       });
     });

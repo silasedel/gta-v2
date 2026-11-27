@@ -4,7 +4,8 @@ import * as THREE from 'three';
 import { applyLook } from '../npc/look.js';
 import { createMarker } from '../gameplay/markers.js';
 
-export const fmt = (n) => '$' + Math.round(Number(n) || 0).toLocaleString('en-US');
+export const fmt = (n) =>
+  '$' + Math.round(Number(n) || 0).toLocaleString('en-US');
 export const dist2 = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 
 // ---------------------------------------------------------------- markers
@@ -36,10 +37,11 @@ export function groundY(game, x, z) {
 
 // ---------------------------------------------------------------- help text with an owner (never clobber others)
 const helpOwner = { who: null };
-export function help(game, who, html) {
+// at: where the prompt sits in the world (src/ui/worldPrompt.js anchors); omitted = beside the player
+export function help(game, who, html, at) {
   if (html) {
     helpOwner.who = who;
-    game.hud?.help?.(html);
+    game.hud?.help?.(html, at);
   } else if (helpOwner.who === who) {
     helpOwner.who = null;
     game.hud?.help?.(null);
@@ -115,6 +117,7 @@ export function getPanel(game) {
         } catch (e) {
           /* */
         }
+        swallowPause(); // freeing the mouse for the panel is not a pause (the HUD pauses on any lock loss)
         game.combat?.claimPlayer?.('v21panel', { lock: true, fixed() {} });
       }
     },
@@ -144,8 +147,12 @@ export function getPanel(game) {
     (e) => {
       if (!P.open) return;
       if (e.code === 'Escape') {
-        e.stopPropagation();
+        // the HUD's own Esc listener (window, capture, registered first) has already toggled the pause menu, and an
+        // Esc under pointer lock also pauses through the lock loss: close the panel and undo that pause
+        e.stopImmediatePropagation();
+        e.preventDefault();
         P.hide();
+        swallowPause();
         return;
       }
       const m = /^Digit([1-9])$/.exec(e.code);
@@ -156,6 +163,19 @@ export function getPanel(game) {
     },
     true,
   );
+  // For a short moment, any pause the HUD opens is the panel's key or lock loss, not the player asking for the menu.
+  let swallowUntil = 0;
+  function swallowPause(ms = 450) {
+    const start = !swallowUntil || performance.now() > swallowUntil;
+    swallowUntil = performance.now() + ms;
+    if (!start) return;
+    const tick = () => {
+      if (game.ui?.paused) game.hud?.setPaused?.(false, false);
+      if (performance.now() < swallowUntil) requestAnimationFrame(tick);
+      else swallowUntil = 0;
+    };
+    tick();
+  }
   game.v21Panel = P;
   return P;
 }
@@ -166,10 +186,21 @@ export function applyKit(game, ped, kit, seed = 1) {
   const L = ped?.look;
   if (!L || !ped.char) return false;
   const pick = (a, k) => a[(seed * 7 + k) % a.length];
-  const acc = L.acc.filter((a) => a.slot !== 'head' && a.slot !== 'handL' && a.slot !== 'chest');
+  const acc = L.acc.filter(
+    (a) => a.slot !== 'head' && a.slot !== 'handL' && a.slot !== 'chest',
+  );
   if (kit.hats?.length && seed % 3 !== 0)
-    acc.push({ slot: 'head', kind: 'hat', arg: pick(kit.hats, 1), seed: 1000 + seed });
-  if ((kit.chain || 0) > 0 && (seed % 10) / 10 < kit.chain && !acc.some((a) => a.slot === 'neck'))
+    acc.push({
+      slot: 'head',
+      kind: 'hat',
+      arg: pick(kit.hats, 1),
+      seed: 1000 + seed,
+    });
+  if (
+    (kit.chain || 0) > 0 &&
+    (seed % 10) / 10 < kit.chain &&
+    !acc.some((a) => a.slot === 'neck')
+  )
     acc.push({ slot: 'neck', kind: 'chain', seed: 2000 + seed });
   const L2 = {
     ...L,
@@ -232,7 +263,8 @@ export function release(p) {
 }
 // keep a ped attacking the player (the ped system drops 'fight' after its timer)
 export function keepFighting(p) {
-  if (pedOut(p) || p.state === 'down' || p.state === 'gettingUp' || p.rag) return;
+  if (pedOut(p) || p.state === 'down' || p.state === 'gettingUp' || p.rag)
+    return;
   if (p.state !== 'fight') {
     p.state = 'fight';
     p.hitCd = 0.8;
@@ -264,7 +296,10 @@ export function fireAtPlayer(game, from, accuracy = 0.3, damage = 7) {
     /* */
   }
   try {
-    game.audio?.play?.('pistol', { position: { x: _a.x, y: _a.y, z: _a.z }, volume: 0.8 });
+    game.audio?.play?.('pistol', {
+      position: { x: _a.x, y: _a.y, z: _a.z },
+      volume: 0.8,
+    });
   } catch (e) {
     /* */
   }

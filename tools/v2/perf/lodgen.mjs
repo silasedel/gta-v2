@@ -87,7 +87,8 @@ function readAccessor(g, idx) {
     ? { 5120: 127, 5121: 255, 5122: 32767, 5123: 65535 }[acc.componentType] || 1
     : 1;
   for (let i = 0; i < acc.count; i++)
-    for (let c = 0; c < n; c++) out[i * n + c] = dv[rd](base + i * stride + c * es, true) / norm;
+    for (let c = 0; c < n; c++)
+      out[i * n + c] = dv[rd](base + i * stride + c * es, true) / norm;
   return { data: out, n, count: acc.count };
 }
 function readIndices(g, idx) {
@@ -109,7 +110,11 @@ function readIndices(g, idx) {
 function decodeDraco(g, prim) {
   const ext = prim.extensions.KHR_draco_mesh_compression;
   const bv = g.json.bufferViews[ext.bufferView];
-  const data = new Int8Array(g.bin.buffer, g.bin.byteOffset + (bv.byteOffset || 0), bv.byteLength);
+  const data = new Int8Array(
+    g.bin.buffer,
+    g.bin.byteOffset + (bv.byteOffset || 0),
+    bv.byteLength,
+  );
   const D = decoderModule,
     dec = new D.Decoder(),
     buf = new D.DecoderBuffer();
@@ -130,7 +135,11 @@ function decodeDraco(g, prim) {
     return { data: out, n, count: np };
   };
   const ia = ext.attributes;
-  const res = { pos: attr(ia.POSITION, 3), nrm: attr(ia.NORMAL, 3), uv: attr(ia.TEXCOORD_0, 2) };
+  const res = {
+    pos: attr(ia.POSITION, 3),
+    nrm: attr(ia.NORMAL, 3),
+    uv: attr(ia.TEXCOORD_0, 2),
+  };
   const ib = nf * 3 * 4,
     ip = D._malloc(ib);
   dec.GetTrianglesUInt32Array(mesh, ib, ip);
@@ -191,8 +200,10 @@ function simplifyPrim(d) {
     attrs = new Float32Array(nv * an);
     for (let i = 0; i < nv; i++) {
       let k = 0;
-      if (d.nrm) for (let c = 0; c < 3; c++) attrs[i * an + k++] = d.nrm.data[i * 3 + c];
-      if (d.uv) for (let c = 0; c < 2; c++) attrs[i * an + k++] = d.uv.data[i * 2 + c];
+      if (d.nrm)
+        for (let c = 0; c < 3; c++) attrs[i * an + k++] = d.nrm.data[i * 3 + c];
+      if (d.uv)
+        for (let c = 0; c < 2; c++) attrs[i * an + k++] = d.uv.data[i * 2 + c];
     }
     if (d.nrm) weights.push(0.5, 0.5, 0.5);
     if (d.uv) weights.push(1, 1);
@@ -272,7 +283,9 @@ function writeSidecar(file, r) {
   let off = 0;
   const meta = {
     v: 1,
-    gen: 'r2-perf lodgen meshoptimizer ' + require('meshoptimizer/package.json').version,
+    gen:
+      'r2-perf lodgen meshoptimizer ' +
+      require('meshoptimizer/package.json').version,
     levels: LEVELS,
     tris: r.tris0,
     prims: [],
@@ -288,7 +301,13 @@ function writeSidecar(file, r) {
         off += pad;
       }
       chunks.push(Buffer.from(arr.buffer, arr.byteOffset, arr.byteLength));
-      mp.levels.push({ o: off, n: arr.length, w: u16 ? 2 : 4, err: l.err, tris: l.tris });
+      mp.levels.push({
+        o: off,
+        n: arr.length,
+        w: u16 ? 2 : 4,
+        err: l.err,
+        tris: l.tris,
+      });
       off += arr.byteLength;
     }
     meta.prims.push(mp);
@@ -299,7 +318,8 @@ function writeSidecar(file, r) {
   head.write('SLOD', 0);
   head.writeUInt32LE(js.length + jpad.length, 4);
   const outFile = file.replace(/\.glb$/i, '.lod.bin');
-  if (!o.dry) fs.writeFileSync(outFile, Buffer.concat([head, js, jpad, ...chunks]));
+  if (!o.dry)
+    fs.writeFileSync(outFile, Buffer.concat([head, js, jpad, ...chunks]));
   return outFile;
 }
 
@@ -311,20 +331,34 @@ else {
     for (const n of fs.readdirSync(d)) {
       const f = path.join(d, n);
       if (fs.statSync(f).isDirectory()) walk(f);
-      else if (/\.glb$/i.test(n) && !/_lod\d|_col\b|_col\.glb/i.test(n)) files.push(f);
+      else if (/\.glb$/i.test(n) && !/_lod\d|_col\b|_col\.glb/i.test(n))
+        files.push(f);
     }
   };
   walk(dir);
 }
-const sum = { files: 0, skipped: 0, tris0: 0, trisL: LEVELS.map(() => 0), bytes: 0 };
+const sum = {
+  files: 0,
+  skipped: 0,
+  tris0: 0,
+  trisL: LEVELS.map(() => 0),
+  bytes: 0,
+};
 for (const f0 of files) {
   const f = path.resolve(ROOT, f0);
-  if (!f.startsWith(path.join(ROOT, 'public')) || f.includes(`${path.sep}Models${path.sep}`)) {
+  if (
+    !f.startsWith(path.join(ROOT, 'public')) ||
+    f.includes(`${path.sep}Models${path.sep}`)
+  ) {
     console.log('skip (outside public/assets)', f0);
     continue;
   }
   const side = f.replace(/\.glb$/i, '.lod.bin');
-  if (!o.force && fs.existsSync(side) && fs.statSync(side).mtimeMs > fs.statSync(f).mtimeMs) {
+  if (
+    !o.force &&
+    fs.existsSync(side) &&
+    fs.statSync(side).mtimeMs > fs.statSync(f).mtimeMs
+  ) {
     sum.skipped++;
     continue;
   }

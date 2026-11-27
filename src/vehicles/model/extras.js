@@ -6,7 +6,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { rng } from './rng.js';
 
-// ---------------------------------------------------------------- plates (fictional state of Southline; rear plate only)
+// ---------------------------------------------------------------- plates (Florida; rear plate only)
 const PL = 'BCDFGHJKLMNPRSTVWXYZ'; // consonants only: no accidental words
 export function plateText(seed) {
   const r = rng(seed ^ 0x51a7e),
@@ -29,6 +29,7 @@ export const PLATE_STYLES = [
   'commercial',
   'temp',
   'classic',
+  'official',
 ];
 export function plateMaterial(plate) {
   const style = PLATE_STYLES[plate.style] || 'standard',
@@ -85,7 +86,7 @@ export function plateMaterial(plate) {
     c.fillStyle = '#2a1238';
     c.fillRect(0, 108, 256, 20);
     ink = '#2a1238';
-    head = '#fff4dc';
+    head = '#2a1238';
     sub = 'THE KEYS';
   } else if (style === 'commercial') {
     c.fillStyle = '#f4f4f0';
@@ -99,6 +100,13 @@ export function plateMaterial(plate) {
     ink = '#111';
     head = '#111';
     sub = 'TEMPORARY TAG  EXP 12-26';
+  } else if (style === 'official') {
+    // Florida government plate (patrol cars, ambulances, fire trucks)
+    c.fillStyle = grad('#fdfdf9', '#eeefe8');
+    c.fillRect(0, 0, 256, 128);
+    ink = '#1d6233';
+    head = '#1d6233';
+    sub = 'OFFICIAL';
   } else {
     c.fillStyle = '#1c2b4a';
     c.fillRect(0, 0, 256, 128);
@@ -111,9 +119,13 @@ export function plateMaterial(plate) {
   c.strokeRect(4, 4, 248, 120);
   c.textAlign = 'center';
   c.fillStyle = head;
-  c.font = style === 'standard' ? 'italic bold 24px serif' : 'bold 22px sans-serif';
-  c.fillText('FLORIDA', 128, 30);
-  if (style === 'standard') {
+  // every style says FLORIDA across the top, big enough to read from a car length behind
+  c.font =
+    style === 'standard' || style === 'official'
+      ? 'italic bold 26px serif'
+      : 'bold 27px sans-serif';
+  c.fillText('FLORIDA', 128, 31);
+  if (style === 'standard' || style === 'official') {
     // two halves around the orange, like the real plate
     const sp = text.indexOf(' '),
       a = sp > 0 ? text.slice(0, sp) : text.slice(0, 3),
@@ -139,13 +151,18 @@ export function plateMaterial(plate) {
     c.fillText(text, 128, 92);
   }
   c.font = 'bold 12px sans-serif';
+  if (style === 'sunset') c.fillStyle = '#fff4dc'; // on the dark band
   c.fillText(sub, 128, 116);
   if (style !== 'temp') {
     c.fillStyle = '#e8c22a';
     c.fillRect(214, 10, 30, 18);
     c.fillStyle = '#222';
     c.font = 'bold 11px sans-serif';
-    c.fillText(String(1 + (text.charCodeAt(0) % 12)).padStart(2, '0') + '-27', 229, 23);
+    c.fillText(
+      String(1 + (text.charCodeAt(0) % 12)).padStart(2, '0') + '-27',
+      229,
+      23,
+    );
   }
   const tx = new THREE.CanvasTexture(cv);
   tx.colorSpace = THREE.SRGBColorSpace;
@@ -278,7 +295,8 @@ export function stickerMeshes(list, t, A) {
       m.position.set(s.u * 0.45, A.glassRear[0], A.glassRear[1] - 0.02);
       m.rotation.set(-0.0, Math.PI, s.rot || 0);
       m.scale.setScalar(0.7);
-    } else if (where === 'trunk') m.position.set(s.u * A.hwRear * 0.6, A.trunkY, A.trunkZ);
+    } else if (where === 'trunk')
+      m.position.set(s.u * A.hwRear * 0.6, A.trunkY, A.trunkZ);
     else m.position.set(s.u * A.hwRear * 0.7, A.bumperRy, A.bumperRz);
     if (where !== 'glass') {
       m.rotation.set(0, Math.PI, s.rot || 0);
@@ -300,11 +318,18 @@ function col(g, r, gg, b) {
     a[i * 3 + 2] = b ?? r;
   }
   g.setAttribute('color', new THREE.BufferAttribute(a, 3));
-  if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2));
+  if (!g.attributes.uv)
+    g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2));
   return g;
 }
 const rb = (sx, sy, sz, rad, x, y, z, rx = 0) => {
-  const g = new RoundedBoxGeometry(sx, sy, sz, 2, Math.min(rad, sx / 2.01, sy / 2.01, sz / 2.01));
+  const g = new RoundedBoxGeometry(
+    sx,
+    sy,
+    sz,
+    2,
+    Math.min(rad, sx / 2.01, sy / 2.01, sz / 2.01),
+  );
   if (rx) g.rotateX(rx);
   return g.translate(x, y, z);
 };
@@ -359,38 +384,95 @@ export function buildCabinGeo(t, typeKey, A) {
   const cabL = zA - 0.02 - (zD + 0.05),
     sy = Math.max(fy + 0.24, belt - 0.33),
     dk = 2.2; // dk: plastics keep a dark tone regardless of trim color
-  const dark = (g, v = 0.1) => col(g, v * dk * 0.45, v * dk * 0.45, v * dk * 0.47);
+  const dark = (g, v = 0.1) =>
+    col(g, v * dk * 0.45, v * dk * 0.45, v * dk * 0.47);
   P.push(dark(bx(2 * sh, 0.04, cabL, 0, fy, (zA + zD) / 2), 0.05)); // floor
-  P.push(dark(bx(2 * sh, belt - fy, 0.05, 0, (belt + fy) / 2, zA - 0.03), 0.06)); // firewall
+  P.push(
+    dark(bx(2 * sh, belt - fy, 0.05, 0, (belt + fy) / 2, zA - 0.03), 0.06),
+  ); // firewall
   P.push(
     dark(
-      bx(2 * sh, Math.max(0.2, belt - fy - 0.1), 0.05, 0, (belt + fy) / 2 - 0.05, zD + 0.06),
+      bx(
+        2 * sh,
+        Math.max(0.2, belt - fy - 0.1),
+        0.05,
+        0,
+        (belt + fy) / 2 - 0.05,
+        zD + 0.06,
+      ),
       0.08,
     ),
   ); // rear bulkhead
-  P.push(dark(rb(2 * A.dashX - 0.04, 0.24, 0.46, 0.09, 0, A.cowlY - 0.1, zA - 0.3), 0.1)); // dashboard
-  P.push(dark(rb(0.36, 0.11, 0.2, 0.05, 0.38, A.cowlY + 0.03, zA - 0.38), 0.08)); // binnacle
-  P.push(col(bx(0.26, 0.07, 0.012, 0.38, A.cowlY + 0.03, zA - 0.485, -0.3), 0.75, 0.95, 1.1)); // gauges
-  P.push(col(bx(0.2, 0.12, 0.012, 0, A.cowlY - 0.02, zA - 0.535, -0.2), 0.55, 0.85, 1.15)); // center screen
+  P.push(
+    dark(
+      rb(2 * A.dashX - 0.04, 0.24, 0.46, 0.09, 0, A.cowlY - 0.1, zA - 0.3),
+      0.1,
+    ),
+  ); // dashboard
+  P.push(
+    dark(rb(0.36, 0.11, 0.2, 0.05, 0.38, A.cowlY + 0.03, zA - 0.38), 0.08),
+  ); // binnacle
+  P.push(
+    col(
+      bx(0.26, 0.07, 0.012, 0.38, A.cowlY + 0.03, zA - 0.485, -0.3),
+      0.75,
+      0.95,
+      1.1,
+    ),
+  ); // gauges
+  P.push(
+    col(
+      bx(0.2, 0.12, 0.012, 0, A.cowlY - 0.02, zA - 0.535, -0.2),
+      0.55,
+      0.85,
+      1.15,
+    ),
+  ); // center screen
   P.push(dark(rb(0.2, 0.2, 0.9, 0.05, 0, sy - 0.02, seatZ + 0.05), 0.12)); // center console
   P.push(col(cy(0.012, 0.012, 0.11, 0, sy + 0.12, seatZ + 0.3, -0.25), 0.7)); // shifter
   for (const sx of [1, -1])
     P.push(
       dark(
-        bx(0.035, belt - fy - 0.05, cabL - 0.1, sx * (sh - 0.02), (belt + fy) / 2, (zA + zD) / 2),
+        bx(
+          0.035,
+          belt - fy - 0.05,
+          cabL - 0.1,
+          sx * (sh - 0.02),
+          (belt + fy) / 2,
+          (zA + zD) / 2,
+        ),
         pl,
       ),
     ); // door cards
   for (const sx of [1, -1])
-    P.push(col(rb(0.06, 0.05, 0.5, 0.02, sx * (sh - 0.06), sy + 0.16, seatZ + 0.05), 0.55)); // armrests
+    P.push(
+      col(
+        rb(0.06, 0.05, 0.5, 0.02, sx * (sh - 0.06), sy + 0.16, seatZ + 0.05),
+        0.55,
+      ),
+    ); // armrests
   const backH = Math.min(0.66, (roofY - belt) * 0.5 + 0.24);
   const seat = (x, z, w) => {
     P.push(col(rb(w, 0.15, 0.5, 0.06, x, sy, z), 1));
-    P.push(col(rb(w - 0.03, backH, 0.13, 0.06, x, sy + backH / 2 - 0.02, z - 0.29, -k), 1));
+    P.push(
+      col(
+        rb(w - 0.03, backH, 0.13, 0.06, x, sy + backH / 2 - 0.02, z - 0.29, -k),
+        1,
+      ),
+    );
     if (w < 0.8)
       P.push(
         col(
-          rb(0.25, 0.17, 0.1, 0.045, x, Math.min(sy + backH + 0.1, roofY - 0.17), z - 0.37, -k),
+          rb(
+            0.25,
+            0.17,
+            0.1,
+            0.045,
+            x,
+            Math.min(sy + backH + 0.1, roofY - 0.17),
+            z - 0.37,
+            -k,
+          ),
           0.92,
         ),
       );
@@ -419,7 +501,8 @@ export function buildCabinGeo(t, typeKey, A) {
       );
   }
   if (t.van && t.windows && cabL > 3.4) seat(0, seatZ - 1.9, 2 * sh - 0.22);
-  if (!t.convertible) P.push(dark(bx(0.2, 0.06, 0.03, 0, roofY - 0.14, zA - 0.62), 0.1)); // mirror
+  if (!t.convertible)
+    P.push(dark(bx(0.2, 0.06, 0.03, 0, roofY - 0.14, zA - 0.62), 0.1)); // mirror
   const g = mergeGeometries(P, false);
   cabinCache.set(typeKey, g);
   return g;
@@ -455,24 +538,43 @@ export function dashItemsMesh(ids, t, A, seed) {
       my = t.roofY - 0.2,
       mz = t.zA - 0.62;
     for (const id of ids) {
-      const x = r.range(-A.dashX + 0.2, A.dashX - 0.25) * (id === 'phone' ? 0.2 : 1),
+      const x =
+          r.range(-A.dashX + 0.2, A.dashX - 0.25) * (id === 'phone' ? 0.2 : 1),
         z = z0 - r.range(0, 0.1),
         hue = new THREE.Color().setHSL(r(), 0.6, 0.55);
       if (id === 'tissue')
         P.push(
-          col(rb(0.22, 0.08, 0.12, 0.015, -Math.abs(x), y + 0.04, z), hue.r, hue.g, hue.b),
+          col(
+            rb(0.22, 0.08, 0.12, 0.015, -Math.abs(x), y + 0.04, z),
+            hue.r,
+            hue.g,
+            hue.b,
+          ),
           col(bx(0.07, 0.04, 0.03, -Math.abs(x), y + 0.09, z), 1.6),
         );
       else if (id === 'freshener')
         P.push(
-          col(bx(0.06, 0.09, 0.004, mx, my - 0.09, mz, 0, 0.5), hue.r * 0.8, hue.g, hue.b * 0.6),
+          col(
+            bx(0.06, 0.09, 0.004, mx, my - 0.09, mz, 0, 0.5),
+            hue.r * 0.8,
+            hue.g,
+            hue.b * 0.6,
+          ),
           col(cy(0.0015, 0.0015, 0.08, mx, my - 0.03, mz), 0.4),
         );
       else if (id === 'dice') {
         for (const dx of [-0.025, 0.03])
           P.push(
             col(
-              rb(0.045, 0.045, 0.045, 0.01, mx + dx, my - 0.1 - (dx > 0 ? 0.03 : 0), mz),
+              rb(
+                0.045,
+                0.045,
+                0.045,
+                0.01,
+                mx + dx,
+                my - 0.1 - (dx > 0 ? 0.03 : 0),
+                mz,
+              ),
               1.5,
               1.5,
               1.4,
@@ -481,41 +583,89 @@ export function dashItemsMesh(ids, t, A, seed) {
       } else if (id === 'phone')
         P.push(
           col(bx(0.075, 0.15, 0.01, 0.1, y + 0.1, t.zA - 0.5, -0.3), 0.05),
-          col(bx(0.065, 0.135, 0.004, 0.1, y + 0.1, t.zA - 0.507, -0.3), 0.6, 1.2, 1.5),
+          col(
+            bx(0.065, 0.135, 0.004, 0.1, y + 0.1, t.zA - 0.507, -0.3),
+            0.6,
+            1.2,
+            1.5,
+          ),
           col(cy(0.008, 0.008, 0.08, 0.1, y + 0.03, t.zA - 0.47), 0.1),
         );
       else if (id === 'dashcam')
-        P.push(col(rb(0.07, 0.04, 0.04, 0.01, -0.12, my + 0.03, mz + 0.08), 0.06));
+        P.push(
+          col(rb(0.07, 0.04, 0.04, 0.01, -0.12, my + 0.03, mz + 0.08), 0.06),
+        );
       else if (id === 'cup')
         P.push(
-          col(cy(0.035, 0.028, 0.1, 0.02, y - 0.13, t.zA - 0.95), 1.5, 1.45, 1.3),
-          col(cy(0.037, 0.037, 0.012, 0.02, y - 0.075, t.zA - 0.95), 0.5, 0.25, 0.1),
+          col(
+            cy(0.035, 0.028, 0.1, 0.02, y - 0.13, t.zA - 0.95),
+            1.5,
+            1.45,
+            1.3,
+          ),
+          col(
+            cy(0.037, 0.037, 0.012, 0.02, y - 0.075, t.zA - 0.95),
+            0.5,
+            0.25,
+            0.1,
+          ),
         );
       else if (id === 'cap')
         P.push(
           col(
-            new THREE.SphereGeometry(0.09, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2).translate(
-              x,
-              y,
-              z - 0.02,
-            ),
+            new THREE.SphereGeometry(
+              0.09,
+              10,
+              6,
+              0,
+              Math.PI * 2,
+              0,
+              Math.PI / 2,
+            ).translate(x, y, z - 0.02),
             hue.r,
             hue.g,
             hue.b,
           ),
-          col(bx(0.14, 0.008, 0.09, x, y + 0.005, z + 0.08), hue.r * 0.8, hue.g * 0.8, hue.b * 0.8),
+          col(
+            bx(0.14, 0.008, 0.09, x, y + 0.005, z + 0.08),
+            hue.r * 0.8,
+            hue.g * 0.8,
+            hue.b * 0.8,
+          ),
         );
       else if (id === 'permit')
-        P.push(col(bx(0.07, 0.11, 0.003, mx + 0.01, my - 0.1, mz + 0.01), hue.r, hue.g, hue.b));
+        P.push(
+          col(
+            bx(0.07, 0.11, 0.003, mx + 0.01, my - 0.1, mz + 0.01),
+            hue.r,
+            hue.g,
+            hue.b,
+          ),
+        );
       else if (id === 'bobble')
         P.push(
           col(cy(0.02, 0.03, 0.05, x, y + 0.025, z), 0.4, 0.25, 0.15),
-          col(new THREE.SphereGeometry(0.035, 8, 6).translate(x, y + 0.08, z), 1.3, 1.0, 0.75),
+          col(
+            new THREE.SphereGeometry(0.035, 8, 6).translate(x, y + 0.08, z),
+            1.3,
+            1.0,
+            0.75,
+          ),
         );
       else if (id === 'papers')
         P.push(
-          col(bx(0.21, 0.006, 0.28, x, y + 0.004, z - 0.03, 0, 0), 1.6, 1.6, 1.5),
-          col(bx(0.2, 0.004, 0.26, x + 0.03, y + 0.01, z - 0.02), 1.4, 1.5, 1.6),
+          col(
+            bx(0.21, 0.006, 0.28, x, y + 0.004, z - 0.03, 0, 0),
+            1.6,
+            1.6,
+            1.5,
+          ),
+          col(
+            bx(0.2, 0.004, 0.26, x + 0.03, y + 0.01, z - 0.02),
+            1.4,
+            1.5,
+            1.6,
+          ),
         );
       else if (id === 'sunglasses')
         P.push(
@@ -553,7 +703,9 @@ export function dashItemsMesh(ids, t, A, seed) {
 
 // ---------------------------------------------------------------- exterior accessories
 export const ACCESSORIES = {
-  roofRack: { fits: (t) => !t.convertible && !t.bed && !t.box && !t.bus && !t.wedge },
+  roofRack: {
+    fits: (t) => !t.convertible && !t.bed && !t.box && !t.bus && !t.wedge,
+  },
   roofBox: {
     fits: (t) => !t.convertible && !t.bed && !t.box && !t.bus && !t.coupe,
     needs: 'roofRack',
@@ -599,8 +751,11 @@ export function accessoryMesh(list, t, A, typeKey) {
       (has('ladder') && !t.bed);
     if (rack) {
       for (const z of [rc + rl * 0.32, rc - rl * 0.32]) {
-        P.push(col(rb(2 * rx + 0.16, 0.028, 0.05, 0.012, 0, ry + 0.085, z), 0.05));
-        for (const sx of [1, -1]) P.push(col(bx(0.04, 0.085, 0.05, sx * rx, ry + 0.042, z), 0.06));
+        P.push(
+          col(rb(2 * rx + 0.16, 0.028, 0.05, 0.012, 0, ry + 0.085, z), 0.05),
+        );
+        for (const sx of [1, -1])
+          P.push(col(bx(0.04, 0.085, 0.05, sx * rx, ry + 0.042, z), 0.06));
       }
     }
     for (const a of list) {
@@ -608,7 +763,15 @@ export function accessoryMesh(list, t, A, typeKey) {
       if (a.id === 'roofBox')
         P.push(
           col(
-            rb(0.8, 0.3, Math.min(2.0, rl * 1.15), 0.12, 0.05, ry + 0.25, rc - 0.05),
+            rb(
+              0.8,
+              0.3,
+              Math.min(2.0, rl * 1.15),
+              0.12,
+              0.05,
+              ry + 0.25,
+              rc - 0.05,
+            ),
             (a.c ?? 0) % 2 ? 0.9 : 0.06,
           ),
         );
@@ -633,7 +796,12 @@ export function accessoryMesh(list, t, A, typeKey) {
             1.25,
             1.05,
           ),
-          col(bx(0.012, 0.1, 0.16, 0.25, ry + 0.19, rc - 0.95, 0.4), hue.r, hue.g, hue.b),
+          col(
+            bx(0.012, 0.1, 0.16, 0.25, ry + 0.19, rc - 0.95, 0.4),
+            hue.r,
+            hue.g,
+            hue.b,
+          ),
         );
       else if (a.id === 'ladder') {
         const ly = t.bed ? belt + 0.75 : ry + 0.12,
@@ -643,25 +811,59 @@ export function accessoryMesh(list, t, A, typeKey) {
         if (t.bed)
           for (const z of [t.zD - 0.1, zr + 0.25]) {
             for (const sx of [1, -1])
-              P.push(col(bx(0.045, 0.78, 0.045, sx * (W / 2 - 0.14), belt + 0.36, z), 0.06));
+              P.push(
+                col(
+                  bx(0.045, 0.78, 0.045, sx * (W / 2 - 0.14), belt + 0.36, z),
+                  0.06,
+                ),
+              );
             P.push(col(bx(W - 0.24, 0.045, 0.045, 0, belt + 0.73, z), 0.06));
           }
         for (const sx of [1, -1])
-          P.push(col(bx(0.03, 0.07, ll, lx + sx * 0.19, ly, lz), 1.1, 0.6, 0.12));
+          P.push(
+            col(bx(0.03, 0.07, ll, lx + sx * 0.19, ly, lz), 1.1, 0.6, 0.12),
+          );
         for (let i = 0; i < 9; i++)
           P.push(
             col(
-              bx(0.38, 0.025, 0.03, lx, ly, lz - ll / 2 + 0.2 + (i * (ll - 0.4)) / 8),
+              bx(
+                0.38,
+                0.025,
+                0.03,
+                lx,
+                ly,
+                lz - ll / 2 + 0.2 + (i * (ll - 0.4)) / 8,
+              ),
               1.0,
               1.0,
               1.05,
             ),
           );
       } else if (a.id === 'lightBar') {
-        P.push(col(rb(Math.min(1.2, 2 * rx), 0.07, 0.09, 0.02, 0, ry + 0.06, zB - 0.12), 0.05));
         P.push(
           col(
-            bx(Math.min(1.14, 2 * rx - 0.06), 0.045, 0.01, 0, ry + 0.06, zB - 0.07),
+            rb(
+              Math.min(1.2, 2 * rx),
+              0.07,
+              0.09,
+              0.02,
+              0,
+              ry + 0.06,
+              zB - 0.12,
+            ),
+            0.05,
+          ),
+        );
+        P.push(
+          col(
+            bx(
+              Math.min(1.14, 2 * rx - 0.06),
+              0.045,
+              0.01,
+              0,
+              ry + 0.06,
+              zB - 0.07,
+            ),
             1.7,
             1.7,
             1.6,
@@ -669,14 +871,37 @@ export function accessoryMesh(list, t, A, typeKey) {
         );
       } else if (a.id === 'bullBar') {
         for (const sx of [1, -1])
-          P.push(col(cy(0.028, 0.028, 0.55, sx * 0.33, yb + 0.42, zf + 0.12), 0.06));
+          P.push(
+            col(cy(0.028, 0.028, 0.55, sx * 0.33, yb + 0.42, zf + 0.12), 0.06),
+          );
         for (const y of [0.25, 0.5, 0.68])
-          P.push(col(cy(0.028, 0.028, 0.95, 0, yb + y, zf + 0.12, 0, Math.PI / 2), 0.06));
+          P.push(
+            col(
+              cy(0.028, 0.028, 0.95, 0, yb + y, zf + 0.12, 0, Math.PI / 2),
+              0.06,
+            ),
+          );
       } else if (a.id === 'hitch') {
         P.push(col(bx(0.07, 0.07, 0.26, 0, yb + 0.06, zr - 0.02), 0.05));
-        P.push(col(new THREE.SphereGeometry(0.03, 8, 6).translate(0, yb + 0.14, zr - 0.12), 1.4));
+        P.push(
+          col(
+            new THREE.SphereGeometry(0.03, 8, 6).translate(
+              0,
+              yb + 0.14,
+              zr - 0.12,
+            ),
+            1.4,
+          ),
+        );
       } else if (a.id === 'bedBox')
-        P.push(col(rb(W - 0.3, 0.3, 0.45, 0.03, 0, belt + 0.05, t.zD - 0.35), 1.1, 1.12, 1.15));
+        P.push(
+          col(
+            rb(W - 0.3, 0.3, 0.45, 0.03, 0, belt + 0.05, t.zD - 0.35),
+            1.1,
+            1.12,
+            1.15,
+          ),
+        );
       else if (a.id === 'bedCargo') {
         const r = rng((a.c ?? 1) * 77);
         for (let i = 0; i < 4; i++) {
@@ -699,10 +924,22 @@ export function accessoryMesh(list, t, A, typeKey) {
           );
         }
       } else if (a.id === 'flag') {
-        P.push(col(cy(0.004, 0.004, 0.7, -(A.roofHalf - 0.05), roofY + 0.3, zC + 0.1), 0.4));
         P.push(
           col(
-            bx(0.003, 0.14, 0.22, -(A.roofHalf - 0.05), roofY + 0.56, zC - 0.02),
+            cy(0.004, 0.004, 0.7, -(A.roofHalf - 0.05), roofY + 0.3, zC + 0.1),
+            0.4,
+          ),
+        );
+        P.push(
+          col(
+            bx(
+              0.003,
+              0.14,
+              0.22,
+              -(A.roofHalf - 0.05),
+              roofY + 0.56,
+              zC - 0.02,
+            ),
             hue.r,
             hue.g,
             hue.b,
@@ -712,7 +949,12 @@ export function accessoryMesh(list, t, A, typeKey) {
         const wy = t.tailY + 0.2;
         P.push(col(rb(W - 0.2, 0.03, 0.26, 0.012, 0, wy, zr + 0.22), 0.05));
         for (const sx of [1, -1])
-          P.push(col(bx(0.03, 0.2, 0.1, sx * (W / 2 - 0.45), wy - 0.1, zr + 0.24), 0.05));
+          P.push(
+            col(
+              bx(0.03, 0.2, 0.1, sx * (W / 2 - 0.45), wy - 0.1, zr + 0.24),
+              0.05,
+            ),
+          );
       }
     }
     if (!P.length) return null;

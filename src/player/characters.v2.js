@@ -13,7 +13,10 @@ import { MARI, preloadMari } from './mari/index.js';
 import { createCharacter, loadHeroBase } from './characterModel.js';
 import { createDouble } from './double.js';
 import { skyCut, createWheel } from './switch.js';
-import { callScript as phoneCallScript, lineMs } from '../ui/phone/storyCalls.js';
+import {
+  callScript as phoneCallScript,
+  lineMs,
+} from '../ui/phone/storyCalls.js';
 import { subtitle } from '../story/ui.js';
 
 export const order = 60;
@@ -83,14 +86,35 @@ export async function initV2(game) {
   function ensureMari() {
     if (mariReady) return mariReady;
     mariReady = (async () => {
-      const base = await loadHeroBase(MARI.id, preloadMari);
-      if (!base) throw new Error('Mari model unavailable');
-      const c = createCharacter(game, { variant: 'player', hero: MARI.id, seed: 2 });
+      // the shared clip library can still be loading (or busy) when this first runs: a null base is retried for
+      // ~20 s before giving up (Nov 21: a robbery run played as Nico after one early miss)
+      let base = null;
+      let why = '';
+      for (let i = 0; i < 10 && !base; i++) {
+        try {
+          base = await loadHeroBase(MARI.id, preloadMari, game);
+          if (!base) why = 'library or rig missing (see the [hero] warning)';
+        } catch (e) {
+          why = String(e?.message || e);
+          console.warn('[characters] Mari load attempt', i + 1, e);
+        }
+        if (!base) await new Promise((r) => setTimeout(r, 2000));
+      }
+      if (!base) throw new Error('Mari model unavailable: ' + why);
+      const c = createCharacter(game, {
+        variant: 'player',
+        hero: MARI.id,
+        seed: 2,
+      });
       R[MARI.id].char = c;
       R[MARI.id].double = createDouble(game, c);
       return c;
     })();
-    mariReady.catch((e) => console.warn('[characters]', e));
+    // a failed load is not cached: the next switch or story call tries again
+    mariReady.catch((e) => {
+      console.warn('[characters]', e);
+      mariReady = null;
+    });
     return mariReady;
   }
 
@@ -162,9 +186,14 @@ export async function initV2(game) {
 
   function spawnCar(veh) {
     try {
-      const v = game.vehicles?.spawn?.(veh.type, { x: veh.x, y: veh.y + 0.3, z: veh.z }, veh.h, {
-        exact: true,
-      });
+      const v = game.vehicles?.spawn?.(
+        veh.type,
+        { x: veh.x, y: veh.y + 0.3, z: veh.z },
+        veh.h,
+        {
+          exact: true,
+        },
+      );
       if (v) v.keep = true;
       return v || null;
     } catch (e) {
@@ -195,13 +224,24 @@ export async function initV2(game) {
     activeId = id;
     // 3. move the player there (streams the place in; the sky cut waits for the ground)
     const rec = to.rec;
-    const v = rec.vehRef && !rec.vehRef.disposed ? rec.vehRef : rec.veh ? spawnCar(rec.veh) : null;
+    const v =
+      rec.vehRef && !rec.vehRef.disposed
+        ? rec.vehRef
+        : rec.veh
+          ? spawnCar(rec.veh)
+          : null;
     if (v) {
       const t = v.body.translation();
       game.teleport(t.x + 2, t.y, t.z, rec.heading);
       to.char.root.visible = false;
       game.enterVehicle(v);
-    } else if (rec.pos) game.teleport(rec.pos[0], rec.pos[1] ?? undefined, rec.pos[2], rec.heading);
+    } else if (rec.pos)
+      game.teleport(
+        rec.pos[0],
+        rec.pos[1] ?? undefined,
+        rec.pos[2],
+        rec.heading,
+      );
     applyStats(rec);
     // 4. the one we left appears a few frames later (the weapons module re-binds to the new player model meanwhile)
     from.char.root.parent?.remove(from.char.root);
@@ -286,7 +326,12 @@ export async function initV2(game) {
     for (let i = 0; i < s.lines.length; i++) {
       const l = s.lines[i];
       const ms = lineMs(l.text);
-      game.emit?.('call:line', { contact: id, who: l.who, text: l.text, index: i });
+      game.emit?.('call:line', {
+        contact: id,
+        who: l.who,
+        text: l.text,
+        index: i,
+      });
       subtitle(l.who, l.text, ms);
       await new Promise((r) => setTimeout(r, ms));
     }
@@ -314,7 +359,11 @@ export async function initV2(game) {
       if (!busy) wheel.update(dt);
       const o = other();
       // the player took the double's car: the double gets out
-      if (o.double?.vehicle && o.double.vehicle === P.state?.vehicle && !o.follow) {
+      if (
+        o.double?.vehicle &&
+        o.double.vehicle === P.state?.vehicle &&
+        !o.follow
+      ) {
         o.double.unseat();
         if (o.rec) o.rec.vehRef = null;
       }
@@ -339,7 +388,13 @@ export async function initV2(game) {
       pos: where && !v ? [where.x, where.y, where.z] : rec.pos,
       heading: D && !v ? D.heading : rec.heading,
       veh: t
-        ? { type: v.typeKey || 'sedan', x: t.x, y: t.y, z: t.z, h: 2 * Math.atan2(rot.y, rot.w) }
+        ? {
+            type: v.typeKey || 'sedan',
+            x: t.x,
+            y: t.y,
+            z: t.z,
+            h: 2 * Math.atan2(rot.y, rot.w),
+          }
         : null,
       follow: !!c.follow,
     };
@@ -350,7 +405,9 @@ export async function initV2(game) {
     order: 45,
     save: () => ({
       active: activeId,
-      chars: Object.fromEntries(Object.values(R).map((c) => [c.id, recordFor(c)])),
+      chars: Object.fromEntries(
+        Object.values(R).map((c) => [c.id, recordFor(c)]),
+      ),
     }),
     load: (d) => {
       pending = d || { active: 'nico', chars: {} };
@@ -456,7 +513,11 @@ export async function initV2(game) {
   function placeName(p) {
     if (!p) return '';
     try {
-      return game.city?.districtAt?.(p.x, p.z)?.name || game.city?.districtAt?.(p.x, p.z) || '';
+      return (
+        game.city?.districtAt?.(p.x, p.z)?.name ||
+        game.city?.districtAt?.(p.x, p.z) ||
+        ''
+      );
     } catch (e) {
       return '';
     }
@@ -469,7 +530,8 @@ export async function initV2(game) {
     if (!game.ready) return setTimeout(boot, 500);
     ensureMari()
       .then(() => {
-        if (activeId === 'nico' && !R[MARI.id].double.shown && !pending) placeDouble(R[MARI.id]);
+        if (activeId === 'nico' && !R[MARI.id].double.shown && !pending)
+          placeDouble(R[MARI.id]);
       })
       .catch(() => {});
   };

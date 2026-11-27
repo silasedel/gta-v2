@@ -18,7 +18,8 @@ import { physOf } from './propShapes.v2.js';
 import { variantColor } from './variants.v2.js';
 import { occupancy } from '../ground/occupancy.js';
 
-const OFF = typeof location !== 'undefined' && /[?&]lotprops=0/.test(location.search);
+const OFF =
+  typeof location !== 'undefined' && /[?&]lotprops=0/.test(location.search);
 const hash = (n) => {
   const v = Math.sin(n * 127.1 + 311.7) * 43758.5453;
   return v - Math.floor(v);
@@ -79,7 +80,8 @@ function create(game) {
     for (const P of pools.values()) {
       if (!P.dirty) continue;
       P.dirty = false;
-      if (P.items.length > P.cap) grow(P, Math.max(P.cap * 2, P.items.length + 32));
+      if (P.items.length > P.cap)
+        grow(P, Math.max(P.cap * 2, P.items.length + 32));
       const im = P.mesh;
       P.items.forEach((it, i) => {
         it._slot.set(P, i);
@@ -126,7 +128,10 @@ function create(game) {
       const l = cand[(k + t) % cand.length];
       if (
         !recent.some(
-          (r) => r.name === name && r.l === l && (r.x - x) ** 2 + (r.z - z) ** 2 < 45 * 45,
+          (r) =>
+            r.name === name &&
+            r.l === l &&
+            (r.x - x) ** 2 + (r.z - z) ** 2 < 45 * 45,
         )
       ) {
         k = (k + t) % cand.length;
@@ -187,7 +192,8 @@ function create(game) {
   function place(owner, name, x, y, z, ry, seed, opts = {}) {
     const parts = kit.parts[name];
     if (!parts) return null;
-    [x, z] = offRoad(x, z, name.startsWith('mailbox') ? 0.15 : 0.32);
+    if (!opts.exactY)
+      [x, z] = offRoad(x, z, name.startsWith('mailbox') ? 0.15 : 0.32);
     // r8 (user: mailbox through the stairs, carts boxing in a car, a van on a utility pole): never inside a registered solid
     // (house walls / deck / stairs / piles, poles, palms, other props, parked cars): nudge up to 3 m along the curb, else skip
     if (!opts.force) {
@@ -215,7 +221,13 @@ function create(game) {
           x,
           z,
           rad,
-          { y: Number.isFinite(y) ? y : 0, h: 1.2, gap: 0.12, owner: own, sameOwnerOk: true },
+          {
+            y: Number.isFinite(y) ? y : 0,
+            h: 1.2,
+            gap: 0.12,
+            owner: own,
+            sameOwnerOk: true,
+          },
           2.5,
           (px, pz) => !carAt(px, pz, rad) && offRoad(px, pz, rad)[0] === px,
         );
@@ -225,7 +237,7 @@ function create(game) {
       }
       [x, z] = fr;
     }
-    y = groundAt(x, y, z); // r2-physics: stand on the real ground at its own spot (Keys beach / rural lots were buried 0.15-0.6 m at a flat y)
+    if (!opts.exactY) y = groundAt(x, y, z); // r2-physics: stand on the real ground at its own spot (Keys beach / rural lots were buried 0.15-0.6 m at a flat y)
     const s = opts.s ?? 1 + (hash(seed * 3.1) - 0.5) * 0.12,
       rx = opts.lean ? (hash(seed * 5.3) - 0.5) * opts.lean : 0,
       rz = opts.lean ? (hash(seed * 7.7) - 0.5) * opts.lean : 0;
@@ -341,7 +353,8 @@ function create(game) {
   function revalidate(x, z, R) {
     const redo = [];
     for (const [owner, its] of owners) {
-      if (!its.some((it) => (it.x - x) ** 2 + (it.z - z) ** 2 < R * R)) continue;
+      if (!its.some((it) => (it.x - x) ** 2 + (it.z - z) ** 2 < R * R))
+        continue;
       if (
         its.some((it) =>
           occupancy.blocked(it.x, it.z, it.kindTag === 'mailbox' ? 0.2 : 0.28, {
@@ -376,7 +389,11 @@ function create(game) {
         for (const [o, its] of owners) {
           if (o === owner) continue;
           for (const it of its)
-            if (it.kindTag === kind && (it.x - L.x) ** 2 + (it.z - L.z) ** 2 < r * r) return true;
+            if (
+              it.kindTag === kind &&
+              (it.x - L.x) ** 2 + (it.z - L.z) ** 2 < r * r
+            )
+              return true;
         }
         return false;
       };
@@ -389,9 +406,18 @@ function create(game) {
         const twin = hash(seed * 1.3) < 0.1,
           name = twin ? 'mailbox_twin' : 'mailbox_post';
         // the post mailbox model's door faces its local +X: turn it so the door faces the street
-        const it = place(owner, name, L.x, L.y, L.z, L.ry + (twin ? 0 : -Math.PI / 2), seed, {
-          lean: 0.045,
-        });
+        const it = place(
+          owner,
+          name,
+          L.x,
+          L.y,
+          L.z,
+          L.ry + (twin ? 0 : -Math.PI / 2),
+          seed,
+          {
+            lean: 0.045,
+          },
+        );
         if (it) {
           it.kindTag = 'mailbox';
           out.push(it);
@@ -402,11 +428,15 @@ function create(game) {
         // inside yard planting (occupancy index); otherwise the pair stays out at the curb
         const sideOk = (q) => {
           if (!q) return false;
-          if (occupancy.blocked(q.x, q.z, 0.55, { y: q.y ?? L.y, h: 1.1 })) return false;
+          if (occupancy.blocked(q.x, q.z, 0.55, { y: q.y ?? L.y, h: 1.1 }))
+            return false;
           try {
             const R = game.RAPIER,
               hit = game.world.castRay(
-                new R.Ray({ x: q.x, y: (q.y ?? L.y) + 3.5, z: q.z }, { x: 0, y: -1, z: 0 }),
+                new R.Ray(
+                  { x: q.x, y: (q.y ?? L.y) + 3.5, z: q.z },
+                  { x: 0, y: -1, z: 0 },
+                ),
                 3.4,
                 true,
               );
@@ -434,7 +464,8 @@ function create(game) {
           if (cars.length) {
             const ux = Math.cos(L.ry),
               uz = -Math.sin(L.ry),
-              clear = (x, z) => cars.every((t) => Math.hypot(t.x - x, t.z - z) > 3.2);
+              clear = (x, z) =>
+                cars.every((t) => Math.hypot(t.x - x, t.z - z) > 3.2);
             for (const d of [0, 2.5, -2.5, 5, -5]) {
               const x = L.x + ux * d,
                 z = L.z + uz * d;
@@ -457,17 +488,39 @@ function create(game) {
           const x = at.x + sx * k * gap,
             z = at.z + sz * k * gap,
             yaw = at.ry + (hash(seed * (k + 3)) - 0.5) * 0.35;
-          const it = place(owner, name, x, at.y ?? L.y, z, yaw, seed * (k + 5), {
-            lean: 0.03,
-            layers,
-          });
+          const it = place(
+            owner,
+            name,
+            x,
+            at.y ?? L.y,
+            z,
+            yaw,
+            seed * (k + 5),
+            {
+              lean: 0.03,
+              layers,
+            },
+          );
           if (it) {
             it.kindTag = 'carts';
             out.push(it);
             stats.carts++;
           }
         }
-      } else if (L.kind === 'rolloff' || L.kind === 'chair' || L.kind === 'patio_table') {
+      } else if (L.kind === 'porch') {
+        // libswap (Nov 21): porch chair / potted palm from the house generator, at the porch floor height it gives
+        // (no ground snap, no nudge: the porch is the house's own collider), no physics
+        const it = place(owner, L.name, L.x, L.y, L.z, L.ry, seed, {
+          s: L.s ?? 1,
+          force: true,
+          exactY: true,
+        });
+        if (it) out.push(it);
+      } else if (
+        L.kind === 'rolloff' ||
+        L.kind === 'chair' ||
+        L.kind === 'patio_table'
+      ) {
         const it = place(owner, L.kind, L.x, L.y, L.z, L.ry, seed, {
           s: 1,
           lean: L.kind === 'chair' ? 0.04 : 0,

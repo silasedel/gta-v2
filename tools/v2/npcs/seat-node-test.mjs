@@ -8,23 +8,34 @@ import * as THREE from 'three';
 import { buildClipsFor } from '../../../src/npc/arch/anim.js';
 import { seatCharacter } from '../../../src/npc/seat.js';
 const [id = 'p07', car = 'sedan', role = 'driver'] = process.argv.slice(2);
-const meta = JSON.parse(fs.readFileSync(`tools/v2/npcs/out/meta/${id}.json`, 'utf8'));
+const meta = JSON.parse(
+  fs.readFileSync(`tools/v2/npcs/out/meta/${id}.json`, 'utf8'),
+);
 const J = {};
-for (const [n, p] of Object.entries(meta.joints)) J[n] = new THREE.Vector3(p[0], p[2], -p[1]);
+for (const [n, p] of Object.entries(meta.joints))
+  J[n] = new THREE.Vector3(p[0], p[2], -p[1]);
 // canonical arms: every arm joint on the shoulder line, straight out along +-X
 for (const S of ['Left', 'Right']) {
   const sg = S === 'Left' ? 1 : -1;
   const a = J[S + 'Arm'];
   let x = Math.abs(a.x);
   for (const n of ['ForeArm', 'Hand']) {
-    const len = J[S + n].distanceTo(J[S + (n === 'ForeArm' ? 'Arm' : 'ForeArm')]);
+    const len = J[S + n].distanceTo(
+      J[S + (n === 'ForeArm' ? 'Arm' : 'ForeArm')],
+    );
     x += len;
     J[S + n] = new THREE.Vector3(sg * x, a.y, a.z);
   }
   for (const f of ['Index', 'Middle', 'Ring', 'Pinky', 'Thumb'])
     for (let j = 1; j <= 3; j++) {
       const k = S + 'Hand' + f + j;
-      const z = { Index: 0.03, Middle: 0.01, Ring: -0.01, Pinky: -0.03, Thumb: 0.05 }[f];
+      const z = {
+        Index: 0.03,
+        Middle: 0.01,
+        Ring: -0.01,
+        Pinky: -0.03,
+        Thumb: 0.05,
+      }[f];
       J[k] = new THREE.Vector3(
         sg * (x + (f === 'Thumb' ? 0.02 : 0.09) + j * 0.03),
         a.y - 0.005,
@@ -32,7 +43,13 @@ for (const S of ['Left', 'Right']) {
       );
     }
 }
-const PARENT = { Spine: 'Hips', Spine1: 'Spine', Spine2: 'Spine1', Neck: 'Spine2', Head: 'Neck' };
+const PARENT = {
+  Spine: 'Hips',
+  Spine1: 'Spine',
+  Spine2: 'Spine1',
+  Neck: 'Spine2',
+  Head: 'Neck',
+};
 for (const S of ['Left', 'Right']) {
   Object.assign(PARENT, {
     [S + 'Shoulder']: 'Spine2',
@@ -72,7 +89,10 @@ for (const n of order) {
 model.updateMatrixWorld(true);
 const sk = new THREE.Skeleton(order.map((n) => bones[n]));
 sk.calculateInverses();
-const sm = new THREE.SkinnedMesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial());
+const sm = new THREE.SkinnedMesh(
+  new THREE.BufferGeometry(),
+  new THREE.MeshBasicMaterial(),
+);
 sm.bind(sk);
 model.add(sm);
 const clips = buildClipsFor({ root: model, bones }, J.Hips.y);
@@ -149,7 +169,11 @@ const anchor = {
   doorX: C.doorX,
   wheel:
     role === 'driver'
-      ? { c: new THREE.Vector3().fromArray(C.wheel.c), r: C.wheel.r, tilt: C.wheel.tilt }
+      ? {
+          c: new THREE.Vector3().fromArray(C.wheel.c),
+          r: C.wheel.r,
+          tilt: C.wheel.tilt,
+        }
       : null,
 };
 seatCharacter(ch, anchor, { role, vehicle: { steerCur: 0 } });
@@ -203,7 +227,8 @@ if (process.env.DBG)
         .toArray()
         .map((x) => +x.toFixed(2)),
       arm: +(
-        g('LeftArm').distanceTo(g('LeftForeArm')) + g('LeftForeArm').distanceTo(g('LeftHand'))
+        g('LeftArm').distanceTo(g('LeftForeArm')) +
+        g('LeftForeArm').distanceTo(g('LeftHand'))
       ).toFixed(3),
       lshould: g('LeftShoulder')
         .toArray()

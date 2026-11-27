@@ -45,7 +45,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
     game.cameraOverride = (dt, cam) => { cam.position.copy(eye); cam.lookAt(look); return true; }; return !!v; })()`);
   await b.sleep(2500);
   await b.screenshot(path.join(OUT, 'break_fence_0_before.png'));
-  await b.eval(`(() => { window.__bv.body.wakeUp(); window.__push = 50; return true; })()`);
+  await b.eval(
+    `(() => { window.__bv.body.wakeUp(); window.__push = 50; return true; })()`,
+  );
   for (let i = 1; i <= 5; i++) {
     await b.sleep(260);
     console.log(
@@ -63,5 +65,6 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
     ),
   );
   await b.eval('game.cameraOverride = null; true');
-  if (b.errors.length) console.log('CONSOLE ERRORS', [...new Set(b.errors)].slice(0, 8));
+  if (b.errors.length)
+    console.log('CONSOLE ERRORS', [...new Set(b.errors)].slice(0, 8));
 });

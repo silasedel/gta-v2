@@ -22,7 +22,14 @@ function soleHeight() {
     g.moveTo(64, 30 - grow);
     g.bezierCurveTo(98 + grow, 30 - grow, 104 + grow, 96, 92 + grow, 132);
     g.bezierCurveTo(86 + grow, 160, 92 + grow, 186, 90 + grow, 206);
-    g.bezierCurveTo(88 + grow, 234 + grow, 46 - grow, 234 + grow, 44 - grow, 206);
+    g.bezierCurveTo(
+      88 + grow,
+      234 + grow,
+      46 - grow,
+      234 + grow,
+      44 - grow,
+      206,
+    );
     g.bezierCurveTo(42 - grow, 180, 40 - grow, 150, 34 - grow, 124);
     g.bezierCurveTo(22 - grow, 80, 34 - grow, 30 - grow, 64, 30 - grow);
     g.closePath();
@@ -197,7 +204,9 @@ export async function initV2(game) {
     t = 0,
     made = 0;
   const groundY = (x, z, q, fallback) =>
-    (q?.y != null ? q.y : (game.city?.groundHeightAt?.(x, z) ?? fallback ?? 0)) + LIFT;
+    (q?.y != null
+      ? q.y
+      : (game.city?.groundHeightAt?.(x, z) ?? fallback ?? 0)) + LIFT;
   const sandAt = (x, z, surface) => {
     try {
       const q = game.sand?.query?.(x, z);
@@ -205,7 +214,9 @@ export async function initV2(game) {
     } catch (e) {
       /* */
     }
-    return surface && /^(sand|dune|beach|damp|shell)$/.test(surface) ? { y: null } : null;
+    return surface && /^(sand|dune|beach|damp|shell)$/.test(surface)
+      ? { y: null }
+      : null;
   };
   function step(x, yRef, z, yaw, left, run, scale, puff) {
     const rx = Math.cos(yaw),
@@ -239,7 +250,13 @@ export async function initV2(game) {
   game.on?.('footstep', (e) => {
     try {
       const p = e?.position;
-      if (!p || e.surface === 'water' || game.player?.inVehicle || game.player?.vehicle) return;
+      if (
+        !p ||
+        e.surface === 'water' ||
+        game.player?.inVehicle ||
+        game.player?.vehicle
+      )
+        return;
       let yaw = game.player?.heading ?? game.player?.rotation?.y ?? 0;
       if (last && t - last.t < 1.5) {
         const dx = p.x - last.x,
@@ -250,7 +267,8 @@ export async function initV2(game) {
       last = { x: p.x, z: p.z, t };
       side = !side;
       const gY = game.city?.groundHeightAt?.(p.x, p.z);
-      if (Number.isFinite(gY) && Number.isFinite(p.y) && p.y > gY + 0.18) return; // ground-continuity G4: standing on a deck / dock / slab, not the sand below
+      if (Number.isFinite(gY) && Number.isFinite(p.y) && p.y > gY + 0.18)
+        return; // ground-continuity G4: standing on a deck / dock / slab, not the sand below
       if (!sandAt(p.x, p.z, e.surface)) return;
       step(p.x, p.y, p.z, yaw, side, !!e.run, 1, e.surface !== 'sand'); // the fx module already puffs on 'sand' surfaces
     } catch (err) {
@@ -300,7 +318,16 @@ export async function initV2(game) {
       if (w.acc >= stride) {
         w.acc -= stride;
         w.left = !w.left;
-        step(pos.x, pos.y, pos.z, Math.atan2(mx, mz), w.left, run, w.scale, true);
+        step(
+          pos.x,
+          pos.y,
+          pos.z,
+          Math.atan2(mx, mz),
+          w.left,
+          run,
+          w.scale,
+          true,
+        );
       }
     }
     if (walkers.size > 400) walkers.clear();

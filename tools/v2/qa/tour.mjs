@@ -25,7 +25,9 @@ const AREAS = {
   glades: [-2386, 2660],
 };
 const want = String(o.areas || 'spawn,keys,downtown,beach,glades').split(',');
-const CARS = String(o.cars || 'sedan3,suv12,truck9,super4,hatch2,van3').split(',');
+const CARS = String(o.cars || 'sedan3,suv12,truck9,super4,hatch2,van3').split(
+  ',',
+);
 const rep = {
   when: new Date().toISOString(),
   areas: {},
@@ -38,7 +40,9 @@ const rep = {
 };
 const save = () => fs.writeFileSync(OUT, JSON.stringify(rep, null, 1));
 const log = (...m) => {
-  const s = m.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' ');
+  const s = m
+    .map((x) => (typeof x === 'string' ? x : JSON.stringify(x)))
+    .join(' ');
   console.log(s);
   rep.log.push(s.slice(0, 400));
 };
@@ -49,9 +53,14 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 3000 }, async (b) => {
   const con = new Map();
   b.on((m, p) => {
     let lvl, text, url;
-    if (m === 'Runtime.consoleAPICalled' && (p.type === 'error' || p.type === 'warning')) {
+    if (
+      m === 'Runtime.consoleAPICalled' &&
+      (p.type === 'error' || p.type === 'warning')
+    ) {
       lvl = p.type;
-      text = (p.args || []).map((x) => x.value ?? x.description ?? '').join(' ');
+      text = (p.args || [])
+        .map((x) => x.value ?? x.description ?? '')
+        .join(' ');
       const f = p.stackTrace?.callFrames?.[0];
       url = f
         ? `${f.url.replace(/^https?:\/\/[^/]+\//, '').split('?')[0]}:${f.lineNumber + 1}`
@@ -76,7 +85,13 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 3000 }, async (b) => {
     const e = con.get(k);
     if (e) e.n++;
     else
-      con.set(k, { lvl, text: String(text).slice(0, 400), url, n: 1, phase: rep.phase || 'boot' });
+      con.set(k, {
+        lvl,
+        text: String(text).slice(0, 400),
+        url,
+        n: 1,
+        phase: rep.phase || 'boot',
+      });
   });
   const shot = async (name, aimExpr) => {
     if (nShots >= 70) return null;
@@ -250,7 +265,10 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 3000 }, async (b) => {
     );
     log('area', name, A.center, ready, A.labels);
     await shot(`area_${name}`, null);
-    const scan = await J(`JSON.stringify(__qa.scanArea(${sp.x}, ${sp.z}, 55, 30))`, 240000);
+    const scan = await J(
+      `JSON.stringify(__qa.scanArea(${sp.x}, ${sp.z}, 55, 30))`,
+      240000,
+    );
     if (!scan) {
       log('scan failed', name);
       continue;
@@ -301,7 +319,8 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 3000 }, async (b) => {
         `(async () => { const v = game.vehicles.list.find((q) => q.id === ${cw.id}); if (!v) return 'null'; return JSON.stringify(await __qa.realWalk(${JSON.stringify(cw.start)}, ${JSON.stringify(cw.dir)}, ${cw.dm ?? 'null'}, v)); })()`,
         30000,
       );
-      if (r) A.carWalks.push({ key: cw.key, x: cw.x, z: cw.z, dm: cw.dm, ...r });
+      if (r)
+        A.carWalks.push({ key: cw.key, x: cw.x, z: cw.z, dm: cw.dm, ...r });
     }
     const badWalks = A.walks.filter((w) => w.pen > 0.15),
       pushed = A.carWalks.filter((w) => w.carMovedMm > 1);
@@ -315,7 +334,10 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 3000 }, async (b) => {
       A.carWalks.map((w) => [w.key, w.carMovedMm, w.driftMm, w.pen]),
     );
     // ground
-    A.ground = await J(`JSON.stringify(__qa.groundScan(${sp.x}, ${sp.z}, 220, 70))`, 240000);
+    A.ground = await J(
+      `JSON.stringify(__qa.groundScan(${sp.x}, ${sp.z}, 220, 70))`,
+      240000,
+    );
     if (A.ground)
       log(
         name,
@@ -335,15 +357,22 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 3000 }, async (b) => {
     const camFrom = (f) => (f.dir ? `${f.dir[0]}, ${f.dir[1]}` : 'null, null');
     const groups = {};
     for (const f of scan.hitbox) (groups['hit_' + f.kind] ||= []).push(f);
-    for (const f of scan.carHitbox) (groups.hit_car ||= []).push({ ...f, y: null });
-    for (const f of scan.float) (groups['float_' + f.kind] ||= []).push({ ...f, y: f.ground });
-    for (const f of scan.sink) (groups['sink_' + f.kind] ||= []).push({ ...f, y: f.ground });
+    for (const f of scan.carHitbox)
+      (groups.hit_car ||= []).push({ ...f, y: null });
+    for (const f of scan.float)
+      (groups['float_' + f.kind] ||= []).push({ ...f, y: f.ground });
+    for (const f of scan.sink)
+      (groups['sink_' + f.kind] ||= []).push({ ...f, y: f.ground });
     for (const f of scan.plantsInCars) (groups.plantInCar ||= []).push(f);
     for (const f of badWalks) (groups['walk_' + f.kind] ||= []).push(f);
     for (const f of pushed) (groups.pushedCar ||= []).push(f);
-    for (const f of (A.ground?.missing || []).concat(A.ground?.waterMissing || []))
+    for (const f of (A.ground?.missing || []).concat(
+      A.ground?.waterMissing || [],
+    ))
       (groups.noCollider ||= []).push({ ...f, y: f.render });
-    for (const f of (A.ground?.mismatch || []).filter((m) => Math.abs(m.diff) > 0.15))
+    for (const f of (A.ground?.mismatch || []).filter(
+      (m) => Math.abs(m.diff) > 0.15,
+    ))
       (groups.groundMismatch ||= []).push({ ...f, y: f.render });
     A.shots = {};
     for (const g in groups) {
@@ -353,7 +382,8 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 3000 }, async (b) => {
           (p.pen ?? Math.abs(p.gap ?? p.sunk ?? p.diff ?? 0)),
       );
       const f = groups[g][0];
-      const y = f.y ?? f.base ?? (await ev(`__qa.physY(${f.x}, ${f.z}, 80)`)) ?? 0;
+      const y =
+        f.y ?? f.base ?? (await ev(`__qa.physY(${f.x}, ${f.z}, 80)`)) ?? 0;
       const file = await shot(
         `${name}_${g}`,
         `__qa.aim(${f.x}, ${y}, ${f.z}, ${camFrom(f)}, ${/float|sink|ground|noCol/.test(g) ? 3.5 : 4.5}, 1.4)`,
@@ -396,14 +426,21 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 3000 }, async (b) => {
           continue;
         }
         if (st.head?.clip) {
-          R.fails.push({ what: 'head above the roof line', at: null, ...st.head });
+          R.fails.push({
+            what: 'head above the roof line',
+            at: null,
+            ...st.head,
+          });
           R.headShot = await shot(
             `car_${key}_head`,
             `const v = window.__qv, t = v.body.translation(); __qa.aim(t.x, t.y + 0.8, t.z, Math.cos(v.heading ?? 0), -Math.sin(v.heading ?? 0), 4, 0.9)`,
           );
         }
         if (st.rest.wheelSink < -0.1)
-          R.fails.push({ what: 'wheel in ground at rest', wheelSink: st.rest.wheelSink });
+          R.fails.push({
+            what: 'wheel in ground at rest',
+            wheelSink: st.rest.wheelSink,
+          });
         // 20 s drive: throttle to ~45 km/h with a slalom, brake, reverse
         const rec = await J(
           `(async () => { const rec = []; await __qa.driveScript(window.__qv, 20, (t, s) => { const k = []; if (t < 11) { if (s.kmh < 45) k.push('KeyW'); const ph = Math.floor((t - 3) / 0.8); if (t > 3 && t < 10) k.push(ph % 2 ? 'KeyA' : 'KeyD'); } else if (t < 13) k.push('KeyS', 'Space'); else if (t < 18) k.push('KeyS'); return k; }, rec); return JSON.stringify(rec); })()`,
@@ -421,9 +458,14 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 3000 }, async (b) => {
         );
         const headDrive = await J('JSON.stringify(__qa.headClip(window.__qv))');
         if (headDrive?.clip && !st.head?.clip)
-          R.fails.push({ what: 'head above the roof line while driving', ...headDrive });
+          R.fails.push({
+            what: 'head above the roof line while driving',
+            ...headDrive,
+          });
         if (R.drive.maxKmh < 15)
-          R.fails.push({ what: 'car did not accelerate (max ' + R.drive.maxKmh + ' km/h)' });
+          R.fails.push({
+            what: 'car did not accelerate (max ' + R.drive.maxKmh + ' km/h)',
+          });
         // curb: back on the stretch, 30 deg toward the road edge at ~30 km/h
         const curbRec = await J(
           `(async () => { const S = ${JSON.stringify(spot)}, v = window.__qv; const x = S.x + Math.sin(S.h) * 20, z = S.z + Math.cos(S.h) * 20; game.vehicles.placeVehicle(v, { x, y: S.y, z }, S.h + 0.5); await __qa.sleep(800); const rec = []; await __qa.driveScript(v, 6, (t, s) => (s.kmh < 30 && t < 3.5 ? ['KeyW'] : t >= 3.5 ? ['KeyS'] : []), rec); return JSON.stringify(rec); })()`,
@@ -442,7 +484,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 3000 }, async (b) => {
             }
           : null;
         if (R.curb && R.curb.maxVy > 3.5)
-          R.fails.push({ what: `curb launched the car (vy ${R.curb.maxVy} m/s)` });
+          R.fails.push({
+            what: `curb launched the car (vy ${R.curb.maxVy} m/s)`,
+          });
         // sign / pole: 14 m away, aimed at it, ~40 km/h
         if (pole) {
           const signRec = await J(
@@ -461,7 +505,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 3000 }, async (b) => {
             maxVy: signRec ? Math.max(...signRec.map((s) => s.vy)) : null,
           };
           if (R.sign.maxVy > 4)
-            R.fails.push({ what: `sign hit launched the car (vy ${R.sign.maxVy} m/s)` });
+            R.fails.push({
+              what: `sign hit launched the car (vy ${R.sign.maxVy} m/s)`,
+            });
         }
         // exit: player beside the car, not inside it, on the ground
         R.exit = await J(
@@ -471,8 +517,15 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 3000 }, async (b) => {
         if (R.exit?.inVehicle) R.fails.push({ what: 'exit failed' });
         if (R.exit?.insideCar)
           R.fails.push({ what: 'player exits inside the car body', ...R.exit });
-        if (R.exit && R.exit.feet !== null && (R.exit.feet > 0.3 || R.exit.feet < -0.2))
-          R.fails.push({ what: 'player not on the ground after exit', ...R.exit });
+        if (
+          R.exit &&
+          R.exit.feet !== null &&
+          (R.exit.feet > 0.3 || R.exit.feet < -0.2)
+        )
+          R.fails.push({
+            what: 'player not on the ground after exit',
+            ...R.exit,
+          });
         if (R.fails.length)
           R.shot = await shot(
             `car_${key}_fail`,
@@ -497,7 +550,10 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 3000 }, async (b) => {
   // ---------------------------------------------------------------- water: shallow drive, wade, swim
   if (!SKIP.has('water')) {
     rep.phase = 'water';
-    await J(`(async () => JSON.stringify(await __qa.goArea(-895, 4830, 0)))()`, 90000);
+    await J(
+      `(async () => JSON.stringify(await __qa.goArea(-895, 4830, 0)))()`,
+      90000,
+    );
     const ws = await J(
       `(() => { const sea = game.city.seaLevel ?? 0, isW = (x, z) => game.city.isWater ? game.city.isWater(x, z) : false; const out = {};
       for (let r = 0; r < 400 && !(out.shallow && out.deep); r += 4) for (let k = 0; k < 24; k++) { const a = k / 24 * 6.283, x = -895 + Math.cos(a) * r, z = 4830 + Math.sin(a) * r; if (!isW(x, z)) continue; const gy = __qa.physY(x, z, 20); const sb = game.city.seabed?.heightAt?.(x, z); const bed = gy ?? sb; if (bed == null) continue; const d = sea - bed;
@@ -526,10 +582,15 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 3000 }, async (b) => {
         log('water drive', key, r);
         if (
           r &&
-          (r.carAboveBed === null || r.carAboveBed < 0 || r.minY < (S.phys ?? S.seabed ?? -1) - 0.5)
+          (r.carAboveBed === null ||
+            r.carAboveBed < 0 ||
+            r.minY < (S.phys ?? S.seabed ?? -1) - 0.5)
         )
           rep.water['drive_' + key].fellThrough = true;
-        if (r && (r.fellThrough || r.carAboveBed === null || r.carAboveBed < 0.1))
+        if (
+          r &&
+          (r.fellThrough || r.carAboveBed === null || r.carAboveBed < 0.1)
+        )
           await shot(
             `water_drive_${key}`,
             `__qa.aim(${r.end[0]}, ${r.end[1]}, ${r.end[2]}, 0.6, 0.8, 7, 2.5)`,
@@ -572,12 +633,15 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 3000 }, async (b) => {
 
   // ---------------------------------------------------------------- console
   rep.phase = 'end';
-  rep.console = [...con.values()].sort((x, y) => (x.lvl < y.lvl ? -1 : 1) || y.n - x.n);
+  rep.console = [...con.values()].sort(
+    (x, y) => (x.lvl < y.lvl ? -1 : 1) || y.n - x.n,
+  );
   log(
     'console entries',
     rep.console.length,
     'errors',
-    rep.console.filter((c) => c.lvl !== 'warning' && c.lvl !== 'log-warning').length,
+    rep.console.filter((c) => c.lvl !== 'warning' && c.lvl !== 'log-warning')
+      .length,
   );
   save();
 });

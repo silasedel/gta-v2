@@ -33,7 +33,11 @@ export function frame(ctx, kind = 'lot') {
       c2 = Math.cos(t0),
       s2 = Math.sin(t0);
     p.rotation.y = t0;
-    p.position.set(R.cx - (R.cx * c2 + R.cz * s2), 0, R.cz - (-R.cx * s2 + R.cz * c2));
+    p.position.set(
+      R.cx - (R.cx * c2 + R.cz * s2),
+      0,
+      R.cz - (-R.cx * s2 + R.cz * c2),
+    );
     g.add(p);
     if (!hr) return p;
     const b = new THREE.Group(),
@@ -56,7 +60,9 @@ export function frame(ctx, kind = 'lot') {
     dyn: sub(ctx.groups.dyn, 'r4_dyn_' + kind),
   };
   const q4 = (rx, ry, rz) => {
-    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ryG(ry), rz, 'YXZ'));
+    const q = new THREE.Quaternion().setFromEuler(
+      new THREE.Euler(rx, ryG(ry), rz, 'YXZ'),
+    );
     return [q.x, q.y, q.z, q.w];
   };
   const F = {
@@ -133,7 +139,11 @@ export function frame(ctx, kind = 'lot') {
       return ctx.addLight(l);
     },
     anchor(name, x, y, z, heading = 0, extra = {}) {
-      ctx.anchors[name] = { pos: F.v(x, y, z), heading: heading + th - YAW, ...extra };
+      ctx.anchors[name] = {
+        pos: F.v(x, y, z),
+        heading: heading + th - YAW,
+        ...extra,
+      };
       return ctx.anchors[name];
     },
     flight(f) {
@@ -154,7 +164,10 @@ export function frame(ctx, kind = 'lot') {
           const m = o.material;
           if (!m || m.userData?.r4matte || m.transparent) return;
           m.userData.r4matte = true;
-          m.envMapIntensity = Math.min(m.envMapIntensity ?? 1, m.metalness > 0.5 ? 0.6 : 0.35);
+          m.envMapIntensity = Math.min(
+            m.envMapIntensity ?? 1,
+            m.metalness > 0.5 ? 0.6 : 0.35,
+          );
         });
     },
   };

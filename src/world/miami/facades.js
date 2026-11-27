@@ -87,7 +87,10 @@ function make(name, seed, aniso) {
               `hsl(${185 + r() * 20},${22 + r() * 10}%,${26 + r() * 10}%)`,
               `hsl(195,25%,${40 + r() * 12}%)`,
             ]
-          : [`hsl(205,${18 + r() * 14}%,${20 + r() * 10}%)`, `hsl(200,20%,${36 + r() * 14}%)`];
+          : [
+              `hsl(205,${18 + r() * 14}%,${20 + r() * 10}%)`,
+              `hsl(200,20%,${36 + r() * 14}%)`,
+            ];
       g.addColorStop(0, tone[1]);
       g.addColorStop(0.55, tone[0]);
       g.addColorStop(1, tone[1]);
@@ -173,14 +176,19 @@ function make(name, seed, aniso) {
       // night: lit / dark / blinds / curtain-filtered light
       if (r() < dens) {
         ex.globalAlpha = 0.55 + r() * 0.45;
-        ex.fillStyle = curtain ? cc : warm ? LIT[(r() * 2) | 0] : LIT[2 + ((r() * 3) | 0)];
+        ex.fillStyle = curtain
+          ? cc
+          : warm
+            ? LIT[(r() * 2) | 0]
+            : LIT[2 + ((r() * 3) | 0)];
         if (name === 'ribbon' || name === 'curtain')
           ex.fillRect(X * k + 1, Y * k + 1, ww * k - 2, hh * k - 2);
         else ex.fillRect(X * k + 1, Y * k + 1, ww * k - 2, hh * k - 2);
         if (blind < 0.3) {
           ex.globalAlpha = 0.7;
           ex.fillStyle = '#000';
-          for (let s = Y * k; s < (Y + hh * 0.6) * k; s += 2.5) ex.fillRect(X * k, s, ww * k, 1.2);
+          for (let s = Y * k; s < (Y + hh * 0.6) * k; s += 2.5)
+            ex.fillRect(X * k, s, ww * k, 1.2);
         }
         ex.globalAlpha = 1;
       }
@@ -231,7 +239,8 @@ export function pickFacade(style, zone, h01) {
       zone === 'residential' || zone === 'business'
         ? ['condo', 'band', 'ribbon', 'condo']
         : ['band', 'ribbon', 'grid'];
-  else if (style === 'glass') opts = ['glass', 'curtain', 'glass', 'curtain', 'ribbon'];
+  else if (style === 'glass')
+    opts = ['glass', 'curtain', 'glass', 'curtain', 'ribbon'];
   else return style;
   return opts[(h01 * opts.length) | 0];
 }

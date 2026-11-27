@@ -29,26 +29,49 @@ const { createTileBuilder } = await import('./tilebuild.js');
 const { createStreamer } = await import('./stream.js');
 const tL = performance.now();
 const provider = await loadDevProvider(200);
-console.log('provider load ms', (performance.now() - tL) | 0, 'tiles', provider.tiles.size);
+console.log(
+  'provider load ms',
+  (performance.now() - tL) | 0,
+  'tiles',
+  provider.tiles.size,
+);
 const mk = () => new THREE.MeshStandardMaterial();
 const M = new Proxy(
   {},
   {
-    get: (o, k) => (o[k] ??= k.toString().includes('Depth') ? new THREE.MeshDepthMaterial() : mk()),
+    get: (o, k) =>
+      (o[k] ??= k.toString().includes('Depth')
+        ? new THREE.MeshDepthMaterial()
+        : mk()),
   },
 );
 const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
 const root = new THREE.Group();
 const zoneAt = (x) =>
-  x > 3300 ? 'beach' : x > 2550 ? 'nightlife' : x < -1100 ? 'downtown' : 'commercial';
+  x > 3300
+    ? 'beach'
+    : x > 2550
+      ? 'nightlife'
+      : x < -1100
+        ? 'downtown'
+        : 'commercial';
 const nodeIdx = new Map();
 for (const n of provider.nodes)
   nodeIdx.set(Math.round(n.x * 2) + ',' + Math.round(n.z * 2), {
     degree: n.deg,
     width: Math.max(0, ...n.edges.map((e) => e.width)),
   });
-const nodeAt = (p) => nodeIdx.get(Math.round(p[0] * 2) + ',' + Math.round(p[1] * 2)) || null;
-const b = createTileBuilder({ M, provider, root, world, RAPIER, zoneAt, nodeAt });
+const nodeAt = (p) =>
+  nodeIdx.get(Math.round(p[0] * 2) + ',' + Math.round(p[1] * 2)) || null;
+const b = createTileBuilder({
+  M,
+  provider,
+  root,
+  world,
+  RAPIER,
+  zoneAt,
+  nodeAt,
+});
 const st = createStreamer({
   tileSize: 200,
   chunkTiles: 4,
@@ -70,7 +93,12 @@ const f = [
   { x: A[0], z: A[1] },
 ];
 for (let i = 0; i < 200; i++) st.update(f); // warm-up at the start position (like createMiamiCity)
-console.log('after warmup maxStep', JSON.stringify(st.stats.maxStep), 'queued', st.stats.queued);
+console.log(
+  'after warmup maxStep',
+  JSON.stringify(st.stats.maxStep),
+  'queued',
+  st.stats.queued,
+);
 for (let i = 0; i <= N; i++) {
   const t = i / N;
   f[0].x = f[1].x = A[0] + (B[0] - A[0]) * t;
@@ -91,7 +119,9 @@ console.log(
   worst.toFixed(1),
   'maxStep',
   JSON.stringify(
-    Object.fromEntries(Object.entries(st.stats.maxStep).map(([k, v]) => [k, +v.toFixed(1)])),
+    Object.fromEntries(
+      Object.entries(st.stats.maxStep).map(([k, v]) => [k, +v.toFixed(1)]),
+    ),
   ),
 );
 console.log('spikes>6ms', hist.length, JSON.stringify(hist.slice(0, 20)));

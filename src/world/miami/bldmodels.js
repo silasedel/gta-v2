@@ -15,6 +15,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { compileForGame, programsReady } from '../../core/pace.js';
 import { calibrate, trackClone } from '../art/calibrate.js';
+import { reserved } from '../reserve.js';
+import { batchable, createLibBatcher } from './libBatch.js';
 
 const BASE = '/assets/models/buildings/';
 // w x d x h in model units (glTF x / z / y); k = meters per unit at real size; cls: which lots it may take.
@@ -278,6 +280,8 @@ export const LIB = {
   },
   // ---- shops and roadside (low) ----
   graffiti_shop: {
+    off: 1 /* Nov 20: the model's walls are a blank white concrete slab (its graffiti was never part of the download), read
+    as an unfinished box on the street (Little Havana); not placed until a textured version exists */,
     w: 12.22,
     d: 15.7,
     h: 5.24,
@@ -428,9 +432,27 @@ export const LIB = {
     rough: 1,
     wt: 1.3,
   },
-  stilt_shack: { w: 0.77, d: 1.0, h: 0.67, k: 11, cls: 'stilt', glow: 0.2, mir: 1, tint: 'none' },
+  stilt_shack: {
+    w: 0.77,
+    d: 1.0,
+    h: 0.67,
+    k: 11,
+    cls: 'stilt',
+    glow: 0.2,
+    mir: 1,
+    tint: 'none',
+  },
   // ---- industrial / port / airport ----
-  factory_plant: { w: 51.93, d: 60, h: 42.6, k: 1, cls: 'ind', glow: 0.1, tint: 'brick', rough: 2 },
+  factory_plant: {
+    w: 51.93,
+    d: 60,
+    h: 42.6,
+    k: 1,
+    cls: 'ind',
+    glow: 0.1,
+    tint: 'brick',
+    rough: 2,
+  },
   factory_sewing: {
     w: 20.5,
     d: 27.4,
@@ -488,12 +510,83 @@ export const LIB = {
     tint: 'paint',
   },
   // ---- roof / wall clutter (procedural roofs and rough-side walls) ----
-  roof_vents: { w: 2.72, d: 0.79, h: 0.12, k: 1, cls: 'clutter', glow: 0, tint: 'none' },
-  roof_tank: { w: 4.83, d: 2.35, h: 1.83, k: 1, cls: 'clutter', glow: 0, tint: 'none' },
-  util_cabinet: { w: 1.0, d: 0.44, h: 1.99, k: 1, cls: 'clutter', glow: 0, tint: 'none' },
-  fire_escape: { w: 3.14, d: 9.12, h: 18.57, k: 1, cls: 'clutter', glow: 0, tint: 'none' },
-  tarp_shack: { w: 6.62, d: 5.43, h: 2.66, k: 1, cls: 'clutter', glow: 0, tint: 'none', col: 1 },
-  booth_ruin: { w: 2.72, d: 2.89, h: 2.12, k: 1, cls: 'clutter', glow: 0, tint: 'none', col: 1 },
+  roof_vents: {
+    w: 2.72,
+    d: 0.79,
+    h: 0.12,
+    k: 1,
+    cls: 'clutter',
+    glow: 0,
+    tint: 'none',
+  },
+  roof_tank: {
+    w: 4.83,
+    d: 2.35,
+    h: 1.83,
+    k: 1,
+    cls: 'clutter',
+    glow: 0,
+    tint: 'none',
+  },
+  // libswap (Nov 21): facade / roof props from public/assets/models/street (file: relative to this folder)
+  window_ac: {
+    w: 0.66,
+    d: 0.55,
+    h: 0.4,
+    k: 1,
+    cls: 'clutter',
+    glow: 0,
+    tint: 'none',
+    file: '../street/window_ac',
+  },
+  sat_dish: {
+    w: 0.88,
+    d: 0.59,
+    h: 0.95,
+    k: 1,
+    cls: 'clutter',
+    glow: 0,
+    tint: 'none',
+    file: '../street/sat_dish',
+  },
+  util_cabinet: {
+    w: 1.0,
+    d: 0.44,
+    h: 1.99,
+    k: 1,
+    cls: 'clutter',
+    glow: 0,
+    tint: 'none',
+  },
+  fire_escape: {
+    w: 3.14,
+    d: 9.12,
+    h: 18.57,
+    k: 1,
+    cls: 'clutter',
+    glow: 0,
+    tint: 'none',
+  },
+  tarp_shack: {
+    w: 6.62,
+    d: 5.43,
+    h: 2.66,
+    k: 1,
+    cls: 'clutter',
+    glow: 0,
+    tint: 'none',
+    col: 1,
+  },
+  booth_ruin: {
+    w: 2.72,
+    d: 2.89,
+    h: 2.12,
+    k: 1,
+    cls: 'clutter',
+    glow: 0,
+    tint: 'none',
+    col: 1,
+  },
   // ---- fixed sites ----
   casino_tower: {
     w: 117.4,
@@ -505,9 +598,34 @@ export const LIB = {
     glow: 0.5,
     tint: 'none',
   },
-  control_tower: { w: 23, d: 23, h: 90.17, k: 1, cls: 'fixed', glow: 0.4, lod1: 1, tint: 'none' },
-  control_tower_sm: { w: 9.91, d: 9.91, h: 30, k: 1, cls: 'fixed', glow: 0.3, tint: 'none' },
-  jet_bridge: { w: 4.55, d: 25.55, h: 9.21, k: 1, cls: 'fixed', glow: 0.2, tint: 'none' },
+  control_tower: {
+    w: 23,
+    d: 23,
+    h: 90.17,
+    k: 1,
+    cls: 'fixed',
+    glow: 0.4,
+    lod1: 1,
+    tint: 'none',
+  },
+  control_tower_sm: {
+    w: 9.91,
+    d: 9.91,
+    h: 30,
+    k: 1,
+    cls: 'fixed',
+    glow: 0.3,
+    tint: 'none',
+  },
+  jet_bridge: {
+    w: 4.55,
+    d: 25.55,
+    h: 9.21,
+    k: 1,
+    cls: 'fixed',
+    glow: 0.2,
+    tint: 'none',
+  },
   airliner: {
     w: 34.38,
     d: 37.59,
@@ -546,14 +664,35 @@ const CHANCE = {
 }; // r2-art: mid / shop 0.42 / 0.4 -> 0.5 (calibrated library models carry more modeled detail than a procedural block)
 const CLS_OK = { rlow: /^(house|shop|ind)$/ };
 const MIRROR = false;
+// Nov 20 perf: per-model culling of the instance lists (they were drawn per 1.5 km cell): shops, houses and other low
+// classes past CULL_D are dropped, and every model outside the game camera's view (its bounding sphere plus a margin for
+// the camera turning before the next refill) is left out. Towers, mid-rises and fixed sites keep their range (skyline).
+// The lists refill when the camera moves 25 m or turns ~8 degrees. ?libcull2=0 = old (cell culling only).
+const CULL_D = 350;
+const CULL_ON = !(
+  typeof location !== 'undefined' && /[?&]libcull2=0\b/.test(location.search)
+);
+const KEEP_FAR = { tower: 1, mid: 1, fixed: 1, hangar: 1 };
+// door gaps in shop models' colliders for re-hosted stores; ?rehost=0 = none (and no re-hosting)
+const REHOST_GAP = !(
+  typeof location !== 'undefined' && /[?&]rehost=0\b/.test(location.search)
+);
 const ROUGH_D = /Overtown|Liberty City/;
 // the Golden Palm Casino (stage 4 heist): one fixed site on a Miami Beach ocean block; lots under it are cleared
-export const CASINO = { name: 'casino_tower', x: 2183, y: -2.3, z: -370, ry: -Math.PI / 2, s: 1 }; // y: the model's plaza sits 2.3 m below its lowest part // Miami Beach superblock, entrance faces Collins Ave (west)
+export const CASINO = {
+  name: 'casino_tower',
+  x: 2183,
+  y: -2.3,
+  z: -370,
+  ry: -Math.PI / 2,
+  s: 1,
+}; // y: the model's plaza sits 2.3 m below its lowest part // Miami Beach superblock, entrance faces Collins Ave (west)
 // Miami International (layout.json airport, apron between the two runways), placed by hand: the terminal (synthetic lots that the
 // procedural facade builder draws: glass curtain wall, canopy roof), the user's control tower and jet bridges at its gates, runway lights
 // airports agent (Nov 19): both airports are now built by src/world/airport (airports.json: runways, terminal, towers, gates,
 // parked and flying airliners, lights). This old hand-placed set stays only for A/B with ?oldairport=1.
-const OLD_AIRPORT = typeof location !== 'undefined' && /[?&]oldairport=1\b/.test(location.search);
+const OLD_AIRPORT =
+  typeof location !== 'undefined' && /[?&]oldairport=1\b/.test(location.search);
 export const AIRPORT = !OLD_AIRPORT
   ? { runways: [], terminal: [], fixed: [] }
   : {
@@ -618,8 +757,26 @@ const hash = (n) => {
   x ^= x >>> 15;
   return (x >>> 0) / 4294967296;
 };
-const OFF = typeof location !== 'undefined' && /[?&]libmodels=0/.test(location.search);
-const POPFIX = !(typeof location !== 'undefined' && /[?&]popfix=0/.test(location.search));
+const OFF =
+  typeof location !== 'undefined' && /[?&]libmodels=0/.test(location.search);
+const POPFIX = !(
+  typeof location !== 'undefined' && /[?&]popfix=0/.test(location.search)
+);
+// Draw merge (Nov 22 night, 60 fps): instances were split per 1.5 km cell, one InstancedMesh per part per cell, so a part
+// seen in two cells cost two draws (and far towers spread over many cells cost one draw per cell). The instance lists are
+// already culled per instance against the view (CULL_ON), so the cell split only narrowed the shadow-map culling.
+// ?bldcells=1: merge only the far level without shadows (lod 2); default (2): merge every level, one draw per part;
+// ?bldcells=0 = old (per cell).
+// untextured parts of one shader variant drawn as one BatchedMesh (libBatch.js); ?libbatch=0 = old (InstancedMesh each)
+const LIB_BATCH = !(
+  typeof location !== 'undefined' && /[?&]libbatch=0\b/.test(location.search)
+);
+const BLD_CELLS = (() => {
+  const m =
+    typeof location !== 'undefined' &&
+    /[?&]bldcells=(\d)/.exec(location.search);
+  return m ? +m[1] : 2;
+})();
 
 function frame(ring) {
   // oriented box of a footprint (principal axes)
@@ -658,7 +815,14 @@ function frame(ring) {
   }
   const cs = (a0 + a1) / 2,
     cq = (b0 + b1) / 2;
-  return { cx: mx + ux * cs - uz * cq, cz: mz + uz * cs + ux * cq, ux, uz, L: a1 - a0, W: b1 - b0 };
+  return {
+    cx: mx + ux * cs - uz * cq,
+    cz: mz + uz * cs + ux * cq,
+    ux,
+    uz,
+    L: a1 - a0,
+    W: b1 - b0,
+  };
 }
 const areaOf = (r) => {
   let a = 0;
@@ -722,6 +886,7 @@ export function createBuildingModels({
   const cells = new Map(); // key + '|cx,cz' -> [{ p, im, cap }]
   const cols = new Map(); // name -> Float32Array triangle soup (model units) | null
   const nightU = { value: 0 };
+  const hourU = { value: 12 }; // time of day for the night windows (lit share by hour)
   let tickFrame = -1,
     lastX = 1e9,
     lastZ = 1e9,
@@ -729,9 +894,22 @@ export function createBuildingModels({
     lastT = 0;
   const group = new THREE.Group();
   group.name = 'library-buildings';
+  // Nov 20: never hidden by the city's tile culling (src/render/tileCull.v2.js). Its cached box was taken while the
+  // group held only the ticker (parked at y -10000) and empty pools, so the whole group read as off-screen, the ticker
+  // never rendered and no library building was drawn anywhere (since tile culling went on, Nov 17). The instanced
+  // cells inside carry their own tight bounds for the frustum test. ?libcull=1 = old (culled).
+  group.userData.tileCullSkip = !(
+    typeof location !== 'undefined' && /[?&]libcull=1\b/.test(location.search)
+  );
   root.add(group);
+  const batcher = LIB_BATCH ? createLibBatcher(group) : null;
+  const WHITE3 = [1, 1, 1];
   const condOf = (b, d) =>
-    ROUGH_D.test(d) ? (hash(((b.id | 0) % 2147483647) + 6101) < 0.18 ? 'a' : 'r') : '';
+    ROUGH_D.test(d)
+      ? hash(((b.id | 0) % 2147483647) + 6101) < 0.18
+        ? 'a'
+        : 'r'
+      : '';
 
   // ---- selection ----
   function classOf(b, style, zone, d) {
@@ -751,16 +929,21 @@ export function createBuildingModels({
       !/Star|Fisher|Key Biscayne|Virginia/.test(d)
     )
       return 'house';
-    if ((style === 'warehouse' || b.style === 'industrial') && b.h < 45) return 'ind';
+    if ((style === 'warehouse' || b.style === 'industrial') && b.h < 45)
+      return 'ind';
     if (
       (b.style === 'strip' ||
-        (b.style === 'lowrise' && /commercial|business|nightlife|downtown/.test(zone))) &&
+        (b.style === 'lowrise' &&
+          /commercial|business|nightlife|downtown/.test(zone))) &&
       b.h < 10 &&
       zone !== 'beach'
     )
       return 'shop';
     if (
-      (style === 'office' || style === 'band' || style === 'glass' || style === 'deco') &&
+      (style === 'office' ||
+        style === 'band' ||
+        style === 'glass' ||
+        style === 'deco') &&
       b.h >= 11 &&
       b.h <= 62 &&
       (b.area || 0) > 200
@@ -770,6 +953,70 @@ export function createBuildingModels({
     return null;
   }
   const picked = new Map(); // id -> result (near / mid / collider builders agree)
+  // library models left out, by reason ('road', 'building', or a reservation tag from src/world/reserve.js)
+  const skipped = {};
+  let skipLogT = 0,
+    skipLogN = 0;
+  function noteSkip(tag) {
+    skipped[tag] = (skipped[tag] || 0) + 1;
+    const n = Object.values(skipped).reduce((a, v) => a + v, 0),
+      now = typeof performance !== 'undefined' ? performance.now() : 0;
+    if (n !== skipLogN && now - skipLogT > 10000) {
+      skipLogT = now;
+      skipLogN = n;
+      console.info(
+        '[buildings] library models skipped',
+        JSON.stringify(skipped),
+      );
+    }
+  }
+  // the model's rectangle must stay off the carriageway and out of every other footprint next door
+  const inPoly = (x, z, P) => {
+    let inside = false;
+    for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
+      const [xi, zi] = P[i],
+        [xj, zj] = P[j];
+      if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi)
+        inside = !inside;
+    }
+    return inside;
+  };
+  function rectSamples(R, inset) {
+    const [a, b2, c, d] = R,
+      cx = (a[0] + c[0]) / 2,
+      cz = (a[1] + c[1]) / 2,
+      pts = [];
+    for (const [x, z] of [a, b2, c, d]) {
+      const l = Math.hypot(x - cx, z - cz) || 1;
+      pts.push([x + ((cx - x) / l) * inset, z + ((cz - z) / l) * inset]);
+    }
+    for (let i = 0; i < 4; i++) {
+      const p = pts[i],
+        q = pts[(i + 1) % 4];
+      pts.push([(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]);
+    }
+    return pts;
+  }
+  function fitClash(b, L, nbs) {
+    const S = rectSamples(L.rect, 0.4);
+    if (roadDist)
+      for (const [x, z] of S) if (roadDist(x, z) < -0.3) return 'road';
+    for (const o of nbs) {
+      if (
+        o === b ||
+        o.id === b.id ||
+        !o.rings ||
+        !o.rings[0] ||
+        o.rings[0].length < 3
+      )
+        continue;
+      if ((o.minH || 0) > 0.5) continue; // bridges, canopies and upper parts overhead
+      const P = o.rings[0];
+      for (const [x, z] of S) if (inPoly(x, z, P)) return 'building';
+      for (const [x, z] of P) if (inPoly(x, z, L.rect)) return 'building';
+    }
+    return null;
+  }
   function pick(b, style, zone) {
     if (OFF) return null;
     if (b._lib !== undefined) return b._lib;
@@ -790,13 +1037,17 @@ export function createBuildingModels({
     if (!cls) return null;
     const seed = ((b.id | 0) % 2147483647) | 0,
       rough = ROUGH_D.test(d);
-    if (hash(seed + 7771) > CHANCE[cls] * (rough && cls !== 'tower' ? 1.4 : 1)) return null;
+    if (hash(seed + 7771) > CHANCE[cls] * (rough && cls !== 'tower' ? 1.4 : 1))
+      return null;
     const ring = b.rings[0];
     if (ring.length < 4) return null;
     const f = frame(ring);
     if (f.L < 4 || f.W < 2.8) return null;
-    if (areaOf(ring) / (f.L * f.W) < (cls === 'tower' ? 0.8 : 0.72)) return null; // only near-rectangular lots (the model fills its box)
-    const res = /residential|beach/.test(zone) || /apartments|hotel|residential/.test(b.kind || '');
+    if (areaOf(ring) / (f.L * f.W) < (cls === 'tower' ? 0.8 : 0.72))
+      return null; // only near-rectangular lots (the model fills its box)
+    const res =
+      /residential|beach/.test(zone) ||
+      /apartments|hotel|residential/.test(b.kind || '');
     const cands = [];
     for (const [name, m] of Object.entries(LIB)) {
       if (m.cls !== cls && !(CLS_OK[cls] && CLS_OK[cls].test(m.cls))) continue;
@@ -860,7 +1111,9 @@ export function createBuildingModels({
           const ar = argsOf(o);
           if (ar) pick(o, ar[0], ar[1]);
         }
-    const nbNames = new Set(nbs.map((o) => o._lib && o._lib.name).filter(Boolean));
+    const nbNames = new Set(
+      nbs.map((o) => o._lib && o._lib.name).filter(Boolean),
+    );
     const seenN = new Set(),
       pool = [];
     for (const c0 of cands) {
@@ -898,7 +1151,10 @@ export function createBuildingModels({
       hd = (m.d * c.s) / 2,
       cr = Math.cos(ry),
       sr = Math.sin(ry);
-    const corner = (lx, lz) => [f.cx + lx * cr + lz * sr, f.cz - lx * sr + lz * cr];
+    const corner = (lx, lz) => [
+      f.cx + lx * cr + lz * sr,
+      f.cz - lx * sr + lz * cr,
+    ];
     const mir = MIRROR && m.mir && hash(seed + 7795) < 0.5 ? 1 : 0; // mirrored copies cost a second draw per material: off (tint + orientation vary instead)
     const t = TINTS[m.tint || 'none'],
       tc = t[(hash(seed + 7797) * t.length) | 0].map((v) => v * (m.gain || 1));
@@ -915,8 +1171,23 @@ export function createBuildingModels({
       cond: condOf(b, d),
       tint: tc,
       front: [fx, fz],
-      rect: [corner(-hw, -hd), corner(hw, -hd), corner(hw, hd), corner(-hw, hd)],
+      rect: [
+        corner(-hw, -hd),
+        corner(hw, -hd),
+        corner(hw, hd),
+        corner(-hw, hd),
+      ],
     };
+    // Nov 20 reconciling: the lot stays a library lot (so no procedural shell comes back where everyone has been seeing
+    // an open lot), but its model is not drawn and gets no collider when a hand-placed site owns the ground
+    // (src/world/reserve.js, 1 m around the footprint) or the model would reach into the road or the building next door
+    const rz = reserved.hitBuilding(b, 1) || reserved.hitPoly(b._lib.rect, 1);
+    const clash = rz ? null : fitClash(b, b._lib, nbs);
+    if (rz || clash) {
+      b._lib._res = rz ? rz.tag : clash;
+      b._lib._resV = reserved.version;
+      noteSkip(b._lib._res);
+    }
     picked.set(b.id, b._lib);
     return b._lib;
   }
@@ -939,12 +1210,123 @@ export function createBuildingModels({
     let y = Math.min(hi, Math.max(lo, Number.isFinite(gF) ? gF : y0)) - 0.04;
     if (!Number.isFinite(y)) y = y0;
     L._y = Math.max(y, y0 - 0.2);
-    if (L._y - lo > 0.1 && L.cls !== 'stilt') L.plinth = { y0: lo - 0.35, y1: L._y + 0.06 };
+    if (L._y - lo > 0.1 && L.cls !== 'stilt')
+      L.plinth = { y0: lo - 0.35, y1: L._y + 0.06 };
     return L._y;
+  }
+  // the street face of a model, measured once per model on its collision mesh (model space, +Z = its street side):
+  // horizontal rays along -Z at 1.4 m every 0.5 m across, the front-most surface each one meets
+  const faces = new Map();
+  function faceOf(name) {
+    if (faces.has(name)) return faces.get(name);
+    const P = cols.get(name),
+      m = LIB[name];
+    if (!P || P.length < 9) return null; // not loaded yet: the bounding face is used
+    let x0 = Infinity,
+      x1 = -Infinity,
+      y0 = Infinity;
+    for (let i = 0; i < P.length; i += 3) {
+      x0 = Math.min(x0, P[i]);
+      x1 = Math.max(x1, P[i]);
+      y0 = Math.min(y0, P[i + 1]);
+    }
+    const yr = y0 + 1.4 * m.k,
+      step = 0.5 * m.k,
+      out = [];
+    for (let u = x0 + step / 2; u < x1; u += step) {
+      let best = -Infinity;
+      for (let i = 0; i + 8 < P.length; i += 9) {
+        const ax = P[i],
+          ay = P[i + 1],
+          az = P[i + 2],
+          bx = P[i + 3],
+          by = P[i + 4],
+          bz = P[i + 5],
+          cx = P[i + 6],
+          cy = P[i + 7],
+          cz = P[i + 8];
+        const den = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy);
+        if (Math.abs(den) < 1e-9) continue;
+        const l1 = ((by - cy) * (u - cx) + (cx - bx) * (yr - cy)) / den,
+          l2 = ((cy - ay) * (u - cx) + (ax - cx) * (yr - cy)) / den,
+          l3 = 1 - l1 - l2;
+        if (l1 < 0 || l2 < 0 || l3 < 0) continue;
+        const z = l1 * az + l2 * bz + l3 * cz;
+        if (z > best) best = z;
+      }
+      if (best > -Infinity) out.push({ u, z: best });
+    }
+    const f = out.length >= 3 ? { samples: out } : null;
+    faces.set(name, f);
+    return f;
+  }
+  // the street-facing door of a placed model: on its face plane at the center (a store's front 2.5 cm proud, so it never
+  // fights the model's wall), at ground level, and how big a store fits behind it; maxW is clipped to the stretch of
+  // face around the door that lies on that plane (an interior re-hosted here: src/world/interiors/engine.js rehost)
+  function doorOf(L, y) {
+    const [fx, fz] = L.front,
+      tx = fz,
+      tz = -fx;
+    let hd = 0,
+      hw = 0;
+    for (const [x, z] of L.rect) {
+      hd = Math.max(hd, (x - L.x) * fx + (z - L.z) * fz);
+      hw = Math.max(hw, Math.abs((x - L.x) * tx + (z - L.z) * tz));
+    }
+    let face = hd,
+      maxW = 2 * hw - 1.2,
+      fit = false;
+    const F = faceOf(L.name),
+      m = LIB[L.name];
+    if (F) {
+      const k = L.s / m.k,
+        mid = F.samples
+          .filter((p) => Math.abs(p.u * k) < 3)
+          .map((p) => p.z * k);
+      if (mid.length) {
+        mid.sort((a, b) => a - b);
+        face = mid[mid.length >> 1];
+        fit = true;
+        // walk out from the door on each side while the face stays on the plane
+        const side = (sgn) => {
+          // (one sample off the plane is a pilaster or a downpipe; two in a row end the face)
+          let last = 0,
+            off = 0;
+          const S = F.samples
+            .filter((p) => p.u * sgn > 0)
+            .sort((p, q) => Math.abs(p.u) - Math.abs(q.u));
+          for (const p of S) {
+            if (Math.abs(p.z * k - face) > 0.6) {
+              if (++off > 1) break;
+              continue;
+            }
+            off = 0;
+            last = Math.abs(p.u * k);
+          }
+          return last;
+        };
+        maxW = Math.min(maxW, 2 * Math.min(side(-1), side(1)) - 0.3);
+      }
+    }
+    return {
+      // the store's front (its storefront solids reach 3 cm out of the lot line) ends 2.5 cm proud of the face
+      x: L.x + fx * (face - 0.005),
+      z: L.z + fz * (face - 0.005),
+      y,
+      facing: Math.atan2(fx, fz),
+      hd: face,
+      maxW,
+      maxD: hd + face - 1.2,
+      h: L.h ?? 4,
+      fit,
+      cls: L.cls,
+      sf: null,
+    };
   }
   function register(b, L, y = 0) {
     if (entries.has(b.id)) return entries.get(b.id).y;
     const yy = seat(L, y);
+    if (!L._res && L.front && L.rect && !L.door) L.door = doorOf(L, yy);
     entries.set(b.id, {
       name: L.name,
       cls: L.cls,
@@ -959,6 +1341,9 @@ export function createBuildingModels({
       tint: L.tint,
       plinth: L.plinth,
       L,
+      b,
+      _res: L._res || null,
+      _rv: L._resV ?? -1,
     });
     dirty = true;
     return yy;
@@ -982,8 +1367,11 @@ export function createBuildingModels({
   function has(id) {
     return entries.has(id);
   }
+  const SWAP_OFF =
+    typeof location !== 'undefined' && /[?&]libswap=0\b/.test(location.search); // ?libswap=0: facade AC / dish boxes (review)
   function addClutter(key, name, x, y, z, ry, s = 1, sy = s) {
-    if (OFF || entries.has(key)) return;
+    if (OFF || (SWAP_OFF && LIB[name]?.file)) return false;
+    if (entries.has(key)) return true;
     entries.set(key, {
       name,
       cls: 'clutter',
@@ -998,6 +1386,7 @@ export function createBuildingModels({
       tint: [1, 1, 1],
     });
     dirty = true;
+    return true;
   }
 
   // ---- collision meshes (loaded up front: small, positions only) ----
@@ -1009,7 +1398,9 @@ export function createBuildingModels({
       const out = [];
       sc.traverse((o) => {
         if (!o.isMesh) return;
-        const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+        const g = o.geometry.index
+          ? o.geometry.toNonIndexed()
+          : o.geometry.clone();
         g.applyMatrix4(o.matrixWorld);
         const a = g.attributes.position.array;
         for (let i = 0; i < a.length; i++) out.push(a[i]);
@@ -1020,10 +1411,12 @@ export function createBuildingModels({
     }
   }
   if (!OFF)
-    for (const n of Object.keys(LIB)) if (LIB[n].cls !== 'clutter' || LIB[n].col) loadCol(n);
+    for (const n of Object.keys(LIB))
+      if (LIB[n].cls !== 'clutter' || LIB[n].col) loadCol(n);
   // the model's collision mesh into a collider batch (vert(x,y,z,...) triangle soup); a box when it has not loaded (yet)
   const WHITE = new THREE.Color(0xffffff);
   function collide(coll, L, dy = 0) {
+    if (L._res) return; // a reserved / clashing lot: open ground (see pick)
     const m = LIB[L.name],
       P = cols.get(L.name),
       y = (L._y ?? 0) + dy;
@@ -1045,11 +1438,55 @@ export function createBuildingModels({
       if (colH > 1 && colH < L.h - 0.4) sy *= L.h / colH;
     }
     if (P && P.length >= 9) {
-      for (let i = 0; i < P.length; i += 3) {
-        const lx = P[i] * sx,
-          ly = P[i + 1] * sy,
-          lz = P[i + 2] * sz;
-        coll.vert(L.x + lx * cr + lz * sr, y + ly, L.z - lx * sr + lz * cr, 0, 1, 0, 0, 0, WHITE);
+      // shop, mid-rise and tower models: a doorway gap at the street door (2.6 m wide, 3.2 m high, through the front wall), so a store
+      // re-hosted there (src/world/interiors/engine.js rehost) can be walked into
+      const D =
+        L.door && /^(shop|tower|mid)$/.test(L.cls) && REHOST_GAP
+          ? L.door
+          : null;
+      const tri = new Float32Array(9);
+      for (let i = 0; i + 8 < P.length; i += 9) {
+        let cx = 0,
+          cy = 0,
+          cz = 0;
+        for (let v = 0; v < 3; v++) {
+          const lx = P[i + v * 3] * sx,
+            ly = P[i + v * 3 + 1] * sy,
+            lz = P[i + v * 3 + 2] * sz;
+          tri[v * 3] = L.x + lx * cr + lz * sr;
+          tri[v * 3 + 1] = y + ly;
+          tri[v * 3 + 2] = L.z - lx * sr + lz * cr;
+          cx += tri[v * 3] / 3;
+          cy += tri[v * 3 + 1] / 3;
+          cz += tri[v * 3 + 2] / 3;
+        }
+        if (D) {
+          const fx = Math.sin(D.facing),
+            fz = Math.cos(D.facing),
+            ox = cx - D.x,
+            oz = cz - D.z,
+            along = ox * fx + oz * fz,
+            across = ox * fz - oz * fx;
+          if (
+            along > -1.6 &&
+            along < 0.6 &&
+            Math.abs(across) < 1.3 &&
+            cy < D.y + 3.2
+          )
+            continue;
+        }
+        for (let v = 0; v < 3; v++)
+          coll.vert(
+            tri[v * 3],
+            tri[v * 3 + 1],
+            tri[v * 3 + 2],
+            0,
+            1,
+            0,
+            0,
+            0,
+            WHITE,
+          );
       }
     } else {
       const r = L.rect,
@@ -1098,7 +1535,9 @@ export function createBuildingModels({
   // where many library models only carry 512 px - 1K textures
   const detailTex =
     typeof document !== 'undefined'
-      ? new THREE.TextureLoader().load('/assets/textures/buildings/wall_detail.webp')
+      ? new THREE.TextureLoader().load(
+          '/assets/textures/buildings/wall_detail.webp',
+        )
       : null;
   if (detailTex) {
     detailTex.wrapS = detailTex.wrapT = THREE.RepeatWrapping;
@@ -1113,14 +1552,22 @@ export function createBuildingModels({
     if (vm.has(cond)) return vm.get(cond);
     const g =
       mat0.userData.libGlass ??
-      (mat0.userData.libGlass = glassy.test(mat0.name || '') || !!mat0.transparent); // first visit (the opaque variant flips .transparent)
+      (mat0.userData.libGlass =
+        glassy.test(mat0.name || '') || !!mat0.transparent); // first visit (the opaque variant flips .transparent)
     if (!mat0.userData.artCal) {
       // r2-art: one style for every library model (src/world/art/calibrate.js): exporter-default metalness 1 on masonry, 98 %
       // white marble, roughness 0 / 1 extremes and gray "glass" pulled into their class ranges; untagged materials of glass-skin
       // towers are never brightened (their dark facade texture IS the curtain wall)
       if (g && !mat0.map) mat0.color.lerp(new THREE.Color(0x6f7f8c), 0.6); // dielectric window glass, a little blue-gray (dark: the env reflection does the rest)
       mat0.envMapIntensity = g ? 1.3 : 0.8;
-      for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap'])
+      for (const k of [
+        'map',
+        'normalMap',
+        'roughnessMap',
+        'metalnessMap',
+        'aoMap',
+        'emissiveMap',
+      ])
         if (mat0[k] && mat0[k].anisotropy < 8) {
           mat0[k].anisotropy = 8;
           mat0[k].needsUpdate = true;
@@ -1130,7 +1577,8 @@ export function createBuildingModels({
         cls:
           g && !mat0.map
             ? 'glass'
-            : m.tint === 'glass' && /facade|building|tower|body|curtain/i.test(mat0.name || '')
+            : m.tint === 'glass' &&
+                /facade|building|tower|body|curtain/i.test(mat0.name || '')
               ? 'building'
               : null,
         /* a glass tower's 'Building Facade' atlas IS its curtain wall: not stucco */ fallback:
@@ -1146,6 +1594,8 @@ export function createBuildingModels({
       mat.alphaTest = mat.map ? 0.5 : 0;
     }
     mat.side = THREE.FrontSide;
+    mat.userData.libVariant = true;
+    mat.userData.libGlow = m.glow;
     const glow = m.glow,
       rough = cond === 'r' ? 1 : cond === 'a' ? 2 : 0;
     const img = mat.map && mat.map.image,
@@ -1158,9 +1608,14 @@ export function createBuildingModels({
     // r2-art: a map stretched below ~110 px/m (texel density, whatever the file size: 2K window-grid atlases on a 60 m facade) keeps its
     // picture (windows) but gets the stronger street-level grain + detail normal, so close up it reads as material, not as blur
     const lowDens =
-      !lowres && !g && !!img && mat0.userData.texelPx > 0 && mat0.userData.texelPx < 110;
+      !lowres &&
+      !g &&
+      !!img &&
+      mat0.userData.texelPx > 0 &&
+      mat0.userData.texelPx < 110;
     mat.onBeforeCompile = (sh) => {
       sh.uniforms.uLibNight = nightU;
+      sh.uniforms.uLibHour = hourU;
       sh.uniforms.uLibDetail = detailU;
       sh.uniforms.uLibGlow = { value: glow }; // per-material value, shared program
       sh.vertexShader =
@@ -1168,12 +1623,18 @@ export function createBuildingModels({
         sh.vertexShader.replace(
           '#include <worldpos_vertex>',
           `#include <worldpos_vertex>
-  vLibW = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;
-  vLibO = (modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
-  vLibN = normalize(mat3(modelMatrix) * mat3(instanceMatrix) * objectNormal);`,
+  // the same material can also draw on a plain (non-instanced) mesh: no instanceMatrix there
+  #ifdef USE_INSTANCING
+  mat4 libIM = instanceMatrix;
+  #else
+  mat4 libIM = mat4(1.0);
+  #endif
+  vLibW = (modelMatrix * libIM * vec4(transformed, 1.0)).xyz;
+  vLibO = (modelMatrix * libIM * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+  vLibN = normalize(mat3(modelMatrix) * mat3(libIM) * objectNormal);`,
         );
       sh.fragmentShader =
-        'uniform float uLibNight; uniform float uLibGlow; uniform sampler2D uLibDetail;\nvarying vec3 vLibW; varying vec3 vLibN; varying vec3 vLibO;\nfloat libH(vec3 p){ return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }\n' +
+        'uniform float uLibNight; uniform float uLibHour; uniform float uLibGlow; uniform sampler2D uLibDetail;\nvarying vec3 vLibW; varying vec3 vLibN; varying vec3 vLibO;\nfloat libH(vec3 p){ return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }\n' +
         'float libN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); float a = libH(vec3(i, 0.0)), b = libH(vec3(i + vec2(1.0, 0.0), 0.0)), c = libH(vec3(i + vec2(0.0, 1.0), 0.0)), d = libH(vec3(i + vec2(1.0, 1.0), 0.0)); return mix(mix(a, b, f.x), mix(c, d, f.x), f.y); }\n' +
         sh.fragmentShader
           .replace(
@@ -1215,26 +1676,47 @@ export function createBuildingModels({
             '#include <emissivemap_fragment>',
             `#include <emissivemap_fragment>
   if (uLibNight > 0.01) {
-    // window cells along the facade (x+z) per floor; each building has its own lit share, color temperature and floor bias,
-    // so neighbors never light the same grid
-    float iS2 = libH(floor(vLibO * 0.37) + 9.7), iS3 = libH(floor(vLibO * 0.37) + 17.3);
-    float cw = 2.6 + 1.2 * iS3;
-    vec2 cellP = floor(vec2((vLibW.x + vLibW.z) / cw, (vLibW.y - vLibO.y) / 3.4));
-    float hh = mix(libH(vec3(cellP, 1.0 + iS2)), libH(vec3(0.0, cellP.y, 3.0 + iS2)), 0.35 + 0.4 * iS3), lum = dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15));
+    // Nov 20 night windows: a window grid on each face (along its own tangent, 1.5-2.3 m bays, 3.3-4.0 m floors per
+    // building); 30-60 % of the windows lit per building, more on the lower floors early in the evening and fewer after
+    // midnight; warm / neutral / cool interiors, ceiling-light gradients, some blinds half or fully down; glass light
+    // only inside the pane (the spandrel band and the slab edge stay dark), masonry light only in its dark window texels.
+    // Everything is a hash of the building and the cell: steady, no flicker.
+    float iS2 = libH(floor(vLibO * 0.37) + 9.7), iS3 = libH(floor(vLibO * 0.37) + 17.3), iS4 = libH(floor(vLibO * 0.37) + 23.9);
+    vec3 Tn = normalize(vec3(vLibN.z, 0.0, -vLibN.x) + vec3(1e-4, 0.0, 0.0));
+    float cw = 1.5 + 0.8 * iS3, fh = 3.3 + 0.7 * iS4;
+    float uu = dot(vLibW, Tn) / cw, vv = (vLibW.y - vLibO.y) / fh;
+    vec2 cellP = floor(vec2(uu, vv)) + floor(vLibN.xz * 2.0 + 2.0) * 101.0;
+    vec2 fc = fract(vec2(uu, vv));
+    float fl = floor(vv);
+    float lum = dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15));
     ${mat.map && !g ? 'lum = dot(texture2D(map, vMapUv, 3.0).rgb * diffuse, vec3(0.3, 0.55, 0.15));' : ''}
-    float glassK = ${g ? '0.85' : '1.0 - smoothstep(0.14, 0.3, lum)'};
-    float share = ${rough === 2 ? '0.0' : rough ? '0.12 + 0.12 * iS2' : '0.14 + 0.32 * iS2'};
-    float gfl = 1.0 - step(4.6, vLibW.y - vLibO.y); // lobbies and shop floors stay lit in the evening (not on abandoned buildings)
-    share = mix(share, ${rough === 2 || !g ? 'share' : '0.75'}, gfl); // only real glass materials (dark texels of masonry must not glow)
-    float on = step(hh, share) * glassK * step(${g ? '0.4' : '2.5'}, vLibW.y - vLibO.y);
-    vec3 wc = mix(vec3(1.0, 0.7, 0.42), vec3(0.8, 0.88, 1.0), step(0.62 - 0.3 * iS3, libH(vec3(cellP, 7.1))));
-    wc *= 0.75 + 0.5 * libH(vec3(cellP, 11.0));
-    totalEmissiveRadiance += wc * (on * 0.85 + glassK * 0.04 * (1.0 - float(${rough === 2 ? 1 : 0}))) * uLibNight * uLibGlow;
+    float glassK = ${g ? '1.0' : '1.0 - smoothstep(0.14, 0.3, lum)'};
+    // the pane inside the bay (glass skins only; a masonry facade's texture draws its own windows)
+    // masonry too: a facade texture with large dark glass areas lit them as whole blotches; the pane keeps each lit
+    // window to a window-sized patch with dark frames between
+    float pane = ${g ? 'smoothstep(0.04, 0.09, fc.x) * smoothstep(0.96, 0.91, fc.x) * smoothstep(0.2, 0.26, fc.y) * smoothstep(0.9, 0.84, fc.y)' : 'smoothstep(0.1, 0.16, fc.x) * smoothstep(0.9, 0.84, fc.x) * smoothstep(0.24, 0.3, fc.y) * smoothstep(0.86, 0.8, fc.y) * 0.85'};
+    float hn = mod(uLibHour - 18.0 + 24.0, 24.0); // 0 at 6 pm, 6 at midnight
+    float share = ${rough === 2 ? '0.0' : rough ? '0.12 + 0.12 * iS2' : '0.3 + 0.3 * iS2'};
+    share *= 1.0 + 0.45 * (1.0 - min(fl, 10.0) / 10.0) * (1.0 - smoothstep(3.0, 7.0, hn)); // lower floors early
+    share *= mix(1.0, 0.55, smoothstep(5.0, 9.0, hn)); // after 11 pm the offices empty
+    ${g && rough !== 2 ? 'share = mix(share, 0.8, step(fl, 0.5)); // the lobby' : ''}
+    float on = step(libH(vec3(cellP, 1.0 + iS2)), min(share, 0.92)) * step(${g ? '0.4' : '2.5'}, vLibW.y - vLibO.y);
+    float hc = libH(vec3(cellP, 7.1)), hb = libH(vec3(cellP, 13.7));
+    vec3 warm = vec3(1.0, 0.68, 0.4), neut = vec3(1.0, 0.86, 0.68), cool = vec3(0.74, 0.86, 1.0);
+    float coolBias = 0.25 + 0.5 * iS3; // office towers run cooler
+    vec3 wc = hc < coolBias ? cool : (hc < coolBias + 0.35 ? neut : warm);
+    // interior: brighter toward the ceiling lights, falling off to the sides; a blind pulled down to a random height
+    float grad = (0.5 + 0.5 * smoothstep(0.15, 0.95, fc.y)) * (1.0 - 0.4 * pow(abs(fc.x - 0.5) * 2.0, 2.0));
+    float blindTop = mix(0.25, 0.9, libH(vec3(cellP, 19.3)));
+    float blind = step(0.7, hb) * step(blindTop, fc.y); // ~30 % of the windows
+    grad *= mix(1.0, 0.22 + 0.1 * step(0.5, fract(fc.y * fh * 9.0)), blind); // slats show as faint lines
+    float bright = (0.32 + 0.3 * libH(vec3(cellP, 11.0))) * (0.85 + 0.3 * iS4);
+    totalEmissiveRadiance += wc * (on * pane * glassK * grad * bright + ${g ? '0.012' : '0.0'}) * uLibNight * uLibGlow;
   }`,
           );
     };
     mat.customProgramCacheKey = () =>
-      'libbld5-' +
+      'libbld7-' +
       (g ? 'g' : 'w') +
       '-' +
       rough +
@@ -1269,7 +1751,8 @@ export function createBuildingModels({
             a[i + 2 * k + c] = t;
           }
       };
-      for (const nm in g.attributes) sw(g.attributes[nm], g.attributes[nm].itemSize);
+      for (const nm in g.attributes)
+        sw(g.attributes[nm], g.attributes[nm].itemSize);
     }
     g.computeBoundingSphere();
     return g;
@@ -1281,7 +1764,11 @@ export function createBuildingModels({
     const m = LIB[name];
     const p = (async () => {
       try {
-        const sc = (await loader.loadAsync(BASE + name + (lod ? '_lod1' : '') + '.glb')).scene;
+        const sc = (
+          await loader.loadAsync(
+            BASE + (m.file || name) + (lod ? '_lod1' : '') + '.glb',
+          )
+        ).scene;
         sc.updateMatrixWorld(true);
         const parts = [];
         sc.traverse((o) => {
@@ -1294,7 +1781,11 @@ export function createBuildingModels({
             for (const gr of g0.groups) {
               const g1 = g0.clone();
               g1.setIndex(
-                g0.index ? Array.from(g0.index.array.slice(gr.start, gr.start + gr.count)) : null,
+                g0.index
+                  ? Array.from(
+                      g0.index.array.slice(gr.start, gr.start + gr.count),
+                    )
+                  : null,
               );
               g1.clearGroups();
               parts.push({ geo: g1, mat: mats[gr.materialIndex] });
@@ -1341,7 +1832,10 @@ export function createBuildingModels({
         const tmp = new THREE.Group();
         for (const q of P2) {
           const im = new THREE.InstancedMesh(q.geo, q.mat, 1);
-          im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(3).fill(1), 3);
+          im.instanceColor = new THREE.InstancedBufferAttribute(
+            new Float32Array(3).fill(1),
+            3,
+          );
           tmp.add(im);
         }
         let sc = group;
@@ -1409,7 +1903,8 @@ export function createBuildingModels({
   function mergeGeos(geos) {
     const attrs = ['position', 'normal', 'uv'];
     let n = 0;
-    for (const g of geos) n += g.index ? g.index.count : g.attributes.position.count;
+    for (const g of geos)
+      n += g.index ? g.index.count : g.attributes.position.count;
     const out = {};
     for (const a of attrs) out[a] = new Float32Array(n * (a === 'uv' ? 2 : 3));
     let o = 0;
@@ -1422,13 +1917,15 @@ export function createBuildingModels({
         if (!src) continue;
         for (let i = 0; i < cnt; i++) {
           const v = idx ? idx[i] : i;
-          for (let c = 0; c < k; c++) out[a][(o + i) * k + c] = src.array[v * k + c];
+          for (let c = 0; c < k; c++)
+            out[a][(o + i) * k + c] = src.array[v * k + c];
         }
       }
       o += cnt;
     }
     const g = new THREE.BufferGeometry();
-    for (const a of attrs) g.setAttribute(a, new THREE.BufferAttribute(out[a], a === 'uv' ? 2 : 3));
+    for (const a of attrs)
+      g.setAttribute(a, new THREE.BufferAttribute(out[a], a === 'uv' ? 2 : 3));
     return g;
   }
   // plinths: one instanced box (concrete) for every lot whose ground falls away under the model
@@ -1457,11 +1954,23 @@ export function createBuildingModels({
     Y = new THREE.Vector3(0, 1, 0),
     C = new THREE.Color();
   function nightOf(h) {
-    return h >= 19.5 || h < 6 ? 1 : h > 18.6 ? (h - 18.6) / 0.9 : h < 7 ? 1 - (h - 6) : 0;
+    return h >= 19.5 || h < 6
+      ? 1
+      : h > 18.6
+        ? (h - 18.6) / 0.9
+        : h < 7
+          ? 1 - (h - 6)
+          : 0;
   }
   let R = null,
     CAM = null;
   let fenceDirty = false;
+  const cullStats = { dist: 0, view: 0, reserved: 0, drawn: 0 };
+  const _fr = new THREE.Frustum(),
+    _pm = new THREE.Matrix4(),
+    _sph = new THREE.Sphere(),
+    _fwd = new THREE.Vector3(),
+    lastFwd = new THREE.Vector3(0, 0, 1);
   function tick(renderer, cam) {
     R = renderer;
     CAM = cam;
@@ -1473,14 +1982,30 @@ export function createBuildingModels({
         ? globalThis.game.timeOfDay
         : 12;
     nightU.value = nightOf(((tod % 24) + 24) % 24);
+    hourU.value = ((tod % 24) + 24) % 24;
     const now = performance.now();
-    const moved = Math.hypot(cam.position.x - lastX, cam.position.z - lastZ) > 25;
+    // the game camera decides (this hook also runs for shadow and probe cameras)
+    const G = (CULL_ON && globalThis.game?.camera) || cam;
+    if (CULL_ON) cam = G;
+    G.getWorldDirection(_fwd);
+    const turned = CULL_ON && _fwd.dot(lastFwd) < 0.99; // ~8 degrees
+    const moved =
+      Math.hypot(cam.position.x - lastX, cam.position.z - lastZ) > 25 || turned;
     if (!dirty && !moved && !fenceDirty) return;
     if (!moved && now - lastT < 250) return;
     lastX = cam.position.x;
     lastZ = cam.position.z;
     lastT = now;
     dirty = false;
+    lastFwd.copy(_fwd);
+    if (CULL_ON) {
+      G.updateMatrixWorld();
+      _fr.setFromProjectionMatrix(
+        _pm.multiplyMatrices(G.projectionMatrix, G.matrixWorldInverse),
+      );
+    }
+    cullStats.dist = cullStats.view = cullStats.reserved = cullStats.drawn = 0;
+    let clashBudget = 60;
     // instances grouped per model variant and 900 m cell: each cell's meshes get a tight bounding sphere, so off-screen cells
     // are culled in the main view and in the shadow passes; cells beyond LOD_D draw the far LOD
     const lists = new Map();
@@ -1488,11 +2013,66 @@ export function createBuildingModels({
     for (const e of entries.values()) {
       const r = RANGE[e.cls] || 400;
       if (Math.abs(e.x - lastX) > r || Math.abs(e.z - lastZ) > r) continue;
+      // a site reserved after this model was placed (src/world/reserve.js): hidden from now on
+      if (e.L && e._rv !== reserved.version) {
+        e._rv = reserved.version;
+        const h = reserved.hitPoly(e.L.rect, 1);
+        if (h && !e._res) noteSkip(h.tag);
+        if (h)
+          e._res = e.L._res = h.tag; // the collider goes on the tile's next collider build
+        else if (e._res && !/^(road|building)$/.test(e._res)) e._res = null;
+      }
+      // the next-door check again once more tiles are in (a neighbor on a tile that loaded after this one)
+      if (
+        !e._res &&
+        e.b &&
+        near &&
+        e._nbN !== entries.size &&
+        clashBudget > 0
+      ) {
+        clashBudget--;
+        e._nbN = entries.size;
+        const c = fitClash(e.b, e.L, near(e.b));
+        if (c) {
+          e._res = e.L._res = c;
+          noteSkip(c);
+        }
+      }
+      if (e._res) {
+        cullStats.reserved++;
+        continue;
+      }
+      if (CULL_ON && e.cls !== 'clutter') {
+        const m0 = LIB[e.name],
+          dd0 = Math.hypot(e.x - lastX, e.z - lastZ);
+        if (!KEEP_FAR[e.cls] && dd0 > CULL_D) {
+          cullStats.dist++;
+          continue;
+        }
+        const k = (e.s || 1) / m0.k,
+          hgt = m0.h * ((e.sy || e.s || 1) / m0.k);
+        _sph.center.set(e.x, e.y + hgt / 2, e.z);
+        _sph.radius =
+          0.5 * Math.hypot(m0.w * k, m0.d * k, hgt) + 6 + dd0 * 0.16;
+        if (!_fr.intersectsSphere(_sph)) {
+          cullStats.view++;
+          continue;
+        }
+      }
+      cullStats.drawn++;
       const cx = Math.floor(e.x / CELL),
         cz = Math.floor(e.z / CELL);
-      const ld = e.cls === 'tower' || e.cls === 'mid' || e.cls === 'fixed' ? LOD_D : LOD_D * 0.45; // per instance: towers keep full detail to ~250 m, houses / shops to ~110 m
+      const ld =
+        e.cls === 'tower' || e.cls === 'mid' || e.cls === 'fixed'
+          ? LOD_D
+          : LOD_D * 0.45; // per instance: towers keep full detail to ~250 m, houses / shops to ~110 m
       const dd = Math.hypot(e.x - lastX, e.z - lastZ),
-        lod = LIB[e.name].lod1 && dd > ld ? (dd > 700 || e.cls !== 'tower' ? 2 : 1) : 0; // 1 = far LOD that still casts (towers to 700 m), 2 = far LOD without shadow
+        lod =
+          LIB[e.name].lod1 && dd > ld
+            ? dd > 700 || e.cls !== 'tower'
+              ? 2
+              : 1
+            : 0; // 1 = far LOD that still casts (towers to 700 m), 2 = far LOD without shadow
       const tail = '|' + (e.mir ? 1 : 0) + '|' + (e.cond || '');
       let key = e.name + '|' + lod + tail;
       ensure(key);
@@ -1510,7 +2090,8 @@ export function createBuildingModels({
         }
       }
       e.lodShown = +key.slice(e.name.length + 1, e.name.length + 2);
-      const k = key + '|' + cx + ',' + cz;
+      const merged = BLD_CELLS === 2 || (BLD_CELLS === 1 && e.lodShown === 2);
+      const k = key + '|' + (merged ? 'all' : cx + ',' + cz);
       if (!lists.has(k)) lists.set(k, []);
       lists.get(k).push(e);
       if (
@@ -1539,6 +2120,7 @@ export function createBuildingModels({
     }
     for (const [k, cm] of cells)
       if (!lists.has(k)) for (const p of cm) if (p.im) p.im.visible = false;
+    if (batcher) batcher.begin();
     for (const [k, L] of lists) {
       const key = k.slice(0, k.lastIndexOf('|')),
         parts = meshes.get(key);
@@ -1551,6 +2133,18 @@ export function createBuildingModels({
         cells.set(k, cm);
       }
       for (const c of cm) {
+        if (batcher && batchable(c.p.geo, c.p.mat)) {
+          if (c.im) c.im.visible = false;
+          const cast = key.split('|')[1] !== '2';
+          for (const e of L) {
+            Q.setFromAxisAngle(Y, e.ry);
+            V.set(e.x, e.y, e.z);
+            S.set(e.s / m.k, e.sy / m.k, e.s / m.k);
+            M4.compose(V, Q, S);
+            batcher.add(c.p.geo, c.p.mat, cast, M4, e.tint || WHITE3);
+          }
+          continue;
+        }
         if (L.length > c.cap) {
           if (c.im) {
             group.remove(c.im);
@@ -1585,9 +2179,13 @@ export function createBuildingModels({
         c.im.computeBoundingSphere();
       }
     }
+    if (batcher) batcher.end();
   }
   // a tiny always-drawn ticker so instances appear even before any library mesh exists
-  const tk = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial());
+  const tk = new THREE.Mesh(
+    new THREE.BufferGeometry(),
+    new THREE.MeshBasicMaterial(),
+  );
   tk.geometry.setAttribute(
     'position',
     new THREE.Float32BufferAttribute([0, -1e4, 0, 0, -1e4, 0, 0, -1e4, 0], 3),
@@ -1608,11 +2206,26 @@ export function createBuildingModels({
         draws += cm.length;
       }
     }
-    return { entries: entries.size, plinths: plinth.count, draws, models: o };
+    return {
+      entries: entries.size,
+      plinths: plinth.count,
+      draws,
+      models: o,
+      skipped: { ...skipped },
+      culled: { ...cullStats },
+    };
   };
   if (!OFF)
     for (const f of AIRPORT.fixed)
-      addFixed(f.id, f.name, f.x, ground ? ground(f.x, f.z) || 0 : 0, f.z, f.ry, 1);
+      addFixed(
+        f.id,
+        f.name,
+        f.x,
+        ground ? ground(f.x, f.z) || 0 : 0,
+        f.z,
+        f.ry,
+        1,
+      );
   // ---- runway lights: edge lights every 60 m (white), threshold bars (green / red ends), approach light bars; glow at night ----
   {
     const pts = [],
@@ -1635,16 +2248,20 @@ export function createBuildingModels({
         l0 = Math.hypot(...e0),
         l1 = Math.hypot(...e1);
       const [u, L, W] =
-          l1 > l0 ? [[e1[0] / l1, e1[1] / l1], l1, l0] : [[e0[0] / l0, e0[1] / l0], l0, l1],
+          l1 > l0
+            ? [[e1[0] / l1, e1[1] / l1], l1, l0]
+            : [[e0[0] / l0, e0[1] / l0], l0, l1],
         v = [-u[1], u[0]];
       const P = (s, q) => [mx + u[0] * s + v[0] * q, mz + u[1] * s + v[1] * q];
       const hw = Math.min(W / 2, 30) + 1.5; // painted runway inside the cleared strip
       for (let s = -L / 2 + 10; s <= L / 2 - 10; s += 60)
         for (const q of [-hw, hw]) add(...P(s, q), 0);
       for (const e of [-1, 1]) {
-        for (let q = -hw; q <= hw + 0.1; q += 4) add(...P(e * (L / 2 - 4), q), 1);
+        for (let q = -hw; q <= hw + 0.1; q += 4)
+          add(...P(e * (L / 2 - 4), q), 1);
         for (let k = 1; k <= 6; k++)
-          for (let q = -12; q <= 12.1; q += 3) add(...P(e * (L / 2 + k * 30), q), 2);
+          for (let q = -12; q <= 12.1; q += 3)
+            add(...P(e * (L / 2 + k * 30), q), 2);
       }
     }
     const n = pts.length / 2,
@@ -1654,7 +2271,11 @@ export function createBuildingModels({
       new THREE.Color(0.25, 1, 0.35),
       new THREE.Color(1, 0.95, 0.85),
     ];
-    const lm = new THREE.MeshStandardMaterial({ color: 0x9a9a96, roughness: 0.5, metalness: 0.3 });
+    const lm = new THREE.MeshStandardMaterial({
+      color: 0x9a9a96,
+      roughness: 0.5,
+      metalness: 0.3,
+    });
     lm.onBeforeCompile = (sh) => {
       sh.uniforms.uLibNight = nightU;
       sh.fragmentShader =
@@ -1735,7 +2356,11 @@ export function createBuildingModels({
   };
   panelMat.customProgramCacheKey = () => 'libbld-chainlink';
   const panelGeo = new THREE.PlaneGeometry(1, 1).translate(0.5, 0.5, 0);
-  const postGeo = new THREE.CylinderGeometry(0.03, 0.03, 1, 6).translate(0, 0.5, 0);
+  const postGeo = new THREE.CylinderGeometry(0.03, 0.03, 1, 6).translate(
+    0,
+    0.5,
+    0,
+  );
   const postMat = new THREE.MeshStandardMaterial({
     color: 0x9a9e9c,
     metalness: 0.6,
@@ -1760,7 +2385,8 @@ export function createBuildingModels({
     const out = [];
     fences.set(key, out);
     for (const a of tile.areas || []) {
-      if (a.cls !== 'dirt' || !a.rings || !a.rings[0] || a.rings[0].length < 3) continue;
+      if (a.cls !== 'dirt' || !a.rings || !a.rings[0] || a.rings[0].length < 3)
+        continue;
       const r = a.rings[0];
       let cx = 0,
         cz = 0;
@@ -1770,8 +2396,14 @@ export function createBuildingModels({
       }
       cx /= r.length;
       cz /= r.length;
-      if (!ROUGH_D.test(districtAt(cx, cz) || '') || areaOf(r) > 4000 || areaOf(r) < 60) continue;
-      const seed = ((Math.round(cx * 7) * 73856093) ^ (Math.round(cz * 7) * 19349663)) | 0;
+      if (
+        !ROUGH_D.test(districtAt(cx, cz) || '') ||
+        areaOf(r) > 4000 ||
+        areaOf(r) < 60
+      )
+        continue;
+      const seed =
+        ((Math.round(cx * 7) * 73856093) ^ (Math.round(cz * 7) * 19349663)) | 0;
       if (hash(seed) < 0.15) continue; // a few lots stay open
       let open = (hash(seed + 1) * r.length) | 0; // one side has a cut-open gate
       for (let i = 0; i < r.length; i++) {
@@ -1820,7 +2452,15 @@ export function createBuildingModels({
           ry,
         };
         (out.objs || (out.objs = [])).push(o);
-        addClutter('lot' + seed, nm, o.x, ground ? ground(o.x, o.z) - 0.05 : 0, o.z, ry, 1);
+        addClutter(
+          'lot' + seed,
+          nm,
+          o.x,
+          ground ? ground(o.x, o.z) - 0.05 : 0,
+          o.z,
+          ry,
+          1,
+        );
       }
     }
     if (out.length) fenceDirty = true;
@@ -1834,7 +2474,10 @@ export function createBuildingModels({
     for (const L of fences.values())
       for (const f of L) {
         if (Math.abs(f.x0 - cx) > 700 || Math.abs(f.z0 - cz) > 700) continue;
-        if (np >= fencePanels.instanceMatrix.count - 1 || nq >= fencePosts.instanceMatrix.count - 2)
+        if (
+          np >= fencePanels.instanceMatrix.count - 1 ||
+          nq >= fencePosts.instanceMatrix.count - 2
+        )
           break;
         const dx = f.x1 - f.x0,
           dz = f.z1 - f.z0,
@@ -1870,13 +2513,29 @@ export function createBuildingModels({
       const lx = P[i] * s,
         ly = P[i + 1] * s,
         lz = P[i + 2] * s;
-      coll.vert(x + lx * cr + lz * sr, y + ly, z - lx * sr + lz * cr, 0, 1, 0, 0, 0, WHITE);
+      coll.vert(
+        x + lx * cr + lz * sr,
+        y + ly,
+        z - lx * sr + lz * cr,
+        0,
+        1,
+        0,
+        0,
+        0,
+        WHITE,
+      );
     }
   }
   function fixedCollide(coll, x0, z0, size) {
     // fixed sites (casino, airport tower, jet bridges, parked airliners): their collision meshes, absolute y
     for (const e of entries.values())
-      if (e.cls === 'fixed' && e.x >= x0 && e.x < x0 + size && e.z >= z0 && e.z < z0 + size)
+      if (
+        e.cls === 'fixed' &&
+        e.x >= x0 &&
+        e.x < x0 + size &&
+        e.z >= z0 &&
+        e.z < z0 + size
+      )
         colInstance(coll, e.name, e.x, e.y, e.z, e.ry, e.s / LIB[e.name].k);
   }
   function fenceCollide(coll, tile, relief = false) {
@@ -1918,7 +2577,8 @@ export function createBuildingModels({
     const sample = [];
     for (const L of fences.values()) {
       fp += L.length;
-      if (L.length && sample.length < 5) sample.push([+L[0].x0.toFixed(1), +L[0].z0.toFixed(1)]);
+      if (L.length && sample.length < 5)
+        sample.push([+L[0].x0.toFixed(1), +L[0].z0.toFixed(1)]);
       lots++;
     }
     return {

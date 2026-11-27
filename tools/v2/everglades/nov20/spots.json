@@ -1,0 +1,190 @@
+{
+ "river_low": {
+  "eye": [
+   -2300,
+   3,
+   -1000
+  ],
+  "look": [
+   -2200,
+   0,
+   -1000
+  ],
+  "at": [
+   -2300,
+   -1000
+  ],
+  "tod": 11,
+  "post": "await new Promise((r) => setTimeout(r, 1500)); const q = findReach(-2300, -1000, 700); if (!q) return 'no reach'; const fx = Math.sin(q.h), fz = Math.cos(q.h); game.teleport(q.x, undefined, q.z, 0); aim([q.x, -0.12 + 2.4, q.z], [q.x + fx * 90, 2, q.z + fz * 90], 62); window.__reach = q; await new Promise((r) => setTimeout(r, 7000)); return q;"
+ },
+ "aerial": {
+  "eye": [
+   -2300,
+   60,
+   -1000
+  ],
+  "look": [
+   -2200,
+   0,
+   -1000
+  ],
+  "at": [
+   -2300,
+   -1000
+  ],
+  "tod": 11,
+  "post": "const q = window.__reach; if (!q) return 'no reach'; const fx = Math.sin(q.h), fz = Math.cos(q.h); aim([q.x - fx * 70, 45, q.z - fz * 70], [q.x + fx * 60, 0, q.z + fz * 60], 55); await new Promise((r) => setTimeout(r, 4000)); return 1;"
+ },
+ "chase": {
+  "eye": [
+   -2300,
+   3,
+   -1000
+  ],
+  "look": [
+   -2200,
+   0,
+   -1000
+  ],
+  "at": [
+   -2300,
+   -1000
+  ],
+  "tod": 11,
+  "settle": 200,
+  "post": "const q = window.__reach; if (!q) return 'no reach'; return await chase(q.x, q.z, q.h, 13, 8);"
+ },
+ "tower": {
+  "eye": [
+   -1700,
+   3,
+   -860
+  ],
+  "look": [
+   -1600,
+   0,
+   -800
+  ],
+  "at": [
+   -1700,
+   -860
+  ],
+  "tod": 11,
+  "post": "for (let i = 0; i < 30 && !game.everglades.parts.tower.stats.built; i++) await new Promise((r) => setTimeout(r, 1000)); const t = game.everglades.parts.tower.spot; if (!t.found) return 'no tower'; const fx = Math.sin(t.heading), fz = Math.cos(t.heading); game.teleport(t.x + fx * 50, undefined, t.z + fz * 50, 0); aim([t.x + fx * 55 + fz * 18, 2.0, t.z + fz * 55 - fx * 18], [t.x, 7, t.z], 55); await new Promise((r) => setTimeout(r, 7000)); return { x: t.x, z: t.z, gus: game.airboatTour?.state?.site };"
+ },
+ "tour": {
+  "eye": [
+   -1700,
+   3,
+   -860
+  ],
+  "look": [
+   -1600,
+   0,
+   -800
+  ],
+  "at": [
+   -1700,
+   -860
+  ],
+  "tod": 11,
+  "settle": 200,
+  "post": "const C = game.everglades.parts.camps; const A = game.airboatTour; let sites = null; for (let i = 0; i < 25 && !A.state.ticket; i++) { await new Promise((r) => setTimeout(r, 1000)); sites = { stats: C.stats, list: (C.sites || []).map((s) => [s.id, Math.round(s.x), Math.round(s.z), s.dW, s.state]) }; } const tk = A.state.ticket; if (!tk) return { sites, st: A.state }; game.cameraOverride = null; game.teleport(tk[0], tk[1], tk[2], 0); await new Promise((r) => setTimeout(r, 2500)); game.wallet?.earn?.(200, { memo: 'test' }); const m0 = game.wallet?.cash; const ok = A.buy(); await new Promise((r) => setTimeout(r, 2000)); const m1 = game.wallet?.cash; await new Promise((r) => setTimeout(r, 16000)); A.setCine(true); await new Promise((r) => setTimeout(r, 1500)); const tw = game.everglades.parts.tower.spot; const towerD = Math.min(...(A.route || []).map((w) => Math.hypot(w.x - tw.x, w.z - tw.z))); return { ok, m0, m1, st: A.state, towerD: Math.round(towerD), tower: [Math.round(tw.x), Math.round(tw.z)] };"
+ },
+ "tour_side": {
+  "eye": [
+   -1700,
+   3,
+   -860
+  ],
+  "look": [
+   -1600,
+   0,
+   -800
+  ],
+  "at": [
+   -1700,
+   -860
+  ],
+  "tod": 11,
+  "settle": 200,
+  "sheet": false,
+  "post": "const A = game.airboatTour; if (!A.busy) return 'no tour'; A.setCine(false); game.cameraOverride = null; await new Promise((r) => setTimeout(r, 2000)); const st = A.state; A.skip(); await new Promise((r) => setTimeout(r, 1500)); return { before: st, after: A.state, pos: game.player.position.toArray().map(Math.round) };",
+  "keep": true
+ },
+ "jack": {
+  "eye": [
+   -2300,
+   3,
+   -1000
+  ],
+  "look": [
+   -2200,
+   0,
+   -1000
+  ],
+  "at": [
+   -2300,
+   -1000
+  ],
+  "tod": 11,
+  "settle": 300,
+  "post": "const q = window.__reach; if (!q) return 'no reach'; const { createPilot, seatCaptain } = await import('/src/vehicles/boats/airboatPilot.js'); const b = game.boatSystem.spawn('airboat', { x: q.x, z: q.z }, q.h); for (let i = 0; i < 20 && !seatCaptain(game, b); i++) await new Promise((r) => setTimeout(r, 300)); b.ai = { pilot: true, cruise: 0 }; b.engineOn = true; game.player.script = null; game.cameraOverride = null; const tr = b.body.translation(); game.teleport(tr.x + 2.5, -0.5, tr.z, 0); await new Promise((r) => setTimeout(r, 1500)); const had = !!b.driver; const ev = game.emit('enterVehicle', { vehicle: b }); await new Promise((r) => setTimeout(r, 2200)); return { had, ev, driverAfter: !!b.driver, inBoat: game.player.state.vehicle === b, ai: !!b.ai };"
+ },
+ "prof": {
+  "eye": [
+   -2300,
+   3,
+   -1000
+  ],
+  "look": [
+   -2200,
+   0,
+   -1000
+  ],
+  "at": [
+   -2300,
+   -1000
+  ],
+  "tod": 11,
+  "settle": 300,
+  "sheet": false,
+  "post": "const q = window.__reach; if (!q) return 'no reach'; await new Promise((r) => setTimeout(r, 1000)); return await profile();"
+ },
+ "sites": {
+  "eye": [
+   -2300,
+   3,
+   -1000
+  ],
+  "look": [
+   -2200,
+   0,
+   -1000
+  ],
+  "at": [
+   -2300,
+   -1000
+  ],
+  "keep": true,
+  "settle": 100,
+  "sheet": false,
+  "post": "const C = game.everglades.parts.camps; return { stats: C.stats, sites: (C.sites || []).map((s) => ({ id: s.id, x: +s.x.toFixed(1), z: +s.z.toFixed(1), heading: +s.heading.toFixed(4), dW: s.dW })), tower: game.everglades.parts.tower.spot };"
+ },
+ "boot": {
+  "eye": [
+   -2300,
+   3,
+   -1000
+  ],
+  "look": [
+   -2200,
+   0,
+   -1000
+  ],
+  "keep": true,
+  "settle": 100,
+  "sheet": false,
+  "post": "const C = game.everglades.parts.camps; return { find: C.stats.find, tower: game.everglades.parts.tower.spot, t: Math.round(performance.now() / 1000) };"
+ }
+}

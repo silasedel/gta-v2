@@ -31,15 +31,31 @@ const SPOTS = [
     expr: `(() => { const s = game.city.playerSpawn, h = game.city.playerSpawnHeading || 0; return { at: [s.x, s.z], eye: [s.x - Math.sin(h) * 5, (s.y || 0) + 2.1, s.z - Math.cos(h) * 5], look: [s.x + Math.sin(h) * 6, (s.y || 0) + 1.1, s.z + Math.cos(h) * 6] }; })()`,
   },
   { id: 'keys_street', kind: 'street', at: [-873.6, 4825.2] },
-  { id: 'keys_shore_air', kind: 'world', eye: [-878, 28, 4858], look: [-912, 0, 4826], fov: 55 },
-  { id: 'card_sound_rd', kind: 'street', name: /card sound/i, at: [-760, 4876] },
+  {
+    id: 'keys_shore_air',
+    kind: 'world',
+    eye: [-878, 28, 4858],
+    look: [-912, 0, 4826],
+    fov: 55,
+  },
+  {
+    id: 'card_sound_rd',
+    kind: 'street',
+    name: /card sound/i,
+    at: [-760, 4876],
+  },
   {
     id: 'glades_airboat',
     kind: 'find',
     expr: `(() => { const s = (game.boatSystem?.gladeSites || [])[0]; const x = s ? s.x : -4280, z = s ? s.z : 1040; const gy = game.city.groundHeightAt?.(x, z) || 0; return { at: [x, z], eye: [x + 14, gy + 3.2, z + 9], look: [x, gy + 0.8, z], site: !!s }; })()`,
   },
   { id: 'homestead', kind: 'street', at: [-1320, 3190] },
-  { id: 'little_havana', kind: 'street', name: /\b(sw )?8th st|calle ocho/i, at: [-660, -55] },
+  {
+    id: 'little_havana',
+    kind: 'street',
+    name: /\b(sw )?8th st|calle ocho/i,
+    at: [-660, -55],
+  },
   { id: 'downtown', kind: 'street', at: [407, -110] },
   { id: 'brickell', kind: 'street', at: [0, 1760] },
   { id: 'ocean_drive', kind: 'street', name: /ocean d/i, at: [2398, 560] },
@@ -53,22 +69,43 @@ const SPOTS = [
     kind: 'find',
     expr: `(() => { const C = game.city, D = game.miamiData; for (let r = 0; r < 4000; r += 100) for (let k = 0; k < 24; k++) { const x = 2400 + Math.cos(k / 24 * 6.283) * r, z = -400 + Math.sin(k / 24 * 6.283) * r; let d = '', zn = ''; try { d = C.districtAt?.(x, z) || ''; zn = D?.zoneAt?.(x, z) || ''; } catch (e) {} if (/miami beach|mid-beach|north beach|surfside/i.test(d) && /resid/.test(zn)) return { street: [x, z], district: d }; } return { street: [2332, -660] }; })()`,
   },
-  { id: 'airport_apron', kind: 'world', eye: [-1300, 6, 1140], look: [-1380, 8, 1075], fov: 60 },
+  {
+    id: 'airport_apron',
+    kind: 'world',
+    eye: [-1300, 6, 1140],
+    look: [-1380, 8, 1075],
+    fov: 60,
+  },
   { id: 'hotel_lobby', kind: 'lobby', at: [2398, 660], re: 'hotel|motel' },
   { id: 'metro_platform', kind: 'metro' },
   { id: 'keys_street_dusk', kind: 'street', at: [-873.6, 4825.2], tod: 19.1 },
-  { id: 'ocean_drive_dusk', kind: 'street', name: /ocean d/i, at: [2398, 560], tod: 19.4 },
+  {
+    id: 'ocean_drive_dusk',
+    kind: 'street',
+    name: /ocean d/i,
+    at: [2398, 560],
+    tod: 19.4,
+  },
 ];
 const want = o.only ? new Set(String(o.only).split(',')) : null;
 const rep = { when: new Date().toISOString(), spots: {}, console: [] };
-const save = () => fs.writeFileSync('docs/v2/reports/qa-visual.json', JSON.stringify(rep, null, 1));
+const save = () =>
+  fs.writeFileSync(
+    'docs/v2/reports/qa-visual.json',
+    JSON.stringify(rep, null, 1),
+  );
 await withBrowser({ width: 1280, height: 720, maxSeconds: 2400 }, async (b) => {
   const con = new Map();
   b.on((m, p) => {
     let lvl, text, url;
-    if (m === 'Runtime.consoleAPICalled' && (p.type === 'error' || p.type === 'warning')) {
+    if (
+      m === 'Runtime.consoleAPICalled' &&
+      (p.type === 'error' || p.type === 'warning')
+    ) {
       lvl = p.type;
-      text = (p.args || []).map((x) => x.value ?? x.description ?? '').join(' ');
+      text = (p.args || [])
+        .map((x) => x.value ?? x.description ?? '')
+        .join(' ');
       const f = p.stackTrace?.callFrames?.[0];
       url = f
         ? `${f.url.replace(/^https?:\/\/[^/]+\//, '').split('?')[0]}:${f.lineNumber + 1}`
@@ -85,7 +122,14 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 2400 }, async (b) => {
     const k = lvl + '|' + String(text).slice(0, 160);
     const e = con.get(k);
     if (e) e.n++;
-    else con.set(k, { lvl, text: String(text).slice(0, 300), url, n: 1, at: rep.cur || 'boot' });
+    else
+      con.set(k, {
+        lvl,
+        text: String(text).slice(0, 300),
+        url,
+        n: 1,
+        at: rep.cur || 'boot',
+      });
   });
   const ev = async (e, ms) => {
     try {
@@ -108,7 +152,8 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 2400 }, async (b) => {
     const R = (rep.spots[S.id] = { kind: S.kind, tod: S.tod ?? 12.5 });
     try {
       let cam = null;
-      if (S.kind === 'world') cam = { eye: S.eye, look: S.look, at: [S.eye[0], S.eye[2]] };
+      if (S.kind === 'world')
+        cam = { eye: S.eye, look: S.look, at: [S.eye[0], S.eye[2]] };
       else if (S.kind === 'house')
         cam = JSON.parse(
           await ev(
@@ -141,7 +186,11 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 2400 }, async (b) => {
         );
         await b.sleep(8000);
         await ev('(() => { game.metro.enter(0); return 1; })()');
-        for (let k = 0; k < 60 && (await ev('game.metro.mode')) !== 'platform'; k++)
+        for (
+          let k = 0;
+          k < 60 && (await ev('game.metro.mode')) !== 'platform';
+          k++
+        )
           await b.sleep(500);
         await b.sleep(2500);
         cam = JSON.parse(
@@ -179,10 +228,16 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 2400 }, async (b) => {
       );
       await b.screenshot(`${DIR}/${S.id}_b.png`);
       // what is in view: floating / sunk objects near the look point, materials whose texture never loaded, pure magenta materials
-      const c2 = [(cam.eye[0] + cam.look[0]) / 2, (cam.eye[2] + cam.look[2]) / 2];
+      const c2 = [
+        (cam.eye[0] + cam.look[0]) / 2,
+        (cam.eye[2] + cam.look[2]) / 2,
+      ];
       if (!cam.interior && S.kind !== 'metro') {
         const sc = JSON.parse(
-          (await ev(`JSON.stringify(__qa.scanArea(${c2[0]}, ${c2[1]}, 40, 0))`, 120000)) || 'null',
+          (await ev(
+            `JSON.stringify(__qa.scanArea(${c2[0]}, ${c2[1]}, 40, 0))`,
+            120000,
+          )) || 'null',
         );
         if (sc)
           R.audit = {
@@ -204,7 +259,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 2400 }, async (b) => {
         '(() => { game.cameraOverride = null; game.camera.fov = 60; game.camera.updateProjectionMatrix(); return 1; })()',
       );
       if (S.kind === 'metro') {
-        await ev('(() => { try { game.metro.exit?.(); } catch (e) {} return 1; })()');
+        await ev(
+          '(() => { try { game.metro.exit?.(); } catch (e) {} return 1; })()',
+        );
         await b.sleep(1500);
       }
     } catch (e) {
@@ -238,7 +295,11 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 2400 }, async (b) => {
 });
 save();
 try {
-  console.log(execFileSync('python3', ['tools/v2/qa/visual_analyze.py'], { encoding: 'utf8' }));
+  console.log(
+    execFileSync('python3', ['tools/v2/qa/visual_analyze.py'], {
+      encoding: 'utf8',
+    }),
+  );
 } catch (e) {
   console.log('analyze failed', e.message.slice(0, 300));
 }

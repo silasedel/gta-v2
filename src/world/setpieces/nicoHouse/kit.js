@@ -6,7 +6,9 @@
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 export function createKit(THREE, opts = {}) {
-  const base = opts.assetBase ?? (import.meta.env?.BASE_URL ?? '/') + 'assets/setpieces/nicoHouse/';
+  const base =
+    opts.assetBase ??
+    (import.meta.env?.BASE_URL ?? '/') + 'assets/setpieces/nicoHouse/';
   const maxAniso = opts.anisotropy ?? 8;
   const seaY = opts.seaY ?? -1.0;
   const kit = { THREE, base, seaY, opts };
@@ -43,7 +45,11 @@ export function createKit(THREE, opts = {}) {
   kit.mix = (c1, c2, t) => {
     const a = kit.rgb(c1),
       b = kit.rgb(c2);
-    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+    return [
+      a[0] + (b[0] - a[0]) * t,
+      a[1] + (b[1] - a[1]) * t,
+      a[2] + (b[2] - a[2]) * t,
+    ];
   };
   // small per-piece variation around a color (value and a touch of hue)
   kit.vary = (c, r, amt = 0.08) => {
@@ -58,7 +64,17 @@ export function createKit(THREE, opts = {}) {
     _q = new THREE.Quaternion(),
     _v = new THREE.Vector3(),
     _s = new THREE.Vector3(1, 1, 1);
-  kit.M = (x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = sx, sz = sx) =>
+  kit.M = (
+    x = 0,
+    y = 0,
+    z = 0,
+    rx = 0,
+    ry = 0,
+    rz = 0,
+    sx = 1,
+    sy = sx,
+    sz = sx,
+  ) =>
     new THREE.Matrix4().compose(
       _v.set(x, y, z),
       _q.setFromEuler(_e.set(rx, ry, rz, 'YXZ')),
@@ -90,7 +106,12 @@ export function createKit(THREE, opts = {}) {
     texCache = new Map();
   kit.pending = [];
   kit.tex = (file, o = {}) => {
-    const key = file + '|' + (o.srgb ? 1 : 0) + '|' + (o.repeat ? o.repeat.join(',') : '');
+    const key =
+      file +
+      '|' +
+      (o.srgb ? 1 : 0) +
+      '|' +
+      (o.repeat ? o.repeat.join(',') : '');
     if (texCache.has(key)) return texCache.get(key);
     let done;
     kit.pending.push(
@@ -156,12 +177,15 @@ export function createKit(THREE, opts = {}) {
               b = grid[y0 * gN + x1],
               c = grid[y1 * gN + x0],
               d = grid[y1 * gN + x1];
-            acc[y * n + x] += (a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy) * amp;
+            acc[y * n + x] +=
+              (a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy) *
+              amp;
           }
         tot += amp;
       }
       for (let i = 0; i < n * n; i++) {
-        const v = Math.max(0, Math.min(1, (acc[i] / tot - 0.5) * contrast + 0.5)) * 255;
+        const v =
+          Math.max(0, Math.min(1, (acc[i] / tot - 0.5) * contrast + 0.5)) * 255;
         img.data[i * 4] = img.data[i * 4 + 1] = img.data[i * 4 + 2] = v;
         img.data[i * 4 + 3] = 255;
       }
@@ -229,7 +253,8 @@ export function createKit(THREE, opts = {}) {
         )
         .replace(
           '#include <begin_vertex>',
-          '#include <begin_vertex>\nvWear = aWear;\nvNhPos = position;\n' + (ext.vmain || ''),
+          '#include <begin_vertex>\nvWear = aWear;\nvNhPos = position;\n' +
+            (ext.vmain || ''),
         );
       let f = sh.fragmentShader.replace(
         '#include <common>',
@@ -237,9 +262,13 @@ export function createKit(THREE, opts = {}) {
           (ext.fpars || ''),
       );
       if (ext.map)
-        f = f.replace('#include <map_fragment>', ext.map).replace('#include <color_fragment>', '');
-      if (ext.rough) f = f.replace('#include <roughnessmap_fragment>', ext.rough);
-      if (ext.metal) f = f.replace('#include <metalnessmap_fragment>', ext.metal);
+        f = f
+          .replace('#include <map_fragment>', ext.map)
+          .replace('#include <color_fragment>', '');
+      if (ext.rough)
+        f = f.replace('#include <roughnessmap_fragment>', ext.rough);
+      if (ext.metal)
+        f = f.replace('#include <metalnessmap_fragment>', ext.metal);
       if (ext.tail)
         f = f.replace(
           '#include <dithering_fragment>',
@@ -260,7 +289,8 @@ export function createKit(THREE, opts = {}) {
       sh.fragmentShader = f;
       sh.uniforms.uGrunge = { value: kit.tex('grunge.png') };
     };
-    mat.customProgramCacheKey = () => 'nh:' + ext.key + (ext.indirect ? ':i' : '');
+    mat.customProgramCacheKey = () =>
+      'nh:' + ext.key + (ext.indirect ? ':i' : '');
     return mat;
   };
   const GRUNGE =
@@ -354,7 +384,10 @@ export function createKit(THREE, opts = {}) {
         return kit.extend(m, {
           key: m.uuid.slice(0, 8),
           fpars: 'uniform sampler2D uPeel;\nuniform float uSeaY;\n',
-          uniforms: { uPeel: { value: kit.tex(`peel_${o.peel || 'a'}.png`) }, uSeaY: kit.uSeaY },
+          uniforms: {
+            uPeel: { value: kit.tex(`peel_${o.peel || 'a'}.png`) },
+            uSeaY: kit.uSeaY,
+          },
           map: `
   float nhPaint = 1.0; float nhWetness = 0.0;
   { vec4 nhT = texture2D( map, vMapUv );
@@ -559,7 +592,12 @@ export function createKit(THREE, opts = {}) {
       bumpScale: 0.12,
     });
   mat.matte = () =>
-    finish('matte', { roughness: 0.9, metalness: 0, bumpMap: kit.microTex(), bumpScale: 0.8 }); // paper, cardboard, unglazed
+    finish('matte', {
+      roughness: 0.9,
+      metalness: 0,
+      bumpMap: kit.microTex(),
+      bumpScale: 0.8,
+    }); // paper, cardboard, unglazed
   // r2-art calibration: rust is dielectric (metal 0, rough ~0.8, L <= 0.18); concrete near neutral (sat <= 0.2), rough ~0.85, softer normals
   mat.rust = (o = {}) =>
     mat.pbr('rusty_metal_04', {
@@ -570,7 +608,13 @@ export function createKit(THREE, opts = {}) {
       gain: 0.85,
     });
   mat.rustLight = (o = {}) =>
-    mat.pbr('rusty_metal_02', { rep: o.rep ?? 0.8, metal: 0, grunge: true, rlift: 0.6, gain: 0.7 });
+    mat.pbr('rusty_metal_02', {
+      rep: o.rep ?? 0.8,
+      metal: 0,
+      grunge: true,
+      rlift: 0.6,
+      gain: 0.7,
+    });
   mat.concrete = (o = {}) =>
     mat.pbr('concrete_wall_008', {
       rep: o.rep ?? 1.6,
@@ -581,7 +625,8 @@ export function createKit(THREE, opts = {}) {
       nscale: 0.7,
       rlift: 0.4,
     });
-  mat.fabric = (id = 'cotton_jersey', o = {}) => mat.pbr(id, { rep: o.rep ?? 0.35, side: o.side });
+  mat.fabric = (id = 'cotton_jersey', o = {}) =>
+    mat.pbr(id, { rep: o.rep ?? 0.35, side: o.side });
   mat.glass = (o = {}) =>
     memo('glass:' + (o.tint ?? 0) + ':' + (o.dirt ?? 1), () => {
       const dirt = kit.canvasTex(512, 512, (g, w, h) => {
@@ -824,8 +869,9 @@ export function createKit(THREE, opts = {}) {
             sgn[na] = sg;
             sgn[ua] = su;
             sgn[va] = sv;
-            cv[(sgn[0] > 0 ? 1 : 0) | (sgn[1] > 0 ? 2 : 0) | (sgn[2] > 0 ? 4 : 0)][na] =
-              vid[f * 8 + c];
+            cv[
+              (sgn[0] > 0 ? 1 : 0) | (sgn[1] > 0 ? 2 : 0) | (sgn[2] > 0 ? 4 : 0)
+            ][na] = vid[f * 8 + c];
           }
         }
         for (let i = 0; i < 8; i++) tri(cv[i][0], cv[i][1], cv[i][2]);
@@ -879,8 +925,16 @@ export function createKit(THREE, opts = {}) {
         }
         k.pos.push(x, y, z);
         k.nor.push(nx, ny, nz);
-        k.uv.push((ua ? ua.getX(i) : 0) * um[0] + uo[0], (ua ? ua.getY(i) : 0) * um[1] + uo[1]);
-        if (ca) k.col.push(ca.getX(i) * col[0], ca.getY(i) * col[1], ca.getZ(i) * col[2]);
+        k.uv.push(
+          (ua ? ua.getX(i) : 0) * um[0] + uo[0],
+          (ua ? ua.getY(i) : 0) * um[1] + uo[1],
+        );
+        if (ca)
+          k.col.push(
+            ca.getX(i) * col[0],
+            ca.getY(i) * col[1],
+            ca.getZ(i) * col[2],
+          );
         else k.col.push(col[0], col[1], col[2]);
         k.wear.push(typeof w === 'function' ? w(x, y, z) : w);
       }
@@ -895,7 +949,14 @@ export function createKit(THREE, opts = {}) {
     cyl(m, rTop, rBot, h, m4, o = {}) {
       const seg = o.seg ?? 12,
         S = o.uvS ?? m.userData.uvScale ?? 1,
-        g = new THREE.CylinderGeometry(rTop, rBot, h, seg, o.hseg ?? 1, o.caps === false);
+        g = new THREE.CylinderGeometry(
+          rTop,
+          rBot,
+          h,
+          seg,
+          o.hseg ?? 1,
+          o.caps === false,
+        );
       const circ = Math.PI * (rTop + rBot);
       return this.geo(m, g, m4, {
         ...o,
@@ -1017,7 +1078,11 @@ export function createKit(THREE, opts = {}) {
               if (o.isMesh) {
                 o.castShadow = true;
                 o.receiveShadow = true;
-                for (const t of [o.material.map, o.material.normalMap, o.material.roughnessMap])
+                for (const t of [
+                  o.material.map,
+                  o.material.normalMap,
+                  o.material.roughnessMap,
+                ])
                   if (t) t.anisotropy = Math.min(4, maxAniso);
               }
             });
@@ -1035,7 +1100,9 @@ export function createKit(THREE, opts = {}) {
         c.traverse((n) => {
           if (n.isMesh) {
             n.material = n.material.userData.nhInt ||= kit.setIndirect(
-              Object.assign(n.material.clone(), { name: 'gltf:' + id + ':' + n.material.name }),
+              Object.assign(n.material.clone(), {
+                name: 'gltf:' + id + ':' + n.material.name,
+              }),
             );
             n.material.envMapIntensity = 0.6;
           }
@@ -1091,7 +1158,9 @@ export function createContext(THREE, kit, plan, opts = {}) {
   }
   // collider descriptors: { shape:'box'|'cyl'|'ball', p:[x,y,z] center, h:[hx,hy,hz] | r/hh, q:[x,y,z,w], tag, id, enabled }
   const q4 = (rx, ry, rz) => {
-    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, 'YXZ'));
+    const q = new THREE.Quaternion().setFromEuler(
+      new THREE.Euler(rx, ry, rz, 'YXZ'),
+    );
     return [q.x, q.y, q.z, q.w];
   };
   ctx.col = {

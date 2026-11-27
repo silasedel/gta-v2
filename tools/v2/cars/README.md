@@ -6,6 +6,17 @@
   the source textures: low-poly trucks/vans), `texSlots` + `texOverride` (keep / replace a texture, e.g. the Southline police
   livery in `liveries/`), `cropToPaint` (cut roof racks and pipes), `keepEngine`, `police` (roof lamps -> red/blue strobes),
   `static` (a prop without wheels, e.g. the covered car).  The four "personal use only" rows of Models/catalog.csv are not here.
+- Badge boxes (hand-placed, nose / tail frame): `killBoxes` (loose islands; an island repeated 3+ times on the car is a
+  grille cell and is kept), `cutBoxes` (delete everything inside: leaves a hole, avoid on grilles), `darkBoxes` (paint ->
+  dark trim; `recess` (m) darkens only faces set back behind the fitted front surface, e.g. a grille insert behind
+  body-color bars), `cloneBoxes` (grille copied over the badge from `dy` above / below or `dx` beside, `dd` depth shift),
+  `flattenBoxes`, `patchBoxes`, `emblemBoxes` (faces of given slots in the box join the emblem inpaint: recolored from
+  the surface around them, `drop`ped when a real surface sits behind, or `set` [r, g, b, rough, metal] for a blank badge or a
+  dark plate bracket), `plateAnchors` ({rear: [x, y, z, w]} where the auto plate search finds none); `plateFlipV: false` = the
+  old plate UV (every source plate read turned 180 degrees in game). Nov 20: no black plates over grilles; the badge keeps its plain inpainted shape or the
+  real grille shows. Check: `node tools/v2/cars/grille_shots.mjs --out <dir> --keys a,b [--rear c]` (day + night).
+- In-game checks: `grille_shots.mjs --views f,r,fl,rr,top` (day + night, any key), `outline_ab.mjs [--moving]`; the page flag
+  `?carsdir=<name>` loads the fleet from `assets/vehicles/<name>/` for before / after shots against an older export.
 - `convert_all.sh [key-regex] [jobs]` -> `public/assets/vehicles/cars/<key>.glb` + `<key>.json` + `index.json`; logs in `logs/`.
 - `convert.py` (Blender 5.2, scripts off): join, orient (+Z forward, +X left, y up), scale, wheels by geometry (hub pivots,
   calipers static), material slots (albedo / roughness / metal sampled into vertex data), badges removed, LOD 80k / 10k / 2.2k

@@ -91,7 +91,11 @@ function addInstances(THREE, parent, scene, spots) {
     const im = new THREE.InstancedMesh(node.geometry, mat, spots.length);
     spots.forEach((sp, i) => {
       q.setFromAxisAngle(up, sp.ry);
-      place.compose(new THREE.Vector3(sp.x, sp.y, sp.z), q, new THREE.Vector3(sp.s, sp.s, sp.s));
+      place.compose(
+        new THREE.Vector3(sp.x, sp.y, sp.z),
+        q,
+        new THREE.Vector3(sp.s, sp.s, sp.s),
+      );
       im.setMatrixAt(i, place.clone().multiply(node.matrixWorld));
     });
     im.instanceMatrix.needsUpdate = true;
@@ -138,8 +142,12 @@ export function build(ctx) {
     const job = loader
       .loadAsync(base + DIR + K.file)
       .then((g) => addInstances(THREE, ctx.groups.detail, g.scene, spots))
-      .catch((e) => console.warn('[nicoHouse] yard plant', K.file, e?.message || e));
+      .catch((e) =>
+        console.warn('[nicoHouse] yard plant', K.file, e?.message || e),
+      );
     ctx.async.push(job);
   }
-  ctx.stats.yardPlants = Object.fromEntries(Object.entries(byKind).map(([k, v]) => [k, v.length]));
+  ctx.stats.yardPlants = Object.fromEntries(
+    Object.entries(byKind).map(([k, v]) => [k, v.length]),
+  );
 }

@@ -18,7 +18,8 @@ export function makeRig(THREE, spec) {
     const b = new THREE.Bone();
     b.name = name;
     const par = bones[parent || 'root'];
-    if (!par) throw new Error(`rig: parent ${parent} of ${name} not defined yet`);
+    if (!par)
+      throw new Error(`rig: parent ${parent} of ${name} not defined yet`);
     restP[name] = new THREE.Vector3(...p);
     b.position.copy(restP[name]).sub(restP[parent || 'root']);
     par.add(b);
@@ -62,7 +63,11 @@ export function makeRig(THREE, spec) {
     move(name, dx = 0, dy = 0, dz = 0) {
       const i = ix[name];
       if (i !== undefined)
-        list[i].position.set(restLocal[i].x + dx, restLocal[i].y + dy, restLocal[i].z + dz);
+        list[i].position.set(
+          restLocal[i].x + dx,
+          restLocal[i].y + dy,
+          restLocal[i].z + dz,
+        );
       return rig;
     },
     reset() {
@@ -118,16 +123,26 @@ export function makeRig(THREE, spec) {
       const h = list[iu].position,
         d = _v.copy(target).sub(armP[ip]).applyQuaternion(pq).sub(h);
       const want = d.length(),
-        dist = Math.min(Math.max(want, Math.abs(l1 - l2) + 1e-4), (l1 + l2) * 0.9995);
+        dist = Math.min(
+          Math.max(want, Math.abs(l1 - l2) + 1e-4),
+          (l1 + l2) * 0.9995,
+        );
       d.multiplyScalar(1 / (want || 1));
-      const cosA = Math.min(1, Math.max(-1, (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist))),
+      const cosA = Math.min(
+          1,
+          Math.max(-1, (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist)),
+        ),
         sinA = Math.sqrt(1 - cosA * cosA);
       const pl = _v2.copy(pole).applyQuaternion(pq);
       pl.addScaledVector(d, -pl.dot(d));
       if (pl.lengthSq() < 1e-8) pl.set(0, 0, 1).addScaledVector(d, -d.z);
       pl.normalize();
       const ud = _v3.copy(d).multiplyScalar(cosA).addScaledVector(pl, sinA); // upper bone direction (parent space)
-      const ld = _v4.copy(d).multiplyScalar(dist).addScaledVector(ud, -l1).normalize(); // lower bone direction (parent space)
+      const ld = _v4
+        .copy(d)
+        .multiplyScalar(dist)
+        .addScaledVector(ud, -l1)
+        .normalize(); // lower bone direction (parent space)
       const U = list[iu],
         L = list[il];
       U.quaternion.setFromUnitVectors(_v.copy(a).normalize(), ud);
@@ -140,7 +155,10 @@ export function makeRig(THREE, spec) {
       if (!Array.isArray(end)) {
         const ie = ix[end];
         armQ[ie].multiplyQuaternions(armQ[il], list[ie].quaternion);
-        armP[ie].copy(list[ie].position).applyQuaternion(armQ[il]).add(armP[il]);
+        armP[ie]
+          .copy(list[ie].position)
+          .applyQuaternion(armQ[il])
+          .add(armP[il]);
       }
       return want / (l1 + l2);
     },
@@ -152,8 +170,14 @@ export function makeRig(THREE, spec) {
 function ensureSkin(THREE, geo) {
   const n = geo.attributes.position.count;
   if (!geo.attributes.skinIndex) {
-    geo.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint16Array(n * 4), 4));
-    geo.setAttribute('skinWeight', new THREE.BufferAttribute(new Float32Array(n * 4), 4));
+    geo.setAttribute(
+      'skinIndex',
+      new THREE.BufferAttribute(new Uint16Array(n * 4), 4),
+    );
+    geo.setAttribute(
+      'skinWeight',
+      new THREE.BufferAttribute(new Float32Array(n * 4), 4),
+    );
   }
   return n;
 }
@@ -180,7 +204,13 @@ export function bindChain(
   geo,
   rig,
   chain,
-  { blend = 0.35, parent = null, parentBlend = 0.3, tail = null, by = null } = {},
+  {
+    blend = 0.35,
+    parent = null,
+    parentBlend = 0.3,
+    tail = null,
+    by = null,
+  } = {},
 ) {
   const n = ensureSkin(THREE, geo),
     P = geo.attributes.position,
@@ -201,7 +231,8 @@ export function bindChain(
       let best = 0,
         bd = 1e9;
       for (const r of path) {
-        const d = (r.p[0] - j.x) ** 2 + (r.p[1] - j.y) ** 2 + (r.p[2] - j.z) ** 2;
+        const d =
+          (r.p[0] - j.x) ** 2 + (r.p[1] - j.y) ** 2 + (r.p[2] - j.z) ** 2;
         if (d < bd) {
           bd = d;
           best = r.along;
@@ -251,8 +282,14 @@ export function bindChain(
           ey = b.y - a.y,
           ez = b.z - a.z,
           L2 = ex * ex + ey * ey + ez * ez || 1e-9;
-        const t = Math.min(1, Math.max(0, ((x - a.x) * ex + (y - a.y) * ey + (z - a.z) * ez) / L2));
-        const d = (x - a.x - ex * t) ** 2 + (y - a.y - ey * t) ** 2 + (z - a.z - ez * t) ** 2;
+        const t = Math.min(
+          1,
+          Math.max(0, ((x - a.x) * ex + (y - a.y) * ey + (z - a.z) * ez) / L2),
+        );
+        const d =
+          (x - a.x - ex * t) ** 2 +
+          (y - a.y - ey * t) ** 2 +
+          (z - a.z - ez * t) ** 2;
         if (d < bd - 1e-12) {
           bd = d;
           seg = i;
@@ -286,7 +323,13 @@ export function bindChain(
 }
 
 // Assemble the skinned mesh: returns { mesh, group } where group holds mesh + skeleton root.
-export function skinMesh(THREE, geo, material, rig, { shadow = true, cullPad = 1.8 } = {}) {
+export function skinMesh(
+  THREE,
+  geo,
+  material,
+  rig,
+  { shadow = true, cullPad = 1.8 } = {},
+) {
   const mesh = new THREE.SkinnedMesh(geo, material);
   mesh.add(rig.root);
   mesh.bind(rig.skeleton);
@@ -336,7 +379,8 @@ export class Spring {
     return this.x;
   }
 }
-export const damp = (cur, target, rate, dt) => cur + (target - cur) * (1 - Math.exp(-rate * dt));
+export const damp = (cur, target, rate, dt) =>
+  cur + (target - cur) * (1 - Math.exp(-rate * dt));
 export const dampAngle = (cur, target, rate, dt) => {
   let d = target - cur;
   d = Math.atan2(Math.sin(d), Math.cos(d));
@@ -356,7 +400,8 @@ export function bindSpine(THREE, geo, rig, names, { blend = 0.5 } = {}) {
     sw = geo.attributes.skinWeight,
     al = geo.attributes.along;
   const isAnc = (a, b) => {
-    for (let i = rig.parentIx[b]; i >= 0; i = rig.parentIx[i]) if (i === a) return true;
+    for (let i = rig.parentIx[b]; i >= 0; i = rig.parentIx[i])
+      if (i === a) return true;
     return false;
   };
   const J = names
@@ -367,7 +412,8 @@ export function bindSpine(THREE, geo, rig, names, { blend = 0.5 } = {}) {
       let best = 0,
         bd = 1e9;
       for (const r of path) {
-        const d = (r.p[0] - j.x) ** 2 + (r.p[1] - j.y) ** 2 + (r.p[2] - j.z) ** 2;
+        const d =
+          (r.p[0] - j.x) ** 2 + (r.p[1] - j.y) ** 2 + (r.p[2] - j.z) ** 2;
         if (d < bd) {
           bd = d;
           best = r.along;
@@ -378,10 +424,12 @@ export function bindSpine(THREE, geo, rig, names, { blend = 0.5 } = {}) {
     .sort((a, b) => a.u - b.u);
   // owners[i] owns the stretch between joint i-1 and joint i (owners[0]: start..J[0], owners[J.length]: J[last]..end)
   const owners = [J[0].b];
-  for (let i = 1; i < J.length; i++) owners.push(isAnc(J[i - 1].b, J[i].b) ? J[i - 1].b : J[i].b);
+  for (let i = 1; i < J.length; i++)
+    owners.push(isAnc(J[i - 1].b, J[i].b) ? J[i - 1].b : J[i].b);
   owners.push(J[J.length - 1].b);
   const lo = (i) => (i === 0 ? Math.min(0, J[0].u - 0.05) : J[i - 1].u),
-    hi = (i) => (i === J.length ? Math.max(1, J[J.length - 1].u + 0.05) : J[i].u);
+    hi = (i) =>
+      i === J.length ? Math.max(1, J[J.length - 1].u + 0.05) : J[i].u;
   for (let v = 0; v < n; v++) {
     const u = al.getX(v);
     let k = 0;
@@ -390,8 +438,14 @@ export function bindSpine(THREE, geo, rig, names, { blend = 0.5 } = {}) {
       b1 = b0,
       w1 = 0;
     const len = hi(k) - lo(k) || 1e-6;
-    const dl = k > 0 ? (u - lo(k)) / (Math.min(len, hi(k - 1) - lo(k - 1) || len) * blend) : 2,
-      dr = k < J.length ? (hi(k) - u) / (Math.min(len, hi(k + 1) - lo(k + 1) || len) * blend) : 2;
+    const dl =
+        k > 0
+          ? (u - lo(k)) / (Math.min(len, hi(k - 1) - lo(k - 1) || len) * blend)
+          : 2,
+      dr =
+        k < J.length
+          ? (hi(k) - u) / (Math.min(len, hi(k + 1) - lo(k + 1) || len) * blend)
+          : 2;
     if (dl < 1 && dl <= dr) {
       b1 = owners[k - 1];
       const q = 1 - dl;

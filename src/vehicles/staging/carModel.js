@@ -5,7 +5,13 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { loft, boundsFn } from './bodyLoft.js';
 
 // ---------------------------------------------------------------- types (parametric catalogue)
-import { CAR_TYPES, MODELS, CLASSES, ALL_KEYS, rollVariant } from './catalog.js';
+import {
+  CAR_TYPES,
+  MODELS,
+  CLASSES,
+  ALL_KEYS,
+  rollVariant,
+} from './catalog.js';
 export { CAR_TYPES, MODELS, CLASSES, ALL_KEYS, rollVariant };
 
 // ---------------------------------------------------------------- shared materials
@@ -23,11 +29,31 @@ function materials() {
       clearcoatRoughness: 0.02,
       envMapIntensity: 1.6,
     }),
-    chrome: new THREE.MeshStandardMaterial({ color: 0xe8ecef, metalness: 1, roughness: 0.08 }),
-    trim: new THREE.MeshStandardMaterial({ color: 0x0d0e10, metalness: 0.2, roughness: 0.55 }),
-    interior: new THREE.MeshStandardMaterial({ color: 0x1a1714, metalness: 0, roughness: 0.85 }),
-    tire: new THREE.MeshStandardMaterial({ color: 0x141414, metalness: 0, roughness: 0.92 }),
-    disc: new THREE.MeshStandardMaterial({ color: 0x55585c, metalness: 0.9, roughness: 0.45 }),
+    chrome: new THREE.MeshStandardMaterial({
+      color: 0xe8ecef,
+      metalness: 1,
+      roughness: 0.08,
+    }),
+    trim: new THREE.MeshStandardMaterial({
+      color: 0x0d0e10,
+      metalness: 0.2,
+      roughness: 0.55,
+    }),
+    interior: new THREE.MeshStandardMaterial({
+      color: 0x1a1714,
+      metalness: 0,
+      roughness: 0.85,
+    }),
+    tire: new THREE.MeshStandardMaterial({
+      color: 0x141414,
+      metalness: 0,
+      roughness: 0.92,
+    }),
+    disc: new THREE.MeshStandardMaterial({
+      color: 0x55585c,
+      metalness: 0.9,
+      roughness: 0.45,
+    }),
     under: new THREE.MeshStandardMaterial({ color: 0x08090a, roughness: 1 }),
     plate: null,
     rims: new Map(),
@@ -57,7 +83,14 @@ function materials() {
 function rimMat(color) {
   const m = materials();
   if (!m.rims.has(color))
-    m.rims.set(color, new THREE.MeshStandardMaterial({ color, metalness: 0.95, roughness: 0.22 }));
+    m.rims.set(
+      color,
+      new THREE.MeshStandardMaterial({
+        color,
+        metalness: 0.95,
+        roughness: 0.22,
+      }),
+    );
   return m.rims.get(color);
 }
 function caliperMat(color) {
@@ -117,7 +150,10 @@ function norm(g) {
   if (!g.attributes.uv)
     g.setAttribute(
       'uv',
-      new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2),
+      new THREE.BufferAttribute(
+        new Float32Array(g.attributes.position.count * 2),
+        2,
+      ),
     );
   if (!g.attributes.normal) g.computeVertexNormals();
   g.morphAttributes = {};
@@ -272,7 +308,8 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
   // wheel-arch flares
   if (D1)
     for (const z of [zF, zR]) {
-      if (r * 0.92 + ra + 0.06 > Math.min(z > 0 ? noseY + 0.15 : tailY, belt)) continue; // low noses: flare would stick out
+      if (r * 0.92 + ra + 0.06 > Math.min(z > 0 ? noseY + 0.15 : tailY, belt))
+        continue; // low noses: flare would stick out
       const fl = new THREE.TorusGeometry(
         ra + 0.02,
         t.offroad || t.rally || kit === 'sport' ? 0.06 : 0.035,
@@ -300,7 +337,11 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
       (bz0 + bz1) / 2,
     ]);
     if (D1) {
-      b.box('trim', boxW + 0.02, 0.08, bz1 - bz0 + 0.02, [0, belt + 0.02, (bz0 + bz1) / 2]); // rub rail
+      b.box('trim', boxW + 0.02, 0.08, bz1 - bz0 + 0.02, [
+        0,
+        belt + 0.02,
+        (bz0 + bz1) / 2,
+      ]); // rub rail
       b.box('trim', 0.04, bh - 0.1, 0.04, [0, belt + bh / 2, zr - 0.01]); // rear door split
     }
     if (D && t.fire) {
@@ -331,8 +372,20 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
       for (const x of [0.35, -0.35])
         b.box('chrome', 0.05, 0.05, L * 0.9, [x, t.box.top + 0.2, -0.2]);
       for (let i = 0; i < 18; i++)
-        b.box('chrome', 0.7, 0.03, 0.03, [0, t.box.top + 0.2, -L * 0.42 + i * L * 0.05]);
-      b.box('chrome', 0.05, 0.25, 0.05, [0.35, t.box.top + 0.08, zr + 0.5], null, true);
+        b.box('chrome', 0.7, 0.03, 0.03, [
+          0,
+          t.box.top + 0.2,
+          -L * 0.42 + i * L * 0.05,
+        ]);
+      b.box(
+        'chrome',
+        0.05,
+        0.25,
+        0.05,
+        [0.35, t.box.top + 0.08, zr + 0.5],
+        null,
+        true,
+      );
     }
     if (D && t.ambulance) {
       b.box(
@@ -344,10 +397,22 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
         null,
         true,
       );
-      b.box('stripeR', boxW - 0.1, 0.22, 0.01, [0, belt + bh * 0.42, zr - 0.015]);
+      b.box('stripeR', boxW - 0.1, 0.22, 0.01, [
+        0,
+        belt + bh * 0.42,
+        zr - 0.015,
+      ]);
     }
     if (D && t.step)
-      b.box('glass', 0.02, 0.7, 0.5, [W / 2 - 0.02, belt + 0.55, zA - 0.75], null, true); // step-van side door window
+      b.box(
+        'glass',
+        0.02,
+        0.7,
+        0.5,
+        [W / 2 - 0.02, belt + 0.55, zA - 0.75],
+        null,
+        true,
+      ); // step-van side door window
   }
 
   // cabin glass
@@ -363,11 +428,18 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
   c.quadraticCurveTo(zB, roofY, zB - 0.2, roofY);
   c.lineTo(zC + 0.18, roofY);
   c.quadraticCurveTo(zC, roofY, zC - 0.1, roofY - 0.04);
-  c.quadraticCurveTo(zD + (zC - zD) * 0.4, belt + (roofY - belt) * 0.3, zD, belt - 0.02);
+  c.quadraticCurveTo(
+    zD + (zC - zD) * 0.4,
+    belt + (roofY - belt) * 0.3,
+    zD,
+    belt - 0.02,
+  );
   c.lineTo(zA + 0.08, belt - 0.03);
   const zBp = (zB + zC) / 2 + 0.1;
   if (!t.convertible) {
-    const sail = ['sedan', 'lux', 'coupe', 'gt', 'muscle', 'super'].includes(t.arch) && !t.bus;
+    const sail =
+      ['sedan', 'lux', 'coupe', 'gt', 'muscle', 'super'].includes(t.arch) &&
+      !t.bus;
     const g = loft({
       shape: c,
       curveSeg: lod === 0 ? 20 : 10,
@@ -415,7 +487,11 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
         [x, belt + 0.02, zC + 0.15],
         [0, Math.PI / 2, 0],
       );
-    b.box('interior', Wc - 0.12, 0.05, zA - zD - 0.4, [0, belt - 0.04, (zA + zD) / 2 - 0.1]); // tonneau / door caps
+    b.box('interior', Wc - 0.12, 0.05, zA - zD - 0.4, [
+      0,
+      belt - 0.04,
+      (zA + zD) / 2 - 0.1,
+    ]); // tonneau / door caps
   }
 
   // roof panel (painted, slightly proud)
@@ -441,10 +517,26 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
         true,
       );
     if (D1) {
-      b.box('trim', 0.04, belt + 0.8, 1.2, [W / 2 + 0.003, (belt + 0.8) / 2 + 0.2, zA - 1.2]); // front door (right side = -x? kerb side)
-      b.box('trim', 0.04, belt + 0.8, 1.2, [-W / 2 - 0.003, (belt + 0.8) / 2 + 0.2, zA - 1.2]);
-      b.box('trim', 0.04, belt + 0.8, 1.2, [-W / 2 - 0.003, (belt + 0.8) / 2 + 0.2, -0.6]);
-      b.add('roof', roundedBox(Wc - 0.4, 0.3, 3.2, 0.1), [0, roofY + 0.15, -2.2]); // AC pod
+      b.box('trim', 0.04, belt + 0.8, 1.2, [
+        W / 2 + 0.003,
+        (belt + 0.8) / 2 + 0.2,
+        zA - 1.2,
+      ]); // front door (right side = -x? kerb side)
+      b.box('trim', 0.04, belt + 0.8, 1.2, [
+        -W / 2 - 0.003,
+        (belt + 0.8) / 2 + 0.2,
+        zA - 1.2,
+      ]);
+      b.box('trim', 0.04, belt + 0.8, 1.2, [
+        -W / 2 - 0.003,
+        (belt + 0.8) / 2 + 0.2,
+        -0.6,
+      ]);
+      b.add('roof', roundedBox(Wc - 0.4, 0.3, 3.2, 0.1), [
+        0,
+        roofY + 0.15,
+        -2.2,
+      ]); // AC pod
       b.box('trim', W - 0.5, 0.28, 0.06, [0, roofY - 0.25, zf - 0.05]);
     }
   }
@@ -454,9 +546,18 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
   const pillar = (z1, y1, z2, y2, key, th = 0.085) => {
     const len = Math.hypot(z2 - z1, y2 - y1);
     const ang = Math.atan2(y2 - y1, z2 - z1);
-    b.box(key, th, 0.05, len, [xp, (y1 + y2) / 2, (z1 + z2) / 2], [-ang, 0, 0], true);
+    b.box(
+      key,
+      th,
+      0.05,
+      len,
+      [xp, (y1 + y2) / 2, (z1 + z2) / 2],
+      [-ang, 0, 0],
+      true,
+    );
   };
-  if (t.convertible) pillar(zA + 0.04, belt, zB + 0.1, roofY - 0.03, 'paint', 0.09); // windshield frame
+  if (t.convertible)
+    pillar(zA + 0.04, belt, zB + 0.1, roofY - 0.03, 'paint', 0.09); // windshield frame
   if (t.roofRails || t.van || t.offroad) {
     b.box(
       'trim',
@@ -470,10 +571,26 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
   }
   if (t.van) {
     // sliding door rail (+ blanked cargo panels on panel vans)
-    b.box('trim', 0.03, 0.03, 1.6, [W / 2 + 0.005, belt + 0.05, zBp - 1.0], null, true);
+    b.box(
+      'trim',
+      0.03,
+      0.03,
+      1.6,
+      [W / 2 + 0.005, belt + 0.05, zBp - 1.0],
+      null,
+      true,
+    );
     if (t.windows)
       for (let z = zBp - 1.1; z > zC + 0.3; z -= 1.1)
-        b.box('trim', 0.08, roofY - belt - 0.04, 0.1, [xp, (roofY + belt) / 2, z], null, true);
+        b.box(
+          'trim',
+          0.08,
+          roofY - belt - 0.04,
+          0.1,
+          [xp, (roofY + belt) / 2, z],
+          null,
+          true,
+        );
     b.box('trim', W - 0.2, 0.04, 0.04, [0, roofY - 0.3, zr - 0.01]);
   }
   // window chrome belt line
@@ -490,14 +607,19 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
   // underbody / tub to close the arches
   b.box('under', W - 0.5, 0.3, L - 0.6, [0, yb + 0.15, 0]);
   // arch liners
-  for (const z of [zF, zR]) b.box('under', W - 0.5, 0.05, ra * 2, [0, r + ra * 0.6, z]);
+  for (const z of [zF, zR])
+    b.box('under', W - 0.5, 0.05, ra * 2, [0, r + ra * 0.6, z]);
 
   // interior: dash, seats, wheel
   if (D) {
     b.box('interior', Wc - 0.1, 0.18, 0.4, [0, belt + 0.02, zA - 0.25]);
     b.box('interior', 0.18, 0.2, 0.7, [0, belt - 0.12, zA - 0.95]); // centre console
     b.box('chrome', 0.03, 0.12, 0.03, [0, belt + 0.0, zA - 0.75], [-0.3, 0, 0]); // gear lever
-    b.add('trim', new THREE.SphereGeometry(0.035, 8, 6), [0, belt + 0.06, zA - 0.78]);
+    b.add('trim', new THREE.SphereGeometry(0.035, 8, 6), [
+      0,
+      belt + 0.06,
+      zA - 0.78,
+    ]);
     const seatZ = zA - (t.coupe ? 1.15 : 1.25);
     const backH = Math.min(0.62, (roofY - belt) * 0.55 + 0.2);
     for (const x of [0.38]) {
@@ -521,9 +643,23 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
         [0, belt - 0.2 + backH / 2, seatZ - 1.05],
         [-0.15, 0, 0],
       );
-    b.box('trim', 0.06, 0.06, 0.3, [0.38, belt + 0.05, zA - 0.38], [-0.6, 0, 0]); // steering column
+    b.box(
+      'trim',
+      0.06,
+      0.06,
+      0.3,
+      [0.38, belt + 0.05, zA - 0.38],
+      [-0.6, 0, 0],
+    ); // steering column
     b.box('chrome', Wc - 0.4, 0.01, 0.01, [0, belt + 0.11, zA - 0.33]); // dash trim line
-    b.box('under', 0.3, 0.08, 0.01, [0.38, belt + 0.15, zA - 0.3], [-0.3, 0, 0]); // gauge cluster
+    b.box(
+      'under',
+      0.3,
+      0.08,
+      0.01,
+      [0.38, belt + 0.15, zA - 0.3],
+      [-0.3, 0, 0],
+    ); // gauge cluster
     for (const x of [0.38, -0.38])
       b.add(
         'interior',
@@ -535,7 +671,14 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
   // wipers + antenna
   if (D1 && !t.convertible) {
     for (const x of [0.3, -0.26])
-      b.box('trim', 0.42, 0.012, 0.022, [x, belt + 0.035, zA - 0.04], [0, 0.12, 0.04]);
+      b.box(
+        'trim',
+        0.42,
+        0.012,
+        0.022,
+        [x, belt + 0.035, zA - 0.04],
+        [0, 0.12, 0.04],
+      );
     if (!t.bus && !t.box)
       b.add(
         'trim',
@@ -549,7 +692,11 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
   const big = !!t.bigGrille;
   const gw = big ? W * 0.55 : W * 0.42;
   b.box('trim', gw, big ? 0.26 : 0.13, 0.08, [0, noseY - 0.2, zf - 0.02]);
-  b.box('chrome', gw + 0.04, 0.025, 0.09, [0, noseY - 0.2 + (big ? 0.14 : 0.075), zf - 0.02]);
+  b.box('chrome', gw + 0.04, 0.025, 0.09, [
+    0,
+    noseY - 0.2 + (big ? 0.14 : 0.075),
+    zf - 0.02,
+  ]);
   if (D1 && (!t.coupe || big)) {
     const gh = big ? 0.26 : 0.13,
       n = big ? 4 : 2;
@@ -575,7 +722,13 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
   b.box('trim', W - 0.2, 0.14, 0.1, [0, yb + 0.1, zr + 0.03]);
   b.box('plate', 0.5, 0.11, 0.02, [0, tailY - 0.3, zr - 0.025]);
   const ex = new THREE.CylinderGeometry(0.045, 0.05, 0.16, 12, 1, true);
-  b.add('chrome', ex, [W / 2 - 0.45, yb + 0.1, zr - 0.02], [Math.PI / 2, 0, 0], t.coupe);
+  b.add(
+    'chrome',
+    ex,
+    [W / 2 - 0.45, yb + 0.1, zr - 0.02],
+    [Math.PI / 2, 0, 0],
+    t.coupe,
+  );
   b.add(
     'trim',
     new THREE.CircleGeometry(0.04, 12),
@@ -593,14 +746,56 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
       [0, 0.2, 0],
       true,
     );
-    b.box('trim', 0.1, 0.03, 0.04, [W / 2 - 0.02, belt + 0.07, zA - 0.12], null, true);
-    b.box('mirror', 0.12, 0.07, 0.006, [W / 2 + 0.075, belt + 0.11, zA - 0.18], [0, 0.2, 0], true); // mirror glass
-    b.box('chrome', 0.025, 0.025, 0.16, [W / 2 + 0.008, belt - 0.12, zBp + 0.15], null, true);
+    b.box(
+      'trim',
+      0.1,
+      0.03,
+      0.04,
+      [W / 2 - 0.02, belt + 0.07, zA - 0.12],
+      null,
+      true,
+    );
+    b.box(
+      'mirror',
+      0.12,
+      0.07,
+      0.006,
+      [W / 2 + 0.075, belt + 0.11, zA - 0.18],
+      [0, 0.2, 0],
+      true,
+    ); // mirror glass
+    b.box(
+      'chrome',
+      0.025,
+      0.025,
+      0.16,
+      [W / 2 + 0.008, belt - 0.12, zBp + 0.15],
+      null,
+      true,
+    );
     if (!t.coupe)
-      b.box('chrome', 0.025, 0.025, 0.16, [W / 2 + 0.008, belt - 0.12, zBp - 0.75], null, true);
+      b.box(
+        'chrome',
+        0.025,
+        0.025,
+        0.16,
+        [W / 2 + 0.008, belt - 0.12, zBp - 0.75],
+        null,
+        true,
+      );
     const seamH = belt - yb - 0.12;
-    for (const z of t.coupe ? [zA - 0.02, zBp - 0.2] : [zA - 0.02, zBp - 0.03, zBp - 0.9]) {
-      b.box('under', 0.012, seamH, 0.012, [W / 2 + 0.003, yb + 0.08 + seamH / 2, z], null, true);
+    for (const z of t.coupe
+      ? [zA - 0.02, zBp - 0.2]
+      : [zA - 0.02, zBp - 0.03, zBp - 0.9]) {
+      b.box(
+        'under',
+        0.012,
+        seamH,
+        0.012,
+        [W / 2 + 0.003, yb + 0.08 + seamH / 2, z],
+        null,
+        true,
+      );
     }
     b.box(
       'trim',
@@ -661,8 +856,17 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
       null,
       true,
     ); // side skirts
-    if (!t.wing) b.box('trim', W - 0.4, 0.025, 0.16, [0, tailY + 0.05, zr + 0.15], [0.12, 0, 0]); // lip spoiler
-    for (let i = -2; i <= 2; i++) b.box('trim', 0.02, 0.1, 0.25, [i * 0.25, yb + 0.06, zr + 0.1]); // diffuser
+    if (!t.wing)
+      b.box(
+        'trim',
+        W - 0.4,
+        0.025,
+        0.16,
+        [0, tailY + 0.05, zr + 0.15],
+        [0.12, 0, 0],
+      ); // lip spoiler
+    for (let i = -2; i <= 2; i++)
+      b.box('trim', 0.02, 0.1, 0.25, [i * 0.25, yb + 0.06, zr + 0.1]); // diffuser
   }
   if (D1 && kit === 'lux') {
     b.box(
@@ -708,11 +912,19 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
   }
   if (t.pushBar) {
     b.box('trim', W * 0.55, 0.32, 0.06, [0, yb + 0.28, zf + 0.14]);
-    for (const x of [0.3, -0.3]) b.box('trim', 0.06, 0.4, 0.2, [x, yb + 0.3, zf + 0.06]);
+    for (const x of [0.3, -0.3])
+      b.box('trim', 0.06, 0.4, 0.2, [x, yb + 0.3, zf + 0.06]);
   }
   // type specific extras
   if (t.wing && !t.wedge) {
-    b.box('trim', W - 0.25, 0.03, 0.22, [0, tailY + 0.1, zr + 0.25], [0.12, 0, 0]);
+    b.box(
+      'trim',
+      W - 0.25,
+      0.03,
+      0.22,
+      [0, tailY + 0.1, zr + 0.25],
+      [0.12, 0, 0],
+    );
     b.box('trim', 0.05, 0.1, 0.12, [0.6, tailY + 0.04, zr + 0.25], null, true);
     // hood vents
     b.box(
@@ -727,16 +939,33 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
   }
   if (t.wedge) {
     // big rear wing on swan-neck mounts
-    b.add('trim', roundedBox(W - 0.1, 0.05, 0.36, 0.02), [0, tailY + 0.38, zr + 0.3], [0.1, 0, 0]);
+    b.add(
+      'trim',
+      roundedBox(W - 0.1, 0.05, 0.36, 0.02),
+      [0, tailY + 0.38, zr + 0.3],
+      [0.1, 0, 0],
+    );
     for (const x of [0.55, -0.55])
-      b.box('trim', 0.04, 0.4, 0.12, [x, tailY + 0.18, zr + 0.35], [0.25, 0, 0]);
+      b.box(
+        'trim',
+        0.04,
+        0.4,
+        0.12,
+        [x, tailY + 0.18, zr + 0.35],
+        [0.25, 0, 0],
+      );
     for (const x of [W / 2 - 0.06, -W / 2 + 0.06])
       b.box('trim', 0.02, 0.24, 0.42, [x, tailY + 0.32, zr + 0.3]); // end plates
     // diffuser fins + rear grille mesh
-    for (let i = -3; i <= 3; i++) b.box('trim', 0.02, 0.16, 0.45, [i * 0.22, yb + 0.08, zr + 0.2]);
+    for (let i = -3; i <= 3; i++)
+      b.box('trim', 0.02, 0.16, 0.45, [i * 0.22, yb + 0.08, zr + 0.2]);
     b.box('trim', W - 0.5, 0.14, 0.04, [0, tailY - 0.3, zr - 0.005]);
     for (let i = 0; i < 5; i++)
-      b.box('chrome', W - 0.56, 0.008, 0.01, [0, tailY - 0.36 + i * 0.028, zr - 0.03]);
+      b.box('chrome', W - 0.56, 0.008, 0.01, [
+        0,
+        tailY - 0.36 + i * 0.028,
+        zr - 0.03,
+      ]);
     // engine cover louvres
     for (let i = 0; i < 6; i++)
       b.box(
@@ -769,16 +998,43 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
         null,
         true,
       );
-    b.box('under', 0.012, 0.012, 0.9, [W / 2 + 0.004, belt + 0.02, zA - 0.5], [0.35, 0, 0], true);
+    b.box(
+      'under',
+      0.012,
+      0.012,
+      0.9,
+      [W / 2 + 0.004, belt + 0.02, zA - 0.5],
+      [0.35, 0, 0],
+      true,
+    );
   }
   if (t.hoodScoop) {
     const zs0 = (zf + zA) / 2 - 0.1,
       hy0 = (lowerB(zs0) || [0, (noseY + belt) / 2])[1];
-    b.add('paint', roundedBox(0.55, 0.12, 0.7, 0.05), [0, hy0 + 0.05, zs0], [-0.06, 0, 0]);
+    b.add(
+      'paint',
+      roundedBox(0.55, 0.12, 0.7, 0.05),
+      [0, hy0 + 0.05, zs0],
+      [-0.06, 0, 0],
+    );
     b.box('trim', 0.48, 0.07, 0.02, [0, hy0 + 0.07, zs0 + 0.35]);
     for (const x of [0.55, -0.55])
-      b.box('trim', 0.12, 0.016, 0.5, [x, hy0 + 0.012, zs0 + 0.1], [-0.08, 0, 0]); // hood vents
-    b.box('trim', W - 0.3, 0.04, 0.18, [0, tailY + 0.03, zr + 0.18], [0.15, 0, 0]); // ducktail
+      b.box(
+        'trim',
+        0.12,
+        0.016,
+        0.5,
+        [x, hy0 + 0.012, zs0 + 0.1],
+        [-0.08, 0, 0],
+      ); // hood vents
+    b.box(
+      'trim',
+      W - 0.3,
+      0.04,
+      0.18,
+      [0, tailY + 0.03, zr + 0.18],
+      [0.15, 0, 0],
+    ); // ducktail
   }
   if (t.lux) {
     b.box(
@@ -795,7 +1051,15 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
   }
   if (t.bed) {
     const bl = zD - zr;
-    b.box('trim', 0.09, 0.06, bl - 0.05, [W / 2 - 0.08, tailY + 0.03, (zD + zr) / 2], null, true); // bed rails
+    b.box(
+      'trim',
+      0.09,
+      0.06,
+      bl - 0.05,
+      [W / 2 - 0.08, tailY + 0.03, (zD + zr) / 2],
+      null,
+      true,
+    ); // bed rails
     b.box('trim', W - 0.12, 0.05, 0.08, [0, tailY + 0.03, zr + 0.06]);
     b.box('trim', W - 0.2, 0.02, bl - 0.15, [0, tailY + 0.005, (zD + zr) / 2]); // tonneau cover
     b.box('under', W - 0.1, 0.012, 0.012, [0, tailY - 0.05, zr - 0.005]); // tailgate seam
@@ -842,8 +1106,24 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
     [0.12, 0, 0],
     true,
   );
-  lights.box('head', 0.12, 0.03, 0.03, [W / 2 - 0.62, noseY - 0.04, zf - 0.05], null, true); // DRL strip
-  lights.box('drl', 0.4, 0.014, 0.02, [W / 2 - 0.3, noseY - 0.035, zf + 0.012], [0.12, 0, 0], true); // LED DRL line
+  lights.box(
+    'head',
+    0.12,
+    0.03,
+    0.03,
+    [W / 2 - 0.62, noseY - 0.04, zf - 0.05],
+    null,
+    true,
+  ); // DRL strip
+  lights.box(
+    'drl',
+    0.4,
+    0.014,
+    0.02,
+    [W / 2 - 0.3, noseY - 0.035, zf + 0.012],
+    [0.12, 0, 0],
+    true,
+  ); // LED DRL line
   for (const dx of [-0.1, 0.06])
     lights.add(
       'lens',
@@ -891,13 +1171,28 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
     true,
   );
   // side marker ambers
-  lights.box('amber', 0.02, 0.04, 0.1, [W / 2 + 0.005, noseY - 0.1, zf - 0.38], null, true);
+  lights.box(
+    'amber',
+    0.02,
+    0.04,
+    0.1,
+    [W / 2 + 0.005, noseY - 0.1, zf - 0.38],
+    null,
+    true,
+  );
   // turn signals (left = +X side, right = -X side), front corners + rear corners
   for (const [key, sx] of [
     ['blinkL', 1],
     ['blinkR', -1],
   ]) {
-    lights.box(key, 0.14, 0.05, 0.06, [sx * (W / 2 - 0.12), noseY - 0.17, zf - 0.07], [0.12, 0, 0]);
+    lights.box(
+      key,
+      0.14,
+      0.05,
+      0.06,
+      [sx * (W / 2 - 0.12), noseY - 0.17, zf - 0.07],
+      [0.12, 0, 0],
+    );
     lights.box(key, 0.12, 0.05, 0.05, [
       sx * (W / 2 - 0.2),
       tailY - (t.coupe ? 0.2 : 0.24),
@@ -922,13 +1217,25 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
     const zb = t.box ? t.box.front - 0.2 : (zB + zC) / 2 + 0.1;
     const bw = Math.min(1.4, W - 0.4);
     b.box('trim', bw + 0.1, 0.06, 0.3, [0, top + 0.04, zb]);
-    lights.box('red', bw / 2 - 0.05, 0.11, 0.24, [bw / 4 + 0.02, top + 0.12, zb]);
-    lights.box('blue', bw / 2 - 0.05, 0.11, 0.24, [-bw / 4 - 0.02, top + 0.12, zb]);
+    lights.box('red', bw / 2 - 0.05, 0.11, 0.24, [
+      bw / 4 + 0.02,
+      top + 0.12,
+      zb,
+    ]);
+    lights.box('blue', bw / 2 - 0.05, 0.11, 0.24, [
+      -bw / 4 - 0.02,
+      top + 0.12,
+      zb,
+    ]);
     b.box('chrome', 0.06, 0.12, 0.25, [0, top + 0.12, zb]);
     if (t.box) {
       // rear corner beacons on boxes
       for (const x of [W / 2 - 0.12, -(W / 2 - 0.12)])
-        lights.box(x > 0 ? 'red' : 'blue', 0.12, 0.2, 0.12, [x, top - 0.1, zr + 0.02]);
+        lights.box(x > 0 ? 'red' : 'blue', 0.12, 0.2, 0.12, [
+          x,
+          top - 0.1,
+          zr + 0.02,
+        ]);
     }
   }
   if (t.police) {
@@ -939,14 +1246,24 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
       lights.box('blue', 0.1, 0.03, 0.03, [-0.2, belt + 0.12, zA - 0.25]);
     }
   }
-  if (t.busLivery) lights.box('sign', W - 0.6, 0.22, 0.03, [0, roofY - 0.25, zf - 0.01]); // destination board
+  if (t.busLivery)
+    lights.box('sign', W - 0.6, 0.22, 0.03, [0, roofY - 0.25, zf - 0.01]); // destination board
   const res = { body: b.merged(), lights: lights.merged() };
   // LOD trimming: fewer materials = fewer draw calls far away
   const keepBody =
     lod === 2
       ? ['paint', 'glass', 'roof', 'box', 'trim']
       : lod === 1
-        ? ['paint', 'glass', 'roof', 'box', 'trim', 'chrome', 'under', 'stripeR']
+        ? [
+            'paint',
+            'glass',
+            'roof',
+            'box',
+            'trim',
+            'chrome',
+            'under',
+            'stripeR',
+          ]
         : null;
   const keepLights =
     lod === 2
@@ -955,14 +1272,19 @@ function buildBody(t, typeKey, kit = 'base', lod = 0) {
         ? ['head', 'tail', 'blinkL', 'blinkR', 'red', 'blue', 'sign', 'tailLed']
         : null;
   if (keepBody)
-    for (const k of Object.keys(res.body)) if (!keepBody.includes(k)) delete res.body[k];
+    for (const k of Object.keys(res.body))
+      if (!keepBody.includes(k)) delete res.body[k];
   if (keepLights)
-    for (const k of Object.keys(res.lights)) if (!keepLights.includes(k)) delete res.lights[k];
+    for (const k of Object.keys(res.lights))
+      if (!keepLights.includes(k)) delete res.lights[k];
   // sculpt details onto the same surfaces, then add the lofted panels
-  for (const grp of [res.body, res.lights]) for (const k in grp) sculpt(grp[k], S);
+  for (const grp of [res.body, res.lights])
+    for (const k in grp) sculpt(grp[k], S);
   const lofted = LB.merged();
   for (const k in lofted)
-    res.body[k] = res.body[k] ? mergeGeometries([res.body[k], lofted[k]], false) : lofted[k];
+    res.body[k] = res.body[k]
+      ? mergeGeometries([res.body[k], lofted[k]], false)
+      : lofted[k];
   // crown: hood, deck and roof bulge up toward the centre line (position-only => no cracks)
   const crownC = t.box || t.bus ? 0.012 : t.van ? 0.025 : t.wedge ? 0.05 : 0.04;
   const ymid = (yb + belt) / 2;
@@ -1083,7 +1405,11 @@ function buildWheel(t, typeKey, spokesOverride) {
   {
     // tread blocks
     const nb = 40,
-      blk = new THREE.BoxGeometry(tw * 0.22, 0.008, ((2 * Math.PI * r) / nb) * 0.45);
+      blk = new THREE.BoxGeometry(
+        tw * 0.22,
+        0.008,
+        ((2 * Math.PI * r) / nb) * 0.45,
+      );
     for (let i = 0; i < nb; i++) {
       const a = (i / nb) * Math.PI * 2;
       for (const x of [-sw * 0.62, 0, sw * 0.62]) {
@@ -1142,7 +1468,12 @@ function buildWheel(t, typeKey, spokesOverride) {
     [0, 0, Math.PI / 2],
   );
   // inner dark barrel disc to hide the hollow
-  rb.add('disc', new THREE.CircleGeometry(ri * 0.98, 24), [-sw * 0.3, 0, 0], [0, Math.PI / 2, 0]);
+  rb.add(
+    'disc',
+    new THREE.CircleGeometry(ri * 0.98, 24),
+    [-sw * 0.3, 0, 0],
+    [0, Math.PI / 2, 0],
+  );
   const brake = new THREE.CylinderGeometry(ri * 0.82, ri * 0.82, 0.03, 24);
   brake.rotateZ(Math.PI / 2);
   rb.add('disc', brake, [face - 0.12, 0, 0]);
@@ -1280,7 +1611,12 @@ export function buildCar(typeKey, color, opts = {}) {
     }),
     blue: new THREE.MeshStandardMaterial({
       color: t.police === 'ambulance' ? 0x404040 : 0x000a40,
-      emissive: t.police === 'ambulance' ? 0xffffff : t.police === 'fire' ? 0xff2a0a : 0x1a3cff,
+      emissive:
+        t.police === 'ambulance'
+          ? 0xffffff
+          : t.police === 'fire'
+            ? 0xff2a0a
+            : 0x1a3cff,
       emissiveIntensity: 0.2,
       roughness: 0.3,
     }),
@@ -1297,11 +1633,13 @@ export function buildCar(typeKey, color, opts = {}) {
       if (level === 0) parts[k] = mesh;
       if (slots[k]) slots[k].push(mesh);
       mesh.castShadow =
-        level < 2 && (k === 'paint' || k === 'under' || k === 'roof' || k === 'box');
+        level < 2 &&
+        (k === 'paint' || k === 'under' || k === 'roof' || k === 'box');
       mesh.receiveShadow = level === 0 && (k === 'paint' || k === 'trim');
       g.add(mesh);
     }
-    for (const k in geo.lights) g.add(new THREE.Mesh(geo.lights[k], lightMats[k]));
+    for (const k in geo.lights)
+      g.add(new THREE.Mesh(geo.lights[k], lightMats[k]));
     levels.push(g);
   }
   const big = t.heavy ? 2.2 : 1;
@@ -1317,7 +1655,11 @@ export function buildCar(typeKey, color, opts = {}) {
     addDecals(mid, t, t.taxi ? 'taxi' : 'police');
   }
   if (t.busLivery || t.ambulance || t.fire) {
-    addDecals(detail, t, t.busLivery ? 'bus' : t.ambulance ? 'ambulance' : 'fire');
+    addDecals(
+      detail,
+      t,
+      t.busLivery ? 'bus' : t.ambulance ? 'ambulance' : 'fire',
+    );
     addDecals(mid, t, t.busLivery ? 'bus' : t.ambulance ? 'ambulance' : 'fire');
   }
   // brand badges front + rear (made-up marques)
@@ -1326,7 +1668,11 @@ export function buildCar(typeKey, color, opts = {}) {
     const bm = badgeMat(mdl.brand);
     const bg = SHARED.badge;
     const f = new THREE.Mesh(bg, bm);
-    f.position.set(0, t.noseY - 0.2 + (t.bigGrille ? 0.2 : 0.12), t.L / 2 + 0.03);
+    f.position.set(
+      0,
+      t.noseY - 0.2 + (t.bigGrille ? 0.2 : 0.12),
+      t.L / 2 + 0.03,
+    );
     detail.add(f);
     const r = new THREE.Mesh(bg, bm);
     r.position.set(0, t.tailY - 0.2, -t.L / 2 - 0.04);
@@ -1422,7 +1768,8 @@ function hullPoints(t, typeKey, kit) {
       const x = a.getX(i),
         y = a.getY(i),
         z = a.getZ(i);
-      if (Math.abs(x) > t.W / 2 + 0.02 || Math.abs(z) > t.L / 2 + 0.05) continue; // mirrors / wings stay out of the hull
+      if (Math.abs(x) > t.W / 2 + 0.02 || Math.abs(z) > t.L / 2 + 0.05)
+        continue; // mirrors / wings stay out of the hull
       out.push(x, Math.max(minY, y), z);
     }
   }
@@ -1435,7 +1782,8 @@ function hullPoints(t, typeKey, kit) {
 // a small pool of made-up plates (canvas textures are not free to create per car)
 const platePool = [];
 function plateMat() {
-  if (platePool.length >= 24) return platePool[(Math.random() * platePool.length) | 0];
+  if (platePool.length >= 24)
+    return platePool[(Math.random() * platePool.length) | 0];
   const m = makePlateMat();
   platePool.push(m);
   return m;
@@ -1453,7 +1801,9 @@ export function isBuilt(key, kit = 'base') {
 export function wheelBuilt(key, spokes) {
   const t = CAR_TYPES[key];
   if (!t) return false;
-  return wheelCache.has(t.r.toFixed(3) + '|' + t.tw.toFixed(3) + '|' + (spokes || t.spokes));
+  return wheelCache.has(
+    t.r.toFixed(3) + '|' + t.tw.toFixed(3) + '|' + (spokes || t.spokes),
+  );
 }
 export function prebuild(key, kit = 'base') {
   const t = CAR_TYPES[key];
@@ -1490,7 +1840,11 @@ function makePlateMat() {
     c.font = '13px sans-serif';
     c.fillText('SUNSHINE COAST', 128, 116);
   });
-  return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.45, metalness: 0.25 });
+  return new THREE.MeshStandardMaterial({
+    map: tex,
+    roughness: 0.45,
+    metalness: 0.25,
+  });
 }
 const badgeCache = new Map();
 function badgeMat(brand) {
@@ -1641,7 +1995,9 @@ function addDecals(shell, t, typeKey) {
     zc = 0;
   }
   const gk = t.label + '|' + typeKey;
-  const geo = decalGeo.get(gk) || decalGeo.set(gk, new THREE.PlaneGeometry(len, h)).get(gk);
+  const geo =
+    decalGeo.get(gk) ||
+    decalGeo.set(gk, new THREE.PlaneGeometry(len, h)).get(gk);
   for (const s of [1, -1]) {
     const p = new THREE.Mesh(geo, mat);
     p.position.set(s * xw, y, zc);

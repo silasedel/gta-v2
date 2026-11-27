@@ -20,7 +20,8 @@ export async function initV2(game) {
   function view(g) {
     const v = new THREE.BufferGeometry();
     for (const k in g.attributes) v.setAttribute(k, g.attributes[k]);
-    for (const k in g.morphAttributes) v.morphAttributes[k] = g.morphAttributes[k];
+    for (const k in g.morphAttributes)
+      v.morphAttributes[k] = g.morphAttributes[k];
     v.morphTargetsRelative = g.morphTargetsRelative;
     if (g.index) v.setIndex(g.index);
     for (const gr of g.groups) v.addGroup(gr.start, gr.count, gr.materialIndex);

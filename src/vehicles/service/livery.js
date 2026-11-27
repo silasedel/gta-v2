@@ -240,7 +240,9 @@ function grime(g, w, h, seed, amount, opt = {}) {
   const seams = opt.seams || [];
   for (let i = 0; i < 46 * amount; i++) {
     const x =
-      r() < 0.4 && seams.length ? seams[(r() * seams.length) | 0] * w + (r() - 0.5) * 10 : r() * w;
+      r() < 0.4 && seams.length
+        ? seams[(r() * seams.length) | 0] * w + (r() - 0.5) * 10
+        : r() * w;
     const y0 = r() < 0.7 ? 0 : r() * h * 0.5,
       len = h * (0.15 + r() * 0.6),
       wd = 2 + r() * 7;
@@ -396,7 +398,12 @@ function grimePanel(seed, aspect, amount, seams) {
       W = Math.min(2048, Math.round(H * aspect)),
       [c, g] = canvas(W, H);
     grime(g, W, H, 1000 + (seed % 4) * 77, amount, { seams });
-    return decalMat(tex(c), { rough: 0.85, off: -6, env: 0.5, name: 'svc-grime' });
+    return decalMat(tex(c), {
+      rough: 0.85,
+      off: -6,
+      env: 0.5,
+      name: 'svc-grime',
+    });
   });
 }
 // rear: red / white reflective chevrons with a warning line (tailgate / under-ride bar)
@@ -429,7 +436,9 @@ function rearPanel(kind) {
     g.fillStyle = '#161616';
     g.textAlign = 'center';
     const s =
-      kind === 'garbage' ? 'FREQUENT STOPS · STAY BACK 50 FT' : 'CAUTION · WIDE TURNS · STAY BACK';
+      kind === 'garbage'
+        ? 'FREQUENT STOPS · STAY BACK 50 FT'
+        : 'CAUTION · WIDE TURNS · STAY BACK';
     fitText(g, s, W * 0.6, 58);
     g.fillText(s, W / 2, H * 0.26);
     return decalMat(tex(c), { rough: 0.3, name: 'svc-rear' });
@@ -615,7 +624,16 @@ export function dressService(v) {
       if (rz < 90) {
         add(plane(rearPanel('garbage'), 1.7, 0.64, 0, 1.25, rz, Math.PI));
         add(
-          plane(grimePanel(seed + 1, 1, C.grime, [0.5]), 2.0, 2.2, 0, 2.0, rz - 0.004, Math.PI, 4),
+          plane(
+            grimePanel(seed + 1, 1, C.grime, [0.5]),
+            2.0,
+            2.2,
+            0,
+            2.0,
+            rz - 0.004,
+            Math.PI,
+            4,
+          ),
           false,
         );
       }
@@ -624,14 +642,35 @@ export function dressService(v) {
     for (const sd of [1, -1]) {
       const x = S.sideX(2.2, 2.95, 2.78, 2.98) + 0.016;
       if (x > 0.6)
-        add(plane(unitPlate(C, unit), 1.02, 0.25, sd * x, 2.88, 2.58, (sd * Math.PI) / 2));
+        add(
+          plane(
+            unitPlate(C, unit),
+            1.02,
+            0.25,
+            sd * x,
+            2.88,
+            2.58,
+            (sd * Math.PI) / 2,
+          ),
+        );
     }
     // cab doors (driver side = +X)
     for (const sd of [1, -1]) {
       const zc = seatZ + 0.05,
         yc = Math.min(seatY + 0.05, t.belt - 0.35),
         x = S.sideX(zc - 0.3, zc + 0.3, yc - 0.15, yc + 0.15) + 0.012;
-      add(plane(doorPanel(C, unit), 0.86, 0.43, sd * x, yc, zc, (sd * Math.PI) / 2), true);
+      add(
+        plane(
+          doorPanel(C, unit),
+          0.86,
+          0.43,
+          sd * x,
+          yc,
+          zc,
+          (sd * Math.PI) / 2,
+        ),
+        true,
+      );
     }
   } else if (key === 'truck12') {
     // doors on the cab
@@ -639,7 +678,17 @@ export function dressService(v) {
       const zc = seatZ + 0.12,
         yc = seatY + 0.12,
         x = S.sideX(zc - 0.25, zc + 0.25, yc - 0.12, yc + 0.12) + 0.012;
-      add(plane(doorPanel(C, unit), 0.9, 0.45, sd * x, yc, zc, (sd * Math.PI) / 2));
+      add(
+        plane(
+          doorPanel(C, unit),
+          0.9,
+          0.45,
+          sd * x,
+          yc,
+          zc,
+          (sd * Math.PI) / 2,
+        ),
+      );
     }
     // toolbox panel under the deck between the cab and the rear tandem
     const zr = (car.wheels?.[2]?.z ?? -t.wb / 2) + 1.05,

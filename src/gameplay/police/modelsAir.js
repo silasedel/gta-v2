@@ -99,9 +99,21 @@ export function buildPoliceHeli(THREE, o = {}) {
     },
     { clamp: true },
   );
-  const skin = new THREE.MeshStandardMaterial({ map: livery, roughness: 0.38, metalness: 0.35 });
-  const navy = pbr('helinavy', PSPD.navy, { rough: 0.4, metal: 0.4, scuffs: 14 });
-  const dark = pbr('helidark', '#1a1d21', { rough: 0.6, metal: 0.5, scuffs: 14 });
+  const skin = new THREE.MeshStandardMaterial({
+    map: livery,
+    roughness: 0.38,
+    metalness: 0.35,
+  });
+  const navy = pbr('helinavy', PSPD.navy, {
+    rough: 0.4,
+    metal: 0.4,
+    scuffs: 14,
+  });
+  const dark = pbr('helidark', '#1a1d21', {
+    rough: 0.6,
+    metal: 0.5,
+    scuffs: 14,
+  });
   const glass = new THREE.MeshPhysicalMaterial({
     color: 0x0a1016,
     roughness: 0.06,
@@ -122,15 +134,28 @@ export function buildPoliceHeli(THREE, o = {}) {
   ];
   group.add(mesh(loft(fus, 28, { capStart: true, capEnd: true }), skin));
   // canopy: glass shell over the front, sides and top
-  const can = fus.slice(3).map((s) => ({ ...s, rx: s.rx * 1.012, ry: s.ry * 1.012 }));
-  group.add(mesh(loft(can, 22, { a0: 0.19, a1: 0.81 }), glass, 0, 0, 0, { shadow: false }));
+  const can = fus
+    .slice(3)
+    .map((s) => ({ ...s, rx: s.rx * 1.012, ry: s.ry * 1.012 }));
+  group.add(
+    mesh(loft(can, 22, { a0: 0.19, a1: 0.81 }), glass, 0, 0, 0, {
+      shadow: false,
+    }),
+  );
   for (const x of [-0.3, 0.3]) {
     group.add(mesh(sph(0.11, 10, 8), dark, x, 1.72, 1.25));
     group.add(mesh(box(0.34, 0.5, 0.22), dark, x, 1.38, 1.2));
     group.add(
-      mesh(sph(0.125, 10, 6), pbr('helihelmet', '#e8e8e4', { rough: 0.4 }), x, 1.75, 1.24, {
-        sc: [1, 0.8, 1],
-      }),
+      mesh(
+        sph(0.125, 10, 6),
+        pbr('helihelmet', '#e8e8e4', { rough: 0.4 }),
+        x,
+        1.75,
+        1.24,
+        {
+          sc: [1, 0.8, 1],
+        },
+      ),
     );
   }
   // tail boom, fin, stabilizer
@@ -169,7 +194,8 @@ export function buildPoliceHeli(THREE, o = {}) {
   });
   group.add(mesh(fin, navy));
   group.add(mesh(box(1.9, 0.045, 0.42), navy, 0, 2.18, -5.5));
-  for (const x of [-0.95, 0.95]) group.add(mesh(box(0.04, 0.5, 0.48), skin, x, 2.25, -5.5));
+  for (const x of [-0.95, 0.95])
+    group.add(mesh(box(0.04, 0.5, 0.48), skin, x, 2.25, -5.5));
   // engine cowl, exhausts, mast and hub
   group.add(
     mesh(
@@ -202,7 +228,11 @@ export function buildPoliceHeli(THREE, o = {}) {
   rotor.position.set(0, 3.12, -0.2);
   group.add(rotor);
   rotor.add(mesh(cyl(0.17, 0.2, 0.14, 12), dark, 0, 0, 0));
-  const bladeM = pbr('heliblade', '#22252a', { rough: 0.5, metal: 0.3, scuffs: 8 }),
+  const bladeM = pbr('heliblade', '#22252a', {
+      rough: 0.5,
+      metal: 0.3,
+      scuffs: 8,
+    }),
     blades = [];
   for (let i = 0; i < 4; i++) {
     const b = new THREE.Group();
@@ -210,9 +240,16 @@ export function buildPoliceHeli(THREE, o = {}) {
     const bl = mesh(box(0.3, 0.03, 4.95), bladeM, 0, 0.02, 2.7, { rz: 0.07 });
     b.add(bl);
     b.add(
-      mesh(box(0.3, 0.032, 0.3), pbr('bladetip', '#f0c020', { rough: 0.5 }), 0, 0.02, 5.05, {
-        rz: 0.07,
-      }),
+      mesh(
+        box(0.3, 0.032, 0.3),
+        pbr('bladetip', '#f0c020', { rough: 0.5 }),
+        0,
+        0.02,
+        5.05,
+        {
+          rz: 0.07,
+        },
+      ),
     );
     rotor.add(b);
     blades.push(b);
@@ -259,9 +296,15 @@ export function buildPoliceHeli(THREE, o = {}) {
   const tailRotor = new THREE.Group();
   tailRotor.position.set(0.2, 2.75, -7.0);
   group.add(tailRotor);
-  tailRotor.add(mesh(cyl(0.05, 0.05, 0.14, 8), dark, 0, 0, 0, { rz: Math.PI / 2 }));
+  tailRotor.add(
+    mesh(cyl(0.05, 0.05, 0.14, 8), dark, 0, 0, 0, { rz: Math.PI / 2 }),
+  );
   for (let i = 0; i < 2; i++)
-    tailRotor.add(mesh(box(0.02, 1.02, 0.12), bladeM, 0.05, 0, 0, { rx: (i * Math.PI) / 2 }));
+    tailRotor.add(
+      mesh(box(0.02, 1.02, 0.12), bladeM, 0.05, 0, 0, {
+        rx: (i * Math.PI) / 2,
+      }),
+    );
   const tdisc = mesh(
     geo('helitdisc', () => new THREE.CircleGeometry(0.56, 20)),
     discM,
@@ -272,12 +315,28 @@ export function buildPoliceHeli(THREE, o = {}) {
   );
   tailRotor.add(tdisc);
   // skids
-  const tube = pbr('heliskid', '#2a2d31', { metal: 0.7, rough: 0.45, scuffs: 12 });
+  const tube = pbr('heliskid', '#2a2d31', {
+    metal: 0.7,
+    rough: 0.45,
+    scuffs: 12,
+  });
   for (const s of [-1, 1]) {
-    group.add(mesh(cyl(0.04, 0.04, 3.5, 8), tube, s * 1.02, 0.04, 0.15, { rx: Math.PI / 2 }));
-    group.add(mesh(cyl(0.04, 0.04, 0.5, 8), tube, s * 1.02, 0.13, 2.1, { rx: Math.PI / 2 - 0.4 }));
+    group.add(
+      mesh(cyl(0.04, 0.04, 3.5, 8), tube, s * 1.02, 0.04, 0.15, {
+        rx: Math.PI / 2,
+      }),
+    );
+    group.add(
+      mesh(cyl(0.04, 0.04, 0.5, 8), tube, s * 1.02, 0.13, 2.1, {
+        rx: Math.PI / 2 - 0.4,
+      }),
+    );
     for (const z of [-0.8, 1.0])
-      group.add(mesh(cyl(0.035, 0.035, 0.95, 8), tube, s * 0.82, 0.44, z, { rz: s * -0.42 }));
+      group.add(
+        mesh(cyl(0.035, 0.035, 0.95, 8), tube, s * 0.82, 0.44, z, {
+          rz: s * -0.42,
+        }),
+      );
     group.add(
       mesh(
         box(0.12, 0.02, 1.2),
@@ -308,7 +367,9 @@ export function buildPoliceHeli(THREE, o = {}) {
   pod.position.set(-0.36, 0.66, 1.65);
   group.add(pod);
   group.add(mesh(box(0.08, 0.2, 0.08), dark, -0.36, 0.82, 1.65));
-  pod.add(mesh(cyl(0.15, 0.12, 0.3, 14), dark, 0, 0, 0.02, { rx: Math.PI / 2 }));
+  pod.add(
+    mesh(cyl(0.15, 0.12, 0.3, 14), dark, 0, 0, 0.02, { rx: Math.PI / 2 }),
+  );
   const lensM = new THREE.MeshStandardMaterial({
     color: 0x222222,
     emissive: 0xdfeaff,
@@ -316,7 +377,9 @@ export function buildPoliceHeli(THREE, o = {}) {
     roughness: 0.2,
     map: surfaceTex('lamp', '#dddddd', { a: 0.05 }),
   });
-  pod.add(mesh(cyl(0.135, 0.135, 0.02, 14), lensM, 0, 0, 0.18, { rx: Math.PI / 2 }));
+  pod.add(
+    mesh(cyl(0.135, 0.135, 0.02, 14), lensM, 0, 0, 0.18, { rx: Math.PI / 2 }),
+  );
   const spot = new THREE.SpotLight(0xdfeaff, 0, 240, 0.15, 0.45, 1.1);
   spot.position.set(0, 0, 0.2);
   pod.add(spot);
@@ -396,7 +459,9 @@ export function buildPoliceHeli(THREE, o = {}) {
   // navigation lights: red on the left (+X), green on the right, white tail strobe, red beacon
   const navLights = [];
   const nl = (key, hex, x, y, z) => {
-    const m = mesh(sph(0.045, 8, 6), glow('heli' + key, hex, 8), x, y, z, { shadow: false });
+    const m = mesh(sph(0.045, 8, 6), glow('heli' + key, hex, 8), x, y, z, {
+      shadow: false,
+    });
     group.add(m);
     navLights.push(m);
     return m;
@@ -559,25 +624,42 @@ export function buildSpotterDrone(THREE, o = {}) {
     group.add(
       mesh(
         sph(0.012, 6, 4),
-        glow(sz > 0 ? 'dronefront' : 'droneback', sz > 0 ? 0xffffff : 0xff2020, 5),
+        glow(
+          sz > 0 ? 'dronefront' : 'droneback',
+          sz > 0 ? 0xffffff : 0xff2020,
+          5,
+        ),
         ax,
         -0.005,
         az,
         { shadow: false },
       ),
     );
-    group.add(mesh(cyl(0.006, 0.006, 0.12, 5), dark, ax * 0.7, -0.07, az * 0.75));
+    group.add(
+      mesh(cyl(0.006, 0.006, 0.12, 5), dark, ax * 0.7, -0.07, az * 0.75),
+    );
   }
   for (const sz of [-1, 1])
-    group.add(mesh(cyl(0.007, 0.007, 0.44, 5), dark, 0, -0.13, sz * 0.2, { rz: Math.PI / 2 }));
+    group.add(
+      mesh(cyl(0.007, 0.007, 0.44, 5), dark, 0, -0.13, sz * 0.2, {
+        rz: Math.PI / 2,
+      }),
+    );
   const gim = new THREE.Group();
   gim.position.set(0, -0.07, 0.13);
   group.add(gim);
   gim.add(mesh(sph(0.05, 12, 10), dark));
-  const eye = mesh(cyl(0.022, 0.022, 0.012, 12), glow('droneeye', 0xff2a2a, 6), 0, -0.012, 0.046, {
-    rx: Math.PI / 2 - 0.25,
-    shadow: false,
-  });
+  const eye = mesh(
+    cyl(0.022, 0.022, 0.012, 12),
+    glow('droneeye', 0xff2a2a, 6),
+    0,
+    -0.012,
+    0.046,
+    {
+      rx: Math.PI / 2 - 0.25,
+      shadow: false,
+    },
+  );
   gim.add(eye);
   group.add(mesh(cyl(0.003, 0.003, 0.16, 4), dark, 0.05, 0.12, -0.12));
   const light = new THREE.SpotLight(0xdfeaff, 0, 60, 0.22, 0.5, 1.3);
@@ -600,9 +682,11 @@ export function buildSpotterDrone(THREE, o = {}) {
     update(dt, s = {}) {
       t += dt;
       spin += dt * 60;
-      for (let i = 0; i < props.length; i += 2) props[i + 1].rotation.y = spin + i;
+      for (let i = 0; i < props.length; i += 2)
+        props[i + 1].rotation.y = spin + i;
       group.rotation.z = Math.sin(t * 2.3) * 0.04 * (s.hover ?? 1);
-      group.rotation.x = Math.sin(t * 1.7 + 1) * 0.04 * (s.hover ?? 1) + (s.pitch || 0);
+      group.rotation.x =
+        Math.sin(t * 1.7 + 1) * 0.04 * (s.hover ?? 1) + (s.pitch || 0);
       eye.visible = t % 0.8 < 0.6;
     },
     dispose() {
@@ -722,11 +806,33 @@ export function buildK9(THREE, o = {}) {
   jaw.position.set(0, -0.045, 0.06);
   head.add(jaw);
   jaw.add(mesh(box(0.05, 0.016, 0.13), blackFur, 0, 0, 0.065));
-  jaw.add(mesh(box(0.03, 0.006, 0.09), pbr('k9tongue', '#c9606a', { rough: 0.5 }), 0, 0.01, 0.075));
-  head.add(mesh(sph(0.016, 8, 6), pbr('k9nose', '#0c0b0b', { rough: 0.3 }), 0, -0.022, 0.2));
+  jaw.add(
+    mesh(
+      box(0.03, 0.006, 0.09),
+      pbr('k9tongue', '#c9606a', { rough: 0.5 }),
+      0,
+      0.01,
+      0.075,
+    ),
+  );
+  head.add(
+    mesh(
+      sph(0.016, 8, 6),
+      pbr('k9nose', '#0c0b0b', { rough: 0.3 }),
+      0,
+      -0.022,
+      0.2,
+    ),
+  );
   for (const s of [-1, 1]) {
     head.add(
-      mesh(sph(0.011, 8, 6), pbr('k9eye', '#2a1a0c', { rough: 0.15 }), s * 0.038, 0.022, 0.055),
+      mesh(
+        sph(0.011, 8, 6),
+        pbr('k9eye', '#2a1a0c', { rough: 0.15 }),
+        s * 0.038,
+        0.022,
+        0.055,
+      ),
     );
     const ear = mesh(
       geo('k9ear', () => {
@@ -749,9 +855,16 @@ export function buildK9(THREE, o = {}) {
     hip.position.set(x, H + (front ? 0.02 : 0.04), z);
     body.add(hip);
     hip.add(
-      mesh(cyl(front ? 0.042 : 0.058, 0.03, 0.25, 10), front ? tan : fur, 0, -0.105, 0, {
-        sc: [1, 1, front ? 1 : 1.25],
-      }),
+      mesh(
+        cyl(front ? 0.042 : 0.058, 0.03, 0.25, 10),
+        front ? tan : fur,
+        0,
+        -0.105,
+        0,
+        {
+          sc: [1, 1, front ? 1 : 1.25],
+        },
+      ),
     );
     const knee = new THREE.Group();
     knee.position.set(0, -0.22, 0);
@@ -825,7 +938,10 @@ export function buildK9(THREE, o = {}) {
     );
   body.add(
     mesh(
-      geo('k9handle', () => new THREE.TorusGeometry(0.035, 0.007, 5, 10, Math.PI)),
+      geo(
+        'k9handle',
+        () => new THREE.TorusGeometry(0.035, 0.007, 5, 10, Math.PI),
+      ),
       pbr('k9strap', '#12151a', {}),
       0,
       H + 0.245,
@@ -858,19 +974,26 @@ export function buildK9(THREE, o = {}) {
             : Math.PI;
         const a = Math.sin(ph + off) * amp;
         L.hip.rotation.x =
-          a * (L.front ? 1 : 0.9) + (L.front ? 0 : sitK * 1.25) - (L.front ? sitK * 0.15 : 0);
+          a * (L.front ? 1 : 0.9) +
+          (L.front ? 0 : sitK * 1.25) -
+          (L.front ? sitK * 0.15 : 0);
         L.knee.rotation.x =
           (L.front ? -1 : 1) * Math.max(0, Math.cos(ph + off)) * amp * 0.9 -
           (L.front ? 0 : sitK * 2.1);
       });
       body.position.y =
-        (sp > 0.1 ? Math.abs(Math.sin(ph * (gallop ? 1 : 2))) * (gallop ? 0.05 : 0.015) : 0) -
+        (sp > 0.1
+          ? Math.abs(Math.sin(ph * (gallop ? 1 : 2))) * (gallop ? 0.05 : 0.015)
+          : 0) -
         sitK * 0.0;
       body.rotation.x = -sitK * 0.52 + (gallop ? Math.sin(ph) * 0.06 : 0);
       body.position.z = -sitK * 0.05;
       const sniff = s.sniff && !sit ? 1 : 0;
-      neck.rotation.x += ((sniff ? 0.95 : sitK * -0.45) - neck.rotation.x) * Math.min(1, dt * 7);
-      head.rotation.y = sniff ? Math.sin(t * 5) * 0.35 : Math.sin(t * 0.7) * 0.08;
+      neck.rotation.x +=
+        ((sniff ? 0.95 : sitK * -0.45) - neck.rotation.x) * Math.min(1, dt * 7);
+      head.rotation.y = sniff
+        ? Math.sin(t * 5) * 0.35
+        : Math.sin(t * 0.7) * 0.08;
       head.rotation.x = sniff ? 0.25 : 0;
       if (s.bark) barkT = (barkT + dt * 4.5) % 1;
       else barkT = 0;
@@ -882,7 +1005,8 @@ export function buildK9(THREE, o = {}) {
           ? 0.22 + Math.sin(t * 9) * 0.05
           : 0.04;
       if (s.bark && barkT < 0.3) head.rotation.x -= 0.25;
-      tail.rotation.y = Math.sin(t * (sit ? 3 : 7)) * (sp > 0.1 || sit ? 0.35 : 0.15);
+      tail.rotation.y =
+        Math.sin(t * (sit ? 3 : 7)) * (sp > 0.1 || sit ? 0.35 : 0.15);
       tail.rotation.x = sp > 3 ? 0.5 : sitK * 0.6;
     },
   };

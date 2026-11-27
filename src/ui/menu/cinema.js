@@ -189,7 +189,9 @@ export function getCinema(game) {
       want = 2.2;
     document.documentElement.style.setProperty(
       '--pm-bar',
-      ar >= want ? '0px' : Math.min(8.5, (1 - ar / want) * 50).toFixed(2) + 'vh',
+      ar >= want
+        ? '0px'
+        : Math.min(8.5, (1 - ar / want) * 50).toFixed(2) + 'vh',
     );
   };
   barH();
@@ -253,7 +255,10 @@ export function getCinema(game) {
         pass.uniforms.tCoc.value = depthRT.texture;
         pass.uniforms.uPixel.value.set(1 / rb.width, 1 / rb.height);
         pass.uniforms.uMaxCoc.value = u.uMaxCoc.value;
-        pass.uniforms.uRadScale.value = Math.max(1.1, (1.35 * rb.width) / Math.max(1, innerWidth));
+        pass.uniforms.uRadScale.value = Math.max(
+          1.1,
+          (1.35 * rb.width) / Math.max(1, innerWidth),
+        );
         pass.uniforms.uAspect.value = rb.width / Math.max(1, rb.height);
       };
     } catch (e) {
@@ -308,7 +313,13 @@ export function getCinema(game) {
   }
 
   // ---- handoff: after end(), blend from the last cinematic pose into whatever camera the game computed this frame
-  const hand = { t: 0, dur: 0, p: new THREE.Vector3(), q: new THREE.Quaternion(), fov: 60 };
+  const hand = {
+    t: 0,
+    dur: 0,
+    p: new THREE.Vector3(),
+    q: new THREE.Quaternion(),
+    fov: 60,
+  };
   function blendIn(dt) {
     if (hand.t >= hand.dur || state.active) return;
     hand.t = Math.min(hand.dur, hand.t + dt);
@@ -367,7 +378,8 @@ export function getCinema(game) {
     // handheld: an operator's slow drift as small rotations (layered incommensurate sines = no visible loop), not a
     // positional wobble; longer lenses magnify it the way a real one does, so it is scaled by the field of view
     shake.t += dt;
-    const amp = (s.handheld ?? 0.6) * (game.uiSettings?.get?.('reducedMotion') ? 0 : 1);
+    const amp =
+      (s.handheld ?? 0.6) * (game.uiSettings?.get?.('reducedMotion') ? 0 : 1);
     const fov = s.fov1 != null ? s.fov + (s.fov1 - s.fov) * k : (s.fov ?? 40);
     cam.position.copy(tmpP);
     cam.up.set(0, 1, 0);
@@ -390,7 +402,9 @@ export function getCinema(game) {
           lens,
       );
       cam.rotateZ(
-        (Math.sin(t * 0.39 + 0.8) * 0.7 + Math.sin(t * 0.97 + 2.4) * 0.3) * 0.0022 * lens,
+        (Math.sin(t * 0.39 + 0.8) * 0.7 + Math.sin(t * 0.97 + 2.4) * 0.3) *
+          0.0022 *
+          lens,
       );
     }
     if (s.roll) cam.rotateZ(s.roll);
@@ -400,10 +414,14 @@ export function getCinema(game) {
     }
     // focus: a point (distance to it), a number, or the look target
     if (s.focus != null)
-      state.focus = typeof s.focus === 'number' ? s.focus : V(s.focus, fp).distanceTo(tmpP);
+      state.focus =
+        typeof s.focus === 'number' ? s.focus : V(s.focus, fp).distanceTo(tmpP);
     else state.focus = tmpL.distanceTo(tmpP);
     if (s.focus1 != null) {
-      const f1 = typeof s.focus1 === 'number' ? s.focus1 : V(s.focus1, fp).distanceTo(tmpP),
+      const f1 =
+          typeof s.focus1 === 'number'
+            ? s.focus1
+            : V(s.focus1, fp).distanceTo(tmpP),
         r = EASE.inOut(Math.min(1, Math.max(0, (k - 0.35) / 0.4)));
       state.focus += (f1 - state.focus) * r;
     }
@@ -536,7 +554,11 @@ export function getCinema(game) {
       if (!st) return true;
       let ok = true;
       for (const t of st.tiles.values()) {
-        if (Math.hypot(t.cx - x, t.cz - z) < r && !t.near && (t.job || t.d < 330)) {
+        if (
+          Math.hypot(t.cx - x, t.cz - z) < r &&
+          !t.near &&
+          (t.job || t.d < 330)
+        ) {
           ok = false;
           break;
         }

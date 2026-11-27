@@ -11,7 +11,13 @@ const STAFF_KIT = {
   hats: [],
   chain: 0,
 };
-const BOUNCER_KIT = { top: [0x0b0b0c], bottom: [0x0b0b0c], shoes: [0x0a0a0a], hats: [], chain: 0 };
+const BOUNCER_KIT = {
+  top: [0x0b0b0c],
+  bottom: [0x0b0b0c],
+  shoes: [0x0a0a0a],
+  hats: [],
+  chain: 0,
+};
 const inHours = (h, [o, c]) => (o < c ? h >= o && h < c : h >= o || h < c);
 
 export function createVenuePeople(game, opts = {}) {
@@ -144,13 +150,31 @@ export function createVenuePeople(game, opts = {}) {
         role === 'clerk')
     )
       applyKit(game, p, STAFF_KIT, (s.seed + live.get(s)?.peds.length) % 97);
-    else if (applyKit && role === 'bouncer') applyKit(game, p, BOUNCER_KIT, s.seed % 89);
+    else if (applyKit && role === 'bouncer')
+      applyKit(game, p, BOUNCER_KIT, s.seed % 89);
     return p;
+  }
+  const STAY = new Set(['flee', 'cower', 'film', 'freeze', 'approach']);
+  function holdPost(s, e) {
+    const p = e.p;
+    p.state = e.state;
+    p.act = e.state;
+    p.stateT = 1e9;
+    p.target = null;
+    p.speed = 0;
+    p.handsUp = false;
+    p.idleStyle = null;
+    s.toWorld(e.poi.x, e.poi.z, v3);
+    p.pos.x = v3.x;
+    p.pos.z = v3.z;
+    p.heading = s.facing + (e.poi.ry || 0);
   }
   function update(s, dt, hour) {
     if (!s.venue || !s.built?.visible) return;
     const P = game.player?.position;
-    if (!P || s.dist > (opts.radius ?? 32)) {
+    // freeRoamOnly (QA Nov 22, the payday loans store): a mission stages its own people here, so none during one
+    const staged = s.venue.freeRoamOnly && !!game.story?.active;
+    if (!P || staged || s.dist > (opts.radius ?? 32)) {
       release(s);
       return;
     }
@@ -162,6 +186,14 @@ export function createVenuePeople(game, opts = {}) {
     for (let i = L.peds.length - 1; i >= 0; i--) {
       const e = L.peds[i],
         p = e.p;
+      // held by a robbery (robbery.js): hands up, cowering or shot at; the robbery hands them back when it ends
+      if (p.robHold && p.active && !p.dead) continue;
+      // staff behind a counter hold their ground when people panic (a drawn gun, a shot): they stay at their post,
+      // where the store robbery (robbery.js) can take over, instead of running off through the shelves
+      if (e.role !== 'guest' && p.active && !p.dead && STAY.has(p.state)) {
+        holdPost(s, e);
+        continue;
+      }
       if (
         !p.active ||
         p.dead ||
@@ -178,17 +210,23 @@ export function createVenuePeople(game, opts = {}) {
       }
     }
     if (s.venue.kind === 'shop' || s.venue.kind === 'grocery')
-      for (const e of L.peds) if (e.role === 'guest' && e.tag === 'browse') wander(s, L, e);
+      for (const e of L.peds)
+        if (e.role === 'guest' && e.tag === 'browse' && !e.p.robHold)
+          wander(s, L, e);
     L.t -= dt;
     if (L.t > 0) return;
     L.t = 0.12; // one person per few frames: dressing a body is not free
     const pois = s.built.pois || [],
       want = cast(s, hour);
     for (const [role, tag, state, n] of want) {
-      const have = L.peds.filter((e) => e.role === role && e.tag === tag).length;
+      const have = L.peds.filter(
+        (e) => e.role === role && e.tag === tag,
+      ).length;
       if (have >= n) continue;
       const free = pois.filter(
-        (q) => (q.tag === tag || (tag === 'barStand' && q.tag === 'stool')) && !L.used.has(q),
+        (q) =>
+          (q.tag === tag || (tag === 'barStand' && q.tag === 'stool')) &&
+          !L.used.has(q),
       );
       if (!free.length) continue;
       let poi = free[Math.floor(Math.random() * free.length)];
@@ -232,7 +270,11 @@ export function createVenuePeople(game, opts = {}) {
     if (e.walk) {
       const W = e.walk,
         P = W.path;
-      while (W.i < P.length - 1 && Math.hypot(P[W.i].x - loc.x, P[W.i].z - loc.z) < 0.45) W.i++;
+      while (
+        W.i < P.length - 1 &&
+        Math.hypot(P[W.i].x - loc.x, P[W.i].z - loc.z) < 0.45
+      )
+        W.i++;
       const end = P[P.length - 1],
         left = Math.hypot(end.x - loc.x, end.z - loc.z);
       if (left < 0.22 || now - W.t0 > 40) {
@@ -283,7 +325,10 @@ export function createVenuePeople(game, opts = {}) {
     if (now < e.next || s.dist > 22) return;
     e.next = now + 5 + Math.random() * 10;
     const pois = (s.built.pois || []).filter(
-      (q) => q.tag === 'browse' && !L.used.has(q) && Math.hypot(q.x - loc.x, q.z - loc.z) > 2.5,
+      (q) =>
+        q.tag === 'browse' &&
+        !L.used.has(q) &&
+        Math.hypot(q.x - loc.x, q.z - loc.z) > 2.5,
     );
     if (!pois.length) return;
     const poi = pois[Math.floor(Math.random() * pois.length)],
@@ -309,6 +354,10 @@ export function createVenuePeople(game, opts = {}) {
     update,
     release,
     live,
-    stats: () => [...live.entries()].map(([s, L]) => ({ store: s.name, people: L.peds.length })),
+    stats: () =>
+      [...live.entries()].map(([s, L]) => ({
+        store: s.name,
+        people: L.peds.length,
+      })),
   };
 }

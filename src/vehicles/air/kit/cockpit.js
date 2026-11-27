@@ -33,7 +33,11 @@ export const COCKPIT_STYLE = {
   heli_rescue: 'heliglass',
   blimp: 'steam',
 };
-const AVIONICS = ['Corvina Avionics', 'Bluewater Instruments', 'Keysline Aerotronics'];
+const AVIONICS = [
+  'Corvina Avionics',
+  'Bluewater Instruments',
+  'Keysline Aerotronics',
+];
 
 // ---------------------------------------------------------------------------------------------- dial faces (canvas atlas)
 function dial(c, cx, cy, r, d) {
@@ -65,7 +69,10 @@ function dial(c, cx, cy, r, d) {
     c.lineWidth = r * (major ? 0.03 : 0.015);
     c.beginPath();
     c.moveTo(Math.cos(a) * r * 0.95, Math.sin(a) * r * 0.95);
-    c.lineTo(Math.cos(a) * r * (major ? 0.8 : 0.87), Math.sin(a) * r * (major ? 0.8 : 0.87));
+    c.lineTo(
+      Math.cos(a) * r * (major ? 0.8 : 0.87),
+      Math.sin(a) * r * (major ? 0.8 : 0.87),
+    );
     c.stroke();
     if (major && (!d.skip || !d.skip(v))) {
       c.font = `600 ${r * 0.17}px "Helvetica Neue", Arial`;
@@ -97,7 +104,8 @@ function dial(c, cx, cy, r, d) {
 const needleAngle = (d, v) =>
   -(
     (d.a0 ?? -150) +
-    ((clamp(v, d.min, d.max) - d.min) / (d.max - d.min)) * ((d.a1 ?? 150) - (d.a0 ?? -150))
+    ((clamp(v, d.min, d.max) - d.min) / (d.max - d.min)) *
+      ((d.a1 ?? 150) - (d.a0 ?? -150))
   ) * DEG;
 
 function attitudeTexture() {
@@ -247,7 +255,15 @@ function drawPFD(c, W, H, s, maker) {
     c.font = `600 ${H * 0.03}px Arial`;
     c.fillText(unit, x + w - 6, H * 0.035);
   };
-  tape(W * 0.03, W * 0.15, s.ias * KT, 10, H * 0.011, (v) => String(Math.round(v)), 'KT');
+  tape(
+    W * 0.03,
+    W * 0.15,
+    s.ias * KT,
+    10,
+    H * 0.011,
+    (v) => String(Math.round(v)),
+    'KT',
+  );
   tape(
     W * 0.8,
     W * 0.17,
@@ -262,7 +278,12 @@ function drawPFD(c, W, H, s, maker) {
   c.fillStyle = 'rgba(20,24,30,0.72)';
   c.fillRect(W * 0.975, H * 0.2, W * 0.025, H * 0.4);
   c.fillStyle = '#7dff8a';
-  c.fillRect(W * 0.975, H * 0.4, W * 0.025, -clamp(fpm / 2000, -1, 1) * H * 0.2);
+  c.fillRect(
+    W * 0.975,
+    H * 0.4,
+    W * 0.025,
+    -clamp(fpm / 2000, -1, 1) * H * 0.2,
+  );
   // heading tape
   const hdg = (((180 - s.heading / DEG) % 360) + 360) % 360;
   c.fillStyle = 'rgba(20,24,30,0.9)';
@@ -308,7 +329,13 @@ function drawMFD(c, W, H, s, heli, def) {
     c.stroke();
     c.strokeStyle = warn ? '#ff4a2a' : '#7dff8a';
     c.beginPath();
-    c.arc(cx, cy, r, Math.PI * 0.8, Math.PI * (0.8 + 1.4 * clamp(frac, 0, 1.05)));
+    c.arc(
+      cx,
+      cy,
+      r,
+      Math.PI * 0.8,
+      Math.PI * (0.8 + 1.4 * clamp(frac, 0, 1.05)),
+    );
     c.stroke();
     c.fillStyle = '#fff';
     c.font = `700 ${r * 0.5}px Arial`;
@@ -421,7 +448,8 @@ export function seatGeos(kind = 'crew') {
     ],
     { ring: 16, stations: 6, capA: true, capB: true },
   );
-  for (const k in cush.geos) out.cushion.push(cush.geos[k].clone().translate(0, -0.08, 0.02));
+  for (const k in cush.geos)
+    out.cushion.push(cush.geos[k].clone().translate(0, -0.08, 0.02));
   const back = loft(
     [
       sec(0, w * 0.96, 0.05, 0.05, 0, 5),
@@ -431,11 +459,16 @@ export function seatGeos(kind = 'crew') {
     ],
     { ring: 16, stations: 8, capA: true, capB: true },
   );
-  const bm = new THREE.Matrix4().makeRotationX(-Math.PI / 2 + 0.2).setPosition(0, -0.1, -0.24);
-  for (const k in back.geos) out.cushion.push(back.geos[k].clone().applyMatrix4(bm));
+  const bm = new THREE.Matrix4()
+    .makeRotationX(-Math.PI / 2 + 0.2)
+    .setPosition(0, -0.1, -0.24);
+  for (const k in back.geos)
+    out.cushion.push(back.geos[k].clone().applyMatrix4(bm));
   if (kind !== 'bench')
     out.cushion.push(
-      new THREE.SphereGeometry(0.11, 12, 8).scale(1, 0.75, 0.42).translate(0, 0.66, -0.36),
+      new THREE.SphereGeometry(0.11, 12, 8)
+        .scale(1, 0.75, 0.42)
+        .translate(0, 0.66, -0.36),
     );
   out.frame.push(
     new THREE.BoxGeometry(w * 1.7, 0.05, 0.42).translate(0, -0.17, 0),
@@ -449,12 +482,18 @@ export function seatGeos(kind = 'crew') {
     new THREE.BoxGeometry(0.045, 0.56, 0.006).applyMatrix4(
       M4([-w * 0.45, 0.2, -0.2], [0.2, 0, -0.08]),
     ),
-    new THREE.BoxGeometry(w * 1.9, 0.045, 0.006).translate(0, -0.02, 0.12).rotateX(-0.2),
+    new THREE.BoxGeometry(w * 1.9, 0.045, 0.006)
+      .translate(0, -0.02, 0.12)
+      .rotateX(-0.2),
   );
   if (kind === 'exec')
     for (const sx of [1, -1])
       out.cushion.push(
-        new THREE.BoxGeometry(0.07, 0.06, 0.34).translate(sx * (w + 0.04), 0.1, -0.02),
+        new THREE.BoxGeometry(0.07, 0.06, 0.34).translate(
+          sx * (w + 0.04),
+          0.1,
+          -0.02,
+        ),
       );
   return out;
 }
@@ -537,7 +576,8 @@ export function buildCockpit({
       ],
       { ring: 16, stations: 6, capA: true, capB: true },
     );
-    for (const k in pod.geos) B.add(pod.geos[k], mPanel, M4([0, panelY, panelZ]));
+    for (const k in pod.geos)
+      B.add(pod.geos[k], mPanel, M4([0, panelY, panelZ]));
     B.add(
       new THREE.BoxGeometry(0.22, panelY - floorY - 0.12, 0.26),
       mPanel,
@@ -549,7 +589,11 @@ export function buildCockpit({
       M4([0, panelY + 0.185, panelZ + 0.02], [-0.25, 0, 0]),
     );
   } else {
-    B.add(new THREE.BoxGeometry(halfW * 2, panelH, 0.05), mPanel, M4([px, panelY, panelZ + 0.025]));
+    B.add(
+      new THREE.BoxGeometry(halfW * 2, panelH, 0.05),
+      mPanel,
+      M4([px, panelY, panelZ + 0.025]),
+    );
     const gs = loft(
       [
         sec(-0.1, halfW * 1.0, 0.012, 0.02, 0, 6),
@@ -559,14 +603,22 @@ export function buildCockpit({
       { ring: 14, stations: 5, capA: true, capB: true },
     );
     for (const k in gs.geos)
-      B.add(gs.geos[k], MAT.leather(0x15161a), M4([px, panelY + panelH / 2 + 0.02, panelZ]));
+      B.add(
+        gs.geos[k],
+        MAT.leather(0x15161a),
+        M4([px, panelY + panelH / 2 + 0.02, panelZ]),
+      );
     B.add(
       new THREE.BoxGeometry(halfW * 2, 0.26, 0.03),
       mTrim,
       M4([px, panelY - panelH / 2 - 0.13, panelZ + 0.1], [0.5, 0, 0]),
     ); // kick panel
     if (!tandem && style !== 'vintage')
-      B.add(new THREE.BoxGeometry(0.2, 0.2, 0.5), mTrim, M4([0, floorY + 0.12, panelZ - 0.22])); // center pedestal
+      B.add(
+        new THREE.BoxGeometry(0.2, 0.2, 0.5),
+        mTrim,
+        M4([0, floorY + 0.12, panelZ - 0.22]),
+      ); // center pedestal
   }
   // ---- gauges
   const perf = def.perf || {},
@@ -586,7 +638,13 @@ export function buildCockpit({
       arcs: heli
         ? [[0, perf.vCruise * KT, '#22c55e']]
         : [
-            [(perf.vStallFlaps || 20) * KT, (perf.vStall || 25) * KT * 1.6, '#f4f4f0', 0.05, 0.84],
+            [
+              (perf.vStallFlaps || 20) * KT,
+              (perf.vStall || 25) * KT * 1.6,
+              '#f4f4f0',
+              0.05,
+              0.84,
+            ],
             [(perf.vStall || 25) * KT, (perf.vCruise || 50) * KT, '#22c55e'],
             [(perf.vCruise || 50) * KT, vne, '#facc15'],
           ],
@@ -673,7 +731,16 @@ export function buildCockpit({
       arcs: [[3, 8, '#22c55e']],
       redline: 9,
     },
-    gm: { label: 'G', unit: 'LOAD', min: -4, max: 8, major: 2, minor: 1, a0: -200, a1: 100 },
+    gm: {
+      label: 'G',
+      unit: 'LOAD',
+      min: -4,
+      max: 8,
+      major: 2,
+      minor: 1,
+      a0: -200,
+      a1: 100,
+    },
     hop: {
       label: 'HOPPER',
       unit: 'x100 L',
@@ -737,11 +804,21 @@ export function buildCockpit({
       );
     g.rotateY(Math.PI);
     B.add(g, faceMat, M4([x, y, faceZ]));
-    B.add(new THREE.TorusGeometry(r * 1.04, r * 0.09, 6, 28), mDark, M4([x, y, faceZ - 0.002]));
-    B.add(new THREE.CircleGeometry(r, 20).rotateY(Math.PI), glassMat, M4([x, y, faceZ - 0.006]));
+    B.add(
+      new THREE.TorusGeometry(r * 1.04, r * 0.09, 6, 28),
+      mDark,
+      M4([x, y, faceZ - 0.002]),
+    );
+    B.add(
+      new THREE.CircleGeometry(r, 20).rotateY(Math.PI),
+      glassMat,
+      M4([x, y, faceZ - 0.006]),
+    );
     for (let i = 0; i < 4; i++)
       B.add(
-        new THREE.CylinderGeometry(r * 0.06, r * 0.06, 0.004, 6).rotateX(Math.PI / 2),
+        new THREE.CylinderGeometry(r * 0.06, r * 0.06, 0.004, 6).rotateX(
+          Math.PI / 2,
+        ),
         mMetal,
         M4([
           x + Math.cos((i * Math.PI) / 2 + 0.785) * r * 1.22,
@@ -753,7 +830,11 @@ export function buildCockpit({
       dial(actx, cx, cy, cell * 0.49, d);
       const mk = (len, wid, get) => {
         const n = new THREE.Mesh(
-          new THREE.BoxGeometry(r * wid, r * len, 0.0015).translate(0, r * len * 0.36, 0),
+          new THREE.BoxGeometry(r * wid, r * len, 0.0015).translate(
+            0,
+            r * len * 0.36,
+            0,
+          ),
           needleMat,
         );
         n.position.set(x, y, faceZ - 0.003);
@@ -768,7 +849,9 @@ export function buildCockpit({
         mk(0.6, 0.07, (s) => s.engines[0] * 10);
       } else mk(0.84, 0.055, opt.get);
       B.add(
-        new THREE.CylinderGeometry(r * 0.09, r * 0.09, 0.004, 10).rotateX(Math.PI / 2),
+        new THREE.CylinderGeometry(r * 0.09, r * 0.09, 0.004, 10).rotateX(
+          Math.PI / 2,
+        ),
         mDark,
         M4([x, y, faceZ - 0.004]),
       );
@@ -815,7 +898,11 @@ export function buildCockpit({
       needleMat,
       M4([x + r * 0.5, y, faceZ - 0.006]),
     );
-    B.add(new THREE.CircleGeometry(r, 20).rotateY(Math.PI), glassMat, M4([x, y, faceZ - 0.008]));
+    B.add(
+      new THREE.CircleGeometry(r, 20).rotateY(Math.PI),
+      glassMat,
+      M4([x, y, faceZ - 0.008]),
+    );
   }
   function hsi(x, y, r) {
     nCell++;
@@ -831,7 +918,11 @@ export function buildCockpit({
     );
     hsiCard.position.set(x, y, faceZ - 0.001);
     group.add(hsiCard);
-    B.add(new THREE.TorusGeometry(r * 1.04, r * 0.09, 6, 28), mDark, M4([x, y, faceZ - 0.002]));
+    B.add(
+      new THREE.TorusGeometry(r * 1.04, r * 0.09, 6, 28),
+      mDark,
+      M4([x, y, faceZ - 0.002]),
+    );
     B.add(
       new THREE.BoxGeometry(r * 0.05, r * 0.5, 0.002),
       new THREE.MeshStandardMaterial({
@@ -850,7 +941,11 @@ export function buildCockpit({
       }),
       M4([x, y, faceZ - 0.004]),
     );
-    B.add(new THREE.CircleGeometry(r, 20).rotateY(Math.PI), glassMat, M4([x, y, faceZ - 0.007]));
+    B.add(
+      new THREE.CircleGeometry(r, 20).rotateY(Math.PI),
+      glassMat,
+      M4([x, y, faceZ - 0.007]),
+    );
   }
   function turnCoord(x, y, r) {
     const { cx, cy } = gauge(null, x, y, r);
@@ -877,7 +972,10 @@ export function buildCockpit({
     actx.fillRect(-13, 54, 2, 26);
     actx.fillRect(11, 54, 2, 26);
     actx.restore();
-    tcPlane = new THREE.Mesh(new THREE.BoxGeometry(r * 1.3, r * 0.07, 0.002), needleMat);
+    tcPlane = new THREE.Mesh(
+      new THREE.BoxGeometry(r * 1.3, r * 0.07, 0.002),
+      needleMat,
+    );
     tcPlane.position.set(x, y, faceZ - 0.003);
     group.add(tcPlane);
     slipBall = new THREE.Mesh(
@@ -892,7 +990,8 @@ export function buildCockpit({
   const gx = style === 'heli' ? 0 : tandem ? 0 : H[0],
     top = panelY + panelH * 0.22,
     bot = panelY - panelH * 0.2,
-    r6 = style === 'heli' ? 0.037 : Math.min(0.041, halfW / (tandem ? 3.6 : 7.4)),
+    r6 =
+      style === 'heli' ? 0.037 : Math.min(0.041, halfW / (tandem ? 3.6 : 7.4)),
     sp = r6 * 2.5;
   const screens = [];
   function screen(x, y, w, h, kind) {
@@ -907,7 +1006,11 @@ export function buildCockpit({
     );
     m.position.set(x, y, faceZ - 0.004);
     group.add(m);
-    B.add(new THREE.BoxGeometry(w + 0.024, h + 0.024, 0.012), mDark, M4([x, y, faceZ + 0.003]));
+    B.add(
+      new THREE.BoxGeometry(w + 0.024, h + 0.024, 0.012),
+      mDark,
+      M4([x, y, faceZ + 0.003]),
+    );
     for (let i = 0; i < 6; i++)
       B.add(
         new THREE.CylinderGeometry(0.006, 0.006, 0.01, 8).rotateX(Math.PI / 2),
@@ -934,7 +1037,13 @@ export function buildCockpit({
       sh = sw * 0.75,
       x0 = style === 'heliglass' && !tandem ? H[0] : gx;
     screen(x0, panelY + 0.01, sw, sh, 'pfd');
-    screen(x0 + (H[0] > 0 ? -1 : 1) * (sw + 0.035), panelY + 0.01, sw, sh, 'mfd');
+    screen(
+      x0 + (H[0] > 0 ? -1 : 1) * (sw + 0.035),
+      panelY + 0.01,
+      sw,
+      sh,
+      'mfd',
+    );
     if (halfW > 0.6) screen(-x0, panelY + 0.01, sw, sh, 'pfd');
     const bx = x0 + (H[0] > 0 ? 1 : -1) * (sw / 2 + 0.05);
     gauge('asi', bx, top - 0.01, 0.027, { get: pw.asi });
@@ -945,11 +1054,19 @@ export function buildCockpit({
     gauge('alt', gx, panelY + 0.02, r6);
     gauge('tach', gx + sp, panelY + 0.02, r6, { get: pw.tach });
     turnCoord(gx - sp * 0.5, panelY - sp * 0.82, r6 * 0.8);
-    gauge(key === 'plane_biplane' ? 'gm' : 'vsi', gx + sp * 0.5, panelY - sp * 0.82, r6 * 0.8, {
-      get: key === 'plane_biplane' ? pw.gm : pw.vsi,
-    });
+    gauge(
+      key === 'plane_biplane' ? 'gm' : 'vsi',
+      gx + sp * 0.5,
+      panelY - sp * 0.82,
+      r6 * 0.8,
+      {
+        get: key === 'plane_biplane' ? pw.gm : pw.vsi,
+      },
+    );
     gauge('oil', gx + sp * 1.5, panelY - sp * 0.82, r6 * 0.62, { get: pw.oil });
-    gauge('fuel', gx - sp * 1.5, panelY - sp * 0.82, r6 * 0.62, { get: pw.fuel });
+    gauge('fuel', gx - sp * 1.5, panelY - sp * 0.82, r6 * 0.62, {
+      get: pw.fuel,
+    });
   } else if (style === 'heli') {
     gauge('asi', -sp * 0.52, top - 0.01, r6, { get: pw.asi });
     attitude(sp * 0.52, top - 0.01, r6 * 0.92);
@@ -983,13 +1100,17 @@ export function buildCockpit({
       gauge('tach', ex, top, er, { get: pw.tach });
       gauge('tq', ex, bot, er, { get: pw.tq });
       if (twin) {
-        gauge('tach', ex - Math.sign(H[0] || 1) * s2, top, er, { get: pw.tach2 });
+        gauge('tach', ex - Math.sign(H[0] || 1) * s2, top, er, {
+          get: pw.tach2,
+        });
         gauge('tq', ex - Math.sign(H[0] || 1) * s2, bot, er, { get: pw.tq2 });
       }
       const fx = ex - Math.sign(H[0] || 1) * s2 * (twin ? 2 : 1);
       gauge('fuel', fx, top, er * 0.8, { get: pw.fuel });
       gauge('oil', fx, bot, er * 0.8, { get: pw.oil });
-      gauge('flap', fx - Math.sign(H[0] || 1) * s2 * 0.9, bot, er * 0.7, { get: pw.flap });
+      gauge('flap', fx - Math.sign(H[0] || 1) * s2 * 0.9, bot, er * 0.7, {
+        get: pw.flap,
+      });
     }
   }
   // ---- radio stack / placards / switches / annunciators (one extra canvas strip)
@@ -1026,9 +1147,20 @@ export function buildCockpit({
   p.fillText(registration, 330, 36);
   p.font = '600 11px Arial';
   p.fillText((def.maker + ' ' + def.name).toUpperCase().slice(0, 28), 330, 54);
-  p.fillText(operatorName ? operatorName.toUpperCase().slice(0, 28) : 'NORMAL CATEGORY', 330, 70);
+  p.fillText(
+    operatorName ? operatorName.toUpperCase().slice(0, 28) : 'NORMAL CATEGORY',
+    330,
+    70,
+  );
   p.fillText(`VNE ${Math.round(vne)} KT`, 330, 84);
-  const ann = ['STALL', heli ? 'LOW RPM' : 'GEAR', 'ENG OUT', 'FIRE', 'LOW FUEL', 'DOOR'];
+  const ann = [
+    'STALL',
+    heli ? 'LOW RPM' : 'GEAR',
+    'ENG OUT',
+    'FIRE',
+    'LOW FUEL',
+    'DOOR',
+  ];
   ann.forEach((a, i) => {
     p.fillStyle = '#1a1b1e';
     p.fillRect(320 + (i % 3) * 62, 100 + Math.floor(i / 3) * 34, 58, 30);
@@ -1040,9 +1172,16 @@ export function buildCockpit({
   });
   p.fillStyle = '#c9c9c4';
   p.font = '600 10px Arial';
-  ['MASTER', 'AVIONICS', 'FUEL PUMP', 'BCN', 'LAND', 'NAV', 'STROBE', 'PITOT'].forEach((s, i) =>
-    p.fillText(s, 10 + i * 62, 246),
-  );
+  [
+    'MASTER',
+    'AVIONICS',
+    'FUEL PUMP',
+    'BCN',
+    'LAND',
+    'NAV',
+    'STROBE',
+    'PITOT',
+  ].forEach((s, i) => p.fillText(s, 10 + i * 62, 246));
   const ptex = new THREE.CanvasTexture(pc);
   ptex.colorSpace = THREE.SRGBColorSpace;
   ptex.anisotropy = 8;
@@ -1079,18 +1218,25 @@ export function buildCockpit({
         pMat,
         M4([
           style.includes('glass') ? -H[0] * 0.0 : 0,
-          style.includes('glass') ? panelY - panelH * 0.33 - 0.0 : panelY + 0.02,
+          style.includes('glass')
+            ? panelY - panelH * 0.33 - 0.0
+            : panelY + 0.02,
           faceZ - 0.002 - (style.includes('glass') ? 0.0 : 0),
         ]),
       );
       for (let i = 0; i < 4; i++)
         for (const sx of [-1, 1])
           B.add(
-            new THREE.CylinderGeometry(0.008, 0.009, 0.014, 10).rotateX(Math.PI / 2),
+            new THREE.CylinderGeometry(0.008, 0.009, 0.014, 10).rotateX(
+              Math.PI / 2,
+            ),
             mKnob,
             M4([
               sx * 0.085,
-              panelY + 0.055 - i * 0.027 - (style.includes('glass') ? panelH * 0.33 + 0.02 : 0),
+              panelY +
+                0.055 -
+                i * 0.027 -
+                (style.includes('glass') ? panelH * 0.33 + 0.02 : 0),
               faceZ - 0.008,
             ]),
           );
@@ -1134,7 +1280,9 @@ export function buildCockpit({
     const sy = panelY - panelH * 0.42;
     B.add(
       uvRect(
-        new THREE.PlaneGeometry(Math.min(0.5, halfW * 1.2), 0.012).rotateY(Math.PI),
+        new THREE.PlaneGeometry(Math.min(0.5, halfW * 1.2), 0.012).rotateY(
+          Math.PI,
+        ),
         4 / 512,
         236 / 256,
         500 / 512,
@@ -1162,7 +1310,9 @@ export function buildCockpit({
     if (!tandem)
       for (let i = 0; i < 14; i++)
         B.add(
-          new THREE.CylinderGeometry(0.0055, 0.0055, 0.012, 8).rotateX(Math.PI / 2),
+          new THREE.CylinderGeometry(0.0055, 0.0055, 0.012, 8).rotateX(
+            Math.PI / 2,
+          ),
           mKnob,
           M4([
             -gx * 1.0 - 0.14 + (i % 7) * 0.02 + (gx === 0 ? halfW * 0.6 : 0),
@@ -1188,12 +1338,20 @@ export function buildCockpit({
   B.add(
     new THREE.SphereGeometry(0.028, 14, 10),
     new THREE.MeshStandardMaterial({ map: cmpTex, roughness: 0.3 }),
-    M4([0, panelY + panelH / 2 + (style === 'heli' ? 0.07 : 0.075), panelZ - 0.03]),
+    M4([
+      0,
+      panelY + panelH / 2 + (style === 'heli' ? 0.07 : 0.075),
+      panelZ - 0.03,
+    ]),
   );
   B.add(
     new THREE.BoxGeometry(0.07, 0.065, 0.06),
     mDark,
-    M4([0, panelY + panelH / 2 + (style === 'heli' ? 0.07 : 0.075), panelZ - 0.01]),
+    M4([
+      0,
+      panelY + panelH / 2 + (style === 'heli' ? 0.07 : 0.075),
+      panelZ - 0.01,
+    ]),
   );
   if (!traffic) {
     B.add(
@@ -1246,10 +1404,18 @@ export function buildCockpit({
       const wheelG = new THREE.Group();
       wheelG.add(
         new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.016, 8), mKnob),
-        new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.05, 0.02).translate(0, 0, -0.27), mKnob),
+        new THREE.Mesh(
+          new THREE.BoxGeometry(0.07, 0.05, 0.02).translate(0, 0, -0.27),
+          mKnob,
+        ),
       );
       y.add(shaft, wheelG);
-      controls.sticks.push({ type: 'yoke', node: y, wheel: wheelG, z0: y.position.z });
+      controls.sticks.push({
+        type: 'yoke',
+        node: y,
+        wheel: wheelG,
+        z0: y.position.z,
+      });
     } else {
       const st = new THREE.Group();
       st.position.set(hx, floorY + 0.02, hz + 0.3);
@@ -1267,12 +1433,20 @@ export function buildCockpit({
               new THREE.Vector3(0, 0.25, 0),
               new THREE.Vector3(0, 0.44, -0.015),
             ]);
-      st.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 12, 0.012, 8), mMetal));
-      const grip = new THREE.Mesh(new THREE.CapsuleGeometry(0.02, 0.09, 4, 10), mKnob);
+      st.add(
+        new THREE.Mesh(new THREE.TubeGeometry(curve, 12, 0.012, 8), mMetal),
+      );
+      const grip = new THREE.Mesh(
+        new THREE.CapsuleGeometry(0.02, 0.09, 4, 10),
+        mKnob,
+      );
       grip.position.set(0, 0.49, ctrlKind === 'cyclic' ? -0.045 : -0.018);
       grip.rotation.x = -0.2;
       st.add(grip);
-      const boot = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.08, 10), MAT.leather(0x111214));
+      const boot = new THREE.Mesh(
+        new THREE.ConeGeometry(0.05, 0.08, 10),
+        MAT.leather(0x111214),
+      );
       boot.position.y = 0.03;
       st.add(boot);
       controls.sticks.push({ type: 'stick', node: st });
@@ -1283,7 +1457,11 @@ export function buildCockpit({
       pd.add(
         new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.12, 0.012), MAT.tread()),
         new THREE.Mesh(
-          new THREE.CylinderGeometry(0.01, 0.01, 0.2, 6).translate(0, -0.1, 0.02),
+          new THREE.CylinderGeometry(0.01, 0.01, 0.2, 6).translate(
+            0,
+            -0.1,
+            0.02,
+          ),
           mMetal,
         ),
       );
@@ -1307,7 +1485,10 @@ export function buildCockpit({
             .translate(0, 0, 0.5),
           mKnob,
         ),
-        new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.04, 0.06).translate(0, 0.01, 0.59), mDark),
+        new THREE.Mesh(
+          new THREE.BoxGeometry(0.05, 0.04, 0.06).translate(0, 0.01, 0.59),
+          mDark,
+        ),
       );
       group.add(col);
       controls.collectives.push(col);
@@ -1329,7 +1510,10 @@ export function buildCockpit({
       if (quad && !tandem) {
         t.position.set(tx, floorY + 0.22, panelZ - 0.3);
         t.add(
-          new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.16, 0.012).translate(0, 0.08, 0), mMetal),
+          new THREE.Mesh(
+            new THREE.BoxGeometry(0.012, 0.16, 0.012).translate(0, 0.08, 0),
+            mMetal,
+          ),
           new THREE.Mesh(
             new THREE.CylinderGeometry(0.018, 0.018, 0.034, 10)
               .rotateZ(Math.PI / 2)
@@ -1341,8 +1525,14 @@ export function buildCockpit({
       } else if (tandem) {
         t.position.set(tx, H[1] + 0.22, H[2] + 0.3);
         t.add(
-          new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.012, 0.14).translate(0, 0, 0), mMetal),
-          new THREE.Mesh(new THREE.SphereGeometry(0.02, 10, 8).translate(0, 0.02, 0.07), mKnob),
+          new THREE.Mesh(
+            new THREE.BoxGeometry(0.012, 0.012, 0.14).translate(0, 0, 0),
+            mMetal,
+          ),
+          new THREE.Mesh(
+            new THREE.SphereGeometry(0.02, 10, 8).translate(0, 0.02, 0.07),
+            mKnob,
+          ),
         );
         dyn.levers.push({ node: t, type: 'slide', i, z0: t.position.z });
       } else {
@@ -1366,7 +1556,11 @@ export function buildCockpit({
       group.add(t);
     }
     if (quad && !tandem)
-      B.add(new THREE.BoxGeometry(0.16, 0.05, 0.2), mPanel, M4([0, floorY + 0.235, panelZ - 0.3]));
+      B.add(
+        new THREE.BoxGeometry(0.16, 0.05, 0.2),
+        mPanel,
+        M4([0, floorY + 0.235, panelZ - 0.3]),
+      );
   }
   B.finish({ shadows: false });
   atlas.needsUpdate = true;
@@ -1403,7 +1597,8 @@ export function buildCockpit({
           nv = cur + (v - cur) * (q.d.label === 'ALT' ? 1 : k);
         q.n.userData.v = nv;
         q.n.rotation.z =
-          needleAngle(q.d, q.d.label === 'ALT' ? v : nv) + (q.d.label === 'ALT' ? 0 : 0);
+          needleAngle(q.d, q.d.label === 'ALT' ? v : nv) +
+          (q.d.label === 'ALT' ? 0 : 0);
         if (q.d.label === 'ALT') q.n.rotation.z = -(v / 10) * Math.PI * 2;
       }
       if (attBall) {
@@ -1414,7 +1609,8 @@ export function buildCockpit({
       if (tcPlane) tcPlane.rotation.z = clamp(-s.rollAtt * 0.55, -0.6, 0.6);
       if (slipBall)
         slipBall.position.x =
-          slipBall.userData.x + clamp(s.slip * 2.2, -1, 1) * slipBall.userData.r * 0.5;
+          slipBall.userData.x +
+          clamp(s.slip * 2.2, -1, 1) * slipBall.userData.r * 0.5;
       for (const c of controls.sticks) {
         if (c.type === 'yoke') {
           c.node.position.z = c.z0 - s.pitch * 0.05;
@@ -1424,12 +1620,15 @@ export function buildCockpit({
           c.node.rotation.z = -s.roll * 0.22;
         }
       }
-      for (const pd of controls.pedals) pd.node.position.z = pd.z0 + pd.sx * s.yaw * 0.05;
+      for (const pd of controls.pedals)
+        pd.node.position.z = pd.z0 + pd.sx * s.yaw * 0.05;
       for (const c of controls.collectives) c.rotation.x = -s.collective * 0.42;
       for (const l of dyn.levers) {
         const th = s.throttle;
         if (l.type === 'quad') l.node.rotation.x = lerp(-0.55, 0.55, th);
-        else l.node.position.z = l.z0 + (l.type === 'slide' ? th * 0.1 : -0.02 + th * 0.07);
+        else
+          l.node.position.z =
+            l.z0 + (l.type === 'slide' ? th * 0.1 : -0.02 + th * 0.07);
       }
       const flags = [
         s.stall > 0.5,
@@ -1449,7 +1648,8 @@ export function buildCockpit({
       if (tDraw <= 0 && screens.length) {
         tDraw = 0.09;
         for (const sc of screens) {
-          if (sc.kind === 'pfd') drawPFD(sc.ctx, sc.c.width, sc.c.height, s, maker);
+          if (sc.kind === 'pfd')
+            drawPFD(sc.ctx, sc.c.width, sc.c.height, s, maker);
           else drawMFD(sc.ctx, sc.c.width, sc.c.height, s, heli, def);
           sc.t.needsUpdate = true;
         }

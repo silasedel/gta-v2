@@ -61,7 +61,13 @@ function warehouseFacade(renderer) {
     t.anisotropy = 4;
     return t;
   };
-  return { map: mk(c, true), emissive: mk(e, true), rm: null, tileW: 24, tileH: 12 };
+  return {
+    map: mk(c, true),
+    emissive: mk(e, true),
+    rm: null,
+    tileW: 24,
+    tileH: 12,
+  };
 }
 
 export async function createMaterials(renderer) {
@@ -125,7 +131,11 @@ export async function createMaterials(renderer) {
       normalMap: plaster.normalMap,
       normalScale: new THREE.Vector2(0.4, 0.4),
     }),
-    metal: new THREE.MeshStandardMaterial({ color: 0x3b4046, roughness: 0.45, metalness: 0.8 }),
+    metal: new THREE.MeshStandardMaterial({
+      color: 0x3b4046,
+      roughness: 0.45,
+      metalness: 0.8,
+    }),
     markings: new THREE.MeshStandardMaterial({
       vertexColors: true,
       roughness: 0.75,
@@ -133,7 +143,10 @@ export async function createMaterials(renderer) {
       polygonOffsetFactor: -2,
       polygonOffsetUnits: -2,
     }),
-    neon: new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }),
+    neon: new THREE.MeshBasicMaterial({
+      vertexColors: true,
+      toneMapped: false,
+    }),
     far: new THREE.MeshStandardMaterial({
       vertexColors: true,
       roughness: 0.8,
@@ -284,7 +297,8 @@ export async function createMaterials(renderer) {
     color: 0xb8d498,
   });
   M.shaft = new THREE.MeshStandardMaterial({ color: 0x5f8f3a, roughness: 0.6 });
-  for (const m of [M.trunk, M.royalTrunk, M.shaft]) m.onBeforeCompile = windPatch(false);
+  for (const m of [M.trunk, M.royalTrunk, M.shaft])
+    m.onBeforeCompile = windPatch(false);
   M.frond.onBeforeCompile = windPatch(true);
   M.frondDepth = new THREE.MeshDepthMaterial({
     depthPacking: THREE.RGBADepthPacking,
@@ -293,7 +307,9 @@ export async function createMaterials(renderer) {
     side: THREE.DoubleSide,
   });
   M.frondDepth.onBeforeCompile = windPatch(true);
-  M.trunkDepth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+  M.trunkDepth = new THREE.MeshDepthMaterial({
+    depthPacking: THREE.RGBADepthPacking,
+  });
   M.trunkDepth.onBeforeCompile = windPatch(false);
 
   {
@@ -303,33 +319,36 @@ export async function createMaterials(renderer) {
     c.height = 512;
     const x = c.getContext('2d');
     const gr = rng(4242);
-    ['ZEPH', 'K-ROW', 'SOLO', 'MANGO', 'VYBE', 'NOVA', 'RAZ', 'OKE'].forEach((t2, i) => {
-      const X = (i % 4) * 256 + 128,
-        Y = Math.floor(i / 4) * 256 + 128,
-        c1 = `hsl(${(gr() * 360) | 0},90%,60%)`,
-        c2 = `hsl(${(gr() * 360) | 0},90%,55%)`;
-      x.save();
-      x.translate(X, Y);
-      x.rotate((gr() - 0.5) * 0.35);
-      x.font = `bold ${t2.length > 4 ? 58 : 72}px "Arial Black", Impact, sans-serif`;
-      x.textAlign = 'center';
-      x.textBaseline = 'middle';
-      x.lineJoin = 'round';
-      x.lineWidth = 16;
-      x.strokeStyle = '#111';
-      x.strokeText(t2, 0, 0);
-      const g = x.createLinearGradient(0, -36, 0, 36);
-      g.addColorStop(0, c1);
-      g.addColorStop(1, c2);
-      x.fillStyle = g;
-      x.fillText(t2, 0, 0);
-      x.lineWidth = 3;
-      x.strokeStyle = '#fff';
-      x.strokeText(t2, -2, -2);
-      x.fillStyle = c2;
-      for (let k = 0; k < 5; k++) x.fillRect(-90 + gr() * 180, 26, 3, 10 + gr() * 34);
-      x.restore();
-    });
+    ['ZEPH', 'K-ROW', 'SOLO', 'MANGO', 'VYBE', 'NOVA', 'RAZ', 'OKE'].forEach(
+      (t2, i) => {
+        const X = (i % 4) * 256 + 128,
+          Y = Math.floor(i / 4) * 256 + 128,
+          c1 = `hsl(${(gr() * 360) | 0},90%,60%)`,
+          c2 = `hsl(${(gr() * 360) | 0},90%,55%)`;
+        x.save();
+        x.translate(X, Y);
+        x.rotate((gr() - 0.5) * 0.35);
+        x.font = `bold ${t2.length > 4 ? 58 : 72}px "Arial Black", Impact, sans-serif`;
+        x.textAlign = 'center';
+        x.textBaseline = 'middle';
+        x.lineJoin = 'round';
+        x.lineWidth = 16;
+        x.strokeStyle = '#111';
+        x.strokeText(t2, 0, 0);
+        const g = x.createLinearGradient(0, -36, 0, 36);
+        g.addColorStop(0, c1);
+        g.addColorStop(1, c2);
+        x.fillStyle = g;
+        x.fillText(t2, 0, 0);
+        x.lineWidth = 3;
+        x.strokeStyle = '#fff';
+        x.strokeText(t2, -2, -2);
+        x.fillStyle = c2;
+        for (let k = 0; k < 5; k++)
+          x.fillRect(-90 + gr() * 180, 26, 3, 10 + gr() * 34);
+        x.restore();
+      },
+    );
     const tx = new THREE.CanvasTexture(c);
     tx.colorSpace = THREE.SRGBColorSpace;
     M.graffiti = new THREE.MeshStandardMaterial({
@@ -368,7 +387,8 @@ export async function createMaterials(renderer) {
     x.fillRect(0, 0, S, S);
     for (let i = 0; i < 4; i++)
       for (let j = 0; j < 4; j++) {
-        x.fillStyle = (i + j) % 2 ? 'rgba(255,250,240,0.35)' : 'rgba(205,190,170,0.25)';
+        x.fillStyle =
+          (i + j) % 2 ? 'rgba(255,250,240,0.35)' : 'rgba(205,190,170,0.25)';
         x.fillRect(i * 256, j * 256, 256, 256);
       }
     const chips = [
@@ -671,7 +691,15 @@ export async function createMaterials(renderer) {
       for (let k = 0; k < 9; k++) {
         o.fillStyle = `hsl(40,${40 + r3() * 20}%,${62 + r3() * 15}%)`;
         o.beginPath();
-        o.ellipse(bx + lean + (r3() - 0.5) * 30 + k * lean * 0.02, top + k * 9, 4, 8, 0.3, 0, 7);
+        o.ellipse(
+          bx + lean + (r3() - 0.5) * 30 + k * lean * 0.02,
+          top + k * 9,
+          4,
+          8,
+          0.3,
+          0,
+          7,
+        );
         o.fill();
       }
     }
@@ -775,7 +803,8 @@ export async function createMaterials(renderer) {
           x.lineWidth = 1 + r() * 2;
           x.beginPath();
           x.moveTo(0, yy);
-          for (let k = 0; k <= 8; k++) x.lineTo((k * n) / 8, yy + Math.sin(k * 0.9 + i) * 3);
+          for (let k = 0; k <= 8; k++)
+            x.lineTo((k * n) / 8, yy + Math.sin(k * 0.9 + i) * 3);
           x.stroke();
         }
         for (let i = 0; i < 6; i++) {
@@ -823,15 +852,34 @@ export async function createMaterials(renderer) {
     const ATL = {
       color: tl.load(base + 'props_color.jpg', undefined, undefined, () => {}),
       rough: tl.load(base + 'props_rough.jpg', undefined, undefined, () => {}),
-      normal: tl.load(base + 'props_normal.jpg', undefined, undefined, () => {}),
+      normal: tl.load(
+        base + 'props_normal.jpg',
+        undefined,
+        undefined,
+        () => {},
+      ),
     };
     ATL.color.colorSpace = THREE.SRGBColorSpace;
     for (const t of Object.values(ATL)) {
       t.anisotropy = maxAniso;
       t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
     }
-    const CELL = { paint: 0, metal: 1, rust: 2, wood: 3, concrete: 4, plaster: 5, ribs: 2 };
-    M.detail = (mat, kind = 'metal', scale = 0.8, strength = 0.9, normalK = 1.4) => {
+    const CELL = {
+      paint: 0,
+      metal: 1,
+      rust: 2,
+      wood: 3,
+      concrete: 4,
+      plaster: 5,
+      ribs: 2,
+    };
+    M.detail = (
+      mat,
+      kind = 'metal',
+      scale = 0.8,
+      strength = 0.9,
+      normalK = 1.4,
+    ) => {
       const tex = TEX[kind] || TEX.metal,
         prev = mat.onBeforeCompile,
         cell = CELL[kind] ?? 1;
@@ -844,7 +892,9 @@ export async function createMaterials(renderer) {
         sh.uniforms.uAtlR = { value: ATL.rough };
         sh.uniforms.uAtlN = { value: ATL.normal };
         sh.uniforms.uDetN = { value: normalK };
-        sh.uniforms.uCell = { value: new THREE.Vector2(cell % 3, Math.floor(cell / 3)) };
+        sh.uniforms.uCell = {
+          value: new THREE.Vector2(cell % 3, Math.floor(cell / 3)),
+        };
         sh.vertexShader =
           'varying vec3 vDetP;\nvarying vec3 vDetN;\n' +
           sh.vertexShader.replace(
@@ -938,15 +988,28 @@ export async function createMaterials(renderer) {
   });
   let t = 0;
   const night = (h) =>
-    h >= 19.5 || h < 6 ? 1 : h > 18.6 ? (h - 18.6) / 0.9 : h < 7 ? 1 - (h - 6) : 0;
+    h >= 19.5 || h < 6
+      ? 1
+      : h > 18.6
+        ? (h - 18.6) / 0.9
+        : h < 7
+          ? 1 - (h - 6)
+          : 0;
   const duskF = (h) =>
-    h >= 18.0 ? Math.min(1, (h - 18.0) / 0.5) : h < 6.2 ? 1 : h < 6.7 ? (6.7 - h) / 0.5 : 0;
+    h >= 18.0
+      ? Math.min(1, (h - 18.0) / 0.5)
+      : h < 6.2
+        ? 1
+        : h < 6.7
+          ? (6.7 - h) / 0.5
+          : 0;
   function update(dt, hour) {
     t += dt;
     const n = night(hour),
       dusk = duskF(hour);
     winU.uWinTime.value = t;
-    winU.uWinDensity.value = hour >= 17 || hour < 0.5 ? 0.85 : hour < 5 ? 0.45 : 0.6;
+    winU.uWinDensity.value =
+      hour >= 17 || hour < 0.5 ? 0.85 : hour < 5 ? 0.45 : 0.6;
     windU.uWindTime.value = t;
     windU.uGust.value =
       0.25 +
@@ -969,7 +1032,11 @@ export async function createMaterials(renderer) {
     M.neon.color.setScalar(1 + 2.4 * dusk);
     M.bulb.color.setRGB(1, 0.85, 0.63).multiplyScalar(0.3 + 3.2 * dusk);
     const blink = t % 1.6 < 0.25;
-    M.beacon.color.setRGB(blink ? 4 : 0.25, blink ? 0.2 : 0.02, blink ? 0.2 : 0.02);
+    M.beacon.color.setRGB(
+      blink ? 4 : 0.25,
+      blink ? 0.2 : 0.02,
+      blink ? 0.2 : 0.02,
+    );
     return { n, dusk };
   }
   return { M, F, update };

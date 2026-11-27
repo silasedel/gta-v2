@@ -13,5 +13,9 @@ export function prof(label, fn) {
 }
 export function note(label, d) {
   if (PROF.on && d > 2)
-    PROF.list.push([label, Math.round(d * 10) / 10, Math.round(performance.now())]);
+    PROF.list.push([
+      label,
+      Math.round(d * 10) / 10,
+      Math.round(performance.now()),
+    ]);
 }

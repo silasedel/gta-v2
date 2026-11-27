@@ -44,5 +44,6 @@ await withBrowser({ width: 1280, height: 800, maxSeconds: 700 }, async (b) => {
   await b.sleep(25000);
   console.log('rain', await b.eval(M));
   await b.screenshot(`${D}/beach_rain.jpg`);
-  if (b.errors.length) console.log('ERRORS', [...new Set(b.errors)].slice(0, 10).join('\n'));
+  if (b.errors.length)
+    console.log('ERRORS', [...new Set(b.errors)].slice(0, 10).join('\n'));
 });

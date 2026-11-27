@@ -99,7 +99,11 @@ class Builder {
     this.rect = rect;
   }
   v(x, y, z, nx, ny, nz, c, u, v, pat, em) {
-    this.P.push(x / (this.W / 2), (y - this.H / 2) / (this.H / 2), 1 + (2 * z) / this.D);
+    this.P.push(
+      x / (this.W / 2),
+      (y - this.H / 2) / (this.H / 2),
+      1 + (2 * z) / this.D,
+    );
     this.G.push(x, y, z);
     this.N.push(nx, ny, nz);
     this.C.push(c[0], c[1], c[2]);
@@ -112,7 +116,19 @@ class Builder {
     const q = [a, b, c, a, c, d],
       t = [uv[0], uv[1], uv[2], uv[0], uv[2], uv[3]];
     for (let i = 0; i < 6; i++)
-      this.v(q[i][0], q[i][1], q[i][2], n[0], n[1], n[2], col, t[i][0], t[i][1], pat, em);
+      this.v(
+        q[i][0],
+        q[i][1],
+        q[i][2],
+        n[0],
+        n[1],
+        n[2],
+        col,
+        t[i][0],
+        t[i][1],
+        pat,
+        em,
+      );
   }
   // axis-aligned box from min corner; side: per-face pattern override { top, front }
   box(x, y, z, w, h, d, col, pat = 0, em = 0, o = {}) {
@@ -138,9 +154,39 @@ class Builder {
             [a, b],
             [0, b],
           ];
-    this.quad([x, y, z1], [x1, y, z1], [x1, y1, z1], [x, y1, z1], [0, 0, 1], cf, uvq(w, h), pf, ef); // front (+z, faces the window)
-    this.quad([x1, y, z], [x, y, z], [x, y1, z], [x1, y1, z], [0, 0, -1], col, uvq(w, h), pat, em);
-    this.quad([x, y, z], [x, y, z1], [x, y1, z1], [x, y1, z], [-1, 0, 0], col, uvq(d, h), pat, em);
+    this.quad(
+      [x, y, z1],
+      [x1, y, z1],
+      [x1, y1, z1],
+      [x, y1, z1],
+      [0, 0, 1],
+      cf,
+      uvq(w, h),
+      pf,
+      ef,
+    ); // front (+z, faces the window)
+    this.quad(
+      [x1, y, z],
+      [x, y, z],
+      [x, y1, z],
+      [x1, y1, z],
+      [0, 0, -1],
+      col,
+      uvq(w, h),
+      pat,
+      em,
+    );
+    this.quad(
+      [x, y, z],
+      [x, y, z1],
+      [x, y1, z1],
+      [x, y1, z],
+      [-1, 0, 0],
+      col,
+      uvq(d, h),
+      pat,
+      em,
+    );
     this.quad(
       [x1, y, z1],
       [x1, y, z],
@@ -163,7 +209,17 @@ class Builder {
       pt,
       em,
     );
-    this.quad([x, y, z], [x1, y, z], [x1, y, z1], [x, y, z1], [0, -1, 0], col, uvq(w, d), pat, em);
+    this.quad(
+      [x, y, z],
+      [x1, y, z],
+      [x1, y, z1],
+      [x, y, z1],
+      [0, -1, 0],
+      col,
+      uvq(w, d),
+      pat,
+      em,
+    );
   }
   cyl(cx, y, cz, r, h, col, pat = 0, em = 0, seg = 8) {
     for (let i = 0; i < seg; i++) {
@@ -314,7 +370,18 @@ function picture(B, r, x, y, w, h, onBack = true, sideX = 0) {
     art = [r(), r(), r()];
   if (onBack) {
     B.box(x, y, -B.D + 0.02, w, h, 0.03, fr);
-    B.box(x + 0.04, y + 0.04, -B.D + 0.05, w - 0.08, h - 0.08, 0.01, art, 6, 0, { unit: true });
+    B.box(
+      x + 0.04,
+      y + 0.04,
+      -B.D + 0.05,
+      w - 0.08,
+      h - 0.08,
+      0.01,
+      art,
+      6,
+      0,
+      { unit: true },
+    );
   } else {
     const X = sideX < 0 ? -B.W / 2 + 0.02 : B.W / 2 - 0.05;
     B.box(X, y, x, 0.03, h, w, fr);
@@ -377,7 +444,16 @@ function sofa(B, r, x, z, w, faceFront = true) {
   B.box(x, 0.1, z, 0.18, 0.55, d, mul(c, 0.85), 3);
   B.box(x + w - 0.18, 0.1, z, 0.18, 0.55, d, mul(c, 0.85), 3);
   for (let k = 0; k < 2; k++)
-    B.box(x + 0.25 + k * (w - 0.9), 0.44, z + 0.25, 0.4, 0.34, 0.14, hsl(r(), 0.5, 0.5), 11);
+    B.box(
+      x + 0.25 + k * (w - 0.9),
+      0.44,
+      z + 0.25,
+      0.4,
+      0.34,
+      0.14,
+      hsl(r(), 0.5, 0.5),
+      11,
+    );
 }
 function bed(B, r, x, z, w, headAtBack = true) {
   const sheet = r() < 0.6 ? WHITE : hsl(r(), 0.3, 0.6),
@@ -385,8 +461,26 @@ function bed(B, r, x, z, w, headAtBack = true) {
     hb = r() < 0.5 ? WOODS[(r() * 5) | 0] : hsl(r(), 0.2, 0.4),
     L = 2.05;
   B.box(x, 0.12, z, w, 0.4, L, sheet, 3);
-  B.box(x - 0.03, 0.12, z + L * 0.38, w + 0.06, 0.44, L * 0.62, cover, r() < 0.4 ? 11 : 3);
-  B.box(x - 0.05, 0, headAtBack ? z - 0.08 : z + L, w + 0.1, 1.15 + r() * 0.35, 0.08, hb, 12);
+  B.box(
+    x - 0.03,
+    0.12,
+    z + L * 0.38,
+    w + 0.06,
+    0.44,
+    L * 0.62,
+    cover,
+    r() < 0.4 ? 11 : 3,
+  );
+  B.box(
+    x - 0.05,
+    0,
+    headAtBack ? z - 0.08 : z + L,
+    w + 0.1,
+    1.15 + r() * 0.35,
+    0.08,
+    hb,
+    12,
+  );
   for (let k = 0; k < (w > 1.3 ? 2 : 1); k++)
     B.box(
       x + 0.1 + k * (w / 2),
@@ -434,10 +528,16 @@ function diningSet(B, r, x, z, n) {
       B.box(cx - 0.2, 0.42, cz, 0.4, 0.05, 0.4, cc);
       B.box(cx - 0.2, 0.42, s < 0 ? cz : cz + 0.36, 0.4, 0.5, 0.04, cc);
     }
-  if (r() < 0.6) B.cyl(x + w / 2, 0.77, z + 0.42, 0.12, 0.16, hsl(r(), 0.6, 0.5));
+  if (r() < 0.6)
+    B.cyl(x + w / 2, 0.77, z + 0.42, 0.12, 0.16, hsl(r(), 0.6, 0.5));
 }
 function kitchenWall(B, r, x0, x1, z) {
-  const cab = r() < 0.55 ? WHITE : r() < 0.5 ? WOODS[(r() * 5) | 0] : hsl(r(), 0.3, 0.35),
+  const cab =
+      r() < 0.55
+        ? WHITE
+        : r() < 0.5
+          ? WOODS[(r() * 5) | 0]
+          : hsl(r(), 0.3, 0.35),
     top = r() < 0.5 ? [0.2, 0.2, 0.22] : [0.85, 0.83, 0.8],
     w = x1 - x0;
   B.box(x0, 0, z, w, 0.88, 0.6, cab, 12);
@@ -466,20 +566,48 @@ function desk(B, r, x, z, w, monitors = 1, faceBack = true) {
   B.box(x + w - 0.04, 0, z, 0.04, 0.7, 0.7, mul(c, 0.7));
   for (let k = 0; k < monitors; k++) {
     const mx = x + w / 2 - monitors * 0.3 + k * 0.6 + 0.04;
-    B.box(mx, 0.86, z + (faceBack ? 0.12 : 0.5), 0.52, 0.32, 0.03, [0.05, 0.05, 0.06], 0, 0, {
-      front: faceBack ? 8 : 0,
-      frontCol: hsl(0.5 + r() * 0.25, 0.4, 0.65),
-      frontEm: faceBack ? 1 : 0,
-      unit: true,
-    });
-    B.box(mx + 0.23, 0.74, z + (faceBack ? 0.13 : 0.51), 0.06, 0.12, 0.03, [0.1, 0.1, 0.1]);
+    B.box(
+      mx,
+      0.86,
+      z + (faceBack ? 0.12 : 0.5),
+      0.52,
+      0.32,
+      0.03,
+      [0.05, 0.05, 0.06],
+      0,
+      0,
+      {
+        front: faceBack ? 8 : 0,
+        frontCol: hsl(0.5 + r() * 0.25, 0.4, 0.65),
+        frontEm: faceBack ? 1 : 0,
+        unit: true,
+      },
+    );
+    B.box(
+      mx + 0.23,
+      0.74,
+      z + (faceBack ? 0.13 : 0.51),
+      0.06,
+      0.12,
+      0.03,
+      [0.1, 0.1, 0.1],
+    );
   }
   const cz = faceBack ? z + 0.85 : z - 0.55,
     cc = r() < 0.6 ? [0.08, 0.08, 0.09] : hsl(r(), 0.5, 0.35);
   B.box(x + w / 2 - 0.24, 0.42, cz, 0.48, 0.08, 0.46, cc);
   B.box(x + w / 2 - 0.22, 0.5, faceBack ? cz + 0.4 : cz, 0.44, 0.55, 0.06, cc);
   B.cyl(x + w / 2, 0, cz + 0.23, 0.04, 0.42, [0.2, 0.2, 0.2]);
-  if (r() < 0.5) B.box(x + 0.1, 0.74, z + 0.15, 0.3, 0.03 + r() * 0.2, 0.22, hsl(r(), 0.3, 0.6));
+  if (r() < 0.5)
+    B.box(
+      x + 0.1,
+      0.74,
+      z + 0.15,
+      0.3,
+      0.03 + r() * 0.2,
+      0.22,
+      hsl(r(), 0.3, 0.6),
+    );
 }
 function person(B, r, x, z, sitting = false) {
   const skin = hsl(0.07, 0.35, 0.3 + r() * 0.35),
@@ -492,7 +620,15 @@ function person(B, r, x, z, sitting = false) {
   }
   B.box(x - 0.19, y, z - 0.11, 0.38, 0.6, 0.22, top);
   B.box(x - 0.1, y + 0.62, z - 0.1, 0.2, 0.24, 0.2, skin);
-  B.box(x - 0.11, y + 0.78, z - 0.11, 0.22, 0.1, 0.22, hsl(0.08, 0.3, 0.05 + r() * 0.3));
+  B.box(
+    x - 0.11,
+    y + 0.78,
+    z - 0.11,
+    0.22,
+    0.1,
+    0.22,
+    hsl(0.08, 0.3, 0.05 + r() * 0.3),
+  );
 }
 function ceilingFan(B, r, x, z) {
   const H = B.H;
@@ -558,7 +694,8 @@ function shelfWall(B, r, x, y, w) {
 function windowBack(B, r, x, y, w, h) {
   B.box(x, y, -B.D + 0.01, w, h, 0.03, [0.06, 0.08, 0.14]);
   B.box(x - 0.04, y - 0.04, -B.D + 0.005, w + 0.08, h + 0.08, 0.02, WHITE);
-  if (r() < 0.6) B.box(x, y + h * 0.5, -B.D + 0.04, w, h * 0.5, 0.01, [0.85, 0.84, 0.8], 9);
+  if (r() < 0.6)
+    B.box(x, y + h * 0.5, -B.D + 0.04, w, h * 0.5, 0.01, [0.85, 0.84, 0.8], 9);
 }
 
 // ---- room templates ----
@@ -580,7 +717,11 @@ function residential(B, r, i) {
               ? hsl(0.45 + r() * 0.2, 0.3, 0.6)
               : [0.7, 0.68, 0.65];
   const floor =
-      r() < 0.55 ? WOODS[(r() * 5) | 0] : r() < 0.5 ? [0.8, 0.76, 0.7] : hsl(r(), 0.15, 0.4),
+      r() < 0.55
+        ? WOODS[(r() * 5) | 0]
+        : r() < 0.5
+          ? [0.8, 0.76, 0.7]
+          : hsl(r(), 0.15, 0.4),
     fp = floor === WOODS[0] || r() < 0.55 ? 1 : r() < 0.5 ? 2 : 3;
   B.shell(
     wall,
@@ -604,7 +745,8 @@ function residential(B, r, i) {
     if (r() < 0.7) picture(B, r, X - 1.5, 1.5, 0.5, 0.7);
     L2 = floorLamp(B, r, X - 0.5, -D + 0.5);
     plant(B, r, X - 0.5, -1.0, true);
-    L1 = r() < 0.5 ? ceilingFan(B, r, 0, -D / 2) : pendant(B, r, 0, -D / 2, 0.4);
+    L1 =
+      r() < 0.5 ? ceilingFan(B, r, 0, -D / 2) : pendant(B, r, 0, -D / 2, 0.4);
     if (r() < 0.5) person(B, r, -X + 1.2, -D + 0.75, true);
   } else if (t === 1) {
     // bedroom
@@ -615,7 +757,8 @@ function residential(B, r, i) {
     picture(B, r, -0.5, 1.55, 1.0, 0.5);
     if (r() < 0.5) windowBack(B, r, X - 1.4, 1.0, 1.0, 1.2);
     L1 = r() < 0.6 ? ceilingFan(B, r, 0, -D / 2) : [0, H - 0.15, -D / 2];
-    if (L1[1] > H - 0.2) B.cyl(0, H - 0.08, -D / 2, 0.25, 0.08, [1, 0.92, 0.75], 0, 1);
+    if (L1[1] > H - 0.2)
+      B.cyl(0, H - 0.08, -D / 2, 0.25, 0.08, [1, 0.92, 0.75], 0, 1);
   } else if (t === 2) {
     // kitchen / dining
     kitchenWall(B, r, -X + 0.05, X - 0.05 - (r() < 0.5 ? 1.0 : 0), -D + 0.02);
@@ -644,8 +787,17 @@ function residential(B, r, i) {
       B.box(-X + 1.05, 0, -D + 0.12, 0.05, 1.75, 0.05, WOODS[1]);
       desk(B, r, X - 1.4, -D + 0.05, 1.2, 1);
       for (let k = 0; k < 4; k++)
-        B.box(-X + 1.4 + r() * 1.5, 0, -D + 0.4 + r() * 1.5, 0.2, 0.2, 0.2, hsl(r(), 0.8, 0.5));
-      for (let k = 0; k < 3; k++) picture(B, r, -0.4 + k * 0.6, 1.3 + r() * 0.4, 0.45, 0.6);
+        B.box(
+          -X + 1.4 + r() * 1.5,
+          0,
+          -D + 0.4 + r() * 1.5,
+          0.2,
+          0.2,
+          0.2,
+          hsl(r(), 0.8, 0.5),
+        );
+      for (let k = 0; k < 3; k++)
+        picture(B, r, -0.4 + k * 0.6, 1.3 + r() * 0.4, 0.45, 0.6);
     } else if (v < 0.7) {
       desk(B, r, -0.8, -D + 0.05, 1.6, 2);
       bookcase(B, r, -X + 0.05, -D + 0.02, 0.9, 2.1);
@@ -658,7 +810,17 @@ function residential(B, r, i) {
       B.box(X - 0.8, 0, -D + 0.05, 0.7, 1.7, 0.4, [0.2, 0.2, 0.2]);
       for (let k = 0; k < 3; k++)
         B.cyl(X - 0.45, 0.3 + k * 0.45, -D + 0.25, 0.18, 0.06, [0.1, 0.1, 0.1]);
-      B.box(-X + 0.05, 0.4, -D + 0.3, 0.03, 1.6, 1.0, [0.6, 0.75, 0.8], 0, 0.15);
+      B.box(
+        -X + 0.05,
+        0.4,
+        -D + 0.3,
+        0.03,
+        1.6,
+        1.0,
+        [0.6, 0.75, 0.8],
+        0,
+        0.15,
+      );
       rug(B, r, -1, -D + 0.3, 2, 2.2);
     }
     L1 = [0, H - 0.1, -D / 2];
@@ -695,7 +857,15 @@ function office(B, r, i) {
   B.begin(B.room, W, H, D, B.rect);
   const wall = r() < 0.6 ? [0.86, 0.87, 0.88] : hsl(0.55 + r() * 0.1, 0.2, 0.6),
     carpet = hsl(0.55 + r() * 0.15, 0.2, 0.25 + r() * 0.15);
-  B.shell(wall, carpet, [0.93, 0.93, 0.92], 0, 3, 10, r() < 0.3 ? hsl(r(), 0.5, 0.4) : null);
+  B.shell(
+    wall,
+    carpet,
+    [0.93, 0.93, 0.92],
+    0,
+    3,
+    10,
+    r() < 0.3 ? hsl(r(), 0.5, 0.4) : null,
+  );
   troffers(B, 2, Math.max(2, Math.round(D / 2.6)));
   const X = W / 2;
   if (t === 0) {
@@ -719,7 +889,15 @@ function office(B, r, i) {
         const cx = -1.2 + k * 0.8,
           cz = s ? -D + 2.5 : -D + 0.6;
         B.box(cx - 0.22, 0.42, cz, 0.44, 0.08, 0.44, [0.1, 0.1, 0.11]);
-        B.box(cx - 0.22, 0.5, s ? cz + 0.38 : cz, 0.44, 0.5, 0.06, [0.1, 0.1, 0.11]);
+        B.box(
+          cx - 0.22,
+          0.5,
+          s ? cz + 0.38 : cz,
+          0.44,
+          0.5,
+          0.06,
+          [0.1, 0.1, 0.11],
+        );
       }
     B.box(-1.2, 0.9, -D + 0.02, 2.4, 1.3, 0.04, [0.97, 0.97, 0.97], 0, 0.25);
     tv(B, r, X - 1.6, 1.0, -D + 0.06, 1.3);
@@ -743,7 +921,16 @@ function office(B, r, i) {
       if (r() < 0.5) person(B, r, -X + 1.0, -D + 1.35 + row * 1.7, true);
     }
     for (let k = 0; k < 4; k++)
-      B.box(-0.9 + k * 0.48, 0, -D + 0.03, 0.46, 1.3, 0.6, [0.6, 0.62, 0.64], 12);
+      B.box(
+        -0.9 + k * 0.48,
+        0,
+        -D + 0.03,
+        0.46,
+        1.3,
+        0.6,
+        [0.6, 0.62, 0.64],
+        12,
+      );
   } else {
     // lounge / break room
     kitchenWall(B, r, -X + 0.05, 0.5, -D + 0.02);
@@ -792,9 +979,12 @@ function hotel(B, r, i) {
       [0.84, 0.76, 0.7],
       [0.92, 0.92, 0.9],
     ][scheme],
-    accent = [hsl(0.08, 0.5, 0.45), hsl(0.5, 0.5, 0.35), hsl(0.95, 0.4, 0.45), hsl(0.13, 0.7, 0.5)][
-      scheme
-    ];
+    accent = [
+      hsl(0.08, 0.5, 0.45),
+      hsl(0.5, 0.5, 0.35),
+      hsl(0.95, 0.4, 0.45),
+      hsl(0.13, 0.7, 0.5),
+    ][scheme];
   B.shell(
     wall,
     r() < 0.6 ? hsl(0.6 * r(), 0.25, 0.3) : WOODS[3],
@@ -816,7 +1006,16 @@ function hotel(B, r, i) {
     L2 = nightstand(B, r, -1.45, -D + 0.1);
     nightstand(B, r, 1.0, -D + 0.1);
   }
-  B.box(-X + 0.2, 1.25, -D + 0.02, W - 0.4, 0.9, 0.05, accent, r() < 0.5 ? 12 : 11);
+  B.box(
+    -X + 0.2,
+    1.25,
+    -D + 0.02,
+    W - 0.4,
+    0.9,
+    0.05,
+    accent,
+    r() < 0.5 ? 12 : 11,
+  );
   picture(B, r, -0.45, 1.45, 0.9, 0.5);
   B.box(X - 0.55, 0, -2.6, 0.5, 0.72, 1.3, WOODS[(r() * 5) | 0], 1);
   tv(B, r, X - 0.1, 0.95, -2.5, 1.0, false);
@@ -836,12 +1035,32 @@ function retail(B, r, i) {
     D = 6 + r() * 4;
   B.begin(B.room, W, H, D, B.rect);
   const t = i % 4,
-    wall = t === 0 ? [0.95, 0.95, 0.94] : t === 1 ? [0.12, 0.12, 0.13] : hsl(r(), 0.3, 0.7),
+    wall =
+      t === 0
+        ? [0.95, 0.95, 0.94]
+        : t === 1
+          ? [0.12, 0.12, 0.13]
+          : hsl(r(), 0.3, 0.7),
     floor = r() < 0.5 ? [0.8, 0.8, 0.78] : WOODS[(r() * 5) | 0];
-  B.shell(wall, floor, t === 1 ? [0.1, 0.1, 0.1] : [0.9, 0.9, 0.9], 0, r() < 0.5 ? 14 : 1);
+  B.shell(
+    wall,
+    floor,
+    t === 1 ? [0.1, 0.1, 0.1] : [0.9, 0.9, 0.9],
+    0,
+    r() < 0.5 ? 14 : 1,
+  );
   const X = W / 2;
   for (let k = 0; k < 4; k++)
-    B.cyl(-X + ((k + 0.5) * W) / 4, H - 0.12, -D * 0.5, 0.1, 0.12, [1, 0.97, 0.9], 0, 1);
+    B.cyl(
+      -X + ((k + 0.5) * W) / 4,
+      H - 0.12,
+      -D * 0.5,
+      0.1,
+      0.12,
+      [1, 0.97, 0.9],
+      0,
+      1,
+    );
   if (t === 0 || t === 3) {
     // shelves of stock (grocery / convenience / pharmacy)
     for (let k = 0; k < 3; k++) {
@@ -859,10 +1078,21 @@ function retail(B, r, i) {
             hsl(r(), 0.75, 0.5),
           );
     }
-    B.box(-X + 0.02, 0, -D + 0.02, W - 0.04, 2.1, 0.5, [0.85, 0.85, 0.84], 0, 0, {
-      front: 7,
-      frontCol: [1, 1, 1],
-    });
+    B.box(
+      -X + 0.02,
+      0,
+      -D + 0.02,
+      W - 0.04,
+      2.1,
+      0.5,
+      [0.85, 0.85, 0.84],
+      0,
+      0,
+      {
+        front: 7,
+        frontCol: [1, 1, 1],
+      },
+    );
     B.box(X - 1.6, 0, -1.6, 1.4, 1.0, 0.6, hsl(r(), 0.5, 0.4));
     person(B, r, X - 0.9, -2.0);
   } else if (t === 1) {
@@ -891,7 +1121,17 @@ function retail(B, r, i) {
   } else {
     // electronics / shoes: wall grid of products with lit shelves
     for (let s = 0; s < 5; s++) {
-      B.box(-X + 0.2, 0.5 + s * 0.5, -D + 0.05, W - 0.4, 0.03, 0.3, [0.95, 0.95, 0.95], 0, 0.25);
+      B.box(
+        -X + 0.2,
+        0.5 + s * 0.5,
+        -D + 0.05,
+        W - 0.4,
+        0.03,
+        0.3,
+        [0.95, 0.95, 0.95],
+        0,
+        0.25,
+      );
       for (let q = 0; q < 10; q++)
         B.box(
           -X + 0.3 + (q * (W - 0.6)) / 10,
@@ -937,7 +1177,11 @@ function restaurant(B, r, i) {
     D = 6 + r() * 3;
   B.begin(B.room, W, H, D, B.rect);
   const wall =
-      i % 3 === 0 ? hsl(0.03, 0.5, 0.3) : i % 3 === 1 ? [0.85, 0.8, 0.7] : hsl(0.45, 0.3, 0.3),
+      i % 3 === 0
+        ? hsl(0.03, 0.5, 0.3)
+        : i % 3 === 1
+          ? [0.85, 0.8, 0.7]
+          : hsl(0.45, 0.3, 0.3),
     X = W / 2;
   B.shell(
     wall,
@@ -951,10 +1195,20 @@ function restaurant(B, r, i) {
     for (let j = 0; j < Math.floor((D - 2) / 1.9); j++) {
       const x = k ? 0.5 : -X + 0.5,
         z = -D + 1.9 + j * 1.9;
-      B.box(x, 0.72, z, 1.3, 0.04, 0.8, r() < 0.5 ? WHITE : hsl(0.0, 0.6, 0.4), 11);
+      B.box(
+        x,
+        0.72,
+        z,
+        1.3,
+        0.04,
+        0.8,
+        r() < 0.5 ? WHITE : hsl(0.0, 0.6, 0.4),
+        11,
+      );
       B.box(x + 0.6, 0, z + 0.35, 0.1, 0.72, 0.1, [0.2, 0.2, 0.2]);
       L2 = pendant(B, r, x + 0.65, z + 0.4, 0.8 + r() * 0.3);
-      for (const s of [-0.5, 0.85]) B.box(x + 0.4, 0.42, z + s, 0.45, 0.5, 0.42, WOODS[2]);
+      for (const s of [-0.5, 0.85])
+        B.box(x + 0.4, 0.42, z + s, 0.45, 0.5, 0.42, WOODS[2]);
       if (r() < 0.6) person(B, r, x + 0.6, z - 0.3, true);
       if (r() < 0.6) person(B, r, x + 0.6, z + 1.05, true);
     }
@@ -983,15 +1237,34 @@ function lobby(B, r, i) {
     0,
     r() < 0.5 ? WOODS[(r() * 5) | 0] : null,
   );
-  B.box(-1.6, 0, -D + 1.2, 3.2, 1.1, 0.7, r() < 0.5 ? WOODS[1] : [0.9, 0.9, 0.9], 14);
+  B.box(
+    -1.6,
+    0,
+    -D + 1.2,
+    3.2,
+    1.1,
+    0.7,
+    r() < 0.5 ? WOODS[1] : [0.9, 0.9, 0.9],
+    14,
+  );
   B.box(-1.6, 1.08, -D + 1.15, 3.2, 0.04, 0.8, [0.15, 0.15, 0.15]);
   person(B, r, -0.4, -D + 0.8);
   B.box(-1.2, 1.7, -D + 0.03, 2.4, 0.5, 0.05, [1, 0.9, 0.7], 0, 0.6);
   for (const s of [-1, 1]) {
     plant(B, r, s * (X - 0.6), -D + 0.6, true);
-    B.box(s * (X - 1.4) - 0.45, 0.1, -2.6, 0.9, 0.4, 0.9, hsl(r(), 0.3, 0.35), 3);
+    B.box(
+      s * (X - 1.4) - 0.45,
+      0.1,
+      -2.6,
+      0.9,
+      0.4,
+      0.9,
+      hsl(r(), 0.3, 0.35),
+      3,
+    );
   }
-  for (let k = 0; k < 3; k++) pendant(B, r, -1.2 + k * 1.2, -D * 0.5, 0.6 + (k % 2) * 0.4);
+  for (let k = 0; k < 3; k++)
+    pendant(B, r, -1.2 + k * 1.2, -D * 0.5, 0.6 + (k % 2) * 0.4);
   B.box(X - 1.9, 0, -D + 0.02, 1.0, 2.2, 0.05, [0.7, 0.7, 0.72]);
   B.box(X - 1.42, 0, -D + 0.04, 0.02, 2.2, 0.04, [0.2, 0.2, 0.2]); // elevator doors
   return {
@@ -1009,7 +1282,14 @@ function industrial(B, r, i) {
     D = 9 + r() * 4;
   B.begin(B.room, W, H, D, B.rect);
   const X = W / 2;
-  B.shell([0.6, 0.6, 0.58], [0.45, 0.44, 0.42], [0.35, 0.36, 0.38], i % 2 ? 5 : 13, 13, 9);
+  B.shell(
+    [0.6, 0.6, 0.58],
+    [0.45, 0.44, 0.42],
+    [0.35, 0.36, 0.38],
+    i % 2 ? 5 : 13,
+    13,
+    9,
+  );
   for (let k = 0; k < 2; k++) {
     const x = k ? X - 1.4 : -X + 0.2;
     for (let lv = 0; lv < 3; lv++) {
@@ -1061,9 +1341,17 @@ function garage(B, r, i) {
     H = 2.7,
     D = 11;
   B.begin(B.room, W, H, D, B.rect);
-  B.shell([0.62, 0.62, 0.6], [0.36, 0.36, 0.35], [0.55, 0.55, 0.53], 13, 13, 13);
+  B.shell(
+    [0.62, 0.62, 0.6],
+    [0.36, 0.36, 0.35],
+    [0.55, 0.55, 0.53],
+    13,
+    13,
+    13,
+  );
   for (const x of [-2.6, 2.6])
-    for (const z of [-3, -8]) B.box(x - 0.25, 0, z - 0.25, 0.5, H, 0.5, [0.7, 0.7, 0.68], 13);
+    for (const z of [-3, -8])
+      B.box(x - 0.25, 0, z - 0.25, 0.5, H, 0.5, [0.7, 0.7, 0.68], 13);
   for (let k = 0; k < 3; k++)
     if (r() < 0.8) {
       const x = -3.2 + k * 2.6,
@@ -1081,9 +1369,25 @@ function garage(B, r, i) {
   for (let k = 0; k < 3; k++)
     B.box(-0.6, H - 0.06, -2 - k * 3.5, 1.2, 0.05, 0.14, [0.9, 1, 0.98], 0, 1);
   B.box(-W / 2 + 0.1, 1.9, -D + 0.03, 0.9, 0.35, 0.03, [0.1, 0.5, 0.2], 0, 0.6);
-  return { L1: [0, H - 0.2, -3], L2: [0, H - 0.2, -8], warm: 0.0, amb: 0.12, depth: D, l2k: 1.0 };
+  return {
+    L1: [0, H - 0.2, -3],
+    L2: [0, H - 0.2, -8],
+    warm: 0.0,
+    amb: 0.12,
+    depth: D,
+    l2k: 1.0,
+  };
 }
-const GEN = { residential, office, hotel, retail, restaurant, lobby, industrial, garage };
+const GEN = {
+  residential,
+  office,
+  hotel,
+  retail,
+  restaurant,
+  lobby,
+  industrial,
+  garage,
+};
 
 export async function bakeRoomAtlas(renderer, opts = {}) {
   const t0 = performance.now(),
@@ -1113,7 +1417,12 @@ export async function bakeRoomAtlas(renderer, opts = {}) {
         cx = idx % cols,
         cy = Math.floor(idx / cols);
       B.room = idx;
-      B.rect = [((cx + 0.5) / cols) * 2 - 1, ((cy + 0.5) / rows) * 2 - 1, 1 / cols, 1 / rows];
+      B.rect = [
+        ((cx + 0.5) / cols) * 2 - 1,
+        ((cy + 0.5) / rows) * 2 - 1,
+        1 / cols,
+        1 / rows,
+      ];
       B.tvRoom = false;
       const m = GEN[kind](B, r, i);
       const warm = m.warm,
@@ -1121,8 +1430,14 @@ export async function bakeRoomAtlas(renderer, opts = {}) {
         L2 = m.L2 || m.L1;
       lights.set([m.L1[0], m.L1[1], m.L1[2], 2.1], idx * 4);
       lights.set([c1[0], c1[1], c1[2], m.amb], (total + idx) * 4);
-      lights.set([L2[0], L2[1], L2[2], m.L2 ? (m.l2k ?? 0.9) * 2.2 : 0], (2 * total + idx) * 4);
-      lights.set(B.tvRoom ? [0.5, 0.65, 1.0, 0] : [1.0, 0.78, 0.5, 0], (3 * total + idx) * 4);
+      lights.set(
+        [L2[0], L2[1], L2[2], m.L2 ? (m.l2k ?? 0.9) * 2.2 : 0],
+        (2 * total + idx) * 4,
+      );
+      lights.set(
+        B.tvRoom ? [0.5, 0.65, 1.0, 0] : [1.0, 0.78, 0.5, 0],
+        (3 * total + idx) * 4,
+      );
       meta.push({ kind, depth: m.depth, warm, tv: !!B.tvRoom });
       kinds[kind].count++;
       if (idx % 24 === 23) await new Promise((res) => setTimeout(res, 0));
@@ -1136,7 +1451,13 @@ export async function bakeRoomAtlas(renderer, opts = {}) {
   g.setAttribute('pm', new THREE.Float32BufferAttribute(B.G, 3));
   g.setAttribute('misc', new THREE.Float32BufferAttribute(B.M, 3));
   g.setAttribute('cellRect', new THREE.Float32BufferAttribute(B.R, 4));
-  const lt = new THREE.DataTexture(lights, total, 4, THREE.RGBAFormat, THREE.FloatType);
+  const lt = new THREE.DataTexture(
+    lights,
+    total,
+    4,
+    THREE.RGBAFormat,
+    THREE.FloatType,
+  );
   lt.minFilter = lt.magFilter = THREE.NearestFilter;
   lt.needsUpdate = true;
   const mat = new THREE.RawShaderMaterial({

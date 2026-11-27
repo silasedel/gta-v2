@@ -19,7 +19,8 @@ import { lotProps } from '../props/lotProps.v2.js';
 import { buildKeysLots } from './keysLots.js';
 import { preloadLib, libInstancer } from '../libprops.js';
 import { HAND_R } from './keysStreet.data.js';
-const CLIP_OFF = typeof location !== 'undefined' && /[?&]clipfix=0/.test(location.search); // clipping-sweep before/after switch (audit only)
+const CLIP_OFF =
+  typeof location !== 'undefined' && /[?&]clipfix=0/.test(location.search); // clipping-sweep before/after switch (audit only)
 // clipping sweep: trunk radius, height, crown radius of the tall plants placed here (shared occupancy index, src/world/ground/occupancy.js)
 const TALL = {
   coconut: [0.3, 9, 2.6],
@@ -50,13 +51,22 @@ function vnoise(x, z) {
 }
 
 export async function initV2(game) {
-  if (typeof location !== 'undefined' && new URLSearchParams(location.search).has('nodress'))
+  if (
+    typeof location !== 'undefined' &&
+    new URLSearchParams(location.search).has('nodress')
+  )
     return; // before/after shots
   const { scene, renderer, world, RAPIER } = game;
   const city = game.city;
   const data = game.miamiData;
   if (!city || !data) throw new Error('world-dressing: no city data');
-  const stats = { landPatched: false, landBase: false, scatter: 0, spawn: null, msInit: 0 };
+  const stats = {
+    landPatched: false,
+    landBase: false,
+    scatter: 0,
+    spawn: null,
+    msInit: 0,
+  };
   const t0 = performance.now();
   const shared = { uEmis: { value: 0 } };
   const propMat = await createPropMaterial(renderer, shared, { roughness: 1 });
@@ -213,8 +223,10 @@ float lNoise(vec2 p) {
               [0, -1],
             ].some(
               ([dx, dz]) =>
-                data.surfaceAt(it.x + dx * (T[0] * s + 0.4), it.z + dz * (T[0] * s + 0.4)) ===
-                'building',
+                data.surfaceAt(
+                  it.x + dx * (T[0] * s + 0.4),
+                  it.z + dz * (T[0] * s + 0.4),
+                ) === 'building',
             )
           : false; // trunk through a map building wall
         if (inBld || occupancy.blocked(it.x, it.z, T[0] * s, o)) {
@@ -234,7 +246,12 @@ float lNoise(vec2 p) {
           audit: false,
         });
       } else if (
-        occupancy.blocked(it.x, it.z, 0.5 * s, { y: it.y || 0, h: 1.5, soft: true, gap: 0.05 })
+        occupancy.blocked(it.x, it.z, 0.5 * s, {
+          y: it.y || 0,
+          h: 1.5,
+          soft: true,
+          gap: 0.05,
+        })
       ) {
         stats.clipDropped = (stats.clipDropped || 0) + 1;
         return;
@@ -265,10 +282,50 @@ float lNoise(vec2 p) {
     pm.castShadow = pm.receiveShadow = true;
     scene.add(pm);
   });
+  // libswap (Nov 21): more of the user's library props in place of kit.js boxes (street/<name>.glb, instanced per name;
+  // tools/v2/library/build_libswap.sh): dumpster pair, propane tank, crossarm utility pole, kettle grill. mk() = the code-built
+  // geometry, drawn per item only if the model fails to load. s: one scale or [sx, sy, sz].
+  const libI = new Map(),
+    SWAP_OFF =
+      typeof location !== 'undefined' &&
+      /[?&]libswap=0\b/.test(location.search); // ?libswap=0: the code-built props (review)
+  function placeLib(name, mk, x, y, z, ry, s = 1) {
+    if (SWAP_OFF) return place(mk(), x, y, z, ry);
+    let I = libI.get(name);
+    if (!I) {
+      I = libInstancer(scene, name).onMissing((m) => {
+        const g = mk(),
+          P = new THREE.Vector3(),
+          Q = new THREE.Quaternion();
+        m.decompose(P, Q, new THREE.Vector3());
+        g.applyMatrix4(
+          new THREE.Matrix4().compose(P, Q, new THREE.Vector3(1, 1, 1)),
+        );
+        const pm = new THREE.Mesh(g, propMat);
+        pm.castShadow = pm.receiveShadow = true;
+        scene.add(pm);
+      });
+      libI.set(name, I);
+      preloadLib([name]);
+    }
+    const sc = Array.isArray(s) ? s : [s, s, s];
+    tmpQ.setFromAxisAngle(Y, ry);
+    I.add(
+      new THREE.Matrix4().compose(
+        new THREE.Vector3(x, y, z),
+        tmpQ,
+        new THREE.Vector3(...sc),
+      ),
+    );
+  }
   function placePicnic(x, y, z, ry) {
     tmpQ.setFromAxisAngle(Y, ry);
     picnicI.add(
-      new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), tmpQ, new THREE.Vector3(0.8, 1, 1)),
+      new THREE.Matrix4().compose(
+        new THREE.Vector3(x, y, z),
+        tmpQ,
+        new THREE.Vector3(0.8, 1, 1),
+      ),
     );
   } // 0.8 along the planks: 2.4 m (8 ft) long
   const brkGeos = [];
@@ -290,7 +347,8 @@ float lNoise(vec2 p) {
 
   // ------------------------------------------------------------------ 3. spawn street (Key Paloma)
   const NH = game.nicoHouse;
-  const spot = NH?.spot || (data.setpieces || []).find((s) => s.id === 'nico_house');
+  const spot =
+    NH?.spot || (data.setpieces || []).find((s) => s.id === 'nico_house');
   const extras = [];
   if (spot && Number.isFinite(spot.x)) {
     const hx = spot.x;
@@ -301,7 +359,8 @@ float lNoise(vec2 p) {
     for (const s of data.setpieces || [])
       if (s.id !== 'nico_house' && Math.hypot(s.x - hx, s.z - hz) < 900)
         avoid.push({ x: s.x, z: s.z, r: 30 });
-    const clear = (x, z, r) => avoid.every((a) => Math.hypot(a.x - x, a.z - z) > a.r + r);
+    const clear = (x, z, r) =>
+      avoid.every((a) => Math.hypot(a.x - x, a.z - z) > a.r + r);
     const landBox = (x, z, ux, uz, w, d) => {
       // footprint fully on land
       for (const a of [-0.5, 0, 0.5]) {
@@ -337,7 +396,15 @@ float lNoise(vec2 p) {
           }
           dx = ndx;
           dz = ndz;
-          samples.push({ x: px, z: pz, dx, dz, hw: r.edge.width / 2, s: k * 6 * dir, dir });
+          samples.push({
+            x: px,
+            z: pz,
+            dx,
+            dz,
+            hw: r.edge.width / 2,
+            s: k * 6 * dir,
+            dir,
+          });
         }
       }
     }
@@ -360,7 +427,13 @@ float lNoise(vec2 p) {
           x,
           z,
           0.16,
-          { y: groundY(x, z), h: 10.4, pole: true, gap: 0.12, dir: [q.dx, q.dz] },
+          {
+            y: groundY(x, z),
+            h: 10.4,
+            pole: true,
+            gap: 0.12,
+            dir: [q.dx, q.dz],
+          },
           4,
           (ax, az) => !isWater(ax, az) && clear(ax, az, 2),
         );
@@ -383,11 +456,28 @@ float lNoise(vec2 p) {
         });
       const ry = Math.atan2(q.dx, q.dz);
       const pole = { x, y, z, ry, top: y + 10.36 };
-      place(K.utilityPole(poleR, i % 21 === 0), x, y, z, ry);
+      // libswap: the user's crossarm pole (Utility Pole 1, street/upole_cross.glb: 6 m, arm 2 m, pole axis 0.18 m behind the
+      // insulator line) at 1.35 across and stretched so the middle insulator top is at 10.36 m like the code pole (the same
+      // fit as Nico's yard poles, nicoHouse/parts/55_yard.js); the wires hang from its three insulators (+-1.28 m)
+      {
+        const PS = 1.35,
+          SY = (10.36 + 0.04) / 6.0,
+          PZ = -0.183 * PS,
+          pr = K.rng(poleR() * 1e4 + 7);
+        placeLib(
+          'upole_cross',
+          () => K.utilityPole(pr, i % 21 === 0),
+          x - PZ * Math.sin(ry),
+          y - 0.06,
+          z - PZ * Math.cos(ry),
+          ry,
+          [PS, SY, PS],
+        );
+      }
       cylCol(x, y + 5.5, z, 5.5, 0.16);
       const prev = poles[poles.length - 1];
       if (prev && Math.hypot(prev.x - x, prev.z - z) < 70) {
-        for (const off of [-1.05, 0, 1.05]) {
+        for (const off of [-1.28, 0, 1.28]) {
           const a = new THREE.Vector3(
             prev.x + Math.sin(prev.ry + Math.PI / 2) * off * 0,
             prev.top,
@@ -395,7 +485,11 @@ float lNoise(vec2 p) {
           );
           a.x = prev.x + Math.cos(prev.ry) * off;
           a.z = prev.z - Math.sin(prev.ry) * off;
-          const b = new THREE.Vector3(x + Math.cos(ry) * off, pole.top, z - Math.sin(ry) * off);
+          const b = new THREE.Vector3(
+            x + Math.cos(ry) * off,
+            pole.top,
+            z - Math.sin(ry) * off,
+          );
           const L = a.distanceTo(b);
           const sag = 0.4 + L * 0.014;
           let pp = null;
@@ -421,7 +515,8 @@ float lNoise(vec2 p) {
         const nx = -q.dz * side;
         const nz = q.dx * side;
         const seed = Math.round(q.x * 3 + q.z * 7 + side * 11);
-        const isBait = !baitDone && Math.abs(q.s) > 110 && Math.abs(q.s) < 320 && side === 1;
+        const isBait =
+          !baitDone && Math.abs(q.s) > 110 && Math.abs(q.s) < 320 && side === 1;
         const H = isBait ? K.baitShop(seed) : K.keysHouse(seed);
         const set = (isBait ? 8 : 9 + R() * 6) + H.d / 2 + (H.stilt ? 1 : 0);
         const cx = q.x + nx * (q.hw + set);
@@ -430,7 +525,10 @@ float lNoise(vec2 p) {
         if (!clear(cx, cz, span)) continue;
         if (!landBox(cx, cz, q.dx, q.dz, H.w + 4, H.d + 6)) continue;
         if (roadDist(cx, cz) < H.d / 2 + 4) continue;
-        if (lots.some((l) => Math.hypot(l.x - cx, l.z - cz) < span + l.span + 3)) continue;
+        if (
+          lots.some((l) => Math.hypot(l.x - cx, l.z - cz) < span + l.span + 3)
+        )
+          continue;
         if (!isBait && R() < 0.12) continue; // the odd empty lot
         const ry = Math.atan2(-nx, -nz);
         const y = groundY(cx, cz);
@@ -467,16 +565,40 @@ float lNoise(vec2 p) {
             boxCol(wx, y + c.y, wz, c.hx, c.hy, c.hz, ry);
           }
         }
-        lots.push({ x: cx, z: cz, y, ry, span, nx, nz, q, side, H, bait: isBait, seed, gen });
+        lots.push({
+          x: cx,
+          z: cz,
+          y,
+          ry,
+          span,
+          nx,
+          nz,
+          q,
+          side,
+          H,
+          bait: isBait,
+          seed,
+          gen,
+        });
         if (isBait) {
           baitDone = true;
-          const tex = K.signTexture([{ text: 'LIVE BAIT  ·  ICE  ·  TACKLE', px: 92 }], {
-            bg: '#efe6cf',
-            ink: '#1d4a5a',
+          const tex = K.signTexture(
+            [{ text: 'LIVE BAIT  ·  ICE  ·  TACKLE', px: 92 }],
+            {
+              bg: '#efe6cf',
+              ink: '#1d4a5a',
+            },
+          );
+          const sm = new THREE.MeshStandardMaterial({
+            map: tex,
+            roughness: 0.85,
           });
-          const sm = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85 });
           const board = new THREE.Mesh(new THREE.PlaneGeometry(9, 1.3), sm);
-          board.position.set(cx + Math.sin(ry) * H.signZ, y + H.signY, cz + Math.cos(ry) * H.signZ);
+          board.position.set(
+            cx + Math.sin(ry) * H.signZ,
+            y + H.signY,
+            cz + Math.cos(ry) * H.signZ,
+          );
           board.rotation.y = ry;
           board.castShadow = true;
           extras.push(board);
@@ -489,7 +611,11 @@ float lNoise(vec2 p) {
           );
           const roadSign = new THREE.Mesh(
             new THREE.PlaneGeometry(1.4, 1.4),
-            new THREE.MeshStandardMaterial({ map: tex2, roughness: 0.8, side: THREE.DoubleSide }),
+            new THREE.MeshStandardMaterial({
+              map: tex2,
+              roughness: 0.8,
+              side: THREE.DoubleSide,
+            }),
           );
           const sx = q.x + nx * (q.hw + 2.2) + q.dx * 6;
           const sz = q.z + nz * (q.hw + 2.2) + q.dz * 6;
@@ -498,7 +624,16 @@ float lNoise(vec2 p) {
           extras.push(roadSign);
           const post = new K.Parts();
           for (const o of [-0.6, 0.6])
-            post.box(o * q.dz, 1.2, -o * q.dx, 0.1, 2.4, 0.1, K.SURF.planks, 0x9a8a70);
+            post.box(
+              o * q.dz,
+              1.2,
+              -o * q.dx,
+              0.1,
+              2.4,
+              0.1,
+              K.SURF.planks,
+              0x9a8a70,
+            );
           place(post.build(), sx, groundY(sx, sz), sz, 0);
         }
       }
@@ -510,13 +645,15 @@ float lNoise(vec2 p) {
           THREE,
           spot,
           place,
+          placeLib,
           placePicnic,
           placeBreak,
           boxCol,
           cylCol,
           groundY,
           isWater,
-          houseLots: houseLots.enabled && !game.v2DressingBoxHouses ? houseLots : null,
+          houseLots:
+            houseLots.enabled && !game.v2DressingBoxHouses ? houseLots : null,
           K,
         });
       } catch (e) {
@@ -533,7 +670,8 @@ float lNoise(vec2 p) {
       const rz = -Math.sin(L.ry);
       const at = (u, v) => [L.x + rx * u + fx * v, L.z + rz * u + fz * v];
       const H = L.H;
-      const roadV = H.d / 2 + (Math.hypot(L.x - L.q.x, L.z - L.q.z) - L.q.hw - H.d / 2);
+      const roadV =
+        H.d / 2 + (Math.hypot(L.x - L.q.x, L.z - L.q.z) - L.q.hw - H.d / 2);
       const drvU = (H.w / 2 + 2.2) * (r() < 0.5 ? -1 : 1);
       if (L.gen) L.gen.house.drvU = drvU;
       // crushed-shell driveway from the road to the house
@@ -542,16 +680,40 @@ float lNoise(vec2 p) {
       if (!(
         game.groundMask &&
         game.groundMask.addDrive &&
-        game.groundMask.addDrive(dx0, dz0, L.ry, 3.4 + ((L.seed * 0.618) % 1) * 0.8, dlen + 1.5)
+        game.groundMask.addDrive(
+          dx0,
+          dz0,
+          L.ry,
+          3.4 + ((L.seed * 0.618) % 1) * 0.8,
+          dlen + 1.5,
+        )
       )) {
         // ground pass: drawn into the ground (crushed shell, ragged edges) by the terrain shader, not a slab
-        const drive = new K.Parts().box(0, 0.025, 0, 3.4, 0.05, dlen, K.SURF.plaster, 0xe6e0d0);
+        const drive = new K.Parts().box(
+          0,
+          0.025,
+          0,
+          3.4,
+          0.05,
+          dlen,
+          K.SURF.plaster,
+          0xe6e0d0,
+        );
         place(drive.build(), dx0, groundY(dx0, dz0), dz0, L.ry);
       }
       const [mx, mz] = at(drvU + 2.3, roadV - 1.2);
       const LIBP = lotProps.enabled; // props pass: library mailbox + carts per house (src/world/props/lotProps.v2.js); the rng sequence is kept
       const mbG = K.mailbox(r);
-      if (!LIBP) placeBreak(mbG, mx, groundY(mx, mz), mz, L.ry, [0.14, 0.7, 0.3], 'mailbox');
+      if (!LIBP)
+        placeBreak(
+          mbG,
+          mx,
+          groundY(mx, mz),
+          mz,
+          L.ry,
+          [0.14, 0.7, 0.3],
+          'mailbox',
+        );
       const [bx, bz] = at(drvU - 2.3, roadV - 1.6);
       if (!LIBP)
         placeBreak(
@@ -583,7 +745,14 @@ float lNoise(vec2 p) {
       if (LIBP) {
         const [sx, sz] = at(-Math.sign(drvU) * (H.w / 2 + 0.8), H.d / 2 - 1.4);
         lotProps.add('dressing:' + L.seed, [
-          { kind: 'mailbox', x: mx, y: groundY(mx, mz), z: mz, ry: L.ry, seed: L.seed },
+          {
+            kind: 'mailbox',
+            x: mx,
+            y: groundY(mx, mz),
+            z: mz,
+            ry: L.ry,
+            seed: L.seed,
+          },
           {
             kind: 'carts',
             x: bx - rx * 0.4,
@@ -610,22 +779,21 @@ float lNoise(vec2 p) {
         placePicnic(px, groundY(px, pz), pz, L.ry + 0.3);
         const [cx2, cz2] = at(H.w / 2 + 1.5, -1);
         place(K.crabTrapStack(r), cx2, groundY(cx2, cz2), cz2, r() * 6);
-        place(
-          K.dumpster(),
-          at(H.w / 2 + 2, -H.d / 2)[0],
-          groundY(L.x, L.z),
-          at(H.w / 2 + 2, -H.d / 2)[1],
-          L.ry,
-        );
-        boxCol(
-          at(H.w / 2 + 2, -H.d / 2)[0],
-          groundY(L.x, L.z) + 0.75,
-          at(H.w / 2 + 2, -H.d / 2)[1],
-          0.95,
-          0.75,
-          0.7,
-          L.ry,
-        );
+        // libswap: the user's front-load dumpster pair (Dumpster 1, street/dumpster.glb: 4.38 x 1.76 x 1.55 m) standing
+        // lengthwise beside the bait shop's side wall, lids toward the lot; the code box only if the model fails to load
+        {
+          const [dxp, dzp] = at(H.w / 2 + 1.75, -H.d / 2 + 0.6),
+            dy = groundY(dxp, dzp);
+          placeLib(
+            'dumpster',
+            () => K.dumpster(),
+            dxp,
+            dy - 0.02,
+            dzp,
+            L.ry + Math.PI / 2,
+          );
+          boxCol(dxp, dy + 0.78, dzp, 2.19, 0.78, 0.88, L.ry + Math.PI / 2);
+        }
       } else {
         const [cx, cz] = at(drvU, H.d / 2 + 4);
         carSpots.push({ x: cx, z: cz, ry: L.ry + Math.PI });
@@ -636,7 +804,13 @@ float lNoise(vec2 p) {
         const u = -drvU * 0.2 - Math.sign(drvU) * (H.w / 2 + 2.2);
         const [tx, tz] = at(u, H.d / 2 - B.L / 2 + 1.5);
         if (!isWater(tx, tz)) {
-          place(B.geo, tx, groundY(tx, tz), tz, L.ry + Math.PI + (r() - 0.5) * 0.1);
+          place(
+            B.geo,
+            tx,
+            groundY(tx, tz),
+            tz,
+            L.ry + Math.PI + (r() - 0.5) * 0.1,
+          );
           boxCol(tx, groundY(tx, tz) + 1, tz, B.W / 2, 1, B.L / 2, L.ry);
         }
       }
@@ -663,8 +837,12 @@ float lNoise(vec2 p) {
       // yard clutter
       const clutter = [
         [0.3, () => K.crabTrapStack(r)],
-        [0.25, () => K.kayak([0xe85a2a, 0x2a8ab8, 0xe8c82a, 0x3aa86a][(r() * 4) | 0])],
-        [0.35, () => K.propaneTank()],
+        [
+          0.25,
+          () =>
+            K.kayak([0xe85a2a, 0x2a8ab8, 0xe8c82a, 0x3aa86a][(r() * 4) | 0]),
+        ],
+        [0.35, 'propane'],
         [0.3, 'picnic'],
         [0.25, () => K.buoyPile(r)],
       ];
@@ -677,13 +855,29 @@ float lNoise(vec2 p) {
         if (mk === 'picnic') {
           const [qx, qz] = at(u, v - 0.7);
           placePicnic(qx, groundY(qx, qz), qz, r() * 6.28);
-        } else place(mk(), cx, groundY(cx, cz), cz, r() * 6.28);
+        } else if (mk === 'propane')
+          placeLib(
+            'propane_tank',
+            () => K.propaneTank(),
+            cx,
+            groundY(cx, cz) - 0.01,
+            cz,
+            r() * 6.28,
+          );
+        else place(mk(), cx, groundY(cx, cz), cz, r() * 6.28);
       }
       // coral rock edging along the driveway
       if (r() < 0.4) {
         for (let v = H.d / 2 + 1; v < roadV - 1; v += 1.3) {
           const [cx, cz] = at(drvU + 2.0 * (r() < 0.5 ? 1 : -1), v);
-          place(K.coralRock(r), cx, groundY(cx, cz), cz, r() * 6.28, 0.5 + r() * 0.4);
+          place(
+            K.coralRock(r),
+            cx,
+            groundY(cx, cz),
+            cz,
+            r() * 6.28,
+            0.5 + r() * 0.4,
+          );
         }
       }
       // service drop from the nearest pole
@@ -781,6 +975,15 @@ float lNoise(vec2 p) {
       }
     }
     let mg = 0;
+    const MG_SPECK = !/[?&]speck=0\b/.test(location.search);
+    const landAround = (x, z, r) => {
+      let n = 0;
+      for (let a = 0; a < 8; a++) {
+        if (!isWater(x + Math.cos(a * 0.785) * r, z + Math.sin(a * 0.785) * r))
+          n++;
+      }
+      return n;
+    };
     for (let x = hx - 450; x < hx + 450; x += 4.5) {
       for (let z = hz - 450; z < hz + 450; z += 4.5) {
         const h = hash2(x, z, 3);
@@ -801,9 +1004,16 @@ float lNoise(vec2 p) {
         if (!near) continue;
         const gy = wet ? null : groundY(jx, jz);
         if (wet || gy > 0.9) continue;
-        if (!clear(jx, jz, 8) || Math.hypot(jx - spot.dock?.[0], jz - spot.dock?.[1]) < 14)
+        if (
+          !clear(jx, jz, 8) ||
+          Math.hypot(jx - spot.dock?.[0], jz - spot.dock?.[1]) < 14
+        )
           continue;
         if (vnoise(jx * 0.02, jz * 0.02) < 0.38) continue;
+        // Nov 20 (lead + user: trees floating on the horizon from Nico's dock): a speck of map land out in the bay passed
+        // the shore-fringe test, so a mangrove clump stood in open water ~400 m off the dock. Real shore only: land
+        // 15 m out in at least three directions.
+        if (MG_SPECK && landAround(jx, jz, 15) < 3) continue;
         addVeg('mangrove', {
           x: jx,
           y: Math.min(gy, 0.25) - 0.35,
@@ -827,13 +1037,22 @@ float lNoise(vec2 p) {
       const V = game.vehicles;
       if (!V?.spawn) return;
       const types = ['pickup', 'sedan', 'suv', 'compact', 'van', 'muscle'];
-      carSpots.sort((a, b) => Math.hypot(a.x - hx, a.z - hz) - Math.hypot(b.x - hx, b.z - hz));
+      carSpots.sort(
+        (a, b) =>
+          Math.hypot(a.x - hx, a.z - hz) - Math.hypot(b.x - hx, b.z - hz),
+      );
       let n = 0;
       for (const c of carSpots.slice(0, 6)) {
         try {
           if (
             game.placement?.parkOk &&
-            !(game.placement.spotOk || game.placement.parkOk)(c.x, c.z, c.ry, 4.8, 2.0) &&
+            !(game.placement.spotOk || game.placement.parkOk)(
+              c.x,
+              c.z,
+              c.ry,
+              4.8,
+              2.0,
+            ) &&
             !/[?&]mapfix=0\b/.test(location.search)
           )
             continue; // map audit: not in a yard bush / hedge (shared placement rule)
@@ -866,6 +1085,7 @@ float lNoise(vec2 p) {
   }
 
   picnicI.flush();
+  for (const I of libI.values()) I.flush();
   // one merged static mesh for the spawn street
   if (geos.length) {
     const merged = mergeGeometries(geos, false);
@@ -943,7 +1163,11 @@ float lNoise(vec2 p) {
           );
         } else {
           world.createCollider(
-            RAPIER.ColliderDesc.cylinder(c.h, c.r).setTranslation(c.x, c.y, c.z),
+            RAPIER.ColliderDesc.cylinder(c.h, c.r).setTranslation(
+              c.x,
+              c.y,
+              c.z,
+            ),
           );
         }
       } catch (e) {
@@ -966,9 +1190,24 @@ float lNoise(vec2 p) {
     'tile',
     'pavers',
   ]);
-  const OK = new Set(['concrete', 'grass_short', 'grass_long', 'dirt', 'gravel']);
+  const OK = new Set([
+    'concrete',
+    'grass_short',
+    'grass_long',
+    'dirt',
+    'gravel',
+  ]);
   const scatter = {};
   const STEP = 7;
+  const SPECK_CHECK = !/[?&]speck=0\b/.test(location.search);
+  function isSpeck(x, z) {
+    let wet = 0;
+    for (let a = 0; a < 8; a++) {
+      if (isWater(x + Math.cos(a * 0.785) * 15, z + Math.sin(a * 0.785) * 15))
+        wet++;
+    }
+    return wet >= 6;
+  }
   let sx = RR.minX;
   function scatterSlice(budget) {
     const tEnd = performance.now() + budget;
@@ -980,7 +1219,8 @@ float lNoise(vec2 p) {
         const n = vnoise(x * 0.014, zz * 0.014);
         // clusters (groves) plus a thin sprinkle of loners
         if (!(n > 0.62 ? h < 0.16 : h < 0.012)) continue;
-        if (data.coverAt(x, zz) !== 'none' || !OK.has(data.surfaceAt(x, zz))) continue;
+        if (data.coverAt(x, zz) !== 'none' || !OK.has(data.surfaceAt(x, zz)))
+          continue;
         let bad = false;
         for (const [ox, oz] of [
           [5, 0],
@@ -996,6 +1236,10 @@ float lNoise(vec2 p) {
           }
         }
         if (bad) continue;
+        // Nov 20 (user: trees floating on the Keys horizon): a speck of map land out in the bay (a few meters, drawn
+        // under the water) still read as grass here, and its live oaks stood in open water. Ground with water on most
+        // sides 15 m out is not plantable land.
+        if (SPECK_CHECK && isSpeck(x, zz)) continue;
         const k = vnoise(x * 0.005 + 11, zz * 0.005);
         const pick = hash2(x, zz, 13);
         const kind =

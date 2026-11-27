@@ -8,7 +8,8 @@ window.__albedoAudit = (R = 90) => {
   cv.width = cv.height = 32;
   const cx = cv.getContext('2d', { willReadFrequently: true });
   const texMean = new Map();
-  const s2l = (c) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+  const s2l = (c) =>
+    c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
   function meanOf(t) {
     if (!t || !t.image) return null;
     if (texMean.has(t)) return texMean.get(t);
@@ -24,7 +25,8 @@ window.__albedoAudit = (R = 90) => {
           b = 0,
           k = 0;
         const st = Math.max(1, Math.floor(n / 4096));
-        const sc = d instanceof Uint8Array || d instanceof Uint8ClampedArray ? 255 : 1;
+        const sc =
+          d instanceof Uint8Array || d instanceof Uint8ClampedArray ? 255 : 1;
         for (let i = 0; i < n; i += st) {
           r += d[i * 4] / sc;
           g += d[i * 4 + 1] / sc;
@@ -64,10 +66,19 @@ window.__albedoAudit = (R = 90) => {
     o.getWorldPosition(wp);
     if (!o.isInstancedMesh && Math.hypot(wp.x - P.x, wp.z - P.z) > R) return;
     if (o.isInstancedMesh) {
-      const sp = o.geometry.boundingSphere || (o.computeBoundingSphere?.(), o.boundingSphere);
+      const sp =
+        o.geometry.boundingSphere ||
+        (o.computeBoundingSphere?.(), o.boundingSphere);
     }
     for (const m of [].concat(o.material)) {
-      if (!m || !(m.isMeshStandardMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial))
+      if (
+        !m ||
+        !(
+          m.isMeshStandardMaterial ||
+          m.isMeshLambertMaterial ||
+          m.isMeshPhongMaterial
+        )
+      )
         continue;
       let e = out.get(m);
       if (!e) {
@@ -95,7 +106,11 @@ window.__albedoAudit = (R = 90) => {
             g = 0,
             b = 0,
             k = 0;
-          for (let i = 0; i < a.length; i += 3 * Math.max(1, Math.floor(a.length / 3000))) {
+          for (
+            let i = 0;
+            i < a.length;
+            i += 3 * Math.max(1, Math.floor(a.length / 3000))
+          ) {
             r += a[i];
             g += a[i + 1];
             b += a[i + 2];
@@ -105,7 +120,9 @@ window.__albedoAudit = (R = 90) => {
         }
         const c = m.color;
         const t = mm || [1, 1, 1];
-        const al = [0, 1, 2].map((i) => [c.r, c.g, c.b][i] * t[i] * vc[i] * ic[i]);
+        const al = [0, 1, 2].map(
+          (i) => [c.r, c.g, c.b][i] * t[i] * vc[i] * ic[i],
+        );
         e = {
           name: m.name || '',
           obj: o.name || o.parent?.name || '',

@@ -171,7 +171,11 @@ export function tvTex() {
       g.fillRect(i * 128, h * 0.72, 128, h * 0.28);
       g.fillStyle = '#fff';
       g.font = `bold 20px ${FONT}`;
-      g.fillText(['8K ULTRA', 'NEXA PLAY', 'SPORTS', 'MUSIC'][i], i * 128 + 8, h - 12);
+      g.fillText(
+        ['8K ULTRA', 'NEXA PLAY', 'SPORTS', 'MUSIC'][i],
+        i * 128 + 8,
+        h - 12,
+      );
     });
   });
   tvTexCache.wrapS = THREE.RepeatWrapping;
@@ -361,14 +365,43 @@ function plainSets(map, keep) {
 }
 // merge key of a material whose whole look is color + roughness + metalness (null: anything else)
 function plainKey(m) {
-  if (m.type !== 'MeshStandardMaterial' || m.vertexColors || m.transparent || m.opacity !== 1)
+  if (
+    m.type !== 'MeshStandardMaterial' ||
+    m.vertexColors ||
+    m.transparent ||
+    m.opacity !== 1
+  )
     return null;
-  if (m.map || m.normalMap || m.roughnessMap || m.metalnessMap || m.emissiveMap || m.alphaMap)
+  if (
+    m.map ||
+    m.normalMap ||
+    m.roughnessMap ||
+    m.metalnessMap ||
+    m.emissiveMap ||
+    m.alphaMap
+  )
     return null;
-  if (m.aoMap || m.lightMap || m.envMap || m.bumpMap || m.alphaTest || m.polygonOffset) return null;
-  if (m.emissive.getHex() !== 0 || Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile'))
+  if (
+    m.aoMap ||
+    m.lightMap ||
+    m.envMap ||
+    m.bumpMap ||
+    m.alphaTest ||
+    m.polygonOffset
+  )
     return null;
-  return [m.roughness, m.metalness, m.side, m.flatShading ? 1 : 0, m.envMapIntensity].join('|');
+  if (
+    m.emissive.getHex() !== 0 ||
+    Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile')
+  )
+    return null;
+  return [
+    m.roughness,
+    m.metalness,
+    m.side,
+    m.flatShading ? 1 : 0,
+    m.envMapIntensity,
+  ].join('|');
 }
 const PLAIN = new Map();
 const NO_MERGE = /[?&]shopmerge=0\b/.test(globalThis.location?.search || '');
@@ -459,8 +492,14 @@ export function mats() {
       toneMapped: false,
     }),
     tv: new THREE.MeshBasicMaterial({ map: tvTex(), toneMapped: false }),
-    led: new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 0.2, 0.2), toneMapped: false }),
-    heat: new THREE.MeshBasicMaterial({ color: new THREE.Color(2.5, 1.2, 0.4), toneMapped: false }),
+    led: new THREE.MeshBasicMaterial({
+      color: new THREE.Color(3, 0.2, 0.2),
+      toneMapped: false,
+    }),
+    heat: new THREE.MeshBasicMaterial({
+      color: new THREE.Color(2.5, 1.2, 0.4),
+      toneMapped: false,
+    }),
     plastic: S({ color: 0x2f6690, roughness: 0.5 }),
     plasticW: S({ color: 0xe8e8e8, roughness: 0.4 }),
     steel: S({ color: 0xc8ccd0, roughness: 0.25, metalness: 0.9 }),
@@ -472,8 +511,8 @@ export function mats() {
     peg: S({ color: 0xd8c3a0, roughness: 0.9 }),
     target: S({ map: targetTex(), roughness: 0.8 }),
     atlas: S({ map: getAtlas().tex, roughness: 0.42, metalness: 0.05 }),
-    board: [0xff595e, 0xffca3a, 0x8ac926, 0x1982c4, 0x6a4c93, 0xf1faee].map((c) =>
-      S({ color: c, roughness: 0.35 }),
+    board: [0xff595e, 0xffca3a, 0x8ac926, 0x1982c4, 0x6a4c93, 0xf1faee].map(
+      (c) => S({ color: c, roughness: 0.35 }),
     ),
   };
   return MATS;
@@ -678,7 +717,8 @@ function frame(f) {
   });
   return { fx, fz, along, len, dep, pt, ry: RY[face], face };
 }
-const col = (ctx, x, y, z, sx, sy, sz) => ctx.cols.push([x, y, z, sx / 2, sy / 2, sz / 2]);
+const col = (ctx, x, y, z, sx, sy, sz) =>
+  ctx.cols.push([x, y, z, sx / 2, sy / 2, sz / 2]);
 // box helper oriented with the fixture frame: (t along, d along normal)
 function fbox(ctx, fr, mat, t, d, y, sl, sh, sd) {
   const p = fr.pt(t, d);
@@ -724,12 +764,21 @@ function stockRun(
   const [kind, nv] = mix[Math.floor(R() * mix.length)];
   const [w, h] = W_[kind] || [0.12, 0.15];
   if (h > maxH + 0.02)
-    return stockRun(ctx, fr, t0, t1, d, y, mixKey === 'convenience' ? 'snacks' : 'convenience', {
-      flip,
-      maxH,
-      rows: 1,
-      gapP,
-    });
+    return stockRun(
+      ctx,
+      fr,
+      t0,
+      t1,
+      d,
+      y,
+      mixKey === 'convenience' ? 'snacks' : 'convenience',
+      {
+        flip,
+        maxH,
+        rows: 1,
+        gapP,
+      },
+    );
   const ry = fr.ry + (flip ? Math.PI : 0);
   const nd = flip ? -1 : 1;
   let t = t0 + 0.04,
@@ -741,7 +790,17 @@ function stockRun(
     }
     for (let k = 0; k < rows; k++) {
       const p = fr.pt(t + w / 2, d * nd - nd * k * 0.1);
-      if (!ctx.batch.add(kind, variant, p.x, y + ctx.FY, p.z, ry + (R() - 0.5) * 0.06)) return;
+      if (
+        !ctx.batch.add(
+          kind,
+          variant,
+          p.x,
+          y + ctx.FY,
+          p.z,
+          ry + (R() - 0.5) * 0.06,
+        )
+      )
+        return;
     }
     t += w + 0.012;
     if (R() < 0.15) variant = Math.floor(R() * nv);
@@ -764,9 +823,24 @@ function spotsAlong(ctx, fr, standD, n = 2, item) {
 const DRESS_G = new THREE.CylinderGeometry(0.08, 0.26, 0.95, 7, 1, true);
 const SLEEVE_G = new THREE.BoxGeometry(1, 1, 1);
 function garment(ctx, x, y, z, ry, ci, dress, sc = 1) {
-  const m = ctx.colorMat(new THREE.Color(GARMENT_COLORS[((ci % 12) + 12) % 12]));
+  const m = ctx.colorMat(
+    new THREE.Color(GARMENT_COLORS[((ci % 12) + 12) % 12]),
+  );
   if (dress) ctx.B.add(m, DRESS_G, x, y - 0.52 * sc, z, ry, 0, 0, sc, sc, sc);
-  else ctx.B.add(m, SLEEVE_G, x, y - 0.38 * sc, z, ry, 0, 0, 0.44 * sc, 0.68 * sc, 0.035 * sc);
+  else
+    ctx.B.add(
+      m,
+      SLEEVE_G,
+      x,
+      y - 0.38 * sc,
+      z,
+      ry,
+      0,
+      0,
+      0.44 * sc,
+      0.68 * sc,
+      0.035 * sc,
+    );
 }
 const hx = (c) => '#' + (c >>> 0).toString(16).padStart(6, '0');
 // ---------- builders ----------
@@ -783,10 +857,22 @@ const BUILD = {
     const fr = frame({ ...f, face: along === 'z' ? '+x' : '+z' });
     fbox(ctx, fr, ctx.shelfMat || M.shelf, 0, 0, h / 2, len, h, 0.1);
     fbox(ctx, fr, ctx.shelfTrim || M.dark, 0, 0, 0.06, len, 0.12, 0.9);
-    if (ctx.shelfTrim) fbox(ctx, fr, ctx.shelfTrim, 0, 0, h + 0.05, len + 0.04, 0.1, 0.14);
-    for (const y of levels) fbox(ctx, fr, ctx.shelfMat || M.shelf, 0, 0, y, len, 0.035, 0.88);
+    if (ctx.shelfTrim)
+      fbox(ctx, fr, ctx.shelfTrim, 0, 0, h + 0.05, len + 0.04, 0.1, 0.14);
+    for (const y of levels)
+      fbox(ctx, fr, ctx.shelfMat || M.shelf, 0, 0, y, len, 0.035, 0.88);
     for (const s of [-1, 1]) {
-      fbox(ctx, fr, ctx.shelfMat || M.shelf, (s * len) / 2, 0, h / 2, 0.04, h, 0.9);
+      fbox(
+        ctx,
+        fr,
+        ctx.shelfMat || M.shelf,
+        (s * len) / 2,
+        0,
+        h / 2,
+        0.04,
+        h,
+        0.9,
+      );
       for (const y of levels) {
         const p = fr.pt(0, s * 0.45);
         ctx.B.box(
@@ -802,7 +888,10 @@ const BUILD = {
     }
     const mix = f.mix || ctx.type;
     for (const flip of [false, true])
-      shelfStack(ctx, fr, -len / 2, len / 2, 0.28, levels, mix, { flip, maxH: 0.38 });
+      shelfStack(ctx, fr, -len / 2, len / 2, 0.28, levels, mix, {
+        flip,
+        maxH: 0.38,
+      });
     col(ctx, f.x, h / 2, f.z, f.sx, h, f.sz);
     for (const s of [-1, 1]) {
       const p = fr.pt(0, s * 0.95);
@@ -827,13 +916,44 @@ const BUILD = {
     const M = mats();
     const fr = frame(f);
     const h = f.h || 2.0;
-    const levels = h > 2.1 ? [0.1, 0.5, 0.9, 1.3, 1.7, 2.05] : [0.1, 0.5, 0.9, 1.3, 1.7];
-    fbox(ctx, fr, ctx.shelfMat || M.shelf, 0, -fr.dep / 2 + 0.03, h / 2, fr.len, h, 0.05);
-    for (const y of levels) fbox(ctx, fr, ctx.shelfMat || M.shelf, 0, 0, y, fr.len, 0.03, fr.dep);
+    const levels =
+      h > 2.1 ? [0.1, 0.5, 0.9, 1.3, 1.7, 2.05] : [0.1, 0.5, 0.9, 1.3, 1.7];
+    fbox(
+      ctx,
+      fr,
+      ctx.shelfMat || M.shelf,
+      0,
+      -fr.dep / 2 + 0.03,
+      h / 2,
+      fr.len,
+      h,
+      0.05,
+    );
+    for (const y of levels)
+      fbox(ctx, fr, ctx.shelfMat || M.shelf, 0, 0, y, fr.len, 0.03, fr.dep);
     fbox(ctx, fr, ctx.shelfTrim || M.dark, 0, 0, 0.05, fr.len, 0.1, fr.dep);
     if (ctx.shelfTrim)
-      fbox(ctx, fr, ctx.shelfTrim, 0, -fr.dep / 2 + 0.06, h + 0.08, fr.len, 0.16, 0.1);
-    shelfStack(ctx, fr, -fr.len / 2, fr.len / 2, 0.02, levels, f.mix || ctx.type, { maxH: 0.36 });
+      fbox(
+        ctx,
+        fr,
+        ctx.shelfTrim,
+        0,
+        -fr.dep / 2 + 0.06,
+        h + 0.08,
+        fr.len,
+        0.16,
+        0.1,
+      );
+    shelfStack(
+      ctx,
+      fr,
+      -fr.len / 2,
+      fr.len / 2,
+      0.02,
+      levels,
+      f.mix || ctx.type,
+      { maxH: 0.36 },
+    );
     col(ctx, f.x, h / 2, f.z, f.sx, h, f.sz);
     spotsAlong(ctx, fr, fr.dep / 2 + 0.6, Math.max(1, Math.round(fr.len / 3)));
   },
@@ -848,16 +968,38 @@ const BUILD = {
     fbox(ctx, fr, M.metal, 0, 0, h - 0.03, fr.len, 0.06, fr.dep);
     fbox(ctx, fr, M.metal, 0, 0, 0.08, fr.len, 0.16, fr.dep);
     for (const e of [-1, 1])
-      fbox(ctx, fr, M.metal, e * (fr.len / 2 - 0.02), 0, h / 2, 0.04, h, fr.dep);
+      fbox(
+        ctx,
+        fr,
+        M.metal,
+        e * (fr.len / 2 - 0.02),
+        0,
+        h / 2,
+        0.04,
+        h,
+        fr.dep,
+      );
     fbox(ctx, fr, M.dark, 0, fr.dep / 2 - 0.02, h + 0.12, fr.len, 0.24, 0.04);
     for (let i = 0; i < n; i++) {
       const t = -fr.len / 2 + doorW * (i + 0.5) + (fr.len - n * doorW) / 2;
       const mix = f.alt && i % 3 === 2 ? f.alt : f.mix || 'drinks';
-      fbox(ctx, fr, M.dark, t - doorW / 2 + 0.02, fr.dep / 2 - 0.02, h / 2, 0.04, h - 0.1, 0.05);
+      fbox(
+        ctx,
+        fr,
+        M.dark,
+        t - doorW / 2 + 0.02,
+        fr.dep / 2 - 0.02,
+        h / 2,
+        0.04,
+        h - 0.1,
+        0.05,
+      );
       const g =
         fr.along === 'x'
           ? new THREE.PlaneGeometry(doorW - 0.06, h - 0.25)
-          : new THREE.PlaneGeometry(doorW - 0.06, h - 0.25).rotateY(Math.PI / 2);
+          : new THREE.PlaneGeometry(doorW - 0.06, h - 0.25).rotateY(
+              Math.PI / 2,
+            );
       const p = fr.pt(t, fr.dep / 2 - 0.01);
       ctx.glassB.add(
         M.fridge,
@@ -869,10 +1011,19 @@ const BUILD = {
       );
       for (const y of [0.25, 0.7, 1.15, 1.6]) {
         fbox(ctx, fr, M.shelf, t, 0.05, y, doorW - 0.06, 0.02, fr.dep - 0.25);
-        stockRun(ctx, fr, t - doorW / 2 + 0.05, t + doorW / 2 - 0.05, 0.12, y + 0.02, mix, {
-          maxH: 0.3,
-          gapP: 0.03,
-        });
+        stockRun(
+          ctx,
+          fr,
+          t - doorW / 2 + 0.05,
+          t + doorW / 2 - 0.05,
+          0.12,
+          y + 0.02,
+          mix,
+          {
+            maxH: 0.3,
+            gapP: 0.03,
+          },
+        );
       }
     }
     const sp = fr.pt(0, fr.dep / 2 - 0.05);
@@ -886,7 +1037,13 @@ const BUILD = {
       fr.along === 'x' ? 0.02 : fr.len - 0.1,
     );
     col(ctx, f.x, h / 2, f.z, f.sx, h, f.sz);
-    spotsAlong(ctx, fr, fr.dep / 2 + 0.6, Math.max(1, Math.round(fr.len / 2.5)), 'drink');
+    spotsAlong(
+      ctx,
+      fr,
+      fr.dep / 2 + 0.6,
+      Math.max(1, Math.round(fr.len / 2.5)),
+      'drink',
+    );
   },
   produce(ctx, f) {
     const M = mats();
@@ -925,9 +1082,24 @@ const BUILD = {
       fbox(ctx, fr, M.darkwood, 0, 0, y - 0.05, fr.len, 0.015, fr.dep);
       for (let t = -fr.len / 2 + 0.1; t < fr.len / 2 - 0.05; t += 0.2) {
         const p = fr.pt(t, 0.05);
-        ctx.batch.add('wineLying', (k++ >> 2) % 5, p.x, y + ctx.FY - 0.02, p.z, fr.ry);
+        ctx.batch.add(
+          'wineLying',
+          (k++ >> 2) % 5,
+          p.x,
+          y + ctx.FY - 0.02,
+          p.z,
+          fr.ry,
+        );
       }
-      lowStrip(ctx, fr, -fr.len / 2, fr.len / 2, fr.dep / 2, y + ctx.FY - 0.04, 0.08);
+      lowStrip(
+        ctx,
+        fr,
+        -fr.len / 2,
+        fr.len / 2,
+        fr.dep / 2,
+        y + ctx.FY - 0.04,
+        0.08,
+      );
     }
     col(ctx, f.x, h / 2, f.z, f.sx, h, f.sz);
     spotsAlong(ctx, fr, fr.dep / 2 + 0.6, 2, 'wine');
@@ -938,19 +1110,36 @@ const BUILD = {
     ctx.B.box(M.darkwood, f.x, 0.85, f.z, f.sx * 0.5, 0.3, f.sz - 0.2);
     const fr = frame({ ...f, face: '+x' });
     for (const flip of [false, true]) {
-      stockRun(ctx, fr, -f.sz / 2, f.sz / 2, 0.3, 0.7, 'liquor', { flip, maxH: 0.4 });
-      stockRun(ctx, fr, -f.sz / 2 + 0.1, f.sz / 2 - 0.1, 0.1, 1.0, 'liquor', { flip, maxH: 0.4 });
+      stockRun(ctx, fr, -f.sz / 2, f.sz / 2, 0.3, 0.7, 'liquor', {
+        flip,
+        maxH: 0.4,
+      });
+      stockRun(ctx, fr, -f.sz / 2 + 0.1, f.sz / 2 - 0.1, 0.1, 1.0, 'liquor', {
+        flip,
+        maxH: 0.4,
+      });
     }
     col(ctx, f.x, 0.5, f.z, f.sx, 1.0, f.sz);
     for (const s of [-1, 1]) {
       ctx.addItem(f.x + s * (f.sx / 2 + 0.55), f.z, 'wine');
-      ctx.poi(f.x + s * (f.sx / 2 + 0.55), f.z, s > 0 ? -Math.PI / 2 : Math.PI / 2);
+      ctx.poi(
+        f.x + s * (f.sx / 2 + 0.55),
+        f.z,
+        s > 0 ? -Math.PI / 2 : Math.PI / 2,
+      );
     }
   },
   beerstack(ctx, f) {
     for (let i = 0; i < 4; i++)
       for (let j = 0; j < 2; j++)
-        ctx.batch.add('beer', (i + j) % 5, f.x + (j - 0.5) * 0.42, ctx.FY + i * 0.13, f.z, 0);
+        ctx.batch.add(
+          'beer',
+          (i + j) % 5,
+          f.x + (j - 0.5) * 0.42,
+          ctx.FY + i * 0.13,
+          f.z,
+          0,
+        );
     ctx.B.box(mats().wood, f.x, 0.06, f.z, 1, 0.12, 1);
     col(ctx, f.x, 0.4, f.z, f.sx, 0.8, f.sz);
   },
@@ -993,11 +1182,28 @@ const BUILD = {
     for (let y = 0.6; y < h + 0.1; y += 0.32)
       for (let t = -fr.len / 2 + 0.12; t < fr.len / 2 - 0.1; t += 0.2) {
         const p = fr.pt(t, 0.02);
-        if (ammo) ctx.batch.add('ammo', Math.floor(ctx.R() * 4), p.x, y + ctx.FY, p.z, fr.ry);
-        else ctx.batch.add('blister', Math.floor(ctx.R() * 4), p.x, y + 0.2 + ctx.FY, p.z, fr.ry);
+        if (ammo)
+          ctx.batch.add(
+            'ammo',
+            Math.floor(ctx.R() * 4),
+            p.x,
+            y + ctx.FY,
+            p.z,
+            fr.ry,
+          );
+        else
+          ctx.batch.add(
+            'blister',
+            Math.floor(ctx.R() * 4),
+            p.x,
+            y + 0.2 + ctx.FY,
+            p.z,
+            fr.ry,
+          );
       }
     if (ammo)
-      for (let y = 0.55; y < h; y += 0.32) fbox(ctx, fr, M.shelf, 0, 0.02, y, fr.len, 0.02, 0.14);
+      for (let y = 0.55; y < h; y += 0.32)
+        fbox(ctx, fr, M.shelf, 0, 0.02, y, fr.len, 0.02, 0.14);
     for (let y = 0.6; y < h + 0.1; y += 0.32)
       lowStrip(
         ctx,
@@ -1031,9 +1237,21 @@ const BUILD = {
       );
     bx(0.42, 0.84, M.counterTop);
     bx(0.86, 0.02, M.strip, 0.06);
-    ctx.glassB.box(M.glass, f.x, 1.04 + ctx.FY, f.z, alongX ? L : Dp, 0.36, alongX ? Dp : L);
+    ctx.glassB.box(
+      M.glass,
+      f.x,
+      1.04 + ctx.FY,
+      f.z,
+      alongX ? L : Dp,
+      0.36,
+      alongX ? Dp : L,
+    );
     const mix = f.mix || 'jewelry';
-    for (let u = -L / 2 + 0.15; u < L / 2 - 0.1; u += mix === 'jewelry' ? 0.16 : 0.3)
+    for (
+      let u = -L / 2 + 0.15;
+      u < L / 2 - 0.1;
+      u += mix === 'jewelry' ? 0.16 : 0.3
+    )
       for (const s of [-0.18, 0.18]) {
         const x = f.x + (alongX ? u : s * Dp),
           z = f.z + (alongX ? s * Dp : u);
@@ -1066,18 +1284,32 @@ const BUILD = {
             0,
             0.8,
           );
-        else ctx.batch.add('perfume', Math.floor(ctx.R() * 4), x, 0.88 + ctx.FY, z, 0);
+        else
+          ctx.batch.add(
+            'perfume',
+            Math.floor(ctx.R() * 4),
+            x,
+            0.88 + ctx.FY,
+            z,
+            0,
+          );
       }
     col(ctx, f.x, 0.62, f.z, f.sx, 1.24, f.sz);
     const n = Math.max(1, Math.round(L / 1.6));
     for (let i = 0; i < n; i++) {
       const u = -L / 2 + (L * (i + 0.5)) / n;
-      for (const s of f.wallMode ? [f.face && f.face[0] === '+' ? 1 : -1] : [-1, 1]) {
+      for (const s of f.wallMode
+        ? [f.face && f.face[0] === '+' ? 1 : -1]
+        : [-1, 1]) {
         const d = (Dp / 2 + 0.55) * s;
         const x = f.x + (alongX ? u : d),
           z = f.z + (alongX ? d : u);
         ctx.addItem(x, z, mix === 'jewelry' ? 'smash' : null);
-        ctx.poi(x, z, alongX ? (s > 0 ? Math.PI : 0) : s > 0 ? -Math.PI / 2 : Math.PI / 2);
+        ctx.poi(
+          x,
+          z,
+          alongX ? (s > 0 ? Math.PI : 0) : s > 0 ? -Math.PI / 2 : Math.PI / 2,
+        );
       }
     }
   },
@@ -1087,16 +1319,37 @@ const BUILD = {
     let ci = Math.floor(ctx.R() * 12);
     for (const y of [1.25, 2.15]) {
       fbox(ctx, fr, M.chrome, 0, 0.05, y + 0.25, fr.len, 0.03, 0.03);
-      for (let t = -fr.len / 2 + 0.1, k = 0; t < fr.len / 2 - 0.1; t += 0.07, k++) {
+      for (
+        let t = -fr.len / 2 + 0.1, k = 0;
+        t < fr.len / 2 - 0.1;
+        t += 0.07, k++
+      ) {
         if (k % 14 === 0) ci++;
         const p = fr.pt(t, 0.05);
-        garment(ctx, p.x, y + 0.24, p.z, fr.ry + Math.PI / 2, ci, ctx.R() < 0.2, y > 2 ? 0.7 : 1);
+        garment(
+          ctx,
+          p.x,
+          y + 0.24,
+          p.z,
+          fr.ry + Math.PI / 2,
+          ci,
+          ctx.R() < 0.2,
+          y > 2 ? 0.7 : 1,
+        );
       }
     }
     fbox(ctx, fr, M.wood, 0, 0, 2.62, fr.len, 0.03, fr.dep);
     for (let t = -fr.len / 2 + 0.2; t < fr.len / 2 - 0.2; t += 0.4) {
       const p = fr.pt(t, 0);
-      ctx.batch.add('shirts', Math.floor(ctx.R() * 6), p.x, 2.64 + ctx.FY, p.z, fr.ry, 0.9);
+      ctx.batch.add(
+        'shirts',
+        Math.floor(ctx.R() * 6),
+        p.x,
+        2.64 + ctx.FY,
+        p.z,
+        fr.ry,
+        0.9,
+      );
     }
     col(ctx, f.x, 1.3, f.z, f.sx, 2.6, f.sz);
     spotsAlong(ctx, fr, fr.dep / 2 + 0.6, 2);
@@ -1132,7 +1385,9 @@ const BUILD = {
     for (const y of [0.9, 1.3, 1.7, 2.1]) {
       fbox(ctx, fr, M.white, 0, 0, y, fr.len, 0.025, fr.dep);
       fbox(ctx, fr, M.strip, 0, fr.dep / 2, y + 0.015, fr.len, 0.015, 0.015);
-      stockRun(ctx, fr, -fr.len / 2, fr.len / 2, 0.05, y + 0.015, 'beauty', { maxH: 0.13 });
+      stockRun(ctx, fr, -fr.len / 2, fr.len / 2, 0.05, y + 0.015, 'beauty', {
+        maxH: 0.13,
+      });
     }
     for (let t = -fr.len / 2 + 0.8; t < fr.len / 2 - 0.5; t += 2.2)
       fbox(ctx, fr, M.mirror, t, -fr.dep / 2 + 0.07, 2.6, 0.9, 0.6, 0.02);
@@ -1256,8 +1511,20 @@ const BUILD = {
     for (let i = 0; i < n; i++) {
       const t = -fr.len / 2 + ((i + 0.5) * fr.len) / n;
       const c = fr.pt(t, 0.25);
-      ctx.B.add(M.chrome, new THREE.CylinderGeometry(0.25, 0.3, 0.1, 12), c.x, 0.05, c.z);
-      ctx.B.add(M.chrome, new THREE.CylinderGeometry(0.06, 0.06, 0.4, 8), c.x, 0.3, c.z);
+      ctx.B.add(
+        M.chrome,
+        new THREE.CylinderGeometry(0.25, 0.3, 0.1, 12),
+        c.x,
+        0.05,
+        c.z,
+      );
+      ctx.B.add(
+        M.chrome,
+        new THREE.CylinderGeometry(0.06, 0.06, 0.4, 8),
+        c.x,
+        0.3,
+        c.z,
+      );
       ctx.B.box(M.leather, c.x, 0.58, c.z, 0.6, 0.14, 0.6);
       const b = fr.pt(t, -0.07);
       ctx.B.box(
@@ -1295,7 +1562,11 @@ const BUILD = {
     const fr = frame(f);
     fbox(ctx, fr, M.wood, 0, -fr.dep / 2 + 0.03, 1.6, fr.len, 2.4, 0.05);
     fbox(ctx, fr, M.darkwood, 0, 0, 0.4, fr.len, 0.06, fr.dep);
-    for (let t = -fr.len / 2 + 0.25, k = 0; t < fr.len / 2 - 0.2; t += 0.32, k++) {
+    for (
+      let t = -fr.len / 2 + 0.25, k = 0;
+      t < fr.len / 2 - 0.2;
+      t += 0.32, k++
+    ) {
       const p = fr.pt(t, 0.02);
       ctx.batch.add('rifle', k % 2, p.x, 0.45 + ctx.FY, p.z, fr.ry, 1, 0, 0.04);
     }
@@ -1311,7 +1582,11 @@ const BUILD = {
     const M = mats();
     const fr = frame(f);
     fbox(ctx, fr, M.wood, 0, -fr.dep / 2 + 0.03, 1.7, fr.len, 2.6, 0.05);
-    for (let t = -fr.len / 2 + 0.4, k = 0; t < fr.len / 2 - 0.3; t += 0.75, k++) {
+    for (
+      let t = -fr.len / 2 + 0.4, k = 0;
+      t < fr.len / 2 - 0.3;
+      t += 0.75, k++
+    ) {
       const p = fr.pt(t, 0.05);
       ctx.batch.add('guitar', k % 2, p.x, 1.0 + ctx.FY, p.z, fr.ry, 1.1);
     }
@@ -1323,7 +1598,16 @@ const BUILD = {
     for (let t = -fr.len / 2 + 0.4; t < fr.len / 2 - 0.3; t += 0.72)
       for (let k = 0; k < 5; k++) {
         const p = fr.pt(t, 0);
-        ctx.batch.add('tire', 0, p.x, ctx.FY - 0.26 + k * 0.19, p.z, 0, 1, Math.PI / 2);
+        ctx.batch.add(
+          'tire',
+          0,
+          p.x,
+          ctx.FY - 0.26 + k * 0.19,
+          p.z,
+          0,
+          1,
+          Math.PI / 2,
+        );
       }
     col(ctx, f.x, 0.5, f.z, f.sx, 1.0, f.sz);
     spotsAlong(ctx, fr, fr.dep / 2 + 0.6, 1);
@@ -1366,7 +1650,17 @@ const BUILD = {
     const len = fr.len;
     const top = 1.0;
     fbox(ctx, fr, ctx.trimMat, 0, 0, top / 2, len, top, fr.dep);
-    fbox(ctx, fr, M.counterTop, 0, 0, top + 0.025, len + 0.06, 0.05, fr.dep + 0.08);
+    fbox(
+      ctx,
+      fr,
+      M.counterTop,
+      0,
+      0,
+      top + 0.025,
+      len + 0.06,
+      0.05,
+      fr.dep + 0.08,
+    );
     // register, card reader, lotto, gum rack, tip jar (customer side = +normal)
     const reg = fr.pt(-len * 0.25, -0.05);
     ctx.B.box(M.dark, reg.x, top + 0.13, reg.z, 0.4, 0.2, 0.35);
@@ -1410,7 +1704,16 @@ const BUILD = {
     for (let r = 0; r < 4; r++)
       for (let k = 0; k < 4; k++) {
         const p = fr.pt(len * 0.1 - 0.2 + k * 0.13, fr.dep / 2 + 0.09);
-        ctx.batch.add('candy', (r + k) % 5, p.x, 0.15 + ctx.FY + r * 0.22, p.z, fr.ry, 1, 0.9);
+        ctx.batch.add(
+          'candy',
+          (r + k) % 5,
+          p.x,
+          0.15 + ctx.FY + r * 0.22,
+          p.z,
+          fr.ry,
+          1,
+          0.9,
+        );
       }
     const jar = fr.pt(len * 0.2, 0.1);
     ctx.glassB.add(
@@ -1436,7 +1739,10 @@ const BUILD = {
     ctx.grp.add(m);
   },
   glasscounter(ctx, f) {
-    BUILD.glasscase(ctx, { ...f, mix: ctx.type === 'guns' ? 'pistols' : 'jewelry' });
+    BUILD.glasscase(ctx, {
+      ...f,
+      mix: ctx.type === 'guns' ? 'pistols' : 'jewelry',
+    });
     const fr = frame(f);
     const reg = fr.pt(fr.len * 0.4, 0);
     ctx.B.box(mats().dark, reg.x, 1.36, reg.z, 0.35, 0.2, 0.3);
@@ -1459,8 +1765,18 @@ const BUILD = {
       fr.along === 'x' ? fr.dep - 0.1 : cw,
     );
     for (let k = 0; k < 10; k++) {
-      const p = fr.pt(len / 2 - cw + 0.1 + (k % 5) * (cw / 5), 0.05 + (k < 5 ? -0.12 : 0.12));
-      ctx.batch.add(k % 3 ? 'pastry' : 'donut', k % 4, p.x, 1.07 + ctx.FY, p.z, ctx.R() * 3);
+      const p = fr.pt(
+        len / 2 - cw + 0.1 + (k % 5) * (cw / 5),
+        0.05 + (k < 5 ? -0.12 : 0.12),
+      );
+      ctx.batch.add(
+        k % 3 ? 'pastry' : 'donut',
+        k % 4,
+        p.x,
+        1.07 + ctx.FY,
+        p.z,
+        ctx.R() * 3,
+      );
     }
     const em = fr.pt(-len / 2 + 0.6, -0.15);
     ctx.B.box(M.chrome, em.x, 1.3, em.z, 0.55, 0.45, 0.45);
@@ -1497,12 +1813,25 @@ const BUILD = {
     fbox(ctx, fr, M.chrome, 0, fr.dep / 2 + 0.02, 0.15, len, 0.04, 0.04);
     for (let t = -len / 2 + 0.4; t < len / 2 - 0.3; t += 0.75) {
       const s = fr.pt(t, fr.dep / 2 + 0.45);
-      const si = ctx.prop('stool', ctx.theme?.stool || 'chromeVinyl', s.x, s.z, fr.ry + Math.PI, {
-        seat: hx(ctx.pal.fabric),
-        frame: '#c8ccd0',
-        h: 0.76,
+      const si = ctx.prop(
+        'stool',
+        ctx.theme?.stool || 'chromeVinyl',
+        s.x,
+        s.z,
+        fr.ry + Math.PI,
+        {
+          seat: hx(ctx.pal.fabric),
+          frame: '#c8ccd0',
+          h: 0.76,
+        },
+      );
+      ctx.seats.push({
+        x: s.x,
+        z: s.z,
+        ry: fr.ry + Math.PI,
+        stool: true,
+        prop: si,
       });
-      ctx.seats.push({ x: s.x, z: s.z, ry: fr.ry + Math.PI, stool: true, prop: si });
       const pl = fr.pt(t, 0.15);
       ctx.batch.add(
         ctx.foodPick(),
@@ -1548,7 +1877,14 @@ const BUILD = {
     fbox(ctx, fr, M.heat, 0, 0, 1.65, len * 0.9, 0.04, 0.15);
     for (let t = -len / 2 + 0.3; t < len / 2 - 0.2; t += 0.45) {
       const p = fr.pt(t, 0);
-      ctx.batch.add('plate', Math.floor(ctx.R() * 3), p.x, 1.1 + ctx.FY, p.z, 0);
+      ctx.batch.add(
+        'plate',
+        Math.floor(ctx.R() * 3),
+        p.x,
+        1.1 + ctx.FY,
+        p.z,
+        0,
+      );
     }
     BUILD.kitchenWall(ctx, fr, len);
     const mb = fr.pt(-len / 2 - 0.9, -0.2);
@@ -1571,12 +1907,25 @@ const BUILD = {
     fbox(ctx, fr, M.strip, 0, fr.dep / 2 + 0.01, 1.06, len, 0.02, 0.02);
     for (let t = -len / 2 + 0.4; t < len / 2 - 0.3; t += 0.7) {
       const s = fr.pt(t, fr.dep / 2 + 0.5);
-      const si = ctx.prop('stool', ctx.theme?.stool || 'metal', s.x, s.z, fr.ry + Math.PI, {
-        seat: hx(ctx.pal.fabric),
-        frame: hx(ctx.pal.frame),
-        h: 0.76,
+      const si = ctx.prop(
+        'stool',
+        ctx.theme?.stool || 'metal',
+        s.x,
+        s.z,
+        fr.ry + Math.PI,
+        {
+          seat: hx(ctx.pal.fabric),
+          frame: hx(ctx.pal.frame),
+          h: 0.76,
+        },
+      );
+      ctx.seats.push({
+        x: s.x,
+        z: s.z,
+        ry: fr.ry + Math.PI,
+        stool: true,
+        prop: si,
       });
-      ctx.seats.push({ x: s.x, z: s.z, ry: fr.ry + Math.PI, stool: true, prop: si });
       if (ctx.R() < 0.5) {
         const g = fr.pt(t, 0.25);
         ctx.batch.add(
@@ -1605,7 +1954,15 @@ const BUILD = {
     fbox(ctx, fr, M.darkwood, 0, bbD, 0.5, wl, 1.0, 0.5);
     col(ctx, f.x, 0.6, f.z, f.sx, 1.2, f.sz);
     const bb = fr.pt(0, bbD);
-    col(ctx, bb.x, 0.6, bb.z, fr.along === 'x' ? wl : 0.5, 1.2, fr.along === 'x' ? 0.5 : wl);
+    col(
+      ctx,
+      bb.x,
+      0.6,
+      bb.z,
+      fr.along === 'x' ? wl : 0.5,
+      1.2,
+      fr.along === 'x' ? 0.5 : wl,
+    );
     const s = fr.pt(0, fr.dep / 2 + 0.9);
     ctx.addItem(s.x, s.z, 'counter');
     ctx.poi(s.x, s.z, fr.ry + Math.PI, 'pay');
@@ -1624,14 +1981,25 @@ const BUILD = {
     const p = fr.pt(0, 0);
     ctx.glassB.add(M.glass, g, p.x, 1.65 + ctx.FY, p.z);
     for (let i = 0; i <= n; i++)
-      fbox(ctx, fr, M.brass, -len / 2 + (i * len) / n, 0, 1.65, 0.04, 1.0, 0.06);
+      fbox(
+        ctx,
+        fr,
+        M.brass,
+        -len / 2 + (i * len) / n,
+        0,
+        1.65,
+        0.04,
+        1.0,
+        0.06,
+      );
     for (let i = 0; i < n; i++) {
       const t = -len / 2 + ((i + 0.5) * len) / n;
       const m = fr.pt(t, -0.2);
       ctx.B.box(M.black, m.x, 1.3, m.z, 0.4, 0.28, 0.05);
       const s = fr.pt(t, fr.dep / 2 + 0.6);
       ctx.poi(s.x, s.z, fr.ry + Math.PI, 'pay');
-      if (i > 0) ctx.L.clerks.push({ ...fr.pt(t, -fr.dep / 2 - 0.5), ry: fr.ry });
+      if (i > 0)
+        ctx.L.clerks.push({ ...fr.pt(t, -fr.dep / 2 - 0.5), ry: fr.ry });
     }
     col(ctx, f.x, 1.1, f.z, f.sx, 2.2, f.sz);
     const s = fr.pt(0, fr.dep / 2 + 0.6);
@@ -1717,12 +2085,20 @@ const BUILD = {
       if (ctx.R() < 0.75) {
         const pl = { x: f.x + a * tw * 0.27, z: f.z + b * tw * 0.27 };
         const fk = ctx.foodPick();
-        ctx.batch.add(fk, Math.floor(ctx.R() * 4), pl.x, th + 0.02 + ctx.FY, pl.z, ry);
+        ctx.batch.add(
+          fk,
+          Math.floor(ctx.R() * 4),
+          pl.x,
+          th + 0.02 + ctx.FY,
+          pl.z,
+          ry,
+        );
       }
     }
     if (ctx.type === 'restaurant')
       ctx.batch.add('napkin', 0, f.x + 0.12, th + 0.02 + ctx.FY, f.z + 0.1, 0);
-    else if (ctx.type === 'cafe') ctx.batch.add('menu', 0, f.x, th + 0.02 + ctx.FY, f.z, ctx.R());
+    else if (ctx.type === 'cafe')
+      ctx.batch.add('menu', 0, f.x, th + 0.02 + ctx.FY, f.z, ctx.R());
   },
   booth(ctx, f) {
     const M = mats();
@@ -1737,7 +2113,14 @@ const BUILD = {
     ctx.B.box(M.chrome, bx + s * 0.1, 0.37, f.z, 0.08, 0.74, 0.08);
     ctx.batch.add('sauce', 0, bx - s * 0.5, 0.78 + ctx.FY, f.z - 0.1, 0, 0.8);
     ctx.batch.add('sauce', 1, bx - s * 0.5, 0.78 + ctx.FY, f.z + 0.05, 0, 0.8);
-    ctx.batch.add('plate', Math.floor(ctx.R() * 3), bx + s * 0.2, 0.78 + ctx.FY, f.z - 0.2, 0);
+    ctx.batch.add(
+      'plate',
+      Math.floor(ctx.R() * 3),
+      bx + s * 0.2,
+      0.78 + ctx.FY,
+      f.z - 0.2,
+      0,
+    );
     col(ctx, f.x, 0.5, f.z, f.sx, 1.0, f.sz);
   },
   lounge(ctx, f) {
@@ -1747,22 +2130,45 @@ const BUILD = {
     ctx.B.box(M.vinylDark, f.x - s * 0.75, 0.75, f.z, 0.2, 0.7, f.sz);
     ctx.B.box(M.black, f.x + s * 0.4, 0.22, f.z, 0.6, 0.44, 0.9);
     ctx.batch.add('barbottle', 2, f.x + s * 0.4, 0.44 + ctx.FY, f.z, 0);
-    ctx.batch.add('glassware', 0, f.x + s * 0.4, 0.44 + ctx.FY, f.z + 0.25, 0, 0.5);
+    ctx.batch.add(
+      'glassware',
+      0,
+      f.x + s * 0.4,
+      0.44 + ctx.FY,
+      f.z + 0.25,
+      0,
+      0.5,
+    );
     col(ctx, f.x, 0.4, f.z, f.sx, 0.8, f.sz);
   },
   windowbar(ctx, f) {
     const M = mats();
     ctx.B.box(M.darkwood, f.x, 1.05, f.z, f.sx, 0.05, f.sz);
     for (let x = f.x - f.sx / 2 + 0.4; x < f.x + f.sx / 2 - 0.2; x += 0.8) {
-      const si = ctx.prop('stool', ctx.theme?.stool || 'metal', x, f.z - 0.55, 0, {
-        seat: hx(ctx.pal.fabric),
-        frame: hx(ctx.pal.frame),
-        h: 0.76,
-      });
+      const si = ctx.prop(
+        'stool',
+        ctx.theme?.stool || 'metal',
+        x,
+        f.z - 0.55,
+        0,
+        {
+          seat: hx(ctx.pal.fabric),
+          frame: hx(ctx.pal.frame),
+          h: 0.76,
+        },
+      );
       ctx.seats.push({ x, z: f.z - 0.55, ry: 0, stool: true, prop: si });
     }
     for (const e of [-1, 1])
-      ctx.B.box(M.dark, f.x + e * (f.sx / 2 - 0.05), 0.52, f.z, 0.05, 1.05, 0.05);
+      ctx.B.box(
+        M.dark,
+        f.x + e * (f.sx / 2 - 0.05),
+        0.52,
+        f.z,
+        0.05,
+        1.05,
+        0.05,
+      );
     col(ctx, f.x, 0.55, f.z, f.sx, 1.1, f.sz);
   },
   rack(ctx, f) {
@@ -1799,8 +2205,20 @@ const BUILD = {
       1.3,
       f.z,
     );
-    ctx.B.add(M.chrome, new THREE.CylinderGeometry(0.025, 0.025, 1.3, 6), f.x, 0.65, f.z);
-    ctx.B.add(M.chrome, new THREE.CylinderGeometry(0.3, 0.3, 0.03, 10), f.x, 0.02, f.z);
+    ctx.B.add(
+      M.chrome,
+      new THREE.CylinderGeometry(0.025, 0.025, 1.3, 6),
+      f.x,
+      0.65,
+      f.z,
+    );
+    ctx.B.add(
+      M.chrome,
+      new THREE.CylinderGeometry(0.3, 0.3, 0.03, 10),
+      f.x,
+      0.02,
+      f.z,
+    );
     for (let a = 0; a < 6.28; a += 0.24)
       garment(
         ctx,
@@ -1821,7 +2239,13 @@ const BUILD = {
     const c = new THREE.Color(GARMENT_COLORS[Math.floor(ctx.R() * 12)]);
     const cm = ctx.colorMat(c);
     ctx.B.add(M.white, new THREE.SphereGeometry(0.11, 10, 8), f.x, 1.68, f.z);
-    ctx.B.add(cm, new THREE.CylinderGeometry(0.17, 0.14, 0.62, 10), f.x, 1.28, f.z);
+    ctx.B.add(
+      cm,
+      new THREE.CylinderGeometry(0.17, 0.14, 0.62, 10),
+      f.x,
+      1.28,
+      f.z,
+    );
     ctx.B.add(
       ctx.colorMat(new THREE.Color(GARMENT_COLORS[Math.floor(ctx.R() * 12)])),
       new THREE.CylinderGeometry(0.14, 0.1, 0.8, 8),
@@ -1829,7 +2253,13 @@ const BUILD = {
       0.6,
       f.z,
     );
-    ctx.B.add(M.chrome, new THREE.CylinderGeometry(0.2, 0.2, 0.03, 10), f.x, 0.015, f.z);
+    ctx.B.add(
+      M.chrome,
+      new THREE.CylinderGeometry(0.2, 0.2, 0.03, 10),
+      f.x,
+      0.015,
+      f.z,
+    );
     col(ctx, f.x, 0.9, f.z, 0.45, 1.8, 0.45);
   },
   foldtable(ctx, f) {
@@ -1852,7 +2282,14 @@ const BUILD = {
       );
     for (let x = f.x - f.sx / 2 + 0.25; x < f.x + f.sx / 2 - 0.15; x += 0.38)
       for (let z = f.z - f.sz / 2 + 0.2; z < f.z + f.sz / 2 - 0.1; z += 0.32)
-        ctx.batch.add('shirts', Math.floor(ctx.R() * 6), x, 0.83 + ctx.FY, z, 0);
+        ctx.batch.add(
+          'shirts',
+          Math.floor(ctx.R() * 6),
+          x,
+          0.83 + ctx.FY,
+          z,
+          0,
+        );
     col(ctx, f.x, 0.42, f.z, f.sx, 0.85, f.sz);
     ctx.addItem(f.x, f.z + f.sz / 2 + 0.55);
     ctx.poi(f.x, f.z + f.sz / 2 + 0.55, Math.PI);
@@ -1876,8 +2313,14 @@ const BUILD = {
       fbox(ctx, fr, M.mirror, t, 0, 1.7, 0.45, 0.6, 0.03);
     }
     for (const flip of [false, true]) {
-      stockRun(ctx, fr, -L / 2, L / 2, 0.38, 0.94, 'beauty', { flip, maxH: 0.13 });
-      stockRun(ctx, fr, -L / 2 + 0.1, L / 2 - 0.1, 0.16, 1.36, 'beauty', { flip, maxH: 0.13 });
+      stockRun(ctx, fr, -L / 2, L / 2, 0.38, 0.94, 'beauty', {
+        flip,
+        maxH: 0.13,
+      });
+      stockRun(ctx, fr, -L / 2 + 0.1, L / 2 - 0.1, 0.16, 1.36, 'beauty', {
+        flip,
+        maxH: 0.13,
+      });
     }
     col(ctx, f.x, 0.6, f.z, f.sx, 1.2, f.sz);
     for (const s of [-1, 1]) {
@@ -1892,7 +2335,17 @@ const BUILD = {
     const L = alongZ ? f.sz : f.sx;
     const fr = frame({ ...f, face: alongZ ? '+x' : '+z' });
     fbox(ctx, fr, M.wood, 0, 0, 0.45, L, 0.9, f.sx < f.sz ? f.sx : f.sz);
-    fbox(ctx, fr, M.white, 0, 0, 0.92, L + 0.04, 0.04, (alongZ ? f.sx : f.sz) + 0.04);
+    fbox(
+      ctx,
+      fr,
+      M.white,
+      0,
+      0,
+      0.92,
+      L + 0.04,
+      0.04,
+      (alongZ ? f.sx : f.sz) + 0.04,
+    );
     for (let t = -L / 2 + 0.25; t < L / 2 - 0.2; t += 0.42)
       for (const s of [-1, 1]) {
         const p = fr.pt(t, s * 0.32);
@@ -1944,7 +2397,8 @@ const BUILD = {
     let k = 0;
     for (let x = f.x - f.sx / 2 + 0.12; x < f.x + f.sx / 2 - 0.08; x += 0.18)
       for (let z = f.z - f.sz / 2 + 0.12; z < f.z + f.sz / 2 - 0.08; z += 0.2) {
-        const inner = Math.abs(x - f.x) < f.sx * 0.3 && Math.abs(z - f.z) < f.sz * 0.3;
+        const inner =
+          Math.abs(x - f.x) < f.sx * 0.3 && Math.abs(z - f.z) < f.sz * 0.3;
         ctx.batch.add(
           kinds[k++ % kinds.length],
           k % 2,
@@ -1960,15 +2414,42 @@ const BUILD = {
   },
   spinner(ctx, f) {
     const M = mats();
-    ctx.B.add(M.chrome, new THREE.CylinderGeometry(0.03, 0.03, 1.8, 6), f.x, 0.9, f.z);
-    ctx.B.add(M.chrome, new THREE.CylinderGeometry(0.28, 0.28, 0.03, 10), f.x, 0.015, f.z);
+    ctx.B.add(
+      M.chrome,
+      new THREE.CylinderGeometry(0.03, 0.03, 1.8, 6),
+      f.x,
+      0.9,
+      f.z,
+    );
+    ctx.B.add(
+      M.chrome,
+      new THREE.CylinderGeometry(0.28, 0.28, 0.03, 10),
+      f.x,
+      0.015,
+      f.z,
+    );
     for (let lvl = 0; lvl < 5; lvl++)
       for (let a = 0; a < 6.28; a += 0.9) {
         const x = f.x + Math.sin(a) * 0.17,
           z = f.z + Math.cos(a) * 0.17;
         if (f.mix === 'cards')
-          ctx.batch.add('postcard', (lvl + Math.round(a)) % 4, x, 0.5 + lvl * 0.26 + ctx.FY, z, a);
-        else ctx.batch.add('sunglasses', lvl % 2, x, 0.6 + lvl * 0.24 + ctx.FY, z, a);
+          ctx.batch.add(
+            'postcard',
+            (lvl + Math.round(a)) % 4,
+            x,
+            0.5 + lvl * 0.26 + ctx.FY,
+            z,
+            a,
+          );
+        else
+          ctx.batch.add(
+            'sunglasses',
+            lvl % 2,
+            x,
+            0.6 + lvl * 0.24 + ctx.FY,
+            z,
+            a,
+          );
       }
     col(ctx, f.x, 0.9, f.z, 0.5, 1.8, 0.5);
     ctx.addItem(f.x, f.z + 0.6);
@@ -1979,7 +2460,16 @@ const BUILD = {
     for (let k = 0; k < 12; k++) {
       const z = f.z - f.sz / 2 + 0.2 + ((k % 4) * (f.sz - 0.3)) / 4,
         y = 0.35 + Math.floor(k / 4) * 0.42;
-      ctx.batch.add('mag', k % 6, f.x + 0.18, y + ctx.FY, z, Math.PI / 2, 1, -0.25);
+      ctx.batch.add(
+        'mag',
+        k % 6,
+        f.x + 0.18,
+        y + ctx.FY,
+        z,
+        Math.PI / 2,
+        1,
+        -0.25,
+      );
     }
     col(ctx, f.x, 0.7, f.z, f.sx, 1.4, f.sz);
   },
@@ -2038,7 +2528,9 @@ const BUILD = {
   },
   plant(ctx, f) {
     ctx.prop('plant', '', f.x, f.z, ctx.R() * 6, {
-      pot: ['#bc6c25', '#f1faee', '#264653', '#c8a97e'][Math.floor(ctx.R() * 4)],
+      pot: ['#bc6c25', '#f1faee', '#264653', '#c8a97e'][
+        Math.floor(ctx.R() * 4)
+      ],
       leaf: ['#2d6a4f', '#40916c', '#1b4332'][Math.floor(ctx.R() * 3)],
     });
   },
@@ -2166,13 +2658,29 @@ const BUILD = {
     for (const zz of [f.z - f.sz / 2, f.z + f.sz / 2]) {
       for (let i = 0; i <= n; i++) {
         const x = f.x - f.sx / 2 + (i * f.sx) / n;
-        ctx.B.add(M.brass, new THREE.CylinderGeometry(0.025, 0.025, 0.95, 6), x, 0.47, zz);
-        ctx.B.add(M.brass, new THREE.CylinderGeometry(0.15, 0.15, 0.03, 10), x, 0.015, zz);
+        ctx.B.add(
+          M.brass,
+          new THREE.CylinderGeometry(0.025, 0.025, 0.95, 6),
+          x,
+          0.47,
+          zz,
+        );
+        ctx.B.add(
+          M.brass,
+          new THREE.CylinderGeometry(0.15, 0.15, 0.03, 10),
+          x,
+          0.015,
+          zz,
+        );
       }
       ctx.B.box(M.rope, f.x, 0.85, zz, f.sx, 0.03, 0.03);
     }
     for (let i = 0; i < 4; i++)
-      ctx.seats.push({ x: f.x - f.sx / 2 + 0.5 + i * 0.7, z: f.z, ry: Math.PI });
+      ctx.seats.push({
+        x: f.x - f.sx / 2 + 0.5 + i * 0.7,
+        z: f.z,
+        ry: Math.PI,
+      });
   },
   deskrow(ctx, f) {
     const M = mats();
@@ -2199,7 +2707,15 @@ const BUILD = {
         fbox(ctx, fr, ctx.chairMat, t + e, 1.15, 0.7, 0.42, 0.5, 0.04);
       }
       const p = fr.pt(t, 0.15);
-      col(ctx, p.x, 0.4, p.z, fr.along === 'x' ? 1.5 : 0.8, 0.8, fr.along === 'x' ? 0.8 : 1.5);
+      col(
+        ctx,
+        p.x,
+        0.4,
+        p.z,
+        fr.along === 'x' ? 1.5 : 0.8,
+        0.8,
+        fr.along === 'x' ? 0.8 : 1.5,
+      );
       const c = fr.pt(t, -0.6);
       ctx.L.clerks.push({ x: c.x, z: c.z, ry: fr.ry, role: 'desk' });
       const s = fr.pt(t + 0.35, 0.95);
@@ -2208,8 +2724,20 @@ const BUILD = {
   },
   brochure(ctx, f) {
     const M = mats();
-    ctx.B.add(M.darkwood, new THREE.CylinderGeometry(0.55, 0.55, 0.05, 16), f.x, 0.75, f.z);
-    ctx.B.add(M.chrome, new THREE.CylinderGeometry(0.05, 0.05, 0.75, 6), f.x, 0.37, f.z);
+    ctx.B.add(
+      M.darkwood,
+      new THREE.CylinderGeometry(0.55, 0.55, 0.05, 16),
+      f.x,
+      0.75,
+      f.z,
+    );
+    ctx.B.add(
+      M.chrome,
+      new THREE.CylinderGeometry(0.05, 0.05, 0.75, 6),
+      f.x,
+      0.37,
+      f.z,
+    );
     for (let k = 0; k < 6; k++)
       ctx.batch.add(
         'postcard',

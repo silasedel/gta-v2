@@ -8,6 +8,13 @@
   game.teleport(sx, undefined, sz, h);
   game.cameraYaw = h + Math.PI;
   const gy = game.city.groundHeightAt(W.x, W.z) || 0;
-  window.__cam(W.x - L.n.x * 5 - d.x * 2, gy + 2.0, W.z - L.n.z * 5 - d.z * 2, W.x, gy + 0.5, W.z);
+  window.__cam(
+    W.x - L.n.x * 5 - d.x * 2,
+    gy + 2.0,
+    W.z - L.n.z * 5 - d.z * 2,
+    W.x,
+    gy + 0.5,
+    W.z,
+  );
   return JSON.stringify({ at: [+sx.toFixed(1), +sz.toFixed(1)] });
 })();

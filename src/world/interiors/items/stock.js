@@ -38,7 +38,9 @@ export function shelfRun(ctx, x0, x1, y, zf, depth, pids, o = {}) {
           x + w / 2 + R.jit(messy ? 0.012 : 0.003),
           y + (tipped ? sz.w / 2 : 0),
           z + R.jit(0.004) - (R.chance(0.14) ? R() * 0.05 : 0),
-          tipped ? Math.PI / 2 + R.jit(0.4) : R.jit(messy ? 0.55 : (o.jitter ?? 0.07)),
+          tipped
+            ? Math.PI / 2 + R.jit(0.4)
+            : R.jit(messy ? 0.55 : (o.jitter ?? 0.07)),
           {
             rz: tipped ? Math.PI / 2 : 0,
             row: r,
@@ -57,9 +59,17 @@ export function shelfRun(ctx, x0, x1, y, zf, depth, pids, o = {}) {
     }
     if (placed && o.tags !== false) {
       const t = ctx.prints.tag(pid);
-      G.plane(t.mat, (bx + x) / 2 - 0.004, y + (o.tagY ?? -0.02), zf + 0.0035, 0.046, 0.029, {
-        uvRect: t.rect,
-      });
+      G.plane(
+        t.mat,
+        (bx + x) / 2 - 0.004,
+        y + (o.tagY ?? -0.02),
+        zf + 0.0035,
+        0.046,
+        0.029,
+        {
+          uvRect: t.rect,
+        },
+      );
     }
     if (!placed) break;
   }
@@ -92,19 +102,28 @@ export function pegRun(ctx, x0, x1, y0, y1, zb, pids, o = {}) {
         if (n - 1 - r < 0) continue;
         const row = n - 1 - r;
         if (row < sold) continue;
-        const s = ctx.item(pid, x + w / 2, y, zb + 0.13 - row * 0.026, R.jit(0.05), {
-          row,
-          gain: 1 - row * 0.12,
-          rx: R.jit(0.04),
-          zone: o.zone,
-        });
+        const s = ctx.item(
+          pid,
+          x + w / 2,
+          y,
+          zb + 0.13 - row * 0.026,
+          R.jit(0.05),
+          {
+            row,
+            gain: 1 - row * 0.12,
+            rx: R.jit(0.04),
+            zone: o.zone,
+          },
+        );
         if (s) {
           s.front = front;
           front = s;
         }
       }
       const t = ctx.prints.tag(pid);
-      G.plane(t.mat, x + w / 2, y + sz.h + 0.012, zb + 0.142, 0.04, 0.025, { uvRect: t.rect });
+      G.plane(t.mat, x + w / 2, y + sz.h + 0.012, zb + 0.142, 0.04, 0.025, {
+        uvRect: t.rect,
+      });
       x += w;
     }
   }

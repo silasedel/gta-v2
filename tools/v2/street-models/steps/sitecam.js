@@ -35,7 +35,10 @@
         ey = (game.city.groundHeightAt(ex, ez) || 0) + h;
       const pts = site
         .slice()
-        .sort((p, q) => Math.hypot(p.x - ex, p.z - ez) - Math.hypot(q.x - ex, q.z - ez))
+        .sort(
+          (p, q) =>
+            Math.hypot(p.x - ex, p.z - ez) - Math.hypot(q.x - ex, q.z - ez),
+        )
         .filter((_, i) => i % 3 === 0)
         .slice(0, 6);
       let clear = 0;
@@ -45,7 +48,10 @@
           dz = p.z - ez,
           L = Math.hypot(dx, dy, dz);
         const hit = W.castRay(
-          new R.Ray({ x: ex, y: ey, z: ez }, { x: dx / L, y: dy / L, z: dz / L }),
+          new R.Ray(
+            { x: ex, y: ey, z: ez },
+            { x: dx / L, y: dy / L, z: dz / L },
+          ),
           L - 3,
           true,
         );

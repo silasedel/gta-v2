@@ -40,7 +40,10 @@ const BY_NAME = {
 };
 
 // the lagoon print is the same teal as the baked shirt, so a name tint changed nothing: give it a clearly different aqua
-const TINT_ID = { shirt_tropical_lagoon: 0x3fc4bd, shirt_tropical_bone: 0xe4dcc4 };
+const TINT_ID = {
+  shirt_tropical_lagoon: 0x3fc4bd,
+  shirt_tropical_bone: 0xe4dcc4,
+};
 
 export function createBakedOutfit({ character, game, material }) {
   const worn = {};
@@ -64,7 +67,11 @@ export function createBakedOutfit({ character, game, material }) {
       game?.emit?.(
         'outfit:changed',
         Object.assign(
-          { character, description: outfit.describe(), disguise: outfit.disguise() },
+          {
+            character,
+            description: outfit.describe(),
+            disguise: outfit.disguise(),
+          },
           extra,
         ),
       );
@@ -114,7 +121,8 @@ export function createBakedOutfit({ character, game, material }) {
             [p.colorName, p.patternName, p.noun].filter(Boolean).join(' ') +
               (un ? ' over a ' + [un.colorName, un.noun].join(' ') : ''),
           );
-        else if (s === 'top') parts.push(un ? [un.colorName, un.noun].join(' ') : 'shirtless');
+        else if (s === 'top')
+          parts.push(un ? [un.colorName, un.noun].join(' ') : 'shirtless');
         else if (s === 'shoes') parts.push('barefoot');
       }
       return parts.join(', ');

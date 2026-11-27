@@ -16,8 +16,16 @@ let count = 0;
 function cellsOf(it) {
   const R = Math.max(it.r, it.crown ? it.crown.r : 0) + 0.5,
     out = [];
-  for (let i = Math.floor((it.x - R) / CELL); i <= Math.floor((it.x + R) / CELL); i++)
-    for (let j = Math.floor((it.z - R) / CELL); j <= Math.floor((it.z + R) / CELL); j++)
+  for (
+    let i = Math.floor((it.x - R) / CELL);
+    i <= Math.floor((it.x + R) / CELL);
+    i++
+  )
+    for (
+      let j = Math.floor((it.z - R) / CELL);
+      j <= Math.floor((it.z + R) / CELL);
+      j++
+    )
       out.push(key(i, j));
   return out;
 }
@@ -79,21 +87,29 @@ export const occupancy = {
         const a = grid.get(key(i, j));
         if (!a) continue;
         for (const it of a) {
-          if (it === o.ignore || (o.owner !== undefined && it.owner === o.owner && o.sameOwnerOk))
+          if (
+            it === o.ignore ||
+            (o.owner !== undefined && it.owner === o.owner && o.sameOwnerOk)
+          )
             continue;
           if (o.soft && it.soft) continue;
           const d = Math.hypot(it.x - x, it.z - z);
-          if (d < it.r + r + gap && !(it.y + it.h < y || y + h < it.y)) return it;
-          if (o.spacing && o.spacing.kinds.has(it.kind) && d < o.spacing.d) return it; // no two lamp / utility poles side by side
-          if (o.pole && it.crown && y + h > it.crown.y0 && d < it.crown.r) return it;
-          if (o.crown && it.pole && it.y + it.h > o.crown.y0 && d < o.crown.r) return it;
+          if (d < it.r + r + gap && !(it.y + it.h < y || y + h < it.y))
+            return it;
+          if (o.spacing && o.spacing.kinds.has(it.kind) && d < o.spacing.d)
+            return it; // no two lamp / utility poles side by side
+          if (o.pole && it.crown && y + h > it.crown.y0 && d < it.crown.r)
+            return it;
+          if (o.crown && it.pole && it.y + it.h > o.crown.y0 && d < o.crown.r)
+            return it;
         }
       }
     return null;
   },
   // nearest free spot on a small spiral (0.5 m steps up to maxShift), optional accept(x, z) filter (road / building / water)
   free(x, z, r, o = {}, maxShift = 1.5, accept = null) {
-    if ((!accept || accept(x, z)) && !occupancy.blocked(x, z, r, o)) return [x, z];
+    if ((!accept || accept(x, z)) && !occupancy.blocked(x, z, r, o))
+      return [x, z];
     const dir = o.dir; // preferred axis [dx, dz] (along the curb): try along it first
     for (let s = 0.5; s <= maxShift + 1e-6; s += 0.5) {
       const tries = dir
@@ -129,11 +145,17 @@ export const occupancy = {
     return { items: count, cells: grid.size, owners: byOwner.size };
   },
 };
-if (typeof globalThis !== 'undefined') globalThis.__southlineOccupancy = occupancy;
+if (typeof globalThis !== 'undefined')
+  globalThis.__southlineOccupancy = occupancy;
 // true when (x, z) or a point pad m around it lies inside a map building footprint (data tiles, CITY renderer format)
 export function inMapBuilding(game, x, z, pad = 0) {
   const D = game && game.miamiData,
-    TS = (game && game.city && game.city.streamer && game.city.streamer.tileSize) || 200;
+    TS =
+      (game &&
+        game.city &&
+        game.city.streamer &&
+        game.city.streamer.tileSize) ||
+      200;
   if (!D || !D.getTile) return false;
   const pts =
     pad > 0
@@ -157,7 +179,11 @@ export function inMapBuilding(game, x, z, pad = 0) {
           zi = ring[i][1],
           xj = ring[j][0],
           zj = ring[j][1];
-        if (zi > pz !== zj > pz && px < ((xj - xi) * (pz - zi)) / (zj - zi) + xi) c = !c;
+        if (
+          zi > pz !== zj > pz &&
+          px < ((xj - xi) * (pz - zi)) / (zj - zi) + xi
+        )
+          c = !c;
       }
       if (c) return true;
     }

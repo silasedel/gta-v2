@@ -22,7 +22,12 @@ const NS = 'http://www.w3.org/2000/svg';
 export const UNIT = 1 / 5.2; // px per target unit at 1080p (six stars = 238 px wide, r2: was 191)
 const VX0 = 150,
   VW = 1240; // shared horizontal window of the target (x 150..1390)
-const ROWS = { stars: [40, 222], known: [262, 246], ammo: [508, 208], gun: [716, 300] }; // [y0, height] per row
+const ROWS = {
+  stars: [40, 222],
+  known: [262, 246],
+  ammo: [508, 208],
+  gun: [716, 300],
+}; // [y0, height] per row
 
 // ------------------------------------------------------------------ numerals (original squared heavy digits)
 // Design space: 153 units tall (the target's "20 73"), bars 36 thick, side bars 45 wide. Each glyph is a union of
@@ -196,7 +201,9 @@ function starPoints(cx, cy, R) {
   for (let i = 0; i < 10; i++) {
     const a = -Math.PI / 2 + (i * Math.PI) / 5,
       r = i % 2 ? R * STAR_RI : R;
-    p.push(`${(cx + Math.cos(a) * r).toFixed(1)},${(cy + Math.sin(a) * r).toFixed(1)}`);
+    p.push(
+      `${(cx + Math.cos(a) * r).toFixed(1)},${(cy + Math.sin(a) * r).toFixed(1)}`,
+    );
   }
   return p.join(' ');
 }
@@ -284,13 +291,17 @@ function pistolSVG() {
   s +=
     '<path d="M1100 806 Q1170 800 1236 812 L1236 824 Q1170 816 1104 822 Z" fill="#33395a" opacity=".55"/>';
   // grip panel and its lit edges
-  s += '<path d="M1121 884 L1236 862 L1276 942 L1278 984 L1164 984 L1123 905 Z" fill="#383e62"/>';
-  s += '<path d="M1110 898 L1152 978" stroke="#8a91b0" stroke-width="3" stroke-linecap="round"/>';
-  s += '<path d="M1246 862 L1283 938" stroke="#7d84a4" stroke-width="3" stroke-linecap="round"/>';
+  s +=
+    '<path d="M1121 884 L1236 862 L1276 942 L1278 984 L1164 984 L1123 905 Z" fill="#383e62"/>';
+  s +=
+    '<path d="M1110 898 L1152 978" stroke="#8a91b0" stroke-width="3" stroke-linecap="round"/>';
+  s +=
+    '<path d="M1246 862 L1283 938" stroke="#7d84a4" stroke-width="3" stroke-linecap="round"/>';
   // magazine base plate
   s += '<rect x="1152" y="985" width="130" height="10" rx="3" fill="#b5bbd2"/>';
   // slide stop pin and its glint
-  s += '<path d="M1120 852 L1194 847 L1194 850 L1120 860 Z" fill="#b9bfd7" opacity=".85"/>';
+  s +=
+    '<path d="M1120 852 L1194 847 L1194 850 L1120 860 Z" fill="#b9bfd7" opacity=".85"/>';
   s += '<ellipse cx="1112" cy="856" rx="9.5" ry="6.5" fill="#dfe2ee"/>';
   s += '</g>';
   // trigger (black, inside the guard) with a faint lit face
@@ -377,7 +388,13 @@ function knownFromEvidence(game) {
   if (!ev || typeof ev.snapshot !== 'function') return null;
   const snap = tryGet(() => ev.snapshot(), null);
   if (!snap) return null;
-  const out = { cameras: false, witnesses: false, outfit: false, face: false, weapon: false };
+  const out = {
+    cameras: false,
+    witnesses: false,
+    outfit: false,
+    face: false,
+    weapon: false,
+  };
   const src = snap.sources || {};
   out.cameras = (src.cameras?.length || 0) > 0;
   out.witnesses = (src.witnesses?.length || 0) > 0;
@@ -437,14 +454,27 @@ export function createCorner(game) {
   // SEARCHING while they have lost sight (the stars breathe); hidden with no stars
   const copTag = div('hc-police', '<i></i><span></span>');
   const copTxt = copTag.querySelector('span');
-  root.append(starsEl, knownEl, ammoEl, gunEl, bankLine, cashLine, clockLine, copTag);
+  root.append(
+    starsEl,
+    knownEl,
+    ammoEl,
+    gunEl,
+    bankLine,
+    cashLine,
+    clockLine,
+    copTag,
+  );
   loadIcons().then(() => {
-    if (lastWeapon && lastWeapon !== 'pistol') setWeapon(lastWeapon, lastWeaponSvg);
+    if (lastWeapon && lastWeapon !== 'pistol')
+      setWeapon(lastWeapon, lastWeaponSvg);
   });
 
   // scale with the window (designed at 1080p)
   const fit = () => {
-    const k = Math.max(0.72, Math.min(1.6, (window.innerHeight || 1080) / 1080));
+    const k = Math.max(
+      0.72,
+      Math.min(1.6, (window.innerHeight || 1080) / 1080),
+    );
     root.style.setProperty('--u', String(UNIT * k));
   };
   fit();
@@ -501,7 +531,10 @@ export function createCorner(game) {
     if (!diff) return;
     showMoney(5);
     const up = diff > 0;
-    const t = (up ? '+' : '-') + '$' + Math.round(Math.abs(diff)).toLocaleString('en-US');
+    const t =
+      (up ? '+' : '-') +
+      '$' +
+      Math.round(Math.abs(diff)).toLocaleString('en-US');
     const fly = div('hc-fly ' + (up ? 'up' : 'down'));
     fly.style.right = `calc(var(--u) * ${(VX0 + VW - (moneyRight() - textWidth(rowText || '', MB.h)) + 30).toFixed(0)}px)`;
     const w = textWidth(t, 104) + 40;
@@ -516,7 +549,8 @@ export function createCorner(game) {
   // bank row: wires, deposits and card payments from the phone's bank app fly out the same way as cash
   let bankNum = null;
   function bankChanged(v) {
-    if (bankNum != null && Math.abs(v - bankNum) >= 0.5) moneyFly(bankLine, bankText, v - bankNum);
+    if (bankNum != null && Math.abs(v - bankNum) >= 0.5)
+      moneyFly(bankLine, bankText, v - bankNum);
     bankNum = v;
   }
   try {
@@ -530,7 +564,12 @@ export function createCorner(game) {
   function setClock(text) {
     if (text === clockText) return;
     clockText = text;
-    clockSvg.innerHTML = textSVGThin([{ t: text, color: '#eceef2' }], 1358, 18, 92);
+    clockSvg.innerHTML = textSVGThin(
+      [{ t: text, color: '#eceef2' }],
+      1358,
+      18,
+      92,
+    );
   }
 
   let crimeShirt = null,
@@ -555,7 +594,8 @@ export function createCorner(game) {
       gunEl.innerHTML = '';
       return;
     }
-    gunEl.innerHTML = id === 'pistol' ? pistolSVG() : iconSVG(id) || genericGunSVG(fallbackSvg);
+    gunEl.innerHTML =
+      id === 'pistol' ? pistolSVG() : iconSVG(id) || genericGunSVG(fallbackSvg);
     gunEl.dataset.weapon = id;
     restart(gunEl, 'swap');
   }
@@ -570,7 +610,8 @@ export function createCorner(game) {
       xr = 1310;
     const clipCol = flags.empty ? '#ff5a4d' : '#fbfbfb';
     let runs;
-    if (ai.throw || ai.clip == null) runs = [{ t: String(ai.total), color: clipCol }];
+    if (ai.throw || ai.clip == null)
+      runs = [{ t: String(ai.total), color: clipCol }];
     else
       runs = [
         { t: String(ai.clip), color: clipCol, cls: 'hc-clip' },
@@ -630,6 +671,9 @@ export function createCorner(game) {
       if (cop) {
         copTxt.textContent = cop === 'search' ? 'SEARCHING' : 'IN PURSUIT';
         restart(copTag, 'pop');
+      } else {
+        // the pop-in animation fills forward (opacity 1): drop it, or the tag stayed up after the stars were cleared
+        copTag.classList.remove('pop');
       }
     }
 
@@ -662,7 +706,9 @@ export function createCorner(game) {
       // bank line exists only when the banking system does
       const b = game.bank ? tryGet(() => game.bank.balance, null) : null;
       setBank(
-        typeof b === 'number' && isFinite(b) ? '$' + Math.round(b).toLocaleString('en-US') : null,
+        typeof b === 'number' && isFinite(b)
+          ? '$' + Math.round(b).toLocaleString('en-US')
+          : null,
       );
       if (typeof b === 'number' && isFinite(b)) bankChanged(b);
     }

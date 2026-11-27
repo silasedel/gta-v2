@@ -46,8 +46,8 @@ const W_PLEASURE = {
   sage: 1,
 };
 const CANVAS = [
-  0x14233f, 0x101214, 0xf1efe6, 0xb89b6e, 0x1f4a3a, 0x6b1a22, 0x0e6e78, 0x6f757b, 0x1d3f8f,
-  0xc9a227,
+  0x14233f, 0x101214, 0xf1efe6, 0xb89b6e, 0x1f4a3a, 0x6b1a22, 0x0e6e78,
+  0x6f757b, 0x1d3f8f, 0xc9a227,
 ];
 const UPHOLSTERY = [
   [0xf4f1e8, 0xd9d2c0],
@@ -89,11 +89,15 @@ const shade = (hex, k) => {
   return (R << 16) | (G << 8) | B;
 };
 const mix = (a, b, t) => {
-  const f = (s) => Math.round(((a >> s) & 255) * (1 - t) + ((b >> s) & 255) * t);
+  const f = (s) =>
+    Math.round(((a >> s) & 255) * (1 - t) + ((b >> s) & 255) * t);
   return (f(16) << 16) | (f(8) << 8) | f(0);
 };
 const lum = (hex) =>
-  (0.299 * ((hex >> 16) & 255) + 0.587 * ((hex >> 8) & 255) + 0.114 * (hex & 255)) / 255;
+  (0.299 * ((hex >> 16) & 255) +
+    0.587 * ((hex >> 8) & 255) +
+    0.114 * (hex & 255)) /
+  255;
 export const colorUtil = {
   shade,
   mix,
@@ -108,14 +112,25 @@ export function makeIdentity(def, seed, opts = {}) {
   const r = rng((seed ^ hashStr(def.key)) >>> 0),
     look = def.look || {};
   const famKey = opts.hullFamily || weighted(r, look.hull || W_PLEASURE);
-  const hull = opts.hullColor ?? r.pick(HULL_COLORS[famKey] || HULL_COLORS.white);
+  const hull =
+    opts.hullColor ?? r.pick(HULL_COLORS[famKey] || HULL_COLORS.white);
   const dark = lum(hull) < 0.45;
   const deckPair = r.pick(DECKS),
     up = r.pick(UPHOLSTERY);
   // accent: a color that reads against the hull
   const accentFam = dark
     ? r.pick(['white', 'ice', 'seafoam', 'yellow', 'gray', 'red'])
-    : r.pick(['navy', 'blue', 'teal', 'red', 'black', 'gunmetal', 'aqua', 'green', 'orange']);
+    : r.pick([
+        'navy',
+        'blue',
+        'teal',
+        'red',
+        'black',
+        'gunmetal',
+        'aqua',
+        'green',
+        'orange',
+      ]);
   // (the rolls always run, so a fixed color never shifts the rest of a seed's build)
   const accentRolled = r.pick(HULL_COLORS[accentFam]);
   const accent = opts.accent ?? accentRolled;
@@ -134,13 +149,25 @@ export function makeIdentity(def, seed, opts = {}) {
   const graphics =
     opts.graphics ||
     r.pick(
-      look.graphics || ['plain', 'plain', 'sheer', 'sheer', 'band', 'swoosh', 'twotone', 'fade'],
+      look.graphics || [
+        'plain',
+        'plain',
+        'sheer',
+        'sheer',
+        'band',
+        'swoosh',
+        'twotone',
+        'fade',
+      ],
     );
   const canvas = r.chance(0.35) ? (dark ? hull : accent) : r.pick(CANVAS);
   const wearR = look.wear || [0.02, 0.55],
     wear = opts.wear ?? wearR[0] + (wearR[1] - wearR[0]) * Math.pow(r(), 1.6);
   const bottomPaint = opts.bottomPaint ?? r.chance(look.bottomPaint ?? 0.6);
-  const ob = OUTBOARDS[opts.engineBrand || r.pick(look.engineBrands || Object.keys(OUTBOARDS))];
+  const ob =
+    OUTBOARDS[
+      opts.engineBrand || r.pick(look.engineBrands || Object.keys(OUTBOARDS))
+    ];
   const cowlWhite = ob.cowl.findIndex((c) => lum(c) > 0.7);
   const cowl =
     r.chance(0.25) && cowlWhite >= 0 && !dark
@@ -174,7 +201,9 @@ export function makeIdentity(def, seed, opts = {}) {
     [S.accent]: accent,
     [S.console]: r.chance(0.8) ? deckPair[0] : hull,
     [S.top]: r.chance(0.6) ? deckPair[0] : canvas,
-    [S.gear]: r.pick([0xf4f4f0, 0xd8cdb0, 0x8fb89a, 0xa9cfe0, 0xf06a1e, 0x6f757b, 0xc9342a]),
+    [S.gear]: r.pick([
+      0xf4f4f0, 0xd8cdb0, 0x8fb89a, 0xa9cfe0, 0xf06a1e, 0x6f757b, 0xc9342a,
+    ]),
     ...(look.fixed || {}),
     ...(opts.colors || {}),
   };
@@ -204,7 +233,9 @@ export function makeIdentity(def, seed, opts = {}) {
     unit: opts.unit ?? null,
     nameFont: r.int(0, 5),
     nameColor: null,
-    sailColor: r.pick([0xffffff, 0xffffff, 0xf4efe0, 0xf4efe0, 0xa5502a, 0xe8e2d0]),
+    sailColor: r.pick([
+      0xffffff, 0xffffff, 0xf4efe0, 0xf4efe0, 0xa5502a, 0xe8e2d0,
+    ]),
     gfx: { a: r(), b: r(), c: r(), d: r(), n: r.int(1, 99) }, // free parameters for the livery painter
   };
   if (id.named) {

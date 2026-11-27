@@ -16,10 +16,22 @@
 //       model origin, so the drawn instance matrix is exactly the body pose (times the instance scale).
 //     m = a saved pose matrix (array of 16) to start from (where the prop came to rest last time)
 //   dynProps.removeOwner(owner); dynProps.stats; dynProps.near(x, z, r); game.dynProps (debug)
+// Street cafe chairs (Nov 23): whoever sits on a chair that is knocked more than 0.3 m from where it stood, or tipped
+// past 35 degrees, falls (looseSeats.js seatFall: ragdoll, cry out, get up, hurry off). ?cafefall=0 = off.
 import * as THREE from 'three';
+import { seatFall } from '../interiors/looseSeats.js';
 
 const CELL = 8;
-const OFF = typeof location !== 'undefined' && /[?&](dynprops=0|clipfix=0)/.test(location.search);
+const CAFE_FALL = !(
+  typeof location !== 'undefined' && /[?&]cafefall=0\b/.test(location.search)
+);
+const SEAT_SLIP = 0.3;
+// a street cafe chair: tilebuild.js adds them as 'work' props whose library part is 'chair'
+export const isChair = (rec) => rec.part === 'chair' || rec.kind === 'chair';
+const SEAT_TILT_COS = Math.cos((35 * Math.PI) / 180);
+const OFF =
+  typeof location !== 'undefined' &&
+  /[?&](dynprops=0|clipfix=0)/.test(location.search);
 const KNOCK_SPEED = 6 / 3.6,
   BEND_SPEED = 1.2;
 const _q = new THREE.Quaternion(),
@@ -35,7 +47,15 @@ function create(game) {
   const grid = new Map(),
     byOwner = new Map(),
     live = new Set();
-  const stats = { items: 0, bodies: 0, awake: 0, knocked: 0, bent: 0, pushes: 0, syncMs: 0 };
+  const stats = {
+    items: 0,
+    bodies: 0,
+    awake: 0,
+    knocked: 0,
+    bent: 0,
+    pushes: 0,
+    syncMs: 0,
+  };
   const key = (i, j) => i * 100003 + j;
   let soundT = 0;
 
@@ -94,22 +114,81 @@ function create(game) {
     stats.bodies++;
     return b;
   }
+  // Keep-out circles (Nov 20, user: "street bins with colliders but no drawn bin", Key Largo town): a set piece that puts
+  // its own furniture on a map sidewalk (towns.v2.js: palm grates, lamps, benches, planters) claims those spots. A map
+  // street prop there stood inside the palm trunk or the planter: drawn but hidden, and its collider was a wall you could
+  // not see. Such a prop is not placed: its drawn instance is scaled to zero and it gets no collider.
+  const keepOuts = [];
+  const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
+  function inKeepOut(x, z) {
+    for (const k of keepOuts) {
+      if ((x - k.x) ** 2 + (z - k.z) ** 2 < k.r * k.r) return true;
+    }
+    return false;
+  }
+  function hideRec(rec) {
+    try {
+      rec.setMatrix?.(ZERO);
+    } catch (e) {
+      /* the tile's draw is gone */
+    }
+  }
+  // circles: [{ x, z, r }]; tag: the owner of the circles (keepOut(tag, null) removes them)
+  function keepOut(tag, circles) {
+    for (let i = keepOuts.length - 1; i >= 0; i--)
+      if (keepOuts[i].tag === tag) keepOuts.splice(i, 1);
+    if (!circles) return;
+    for (const c of circles) keepOuts.push({ x: c.x, z: c.z, r: c.r, tag });
+    for (const a of grid.values()) {
+      for (const rec of a.slice()) {
+        if (!rec.dead && inKeepOut(rec.px, rec.pz)) {
+          hideRec(rec);
+          drop(rec);
+        }
+      }
+    }
+  }
   function add(rec) {
-    if (OFF || !world || !RAPIER || !Number.isFinite(rec.x) || !Number.isFinite(rec.z)) return null;
+    if (
+      OFF ||
+      !world ||
+      !RAPIER ||
+      !Number.isFinite(rec.x) ||
+      !Number.isFinite(rec.z)
+    )
+      return null;
+    if (keepOuts.length && inKeepOut(rec.x, rec.z)) {
+      // a truthy record so the tile does not fall back to a static stand-in collider
+      hideRec(rec);
+      rec.dead = true;
+      rec.kept = true;
+      return rec;
+    }
     const s = rec.s || 1;
     rec.sc = s;
     rec.mass = rec.mass || 15;
     if (!rec.shapes || !rec.shapes.length)
       rec.shapes = [
-        { t: 'box', hx: rec.hx || 0.25, hy: rec.hy || 0.5, hz: rec.hz || 0.25, y: rec.hy || 0.5 },
+        {
+          t: 'box',
+          hx: rec.hx || 0.25,
+          hy: rec.hy || 0.5,
+          hz: rec.hz || 0.25,
+          y: rec.hy || 0.5,
+        },
       ];
     rec.top =
-      Math.max(...rec.shapes.map((sh) => (sh.y || 0) + (sh.t === 'box' ? sh.hy : sh.hh))) * s;
+      Math.max(
+        ...rec.shapes.map(
+          (sh) => (sh.y || 0) + (sh.t === 'box' ? sh.hy : sh.hh),
+        ),
+      ) * s;
     rec.rad =
       Math.max(
         ...rec.shapes.map(
           (sh) =>
-            Math.hypot(sh.x || 0, sh.z || 0) + (sh.t === 'box' ? Math.max(sh.hx, sh.hz) : sh.r),
+            Math.hypot(sh.x || 0, sh.z || 0) +
+            (sh.t === 'box' ? Math.max(sh.hx, sh.hz) : sh.r),
         ),
       ) * s;
     rec.cls = rec.cls || 'push';
@@ -119,7 +198,10 @@ function create(game) {
       try {
         const F = RAPIER.QueryFilterFlags,
           hit = world.castRay(
-            new RAPIER.Ray({ x: pos.x, y: pos.y + 0.8, z: pos.z }, { x: 0, y: -1, z: 0 }),
+            new RAPIER.Ray(
+              { x: pos.x, y: pos.y + 0.8, z: pos.z },
+              { x: 0, y: -1, z: 0 },
+            ),
             1.6,
             true,
             F.EXCLUDE_DYNAMIC | F.EXCLUDE_SENSORS,
@@ -143,7 +225,9 @@ function create(game) {
       fixedColliders(rec, pos, q);
       if (rec.cls === 'push') rec.dormant = true;
       if (Math.abs(rec._dy || 0) > 0.015) {
-        rec.m = new THREE.Matrix4().compose(pos, q, _s.setScalar(rec.sc)).toArray();
+        rec.m = new THREE.Matrix4()
+          .compose(pos, q, _s.setScalar(rec.sc))
+          .toArray();
         rec.setMatrix?.(new THREE.Matrix4().fromArray(rec.m));
       }
     } catch (e) {
@@ -181,7 +265,8 @@ function create(game) {
   function dropFixed(rec) {
     if (rec.fixed) {
       try {
-        if (world.getRigidBody(rec.fixed.handle) === rec.fixed) world.removeRigidBody(rec.fixed);
+        if (world.getRigidBody(rec.fixed.handle) === rec.fixed)
+          world.removeRigidBody(rec.fixed);
       } catch (e) {
         /* gone */
       }
@@ -200,7 +285,8 @@ function create(game) {
     }
     if (rec.body) {
       try {
-        if (world.getRigidBody(rec.body.handle) === rec.body) world.removeRigidBody(rec.body);
+        if (world.getRigidBody(rec.body.handle) === rec.body)
+          world.removeRigidBody(rec.body);
       } catch (e) {
         /* gone */
       }
@@ -257,6 +343,11 @@ function create(game) {
     dropFixed(rec);
     rec.dormant = false;
     makeBody(rec, pos, q, false);
+    if (CAFE_FALL && isChair(rec)) {
+      // where the chair stood when woken: anyone sitting there falls once it leaves
+      rec.seatAt = pos.clone();
+      rec.seatGone = false;
+    }
     stats.wakes = (stats.wakes || 0) + 1;
     rec.why = why;
   }
@@ -267,7 +358,8 @@ function create(game) {
     rec.save?.(rec.m);
     rec.setMatrix?.(M);
     try {
-      if (world.getRigidBody(rec.body.handle) === rec.body) world.removeRigidBody(rec.body);
+      if (world.getRigidBody(rec.body.handle) === rec.body)
+        world.removeRigidBody(rec.body);
     } catch (e) {
       /* */
     }
@@ -287,7 +379,11 @@ function create(game) {
       k = 0.75 + Math.random() * 0.25;
     b.setLinvel({ x: vx * k, y: 1.2 + speed * 0.12, z: vz * k }, true);
     b.setAngvel(
-      { x: (Math.random() - 0.5) * 6, y: (Math.random() - 0.5) * 3, z: (Math.random() - 0.5) * 6 },
+      {
+        x: (Math.random() - 0.5) * 6,
+        y: (Math.random() - 0.5) * 3,
+        z: (Math.random() - 0.5) * 6,
+      },
       true,
     );
     rec.moved = true;
@@ -307,7 +403,11 @@ function create(game) {
             broke: true,
           });
         if (game.physics.deferImpact)
-          game.physics.deferImpact(car, { x: pos.x, z: pos.z, r: rec.rad || 0.15 }, hit);
+          game.physics.deferImpact(
+            car,
+            { x: pos.x, z: pos.z, r: rec.rad || 0.15 },
+            hit,
+          );
         else hit();
       } catch (e) {
         /* */
@@ -321,7 +421,9 @@ function create(game) {
     rec.bent = ang;
     const axis = _v.set(vz / L, 0, -vx / L);
     const lean = new THREE.Quaternion().setFromAxisAngle(axis, ang);
-    const q2 = lean.multiply(new THREE.Quaternion().setFromEuler(_e.set(0, rec.ry || 0, 0)));
+    const q2 = lean.multiply(
+      new THREE.Quaternion().setFromEuler(_e.set(0, rec.ry || 0, 0)),
+    );
     const m = new THREE.Matrix4().compose(pos, q2, _s.setScalar(rec.sc));
     rec.m = m.toArray();
     rec.setMatrix?.(m);
@@ -336,10 +438,13 @@ function create(game) {
     if (soundT > 0) return;
     soundT = 0.12;
     try {
-      game.audio?.play?.(rec.kind === 'mailbox' || rec.kind === 'signPost' ? 'door' : 'door', {
-        position: at,
-        volume: vol,
-      });
+      game.audio?.play?.(
+        rec.kind === 'mailbox' || rec.kind === 'signPost' ? 'door' : 'door',
+        {
+          position: at,
+          volume: vol,
+        },
+      );
     } catch (e) {
       /* optional */
     }
@@ -403,11 +508,18 @@ function create(game) {
                 lz = dx * s + dz * c,
                 rr = rec.rad;
               if (rec.dormant) {
-                if (Math.abs(lx) < hw + rr + 0.35 && Math.abs(lz) < hl + rr + ahead + 0.35)
+                if (
+                  Math.abs(lx) < hw + rr + 0.35 &&
+                  Math.abs(lz) < hl + rr + ahead + 0.35
+                )
                   wake(rec, 'car');
                 continue;
               }
-              if (speed < BEND_SPEED || (v.ai && !v.playerDriven && !v.chaseTarget)) continue; // lane-following traffic never snaps posts (it cuts corners by a few cm)
+              if (
+                speed < BEND_SPEED ||
+                (v.ai && !v.playerDriven && !v.chaseTarget)
+              )
+                continue; // lane-following traffic never snaps posts (it cuts corners by a few cm)
               if (Math.abs(lx) < hw + rr && Math.abs(lz) < hl + rr + ahead) {
                 if (speed >= KNOCK_SPEED) knock(rec, lv.x, lv.z, speed, v);
                 else if ((rec.bent || 0) < 0.3 && !rec._bentBy?.has(v)) {
@@ -417,7 +529,11 @@ function create(game) {
                     try {
                       game.physics.damageAt?.(
                         v,
-                        new THREE.Vector3(rec.px, rec.py + Math.min(0.6, rec.top / 2), rec.pz),
+                        new THREE.Vector3(
+                          rec.px,
+                          rec.py + Math.min(0.6, rec.top / 2),
+                          rec.pz,
+                        ),
                         { speedKmh: speed * 3.6, hardness: 0.3 },
                       );
                     } catch (e) {
@@ -441,7 +557,11 @@ function create(game) {
             const rec = a[k];
             if (!rec.dormant) continue;
             const d = Math.hypot(rec.px - pp.x, rec.pz - pp.z);
-            if (d < rec.rad + 0.75 && pp.y > rec.py - 1.5 && pp.y < rec.py + rec.top + 1.0)
+            if (
+              d < rec.rad + 0.75 &&
+              pp.y > rec.py - 1.5 &&
+              pp.y < rec.py + rec.top + 1.0
+            )
               wake(rec, 'player');
           }
         }
@@ -491,7 +611,8 @@ function create(game) {
         {
           const pp = game.player?.position,
             near = [];
-          if (pp && Math.hypot(pp.x - rec.px, pp.z - rec.pz) < 3) near.push('player');
+          if (pp && Math.hypot(pp.x - rec.px, pp.z - rec.pz) < 3)
+            near.push('player');
           for (const v of game.vehicles?.list || []) {
             try {
               const t = v.body.translation();
@@ -517,7 +638,8 @@ function create(game) {
         }
         const lv = b.linvel(),
           sp = Math.hypot(lv.x, lv.y, lv.z);
-        if (sp > 2.5) sound(rec, b.translation(), Math.min(0.5, 0.1 + sp * 0.03));
+        if (sp > 2.5)
+          sound(rec, b.translation(), Math.min(0.5, 0.1 + sp * 0.03));
       }
       awake++;
       const t = b.translation();
@@ -527,9 +649,25 @@ function create(game) {
         continue;
       } // fell out of the world
       rec.setMatrix?.(visualMatrix(rec));
+      if (rec.seatAt && !rec.seatGone) seatCheck(rec, b, t);
     }
     stats.awake = awake;
     stats.syncMs = +(performance.now() - t0).toFixed(3);
+  }
+  // a cafe chair knocked away or tipped over drops whoever sat on it
+  function seatCheck(rec, b, t) {
+    const dx = t.x - rec.seatAt.x;
+    const dz = t.z - rec.seatAt.z;
+    const r = b.rotation();
+    // the chair's up axis, y component: 1 upright, below cos(35 deg) tipped
+    const upY = 1 - 2 * (r.x * r.x + r.z * r.z);
+    if (Math.hypot(dx, dz) < SEAT_SLIP && upY > SEAT_TILT_COS) return;
+    rec.seatGone = true;
+    const lv = b.linvel();
+    const mx = Math.abs(dx) + Math.abs(dz) > 0.05 ? dx : lv.x;
+    const mz = Math.abs(dx) + Math.abs(dz) > 0.05 ? dz : lv.z;
+    stats.seatFalls =
+      (stats.seatFalls || 0) + seatFall(game, rec.seatAt, mx, mz, rec);
   }
   function moveCell(rec, x, z) {
     const k = key(Math.floor(x / CELL), Math.floor(z / CELL));
@@ -553,12 +691,14 @@ function create(game) {
   function near(x, z, r) {
     const out = [];
     for (const a of grid.values())
-      for (const rec of a) if (Math.hypot(rec.px - x, rec.pz - z) < r) out.push(rec);
+      for (const rec of a)
+        if (Math.hypot(rec.px - x, rec.pz - z) < r) out.push(rec);
     return out;
   }
   if (game.updaters) game.updaters.push(update);
   return Object.assign(api, {
     add,
+    keepOut,
     removeOwner,
     setOwnerEnabled,
     update,
@@ -589,6 +729,10 @@ export const dynProps = {
   },
   removeOwner(owner) {
     if (inst) inst.removeOwner(owner);
+  },
+  keepOut(tag, circles) {
+    const d = get();
+    if (d) d.keepOut(tag, circles);
   },
   setOwnerEnabled(owner, on) {
     if (inst) inst.setOwnerEnabled(owner, on);

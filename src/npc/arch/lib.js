@@ -5,8 +5,10 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { buildClipsFor } from './anim.js';
+import { loadKTX2Texture } from '../../web/gltfDecoders.js';
 
-const BASE = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
+const BASE =
+  (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
 export const ROOT = BASE + 'assets/npc/';
 export const normBone = (n) => n.replace(/^mixamorig[:_]?/, '');
 
@@ -29,7 +31,25 @@ export function forgetTex(url) {
 export function loadTex(url, srgb = true, mips = true) {
   const key = url + (srgb ? '|s' : '|l');
   if (texCache.has(key)) return texCache.get(key);
-  const p = (async () => {
+  const p = url.endsWith('.ktx2')
+    ? loadCompressed(url, srgb)
+    : loadBitmap(url, srgb, mips);
+  texCache.set(key, p);
+  p.catch(() => texCache.delete(key));
+  return p;
+}
+
+// GPU-compressed people maps (Nov 25, tools/v2/textures/people_ktx2.py): mips come with the file, no flip (the
+// files keep the glTF top-left origin, like the WebP maps loaded with flipY false)
+async function loadCompressed(url, srgb) {
+  const t = await loadKTX2Texture(url);
+  t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
+function loadBitmap(url, srgb, mips) {
+  return (async () => {
     const res = await fetch(url);
     if (!res.ok) throw new Error('npc texture ' + url + ' ' + res.status);
     const blob = await res.blob();
@@ -47,9 +67,6 @@ export function loadTex(url, srgb = true, mips = true) {
     t.needsUpdate = true;
     return t;
   })();
-  texCache.set(key, p);
-  p.catch(() => texCache.delete(key));
-  return p;
 }
 
 let _index = null;
@@ -80,14 +97,23 @@ export function loadArchetype(id) {
       loadTex(ROOT + 'arch/' + id + '_a.webp', true),
       loadTex(ROOT + 'arch/' + id + '_n.webp', false),
       meta.hair
-        ? loadTex(S + 'hair_' + (meta.hair === 'bun' ? 'ponytail01' : meta.hair) + '.webp', true)
+        ? loadTex(
+            S +
+              'hair_' +
+              (meta.hair === 'bun' ? 'ponytail01' : meta.hair) +
+              '.webp',
+            true,
+          )
         : null,
       loadTex(S + 'eye_' + (meta.eyes || 'brown') + '.webp', true),
       loadTex(S + 'brow_' + meta.brows + '.webp', true),
       loadTex(S + 'lash_' + meta.lashes + '.webp', true),
       meta.shoes
         ? loadTex(
-            S + 'shoe_' + (/^heels/.test(meta.shoes) ? 'dress_black' : meta.shoes) + '.webp',
+            S +
+              'shoe_' +
+              (/^heels/.test(meta.shoes) ? 'dress_black' : meta.shoes) +
+              '.webp',
             true,
           )
         : null,
@@ -175,9 +201,13 @@ export const PLACE_TAGS = {
 export async function archetypesFor(zone) {
   const idx = await loadIndex();
   const tags = PLACE_TAGS[zone] || PLACE_TAGS.residential;
-  return idx.archetypes.filter((a) => a.place.some((p) => tags.includes(p))).map((a) => a.id);
+  return idx.archetypes
+    .filter((a) => a.place.some((p) => tags.includes(p)))
+    .map((a) => a.id);
 }
 export function archetypesForSync(zone, idx) {
   const tags = PLACE_TAGS[zone] || PLACE_TAGS.residential;
-  return (idx?.archetypes || []).filter((a) => a.place.some((p) => tags.includes(p)));
+  return (idx?.archetypes || []).filter((a) =>
+    a.place.some((p) => tags.includes(p)),
+  );
 }

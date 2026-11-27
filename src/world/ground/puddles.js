@@ -20,7 +20,9 @@ export function patchPuddles(mat, list = []) {
   const U = { uPud: { value: P } };
   mat.userData.puddles = U;
   const prev = mat.onBeforeCompile,
-    prevKey = mat.customProgramCacheKey ? mat.customProgramCacheKey.bind(mat) : () => '';
+    prevKey = mat.customProgramCacheKey
+      ? mat.customProgramCacheKey.bind(mat)
+      : () => '';
   mat.onBeforeCompile = (sh, r) => {
     if (prev) prev.call(mat, sh, r);
     Object.assign(sh.uniforms, U);

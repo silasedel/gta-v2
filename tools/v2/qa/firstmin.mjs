@@ -8,17 +8,30 @@ import { execFileSync } from 'node:child_process';
 import { withBrowser, GAME_READY, startGame } from '../browser.mjs';
 const DIR = 'docs/v2/shots/qa/first';
 fs.mkdirSync(DIR, { recursive: true });
-const rep = { when: new Date().toISOString(), frames: [], events: [], console: [] };
+const rep = {
+  when: new Date().toISOString(),
+  frames: [],
+  events: [],
+  console: [],
+};
 const save = () =>
-  fs.writeFileSync('docs/v2/reports/qa-first-minutes.json', JSON.stringify(rep, null, 1));
+  fs.writeFileSync(
+    'docs/v2/reports/qa-first-minutes.json',
+    JSON.stringify(rep, null, 1),
+  );
 let n = 0;
 await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
   const con = new Map();
   b.on((m, p) => {
     let lvl, text, url;
-    if (m === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(p.type)) {
+    if (
+      m === 'Runtime.consoleAPICalled' &&
+      ['error', 'warning'].includes(p.type)
+    ) {
       lvl = p.type;
-      text = (p.args || []).map((x) => x.value ?? x.description ?? '').join(' ');
+      text = (p.args || [])
+        .map((x) => x.value ?? x.description ?? '')
+        .join(' ');
       const f = p.stackTrace?.callFrames?.[0];
       url = f
         ? `${f.url.replace(/^https?:\/\/[^/]+\//, '').split('?')[0]}:${f.lineNumber + 1}`
@@ -31,7 +44,10 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
       url = f
         ? `${f.url.replace(/^https?:\/\/[^/]+\//, '').split('?')[0]}:${f.lineNumber + 1}`
         : '';
-    } else if (m === 'Log.entryAdded' && ['error', 'warning'].includes(p.entry.level)) {
+    } else if (
+      m === 'Log.entryAdded' &&
+      ['error', 'warning'].includes(p.entry.level)
+    ) {
       lvl = 'log-' + p.entry.level;
       text = p.entry.text;
       url = (p.entry.url || '').replace(/^https?:\/\/[^/]+\//, '');
@@ -83,7 +99,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
   rep.phase = 'yard360';
   const yaw0 = await ev('game.cameraYaw');
   for (let k = 0; k < 8; k++) {
-    await ev(`(() => { game.cameraYaw = ${yaw0} + ${k} * Math.PI / 4; return 1; })()`);
+    await ev(
+      `(() => { game.cameraYaw = ${yaw0} + ${k} * Math.PI / 4; return 1; })()`,
+    );
     await b.sleep(900);
     await shot(`yard_look${k * 45}`);
   }
@@ -171,7 +189,11 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
       lastShot = Date.now();
       await shot('drive');
       const f = rep.frames[rep.frames.length - 1];
-      if (!streetShot && f.cp && Math.hypot(f.cp[0] - truck.x, f.cp[2] - truck.z) > 60) {
+      if (
+        !streetShot &&
+        f.cp &&
+        Math.hypot(f.cp[0] - truck.x, f.cp[2] - truck.z) > 60
+      ) {
         streetShot = true;
         rep.events.push(['street', f.cp]);
       }
@@ -189,7 +211,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
   );
   await b.sleep(900);
   await shot('close_highway_driver_window');
-  await ev('(() => { game.cameraOverride = null; game.exitVehicle(); return 1; })()');
+  await ev(
+    '(() => { game.cameraOverride = null; game.exitVehicle(); return 1; })()',
+  );
   await b.sleep(1800);
   await shot('exited_highway');
   await ev(

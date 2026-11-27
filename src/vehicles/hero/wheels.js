@@ -91,7 +91,8 @@ const DESIGN = {
 };
 const geoCache = new Map(),
   texCache = new Map();
-const matOf = (M, s) => (s[0] === 'metal' ? M.metal(s[1]) : M.coated(s[1], s[2]));
+const matOf = (M, s) =>
+  s[0] === 'metal' ? M.metal(s[1]) : M.coated(s[1], s[2]);
 
 function sidewallMat(M, text) {
   if (!texCache.has(text)) {
@@ -118,7 +119,11 @@ function sidewallMat(M, text) {
       c.font = 'italic 700 52px Arial, sans-serif';
       c.fillText(line, x1, h / 2 + 4);
       c.font = '700 40px Arial, sans-serif';
-      c.fillText(size, x1 + c.measureText('M'.repeat(line.length + 1)).width * 1.25, h / 2 + 4);
+      c.fillText(
+        size,
+        x1 + c.measureText('M'.repeat(line.length + 1)).width * 1.25,
+        h / 2 + 4,
+      );
     };
     const map = canvasTex(1024, 128, draw(false), { aniso: 16 }),
       bump = canvasTex(1024, 128, draw(true), { linear: true, aniso: 16 });
@@ -247,9 +252,16 @@ function wheelGeo(carKey, axle, lod) {
     [R, s * 0.64],
   ];
   if (lod < 2)
-    for (const gh of a.tw > 0.3 ? [0.42, 0.14, -0.14, -0.42] : [0.36, 0, -0.36]) {
+    for (const gh of a.tw > 0.3
+      ? [0.42, 0.14, -0.14, -0.42]
+      : [0.36, 0, -0.36]) {
       const h = gh * s;
-      tread.push([R, h + 0.008], [R - 0.008, h + 0.005], [R - 0.008, h - 0.005], [R, h - 0.008]);
+      tread.push(
+        [R, h + 0.008],
+        [R - 0.008, h + 0.005],
+        [R - 0.008, h - 0.005],
+        [R, h - 0.008],
+      );
     }
   tread.push([R, -s * 0.64], [R - 0.004, -s * 0.78], [R - 0.014, -s * 0.88]);
   if (lod === 2) {
@@ -338,13 +350,16 @@ function wheelGeo(carKey, axle, lod) {
       const t = i / (nPts - 1),
         rad = rh * 0.75 + (rIn + 0.012 - rh * 0.75) * t;
       const x =
-        xHub + (xLip - 0.022 - lipD - xHub) * Math.pow(t, 1.6) - 0.008 * Math.sin(Math.PI * t);
+        xHub +
+        (xLip - 0.022 - lipD - xHub) * Math.pow(t, 1.6) -
+        0.008 * Math.sin(Math.PI * t);
       const th =
         ang +
         (D.split
           ? off * Math.pow(t, 0.8)
           : off
-            ? Math.sign(off) * Math.asin(Math.min(0.95, (Math.abs(off) * rr * 0.6) / rad))
+            ? Math.sign(off) *
+              Math.asin(Math.min(0.95, (Math.abs(off) * rr * 0.6) / rad))
             : 0) +
         D.twist * t * t;
       const wS = D.w * (D.hubW + (1 - D.hubW) * Math.min(1, t * 1.6));
@@ -353,11 +368,15 @@ function wheelGeo(carKey, axle, lod) {
         s: [wS / D.w, 1 + 0.5 * (1 - t)],
       });
     }
-    return sweep(path, sect.rrect(D.w, D.th, Math.min(D.w, D.th) * 0.32, secN), {
-      up: [1, 0, 0],
-      caps: false,
-      crease: 50,
-    });
+    return sweep(
+      path,
+      sect.rrect(D.w, D.th, Math.min(D.w, D.th) * 0.32, secN),
+      {
+        up: [1, 0, 0],
+        caps: false,
+        crease: 50,
+      },
+    );
   };
   for (let i = 0; i < D.n; i++) {
     const ang = (i / D.n) * Math.PI * 2;
@@ -365,7 +384,8 @@ function wheelGeo(carKey, axle, lod) {
       b.add('spoke', blade(ang, D.pair));
       b.add('spoke', blade(ang, -D.pair));
     } else b.add('spoke', blade(ang, 0));
-    if (D.pocket && lod === 0) b.add('barrel', blade(ang, 0), { s: [0.96, 0.8, 0.8] });
+    if (D.pocket && lod === 0)
+      b.add('barrel', blade(ang, 0), { s: [0.96, 0.8, 0.8] });
   }
   b.add(
     'spoke',
@@ -411,10 +431,16 @@ function wheelGeo(carKey, axle, lod) {
         });
       }
     else {
-      b.add('lug', cyl(0.036, 0.03, 0.03, 12, 'x'), { p: [xHub + 0.028, 0, 0] });
-      b.add('lugRing', cyl(0.05, 0.05, 0.012, 24, 'x'), { p: [xHub + 0.02, 0, 0] });
+      b.add('lug', cyl(0.036, 0.03, 0.03, 12, 'x'), {
+        p: [xHub + 0.028, 0, 0],
+      });
+      b.add('lugRing', cyl(0.05, 0.05, 0.012, 24, 'x'), {
+        p: [xHub + 0.02, 0, 0],
+      });
     }
-    b.add('tire', cyl(0.004, 0.003, 0.03, 6, 'y'), { p: [xLip - 0.03, rIn - 0.004, 0] }); // valve stem
+    b.add('tire', cyl(0.004, 0.003, 0.03, 6, 'y'), {
+      p: [xLip - 0.03, rIn - 0.004, 0],
+    }); // valve stem
   }
   // ---- brake disc + bell (spin with the wheel)
   const rd = rr * (axle === 'front' ? 0.82 : 0.78),
@@ -487,7 +513,10 @@ function wheelGeo(carKey, axle, lod) {
     const t = i / ca,
       th = -half + 2 * half * t,
       e = 0.82 + 0.18 * Math.sin(Math.PI * t);
-    cpath.push({ p: [xd + 0.006, Math.cos(th) * rc, Math.sin(th) * rc], s: [1, e] });
+    cpath.push({
+      p: [xd + 0.006, Math.cos(th) * rc, Math.sin(th) * rc],
+      s: [1, e],
+    });
   }
   c.add(
     'caliper',
@@ -565,7 +594,10 @@ export function buildWheel(carKey, axle, opts = {}) {
   const mats = {
     tire: M.rubber(0x0d0d0d),
     tread: treadMat(),
-    sidewall: sidewallMat(M, `${TIRE_BRAND.name}|${TIRE_BRAND.lines[W.tireLine]}|${a.size}`),
+    sidewall: sidewallMat(
+      M,
+      `${TIRE_BRAND.name}|${TIRE_BRAND.lines[W.tireLine]}|${a.size}`,
+    ),
     spoke,
     lip,
     barrel: M.plastic(D.barrel, 'piano'),
@@ -590,7 +622,9 @@ export function buildWheel(carKey, axle, opts = {}) {
     let n = 0;
     for (const k in g.geo) {
       const m = new THREE.Mesh(g.geo[k], mats[k] || spoke);
-      m.castShadow = L < 2 && (k === 'tread' || k === 'sidewall' || k === 'tire' || k === 'spoke');
+      m.castShadow =
+        L < 2 &&
+        (k === 'tread' || k === 'sidewall' || k === 'tire' || k === 'spoke');
       grp.add(m);
       n += g.geo[k].attributes.position.count / 3;
     }
@@ -679,7 +713,12 @@ export function wellLiner(z, y, R, xIn, xOut, seg = 24) {
     ),
     { p: [0, y, z] },
   );
-  const disc = new THREE.CircleGeometry(R, seg, -Math.PI * 0.12, Math.PI * 1.24);
+  const disc = new THREE.CircleGeometry(
+    R,
+    seg,
+    -Math.PI * 0.12,
+    Math.PI * 1.24,
+  );
   disc.rotateY(Math.PI / 2);
   disc.translate(xIn, y, z);
   b.add('liner', uvBox(disc));

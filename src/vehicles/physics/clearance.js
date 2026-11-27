@@ -64,10 +64,16 @@ export function installClearance(game) {
       gy = Math.max(gy, g);
       gyMin = Math.min(gyMin, g);
     }
-    if (!(gy > -1e8)) return { free: false, y: null, hits: [], reason: 'no ground' };
+    if (!(gy > -1e8))
+      return { free: false, y: null, hits: [], reason: 'no ground' };
     const hy = (H - lift) / 2,
       cy = gy + lift + hy;
-    const q = { x: 0, y: Math.sin(heading / 2), z: 0, w: Math.cos(heading / 2) };
+    const q = {
+      x: 0,
+      y: Math.sin(heading / 2),
+      z: 0,
+      w: Math.cos(heading / 2),
+    };
     const shape = new RAPIER.Cuboid(W / 2 + pad, hy, L / 2 + pad);
     const hits = [];
     try {
@@ -118,7 +124,8 @@ export function installClearance(game) {
         pz = z - lat * s + lon * c;
       const r = clearForCar(px, pz, heading, L, W, opts);
       if (r.free) return { x: px, z: pz, y: r.y, heading };
-      if (r.reason === 'ground not streamed' || r.reason === 'query busy') return null;
+      if (r.reason === 'ground not streamed' || r.reason === 'query busy')
+        return null;
     }
     return null;
   }
@@ -131,7 +138,14 @@ export function installClearance(game) {
   const UPV = { x: 0, y: 1, z: 0 };
   function check(w) {
     const v = w.v;
-    if (!v.body || v.disposed || v.alive === false || v.playerDriven || v.everDriven) return true;
+    if (
+      !v.body ||
+      v.disposed ||
+      v.alive === false ||
+      v.playerDriven ||
+      v.everDriven
+    )
+      return true;
     const t = v.body.translation(),
       r = v.body.rotation();
     // body up vector
@@ -144,11 +158,18 @@ export function installClearance(game) {
     if (tilt < 7 && lifted < 0.18) return true;
     const sp = v.spec || {},
       h = v.heading ?? 0;
-    const spot = findCarSpot(t.x, t.z, h, sp.L || 4.6, sp.W || 1.9, { ignoreBody: v.body, r: 5 });
+    const spot = findCarSpot(t.x, t.z, h, sp.L || 4.6, sp.W || 1.9, {
+      ignoreBody: v.body,
+      r: 5,
+    });
     if (spot && w.moved < 2) {
       w.moved++;
       try {
-        game.vehicles?.placeVehicle?.(v, { x: spot.x, y: spot.y, z: spot.z }, h);
+        game.vehicles?.placeVehicle?.(
+          v,
+          { x: spot.x, y: spot.y, z: spot.z },
+          h,
+        );
       } catch (e) {
         /* */
       }

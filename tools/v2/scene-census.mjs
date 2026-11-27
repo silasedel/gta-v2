@@ -35,9 +35,9 @@ let ws = null;
 for (let i = 0; i < 120 && !ws; i++) {
   await sleep(1000);
   try {
-    const t = (await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json()).find(
-      (x) => x.type === 'page' && /index\.html/.test(x.url),
-    );
+    const t = (
+      await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json()
+    ).find((x) => x.type === 'page' && /index\.html/.test(x.url));
     if (t) ws = new WebSocket(t.webSocketDebuggerUrl);
   } catch (e) {
     /* not up */
@@ -69,7 +69,10 @@ const ev = async (expr) => {
     returnByValue: true,
     awaitPromise: true,
   });
-  return r.result?.result?.value ?? r.result?.exceptionDetails?.exception?.description;
+  return (
+    r.result?.result?.value ??
+    r.result?.exceptionDetails?.exception?.description
+  );
 };
 for (;;) {
   const cur = await ev('game?.bench?.seg?.id || ""');

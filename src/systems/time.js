@@ -6,7 +6,15 @@ import { clamp, hash32 } from './util.js';
 export const DAY = 1440;
 export const START_MINUTE = 9 * 60; // new games start at 9:00 AM
 export const EPOCH = { year: 2026, month: 6, day: 5 }; // Day 1 (a Friday)
-const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const WEEKDAYS = [
+  'Sunday',
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+];
 const MONTHS = [
   'January',
   'February',
@@ -36,7 +44,11 @@ export function civilFromDays(z) {
   const era = Math.floor(z / 146097),
     doe = z - era * 146097;
   const yoe = Math.floor(
-    (doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365,
+    (doe -
+      Math.floor(doe / 1460) +
+      Math.floor(doe / 36524) -
+      Math.floor(doe / 146096)) /
+      365,
   );
   const y = yoe + era * 400,
     doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));
@@ -117,7 +129,8 @@ const TIDE_MAX = TIDE.reduce((s, c) => s + c[2], 0);
 export function tideMeters(now) {
   const hours = (EPOCH_DAYS + now / DAY + 4 / 24 - NEW_MOON_REF_DAYS) * 24;
   let h = 0;
-  for (const [, period, amp, ph] of TIDE) h += amp * Math.cos(2 * Math.PI * (hours / period - ph));
+  for (const [, period, amp, ph] of TIDE)
+    h += amp * Math.cos(2 * Math.PI * (hours / period - ph));
   return h;
 }
 export function tideAt(now) {
@@ -129,7 +142,11 @@ export function tideAt(now) {
     nextLowIn = null,
     prev = m,
     prevDir = rising ? 1 : -1;
-  for (let t = 5; t <= 16 * 60 && (nextHighIn === null || nextLowIn === null); t += 5) {
+  for (
+    let t = 5;
+    t <= 16 * 60 && (nextHighIn === null || nextLowIn === null);
+    t += 5
+  ) {
     const v = tideMeters(now + t),
       dir = v > prev ? 1 : -1;
     if (dir !== prevDir) {
@@ -195,7 +212,13 @@ export function sunAt(dayNumber) {
   const dst = isDst(c, days) ? 1 : 0,
     tz = -5 + dst;
   const noon = (720 - 4 * lon - eqMin) / 60 + tz;
-  return { rise: noon - ha / 15, set: noon + ha / 15, noon, dst: !!dst, dayLengthHours: ha / 7.5 };
+  return {
+    rise: noon - ha / 15,
+    set: noon + ha / 15,
+    noon,
+    dst: !!dst,
+    dayLengthHours: ha / 7.5,
+  };
 }
 
 // =====================================================================================================================
@@ -272,7 +295,10 @@ export function createTime(sys) {
       return { ...s, daylight: h >= s.rise && h < s.set };
     },
     clockText: (opts = {}) =>
-      clockText(T.hour, { h24: opts.h24 ?? !!host.settings?.clock24h, seconds: opts.seconds }),
+      clockText(T.hour, {
+        h24: opts.h24 ?? !!host.settings?.clock24h,
+        seconds: opts.seconds,
+      }),
     WEEKDAYS,
     MONTHS,
     DAY,
@@ -301,17 +327,23 @@ export function createTime(sys) {
     if (h.type === 'at') h.next = h.fired ? Infinity : h.due;
     else if (h.type === 'every') {
       if (h.phase === null) h.next = (h.last ?? h.base) + h.interval;
-      else h.next = Math.floor((after - h.phase) / h.interval + 1 + 1e-9) * h.interval + h.phase;
+      else
+        h.next =
+          Math.floor((after - h.phase) / h.interval + 1 + 1e-9) * h.interval +
+          h.phase;
       if (h.next <= after + 1e-9) h.next = after + h.interval;
       if (h.days) {
         let guard = 0;
         while (
-          !h.days.includes(weekdayOfDays(EPOCH_DAYS + Math.floor(h.next / DAY))) &&
+          !h.days.includes(
+            weekdayOfDays(EPOCH_DAYS + Math.floor(h.next / DAY)),
+          ) &&
           guard++ < 20000
         )
           h.next += h.interval;
       }
-    } else if (h.type === 'hour') h.next = nextHourOccurrence(h.hour, h.days, after);
+    } else if (h.type === 'hour')
+      h.next = nextHourOccurrence(h.hour, h.days, after);
     dirty = true;
   }
   function add(h) {
@@ -325,7 +357,8 @@ export function createTime(sys) {
     type,
     fn,
     id: opts.id || null,
-    days: Array.isArray(opts.days) && opts.days.length ? opts.days.slice() : null,
+    days:
+      Array.isArray(opts.days) && opts.days.length ? opts.days.slice() : null,
     catchUp: opts.catchUp || (type === 'every' ? 'last' : 'all'),
     persist: !!opts.persist,
     handler: opts.handler || null,
@@ -354,7 +387,12 @@ export function createTime(sys) {
   T.handler = (id, fn) => {
     persistFns.set(id, fn);
   };
-  T.scheduled = () => [...handles.values()].map((h) => ({ id: h.id, type: h.type, next: h.next }));
+  T.scheduled = () =>
+    [...handles.values()].map((h) => ({
+      id: h.id,
+      type: h.type,
+      next: h.next,
+    }));
 
   function recomputeDue() {
     nextDue = Infinity;
@@ -372,7 +410,11 @@ export function createTime(sys) {
       const before = h.next;
       plan(h, due);
       if (!(h.next > before)) h.next = before + (h.interval || DAY); // never stall
-      if (catchUp && (h.catchUp === 'none' || (h.catchUp === 'last' && h.next <= target + 1e-9)))
+      if (
+        catchUp &&
+        (h.catchUp === 'none' ||
+          (h.catchUp === 'last' && h.next <= target + 1e-9))
+      )
         run = false;
     }
     if (h.type === 'at') handles.delete(h.id);
@@ -418,9 +460,11 @@ export function createTime(sys) {
         if (nextDue <= stop + 1e-9) {
           // fire every handle due at this instant, in registration order
           const due = [];
-          for (const h of handles.values()) if (h.next <= stop + 1e-9) due.push(h);
+          for (const h of handles.values())
+            if (h.next <= stop + 1e-9) due.push(h);
           for (const h of due)
-            if (handles.has(h.id) && h.next <= stop + 1e-9) fire(h, catchUp, target);
+            if (handles.has(h.id) && h.next <= stop + 1e-9)
+              fire(h, catchUp, target);
         }
         if (Math.abs(stop - boundary) < 1e-9) {
           if (!catchUp) emit('minute', { now: stop });
@@ -430,7 +474,13 @@ export function createTime(sys) {
             emit('hour', { hour, day: dayIdx + 1, now: stop, catchUp });
             if (hour === 0) {
               const d = dateOfDay(dayIdx + 1);
-              emit('newDay', { day: dayIdx + 1, weekday: d.weekday, date: d, now: stop, catchUp });
+              emit('newDay', {
+                day: dayIdx + 1,
+                weekday: d.weekday,
+                date: d,
+                now: stop,
+                catchUp,
+              });
             }
           }
         }
@@ -476,7 +526,9 @@ export function createTime(sys) {
     let d = m - cur;
     if (
       d <= 1e-9 ||
-      (nextDay && d < DAY && Math.floor((T.now + d) / DAY) === Math.floor(T.now / DAY))
+      (nextDay &&
+        d < DAY &&
+        Math.floor((T.now + d) / DAY) === Math.floor(T.now / DAY))
     )
       d += DAY;
     return d;
@@ -505,16 +557,20 @@ export function createTime(sys) {
   };
   // Writing game.timeOfDay lands here: same day, new clock time.
   T.stageHour = (hour) => {
-    if (Number.isFinite(hour) && Math.abs(hour - T.hour) > 1e-7) T.set({ hour });
+    if (Number.isFinite(hour) && Math.abs(hour - T.hour) > 1e-7)
+      T.set({ hour });
   };
 
   // ---------------------------------------------------------------- save slice
   T.newGame = (seed) => {
-    for (const h of [...handles.values()]) if (h.type === 'at' && h.persist) handles.delete(h.id);
+    for (const h of [...handles.values()])
+      if (h.type === 'at' && h.persist) handles.delete(h.id);
     T.paused = false;
     T.rate = 1;
     T.weatherSeed =
-      (seed ?? hash32('weather', sys.realNow(), Math.floor(Math.random() * 1e9))) >>> 0 || 1;
+      (seed ??
+        hash32('weather', sys.realNow(), Math.floor(Math.random() * 1e9))) >>>
+        0 || 1;
     T.set({ now: START_MINUTE });
   };
   T.toSave = () => ({
@@ -531,7 +587,8 @@ export function createTime(sys) {
       })),
   });
   T.fromSave = (d) => {
-    for (const h of [...handles.values()]) if (h.type === 'at' && h.persist) handles.delete(h.id);
+    for (const h of [...handles.values()])
+      if (h.type === 'at' && h.persist) handles.delete(h.id);
     T.paused = false;
     T.rate = 1;
     T.weatherSeed = Number(d.weatherSeed) >>> 0 || 1;

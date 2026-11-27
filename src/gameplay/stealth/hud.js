@@ -37,12 +37,14 @@ export function meter() {
       if (!top) return;
       el.classList.toggle('det', top.v > 1);
       el.classList.toggle('hot', top.v > 0.6 && top.v <= 1);
-      el.style.color = top.v > 1 ? '#ff6a60' : top.v > 0.6 ? '#ffb070' : '#f3ede2';
+      el.style.color =
+        top.v > 1 ? '#ff6a60' : top.v > 0.6 ? '#ffb070' : '#f3ede2';
       const w = Math.round(Math.min(1, top.v) * 100) + '%';
       if (fill.style.width !== w) fill.style.width = w;
       const t = (top.text || 'NOTICED') + ' ';
       if (lab.firstChild.nodeValue !== t) lab.firstChild.nodeValue = t;
-      if (zone.textContent !== top.zoneName) zone.textContent = top.zoneName || '';
+      if (zone.textContent !== top.zoneName)
+        zone.textContent = top.zoneName || '';
     },
   };
 }

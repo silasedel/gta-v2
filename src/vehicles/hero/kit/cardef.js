@@ -41,7 +41,10 @@ export function makeDef(p) {
       const { skin, lod } = ctx,
         R = [];
       if (p.carbonRing != null) {
-        const rc = typeof p.carbonRing === 'function' ? p.carbonRing : () => p.carbonRing;
+        const rc =
+          typeof p.carbonRing === 'function'
+            ? p.carbonRing
+            : () => p.carbonRing;
         R.push({
           id: 'lowerCarbon',
           kind: 'mat',
@@ -88,7 +91,8 @@ export function makeDef(p) {
         R.push({
           id: a.id,
           kind: 'hole',
-          view: (x, y, z, u) => Math.max(circ(z, y), a.xin - x, (skin.ringOf(u) - rMax) * RS),
+          view: (x, y, z, u) =>
+            Math.max(circ(z, y), a.xin - x, (skin.ringOf(u) - rMax) * RS),
         });
       }
       for (const q of p.holes || []) {
@@ -203,10 +207,18 @@ export const sculpt = {
       const z = p[2],
         y = p[1];
       if (z > o.zF || z < o.zR || p[0] < (o.xMin ?? 0.5)) return;
-      const wz = Math.pow(sstep(o.zF, o.zM, z), o.pow || 1.4) * (1 - sstep(o.zM - 0.02, o.zR, z));
+      const wz =
+        Math.pow(sstep(o.zF, o.zM, z), o.pow || 1.4) *
+        (1 - sstep(o.zM - 0.02, o.zR, z));
       let wy;
       if (o.r0 != null)
-        wy = bump(o.r0, o.r0 + (o.rs0 ?? 0.8), o.r1 - (o.rs1 ?? 0.5), o.r1, ctx.ring);
+        wy = bump(
+          o.r0,
+          o.r0 + (o.rs0 ?? 0.8),
+          o.r1 - (o.rs1 ?? 0.5),
+          o.r1,
+          ctx.ring,
+        );
       else {
         const top = typeof o.yTop === 'function' ? o.yTop(z) : o.y1,
           bot = typeof o.yBot === 'function' ? o.yBot(z) : o.y0;

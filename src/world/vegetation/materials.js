@@ -38,11 +38,20 @@ export const vegUniforms = {
   uVegWindSpeed: { value: 3 },
   uVegWindT: { value: 0 },
   uSunCol: { value: new THREE.Color(1, 0.95, 0.85) },
+  // night 0..1 (game.env.nightFactor; Nov 21): at night the directional light is the moon, and the leaves' always-on
+  // transmission glow (a fixed sky-blue fill, sized for daylight) lit whole crowns bright green once the moon stood
+  // high. It now fades out at night and the moon back-light is halved. ?vegnight=0 = old.
+  uVegNight: { value: 0 },
+  // 1: shadow passes draw plants at their mean sway (VEG_SHADOW below); 0 = swaying casters (old, ?vegshadowsway=1)
+  uVegShadowStill: { value: qn('vegshadowsway', 0) ? 0 : 1 },
 };
+const VEG_NIGHT = !(
+  typeof location !== 'undefined' && /[?&]vegnight=0\b/.test(location.search)
+);
 
 const VERT_HEAD = `
 attribute vec3 aWind;
-uniform float uVegTime; uniform float uVegGust; uniform float uLean; uniform float uSway; uniform vec2 uVegWindDir; uniform float uVegWindSpeed; uniform float uVegWindT; uniform vec3 uVegCam; uniform float uVegCamOn;
+uniform float uVegShadowStill; uniform float uVegTime; uniform float uVegGust; uniform float uLean; uniform float uSway; uniform vec2 uVegWindDir; uniform float uVegWindSpeed; uniform float uVegWindT; uniform vec3 uVegCam; uniform float uVegCamOn;
 float vegGust(vec2 p) { // same travelling gust bands as game.wind.sample(): palms, shrubs, trees and grass react to one front together
   vec2 d = uVegWindDir; float along = dot(p, d), across = -p.x * d.y + p.y * d.x, s = max(uVegWindSpeed, 0.5), t = uVegWindT;
   float a = sin(6.2831 * ((along - s * 0.9 * t) / 140.0 + 0.13 * sin(across / 90.0)));
@@ -131,6 +140,15 @@ const VERT_BODY = `
   vec2 ld = vec2(cos(vh * 6.2831), sin(vh * 6.2831));
   transformed.xz += ld * bend * uLean * (vh2 - 0.25);
   float ph = vh * 6.2831 + aWind.z;
+#ifdef VEG_SHADOW
+  // shadow maps (polish Nov 21, user: stable palm shadows): the crown at its mean sway, no time terms. The static sun
+  // maps re-render every 0.3 - 12 s; the sway phase frozen into each render made palm shadows jump on every re-render
+  // and the moving fronds were shaded by an old pose of themselves (crawling acne). uVegShadowStill 0 = old
+  if (uVegShadowStill > 0.5) {
+    float wspd = clamp(uVegWindSpeed / 4.0, 0.06, 2.2);
+    transformed.xz += uVegWindDir * bend * (0.3 + 0.5 * 1.1) * wspd * uSway;
+  } else {
+#endif
   float gst = vegGust(vIw.xz), wspd = clamp(uVegWindSpeed / 4.0, 0.06, 2.2);
   float sway = (0.3 + gst * 1.1 + (sin(uVegTime * 1.1 + vh * 6.2831) * 0.6 + sin(uVegTime * 2.3 + vh * 11.0) * 0.25) * (0.3 + gst)) * wspd;
   transformed.xz += uVegWindDir * bend * sway * uSway;
@@ -144,6 +162,9 @@ const VERT_BODY = `
   transformed += normal * sin(uVegTime * 5.3 + ph + transformed.y * 0.7) * 0.05 * fl;
   transformed.y += sin(uVegTime * 2.1 + ph) * 0.09 * fl * aWind.y;
 #endif
+#ifdef VEG_SHADOW
+  }
+#endif
   vec4 vegW = vec4(transformed, 1.0);
 #ifdef USE_INSTANCING
   vegW = instanceMatrix * vegW;
@@ -151,7 +172,7 @@ const VERT_BODY = `
   vegW = modelMatrix * vegW; vVegW = vegW.xyz; vVegDist = distance(vIw, uVegCamOn > 0.5 ? uVegCam : cameraPosition); // the view camera, also in the shadow pass (LOD fades match)
 `;
 const FRAG_HEAD = `
-uniform vec3 uSunDir; uniform vec3 uSunCol; uniform float uTransl; uniform float uWear; uniform vec4 uFade; uniform float uTintAmt; uniform float uFrameN;
+uniform vec3 uSunDir; uniform vec3 uSunCol; uniform float uVegNight; uniform float uTransl; uniform float uWear; uniform vec4 uFade; uniform float uTintAmt; uniform float uFrameN;
 uniform float uBaseAO; varying float vVegH; uniform float uBarkDet;
 float vegVN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); float a = fract(sin(dot(i, vec2(127.1, 311.7))) * 43758.5453), b = fract(sin(dot(i + vec2(1.0, 0.0), vec2(127.1, 311.7))) * 43758.5453), c = fract(sin(dot(i + vec2(0.0, 1.0), vec2(127.1, 311.7))) * 43758.5453), d = fract(sin(dot(i + vec2(1.0, 1.0), vec2(127.1, 311.7))) * 43758.5453); return mix(mix(a, b, f.x), mix(c, d, f.x), f.y); }
 uniform float uBloom; uniform vec3 uJit; uniform vec4 uGrade; // per-instance hue (warm/cool) / saturation / brightness jitter; per-material color gain + saturation
@@ -272,9 +293,9 @@ const FRAG_TRANSL = `
 #ifdef VEG_AO
     tAO = mix(0.3, 1.0, vVegAO); // light through the crown's shell, not its core
 #endif
-    totalEmissiveRadiance += diffuseColor.rgb * uSunCol * (back * uTransl * 1.2 + uTransl * 0.06) * up * (VEG_R2T) * tAO;
+    totalEmissiveRadiance += diffuseColor.rgb * uSunCol * (back * uTransl * 1.2 + uTransl * 0.06) * up * (VEG_R2T) * tAO * (1.0 - 0.5 * uVegNight);
 #ifdef VEG_R2MIP
-    totalEmissiveRadiance += diffuseColor.rgb * (uSunCol * 0.5 + vec3(0.32, 0.4, 0.5)) * 0.12 * up * mix(0.6, 1.0, tAO); // r2-look: always-on transmission, shade leaves never black
+    totalEmissiveRadiance += diffuseColor.rgb * (uSunCol * 0.5 + vec3(0.32, 0.4, 0.5)) * 0.12 * up * mix(0.6, 1.0, tAO) * (1.0 - uVegNight); // r2-look: always-on transmission, shade leaves never black
 #endif
   }
 `;
@@ -362,13 +383,22 @@ function patch(kind, local) {
           .replace('#include <begin_vertex>', IMP_POS);
       sh.fragmentShader =
         IMP_FRAG_HEAD +
-        sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment_imp>');
+        sh.fragmentShader.replace(
+          '#include <map_fragment>',
+          '#include <map_fragment_imp>',
+        );
     }
     sh.vertexShader =
       VERT_HEAD +
       sh.vertexShader
-        .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n' + VERT_MIRROR_N)
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\n' + VERT_BODY)
+        .replace(
+          '#include <beginnormal_vertex>',
+          '#include <beginnormal_vertex>\n' + VERT_MIRROR_N,
+        )
+        .replace(
+          '#include <begin_vertex>',
+          '#include <begin_vertex>\n' + VERT_BODY,
+        )
         .replace(IMP_POS, IMP_POS + VERT_BODY);
     if (
       sh.fragmentShader.includes('#include <map_fragment>') ||
@@ -379,11 +409,18 @@ function patch(kind, local) {
         sh.fragmentShader
           .replace(
             '#include <map_fragment>',
-            (kind === 'leaf' && VEG_R2 ? MAP_SHARP : '#include <map_fragment>') + '\n' + FRAG_COLOR,
+            (kind === 'leaf' && VEG_R2
+              ? MAP_SHARP
+              : '#include <map_fragment>') +
+              '\n' +
+              FRAG_COLOR,
           )
           .replace('#include <map_fragment_imp>', IMP_MAP + FRAG_COLOR);
       sh.fragmentShader = sh.fragmentShader
-        .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + FRAG_AO)
+        .replace(
+          '#include <lights_fragment_end>',
+          '#include <lights_fragment_end>\n' + FRAG_AO,
+        )
         .replace('#include <alphatest_fragment>', A2C_R2T_GLSL + NEAR_FADE); // r2-render: no fixed A2C checkerboard; camera-proximity fade
       if (kind === 'leaf')
         sh.fragmentShader = sh.fragmentShader.replace(
@@ -422,7 +459,12 @@ function localUniforms(o) {
   const im = o.map && o.map.userData && o.map.userData.impostor;
   return {
     uImp: {
-      value: new THREE.Vector4(im ? im.views : 8, im ? im.R : 1, im ? im.y0 : 0, im ? im.hgt : 1),
+      value: new THREE.Vector4(
+        im ? im.views : 8,
+        im ? im.R : 1,
+        im ? im.y0 : 0,
+        im ? im.hgt : 1,
+      ),
     },
     uImpA: {
       value: new THREE.Vector4(
@@ -483,7 +525,9 @@ export function makeVegMaterial(family, o = {}) {
     mat = new THREE.MeshStandardMaterial({
       map,
       normalMap: family !== 'imp' && o.normalMap ? o.normalMap : null,
-      normalScale: o.normalScale ? new THREE.Vector2(...o.normalScale) : new THREE.Vector2(1, 1),
+      normalScale: o.normalScale
+        ? new THREE.Vector2(...o.normalScale)
+        : new THREE.Vector2(1, 1),
       alphaTest: o.alphaTest ?? (VEG_AA ? 0.5 : 0.42),
       side: THREE.DoubleSide,
       roughness: o.roughness ?? 0.8,
@@ -515,13 +559,16 @@ export function makeVegMaterial(family, o = {}) {
   const depth = new THREE.MeshDepthMaterial({
     depthPacking: THREE.RGBADepthPacking,
     map: family === 'bark' || family === 'plain' ? null : mat.map,
-    alphaTest: family === 'bark' || family === 'plain' ? 0 : (o.alphaTest ?? 0.42),
+    alphaTest:
+      family === 'bark' || family === 'plain' ? 0 : (o.alphaTest ?? 0.42),
     side: family === 'bark' ? THREE.FrontSide : THREE.DoubleSide,
   });
   depth.defines = { ...(depth.defines || {}), ...defs };
+  depth.defines.VEG_SHADOW = '';
   if (o.mirror) depth.side = THREE.DoubleSide;
   depth.onBeforeCompile = patch('depth', u);
-  depth.customProgramCacheKey = () => 'veg-depth-' + family + (o.mirror ? '-m' : '');
+  depth.customProgramCacheKey = () =>
+    'veg-depth-' + family + (o.mirror ? '-m' : '');
   mat.userData.veg = { family, u, depth };
   return { mat, depth, u };
 }
@@ -530,14 +577,24 @@ let _shared = null;
 // shared full-detail materials (used by palmGeometry call sites and the old city builders)
 export function sharedVegMaterials() {
   if (_shared) return _shared;
-  const bark = makeVegMaterial('bark', { lean: 0.006, sway: 0.0035, wear: 0.6 }),
+  const bark = makeVegMaterial('bark', {
+      lean: 0.006,
+      sway: 0.0035,
+      wear: 0.6,
+    }),
     leaf = makeVegMaterial('leaf', { lean: 0.006, sway: 0.0035, wear: 0.55 });
-  _shared = { bark: bark.mat, barkDepth: bark.depth, leaf: leaf.mat, leafDepth: leaf.depth };
+  _shared = {
+    bark: bark.mat,
+    barkDepth: bark.depth,
+    leaf: leaf.mat,
+    leafDepth: leaf.depth,
+  };
   return _shared;
 }
 
 // per-frame: wind clock and sun (pass a DirectionalLight, or find the strongest one in the scene)
 let _sun = null;
+let _sunSearchT = -Infinity;
 // view camera for the LOD dither (so shadow-map passes fade exactly like the visible pass)
 export function setVegCamera(cam) {
   if (cam) {
@@ -557,7 +614,11 @@ export function updateVegetation(t, scene, sun, wind) {
     0.3 * (0.5 + 0.5 * Math.sin(t * 0.13)) +
     0.35 * Math.max(0, Math.sin(t * 0.41) * Math.sin(t * 0.067 + 1.3));
   if (!sun && scene) {
-    if (!_sun || !_sun.parent) {
+    // perf (Nov 20 morning): with no lit directional light (night: intensity 0) or the sun detached, this walked the whole
+    // scene (~11,500 objects) every frame. The search now runs at most once a second.
+    const now = performance.now();
+    if ((!_sun || !_sun.parent) && now - _sunSearchT > 1000) {
+      _sunSearchT = now;
       _sun = null;
       let best = 0;
       scene.traverse((o) => {
@@ -573,8 +634,13 @@ export function updateVegetation(t, scene, sun, wind) {
     const d = vegUniforms.uSunDir.value.copy(sun.position);
     if (sun.target) d.sub(sun.target.position);
     d.normalize();
-    vegUniforms.uSunCol.value.copy(sun.color).multiplyScalar(Math.min(1.5, sun.intensity * 0.35));
+    vegUniforms.uSunCol.value
+      .copy(sun.color)
+      .multiplyScalar(Math.min(1.5, sun.intensity * 0.35));
   }
+  vegUniforms.uVegNight.value = VEG_NIGHT
+    ? (globalThis.game?.env?.nightFactor ?? 0)
+    : 0;
 }
 
 // round 2: the same volume look for foliage built outside the vegetation system (set-piece card plants, e.g. r2-keys' planter
@@ -583,13 +649,23 @@ export function updateVegetation(t, scene, sun, wind) {
 // bottom, darker undersides, per leaf-cluster color variation and a back-lit glow. One material per plant volume (the uniforms
 // are per material); chains an existing onBeforeCompile.
 export function foliageVolume(mat, { center, radius = 1, k = 0.7 } = {}) {
-  const R = typeof radius === 'number' ? new THREE.Vector3(radius, radius, radius) : radius.clone();
-  const U = { uFvC: { value: center.clone() }, uFvR: { value: R }, uFvK: { value: k } },
+  const R =
+    typeof radius === 'number'
+      ? new THREE.Vector3(radius, radius, radius)
+      : radius.clone();
+  const U = {
+      uFvC: { value: center.clone() },
+      uFvR: { value: R },
+      uFvK: { value: k },
+    },
     prev = mat.onBeforeCompile,
     prevKey = mat.customProgramCacheKey?.bind(mat);
   mat.onBeforeCompile = (sh, r) => {
     if (prev) prev(sh, r);
-    Object.assign(sh.uniforms, U, { uSunDir: vegUniforms.uSunDir, uSunCol: vegUniforms.uSunCol });
+    Object.assign(sh.uniforms, U, {
+      uSunDir: vegUniforms.uSunDir,
+      uSunCol: vegUniforms.uSunCol,
+    });
     sh.vertexShader =
       'varying vec3 vFvW;\n' +
       sh.vertexShader.replace(
@@ -634,7 +710,8 @@ export function vegHash(x, z) {
     b = fr(f32(f32(z) * f32(0.1031))),
     c = a;
   const d = f32(
-    f32(f32(a * f32(b + f32(33.33))) + f32(b * f32(c + f32(33.33)))) + f32(c * f32(a + f32(33.33))),
+    f32(f32(a * f32(b + f32(33.33))) + f32(b * f32(c + f32(33.33)))) +
+      f32(c * f32(a + f32(33.33))),
   );
   a = f32(a + d);
   b = f32(b + d);
@@ -659,7 +736,8 @@ export function vegTrunkPoint(px, py, pz, vh, shape, lean, mirror = true) {
       z2 = sn * x + ct * z;
     x = x2;
     z = z2;
-    const k = shape[1] * shape[0] * (vh4 - 0.35) * (st * st - 0.35 * st * st * st);
+    const k =
+      shape[1] * shape[0] * (vh4 - 0.35) * (st * st - 0.35 * st * st * st);
     x += Math.cos(vh3 * 6.2831) * k;
     z += Math.sin(vh3 * 6.2831) * k;
   }

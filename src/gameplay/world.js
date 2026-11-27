@@ -14,6 +14,8 @@ import {
   vAlive,
 } from './util.js';
 import { createCellStreamer } from './stream.js';
+import { installStreetChoices } from '../story/missions/lib/story6Street.js';
+import { STORY6_ON } from '../story/missions/lib/story6.js';
 import { preloadLib, libSwap, libGet } from '../world/libprops.js';
 
 function screenTex(lines, bg, fg) {
@@ -32,7 +34,11 @@ function screenTex(lines, bg, fg) {
   return t;
 }
 const M = {
-  atmBody: new THREE.MeshStandardMaterial({ color: 0x8a939c, metalness: 0.7, roughness: 0.35 }),
+  atmBody: new THREE.MeshStandardMaterial({
+    color: 0x8a939c,
+    metalness: 0.7,
+    roughness: 0.35,
+  }),
   atmScreen: new THREE.MeshStandardMaterial({
     map: screenTex(['SOUTHLINE', 'BANK', '24/7'], '#0b3a6e', '#9fe0ff'),
     emissive: 0xffffff,
@@ -40,13 +46,21 @@ const M = {
     emissiveMap: null,
   }),
   dark: new THREE.MeshStandardMaterial({ color: 0x1b1d21, roughness: 0.6 }),
-  vendBody: new THREE.MeshStandardMaterial({ color: 0xd8222f, roughness: 0.4, metalness: 0.2 }),
+  vendBody: new THREE.MeshStandardMaterial({
+    color: 0xd8222f,
+    roughness: 0.4,
+    metalness: 0.2,
+  }),
   vendFront: new THREE.MeshStandardMaterial({
     map: screenTex(['SOUTHLINE', 'FIZZ', '$2'], '#ffefe0', '#d8222f'),
     emissive: 0xffffff,
     emissiveIntensity: 0.7,
   }),
-  booth: new THREE.MeshStandardMaterial({ color: 0x2b6f8f, metalness: 0.5, roughness: 0.4 }),
+  booth: new THREE.MeshStandardMaterial({
+    color: 0x2b6f8f,
+    metalness: 0.5,
+    roughness: 0.4,
+  }),
   glass: new THREE.MeshStandardMaterial({
     color: 0x9fd4e8,
     transparent: true,
@@ -114,7 +128,11 @@ function buildPropRaw(type) {
   }
   return g;
 }
-const SIZE = { atm: [0.42, 0.85, 0.32], vending: [0.52, 0.95, 0.4], phone: [0.5, 1.2, 0.5] };
+const SIZE = {
+  atm: [0.42, 0.85, 0.32],
+  vending: [0.52, 0.95, 0.4],
+  phone: [0.5, 1.2, 0.5],
+};
 
 export function createWorldStuff(game, G) {
   const { scene, world, RAPIER } = game;
@@ -183,10 +201,14 @@ export function createWorldStuff(game, G) {
     const want =
       1 +
       (Math.random() < 0.6 ? 1 : 0) +
-      (['downtown', 'business', 'nightlife', 'commercial'].includes(zone) ? 1 : 0);
+      (['downtown', 'business', 'nightlife', 'commercial'].includes(zone)
+        ? 1
+        : 0);
     const center = new THREE.Vector3(cell.cx, 0, cell.cz);
     const fronts = C.storefrontsNear(center, 100).filter(
-      (f) => Math.abs((f.x ?? 0) - cell.cx) <= 100 && Math.abs((f.z ?? 0) - cell.cz) <= 100,
+      (f) =>
+        Math.abs((f.x ?? 0) - cell.cx) <= 100 &&
+        Math.abs((f.z ?? 0) - cell.cz) <= 100,
     );
     for (let k = 0; k < fronts.length * 2 && spots.length < want; k++) {
       const f = fronts[(Math.random() * fronts.length) | 0];
@@ -196,11 +218,20 @@ export function createWorldStuff(game, G) {
         ax = Math.cos(fa),
         az = -Math.sin(fa);
       const side = Math.random() < 0.5 ? -1 : 1;
-      const x = f.x + fx * ((f.d || 10) / 2 + 0.7) + ax * side * Math.max(0, (f.w || 8) / 2 - 1.2);
-      const z = f.z + fz * ((f.d || 10) / 2 + 0.7) + az * side * Math.max(0, (f.w || 8) / 2 - 1.2);
+      const x =
+        f.x +
+        fx * ((f.d || 10) / 2 + 0.7) +
+        ax * side * Math.max(0, (f.w || 8) / 2 - 1.2);
+      const z =
+        f.z +
+        fz * ((f.d || 10) / 2 + 0.7) +
+        az * side * Math.max(0, (f.w || 8) / 2 - 1.2);
       if (C.isWater(x, z)) continue;
       const gh = C.groundHeight(x, z);
-      if (!clearSpot(x, z, gh, fa) || spots.some((q) => Math.hypot(q.x - x, q.z - z) < 12))
+      if (
+        !clearSpot(x, z, gh, fa) ||
+        spots.some((q) => Math.hypot(q.x - x, q.z - z) < 12)
+      )
         continue;
       spots.push({
         type: kinds[spots.length % kinds.length],
@@ -245,8 +276,14 @@ export function createWorldStuff(game, G) {
       g.position.set(sp.x, sp.y, sp.z);
       g.rotation.y = sp.heading;
       scene.add(g);
-      const sz = sp.type === 'atm' && libGet('atm') ? [0.35, 0.875, 0.45] : SIZE[sp.type];
-      const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), sp.heading);
+      const sz =
+        sp.type === 'atm' && libGet('atm')
+          ? [0.35, 0.875, 0.45]
+          : SIZE[sp.type];
+      const q = new THREE.Quaternion().setFromAxisAngle(
+        new THREE.Vector3(0, 1, 0),
+        sp.heading,
+      );
       let col = null;
       try {
         col = world.createCollider(
@@ -299,6 +336,18 @@ export function createWorldStuff(game, G) {
       p.pos.z + Math.cos(p.heading) * 0.9,
     );
   let nearProp = null;
+  // world prompt anchor: the middle of a car's trunk lid
+  function trunkPoint(v) {
+    try {
+      const t = v.body.translation();
+      const r = v.body.rotation();
+      const back = new THREE.Vector3(0, 0.45, -((v.spec?.L || 4.8) / 2) + 0.15);
+      back.applyQuaternion(new THREE.Quaternion(r.x, r.y, r.z, r.w));
+      return { x: t.x + back.x, y: t.y + back.y, z: t.z + back.z };
+    } catch (e) {
+      return undefined;
+    }
+  }
   const PHONE_LINES = [
     'Dial tone. You hang up — nobody uses payphones anymore.',
     '"Southline Weather Line: hot, humid, chance of trouble."',
@@ -340,9 +389,15 @@ export function createWorldStuff(game, G) {
         else {
           W.clearT = 0;
         }
-        game.hud?.notify?.('Hush Line: "Consider it handled." Heat lowered ($400).', 3500);
+        game.hud?.notify?.(
+          'Hush Line: "Consider it handled." Heat lowered ($400).',
+          3500,
+        );
       } else if (W.level > 0 && W.evading)
-        game.hud?.notify?.('Hush Line wants $400 to make your problem smaller.', 3000);
+        game.hud?.notify?.(
+          'Hush Line wants $400 to make your problem smaller.',
+          3000,
+        );
       else game.hud?.notify?.(pick(PHONE_LINES), 3200);
     }
   }
@@ -371,14 +426,19 @@ export function createWorldStuff(game, G) {
         for (let i = 0; i < n; i++)
           G.pickups?.spawn?.(
             'cash',
-            front(p).add(new THREE.Vector3(rand(-0.9, 0.9), 0.05, rand(-0.9, 0.9))),
+            front(p).add(
+              new THREE.Vector3(rand(-0.9, 0.9), 0.05, rand(-0.9, 0.9)),
+            ),
             { temp: true, life: 40, amount: (40 + Math.random() * 90) | 0 },
           );
         sfx(game, 'cash', p.pos, 1);
         game.hud?.notify?.('The ATM spits out cash!', 2000);
         G.reportCrime?.('robbery', p.pos.clone());
       } else if (p.hp < 70)
-        G.reportCrime?.('robbery', p.pos.clone(), null, { copOnly: true, witnessed: false });
+        G.reportCrime?.('robbery', p.pos.clone(), null, {
+          copOnly: true,
+          witnessed: false,
+        });
     }
   }
 
@@ -389,7 +449,11 @@ export function createWorldStuff(game, G) {
   function spawnCar(type, pos, heading) {
     const vs = vehicles();
     if (!vs?.spawn) return null;
-    return tryCall('vehicles.spawn', () => vs.spawn(type, pos, heading, { ai: true }), null);
+    return tryCall(
+      'vehicles.spawn',
+      () => vs.spawn(type, pos, heading, { ai: true }),
+      null,
+    );
   }
   const leftovers = [];
   function removeCar(v) {
@@ -402,7 +466,9 @@ export function createWorldStuff(game, G) {
     if (!vAlive(game, v)) return;
     try {
       const t = v.body.translation();
-      far = distXZ(t, P.position) > 70 && !inView(game, new THREE.Vector3(t.x, t.y, t.z));
+      far =
+        distXZ(t, P.position) > 70 &&
+        !inView(game, new THREE.Vector3(t.x, t.y, t.z));
     } catch (e) {
       far = true;
     }
@@ -430,7 +496,10 @@ export function createWorldStuff(game, G) {
         leftovers.splice(leftovers.indexOf(v), 1);
         continue;
       }
-      if (distXZ(t, P.position) > 90 && !inView(game, new THREE.Vector3(t.x, t.y, t.z))) {
+      if (
+        distXZ(t, P.position) > 90 &&
+        !inView(game, new THREE.Vector3(t.x, t.y, t.z))
+      ) {
         leftovers.splice(leftovers.indexOf(v), 1);
         removeCar(v);
       }
@@ -440,9 +509,15 @@ export function createWorldStuff(game, G) {
     const peds = game.peds;
     if (!peds?.spawnAt) return null;
     const q = G.city?.sidewalkPoint(P.position, 22, 45);
-    const r = q ? { position: q } : pointNear(game, P.position, 22, 45, 'sidewalk', false);
+    const r = q
+      ? { position: q }
+      : pointNear(game, P.position, 22, 45, 'sidewalk', false);
     if (!r) return null;
-    const victim = tryCall('spawnAt', () => peds.spawnAt(r.position.clone(), {}), null);
+    const victim = tryCall(
+      'spawnAt',
+      () => peds.spawnAt(r.position.clone(), {}),
+      null,
+    );
     const mpos = r.position.clone().add(new THREE.Vector3(0.9, 0, 0.3));
     const mugger = tryCall('spawnAt', () => peds.spawnAt(mpos, {}), null);
     if (!victim || !mugger || victim === mugger) return null;
@@ -460,7 +535,7 @@ export function createWorldStuff(game, G) {
     mugger._gpHitByPlayer = false;
     const marker = makeMarker('$', '#ff8a1f', 0.5);
     scene.add(marker);
-    game.hud?.notify?.('Someone is being mugged nearby! Step in?', 3000);
+    game.hud?.notify?.('Someone is being mugged nearby!', 3000);
     return { kind: 'mugging', t: 0, victim, mugger, marker, stage: 0 };
   }
   function tickMugging(e, dt) {
@@ -507,11 +582,15 @@ export function createWorldStuff(game, G) {
       e.stage = 3;
       if (!victim.dead && victim.state !== 'dead') {
         const reward = (60 + Math.random() * 140) | 0;
-        G.pickups?.spawn?.('cash', victim.pos.clone().setY(victim.pos.y + 0.05), {
-          temp: true,
-          life: 30,
-          amount: reward,
-        });
+        G.pickups?.spawn?.(
+          'cash',
+          victim.pos.clone().setY(victim.pos.y + 0.05),
+          {
+            temp: true,
+            life: 30,
+            amount: reward,
+          },
+        );
         game.hud?.notify?.('Victim: "Thank you! Here — take this."', 3000);
         victim.state = 'flee';
         victim.fleeT = 4;
@@ -528,8 +607,10 @@ export function createWorldStuff(game, G) {
 
   function startRacers() {
     const r =
-      G.city?.roadPoint(P.position, 90, 160, { avoidView: true, inView: (x) => inView(game, x) }) ||
-      pointNear(game, P.position, 90, 150, 'road', true);
+      G.city?.roadPoint(P.position, 90, 160, {
+        avoidView: true,
+        inView: (x) => inView(game, x),
+      }) || pointNear(game, P.position, 90, 150, 'road', true);
     if (!r) return null;
     const cars = [];
     const fx = Math.sin(r.heading),
@@ -589,7 +670,11 @@ export function createWorldStuff(game, G) {
     if (!r) return null;
     const fx = Math.sin(r.heading),
       fz = Math.cos(r.heading);
-    const runner = spawnCar(pick(['sports', 'sedan', 'compact']), r.position, r.heading);
+    const runner = spawnCar(
+      pick(['sports', 'sedan', 'compact']),
+      r.position,
+      r.heading,
+    );
     if (!runner) return null;
     if (runner.ai) runner.ai.cruise = 27;
     const cop = G.police?.spawnPoliceCar?.(
@@ -608,9 +693,12 @@ export function createWorldStuff(game, G) {
     if (!vAlive(game, e.cop) || !vAlive(game, e.runner)) return true;
     if (e.cop.playerDriven || e.runner.playerDriven) return true;
     if (typeof e.cop.setChaseTarget === 'function')
-      tryCall('setChaseTarget', () => e.cop.setChaseTarget(e.runner.body.translation()));
+      tryCall('setChaseTarget', () =>
+        e.cop.setChaseTarget(e.runner.body.translation()),
+      );
     else if (e.cop.ai) e.cop.ai.cruise = 26;
-    if (typeof e.cop.siren === 'function') tryCall('siren', () => e.cop.siren(true));
+    if (typeof e.cop.siren === 'function')
+      tryCall('siren', () => e.cop.siren(true));
     else e.cop.sirenOn = true;
     const d = distXZ(e.runner.body.translation(), P.position);
     return e.t > 70 || (e.t > 10 && d > 220);
@@ -624,7 +712,14 @@ export function createWorldStuff(game, G) {
   function startBreakdown() {
     let best = null;
     for (const v of vehicles()?.list || []) {
-      if (v.ai || v.playerDriven || v.police || v.typeKey === 'police' || v._gpBrokenDown) continue;
+      if (
+        v.ai ||
+        v.playerDriven ||
+        v.police ||
+        v.typeKey === 'police' ||
+        v._gpBrokenDown
+      )
+        continue;
       const d = distXZ(v.body.translation(), P.position);
       if (d > 30 && d < 140 && (!best || Math.random() < 0.4)) best = v;
     }
@@ -636,7 +731,11 @@ export function createWorldStuff(game, G) {
       if (ep) {
         owner = tryCall(
           'spawnAt',
-          () => game.peds.spawnAt(ep.clone().add(new THREE.Vector3(0.5, 0, 0.5)), {}),
+          () =>
+            game.peds.spawnAt(
+              ep.clone().add(new THREE.Vector3(0.5, 0, 0.5)),
+              {},
+            ),
           null,
         );
         if (owner) {
@@ -666,9 +765,11 @@ export function createWorldStuff(game, G) {
       tryCall('fx.smoke', () => {
         const t = v.body.translation();
         const r = v.body.rotation();
-        const fw = new THREE.Vector3(0, 0, (v.spec?.L || 4.4) * 0.38).applyQuaternion(
-          new THREE.Quaternion(r.x, r.y, r.z, r.w),
-        );
+        const fw = new THREE.Vector3(
+          0,
+          0,
+          (v.spec?.L || 4.4) * 0.38,
+        ).applyQuaternion(new THREE.Quaternion(r.x, r.y, r.z, r.w));
         game.fx?.smoke?.(new THREE.Vector3(t.x + fw.x, t.y + 0.6, t.z + fw.z));
       });
     }
@@ -683,9 +784,31 @@ export function createWorldStuff(game, G) {
     mugging: { start: startMugging, tick: tickMugging, end: endMugging },
     racers: { start: startRacers, tick: (e) => e.t > 40, end: endRacers },
     chase: { start: startChase, tick: tickChase, end: endChase },
-    breakdown: { start: startBreakdown, tick: tickBreakdown, end: endBreakdown },
+    breakdown: {
+      start: startBreakdown,
+      tick: tickBreakdown,
+      end: endBreakdown,
+    },
   };
+  // TODO 19: consequences for what Nico does at the events (no menus), two more kinds (a shoplifter, a crash with a
+  // trapped driver), rarer events;
+  // ?story6=0 = the events as before
+  const streetChoices = STORY6_ON
+    ? installStreetChoices(game, KINDS, {
+        spawnCar,
+        removeCar,
+        tryCall,
+        distXZ,
+        makeMarker,
+        scene,
+        pointNear,
+        inView,
+        rand,
+        G,
+      })
+    : null;
   function eventsTick(dt) {
+    tryCall('streetChoices', () => streetChoices?.tick(events, dt));
     for (const e of events.slice()) {
       e.t += dt;
       let done = true;
@@ -701,9 +824,30 @@ export function createWorldStuff(game, G) {
     }
     if (game.ui?.title || game.frontEnd?.active) return; // the clock only runs once play has started
     eventCd -= dt;
-    if (eventCd > 0 || G.wanted.level > 0 || G.dead || G.busted || events.length >= 2) return;
-    eventCd = rand(40, 80);
-    const order = ['mugging', 'breakdown', 'racers', 'chase'].sort(() => Math.random() - 0.5);
+    // no random street events (and their popups) while a story mission or a cutscene runs
+    if (game.story?.active || game.story?.cutscenes?.active) return;
+    // nor underground: in a metro station or on a train (nothing on the street can be seen or reached from there)
+    if (
+      game.metro?.inMetro ||
+      game.metro?.cameraInside ||
+      game.playerColliderFilter
+    )
+      return;
+    if (
+      eventCd > 0 ||
+      G.wanted.level > 0 ||
+      G.dead ||
+      G.busted ||
+      events.length >= 2
+    )
+      return;
+    // story6: rare and believable (people around, dry weather); a no is checked again in 20 s
+    if (streetChoices && !streetChoices.allowed()) {
+      eventCd = 20;
+      return;
+    }
+    eventCd = streetChoices ? rand(180, 360) : rand(40, 80);
+    const order = Object.keys(KINDS).sort(() => Math.random() - 0.5);
     for (const k of order) {
       if (events.some((e) => e.kind === k)) continue;
       const e = tryCall('event.start.' + k, () => KINDS[k].start(), null);
@@ -755,22 +899,30 @@ export function createWorldStuff(game, G) {
           continue;
         }
         if (Math.abs(t.x - pp.x) > 6 || Math.abs(t.z - pp.z) > 6) continue;
-        const back = new THREE.Vector3(0, 0, -((v.spec?.L || 4.8) / 2 + 0.55)).applyQuaternion(
-          new THREE.Quaternion(r.x, r.y, r.z, r.w),
-        );
+        const back = new THREE.Vector3(
+          0,
+          0,
+          -((v.spec?.L || 4.8) / 2 + 0.55),
+        ).applyQuaternion(new THREE.Quaternion(r.x, r.y, r.z, r.w));
         if (Math.hypot(t.x + back.x - pp.x, t.z + back.z - pp.z) < 1.3) {
           trunk = v;
           break;
         }
       }
     }
-    if (G.arrestT > 0) G.setHelp?.('A cop is grabbing you — <b>Sprint</b> to break free!');
+    if (G.arrestT > 0)
+      // Nico's own action: drawn beside him
+      G.setHelp?.(
+        'A cop is grabbing you — <b>Sprint</b> to break free!',
+        'player',
+      );
     else if (trunk) {
       const empty = game.clock.elapsed - (trunk._gpTrunkT ?? -1e9) < 240;
       G.setHelp?.(
         empty
           ? 'The trunk has already been cleaned out.'
           : 'Press <b>E</b> to pop the police trunk',
+        trunkPoint(trunk), // world prompt on the trunk lid
       );
       const ui = game.ui || {};
       if (!empty && game.input.pressed('KeyE') && !ui.phoneOpen && !ui.paused) {
@@ -783,7 +935,10 @@ export function createWorldStuff(game, G) {
         sfx(game, 'door', pp, 0.8);
         sfx(game, 'reload', pp, 0.8);
         game.hud?.notify?.(`Trunk: ${d?.name || key} + vest`, 2600);
-        G.reportCrime?.('vehicle_theft', pp.clone(), null, { copOnly: true, witnessed: false });
+        G.reportCrime?.('vehicle_theft', pp.clone(), null, {
+          copOnly: true,
+          witnessed: false,
+        });
       }
     } else if (nearProp) {
       const txt =
@@ -794,7 +949,13 @@ export function createWorldStuff(game, G) {
             : G.wanted.level > 0 && G.wanted.evading
               ? 'Press <b>E</b> to call the Hush Line ($400)'
               : 'Press <b>E</b> to use payphone';
-      G.setHelp?.(txt);
+      // world prompt on the machine's face, at chest height
+      const np = nearProp;
+      G.setHelp?.(txt, {
+        x: np.pos.x + Math.sin(np.heading) * 0.35,
+        y: np.pos.y + 1.25,
+        z: np.pos.z + Math.cos(np.heading) * 0.35,
+      });
       const ui = game.ui || {};
       if (game.input.pressed('KeyE') && !ui.phoneOpen && !ui.paused)
         tryCall('interact', () => interact(nearProp));

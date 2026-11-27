@@ -32,8 +32,20 @@ export const JETSKI_SITES = [
   },
 ];
 export const JETSKI_PLANS = [
-  { id: 'spin', label: 'Quick spin', blurb: '3 minutes', seconds: 180, price: 45 },
-  { id: 'ride', label: 'Long ride', blurb: '8 minutes', seconds: 480, price: 95 },
+  {
+    id: 'spin',
+    label: 'Quick spin',
+    blurb: '3 minutes',
+    seconds: 180,
+    price: 45,
+  },
+  {
+    id: 'ride',
+    label: 'Long ride',
+    blurb: '8 minutes',
+    seconds: 480,
+    price: 95,
+  },
 ];
 export const DEPOSIT = 50;
 

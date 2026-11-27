@@ -65,7 +65,13 @@ function pickPoints(geo, open) {
     for (let i = 0; i < n; i++) {
       const f = col.getZ(i);
       const x = pos.getX(i);
-      if (f < 0.35 || pos.getY(i) <= 1.05 || Math.abs(x) <= 0.15 || x > 0 !== (s === 'L')) continue;
+      if (
+        f < 0.35 ||
+        pos.getY(i) <= 1.05 ||
+        Math.abs(x) <= 0.15 ||
+        x > 0 !== (s === 'L')
+      )
+        continue;
       _v.set(x, pos.getY(i), pos.getZ(i)).sub(sc[s]);
       const a = Math.atan2(_v.z, _v.y);
       const b = Math.floor(((a + Math.PI) / (Math.PI * 2)) * 6) % 6;
@@ -87,12 +93,19 @@ function pickPoints(geo, open) {
       let bd = 1e9;
       for (let i = 0; i < n; i++) {
         const f = col.getZ(i);
-        if (f < 0.12 || (!open && f > 0.5) || pos.getZ(i) < 0.02 || Math.sign(pos.getX(i)) !== side)
+        if (
+          f < 0.12 ||
+          (!open && f > 0.5) ||
+          pos.getZ(i) < 0.02 ||
+          Math.sign(pos.getX(i)) !== side
+        )
           continue;
         if (open && Math.abs(pos.getX(i)) > 0.13) continue;
         const d = open
           ? Math.abs(pos.getY(i) - by) * 4 + Math.abs(pos.getX(i)) * 0.5 // the free front edge
-          : Math.abs(pos.getY(i) - by) * 4 + (1 - col.getY(i)) * 0.05 - Math.abs(pos.getX(i)) * 0.2;
+          : Math.abs(pos.getY(i) - by) * 4 +
+            (1 - col.getY(i)) * 0.05 -
+            Math.abs(pos.getX(i)) * 0.2;
         if (d < bd) {
           bd = d;
           bi = i;
@@ -139,7 +152,11 @@ function pickPoints(geo, open) {
       const nL = lapY.length;
       let k = 0;
       while (k < nL - 2 && y > lapY[k + 1]) k++;
-      const t = THREE.MathUtils.clamp((y - lapY[k]) / (lapY[k + 1] - lapY[k]), 0, 1);
+      const t = THREE.MathUtils.clamp(
+        (y - lapY[k]) / (lapY[k + 1] - lapY[k]),
+        0,
+        1,
+      );
       const j0 = idx[g + ':' + k],
         j1 = idx[g + ':' + (k + 1)];
       if (j0 !== undefined && j1 !== undefined) {
@@ -166,7 +183,10 @@ function pickPoints(geo, open) {
       if (!scn[sd]) continue;
       g = 'sleeve' + sd;
       nb = 6;
-      a = ((Math.atan2(z - sc[sd].z, y - sc[sd].y) + Math.PI) / (Math.PI * 2)) * 6 - 0.5;
+      a =
+        ((Math.atan2(z - sc[sd].z, y - sc[sd].y) + Math.PI) / (Math.PI * 2)) *
+          6 -
+        0.5;
       amp = Math.min(1, f / 0.55);
     }
     if (!g) continue;
@@ -183,7 +203,11 @@ function pickPoints(geo, open) {
   return pts.slice(0, MAX_CP).map((p, k) => ({
     ...p,
     rest: P[k].clone(),
-    nrm: new THREE.Vector3(nrm.getX(p.i), nrm.getY(p.i), nrm.getZ(p.i)).normalize(),
+    nrm: new THREE.Vector3(
+      nrm.getX(p.i),
+      nrm.getY(p.i),
+      nrm.getZ(p.i),
+    ).normalize(),
     loose: col.getZ(p.i),
   }));
 }
@@ -192,7 +216,9 @@ export function createShirtCloth({ mesh, model, bone, game, open = false }) {
   const geo = mesh.geometry;
   if (!geo.userData.clothPts) geo.userData.clothPts = pickPoints(geo, open);
   const defs = geo.userData.clothPts;
-  const uCP = { value: Array.from({ length: MAX_CP }, () => new THREE.Vector3()) };
+  const uCP = {
+    value: Array.from({ length: MAX_CP }, () => new THREE.Vector3()),
+  };
   const skin = mesh.skeleton;
   const si = geo.attributes.skinIndex;
   const sw = geo.attributes.skinWeight;
@@ -207,10 +233,15 @@ export function createShirtCloth({ mesh, model, bone, game, open = false }) {
         bb = si.getComponent(d.i, c);
       }
     }
-    const local = d.rest.clone().applyMatrix4(mesh.bindMatrix).applyMatrix4(skin.boneInverses[bb]);
+    const local = d.rest
+      .clone()
+      .applyMatrix4(mesh.bindMatrix)
+      .applyMatrix4(skin.boneInverses[bb]);
     const nLocal = d.nrm
       .clone()
-      .transformDirection(_m.copy(skin.boneInverses[bb]).multiply(mesh.bindMatrix));
+      .transformDirection(
+        _m.copy(skin.boneInverses[bb]).multiply(mesh.bindMatrix),
+      );
     return {
       ...d,
       b: skin.bones[bb],
@@ -225,7 +256,10 @@ export function createShirtCloth({ mesh, model, bone, game, open = false }) {
       init: false,
     };
   });
-  const thighs = ['Left', 'Right'].map((s) => [bone(s + 'UpLeg'), bone(s + 'Leg')]);
+  const thighs = ['Left', 'Right'].map((s) => [
+    bone(s + 'UpLeg'),
+    bone(s + 'Leg'),
+  ]);
   let acc = 0;
   let t = Math.random() * 50;
   const restLen = new Map();
@@ -257,7 +291,9 @@ export function createShirtCloth({ mesh, model, bone, game, open = false }) {
       const a = 0.6 + Math.sin(t * 0.05) * 0.8;
       out
         .set(Math.sin(a), 0, Math.cos(a))
-        .multiplyScalar(1.6 + 1.2 * Math.max(0, Math.sin(t * 0.7) * Math.sin(t * 1.9)));
+        .multiplyScalar(
+          1.6 + 1.2 * Math.max(0, Math.sin(t * 0.7) * Math.sin(t * 1.9)),
+        );
     }
     return s;
   }
@@ -274,7 +310,8 @@ export function createShirtCloth({ mesh, model, bone, game, open = false }) {
       const gust = game?.wind?.gust ?? 0.3;
       // turbulence: slow, coherent along each edge (neighbors move together), never a per-point flutter
       const ph = p.k * 0.35 + p.group.length * 0.9;
-      const turb = 0.7 + 0.3 * Math.sin(t * 1.6 + ph) * Math.sin(t * 0.9 + ph * 0.5);
+      const turb =
+        0.7 + 0.3 * Math.sin(t * 1.6 + ph) * Math.sin(t * 0.9 + ph * 0.5);
       _a.multiplyScalar(s * turb);
       _a.sub(vel).sub(tread); // air relative to the cloth
       const air = _a.length();
@@ -282,7 +319,14 @@ export function createShirtCloth({ mesh, model, bone, game, open = false }) {
       const damp = Math.exp(-2 * 0.8 * Math.sqrt(k) * h); // zeta about 0.8
       _b.subVectors(p.anchor, p.x).multiplyScalar(k); // spring
       _b.addScaledVector(_a, 0.12 * air * p.loose * (1 - soak * 0.8)); // quadratic drag: 6 m/s pushes the loose cloth 1 to 2 cm
-      _b.y += air * air * 0.03 * gust * p.loose * (p.group === 'hem' ? 1 : 0.4) * (1 - soak); // strong gusts lift the hem a little
+      _b.y +=
+        air *
+        air *
+        0.03 *
+        gust *
+        p.loose *
+        (p.group === 'hem' ? 1 : 0.4) *
+        (1 - soak); // strong gusts lift the hem a little
       p.px.copy(p.x);
       p.x
         .add(_c)
@@ -322,9 +366,19 @@ export function createShirtCloth({ mesh, model, bone, game, open = false }) {
           const ab = _n.subVectors(_b, _a);
           const L2 = ab.lengthSq();
           // distance of the anchor from the thigh axis: the particle may not get closer than that (or 9.5 cm)
-          const ta = THREE.MathUtils.clamp(_w.subVectors(p.anchor, _a).dot(ab) / L2, 0, 1);
-          const anchorD = _w.subVectors(p.anchor, _c.copy(_a).addScaledVector(ab, ta)).length();
-          const tt = THREE.MathUtils.clamp(_v.subVectors(p.x, _a).dot(ab) / L2, 0, 1);
+          const ta = THREE.MathUtils.clamp(
+            _w.subVectors(p.anchor, _a).dot(ab) / L2,
+            0,
+            1,
+          );
+          const anchorD = _w
+            .subVectors(p.anchor, _c.copy(_a).addScaledVector(ab, ta))
+            .length();
+          const tt = THREE.MathUtils.clamp(
+            _v.subVectors(p.x, _a).dot(ab) / L2,
+            0,
+            1,
+          );
           _c.copy(_a).addScaledVector(ab, tt);
           _v.subVectors(p.x, _c);
           const d = _v.length();

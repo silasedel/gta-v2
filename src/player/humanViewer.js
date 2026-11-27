@@ -27,7 +27,12 @@ const ground = new THREE.Mesh(
 ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 scene.add(ground);
-const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.05, 200);
+const camera = new THREE.PerspectiveCamera(
+  35,
+  innerWidth / innerHeight,
+  0.05,
+  200,
+);
 camera.position.set(0, 1.6, 3.5);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.set(0, 1, 0);
@@ -53,7 +58,11 @@ for (let i = 0; i < files.length; i++) {
       if (/LOD/.test(o.name)) o.visible = false;
       const n = o.material.name;
       o.material = new THREE.MeshStandardMaterial({
-        color: /garment/.test(n) ? 0xd0503a : /body/.test(n) ? 0xd9b49a : 0x555555,
+        color: /garment/.test(n)
+          ? 0xd0503a
+          : /body/.test(n)
+            ? 0xd9b49a
+            : 0x555555,
         roughness: 0.7,
       });
     }

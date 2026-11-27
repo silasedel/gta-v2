@@ -29,7 +29,12 @@ export async function initV2(game) {
         g = null;
       }
       if (!Number.isFinite(g) || py < g + 0.18) return s;
-      return s === 'asphalt' || s === 'concrete' || s === 'metal' || s === 'tile' ? s : 'wood';
+      return s === 'asphalt' ||
+        s === 'concrete' ||
+        s === 'metal' ||
+        s === 'tile'
+        ? s
+        : 'wood';
     };
     wrapped._gc = true;
     game.surfaceAt = wrapped;
@@ -50,7 +55,8 @@ export async function initV2(game) {
       dist = new Float32Array(W * H);
     for (let j = 0; j < H; j++) {
       const z = z0 + (j + 0.5) * CELL;
-      for (let i = 0; i < W; i++) dist[j * W + i] = d.isWater(x0 + (i + 0.5) * CELL, z) ? 0 : INF;
+      for (let i = 0; i < W; i++)
+        dist[j * W + i] = d.isWater(x0 + (i + 0.5) * CELL, z) ? 0 : INF;
       if ((j & 7) === 7) yield;
     }
     const A = CELL,
@@ -88,8 +94,17 @@ export async function initV2(game) {
     // the waterline sits half a cell into the water: shift so a land cell touching water reads ~2 m
     const out = new Uint8Array(W * H);
     for (let i = 0; i < W * H; i++)
-      out[i] = Math.min(255, Math.round((Math.max(0, dist[i] - CELL * 0.5) / MAXD) * 255));
-    const tex = new THREE.DataTexture(out, W, H, THREE.RedFormat, THREE.UnsignedByteType);
+      out[i] = Math.min(
+        255,
+        Math.round((Math.max(0, dist[i] - CELL * 0.5) / MAXD) * 255),
+      );
+    const tex = new THREE.DataTexture(
+      out,
+      W,
+      H,
+      THREE.RedFormat,
+      THREE.UnsignedByteType,
+    );
     tex.magFilter = tex.minFilter = THREE.LinearFilter;
     tex.generateMipmaps = false;
     tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;

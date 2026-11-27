@@ -6,7 +6,9 @@ self.onmessage = async (e) => {
   try {
     const d = drawSurface(name, o);
     const bm = await Promise.all(
-      [d.A, d.N, d.G].map((c) => createImageBitmap(c, { imageOrientation: 'flipY' })),
+      [d.A, d.N, d.G].map((c) =>
+        createImageBitmap(c, { imageOrientation: 'flipY' }),
+      ),
     );
     self.postMessage({ id, bm }, bm);
   } catch (err) {

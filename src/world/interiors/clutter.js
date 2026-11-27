@@ -22,7 +22,9 @@ function shaftTex() {
       s = (s * 1664525 + 1013904223) >>> 0;
       const dust = s >>> 24 > 250 ? 0.5 : 0,
         streak = 0.75 + 0.25 * Math.sin(x * 0.55) * Math.sin(x * 0.17 + 1);
-      const a = Math.max(0, 1 - u * u) * Math.pow(1 - v, 1.3) * streak + dust * (1 - v) * (1 - u);
+      const a =
+        Math.max(0, 1 - u * u) * Math.pow(1 - v, 1.3) * streak +
+        dust * (1 - v) * (1 - u);
       const i = (y * 128 + x) * 4;
       img.data[i] = img.data[i + 1] = img.data[i + 2] = Math.min(255, 255 * a);
       img.data[i + 3] = 255;
@@ -77,10 +79,18 @@ export function autoWear(ctx) {
         if (f.openings.some((o) => u > o.a - 0.3 && u < o.b + 0.3)) continue;
         const q = P.onFace(f, u, 0.006),
           h = R.range(0.18, 0.4 + k * 0.5);
-        G.plane(R.chance(0.5) ? dirt : dark, q.x, r.y0 + FY + h / 2, q.z, R.range(0.8, 1.7), h, {
-          ry: q.ry,
-          uvRect: BAND,
-        });
+        G.plane(
+          R.chance(0.5) ? dirt : dark,
+          q.x,
+          r.y0 + FY + h / 2,
+          q.z,
+          R.range(0.8, 1.7),
+          h,
+          {
+            ry: q.ry,
+            uvRect: BAND,
+          },
+        );
       }
       if (wear > 0.4 && R.chance(wear * 0.6)) {
         const u = R.range(f.a + 0.4, f.b - 0.4),
@@ -96,12 +106,25 @@ export function autoWear(ctx) {
     // ceiling: stains, and in drop ceilings a missing or sagging tile
     // r7: water-stained and discolored drop tiles (yellowed squares on the grid), more of them in worn stores
     if (r.ceilType === 'drop')
-      for (let i = 0, n = Math.round(((0.5 + k * 3.5) * r.w * r.d) / 25); i < n; i++) {
-        const tx = r.x0 + (R.int(0, Math.max(0, Math.floor(r.w / 0.6096) - 1)) + 0.5) * 0.6096,
-          tz = r.z0 + (R.int(0, Math.max(0, Math.floor(r.d / 0.6096) - 1)) + 0.5) * 0.6096;
+      for (
+        let i = 0, n = Math.round(((0.5 + k * 3.5) * r.w * r.d) / 25);
+        i < n;
+        i++
+      ) {
+        const tx =
+            r.x0 +
+            (R.int(0, Math.max(0, Math.floor(r.w / 0.6096) - 1)) + 0.5) *
+              0.6096,
+          tz =
+            r.z0 +
+            (R.int(0, Math.max(0, Math.floor(r.d / 0.6096) - 1)) + 0.5) *
+              0.6096;
         if (tx > r.x1 - 0.3 || tz > r.z1 - 0.3) continue;
         G.plane(
-          M.grime(R.pick(['#8a6a2c', '#6a4a1c', '#9a8a5a']), R.pick([0.25, 0.35, 0.5])),
+          M.grime(
+            R.pick(['#8a6a2c', '#6a4a1c', '#9a8a5a']),
+            R.pick([0.25, 0.35, 0.5]),
+          ),
           tx + R.jit(0.08),
           r.ceilY - 0.0035,
           tz + R.jit(0.08),
@@ -120,18 +143,41 @@ export function autoWear(ctx) {
         R.range(0.4, 0.9),
         { rx: Math.PI / 2, ry: R() * 6, uvRect: BL },
       );
-    if (r.ceilType === 'drop' && wear > 0.3)
-      for (let i = 0, n = R.int(0, 1 + Math.round(wear * 2)); i < n; i++) {
-        const tx = r.x0 + (R.int(1, Math.max(1, Math.floor(r.w / 0.61) - 2)) + 0.5) * 0.6096,
-          tz = r.z0 + (R.int(1, Math.max(1, Math.floor(r.d / 0.61) - 2)) + 0.5) * 0.6096;
-        G.plane(M.flat('#0b0b0c', { rough: 1 }), tx, r.ceilY - 0.003, tz, 0.57, 0.57, {
-          rx: Math.PI / 2,
-        });
+    // QA Nov 22: a missing tile (black square) read as a rendering hole from the door, so only the most run-down
+    // stores keep one, and only one
+    if (r.ceilType === 'drop' && wear > 0.85)
+      for (let i = 0, n = R.int(0, 1); i < n; i++) {
+        const tx =
+            r.x0 +
+            (R.int(1, Math.max(1, Math.floor(r.w / 0.61) - 2)) + 0.5) * 0.6096,
+          tz =
+            r.z0 +
+            (R.int(1, Math.max(1, Math.floor(r.d / 0.61) - 2)) + 0.5) * 0.6096;
+        G.plane(
+          M.flat('#0b0b0c', { rough: 1 }),
+          tx,
+          r.ceilY - 0.003,
+          tz,
+          0.57,
+          0.57,
+          {
+            rx: Math.PI / 2,
+          },
+        );
         if (R.chance(0.5))
-          G.box(M.surf('dropTile', { wear: 1 }), tx + 0.1, r.ceilY - 0.09, tz, 0.58, 0.012, 0.58, {
-            rz: 0.3,
-            uvw: 1.2,
-          });
+          G.box(
+            M.surf('dropTile', { wear: 1 }),
+            tx + 0.1,
+            r.ceilY - 0.09,
+            tz,
+            0.58,
+            0.012,
+            0.58,
+            {
+              rz: 0.3,
+              uvw: 1.2,
+            },
+          );
         G.tube(
           M.flat('#1a1a1c', {}),
           [
@@ -210,16 +256,30 @@ export function autoWear(ctx) {
         run = R.range(2.2, 3.4),
         len = Math.hypot(top, run),
         ang = Math.atan2(run, top);
-      G.plane(sm, b.x + R.jit(0.1), top / 2 + FY, S.z1 - 0.12 - run / 2, b.w, len, { rx: ang });
+      G.plane(
+        sm,
+        b.x + R.jit(0.1),
+        top / 2 + FY,
+        S.z1 - 0.12 - run / 2,
+        b.w,
+        len,
+        { rx: ang },
+      );
     }
   }
   // extension cord along a wall base to a power strip
   if (!p.venueWear) {
     const f = S.faces.find((q) => !q.front && q.len > 3);
     if (f) {
-      const om = M.flat(R.pick(['#e8641e', '#e8c21e', '#1a1a1c']), { rough: 0.6 }),
+      const om = M.flat(R.pick(['#e8641e', '#e8c21e', '#1a1a1c']), {
+          rough: 0.6,
+        }),
         a = P.onFace(f, f.a + 0.6, 0.05),
-        b = P.onFace(f, f.a + 0.6 + Math.min(f.len - 1.2, R.range(1.5, 4)), 0.09),
+        b = P.onFace(
+          f,
+          f.a + 0.6 + Math.min(f.len - 1.2, R.range(1.5, 4)),
+          0.09,
+        ),
         pts = [];
       for (let i = 0; i <= 8; i++) {
         const t = i / 8;
@@ -241,9 +301,18 @@ export function autoWear(ctx) {
         0.012,
         { ry: a.ry },
       );
-      G.box(M.flat('#f0efe8', { rough: 0.5 }), b.x, FY + 0.02, b.z, 0.26, 0.035, 0.05, {
-        ry: a.ry + R.jit(0.4),
-      });
+      G.box(
+        M.flat('#f0efe8', { rough: 0.5 }),
+        b.x,
+        FY + 0.02,
+        b.z,
+        0.26,
+        0.035,
+        0.05,
+        {
+          ry: a.ry + R.jit(0.4),
+        },
+      );
     }
   }
   // delivery that has not been put away: a short stack of cartons with a packing slip, and flattened boxes leaning on a wall
@@ -261,14 +330,32 @@ export function autoWear(ctx) {
           const w = R.range(0.36, 0.5),
             h = R.range(0.22, 0.34),
             dd = R.range(0.3, 0.42);
-          G.boxB(i % 2 ? cb2 : cb, R.jit(0.04), y, R.jit(0.04), w, h, dd, { ry: R.jit(0.25) });
-          G.box(M.flat('#d9c9a0', { rough: 0.8 }), 0, y + h + 0.001, 0, 0.05, 0.002, dd);
+          G.boxB(i % 2 ? cb2 : cb, R.jit(0.04), y, R.jit(0.04), w, h, dd, {
+            ry: R.jit(0.25),
+          });
+          G.box(
+            M.flat('#d9c9a0', { rough: 0.8 }),
+            0,
+            y + h + 0.001,
+            0,
+            0.05,
+            0.002,
+            dd,
+          );
           y += h + 0.002;
         }
-        G.plane(M.flat('#fbfaf2', { rough: 0.9 }), 0.05, y + 0.003, 0.03, 0.14, 0.2, {
-          rx: -Math.PI / 2,
-          ry: 0.3,
-        });
+        G.plane(
+          M.flat('#fbfaf2', { rough: 0.9 }),
+          0.05,
+          y + 0.003,
+          0.03,
+          0.14,
+          0.2,
+          {
+            rx: -Math.PI / 2,
+            ry: 0.3,
+          },
+        );
         ctx.solid(-0.28, 0, -0.24, 0.28, y, 0.24, { occ: false });
         ctx.shadow(0, 0, 0.8, 0.7);
         for (let i = 0; i < 3; i++)
@@ -288,7 +375,14 @@ export function autoWear(ctx) {
   // crooked handwritten notices taped to the walls, sun-faded, with tape at the corners
   if (!p.venueWear) {
     const tape = M.flat('#e9dfb8', { rough: 0.4 });
-    const kinds = R.shuffle(['help', 'bills', 'restroom', 'shirt', 'camera', 'nocash']);
+    const kinds = R.shuffle([
+      'help',
+      'bills',
+      'restroom',
+      'shirt',
+      'camera',
+      'nocash',
+    ]);
     let n = 0;
     for (const f of S.faces) {
       if (f.front || n >= 1 + Math.round(cl * 2)) continue;
@@ -298,7 +392,11 @@ export function autoWear(ctx) {
         pr = prints.notice(kinds[n++], { hand: true }),
         rz = R.jit(0.14),
         y = R.range(1.5, 1.85);
-      G.plane(pr.mat, q.x, y, q.z, 0.28, 0.215, { ry: q.ry, rz, uvRect: pr.rect });
+      G.plane(pr.mat, q.x, y, q.z, 0.28, 0.215, {
+        ry: q.ry,
+        rz,
+        uvRect: pr.rect,
+      });
       for (const [a, b] of [
         [-0.13, 0.1],
         [0.13, 0.1],
@@ -322,17 +420,27 @@ export function autoWear(ctx) {
   }
   // r7: product and promo posters high on the shop walls (above the fixtures), a little crooked, some sun-faded
   if (!p.venueWear && ctx.store.type !== 'gas-convenience' && S.ceilY > 2.95) {
-    const pids = [...new Set(ctx.items.slots.filter((q) => q.row === 0).map((q) => q.pid))];
+    const pids = [
+      ...new Set(ctx.items.slots.filter((q) => q.row === 0).map((q) => q.pid)),
+    ];
     let n = 0;
     for (const f of S.faces) {
       if (f.front || !pids.length) continue;
-      for (let u = f.a + 1.2; u < f.b - 0.8 && n < 4 + Math.round(cl * 6); u += R.range(2.2, 4.5)) {
+      for (
+        let u = f.a + 1.2;
+        u < f.b - 0.8 && n < 4 + Math.round(cl * 6);
+        u += R.range(2.2, 4.5)
+      ) {
         if (f.openings.some((o) => u > o.a - 0.6 && u < o.b + 0.6)) continue;
         const q = P.onFace(f, u, 0.012),
           pr = prints.poster(R.pick(pids)),
           w = 0.42,
           y = Math.min(S.ceilY - 0.36, 2.72);
-        G.plane(pr.mat, q.x, y, q.z, w, w * 1.4, { ry: q.ry, rz: R.jit(0.04), uvRect: pr.rect });
+        G.plane(pr.mat, q.x, y, q.z, w, w * 1.4, {
+          ry: q.ry,
+          rz: R.jit(0.04),
+          uvRect: pr.rect,
+        });
         n++;
       }
     }
@@ -340,7 +448,9 @@ export function autoWear(ctx) {
   // stickers on the glass beside the door
   if (ctx.front?.glazed?.length && P.front?.door && !p.venueWear) {
     const dx = P.front.door.x,
-      near = ctx.front.glazed.slice().sort((a, b) => Math.abs(a.x - dx) - Math.abs(b.x - dx))[0];
+      near = ctx.front.glazed
+        .slice()
+        .sort((a, b) => Math.abs(a.x - dx) - Math.abs(b.x - dx))[0];
     ['camera', 'shirt', 'wecard'].forEach((k, i) => {
       if (!R.chance(0.75)) return;
       const pr = prints.notice(k, { hand: false });
@@ -374,7 +484,11 @@ export function autoWear(ctx) {
         s.zone &&
         !/lotto|impulse|coffee|roller|fountain|backbar/.test(s.zone),
     );
-    for (let i = 0, n = cand.length ? R.int(1, 1 + Math.round(cl * 2)) : 0; i < n; i++) {
+    for (
+      let i = 0, n = cand.length ? R.int(1, 1 + Math.round(cl * 2)) : 0;
+      i < n;
+      i++
+    ) {
       const s = R.pick(cand),
         d = R.range(0.3, 0.6);
       ctx.items.add(

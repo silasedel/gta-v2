@@ -27,10 +27,17 @@ const VIEWS = (o.views || 'close,tp').split(',');
 const AT = o.at ? o.at.split(',').map(Number) : null;
 const log = [];
 await withBrowser(
-  { width: +(o.w || 1280), height: +(o.h || 720), maxSeconds: +(o.max || 1200) },
+  {
+    width: +(o.w || 1280),
+    height: +(o.h || 720),
+    maxSeconds: +(o.max || 1200),
+  },
   async (b) => {
     await b.goto((o.url || 'http://127.0.0.1:5200/') + '?mute' + (o.q || ''));
-    await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      480,
+    );
     if (!(await startGame(b))) console.log('WARN: title did not close');
     await b.eval(`(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; game.timeOfDay = ${+(o.tod || 12)};
     ${AT ? `game.teleport(${AT[0]}, undefined, ${AT[1]}, ${AT[2] || 0});` : ''}
@@ -114,7 +121,9 @@ await withBrowser(
       );
       console.log(
         'PL',
-        await b.eval(`JSON.stringify(game.player.position.toArray().map((v) => +v.toFixed(2)))`),
+        await b.eval(
+          `JSON.stringify(game.player.position.toArray().map((v) => +v.toFixed(2)))`,
+        ),
       );
       for (const [tod, tag] of [
         [11.5, 'day'],
@@ -229,7 +238,8 @@ await withBrowser(
       await b.sleep(500);
       await b.screenshot(path.join(DIR, `${SET}_cop_aim_front.png`));
     }
-    if (b.errors.length) console.log('ERRORS', [...new Set(b.errors)].slice(0, 20).join('\n'));
+    if (b.errors.length)
+      console.log('ERRORS', [...new Set(b.errors)].slice(0, 20).join('\n'));
   },
 );
 fs.writeFileSync(path.join(DIR, `${SET}.json`), JSON.stringify(log, null, 1));

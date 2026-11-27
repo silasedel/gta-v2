@@ -19,6 +19,11 @@ import {
 import { createNpc } from './character.js';
 import { createCast } from '../people/cast.js';
 import { seatMaxHeight } from '../seat.js';
+import {
+  addStagedBody,
+  syncStagedBody,
+  removeStagedBody,
+} from './stagedBody.js';
 
 export const order = 110;
 const LEGACY_TAG = {
@@ -37,7 +42,8 @@ const LEGACY_TAG = {
 };
 
 export async function initV2(game) {
-  if (typeof location !== 'undefined' && /[?&]npc=legacy/.test(location.search)) return; // A/B: old library people
+  if (typeof location !== 'undefined' && /[?&]npc=legacy/.test(location.search))
+    return; // A/B: old library people
   const idx = await loadIndex();
   if (!idx.archetypes?.length) {
     console.warn('[npc] no archetypes installed');
@@ -45,7 +51,9 @@ export async function initV2(game) {
   }
   // the user's people (src/npc/people) come first; archetypes are the fallback while a person loads ('?people=0' = off)
   let cast = null;
-  if (!(typeof location !== 'undefined' && /[?&]people=0/.test(location.search))) {
+  if (!(
+    typeof location !== 'undefined' && /[?&]people=0/.test(location.search)
+  )) {
     try {
       cast = await createCast(game);
     } catch (e) {
@@ -83,9 +91,12 @@ export async function initV2(game) {
         .catch(() => null)
         .finally(() => {
           inflight--;
-          (globalThis.requestIdleCallback || ((f) => setTimeout(f, 120)))(() => pump(), {
-            timeout: 600,
-          });
+          (globalThis.requestIdleCallback || ((f) => setTimeout(f, 120)))(
+            () => pump(),
+            {
+              timeout: 600,
+            },
+          );
           if (loadedBases().length === 8) {
             try {
               game.emit?.('npc:ready', { loaded: 8 });
@@ -115,7 +126,8 @@ export async function initV2(game) {
     if (!pp) return;
     const h = (((game.timeOfDay ?? 14) % 24) + 24) % 24;
     want(archetypesForSync(zoneOf(pp.x, pp.z), idx).map((a) => a.id));
-    if (h > 19 || h < 4) want(archetypesForSync('nightlife', idx).map((a) => a.id));
+    if (h > 19 || h < 4)
+      want(archetypesForSync('nightlife', idx).map((a) => a.id));
     if (game.interiors?.current || game.interiorsV2?.current) {
       want(archetypesForSync('nightlife', idx).map((a) => a.id));
       want(archetypesForSync('bar', idx).map((a) => a.id));
@@ -138,7 +150,9 @@ export async function initV2(game) {
     for (const a of cands) {
       const s =
         (active.get(a.id) || 0) * 10 +
-        (((seed * 2654435761 + a.id.length * 97 + a.id.charCodeAt(2) * 13) >>> 0) % 10);
+        (((seed * 2654435761 + a.id.length * 97 + a.id.charCodeAt(2) * 13) >>>
+          0) %
+          10);
       if (s < bs) {
         bs = s;
         best = a;
@@ -160,7 +174,8 @@ export async function initV2(game) {
   function recount() {
     active.clear();
     for (const c of live)
-      if (c.root.visible && c.root.parent) active.set(c.npcArch, (active.get(c.npcArch) || 0) + 1);
+      if (c.root.visible && c.root.parent)
+        active.set(c.npcArch, (active.get(c.npcArch) || 0) + 1);
   }
   /** for peds.js: an archetype person for a zone, or null (peds then falls back to the legacy library body) */
   function createPed(opts = {}) {
@@ -180,7 +195,11 @@ export async function initV2(game) {
     recount();
     const id = pick(zone, opts.gender, opts.seed ?? seedN);
     if (!id) return null;
-    const c = createNpc(game, { archetype: id, seed: opts.seed ?? seedN++ * 7919, vary: 0.8 });
+    const c = createNpc(game, {
+      archetype: id,
+      seed: opts.seed ?? seedN++ * 7919,
+      vary: 0.8,
+    });
     if (!c) return null;
     c.zoneTag = LEGACY_TAG[(c.archetype.place || [])[0]] || 'casual';
     c.human.zone = c.zoneTag;
@@ -230,7 +249,9 @@ export async function initV2(game) {
     let c = null;
     if (cast && !o.archetype && o.people !== false) {
       try {
-        const pl = o.person ? null : STAGE_PLACES[o.place] || (o.place ? [o.place] : null);
+        const pl = o.person
+          ? null
+          : STAGE_PLACES[o.place] || (o.place ? [o.place] : null);
         if (o.person || pl)
           c = cast.createFor(pl || [], {
             id: o.person,
@@ -283,22 +304,31 @@ export async function initV2(game) {
       setPose: (n) => c.setPose(n),
       remove() {
         staged.delete(h);
+        removeStagedBody(game, h);
         game.scene.remove(c.root);
         c.dispose();
       },
       speed: 0,
       lookAt: null,
     };
+    // solid against the player while standing (o.solid === false: never)
+    if (o.solid !== false) addStagedBody(game, h, o.pose);
     staged.add(h);
     return h;
   }
   game.updaters?.push?.((dt) => {
     for (const h of staged) {
       try {
-        h.character.update(dt, { speed: h.speed || 0, grounded: true, lookAt: h.lookAt });
+        h.character.update(dt, {
+          speed: h.speed || 0,
+          grounded: true,
+          lookAt: h.lookAt,
+        });
+        syncStagedBody(game, h);
       } catch (e) {
         console.warn('[npc] staged', e);
         staged.delete(h);
+        removeStagedBody(game, h);
       }
     }
   });
@@ -319,7 +349,11 @@ export async function initV2(game) {
         if (
           q &&
           Math.abs(q.x - x0) < 14 &&
-          (!pts.length || Math.hypot(q.x - pts[pts.length - 1].x, q.z - pts[pts.length - 1].z) > 6)
+          (!pts.length ||
+            Math.hypot(
+              q.x - pts[pts.length - 1].x,
+              q.z - pts[pts.length - 1].z,
+            ) > 6)
         )
           pts.push({ x: q.x, z: q.z });
       }
@@ -341,26 +375,44 @@ export async function initV2(game) {
     if (!pp) return;
     const h = (((game.timeOfDay ?? 14) % 24) + 24) % 24;
     const near =
-      pp.x > 3250 && pp.x < 3650 && pp.z > -800 && pp.z < 480 && !game.interiors?.current;
-    const want = near && h > 7.5 && h < 23.5 ? Math.round(30 * (h > 16 && h < 21 ? 1 : 0.6)) : 0;
+      pp.x > 3250 &&
+      pp.x < 3650 &&
+      pp.z > -800 &&
+      pp.z < 480 &&
+      !game.interiors?.current;
+    const want =
+      near && h > 7.5 && h < 23.5
+        ? Math.round(30 * (h > 16 && h < 21 ? 1 : 0.6))
+        : 0;
     if (promT <= 0) {
       promT = 1.2;
       if (want && !promPath) promPath = buildPromenade();
       if (promPath && strollers.length < want) {
         const ids = archetypesForSync('beach', idx)
-          .concat(archetypesForSync('tourist', idx), archetypesForSync('street', idx))
+          .concat(
+            archetypesForSync('tourist', idx),
+            archetypesForSync('street', idx),
+          )
           .filter((a) => getBase(a.id));
         let pc = null;
         try {
           pc = cast
-            ? cast.createFor(['beach_walk', 'tourist', 'beach', 'sport'], { pos: pp })
+            ? cast.createFor(['beach_walk', 'tourist', 'beach', 'sport'], {
+                pos: pp,
+              })
             : null;
         } catch (e) {
           pc = null;
         }
         if (pc || (!cast && ids.length)) {
           const a = ids[(Math.random() * ids.length) | 0];
-          const c = pc || createNpc(game, { archetype: a.id, seed: seedN++ * 7919, vary: 0.9 });
+          const c =
+            pc ||
+            createNpc(game, {
+              archetype: a.id,
+              seed: seedN++ * 7919,
+              vary: 0.9,
+            });
           if (c) {
             // start at a path point not too close to the player, out of the way of the camera
             const P = promPath[(Math.random() * promPath.length) | 0];
@@ -435,8 +487,10 @@ export async function initV2(game) {
       s.c.root.position.set(x, s.gy, z);
       const hd = Math.atan2(dx, dz);
       s.c.root.rotation.y +=
-        Math.atan2(Math.sin(hd - s.c.root.rotation.y), Math.cos(hd - s.c.root.rotation.y)) *
-        Math.min(1, dt * 6);
+        Math.atan2(
+          Math.sin(hd - s.c.root.rotation.y),
+          Math.cos(hd - s.c.root.rotation.y),
+        ) * Math.min(1, dt * 6);
       s.c.update(dt, {
         speed: s.v,
         grounded: true,
@@ -485,7 +539,8 @@ export async function initV2(game) {
       }
     },
     /** can this pooled character be reused for `zone` at pos (role / uniqueness rules of the cast)? */
-    fitsPlace: (c, zone, pos) => (cast && c?.personMeta ? cast.fits(c, zone, pos) : true),
+    fitsPlace: (c, zone, pos) =>
+      cast && c?.personMeta ? cast.fits(c, zone, pos) : true,
     /** like spawnPosed, but loads the archetype first (resolves to the handle, or null) */
     spawnPosedAsync: async (o = {}) => {
       if (o.archetype) await loadArchetype(o.archetype).catch(() => null);
@@ -499,7 +554,11 @@ export async function initV2(game) {
     },
     load: (id) => loadArchetype(id),
     loadPlace: (place) =>
-      Promise.all(archetypesForSync(place, idx).map((a) => loadArchetype(a.id).catch(() => null))),
+      Promise.all(
+        archetypesForSync(place, idx).map((a) =>
+          loadArchetype(a.id).catch(() => null),
+        ),
+      ),
     archetypes: (place) =>
       (place ? archetypesForSync(place, idx) : idx.archetypes).map((a) => ({
         id: a.id,

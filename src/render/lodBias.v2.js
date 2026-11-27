@@ -13,7 +13,14 @@ import { LOD_CFG } from '../player/characterModel.js';
 
 export const order = 8; // after quality.v2.js (6) and tiers.v2.js (7)
 
-export const PRESET_BIAS = { ultra: 0.85, high: 1, medium: 1.3, low: 1.6 };
+// perf60: the "60 FPS" mode (src/render/perf60.js) turns the bias on with 1.3
+export const PRESET_BIAS = {
+  ultra: 0.85,
+  high: 1,
+  perf60: 1.3,
+  medium: 1.3,
+  low: 1.6,
+};
 
 const _v1 = new THREE.Vector3(),
   _v2 = new THREE.Vector3();
@@ -22,6 +29,7 @@ export async function initV2(game) {
   const qs = new URLSearchParams(location.search);
   const B = (game.lodBias = {
     on: qs.get('lodbias') === '1',
+    onByFlag: qs.get('lodbias') === '1',
     preset: 1,
     k: 1,
     PRESET_BIAS,
@@ -88,8 +96,15 @@ export async function initV2(game) {
     B.preset = PRESET_BIAS[d?.name] ?? 1;
   });
   B.preset = PRESET_BIAS[game.quality?.name] ?? 1;
+  // the 60 FPS mode switched the bias on before this module existed: apply it now
+  if (game.perf60) {
+    B.on = game.perf60.lod || B.onByFlag;
+  }
   game.updaters.push(function lodBiasTick() {
-    const s = Math.max(0.5, Math.min(1, game.post?.renderScale ?? 1));
+    // the 60 FPS mode uses its preset bias as is (dividing by the render scale doubled every switch distance)
+    const s = game.perf60?.lod
+      ? 1
+      : Math.max(0.5, Math.min(1, game.post?.renderScale ?? 1));
     // quantized so the systems are not re-written every frame
     B.k = Math.round((B.preset / s) * 20) / 20;
     apply();

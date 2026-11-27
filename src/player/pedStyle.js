@@ -29,8 +29,8 @@ export const SKIN_TONES = [
   [0.32, 0.22, 0.17],
 ];
 export const HAIR = [
-  0x0e0b09, 0x1a120d, 0x2a1d14, 0x3d2a1a, 0x5a4029, 0x7a5a36, 0xa07c4c, 0x8a8478, 0xb9b3a8,
-  0x4a2a1a,
+  0x0e0b09, 0x1a120d, 0x2a1d14, 0x3d2a1a, 0x5a4029, 0x7a5a36, 0xa07c4c,
+  0x8a8478, 0xb9b3a8, 0x4a2a1a,
 ];
 
 const C = {
@@ -83,7 +83,8 @@ const NEUTRAL = [
   C.heather,
   C.rust,
 ];
-const mixPick = (r, pBright = 0.45) => (r() < pBright ? pick(r, BRIGHT) : pick(r, NEUTRAL));
+const mixPick = (r, pBright = 0.45) =>
+  r() < pBright ? pick(r, BRIGHT) : pick(r, NEUTRAL);
 
 // returns material options for the male base (top / bottom / shoes)
 export function genOutfit(r, zone) {
@@ -113,7 +114,14 @@ export function genOutfit(r, zone) {
   if (zone === 'downtown' && (business || r() < 0.7)) {
     // business attire
     o.topType = 'suit';
-    o.shirt = pick(r, [C.navy, C.charcoal, C.black, 0x4a4f57, C.khaki, 0x3b4a5c]);
+    o.shirt = pick(r, [
+      C.navy,
+      C.charcoal,
+      C.black,
+      0x4a4f57,
+      C.khaki,
+      0x3b4a5c,
+    ]);
     o.shirt2 = pick(r, [C.white, 0xcfe0ee, C.cream, 0xe8d8de]);
     o.sleeve = 0;
     o.shorts = 0;
@@ -127,7 +135,16 @@ export function genOutfit(r, zone) {
   if (zone === 'night') {
     // going-out clothes
     o.topType = 'night';
-    o.shirt = pick(r, [C.black, C.charcoal, 0x5a1f2e, C.navy, C.white, C.coral, C.teal, 0x3b2a4a]);
+    o.shirt = pick(r, [
+      C.black,
+      C.charcoal,
+      0x5a1f2e,
+      C.navy,
+      C.white,
+      C.coral,
+      C.teal,
+      0x3b2a4a,
+    ]);
     o.shirt2 = pick(r, [C.black, C.white, o.shirt]);
     o.sleeve = r() < 0.5 ? 1 : 0;
     o.stripe = 0;
@@ -156,7 +173,16 @@ export function genOutfit(r, zone) {
   const t = r();
   const tops = beach
     ? ['tank', 'tank', 'tee', 'tee', 'linen', 'guayabera', 'athletic']
-    : ['tee', 'tee', 'linen', 'guayabera', 'jacket', 'athletic', 'tank', 'polo'];
+    : [
+        'tee',
+        'tee',
+        'linen',
+        'guayabera',
+        'jacket',
+        'athletic',
+        'tank',
+        'polo',
+      ];
   const top = pick(r, tops);
   o.topType = top;
   switch (top) {
@@ -187,12 +213,26 @@ export function genOutfit(r, zone) {
       o.stripe = 1;
       break;
     case 'athletic':
-      o.shirt = pick(r, [C.black, C.charcoal, C.heather, C.teal, C.coral, C.navy]);
+      o.shirt = pick(r, [
+        C.black,
+        C.charcoal,
+        C.heather,
+        C.teal,
+        C.coral,
+        C.navy,
+      ]);
       o.shirt2 = o.shirt;
       o.sleeve = r() < 0.5 ? 2 : 1;
       break;
     default:
-      o.shirt = pick(r, [C.olive, C.navy, C.charcoal, C.khaki, C.rust, C.denimL]);
+      o.shirt = pick(r, [
+        C.olive,
+        C.navy,
+        C.charcoal,
+        C.khaki,
+        C.rust,
+        C.denimL,
+      ]);
       o.shirt2 = mixPick(r, 0.3);
       o.sleeve = 0;
       break;
@@ -201,7 +241,9 @@ export function genOutfit(r, zone) {
   if (shorts) {
     const kind = pick(
       r,
-      beach ? ['board', 'board', 'cargo', 'athletic'] : ['cargo', 'chino', 'athletic', 'denim'],
+      beach
+        ? ['board', 'board', 'cargo', 'athletic']
+        : ['cargo', 'chino', 'athletic', 'denim'],
     );
     o.shorts = 1;
     o.pants =
@@ -233,7 +275,9 @@ export function genOutfit(r, zone) {
   o.shoes = sandal
     ? pick(r, [0x3a2a1e, 0x222222, C.teal, C.coral])
     : pick(r, [0xe9e7e2, 0xe9e7e2, 0x222222, 0x6c6c6a, 0x4a3426, C.navy]);
-  o.sole = sandal ? pick(r, [0x2a2a2a, 0xc8b48a]) : pick(r, [0xefefef, 0x1c1c1c, 0xe0d6c0]);
+  o.sole = sandal
+    ? pick(r, [0x2a2a2a, 0xc8b48a])
+    : pick(r, [0xefefef, 0x1c1c1c, 0xe0d6c0]);
   return o;
 }
 
@@ -254,8 +298,25 @@ function geo() {
   G.lens = new THREE.BoxGeometry(0.046, 0.026, 0.006);
   G.bridge = new THREE.BoxGeometry(0.11, 0.006, 0.006);
   G.temple = new THREE.BoxGeometry(0.004, 0.005, 0.1);
-  G.capDome = new THREE.SphereGeometry(0.106, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2);
-  G.capBrim = new THREE.CylinderGeometry(0.085, 0.085, 0.008, 18, 1, false, -Math.PI / 2, Math.PI);
+  G.capDome = new THREE.SphereGeometry(
+    0.106,
+    16,
+    8,
+    0,
+    Math.PI * 2,
+    0,
+    Math.PI / 2,
+  );
+  G.capBrim = new THREE.CylinderGeometry(
+    0.085,
+    0.085,
+    0.008,
+    18,
+    1,
+    false,
+    -Math.PI / 2,
+    Math.PI,
+  );
   G.bucket = new THREE.CylinderGeometry(0.098, 0.112, 0.085, 18);
   G.bucketBrim = new THREE.CylinderGeometry(0.15, 0.17, 0.012, 20);
   G.strawCrown = new THREE.CylinderGeometry(0.094, 0.106, 0.095, 18);
@@ -273,7 +334,11 @@ function mat(hex, rough = 0.8, metal = 0) {
   if (!matCache.has(k))
     matCache.set(
       k,
-      new THREE.MeshStandardMaterial({ color: hex, roughness: rough, metalness: metal }),
+      new THREE.MeshStandardMaterial({
+        color: hex,
+        roughness: rough,
+        metalness: metal,
+      }),
     );
   return matCache.get(k);
 }
@@ -296,15 +361,29 @@ export function makeHeadAccessories(r, beach, hairOn) {
   if (r() < pHat) {
     const kind = pick(
       r,
-      beach ? ['cap', 'bucket', 'straw', 'straw', 'cap'] : ['cap', 'cap', 'bucket', 'straw'],
+      beach
+        ? ['cap', 'bucket', 'straw', 'straw', 'cap']
+        : ['cap', 'cap', 'bucket', 'straw'],
     );
     kinds.push(kind);
     if (kind === 'cap') {
-      const col = pick(r, [0x1f1f21, 0xf0ede6, 0x2a3442, 0xb5443e, 0x2f8a86, 0xb5a385, 0xe07f68]);
+      const col = pick(
+        r,
+        [0x1f1f21, 0xf0ede6, 0x2a3442, 0xb5443e, 0x2f8a86, 0xb5a385, 0xe07f68],
+      );
       const m = mat(col, 0.85),
         LC = libGet('cap');
       if (LC) {
-        const c = mesh(LC.parts[0].geometry, m, 0, 0.007 - 0.153 * 0.85, 0.035, 1.02, 0.85, 1.02);
+        const c = mesh(
+          LC.parts[0].geometry,
+          m,
+          0,
+          0.007 - 0.153 * 0.85,
+          0.035,
+          1.02,
+          0.85,
+          1.02,
+        );
         c.name = 'lib-cap';
         grp.add(c);
       } // r4-library: the user's Cap 1
@@ -313,14 +392,25 @@ export function makeHeadAccessories(r, beach, hairOn) {
         grp.add(mesh(g.capBrim, m, 0, -0.068, 0.088, 1, 1, 1.05, 0.12));
       }
     } else if (kind === 'bucket') {
-      const m = mat(pick(r, [0xd6c4a0, 0xf0ede6, 0x5a6450, 0x1f1f21, 0x9cc1de]), 0.9);
+      const m = mat(
+        pick(r, [0xd6c4a0, 0xf0ede6, 0x5a6450, 0x1f1f21, 0x9cc1de]),
+        0.9,
+      );
       grp.add(mesh(g.bucket, m, 0, -0.058, -0.004));
       grp.add(mesh(g.bucketBrim, m, 0, -0.1, -0.004));
     } else {
       const m = mat(pick(r, [0xd9c08a, 0xcdb27a, 0xe3d2a6]), 0.95);
       grp.add(mesh(g.strawCrown, m, 0, -0.052, -0.004));
       grp.add(mesh(g.strawBrim, m, 0, -0.096, -0.004));
-      grp.add(mesh(g.band, mat(pick(r, [0x1f1f21, 0x2a3442, 0x8a3b2e]), 0.8), 0, -0.085, -0.004));
+      grp.add(
+        mesh(
+          g.band,
+          mat(pick(r, [0x1f1f21, 0x2a3442, 0x8a3b2e]), 0.8),
+          0,
+          -0.085,
+          -0.004,
+        ),
+      );
     }
   } else if (r() < 0.12) {
     kinds.push('headphones');
@@ -357,7 +447,9 @@ export function makeCopCap() {
       -0.004,
     ),
   );
-  grp.add(mesh(g.capBrim, mat(0x0a0a0a, 0.3, 0.2), 0, -0.07, 0.09, 1, 1, 1.0, 0.18));
+  grp.add(
+    mesh(g.capBrim, mat(0x0a0a0a, 0.3, 0.2), 0, -0.07, 0.09, 1, 1, 1.0, 0.18),
+  );
   grp.add(
     mesh(
       SG('BoxGeometry', THREE.BoxGeometry, 0.03, 0.03, 0.006),
@@ -384,7 +476,16 @@ export function makeSunglasses(dy = 0) {
 export function makeDutyBelt() {
   const grp = new THREE.Group();
   const belt = new THREE.Mesh(
-    SG('CylinderGeometry', THREE.CylinderGeometry, 0.165, 0.165, 0.055, 20, 1, true),
+    SG(
+      'CylinderGeometry',
+      THREE.CylinderGeometry,
+      0.165,
+      0.165,
+      0.055,
+      20,
+      1,
+      true,
+    ),
     mat(0x0d0d0d, 0.45, 0.1),
   );
   belt.scale.set(1, 1, 0.78);

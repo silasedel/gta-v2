@@ -32,7 +32,12 @@ export const SEV = {
   murder: 3,
   cop_murder: 3,
 };
-export const MINOR = new Set(['assault', 'shoplift', 'vehicle_theft', 'carjack']); // need a cop or a successful witness call
+export const MINOR = new Set([
+  'assault',
+  'shoplift',
+  'vehicle_theft',
+  'carjack',
+]); // need a cop or a successful witness call
 export const MAX_STARS = 6;
 export const CLEAR_TIME = [0, 10, 15, 25, 35, 45, 60]; // s unseen outside the search area to lose the cops
 export const SEARCH_R = [0, 150, 250, 400, 600, 800, 1000]; // search-area radius per star (m)
@@ -42,7 +47,13 @@ export const WITNESS_CALL = [5, 8]; // s a witness needs to phone it in
 export async function createGameplay(game) {
   if (/[?&]nogameplay\b/.test(location.search)) return { update() {} }; // debug: isolate other systems
   const P = game.player;
-  const G = { dead: false, busted: false, combatT: 99, jack: null, owned: new WeakSet() };
+  const G = {
+    dead: false,
+    busted: false,
+    combatT: 99,
+    jack: null,
+    owned: new WeakSet(),
+  };
   G.city = createCityAdapter(game);
   game.gameplayCity = G.city;
   game.ui = game.ui || {};
@@ -86,8 +97,12 @@ export async function createGameplay(game) {
     const before = W.level;
     W.heat += stars;
     let fromHeat = 0;
-    for (let i = 1; i <= MAX_STARS; i++) if (W.heat >= HEAT_STEPS[i]) fromHeat = i;
-    W.level = Math.min(MAX_STARS, Math.max(W.level, Math.min(3, Math.round(stars)), fromHeat));
+    for (let i = 1; i <= MAX_STARS; i++)
+      if (W.heat >= HEAT_STEPS[i]) fromHeat = i;
+    W.level = Math.min(
+      MAX_STARS,
+      Math.max(W.level, Math.min(3, Math.round(stars)), fromHeat),
+    );
     W.lastSeen.copy(position || P.position);
     W.unseenT = 0;
     W.clearT = 0;
@@ -112,7 +127,8 @@ export async function createGameplay(game) {
     G.police?.clearAll?.();
     if (had) {
       game.emit?.('wantedChange', { level: 0 });
-      if (!silent) tryCall('notify', () => game.hud?.notify?.('You lost the cops.', 2600));
+      if (!silent)
+        tryCall('notify', () => game.hud?.notify?.('You lost the cops.', 2600));
     }
   }
 
@@ -120,7 +136,8 @@ export async function createGameplay(game) {
   const reports = []; // {ped, t, stars, pos, type, marker}
   let lastHit = { ped: null, t: -9 };
   game.on?.('hit', (d) => {
-    if (d?.target === 'ped' && d.object) lastHit = { ped: d.object, t: game.clock.elapsed };
+    if (d?.target === 'ped' && d.object)
+      lastHit = { ped: d.object, t: game.clock.elapsed };
   });
 
   function pedWitness(pos, exclude) {
@@ -128,11 +145,24 @@ export async function createGameplay(game) {
       bd = 1e9;
     const tgt = new THREE.Vector3(pos.x, (pos.y || 0) + 1.2, pos.z);
     for (const ped of game.peds?.list || []) {
-      if (ped === exclude || ped.dead || ped.state === 'dead' || ped._gpCriminal || !ped.pos)
+      if (
+        ped === exclude ||
+        ped.dead ||
+        ped.state === 'dead' ||
+        ped._gpCriminal ||
+        !ped.pos
+      )
         continue;
       const d = distXZ(ped.pos, pos);
       if (d > 25 || d >= bd) continue;
-      if (!hasLOS(game, new THREE.Vector3(ped.pos.x, ped.pos.y + 1.6, ped.pos.z), tgt)) continue;
+      if (
+        !hasLOS(
+          game,
+          new THREE.Vector3(ped.pos.x, ped.pos.y + 1.6, ped.pos.z),
+          tgt,
+        )
+      )
+        continue;
       best = ped;
       bd = d;
     }
@@ -172,7 +202,9 @@ export async function createGameplay(game) {
     if (toastSeen[type] && now - toastSeen[type] < 4000) return;
     toastSeen[type] = now;
     tryCall('notify', () =>
-      game.hud?.notify?.(`Crime reported: ${NAMES[type] || type}`, 3000, { kind: 'crime' }),
+      game.hud?.notify?.(`Crime reported: ${NAMES[type] || type}`, 3000, {
+        kind: 'crime',
+      }),
     );
   }
   function handleCrime(d) {
@@ -181,8 +213,13 @@ export async function createGameplay(game) {
     const pos = d.position
       ? new THREE.Vector3(d.position.x, d.position.y || 0, d.position.z)
       : P.position.clone();
-    let victim = d.victim || (game.clock.elapsed - lastHit.t < 0.1 ? lastHit.ped : null);
-    if (victim && victim._gpCriminal && (type === 'assault' || type === 'murder')) {
+    let victim =
+      d.victim || (game.clock.elapsed - lastHit.t < 0.1 ? lastHit.ped : null);
+    if (
+      victim &&
+      victim._gpCriminal &&
+      (type === 'assault' || type === 'murder')
+    ) {
       victim._gpHitByPlayer = true;
       return;
     } // vigilante justice
@@ -215,7 +252,11 @@ export async function createGameplay(game) {
     const w = pedWitness(pos, victim);
     if (!w) {
       // other modules (e.g. store clerks) may assert a witness we can't see in the ped list
-      if (!d._gp && d.witnessed === true && (type === 'shoplift' || type === 'robbery')) {
+      if (
+        !d._gp &&
+        d.witnessed === true &&
+        (type === 'shoplift' || type === 'robbery')
+      ) {
         const t = setTimeout(
           () => {
             if (!G.dead && !G.busted) addStars(stars, pos);
@@ -243,7 +284,9 @@ export async function createGameplay(game) {
     w.threat = { x: pos.x, z: pos.z };
     w.pending = null;
     w.idleStyle = w.char?.hasPhone ? 'film' : 'phone';
-    tryCall('notify', () => game.hud?.notify?.('A witness is calling the cops!', 2400));
+    tryCall('notify', () =>
+      game.hud?.notify?.('A witness is calling the cops!', 2400),
+    );
   }
   game.on?.('crime', (d) => {
     try {
@@ -273,11 +316,20 @@ export async function createGameplay(game) {
       if (gone) {
         game.scene.remove(r.marker);
         reports.splice(i, 1);
-        if (ped && (ped.dead || ped.state === 'dead' || ped._gpScaredT > r.created))
-          tryCall('notify', () => game.hud?.notify?.('Witness silenced.', 1600));
+        if (
+          ped &&
+          (ped.dead || ped.state === 'dead' || ped._gpScaredT > r.created)
+        )
+          tryCall('notify', () =>
+            game.hud?.notify?.('Witness silenced.', 1600),
+          );
         continue;
       }
-      if (ped.state !== 'film' && ped.state !== 'cower' && ped.state !== 'flee') {
+      if (
+        ped.state !== 'film' &&
+        ped.state !== 'cower' &&
+        ped.state !== 'flee'
+      ) {
         ped.state = 'film';
         ped.stateT = 2;
       }
@@ -307,12 +359,17 @@ export async function createGameplay(game) {
       seen &&
       W.level >= 2 &&
       game.clock.elapsed -
-        Math.max(G.copAggroT ?? -99, G.lastShotT ?? -99, G.lastConfirmedHit ?? -99) <
+        Math.max(
+          G.copAggroT ?? -99,
+          G.lastShotT ?? -99,
+          G.lastConfirmedHit ?? -99,
+        ) <
         4
     ) {
       W.heat += dt * 0.12;
       let fromHeat = 0;
-      for (let i = 1; i <= MAX_STARS; i++) if (W.heat >= HEAT_STEPS[i]) fromHeat = i;
+      for (let i = 1; i <= MAX_STARS; i++)
+        if (W.heat >= HEAT_STEPS[i]) fromHeat = i;
       if (fromHeat > W.level) {
         W.level = Math.min(MAX_STARS, fromHeat);
         game.emit?.('wantedChange', { level: W.level });
@@ -338,7 +395,11 @@ export async function createGameplay(game) {
         W.searchRadius = R0;
       }
       const outside = distXZ(P.position, W.searchCenter) > W.searchRadius;
-      if (!outside) W.searchRadius = Math.min(R0 * 1.35, W.searchRadius + dt * (1 + W.level * 0.6)); // the net widens slowly while you're inside it
+      if (!outside)
+        W.searchRadius = Math.min(
+          R0 * 1.35,
+          W.searchRadius + dt * (1 + W.level * 0.6),
+        ); // the net widens slowly while you're inside it
       if (outside) W.clearT += dt;
       else W.clearT = Math.max(0, W.clearT - dt * 0.35); // inside the search area you are not getting away (progress fades slowly)
       W.clearProgress = W.clearT / CLEAR_TIME[W.level];
@@ -375,7 +436,9 @@ export async function createGameplay(game) {
       tryCall('drop cash', () =>
         G.pickups?.spawn?.(
           'cash',
-          ped.pos.clone().add(new THREE.Vector3(rand(-0.5, 0.5), 0.05, rand(-0.5, 0.5))),
+          ped.pos
+            .clone()
+            .add(new THREE.Vector3(rand(-0.5, 0.5), 0.05, rand(-0.5, 0.5))),
           { temp: true, life: 35, amount: (5 + Math.random() * 55) | 0 },
         ),
       );
@@ -404,9 +467,14 @@ export async function createGameplay(game) {
       G.owned.add(v);
       if (v.playerOwned) return true; // Nico's own cars (truck, coupe): no theft report
       if (v.police || v.typeKey === 'police')
-        reportCrime('vehicle_theft', P.position.clone(), null, { police: true });
+        reportCrime('vehicle_theft', P.position.clone(), null, {
+          police: true,
+        });
       else if (!v._gpBrokenDown)
-        reportCrime('vehicle_theft', P.position.clone(), null, { copOnly: true, witnessed: false });
+        reportCrime('vehicle_theft', P.position.clone(), null, {
+          copOnly: true,
+          witnessed: false,
+        });
     }
     return true;
   });
@@ -446,13 +514,23 @@ export async function createGameplay(game) {
       if (!pos)
         pos = j.door
           .clone()
-          .add(new THREE.Vector3(Math.sin(P.heading), 0, Math.cos(P.heading)).multiplyScalar(-1.2));
+          .add(
+            new THREE.Vector3(
+              Math.sin(P.heading),
+              0,
+              Math.cos(P.heading),
+            ).multiplyScalar(-1.2),
+          );
       const state = Math.random() < 0.2 ? 'fight' : 'flee';
       const ped = tryCall(
         'spawnAt',
         () =>
           game.peds?.spawnAt?.(
-            new THREE.Vector3(pos.x, groundAt(game, pos.x, pos.z, (pos.y || 0) + 2), pos.z),
+            new THREE.Vector3(
+              pos.x,
+              groundAt(game, pos.x, pos.z, (pos.y || 0) + 2),
+              pos.z,
+            ),
             { state },
           ),
         null,
@@ -475,9 +553,36 @@ export async function createGameplay(game) {
 
   // ------------------------------------------------------------------ DEATH / ARREST
   const spawnPt = game.city?.playerSpawn?.clone?.() || new THREE.Vector3();
-  // respawn points come from the city API at the moment they're needed (nearest suitable zone / POI)
+  // GTA V rules (user, Nov 20): the nearest hospital / police station to where it happened, at its door, facing out
+  // (police/respawn.js); the city API's nearest storefront zone is the fallback
   G.respawnAt = (kind) =>
-    tryCall('respawnPoint', () => G.city.respawnPoint(kind, P.position), null) || spawnPt.clone();
+    tryCall(
+      'respawnSpot',
+      () => G.police?.respawn?.spot(kind, P.position),
+      null,
+    ) ||
+    tryCall(
+      'respawnPoint',
+      () => G.city.respawnPoint(kind, P.position),
+      null,
+    ) ||
+    spawnPt.clone();
+  const MEDICAL_CAP = 500; // death: 10 % of the cash for the hospital, at most $500
+  const BAIL_CAP = 2500; // arrest: 10 % of the cash, at most $2,500
+  // after a respawn: face out of the building, the normal camera behind him
+  function faceOut(p) {
+    if (!Number.isFinite(p.heading)) return;
+    P.heading = p.heading;
+    game.cameraYaw = p.heading + Math.PI;
+  }
+  // the money systems (src/systems/money.js) charge the hospital bill and the bail when they run; the numbers shown
+  // come from them, and the fallback below only charges when they are not there
+  game.on?.('deathCosts', (r) => {
+    G.deathCosts = r;
+  });
+  game.on?.('arrestCosts', (r) => {
+    G.arrestCosts = r;
+  });
   let freezePos = null,
     stateT = 0;
   function teleport(p) {
@@ -485,7 +590,10 @@ export async function createGameplay(game) {
     const gy = groundAt(game, p.x, p.z, 20);
     const y = Math.max(gy, p.y || 0);
     tryCall('teleport', () =>
-      P.body?.setTranslation?.({ x: p.x, y: y + (P.capsule?.center ?? 0.9) + 0.05, z: p.z }, true),
+      P.body?.setTranslation?.(
+        { x: p.x, y: y + (P.capsule?.center ?? 0.9) + 0.05, z: p.z },
+        true,
+      ),
     ); // capsule center: src/player/controller/capsule.js
     P.position.set(p.x, y, p.z);
   }
@@ -498,6 +606,23 @@ export async function createGameplay(game) {
     P.health = 0;
     freezePos = P.position.clone();
     game.ui.dead = true;
+    G.deathCosts = null;
+    // the nearest hospital to where he fell, named on the WASTED card
+    // after this task: die() can run inside the physics step (a hit callback), where the lot checks may not raycast
+    const at = P.position.clone();
+    setTimeout(() => {
+      G.deathSpot = tryCall(
+        'respawnSpot',
+        () => G.police?.respawn?.spot('hospital', at),
+        null,
+      );
+      tryCall('prepare', () => G.police?.respawn?.prepare?.(G.deathSpot));
+      tryCall('wasted card', () => {
+        const el = document.querySelector('.ps-death-card p');
+        const name = G.deathSpot?.name || 'Southline General Hospital';
+        if (el) el.innerHTML = `<span>RESPAWNING</span> ${name}`;
+      });
+    }, 0);
     game.emit?.('playerDied', {});
   }
   function bust() {
@@ -506,8 +631,26 @@ export async function createGameplay(game) {
     G.busted = true;
     stateT = 0;
     freezePos = P.position.clone();
-    const fee = Math.round((P.money || 0) * 0.1);
+    const fee = Math.min(BAIL_CAP, Math.round((P.money || 0) * 0.1));
     G.bustFee = fee;
+    G.arrestCosts = null;
+    // the nearest station to the arrest, built now (under the BUSTED screen)
+    const at = P.position.clone();
+    setTimeout(() => {
+      G.bustSpot = tryCall(
+        'respawnSpot',
+        () => G.police?.respawn?.spot('police', at),
+        null,
+      );
+      tryCall('prepare', () => G.police?.respawn?.prepare?.(G.bustSpot));
+    }, 0);
+    // the car he was taken in goes to the impound (or back to its owner) once he is out of it
+    G.bustVehicle = P.state.inVehicle
+      ? P.state.vehicle
+      : G.police?.arrest?.pulledFrom || null;
+    // out of the car now: the exit walk is a player script, and one still running at the respawn would carry him
+    // back to the car door after the move to the station
+    if (P.state.inVehicle) tryCall('exitVehicle', () => game.exitVehicle?.());
     game.ui.arrested = { fee };
     game.emit?.('arrest', { fee });
     sfx(game, 'whistle', null, 0.8);
@@ -518,7 +661,11 @@ export async function createGameplay(game) {
     if ((G.dead || G.busted) && stateT > 8) {
       stateT = 8;
     } // respawn paths below fire at 3.5-4.5 s
-    if (!G.dead && !G.busted && P.health <= 0) die();
+    if (!G.dead && !G.busted && P.health <= 0) {
+      // a story part where the lead must live (game.storyNoDeath, the robbery flashback): knocked down, not killed
+      if (game.storyNoDeath) P.health = 25;
+      else die();
+    }
     if (!G.dead && !G.busted) return;
     stateT += dt;
     if (G.dead && stateT > 4.5) {
@@ -526,16 +673,25 @@ export async function createGameplay(game) {
       freezePos = null;
       clearWanted(true);
       G.police?.hardReset?.();
-      const hp = G.respawnAt('hospital');
+      const hp = G.deathSpot || G.respawnAt('hospital');
+      G.deathSpot = null;
       teleport(hp);
+      faceOut(hp);
+      tryCall('arrive', () => G.police?.respawn?.arrive(hp));
+      G.lastRespawn = hp;
       P.health = 100;
       P.armor = 0;
-      const bill = Math.min(500, P.money || 0);
-      P.money = (P.money || 0) - bill;
+      const dc = G.deathCosts;
+      const bill = dc
+        ? (dc.bill || 0) + (dc.mailed || 0)
+        : Math.min(MEDICAL_CAP, Math.round((P.money || 0) * 0.1));
+      if (!dc) P.money = (P.money || 0) - bill;
       game.ui.dead = false;
+      tryCall('establish', () => G.police?.respawn?.establish(hp));
+      const where = hp.name || 'Southline General Hospital';
       tryCall('notify', () =>
         game.hud?.notify?.(
-          `Discharged from Southline General${G.city?.districtAt(hp.x, hp.z) ? ' (' + G.city.districtAt(hp.x, hp.z) + ')' : ''}. Medical bill: $${bill}`,
+          `Discharged from ${where}. Medical bill: $${bill}`,
           4500,
         ),
       );
@@ -545,17 +701,26 @@ export async function createGameplay(game) {
       freezePos = null;
       clearWanted(true);
       G.police?.hardReset?.();
-      const sp = G.respawnAt('police');
+      const sp = G.bustSpot || G.respawnAt('police');
+      G.bustSpot = null;
+      const car = G.bustVehicle;
+      G.bustVehicle = null;
       teleport(sp);
-      P.money = Math.max(0, (P.money || 0) - (G.bustFee || 0));
+      faceOut(sp);
+      tryCall('arrive', () => G.police?.respawn?.arrive(sp));
+      G.lastRespawn = sp;
+      P.health = 100;
+      const ac = G.arrestCosts;
+      if (ac) G.bustFee = (ac.bail || 0) + (ac.mailed || 0);
+      else P.money = Math.max(0, (P.money || 0) - (G.bustFee || 0));
       G.weapons?.strip?.();
-      game.ui.arrested = false;
-      tryCall('notify', () =>
-        game.hud?.notify?.(
-          `Released from the ${G.city?.districtAt(sp.x, sp.z) || 'Southline'} PD precinct. Weapons confiscated.`,
-          4500,
-        ),
+      // the release card of the booking scene (police/arrest.js) tells the rest
+      G.impounded = tryCall(
+        'impound',
+        () => G.police?.respawn?.impound(car),
+        null,
       );
+      game.ui.arrested = false;
     }
   }
 
@@ -575,7 +740,11 @@ export async function createGameplay(game) {
       const b = P.body;
       if (!b || P.state.inVehicle) return;
       if (freezePos) {
-        b.setNextKinematicTranslation({ x: freezePos.x, y: freezePos.y + 0.92, z: freezePos.z });
+        b.setNextKinematicTranslation({
+          x: freezePos.x,
+          y: freezePos.y + 0.92,
+          z: freezePos.z,
+        });
         P.position.copy(freezePos);
         return;
       }
@@ -591,7 +760,11 @@ export async function createGameplay(game) {
           ny = t.y;
         if (dist > 0.9 && P.collider) {
           const step = Math.min(dist - 0.9, 3.2 * (fdt || 1 / 60));
-          const desired = { x: (dx / dist) * step, y: -0.02, z: (dz / dist) * step };
+          const desired = {
+            x: (dx / dist) * step,
+            y: -0.02,
+            z: (dz / dist) * step,
+          };
           let mv = { x: 0, y: 0, z: 0 };
           try {
             jackKcc.computeColliderMovement(
@@ -619,7 +792,10 @@ export async function createGameplay(game) {
         return;
       }
       if (G.faceCamera)
-        P.heading = Math.atan2(-Math.sin(game.cameraYaw), -Math.cos(game.cameraYaw));
+        P.heading = Math.atan2(
+          -Math.sin(game.cameraYaw),
+          -Math.cos(game.cameraYaw),
+        );
     } catch (e) {
       warnOnce('fixed', e);
     }
@@ -627,9 +803,9 @@ export async function createGameplay(game) {
 
   // ------------------------------------------------------------------ main update
   let helpOwned = false;
-  G.setHelp = (txt) => {
+  G.setHelp = (txt, at) => {
     if (txt) {
-      tryCall('help', () => game.hud?.help?.(txt));
+      tryCall('help', () => game.hud?.help?.(txt, at));
       helpOwned = true;
     } else if (helpOwned) {
       tryCall('help', () => game.hud?.help?.(null));

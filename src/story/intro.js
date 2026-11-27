@@ -15,8 +15,8 @@ export const INTRO_MISSIONS = [
   'intro2.counselor2', // cutscene: back in the counselor's office
   // Nico
   'intro2.switchNico', // cutscene: Nico and his crew on the Keys, then the boat
-  'intro2.smuggling', // playable: follow the drop plane in the motorboat (panel 8)
-  'intro2.packages', // playable: collect the bales, the radio call (panel 9)
+  'intro2.smuggling', // playable: follow the drop plane, collect the bales it drops (panels 8-9)
+  'intro2.packages', // the radio call, then the boat run to the Glades (panel 9)
   'intro2.swamp', // playable: the gang's island camp, Cisco (panels 10-11)
   'intro2.seaplane', // playable: the floatplane home, paid at the dock (panel 12)
   'intro2.home', // the house at night: free roam

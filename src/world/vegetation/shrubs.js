@@ -4,7 +4,13 @@
 import * as THREE from 'three';
 import { GB, rng, UP } from './geom.js';
 import { CELL } from './textures.js';
-import { branch, cluster, groundCard, bladeCard, cellRect } from './plantkit.js';
+import {
+  branch,
+  cluster,
+  groundCard,
+  bladeCard,
+  cellRect,
+} from './plantkit.js';
 import { fanLeaf } from './palms.js';
 
 const V3 = THREE.Vector3;
@@ -106,7 +112,8 @@ export function buildShrub(opts = {}) {
   const gb = { bark: new GB(), leaf: new GB() };
   if (kind === 'hedge') return hedge(gb, R, opts, lod);
   if (kind === 'sawpalmetto') return sawPalmetto(gb, R, opts, lod);
-  if (kind === 'grass' || kind === 'sawgrass') return grass(gb, R, kind, opts, lod);
+  if (kind === 'grass' || kind === 'sawgrass')
+    return grass(gb, R, kind, opts, lod);
   const P = SH[kind],
     H = rr(R, P.H) * sz,
     W = rr(R, P.W) * sz,
@@ -161,7 +168,11 @@ export function buildShrub(opts = {}) {
       rxy = Math.sqrt(1 - sy * sy);
     const dir = new V3(Math.cos(a) * rxy, sy, Math.sin(a) * rxy),
       k = env(dir) * (0.7 + 0.3 * Math.sqrt(R()));
-    const c = new V3(((dir.x * W) / 2) * k, H * 0.5 + dir.y * H * 0.5 * k, ((dir.z * W) / 2) * k);
+    const c = new V3(
+      ((dir.x * W) / 2) * k,
+      H * 0.5 + dir.y * H * 0.5 * k,
+      ((dir.z * W) / 2) * k,
+    );
     if (c.y < 0.15) c.y = 0.15 + R() * 0.15;
     const deadish = dir.dot(deadDir) > 0.6 && R() < P.dead * 4,
       inner = R() < 0.15;
@@ -188,11 +199,14 @@ export function buildShrub(opts = {}) {
     for (let i = 0; i < P.litter; i++) {
       const a = R() * 6.28,
         d = R() * W * 0.55;
-      groundCard(gb, R, new V3(Math.cos(a) * d, 0, Math.sin(a) * d), 0.5 + R() * 0.5, CELL.litter, [
-        0.9 + R() * 0.2,
-        0.9,
-        0.85,
-      ]);
+      groundCard(
+        gb,
+        R,
+        new V3(Math.cos(a) * d, 0, Math.sin(a) * d),
+        0.5 + R() * 0.5,
+        CELL.litter,
+        [0.9 + R() * 0.2, 0.9, 0.85],
+      );
     }
   return finish(gb, H);
 }
@@ -286,7 +300,9 @@ function sawPalmetto(gb, R, opts, lod) {
     const a = R() * 6.28,
       d = Math.sqrt(R()) * 0.9 * sz,
       base = new V3(Math.cos(a) * d, 0.05 + R() * 0.25, Math.sin(a) * d);
-    const col = silver ? [0.8 + R() * 0.1, 0.95, 1.05] : [0.95 + R() * 0.15, 1, 0.75 + R() * 0.15];
+    const col = silver
+      ? [0.8 + R() * 0.1, 0.95, 1.05]
+      : [0.95 + R() * 0.15, 1, 0.75 + R() * 0.15];
     fanLeaf(
       gb.leaf,
       R,
@@ -319,7 +335,13 @@ function grass(gb, R, kind, opts, lod) {
     sz = opts.size ?? 1,
     H = (saw ? 1.4 + R() * 1.0 : 0.7 + R() * 0.5) * sz,
     n = Math.round((saw ? 14 : 11) * (lod ? 0.5 : 1));
-  const uvr = cellRect(CELL.grass, saw ? 0.52 : 0.02, saw ? 0.98 : 0.48, 0.02, 1);
+  const uvr = cellRect(
+    CELL.grass,
+    saw ? 0.52 : 0.02,
+    saw ? 0.98 : 0.48,
+    0.02,
+    1,
+  );
   for (let i = 0; i < n; i++) {
     const a = (i / n) * 6.28 + R() * 0.6,
       d = R() * 0.12 * sz,

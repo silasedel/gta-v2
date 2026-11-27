@@ -16,9 +16,28 @@ import { CATEGORIES } from './categories.js';
 import { drawMark } from '../logos/allmarks.js';
 import { hashStr } from '../util.js';
 
-const FILL = { p: 'primary', s: 'secondary', a: 'accent', i: 'ink', w: 'paper', n: 'neon' };
-const LOCK = { h: 'horizontal', s: 'stacked', w: 'wordmark', r: 'roundel', e: 'emblem' };
-const STORE_GROUPS = new Set(['retail', 'food', 'nightlife', 'stay', 'entertainment']);
+const FILL = {
+  p: 'primary',
+  s: 'secondary',
+  a: 'accent',
+  i: 'ink',
+  w: 'paper',
+  n: 'neon',
+};
+const LOCK = {
+  h: 'horizontal',
+  s: 'stacked',
+  w: 'wordmark',
+  r: 'roundel',
+  e: 'emblem',
+};
+const STORE_GROUPS = new Set([
+  'retail',
+  'food',
+  'nightlife',
+  'stay',
+  'entertainment',
+]);
 const STORE_CATS = new Set([
   'salon',
   'tattoo',
@@ -87,7 +106,8 @@ function parseWord(name, flags, font, hasPlate) {
     else if (f === 'O') w.outline2 = { color: 'paper', width: 0.18 };
     else if (f === 's') w.shadow = { color: 'ink', dx: 0.045, dy: 0.045 };
     else if (f === 'u') w.underline = { type: 'swoosh', color: 'accent' };
-    else if (f === 'v') w.underline = { type: 'wave', color: 'accent', width: 0.06 };
+    else if (f === 'v')
+      w.underline = { type: 'wave', color: 'accent', width: 0.06 };
     else if (f === 'i') w.inlineStripe = { color: 'paper', width: 0.045 };
     else if (f === '2') two = true;
     else if (f === 'S') stack = true;
@@ -117,7 +137,10 @@ function parseWord(name, flags, font, hasPlate) {
               (w.scale || 1) *
               (t.length >= longest
                 ? 1
-                : Math.max(0.5, Math.min(1, 0.55 + (t.length / longest) * 0.45))),
+                : Math.max(
+                    0.5,
+                    Math.min(1, 0.55 + (t.length / longest) * 0.45),
+                  )),
           }),
     }));
     delete w.text;
@@ -136,7 +159,10 @@ function parseWord(name, flags, font, hasPlate) {
       if (m) w.parts = [{ text: m[1] }, { text: m[2], fill: 'accent' }];
       else {
         const h = Math.ceil(name.length / 2);
-        w.parts = [{ text: name.slice(0, h) }, { text: name.slice(h), fill: 'accent' }];
+        w.parts = [
+          { text: name.slice(0, h) },
+          { text: name.slice(h), fill: 'accent' },
+        ];
       }
     }
     delete w.text;
@@ -148,7 +174,9 @@ function defaultSign(b) {
   const g = CATEGORIES[b.category]?.group,
     id = b.id;
   if (b.presence === 'civic')
-    return { type: pickBy(id, ['carved-stone', 'brass-plaque', 'backlit-box']) };
+    return {
+      type: pickBy(id, ['carved-stone', 'brass-plaque', 'backlit-box']),
+    };
   if (b.presence === 'local')
     return {
       type: pickBy(
@@ -167,7 +195,9 @@ function defaultSign(b) {
       ),
     };
   if (g === 'nightlife')
-    return { type: pickBy(id, ['neon', 'marquee', 'reverse-channel', 'blade']) };
+    return {
+      type: pickBy(id, ['neon', 'marquee', 'reverse-channel', 'blade']),
+    };
   if (g === 'stay')
     return {
       type: pickBy(
@@ -179,14 +209,31 @@ function defaultSign(b) {
     };
   if (b.tier === 'luxury')
     return {
-      type: pickBy(id, ['reverse-channel', 'brass-plaque', 'carved-stone', 'channel-letters']),
+      type: pickBy(id, [
+        'reverse-channel',
+        'brass-plaque',
+        'carved-stone',
+        'channel-letters',
+      ]),
     };
   if (b.tier === 'budget')
     return {
-      type: pickBy(id, ['backlit-box', 'channel-letters', 'pylon', 'awning', 'vinyl-window']),
+      type: pickBy(id, [
+        'backlit-box',
+        'channel-letters',
+        'pylon',
+        'awning',
+        'vinyl-window',
+      ]),
     };
   return {
-    type: pickBy(id, ['channel-letters', 'backlit-box', 'blade', 'reverse-channel', 'pylon']),
+    type: pickBy(id, [
+      'channel-letters',
+      'backlit-box',
+      'blade',
+      'reverse-channel',
+      'pylon',
+    ]),
   };
 }
 function defaultPack(b) {
@@ -194,10 +241,22 @@ function defaultPack(b) {
     return { style: pickBy(b.id, ['luxe-foil', 'minimal', 'heritage-crest']) };
   if (b.presence === 'local')
     return {
-      style: pickBy(b.id, ['bodega-classic', 'hand-lettered', 'craft-kraft', 'vintage-label']),
+      style: pickBy(b.id, [
+        'bodega-classic',
+        'hand-lettered',
+        'craft-kraft',
+        'vintage-label',
+      ]),
     };
   if (b.tier === 'budget')
-    return { style: pickBy(b.id, ['bold-block', 'loud-burst', 'store-brand', 'retro-stripe']) };
+    return {
+      style: pickBy(b.id, [
+        'bold-block',
+        'loud-burst',
+        'store-brand',
+        'retro-stripe',
+      ]),
+    };
   return {
     style: pickBy(b.id, [
       'bold-block',
@@ -210,7 +269,17 @@ function defaultPack(b) {
   };
 }
 
-export function Q(name, cat, meta, colors, fonts, logo, tagline, story, extra = {}) {
+export function Q(
+  name,
+  cat,
+  meta,
+  colors,
+  fonts,
+  logo,
+  tagline,
+  story,
+  extra = {},
+) {
   const [category, sub] = cat.split('/');
   const m = meta.split(/\s+/);
   const tier = m[0],
@@ -228,30 +297,49 @@ export function Q(name, cat, meta, colors, fonts, logo, tagline, story, extra = 
   let container = null;
   if (lx.c) {
     const [shape, fill, stroke] = lx.c.split(':');
-    container = { shape, fill: fill || 'primary', ...(stroke ? { stroke } : {}), ...(lx.cx || {}) };
+    container = {
+      shape,
+      fill: fill || 'primary',
+      ...(stroke ? { stroke } : {}),
+      ...(lx.cx || {}),
+    };
   }
   const word =
     lk === 'r' && !lx.word && !flags
       ? null
-      : { ...parseWord(lx.text || name, flags, display, !!container?.fill), ...(lx.word || {}) };
+      : {
+          ...parseWord(lx.text || name, flags, display, !!container?.fill),
+          ...(lx.word || {}),
+        };
   const L = {
     lockup: LOCK[lk] || lk,
-    ...(markSpec ? { mark: (g, s, P) => drawMark(g, s, P, markSpec), markSpec } : {}),
+    ...(markSpec
+      ? { mark: (g, s, P) => drawMark(g, s, P, markSpec), markSpec }
+      : {}),
     ...(word ? { word } : {}),
   };
   if (lx.sub)
     L.sub =
       typeof lx.sub === 'string'
-        ? { text: lx.sub, font: text || 'din', fill: container?.fill ? 'paper' : 'ink' }
+        ? {
+            text: lx.sub,
+            font: text || 'din',
+            fill: container?.fill ? 'paper' : 'ink',
+          }
         : lx.sub;
   if (lx.over)
     L.over =
       typeof lx.over === 'string'
-        ? { text: lx.over, font: text || 'din', fill: container?.fill ? 'paper' : 'ink' }
+        ? {
+            text: lx.over,
+            font: text || 'din',
+            fill: container?.fill ? 'paper' : 'ink',
+          }
         : lx.over;
   if (container) L.container = container;
   L.markScale =
-    lx.ms || (lk === 'h' && !(word && word.lines) ? 1.7 : lk === 'h' ? 1.15 : undefined);
+    lx.ms ||
+    (lk === 'h' && !(word && word.lines) ? 1.7 : lk === 'h' ? 1.15 : undefined);
   if (!L.markScale) delete L.markScale;
   if (lx.gap != null) L.gap = lx.gap;
   if (lx.rev) L.reverse = lx.rev;
@@ -264,7 +352,11 @@ export function Q(name, cat, meta, colors, fonts, logo, tagline, story, extra = 
       fill: 'paper',
       ...(lx.ring || {}),
     };
-    L.container = L.container || { fill: 'primary', stroke: 'ink', inner: 'paper' };
+    L.container = L.container || {
+      fill: 'primary',
+      stroke: 'ink',
+      inner: 'paper',
+    };
     if (markSpec && !markSpec[1].on) L.ring.core = lx.ring?.core || 'paper';
     delete L.sub;
   }
@@ -281,7 +373,14 @@ export function Q(name, cat, meta, colors, fonts, logo, tagline, story, extra = 
     districts,
     tagline,
     story,
-    palette: { primary, secondary, accent, ink, paper, ...(neon ? { neon } : {}) },
+    palette: {
+      primary,
+      secondary,
+      accent,
+      ink,
+      paper,
+      ...(neon ? { neon } : {}),
+    },
     fonts: { display, text: text || 'text' },
     logo: L,
     ...rest,

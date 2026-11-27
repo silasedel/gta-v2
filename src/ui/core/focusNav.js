@@ -28,7 +28,8 @@ export function createFocusNav(bindings, opts = {}) {
     const r = e.getBoundingClientRect();
     return r.width > 0 && r.height > 0;
   };
-  const items = (s) => [...s.root.querySelectorAll('[data-nav]')].filter(visible);
+  const items = (s) =>
+    [...s.root.querySelectorAll('[data-nav]')].filter(visible);
 
   function setFocus(s, e, how = 'key') {
     if (!s) return;
@@ -45,7 +46,12 @@ export function createFocusNav(bindings, opts = {}) {
       }
     }
     const active = document.activeElement;
-    if (active && active !== document.body && active !== e && !e.contains(active)) {
+    if (
+      active &&
+      active !== document.body &&
+      active !== e &&
+      !e.contains(active)
+    ) {
       try {
         active.blur();
       } catch (err) {
@@ -57,7 +63,9 @@ export function createFocusNav(bindings, opts = {}) {
     } catch (err) {
       console.error(err);
     }
-    e.dispatchEvent(new CustomEvent('nav:focus', { bubbles: true, detail: { how } }));
+    e.dispatchEvent(
+      new CustomEvent('nav:focus', { bubbles: true, detail: { how } }),
+    );
   }
   function ensure(s) {
     if (s.focus && visible(s.focus) && s.root.contains(s.focus)) return s.focus;
@@ -67,8 +75,13 @@ export function createFocusNav(bindings, opts = {}) {
       return null;
     }
     let e = null;
-    if (s.initial) e = typeof s.initial === 'string' ? s.root.querySelector(s.initial) : s.initial;
-    if (!e || !visible(e)) e = s.root.querySelector('[data-nav].on, [data-nav][data-nav-default]');
+    if (s.initial)
+      e =
+        typeof s.initial === 'string'
+          ? s.root.querySelector(s.initial)
+          : s.initial;
+    if (!e || !visible(e))
+      e = s.root.querySelector('[data-nav].on, [data-nav][data-nav-default]');
     if (!e || !visible(e)) e = list[0];
     setFocus(s, e, 'auto');
     return e;
@@ -103,7 +116,8 @@ export function createFocusNav(bindings, opts = {}) {
         ? Math.max(0, Math.max(a.top, b.top) - Math.min(a.bottom, b.bottom))
         : Math.max(0, Math.max(a.left, b.left) - Math.min(a.right, b.right));
       const cperp = horiz ? Math.abs(by - ay) : Math.abs(bx - ax);
-      const score = Math.max(0, prim) + perp * 4 + cperp * 0.35 + (prim < -2 ? 40 : 0);
+      const score =
+        Math.max(0, prim) + perp * 4 + cperp * 0.35 + (prim < -2 ? 40 : 0);
       if (score < bs) {
         bs = score;
         best = e;
@@ -133,7 +147,10 @@ export function createFocusNav(bindings, opts = {}) {
   }
   function adjust(e, dir, fast) {
     e.dispatchEvent(
-      new CustomEvent('nav:adjust', { bubbles: true, detail: { dir, fast: !!fast } }),
+      new CustomEvent('nav:adjust', {
+        bubbles: true,
+        detail: { dir, fast: !!fast },
+      }),
     );
     sfx('tick');
   }
@@ -142,7 +159,9 @@ export function createFocusNav(bindings, opts = {}) {
     if (!e) return;
     const kind = e.dataset.nav;
     if (kind === 'text') {
-      const inp = e.matches('input, textarea') ? e : e.querySelector('input, textarea');
+      const inp = e.matches('input, textarea')
+        ? e
+        : e.querySelector('input, textarea');
       if (inp) {
         inp.focus();
         inp.select?.();
@@ -160,7 +179,8 @@ export function createFocusNav(bindings, opts = {}) {
       active = document.activeElement;
     const typing =
       active &&
-      ((active.tagName === 'INPUT' && !/^(range|checkbox|radio|button)$/i.test(active.type)) ||
+      ((active.tagName === 'INPUT' &&
+        !/^(range|checkbox|radio|button)$/i.test(active.type)) ||
         active.tagName === 'TEXTAREA');
     if (typing) {
       if (dir === 'accept') {
@@ -174,7 +194,8 @@ export function createFocusNav(bindings, opts = {}) {
         d.handled = true;
         return;
       }
-      if (dir === 'up' || dir === 'down' || dir === 'next' || dir === 'prev') active.blur();
+      if (dir === 'up' || dir === 'down' || dir === 'next' || dir === 'prev')
+        active.blur();
       else return;
     }
     try {
@@ -194,7 +215,8 @@ export function createFocusNav(bindings, opts = {}) {
       case 'left':
       case 'right': {
         const k = cur?.dataset.nav;
-        if (k === 'range' || k === 'select') adjust(cur, dir === 'left' ? -1 : 1, d.repeat);
+        if (k === 'range' || k === 'select')
+          adjust(cur, dir === 'left' ? -1 : 1, d.repeat);
         else move(s, dir);
         break;
       }
@@ -203,7 +225,11 @@ export function createFocusNav(bindings, opts = {}) {
         const list = items(s);
         if (!list.length) break;
         const i = list.indexOf(ensure(s));
-        setFocus(s, list[(i + (dir === 'next' ? 1 : -1) + list.length) % list.length], 'key');
+        setFocus(
+          s,
+          list[(i + (dir === 'next' ? 1 : -1) + list.length) % list.length],
+          'key',
+        );
         sfx('move');
         break;
       }
@@ -218,7 +244,9 @@ export function createFocusNav(bindings, opts = {}) {
       }
       case 'pageUp':
       case 'pageDown': {
-        const sc = (cur || s.root).closest('.ps-scroll') || s.root.querySelector('.ps-scroll');
+        const sc =
+          (cur || s.root).closest('.ps-scroll') ||
+          s.root.querySelector('.ps-scroll');
         if (sc)
           sc.scrollBy({
             top: (dir === 'pageUp' ? -0.8 : 0.8) * sc.clientHeight,
@@ -241,7 +269,9 @@ export function createFocusNav(bindings, opts = {}) {
         }
         break;
       default: {
-        const hot = [...s.root.querySelectorAll(`[data-nav-key="${dir}"]`)].find(visible);
+        const hot = [
+          ...s.root.querySelectorAll(`[data-nav-key="${dir}"]`),
+        ].find(visible);
         if (hot) {
           sfx('select');
           hot.click();
@@ -255,7 +285,9 @@ export function createFocusNav(bindings, opts = {}) {
   bindings.on('padaxes', (a) => {
     const s = top();
     if (!s || Math.abs(a.ry) < 0.2) return;
-    const sc = (s.focus || s.root).closest?.('.ps-scroll') || s.root.querySelector('.ps-scroll');
+    const sc =
+      (s.focus || s.root).closest?.('.ps-scroll') ||
+      s.root.querySelector('.ps-scroll');
     if (sc) sc.scrollTop += a.ry * 900 * a.dt;
   });
   // mouse hover and click move the same focus
@@ -264,7 +296,11 @@ export function createFocusNav(bindings, opts = {}) {
     if (!s || e.pointerType === 'touch') return;
     const t = e.target?.closest?.('[data-nav]');
     if (!t || !s.root.contains(t) || !visible(t)) return;
-    if (e.type === 'pointermove' && Math.abs(e.movementX) + Math.abs(e.movementY) < 1) return;
+    if (
+      e.type === 'pointermove' &&
+      Math.abs(e.movementX) + Math.abs(e.movementY) < 1
+    )
+      return;
     setFocus(s, t, 'mouse');
   }
   if (typeof document !== 'undefined') {

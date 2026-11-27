@@ -1,5 +1,5 @@
 // The robbery block of the intro v2 flashback (storyboard panels 5-7): 21st St between Washington Ave and Euclid Ave,
-// Miami Beach. Sunshine Payday Loans (storefront 882, types/payday.js) on the north side, Cafe Colada with the red CAFE
+// Miami Beach. MoneyShift Payday Loans (storefront 882, types/payday.js) on the north side, Cafe Colada with the red CAFE
 // awning (storefront 1028, types/robberyCafe.js) straight across the street, low flat-roofed walk-ups all round.
 //
 // The escape route (panel 6) is built here for the escape mission only and disposed with it:
@@ -83,7 +83,12 @@ export async function storeBuilt(game, lot, ms = 15000) {
 // store-local point (x across, z toward the street, ry) -> world { x, y, z, heading }
 export function storePoint(store, p, y = 0) {
   const w = store.toWorld(p.x, p.z);
-  return { x: w.x, y: store.baseY + y, z: w.z, heading: store.facing + (p.ry || 0) };
+  return {
+    x: w.x,
+    y: store.baseY + y,
+    z: w.z,
+    heading: store.facing + (p.ry || 0),
+  };
 }
 
 // ---------------------------------------------------------------- geometry kit: boxes merged per material, cuboid colliders
@@ -186,7 +191,11 @@ function materials() {
     roughness: 0.55,
     metalness: 0.6,
   });
-  const rust = new THREE.MeshStandardMaterial({ color: '#4a3a30', roughness: 0.8, metalness: 0.3 });
+  const rust = new THREE.MeshStandardMaterial({
+    color: '#4a3a30',
+    roughness: 0.8,
+    metalness: 0.3,
+  });
   const grate = new THREE.MeshStandardMaterial({
     color: '#3a3d42',
     roughness: 0.6,
@@ -239,17 +248,39 @@ function materials() {
         }
         g.fillStyle = 'rgba(60, 45, 30, 0.18)';
         for (let i = 0; i < 10; i++) {
-          g.fillRect(Math.random() * w, 0, 1 + Math.random() * 2, h * (0.3 + Math.random() * 0.7));
+          g.fillRect(
+            Math.random() * w,
+            0,
+            1 + Math.random() * 2,
+            h * (0.3 + Math.random() * 0.7),
+          );
         }
       },
       [2, 3],
     ),
   });
-  const inner = new THREE.MeshStandardMaterial({ color: '#8f8a80', roughness: 0.95 });
-  const door = new THREE.MeshStandardMaterial({ color: '#5b2a22', roughness: 0.6, metalness: 0.4 });
-  const roof = new THREE.MeshStandardMaterial({ color: '#4c4a47', roughness: 0.95 });
-  const ac = new THREE.MeshStandardMaterial({ color: '#b9bcbf', roughness: 0.5, metalness: 0.5 });
-  const dark = new THREE.MeshStandardMaterial({ color: '#16181b', roughness: 0.7 });
+  const inner = new THREE.MeshStandardMaterial({
+    color: '#8f8a80',
+    roughness: 0.95,
+  });
+  const door = new THREE.MeshStandardMaterial({
+    color: '#5b2a22',
+    roughness: 0.6,
+    metalness: 0.4,
+  });
+  const roof = new THREE.MeshStandardMaterial({
+    color: '#4c4a47',
+    roughness: 0.95,
+  });
+  const ac = new THREE.MeshStandardMaterial({
+    color: '#b9bcbf',
+    roughness: 0.5,
+    metalness: 0.5,
+  });
+  const dark = new THREE.MeshStandardMaterial({
+    color: '#16181b',
+    roughness: 0.7,
+  });
   const glass = new THREE.MeshStandardMaterial({
     color: '#1e2a33',
     roughness: 0.15,
@@ -324,7 +355,10 @@ function materials() {
         const a = (k * Math.PI) / 4;
         g.beginPath();
         g.moveTo(w / 2, h / 2);
-        g.lineTo(w / 2 + Math.cos(a) * w * 0.48, h / 2 + Math.sin(a) * w * 0.48);
+        g.lineTo(
+          w / 2 + Math.cos(a) * w * 0.48,
+          h / 2 + Math.sin(a) * w * 0.48,
+        );
         g.stroke();
       }
     }),
@@ -339,7 +373,10 @@ function materials() {
     roughness: 0.35,
     metalness: 0.9,
   });
-  const foam = new THREE.MeshStandardMaterial({ color: '#1b1c1e', roughness: 0.9 });
+  const foam = new THREE.MeshStandardMaterial({
+    color: '#1b1c1e',
+    roughness: 0.9,
+  });
   const puddle = new THREE.MeshStandardMaterial({
     color: '#1a1c20',
     roughness: 0.04,
@@ -403,9 +440,16 @@ function flight(kit, M, u, w, v0, y0, v1, y1, o = {}) {
     kit.box(M.grate, u, ty - 0.02, tv, w - 0.08, 0.035, (run / n) * 1.05);
   }
   for (const s of [-1, 1]) {
-    kit.box(M.steel, u + s * (w / 2 - 0.03), ym - 0.08, vm, 0.05, 0.22, len, { pitch });
-    if (o.rails !== false && (o.rails === undefined || o.rails === s || o.rails === 2)) {
-      kit.box(M.steel, u + s * (w / 2 - 0.02), ym + 0.95, vm, 0.04, 0.04, len, { pitch });
+    kit.box(M.steel, u + s * (w / 2 - 0.03), ym - 0.08, vm, 0.05, 0.22, len, {
+      pitch,
+    });
+    if (
+      o.rails !== false &&
+      (o.rails === undefined || o.rails === s || o.rails === 2)
+    ) {
+      kit.box(M.steel, u + s * (w / 2 - 0.02), ym + 0.95, vm, 0.04, 0.04, len, {
+        pitch,
+      });
       for (let k = 0; k <= 3; k++) {
         const t = k / 3;
         kit.box(
@@ -421,14 +465,20 @@ function flight(kit, M, u, w, v0, y0, v1, y1, o = {}) {
     }
   }
   // the walking surface: one thin ramp slab just under the tread tops
-  kit.collider(u, ym - 0.06, vm, w, 0.12, len + 0.1, { pitch, surface: 'metal' });
+  kit.collider(u, ym - 0.06, vm, w, 0.12, len + 0.1, {
+    pitch,
+    surface: 'metal',
+  });
 }
 
 // a flat platform (landing, walkway) with an optional rail along some edges
 function landing(kit, M, u0, u1, v0, v1, y, o = {}) {
   const u = (u0 + u1) / 2;
   const v = (v0 + v1) / 2;
-  kit.box(M.grate, u, y - 0.03, v, u1 - u0, 0.06, v1 - v0, { collide: true, surface: 'metal' });
+  kit.box(M.grate, u, y - 0.03, v, u1 - u0, 0.06, v1 - v0, {
+    collide: true,
+    surface: 'metal',
+  });
   kit.box(M.steel, u, y - 0.12, v, u1 - u0, 0.1, 0.06);
   for (const e of o.rails || []) {
     const along = e === 'u0' || e === 'u1';
@@ -464,16 +514,32 @@ function plankBridge(kit, M, a, b) {
   const cu = Math.cos(yaw);
   const cv = -Math.sin(yaw);
   for (const s of [-0.24, 0.24]) {
-    kit.box(M.plank, um + cu * s, ym, vm + cv * s, 0.46, 0.05, len, { yaw, pitch });
-  }
-  for (let k = 0; k < 4; k++) {
-    const t = 0.15 + (k / 3) * 0.7;
-    kit.box(M.plank, a[0] + du * t, a[2] + dy * t + 0.09, a[1] + dv * t, 0.9, 0.03, 0.06, {
+    kit.box(M.plank, um + cu * s, ym, vm + cv * s, 0.46, 0.05, len, {
       yaw,
       pitch,
     });
   }
-  kit.collider(um, ym - 0.02, vm, 0.95, 0.1, len + 0.6, { yaw, pitch, surface: 'wood' });
+  for (let k = 0; k < 4; k++) {
+    const t = 0.15 + (k / 3) * 0.7;
+    kit.box(
+      M.plank,
+      a[0] + du * t,
+      a[2] + dy * t + 0.09,
+      a[1] + dv * t,
+      0.9,
+      0.03,
+      0.06,
+      {
+        yaw,
+        pitch,
+      },
+    );
+  }
+  kit.collider(um, ym - 0.02, vm, 0.95, 0.1, len + 0.6, {
+    yaw,
+    pitch,
+    surface: 'wood',
+  });
 }
 
 // a flat irregular patch (puddle, tar patch) lying on a surface at height y; r = mean radius (m)
@@ -527,7 +593,12 @@ function acUnit(kit, M, u, v, y, ry = 0) {
       const w = P(u + du, v + dv);
       return new THREE.Vector3(w.x, y + h, w.z);
     });
-    const tube = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.012 + k * 0.006, 6);
+    const tube = new THREE.TubeGeometry(
+      new THREE.CatmullRomCurve3(pts),
+      16,
+      0.012 + k * 0.006,
+      6,
+    );
     kit.addWorld(k ? M.foam : M.copper, tube);
   }
 }
@@ -586,7 +657,9 @@ export function buildEscapeRoute(game) {
     [53.5, 1.5, roofB, 0.9],
     [44.5, -17.0, roofC, 0.7],
   ];
-  patches.forEach(([u, v, y, r], i) => blob(kit, M.tar, u, v, y, r, i + 11, 2.2));
+  patches.forEach(([u, v, y, r], i) =>
+    blob(kit, M.tar, u, v, y, r, i + 11, 2.2),
+  );
   // the alleys: puddles on the broken concrete
   for (const [u, v, r] of [
     [11.8, 2.5, 0.8],
@@ -606,8 +679,12 @@ export function buildEscapeRoute(game) {
   const dU0 = 34.0;
   const dU1 = 35.4;
   const doorH = 2.15;
-  kit.box(M.wall, (T.u0 + dU0) / 2, wy, T.v1 - wt / 2, dU0 - T.u0, wallH, wt, { collide: true });
-  kit.box(M.wall, (dU1 + T.u1) / 2, wy, T.v1 - wt / 2, T.u1 - dU1, wallH, wt, { collide: true });
+  kit.box(M.wall, (T.u0 + dU0) / 2, wy, T.v1 - wt / 2, dU0 - T.u0, wallH, wt, {
+    collide: true,
+  });
+  kit.box(M.wall, (dU1 + T.u1) / 2, wy, T.v1 - wt / 2, T.u1 - dU1, wallH, wt, {
+    collide: true,
+  });
   kit.box(
     M.wall,
     (dU0 + dU1) / 2,
@@ -619,13 +696,56 @@ export function buildEscapeRoute(game) {
     { collide: true },
   );
   // north wall, east and west walls (the neighbors' walls are right behind them)
-  kit.box(M.wall, (T.u0 + T.u1) / 2, wy, T.v0 + wt / 2, T.u1 - T.u0, wallH, wt, { collide: true });
-  kit.box(M.inner, T.u0 + wt / 2, wy, (T.v0 + T.v1) / 2, wt, wallH, T.v1 - T.v0, { collide: true });
-  kit.box(M.inner, T.u1 - wt / 2, wy, (T.v0 + T.v1) / 2, wt, wallH, T.v1 - T.v0, { collide: true });
+  kit.box(
+    M.wall,
+    (T.u0 + T.u1) / 2,
+    wy,
+    T.v0 + wt / 2,
+    T.u1 - T.u0,
+    wallH,
+    wt,
+    { collide: true },
+  );
+  kit.box(
+    M.inner,
+    T.u0 + wt / 2,
+    wy,
+    (T.v0 + T.v1) / 2,
+    wt,
+    wallH,
+    T.v1 - T.v0,
+    { collide: true },
+  );
+  kit.box(
+    M.inner,
+    T.u1 - wt / 2,
+    wy,
+    (T.v0 + T.v1) / 2,
+    wt,
+    wallH,
+    T.v1 - T.v0,
+    { collide: true },
+  );
   // the open street door leaf, a light over it, a small sign
   kit.box(M.door, dU0 + 0.05, g0 + doorH / 2, T.v1 + 0.45, 0.05, doorH, 0.9);
-  kit.box(M.dark, (dU0 + dU1) / 2, g0 + doorH + 0.05, T.v1 + 0.01, dU1 - dU0 + 0.2, 0.1, 0.06);
-  kit.box(M.bulb, (dU0 + dU1) / 2, g0 + doorH + 0.35, T.v1 + 0.08, 0.16, 0.1, 0.08);
+  kit.box(
+    M.dark,
+    (dU0 + dU1) / 2,
+    g0 + doorH + 0.05,
+    T.v1 + 0.01,
+    dU1 - dU0 + 0.2,
+    0.1,
+    0.06,
+  );
+  kit.box(
+    M.bulb,
+    (dU0 + dU1) / 2,
+    g0 + doorH + 0.35,
+    T.v1 + 0.08,
+    0.16,
+    0.1,
+    0.08,
+  );
   // street-side windows (dark glass, one per floor)
   for (const y of [3.6, 6.3]) {
     kit.box(M.glass, 36.8, y, T.v1 + 0.005, 0.9, 1.1, 0.02);
@@ -639,17 +759,43 @@ export function buildEscapeRoute(game) {
   landing(kit, M, T.u0 + wt, T.u1 - wt, -19.17, -17.2, tMid, {});
   flight(kit, M, fU2, 1.25, -17.2, tMid, -11.2, g0, { rails: 1 });
   // the floor under the stairs (concrete) and a rail between the flights
-  kit.box(M.inner, (T.u0 + T.u1) / 2, g0 - 0.04, (T.v0 + T.v1) / 2, T.u1 - T.u0, 0.08, T.v1 - T.v0);
+  kit.box(
+    M.inner,
+    (T.u0 + T.u1) / 2,
+    g0 - 0.04,
+    (T.v0 + T.v1) / 2,
+    T.u1 - T.u0,
+    0.08,
+    T.v1 - T.v0,
+  );
   // roof slab with the stair opening over F1 (u fU1 +- 0.7, v -9.94 .. -17.2)
   const oU0 = fU1 - 0.7;
   const oV0 = -17.2;
   const slabY = T.top - 0.1;
-  kit.box(M.roof, (T.u0 + oU0) / 2, slabY, (T.v0 + T.v1) / 2, oU0 - T.u0, 0.2, T.v1 - T.v0, {
-    collide: true,
-  });
-  kit.box(M.roof, (oU0 + T.u1) / 2, slabY, (T.v0 + oV0) / 2, T.u1 - oU0, 0.2, oV0 - T.v0, {
-    collide: true,
-  });
+  kit.box(
+    M.roof,
+    (T.u0 + oU0) / 2,
+    slabY,
+    (T.v0 + T.v1) / 2,
+    oU0 - T.u0,
+    0.2,
+    T.v1 - T.v0,
+    {
+      collide: true,
+    },
+  );
+  kit.box(
+    M.roof,
+    (oU0 + T.u1) / 2,
+    slabY,
+    (T.v0 + oV0) / 2,
+    T.u1 - oU0,
+    0.2,
+    oV0 - T.v0,
+    {
+      collide: true,
+    },
+  );
   // the roof bulkhead (stair house on the roof) around the opening, its door facing east toward No. 5956
   const bH = 2.4;
   const bY = T.top + bH / 2;
@@ -658,12 +804,30 @@ export function buildEscapeRoute(game) {
   const bV1 = T.v1;
   const bdV0 = -11.4; // door in the east face, v -11.4 .. -10.2
   const bdV1 = -10.2;
-  kit.box(M.wall, bU0, bY, (bV0 + bV1) / 2, wt, bH, bV1 - bV0, { collide: true });
-  kit.box(M.wall, (bU0 + T.u1) / 2, bY, bV0, T.u1 - bU0, bH, wt, { collide: true });
-  kit.box(M.wall, (bU0 + T.u1) / 2, bY, bV1 - wt / 2, T.u1 - bU0, bH, wt, { collide: true });
-  kit.box(M.wall, T.u1, bY, (bV0 + bdV0) / 2, wt, bH, bdV0 - bV0, { collide: true });
-  kit.box(M.wall, T.u1, bY, (bdV1 + bV1) / 2, wt, bH, bV1 - bdV1, { collide: true });
-  kit.box(M.wall, T.u1, T.top + 2.2 + (bH - 2.2) / 2, (bdV0 + bdV1) / 2, wt, bH - 2.2, bdV1 - bdV0);
+  kit.box(M.wall, bU0, bY, (bV0 + bV1) / 2, wt, bH, bV1 - bV0, {
+    collide: true,
+  });
+  kit.box(M.wall, (bU0 + T.u1) / 2, bY, bV0, T.u1 - bU0, bH, wt, {
+    collide: true,
+  });
+  kit.box(M.wall, (bU0 + T.u1) / 2, bY, bV1 - wt / 2, T.u1 - bU0, bH, wt, {
+    collide: true,
+  });
+  kit.box(M.wall, T.u1, bY, (bV0 + bdV0) / 2, wt, bH, bdV0 - bV0, {
+    collide: true,
+  });
+  kit.box(M.wall, T.u1, bY, (bdV1 + bV1) / 2, wt, bH, bV1 - bdV1, {
+    collide: true,
+  });
+  kit.box(
+    M.wall,
+    T.u1,
+    T.top + 2.2 + (bH - 2.2) / 2,
+    (bdV0 + bdV1) / 2,
+    wt,
+    bH - 2.2,
+    bdV1 - bdV0,
+  );
   kit.box(
     M.roof,
     (bU0 + T.u1) / 2,
@@ -673,8 +837,58 @@ export function buildEscapeRoute(game) {
     0.16,
     bV1 - bV0 + 0.3,
   );
-  kit.box(M.door, T.u1 + 0.5, T.top + 1.05, bdV0 + 0.05, 0.9, 2.1, 0.05, { yaw: 0.6 });
+  kit.box(M.door, T.u1 + 0.5, T.top + 1.05, bdV0 + 0.05, 0.9, 2.1, 0.05, {
+    yaw: 0.6,
+  });
   kit.box(M.bulb, T.u1 + 0.15, T.top + 2.3, (bdV0 + bdV1) / 2, 0.08, 0.1, 0.16);
+  // bulkhead details: a sheet-metal hood over the door, a rounded coping round the roof edge, a vent stack with its
+  // rain cap and a conduit run down to a meter box beside the door
+  const bulk = (u0, u1, v0, v1) => [
+    (u0 + u1) / 2,
+    (v0 + v1) / 2,
+    u1 - u0,
+    v1 - v0,
+  ];
+  const rb = (mat, u, y, v, w, h, d, r) =>
+    kit.add(mat, new RoundedBoxGeometry(w, h, d, 3, r), u, y, v);
+  rb(
+    M.steel,
+    T.u1 + 0.32,
+    T.top + 2.28,
+    (bdV0 + bdV1) / 2,
+    0.6,
+    0.05,
+    bdV1 - bdV0 + 0.5,
+    0.02,
+  );
+  {
+    const [cu, cv, cw, cd] = bulk(
+      bU0 - 0.18,
+      T.u1 + 0.18,
+      bV0 - 0.18,
+      bV1 + 0.18,
+    );
+    for (const [u, v, w, d] of [
+      [cu, bV0 - 0.13, cw, 0.1],
+      [cu, bV1 + 0.13, cw, 0.1],
+      [bU0 - 0.13, cv, 0.1, cd],
+      [T.u1 + 0.13, cv, 0.1, cd],
+    ]) {
+      rb(M.steel, u, T.top + bH + 0.12, v, w, 0.12, d, 0.03);
+    }
+  }
+  const vent = new THREE.CylinderGeometry(0.09, 0.09, 1.1, 16);
+  kit.add(M.steel, vent, bU0 + 0.6, T.top + bH + 0.7, bV0 + 0.8);
+  const capG = new THREE.ConeGeometry(0.2, 0.16, 16);
+  kit.add(M.steel, capG, bU0 + 0.6, T.top + bH + 1.36, bV0 + 0.8);
+  rb(M.steel, T.u1 + 0.07, T.top + 1.3, bdV1 + 0.55, 0.14, 0.38, 0.3, 0.02);
+  kit.add(
+    M.steel,
+    new THREE.CylinderGeometry(0.016, 0.016, bH - 1.5, 8),
+    T.u1 + 0.05,
+    T.top + 1.5 + (bH - 1.5) / 2,
+    bdV1 + 0.55,
+  );
   // a landing at the top of F1 inside the bulkhead door (the door sill sits at roof level)
   landing(kit, M, oU0, T.u1 - wt, -11.2, -9.94, T.top, {});
   // the stairwell bulbs
@@ -779,13 +993,35 @@ export function buildCafeAwning(game, store) {
   cheek.setAttribute(
     'position',
     new THREE.Float32BufferAttribute(
-      [0, yT, z0, 0, yB, z1, 0, yB - 0.34, z1, 0, yB - 0.34, z1, 0, yT - 0.3, z0, 0, yT, z0],
+      [
+        0,
+        yT,
+        z0,
+        0,
+        yB,
+        z1,
+        0,
+        yB - 0.34,
+        z1,
+        0,
+        yB - 0.34,
+        z1,
+        0,
+        yT - 0.3,
+        z0,
+        0,
+        yT,
+        z0,
+      ],
       3,
     ),
   );
   cheek.setAttribute(
     'uv',
-    new THREE.Float32BufferAttribute([0, 1, 1, 0.6, 1, 0, 1, 0, 0, 0.8, 0, 1], 2),
+    new THREE.Float32BufferAttribute(
+      [0, 1, 1, 0.6, 1, 0, 1, 0, 0, 0.8, 0, 1],
+      2,
+    ),
   );
   cheek.computeVertexNormals();
   for (const x of [-W / 2, W / 2]) {
@@ -803,7 +1039,10 @@ export function buildCafeAwning(game, store) {
     [yT + 0.02, z0 + 0.03],
     [yB + 0.02, z1 - 0.03],
   ]) {
-    const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, W, 8), steel);
+    const bar = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.025, 0.025, W, 8),
+      steel,
+    );
     bar.rotation.z = Math.PI / 2;
     bar.position.set(0, y, z);
     group.add(bar);
@@ -836,9 +1075,21 @@ export function buildCafeAwning(game, store) {
 // alley wall, dumpsters in the service alley, a camera over the fire escape. Clones share geometry with the prop cache.
 const DRESSING = [
   { id: 'roof_vents', at: [24.2, -3.4], y: 9.1, ry: 0.1, box: [1.6, 0.1, 0.5] },
-  { id: 'roof_vents', at: [52.5, -12.6], y: 8.2, ry: Math.PI / 2, box: [1.6, 0.1, 0.5] },
+  {
+    id: 'roof_vents',
+    at: [52.5, -12.6],
+    y: 8.2,
+    ry: Math.PI / 2,
+    box: [1.6, 0.1, 0.5],
+  },
   { id: 'gas_meter', at: [9.6, -3.2], y: 0.15, ry: Math.PI / 2 },
-  { id: 'dumpster', at: [47.5, -5.55], y: 0.15, ry: Math.PI, box: [3.8, 1.35, 1.5] },
+  {
+    id: 'dumpster',
+    at: [47.5, -5.55],
+    y: 0.15,
+    ry: Math.PI,
+    box: [3.8, 1.35, 1.5],
+  },
   { id: 'security_cam', at: [14.1, 5.3], y: 3.2, ry: -Math.PI / 2 },
 ];
 
@@ -868,7 +1119,10 @@ export async function dressRoute(game) {
       group.add(o);
       if (d.box) {
         const [bw, bh, bd] = d.box;
-        kit.collider(d.at[0], d.y + bh / 2, d.at[1], bw, bh, bd, { yaw: d.ry, surface: 'metal' });
+        kit.collider(d.at[0], d.y + bh / 2, d.at[1], bw, bh, bd, {
+          yaw: d.ry,
+          surface: 'metal',
+        });
       }
     }),
   );
@@ -902,6 +1156,13 @@ async function placeAll(game, list, name) {
       o.position.set(d.x, d.y, d.z);
       o.rotation.y = d.ry || 0;
       if (d.scale) o.scale.setScalar(d.scale);
+      d.fix?.(o);
+      // sit: the model's lowest point lands exactly on d.y (flush on a counter, whatever the model's origin)
+      if (d.sit) {
+        o.updateMatrixWorld(true);
+        const box = new THREE.Box3().setFromObject(o);
+        if (Number.isFinite(box.min.y)) o.position.y += d.y - box.min.y;
+      }
       o.traverse((m) => {
         if (m.isMesh) {
           m.castShadow = true;
@@ -920,12 +1181,63 @@ async function loadUrl(url) {
   if (!glbCache.has(url)) {
     glbCache.set(
       url,
-      import('three/examples/jsm/loaders/GLTFLoader.js').then(({ GLTFLoader }) =>
-        new GLTFLoader().loadAsync(url).then((g) => g.scene),
+      import('three/examples/jsm/loaders/GLTFLoader.js').then(
+        ({ GLTFLoader }) =>
+          new GLTFLoader().loadAsync(url).then((g) => g.scene),
       ),
     );
   }
   return (await glbCache.get(url)).clone(true);
+}
+
+// The water cooler's jugs: the model gave them the body's opaque texture atlas (printed panels, double-sided), which read
+// as flickering layers over the bottle. One clear blue PET shell instead: transparent, front faces only, no depth
+// write (so the far side and the cooler behind show through instead of fighting it), drawn after the opaque body.
+let jugMat = null;
+function coolerJugs(o) {
+  jugMat =
+    jugMat ||
+    new THREE.MeshPhysicalMaterial({
+      name: 'water_cooler_jug',
+      color: new THREE.Color('#6fb4e6'),
+      roughness: 0.08,
+      metalness: 0,
+      clearcoat: 0.6,
+      clearcoatRoughness: 0.1,
+      transparent: true,
+      opacity: 0.5,
+      depthWrite: false,
+      side: THREE.FrontSide,
+    });
+  o.traverse((m) => {
+    if (!m.isMesh) return;
+    const list = Array.isArray(m.material) ? m.material : [m.material];
+    const out = list.map((mt) =>
+      mt?.name === 'water_cooler_03' ? jugMat : mt,
+    );
+    if (out.some((mt, i) => mt !== list[i])) {
+      m.material = Array.isArray(m.material) ? out : out[0];
+      m.renderOrder = 2;
+      m.geometry = spareJugOnFloor(m.geometry);
+    }
+  });
+}
+
+// the spare jug (model x > -0.1, beside the cooler) hung 0.41 m in the air: stand it on the floor. The geometry is
+// shared with the prop cache, so this works on a copy.
+function spareJugOnFloor(geo) {
+  const g = geo.clone();
+  const pos = g.attributes.position;
+  let low = Infinity;
+  for (let i = 0; i < pos.count; i++)
+    if (pos.getX(i) > -0.1) low = Math.min(low, pos.getY(i));
+  if (!(low > 0.01 && low < 1)) return geo;
+  for (let i = 0; i < pos.count; i++)
+    if (pos.getX(i) > -0.1) pos.setY(i, pos.getY(i) - low);
+  pos.needsUpdate = true;
+  g.computeBoundingBox();
+  g.computeBoundingSphere();
+  return g;
 }
 
 export async function dressShop(game, store) {
@@ -933,31 +1245,75 @@ export async function dressShop(game, store) {
   if (!h) return { dispose() {} };
   const at = (x, z, y = 0, ry = 0, extra = {}) => {
     const w = store.toWorld(x, z);
-    return { x: w.x, y: store.baseY + y, z: w.z, ry: store.facing + ry, ...extra };
+    return {
+      x: w.x,
+      y: store.baseY + y,
+      z: w.z,
+      ry: store.facing + ry,
+      sit: true, // on the floor or a counter top, flush (the wall camera opts out)
+      ...extra,
+    };
   };
   const R = h.room;
   const list = [
     { id: 'office_chair', ...at(h.teller.x + 0.75, h.teller.z - 0.1, 0, 2.6) },
-    { id: 'office_chair', ...at(h.station2.x - 0.3, h.station2.z - 0.55, 0, 3.3) },
-    { id: 'card_reader', ...at(h.tray.x + 0.32, h.tray.z + 0.05, 1.02, 0.2) },
-    { id: 'card_reader', ...at(h.window2.x - 0.32, h.window2.z - 0.4, 1.02, -0.15) },
-    { id: 'tv_flat', ...at(h.backCounter.x + 2.95, h.backCounter.z - 0.08, h.backCounter.y, 0) },
     {
-      id: 'money_stack_20',
-      ...at(h.backCounter.x + 1.25, h.backCounter.z + 0.02, h.backCounter.y, 0.15),
+      id: 'office_chair',
+      ...at(h.station2.x - 0.3, h.station2.z - 0.55, 0, 3.3),
+    },
+    // the card terminals stand on the customer side of the counter top (z lz+0.06 .. lz+0.34, top 1.02 m), beside
+    // the deal tray where the cash comes through; they stood past the counter's front edge, in the air
+    {
+      id: 'card_reader',
+      ...at(h.tray.x + 0.5, R.lz + 0.2, 1.02, 0.25),
+    },
+    {
+      id: 'card_reader',
+      ...at(h.window2.x + 0.38, R.lz + 0.2, 1.02, -0.2),
+    },
+    {
+      id: 'tv_flat',
+      ...at(h.backCounter.x + 2.95, h.backCounter.z - 0.08, h.backCounter.y, 0),
     },
     {
       id: 'money_stack_20',
-      ...at(h.backCounter.x + 1.6, h.backCounter.z + 0.05, h.backCounter.y, -0.2),
+      ...at(
+        h.backCounter.x + 1.25,
+        h.backCounter.z + 0.02,
+        h.backCounter.y,
+        0.15,
+      ),
+    },
+    {
+      id: 'money_stack_20',
+      ...at(
+        h.backCounter.x + 1.6,
+        h.backCounter.z + 0.05,
+        h.backCounter.y,
+        -0.2,
+      ),
     },
     {
       id: 'cash_pile',
-      ...at(h.backCounter.x + 1.95, h.backCounter.z + 0.04, h.backCounter.y, 0.4, { scale: 0.7 }),
+      ...at(
+        h.backCounter.x + 1.95,
+        h.backCounter.z + 0.04,
+        h.backCounter.y,
+        0.4,
+        { scale: 0.7 },
+      ),
     },
-    { id: 'cash_100', ...at(h.teller.x - 0.35, h.teller.z + 0.3, 0.9, 0.3) },
-    { id: 'cash_100', ...at(h.station2.x - 0.2, h.station2.z - 0.05, 0.9, -0.4) },
-    { id: 'water_cooler', ...at(R.x1 - 0.25, (R.lz + R.z1) / 2 + 0.6, 0, -Math.PI / 2) },
-    { id: 'security_cam', ...at(R.x1 - 0.12, R.z1 - 0.4, R.ch - 0.35, -Math.PI / 2) },
+    // (no extra bundles on the teller desks: the shop's own cash stacks stand there, two in one spot flickered)
+    {
+      id: 'water_cooler',
+      ...at(R.x1 - 0.25, (R.lz + R.z1) / 2 + 0.6, 0, -Math.PI / 2, {
+        fix: coolerJugs,
+      }),
+    },
+    {
+      id: 'security_cam',
+      ...at(R.x1 - 0.12, R.z1 - 0.4, R.ch - 0.35, -Math.PI / 2, { sit: false }),
+    },
   ];
   const group = await placeAll(game, list, 'intro2:shopProps');
   return { group, dispose: () => game.scene.remove(group) };
@@ -969,8 +1325,20 @@ export async function dressCafe(game) {
   const set = (u, v, k) => {
     const c = P(u, v);
     const list = [
-      { url: S + 'patio_table.glb', x: c.x, y: 0.15, z: c.z, ry: FRAME.heading + k },
-      { url: S + 'umbrella_cafe.glb', x: c.x, y: 0.15, z: c.z, ry: FRAME.heading + k },
+      {
+        url: S + 'patio_table.glb',
+        x: c.x,
+        y: 0.15,
+        z: c.z,
+        ry: FRAME.heading + k,
+      },
+      {
+        url: S + 'umbrella_cafe.glb',
+        x: c.x,
+        y: 0.15,
+        z: c.z,
+        ry: FRAME.heading + k,
+      },
     ];
     for (const a of [0.6, 0.6 + Math.PI]) {
       const p = P(u + Math.sin(a + k) * 0.75, v + Math.cos(a + k) * 0.75);

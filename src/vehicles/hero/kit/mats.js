@@ -24,13 +24,15 @@ function dataTex(w, h, fill, opts = {}) {
   t.colorSpace = opts.srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.anisotropy = opts.aniso ?? 8;
-  if (opts.repeat) t.repeat.set(opts.repeat[0], opts.repeat[1] ?? opts.repeat[0]);
+  if (opts.repeat)
+    t.repeat.set(opts.repeat[0], opts.repeat[1] ?? opts.repeat[0]);
   return t;
 }
 /** Tileable normal map from a height field h(x, y) -> 0..1 sampled on a w x h grid. */
 function normalFromHeight(w, h, hf, strength, opts) {
   const H = new Float32Array(w * h);
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) H[y * w + x] = hf(x, y, w, h);
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) H[y * w + x] = hf(x, y, w, h);
   return dataTex(
     w,
     h,
@@ -179,10 +181,16 @@ function makeTextures() {
     },
     { srgb: true, repeat: [72, 72], aniso: 16 },
   );
-  T.carbonNormal = normalFromHeight(CW, CW, (x, y) => weave(x, y).prof * 0.5, 2.2, {
-    repeat: [72, 72],
-    aniso: 16,
-  });
+  T.carbonNormal = normalFromHeight(
+    CW,
+    CW,
+    (x, y) => weave(x, y).prof * 0.5,
+    2.2,
+    {
+      repeat: [72, 72],
+      aniso: 16,
+    },
+  );
   T.carbonRough = dataTex(
     CW,
     CW,
@@ -209,7 +217,10 @@ function makeTextures() {
     (x, y, w, h) => {
       const [f1, f2] = wl(x / w, y / h),
         [g1, g2] = wl2(x / w, y / h);
-      return Math.min(1, (f2 - f1) * 3.2) * 0.75 + Math.min(1, (g2 - g1) * 2.5) * 0.25;
+      return (
+        Math.min(1, (f2 - f1) * 3.2) * 0.75 +
+        Math.min(1, (g2 - g1) * 2.5) * 0.25
+      );
     },
     3.0,
     { repeat: [16, 16] },
@@ -226,9 +237,15 @@ function makeTextures() {
   );
   // fine plastic grain
   const vn3 = valueNoise(96, 41);
-  T.grainNormal = normalFromHeight(128, 128, (x, y, w, h) => vn3(x / w, y / h), 1.6, {
-    repeat: [60, 60],
-  });
+  T.grainNormal = normalFromHeight(
+    128,
+    128,
+    (x, y, w, h) => vn3(x / w, y / h),
+    1.6,
+    {
+      repeat: [60, 60],
+    },
+  );
   // perforated leather: holes on a staggered grid (tile = 1 cm, two rows)
   T.perfColor = dataTex(
     64,
@@ -340,7 +357,8 @@ function makeTextures() {
     };
     const s3 = Math.sqrt(3) * a;
     for (let i = -1; i <= 3; i++)
-      for (let j = -1; j <= 2; j++) hex(i * 1.5 * a, j * s3 + (i & 1 ? s3 / 2 : 0));
+      for (let j = -1; j <= 2; j++)
+        hex(i * 1.5 * a, j * s3 + (i & 1 ? s3 / 2 : 0));
     const t = new THREE.CanvasTexture(cv);
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.anisotropy = 16;
@@ -352,18 +370,31 @@ function makeTextures() {
     64,
     64,
     (x, y) =>
-      (Math.sin((x / 64) * TAU * 4) * 0.5 + 0.5) * (Math.sin((y / 64) * TAU * 8) * 0.5 + 0.5),
+      (Math.sin((x / 64) * TAU * 4) * 0.5 + 0.5) *
+      (Math.sin((y / 64) * TAU * 8) * 0.5 + 0.5),
     2.5,
     { repeat: [50, 50] },
   );
   const vn5 = valueNoise(128, 81);
-  T.carpetNormal = normalFromHeight(128, 128, (x, y, w, h) => vn5(x / w, y / h), 5, {
-    repeat: [45, 45],
-  });
+  T.carpetNormal = normalFromHeight(
+    128,
+    128,
+    (x, y, w, h) => vn5(x / w, y / h),
+    5,
+    {
+      repeat: [45, 45],
+    },
+  );
   // tire rubber micro texture
-  T.rubberNormal = normalFromHeight(128, 128, (x, y, w, h) => vn3((x / w) * 0.5, y / h), 1.0, {
-    repeat: [30, 30],
-  });
+  T.rubberNormal = normalFromHeight(
+    128,
+    128,
+    (x, y, w, h) => vn3((x / w) * 0.5, y / h),
+    1.0,
+    {
+      repeat: [30, 30],
+    },
+  );
   return T;
 }
 
@@ -396,9 +427,14 @@ function build() {
           normalMap: T.flake,
           normalScale: V2(0.22),
         };
-        if (type === 'metallic') Object.assign(base, { metalness: 0.72, roughness: 0.42 });
+        if (type === 'metallic')
+          Object.assign(base, { metalness: 0.72, roughness: 0.42 });
         else if (type === 'candy')
-          Object.assign(base, { metalness: 0.55, roughness: 0.32, normalScale: V2(0.14) });
+          Object.assign(base, {
+            metalness: 0.55,
+            roughness: 0.32,
+            normalScale: V2(0.14),
+          });
         else if (type === 'pearl')
           Object.assign(base, {
             metalness: 0.5,
@@ -410,7 +446,11 @@ function build() {
             sheenRoughness: 0.4,
           });
         else if (type === 'solid')
-          Object.assign(base, { metalness: 0.0, roughness: 0.45, normalMap: null });
+          Object.assign(base, {
+            metalness: 0.0,
+            roughness: 0.45,
+            normalMap: null,
+          });
         else if (type === 'matte')
           Object.assign(base, {
             metalness: 0.6,
@@ -427,7 +467,8 @@ function build() {
             clearcoatRoughness: 0.3,
             normalScale: V2(0.12),
           });
-        if (opts.flake != null && base.normalMap) base.normalScale = V2(opts.flake);
+        if (opts.flake != null && base.normalMap)
+          base.normalScale = V2(opts.flake);
         const m = phys(base);
         m.name = 'paint_' + type;
         m.userData.paint = true;
@@ -435,7 +476,10 @@ function build() {
       };
       return opts.fresh
         ? make()
-        : memo(`paint|${hex}|${type}|${opts.flake ?? ''}|${opts.key ?? ''}`, make);
+        : memo(
+            `paint|${hex}|${type}|${opts.flake ?? ''}|${opts.key ?? ''}`,
+            make,
+          );
     },
     /** Gloss carbon fiber (clearcoated 2x2 twill). tint multiplies the weave color (e.g. a colored carbon). */
     carbon(opts = {}) {
@@ -496,19 +540,22 @@ function build() {
       });
     },
     leather(hex = 0x141312, opts = {}) {
-      return memo(`leather|${hex}|${opts.perf ? 1 : 0}|${opts.gloss ?? ''}`, () => {
-        const m = std({
-          color: hex,
-          roughness: opts.gloss ?? 0.52,
-          metalness: 0,
-          normalMap: opts.perf ? T.perfNormal : T.leatherNormal,
-          normalScale: V2(opts.perf ? 0.8 : 0.55),
-          map: opts.perf ? T.perfColor : null,
-          envMapIntensity: 0.9,
-        });
-        m.name = opts.perf ? 'leatherPerf' : 'leather';
-        return m;
-      });
+      return memo(
+        `leather|${hex}|${opts.perf ? 1 : 0}|${opts.gloss ?? ''}`,
+        () => {
+          const m = std({
+            color: hex,
+            roughness: opts.gloss ?? 0.52,
+            metalness: 0,
+            normalMap: opts.perf ? T.perfNormal : T.leatherNormal,
+            normalScale: V2(opts.perf ? 0.8 : 0.55),
+            map: opts.perf ? T.perfColor : null,
+            envMapIntensity: 0.9,
+          });
+          m.name = opts.perf ? 'leatherPerf' : 'leather';
+          return m;
+        },
+      );
     },
     alcantara(hex = 0x17181a) {
       return memo(`alc|${hex}`, () => {
@@ -520,7 +567,10 @@ function build() {
           normalScale: V2(0.5),
           sheen: 1,
           sheenRoughness: 0.55,
-          sheenColor: new THREE.Color(hex).lerp(new THREE.Color(0xffffff), 0.28),
+          sheenColor: new THREE.Color(hex).lerp(
+            new THREE.Color(0xffffff),
+            0.28,
+          ),
           envMapIntensity: 0.6,
         });
         m.name = 'alcantara';
@@ -612,7 +662,11 @@ function build() {
             chrome: { color: 0xf2f4f6, roughness: 0.05 },
             dark: { color: 0x33363b, roughness: 0.16 },
             alu: { color: 0xc9cdd2, roughness: 0.3 },
-            brushed: { color: 0xbfc3c8, roughness: 1, roughnessMap: T.brushedRough },
+            brushed: {
+              color: 0xbfc3c8,
+              roughness: 1,
+              roughnessMap: T.brushedRough,
+            },
             cast: {
               color: 0x8f9296,
               roughness: 0.62,
@@ -692,7 +746,12 @@ function build() {
     /** Flat dark backing for intakes, wheel wells and anything that must read as "deep shadow". */
     shadow() {
       return memo('shadow', () => {
-        const m = std({ color: 0x030304, roughness: 1, metalness: 0, envMapIntensity: 0.15 });
+        const m = std({
+          color: 0x030304,
+          roughness: 1,
+          metalness: 0,
+          envMapIntensity: 0.15,
+        });
         m.name = 'shadow';
         return m;
       });
@@ -725,7 +784,12 @@ function build() {
     },
     mirror() {
       return memo('mirror', () => {
-        const m = std({ color: 0xffffff, roughness: 0.02, metalness: 1, envMapIntensity: 1.3 });
+        const m = std({
+          color: 0xffffff,
+          roughness: 0.02,
+          metalness: 1,
+          envMapIntensity: 1.3,
+        });
         m.name = 'mirror';
         return m;
       });

@@ -33,7 +33,10 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 1500 }, async (b) => {
   await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 600);
   await b.eval(stage);
   await b
-    .waitFor(`(() => { const s = game.city.streamer; return !s || s.pending() === 0; })()`, 120)
+    .waitFor(
+      `(() => { const s = game.city.streamer; return !s || s.pending() === 0; })()`,
+      120,
+    )
     .catch(() => {});
   await b.sleep(5000);
   await b.eval(stage);
@@ -43,7 +46,10 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 1500 }, async (b) => {
     for (let s = -10; s <= 80; s += 10) for (const off of [-25, -15, -9, -6.5, 6.5, 9, 15, 25]) { const x = p.x + p.dx * s - p.dz * off, z = p.z + p.dz * s + p.dx * off, k = K[T.layerAt(x, z)] + (T.isKeys(x, z) ? '/keys' : '') + ' cover:' + (game.city.mapLayers && 0 || '') ; out[k] = (out[k] || 0) + 1; }
     return JSON.stringify({ layers: out, zone: game.city.zoneAt(p.x, p.z), biome: game.vegetation?.countryside?.biomeAt(p.x - p.dz * 12, p.z + p.dx * 12) }); })()`);
   console.log('probe', probe);
-  console.log('SHOT', await b.screenshot(path.join(OUT, `${SET}_oh_street_13.png`)));
+  console.log(
+    'SHOT',
+    await b.screenshot(path.join(OUT, `${SET}_oh_street_13.png`)),
+  );
   if (b.errors.length)
     console.log(
       'errors',

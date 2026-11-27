@@ -10,7 +10,8 @@
 // Default OFF; ?relief=1 turns it on (A/B).
 import { groundClaims } from '../ground/claims.js';
 
-const OFF = typeof location === 'undefined' || !/[?&]relief=1\b/.test(location.search); // OFF by default until every placement reads the same heights (lead, 11:xx): ?relief=1 turns it on
+const OFF =
+  typeof location === 'undefined' || !/[?&]relief=1\b/.test(location.search); // OFF by default until every placement reads the same heights (lead, 11:xx): ?relief=1 turns it on
 const BUILT = new Set([
   'asphalt',
   'concrete',
@@ -60,7 +61,14 @@ const ZONE_W = {
   causeway: 0.25,
   airport: 0,
 }; // airports agent (Nov 19): an airfield is graded flat (runways, taxiways and aprons are drawn by src/world/airport on y = ground)
-const SWALE_Z = { rural: 1, wilderness: 1, residential: 0.7, park: 0.5, causeway: 0.6, beach: 0.3 };
+const SWALE_Z = {
+  rural: 1,
+  wilderness: 1,
+  residential: 0.7,
+  park: 0.5,
+  causeway: 0.6,
+  beach: 0.3,
+};
 const D8 = [
   [1, 0],
   [-1, 0],
@@ -156,8 +164,10 @@ export function withRelief(base, ctx) {
   function sample(x, z, out) {
     out[0] = 0;
     out[1] = 0;
-    if (ctx.inReal(x, z) || ctx.isWater(x, z) || BUILT.has(ctx.surfAt(x, z))) return;
-    for (const [dx, dz] of D4) if (BUILT.has(ctx.surfAt(x + dx * 3, z + dz * 3))) return; // right next to a building / slab / pier: flat
+    if (ctx.inReal(x, z) || ctx.isWater(x, z) || BUILT.has(ctx.surfAt(x, z)))
+      return;
+    for (const [dx, dz] of D4)
+      if (BUILT.has(ctx.surfAt(x + dx * 3, z + dz * 3))) return; // right next to a building / slab / pier: flat
     const fi = x / WG,
       fj = z / WG,
       i = Math.floor(fi),
@@ -168,7 +178,8 @@ export function withRelief(base, ctx) {
       B = weightAt(i + 1, j),
       C = weightAt(i, j + 1),
       D = weightAt(i + 1, j + 1);
-    const bl = (k) => (A[k] * (1 - u) + B[k] * u) * (1 - v) + (C[k] * (1 - u) + D[k] * u) * v;
+    const bl = (k) =>
+      (A[k] * (1 - u) + B[k] * u) * (1 - v) + (C[k] * (1 - u) + D[k] * u) * v;
     let k = bl(0),
       sw = bl(1);
     if (k <= 0.002 && sw <= 0.002) return;
@@ -183,17 +194,28 @@ export function withRelief(base, ctx) {
     const rr = ss(2.5, bl(2) > 0.5 ? 24 : 15, e);
     // shapes: broad swells (~70 m), mounds and dips (~22 m), small lumps (~9 m), meandering drainage lows (valley lines of a ridged noise)
     const big =
-      (vn(x / 70 + 11.3, z / 70 - 4.1) * 0.65 + vn(x / 31 - 2.2, z / 31 + 7.9) * 0.35 - 0.5) * 0.5;
+      (vn(x / 70 + 11.3, z / 70 - 4.1) * 0.65 +
+        vn(x / 31 - 2.2, z / 31 + 7.9) * 0.35 -
+        0.5) *
+      0.5;
     const mid = (vn(x / 21 + 5.5, z / 21 + 1.3) - 0.5) * 0.26;
     const sml = (vn(x / 8.5 - 9.1, z / 8.5 + 3.7) - 0.5) * 0.08;
-    const vl = 1 - Math.abs(2 * vn(x / 46 + 3.1 + vn(x / 120, z / 120) * 1.5, z / 46 - 1.7) - 1),
+    const vl =
+        1 -
+        Math.abs(
+          2 * vn(x / 46 + 3.1 + vn(x / 120, z / 120) * 1.5, z / 46 - 1.7) - 1,
+        ),
       low = Math.pow(vl, 5);
     let h = (big + mid + sml - low * 0.2) * k * rr;
     // roadside swale: a shallow grassy ditch ~6.5 m off the edge with a slight bank toward the road (varies along the road)
     if (sw > 0.002 && e < 14) {
-      const sd = (0.08 + 0.16 * vn(x / 37 + 1.1, z / 37 - 6.3)) * sw * ss(2.2, 4, e);
+      const sd =
+        (0.08 + 0.16 * vn(x / 37 + 1.1, z / 37 - 6.3)) * sw * ss(2.2, 4, e);
       h -= sd * Math.exp(-(((e - 6.5) / 2.1) ** 2));
-      out[1] = Math.max(out[1], ss(0.1, 0.2, sd) * Math.exp(-(((e - 6.5) / 1.4) ** 2)));
+      out[1] = Math.max(
+        out[1],
+        ss(0.1, 0.2, sd) * Math.exp(-(((e - 6.5) / 1.4) ** 2)),
+      );
     }
     out[0] = h;
     out[1] = Math.max(out[1], low * k * rr * ss(0.35, 0.7, low));

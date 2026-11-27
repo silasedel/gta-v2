@@ -79,7 +79,13 @@ export function createMist(game, G) {
       if (!G.isWater(x, z) && !G.wetLayer(x, z)) continue;
       if (hash2(ci, k, cj) > 0.75) continue;
       const w = 26 + hash2(k, ci, cj) * 40;
-      out.push([x, G.SEA - 0.3 + hash2(cj, k, ci) * 0.8, z, w, 3.5 + hash2(ci + k, cj, 7) * 5]);
+      out.push([
+        x,
+        G.SEA - 0.3 + hash2(cj, k, ci) * 0.8,
+        z,
+        w,
+        3.5 + hash2(ci + k, cj, 7) * 5,
+      ]);
     }
     return out;
   }
@@ -101,7 +107,9 @@ export function createMist(game, G) {
   let scanT = 0;
   function update(dt, cam, active) {
     const h = (((game.timeOfDay ?? 12) % 24) + 24) % 24,
-      a = active ? mistAmount(h) * (game.weather?.kind === 'rain' ? 0.6 : 1) : 0;
+      a = active
+        ? mistAmount(h) * (game.weather?.kind === 'rain' ? 0.6 : 1)
+        : 0;
     mat.opacity = a * 0.8;
     mesh.visible = a > 0.01;
     stats.amount = +a.toFixed(2);
@@ -132,7 +140,10 @@ export function createMist(game, G) {
     let d = false;
     for (const k of cells.keys()) {
       const [i, j] = k.split(',').map(Number);
-      if (Math.hypot((i + 0.5) * CELL - cam.x, (j + 0.5) * CELL - cam.z) > R + 100) {
+      if (
+        Math.hypot((i + 0.5) * CELL - cam.x, (j + 0.5) * CELL - cam.z) >
+        R + 100
+      ) {
         cells.delete(k);
         d = true;
       }
@@ -142,7 +153,10 @@ export function createMist(game, G) {
         const ci = ci0 + di,
           cj = cj0 + dj,
           k = ci + ',' + cj;
-        if (cells.has(k) || Math.hypot((ci + 0.5) * CELL - cam.x, (cj + 0.5) * CELL - cam.z) > R)
+        if (
+          cells.has(k) ||
+          Math.hypot((ci + 0.5) * CELL - cam.x, (cj + 0.5) * CELL - cam.z) > R
+        )
           continue;
         cells.set(k, gen(ci, cj));
         d = true;

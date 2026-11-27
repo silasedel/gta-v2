@@ -86,7 +86,15 @@ export function buildBody(def, lod = 0) {
   for (const r of def.regions(ctx)) mesh.apply(r);
   if (def.after) def.after(ctx);
   const parts = mesh.build(def.sided || []);
-  const res = { parts, skin, hm, mesh, tris: mesh.triCount(), ms: performance.now() - t0, ctx };
+  const res = {
+    parts,
+    skin,
+    hm,
+    mesh,
+    tris: mesh.triCount(),
+    ms: performance.now() - t0,
+    ctx,
+  };
   cache.set(ck, res);
   return res;
 }
@@ -109,7 +117,8 @@ export function stations(z0, z1, step = 0.1, extra = []) {
   const n = Math.round((z1 - z0) / step),
     out = [];
   for (let i = 0; i <= n; i++) out.push(z0 + ((z1 - z0) * i) / n);
-  for (const e of extra) if (out.every((z) => Math.abs(z - e) > step * 0.3)) out.push(e);
+  for (const e of extra)
+    if (out.every((z) => Math.abs(z - e) > step * 0.3)) out.push(e);
   return out.sort((a, b) => a - b);
 }
 export { THREE };

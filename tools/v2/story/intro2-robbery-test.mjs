@@ -2,7 +2,8 @@
 // Intro v2, step 3 (storyboard panels 5-7): plays intro2.robbery -> intro2.escape -> intro2.arrest -> intro2.counselor2
 // start to finish in the game and saves a screenshot per storyboard moment.
 //   node tools/v2/story/intro2-robbery-test.mjs [--missions robbery,escape,arrest,counselor2] [--out docs/v2/shots/intro2]
-//        [--q "&foo=1"] [--w 1600 --h 900] [--live <sess dir>]
+//        [--q "&foo=1"] [--w 1600 --h 900] [--live <sess dir>] [--slow 3]
+// --slow: cutscenes run this many times slower while filmed (a loaded machine takes seconds per screenshot)
 // The player is driven by script from inside the page (held keys, the camera turned toward the next point): she really
 // walks into the shop, aims (scripted right mouse), presses E, mashes Space, runs the fire escape, the plank bridges and
 // the stair house, and walks back to the cafe. Reports each mission's result, console errors and whether everything the
@@ -100,7 +101,8 @@ async function run(b) {
     log('shot', f);
   };
   const ev = (expr) => b.eval(expr);
-  const csT = () => ev('game.story.cutscenes.active ? game.story.cutscenes.active.t : -1');
+  const csT = () =>
+    ev('game.story.cutscenes.active ? game.story.cutscenes.active.t : -1');
   // wait until the running cutscene's clock passes t (s); false as soon as the cutscene is over without getting there
   const atCs = async (t0, maxS = 120) => {
     // a screenshot lands a moment after it is asked for (much later through a live session): ask a little early
@@ -110,7 +112,8 @@ async function run(b) {
       const now = await csT();
       if (now >= t) return true;
       if (now >= 0) seen = true;
-      else if (seen || (i > 30 && !(await ev('!!game.story.active?.starting')))) return false;
+      else if (seen || (i > 30 && !(await ev('!!game.story.active?.starting'))))
+        return false;
       await b.sleep(100);
     }
     return false;
@@ -156,17 +159,21 @@ async function run(b) {
       game.story.state.set(id + '.done', true);
       game.story.state.markDone(id);
     }
-    game.cutsceneSlow = ${o.live ? 4 : 1};
+    game.cutsceneSlow = ${+(o.slow || (o.live ? 4 : 1))};
     return true;
   })()`);
   // a stuck walk (a taser hit, a passer-by in the way) is tried once more from where she stands
   const walk = async (pts, o = {}) => {
-    let r = await ev(`window.__rd.walk(${JSON.stringify(pts)}, ${JSON.stringify(o)})`);
+    let r = await ev(
+      `window.__rd.walk(${JSON.stringify(pts)}, ${JSON.stringify(o)})`,
+    );
     if (!r.ok) {
       report.notes.push({ walk: pts, r });
       const left = pts.slice(Math.max(0, r.log.length - 1));
       await b.sleep(2500);
-      r = await ev(`window.__rd.walk(${JSON.stringify(left)}, ${JSON.stringify(o)})`);
+      r = await ev(
+        `window.__rd.walk(${JSON.stringify(left)}, ${JSON.stringify(o)})`,
+      );
       if (!r.ok) report.notes.push({ retry: left, r });
     }
     return r.ok;
@@ -199,6 +206,13 @@ async function run(b) {
     await waitStep(2, 20);
     await b.sleep(1200);
     await shot('p5_shop_inside');
+    // a close look at the lobby's water cooler (one clear jug shell; the spare jug on the floor)
+    await ev(
+      `(() => { const B = window.__rd.B; const s = B.findStore(game, B.SHOP_LOT); const R = s.heist.room; const c = B.storePoint(s, { x: R.x1 - 0.25, z: (R.lz + R.z1) / 2 + 0.6 }, 0.9); const k = B.storePoint(s, { x: R.x1 - 1.8, z: (R.lz + R.z1) / 2 + 0.1 }, 1.4); game.cameraOverride = (dt, cam) => { cam.position.set(k.x, k.y, k.z); cam.lookAt(c.x, c.y, c.z); return true; }; return true; })()`,
+    );
+    await b.sleep(900);
+    await shot('p5_water_cooler');
+    await ev('(game.cameraOverride = null, true)');
     // aim at the cashier
     await ev(
       `(() => { window.__rd.face(game.story.active.ctx.h.cashier.root.position); return true; })()`,
@@ -212,28 +226,49 @@ async function run(b) {
     }
     await b.sleep(900);
     await shot('p5_aim_hands_up');
-    // threaten: walk up to the tray and press E
-    await ev(
-      `(async () => { const p = window.__rd.shop('tray'); return window.__rd.walk([{ x: p.x, z: p.z }], { sprint: false, r: 1.4 }); })()`,
-    );
-    for (let i = 0; i < 8 && (await step()) < 4; i++) {
-      await ev('(window.__rd.tap("KeyE"), true)');
-      await b.sleep(600);
+    // the hand-over (user, Nov 21): walk up to the counter (aim lowered, so she walks at full pace; he hesitates),
+    // aim at him again, and take each stack he passes through the tray with E
+    const toCounter = async () => {
+      await ev('(game.combatInput.aim = null, true)');
+      const r = await ev(
+        `(async () => { const s = window.__rd.B.findStore(game, window.__rd.B.SHOP_LOT); const h = s.heist; const t = window.__rd.B.storePoint(s, { x: h.tray.x, z: h.room.lz + 1.05 }); return window.__rd.walk([t], { sprint: false, r: 0.45, stuck: 6000 }); })()`,
+      );
+      if (!r?.ok) report.notes.push({ counterWalk: r });
+    };
+    const aimCashier = () =>
+      ev(
+        `(() => { const c = game.story.active?.ctx?.h?.cashier; if (c) { const P = game.player; const p = c.root.position; game.cameraYaw = Math.atan2(p.x - P.position.x, p.z - P.position.z) + Math.PI; game.cameraPitch = 0.05; } game.combatInput.aim = true; return true; })()`,
+      );
+    const hand = () =>
+      ev(
+        '(() => { const h = game.story.active?.ctx?.data?.handover; return h ? { placed: h.placed, taken: h.taken, onCounter: h.onCounter, paused: h.paused, cash: game.wallet?.cash } : null; })()',
+      );
+    await toCounter();
+    await b.sleep(1800);
+    const hes = await hand();
+    report.notes.push({ afterWalkNoAim: hes });
+    await shot('p5_hesitate');
+    let shotOne = false;
+    for (let i = 0; i < 120 && (await step()) < 4; i++) {
+      await aimCashier();
+      const h = await hand();
+      if (h && h.onCounter > 0) {
+        if (!shotOne && h.onCounter >= 2) {
+          await shot('p5_stacks_on_counter');
+          shotOne = true;
+        }
+        if (h.onCounter >= 2 || h.placed >= 5) {
+          await ev('(window.__rd.tap("KeyE"), true)');
+          report.notes.push({ grab: await hand() });
+        }
+      }
+      await b.sleep(300);
     }
-    await b.sleep(1200);
-    await shot('p5_threaten');
-    await waitStep(5, 20);
-    await b.sleep(800);
-    await shot('p5_bag_in_tray');
-    for (let i = 0; i < 8 && (await step()) < 6; i++) {
-      await ev('(window.__rd.tap("KeyE"), true)');
-      await b.sleep(600);
-    }
-    await ev('(game.combatInput.aim = null, true)');
+    report.notes.push({ handoverEnd: await hand() });
     // the grab: mash Space
     await b.sleep(900);
     await shot('p5_grabbed');
-    for (let i = 0; i < 12 && (await step()) < 7; i++) {
+    for (let i = 0; i < 12 && (await step()) < 5; i++) {
       // mash from inside the page: a tap every 130 ms
       await ev(
         '(async () => { for (let k = 0; k < 12; k++) { await window.__rd.tap("Space"); await new Promise((r) => setTimeout(r, 40)); } return true; })()',
@@ -249,7 +284,9 @@ async function run(b) {
     await shot('p5_police_arrive');
     await atCs(3.8, 30);
     await shot('p5_police_car');
-    report.missions[id] = (await waitEvent('mission:pass', id, 60)) ? 'pass' : 'FAIL';
+    report.missions[id] = (await waitEvent('mission:pass', id, 60))
+      ? 'pass'
+      : 'FAIL';
     log(id, report.missions[id]);
     await b.sleep(3000);
   }
@@ -259,6 +296,10 @@ async function run(b) {
     const id = 'intro2.escape';
     await start(id);
     await waitStep(0, 120);
+    // the gameplay camera settled behind and above her (not inside her hair), the patrol cars and the cafe ahead
+    await ev(
+      `(() => { game.cameraYaw = game.player.heading + Math.PI; game.cameraPitch = 0.3; return true; })()`,
+    );
     await b.sleep(3500);
     await shot('p6_start_police');
     await walk([
@@ -294,9 +335,15 @@ async function run(b) {
     await walk([
       [37.4, -10.7],
       [37.35, -12],
-      [37.35, -16.4],
+      [37.35, -14.2],
     ]);
+    // halfway down: the camera ahead of her, looking back up the flight (her and the stairs, not the wall)
+    await ev(
+      `(() => { const P = game.player; game.cameraYaw = P.heading; game.cameraPitch = -0.05; return true; })()`,
+    );
+    await b.sleep(1200);
     await shot('p6_stair_house');
+    await walk([[37.35, -16.4]]);
     await walk([
       [37.35, -17.6],
       [35.5, -18.3],
@@ -323,7 +370,9 @@ async function run(b) {
       [10, 24],
       [0.4, 24.4],
     ]);
-    report.missions[id] = (await waitEvent('mission:pass', id, 60)) ? 'pass' : 'FAIL';
+    report.missions[id] = (await waitEvent('mission:pass', id, 60))
+      ? 'pass'
+      : 'FAIL';
     log(id, report.missions[id]);
     await b.sleep(3000);
   }
@@ -344,7 +393,9 @@ async function run(b) {
     await shot('p7_cuffed');
     await atCs(24.6);
     await shot('p7_wide_lights');
-    report.missions[id] = (await waitEvent('mission:pass', id, 60)) ? 'pass' : 'FAIL';
+    report.missions[id] = (await waitEvent('mission:pass', id, 60))
+      ? 'pass'
+      : 'FAIL';
     log(id, report.missions[id]);
     await b.sleep(3000);
   }
@@ -363,7 +414,9 @@ async function run(b) {
     await shot('p7b_mari_hopes');
     await atCs(36.0);
     await shot('p7b_office_wide');
-    report.missions[id] = (await waitEvent('mission:pass', id, 60)) ? 'pass' : 'FAIL';
+    report.missions[id] = (await waitEvent('mission:pass', id, 60))
+      ? 'pass'
+      : 'FAIL';
     log(id, report.missions[id]);
   }
 
@@ -372,7 +425,7 @@ async function run(b) {
   report.leftovers = await ev(`(() => {
     let n = 0;
     game.scene.traverse((o) => { if (/^intro2:(escapeRoute|cafeAwning|cashBag|dye)/.test(o.name)) n++; });
-    return { sceneObjects: n, clockPaused: !!game.time?.paused, wanted: game.wanted?.level || 0, locked: !!game.characters?.locked };
+    return { sceneObjects: n, clockPaused: !!game.time?.paused, wanted: game.wanted?.level || 0, locked: !!game.characters?.locked, active: game.story.active?.def?.id || null, cutscene: game.story.cutscenes.active?.id || null, as: game.characters?.active?.id };
   })()`);
   log('leftovers', JSON.stringify(report.leftovers));
 }
@@ -409,7 +462,10 @@ if (o.live) {
     async screenshot(file) {
       const k = n++;
       fs.writeFileSync(path.join(dir, 'cnt'), String(n));
-      fs.writeFileSync(path.join(dir, `c${k}.js`), `//shot ${path.resolve(file)}\nreturn 1;`);
+      fs.writeFileSync(
+        path.join(dir, `c${k}.js`),
+        `//shot ${path.resolve(file)}\nreturn 1;`,
+      );
       while (!fs.existsSync(path.join(dir, `r${k}.json`))) await sleep(100);
     },
   };
@@ -425,7 +481,11 @@ if (o.live) {
   }
 } else {
   await withBrowser(
-    { width: +(o.w || 1600), height: +(o.h || 900), maxSeconds: +(o.max || 1800) },
+    {
+      width: +(o.w || 1600),
+      height: +(o.h || 900),
+      maxSeconds: +(o.max || 1800),
+    },
     async (b) => {
       await b.goto('http://127.0.0.1:5200/?mute' + (o.q || ''));
       await b.waitFor(GAME_READY, 480);
@@ -437,5 +497,8 @@ if (o.live) {
   );
 }
 
-fs.writeFileSync(path.join(OUT, 'report-robbery.json'), JSON.stringify(report, null, 1));
+fs.writeFileSync(
+  path.join(OUT, 'report-robbery.json'),
+  JSON.stringify(report, null, 1),
+);
 log(JSON.stringify(report.missions), 'errors', report.errors.length);

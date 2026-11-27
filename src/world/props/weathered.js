@@ -38,14 +38,21 @@ export function weatherObject(root, o = {}) {
     }
   });
   const uWx = { value: new THREE.Vector4(fade, rust, grime, seed) },
-    uWy = { value: new THREE.Vector2(box.min.y, Math.max(0.5, box.max.y - box.min.y)) };
+    uWy = {
+      value: new THREE.Vector2(box.min.y, Math.max(0.5, box.max.y - box.min.y)),
+    };
   const done = new Map();
   let n = 0;
   root.traverse((m) => {
     if (!m.isMesh) return;
     const mats = Array.isArray(m.material) ? m.material : [m.material];
     const out = mats.map((mt) => {
-      if (!mt || !mt.isMeshStandardMaterial || skip.test(mt.name || '') || mt.transparent)
+      if (
+        !mt ||
+        !mt.isMeshStandardMaterial ||
+        skip.test(mt.name || '') ||
+        mt.transparent
+      )
         return mt;
       let c = done.get(mt);
       if (c) return c;
@@ -58,7 +65,10 @@ export function weatherObject(root, o = {}) {
         sh.uniforms.uWx = uWx;
         sh.uniforms.uWy = uWy;
         sh.vertexShader = sh.vertexShader
-          .replace('#include <common>', '#include <common>\nvarying vec3 vWxP; varying vec3 vWxN;')
+          .replace(
+            '#include <common>',
+            '#include <common>\nvarying vec3 vWxP; varying vec3 vWxN;',
+          )
           .replace(
             '#include <begin_vertex>',
             '#include <begin_vertex>\n  vWxP = position; vWxN = normal;',

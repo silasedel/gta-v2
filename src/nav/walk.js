@@ -4,7 +4,15 @@
 // (signalized ones cost a wait, big roads without a signal cost more, freeways cannot be crossed), and an open lattice over
 // parks and beaches so a route can cut across the grass or walk along the sand.
 
-import { AF, K, KIND_INFO, NF, edgesNear, snap as snapRoad, str } from './graph.js';
+import {
+  AF,
+  K,
+  KIND_INFO,
+  NF,
+  edgesNear,
+  snap as snapRoad,
+  str,
+} from './graph.js';
 import { cardinal, roadLabel, shortName } from './maneuvers.js';
 
 export const WK = [
@@ -31,11 +39,12 @@ export const WK = [
 const W = Object.fromEntries(WK.map((k, i) => [k, i]));
 // walking speed (m/s) and a comfort factor (>1 = avoided a little) per kind
 const SPEED = [
-  1.42, 1.35, 1.42, 1.38, 1.4, 0.7, 1.42, 1.3, 1.36, 1.28, 1.05, 1.3, 1.42, 1.4, 1.25, 1.35, 1.35,
-  1.35, 1.3,
+  1.42, 1.35, 1.42, 1.38, 1.4, 0.7, 1.42, 1.3, 1.36, 1.28, 1.05, 1.3, 1.42, 1.4,
+  1.25, 1.35, 1.35, 1.35, 1.3,
 ];
 const COMFORT = [
-  1, 1, 0.97, 0.96, 1.08, 1.1, 0.94, 1.05, 1.22, 1.03, 1.08, 1, 0.93, 0.97, 1.0, 1, 1, 1, 1.9,
+  1, 1, 0.97, 0.96, 1.08, 1.1, 0.94, 1.05, 1.22, 1.03, 1.08, 1, 0.93, 0.97, 1.0,
+  1, 1, 1, 1.9,
 ];
 const LABEL = {
   footway: 'the footpath',
@@ -55,7 +64,8 @@ const LABEL = {
   roadside_big: 'the road shoulder',
 };
 const MAX_SEG = 14;
-const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+const now = () =>
+  typeof performance !== 'undefined' ? performance.now() : Date.now();
 
 function segHit(ax, az, bx, bz, cx, cz, dx, dz) {
   // proper intersection of segments ab and cd
@@ -76,7 +86,8 @@ function inPoly(x, z, ring) {
       zi = ring[i][1],
       xj = ring[j][0],
       zj = ring[j][1];
-    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c;
+    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi)
+      c = !c;
   }
   return c;
 }
@@ -92,7 +103,8 @@ export function buildWalkGraph(input) {
     Zs = [],
     key2node = new Map();
   const node = (x, z) => {
-    const k = (Math.round(x * 10) + 1048576) * 4194304 + (Math.round(z * 10) + 1048576);
+    const k =
+      (Math.round(x * 10) + 1048576) * 4194304 + (Math.round(z * 10) + 1048576);
     let n = key2node.get(k);
     if (n === undefined) {
       n = X.length;
@@ -195,7 +207,11 @@ export function buildWalkGraph(input) {
   const edgeIdx = G.idsAreIdx ? null : new Map(G.eId.map((id, i) => [id, i]));
   for (const s of input.sidewalks || []) {
     if (!s.pf || s.pf.length < 4) continue;
-    const k = edgeIdx ? (edgeIdx.get(s.edge) ?? -1) : s.edge >= 0 && s.edge < G.nE ? s.edge : -1;
+    const k = edgeIdx
+      ? (edgeIdx.get(s.edge) ?? -1)
+      : s.edge >= 0 && s.edge < G.nE
+        ? s.edge
+        : -1;
     if (k >= 0) roadHasSidewalk[k] = 1;
     addLine(s.pf, W.sidewalk, k >= 0 ? str(G, G.eName[k]) : null, k);
   }
@@ -204,7 +220,12 @@ export function buildWalkGraph(input) {
     if (roadHasSidewalk[k]) continue;
     const kind = G.eKind[k],
       fl = G.eFlags[k];
-    if (kind === K.motorway || kind === K.motorway_link || kind === K.trunk_link || fl & AF.TUNNEL)
+    if (
+      kind === K.motorway ||
+      kind === K.motorway_link ||
+      kind === K.trunk_link ||
+      fl & AF.TUNNEL
+    )
       continue;
     const big = KIND_INFO[kind].rank <= 3;
     addLine(
@@ -242,7 +263,8 @@ export function buildWalkGraph(input) {
     gx = Math.ceil((maxX - minX + 1) / CELL),
     gz = Math.ceil((maxZ - minZ + 1) / CELL);
   const cells = new Map();
-  const cellOf = (x, z) => Math.floor((z - minZ) / CELL) * gx + Math.floor((x - minX) / CELL);
+  const cellOf = (x, z) =>
+    Math.floor((z - minZ) / CELL) * gx + Math.floor((x - minX) / CELL);
   const gridAdd = (n) => {
     const c = cellOf(X[n], Zs[n]);
     let a = cells.get(c);
@@ -270,34 +292,44 @@ export function buildWalkGraph(input) {
   const crossed = (ax, az, bx, bz) => {
     let hit = -1,
       rank = 99;
-    edgesNear(G, (ax + bx) / 2, (az + bz) / 2, Math.hypot(bx - ax, bz - az) / 2 + 1, (k) => {
-      if (hit === -2) return;
-      for (let p = G.ePtsOff[k]; p < G.ePtsOff[k + 1] - 1; p++) {
-        if (
-          !segHit(
-            ax,
-            az,
-            bx,
-            bz,
-            G.pts[2 * p],
-            G.pts[2 * p + 1],
-            G.pts[2 * p + 2],
-            G.pts[2 * p + 3],
+    edgesNear(
+      G,
+      (ax + bx) / 2,
+      (az + bz) / 2,
+      Math.hypot(bx - ax, bz - az) / 2 + 1,
+      (k) => {
+        if (hit === -2) return;
+        for (let p = G.ePtsOff[k]; p < G.ePtsOff[k + 1] - 1; p++) {
+          if (
+            !segHit(
+              ax,
+              az,
+              bx,
+              bz,
+              G.pts[2 * p],
+              G.pts[2 * p + 1],
+              G.pts[2 * p + 2],
+              G.pts[2 * p + 3],
+            )
           )
-        )
-          continue;
-        if (G.ptsY && (G.ptsY[p] > 3 || G.ptsY[p + 1] > 3)) continue; // an elevated deck overhead is not in the way
-        const kind = G.eKind[k];
-        if (kind === K.motorway || kind === K.motorway_link || kind === K.trunk_link) {
-          hit = -2;
-          return;
+            continue;
+          if (G.ptsY && (G.ptsY[p] > 3 || G.ptsY[p + 1] > 3)) continue; // an elevated deck overhead is not in the way
+          const kind = G.eKind[k];
+          if (
+            kind === K.motorway ||
+            kind === K.motorway_link ||
+            kind === K.trunk_link
+          ) {
+            hit = -2;
+            return;
+          }
+          if (KIND_INFO[kind].rank < rank) {
+            rank = KIND_INFO[kind].rank;
+            hit = k;
+          }
         }
-        if (KIND_INFO[kind].rank < rank) {
-          rank = KIND_INFO[kind].rank;
-          hit = k;
-        }
-      }
-    });
+      },
+    );
     return hit;
   };
   const crossCost = (k, signal) => {
@@ -310,7 +342,14 @@ export function buildWalkGraph(input) {
     const k = crossed(X[a], Zs[a], X[b], Zs[b]);
     if (k === -2) return false;
     if (k >= 0)
-      return addEdge(a, b, signal ? W.xing_signal : W.xing_plain, -1, k, crossCost(k, signal));
+      return addEdge(
+        a,
+        b,
+        signal ? W.xing_signal : W.xing_plain,
+        -1,
+        k,
+        crossCost(k, signal),
+      );
     return addEdge(a, b, W.link, -1, -1, 0);
   };
 
@@ -344,7 +383,8 @@ export function buildWalkGraph(input) {
     const byRoad = new Map();
     near(G.nx[v], G.nz[v], R, (m) => {
       const l = nodeLine[m];
-      if (l === undefined || l >= nLinesReal || lineKind[l] !== W.sidewalk) return;
+      if (l === undefined || l >= nLinesReal || lineKind[l] !== W.sidewalk)
+        return;
       const r = lineRoad[l];
       if (r < 0 || (G.eA[r] !== v && G.eB[r] !== v)) return;
       let a = byRoad.get(r);
@@ -382,7 +422,13 @@ export function buildWalkGraph(input) {
     if (!wm) return false;
     const i = Math.floor((x - wm.minX) / wm.cell),
       j = Math.floor((z - wm.minZ) / wm.cell);
-    return i >= 0 && j >= 0 && i < wm.nx && j < wm.nz && wm.blocked[j * wm.nx + i] === 0;
+    return (
+      i >= 0 &&
+      j >= 0 &&
+      i < wm.nx &&
+      j < wm.nz &&
+      wm.blocked[j * wm.nx + i] === 0
+    );
   };
   for (const area of input.areas || []) {
     const ring = area.outer;
@@ -529,7 +575,8 @@ export function buildWalkGraph(input) {
     }
   }
   let mainComp = 0;
-  for (let c = 1; c < compSize.length; c++) if (compSize[c] > compSize[mainComp]) mainComp = c;
+  for (let c = 1; c < compSize.length; c++)
+    if (compSize[c] > compSize[mainComp]) mainComp = c;
   return {
     nN,
     nE,
@@ -547,7 +594,15 @@ export function buildWalkGraph(input) {
     lineName: Int32Array.from(lineName),
     lineRoad: Int32Array.from(lineRoad),
     strings,
-    grid: { minX, minZ, cell: CELL, nx: gx, nz: gz, start: gStart, items: gItems },
+    grid: {
+      minX,
+      minZ,
+      cell: CELL,
+      nx: gx,
+      nz: gz,
+      start: gStart,
+      items: gItems,
+    },
     stats: {
       nodes: nN,
       edges: nE,
@@ -639,7 +694,8 @@ function nearestVerts(Wg, x, z, maxR, out, mainOnly) {
       }
     if (found.length) {
       found.sort((a, b) => a[0] - b[0]);
-      for (let i = 0; i < Math.min(3, found.length); i++) out.push(found[i][1], found[i][0]);
+      for (let i = 0; i < Math.min(3, found.length); i++)
+        out.push(found[i][1], found[i][0]);
       return out;
     }
   }
@@ -733,7 +789,8 @@ export function walkRoute(Wg, from, to, opts = {}) {
 
 // ------------------------------------------------------------------------------------------------ route object
 function edgeBetween(Wg, a, b) {
-  for (let q = Wg.adjStart[a]; q < Wg.adjStart[a + 1]; q++) if (Wg.adjTo[q] === b) return q;
+  for (let q = Wg.adjStart[a]; q < Wg.adjStart[a + 1]; q++)
+    if (Wg.adjTo[q] === b) return q;
   return -1;
 }
 
@@ -748,7 +805,10 @@ export function assembleWalk(Wg, G, raw, opts = {}) {
     segKind = [W.link],
     segLine = [-1],
     segRoad = [-1];
-  let t = Math.hypot(Wg.x[nodes[0]] - raw.from.x, Wg.z[nodes[0]] - raw.from.z) / 1.15 / sp;
+  let t =
+    Math.hypot(Wg.x[nodes[0]] - raw.from.x, Wg.z[nodes[0]] - raw.from.z) /
+    1.15 /
+    sp;
   px.push(Wg.x[nodes[0]]);
   pz.push(Wg.z[nodes[0]]);
   pt.push(t);
@@ -757,8 +817,10 @@ export function assembleWalk(Wg, G, raw, opts = {}) {
     t +=
       (q >= 0
         ? Wg.adjCost[q]
-        : Math.hypot(Wg.x[nodes[i]] - Wg.x[nodes[i - 1]], Wg.z[nodes[i]] - Wg.z[nodes[i - 1]]) /
-          1.3) / sp;
+        : Math.hypot(
+            Wg.x[nodes[i]] - Wg.x[nodes[i - 1]],
+            Wg.z[nodes[i]] - Wg.z[nodes[i - 1]],
+          ) / 1.3) / sp;
     px.push(Wg.x[nodes[i]]);
     pz.push(Wg.z[nodes[i]]);
     pt.push(t);
@@ -766,7 +828,10 @@ export function assembleWalk(Wg, G, raw, opts = {}) {
     segLine.push(q >= 0 ? Wg.adjLine[q] : -1);
     segRoad.push(q >= 0 ? Wg.adjRoad[q] : -1);
   }
-  t += Math.hypot(raw.to.x - px[px.length - 1], raw.to.z - pz[pz.length - 1]) / 1.15 / sp;
+  t +=
+    Math.hypot(raw.to.x - px[px.length - 1], raw.to.z - pz[pz.length - 1]) /
+    1.15 /
+    sp;
   px.push(raw.to.x);
   pz.push(raw.to.z);
   pt.push(t);
@@ -789,7 +854,8 @@ export function assembleWalk(Wg, G, raw, opts = {}) {
     line[2 * i + 1] = pz[i];
     arcAt[i] = i;
     arcT[i] = pt[i];
-    if (i) cum[i] = cum[i - 1] + Math.hypot(px[i] - px[i - 1], pz[i] - pz[i - 1]);
+    if (i)
+      cum[i] = cum[i - 1] + Math.hypot(px[i] - px[i - 1], pz[i] - pz[i - 1]);
     arcD[i] = cum[i];
     if (px[i] < minX) minX = px[i];
     if (px[i] > maxX) maxX = px[i];
@@ -878,13 +944,19 @@ export function assembleWalk(Wg, G, raw, opts = {}) {
   for (let i = 1; i < n - 1; i++) {
     const kPrev = kindOf(i - 1),
       kNext = kindOf(i);
-    const isX = (k) => k === W.xing_signal || k === W.xing_plain || k === W.crossing;
+    const isX = (k) =>
+      k === W.xing_signal || k === W.xing_plain || k === W.crossing;
     // crossing a road
     if (isX(kNext) && !isX(kPrev)) {
       let rk = roadOf(i),
         nm = null;
       if (rk < 0 && G) {
-        const s = snapRoad(G, (px[i] + px[i + 1]) / 2, (pz[i] + pz[i + 1]) / 2, { maxDist: 14 });
+        const s = snapRoad(
+          G,
+          (px[i] + px[i + 1]) / 2,
+          (pz[i] + pz[i + 1]) / 2,
+          { maxDist: 14 },
+        );
         if (s) rk = s.edge;
       }
       if (rk >= 0 && G) nm = str(G, G.eName[rk]);
@@ -896,7 +968,12 @@ export function assembleWalk(Wg, G, raw, opts = {}) {
       const big = rk >= 0 && G && KIND_INFO[G.eKind[rk]].rank <= 2;
       if (Math.abs(a) <= 0.7 && !(big && cum[i] - lastAt > 120)) continue; // crossing side streets while walking straight needs no instruction
       if (cum[i] - lastAt < 10 && mans.length > 1) continue;
-      const sideTxt = a < -0.7 ? 'Turn right and cross' : a > 0.7 ? 'Turn left and cross' : 'Cross';
+      const sideTxt =
+        a < -0.7
+          ? 'Turn right and cross'
+          : a > 0.7
+            ? 'Turn left and cross'
+            : 'Cross';
       mans.push({
         type: 'cross',
         modifier: a < -0.7 ? 'right' : a > 0.7 ? 'left' : 'straight',
@@ -944,14 +1021,17 @@ export function assembleWalk(Wg, G, raw, opts = {}) {
     // stay quiet for a bend along the same thing
     if (!changed && Math.abs(a) < 1.15) continue;
     let ahead = 0;
-    for (let j = i; j < n - 1 && lineOf(j) === lNext; j++) ahead += cum[j + 1] - cum[j];
+    for (let j = i; j < n - 1 && lineOf(j) === lNext; j++)
+      ahead += cum[j + 1] - cum[j];
     if (ahead < 9 && i < n - 3) continue;
     const dir = Math.abs(a) < 0.75 ? null : a > 0 ? 'left' : 'right';
     let text;
-    if (kNext === W.steps) text = `${dir ? `Turn ${dir} and take` : 'Take'} the steps`;
+    if (kNext === W.steps)
+      text = `${dir ? `Turn ${dir} and take` : 'Take'} the steps`;
     else if (kNext === W.grass)
       text = `${dir ? `Turn ${dir} and cut` : 'Cut'} across ${dNext.name || 'the park'}`;
-    else if (kNext === W.sand) text = `${dir ? `Turn ${dir} and walk` : 'Walk'} along the beach`;
+    else if (kNext === W.sand)
+      text = `${dir ? `Turn ${dir} and walk` : 'Walk'} along the beach`;
     else text = `${dir ? `Turn ${dir}` : 'Continue'} onto ${dNext.label}`;
     mans.push({
       type: dir ? 'turn' : 'continue',
@@ -962,7 +1042,9 @@ export function assembleWalk(Wg, G, raw, opts = {}) {
       z: pz[i],
       name: dNext.name,
       text,
-      short: dNext.name ? shortName(dNext.name) : (dNext.label || '').replace(/^the /, ''),
+      short: dNext.name
+        ? shortName(dNext.name)
+        : (dNext.label || '').replace(/^the /, ''),
       side: dir === 'right' ? 1 : dir === 'left' ? -1 : 0,
       lanes: null,
       angle: -a,
@@ -984,7 +1066,8 @@ export function assembleWalk(Wg, G, raw, opts = {}) {
   });
   for (let i = 0; i < mans.length; i++) {
     mans[i].index = i;
-    mans[i].length = (i + 1 < mans.length ? mans[i + 1].at : cum[n - 1]) - mans[i].at;
+    mans[i].length =
+      (i + 1 < mans.length ? mans[i + 1].at : cum[n - 1]) - mans[i].at;
     mans[i].time = arcT[Math.min(n - 1, mans[i].arcIndex)];
   }
   const arcs = new Int32Array(n - 1);

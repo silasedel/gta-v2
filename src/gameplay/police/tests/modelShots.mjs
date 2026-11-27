@@ -28,5 +28,6 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 200 }, async (b) => {
     await b.screenshot(`docs/v2/shots/police/model_${n}.png`);
     console.log(n, st);
   }
-  if (b.errors.length) console.log('ERRORS', [...new Set(b.errors)].slice(0, 10));
+  if (b.errors.length)
+    console.log('ERRORS', [...new Set(b.errors)].slice(0, 10));
 });

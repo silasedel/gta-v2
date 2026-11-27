@@ -20,7 +20,11 @@ import { bakeRoomAtlas } from '../city/rooms.js';
 import { sharedVegMaterials, vegUniforms } from '../vegetation/materials.js';
 import { LOOK_OFF } from '../env/fogChunks.js';
 import { makeSandMaterial } from '../ground/sandMaterial.js';
-import { FRAME_NOISE, RENDER_R2, IGN_R2_GLSL } from '../../render/frameNoise.js';
+import {
+  FRAME_NOISE,
+  RENDER_R2,
+  IGN_R2_GLSL,
+} from '../../render/frameNoise.js';
 import { makeDecalMaterial } from '../ground/decalMaterial.js';
 import { patchRoadEdges, patchFillEdges } from '../ground/groundEdge.js';
 import { patchRecipeGround } from '../ground/groundMaterial.js';
@@ -89,7 +93,13 @@ function warehouseFacade(renderer) {
     t.anisotropy = 4;
     return t;
   };
-  return { map: mk(c, true), emissive: mk(e, true), rm: null, tileW: 24, tileH: 12 };
+  return {
+    map: mk(c, true),
+    emissive: mk(e, true),
+    rm: null,
+    tileW: 24,
+    tileH: 12,
+  };
 }
 
 // job 4: road surface sets repacked from the user's road models (public/assets/textures/roads/<name>_{col,nrm,arm}.jpg)
@@ -114,9 +124,11 @@ function loadRoadSet(renderer, name) {
     t.needsUpdate = true;
     return t;
   };
-  p = Promise.all([tex('col', true), tex('nrm', false), tex('arm', false)]).then(
-    ([map, normalMap, arm]) => ({ name, map, normalMap, arm }),
-  );
+  p = Promise.all([
+    tex('col', true),
+    tex('nrm', false),
+    tex('arm', false),
+  ]).then(([map, normalMap, arm]) => ({ name, map, normalMap, arm }));
   roadSetCache.set(name, p);
   return p;
 }
@@ -182,7 +194,11 @@ export async function createMaterials(renderer) {
       normalMap: plaster.normalMap,
       normalScale: new THREE.Vector2(0.4, 0.4),
     }),
-    metal: new THREE.MeshStandardMaterial({ color: 0x3b4046, roughness: 0.45, metalness: 0.8 }),
+    metal: new THREE.MeshStandardMaterial({
+      color: 0x3b4046,
+      roughness: 0.45,
+      metalness: 0.8,
+    }),
     markings: new THREE.MeshStandardMaterial({
       vertexColors: true,
       roughness: 0.75,
@@ -192,7 +208,10 @@ export async function createMaterials(renderer) {
     }),
     neon: (() => {
       // r2-art: unlit by day the tube is pale gray glass (its vertex color is the gas color, which only shows lit); uNeonDay 1 = day
-      const m = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false });
+      const m = new THREE.MeshBasicMaterial({
+        vertexColors: true,
+        toneMapped: false,
+      });
       m.userData.uNeonDay = { value: 1 };
       m.onBeforeCompile = (sh) => {
         sh.uniforms.uNeonDay = m.userData.uNeonDay;
@@ -262,7 +281,9 @@ export async function createMaterials(renderer) {
   M.land.color.setScalar(1.6);
   // ground-continuity: beaches and sand areas use the fine sand material (three-scale stochastic sampling, grain, ripples,
   // shells and debris, moisture bands toward the waterline once beach.v2.js has built the shore field); was one tiled photo
-  if (!(typeof location !== 'undefined' && /[?&]groundfix=0/.test(location.search))) {
+  if (!(
+    typeof location !== 'undefined' && /[?&]groundfix=0/.test(location.search)
+  )) {
     const base = (import.meta.env && import.meta.env.BASE_URL) || '/';
     M.sandPhoto = M.sand;
     M.sand = makeSandMaterial(THREE, {
@@ -374,7 +395,8 @@ export async function createMaterials(renderer) {
     color: 0xb8d498,
   });
   M.shaft = new THREE.MeshStandardMaterial({ color: 0x5f8f3a, roughness: 0.6 });
-  for (const m of [M.trunk, M.royalTrunk, M.shaft]) m.onBeforeCompile = windPatch(false);
+  for (const m of [M.trunk, M.royalTrunk, M.shaft])
+    m.onBeforeCompile = windPatch(false);
   M.frond.onBeforeCompile = windPatch(true);
   M.frondDepth = new THREE.MeshDepthMaterial({
     depthPacking: THREE.RGBADepthPacking,
@@ -383,7 +405,9 @@ export async function createMaterials(renderer) {
     side: THREE.DoubleSide,
   });
   M.frondDepth.onBeforeCompile = windPatch(true);
-  M.trunkDepth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+  M.trunkDepth = new THREE.MeshDepthMaterial({
+    depthPacking: THREE.RGBADepthPacking,
+  });
   M.trunkDepth.onBeforeCompile = windPatch(false);
   {
     // vegetation track: palms and street shrubs use the shared vegetation materials (bark atlas + normal/roughness, translucent leaves, per-instance variation)
@@ -406,33 +430,36 @@ export async function createMaterials(renderer) {
     c.height = 512;
     const x = c.getContext('2d');
     const gr = rng(4242);
-    ['ZEPH', 'K-ROW', 'SOLO', 'MANGO', 'VYBE', 'NOVA', 'RAZ', 'OKE'].forEach((t2, i) => {
-      const X = (i % 4) * 256 + 128,
-        Y = Math.floor(i / 4) * 256 + 128,
-        c1 = `hsl(${(gr() * 360) | 0},90%,60%)`,
-        c2 = `hsl(${(gr() * 360) | 0},90%,55%)`;
-      x.save();
-      x.translate(X, Y);
-      x.rotate((gr() - 0.5) * 0.35);
-      x.font = `bold ${t2.length > 4 ? 58 : 72}px "Arial Black", Impact, sans-serif`;
-      x.textAlign = 'center';
-      x.textBaseline = 'middle';
-      x.lineJoin = 'round';
-      x.lineWidth = 16;
-      x.strokeStyle = '#111';
-      x.strokeText(t2, 0, 0);
-      const g = x.createLinearGradient(0, -36, 0, 36);
-      g.addColorStop(0, c1);
-      g.addColorStop(1, c2);
-      x.fillStyle = g;
-      x.fillText(t2, 0, 0);
-      x.lineWidth = 3;
-      x.strokeStyle = '#fff';
-      x.strokeText(t2, -2, -2);
-      x.fillStyle = c2;
-      for (let k = 0; k < 5; k++) x.fillRect(-90 + gr() * 180, 26, 3, 10 + gr() * 34);
-      x.restore();
-    });
+    ['ZEPH', 'K-ROW', 'SOLO', 'MANGO', 'VYBE', 'NOVA', 'RAZ', 'OKE'].forEach(
+      (t2, i) => {
+        const X = (i % 4) * 256 + 128,
+          Y = Math.floor(i / 4) * 256 + 128,
+          c1 = `hsl(${(gr() * 360) | 0},90%,60%)`,
+          c2 = `hsl(${(gr() * 360) | 0},90%,55%)`;
+        x.save();
+        x.translate(X, Y);
+        x.rotate((gr() - 0.5) * 0.35);
+        x.font = `bold ${t2.length > 4 ? 58 : 72}px "Arial Black", Impact, sans-serif`;
+        x.textAlign = 'center';
+        x.textBaseline = 'middle';
+        x.lineJoin = 'round';
+        x.lineWidth = 16;
+        x.strokeStyle = '#111';
+        x.strokeText(t2, 0, 0);
+        const g = x.createLinearGradient(0, -36, 0, 36);
+        g.addColorStop(0, c1);
+        g.addColorStop(1, c2);
+        x.fillStyle = g;
+        x.fillText(t2, 0, 0);
+        x.lineWidth = 3;
+        x.strokeStyle = '#fff';
+        x.strokeText(t2, -2, -2);
+        x.fillStyle = c2;
+        for (let k = 0; k < 5; k++)
+          x.fillRect(-90 + gr() * 180, 26, 3, 10 + gr() * 34);
+        x.restore();
+      },
+    );
     const tx = new THREE.CanvasTexture(c);
     tx.colorSpace = THREE.SRGBColorSpace;
     M.graffiti = new THREE.MeshStandardMaterial({
@@ -471,7 +498,8 @@ export async function createMaterials(renderer) {
     x.fillRect(0, 0, S, S);
     for (let i = 0; i < 4; i++)
       for (let j = 0; j < 4; j++) {
-        x.fillStyle = (i + j) % 2 ? 'rgba(255,250,240,0.35)' : 'rgba(205,190,170,0.25)';
+        x.fillStyle =
+          (i + j) % 2 ? 'rgba(255,250,240,0.35)' : 'rgba(205,190,170,0.25)';
         x.fillRect(i * 256, j * 256, 256, 256);
       }
     const chips = [
@@ -773,7 +801,15 @@ export async function createMaterials(renderer) {
       for (let k = 0; k < 9; k++) {
         o.fillStyle = `hsl(40,${40 + r3() * 20}%,${62 + r3() * 15}%)`;
         o.beginPath();
-        o.ellipse(bx + lean + (r3() - 0.5) * 30 + k * lean * 0.02, top + k * 9, 4, 8, 0.3, 0, 7);
+        o.ellipse(
+          bx + lean + (r3() - 0.5) * 30 + k * lean * 0.02,
+          top + k * 9,
+          4,
+          8,
+          0.3,
+          0,
+          7,
+        );
         o.fill();
       }
     }
@@ -902,7 +938,8 @@ export async function createMaterials(renderer) {
           x.lineWidth = 1 + r() * 2;
           x.beginPath();
           x.moveTo(0, yy);
-          for (let k = 0; k <= 8; k++) x.lineTo((k * n) / 8, yy + Math.sin(k * 0.9 + i) * 3);
+          for (let k = 0; k <= 8; k++)
+            x.lineTo((k * n) / 8, yy + Math.sin(k * 0.9 + i) * 3);
           x.stroke();
         }
         for (let i = 0; i < 6; i++) {
@@ -950,15 +987,34 @@ export async function createMaterials(renderer) {
     const ATL = {
       color: tl.load(base + 'props_color.jpg', undefined, undefined, () => {}),
       rough: tl.load(base + 'props_rough.jpg', undefined, undefined, () => {}),
-      normal: tl.load(base + 'props_normal.jpg', undefined, undefined, () => {}),
+      normal: tl.load(
+        base + 'props_normal.jpg',
+        undefined,
+        undefined,
+        () => {},
+      ),
     };
     ATL.color.colorSpace = THREE.SRGBColorSpace;
     for (const t of Object.values(ATL)) {
       t.anisotropy = maxAniso;
       t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
     }
-    const CELL = { paint: 0, metal: 1, rust: 2, wood: 3, concrete: 4, plaster: 5, ribs: 2 };
-    M.detail = (mat, kind = 'metal', scale = 0.8, strength = 0.9, normalK = 1.4) => {
+    const CELL = {
+      paint: 0,
+      metal: 1,
+      rust: 2,
+      wood: 3,
+      concrete: 4,
+      plaster: 5,
+      ribs: 2,
+    };
+    M.detail = (
+      mat,
+      kind = 'metal',
+      scale = 0.8,
+      strength = 0.9,
+      normalK = 1.4,
+    ) => {
       const tex = TEX[kind] || TEX.metal,
         prev = mat.onBeforeCompile,
         cell = CELL[kind] ?? 1;
@@ -971,7 +1027,9 @@ export async function createMaterials(renderer) {
         sh.uniforms.uAtlR = { value: ATL.rough };
         sh.uniforms.uAtlN = { value: ATL.normal };
         sh.uniforms.uDetN = { value: normalK };
-        sh.uniforms.uCell = { value: new THREE.Vector2(cell % 3, Math.floor(cell / 3)) };
+        sh.uniforms.uCell = {
+          value: new THREE.Vector2(cell % 3, Math.floor(cell / 3)),
+        };
         sh.vertexShader =
           'varying vec3 vDetP;\nvarying vec3 vDetN;\n' +
           sh.vertexShader.replace(
@@ -1071,27 +1129,36 @@ export async function createMaterials(renderer) {
       uFTime: { value: 0 },
       uFGlow: { value: 1.0 },
       uFAwn: {
-        value: typeof location !== 'undefined' && /noawningglow/.test(location.search) ? 0 : 1,
+        value:
+          typeof location !== 'undefined' &&
+          /noawningglow/.test(location.search)
+            ? 0
+            : 1,
       },
     },
     propU = { uEmis: { value: 0 } };
   try {
-    const [wallArr, propArr, sSide, sPark, sBark, sPlank, sConc] = await Promise.all([
-      loadWallArray(renderer),
-      loadPropArray(renderer),
-      loadSet(renderer, 'concrete_pavement'),
-      loadSet(renderer, 'asphalt_04'),
-      loadSet(renderer, 'palm_bark'),
-      loadSet(renderer, 'weathered_planks'),
-      loadSet(renderer, 'brushed_concrete'),
-    ]);
+    const [wallArr, propArr, sSide, sPark, sBark, sPlank, sConc] =
+      await Promise.all([
+        loadWallArray(renderer),
+        loadPropArray(renderer),
+        loadSet(renderer, 'concrete_pavement'),
+        loadSet(renderer, 'asphalt_04'),
+        loadSet(renderer, 'palm_bark'),
+        loadSet(renderer, 'weathered_planks'),
+        loadSet(renderer, 'brushed_concrete'),
+      ]);
     // (ground nov19b, user: "this just looks really bad with the concrete") lots and aprons: the brushed-concrete scan carries
     // big trowel swirls in its normal and albedo, which read as a repeating fingerprint over a whole lot and sparkle at
     // grazing angles. The calm hangar-floor scan (already loaded for the airport aprons by terrain.js: the same cached
     // textures, no extra memory) is plain poured concrete; the 4.5 m joints and stains still come from groundWear.
     // ?lotconc=old = the brushed scan.
-    const LOT_OLD = typeof location !== 'undefined' && /[?&]lotconc=old\b/.test(location.search);
-    const sLot = LOT_OLD ? sConc : await loadSet(renderer, 'hangar_concrete_floor');
+    const LOT_OLD =
+      typeof location !== 'undefined' &&
+      /[?&]lotconc=old\b/.test(location.search);
+    const sLot = LOT_OLD
+      ? sConc
+      : await loadSet(renderer, 'hangar_concrete_floor');
     const rooms = await bakeRoomAtlas(renderer);
     M.facade = createFacadeMaterial(wallArr, rooms, facU);
     M.facade.userData.pbr = 'facade-array';
@@ -1142,7 +1209,9 @@ export async function createMaterials(renderer) {
     // stage 1 job 4 (road surfaces): every road surface is a photoscanned set from the user's road models (Models/Roads, repacked
     // by tools/v2/roads/build_road_textures.py into public/assets/textures/roads, see SOURCES.txt): Road 6 asphalt, Road 4 sidewalk
     // panels, Road 2 Block05 pavers (downtown), Road 11 dirt road + crumbling dusty road edge (shoulders), Road 1 RoadLines (paint)
-    if (!/[?&]job4=0/.test(typeof location !== 'undefined' ? location.search : ''))
+    if (
+      !/[?&]job4=0/.test(typeof location !== 'undefined' ? location.search : '')
+    )
       try {
         const [sRoad, sWalk, sPave, sDirt, sEdge, sLine] = await Promise.all(
           ['asphalt', 'sidewalk', 'pavers', 'dirt', 'edge', 'lines'].map((n) =>
@@ -1165,7 +1234,11 @@ export async function createMaterials(renderer) {
         // W4 (Nov 19 playtest: "concrete slabs with dots placed broadly"): the Concrete 3 scan has a grid of form-tie holes 30 cm apart,
         // and every lot, apron and driveway used it, so it read as tactile warning pads everywhere. Lots keep the plain poured concrete set
         // (sConc, above); the yellow pads stay only at the curb ramps of real crosswalks. ?lotdots=1 = old.
-        if (M.parking && typeof location !== 'undefined' && /[?&]lotdots=1\b/.test(location.search))
+        if (
+          M.parking &&
+          typeof location !== 'undefined' &&
+          /[?&]lotdots=1\b/.test(location.search)
+        )
           try {
             const sCon = await loadRoadSet(renderer, 'concrete');
             full(M.parking, sCon, 1.25, 1.5);
@@ -1239,7 +1312,11 @@ export async function createMaterials(renderer) {
           png('nrm', false),
           png('arm', false),
         ]);
-        M.roadDecals = makeDecalMaterial(THREE, M.asphalt, { col: dC, nrm: dN, arm: dA });
+        M.roadDecals = makeDecalMaterial(THREE, M.asphalt, {
+          col: dC,
+          nrm: dN,
+          arm: dA,
+        });
         ladder(M.roadDecals, 'decal'); // ground pass: decals drawn from the road's own asphalt (ground/decalMaterial.js)
       } catch (e) {
         console.warn('[miami] road textures', e);
@@ -1264,7 +1341,10 @@ export async function createMaterials(renderer) {
     M.propify(M.shopGlass, 'glass');
     M.metal.userData.pbr = 'triplanar-atlas';
   } catch (e) {
-    console.error('[miami] PBR library failed, falling back to v1 materials', e);
+    console.error(
+      '[miami] PBR library failed, falling back to v1 materials',
+      e,
+    );
   }
   // ---------- look track: ground wear (world space, no extra textures) ----------
   // Breaks the "one flat canvas" read of large ground surfaces: macro tone patches (30 m and 9 m), fine 1 m mottling,
@@ -1293,7 +1373,9 @@ export async function createMaterials(renderer) {
   ) => {
     if (!mat || LOOK_OFF) return;
     const prev = mat.onBeforeCompile;
-    const prevKey = mat.customProgramCacheKey ? mat.customProgramCacheKey.bind(mat) : () => '';
+    const prevKey = mat.customProgramCacheKey
+      ? mat.customProgramCacheKey.bind(mat)
+      : () => '';
     mat.onBeforeCompile = (sh, r) => {
       if (prev) prev(sh, r);
       sh.vertexShader =
@@ -1403,7 +1485,17 @@ export async function createMaterials(renderer) {
       ); // tone 1.55: sun-bleached gray asphalt; calm grain, softer cracks
   // parking lots and station aprons: poured concrete slabs with expansion joints every 4.5 m and oil stains
   if (M.parking)
-    groundWear(M.parking, 0.1, 0.75, 'k', 0.35, 1.0, 0, [4.5, 4.5, 0, 0.035, 0.5], 0.06);
+    groundWear(
+      M.parking,
+      0.1,
+      0.75,
+      'k',
+      0.35,
+      1.0,
+      0,
+      [4.5, 4.5, 0, 0.035, 0.5],
+      0.06,
+    );
   for (const m of [M.markings]) groundWear(m, 0.1, 0.0, 'm', 0.6); // worn, chipped paint over the same cracks
   for (const m of [M.land, M.grass]) if (m) patchFillEdges(m); // ground pass: worn soil band + crumbs along roads / pavement on city ground fills
   for (const m of [M.asphalt, M.junction, M.roadDecals, M.lines, M.markings])
@@ -1411,7 +1503,18 @@ export async function createMaterials(renderer) {
   // sidewalks: 0.6 x 0.6 m concrete pavers in a running bond, dark sand joints (panels / promenade keep their own sets)
   if (M.sidewalk.userData.job4)
     groundWear(M.sidewalk, 0.07, 0.1, 'p4', 0.1, 1, 0, null, 0.04); // scan already carries the panel joints
-  else groundWear(M.sidewalk, 0.08, 0.12, 'p2', 0, 1, 0, [0.6, 0.6, 1, 0.012, 0.45], 0.06);
+  else
+    groundWear(
+      M.sidewalk,
+      0.08,
+      0.12,
+      'p2',
+      0,
+      1,
+      0,
+      [0.6, 0.6, 1, 0.012, 0.45],
+      0.06,
+    );
   for (const m of [M.panels, M.promenade]) groundWear(m, 0.12, 0.18, 'p');
   patchCitySurfaces(M); // surfaces pass: asphalt / paint / sidewalk detail, lane wear, gutters, wet response (src/world/surfaces/surfaceShaders.js)
   for (const m of [M.sand, M.dune])
@@ -1422,12 +1525,21 @@ export async function createMaterials(renderer) {
   // dirt patches, hex-tiled), so the city ground matches the countryside; its polygon offset is nudged so world-dressing's older
   // land re-skin (which looks the material up by offset) leaves it alone. ?ground2=0 keeps the previous Poly Haven blend.
   let recipeLand = false;
-  if (!/[?&]ground2=0\b/.test(typeof location !== 'undefined' ? location.search : ''))
+  if (
+    !/[?&]ground2=0\b/.test(
+      typeof location !== 'undefined' ? location.search : '',
+    )
+  )
     try {
-      patchRecipeGround(M.land, renderer, ['scrub', 'lawn', 'dirt'], { mix: [0.42, 0.7] });
+      patchRecipeGround(M.land, renderer, ['scrub', 'lawn', 'dirt'], {
+        mix: [0.42, 0.7],
+      });
       M.land.polygonOffsetUnits = -1.02;
       recipeLand = true;
-      if (M.grass) patchRecipeGround(M.grass, renderer, ['lawn', 'meadow'], { mix: [0.58, 0.82] });
+      if (M.grass)
+        patchRecipeGround(M.grass, renderer, ['lawn', 'meadow'], {
+          mix: [0.58, 0.82],
+        });
     } catch (e) {
       console.warn('[miami] recipe land', e);
     }
@@ -1446,7 +1558,9 @@ export async function createMaterials(renderer) {
         }
       const L = M.land,
         prev = L.onBeforeCompile,
-        prevKey = L.customProgramCacheKey ? L.customProgramCacheKey.bind(L) : () => '';
+        prevKey = L.customProgramCacheKey
+          ? L.customProgramCacheKey.bind(L)
+          : () => '';
       L.map = gS.map;
       L.normalMap = gS.normalMap;
       if (gS.arm) L.roughnessMap = gS.arm;
@@ -1550,15 +1664,29 @@ float lNoise(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); vec2 u = f * f * (3
       if (h <= tab[i][0]) {
         const a = tab[i - 1],
           b = tab[i];
-        return a[1] + (b[1] - a[1]) * ((h - a[0]) / Math.max(1e-6, b[0] - a[0]));
+        return (
+          a[1] + (b[1] - a[1]) * ((h - a[0]) / Math.max(1e-6, b[0] - a[0]))
+        );
       }
     return tab[tab.length - 1][1];
   };
   let t = 0;
   const night = (h) =>
-    h >= 19.5 || h < 6 ? 1 : h > 18.6 ? (h - 18.6) / 0.9 : h < 7 ? 1 - (h - 6) : 0;
+    h >= 19.5 || h < 6
+      ? 1
+      : h > 18.6
+        ? (h - 18.6) / 0.9
+        : h < 7
+          ? 1 - (h - 6)
+          : 0;
   const duskF = (h) =>
-    h >= 18.0 ? Math.min(1, (h - 18.0) / 0.5) : h < 6.2 ? 1 : h < 6.7 ? (6.7 - h) / 0.5 : 0;
+    h >= 18.0
+      ? Math.min(1, (h - 18.0) / 0.5)
+      : h < 6.2
+        ? 1
+        : h < 6.7
+          ? (6.7 - h) / 0.5
+          : 0;
   function update(dt, hour) {
     t += dt;
     const n = night(hour),
@@ -1569,7 +1697,8 @@ float lNoise(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); vec2 u = f * f * (3
     facU.uFTime.value = t;
     propU.uEmis.value = Math.max(n, dusk);
     winU.uWinTime.value = t;
-    winU.uWinDensity.value = hour >= 17 || hour < 0.5 ? 0.85 : hour < 5 ? 0.45 : 0.6;
+    winU.uWinDensity.value =
+      hour >= 17 || hour < 0.5 ? 0.85 : hour < 5 ? 0.45 : 0.6;
     windU.uWindTime.value = t;
     windU.uGust.value =
       0.25 +
@@ -1591,9 +1720,11 @@ float lNoise(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); vec2 u = f * f * (3
     M.far.emissiveIntensity = 0.9 * n;
     M.lampHead.emissiveIntensity = 6 * n;
     M.pool.opacity = 0.5 * n;
-    M.neon.color.setScalar(dusk > 0.02 ? 0.3 + 3.0 * dusk : 1.0);
-    if (M.neon.userData.uNeonDay) M.neon.userData.uNeonDay.value = 1 - Math.min(1, dusk * 1.5); // r2-art: unlit neon tubes by day are dull colored glass (a full-strength unlit magenta read as a missing-texture bar)
-    if (dusk > 0.02) M.bulb.color.setRGB(1, 0.85, 0.63).multiplyScalar(0.3 + 3.2 * dusk);
+    M.neon.color.setScalar(dusk > 0.02 ? 0.3 + 1.7 * dusk : 1.0); // Nov 20: 3.3x bloomed the tower crown rings into halos
+    if (M.neon.userData.uNeonDay)
+      M.neon.userData.uNeonDay.value = 1 - Math.min(1, dusk * 1.5); // r2-art: unlit neon tubes by day are dull colored glass (a full-strength unlit magenta read as a missing-texture bar)
+    if (dusk > 0.02)
+      M.bulb.color.setRGB(1, 0.85, 0.63).multiplyScalar(0.3 + 3.2 * dusk);
     else M.bulb.color.setRGB(0.2, 0.19, 0.17); // unlit by day: dull glass bulb, not a glowing beige dot
     if (M.roomGlassKit) {
       M.roomGlassKit.uNight.value = Math.max(n, dusk * 0.8);
@@ -1601,14 +1732,19 @@ float lNoise(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); vec2 u = f * f * (3
       M.roomGlassU.uRoomOn.value = qn === 'medium' || qn === 'low' ? 0 : 1;
     }
     const blink = t % 1.6 < 0.25;
-    M.beacon.color.setRGB(blink ? 4 : 0.25, blink ? 0.2 : 0.02, blink ? 0.2 : 0.02);
+    M.beacon.color.setRGB(
+      blink ? 4 : 0.25,
+      blink ? 0.2 : 0.02,
+      blink ? 0.2 : 0.02,
+    );
     return { n, dusk };
   }
   // downtown shop windows: the towns track's interior-room glass (furnished box rooms behind the pane, warm at night)
   // ?noshoprooms turns it off (costs about 6 ms a frame on a downtown street at car height, measured Nov 14)
   if (!(typeof location !== 'undefined' && /noshoprooms/.test(location.search)))
     try {
-      const { createHouseKit } = await import('../setpieces/houses/materials.js');
+      const { createHouseKit } =
+        await import('../setpieces/houses/materials.js');
       const hk = createHouseKit(THREE, {});
       M.roomGlass = hk.mat.shopGlass();
       M.roomGlass.side = THREE.FrontSide;

@@ -250,6 +250,50 @@ lo, hi = V.min(0), V.max(0)
 log('raw dims', np.round(hi - lo, 3).tolist())
 
 # ------------------------------------------------------------------ islands (connected components over edges)
+# connected pieces of a face list (faces sharing a vertex), for the Nov 20 per-piece slot decisions: a test that cuts across
+# one surface face by face leaves a saw-tooth edge of two looks; deciding per piece keeps every surface one look
+def face_pieces(faces):
+    """union-find over the faces' shared vertices -> root(face_index)"""
+    bm.faces.index_update()
+    par = {f.index: f.index for f in faces}
+    def root(i):
+        while par[i] != i:
+            par[i] = par[par[i]]
+            i = par[i]
+        return i
+    owner = {}
+    for f in faces:
+        for v in f.verts:
+            o_ = owner.setdefault(v.index, f.index)
+            if o_ != f.index:
+                par[root(f.index)] = root(o_)
+    return root
+def piece_area(faces, root, pred=None):
+    """area per piece (only faces passing pred, when given)"""
+    out = {}
+    for f in faces:
+        if pred is not None and not pred(f):
+            continue
+        r_ = root(f.index)
+        out[r_] = out.get(r_, 0.0) + f.calc_area()
+    return out
+def piece_box(faces, root):
+    """bounding box per piece: {root: (lo, hi)}, plus 'ids' = the face indices covered"""
+    out = {'ids': set()}
+    for f in faces:
+        r_ = root(f.index)
+        P_ = np.array([v.co[:] for v in f.verts])
+        lo_, hi_ = P_.min(0), P_.max(0)
+        if r_ in out:
+            lo_ = np.minimum(out[r_][0], lo_)
+            hi_ = np.maximum(out[r_][1], hi_)
+        out[r_] = (lo_, hi_)
+        out['ids'].add(f.index)
+    return out
+def piece_size(faces, root):
+    """largest bounding-box side per piece (m)"""
+    box = piece_box(faces, root)
+    return {r_: float(np.max(b[1] - b[0])) for r_, b in box.items() if r_ != 'ids'}
 def islands(bm_):
     bm_.verts.ensure_lookup_table(); bm_.edges.ensure_lookup_table(); bm_.faces.ensure_lookup_table()
     nv = len(bm_.verts)
@@ -735,11 +779,43 @@ def in_lens(c_):
     for lo_, hi_ in LB:
         if lo_[0] <= c_[0] <= hi_[0] and lo_[1] <= c_[1] <= hi_[1] and lo_[2] <= c_[2] <= hi_[2]: return True
     return False
+# Nov 20 (user: "triangle stuff"; suv4's headlight, sedan8's grille): the per-face test above split one reflector / housing
+# surface wherever it crossed the lens box, so half its triangles glowed as lamp and half stayed dark trim = a saw-tooth
+# edge across every headlight. Decided per connected piece instead: a piece goes to the lamp when most of its area is
+# inside a lens box, else it stays trim whole. cfg lensIslands: false = old per-face test.
+LENS_ISL = CFG.get('lensIslands', True)
+_lamp_isl = set()
+if LB and LENS_ISL:
+    _tf = [
+        f
+        for f in bm.faces
+        if slot_of[f.material_index].startswith('trim') and slot_of[f.material_index] != 'trim:interior'
+    ]
+    _root = face_pieces(_tf)
+    _isl_in = piece_area(_tf, _root, lambda f: in_lens(f.calc_center_median()))
+    _isl_all = piece_area(_tf, _root)
+    _okr = {r_ for r_, a_ in _isl_in.items() if a_ >= 0.6 * _isl_all[r_]}
+    _lamp_isl = {f.index for f in _tf if _root(f.index) in _okr}
+    _nface = sum(1 for f in _tf if in_lens(f.calc_center_median()))
+    log('lens pieces to lamp', len(_okr), 'faces', len(_lamp_isl), 'of', _nface, 'per-face')
+# same for glass: a headlight cover reaching past the lamp zone was split into clear lens and tinted window triangles
+# (suv4: a dark saw-tooth across the headlight). A glass piece is lens or window as a whole, by the area in the zone.
+_lens_isl = None
+if LENS_ISL:
+    _gf = [f for f in bm.faces if slot_of[f.material_index] == 'glass']
+    _groot = face_pieces(_gf)
+    _gin = piece_area(_gf, _groot, lambda f: lamp_zone(f.calc_center_median()))
+    _gall = piece_area(_gf, _groot)
+    # (20 %: a headlight cover that wraps far back past the zone is still all lens; windows have ~0 % in the zone)
+    _gok = {r_ for r_, a_ in _gin.items() if a_ >= 0.2 * _gall[r_]}
+    _lens_isl = {f.index for f in _gf if _groot(f.index) in _gok}
+    _nface = sum(1 for f in _gf if lamp_zone(f.calc_center_median()))
+    log('lens glass pieces', len(_gok), 'faces', len(_lens_isl), 'of', _nface, 'per-face')
 for f in bm.faces:
     mi = f.material_index; info = minfo[mi]; sl = slot_of[mi]
     if sl == 'drop': kill.append(f); continue
-    if sl == 'glass' and lamp_zone(f.calc_center_median()): sl = 'lens'
-    elif sl.startswith('trim') and sl != 'trim:interior' and LB and in_lens(f.calc_center_median()): sl = 'lamp:auto'
+    if sl == 'glass' and (f.index in _lens_isl if _lens_isl is not None else lamp_zone(f.calc_center_median())): sl = 'lens'
+    elif sl.startswith('trim') and sl != 'trim:interior' and LB and (f.index in _lamp_isl if LENS_ISL else in_lens(f.calc_center_median())): sl = 'lamp:auto'
     _wf = int(vw[f.verts[0].index]) if f.verts[0].index < len(vw) else -1
     if sl == 'paint' and _wf >= 0: sl = 'trim'                      # wheels are never body paint
     if sl == 'paint' and INNER_OK:
@@ -768,6 +844,10 @@ for f in bm.faces:
             L2_ = sum(0.2126 * c_[0] + 0.7152 * c_[1] + 0.0722 * c_[2] for c_ in cs_) / len(cs_)
             c2_ = f.calc_center_median(); gz2_ = -c2_[1]; gzr = PT_.get('glassZ', [-9, 9])
             if near_ * 2 >= len(cs_): sl = 'paint'; arr = None
+            # Nov 21 (suv2: ragged black patches where the atlas's baked shading goes near-black on the body sides):
+            # cfg paintTex.blackIsPaint (luminance) keeps those texels body paint, away from the nose (grille slots) and on
+            # faces not looking up (hood vents stay black)
+            elif PT_.get('blackIsPaint') and L2_ < PT_['blackIsPaint'] and -c2_[1] < FRONTZ - 0.6 and f.normal[2] < 0.5: sl = 'paint'; arr = None
             elif L2_ < PT_.get('dark', 0.08) and c2_[2] > PT_.get('beltY', 9) and gzr[0] < gz2_ < gzr[1] and f.normal[2] < PT_.get('maxUp', 0.8): sl = 'glass'; arr = None
             elif PT_.get('decals') and L2_ < PT_.get('dark', 0.08) and not (gz2_ > FRONTZ - PT_.get('nose', 0.6) and -f.normal[1] > 0.5) and not (gz2_ < REARZ + 0.35 and f.normal[1] > 0.5) and c2_[2] > PT_.get('minY', 0.45):
                 sl = 'paint'; arr = None   # a painted-on decal on a door / fender side: body paint (the user wants plain cars)
@@ -855,7 +935,9 @@ for f in bm.faces:
         cs_ = [lp[col_layer] for lp in f.loops]; r_ = sum(c[0] for c in cs_) / len(cs_); g_ = sum(c[1] for c in cs_) / len(cs_); b_ = sum(c[2] for c in cs_) / len(cs_)
         L_ = 0.2126 * r_ + 0.7152 * g_ + 0.0722 * b_; front_ = -cz[1] > 0
         kind_ = None
-        if front_ and L_ > 0.45 and max(r_, g_, b_) - min(r_, g_, b_) < 0.25: kind_ = 'head'
+        # Nov 21 (user: "the grille or front part lights up rather than the actual lights"): bright chrome on the grille,
+        # its surround and the bumper center read as headlights; headlamps sit outboard (the rear rule already asks for it)
+        if front_ and L_ > 0.45 and max(r_, g_, b_) - min(r_, g_, b_) < 0.25 and abs(cz[0]) > CFG.get('headMinX', 0.38) * HALFW: kind_ = 'head'
         elif not front_ and r_ > 0.18 and r_ > 2.2 * g_ and r_ > 2.2 * b_: kind_ = 'tail'
         elif not front_ and L_ > 0.6: kind_ = 'reverse'
         elif r_ > 0.35 and g_ > 0.12 and g_ < r_ * 0.75 and b_ < g_ * 0.5: kind_ = 'blinkL' if cz[0] > 0 else 'blinkR'
@@ -880,15 +962,49 @@ if not _cnt.get(LAMP['tail']) and _cnt.get(LAMP['reverse']):   # rear lamps read
         if f.material_index == 3 and _chan(f) == LAMP['reverse']:
             for lp in f.loops: c_ = lp[col_layer]; lp[col_layer] = (max(c_[0], 0.45), c_[1] * 0.35, c_[2] * 0.35, LAMP['tail'] / 16.0)
     log('reverse lamps used as tail lamps')
+def _geo_cand(f, front):
+    if not f.is_valid or f in _kill or f.material_index == 0:
+        return False
+    if f.material_index == 1 and not lamp_zone(f.calc_center_median()):
+        return False
+    c_ = f.calc_center_median()
+    nr = f.normal
+    gz_ = -c_[1]
+    if front and not (gz_ > FRONTZ - 0.22 and -nr[1] > 0.55):
+        return False
+    if not front and not (gz_ < REARZ + 0.22 and nr[1] > 0.55):
+        return False
+    top = (0.7 if front else 0.82) * TOPZ
+    return 0.38 * HALFW < abs(c_[0]) < 0.97 * HALFW and 0.36 * TOPZ < c_[2] < top
+def _geo_pieces(front):
+    # Nov 20 (suv4: a saw-tooth across both headlights): the box test above is per face, so a housing that crossed the
+    # box edge glowed in half its triangles. A connected piece becomes lamp as a whole when 30 % of its area passes and
+    # it is under 0.9 m across; pieces that fail stay trim whole (a dark lamp unit reads better than a half-lit
+    # saw-tooth; picking them by facing instead caught grille bars, so that was dropped).
+    cand = [f for f in bm.faces if _geo_cand(f, front)]
+    if not LENS_ISL or not cand:
+        return cand
+    pool = [f for f in bm.faces if f.is_valid and f not in _kill and f.material_index != 0]
+    root = face_pieces(pool)
+    cs = set(f.index for f in cand)
+    a_in = piece_area(pool, root, lambda f: f.index in cs)
+    a_all = piece_area(pool, root)
+    size = piece_size(pool, root)
+    share_min = CFG.get('geoLampShare', 0.3)
+    size_max = CFG.get('geoLampSize', 0.9)
+    ok = {r_ for r_, a_ in a_in.items() if a_ >= share_min * a_all[r_] and size[r_] < size_max}
+    top = sorted(a_in.items(), key=lambda t: -t[1])[:6]
+    log('geometric lamp candidates', [(round(a_ / a_all[r_], 2), round(size[r_], 2), round(a_ * 1e4)) for r_, a_ in top])
+    out = [
+        f
+        for f in pool
+        if root(f.index) in ok and (f.material_index != 1 or lamp_zone(f.calc_center_median()))
+    ]
+    log('geometric lamp pieces', len(ok), 'faces', len(out), 'of', len(cand), 'per-face')
+    return out or cand
 def _geo_lamps(kind, front):
     n = 0
-    for f in bm.faces:
-        if not f.is_valid or f in _kill or f.material_index == 0: continue
-        if f.material_index == 1 and not lamp_zone(f.calc_center_median()): continue
-        c_ = f.calc_center_median(); nr = f.normal; gz_ = -c_[1]
-        if front and not (gz_ > FRONTZ - 0.22 and -nr[1] > 0.55): continue
-        if not front and not (gz_ < REARZ + 0.22 and nr[1] > 0.55): continue
-        if not (0.38 * HALFW < abs(c_[0]) < 0.97 * HALFW and 0.36 * TOPZ < c_[2] < (0.7 if front else 0.82) * TOPZ): continue
+    for f in _geo_pieces(front):
         col = (1.0, 0.97, 0.9) if front else (0.5, 0.03, 0.02)
         for lp in f.loops: lp[col_layer] = (col[0], col[1], col[2], LAMP[kind] / 16.0); lp[uvl].uv = (-1.0, -1.0)
         f.material_index = 3; n += 1
@@ -896,6 +1012,56 @@ def _geo_lamps(kind, front):
 if not _cnt.get(LAMP['head']) and not CFG.get('noHeadFix'): _geo_lamps('head', True)
 if not _cnt.get(LAMP['tail']) and not _cnt.get(LAMP['reverse']) and not CFG.get('noTailFix'): _geo_lamps('tail', False)
 # emblem inpaint: every blanked emblem face takes the slot and color of the nearest non-emblem surface (within 15 cm)
+# Nov 20 (sedan8: a saw-tooth of gray paint and black trim in the chrome strip over the grille): the badge test is per face,
+# so a long strip crossing the centerline had just its middle triangles refilled from the paint around it. Only connected
+# pieces lying wholly inside the badge window (a real badge: |x| < half width + 4 cm, under 45 cm across) are blanked now.
+# cfg lensIslands: false = old.
+if EMB and LENS_ISL:
+    _ef = [g for g in bm.faces if g.is_valid and g.material_index not in (0, 1)]
+    _eroot = face_pieces(_ef)
+    _ebox = piece_box(_ef, _eroot)
+    _hw = CFG.get('emblemHalfW', 0.14) + 0.04
+    def _badge(g):
+        if g.index not in _ebox['ids']:
+            return True
+        lo_, hi_ = _ebox[_eroot(g.index)]
+        wide = max(abs(lo_[0]), abs(hi_[0]))
+        return wide < _hw and float(np.max(hi_ - lo_)) < 0.45
+    _n0 = len(EMB)
+    EMB = [g for g in EMB if g.is_valid and _badge(g)]
+    log('emblem faces kept as badges', len(EMB), 'of', _n0)
+# Nov 20 (lead: made-up brands only; sedan3's AMG script sits in the lamp slot off the centerline, the coupe ponies in the
+# glass slot, suv9's RS in the paint slot, so the automatic emblem test above never sees them): hand-placed
+# 'emblemBoxes' {front, dz, ax: [lo, hi], y, slots: ['trim' | 'lamp' | 'glass' | 'paint']}. Every face of those slots
+# centered in the box joins the emblem inpaint below: it takes the slot and color of the surface around it, or goes when a
+# painted panel sits right behind it (never a hole, never a black plate). 'drop': true deletes them instead, for a plate or
+# lettering standing in front of a real surface (coupe5's glass V in front of the grille, sedan3's AMG on the grille bar).
+# 'set': [r, g, b, rough, metal] gives them that trim finish instead (Nov 20, lead: a badge or plate the converter took for a
+# lamp lens drew the lens pattern, a gray checker: suv9's blank badge -> dark chrome, sedan3's EU front plate -> dark bracket).
+_ESL = {'paint': 0, 'glass': 1, 'trim': 2, 'lamp': 3}
+_ESET = set()   # faces given a finish here: the badge kill boxes below must not take them for a maker badge
+for B in CFG.get('emblemBoxes') or []:
+    front = B.get('front', True); ms_ = {_ESL[s] for s in B.get('slots', ['trim'])}; es_ = set(EMB); ne_ = 0
+    for f in bm.faces:
+        if not f.is_valid or f in es_ or f.material_index not in ms_: continue
+        c_ = f.calc_center_median(); gz_ = -c_[1]; d_ = (FRONTZ - gz_) if front else (gz_ - REARZ)
+        if B['dz'][0] <= d_ <= B['dz'][1] and B['ax'][0] <= abs(c_[0]) <= B['ax'][1] and B['y'][0] <= c_[2] <= B['y'][1]:
+            if B.get('drop'): kill.append(f)
+            elif B.get('toWindow'):   # a window the converter took for a lamp lens (suv12's rear window): window glass
+                for lp in f.loops: c_ = lp[col_layer]; lp[col_layer] = (c_[0], c_[1], c_[2], 1.0)
+                _ESET.add(f)
+            elif B.get('unlamp'):   # Nov 21 (user: grille / body lit as lamps): a lamp face back to trim, same color
+                f.material_index = 2
+                for lp in f.loops: c_ = lp[col_layer]; lp[col_layer] = (c_[0], c_[1], c_[2], pack_rm(0.5, 0.0))
+                _ESET.add(f)
+            elif B.get('set'):
+                r_, g_, b_, ro_, me_ = B['set']; f.material_index = 2
+                for lp in f.loops: lp[col_layer] = (r_, g_, b_, pack_rm(ro_, me_))
+                _ESET.add(f)
+            else: EMB.append(f)
+            es_.add(f); ne_ += 1
+    _what = 'dropped' if B.get('drop') else 'window' if B.get('toWindow') else 'unlamped' if B.get('unlamp') else 'set' if B.get('set') else 'inpainted'
+    log('emblem box', ne_, _what)
 if EMB:
     embset = set(EMB); killset_ = set(kill); cell = 0.06; H = {}
     for g in bm.faces:
@@ -960,6 +1126,24 @@ _AUTO_KILL = [] if CFG.get('keepBadges') or CFG.get('noAutoKill') else [
     {'front': False, 'dz': [0, 0.45], 'ax': [0, 0.22], 'y': [0.3, 1.6], 'maxSize': 0.4, 'trimOnly': True},
     # off-center trunk lettering (model / trim names): only small islands
     {'front': False, 'dz': [0, 0.3], 'ax': [0.18, 0.8], 'y': [0.45, 1.4], 'maxSize': 0.16, 'trimOnly': True}]
+# Nov 20 (suv15 / suv9: the middle of a honeycomb grille was gone, a dark hole around the badge): the cells of a mesh
+# grille are small loose islands too. An island whose shape (face count, extents to 1 cm) repeats three or more times on
+# the car is a pattern, never a badge: the kill boxes keep it.
+_lab_ = islands(bm); bm.faces.ensure_lookup_table()
+_flab_ = np.array([_lab_[f.verts[0].index] for f in bm.faces], dtype=np.int64)
+_V_ = verts_np(bm); _u_, _vinv_ = np.unique(_lab_, return_inverse=True)
+_lo_ = np.full((len(_u_), 3), 1e9); _hi_ = np.full((len(_u_), 3), -1e9)
+np.minimum.at(_lo_, _vinv_, _V_); np.maximum.at(_hi_, _vinv_, _V_)
+_nf_ = np.bincount(np.searchsorted(_u_, _flab_), minlength=len(_u_))
+_ext_ = np.round(np.sort(_hi_ - _lo_, 1) * 100).astype(np.int64)
+_sig_ = {}
+for i_ in range(len(_u_)):
+    s_ = (int(_nf_[i_]),) + tuple(_ext_[i_])
+    _sig_[s_] = _sig_.get(s_, 0) + 1
+def _pattern(isl):
+    li_ = int(np.searchsorted(_u_, _lab_[isl[0].verts[0].index]))
+    return _sig_.get((int(_nf_[li_]),) + tuple(_ext_[li_]), 0) >= 3 and _nf_[li_] == len(isl)
+npat = 0
 for B in (CFG.get('killBoxes') or []) + _AUTO_KILL:
     front = B.get('front', True); nk = 0
     def _inb(f):
@@ -983,10 +1167,14 @@ for B in (CFG.get('killBoxes') or []) + _AUTO_KILL:
             # body skins of triangle-soup models are loose islands too: the automatic boxes only take badge-like trim islands
             if ok and B.get('trimOnly'): ok = len(isl) >= 4 and all(g.material_index == 2 for g in isl)
             if ok and B.get('minFaces'): ok = len(isl) >= B['minFaces']
+        if ok and _ESET and any(g in _ESET for g in isl): ok = False
+        if ok and not B.get('patterns') and _pattern(isl):
+            ok = False; npat += 1
         if ok:
             for g in isl: _kill.add(g); kill.append(g)
             nk += len(isl)
     log('kill box', nk)
+log('kill boxes: grille pattern islands kept', npat)
 # hand-placed hard cuts (cars.json 'cutBoxes'): every non-paint, non-glass, non-lamp face centered inside is deleted
 # (a maker badge fused into the grille mesh; the grille opening behind reads as a plain dark grille)
 for B in CFG.get('cutBoxes') or []:
@@ -1005,13 +1193,27 @@ for B in CFG.get('cutBoxes') or []:
     log('cut box', nk)
 # hand-placed boxes where painted lettering sits on black trim (cars.json 'darkBoxes'): paint faces inside become dark trim
 for B in CFG.get('darkBoxes') or []:
-    n = 0; front = B.get('front', False)
+    n = 0; front = B.get('front', False); cand_ = []
     for f in bm.faces:
         if not f.is_valid or f in _kill or f.material_index not in (0, 2): continue
         c_ = f.calc_center_median(); gz_ = -c_[1]; d_ = (FRONTZ - gz_) if front else (gz_ - REARZ)
         if 'z' in B: d_ = B['dz'][0] if B['z'][0] <= gz_ <= B['z'][1] else -1e9   # absolute shell z range (pillars)
         if not (B['dz'][0] <= d_ <= B['dz'][1] and B['ax'][0] <= abs(c_[0]) <= B['ax'][1] and B['y'][0] <= c_[2] <= B['y'][1]): continue
         if B.get('nf') is not None and (-f.normal[1] if front else f.normal[1]) < B['nf']: continue   # only faces looking out of the nose / tail
+        cand_.append((f, abs(c_[0]), d_))
+    # Nov 20 (truck2: one black slab over the whole grille, the bars and the hood lip with it): 'recess' (m) darkens only
+    # the faces set back that far behind the front surface (a grille insert behind body-color bars, all one paint mesh).
+    # Front surface = depth a + b*x^2 fitted on the frontmost faces of the box (the bars), so a curved nose works too.
+    if B.get('recess') and len(cand_) >= 6:
+        X_ = np.array([c[1] for c in cand_]); D_ = np.array([c[2] for c in cand_])
+        A_ = np.stack([np.ones_like(X_), X_ ** 2], 1); m_ = np.ones(len(X_), bool)
+        for _ in range(3):   # refit on the faces at or in front of the fit (the bars, not the insert)
+            k_ = np.linalg.lstsq(A_[m_], D_[m_], rcond=None)[0]
+            r_ = D_ - A_ @ k_
+            m_ = r_ <= max(0.005, float(np.percentile(r_, 35)))
+        cand_ = [c for c, r in zip(cand_, D_ - A_ @ k_) if r > B['recess']]
+        log('dark box front surface d = %.3f + %.3f x^2' % tuple(k_))
+    for f, _, _ in cand_:
         for lp in f.loops: lp[col_layer] = (0.03, 0.03, 0.034, pack_rm(B.get('rough', 0.4), 0.0))
         f.material_index = 2; n += 1
     log('dark box', n)
@@ -1095,19 +1297,22 @@ for B in CFG.get('patchBoxes') or []:
         lp[col_layer] = (0.05, 0.05, 0.055, pack_rm(0.4, 0.0)) if TR_ else (1.0, 1.0, 1.0, 0.0); lp[uvl].uv = mu_
     log('patch box', len(dead_), 'plane', round(py_, 4))
 # hand-placed clones over raised maker lettering in a mesh grille (cars.json 'cloneBoxes': {front, dz, ax, y: target band, dy}):
-# the trim faces in the target band are deleted and the grille mesh from the band dy above (or below) is copied in
+# the trim faces in the target band are deleted and the grille mesh from the band dy above (or below) is copied in.
+# Nov 20: 'dx' instead of dy = the grille beside the badge (x in dx +- ax) is copied in sideways (a badge in the middle of a
+# grille bar, no band above or below to copy); 'dd' (m) moves the copy that much out of the nose / tail (curved grilles).
 for B in CFG.get('cloneBoxes') or []:
-    front = B.get('front', True); dy_ = B['dy']
-    def _inb(c_, y0, y1):
+    front = B.get('front', True); dy_ = B.get('dy', 0.0); dx_ = B.get('dx', 0.0)
+    def _inb(c_, y0, y1, x0=0.0):
         gz_ = -c_[1]; d_ = (FRONTZ - gz_) if front else (gz_ - REARZ)
-        return B['dz'][0] <= d_ <= B['dz'][1] and abs(c_[0]) <= B['ax'][1] and y0 <= c_[2] <= y1
+        return B['dz'][0] <= d_ <= B['dz'][1] and abs(c_[0] - x0) <= B['ax'][1] and y0 <= c_[2] <= y1
     dead_ = [f for f in bm.faces if f.is_valid and f not in _kill and f.material_index == 2 and _inb(f.calc_center_median(), B['y'][0], B['y'][1])]
-    src_ = [f for f in bm.faces if f.is_valid and f not in _kill and f.material_index == 2 and _inb(f.calc_center_median(), B['y'][0] + dy_, B['y'][1] + dy_)]
+    src_ = [f for f in bm.faces if f.is_valid and f not in _kill and f.material_index == 2 and _inb(f.calc_center_median(), B['y'][0] + dy_, B['y'][1] + dy_, dx_)]
     for f in dead_: _kill.add(f); kill.append(f)
     if src_:
         dup_ = bmesh.ops.duplicate(bm, geom=src_)
         nv_ = [e for e in dup_['geom'] if isinstance(e, bmesh.types.BMVert)]
-        bmesh.ops.translate(bm, verts=nv_, vec=(0.0, 0.0, -dy_))
+        dd_ = B.get('dd', 0.0) * (-1.0 if front else 1.0)
+        bmesh.ops.translate(bm, verts=nv_, vec=(-dx_, dd_, -dy_))
     log('clone box', len(dead_), 'from', len(src_))
 # cramped game-model cabs (cars.json 'seatDrop': [{x: [lo, hi], y: [lo, hi], z: [lo, hi], dy}]): every mesh island lying fully
 # inside the box (the seats) moves down by dy, so a 1.83 m driver sits upright under the headliner (truck9: cushion 0.93 m,
@@ -1156,9 +1361,13 @@ if FL_ and not FL_.get('runtime'):   # 'runtime': the paint shader draws the ban
 for B in CFG.get('lampBoxes') or []:
     n = 0; kind = B['kind']; front = B.get('front', kind == 'head')
     for f in bm.faces:
-        if not f.is_valid or f in _kill or f.material_index in (0, 1): continue
+        # 'all' (Nov 21, van3: a front with no lamp geometry, the headlamps only painted in the source texture): paint too
+        if not f.is_valid or f in _kill or f.material_index == 1 or (f.material_index == 0 and not B.get('all')): continue
         c_ = f.calc_center_median(); gz_ = -c_[1]; d_ = (FRONTZ - gz_) if front else (gz_ - REARZ)
         if not (B['dz'][0] <= d_ <= B['dz'][1] and B['ax'][0] <= abs(c_[0]) <= B['ax'][1] and B['y'][0] <= c_[2] <= B['y'][1]): continue
+        # 'facing' (Nov 20, truck5: the box also took the chrome fenders, drawn as white lamp slabs): only faces whose normal
+        # points out of the nose / tail by at least this much (lamp fronts; fender tops and sides stay trim)
+        if 'facing' in B and (-f.normal[1] if front else f.normal[1]) < B['facing']: continue
         k_ = kind if kind not in ('blink',) else ('blinkL' if c_[0] > 0 else 'blinkR')
         col = (1.0, 0.97, 0.9) if k_ == 'head' else (0.55, 0.03, 0.02) if k_ == 'tail' else (1, 0.5, 0.05)
         for lp in f.loops: lp[col_layer] = (col[0], col[1], col[2], LAMP[k_] / 16.0); lp[uvl].uv = (-1.0, -1.0)
@@ -1170,7 +1379,9 @@ for B in CFG.get('lampBoxes') or []:
 if not CFG.get('keepDoubleGlass'):
     gl_ = [f for f in bm.faces if f.is_valid and f not in _kill and f.material_index == 1]
     if gl_:
-        vs_ = [v.co.copy() for v in bm.verts]; bm.verts.ensure_lookup_table()
+        bm.verts.index_update()
+        vs_ = [v.co.copy() for v in bm.verts]
+        bm.verts.ensure_lookup_table()
         bvg_ = _BVH.FromPolygons(vs_, [[v.index for v in f.verts] for f in gl_])
         ng_ = 0
         for f in gl_:
@@ -1181,12 +1392,22 @@ if not CFG.get('keepDoubleGlass'):
             if hit_[0] is not None:
                 _kill.add(f); kill.append(f); ng_ += 1
         log('inner glass layer removed', ng_, 'of', len(gl_))
+# (Nov 20, suv10 / truck2: triangle-shaped holes in the body) the face is an inner skin only if the outer layer covers it
+# all over: rays from points near each corner must hit a same-facing paint face too. A small outer piece (a molding, an
+# emblem plate in the paint material) over a big panel face used to delete the whole panel face and open a hole around it.
+def _paint_covered(bvh, faces, f, c_, n_):
+    for v in f.verts:
+        p_ = c_ + (v.co - c_) * 0.8
+        loc_, _n, ix_, _d = bvh.ray_cast(p_ + n_ * 0.0003, n_, 0.01)
+        if loc_ is None or abs(faces[ix_].normal.dot(f.normal)) <= 0.9: return False
+    return True
 # double paint shells (user: "terrible-looking layers"): a paint face with another paint face facing the same way less than
 # 1 cm further out is an inner skin; it z-fights through the outer one at distance.  Deleted (the outer is kept).
 if not CFG.get('keepDoublePaint'):
     pf_ = [f for f in bm.faces if f.is_valid and f not in _kill and f.material_index == 0]
     if pf_:
         bm.verts.ensure_lookup_table()
+        bm.verts.index_update()   # (patch boxes add verts with index -1)
         bvp_ = _BVH.FromPolygons([v.co.copy() for v in bm.verts], [[v.index for v in f.verts] for f in pf_])
         np_ = 0
         for f in pf_:
@@ -1194,7 +1415,7 @@ if not CFG.get('keepDoublePaint'):
             if n_.length < 0.5: continue
             if n_.dot(Vector((c_[0], c_[1], c_[2] - 0.8))) < 0: n_ = -n_
             loc_, nn_, ix_, d_ = bvp_.ray_cast(c_ + n_ * 0.0003, n_, 0.01)
-            if loc_ is not None and abs(pf_[ix_].normal.dot(f.normal)) > 0.9:
+            if loc_ is not None and abs(pf_[ix_].normal.dot(f.normal)) > 0.9 and _paint_covered(bvp_, pf_, f, c_, n_):
                 _kill.add(f); kill.append(f); np_ += 1
         log('inner paint shell removed', np_, 'of', len(pf_))
 # hidden under-skins: trim faces (black inner shells, primer layers) lying 0..3 cm behind a paint face that faces the same way
@@ -1257,6 +1478,11 @@ if not CFG.get('noAutoPlate'):
             cz = float(-(P_[:, 1].min() if front else P_[:, 1].max()))   # game z of the outer face
             PLATE_ANCH['front' if front else 'rear'] = [round(cx, 4), round(cy, 4), round(cz, 4), round(float(min(0.305, P_[:, 0].max() - P_[:, 0].min())), 3)]
             log('auto plate', 'front' if front else 'rear', PLATE_ANCH['front' if front else 'rear'])
+# Nov 21 (sedan10: no rear plate found, a blank white rectangle on the trunk): cars.json 'plateAnchors'
+# {rear: [x, y, z, w]} sets a mount by hand (game frame, z = the outer face), where the auto search finds none
+for side_, pa_ in (CFG.get('plateAnchors') or {}).items():
+    PLATE_ANCH[side_] = pa_
+    log('plate anchor (cfg)', side_, pa_)
 # remap: 0 paint, 1 glass, 2 trim, 3 lamp
 if kill:
     kill = list(dict.fromkeys(f for f in kill if f.is_valid))
@@ -1274,7 +1500,14 @@ if plate_faces:
         for f in fs:
             for lp in f.loops:
                 u = (lp.vert.co[0] - x0) / max(1e-4, x1 - x0); v = (lp.vert.co[2] - z0) / max(1e-4, z1 - z0)
-                if side == 'f': u = 1 - u  # front plate is seen from +game z: mirror so text reads left to right
+                # Nov 21: the glTF export flips v, so the old mapping (u mirrored on the front) showed every source plate turned
+                # 180 degrees in game (suv7 / suv9 / truck10 front, sedan4 rear). Now 1 - v, and the mirror on the rear instead.
+                # cfg plateFlipV: false = old (police1's front plate reads right with it)
+                if not CFG.get('plateFlipV', True):
+                    if side == 'f': u = 1 - u
+                else:
+                    v = 1 - v
+                    if side == 'r': u = 1 - u
                 lp[uvl].uv = (u, v)
 # lamp faces that are not plates: uv -> -1 (JS maps them to the white texel of the decal sheet)
 pset = set(f for f in plate_faces if f.is_valid)
@@ -1396,6 +1629,27 @@ def wid(front, left):
 iFL, iFR, iRL, iRR = wid(True, True), wid(True, False), wid(False, True), wid(False, False)
 if None in (iFL, iFR, iRL, iRR): raise SystemExit(f'[cars] {KEY} FAIL: wheel corners {iFL} {iFR} {iRL} {iRR}')
 body = extract('body', vw2 < 0)
+# Nov 21 (lead: dark knobby lug shards ring suv14's wheels, the old tire's pieces left in the body after the wheel split; the
+# car wears a donor wheel): cfg wheelDebris deletes the small loose islands of the body lying inside a wheel's volume
+# (within 1.12 x the tire radius of the axle, across the tire's width); the arch liners sit further out and stay
+if CFG.get('wheelDebris'):
+    _b = bmesh.new(); _b.from_mesh(body.data); _b.faces.ensure_lookup_table(); _seen = set(); _dead = []
+    for _f in _b.faces:
+        if _f.index in _seen: continue
+        _st = [_f]; _seen.add(_f.index); _isl = []
+        while _st:
+            _h = _st.pop(); _isl.append(_h)
+            for _e in _h.edges:
+                for _k in _e.link_faces:
+                    if _k.index not in _seen: _seen.add(_k.index); _st.append(_k)
+        _P = np.array([v.co[:] for _h in _isl for v in _h.verts]); _c = (_P.min(0) + _P.max(0)) / 2
+        if float(np.max(_P.max(0) - _P.min(0))) > 0.35: continue
+        for _w in wheels:
+            _wc = _w['c']
+            if abs(_c[0] - _wc[0]) < float(_w['w']) / 2 + 0.06 and math.hypot(_c[1] - _wc[1], _c[2] - _wc[2]) < float(_w['r']) * 1.12:
+                _dead += _isl; break
+    log('wheel debris faces removed', len(_dead))
+    bmesh.ops.delete(_b, geom=list(set(_dead)), context='FACES'); _b.to_mesh(body.data); _b.free()
 whl = extract('wheel', (vw2 == iFL) & ~vc2)
 cal = extract('caliper', (vw2 == iFL) & vc2) if vc2[(vw2 == iFL)].any() else None
 wFL = wheels[iFL]; rF = float(wFL['r']); rR = float(wheels[iRL]['r'])
@@ -1475,12 +1729,57 @@ if tris(gl) > 6000:
     md = gl.modifiers.new('g', 'DECIMATE'); md.decimate_type = 'DISSOLVE'; md.angle_limit = math.radians(1.5); bpy.ops.object.modifier_apply(modifier='g')
     md = gl.modifiers.new('t', 'TRIANGULATE'); bpy.ops.object.modifier_apply(modifier='t')
 log('glass tris', tris(gl))
-tp, tr_ = tris(pp), tris(rest) + tris(gl)
-pb = min(tp, max(int(T[0] * 0.8), int(CFG.get('paintTris', 0)) or 0, T[0] - tr_))
-if tp > pb * 1.08: decimate(pp, pb); transfer_normals(pp, body)
-rb_ = T[0] - tris(pp) - tris(gl)
-if tris(rest) > rb_ * 1.08: decimate(rest, max(rb_, int(T[0] * 0.3))); transfer_normals(rest, body)
-b0 = join([pp, gl, rest], 'body0')
+GENTLE = CFG.get('gentleTrim', True)
+if GENTLE:
+    # Nov 20 (user: "triangle stuff" = saw-teeth along headlight lenses, grille bars and chrome strips): one collapse over
+    # all trim + lamps cut those small, high-contrast parts hardest, so their outlines turned into zigzags. Now the budget
+    # goes the other way: lamps and the outside trim keep their geometry (only a cap on huge sources), the cabin interior
+    # (seen only through tinted glass) and the big smooth paint panels take the cut.
+    def _inside(f, cl):
+        c = f.calc_center_median()
+        return (abs(c[0]) < bhi[0] - 0.26 and c[2] > rW * 1.5 and c[2] < bhi[2] - 0.12
+                and blo[1] + 0.6 < c[1] < bhi[1] - 0.6)
+    # (lamps = slot 3 only; textured parts, slots 4+, are trim here: truck3's body sheet was capped as a "lamp")
+    lp = split_slots(rest, {3})
+    tri = split_slots(rest, {2} | set(range(4, 64)))
+    cab = dup(tri, 'cab')
+    drop_faces(cab, lambda f, cl: not _inside(f, cl))
+    drop_faces(tri, _inside)
+    bpy.data.objects.remove(rest, do_unlink=True)
+    nG = tris(gl)
+    capL = int(T[0] * 0.15)
+    capE = int(T[0] * 0.25)
+    # the cabin keeps at least 12 % (at 5 % sedan8's dash and seats read as shards through the windshield)
+    cabMin = min(tris(cab), int(T[0] * 0.12))
+    if tris(lp) > capL * 1.08:
+        decimate(lp, capL)
+        transfer_normals(lp, body)
+    if tris(tri) > capE * 1.08:
+        decimate(tri, capE)
+        transfer_normals(tri, body)
+    left = T[0] - nG - tris(lp) - tris(tri)
+    tp = tris(pp)
+    pb = min(tp, max(int(T[0] * 0.35), int(CFG.get('paintTris', 0)) or 0, left - cabMin))
+    if tp > pb * 1.08:
+        decimate(pp, pb)
+        transfer_normals(pp, body)
+    cb = max(cabMin, T[0] - nG - tris(lp) - tris(tri) - tris(pp))
+    if tris(cab) > cb * 1.08:
+        decimate(cab, cb)
+        transfer_normals(cab, body)
+    log('lod0 split', {'paint': tris(pp), 'glass': nG, 'lamp': tris(lp), 'trim': tris(tri), 'cabin': tris(cab)})
+    b0 = join([pp, gl, lp, tri, cab], 'body0')
+else:
+    tp, tr_ = tris(pp), tris(rest) + tris(gl)
+    pb = min(tp, max(int(T[0] * 0.8), int(CFG.get('paintTris', 0)) or 0, T[0] - tr_))
+    if tp > pb * 1.08:
+        decimate(pp, pb)
+        transfer_normals(pp, body)
+    rb_ = T[0] - tris(pp) - tris(gl)
+    if tris(rest) > rb_ * 1.08:
+        decimate(rest, max(rb_, int(T[0] * 0.3)))
+        transfer_normals(rest, body)
+    b0 = join([pp, gl, rest], 'body0')
 b1 = dup(b0, 'body1')
 inset = 0.16
 def inner(f, cl):
@@ -1505,7 +1804,8 @@ def decimate_slots(o, target, name):
             md = q.modifiers.new('t', 'TRIANGULATE'); bpy.ops.object.modifier_apply(modifier='t')
         else:
             b_ = bmesh.new(); b_.from_mesh(q.data); bmesh.ops.remove_doubles(b_, verts=b_.verts, dist=0.0006); b_.to_mesh(q.data); b_.free()
-            share = {0: 0.55, 2: 0.37, 3: 0.08}[si]
+            # (gentleTrim: lamps 8 -> 16 % of the LOD1 budget, so lamp outlines hold at mid range too)
+            share = ({0: 0.47, 2: 0.37, 3: 0.16} if GENTLE else {0: 0.55, 2: 0.37, 3: 0.08})[si]
             decimate(q, max(60, int(target * share)))
         # collapse spikes: faces reaching outside LOD0's box (+3 cm) or with an edge longer than 1.4 m are dropped
         b_ = bmesh.new(); b_.from_mesh(q.data)
@@ -1531,6 +1831,25 @@ b2 = decimate_slots(b2, T[2], 'body2'); smooth(b2, 45)
 w0 = dup(whl, 'wheel0'); decimate(w0, WT[0])
 if tris(whl) > WT[0] * 1.08: transfer_normals(w0, whl)
 w1 = dup(w0, 'wheel1'); decimate(w1, WT[1]); transfer_normals(w1, whl)
+# Nov 21 (user: suv13's tires "completely screwed up" a few meters away): the collapse tore its wheel LOD1 into shards
+# (1.2 x 2.0 m, the wheel is 0.67 m). A LOD1 that outgrows LOD0's box is redone with twice the triangles, then LOD0 is used.
+def _wbox(o):
+    return max(o.dimensions)
+for _try in range(3):
+    if _wbox(w1) <= _wbox(w0) * 1.05: break
+    log('wheel1 torn', round(_wbox(w1), 3), 'vs', round(_wbox(w0), 3), 'retry', _try)
+    bpy.data.objects.remove(w1, do_unlink=True)
+    w1 = dup(w0, 'wheel1')
+    if _try < 2: decimate(w1, WT[1] * (2 ** (_try + 1))); transfer_normals(w1, whl)
+# coplanar duplicate layers baked out of LOD0 / LOD1 (layers_bake.py, the game's load-time rule run offline: the manifest
+# flag layersBaked lets the game skip its own pass). cfg bakeLayers: false = leave them for the game.
+LAYERS_BAKED = 0
+if CFG.get('bakeLayers', True):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from layers_bake import bake_layers
+    bake_layers(b0, log)
+    bake_layers(b1, log)
+    LAYERS_BAKED = 1
 outs = [b0, b1, b2, w0, w1]
 if whlR:
     wr0 = dup(whlR, 'wheelR0'); decimate(wr0, WT[0]); wr1 = dup(wr0, 'wheelR1'); decimate(wr1, WT[1]); outs += [wr0, wr1]
@@ -1606,6 +1925,7 @@ man = {
     'tris': {'src': raw, 'lod0': tris(b0), 'lod1': tris(b1), 'lod2': tris(b2), 'wheel0': tris(w0), 'wheel1': tris(w1)},
     'hull': [round(float(x), 3) for p in hull for x in g(p)],
     'cfg': CFG, 'wheelDonor': CFG.get('wheelDonor'),
+    'layersBaked': LAYERS_BAKED,
 }
 # ------------------------------------------------------------------ export
 out = os.path.join(OUTDIR, KEY + '.glb')

@@ -14,6 +14,7 @@ export function buildKeysLots(game, api) {
     THREE,
     spot,
     place,
+    placeLib,
     placePicnic,
     placeBreak,
     boxCol,
@@ -26,7 +27,10 @@ export function buildKeysLots(game, api) {
   const H = spot.streetHeading ?? spot.heading ?? 0,
     cH = Math.cos(H),
     sH = Math.sin(H);
-  const toW = (lx, lz) => [spot.x + lx * cH + lz * sH, spot.z - lx * sH + lz * cH];
+  const toW = (lx, lz) => [
+    spot.x + lx * cH + lz * sH,
+    spot.z - lx * sH + lz * cH,
+  ];
   const out = { lots: [], docks: 0, extras: 0 };
   const lib = loadKeysModels(THREE, [
     'fence_rustic',
@@ -72,7 +76,10 @@ export function buildKeysLots(game, api) {
       }
       if (
         (road || wet > (L.stilt ? 3 : 0)) &&
-        !(typeof location !== 'undefined' && /[?&]mapfix=0\b/.test(location.search))
+        !(
+          typeof location !== 'undefined' &&
+          /[?&]mapfix=0\b/.test(location.search)
+        )
       ) {
         (out.skipped ||= []).push(L.id);
         continue;
@@ -124,7 +131,10 @@ export function buildKeysLots(game, api) {
             'dock',
             new THREE.Matrix4().compose(
               new THREE.Vector3(ex, ey + 0.78, ez),
-              new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), eh + Math.PI),
+              new THREE.Quaternion().setFromAxisAngle(
+                new THREE.Vector3(0, 1, 0),
+                eh + Math.PI,
+              ),
               new THREE.Vector3(1, 1, 1),
             ),
             { tint: [1, 1, 1] },
@@ -136,7 +146,15 @@ export function buildKeysLots(game, api) {
           [0.6, 0.1, -0.2],
         ]) {
           const [cx, cz] = at(e.u + du, e.v + dv);
-          placeBreak(chair(K, r), cx, groundY(cx, cz), cz, eh + a, [0.3, 0.45, 0.3], 'fence');
+          placeBreak(
+            chair(K, r),
+            cx,
+            groundY(cx, cz),
+            cz,
+            eh + a,
+            [0.3, 0.45, 0.3],
+            'fence',
+          );
         }
       } else if (e.k === 'kayaks') {
         for (let i = 0; i < 2; i++) {
@@ -152,8 +170,22 @@ export function buildKeysLots(game, api) {
       } else if (e.k === 'crabTraps') place(K.crabTrapStack(r), ex, ey, ez, eh);
       else if (e.k === 'buoys') place(K.buoyPile(r), ex, ey, ez, eh);
       else if (e.k === 'propane') {
-        place(K.propaneTank(), ex, ey, ez, eh);
-        boxCol(ex, ey + 0.5, ez, 0.4, 0.5, 0.9, eh);
+        // libswap (Nov 21): the user's propane cylinder (Propane 2, street/propane_tank.glb: 30 lb, 0.62 m) as a pair
+        if (placeLib) {
+          for (const d of [-0.22, 0.22])
+            placeLib(
+              'propane_tank',
+              () => K.propaneTank(),
+              ex + Math.cos(eh) * d,
+              ey - 0.01,
+              ez - Math.sin(eh) * d,
+              eh + d * 3,
+            );
+          boxCol(ex, ey + 0.31, ez, 0.42, 0.31, 0.21, eh);
+        } else {
+          place(K.propaneTank(), ex, ey, ez, eh);
+          boxCol(ex, ey + 0.5, ez, 0.4, 0.5, 0.9, eh);
+        }
       } else if (e.k === 'picnic') {
         if (placePicnic) {
           placePicnic(ex, ey, ez, eh);
@@ -164,12 +196,25 @@ export function buildKeysLots(game, api) {
         }
       } // r4-library: the user's picnic table
       else if (e.k === 'grill') {
-        place(grill(K), ex, ey, ez, eh);
-        cylCol(ex, ey + 0.45, ez, 0.45, 0.32);
+        // libswap (Nov 21): the user's kettle grill (Grill 1, street/grill_kettle.glb: 1.0 m on its legs and wheels)
+        if (placeLib)
+          placeLib('grill_kettle', () => grill(K), ex, ey - 0.01, ez, eh);
+        else place(grill(K), ex, ey, ez, eh);
+        cylCol(ex, ey + 0.5, ez, 0.5, 0.3);
       } else if (e.k === 'rocks') {
         for (let i = -3; i <= 3; i++) {
-          const [cx, cz] = at(e.u + i * 1.2 + (r() - 0.5) * 0.3, e.v + (r() - 0.5) * 0.4);
-          place(K.coralRock(r), cx, groundY(cx, cz) - 0.05, cz, r() * 6.28, 0.45 + r() * 0.3);
+          const [cx, cz] = at(
+            e.u + i * 1.2 + (r() - 0.5) * 0.3,
+            e.v + (r() - 0.5) * 0.4,
+          );
+          place(
+            K.coralRock(r),
+            cx,
+            groundY(cx, cz) - 0.05,
+            cz,
+            r() * 6.28,
+            0.45 + r() * 0.3,
+          );
         }
       } else if (e.k === 'fence') {
         const A = at(e.u, e.v),
@@ -252,7 +297,9 @@ export function buildKeysLots(game, api) {
     W = game.world,
     rapCyl = (x, y, z, h, r2) => {
       try {
-        W.createCollider(RAP.ColliderDesc.cylinder(h / 2, r2).setTranslation(x, y, z));
+        W.createCollider(
+          RAP.ColliderDesc.cylinder(h / 2, r2).setTranslation(x, y, z),
+        );
       } catch (e) {
         /* */
       }
@@ -266,7 +313,10 @@ export function buildKeysLots(game, api) {
     if (!dim) continue;
     if (
       isWater(x0, z0) &&
-      !(typeof location !== 'undefined' && /[?&]mapfix=0\b/.test(location.search))
+      !(
+        typeof location !== 'undefined' &&
+        /[?&]mapfix=0\b/.test(location.search)
+      )
     ) {
       out.docksSkipped = (out.docksSkipped || 0) + 1;
       continue;
@@ -281,7 +331,14 @@ export function buildKeysLots(game, api) {
     boxCol(cx, deckY - 0.1, cz, dim[0] / 2 - 0.15, 0.1, L / 2, h);
     {
       const [lx, lz] = [x0 + dx * (land - 0.3), z0 + dz * (land - 0.3)];
-      place(K.coralRock(K.rng(Math.abs(Dk.x | 0) + 3)), lx, groundY(lx, lz) - 0.3, lz, h, 1.5); // a sand-and-rock bank meets the boards
+      place(
+        K.coralRock(K.rng(Math.abs(Dk.x | 0) + 3)),
+        lx,
+        groundY(lx, lz) - 0.3,
+        lz,
+        h,
+        1.5,
+      ); // a sand-and-rock bank meets the boards
       for (const s2 of [-1, 1]) {
         const ox = Math.cos(h) * s2 * (dim[0] / 2 + 0.4),
           oz = -Math.sin(h) * s2 * (dim[0] / 2 + 0.4);
@@ -304,7 +361,10 @@ export function buildKeysLots(game, api) {
         'dock',
         new THREE.Matrix4().compose(
           new THREE.Vector3(cx, deckY, cz),
-          new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), h),
+          new THREE.Quaternion().setFromAxisAngle(
+            new THREE.Vector3(0, 1, 0),
+            h,
+          ),
           new THREE.Vector3(1, 1, 1),
         ),
         { tint: [1, 1, 1] },
@@ -329,7 +389,10 @@ export function buildKeysLots(game, api) {
           z: z0 + dz * a - Math.sin(h) * off,
           h: h + (b.side > 0 ? 0.05 : Math.PI - 0.05),
           ph: (Dk.x * 0.37) % 6.28,
-          cleat: [x0 + dx * a + Math.cos(h) * (off * 0.5), z0 + dz * a - Math.sin(h) * (off * 0.5)],
+          cleat: [
+            x0 + dx * a + Math.cos(h) * (off * 0.5),
+            z0 + dz * a - Math.sin(h) * (off * 0.5),
+          ],
         });
       }
     });
@@ -345,7 +408,11 @@ export function buildKeysLots(game, api) {
       m.raycast = () => {};
       // r2-art: weathered library wood (rustic fence, piers) reads semi-gloss at its stock 0.5; bare outdoor boards sit at 0.75-0.85
       const mt = m.material;
-      if (mt && /wood|plank|pier|fence|pole/i.test(mt.name || '') && !mt.userData.r2Rough) {
+      if (
+        mt &&
+        /wood|plank|pier|fence|pole/i.test(mt.name || '') &&
+        !mt.userData.r2Rough
+      ) {
         mt.userData.r2Rough = true;
         mt.roughness = Math.max(mt.roughness ?? 1, 0.82);
         mt.metalness = 0;
@@ -400,7 +467,9 @@ export function buildKeysLots(game, api) {
             .add(new THREE.Vector3(0, -0.3 * 4 * t2 * (1 - t2), 0)),
         );
       }
-      lineGeos.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.012, 4));
+      lineGeos.push(
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.012, 4),
+      );
     }
     const ims = [];
     for (const { p, list } of Object.values(byKind))
@@ -415,7 +484,9 @@ export function buildKeysLots(game, api) {
         ims.push(im);
       }
     if (lineGeos.length) {
-      const lg = mergeGeometries(lineGeos.map((g) => (g.index ? g.toNonIndexed() : g)));
+      const lg = mergeGeometries(
+        lineGeos.map((g) => (g.index ? g.toNonIndexed() : g)),
+      );
       const line = new THREE.Mesh(
         lg,
         new THREE.MeshStandardMaterial({ color: 0xcfc4a2, roughness: 0.9 }),
@@ -434,7 +505,11 @@ export function buildKeysLots(game, api) {
             'YXZ',
           );
           qq.setFromEuler(ee);
-          mm.compose(pv.set(b.x, b.y0 + Math.sin(tt * 0.9 + b.ph) * 0.035, b.z), qq, one);
+          mm.compose(
+            pv.set(b.x, b.y0 + Math.sin(tt * 0.9 + b.ph) * 0.035, b.z),
+            qq,
+            one,
+          );
           im.setMatrixAt(i, mm);
         });
         im.instanceMatrix.needsUpdate = true;
@@ -453,8 +528,13 @@ export function buildKeysLots(game, api) {
     if (!V?.spawnParked) return false;
     for (const c of out.cars || []) {
       const key =
-        { sedan: 'sedan', suv: 'suv', pickup: 'pickup', van: 'van', compact: 'compact' }[c.kind] ||
-        'sedan';
+        {
+          sedan: 'sedan',
+          suv: 'suv',
+          pickup: 'pickup',
+          van: 'van',
+          compact: 'compact',
+        }[c.kind] || 'sedan';
       const look = {
         faded: [0xb8b4a8, 0.55],
         work: [0xd8d6d0, 0.7],
@@ -484,7 +564,9 @@ export function buildKeysLots(game, api) {
     const c = new THREE.Vector3(spot.x, 0, spot.z);
     game.updaters?.push(() => {
       const cam = game.camera;
-      if (cam) group.visible = Math.hypot(cam.position.x - c.x, cam.position.z - c.z) < 450;
+      if (cam)
+        group.visible =
+          Math.hypot(cam.position.x - c.x, cam.position.z - c.z) < 450;
     });
   }
   game.keysLots = out;
@@ -515,7 +597,16 @@ function grill(K) {
   p.cyl(0, 0.78, 0, 0.3, 0.32, S.rustPaint, 0x1d1d1d);
   p.cyl(0, 0.97, 0, 0.27, 0.08, S.rustPaint, 0x1d1d1d);
   for (const a of [0, 2.09, 4.19])
-    p.box(Math.cos(a) * 0.2, 0.33, Math.sin(a) * 0.2, 0.03, 0.66, 0.03, S.galv, 0x8a8a8a);
+    p.box(
+      Math.cos(a) * 0.2,
+      0.33,
+      Math.sin(a) * 0.2,
+      0.03,
+      0.66,
+      0.03,
+      S.galv,
+      0x8a8a8a,
+    );
   return p.build();
 }
 
@@ -546,8 +637,12 @@ function trailer(K, L) {
   p.cyl(0.18, 0.3, L * 0.42 + 1.3, 0.04, 0.6, S.galv, 0xa0a0a0, { lo: 1 });
   p.box(0, 0.38, -0.6, 1.9, 0.08, 0.08, S.galv, 0xa0a4a8);
   for (const s of [-1, 1]) {
-    p.cyl(s * 0.98, 0.33, -0.6, 0.33, 0.2, S.rubber, 0x1c1c1c, { rz: Math.PI / 2 });
-    p.cyl(s * 1.0, 0.33, -0.6, 0.16, 0.21, S.galv, 0xc0c0c0, { rz: Math.PI / 2 });
+    p.cyl(s * 0.98, 0.33, -0.6, 0.33, 0.2, S.rubber, 0x1c1c1c, {
+      rz: Math.PI / 2,
+    });
+    p.cyl(s * 1.0, 0.33, -0.6, 0.16, 0.21, S.galv, 0xc0c0c0, {
+      rz: Math.PI / 2,
+    });
     p.box(s * 0.98, 0.72, -0.6, 0.34, 0.04, 0.95, S.rustPaint, 0x8a8a8a);
   }
   p.box(0, 1.0, L * 0.42 + 0.2, 0.08, 0.6, 0.08, S.galv, G); // winch post

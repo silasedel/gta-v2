@@ -25,7 +25,11 @@ export const BUSINESS_TYPES = {
       tunnel: { name: 'Automatic wash tunnel', cost: 48000, capacity: 0.7 },
       detailing: { name: 'Detailing bay', cost: 28000, ticket: 0.35 },
       cameras: { name: 'Camera system', cost: 9000, security: 0.25 },
-      office: { name: 'Back office (daily bank deposits)', cost: 15000, autoDeposit: true },
+      office: {
+        name: 'Back office (daily bank deposits)',
+        cost: 15000,
+        autoDeposit: true,
+      },
       signage: { name: 'Roadside pylon sign', cost: 12000, demand: 0.15 },
     },
   },
@@ -46,9 +50,18 @@ export const BUSINESS_TYPES = {
     upgrades: {
       lift: { name: 'Two more lifts', cost: 52000, capacity: 0.6 },
       paint: { name: 'Paint booth', cost: 78000, ticket: 0.4 },
-      diagnostics: { name: 'Diagnostic rig', cost: 21000, ticket: 0.12, demand: 0.1 },
+      diagnostics: {
+        name: 'Diagnostic rig',
+        cost: 21000,
+        ticket: 0.12,
+        demand: 0.1,
+      },
       cameras: { name: 'Camera system', cost: 9000, security: 0.25 },
-      office: { name: 'Back office (daily bank deposits)', cost: 15000, autoDeposit: true },
+      office: {
+        name: 'Back office (daily bank deposits)',
+        cost: 15000,
+        autoDeposit: true,
+      },
     },
   },
   restaurant: {
@@ -67,10 +80,19 @@ export const BUSINESS_TYPES = {
     pull: (d) => 0.55 + 0.45 * d.income + 0.4 * d.tourist,
     upgrades: {
       patio: { name: 'Patio seating', cost: 46000, capacity: 0.4, demand: 0.1 },
-      kitchen: { name: 'Kitchen refit', cost: 88000, capacity: 0.35, ticket: 0.1 },
+      kitchen: {
+        name: 'Kitchen refit',
+        cost: 88000,
+        capacity: 0.35,
+        ticket: 0.1,
+      },
       bar: { name: 'Full bar', cost: 54000, ticket: 0.28 },
       cameras: { name: 'Camera system', cost: 9000, security: 0.2 },
-      office: { name: 'Back office (daily bank deposits)', cost: 15000, autoDeposit: true },
+      office: {
+        name: 'Back office (daily bank deposits)',
+        cost: 15000,
+        autoDeposit: true,
+      },
     },
   },
   marina: {
@@ -88,11 +110,34 @@ export const BUSINESS_TYPES = {
     weekend: 1.9,
     pull: (d) => 0.5 + 0.7 * d.income + 0.3 * d.tourist,
     upgrades: {
-      fuel_dock: { name: 'Second fuel dock', cost: 120000, capacity: 0.4, ticket: 0.1 },
-      dry_stack: { name: 'Dry-stack storage', cost: 310000, demand: 0.35, ticket: 0.15 },
-      rentals: { name: 'Boat and jet ski rentals', cost: 165000, ticket: 0.3, demand: 0.2 },
-      security: { name: 'Gate, cameras and night watch', cost: 42000, security: 0.35 },
-      office: { name: 'Harbor office (daily bank deposits)', cost: 20000, autoDeposit: true },
+      fuel_dock: {
+        name: 'Second fuel dock',
+        cost: 120000,
+        capacity: 0.4,
+        ticket: 0.1,
+      },
+      dry_stack: {
+        name: 'Dry-stack storage',
+        cost: 310000,
+        demand: 0.35,
+        ticket: 0.15,
+      },
+      rentals: {
+        name: 'Boat and jet ski rentals',
+        cost: 165000,
+        ticket: 0.3,
+        demand: 0.2,
+      },
+      security: {
+        name: 'Gate, cameras and night watch',
+        cost: 42000,
+        security: 0.35,
+      },
+      office: {
+        name: 'Harbor office (daily bank deposits)',
+        cost: 20000,
+        autoDeposit: true,
+      },
     },
   },
   convenience: {
@@ -106,7 +151,8 @@ export const BUSINESS_TYPES = {
     serving: ['cashier'],
     roles: { cashier: 13, stocker: 12, manager: 22 },
     cashShare: 0.6,
-    curve: (h) => 0.3 + 0.7 * bump(h, 8, 1.5) + bump(h, 18, 2.5) + 0.4 * bump(h, 23, 1.5),
+    curve: (h) =>
+      0.3 + 0.7 * bump(h, 8, 1.5) + bump(h, 18, 2.5) + 0.4 * bump(h, 23, 1.5),
     weekend: 1.1,
     pull: (d) => 0.7 + 0.2 * d.tourist + 0.3 * d.nightlife,
     upgrades: {},
@@ -130,17 +176,35 @@ export const BUSINESS_TYPES = {
     pull: (d) => 0.35 + 0.3 * d.income + 0.5 * d.nightlife + 0.3 * d.tourist,
     upgrades: {
       sound: { name: 'Sound and lighting rig', cost: 190000, demand: 0.3 },
-      vip: { name: 'VIP tables and bottle service', cost: 240000, ticket: 0.45 },
+      vip: {
+        name: 'VIP tables and bottle service',
+        cost: 240000,
+        ticket: 0.45,
+      },
       second_bar: { name: 'Second bar', cost: 95000, capacity: 0.5 },
-      security: { name: 'Door scanners and cameras', cost: 60000, security: 0.3 },
-      office: { name: 'Back office (daily bank deposits)', cost: 25000, autoDeposit: true },
+      security: {
+        name: 'Door scanners and cameras',
+        cost: 60000,
+        security: 0.3,
+      },
+      office: {
+        name: 'Back office (daily bank deposits)',
+        cost: 25000,
+        autoDeposit: true,
+      },
     },
   },
 };
 
 // v2.1: every business also has three upgrade lines in two tiers (tier 2 needs tier 1): staff, security, decor.
 const TIERS = {
-  staff_1: { line: 'staff', tier: 1, name: 'Extra shift crew', costK: 0.06, capacity: 0.35 },
+  staff_1: {
+    line: 'staff',
+    tier: 1,
+    name: 'Extra shift crew',
+    costK: 0.06,
+    capacity: 0.35,
+  },
   staff_2: {
     line: 'staff',
     tier: 2,
@@ -149,7 +213,13 @@ const TIERS = {
     capacity: 0.4,
     ticket: 0.08,
   },
-  security_1: { line: 'security', tier: 1, name: 'Cameras and alarm', costK: 0.04, security: 0.25 },
+  security_1: {
+    line: 'security',
+    tier: 1,
+    name: 'Cameras and alarm',
+    costK: 0.04,
+    security: 0.25,
+  },
   security_2: {
     line: 'security',
     tier: 2,
@@ -157,8 +227,21 @@ const TIERS = {
     costK: 0.09,
     security: 0.3,
   },
-  decor_1: { line: 'decor', tier: 1, name: 'Fresh paint and signage', costK: 0.05, demand: 0.15 },
-  decor_2: { line: 'decor', tier: 2, name: 'Full remodel', costK: 0.11, demand: 0.2, ticket: 0.12 },
+  decor_1: {
+    line: 'decor',
+    tier: 1,
+    name: 'Fresh paint and signage',
+    costK: 0.05,
+    demand: 0.15,
+  },
+  decor_2: {
+    line: 'decor',
+    tier: 2,
+    name: 'Full remodel',
+    costK: 0.11,
+    demand: 0.2,
+    ticket: 0.12,
+  },
 };
 for (const [typeKey, T] of Object.entries(BUSINESS_TYPES)) {
   for (const [k, u] of Object.entries(TIERS)) {
@@ -353,9 +436,12 @@ export function createBusiness(sys) {
     for (const role of [...keep, T.serving[0]])
       b.staff.push(makePerson(b, role, 'inherit' + b.staff.length, 0.45));
     S.owned.push(b);
-    if (b.propertyId && sys.property.get(b.propertyId)) sys.property.grant(b.propertyId, 'owned');
+    if (b.propertyId && sys.property.get(b.propertyId))
+      sys.property.grant(b.propertyId, 'owned');
     sys.stats?.add('businessesBought', 1);
-    sys.stats?.log(`Bought ${b.name} for ${fmtMoney(l.price)}`, { kind: 'business' });
+    sys.stats?.log(`Bought ${b.name} for ${fmtMoney(l.price)}`, {
+      kind: 'business',
+    });
     sys.news?.post({
       kind: 'business',
       headline: `${b.name} changes hands`,
@@ -371,7 +457,11 @@ export function createBusiness(sys) {
     const b = biz(id);
     if (!b) return { ok: false, reason: 'not_owned' };
     const proceeds = Math.round(value(b) * 0.9) + Math.round(b.safe);
-    sys.wallet.earn(proceeds, { category: 'business', memo: `Sold ${b.name}`, method: 'deposit' });
+    sys.wallet.earn(proceeds, {
+      category: 'business',
+      memo: `Sold ${b.name}`,
+      method: 'deposit',
+    });
     if (b.loanId) sys.bank.loans.payOff(b.loanId);
     S.owned.splice(S.owned.indexOf(b), 1);
     emit('businessSold', { id, proceeds });
@@ -413,7 +503,10 @@ export function createBusiness(sys) {
       const role = roles[Math.floor(hash01('ar', b.id, day, i) * roles.length)];
       const p = makePerson({ ...b, sseq: 0 }, role, `app:${day}:${i}`);
       p.id = `A${day}_${i}`;
-      if (!b.staff.some((s) => s.name === p.name) && !(b.hiredApps || []).includes(p.id))
+      if (
+        !b.staff.some((s) => s.name === p.name) &&
+        !(b.hiredApps || []).includes(p.id)
+      )
         out.push(p);
     }
     return out;
@@ -424,7 +517,12 @@ export function createBusiness(sys) {
     const a = B.applicants(id).find((x) => x.id === applicantId);
     if (!a) return { ok: false, reason: 'no_applicant' };
     if (b.staff.length >= 24) return { ok: false, reason: 'full' };
-    const p = { ...a, id: 'S' + ++b.sseq, morale: 0.7, hiredDay: Math.floor(now() / DAY) + 1 };
+    const p = {
+      ...a,
+      id: 'S' + ++b.sseq,
+      morale: 0.7,
+      hiredDay: Math.floor(now() / DAY) + 1,
+    };
     b.staff.push(p);
     (b.hiredApps ||= []).push(applicantId);
     if (b.hiredApps.length > 12) b.hiredApps.shift();
@@ -437,7 +535,10 @@ export function createBusiness(sys) {
     if (i < 0) return { ok: false, reason: 'no_staff' };
     const [p] = b.staff.splice(i, 1);
     for (const s of b.staff)
-      s.morale = clamp(s.morale - (p.trait === 'lazy' || p.trait === 'sticky_fingers' ? 0 : 0.04)); // firing a good worker rattles the rest
+      s.morale = clamp(
+        s.morale -
+          (p.trait === 'lazy' || p.trait === 'sticky_fingers' ? 0 : 0.04),
+      ); // firing a good worker rattles the rest
     emit('staffFired', { id, staff: p });
     return { ok: true };
   };
@@ -471,7 +572,8 @@ export function createBusiness(sys) {
     const u = b && BUSINESS_TYPES[b.type].upgrades[key];
     if (!u) return { ok: false, reason: 'no_upgrade' };
     if (b.upgrades[key]) return { ok: false, reason: 'already_built' };
-    if (u.tier === 2 && !b.upgrades[u.line + '_1']) return { ok: false, reason: 'needs_tier_1' };
+    if (u.tier === 2 && !b.upgrades[u.line + '_1'])
+      return { ok: false, reason: 'needs_tier_1' };
     const cost = B.upgradeCost(id, key);
     const pay = sys.wallet.pay(cost, {
       to: 'Contractor',
@@ -490,7 +592,9 @@ export function createBusiness(sys) {
       0,
     );
   const hasUp = (b, field) =>
-    Object.keys(b.upgrades).some((k) => BUSINESS_TYPES[b.type].upgrades[k]?.[field]);
+    Object.keys(b.upgrades).some(
+      (k) => BUSINESS_TYPES[b.type].upgrades[k]?.[field],
+    );
   function capacity(b) {
     const T = BUSINESS_TYPES[b.type];
     let c = 0;
@@ -515,7 +619,11 @@ export function createBusiness(sys) {
     );
   const schedule = (b) =>
     b.hoursOverride ||
-    sys.economy.hours.forShop({ type: BUSINESS_TYPES[b.type].hours, id: b.id, always: false });
+    sys.economy.hours.forShop({
+      type: BUSINESS_TYPES[b.type].hours,
+      id: b.id,
+      always: false,
+    });
   const isOpen = (b, t = now()) =>
     t >= b.closedUntil &&
     b.staff.some((s) => BUSINESS_TYPES[b.type].serving.includes(s.role)) &&
@@ -571,7 +679,8 @@ export function createBusiness(sys) {
       row.cogs += cogs;
       cost += wages + cogs;
       // reputation drifts toward how well people are served for the price
-      const avgSkill = b.staff.reduce((s, p) => s + p.skill, 0) / b.staff.length,
+      const avgSkill =
+          b.staff.reduce((s, p) => s + p.skill, 0) / b.staff.length,
         avgMorale = b.staff.reduce((s, p) => s + p.morale, 0) / b.staff.length;
       const target = clamp(
         0.25 +
@@ -582,7 +691,9 @@ export function createBusiness(sys) {
       );
       b.reputation = clamp(b.reputation + (target - b.reputation) * 0.012);
       // skimming: unhappy or light-fingered staff without a manager watching
-      const managed = b.staff.some((s) => s.role === 'manager' || s.role === 'harbormaster');
+      const managed = b.staff.some(
+        (s) => s.role === 'manager' || s.role === 'harbormaster',
+      );
       for (const p of b.staff) {
         const risk =
           (p.trait === 'sticky_fingers' ? 0.012 : p.morale < 0.3 ? 0.005 : 0) *
@@ -595,7 +706,8 @@ export function createBusiness(sys) {
         }
       }
       // overworked crews lose heart
-      if (demand > cap * 1.2) for (const p of b.staff) p.morale = clamp(p.morale - 0.002);
+      if (demand > cap * 1.2)
+        for (const p of b.staff) p.morale = clamp(p.morale - 0.002);
     }
     b.safe += revenue - cost;
   }
@@ -620,8 +732,15 @@ export function createBusiness(sys) {
         b.reputation = clamp(b.reputation - 0.05);
       }
     }
-    row.profit = row.revenue + row.laundered * 0.85 - row.wages - row.cogs - row.fixed - row.stolen;
-    for (const k of Object.keys(row)) if (k !== 'day') row[k] = Math.round(row[k] * 100) / 100;
+    row.profit =
+      row.revenue +
+      row.laundered * 0.85 -
+      row.wages -
+      row.cogs -
+      row.fixed -
+      row.stolen;
+    for (const k of Object.keys(row))
+      if (k !== 'day') row[k] = Math.round(row[k] * 100) / 100;
     b.history.push(row);
     if (b.history.length > 30) b.history.shift();
     b.lifetime.revenue += row.revenue;
@@ -673,7 +792,10 @@ export function createBusiness(sys) {
       sec = security(b),
       rate = sys.settingsStore?.difficulty.raidRate ?? 1;
     const chance =
-      (0.015 + 0.09 * d.crime) * clamp(0.3 + b.safe / 20000, 0.3, 1.6) * (1 - sec) * rate;
+      (0.015 + 0.09 * d.crime) *
+      clamp(0.3 + b.safe / 20000, 0.3, 1.6) *
+      (1 - sec) *
+      rate;
     if (
       !b.raid &&
       dayNum - b.lastRaidDay >= 3 &&
@@ -765,13 +887,17 @@ export function createBusiness(sys) {
       const defended =
         res.defended !== undefined
           ? !!res.defended
-          : hash01('def', b.id, b.lastRaidDay) < security(b) * (1.2 - r.strength);
+          : hash01('def', b.id, b.lastRaidDay) <
+            security(b) * (1.2 - r.strength);
       let lost = 0;
       if (!defended) {
-        lost = Math.round(Math.max(0, b.safe) * (0.4 + 0.4 * r.strength) * 100) / 100;
+        lost =
+          Math.round(Math.max(0, b.safe) * (0.4 + 0.4 * r.strength) * 100) /
+          100;
         b.safe -= lost;
         b.reputation = clamp(b.reputation - 0.08);
-        b.closedUntil = now() + (res.damage !== undefined ? num(res.damage) : 0.5) * 24 * 60;
+        b.closedUntil =
+          now() + (res.damage !== undefined ? num(res.damage) : 0.5) * 24 * 60;
         for (const p of b.staff) p.morale = clamp(p.morale - 0.12);
         sys.news?.post({
           kind: 'crime',

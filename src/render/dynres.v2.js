@@ -40,14 +40,16 @@ export async function initV2(game) {
     },
     set(cfg = {}) {
       if (Number.isFinite(cfg.min)) D.min = Math.max(0.5, Math.min(1, cfg.min));
-      if (Number.isFinite(cfg.max)) D.max = Math.max(D.min, Math.min(1, cfg.max));
+      if (Number.isFinite(cfg.max))
+        D.max = Math.max(D.min, Math.min(1, cfg.max));
       if (Number.isFinite(cfg.targetMs)) D.targetMs = cfg.targetMs;
       D.floor = D.min;
       D.scale = Math.min(D.max, Math.max(D.min, D.scale));
     },
     pick,
   });
-  if (qs.get('dynresTarget')) D.targetMs = 1000 / Math.max(10, +qs.get('dynresTarget'));
+  if (qs.get('dynresTarget'))
+    D.targetMs = 1000 / Math.max(10, +qs.get('dynresTarget'));
   if (qs.get('dynresMin')) D.set({ min: +qs.get('dynresMin') });
 
   let timerOk = true;
@@ -55,7 +57,11 @@ export async function initV2(game) {
     const gl = game.renderer.getContext(),
       dbg = gl.getExtension('WEBGL_debug_renderer_info');
     timerOk = !/Metal/i.test(
-      String(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)),
+      String(
+        dbg
+          ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)
+          : gl.getParameter(gl.RENDERER),
+      ),
     );
   } catch (e) {
     timerOk = false;

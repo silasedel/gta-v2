@@ -44,7 +44,13 @@ import {
   randomLane,
 } from './roadnet.js';
 import { createCharacter } from '../player/characterModel.js';
-import { createSkids, createScreech, createSmoke, createShards, playImpact } from './skids.js';
+import {
+  createSkids,
+  createScreech,
+  createSmoke,
+  createShards,
+  playImpact,
+} from './skids.js';
 import {
   addExternalModel,
   hasExternalModel,
@@ -60,10 +66,11 @@ import { RARE_PLACEMENTS } from './glb/placements.js';
 import { createUtilitySpots } from './glb/spots.js';
 import { createShapeVehicle } from './physics/suspension.js'; // r2-physics (carphys 2)
 import { WEATHER_U } from '../render/wetSurfaces.js'; // r2-physics: wet-road grip
+import { CAR_LIGHTS_V2, createCarLights } from './lights/carLights.js';
 
 const PALETTE = [
-  0xff6a2b, 0x1fb5b0, 0x173b8f, 0xeeeeea, 0x101214, 0xa9aeb4, 0xb3121b, 0x7c2fbf, 0x2f6d3a,
-  0xf0b62a, 0x5a6470, 0xd9447a, 0x0e5e7a, 0xe7dcc4,
+  0xff6a2b, 0x1fb5b0, 0x173b8f, 0xeeeeea, 0x101214, 0xa9aeb4, 0xb3121b,
+  0x7c2fbf, 0x2f6d3a, 0xf0b62a, 0x5a6470, 0xd9447a, 0x0e5e7a, 0xe7dcc4,
 ];
 const UP = new THREE.Vector3(0, 1, 0);
 const _v = new THREE.Vector3(),
@@ -81,7 +88,8 @@ export async function createVehicles(game) {
   const list = [];
   // r2-physics: which car physics runs (1 = Rapier ray-cast controller, 2 = shape-cast suspension); default 1 until verified
   const CARPHYS_Q = /[?&]carphys=(\d)/.exec(globalThis.location?.search || '');
-  const carPhys = () => game.physics?.carphys ?? (CARPHYS_Q ? +CARPHYS_Q[1] : 1);
+  const carPhys = () =>
+    game.physics?.carphys ?? (CARPHYS_Q ? +CARPHYS_Q[1] : 1);
 
   // ------------------------------------------------------------ road network (city.roadGraph or legacy grid)
   const net = buildRoadNet(city);
@@ -95,10 +103,13 @@ export async function createVehicles(game) {
     console.error('[cars] library fleet failed', e);
     fleet = null;
   }
-  const groundY = (x, z, y) => (y != null ? y : (city?.groundHeightAt?.(x, z) ?? 0));
+  const groundY = (x, z, y) =>
+    y != null ? y : (city?.groundHeightAt?.(x, z) ?? 0);
   const isNear = (p, R) =>
     list.some(
-      (v) => v.body && distXZ(v.body.translation(), p) < Math.max(R, (v.spec.L + 5) / 2 + 1.2),
+      (v) =>
+        v.body &&
+        distXZ(v.body.translation(), p) < Math.max(R, (v.spec.L + 5) / 2 + 1.2),
     );
   // footprint test: inflated chassis box vs every existing collider (buildings, props, kerbs above 0.3 m, other cars)
   const _fq = new THREE.Quaternion();
@@ -109,7 +120,10 @@ export async function createVehicles(game) {
         if (v.body === ignoreBody) continue;
         const t = v.body.translation();
         const need = (spec.L + v.spec.L) / 2 + 0.8;
-        if (distXZ(t, pos) < need && Math.abs(t.y - v.groundOff - (pos.y || 0)) < 3) {
+        if (
+          distXZ(t, pos) < need &&
+          Math.abs(t.y - v.groundOff - (pos.y || 0)) < 3
+        ) {
           // lateral separation along our heading's right axis
           const dx = t.x - pos.x,
             dz = t.z - pos.z;
@@ -153,6 +167,18 @@ export async function createVehicles(game) {
       spotWhy = 'budget';
       return false;
     }
+    // perf (Nov 22, ?spotfix=0 = old): the streamed-tile test is a cheap lookup, so it runs before the shape query. It used
+    // to run after it and its refusals were never charged to the budget: trySpecials kept querying spots around the boot
+    // spawn after the player had left (tiles unloaded), ~1 s of Rapier shape queries per 10 s downtown.
+    if (
+      SPOT_FIX &&
+      city?.collidersReadyAt &&
+      !city.collidersReadyAt(pos.x, pos.z)
+    ) {
+      spotWhy = 'tile';
+      spotQ.ms += performance.now() - qNow;
+      return false;
+    }
     try {
       const hh = Math.max(0.3, (spec.roofY - 0.35) / 2);
       _fq.setFromAxisAngle(UP, heading);
@@ -173,11 +199,15 @@ export async function createVehicles(game) {
       }
       if (city?.collidersReadyAt && !city.collidersReadyAt(pos.x, pos.z)) {
         spotWhy = 'tile';
+        if (SPOT_FIX) spotQ.ms += performance.now() - qNow;
         return false;
       }
       // the ground (streamed static colliders) must exist under the spot
       const gh = world.castRay(
-        new RAPIER.Ray({ x: pos.x, y: (pos.y || 0) + 2.5, z: pos.z }, { x: 0, y: -1, z: 0 }),
+        new RAPIER.Ray(
+          { x: pos.x, y: (pos.y || 0) + 2.5, z: pos.z },
+          { x: 0, y: -1, z: 0 },
+        ),
         6,
         true,
         QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS,
@@ -195,6 +225,7 @@ export async function createVehicles(game) {
     return true;
   }
   const spotQ = { t: 0, ms: 0 };
+  const SPOT_FIX = !/[?&]spotfix=0\b/.test(globalThis.location?.search || '');
   let spotWhy = ''; // why spotFree last said no (traffic spawn diagnostics: game.vehicles.trafficDebug.rej)
   const spawnRej = {};
   const rej = (k) => {
@@ -210,7 +241,11 @@ export async function createVehicles(game) {
         rej('lane');
         continue;
       }
-      const pos = new THREE.Vector3(info.x, groundY(info.x, info.z, info.y), info.z);
+      const pos = new THREE.Vector3(
+        info.x,
+        groundY(info.x, info.z, info.y),
+        info.z,
+      );
       if (notInView && spawnVisible(pos)) {
         rej('view');
         continue;
@@ -234,8 +269,15 @@ export async function createVehicles(game) {
     }
     return null;
   }
-  const PARK_KINDS = /residential|living|unclassified|tertiary|secondary|street|service/;
-  function parkedSpot(near, minD, maxD, notInView = false, spec = CAR_TYPES.suv) {
+  const PARK_KINDS =
+    /residential|living|unclassified|tertiary|secondary|street|service/;
+  function parkedSpot(
+    near,
+    minD,
+    maxD,
+    notInView = false,
+    spec = CAR_TYPES.suv,
+  ) {
     for (let i = 0; i < 60; i++) {
       const info = randomLane(net, near, minD, maxD, null, 3);
       if (!info) continue;
@@ -255,7 +297,14 @@ export async function createVehicles(game) {
       }
       if (
         game.placement?.parkOk &&
-        !game.placement.parkOk(pos.x, pos.z, heading, spec?.L || 4.8, spec?.W || 2.0, e)
+        !game.placement.parkOk(
+          pos.x,
+          pos.z,
+          heading,
+          spec?.L || 4.8,
+          spec?.W || 2.0,
+          e,
+        )
       )
         continue; // map audit: no curb spot in a bush or a narrow lane (world/placement.v2.js)
       return { pos, heading, edge: e };
@@ -272,8 +321,9 @@ export async function createVehicles(game) {
     _pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
     _frus.setFromProjectionMatrix(_pm);
     return (
-      _frus.intersectsSphere(new THREE.Sphere(new THREE.Vector3(p.x, 1, p.z), 4)) &&
-      cam.position.distanceTo(p) < 260
+      _frus.intersectsSphere(
+        new THREE.Sphere(new THREE.Vector3(p.x, 1, p.z), 4),
+      ) && cam.position.distanceTo(p) < 260
     );
   }
   // spawn visibility: wider than inView (a margin around the screen, out to the fog), plus a corridor along the player car's
@@ -286,11 +336,18 @@ export async function createVehicles(game) {
       _pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
       _frus.setFromProjectionMatrix(_pm);
       _sph.center.set(p.x, (p.y || 0) + 1, p.z);
-      if (cam.position.distanceTo(_sph.center) < 420 && _frus.intersectsSphere(_sph)) return true;
+      if (
+        cam.position.distanceTo(_sph.center) < 420 &&
+        _frus.intersectsSphere(_sph)
+      )
+        return true;
     }
     let pv = null;
     try {
-      pv = playerCarRef && !playerCarRef.disposed ? playerCarRef.body.linvel() : null;
+      pv =
+        playerCarRef && !playerCarRef.disposed
+          ? playerCarRef.body.linvel()
+          : null;
     } catch (e) {
       pv = null;
     } // (declared further down)
@@ -316,13 +373,19 @@ export async function createVehicles(game) {
   const spot2 = new THREE.SpotLight(0xfff0dc, 0, 45, 0.9, 0.8, 1.4); // wide near fill
   scene.add(spot2);
   scene.add(spot2.target);
+  // per-car lighting profiles (era / type): head / tail / brake / signals / DRL / auto lights, traffic beams, cabin glow
+  const carLights = CAR_LIGHTS_V2 ? createCarLights(scene, game) : null;
 
   const skids = createSkids(scene);
   const screech = createScreech();
   const smoke = createSmoke(scene);
   const shards = createShards(scene);
   const exhaust = createSmoke(scene, 80, { color: 0x9a9894, scale: 0.3 });
-  const fire = createSmoke(scene, 160, { color: 0xff7a1a, additive: true, fire: true });
+  const fire = createSmoke(scene, 160, {
+    color: 0xff7a1a,
+    additive: true,
+    fire: true,
+  });
   const fireLight = new THREE.PointLight(0xff7a2a, 0, 18, 1.5);
   scene.add(fireLight);
   let impactCooldown = 0;
@@ -333,9 +396,19 @@ export async function createVehicles(game) {
     cv.width = 64;
     cv.height = 64;
     const c = cv.getContext('2d');
-    const g = c.createRadialGradient(32, red ? 32 : 24, 0, 32, red ? 32 : 28, red ? 30 : 28);
+    const g = c.createRadialGradient(
+      32,
+      red ? 32 : 24,
+      0,
+      32,
+      red ? 32 : 28,
+      red ? 30 : 28,
+    );
     g.addColorStop(0, red ? 'rgba(255,40,20,0.9)' : 'rgba(255,240,215,1)');
-    g.addColorStop(0.5, red ? 'rgba(255,20,10,0.25)' : 'rgba(255,225,190,0.35)');
+    g.addColorStop(
+      0.5,
+      red ? 'rgba(255,20,10,0.25)' : 'rgba(255,225,190,0.35)',
+    );
     g.addColorStop(1, 'rgba(0,0,0,0)');
     c.fillStyle = g;
     c.fillRect(0, 0, 64, 64);
@@ -477,7 +550,8 @@ export async function createVehicles(game) {
       if (opts.tint != null) look.tint = opts.tint; // window tint level 0-3 (model/body/mats.js TINTS)
       if (opts.wear && typeof opts.wear === 'object' && !opts.look) {
         const W = opts.wear;
-        for (const k of ['dirt', 'rust', 'fade', 'age']) if (W[k] != null) look.wear[k] = W[k];
+        for (const k of ['dirt', 'rust', 'fade', 'age'])
+          if (W[k] != null) look.wear[k] = W[k];
         if (W.dirtColor) look.wear.dirtColor = W.dirtColor;
         look.signature = lookSignature(look);
       } else if (opts.wear != null && !opts.look) {
@@ -509,7 +583,12 @@ export async function createVehicles(game) {
             wheel: null,
             blackRoof: false,
           }
-        : { color: look.color, kit: look.kit, wheel: look.wheel, blackRoof: !!look.twoTone });
+        : {
+            color: look.color,
+            kit: look.kit,
+            wheel: look.wheel,
+            blackRoof: !!look.twoTone,
+          });
     if (color == null) color = variant.color;
     let model = isExt
       ? buildExternalCar(typeKey, color, {
@@ -626,7 +705,11 @@ export async function createVehicles(game) {
       (spec.zA - spec.zD) / 2 - rr,
       rr,
     )
-      .setTranslation(0, (spec.roofY + spec.belt) / 2 - groundOff, (spec.zA + spec.zD) / 2)
+      .setTranslation(
+        0,
+        (spec.roofY + spec.belt) / 2 - groundOff,
+        (spec.zA + spec.zD) / 2,
+      )
       .setDensity(0)
       .setFriction(0.3)
       .setRestitution(0.05);
@@ -642,7 +725,10 @@ export async function createVehicles(game) {
         }
         const hd = RAPIER.ColliderDesc.convexHull(pts);
         if (hd)
-          col1 = world.createCollider(hd.setDensity(0).setFriction(0.6).setRestitution(0.15), body);
+          col1 = world.createCollider(
+            hd.setDensity(0).setFriction(0.6).setRestitution(0.15),
+            body,
+          );
       }
     } catch (e) {
       col1 = null;
@@ -740,9 +826,15 @@ export async function createVehicles(game) {
         const t = body.translation(),
           r = body.rotation();
         _q.set(r.x, r.y, r.z, r.w);
-        const p = new THREE.Vector3(spec.W / 2 + 1.05, 0, 0.35).applyQuaternion(_q);
+        const p = new THREE.Vector3(spec.W / 2 + 1.05, 0, 0.35).applyQuaternion(
+          _q,
+        );
         p.y = 0;
-        return new THREE.Vector3(t.x + p.x, Math.max(0, t.y - groundOff), t.z + p.z);
+        return new THREE.Vector3(
+          t.x + p.x,
+          Math.max(0, t.y - groundOff),
+          t.z + p.z,
+        );
       },
       // world position of seat i's hip point (H-point), driver = 0
       seatPosition(i = 0) {
@@ -826,10 +918,14 @@ export async function createVehicles(game) {
       try {
         let vr = null;
         return createShapeVehicle(game, body, wheels, spec, restLen, stiff, {
-          isPlayer: () => !!(vr ||= list.find((x) => x.body === body))?.playerDriven,
+          isPlayer: () =>
+            !!(vr ||= list.find((x) => x.body === body))?.playerDriven,
         });
       } catch (e) {
-        console.error('[r2-physics] shape-cast controller failed, using the ray-cast one', e);
+        console.error(
+          '[r2-physics] shape-cast controller failed, using the ray-cast one',
+          e,
+        );
       }
     }
     const vc = world.createVehicleController(body);
@@ -889,7 +985,8 @@ export async function createVehicles(game) {
   function softAt(x, z, y) {
     try {
       const k = String((game.surfaceAt || city?.surfaceAt)?.(x, z, y) ?? '');
-      if (/asphalt|concrete|paved|metal|wood|tile|brick|stone|pier/.test(k)) return 0;
+      if (/asphalt|concrete|paved|metal|wood|tile|brick|stone|pier/.test(k))
+        return 0;
       if (game.sand?.isSand?.(x, z)) return 1;
       for (const [re, s] of SOFT) if (re.test(k)) return s;
     } catch (e) {
@@ -940,13 +1037,19 @@ export async function createVehicles(game) {
       side: q.hip[0] >= 0 ? 1 : -1,
       yaw: q.yaw || 0,
       hip: new THREE.Vector3().fromArray(q.hip),
-      heel: new THREE.Vector3().fromArray(q.heel || [q.hip[0], q.hip[1] - 0.32, q.hip[2] + 0.78]),
+      heel: new THREE.Vector3().fromArray(
+        q.heel || [q.hip[0], q.hip[1] - 0.32, q.hip[2] + 0.78],
+      ),
       roofY: q.roofY ?? sp.roofY - 0.06,
       doorX: q.doorX ?? (sp.W || 1.8) / 2 - 0.08,
       wheel:
         i === 0
           ? W
-            ? { c: new THREE.Vector3().fromArray(W.c), r: W.r ?? 0.19, tilt: W.tilt ?? 0.38 }
+            ? {
+                c: new THREE.Vector3().fromArray(W.c),
+                r: W.r ?? 0.19,
+                tilt: W.tilt ?? 0.38,
+              }
             : {
                 c: new THREE.Vector3(q.hip[0], q.hip[1] + 0.34, q.hip[2] + 0.5),
                 r: 0.19,
@@ -1001,6 +1104,9 @@ export async function createVehicles(game) {
 
   // ------------------------------------------------------------ drivers (ped models seated in AI cars)
   let driverSeed = 500;
+  const PAX_SLICE =
+    typeof location === 'undefined' ||
+    !/[?&]paxslice=0\b/.test(location.search);
   function addDriver(v) {
     if (v.driver) return;
     let ch = null;
@@ -1043,30 +1149,38 @@ export async function createVehicles(game) {
         roll = Math.random(),
         k = roll < 0.08 ? 2 : roll < 0.38 ? 1 : 0;
       const seats = [1, 3, 2].filter((i) => i < n).slice(0, k);
-      for (const i of seats) {
-        let p = null;
-        try {
-          p = game.npc.createDriver({
-            pos: new THREE.Vector3(t.x, t.y, t.z),
-            role: 'passenger',
-            seed: driverSeed++,
-            anchor: v.seatAnchor?.(i),
-            shell: v.car.shell,
-            vehicle: v,
-          });
-        } catch (e) {
-          p = null;
-        }
-        if (!p?.root) continue; // nobody fits this seat: it stays empty (no retry)
-        p.root.traverse((o) => {
-          if (o.isMesh) o.castShadow = false;
-        });
-        v.car.shell.add(p.root);
-        p.update?.(0.5, { driving: true, speed: 0, grounded: true });
-        placeInSeat(p, v, i, 'passenger');
-        (v.passengerChars ||= []).push(p);
+      // 60 fps overnight (Nov 22): the passengers are made on the next frames (one person per frame across all cars, see
+      // update), not in the driver's frame (up to three people built in one frame). ?paxslice=0 = old.
+      if (PAX_SLICE) {
+        v._paxSeats = seats;
+        return;
       }
+      for (const i of seats) addPassenger(v, i);
     }
+  }
+  function addPassenger(v, i) {
+    const t = v.body.translation();
+    let p = null;
+    try {
+      p = game.npc.createDriver({
+        pos: new THREE.Vector3(t.x, t.y, t.z),
+        role: 'passenger',
+        seed: driverSeed++,
+        anchor: v.seatAnchor?.(i),
+        shell: v.car.shell,
+        vehicle: v,
+      });
+    } catch (e) {
+      p = null;
+    }
+    if (!p?.root) return; // nobody fits this seat: it stays empty (no retry)
+    p.root.traverse((o) => {
+      if (o.isMesh) o.castShadow = false;
+    });
+    v.car.shell.add(p.root);
+    p.update?.(0.5, { driving: true, speed: 0, grounded: true });
+    placeInSeat(p, v, i, 'passenger');
+    (v.passengerChars ||= []).push(p);
   }
   function removeDriver(v) {
     for (const p of v.passengerChars || []) {
@@ -1078,6 +1192,7 @@ export async function createVehicles(game) {
       }
     }
     v.passengerChars = null;
+    v._paxSeats = null;
     if (!v.driver) return;
     v.driver.parent?.remove(v.driver);
     try {
@@ -1111,8 +1226,8 @@ export async function createVehicles(game) {
         cy: spec.belt * 0.7,
       };
       const depth = Math.min(0.22, amount / 900);
-      dentMesh(v.car.parts?.paint, sp, depth, 0.75);
-      dentMesh(v.car.parts?.roof, sp, depth, 0.75);
+      dentMesh(v.car.parts?.paint, sp, depth, 0.75, v.car.shell);
+      dentMesh(v.car.parts?.roof, sp, depth, 0.75, v.car.shell);
       if (localPoint.z > spec.L / 2 - 0.7 && amount > 60 && !v.headBroken) {
         v.headBroken = true;
         const hm = v.car.lightMats.head;
@@ -1137,10 +1252,29 @@ export async function createVehicles(game) {
     v.glassBroken = true;
     for (const g of v.car.slots?.glass || []) g.material = brokenGlassMat();
     const t = v.body.translation();
-    shards.burst({ x: t.x, y: t.y + 0.5, z: t.z }, null, 50, Math.max(0, t.y - v.groundOff));
-    game.audio?.play?.('glass', { position: new THREE.Vector3(t.x, t.y, t.z), volume: 0.8 });
+    shards.burst(
+      { x: t.x, y: t.y + 0.5, z: t.z },
+      null,
+      50,
+      Math.max(0, t.y - v.groundOff),
+    );
+    game.audio?.play?.('glass', {
+      position: new THREE.Vector3(t.x, t.y, t.z),
+      volume: 0.8,
+    });
   }
   function disableVehicle(v) {
+    v.disabled = true;
+    // Engine fire (src/fx/carFire.v2.js): the dead engine burns for a few seconds and then the car explodes.
+    // That module calls wreckVehicle() (game.vehicles.wreck) at the moment of the explosion.
+    if (game.carFire?.takeOver?.(v)) return;
+    wreckVehicle(v, { cause: 'damage', launch: true });
+  }
+  // The destroyed look and the events: charred paint, broken glass, driver gone, 'vehicle:destroyed'.
+  // launch: the old small hop for wrecks that die without an explosion.
+  function wreckVehicle(v, o = {}) {
+    if (v.wrecked) return;
+    v.wrecked = true;
     v.disabled = true;
     const t = v.body.translation();
     const pos = new THREE.Vector3(t.x, t.y + 0.5, t.z);
@@ -1148,25 +1282,40 @@ export async function createVehicles(game) {
     game.fx?.smoke?.(pos);
     game.audio?.play?.('car_crash', { position: pos, volume: 1 });
     game.emit?.('crash', { vehicle: v, impulse: v.spec.mass * 12, point: pos });
-    game.emit?.('vehicle:destroyed', { vehicle: v, position: pos.clone(), cause: 'damage' });
+    game.emit?.('vehicle:destroyed', {
+      vehicle: v,
+      position: pos.clone(),
+      cause: o.cause || 'damage',
+    });
     // charred paint
     const burnt = (v.burntMat = v.car.paint.clone());
+    // keep the paint's shader hooks: a plain clone compiles a new program (a hitch on the first wreck)
+    const src = v.car.paint;
+    if (Object.prototype.hasOwnProperty.call(src, 'onBeforeCompile'))
+      burnt.onBeforeCompile = src.onBeforeCompile;
+    if (Object.prototype.hasOwnProperty.call(src, 'customProgramCacheKey'))
+      burnt.customProgramCacheKey = src.customProgramCacheKey;
     burnt.color.setHex(0x16120f);
     burnt.metalness = 0.2;
     burnt.roughness = 0.8;
     burnt.clearcoat = 0.1;
-    for (const mm of [...(v.car.slots?.paint || []), ...(v.car.slots?.roof || [])])
+    for (const mm of [
+      ...(v.car.slots?.paint || []),
+      ...(v.car.slots?.roof || []),
+    ])
       mm.material = burnt;
     breakGlass(v);
-    v.body.applyImpulse({ x: 0, y: v.spec.mass * 5, z: 0 }, true);
-    v.body.applyTorqueImpulse(
-      {
-        x: (Math.random() - 0.5) * v.spec.mass * 2,
-        y: 0,
-        z: (Math.random() - 0.5) * v.spec.mass * 2,
-      },
-      true,
-    );
+    if (o.launch !== false) {
+      v.body.applyImpulse({ x: 0, y: v.spec.mass * 5, z: 0 }, true);
+      v.body.applyTorqueImpulse(
+        {
+          x: (Math.random() - 0.5) * v.spec.mass * 2,
+          y: 0,
+          z: (Math.random() - 0.5) * v.spec.mass * 2,
+        },
+        true,
+      );
+    }
     if (v.ai) v.ai = null;
     removeDriver(v);
   }
@@ -1175,10 +1324,14 @@ export async function createVehicles(game) {
     if (v.ghost) {
       v.body.setBodyType(RAPIER.RigidBodyType.Dynamic, true);
       v.ghost = false;
-      if (!v.vc) v.vc = makeController(v.body, v.car.wheels, v.spec, v.restLen, v.stiff);
+      if (!v.vc)
+        v.vc = makeController(v.body, v.car.wheels, v.spec, v.restLen, v.stiff);
     }
     const q = new THREE.Quaternion().setFromAxisAngle(UP, heading);
-    v.body.setTranslation({ x: pos.x, y: (pos.y || 0) + v.groundOff + 0.08, z: pos.z }, true);
+    v.body.setTranslation(
+      { x: pos.x, y: (pos.y || 0) + v.groundOff + 0.08, z: pos.z },
+      true,
+    );
     v.body.setRotation({ x: q.x, y: q.y, z: q.z, w: q.w }, true);
     v.body.setLinvel({ x: 0, y: 0, z: 0 }, true);
     v.body.setAngvel({ x: 0, y: 0, z: 0 }, true);
@@ -1197,13 +1350,18 @@ export async function createVehicles(game) {
   }
   function flipReset(v) {
     const t = v.body.translation();
-    placeVehicle(v, { x: t.x, y: Math.max(0, t.y - v.groundOff) + 0.6, z: t.z }, v.heading);
+    placeVehicle(
+      v,
+      { x: t.x, y: Math.max(0, t.y - v.groundOff) + 0.6, z: t.z },
+      v.heading,
+    );
   }
 
   // ------------------------------------------------------------ physics per tick
   const hotwire = createHotwire(game); // stolen-car minigame (idle: no per-frame cost)
   try {
-    if (game.renderer?.domElement && !game.radioUI) game.radioUI = createRadioUI(game);
+    if (game.renderer?.domElement && !game.radioUI)
+      game.radioUI = createRadioUI(game);
   } catch (e) {
     console.warn('[vehicles] radio ui', e);
   } // station bar (key-driven, no per-frame cost)
@@ -1227,7 +1385,10 @@ export async function createVehicles(game) {
     const m = v.model,
       G = m.gears,
       r = v.spec.r;
-    const thr = v.disabled || !v.engineOn ? 0 : Math.abs(c.throttle || 0) * (brake > 0.3 ? 0 : 1);
+    const thr =
+      v.disabled || !v.engineOn
+        ? 0
+        : Math.abs(c.throttle || 0) * (brake > 0.3 ? 0 : 1);
     if (v.shiftT > 0) v.shiftT -= dt;
     let gear = v.gear;
     if (v.reversing || (speed < -0.5 && c.throttle < 0)) gear = -1;
@@ -1245,7 +1406,8 @@ export async function createVehicles(game) {
         v.shiftT = v.spec.shift ?? 0.22;
       } // spec.shift: dual-clutch exotics change gear in well under 0.1 s
       else if (
-        (rpm < m.maxRpm * 0.28 || (thr > 0.95 && rpm < m.maxRpm * 0.5 && gear > 2)) &&
+        (rpm < m.maxRpm * 0.28 ||
+          (thr > 0.95 && rpm < m.maxRpm * 0.5 && gear > 2)) &&
         gear > 1
       ) {
         gear--;
@@ -1255,7 +1417,10 @@ export async function createVehicles(game) {
     }
     // clutch slip / burnout at low speed
     const slipRpm =
-      m.idleRpm + thr * m.maxRpm * (v.spec.drive === 'rwd' && Math.abs(speed) < 6 ? 0.75 : 0.45);
+      m.idleRpm +
+      thr *
+        m.maxRpm *
+        (v.spec.drive === 'rwd' && Math.abs(speed) < 6 ? 0.75 : 0.45);
     if (Math.abs(speed) < 7 && gear >= 1)
       rpm = Math.max(rpm, slipRpm * (1 - Math.abs(speed) / 9) + rpm * 0.3);
     rpm = clamp(Math.max(rpm, m.idleRpm), m.idleRpm, m.maxRpm);
@@ -1265,7 +1430,9 @@ export async function createVehicles(game) {
     v.rpm += (rpm - v.rpm) * Math.min(1, dt * (v.shiftT > 0 ? 18 : 10));
     v.throttle = thr;
     v.load = clamp(
-      thr * (v.shiftT > 0 ? 0.25 : 1) * (0.5 + 0.5 * clamp(Math.abs(engine) / v.spec.engine, 0, 1)),
+      thr *
+        (v.shiftT > 0 ? 0.25 : 1) *
+        (0.5 + 0.5 * clamp(Math.abs(engine) / v.spec.engine, 0, 1)),
       0,
       1,
     );
@@ -1286,7 +1453,8 @@ export async function createVehicles(game) {
     } // r2-water ?carwater=2
     const body = v.body,
       t = body.translation();
-    const below = t.y < SEA + 0.3 && (city?.isWater ? city.isWater(t.x, t.z) : t.y < SEA);
+    const below =
+      t.y < SEA + 0.3 && (city?.isWater ? city.isWater(t.x, t.z) : t.y < SEA);
     const roofY = t.y - v.groundOff + v.spec.roofY;
     v.submerged = v.inWater ? clamp((SEA - roofY) / 0.3, 0, 1) : 0;
     if (!below) return;
@@ -1296,7 +1464,10 @@ export async function createVehicles(game) {
       v.floodT = 0;
       const lv = body.linvel(),
         sp = Math.hypot(lv.x, lv.y, lv.z);
-      game.fx?.splash?.(new THREE.Vector3(t.x, SEA, t.z), clamp(sp / 15, 0.3, 3));
+      game.fx?.splash?.(
+        new THREE.Vector3(t.x, SEA, t.z),
+        clamp(sp / 15, 0.3, 3),
+      );
       game.audio?.play?.('splash', {
         position: new THREE.Vector3(t.x, SEA, t.z),
         volume: clamp(sp / 20, 0.3, 1),
@@ -1338,13 +1509,20 @@ export async function createVehicles(game) {
       return;
     }
     // never drive onto ground whose colliders are not streamed in (would fall through the world)
-    if (!v.playerDriven && city?.collidersReadyAt && (v.edgeT = (v.edgeT || 0) - dt) <= 0) {
+    if (
+      !v.playerDriven &&
+      city?.collidersReadyAt &&
+      (v.edgeT = (v.edgeT || 0) - dt) <= 0
+    ) {
       v.edgeT = 0.2;
       const t0 = v.body.translation(),
         lv = v.body.linvel();
       const ax = t0.x + clamp(lv.x * 0.6, -12, 12),
         az = t0.z + clamp(lv.z * 0.6, -12, 12);
-      if (!city.collidersReadyAt(t0.x, t0.z) || !city.collidersReadyAt(ax, az)) {
+      if (
+        !city.collidersReadyAt(t0.x, t0.z) ||
+        !city.collidersReadyAt(ax, az)
+      ) {
         freeze(v);
         v.speed = 0;
         return;
@@ -1362,7 +1540,10 @@ export async function createVehicles(game) {
           m = v.spec.mass,
           k = (0.86 - _v2.y) * 6;
         body.setAngvel({ x: av.x * 0.92, y: av.y, z: av.z * 0.92 }, true);
-        body.applyTorqueImpulse({ x: -_v2.z * m * k * dt, y: 0, z: _v2.x * m * k * dt }, true);
+        body.applyTorqueImpulse(
+          { x: -_v2.z * m * k * dt, y: 0, z: _v2.x * m * k * dt },
+          true,
+        );
         v.rightedT = (v.rightedT || 0) + dt;
       }
     }
@@ -1384,7 +1565,11 @@ export async function createVehicles(game) {
         if (Math.abs(rr) > 1.1) {
           const k = (Math.abs(rr) - 0.95) / Math.abs(rr);
           body.setAngvel(
-            { x: av.x - _fw.x * rr * k, y: av.y - _fw.y * rr * k, z: av.z - _fw.z * rr * k },
+            {
+              x: av.x - _fw.x * rr * k,
+              y: av.y - _fw.y * rr * k,
+              z: av.z - _fw.z * rr * k,
+            },
             true,
           );
           v.tripGuards = (v.tripGuards || 0) + 1;
@@ -1395,11 +1580,22 @@ export async function createVehicles(game) {
     if (!Number.isFinite(tt.x) || !Number.isFinite(tt.y) || tt.y < -30) {
       // fell out of the world / NaN: never teleport onto the player; freeze at the last good spot or drop it
       if (v.playerDriven && v.lastGood) {
-        placeVehicle(v, { x: v.lastGood.x, y: v.lastGoodY ?? 0, z: v.lastGood.z }, v.heading || 0);
+        placeVehicle(
+          v,
+          { x: v.lastGood.x, y: v.lastGoodY ?? 0, z: v.lastGood.z },
+          v.heading || 0,
+        );
         return;
       }
-      if (v.lastGood && groundReady(v.lastGood.x, v.lastGoodY ?? 0, v.lastGood.z))
-        placeVehicle(v, { x: v.lastGood.x, y: v.lastGoodY ?? 0, z: v.lastGood.z }, 0);
+      if (
+        v.lastGood &&
+        groundReady(v.lastGood.x, v.lastGoodY ?? 0, v.lastGood.z)
+      )
+        placeVehicle(
+          v,
+          { x: v.lastGood.x, y: v.lastGoodY ?? 0, z: v.lastGood.z },
+          0,
+        );
       else if (v.external) freeze(v);
       else removeVehicle(v);
       return;
@@ -1456,7 +1652,10 @@ export async function createVehicles(game) {
       const maxUp = v.guardT > 0 ? 2.5 : 6;
       if (lv.y > maxUp || Math.abs(av.x) > 2 || Math.abs(av.z) > 2) {
         body.setLinvel({ x: lv.x, y: Math.min(lv.y, maxUp), z: lv.z }, true);
-        body.setAngvel({ x: clamp(av.x, -1.5, 1.5), y: av.y, z: clamp(av.z, -1.5, 1.5) }, true);
+        body.setAngvel(
+          { x: clamp(av.x, -1.5, 1.5), y: av.y, z: clamp(av.z, -1.5, 1.5) },
+          true,
+        );
         v.spikeCount = (v.spikeCount || 0) + 1;
       }
     }
@@ -1478,7 +1677,12 @@ export async function createVehicles(game) {
       v.speed = v.ghostSpeed ?? 0;
       return;
     }
-    const c = v.disabled || v.flooded ? DEAD_CTRL : v.playerDriven || v.ai ? v.ctrl : PARK_CTRL;
+    const c =
+      v.disabled || v.flooded
+        ? DEAD_CTRL
+        : v.playerDriven || v.ai
+          ? v.ctrl
+          : PARK_CTRL;
     let speed = 0;
     try {
       speed = vc.currentVehicleSpeed();
@@ -1543,7 +1747,9 @@ export async function createVehicles(game) {
       const tp = body.translation();
       v.softTarget = softAt(tp.x, tp.z, tp.y - v.groundOff);
     }
-    v.soft = (v.soft ?? 0) + ((v.softTarget || 0) - (v.soft ?? 0)) * Math.min(1, dt * 3);
+    v.soft =
+      (v.soft ?? 0) +
+      ((v.softTarget || 0) - (v.soft ?? 0)) * Math.min(1, dt * 3);
     const soft = v.inWater ? 0 : v.soft;
     if (soft > 0.01) engine *= 1 - 0.2 * soft;
     const brakeImpulse = brake * spec.mass * 2.1 * (spec.brakeK ?? 1) * dt; // per wheel (r2-physics: ~8.4 m/s2 full braking on dry asphalt, was 10.4)
@@ -1554,19 +1760,28 @@ export async function createVehicles(game) {
       vc.setWheelSteering(
         i,
         fin(
-          (front ? v.steerCur : 0) + (v.wheelDmg[i] ? 0.035 * v.wheelDmg[i] * (i % 2 ? -1 : 1) : 0),
+          (front ? v.steerCur : 0) +
+            (v.wheelDmg[i] ? 0.035 * v.wheelDmg[i] * (i % 2 ? -1 : 1) : 0),
           0,
           1,
         ),
       );
       const driven = drive === 'awd' || (drive === 'fwd' ? front : !front);
-      vc.setWheelEngineForce(i, fin(driven ? engine / nDrive : 0, 0, spec.engine * 2));
+      vc.setWheelEngineForce(
+        i,
+        fin(driven ? engine / nDrive : 0, 0, spec.engine * 2),
+      );
       let b = brakeImpulse * (front ? 1.15 : 0.85);
-      let slip = spec.grip * (front ? 1 : spec.rearGrip || 1) * (1 - 0.45 * (v.wheelDmg[i] || 0)),
+      let slip =
+          spec.grip *
+          (front ? 1 : spec.rearGrip || 1) *
+          (1 - 0.45 * (v.wheelDmg[i] || 0)),
         side = 1.0;
       if (!front && spec.powerSlide && engine > 0 && v.shiftT <= 0) {
         const k =
-          spec.powerSlide * clamp(c.throttle, 0, 1) * clamp(Math.abs(c.steer) * 1.5 + 0.3, 0, 1);
+          spec.powerSlide *
+          clamp(c.throttle, 0, 1) *
+          clamp(Math.abs(c.steer) * 1.5 + 0.3, 0, 1);
         side = 1 - k;
         slip *= 1 - 0.9 * k;
       }
@@ -1639,7 +1854,8 @@ export async function createVehicles(game) {
           lb = vc.wheelSuspensionLength(b) ?? v.restLen;
         const d = clamp(lb - la, -0.25, 0.25); // > 0: wheel a compressed more
         if (Math.abs(d) < 1e-4) continue;
-        const J = spec.antiRoll * spec.mass * 9.81 * d * dt * (a === 0 ? 1.1 : 0.9);
+        const J =
+          spec.antiRoll * spec.mass * 9.81 * d * dt * (a === 0 ? 1.1 : 0.9);
         for (const [i, sg] of [
           [a, 1],
           [b, -1],
@@ -1659,8 +1875,14 @@ export async function createVehicles(game) {
       const nl = body.linvel(),
         na = body.angvel();
       if (![nl.x, nl.y, nl.z, na.x, na.y, na.z].every(Number.isFinite)) {
-        body.setLinvel(Number.isFinite(pl.x + pl.y + pl.z) ? pl : { x: 0, y: 0, z: 0 }, true);
-        body.setAngvel(Number.isFinite(pa.x + pa.y + pa.z) ? pa : { x: 0, y: 0, z: 0 }, true);
+        body.setLinvel(
+          Number.isFinite(pl.x + pl.y + pl.z) ? pl : { x: 0, y: 0, z: 0 },
+          true,
+        );
+        body.setAngvel(
+          Number.isFinite(pa.x + pa.y + pa.z) ? pa : { x: 0, y: 0, z: 0 },
+          true,
+        );
         try {
           world.removeVehicleController(vc);
         } catch (e) {
@@ -1690,8 +1912,16 @@ export async function createVehicles(game) {
     let grounded = 0;
     for (let i = 0; i < 4; i++) if (vc.wheelIsInContact(i)) grounded++;
     if (grounded >= 2) {
-      const df = spec.mass * 9.81 * 0.35 * (spec.downforce || 1) * Math.min(4, (aspd / 30) ** 2);
-      body.applyImpulse({ x: -_up.x * df * dt, y: -_up.y * df * dt, z: -_up.z * df * dt }, true);
+      const df =
+        spec.mass *
+        9.81 *
+        0.35 *
+        (spec.downforce || 1) *
+        Math.min(4, (aspd / 30) ** 2);
+      body.applyImpulse(
+        { x: -_up.x * df * dt, y: -_up.y * df * dt, z: -_up.z * df * dt },
+        true,
+      );
     }
     if (_up.y < 0.64) {
       _v.copy(_up).cross(UP);
@@ -1717,7 +1947,10 @@ export async function createVehicles(game) {
       const av = body.angvel();
       const cap = 2.2;
       if (Math.abs(av.y) > cap)
-        body.setAngvel({ x: av.x, y: av.y - (av.y - Math.sign(av.y) * cap) * 0.15, z: av.z }, true);
+        body.setAngvel(
+          { x: av.x, y: av.y - (av.y - Math.sign(av.y) * cap) * 0.15, z: av.z },
+          true,
+        );
     }
     v.speed = speed;
     // stage 1 perf: a parked car standing still on all four wheels is put to sleep. The ray-cast suspension nudged it
@@ -1748,7 +1981,11 @@ export async function createVehicles(game) {
         }
         v.restT += dt;
         if (v.restT > 1.5) {
-          const moved = Math.hypot(tp.x - v.restP.x, tp.y - v.restP.y, tp.z - v.restP.z);
+          const moved = Math.hypot(
+            tp.x - v.restP.x,
+            tp.y - v.restP.y,
+            tp.z - v.restP.z,
+          );
           v.restT = 0;
           if (moved < 0.03) {
             body.setLinvel({ x: 0, y: 0, z: 0 }, false);
@@ -1801,7 +2038,10 @@ export async function createVehicles(game) {
       edge: e,
       dir,
       d: dir > 0 ? best.pr.s : e.len - best.pr.s,
-      lane: Math.max(0, Math.min(n - 1, Math.round(Math.abs(best.pr.lat) / e.laneW - 0.5))),
+      lane: Math.max(
+        0,
+        Math.min(n - 1, Math.round(Math.abs(best.pr.lat) / e.laneW - 0.5)),
+      ),
     });
     return true;
   }
@@ -1843,7 +2083,8 @@ export async function createVehicles(game) {
       }
     }
     const n = driveLaneMax(pick.edge, pick.dir) + 1;
-    const lane = pick.ang < -0.45 ? n - 1 : pick.ang > 0.45 ? 0 : Math.min(ai.lane, n - 1);
+    const lane =
+      pick.ang < -0.45 ? n - 1 : pick.ang > 0.45 ? 0 : Math.min(ai.lane, n - 1);
     ai.next = { edge: pick.edge, dir: pick.dir, lane, ang: pick.ang };
   }
   const _lp1 = {},
@@ -1899,7 +2140,12 @@ export async function createVehicles(game) {
       return;
     }
     // progress along the current edge
-    const pr = project(ai.edge, t.x, t.z, ai.dir > 0 ? ai.d : ai.edge.len - ai.d);
+    const pr = project(
+      ai.edge,
+      t.x,
+      t.z,
+      ai.dir > 0 ? ai.d : ai.edge.len - ai.d,
+    );
     ai.d = ai.dir > 0 ? pr.s : ai.edge.len - pr.s;
     if (pr.dist > 14) {
       ai.edge = null;
@@ -1951,24 +2197,34 @@ export async function createVehicles(game) {
     }
     if (P.phone) {
       if (ai.phoneT > 0) ai.phoneT -= dt;
-      else if (Math.random() < P.phone * 0.12 * dt) ai.phoneT = 0.8 + Math.random() * 1.6;
+      else if (Math.random() < P.phone * 0.12 * dt)
+        ai.phoneT = 0.8 + Math.random() * 1.6;
     }
     const limitMs = (ai.edge.speedKmh || 40) / 3.6;
     const limit = Math.min(
       v.spec.vmax * 0.85,
       limitMs * P.speed * ai.wanderK * (0.97 + ((v.id * 37) % 7) / 100),
     );
-    let desired = fleeing ? Math.min(v.spec.vmax * 0.8, limit * 1.6 + 6) : limit;
+    let desired = fleeing
+      ? Math.min(v.spec.vmax * 0.8, limit * 1.6 + 6)
+      : limit;
     const distToNode = ai.edge.len - ai.d;
     if (ai.next && distToNode < 40) {
       const a = Math.abs(ai.next.ang);
-      const vTurn = a > 2.4 ? 3 : a > 1.1 ? 5 : a > 0.6 ? 8 : a > 0.3 ? 12 : desired;
-      desired = Math.min(desired, lerp(vTurn, desired, clamp((distToNode - 6) / 30, 0, 1)));
+      const vTurn =
+        a > 2.4 ? 3 : a > 1.1 ? 5 : a > 0.6 ? 8 : a > 0.3 ? 12 : desired;
+      desired = Math.min(
+        desired,
+        lerp(vTurn, desired, clamp((distToNode - 6) / 30, 0, 1)),
+      );
     }
     // curvature ahead on the polyline (roundabouts, ramps, bends)
     routePoint(ai, Math.min(30, 8 + spd * 1.2), _lp2);
     const curve = Math.abs(
-      Math.atan2(_lp1.fx * _lp2.fz - _lp1.fz * _lp2.fx, _lp1.fx * _lp2.fx + _lp1.fz * _lp2.fz),
+      Math.atan2(
+        _lp1.fx * _lp2.fz - _lp1.fz * _lp2.fx,
+        _lp1.fx * _lp2.fx + _lp1.fz * _lp2.fz,
+      ),
     );
     if (curve > 0.25) desired = Math.min(desired, Math.max(5, 17 - curve * 12));
     if (Math.abs(steerAng) > 0.25) desired = Math.min(desired, 7);
@@ -2033,7 +2289,11 @@ export async function createVehicles(game) {
             ai.pedT = 6;
           }
           if (a < 11 && v.speed > 4)
-            v.ctrl.steer = clamp(v.ctrl.steer - Math.sign(latS || 1) * 0.45, -1, 1);
+            v.ctrl.steer = clamp(
+              v.ctrl.steer - Math.sign(latS || 1) * 0.45,
+              -1,
+              1,
+            );
         }
       }
     }
@@ -2050,9 +2310,15 @@ export async function createVehicles(game) {
       ai.stopSeen = false;
       ai.stopDone = 0;
     }
-    if (node && (node.edges.length >= 3 || ctrl === 'stop') && distToNode < 45 && !fleeing) {
+    if (
+      node &&
+      (node.edges.length >= 3 || ctrl === 'stop') &&
+      distToNode < 45 &&
+      !fleeing
+    ) {
       let clear = 4;
-      for (const e of node.edges) if (e !== ai.edge) clear = Math.max(clear, e.width / 2 + 1.5);
+      for (const e of node.edges)
+        if (e !== ai.edge) clear = Math.max(clear, e.width / 2 + 1.5);
       const stopAt = distToNode - clear - v.spec.L / 2; // distance from our nose to the stop line
       const sig = signalState(net, node.id, ai.edge);
       let mustStop = false;
@@ -2062,12 +2328,20 @@ export async function createVehicles(game) {
           S.redApproach++;
         }
         mustStop = stopAt > -1.5 && !(ai.runRed && stopAt < 22 && spd > 4);
-        if (!mustStop && ai.redSeen && stopAt < -1 && !ai.redRunCounted && spd > 2) {
+        if (
+          !mustStop &&
+          ai.redSeen &&
+          stopAt < -1 &&
+          !ai.redRunCounted &&
+          spd > 2
+        ) {
           ai.redRunCounted = true;
           S.redRun++;
         }
       } else if (sig === 'yellow')
-        mustStop = stopAt > P.amberGo || (stopAt > 6 && spd * 1.3 < stopAt && P.amberGo < 15);
+        mustStop =
+          stopAt > P.amberGo ||
+          (stopAt > 6 && spd * 1.3 < stopAt && P.amberGo < 15);
       else if (!sig && ctrl === 'stop' && stopAt > -1) {
         // stop sign: full stop and a look (stopWait s), or a rolling stop for the impatient
         if (!ai.stopSeen && stopAt < 30) {
@@ -2075,7 +2349,8 @@ export async function createVehicles(game) {
           S.stopApproach++;
           if (ai.rolls) S.stopRolled++;
         }
-        if (ai.rolls) desired = Math.min(desired, 3.2 + Math.max(0, stopAt) * 0.5);
+        if (ai.rolls)
+          desired = Math.min(desired, 3.2 + Math.max(0, stopAt) * 0.5);
         else {
           if (spd < 0.4 && stopAt < 3.5) ai.stopDone += dt;
           mustStop = ai.stopDone < P.stopWait;
@@ -2086,7 +2361,11 @@ export async function createVehicles(game) {
           if (o === v) continue;
           const ot = o.body.translation();
           const dn = Math.hypot(ot.x - node.x, ot.z - node.z);
-          if (dn < clear + 3 && Math.abs(o.speed) > 1.5 && (!o.ai || o.ai.edge !== ai.edge)) {
+          if (
+            dn < clear + 3 &&
+            Math.abs(o.speed) > 1.5 &&
+            (!o.ai || o.ai.edge !== ai.edge)
+          ) {
             mustStop = true;
             break;
           }
@@ -2105,7 +2384,15 @@ export async function createVehicles(game) {
     ray.dir = { x: _f.x, y: 0, z: _f.z };
     if ((tickN + v.id) % 3 === 0) {
       // only keep plain numbers between ticks (a stored hit would reference a collider that may be gone)
-      const hit = world.castRay(ray, 12, true, QF.EXCLUDE_SENSORS, undefined, undefined, body);
+      const hit = world.castRay(
+        ray,
+        12,
+        true,
+        QF.EXCLUDE_SENSORS,
+        undefined,
+        undefined,
+        body,
+      );
       if (hit) {
         const pb = hit.collider.parent();
         ai.rayToi = hit.timeOfImpact ?? hit.toi;
@@ -2119,7 +2406,8 @@ export async function createVehicles(game) {
     }
     // perception: the gap the driver *believes* lags the real one by their reaction time; a phone glance freezes it
     if (ai.seenBlock == null) ai.seenBlock = block;
-    if (!(ai.phoneT > 0)) ai.seenBlock += (block - ai.seenBlock) * Math.min(1, dt / P.react);
+    if (!(ai.phoneT > 0))
+      ai.seenBlock += (block - ai.seenBlock) * Math.min(1, dt / P.react);
     if (block < Math.min(ai.seenBlock, 4 + spd * 0.25)) ai.seenBlock = block; // emergency: everyone reacts to something right at the bumper
     const pb = Math.min(ai.seenBlock, block + 6);
     const decel = 2.6 * P.brake;
@@ -2140,15 +2428,28 @@ export async function createVehicles(game) {
         desired,
         Math.max(
           0,
-          Math.min(Math.sqrt(2 * decel * Math.max(0, stopBlock - 2.5)), (stopBlock - 2.5) * 1.1),
+          Math.min(
+            Math.sqrt(2 * decel * Math.max(0, stopBlock - 2.5)),
+            (stopBlock - 2.5) * 1.1,
+          ),
         ),
       );
     if (ai.phoneT > 0 && spd > 3)
-      v.ctrl.steer = clamp(v.ctrl.steer + Math.sin(ai.phoneT * 3 + v.id) * 0.04, -1, 1); // weaving while looking down
+      v.ctrl.steer = clamp(
+        v.ctrl.steer + Math.sin(ai.phoneT * 3 + v.id) * 0.04,
+        -1,
+        1,
+      ); // weaving while looking down
     // lane changes with turn signals: overtake slower traffic on multi-lane roads (rate by personality)
     if (ai.lcT > 0) ai.lcT -= dt;
     const maxLane = driveLaneMax(ai.edge, ai.dir);
-    if (maxLane >= 1 && ai.lcT <= 0 && !ai.lcTarget && distToNode > 22 && !fleeing) {
+    if (
+      maxLane >= 1 &&
+      ai.lcT <= 0 &&
+      !ai.lcTarget &&
+      distToNode > 22 &&
+      !fleeing
+    ) {
       const slowLead = block < 35 && leadSpd < Math.max(4, limit * 0.8);
       const rate = slowLead ? P.lane * 0.09 : P.lane * 0.006; // per second
       if (Math.random() < rate * dt) {
@@ -2159,7 +2460,10 @@ export async function createVehicles(game) {
         if (tl !== ai.lane) {
           ai.lcTarget = {
             lane: tl,
-            t: P.lane > 1.5 && Math.random() < 0.35 ? 0.25 : 1.2 + (P.react - 0.3) * 1.5,
+            t:
+              P.lane > 1.5 && Math.random() < 0.35
+                ? 0.25
+                : 1.2 + (P.react - 0.3) * 1.5,
           };
         }
       }
@@ -2179,7 +2483,13 @@ export async function createVehicles(game) {
       lc.t -= dt;
       if (lc.t <= 0) {
         let free = lc.lane <= maxLane;
-        lanePointAt(ai.edge, ai.dir, ai.d, laneOffset(ai.edge, ai.dir, lc.lane), _lp2);
+        lanePointAt(
+          ai.edge,
+          ai.dir,
+          ai.d,
+          laneOffset(ai.edge, ai.dir, lc.lane),
+          _lp2,
+        );
         for (const o of list) {
           if (o === v || !free) continue;
           const ot = o.body.translation(),
@@ -2187,7 +2497,12 @@ export async function createVehicles(game) {
             dz = ot.z - _lp2.z;
           const al = dx * _f.x + dz * _f.z,
             lat = Math.abs(dx * left.x + dz * left.z);
-          if (lat < 1.7 && al > -10 - Math.max(0, o.speed - spd) * 1.5 && al < 12) free = false;
+          if (
+            lat < 1.7 &&
+            al > -10 - Math.max(0, o.speed - spd) * 1.5 &&
+            al < 12
+          )
+            free = false;
         }
         if (free) {
           ai.lane = lc.lane;
@@ -2258,17 +2573,25 @@ export async function createVehicles(game) {
         ai.honkT = -4 - Math.random() * 3;
         S.honks++;
         const hp = new THREE.Vector3(t.x, t.y, t.z);
-        if (game.audio?.play) game.audio.play('horn', { position: hp, volume: 0.6 });
+        if (game.audio?.play)
+          game.audio.play('horn', { position: hp, volume: 0.6 });
         else if (pp && distXZ(t, pp) < 40) horn(v);
       }
-    } else if (block < 9 && leadSpd < 0.5 && v.speed < 1 && stopBlock > 60 && P.honk > 0.3) {
+    } else if (
+      block < 9 &&
+      leadSpd < 0.5 &&
+      v.speed < 1 &&
+      stopBlock > 60 &&
+      P.honk > 0.3
+    ) {
       // impatient drivers lean on the horn at a car that does not move on green
       ai.honkT += dt * P.honk;
       if (ai.honkT > 2.5) {
         ai.honkT = -6 - Math.random() * 4;
         S.honks++;
         const hp = new THREE.Vector3(t.x, t.y, t.z);
-        if (game.audio?.play) game.audio.play('horn', { position: hp, volume: 0.45 });
+        if (game.audio?.play)
+          game.audio.play('horn', { position: hp, volume: 0.45 });
       }
     } else if (ai.honkT > 0) ai.honkT = 0;
 
@@ -2335,10 +2658,25 @@ export async function createVehicles(game) {
         rf = rayFree(v, t, rxv, rzv, len);
       steerAng += (lf >= rf ? 1 : -1) * (1 - c / len) * 1.2;
     }
-    const maxSteer = v.spec.steer * lerp(1, 0.3, clamp(Math.abs(spd) / 42, 0, 1));
+    const maxSteer =
+      v.spec.steer * lerp(1, 0.3, clamp(Math.abs(spd) / 42, 0, 1));
     let desired = dist > 35 ? 34 : Math.max(7, dist * 0.8);
     if (c < 10 && spd > 14) desired = Math.min(desired, 12);
     if (Math.abs(steerAng) > 0.9 && spd > 14) desired = Math.min(desired, 14);
+    // police pulling up to a suspect on foot (police.js sets chaseArrive, m): ease off and stop that far short of him
+    const arrive = v.chaseArrive || 0;
+    if (arrive > 0 && dist < arrive + 30)
+      desired = Math.min(desired, Math.max(0, (dist - arrive) * 0.6));
+    if (arrive > 0 && dist < arrive + 3) {
+      ch.revT = 0;
+      ch.stuckT = 0;
+      v.ctrl.throttle = 0;
+      v.ctrl.brake = 1;
+      v.ctrl.handbrake = spd < 2;
+      v.ctrl.steer = 0;
+      ai.stuckT = 0;
+      return;
+    }
     // unstick: reverse with opposite lock
     if (ch.revT > 0) {
       ch.revT -= dt;
@@ -2371,7 +2709,8 @@ export async function createVehicles(game) {
   let respawnCount = 0;
   function respawnAI(v) {
     respawnCount++;
-    const pp = game.player?.position || city?.playerSpawn || new THREE.Vector3();
+    const pp =
+      game.player?.position || city?.playerSpawn || new THREE.Vector3();
     const info = randomLanePos(pp, 90, PHYS_R - 15, true, 40, v.spec);
     if (!info) return false; // nothing hidden right now: try again next frame rather than spawn in view
     placeVehicle(v, info.pos, info.heading);
@@ -2384,7 +2723,9 @@ export async function createVehicles(game) {
   {
     const t0 = performance.now();
     const keys = ALL_KEYS.slice();
-    const sportKeys = keys.filter((k) => ['sports', 'super', 'muscle'].includes(CAR_TYPES[k].cls));
+    const sportKeys = keys.filter((k) =>
+      ['sports', 'super', 'muscle'].includes(CAR_TYPES[k].cls),
+    );
     for (const [k, kit] of [
       ...keys.map((k) => [k, 'base']),
       ...sportKeys.map((k) => [k, 'sport']),
@@ -2457,7 +2798,9 @@ export async function createVehicles(game) {
   // neighborhood-matched fleet: class mix and model tier follow the income of the zone (catalog.fleetMix / tierWeight)
   function pickModel(mix, income) {
     const ks0 = CLASSES[pickW(mix)] || CLASSES.sedan;
-    let ks = fleet ? ks0.filter((k) => !CAR_TYPES[k]?.glb || fleet.loaded(k)) : ks0;
+    let ks = fleet
+      ? ks0.filter((k) => !CAR_TYPES[k]?.glb || fleet.loaded(k))
+      : ks0;
     if (!ks.length) ks = ks0;
     let tot = 0;
     for (const k of ks) tot += tierWeight(k, income);
@@ -2469,23 +2812,36 @@ export async function createVehicles(game) {
     return ks[0];
   }
   // luxury districts lift the model tier too (tierWeight), so the SUVs and sports cars there are the expensive ones
-  const luxInc = (inc, env) => (env.lux ? Math.max(inc, 0.62 + 0.33 * env.lux) : inc);
+  const luxInc = (inc, env) =>
+    env.lux ? Math.max(inc, 0.62 + 0.33 * env.lux) : inc;
   function parkedTypeFor(pos) {
     const env = envAt(pos),
       inc = luxInc(env.income, env);
-    let k = pickModel(fleet ? fleet.zoneMix(env.zone, inc, true, env) : fleetMix(inc, true), inc);
-    if (CAR_TYPES[k].police && CAR_TYPES[k].police !== 'hidden' && Math.random() < 0.7) k = 'sedan';
+    let k = pickModel(
+      fleet ? fleet.zoneMix(env.zone, inc, true, env) : fleetMix(inc, true),
+      inc,
+    );
+    if (
+      CAR_TYPES[k].police &&
+      CAR_TYPES[k].police !== 'hidden' &&
+      Math.random() < 0.7
+    )
+      k = 'sedan';
     return k;
   }
   function trafficTypeFor(pos) {
     const env = pos ? envAt(pos) : {},
       inc = pos ? luxInc(env.income, env) : 0.5;
     let k = pickModel(
-      fleet ? fleet.zoneMix(pos ? env.zone : 'commercial', inc, false, env) : fleetMix(inc),
+      fleet
+        ? fleet.zoneMix(pos ? env.zone : 'commercial', inc, false, env)
+        : fleetMix(inc),
       inc,
     );
-    if ((k === 'firetruck' || k === 'ambulance') && Math.random() < 0.6) k = 'atlas_box';
-    if (CAR_TYPES[k].cls === 'super' && inc < 0.7 && Math.random() < 0.5) k = fromClass('sports');
+    if ((k === 'firetruck' || k === 'ambulance') && Math.random() < 0.6)
+      k = 'atlas_box';
+    if (CAR_TYPES[k].cls === 'super' && inc < 0.7 && Math.random() < 0.5)
+      k = fromClass('sports');
     return k;
   }
   // ---- unique looks: every live car has a different look; collisions re-roll (lookAudit proves it on 500 cars)
@@ -2494,10 +2850,12 @@ export async function createVehicles(game) {
   const lookStats = { rolled: 0, rerolled: 0 };
   function envAt(pos) {
     const zone = pos ? zoneAt(pos) : 'commercial';
-    const salt = zone === 'keys' || zone === 'causeway' || (!!pos && pos.z > 4300);
+    const salt =
+      zone === 'keys' || zone === 'causeway' || (!!pos && pos.z > 4300);
     const rural =
       ['rural', 'farm', 'park', 'wetland', 'everglades'].includes(zone) ||
-      (!!pos && (pos.x < -3800 || pos.z < -3300 || (pos.z > 2900 && pos.z < 4300)));
+      (!!pos &&
+        (pos.x < -3800 || pos.z < -3300 || (pos.z > 2900 && pos.z < 4300)));
     let lux = 0;
     if (pos && fleet?.luxuryAt) {
       try {
@@ -2513,10 +2871,13 @@ export async function createVehicles(game) {
     for (let k = 0; k < 8; k++) {
       look = rollLook(
         key,
-        seed != null && k === 0 ? seed : (lookSeq = (lookSeq + 0x9e3779b1) >>> 0),
+        seed != null && k === 0
+          ? seed
+          : (lookSeq = (lookSeq + 0x9e3779b1) >>> 0),
         env,
       );
-      if (!reg.vis.has(visualSignature(look)) && !reg.full.has(look.signature)) break;
+      if (!reg.vis.has(visualSignature(look)) && !reg.full.has(look.signature))
+        break;
       lookStats.rerolled++;
     }
     lookStats.rolled++;
@@ -2609,9 +2970,17 @@ export async function createVehicles(game) {
       const [type, color, name, r0] = entry;
       let sp = null;
       for (let k = 0; k < 8 && !sp; k++)
-        sp = parkedSpot(spawn, type === 'sports' ? 0 : 6, r0 + k * 14, false, CAR_TYPES[type]);
+        sp = parkedSpot(
+          spawn,
+          type === 'sports' ? 0 : 6,
+          r0 + k * 14,
+          false,
+          CAR_TYPES[type],
+        );
       if (sp) {
-        specials.add(createVehicle(type, color, sp.pos, sp.heading, name ? { name } : {}));
+        specials.add(
+          createVehicle(type, color, sp.pos, sp.heading, name ? { name } : {}),
+        );
         pendingSpecials.splice(pendingSpecials.indexOf(entry), 1);
       }
     }
@@ -2622,7 +2991,8 @@ export async function createVehicles(game) {
     if (!Number.isFinite(x) || !Number.isFinite(z)) return noPark.length;
     noPark.push({ x, z, r });
     for (const v of list.slice()) {
-      if (!v.parked || v.pinned || v.playerDriven || v.ai || v.everDriven) continue;
+      if (!v.parked || v.pinned || v.playerDriven || v.ai || v.everDriven)
+        continue;
       const t = v.body?.translation?.();
       if (!t || Math.hypot(t.x - x, t.z - z) >= r) continue;
       try {
@@ -2648,7 +3018,9 @@ export async function createVehicles(game) {
     const info = randomLanePos(spawn, 25, 260 + k * 10, false);
     if (!info) continue;
     const type = trafficTypeFor(info.pos);
-    const v = createVehicle(type, colorFor(type), info.pos, info.heading, { ai: true });
+    const v = createVehicle(type, colorFor(type), info.pos, info.heading, {
+      ai: true,
+    });
     aiAssign(v, info);
   }
 
@@ -2659,7 +3031,8 @@ export async function createVehicles(game) {
   // slid to the nearest free spot, skipped when there is none; re-checked after spawn (colliders that stream in later)
   // no-parking zones { x, z, r } (STOP corners, drive mouths: US rule, no parking within 20 ft of a STOP sign / crosswalk)
   function parkChecked(type, pos, heading) {
-    for (const zn of noPark) if (Math.hypot(pos.x - zn.x, pos.z - zn.z) < zn.r) return null;
+    for (const zn of noPark)
+      if (Math.hypot(pos.x - zn.x, pos.z - zn.z) < zn.r) return null;
     const t = CAR_TYPES[type] || CAR_TYPES.sedan;
     let p = pos,
       h = heading;
@@ -2669,7 +3042,9 @@ export async function createVehicles(game) {
       p = new THREE.Vector3(s.x, s.y ?? pos.y, s.z);
       h = s.heading ?? heading;
     }
-    const v = createVehicle(type, colorFor(type), p, h, { locked: Math.random() < 0.4 });
+    const v = createVehicle(type, colorFor(type), p, h, {
+      locked: Math.random() < 0.4,
+    });
     try {
       game.physics?.watchParked?.(v);
     } catch (e) {
@@ -2712,7 +3087,11 @@ export async function createVehicles(game) {
       }
     }
     // the ground (streamed colliders) must exist under the spot, or the car drops through / lands hard and dents itself
-    for (let i = 0; i < 120 && city?.collidersReadyAt && !city.collidersReadyAt(o.x, o.z); i++)
+    for (
+      let i = 0;
+      i < 120 && city?.collidersReadyAt && !city.collidersReadyAt(o.x, o.z);
+      i++
+    )
       await new Promise((r) => setTimeout(r, 250));
     try {
       syncQueries();
@@ -2728,7 +3107,10 @@ export async function createVehicles(game) {
         CAR_TYPES[key].W,
       );
       if (!s) return null;
-      if (lotBlocked(s.x, s.z, o.heading || 0, CAR_TYPES[key].L, CAR_TYPES[key].W)) return null;
+      if (
+        lotBlocked(s.x, s.z, o.heading || 0, CAR_TYPES[key].L, CAR_TYPES[key].W)
+      )
+        return null;
       o = { ...o, x: s.x, z: s.z, y: s.y ?? o.y };
     }
     // Nov 19 (Nico's yard: cars tipped onto their nose, flew 100 m or dropped through): the city terrain height can sit under a
@@ -2793,7 +3175,12 @@ export async function createVehicles(game) {
     finish: 'gloss',
     interior: 0x8a5634,
     wear: { dirt: 0.06, rust: 0, fade: 0, dirtColor: 'sand' },
-    stripe: { w: 1.1, color: 0xd8461a, satin: false, side: { y: [0.62, 0.74] } },
+    stripe: {
+      w: 1.1,
+      color: 0xd8461a,
+      satin: false,
+      side: { y: [0.62, 0.74] },
+    },
   };
   const NICO_CARS = [
     // User (Nov 19, afternoon): the gray off-road pickup stays in the drive, and the yellow coupe-utility takes the old blue
@@ -2803,9 +3190,11 @@ export async function createVehicles(game) {
     // truck sits in the dirt right below the front walkway, pulled in sideways, nose toward the deck.
     {
       key: 'truck9',
-      local: [-13.96, 2.02],
-      heading: 1.734,
-      color: 0x9a9ea3,
+      // Nov 20 (user, f24): left of center in the drive near the planter end, nose angled toward the deck
+      local: [-12.75, 3.9],
+      heading: 2.1,
+      // Nov 20 (lead review): the target's warm mid gray, not near-white silver
+      color: 0x8b8882,
       finish: 'metallic',
       wear: { dirt: 0.16, rust: 0, fade: 0, dirtColor: 'sand' },
       // hood / roof stripe boxes measured per model (manifest .stripe, seats.py)
@@ -2824,21 +3213,25 @@ export async function createVehicles(game) {
     // Front-door view: the ute in the small dirt spot beside the truck.
     {
       key: 'ute1',
-      local: [-19.07, -4.82],
-      heading: 1.734,
+      // Nov 20 (user: out of the drive): parked on the grass by the house's west corner, nose to the house, clear of the
+      // hammock palms, the west palm and the drive
+      // f24 (user): backed into the little area right of the drive by the rock border, nose out toward the drive / house
+      local: [-22.8, 7.2],
+      heading: 2.0,
       ...NICO_UTE_SCHEME,
       color: 0xf4a40a,
       wear: { dirt: 0.03, rust: 0, fade: 0, dirtColor: 'sand' },
       stripe: null,
       tint: 0,
     },
-    // Front-door view: a neighbor's dark pickup parked behind the lattice fence, left of Nico's drive (locked, not Nico's).
+    // Front-door view: a neighbor's dark pickup parked behind the lattice planter, on the far side of Nico's white lot-line
+    // fence (nicoHouse yard.data.js FENCE), nose to the road (locked, not Nico's).
     {
       key: 'truck2',
-      local: [-8.88, 11.32],
-      heading: -2.002,
-      color: 0x1e2124,
-      finish: 'metallic',
+      local: [-8.27, 12.9],
+      heading: -0.535,
+      color: 0x2b2d30,
+      finish: 'solid',
       wear: { dirt: 0.12, rust: 0, fade: 0.05, dirtColor: 'sand' },
       neighbor: true,
     },
@@ -2906,7 +3299,11 @@ export async function createVehicles(game) {
     // the old van rusting on the lot across the lane (user r8: the 2.8k-tri graffiti van read very low-res): the HD boxy passenger
     // van (Van 5), sun-faded, rusted and salt-crusted, locked, on a clear spot (game.placement: never on a pole, stairs or bins)
     try {
-      for (let i = 0; i < 40 && game.lots?.enabled !== false && !game.houses; i++)
+      for (
+        let i = 0;
+        i < 40 && game.lots?.enabled !== false && !game.houses;
+        i++
+      )
         await new Promise((r) => setTimeout(r, 500));
       const p = NH.toWorld(new THREE.Vector3(18.6, 0, 25.0)),
         hv = 1.58 + h0,
@@ -2923,13 +3320,26 @@ export async function createVehicles(game) {
           old: true,
           locked: true,
           keepSpot: true,
-          wear: { dirt: 0.45, rust: 0.42, fade: 0.7, age: 1, dirtColor: 'salt' },
+          wear: {
+            dirt: 0.45,
+            rust: 0.42,
+            fade: 0.7,
+            age: 1,
+            dirtColor: 'salt',
+          },
         });
         if (v) {
           v.pinned = true;
           v.derelict = true;
           import('../world/props/weathered.js')
-            .then((m) => m.weatherObject(v.mesh, { fade: 0.7, rust: 0.55, grime: 0.6, seed: 5 }))
+            .then((m) =>
+              m.weatherObject(v.mesh, {
+                fade: 0.7,
+                rust: 0.55,
+                grime: 0.6,
+                seed: 5,
+              }),
+            )
             .catch(() => {
               /* cosmetic */
             });
@@ -2951,7 +3361,9 @@ export async function createVehicles(game) {
       const d0 = g.userData.dims,
         PL = game.placement; // r8 (map / lots agent): never on a utility pole, in a house's stairs or bins (game.placement.clearSpot)
       if (PL?.clearSpot && d0) {
-        const q = PL.clearSpot(o.x, o.z, o.heading || 0, d0.L, d0.W, 5, { cars: true });
+        const q = PL.clearSpot(o.x, o.z, o.heading || 0, d0.L, d0.W, 5, {
+          cars: true,
+        });
         if (!q) return null;
         o = { ...o, x: q[0], z: q[1] };
       }
@@ -3014,8 +3426,14 @@ export async function createVehicles(game) {
         const dEnd =
           a0 && a1
             ? Math.min(
-                Math.hypot((a0.x ?? a0[0]) - c.pos.x, (a0.z ?? a0[1]) - c.pos.z),
-                Math.hypot((a1.x ?? a1[0]) - c.pos.x, (a1.z ?? a1[1]) - c.pos.z),
+                Math.hypot(
+                  (a0.x ?? a0[0]) - c.pos.x,
+                  (a0.z ?? a0[1]) - c.pos.z,
+                ),
+                Math.hypot(
+                  (a1.x ?? a1[0]) - c.pos.x,
+                  (a1.z ?? a1[1]) - c.pos.z,
+                ),
               )
             : 20;
         if (dEnd > best) {
@@ -3054,9 +3472,11 @@ export async function createVehicles(game) {
   const trafficDebug = { target: null, rej: spawnRej };
   // simulation tiers: full ray-cast physics within SIM_R; beyond it AI traffic becomes a kinematic
   // "ghost" that follows its lane on the road graph (no controller, no wheel rays), parked cars freeze.
-  const SIM_R = 95; // stage 1 perf: full wheel-ray physics only near the player (was 180); farther AI cars glide on their lanes (identical at range)
+  const SIM_R_HIGH = 95; // stage 1 perf: full wheel-ray physics only near the player (was 180); farther AI cars glide on their lanes (identical at range)
   let playerCarRef = null;
   function physicsRange(pp) {
+    // 60 FPS mode (src/render/perf60.js) sets trafficDebug.simR (75 m)
+    const SIM_R = trafficDebug.simR ?? SIM_R_HIGH;
     playerCarRef = list.find((v) => v.playerDriven) || null;
     const pv = playerCarRef ? playerCarRef.body.linvel() : null;
     for (const v of list) {
@@ -3081,7 +3501,8 @@ export async function createVehicles(game) {
         if (v.frozen && d < PHYS_R) {
           thaw(v, true);
           toGhost(v);
-        } else if (!v.ghost && !v.frozen && d > SIM_R + 10 && v.ai.edge) toGhost(v);
+        } else if (!v.ghost && !v.frozen && d > SIM_R + 10 && v.ai.edge)
+          toGhost(v);
         else if (v.ghost && d < SIM_R - 10) fromGhost(v);
       } else {
         if (v.ghost) fromGhost(v, true);
@@ -3140,7 +3561,10 @@ export async function createVehicles(game) {
       );
       if (gh) {
         const gyR = t.y + 1.5 - (gh.timeOfImpact ?? gh.toi);
-        v.body.setTranslation({ x: t.x, y: gyR + v.groundOff + 0.02, z: t.z }, true);
+        v.body.setTranslation(
+          { x: t.x, y: gyR + v.groundOff + 0.02, z: t.z },
+          true,
+        );
       }
     } catch (e) {
       /* query pipeline busy: keep the ghost pose */
@@ -3169,11 +3593,17 @@ export async function createVehicles(game) {
       return;
     }
     // speed: limit, junction slow-down, keep distance to the car ahead (cheap scan)
-    let desired = Math.min(v.spec.vmax * 0.8, ((ai.edge.speedKmh || 40) / 3.6) * ai.cruiseK);
+    let desired = Math.min(
+      v.spec.vmax * 0.8,
+      ((ai.edge.speedKmh || 40) / 3.6) * ai.cruiseK,
+    );
     const distToNode = ai.edge.len - ai.d;
     if (!ai.next && !ai.deadEnd) chooseNext(v);
     if (ai.next && distToNode < 30 && Math.abs(ai.next.ang) > 0.45)
-      desired = Math.min(desired, lerp(6, desired, clamp((distToNode - 5) / 25, 0, 1)));
+      desired = Math.min(
+        desired,
+        lerp(6, desired, clamp((distToNode - 5) / 25, 0, 1)),
+      );
     if ((tickN + v.id) % 6 === 0) {
       const t = v.body.translation();
       const fx = Math.sin(v.ghostHeading || 0),
@@ -3188,12 +3618,15 @@ export async function createVehicles(game) {
         if (dx * dx + dz * dz > 625) continue;
         const a = dx * fx + dz * fz,
           lat = Math.abs(dx * fz - dz * fx);
-        if (a > 0 && lat < 2) block = Math.min(block, a - (o.spec.L + v.spec.L) / 2);
+        if (a > 0 && lat < 2)
+          block = Math.min(block, a - (o.spec.L + v.spec.L) / 2);
       }
       ai.ghostBlock = block;
     }
-    if (ai.ghostBlock < 99) desired = Math.min(desired, Math.max(0, (ai.ghostBlock - 3) * 0.9));
-    const sp = (v.ghostSpeed = v.ghostSpeed + clamp(desired - v.ghostSpeed, -6 * dt, 3 * dt));
+    if (ai.ghostBlock < 99)
+      desired = Math.min(desired, Math.max(0, (ai.ghostBlock - 3) * 0.9));
+    const sp = (v.ghostSpeed =
+      v.ghostSpeed + clamp(desired - v.ghostSpeed, -6 * dt, 3 * dt));
     ai.d += sp * dt;
     if (ai.d > ai.edge.len) {
       if (ai.next) {
@@ -3222,7 +3655,8 @@ export async function createVehicles(game) {
     let dh = h - (v.ghostHeading ?? h);
     dh = Math.atan2(Math.sin(dh), Math.cos(dh));
     v.ghostHeading = (v.ghostHeading ?? h) + dh * Math.min(1, dt * 6);
-    const gy = _gp.y != null ? _gp.y : (city?.groundHeightAt?.(_gp.x, _gp.z) ?? 0);
+    const gy =
+      _gp.y != null ? _gp.y : (city?.groundHeightAt?.(_gp.x, _gp.z) ?? 0);
     _gTr.x = _gp.x;
     _gTr.y = gy + v.groundOff;
     _gTr.z = _gp.z;
@@ -3256,12 +3690,39 @@ export async function createVehicles(game) {
       v.vc = null;
     }
     restWheels(v);
+    settleFrozen(v);
     try {
       v.body.setEnabled(false);
     } catch (e) {
       /* old rapier */
     }
     v.speed = 0;
+  }
+  // Nov 22 (collider audit: two parked cars ~200 m from Nico's hung 0.68 m in the air): a car frozen right after it spawned
+  // (its tile's colliders not streamed yet) kept its spawn drop height. With nothing solid under it, set it on the drawn
+  // ground; a car over a set piece's own collider (or one more than a meter up: a jump) is left alone.
+  function settleFrozen(v) {
+    if (v.playerDriven || !city?.groundHeightAt) return;
+    try {
+      const t = v.body.translation();
+      const base = t.y - v.groundOff;
+      const g = city.groundHeightAt(t.x, t.z, base + 0.5);
+      if (!(base > g + 0.15 && base < g + 1.0)) return;
+      const hit = world.castRay(
+        new RAPIER.Ray(
+          { x: t.x, y: base + 0.3, z: t.z },
+          { x: 0, y: -1, z: 0 },
+        ),
+        base - g + 0.25,
+        true,
+        QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS,
+      );
+      if (hit) return;
+      v.body.setTranslation({ x: t.x, y: g + v.groundOff, z: t.z }, false);
+      v.body.setLinvel({ x: 0, y: 0, z: 0 }, false);
+    } catch (e) {
+      /* keep the pose */
+    }
   }
   function groundReady(x, y, z) {
     if (city?.collidersReadyAt && !city.collidersReadyAt(x, z)) return false;
@@ -3284,7 +3745,8 @@ export async function createVehicles(game) {
     } catch (e) {
       /* ignore */
     }
-    if (!v.vc) v.vc = makeController(v.body, v.car.wheels, v.spec, v.restLen, v.stiff);
+    if (!v.vc)
+      v.vc = makeController(v.body, v.car.wheels, v.spec, v.restLen, v.stiff);
     v.bodySway = null;
   }
   // the CITY tells us before it drops a tile's colliders: freeze everything standing on it
@@ -3293,7 +3755,12 @@ export async function createVehicles(game) {
     for (const v of list) {
       if (v.playerDriven || v.frozen) continue;
       const t = v.body.translation();
-      if (t.x > b.minX - pad && t.x < b.maxX + pad && t.z > b.minZ - pad && t.z < b.maxZ + pad)
+      if (
+        t.x > b.minX - pad &&
+        t.x < b.maxX + pad &&
+        t.z > b.minZ - pad &&
+        t.z < b.maxZ + pad
+      )
         freeze(v);
     }
   });
@@ -3327,9 +3794,17 @@ export async function createVehicles(game) {
               : 1;
     // busier streets (playtest: downtown looked empty at noon): about 21 cars around the player downtown at midday
     const target =
-      trafficDebug.target ?? clamp(Math.round(14.5 * (DENS[zoneAt(pp)] ?? 1) * tf), 5, 24);
+      trafficDebug.target ??
+      clamp(
+        Math.round(
+          14.5 * (DENS[zoneAt(pp)] ?? 1) * tf * (trafficDebug.scale ?? 1),
+        ),
+        4,
+        24,
+      );
     const ais = list.filter(
-      (v) => v.ai && !v.chaseTarget && !v.playerDriven && !v.disabled && !v.external,
+      (v) =>
+        v.ai && !v.chaseTarget && !v.playerDriven && !v.disabled && !v.external,
     );
     // recycle far / stuck traffic
     let moved = 0;
@@ -3339,7 +3814,13 @@ export async function createVehicles(game) {
         stuck = v.ai.stuckT > 8; // stalled cars recover within 8 s (out of view)
       if ((far || stuck) && moved < 2) {
         // in view, a stalled car first gets a long grace (it may be waiting behind something); after 25 s it is recycled anyway
-        if (stuck && !far && v.ai.stuckT < 25 && inView(new THREE.Vector3(t.x, t.y, t.z))) continue;
+        if (
+          stuck &&
+          !far &&
+          v.ai.stuckT < 25 &&
+          inView(new THREE.Vector3(t.x, t.y, t.z))
+        )
+          continue;
         if (ais.length > target + 1 && far) {
           removeVehicle(v);
           moved++;
@@ -3352,18 +3833,28 @@ export async function createVehicles(game) {
       const info = randomLanePos(pp, 90, PHYS_R - 15, true);
       if (info) {
         const type = trafficTypeFor(info.pos);
-        const v = createVehicle(type, colorFor(type), info.pos, info.heading, { ai: true });
+        const v = createVehicle(type, colorFor(type), info.pos, info.heading, {
+          ai: true,
+        });
         aiAssign(v, info);
       }
     }
     // parked cars: keep ~10 at the curbs near the player
     const parked = list.filter(
       (v) =>
-        !v.ai && !v.playerDriven && !v.everDriven && !specials.has(v) && !(LEAKFIX && v.disabled),
+        !v.ai &&
+        !v.playerDriven &&
+        !v.everDriven &&
+        !specials.has(v) &&
+        !(LEAKFIX && v.disabled),
     ); // r3-perf: a wreck is not a parked car (it was re-placed at a curb as one)
-    const nearParked = parked.filter((v) => distXZ(v.body.translation(), pp) < PHYS_R).length;
+    const nearParked = parked.filter(
+      (v) => distXZ(v.body.translation(), pp) < PHYS_R,
+    ).length;
     if (nearParked < 10) {
-      const farP = parked.find((v) => distXZ(v.body.translation(), pp) > PHYS_R + 60);
+      const farP = parked.find(
+        (v) => distXZ(v.body.translation(), pp) > PHYS_R + 60,
+      );
       const sp = parkedSpot(pp, 70, PHYS_R - 15, true);
       if (sp && !lotBlocked(sp.pos.x, sp.pos.z, sp.heading)) {
         if (farP) {
@@ -3383,7 +3874,9 @@ export async function createVehicles(game) {
   // Every 2 s: a wreck or a left car (not the player's last car, not one the player owns, not a placed special) goes once it
   // is out of view and more than 220 m away (any view past 400 m); more than 8 such cars: the farthest out-of-view ones past
   // 90 m go first.
-  const LEAKFIX = !(typeof location !== 'undefined' && /[?&]leakfix=0/.test(location.search));
+  const LEAKFIX = !(
+    typeof location !== 'undefined' && /[?&]leakfix=0/.test(location.search)
+  );
   let sweepT = 0,
     lastPlayerCar = null;
   const sweepStats = { removed: 0 };
@@ -3412,13 +3905,21 @@ export async function createVehicles(game) {
       // a while (30 s, 90 s within 5 min of driving it); wrecks / flooded cars keep the old 0 s
       v._unseenT = seen ? 0 : (v._unseenT || 0) + 2;
       const need =
-        v.everDriven && !v.disabled ? (et - (v.lastDrivenAt ?? -1e9) < 300 ? 90 : 30) : 0;
+        v.everDriven && !v.disabled
+          ? et - (v.lastDrivenAt ?? -1e9) < 300
+            ? 90
+            : 30
+          : 0;
       left.push({ v, d: distXZ(t, pp), seen: seen || v._unseenT < need });
     }
     left.sort((a, b) => b.d - a.d);
     let n = left.length;
     for (const e of left) {
-      if ((e.d > 220 && !e.seen) || e.d > 400 || (n > 8 && e.d > 90 && !e.seen)) {
+      if (
+        (e.d > 220 && !e.seen) ||
+        e.d > 400 ||
+        (n > 8 && e.d > 90 && !e.seen)
+      ) {
         try {
           if (removeVehicle(e.v)) {
             n--;
@@ -3455,7 +3956,15 @@ export async function createVehicles(game) {
         console.error('[vehicles] tick', v.name, e);
       }
       // driving through bushes and flower beds (no colliders): they drag the car down instead of stopping it dead
-      if (!v.ghost && !v.frozen && !v.isBoat && !v.disposed && city?.bushAt) {
+      // a sleeping body is not moving through anything: no bush look-up (every parked car, every step)
+      if (
+        !v.ghost &&
+        !v.frozen &&
+        !v.isBoat &&
+        !v.disposed &&
+        city?.bushAt &&
+        !(v.parked && v.body.isSleeping())
+      ) {
         try {
           const t = v.body.translation(),
             bd = city.bushAt(t.x, t.z, 0.9);
@@ -3483,7 +3992,24 @@ export async function createVehicles(game) {
   let lastEvict = 0;
   let paintWet = 0;
   let bushT = 0;
+  // ?vehprof=1 (60 fps overnight, Nov 22): this updater's sections as 'veh:*' keys in the frame's per-system times
+  // (game.perf.PT), so the bench report splits upd:<vehicles> into its parts
+  const VPROF =
+    typeof location !== 'undefined' && /[?&]vehprof=1\b/.test(location.search);
+  function vt(k, t0) {
+    const PT = VPROF && game.perf?.PT;
+    if (PT) PT[k] = (PT[k] || 0) + performance.now() - t0;
+    return VPROF ? performance.now() : 0;
+  }
+  const KIN_NOHIT =
+    typeof location === 'undefined' || !/[?&]kinhit=1\b/.test(location.search);
+  const DRV_LOD =
+    typeof location === 'undefined' || !/[?&]drvlod=0\b/.test(location.search);
+  let drvFrame = 0;
+  let drvSlotN = 0;
   function update(dt) {
+    let _vt = VPROF ? performance.now() : 0;
+    drvFrame++;
     // parked cars in bushes (user, Nov 18: a car glitched through a yard bush): lot planting streams in after the parked cars,
     // so the spawn-time check (lotBlocked) misses plants that arrive later. Every 1.2 s, a parked car within 50 m (where shrub
     // zones exist) that now stands in a shrub is recycled as soon as it is out of view (never popped while on screen)
@@ -3504,13 +4030,27 @@ export async function createVehicles(game) {
             )
               continue;
             const t = v.body?.translation?.();
-            if (!t || Math.hypot(t.x - pp.x, t.z - pp.z) > (game.placement?.parkOk ? 180 : 50))
+            if (
+              !t ||
+              Math.hypot(t.x - pp.x, t.z - pp.z) >
+                (game.placement?.parkOk ? 180 : 50)
+            )
               continue; // map audit: the placement rule knows every drawn shrub, not only the 50 m physics zones
             const r = v.body.rotation(),
-              h = Math.atan2(2 * (r.w * r.y + r.x * r.z), 1 - 2 * (r.y * r.y + r.x * r.x)),
+              h = Math.atan2(
+                2 * (r.w * r.y + r.x * r.z),
+                1 - 2 * (r.y * r.y + r.x * r.x),
+              ),
               T = CAR_TYPES[v.typeKey] || {};
-            const hit = lotBlocked(t.x, t.z, h, (T.L || 4.6) * 0.9, (T.W || 1.9) * 0.9);
-            if (hit && !inView(new THREE.Vector3(t.x, t.y, t.z))) removeVehicle(v); // seen right now: re-checked next tick, removed once off screen
+            const hit = lotBlocked(
+              t.x,
+              t.z,
+              h,
+              (T.L || 4.6) * 0.9,
+              (T.W || 1.9) * 0.9,
+            );
+            if (hit && !inView(new THREE.Vector3(t.x, t.y, t.z)))
+              removeVehicle(v); // seen right now: re-checked next tick, removed once off screen
           }
       } catch (e) {
         /* cosmetic */
@@ -3520,12 +4060,19 @@ export async function createVehicles(game) {
       // car paint wetness follows rain: builds in ~10 s, dries over ~90 s
       const w = game.weather;
       const kind = String(
-        typeof w === 'string' ? w : w?.kind || w?.type || w?.current || w?.state || '',
+        typeof w === 'string'
+          ? w
+          : w?.kind || w?.type || w?.current || w?.state || '',
       ).toLowerCase();
       const rain =
-        typeof w?.rain === 'number' ? w.rain : /storm|hurricane|rain|shower/.test(kind) ? 1 : 0;
+        typeof w?.rain === 'number'
+          ? w.rain
+          : /storm|hurricane|rain|shower/.test(kind)
+            ? 1
+            : 0;
       paintWet +=
-        ((rain > 0.05 ? 1 : 0) - paintWet) * Math.min(1, dt * (rain > 0.05 ? 0.1 : 0.011));
+        ((rain > 0.05 ? 1 : 0) - paintWet) *
+        Math.min(1, dt * (rain > 0.05 ? 0.1 : 0.011));
       setPaintWetness(paintWet);
     }
     const et = game.clock?.elapsed ?? performance.now() / 1000;
@@ -3546,18 +4093,26 @@ export async function createVehicles(game) {
         /* non-fatal */
       }
     }
+    _vt = vt('veh:pre', _vt);
     try {
       trafficManager(dt);
     } catch (e) {
       console.error('[traffic]', e);
     }
+    _vt = vt('veh:traffic', _vt);
     let fireBest = null,
       fireBestD = 1e9;
+    carLights?.beginFrame(tod, et, dt);
     for (const v of list) {
+      let _vc = VPROF ? performance.now() : 0;
       const t = v.body.translation(),
         r = v.body.rotation();
       // tires dig ~3.5 cm into loose sand (visual only; the sand is opaque and depth-tested, so the buried part is hidden)
-      v.mesh.position.set(t.x, t.y - (v.soft > 0.01 && !v.inWater ? 0.035 * v.soft : 0), t.z);
+      v.mesh.position.set(
+        t.x,
+        t.y - (v.soft > 0.01 && !v.inWater ? 0.035 * v.soft : 0),
+        t.z,
+      );
       v.mesh.quaternion.set(r.x, r.y, r.z, r.w);
       v.speedKmh = Math.abs(v.benchSpeed ?? v.speed) * 3.6; // benchSpeed: the benchmark route drives the car kinematically (no wheel speed)
       {
@@ -3575,7 +4130,10 @@ export async function createVehicles(game) {
           }
         }
       }
-      v.lightsOn = night && !v.disabled && (v.ai || v.playerDriven);
+      if (VPROF) _vc = vt('veh:c.pose', _vc);
+      v.lightsOn = carLights
+        ? carLights.wantLights(v)
+        : night && !v.disabled && (v.ai || v.playerDriven);
       if (v.flooded) {
         const ft = v.floodT || 0;
         v.lightsOn = ft < 4 && Math.random() < 1 - ft / 4.5;
@@ -3590,6 +4148,7 @@ export async function createVehicles(game) {
         }
         v.parked = false;
       }
+      if (VPROF) _vc = vt('veh:c.lightsWant', _vc);
       // visual body roll / pitch from local acceleration (spring-damped for a weighty feel)
       if (dt > 0 && dt < 0.2) {
         const lv = v.body.linvel();
@@ -3603,21 +4162,53 @@ export async function createVehicles(game) {
           pitchV: 0,
         });
         _q.set(r.x, r.y, r.z, r.w).invert();
-        _v.set((lv.x - bs.pv.x) / dt, (lv.y - bs.pv.y) / dt, (lv.z - bs.pv.z) / dt).applyQuaternion(
-          _q,
-        ); // world accel -> local
+        _v.set(
+          (lv.x - bs.pv.x) / dt,
+          (lv.y - bs.pv.y) / dt,
+          (lv.z - bs.pv.z) / dt,
+        ).applyQuaternion(_q); // world accel -> local
         bs.pv.set(lv.x, lv.y, lv.z);
         {
-          const dv = Math.hypot(_v.x, _v.z, Math.min(0, _v.y + 9.81) * 0.5) * dt; // horizontal-ish velocity change this frame (m/s)
-          if (v.ghost || v.frozen) v.hitCd = 0.6; // kinematic/frozen tiers: no impact damage from tier switches
-          if (dv > 3.2 && (v.hitCd || 0) <= 0) {
+          let dv = Math.hypot(_v.x, _v.z, Math.min(0, _v.y + 9.81) * 0.5) * dt; // horizontal-ish velocity change this frame (m/s)
+          if (v.ghost || v.frozen)
+            v.hitCd = 0.6; // kinematic/frozen tiers: no impact damage from tier switches
+          // 60 fps overnight (Nov 22): any other kinematic body (the benchmark's scripted car) has a scripted velocity, not
+          // a collision: its frame-to-frame velocity jumps (curbs, ground height) read as a crash several times a second
+          // (dent + decal raycasts, sparks, about 4 ms a frame in the bench). ?kinhit=1 = old.
+          else if (KIN_NOHIT && v.body.isKinematic?.()) {
+            v.hitCd = 0.6;
+            v.scrapeCd = 0.6;
+            v.hitWin = null;
+          }
+          // Nov 20 (combat pass, tools/v2/combat/ram.mjs): a crash is spread over 1-3 drawn frames depending on the frame
+          // rate, and only the first frame's share used to count (the same 60 km/h wall hit cost 4 or 115 health). The
+          // velocity change is now summed over 0.12 s from the first frame over the threshold and applied once.
+          let landed = false;
+          const win = v.hitWin;
+          if (win) {
+            win.dv += dv;
+            win.t -= dt;
+            if (win.t <= 0) {
+              v.hitWin = null;
+              dv = win.dv;
+              _v.copy(win.acc);
+              landed = true;
+            }
+          } else if (dv > 3.2 && (v.hitCd || 0) <= 0) {
+            v.hitWin = { dv, t: 0.12, acc: _v.clone() };
+            v.hitCd = 0.4;
+          }
+          const _vh0 = VPROF ? performance.now() : 0;
+          if (landed) {
             v.hitCd = 0.25;
             v.lastImpactT = et;
             v.lastImpactDv = dv;
             // impact point: opposite of the acceleration direction, projected to the body box
             _lp.set(-_v.x, 0, -_v.z).normalize();
-            const sx = Math.abs(_lp.x) > 1e-3 ? v.spec.W / 2 / Math.abs(_lp.x) : 1e9;
-            const sz = Math.abs(_lp.z) > 1e-3 ? v.spec.L / 2 / Math.abs(_lp.z) : 1e9;
+            const sx =
+              Math.abs(_lp.x) > 1e-3 ? v.spec.W / 2 / Math.abs(_lp.x) : 1e9;
+            const sz =
+              Math.abs(_lp.z) > 1e-3 ? v.spec.L / 2 / Math.abs(_lp.z) : 1e9;
             _lp.multiplyScalar(Math.min(sx, sz));
             _lp.y = v.spec.belt * 0.6 - v.groundOff;
             // r2-physics impacts (flag): the dent / scratches / lamps land at the real contact on the body, scaled by the hit
@@ -3628,17 +4219,25 @@ export async function createVehicles(game) {
                   .clone()
                   .applyQuaternion(_q.set(r.x, r.y, r.z, r.w))
                   .add(_v2.set(t.x, t.y, t.z));
-                game.physics.damageAt(v, wp, { speedKmh: dv * 3.6 * 1.3, hardness: 0.85 });
+                game.physics.damageAt(v, wp, {
+                  speedKmh: dv * 3.6 * 1.3,
+                  hardness: 0.85,
+                });
               } catch (e) {
                 /* */
               }
-            } else applyDamage(v, 2.2 * Math.pow(dv - 3, 1.75) + 4, _lp.clone());
+            } else
+              applyDamage(v, 2.2 * Math.pow(dv - 3, 1.75) + 4, _lp.clone());
             if (dv > 4.5) {
               const wp = _lp
                 .clone()
                 .applyQuaternion(_q.set(r.x, r.y, r.z, r.w))
                 .add(_v2.set(t.x, t.y, t.z));
-              game.emit?.('crash', { vehicle: v, impulse: dv * v.spec.mass, point: wp });
+              game.emit?.('crash', {
+                vehicle: v,
+                impulse: dv * v.spec.mass,
+                point: wp,
+              });
               game.fx?.sparks?.(wp, _v2.set(0, 1, 0));
               if (v.playerDriven && impactCooldown <= 0) {
                 if (game.audio?.play)
@@ -3660,16 +4259,22 @@ export async function createVehicles(game) {
             // scraping along a wall / another car: sparks at the contact side
             v.scrapeCd = 0.06;
             _lp.set(-_v.x, 0, -_v.z).normalize();
-            const sx = Math.abs(_lp.x) > 1e-3 ? v.spec.W / 2 / Math.abs(_lp.x) : 1e9;
-            const sz = Math.abs(_lp.z) > 1e-3 ? v.spec.L / 2 / Math.abs(_lp.z) : 1e9;
+            const sx =
+              Math.abs(_lp.x) > 1e-3 ? v.spec.W / 2 / Math.abs(_lp.x) : 1e9;
+            const sz =
+              Math.abs(_lp.z) > 1e-3 ? v.spec.L / 2 / Math.abs(_lp.z) : 1e9;
             _lp.multiplyScalar(Math.min(sx, sz));
             _lp.y = v.spec.yb + 0.25 - v.groundOff;
             const wp = _lp
               .clone()
               .applyQuaternion(_q.set(r.x, r.y, r.z, r.w))
               .add(_v2.set(t.x, t.y, t.z));
-            game.fx?.sparks?.(wp, _lp.clone().applyQuaternion(_q).negate().normalize());
+            game.fx?.sparks?.(
+              wp,
+              _lp.clone().applyQuaternion(_q).negate().normalize(),
+            );
           }
+          if (VPROF) vt('veh:c.hit', _vh0);
           v.scrapeCd = (v.scrapeCd || 0) - dt;
           v.hitCd = (v.hitCd || 0) - dt;
         }
@@ -3679,7 +4284,11 @@ export async function createVehicles(game) {
         // carphys 2: the chassis itself pitches and rolls on its springs, so the fake shell sway is off
         const swayK = v.vc?.isShapeVehicle ? 0 : 1;
         const rollK = (v.spec.rollK || 1) * swayK;
-        const tRoll = clamp(bs.ax * 0.0065 * rollK, -0.075 * rollK, 0.075 * rollK);
+        const tRoll = clamp(
+          bs.ax * 0.0065 * rollK,
+          -0.075 * rollK,
+          0.075 * rollK,
+        );
         const tPitch = swayK * clamp(-bs.az * 0.0042, -0.05, 0.05);
         bs.rollV += ((tRoll - bs.roll) * 70 - bs.rollV * 11) * dt;
         bs.pitchV += ((tPitch - bs.pitch) * 60 - bs.pitchV * 10) * dt;
@@ -3687,6 +4296,7 @@ export async function createVehicles(game) {
         bs.pitch += bs.pitchV * dt;
         v.car.shell.rotation.set(bs.pitch, 0, bs.roll);
       }
+      if (VPROF) _vc = vt('veh:c.sway', _vc);
       // wheels
       const vc = v.vc;
       v.car.wheelCapExtra = vc?.isShapeVehicle ? 0.045 : undefined; // r2-physics: carphys 2 bump travel = arch gap + 4.5 cm tuck (glbCar visual cap)
@@ -3707,81 +4317,120 @@ export async function createVehicles(game) {
           w.spin.rotation.x = vc.wheelRotation(i) || 0;
         }
       if (v.car.steeringWheel) v.car.steeringWheel.rotation.z = -v.steerCur * 7;
+      if (VPROF) _vc = vt('veh:c.wheels', _vc);
       // lights
       const lm = v.car.lightMats;
-      lm.head.emissiveIntensity = v.lightsOn ? 7 : v.ai || v.playerDriven ? 0.9 : 0.05;
-      const alive = (v.ai || v.playerDriven) && !v.disabled && (!v.flooded || v.lightsOn);
-      if (v.flooded && !v.lightsOn) lm.head.emissiveIntensity = 0;
-      if (lm.drl) lm.drl.emissiveIntensity = v.headBroken ? 0 : alive ? 6 : 0;
-      if (lm.lens) lm.lens.emissiveIntensity = v.headBroken ? 0 : v.lightsOn ? 12 : 0;
-      if (lm.tailLed)
-        lm.tailLed.emissiveIntensity = v.disabled
-          ? 0
-          : v.braking && alive
-            ? 3.2
-            : v.lightsOn
-              ? 2.2
-              : alive
-                ? 1.4
-                : 0.2;
-      lm.tail.emissiveIntensity = v.disabled
-        ? 0
-        : v.braking && (v.ai || v.playerDriven)
-          ? 1.8
-          : v.lightsOn
+      if (carLights) carLights.apply(v);
+      else oldLamps(v, lm);
+      function oldLamps(v, lm) {
+        lm.head.emissiveIntensity = v.lightsOn
+          ? 7
+          : v.ai || v.playerDriven
             ? 0.9
-            : 0.15; // [car-bodies] hotter pure red tone-maps to yellow-white
+            : 0.05;
+        const alive =
+          (v.ai || v.playerDriven) && !v.disabled && (!v.flooded || v.lightsOn);
+        if (v.flooded && !v.lightsOn) lm.head.emissiveIntensity = 0;
+        if (lm.drl) lm.drl.emissiveIntensity = v.headBroken ? 0 : alive ? 6 : 0;
+        if (lm.lens)
+          lm.lens.emissiveIntensity = v.headBroken ? 0 : v.lightsOn ? 12 : 0;
+        if (lm.tailLed)
+          lm.tailLed.emissiveIntensity = v.disabled
+            ? 0
+            : v.braking && alive
+              ? 3.2
+              : v.lightsOn
+                ? 2.2
+                : alive
+                  ? 1.4
+                  : 0.2;
+        lm.tail.emissiveIntensity = v.disabled
+          ? 0
+          : v.braking && (v.ai || v.playerDriven)
+            ? 1.8
+            : v.lightsOn
+              ? 0.9
+              : 0.15; // [car-bodies] hotter pure red tone-maps to yellow-white
+      }
+      if (VPROF) _vc = vt('veh:c.lights', _vc);
       // exhaust backfire pops when lifting off at high revs (player car)
       if (v.playerDriven && !v.disabled) {
         const thr = v.ctrl.throttle;
-        const perf = ['sports', 'super', 'muscle'].includes(v.spec.cls) || v.spec.police === 'bar';
-        if (perf && (v.prevThr || 0) > 0.8 && thr < 0.2 && v.speed > 12) v.popT = 0.45;
-        if (perf && v.shiftT > 0.18 && Math.random() < 0.3) v.popT = Math.max(v.popT || 0, 0.12);
+        const perf =
+          ['sports', 'super', 'muscle'].includes(v.spec.cls) ||
+          v.spec.police === 'bar';
+        if (perf && (v.prevThr || 0) > 0.8 && thr < 0.2 && v.speed > 12)
+          v.popT = 0.45;
+        if (perf && v.shiftT > 0.18 && Math.random() < 0.3)
+          v.popT = Math.max(v.popT || 0, 0.12);
         v.prevThr = thr;
         if (v.popT > 0) {
           v.popT -= dt;
           if (Math.random() < 0.5) {
             const ex = v.spec.W / 2 - 0.45;
             for (const sx of v.spec.coupe ? [1, -1] : [1]) {
-              _spotPos.set(sx * ex, v.spec.yb + 0.1 - v.groundOff, -v.spec.L / 2 - 0.12);
+              _spotPos.set(
+                sx * ex,
+                v.spec.yb + 0.1 - v.groundOff,
+                -v.spec.L / 2 - 0.12,
+              );
               v.mesh.localToWorld(_spotPos);
               fire.emit(_spotPos, 0, 0, 1);
             }
             if (Math.random() < 0.25)
-              game.audio?.play?.('backfire', { position: _spotPos.clone(), volume: 0.4 });
+              game.audio?.play?.('backfire', {
+                position: _spotPos.clone(),
+                volume: 0.4,
+              });
           }
         }
       }
-      lm.reverse.emissiveIntensity = v.reversing ? 4 : 0;
-      lm.fog.emissiveIntensity = v.lightsOn ? 4 : 0;
-      // turn signals: AI announces planned turns; player car blinks while steering hard at low speed; hazards when parked by player
-      let bl = 0,
-        br = 0;
-      const blinkOn = (et * 1.6) % 1 < 0.5 ? 1 : 0;
-      if (v.ai && !v.playerDriven && v.ai.next && v.ai.edge && Math.abs(v.ai.next.ang) > 0.45) {
-        const sigD =
-          v.ai.drv?.type === 'lost' || v.ai.drv?.type === 'distracted'
-            ? 12
-            : v.ai.drv?.type === 'aggressive'
-              ? 18
-              : 40; // late signalers
-        if (v.ai.edge.len - v.ai.d < sigD) {
-          if (v.ai.next.ang > 0) bl = blinkOn;
+      if (!carLights) oldSignals(v, lm);
+      function oldSignals(v, lm) {
+        lm.reverse.emissiveIntensity = v.reversing ? 4 : 0;
+        lm.fog.emissiveIntensity = v.lightsOn ? 4 : 0;
+        // turn signals: AI announces planned turns; player car blinks while steering hard at low speed; hazards when parked by player
+        let bl = 0,
+          br = 0;
+        const blinkOn = (et * 1.6) % 1 < 0.5 ? 1 : 0;
+        if (
+          v.ai &&
+          !v.playerDriven &&
+          v.ai.next &&
+          v.ai.edge &&
+          Math.abs(v.ai.next.ang) > 0.45
+        ) {
+          const sigD =
+            v.ai.drv?.type === 'lost' || v.ai.drv?.type === 'distracted'
+              ? 12
+              : v.ai.drv?.type === 'aggressive'
+                ? 18
+                : 40; // late signalers
+          if (v.ai.edge.len - v.ai.d < sigD) {
+            if (v.ai.next.ang > 0) bl = blinkOn;
+            else br = blinkOn;
+          }
+        } else if (v.ai && !v.playerDriven && v.ai.signal) {
+          if (v.ai.signal > 0) bl = blinkOn;
+          else br = blinkOn;
+        } else if (
+          v.playerDriven &&
+          Math.abs(v.ctrl.steer) > 0.5 &&
+          Math.abs(v.speed) < 8
+        ) {
+          if (v.ctrl.steer > 0) bl = blinkOn;
           else br = blinkOn;
         }
-      } else if (v.ai && !v.playerDriven && v.ai.signal) {
-        if (v.ai.signal > 0) bl = blinkOn;
-        else br = blinkOn;
-      } else if (v.playerDriven && Math.abs(v.ctrl.steer) > 0.5 && Math.abs(v.speed) < 8) {
-        if (v.ctrl.steer > 0) bl = blinkOn;
-        else br = blinkOn;
+        lm.blinkL.emissiveIntensity = bl * 6;
+        lm.blinkR.emissiveIntensity = br * 6;
+        v.car.pool.visible = v.lightsOn && !v.headBroken;
+        v.car.tailPool.visible =
+          v.lightsOn || (v.braking && (v.ai || v.playerDriven) && night);
       }
-      lm.blinkL.emissiveIntensity = bl * 6;
-      lm.blinkR.emissiveIntensity = br * 6;
-      v.car.pool.visible = v.lightsOn && !v.headBroken;
-      v.car.tailPool.visible = v.lightsOn || (v.braking && (v.ai || v.playerDriven) && night);
       v.sirenActive =
-        v.police && !v.disabled && (!!v.sirenOn || (!v.playerDriven && !!v.ai && !!v.chaseTarget));
+        v.police &&
+        !v.disabled &&
+        (!!v.sirenOn || (!v.playerDriven && !!v.ai && !!v.chaseTarget));
       if (v.sirenActive && pp) {
         const d = distXZ(t, pp);
         if (d < sirenBestD) {
@@ -3793,9 +4442,13 @@ export async function createVehicles(game) {
         const ph = (et * 2.6) % 1;
         const strobe = (x) => (x < 0.1 || (x > 0.18 && x < 0.28) ? 1 : 0);
         lm.red.emissiveIntensity = v.sirenActive ? 10 * strobe(ph) + 0.2 : 0.15;
-        lm.blue.emissiveIntensity = v.sirenActive ? 10 * strobe((ph + 0.5) % 1) + 0.2 : 0.15;
+        lm.blue.emissiveIntensity = v.sirenActive
+          ? 10 * strobe((ph + 0.5) % 1) + 0.2
+          : 0.15;
       }
-      if (v.spec.taxi || v.spec.busLivery) lm.sign.emissiveIntensity = night ? 2.5 : 0.8;
+      if (v.spec.taxi || v.spec.busLivery)
+        lm.sign.emissiveIntensity = night ? 2.5 : 0.8;
+      if (VPROF) _vc = vt('veh:c.police', _vc);
       // skid marks
       let skidAmt = 0;
       if (vc && pp && distXZ(t, pp) < 140 && !v.body.isSleeping()) {
@@ -3811,9 +4464,21 @@ export async function createVehicles(game) {
           let s = Math.max(0, (lat - 2.6) / 4);
           if (drv && v.braking && aspd > 9) s = Math.max(s, front ? 0.35 : 0.3);
           if (drv && c.handbrake && aspd > 4 && !front) s = Math.max(s, 0.6);
-          if (drv && c.throttle > 0.9 && aspd < 8 && v.spec.drive === 'rwd' && !front)
+          if (
+            drv &&
+            c.throttle > 0.9 &&
+            aspd < 8 &&
+            v.spec.drive === 'rwd' &&
+            !front
+          )
             s = Math.max(s, 0.55);
-          const key = v.name + i;
+          // the four skid keys are made once per car (was a new string per wheel per frame)
+          const key = (v._skidKeys ||= [
+            v.name + 0,
+            v.name + 1,
+            v.name + 2,
+            v.name + 3,
+          ])[i];
           if (s > 0.05 && vc.wheelIsInContact(i)) {
             const cp = vc.wheelContactPoint(i);
             if (cp) {
@@ -3822,7 +4487,8 @@ export async function createVehicles(game) {
                 (v.smokeAcc || 0) + dt * (s > 0.3 ? 40 * Math.min(1.5, s) : 0));
               if (sm >= 1) {
                 v.smokeAcc = 0;
-                if (game.fx?.tireSmoke) game.fx.tireSmoke(new THREE.Vector3(cp.x, cp.y, cp.z));
+                if (game.fx?.tireSmoke)
+                  game.fx.tireSmoke(new THREE.Vector3(cp.x, cp.y, cp.z));
                 else smoke.emit(cp, lv.x, lv.z, s);
               }
             }
@@ -3831,7 +4497,9 @@ export async function createVehicles(game) {
         }
       }
       if (v.playerDriven) screech.set(Math.min(1, skidAmt), Math.abs(v.speed));
+      if (VPROF) _vc = vt('veh:c.skids', _vc);
       // driver: created lazily near the player (at most one per frame); hidden when far
+      const _vd = VPROF ? performance.now() : 0;
       if (
         !v.driver &&
         v.ai &&
@@ -3843,6 +4511,14 @@ export async function createVehicles(game) {
       ) {
         addDriver(v);
         driverBuiltThisFrame = true;
+      } else if (
+        v._paxSeats?.length &&
+        v.driver &&
+        !driverBuiltThisFrame &&
+        !v.disabled
+      ) {
+        addPassenger(v, v._paxSeats.shift());
+        driverBuiltThisFrame = true;
       }
       if (v.driver) {
         if (v.playerDriven) {
@@ -3851,17 +4527,39 @@ export async function createVehicles(game) {
           game.peds?.spawnAt?.(ep, { state: 'flee' });
         } else {
           // behind the far LOD's opaque glass nobody is seen: no skinned draws, no animation update
-          const near = (pp ? distXZ(t, pp) < 70 : true) && !v.car.isFar;
+          const dd = pp ? distXZ(t, pp) : 0;
+          const near = dd < 70 && !v.car.isFar;
           v.driver.visible = near;
-          if (near) v.driverChar.update?.(dt, { driving: true, speed: 0, grounded: true });
+          // 60 fps overnight (Nov 22): a seated person past 25 m (a still pose behind glass) animates on every third frame
+          // with the summed time, staggered across cars; within 25 m every frame. ?drvlod=0 = every frame.
+          v._drvDt = (v._drvDt || 0) + dt;
+          const animNow =
+            !DRV_LOD ||
+            dd < 25 ||
+            (drvFrame + (v._drvSlot ??= drvSlotN++)) % 3 === 0;
+          const adt = animNow ? Math.min(v._drvDt, 0.1) : 0;
+          if (animNow) v._drvDt = 0;
+          if (near && animNow)
+            v.driverChar.update?.(adt, {
+              driving: true,
+              speed: 0,
+              grounded: true,
+            });
           for (const pc of v.passengerChars || []) {
             pc.root.visible = near;
-            if (near) pc.update?.(dt, { driving: true, speed: 0, grounded: true });
+            if (near && animNow)
+              pc.update?.(adt, { driving: true, speed: 0, grounded: true });
           }
         }
       }
+      if (VPROF) vt('veh:cars.drivers', _vd);
       // burning wreck
-      if (v.disabled && (v.burnT = (v.burnT ?? 25) - dt) > 0 && pp && distXZ(t, pp) < 150) {
+      if (
+        v.disabled &&
+        (v.burnT = (v.burnT ?? 25) - dt) > 0 &&
+        pp &&
+        distXZ(t, pp) < 150
+      ) {
         v.fireAcc = (v.fireAcc || 0) + dt * 45;
         while (v.fireAcc >= 1) {
           v.fireAcc -= 1;
@@ -3883,10 +4581,19 @@ export async function createVehicles(game) {
       if (!v.disabled && (v.playerDriven || v.ai) && pp && distXZ(t, pp) < 35) {
         v.exAcc =
           (v.exAcc || 0) +
-          dt * (Math.abs(v.speed) < 2 ? 2.5 + v.throttle * 10 : v.throttle > 0.8 ? 3 : 0);
+          dt *
+            (Math.abs(v.speed) < 2
+              ? 2.5 + v.throttle * 10
+              : v.throttle > 0.8
+                ? 3
+                : 0);
         if (v.exAcc >= 1) {
           v.exAcc = 0;
-          _spotPos.set(v.spec.W / 2 - 0.45, v.spec.yb + 0.1 - v.groundOff, -v.spec.L / 2 - 0.15);
+          _spotPos.set(
+            v.spec.W / 2 - 0.45,
+            v.spec.yb + 0.1 - v.groundOff,
+            -v.spec.L / 2 - 0.15,
+          );
           v.mesh.localToWorld(_spotPos);
           exhaust.emit(_spotPos, 0, 0, 0.2);
         }
@@ -3902,9 +4609,19 @@ export async function createVehicles(game) {
           else smoke.emit(_spotPos, 0, 0, 0.8);
         }
       }
+      if (VPROF) _vc = vt('veh:c.fx', _vc);
       // pedestrian hits
-      if (Math.abs(v.speed) > 1.4 && game.peds?.list?.length) hitPeds(v, t, r); // user: drove straight through people (was > 5.5 m/s = 20 km/h); damage scales with speed
+      if (
+        Math.abs(v.speed) > 1.4 &&
+        (game.peds?.list?.length ||
+          (v.playerDriven && game.police?.units?.length))
+      ) {
+        const _vh = VPROF ? performance.now() : 0;
+        hitPeds(v, t, r); // user: drove straight through people (was > 5.5 m/s = 20 km/h); damage scales with speed
+        if (VPROF) vt('veh:cars.hitPeds', _vh);
+      }
     }
+    _vt = vt('veh:cars', _vt);
     sirenAudio(playerCar && playerCar.sirenActive && !game.audio?.play);
     // police light bar point lights on the nearest active siren
     if (sirenBest && sirenBestD < 90) {
@@ -3937,15 +4654,25 @@ export async function createVehicles(game) {
     shards.update(dt);
     exhaust.update(dt);
     if (fireBest) {
-      _spotPos.set(0, fireBest.spec.belt - fireBest.groundOff + 0.6, fireBest.spec.L / 2 - 1);
+      _spotPos.set(
+        0,
+        fireBest.spec.belt - fireBest.groundOff + 0.6,
+        fireBest.spec.L / 2 - 1,
+      );
       fireBest.mesh.localToWorld(_spotPos);
       fireLight.position.copy(_spotPos);
       fireLight.intensity = 25 + Math.sin(et * 23) * 6 + Math.sin(et * 37) * 5;
     } else fireLight.intensity = 0;
     impactCooldown -= dt;
     if (!playerCar) screech.set(0, 0);
-    // player's headlight spot
-    if (playerCar && night && !playerCar.disabled && !playerCar.headBroken) {
+    // player's headlight spot (v2: per-car profile, high beams, traffic beams, cabin light, lamp glows)
+    if (carLights) carLights.endFrame(spot, spot2, list);
+    else if (
+      playerCar &&
+      night &&
+      !playerCar.disabled &&
+      !playerCar.headBroken
+    ) {
       const m = playerCar.mesh;
       _spotPos.set(0, 0.1, playerCar.spec.L / 2 + 0.2);
       m.localToWorld(_spotPos);
@@ -3963,23 +4690,88 @@ export async function createVehicles(game) {
       spot.intensity = 0;
       spot2.intensity = 0;
     }
+    vt('veh:post', _vt);
   }
   game.updaters?.push(update);
 
   const _pl = new THREE.Vector3();
+  const _hpQ = new THREE.Quaternion();
+  const _hpF = new THREE.Vector3();
+  // How far the car moved since its last hit test (swept test): at speed or on a long frame the car covers more than its
+  // own length per frame, and a person who was in front of the bumper last frame is behind it this frame. 0 after a gap
+  // (teleports, the car's first frame) so a placed car never sweeps across the map.
+  function hitTravel(v, t) {
+    const now = game.clock?.elapsed ?? 0;
+    const prev = v._hitPrev;
+    let d = 0;
+    if (prev && now - prev.t < 0.3)
+      d = Math.min(14, Math.hypot(t.x - prev.x, t.z - prev.z));
+    // reused per car (was a new object per moving car per frame)
+    const hp = (v._hitPrev ||= { x: 0, z: 0, t: 0 });
+    hp.x = t.x;
+    hp.z = t.z;
+    hp.t = now;
+    return d;
+  }
+  // Is a point (car-local, from the inverse rotation) in the car's box swept back over this frame's travel?
+  function inSweptBox(v, lp, travel) {
+    const spec = v.spec;
+    const ahead = 0.45 + Math.min(1.2, Math.abs(v.speed) * 0.07);
+    if (Math.abs(lp.x) > spec.W / 2 + 0.35) return false;
+    const fwd = v.speed > 0;
+    const front = fwd
+      ? spec.L / 2 + ahead
+      : Math.max(spec.L / 2 + 0.45, -spec.L / 2 + travel);
+    const rear = fwd
+      ? Math.min(-spec.L / 2 - 0.45, spec.L / 2 - travel)
+      : -spec.L / 2 - ahead;
+    return lp.z <= front && lp.z >= rear;
+  }
+  // the player's car against police officers on foot (they are not in game.peds): knocked down, ragdolls at speed
+  function hitCops(v, t, travel) {
+    const units = game.police?.units;
+    if (!units || !game.police.carHitCop) return;
+    const R = 5 + travel;
+    for (const u of units) {
+      if (!u.active || u.dead) continue;
+      const dx = u.pos.x - t.x,
+        dz = u.pos.z - t.z;
+      if (dx * dx + dz * dz > R * R) continue;
+      if (Math.abs(u.pos.y - (t.y - v.groundOff)) > 1.5) continue;
+      _pl.set(dx, 0, dz).applyQuaternion(_q);
+      if (!inSweptBox(v, _pl, travel)) continue;
+      const lv = v.body.linvel();
+      // the body's own speed: the wheel speed lags behind in a slide or right after a crash
+      const kmh = Math.max(Math.abs(v.speed), Math.hypot(lv.x, lv.z)) * 3.6;
+      const dir = new THREE.Vector3(
+        lv.x,
+        0.35 * Math.hypot(lv.x, lv.z),
+        lv.z,
+      ).normalize();
+      game.police.carHitCop(u, v, kmh, dir);
+      applyDamage(v, 15, null);
+    }
+  }
   function hitPeds(v, t, r) {
     _q.set(r.x, r.y, r.z, r.w).invert();
     const spec = v.spec;
+    const travel = hitTravel(v, t);
+    if (v.playerDriven) hitCops(v, t, travel);
+    if (!game.peds?.list?.length) return;
+    const R = 5 + travel;
     // crowd-tier walkers (people.v2 far crowd) had no hit test: one just ahead of the bumper becomes a full person and is hit
     try {
       const C = game.people?.crowd;
       if (C?.hitAt && game.peds?.spawnAt) {
+        // zero-allocation (60 fps overnight, Nov 22): runs for every moving car every frame
         const sg = v.speed >= 0 ? 1 : -1,
-          fq = new THREE.Quaternion(r.x, r.y, r.z, r.w);
-        const f = new THREE.Vector3(0, 0, sg * (spec.L / 2 + 0.3)).applyQuaternion(fq),
+          fq = _hpQ.set(r.x, r.y, r.z, r.w);
+        const f = _hpF.set(0, 0, sg * (spec.L / 2 + 0.3)).applyQuaternion(fq),
           w = C.hitAt(t.x + f.x, t.z + f.z, spec.W / 2 + 0.4);
         if (w) {
-          const ped = game.peds.spawnAt(new THREE.Vector3(w.x, w.y, w.z), { heading: w.heading });
+          const ped = game.peds.spawnAt(new THREE.Vector3(w.x, w.y, w.z), {
+            heading: w.heading,
+          });
           if (ped) ped._carHitT = 0;
         }
       }
@@ -3992,22 +4784,20 @@ export async function createVehicles(game) {
       if (!pp) continue;
       const dx = pp.x - t.x,
         dz = pp.z - t.z;
-      if (dx * dx + dz * dz > 25) continue;
+      if (dx * dx + dz * dz > R * R) continue;
       if (Math.abs((pp.y ?? 0) - (t.y - v.groundOff)) > 1.5) continue;
       _pl.set(dx, 0, dz).applyQuaternion(_q);
-      const ahead = 0.45 + Math.min(1.2, Math.abs(v.speed) * 0.07);
-      if (
-        Math.abs(_pl.x) > spec.W / 2 + 0.35 ||
-        _pl.z > spec.L / 2 + (v.speed > 0 ? ahead : 0.45) ||
-        _pl.z < -spec.L / 2 - (v.speed < 0 ? ahead : 0.45)
-      )
-        continue;
+      if (!inSweptBox(v, _pl, travel)) continue;
       const now = game.clock?.elapsed ?? 0;
       if (ped._carHitT && now - ped._carHitT < 1.2) continue;
       ped._carHitT = now;
       const lv = v.body.linvel();
       const kmh = Math.abs(v.speed) * 3.6;
-      const dir = new THREE.Vector3(lv.x, 0.35 * Math.hypot(lv.x, lv.z), lv.z).normalize();
+      const dir = new THREE.Vector3(
+        lv.x,
+        0.35 * Math.hypot(lv.x, lv.z),
+        lv.z,
+      ).normalize();
       game.peds.damage?.(ped, kmh * 1.5, dir, 'car');
       const point = new THREE.Vector3(pp.x, (pp.y ?? 0) + 1, pp.z);
       game.emit?.('hit', {
@@ -4037,7 +4827,10 @@ export async function createVehicles(game) {
       if (!v || !v.locked || v.breakingIn || v.playerOwned) return;
       v.breakingIn = true;
       if (!v.engineOn) v.needsHotwire = true; // no key: wired under the column once inside
-      game.audio?.play?.('glass', { position: v.mesh.position.clone(), volume: 0.9 });
+      game.audio?.play?.('glass', {
+        position: v.mesh.position.clone(),
+        volume: 0.9,
+      });
       breakGlass(v);
       game.emit?.('crime', {
         type: 'vehicle_theft',
@@ -4049,7 +4842,11 @@ export async function createVehicles(game) {
         v.locked = false;
         v.breakingIn = false;
         const pp = game.player?.position;
-        if (pp && !game.player.state?.inVehicle && distXZ(v.body.translation(), pp) < 6)
+        if (
+          pp &&
+          !game.player.state?.inVehicle &&
+          distXZ(v.body.translation(), pp) < 6
+        )
           game.enterVehicle?.(v);
       }, 1200);
       return false;
@@ -4059,7 +4856,8 @@ export async function createVehicles(game) {
       if (!o) return;
       for (const v of list) {
         if (!v.ai || v.chaseTarget || v.playerDriven) continue;
-        if (distXZ(v.body.translation(), o) < 70) v.ai.fleeT = 10 + Math.random() * 5;
+        if (distXZ(v.body.translation(), o) < 70)
+          v.ai.fleeT = 10 + Math.random() * 5;
       }
     });
   }
@@ -4108,7 +4906,14 @@ export async function createVehicles(game) {
   // is within 250 m or on screen, stays where he left it (house lots, police, gang and job cleanups used to delete it the moment
   // he got out).  Garage-managed cars (property.js: v.owned) and force: true bypass the guard.  Returns false when kept.
   function removeGuarded(v, opts = {}) {
-    if (v && !opts.force && v.everDriven && !v.owned && !v.ownedId && !v.disabled) {
+    if (
+      v &&
+      !opts.force &&
+      v.everDriven &&
+      !v.owned &&
+      !v.ownedId &&
+      !v.disabled
+    ) {
       if (v === lastPlayerCar) return false;
       const et = game.clock?.elapsed ?? 0,
         pp = game.player?.position;
@@ -4231,7 +5036,8 @@ export async function createVehicles(game) {
       if (best && bd > best.e.width / 2 - 1) {
         const e = best.e,
           sd = sampleEdge(e, best.pr.s, {});
-        let dir = Math.sin(heading) * sd.dx + Math.cos(heading) * sd.dz >= 0 ? 1 : -1;
+        let dir =
+          Math.sin(heading) * sd.dx + Math.cos(heading) * sd.dz >= 0 ? 1 : -1;
         if (laneCount(e, dir) <= 0) dir = -dir;
         const lp = lanePointAt(
           e,
@@ -4266,7 +5072,11 @@ export async function createVehicles(game) {
     for (const v of list) {
       if (v.disabled) continue;
       const t = v.body.translation();
-      const d = Math.hypot(t.x - pos.x, t.y - v.groundOff - (pos.y || 0), t.z - pos.z);
+      const d = Math.hypot(
+        t.x - pos.x,
+        t.y - v.groundOff - (pos.y || 0),
+        t.z - pos.z,
+      );
       if (d < bd) {
         bd = d;
         best = v;
@@ -4309,14 +5119,23 @@ export async function createVehicles(game) {
       show(v.car.tailPool);
     }
     const ranges = [];
-    for (const o of [skids.mesh, smoke.points, fire.points, exhaust.points, shards.points]) {
+    for (const o of [
+      skids.mesh,
+      smoke.points,
+      fire.points,
+      exhaust.points,
+      shards.points,
+    ]) {
       if (o?.geometry) {
         ranges.push([o.geometry, o.geometry.drawRange.count]);
         o.geometry.setDrawRange(0, Infinity);
       }
     }
     // also the broken-glass material (used when windows shatter)
-    const probe = new THREE.Mesh(new THREE.PlaneGeometry(0.01, 0.01), brokenGlassMat());
+    const probe = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.01, 0.01),
+      brokenGlassMat(),
+    );
     probe.position.copy(cam.position);
     scene.add(probe);
     try {
@@ -4324,11 +5143,22 @@ export async function createVehicles(game) {
       // whole-scene compile ran in one long task and for the canvas, a variant never drawn), textures uploaded one per slice
       const objs = list
         .map((v) => v.mesh)
-        .concat([skids.mesh, smoke.points, fire.points, exhaust.points, shards.points, probe]);
+        .concat([
+          skids.mesh,
+          smoke.points,
+          fire.points,
+          exhaust.points,
+          shards.points,
+          probe,
+        ]);
       await compileSliced(r, THREE, objs, cam, scene);
       const tex = new Set();
       scene.traverse((o) => {
-        const mats = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+        const mats = o.material
+          ? Array.isArray(o.material)
+            ? o.material
+            : [o.material]
+          : [];
         for (const m of mats)
           for (const k of ['map', 'emissiveMap', 'normalMap', 'roughnessMap'])
             if (m[k]?.isTexture) tex.add(m[k]);
@@ -4354,7 +5184,11 @@ export async function createVehicles(game) {
     if (!k) return cb;
     if (!cb) return k.vehicle;
     const t = cb.body.translation(),
-      d = Math.hypot(t.x - pos.x, t.y - (cb.groundOff || 0) - (pos.y || 0), t.z - pos.z);
+      d = Math.hypot(
+        t.x - pos.x,
+        t.y - (cb.groundOff || 0) - (pos.y || 0),
+        t.z - pos.z,
+      );
     return k.dist < d ? k.vehicle : cb;
   }
   function nearestCarOrBoat(pos, maxDist = 6) {
@@ -4364,10 +5198,17 @@ export async function createVehicles(game) {
     if (!c) return b;
     // a boat is long: compare the distance to its hull outline with the car's (centre) distance
     const ct = c.body.translation(),
-      cd = Math.hypot(ct.x - pos.x, ct.y - c.groundOff - (pos.y || 0), ct.z - pos.z);
+      cd = Math.hypot(
+        ct.x - pos.x,
+        ct.y - c.groundOff - (pos.y || 0),
+        ct.z - pos.z,
+      );
     const bd = boatSys.hullDist
       ? boatSys.hullDist(b, pos)
-      : Math.hypot(b.body.translation().x - pos.x, b.body.translation().z - pos.z);
+      : Math.hypot(
+          b.body.translation().x - pos.x,
+          b.body.translation().z - pos.z,
+        );
     return bd <= cd ? b : c;
   }
   const updateAll = (dt) => {
@@ -4393,7 +5234,11 @@ export async function createVehicles(game) {
     const pool = entry.pool ?? (n.model.hero ? 'hero' : n.spec.cls);
     (CLASSES[pool] ||= []).includes(entry.key) || CLASSES[pool].push(entry.key);
     if (!ALL_KEYS.includes(entry.key)) ALL_KEYS.push(entry.key);
-    game.emit?.('vehicle:modelRegistered', { key: entry.key, model: n.model, spec: n.spec });
+    game.emit?.('vehicle:modelRegistered', {
+      key: entry.key,
+      model: n.model,
+      spec: n.spec,
+    });
     return n.model;
   }
   function registerKind(kind, impl) {
@@ -4410,12 +5255,16 @@ export async function createVehicles(game) {
         .then((m) => {
           try {
             if (typeof m.register === 'function') m.register(api);
-            else for (const it of m.models || m.default || []) registerModel(it.entry, it.builder);
+            else
+              for (const it of m.models || m.default || [])
+                registerModel(it.entry, it.builder);
           } catch (e) {
             console.error('[vehicles] hero registration failed', e);
           }
         })
-        .catch((e) => console.error('[vehicles] hero module failed to load', e));
+        .catch((e) =>
+          console.error('[vehicles] hero module failed to load', e),
+        );
     }
   } catch (e) {
     /* no glob support (plain esbuild check) */
@@ -4445,7 +5294,11 @@ export async function createVehicles(game) {
     lookStats,
     kinds: kindReg.kinds,
     kind: (k) => kindReg.get(k),
-    all: () => [...list, ...(kindReg.has('boat') ? [] : boatSys?.list || []), ...kindReg.all()],
+    all: () => [
+      ...list,
+      ...(kindReg.has('boat') ? [] : boatSys?.list || []),
+      ...kindReg.all(),
+    ],
     models: MODELS,
     types: CAR_TYPES,
     classes: CLASSES,
@@ -4469,6 +5322,7 @@ export async function createVehicles(game) {
     seatWorld,
     addDriver,
     removeDriver,
+    wreck: wreckVehicle,
     placeVehicle,
     addNoParkZone,
     remove: removeGuarded,

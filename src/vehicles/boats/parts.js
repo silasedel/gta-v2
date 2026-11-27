@@ -58,9 +58,45 @@ export function outboard(K, name, x, y, z, o = {}) {
       8,
     );
   });
-  rig.rbox('alu', S.gray, 0.25 * s, 0.05 * s, 0.07 * s, 0.01, 0, 0.02 * s, 0.01 * s); // transom clamp top
-  rig.cyl('alu', S.gray, 0.035 * s, 0.035 * s, 0.4 * s, 0, -0.12 * s, -0.15 * s, 0, 0, 0, 10); // swivel tube
-  rig.cyl('metal', S.steel, 0.012 * s, 0.012 * s, 0.34 * s, 0, 0.0, -0.06 * s, 0, 0, PI / 2, 8); // steering cylinder rod
+  rig.rbox(
+    'alu',
+    S.gray,
+    0.25 * s,
+    0.05 * s,
+    0.07 * s,
+    0.01,
+    0,
+    0.02 * s,
+    0.01 * s,
+  ); // transom clamp top
+  rig.cyl(
+    'alu',
+    S.gray,
+    0.035 * s,
+    0.035 * s,
+    0.4 * s,
+    0,
+    -0.12 * s,
+    -0.15 * s,
+    0,
+    0,
+    0,
+    10,
+  ); // swivel tube
+  rig.cyl(
+    'metal',
+    S.steel,
+    0.012 * s,
+    0.012 * s,
+    0.34 * s,
+    0,
+    0.0,
+    -0.06 * s,
+    0,
+    0,
+    PI / 2,
+    8,
+  ); // steering cylinder rod
   const steer = rig.part('steer', 0, 0, -0.15 * s);
   const tilt = steer.part('tilt', 0, 0.02 * s, 0);
   const T = tilt,
@@ -108,8 +144,20 @@ export function outboard(K, name, x, y, z, o = {}) {
           ];
   const exp = shape === 'tall' ? 4.2 : shape === 'wedge' ? 3.4 : 2.9;
   const ring = (p) =>
-    ringPlan((Wc / 2) * p[1], (Lc / 2) * p[2], yb + Hc * p[0], exp, 22, 0, cz + p[3] * Lc);
-  T.loft('gel', S.gray, prof.slice(0, 4).map(ring), { closed: true, flip: true, capA: true });
+    ringPlan(
+      (Wc / 2) * p[1],
+      (Lc / 2) * p[2],
+      yb + Hc * p[0],
+      exp,
+      22,
+      0,
+      cz + p[3] * Lc,
+    );
+  T.loft('gel', S.gray, prof.slice(0, 4).map(ring), {
+    closed: true,
+    flip: true,
+    capA: true,
+  });
   T.loft('gel', slot, prof.slice(3).map(ring), {
     closed: true,
     flip: true,
@@ -121,8 +169,24 @@ export function outboard(K, name, x, y, z, o = {}) {
     'gel',
     slot2,
     [
-      ringPlan((Wc / 2) * 1.004, (Lc / 2) * 1.004, yb + Hc * 0.385, exp, 22, 0, cz),
-      ringPlan((Wc / 2) * 1.004, (Lc / 2) * 1.004, yb + Hc * 0.41, exp, 22, 0, cz),
+      ringPlan(
+        (Wc / 2) * 1.004,
+        (Lc / 2) * 1.004,
+        yb + Hc * 0.385,
+        exp,
+        22,
+        0,
+        cz,
+      ),
+      ringPlan(
+        (Wc / 2) * 1.004,
+        (Lc / 2) * 1.004,
+        yb + Hc * 0.41,
+        exp,
+        22,
+        0,
+        cz,
+      ),
     ],
     { closed: true, flip: true },
   );
@@ -138,7 +202,17 @@ export function outboard(K, name, x, y, z, o = {}) {
     cz - Lc * 0.468,
     -0.28,
   );
-  T.rbox('matte', S.black, Wc * 0.2, 0.012, Lc * 0.2, 0.004, 0, yb + Hc * 0.995, cz - Lc * 0.1);
+  T.rbox(
+    'matte',
+    S.black,
+    Wc * 0.2,
+    0.012,
+    Lc * 0.2,
+    0.004,
+    0,
+    yb + Hc * 0.995,
+    cz - Lc * 0.1,
+  );
   // brand + horsepower decals on both cowl sides and the back
   const dr = o.decals;
   if (dr?.cowl) {
@@ -246,7 +320,13 @@ export function outboard(K, name, x, y, z, o = {}) {
     0.5,
     6,
   );
-  K.anchor('telltale', x - Wc * 0.3, y + yb + Hc * 0.1, z - 0.15 * s + cz - Lc * 0.4, { name });
+  K.anchor(
+    'telltale',
+    x - Wc * 0.3,
+    y + yb + Hc * 0.1,
+    z - 0.15 * s + cz - Lc * 0.4,
+    { name },
+  );
   for (const k of [0.5, 0.82])
     T.torus(
       'metal',
@@ -323,7 +403,8 @@ export function outboard(K, name, x, y, z, o = {}) {
     );
   }
   // midsection (exhaust housing) down to the anti-ventilation plate
-  const shaft = (o.shaft ?? (hp >= 200 ? 0.635 : hp >= 40 ? 0.508 : 0.381)) + 0.06 * s,
+  const shaft =
+      (o.shaft ?? (hp >= 200 ? 0.635 : hp >= 40 ? 0.508 : 0.381)) + 0.06 * s,
     yP = yb - shaft;
   T.loft(
     'gel',
@@ -344,8 +425,28 @@ export function outboard(K, name, x, y, z, o = {}) {
     ),
     { closed: true, flip: true },
   );
-  T.rbox('gel', slot, 0.34 * s, 0.018 * s, 0.5 * s, 0.006, 0, yP + 0.03 * s, cz - 0.04 * s); // anti-ventilation plate
-  T.rbox('gel', slot, 0.2 * s, 0.014 * s, 0.34 * s, 0.005, 0, yP + 0.16 * s, cz + 0.02 * s); // splash plate
+  T.rbox(
+    'gel',
+    slot,
+    0.34 * s,
+    0.018 * s,
+    0.5 * s,
+    0.006,
+    0,
+    yP + 0.03 * s,
+    cz - 0.04 * s,
+  ); // anti-ventilation plate
+  T.rbox(
+    'gel',
+    slot,
+    0.2 * s,
+    0.014 * s,
+    0.34 * s,
+    0.005,
+    0,
+    yP + 0.16 * s,
+    cz + 0.02 * s,
+  ); // splash plate
   // gearcase: strut + torpedo + skeg
   const yG = yP - 0.16 * s;
   T.loft(
@@ -390,12 +491,35 @@ export function outboard(K, name, x, y, z, o = {}) {
     mat4(0.008 * s, yG - 0.05 * s, cz + 0.03 * s, 0, -PI / 2, 0),
     { bevel: 0.003 },
   );
-  T.rbox('metal', S.steel, 0.012 * s, 0.05 * s, 0.06 * s, 0.003, 0, yP + 0.0, cz - 0.24 * s); // trim tab anode
+  T.rbox(
+    'metal',
+    S.steel,
+    0.012 * s,
+    0.05 * s,
+    0.06 * s,
+    0.003,
+    0,
+    yP + 0.0,
+    cz - 0.24 * s,
+  ); // trim tab anode
   // propeller
   const prop = T.part('prop', 0, yG, cz - 0.215 * s);
   const blades = hp >= 250 ? 4 : 3,
     pr = (hp < 20 ? 0.105 : 0.19) * Math.min(1, s + 0.05);
-  prop.cyl('metal', S.steel, 0.048 * s, 0.04 * s, 0.14 * s, 0, 0, -0.05 * s, PI / 2, 0, 0, 12);
+  prop.cyl(
+    'metal',
+    S.steel,
+    0.048 * s,
+    0.04 * s,
+    0.14 * s,
+    0,
+    0,
+    -0.05 * s,
+    PI / 2,
+    0,
+    0,
+    12,
+  );
   prop.lathe(
     'metal',
     S.steel,
@@ -415,7 +539,18 @@ export function outboard(K, name, x, y, z, o = {}) {
   for (let b = 0; b < blades; b++)
     prop.with(mat4(0, 0, -0.05 * s, 0, 0, (b / blades) * PI * 2), () =>
       prop.with(mat4(0, pr * 0.58, 0, 0, 0.62, 0), () =>
-        prop.sphere('metal', S.steel, 1, 0, 0, 0, pr * 0.34, pr * 0.5, 0.006, 10),
+        prop.sphere(
+          'metal',
+          S.steel,
+          1,
+          0,
+          0,
+          0,
+          pr * 0.34,
+          pr * 0.5,
+          0.006,
+          10,
+        ),
       ),
     );
   // rigging hose from the cowl front down over the transom
@@ -458,7 +593,20 @@ export function outboard(K, name, x, y, z, o = {}) {
       0,
       10,
     );
-    T.cyl('matte', S.red, 0.012, 0.012, 0.02, 0.03, yb + Hc * 0.45, cz + Lc * 1.18, 0, 0, 0, 8);
+    T.cyl(
+      'matte',
+      S.red,
+      0.012,
+      0.012,
+      0.02,
+      0.03,
+      yb + Hc * 0.45,
+      cz + Lc * 1.18,
+      0,
+      0,
+      0,
+      8,
+    );
   }
   K.anchor('engine', x, y, z, {
     name,
@@ -521,7 +669,8 @@ export function bench(K, w, d, o = {}) {
   const baseH = o.baseH ?? 0.36,
     cush = o.cush ?? 0.1,
     backH = o.backH ?? 0.42;
-  if (baseH > 0) K.rbox('gel', o.baseSlot ?? S.liner, w, baseH, d, 0.025, 0, baseH / 2, 0);
+  if (baseH > 0)
+    K.rbox('gel', o.baseSlot ?? S.liner, w, baseH, d, 0.025, 0, baseH / 2, 0);
   K.at(0, baseH, 0.01, () => cushion(K, w - 0.04, cush, d - 0.05, o));
   if (backH > 0)
     K.at(
@@ -542,7 +691,20 @@ export function bench(K, w, d, o = {}) {
 export function helmChair(K, o = {}) {
   const h = o.h ?? 0.62,
     w = o.w ?? 0.5;
-  K.cyl('alu', S.alu, 0.035, 0.045, h - 0.06, 0, (h - 0.06) / 2, 0, 0, 0, 0, 12);
+  K.cyl(
+    'alu',
+    S.alu,
+    0.035,
+    0.045,
+    h - 0.06,
+    0,
+    (h - 0.06) / 2,
+    0,
+    0,
+    0,
+    0,
+    12,
+  );
   K.cyl('alu', S.alu, 0.11, 0.13, 0.025, 0, 0.012, 0, 0, 0, 0, 14);
   K.cyl('alu', S.gray, 0.06, 0.06, 0.05, 0, h - 0.06, 0, 0, 0, 0, 12);
   K.rbox('gel', S.liner, w, 0.05, 0.46, 0.02, 0, h - 0.02, 0);
@@ -558,7 +720,17 @@ export function helmChair(K, o = {}) {
     K.rbox('vinyl', o.slot2 ?? S.upB, w - 0.04, 0.09, 0.12, 0.04, 0, 0.045, 0),
   ); // bolster
   K.mirror((sx) => {
-    K.rbox('vinyl', o.slot ?? S.upA, 0.06, 0.05, 0.3, 0.02, sx * (w / 2 + 0.01), h + 0.26, -0.02);
+    K.rbox(
+      'vinyl',
+      o.slot ?? S.upA,
+      0.06,
+      0.05,
+      0.3,
+      0.02,
+      sx * (w / 2 + 0.01),
+      h + 0.26,
+      -0.02,
+    );
     K.rod(
       'alu',
       S.alu,
@@ -595,11 +767,31 @@ export function leaningPost(K, o = {}) {
     );
     K.cyl(m, ms, 0.04, 0.045, 0.012, x, 0.006, d / 2, 0, 0, 0, 10);
     K.cyl(m, ms, 0.04, 0.045, 0.012, x, 0.006, -d / 2, 0, 0, 0, 10);
-    K.rod(m, ms, [x, h + 0.02, -d / 2 + 0.03], [x, h + 0.34, -d / 2 - 0.02], t * 0.9);
+    K.rod(
+      m,
+      ms,
+      [x, h + 0.02, -d / 2 + 0.03],
+      [x, h + 0.34, -d / 2 - 0.02],
+      t * 0.9,
+    );
   });
-  K.rod(m, ms, [-(w / 2 - 0.02), 0.3, d / 2 - 0.01], [w / 2 - 0.02, 0.3, d / 2 - 0.01], t * 0.85);
-  K.rod(m, ms, [-(w / 2 - 0.02), 0.3, -d / 2 + 0.01], [w / 2 - 0.02, 0.3, -d / 2 + 0.01], t * 0.85);
-  K.at(0, h - 0.04, 0, () => cushion(K, w - 0.02, 0.12, d + 0.06, { ...o, pleats: 4 }));
+  K.rod(
+    m,
+    ms,
+    [-(w / 2 - 0.02), 0.3, d / 2 - 0.01],
+    [w / 2 - 0.02, 0.3, d / 2 - 0.01],
+    t * 0.85,
+  );
+  K.rod(
+    m,
+    ms,
+    [-(w / 2 - 0.02), 0.3, -d / 2 + 0.01],
+    [w / 2 - 0.02, 0.3, -d / 2 + 0.01],
+    t * 0.85,
+  );
+  K.at(0, h - 0.04, 0, () =>
+    cushion(K, w - 0.02, 0.12, d + 0.06, { ...o, pleats: 4 }),
+  );
   K.at(
     0,
     h + 0.22,
@@ -610,7 +802,21 @@ export function leaningPost(K, o = {}) {
   const nr = o.rods ?? 4;
   for (let i = 0; i < nr; i++) {
     const x = -w / 2 + 0.1 + (i * (w - 0.2)) / Math.max(1, nr - 1);
-    K.cyl(m, ms, 0.026, 0.026, 0.26, x, h - 0.02, -d / 2 - 0.09, -0.1, 0, 0, 10, true);
+    K.cyl(
+      m,
+      ms,
+      0.026,
+      0.026,
+      0.26,
+      x,
+      h - 0.02,
+      -d / 2 - 0.09,
+      -0.1,
+      0,
+      0,
+      10,
+      true,
+    );
     K.anchor('rodTube', x, h + 0.1, -d / 2 - 0.1, { rx: -0.1 });
   }
   K.rod(
@@ -649,7 +855,14 @@ export function steeringWheel(K, o = {}) {
   const sp = o.spokes ?? 5;
   for (let i = 0; i < sp; i++) {
     const a = (i / sp) * PI * 2 + PI / 2;
-    Wp.rod('metal', S.steel, [0, 0, 0.012], [Math.cos(a) * R, Math.sin(a) * R, 0], 0.008, 6);
+    Wp.rod(
+      'metal',
+      S.steel,
+      [0, 0, 0.012],
+      [Math.cos(a) * R, Math.sin(a) * R, 0],
+      0.008,
+      6,
+    );
   }
   Wp.cyl('metal', S.steel, 0.04, 0.045, 0.03, 0, 0, 0.012, PI / 2, 0, 0, 14);
   if (o.knob !== false) {
@@ -668,7 +881,10 @@ export function steeringWheel(K, o = {}) {
       10,
     );
   }
-  K.anchor('wheel', 0, Math.sin(rake) * 0.06, -Math.cos(rake) * 0.06, { R, rake });
+  K.anchor('wheel', 0, Math.sin(rake) * 0.06, -Math.cos(rake) * 0.06, {
+    R,
+    rake,
+  });
   return K;
 }
 // binnacle throttle. Part names `throttle0` .. (rotation.x = lever angle). n levers.
@@ -679,7 +895,17 @@ export function throttle(K, n = 1, o = {}) {
     const Lv = K.part(`${o.name || 'throttle'}${i}`, x, 0.06, 0);
     Lv.rbox('metal', S.steel, 0.018, 0.17, 0.03, 0.006, 0, 0.085, 0);
     Lv.rbox('matte', S.black, 0.03, 0.045, 0.05, 0.012, 0, 0.19, 0);
-    Lv.rbox('matte', i ? S.gray : S.red, 0.012, 0.012, 0.02, 0.003, 0.012, 0.2, 0.02);
+    Lv.rbox(
+      'matte',
+      i ? S.gray : S.red,
+      0.012,
+      0.012,
+      0.02,
+      0.003,
+      0.012,
+      0.2,
+      0.02,
+    );
   }
   K.anchor('throttle', 0, 0.2, 0, {});
   return K;
@@ -699,7 +925,11 @@ export function panel(K, c, rt, up, items) {
       hh = it.h / 2,
       bz = it.bezel ?? 0.012;
     const P = (dx, dy, dn) => {
-      const p = o.clone().addScaledVector(R, dx).addScaledVector(U, dy).addScaledVector(Nn, dn);
+      const p = o
+        .clone()
+        .addScaledVector(R, dx)
+        .addScaledVector(U, dy)
+        .addScaledVector(Nn, dn);
       return [p.x, p.y, p.z];
     };
     if (bz > 0) {
@@ -713,7 +943,13 @@ export function panel(K, c, rt, up, items) {
           new THREE.CylinderGeometry(hw + bz, hw + bz, 0.014, 20),
           m.clone().multiply(new THREE.Matrix4().makeRotationX(PI / 2)),
         );
-      else K.add('matte', S.black, new THREE.BoxGeometry(it.w + bz * 2, it.h + bz * 2, 0.014), m);
+      else
+        K.add(
+          'matte',
+          S.black,
+          new THREE.BoxGeometry(it.w + bz * 2, it.h + bz * 2, 0.014),
+          m,
+        );
     }
     K.quad(
       'screen',
@@ -769,7 +1005,14 @@ export function centerConsole(K, o = {}) {
       { s: SCREEN.chartA, w: sw, h: 0.16, x: 0.15, y: 0.02 },
       { s: SCREEN.sonar, w: sw, h: 0.16, x: -0.15, y: 0.02 },
     );
-  else items.push({ s: o.screen ?? SCREEN.split, w: sw, h: 0.2, x: 0.04, y: 0.01 });
+  else
+    items.push({
+      s: o.screen ?? SCREEN.split,
+      w: sw,
+      h: 0.2,
+      x: 0.04,
+      y: 0.01,
+    });
   if (o.gauges !== false) {
     const gx = (o.screens ?? 1) === 2 ? 0 : -sw / 2 - 0.1;
     items.push(
@@ -802,7 +1045,14 @@ export function centerConsole(K, o = {}) {
     [-1, 0, 0],
     [0, 1, 0],
     [
-      { s: SCREEN.switches, w: 0.16, h: 0.07, x: -w * 0.27, y: 0.0, bezel: 0.006 },
+      {
+        s: SCREEN.switches,
+        w: 0.16,
+        h: 0.07,
+        x: -w * 0.27,
+        y: 0.0,
+        bezel: 0.006,
+      },
       { s: SCREEN.vhf, w: 0.13, h: 0.06, x: w * 0.3, y: -0.14, bezel: 0.006 },
     ],
   );
@@ -817,7 +1067,18 @@ export function centerConsole(K, o = {}) {
     up[2] > 0 ? -0.5 : 0,
   );
   // compass + grab rail + cup holders on top
-  K.sphere('matte', S.black, 0.05, 0.1, h + 0.025, (dashTopZ + f - 0.17) / 2, 1, 0.8, 1, 12);
+  K.sphere(
+    'matte',
+    S.black,
+    0.05,
+    0.1,
+    h + 0.025,
+    (dashTopZ + f - 0.17) / 2,
+    1,
+    0.8,
+    1,
+    12,
+  );
   K.cyl(
     'matte',
     S.black,
@@ -890,9 +1151,43 @@ export function centerConsole(K, o = {}) {
       { fillet: 0.04, seg: 7 },
     );
   // access door on the port side + footrest
-  K.rbox('gel', sl, 0.012, h * 0.5, l * 0.42, 0.004, w / 2 + 0.024, h * 0.36, 0.02);
-  K.cyl('metal', S.steel, 0.012, 0.012, 0.008, w / 2 + 0.032, h * 0.36, -l * 0.14, 0, 0, PI / 2, 8);
-  K.rbox('nonskid', S.nonskid, w * 0.8, 0.02, 0.16, 0.006, 0, 0.3, a + 0.01, -0.5);
+  K.rbox(
+    'gel',
+    sl,
+    0.012,
+    h * 0.5,
+    l * 0.42,
+    0.004,
+    w / 2 + 0.024,
+    h * 0.36,
+    0.02,
+  );
+  K.cyl(
+    'metal',
+    S.steel,
+    0.012,
+    0.012,
+    0.008,
+    w / 2 + 0.032,
+    h * 0.36,
+    -l * 0.14,
+    0,
+    0,
+    PI / 2,
+    8,
+  );
+  K.rbox(
+    'nonskid',
+    S.nonskid,
+    w * 0.8,
+    0.02,
+    0.16,
+    0.006,
+    0,
+    0.3,
+    a + 0.01,
+    -0.5,
+  );
   if (o.seat !== false) {
     // cooler seat molded on the front
     K.rbox('gel', sl, w * 0.82, 0.4, 0.42, 0.03, 0, 0.2, f + 0.2);
@@ -947,7 +1242,13 @@ export function tTop(K, o = {}) {
       K.cyl(m, ms, 0.045, 0.05, 0.012, x, 0.006, zz, 0, 0, 0, 10);
     }
     K.rod(m, ms, [x, h * 0.42, z0], [x, h * 0.42, z1], r * 0.8);
-    K.rod(m, ms, [x, h * 0.42, z0], [sx * (w / 2 - 0.1), h - 0.12, cz - l * 0.1], r * 0.7);
+    K.rod(
+      m,
+      ms,
+      [x, h * 0.42, z0],
+      [sx * (w / 2 - 0.1), h - 0.12, cz - l * 0.1],
+      r * 0.7,
+    );
     K.rod(
       m,
       ms,
@@ -984,7 +1285,9 @@ export function tTop(K, o = {}) {
       const s2 = (j / nx) * 2 - 1;
       row.push([
         s2 * (w / 2) * taper,
-        h + (1 - s2 * s2) * 0.045 + (hard ? 0 : -0.01 * Math.sin(t * PI * 3) ** 2),
+        h +
+          (1 - s2 * s2) * 0.045 +
+          (hard ? 0 : -0.01 * Math.sin(t * PI * 3) ** 2),
         zz,
       ]);
     }
@@ -1040,7 +1343,21 @@ export function tTop(K, o = {}) {
   const nr = o.rods ?? 5;
   for (let i = 0; i < nr; i++) {
     const x = -w / 2 + 0.16 + (i * (w - 0.32)) / Math.max(1, nr - 1);
-    K.cyl(m, ms, 0.026, 0.026, 0.3, x, h - 0.12, cz - l / 2 + 0.02, -0.32, 0, 0, 10, true);
+    K.cyl(
+      m,
+      ms,
+      0.026,
+      0.026,
+      0.3,
+      x,
+      h - 0.12,
+      cz - l / 2 + 0.02,
+      -0.32,
+      0,
+      0,
+      10,
+      true,
+    );
     K.anchor('rodTube', x, h + 0.02, cz - l / 2 - 0.03, { rx: -0.32 });
   }
   if (o.lights !== false) {
@@ -1068,12 +1385,58 @@ export function tTop(K, o = {}) {
         cz - l / 2 + 0.042,
       );
     });
-    K.rbox('matte', S.black, 0.16, 0.05, 0.05, 0.012, 0, h - 0.07, cz + l / 2 - 0.08);
-    K.rbox('lamp', S.white, 0.14, 0.035, 0.01, 0.003, 0, h - 0.07, cz + l / 2 - 0.052);
+    K.rbox(
+      'matte',
+      S.black,
+      0.16,
+      0.05,
+      0.05,
+      0.012,
+      0,
+      h - 0.07,
+      cz + l / 2 - 0.08,
+    );
+    K.rbox(
+      'lamp',
+      S.white,
+      0.14,
+      0.035,
+      0.01,
+      0.003,
+      0,
+      h - 0.07,
+      cz + l / 2 - 0.052,
+    );
   }
   // all-round white light on a stub mast + antennas
-  K.cyl('metal', S.steel, 0.012, 0.014, 0.3, 0.2, h + 0.19, cz - l * 0.2, 0, 0, 0, 8);
-  K.cyl('lamp', S.white, 0.022, 0.022, 0.05, 0.2, h + 0.36, cz - l * 0.2, 0, 0, 0, 10);
+  K.cyl(
+    'metal',
+    S.steel,
+    0.012,
+    0.014,
+    0.3,
+    0.2,
+    h + 0.19,
+    cz - l * 0.2,
+    0,
+    0,
+    0,
+    8,
+  );
+  K.cyl(
+    'lamp',
+    S.white,
+    0.022,
+    0.022,
+    0.05,
+    0.2,
+    h + 0.36,
+    cz - l * 0.2,
+    0,
+    0,
+    0,
+    10,
+  );
   K.anchor('lightAllRound', 0.2, h + 0.36, cz - l * 0.2);
   if (o.antenna !== false)
     K.mirror((sx) => {
@@ -1127,7 +1490,20 @@ export function tTop(K, o = {}) {
       0,
       20,
     );
-    K.cyl('gel', S.white, 0.09, 0.11, 0.07, 0, h + 0.04, cz + l * 0.12, 0, 0, 0, 12);
+    K.cyl(
+      'gel',
+      S.white,
+      0.09,
+      0.11,
+      0.07,
+      0,
+      h + 0.04,
+      cz + l * 0.12,
+      0,
+      0,
+      0,
+      12,
+    );
   }
   if (o.outriggers)
     K.mirror((sx) => {
@@ -1268,7 +1644,8 @@ export function bowRail(K, H, u0, u1, o = {}) {
     Rr = side(-1),
     join = u1 >= 0.98;
   const path = join ? [...L, ...Rr.slice(0, -1).reverse()] : null;
-  if (join) K.tube(m, ms, path, r, { seg: 7, tension: 0.45, steps: path.length * 3 });
+  if (join)
+    K.tube(m, ms, path, r, { seg: 7, tension: 0.45, steps: path.length * 3 });
   else {
     K.tube(m, ms, L, r, { seg: 7, tension: 0.45 });
     K.tube(m, ms, Rr, r, { seg: 7, tension: 0.45 });
@@ -1305,7 +1682,17 @@ export function cleat(K, x, y, z, ry = 0, size = 0.2, o = {}) {
     () => {
       const m = o.metal ?? 'metal',
         ms = o.slot ?? S.steel;
-      K.rbox(m, ms, size * 0.22, size * 0.07, size * 0.5, size * 0.03, 0, size * 0.035, 0);
+      K.rbox(
+        m,
+        ms,
+        size * 0.22,
+        size * 0.07,
+        size * 0.5,
+        size * 0.03,
+        0,
+        size * 0.035,
+        0,
+      );
       for (const sz of [1, -1])
         K.cyl(
           m,
@@ -1340,12 +1727,38 @@ export function rod(K, o = {}) {
   const len = o.len ?? 2.1,
     sl = o.slot ?? S.black;
   K.cyl('matte', S.rope, 0.014, 0.016, 0.34, 0, 0.17, 0, 0, 0, 0, 8);
-  K.cyl('matte', sl, 0.004, 0.011, len - 0.34, 0, 0.34 + (len - 0.34) / 2, 0, 0, 0, 0, 6);
+  K.cyl(
+    'matte',
+    sl,
+    0.004,
+    0.011,
+    len - 0.34,
+    0,
+    0.34 + (len - 0.34) / 2,
+    0,
+    0,
+    0,
+    0,
+    6,
+  );
   K.cyl('metal', S.steel, 0.03, 0.03, 0.045, 0.035, 0.4, 0, 0, 0, PI / 2, 12);
   K.cyl('matte', S.black, 0.012, 0.012, 0.05, 0.02, 0.4, 0, 0, 0, PI / 2, 6);
   K.sphere('matte', S.black, 0.012, 0.06, 0.4, 0.03);
   for (const t of [0.5, 0.68, 0.84, 0.97])
-    K.torus('metal', S.steel, 0.012 * (1.2 - t), 0.0018, 0.012, len * t, 0, PI / 2, 0, 0, 8, 4);
+    K.torus(
+      'metal',
+      S.steel,
+      0.012 * (1.2 - t),
+      0.0018,
+      0.012,
+      len * t,
+      0,
+      PI / 2,
+      0,
+      0,
+      8,
+      4,
+    );
   return K;
 }
 // place rods in every 'rodTube' anchor collected so far (rocket launchers), with a seeded chance
@@ -1381,10 +1794,40 @@ export function cooler(K, o = {}) {
     d = o.d ?? 0.4,
     sl = o.slot ?? S.white;
   K.rbox('matte', sl, w, h * 0.74, d, 0.03, 0, h * 0.37, 0);
-  K.rbox('matte', o.lidSlot ?? sl, w + 0.012, h * 0.24, d + 0.012, 0.03, 0, h * 0.87, 0);
-  K.rbox('matte', S.rubber, w + 0.004, 0.012, d + 0.004, 0.004, 0, h * 0.745, 0);
+  K.rbox(
+    'matte',
+    o.lidSlot ?? sl,
+    w + 0.012,
+    h * 0.24,
+    d + 0.012,
+    0.03,
+    0,
+    h * 0.87,
+    0,
+  );
+  K.rbox(
+    'matte',
+    S.rubber,
+    w + 0.004,
+    0.012,
+    d + 0.004,
+    0.004,
+    0,
+    h * 0.745,
+    0,
+  );
   K.mirror((sx) => {
-    K.rbox('matte', S.rubber, 0.035, 0.09, 0.016, 0.006, sx * w * 0.28, h * 0.72, d / 2 + 0.008);
+    K.rbox(
+      'matte',
+      S.rubber,
+      0.035,
+      0.09,
+      0.016,
+      0.006,
+      sx * w * 0.28,
+      h * 0.72,
+      d / 2 + 0.008,
+    );
     K.tube(
       'matte',
       S.rope,
@@ -1396,7 +1839,20 @@ export function cooler(K, o = {}) {
       0.008,
       { seg: 5 },
     );
-    K.cyl('matte', S.black, 0.022, 0.022, 0.1, sx * (w / 2 + 0.058), h * 0.46, 0, PI / 2, 0, 0, 8);
+    K.cyl(
+      'matte',
+      S.black,
+      0.022,
+      0.022,
+      0.1,
+      sx * (w / 2 + 0.058),
+      h * 0.46,
+      0,
+      PI / 2,
+      0,
+      0,
+      8,
+    );
   });
   for (const [x, z] of [
     [1, 1],
@@ -1445,8 +1901,34 @@ export function fender(K, o = {}) {
     0,
     14,
   );
-  K.torus('matte', S.blue, r * 0.56, 0.012, 0, -drop - 0.06, 0, PI / 2, 0, 0, 14, 5);
-  K.torus('matte', S.blue, r * 0.56, 0.012, 0, -drop - len - 0.035, 0, PI / 2, 0, 0, 14, 5);
+  K.torus(
+    'matte',
+    S.blue,
+    r * 0.56,
+    0.012,
+    0,
+    -drop - 0.06,
+    0,
+    PI / 2,
+    0,
+    0,
+    14,
+    5,
+  );
+  K.torus(
+    'matte',
+    S.blue,
+    r * 0.56,
+    0.012,
+    0,
+    -drop - len - 0.035,
+    0,
+    PI / 2,
+    0,
+    0,
+    14,
+    5,
+  );
   return K;
 }
 // coiled dock line lying on deck. Origin: center of the coil.
@@ -1456,20 +1938,81 @@ export function coil(K, R = 0.16, turns = 4, slot = S.rope) {
   for (let i = 0; i <= n; i++) {
     const a = (i / 14) * PI * 2,
       rr = R * (0.45 + 0.55 * (i / n));
-    pts.push([Math.cos(a) * rr, 0.012 + (i % 28 < 14 ? 0.006 : 0.014), Math.sin(a) * rr]);
+    pts.push([
+      Math.cos(a) * rr,
+      0.012 + (i % 28 < 14 ? 0.006 : 0.014),
+      Math.sin(a) * rr,
+    ]);
   }
   pts.push([R * 1.5, 0.012, R * 0.3], [R * 2.1, 0.012, R * 0.1]);
-  K.tube('matte', slot, pts, 0.008, { seg: 5, tension: 0.5, steps: pts.length * 2 });
+  K.tube('matte', slot, pts, 0.008, {
+    seg: 5,
+    tension: 0.5,
+    steps: pts.length * 2,
+  });
   return K;
 }
 // flush deck hatch with a lift latch. Origin: center, top at y.
 export function hatch(K, x, y, z, w, d, o = {}) {
-  K.rbox('matte', S.rubber, w + 0.016, 0.006, d + 0.016, 0.003, x, y + 0.002, z);
-  K.rbox(o.bucket ?? 'gel', o.slot ?? S.deck, w, 0.014, d, 0.006, x, y + 0.008, z);
+  K.rbox(
+    'matte',
+    S.rubber,
+    w + 0.016,
+    0.006,
+    d + 0.016,
+    0.003,
+    x,
+    y + 0.002,
+    z,
+  );
+  K.rbox(
+    o.bucket ?? 'gel',
+    o.slot ?? S.deck,
+    w,
+    0.014,
+    d,
+    0.006,
+    x,
+    y + 0.008,
+    z,
+  );
   if (o.nonskid !== false)
-    K.rbox('nonskid', S.nonskid, w * 0.8, 0.004, d * 0.78, 0.002, x, y + 0.0165, z);
-  K.cyl('metal', S.steel, 0.022, 0.022, 0.006, x, y + 0.017, z + d * 0.42, 0, 0, 0, 10);
-  K.rbox('matte', S.black, 0.03, 0.004, 0.012, 0.001, x, y + 0.021, z + d * 0.42);
+    K.rbox(
+      'nonskid',
+      S.nonskid,
+      w * 0.8,
+      0.004,
+      d * 0.78,
+      0.002,
+      x,
+      y + 0.0165,
+      z,
+    );
+  K.cyl(
+    'metal',
+    S.steel,
+    0.022,
+    0.022,
+    0.006,
+    x,
+    y + 0.017,
+    z + d * 0.42,
+    0,
+    0,
+    0,
+    10,
+  );
+  K.rbox(
+    'matte',
+    S.black,
+    0.03,
+    0.004,
+    0.012,
+    0.001,
+    x,
+    y + 0.021,
+    z + d * 0.42,
+  );
   for (const sx of [1, -1]) {
     K.rbox(
       'metal',
@@ -1539,7 +2082,18 @@ export function sideLights(K, H, u = 0.9, o = {}) {
       z = H.zOf(u);
     K.rbox('metal', S.steel, 0.05, 0.03, 0.08, 0.008, hb, y + 0.015, z);
     K.at(hb, y + 0.03, z, () =>
-      K.sphere('lamp', sx > 0 ? S.red : S.green, 0.022, 0, 0.004, 0.01, 1, 0.8, 1.3, 10),
+      K.sphere(
+        'lamp',
+        sx > 0 ? S.red : S.green,
+        0.022,
+        0,
+        0.004,
+        0.01,
+        1,
+        0.8,
+        1.3,
+        10,
+      ),
     );
     K.anchor('lightSide', hb, y + 0.04, z, { color: sx > 0 ? 'red' : 'green' });
   });
@@ -1556,7 +2110,20 @@ export function sternLight(K, x, y, z, h = 1.1) {
 // underwater LED lights on the transom (lit at night). zT = transom z, y below the waterline
 export function underwaterLights(K, xs, y, zT, slot = S.blue) {
   for (const x of xs) {
-    K.cyl('metal', S.steel, 0.04, 0.04, 0.012, x, y, zT - 0.006, PI / 2, 0, 0, 12);
+    K.cyl(
+      'metal',
+      S.steel,
+      0.04,
+      0.04,
+      0.012,
+      x,
+      y,
+      zT - 0.006,
+      PI / 2,
+      0,
+      0,
+      12,
+    );
     K.cyl('lamp', slot, 0.03, 0.03, 0.006, x, y, zT - 0.014, PI / 2, 0, 0, 12);
     K.anchor('lightUnderwater', x, y, zT - 0.05, {});
   }
@@ -1614,8 +2181,25 @@ export function swimLadder(K, o = {}) {
     ),
   );
   for (let i = 1; i <= n; i++) {
-    K.rod(m, S.steel, [-w / 2, -0.27 * i, -0.1], [w / 2, -0.27 * i, -0.1], 0.011, 6);
-    K.rbox('matte', S.black, w - 0.04, 0.012, 0.04, 0.004, 0, -0.27 * i + 0.012, -0.1);
+    K.rod(
+      m,
+      S.steel,
+      [-w / 2, -0.27 * i, -0.1],
+      [w / 2, -0.27 * i, -0.1],
+      0.011,
+      6,
+    );
+    K.rbox(
+      'matte',
+      S.black,
+      w - 0.04,
+      0.012,
+      0.04,
+      0.004,
+      0,
+      -0.27 * i + 0.012,
+      -0.1,
+    );
   }
   K.anchor('ladder', 0, 0, -0.1, {});
   return K;
@@ -1626,7 +2210,20 @@ export function lifeRing(K, R = 0.3, slot = S.orange) {
   for (let i = 0; i < 4; i++) {
     const a = (i / 4) * PI * 2 + PI / 4;
     K.with(mat4(Math.cos(a) * R, Math.sin(a) * R, 0, 0, 0, a + PI / 2), () =>
-      K.torus('matte', S.white, R * 0.215, R * 0.045, 0, 0, 0, 0, PI / 2, 0, 12, 5),
+      K.torus(
+        'matte',
+        S.white,
+        R * 0.215,
+        R * 0.045,
+        0,
+        0,
+        0,
+        0,
+        PI / 2,
+        0,
+        12,
+        5,
+      ),
     );
   }
   K.tube(
@@ -1733,7 +2330,20 @@ export function spotlight(K, o = {}) {
     0.12,
     0,
     () => {
-      K.cyl('gel', o.slot ?? S.white, 0.075, 0.06, 0.13, 0, 0, 0, PI / 2, 0, 0, 14);
+      K.cyl(
+        'gel',
+        o.slot ?? S.white,
+        0.075,
+        0.06,
+        0.13,
+        0,
+        0,
+        0,
+        PI / 2,
+        0,
+        0,
+        14,
+      );
       K.cyl('lamp', S.white, 0.068, 0.068, 0.01, 0, 0, 0.066, PI / 2, 0, 0, 14);
     },
     o.rx ?? -0.1,
@@ -1750,7 +2360,8 @@ export function lightBar(K, w = 1.1, o = {}) {
   for (let i = 0; i < n; i++)
     K.rbox(
       i % 2 ? 'beaconB' : 'beaconA',
-      (o.colors || [S.blue, S.blue, S.white, S.white, S.red, S.red])[i] ?? S.blue,
+      (o.colors || [S.blue, S.blue, S.white, S.white, S.red, S.red])[i] ??
+        S.blue,
       sw - 0.012,
       0.075,
       0.17,
@@ -1822,7 +2433,13 @@ export function hullLettering(K, H, rects, o = {}) {
       yc = yT - hh / 2;
     if (o.nameOn === 'sides') {
       for (const sd of [1, -1])
-        strip(r, sd, o.nameU ?? 0.22, o.nameY ?? H.sheerY(0.22) * 0.6, o.nameH ?? 0.2);
+        strip(
+          r,
+          sd,
+          o.nameU ?? 0.22,
+          o.nameY ?? H.sheerY(0.22) * 0.6,
+          o.nameH ?? 0.2,
+        );
     } else {
       K.quad(
         'decal',
@@ -1888,7 +2505,8 @@ export function hullLettering(K, H, rects, o = {}) {
         rects.model,
         sd,
         o.modelU ?? o.builderU ?? 0.16,
-        (o.builderY ?? lerp(0.16, H.sheerY(o.builderU ?? 0.16), 0.5)) - (o.builderH ?? 0.1) * 0.95,
+        (o.builderY ?? lerp(0.16, H.sheerY(o.builderU ?? 0.16), 0.5)) -
+          (o.builderH ?? 0.1) * 0.95,
         (o.builderH ?? 0.1) * 0.55,
       );
   if (rects.dealer && o.dealer !== false) {
@@ -1909,6 +2527,12 @@ export function hullLettering(K, H, rects, o = {}) {
   }
   if (rects.big && o.big)
     for (const sd of [1, -1])
-      strip(rects.big, sd, o.big.u ?? 0.45, o.big.y ?? H.sheerY(0.45) * 0.55, o.big.h ?? 0.3);
+      strip(
+        rects.big,
+        sd,
+        o.big.u ?? 0.45,
+        o.big.y ?? H.sheerY(0.45) * 0.55,
+        o.big.h ?? 0.3,
+      );
   return K;
 }

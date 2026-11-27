@@ -41,7 +41,12 @@ export async function initV2(game) {
         continue;
       }
       const c = o.material?.uniforms?.color?.value;
-      if (c && c.isColor && c.equals(oldFire) && o.material.blending === THREE.AdditiveBlending) {
+      if (
+        c &&
+        c.isColor &&
+        c.equals(oldFire) &&
+        o.material.blending === THREE.AdditiveBlending
+      ) {
         o.visible = false;
       }
     }
@@ -69,6 +74,44 @@ export async function initV2(game) {
     gfx.explosion = function explosion(pos, radius = 7.5, o = {}) {
       const k = radius / 7.5;
       const floor = groundAt(pos.x, pos.z, pos.y + 1);
+      // the realistic explosion (src/fx/explosion.js, game.explosionFx): fireball, smoke column, sparks, debris,
+      // dust ring. A car explosion (src/fx/carFire.v2.js) has drawn its own already (muteNext): only the scorch.
+      const xfx = game.explosionFx;
+      if (xfx) {
+        if (!(xfx.muteNext > 0)) {
+          xfx.explode(pos, { scale: k, floor, chunks: 10 });
+        }
+        for (let i = 0; i < 24 * k; i++) {
+          _v.set(rnd(-9, 9), rnd(3, 13), rnd(-9, 9));
+          gfx.chip(
+            _v2.set(
+              pos.x + rnd(-0.5, 0.5),
+              pos.y + 0.2,
+              pos.z + rnd(-0.5, 0.5),
+            ),
+            _v,
+            i % 3 ? 0x4a4640 : 0x8a8478,
+            rnd(0.03, 0.08),
+            { floor, life: rnd(7, 12) },
+          );
+        }
+        if (!o.noScorch && pos.y - floor < 1.5) {
+          gfx.decal(
+            'scorch',
+            _v.set(pos.x, floor, pos.z),
+            UP,
+            radius * 0.75,
+            110,
+          );
+        }
+        if (
+          pos.y < (game.city?.seaLevel ?? -0.12) + 0.6 &&
+          game.surfaceAt?.(pos.x, pos.z) === 'water'
+        ) {
+          gfx.waterSplash?.(pos, 3.5);
+        }
+        return;
+      }
       sys.explode(pos, radius);
       // white-hot sparks and flying grit
       for (let i = 0; i < 30 * k; i++) {
@@ -114,7 +157,13 @@ export async function initV2(game) {
         );
       }
       if (!o.noScorch && pos.y - floor < 1.5) {
-        gfx.decal('scorch', _v.set(pos.x, floor, pos.z), UP, radius * 0.75, 110);
+        gfx.decal(
+          'scorch',
+          _v.set(pos.x, floor, pos.z),
+          UP,
+          radius * 0.75,
+          110,
+        );
       }
       gfx.shockwave(pos, radius);
       if (
@@ -234,14 +283,19 @@ export async function initV2(game) {
       }
       if (v._psBurn === undefined) {
         // decided once per wreck: explosions and the player's own crashes burn; ordinary traffic wrecks rarely do
-        v._psBurn = !!(v.playerDriven || v.wasPlayerDriven) || hash01(v._psId) < 0.12;
+        v._psBurn =
+          !!(v.playerDriven || v.wasPlayerDriven) || hash01(v._psId) < 0.12;
       }
       if (!v._psBurn || !(v.burnT > 0) || !v.mesh || !v.spec) {
         continue;
       }
       try {
         const t = v.body?.translation?.();
-        if (t && cam && Math.hypot(t.x - cam.position.x, t.z - cam.position.z) > 220) {
+        if (
+          t &&
+          cam &&
+          Math.hypot(t.x - cam.position.x, t.z - cam.position.z) > 220
+        ) {
           continue;
         }
         _p.set(0, v.spec.belt - (v.groundOff || 0) - 0.15, v.spec.L / 2 - 1.0);
@@ -249,7 +303,8 @@ export async function initV2(game) {
         // the fire grows for a few seconds, then settles as it burns out
         const age = 25 - v.burnT;
         charWreck(v, Math.min(1, age / 12));
-        const size = 0.7 + 0.6 * Math.min(1, age / 4) - 0.35 * Math.max(0, (age - 16) / 9);
+        const size =
+          0.7 + 0.6 * Math.min(1, age / 4) - 0.35 * Math.max(0, (age - 16) / 9);
         sys.burn('v' + v._psId, _p, size);
       } catch (e) {
         // a wreck mid-dispose

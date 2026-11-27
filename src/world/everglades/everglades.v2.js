@@ -9,6 +9,12 @@
 //   mist.js      ground mist at dawn (and a thin veil at night)
 //   camps.js     Gator Gus Airboat Rides (rentable airboats), stilt fish camps, a tarp shack, an airboat-only island shack,
 //                with the user's people (fishermen, hunters, the airboat guide), old pickups, dirt tracks
+// nov20 (user target docs/v2/plan/everglades_airboat_TARGET.webp, a clear spring run):
+//   springs.js   the inland glades water is clear turquoise over sand (env/waves.js spring mask) with mirror reflections
+//                (ocean SSR on near it), ferns packed along the waterline; the tannin film (water.js) is off then
+//   cypress.js   + a gallery forest of cypress and the user's live oaks along the waterway banks (moss.js drapes them)
+//   tower.js     a wooden observation tower at a bend; flocks.js: egret flocks flying along the river
+//   airboats.js  NPC airboats cruising the waterways (stealable: the driver is pulled off like a car's)
 // Everything is active only within ~500 m of the glades districts (Everglades, Everglades City, Big Cypress), streamed
 // around the camera, instanced; no per-frame allocation. game.everglades = { parts, stats() }.
 // URL: ?gl7=0 off entirely; ?gl7parts=water,moss,... only those parts.
@@ -20,6 +26,10 @@ import { createSnags } from './snags.js';
 import { createWildlife } from './wildlife.js';
 import { createMist } from './mist.js';
 import { createCamps } from './camps.js';
+import { createSprings } from './springs.js';
+import { createTower } from './tower.js';
+import { createFlocks } from './flocks.js';
+import { createAirboats } from './airboats.js';
 
 export const order = 160; // after the vegetation, boats and people systems
 
@@ -28,9 +38,16 @@ export async function initV2(game) {
   if (/[?&]gl7=0\b/.test(q)) return;
   if (!game.city?.districtAt || !game.city?.isWater) return;
   const only = (/[?&]gl7parts=([a-z,]+)/.exec(q) || [])[1]?.split(',') || null;
+  // Nov 22: tea-brown swamp film by default, same switch as env/waves.js (the fresh mask has no spring channel unless
+  // ?springs=1, so the old default here left the glades with neither look: plain gray sea water)
+  const springs = /[?&]springs=1\b/.test(q);
   const G = createRegion(game);
   const make = {
-    water: createSwampWater,
+    water: springs ? null : createSwampWater, // the tea-colored film: only without the spring-run look
+    springs: springs ? createSprings : null,
+    tower: createTower,
+    flocks: createFlocks,
+    airboats: createAirboats,
     cypress: createCypress,
     moss: createMoss,
     snags: createSnags,
@@ -40,7 +57,7 @@ export async function initV2(game) {
   };
   const parts = {};
   for (const [k, f] of Object.entries(make)) {
-    if (only && !only.includes(k)) continue;
+    if (!f || (only && !only.includes(k))) continue;
     try {
       parts[k] = f(game, G);
     } catch (e) {
@@ -89,7 +106,9 @@ export async function initV2(game) {
       active,
       ms: +timing.ms.toFixed(3),
       maxMs: +timing.max.toFixed(2),
-      ...Object.fromEntries(Object.entries(parts).map(([k, p]) => [k, p.stats])),
+      ...Object.fromEntries(
+        Object.entries(parts).map(([k, p]) => [k, p.stats]),
+      ),
     }),
   };
 }

@@ -11,6 +11,7 @@ const q = new URLSearchParams(location.search);
 const legacy = q.has('legacy');
 const G = await import('/src/vehicles/glb/glbCar.js');
 const FL = await import('/src/vehicles/glb/fleet.js');
+const EX = await import('/src/vehicles/model/extras.js');
 const CAR_TYPES = {}, MODELS = {};
 const { setPaintWetness } = await import('/src/vehicles/model/materials.js');
 const night = q.has('night');
@@ -66,7 +67,7 @@ for (const [i, k] of keys.entries()) {
   const rec = await G.loadCarModel(FL.fileKey(k)); if (!rec) { console.error('no model', k); continue; }
   const t = CAR_TYPES[k] = FL.specFor(e, rec.man); MODELS[k] = FL.modelFor(e);
   const col0 = q.get('color') ? +('0x' + q.get('color')) : (t.palette?.[0] ?? fixed[i % fixed.length]);
-  const look = { color: col0, finish: q.get('finish') || 'metallic', tint: 1, wear: { dirt: +(q.get('dirt') || 0.04), dirtColor: q.get('dirtColor') || 'dust', rust: +(q.get('rust') || 0), fade: +(q.get('fade') || 0), dirtColor: 'dust', seed: i }, plate: { text: 'SLN ' + (400 + i * 37), style: i % 4 }, stripe: q.has('stripe') ? { w: 0.86, roofW: 0.78, color: 0x63666a, satin: true, line: { color: 0xa9acb0, w: 0.022 } } : null, old: q.has('old') };
+  const look = { color: col0, finish: q.get('finish') || 'metallic', tint: 1, wear: { dirt: +(q.get('dirt') || 0.04), dirtColor: q.get('dirtColor') || 'dust', rust: +(q.get('rust') || 0), fade: +(q.get('fade') || 0), dirtColor: 'dust', seed: i }, plate: { text: q.has('platestyle') ? EX.plateText(i * 7919 + 11) : 'SLN ' + (400 + i * 37), style: q.has('platestyle') ? +q.get('platestyle') : i % 4 }, stripe: q.has('stripe') ? { w: 0.86, roofW: 0.78, color: 0x63666a, satin: true, line: { color: 0xa9acb0, w: 0.022 } } : null, old: q.has('old') };
   const c = G.buildGlbCar(FL.fileKey(k), look, t, MODELS[k]);
   c.shell.position.y = 0;
   c.wheels.forEach((w) => { w.steer.position.set(w.x, t.r, w.z); if (w.front && q.get('steer')) w.steer.rotation.y = +q.get('steer'); });
@@ -79,7 +80,7 @@ for (const [i, k] of keys.entries()) {
   x += w; col++; rowD = Math.max(rowD, fz);
   const lm = c.lightMats;
   if (!night && !q.has('lights')) { lm.drl.emissiveIntensity = 6; }
-  if (night || q.has('lights')) { lm.head.emissiveIntensity = 7; lm.drl.emissiveIntensity = 6; lm.lens.emissiveIntensity = 12; lm.tail.emissiveIntensity = 1.4; lm.tailLed.emissiveIntensity = 6; if (q.has('brake')) { lm.tail.emissiveIntensity = 7; lm.tailLed.emissiveIntensity = 14; } }
+  if (night || q.has('lights')) { lm.head.emissiveIntensity = 7; lm.drl.emissiveIntensity = 6; lm.lens.emissiveIntensity = 12; lm.tail.emissiveIntensity = 1.4; lm.tailLed.emissiveIntensity = 6; if (lm.plate) { lm.plate.driven = true; lm.plate.emissiveIntensity = 0.25; } if (q.has('brake')) { lm.tail.emissiveIntensity = 7; lm.tailLed.emissiveIntensity = 14; } }
   if (q.has('rev')) lm.reverse.emissiveIntensity = 4;
   if (q.has('blink')) { lm.blinkL.emissiveIntensity = 6; lm.blinkR.emissiveIntensity = 6; }
   scene.add(c.root); cars.push({ c, k });

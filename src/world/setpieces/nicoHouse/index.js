@@ -17,7 +17,13 @@ import { PLAN, WALLS, PARTITIONS } from './plan.js';
 import { R4, R8 } from './r4/plan4.js';
 // r4 (Nov 18, user mock-ups 01-10): the rebuilt house replaces these round-3 parts (?nh=r3 = the old house)
 // r8 (SPEC r8): the diagonal house replaces these r4 parts (?nh8=0 = r7)
-const R4_PARTS_R8 = ['r4_06_water', 'r4_10_house', 'r4_12_annex', 'r4_70_interior', 'r4_46_junk'];
+const R4_PARTS_R8 = [
+  'r4_06_water',
+  'r4_10_house',
+  'r4_12_annex',
+  'r4_70_interior',
+  'r4_46_junk',
+];
 const R3_PARTS = [
   '06_dock',
   '10_structure',
@@ -57,8 +63,12 @@ export async function buildNicoHouse(THREE, opts = {}) {
     .filter((p) => typeof p.build === 'function')
     .filter((p) => !opts.only || opts.only.includes(p.name))
     .filter((p) => !opts.skip || !opts.skip.includes(p.name))
-    .filter((p) => (R4 ? !R3_PARTS.includes(p.name) : !p.name.startsWith('r4_')))
-    .filter((p) => (R8 ? !R4_PARTS_R8.includes(p.name) : !p.name.startsWith('r8_')))
+    .filter((p) =>
+      R4 ? !R3_PARTS.includes(p.name) : !p.name.startsWith('r4_'),
+    )
+    .filter((p) =>
+      R8 ? !R4_PARTS_R8.includes(p.name) : !p.name.startsWith('r8_'),
+    )
     .sort((a, b) => a.order - b.order || (a.name < b.name ? -1 : 1));
   const t0 = performance.now(),
     partMs = {};
@@ -72,7 +82,11 @@ export async function buildNicoHouse(THREE, opts = {}) {
     }
     partMs[p.name] = Math.round(performance.now() - t1);
   }
-  const count = { ext: ctx.ext.count(), int: ctx.int.count(), detail: ctx.detail.count() };
+  const count = {
+    ext: ctx.ext.count(),
+    int: ctx.int.count(),
+    detail: ctx.detail.count(),
+  };
   ctx.ext.build(ctx.groups.ext);
   ctx.int.build(ctx.groups.int);
   ctx.detail.build(ctx.groups.detail);
@@ -90,7 +104,11 @@ export async function buildNicoHouse(THREE, opts = {}) {
   const noRay = () => {};
   const muteRaycasts = () =>
     ctx.group.traverse((o) => {
-      if ((o.isMesh || o.isInstancedMesh) && o !== occluder && o.raycast !== noRay)
+      if (
+        (o.isMesh || o.isInstancedMesh) &&
+        o !== occluder &&
+        o.raycast !== noRay
+      )
         o.raycast = noRay;
     });
   muteRaycasts();
@@ -147,7 +165,10 @@ export async function buildNicoHouse(THREE, opts = {}) {
     const sc = Math.cbrt(Math.abs(_m.determinant())) || 1,
       edge = Math.sqrt((2 * area) / Math.max(1, n)) * sc,
       rad = bs.radius * sc;
-    let d = Math.max(lodK.min, Math.min(lodK.max, Math.min(rad * lodK.r, edge * lodK.e)));
+    let d = Math.max(
+      lodK.min,
+      Math.min(lodK.max, Math.min(rad * lodK.r, edge * lodK.e)),
+    );
     // r10 (playtest: the dock's buckets and cases popped in a few feet away): a group can ask for a longer cull distance (userData.nhLodMin)
     for (let q = o, k = 0; q && k < 6; q = q.parent, k++)
       if (q.userData?.nhLodMin) {
@@ -209,14 +230,19 @@ export async function buildNicoHouse(THREE, opts = {}) {
         // far shell (perf pass): beyond ~55 m the full exterior (64 material batches) swaps for a 6-batch shell; site, palms and plants stay
         const shell =
           opts.shell !== false &&
-          (ctx.groups.shell.visible ? d > (opts.shellDist ?? 55) - 6 : d > (opts.shellDist ?? 55));
+          (ctx.groups.shell.visible
+            ? d > (opts.shellDist ?? 55) - 6
+            : d > (opts.shellDist ?? 55));
         if (shell !== ctx.groups.shell.visible) {
           ctx.groups.shell.visible = shell;
           for (const o of ctx.groups.ext.children)
             if (!/^vegPalm|^plants/.test(o.name)) o.visible = !shell;
         }
         if (shell) {
-          ctx.groups.int.visible = ctx.groups.detail.visible = ctx.groups.dyn.visible = false;
+          ctx.groups.int.visible =
+            ctx.groups.detail.visible =
+            ctx.groups.dyn.visible =
+              false;
           if (roomProxy) roomProxy.visible = false;
         } else {
           // the interior (45 batches, 0.24M tris) only when the camera can really look in: inside, on the porch / decks, or
@@ -226,12 +252,17 @@ export async function buildNicoHouse(THREE, opts = {}) {
             cy = env.camera.y ?? 1.7,
             P = plan;
           const near = (r, pad) =>
-            cx > r.x0 - pad && cx < r.x1 + pad && cz > r.z0 - pad && cz < r.z1 + pad;
+            cx > r.x0 - pad &&
+            cx < r.x1 + pad &&
+            cz > r.z0 - pad &&
+            cz < r.z1 + pad;
           const lookIn = ctx.lookIn
             ? ctx.lookIn(cx, cy, cz)
             : near(P.A, 1.2) ||
               near(P.B, 1.2) ||
-              ((near(P.porch, 1.5) || near(P.deckW, 1.5) || near(P.deckN, 1.5)) &&
+              ((near(P.porch, 1.5) ||
+                near(P.deckW, 1.5) ||
+                near(P.deckN, 1.5)) &&
                 cy > P.F - 1.2) ||
               (opts.intNear != null && d < opts.intNear);
           // keys pass (draw calls): from the decks the interior only draws while the camera faces the house (the deck views of the
@@ -251,13 +282,22 @@ export async function buildNicoHouse(THREE, opts = {}) {
             lodScanT = 2;
             scanLod();
           }
-          if (opts.lod !== false && (lodT -= dt) <= 0 && d < (opts.detailDist ?? 110) + 10) {
+          if (
+            opts.lod !== false &&
+            (lodT -= dt) <= 0 &&
+            d < (opts.detailDist ?? 110) + 10
+          ) {
             lodT = 0.2;
             let cul = 0;
             const cy = env.camera.y ?? 1.7;
             for (const o of lodList) {
               const L = o.userData.nhLod,
-                v = Math.hypot(env.camera.x - L.c.x, cy - L.c.y, env.camera.z - L.c.z) < L.d;
+                v =
+                  Math.hypot(
+                    env.camera.x - L.c.x,
+                    cy - L.c.y,
+                    env.camera.z - L.c.z,
+                  ) < L.d;
               if (o.visible !== v) o.visible = v;
               if (!v) cul++;
             }
@@ -281,7 +321,13 @@ export async function buildNicoHouse(THREE, opts = {}) {
         if (o.geometry) o.geometry.dispose();
       });
       for (const m of kit.materials.values()) {
-        for (const k of ['map', 'normalMap', 'roughnessMap', 'bumpMap', 'emissiveMap'])
+        for (const k of [
+          'map',
+          'normalMap',
+          'roughnessMap',
+          'bumpMap',
+          'emissiveMap',
+        ])
           m[k]?.dispose?.();
         m.dispose();
       }
@@ -311,10 +357,19 @@ function buildShell(ctx) {
     for (const z of P.pileZs)
       box(WOOD, 0.3, F, 0.3, x, F / 2 - 0.3, z, { color: C.pile, wear: 0.5 });
   for (const r of [P.A, P.B, P.porch, P.deckW, P.deckN])
-    box(WOOD, r.x1 - r.x0, 0.3, r.z1 - r.z0, (r.x0 + r.x1) / 2, F - 0.15, (r.z0 + r.z1) / 2, {
-      color: C.deck,
-      wear: 0.4,
-    });
+    box(
+      WOOD,
+      r.x1 - r.x0,
+      0.3,
+      r.z1 - r.z0,
+      (r.x0 + r.x1) / 2,
+      F - 0.15,
+      (r.z0 + r.z1) / 2,
+      {
+        color: C.deck,
+        wear: 0.4,
+      },
+    );
   for (const r of [P.A, P.B])
     box(
       PAINT,
@@ -341,10 +396,32 @@ function buildShell(ctx) {
         z = az + uz * o.u + nz * 0.03,
         yc = F + o.sill + o.h / 2;
       if (o.kind === 'vent') {
-        box(PAINT, o.w, o.h, 0.04, x, yc, z, { color: C.trim, wear: 0.3 }, 0, ry);
+        box(
+          PAINT,
+          o.w,
+          o.h,
+          0.04,
+          x,
+          yc,
+          z,
+          { color: C.trim, wear: 0.3 },
+          0,
+          ry,
+        );
         continue;
       }
-      box(PAINT, o.w + 0.16, o.h + 0.16, 0.03, x, yc, z, { color: C.trim, wear: 0.3 }, 0, ry);
+      box(
+        PAINT,
+        o.w + 0.16,
+        o.h + 0.16,
+        0.03,
+        x,
+        yc,
+        z,
+        { color: C.trim, wear: 0.3 },
+        0,
+        ry,
+      );
       box(
         o.kind === 'door' && !o.glazed ? PAINT : GL,
         o.w,
@@ -436,10 +513,19 @@ function buildShell(ctx) {
     ap,
   );
   for (const x of [pr.x0 + 0.1, (pr.x0 + pr.x1) / 2, pr.x1 - 0.1])
-    box(PAINT, 0.12, pr.yWall - F - 0.3, 0.12, x, (F + pr.yWall - 0.3) / 2, P.porch.z1 - 0.1, {
-      color: C.trim,
-      wear: 0.3,
-    });
+    box(
+      PAINT,
+      0.12,
+      pr.yWall - F - 0.3,
+      0.12,
+      x,
+      (F + pr.yWall - 0.3) / 2,
+      P.porch.z1 - 0.1,
+      {
+        color: C.trim,
+        wear: 0.3,
+      },
+    );
   // deck rails (top and bottom rails, posts) along the open deck edges
   const rail = (x0, z0, x1, z1) => {
     const L = Math.hypot(x1 - x0, z1 - z0),
@@ -449,11 +535,31 @@ function buildShell(ctx) {
     for (const y of [F + 1.04, F + 0.12])
       box(PAINT, L, 0.07, 0.07, cx, y, cz, { color: C.trim, wear: 0.4 }, 0, ry);
     for (let t = 0; t <= L; t += 1.4)
-      box(PAINT, 0.09, 1.07, 0.09, x0 + ((x1 - x0) * t) / L, F + 0.53, z0 + ((z1 - z0) * t) / L, {
-        color: C.trim,
-        wear: 0.4,
-      });
-    box(PAINT, L, 0.85, 0.01, cx, F + 0.56, cz, { color: kit.mul(C.trim, 0.55), wear: 0.4 }, 0, ry);
+      box(
+        PAINT,
+        0.09,
+        1.07,
+        0.09,
+        x0 + ((x1 - x0) * t) / L,
+        F + 0.53,
+        z0 + ((z1 - z0) * t) / L,
+        {
+          color: C.trim,
+          wear: 0.4,
+        },
+      );
+    box(
+      PAINT,
+      L,
+      0.85,
+      0.01,
+      cx,
+      F + 0.56,
+      cz,
+      { color: kit.mul(C.trim, 0.55), wear: 0.4 },
+      0,
+      ry,
+    );
   };
   rail(P.deckW.x0, P.deckN.z0, P.deckW.x0, P.deckW.z1);
   rail(P.deckN.x0, P.deckN.z0, P.deckN.x1, P.deckN.z0);
@@ -477,9 +583,18 @@ function buildShell(ctx) {
     0.12,
     { color: C.deck, roll: Math.PI / 2 },
   );
-  box(WOOD, ld.x1 - ld.x0, 0.1, ld.z1 - ld.z0, (ld.x0 + ld.x1) / 2, ld.y, (ld.z0 + ld.z1) / 2, {
-    color: C.deck,
-  });
+  box(
+    WOOD,
+    ld.x1 - ld.x0,
+    0.1,
+    ld.z1 - ld.z0,
+    (ld.x0 + ld.x1) / 2,
+    ld.y,
+    (ld.z0 + ld.z1) / 2,
+    {
+      color: C.deck,
+    },
+  );
   B.build(ctx.groups.shell);
 }
 
@@ -491,7 +606,11 @@ function buildRoomProxy(ctx) {
     B = kit.batch('rooms'),
     T = P.wallT,
     uLit = { value: 0 };
-  const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, metalness: 0 });
+  const m = new THREE.MeshStandardMaterial({
+    vertexColors: true,
+    roughness: 0.9,
+    metalness: 0,
+  });
   m.name = 'nh:roomProxy';
   m.userData.uvScale = 0;
   m.onBeforeCompile = (sh) => {
@@ -506,15 +625,25 @@ function buildRoomProxy(ctx) {
   m.customProgramCacheKey = () => 'nh:roomProxy';
   let n = 0;
   for (const o of Object.values(ctx.openings || {})) {
-    if (o.partition || !o.wall?.wm || !/window|slider|door/.test(o.kind) || o.frosted) continue;
+    if (
+      o.partition ||
+      !o.wall?.wm ||
+      !/window|slider|door/.test(o.kind) ||
+      o.frosted
+    )
+      continue;
     const w = o.wall,
       yc = (o.y0 + o.y1) / 2,
       h = o.y1 - o.y0;
-    B.box(m, o.w + 0.4, h + 0.4, 0.02, w.wm(o.u, yc, -T - 0.45), { color: [0.16, 0.13, 0.1] });
+    B.box(m, o.w + 0.4, h + 0.4, 0.02, w.wm(o.u, yc, -T - 0.45), {
+      color: [0.16, 0.13, 0.1],
+    });
     B.box(m, o.w + 0.3, h * 0.35, 0.02, w.wm(o.u, o.y1 - h * 0.2, -T - 0.42), {
       color: [0.42, 0.36, 0.27],
     }); // curtain / blind band
-    B.box(m, o.w + 0.4, 0.1, 0.5, w.wm(o.u, P.F + 0.02, -T - 0.2), { color: [0.2, 0.14, 0.09] }); // floor edge
+    B.box(m, o.w + 0.4, 0.1, 0.5, w.wm(o.u, P.F + 0.02, -T - 0.2), {
+      color: [0.2, 0.14, 0.09],
+    }); // floor edge
     n++;
   }
   if (!n) return null;
@@ -551,7 +680,14 @@ function buildOccluder(ctx) {
   box(7.5, 0.3, 3.55, 4.35, F - 0.15, 6.18);
   box(1.5, 0.3, 10.8, 7.35, F - 0.15, -1.0); // east wing front deck and its east run (12_frontdeck)
   for (const r of [P.porch, P.deckW, P.deckN])
-    box(r.x1 - r.x0, 0.3, r.z1 - r.z0, (r.x0 + r.x1) / 2, F - 0.15, (r.z0 + r.z1) / 2);
+    box(
+      r.x1 - r.x0,
+      0.3,
+      r.z1 - r.z0,
+      (r.x0 + r.x1) / 2,
+      F - 0.15,
+      (r.z0 + r.z1) / 2,
+    );
   const sh = P.shed,
     dz = sh.z1 - sh.z0,
     a = Math.atan(sh.pitch);

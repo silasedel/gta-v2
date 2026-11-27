@@ -38,12 +38,25 @@ const ICON = {
     <path d="M3 25c3-3 6-3 9 0s6 3 9 0 6-3 9 0 5 2 7 1" stroke="${c}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
     <path d="M6 31c3-2.4 6-2.4 9 0s6 2.4 9 0 6-2.4 9 0" stroke="${c}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".6"/>
     <circle cx="12" cy="12" r="1.2" fill="#e9f3ef"/><circle cx="17" cy="7" r=".9" fill="#e9f3ef"/></svg>`,
+  pulse: (
+    c,
+  ) => `<svg viewBox="0 0 40 40"><rect x="4" y="8" width="32" height="24" rx="6" fill="#16121a"/>
+    <path d="M6 21h7l3-8 4 15 4-11 2 4h8" stroke="${c}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="31" cy="13" r="2" fill="#ffd1e0"/></svg>`,
+  deepwater: (
+    c,
+  ) => `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#0d2a33"/>
+    <path d="M7 18c4-3 8-3 13 0s9 3 13 0" stroke="${c}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M8 24c4-3 8-3 12 0s8 3 12 0" stroke="${c}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
+    <path d="M10 29c3-2 7-2 10 0s7 2 10 0" stroke="${c}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".45"/>
+    <circle cx="20" cy="11" r="2.2" fill="#e8fbf7"/></svg>`,
   off: () => `<svg viewBox="0 0 40 40"><circle cx="20" cy="21" r="11" stroke="#9a958c" stroke-width="2.6" fill="none" stroke-dasharray="52 18" transform="rotate(-62 20 21)"/>
     <path d="M20 7v13" stroke="#e8e4dc" stroke-width="2.8" stroke-linecap="round"/></svg>`,
   dial: (c) =>
     `<svg viewBox="0 0 40 40"><rect x="5" y="11" width="30" height="21" rx="5" fill="${c}"/><circle cx="14" cy="22" r="5" fill="#14151a"/><path d="M24 18h7M24 22h7M24 26h5" stroke="#14151a" stroke-width="2"/><path d="M12 11l14-6" stroke="${c}" stroke-width="2"/></svg>`,
 };
-const OFF = typeof location !== 'undefined' && /[?&]radioui=0\b/.test(location.search);
+const OFF =
+  typeof location !== 'undefined' && /[?&]radioui=0\b/.test(location.search);
 
 export function createRadioUI(game) {
   if (OFF || typeof document === 'undefined') return null;
@@ -57,7 +70,12 @@ export function createRadioUI(game) {
       // same filter as src/audio/radio.js (a station with no playable track is not on the dial)
       list = (j?.stations || [])
         .filter((s) => (s.tracks || []).some((t) => t.dur > 5))
-        .map((s) => ({ id: s.id, name: s.name, genre: s.genre, color: s.color || '#ffd166' }));
+        .map((s) => ({
+          id: s.id,
+          name: s.name,
+          genre: s.genre,
+          color: s.color || '#ffd166',
+        }));
     })
     .catch(() => {
       /* no stations: no bar */
@@ -80,7 +98,10 @@ export function createRadioUI(game) {
   function show() {
     mount();
     const row = el.querySelector('.row'),
-      slots = [{ id: 'off', name: 'Radio off', genre: '', color: '#9a958c' }, ...list];
+      slots = [
+        { id: 'off', name: 'Radio off', genre: '', color: '#9a958c' },
+        ...list,
+      ];
     if (row.childElementCount !== slots.length)
       row.innerHTML = slots
         .map(
@@ -93,8 +114,11 @@ export function createRadioUI(game) {
     [...row.children].forEach((n, i) => n.classList.toggle('sel', i === sel));
     el.style.setProperty('--c', cur.color);
     const m = /^(.*?)\s*([\d.]+)$/.exec(cur.name || '');
-    el.querySelector('.nm').innerHTML = m ? `${m[1]}<i>${m[2]}</i>` : cur.name || '';
-    el.querySelector('.gn').textContent = cur.genre || (idx < 0 ? 'silence' : '');
+    el.querySelector('.nm').innerHTML = m
+      ? `${m[1]}<i>${m[2]}</i>`
+      : cur.name || '';
+    el.querySelector('.gn').textContent =
+      cur.genre || (idx < 0 ? 'silence' : '');
     el.classList.add('on');
     clearTimeout(hideT);
     hideT = setTimeout(() => el && el.classList.remove('on'), 2400);

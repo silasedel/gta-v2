@@ -16,9 +16,13 @@ const A =
   o.a && fs.existsSync(o.a)
     ? JSON.parse(fs.readFileSync(o.a, 'utf8'))
     : fs.existsSync('docs/v2/reports/physics-lab-1.json')
-      ? JSON.parse(fs.readFileSync('docs/v2/reports/physics-lab-1.json', 'utf8'))
+      ? JSON.parse(
+          fs.readFileSync('docs/v2/reports/physics-lab-1.json', 'utf8'),
+        )
       : null;
-const B = JSON.parse(fs.readFileSync(o.b || 'docs/v2/reports/physics-lab-2.json', 'utf8'));
+const B = JSON.parse(
+  fs.readFileSync(o.b || 'docs/v2/reports/physics-lab-2.json', 'utf8'),
+);
 const tests = String(o.tests || Object.keys(B.tests).join(',')).split(',');
 const SH = 'docs/v2/shots/r2-physics',
   LAB = SH + '/lab';
@@ -33,7 +37,9 @@ const strip = (name, phys, chase = false) =>
     .readdirSync(LAB)
     .filter(
       (f) =>
-        f.startsWith(`${name}_p${phys}_`) && f.endsWith('.jpg') && f.includes('_chase_') === chase,
+        f.startsWith(`${name}_p${phys}_`) &&
+        f.endsWith('.jpg') &&
+        f.includes('_chase_') === chase,
     )
     .sort()
     .map((f) => 'file://' + path.resolve(LAB, f));
@@ -87,22 +93,25 @@ const html = (name) => {
   document.title = 'ready';
   </script></body></html>`;
 };
-await withBrowser({ width: 1600, height: 1200, maxSeconds: 300 }, async (br) => {
-  for (const name of tests) {
-    if (!B.tests[name]) continue;
-    const f = path.resolve(`${SH}/.sheet_${name}.html`);
-    fs.writeFileSync(f, html(name));
-    await br.goto('file://' + f);
-    await br.waitFor(
-      "document.title === 'ready' && [...document.images].every((i) => i.complete)",
-      30,
-    );
-    const h = await br.eval('document.body.scrollHeight');
-    await br.screenshot(`${SH}/${name}_sheet.jpg`, {
-      quality: 90,
-      clip: { x: 0, y: 0, width: 1600, height: h },
-    });
-    fs.unlinkSync(f);
-    console.log('sheet', name);
-  }
-});
+await withBrowser(
+  { width: 1600, height: 1200, maxSeconds: 300 },
+  async (br) => {
+    for (const name of tests) {
+      if (!B.tests[name]) continue;
+      const f = path.resolve(`${SH}/.sheet_${name}.html`);
+      fs.writeFileSync(f, html(name));
+      await br.goto('file://' + f);
+      await br.waitFor(
+        "document.title === 'ready' && [...document.images].every((i) => i.complete)",
+        30,
+      );
+      const h = await br.eval('document.body.scrollHeight');
+      await br.screenshot(`${SH}/${name}_sheet.jpg`, {
+        quality: 90,
+        clip: { x: 0, y: 0, width: 1600, height: h },
+      });
+      fs.unlinkSync(f);
+      console.log('sheet', name);
+    }
+  },
+);

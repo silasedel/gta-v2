@@ -65,10 +65,14 @@ const SHOP_LOTS = [
   };
 });
 const lotBlocked = (x, z, m = 1) =>
-  SHOP_LOTS.some((l) => Math.abs(x - l.x) < l.sx / 2 + m && Math.abs(z - l.z) < l.sz / 2 + m);
+  SHOP_LOTS.some(
+    (l) => Math.abs(x - l.x) < l.sx / 2 + m && Math.abs(z - l.z) < l.sz / 2 + m,
+  );
 const lotRectBlocked = (x, z, w, d) =>
   SHOP_LOTS.some(
-    (l) => Math.abs(x - l.x) < (l.sx + w) / 2 + 0.5 && Math.abs(z - l.z) < (l.sz + d) / 2 + 0.5,
+    (l) =>
+      Math.abs(x - l.x) < (l.sx + w) / 2 + 0.5 &&
+      Math.abs(z - l.z) < (l.sz + d) / 2 + 0.5,
   );
 // Beach profile (shared by sand mesh + physics heightfield). Sea level y=-0.12 (environment water plane).
 const AVE_NAMES = [
@@ -110,17 +114,20 @@ const PIER_Z = 120,
   PIER_HW = 5;
 
 const PASTELS = [
-  0xff9eb8, 0x7fe3d0, 0xffe08a, 0xbfa6ff, 0xffbf80, 0xa8eba0, 0x80d4ff, 0xff8fa8, 0xf6efe4,
-  0xfff3d6, 0xffb3e6, 0x9ff0e8,
+  0xff9eb8, 0x7fe3d0, 0xffe08a, 0xbfa6ff, 0xffbf80, 0xa8eba0, 0x80d4ff,
+  0xff8fa8, 0xf6efe4, 0xfff3d6, 0xffb3e6, 0x9ff0e8,
 ];
-const ACCENTS = [0x2ec4b6, 0xff5d8f, 0xffb703, 0x7b61ff, 0x00b4d8, 0xef476f, 0x06d6a0];
+const ACCENTS = [
+  0x2ec4b6, 0xff5d8f, 0xffb703, 0x7b61ff, 0x00b4d8, 0xef476f, 0x06d6a0,
+];
 const NEONS = [0xff2bd6, 0x23f0ff, 0xff7a1a, 0x9d4dff, 0x3dff8f, 0xff3366];
 const OFFICE_TINTS = [
-  0xf2ece2, 0xe8d2b4, 0xf5c9a8, 0xcfdce6, 0xefe0c8, 0xd9c4b4, 0xfaf3e8, 0xe6b8a0, 0xc8d8c8,
-  0xf0d8a0, 0xd8c8e0,
+  0xf2ece2, 0xe8d2b4, 0xf5c9a8, 0xcfdce6, 0xefe0c8, 0xd9c4b4, 0xfaf3e8,
+  0xe6b8a0, 0xc8d8c8, 0xf0d8a0, 0xd8c8e0,
 ];
 const GLASS_TINTS = [
-  0xb4d6f4, 0xa0eee4, 0xf0d0a4, 0xf0f6fa, 0xbce8cc, 0x9cc0ec, 0xdce8f4, 0xc8f0ff,
+  0xb4d6f4, 0xa0eee4, 0xf0d0a4, 0xf0f6fa, 0xbce8cc, 0x9cc0ec, 0xdce8f4,
+  0xc8f0ff,
 ];
 
 export async function createCity(game) {
@@ -153,15 +160,16 @@ export async function createCity(game) {
         console.warn('[city] model missing', path);
         return null;
       });
-  const [mBench, mHydrant, mTrash, mFern, mShrub, mDumpster, mPot] = await Promise.all([
-    loadModel('bench_wooden/painted_wooden_bench_1k.gltf'),
-    loadModel('hydrant_lo/hydrant_lo.gltf'),
-    loadModel('trash_can_lo/trash_can_lo.gltf'),
-    loadModel('fern/fern_02_a.gltf'),
-    loadModel('shrub_a_lo/shrub_a_lo.gltf'),
-    loadModel('kenney_dumpster/dumpster.glb'),
-    Promise.resolve(true),
-  ]);
+  const [mBench, mHydrant, mTrash, mFern, mShrub, mDumpster, mPot] =
+    await Promise.all([
+      loadModel('bench_wooden/painted_wooden_bench_1k.gltf'),
+      loadModel('hydrant_lo/hydrant_lo.gltf'),
+      loadModel('trash_can_lo/trash_can_lo.gltf'),
+      loadModel('fern/fern_02_a.gltf'),
+      loadModel('shrub_a_lo/shrub_a_lo.gltf'),
+      loadModel('kenney_dumpster/dumpster.glb'),
+      Promise.resolve(true),
+    ]);
   const bandTex = bandFacade(renderer, 31),
     shopTex = shopFacade(renderer, 21),
     office = officeFacade(renderer, 5),
@@ -191,7 +199,10 @@ export async function createCity(game) {
       ...extra,
     });
   const M = {
-    asphalt: pbrMat(asph, { color: 0x9a9a9a, normalScale: new THREE.Vector2(0.8, 0.8) }),
+    asphalt: pbrMat(asph, {
+      color: 0x9a9a9a,
+      normalScale: new THREE.Vector2(0.8, 0.8),
+    }),
     roof: pbrMat(conc, { vertexColors: true }),
     slab: pbrMat(tiles, { vertexColors: true }),
     sand: pbrMat(sand, { color: 0xfff0d8 }),
@@ -209,7 +220,11 @@ export async function createCity(game) {
       normalMap: plaster.normalMap,
       normalScale: new THREE.Vector2(0.4, 0.4),
     }),
-    metal: new THREE.MeshStandardMaterial({ color: 0x3b4046, roughness: 0.45, metalness: 0.8 }),
+    metal: new THREE.MeshStandardMaterial({
+      color: 0x3b4046,
+      roughness: 0.45,
+      metalness: 0.8,
+    }),
     markings: new THREE.MeshStandardMaterial({
       vertexColors: true,
       roughness: 0.75,
@@ -217,7 +232,10 @@ export async function createCity(game) {
       polygonOffsetFactor: -2,
       polygonOffsetUnits: -2,
     }),
-    neon: new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }),
+    neon: new THREE.MeshBasicMaterial({
+      vertexColors: true,
+      toneMapped: false,
+    }),
     water: new THREE.MeshStandardMaterial({
       color: 0x2aa6b8,
       roughness: 0.05,
@@ -274,11 +292,19 @@ export async function createCity(game) {
   // ---------- collider helpers ----------
   const box = (x, y, z, hx, hy, hz, rotY = 0) => {
     const d = RAPIER.ColliderDesc.cuboid(hx, hy, hz).setTranslation(x, y, z);
-    if (rotY) d.setRotation({ x: 0, y: Math.sin(rotY / 2), z: 0, w: Math.cos(rotY / 2) });
+    if (rotY)
+      d.setRotation({
+        x: 0,
+        y: Math.sin(rotY / 2),
+        z: 0,
+        w: Math.cos(rotY / 2),
+      });
     world.createCollider(d);
   };
   const cyl = (x, y, z, hh, r) =>
-    world.createCollider(RAPIER.ColliderDesc.cylinder(hh, r).setTranslation(x, y, z));
+    world.createCollider(
+      RAPIER.ColliderDesc.cylinder(hh, r).setTranslation(x, y, z),
+    );
 
   // ---------- batches ----------
   const B = {
@@ -361,7 +387,10 @@ export async function createCity(game) {
       const x = fx + nx * 0.45 + tx * u * along,
         z = fz + nz * 0.45 + tz * u * along;
       if (!lotBlocked(x, z, 0.5))
-        leanSpots.push({ pos: new THREE.Vector3(x, CURB, z), heading: Math.atan2(nx, nz) });
+        leanSpots.push({
+          pos: new THREE.Vector3(x, CURB, z),
+          heading: Math.atan2(nx, nz),
+        });
     }
   };
   const sidewalkSegs = [];
@@ -388,7 +417,8 @@ export async function createCity(game) {
     g.translate((BEACH_X0 - 500) / 2, 0, 0);
     const uv = g.attributes.uv,
       P = g.attributes.position;
-    for (let i = 0; i < uv.count; i++) uv.setXY(i, P.getX(i) / 7, P.getZ(i) / 7);
+    for (let i = 0; i < uv.count; i++)
+      uv.setXY(i, P.getX(i) / 7, P.getZ(i) / 7);
     const m = new THREE.Mesh(g, M.asphalt);
     m.receiveShadow = true;
     root.add(m);
@@ -398,7 +428,8 @@ export async function createCity(game) {
     o.translate(BEACH_X0 - 3000, -0.05, 0);
     const ouv = o.attributes.uv,
       OP = o.attributes.position;
-    for (let i = 0; i < ouv.count; i++) ouv.setXY(i, OP.getX(i) / 12, OP.getZ(i) / 12);
+    for (let i = 0; i < ouv.count; i++)
+      ouv.setXY(i, OP.getX(i) / 12, OP.getZ(i) / 12);
     const om = new THREE.Mesh(o, M.grass);
     om.receiveShadow = true;
     root.add(om);
@@ -416,11 +447,11 @@ export async function createCity(game) {
         for (let i = 0; i <= NR; i++) hs[i + j * (NR + 1)] = sandProfile(hx);
       }
       world.createCollider(
-        RAPIER.ColliderDesc.heightfield(NR, NC, hs, { x: HX1 - HX0, y: 1, z: 1400 }).setTranslation(
-          (HX0 + HX1) / 2,
-          0,
-          0,
-        ),
+        RAPIER.ColliderDesc.heightfield(NR, NC, hs, {
+          x: HX1 - HX0,
+          y: 1,
+          z: 1400,
+        }).setTranslation((HX0 + HX1) / 2, 0, 0),
       );
     }
     // boundary walls
@@ -447,7 +478,8 @@ export async function createCity(game) {
       const x = P.getX(i),
         z = P.getZ(i);
       let y = sandProfile(x) + 0.02;
-      if (x < 500 && x > 455) y += 0.04 * Math.sin(z * 0.05) * Math.sin(x * 0.2);
+      if (x < 500 && x > 455)
+        y += 0.04 * Math.sin(z * 0.05) * Math.sin(x * 0.2);
       P.setY(i, y);
       uv.setXY(i, x / 5, z / 5);
     }
@@ -498,11 +530,20 @@ export async function createCity(game) {
     front = null,
     pitched = false,
   }) {
-    const pts = rounded ? roundRectPts(cx, cz, w, d, rounded, 4) : rectPts(cx, cz, w, d);
+    const pts = rounded
+      ? roundRectPts(cx, cz, w, d, rounded, 4)
+      : rectPts(cx, cz, w, d);
     if (lotRectBlocked(cx, cz, w, d)) return pts;
     const f =
-      style === 'glass' ? glass : style === 'deco' ? deco : style === 'band' ? bandTex : office;
-    const bays = style === 'glass' || style === 'band' ? 16 : style === 'deco' ? 4 : 8;
+      style === 'glass'
+        ? glass
+        : style === 'deco'
+          ? deco
+          : style === 'band'
+            ? bandTex
+            : office;
+    const bays =
+      style === 'glass' || style === 'band' ? 16 : style === 'deco' ? 4 : 8;
     const floors = style === 'glass' ? 16 : style === 'deco' ? 4 : 8;
     const uOff = ((R() * bays) | 0) / bays,
       vOff = ((R() * floors) | 0) / floors;
@@ -529,11 +570,24 @@ export async function createCity(game) {
         : rectPts(cx, cz, w + 0.3, d + 0.3);
       wallStrip(B.trim, ex, GF, GF + 0.3, 10, 10, new THREE.Color(0xf4f0e8));
       capPoly(B.trim, ex, GF + 0.3, new THREE.Color(0xf4f0e8));
-      wallStrip(B[style], pts, GF, h, f.tileW, f.tileH, col, uOff, vOff - GF / f.tileH);
+      wallStrip(
+        B[style],
+        pts,
+        GF,
+        h,
+        f.tileW,
+        f.tileH,
+        col,
+        uOff,
+        vOff - GF / f.tileH,
+      );
       if (!rounded && R() < 0.7) {
         // 3D storefront awnings, one per ~8m shop bay
         const awc = new THREE.Color(
-          pick([0xe85d3f, 0x16a3b8, 0xffcc33, 0x1f8f55, 0xff9ec4, 0xe63946, 0x264b96, 0x2ec4b6]),
+          pick([
+            0xe85d3f, 0x16a3b8, 0xffcc33, 0x1f8f55, 0xff9ec4, 0xe63946,
+            0x264b96, 0x2ec4b6,
+          ]),
         );
         for (const [fxn, fzn] of [
           [1, 0],
@@ -545,7 +599,9 @@ export async function createCity(game) {
             n2 = Math.floor((L - 1) / 8);
           if (n2 < 1) continue;
           const ryA = Math.atan2(fxn, fzn),
-            q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.38, ryA, 0, 'YXZ'));
+            q = new THREE.Quaternion().setFromEuler(
+              new THREE.Euler(0.38, ryA, 0, 'YXZ'),
+            );
           for (let k = 0; k < n2; k++) {
             const u = -L / 2 + (L - n2 * 8) / 2 + 4 + k * 8;
             const ax = cx + fxn * (w / 2 + 0.75) + Math.abs(fzn) * u,
@@ -562,9 +618,22 @@ export async function createCity(game) {
           }
         }
       }
-    } else wallStrip(B[style], pts, y0, h, f.tileW, f.tileH, col, uOff, vOff - y0 / f.tileH);
+    } else
+      wallStrip(
+        B[style],
+        pts,
+        y0,
+        h,
+        f.tileW,
+        f.tileH,
+        col,
+        uOff,
+        vOff - y0 / f.tileH,
+      );
     // roof
-    col.set(style === 'glass' ? 0x8a9096 : 0xd8d2c8).multiplyScalar(rr(0.85, 1.05));
+    col
+      .set(style === 'glass' ? 0x8a9096 : 0xd8d2c8)
+      .multiplyScalar(rr(0.85, 1.05));
     capPoly(B.roof, pts, h, col, 1 / 6);
     if (pitched) {
       const rg = new THREE.ConeGeometry(1, 1, 4, 1);
@@ -652,7 +721,15 @@ export async function createCity(game) {
     for (let l = 1; l <= levels; l++) {
       const y = CURB + l * 3.1;
       trimBox(px, y - 0.2, pz, w, 0.4, d, gc);
-      wallStrip(B.trim, rectPts(px, pz, w + 0.02, d + 0.02), y, y + 1.05, 10, 10, gc);
+      wallStrip(
+        B.trim,
+        rectPts(px, pz, w + 0.02, d + 0.02),
+        y,
+        y + 1.05,
+        10,
+        10,
+        gc,
+      );
     }
     for (
       let u = -w / 2 + 0.3;
@@ -671,7 +748,15 @@ export async function createCity(game) {
     col.set(0x2a7fff);
     B.neon.addGeometry(
       BOXG,
-      mat4(px + w / 2 + 0.06, CURB + H - 0.9, pz - d / 2 + 3, 0, 0.08, 1.6, 1.6),
+      mat4(
+        px + w / 2 + 0.06,
+        CURB + H - 0.9,
+        pz - d / 2 + 3,
+        0,
+        0.08,
+        1.6,
+        1.6,
+      ),
       col,
     );
     for (let k = 0; k < 4; k++)
@@ -698,14 +783,26 @@ export async function createCity(game) {
     const at = (o, u, y, sw, sh, sd, c) =>
       B.trim.addGeometry(
         BOXG,
-        mat4(F.fx + nx * o + F.tx * u, y, F.fz + nz * o + F.tz * u, F.ry, sw, sh, sd),
+        mat4(
+          F.fx + nx * o + F.tx * u,
+          y,
+          F.fz + nz * o + F.tz * u,
+          F.ry,
+          sw,
+          sh,
+          sd,
+        ),
         c,
       );
     at(0.95, 0, CURB + 3.35, L, 0.22, 1.9, wc);
     at(0.95, 0, h + 0.1, L + 0.6, 0.25, 2.0, acc);
     at(1.85, 0, CURB + 3.95, L, 0.9, 0.06, acc);
     at(1.85, 0, CURB + 4.45, L, 0.08, 0.14, wc);
-    for (let u = -L / 2; u <= L / 2 + 0.01; u += L / Math.max(1, Math.round(L / 3.6))) {
+    for (
+      let u = -L / 2;
+      u <= L / 2 + 0.01;
+      u += L / Math.max(1, Math.round(L / 3.6))
+    ) {
       at(1.8, u, (CURB + h) / 2, 0.18, h - CURB, 0.18, wc);
       const cxp = F.fx + nx * 1.8 + F.tx * u,
         czp = F.fz + nz * 1.8 + F.tz * u;
@@ -726,7 +823,15 @@ export async function createCity(game) {
       red = new THREE.Color(0xe63946);
     trimBox(cx, CURB + 5.6, cz, 18, 0.9, 12, wc);
     col.set(0xff3046);
-    wallStrip(B.neon, rectPts(cx, cz, 18.1, 12.1), CURB + 5.2, CURB + 5.45, 10, 10, col);
+    wallStrip(
+      B.neon,
+      rectPts(cx, cz, 18.1, 12.1),
+      CURB + 5.2,
+      CURB + 5.45,
+      10,
+      10,
+      col,
+    );
     col.set(0xfff4e0);
     B.neon.addGeometry(BOXG, mat4(cx, CURB + 5.13, cz, 0, 15, 0.04, 9), col);
     for (const [ox, oz] of [
@@ -847,17 +952,41 @@ export async function createCity(game) {
         for (let y = CURB + 6.6; y < h - 3; y += 3.2)
           for (const sz of [-1, 1]) {
             trimBox(cx, y, cz + sz * (d / 2 + 0.8), w - 4, 0.18, 1.6, sl);
-            trimBox(cx, y + 0.55, cz + sz * (d / 2 + 1.57), w - 4, 1.0, 0.05, gr);
+            trimBox(
+              cx,
+              y + 0.55,
+              cz + sz * (d / 2 + 1.57),
+              w - 4,
+              1.0,
+              0.05,
+              gr,
+            );
           }
       } else if (style === 'glass' && R() < 0.6) {
         // vertical aluminium fins
         const fc = new THREE.Color(0xd8dde2);
         for (let u = -w / 2 + 1.5; u <= w / 2 - 1.5; u += 3.5)
           for (const sz of [-1, 1])
-            trimBox(cx + u, (CURB + h) / 2, cz + sz * (d / 2 + 0.35), 0.25, h - CURB, 0.7, fc);
+            trimBox(
+              cx + u,
+              (CURB + h) / 2,
+              cz + sz * (d / 2 + 0.35),
+              0.25,
+              h - CURB,
+              0.7,
+              fc,
+            );
         for (let u = -d / 2 + 1.5; u <= d / 2 - 1.5; u += 3.5)
           for (const sx of [-1, 1])
-            trimBox(cx + sx * (w / 2 + 0.35), (CURB + h) / 2, cz + u, 0.7, h - CURB, 0.25, fc);
+            trimBox(
+              cx + sx * (w / 2 + 0.35),
+              (CURB + h) / 2,
+              cz + u,
+              0.7,
+              h - CURB,
+              0.25,
+              fc,
+            );
       }
     }
     // crown neon ring on some towers
@@ -875,7 +1004,11 @@ export async function createCity(game) {
         new THREE.Color(0xdfe6ec),
       );
       col.set(pick(NEONS));
-      B.neon.addGeometry(new THREE.CylinderGeometry(1.75, 1.75, 0.5, 12), mat4(cx, h + 3, cz), col);
+      B.neon.addGeometry(
+        new THREE.CylinderGeometry(1.75, 1.75, 0.5, 12),
+        mat4(cx, h + 3, cz),
+        col,
+      );
       B.neon.addGeometry(
         new THREE.CylinderGeometry(1.0, 1.0, 0.4, 12),
         mat4(cx, h + sh * 0.5, cz),
@@ -918,7 +1051,16 @@ export async function createCity(game) {
       accent = pick(ACCENTS),
       neon = pick(NEONS);
     const rnd = rr(2, 4.5);
-    const pts = addBuilding({ cx, cz, w, d, h, style: 'deco', color, rounded: rnd });
+    const pts = addBuilding({
+      cx,
+      cz,
+      w,
+      d,
+      h,
+      style: 'deco',
+      color,
+      rounded: rnd,
+    });
     // accent bands
     col.set(accent);
     const band = roundRectPts(cx, cz, w + 0.25, d + 0.25, rnd + 0.12, 4);
@@ -1050,8 +1192,16 @@ export async function createCity(game) {
         new THREE.Color(accent).lerp(new THREE.Color(0xffffff), 0.35),
       );
       col.set(neon);
-      B.neon.addGeometry(BOXG, mat4(ox + nx * 0.71, fy, oz + nz * 0.71, ry, 0.56, fh, 0.06), col);
-      B.neon.addGeometry(BOXG, mat4(ox, h * 0.3 + fh + 0.05, oz, ry, 0.56, 0.12, 1.46), col);
+      B.neon.addGeometry(
+        BOXG,
+        mat4(ox + nx * 0.71, fy, oz + nz * 0.71, ry, 0.56, fh, 0.06),
+        col,
+      );
+      B.neon.addGeometry(
+        BOXG,
+        mat4(ox, h * 0.3 + fh + 0.05, oz, ry, 0.56, 0.12, 1.46),
+        col,
+      );
       {
         const k = (R() * 8) | 0,
           pg = new THREE.PlaneGeometry(1.25, fh * 0.86);
@@ -1126,7 +1276,10 @@ export async function createCity(game) {
   function fountain(x, z, r = 5) {
     const g = new THREE.CylinderGeometry(r, r + 0.3, 0.7, 28);
     B.trim.addGeometry(g, mat4(x, CURB + 0.35, z), 0xf3ece0);
-    const water = new THREE.Mesh(new THREE.CircleGeometry(r - 0.3, 28), M.water);
+    const water = new THREE.Mesh(
+      new THREE.CircleGeometry(r - 0.3, 28),
+      M.water,
+    );
     water.rotation.x = -Math.PI / 2;
     water.position.set(x, CURB + 0.62, z);
     root.add(water);
@@ -1159,7 +1312,12 @@ export async function createCity(game) {
           ? 0xfff4ec
           : pick([0xe8e4de, 0xf2e4d2, 0xe2e6e8, 0xf4dcd0, 0xeee8dc, 0xdfe2da]),
       );
-      B.slab.addGeometryWorldUV(BOXG, mat4(cx, CURB / 2, cz, 0, w, CURB, d), col, 1 / 3);
+      B.slab.addGeometryWorldUV(
+        BOXG,
+        mat4(cx, CURB / 2, cz, 0, w, CURB, d),
+        col,
+        1 / 3,
+      );
       box(cx, CURB / 2, cz, w / 2, CURB / 2, d / 2);
       // curb stone strip
       for (const [sx, sz, sw, sd] of [
@@ -1178,7 +1336,14 @@ export async function createCity(game) {
         { has: roadAtZ(z0 - HW), ax: 'x', c: z0, n: [0, -1], a: x0, b: x1 },
         { has: roadAtZ(z1 + HW), ax: 'x', c: z1, n: [0, 1], a: x0, b: x1 },
         { has: roadAtX(x0 - HW), ax: 'z', c: x0, n: [-1, 0], a: z0, b: z1 },
-        { has: roadAtX(x1 + HW) || type === 'promenade', ax: 'z', c: x1, n: [1, 0], a: z0, b: z1 },
+        {
+          has: roadAtX(x1 + HW) || type === 'promenade',
+          ax: 'z',
+          c: x1,
+          n: [1, 0],
+          a: z0,
+          b: z1,
+        },
       ];
       const palmy =
         type === 'deco' ||
@@ -1192,11 +1357,18 @@ export async function createCity(game) {
         if (!s.has) continue;
         const beachSide = type === 'promenade' && s.n[0] === 1;
         const inset = 2.5;
-        const P = (t, off) => (s.ax === 'x' ? [t, s.c - s.n[1] * off] : [s.c - s.n[0] * off, t]);
+        const P = (t, off) =>
+          s.ax === 'x' ? [t, s.c - s.n[1] * off] : [s.c - s.n[0] * off, t];
         if (!beachSide) {
           const [p0x, p0z] = P(s.a + 3, inset),
             [p1x, p1z] = P(s.b - 3, inset);
-          sidewalkSegs.push({ x0: p0x, z0: p0z, x1: p1x, z1: p1z, len: s.b - s.a - 6 });
+          sidewalkSegs.push({
+            x0: p0x,
+            z0: p0z,
+            x1: p1x,
+            z1: p1z,
+            len: s.b - s.a - 6,
+          });
         }
         const L = s.b - s.a;
         const ry = Math.atan2(s.n[0], s.n[1]);
@@ -1206,7 +1378,12 @@ export async function createCity(game) {
             const t = s.a + 8 + ((L - 16) * i) / nl;
             const [lx, lz] = P(t, 0.7);
             inst.lamp.push({ x: lx, y: CURB, z: lz, ry });
-            inst.pool.push({ x: lx + s.n[0] * 1.2, y: 0.165, z: lz + s.n[1] * 1.2, s: 1.35 });
+            inst.pool.push({
+              x: lx + s.n[0] * 1.2,
+              y: 0.165,
+              z: lz + s.n[1] * 1.2,
+              s: 1.35,
+            });
             cyl(lx, CURB + 3.6, lz, 3.6, 0.14);
           }
         }
@@ -1221,11 +1398,15 @@ export async function createCity(game) {
               pz,
               CURB,
               null,
-              type === 'tower' || type === 'plaza' || type === 'park' || type === 'mid'
+              type === 'tower' ||
+                type === 'plaza' ||
+                type === 'park' ||
+                type === 'mid'
                 ? 'royal'
                 : 'coco',
             );
-            if (placed && beachSide) inst.uplight.push({ x: px - 0.7, y: CURB, z: pz });
+            if (placed && beachSide)
+              inst.uplight.push({ x: px - 0.7, y: CURB, z: pz });
             if (!beachSide && !lotBlocked(px, pz, 1.5))
               inst.grate.push({ x: px, y: CURB + 0.004, z: pz, ry });
           }
@@ -1260,7 +1441,12 @@ export async function createCity(game) {
             );
           }
           // tree-lawn grass strip between curb and walkway (residential / mid-rise streets)
-          if (type === 'low' || type === 'mid' || type === 'decomid' || type === 'park') {
+          if (
+            type === 'low' ||
+            type === 'mid' ||
+            type === 'decomid' ||
+            type === 'park'
+          ) {
             const [ax, az] = P(s.a + 9, 0.35),
               [bx2, bz2] = P(s.b - 9, 1.75);
             B.grass.hquad(
@@ -1280,7 +1466,10 @@ export async function createCity(game) {
           // clay pots with plants flanking shop doors
           if (
             mPot &&
-            (type === 'deco' || type === 'decomid' || type === 'mid' || type === 'tower') &&
+            (type === 'deco' ||
+              type === 'decomid' ||
+              type === 'mid' ||
+              type === 'tower') &&
             R() < 0.6
           ) {
             const t0 = s.a + L * rr(0.4, 0.5);
@@ -1288,7 +1477,13 @@ export async function createCity(game) {
               const [ppx, ppz] = P(t0 + o, 4.55);
               if (lotBlocked(ppx, ppz, 1)) continue;
               inst.pot.push({ x: ppx, y: CURB, z: ppz, ry: R() * 6 });
-              inst.fern.push({ x: ppx, y: CURB + 0.5, z: ppz, ry: R() * 6, s: 1.5 });
+              inst.fern.push({
+                x: ppx,
+                y: CURB + 0.5,
+                z: ppz,
+                ry: R() * 6,
+                s: 1.5,
+              });
               cyl(ppx, CURB + 0.3, ppz, 0.3, 0.35);
             }
           }
@@ -1313,7 +1508,10 @@ export async function createCity(game) {
                 y: CURB,
                 z: cz2,
                 ry: R() * 6,
-                color: pick([0xff5d8f, 0x2ec4b6, 0xffb703, 0xffffff, 0x7b61ff, 0xe63946, 0x06d6a0]),
+                color: pick([
+                  0xff5d8f, 0x2ec4b6, 0xffb703, 0xffffff, 0x7b61ff, 0xe63946,
+                  0x06d6a0,
+                ]),
               });
               cyl(cx2, CURB + 0.4, cz2, 0.4, 0.5);
             }
@@ -1339,7 +1537,10 @@ export async function createCity(game) {
             }
           // bike racks
           if (
-            (type === 'tower' || type === 'plaza' || type === 'park' || type === 'deco') &&
+            (type === 'tower' ||
+              type === 'plaza' ||
+              type === 'park' ||
+              type === 'deco') &&
             R() < 0.5
           ) {
             const [rx2, rz2] = P(s.a + L * 0.82, 4.0);
@@ -1361,7 +1562,10 @@ export async function createCity(game) {
           }
           // oil stains on the lane near the stop line
           {
-            const [ox2, oz2] = P(s.b - 12, -1.75 - 3.5 * (R() < 0.5 ? 1 : 0) + 0);
+            const [ox2, oz2] = P(
+              s.b - 12,
+              -1.75 - 3.5 * (R() < 0.5 ? 1 : 0) + 0,
+            );
             inst.stain.push({
               x: ox2 - s.n[0] * 0,
               y: 0.014,
@@ -1375,7 +1579,12 @@ export async function createCity(game) {
             const ht = s.a + rr(9, L - 9);
             const [hx, hz] = P(ht, 0.6);
             if (!lotBlocked(hx, hz, 1)) {
-              inst.hydrant.push({ x: hx, y: CURB, z: hz, ry: ry + rr(-0.5, 0.5) });
+              inst.hydrant.push({
+                x: hx,
+                y: CURB,
+                z: hz,
+                ry: ry + rr(-0.5, 0.5),
+              });
               cyl(hx, CURB + 0.4, hz, 0.4, 0.16);
               const [ex, ez] = P(ht, 0.15);
               trimBox(
@@ -1408,12 +1617,20 @@ export async function createCity(game) {
               y: CURB + 0.012,
               z: lz2,
               ry: R() * 6,
-              color: pick([0xffffff, 0xf2f2f2, 0xd8261c, 0x2a6fdb, 0xe8d8b0, 0x55aa55]),
+              color: pick([
+                0xffffff, 0xf2f2f2, 0xd8261c, 0x2a6fdb, 0xe8d8b0, 0x55aa55,
+              ]),
             });
           }
           if (R() < 0.25) {
             const [qx2, qz2] = P(s.a + rr(10, L - 10), -0.9);
-            inst.puddle.push({ x: qx2, y: 0.016, z: qz2, ry: R() * 6, s: rr(0.8, 1.6) });
+            inst.puddle.push({
+              x: qx2,
+              y: 0.016,
+              z: qz2,
+              ry: R() * 6,
+              s: rr(0.8, 1.6),
+            });
           }
           if (R() < 0.16 && type !== 'edge' && type !== 'promenade') {
             const t = s.a + L * rr(0.3, 0.42);
@@ -1442,12 +1659,24 @@ export async function createCity(game) {
 
   function addPalm(x, z, y = CURB, s = null, kind = 'coco') {
     if (lotBlocked(x, z, 1.5)) return false;
-    const arr = kind === 'royal' ? inst.royal : kind === 'palmetto' ? inst.palmetto : inst.palm;
+    const arr =
+      kind === 'royal'
+        ? inst.royal
+        : kind === 'palmetto'
+          ? inst.palmetto
+          : inst.palm;
     const v = (R() * arr.length) | 0;
     const c = new THREE.Color()
       .setHSL(rr(0.2, 0.3), rr(0.25, 0.6), rr(0.42, 0.56))
       .multiplyScalar(1.6);
-    arr[v].push({ x, y, z, ry: R() * Math.PI * 2, s: (s ?? 1) * rr(0.9, 1.1), color: c });
+    arr[v].push({
+      x,
+      y,
+      z,
+      ry: R() * Math.PI * 2,
+      s: (s ?? 1) * rr(0.9, 1.1),
+      color: c,
+    });
     if (kind === 'palmetto') {
       cyl(x, y + 0.6, z, 0.6, 0.45);
       return true;
@@ -1459,7 +1688,13 @@ export async function createCity(game) {
     if (lotBlocked(x, z, 1)) return;
     cyl(x, y + 0.4 * s, z, 0.4 * s, 0.62 * s);
     if (R() < 0.4) {
-      inst.flower[(R() * 5) | 0].push({ x, y: y + 0.3 * s, z, ry: R() * 6, s: s * rr(0.8, 1.3) });
+      inst.flower[(R() * 5) | 0].push({
+        x,
+        y: y + 0.3 * s,
+        z,
+        ry: R() * 6,
+        s: s * rr(0.8, 1.3),
+      });
       return;
     }
     inst.bush.push({
@@ -1468,7 +1703,11 @@ export async function createCity(game) {
       z,
       ry: R() * 6,
       s: s * rr(0.8, 1.3),
-      color: new THREE.Color().setHSL(rr(0.25, 0.36), rr(0.45, 0.7), rr(0.18, 0.32)),
+      color: new THREE.Color().setHSL(
+        rr(0.25, 0.36),
+        rr(0.45, 0.7),
+        rr(0.18, 0.32),
+      ),
     });
   }
   function addPlanter(x, z, ry) {
@@ -1503,7 +1742,8 @@ export async function createCity(game) {
         h = rr(0.5, 0.9);
       trimBox(x, CURB + h / 2, z, a, h, a, pc, ry);
       box(x, CURB + h / 2, z, a / 2, h / 2, a / 2, ry);
-      if (mFern && R() < 0.6) inst.fern.push({ x, y: CURB + h - 0.02, z, ry: R() * 6, s: a * 1.3 });
+      if (mFern && R() < 0.6)
+        inst.fern.push({ x, y: CURB + h - 0.02, z, ry: R() * 6, s: a * 1.3 });
       else addBush(x, z, a * 0.55, CURB + h);
     } else {
       // long raised bed
@@ -1516,7 +1756,13 @@ export async function createCity(game) {
         const bx3 = x + Math.cos(ry) * o,
           bz3 = z - Math.sin(ry) * o;
         if (useFern)
-          inst.fern.push({ x: bx3, y: CURB + h - 0.02, z: bz3, ry: R() * 6, s: rr(2.0, 2.6) });
+          inst.fern.push({
+            x: bx3,
+            y: CURB + h - 0.02,
+            z: bz3,
+            ry: R() * 6,
+            s: rr(2.0, 2.6),
+          });
         else addBush(bx3, bz3, 0.8, CURB + h);
       }
     }
@@ -1551,7 +1797,10 @@ export async function createCity(game) {
         trimBox(x1 - 0.4, CURB + 0.35, z + len / 2, 0.6, 0.7, len, 0xf4e6d2);
         box(x1 - 0.4, CURB + 0.35, z + len / 2, 0.3, 0.35, len / 2);
         for (let lz = z + 3; lz < z + len - 3; lz += 9)
-          leanSpots.push({ pos: new THREE.Vector3(x1 - 1.15, CURB, lz), heading: -Math.PI / 2 });
+          leanSpots.push({
+            pos: new THREE.Vector3(x1 - 1.15, CURB, lz),
+            heading: -Math.PI / 2,
+          });
         if (R() < 0.6) addBench(x1 - 1.6, z + len / 2, -Math.PI / 2);
       }
       return;
@@ -1592,7 +1841,11 @@ export async function createCity(game) {
           addPalm(cx + sgn * 22, cz + i * 12 + 6);
         }
       for (let i = 0; i < 6; i++)
-        addBench(cx + rr(-25, 25), cz + rr(12, 16) * (R() < 0.5 ? -1 : 1), R() < 0.5 ? 0 : Math.PI);
+        addBench(
+          cx + rr(-25, 25),
+          cz + rr(12, 16) * (R() < 0.5 ? -1 : 1),
+          R() < 0.5 ? 0 : Math.PI,
+        );
       for (let i = 0; i < 10; i++)
         addBush(lx0 + 2 + R() * (lw - 4), R() < 0.5 ? lz0 + 2 : lz1 - 2, 1.2);
       return;
@@ -1604,7 +1857,14 @@ export async function createCity(game) {
       for (let row = gas ? 1 : 0; row < 3; row++) {
         const zr = lz0 + 6 + (row * (ld - 12)) / 2;
         for (let x = lx0 + 4; x < lx1 - 4; x += 2.8)
-          B.marks.hquad(x - 0.06, zr - 2.6, x + 0.06, zr + 2.6, CURB + 0.02, 0xf2f2f2);
+          B.marks.hquad(
+            x - 0.06,
+            zr - 2.6,
+            x + 0.06,
+            zr + 2.6,
+            CURB + 0.02,
+            0xf2f2f2,
+          );
       }
       for (let x = lx0 + 3; x < lx1; x += 9) addBush(x, lz0 + 1, 1);
       if (R() < 0.7) billboardPole(lx0 + 4, lz0 + 4, Math.PI * 0.25);
@@ -1628,8 +1888,24 @@ export async function createCity(game) {
             c = ic[k];
           B.slab.hquad(cx - r, cz - r, cx + r, cz - r + t, yI, c, 1 / 1.5);
           B.slab.hquad(cx - r, cz + r - t, cx + r, cz + r, yI, c, 1 / 1.5);
-          B.slab.hquad(cx - r, cz - r + t, cx - r + t, cz + r - t, yI, c, 1 / 1.5);
-          B.slab.hquad(cx + r - t, cz - r + t, cx + r, cz + r - t, yI, c, 1 / 1.5);
+          B.slab.hquad(
+            cx - r,
+            cz - r + t,
+            cx - r + t,
+            cz + r - t,
+            yI,
+            c,
+            1 / 1.5,
+          );
+          B.slab.hquad(
+            cx + r - t,
+            cz - r + t,
+            cx + r,
+            cz + r - t,
+            yI,
+            c,
+            1 / 1.5,
+          );
         });
         for (const [ox, oz] of [
           [-1, -1],
@@ -1640,11 +1916,20 @@ export async function createCity(game) {
           const gx = cx + ox * (lw / 2 - 4),
             gz = cz + oz * (ld / 2 - 4);
           if (!lotBlocked(gx, gz, 3))
-            B.grass.hquad(gx - 3, gz - 3, gx + 3, gz + 3, CURB + 0.013, 0xffffff, 1 / 6);
+            B.grass.hquad(
+              gx - 3,
+              gz - 3,
+              gx + 3,
+              gz + 3,
+              CURB + 0.013,
+              0xffffff,
+              1 / 6,
+            );
         }
       }
       const r = Math.hypot(cx + 30, cz);
-      const H = (62 + 150 * Math.pow(Math.max(0, 1 - r / 210), 0.8)) * rr(0.75, 1.12);
+      const H =
+        (62 + 150 * Math.pow(Math.max(0, 1 - r / 210), 0.8)) * rr(0.75, 1.12);
       if (R() < 0.55) {
         const s = rr(30, 40);
         addTower(cx, cz, s, s * rr(0.85, 1.1), Math.min(205, H));
@@ -1668,13 +1953,23 @@ export async function createCity(game) {
               pz = cz + oz * ring + (oz === 0 ? k * 12 : 0);
             addPlanter(px, pz, ox === 0 ? 0 : Math.PI / 2);
           }
-          addBench(cx + ox * (ring - 2.5), cz + oz * (ring - 2.5), Math.atan2(-ox, -oz) + Math.PI);
+          addBench(
+            cx + ox * (ring - 2.5),
+            cz + oz * (ring - 2.5),
+            Math.atan2(-ox, -oz) + Math.PI,
+          );
         }
       } else {
         const s1 = rr(26, 31),
           s2 = rr(24, 30);
         addTower(lx0 + s1 / 2 + 3, lz0 + s1 / 2 + 3, s1, s1, Math.min(205, H));
-        addTower(lx1 - s2 / 2 - 3, lz1 - s2 / 2 - 3, s2, s2, Math.min(205, H * rr(0.55, 0.85)));
+        addTower(
+          lx1 - s2 / 2 - 3,
+          lz1 - s2 / 2 - 3,
+          s2,
+          s2,
+          Math.min(205, H * rr(0.55, 0.85)),
+        );
         addPalm(lx1 - 8, lz0 + 8);
         addPalm(lx0 + 8, lz1 - 8);
         addBush(lx1 - 14, lz0 + 6, 1.5);
@@ -1714,7 +2009,13 @@ export async function createCity(game) {
       }
       for (let z = pz0 + 4; z < pz1 - 2; z += 7) {
         if (!lotBlocked(mx - 5.6, z)) {
-          inst.lounger.push({ x: mx - 5.6, y: CURB, z, ry: Math.PI / 2, color: pick(ACCENTS) });
+          inst.lounger.push({
+            x: mx - 5.6,
+            y: CURB,
+            z,
+            ry: Math.PI / 2,
+            color: pick(ACCENTS),
+          });
           box(mx - 5.6, CURB + 0.3, z, 0.8, 0.3, 0.35);
         }
         if (!lotBlocked(mx + 5.6, z + 3)) {
@@ -1772,7 +2073,15 @@ export async function createCity(game) {
           new THREE.Color(pick([0xf4e4c8, 0xe8d8c8, 0xfbefe0])),
         );
         col.set(pick(ACCENTS));
-        wallStrip(B.trim, rectPts(cx, sz3, sw2 + 0.2, sd2 + 0.2), sh - 0.5, sh - 0.2, 10, 10, col);
+        wallStrip(
+          B.trim,
+          rectPts(cx, sz3, sw2 + 0.2, sd2 + 0.2),
+          sh - 0.5,
+          sh - 0.2,
+          10,
+          10,
+          col,
+        );
         capPoly(B.roof, pts, sh, new THREE.Color(0xd8d2c8));
         for (let k = 0; k < 4; k++)
           inst.ac.push({
@@ -1784,7 +2093,9 @@ export async function createCity(game) {
           });
         box(cx, CURB + sh / 2, sz3, sw2 / 2, sh / 2, sd2 / 2);
         buildings.push({ x: cx, z: sz3, w: sw2, d: sd2, h: sh });
-        const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.38, Math.PI, 0, 'YXZ'));
+        const q = new THREE.Quaternion().setFromEuler(
+          new THREE.Euler(0.38, Math.PI, 0, 'YXZ'),
+        );
         for (let u = -sw2 / 2 + 4; u < sw2 / 2 - 3; u += 8)
           B.trim.addGeometry(
             BOXG,
@@ -1793,19 +2104,46 @@ export async function createCity(game) {
               q,
               new THREE.Vector3(6.6, 0.1, 1.65),
             ),
-            new THREE.Color(pick([0xe85d3f, 0x16a3b8, 0xffcc33, 0x1f8f55, 0xe63946, 0x264b96])),
+            new THREE.Color(
+              pick([
+                0xe85d3f, 0x16a3b8, 0xffcc33, 0x1f8f55, 0xe63946, 0x264b96,
+              ]),
+            ),
           );
         trimBox(cx, 4.5, sz3 - sd2 / 2 - 1.6, sw2, 0.25, 3.2, 0xf6f1e6);
         for (let u = -sw2 / 2 + 2; u <= sw2 / 2 - 2; u += 6) {
-          trimBox(cx + u, CURB + 2.15, sz3 - sd2 / 2 - 3.0, 0.3, 4.3, 0.3, 0xf6f1e6);
+          trimBox(
+            cx + u,
+            CURB + 2.15,
+            sz3 - sd2 / 2 - 3.0,
+            0.3,
+            4.3,
+            0.3,
+            0xf6f1e6,
+          );
           box(cx + u, CURB + 2.15, sz3 - sd2 / 2 - 3.0, 0.15, 2.15, 0.15);
         }
         const pz0 = lz0 + 1,
           pz1 = sz3 - sd2 / 2 - 3.5;
-        B.lotAsphalt.hquad(lx0 + 1, pz0, lx1 - 1, pz1, CURB + 0.01, 0xffffff, 1 / 7);
+        B.lotAsphalt.hquad(
+          lx0 + 1,
+          pz0,
+          lx1 - 1,
+          pz1,
+          CURB + 0.01,
+          0xffffff,
+          1 / 7,
+        );
         for (const zr of [pz0 + 6, pz1 - 6])
           for (let x = lx0 + 5; x < lx1 - 5; x += 2.8)
-            B.marks.hquad(x - 0.06, zr - 2.6, x + 0.06, zr + 2.6, CURB + 0.02, 0xf2f2f2);
+            B.marks.hquad(
+              x - 0.06,
+              zr - 2.6,
+              x + 0.06,
+              zr + 2.6,
+              CURB + 0.02,
+              0xf2f2f2,
+            );
         for (let x = lx0 + 10; x < lx1 - 8; x += 18) {
           addPalm(x, (pz0 + pz1) / 2);
           addBush(x + 2, (pz0 + pz1) / 2, 1);
@@ -1843,7 +2181,14 @@ export async function createCity(game) {
             });
           }
           // front: face the nearest block edge
-          const fdir = i === 0 ? [-1, 0] : i === nx - 1 ? [1, 0] : j === 0 ? [0, -1] : [0, 1];
+          const fdir =
+            i === 0
+              ? [-1, 0]
+              : i === nx - 1
+                ? [1, 0]
+                : j === 0
+                  ? [0, -1]
+                  : [0, 1];
           if (low) {
             const w = pw * rr(0.6, 0.85),
               d = pd * rr(0.6, 0.85),
@@ -1859,7 +2204,13 @@ export async function createCity(game) {
                 d,
                 h,
                 style: 'deco',
-                color: pick([0xf4e4c8, 0xf2d6b0, 0xfbefe0, 0xe8c9a0, ...PASTELS]),
+                color: pick([
+                  0xf4e4c8,
+                  0xf2d6b0,
+                  0xfbefe0,
+                  0xe8c9a0,
+                  ...PASTELS,
+                ]),
                 pitched,
               });
               if (pitched && R() < 0.6 && !lotRectBlocked(px, pz, w, d)) {
@@ -1897,8 +2248,14 @@ export async function createCity(game) {
                 B.trim.addGeometry(
                   BOXG,
                   new THREE.Matrix4().compose(
-                    new THREE.Vector3(F.fx + fdir[0] * 1.15, CURB + 3.75, F.fz + fdir[1] * 1.15),
-                    new THREE.Quaternion().setFromEuler(new THREE.Euler(0.32, F.ry, 0, 'YXZ')),
+                    new THREE.Vector3(
+                      F.fx + fdir[0] * 1.15,
+                      CURB + 3.75,
+                      F.fz + fdir[1] * 1.15,
+                    ),
+                    new THREE.Quaternion().setFromEuler(
+                      new THREE.Euler(0.32, F.ry, 0, 'YXZ'),
+                    ),
                     new THREE.Vector3(L + 1.0, 0.16, 2.6),
                   ),
                   terra,
@@ -1912,15 +2269,19 @@ export async function createCity(game) {
               d = pd - rr(0.5, 2);
             const h = Math.max(
               10,
-              rr(12, 46) * (type === 'decomid' ? 0.6 : 1) * (r < 220 ? 1.25 : 1),
+              rr(12, 46) *
+                (type === 'decomid' ? 0.6 : 1) *
+                (r < 220 ? 1.25 : 1),
             );
             const arch = R();
-            if (arch < 0.1 && w > 20 && d > 20) garage(px, pz, w, d, 3 + ((R() * 4) | 0));
+            if (arch < 0.1 && w > 20 && d > 20)
+              garage(px, pz, w, d, 3 + ((R() * 4) | 0));
             else if (arch < 0.2 && w > 16) motel(px, pz, w, d, fdir);
             else if (type === 'decomid' && R() < 0.55)
               decoBuilding(px, pz, w, d, Math.min(h, 22), fdir);
             else {
-              const style = R() < 0.18 ? 'glass' : R() < 0.35 ? 'band' : 'office';
+              const style =
+                R() < 0.18 ? 'glass' : R() < 0.35 ? 'band' : 'office';
               addBuilding({
                 cx: px,
                 cz: pz,
@@ -1928,7 +2289,8 @@ export async function createCity(game) {
                 d,
                 h,
                 style,
-                color: style === 'glass' ? pick(GLASS_TINTS) : pick(OFFICE_TINTS),
+                color:
+                  style === 'glass' ? pick(GLASS_TINTS) : pick(OFFICE_TINTS),
                 rounded: R() < 0.2 ? 3 : 0,
               });
               if (!lotRectBlocked(px, pz, w, d))
@@ -1941,13 +2303,19 @@ export async function createCity(game) {
                   Math.abs(fdir[0]) > 0.5 ? 0 : 1,
                   Math.abs(fdir[0]) > 0.5 ? 1 : 0,
                 );
-              if (style !== 'glass' && R() < 0.25 && !lotRectBlocked(px, pz, w, d)) {
+              if (
+                style !== 'glass' &&
+                R() < 0.25 &&
+                !lotRectBlocked(px, pz, w, d)
+              ) {
                 // apartment block: external stair tower on a side face
                 const sd = [fdir[1], -fdir[0]],
                   sgn2 = Math.sign(sd[0] * (cx - px) + sd[1] * (cz - pz)) || 1,
                   sx2 = px + sd[0] * sgn2 * (w / 2 + 1.5),
                   sz2 = pz + sd[1] * sgn2 * (d / 2 + 1.5);
-                const stc = new THREE.Color(pick([0xd8cfc0, 0xb8c4c8, 0xe0b89a]));
+                const stc = new THREE.Color(
+                  pick([0xd8cfc0, 0xb8c4c8, 0xe0b89a]),
+                );
                 trimBox(sx2, CURB + (h + 2.5) / 2, sz2, 3, h + 2.5, 3, stc);
                 box(sx2, CURB + (h + 2.5) / 2, sz2, 1.5, (h + 2.5) / 2, 1.5);
                 for (let y = CURB + 2; y < h; y += 3.2) {
@@ -1967,7 +2335,8 @@ export async function createCity(game) {
               if (h < 30 && R() < 0.25) billboardRoof(px, pz, h, w, d);
               else if (h > 16 && R() < 0.2 && !lotRectBlocked(px, pz, w, d))
                 hotelSign(px, pz, w, d, h, fdir);
-              if (!lotRectBlocked(px, pz, w, d)) parcels.push({ i, j, px, pz, w, d, h });
+              if (!lotRectBlocked(px, pz, w, d))
+                parcels.push({ i, j, px, pz, w, d, h });
             }
           }
         }
@@ -2022,7 +2391,11 @@ export async function createCity(game) {
   }
   function billboardPole(x, z, ry) {
     const ad = (R() * ADS.length) | 0;
-    B.trim.addGeometry(CYLG, mat4(x, CURB + 5.5, z, 0, 0.35, 11, 0.35), 0x55595e);
+    B.trim.addGeometry(
+      CYLG,
+      mat4(x, CURB + 5.5, z, 0, 0.35, 11, 0.35),
+      0x55595e,
+    );
     cyl(x, CURB + 5.5, z, 5.5, 0.35);
     boardPanel(x, CURB + 13.5, z, ry, ad);
   }
@@ -2032,7 +2405,14 @@ export async function createCity(game) {
     WHITE = new THREE.Color(0xf4f4f0),
     YEL = new THREE.Color(0xf2c230);
   function hq(x0, z0, x1, z1, c) {
-    B.marks.hquad(Math.min(x0, x1), Math.min(z0, z1), Math.max(x0, x1), Math.max(z0, z1), MY, c);
+    B.marks.hquad(
+      Math.min(x0, x1),
+      Math.min(z0, z1),
+      Math.max(x0, x1),
+      Math.max(z0, z1),
+      MY,
+      c,
+    );
   }
   // vertical roads (along z)
   for (const X of XS)
@@ -2042,7 +2422,8 @@ export async function createCity(game) {
       markSpan('z', X, a, b);
     }
   for (const Z of ZS)
-    for (let k = 0; k < XS.length - 1; k++) markSpan('x', Z, XS[k] + HW, XS[k + 1] - HW);
+    for (let k = 0; k < XS.length - 1; k++)
+      markSpan('x', Z, XS[k] + HW, XS[k + 1] - HW);
   function markSpan(ax, C, a, b) {
     {
       // asphalt repair patches + manholes
@@ -2054,7 +2435,9 @@ export async function createCity(game) {
         );
       for (let k = 0; k < 2; k++)
         if (R() < 0.7)
-          put(rr(a + 8, b - 8), rr(-5, 5), rr(2, 9), rr(1.2, 3.5), inst.patch, { y: 0.009 });
+          put(rr(a + 8, b - 8), rr(-5, 5), rr(2, 9), rr(1.2, 3.5), inst.patch, {
+            y: 0.009,
+          });
       put(
         rr(a + 10, b - 10),
         (R() < 0.5 ? -1 : 1) * (R() < 0.5 ? 1.75 : 5.25),
@@ -2065,13 +2448,16 @@ export async function createCity(game) {
       );
     }
     const L = (s0, s1, o0, o1, c) =>
-      ax === 'z' ? hq(C + o0, s0, C + o1, s1, c) : hq(s0, C + o0, s1, C + o1, c);
+      ax === 'z'
+        ? hq(C + o0, s0, C + o1, s1, c)
+        : hq(s0, C + o0, s1, C + o1, c);
     const A = a + 5,
       Bn = b - 5;
     L(A, Bn, -0.28, -0.16, YEL);
     L(A, Bn, 0.16, 0.28, YEL);
     for (const o of [-3.5, 3.5])
-      for (let s = A + 1; s < Bn - 3; s += 9) L(s, s + 3, o - 0.07, o + 0.07, WHITE);
+      for (let s = A + 1; s < Bn - 3; s += 9)
+        L(s, s + 3, o - 0.07, o + 0.07, WHITE);
     for (const o of [-6.5, 6.5]) L(a + 4, b - 4, o - 0.08, o + 0.08, WHITE);
     // crosswalks (zebra) both ends
     for (const [s0, s1] of [
@@ -2127,7 +2513,13 @@ export async function createCity(game) {
         for (const k of [3.2, 6.2]) {
           const hx = px - rx * k,
             hz = pz - rz * k;
-          inst.tlHead.push({ x: hx, y: CURB + 5.6, z: hz, ry: fr, axis: dz !== 0 ? 'z' : 'x' });
+          inst.tlHead.push({
+            x: hx,
+            y: CURB + 5.6,
+            z: hz,
+            ry: fr,
+            axis: dz !== 0 ? 'z' : 'x',
+          });
         }
       }
     }
@@ -2245,19 +2637,32 @@ export async function createCity(game) {
           y: 0,
           z: uz,
           ry: R() * 6,
-          color: pick([0xff5d8f, 0x2ec4b6, 0xffb703, 0xffffff, 0x7b61ff, 0xff7a1a]),
+          color: pick([
+            0xff5d8f, 0x2ec4b6, 0xffb703, 0xffffff, 0x7b61ff, 0xff7a1a,
+          ]),
         });
-        trimBox(ux + rr(-1.2, 1.2), 0.03, uz + 1.6, 0.9, 0.03, 1.9, pick(PASTELS), rr(-0.3, 0.3));
+        trimBox(
+          ux + rr(-1.2, 1.2),
+          0.03,
+          uz + 1.6,
+          0.9,
+          0.03,
+          1.9,
+          pick(PASTELS),
+          rr(-0.3, 0.3),
+        );
       }
     }
     // ===== beach life near spawn =====
     const TIKI = { x: 478, z: 30 },
       COURT = { x: 482, z: 70 };
     const UCOL = [
-      0xff5d8f, 0x2ec4b6, 0xffb703, 0xffffff, 0x7b61ff, 0xff7a1a, 0xe63946, 0x06d6a0, 0x118ab2,
+      0xff5d8f, 0x2ec4b6, 0xffb703, 0xffffff, 0x7b61ff, 0xff7a1a, 0xe63946,
+      0x06d6a0, 0x118ab2,
     ];
     const TCOL = [
-      0xff9eb8, 0x7fe3d0, 0xffe08a, 0xbfa6ff, 0xffbf80, 0xffffff, 0x80d4ff, 0xff5d8f, 0xffb703,
+      0xff9eb8, 0x7fe3d0, 0xffe08a, 0xbfa6ff, 0xffbf80, 0xffffff, 0x80d4ff,
+      0xff5d8f, 0xffb703,
     ];
     for (const rx of [477, 484, 491])
       for (let z = -165; z <= 104; z += 7) {
@@ -2269,11 +2674,26 @@ export async function createCity(game) {
         for (const o of [-1.0, 1.0])
           if (R() < 0.85) {
             const lry = Math.PI / 2 + rr(-0.08, 0.08);
-            inst.bLounger.push({ x: rx + 0.3, y: 0.02, z: z + o, ry: lry, color: pick(TCOL) });
+            inst.bLounger.push({
+              x: rx + 0.3,
+              y: 0.02,
+              z: z + o,
+              ry: lry,
+              color: pick(TCOL),
+            });
             box(rx + 0.3, 0.3, z + o, 0.35, 0.3, 0.85, lry);
           }
         if (R() < 0.5)
-          trimBox(rx - 2.2, 0.025, z + rr(-1, 1), 1.0, 0.02, 1.9, pick(TCOL), rr(-0.4, 0.4));
+          trimBox(
+            rx - 2.2,
+            0.025,
+            z + rr(-1, 1),
+            1.0,
+            0.02,
+            1.9,
+            pick(TCOL),
+            rr(-0.4, 0.4),
+          );
       }
     // volleyball court
     {
@@ -2330,7 +2750,8 @@ export async function createCity(game) {
     // surfboard racks by the boardwalk
     for (const rz of [-8, -66, 52]) {
       const rx = 455.6;
-      for (const o of [-2.1, 2.1]) trimBox(rx, 0.7, rz + o, 0.12, 1.4, 0.12, 0x8b5a2b);
+      for (const o of [-2.1, 2.1])
+        trimBox(rx, 0.7, rz + o, 0.12, 1.4, 0.12, 0x8b5a2b);
       trimBox(rx, 1.3, rz, 0.1, 0.1, 4.4, 0x8b5a2b);
       trimBox(rx, 0.35, rz, 0.1, 0.08, 4.4, 0x8b5a2b);
       box(rx - 0.3, 1.0, rz, 0.6, 1.0, 2.25);
@@ -2341,7 +2762,8 @@ export async function createCity(game) {
           z: rz - 1.6 + k * 0.8,
           ry: rr(-0.08, 0.08),
           color: pick([
-            0xff5d8f, 0x2ec4b6, 0xffb703, 0xffffff, 0x118ab2, 0xef476f, 0x06d6a0, 0xffd6a5,
+            0xff5d8f, 0x2ec4b6, 0xffb703, 0xffffff, 0x118ab2, 0xef476f,
+            0x06d6a0, 0xffd6a5,
           ]),
         });
     }
@@ -2400,7 +2822,10 @@ export async function createCity(game) {
       const st = new THREE.CanvasTexture(sc);
       st.colorSpace = THREE.SRGBColorSpace;
       M.tikiSign = new THREE.MeshBasicMaterial({ map: st, toneMapped: false });
-      const sign = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 0.85), M.tikiSign);
+      const sign = new THREE.Mesh(
+        new THREE.PlaneGeometry(3.4, 0.85),
+        M.tikiSign,
+      );
       sign.position.set(x - W / 2 - 0.95, 3.0, z);
       sign.rotation.y = -Math.PI / 2;
       root.add(sign);
@@ -2449,8 +2874,17 @@ export async function createCity(game) {
         const vx = 431.0,
           vz = cz0 + k * 1.0;
         const near = (arr) =>
-          arr.some((o) => Math.abs((o.x ?? o[0]) - vx) < 2.2 && Math.abs((o.z ?? o[1]) - vz) < 2.2);
-        if (near(planterPos) || near(inst.news) || near(inst.bench) || lotBlocked(vx, vz, 2))
+          arr.some(
+            (o) =>
+              Math.abs((o.x ?? o[0]) - vx) < 2.2 &&
+              Math.abs((o.z ?? o[1]) - vz) < 2.2,
+          );
+        if (
+          near(planterPos) ||
+          near(inst.news) ||
+          near(inst.bench) ||
+          lotBlocked(vx, vz, 2)
+        )
           continue;
         const kind = R() < 0.5 ? 0 : 1,
           ry = -Math.PI / 2 + rr(-0.15, 0.15);
@@ -2461,7 +2895,9 @@ export async function createCity(game) {
           ry,
           color: kind
             ? pick([0xff9eb8, 0x7fe3d0, 0xffe08a, 0xffffff, 0xe63946, 0x80d4ff])
-            : pick([0x222222, 0x1e88e5, 0xe53935, 0x43a047, 0xffb300, 0xffffff]),
+            : pick([
+                0x222222, 0x1e88e5, 0xe53935, 0x43a047, 0xffb300, 0xffffff,
+              ]),
         });
         box(vx, CURB + 0.5, vz, 0.25, 0.5, 0.85, ry);
       }
@@ -2496,11 +2932,26 @@ export async function createCity(game) {
     // deck
     B.wood.addGeometryWorldUV(
       BOXG,
-      mat4((rampX1 + PIER_X1) / 2, PIER_Y - 0.15, PIER_Z, 0, PIER_X1 - rampX1, 0.3, PIER_HW * 2),
+      mat4(
+        (rampX1 + PIER_X1) / 2,
+        PIER_Y - 0.15,
+        PIER_Z,
+        0,
+        PIER_X1 - rampX1,
+        0.3,
+        PIER_HW * 2,
+      ),
       new THREE.Color(0xffffff),
       1 / 3,
     );
-    box((rampX1 + PIER_X1) / 2, PIER_Y - 0.15, PIER_Z, (PIER_X1 - rampX1) / 2, 0.15, PIER_HW);
+    box(
+      (rampX1 + PIER_X1) / 2,
+      PIER_Y - 0.15,
+      PIER_Z,
+      (PIER_X1 - rampX1) / 2,
+      0.15,
+      PIER_HW,
+    );
     // ramp
     const ra = Math.atan2(PIER_Y - 0.22, rampLen),
       rl = Math.hypot(rampLen, PIER_Y - 0.22);
@@ -2508,7 +2959,11 @@ export async function createCity(game) {
     B.wood.addGeometryWorldUV(
       BOXG,
       new THREE.Matrix4().compose(
-        new THREE.Vector3(PIER_X0 + rampLen / 2, (PIER_Y + 0.22) / 2 - 0.15, PIER_Z),
+        new THREE.Vector3(
+          PIER_X0 + rampLen / 2,
+          (PIER_Y + 0.22) / 2 - 0.15,
+          PIER_Z,
+        ),
         rq,
         new THREE.Vector3(rl + 0.2, 0.3, PIER_HW * 2),
       ),
@@ -2517,31 +2972,74 @@ export async function createCity(game) {
     );
     world.createCollider(
       RAPIER.ColliderDesc.cuboid(rl / 2 + 0.1, 0.15, PIER_HW)
-        .setTranslation(PIER_X0 + rampLen / 2, (PIER_Y + 0.22) / 2 - 0.15, PIER_Z)
+        .setTranslation(
+          PIER_X0 + rampLen / 2,
+          (PIER_Y + 0.22) / 2 - 0.15,
+          PIER_Z,
+        )
         .setRotation({ x: rq.x, y: rq.y, z: rq.z, w: rq.w }),
     );
     // posts & rails
     for (let x = rampX1; x <= PIER_X1; x += 6)
-      for (const sz of [-1, 1]) inst.pierPost.push({ x, y: -5, z: PIER_Z + sz * (PIER_HW - 0.3) });
+      for (const sz of [-1, 1])
+        inst.pierPost.push({ x, y: -5, z: PIER_Z + sz * (PIER_HW - 0.3) });
     for (const sz of [-1, 1]) {
       const z = PIER_Z + sz * (PIER_HW - 0.1);
-      trimBox((rampX1 + PIER_X1) / 2, PIER_Y + 1.0, z, PIER_X1 - rampX1, 0.1, 0.12, 0xf6f1e6);
-      trimBox((rampX1 + PIER_X1) / 2, PIER_Y + 0.55, z, PIER_X1 - rampX1, 0.06, 0.06, 0xf6f1e6);
-      box((rampX1 + PIER_X1) / 2, PIER_Y + 0.6, z, (PIER_X1 - rampX1) / 2, 0.6, 0.08);
+      trimBox(
+        (rampX1 + PIER_X1) / 2,
+        PIER_Y + 1.0,
+        z,
+        PIER_X1 - rampX1,
+        0.1,
+        0.12,
+        0xf6f1e6,
+      );
+      trimBox(
+        (rampX1 + PIER_X1) / 2,
+        PIER_Y + 0.55,
+        z,
+        PIER_X1 - rampX1,
+        0.06,
+        0.06,
+        0xf6f1e6,
+      );
+      box(
+        (rampX1 + PIER_X1) / 2,
+        PIER_Y + 0.6,
+        z,
+        (PIER_X1 - rampX1) / 2,
+        0.6,
+        0.08,
+      );
       for (let x = rampX1; x <= PIER_X1; x += 3)
         trimBox(x, PIER_Y + 0.5, z, 0.1, 1.0, 0.1, 0xf6f1e6);
       for (let x = rampX1 + 10; x < PIER_X1 - 30; x += 24) {
-        inst.lamp.push({ x, y: PIER_Y, z: z - sz * 0.3, ry: sz > 0 ? Math.PI : 0, s: 0.7 });
+        inst.lamp.push({
+          x,
+          y: PIER_Y,
+          z: z - sz * 0.3,
+          ry: sz > 0 ? Math.PI : 0,
+          s: 0.7,
+        });
         cyl(x, PIER_Y + 2.6, z - sz * 0.3, 2.6, 0.1);
         inst.pool.push({ x, y: PIER_Y + 0.02, z: z - sz * 2.0 });
-        if ((x / 24) % 2 < 1) addBench(x + 6, z - sz * 0.8, sz > 0 ? 0 : Math.PI, PIER_Y);
+        if ((x / 24) % 2 < 1)
+          addBench(x + 6, z - sz * 0.8, sz > 0 ? 0 : Math.PI, PIER_Y);
       }
     }
     box(PIER_X1, PIER_Y + 0.6, PIER_Z, 0.1, 0.6, PIER_HW);
     trimBox(PIER_X1, PIER_Y + 1.0, PIER_Z, 0.12, 0.1, PIER_HW * 2, 0xf6f1e6);
     // entrance arch with neon sign
     for (const sz of [-1, 1]) {
-      trimBox(PIER_X0 - 1, 3.2, PIER_Z + sz * (PIER_HW + 0.4), 0.9, 6.4, 0.9, 0xfff0f5);
+      trimBox(
+        PIER_X0 - 1,
+        3.2,
+        PIER_Z + sz * (PIER_HW + 0.4),
+        0.9,
+        6.4,
+        0.9,
+        0xfff0f5,
+      );
       box(PIER_X0 - 1, 3.2, PIER_Z + sz * (PIER_HW + 0.4), 0.45, 3.2, 0.45);
     }
     trimBox(PIER_X0 - 1, 6.9, PIER_Z, 1.0, 1.6, PIER_HW * 2 + 2.6, 0x2ec4b6);
@@ -2564,7 +3062,10 @@ export async function createCity(game) {
     signMat.userData.neon = true;
     M.pierSign = signMat;
     for (const sgn of [-1, 1]) {
-      const sp = new THREE.Mesh(new THREE.PlaneGeometry(PIER_HW * 2 + 2, 1.3), signMat);
+      const sp = new THREE.Mesh(
+        new THREE.PlaneGeometry(PIER_HW * 2 + 2, 1.3),
+        signMat,
+      );
       sp.position.set(PIER_X0 - 1 + sgn * 0.52, 6.9, PIER_Z);
       sp.rotation.y = (sgn * Math.PI) / 2;
       root.add(sp);
@@ -2606,8 +3107,16 @@ export async function createCity(game) {
     const rimG = new THREE.TorusGeometry(WR, 0.32, 6, 72);
     for (const dz of [-1.6, 1.6]) {
       wb.addGeometry(rimG, mat4(0, 0, dz), 0xf7f7f7);
-      wn.addGeometry(new THREE.TorusGeometry(WR + 0.38, 0.09, 4, 96), mat4(0, 0, dz), 0xff3fd2);
-      wn.addGeometry(new THREE.TorusGeometry(WR * 0.55, 0.08, 4, 64), mat4(0, 0, dz), 0x23f0ff);
+      wn.addGeometry(
+        new THREE.TorusGeometry(WR + 0.38, 0.09, 4, 96),
+        mat4(0, 0, dz),
+        0xff3fd2,
+      );
+      wn.addGeometry(
+        new THREE.TorusGeometry(WR * 0.55, 0.08, 4, 64),
+        mat4(0, 0, dz),
+        0x23f0ff,
+      );
     }
     const NS = 24;
     for (let i = 0; i < NS; i++) {
@@ -2616,7 +3125,11 @@ export async function createCity(game) {
         wb.addGeometry(
           BOXG,
           new THREE.Matrix4().compose(
-            new THREE.Vector3((Math.cos(a) * WR) / 2, (Math.sin(a) * WR) / 2, dz),
+            new THREE.Vector3(
+              (Math.cos(a) * WR) / 2,
+              (Math.sin(a) * WR) / 2,
+              dz,
+            ),
             new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, a)),
             new THREE.Vector3(WR, 0.14, 0.14),
           ),
@@ -2626,7 +3139,11 @@ export async function createCity(game) {
       wn.addGeometry(
         BOXG,
         new THREE.Matrix4().compose(
-          new THREE.Vector3((Math.cos(a) * WR) / 2, (Math.sin(a) * WR) / 2, 1.75),
+          new THREE.Vector3(
+            (Math.cos(a) * WR) / 2,
+            (Math.sin(a) * WR) / 2,
+            1.75,
+          ),
           new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, a)),
           new THREE.Vector3(WR, 0.06, 0.06),
         ),
@@ -2664,7 +3181,8 @@ export async function createCity(game) {
       NS,
     );
     const gc = [0xff9eb8, 0x7fe3d0, 0xffe08a, 0xbfa6ff, 0x80d4ff, 0xffbf80];
-    for (let i = 0; i < NS; i++) gondola.setColorAt(i, col.set(gc[i % gc.length]));
+    for (let i = 0; i < NS; i++)
+      gondola.setColorAt(i, col.set(gc[i % gc.length]));
     gondola.castShadow = true;
     gondola.frustumCulled = false;
     root.add(gondola);
@@ -2688,7 +3206,11 @@ export async function createCity(game) {
     ]);
     const boatMesh = new THREE.InstancedMesh(
       boatG,
-      new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.35, metalness: 0.1 }),
+      new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: 0.35,
+        metalness: 0.1,
+      }),
       10,
     );
     for (let i = 0; i < 10; i++)
@@ -2720,7 +3242,8 @@ export async function createCity(game) {
     trimBox(-503, 1.6, 0, 3, 3.2, 1006, hedgeC);
     trimBox((-506 + BEACH_X0) / 2, 1.6, -503, BEACH_X0 + 506, 3.2, 3, hedgeC);
     trimBox((-506 + BEACH_X0) / 2, 1.6, 503, BEACH_X0 + 506, 3.2, 3, hedgeC);
-    for (let t = -495; t < 495; t += rr(9, 15)) addPalm(-509 - R() * 6, t, 0, rr(1, 1.4));
+    for (let t = -495; t < 495; t += rr(9, 15))
+      addPalm(-509 - R() * 6, t, 0, rr(1, 1.4));
     for (let t = -495; t < BEACH_X0 - 5; t += rr(9, 15)) {
       addPalm(t, -509 - R() * 6, 0, rr(1, 1.4));
       addPalm(t, 509 + R() * 6, 0, rr(1, 1.4));
@@ -2784,7 +3307,15 @@ export async function createCity(game) {
       }
       if (h > 60 && FR() < 0.5) {
         col.set(fpick(NEONS));
-        wallStrip(B.neon, rectPts(x, z, tw + 0.6, td + 0.6), top - 2, top - 1.2, 10, 10, col);
+        wallStrip(
+          B.neon,
+          rectPts(x, z, tw + 0.6, td + 0.6),
+          top - 2,
+          top - 1.2,
+          10,
+          10,
+          col,
+        );
       }
       if (h > 90) {
         if (FR() < 0.6) {
@@ -2798,7 +3329,12 @@ export async function createCity(game) {
         }
         inst.beacon.push({ x, y: top + 0.5, z, s: 3.5 });
       } else if (FR() < 0.4)
-        inst.beacon.push({ x: x + tw / 2 - 1, y: top + 1, z: z + td / 2 - 1, s: 2.5 });
+        inst.beacon.push({
+          x: x + tw / 2 - 1,
+          y: top + 1,
+          z: z + td / 2 - 1,
+          s: 2.5,
+        });
     };
     const district = (x0, x1, z0, z1, cx, cz, peak, base, skip) => {
       for (let x = x0; x < x1; x += fr(45, 70))
@@ -2806,9 +3342,24 @@ export async function createCity(game) {
           if (FR() < skip) continue;
           const dd = Math.hypot(x - cx, z - cz),
             f = Math.max(0, 1 - dd / 520);
-          const h = base * fr(0.5, 1.4) + peak * Math.pow(f, 1.6) * fr(0.55, 1.1);
-          const style = h > 70 ? (FR() < 0.65 ? 'glass' : 'band') : FR() < 0.35 ? 'deco' : 'office';
-          farB(x + fr(-8, 8), z + fr(-8, 8), fr(18, 40), fr(18, 40), Math.max(8, h), style);
+          const h =
+            base * fr(0.5, 1.4) + peak * Math.pow(f, 1.6) * fr(0.55, 1.1);
+          const style =
+            h > 70
+              ? FR() < 0.65
+                ? 'glass'
+                : 'band'
+              : FR() < 0.35
+                ? 'deco'
+                : 'office';
+          farB(
+            x + fr(-8, 8),
+            z + fr(-8, 8),
+            fr(18, 40),
+            fr(18, 40),
+            Math.max(8, h),
+            style,
+          );
         }
     };
     district(-420, 470, 600, 1250, 60, 930, 230, 22, 0.25); // north: second downtown
@@ -2834,7 +3385,11 @@ export async function createCity(game) {
     ]) {
       const yel = new THREE.Color(0xf2b705);
       B.trim.addGeometry(BOXG, mat4(cx2, ch / 2, cz2, 0, 2.2, ch, 2.2), yel);
-      B.trim.addGeometry(BOXG, mat4(cx2 + 22, ch + 1, cz2, 0, 62, 1.6, 1.6), yel);
+      B.trim.addGeometry(
+        BOXG,
+        mat4(cx2 + 22, ch + 1, cz2, 0, 62, 1.6, 1.6),
+        yel,
+      );
       B.trim.addGeometry(
         BOXG,
         mat4(cx2 - 14, ch - 0.5, cz2, 0, 10, 3.5, 3),
@@ -2860,7 +3415,9 @@ export async function createCity(game) {
         side = new THREE.Vector3(dir.z, 0, -dir.x);
       const deckY = (t) =>
         3 +
-        32 * Math.sin(Math.PI * Math.min(1, t / 0.6)) ** 0.7 * (t < 0.6 ? 1 : 1) -
+        32 *
+          Math.sin(Math.PI * Math.min(1, t / 0.6)) ** 0.7 *
+          (t < 0.6 ? 1 : 1) -
         (t > 0.6 ? (20 * (t - 0.6)) / 0.4 : 0);
       const n = 70,
         gray = new THREE.Color(0xb8b8b0);
@@ -2878,13 +3435,19 @@ export async function createCity(game) {
           BOXG,
           new THREE.Matrix4().compose(
             new THREE.Vector3(mid.x, (y0 + y1) / 2, mid.z),
-            new THREE.Quaternion().setFromEuler(new THREE.Euler(-pitch, yaw, 0, 'YXZ')),
+            new THREE.Quaternion().setFromEuler(
+              new THREE.Euler(-pitch, yaw, 0, 'YXZ'),
+            ),
             new THREE.Vector3(18, 1.6, seg + 0.5),
           ),
           gray,
         );
         if (i % 2 === 0)
-          B.trim.addGeometry(BOXG, mat4(p0.x, (y0 - 12) / 2, p0.z, yaw, 6, y0 + 12, 3), gray);
+          B.trim.addGeometry(
+            BOXG,
+            mat4(p0.x, (y0 - 12) / 2, p0.z, yaw, 6, y0 + 12, 3),
+            gray,
+          );
         for (const sg of [-1, 1])
           inst.bulb.push({
             x: p0.x + side.x * 8.5 * sg,
@@ -2900,7 +3463,15 @@ export async function createCity(game) {
       for (const sg of [-1, 1])
         B.trim.addGeometry(
           BOXG,
-          mat4(pp.x + side.x * 10 * sg, PH / 2, pp.z + side.z * 10 * sg, yaw, 4, PH, 6),
+          mat4(
+            pp.x + side.x * 10 * sg,
+            PH / 2,
+            pp.z + side.z * 10 * sg,
+            yaw,
+            4,
+            PH,
+            6,
+          ),
           new THREE.Color(0xe8e8e4),
         );
       inst.beacon.push({ x: pp.x, y: PH + 2, z: pp.z, s: 4 });
@@ -2932,7 +3503,11 @@ export async function createCity(game) {
       const fw = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw)),
         sd = new THREE.Vector3(fw.z, 0, -fw.x);
       const at = (f, s2, y) =>
-        new THREE.Vector3(x + fw.x * f + sd.x * s2, y, z + fw.z * f + sd.z * s2);
+        new THREE.Vector3(
+          x + fw.x * f + sd.x * s2,
+          y,
+          z + fw.z * f + sd.z * s2,
+        );
       if (kind === 'cruise') {
         const hull = at(0, 0, 4);
         B.trim.addGeometry(
@@ -2962,7 +3537,11 @@ export async function createCity(game) {
           );
         }
         const fn = at(-70, 0, 38);
-        B.trim.addGeometry(BOXG, mat4(fn.x, fn.y, fn.z, yaw, 8, 10, 14), new THREE.Color(0xd62828));
+        B.trim.addGeometry(
+          BOXG,
+          mat4(fn.x, fn.y, fn.z, yaw, 8, 10, 14),
+          new THREE.Color(0xd62828),
+        );
         inst.beacon.push({ x: fn.x, y: 44, z: fn.z, s: 3 });
       } else {
         const hull = at(0, 0, 3);
@@ -2984,7 +3563,11 @@ export async function createCity(game) {
             B.trim.addGeometry(
               BOXG,
               mat4(c.x, c.y, c.z, yaw, 5.2, hgt * 2.6, 12.2),
-              new THREE.Color(fpick([0xc0392b, 0x2471a3, 0xd4ac0d, 0x1e8449, 0x7f8c8d, 0xe67e22])),
+              new THREE.Color(
+                fpick([
+                  0xc0392b, 0x2471a3, 0xd4ac0d, 0x1e8449, 0x7f8c8d, 0xe67e22,
+                ]),
+              ),
             );
           }
         inst.beacon.push({ x: br.x, y: 32, z: br.z, s: 3 });
@@ -3014,7 +3597,8 @@ export async function createCity(game) {
     B.neon.build(M.neon, { cast: false }),
   );
   if (!B.grass.empty) root.add(B.grass.build(M.grass, { cast: false }));
-  if (!B.lotAsphalt.empty) root.add(B.lotAsphalt.build(M.asphalt, { cast: false }));
+  if (!B.lotAsphalt.empty)
+    root.add(B.lotAsphalt.build(M.asphalt, { cast: false }));
   root.add(B.wood.build(M.wood, { cast: false }));
   const finMat = new THREE.MeshBasicMaterial({
     map: finSignTexture(renderer),
@@ -3023,7 +3607,8 @@ export async function createCity(game) {
     depthWrite: false,
     toneMapped: false,
   });
-  if (!B.fin.empty) root.add(B.fin.build(finMat, { cast: false, receive: false }));
+  if (!B.fin.empty)
+    root.add(B.fin.build(finMat, { cast: false, receive: false }));
   const signMat = new THREE.MeshBasicMaterial({
     transparent: true,
     alphaTest: 0.08,
@@ -3071,7 +3656,8 @@ export async function createCity(game) {
     t.colorSpace = THREE.SRGBColorSpace;
     signMat.map = t;
   }
-  if (!B.sign.empty) root.add(B.sign.build(signMat, { cast: false, receive: false }));
+  if (!B.sign.empty)
+    root.add(B.sign.build(signMat, { cast: false, receive: false }));
   if (!B.water.empty) {
     const wm = B.water.build(M.water, { cast: false });
     root.add(wm);
@@ -3079,7 +3665,12 @@ export async function createCity(game) {
 
   // ---------- instanced props ----------
   const dummy = new THREE.Object3D();
-  function makeInst(geom, mat, items, { cast = true, receive = true, colors = false } = {}) {
+  function makeInst(
+    geom,
+    mat,
+    items,
+    { cast = true, receive = true, colors = false } = {},
+  ) {
     const im = new THREE.InstancedMesh(geom, mat, Math.max(1, items.length));
     items.forEach((it, i) => {
       dummy.position.set(it.x, it.y || 0, it.z);
@@ -3102,7 +3693,13 @@ export async function createCity(game) {
   const modelInst = (
     scene,
     items,
-    { scale = 1, cast = true, autoFace = false, cutout = false, colors = false } = {},
+    {
+      scale = 1,
+      cast = true,
+      autoFace = false,
+      cutout = false,
+      colors = false,
+    } = {},
   ) => {
     if (!scene || !items.length) return !!scene;
     scene.updateMatrixWorld(true);
@@ -3151,7 +3748,11 @@ export async function createCity(game) {
       [BOXG, mat4(0, 0.55, 0, 0, 1.8, 1.1, 1.3)],
       [new THREE.CylinderGeometry(0.42, 0.42, 0.06, 14), mat4(0, 1.12, 0)],
     ]),
-    new THREE.MeshStandardMaterial({ color: 0xc9cdd0, roughness: 0.5, metalness: 0.4 }),
+    new THREE.MeshStandardMaterial({
+      color: 0xc9cdd0,
+      roughness: 0.5,
+      metalness: 0.4,
+    }),
     inst.ac,
   );
   // water tanks
@@ -3174,15 +3775,27 @@ export async function createCity(game) {
     inst.antenna,
   );
   // beacons
-  const beaconMat = new THREE.MeshBasicMaterial({ color: 0xff2020, toneMapped: false });
-  makeInst(new THREE.SphereGeometry(0.35, 8, 6), beaconMat, inst.beacon, { cast: false });
+  const beaconMat = new THREE.MeshBasicMaterial({
+    color: 0xff2020,
+    toneMapped: false,
+  });
+  makeInst(new THREE.SphereGeometry(0.35, 8, 6), beaconMat, inst.beacon, {
+    cast: false,
+  });
   // helipads
   {
-    const hm = new THREE.MeshStandardMaterial({ map: helipadTexture(renderer), roughness: 0.8 });
+    const hm = new THREE.MeshStandardMaterial({
+      map: helipadTexture(renderer),
+      roughness: 0.8,
+    });
     const g = new THREE.CylinderGeometry(9, 9, 0.5, 32);
     makeInst(
       g,
-      [new THREE.MeshStandardMaterial({ color: 0x33363a, roughness: 0.8 }), hm, hm],
+      [
+        new THREE.MeshStandardMaterial({ color: 0x33363a, roughness: 0.8 }),
+        hm,
+        hm,
+      ],
       inst.heli,
     );
     // fix cylinder top uv to show the H: CylinderGeometry cap uv is already a 0..1 disc map
@@ -3256,7 +3869,12 @@ export async function createCity(game) {
         makeInst(lg, m, items, { cast: false, receive: false });
         m.userData.axis = axis;
         m.userData.base = new THREE.Color(color);
-        (color === 0xff2a1a ? tlMat.r : color === 0xffb000 ? tlMat.y : tlMat.g).push(m);
+        (color === 0xff2a1a
+          ? tlMat.r
+          : color === 0xffb000
+            ? tlMat.y
+            : tlMat.g
+        ).push(m);
       }
     };
     L(0xff2a1a, 0.36);
@@ -3292,7 +3910,10 @@ export async function createCity(game) {
       trunkMat = VM.bark; // vegetation track: shared bark / leaf materials
     const frondMap = frondTexture(renderer);
     const frondMat = VM.leaf;
-    const nutMat = new THREE.MeshStandardMaterial({ color: 0x5a4a20, roughness: 0.7 });
+    const nutMat = new THREE.MeshStandardMaterial({
+      color: 0x5a4a20,
+      roughness: 0.7,
+    });
     nutMat.onBeforeCompile = windPatch(false);
     const frondDepth = VM.leafDepth;
     void frondMap;
@@ -3316,7 +3937,11 @@ export async function createCity(game) {
         const a = k * 2.1;
         nb.addGeometry(
           pg.nuts,
-          mat4(pg.top.x + Math.cos(a) * 0.25, pg.top.y - 0.3, pg.top.z + Math.sin(a) * 0.25),
+          mat4(
+            pg.top.x + Math.cos(a) * 0.25,
+            pg.top.y - 0.3,
+            pg.top.z + Math.sin(a) * 0.25,
+          ),
           0xffffff,
         );
       }
@@ -3330,7 +3955,10 @@ export async function createCity(game) {
       side: THREE.DoubleSide,
     });
     royalMat.onBeforeCompile = windPatch(false);
-    const shaftMat = new THREE.MeshStandardMaterial({ color: 0x5f8f3a, roughness: 0.6 });
+    const shaftMat = new THREE.MeshStandardMaterial({
+      color: 0x5f8f3a,
+      roughness: 0.6,
+    });
     shaftMat.onBeforeCompile = windPatch(false);
     inst.royal.forEach((arr, v) => {
       const H = 11 + v * 1.6 + pr() * 1.2;
@@ -3370,9 +3998,14 @@ export async function createCity(game) {
       P.setXYZ(i, P.getX(i) * k, P.getY(i) * k * 0.75, P.getZ(i) * k);
     }
     g.computeVertexNormals();
-    makeInst(g, new THREE.MeshStandardMaterial({ roughness: 0.9, flatShading: true }), inst.bush, {
-      colors: true,
-    });
+    makeInst(
+      g,
+      new THREE.MeshStandardMaterial({ roughness: 0.9, flatShading: true }),
+      inst.bush,
+      {
+        colors: true,
+      },
+    );
   }
   // benches
   if (!modelInst(mBench, inst.bench, { scale: 1.3, autoFace: true })) {
@@ -3382,7 +4015,11 @@ export async function createCity(game) {
       [BOXG, mat4(-0.75, 0.22, 0, 0, 0.08, 0.45, 0.5), 0x333333],
       [BOXG, mat4(0.75, 0.22, 0, 0, 0.08, 0.45, 0.5), 0x333333],
     ]);
-    makeInst(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7 }), inst.bench);
+    makeInst(
+      g,
+      new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7 }),
+      inst.bench,
+    );
   }
   // umbrellas
   {
@@ -3392,7 +4029,10 @@ export async function createCity(game) {
     ]);
     makeInst(
       g,
-      new THREE.MeshStandardMaterial({ roughness: 0.8, side: THREE.DoubleSide }),
+      new THREE.MeshStandardMaterial({
+        roughness: 0.8,
+        side: THREE.DoubleSide,
+      }),
       inst.umbrella,
       { colors: true },
     );
@@ -3402,7 +4042,10 @@ export async function createCity(game) {
     makeInst(
       merge([
         [new THREE.CylinderGeometry(0.14, 0.17, 0.6, 10), mat4(0, 0.3, 0)],
-        [new THREE.SphereGeometry(0.15, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), mat4(0, 0.6, 0)],
+        [
+          new THREE.SphereGeometry(0.15, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2),
+          mat4(0, 0.6, 0),
+        ],
         [
           new THREE.CylinderGeometry(0.06, 0.06, 0.42, 6),
           tmpM
@@ -3414,11 +4057,16 @@ export async function createCity(game) {
             ),
         ],
       ]),
-      new THREE.MeshStandardMaterial({ color: 0xd8261c, roughness: 0.45, metalness: 0.3 }),
+      new THREE.MeshStandardMaterial({
+        color: 0xd8261c,
+        roughness: 0.45,
+        metalness: 0.3,
+      }),
       inst.hydrant,
     );
   // trash bins: municipal metal can (model), green slatted bin, blue recycling bin
-  if (!modelInst(mTrash, inst.bin, { scale: 1.05, cast: false })) inst.bin2.push(...inst.bin);
+  if (!modelInst(mTrash, inst.bin, { scale: 1.05, cast: false }))
+    inst.bin2.push(...inst.bin);
   makeInst(
     merge([
       [BOXG, mat4(0, 0.5, 0, 0, 0.62, 1.0, 0.55), 0x2a6fdb],
@@ -3492,16 +4140,28 @@ export async function createCity(game) {
       );
       sb.addGeometry(
         new THREE.BoxGeometry(2.42, 0.62, 0.04),
-        mat4(sgn.x - Math.sin(sgn.ry) * 0.03, sgn.y, sgn.z - Math.cos(sgn.ry) * 0.03, sgn.ry),
+        mat4(
+          sgn.x - Math.sin(sgn.ry) * 0.03,
+          sgn.y,
+          sgn.z - Math.cos(sgn.ry) * 0.03,
+          sgn.ry,
+        ),
         0x0f6b3a,
         [0, 0],
         [0.002, 0.9995],
       );
     }
     root.add(
-      sb.build(new THREE.MeshStandardMaterial({ map: tx, roughness: 0.5, metalness: 0.1 }), {
-        cast: false,
-      }),
+      sb.build(
+        new THREE.MeshStandardMaterial({
+          map: tx,
+          roughness: 0.5,
+          metalness: 0.1,
+        }),
+        {
+          cast: false,
+        },
+      ),
     );
   }
   modelInst(mShrub, inst.shrub, { scale: 1, cutout: true });
@@ -3560,7 +4220,16 @@ export async function createCity(game) {
     c.height = 512;
     const x = c.getContext('2d');
     const gr = rng(4242);
-    const TAGS = ['ZEPH', 'K-ROW', 'SOLO', 'MANGO', 'VYBE', 'NOVA', 'RAZ', 'OKE'];
+    const TAGS = [
+      'ZEPH',
+      'K-ROW',
+      'SOLO',
+      'MANGO',
+      'VYBE',
+      'NOVA',
+      'RAZ',
+      'OKE',
+    ];
     TAGS.forEach((t, i) => {
       const X = (i % 4) * 256 + 128,
         Y = Math.floor(i / 4) * 256 + 128;
@@ -3585,7 +4254,8 @@ export async function createCity(game) {
       x.strokeStyle = '#fff';
       x.strokeText(t, -2, -2);
       x.fillStyle = c2;
-      for (let k = 0; k < 5; k++) x.fillRect(-90 + gr() * 180, 26, 3, 10 + gr() * 34);
+      for (let k = 0; k < 5; k++)
+        x.fillRect(-90 + gr() * 180, 26, 3, 10 + gr() * 34);
       x.restore();
     });
     const gt = new THREE.CanvasTexture(c);
@@ -3618,10 +4288,22 @@ export async function createCity(game) {
   }
   makeInst(
     merge([
-      [new THREE.CylinderGeometry(0.3, 0.27, 0.95, 12), mat4(0, 0.48, 0), 0x2f5d50],
-      [new THREE.CylinderGeometry(0.33, 0.33, 0.08, 12), mat4(0, 0.98, 0), 0x223f37],
+      [
+        new THREE.CylinderGeometry(0.3, 0.27, 0.95, 12),
+        mat4(0, 0.48, 0),
+        0x2f5d50,
+      ],
+      [
+        new THREE.CylinderGeometry(0.33, 0.33, 0.08, 12),
+        mat4(0, 0.98, 0),
+        0x223f37,
+      ],
     ]),
-    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0.4 }),
+    new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.6,
+      metalness: 0.4,
+    }),
     inst.bin2,
   );
   // bus stop shelters (local +Z faces road)
@@ -3634,13 +4316,22 @@ export async function createCity(game) {
       [BOXG, mat4(0, 0.48, -0.45, 0, 3.0, 0.08, 0.4), 0xb07a4a],
       [BOXG, mat4(0, 2.66, 0.9, 0, 4.2, 0.18, 0.08), 0x2ec4b6],
     ]),
-    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.4, metalness: 0.3 }),
+    new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.4,
+      metalness: 0.3,
+    }),
     inst.busStop,
   );
   // pier posts
-  makeInst(new THREE.CylinderGeometry(0.22, 0.25, 6, 8).translate(0, 3, 0), M.wood, inst.pierPost, {
-    receive: false,
-  });
+  makeInst(
+    new THREE.CylinderGeometry(0.22, 0.25, 6, 8).translate(0, 3, 0),
+    M.wood,
+    inst.pierPost,
+    {
+      receive: false,
+    },
+  );
   // flowering bushes (bougainvillea / hibiscus / frangipani), baked per-face colours
   {
     const blooms = [0xd81b8c, 0xff6fb5, 0xe0262f, 0xff8c2a, 0xfff2f2];
@@ -3667,7 +4358,11 @@ export async function createCity(game) {
       g.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
       makeInst(
         g,
-        new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, flatShading: true }),
+        new THREE.MeshStandardMaterial({
+          vertexColors: true,
+          roughness: 0.85,
+          flatShading: true,
+        }),
         inst.flower[k],
       );
     });
@@ -3678,16 +4373,32 @@ export async function createCity(game) {
       [BOXG, mat4(0, 0.01, 0, 0, 1.6, 0.02, 1.6), 0x3a3633],
       [BOXG, mat4(0, 0.016, 0, 0, 1.0, 0.02, 1.0), 0x5a4a38],
     ]),
-    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0.5 }),
+    new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.6,
+      metalness: 0.5,
+    }),
     inst.grate,
     { cast: false },
   );
   // cafe tables with two chairs
   makeInst(
     merge([
-      [new THREE.CylinderGeometry(0.45, 0.45, 0.04, 14), mat4(0, 0.75, 0), 0xf4f4f4],
-      [new THREE.CylinderGeometry(0.04, 0.04, 0.75, 6), mat4(0, 0.37, 0), 0x333333],
-      [new THREE.CylinderGeometry(0.25, 0.25, 0.03, 10), mat4(0, 0.015, 0), 0x333333],
+      [
+        new THREE.CylinderGeometry(0.45, 0.45, 0.04, 14),
+        mat4(0, 0.75, 0),
+        0xf4f4f4,
+      ],
+      [
+        new THREE.CylinderGeometry(0.04, 0.04, 0.75, 6),
+        mat4(0, 0.37, 0),
+        0x333333,
+      ],
+      [
+        new THREE.CylinderGeometry(0.25, 0.25, 0.03, 10),
+        mat4(0, 0.015, 0),
+        0x333333,
+      ],
       [BOXG, mat4(-0.8, 0.45, 0, 0, 0.42, 0.05, 0.42), 0x2e6e8e],
       [BOXG, mat4(-1.0, 0.7, 0, 0, 0.05, 0.5, 0.42), 0x2e6e8e],
       [BOXG, mat4(-0.8, 0.22, 0, 0, 0.36, 0.45, 0.36), 0x555555],
@@ -3695,7 +4406,11 @@ export async function createCity(game) {
       [BOXG, mat4(1.0, 0.7, 0, 0, 0.05, 0.5, 0.42), 0x2e6e8e],
       [BOXG, mat4(0.8, 0.22, 0, 0, 0.36, 0.45, 0.36), 0x555555],
     ]),
-    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.3 }),
+    new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.5,
+      metalness: 0.3,
+    }),
     inst.cafe,
   );
   // bike racks (local x along the sidewalk)
@@ -3710,7 +4425,11 @@ export async function createCity(game) {
     }
     makeInst(
       merge(parts),
-      new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.3, metalness: 0.9 }),
+      new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: 0.3,
+        metalness: 0.9,
+      }),
       inst.bike,
     );
   }
@@ -3721,7 +4440,11 @@ export async function createCity(game) {
       [BOXG, mat4(0, 0.25, 0, 0, 0.06, 0.5, 0.06)],
       [BOXG, mat4(0, 0.82, 0.23, 0, 0.38, 0.28, 0.02), 0x223344],
     ]),
-    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.2 }),
+    new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.5,
+      metalness: 0.2,
+    }),
     inst.news,
     { colors: true },
   );
@@ -3782,8 +4505,14 @@ export async function createCity(game) {
       });
     const pg = new THREE.PlaneGeometry(2.2, 2.2);
     pg.rotateX(-Math.PI / 2);
-    makeInst(pg, dm(stainTex, 0.32), inst.stain, { cast: false, receive: false });
-    makeInst(pg, dm(crackTex, 0.45), inst.crack, { cast: false, receive: false });
+    makeInst(pg, dm(stainTex, 0.32), inst.stain, {
+      cast: false,
+      receive: false,
+    });
+    makeInst(pg, dm(crackTex, 0.45), inst.crack, {
+      cast: false,
+      receive: false,
+    });
   }
   // asphalt patches (darker, slightly glossy) + manhole covers
   {
@@ -3806,7 +4535,11 @@ export async function createCity(game) {
     );
     makeInst(
       new THREE.CylinderGeometry(0.42, 0.42, 0.03, 14).translate(0, 0.015, 0),
-      new THREE.MeshStandardMaterial({ color: 0x2a2826, roughness: 0.5, metalness: 0.7 }),
+      new THREE.MeshStandardMaterial({
+        color: 0x2a2826,
+        roughness: 0.5,
+        metalness: 0.7,
+      }),
       inst.manhole,
       { cast: false },
     );
@@ -3848,10 +4581,15 @@ export async function createCity(game) {
           ),
       ],
     ]);
-    makeInst(tw, new THREE.MeshStandardMaterial({ roughness: 0.9 }), inst.bLounger, {
-      colors: true,
-      cast: false,
-    });
+    makeInst(
+      tw,
+      new THREE.MeshStandardMaterial({ roughness: 0.9 }),
+      inst.bLounger,
+      {
+        colors: true,
+        cast: false,
+      },
+    );
   }
   // surfboards (leaning)
   {
@@ -3859,21 +4597,37 @@ export async function createCity(game) {
     g.scale(0.28, 1.1, 0.045);
     g.rotateZ(-0.27);
     g.translate(0.15, 1.08, 0);
-    makeInst(g, new THREE.MeshStandardMaterial({ roughness: 0.3, metalness: 0.05 }), inst.board2, {
-      colors: true,
-    });
+    makeInst(
+      g,
+      new THREE.MeshStandardMaterial({ roughness: 0.3, metalness: 0.05 }),
+      inst.board2,
+      {
+        colors: true,
+      },
+    );
   }
   // bar stools
   makeInst(
     merge([
-      [new THREE.CylinderGeometry(0.22, 0.22, 0.08, 10), mat4(0, 0.78, 0), 0xd9b07a],
-      [new THREE.CylinderGeometry(0.04, 0.05, 0.78, 6), mat4(0, 0.39, 0), 0x6b4423],
+      [
+        new THREE.CylinderGeometry(0.22, 0.22, 0.08, 10),
+        mat4(0, 0.78, 0),
+        0xd9b07a,
+      ],
+      [
+        new THREE.CylinderGeometry(0.04, 0.05, 0.78, 6),
+        mat4(0, 0.39, 0),
+        0x6b4423,
+      ],
     ]),
     new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6 }),
     inst.stool,
   );
   // string-light bulbs
-  const bulbMat = new THREE.MeshBasicMaterial({ color: 0xffd9a0, toneMapped: false });
+  const bulbMat = new THREE.MeshBasicMaterial({
+    color: 0xffd9a0,
+    toneMapped: false,
+  });
   makeInst(new THREE.SphereGeometry(0.06, 6, 4), bulbMat, inst.bulb, {
     cast: false,
     receive: false,
@@ -3912,7 +4666,11 @@ export async function createCity(game) {
     ]);
     makeInst(
       bike,
-      new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.4, metalness: 0.5 }),
+      new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: 0.4,
+        metalness: 0.5,
+      }),
       inst.twoWheel[0],
       { colors: true },
     );
@@ -3935,16 +4693,33 @@ export async function createCity(game) {
     ]);
     makeInst(
       scoot,
-      new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.3, metalness: 0.2 }),
+      new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: 0.3,
+        metalness: 0.2,
+      }),
       inst.twoWheel[1],
       { colors: true },
     );
   }
   // palm uplights: emissive ground discs + warm pooling decal
-  const upMat = new THREE.MeshBasicMaterial({ color: 0xffd28a, toneMapped: false });
+  const upMat = new THREE.MeshBasicMaterial({
+    color: 0xffd28a,
+    toneMapped: false,
+  });
   makeInst(
-    merge([[new THREE.CylinderGeometry(0.17, 0.2, 0.07, 10), mat4(0, 0.035, 0), 0x777777]]),
-    new THREE.MeshStandardMaterial({ color: 0x555555, roughness: 0.4, metalness: 0.7 }),
+    merge([
+      [
+        new THREE.CylinderGeometry(0.17, 0.2, 0.07, 10),
+        mat4(0, 0.035, 0),
+        0x777777,
+      ],
+    ]),
+    new THREE.MeshStandardMaterial({
+      color: 0x555555,
+      roughness: 0.4,
+      metalness: 0.7,
+    }),
     inst.uplight,
     { cast: false },
   );
@@ -3966,7 +4741,10 @@ export async function createCity(game) {
     const g = new THREE.PlaneGeometry(4.5, 4.5);
     g.rotateX(-Math.PI / 2);
     g.translate(0.6, 0.05, 0);
-    const im = makeInst(g, upPoolMat, inst.uplight, { cast: false, receive: false });
+    const im = makeInst(g, upPoolMat, inst.uplight, {
+      cast: false,
+      receive: false,
+    });
     im.renderOrder = 2;
   }
   // wall-mounted AC units + porthole windows on deco facades
@@ -3976,7 +4754,11 @@ export async function createCity(game) {
       [BOXG, mat4(0, 0, 0.255, 0, 0.6, 0.32, 0.02), 0x8a8f94],
       [BOXG, mat4(0, -0.3, -0.1, 0, 0.04, 0.16, 0.04), 0x9a9a9a],
     ]),
-    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.3 }),
+    new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.5,
+      metalness: 0.3,
+    }),
     inst.wallAC,
   );
   makeInst(
@@ -3992,7 +4774,9 @@ export async function createCity(game) {
     emissive: 0xffc98a,
     emissiveIntensity: 0,
   });
-  makeInst(new THREE.CircleGeometry(0.44, 18), portGlass, inst.porthole, { cast: false });
+  makeInst(new THREE.CircleGeometry(0.44, 18), portGlass, inst.porthole, {
+    cast: false,
+  });
   // pool loungers
   makeInst(
     merge([
@@ -4030,12 +4814,21 @@ export async function createCity(game) {
       const pg = new THREE.PlaneGeometry(12, 6);
       front.addGeometry(
         pg,
-        mat4(b.x + Math.sin(b.ry) * 0.21, b.y, b.z + Math.cos(b.ry) * 0.21, b.ry),
+        mat4(
+          b.x + Math.sin(b.ry) * 0.21,
+          b.y,
+          b.z + Math.cos(b.ry) * 0.21,
+          b.ry,
+        ),
         0xffffff,
         [0.25, 0.5],
         [c * 0.25, (1 - r) * 0.5],
       );
-      back.addGeometry(BOXG, mat4(b.x, b.y, b.z, b.ry, 12.4, 6.4, 0.4), 0x3a3d40);
+      back.addGeometry(
+        BOXG,
+        mat4(b.x, b.y, b.z, b.ry, 12.4, 6.4, 0.4),
+        0x3a3d40,
+      );
     }
     if (!front.empty) {
       root.add(front.build(adMat));
@@ -4051,7 +4844,13 @@ export async function createCity(game) {
     return t < 12 ? 'red' : t < 22 ? 'green' : 'yellow';
   };
   const nightFactor = (t) =>
-    t >= 19.5 || t < 6 ? 1 : t > 18.6 ? (t - 18.6) / 0.9 : t < 7 ? 1 - (t - 6) : 0;
+    t >= 19.5 || t < 6
+      ? 1
+      : t > 18.6
+        ? (t - 18.6) / 0.9
+        : t < 7
+          ? 1 - (t - 6)
+          : 0;
   const _gs = new THREE.Vector3(),
     _gm = new THREE.Matrix4(),
     _gv = new THREE.Vector3(),
@@ -4076,7 +4875,11 @@ export async function createCity(game) {
       u.spin.rotation.z = wheelA;
       for (let i = 0; i < u.NS; i++) {
         const a = wheelA + (i / u.NS) * Math.PI * 2;
-        _gv.set(PIER_Z * 0 + u.WX, u.WY + Math.sin(a) * u.WR, PIER_Z - Math.cos(a) * u.WR);
+        _gv.set(
+          PIER_Z * 0 + u.WX,
+          u.WY + Math.sin(a) * u.WR,
+          PIER_Z - Math.cos(a) * u.WR,
+        );
         _gm.compose(_gv, _gq.identity(), _one);
         u.gondola.setMatrixAt(i, _gm);
       }
@@ -4100,7 +4903,8 @@ export async function createCity(game) {
     winU.uWinTime.value += dt;
     {
       const wt = game.timeOfDay ?? 12;
-      winU.uWinDensity.value = wt >= 17 || wt < 0.5 ? 0.85 : wt < 5 ? 0.45 : 0.6;
+      winU.uWinDensity.value =
+        wt >= 17 || wt < 0.5 ? 0.85 : wt < 5 ? 0.45 : 0.6;
     }
     M.office.emissiveIntensity = 0.04 + 1.0 * n;
     M.shop.emissiveIntensity = 0.35 + 1.1 * n;
@@ -4129,7 +4933,11 @@ export async function createCity(game) {
     signMat.color.setScalar(0.9 + 2.2 * dusk);
     adMat.emissiveIntensity = 0.12 + 0.9 * n;
     const blink = (game.clock?.elapsed ?? tlTime) % 1.6 < 0.25;
-    beaconMat.color.setRGB(blink ? 4 : 0.25, blink ? 0.2 : 0.02, blink ? 0.2 : 0.02);
+    beaconMat.color.setRGB(
+      blink ? 4 : 0.25,
+      blink ? 0.2 : 0.02,
+      blink ? 0.2 : 0.02,
+    );
     for (const [arr, state] of [
       [tlMat.r, 'red'],
       [tlMat.y, 'yellow'],
@@ -4143,15 +4951,19 @@ export async function createCity(game) {
 
   // ---------- API ----------
   const roads = [];
-  for (const x of XS) roads.push({ x1: x, z1: ZS[0], x2: x, z2: ZS[ZS.length - 1], width: RW });
-  for (const z of ZS) roads.push({ x1: XS[0], z1: z, x2: XS[XS.length - 1], z2: z, width: RW });
+  for (const x of XS)
+    roads.push({ x1: x, z1: ZS[0], x2: x, z2: ZS[ZS.length - 1], width: RW });
+  for (const z of ZS)
+    roads.push({ x1: XS[0], z1: z, x2: XS[XS.length - 1], z2: z, width: RW });
   const totalSW = sidewalkSegs.reduce((s, g) => s + g.len, 0);
 
   // ---------- CONTRACT4 API (shared with the Miami city) ----------
-  const onPier = (x, z) => Math.abs(z - PIER_Z) <= PIER_HW && x >= PIER_X0 && x <= PIER_X1;
+  const onPier = (x, z) =>
+    Math.abs(z - PIER_Z) <= PIER_HW && x >= PIER_X0 && x <= PIER_X1;
   const onBoardwalk = (x, z) => x >= 446 && x <= 452 && Math.abs(z) <= 450;
   const blockAt = (x, z) => {
-    for (const b of blockList) if (x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1) return b;
+    for (const b of blockList)
+      if (x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1) return b;
     return null;
   };
   const ZONE_OF = {
@@ -4171,7 +4983,9 @@ export async function createCity(game) {
     rgEdges = [],
     nodeId = (i, j) => i * ZS.length + j,
     adj = new Map();
-  XS.forEach((x, i) => ZS.forEach((z, j) => rgNodes.push({ id: nodeId(i, j), x, z })));
+  XS.forEach((x, i) =>
+    ZS.forEach((z, j) => rgNodes.push({ id: nodeId(i, j), x, z })),
+  );
   const addEdge = (a, b, name, kind, speed) => {
     const A = rgNodes[a],
       Bn = rgNodes[b];
@@ -4225,10 +5039,20 @@ export async function createCity(game) {
       [bx, bz] = e.pts[1],
       dx = bx - ax,
       dz = bz - az;
-    const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
+    const t = Math.max(
+      0,
+      Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)),
+    );
     const px = ax + dx * t,
       pz = az + dz * t;
-    return { t, px, pz, d: Math.hypot(x - px, z - pz), dx: dx / e.length, dz: dz / e.length };
+    return {
+      t,
+      px,
+      pz,
+      d: Math.hypot(x - px, z - pz),
+      dx: dx / e.length,
+      dz: dz / e.length,
+    };
   };
   const roadGraph = {
     nodes: rgNodes,
@@ -4277,7 +5101,8 @@ export async function createCity(game) {
     ),
     roadEdges: rgEdges.map((e) => e.pts),
   };
-  const near2 = (p, near, radius) => !near || Math.hypot(p.x - near.x, p.z - near.z) <= radius;
+  const near2 = (p, near, radius) =>
+    !near || Math.hypot(p.x - near.x, p.z - near.z) <= radius;
   const city = {
     half: 500,
     grid: {
@@ -4324,7 +5149,12 @@ export async function createCity(game) {
           az + (bz - az) * t + rz * laneOffset,
         );
         if (near && attempt < 29 && !near2(position, near, radius)) continue;
-        return { position, heading: Math.atan2(dx, dz), edgeId: e.id, laneOffset };
+        return {
+          position,
+          heading: Math.atan2(dx, dz),
+          edgeId: e.id,
+          laneOffset,
+        };
       }
       return null;
     },
@@ -4343,10 +5173,19 @@ export async function createCity(game) {
             const dx = g.x1 - g.x0,
               dz = g.z1 - g.z0,
               L2 = dx * dx + dz * dz || 1;
-            const t = Math.max(0, Math.min(1, ((near.x - g.x0) * dx + (near.z - g.z0) * dz) / L2));
-            if (Math.hypot(g.x0 + dx * t - near.x, g.z0 + dz * t - near.z) > radius) return false;
+            const t = Math.max(
+              0,
+              Math.min(1, ((near.x - g.x0) * dx + (near.z - g.z0) * dz) / L2),
+            );
+            if (
+              Math.hypot(g.x0 + dx * t - near.x, g.z0 + dz * t - near.z) >
+              radius
+            )
+              return false;
           }
-          return !zone || city.zoneAt((g.x0 + g.x1) / 2, (g.z0 + g.z1) / 2) === zone;
+          return (
+            !zone || city.zoneAt((g.x0 + g.x1) / 2, (g.z0 + g.z1) / 2) === zone
+          );
         });
         if (!cands.length) cands = sidewalkSegs;
       }
@@ -4387,9 +5226,12 @@ export async function createCity(game) {
       if (!b) return 'asphalt';
       if (b.type === 'promenade') return 'pavers';
       if (b.type === 'edge') return 'grass_long';
-      if (!(x > b.x0 + SW && x < b.x1 - SW && z > b.z0 + SW && z < b.z1 - SW)) return 'concrete';
+      if (!(x > b.x0 + SW && x < b.x1 - SW && z > b.z0 + SW && z < b.z1 - SW))
+        return 'concrete';
       if (b.type === 'park')
-        return Math.abs(x - b.cx) < 2 || Math.abs(z - b.cz) < 2 ? 'concrete' : 'grass_short';
+        return Math.abs(x - b.cx) < 2 || Math.abs(z - b.cz) < 2
+          ? 'concrete'
+          : 'grass_short';
       if (b.type === 'plaza' || b.type === 'tower') return 'tile';
       if (b.type === 'parking') return 'asphalt';
       if (b.type === 'low') return 'grass_short';
@@ -4407,7 +5249,8 @@ export async function createCity(game) {
       return b ? ZONE_OF[b.type] || 'commercial' : 'commercial';
     },
     districtAt(x, z) {
-      if (x > WATER_LINE) return onPier(x, z) ? 'Southline Pier' : 'Southline Bay';
+      if (x > WATER_LINE)
+        return onPier(x, z) ? 'Southline Pier' : 'Southline Bay';
       if (x >= BEACH_X0 - 13) return 'Coral Beach';
       if (x >= 320) return 'Deco District';
       if (Math.hypot(x + 30, z) < 200) return 'Downtown';

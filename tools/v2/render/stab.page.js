@@ -32,16 +32,20 @@
     const t = [];
     if (m.alphaHash) t.push('alphaHash');
     // known screen-space dithers (the shadow filter's psIgn is in every lit shader and is listed separately)
-    if (/vegDither\(\)\s*;|float dn = vegDither/.test(s)) t.push('veg-LOD-dither');
-    if (/psIgnT\( ?gl_FragCoord/.test(s) && !/vegDither/.test(s)) t.push('fade-dither');
+    if (/vegDither\(\)\s*;|float dn = vegDither/.test(s))
+      t.push('veg-LOD-dither');
+    if (/psIgnT\( ?gl_FragCoord/.test(s) && !/vegDither/.test(s))
+      t.push('fade-dither');
     if (/ignT\( gl_FragCoord/.test(s)) t.push('hair-dither');
     if (/0\.0671, 0\.5831/.test(s)) t.push('room-fade-dither');
-    if (/npcBayer\(/.test(s.replace(/float npcBayer[^}]*}/, ''))) t.push('bayer');
+    if (/npcBayer\(/.test(s.replace(/float npcBayer[^}]*}/, '')))
+      t.push('bayer');
     if (m.alphaToCoverage) t.push('A2C');
     if (m.alphaTest > 0) t.push('alphaTest' + m.alphaTest);
     if (m.transparent) t.push('blend' + (m.depthWrite ? '+zw' : ''));
 
-    if (m.polygonOffset) t.push('polyOff' + m.polygonOffsetFactor + '/' + m.polygonOffsetUnits);
+    if (m.polygonOffset)
+      t.push('polyOff' + m.polygonOffsetFactor + '/' + m.polygonOffsetUnits);
     return t;
   }
   window.__rInv = (radius = 400) => {
@@ -58,7 +62,10 @@
         if (!m) continue;
         const s = fragSrc(m);
         const t = techniques(m, s);
-        if (!t.some((x) => /alphaHash|dither|bayer|A2C|alphaTest|blend/.test(x))) continue;
+        if (
+          !t.some((x) => /alphaHash|dither|bayer|A2C|alphaTest|blend/.test(x))
+        )
+          continue;
         let path = [];
         for (let x = o; x && x !== scene && path.length < 4; x = x.parent)
           if (x.name) path.push(x.name);
@@ -96,7 +103,11 @@
     if (on && !frozen) {
       const v = u.value;
       frozen = u;
-      Object.defineProperty(u, 'value', { configurable: true, get: () => v, set: () => {} });
+      Object.defineProperty(u, 'value', {
+        configurable: true,
+        get: () => v,
+        set: () => {},
+      });
     }
     if (!on && frozen) {
       const v = frozen.value;
@@ -160,7 +171,8 @@
           }
           cx.putImageData(id, 0, 0);
           const diff = c2.toDataURL('image/jpeg', 0.9);
-          const avg = (a) => +(a.reduce((p, c) => p + c, 0) / a.length).toFixed(3);
+          const avg = (a) =>
+            +(a.reduce((p, c) => p + c, 0) / a.length).toFixed(3);
           // spatial detail of the first frame (mean |dI/dx| + |dI/dy|): a blurrier image also changes less per frame, so
           // the temporal noise is reported relative to it too (tsr = temporal / spatial)
           let sp = 0;
@@ -215,7 +227,17 @@
       post.render = function (dt) {
         orig.call(this, dt);
         post.render = orig;
-        cx.drawImage(cvs, x * k, y * k, w * k, h * k, 0, 0, c2.width, c2.height);
+        cx.drawImage(
+          cvs,
+          x * k,
+          y * k,
+          w * k,
+          h * k,
+          0,
+          0,
+          c2.width,
+          c2.height,
+        );
         res(c2.toDataURL('image/png'));
       };
     });
@@ -226,7 +248,8 @@
       cp = cam.position,
       list = [];
     scene.traverseVisible((o) => {
-      if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || !o.geometry) return;
+      if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || !o.geometry)
+        return;
       const m = Array.isArray(o.material) ? o.material[0] : o.material;
       if (!m || (m.transparent && !m.depthWrite)) return;
       if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
@@ -240,7 +263,9 @@
         b,
         ax,
         c: [b.min.x, b.min.y, b.min.z][ax],
-        po: m.polygonOffset ? m.polygonOffsetFactor + '/' + m.polygonOffsetUnits : '',
+        po: m.polygonOffset
+          ? m.polygonOffsetFactor + '/' + m.polygonOffsetUnits
+          : '',
       });
     });
     const hits = [];
@@ -290,11 +315,18 @@
           'emissiveMap',
         ]) {
           const t = m && m[k];
-          if (!t || !t.isTexture || seen.has(t) || t.isRenderTargetTexture) continue;
+          if (!t || !t.isTexture || seen.has(t) || t.isRenderTargetTexture)
+            continue;
           seen.add(t);
           if (t.minFilter !== 1008 && t.minFilter !== 1005) continue; // LinearMipmapLinear / NearestMipmapLinear only
           const wt = r.properties.get(t).__webglTexture;
-          if (!wt || t.isCubeTexture || t.isData3DTexture || t.isDataArrayTexture) continue;
+          if (
+            !wt ||
+            t.isCubeTexture ||
+            t.isData3DTexture ||
+            t.isDataArrayTexture
+          )
+            continue;
           gl.bindTexture(gl.TEXTURE_2D, wt);
           gl.texParameterf(
             gl.TEXTURE_2D,
@@ -321,7 +353,9 @@
       .find((h) => h.object.visible && h.object.material);
     if (!hit) return null;
     const o = hit.object,
-      m = Array.isArray(o.material) ? o.material[hit.face?.materialIndex ?? 0] : o.material;
+      m = Array.isArray(o.material)
+        ? o.material[hit.face?.materialIndex ?? 0]
+        : o.material;
     const tx = (t) =>
       t
         ? {
@@ -362,7 +396,8 @@
           seen.add(t);
           const key = `aniso${t.anisotropy}${t.generateMipmaps === false && !t.mipmaps?.length ? ' NOMIP' : ''}${t.minFilter === 1006 ? ' minLinear' : t.minFilter === 1003 ? ' minNearest' : ''}`;
           (out[key] ||= { n: 0, ex: [] }).n++;
-          if (out[key].ex.length < 6) out[key].ex.push((m.name || m.type) + '.' + k);
+          if (out[key].ex.length < 6)
+            out[key].ex.push((m.name || m.type) + '.' + k);
         }
     });
     return { max, out };

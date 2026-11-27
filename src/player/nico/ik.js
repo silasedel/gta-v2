@@ -1,6 +1,10 @@
 // Southline V2 — arm IK for reach-and-grab and held items (CHARACTER track). Two-bone analytic IK applied after the
 // animation, blended by weight; the spine leans in for far targets; fingers open on the way and close on arrival.
 import * as THREE from 'three';
+import { handFrame } from '../../gameplay/gunHold.js';
+
+const _f1 = new THREE.Vector3();
+const _s1 = new THREE.Vector3();
 
 const _a = new THREE.Vector3(),
   _b = new THREE.Vector3(),
@@ -73,7 +77,11 @@ export function createArmIK(model, bone, side) {
       for (let k = 0; k < 3; k++) {
         const b = fingers[f][k];
         if (!b) continue;
-        const ang = amount * (k === 0 ? 1.15 : k === 1 ? 1.45 : 1.0) * (1 + f * 0.05) * weight;
+        const ang =
+          amount *
+          (k === 0 ? 1.15 : k === 1 ? 1.45 : 1.0) *
+          (1 + f * 0.05) *
+          weight;
         rotateWorld(b, _r.setFromAxisAngle(_ax, ang));
       }
     if (thumb[0]) {
@@ -81,10 +89,25 @@ export function createArmIK(model, bone, side) {
       hand.getWorldPosition(_b);
       fingers[1][0].getWorldPosition(_c);
       _v.subVectors(_c, _b).normalize(); // along the hand
-      rotateWorld(thumb[0], _r.setFromAxisAngle(_v, -0.55 * amount * weight * sgn));
-      if (thumb[1]) rotateWorld(thumb[1], _r.setFromAxisAngle(_ax, 0.5 * amount * weight));
-      if (thumb[2]) rotateWorld(thumb[2], _r.setFromAxisAngle(_ax, 0.6 * amount * weight));
+      rotateWorld(
+        thumb[0],
+        _r.setFromAxisAngle(_v, -0.55 * amount * weight * sgn),
+      );
+      if (thumb[1])
+        rotateWorld(thumb[1], _r.setFromAxisAngle(_ax, 0.5 * amount * weight));
+      if (thumb[2])
+        rotateWorld(thumb[2], _r.setFromAxisAngle(_ax, 0.6 * amount * weight));
     }
+  }
+  // hand axes from the gun hold's mesh reading, on the character root that carries the hand roll (finger-less hands)
+  function handAxes() {
+    let root = model;
+    while (root.parent && !root.userData.handRoll) root = root.parent;
+    if (!root.userData.handRoll) root = model;
+    const f = handFrame(root, side === 'Right' ? 'R' : 'L');
+    if (f) return { F: _f1.fromArray(f.F), S: _s1.fromArray(f.S) };
+    upper.getWorldPosition(_a);
+    return { F: _f1.subVectors(_b, _a).normalize(), S: _s1.set(0, 0, 1) };
   }
   const api = {
     get active() {
@@ -136,14 +159,25 @@ export function createArmIK(model, bone, side) {
       st.curlOn = 1;
       // the object sits in the palm: palm centre is ~8 cm along the hand, 2.5 cm toward the palm side
       hand.updateWorldMatrix(true, false);
-      fingers[1][0].getWorldPosition(_a);
       hand.getWorldPosition(_b);
-      const along = _a.sub(_b);
-      const palm = hand.worldToLocal(_b.clone().addScaledVector(along, 0.9));
-      fingers[0][0].getWorldPosition(_v);
-      fingers[3][0].getWorldPosition(_w);
-      const across = _w.sub(_v).normalize().multiplyScalar(sgn);
-      const nrm = new THREE.Vector3().crossVectors(along.clone().normalize(), across).normalize(); // out of the palm
+      let along;
+      let across;
+      if (fingers[1][0] && fingers[0][0] && fingers[3][0]) {
+        fingers[1][0].getWorldPosition(_a);
+        along = _a.sub(_b);
+        fingers[0][0].getWorldPosition(_v);
+        fingers[3][0].getWorldPosition(_w);
+        across = _w.sub(_v).normalize().multiplyScalar(sgn);
+      } else {
+        // a scanned hand without finger bones (Mari): the hand axes read from the mesh by the gun hold (thumb side S,
+        // with the character's hand roll), wrist to knuckles ~9 cm. Nov 21: this read Middle1 and threw.
+        const fr = handAxes();
+        along = _a.copy(fr.F).multiplyScalar(0.09);
+        across = _w.copy(fr.S).multiplyScalar(-sgn);
+      }
+      const nrm = new THREE.Vector3()
+        .crossVectors(along.clone().normalize(), across)
+        .normalize(); // out of the palm
       const pw = hand
         .getWorldPosition(new THREE.Vector3())
         .addScaledVector(along, 0.9)
@@ -155,14 +189,20 @@ export function createArmIK(model, bone, side) {
       const m = new THREE.Matrix4().makeBasis(
         nrm.clone().cross(across).normalize(),
         across.clone().multiplyScalar(-sgn),
-        nrm.clone().cross(across).normalize().cross(across.clone().multiplyScalar(-sgn)),
+        nrm
+          .clone()
+          .cross(across)
+          .normalize()
+          .cross(across.clone().multiplyScalar(-sgn)),
       );
       obj.quaternion
         .setFromRotationMatrix(m)
         .premultiply(hand.getWorldQuaternion(new THREE.Quaternion()).invert());
       if (o.rotation)
         obj.quaternion.multiply(
-          o.rotation.isQuaternion ? o.rotation : new THREE.Quaternion().setFromEuler(o.rotation),
+          o.rotation.isQuaternion
+            ? o.rotation
+            : new THREE.Quaternion().setFromEuler(o.rotation),
         );
     },
     update(dt) {
@@ -189,10 +229,12 @@ export function createArmIK(model, bone, side) {
           _ax.crossVectors(_b, _v);
           const sl = _ax.length();
           if (sl > 1e-4) {
-            const ang = Math.min(0.55, need / Math.max(0.25, _a.distanceTo(_w))) * st.w;
+            const ang =
+              Math.min(0.55, need / Math.max(0.25, _a.distanceTo(_w))) * st.w;
             _ax.divideScalar(sl);
             rotateWorld(spine, _r.setFromAxisAngle(_ax, ang * 0.6));
-            if (spine2) rotateWorld(spine2, _r.setFromAxisAngle(_ax, ang * 0.4));
+            if (spine2)
+              rotateWorld(spine2, _r.setFromAxisAngle(_ax, ang * 0.4));
           }
         }
         // two-bone solve (weight-blended against the animated pose)
@@ -210,13 +252,20 @@ export function createArmIK(model, bone, side) {
         );
         const cur = Math.acos(
           THREE.MathUtils.clamp(
-            _v.subVectors(_a, _b).normalize().dot(_w.subVectors(_c, _b).normalize()),
+            _v
+              .subVectors(_a, _b)
+              .normalize()
+              .dot(_w.subVectors(_c, _b).normalize()),
             -1,
             1,
           ),
         );
         const want = Math.acos(
-          THREE.MathUtils.clamp((l1 * l1 + l2 * l2 - d * d) / (2 * l1 * l2), -1, 1),
+          THREE.MathUtils.clamp(
+            (l1 * l1 + l2 * l2 - d * d) / (2 * l1 * l2),
+            -1,
+            1,
+          ),
         );
         _ax.crossVectors(_w, _v);
         if (_ax.lengthSq() < 1e-8) _ax.set(0, 1, 0);
@@ -231,7 +280,10 @@ export function createArmIK(model, bone, side) {
         _v.subVectors(_t, _a).normalize();
         _c.subVectors(_b, _a);
         _c.addScaledVector(_v, -_c.dot(_v));
-        _w.set(0, -1, 0).addScaledVector(model.getWorldDirection(new THREE.Vector3()), -0.35);
+        _w.set(0, -1, 0).addScaledVector(
+          model.getWorldDirection(new THREE.Vector3()),
+          -0.35,
+        );
         _w.addScaledVector(_v, -_w.dot(_v));
         if (_c.lengthSq() > 1e-6 && _w.lengthSq() > 1e-6) {
           _c.normalize();

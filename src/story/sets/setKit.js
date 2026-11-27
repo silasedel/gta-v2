@@ -13,8 +13,14 @@
 //   S.dispose();
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { surfaceTextures, surfacesPending } from '../../world/interiors/kit/surfaces.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import {
+  surfaceTextures,
+  surfacesPending,
+} from '../../world/interiors/kit/surfaces.js';
 
+const BASE = (import.meta.env && import.meta.env.BASE_URL) || '/';
 const _v = new THREE.Vector3();
 const _n = new THREE.Vector3();
 
@@ -45,6 +51,9 @@ export function createSet(game, opts = {}) {
   const root = new THREE.Group();
   root.name = 'set:' + (opts.name || 'mission');
   root.position.set(opts.x || 0, opts.y || 0, opts.z || 0);
+  // opts.ry (walkInJail.js): the set turned about its origin, to line up with a rotated building; colliders follow
+  const RY = opts.ry || 0;
+  root.rotation.y = RY;
   const buckets = new Map(); // material -> geometries waiting to be merged
   const materials = [];
   const ownTextures = [];
@@ -53,6 +62,7 @@ export function createSet(game, opts = {}) {
   const extra = [];
   const doors = [];
   const anims = [];
+  const loading = [];
   let body = null;
   let built = false;
 
@@ -91,7 +101,9 @@ export function createSet(game, opts = {}) {
 
   // a light source surface (fluorescent diffuser, window glow): bright, unlit, blooms
   function glow(color, k = 4) {
-    const mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k) });
+    const mat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(color).multiplyScalar(k),
+    });
     mat.toneMapped = true;
     mat.userData.meters = 1;
     return keep(mat);
@@ -129,6 +141,11 @@ export function createSet(game, opts = {}) {
 
   // ---------------------------------------------------------------- geometry
   function push(mat, geo) {
+    if (geo.index) {
+      const flatGeo = geo.toNonIndexed();
+      geo.dispose();
+      geo = flatGeo;
+    }
     projectUVs(geo, mat.userData.meters || 1);
     if (!buckets.has(mat)) buckets.set(mat, []);
     buckets.get(mat).push(geo);
@@ -158,7 +175,14 @@ export function createSet(game, opts = {}) {
 
   // a cylinder along Y (axis 'y'), X or Z, centered at (x, y, z)
   function cyl(mat, x, y, z, r, len, o = {}) {
-    const g = new THREE.CylinderGeometry(o.r1 ?? r, r, len, o.seg || 12, 1, !!o.open);
+    const g = new THREE.CylinderGeometry(
+      o.r1 ?? r,
+      r,
+      len,
+      o.seg || 12,
+      1,
+      !!o.open,
+    );
     if (o.axis === 'x') g.rotateZ(Math.PI / 2);
     if (o.axis === 'z') g.rotateX(Math.PI / 2);
     g.translate(x, y, z);
@@ -203,6 +227,295 @@ export function createSet(game, opts = {}) {
     return l;
   }
 
+  // a block with rounded edges and corners (radius r): furniture, mattresses, door slabs, cabinet bodies
+  function round(mat, x0, y0, z0, x1, y1, z1, r = 0.02, o = {}) {
+    const w = Math.abs(x1 - x0);
+    const h = Math.abs(y1 - y0);
+    const d = Math.abs(z1 - z0);
+    const rr = Math.max(
+      0.002,
+      Math.min(r, w / 2 - 1e-4, h / 2 - 1e-4, d / 2 - 1e-4),
+    );
+    const g = new RoundedBoxGeometry(w, h, d, o.seg ?? 3, rr);
+    // a molded curve: x bends by bend * z^2 (a chair shell cupped toward +x), then a tilt about z (roll)
+    if (o.bend) {
+      const p = g.attributes.position;
+      for (let i = 0; i < p.count; i++)
+        p.setX(i, p.getX(i) + o.bend * p.getZ(i) * p.getZ(i));
+      g.computeVertexNormals();
+    }
+    // puffed like a pillow or a folded blanket: full thickness in the middle, pinched toward the edges and corners
+    if (o.puff) {
+      const p = g.attributes.position;
+      for (let i = 0; i < p.count; i++) {
+        const ex = (2 * p.getX(i)) / w;
+        const ez = (2 * p.getZ(i)) / d;
+        const edge = Math.min(1, ex * ex * ex * ex + ez * ez * ez * ez);
+        p.setY(i, p.getY(i) * (1 - o.puff * edge));
+      }
+      g.computeVertexNormals();
+    }
+    if (o.roll) g.rotateZ(o.roll);
+    if (o.yaw) g.rotateY(o.yaw);
+    g.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+    push(mat, g);
+    if (o.collide) solid(x0, y0, z0, x1, y1, z1);
+  }
+
+  // a bent tube through points [[x, y, z], ...] (chair frames, bunk rails, pipes)
+  function tube(mat, pts, r = 0.012, o = {}) {
+    const curve = new THREE.CatmullRomCurve3(
+      pts.map((p) => new THREE.Vector3(p[0], p[1], p[2])),
+      false,
+      'catmullrom',
+      o.tension ?? 0.05,
+    );
+    const g = new THREE.TubeGeometry(
+      curve,
+      o.seg ?? Math.max(8, pts.length * 6),
+      r,
+      o.radial ?? 8,
+      false,
+    );
+    push(mat, g);
+  }
+
+  // a turned shape: profile [[radius, y], ...] from the bottom up, around a vertical axis at (x, y, z)
+  function lathe(mat, x, y, z, profile, o = {}) {
+    const g = new THREE.LatheGeometry(
+      profile.map((p) => new THREE.Vector2(p[0], p[1])),
+      o.seg ?? 24,
+    );
+    if (o.scaleX) g.scale(o.scaleX, 1, o.scaleZ ?? 1);
+    g.translate(x, y, z);
+    push(mat, g);
+  }
+
+  // a torus (mug handles, rings), axis along z unless yaw / pitch turn it
+  function torus(mat, x, y, z, R, r, o = {}) {
+    const g = new THREE.TorusGeometry(
+      R,
+      r,
+      o.radial ?? 8,
+      o.tubular ?? 16,
+      o.arc ?? Math.PI * 2,
+    );
+    if (o.pitch) g.rotateX(o.pitch);
+    if (o.yaw) g.rotateY(o.yaw);
+    g.translate(x, y, z);
+    push(mat, g);
+  }
+
+  // A tiling material painted on a canvas once (painted steel with scratches, brushed steel, stained vinyl ...).
+  // draw(ctx, size) paints albedo; o.rough(ctx, size) may paint a roughness map; meters = one tile in the set.
+  function painted(size, draw, o = {}) {
+    const mk = (fn, srgb) => {
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      fn(c.getContext('2d'), size);
+      const t = new THREE.CanvasTexture(c);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.anisotropy = 8;
+      if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+      ownTextures.push(t);
+      return t;
+    };
+    const map = mk(draw, true);
+    const roughnessMap = o.rough ? mk(o.rough, false) : null;
+    const mat = new THREE.MeshStandardMaterial({
+      map,
+      roughnessMap,
+      roughness: o.roughness ?? 1,
+      metalness: o.metal ?? 0,
+      emissive: new THREE.Color(o.ambient ?? 0x050505),
+      emissiveMap: map,
+    });
+    mat.userData.meters = o.meters ?? 1;
+    return keep(mat);
+  }
+
+  // A PBR material from image maps under public/assets/models/story/tex/<name>_a|_n|_r.webp (the user's library scans)
+  function scanned(name, o = {}) {
+    const L = new THREE.TextureLoader();
+    const load = (suffix, srgb) => {
+      const t = L.load(
+        BASE + 'assets/models/story/tex/' + name + suffix + '.webp',
+      );
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.anisotropy = 8;
+      if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+      ownTextures.push(t);
+      return t;
+    };
+    const map = load('_a', true);
+    const mat = new THREE.MeshStandardMaterial({
+      map,
+      normalMap: load('_n', false),
+      roughnessMap: load('_r', false),
+      roughness: o.rough ?? 1,
+      metalness: 0,
+      color: o.tint ?? 0xffffff,
+      emissive: new THREE.Color(o.ambient ?? 0x050505),
+      emissiveMap: map,
+    });
+    mat.normalScale.setScalar(o.bump ?? 1);
+    mat.userData.meters = o.meters ?? 2;
+    return keep(mat);
+  }
+
+  // a tiling image texture under public/assets/<path> (disposed with the set)
+  function texture(path, srgb = true) {
+    const t = new THREE.TextureLoader().load(BASE + 'assets/' + path);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.anisotropy = 8;
+    if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+    ownTextures.push(t);
+    return t;
+  }
+
+  // light you can see in the air or on a surface (window shafts, light patches): additive, unlit, no depth write
+  function additive(tex, color = 0xffffff, opacity = 1) {
+    const mat = new THREE.MeshBasicMaterial({
+      map: tex || null,
+      color,
+      transparent: true,
+      opacity,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+    });
+    mat.toneMapped = true;
+    return keep(mat);
+  }
+
+  // a canvas texture (no material): for additive light shapes and decals
+  function canvasTex(w, h, draw) {
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    draw(c.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    ownTextures.push(t);
+    return t;
+  }
+
+  // a soft contact shadow on the floor under a piece of furniture (w x d meters, darkness 0..1)
+  let blobMat = null;
+  function blob(x, z, w, d, k = 0.55, y = 0.004) {
+    if (!blobMat) {
+      const t = canvasTex(64, 64, (g, W) => {
+        const gr = g.createRadialGradient(W / 2, W / 2, 2, W / 2, W / 2, W / 2);
+        gr.addColorStop(0, 'rgba(0,0,0,1)');
+        gr.addColorStop(0.55, 'rgba(0,0,0,0.6)');
+        gr.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = gr;
+        g.fillRect(0, 0, W, W);
+      });
+      blobMat = new THREE.MeshBasicMaterial({
+        map: t,
+        transparent: true,
+        depthWrite: false,
+        color: 0x000000,
+        alphaMap: t,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -4,
+      });
+      blobMat.userData.blob = true;
+      keep(blobMat);
+    }
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), blobMat.clone());
+    m.material.opacity = k;
+    materials.push(m.material);
+    m.rotation.x = -Math.PI / 2;
+    m.position.set(x, y, z);
+    m.renderOrder = 1;
+    add(m);
+    return m;
+  }
+
+  // one of the converted library props (public/assets/models/story/<name>.glb, base at y = 0), resolved when loaded
+  function model(name, x, y, z, yaw = 0, o = {}) {
+    const job = loadModel(name, x, y, z, yaw, o).catch((e) => {
+      console.warn('[set] model', name, e);
+      return null;
+    });
+    loading.push(job);
+    return job;
+  }
+
+  // one load per model file and set: a model placed many times (the corridor's cell doors) is cloned from the first
+  // (geometry and materials shared)
+  const templates = new Map();
+  function template(name) {
+    if (!templates.has(name)) {
+      // 'office_chair' = public/assets/models/story/office_chair.glb; 'keys/plastic_chair' = .../models/keys/...
+      const file = name.includes('/') ? name : 'story/' + name;
+      const url = BASE + 'assets/models/' + file + '.glb';
+      templates.set(
+        name,
+        new GLTFLoader().loadAsync(url).then((gltf) => gltf.scene),
+      );
+    }
+    return templates.get(name);
+  }
+
+  async function loadModel(name, x, y, z, yaw, o) {
+    const first = !templates.has(name);
+    const src = await template(name);
+    const g = first && !o.clone ? src : src.clone(true);
+    // a clone copies the layers of its source, which the shader warm-up may still be hiding (layer 0 off until its
+    // programs compile): show the clone on the main layer, the warm-up hides and releases it on its own
+    if (g !== src) g.traverse((m) => m.layers.enable(0));
+    g.position.set(x, y, z);
+    g.rotation.y = yaw;
+    if (o.scale) g.scale.setScalar(o.scale);
+    // per-axis stretch in the model's own frame [x, y, z] (a wider chair, a longer shelf)
+    if (o.stretch) g.scale.set(o.stretch[0], o.stretch[1], o.stretch[2]);
+    g.traverse((m) => {
+      if (!m.isMesh) return;
+      m.castShadow = false;
+      m.receiveShadow = false;
+      const mats = Array.isArray(m.material) ? m.material : [m.material];
+      for (const mt of mats) {
+        mt.defines = { ...(mt.defines || {}), NO_WET: '' };
+        for (const k of [
+          'map',
+          'normalMap',
+          'roughnessMap',
+          'metalnessMap',
+          'emissiveMap',
+          'aoMap',
+        ]) {
+          if (mt[k]) ownTextures.push(mt[k]);
+        }
+        if (o.tint && mt.color && !mt.userData.setTinted) {
+          mt.color.multiply(new THREE.Color(o.tint));
+          mt.userData.setTinted = true;
+        }
+        // o.look(material, mesh): match the model to the scene (metalness, roughness, a grade), once per material
+        if (o.look && !mt.userData.setLooked) {
+          mt.userData.setLooked = true;
+          o.look(mt, m);
+        }
+      }
+    });
+    // o.parent: a group of the set's own (a door leaf that swings) instead of the set root
+    if (o.parent) o.parent.add(g);
+    else add(g);
+    o.onLoad?.(g);
+    return g;
+  }
+
+  // a per-frame function that lives as long as the set (dust, flicker)
+  function animate(fn) {
+    game.updaters.push(fn);
+    anims.push(fn);
+    return fn;
+  }
+
   // ---------------------------------------------------------------- doors
   // A door is a group that moves (swings about its hinge or slides) with a collider in its closed place that is switched off
   // while it is open. door.set(t) (0 closed .. 1 open), await door.animate(to, seconds).
@@ -241,25 +554,51 @@ export function createSet(game, opts = {}) {
   function swingDoor(o) {
     const pivot = new THREE.Group();
     pivot.position.set(o.hingeX, o.y || 0, o.hingeZ);
-    const panel = new THREE.Mesh(new THREE.BoxGeometry(o.thick, o.height, o.width), o.material);
+    const panel = new THREE.Mesh(
+      new THREE.BoxGeometry(o.thick, o.height, o.width),
+      o.material,
+    );
     panel.position.set(o.thick / 2, o.height / 2, o.width / 2);
     pivot.add(panel);
     if (o.trim) {
       for (const side of [-1, 1]) {
-        const lever = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.02, 0.13), o.trim);
-        lever.position.set(o.thick / 2 + side * (o.thick / 2 + 0.03), 1.02, o.width - 0.14);
+        const lever = new THREE.Mesh(
+          new THREE.BoxGeometry(0.02, 0.02, 0.13),
+          o.trim,
+        );
+        lever.position.set(
+          o.thick / 2 + side * (o.thick / 2 + 0.03),
+          1.02,
+          o.width - 0.14,
+        );
         pivot.add(lever);
       }
     }
     if (o.window) {
-      const pane = new THREE.Mesh(new THREE.BoxGeometry(o.thick + 0.004, 0.62, 0.12), o.window);
+      const pane = new THREE.Mesh(
+        new THREE.BoxGeometry(o.thick + 0.004, 0.62, 0.12),
+        o.window,
+      );
       pane.position.set(o.thick / 2, 1.5, o.width - 0.24);
       pivot.add(pane);
     }
-    const box = [o.hingeX, 0, o.hingeZ, o.hingeX + o.thick, o.height, o.hingeZ + o.width];
+    const box = [
+      o.hingeX,
+      0,
+      o.hingeZ,
+      o.hingeX + o.thick,
+      o.height,
+      o.hingeZ + o.width,
+    ];
     return makeDoor(pivot, box, (t) => {
       pivot.rotation.y = (o.openYaw ?? 1.45) * t;
     });
+  }
+
+  // a door built by the caller: `group` holds its moving parts, apply(t) moves them (0 closed .. 1 open), closedBox
+  // [x0, y0, z0, x1, y1, z1] is its collider while closed (a library door leaf that swings about its hinge)
+  function customDoor(group, closedBox, apply) {
+    return makeDoor(group, closedBox, apply);
   }
 
   // a sliding door: the panel box (x0..x1, z0..z1, height) moves by slide [dx, dz] when open; parts = extra meshes made by
@@ -320,21 +659,27 @@ export function createSet(game, opts = {}) {
     const W = game.world;
     if (!R || !W || (!solids.length && !doors.length)) return;
     const p = root.position;
-    body = W.createRigidBody(R.RigidBodyDesc.fixed().setTranslation(p.x, p.y, p.z));
+    body = W.createRigidBody(
+      R.RigidBodyDesc.fixed()
+        .setTranslation(p.x, p.y, p.z)
+        .setRotation({ x: 0, y: Math.sin(RY / 2), z: 0, w: Math.cos(RY / 2) }),
+    );
     for (const [x, y, z, hx, hy, hz] of solids) {
       W.createCollider(
-        R.ColliderDesc.cuboid(hx, hy, hz).setTranslation(x, y, z).setFriction(0.8),
+        R.ColliderDesc.cuboid(hx, hy, hz)
+          .setTranslation(x, y, z)
+          .setFriction(0.8),
         body,
       );
     }
     for (const d of doors) {
       const [x0, y0, z0, x1, y1, z1] = d.closedBox;
       d.collider = W.createCollider(
-        R.ColliderDesc.cuboid((x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2).setTranslation(
-          (x0 + x1) / 2,
-          (y0 + y1) / 2,
-          (z0 + z1) / 2,
-        ),
+        R.ColliderDesc.cuboid(
+          (x1 - x0) / 2,
+          (y1 - y0) / 2,
+          (z1 - z0) / 2,
+        ).setTranslation((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2),
         body,
       );
       d.collider.setEnabled(d.t < 0.05);
@@ -357,13 +702,24 @@ export function createSet(game, opts = {}) {
       body = null;
     }
     root.parent?.remove(root);
+    // every mesh's geometry and material, including the ones added from outside the kit (add()). The GPU side goes a
+    // moment later: a library model added just before may still be in the shader warm-up's async compile, which reads
+    // its materials (disposing them under it threw in three's checkMaterialsReady)
+    const used = new Set(materials);
+    const geos = [];
     root.traverse((o) => {
-      if (o.isMesh) o.geometry?.dispose();
+      if (!o.isMesh && !o.isPoints) return;
+      if (o.geometry) geos.push(o.geometry);
+      if (o.material) used.add(o.material);
     });
-    for (const g of buckets.values()) for (const geo of g) geo.dispose();
+    for (const g of buckets.values()) for (const geo of g) geos.push(geo);
     buckets.clear();
-    for (const m of materials) m.dispose();
-    for (const t of ownTextures) t.dispose();
+    const texs = ownTextures.slice();
+    setTimeout(() => {
+      for (const g of geos) g.dispose();
+      for (const m of used) m.dispose();
+      for (const t of texs) t.dispose();
+    }, 3000);
     materials.length = 0;
     ownTextures.length = 0;
     lights.length = 0;
@@ -377,11 +733,21 @@ export function createSet(game, opts = {}) {
     while (surfacesPending() > 0 && performance.now() - t0 < maxMs) {
       await new Promise((r) => setTimeout(r, 50));
     }
+    const late = new Promise((r) =>
+      setTimeout(r, Math.max(500, maxMs - (performance.now() - t0))),
+    );
+    await Promise.race([Promise.all(loading), late]);
   }
 
   // set frame -> world
   function toWorld(x, y, z) {
-    return { x: root.position.x + x, y: root.position.y + y, z: root.position.z + z };
+    const c = Math.cos(RY);
+    const sn = Math.sin(RY);
+    return {
+      x: root.position.x + x * c + z * sn,
+      y: root.position.y + y,
+      z: root.position.z - x * sn + z * c,
+    };
   }
 
   return {
@@ -397,8 +763,21 @@ export function createSet(game, opts = {}) {
     solid,
     light,
     add,
+    round,
+    animate,
+    tube,
+    lathe,
+    torus,
+    painted,
+    scanned,
+    additive,
+    canvasTex,
+    texture,
+    blob,
+    model,
     swingDoor,
     slideDoor,
+    customDoor,
     build,
     ready,
     dispose,

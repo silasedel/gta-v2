@@ -31,7 +31,14 @@ export class Mover {
     tx,
     tz,
     speed,
-    { turn = 5, accel = 8, swim = false, stepMax = 0.45, draft = 0.05, hover = 0 } = {},
+    {
+      turn = 5,
+      accel = 8,
+      swim = false,
+      stepMax = 0.45,
+      draft = 0.05,
+      hover = 0,
+    } = {},
   ) {
     const p = this.pos,
       dx = tx - p.x,
@@ -44,9 +51,14 @@ export class Mover {
       this.heading += Math.abs(d) < step ? d : Math.sign(d) * step;
     }
     const facing =
-      dist > 1e-3 ? Math.max(0, Math.cos(angDiff(Math.atan2(dx, dz), this.heading))) : 1;
+      dist > 1e-3
+        ? Math.max(0, Math.cos(angDiff(Math.atan2(dx, dz), this.heading)))
+        : 1;
     const target = dist < 0.05 ? 0 : speed * (0.25 + 0.75 * facing);
-    this.speed += Math.max(-accel * dt, Math.min(accel * dt, target - this.speed));
+    this.speed += Math.max(
+      -accel * dt,
+      Math.min(accel * dt, target - this.speed),
+    );
     const st = Math.min(dist, this.speed * dt),
       nx = p.x + Math.sin(this.heading) * st,
       nz = p.z + Math.cos(this.heading) * st;
@@ -98,7 +110,8 @@ export function threatCheck(world, pos, r = {}) {
     if ((t.kind === 'car' || t.kind === 'boat') && sp < 1) lim *= 0.35; // parked or idling: barely a threat
     if (d < lim) {
       const u = 1 - d / lim;
-      if (!best || u > best.urgency) best = { kind: t.kind, from: t.pos, dist: d, urgency: u, t };
+      if (!best || u > best.urgency)
+        best = { kind: t.kind, from: t.pos, dist: d, urgency: u, t };
     }
   }
   return best;

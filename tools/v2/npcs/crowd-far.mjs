@@ -50,6 +50,8 @@ await withBrowser({ width: 1280, height: 800, maxSeconds: 900 }, async (b) => {
     }
   }
   await b.eval('(game.cameraOverride = null, 1)');
-  const errs = [...new Set(b.errors)].filter((e) => !/favicon|PortSolanaOcean/.test(e));
+  const errs = [...new Set(b.errors)].filter(
+    (e) => !/favicon|PortSolanaOcean/.test(e),
+  );
   console.log('errors', JSON.stringify(errs.slice(0, 10)));
 });

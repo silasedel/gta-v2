@@ -48,7 +48,8 @@ export function build(ctx) {
         new THREE.Vector3(nx, 0, nz),
       )
       .setPosition(w.a[0], 0, w.a[1]);
-    const wm = (u, y, o, rx = 0, ry = 0, rz = 0) => Mw.clone().multiply(M(u, y, o, rx, ry, rz));
+    const wm = (u, y, o, rx = 0, ry = 0, rz = 0) =>
+      Mw.clone().multiply(M(u, y, o, rx, ry, rz));
     const pt = (u, y, o) =>
       new THREE.Vector3(w.a[0] + ux * u + nx * o, y, w.a[1] + uz * u + nz * o);
     const [wear0, fade0, yBase] = EXPO[w.id];
@@ -82,11 +83,16 @@ export function build(ctx) {
       bt = 0.02,
       cb = 0.094;
     const topAt = (u) =>
-      w.gable ? Math.max(plateY, roofY(w.a[0] + ux * u, w.a[1] + uz * u) - 0.14) : plateY - 0.15;
+      w.gable
+        ? Math.max(plateY, roofY(w.a[0] + ux * u, w.a[1] + uz * u) - 0.14)
+        : plateY - 0.15;
     const blocks = w.openings.map((o) => ({
       u0: o.u - o.w / 2 - 0.1,
       u1: o.u + o.w / 2 + 0.1,
-      y0: F + o.sill - (o.kind === 'window' ? 0.13 : o.kind === 'vent' ? 0.1 : 0.02),
+      y0:
+        F +
+        o.sill -
+        (o.kind === 'window' ? 0.13 : o.kind === 'vent' ? 0.1 : 0.02),
       y1: F + o.sill + o.h + 0.125,
     }));
     const startCB = w.id !== 'B_west' && w.id !== 'A_north',
@@ -110,11 +116,17 @@ export function build(ctx) {
           );
       const fresh = r() < 0.02,
         wr = wear0 + (r() - 0.5) * 0.34;
-      let tone = kit.mix(kit.vary(C.body, r, 0.13), 0xa3c4be, fade0 + r() * 0.22); // every board its own tone
+      let tone = kit.mix(
+        kit.vary(C.body, r, 0.13),
+        0xa3c4be,
+        fade0 + r() * 0.22,
+      ); // every board its own tone
       if (w.id.endsWith('north')) tone = kit.mix(tone, 0x6f8a5c, 0.12);
       if (fresh) tone = kit.rgb(r() > 0.5 ? 0xe3dfd0 : 0x9fd0b4);
       for (const [a, b] of free) {
-        const under = blocks.some((k) => Math.abs(b - k.y0) < 0.02 && k.y0 > yBase + 0.5),
+        const under = blocks.some(
+            (k) => Math.abs(b - k.y0) < 0.02 && k.y0 > yBase + 0.5,
+          ),
           tn = under ? kit.mul(tone, 0.74) : tone; // dark run-off below every sill
         B.box(
           PAINT,
@@ -134,7 +146,10 @@ export function build(ctx) {
             color: tn,
             wear: fresh
               ? 0.03
-              : [Math.min(1, wr + (under ? 0.3 : 0.5)), Math.max(0.05, wr - (under ? -0.12 : 0.1))],
+              : [
+                  Math.min(1, wr + (under ? 0.3 : 0.5)),
+                  Math.max(0.05, wr - (under ? -0.12 : 0.1)),
+                ],
             rand: r,
             bevel: 0.003,
           },
@@ -142,7 +157,9 @@ export function build(ctx) {
         for (let y = a + 0.12; y < b - 0.05; y += 0.61)
           for (const du of [-0.05, 0.05])
             if (r() > 0.05)
-              nails.push(wm(uc + du, y + (r() - 0.5) * 0.02, 0.028, Math.PI / 2, 0, 0));
+              nails.push(
+                wm(uc + du, y + (r() - 0.5) * 0.02, 0.028, Math.PI / 2, 0, 0),
+              );
       }
     }
     // ----- corner boards, frieze, skirt / water table -----
@@ -172,10 +189,17 @@ export function build(ctx) {
         { grain: 1, ...tr(), wear: [Math.min(1, wear0 + 0.4), wear0] },
       );
     if (w.id === 'A_south')
-      B.box(PAINT, 0.03, cbTop - yBase, 0.03, wm(len - 0.015, (cbTop + yBase) / 2, 0.015), {
-        grain: 1,
-        ...tr(),
-      }); // inside corner bead at the wing
+      B.box(
+        PAINT,
+        0.03,
+        cbTop - yBase,
+        0.03,
+        wm(len - 0.015, (cbTop + yBase) / 2, 0.015),
+        {
+          grain: 1,
+          ...tr(),
+        },
+      ); // inside corner bead at the wing
     if (!w.gable)
       for (let u = 0, n = Math.ceil(len / 3.6); u < n; u++)
         B.box(
@@ -189,10 +213,17 @@ export function build(ctx) {
     if (yBase < F - 0.1) {
       // walls with no deck in front: skirt board over the rim, with a sloped water table on top
       for (let u = 0, n = Math.ceil(len / 3.4); u < n; u++) {
-        B.box(PAINT, len / n - 0.003, 0.2, 0.022, wm((len * (u + 0.5)) / n, yBase - 0.1, 0.014), {
-          grain: 0,
-          ...tr(Math.min(1, wear0 + 0.3)),
-        });
+        B.box(
+          PAINT,
+          len / n - 0.003,
+          0.2,
+          0.022,
+          wm((len * (u + 0.5)) / n, yBase - 0.1, 0.014),
+          {
+            grain: 0,
+            ...tr(Math.min(1, wear0 + 0.3)),
+          },
+        );
         B.box(
           PAINT,
           len / n - 0.003,
@@ -203,10 +234,17 @@ export function build(ctx) {
         );
       }
     } else
-      B.box(mat.steel(), len, 0.05, 0.004, wm(len / 2, yBase + 0.012, 0.004, -0.2, 0, 0), {
-        color: 0x9aa0a0,
-        wear: 0.8,
-      }); // galvanized flashing where the wall meets the deck
+      B.box(
+        mat.steel(),
+        len,
+        0.05,
+        0.004,
+        wm(len / 2, yBase + 0.012, 0.004, -0.2, 0, 0),
+        {
+          color: 0x9aa0a0,
+          wear: 0.8,
+        },
+      ); // galvanized flashing where the wall meets the deck
 
     // ----- interior face: painted board paneling in rectangles around the openings, per room tint -----
     const panelRects = (L, y0, y1, ops) => {
@@ -232,13 +270,20 @@ export function build(ctx) {
     for (const [u0, u1, y0, y1] of panelRects(len, F, ceilY, w.openings)) {
       // split by room so each room gets its own wall color
       for (const [a, b, tint] of roomSplit(ctx, w, u0, u1))
-        I.box(PAN, b - a, y1 - y0, 0.012, wm((a + b) / 2, (y0 + y1) / 2, -T + 0.006, 0, 0, 0), {
-          grain: 1,
-          color: tint,
-          skip: 'pz',
-          uv: [(a + b) / 2 / 0.9, (y0 + y1) / 2 / 0.9],
-          wear: 0.3,
-        });
+        I.box(
+          PAN,
+          b - a,
+          y1 - y0,
+          0.012,
+          wm((a + b) / 2, (y0 + y1) / 2, -T + 0.006, 0, 0, 0),
+          {
+            grain: 1,
+            color: tint,
+            skip: 'pz',
+            uv: [(a + b) / 2 / 0.9, (y0 + y1) / 2 / 0.9],
+            wear: 0.3,
+          },
+        );
     }
     // ----- colliders: solid wall with gaps at the doors -----
     const doors = w.openings
@@ -262,7 +307,10 @@ export function build(ctx) {
     seg(u, len, F - 0.3, plateY);
     if (w.gable) {
       const c = pt(len / 2, 0, -T / 2);
-      col.box(c.x, plateY + 0.7, c.z, len * 0.6, 1.4, T, { ry: Math.atan2(-uz, ux), tag: 'wall' });
+      col.box(c.x, plateY + 0.7, c.z, len * 0.6, 1.4, T, {
+        ry: Math.atan2(-uz, ux),
+        tag: 'wall',
+      });
     }
   }
 
@@ -284,7 +332,8 @@ export function build(ctx) {
         new THREE.Vector3(nx, 0, nz),
       )
       .setPosition(p.a[0], 0, p.a[1]);
-    const wm = (u, y, o, rx = 0, ry = 0, rz = 0) => Mw.clone().multiply(M(u, y, o, rx, ry, rz));
+    const wm = (u, y, o, rx = 0, ry = 0, rz = 0) =>
+      Mw.clone().multiply(M(u, y, o, rx, ry, rz));
     const pt = (u, y, o) =>
       new THREE.Vector3(p.a[0] + ux * u + nx * o, y, p.a[1] + uz * u + nz * o);
     const info = (ctx.partitions[p.id] = {
@@ -311,7 +360,12 @@ export function build(ctx) {
       };
     const PAN = panelMat(ctx);
     for (const side of [1, -1])
-      for (const [u0, u1, y0, y1] of ctx.walls.A_south.panelRects(len, F, ceilY, p.openings)) {
+      for (const [u0, u1, y0, y1] of ctx.walls.A_south.panelRects(
+        len,
+        F,
+        ceilY,
+        p.openings,
+      )) {
         const c = pt((u0 + u1) / 2, 0, side * 0.3),
           tint = roomTint(ctx, c.x, c.z);
         I.box(
@@ -349,7 +403,11 @@ export function build(ctx) {
   }
 
   // ---------- floors ----------
-  const PINE = imat.pbr('wood_floor_worn', { rep: 1.5, gain: 1.6, tint: 0xd9c7a8 }),
+  const PINE = imat.pbr('wood_floor_worn', {
+      rep: 1.5,
+      gain: 1.6,
+      tint: 0xd9c7a8,
+    }),
     LINO = imat.pbr('old_linoleum_flooring_01', {
       rep: 1.1,
       gain: 1.25,
@@ -358,35 +416,63 @@ export function build(ctx) {
     });
   const R = P.rooms,
     floor = (m, x0, x1, z0, z1, o = {}) =>
-      I.box(m, x1 - x0, 0.02, z1 - z0, M((x0 + x1) / 2, F - 0.01 + (o.dy || 0), (z0 + z1) / 2), {
-        grain: 2,
-        color: o.color ?? 0xffffff,
-        skip: 'ny',
-        uv: [(x0 + x1) / 2 / (m.userData.uvScale || 1), (z0 + z1) / 2 / (m.userData.uvScale || 1)],
-      });
+      I.box(
+        m,
+        x1 - x0,
+        0.02,
+        z1 - z0,
+        M((x0 + x1) / 2, F - 0.01 + (o.dy || 0), (z0 + z1) / 2),
+        {
+          grain: 2,
+          color: o.color ?? 0xffffff,
+          skip: 'ny',
+          uv: [
+            (x0 + x1) / 2 / (m.userData.uvScale || 1),
+            (z0 + z1) / 2 / (m.userData.uvScale || 1),
+          ],
+        },
+      );
   floor(PINE, P.A.x0 + T, -1.9, P.A.z0 + T, P.A.z1 - T); // living room: old pine boards
   floor(LINO, -1.9, 2.0 - 0.055, P.A.z0 + T, P.A.z1 - T, { dy: 0.003 }); // kitchen: sheet linoleum laid over the pine
   floor(PINE, 2.0 - 0.055, 4.0, P.B.z0 + T, 0.0, { color: 0xf2ece0 }); // hall
   floor(LINO, 4.0, P.B.x1 - T, P.B.z0 + T, 0.0, { dy: 0.003 }); // bath
   floor(PINE, 2.0 - 0.055, P.B.x1 - T, 0.0, P.B.z1 - T, { color: 0xfff6e8 }); // bedroom
-  I.box(imat.steel(), 0.035, 0.006, P.A.z1 - P.A.z0 - 2 * T, M(-1.9, F + 0.005, P.ridgeA.z), {
-    color: 0xb9b3a0,
-    bevel: 0.002,
-  }); // aluminum transition strip, living | kitchen
+  I.box(
+    imat.steel(),
+    0.035,
+    0.006,
+    P.A.z1 - P.A.z0 - 2 * T,
+    M(-1.9, F + 0.005, P.ridgeA.z),
+    {
+      color: 0xb9b3a0,
+      bevel: 0.002,
+    },
+  ); // aluminum transition strip, living | kitchen
   I.box(imat.steel(), 0.035, 0.006, 0.78, M(4.0, F + 0.005, -1.3), {
     color: 0xb9b3a0,
     bevel: 0.002,
   });
 
   // ---------- ceilings (painted boards), with the attic hatch in the hall ----------
-  const CEIL = imat.pbr('white_planks_clean', { rep: 0.9, gain: 2.05, tint: 0xf4f1e6 });
+  const CEIL = imat.pbr('white_planks_clean', {
+    rep: 0.9,
+    gain: 2.05,
+    tint: 0xf4f1e6,
+  });
   const ceil = (x0, x1, z0, z1) =>
-    I.box(CEIL, x1 - x0, 0.02, z1 - z0, M((x0 + x1) / 2, ceilY + 0.01, (z0 + z1) / 2), {
-      grain: 2,
-      color: 0xffffff,
-      skip: 'py',
-      uv: [(x0 + x1) / 2 / 0.9, (z0 + z1) / 2 / 0.9],
-    });
+    I.box(
+      CEIL,
+      x1 - x0,
+      0.02,
+      z1 - z0,
+      M((x0 + x1) / 2, ceilY + 0.01, (z0 + z1) / 2),
+      {
+        grain: 2,
+        color: 0xffffff,
+        skip: 'py',
+        uv: [(x0 + x1) / 2 / 0.9, (z0 + z1) / 2 / 0.9],
+      },
+    );
   ceil(P.A.x0 + T, P.A.x1, P.A.z0 + T, P.A.z1 - T);
   ceil(P.B.x0, P.B.x1 - T, P.B.z0 + T, P.B.z1 - T);
   I.box(IPAINT, 0.74, 0.02, 0.62, M(3.0, ceilY - 0.008, -2.2), {
@@ -480,7 +566,8 @@ export function build(ctx) {
         t += 0.05;
         continue;
       }
-      while (te < len - 0.001 && !blocked(te + 0.04)) te = Math.min(len, te + 0.05);
+      while (te < len - 0.001 && !blocked(te + 0.04))
+        te = Math.min(len, te + 0.05);
       const l = te - t,
         cx = x0 + (ux * (t + te)) / 2 + nx * 0.008,
         cz = z0 + (uz * (t + te)) / 2 + nz * 0.008;
@@ -492,20 +579,33 @@ export function build(ctx) {
           bevel: 0.003,
           rand: r,
         });
-        I.box(IPAINT, l, 0.018, 0.018, M(cx + nx * 0.013, F + 0.009, cz + nz * 0.013, 0, ry, 0), {
-          grain: 0,
-          color: kit.vary(C.trim, r, 0.02),
-          wear: 0.1,
-          bevel: 0.006,
-          rand: r,
-        });
+        I.box(
+          IPAINT,
+          l,
+          0.018,
+          0.018,
+          M(cx + nx * 0.013, F + 0.009, cz + nz * 0.013, 0, ry, 0),
+          {
+            grain: 0,
+            color: kit.vary(C.trim, r, 0.02),
+            wear: 0.1,
+            bevel: 0.006,
+            rand: r,
+          },
+        );
         I.box(
           IPAINT,
           l,
           0.045,
           0.014,
           M(cx - nx * 0.001, ceilY - 0.0225, cz - nz * 0.001, 0, ry, 0),
-          { grain: 0, color: kit.vary(C.trim, r, 0.02), wear: 0.03, bevel: 0.003, rand: r },
+          {
+            grain: 0,
+            color: kit.vary(C.trim, r, 0.02),
+            wear: 0.03,
+            bevel: 0.003,
+            rand: r,
+          },
         );
       }
       t = te;
@@ -514,7 +614,12 @@ export function build(ctx) {
   for (const k of ['living+kitchen', 'hall', 'bath', 'bedroom']) {
     const q =
       k === 'living+kitchen'
-        ? { x0: R.living.x0, x1: R.kitchen.x1, z0: R.living.z0, z1: R.living.z1 }
+        ? {
+            x0: R.living.x0,
+            x1: R.kitchen.x1,
+            z0: R.living.z0,
+            z1: R.living.z1,
+          }
         : R[k];
     base(q.x0, q.z0, q.x1, q.z0, 0, 1);
     base(q.x1, q.z0, q.x1, q.z1, -1, 0);
@@ -524,8 +629,15 @@ export function build(ctx) {
 
   // nail heads on the siding (rusty), one instanced mesh
   const ng = new THREE.CylinderGeometry(0.0038, 0.0038, 0.004, 6);
-  const nm = new THREE.MeshStandardMaterial({ color: 0x5a3d2b, roughness: 0.8, metalness: 0.4 });
-  const ni = kit.instances(ng, nm, nails, null, { cast: false, receive: false });
+  const nm = new THREE.MeshStandardMaterial({
+    color: 0x5a3d2b,
+    roughness: 0.8,
+    metalness: 0.4,
+  });
+  const ni = kit.instances(ng, nm, nails, null, {
+    cast: false,
+    receive: false,
+  });
   ni.name = 'sidingNails';
   ctx.groups.detail.add(ni);
   ctx.stats.shell = { nails: nails.length };
@@ -544,7 +656,12 @@ const ROOM_TINT = {
 };
 function roomTint(ctx, x, z) {
   for (const [k, q] of Object.entries(ctx.plan.rooms))
-    if (x >= q.x0 - 0.2 && x <= q.x1 + 0.2 && z >= q.z0 - 0.2 && z <= q.z1 + 0.2)
+    if (
+      x >= q.x0 - 0.2 &&
+      x <= q.x1 + 0.2 &&
+      z >= q.z0 - 0.2 &&
+      z <= q.z1 + 0.2
+    )
       return ROOM_TINT[k];
   return ROOM_TINT.living;
 }
@@ -557,10 +674,17 @@ function roomSplit(ctx, w, u0, u1) {
   for (let u = u0; u <= u1 + 1e-6; u += step) {
     const uu = Math.min(u1, u + step / 2),
       p = {
-        x: w.a[0] + ((w.b[0] - w.a[0]) / Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1])) * uu,
-        z: w.a[1] + ((w.b[1] - w.a[1]) / Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1])) * uu,
+        x:
+          w.a[0] +
+          ((w.b[0] - w.a[0]) / Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1])) *
+            uu,
+        z:
+          w.a[1] +
+          ((w.b[1] - w.a[1]) / Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1])) *
+            uu,
       };
-    const nx = -(w.b[1] - w.a[1]) / Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]),
+    const nx =
+        -(w.b[1] - w.a[1]) / Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]),
       nz = (w.b[0] - w.a[0]) / Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]);
     const t = roomTint(ctx, p.x - nx * 0.5, p.z - nz * 0.5);
     if (cur === null) cur = t;

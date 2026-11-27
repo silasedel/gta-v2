@@ -41,7 +41,8 @@ export const GANGS = [
     },
     car: { type: 'cayo_grand', color: 0x141414 },
     style: 'aggressive',
-    blurb: 'Black and gold. Quick to escalate, quick to shoot, and they never forget a slight.',
+    blurb:
+      'Black and gold. Quick to escalate, quick to shoot, and they never forget a slight.',
     armed: 0.45,
     aggression: 0.75,
     rivals: ['garzas', 'wolves'],
@@ -63,7 +64,8 @@ export const GANGS = [
     },
     car: { type: 'pico_rs', color: 0xe23d9a },
     style: 'swarm',
-    blurb: 'Magenta and black. They hit fast in a pack and scatter when the fight turns.',
+    blurb:
+      'Magenta and black. They hit fast in a pack and scatter when the fight turns.',
     armed: 0.2,
     aggression: 0.55,
     rivals: ['lyric'],

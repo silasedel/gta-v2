@@ -39,7 +39,12 @@ import { mixHex } from './nightclub.js';
 const VARIANTS = [
   {
     key: 'lounge',
-    names: ['The Emerald Room', 'Gilded Heron', 'Bitters & Brine', 'The Night Ledger'],
+    names: [
+      'The Emerald Room',
+      'Gilded Heron',
+      'Bitters & Brine',
+      'The Night Ledger',
+    ],
     icon: 'cocktail',
     font: 'script',
     floor: ['wood', { c: [92, 58, 36] }],
@@ -69,7 +74,12 @@ const VARIANTS = [
   },
   {
     key: 'dive',
-    names: ['Low Tide Tavern', 'The Barnacle Room', 'Bilge & Bait', "Dolores' Last Call"],
+    names: [
+      'Low Tide Tavern',
+      'The Barnacle Room',
+      'Bilge & Bait',
+      "Dolores' Last Call",
+    ],
     icon: 'star',
     font: 'block',
     floor: ['vct', { c: [150, 30, 34], c2: [24, 22, 22] }],
@@ -102,7 +112,12 @@ const VARIANTS = [
   },
   {
     key: 'sports',
-    names: ['Overtime Grill', 'Fourth Quarter', 'The Penalty Spot', 'Box Score Tavern'],
+    names: [
+      'Overtime Grill',
+      'Fourth Quarter',
+      'The Penalty Spot',
+      'Box Score Tavern',
+    ],
     icon: 'star',
     font: 'deco',
     floor: ['concrete', { c: [110, 106, 100] }],
@@ -189,7 +204,9 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
         ceil: v.ceil,
         facade: { style: v.facade },
         spillC: [1, 0.7, 0.4],
-        lore: { story: `${v.names[0]}-style neighborhood bar. Regulars since ${base.since}.` },
+        lore: {
+          story: `${v.names[0]}-style neighborhood bar. Regulars since ${base.since}.`,
+        },
       };
     },
     plan(P, ctx) {
@@ -225,9 +242,19 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
         ceil: p.ceil,
       });
       if (deep) {
-        P.door('bar', 'stock', { kind: 'swing', w: 1.0, at: p.flip ? 0.85 : 0.15, staff: true });
+        P.door('bar', 'stock', {
+          kind: 'swing',
+          w: 1.0,
+          at: p.flip ? 0.85 : 0.15,
+          staff: true,
+        });
         P.door('bar', 'wc', { kind: 'hinged', w: 0.85 });
-        P.door('stock', 'outside:back', { kind: 'hinged', w: 0.95, locked: true, sign: false });
+        P.door('stock', 'outside:back', {
+          kind: 'hinged',
+          w: 0.95,
+          locked: true,
+          sign: false,
+        });
       }
       P.storefront({
         style: p.facade.style,
@@ -279,7 +306,8 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
           for (const x of [-1.3, 0, 1.3])
             ctx.light.can(ctx, x, ch, 0.9, { lamp: 'warm', k: 5, cone: 0.6 });
         });
-        /* lit like a real back bar: shelf LEDs washing the bottles, downlights */ zLib = zA + 4.35;
+        /* lit like a real back bar: shelf LEDs washing the bottles, downlights */ zLib =
+          zA + 4.35;
       }
       backBar(ctx, wx, (zLib + zB) / 2, ryW, {
         l: zB - zLib,
@@ -297,9 +325,13 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
         stools: 0.64,
         kUnder: v.key === 'lounge' ? 0.8 : 1.4,
         kTop: 0.8,
-        frontC: v.key === 'dive' || v.key === 'tiki' ? [70, 44, 28] : [30, 34, 32],
+        frontC:
+          v.key === 'dive' || v.key === 'tiki' ? [70, 44, 28] : [30, 34, 32],
       });
-      if (v.taps) G.at(cxBar, zB - Lc * 0.3, ryW, () => beerTaps(ctx, 0, 1.08, 0.0, 0, { n: 6 }));
+      if (v.taps)
+        G.at(cxBar, zB - Lc * 0.3, ryW, () =>
+          beerTaps(ctx, 0, 1.08, 0.0, 0, { n: 6 }),
+        );
       hangingBulbs(ctx, [cxBar, zB - Lc + 0.4], [cxBar, zB - 0.3], ch, {
         shade: v.pendant,
         drop: ch - 2.1,
@@ -317,7 +349,12 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
       for (let i = 0; i < nB; i++) {
         const bz = S.z0 + 0.5 + i * 2.15 + 1.0;
         if (bz > S.z1 - 2) break;
-        boothPair(ctx, ox, bz, ryO, { pal, l: 1.55, setting: 'bar', lantern: v.key !== 'sports' });
+        boothPair(ctx, ox, bz, ryO, {
+          pal,
+          l: 1.55,
+          setting: 'bar',
+          lantern: v.key !== 'sports',
+        });
         venueSconce(ctx, ox - bs * 0.004, 1.9, bz + 1.07 - 1.0, ryO, {
           pal,
           color: pal.warm,
@@ -338,10 +375,16 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
           });
           for (let k = 0; k < 3; k++) {
             const a = k * 2.1 + 0.4;
-            stool(ctx, midX + Math.cos(a) * 0.62, z + Math.sin(a) * 0.62, -a - Math.PI / 2, {
-              pal,
-              h: 0.74,
-            });
+            stool(
+              ctx,
+              midX + Math.cos(a) * 0.62,
+              z + Math.sin(a) * 0.62,
+              -a - Math.PI / 2,
+              {
+                pal,
+                h: 0.74,
+              },
+            );
           }
         }
       if (pool) poolTable(ctx, midX, S.z0 + 1.7, 0, { pal, ceil: ch });
@@ -356,7 +399,8 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
                 .split(' ')
                 .reduce((a, w) => {
                   const l = a[a.length - 1];
-                  if (l && (l + ' ' + w).length < 12) a[a.length - 1] = l + ' ' + w;
+                  if (l && (l + ' ' + w).length < 12)
+                    a[a.length - 1] = l + ' ' + w;
                   else a.push(w);
                   return a;
                 }, [])
@@ -372,8 +416,13 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
       if (v.tv) {
         const n = v.tv;
         for (let i = 0; i < n; i++) {
-          const tz = n === 1 ? S.z0 + 1.0 : S.z0 + 1.2 + (i * (S.d - 2.8)) / Math.max(1, n - 1);
-          tvScreen(ctx, ox - bs * 0.02, 2.45, tz, ryO, n === 1 ? 1.1 : 0.95, { kind: 'game' });
+          const tz =
+            n === 1
+              ? S.z0 + 1.0
+              : S.z0 + 1.2 + (i * (S.d - 2.8)) / Math.max(1, n - 1);
+          tvScreen(ctx, ox - bs * 0.02, 2.45, tz, ryO, n === 1 ? 1.1 : 0.95, {
+            kind: 'game',
+          });
         }
       } else {
         const art = artPrint(ctx, 70 + p.variant, [
@@ -382,18 +431,36 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
           pal.accent,
           '#f2e6c8',
         ]);
-        artFrame(ctx, ox - bs * 0.004, 2.0, S.z1 - 1.2, ryO, 0.7, 0.9, { page: art });
+        artFrame(ctx, ox - bs * 0.004, 2.0, S.z1 - 1.2, ryO, 0.7, 0.9, {
+          page: art,
+        });
       }
       if (v.beams) woodBeams(ctx, S, { c: pal.wood, every: 1.1 });
       if (v.key === 'dive' || v.key === 'tiki') {
-        ceilingFan(ctx, (xc + ox) / 2, ch, (S.z0 + S.z1) / 2, { c: pal.wood });
+        ceilingFan(ctx, (xc + ox) / 2, ch, (S.z0 + S.z1) / 2, {
+          c: pal.wood,
+          kind: 'tropical', // the user's palm-leaf fan in the dive and tiki bars
+        });
       }
       for (let z = S.z0 + 1.2; z < S.z1 - 0.6; z += 2.2) {
-        FIXTURES.can(ctx, (xc + ox) / 2 + bs * 0.4, ch, z, { lamp: v.lamp, k: 3.2, cone: 0.7 });
-        FIXTURES.can(ctx, ox + bs * 1.0, ch, z + 0.6, { lamp: v.lamp, k: 2.6, cone: 0.6 });
+        FIXTURES.can(ctx, (xc + ox) / 2 + bs * 0.4, ch, z, {
+          lamp: v.lamp,
+          k: 3.2,
+          cone: 0.7,
+        });
+        FIXTURES.can(ctx, ox + bs * 1.0, ch, z + 0.6, {
+          lamp: v.lamp,
+          k: 2.6,
+          cone: 0.6,
+        });
       }
       if (v.palms) {
-        pottedPalm(ctx, ox + bs * 0.4, S.z1 - 0.6, { pal, h: 1.8, light: '#ff9a40', k: 2 });
+        pottedPalm(ctx, ox + bs * 0.4, S.z1 - 0.6, {
+          pal,
+          h: 1.8,
+          light: '#ff9a40',
+          k: 2,
+        });
         pottedPalm(ctx, wx - bs * 0.45, S.z0 + 0.4, {
           pal,
           h: 1.6,
@@ -402,7 +469,9 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
           potR: 0.2,
         });
       }
-      wallShelf(ctx, ox - bs * 0.01, 2.45, S.z1 - 2.6, ryO, 1.2, { c: pal.wood });
+      wallShelf(ctx, ox - bs * 0.01, 2.45, S.z1 - 2.6, ryO, 1.2, {
+        c: pal.wood,
+      });
       exitSign(ctx, P.doorX, 2.42, S.z1 - 0.235, Math.PI);
       hazeCone(ctx, cxBar, ch - 0.1, (zA + zB) / 2, {
         r1: 0.3,

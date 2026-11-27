@@ -10,7 +10,15 @@ const GUNS = [
   'sawnoff',
   'sniper',
 ];
-const SURF = ['concrete', 'brick', 'wood', 'metal', 'glass', 'plastic', 'stucco'];
+const SURF = [
+  'concrete',
+  'brick',
+  'wood',
+  'metal',
+  'glass',
+  'plastic',
+  'stucco',
+];
 export async function run({ ev, shot, step, log }) {
   const res = await ev(`
     const g = T.game, out = {}, pens = {}; let cur = null;

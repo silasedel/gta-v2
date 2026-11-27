@@ -59,5 +59,6 @@ await withBrowser({ width: 1280, height: 800, maxSeconds: 700 }, async (b) => {
       await b.sleep(2500);
       await b.screenshot(`${D}/walk_${SET}_${k}.jpg`);
     }
-  if (b.errors.length) console.log('ERRORS', [...new Set(b.errors)].slice(0, 10).join('\n'));
+  if (b.errors.length)
+    console.log('ERRORS', [...new Set(b.errors)].slice(0, 10).join('\n'));
 });

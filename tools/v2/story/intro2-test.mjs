@@ -27,13 +27,19 @@ const report = { missions: {}, shots: [], errors: [] };
 const log = (...m) => console.log('[intro2]', ...m);
 
 await withBrowser(
-  { width: +(o.w || 1600), height: +(o.h || 900), maxSeconds: +(o.max || 1500) },
+  {
+    width: +(o.w || 1600),
+    height: +(o.h || 900),
+    maxSeconds: +(o.max || 1500),
+  },
   async (b) => {
     await b.goto('http://127.0.0.1:5200/?mute' + (o.q || ''));
     await b.waitFor(GAME_READY, 480);
     await startGame(b);
     await b.sleep(3000);
     await b.eval(`game.cutsceneSlow = ${SLOW}; true`);
+    // Play may have started the intro chain: this test starts each mission itself
+    await b.eval('game.story.quitMission(); true');
     // pass / fail events into a page-side log
     await b.eval(`(() => {
       window.__i2 = { events: [] };
@@ -76,7 +82,8 @@ await withBrowser(
       }
       return false;
     };
-    const step = () => b.eval('game.story.active ? game.story.active.index : -1');
+    const step = () =>
+      b.eval('game.story.active ? game.story.active.index : -1');
     const waitStep = async (n, maxS = 60) => {
       for (let i = 0; i < maxS * 4; i++) {
         if ((await step()) >= n) return true;
@@ -90,7 +97,9 @@ await withBrowser(
       await b.key('KeyE', false, 'e');
     };
     const start = async (id) => {
-      await b.eval(`game.story.startMission(${JSON.stringify(id)}).then(() => true)`);
+      await b.eval(
+        `game.story.startMission(${JSON.stringify(id)}).then(() => true)`,
+      );
       log('started', id);
     };
 
@@ -113,7 +122,9 @@ await withBrowser(
       for (const [i, after, name] of opening) {
         if (await atShot(i, after)) await shot(name);
       }
-      report.missions[id] = (await waitEvent('mission:pass', id, 60)) ? 'pass' : 'FAIL';
+      report.missions[id] = (await waitEvent('mission:pass', id, 60))
+        ? 'pass'
+        : 'FAIL';
       log(id, report.missions[id]);
       await b.sleep(2500);
     }
@@ -122,9 +133,17 @@ await withBrowser(
     if (WANT.includes('prisonCell')) {
       const id = 'intro2.prisonCell';
       await start(id);
+      await b.waitFor(
+        'game.story.active && game.story.active.ctx.h.cellmate',
+        90,
+      );
       await b.sleep(3500);
       await shot('p2_cell_play');
-      // walk up to Dolores (teleport beside her) and press E
+      // the talk must wait for Mari to walk up (she wakes a step from Dolores): still on the first step, no cutscene
+      report.talkWaits = await b.eval(
+        '(game.story.active && game.story.active.index === 0 && !game.story.cutscenes.active)',
+      );
+      // walk up to Dolores (a step beside her, facing her): the talk starts by itself; E as a fallback
       await b.eval(`(() => {
         const h = game.story.active.ctx.h.cellmate.root.position;
         game.teleport(h.x + 0.9, h.y, h.z - 0.75, -0.9);
@@ -153,7 +172,9 @@ await withBrowser(
         game.teleport(p.x, p.y, p.z, Math.PI);
         return true;
       })()`);
-      report.missions[id] = (await waitEvent('mission:pass', id, 30)) ? 'pass' : 'FAIL';
+      report.missions[id] = (await waitEvent('mission:pass', id, 30))
+        ? 'pass'
+        : 'FAIL';
       log(id, report.missions[id]);
       await b.sleep(2500);
     }
@@ -174,6 +195,7 @@ await withBrowser(
         const r = await b.eval(`(() => {
           const A = game.story.active;
           if (!A || A.index > 0) return 'done';
+          if (!A.ctx.h.guard) return 'wait';
           const g = A.ctx.h.guard.root;
           const h = g.rotation.y;
           const x = g.position.x - Math.sin(h) * 2.4;
@@ -186,7 +208,9 @@ await withBrowser(
         await b.sleep(400);
       }
       if (await atShot(0, 2.6)) await shot('p3_office_door');
-      report.missions[id] = (await waitEvent('mission:pass', id, 40)) ? 'pass' : 'FAIL';
+      report.missions[id] = (await waitEvent('mission:pass', id, 40))
+        ? 'pass'
+        : 'FAIL';
       log(id, report.missions[id]);
       await b.sleep(2500);
     }
@@ -204,22 +228,37 @@ await withBrowser(
         [5, 3.5, 'p4_pushin'],
         [5, 6.6, 'p4_flashback'],
       ]) {
-        if (await atShot(i, i === 5 && name === 'p4_flashback' ? 3.1 : after)) await shot(name);
+        if (await atShot(i, i === 5 && name === 'p4_flashback' ? 3.1 : after))
+          await shot(name);
       }
-      report.missions[id] = (await waitEvent('mission:pass', id, 60)) ? 'pass' : 'FAIL';
+      report.missions[id] = (await waitEvent('mission:pass', id, 60))
+        ? 'pass'
+        : 'FAIL';
       log(id, report.missions[id]);
     }
 
     // ---------------------------------------------------------------- leave the prison: the set must go
-    await b.eval('game.story.toHouse(); true');
-    await b.sleep(4000);
+    // the chain starts the next intro mission (the robbery flashback) a few seconds after a pass: stop it, go home
+    await b.sleep(9000);
+    await b.eval('game.story.quitMission(); game.story.toHouse(); true');
+    await b.sleep(12000);
     report.setAfterLeaving = await b.eval(
       `(() => { let n = 0; game.scene.traverse((o) => { if (/^set:prison/.test(o.name)) n++; }); return n; })()`,
+    );
+    report.prisonState = await b.eval(
+      `import('/src/story/sets/prison.js').then((m) => ({ active: m.prisonActive(), story: !!game.story.active }))`,
+    );
+    // the ready gate of every scene start (src/story/ready.js): waits, timeouts, what changed in the first 2 s
+    report.ready = await b.eval(
+      'JSON.parse(JSON.stringify(game.readyLog || []))',
     );
     report.errors = [...new Set(b.errors)].slice(0, 40);
     log('set roots left in the scene after leaving:', report.setAfterLeaving);
   },
 );
 
-fs.writeFileSync(path.join(OUT, 'prison_report.json'), JSON.stringify(report, null, 1));
+fs.writeFileSync(
+  path.join(OUT, 'prison_report.json'),
+  JSON.stringify(report, null, 1),
+);
 log(JSON.stringify(report.missions), 'errors', report.errors.length);

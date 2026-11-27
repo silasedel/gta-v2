@@ -6,19 +6,40 @@
 export const VEG_LIB = {
   royal_palm: { cls: 'palm', src: 'Palm Tree 7 - Tall Royal Palm' },
   coconut_palm: { cls: 'palm', src: 'Palm Tree 2 - Tall Slim Coconut Palm' },
-  coconut_b: { cls: 'palm', src: 'Palm Tree 3 - Slim Coconut Palm Trio (left)' },
-  coconut_c: { cls: 'palm', src: 'Palm Tree 3 - Slim Coconut Palm Trio (middle)' },
-  coconut_d: { cls: 'palm', src: 'Palm Tree 3 - Slim Coconut Palm Trio (right)' },
+  coconut_b: {
+    cls: 'palm',
+    src: 'Palm Tree 3 - Slim Coconut Palm Trio (left)',
+  },
+  coconut_c: {
+    cls: 'palm',
+    src: 'Palm Tree 3 - Slim Coconut Palm Trio (middle)',
+  },
+  coconut_d: {
+    cls: 'palm',
+    src: 'Palm Tree 3 - Slim Coconut Palm Trio (right)',
+  },
   bent_a: { cls: 'palm', src: 'Palm Tree 8 - Low-Poly Bent Palm Trio (1)' },
   bent_b: { cls: 'palm', src: 'Palm Tree 8 - Low-Poly Bent Palm Trio (2)' },
   bent_c: { cls: 'palm', src: 'Palm Tree 8 - Low-Poly Bent Palm Trio (3)' },
   bent_d: { cls: 'palm', src: 'Palm Tree 8 - Low-Poly Bent Palm Trio (4)' },
   bent_e: { cls: 'palm', src: 'Palm Tree 8 - Low-Poly Bent Palm Trio (5)' },
   date_palm: { cls: 'palm', src: 'Palm Tree 1 - Slender Date-Leaf Palm' },
-  tropical_palm: { cls: 'palm', src: 'Palm Tree 9 - Bright Green Tropical Palm' },
-  palm_yellow: { cls: 'palm', src: 'Palm Tree 4 - Yellow-Green Realistic Palm' },
-  weathered_a: { cls: 'palm', src: 'Palm Tree 5 - Pair Of Dark Weathered Palms (1)' },
-  weathered_b: { cls: 'palm', src: 'Palm Tree 5 - Pair Of Dark Weathered Palms (2)' },
+  tropical_palm: {
+    cls: 'palm',
+    src: 'Palm Tree 9 - Bright Green Tropical Palm',
+  },
+  palm_yellow: {
+    cls: 'palm',
+    src: 'Palm Tree 4 - Yellow-Green Realistic Palm',
+  },
+  weathered_a: {
+    cls: 'palm',
+    src: 'Palm Tree 5 - Pair Of Dark Weathered Palms (1)',
+  },
+  weathered_b: {
+    cls: 'palm',
+    src: 'Palm Tree 5 - Pair Of Dark Weathered Palms (2)',
+  },
   sabal_palm: { cls: 'palm', src: 'Palm Tree 6 - Low Bushy Palm' },
   fan_palm: {
     cls: 'palm',
@@ -51,12 +72,26 @@ export const VEG_LIB = {
   cattail: { cls: 'shrub', src: 'Cattails 1 - Cattail Reeds' },
   reed_a: { cls: 'shrub', src: 'Reeds Pack 1 - Reed Plants Pack (reeds 1-3)' },
   reed_b: { cls: 'shrub', src: 'Reeds Pack 1 - Reed Plants Pack (reeds 4-5)' },
-  banyan: { cls: 'tree', src: 'Banyan Tree 2 - Large Banyan With Hanging Roots', r: 1.2 },
+  banyan: {
+    cls: 'tree',
+    src: 'Banyan Tree 2 - Large Banyan With Hanging Roots',
+    r: 1.2,
+  },
   banyan_b: { cls: 'tree', src: 'Banyan Tree 1 - Compact Banyan Tree', r: 0.6 },
-  liveoak_a: { cls: 'tree', src: 'Oak Tree 1 - Row Of Dense Oaks (1)', r: 0.5, hidden: 1 }, // crown off its trunk after the split: not placed
+  liveoak_a: {
+    cls: 'tree',
+    src: 'Oak Tree 1 - Row Of Dense Oaks (1)',
+    r: 0.5,
+    hidden: 1,
+  }, // crown off its trunk after the split: not placed
   liveoak_b: { cls: 'tree', src: 'Oak Tree 1 - Row Of Dense Oaks (2)', r: 0.5 },
   liveoak_c: { cls: 'tree', src: 'Oak Tree 1 - Row Of Dense Oaks (3)', r: 0.5 },
-  oak_gnarled: { cls: 'tree', dens: [3, 2], src: 'Oak Tree 3 - Gnarled Spreading Oak', r: 0.6 },
+  oak_gnarled: {
+    cls: 'tree',
+    dens: [3, 2],
+    src: 'Oak Tree 3 - Gnarled Spreading Oak',
+    r: 0.6,
+  },
   poinciana: {
     cls: 'tree',
     dens: [3, 2],
@@ -69,7 +104,11 @@ export const VEG_LIB = {
     src: 'Oak Tree 4 - Pair Of Pale-Green Oaks (2, red bloom recolor)',
     r: 0.35,
   },
-  poinciana_c: { cls: 'tree', src: 'Tree 1 - Fluffy Grey-Green Tree (red bloom recolor)', r: 0.4 },
+  poinciana_c: {
+    cls: 'tree',
+    src: 'Tree 1 - Fluffy Grey-Green Tree (red bloom recolor)',
+    r: 0.4,
+  },
   poinciana_hd1: {
     cls: 'tree',
     scale: 0.7,
@@ -88,7 +127,12 @@ export const VEG_LIB = {
     src: 'Royal Poinciana Tree 3 - Realistic HD Flamboyant Tree (variant 1740, wild; FBX LOD4)',
     r: 0.5,
   },
-  oak_flat: { cls: 'tree', dens: [2, 2], src: 'Oak Tree 2 - Low-Poly Flat-Card Oak', r: 0.45 },
+  oak_flat: {
+    cls: 'tree',
+    dens: [2, 2],
+    src: 'Oak Tree 2 - Low-Poly Flat-Card Oak',
+    r: 0.45,
+  },
   oak_pale_a: {
     cls: 'tree',
     dens: [3, 2],
@@ -121,8 +165,16 @@ export const VEG_LIB = {
     r: 0.3,
     shape: [0, 0.06, 0.9, 0.004],
   },
-  pine_a: { cls: 'tree', src: 'Tree Pack 1 - Low-Poly Forest Tree And Rock Pack (pine 1)', r: 0.3 },
-  pine_b: { cls: 'tree', src: 'Tree Pack 1 - Low-Poly Forest Tree And Rock Pack (pine 2)', r: 0.3 },
+  pine_a: {
+    cls: 'tree',
+    src: 'Tree Pack 1 - Low-Poly Forest Tree And Rock Pack (pine 1)',
+    r: 0.3,
+  },
+  pine_b: {
+    cls: 'tree',
+    src: 'Tree Pack 1 - Low-Poly Forest Tree And Rock Pack (pine 2)',
+    r: 0.3,
+  },
   pine_c: {
     cls: 'tree',
     src: 'Tree Pack 1 - Low-Poly Forest Tree And Rock Pack (pine 3)',
@@ -138,14 +190,37 @@ export const VEG_LIB = {
     src: 'Tree Pack 1 pine (3), regraded light feathery green: bald cypress',
     r: 0.3,
   },
-  bush_round: { cls: 'shrub', dens: [3, 2], cardS: 0.7, src: 'Shrub 1 - Round Green Cliff Shrub' },
-  bush_leafy: { cls: 'shrub', dens: [3, 2], cardS: 0.7, src: 'Shrub 6 - Low-Poly Leafy Bush' },
-  agave: { cls: 'shrub', src: 'Shrub 2 - Blue Agave Rosette', shape: [0, 0.02, 1.2, 0] },
+  bush_round: {
+    cls: 'shrub',
+    dens: [3, 2],
+    cardS: 0.7,
+    src: 'Shrub 1 - Round Green Cliff Shrub',
+  },
+  bush_leafy: {
+    cls: 'shrub',
+    dens: [3, 2],
+    cardS: 0.7,
+    src: 'Shrub 6 - Low-Poly Leafy Bush',
+  },
+  agave: {
+    cls: 'shrub',
+    src: 'Shrub 2 - Blue Agave Rosette',
+    shape: [0, 0.02, 1.2, 0],
+  },
   red_grass: { cls: 'shrub', src: 'Shrub 3 - Red Grass Cards' },
   fern_clump: { cls: 'shrub', src: 'Shrub 5 - Low-Poly Fern Clump' },
-  fern_a: { cls: 'shrub', src: 'Fern 1 - Four Lush Fern Plants With Alpha Cards (1)' },
-  fern_b: { cls: 'shrub', src: 'Fern 1 - Four Lush Fern Plants With Alpha Cards (2)' },
-  fern_c: { cls: 'shrub', src: 'Fern 1 - Four Lush Fern Plants With Alpha Cards (3)' },
+  fern_a: {
+    cls: 'shrub',
+    src: 'Fern 1 - Four Lush Fern Plants With Alpha Cards (1)',
+  },
+  fern_b: {
+    cls: 'shrub',
+    src: 'Fern 1 - Four Lush Fern Plants With Alpha Cards (2)',
+  },
+  fern_c: {
+    cls: 'shrub',
+    src: 'Fern 1 - Four Lush Fern Plants With Alpha Cards (3)',
+  },
   bougainvillea: {
     cls: 'shrub',
     dens: [3, 2],
@@ -188,9 +263,18 @@ export const VEG_LIB = {
     cls: 'shrub',
     src: 'Flower 2 - Flowering White Shrub (flowers dropped: dense green broadleaf shrub for hedges / sea grape layer)',
   },
-  flower_bush_a: { cls: 'shrub', src: 'Flower Bush 1 - Low-Poly Pink-Flower Bushes (1)' },
-  flower_bush_b: { cls: 'shrub', src: 'Flower Bush 1 - Low-Poly Pink-Flower Bushes (2)' },
-  tropical_bed: { cls: 'shrub', src: 'Foliage Set 1 - Tropical Fern And Palm Foliage' },
+  flower_bush_a: {
+    cls: 'shrub',
+    src: 'Flower Bush 1 - Low-Poly Pink-Flower Bushes (1)',
+  },
+  flower_bush_b: {
+    cls: 'shrub',
+    src: 'Flower Bush 1 - Low-Poly Pink-Flower Bushes (2)',
+  },
+  tropical_bed: {
+    cls: 'shrub',
+    src: 'Foliage Set 1 - Tropical Fern And Palm Foliage',
+  },
   potted_ficus: {
     cls: 'shrub',
     src: 'Potted Plant 1 - Rubber Plant In Clay Pot',
@@ -205,7 +289,10 @@ export const VEG_LIB = {
     src: 'Moss 1 - Round Moss Patches With Alpha Cards (the moss dome, flattened into a mound)',
     shape: [0, 0, 1.0, 0],
   },
-  grass_tuft_b: { cls: 'shrub', src: 'Grass Clump 1 - Medium Grass Clumps With Dry Variant (dry)' },
+  grass_tuft_b: {
+    cls: 'shrub',
+    src: 'Grass Clump 1 - Medium Grass Clumps With Dry Variant (dry)',
+  },
 };
 
 // per class: LOD bands handled by the callers; shader variation defaults (shape = [height (filled at load), bend, twist rad, droop])
@@ -237,11 +324,26 @@ export const CLS = {
 export const GROUPS = {
   royal: ['royal_palm'],
   coconut: ['coconut_palm', 'coconut_b', 'coconut_c', 'coconut_d'],
-  coconut_bent: ['bent_a', 'bent_b', 'bent_c', 'bent_d', 'bent_e', 'coconut_b', 'coconut_d'],
+  coconut_bent: [
+    'bent_a',
+    'bent_b',
+    'bent_c',
+    'bent_d',
+    'bent_e',
+    'coconut_b',
+    'coconut_d',
+  ],
   date: ['tropical_palm'], // the date palm model's fronds are flat paper cards: the feathery tropical palm stands in
   queen: ['tropical_palm'], // palm_yellow and date_palm (broad flat frond cards) read as paper: not placed
   sabal: ['sabal_palm', 'weathered_a', 'weathered_b'],
-  palm_mix: ['coconut_palm', 'coconut_c', 'tropical_palm', 'sabal_palm', 'fan_palm', 'weathered_a'],
+  palm_mix: [
+    'coconut_palm',
+    'coconut_c',
+    'tropical_palm',
+    'sabal_palm',
+    'fan_palm',
+    'weathered_a',
+  ],
   banyan: ['banyan', 'banyan_b'],
   liveoak: ['liveoak_b', 'liveoak_c', 'oak_gnarled'],
   oak: ['liveoak_b', 'liveoak_c', 'oak_gnarled', 'oak_pale_b'],
@@ -292,4 +394,8 @@ export const GROUP_ALIAS = {
   ferns: 'fern',
 };
 export const groupOf = (kind) =>
-  GROUPS[kind] ? kind : GROUP_ALIAS[kind] && GROUPS[GROUP_ALIAS[kind]] ? GROUP_ALIAS[kind] : null;
+  GROUPS[kind]
+    ? kind
+    : GROUP_ALIAS[kind] && GROUPS[GROUP_ALIAS[kind]]
+      ? GROUP_ALIAS[kind]
+      : null;

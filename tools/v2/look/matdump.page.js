@@ -1,6 +1,7 @@
 // r2-look: dump the materials of one object tree (name, type, color, map mean, roughness, metalness, clearcoat, alpha).
 window.__matDump = (root) => {
-  const s2l = (c) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+  const s2l = (c) =>
+    c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
   const cv = document.createElement('canvas');
   cv.width = cv.height = 32;
   const cx = cv.getContext('2d', { willReadFrequently: true });
@@ -54,7 +55,9 @@ window.__matDump = (root) => {
         mesh: o.name,
         name: m.name,
         type: m.type,
-        color: m.color ? [m.color.r, m.color.g, m.color.b].map((x) => +x.toFixed(3)) : null,
+        color: m.color
+          ? [m.color.r, m.color.g, m.color.b].map((x) => +x.toFixed(3))
+          : null,
         map: m.map ? m.map.name || 'map' : null,
         mapMean: mean(m.map),
         vc,

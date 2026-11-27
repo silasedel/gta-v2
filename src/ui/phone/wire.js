@@ -6,7 +6,13 @@
 // Contacts can react (the Hush Line lowers heat, Tiny's garage tab, staff morale, family replies).
 
 export const LIMITS = {
-  instant: { perTransfer: 5000, daily: 10000, fee: 0, label: 'Instant', arrives: 'Instantly' },
+  instant: {
+    perTransfer: 5000,
+    daily: 10000,
+    fee: 0,
+    label: 'Instant',
+    arrives: 'Instantly',
+  },
   wire: {
     perTransfer: 50000,
     daily: 100000,
@@ -98,7 +104,8 @@ export function createWire(game, data) {
     if (c.kind === 'hush') {
       const W = wanted();
       if (!W) return 'No heat on you right now. It will sit as credit.';
-      if (!W.evading) return 'They will not touch it while the police can see you.';
+      if (!W.evading)
+        return 'They will not touch it while the police can see you.';
       const p = hushPrice();
       return a + data.S.hushCredit >= p
         ? 'Lowers your wanted level by one star.'
@@ -131,12 +138,17 @@ export function createWire(game, data) {
         S.hushCredit = r2(S.hushCredit + a);
         const W = wanted();
         if (W && W.evading && hushLower())
-          return { reply: 'Consider it handled.', effect: 'Wanted level lowered' };
+          return {
+            reply: 'Consider it handled.',
+            effect: 'Wanted level lowered',
+          };
         if (W && !W.evading)
           return {
             reply: `Lose them first. ${fmt$(S.hushCredit, false)} sits with us until then.`,
           };
-        return { reply: `Noted. You have ${fmt$(S.hushCredit, false)} of credit with us.` };
+        return {
+          reply: `Noted. You have ${fmt$(S.hushCredit, false)} of credit with us.`,
+        };
       }
       case 'garage': {
         if (S.tinyTab > 0) {
@@ -148,7 +160,9 @@ export function createWire(game, data) {
               }
             : { reply: `Got it. You still owe me ${fmt$(S.tinyTab, false)}.` };
         }
-        return { reply: 'Appreciate it. Swing by and I will look at your ride.' };
+        return {
+          reply: 'Appreciate it. Swing by and I will look at your ride.',
+        };
       }
       case 'family':
         return {
@@ -168,11 +182,16 @@ export function createWire(game, data) {
         };
       case 'staff': {
         try {
-          const b = (game.business?.owned?.() || []).find((x) => x.id === c.bizId),
+          const b = (game.business?.owned?.() || []).find(
+              (x) => x.id === c.bizId,
+            ),
             s = b?.staff?.find((x) => x.id === c.staffId);
           if (s) {
             const wk = Math.max(1, (Number(s.wage) || 12) * 40);
-            s.morale = Math.min(1, (Number(s.morale) || 0.6) + Math.min(0.3, (a / wk) * 0.3));
+            s.morale = Math.min(
+              1,
+              (Number(s.morale) || 0.6) + Math.min(0.3, (a / wk) * 0.3),
+            );
           }
         } catch (e) {
           /* business gone */
@@ -191,7 +210,13 @@ export function createWire(game, data) {
   /** Send money. Returns { ok, reason, reasonText, entry, fee, confirmation, reply, effect, at }. */
   function send(c, amount, memo = '') {
     const q = quote(c, amount);
-    if (!q.ok) return { ok: false, reason: q.reason, reasonText: reasonText(q.reason), quote: q };
+    if (!q.ok)
+      return {
+        ok: false,
+        reason: q.reason,
+        reasonText: reasonText(q.reason),
+        quote: q,
+      };
     const before = r2(Number(game.bank.balance) || 0);
     memo = String(memo || '')
       .trim()
@@ -201,13 +226,16 @@ export function createWire(game, data) {
       accepts: ['bank'],
       to: c.name,
       category: 'wire',
-      memo: memo || (q.kind === 'wire' ? 'Wire transfer' : 'Sent with Instant Pay'),
+      memo:
+        memo || (q.kind === 'wire' ? 'Wire transfer' : 'Sent with Instant Pay'),
     });
     if (!r?.ok)
       return {
         ok: false,
         reason: r?.reason === 'insufficient' ? 'insufficient' : 'failed',
-        reasonText: reasonText(r?.reason === 'insufficient' ? 'insufficient' : 'failed'),
+        reasonText: reasonText(
+          r?.reason === 'insufficient' ? 'insufficient' : 'failed',
+        ),
         quote: q,
       };
     let feeEntry = null;
@@ -279,5 +307,14 @@ export function createWire(game, data) {
     };
   }
 
-  return { LIMITS, quote, send, usage, reasonText, hushPrice, hushLower, kindOf };
+  return {
+    LIMITS,
+    quote,
+    send,
+    usage,
+    reasonText,
+    hushPrice,
+    hushLower,
+    kindOf,
+  };
 }

@@ -13,7 +13,8 @@
     r = game.renderer;
   const SHAPE = {};
   try {
-    for (const [k, v] of Object.entries(R.ShapeType)) if (typeof v === 'number') SHAPE[v] = k;
+    for (const [k, v] of Object.entries(R.ShapeType))
+      if (typeof v === 'number') SHAPE[v] = k;
   } catch (e) {
     /* */
   }
@@ -52,7 +53,9 @@
           const tr = c.translation();
           let src = '';
           try {
-            src = JSON.stringify(game.city?.colliderSourceAt?.(tr.x, tr.z, 1)?.slice?.(0, 3) || '');
+            src = JSON.stringify(
+              game.city?.colliderSourceAt?.(tr.x, tr.z, 1)?.slice?.(0, 3) || '',
+            );
           } catch (e) {
             /* */
           }
@@ -63,7 +66,13 @@
             verts,
             extra,
             sensor: c.isSensor(),
-            body: b ? (b.isFixed() ? 'fixed' : b.isKinematic() ? 'kin' : 'dyn') : 'none',
+            body: b
+              ? b.isFixed()
+                ? 'fixed'
+                : b.isKinematic()
+                  ? 'kin'
+                  : 'dyn'
+              : 'none',
             at: [+tr.x.toFixed(1), +tr.y.toFixed(1), +tr.z.toFixed(1)],
             src: src.slice(0, 160),
             ud: JSON.stringify(b?.userData || c.userData || '').slice(0, 120),
@@ -105,7 +114,8 @@
       mats = new Set();
     game.scene.traverse((o) => {
       if (!o.material) return;
-      for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m) mats.add(m);
+      for (const m of Array.isArray(o.material) ? o.material : [o.material])
+        if (m) mats.add(m);
     });
     const sig = new Map();
     let obcNoKey = 0;
@@ -117,14 +127,25 @@
       const pk = p ? p.id : -1;
       let e = byProg.get(pk);
       if (!e)
-        byProg.set(pk, (e = { n: 0, name: p ? p.name : 'none', type: m.type, names: new Set() }));
+        byProg.set(
+          pk,
+          (e = {
+            n: 0,
+            name: p ? p.name : 'none',
+            type: m.type,
+            names: new Set(),
+          }),
+        );
       e.n++;
       if (e.names.size < 6) e.names.add(m.name || '?');
       if (
         m.onBeforeCompile &&
-        m.onBeforeCompile.toString() !== THREE.Material.prototype.onBeforeCompile.toString()
+        m.onBeforeCompile.toString() !==
+          THREE.Material.prototype.onBeforeCompile.toString()
       ) {
-        const own = m.customProgramCacheKey !== THREE.Material.prototype.customProgramCacheKey;
+        const own =
+          m.customProgramCacheKey !==
+          THREE.Material.prototype.customProgramCacheKey;
         if (!own) {
           obcNoKey++;
           const k = (m.name || m.type).replace(/[0-9]+/g, '#').slice(0, 40);
@@ -242,7 +263,8 @@
       let p = o.parent;
       while (p && p !== root && !p.name) p = p.parent;
       const k = (p && p !== root ? p.name + '/' : '') + n;
-      names[k.replace(/[0-9]+/g, '#')] = (names[k.replace(/[0-9]+/g, '#')] || 0) + 1;
+      names[k.replace(/[0-9]+/g, '#')] =
+        (names[k.replace(/[0-9]+/g, '#')] || 0) + 1;
     }
     window.__r2moved = new Set(moved);
     return {
@@ -261,7 +283,8 @@
       const mv = window.__r2moved || new Set();
       // an object stays live if it, or anything under it, moved (its children's world matrices depend on it)
       const live = new Set();
-      for (const o of mv) for (let p = o; p && p !== root; p = p.parent) live.add(p);
+      for (const o of mv)
+        for (let p = o; p && p !== root; p = p.parent) live.add(p);
       root.traverse((o) => {
         if (o === root || live.has(o) || !o.matrixAutoUpdate) return;
         o.updateMatrix();
@@ -350,8 +373,9 @@
       if (!o.isInstancedMesh) {
         plain++;
         plainTri +=
-          (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position?.count || 0) /
-          3;
+          (o.geometry.index
+            ? o.geometry.index.count
+            : o.geometry.attributes.position?.count || 0) / 3;
         return;
       }
       n++;
@@ -373,7 +397,9 @@
         const k = (
           (o.name || o.parent?.name || '?') +
           ' | ' +
-          (Array.isArray(o.material) ? 'multi' : o.material?.name || o.material?.type)
+          (Array.isArray(o.material)
+            ? 'multi'
+            : o.material?.name || o.material?.type)
         )
           .replace(/[0-9]+/g, '#')
           .slice(0, 70);
@@ -390,6 +416,15 @@
         .slice(0, 25),
     };
   }
-  window.__r2q = { colliders, kccBlame, stream, programs, movers, freeze, bodies, instCensus };
+  window.__r2q = {
+    colliders,
+    kccBlame,
+    stream,
+    programs,
+    movers,
+    freeze,
+    bodies,
+    instCensus,
+  };
   return 'probe installed';
 })();

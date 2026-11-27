@@ -23,7 +23,8 @@ const [AX, AZ] = String(o.at || '407,-110')
 function attribute(prof, root) {
   const byId = new Map(prof.nodes.map((n) => [n.id, n]));
   const parent = new Map();
-  for (const n of prof.nodes) for (const c of n.children || []) parent.set(c, n.id);
+  for (const n of prof.nodes)
+    for (const c of n.children || []) parent.set(c, n.id);
   const incl = new Map();
   for (let i = 0; i < prof.samples.length; i++) {
     const dt = (prof.timeDeltas[i] || 0) / 1000;
@@ -39,7 +40,8 @@ function attribute(prof, root) {
       id = parent.get(id);
     }
     if (!under) continue;
-    for (const name of new Set(chain)) incl.set(name, (incl.get(name) || 0) + dt);
+    for (const name of new Set(chain))
+      incl.set(name, (incl.get(name) || 0) + dt);
   }
   return [...incl].sort((a, b) => b[1] - a[1]);
 }
@@ -64,5 +66,6 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 600 }, async (b) => {
   console.log('stream', st);
   const top = attribute(prof, 'runJobs');
   console.log('inclusive ms under runJobs (top 45):');
-  for (const [name, ms] of top.slice(0, 45)) console.log(String(Math.round(ms)).padStart(7), name);
+  for (const [name, ms] of top.slice(0, 45))
+    console.log(String(Math.round(ms)).padStart(7), name);
 });

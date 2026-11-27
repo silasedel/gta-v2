@@ -35,10 +35,16 @@ export function classifyGpu(s) {
     )
   )
     return 'good';
-  if (/RTX|GTX\s*16|GTX\s*10[6-8]0|RX\s*[45][6-9]0|RX\s*5[5-7]00|RX\s*6[45]00|Arc/i.test(s))
+  if (
+    /RTX|GTX\s*16|GTX\s*10[6-8]0|RX\s*[45][6-9]0|RX\s*5[5-7]00|RX\s*6[45]00|Arc/i.test(
+      s,
+    )
+  )
     return 'mid';
-  if (/Iris Xe|Radeon(\(TM\))? Graphics|Vega \d|680M|780M|890M/i.test(s)) return 'mid-low';
-  if (/Intel|UHD|HD Graphics|Mali|Adreno|GTX\s*(9|7)\d0|MX\d/i.test(s)) return 'low';
+  if (/Iris Xe|Radeon(\(TM\))? Graphics|Vega \d|680M|780M|890M/i.test(s))
+    return 'mid-low';
+  if (/Intel|UHD|HD Graphics|Mali|Adreno|GTX\s*(9|7)\d0|MX\d/i.test(s))
+    return 'low';
   return 'unknown';
 }
 
@@ -47,7 +53,9 @@ function gpuString(renderer) {
     const gl = renderer.getContext();
     const dbg = gl.getExtension('WEBGL_debug_renderer_info');
     return String(
-      dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER) || '',
+      dbg
+        ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)
+        : gl.getParameter(gl.RENDERER) || '',
     );
   } catch (e) {
     return '';
@@ -57,10 +65,17 @@ function gpuString(renderer) {
 // GPU benchmark: a fixed fragment workload (16 dependent texture taps + ALU, the shape of the game's post and lit passes)
 // drawn into a 1920x1080 half-float target, several passes per round, a 1-pixel readPixels after each round to wait for
 // the GPU (gl.finish() does not wait under ANGLE-Metal). Returns the median ms per full-screen pass.
-export async function runBench(renderer, THREE, { rounds = 9, passes = 6, budgetMs = 3500 } = {}) {
+export async function runBench(
+  renderer,
+  THREE,
+  { rounds = 9, passes = 6, budgetMs = 3500 } = {},
+) {
   const W = 1920,
     H = 1080;
-  const rtA = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, depthBuffer: false });
+  const rtA = new THREE.WebGLRenderTarget(W, H, {
+    type: THREE.HalfFloatType,
+    depthBuffer: false,
+  });
   const rtB = rtA.clone();
   const noise = new THREE.DataTexture(
     new Uint8Array(256 * 256 * 4).map((_, i) => (i * 2654435761) >>> 24),
@@ -70,7 +85,11 @@ export async function runBench(renderer, THREE, { rounds = 9, passes = 6, budget
   noise.wrapS = noise.wrapT = THREE.RepeatWrapping;
   noise.needsUpdate = true;
   const mat = new THREE.ShaderMaterial({
-    uniforms: { tPrev: { value: null }, tNoise: { value: noise }, uT: { value: 0 } },
+    uniforms: {
+      tPrev: { value: null },
+      tNoise: { value: noise },
+      uT: { value: 0 },
+    },
     vertexShader:
       'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
     fragmentShader: `uniform sampler2D tPrev; uniform sampler2D tNoise; uniform float uT; varying vec2 vUv;
@@ -155,17 +174,23 @@ export function pickTier(gpuClass, benchMs) {
   let byBench = null;
   if (Number.isFinite(benchMs) && benchMs > 0) {
     const k = benchMs / REF_MS;
-    byBench = k <= ULTRA ? 'top' : k <= GOOD ? 'good' : k <= MID ? 'mid' : 'low';
+    byBench =
+      k <= ULTRA ? 'top' : k <= GOOD ? 'good' : k <= MID ? 'mid' : 'low';
   }
   // the benchmark decides; the renderer string only breaks ties / covers a failed benchmark, and never lifts a slow
   // benchmark above 'mid' (shared GPUs, thermal throttling)
   let tier =
     byBench ||
-    { good: 'good', mid: 'mid', 'mid-low': 'mid', low: 'low', unknown: 'mid' }[gpuClass] ||
+    { good: 'good', mid: 'mid', 'mid-low': 'mid', low: 'low', unknown: 'mid' }[
+      gpuClass
+    ] ||
     'mid';
-  if (byBench === 'top' && gpuClass !== 'good' && gpuClass !== 'unknown') tier = 'good';
+  if (byBench === 'top' && gpuClass !== 'good' && gpuClass !== 'unknown')
+    tier = 'good';
   if (gpuClass === 'low' && (tier === 'top' || tier === 'good')) tier = 'mid';
-  const preset = { top: 'ultra', good: 'high', mid: 'medium', low: 'low' }[tier];
+  const preset = { top: 'ultra', good: 'high', mid: 'medium', low: 'low' }[
+    tier
+  ];
   return { tier, preset, ...PRESET_TARGETS[preset] };
 }
 
@@ -210,7 +235,9 @@ export async function initV2(game) {
     }
     let manual = false;
     try {
-      manual = !!JSON.parse(localStorage.getItem('portsolana.v2.quality') || 'null')?.manual;
+      manual = !!JSON.parse(
+        localStorage.getItem('portsolana.v2.quality') || 'null',
+      )?.manual;
     } catch (e) {
       /* */
     }

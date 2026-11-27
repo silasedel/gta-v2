@@ -43,10 +43,9 @@ let saved = 0,
 // 1. stale Miami builds
 try {
   const mi = path.join(DIR, 'assets/miami');
-  const cur = JSON.parse(fs.readFileSync(path.join(mi, 'world.json'), 'utf8')).dir?.replace(
-    /\/$/,
-    '',
-  );
+  const cur = JSON.parse(
+    fs.readFileSync(path.join(mi, 'world.json'), 'utf8'),
+  ).dir?.replace(/\/$/, '');
   if (cur)
     for (const e of fs.readdirSync(mi)) {
       if (/^b\d{8}-\d{6}$/.test(e) && e !== cur) {
@@ -77,4 +76,6 @@ for (const f of walk(DIR)) {
     n++;
   }
 }
-console.log(`  compress: ${n} JSON files minified, ${(saved / 1048576).toFixed(1)} MiB saved`);
+console.log(
+  `  compress: ${n} JSON files minified, ${(saved / 1048576).toFixed(1)} MiB saved`,
+);

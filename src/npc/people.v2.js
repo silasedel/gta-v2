@@ -35,10 +35,11 @@ import { createSignals, createSpots, createGovernor } from './streetlife.js';
 import { walkGround, obstacleSteer, carYield, crossWait } from './walk.js';
 import { makeTowel } from './beachTowel.js';
 const TOWEL_PAL = [
-  0xe07f68, 0x2f8a86, 0xf0ede6, 0xe8d78a, 0x9cc1de, 0xb8a8d2, 0xe6b3b5, 0x3b6fb6, 0xf2a541,
-  0x5fb49c,
+  0xe07f68, 0x2f8a86, 0xf0ede6, 0xe8d78a, 0x9cc1de, 0xb8a8d2, 0xe6b3b5,
+  0x3b6fb6, 0xf2a541, 0x5fb49c,
 ];
-import { GROUP_THEMES, groupMate, pickTheme } from './people/groups.js';
+import { GROUP_THEMES, famOf, groupMate, pickTheme } from './people/groups.js';
+import { NPC20 } from './people/casting.js';
 
 export const order = 120;
 
@@ -49,7 +50,10 @@ export async function initV2(game) {
   const hour = () => (((game.timeOfDay ?? 14) % 24) + 24) % 24;
   const weather = () => {
     const w = game.weather;
-    const k = typeof w === 'string' ? w : w?.kind || w?.type || w?.current || w?.state || 'clear';
+    const k =
+      typeof w === 'string'
+        ? w
+        : w?.kind || w?.type || w?.current || w?.state || 'clear';
     return String(k).toLowerCase();
   };
   const districtAt = (x, z) => {
@@ -152,10 +156,19 @@ export async function initV2(game) {
       nightlife: { service: 0.6, none: 0.6 },
     };
     for (let k = 0; k < 7; k++) {
-      const p = personForPlace({ zone: zk, district, hour: h, gender: entry.gender });
+      const p = personForPlace({
+        zone: zk,
+        district,
+        hour: h,
+        gender: entry.gender,
+      });
       const kind = p.id.jobDef?.kind || 'none';
       const fitTable = KIND_FIT[entry.zone];
-      const jobFit = fitTable ? fitTable[kind] || -0.8 : kind === 'office' ? -0.3 : 0.3;
+      const jobFit = fitTable
+        ? fitTable[kind] || -0.8
+        : kind === 'office'
+          ? -0.3
+          : 0.3;
       const s = raceFit(p.id, entry) + jobFit + Math.random() * 0.05;
       if (s > bs) {
         bs = s;
@@ -172,7 +185,8 @@ export async function initV2(game) {
       noCarry: act !== 'walk',
     };
     let L = null;
-    for (let salt = 0; salt < 4 && !L; salt++) L = makeLook(id, ctx, [entry], null, salt);
+    for (let salt = 0; salt < 4 && !L; salt++)
+      L = makeLook(id, ctx, [entry], null, salt);
     if (!L) {
       audit.lookFailed++;
       return;
@@ -190,7 +204,11 @@ export async function initV2(game) {
         /* */
       }
     }
-    const mood = moodToday(id, Math.floor((game.clock?.elapsed ?? 0) / 1440), weather());
+    const mood = moodToday(
+      id,
+      Math.floor((game.clock?.elapsed ?? 0) / 1440),
+      weather(),
+    );
     ped.identity = id;
     ped.look = L;
     ped.applied = applied;
@@ -224,7 +242,8 @@ export async function initV2(game) {
         o !== ped &&
         o.active &&
         o.sig &&
-        o.sig.split('|').slice(0, 3).join('|') === sig.split('|').slice(0, 3).join('|')
+        o.sig.split('|').slice(0, 3).join('|') ===
+          sig.split('|').slice(0, 3).join('|')
       )
         audit.dupInView++;
     roster.set(ped, id);
@@ -247,9 +266,16 @@ export async function initV2(game) {
     const src = ev.src === 'crash' ? 'crash' : 'shot';
     let r = chooseReaction(id, { src, d: ev.d, phone: id.ageGroup !== 'kid' });
     // r7-react (police agent, REQUESTS #5): only call 911 about something the player did; police fire / NPC crashes -> flee or watch
-    if (r === 'call911' && ev.byPlayer === false) r = ev.d < 15 ? 'flee' : 'crowd';
-    const band = id.traits.courage < 0.33 ? 'low' : id.traits.courage < 0.66 ? 'mid' : 'high';
-    ((reactStats[ev.src] ||= {})[band] ||= {})[r] = (reactStats[ev.src][band][r] || 0) + 1;
+    if (r === 'call911' && ev.byPlayer === false)
+      r = ev.d < 15 ? 'flee' : 'crowd';
+    const band =
+      id.traits.courage < 0.33
+        ? 'low'
+        : id.traits.courage < 0.66
+          ? 'mid'
+          : 'high';
+    ((reactStats[ev.src] ||= {})[band] ||= {})[r] =
+      (reactStats[ev.src][band][r] || 0) + 1;
     ped.lastSrc = ev.src;
     return r;
   }
@@ -275,7 +301,10 @@ export async function initV2(game) {
       gender: 'm',
       vehicle: P.state?.inVehicle ? v?.def?.name || v?.name || 'car' : null,
       vehicleColor: v?.colorName || null,
-      weapon: P.weapon && !/fist|unarmed|none/.test(P.weapon) ? String(P.weapon) : null,
+      weapon:
+        P.weapon && !/fist|unarmed|none/.test(P.weapon)
+          ? String(P.weapon)
+          : null,
       heading,
     };
   }
@@ -321,20 +350,40 @@ export async function initV2(game) {
   function say(ped, situation, ctx = {}) {
     const id = ped?.identity;
     if (!id || !ped.active || ped.dead) return null;
+    // no ambient chatter bubbles over a story cutscene
+    if (game.story?.cutscenes?.active && !ctx.force) return null;
     const t = now();
     if (ped.sayT && t - ped.sayT < (ctx.force ? 1.5 : 7)) return null;
     const cam = game.camera?.position;
-    if (cam && Math.hypot(ped.pos.x - cam.x, ped.pos.z - cam.z) > (ctx.far ? 45 : 32)) return null;
+    if (
+      cam &&
+      Math.hypot(ped.pos.x - cam.x, ped.pos.z - cam.z) > (ctx.far ? 45 : 32)
+    )
+      return null;
     if (!ctx.force && t - lastGlobal < 0.7) return null;
-    const text = pickLine(id, situation, ctx);
+    // a recorded line in the person's voice (src/audio/voice.v2.js plays it); else the text bank
+    const voiced = game.voice?.ambient(ped, situation, ctx);
+    const text = voiced?.text || pickLine(id, situation, ctx);
     if (!text) return null;
     ped.sayT = t;
     lastGlobal = t;
-    lineLog.push({ t: Math.round(t), who: id.name, voice: id.voice, situation, text });
+    lineLog.push({
+      t: Math.round(t),
+      who: id.name,
+      voice: id.voice,
+      situation,
+      text,
+    });
     if (lineLog.length > 200) lineLog.shift();
     bubble(ped, text);
     try {
-      game.emit?.('pedLine', { ped, text, situation, voice: id.voice, name: id.name });
+      game.emit?.('pedLine', {
+        ped,
+        text,
+        situation,
+        voice: id.voice,
+        name: id.name,
+      });
     } catch (e) {
       /* */
     }
@@ -361,7 +410,11 @@ export async function initV2(game) {
       el.style.opacity = '1';
     });
     if (ped.isPlayer) el.style.background = 'rgba(255,214,120,0.95)';
-    bubbles.push({ el, ped, until: t + (ms ? ms / 1000 : 2.2 + text.length * 0.045) });
+    bubbles.push({
+      el,
+      ped,
+      until: t + (ms ? ms / 1000 : 2.2 + text.length * 0.045),
+    });
   }
   function voiceLine(ped, kind) {
     const m = {
@@ -415,7 +468,11 @@ export async function initV2(game) {
         }
         if (!(b.losT > t)) {
           b.losT = t + 0.25;
-          const head = _bh.set(p.pos.x, p.pos.y + (p.look?.height || 1.75) - 0.1, p.pos.z);
+          const head = _bh.set(
+            p.pos.x,
+            p.pos.y + (p.look?.height || 1.75) - 0.1,
+            p.pos.z,
+          );
           b.seen = hasLOS(game, cam.position, head) && !inBush(head);
         }
         if (!b.seen) {
@@ -423,7 +480,9 @@ export async function initV2(game) {
           continue;
         }
       }
-      _hp.set(p.pos.x, p.pos.y + (p.look?.height || 1.75) + 0.32, p.pos.z).project(cam);
+      _hp
+        .set(p.pos.x, p.pos.y + (p.look?.height || 1.75) + 0.32, p.pos.z)
+        .project(cam);
       if (_hp.z > 1 || Math.abs(_hp.x) > 1.1 || Math.abs(_hp.y) > 1.1) {
         b.el.style.display = 'none';
         continue;
@@ -454,7 +513,12 @@ export async function initV2(game) {
     for (const p of nearPeds(pos, 16)) {
       const T = p.identity.traits;
       p.lookUntil = now() + 2.5;
-      if (p.state === 'walk' || p.state === 'talk' || p.state === 'bench' || p.state === 'lean') {
+      if (
+        p.state === 'walk' ||
+        p.state === 'talk' ||
+        p.state === 'bench' ||
+        p.state === 'lean'
+      ) {
         if (T.temper > 0.66 && T.courage > 0.5) {
           p.state = 'argue';
           p.argueT = 2.5 + T.temper * 2;
@@ -470,14 +534,24 @@ export async function initV2(game) {
     }
   }
   try {
-    game.on?.('honk', (e) => honk(e?.position || e?.pos || game.player?.position));
-    game.on?.('horn', (e) => honk(e?.position || e?.pos || game.player?.position));
+    game.on?.('honk', (e) =>
+      honk(e?.position || e?.pos || game.player?.position),
+    );
+    game.on?.('horn', (e) =>
+      honk(e?.position || e?.pos || game.player?.position),
+    );
   } catch (e) {
     /* */
   }
   let honkCd = 0;
   addEventListener('keydown', (e) => {
-    if (e.code !== 'KeyH' || e.repeat || !game.player?.state?.inVehicle || now() < honkCd) return;
+    if (
+      e.code !== 'KeyH' ||
+      e.repeat ||
+      !game.player?.state?.inVehicle ||
+      now() < honkCd
+    )
+      return;
     honkCd = now() + 0.6;
     honk(game.player.position);
   });
@@ -502,12 +576,18 @@ export async function initV2(game) {
       const fx = Math.sin(P.heading || 0),
         fz = Math.cos(P.heading || 0);
       for (const p of nearPeds(pp, 14)) {
-        if (p.sawWeapon || !['walk', 'talk', 'bench', 'lean', 'dance', 'garden'].includes(p.state))
+        if (
+          p.sawWeapon ||
+          !['walk', 'talk', 'bench', 'lean', 'dance', 'garden'].includes(
+            p.state,
+          )
+        )
           continue;
         const dx = pp.x - p.pos.x,
           dz = pp.z - p.pos.z,
           d = Math.hypot(dx, dz) || 1;
-        const facing = (Math.sin(p.heading) * dx + Math.cos(p.heading) * dz) / d;
+        const facing =
+          (Math.sin(p.heading) * dx + Math.cos(p.heading) * dz) / d;
         if (facing < -0.2 && d > 4) continue; // behind them
         p.sawWeapon = true;
         if (P.aiming && facing > 0.3)
@@ -534,7 +614,13 @@ export async function initV2(game) {
           ][r] || 0);
         p.lastSrc = 'weapon';
         if (r !== 'ignore')
-          p.pending = { react: r, x: pp.x, z: pp.z, t: 0.2 + Math.random() * 0.5, src: 'weapon' };
+          p.pending = {
+            react: r,
+            x: pp.x,
+            z: pp.z,
+            t: 0.2 + Math.random() * 0.5,
+            src: 'weapon',
+          };
         say(p, 'weapon', { force: true });
       }
       void fx;
@@ -552,10 +638,13 @@ export async function initV2(game) {
         const worn = (v.health ?? 1000) < 500 || (v.damage ?? 0) > 0.5;
         const praise =
           !worn &&
-          Math.random() < 0.35 + T.kindness * 0.4 - (p.identity.voice === 'snob' ? 0.4 : 0);
+          Math.random() <
+            0.35 + T.kindness * 0.4 - (p.identity.voice === 'snob' ? 0.4 : 0);
         if (
           Math.random() < 0.25 + T.talk * 0.5 &&
-          say(p, praise ? 'carPraise' : 'carInsult', { car: v.def?.kind || v.def?.class || 'car' })
+          say(p, praise ? 'carPraise' : 'carInsult', {
+            car: v.def?.kind || v.def?.class || 'car',
+          })
         )
           carT = now() + 14;
         else carT = now() + 4;
@@ -573,7 +662,11 @@ export async function initV2(game) {
       } else if (near.length) {
         const w = weather(),
           h = hour();
-        const sit = /rain|storm|shower/.test(w) ? 'rain' : h >= 11 && h < 17 ? 'heat' : null;
+        const sit = /rain|storm|shower/.test(w)
+          ? 'rain'
+          : h >= 11 && h < 17
+            ? 'heat'
+            : null;
         const p = near[(Math.random() * near.length) | 0];
         if (sit && Math.random() < 0.35) say(p, sit);
       }
@@ -582,9 +675,11 @@ export async function initV2(game) {
 
   // ---------------------------------------------------------------- far tier: instanced crowd on the sidewalks
   const NAV = peds._nav || null;
-  // smart-peds (Nov 19): curb waits for a clear road, building-aware doors, purposeful stops. ?pedsmart=0 = before
-  // off by default until it has been verified in game (Nov 19); ?pedsmart=1 turns it on
-  const SMART = typeof location !== 'undefined' && /[?&]pedsmart=1/.test(location.search);
+  // smart-peds (Nov 19): curb waits for a clear road, building-aware doors, purposeful stops
+  // on by default since Nov 20 round 3 (A/B in docs/v2/reports/npcs-nov20-smart*.json); '?pedsmart=0' = off
+  const SMART = !(
+    typeof location !== 'undefined' && /[?&]pedsmart=0\b/.test(location.search)
+  );
   const SPACE = NAV?.space || null; // r6-walk: everybody on foot in one spatial hash (src/npc/walk.js)
   let crowd = null;
   // the far tier wears the user's own people (src/npc/people/farCrowd.js: each person's LOD2 mesh, GPU-skinned by the
@@ -611,10 +706,17 @@ export async function initV2(game) {
     }
   }
   const walkers = [];
+  const TOWEL_FIT = !/[?&]towelfit=0\b/.test(location.search);
   let towelN = 0,
     lastTowelT = -1e9;
   // playtest: "too few people" -> 240 at full street density (was 170); people fade (dithered) instead of popping
-  const crowdCfg = { target: 240, near: 30, far: 185, enabled: true, fadeRate: 2.0 };
+  const crowdCfg = {
+    target: 240,
+    near: 30,
+    far: 185,
+    enabled: true,
+    fadeRate: 2.0,
+  };
   if (crowd) {
     crowd.setBands(0, 0.01, crowdCfg.far - 18, crowdCfg.far);
   }
@@ -660,7 +762,8 @@ export async function initV2(game) {
   // r3-people: the renderer's own rain state (src/world/env/weather.v2.js: rain / wetness 0..1), the kind string as fallback
   const rainy = () => {
     const w = game.weather;
-    if (w && typeof w.rain === 'number') return w.rain > 0.12 || (w.wetness || 0) > 0.45;
+    if (w && typeof w.rain === 'number')
+      return w.rain > 0.12 || (w.wetness || 0) > 0.45;
     return /rain|storm|shower/.test(weather());
   };
   // far tier wears the user's people (src/npc/people/cast.js palettes: skin, top, bottom, hair, shoes, sleeve and leg cut)
@@ -671,7 +774,11 @@ export async function initV2(game) {
     try {
       const avoid = new Set();
       for (const w of walkers)
-        if (w.look?.personId && Math.abs(w.pos.x - pos.x) < 45 && Math.abs(w.pos.z - pos.z) < 45)
+        if (
+          w.look?.personId &&
+          Math.abs(w.pos.x - pos.x) < 45 &&
+          Math.abs(w.pos.z - pos.z) < 45
+        )
           avoid.add(w.look.personId);
       const zn = NAV ? NAV.zoneAt(pos.x, pos.z) : 'residential';
       const p = cast.farPerson(
@@ -707,7 +814,12 @@ export async function initV2(game) {
             : 3
           : Math.min(1, base.hairStyle ?? 1),
         bust: f ? Math.max(0.6, base.bust || 0.8) : 0,
-        girth: p.build === 'heavy' ? 1.25 : f ? Math.min(base.girth ?? 1, 1.05) : base.girth,
+        girth:
+          p.build === 'heavy'
+            ? 1.25
+            : f
+              ? Math.min(base.girth ?? 1, 1.05)
+              : base.girth,
       };
     } catch (e) {
       return base;
@@ -726,16 +838,20 @@ export async function initV2(game) {
   }
   // gait: stride length follows leg swing and body height, cadence follows speed, so feet plant without sliding
   const STRIDE_REF = 1.41; // meters per full cycle of the crowd walk at amp 1 for a 1.75 m person
+  // one result object, reused (Nov 20 r3 pooling): every caller reads cadence / amp at once and keeps nothing
+  const _gait = { cadence: 0, amp: 1 };
   function gaitFor(w, v = w.speed) {
     const sc = (w.look?.height || 1.75) / 1.75;
     const amp = clamp(0.78 + 0.3 * (v / 1.35), 0.8, 1.15) * (w.ampJit || 1);
     const stride = STRIDE_REF * amp * sc;
-    const cadence = (Math.PI * 2 * v) / stride;
-    return { cadence, amp };
+    _gait.cadence = (Math.PI * 2 * v) / stride;
+    _gait.amp = amp;
+    return _gait;
   }
   const _fwd = new THREE.Vector3();
   const _rayO = { x: 0, y: 0, z: 0 };
   const _rayD = { x: 0, y: -1, z: 0 };
+  let _sRay = null;
   function surfaceY(x, z, hint) {
     try {
       const R = game.RAPIER;
@@ -746,8 +862,13 @@ export async function initV2(game) {
       _rayO.x = x;
       _rayO.y = hint + 3;
       _rayO.z = z;
+      if (!_sRay) _sRay = new R.Ray(_rayO, _rayD);
+      else {
+        _sRay.origin = _rayO;
+        _sRay.dir = _rayD;
+      }
       const hit = W.castRay(
-        new R.Ray(_rayO, _rayD),
+        _sRay,
         8,
         true,
         R.QueryFilterFlags.EXCLUDE_DYNAMIC |
@@ -773,18 +894,26 @@ export async function initV2(game) {
       bestDot = -2;
     const wet = rainy(); // r3-people: no sunbathers in the rain, far fewer people on the beach at all
     if (beachy && wet && Math.random() < 0.7) return false;
-    const lounger = beachy && !wet && NAV.sandPoint && Math.random() < 0.6;
-    const shoreWalker = beachy && NAV.sandPoint && !lounger && Math.random() < 0.6;
+    // daily schedules: sunbathers only while the sun is up (the beach empties at night)
+    const hh = hour();
+    const sunUp = hh >= 8 && hh < 18.5;
+    const lounger =
+      beachy && !wet && sunUp && NAV.sandPoint && Math.random() < 0.6;
+    const shoreWalker =
+      beachy && NAV.sandPoint && !lounger && Math.random() < 0.6;
     for (let k = 0; k < 3; k++) {
       const r =
-        crowdCfg.near + 12 + Math.pow(Math.random(), 1.4) * (crowdCfg.far - crowdCfg.near - 25);
+        crowdCfg.near +
+        12 +
+        Math.pow(Math.random(), 1.4) * (crowdCfg.far - crowdCfg.near - 25);
       const q = lounger
         ? NAV.sandPoint(cam, r)
         : shoreWalker
           ? NAV.sandPoint(cam, r, true)
           : NAV.sidewalkNear(cam, r);
       if (!q) continue;
-      if (NAV.spotOK && !lounger && !shoreWalker && !NAV.spotOK(q.x, q.z)) continue; // never on a carriageway, highway, bridge or deck, never in an open field
+      if (NAV.spotOK && !lounger && !shoreWalker && !NAV.spotOK(q.x, q.z))
+        continue; // never on a carriageway, highway, bridge or deck, never in an open field
       if (SPACE && SPACE.occupied(q.x, q.z, 0.9)) continue; // r6-walk: never inside somebody
       // r3-people (user, item 30): never appear in plain sight (the fade-in band at the far edge excepted)
       if (
@@ -882,7 +1011,13 @@ export async function initV2(game) {
       ]; // no volleyball players
       const pose = LP[(Math.random() * LP.length) | 0];
       w.pose = pose;
-      crowd.setPose(i, pose, pose === POSE.talk || pose === POSE.volley ? 2.2 : 1, w.phase, 1);
+      crowd.setPose(
+        i,
+        pose,
+        pose === POSE.talk || pose === POSE.volley ? 2.2 : 1,
+        w.phase,
+        1,
+      );
       crowd.setTransform(
         i,
         w.pos.x,
@@ -905,12 +1040,20 @@ export async function initV2(game) {
         const sd = (i * 7919 + walkers.length) >>> 0,
           gy0 = w.gy,
           tnow = performance.now();
+        // Nov 20 (user: beach people "through the towel"): the towel lies under the body, not under the pose origin. Same
+        // offsets as the near-tier sunbathers (peds.js): lying = the towel runs from past the head to the heels (0.42 m
+        // behind the origin), sitting = from behind the buttocks to past the feet (0.15 m ahead). The person rests on the
+        // towel top, not in the sand under it. ?towelfit=0 = old.
+        const lying = pose === POSE.lie || pose === POSE.lieFront;
+        const tOff = TOWEL_FIT ? (lying ? -0.42 : 0.15) : 0;
+        const tx = w.pos.x + Math.sin(w.heading) * tOff,
+          tz = w.pos.z + Math.cos(w.heading) * tOff;
         let towel;
         if (tnow - lastTowelT > 14) {
           lastTowelT = tnow;
           towel = makeTowel(
-            w.pos.x,
-            w.pos.z,
+            tx,
+            tz,
             w.heading,
             TOWEL_PAL[sd % TOWEL_PAL.length],
             (x, z) => NAV.groundAt(x, z, gy0 + 1),
@@ -918,9 +1061,23 @@ export async function initV2(game) {
           );
         } else {
           towel = PR.beachTowel(sd);
-          towel.position.set(w.pos.x, w.gy + 0.012, w.pos.z);
+          towel.position.set(tx, w.gy + 0.012, tz);
           towel.rotation.y = w.heading;
           towel.receiveShadow = true;
+        }
+        if (TOWEL_FIT) {
+          // the baked sitGround / lounge clips carry the thighs and heels ~4 cm under the pose origin: they sank into the
+          // towel (measured in the beach shots), so sitters rest a little higher than people lying down
+          w.gy += lying ? 0.015 : 0.055;
+          crowd.setTransform(
+            i,
+            w.pos.x,
+            w.gy,
+            w.pos.z,
+            w.heading,
+            L.height,
+            lying ? 1.5 : 1,
+          );
         }
         game.scene.add(towel);
         w.towel = towel;
@@ -937,7 +1094,8 @@ export async function initV2(game) {
         for (const dd of [6, 12, 18]) {
           const x2 = w.pos.x + Math.sin(h2) * dd,
             z2 = w.pos.z + Math.cos(h2) * dd;
-          if (NAV.zoneAt(x2, z2) === 'beach' && !game.city?.isWater?.(x2, z2)) sc++;
+          if (NAV.zoneAt(x2, z2) === 'beach' && !game.city?.isWater?.(x2, z2))
+            sc++;
         }
         if (sc > bestS) {
           bestS = sc;
@@ -960,17 +1118,31 @@ export async function initV2(game) {
       if (!wet && (act === 'lunch' || act === 'dinner' || (meal && r < 0.25))) {
         spot = spots.cafeSeat(pos.x, pos.z, 0, 25);
         if (spot) {
-          placeStill(w, spot, Math.random() < 0.7 ? POSE.sitEat : POSE.sit, 1.6);
+          placeStill(
+            w,
+            spot,
+            Math.random() < 0.7 ? POSE.sitEat : POSE.sit,
+            1.6,
+          );
           lifeStats.cafe++;
         }
       } else if (!wet && (act === 'socialize' || r < 0.1)) {
         spot = spots.benchSeat(pos.x, pos.z, 0, 30);
         if (spot) {
-          placeStill(w, spot, Math.random() < 0.25 ? POSE.sitEat : POSE.sit, 1.2);
+          placeStill(
+            w,
+            spot,
+            Math.random() < 0.25 ? POSE.sitEat : POSE.sit,
+            1.2,
+          );
           lifeStats.sit++;
         }
       }
-      if (!spot && r > 0.88 && (act === 'errands' || act === 'stroll' || act === 'lunch')) {
+      if (
+        !spot &&
+        r > 0.88 &&
+        (act === 'errands' || act === 'stroll' || act === 'lunch')
+      ) {
         // walking out of a shop door onto the sidewalk
         const dr = doorOut(spots.door(pos.x, pos.z, 0, 25));
         if (dr) {
@@ -993,18 +1165,36 @@ export async function initV2(game) {
           w.speed = 2.6 + Math.random() * 0.6;
         } else if (wet) {
           w.speed = Math.min(2.0, w.speed * 1.3);
+        } else if (act === 'commute') {
+          // daily schedules (mind.js): commuters walk briskly and do not window-shop
+          w.speed = Math.min(1.75, w.speed * 1.12);
+        } else if (act === 'nightlife' || act === 'beach') {
+          w.speed *= 0.92;
         }
         // r6-walk: where this walker is going (a shop door a few blocks away), its own pace, now and then a companion
         if (
           !w.jog &&
-          (act === 'errands' || act === 'stroll' || act === 'lunch' || act === 'dinner')
+          (act === 'errands' ||
+            act === 'stroll' ||
+            act === 'lunch' ||
+            act === 'dinner' ||
+            act === 'nightlife')
         ) {
           const dd = spots.door(pos.x, pos.z, 30, 150);
           if (dd) w.nav.dest = dd;
         }
         w.baseSpeed = w.speed;
         w.v = w.speed;
-        if (!w.jog && !wet && !w.exitT && Math.random() < 0.16)
+        // people out for the night or the beach seldom go alone
+        const buddyP =
+          act === 'nightlife'
+            ? 0.45
+            : act === 'beach'
+              ? 0.3
+              : act === 'commute'
+                ? 0.05
+                : 0.16;
+        if (!w.jog && !wet && !w.exitT && Math.random() < buddyP)
           spawnBuddy(w, zk, district, h, bodies);
         const g1 = gaitFor(w);
         crowd.setPose(
@@ -1042,7 +1232,11 @@ export async function initV2(game) {
     if (k * Math.hypot(dr.x - w.pos.x, dr.z - w.pos.z) < 0.6) {
       return { ...dr, x: w.pos.x, z: w.pos.z }; // already at the wall: in through the door here
     }
-    return { ...dr, x: w.pos.x + (dr.x - w.pos.x) * k, z: w.pos.z + (dr.z - w.pos.z) * k };
+    return {
+      ...dr,
+      x: w.pos.x + (dr.x - w.pos.x) * k,
+      z: w.pos.z + (dr.z - w.pos.z) * k,
+    };
   }
   /** r6-walk: a companion who walks beside a walker at the same pace (a couple) */
   let groupN = 1;
@@ -1051,7 +1245,13 @@ export async function initV2(game) {
       const pick = personForPlace({ zone: zk, district, hour: h });
       const L = makeLook(
         pick.id,
-        { zone: zk, hour: h, weather: weather(), activity: 'walk', noCarry: true },
+        {
+          zone: zk,
+          hour: h,
+          weather: weather(),
+          activity: 'walk',
+          noCarry: true,
+        },
         bodies,
         null,
         1,
@@ -1122,6 +1322,7 @@ export async function initV2(game) {
     ) {
       return 0;
     }
+    if (NPC20 && crowdedForGroup(g.x, g.z)) return 0;
     spots.take(g.key);
     const zone = NAV.zoneAt(g.x, g.z);
     const zk = zoneKey(zone);
@@ -1132,19 +1333,34 @@ export async function initV2(game) {
     const h = hour();
     const night = h >= 21 || h < 3;
     // r7-groups: one theme per group (friends, seniors, workers, teens, family, business, night out); every member fits the first
-    const theme = pickTheme(zone, night, h),
+    // (Nov 20: the area type picks the themes too: office pairs downtown, tourists on the beach, locals in the Keys)
+    const area = NPC20 ? game.npc?.cast?.areaAt?.(g, zone) || null : null;
+    const theme = pickTheme(zone, night, h, area),
       TH = GROUP_THEMES[theme];
-    g.n = Math.max(TH.n[0], Math.min(TH.n[1], g.n));
+    g.n = Math.max(TH.n[0], Math.min(TH.n[1], g.n, NPC20 ? 4 : 5));
+    const gap = 1.1 + Math.random() * 0.25;
+    const a0 = Math.random() * Math.PI * 2;
+    const grp = NPC20 ? newCrowdGroup(g.x, g.z) : null;
     let made = 0,
       lead = null;
     for (let m = 0; m < g.n; m++) {
       const L0 = lead,
         slot = made,
         cand = L0 ? (p) => groupMate(theme, L0, p, slot) : TH.lead;
-      const pick = personForPlace({ zone: zk, district: districtAt(g.x, g.z), hour: h });
+      const pick = personForPlace({
+        zone: zk,
+        district: districtAt(g.x, g.z),
+        hour: h,
+      });
       const L = makeLook(
         pick.id,
-        { zone: zk, hour: h, weather: weather(), activity: 'talk', noCarry: true },
+        {
+          zone: zk,
+          hour: h,
+          weather: weather(),
+          activity: 'talk',
+          noCarry: true,
+        },
         bodies,
         null,
         m,
@@ -1156,8 +1372,16 @@ export async function initV2(game) {
       if (i < 0) {
         break;
       }
-      const a = (m / g.n) * Math.PI * 2 + Math.random() * 0.4;
-      const rad = (g.n <= 2 ? 0.62 : g.n === 3 ? 0.85 : 1.0) + Math.random() * 0.14 - 0.06;
+      const a = NPC20
+        ? a0 + (m / g.n) * Math.PI * 2 + (Math.random() - 0.5) * 0.24
+        : (m / g.n) * Math.PI * 2 + Math.random() * 0.4;
+      const rad = NPC20
+        ? (g.n <= 2 ? gap / 2 : gap / (2 * Math.sin(Math.PI / g.n))) +
+          Math.random() * 0.08 -
+          0.04
+        : (g.n <= 2 ? 0.62 : g.n === 3 ? 0.85 : 1.0) +
+          Math.random() * 0.14 -
+          0.06;
       const x = g.x + Math.sin(a) * rad;
       const z = g.z + Math.cos(a) * rad;
       if (walkGround(game, x, z) === 'road') {
@@ -1186,8 +1410,18 @@ export async function initV2(game) {
         crowd.release(i);
         continue;
       } // nobody of this group's kind loaded yet
-      if (!lead) lead = L.personMeta || { years: 32, age: 'adult', look: 'casual' };
+      if (!lead)
+        lead = L.personMeta || { years: 32, age: 'adult', look: 'casual' };
       crowd.setLook(i, FL);
+      if (grp) {
+        joinCrowdGroup(grp, w, night);
+        crowd.setTransform(i, x, g.y, z, w.heading, L.height);
+        walkers.push(w);
+        audit.crowdSpawned++;
+        record('crowd|' + L.sig, pick.id.id);
+        made++;
+        continue;
+      }
       const roll = Math.random();
       const pose =
         night && roll < 0.3
@@ -1209,8 +1443,255 @@ export async function initV2(game) {
       record('crowd|' + L.sig, pick.id.id);
       made++;
     }
+    if (grp) startCrowdGroup(grp);
     lifeStats.group++;
     return made;
+  }
+  // ---------------------------------------------------------------- Nov 20: crowd-tier conversations
+  // (user, npc_group_keys: "stiff, identical hand-gesture loops"). One member talks (in their own talking style), the
+  // others listen: nods, their own idle, a glance around, crossed arms, a sip or a phone, each at its own phase.
+  // The speaker changes every few seconds and now and then somebody laughs, but only while the camera is 22 m+ away
+  // or the group is out of view: the far tier switches clips without a blend, so close up the roles hold.
+  const crowdGroups = [];
+  const LISTEN_POSES = [
+    POSE.listen,
+    POSE.listen,
+    POSE.stand,
+    POSE.look,
+    POSE.cross,
+  ];
+  function newCrowdGroup(x, z) {
+    return {
+      members: [],
+      x,
+      z,
+      spk: 0,
+      t: 3 + Math.random() * 4,
+      night: false,
+    };
+  }
+  function joinCrowdGroup(grp, w, night) {
+    grp.night = night;
+    w.grp = grp;
+    w.talkPose = Math.random() < 0.5 ? POSE.talk : POSE.talk2;
+    // a little turn toward the person beside them, so the ring does not stare at one point
+    w.heading += (Math.random() - 0.5) * 0.3;
+    grp.members.push(w);
+  }
+  function listenPose(w, night) {
+    const r = Math.random();
+    if (night && r < 0.2) return POSE.sip;
+    if (r < 0.08) return POSE.phone;
+    return LISTEN_POSES[(Math.random() * LISTEN_POSES.length) | 0];
+  }
+  function setGroupPoses(grp) {
+    const M = grp.members;
+    for (let k = 0; k < M.length; k++) {
+      const w = M[k];
+      const pose = k === grp.spk ? w.talkPose : listenPose(w, grp.night);
+      w.pose = pose;
+      crowd.setPose(w.i, pose, 1, null, 1);
+    }
+  }
+  function startCrowdGroup(grp) {
+    if (grp.members.length < 2) {
+      for (const w of grp.members) {
+        w.grp = null;
+        w.pose = POSE.phone;
+        crowd.setPose(w.i, POSE.phone, 1, null, 1);
+      }
+      return;
+    }
+    grp.spk = (Math.random() * grp.members.length) | 0;
+    setGroupPoses(grp);
+    crowdGroups.push(grp);
+  }
+  // ---------------------------------------------------------------- Nov 20: people of the glades and farm country
+  // (user: "the swamp and Everglades areas should have their people: airboat guides, fishermen, rednecks, not empty").
+  // There are no sidewalks out there, so the street spawners find nothing. Instead: 1-3 locals stand on a canal or
+  // lake bank near a road (fishing spots, a guide waiting on the bank), facing the water, never on the carriageway.
+  let ruralArea = false;
+  let ruralT = 0;
+  let ruralN = 0;
+  const DIRS8 = [
+    [1, 0],
+    [0.71, 0.71],
+    [0, 1],
+    [-0.71, 0.71],
+    [-1, 0],
+    [-0.71, -0.71],
+    [0, -1],
+    [0.71, -0.71],
+  ];
+  const isRural = (m) => famOf(m) === 'rural' && m.age !== 'kid';
+  const _edgeOut = {};
+  function updateRuralArea(cam) {
+    ruralT -= 1;
+    if (ruralT > 0) return;
+    ruralT = 90;
+    ruralArea = game.npc?.cast?.areaAt?.(cam) === 'rural';
+    ruralN = 0;
+    for (const w of walkers) if (w.bank && !w.leaving) ruralN++;
+  }
+  /** the direction to open water 2-7 m away (a bank), or -1 */
+  function bankDir(x, z) {
+    const W = game.city?.isWater;
+    if (!W) return -1;
+    if (W(x, z)) return -1;
+    for (let d = 0; d < 8; d++) {
+      const [dx, dz] = DIRS8[d];
+      if (W(x + dx * 2.5, z + dz * 2.5) || W(x + dx * 6, z + dz * 6)) return d;
+    }
+    return -1;
+  }
+  function spawnBank(cam) {
+    if (ruralN >= 7) return 0;
+    let q = null;
+    let dir = -1;
+    for (let k = 0; k < 6 && !q; k++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = 30 + Math.random() * 110;
+      const x = cam.x + Math.sin(a) * r;
+      const z = cam.z + Math.cos(a) * r;
+      if (game.placement?.onRoad?.(x, z, 2)) continue;
+      dir = bankDir(x, z);
+      if (dir < 0) continue;
+      if (NAV.inCamView && r < 90 && NAV.inCamView(x, cam.y, z)) continue;
+      // a road within ~45 m: people drove out here (no figures in the middle of the swamp). The map's road
+      // graph has a spatial index (the city graph's nearestEdge scans every edge)
+      const G = game.miamiData?.roadGraph;
+      const e = G
+        ? G.nearestEdge(x, z, _edgeOut, 45)
+        : game.city?.roadGraph?.nearestEdge?.(x, z);
+      if (!e || !e.edge || e.dist > 45) continue;
+      q = { x, z };
+    }
+    if (!q) return 0;
+    const bodies = loadedBodies();
+    if (!bodies.length) return 0;
+    const n = Math.random() < 0.45 ? 1 : Math.random() < 0.7 ? 2 : 3;
+    const [fx, fz] = DIRS8[dir];
+    const face = Math.atan2(fx, fz);
+    const h = hour();
+    const gy = NAV.groundAt(q.x, q.z, 0);
+    let made = 0;
+    for (let m = 0; m < n; m++) {
+      // side by side along the bank, 1.2-1.6 m apart, all looking out over the water
+      const off = (m - (n - 1) / 2) * (1.2 + Math.random() * 0.4);
+      const x = q.x - fz * off;
+      const z = q.z + fx * off;
+      if (game.city.isWater(x, z) || game.placement?.onRoad?.(x, z, 1))
+        continue;
+      const pick = personForPlace({
+        zone: 'rural',
+        district: districtAt(x, z),
+        hour: h,
+      });
+      const L = makeLook(
+        pick.id,
+        {
+          zone: 'rural',
+          hour: h,
+          weather: weather(),
+          activity: 'idle',
+          noCarry: true,
+        },
+        bodies,
+        null,
+        m,
+      );
+      if (!L) continue;
+      const i = crowd.alloc();
+      if (i < 0) break;
+      const w = {
+        i,
+        pos: new THREE.Vector3(x, gy, z),
+        nav: null,
+        heading: face + (Math.random() - 0.5) * 0.5,
+        id: pick.id,
+        look: L,
+        speed: L.gait.speed,
+        gy,
+        phase: Math.random() * 6.28,
+        still: true,
+        bank: true,
+        fade: 0,
+        leaving: false,
+        ampJit: 1,
+      };
+      crowd.setFade(i, 0);
+      const FL = farLook(L, w.pos, false, isRural); // (still = false: a bank by the water is no beach)
+      if (!FL.personId) {
+        crowd.release(i);
+        continue;
+      }
+      crowd.setLook(i, FL);
+      const r = Math.random();
+      w.pose =
+        r < 0.4
+          ? POSE.cross
+          : r < 0.65
+            ? POSE.stand
+            : r < 0.85
+              ? POSE.look
+              : POSE.sip;
+      crowd.setPose(i, w.pose, 1, w.phase, 1);
+      crowd.setTransform(i, x, gy, z, w.heading, L.height);
+      walkers.push(w);
+      audit.crowdSpawned++;
+      record('crowd|' + L.sig, pick.id.id);
+      made++;
+    }
+    ruralN += made;
+    lifeStats.bank = (lifeStats.bank || 0) + made;
+    return made;
+  }
+  /** no new crowd group beside a near-tier group or where crowd people already stand */
+  function crowdedForGroup(x, z) {
+    for (const G of peds.groups || [])
+      if (
+        G.talk &&
+        G.members.length &&
+        Math.hypot(G.center.x - x, G.center.z - z) < 12
+      )
+        return true;
+    for (const w of walkers)
+      if (
+        w.still &&
+        !w.leaving &&
+        Math.abs(w.pos.x - x) < 6 &&
+        Math.abs(w.pos.z - z) < 6
+      )
+        return true;
+    return false;
+  }
+  function updateCrowdGroups(dt, cam) {
+    for (let n = crowdGroups.length - 1; n >= 0; n--) {
+      const grp = crowdGroups[n];
+      const M = grp.members;
+      let k = 0;
+      for (let j = 0; j < M.length; j++)
+        if (!M[j].gone && !M[j].leaving) M[k++] = M[j];
+      M.length = k;
+      if (k < 2) {
+        crowdGroups[n] = crowdGroups[crowdGroups.length - 1];
+        crowdGroups.pop();
+        continue;
+      }
+      grp.t -= dt;
+      if (grp.t > 0) continue;
+      grp.t = 3 + Math.random() * 5;
+      const far = Math.hypot(grp.x - cam.x, grp.z - cam.z) > 22;
+      if (!far && inViewXZ(grp.x, M[0].gy + 1, grp.z)) continue;
+      grp.spk = (grp.spk + 1 + ((Math.random() * (k - 1)) | 0)) % k;
+      setGroupPoses(grp);
+      // a laugh after the line: one listener laughs until the next change
+      if (Math.random() < 0.25) {
+        const j = (grp.spk + 1) % k;
+        M[j].pose = POSE.laugh;
+        crowd.setPose(M[j].i, POSE.laugh, 1, null, 1);
+      }
+    }
   }
   // ---- gunfire: the crowd tier panics (run away along the sidewalk, cower, or stop and call)
   function crowdPanic(x, z, radius) {
@@ -1262,7 +1743,9 @@ export async function initV2(game) {
   const gHead = new Int32Array(GRID);
   const gNext = new Int32Array(1024);
   const gCell = (x, z) =>
-    (((Math.floor(x / 2.5) * 73856093) ^ (Math.floor(z / 2.5) * 19349663)) >>> 0) & (GRID - 1);
+    (((Math.floor(x / 2.5) * 73856093) ^ (Math.floor(z / 2.5) * 19349663)) >>>
+      0) &
+    (GRID - 1);
   function buildGrid() {
     gHead.fill(-1);
     const n = Math.min(walkers.length, gNext.length);
@@ -1316,7 +1799,13 @@ export async function initV2(game) {
       }
       if (!w.panicPose) {
         w.panicPose = true;
-        crowd.setPose(w.i, Math.random() < 0.5 ? POSE.panic : POSE.run, 11, null, 1);
+        crowd.setPose(
+          w.i,
+          Math.random() < 0.5 ? POSE.panic : POSE.run,
+          11,
+          null,
+          1,
+        );
       }
       if (w.nav && w.threat) {
         const away =
@@ -1368,7 +1857,8 @@ export async function initV2(game) {
       }
       const hd = Math.atan2(dx, dz);
       w.heading +=
-        Math.atan2(Math.sin(hd - w.heading), Math.cos(hd - w.heading)) * Math.min(1, dt * 5);
+        Math.atan2(Math.sin(hd - w.heading), Math.cos(hd - w.heading)) *
+        Math.min(1, dt * 5);
       w.pos.x += (dx / d) * w.speed * dt;
       w.pos.z += (dz / d) * w.speed * dt;
       crowd.setTransform(w.i, w.pos.x, w.gy, w.pos.z, w.heading, w.look.height);
@@ -1377,13 +1867,27 @@ export async function initV2(game) {
     const nc = w.nav?.cross;
     if (SMART && nc) {
       // smart-peds: at the curb, look and wait for a clear road (and the walk phase at a light), then go
-      const wait = crossWait(nc, w.pos.x, w.pos.z, dt, signals, w.speed, w.trait || 0);
+      const wait = crossWait(
+        nc,
+        w.pos.x,
+        w.pos.z,
+        dt,
+        signals,
+        w.speed,
+        w.trait || 0,
+      );
       if (wait && !w.waiting) {
         w.waiting = true;
         w.v = 0;
         w.poseK = null;
         lifeStats.signalWaits++;
-        crowd.setPose(w.i, Math.random() < 0.3 ? POSE.phone : POSE.stand, 1, null, 1);
+        crowd.setPose(
+          w.i,
+          Math.random() < 0.3 ? POSE.phone : POSE.stand,
+          1,
+          null,
+          1,
+        );
       } else if (!wait && w.waiting) {
         w.waiting = false;
         const g = gaitFor(w);
@@ -1392,8 +1896,16 @@ export async function initV2(game) {
       if (w.waiting) {
         const hd = Math.atan2(nc.x - w.pos.x, nc.z - w.pos.z);
         w.heading +=
-          Math.atan2(Math.sin(hd - w.heading), Math.cos(hd - w.heading)) * Math.min(1, dt * 3);
-        crowd.setTransform(w.i, w.pos.x, w.gy, w.pos.z, w.heading, w.look.height);
+          Math.atan2(Math.sin(hd - w.heading), Math.cos(hd - w.heading)) *
+          Math.min(1, dt * 3);
+        crowd.setTransform(
+          w.i,
+          w.pos.x,
+          w.gy,
+          w.pos.z,
+          w.heading,
+          w.look.height,
+        );
         return true;
       }
     } else if (nc && nc.node !== undefined && !w.jog) {
@@ -1413,7 +1925,13 @@ export async function initV2(game) {
           w.v = 0;
           w.poseK = null;
           lifeStats.signalWaits++;
-          crowd.setPose(w.i, Math.random() < 0.3 ? POSE.phone : POSE.stand, 1, null, 1);
+          crowd.setPose(
+            w.i,
+            Math.random() < 0.3 ? POSE.phone : POSE.stand,
+            1,
+            null,
+            1,
+          );
         }
       } else {
         nc.sig -= dt;
@@ -1434,7 +1952,8 @@ export async function initV2(game) {
         !w.buddy &&
         !w.group &&
         !w.nav?.path &&
-        walkGround(game, (dr.x + w.pos.x) / 2, (dr.z + w.pos.z) / 2) !== 'road' &&
+        walkGround(game, (dr.x + w.pos.x) / 2, (dr.z + w.pos.z) / 2) !==
+          'road' &&
         walkGround(game, dr.x, dr.z) !== 'road'
       ) {
         w.goal = doorGoal(w, dr);
@@ -1462,7 +1981,8 @@ export async function initV2(game) {
       if (
         !w.buddy &&
         !w.group &&
-        walkGround(game, (dst.x + w.pos.x) / 2, (dst.z + w.pos.z) / 2) !== 'road' &&
+        walkGround(game, (dst.x + w.pos.x) / 2, (dst.z + w.pos.z) / 2) !==
+          'road' &&
         walkGround(game, dst.x, dst.z) !== 'road'
       ) {
         w.goal = doorGoal(w, dst);
@@ -1485,11 +2005,19 @@ export async function initV2(game) {
     const cam = game.camera?.position;
     if (!cam) return;
     game.camera.updateMatrixWorld();
-    _pm.multiplyMatrices(game.camera.projectionMatrix, game.camera.matrixWorldInverse);
+    _pm.multiplyMatrices(
+      game.camera.projectionMatrix,
+      game.camera.matrixWorldInverse,
+    );
     _frus.setFromProjectionMatrix(_pm);
     crowdFrame++;
     const fps = game.perf?.fps || 60;
-    const dens = streetDensity(zoneKey(NAV.zoneAt(cam.x, cam.z)), districtAt(cam.x, cam.z), hour());
+    // daily schedules (mind.js): the street level of this place at this hour; an empty place keeps a handful (3 %)
+    const dens = streetDensity(
+      zoneKey(NAV.zoneAt(cam.x, cam.z)),
+      districtAt(cam.x, cam.z),
+      hour(),
+    );
     // a frame-rate dip no longer wipes out most of the crowd at once (that read as mass pop-out)
     void fps;
     const gk = governor.update(dt);
@@ -1497,21 +2025,27 @@ export async function initV2(game) {
       ? 0
       : Math.round(
           crowdCfg.target *
-            clamp(dens / 0.6, 0.08, 1.15) *
+            clamp(dens / 0.6, 0.03, 1.15) *
             clamp(districtWeight(cam.x, cam.z), 0.15, 1.6) *
             gk,
         );
     const camZone = NAV.zoneAt(cam.x, cam.z),
       beachy =
-        camZone === 'beach' || camZone === 'water' || /beach/i.test(districtAt(cam.x, cam.z));
+        camZone === 'beach' ||
+        camZone === 'water' ||
+        /beach/i.test(districtAt(cam.x, cam.z));
     let staying = 0;
     for (const w of walkers) {
       if (!w.leaving) {
         staying++;
       }
     }
+    if (NPC20) updateCrowdGroups(dt, cam);
+    if (NPC20) updateRuralArea(cam);
     for (let k = 0; k < 4 && staying < want; k++) {
-      if (!beachy && Math.random() < 0.08) {
+      if (NPC20 && ruralArea && Math.random() < 0.3) {
+        staying += spawnBank(cam);
+      } else if (!beachy && Math.random() < 0.08) {
         staying += spawnGroup(cam);
       } else if (spawnWalker(cam, beachy)) {
         staying++;
@@ -1529,10 +2063,13 @@ export async function initV2(game) {
       const tooNear = d < (w.still || w.shore ? 14 : crowdCfg.near);
       const seen = inViewXZ(w.pos.x, w.gy + 1, w.pos.z);
       // rain: people on the sand pack up and leave (out of view, or once they are not close)
-      if (!w.leaving && w.lounger && wetNow && (!seen || d > 35)) w.leaving = true;
+      if (!w.leaving && w.lounger && wetNow && (!seen || d > 35))
+        w.leaving = true;
       if (
         !w.leaving &&
-        ((tooNear && !seen) || d > crowdCfg.far + 10 || (excess > 0 && !(d < 60 && seen)))
+        ((tooNear && !seen) ||
+          d > crowdCfg.far + 10 ||
+          (excess > 0 && !(d < 60 && seen)))
       ) {
         if (excess > 0) {
           excess--;
@@ -1610,7 +2147,14 @@ export async function initV2(game) {
             w.heading += Math.PI * (0.8 + Math.random() * 0.4);
           w.gy = NAV.groundAt(w.pos.x, w.pos.z, w.gy);
         }
-        crowd.setTransform(w.i, w.pos.x, w.gy, w.pos.z, w.heading, w.look.height);
+        crowd.setTransform(
+          w.i,
+          w.pos.x,
+          w.gy,
+          w.pos.z,
+          w.heading,
+          w.look.height,
+        );
         continue;
       }
       try {
@@ -1652,7 +2196,12 @@ export async function initV2(game) {
         } else if (w.pauseT > 0) {
           w.pauseT -= sdt;
           tgt = 0;
-        } else if (calm && !w.group && !w.nav?.path && Math.random() < sdt / 55) {
+        } else if (
+          calm &&
+          !w.group &&
+          !w.nav?.path &&
+          Math.random() < sdt / 55
+        ) {
           w.pauseT = 3 + Math.random() * 6;
           w.pausePose = Math.random() < 0.6 ? POSE.phone : POSE.stand;
         }
@@ -1665,13 +2214,16 @@ export async function initV2(game) {
             Math.cos(w.heading),
             w.v || 0,
           );
-          const cyS = w.nav && !w.buddy ? carYield(w, w.nav, w.pos.x, w.pos.z, sdt) : 0;
+          const cyS =
+            w.nav && !w.buddy ? carYield(w, w.nav, w.pos.x, w.pos.z, sdt) : 0;
           if (cyS) tgt *= w._cySlow;
           if (w.nav)
             w.nav.steer =
               cyS ||
               st.side ||
-              ((w.v || 0) > 0.2 && Math.abs(w.pos.x - cam.x) < 70 && Math.abs(w.pos.z - cam.z) < 70
+              ((w.v || 0) > 0.2 &&
+              Math.abs(w.pos.x - cam.x) < 70 &&
+              Math.abs(w.pos.z - cam.z) < 70
                 ? obstacleSteer(
                     game,
                     w,
@@ -1702,7 +2254,13 @@ export async function initV2(game) {
           if (w.v < 0.16) {
             if (w.poseK !== 'idle') {
               w.poseK = 'idle';
-              crowd.setPose(w.i, w.pauseT > 0 ? w.pausePose : POSE.stand, 1, null, 1);
+              crowd.setPose(
+                w.i,
+                w.pauseT > 0 ? w.pausePose : POSE.stand,
+                1,
+                null,
+                1,
+              );
             }
           } else if (w.poseK !== 'walk' || Math.abs(w.v - w.poseV) > 0.06) {
             w.poseK = 'walk';
@@ -1716,24 +2274,34 @@ export async function initV2(game) {
           const Ld = w.buddy,
             h = Ld.heading,
             os = Ld.nav ? -Ld.nav.hand : 1;
-          const wide = Ld.nav.path || !NAV.laneRoom || NAV.laneRoom(Ld.nav) > 0.7;
-          const tx = wide ? Ld.pos.x + Math.cos(h) * os * 0.74 : Ld.pos.x - Math.sin(h) * 0.9,
-            tz = wide ? Ld.pos.z - Math.sin(h) * os * 0.74 : Ld.pos.z - Math.cos(h) * 0.9;
+          const wide =
+            Ld.nav.path || !NAV.laneRoom || NAV.laneRoom(Ld.nav) > 0.7;
+          const tx = wide
+              ? Ld.pos.x + Math.cos(h) * os * 0.74
+              : Ld.pos.x - Math.sin(h) * 0.9,
+            tz = wide
+              ? Ld.pos.z - Math.sin(h) * os * 0.74
+              : Ld.pos.z - Math.cos(h) * 0.9;
           const dx = tx - w.pos.x,
             dz = tz - w.pos.z,
             d = Math.hypot(dx, dz),
-            k = d > 1e-4 ? Math.min(d * Math.min(1, sdt * 2.5), 1.2 * sdt) / d : 0;
+            k =
+              d > 1e-4
+                ? Math.min(d * Math.min(1, sdt * 2.5), 1.2 * sdt) / d
+                : 0;
           w.pos.x += Math.sin(h) * w.v * sdt + dx * k;
           w.pos.z += Math.cos(h) * w.v * sdt + dz * k;
           hd = h;
         } else hd = NAV.navStep(w, sdt, w.v);
         if (w.lookAt) {
           // window shopping: face the shop while stopped
-          if (w.pauseT > 0) hd = Math.atan2(w.lookAt.x - w.pos.x, w.lookAt.z - w.pos.z);
+          if (w.pauseT > 0)
+            hd = Math.atan2(w.lookAt.x - w.pos.x, w.lookAt.z - w.pos.z);
           else w.lookAt = null;
         }
         w.heading +=
-          Math.atan2(Math.sin(hd - w.heading), Math.cos(hd - w.heading)) * Math.min(1, sdt * 5);
+          Math.atan2(Math.sin(hd - w.heading), Math.cos(hd - w.heading)) *
+          Math.min(1, sdt * 5);
       } catch (e) {
         w.gone = true;
         crowd.release(w.i);
@@ -1743,7 +2311,12 @@ export async function initV2(game) {
       if (((crowdFrame + n) & 7) === 0) {
         w.gy = NAV.groundAt(w.pos.x, w.pos.z, w.gy);
         // smart-peds safety net: somebody who ended up on a building footprint (pushed, stale lane) fades out
-        if (SMART && !w.goal && !(w.exitT > 0) && NAV.inBuilding?.(w.pos.x, w.pos.z)) {
+        if (
+          SMART &&
+          !w.goal &&
+          !(w.exitT > 0) &&
+          NAV.inBuilding?.(w.pos.x, w.pos.z)
+        ) {
           w.leaving = true;
         }
       }
@@ -1759,7 +2332,9 @@ export async function initV2(game) {
     const bar = game.keysBar;
     if (!bar?.anchors || !peds.spawnAt) return;
     const list = bar.anchors.staff.concat(
-      bar.anchors.patrons.filter((a) => !/^(dance|chat|rail[01])/.test(a.id || '')),
+      bar.anchors.patrons.filter(
+        (a) => !/^(dance|chat|rail[01])/.test(a.id || ''),
+      ),
     );
     for (const a of list) {
       const p = peds.spawnAt(new THREE.Vector3(a.pos[0], a.pos[1], a.pos[2]), {
@@ -1802,7 +2377,9 @@ export async function initV2(game) {
       P = game.player?.position;
     if (!bar?.position || !P) return;
     const d = P.distanceTo(bar.position);
-    const alive = barPeople.filter((p) => p.active && p.venue === 'keys_bar').length;
+    const alive = barPeople.filter(
+      (p) => p.active && p.venue === 'keys_bar',
+    ).length;
     if (d < 150 && alive < 3) {
       barPeople.length = 0;
       populateBar();
@@ -1831,7 +2408,8 @@ export async function initV2(game) {
       console.warn('[people] crowd', e);
     }
     if (game.people) {
-      game.people.ms = (game.people.ms || 0) * 0.95 + (performance.now() - t0) * 0.05;
+      game.people.ms =
+        (game.people.ms || 0) * 0.95 + (performance.now() - t0) * 0.05;
     }
     try {
       walkAuditStep(dt);
@@ -1874,6 +2452,7 @@ export async function initV2(game) {
     road: 0,
     cross: 0,
     field: 0,
+    bld: 0,
     n: 0,
     maxN: 0,
     samples: 0,
@@ -1892,6 +2471,18 @@ export async function initV2(game) {
     const one = (x, z, nav, tier, mode) => {
       n++;
       WA.T += d;
+      // inside a building footprint (r3: smart peds A/B, "walking through walls")
+      if (NAV?.bld?.inside?.(x, z)) {
+        WA.bld += d;
+        if (WA.bad.length < 40 && Math.random() < 0.1)
+          WA.bad.push({
+            k: 'bld',
+            tier,
+            mode,
+            x: Math.round(x),
+            z: Math.round(z),
+          });
+      }
       const g = walkGround(game, x, z);
       if (g === 'road') {
         if (nav?.cross) WA.cross += d;
@@ -1932,7 +2523,15 @@ export async function initV2(game) {
         w.pos.z,
         w.buddy ? w.buddy.nav : w.nav,
         'crowd',
-        w.shore ? 'shore' : w.buddy ? 'buddy' : w.goal ? 'goal' : w.exitT > 0 ? 'exit' : 'nav',
+        w.shore
+          ? 'shore'
+          : w.buddy
+            ? 'buddy'
+            : w.goal
+              ? 'goal'
+              : w.exitT > 0
+                ? 'exit'
+                : 'nav',
       );
     }
     for (const p of peds.list) {
@@ -1960,6 +2559,7 @@ export async function initV2(game) {
         road: 0,
         cross: 0,
         field: 0,
+        bld: 0,
         n: 0,
         maxN: 0,
         samples: 0,
@@ -1978,7 +2578,9 @@ export async function initV2(game) {
         roadPct: pc(WA.road),
         crossingPct: pc(WA.cross),
         fieldPct: pc(WA.field),
-        overlapPairsAvg: Math.round((WA.pairs / Math.max(1, WA.samples)) * 1000) / 1000,
+        bldPct: pc(WA.bld),
+        overlapPairsAvg:
+          Math.round((WA.pairs / Math.max(1, WA.samples)) * 1000) / 1000,
         bad: WA.bad,
       };
     },
@@ -2004,7 +2606,11 @@ export async function initV2(game) {
           anchor: p.barAnchor?.id,
         })),
     densityFor: (x, z) =>
-      streetDensity(zoneKey(NAV?.zoneAt?.(x, z) || 'residential'), districtAt(x, z), hour()),
+      streetDensity(
+        zoneKey(NAV?.zoneAt?.(x, z) || 'residential'),
+        districtAt(x, z),
+        hour(),
+      ),
     sample: (zone, district, h) => sampleSchedule(zone, district, h),
     audit: () => ({
       spawned: audit.spawned,
@@ -2034,7 +2640,10 @@ export async function initV2(game) {
         home: id.districtKey,
         voice: id.voice,
         traits: Object.fromEntries(
-          Object.entries(id.traits).map(([k, v]) => [k, Math.round(v * 100) / 100]),
+          Object.entries(id.traits).map(([k, v]) => [
+            k,
+            Math.round(v * 100) / 100,
+          ]),
         ),
       })),
     life: {
@@ -2051,9 +2660,13 @@ export async function initV2(game) {
       // user (Nov 18): cars drove straight through crowd-tier people. hitAt removes the crowd walker inside the disk at once and
       // returns where it stood, so the car code can put a full person there and knock it down (vehicles.js hitPeds)
       hitAt(x, z, r = 1.2) {
+        // called for every moving car every frame: squared distances, no Math.hypot per walker
+        const r2 = r * r;
         for (let n = walkers.length - 1; n >= 0; n--) {
           const w = walkers[n];
-          if (Math.hypot(w.pos.x - x, w.pos.z - z) > r) continue;
+          const dx = w.pos.x - x;
+          const dz = w.pos.z - z;
+          if (dx * dx + dz * dz > r2) continue;
           try {
             spots.free(w.spotKey);
             spots.free(w.groupKey);
@@ -2070,7 +2683,12 @@ export async function initV2(game) {
           }
           w.gone = true;
           walkers.splice(n, 1);
-          return { x: w.pos.x, y: w.gy ?? 0, z: w.pos.z, heading: w.heading || 0 };
+          return {
+            x: w.pos.x,
+            y: w.gy ?? 0,
+            z: w.pos.z,
+            heading: w.heading || 0,
+          };
         }
         return null;
       },
@@ -2085,7 +2703,13 @@ export async function initV2(game) {
       },
       positions: () => walkers.map((w) => [w.pos.x, w.pos.z]),
       persons: () =>
-        walkers.map((w) => [w.look?.personId || null, w.pos.x, w.pos.z, !!w.lounger, !!w.leaving]),
+        walkers.map((w) => [
+          w.look?.personId || null,
+          w.pos.x,
+          w.pos.z,
+          !!w.lounger,
+          !!w.leaving,
+        ]),
     },
     sigList: () => [...audit.sigs.keys()],
     inView() {
@@ -2094,15 +2718,23 @@ export async function initV2(game) {
       if (!cam) return null;
       cam.updateMatrixWorld();
       const fr = new THREE.Frustum().setFromProjectionMatrix(
-        new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse),
+        new THREE.Matrix4().multiplyMatrices(
+          cam.projectionMatrix,
+          cam.matrixWorldInverse,
+        ),
       );
       const v = new THREE.Vector3();
       let near = 0,
         far = 0;
       for (const p of peds.list)
-        if (p.active && p.root?.visible && fr.containsPoint(v.set(p.pos.x, p.pos.y + 1, p.pos.z)))
+        if (
+          p.active &&
+          p.root?.visible &&
+          fr.containsPoint(v.set(p.pos.x, p.pos.y + 1, p.pos.z))
+        )
           near++;
-      for (const w of walkers) if (fr.containsPoint(v.set(w.pos.x, w.gy + 1, w.pos.z))) far++;
+      for (const w of walkers)
+        if (fr.containsPoint(v.set(w.pos.x, w.gy + 1, w.pos.z))) far++;
       return { near, far, total: near + far };
     },
     activityAt,

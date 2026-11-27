@@ -15,14 +15,18 @@ globalThis.fetch = async (u) => {
   return {
     ok: true,
     json: async () => JSON.parse(b.toString('utf8')),
-    arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
+    arrayBuffer: async () =>
+      b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
   };
 };
 await RAPIER.init();
 const { loadMiamiData } = await import('./data.js');
 const { buildPort } = await import('./port.js');
 const d = await loadMiamiData(null);
-const M = new Proxy({}, { get: (o, k) => (o[k] ??= new THREE.MeshStandardMaterial()) });
+const M = new Proxy(
+  {},
+  { get: (o, k) => (o[k] ??= new THREE.MeshStandardMaterial()) },
+);
 const t0 = performance.now();
 const r = buildPort({
   data: d,

@@ -189,7 +189,10 @@ function profileTop(profile) {
   const byId = new Map(profile.nodes.map((n) => [n.id, n]));
   const hits = new Map();
   for (let i = 0; i < profile.samples.length; i++)
-    hits.set(profile.samples[i], (hits.get(profile.samples[i]) || 0) + (dt[i] || 0) / 1000);
+    hits.set(
+      profile.samples[i],
+      (hits.get(profile.samples[i]) || 0) + (dt[i] || 0) / 1000,
+    );
   for (const [id, ms] of hits) {
     const cf = byId.get(id)?.callFrame;
     if (!cf || !/src\/(npc|nav)\//.test(cf.url)) continue;
@@ -246,12 +249,15 @@ await withBrowser({ width: 1280, height: 800, maxSeconds: 290 }, async (b) => {
     await b.sleep(1500);
     await b.eval(drawJs(r.trace));
     await b.screenshot(`${OUT}/${TAG}_${s.name}_h${HOUR}_trace.jpg`);
-    await b.eval(`document.getElementById('__pacv')?.remove(); game.cameraOverride = null; 1`);
+    await b.eval(
+      `document.getElementById('__pacv')?.remove(); game.cameraOverride = null; 1`,
+    );
     delete r.trace;
     results.sites[s.name] = { at, ...r };
     console.log(s.name, JSON.stringify({ ...r, bad: r.bad.slice(0, 8) }));
   }
-  if (b.errors.length) console.log('ERRORS', [...new Set(b.errors)].slice(0, 8).join('\n'));
+  if (b.errors.length)
+    console.log('ERRORS', [...new Set(b.errors)].slice(0, 8).join('\n'));
 });
 fs.writeFileSync(
   `docs/v2/reports/ped-audit-${TAG}-h${HOUR}.json`,

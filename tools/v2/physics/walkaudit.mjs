@@ -20,10 +20,14 @@ await withBrowser({ width: 960, height: 540, maxSeconds: 2400 }, async (b) => {
   await b.goto('http://127.0.0.1:5200/?mute');
   await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 600);
   await startGame(b);
-  await b.eval(`(() => { game.timeExternal = true; game.timeOfDay = 11; return 1; })()`);
+  await b.eval(
+    `(() => { game.timeExternal = true; game.timeOfDay = 11; return 1; })()`,
+  );
   if (o.at) {
     const [x, z] = String(o.at).split(',').map(Number);
-    await b.eval(`(() => { game.teleport(${x}, undefined, ${z}); return 1; })()`);
+    await b.eval(
+      `(() => { game.teleport(${x}, undefined, ${z}); return 1; })()`,
+    );
   } else {
     await b.waitFor('game.nicoHouse && game.nicoHouse.toWorld', 300);
     await b.eval(
@@ -73,7 +77,9 @@ await withBrowser({ width: 960, height: 540, maxSeconds: 2400 }, async (b) => {
         const along = (P.x - T.x) * Math.sin(a) + (P.z - T.z) * Math.cos(a); // > 0: past the object's base
         return JSON.stringify({ endDist: +Math.hypot(P.x - T.x, P.z - T.z).toFixed(2), along: +along.toFixed(2), moved: +Math.hypot(P.x - ${r.sx}, P.z - ${r.sz}).toFixed(2) }); })()`),
       );
-      e.minD = JSON.parse(await b.eval('JSON.stringify(window.__walkMin ?? null)'));
+      e.minD = JSON.parse(
+        await b.eval('JSON.stringify(window.__walkMin ?? null)'),
+      );
       const thr = (e.minD ?? e.endDist) < (0.28 + T.r) * 0.55;
       if (thr) through++;
       dirs.push(e);
@@ -93,7 +99,9 @@ await withBrowser({ width: 960, height: 540, maxSeconds: 2400 }, async (b) => {
     s.n++;
     if (r.through) s.through++;
   }
-  out.errors = [...new Set(b.errors)].filter((e) => !/favicon/.test(e)).slice(0, 8);
+  out.errors = [...new Set(b.errors)]
+    .filter((e) => !/favicon/.test(e))
+    .slice(0, 8);
 });
 fs.writeFileSync(
   `docs/v2/reports/physics-walkaudit${o.tag ? '-' + o.tag : ''}.json`,

@@ -27,7 +27,13 @@ export function abaValid(r) {
   const s = String(r || '');
   if (!/^\d{9}$/.test(s)) return false;
   const d = [...s].map(Number);
-  return (3 * (d[0] + d[3] + d[6]) + 7 * (d[1] + d[4] + d[7]) + (d[2] + d[5] + d[8])) % 10 === 0;
+  return (
+    (3 * (d[0] + d[3] + d[6]) +
+      7 * (d[1] + d[4] + d[7]) +
+      (d[2] + d[5] + d[8])) %
+      10 ===
+    0
+  );
 }
 function makeRouting(seed) {
   let h = hue(seed) * 7919 + 1301;
@@ -71,7 +77,13 @@ const CAST = [
     kind: 'fixer',
     fav: true,
   },
-  { id: 'tiny', name: '"Tiny" Okafor', role: 'Garage', place: 'Little Havana', kind: 'garage' },
+  {
+    id: 'tiny',
+    name: '"Tiny" Okafor',
+    role: 'Garage',
+    place: 'Little Havana',
+    kind: 'garage',
+  },
   {
     id: 'mirta',
     name: 'Mirta',
@@ -79,7 +91,13 @@ const CAST = [
     place: 'Little Havana',
     kind: 'friend',
   },
-  { id: 'dre', name: 'Dre Castillo', role: 'Knows a guy', place: 'Overtown', kind: 'friend' },
+  {
+    id: 'dre',
+    name: 'Dre Castillo',
+    role: 'Knows a guy',
+    place: 'Overtown',
+    kind: 'friend',
+  },
   {
     id: 'inez',
     name: 'Captain Inez',
@@ -87,7 +105,13 @@ const CAST = [
     place: 'Miami Beach Marina',
     kind: 'friend',
   },
-  { id: 'anand', name: 'Dr. Anand', role: 'Southline General', place: 'Downtown', kind: 'service' },
+  {
+    id: 'anand',
+    name: 'Dr. Anand',
+    role: 'Southline General',
+    place: 'Downtown',
+    kind: 'service',
+  },
   {
     id: 'hush',
     name: 'Hush Line',
@@ -96,7 +120,14 @@ const CAST = [
     kind: 'hush',
     number: 'Unknown',
   },
-  { id: 'mom', name: 'Mom', role: 'Family', place: 'Kendall', kind: 'family', fav: true },
+  {
+    id: 'mom',
+    name: 'Mom',
+    role: 'Family',
+    place: 'Kendall',
+    kind: 'family',
+    fav: true,
+  },
 ];
 
 export function createPhoneData(game) {
@@ -121,7 +152,8 @@ export function createPhoneData(game) {
   const now = () =>
     Number.isFinite(game.time?.now)
       ? game.time.now
-      : ((game.time?.day || 1) - 1) * 1440 + (Number(game.timeOfDay) || 12) * 60;
+      : ((game.time?.day || 1) - 1) * 1440 +
+        (Number(game.timeOfDay) || 12) * 60;
   const listeners = new Set();
   const changed = (what) => {
     for (const f of listeners) {
@@ -154,7 +186,8 @@ export function createPhoneData(game) {
         initials: initials(c.name),
         hue: hue(c.id),
         routing: makeRouting(c.id),
-        account: '•••• ' + String(1000 + ((hue(c.id + 'acct') * 37) % 9000)).slice(-4),
+        account:
+          '•••• ' + String(1000 + ((hue(c.id + 'acct') * 37) % 9000)).slice(-4),
         ...c,
       });
     };
@@ -210,7 +243,13 @@ export function createPhoneData(game) {
     (id === 'bank'
       ? bankContact()
       : id === 'city'
-        ? { id: 'city', name: 'Southline Traffic', initials: 'ST', hue: 210, kind: 'service' }
+        ? {
+            id: 'city',
+            name: 'Southline Traffic',
+            initials: 'ST',
+            hue: 210,
+            kind: 'service',
+          }
         : null);
   function bankContact() {
     return {
@@ -278,7 +317,8 @@ export function createPhoneData(game) {
       changed({ kind: 'read', id });
     }
   };
-  const totalUnread = () => Object.keys(S.threads).reduce((s, id) => s + unread(id), 0);
+  const totalUnread = () =>
+    Object.keys(S.threads).reduce((s, id) => s + unread(id), 0);
   function threadList() {
     return Object.keys(S.threads)
       .filter((id) => S.threads[id].length)
@@ -295,11 +335,19 @@ export function createPhoneData(game) {
     if (S.seeded) return;
     S.seeded = true;
     const t0 = now();
-    addMessage('marisol', 'Got a job on the boardwalk. Bring a fast car, keep it clean.', {
-      t: t0 - 300,
+    addMessage(
+      'marisol',
+      'Got a job on the boardwalk. Bring a fast car, keep it clean.',
+      {
+        t: t0 - 300,
+        silent: true,
+      },
+    );
+    addMessage('marisol', 'On my way. Which pier?', {
+      from: 'me',
+      t: t0 - 290,
       silent: true,
     });
-    addMessage('marisol', 'On my way. Which pier?', { from: 'me', t: t0 - 290, silent: true });
     addMessage('marisol', "Pier 7. After sunset. Don't be late, sunshine.", {
       t: t0 - 280,
       silent: true,
@@ -309,11 +357,18 @@ export function createPhoneData(game) {
       `That coupe you scratched? It's on your tab. $${S.tinyTab}. Wire it whenever, I know where you live.`,
       { t: t0 - 200, silent: true },
     );
-    addMessage('rafa', 'Bring my cooler back and DO NOT sell the skiff. Call your mother.', {
-      t: t0 - 900,
+    addMessage(
+      'rafa',
+      'Bring my cooler back and DO NOT sell the skiff. Call your mother.',
+      {
+        t: t0 - 900,
+        silent: true,
+      },
+    );
+    addMessage('mom', 'Did you eat today? Rafa says you never call.', {
+      t: t0 - 60,
       silent: true,
     });
-    addMessage('mom', 'Did you eat today? Rafa says you never call.', { t: t0 - 60, silent: true });
     S.read.rafa = S.threads.rafa[S.threads.rafa.length - 1].id;
   }
 
@@ -322,7 +377,9 @@ export function createPhoneData(game) {
     const B = game.bank;
     if (!B) return;
     const day = game.time?.day || 1;
-    S.balHist[day] = Math.round(((Number(B.balance) || 0) + (Number(B.savings) || 0)) * 100) / 100;
+    S.balHist[day] =
+      Math.round(((Number(B.balance) || 0) + (Number(B.savings) || 0)) * 100) /
+      100;
     const keys = Object.keys(S.balHist)
       .map(Number)
       .sort((a, b) => a - b);
@@ -337,7 +394,8 @@ export function createPhoneData(game) {
     // balance per account after the last entry of each day
     const endOf = { checking: {}, savings: {} };
     for (const e of ledger)
-      if (e.account === 'checking' || e.account === 'savings') endOf[e.account][e.day] = e.balance;
+      if (e.account === 'checking' || e.account === 'savings')
+        endOf[e.account][e.day] = e.balance;
     const firstOf = (acc) => ledger.find((e) => e.account === acc);
     const base = {
       checking: firstOf('checking')
@@ -351,14 +409,16 @@ export function createPhoneData(game) {
       let v = null;
       for (const k of Object.keys(endOf[acc])) {
         const kd = Number(k);
-        if (kd <= d && (v == null || kd >= v.d)) v = { d: kd, b: endOf[acc][k] };
+        if (kd <= d && (v == null || kd >= v.d))
+          v = { d: kd, b: endOf[acc][k] };
       }
       return v ? v.b : base[acc];
     };
     const ledgerFrom = ledger.length ? ledger[0].day : Infinity;
     for (let d = today - days + 1; d <= today; d++) {
       let v;
-      if (d === today) v = (Number(B?.balance) || 0) + (Number(B?.savings) || 0);
+      if (d === today)
+        v = (Number(B?.balance) || 0) + (Number(B?.savings) || 0);
       else if (d < ledgerFrom && S.balHist[d] != null)
         v = S.balHist[d]; // older than the ledger keeps: daily snapshot
       else v = lastKnown('checking', d) + lastKnown('savings', d);

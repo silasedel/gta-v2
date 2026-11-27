@@ -403,7 +403,18 @@ const SPAN = [
   'Bendición',
 ];
 const ROMAN = ['', '', '', ' II', ' II', ' III', ' IV', ' Too', ' 2.0'];
-const WORK = ['Capt.', 'Miss', 'Lady', 'Little', 'Big', 'Two', 'Sea', 'Bay', 'Gulf', 'Island'];
+const WORK = [
+  'Capt.',
+  'Miss',
+  'Lady',
+  'Little',
+  'Big',
+  'Two',
+  'Sea',
+  'Bay',
+  'Gulf',
+  'Island',
+];
 export const PORTS = [
   'MIAMI, FL',
   'MIAMI, FL',
@@ -452,7 +463,8 @@ function rawName(r, kind) {
   if (k < 0.34) return r.pick(PHRASES);
   if (k < 0.56) return `${r.pick(A)} ${r.pick(N)}`;
   if (k < 0.68) return r.pick(SPAN);
-  if (k < 0.8) return `${r.pick(['Miss', 'Lady', 'Sweet', 'My', 'Dear'])} ${r.pick(WOMEN)}`;
+  if (k < 0.8)
+    return `${r.pick(['Miss', 'Lady', 'Sweet', 'My', 'Dear'])} ${r.pick(WOMEN)}`;
   if (k < 0.87)
     return `${r.pick(N)} ${r.pick(['Runner', 'Chaser', 'Whisperer', 'Hunter', 'Dancer', 'Song', 'Time', 'Fever', 'Daze', 'Bound'])}`;
   if (k < 0.93)
@@ -489,4 +501,5 @@ export function uniqueReg(r) {
     }
   }
 }
-export const hailingPort = (r, bias) => (bias && r() < 0.6 ? bias : r.pick(PORTS));
+export const hailingPort = (r, bias) =>
+  bias && r() < 0.6 ? bias : r.pick(PORTS);

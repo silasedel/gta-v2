@@ -1,7 +1,8 @@
 (() => {
   if (!window.__noCrime) {
     const e0 = game.emit;
-    game.emit = (n, d) => (n === 'crime' || n === 'witness' ? 0 : e0.call(game, n, d));
+    game.emit = (n, d) =>
+      n === 'crime' || n === 'witness' ? 0 : e0.call(game, n, d);
     window.__noCrime = 1;
   }
   const [x, z] = window.__hyAt;
@@ -27,7 +28,10 @@
   );
   window.__car = v;
   window.__rec = { px: h.x, pz: h.z };
-  const C = { x: e.point.x - ox * 6 + d.x * 6, z: e.point.z - oz * 6 + d.z * 6 };
+  const C = {
+    x: e.point.x - ox * 6 + d.x * 6,
+    z: e.point.z - oz * 6 + d.z * 6,
+  };
   window.__cam(C.x, gy(C) + 2.5, C.z, h.x, h.y + 1.5, h.z);
   return JSON.stringify({ h, car: !!v });
 })();

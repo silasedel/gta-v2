@@ -21,7 +21,10 @@ function canvasTex(w, h, draw) {
   return t;
 }
 
-export async function buildTerminal(ap, { group, ground, world, RAPIER, game }) {
+export async function buildTerminal(
+  ap,
+  { group, ground, world, RAPIER, game },
+) {
   const T = ap.terminal,
     big = T.len > 150,
     L = T.len,
@@ -42,7 +45,10 @@ export async function buildTerminal(ap, { group, ground, world, RAPIER, game }) 
     return [dx * c - dz * s, dx * s + dz * c];
   };
   // ---- materials
-  const concrete = new THREE.MeshStandardMaterial({ color: 0xd9d6cf, roughness: 0.85 });
+  const concrete = new THREE.MeshStandardMaterial({
+    color: 0xd9d6cf,
+    roughness: 0.85,
+  });
   const steel = new THREE.MeshStandardMaterial({
     color: 0xb8bcc0,
     roughness: 0.35,
@@ -69,8 +75,14 @@ export async function buildTerminal(ap, { group, ground, world, RAPIER, game }) 
     roughness: 0.25,
     metalness: 0.05,
   }); // polished terrazzo
-  const carpet = new THREE.MeshStandardMaterial({ color: 0x2c3a52, roughness: 0.95 });
-  const roofIn = new THREE.MeshStandardMaterial({ color: 0xeeeeea, roughness: 0.8 });
+  const carpet = new THREE.MeshStandardMaterial({
+    color: 0x2c3a52,
+    roughness: 0.95,
+  });
+  const roofIn = new THREE.MeshStandardMaterial({
+    color: 0xeeeeea,
+    roughness: 0.8,
+  });
   const lightMat = new THREE.MeshStandardMaterial({
     color: 0xffffff,
     emissive: 0xfff3df,
@@ -82,8 +94,14 @@ export async function buildTerminal(ap, { group, ground, world, RAPIER, game }) 
     roughness: 0.6,
     metalness: 0.3,
   });
-  const seatPad = new THREE.MeshStandardMaterial({ color: 0x3c5f8f, roughness: 0.8 });
-  const wood = new THREE.MeshStandardMaterial({ color: 0x8a5a3a, roughness: 0.55 });
+  const seatPad = new THREE.MeshStandardMaterial({
+    color: 0x3c5f8f,
+    roughness: 0.8,
+  });
+  const wood = new THREE.MeshStandardMaterial({
+    color: 0x8a5a3a,
+    roughness: 0.55,
+  });
   const boxes = []; // collider boxes in local frame [cx, cy, cz, hx, hy, hz]
   const box = (w, h, d, x, y, z, mat, col = true, cast = true) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
@@ -102,12 +120,19 @@ export async function buildTerminal(ap, { group, ground, world, RAPIER, game }) 
   box(L + 6.4, 1.4, 0.3, 0, H + 0.3, -D / 2 - 4.2, steel, false);
   box(L + 6.4, 1.4, 0.3, 0, H + 0.3, D / 2 + 4.2, steel, false); // fascia
   // roof: a glazed clerestory along the spine, rooftop plant (AC units, vents) and a parapet
-  const cl = new THREE.Mesh(new THREE.BoxGeometry(L * 0.86, 2.4, big ? 10 : 5), glass);
+  const cl = new THREE.Mesh(
+    new THREE.BoxGeometry(L * 0.86, 2.4, big ? 10 : 5),
+    glass,
+  );
   cl.position.set(0, H + 2.0, 0);
   cl.renderOrder = 3;
   root.add(cl);
   box(L * 0.86 + 1, 0.35, (big ? 10 : 5) + 1.5, 0, H + 3.35, 0, steel, false);
-  const hvac = new THREE.MeshStandardMaterial({ color: 0xb5b7b4, roughness: 0.6, metalness: 0.3 });
+  const hvac = new THREE.MeshStandardMaterial({
+    color: 0xb5b7b4,
+    roughness: 0.6,
+    metalness: 0.3,
+  });
   for (let x = -L / 2 + 12; x < L / 2 - 10; x += big ? 34 : 22)
     for (const z of big ? [-D * 0.32, D * 0.32] : [-D * 0.28]) {
       box(4.2, 1.6, 2.6, x, H + 1.6, z, hvac, false);
@@ -117,11 +142,21 @@ export async function buildTerminal(ap, { group, ground, world, RAPIER, game }) 
   const cz = -D / 2 - 7;
   box(L * 0.7, 0.35, 14, 0, Math.min(H, 7.5), cz, concrete, false);
   for (let x = -L * 0.33; x <= L * 0.33 + 0.1; x += 15) {
-    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, Math.min(H, 7.5), 12), steel);
+    const col = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.3, 0.3, Math.min(H, 7.5), 12),
+      steel,
+    );
     col.position.set(x, Math.min(H, 7.5) / 2, cz - 5.5);
     col.castShadow = true;
     root.add(col);
-    boxes.push([x, Math.min(H, 7.5) / 2, cz - 5.5, 0.3, Math.min(H, 7.5) / 2, 0.3]);
+    boxes.push([
+      x,
+      Math.min(H, 7.5) / 2,
+      cz - 5.5,
+      0.3,
+      Math.min(H, 7.5) / 2,
+      0.3,
+    ]);
   }
   // ---- walls: landside glass with door gaps, airside glass, concrete ends
   const doorsX = big ? [-25, 0, 25] : [0];
@@ -134,25 +169,37 @@ export async function buildTerminal(ap, { group, ground, world, RAPIER, game }) 
       const a = xs[i],
         b = xs[i + 1];
       if (b - a < 0.1) continue;
-      const m = new THREE.Mesh(new THREE.BoxGeometry(b - a, H - FLOOR, 0.05), opaque || glass);
+      const m = new THREE.Mesh(
+        new THREE.BoxGeometry(b - a, H - FLOOR, 0.05),
+        opaque || glass,
+      );
       m.position.set((a + b) / 2, FLOOR + (H - FLOOR) / 2, z);
       m.renderOrder = 3;
       root.add(m);
       boxes.push([(a + b) / 2, H / 2, z, (b - a) / 2, H / 2, 0.15]);
       for (let x = a; x <= b + 0.01; x += 3) {
-        const mm = new THREE.Mesh(new THREE.BoxGeometry(0.12, H - FLOOR, 0.25), steel);
+        const mm = new THREE.Mesh(
+          new THREE.BoxGeometry(0.12, H - FLOOR, 0.25),
+          steel,
+        );
         mm.position.set(x, FLOOR + (H - FLOOR) / 2, z);
         mm.castShadow = true;
         root.add(mm);
       }
       for (const y of [3.2, H * 0.62]) {
-        const tr = new THREE.Mesh(new THREE.BoxGeometry(b - a, 0.12, 0.22), steel);
+        const tr = new THREE.Mesh(
+          new THREE.BoxGeometry(b - a, 0.12, 0.22),
+          steel,
+        );
         tr.position.set((a + b) / 2, y, z);
         root.add(tr);
       }
     }
     for (const g of gaps) {
-      const hd = new THREE.Mesh(new THREE.BoxGeometry(DW + 0.4, H - 3.2, 0.3), steel);
+      const hd = new THREE.Mesh(
+        new THREE.BoxGeometry(DW + 0.4, H - 3.2, 0.3),
+        steel,
+      );
       hd.position.set(g, 3.2 + (H - 3.2) / 2, z);
       root.add(hd);
     }
@@ -192,7 +239,9 @@ export async function buildTerminal(ap, { group, ground, world, RAPIER, game }) 
     const g = new THREE.BoxGeometry(5, 0.1, 0.5),
       im = new THREE.InstancedMesh(g, lightMat, lights.length);
     const M = new THREE.Matrix4();
-    lights.forEach((p, i) => im.setMatrixAt(i, M.makeTranslation(p[0], p[1], p[2])));
+    lights.forEach((p, i) =>
+      im.setMatrixAt(i, M.makeTranslation(p[0], p[1], p[2])),
+    );
     im.name = 'terminal-ceiling-lights';
     root.add(im);
   }
@@ -250,7 +299,10 @@ export async function buildTerminal(ap, { group, ground, world, RAPIER, game }) 
       box(4, 0.95, 0.9, x0 - sx * 2.6, FLOOR + 0.48, z + 1.9, darkSteel);
     }
     for (let z = -D / 2 + 2; z < D / 2 - 1; z += 1.6) {
-      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.0, 8), steel);
+      const p = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.04, 0.04, 1.0, 8),
+        steel,
+      );
       p.position.set(x0 - sx * 6, FLOOR + 0.5, z);
       root.add(p);
     }
@@ -266,7 +318,9 @@ export async function buildTerminal(ap, { group, ground, world, RAPIER, game }) 
     let [gx] = toLocal(door[0], door[1]);
     if (!st.bridge)
       gx =
-        (gates.indexOf(st) - (gates.length - 1) / 2) * (L / Math.max(2, gates.length)) * 0.9 +
+        (gates.indexOf(st) - (gates.length - 1) / 2) *
+          (L / Math.max(2, gates.length)) *
+          0.9 +
         (big ? 0 : L * 0.18); // stairs gates: lounges spread inside the hall
     gx = Math.max(-L / 2 + 10, Math.min(L / 2 - 10, gx));
     const zW = D / 2 - 1.2;
@@ -311,7 +365,12 @@ export async function buildTerminal(ap, { group, ground, world, RAPIER, game }) 
     num.position.set(gx, H - 2.2, zW - 6);
     root.add(num);
     const [wx, wz] = toWorld(gx + 4.5, zW - 4.6);
-    gateInfo.push({ id: st.id, stand: st, podium: { x: wx, z: wz, y: gy + FLOOR }, lx: gx });
+    gateInfo.push({
+      id: st.id,
+      stand: st,
+      podium: { x: wx, z: wz, y: gy + FLOOR },
+      lx: gx,
+    });
   }
   if (seatsM.length) {
     const sg = new THREE.BoxGeometry(2.0, 0.08, 0.5),
@@ -373,7 +432,11 @@ export async function buildTerminal(ap, { group, ground, world, RAPIER, game }) 
     g.fillText('DEPARTURES', 30, 58);
     g.fillStyle = '#8fa0b8';
     g.font = '24px Arial';
-    g.fillText('TIME   FLIGHT     DESTINATION            GATE   STATUS', 30, 104);
+    g.fillText(
+      'TIME   FLIGHT     DESTINATION            GATE   STATUS',
+      30,
+      104,
+    );
     g.font = 'bold 30px "Courier New", monospace';
     rows.slice(0, 8).forEach((r, i) => {
       const y = 150 + i * 44;
@@ -384,7 +447,11 @@ export async function buildTerminal(ap, { group, ground, world, RAPIER, game }) 
         y,
       );
       g.fillStyle =
-        r.status === 'BOARDING' ? '#41e07a' : r.status === 'DELAYED' ? '#ff6a5c' : '#ffcf3a';
+        r.status === 'BOARDING'
+          ? '#41e07a'
+          : r.status === 'DELAYED'
+            ? '#ff6a5c'
+            : '#ffcf3a';
       g.fillText(r.status, 820, y);
     });
     board.tex.needsUpdate = true;
@@ -395,16 +462,27 @@ export async function buildTerminal(ap, { group, ground, world, RAPIER, game }) 
     const byMat = new Map(),
       doorSet = new Set(doors.flatMap((d) => d.lv.map((l) => l.m)));
     for (const o of root.children.slice()) {
-      if (!o.isMesh || o.isInstancedMesh || doorSet.has(o) || Array.isArray(o.material)) continue;
+      if (
+        !o.isMesh ||
+        o.isInstancedMesh ||
+        doorSet.has(o) ||
+        Array.isArray(o.material)
+      )
+        continue;
       o.updateMatrix();
-      const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+      const g = o.geometry.index
+        ? o.geometry.toNonIndexed()
+        : o.geometry.clone();
       g.applyMatrix4(o.matrix);
       for (const k of Object.keys(g.attributes))
         if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k);
       if (!g.attributes.uv)
         g.setAttribute(
           'uv',
-          new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2),
+          new THREE.Float32BufferAttribute(
+            new Float32Array(g.attributes.position.count * 2),
+            2,
+          ),
         );
       const L = byMat.get(o.material) || [];
       L.push({ g, o });
@@ -432,13 +510,25 @@ export async function buildTerminal(ap, { group, ground, world, RAPIER, game }) 
   const body = world.createRigidBody(
     RAPIER.RigidBodyDesc.fixed()
       .setTranslation(T.x, gy, T.z)
-      .setRotation(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), T.heading)),
+      .setRotation(
+        new THREE.Quaternion().setFromAxisAngle(
+          new THREE.Vector3(0, 1, 0),
+          T.heading,
+        ),
+      ),
   );
   for (const [x, y, z, hx, hy, hz] of boxes)
-    world.createCollider(RAPIER.ColliderDesc.cuboid(hx, hy, hz).setTranslation(x, y, z), body);
+    world.createCollider(
+      RAPIER.ColliderDesc.cuboid(hx, hy, hz).setTranslation(x, y, z),
+      body,
+    );
   const doorCols = doors.map((d) =>
     world.createCollider(
-      RAPIER.ColliderDesc.cuboid(DW / 2, 1.5, 0.08).setTranslation(d.x, FLOOR + 1.5, -D / 2),
+      RAPIER.ColliderDesc.cuboid(DW / 2, 1.5, 0.08).setTranslation(
+        d.x,
+        FLOOR + 1.5,
+        -D / 2,
+      ),
       body,
     ),
   );
@@ -465,7 +555,8 @@ export async function buildTerminal(ap, { group, ground, world, RAPIER, game }) 
     })(),
     update(dt, pp) {
       const ni = Math.max(0, Math.min(1, game.env?.nightFactor ?? 0)) * 0.35;
-      if (Math.abs(glass.emissiveIntensity - ni) > 0.01) glass.emissiveIntensity = ni;
+      if (Math.abs(glass.emissiveIntensity - ni) > 0.01)
+        glass.emissiveIntensity = ni;
       if (!pp) return;
       const [lx, lz] = toLocal(pp.x, pp.z);
       if (Math.abs(lx) > L / 2 + 120 || Math.abs(lz) > D / 2 + 120) return; // doors only matter near the building
@@ -479,7 +570,8 @@ export async function buildTerminal(ap, { group, ground, world, RAPIER, game }) 
           if (Math.abs(ax - d.x) < 4 && Math.abs(az + D / 2) < 3.5) want = 1;
         }
         d.open += (want - d.open) * Math.min(1, dt * 5);
-        for (const l of d.lv) l.m.position.x = l.x0 + l.sg * d.open * (DW / 2 - 0.1);
+        for (const l of d.lv)
+          l.m.position.x = l.x0 + l.sg * d.open * (DW / 2 - 0.1);
         try {
           doorCols[i].setEnabled(d.open < 0.6);
         } catch (e) {

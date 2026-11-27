@@ -1,4 +1,9 @@
-import { boundaryFor, pointInRing, ringBounds } from './mapBoundary.js';
+import {
+  boundaryFor,
+  noLandInWorld,
+  pointInRing,
+  ringBounds,
+} from './mapBoundary.js';
 // SOUTHLINE — tiled map renderer for the minimap, pause map and phone map.
 // Renders city.mapLayers (+ city.roadGraph edges) into cached 512px tiles at several
 // world scales so huge real-scale cities stay cheap to draw every frame.
@@ -43,7 +48,8 @@ const rgbHex = (a) =>
     .join('');
 export function setMapPalette(pal) {
   if (!pal || typeof pal !== 'object') return;
-  const pick = (k) => (Array.isArray(pal[k]) && pal[k].length >= 3 ? rgbHex(pal[k]) : null);
+  const pick = (k) =>
+    Array.isArray(pal[k]) && pal[k].length >= 3 ? rgbHex(pal[k]) : null;
   MAP_COLORS.sea = pick('ocean') || MAP_COLORS.sea;
   MAP_COLORS.shallow = pick('shallow') || MAP_COLORS.shallow;
   MAP_COLORS.beach = pick('sand') || MAP_COLORS.beach;
@@ -121,7 +127,9 @@ const KIND_ORDER = [
   'motorway',
 ];
 const kindKey = (k) =>
-  k && ROAD_STYLE[String(k).replace(/_link$/, '')] ? String(k).replace(/_link$/, '') : 'default';
+  k && ROAD_STYLE[String(k).replace(/_link$/, '')]
+    ? String(k).replace(/_link$/, '')
+    : 'default';
 
 // ---------- shallow water (r2: replaces the hard turquoise coast bands) ----------
 // The sea color is a smooth function of "how much land is near": one world-wide land mask is blurred twice (a tight shore
@@ -135,7 +143,11 @@ const SHORE_MARGIN_M = 1000; // > 3 x SHORE_FAR_M of open sea around the land in
 const SHORE_FINE_M = 16; // shore raster resolution (meters per px)
 const hexRgb = (h) => {
   const s = String(h).replace('#', '');
-  return [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16)];
+  return [
+    parseInt(s.slice(0, 2), 16),
+    parseInt(s.slice(2, 4), 16),
+    parseInt(s.slice(4, 6), 16),
+  ];
 };
 const mixC = (a, b, t) => [
   a[0] + (b[0] - a[0]) * t,
@@ -283,7 +295,9 @@ export function createMapRenderer(game) {
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return;
-        AIR = [j.airport, j.airfield].filter((a) => a && Array.isArray(a.runways));
+        AIR = [j.airport, j.airfield].filter(
+          (a) => a && Array.isArray(a.runways),
+        );
         cache.clear();
       })
       .catch(() => {});
@@ -308,7 +322,13 @@ export function createMapRenderer(game) {
     const corner = new Uint8Array((nx + 1) * (nz + 1));
     for (let j = 0; j <= nz; j++)
       for (let i = 0; i <= nx; i++)
-        corner[j * (nx + 1) + i] = pointInRing(ring, b.minX + i * C, b.minZ + j * C) ? 1 : 0;
+        corner[j * (nx + 1) + i] = pointInRing(
+          ring,
+          b.minX + i * C,
+          b.minZ + j * C,
+        )
+          ? 1
+          : 0;
     const cell = new Uint8Array(nx * nz); // 0 out, 1 in, 2 edge
     for (let j = 0; j < nz; j++)
       for (let i = 0; i < nx; i++) {
@@ -328,7 +348,13 @@ export function createMapRenderer(game) {
             for (let di = -1; di <= 1; di++) {
               const a = i + di,
                 c2 = j + dj;
-              if (a >= 0 && c2 >= 0 && a < nx && c2 < nz && out[c2 * nx + a] !== 2)
+              if (
+                a >= 0 &&
+                c2 >= 0 &&
+                a < nx &&
+                c2 < nz &&
+                out[c2 * nx + a] !== 2
+              )
                 out[c2 * nx + a] = 2;
             }
     return (x, z) => {
@@ -379,21 +405,40 @@ export function createMapRenderer(game) {
           a.push(rec);
         }
     };
+    // Nov 25 (user: "on the map it's an island but it's not there in real life"): the tiny offshore specks the world
+    // turns into open water (data.js isIslet, the same test tilebuild's land base uses) are not drawn on the map
+    const isIsletAt = game.miamiData?.isIsletAt;
+    // and the larger ones the world draws as open water all the same (mapBoundary.js noLandInWorld)
+    const waterAt = c && c.isWater ? (x, z) => c.isWater(x, z) : null;
+    const notInWorld = (bb) =>
+      !!isIsletAt &&
+      bb[2] - bb[0] < 270 &&
+      bb[3] - bb[1] < 270 &&
+      isIsletAt((bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2);
     for (const layer of ['land', 'beach', 'park', 'water']) {
       const arr = Array.isArray(L[layer]) ? L[layer] : [];
       for (const p of arr) {
-        const rings = ringsOf(p).filter((r) => Array.isArray(r) && r.length > 2);
+        const rings = ringsOf(p).filter(
+          (r) => Array.isArray(r) && r.length > 2,
+        );
         if (!rings.length) continue;
-        add(layer, { rings, h: 0 }, bboxOfRings(rings));
+        const bb = bboxOfRings(rings);
+        if (layer !== 'water' && notInWorld(bb)) continue;
+        if (layer !== 'water' && noLandInWorld(rings, bb, waterAt)) continue;
+        add(layer, { rings, h: 0 }, bb);
       }
     }
     const cov = L.cover && typeof L.cover === 'object' ? L.cover : {};
     for (const cls of Object.keys(cov)) {
       const arr = Array.isArray(cov[cls]) ? cov[cls] : [];
       for (const p of arr) {
-        const rings = ringsOf(p).filter((r) => Array.isArray(r) && r.length > 2);
+        const rings = ringsOf(p).filter(
+          (r) => Array.isArray(r) && r.length > 2,
+        );
         if (!rings.length) continue;
-        add('cover', { rings, h: 0, cls }, bboxOfRings(rings));
+        const cb = bboxOfRings(rings);
+        if (notInWorld(cb) || noLandInWorld(rings, cb, waterAt)) continue;
+        add('cover', { rings, h: 0, cls }, cb);
       }
     }
     const blds = Array.isArray(L.buildingPolys) ? L.buildingPolys : [];
@@ -402,7 +447,11 @@ export function createMapRenderer(game) {
       if (!rings.length) continue;
       // buildings outside (or crossing) the playable boundary are kept but drawn dimmed in the off-limits area
       const inB = !insideFn || rings[0].every((q) => insideFn(q[0], q[1]));
-      add('building', { rings, h: +(p.h ?? p.height ?? 0) || 0, inside: inB }, bboxOfRings(rings));
+      add(
+        'building',
+        { rings, h: +(p.h ?? p.height ?? 0) || 0, inside: inB },
+        bboxOfRings(rings),
+      );
     }
     const edges = [];
     const G = c.roadGraph;
@@ -476,7 +525,9 @@ export function createMapRenderer(game) {
             const e = cands[0];
             used.add(e);
             const fwd = key(e.pts[0]) === key(tail);
-            pts = pts.concat(fwd ? e.pts.slice(1) : e.pts.slice(0, -1).reverse());
+            pts = pts.concat(
+              fwd ? e.pts.slice(1) : e.pts.slice(0, -1).reverse(),
+            );
           }
           pts.reverse();
         }
@@ -497,7 +548,12 @@ export function createMapRenderer(game) {
         : rb0
       : c.bounds ||
         (() => {
-          const b = { minX: Infinity, maxX: -Infinity, minZ: Infinity, maxZ: -Infinity };
+          const b = {
+            minX: Infinity,
+            maxX: -Infinity,
+            minZ: Infinity,
+            maxZ: -Infinity,
+          };
           for (const e of edges)
             for (const [x, z] of e.pts) {
               b.minX = Math.min(b.minX, x);
@@ -603,7 +659,8 @@ export function createMapRenderer(game) {
     for (let j = 0; j < H; j++) {
       const row = (j >> 2) * CW,
         src = j * W;
-      for (let i = 0; i < W; i++) coarse[row + (i >> 2)] += mask[src + i] * 0.0625;
+      for (let i = 0; i < W; i++)
+        coarse[row + (i >> 2)] += mask[src + i] * 0.0625;
     }
     yield;
     const mid = yield* boxBlur(mask.slice(), W, H, SHORE_MID_M / m - 0.5);
@@ -648,7 +705,8 @@ export function createMapRenderer(game) {
       az = gz - iz,
       b = iz * w + ix;
     return (
-      (f[b] * (1 - ax) + f[b + 1] * ax) * (1 - az) + (f[b + w] * (1 - ax) + f[b + w + 1] * ax) * az
+      (f[b] * (1 - ax) + f[b + 1] * ax) * (1 - az) +
+      (f[b + w] * (1 - ax) + f[b + w + 1] * ax) * az
     );
   };
   // Shallow-water image for one tile: { open: canvas (sea colors), inland: canvas (lakes / canals), x, z, w, h } or null
@@ -692,12 +750,14 @@ export function createMapRenderer(game) {
         if (fv > 0.002 || nv > 0.002) any = true;
         // reef / sandbank breakup of the shelf, anchored to the world
         const nz =
-          vnoise(wx / 1400, wz / 1400) * 0.65 + vnoise(wx / 430 + 17.3, wz / 430 - 5.1) * 0.35;
+          vnoise(wx / 1400, wz / 1400) * 0.65 +
+          vnoise(wx / 430 + 17.3, wz / 430 - 5.1) * 0.35;
         const sf = Math.min(1, Math.min(1, fv * 3.4) * (0.55 + 0.7 * nz)),
           s1 = sf * sf * (3 - 2 * sf);
         // depth ramp, deep to shallow: sea -> shelf (broad) -> lagoon teal (mid) -> turquoise -> pale surf (at the sand).
         // The shallow terms are thresholded, so the middle of a channel stays teal / blue instead of flat turquoise.
-        const tm0 = Math.min(1, Math.max(0, (mv - 0.04) / 0.5)) * (0.8 + 0.4 * nz),
+        const tm0 =
+            Math.min(1, Math.max(0, (mv - 0.04) / 0.5)) * (0.8 + 0.4 * nz),
           tm = Math.min(1, tm0),
           sm = tm * tm * (3 - 2 * tm);
         const tn = Math.min(1, Math.max(0, (nv - 0.07) / 0.43)),
@@ -778,7 +838,8 @@ export function createMapRenderer(game) {
       for (const r of recs) {
         if (r.layer === 'land') oLand.push(r.item);
         else if (r.layer === 'water') oWater.push(r.item);
-        else if (r.layer === 'building' && r.item.inside === false) oB.push(r.item);
+        else if (r.layer === 'building' && r.item.inside === false)
+          oB.push(r.item);
         else if (r.layer === 'road' && r.item.inside === false) oR.push(r.item);
       }
       if (!B.hasLand) {
@@ -794,7 +855,8 @@ export function createMapRenderer(game) {
           g.lineWidth = Math.max((e.width || 8) * 0.8, 1 / ppm);
           g.beginPath();
           g.moveTo(e.pts[0][0], e.pts[0][1]);
-          for (let i = 1; i < e.pts.length; i++) g.lineTo(e.pts[i][0], e.pts[i][1]);
+          for (let i = 1; i < e.pts.length; i++)
+            g.lineTo(e.pts[i][0], e.pts[i][1]);
           g.stroke();
         }
       }
@@ -802,9 +864,21 @@ export function createMapRenderer(game) {
       ringPath(g, ring);
       g.clip();
     }
-    const by = { land: [], beach: [], park: [], water: [], building: [], road: [], cover: [] };
+    const by = {
+      land: [],
+      beach: [],
+      park: [],
+      water: [],
+      building: [],
+      road: [],
+      cover: [],
+    };
     for (const r of recs) {
-      if ((r.layer === 'building' || r.layer === 'road') && r.item.inside === false) continue;
+      if (
+        (r.layer === 'building' || r.layer === 'road') &&
+        r.item.inside === false
+      )
+        continue;
       by[r.layer]?.push(r.item);
     }
     // soft shallow-water fade from every coast into deep water (no outline band); also feeds lakes / canals below
@@ -834,7 +908,10 @@ export function createMapRenderer(game) {
         (a, b) => COVER_ORDER.indexOf(a) - COVER_ORDER.indexOf(b),
       );
       for (const cls of order)
-        fillRings(groups.get(cls), (COVER_STYLE[cls] || (() => MAP_COLORS.park))());
+        fillRings(
+          groups.get(cls),
+          (COVER_STYLE[cls] || (() => MAP_COLORS.park))(),
+        );
     }
     if (by.park.length) fillRings(by.park, MAP_COLORS.park);
     if (level <= 3) drawAirports(g, by, x0, z0, S, ppm, level);
@@ -902,9 +979,13 @@ export function createMapRenderer(game) {
         g.stroke();
       }
     }
-    const roads = by.road.filter((e) => (ROAD_STYLE[e.kind] || ROAD_STYLE.default)[2] >= level);
+    const roads = by.road.filter(
+      (e) => (ROAD_STYLE[e.kind] || ROAD_STYLE.default)[2] >= level,
+    );
     roads.sort(
-      (a, b) => a.bridge - b.bridge || KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind),
+      (a, b) =>
+        a.bridge - b.bridge ||
+        KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind),
     );
     const minPx = level <= 1 ? 1.2 : level <= 3 ? 1.0 : 0.8;
     const widthOf = (e) => {
@@ -929,7 +1010,8 @@ export function createMapRenderer(game) {
         g.lineCap = 'round';
       }
       for (const e of list) {
-        g.globalAlpha = level >= 2 && KIND_ORDER.indexOf(e.kind) < minorIdx ? 0.55 : 1;
+        g.globalAlpha =
+          level >= 2 && KIND_ORDER.indexOf(e.kind) < minorIdx ? 0.55 : 1;
         g.strokeStyle = (ROAD_STYLE[e.kind] || ROAD_STYLE.default)[0];
         g.lineWidth = widthOf(e);
         path(e);
@@ -1060,7 +1142,10 @@ export function createMapRenderer(game) {
           for (
             let s2 = 60;
             s2 <= L - 60;
-            s2 += Math.max(300, (L - 120) / Math.max(1, Math.round((L - 120) / 450)))
+            s2 += Math.max(
+              300,
+              (L - 120) / Math.max(1, Math.round((L - 120) / 450)),
+            )
           ) {
             const p = P(s2, 0),
               q = P(s2, off);
@@ -1076,7 +1161,10 @@ export function createMapRenderer(game) {
             for (
               let s2 = 60;
               s2 <= L - 60;
-              s2 += Math.max(300, (L - 120) / Math.max(1, Math.round((L - 120) / 450)))
+              s2 += Math.max(
+                300,
+                (L - 120) / Math.max(1, Math.round((L - 120) / 450)),
+              )
             ) {
               const p = P(s2, 30),
                 q = P(s2, off);
@@ -1135,7 +1223,10 @@ export function createMapRenderer(game) {
     if (!force && spentThisFrame > frameBudgetMs) return null;
     const t0 = performance.now();
     // the shore fields must exist before any tile is drawn (else the tile would be cached without its shallows)
-    if (build().hasLand && !shoreStep(force ? 40 : Math.max(2, frameBudgetMs - spentThisFrame))) {
+    if (
+      build().hasLand &&
+      !shoreStep(force ? 40 : Math.max(2, frameBudgetMs - spentThisFrame))
+    ) {
       spentThisFrame += performance.now() - t0;
       return null;
     }
@@ -1154,7 +1245,11 @@ export function createMapRenderer(game) {
       let oldK = null,
         oldT = Infinity;
       for (const [k, v] of cache)
-        if (v.used < drawSeq - 3 && v.used < oldT && !k.startsWith(OVERVIEW + ':')) {
+        if (
+          v.used < drawSeq - 3 &&
+          v.used < oldT &&
+          !k.startsWith(OVERVIEW + ':')
+        ) {
           oldT = v.used;
           oldK = k;
         }
@@ -1171,8 +1266,16 @@ export function createMapRenderer(game) {
       out = [];
     ovFor = B;
     ovCache = out;
-    for (let tx = Math.floor((B.minX - 200) / S); tx <= Math.floor((B.maxX + 200) / S); tx++)
-      for (let tz = Math.floor((B.minZ - 200) / S); tz <= Math.floor((B.maxZ + 200) / S); tz++)
+    for (
+      let tx = Math.floor((B.minX - 200) / S);
+      tx <= Math.floor((B.maxX + 200) / S);
+      tx++
+    )
+      for (
+        let tz = Math.floor((B.minZ - 200) / S);
+        tz <= Math.floor((B.maxZ + 200) / S);
+        tz++
+      )
         out.push([tx, tz, OVERVIEW + ':' + tx + ':' + tz]); // [tx, tz, cache key]
     return out;
   }
@@ -1254,14 +1357,29 @@ export function createMapRenderer(game) {
         forcedOne = true;
         c = getTile(OVERVIEW, tx, tz, true, offStage() && spentThisFrame < 40);
       }
-      const vis = !(tx * S4 > x1 || (tx + 1) * S4 < x0 || tz * S4 > z1 || (tz + 1) * S4 < z0);
-      if (c && vis) g.drawImage(c, tx * S4, tz * S4, S4 + 2 / ppmDevice, S4 + 2 / ppmDevice);
+      const vis = !(
+        tx * S4 > x1 ||
+        (tx + 1) * S4 < x0 ||
+        tz * S4 > z1 ||
+        (tz + 1) * S4 < z0
+      );
+      if (c && vis)
+        g.drawImage(
+          c,
+          tx * S4,
+          tz * S4,
+          S4 + 2 / ppmDevice,
+          S4 + 2 / ppmDevice,
+        );
       else if (!c && vis) lastPending++; // still being built: the caller redraws (pause map timer, minimap every frame)
     }
     // 2) level with hysteresis, never more than ~36 tiles on screen
     const q = opts.quality ?? 0.9,
       id = opts.id || 'default';
-    const ideal = Math.max(0, Math.log2(TILE_PX / BASE_TILE_M / Math.max(1e-6, ppmDevice * q)));
+    const ideal = Math.max(
+      0,
+      Math.log2(TILE_PX / BASE_TILE_M / Math.max(1e-6, ppmDevice * q)),
+    );
     let level = lastLevel.has(id) ? lastLevel.get(id) : Math.floor(ideal);
     if (ideal < level - 0.15 || ideal > level + 1.15) level = Math.floor(ideal);
     level = Math.max(0, Math.min(LEVELS - 1, level));
@@ -1340,7 +1458,14 @@ export function createMapRenderer(game) {
         for (let a = 0; a < 2; a++)
           for (let b = 0; b < 2; b++) {
             const c3 = getTile(level - 1, tx * 2 + a, tz * 2 + b, false);
-            if (c3) g.drawImage(c3, (tx * 2 + a) * S3, (tz * 2 + b) * S3, S3 + seam, S3 + seam);
+            if (c3)
+              g.drawImage(
+                c3,
+                (tx * 2 + a) * S3,
+                (tz * 2 + b) * S3,
+                S3 + seam,
+                S3 + seam,
+              );
           }
       }
     }
@@ -1355,7 +1480,10 @@ export function createMapRenderer(game) {
     const c = city();
     if (!c || typeof c.districtAt !== 'function') return (districtCache = []);
     const b = build().bounds,
-      step = Math.max(150, Math.min(500, Math.sqrt(((b.maxX - b.minX) * (b.maxZ - b.minZ)) / 900)));
+      step = Math.max(
+        150,
+        Math.min(500, Math.sqrt(((b.maxX - b.minX) * (b.maxZ - b.minZ)) / 900)),
+      );
     const acc = new Map();
     for (let x = b.minX + step / 2; x < b.maxX; x += step)
       for (let z = b.minZ + step / 2; z < b.maxZ; z += step) {
@@ -1365,7 +1493,12 @@ export function createMapRenderer(game) {
         } catch (e) {
           /* */
         }
-        if (!n || (typeof c.isWater === 'function' && c.isWater(x, z)) || !insideB(x, z)) continue;
+        if (
+          !n ||
+          (typeof c.isWater === 'function' && c.isWater(x, z)) ||
+          !insideB(x, z)
+        )
+          continue;
         let a = acc.get(n);
         if (!a) acc.set(n, (a = { n, x: 0, z: 0, k: 0 }));
         a.x += x;
@@ -1436,9 +1569,12 @@ export function createMapRenderer(game) {
     cands.length = 0;
     for (const r of recs) {
       const e = r.item;
-      if (KIND_ORDER.indexOf(e.kind) >= minKind && e.inside !== false) cands.push(e);
+      if (KIND_ORDER.indexOf(e.kind) >= minKind && e.inside !== false)
+        cands.push(e);
     }
-    cands.sort((a, b) => KIND_ORDER.indexOf(b.kind) - KIND_ORDER.indexOf(a.kind));
+    cands.sort(
+      (a, b) => KIND_ORDER.indexOf(b.kind) - KIND_ORDER.indexOf(a.kind),
+    );
     let count = 0;
     for (const ch of cands) {
       if (count > 90) break;
@@ -1499,7 +1635,9 @@ export function createMapRenderer(game) {
         g.lineJoin = 'round';
         g.strokeText(ch.name, 0, 0.5);
         g.fillStyle =
-          ch.kind === 'motorway' || ch.kind === 'trunk' ? '#ffd9a0' : 'rgba(255,255,255,.92)';
+          ch.kind === 'motorway' || ch.kind === 'trunk'
+            ? '#ffd9a0'
+            : 'rgba(255,255,255,.92)';
         g.fillText(ch.name, 0, 0.5);
         g.restore();
         lblPlaced[np++] = mx;

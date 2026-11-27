@@ -8,7 +8,8 @@ import * as THREE from 'three';
 import { sampleFrame, buildJunction } from '../miami/roadgeo.js';
 export const order = 61;
 
-const MPH = (kmh) => Math.max(15, Math.min(70, Math.round((kmh || 40) / 1.609 / 5) * 5));
+const MPH = (kmh) =>
+  Math.max(15, Math.min(70, Math.round((kmh || 40) / 1.609 / 5) * 5));
 
 function faceTexture(draw, w = 256, h = 256) {
   const c = document.createElement('canvas');
@@ -58,7 +59,8 @@ export async function initV2(game) {
     jc = new Map();
   const occupied = [];
   const free = (x, z) => {
-    for (const o of occupied) if (Math.abs(o[0] - x) < 3 && Math.abs(o[1] - z) < 3) return false;
+    for (const o of occupied)
+      if (Math.abs(o[0] - x) < 3 && Math.abs(o[1] - z) < 3) return false;
     occupied.push([x, z]);
     return true;
   };
@@ -271,7 +273,11 @@ export async function initV2(game) {
     const meshes = [];
     const instS = (part, arr, name, y, fwd, scl) => {
       if (!arr.length || !part) return;
-      const m = new THREE.InstancedMesh(part.geometry, part.material, arr.length);
+      const m = new THREE.InstancedMesh(
+        part.geometry,
+        part.material,
+        arr.length,
+      );
       m.name = name;
       m.castShadow = true;
       m.receiveShadow = true;
@@ -299,7 +305,9 @@ export async function initV2(game) {
       },
       pb = bbOf(K.signs.post.geometry),
       front = pb.max.z * 2.4,
-      OLDZ = typeof location !== 'undefined' && /[?&]mapfix=0\b/.test(location.search);
+      OLDZ =
+        typeof location !== 'undefined' &&
+        /[?&]mapfix=0\b/.test(location.search);
     const plateZ = (g, z0) => (OLDZ ? z0 : front - bbOf(g).min.z + 0.006);
     instS(
       K.signs.post,
@@ -309,17 +317,25 @@ export async function initV2(game) {
       0,
       new THREE.Vector3(2.4, 2.9, 2.4),
     );
-    instS(K.signs.stop, stops, 'reg-stop', 2.45, plateZ(K.signs.stop.geometry, 0.045));
+    instS(
+      K.signs.stop,
+      stops,
+      'reg-stop',
+      2.45,
+      plateZ(K.signs.stop.geometry, 0.045),
+    );
     for (const [mph, arr] of limits) {
       const pl = K.speedPlate(mph);
-      if (pl) instS(pl, arr, `reg-limit-${mph}`, 2.3, plateZ(pl.geometry, 0.04));
+      if (pl)
+        instS(pl, arr, `reg-limit-${mph}`, 2.3, plateZ(pl.geometry, 0.04));
     }
   } else {
     inst(postGeo, metal, [...stops, ...allLim], 'reg-sign-posts', true);
     inst(stopGeo, stopMat, stops, 'reg-stop-faces');
     inst(stopBackGeo, backMat, stops, 'reg-stop-backs');
     inst(limBackGeo, backMat, allLim, 'reg-limit-backs');
-    for (const [mph, arr] of limits) inst(limGeo, speedMat(mph), arr, `reg-limit-${mph}`);
+    for (const [mph, arr] of limits)
+      inst(limGeo, speedMat(mph), arr, `reg-limit-${mph}`);
   }
   // props pass: sign posts are solid near the player (thin post + plate, measured like the library sign) and snap / fall when a
   // car hits them (dynamicProps 'knock'); registered in a 160 m ring around the player, released beyond 220 m
@@ -362,7 +378,12 @@ export async function initV2(game) {
       for (let i = ci - 3; i <= ci + 3; i++)
         for (let j = cj - 3; j <= cj + 3; j++)
           for (const s of grid.get(i + ',' + j) || []) {
-            if (active.has(s) || s.gone || Math.hypot(s.x - p.x, s.z - p.z) > 160) continue;
+            if (
+              active.has(s) ||
+              s.gone ||
+              Math.hypot(s.x - p.x, s.z - p.z) > 160
+            )
+              continue;
             const B = s.m ? new THREE.Matrix4().fromArray(s.m) : baseOf(s),
               E = new THREE.Euler().setFromRotationMatrix(B, 'XYZ'),
               P = new THREE.Vector3().setFromMatrixPosition(B);

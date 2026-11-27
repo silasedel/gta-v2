@@ -5,7 +5,8 @@ import { withBrowser, startGame } from '../browser.mjs';
 import fs from 'node:fs';
 const a = process.argv.slice(2),
   o = {};
-for (let i = 0; i < a.length; i++) if (a[i].startsWith('--')) o[a[i].slice(2)] = a[i + 1];
+for (let i = 0; i < a.length; i++)
+  if (a[i].startsWith('--')) o[a[i].slice(2)] = a[i + 1];
 const FROM = +(o.from ?? 2),
   TO = +(o.to ?? 3),
   DIR = 'docs/v2/shots/metro';
@@ -17,7 +18,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
   await b.eval(
     `try { game.weather && game.weather.set('clear', { instant: true }); game.weather && game.weather.hold && game.weather.hold(); } catch (e) {} game.timeOfDay = ${+(o.tod ?? 17)}; 'ok'`,
   );
-  const ok = await b.eval('!!(game.metro && game.metro.stations && game.metro.stations.length)');
+  const ok = await b.eval(
+    '!!(game.metro && game.metro.stations && game.metro.stations.length)',
+  );
   log('metro', ok);
   if (!ok) {
     console.log('ERRORS', b.errors.slice(0, 10));
@@ -29,9 +32,13 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
   };
   const goStreet = async (i) => {
     const L = JSON.parse(
-      await b.eval(`JSON.stringify(game.metro.landing(game.metro.stations[${i}]))`),
+      await b.eval(
+        `JSON.stringify(game.metro.landing(game.metro.stations[${i}]))`,
+      ),
     );
-    await b.eval(`game.teleport(${L.x}, undefined, ${L.z}, game.metro.stations[${i}].yaw)`);
+    await b.eval(
+      `game.teleport(${L.x}, undefined, ${L.z}, game.metro.stations[${i}].yaw)`,
+    );
     for (let k = 0; k < 80; k++) {
       if (
         await b.eval(
@@ -68,7 +75,11 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
   await shot('01b_street_player');
   // 2. enter
   await b.eval(`game.metro.enter(${FROM})`);
-  for (let k = 0; k < 60 && (await b.eval('game.metro.mode')) !== 'platform'; k++)
+  for (
+    let k = 0;
+    k < 60 && (await b.eval('game.metro.mode')) !== 'platform';
+    k++
+  )
     await b.sleep(500);
   await b.sleep(2500);
   await shot('02_station');
@@ -93,7 +104,11 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
   );
   await b.sleep(300);
   await shot('03_train_arriving');
-  for (let k = 0; k < 80 && (await b.eval('game.metro.T.phase')) !== 'stopped'; k++)
+  for (
+    let k = 0;
+    k < 80 && (await b.eval('game.metro.T.phase')) !== 'stopped';
+    k++
+  )
     await b.sleep(250);
   await b.sleep(1500);
   await shot('03b_train_stopped');
@@ -113,18 +128,30 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
   await b.sleep(600);
   await shot('05b_ride_outside');
   await b.eval(`game.metro.view = 'in'`);
-  for (let k = 0; k < 120 && (await b.eval('game.metro.R.phase')) !== 'cruise'; k++)
+  for (
+    let k = 0;
+    k < 120 && (await b.eval('game.metro.R.phase')) !== 'cruise';
+    k++
+  )
     await b.sleep(250);
   await b.sleep(3000);
   await shot('06_ride_cruise');
-  for (let k = 0; k < 120 && (await b.eval('game.metro.R.phase')) !== 'brake'; k++)
+  for (
+    let k = 0;
+    k < 120 && (await b.eval('game.metro.R.phase')) !== 'brake';
+    k++
+  )
     await b.sleep(250);
   await b.sleep(8500);
   await b.eval(`game.metro.view = 'out'`);
   await b.sleep(400);
   await shot('07_arriving_station');
   await b.eval(`game.metro.view = 'in'`);
-  for (let k = 0; k < 120 && (await b.eval('game.metro.mode')) !== 'platform'; k++)
+  for (
+    let k = 0;
+    k < 120 && (await b.eval('game.metro.mode')) !== 'platform';
+    k++
+  )
     await b.sleep(250);
   await b.sleep(2000);
   await shot('08_arrived_platform');

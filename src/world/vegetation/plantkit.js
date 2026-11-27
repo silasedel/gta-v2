@@ -42,7 +42,9 @@ export function branch(gb, R, start, dir, len, r0, depth, P, lod) {
         rAt(i) *
         (1 +
           (P.flare && depth === 0
-            ? P.flare * Math.exp(-arcs[i] / 0.5) * (1 + 0.4 * Math.sin(a * 4 + r0 * 50))
+            ? P.flare *
+              Math.exp(-arcs[i] / 0.5) *
+              (1 + 0.4 * Math.sin(a * 4 + r0 * 50))
             : 0)),
       (i, j) => [
         barkU(P.barkU ?? BARK.tree, j / radial),
@@ -54,9 +56,13 @@ export function branch(gb, R, start, dir, len, r0, depth, P, lod) {
   const kids = P.children[depth] ?? 0;
   if (depth < P.children.length && kids)
     for (let k = 0; k < kids; k++) {
-      const t = (P.childStart ?? 0.3) + (1 - (P.childStart ?? 0.3)) * ((k + R() * 0.8) / kids),
+      const t =
+          (P.childStart ?? 0.3) +
+          (1 - (P.childStart ?? 0.3)) * ((k + R() * 0.8) / kids),
         i = Math.min(nSeg - 1, Math.floor(t * nSeg));
-      const ax = new V3().crossVectors(d, new V3(R() - 0.5, R() - 0.5, R() - 0.5)).normalize();
+      const ax = new V3()
+        .crossVectors(d, new V3(R() - 0.5, R() - 0.5, R() - 0.5))
+        .normalize();
       const nd = dir
         .clone()
         .normalize()
@@ -86,7 +92,18 @@ export function branch(gb, R, start, dir, len, r0, depth, P, lod) {
 }
 
 // foliage cluster at c: k crossed cards; ctr = plant center for outward normals; col tint; flutter weight
-export function cluster(gb, R, c, size, cell, ctr, col, k = 3, lift = 0, fl = 0.8) {
+export function cluster(
+  gb,
+  R,
+  c,
+  size,
+  cell,
+  ctr,
+  col,
+  k = 3,
+  lift = 0,
+  fl = 0.8,
+) {
   const uvr = cellRect(cell);
   uvr.lift = lift;
   cards(

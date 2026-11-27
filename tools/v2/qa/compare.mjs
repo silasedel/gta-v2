@@ -9,9 +9,15 @@ for (let i = 0; i < a.length; i++)
     const k = a[i].slice(2);
     o[k] = a[i + 1] && !a[i + 1].startsWith('--') ? a[++i] : true;
   }
-const A = JSON.parse(fs.readFileSync(`docs/v2/reports/qa-r2-${o.a || 'r1'}-bugs.json`, 'utf8'));
-const B = JSON.parse(fs.readFileSync(`docs/v2/reports/qa-r2-${o.b || 'r2'}-bugs.json`, 'utf8'));
-const RB = JSON.parse(fs.readFileSync(`docs/v2/reports/qa-r2-${o.b || 'r2'}.json`, 'utf8'));
+const A = JSON.parse(
+  fs.readFileSync(`docs/v2/reports/qa-r2-${o.a || 'r1'}-bugs.json`, 'utf8'),
+);
+const B = JSON.parse(
+  fs.readFileSync(`docs/v2/reports/qa-r2-${o.b || 'r2'}-bugs.json`, 'utf8'),
+);
+const RB = JSON.parse(
+  fs.readFileSync(`docs/v2/reports/qa-r2-${o.b || 'r2'}.json`, 'utf8'),
+);
 const k = (b) => b.key.slice(0, 58);
 // owner triage after run 1 (messages from the owners)
 const TRIAGE = {
@@ -19,10 +25,13 @@ const TRIAGE = {
     'closed by r2-keys: AC unit on a slatted stand and a towel on the shower lattice (QA false positive)',
   'QA-033': 'by design (r2-veg): shrubs are soft, bushAt zones slow the player',
   'QA-038': 'by design (r2-veg): shrubs are soft',
-  'QA-045': "roof vents won't-fix (r2-art); far chunk near the player routed to streaming",
+  'QA-045':
+    "roof vents won't-fix (r2-art); far chunk near the player routed to streaming",
 };
 const covered = new Set(
-  Object.keys(RB.areas || {}).filter((n) => RB.areas[n].ground || RB.areas[n].hitbox),
+  Object.keys(RB.areas || {}).filter(
+    (n) => RB.areas[n].ground || RB.areas[n].hitbox,
+  ),
 );
 if ((RB.vehicles || []).length) covered.add('vehicles');
 if (RB.water && Object.keys(RB.water).length) covered.add('water');
@@ -48,7 +57,11 @@ for (const x of A) {
     owner: x.owner,
     area: x.area,
     before: x.what,
-    after: m ? `${m.id}: ${m.what}` : st === 'fixed' ? 'not found in run 2' : '',
+    after: m
+      ? `${m.id}: ${m.what}`
+      : st === 'fixed'
+        ? 'not found in run 2'
+        : '',
     st,
     triage: TRIAGE[x.id] || '',
     at: m ? m.at : x.at,
@@ -56,7 +69,10 @@ for (const x of A) {
   });
 }
 const confirm = B.filter(
-  (y) => !used.has(y) && y.cat === 'hitbox (walk)' && /countryside|shrub/.test(y.what),
+  (y) =>
+    !used.has(y) &&
+    y.cat === 'hitbox (walk)' &&
+    /countryside|shrub/.test(y.what),
 );
 const fresh = B.filter((y) => !used.has(y) && !confirm.includes(y));
 const esc = (s) =>

@@ -6,7 +6,10 @@ export const num = (v, d = 0) => (typeof v === 'number' && isFinite(v) ? v : d);
 export const esc = (s) =>
   String(s ?? '').replace(
     /[&<>"']/g,
-    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+    (c) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[
+        c
+      ],
   );
 
 /** el('div', 'cls', '<b>html</b>') or el('div', { class, text, html, attrs..., on: { click } }, ...children) */
@@ -23,9 +26,12 @@ export function el(tag, a, ...kids) {
       if (k === 'class') e.className = v;
       else if (k === 'text') e.textContent = v;
       else if (k === 'html') e.innerHTML = v;
-      else if (k === 'on') for (const [ev, fn] of Object.entries(v)) e.addEventListener(ev, fn);
-      else if (k === 'style' && typeof v === 'object') Object.assign(e.style, v);
-      else if (k === 'data') for (const [dk, dv] of Object.entries(v)) e.dataset[dk] = dv;
+      else if (k === 'on')
+        for (const [ev, fn] of Object.entries(v)) e.addEventListener(ev, fn);
+      else if (k === 'style' && typeof v === 'object')
+        Object.assign(e.style, v);
+      else if (k === 'data')
+        for (const [dk, dv] of Object.entries(v)) e.dataset[dk] = dv;
       else e.setAttribute(k, v === true ? '' : v);
     }
   } else if (a instanceof Node) kids.unshift(a);
@@ -65,7 +71,8 @@ export function fmtClock(t, h12 = true) {
   t = wrap24(t);
   let h = Math.floor(t);
   const m = Math.floor((t - h) * 60 + 1e-6);
-  if (!h12) return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  if (!h12)
+    return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
   const ap = h >= 12 ? 'PM' : 'AM';
   h = h % 12 || 12;
   return h + ':' + String(m).padStart(2, '0') + ' ' + ap;
@@ -113,7 +120,8 @@ export function fmtDist(m, units = 'imperial') {
 }
 export const speedFromKmh = (kmh, units = 'imperial') =>
   units === 'metric' ? kmh : kmh * 0.621371;
-export const speedUnit = (units = 'imperial') => (units === 'metric' ? 'KM/H' : 'MPH');
+export const speedUnit = (units = 'imperial') =>
+  units === 'metric' ? 'KM/H' : 'MPH';
 export function fmtDuration(sec) {
   sec = Math.max(0, Math.round(num(sec)));
   const h = Math.floor(sec / 3600),
@@ -128,7 +136,11 @@ export function fmtDuration(sec) {
 export function fmtEta(sec) {
   sec = Math.max(0, num(sec));
   const m = Math.round(sec / 60);
-  return m < 1 ? '<1 min' : m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min';
+  return m < 1
+    ? '<1 min'
+    : m < 60
+      ? m + ' min'
+      : Math.floor(m / 60) + ' h ' + (m % 60) + ' min';
 }
 export function hashHue(t) {
   let h = 0;

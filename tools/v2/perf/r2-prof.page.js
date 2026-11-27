@@ -17,7 +17,9 @@
   const ext = gl.getExtension('EXT_disjoint_timer_query_webgl2');
   const dbg = gl.getExtension('WEBGL_debug_renderer_info');
   const gpuName = String(
-    dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER),
+    dbg
+      ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)
+      : gl.getParameter(gl.RENDERER),
   );
   const med = (a) => {
     if (!a.length) return 0;
@@ -63,7 +65,10 @@
                   ? 'SSR'
                   : p === post.shafts
                     ? 'Shafts'
-                    : p.material?.name || p.name || p.constructor.name || 'pass');
+                    : p.material?.name ||
+                      p.name ||
+                      p.constructor.name ||
+                      'pass');
   function seg(label) {
     if (!ext) return;
     if (st.segActive) {
@@ -83,7 +88,9 @@
       if (gl.getQueryParameter(p.q, gl.QUERY_RESULT_AVAILABLE)) {
         if (!gl.getParameter(ext.GPU_DISJOINT_EXT)) {
           const fr = (st.q[p.f] ||= {});
-          fr[p.label] = (fr[p.label] || 0) + gl.getQueryParameter(p.q, gl.QUERY_RESULT) / 1e6;
+          fr[p.label] =
+            (fr[p.label] || 0) +
+            gl.getQueryParameter(p.q, gl.QUERY_RESULT) / 1e6;
         }
         gl.deleteQuery(p.q);
         st.segQ.splice(i, 1);
@@ -98,9 +105,25 @@
     const pt = gl.getParameter(gl.TEXTURE_BINDING_2D),
       pf = gl.getParameter(gl.FRAMEBUFFER_BINDING);
     gl.bindTexture(gl.TEXTURE_2D, syncTex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texImage2D(
+      gl.TEXTURE_2D,
+      0,
+      gl.RGBA8,
+      1,
+      1,
+      0,
+      gl.RGBA,
+      gl.UNSIGNED_BYTE,
+      null,
+    );
     gl.bindFramebuffer(gl.FRAMEBUFFER, syncFbo);
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, syncTex, 0);
+    gl.framebufferTexture2D(
+      gl.FRAMEBUFFER,
+      gl.COLOR_ATTACHMENT0,
+      gl.TEXTURE_2D,
+      syncTex,
+      0,
+    );
     gl.bindFramebuffer(gl.FRAMEBUFFER, pf);
     gl.bindTexture(gl.TEXTURE_2D, pt);
   }
@@ -263,7 +286,12 @@
     for (const k of Object.keys(w))
       if (k !== 'TOTAL' && k !== 'frames')
         g[k] = R2(
-          Math.max(0, w[k] - (c[k] || 0) * (k.includes('RenderPass') || k === 'shadow' ? 1 : 0)),
+          Math.max(
+            0,
+            w[k] -
+              (c[k] || 0) *
+                (k.includes('RenderPass') || k === 'shadow' ? 1 : 0),
+          ),
         );
     g.TOTAL = R2(Object.entries(g).reduce((a, [, v]) => a + v, 0));
     return { wall: w, cpu: c, gpu: g };
@@ -345,7 +373,8 @@
               : t.format === T.RGBFormat
                 ? 4
                 : 4;
-      const bpc = t.type === T.FloatType ? 4 : t.type === T.HalfFloatType ? 2 : 1;
+      const bpc =
+        t.type === T.FloatType ? 4 : t.type === T.HalfFloatType ? 2 : 1;
       const mip =
         t.generateMipmaps !== false &&
         t.minFilter !== T.NearestFilter &&
@@ -406,12 +435,14 @@
         if (m.transparent && v) c.transparent++;
         for (const k in m) {
           const t = m[k];
-          if (t && t.isTexture && !tex.has(t.source || t)) tex.set(t.source || t, texBytes(t));
+          if (t && t.isTexture && !tex.has(t.source || t))
+            tex.set(t.source || t, texBytes(t));
         }
         if (m.uniforms)
           for (const k in m.uniforms) {
             const t = m.uniforms[k]?.value;
-            if (t && t.isTexture && !tex.has(t.source || t)) tex.set(t.source || t, texBytes(t));
+            if (t && t.isTexture && !tex.has(t.source || t))
+              tex.set(t.source || t, texBytes(t));
           }
       }
       // geometry bytes, each underlying array counted once (interleaved / shared attributes)
@@ -424,7 +455,8 @@
         }
         if (g.index) arrs.push(g.index.array);
         if (o.isInstancedMesh) arrs.push(o.instanceMatrix.array);
-        for (const ar of arrs) if (ar && !geo.has(ar)) geo.set(ar, ar.byteLength);
+        for (const ar of arrs)
+          if (ar && !geo.has(ar)) geo.set(ar, ar.byteLength);
       }
     });
     if (scene.environment) tex.set(scene.environment, 0);
@@ -451,7 +483,15 @@
       const im = t.data || t.image || t;
       const w = Math.max(im?.width || 0, im?.height || 0);
       const k =
-        w >= 4096 ? '4k+' : w >= 2048 ? '2k' : w >= 1024 ? '1k' : w >= 512 ? '512' : 'small';
+        w >= 4096
+          ? '4k+'
+          : w >= 2048
+            ? '2k'
+            : w >= 1024
+              ? '1k'
+              : w >= 512
+                ? '512'
+                : 'small';
       hist[k] ||= [0, 0];
       hist[k][0]++;
       hist[k][1] += Math.round(b / 1048576);
@@ -502,7 +542,9 @@
         });
         return { n, MB: Math.round((px * 4) / 1048576) };
       })(),
-      ...Object.fromEntries(Object.entries(c).map(([k, v]) => [k, v instanceof Set ? v.size : v])),
+      ...Object.fromEntries(
+        Object.entries(c).map(([k, v]) => [k, v instanceof Set ? v.size : v]),
+      ),
       bodies: {
         total: W?.bodies?.len?.() ?? 0,
         colliders: W?.colliders?.len?.() ?? 0,
@@ -513,11 +555,14 @@
         fixed,
       },
       peds: game.peds?.list?.length ?? null,
-      crowd: game.people?.crowd?.list?.length ?? game.people?.crowd?.count ?? null,
+      crowd:
+        game.people?.crowd?.list?.length ?? game.people?.crowd?.count ?? null,
       vehicles: game.vehicles?.list?.length ?? null,
       tiles: game.city?.streamer?.tiles?.size ?? null,
       pending: game.city?.streamer?.pending?.() ?? null,
-      jsHeapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null,
+      jsHeapMB: performance.memory
+        ? Math.round(performance.memory.usedJSHeapSize / 1048576)
+        : null,
     };
   }
 
@@ -537,7 +582,9 @@
       for (let x = o; x && x !== c; x = x.parent) chain.push(x);
       const part = chain[chain.length - 2],
         nm = (x) => (x && (x.name || x.userData?.kind)) || '';
-      const mn = (x) => (x?.material && !Array.isArray(x.material) ? x.material.name : '') || '';
+      const mn = (x) =>
+        (x?.material && !Array.isArray(x.material) ? x.material.name : '') ||
+        '';
       return (
         'city/' +
         (nm(part) || nm(o) || nm(o.parent) || 'mat:' + mn(o) || '?')
@@ -545,7 +592,11 @@
           .slice(0, 34)
       );
     }
-    return (c.name || c.userData?.name || c.type + ':' + (c.children[0]?.name || ''))
+    return (
+      c.name ||
+      c.userData?.name ||
+      c.type + ':' + (c.children[0]?.name || '')
+    )
       .replace(/[0-9]+/g, '#')
       .slice(0, 40);
   }
@@ -560,13 +611,21 @@
     if (!k) {
       k =
         label(object) +
-        (object.isSkinnedMesh ? ' [skin]' : object.isInstancedMesh ? ' [inst]' : '');
+        (object.isSkinnedMesh
+          ? ' [skin]'
+          : object.isInstancedMesh
+            ? ' [inst]'
+            : '');
       top.set(object, k);
     }
     const G = gst.g[k] || (gst.g[k] = { n: 0, ms: 0, sn: 0, sms: 0, tri: 0 });
     const ic = object.isInstancedMesh ? object.count : 1;
     const tri =
-      ((geometry.index ? geometry.index.count : geometry.attributes.position?.count || 0) / 3) * ic;
+      ((geometry.index
+        ? geometry.index.count
+        : geometry.attributes.position?.count || 0) /
+        3) *
+      ic;
     if (st.inShadowG) {
       G.sn++;
       G.sms += d;
@@ -611,6 +670,15 @@
       .slice(0, 30);
   }
 
-  window.__r2p = { frames, gpuQuery, gpuSync, cpuSplit, counts, groups, ext: !!ext, gpu: gpuName };
+  window.__r2p = {
+    frames,
+    gpuQuery,
+    gpuSync,
+    cpuSplit,
+    counts,
+    groups,
+    ext: !!ext,
+    gpu: gpuName,
+  };
   return 'installed timer=' + !!ext + ' gpu=' + gpuName;
 })();

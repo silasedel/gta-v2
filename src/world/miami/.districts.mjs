@@ -16,7 +16,8 @@ globalThis.fetch = async (u) => {
   return {
     ok: true,
     json: async () => JSON.parse(b.toString('utf8')),
-    arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
+    arrayBuffer: async () =>
+      b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
   };
 };
 globalThis.document ??= {
@@ -88,7 +89,8 @@ const b = createTileBuilder({
   world,
   RAPIER,
   zoneAt: data.zoneAt,
-  nodeAt: (p) => nodeIdx.get(Math.round(p[0] * 2) + ',' + Math.round(p[1] * 2)) || null,
+  nodeAt: (p) =>
+    nodeIdx.get(Math.round(p[0] * 2) + ',' + Math.round(p[1] * 2)) || null,
   onSidewalk: (x, z) => Math.abs(data.groundHeightAt(x, z) - 0.15) < 0.02,
   groundAt: (x, z) => Math.max(0, data.groundHeightAt(x, z)),
   isWater: (x, z) => data.isWater(x, z),
@@ -111,7 +113,16 @@ const run = (g) => {
 const tileList = data.tileKeys.map((k) => String(k).split(/[,_:]/).map(Number));
 const D = {};
 const d = (n) =>
-  (D[n] ||= { km: 0, props: 0, shops: 0, trees: 0, lamps: 0, furn: 0, cars: 0, tiles: 0 });
+  (D[n] ||= {
+    km: 0,
+    props: 0,
+    shops: 0,
+    trees: 0,
+    lamps: 0,
+    furn: 0,
+    cars: 0,
+    tiles: 0,
+  });
 const KINDS = [
   'palm',
   'lamp',
@@ -145,11 +156,18 @@ for (const [tx, tz] of tileList) {
   const P = t.props || {};
   const cnt = (x, z) => d(data.districtAt(x, z) || 'none');
   for (const r of tile.roads) {
-    if (!/motorway|trunk|primary|secondary|tertiary|residential|unclassified|living/.test(r.kind))
+    if (
+      !/motorway|trunk|primary|secondary|tertiary|residential|unclassified|living/.test(
+        r.kind,
+      )
+    )
       continue;
     let L = 0;
     for (let i = 1; i < r.pts.length; i++)
-      L += Math.hypot(r.pts[i][0] - r.pts[i - 1][0], r.pts[i][1] - r.pts[i - 1][1]);
+      L += Math.hypot(
+        r.pts[i][0] - r.pts[i - 1][0],
+        r.pts[i][1] - r.pts[i - 1][1],
+      );
     const m = r.pts[r.pts.length >> 1];
     cnt(m[0], m[1]).km += L / 1000;
   }
@@ -163,7 +181,8 @@ for (const [tx, tz] of tileList) {
     }
   for (const p of P.parked || []) cnt(p.x, p.z).cars++;
   for (const b0 of tile.buildings)
-    for (const sf of b0.storefronts || []) cnt(sf.x ?? b0.cx, sf.z ?? b0.cz).shops++;
+    for (const sf of b0.storefronts || [])
+      cnt(sf.x ?? b0.cx, sf.z ?? b0.cz).shops++;
   cnt(t.cx, t.cz).tiles++;
   b.dispose(g);
 }
@@ -179,7 +198,9 @@ const rows = Object.entries(D)
     +(v.furn / v.km).toFixed(0),
   ])
   .sort((a, b) => b[1] - a[1]);
-console.log('district | street km | props/km | shops/km | trees/km | lamps/km | furniture/km');
+console.log(
+  'district | street km | props/km | shops/km | trees/km | lamps/km | furniture/km',
+);
 for (const r of rows) console.log(r.join(' | '));
 fs.writeFileSync(
   path.join(here, '.districts_' + (process.argv[2] || 'next') + '.json'),

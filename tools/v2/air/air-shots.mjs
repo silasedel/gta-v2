@@ -16,13 +16,19 @@ const ONLY = o.only ? String(o.only).split(',') : null,
   want = (k) => !ONLY || ONLY.includes(k);
 const D = 'docs/v2/shots/air';
 fs.mkdirSync(D, { recursive: true });
-const AP = fs.readFileSync(new URL('./autopilot.page.js', import.meta.url), 'utf8');
+const AP = fs.readFileSync(
+  new URL('./autopilot.page.js', import.meta.url),
+  'utf8',
+);
 const RW = { a: [-2000, 530], b: [-792, 572] };
 const frames = [];
 await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
   try {
     await b.goto('http://127.0.0.1:5200/?mute=1' + (o.q || ''));
-    await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      480,
+    );
     if (!(await startGame(b))) console.log('WARN: title did not close');
     await b.eval(
       `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; game.timeOfDay = 17.4; game.weather?.set?.('clear', { instant: true }); return 1; })()`,
@@ -42,7 +48,10 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
     // ---- MIA: wait for the apron planes + fence
     await b.eval(`game.teleport(-1300, undefined, 960, 0)`);
     await b
-      .waitFor(`game.air && game.air.sites[0].state === 'live' && game.air.sites[0].fence`, 150)
+      .waitFor(
+        `game.air && game.air.sites[0].state === 'live' && game.air.sites[0].fence`,
+        150,
+      )
       .catch((e) => console.log('WARN', e.message));
     await b.sleep(4000);
     const info = JSON.parse(
@@ -81,7 +90,10 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
             `JSON.stringify((() => { const F = game.air.sites[0].fence, im = F.group.getObjectByName('fence-posts'), M = new THREE_M(); const n = im.count; const P = (i) => { im.getMatrixAt(i, M); return [M.elements[12], M.elements[13], M.elements[14]]; };
         const pp = game.air.list[0].S.pos; let best = 0, bd = 1e9; for (let i = 0; i < n - 8; i += 3) { const a = P(i), c = P(i + 6); if (Math.hypot(c[0] - a[0], c[2] - a[2]) < 17 || Math.hypot(c[0] - a[0], c[2] - a[2]) > 19) continue; const d = Math.hypot(a[0] - pp.x, a[2] - pp.z) + (${i0}) * Math.random(); if (d < bd) { bd = d; best = i; } }
         const a = P(best), c = P(best + 6), L = Math.hypot(c[0] - a[0], c[2] - a[2]), ux = (c[0] - a[0]) / L, uz = (c[2] - a[2]) / L; let nx = -uz, nz = ux; if (F.inside(a[0] + nx * 6, a[2] + nz * 6)) { nx = -nx; nz = -nz; }
-        return { a, ux, uz, nx, nz }; })())`.replace('THREE_M', 'game.camera.matrix.constructor'),
+        return { a, ux, uz, nx, nz }; })())`.replace(
+              'THREE_M',
+              'game.camera.matrix.constructor',
+            ),
           ),
         );
         return r;
@@ -89,7 +101,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
       const f = await pick(0);
       if (f) {
         const [x, y, z] = f.a;
-        await b.eval(`game.teleport(${x + f.nx * 20}, undefined, ${z + f.nz * 20}, 0)`);
+        await b.eval(
+          `game.teleport(${x + f.nx * 20}, undefined, ${z + f.nz * 20}, 0)`,
+        );
         await b.sleep(6000);
         await camAt(
           x + f.nx * 6 - f.ux * 7,
@@ -111,7 +125,15 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
           50,
         );
         await shot('r4air_fence_close');
-        await camAt(x + f.nx * 30, y + 14, z + f.nz * 30, x - f.nx * 40, y, z - f.nz * 40, 55);
+        await camAt(
+          x + f.nx * 30,
+          y + 14,
+          z + f.nz * 30,
+          x - f.nx * 40,
+          y,
+          z - f.nz * 40,
+          55,
+        );
         await shot('r4air_fence_high');
       }
       const g = info.gates[0];
@@ -128,7 +150,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
         );
         const nx = -uz * out,
           nz = ux * out;
-        await b.eval(`game.teleport(${mx + nx * 20}, undefined, ${mz + nz * 20}, 0)`);
+        await b.eval(
+          `game.teleport(${mx + nx * 20}, undefined, ${mz + nz * 20}, 0)`,
+        );
         await b.sleep(6000);
         const gy = await b.eval(`game.city.groundHeightAt(${mx}, ${mz})`);
         await camAt(
@@ -175,7 +199,10 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
           (el - lastShot > 14 && s.p !== 'downwind') ||
           el - lastShot > 30;
         if (take) {
-          const f = await shot(`r4air_fly_${String(frames.length).padStart(2, '0')}_${s.p}`, 0);
+          const f = await shot(
+            `r4air_fly_${String(frames.length).padStart(2, '0')}_${s.p}`,
+            0,
+          );
           frames.push({
             f,
             label: `${s.p} ${s.kmh} km/h ${s.alt} m${s.g > 1.6 ? ' ' + s.g + ' g' : ''}`,
@@ -185,7 +212,10 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
         }
         lastPhase = s.p;
         if (s.p === 'stopped' || s.dmg >= 1 || el > 420) {
-          console.log('dmgLog', await b.eval('JSON.stringify(__A.dmgLog || [])'));
+          console.log(
+            'dmgLog',
+            await b.eval('JSON.stringify(__A.dmgLog || [])'),
+          );
           console.log(
             'end',
             JSON.stringify(s),
@@ -195,16 +225,23 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
           break;
         }
       }
-      await b.eval(`(() => { window.__A.ap = null; game.exitVehicle(); return 1; })()`);
+      await b.eval(
+        `(() => { window.__A.ap = null; game.exitVehicle(); return 1; })()`,
+      );
     }
     if (want('water')) {
       await b.eval(
         `(() => { const A = window.__A || game.air.list.find((x) => x.typeKey === 'prop'); if (A && !game.player.state.inVehicle) game.enterVehicle(A); return 1; })()`,
       );
       await b.sleep(1500); // teleport out of a plane: exit guard + far despawn path
-      await b.eval(`game.cameraOverride = null; game.teleport(-836, undefined, 5272, 0); 1`);
+      await b.eval(
+        `game.cameraOverride = null; game.teleport(-836, undefined, 5272, 0); 1`,
+      );
       await b
-        .waitFor(`game.air.sites.find((s) => s.id === 'keylargo').state === 'live'`, 120)
+        .waitFor(
+          `game.air.sites.find((s) => s.id === 'keylargo').state === 'live'`,
+          120,
+        )
         .catch((e) => console.log('WARN', e.message));
       await b.sleep(5000);
       const m = JSON.parse(
@@ -244,7 +281,10 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
             ),
           );
           const f = await shot(`r4air_water_${String(i).padStart(2, '0')}`, 0);
-          wf.push({ f, label: `${s.p} ${s.kmh} km/h ${s.alt} m${s.water ? ' on water' : ''}` });
+          wf.push({
+            f,
+            label: `${s.p} ${s.kmh} km/h ${s.alt} m${s.water ? ' on water' : ''}`,
+          });
           console.log('water', JSON.stringify(s));
         }
         fs.writeFileSync(`${D}/water_frames.json`, JSON.stringify(wf));
@@ -260,7 +300,10 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1500 }, async (b) => {
   } catch (e) {
     console.log('SCRIPT ERROR', String(e).slice(0, 600));
   }
-  console.log('physicsDead', await b.eval('String(game.physicsDead || "")').catch(() => '?'));
+  console.log(
+    'physicsDead',
+    await b.eval('String(game.physicsDead || "")').catch(() => '?'),
+  );
   console.log(
     'CONSOLE ERRORS',
     b.errors.length,

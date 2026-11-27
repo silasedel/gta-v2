@@ -46,12 +46,17 @@ export function createComms(game, G, law) {
   const lastBy = new WeakMap();
   function shout(unit, text, o = {}) {
     if (!text) return false;
+    // a suspect who is down, cuffed or dead is not shouted at any more, and a story fail stands the police down for
+    // a moment (user, Nov 22: "Taser!" kept repeating over a player who was already caught)
+    if (G.dead || G.busted || game.ui?.dead || game.ui?.arrested) return false;
+    if (game.clock.elapsed < (api.mutedUntil || 0)) return false;
     const t = game.clock.elapsed,
       pri = o.priority ?? 1;
     if (unit && t - (lastBy.get(unit) ?? -99) < (o.gap ?? 3.5)) return false;
     if (line && lineT > 0.6 && pri < linePri) return false;
     if (unit) lastBy.set(unit, t);
-    const who = o.who || (unit?.name ? `${unit.rank || 'Ofc.'} ${unit.name}` : 'Officer');
+    const who =
+      o.who || (unit?.name ? `${unit.rank || 'Ofc.'} ${unit.name}` : 'Officer');
     game.emit?.('police:shout', { text, who, unit, priority: pri });
     if (!root || !subsOn()) return true;
     if (line) {
@@ -73,6 +78,7 @@ export function createComms(game, G, law) {
   const rows = [];
   game.on?.('police:radio', (m) => {
     if (!root || !m?.text) return;
+    if (game.clock.elapsed < (api.mutedUntil || 0)) return;
     if (S.level === 0 && m.kind !== 'lost' && m.kind !== 'dispatch') return;
     const el = document.createElement('div');
     el.className = 'pl-r' + ((m.priority ?? 1) >= 3 ? ' hi' : '');
@@ -139,14 +145,33 @@ export function createComms(game, G, law) {
     }
   }
   function silence() {
+    // the dispatch ticker and any shout on screen go too (a respawn / the booking ends the chase)
+    for (const r of rows.splice(0)) r.el.remove();
+    if (line) {
+      line.remove();
+      line = null;
+    }
     for (let i = 0; i < 2; i++)
       if (sirenOn[i]) {
-        tryCall('siren off', () => game.audio?.siren?.(false, null, sirenIds[i]));
+        tryCall('siren off', () =>
+          game.audio?.siren?.(false, null, sirenIds[i]),
+        );
         sirenOn[i] = false;
       }
   }
 
+  // the ticker sits over the vehicle card's top while driving (hud/polish.css means to move it with a sibling selector,
+  // but the ticker is not a sibling of the HUD): lift it here, so the car's name card never draws through it
+  let lifted = null;
+  function placeTicker() {
+    if (!radio) return;
+    const up = !!game.player?.state?.inVehicle;
+    if (up === lifted) return;
+    lifted = up;
+    radio.style.bottom = up ? '330px' : '';
+  }
   function tick(dt) {
+    placeTicker();
     if (line && (lineT -= dt) <= 0) {
       const old = line;
       line = null;
@@ -164,13 +189,21 @@ export function createComms(game, G, law) {
       }
     }
   }
-  return {
+  // mute(s): silence now and drop every shout and radio line for s seconds (a story mission failing)
+  function mute(s = 4) {
+    api.mutedUntil = game.clock.elapsed + s;
+    silence();
+  }
+  const api = {
     shout,
     sirens,
     silence,
+    mute,
     tick,
+    mutedUntil: 0,
     get line() {
       return line?.textContent || null;
     },
   };
+  return api;
 }

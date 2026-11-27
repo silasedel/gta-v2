@@ -30,7 +30,11 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1700 }, async (b) => {
     await b.sleep(15000);
     rep.flagcheck = { q: FC, errors: [...new Set(b.errors)].slice(0, 20) };
     b.errors.length = 0;
-    console.log('flagcheck errors', rep.flagcheck.errors.length, rep.flagcheck.errors.slice(0, 4));
+    console.log(
+      'flagcheck errors',
+      rep.flagcheck.errors.length,
+      rep.flagcheck.errors.slice(0, 4),
+    );
   }
   await b.goto('http://127.0.0.1:5200/?mute=1' + (Q ? '&' + Q : ''));
   await startGame(b);
@@ -38,7 +42,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1700 }, async (b) => {
     '(() => { game.timeExternal = true; game.timeOfDay = 11; if (game.weather?.set) try { game.weather.set("clear"); } catch (e) {} return 1; })()',
   );
   // ---- elevated spots (cached): a highway barrier on an open viaduct over land, a bridge barrier over water
-  let spots = fs.existsSync(SP) ? JSON.parse(fs.readFileSync(SP, 'utf8')) : null;
+  let spots = fs.existsSync(SP)
+    ? JSON.parse(fs.readFileSync(SP, 'utf8'))
+    : null;
   if (!spots) {
     spots = JSON.parse(
       await b.eval(
@@ -99,7 +105,14 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1700 }, async (b) => {
         -0.3,
         s.z + uz * 25,
       ],
-      top: [s.lx + ux * 2 + 0.01, 38, s.lz + uz * 2, s.lx + ux * 2, -0.2, s.lz + uz * 2],
+      top: [
+        s.lx + ux * 2 + 0.01,
+        38,
+        s.lz + uz * 2,
+        s.lx + ux * 2,
+        -0.2,
+        s.lz + uz * 2,
+      ],
     };
     if (name === 'brickell') {
       cams.user = [s.lx + 8, 5.5, s.lz + 22, s.x - 18, -0.4, s.z - 6];
@@ -135,10 +148,17 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 1700 }, async (b) => {
         `(() => { const c = window.__elevated.network.chains.find((q) => q.id === ${sp.id}), i = ${sp.i}; return JSON.stringify({ x: c.x[i], z: c.z[i], y: c.y[i] + 0.05, tx: c.tx[i], tz: c.tz[i], vR: c.vR[i], gY: c.gY[i] }); })()`,
       ),
     );
-    const P = (ds, o, y) => [f.x + f.tx * ds - f.tz * o, y, f.z + f.tz * ds + f.tx * o];
+    const P = (ds, o, y) => [
+      f.x + f.tx * ds - f.tz * o,
+      y,
+      f.z + f.tz * ds + f.tx * o,
+    ];
     const cams = {
       deck: [...P(-6, f.vR - 2.6, f.y + 1.55), ...P(7, f.vR - 0.3, f.y + 0.55)],
-      near: [...P(-1.6, f.vR - 1.4, f.y + 1.2), ...P(1.2, f.vR - 0.2, f.y + 0.4)],
+      near: [
+        ...P(-1.6, f.vR - 1.4, f.y + 1.2),
+        ...P(1.2, f.vR - 0.2, f.y + 0.4),
+      ],
       side:
         name === 'highway'
           ? [...P(-12, f.vR - 9, f.y + 1.7), ...P(5, f.vR, f.y + 0.5)]

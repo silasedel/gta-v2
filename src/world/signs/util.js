@@ -40,7 +40,10 @@ export const TAU = Math.PI * 2;
 // integer hash -> 0..1
 export function hash2(x, y, s = 0) {
   let h =
-    (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 2147483647)) | 0;
+    (Math.imul(x | 0, 374761393) +
+      Math.imul(y | 0, 668265263) +
+      Math.imul(s | 0, 2147483647)) |
+    0;
   h = Math.imul(h ^ (h >>> 13), 1274126177);
   h ^= h >>> 16;
   return (h >>> 0) / 4294967296;
@@ -75,7 +78,8 @@ export function fbm(x, y, oct = 4, s = 0, gain = 0.5, lac = 2.03) {
 
 // ---------------------------------------------------------------- color
 export function hexRgb(hex) {
-  if (typeof hex === 'number') return [(hex >> 16) & 255, (hex >> 8) & 255, hex & 255];
+  if (typeof hex === 'number')
+    return [(hex >> 16) & 255, (hex >> 8) & 255, hex & 255];
   let h = String(hex).replace('#', '');
   if (h.length === 3)
     h = h
@@ -130,7 +134,12 @@ export function toHsl(hex) {
     d = mx - mn;
   if (!d) return [0, 0, l];
   const s = d / (1 - Math.abs(2 * l - 1));
-  const h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  const h =
+    mx === r
+      ? ((g - b) / d + 6) % 6
+      : mx === g
+        ? (b - r) / d + 2
+        : (r - g) / d + 4;
   return [h * 60, s, l];
 }
 export function shift(hex, dh = 0, ds = 0, dl = 0) {
@@ -152,7 +161,8 @@ export function makeCanvas(w, h = w) {
   if (typeof OffscreenCanvas !== 'undefined') return new OffscreenCanvas(w, h);
   throw new Error('no canvas available');
 }
-export const ctx2d = (c, opts) => c.getContext('2d', opts || { willReadFrequently: false });
+export const ctx2d = (c, opts) =>
+  c.getContext('2d', opts || { willReadFrequently: false });
 
 // ---------------------------------------------------------------- distance transform (Felzenszwalb & Huttenlocher)
 // inside(i) -> true where the shape is. Returns Float32Array of the distance (pixels) from each inside pixel to the
@@ -218,7 +228,8 @@ export function maskFromCanvas(canvas, channel = 3, thr = 127) {
     h = canvas.height,
     d = canvas.getContext('2d').getImageData(0, 0, w, h).data,
     m = new Uint8Array(w * h);
-  for (let i = 0, j = channel; i < w * h; i++, j += 4) m[i] = d[j] > thr ? 1 : 0;
+  for (let i = 0, j = channel; i < w * h; i++, j += 4)
+    m[i] = d[j] > thr ? 1 : 0;
   return m;
 }
 // one channel of a canvas as floats 0..1
@@ -255,7 +266,8 @@ export function boxBlur(src, w, h, r, passes = 2) {
       for (let y = -r; y <= r; y++) acc += b[clamp(y, 0, h - 1) * w + x];
       for (let y = 0; y < h; y++) {
         a[y * w + x] = acc * inv;
-        acc += b[Math.min(h - 1, y + r + 1) * w + x] - b[Math.max(0, y - r) * w + x];
+        acc +=
+          b[Math.min(h - 1, y + r + 1) * w + x] - b[Math.max(0, y - r) * w + x];
       }
     }
   }
@@ -263,11 +275,22 @@ export function boxBlur(src, w, h, r, passes = 2) {
 }
 
 // height field (float, any range) -> normal map ImageData-style Uint8ClampedArray (RGBA), OpenGL convention (+Y up)
-export function normalsFromHeight(hf, w, h, strength = 1, out = null, wrap = false) {
+export function normalsFromHeight(
+  hf,
+  w,
+  h,
+  strength = 1,
+  out = null,
+  wrap = false,
+) {
   const d = out || new Uint8ClampedArray(w * h * 4);
   const at = wrap
     ? (x, y) => hf[((y + h) % h) * w + ((x + w) % w)]
-    : (x, y) => hf[(y < 0 ? 0 : y >= h ? h - 1 : y) * w + (x < 0 ? 0 : x >= w ? w - 1 : x)];
+    : (x, y) =>
+        hf[
+          (y < 0 ? 0 : y >= h ? h - 1 : y) * w +
+            (x < 0 ? 0 : x >= w ? w - 1 : x)
+        ];
   for (let y = 0; y < h; y++)
     for (let x = 0; x < w; x++) {
       const dx =
@@ -331,7 +354,8 @@ export function traceOutline(mask, w, h, step = 4) {
       }
   if (sx < 0) return [];
   // Moore-neighbor boundary following on cell corners (square tracing along edges between filled/empty cells)
-  const filled = (i, j) => i >= 0 && j >= 0 && i < gw && j < gh && g[j * gw + i] === 1;
+  const filled = (i, j) =>
+    i >= 0 && j >= 0 && i < gw && j < gh && g[j * gw + i] === 1;
   const pts = [];
   let x = sx,
     y = sy,

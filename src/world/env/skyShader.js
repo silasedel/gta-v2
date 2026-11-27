@@ -24,6 +24,8 @@ export function createSkyMaterial() {
       uHorizonSun: { value: new THREE.Color(1, 0.8, 0.6) },
       uSunGlow: { value: new THREE.Color(1, 0.9, 0.8) },
       uNight: { value: 0 },
+      uCityGlow: { value: 1 }, // night light-pollution glow at the horizon (environment.js: by district)
+      uMoonK: { value: 1 }, // moon disc / halo strength (environment.js dims it in the reflection-probe pass)
       uFogColor: { value: new THREE.Color(0.7, 0.5, 0.4) },
       uHorizonBlend: { value: 1.0 },
       uCloudCover: { value: 0.385 },
@@ -72,6 +74,8 @@ export function createSkyMaterial() {
     fragmentShader: /* glsl */ `
       uniform vec3 sunDir;
       uniform vec3 moonDir;
+      uniform float uMoonK;
+      uniform float uCityGlow;
       uniform vec3 lightDir;
       uniform vec3 lightColor;
       uniform float uTime;
@@ -218,11 +222,11 @@ export function createSkyMaterial() {
         float moonDisk = smoothstep( 0.99955, 0.99970, md );
         float moonTex = 0.75 + 0.25 * vnoise( ( dir.xy - moonDir.xy ) * 900.0 );
         vec3 moon = vec3( 0.95, 0.97, 1.0 ) * ( moonDisk * 5.0 * moonTex + pow( max( md, 0.0 ), 600.0 ) * 0.25 + pow( max( md, 0.0 ), 30.0 ) * 0.03 );
-        moon *= uNight * smoothstep( -0.02, 0.05, moonDir.y );
+        moon *= uNight * smoothstep( -0.02, 0.05, moonDir.y ) * uMoonK;
 
         col += stars + moon;
         // city light pollution glow over land (west of the coast) at night
-        col += uNight * vec3( 0.06, 0.028, 0.022 ) * exp( -dy * 9.0 );
+        col += uNight * uCityGlow * vec3( 0.06, 0.028, 0.022 ) * exp( -dy * 9.0 );
 
         // --- clouds: fair-weather cumulus, marched through a thin slab (flat bases, mounded sunlit tops) ---
         float cloudA = 0.0;

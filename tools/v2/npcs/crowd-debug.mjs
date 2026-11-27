@@ -31,5 +31,7 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 600 }, async (b) => {
     const pk = game.npc.cast.pick(['business', 'street'], { x: 417, z: -154 });
     return { pick: pk && pk.id, probe, active: L.length, sharedCharObjects: shared, twins, live, log: window.__log.slice(-60), stats: game.npc.peopleStats() };
   })())`);
-  console.log(JSON.stringify(JSON.parse(r), null, 0).replace(/\],\[/g, '],\n['));
+  console.log(
+    JSON.stringify(JSON.parse(r), null, 0).replace(/\],\[/g, '],\n['),
+  );
 });

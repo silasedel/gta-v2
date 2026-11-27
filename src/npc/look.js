@@ -81,12 +81,31 @@ const OUTFITS = {
   beach_casual: {
     zones: ['beach', 'casual', 'sport'],
     top: BRIGHT.concat([C.white, C.white, C.cream]),
-    bottom: [C.khaki, C.denimL, C.white, C.navy, C.sand, C.coral, C.teal, C.olive],
+    bottom: [
+      C.khaki,
+      C.denimL,
+      C.white,
+      C.navy,
+      C.sand,
+      C.coral,
+      C.teal,
+      C.olive,
+    ],
   },
   casual: {
     zones: ['casual', 'sport'],
     top: BRIGHT.concat(NEUTRAL),
-    bottom: [C.khaki, C.denimL, C.denimD, C.olive, C.navy, C.black, C.sand, C.white, C.heather],
+    bottom: [
+      C.khaki,
+      C.denimL,
+      C.denimD,
+      C.olive,
+      C.navy,
+      C.black,
+      C.sand,
+      C.white,
+      C.heather,
+    ],
   },
   resort: {
     zones: ['casual', 'beach'],
@@ -95,7 +114,17 @@ const OUTFITS = {
   },
   retiree: {
     zones: ['casual'],
-    top: [C.white, C.cream, C.sky, C.mint, C.lemon, C.sand, C.pink, C.aqua, C.coral],
+    top: [
+      C.white,
+      C.cream,
+      C.sky,
+      C.mint,
+      C.lemon,
+      C.sand,
+      C.pink,
+      C.aqua,
+      C.coral,
+    ],
     bottom: [C.khaki, C.sand, C.white, C.navy, C.heather, C.cream, C.lavender],
   },
   tourist: {
@@ -110,15 +139,39 @@ const OUTFITS = {
   },
   smart: {
     zones: ['casual', 'business'],
-    top: [C.white, C.sky, C.navy, C.cream, C.pink, C.charcoal, C.mint, C.heather],
+    top: [
+      C.white,
+      C.sky,
+      C.navy,
+      C.cream,
+      C.pink,
+      C.charcoal,
+      C.mint,
+      C.heather,
+    ],
     bottom: [C.navy, C.khaki, C.charcoal, C.black, C.sand],
   },
   night: {
     zones: ['nightlife'],
-    top: [C.black, C.charcoal, C.wine, C.navy, C.white, C.coral, C.teal, C.plum, C.magenta, C.red],
+    top: [
+      C.black,
+      C.charcoal,
+      C.wine,
+      C.navy,
+      C.white,
+      C.coral,
+      C.teal,
+      C.plum,
+      C.magenta,
+      C.red,
+    ],
     bottom: [C.black, C.charcoal, C.denimD, C.white, C.navy, C.wine],
   },
-  bouncer: { zones: ['nightlife', 'business'], top: [C.black], bottom: [C.black] },
+  bouncer: {
+    zones: ['nightlife', 'business'],
+    top: [C.black],
+    bottom: [C.black],
+  },
   sport: {
     zones: ['sport'],
     top: [
@@ -156,7 +209,11 @@ const OUTFITS = {
     top: [C.white, C.heather, C.black],
     bottom: [C.black, C.navy],
   },
-  valet: { zones: ['casual'], top: [C.white, C.red, C.black], bottom: [C.black, C.khaki] },
+  valet: {
+    zones: ['casual'],
+    top: [C.white, C.red, C.black],
+    bottom: [C.black, C.khaki],
+  },
   service: {
     zones: ['casual'],
     top: [C.black, C.white, C.charcoal, C.rust, C.teal],
@@ -178,27 +235,57 @@ const OUTFITS = {
     bottom: null,
   }, // bottom = top
   medic: { zones: ['casual'], top: [C.navy], bottom: [C.navy] },
-  lifeguard: { zones: ['beach'], top: [C.white, C.lemon], bottom: [C.red, C.orange] },
+  lifeguard: {
+    zones: ['beach'],
+    top: [C.white, C.lemon],
+    bottom: [C.red, C.orange],
+  },
   beachstaff: {
     zones: ['beach', 'casual'],
     top: [C.white, C.aqua, C.coral],
     bottom: [C.khaki, C.navy, C.white],
   },
-  crew: { zones: ['casual'], top: [C.white, C.navy], bottom: [C.khaki, C.navy, C.white] },
+  crew: {
+    zones: ['casual'],
+    top: [C.white, C.navy],
+    bottom: [C.khaki, C.navy, C.white],
+  },
   fishing: {
     zones: ['casual', 'beach'],
     top: [C.sky, C.aqua, C.sand, C.white, C.mint, C.heather],
     bottom: [C.khaki, C.olive, C.sand, C.heather],
   },
-  guide: { zones: ['casual'], top: [C.orange, C.lemon, C.aqua, C.red], bottom: [C.khaki, C.sand] },
+  guide: {
+    zones: ['casual'],
+    top: [C.orange, C.lemon, C.aqua, C.red],
+    bottom: [C.khaki, C.sand],
+  },
   artsy: {
     zones: ['casual', 'nightlife'],
-    top: [C.black, C.mustard, C.rust, C.olive, C.plum, C.cream, C.magenta, C.teal],
+    top: [
+      C.black,
+      C.mustard,
+      C.rust,
+      C.olive,
+      C.plum,
+      C.cream,
+      C.magenta,
+      C.teal,
+    ],
     bottom: [C.black, C.denimD, C.olive, C.rust, C.cream],
   },
   influencer: {
     zones: ['sport', 'nightlife', 'beach', 'casual'],
-    top: [C.white, C.pink, C.lavender, C.black, C.magenta, C.mint, C.sky, C.cream],
+    top: [
+      C.white,
+      C.pink,
+      C.lavender,
+      C.black,
+      C.magenta,
+      C.mint,
+      C.sky,
+      C.cream,
+    ],
     bottom: [C.white, C.black, C.denimL, C.pink, C.cream, C.lavender],
   },
 };
@@ -217,7 +304,15 @@ const HAIRC = {
   grey: [0x8f8a80, 0xb5b0a6, 0x6e6a64, 0xd8d4cc],
   dyed: [0xb5443e, 0xd95f9a, 0x5fb3b8, 0xc9c0e0, 0xe8d78a],
 };
-const TOPK = new Set(['tank', 'tee', 'polo', 'shirt', 'buttonup', 'bikini_top', 'vest']);
+const TOPK = new Set([
+  'tank',
+  'tee',
+  'polo',
+  'shirt',
+  'buttonup',
+  'bikini_top',
+  'vest',
+]);
 // cut of a body's clothes for the crowd body: [sleeve, leg, fixedTop, fixedBottom]
 function cutOf(e) {
   const sh = e.shells || [],
@@ -282,7 +377,11 @@ export function lookAudit() {
 }
 export function resetLookAudit() {
   sigSeen.clear();
-  audit.looks = audit.rerolls = audit.dupSignatures = audit.bodyClashAvoided = 0;
+  audit.looks =
+    audit.rerolls =
+    audit.dupSignatures =
+    audit.bodyClashAvoided =
+      0;
 }
 
 /** Which outfit class fits this person right now. ctx: { zone, hour, weather, activity, onShift } */
@@ -290,7 +389,8 @@ export function outfitClassFor(id, ctx = {}) {
   const h = ctx.hour ?? 12,
     zone = ctx.zone || id.zone,
     act = ctx.activity || '';
-  if (ctx.onShift && id.jobDef?.outfit && id.jobDef.outfit !== 'casual') return id.jobDef.outfit;
+  if (ctx.onShift && id.jobDef?.outfit && id.jobDef.outfit !== 'casual')
+    return id.jobDef.outfit;
   if (/jog|workout|yoga|train/.test(act)) return 'sport';
   if (/sunbathe|swim|wade|volley|beach_sit/.test(act)) return 'beach_swim';
   if (id.jobKey === 'tourist')
@@ -299,7 +399,11 @@ export function outfitClassFor(id, ctx = {}) {
         ? 'beach_swim'
         : 'beach_casual'
       : 'tourist';
-  if ((h >= 21 || h < 4) && (zone === 'nightlife' || /club|dance|bar/.test(act))) return 'night';
+  if (
+    (h >= 21 || h < 4) &&
+    (zone === 'nightlife' || /club|dance|bar/.test(act))
+  )
+    return 'night';
   if (zone === 'beach' && h > 8 && h < 19)
     return id.traits.vanity > 0.62 ? 'beach_swim' : 'beach_casual';
   if (id.ageGroup === 'senior') return 'retiree';
@@ -334,12 +438,22 @@ export function makeLook(id, ctx, bodies, inUse = null, salt = 0) {
     for (const e of bodies) {
       if (e.gender !== id.gender) continue;
       let s =
-        (races[e.race] || 0.15) * 2.2 - Math.abs((e.years || 30) - targetAge) * 0.09 + r() * 2.4;
+        (races[e.race] || 0.15) * 2.2 -
+        Math.abs((e.years || 30) - targetAge) * 0.09 +
+        r() * 2.4;
       const zi = O.zones.indexOf(e.zone);
       s += zi < 0 ? -9 : 3 - zi * 1.1;
-      if (cls === 'beach_swim' && !/bikini|trunks|boardshorts/.test((e.shells || []).join()))
+      if (
+        cls === 'beach_swim' &&
+        !/bikini|trunks|boardshorts/.test((e.shells || []).join())
+      )
         s -= 5;
-      if (cls === 'beach_swim' && id.gender === 'm' && (e.shells || []).includes('tank')) s -= 2;
+      if (
+        cls === 'beach_swim' &&
+        id.gender === 'm' &&
+        (e.shells || []).includes('tank')
+      )
+        s -= 2;
       if (
         (cls === 'scrubs' ||
           cls === 'medic' ||
@@ -412,13 +526,18 @@ export function makeLook(id, ctx, bodies, inUse = null, salt = 0) {
             : r.chance(0.72)
               ? 'dark'
               : 'brown';
-    if (age < 34 && (id.voice === 'artsy' || id.voice === 'influencer') && r.chance(0.3))
+    if (
+      age < 34 &&
+      (id.voice === 'artsy' || id.voice === 'influencer') &&
+      r.chance(0.3)
+    )
       hs = 'dyed';
     const hair = r.pick(HAIRC[hs]);
     let hairStyle = hairStyleOf(best);
     // ---- size and build
     let height = id.gender === 'f' ? r.norm(1.62, 0.065) : r.norm(1.755, 0.07);
-    if (id.ageGroup === 'kid') height = 1.12 + (id.age - 6) * 0.055 + r.range(-0.04, 0.04);
+    if (id.ageGroup === 'kid')
+      height = 1.12 + (id.age - 6) * 0.055 + r.range(-0.04, 0.04);
     else if (id.ageGroup === 'teen')
       height =
         (id.gender === 'f' ? 1.52 : 1.56) +
@@ -434,9 +553,12 @@ export function makeLook(id, ctx, bodies, inUse = null, salt = 0) {
       0,
       1,
     );
-    const girth = id.ageGroup === 'kid' ? r.range(0.86, 1.0) : 0.86 + heavy * 0.5;
+    const girth =
+      id.ageGroup === 'kid' ? r.range(0.86, 1.0) : 0.86 + heavy * 0.5;
     const shoulders =
-      id.gender === 'f' ? r.range(0.86, 0.98) : r.range(0.96, 1.12) + (id.fit > 0.7 ? 0.05 : 0);
+      id.gender === 'f'
+        ? r.range(0.86, 0.98)
+        : r.range(0.96, 1.12) + (id.fit > 0.7 ? 0.05 : 0);
     const hips = id.gender === 'f' ? r.range(1.0, 1.2) : r.range(0.92, 1.05);
     // ---- accessories (short-haired bodies can wear hats; everyone can wear eyewear and carry things)
     const acc = [];
@@ -458,7 +580,10 @@ export function makeLook(id, ctx, bodies, inUse = null, salt = 0) {
             ? r.chance(0.6)
               ? 'cap'
               : null
-            : cls === 'retiree' || cls === 'tourist' || cls === 'fishing' || cls === 'guide'
+            : cls === 'retiree' ||
+                cls === 'tourist' ||
+                cls === 'fishing' ||
+                cls === 'guide'
               ? r.chance(sunny ? 0.6 : 0.2)
                 ? r.pick(['straw', 'bucket', 'cap', 'fedora', 'visor'])
                 : null
@@ -481,13 +606,28 @@ export function makeLook(id, ctx, bodies, inUse = null, salt = 0) {
                         cls === 'night'
                       ? null
                       : r.chance(0.24)
-                        ? r.pick(['cap', 'cap', 'capBack', 'bucket', 'beanie', 'headwrap'])
+                        ? r.pick([
+                            'cap',
+                            'cap',
+                            'capBack',
+                            'bucket',
+                            'beanie',
+                            'headwrap',
+                          ])
                         : null;
     if (
       wantHat &&
-      (shortHair || wantHat === 'visor' || wantHat === 'headwrap' || wantHat === 'hardhat')
+      (shortHair ||
+        wantHat === 'visor' ||
+        wantHat === 'headwrap' ||
+        wantHat === 'hardhat')
     ) {
-      acc.push({ slot: 'head', kind: 'hat', arg: wantHat, seed: r.int(1, 1e6) });
+      acc.push({
+        slot: 'head',
+        kind: 'hat',
+        arg: wantHat,
+        seed: r.int(1, 1e6),
+      });
       hatKind =
         wantHat === 'straw' || wantHat === 'fedora' || wantHat === 'bucket'
           ? 2
@@ -520,7 +660,10 @@ export function makeLook(id, ctx, bodies, inUse = null, salt = 0) {
         seed: r.int(1, 1e6),
       });
     else if (
-      (cls === 'business' || cls === 'smart' || cls === 'guard' || cls === 'guide') &&
+      (cls === 'business' ||
+        cls === 'smart' ||
+        cls === 'guard' ||
+        cls === 'guide') &&
       r.chance(0.3)
     )
       acc.push({ slot: 'neck', kind: 'lanyard', seed: r.int(1, 1e6) });
@@ -528,9 +671,16 @@ export function makeLook(id, ctx, bodies, inUse = null, salt = 0) {
       acc.push({ slot: 'neck', kind: 'camera', seed: r.int(1, 1e6) });
     else if (id.traits.vanity > 0.6 && r.chance(0.4))
       acc.push({ slot: 'neck', kind: 'chain', seed: r.int(1, 1e6) });
-    if (cls === 'vendor' || cls === 'kitchen' || (cls === 'service' && r.chance(0.6)))
+    if (
+      cls === 'vendor' ||
+      cls === 'kitchen' ||
+      (cls === 'service' && r.chance(0.6))
+    )
       acc.push({ slot: 'chest', kind: 'apron', seed: r.int(1, 1e6) });
-    if ((cls === 'construction' && r.chance(0.5)) || (cls === 'trade' && r.chance(0.4)))
+    if (
+      (cls === 'construction' && r.chance(0.5)) ||
+      (cls === 'trade' && r.chance(0.4))
+    )
       acc.push({ slot: 'waist', kind: 'toolBelt', seed: 1 });
     // bag / hand item (the right hand stays free for the phone; bags go to the left hand or back)
     const bag =
@@ -541,23 +691,34 @@ export function makeLook(id, ctx, bodies, inUse = null, salt = 0) {
           : cls.startsWith('beach')
             ? r.weighted({ tote: 3, backpack: 1, none: 7 })
             : cls === 'sport'
-              ? r.weighted({ duffel: 1, yogaMat: id.gender === 'f' ? 2 : 0.3, none: 8 })
+              ? r.weighted({
+                  duffel: 1,
+                  yogaMat: id.gender === 'f' ? 2 : 0.3,
+                  none: 8,
+                })
               : cls === 'construction' ||
                   cls === 'lifeguard' ||
                   cls === 'bouncer' ||
                   cls === 'vendor'
                 ? 'none'
-                : id.ageGroup === 'kid' || id.ageGroup === 'teen' || id.jobKey === 'college'
+                : id.ageGroup === 'kid' ||
+                    id.ageGroup === 'teen' ||
+                    id.jobKey === 'college'
                   ? r.weighted({ backpack: 6, none: 4 })
                   : r.weighted({
                       none: 9,
                       tote: id.gender === 'f' ? 2.5 : 0.8,
                       purse: id.gender === 'f' ? 3 : 0,
                       backpack: 1.6,
-                      shoppingBags: ctx.zone === 'commercial' || id.income === 2 ? 2 : 0.7,
+                      shoppingBags:
+                        ctx.zone === 'commercial' || id.income === 2 ? 2 : 0.7,
                     });
     if (bag !== 'none')
-      acc.push({ slot: bag === 'backpack' ? 'back' : 'handL', kind: bag, seed: r.int(1, 1e6) });
+      acc.push({
+        slot: bag === 'backpack' ? 'back' : 'handL',
+        kind: bag,
+        seed: r.int(1, 1e6),
+      });
     // ---- what they push / ride / lead (mobility needs first, then life stage)
     let carry = ctx.carry || 'none';
     if (carry === 'none' && !ctx.noCarry) {
@@ -566,9 +727,14 @@ export function makeLook(id, ctx, bodies, inUse = null, salt = 0) {
       else if (id.mobility === 'cane') carry = 'cane';
       else if (id.jobKey === 'parent' && r.chance(0.6))
         carry = r.chance(0.8) ? 'stroller' : 'babyCarrier';
-      else if (id.ageGroup === 'adult' && id.gender === 'f' && r.chance(0.035)) carry = 'stroller';
-      else if (id.jobKey === 'tourist' && r.chance(0.07)) carry = 'rollerLuggage';
-      else if ((id.ageGroup === 'teen' || id.ageGroup === 'young') && r.chance(0.05))
+      else if (id.ageGroup === 'adult' && id.gender === 'f' && r.chance(0.035))
+        carry = 'stroller';
+      else if (id.jobKey === 'tourist' && r.chance(0.07))
+        carry = 'rollerLuggage';
+      else if (
+        (id.ageGroup === 'teen' || id.ageGroup === 'young') &&
+        r.chance(0.05)
+      )
         carry = 'skateboard';
       else if (id.dogOwner && r.chance(0.35)) carry = 'dog';
     }
@@ -582,7 +748,12 @@ export function makeLook(id, ctx, bodies, inUse = null, salt = 0) {
         0.55,
         1.95,
       ),
-      stoop: id.ageGroup === 'senior' ? r.range(0.04, 0.2) : id.phoneAddict > 0.8 ? 0.06 : 0,
+      stoop:
+        id.ageGroup === 'senior'
+          ? r.range(0.04, 0.2)
+          : id.phoneAddict > 0.8
+            ? 0.06
+            : 0,
       sway: heavy > 0.7 ? 0.05 : 0,
       bounce: id.traits.energy > 0.75 ? 1.15 : 1,
     };
@@ -714,10 +885,17 @@ export function applyLook(char, L) {
     spine = char.getBone('Spine2'),
     hips = char.getBone('Hips'),
     neck = char.getBone('Neck');
-  if (head) for (const c of head.children) if (!c.isBone && !c.userData.npcAcc) c.visible = false;
+  if (head)
+    for (const c of head.children)
+      if (!c.isBone && !c.userData.npcAcc) c.visible = false;
   if (handR)
     for (const c of handR.children)
-      if (!c.isBone && !c.userData.npcAcc && c.children[0] && !c.children[0].isMesh)
+      if (
+        !c.isBone &&
+        !c.userData.npcAcc &&
+        c.children[0] &&
+        !c.children[0].isMesh
+      )
         c.visible = false; // briefcase holder (the phone is a mesh child)
   // build: torso and limb thickness through bone scale (animation tracks never touch scale)
   const g = clamp(L.girth, 0.85, 1.32),
@@ -759,7 +937,9 @@ export function applyLook(char, L) {
     }
   });
   const k = L.height / Math.max(1.2, top);
-  const hp = head ? head.getWorldPosition(_v).clone() : new THREE.Vector3(0, top - 0.2, 0);
+  const hp = head
+    ? head.getWorldPosition(_v).clone()
+    : new THREE.Vector3(0, top - 0.2, 0);
   const add = (bone, mesh, x, y, z, kind) => {
     if (!bone || !mesh) return;
     attachAt(bone, mesh, x, y, z);
@@ -769,10 +949,20 @@ export function applyLook(char, L) {
   for (const a of L.acc) {
     try {
       if (a.kind === 'hat')
-        add(head, PR.hat(a.seed, a.arg), hp.x, top + 0.004, hp.z + 0.012, 'hat:' + a.arg);
+        add(
+          head,
+          PR.hat(a.seed, a.arg),
+          hp.x,
+          top + 0.004,
+          hp.z + 0.012,
+          'hat:' + a.arg,
+        );
       else if (a.kind === 'sunglasses' || a.kind === 'glasses') {
         // eye line from the head bone (the mesh top includes hair, which put glasses on the forehead)
-        const eyeY = Math.min(top - 0.13 * L.headScale, hp.y + 0.088 * L.headScale);
+        const eyeY = Math.min(
+          top - 0.13 * L.headScale,
+          hp.y + 0.088 * L.headScale,
+        );
         add(
           head,
           PR.sunglasses(a.seed, a.kind === 'glasses'),
@@ -782,19 +972,47 @@ export function applyLook(char, L) {
           a.kind,
         );
       } else if (a.kind === 'headphones')
-        add(head, PR.headphones(a.seed), hp.x, top + 0.01, hp.z + 0.005, a.kind);
+        add(
+          head,
+          PR.headphones(a.seed),
+          hp.x,
+          top + 0.01,
+          hp.z + 0.005,
+          a.kind,
+        );
       else if (a.slot === 'neck' && neck) {
         const np = neck.getWorldPosition(new THREE.Vector3());
-        add(spine || neck, PR[a.kind](a.seed), np.x, np.y - 0.02, np.z + 0.02, a.kind);
+        add(
+          spine || neck,
+          PR[a.kind](a.seed),
+          np.x,
+          np.y - 0.02,
+          np.z + 0.02,
+          a.kind,
+        );
       } else if (a.slot === 'chest' && spine) {
         const s2 = spine.getWorldPosition(new THREE.Vector3());
-        add(spine, PR.apron(a.seed), s2.x, s2.y + 0.12, s2.z + 0.02 * g, a.kind);
+        add(
+          spine,
+          PR.apron(a.seed),
+          s2.x,
+          s2.y + 0.12,
+          s2.z + 0.02 * g,
+          a.kind,
+        );
       } else if (a.slot === 'waist' && hips) {
         const h2 = hips.getWorldPosition(new THREE.Vector3());
         add(hips, PR.toolBelt(a.seed), h2.x, h2.y + 0.04, h2.z, a.kind);
       } else if (a.slot === 'back' && spine) {
         const s2 = spine.getWorldPosition(new THREE.Vector3());
-        add(spine, PR.backpack(a.seed), s2.x, s2.y + 0.02, s2.z - 0.06 * g, a.kind);
+        add(
+          spine,
+          PR.backpack(a.seed),
+          s2.x,
+          s2.y + 0.02,
+          s2.z - 0.06 * g,
+          a.kind,
+        );
       } else if (a.slot === 'handL' && handL) {
         const h2 = handL.getWorldPosition(new THREE.Vector3());
         const m = PR[a.kind](a.seed);
@@ -844,7 +1062,9 @@ export function settleHanging(applied, root) {
 export function realizedSignature(char, applied, L) {
   const p = applied.pal;
   const cols = p
-    ? L.slots.map((g) => p[g.slot].getHexString()).join(',') + ',' + p[2].getHexString()
+    ? L.slots.map((g) => p[g.slot].getHexString()).join(',') +
+      ',' +
+      p[2].getHexString()
     : 'nopal';
   return [
     char.human?.id,
@@ -875,7 +1095,11 @@ function applyArchLook(char, L, out) {
   // the user's people (src/npc/people) are complete scans: no added glasses, necklaces or bags (they float on them)
   for (const a of char.human?.person ? [] : L.acc || []) {
     try {
-      if ((a.kind === 'sunglasses' || a.kind === 'glasses') && hp && !char.archetype?.noGlasses)
+      if (
+        (a.kind === 'sunglasses' || a.kind === 'glasses') &&
+        hp &&
+        !char.archetype?.noGlasses
+      )
         add(
           head,
           PR.sunglasses(a.seed, a.kind === 'glasses'),

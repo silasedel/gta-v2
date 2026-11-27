@@ -1,0 +1,468 @@
+{
+  "group": "story",
+  "from": "src/story/missions/lib/story6Lines.js + story6Street.js (tools/v2/story/story6_voice_lines.mjs)",
+  "lines": [
+    {
+      "id": "s6_vip_brief_01",
+      "mission": "story6",
+      "who": "Jules",
+      "t": "Coco Reyes is upstairs. Number one on the radio, and the Zamora brothers say she owes them a contract."
+    },
+    {
+      "id": "s6_vip_brief_02",
+      "mission": "story6",
+      "who": "Jules",
+      "t": "Their boys are on the sidewalk. She needs to be in Brickell tonight, not in a trunk."
+    },
+    {
+      "id": "s6_vip_brief_03",
+      "mission": "story6",
+      "who": "Nico",
+      "t": "Front door or back door?"
+    },
+    {
+      "id": "s6_vip_brief_04",
+      "mission": "story6",
+      "who": "Jules",
+      "t": "Your call. I just book the room."
+    },
+    {
+      "id": "s6_vip_front_01",
+      "mission": "story6",
+      "who": "Nico",
+      "t": "We walk out the front. Let them see her leave."
+    },
+    {
+      "id": "s6_vip_side_01",
+      "mission": "story6",
+      "who": "Nico",
+      "t": "Bring her to the side door. I’ll have the car running."
+    },
+    {
+      "id": "s6_vip_out_01",
+      "mission": "story6",
+      "who": "Coco",
+      "t": "You’re the driver? You don’t look like a driver."
+    },
+    {
+      "id": "s6_vip_out_02",
+      "mission": "story6",
+      "who": "Nico",
+      "t": "Get in the car, please."
+    },
+    {
+      "id": "s6_vip_goons_01",
+      "mission": "story6",
+      "who": "Zamora man",
+      "t": "Hey! Where you going with her?"
+    },
+    {
+      "id": "s6_vip_tail_01",
+      "mission": "story6",
+      "who": "Coco",
+      "t": "There’s a car behind us. There’s a car behind us!"
+    },
+    {
+      "id": "s6_vip_drive_01",
+      "mission": "story6",
+      "who": "Coco",
+      "t": "Do you always drive like this?"
+    },
+    {
+      "id": "s6_vip_drop_01",
+      "mission": "story6",
+      "who": "Coco",
+      "t": "Tell Jules I owe him one. And you. Maybe."
+    },
+    {
+      "id": "s6_vip_done_01",
+      "mission": "story6",
+      "who": "Jules",
+      "t": "She called me crying. The good kind. Money’s on your phone."
+    },
+    {
+      "id": "s6_lens_brief_01",
+      "mission": "story6",
+      "who": "Rosa",
+      "t": "Councilman Voss wants a tower where my store is. And the whole block."
+    },
+    {
+      "id": "s6_lens_brief_02",
+      "mission": "story6",
+      "who": "Rosa",
+      "t": "Every Thursday he has lunch with the developer’s money man. In public. He thinks nobody looks."
+    },
+    {
+      "id": "s6_lens_brief_03",
+      "mission": "story6",
+      "who": "Rosa",
+      "t": "Take this camera. Get me the envelope in his hand."
+    },
+    {
+      "id": "s6_lens_spot_01",
+      "mission": "story6",
+      "who": "Nico",
+      "t": "There he is. Smile, councilman."
+    },
+    {
+      "id": "s6_lens_got_01",
+      "mission": "story6",
+      "who": "Nico",
+      "t": "Envelope, handshake, the broker’s face. That’s the whole story."
+    },
+    {
+      "id": "s6_lens_made_01",
+      "mission": "story6",
+      "who": "Bodyguard",
+      "t": "Hey, you! The guy with the camera!"
+    },
+    {
+      "id": "s6_lens_voss_01",
+      "mission": "story6",
+      "who": "Voss",
+      "t": "Fine. Fifty thousand is not happening. Ten, and the photos never existed."
+    },
+    {
+      "id": "s6_lens_voss_02",
+      "mission": "story6",
+      "who": "Voss",
+      "t": "And the block stays the way it is. You have my word."
+    },
+    {
+      "id": "s6_lens_voss_03",
+      "mission": "story6",
+      "who": "Voss",
+      "t": "Actually, my friends here have a better idea."
+    },
+    {
+      "id": "s6_lens_press_01",
+      "mission": "story6",
+      "who": "Reporter",
+      "t": "If these are real, he’s done by Monday. Here. The paper pays for tips."
+    },
+    {
+      "id": "s6_lens_done_blackmail_01",
+      "mission": "story6",
+      "who": "Rosa",
+      "t": "He called my landlord. The tower is “under review”. You did good."
+    },
+    {
+      "id": "s6_lens_done_press_01",
+      "mission": "story6",
+      "who": "Rosa",
+      "t": "Front page! My cousin bought ten copies. You did good, mijo."
+    },
+    {
+      "id": "s6_race_brief_01",
+      "mission": "story6",
+      "who": "Manny",
+      "t": "Rafi wants the city tow contract. The city doesn’t care who gets it. So we settle it the old way."
+    },
+    {
+      "id": "s6_race_brief_02",
+      "mission": "story6",
+      "who": "Rafi",
+      "t": "Little Havana to Brickell. First one to the tower. Loser stops towing."
+    },
+    {
+      "id": "s6_race_brief_03",
+      "mission": "story6",
+      "who": "Manny",
+      "t": "He cheats. Everybody knows he cheats. Just win."
+    },
+    {
+      "id": "s6_race_go_01",
+      "mission": "story6",
+      "who": "Rafi",
+      "t": "See you at the finish, slow boy."
+    },
+    {
+      "id": "s6_race_cops_01",
+      "mission": "story6",
+      "who": "Manny",
+      "t": "Cops! Somebody called it in! Lose them, don’t bring them to my yard!"
+    },
+    {
+      "id": "s6_race_ram_01",
+      "mission": "story6",
+      "who": "Rafi",
+      "t": "Get off my bumper!"
+    },
+    {
+      "id": "s6_race_won_01",
+      "mission": "story6",
+      "who": "Rafi",
+      "t": "This isn’t over. Tell Manny this isn’t over."
+    },
+    {
+      "id": "s6_race_done_01",
+      "mission": "story6",
+      "who": "Manny",
+      "t": "The contract’s mine. Every towed car in the city pays me now. You get a piece."
+    },
+    {
+      "id": "s6_job_rosa_hi_01",
+      "mission": "story6",
+      "who": "Rosa",
+      "t": "Ay, it’s you. I have something, if you want it."
+    },
+    {
+      "id": "s6_job_manny_hi_01",
+      "mission": "story6",
+      "who": "Manny",
+      "t": "You looking for work or a tow? Because I got both."
+    },
+    {
+      "id": "s6_job_jules_hi_01",
+      "mission": "story6",
+      "who": "Jules",
+      "t": "You again. Good. I need a man who shows up."
+    },
+    {
+      "id": "s6_job_collect_brief_01",
+      "mission": "story6",
+      "who": "Rosa",
+      "t": "Somebody owes the store. Go get it. Be nice first."
+    },
+    {
+      "id": "s6_job_collect_debtor_01",
+      "mission": "story6",
+      "who": "Debtor",
+      "t": "Okay, okay! I have it. Most of it. Please."
+    },
+    {
+      "id": "s6_job_collect_run_01",
+      "mission": "story6",
+      "who": "Debtor",
+      "t": "Forget it, man!"
+    },
+    {
+      "id": "s6_job_delivery_brief_01",
+      "mission": "story6",
+      "who": "Jules",
+      "t": "The VIP list and the wristbands. Doors open soon. Don’t make me look bad."
+    },
+    {
+      "id": "s6_job_delivery_done_01",
+      "mission": "story6",
+      "who": "Doorman",
+      "t": "Just in time. Jules says thanks."
+    },
+    {
+      "id": "s6_job_chase_brief_01",
+      "mission": "story6",
+      "who": "Manny",
+      "t": "Guy skipped out of my lot with a car on the hook. Stop him. I don’t care how."
+    },
+    {
+      "id": "s6_job_chase_done_01",
+      "mission": "story6",
+      "who": "Manny",
+      "t": "Got him. I’ll send the truck. Nice work."
+    },
+    {
+      "id": "s6_job_escort_brief_01",
+      "mission": "story6",
+      "who": "Manny",
+      "t": "My driver’s bringing a nice car to the yard. Rafi’s boys like nice cars. Stay close to him."
+    },
+    {
+      "id": "s6_job_escort_attack_01",
+      "mission": "story6",
+      "who": "Driver",
+      "t": "They’re on me! Get them off me!"
+    },
+    {
+      "id": "s6_job_escort_done_01",
+      "mission": "story6",
+      "who": "Driver",
+      "t": "Made it. I owe you a beer, man."
+    },
+    {
+      "id": "s6_armor_brief_01",
+      "mission": "story6",
+      "who": "Lou",
+      "t": "Every Friday an armored van runs the downtown banks down to Brickell. Two guards, one route, no imagination."
+    },
+    {
+      "id": "s6_armor_brief_02",
+      "mission": "story6",
+      "who": "Lou",
+      "t": "There’s a work truck by the curb with the keys in it. Box the van in, or shoot it till it stops. Your call."
+    },
+    {
+      "id": "s6_armor_brief_03",
+      "mission": "story6",
+      "who": "Nico",
+      "t": "And the back doors?"
+    },
+    {
+      "id": "s6_armor_brief_04",
+      "mission": "story6",
+      "who": "Lou",
+      "t": "Thirty seconds with a pry bar. The cops get there in forty. Be quick."
+    },
+    {
+      "id": "s6_armor_stop_01",
+      "mission": "story6",
+      "who": "Guard",
+      "t": "We’re hit! We’re hit! Ten-thirty-three on Brickell!"
+    },
+    {
+      "id": "s6_armor_doors_01",
+      "mission": "story6",
+      "who": "Nico",
+      "t": "Come on, come on..."
+    },
+    {
+      "id": "s6_armor_open_01",
+      "mission": "story6",
+      "who": "Nico",
+      "t": "Doors are open. Bags, now."
+    },
+    {
+      "id": "s6_armor_done_01",
+      "mission": "story6",
+      "who": "Lou",
+      "t": "I heard it on the scanner before you called. Nice and loud. Money’s where it should be."
+    },
+    {
+      "id": "s6_yacht_brief_01",
+      "mission": "story6",
+      "who": "Coco",
+      "t": "The Zamora brothers throw a party on that yacht every Saturday. Ramon keeps his watch in the stateroom when he swims."
+    },
+    {
+      "id": "s6_yacht_brief_02",
+      "mission": "story6",
+      "who": "Coco",
+      "t": "A Patek. Worth more than this beach. Consider it my thank-you."
+    },
+    {
+      "id": "s6_yacht_brief_03",
+      "mission": "story6",
+      "who": "Nico",
+      "t": "Front door has a bouncer. Back door is the ocean."
+    },
+    {
+      "id": "s6_yacht_brief_04",
+      "mission": "story6",
+      "who": "Coco",
+      "t": "There’s a jet ski on the sand. Or you could just look rich."
+    },
+    {
+      "id": "s6_yacht_aboard_01",
+      "mission": "story6",
+      "who": "Nico",
+      "t": "Okay. Stateroom’s forward. Keep your head down."
+    },
+    {
+      "id": "s6_yacht_got_01",
+      "mission": "story6",
+      "who": "Nico",
+      "t": "Got it. Time to get wet."
+    },
+    {
+      "id": "s6_yacht_alarm_01",
+      "mission": "story6",
+      "who": "Security",
+      "t": "Somebody was in the stateroom! Get the boat!"
+    },
+    {
+      "id": "s6_yacht_done_01",
+      "mission": "story6",
+      "who": "Coco",
+      "t": "Ramon is screaming at everyone on that boat. Best party they ever had."
+    },
+    {
+      "id": "s6_port_brief_01",
+      "mission": "story6",
+      "who": "Cisco",
+      "t": "One box on Dodge Island has my name on it. Not on the paperwork, but on it."
+    },
+    {
+      "id": "s6_port_brief_02",
+      "mission": "story6",
+      "who": "Cisco",
+      "t": "Seal number ends in four-four-seven. The yard has a hundred boxes. Check the seals."
+    },
+    {
+      "id": "s6_port_brief_03",
+      "mission": "story6",
+      "who": "Cisco",
+      "t": "Then hook it to a rig and drive it out the gate like you work there. Port security shoots first."
+    },
+    {
+      "id": "s6_port_wrong_01",
+      "mission": "story6",
+      "who": "Nico",
+      "t": "Not this one."
+    },
+    {
+      "id": "s6_port_found_01",
+      "mission": "story6",
+      "who": "Nico",
+      "t": "Four-four-seven. Hello, beautiful."
+    },
+    {
+      "id": "s6_port_gate_01",
+      "mission": "story6",
+      "who": "Guard",
+      "t": "Hey! Stop that truck! Show me your manifest!"
+    },
+    {
+      "id": "s6_port_done_01",
+      "mission": "story6",
+      "who": "Cisco",
+      "t": "The box is in my warehouse and nobody knows. Perfect. You’re hired. Again."
+    },
+    {
+      "id": "s6_street_0",
+      "mission": "story6.street",
+      "who": "Owner",
+      "t": "Hey! That’s my car! Somebody call the police!"
+    },
+    {
+      "id": "s6_street_1",
+      "mission": "story6.street",
+      "who": "Owner",
+      "t": "It started! You’re a lifesaver. Here, take this."
+    },
+    {
+      "id": "s6_street_2",
+      "mission": "story6.street",
+      "who": "Clerk",
+      "t": "Stop him! He took the bag! Thief!"
+    },
+    {
+      "id": "s6_street_3",
+      "mission": "story6.street",
+      "who": "Thief",
+      "t": "Okay, okay! Take it!"
+    },
+    {
+      "id": "s6_street_4",
+      "mission": "story6.street",
+      "who": "Clerk",
+      "t": "You got it back! Here, for your trouble."
+    },
+    {
+      "id": "s6_street_5",
+      "mission": "story6.street",
+      "who": "Driver",
+      "t": "Help! I’m stuck! The door won’t open!"
+    },
+    {
+      "id": "s6_street_6",
+      "mission": "story6.street",
+      "who": "Driver",
+      "t": "I thought I was going to burn in there. Thank you."
+    },
+    {
+      "id": "s6_street_7",
+      "mission": "story6.street",
+      "who": "Witness",
+      "t": "Hey! He’s robbing him! I’m calling 911!"
+    }
+  ]
+}

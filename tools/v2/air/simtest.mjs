@@ -2,12 +2,21 @@
 // takeoff run -> climb -> loop -> level -> descent; prints a trace every 2 s
 import * as THREE from 'three';
 import { AIR_TYPES } from '../../../src/vehicles/air/types.js';
-import { createSim, stepSim, attitude } from '../../../src/vehicles/air/flight/sim.js';
+import {
+  createSim,
+  stepSim,
+  attitude,
+} from '../../../src/vehicles/air/flight/sim.js';
 const key = process.argv[2] || 'prop',
   mode = process.argv[3] || 'land';
 const T = AIR_TYPES[key];
 const water = mode === 'water';
-const world = { sea: -0.12, ground: () => (water ? -20 : 0), water: () => water, probe: null };
+const world = {
+  sea: -0.12,
+  ground: () => (water ? -20 : 0),
+  water: () => water,
+  probe: null,
+};
 const y0 = (water ? -0.12 + 0.25 : 0) + T.cg[1] - (T.gearH ? 0 : 0);
 const S = createSim(T, new THREE.Vector3(0, y0 + 0.05, 0), 0);
 S.engineOn = true;
@@ -47,7 +56,8 @@ for (let i = 0; i < 120 * 90; i++) {
     }
   } else if (phase === 'loop') {
     c.pitch = 0.85;
-    c.roll = Math.abs(at.pitch) < 1.2 ? -at.roll * (S.q.y >= -2 ? 1 : 1) * 0 : 0;
+    c.roll =
+      Math.abs(at.pitch) < 1.2 ? -at.roll * (S.q.y >= -2 ? 1 : 1) * 0 : 0;
     minSpd = Math.min(minSpd, sp);
     const upY = new THREE.Vector3(0, 1, 0).applyQuaternion(S.q).y;
     if (t - tLoop > 6 && upY > 0.9 && at.pitch > -0.2) phase = 'level';

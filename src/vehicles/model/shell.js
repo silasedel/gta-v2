@@ -147,13 +147,54 @@ export function styleOf(t) {
     truck = !!(t.bed || t.offroad),
     sporty = !!(t.coupe && !t.bigGrille),
     wedge = !!t.wedge;
-  const era = t.era ?? (t.year ? (t.year < 1996 ? 0 : t.year < 2012 ? 1 : 2) : 1); // 0 boxy, 1 rounded, 2 sharp modern
+  const era =
+    t.era ?? (t.year ? (t.year < 1996 ? 0 : t.year < 2012 ? 1 : 2) : 1); // 0 boxy, 1 rounded, 2 sharp modern
   const d = {
-    noseL: boxy ? 0.14 : van ? 0.3 : truck ? 0.32 : wedge ? 0.9 : sporty ? 0.7 : 0.5,
-    noseW: boxy ? 0.95 : van ? 0.86 : truck ? 0.9 : wedge ? 0.6 : sporty ? 0.72 : 0.8,
+    noseL: boxy
+      ? 0.14
+      : van
+        ? 0.3
+        : truck
+          ? 0.32
+          : wedge
+            ? 0.9
+            : sporty
+              ? 0.7
+              : 0.5,
+    noseW: boxy
+      ? 0.95
+      : van
+        ? 0.86
+        : truck
+          ? 0.9
+          : wedge
+            ? 0.6
+            : sporty
+              ? 0.72
+              : 0.8,
     noseP: boxy ? 4 : truck ? 3.2 : 2.4,
-    tailL: boxy ? 0.1 : van ? 0.18 : truck ? 0.2 : wedge ? 0.5 : sporty ? 0.5 : 0.4,
-    tailW: boxy ? 0.97 : van ? 0.94 : truck ? 0.95 : wedge ? 0.8 : sporty ? 0.8 : 0.86,
+    tailL: boxy
+      ? 0.1
+      : van
+        ? 0.18
+        : truck
+          ? 0.2
+          : wedge
+            ? 0.5
+            : sporty
+              ? 0.5
+              : 0.4,
+    tailW: boxy
+      ? 0.97
+      : van
+        ? 0.94
+        : truck
+          ? 0.95
+          : wedge
+            ? 0.8
+            : sporty
+              ? 0.8
+              : 0.86,
     tailP: boxy ? 4 : truck ? 3.5 : 2.6,
     fillet: boxy ? 0.05 : van ? 0.08 : truck ? 0.09 : wedge ? 0.14 : 0.12,
     filletP: 1,
@@ -161,14 +202,32 @@ export function styleOf(t) {
     tuck: boxy ? 0.01 : truck ? 0.03 : 0.05,
     crown: boxy ? 0.01 : van ? 0.02 : wedge ? 0.02 : 0.035,
     flare: truck ? 0.03 : sporty || wedge ? 0.03 : 0.016,
-    archGap: t.offroad ? 0.12 : truck ? 0.1 : wedge ? 0.045 : sporty ? 0.055 : 0.07,
+    archGap: t.offroad
+      ? 0.12
+      : truck
+        ? 0.1
+        : wedge
+          ? 0.045
+          : sporty
+            ? 0.055
+            : 0.07,
     bowF: boxy ? 0.02 : truck ? 0.05 : 0.09,
     bowR: boxy ? 0.015 : truck ? 0.03 : 0.06,
     hoodP: wedge ? 1.0 : van ? 0.55 : truck ? 0.45 : sporty ? 0.8 : 0.62,
     deckP: 1.25,
     frontRise: wedge ? 0.02 : truck ? 0.14 : 0.07,
     rearRise: wedge ? 0.1 : truck ? 0.16 : 0.1,
-    tumble: boxy ? 0.02 : van ? 0.07 : truck ? 0.1 : wedge ? 0.3 : sporty ? 0.24 : 0.18,
+    tumble: boxy
+      ? 0.02
+      : van
+        ? 0.07
+        : truck
+          ? 0.1
+          : wedge
+            ? 0.3
+            : sporty
+              ? 0.24
+              : 0.18,
     roofFillet: boxy ? 0.05 : van ? 0.09 : 0.08,
     roofCrown: boxy ? 0.012 : 0.03,
     roofSag: boxy ? 0 : van ? 0.015 : 0.04,
@@ -217,7 +276,8 @@ export function bodySurf(t) {
     ra = r + st.archGap,
     wy = r * 0.96;
   const hasDeck = zD - zr > 0.25;
-  const beltAt = (z) => belt + st.beltRise * clamp((zA - z) / Math.max(0.3, zA - zD), 0, 1);
+  const beltAt = (z) =>
+    belt + st.beltRise * clamp((zA - z) / Math.max(0.3, zA - zD), 0, 1);
   const beltD = beltAt(zD);
   // side-view center line of the lower body top (no fender peaks)
   const topBase = (z) => {
@@ -246,13 +306,22 @@ export function bodySurf(t) {
   };
   const botBase = (z) => {
     if (z > zF + ra)
-      return yb + st.frontRise * Math.pow((z - zF - ra) / Math.max(0.05, zf - zF - ra), 1.5);
+      return (
+        yb +
+        st.frontRise *
+          Math.pow((z - zF - ra) / Math.max(0.05, zf - zF - ra), 1.5)
+      );
     if (z < zR - ra)
-      return yb + st.rearRise * Math.pow((zR - ra - z) / Math.max(0.05, zR - ra - zr), 1.5);
+      return (
+        yb +
+        st.rearRise *
+          Math.pow((zR - ra - z) / Math.max(0.05, zR - ra - zr), 1.5)
+      );
     return yb;
   };
   const bot = (z) => Math.max(botBase(z), archTop(z));
-  const rf = (z) => st.fillet * (z > zf - 0.1 ? lerp(1, 0.55, (z - (zf - 0.1)) / 0.1) : 1);
+  const rf = (z) =>
+    st.fillet * (z > zf - 0.1 ? lerp(1, 0.55, (z - (zf - 0.1)) / 0.1) : 1);
   // shoulder edge height (top of fillet): raised into a fender peak over the arches when the hood/deck is low
   const edge = (z) => smax(topBase(z), archTop(z) + 0.075, 0.06);
   const center = (z) => {
@@ -263,10 +332,15 @@ export function bodySurf(t) {
   const plan = (z) => {
     let p = 1;
     if (z > zf - st.noseL)
-      p = 1 - (1 - st.noseW) * Math.pow((z - (zf - st.noseL)) / st.noseL, st.noseP);
+      p =
+        1 -
+        (1 - st.noseW) * Math.pow((z - (zf - st.noseL)) / st.noseL, st.noseP);
     else if (z < zr + st.tailL)
-      p = 1 - (1 - st.tailW) * Math.pow((zr + st.tailL - z) / st.tailL, st.tailP);
-    if (st.waist) p *= 1 - st.waist * Math.exp(-Math.pow((z - (zA + zD) / 2 - 0.2) / 0.7, 2));
+      p =
+        1 - (1 - st.tailW) * Math.pow((zr + st.tailL - z) / st.tailL, st.tailP);
+    if (st.waist)
+      p *=
+        1 - st.waist * Math.exp(-Math.pow((z - (zA + zD) / 2 - 0.2) / 0.7, 2));
     return p;
   };
   const hw = (z) => (W / 2) * plan(z);
@@ -274,7 +348,8 @@ export function bodySurf(t) {
     let f = 0;
     for (const zw of [zF, zR]) {
       const d = Math.hypot(z - zw, y - wy) - ra;
-      if (d > -0.02 && d < 0.3) f = Math.max(f, Math.exp(-Math.pow(d / 0.075, 2)));
+      if (d > -0.02 && d < 0.3)
+        f = Math.max(f, Math.exp(-Math.pow(d / 0.075, 2)));
     }
     return f * st.flare;
   };
@@ -284,7 +359,10 @@ export function bodySurf(t) {
       y1 = edge(z) - rf(z);
     const v = clamp((y - y0) / Math.max(0.08, y1 - y0), 0, 1);
     const tk = v < 0.22 ? Math.pow((0.22 - v) / 0.22, 2) : 0;
-    return hw(z) * (1 - st.barrel * (2 * v - 1) * (2 * v - 1) - st.tuck * tk) + flare(z, y);
+    return (
+      hw(z) * (1 - st.barrel * (2 * v - 1) * (2 * v - 1) - st.tuck * tk) +
+      flare(z, y)
+    );
   };
   // full section at z: returns ring sampler
   const section = (z) => {
@@ -306,7 +384,8 @@ export function bodySurf(t) {
       const a = Math.asin(clamp((y - s.ysh) / s.f, 0, 1));
       return s.cx + s.f * Math.cos(a);
     }
-    if (s.c > s.e && y <= s.c) return s.cx * Math.pow((s.c - y) / (s.c - s.e), 1 / 2.2);
+    if (s.c > s.e && y <= s.c)
+      return s.cx * Math.pow((s.c - y) / (s.c - s.e), 1 / 2.2);
     return 0;
   };
   const topY = (z, x) => {
@@ -390,15 +469,18 @@ export function buildBodyLoft(acc, S, lod, keyOf) {
   let Z = [];
   const tailEnd = Math.min(zr + st.tailL, zR - ra - 0.02),
     noseStart = Math.max(zf - st.noseL, zF + ra + 0.02);
-  for (let i = 0; i < NE; i++) Z.push(zr + (tailEnd - zr) * Math.pow(i / NE, 1.7));
+  for (let i = 0; i < NE; i++)
+    Z.push(zr + (tailEnd - zr) * Math.pow(i / NE, 1.7));
   Z.push(...spanStations(tailEnd, zR - ra, step));
   for (let i = 0; i < NA; i++) Z.push(zR - ra * Math.cos((Math.PI * i) / NA));
   Z.push(...spanStations(zR + ra, zF - ra, step));
   for (let i = 0; i < NA; i++) Z.push(zF - ra * Math.cos((Math.PI * i) / NA));
   Z.push(...spanStations(zF + ra, noseStart, step));
-  for (let i = 0; i <= NE; i++) Z.push(zf - (zf - noseStart) * Math.pow(1 - i / NE, 1.7));
+  for (let i = 0; i <= NE; i++)
+    Z.push(zf - (zf - noseStart) * Math.pow(1 - i / NE, 1.7));
   // extra exact breakpoints so panels cut cleanly
-  for (const zb of t._cuts || []) if (zb > zr + 0.05 && zb < zf - 0.05) Z.push(zb);
+  for (const zb of t._cuts || [])
+    if (zb > zr + 0.05 && zb < zf - 0.05) Z.push(zb);
   Z = [...new Set(Z.map((z) => Math.round(z * 2000) / 2000))]
     .sort((a, b) => a - b)
     .filter((z, i, a) => i === 0 || z - a[i - 1] > 0.012);
@@ -421,8 +503,10 @@ export function buildBodyLoft(acc, S, lod, keyOf) {
       const x = s.cx * (1 - j / NT);
       half.push([x, s.c + (s.e - s.c) * Math.pow(x / s.cx, 2.2)]);
     }
-    for (let i = 0; i < half.length; i++) ring.push(acc.v(half[i][0], half[i][1], z));
-    for (let i = half.length - 2; i >= 0; i--) ring.push(acc.v(-half[i][0], half[i][1], z));
+    for (let i = 0; i < half.length; i++)
+      ring.push(acc.v(half[i][0], half[i][1], z));
+    for (let i = half.length - 2; i >= 0; i--)
+      ring.push(acc.v(-half[i][0], half[i][1], z));
     rings.push(ring);
   }
   const partOf = (k) => {
@@ -440,7 +524,14 @@ export function buildBodyLoft(acc, S, lod, keyOf) {
         B[k + 1],
         keyOf(partOf(k), Z[s], Z[s + 1], k < (M - 1) / 2 ? 1 : -1, k, NS),
       );
-    acc.quad(A[0], A[M - 1], B[0], B[M - 1], keyOf('under', Z[s], Z[s + 1], 0), true);
+    acc.quad(
+      A[0],
+      A[M - 1],
+      B[0],
+      B[M - 1],
+      keyOf('under', Z[s], Z[s + 1], 0),
+      true,
+    );
   }
   // bowed end caps
   for (const end of [1, -1]) {
@@ -490,13 +581,18 @@ export function greenhouseSurf(t, S) {
     return Math.max(0.2, s.cx - (t.cabInset - 0.12));
   };
   const baseY = (u) => S.edge(zb(u)) - 0.012;
-  const roofE = (u) => roofY - st.roofSag * Math.pow(2 * u - 1, 2) - st.roofCrown;
+  const roofE = (u) =>
+    roofY - st.roofSag * Math.pow(2 * u - 1, 2) - st.roofCrown;
   const rfg = st.roofFillet;
   // point on the side wall: v 0 (belt) .. 1 (start of the roof fillet)
   const side = (u, v) => {
     const y0 = baseY(u),
       y1 = roofE(u) - rfg;
-    return [baseX(u) * (1 - st.tumble * Math.pow(v, 1.25)), lerp(y0, y1, v), lerp(zb(u), zt(u), v)];
+    return [
+      baseX(u) * (1 - st.tumble * Math.pow(v, 1.25)),
+      lerp(y0, y1, v),
+      lerp(zb(u), zt(u), v),
+    ];
   };
   const ringHalf = (u, NS, NF, NT) => {
     const h = [];
@@ -520,10 +616,16 @@ export function greenhouseSurf(t, S) {
     return h;
   };
   const uOfZ = (z) =>
-    clamp((z - (zD + zC) / 2) / Math.max(0.01, (zA + zB) / 2 - (zD + zC) / 2), 0, 1);
+    clamp(
+      (z - (zD + zC) / 2) / Math.max(0.01, (zA + zB) / 2 - (zD + zC) / 2),
+      0,
+      1,
+    );
   // glass z at (x, y) on the windshield (end +1) or backlight (end -1)
   const capBow = (end, xr, k) =>
-    (end > 0 ? st.glassBow : st.glassBow * 0.6) * (1 - xr * xr) * (1 - Math.pow(k, 4));
+    (end > 0 ? st.glassBow : st.glassBow * 0.6) *
+    (1 - xr * xr) *
+    (1 - Math.pow(k, 4));
   return { zb, zt, baseX, baseY, roofE, rfg, side, ringHalf, uOfZ, capBow };
 }
 
@@ -535,7 +637,9 @@ export function buildGreenhouse(acc, t, S, G, lod, bands, keyOf) {
     len = Math.max(0.2, (t.zA + t.zB) / 2 - (t.zD + t.zC) / 2);
   let U = [0, 1];
   for (const b of bands) U.push(b[0], b[1]);
-  U = [...new Set(U.map((u) => Math.round(clamp(u, 0, 1) * 5000) / 5000))].sort((a, b) => a - b);
+  U = [...new Set(U.map((u) => Math.round(clamp(u, 0, 1) * 5000) / 5000))].sort(
+    (a, b) => a - b,
+  );
   const stepU = [0.16, 0.4, 1.2][lod] / len,
     Uall = [];
   for (let i = 0; i < U.length - 1; i++) {
@@ -549,8 +653,10 @@ export function buildGreenhouse(acc, t, S, G, lod, bands, keyOf) {
   for (const u of Uall) {
     const h = G.ringHalf(u, NS, NF, NT),
       ring = [];
-    for (let i = 0; i < h.length; i++) ring.push(acc.v(h[i][0], h[i][1], h[i][2]));
-    for (let i = h.length - 2; i >= 0; i--) ring.push(acc.v(-h[i][0], h[i][1], h[i][2]));
+    for (let i = 0; i < h.length; i++)
+      ring.push(acc.v(h[i][0], h[i][1], h[i][2]));
+    for (let i = h.length - 2; i >= 0; i--)
+      ring.push(acc.v(-h[i][0], h[i][1], h[i][2]));
     rings.push(ring);
   }
   for (let s = 0; s < rings.length - 1; s++) {
@@ -559,7 +665,8 @@ export function buildGreenhouse(acc, t, S, G, lod, bands, keyOf) {
     for (let k = 0; k < M - 1; k++) {
       const kk = k < (M - 1) / 2 ? k : M - 2 - k,
         sgn = k < (M - 1) / 2 ? 1 : -1;
-      const part = kk === 0 ? 'shelf' : kk <= NS ? 'side' : kk < K ? 'rail' : 'roof';
+      const part =
+        kk === 0 ? 'shelf' : kk <= NS ? 'side' : kk < K ? 'rail' : 'roof';
       acc.quad(
         A[k],
         A[k + 1],
@@ -643,7 +750,14 @@ export function patcher(acc, S) {
       end,
       q,
       key,
-      { off = 0.004, round = 0, nu = 8, nv = 3, mirror = false, sx: only = 0 } = {},
+      {
+        off = 0.004,
+        round = 0,
+        nu = 8,
+        nv = 3,
+        mirror = false,
+        sx: only = 0,
+      } = {},
     ) {
       const m = quadMap(q, round);
       const go = (sx) =>
@@ -665,7 +779,18 @@ export function patcher(acc, S) {
       if (mirror) go(-1);
     },
     // side: q corners in (z, y); side +1 left / -1 right (mirror -> both)
-    side(q, key, { off = 0.003, round = 0, nu = 4, nv = 3, mirror = true, sides = null } = {}) {
+    side(
+      q,
+      key,
+      {
+        off = 0.003,
+        round = 0,
+        nu = 4,
+        nv = 3,
+        mirror = true,
+        sides = null,
+      } = {},
+    ) {
       const m = quadMap(q, round);
       for (const sx of sides || (mirror ? [1, -1] : [1]))
         acc.patch(
@@ -680,7 +805,11 @@ export function patcher(acc, S) {
         );
     },
     // top (hood / deck): q corners in (x, z)
-    top(q, key, { off = 0.003, round = 0, nu = 4, nv = 4, mirror = false } = {}) {
+    top(
+      q,
+      key,
+      { off = 0.003, round = 0, nu = 4, nv = 4, mirror = false } = {},
+    ) {
       const m = quadMap(q, round);
       const go = (sx) =>
         acc.patch(
@@ -714,7 +843,17 @@ export function patcher(acc, S) {
         { off, nu: n, nv: 1 },
       );
     },
-    topLine(x0, z0, x1, z1, key, w = 0.007, n = 6, off = 0.0018, mirror = false) {
+    topLine(
+      x0,
+      z0,
+      x1,
+      z1,
+      key,
+      w = 0.007,
+      n = 6,
+      off = 0.0018,
+      mirror = false,
+    ) {
       const dx = x1 - x0,
         dz = z1 - z0,
         l = Math.hypot(dx, dz) || 1,
@@ -792,7 +931,8 @@ export function hullCloud(t, S, G) {
     const b = t.box,
       hwb = t.W / 2 + 0.03;
     for (const z of [S.zr + 0.02, b.front])
-      for (const sx of [1, -1]) out.push(sx * hwb, b.top, z, sx * hwb, t.belt, z);
+      for (const sx of [1, -1])
+        out.push(sx * hwb, b.top, z, sx * hwb, t.belt, z);
   }
   return new Float32Array(out);
 }

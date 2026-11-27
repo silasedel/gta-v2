@@ -9,7 +9,10 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../..',
+);
 const DEST = path.join(ROOT, 'public/assets/audio/music/club_licensed');
 const args = process.argv.slice(2);
 const fromIdx = args.indexOf('--from');
@@ -25,7 +28,9 @@ const slug = (name) =>
 
 fs.mkdirSync(DEST, { recursive: true });
 const srcMapPath = path.join(DEST, 'sources.json');
-const srcMap = fs.existsSync(srcMapPath) ? JSON.parse(fs.readFileSync(srcMapPath, 'utf8')) : {};
+const srcMap = fs.existsSync(srcMapPath)
+  ? JSON.parse(fs.readFileSync(srcMapPath, 'utf8'))
+  : {};
 let copied = 0;
 for (const fn of fs.readdirSync(FROM)) {
   if (!MATCH.test(fn)) continue;
@@ -42,7 +47,9 @@ for (const fn of fs.readdirSync(FROM)) {
   console.log('copied', fn, '->', path.relative(ROOT, to));
 }
 fs.writeFileSync(srcMapPath, JSON.stringify(srcMap, null, 1));
-console.log(`${copied} new file(s); ${Object.keys(srcMap).length} in the club library`);
+console.log(
+  `${copied} new file(s); ${Object.keys(srcMap).length} in the club library`,
+);
 
 const py = process.env.PYTHON || 'python3';
 const r = spawnSync(
@@ -55,6 +62,8 @@ const r = spawnSync(
   { stdio: 'inherit' },
 );
 if (r.status !== 0) {
-  console.error('analysis failed (needs python3 with numpy + scipy, and ffmpeg)');
+  console.error(
+    'analysis failed (needs python3 with numpy + scipy, and ffmpeg)',
+  );
   process.exit(1);
 }

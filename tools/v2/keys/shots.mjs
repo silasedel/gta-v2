@@ -19,16 +19,25 @@ const SET = o.set || 'k';
 const DIR = path.resolve('docs/v2/shots/keys');
 fs.mkdirSync(DIR, { recursive: true });
 fs.mkdirSync('docs/v2/reports', { recursive: true });
-const SPOTS = JSON.parse(fs.readFileSync(o.spots || 'tools/v2/keys/spots.json', 'utf8'));
-const only = o.only ? String(o.only).split(',') : Object.keys(SPOTS).filter((k) => !SPOTS[k].skip);
+const SPOTS = JSON.parse(
+  fs.readFileSync(o.spots || 'tools/v2/keys/spots.json', 'utf8'),
+);
+const only = o.only
+  ? String(o.only).split(',')
+  : Object.keys(SPOTS).filter((k) => !SPOTS[k].skip);
 const rep = { set: SET, when: new Date().toISOString(), shots: {} };
 
 await withBrowser(
-  { width: +(o.w || 1920), height: +(o.h || 1080), maxSeconds: +(o.max || 1100) },
+  {
+    width: +(o.w || 1920),
+    height: +(o.h || 1080),
+    maxSeconds: +(o.max || 1100),
+  },
   async (b) => {
     await b.goto((o.url || 'http://127.0.0.1:5200/') + '?mute' + (o.q || ''));
     await b.waitFor(
-      GAME_READY + " && typeof game.teleport === 'function' && !!game.nicoHouse",
+      GAME_READY +
+        " && typeof game.teleport === 'function' && !!game.nicoHouse",
       600,
     );
     if (!(await startGame(b))) console.log('WARN: title did not close');
@@ -84,9 +93,12 @@ await withBrowser(
     await runSpots('');
     // --ab "&keys=0": same Chrome, the page reloaded with the alternate query, the same spots again (perf A/B in one run)
     if (o.ab) {
-      await b.goto((o.url || 'http://127.0.0.1:5200/') + '?mute' + (o.q || '') + o.ab);
+      await b.goto(
+        (o.url || 'http://127.0.0.1:5200/') + '?mute' + (o.q || '') + o.ab,
+      );
       await b.waitFor(
-        GAME_READY + " && typeof game.teleport === 'function' && !!game.nicoHouse",
+        GAME_READY +
+          " && typeof game.teleport === 'function' && !!game.nicoHouse",
         600,
       );
       await startGame(b);
@@ -101,4 +113,7 @@ await withBrowser(
     }
   },
 );
-fs.writeFileSync(`docs/v2/reports/keys-${SET}.json`, JSON.stringify(rep, null, 2));
+fs.writeFileSync(
+  `docs/v2/reports/keys-${SET}.json`,
+  JSON.stringify(rep, null, 2),
+);

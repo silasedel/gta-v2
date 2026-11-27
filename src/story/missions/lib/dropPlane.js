@@ -1,39 +1,106 @@
 // The drop plane of the smuggling run (storyboard panel 8): the user's single-engine high-wing prop (game.air 'prop',
-// Caloosa Skimmer 210) flown on a script low over the water ahead of Nico's boat. It leads along the drop line, circles
-// back over the boat when the boat falls behind, and drops wrapped bales on the way (they fall, splash and float).
+// Caloosa Skimmer 210) flown on a script low over the water ahead of Nico's boat.
 //
-//   const plane = await createDropPlane(game, { path, start, alt });
-//   plane.follow = () => pos        what it leads (default: the player); it updates itself every frame
+// User (Nov 25): "I literally can't follow the plane, it's zigzagging way too much". The plane now flies the drop line
+// slowly and dead straight: it never turns back or circles for the boat. It paces the boat instead (a little ahead of
+// the bow, slower when the boat falls behind), and lets a bale go at each drop point, so every bale lands on the
+// line's open water, normally just ahead of the boat. While `hold` is set (the briefing at the dock) it circles over
+// the point it follows, as before.
+//
+//   const plane = await createDropPlane(game, { path, start, alt, drops });
+//   plane.follow = () => pos        what it paces (default: the player); it updates itself every frame
 //   plane.onDrop = (i, at) => {};   called when bale i hits the water at `at`
-//   plane.done                      true once the last drop is behind it
+//   plane.setDrops([2, 3, ...])     the line points the bales go at
+//   plane.place(s, speed)           put it on the line, s meters from the line's start (a cutscene's opening frame)
+//   plane.lineS(x, z)               how far along the line a point is (m)
+//   plane.done                      true once the last drop is behind it (it climbs away)
 //   plane.dispose();
 import * as THREE from 'three';
 import { loadMissionProp } from '../../props.js';
 
 const GRAVITY = 9.81;
-const CRUISE = 38; // m/s along the line
-const SLOW = 30; // m/s while it waits for the boat
-const TURN_RATE = 0.32; // rad/s at cruise (a gentle, low bank)
-const LEAD_MAX = 380; // m ahead of the boat before it turns back
-const LEAD_OK = 170; // m: close enough again, back on the line
-const DROP_LEAD = 300; // m: the boat must be this close for a drop
+const CRUISE = 24; // m/s: its fastest on the line (a little over the boat's top speed, so it can pull ahead)
+const MIN_SPEED = 11; // m/s: slow flight, flaps out; it never stops in the air
+const CIRCLE_SPEED = 21; // m/s while it circles over the dock (the briefing)
+const LEAD_WANT = 55; // m ahead of the boat along the line (storyboard: low, just ahead of the bow)
+const LOOK_AHEAD = 160; // m: it steers for the line this far ahead of itself (a smooth join, no weaving)
+const TURN_RATE = 0.22; // rad/s: the most it ever turns on the line
+const OVER_LAND = 42; // m over the sea while it crosses land (trees, roofs)
 
 const _q = new THREE.Quaternion();
 const _e = new THREE.Euler();
 
+// the line as cumulative lengths, for "where along it" and "the point s meters along it"
+function makeLine(path) {
+  const cum = [0];
+  for (let i = 1; i < path.length; i++) {
+    const a = path[i - 1];
+    const b = path[i];
+    cum.push(cum[i - 1] + Math.hypot(b.x - a.x, b.z - a.z));
+  }
+  const length = cum[cum.length - 1];
+
+  // the point s meters along the line (past the end it runs on straight)
+  function pointAt(s, out) {
+    let i = 1;
+    while (i < path.length - 1 && cum[i] < s) i++;
+    const a = path[i - 1];
+    const b = path[i];
+    const seg = cum[i] - cum[i - 1] || 1;
+    const u = (s - cum[i - 1]) / seg;
+    out.x = a.x + (b.x - a.x) * u;
+    out.z = a.z + (b.z - a.z) * u;
+    return out;
+  }
+
+  // how far along the line the point nearest to (x, z) is
+  function project(x, z) {
+    let best = 0;
+    let bestD = Infinity;
+    for (let i = 1; i < path.length; i++) {
+      const a = path[i - 1];
+      const b = path[i];
+      const dx = b.x - a.x;
+      const dz = b.z - a.z;
+      const len2 = dx * dx + dz * dz || 1;
+      let u = ((x - a.x) * dx + (z - a.z) * dz) / len2;
+      // the first and last legs run on past the ends (a boat behind the start is at a negative s)
+      if (i > 1) u = Math.max(0, u);
+      if (i < path.length - 1) u = Math.min(1, u);
+      const px = a.x + dx * u;
+      const pz = a.z + dz * u;
+      const d = (x - px) ** 2 + (z - pz) ** 2;
+      if (d < bestD) {
+        bestD = d;
+        best = cum[i - 1] + u * Math.sqrt(len2);
+      }
+    }
+    return best;
+  }
+
+  return { cum, length, pointAt, project };
+}
+
 export async function createDropPlane(game, opts) {
   const path = opts.path;
+  const line = makeLine(path);
   const start = opts.start || path[0];
   const alt = opts.alt ?? 32;
   const sea = game.city?.seaLevel ?? -0.12;
   const heading0 = Math.atan2(path[0].x - start.x, path[0].z - start.z);
-  const A = await game.air?.spawn?.('prop', { x: start.x, y: sea + alt, z: start.z }, heading0, {
-    owned: false,
-  });
+  const A = await game.air?.spawn?.(
+    'prop',
+    { x: start.x, y: sea + alt, z: start.z },
+    heading0,
+    {
+      owned: false,
+    },
+  );
   if (!A) return null;
   A.locked = true; // nobody boards a plane in flight
   A.active = true;
 
+  const drops = opts.drops || path.map((_, i) => i);
   const st = {
     x: start.x,
     y: sea + alt,
@@ -41,16 +108,21 @@ export async function createDropPlane(game, opts) {
     h: heading0,
     speed: CRUISE,
     bank: 0,
-    wp: 0,
-    mode: 'line', // 'line' | 'wait' | 'away'
-    drops: opts.drops || path.map((_, i) => i),
+    s: line.project(start.x, start.z),
+    mode: 'line', // 'line' | 'away' (circling over the dock is plane.hold)
+    // where each bale goes: meters along the line
+    dropS: drops.map((i) => line.cum[Math.min(i, path.length - 1)]),
     dropped: 0,
   };
   const bales = [];
+  // the boat's speed along the line (smoothed): the plane paces it
+  const boatTrack = { s: 0, has: false, speed: 0 };
+  const _p = { x: 0, z: 0 };
   const plane = {
     A,
     st,
-    hold: false, // true: circle over the boat (the briefing at the dock)
+    line,
+    hold: false, // true: circle over the followed point (the briefing at the dock)
     follow: null,
     onDrop: null,
     get done() {
@@ -59,6 +131,12 @@ export async function createDropPlane(game, opts) {
     get position() {
       return A.mesh.position;
     },
+    get dropsLeft() {
+      return st.dropS.length - st.dropped;
+    },
+    lineS: (x, z) => line.project(x, z),
+    setDrops,
+    place,
     update,
     dispose,
   };
@@ -77,10 +155,35 @@ export async function createDropPlane(game, opts) {
     S.ctl.pitch = 0;
   };
 
-  function steerTo(tx, tz, dt) {
+  // which line points a bale goes at (a plane made by an earlier scene with another plan); none dropped yet
+  function setDrops(indices) {
+    st.dropS = indices.map((i) => line.cum[Math.min(i, path.length - 1)]);
+    st.dropped = 0;
+  }
+
+  // on the line, s meters along it, heading down it, low over the water
+  function place(s, speed = CRUISE * 0.7) {
+    line.pointAt(s, _p);
+    const ax = _p.x;
+    const az = _p.z;
+    line.pointAt(s + 10, _p);
+    st.x = ax;
+    st.z = az;
+    st.h = Math.atan2(_p.x - ax, _p.z - az);
+    st.y = sea + alt * 0.5;
+    st.s = s;
+    st.speed = speed;
+    st.bank = 0;
+    st.mode = 'line';
+    plane.hold = false;
+    // drop points already behind it are skipped (they were for a plane further back)
+    while (st.dropped < st.dropS.length && st.dropS[st.dropped] < s + 5)
+      st.dropped++;
+  }
+
+  function steerTo(tx, tz, dt, rate) {
     const want = Math.atan2(tx - st.x, tz - st.z);
     const d = Math.atan2(Math.sin(want - st.h), Math.cos(want - st.h));
-    const rate = TURN_RATE * (CRUISE / Math.max(20, st.speed));
     const turn = Math.max(-rate * dt, Math.min(rate * dt, d));
     st.h += turn;
     // bank into the turn (coordinated: tan(bank) = v * omega / g)
@@ -89,54 +192,68 @@ export async function createDropPlane(game, opts) {
     st.bank += (bankWant - st.bank) * Math.min(1, dt * 2.5);
   }
 
+  // the boat's speed along the line, smoothed
+  function trackBoat(boatS, dt) {
+    if (boatTrack.has) {
+      const v = (boatS - boatTrack.s) / dt;
+      // a teleport is not speed
+      if (Math.abs(v) < 60)
+        boatTrack.speed += (v - boatTrack.speed) * Math.min(1, dt * 1.5);
+    }
+    boatTrack.s = boatS;
+    boatTrack.has = true;
+  }
+
+  // On the line it paces the boat: faster when the boat catches up, down to MIN_SPEED when it falls behind
+  function lineSpeed(boatS) {
+    const ahead = st.s - boatS;
+    const want = boatTrack.speed + (LEAD_WANT - ahead) * 0.3;
+    return Math.max(MIN_SPEED, Math.min(CRUISE, want));
+  }
+
   function update(dt, boat) {
     if (!dt || A.disposed) return;
     const bx = boat?.x ?? st.x;
     const bz = boat?.z ?? st.z;
-    const lead = Math.hypot(st.x - bx, st.z - bz);
-    if (st.mode === 'line' && lead > LEAD_MAX) st.mode = 'wait';
-    if (st.mode === 'wait' && lead < LEAD_OK && !plane.hold) st.mode = 'line';
-    if (plane.hold && st.mode === 'line') st.mode = 'wait';
-    let tx;
-    let tz;
-    if (st.mode === 'wait') {
-      // turn back and pass over the boat, then pick the line up again
-      tx = bx;
-      tz = bz;
-      st.speed += (SLOW - st.speed) * Math.min(1, dt);
+    st.s = line.project(st.x, st.z);
+    if (plane.hold) {
+      // the briefing: circle over the point it follows
+      steerTo(bx, bz, dt, TURN_RATE * 2.6);
+      st.speed += (CIRCLE_SPEED - st.speed) * Math.min(1, dt);
     } else if (st.mode === 'line') {
-      const p = path[st.wp];
-      tx = p.x;
-      tz = p.z;
-      st.speed += (CRUISE - st.speed) * Math.min(1, dt);
-      if (Math.hypot(st.x - p.x, st.z - p.z) < 45) passWaypoint(lead);
+      const boatS = line.project(bx, bz);
+      trackBoat(boatS, dt);
+      line.pointAt(st.s + LOOK_AHEAD, _p);
+      steerTo(_p.x, _p.z, dt, TURN_RATE);
+      st.speed += (lineSpeed(boatS) - st.speed) * Math.min(1, dt * 0.8);
+      tryDrop();
+      // it only leaves once every bale is out (past the end it flies on down the line, pacing the boat)
+      if (st.s >= line.length - 5 && st.dropped >= st.dropS.length)
+        st.mode = 'away';
     } else {
-      // away: climb out to the west and keep going
-      tx = st.x + Math.sin(st.h) * 500;
-      tz = st.z + Math.cos(st.h) * 500;
+      // away: climb out straight ahead and keep going
       st.y += dt * 4;
-      st.speed += (46 - st.speed) * Math.min(1, dt * 0.5);
+      st.speed += (40 - st.speed) * Math.min(1, dt * 0.4);
     }
-    steerTo(tx, tz, dt);
     st.x += Math.sin(st.h) * st.speed * dt;
     st.z += Math.cos(st.h) * st.speed * dt;
-    // the drop run is flown low
-    const low = st.mode === 'line' && st.wp > 0 ? alt * 0.7 : alt;
+    // the drop run is flown low; over land it stays clear of the trees
+    let low = st.mode === 'line' && !plane.hold ? alt * 0.6 : alt;
+    const aheadX = st.x + Math.sin(st.h) * 120;
+    const aheadZ = st.z + Math.cos(st.h) * 120;
+    const water = game.city?.isWater;
+    if (water && (!water(st.x, st.z) || !water(aheadX, aheadZ)))
+      low = Math.max(low, OVER_LAND);
     if (st.mode !== 'away') st.y += (sea + low - st.y) * Math.min(1, dt * 0.6);
     updateBales(dt);
   }
 
-  // a drop happens only with the boat close behind; else the plane goes round again and comes back to this point
-  function passWaypoint(lead) {
-    if (st.drops.includes(st.wp)) {
-      if (lead > DROP_LEAD) {
-        st.mode = 'wait';
-        return;
-      }
-      dropBale(st.dropped++);
-    }
-    st.wp++;
-    if (st.wp >= path.length) st.mode = 'away';
+  // a bale goes at its drop point, so every bale lands on the line (open water picked for it) even when the boat has
+  // fallen behind; the plane paces the boat, so it is normally just ahead of the bow
+  function tryDrop() {
+    if (st.dropped >= st.dropS.length) return;
+    if (st.s < st.dropS[st.dropped]) return;
+    dropBale(st.dropped++);
   }
 
   // a bale leaves the cargo door and falls with the plane's speed

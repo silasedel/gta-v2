@@ -97,7 +97,8 @@ export function createIndexedDbStorage(idb, name = 'port-solana-v2') {
         };
         resolve(db);
       };
-      req.onerror = () => reject(req.error || new Error('indexedDB open failed'));
+      req.onerror = () =>
+        reject(req.error || new Error('indexedDB open failed'));
       req.onblocked = () => reject(new Error('indexedDB blocked'));
     }));
   const tx = async (mode, fn) => {
@@ -112,8 +113,10 @@ export function createIndexedDbStorage(idb, name = 'port-solana-v2') {
         return;
       }
       t.oncomplete = () => resolve(result);
-      t.onerror = () => reject(t.error || new Error('indexedDB transaction failed'));
-      t.onabort = () => reject(t.error || new Error('indexedDB transaction aborted'));
+      t.onerror = () =>
+        reject(t.error || new Error('indexedDB transaction failed'));
+      t.onabort = () =>
+        reject(t.error || new Error('indexedDB transaction aborted'));
       try {
         fn(t.objectStore('kv'), (v) => {
           result = v;
@@ -179,21 +182,48 @@ export function createIndexedDbStorage(idb, name = 'port-solana-v2') {
 const withTimeout = (p, ms, what) =>
   Promise.race([
     p,
-    new Promise((_, rej) => setTimeout(() => rej(new Error(what + ' timed out')), ms)),
+    new Promise((_, rej) =>
+      setTimeout(() => rej(new Error(what + ' timed out')), ms),
+    ),
   ]);
 
 // Pick the best back end that actually works here (private windows and some embedded webviews block IndexedDB).
+// In the desktop app the save records are also kept as files in the app's user data (withDesktopFiles).
 export async function openStorage({ prefer, env = globalThis } = {}) {
+  const store = await openBrowserStorage({ prefer, env });
+  const bridge = env.southlineSaves;
+  if (!bridge?.write || !bridge?.readAll || store.kind === 'memory')
+    return store;
+  try {
+    return await withDesktopFiles(store, bridge);
+  } catch (e) {
+    console.warn('[save] desktop save files unavailable:', e?.message || e);
+    return store;
+  }
+}
+
+async function openBrowserStorage({ prefer, env = globalThis } = {}) {
   if (prefer && typeof prefer.get === 'function') return prefer;
   if (prefer !== 'localstorage' && prefer !== 'memory') {
     try {
       if (env.indexedDB) {
         const s = createIndexedDbStorage(env.indexedDB);
-        await withTimeout(s.probe(), 2500, 'indexedDB probe');
+        // a busy boot (software GL, other tabs) can take the probe past 2.5 s: wait for the same probe longer before
+        // falling back, or the saves written to IndexedDB look gone (Continue greyed out after a reload, Nov 23)
+        const probe = s.probe();
+        try {
+          await withTimeout(probe, 2500, 'indexedDB probe');
+        } catch (e) {
+          console.warn('[save] IndexedDB slow to open, waiting longer');
+          await withTimeout(probe, 20000, 'indexedDB probe');
+        }
         return s;
       }
     } catch (e) {
-      console.warn('[save] IndexedDB unavailable, falling back to localStorage:', e?.message || e);
+      console.warn(
+        '[save] IndexedDB unavailable, falling back to localStorage:',
+        e?.message || e,
+      );
     }
   }
   if (prefer !== 'memory') {
@@ -212,6 +242,53 @@ export async function openStorage({ prefer, env = globalThis } = {}) {
     }
   }
   return createMemoryStorage();
+}
+
+// Desktop app: every save.* write also goes to <userData>/saves (desktop/app/saves.cjs), and on open the files
+// fill in any record the browser store lost (a reset profile, a changed origin). Reads stay on the fast store.
+const SAVE_KEY = /^save\./;
+export async function withDesktopFiles(store, bridge) {
+  const files = (await bridge.readAll()) || {};
+  const restore = {};
+  for (const [k, v] of Object.entries(files)) {
+    if (SAVE_KEY.test(k) && (await store.get(k)) === null) restore[k] = v;
+  }
+  if (Object.keys(restore).length) await store.setMany(restore);
+  // push records the files do not have yet (saves made before this mirror existed)
+  const missing = {};
+  for (const k of await store.keys('save.')) {
+    if (!(k in files)) missing[k] = await store.get(k);
+  }
+  if (Object.keys(missing).length) bridge.write(missing).catch(() => {});
+  const mirror = (batch) => {
+    const out = {};
+    for (const [k, v] of Object.entries(batch))
+      if (SAVE_KEY.test(k)) out[k] = v === undefined ? null : v;
+    if (Object.keys(out).length)
+      return bridge.write(out).catch((e) => {
+        console.warn('[save] desktop save file write failed', e);
+      });
+    return Promise.resolve();
+  };
+  return {
+    kind: store.kind,
+    desktopFiles: true,
+    restored: Object.keys(restore).length,
+    get: (k) => store.get(k),
+    keys: (prefix) => store.keys(prefix),
+    async set(k, v) {
+      await store.set(k, v);
+      await mirror({ [k]: String(v) });
+    },
+    async setMany(o) {
+      await store.setMany(o);
+      await mirror(o);
+    },
+    async del(k) {
+      await store.del(k);
+      await mirror({ [k]: null });
+    },
+  };
 }
 
 // Synchronous localStorage access for the exit snapshot (pagehide cannot wait for async storage).

@@ -16,14 +16,20 @@ for (let i = 0; i < a.length; i++)
 const SET = o.set || 'c';
 const DIR = path.resolve('docs/v2/shots/player');
 const lim = (p, ms) =>
-  Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+  Promise.race([
+    p,
+    new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms)),
+  ]);
 const rep = { set: SET, phases: {} };
 await withBrowser({ width: 1280, height: 720, maxSeconds: 700 }, async (b) => {
   const ev = (e) => lim(b.eval(e), 60000);
   const shoot = async (n) => {
     try {
       await lim(
-        b.screenshot(path.join(DIR, `${SET}_${n}.jpg`), { format: 'jpeg', quality: 86 }),
+        b.screenshot(path.join(DIR, `${SET}_${n}.jpg`), {
+          format: 'jpeg',
+          quality: 86,
+        }),
         45000,
       );
     } catch (e) {
@@ -117,4 +123,7 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 700 }, async (b) => {
   console.log(JSON.stringify(res));
   if (b.errors.length) rep.errors = [...new Set(b.errors)].slice(0, 12);
 });
-fs.writeFileSync(`docs/v2/reports/player-cartest-${SET}.json`, JSON.stringify(rep, null, 2));
+fs.writeFileSync(
+  `docs/v2/reports/player-cartest-${SET}.json`,
+  JSON.stringify(rep, null, 2),
+);

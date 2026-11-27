@@ -29,9 +29,13 @@ export function createWind(game) {
     const along = x * dir.x + z * dir.y,
       across = -x * dir.y + z * dir.x;
     const s = Math.max(speed, 0.5);
-    const a = Math.sin(TAU * ((along - s * 0.9 * t) / 140 + 0.13 * Math.sin(across / 90)));
+    const a = Math.sin(
+      TAU * ((along - s * 0.9 * t) / 140 + 0.13 * Math.sin(across / 90)),
+    );
     const b = Math.sin(TAU * ((along - s * 0.7 * t) / 37 + across / 210) + 1.7);
-    const c = Math.sin(TAU * ((along - s * 0.6 * t) / 9.5) + across * 0.11 + 4.1);
+    const c = Math.sin(
+      TAU * ((along - s * 0.6 * t) / 9.5) + across * 0.11 + 4.1,
+    );
     const g = 0.5 + 0.3 * a + 0.16 * b + 0.07 * c;
     return g < 0 ? 0 : g > 1 ? 1 : g;
   }
@@ -49,7 +53,8 @@ export function createWind(game) {
     sample(x, z, t = wind.time, out = tmp) {
       const k = wind.speed * (0.75 + 0.5 * gustAt(x, z, t, wind.speed));
       // gusts also veer a few degrees
-      const veer = 0.18 * Math.sin(TAU * ((x * dir.y - z * dir.x) / 120 + t / 23));
+      const veer =
+        0.18 * Math.sin(TAU * ((x * dir.y - z * dir.x) / 120 + t / 23));
       out.x = (dir.x - dir.y * veer) * k;
       out.z = (dir.y + dir.x * veer) * k;
       return out;
@@ -62,7 +67,9 @@ export function createWind(game) {
       const day = env?.dayFactor ?? 1;
       const w = game.weather;
       const kind = String(
-        typeof w === 'string' ? w : w?.kind || w?.type || w?.current || w?.state || 'clear',
+        typeof w === 'string'
+          ? w
+          : w?.kind || w?.type || w?.current || w?.state || 'clear',
       ).toLowerCase();
       const rain =
         typeof w?.rain === 'number'
@@ -80,12 +87,15 @@ export function createWind(game) {
           0.35 * Math.sin(wind.time / 97) +
           0.2 * Math.sin(wind.time / 41 + 2);
       // clear weather is near calm: a faint drift, plus a light breeze that comes and goes every few minutes
-      const swell = Math.sin(wind.time / 53) * 0.6 + Math.sin(wind.time / 131 + 1.3) * 0.4;
+      const swell =
+        Math.sin(wind.time / 53) * 0.6 + Math.sin(wind.time / 131 + 1.3) * 0.4;
       const breeze = swell > 0.35 ? Math.pow((swell - 0.35) / 0.65, 2) : 0;
       const calmSpeed = 0.35 + 0.35 * day + 1.6 * breeze;
       const wantSpeed =
         override?.speed ??
-        (typeof w?.wind === 'number' ? w.wind : calmSpeed + 4.5 * rain + 7 * storm);
+        (typeof w?.wind === 'number'
+          ? w.wind
+          : calmSpeed + 4.5 * rain + 7 * storm);
       let d = wantAngle - angle;
       d = Math.atan2(Math.sin(d), Math.cos(d));
       angle += d * Math.min(1, dt * 0.25);

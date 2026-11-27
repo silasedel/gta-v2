@@ -9,7 +9,8 @@
 // Live values: material.userData.sand = { shells, litter, damp, ripples, marks, bump } (uniform objects, set .value).
 // Fresh footprints are separate decals (src/fx/footprints.v2.js) and work on top of this or any other sand.
 const cache = new WeakMap();
-const SAND_V1 = typeof location !== 'undefined' && /[?&]ground2=0\b/.test(location.search);
+const SAND_V1 =
+  typeof location !== 'undefined' && /[?&]ground2=0\b/.test(location.search);
 const rng = (seed) => {
   let s = seed >>> 0 || 1;
   return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
@@ -170,7 +171,9 @@ export function sandAtlas(seed = 77) {
       g.beginPath();
       g.ellipse(x + 2, y + 3, 6 + r() * 7, 4 + r() * 4, r() * 3, 0, 6.283);
       g.fill();
-      g.fillStyle = ['#fbf7ee', '#eadbc2', '#d8bfa6', '#f3e2cf', '#c9b7d0'][Math.floor(r() * 5)];
+      g.fillStyle = ['#fbf7ee', '#eadbc2', '#d8bfa6', '#f3e2cf', '#c9b7d0'][
+        Math.floor(r() * 5)
+      ];
       g.beginPath();
       const n = 3 + Math.floor(r() * 3),
         s = 4 + r() * 9;
@@ -251,7 +254,10 @@ export function sandAtlas(seed = 77) {
     g.beginPath();
     for (let k = 0; k < 42; k++) {
       const a = (k / 42) * 6.283;
-      g.lineTo(Math.cos(a) * (54 + (k % 2) * 6), Math.sin(a) * (54 + (k % 2) * 6));
+      g.lineTo(
+        Math.cos(a) * (54 + (k % 2) * 6),
+        Math.sin(a) * (54 + (k % 2) * 6),
+      );
     }
     g.fill();
     const gr = g.createRadialGradient(-16, -18, 4, 0, 0, 50);
@@ -282,7 +288,10 @@ export function sandAtlas(seed = 77) {
     g.beginPath();
     for (let k = 0; k < 42; k++) {
       const a = (k / 42) * 6.283;
-      g.lineTo(Math.cos(a) * (54 + (k % 2) * 6), Math.sin(a) * (54 + (k % 2) * 6));
+      g.lineTo(
+        Math.cos(a) * (54 + (k % 2) * 6),
+        Math.sin(a) * (54 + (k % 2) * 6),
+      );
     }
     g.fill();
     g.fillStyle = '#5f5a50';
@@ -371,7 +380,14 @@ export function sandAtlas(seed = 77) {
       g.lineWidth = 6 + r() * 12;
       g.beginPath();
       g.moveTo(-104, -30 + k * 14 + r() * 6);
-      g.bezierCurveTo(-30, -36 + k * 15, 30, -20 + k * 13, 104, -30 + k * 15 + r() * 8);
+      g.bezierCurveTo(
+        -30,
+        -36 + k * 15,
+        30,
+        -20 + k * 13,
+        104,
+        -30 + k * 15 + r() * 8,
+      );
       g.stroke();
     }
     g.filter = 'none';
@@ -474,7 +490,11 @@ export function makeSandMaterial(THREE, opts = {}) {
       return t;
     };
     shared = SAND_V1
-      ? { col: T('coast_sand_01_col', true), nrm: T('coast_sand_01_nrm', false), atl }
+      ? {
+          col: T('coast_sand_01_col', true),
+          nrm: T('coast_sand_01_nrm', false),
+          atl,
+        }
       : { col: G('sand_col', true), nrm: G('sand_nrm', false), atl };
     cache.set(loader, shared);
   }

@@ -6,7 +6,9 @@ const SPOTS = [
   [120, 900],
 ];
 const steps = [
-  { eval: `(() => { window.__seenCars = new Map(); game.timeOfDay = 12; return 1; })()` },
+  {
+    eval: `(() => { window.__seenCars = new Map(); game.timeOfDay = 12; return 1; })()`,
+  },
 ];
 for (const [x, z] of SPOTS) {
   steps.push({

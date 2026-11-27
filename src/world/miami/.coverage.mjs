@@ -16,7 +16,8 @@ globalThis.fetch = async (u) => {
   return {
     ok: true,
     json: async () => JSON.parse(b.toString('utf8')),
-    arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
+    arrayBuffer: async () =>
+      b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
   };
 };
 globalThis.document ??= {
@@ -88,7 +89,8 @@ const b = createTileBuilder({
   world,
   RAPIER,
   zoneAt: data.zoneAt,
-  nodeAt: (p) => nodeIdx.get(Math.round(p[0] * 2) + ',' + Math.round(p[1] * 2)) || null,
+  nodeAt: (p) =>
+    nodeIdx.get(Math.round(p[0] * 2) + ',' + Math.round(p[1] * 2)) || null,
   onSidewalk: (x, z) => Math.abs(data.groundHeightAt(x, z) - 0.15) < 0.02,
   groundAt: (x, z) => Math.max(0, data.groundHeightAt(x, z)),
   isWater: (x, z) => data.isWater(x, z),
@@ -124,13 +126,19 @@ for (const [tx, tz] of tileList)
     }),
   );
 world.step();
-console.log('colliders', world.colliders.len(), 's', ((performance.now() - tq0) / 1000).toFixed(1));
+console.log(
+  'colliders',
+  world.colliders.len(),
+  's',
+  ((performance.now() - tq0) / 1000).toFixed(1),
+);
 const inP = (r, x, z) => {
   let c = false;
   for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
     const [xi, zi] = r[i],
       [xj, zj] = r[j];
-    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c;
+    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi)
+      c = !c;
   }
   return c;
 };
@@ -142,7 +150,9 @@ for (const [tx, tz] of tileList) {
   if (!tile) continue;
   const x0 = tx * T,
     z0 = tz * T;
-  const parks = (tile.areas || []).filter((a) => /park|grass/.test(a.kind)).map((a) => a.rings[0]);
+  const parks = (tile.areas || [])
+    .filter((a) => /park|grass/.test(a.kind))
+    .map((a) => a.rings[0]);
   for (let x = x0 + 1; x < x0 + T; x += 2)
     for (let z = z0 + 1; z < z0 + T; z += 2) {
       if (data.isWater(x, z)) continue;
@@ -251,7 +261,10 @@ if (process.argv[3] === 'png') {
   ihdr[8] = 8;
   ihdr[9] = 2;
   fs.writeFileSync(
-    path.join(projRoot, 'docs/showcase/city/' + (process.argv[4] || 'ground_holes.png')),
+    path.join(
+      projRoot,
+      'docs/showcase/city/' + (process.argv[4] || 'ground_holes.png'),
+    ),
     Buffer.concat([
       Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
       chunk('IHDR', ihdr),

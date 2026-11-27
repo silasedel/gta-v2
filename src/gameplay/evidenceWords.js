@@ -58,14 +58,17 @@ export function colorName(hex) {
     if (typeof hex.getHex === 'function') hex = hex.getHex();
     else if ('r' in hex)
       hex =
-        (Math.round(hex.r * 255) << 16) | (Math.round(hex.g * 255) << 8) | Math.round(hex.b * 255);
+        (Math.round(hex.r * 255) << 16) |
+        (Math.round(hex.g * 255) << 8) |
+        Math.round(hex.b * 255);
   }
   if (!Number.isFinite(hex)) return '';
   const L = lab(hex);
   let best = 'gray',
     bd = 1e9;
   for (const [n, q] of NAMED_LAB) {
-    const d = (L[0] - q[0]) ** 2 * 0.7 + (L[1] - q[1]) ** 2 + (L[2] - q[2]) ** 2;
+    const d =
+      (L[0] - q[0]) ** 2 * 0.7 + (L[1] - q[1]) ** 2 + (L[2] - q[2]) ** 2;
     if (d < bd) {
       bd = d;
       best = n;
@@ -96,7 +99,8 @@ const CLS_WORD = {
   jetski: 'jet ski',
 };
 export const vehicleWord = (cls) => CLS_WORD[cls] || cls || 'vehicle';
-export const vehicleLabel = (v) => [v.color, vehicleWord(v.cls)].filter(Boolean).join(' ');
+export const vehicleLabel = (v) =>
+  [v.color, vehicleWord(v.cls)].filter(Boolean).join(' ');
 const WEAPON_WORD = {
   handgun: 'handgun',
   smg: 'submachine gun',
@@ -129,7 +133,11 @@ export function compassOf(dx, dz) {
 export const compassOfHeading = (h) => compassOf(Math.sin(h), Math.cos(h));
 export function directionPhrase(d) {
   if (!d) return '';
-  const where = d.street ? ` on ${d.street}` : d.district ? ` in ${d.district}` : '';
+  const where = d.street
+    ? ` on ${d.street}`
+    : d.district
+      ? ` in ${d.district}`
+      : '';
   if (d.still) return `last seen${where || ' nearby'}`;
   return `last seen ${d.compass}bound${where}${d.mode === 'foot' ? ' on foot' : d.mode === 'boat' ? ' by boat' : ''}`;
 }
@@ -143,13 +151,26 @@ export function describeParts(believed, opts = {}) {
     return f && (!opts.validOnly || f.valid) ? f : null;
   };
   parts.push({ key: 'sex', text: opts.sex || 'male', conf: 1, valid: true });
-  for (const k of ['outfit.head', 'outfit.top', 'outfit.bottom', 'outfit.shoes', 'outfit.extra']) {
+  for (const k of [
+    'outfit.head',
+    'outfit.top',
+    'outfit.bottom',
+    'outfit.shoes',
+    'outfit.extra',
+  ]) {
     const f = use(k);
-    if (f) parts.push({ key: k, text: f.value.label, conf: f.conf, valid: f.valid });
+    if (f)
+      parts.push({ key: k, text: f.value.label, conf: f.conf, valid: f.valid });
   }
   {
     const f = use('traces');
-    if (f) parts.push({ key: 'traces', text: f.value.label, conf: f.conf, valid: f.valid });
+    if (f)
+      parts.push({
+        key: 'traces',
+        text: f.value.label,
+        conf: f.conf,
+        valid: f.valid,
+      });
   }
   {
     const f = use('weapon');
@@ -201,7 +222,12 @@ export function describeParts(believed, opts = {}) {
   {
     const f = use('direction');
     if (f)
-      parts.push({ key: 'direction', text: directionPhrase(f.value), conf: f.conf, valid: true });
+      parts.push({
+        key: 'direction',
+        text: directionPhrase(f.value),
+        conf: f.conf,
+        valid: true,
+      });
   }
   return parts;
 }
@@ -308,28 +334,80 @@ export function changeLine(ch) {
 export const CRIME = {
   assault: { name: 'Assault', code: 'Marker 3', radio: 'an assault' },
   shoplift: { name: 'Shoplifting', code: 'Marker 4', radio: 'a shoplifter' },
-  vehicle_theft: { name: 'Vehicle theft', code: 'Marker 5', radio: 'a stolen vehicle' },
-  carjack: { name: 'Carjacking', code: 'Marker 5 Alpha', radio: 'a carjacking' },
-  robbery: { name: 'Armed robbery', code: 'Marker 6', radio: 'an armed robbery' },
+  vehicle_theft: {
+    name: 'Vehicle theft',
+    code: 'Marker 5',
+    radio: 'a stolen vehicle',
+  },
+  carjack: {
+    name: 'Carjacking',
+    code: 'Marker 5 Alpha',
+    radio: 'a carjacking',
+  },
+  robbery: {
+    name: 'Armed robbery',
+    code: 'Marker 6',
+    radio: 'an armed robbery',
+  },
   shooting: { name: 'Shots fired', code: 'Marker 7', radio: 'shots fired' },
-  hit_pedestrian: { name: 'Hit and run', code: 'Marker 8', radio: 'a hit and run' },
+  hit_pedestrian: {
+    name: 'Hit and run',
+    code: 'Marker 8',
+    radio: 'a hit and run',
+  },
   murder: { name: 'Homicide', code: 'Marker 10', radio: 'a homicide' },
-  cop_assault: { name: 'Assault on an officer', code: 'Marker 9', radio: 'an officer assaulted' },
-  cop_shot: { name: 'Officer under fire', code: 'Marker 9 Red', radio: 'an officer under fire' },
-  cop_murder: { name: 'Officer down', code: 'Marker 9 Black', radio: 'an officer down' },
+  cop_assault: {
+    name: 'Assault on an officer',
+    code: 'Marker 9',
+    radio: 'an officer assaulted',
+  },
+  cop_shot: {
+    name: 'Officer under fire',
+    code: 'Marker 9 Red',
+    radio: 'an officer under fire',
+  },
+  cop_murder: {
+    name: 'Officer down',
+    code: 'Marker 9 Black',
+    radio: 'an officer down',
+  },
   speeding: { name: 'Speeding', code: 'Marker 1', radio: 'a speeder' },
-  red_light: { name: 'Ran a red light', code: 'Marker 1', radio: 'a red-light runner' },
-  reckless: { name: 'Reckless driving', code: 'Marker 1 Alpha', radio: 'a reckless driver' },
-  evading: { name: 'Fleeing a traffic stop', code: 'Marker 12', radio: 'a driver fleeing a stop' },
+  red_light: {
+    name: 'Ran a red light',
+    code: 'Marker 1',
+    radio: 'a red-light runner',
+  },
+  reckless: {
+    name: 'Reckless driving',
+    code: 'Marker 1 Alpha',
+    radio: 'a reckless driver',
+  },
+  evading: {
+    name: 'Fleeing a traffic stop',
+    code: 'Marker 12',
+    radio: 'a driver fleeing a stop',
+  },
   trespass: { name: 'Trespassing', code: 'Marker 2', radio: 'a trespasser' },
   weapon_display: {
     name: 'Brandishing a weapon',
     code: 'Marker 7 Alpha',
     radio: 'a person with a gun',
   },
-  bribery: { name: 'Attempted bribery', code: 'Marker 11', radio: 'an attempted bribe' },
-  resisting: { name: 'Resisting arrest', code: 'Marker 12 Alpha', radio: 'a suspect resisting' },
-  vandalism: { name: 'Vandalism', code: 'Marker 2 Alpha', radio: 'property damage' },
+  bribery: {
+    name: 'Attempted bribery',
+    code: 'Marker 11',
+    radio: 'an attempted bribe',
+  },
+  resisting: {
+    name: 'Resisting arrest',
+    code: 'Marker 12 Alpha',
+    radio: 'a suspect resisting',
+  },
+  vandalism: {
+    name: 'Vandalism',
+    code: 'Marker 2 Alpha',
+    radio: 'property damage',
+  },
   alarm: { name: 'Alarm', code: 'Marker 0', radio: 'an alarm' },
 };
 export const CONDITION = [
@@ -341,5 +419,6 @@ export const CONDITION = [
   'Ironside',
   'Tidewall',
 ];
-export const crimeName = (t) => (CRIME[t] || {}).name || String(t || 'Crime').replace(/_/g, ' ');
+export const crimeName = (t) =>
+  (CRIME[t] || {}).name || String(t || 'Crime').replace(/_/g, ' ');
 export { FACT_ORDER };

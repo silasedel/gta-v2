@@ -1,0 +1,65 @@
+{
+ "hosp_front": {
+  "eye": [
+   2300,
+   5,
+   -940
+  ],
+  "look": [
+   2300,
+   0,
+   -960
+  ],
+  "player": [
+   2300,
+   0,
+   -940
+  ],
+  "tod": 13,
+  "eval": "const T=game.THREE;const cv=game.police?.respawn?.civic; const st=cv?.site(\"hospital\",\"Bayside Medical Center\",{x:2416,z:-760}); cv?.ensure(st); const L=st&&st.lot; window.__hosp=L&&{x:L.x,z:L.z,h:L.heading,hd:L.halfDepth,hw:L.halfFront,base:L.base,built:!!st.built};\nif(L){const fx=Math.sin(L.heading),fz=Math.cos(L.heading),rx=Math.cos(L.heading),rz=-Math.sin(L.heading);const gy=L.base||0;const Q=(u,v,y)=>new T.Vector3(L.x+u*rx+v*fx,gy+y,L.z+u*rz+v*fz);\nconst e=Q(-4,L.halfDepth+26,2.4),l=Q(-4*0.3,L.halfDepth+4,0.2);const pl=Q(8,L.halfDepth+3,0);try{game.teleport(pl.x,undefined,pl.z,0)}catch(x){}\ngame.cameraOverride=(dt,cam)=>{cam.position.copy(e);cam.lookAt(l);if(cam.fov!==60){cam.fov=60;cam.updateProjectionMatrix()}return true};}",
+  "settle": 9000,
+  "frames": 3
+ },
+ "hosp_low": {
+  "eye": [
+   2300,
+   5,
+   -940
+  ],
+  "look": [
+   2300,
+   0,
+   -960
+  ],
+  "player": [
+   2300,
+   0,
+   -940
+  ],
+  "tod": 13,
+  "eval": "const T=game.THREE;const cv=game.police?.respawn?.civic; const st=cv?.site(\"hospital\",\"Bayside Medical Center\",{x:2416,z:-760}); cv?.ensure(st); const L=st&&st.lot; window.__hosp=L&&{x:L.x,z:L.z,h:L.heading,hd:L.halfDepth,hw:L.halfFront,base:L.base,built:!!st.built};\nif(L){const fx=Math.sin(L.heading),fz=Math.cos(L.heading),rx=Math.cos(L.heading),rz=-Math.sin(L.heading);const gy=L.base||0;const Q=(u,v,y)=>new T.Vector3(L.x+u*rx+v*fx,gy+y,L.z+u*rz+v*fz);\nconst e=Q(-10,L.halfDepth+9,0.9),l=Q(-10*0.3,L.halfDepth+3,0.2);const pl=Q(10,L.halfDepth+5,0);try{game.teleport(pl.x,undefined,pl.z,0)}catch(x){}\ngame.cameraOverride=(dt,cam)=>{cam.position.copy(e);cam.lookAt(l);if(cam.fov!==60){cam.fov=60;cam.updateProjectionMatrix()}return true};}",
+  "settle": 6000,
+  "frames": 3
+ },
+ "hosp_feet": {
+  "eye": [
+   2300,
+   5,
+   -940
+  ],
+  "look": [
+   2300,
+   0,
+   -960
+  ],
+  "player": [
+   2300,
+   0,
+   -940
+  ],
+  "tod": 13,
+  "eval": "const T=game.THREE;const cv=game.police?.respawn?.civic; const st=cv?.site(\"hospital\",\"Bayside Medical Center\",{x:2416,z:-760}); cv?.ensure(st); const L=st&&st.lot; window.__hosp=L&&{x:L.x,z:L.z,h:L.heading,hd:L.halfDepth,hw:L.halfFront,base:L.base,built:!!st.built};\nif(L){const fx=Math.sin(L.heading),fz=Math.cos(L.heading),rx=Math.cos(L.heading),rz=-Math.sin(L.heading);const gy=L.base||0;const Q=(u,v,y)=>new T.Vector3(L.x+u*rx+v*fx,gy+y,L.z+u*rz+v*fz);\nconst e=Q(-10,L.halfDepth+9,0.9),l=Q(-10*0.3,L.halfDepth+3,0.2);const pl=Q(10,L.halfDepth+5,0);try{game.teleport(pl.x,undefined,pl.z,0)}catch(x){}\ngame.cameraOverride=(dt,cam)=>{cam.position.copy(e);cam.lookAt(l);if(cam.fov!==60){cam.fov=60;cam.updateProjectionMatrix()}return true};}",
+  "settle": 6000,
+  "frames": 3
+ }
+}

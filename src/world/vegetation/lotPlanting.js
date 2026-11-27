@@ -9,7 +9,8 @@
 import * as THREE from 'three';
 import { lots as houseLots } from '../setpieces/houses/lots.js';
 
-const ON = typeof location === 'undefined' || !/[?&]vegyards=0\b/.test(location.search);
+const ON =
+  typeof location === 'undefined' || !/[?&]vegyards=0\b/.test(location.search);
 const NEAR = 150,
   FAR = 400;
 const hh = (a, b, c) => {
@@ -27,8 +28,20 @@ const FOUND = [
   'hibiscus_shrub',
   'green_shrub',
 ]; // r8: no card-blob shrubs
-const CANOPY = ['poinciana_hd1', 'shade_tree', 'poinciana_hd2', 'rubber_fig', 'poinciana_hd3'];
-const UNDER = ['fern_clump', 'tropical_bed', 'fern_a', 'fern_b', 'tropical_bed'];
+const CANOPY = [
+  'poinciana_hd1',
+  'shade_tree',
+  'poinciana_hd2',
+  'rubber_fig',
+  'poinciana_hd3',
+];
+const UNDER = [
+  'fern_clump',
+  'tropical_bed',
+  'fern_a',
+  'fern_b',
+  'tropical_bed',
+];
 
 let _ray = null;
 function hitH(game, x, z) {
@@ -48,7 +61,11 @@ function hitH(game, x, z) {
   }
   if (!hit) return -1;
   const sh = hit.collider?.shape?.type;
-  if (sh === R.ShapeType.Cylinder || sh === R.ShapeType.Capsule || sh === R.ShapeType.Ball)
+  if (
+    sh === R.ShapeType.Cylinder ||
+    sh === R.ShapeType.Capsule ||
+    sh === R.ShapeType.Ball
+  )
     return -1; // trunks / poles
   return 20 - (hit.timeOfImpact ?? hit.toi ?? 20);
 }
@@ -69,7 +86,10 @@ export function plantable(game, x, z, tree = false) {
   } catch (er) {
     /* */
   }
-  if (/asphalt|sidewalk|pavers|tile|pier|wood|building/.test(sf) || (tree && /concrete/.test(sf)))
+  if (
+    /asphalt|sidewalk|pavers|tile|pier|wood|building/.test(sf) ||
+    (tree && /concrete/.test(sf))
+  )
     return false;
   for (const [dx, dz] of tree
     ? [
@@ -158,7 +178,9 @@ export function createLotPlanting(game) {
     // canopy trees in the back corners when the lot is thin on trees
     const cs = V.countryside,
       trees = cs?.treesNear
-        ? cs.treesNear(l.x, l.z, Math.max(hw, hd)).filter((q) => houseLots.at(q.x, q.z) === l)
+        ? cs
+            .treesNear(l.x, l.z, Math.max(hw, hd))
+            .filter((q) => houseLots.at(q.x, q.z) === l)
         : [];
     let nt = trees.length;
     for (const [k, [u, v]] of [
@@ -208,7 +230,8 @@ export function createLotPlanting(game) {
                   : r < 0.88
                     ? 'bougainvillea_hd'
                     : 'tropical_bed'; /* r8: real plants only (the Shrub 1 / Shrub 6 card blobs are out); the cheap filler is the 144-tri tropical leaf plant */ /* hedge runs mostly the light round shrub (244 tris; the dense green shrub is 14k) */
-        if (put(key, x, z, 1.0 + hh(id + li, k, 43) * 0.45)) taken.push([x, z, 0.5]);
+        if (put(key, x, z, 1.0 + hh(id + li, k, 43) * 0.45))
+          taken.push([x, z, 0.5]);
       }
     }
     // a canopy tree at a front corner, so the crown overhangs the street (Keys streets are tunnels of green)
@@ -241,7 +264,12 @@ export function createLotPlanting(game) {
           d = (q.palm ? 0.9 : 1.5) + hh(id, i * 7 + k, 23) * 1.6,
           x = q.x + Math.cos(a) * d,
           z = q.z + Math.sin(a) * d;
-        if (houseLots.at(x, z) !== l || !free(x, z, 0.6) || !plantable(game, x, z)) continue;
+        if (
+          houseLots.at(x, z) !== l ||
+          !free(x, z, 0.6) ||
+          !plantable(game, x, z)
+        )
+          continue;
         if (
           put(
             UNDER[((hh(id, i, 24 + k) * 31) | 0) % UNDER.length],

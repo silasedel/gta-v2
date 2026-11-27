@@ -188,7 +188,10 @@ const R = {
 };
 // voice-group flavor added to the start or end of a reply
 const TAGS = {
-  warm: { pre: ['Ay, ', 'Oh, ', 'Honey, ', ''], post: [' Bendiciones.', ' Okay?', ' Ha!', ''] },
+  warm: {
+    pre: ['Ay, ', 'Oh, ', 'Honey, ', ''],
+    post: [' Bendiciones.', ' Okay?', ' Ha!', ''],
+  },
   kreyol: {
     pre: ['Eh, ', 'Mezanmi, ', 'Cheri, ', ''],
     post: [' Bondye bon.', ' Wi.', " N'ap boule.", ''],
@@ -223,7 +226,12 @@ const TAGS = {
   },
 };
 const TIME = {
-  morning: ['Morning. ', 'Too early for this, but ', 'Before coffee? Okay. ', ''],
+  morning: [
+    'Morning. ',
+    'Too early for this, but ',
+    'Before coffee? Okay. ',
+    '',
+  ],
   afternoon: ['', 'In this heat? ', 'Lunch hour, so ', ''],
   evening: ['Evening. ', 'Long day, so ', '', "Sun's going down, "],
   night: ['At this hour? ', "It's late, but ", 'Night owl, huh? ', ''],
@@ -242,9 +250,21 @@ const PLAYER = {
     "Move, you're blocking the sidewalk.",
     'Who dressed you?',
   ],
-  area: ["What's this area like?", 'Anything good around here?', 'What do people do around here?'],
-  directions: ['Which way to {place}?', 'How do I get to {place}?', 'Is {place} near here?'],
-  threat: ['Give me your wallet.', 'Walk away before you get hurt.', 'You want problems?'],
+  area: [
+    "What's this area like?",
+    'Anything good around here?',
+    'What do people do around here?',
+  ],
+  directions: [
+    'Which way to {place}?',
+    'How do I get to {place}?',
+    'Is {place} near here?',
+  ],
+  threat: [
+    'Give me your wallet.',
+    'Walk away before you get hurt.',
+    'You want problems?',
+  ],
   bye: ['See you around.', 'Take care.', 'Later.'],
 };
 // follow-up openers when the player comes back within about 90 s (short-term memory, playtest P6)
@@ -265,7 +285,11 @@ const FOLLOW_UP = {
     "Lost again already? It's the way I pointed.",
     'Did you find it? No? Okay, listen this time.',
   ],
-  again: ['Hey, we just talked. What else?', "Back so soon? What's up?", 'Forgot something?'],
+  again: [
+    'Hey, we just talked. What else?',
+    "Back so soon? What's up?",
+    'Forgot something?',
+  ],
 };
 
 const OPTIONS = [
@@ -370,7 +394,13 @@ export function createTalk(game, people) {
   }
   function hourBand() {
     const h = (((game.timeOfDay ?? 14) % 24) + 24) % 24;
-    return h >= 5 && h < 11.5 ? 'morning' : h < 17.5 ? 'afternoon' : h < 21.5 ? 'evening' : 'night';
+    return h >= 5 && h < 11.5
+      ? 'morning'
+      : h < 17.5
+        ? 'afternoon'
+        : h < 21.5
+          ? 'evening'
+          : 'night';
   }
   function tierFor(ped) {
     const mem = memory.get(ped.identity.id);
@@ -385,13 +415,17 @@ export function createTalk(game, people) {
   function compose(ped, topic, vars) {
     const group = VOICE_GROUP[ped.identity.voice] || 'warm';
     const tier = tierFor(ped);
+    // a recorded reply in the person's own voice when the bank has one (src/audio/voice.v2.js plays it)
+    const voiced = game.voice?.reply(ped, topic, tier);
+    if (voiced) return voiced.text;
     const pool = R[topic][tier] || R[topic].neutral;
     // try combinations until one has not been said recently
     let text = '';
     for (let k = 0; k < 10; k++) {
       const core = pick(pool, '');
       const T = TAGS[group];
-      const pre = topic === 'greet' || topic === 'bye' ? pick(TIME[hourBand()], '') : '';
+      const pre =
+        topic === 'greet' || topic === 'bye' ? pick(TIME[hourBand()], '') : '';
       const tag = Math.random() < 0.6 ? pick(T.pre, '') : '';
       const post = Math.random() < 0.5 ? pick(T.post, '') : '';
       const lead = pre || tag;
@@ -445,9 +479,16 @@ export function createTalk(game, people) {
   }
   const compass = (dx, dz) => {
     const a = Math.atan2(dx, -dz); // x east, z south: north is -z
-    return ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'][
-      ((Math.round(a / (Math.PI / 4)) % 8) + 8) % 8
-    ];
+    return [
+      'north',
+      'northeast',
+      'east',
+      'southeast',
+      'south',
+      'southwest',
+      'west',
+      'northwest',
+    ][((Math.round(a / (Math.PI / 4)) % 8) + 8) % 8];
   };
 
   // ---------------------------------------------------------------- conversation flow
@@ -459,7 +500,12 @@ export function createTalk(game, people) {
   }
   function playerSays(text) {
     people.bubble?.(
-      { pos: game.player.position, look: { height: 1.8 }, active: true, isPlayer: true },
+      {
+        pos: game.player.position,
+        look: { height: 1.8 },
+        active: true,
+        isPlayer: true,
+      },
       text,
       2600,
     );
@@ -468,7 +514,11 @@ export function createTalk(game, people) {
   function itemOf(ped) {
     const acc = ped.look?.acc || [];
     const a = acc.find((x) => ITEM_WORD[x.kind]);
-    return a ? ITEM_WORD[a.kind] : ped.look?.cls === 'business' ? 'suit' : 'outfit';
+    return a
+      ? ITEM_WORD[a.kind]
+      : ped.look?.cls === 'business'
+        ? 'suit'
+        : 'outfit';
   }
 
   function start(ped) {
@@ -509,12 +559,17 @@ export function createTalk(game, people) {
     mem.talks++;
     mem.last = now;
     // someone who was just insulted does not stand around for a second round
-    if (opener && (mem.lastTopic === 'insult' || mem.lastTopic === 'threat') && since < 30) {
+    if (
+      opener &&
+      (mem.lastTopic === 'insult' || mem.lastTopic === 'threat') &&
+      since < 30
+    ) {
       convo.shortFuse = true;
       setTimeout(() => {
         if (convo?.ped === ped && !convo.out && convo.choices === 0) {
           end(
-            ped.identity.traits.temper > 0.6 && ped.identity.traits.courage > 0.45
+            ped.identity.traits.temper > 0.6 &&
+              ped.identity.traits.courage > 0.45
               ? 'swing'
               : 'leave',
           );
@@ -547,7 +602,9 @@ export function createTalk(game, people) {
       item: itemOf(ped),
       district: (() => {
         try {
-          return game.city?.districtAt?.(ped.pos.x, ped.pos.z) || 'this neighborhood';
+          return (
+            game.city?.districtAt?.(ped.pos.x, ped.pos.z) || 'this neighborhood'
+          );
         } catch (e) {
           return 'this neighborhood';
         }
@@ -603,10 +660,22 @@ export function createTalk(game, people) {
       mem.rude = true;
       mem.warm = 0;
       const brave = T.courage > 0.62 || (T.courage > 0.45 && T.temper > 0.65);
-      after(() => say(ped, compose(ped, brave ? 'threatBrave' : 'threatTimid', vars)), 0.7);
       after(
         () =>
-          end(brave ? (T.temper > 0.5 ? 'swing' : 'leave') : T.honesty > 0.4 ? 'call911' : 'flee'),
+          say(ped, compose(ped, brave ? 'threatBrave' : 'threatTimid', vars)),
+        0.7,
+      );
+      after(
+        () =>
+          end(
+            brave
+              ? T.temper > 0.5
+                ? 'swing'
+                : 'leave'
+              : T.honesty > 0.4
+                ? 'call911'
+                : 'flee',
+          ),
         2.0,
       );
     } else if (o.key === 'bye') {
@@ -645,7 +714,13 @@ export function createTalk(game, people) {
         ped.scream = true;
       } else if (outcome === 'call911') {
         ped.state = 'walk';
-        ped.pending = { react: 'call911', x: pp.x, z: pp.z, t: 0.6, src: 'threat' };
+        ped.pending = {
+          react: 'call911',
+          x: pp.x,
+          z: pp.z,
+          t: 0.6,
+          src: 'threat',
+        };
         ped.threat = { x: pp.x, z: pp.z };
       } else {
         ped.state = 'walk';
@@ -654,7 +729,11 @@ export function createTalk(game, people) {
       ped.idleStyle = null;
     }
     try {
-      game.emit?.('npcTalk', { phase: 'end', outcome, name: ped.identity?.name });
+      game.emit?.('npcTalk', {
+        phase: 'end',
+        outcome,
+        name: ped.identity?.name,
+      });
     } catch (e) {
       /* */
     }
@@ -679,11 +758,19 @@ export function createTalk(game, people) {
     const dx = ped.pos.x - pp.x;
     const dz = ped.pos.z - pp.z;
     const d = Math.hypot(dx, dz) || 1;
-    _mid.set((pp.x + ped.pos.x) / 2, Math.max(pp.y, ped.pos.y) + 1.55, (pp.z + ped.pos.z) / 2);
+    _mid.set(
+      (pp.x + ped.pos.x) / 2,
+      Math.max(pp.y, ped.pos.y) + 1.55,
+      (pp.z + ped.pos.z) / 2,
+    );
     // to the side of the line between them, a little back toward the player
     const sx = -dz / d;
     const sz = dx / d;
-    _pos.set(_mid.x + sx * 2.9 - (dx / d) * 0.9, _mid.y + 0.15, _mid.z + sz * 2.9 - (dz / d) * 0.9);
+    _pos.set(
+      _mid.x + sx * 2.9 - (dx / d) * 0.9,
+      _mid.y + 0.15,
+      _mid.z + sz * 2.9 - (dz / d) * 0.9,
+    );
     _m.lookAt(_pos, _mid, _up);
     _q.setFromRotationMatrix(_m);
     const e = convo.k * convo.k * (3 - 2 * convo.k);
@@ -705,7 +792,10 @@ export function createTalk(game, people) {
         if (o.isBone && /jaw/i.test(o.name)) ped._jaw.bone = o;
       });
     }
-    const open = Math.abs(Math.sin(t * 13.0)) * (0.5 + 0.5 * Math.sin(t * 3.1));
+    // a voiced line opens the jaw with its loudness; text-only lines keep the talking rhythm
+    const rhythm =
+      Math.abs(Math.sin(t * 13.0)) * (0.5 + 0.5 * Math.sin(t * 3.1));
+    const open = ped.voiceOn ? ped.voiceAmp || 0 : rhythm;
     if (ped._jaw.bone) ped._jaw.bone.rotation.x += open * 0.22;
     if (head) {
       head.rotation.x += open * 0.05 - 0.02;
@@ -746,10 +836,16 @@ export function createTalk(game, people) {
     losT = 0,
     losOK = true;
   const _lc = new THREE.Vector3(),
-    _le = new THREE.Vector3();
+    _le = new THREE.Vector3(),
+    talkPt = new THREE.Vector3();
   function nearestTalkable() {
     const P = game.player;
     if (!P?.position || P.state?.inVehicle) return null;
+    // no talk prompt over a cutscene or a scripted mission camera (it showed over the intro's robbery close-ups)
+    if (game.story?.cutscenes?.active || P.script?.cutscene || P.script?.lock)
+      return null;
+    // a story step that is a conversation (walk up to Dolores) owns talking: no second, different prompt
+    if (game.story?.active?.trigger?.talk) return null;
     const pp = P.position;
     const fx = Math.sin(P.heading || 0);
     const fz = Math.cos(P.heading || 0);
@@ -757,7 +853,17 @@ export function createTalk(game, people) {
     let bd = 3.2;
     for (const p of game.peds.list) {
       if (!p.active || p.dead || !p.identity || p.isCop) continue;
-      if (['flee', 'fight', 'down', 'dead', 'gettingUp', 'swim', 'cower'].includes(p.state))
+      if (
+        [
+          'flee',
+          'fight',
+          'down',
+          'dead',
+          'gettingUp',
+          'swim',
+          'cower',
+        ].includes(p.state)
+      )
         continue;
       const dx = p.pos.x - pp.x;
       const dz = p.pos.z - pp.z;
@@ -798,10 +904,21 @@ export function createTalk(game, people) {
         end('leave');
     }
     prompted = convo ? null : nearestTalkable();
-    if (prompted) {
+    // world prompt over the person's shoulder (src/ui/worldPrompt.js); the old bottom pill stays hidden
+    if (prompted && game.prompts) {
+      const ped = prompted;
+      game.prompts.set('talk', {
+        at: () => talkPt.set(ped.pos.x, ped.pos.y + 1.55, ped.pos.z),
+        rows: [{ key: 'U', label: `Talk to ${ped.identity.first}` }],
+        offset: [22, 0],
+        frame: true,
+      });
+      prompt.style.display = 'none';
+    } else if (prompted) {
       prompt.innerHTML = `<b>U</b>Talk to ${prompted.identity.first}`;
       prompt.style.display = 'block';
     } else {
+      game.prompts?.set('talk', null);
       prompt.style.display = 'none';
     }
   }

@@ -23,7 +23,11 @@
     TS = game.city.streamer?.tileSize || 200,
     c = W(0, 0);
   for (let i = Math.floor((c.x - R) / TS); i <= Math.floor((c.x + R) / TS); i++)
-    for (let j = Math.floor((c.z - R) / TS); j <= Math.floor((c.z + R) / TS); j++) {
+    for (
+      let j = Math.floor((c.z - R) / TS);
+      j <= Math.floor((c.z + R) / TS);
+      j++
+    ) {
       const t = D?.getTile?.(i, j);
       for (const b of t?.buildings || []) {
         const ring = b.rings?.[0];

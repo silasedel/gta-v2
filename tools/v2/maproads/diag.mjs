@@ -31,7 +31,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 600 }, async (b) => {
     await b.sleep(3500);
     console.log(
       'SHOT',
-      await b.screenshot(path.resolve('docs/v2/shots/maproads', `diag_${i++}.png`)),
+      await b.screenshot(
+        path.resolve('docs/v2/shots/maproads', `diag_${i++}.png`),
+      ),
     );
   }
 });

@@ -1,7 +1,8 @@
 // SOUTHLINE phone (Kestrel OS): original app icons and UI glyphs. Every shape here is drawn for this game; nothing is
 // traced from a real phone OS. App icons are a rounded-square tile (CSS gradient) with a white glyph on a 60x60 grid.
 
-const G = (body, vb = '0 0 60 60') => `<svg viewBox="${vb}" aria-hidden="true">${body}</svg>`;
+const G = (body, vb = '0 0 60 60') =>
+  `<svg viewBox="${vb}" aria-hidden="true">${body}</svg>`;
 
 // cog with n teeth, built once (no font glyph)
 function cogPath(cx, cy, rOut, rIn, n, hole) {
@@ -110,11 +111,17 @@ export const GLYPH = {
       S('M8 10.5V8a4 4 0 018 0v2.5', 2.2),
   ),
   snow: U(
-    S('M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6.5l2.5-2M9.5 19.5L12 17.5l2.5 2', 1.8),
+    S(
+      'M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6.5l2.5-2M9.5 19.5L12 17.5l2.5 2',
+      1.8,
+    ),
   ),
   check: U(S('M5 12.5l4.5 4.5L19 7.5', 2.6)),
   backspace: U(
-    S('M9 5h10.5A1.5 1.5 0 0121 6.5v11a1.5 1.5 0 01-1.5 1.5H9L3 12zM11.5 9.5l5 5M16.5 9.5l-5 5', 2),
+    S(
+      'M9 5h10.5A1.5 1.5 0 0121 6.5v11a1.5 1.5 0 01-1.5 1.5H9L3 12zM11.5 9.5l5 5M16.5 9.5l-5 5',
+      2,
+    ),
   ),
   pin: U(
     '<path fill="currentColor" d="M12 2.5a6.5 6.5 0 016.5 6.5c0 4.9-6.5 12.5-6.5 12.5S5.5 13.9 5.5 9A6.5 6.5 0 0112 2.5zm0 4a2.5 2.5 0 100 5 2.5 2.5 0 000-5z"/>',
@@ -135,8 +142,15 @@ export const GLYPH = {
   camera: U(
     '<path fill="currentColor" d="M8.5 4.5h7l1.5 2.5h2.5A2.5 2.5 0 0122 9.5v8a2.5 2.5 0 01-2.5 2.5h-15A2.5 2.5 0 012 17.5v-8A2.5 2.5 0 014.5 7H7zM12 9.5a4 4 0 100 8 4 4 0 000-8z"/>',
   ),
-  flip: U(S('M4 10a8 8 0 0114.5-3.5L20 8M20 4v4h-4M20 14a8 8 0 01-14.5 3.5L4 16M4 20v-4h4', 1.9)),
-  map: U(S('M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2zM9 4.5v13M15 6.5v13', 1.8)),
+  flip: U(
+    S(
+      'M4 10a8 8 0 0114.5-3.5L20 8M20 4v4h-4M20 14a8 8 0 01-14.5 3.5L4 16M4 20v-4h4',
+      1.9,
+    ),
+  ),
+  map: U(
+    S('M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2zM9 4.5v13M15 6.5v13', 1.8),
+  ),
   star: U(
     '<path fill="currentColor" d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8l-5.6 3.2 1.3-6.3L2.9 9.4l6.4-.7z"/>',
   ),
@@ -144,7 +158,10 @@ export const GLYPH = {
     '<path fill="currentColor" d="M12 20.5S3.5 15 3.5 9A4.5 4.5 0 0112 6.6 4.5 4.5 0 0120.5 9c0 6-8.5 11.5-8.5 11.5z"/>',
   ),
   heartLine: U(
-    S('M12 20.5S3.5 15 3.5 9A4.5 4.5 0 0112 6.6 4.5 4.5 0 0120.5 9c0 6-8.5 11.5-8.5 11.5z', 1.9),
+    S(
+      'M12 20.5S3.5 15 3.5 9A4.5 4.5 0 0112 6.6 4.5 4.5 0 0120.5 9c0 6-8.5 11.5-8.5 11.5z',
+      1.9,
+    ),
   ),
   face: U(
     S(
@@ -152,7 +169,9 @@ export const GLYPH = {
       1.8,
     ),
   ),
-  shield: U(S('M12 3l7.5 3v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6z', 1.9)),
+  shield: U(
+    S('M12 3l7.5 3v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6z', 1.9),
+  ),
   sun: U(
     '<circle cx="12" cy="12" r="4.4" fill="currentColor"/>' +
       S(
@@ -160,7 +179,9 @@ export const GLYPH = {
         1.9,
       ),
   ),
-  moon: U('<path fill="currentColor" d="M14.5 3a8.8 8.8 0 106.6 13.9A7.4 7.4 0 0114.5 3z"/>'),
+  moon: U(
+    '<path fill="currentColor" d="M14.5 3a8.8 8.8 0 106.6 13.9A7.4 7.4 0 0114.5 3z"/>',
+  ),
   cloud: U(
     '<path fill="currentColor" d="M7.5 19a4.5 4.5 0 01-.4-9 6.3 6.3 0 0112.1 1.6A3.8 3.8 0 0118.5 19z"/>',
   ),
@@ -195,7 +216,9 @@ export const GLYPH = {
   ticket: U(
     '<path fill="currentColor" d="M3 7a2 2 0 012-2h14a2 2 0 012 2v2.5a2.5 2.5 0 000 5V17a2 2 0 01-2 2H5a2 2 0 01-2-2v-2.5a2.5 2.5 0 000-5zm6 1v1.6h1.6V8zm0 3.2v1.6h1.6v-1.6zm0 3.2V16h1.6v-1.6z"/>',
   ),
-  cross: U('<path fill="currentColor" d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z"/>'),
+  cross: U(
+    '<path fill="currentColor" d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z"/>',
+  ),
   coins: U(
     '<ellipse cx="9" cy="7" rx="6" ry="2.6" fill="currentColor"/><path fill="currentColor" d="M3 8.6c1.1 1.2 3.4 2 6 2s4.9-.8 6-2V11c0 1.4-2.7 2.6-6 2.6S3 12.4 3 11zM3 13.3c1.1 1.2 3.4 2 6 2 .6 0 1.2 0 1.8-.1-.2.5-.3 1-.3 1.6v.7c-.5.1-1 .1-1.5.1-3.3 0-6-1.2-6-2.6z"/><circle cx="16.5" cy="16.5" r="5" fill="currentColor"/>',
   ),
@@ -225,12 +248,16 @@ export const GLYPH = {
   info: U(
     '<circle cx="12" cy="12" r="9.3" fill="currentColor"/><path fill="var(--tile-ink,#fff)" d="M11 10.5h2V17h-2zM12 6.4a1.3 1.3 0 110 2.6 1.3 1.3 0 010-2.6z"/>',
   ),
-  moonSmall: U('<path fill="currentColor" d="M13.5 4.5a7.5 7.5 0 106 11.9 6.3 6.3 0 01-6-11.9z"/>'),
+  moonSmall: U(
+    '<path fill="currentColor" d="M13.5 4.5a7.5 7.5 0 106 11.9 6.3 6.3 0 01-6-11.9z"/>',
+  ),
   speaker: U(
     '<path fill="currentColor" d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z"/>' +
       S('M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11', 1.8),
   ),
-  cursor: U('<path fill="currentColor" d="M6 3.5l12 8.4-5.2 1.1 3 5.9-2.4 1.2-3-5.9L6.5 17.8z"/>'),
+  cursor: U(
+    '<path fill="currentColor" d="M6 3.5l12 8.4-5.2 1.1 3 5.9-2.4 1.2-3-5.9L6.5 17.8z"/>',
+  ),
   paint: U(
     '<circle cx="12" cy="12" r="9" fill="currentColor"/><circle cx="8.3" cy="10" r="1.7" fill="var(--tile-ink,#fff)"/><circle cx="12" cy="7.5" r="1.7" fill="var(--tile-ink,#fff)"/><circle cx="15.8" cy="10" r="1.7" fill="var(--tile-ink,#fff)"/>',
   ),
@@ -272,10 +299,15 @@ export function categoryLook(e) {
   if (c === 'wire') return ['send', '#5b6cff'];
   if (c === 'transfer')
     return [
-      /deposit/.test(m) ? 'deposit' : /withdraw/.test(m) ? 'withdraw' : 'transfer',
+      /deposit/.test(m)
+        ? 'deposit'
+        : /withdraw/.test(m)
+          ? 'withdraw'
+          : 'transfer',
       '#7c8494',
     ];
-  if (c === 'wages' || c === 'jobs' || c === 'income') return ['briefcase', '#1fae64'];
+  if (c === 'wages' || c === 'jobs' || c === 'income')
+    return ['briefcase', '#1fae64'];
   if (c === 'tips') return ['coins', '#1fae64'];
   if (c === 'business') return ['store', '#d9822b'];
   if (c === 'fines' || c === 'court') return ['ticket', '#e5484d'];

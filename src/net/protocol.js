@@ -223,7 +223,10 @@ export class Reader {
     return v;
   }
   ri24() {
-    const u = this.u8[this.o] | (this.u8[this.o + 1] << 8) | (this.u8[this.o + 2] << 16);
+    const u =
+      this.u8[this.o] |
+      (this.u8[this.o + 1] << 8) |
+      (this.u8[this.o + 2] << 16);
     this.o += 3;
     return (u << 8) >> 8;
   }

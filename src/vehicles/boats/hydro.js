@@ -158,7 +158,8 @@ export function hydroStep(b, dt, env) {
         // sideways resistance (hull frame lateral axis), proportional to how wet the point is
         const wetK = clamp(depth / Math.max(0.05, t.draft * 0.5), 0, 1.5);
         const vl = vx * _r.x + vy * _r.y + vz * _r.z;
-        const fl = -q.m * (1.25 * vl + 0.32 * vl * Math.abs(vl)) * q.lat * latK * wetK;
+        const fl =
+          -q.m * (1.25 * vl + 0.32 * vl * Math.abs(vl)) * q.lat * latK * wetK;
         fx += _r.x * fl;
         fy += _r.y * fl;
         fz += _r.z * fl;
@@ -180,12 +181,19 @@ export function hydroStep(b, dt, env) {
           ny = 1 / nl,
           nz = -sz / nl;
         const vn = vx * nx + vy * ny + vz * nz;
-        const N = Math.max(0, GK * pen * ny - 2 * 0.7 * Math.sqrt(GK * q.m) * vn);
+        const N = Math.max(
+          0,
+          GK * pen * ny - 2 * 0.7 * Math.sqrt(GK * q.m) * vn,
+        );
         if (N > 0) {
           // Coulomb friction from the surface + plowing: the deeper the bottom digs into sand / mud, the harder it drags
           const mu =
             env.mu(gk, wetK, Math.hypot(lv.x, lv.z)) +
-            Math.min(0.5, pen * (gk === 'sand' || gk === 'mud' || gk === 'marsh' ? 2.2 : 1.0));
+            Math.min(
+              0.5,
+              pen *
+                (gk === 'sand' || gk === 'mud' || gk === 'marsh' ? 2.2 : 1.0),
+            );
           const tx = vx - vn * nx,
             ty = vy - vn * ny,
             tz = vz - vn * nz,

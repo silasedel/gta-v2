@@ -25,7 +25,11 @@ export const FAMILIES = {
     era: '1920s Mediterranean Revival',
     where: 'bay islands, residential streets',
   },
-  villa: { maker: 'Tidewater Modern', era: '2000s modern villa', where: 'bay islands waterfront' },
+  villa: {
+    maker: 'Tidewater Modern',
+    era: '2000s modern villa',
+    where: 'bay islands waterfront',
+  },
   cottage: {
     maker: 'Conch Carpenters Co.',
     era: 'frame vernacular',
@@ -41,7 +45,11 @@ export const FAMILIES = {
     era: '1990s spandrel glass',
     where: 'Brickell, Downtown towers',
   },
-  cwMeridian: { maker: 'Meridian Systems', era: '1980s bronze glass', where: 'Downtown towers' },
+  cwMeridian: {
+    maker: 'Meridian Systems',
+    era: '1980s bronze glass',
+    where: 'Downtown towers',
+  },
   cwAtlas: {
     maker: 'Atlas Unitized',
     era: '2010s low-iron glass',
@@ -52,7 +60,11 @@ export const FAMILIES = {
     era: '2000s condo tower',
     where: 'Edgewater, Brickell, South of Fifth',
   },
-  precast: { maker: 'Stanton Precast', era: '1970s precast grid office', where: 'Downtown' },
+  precast: {
+    maker: 'Stanton Precast',
+    era: '1970s precast grid office',
+    where: 'Downtown',
+  },
   ribbonOffice: {
     maker: 'Kessler-Dade Engineers',
     era: '1960s ribbon-window office',
@@ -83,36 +95,74 @@ export const FAMILIES = {
     era: 'concrete tilt-up warehouse',
     where: 'port, industrial',
   },
-  artLoft: { maker: 'Second Avenue Lofts', era: 'painted masonry warehouse', where: 'Wynwood' },
-  parkade: { maker: 'ParkRite Structures', era: 'precast parking deck', where: 'everywhere' },
+  artLoft: {
+    maker: 'Second Avenue Lofts',
+    era: 'painted masonry warehouse',
+    where: 'Wynwood',
+  },
+  parkade: {
+    maker: 'ParkRite Structures',
+    era: 'precast parking deck',
+    where: 'everywhere',
+  },
+  keysShop: {
+    maker: 'Overseas Highway Builders',
+    era: '1950s-80s Keys commercial vernacular',
+    where: 'Key Largo, Marathon, Key West, Homestead, Clewiston',
+  },
 };
+// polish r4 (Nov 20, user: the Keys town shops, e.g. the Conch Stop, are plain boxes): low commercial buildings in the Keys and
+// the old South Florida towns get their own family: board siding or rough stucco in sun-faded island colors, framed windows
+// with Bahama shutters and sills, drip stains, a parapet in the wall finish with a metal coping (tilebuild keysParapet).
+// ?keysshop=0 = old (the generic deco / office families: painted brick, precast, gravel-faced parapet).
+const KEYS_SHOP = !(
+  typeof location !== 'undefined' && /[?&]keysshop=0\b/.test(location.search)
+);
+const KEYS_TOWN =
+  /Key Largo|Key West|Marathon|Islamorada|Florida Keys|Tavernier|Big Pine|Homestead|Florida City|Everglades City|Clewiston|Okeechobee/;
+const ISLAND = [
+  0xbfe0d4, 0xf0cbbd, 0xf3e3a8, 0xbcd8e6, 0xe9b39c, 0xe3ebcb, 0xd8cce4,
+  0xf4f1e8, 0x9fd0cc, 0xf0c890, 0xc9e3c0, 0xf6e7d2,
+];
+const ISLAND_TRIM = [
+  0xf6f3ea, 0xf6f3ea, 0xf2efe4, 0xf6f3ea, 0xe8e4d8, 0x2f6f6a, 0x3c5a7a,
+];
 
 // r2-art: sun-faded Miami palettes (real stucco paint after years of sun: pale coral / aqua / butter only on deco, saturation
 // capped, value varies more than hue); the old candy pastels and vivid primaries read as a cartoon
 const PASTEL = [
-  0xf1cfc2, 0xc4e2da, 0xf3e4bc, 0xdcd3e2, 0xf1d6bc, 0xd3e3c8, 0xcadde6, 0xecccc6, 0xf6efe4,
-  0xfbf1da, 0xe9d5dc, 0xcde4df, 0xf2dcc4, 0xd9e3ea,
+  0xf1cfc2, 0xc4e2da, 0xf3e4bc, 0xdcd3e2, 0xf1d6bc, 0xd3e3c8, 0xcadde6,
+  0xecccc6, 0xf6efe4, 0xfbf1da, 0xe9d5dc, 0xcde4df, 0xf2dcc4, 0xd9e3ea,
 ];
 const WARM = [
-  0xf4e4c8, 0xf2d6b0, 0xfbefe0, 0xe8cca8, 0xfbf0d8, 0xe9c4a4, 0xdcb094, 0xf0dca0, 0xead2c0,
-  0xd9b99a,
+  0xf4e4c8, 0xf2d6b0, 0xfbefe0, 0xe8cca8, 0xfbf0d8, 0xe9c4a4, 0xdcb094,
+  0xf0dca0, 0xead2c0, 0xd9b99a,
 ];
-const CONDO = [0xf2efe8, 0xe9e4da, 0xe4d8c4, 0xd9cbb4, 0xcfc6b8, 0xdedad2, 0xc9c2b4, 0xeae2d0];
+const CONDO = [
+  0xf2efe8, 0xe9e4da, 0xe4d8c4, 0xd9cbb4, 0xcfc6b8, 0xdedad2, 0xc9c2b4,
+  0xeae2d0,
+];
 const WHITES = [0xf6f4ee, 0xeeeae0, 0xe6e8ea, 0xf2efe6, 0xdfe3e6, 0xf8f6f0];
 const OFFICE = [
-  0xf2ece2, 0xe8d2b4, 0xd8cfc0, 0xcfdce6, 0xefe0c8, 0xd9c4b4, 0xc9c4ba, 0xe6b8a0, 0xc8d8c8,
-  0xbfc6cc, 0xd8c8e0, 0xb9b2a6,
+  0xf2ece2, 0xe8d2b4, 0xd8cfc0, 0xcfdce6, 0xefe0c8, 0xd9c4b4, 0xc9c4ba,
+  0xe6b8a0, 0xc8d8c8, 0xbfc6cc, 0xd8c8e0, 0xb9b2a6,
 ];
 const VIVID = [
-  0xd8a670, 0x6a9f99, 0xcf8f80, 0xdcc680, 0x86a2bf, 0xa3bf92, 0xc493a8, 0xd6a08a, 0x84b5c2,
-  0xab9bbe, 0xd6bc92, 0x92b8a8,
+  0xd8a670, 0x6a9f99, 0xcf8f80, 0xdcc680, 0x86a2bf, 0xa3bf92, 0xc493a8,
+  0xd6a08a, 0x84b5c2, 0xab9bbe, 0xd6bc92, 0x92b8a8,
 ]; // weathered Caribbean colors, not primaries
-const METAL = [0xb8c4c8, 0xd8d4c8, 0x9fb0b8, 0xc8b89a, 0xa8b8a0, 0xd0d0d0, 0x8fa8c0, 0xc4a890];
-const ACCENT = [
-  0xffffff, 0x4f8a86, 0xc98e98, 0x6aa6a2, 0xd6b870, 0x46566e, 0xb06c5c, 0x6e6482, 0x416e5e,
-  0x2b2d33, 0xe8e2d4, 0x9a6c42,
+const METAL = [
+  0xb8c4c8, 0xd8d4c8, 0x9fb0b8, 0xc8b89a, 0xa8b8a0, 0xd0d0d0, 0x8fa8c0,
+  0xc4a890,
 ];
-const DOORS = [0x7a2e2a, 0x1f4e5a, 0x2d5a34, 0x3a3f5c, 0x6b4a2a, 0xe8e2d4, 0x1e1e20, 0xb5892a];
+const ACCENT = [
+  0xffffff, 0x4f8a86, 0xc98e98, 0x6aa6a2, 0xd6b870, 0x46566e, 0xb06c5c,
+  0x6e6482, 0x416e5e, 0x2b2d33, 0xe8e2d4, 0x9a6c42,
+];
+const DOORS = [
+  0x7a2e2a, 0x1f4e5a, 0x2d5a34, 0x3a3f5c, 0x6b4a2a, 0xe8e2d4, 0x1e1e20,
+  0xb5892a,
+];
 
 const hash = (n) => {
   let x = Math.imul(n | 0, 2654435761) ^ (n >>> 13);
@@ -131,15 +181,30 @@ export function buildingStyle(b, ctx, salt = 0) {
     tower = h > 45,
     small = (b.area || 200) < 260;
   let fam;
-  if (style === 'warehouse')
+  if (
+    KEYS_SHOP &&
+    KEYS_TOWN.test(district) &&
+    !tower &&
+    (h || 0) < 14 &&
+    style !== 'warehouse' &&
+    style !== 'house' &&
+    style !== 'glass' &&
+    b.style !== 'garage' &&
+    !/parking|garage/.test(b.kind || '')
+  )
+    fam = 'keysShop';
+  else if (style === 'warehouse')
     fam = /Wynwood|Midtown|Design/.test(district)
       ? 'artLoft'
       : R(1) < 0.55
         ? 'steelShed'
         : 'tiltUp';
-  else if (b.style === 'garage' || /parking|garage/.test(b.kind || '')) fam = 'parkade';
+  else if (b.style === 'garage' || /parking|garage/.test(b.kind || ''))
+    fam = 'parkade';
   else if (style === 'glass')
-    fam = ['cwHalvor', 'cwBrisa', 'cwMeridian', 'cwAtlas'][pickI([0, 1, 2, 3], R(1))];
+    fam = ['cwHalvor', 'cwBrisa', 'cwMeridian', 'cwAtlas'][
+      pickI([0, 1, 2, 3], R(1))
+    ];
   else if (style === 'band')
     fam =
       tower && /residential|business|beach|nightlife/.test(zone)
@@ -241,7 +306,9 @@ export function buildingStyle(b, ctx, salt = 0) {
         S.sill = 0.38;
         S.bits |= BIT.surround;
       }
-      S.profile = /beach|nightlife/.test(zone) ? PROFILE.hotel : PROFILE.residential;
+      S.profile = /beach|nightlife/.test(zone)
+        ? PROFILE.hotel
+        : PROFILE.residential;
       S.glass = one([GLASS.clear, GLASS.teal, GLASS.gray, GLASS.green], 15);
       S.ledges = R(16) < 0.7;
       S.parapet = R(17) < 0.6 ? 'zig' : 'flat';
@@ -337,7 +404,10 @@ export function buildingStyle(b, ctx, salt = 0) {
       S.winH = 0.48 + R(8) * 0.08;
       S.sill = 0.3;
       S.bits |=
-        BIT.vsplit | BIT.surround | (R(9) < 0.6 ? BIT.shutters : 0) | (R(10) < 0.4 ? BIT.ac : 0);
+        BIT.vsplit |
+        BIT.surround |
+        (R(9) < 0.6 ? BIT.shutters : 0) |
+        (R(10) < 0.4 ? BIT.ac : 0);
       S.roof = WL.roofMetal;
       S.hip = true;
       S.parapet = 'none';
@@ -402,8 +472,14 @@ export function buildingStyle(b, ctx, salt = 0) {
       S.winW = 0.76 + R(7) * 0.16;
       S.winH = 0.7 + R(8) * 0.1;
       S.sill = 0.05;
-      S.bits = BIT.vsplit | (R(9) < 0.6 ? BIT.darkFrame : 0) | (R(10) < 0.3 ? BIT.spandrel : 0);
-      S.glass = one([GLASS.blue, GLASS.green, GLASS.gray, GLASS.teal, GLASS.clear], 11);
+      S.bits =
+        BIT.vsplit |
+        (R(9) < 0.6 ? BIT.darkFrame : 0) |
+        (R(10) < 0.3 ? BIT.spandrel : 0);
+      S.glass = one(
+        [GLASS.blue, GLASS.green, GLASS.gray, GLASS.teal, GLASS.clear],
+        11,
+      );
       S.reflect = 0.3 + R(12) * 0.2;
       S.roof = WL.roofGravel;
       break;
@@ -414,14 +490,16 @@ export function buildingStyle(b, ctx, salt = 0) {
       S.winW = 0.52 + R(7) * 0.2;
       S.winH = 0.5 + R(8) * 0.14;
       S.sill = 0.26;
-      S.bits = BIT.pilaster | BIT.darkFrame | (R(9) < 0.4 ? BIT.belt : 0) | BIT.grime;
+      S.bits =
+        BIT.pilaster | BIT.darkFrame | (R(9) < 0.4 ? BIT.belt : 0) | BIT.grime;
       S.glass = one([GLASS.bronze, GLASS.gray, GLASS.dark], 10);
       S.reflect = 0.4;
       S.profile = PROFILE.office;
       break;
     case 'ribbonOffice':
       S.layer = one([WL.concrete, WL.precast, WL.tile, WL.stucco], 2);
-      /* r2-art: the loud rectangular facade-tile scan retired from offices */ S.type = WIN.ribbon;
+      /* r2-art: the loud rectangular facade-tile scan retired from offices */ S.type =
+        WIN.ribbon;
       S.bayW = 3.0 + R(5) * 1.4;
       S.floorH = 3.4 + R(6) * 0.4;
       S.winW = 1;
@@ -466,7 +544,10 @@ export function buildingStyle(b, ctx, salt = 0) {
       break;
     case 'calleRow':
       pal = VIVID;
-      S.layer = one([WL.plaster, WL.stucco, WL.stuccoRough, WL.plasterWorn, WL.cmu], 2);
+      S.layer = one(
+        [WL.plaster, WL.stucco, WL.stuccoRough, WL.plasterWorn, WL.cmu],
+        2,
+      );
       S.bayW = 3.0 + R(5) * 1.0;
       S.floorH = 3.2 + R(6) * 0.4;
       S.winW = 0.4 + R(7) * 0.2;
@@ -479,6 +560,31 @@ export function buildingStyle(b, ctx, salt = 0) {
         (R(12) < 0.3 ? BIT.surround : 0) |
         (R(13) < 0.25 ? BIT.shutters : 0);
       S.parapet = R(14) < 0.5 ? 'flat' : 'cornice';
+      break;
+    case 'keysShop':
+      pal = ISLAND;
+      // (not stuccoRough / plaster: the facade shader rusticates those into stone courses up to 4.35 m, the whole shop)
+      S.layer = one([WL.siding, WL.siding, WL.stucco, WL.stucco, WL.stucco], 2); // (plasterWorn's big dark patches read as camouflage at shop scale)
+      S.bayW = 2.7 + R(5) * 0.8;
+      S.floorH = 3.2 + R(6) * 0.3;
+      S.winW = 0.4 + R(7) * 0.12;
+      S.winH = 0.5 + R(8) * 0.08;
+      S.sill = 0.26;
+      S.bits |=
+        BIT.surround |
+        (R(9) < 0.5 ? BIT.vsplit : BIT.cross) |
+        ((h || 0) > 7.5 && R(10) < 0.6 ? BIT.shutters : 0) | // painted shutters crowd the tall single-storey shop windows
+        (R(11) < 0.25 ? BIT.jalousie : 0) |
+        (R(12) < 0.3 ? BIT.ac : 0) |
+        BIT.grime;
+      S.glass = one([GLASS.clear, GLASS.teal, GLASS.clear, GLASS.green], 13);
+      S.reflect = 0.18;
+      S.profile = PROFILE.retail;
+      S.roof = one([WL.roofCoat, WL.roofCoat, WL.roofMetal], 14);
+      S.parapet = 'keys';
+      S.door = { solid: R(15) < 0.5 };
+      ai = -1;
+      S.accentHex = ISLAND_TRIM[pickI(ISLAND_TRIM, R(16))];
       break;
     case 'steelShed':
       pal = METAL;
@@ -546,25 +652,37 @@ export function buildingStyle(b, ctx, salt = 0) {
     const keep =
       fam === 'decoStream' || fam === 'decoMed'
         ? 0.6
-        : fam === 'calleRow' || fam === 'artLoft' || fam === 'cottage'
+        : fam === 'calleRow' ||
+            fam === 'artLoft' ||
+            fam === 'cottage' ||
+            fam === 'keysShop'
           ? 0.52
           : 0.42;
     S.tint.setHSL(hsl.h, hsl.s * keep, Math.min(hsl.l, 0.86));
   }
-  S.accent = new THREE.Color(ACCENT[ai] ?? METAL[ai % METAL.length]);
+  S.accent = new THREE.Color(
+    S.accentHex ?? ACCENT[ai] ?? METAL[ai % METAL.length],
+  );
   if (S.accent.getHex() === S.tint.getHex())
     S.accent.offsetHSL(0.5, 0, S.accent.getHSL({}).l > 0.6 ? -0.3 : 0.25);
   if (S.door) S.door.color = new THREE.Color(DOORS[pickI(DOORS, R(21))]);
-  S.roofTint = [0xffffff, 0xe8e4dc, 0xd8d8d8, 0xf2ede2][pickI([0, 1, 2, 3], R(22))];
+  S.roofTint = [0xffffff, 0xe8e4dc, 0xd8d8d8, 0xf2ede2][
+    pickI([0, 1, 2, 3], R(22))
+  ];
   if (S.roof === WL.roofTile)
-    S.roofTint = [0xffffff, 0xe6cfc0, 0xd2bfb0, 0xf0d8c4, 0xbca89a, 0xdcc8bc, 0xc8b4a4][
-      pickI([0, 1, 2, 3, 4, 5, 6], R(23))
-    ]; // sun-faded, weathered and newer clay tile
+    S.roofTint = [
+      0xffffff, 0xe6cfc0, 0xd2bfb0, 0xf0d8c4, 0xbca89a, 0xdcc8bc, 0xc8b4a4,
+    ][pickI([0, 1, 2, 3, 4, 5, 6], R(23))]; // sun-faded, weathered and newer clay tile
   // the rough side of town (Overtown, Liberty City: CONVENTIONS "Rough district"): worn paint and block walls, grime, window AC
   // units, security bars, roll-down shutters on the ground floor, rusty metal roofs; abandoned buildings are boarded up and dark.
   // Same condition rule as bldmodels.js (hash of the id + 6101 < 0.18 = abandoned)
-  if (/Overtown|Liberty City/.test(district) && !tower && S.type !== WIN.curtain) {
-    const cond = hash(((b.id | 0) % 2147483647) + 6101) < 0.18 ? 'abandoned' : 'rundown';
+  if (
+    /Overtown|Liberty City/.test(district) &&
+    !tower &&
+    S.type !== WIN.curtain
+  ) {
+    const cond =
+      hash(((b.id | 0) % 2147483647) + 6101) < 0.18 ? 'abandoned' : 'rundown';
     S.cond = cond;
     S.layer = one(
       [
@@ -593,13 +711,21 @@ export function buildingStyle(b, ctx, salt = 0) {
     if (R(34) < (cond === 'abandoned' ? 0.9 : 0.5)) S.gfType = WIN.roller;
     const hsl = {};
     S.tint.getHSL(hsl);
-    S.tint.setHSL(hsl.h, hsl.s * 0.75, hsl.l * (cond === 'abandoned' ? 0.72 : 0.84));
+    S.tint.setHSL(
+      hsl.h,
+      hsl.s * 0.75,
+      hsl.l * (cond === 'abandoned' ? 0.72 : 0.84),
+    );
     S.accent = new THREE.Color(
-      [0x8a8f92, 0x6f6a62, 0x9a7a5a, 0x5a6066, 0x7d6f60][pickI([0, 1, 2, 3, 4], R(35))],
+      [0x8a8f92, 0x6f6a62, 0x9a7a5a, 0x5a6066, 0x7d6f60][
+        pickI([0, 1, 2, 3, 4], R(35))
+      ],
     ); // galvanized / rusty shutters and trim
     S.roof = S.hip ? WL.roofMetal : WL.roofGravel;
     S.roofTint = S.hip
-      ? [0xc4a088, 0x9c9c9a, 0xb4a690, 0x8e877c, 0xa89078][pickI([0, 1, 2, 3, 4], R(36))]
+      ? [0xc4a088, 0x9c9c9a, 0xb4a690, 0x8e877c, 0xa89078][
+          pickI([0, 1, 2, 3, 4], R(36))
+        ]
       : 0xb8b2a8; // rusty, galvanized, faded metal S.neon = false; S.profile = PROFILE.residential; S.glass = GLASS.gray; S.reflect = 0.1;
   }
   if (S.bits & BIT.ac) {
@@ -646,7 +772,9 @@ export function podiumStyle(S, b, zone) {
     P.bits = BIT.darkFrame | (R(5) < 0.5 ? BIT.pilaster : 0);
     P.profile = zone === 'residential' ? PROFILE.residential : PROFILE.office;
     P.tint = new THREE.Color(
-      P.layer === WL.marble || P.layer === WL.granite ? 0xffffff : OFFICE[pickI(OFFICE, R(6))],
+      P.layer === WL.marble || P.layer === WL.granite
+        ? 0xffffff
+        : OFFICE[pickI(OFFICE, R(6))],
     );
   }
   P.sig = S.sig + '|pod' + P.type + P.layer;
@@ -673,7 +801,10 @@ export function groundStyle(S, shops, tower) {
     G.reflect = 0.1;
     G.glass = GLASS.clear;
     G.bits = S.bits & BIT.darkFrame;
-    G.accent = S.tint.clone().multiplyScalar(0.55).lerp(new THREE.Color(0x2b2d33), 0.45);
+    G.accent = S.tint
+      .clone()
+      .multiplyScalar(0.55)
+      .lerp(new THREE.Color(0x2b2d33), 0.45);
   } else if (tower || S.type === WIN.curtain) {
     G.type = WIN.storefront;
     G.winW = 0.94;

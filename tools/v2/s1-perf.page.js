@@ -30,19 +30,36 @@
         (nm(o) || nm(o.parent) || o.type).replace(/[0-9]+/g, '#').slice(0, 40)
       );
     }
-    return c.name || c.userData?.name || c.type + ':' + (c.children[0]?.name || '');
+    return (
+      c.name || c.userData?.name || c.type + ':' + (c.children[0]?.name || '')
+    );
   }
   function groupOf(o) {
     let g = top.get(o);
     if (!g) {
-      g = label(o) + (o.isSkinnedMesh ? ' [skin]' : o.isInstancedMesh ? ' [inst]' : '');
+      g =
+        label(o) +
+        (o.isSkinnedMesh ? ' [skin]' : o.isInstancedMesh ? ' [inst]' : '');
       top.set(o, g);
     }
     return g;
   }
-  const st = { on: false, inShadow: false, frames: 0, groups: {}, renderCalls: 0 };
+  const st = {
+    on: false,
+    inShadow: false,
+    frames: 0,
+    groups: {},
+    renderCalls: 0,
+  };
   const rbd = r.renderBufferDirect;
-  r.renderBufferDirect = function (camera, sc, geometry, material, object, group) {
+  r.renderBufferDirect = function (
+    camera,
+    sc,
+    geometry,
+    material,
+    object,
+    group,
+  ) {
     if (!st.on) return rbd.apply(this, arguments);
     const t = performance.now();
     rbd.apply(this, arguments);
@@ -208,7 +225,9 @@
       if (gl.getQueryParameter(p.q, gl.QUERY_RESULT_AVAILABLE)) {
         if (!gl.getParameter(ext.GPU_DISJOINT_EXT)) {
           const fr = (segRes[p.f] ||= {});
-          fr[p.label] = (fr[p.label] || 0) + gl.getQueryParameter(p.q, gl.QUERY_RESULT) / 1e6;
+          fr[p.label] =
+            (fr[p.label] || 0) +
+            gl.getQueryParameter(p.q, gl.QUERY_RESULT) / 1e6;
         }
         gl.deleteQuery(p.q);
         segQ.splice(i, 1);
@@ -252,7 +271,8 @@
     } finally {
       const d = r.info.programs.length - n0;
       if (d > 0 && st.renderProgs.length < 200)
-        for (const p of r.info.programs.slice(n0)) st.renderProgs.push(p.name || '?');
+        for (const p of r.info.programs.slice(n0))
+          st.renderProgs.push(p.name || '?');
     }
   };
   const pr2 = post.render;
@@ -281,7 +301,8 @@
     const out = {};
     let tot = [];
     for (const [k, v] of Object.entries(per)) out[k] = +med(v).toFixed(2);
-    for (const fr of Object.values(segRes)) tot.push(Object.values(fr).reduce((a, c) => a + c, 0));
+    for (const fr of Object.values(segRes))
+      tot.push(Object.values(fr).reduce((a, c) => a + c, 0));
     out.TOTAL = +med(tot).toFixed(2);
     out.frames = tot.length;
     return out;

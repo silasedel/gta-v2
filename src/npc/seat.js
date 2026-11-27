@@ -12,6 +12,7 @@
 // Works on any rig with the game's Mixamo-named joints: everything is solved in world space and the finger curl axes come
 // from the bind pose (skeleton.boneInverses), so no per-rig axis tables.
 import * as THREE from 'three';
+import { createProbeStore } from './probeStore.js';
 
 const V = () => new THREE.Vector3();
 const _a = V(),
@@ -77,7 +78,11 @@ function twoBone(a, b, c, target, pole, w = 1) {
     pv.addScaledVector(dir, -pv.dot(dir));
   }
   pv.normalize();
-  const cosA = THREE.MathUtils.clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1),
+  const cosA = THREE.MathUtils.clamp(
+      (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d),
+      -1,
+      1,
+    ),
     sinA = Math.sqrt(1 - cosA * cosA);
   const elbow = _g
     .copy(pa)
@@ -103,7 +108,9 @@ function handRig(ch) {
     const idx = new Map(sk.bones.map((b, i) => [b, i]));
     const restW = (b) => {
       const i = idx.get(b);
-      return i === undefined ? null : new THREE.Matrix4().copy(sk.boneInverses[i]).invert();
+      return i === undefined
+        ? null
+        : new THREE.Matrix4().copy(sk.boneInverses[i]).invert();
     };
     for (const S of ['Left', 'Right']) {
       const H = bone(ch, S + 'Hand');
@@ -208,7 +215,10 @@ function curlHand(ch, S, c, thumb, spread = 0) {
       q.setFromAxisAngle(ax, ang);
       rotWorld(e.b, q);
       if (j === 1 && spread) {
-        q.setFromAxisAngle(palm, (i - 1.5) * spread * D2R * (S === 'Left' ? 1 : -1));
+        q.setFromAxisAngle(
+          palm,
+          (i - 1.5) * spread * D2R * (S === 'Left' ? 1 : -1),
+        );
         rotWorld(e.b, q);
       }
     }
@@ -227,17 +237,29 @@ function curlHand(ch, S, c, thumb, spread = 0) {
       rotWorld(e.b, q);
       // the thumb also swings in toward the index (opposition)
       if (j === 1) {
-        q.setFromAxisAngle(palm, (S === 'Left' ? -1 : 1) * thumb[0] * 0.5 * D2R);
+        q.setFromAxisAngle(
+          palm,
+          (S === 'Left' ? -1 : 1) * thumb[0] * 0.5 * D2R,
+        );
         rotWorld(e.b, q);
       }
     }
 }
 
 // ---------------------------------------------------------------- seat probe (never trust a stale anchor)
-// Rays against the car's own meshes, once per car model + seat: down from above the anchor's hip onto the cushion
-// (the H-point sits ~10 cm above the compressed cushion) and up to the headliner. A re-converted or swapped model whose
-// anchor was not re-derived still seats people on its real cushion and under its real roof.
-const PROBES = new Map();
+// Rays against the vehicle's own meshes, once per model + seat, in the seat's frame (the anchor's yaw turns it):
+//   cushionY  down from above the hip onto the cushion (the H-point sits ~10 cm above the compressed cushion)
+//   roof      headliner profile [dz, y]: straight up at several points from ahead of the hip to behind the head
+//             (the crown moves back as the torso reclines; coupes slope down behind the head)
+//   back      backrest / headrest front [dy above the cushion, d]: d = distance along the seat's forward axis from
+//             the hip to the first surface behind it (negative = behind the hip)
+// These are the seat's "hitboxes" for the solver: the head stays under `roof` and in front of `back`.
+// v2 (Nov 20, seat fit): roof profile and backrest added; the versioned key drops every v1 measurement (a cache made
+// before a model or anchor change must never decide where people sit). ?probestore=0 = in-memory only.
+export const PROBE_VERSION = 'carSeat.v2';
+const PROBES = createProbeStore(PROBE_VERSION);
+const ROOF_DZ = [-0.4, -0.3, -0.2, -0.1, 0, 0.1];
+const BACK_DY = [0.18, 0.3, 0.42, 0.54, 0.66, 0.78, 0.9];
 const _rc = new THREE.Raycaster();
 function isPersonPart(o) {
   for (let p = o; p; p = p.parent) {
@@ -245,103 +267,296 @@ function isPersonPart(o) {
   }
   return false;
 }
-export function probeSeat(shell, anchor, key = null) {
-  // per car MODEL + seat: the model key when given, else the anchor's own numbers (identical for every car of a model)
+function isGlass(o) {
+  const m = Array.isArray(o.material) ? o.material[0] : o.material;
+  return !!(
+    m &&
+    (m.transparent ||
+      m.transmission > 0 ||
+      /glass|window/i.test((m.name || '') + (o.name || '')))
+  );
+}
+function probeKeyOf(anchor, key) {
   const h0 = anchor.hip;
-  const k =
-    (key ||
-      'a' +
-        h0.x.toFixed(3) +
-        ',' +
-        h0.y.toFixed(3) +
-        ',' +
-        h0.z.toFixed(3) +
-        ',' +
-        (anchor.roofY ?? 0).toFixed?.(3)) +
+  // the anchor's numbers are always part of the key (the remembered probes outlive a change to a model's seats)
+  return (
+    (key ? key + '|' : '') +
+    'a' +
+    h0.x.toFixed(3) +
+    ',' +
+    h0.y.toFixed(3) +
+    ',' +
+    h0.z.toFixed(3) +
+    ',' +
+    (anchor.roofY ?? 0).toFixed?.(3) +
+    ',' +
+    (anchor.yaw || 0).toFixed(3) +
     ':' +
-    (anchor.id || anchor.i);
-  if (k && PROBES.has(k)) return PROBES.get(k);
-  const out = { cushionY: null, roofY: null };
+    (anchor.id || anchor.i)
+  );
+}
+function probeMeshes(shell) {
+  const meshes = [];
+  shell.traverse((o) => {
+    if (
+      !o.isMesh ||
+      o.visible === false ||
+      o.isSkinnedMesh ||
+      o.isInstancedMesh
+    )
+      return;
+    if (!isPersonPart(o)) meshes.push(o);
+  });
+  return meshes;
+}
+/** run fn with every material of `meshes` double sided (a roof seen from below is a back face) */
+function doubleSided(meshes, fn) {
+  const sides = [];
+  for (const o of meshes) {
+    for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+      if (m && m.side !== THREE.DoubleSide) {
+        sides.push([m, m.side]);
+        m.side = THREE.DoubleSide;
+      }
+    }
+  }
+  try {
+    return fn();
+  } finally {
+    for (const [m, sd] of sides) m.side = sd;
+  }
+}
+export function probeSeat(shell, anchor, key = null) {
+  const k = probeKeyOf(anchor, key);
+  if (PROBES.has(k)) return PROBES.get(k);
+  const out = { cushionY: null, roofY: null, roof: [], back: [] };
   try {
     shell.updateWorldMatrix(true, true);
-    const meshes = [];
-    shell.traverse((o) => {
-      if (
-        o.isMesh &&
-        o.visible !== false &&
-        !o.isSkinnedMesh &&
-        !o.isInstancedMesh &&
-        !isPersonPart(o)
-      )
-        meshes.push(o);
-    });
-    const glass = (o) => {
-      const m = Array.isArray(o.material) ? o.material[0] : o.material;
-      return !!(
-        m &&
-        (m.transparent ||
-          m.transmission > 0 ||
-          /glass|window/i.test((m.name || '') + (o.name || '')))
-      );
-    };
-    const W = (x, y, z) => shell.localToWorld(new THREE.Vector3(x, y, z));
-    const h = anchor.hip;
-    const dn = shell
-      .localToWorld(new THREE.Vector3(0, -1, 0))
-      .sub(shell.localToWorld(new THREE.Vector3()))
-      .normalize();
-    // single-sided shells must still stop the rays from inside (the roof seen from below is a back face)
-    const sides = [];
-    for (const o of meshes)
-      for (const m of Array.isArray(o.material) ? o.material : [o.material])
-        if (m && m.side !== THREE.DoubleSide) {
-          sides.push([m, m.side]);
-          m.side = THREE.DoubleSide;
-        }
-    try {
-      // cushion: under the thighs (a little ahead of the hip joint), the highest plausible hit of three rays
-      let best = null;
-      for (const [dx, dz] of [
-        [0, 0.08],
-        [0.06, 0.14],
-        [-0.06, 0.14],
-      ]) {
-        _rc.set(W(h.x + dx, h.y + 0.32, h.z + dz), dn);
-        _rc.far = 0.95;
-        for (const i of _rc.intersectObjects(meshes, false)) {
-          if (glass(i.object)) continue;
-          const y = shell.worldToLocal(i.point.clone()).y;
-          if (y > h.y + 0.05) continue; // dash, wheel, visor or roof above the anchor: keep looking down
-          if (y > h.y - 0.25 && (best === null || y > best)) best = y; // a cushion is never far from the H-point
-          break;
-        }
-      }
-      out.cushionY = best;
-      // headliner: straight up from where the head is (a little behind the hip), glass roofs count as roof
-      const y0 = (best ?? h.y - 0.1) + 0.35;
-      let roof = null;
-      for (const [dx, dz] of [
-        [0, -0.12],
-        [0, -0.02],
-      ]) {
-        _rc.set(W(h.x + dx, y0, h.z + dz), dn.clone().negate());
-        _rc.far = 1.4;
-        const hit = _rc.intersectObjects(meshes, false)[0];
-        if (!hit) continue;
-        const y = shell.worldToLocal(hit.point.clone()).y;
-        if (roof === null || y < roof) roof = y;
-      }
-      out.roofY = roof;
-    } finally {
-      for (const [m, sd] of sides) m.side = sd;
-    }
+    const meshes = probeMeshes(shell);
+    doubleSided(meshes, () => measureSeat(shell, anchor, meshes, out));
   } catch (e) {
     /* keep the anchor */
   }
-  if (k) PROBES.set(k, out);
+  // only a real measurement is remembered across sessions (a failed probe is tried again next time)
+  PROBES.set(k, out, out.cushionY !== null || out.roofY !== null);
   return out;
 }
+function measureSeat(shell, anchor, meshes, out) {
+  const h = anchor.hip;
+  // seat frame in shell space: forward (+z turned by the yaw) and left
+  const yaw = anchor.yaw || 0;
+  const fx = Math.sin(yaw);
+  const fz = Math.cos(yaw);
+  const lx = fz;
+  const lz = -fx;
+  // a point of the seat frame (s = left, y = shell height, f = forward of the hip) in world space
+  const W = (s, y, f) =>
+    shell.localToWorld(
+      new THREE.Vector3(h.x + s * lx + f * fx, y, h.z + s * lz + f * fz),
+    );
+  const o0 = shell.localToWorld(new THREE.Vector3());
+  const dirW = (x, y, z) =>
+    shell
+      .localToWorld(new THREE.Vector3(x, y, z))
+      .sub(o0)
+      .normalize();
+  const dn = dirW(0, -1, 0);
+  const upW = dirW(0, 1, 0);
+  const backW = dirW(-fx, 0, -fz);
+  const localY = (p) => shell.worldToLocal(p.clone()).y;
+  // cushion: under the thighs (a little ahead of the hip joint), the highest plausible hit of three rays
+  let best = null;
+  for (const [ds, df] of [
+    [0, 0.08],
+    [0.06, 0.14],
+    [-0.06, 0.14],
+  ]) {
+    _rc.set(W(ds, h.y + 0.32, df), dn);
+    _rc.far = 0.95;
+    for (const i of _rc.intersectObjects(meshes, false)) {
+      if (isGlass(i.object)) continue;
+      const y = localY(i.point);
+      if (y > h.y + 0.05) continue; // dash, wheel, visor or roof above the anchor: keep looking down
+      if (y > h.y - 0.25 && (best === null || y > best)) best = y; // a cushion is never far from the H-point
+      break;
+    }
+  }
+  out.cushionY = best;
+  const cush = best ?? h.y - 0.1;
+  // headliner profile: up from chest height; glass roofs count as roof (lowest of three rays across the head)
+  for (const dz of ROOF_DZ) {
+    let roof = null;
+    for (const ds of [-0.07, 0, 0.07]) {
+      _rc.set(W(ds, cush + 0.35, dz), upW);
+      _rc.far = 1.4;
+      const hit = _rc.intersectObjects(meshes, false)[0];
+      if (!hit) continue;
+      const y = localY(hit.point);
+      if (roof === null || y < roof) roof = y;
+    }
+    if (roof !== null) out.roof.push([dz, +roof.toFixed(3)]);
+  }
+  // the old single value: the headliner over the head (a little behind the hip)
+  const near = out.roof.filter(([dz]) => dz >= -0.2 && dz <= 0);
+  out.roofY = near.length ? Math.min(...near.map((r) => r[1])) : null;
+  // backrest / headrest front: from in front of the torso, back along the seat axis (glass = a rear window: skip)
+  for (const dy of BACK_DY) {
+    let d = null;
+    for (const ds of [-0.05, 0.05]) {
+      _rc.set(W(ds, cush + dy, 0.35), backW);
+      _rc.far = 1.05;
+      for (const i of _rc.intersectObjects(meshes, false)) {
+        if (isGlass(i.object)) continue;
+        const f = 0.35 - i.distance;
+        if (d === null || f > d) d = f;
+        break;
+      }
+    }
+    // a hit in front of the hip at torso height is a steering wheel or a partition, not the seat back
+    if (d !== null && d < 0.12) out.back.push([dy, +d.toFixed(3)]);
+  }
+}
+/** linear lookup in a sorted [x, y] profile (clamped at the ends); null when empty */
+function profileAt(prof, x) {
+  if (!prof?.length) return null;
+  if (x <= prof[0][0]) return prof[0][1];
+  for (let i = 1; i < prof.length; i++) {
+    if (x <= prof[i][0]) {
+      const [x0, y0] = prof[i - 1];
+      const [x1, y1] = prof[i];
+      return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0 || 1);
+    }
+  }
+  return prof[prof.length - 1][1];
+}
 
+// ---------------------------------------------------------------- head room and headrest (seat fit, Nov 20)
+// User: "in some cars your head still goes through the roof or the back". Every solve checks the head against the
+// probed seat (probeSeat: roof profile above, backrest / headrest profile behind) and makes ONE small correction, so
+// the fit converges over the settle solves and the first frames:
+//   back of the head or the shoulder blades in the seat back -> sit further forward on the cushion (up to 10 cm),
+//     then take back any head-room recline, then sit more upright than the anchor's recline
+//   crown above the headliner (4 cm margin) -> (a short driver's reach lean back off) -> sink 8 cm into the cushion ->
+//     recline up to 10 deg more (only while the seat back allows it) -> chin down -> sink to 13 cm ->
+//     draw the person up to 8 % smaller (the posture scaled to the cabin) -> more recline as a last resort
+/** distance forward of the anchor's hip along the seat axis, for a point in shell space */
+function seatF(A, l) {
+  const y = A.yaw || 0;
+  return (l.x - A.hip.x) * Math.sin(y) + (l.z - A.hip.z) * Math.cos(y);
+}
+function fitBack(ch, S, A, inv, up, fwd, scale, hd) {
+  const pr = S.probe;
+  if (!pr?.back?.length || A.standing || S.bfit >= 80) return;
+  const cush = Number.isFinite(pr.cushionY) ? pr.cushionY : A.hip.y - 0.1;
+  const lo = pr.back[0][0] - 0.06;
+  const hi = pr.back[pr.back.length - 1][0] + 0.06;
+  let pen = -1;
+  const test = (pW) => {
+    const l = V().copy(pW).applyMatrix4(inv);
+    const dy = l.y - cush;
+    if (dy < lo || dy > hi) return;
+    pen = Math.max(pen, profileAt(pr.back, dy) - seatF(A, l));
+  };
+  // back of the skull ~10 cm behind the head joint; shoulder blades ~11 cm behind Spine2
+  test(
+    V()
+      .copy(hd)
+      .addScaledVector(up, 0.06 * scale)
+      .addScaledVector(fwd, -0.1 * scale),
+  );
+  const Sp2 = bone(ch, 'Spine2') || bone(ch, 'Spine1');
+  if (Sp2) test(wp(Sp2, V()).addScaledVector(fwd, -0.11 * scale));
+  S.backPen = pen;
+  if (pen <= 0.015) return;
+  S.bfit++;
+  const step = Math.max(1, pen * 70);
+  if ((S.backSlide || 0) < 0.1) {
+    S.backSlide = Math.min(
+      0.1,
+      (S.backSlide || 0) + Math.max(0.006, pen * 0.8),
+    );
+  } else if ((S.extraRecline || 0) > 0) {
+    S.backFull = true;
+    S.extraRecline = Math.max(0, S.extraRecline - step);
+  } else {
+    S.backFull = true;
+    S.reclineCut = Math.min(14, (S.reclineCut || 0) + step);
+  }
+}
+function fitRoof(ch, S, A, inv, scale, hd, nk) {
+  if (S.open || S.fit >= 80) return;
+  const crown = V()
+    .copy(hd)
+    .addScaledVector(V().copy(hd).sub(nk).normalize(), 0.2 * scale); // same crown as tools/v2/cars/headroom.mjs
+  const cl = crown.applyMatrix4(inv);
+  let roof = profileAt(S.probe?.roof, seatF(A, cl));
+  if (!Number.isFinite(roof))
+    roof = Number.isFinite(S.roofY) ? S.roofY : A.roofY;
+  if (!Number.isFinite(roof)) return;
+  const over = cl.y - (roof - 0.04);
+  S.roofOver = over;
+  if (over <= 0.004) return;
+  S.fit++;
+  const sink = S.sink || 0;
+  const extra = S.extraRecline || 0;
+  const maxExtra = S.maxExtra ?? 10;
+  const shrink = S.shrink || 1;
+  if ((S.reachLean || 0) > 0) {
+    S.reachLean = Math.max(0, S.reachLean - Math.max(1, over * 60));
+    S.headFirst = true;
+  } else if (sink < 0.08) {
+    S.sink = Math.min(0.08, sink + Math.max(0.006, over)); // upright first: sink into the cushion
+  } else if (!S.backFull && extra < Math.min(10, maxExtra)) {
+    S.extraRecline = Math.min(10, maxExtra, extra + Math.max(1, over * 60));
+  } else if ((S.chin || 0) < 12) {
+    S.chin = Math.min(12, (S.chin || 0) + Math.max(1, over * 80));
+  } else if (sink < 0.13) {
+    S.sink = Math.min(0.13, sink + Math.max(0.006, over));
+  } else if (shrink > 0.92) {
+    S.shrink = Math.max(0.92, shrink - Math.max(0.005, over * 0.6));
+  } else if (!S.backFull) {
+    S.extraRecline = Math.min(S.maxExtra ?? 20, extra + Math.max(1, over * 60));
+  }
+}
+function fitHead(ch, S, A, inv, up, fwd, scale) {
+  const hd = wp(bone(ch, 'Head'), V());
+  const nk = wp(bone(ch, 'Neck'), V());
+  fitBack(ch, S, A, inv, up, fwd, scale, hd);
+  fitRoof(ch, S, A, inv, scale, hd, nk);
+}
+
+/** a grip (helm, stick, handlebar) out of reach: step / slide closer (14 cm seated, 25 standing), then lean toward it (up to 18 deg seated, 28 standing);
+ *  converges over the settle solves. The head-room fit still wins (fitRoof takes the lean back in a low cockpit). */
+function reachGrip(S, Ar, Fa, Hn, sh, wrist) {
+  const armLen =
+    wp(Ar, _a).distanceTo(wp(Fa, _b)) + wp(Fa, _a).distanceTo(wp(Hn, _b));
+  const short = sh.distanceTo(wrist) - armLen * 0.95;
+  if (short <= 0.004 || (S.gripFit || 0) >= 40 || S.headFirst) return;
+  S.gripFit = (S.gripFit || 0) + 1;
+  // standing: a short step toward the helm; seated: slide the seat on its track. (Nov 21, lead: a standing driver
+  // that stepped a quarter meter and leaned 28 deg read as hunched over the console; the standing anchor sets its own
+  // forward lean and knee bend, the arms reach the rest.)
+  const maxSlide = S.anchor.standing ? 0.06 : 0.14;
+  if ((S.slide || 0) < maxSlide) {
+    S.slide = Math.min(maxSlide, (S.slide || 0) + Math.max(0.01, short * 0.5));
+  } else {
+    // standing at a low helm leans in further than a seated driver can
+    const maxLean = S.anchor.standing ? 0 : 18;
+    S.reachLean = Math.min(
+      maxLean,
+      (S.reachLean || 0) + Math.max(0.8, short * 40),
+    );
+  }
+}
+const WORLD_UP = new THREE.Vector3(0, 1, 0);
+/** turn the seat frame (up, fwd, left; world) part of the way from the vehicle's up to the world's up */
+function uprightFrame(up, fwd, left, k) {
+  const target = V().copy(up).lerp(WORLD_UP, k).normalize();
+  _q.setFromUnitVectors(up, target);
+  up.copy(target);
+  fwd.applyQuaternion(_q);
+  left.applyQuaternion(_q);
+}
 // ---------------------------------------------------------------- the solver
 const WATCH = [
   'Hips',
@@ -390,7 +605,8 @@ function solve(ch, S, dt) {
   }
   S.t = (S.t || 0) + (dt || 0);
   if (S.manual) {
-    S.yawNow = (A.yaw || 0) + (S.life ? Math.sin(S.t * 0.11 + S.life.p1) * 0.04 : 0);
+    S.yawNow =
+      (A.yaw || 0) + (S.life ? Math.sin(S.t * 0.11 + S.life.p1) * 0.04 : 0);
     root.rotation.set(0, S.yawNow, 0);
   }
   shell.updateWorldMatrix(true, false);
@@ -405,6 +621,10 @@ function solve(ch, S, dt) {
     fwd.applyQuaternion(_q);
     left.applyQuaternion(_q);
   }
+  // boats (user, Nov 20: "in boats you sit crooked"): a person on a pitching, rolling hull keeps the torso and head
+  // near vertical in the world, not glued to the deck's tilt. The upper-body frame leans this far (0..1) from the
+  // hull's up toward the world's up; hips and feet stay on the seat / deck.
+  if (S.worldUpright > 0) uprightFrame(up, fwd, left, S.worldUpright);
   const toW = (v, out = V()) => out.copy(v).applyMatrix4(sm);
   const Hips = bone(ch, 'Hips'),
     LU = bone(ch, 'LeftUpLeg'),
@@ -413,18 +633,27 @@ function solve(ch, S, dt) {
     Neck = bone(ch, 'Neck'),
     Head = bone(ch, 'Head');
   if (!Hips || !LU || !RU) return;
-  const scale = S.scale || 1;
+  // last rung of the head-room ladder: a person a little too tall for this cabin is drawn a few percent smaller
+  // (never below 92 %) rather than with the head through the roof
+  const shrink = S.shrink || 1;
+  if (root.scale.x !== shrink) {
+    root.scale.setScalar(shrink);
+    root.updateMatrixWorld(true);
+  }
+  const scale = (S.scale || 1) * shrink;
   const w = THREE.MathUtils.clamp(S.w ?? 1, 0, 1); // blend-in weight (entering the car)
   // ---- 1. torso recline against the backrest (absolute: measured, then corrected)
   // subtle life (furniture sitters): slow breathing-scale recline drift and weight shifts, desynchronized per person
   const lifeR = S.life
-    ? Math.sin(S.t * 0.35 + S.life.p0) * 1.4 + Math.sin(S.t * 0.07 + S.life.p1) * 2.2
+    ? Math.sin(S.t * 0.35 + S.life.p0) * 1.4 +
+      Math.sin(S.t * 0.07 + S.life.p1) * 2.2
     : 0;
   const recline =
     (S.fixRecline ?? A.recline ?? S.recline ?? 16) +
     lifeR +
     (S.extraRecline || 0) -
-    (S.reachLean || 0);
+    (S.reachLean || 0) -
+    (S.reclineCut || 0);
   if (Sp && Neck) {
     const hipMid = V().addVectors(wp(LU, _a), wp(RU, _b)).multiplyScalar(0.5);
     const tor = V().copy(wp(Neck, _a)).sub(hipMid);
@@ -438,6 +667,13 @@ function solve(ch, S, dt) {
     _q.setFromAxisAngle(left, -(wantP - curP) * w);
     rotWorld(Sp, _q);
     void want;
+    // on a boat the side lean goes too: the torso stays upright against the hull's roll
+    if (S.worldUpright > 0) {
+      const t2 = V().copy(wp(Neck, _a)).sub(hipMid);
+      const curR = Math.atan2(t2.dot(left), t2.dot(up));
+      _q.setFromAxisAngle(fwd, curR * w);
+      rotWorld(Sp, _q);
+    }
   }
   // ---- 2. hips on the H-point
   const mid = V().addVectors(wp(LU, _a), wp(RU, _b)).multiplyScalar(0.5);
@@ -447,13 +683,18 @@ function solve(ch, S, dt) {
       ll = bone(ch, 'LeftLeg'),
       lf = bone(ch, 'LeftFoot');
     if (lu && ll && lf) {
-      const legLen = wp(lu, _a).distanceTo(wp(ll, _b)) + wp(ll, _a).distanceTo(wp(lf, _b));
-      const hy = A.heel.y + legLen * 0.985 + 0.075 * scale;
+      const legLen =
+        wp(lu, _a).distanceTo(wp(ll, _b)) + wp(ll, _a).distanceTo(wp(lf, _b));
+      // crouch: knees bent at a low standing helm (src/player/seat.js boatAnchor)
+      const hy =
+        A.heel.y + legLen * 0.985 + 0.075 * scale - (A.crouch || 0) * scale;
       hipW.copy(toW(_c.set((S.hip || A.hip).x, hy, (S.hip || A.hip).z)));
     }
   }
   // a short driver slides the seat forward on its track before leaning in
   if (S.slide) hipW.addScaledVector(fwd, S.slide);
+  // head or shoulders against the headrest / backrest (seat probe): sit further forward on the cushion
+  if (S.backSlide) hipW.addScaledVector(fwd, S.backSlide);
   const sink = S.sink || 0;
   hipW.addScaledVector(up, -sink);
   const delta = V().copy(hipW).sub(mid);
@@ -471,35 +712,8 @@ function solve(ch, S, dt) {
     _q.setFromAxisAngle(left, (hp - want) * D2R * w);
     rotWorld(Neck, _q);
   }
-  // ---- 3. head under the roof: crown = head joint + 0.2 m along the neck -> head line
-  const roofY = Number.isFinite(S.roofY) ? S.roofY : A.roofY;
-  if (Head && Neck && Number.isFinite(roofY) && !S.open) {
-    const hd = wp(Head, V()),
-      nk = wp(Neck, V());
-    const crown = V()
-      .copy(hd)
-      .addScaledVector(V().copy(hd).sub(nk).normalize(), 0.2 * scale); // same crown as tools/v2/cars/headroom.mjs
-    const crownY = V().copy(crown).applyMatrix4(inv).y;
-    const over = crownY - (roofY - 0.04);
-    if (over > 0.004 && S.fit < 60) {
-      S.fit++;
-      if ((S.reachLean || 0) > 0) {
-        S.reachLean = Math.max(0, S.reachLean - Math.max(1, over * 60));
-        S.headFirst = true;
-      } else if (sink < 0.08)
-        S.sink = Math.min(0.08, sink + Math.max(0.006, over)); // upright first: sink into the cushion
-      else if ((S.extraRecline || 0) < Math.min(14, S.maxExtra ?? 14))
-        S.extraRecline = Math.min(
-          14,
-          S.maxExtra ?? 14,
-          (S.extraRecline || 0) + Math.max(1, over * 60),
-        );
-      else if ((S.chin || 0) < 14) S.chin = Math.min(14, (S.chin || 0) + Math.max(1, over * 80));
-      else if (sink < 0.12) S.sink = Math.min(0.12, sink + Math.max(0.006, over));
-      else
-        S.extraRecline = Math.min(S.maxExtra ?? 26, (S.extraRecline || 0) + Math.max(1, over * 60));
-    }
-  }
+  // ---- 3. head under the roof and in front of the headrest (the seat probe's roof and backrest profiles)
+  if (Head && Neck) fitHead(ch, S, A, inv, up, fwd, scale);
   // ---- 4. legs to the footwell
   const heelW = toW(A.heel);
   const legs = [
@@ -516,10 +730,14 @@ function solve(ch, S, dt) {
     const hipJ = wp(U, V());
     const sideOff = V().copy(hipJ).sub(hipW).dot(left);
     // feet a little wider than the hips; the driver's right foot sits on the gas pedal (further right and forward)
-    const ped = driver && s === 'Right';
+    // straddle seats (ATV, UTV-style saddles, handlebars): each foot out on its footboard, no pedal
+    const ped = driver && s === 'Right' && !A.straddle;
+    const side = A.straddle
+      ? sg * A.straddle
+      : sideOff * 1.25 + (ped ? -0.05 : sg * 0.02);
     const tgt = V()
       .copy(heelW)
-      .addScaledVector(left, sideOff * 1.25 + (ped ? -0.05 : sg * 0.02))
+      .addScaledVector(left, side)
       .addScaledVector(fwd, ped ? 0.04 : -0.01)
       .addScaledVector(up, 0.075 * scale);
     // knee pole: up, forward and a little out (knees apart)
@@ -527,9 +745,10 @@ function solve(ch, S, dt) {
       .copy(hipJ)
       .addScaledVector(up, 0.6)
       .addScaledVector(fwd, 0.5)
-      .addScaledVector(left, sg * 0.18);
+      .addScaledVector(left, sg * (A.straddle ? 0.45 : 0.18));
     // feet stay on the floor but within reach: knees always keep some bend (a car seat never has straight legs)
-    const legLen = wp(U, _a).distanceTo(wp(L, _b)) + wp(L, _a).distanceTo(wp(F, _b));
+    const legLen =
+      wp(U, _a).distanceTo(wp(L, _b)) + wp(L, _a).distanceTo(wp(F, _b));
     {
       const dv = V().copy(tgt).sub(hipJ);
       const dy = dv.dot(up);
@@ -593,6 +812,7 @@ function solve(ch, S, dt) {
         .addScaledVector(left, sg * 0.35)
         .addScaledVector(fwd, -0.15);
       twoBone(Ar, Fa, Hn, wrist, pole, w);
+      reachGrip(S, Ar, Fa, Hn, sh, wrist);
       orientHand(
         ch,
         s,
@@ -611,14 +831,38 @@ function solve(ch, S, dt) {
       const tilt = W.tilt ?? 0.38;
       const r = (W.r ?? 0.19) * 1.0;
       // wheel plane: U = in-plane up (top leans forward), X = car left, N = toward the driver (up and back)
-      const U = V().copy(up).multiplyScalar(Math.cos(tilt)).addScaledVector(fwd, Math.sin(tilt));
-      const N = V().copy(up).multiplyScalar(Math.sin(tilt)).addScaledVector(fwd, -Math.cos(tilt));
+      const U = V()
+        .copy(up)
+        .multiplyScalar(Math.cos(tilt))
+        .addScaledVector(fwd, Math.sin(tilt));
+      const N = V()
+        .copy(up)
+        .multiplyScalar(Math.sin(tilt))
+        .addScaledVector(fwd, -Math.cos(tilt));
       // ten-to-two, turning with the wheel (hands follow it about 70 degrees, then hold)
-      const steer = THREE.MathUtils.clamp((S.vehicle?.steerCur || 0) * 3.2, -1.2, 1.2);
-      S.steer = THREE.MathUtils.lerp(S.steer || 0, steer, 1 - Math.exp(-(dt || 0.016) * 10));
+      const steer = THREE.MathUtils.clamp(
+        (S.vehicle?.steerCur || 0) * 3.2,
+        -1.2,
+        1.2,
+      );
+      S.steer = THREE.MathUtils.lerp(
+        S.steer || 0,
+        steer,
+        1 - Math.exp(-(dt || 0.016) * 10),
+      );
       // r7 (user: Nico's hands not on the wheel): a driver who still cannot reach ten-to-two (head-room fit won, or the
       // reach fit ran out) holds the rim lower down, nearer the lap (the wheel's top leans away): up to quarter-to-four
-      const ang = sg * (62 + 50 * (S.gripDrop?.[s] || 0)) * D2R - S.steer;
+      // Nov 21 seat check: on a hard turn one hand followed the rim up toward the top of the wheel (the top leans away
+      // from him), out of reach: palm 11-15 cm off the rim, arm locked straight. A hand now rides at most 20 degrees up
+      // from where it holds the wheel at rest (lower is always within reach, up to 40 degrees); past that the rim
+      // slides through the grip.
+      const base = 62 + 50 * (S.gripDrop?.[s] || 0);
+      const own = THREE.MathUtils.clamp(
+        base * D2R - sg * S.steer,
+        (base - 20) * D2R,
+        Math.min(150, base + 40) * D2R,
+      );
+      const ang = sg * own;
       const R = V()
         .copy(left)
         .multiplyScalar(Math.sin(ang))
@@ -652,7 +896,8 @@ function solve(ch, S, dt) {
       twoBone(Ar, Fa, Hn, wrist, pole, w);
       // out of reach: sit up / lean toward the wheel a little (next frames), never through the roof
       {
-        const armLen = wp(Ar, _a).distanceTo(wp(Fa, _b)) + wp(Fa, _a).distanceTo(wp(Hn, _b));
+        const armLen =
+          wp(Ar, _a).distanceTo(wp(Fa, _b)) + wp(Fa, _a).distanceTo(wp(Hn, _b));
         const short = sh.distanceTo(wrist) - armLen * 0.94; // elbows keep a bend
         if (short > 0.004 && (S.reachFit >= 24 || S.headFirst)) {
           (S.gripDrop ||= {})[s] = Math.min(1, (S.gripDrop[s] || 0) + 0.06);
@@ -661,8 +906,15 @@ function solve(ch, S, dt) {
           // the head under the roof wins over arm reach
           S.reachFit = (S.reachFit || 0) + 1;
           if ((S.slide || 0) < 0.08)
-            S.slide = Math.min(0.08, (S.slide || 0) + Math.max(0.01, short * 0.8));
-          else S.reachLean = Math.min(12, (S.reachLean || 0) + Math.max(0.8, short * 50));
+            S.slide = Math.min(
+              0.08,
+              (S.slide || 0) + Math.max(0.01, short * 0.8),
+            );
+          else
+            S.reachLean = Math.min(
+              12,
+              (S.reachLean || 0) + Math.max(0.8, short * 50),
+            );
         }
       }
       orientHand(ch, s, fDes, aDes, w);
@@ -702,18 +954,25 @@ function solve(ch, S, dt) {
     const el = wp(Fa, V()).applyMatrix4(inv);
     const lim = doorX - 0.06;
     // an elbow through the door panel swings its pole inward on the next frames
-    if (Math.sign(el.x) === Math.sign(A.hip.x || sg) && Math.abs(el.x) > lim && S.elbowFix < 12) {
+    if (
+      Math.sign(el.x) === Math.sign(A.hip.x || sg) &&
+      Math.abs(el.x) > lim &&
+      S.elbowFix < 12
+    ) {
       S.elbowFix++;
       (S.elbowIn ||= {})[s] = Math.min(6, (S.elbowIn[s] || 0) + 1);
     }
   }
   // look around now and then (head yaw on the neck), low amplitude
   if (S.life && Neck) {
-    const look = Math.sin(S.t * 0.13 + S.life.p2) * 0.6 + Math.sin(S.t * 0.031 + S.life.p0) * 0.4;
+    const look =
+      Math.sin(S.t * 0.13 + S.life.p2) * 0.6 +
+      Math.sin(S.t * 0.031 + S.life.p0) * 0.4;
     _q.setFromAxisAngle(up, look * 0.32 * w);
     rotWorld(Neck, _q);
   }
-  if (S.manual) S.lastRoot = (S.lastRoot || new THREE.Vector3()).copy(root.position);
+  if (S.manual)
+    S.lastRoot = (S.lastRoot || new THREE.Vector3()).copy(root.position);
   remember(ch, S);
 }
 
@@ -721,18 +980,115 @@ function solve(ch, S, dt) {
 const _wp0 = new THREE.Vector3();
 /** the camera the far-skip measures against (set by seatCharacter from opts.game / the vehicle's game) */
 export const S_CAM = { cam: null };
-// per car model + seat id (shell space): hipDY moves the H-point down (m), recline is the whole recline (deg), maxExtra caps
-// the head-room ladder's extra recline on top of it (debug: globalThis.__seatFix overrides entries live)
-export const SEAT_FIX = (typeof globalThis !== 'undefined' && globalThis.__seatFix) || {
-  coupe4: { driver: { hipDY: -0.2, recline: 17 }, front: { hipDY: -0.2, recline: 17 } }, // Nico's crown ~6 cm under the headliner
+// Per-model hand fixes, keyed by vehicle typeKey (cars), 'boat:<type>' or 'air:<type>', then seat id (or '*' for every
+// seat). All numbers in the vehicle's frame (shell / boat mesh space):
+//   hipDY / dz        move the H-point down / forward (m)
+//   recline           the whole torso recline (deg); maxExtra caps the head-room ladder's extra recline on top of it
+//   wheel: [dy, dz]   the steering wheel rim center relative to the hip (models whose measured wheel is the dash)
+//   heelDY / heelDZ   move the heels (footwell floor) up / down, forward / back
+//   straddle          astride a saddle: each foot this far out to the side (footboards / pegs), knees apart
+//   open              true: no roof over this seat (head room unchecked)
+//   noBack            true: skip the seat-back fit (its probe misreads the cabin), keep the hand-set recline
+// Debug: globalThis.__seatFix overrides entries live (a re-seat picks them up).
+export const SEAT_FIX = (typeof globalThis !== 'undefined' &&
+  globalThis.__seatFix) || {
+  coupe4: {
+    driver: { hipDY: -0.2, recline: 17 },
+    front: { hipDY: -0.2, recline: 17 },
+  }, // Nico's crown ~6 cm under the headliner
+  // Nov 21 (lead): the seat-back probe takes the low roof header / pillar in front of the head for the headrest, so the
+  // fit sat him bolt upright with his head through the roof (super5 crown -14 cm) or in the "headrest" (suv15). A
+  // lower hip and a set recline: crown 13 cm (super5) and 7 cm (suv15) under the headliner, back on the seat back.
+  super5: {
+    driver: { hipDY: -0.09, recline: 28, maxExtra: 4, noBack: true },
+    front: { hipDY: -0.09, recline: 28, maxExtra: 4, noBack: true },
+  },
+  suv15: {
+    driver: { hipDY: -0.06, recline: 18, maxExtra: 6, noBack: true },
+    front: { hipDY: -0.06, recline: 18, maxExtra: 6, noBack: true },
+  },
+  // ATV: astride the saddle, feet out on the footboards (the anchor's heel was one point on the centerline: he stood
+  // with straight legs), sitting upright over the handlebars
+  atv1: {
+    driver: {
+      straddle: 0.3,
+      heelDY: 0.14,
+      heelDZ: -0.05,
+      recline: 4,
+      maxExtra: 0,
+    },
+  },
 };
+// the probe cache key of a model: its key plus a fingerprint of the exported model (a re-exported fleet with the same
+// seat anchors but new meshes must be measured again)
+function probeModelKey(v) {
+  if (!v) return null;
+  const k = v.typeKey || v.spec?.key || v.spec?.name || null;
+  if (!k) return null;
+  const sp = v.spec || {};
+  return (
+    k +
+    '@' +
+    [sp.wb, sp.r, sp.L, sp.W, sp.H]
+      .map((x) => (Number.isFinite(x) ? x.toFixed(3) : ''))
+      .join(',')
+  );
+}
+function seatFixFor(vehicle, anchor) {
+  const k = vehicle?.typeKey || vehicle?.seatKey || null;
+  const e = k ? SEAT_FIX[k] : null;
+  return e ? e[anchor.id] || e['*'] || null : null;
+}
+// a real steering wheel rim sits 0.18 .. 0.66 m ahead of the H-point (vans and trucks close, sedans far) and
+// 0.12 .. 0.6 m above it; a "wheel" outside that is the dash or the windshield base of a model without a modeled
+// cockpit (seats.py took the first surface ahead of the seat)
+const WHEEL_DZ = [0.18, 0.66];
+const WHEEL_DY = [0.12, 0.6];
+/** the anchor this person actually uses: the model's anchor with the hand fixes and a sane steering wheel (a copy:
+ *  the vehicle's cached anchor is shared by every person seated in that model) */
+function fitAnchor(anchor, fx) {
+  const w = anchor.wheel;
+  // handlebars (ATV, UTV: tilt > 1 rad) are not a steering wheel and keep their measured grip
+  const wheelBad =
+    w &&
+    !((w.tilt ?? 0.38) > 1) &&
+    (w.c.z - anchor.hip.z < WHEEL_DZ[0] ||
+      w.c.z - anchor.hip.z > WHEEL_DZ[1] ||
+      w.c.y - anchor.hip.y < WHEEL_DY[0] ||
+      w.c.y - anchor.hip.y > WHEEL_DY[1]);
+  if (!fx && !wheelBad) return anchor;
+  const A = { ...anchor, hip: anchor.hip.clone(), heel: anchor.heel.clone() };
+  if (w) A.wheel = { ...w, c: w.c.clone() };
+  if (wheelBad && !anchor.yaw) {
+    A.wheel.c.set(anchor.hip.x, anchor.hip.y + 0.36, anchor.hip.z + 0.5);
+    A.wheelEst = true;
+  }
+  if (fx) {
+    if (fx.wheel && A.wheel) {
+      A.wheel.c.set(
+        anchor.hip.x,
+        anchor.hip.y + fx.wheel[0],
+        anchor.hip.z + fx.wheel[1],
+      );
+    }
+    if (fx.heelDY) A.heel.y += fx.heelDY;
+    if (fx.heelDZ) A.heel.z += fx.heelDZ;
+    if (fx.straddle) A.straddle = fx.straddle;
+    if (fx.open) A.open = true;
+  }
+  return A;
+}
 if (typeof globalThis !== 'undefined') globalThis.__seatFix = SEAT_FIX;
 export function seatCharacter(ch, anchor, opts = {}) {
   if (opts.game?.camera) S_CAM.cam = opts.game.camera;
   else if (!S_CAM.cam && typeof window !== 'undefined' && window.game?.camera)
     S_CAM.cam = window.game.camera;
   if (!ch?.root || !anchor) return false;
-  const role = opts.role || (anchor.id === 'driver' || anchor.i === 0 ? 'driver' : 'passenger');
+  const fx = seatFixFor(opts.vehicle, anchor);
+  anchor = fitAnchor(anchor, fx);
+  const role =
+    opts.role ||
+    (anchor.id === 'driver' || anchor.i === 0 ? 'driver' : 'passenger');
   ch.root.rotation.set(0, anchor.yaw || 0, 0);
   ch.root.scale.setScalar(1);
   const vs = opts.vehicle?.spec || null;
@@ -740,12 +1096,14 @@ export function seatCharacter(ch, anchor, opts = {}) {
     open: !!(
       opts.open ??
       anchor.open ??
-      (vs && (vs.convertible || vs.roadster || vs.cls === 'roadster' || vs.bike))
+      (vs &&
+        (vs.convertible || vs.roadster || vs.cls === 'roadster' || vs.bike))
     ),
     anchor,
     role,
     vehicle: opts.vehicle || null,
     fit: 0,
+    bfit: 0,
     reachFit: 0,
     reachLean: 0,
     slide: 0,
@@ -761,30 +1119,33 @@ export function seatCharacter(ch, anchor, opts = {}) {
   // probe the real cushion and headliner of this car (cached per model + seat)
   if (opts.probe !== false && ch.root.parent) {
     const v = opts.vehicle;
-    const pr = probeSeat(
-      ch.root.parent,
-      anchor,
-      v ? v.typeKey || v.spec?.key || v.spec?.name || null : null,
-    );
+    const pr = probeSeat(ch.root.parent, anchor, probeModelKey(v));
     S.probe = pr;
     if (Number.isFinite(pr.cushionY) && !anchor.fixed) {
       // hand-checked anchors (seats.py seatFix: fixed) keep their hip
       const want = pr.cushionY + 0.1; // H-point ~10 cm above the compressed cushion
-      if (Math.abs(anchor.hip.y - want) > 0.04) S.hip = anchor.hip.clone().setY(want);
+      if (Math.abs(anchor.hip.y - want) > 0.04)
+        S.hip = anchor.hip.clone().setY(want);
     }
     if (Number.isFinite(pr.roofY) && !S.open)
-      S.roofY = Number.isFinite(anchor.roofY) ? Math.min(anchor.roofY, pr.roofY) : pr.roofY;
+      S.roofY = Number.isFinite(anchor.roofY)
+        ? Math.min(anchor.roofY, pr.roofY)
+        : pr.roofY;
   }
   // hand-set seats for cars whose low roof the generic fit can't meet without folding the driver (user, coupe4: "his head
   // STILL pokes through"): a lower hip and a fixed, moderate recline, as old muscle cars are driven
-  const fx = SEAT_FIX[opts.vehicle?.typeKey]?.[anchor.id];
-  if (fx) {
-    S.hip = anchor.hip.clone();
-    S.hip.y += fx.hipDY;
+  if (fx && (fx.hipDY || fx.dz || Number.isFinite(fx.recline))) {
+    S.hip = (S.hip || anchor.hip).clone();
+    S.hip.y = anchor.hip.y + (fx.hipDY || 0);
     if (fx.dz) S.hip.z += fx.dz;
-    S.fixRecline = fx.recline;
-    S.maxExtra = fx.maxExtra ?? 2;
+    if (Number.isFinite(fx.recline)) {
+      S.fixRecline = fx.recline;
+      S.maxExtra = fx.maxExtra ?? 2;
+    }
   }
+  // the seat-back probe misread this cabin (it takes the roof header / pillar in front of the head for the headrest):
+  // no back fit, the hand-set recline stands
+  if (fx?.noBack) S.bfit = 999;
   if (opts.manual) {
     S.manual = true;
     S.life = opts.life || {
@@ -822,14 +1183,17 @@ export function seatCharacter(ch, anchor, opts = {}) {
     ch._seatWrapped = true;
   }
   // settle: a few solves so the head-room fit converges before the first frame is seen
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 10; i++) {
     S.lastQs = null;
     ch.update(i ? 0.016 : 0.5, { driving: true, speed: 0, grounded: true });
   }
   return true;
 }
 export function unseatCharacter(ch) {
-  if (ch) ch._seat = null;
+  if (!ch) return;
+  ch._seat = null;
+  // the head-room fit may have drawn the person a little smaller in a low cabin
+  if (ch.root && ch.root.scale.x !== 1) ch.root.scale.setScalar(1);
 }
 /** run the seat pose once (manual sitters: call right after the character's own update each frame) */
 export function solveSeat(ch, dt) {
@@ -855,8 +1219,15 @@ export function seatMaxHeight(shell, anchor, opts = {}) {
     (vs && (vs.convertible || vs.roadster || vs.cls === 'roadster'))
   )
     return Infinity;
-  const pr = probeSeat(shell, anchor, opts.key || null);
-  const cushion = Number.isFinite(pr.cushionY) && !anchor.fixed ? pr.cushionY : anchor.hip.y - 0.1;
+  const pr = probeSeat(
+    shell,
+    anchor,
+    (opts.vehicle ? probeModelKey(opts.vehicle) : null) || opts.key || null,
+  );
+  const cushion =
+    Number.isFinite(pr.cushionY) && !anchor.fixed
+      ? pr.cushionY
+      : anchor.hip.y - 0.1;
   const roof = Number.isFinite(pr.roofY)
     ? Number.isFinite(anchor.roofY)
       ? Math.min(anchor.roofY, pr.roofY)
@@ -875,6 +1246,7 @@ export function createSeatedPerson(game, shell, anchor, opts = {}) {
     anchor,
     shell,
     vehicle: opts.vehicle,
+    maxHeight: opts.maxHeight,
   });
   if (!ch) return null;
   ch.root.traverse((o) => {
@@ -883,4 +1255,52 @@ export function createSeatedPerson(game, shell, anchor, opts = {}) {
   shell.add(ch.root);
   seatCharacter(ch, anchor, opts);
   return ch;
+}
+
+// ---------------------------------------------------------------- generic seats (subway, trams, benches on boats...)
+const v3of = (a) =>
+  a?.isVector3 ? a.clone() : new THREE.Vector3().fromArray(a);
+/**
+ * Seat anyone on anything that has a seat, with the same fit as the cars (cushion, backrest and roof probed on the
+ * parent's own meshes, head kept under the roof and in front of the seat back, level in the seat's frame).
+ *   parent  the Object3D the seat moves with (a subway car body, a boat); the character's root is added to it
+ *   seat    in parent space: { hip: [x, y, z] (H-point ~10 cm above the cushion), heel?: [x, y, z] (floor under the
+ *           heels; default 0.45 m ahead of the hip, 0.42 m below it), yaw?: rad (0 = facing +Z; side benches
+ *           +-PI/2), recline?: deg (default 14), roofY?: headliner (default: probed), open?: true = no roof check,
+ *           grips?: [{ side: 'Left' | 'Right', p: [x, y, z] }] (a pole / handrail to hold), id?, role? }
+ *   opts    { key: model key for the probe cache (one key per car / seat layout), manual: true = the caller runs
+ *           solveSeat(ch, dt) after its own ch.update each frame; otherwise ch.update(dt, { driving: true }) solves }
+ * Returns true when seated. unseatCharacter(ch) stands the person up again (the caller re-parents the root).
+ */
+export function seatOn(ch, parent, seat, opts = {}) {
+  if (!ch?.root || !parent || !seat?.hip) return false;
+  const yaw = seat.yaw || 0;
+  const hip = v3of(seat.hip);
+  const heel = seat.heel
+    ? v3of(seat.heel)
+    : new THREE.Vector3(
+        hip.x + Math.sin(yaw) * 0.45,
+        hip.y - 0.42,
+        hip.z + Math.cos(yaw) * 0.45,
+      );
+  const anchor = {
+    id: seat.id || 'seat',
+    i: seat.i ?? 1,
+    yaw,
+    hip,
+    heel,
+    recline: seat.recline ?? 14,
+    roofY: seat.roofY ?? NaN,
+    doorX: seat.doorX ?? 9,
+    open: !!seat.open,
+    wheel: null,
+    grips: seat.grips?.map((g) => ({ side: g.side, p: v3of(g.p) })) || null,
+  };
+  parent.add(ch.root);
+  return seatCharacter(ch, anchor, {
+    role: seat.role || 'passenger',
+    vehicle: opts.key ? { typeKey: opts.key } : null,
+    manual: !!opts.manual,
+    probe: opts.probe ?? true,
+  });
 }

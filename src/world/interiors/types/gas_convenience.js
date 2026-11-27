@@ -1,7 +1,9 @@
 // Store type: gas-station convenience store. The worked example for registerStoreType (see ../README.md).
 // Six seeded variants (banner, palette, floor, ceiling, lamps, fixture family, facade, wear, layout flip). Banners are provisional
 // until the design system publishes its fuel brands (profile() asks game.design first).
+import * as THREE from 'three';
 import { registerStoreType } from '../registry.js';
+import { libModel } from '../kit/models.js';
 import { cut, rw, rd } from '../plan.js';
 import { clamp } from '../kit/util.js';
 import {
@@ -39,6 +41,8 @@ import { stack, shelfRun } from '../items/stock.js';
 import { magRack, basketStack, chestFreezer } from '../fixtures/aisles.js';
 import { DEPT } from '../items/range.js';
 import { MODEL_IDS as MI } from '../items/modelProducts.js';
+const SIGN_NIGHT_OFF =
+  typeof location !== 'undefined' && /[?&]signnight=0\b/.test(location.search);
 
 const VARIANTS = [
   {
@@ -185,13 +189,31 @@ const VARIANTS = [
     led: '#c9a8ff',
   },
 ];
-const SODA = ['zumbo-cola', 'zumbo-cherry', 'zumbo-zero', 'tiki-orange', 'tiki-pina', 'limonazo'],
-  SODA20 = ['zumbo-cola-20', 'tiki-orange-20', 'limonazo-20', 'rally-orange', 'rally-blue'],
+const SODA = [
+    'zumbo-cola',
+    'zumbo-cherry',
+    'zumbo-zero',
+    'tiki-orange',
+    'tiki-pina',
+    'limonazo',
+  ],
+  SODA20 = [
+    'zumbo-cola-20',
+    'tiki-orange-20',
+    'limonazo-20',
+    'rally-orange',
+    'rally-blue',
+  ],
   ENERGY = ['voltra', 'voltra-riptide', 'voltra-mango', 'tocororo-cold'],
   WATER = ['aguamar', 'aguamar-1l', 'bayleaf-tea', 'vaca-choc'],
   BEER = ['lobo-lager', 'cayo-light', 'cayo-tall', 'malta-faro'],
   DAIRY = ['vaca-milk', 'bayleaf-gallon', 'egg-sandwich', 'tuna-sandwich'];
-const CHIPS = ['crunchero-classic', 'crunchero-limon', 'crunchero-bbq', 'quesitos'],
+const CHIPS = [
+    'crunchero-classic',
+    'crunchero-limon',
+    'crunchero-bbq',
+    'quesitos',
+  ],
   SNACK = [
     'crunchero-jalapeno',
     'donpepe-mariquitas',
@@ -209,7 +231,13 @@ const CHIPS = ['crunchero-classic', 'crunchero-limon', 'crunchero-bbq', 'quesito
     'mp-soup',
     'mp-tuna',
   ],
-  PEGS = ['gatorbite-original', 'gatorbite-teriyaki', 'gummi-gator', 'nutty-peanuts', 'ampd-cable'],
+  PEGS = [
+    'gatorbite-original',
+    'gatorbite-teriyaki',
+    'gummi-gator',
+    'nutty-peanuts',
+    'ampd-cable',
+  ],
   MISC = ['torque-oil', 'alivio', 'zumbo-cola-2l'],
   BARS = [
     'nubo-milk',
@@ -219,7 +247,12 @@ const CHIPS = ['crunchero-classic', 'crunchero-limon', 'crunchero-bbq', 'quesito
     'polar-mints',
     'chispa-lighter',
   ],
-  LOTTO = ['scratch-flamingo', 'scratch-gator', 'scratch-hurricane', 'scratch-mango'];
+  LOTTO = [
+    'scratch-flamingo',
+    'scratch-gator',
+    'scratch-hurricane',
+    'scratch-mango',
+  ];
 
 const S0 = (ctx) => ctx.store.W * ctx.store.D; // floor area (m2)
 registerStoreType({
@@ -246,7 +279,12 @@ registerStoreType({
   }, // r7: real c-stores run 12-18 m back from the glass
   profile(base, { design, R, sf }) {
     const rx = /pharmacy|chemist/.test(sf?.kind || '')
-      ? R.pick(['Bayside Drugs', 'Coral Rx', 'Farmacia del Sol', 'Keystone Pharmacy'])
+      ? R.pick([
+          'Bayside Drugs',
+          'Coral Rx',
+          'Farmacia del Sol',
+          'Keystone Pharmacy',
+        ])
       : /liquor|alcohol/.test(sf?.kind || '')
         ? R.pick(['Tarpon Liquors', 'Cayo Wine & Spirits', 'Last Call Package'])
         : null; // shops pass: same store family, own banner
@@ -262,7 +300,11 @@ registerStoreType({
         : v0;
     let brand = null;
     try {
-      brand = design?.pickBrand?.(base.seed, { category: 'fuel', storefront: true }) || null;
+      brand =
+        design?.pickBrand?.(base.seed, {
+          category: 'fuel',
+          storefront: true,
+        }) || null;
     } catch (e) {
       brand = null;
     }
@@ -279,7 +321,12 @@ registerStoreType({
         v.floor[0],
         {
           ...(v.floor[1] || {}),
-          probe: v.floor[0] === 'concrete' ? 0.35 : v.floor[0] === 'wood' ? 0.4 : 0.6,
+          probe:
+            v.floor[0] === 'concrete'
+              ? 0.35
+              : v.floor[0] === 'wood'
+                ? 0.4
+                : 0.6,
         },
       ],
       ceil: v.ceil,
@@ -288,7 +335,10 @@ registerStoreType({
       flip: R.chance(0.5),
       bounce: v.tier === 'luxury' ? 0.38 : 0.5,
       wall: {
-        surf: ['paint', { c: v.tier === 'luxury' ? [226, 220, 206] : [232, 226, 210] }],
+        surf: [
+          'paint',
+          { c: v.tier === 'luxury' ? [226, 220, 206] : [232, 226, 210] },
+        ],
         wainscot: v.wain ? { h: 1.0, surf: v.wain } : null,
         base: '#3a3d42',
         band: v.band ? { y: 2.25, h: 0.14, c: v.band } : null,
@@ -331,9 +381,19 @@ registerStoreType({
       },
       ceil: { type: 'gyp' },
     });
-    P.door('sales', 'stock', { kind: 'swing', w: 1.3, at: p.flip ? 0.8 : 0.2, staff: true });
+    P.door('sales', 'stock', {
+      kind: 'swing',
+      w: 1.3,
+      at: p.flip ? 0.8 : 0.2,
+      staff: true,
+    });
     P.door('sales', 'wc', { kind: 'hinged', w: 0.9 });
-    P.door('stock', 'office', { kind: 'hinged', w: 0.9, vision: 'slot', staff: true });
+    P.door('stock', 'office', {
+      kind: 'hinged',
+      w: 0.9,
+      vision: 'slot',
+      staff: true,
+    });
     P.door('stock', 'outside:back', {
       kind: 'hinged',
       w: 0.95,
@@ -357,7 +417,11 @@ registerStoreType({
     void rd;
   },
   *fixtures(ctx) {
-    ctx.store.venue = { kind: 'shop', busy: [7, 23], guests: S0(ctx) > 60 ? 4 : 3 };
+    ctx.store.venue = {
+      kind: 'shop',
+      busy: [7, 23],
+      guests: S0(ctx) > 60 ? 4 : 3,
+    };
     const { G, M, plan: P, R, profile: p, prints } = ctx,
       v = p.v,
       S = P.get('sales'),
@@ -367,7 +431,11 @@ registerStoreType({
       ch = S.ceilY;
     const poster = (pid, x, y, z, ry, w = 0.5, o) => {
       const q = prints.poster(pid, o);
-      G.plane(q.mat, x, y, z, w, w * 1.4, { ry, uvRect: q.rect, rz: R.jit(0.02) });
+      G.plane(q.mat, x, y, z, w, w * 1.4, {
+        ry,
+        uvRect: q.rect,
+        rz: R.jit(0.02),
+      });
     };
     // ---- checkout on the door side wall, back bar behind the clerk
     const cl = clamp(S.d * 0.34, 2.2, 3.2),
@@ -388,12 +456,20 @@ registerStoreType({
     const wx = fl * (S.w / 2); // side wall behind the clerk
     G.at(wx, cz, cry, () => {
       const z = -0.02; // frame: wall at local z = -0, facing the room (+z)
-      G.push(new (Object.getPrototypeOf(G.cur).constructor)().makeTranslation(0, 0, 0));
+      G.push(
+        new (Object.getPrototypeOf(G.cur).constructor)().makeTranslation(
+          0,
+          0,
+          0,
+        ),
+      );
       void z;
       // cigarette rack (overhead), tobacco shelves, lottery terminal, monitor shelf, clock, notices
       G.boxB(F.dark, 0, 1.45, 0.14, cl - 0.2, 0.62, 0.26);
       for (let k = 0; k < 3; k++) {
-        G.box(F.shelf, 0, 1.5 + k * 0.19, 0.2, cl - 0.24, 0.01, 0.2, { rx: 0.2 });
+        G.box(F.shelf, 0, 1.5 + k * 0.19, 0.2, cl - 0.24, 0.01, 0.2, {
+          rx: 0.2,
+        });
         shelfRun(
           ctx,
           -cl / 2 + 0.14,
@@ -402,11 +478,34 @@ registerStoreType({
           0.3,
           0.16,
           k % 2 ? ['caiman-blue', 'caiman-red'] : ['caiman-red', 'caiman-blue'],
-          { block: 0.34, rows: 3, zone: 'backbar', tags: k === 0, tagY: -0.03, jitter: 0.02 },
+          {
+            block: 0.34,
+            rows: 3,
+            zone: 'backbar',
+            tags: k === 0,
+            tagY: -0.03,
+            jitter: 0.02,
+          },
         );
       }
-      G.boxB(M.surf('laminate', { c: v.counter[1] }), 0, 0, 0.22, cl - 0.2, 0.9, 0.44);
-      G.box(M.surf('laminate', { c: [60, 62, 66] }), 0, 0.915, 0.23, cl - 0.16, 0.03, 0.48);
+      G.boxB(
+        M.surf('laminate', { c: v.counter[1] }),
+        0,
+        0,
+        0.22,
+        cl - 0.2,
+        0.9,
+        0.44,
+      );
+      G.box(
+        M.surf('laminate', { c: [60, 62, 66] }),
+        0,
+        0.915,
+        0.23,
+        cl - 0.16,
+        0.03,
+        0.48,
+      );
       ctx.solid(-cl / 2 + 0.1, 0, 0, cl / 2 - 0.1, 0.93, 0.46, { occ: false });
       const lt = prints.screen('lotterm', 150, 110, (g, w, h) => {
         g.fillStyle = '#0c3a2a';
@@ -421,7 +520,15 @@ registerStoreType({
         g.font = '11px Arial';
         g.fillText('Next draw: Saturday 11 PM', w / 2, 84);
       });
-      G.boxB(M.flat('#2b3440', { rough: 0.5 }), fl * 0.7, 0.93, 0.24, 0.3, 0.26, 0.26);
+      G.boxB(
+        M.flat('#2b3440', { rough: 0.5 }),
+        fl * 0.7,
+        0.93,
+        0.24,
+        0.3,
+        0.26,
+        0.26,
+      );
       G.plane(lt.mat, fl * 0.7, 1.09, 0.372, 0.24, 0.17, { uvRect: lt.rect });
       dvr(ctx, -fl * (cl / 2 - 0.55), 0.95, 0.06, 0);
       wallClock(ctx, 0, 2.42, 0.005, 0, { rim: v.pal[0] });
@@ -432,7 +539,10 @@ registerStoreType({
         [v.wear > 0.5 ? 'bills' : 'license', 0.25],
       ]) {
         const n = prints.notice(k);
-        G.plane(n.mat, u, 2.3, 0.006, 0.26, 0.2, { uvRect: n.rect, rz: R.jit(0.03) });
+        G.plane(n.mat, u, 2.3, 0.006, 0.26, 0.2, {
+          uvRect: n.rect,
+          rz: R.jit(0.03),
+        });
       }
       G.pop();
     });
@@ -467,7 +577,13 @@ registerStoreType({
           ['lobo-lager'],
           ['malta-faro', 'cayo-tall'],
         ],
-        [SODA, SODA.slice(2), SODA20, SODA20.slice(2), ['zumbo-cola-20', 'tiki-orange-20']],
+        [
+          SODA,
+          SODA.slice(2),
+          SODA20,
+          SODA20.slice(2),
+          ['zumbo-cola-20', 'tiki-orange-20'],
+        ],
         [
           ENERGY,
           ['voltra', 'voltra-riptide'],
@@ -509,12 +625,28 @@ registerStoreType({
       const top = M.surf('laminate', { c: v.counter[1], wear: p.wear }),
         st = F.steel,
         bk = M.flat('#17181b', { rough: 0.5 });
-      G.boxB(M.surf('laminate', { c: v.counter[0] }), 0, 0.1, 0.33, fsl, 0.78, 0.62);
+      G.boxB(
+        M.surf('laminate', { c: v.counter[0] }),
+        0,
+        0.1,
+        0.33,
+        fsl,
+        0.78,
+        0.62,
+      );
       G.boxB(F.kick, 0, 0, 0.3, fsl, 0.1, 0.56);
       G.box(top, 0, 0.9, 0.34, fsl + 0.02, 0.04, 0.68);
-      G.plane(M.surf('subway', { c: [236, 236, 230], wear: p.wear }), 0, 1.5, 0.004, fsl, 1.15, {
-        step: 0.4,
-      });
+      G.plane(
+        M.surf('subway', { c: [236, 236, 230], wear: p.wear }),
+        0,
+        1.5,
+        0.004,
+        fsl,
+        1.15,
+        {
+          step: 0.4,
+        },
+      );
       ctx.solid(-fsl / 2, 0, 0, fsl / 2, 0.92, 0.66, { occ: false });
       ctx.shadow(0, 0.33, fsl + 0.2, 0.9);
       // coffee: two brewers with glass pots, three airpots, cup towers, lids, creamer and sugar caddy
@@ -535,7 +667,15 @@ registerStoreType({
           0.42,
           { seg: 10 },
         );
-        G.box(M.glow('#ff8a1f', 1.4, 2), u + 0.07, 1.3, 0.441, 0.012, 0.012, 0.002);
+        G.box(
+          M.glow('#ff8a1f', 1.4, 2),
+          u + 0.07,
+          1.3,
+          0.441,
+          0.012,
+          0.012,
+          0.002,
+        );
       }
       for (let i = 0; i < 3; i++, u += 0.2) {
         G.cylB(st, u, 0.92, 0.3, 0.075, 0.36, { seg: 12 });
@@ -551,7 +691,12 @@ registerStoreType({
             g.fillStyle = '#fff';
             g.font = '700 15px Arial';
             g.textAlign = 'center';
-            g.fillText(['CUBAN ROAST', 'DECAF', 'HOUSE BLEND'][i], w / 2, 30, w - 6);
+            g.fillText(
+              ['CUBAN ROAST', 'DECAF', 'HOUSE BLEND'][i],
+              w / 2,
+              30,
+              w - 6,
+            );
           },
           { global: true },
         );
@@ -559,7 +704,11 @@ registerStoreType({
       }
       for (const pid of ['coffee-small', 'coffee-large']) {
         for (let k = 0; k < 9; k++)
-          ctx.item(pid, u, 0.92 + k * 0.012, 0.3, 0, { zone: 'coffee', row: 8 - k, s: 1 });
+          ctx.item(pid, u, 0.92 + k * 0.012, 0.3, 0, {
+            zone: 'coffee',
+            row: 8 - k,
+            s: 1,
+          });
         u += 0.14;
       }
       ctx.use(-fsl / 2 + 0.6, 1.1, 0.5, {
@@ -571,17 +720,21 @@ registerStoreType({
       ctx.poi('coffee', -fsl / 2 + 0.7, 1.15, Math.PI);
       // roller grill under a sneeze guard, with bun drawer and condiment pumps
       u += 0.35;
-      G.boxB(st, u, 0.92, 0.32, 0.62, 0.12, 0.46);
-      for (let k = 0; k < 9; k++)
-        G.cyl(
-          M.flat('#d9dcdf', { metal: 0.9, rough: 0.2 }),
-          u,
-          1.06,
-          0.14 + k * 0.045,
-          0.012,
-          0.58,
-          { rz: Math.PI / 2, seg: 8 },
-        );
+      // the user's roller grill (Nov 21 inbox, story/roller_grill.glb: 0.62 m, rollers along x, dials toward the
+      // customers) on the counter; the code box and rollers when it is missing (?libswap=0)
+      if (!libModel(ctx, 'roller_grill', u, 0.34, 0, 0.92)) {
+        G.boxB(st, u, 0.92, 0.32, 0.62, 0.12, 0.46);
+        for (let k = 0; k < 9; k++)
+          G.cyl(
+            M.flat('#d9dcdf', { metal: 0.9, rough: 0.2 }),
+            u,
+            1.06,
+            0.14 + k * 0.045,
+            0.012,
+            0.58,
+            { rz: Math.PI / 2, seg: 8 },
+          );
+      }
       const dogs = [];
       for (let k = 0; k < 8; k++) {
         if (R.chance(0.22)) continue;
@@ -595,7 +748,9 @@ registerStoreType({
         );
         if (s1) dogs.push(s1);
       }
-      G.box(M.glass({ opacity: 0.18 }), u, 1.3, 0.5, 0.64, 0.3, 0.008, { rx: 0.5 });
+      G.box(M.glass({ opacity: 0.18 }), u, 1.3, 0.5, 0.64, 0.3, 0.008, {
+        rx: 0.5,
+      });
       G.box(st, u, 1.43, 0.34, 0.66, 0.012, 0.2);
       ctx.light.led(ctx, [u - 0.28, 1.41, 0.34], [u + 0.28, 1.41, 0.34], {
         color: '#ffb46a',
@@ -666,7 +821,16 @@ registerStoreType({
               g.font = '700 10px Arial';
               g.textAlign = 'center';
               g.fillText(
-                ['COLA', 'CHERRY', 'ZERO', 'ORANGE', 'PIÑA', 'LIMÓN', 'RALLY', 'TEA'][i],
+                [
+                  'COLA',
+                  'CHERRY',
+                  'ZERO',
+                  'ORANGE',
+                  'PIÑA',
+                  'LIMÓN',
+                  'RALLY',
+                  'TEA',
+                ][i],
                 ((i + 0.5) * w) / 8,
                 h / 2 + 3,
               );
@@ -675,7 +839,8 @@ registerStoreType({
           { global: true, lit: 1.1, ch: 1 },
         );
         G.plane(fp.mat, u, 1.42, 0.552, 0.66, 0.17, { uvRect: fp.rect });
-        for (let k = 0; k < 8; k++) G.box(st, u - 0.29 + k * 0.083, 1.27, 0.57, 0.03, 0.08, 0.05);
+        for (let k = 0; k < 8; k++)
+          G.box(st, u - 0.29 + k * 0.083, 1.27, 0.57, 0.03, 0.08, 0.05);
         for (let k = 0; k < 6; k++)
           ctx.item('fountain-32', u + 0.52, 0.92 + k * 0.014, 0.3, 0, {
             zone: 'fountain',
@@ -734,14 +899,29 @@ registerStoreType({
     const rx = /Rx|Drugs|Farmacia|Pharmacy/.test(p.name),
       plansA = rx
         ? [
-            [DEPT.beauty.slice(1), DEPT.health.slice(0, 3), DEPT.health.slice(3), DEPT.beauty],
-            [DEPT.household.slice(3), DEPT.paper, DEPT.beauty.slice(2), DEPT.health],
+            [
+              DEPT.beauty.slice(1),
+              DEPT.health.slice(0, 3),
+              DEPT.health.slice(3),
+              DEPT.beauty,
+            ],
+            [
+              DEPT.household.slice(3),
+              DEPT.paper,
+              DEPT.beauty.slice(2),
+              DEPT.health,
+            ],
             [CHIPS, SNACK, DEPT.cookies.slice(0, 3), DEPT.health.slice(2)],
           ]
         : [
             [PANTRY, MISC, SNACK, CHIPS],
             [CHIPS, SNACK, ['donpepe-mariquitas', 'quesitos'], CHIPS.slice(1)],
-            [['zumbo-cola-2l', 'torque-oil'], PANTRY, ['dona-pastelito', 'dona-cake'], SNACK],
+            [
+              ['zumbo-cola-2l', 'torque-oil'],
+              PANTRY,
+              ['dona-pastelito', 'dona-cake'],
+              SNACK,
+            ],
             [
               DEPT.paper.slice(1),
               DEPT.household.slice(3),
@@ -750,7 +930,10 @@ registerStoreType({
             ],
           ];
     for (let i = 0; i < ng; i++) {
-      const gx = ng === 1 ? (gx0 + gx1) / 2 : gx0 + 0.45 + (i * (gx1 - gx0 - 0.9)) / (ng - 1);
+      const gx =
+        ng === 1
+          ? (gx0 + gx1) / 2
+          : gx0 + 0.45 + (i * (gx1 - gx0 - 0.9)) / (ng - 1);
       const sg = prints.promo(
         R.pick(['SNACK DEAL', 'OFERTA', 'MIX & MATCH']),
         R.pick(['2 FOR $6', '3 X $5', '2 FOR $4']),
@@ -776,8 +959,15 @@ registerStoreType({
     ctx.G.at(fx * 0.45, S.z1 - 0.75, 0, () =>
       ctx.solid(-1.4, 0, -0.2, 0.5, 0.5, 0.2, { occ: false }),
     );
-    atm(ctx, fl * (S.w / 2 - 0.4), S.z1 - 0.45, (-fl * Math.PI) / 2 + (fl > 0 ? 0 : 0));
-    trashCan(ctx, P.doorX + fl * -1.5, S.z1 - 0.4);
+    // the ATM (0.9 x 0.7 turned sideways) stands flush on the side wall and clear of the storefront bulkhead, whose
+    // inner face is 0.222 m inside the lot front (it stood 12 cm through it)
+    atm(
+      ctx,
+      fl * (S.w / 2 - 0.46),
+      S.z1 - 0.6,
+      (-fl * Math.PI) / 2 + (fl > 0 ? 0 : 0),
+    );
+    trashCan(ctx, P.doorX + fl * -1.5, S.z1 - 0.54);
     floorMat(ctx, P.doorX, S.z1 - 2.2, 1.6, 0.9, [40, 36, 32]);
     if (p.wear > 0.3) {
       floorSign(ctx, R.range(-1, 1), S.cz + R.range(-1, 1), R() * 3);
@@ -802,10 +992,28 @@ registerStoreType({
     cctvDome(ctx, cx - fl * 0.4, ch, cz);
     cctvDome(ctx, -fl * (S.w / 2 - 0.8), ch, S.z0 + 1.2);
     cctvDome(ctx, P.doorX, ch, S.z1 - 0.7);
-    convexMirror(ctx, -fl * (S.w / 2 - 0.25), ch - 0.4, S.z0 + 0.95, (fl * Math.PI) / 4);
-    exitSign(ctx, P.doorX, Math.min(ch - 0.12, ctx.front.gh + 0.25), S.z1 - 0.24, Math.PI);
+    convexMirror(
+      ctx,
+      -fl * (S.w / 2 - 0.25),
+      ch - 0.4,
+      S.z0 + 0.95,
+      (fl * Math.PI) / 4,
+    );
+    exitSign(
+      ctx,
+      P.doorX,
+      Math.min(ch - 0.12, ctx.front.gh + 0.25),
+      S.z1 - 0.24,
+      Math.PI,
+    );
     if (v.tier !== 'luxury')
-      wallFan(ctx, fl * (S.w / 2 - 0.01), ch - 0.5, S.z0 + 1.6, (-fl * Math.PI) / 2);
+      wallFan(
+        ctx,
+        fl * (S.w / 2 - 0.01),
+        ch - 0.5,
+        S.z0 + 1.6,
+        (-fl * Math.PI) / 2,
+      );
     // pennant string across the store and hanging aisle promos
     {
       const n = 14,
@@ -819,14 +1027,26 @@ registerStoreType({
         const t = (i + 0.5) / n,
           x = -S.w / 2 + 0.3 + t * (S.w - 0.6),
           y = ch - 0.12 - Math.sin(t * Math.PI) * 0.28;
-        G.box(pm[i % 3], x, y - 0.11, za, 0.2, 0.22, 0.002, { rz: R.jit(0.12) });
+        G.box(pm[i % 3], x, y - 0.11, za, 0.2, 0.22, 0.002, {
+          rz: R.jit(0.12),
+        });
       }
-      G.cyl(M.flat('#e8e8e0', {}), 0, ch - 0.2, za, 0.003, S.w - 0.5, { rz: Math.PI / 2, seg: 4 });
+      G.cyl(M.flat('#e8e8e0', {}), 0, ch - 0.2, za, 0.003, S.w - 0.5, {
+        rz: Math.PI / 2,
+        seg: 4,
+      });
     }
-    const hs = prints.promo('COLD BEER', '12 PK $14.99', 'Cayo Light cans', {
-      bg: '#ffd21f',
-      band: v.pal[0],
-    });
+    // QA Nov 22: a pharmacy hung the gas station's beer promo over its aisles
+    const isRx = /Rx|Drugs|Farmacia|Pharmacy/.test(p.name);
+    const hs = isRx
+      ? prints.promo('FLU SHOTS', 'WALK-INS', 'No appointment needed', {
+          bg: '#ffffff',
+          band: v.pal[0],
+        })
+      : prints.promo('COLD BEER', '12 PK $14.99', 'Cayo Light cans', {
+          bg: '#ffd21f',
+          band: v.pal[0],
+        });
     G.at(0, S.cz - 0.5, 0, () => {
       for (const s of [1, -1])
         G.plane(hs.mat, 0, ch - 0.42, s * 0.004, 1.0, 0.62, {
@@ -908,7 +1128,9 @@ registerStoreType({
       });
     }
     const hrs = prints.hours();
-    G.plane(hrs.mat, P.doorX + P.doorW / 4, 1.35, S.z1 - 0.02, 0.3, 0.36, { uvRect: hrs.rect });
+    G.plane(hrs.mat, P.doorX + P.doorW / 4, 1.35, S.z1 - 0.02, 0.3, 0.36, {
+      uvRect: hrs.rect,
+    });
     // exterior sign on the fascia + gooseneck lamps
     const sg = prints.storeSign({
         style: v.painted ? 'painted' : 'box',
@@ -917,8 +1139,70 @@ registerStoreType({
       }),
       sw = Math.min(P.W - 1, 6.2),
       sy = ctx.front.gh + ctx.front.fascia / 2;
-    G.box(M.flat(v.pal[0], { rough: 0.5 }), 0, sy, S.z1 + 0.06, sw + 0.12, sw / 5.2 + 0.1, 0.1);
+    G.box(
+      M.flat(v.pal[0], { rough: 0.5 }),
+      0,
+      sy,
+      S.z1 + 0.06,
+      sw + 0.12,
+      sw / 5.2 + 0.1,
+      0.1,
+    );
     G.plane(sg.mat, 0, sy, S.z1 + 0.112, sw, sw / 5.2, { uvRect: sg.rect });
+    if (v.painted && sg.mat.map && !SIGN_NIGHT_OFF) {
+      // polish r4 (Nov 20): painted fascia signs (Conch Stop, El Rapido...) went black at night. Two gooseneck lamps now wash
+      // the sign, and an additive copy of the sign face brightens with the hour (dark by day, full after dusk) while the
+      // store is lit. ?signnight=0 = old.
+      const ov = new THREE.MeshBasicMaterial({
+        map: sg.mat.map,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        toneMapped: false,
+        color: 0x000000,
+      });
+      ov.onBeforeRender = () => {
+        const h = globalThis.game?.timeOfDay ?? 12,
+          n =
+            h >= 19.2 || h < 5.4
+              ? 1
+              : h > 17.8
+                ? (h - 17.8) / 1.4
+                : h < 6.6
+                  ? (6.6 - h) / 1.2
+                  : 0;
+        ov.color.setRGB(0.62 * n, 0.55 * n, 0.44 * n); // warm incandescent wash
+      };
+      G.plane(ov, 0, sy, S.z1 + 0.116, sw, sw / 5.2, { uvRect: sg.rect });
+      const lm = M.flat('#26282c', { rough: 0.4, metal: 0.7 }),
+        top = sy + sw / 10.4 + 0.05;
+      for (const sx of [-1, 1]) {
+        const lx = sx * sw * 0.3;
+        G.tube(
+          lm,
+          [
+            [lx, top, S.z1 + 0.1],
+            [lx, top + 0.2, S.z1 + 0.25],
+            [lx, top + 0.14, S.z1 + 0.5],
+          ],
+          0.014,
+          { segs: 8 },
+        );
+        G.cyl(lm, lx, top + 0.1, S.z1 + 0.52, 0.11, 0.08, {
+          r2: 0.035,
+          seg: 10,
+        });
+        G.box(
+          M.glow('#ffe2b0', 2.2, 1),
+          lx,
+          top + 0.055,
+          S.z1 + 0.52,
+          0.12,
+          0.004,
+          0.12,
+        );
+      }
+    }
     yield;
     // ---- back of house
     const K = P.get('stock'),
@@ -928,6 +1212,12 @@ registerStoreType({
       const n = Math.floor(sp.len / 1.6);
       for (let i = 0; i < n; i++) {
         const at = P.onFace(sp.face, sp.a + ((i + 0.5) * sp.len) / n, 0);
+        // keep the staff lockers' spot on this wall clear (a rack stood across the locker doors; Nov 21 review)
+        if (
+          Math.hypot(at.x - (K.x1 - 0.55), at.z - K.z0) <
+          1.45 / 2 + 0.62 / 2 + 0.1
+        )
+          continue;
         stockRack(ctx, at.x, at.z, at.ry, { l: 1.45 });
       }
     }
@@ -944,7 +1234,10 @@ registerStoreType({
       }
       safe(ctx, O.x1 - 0.4, O.z1 - 0.4, Math.PI);
       const n = prints.notice('nocash');
-      G.plane(n.mat, O.cx, 1.6, O.z1 - 0.07, 0.26, 0.2, { ry: Math.PI, uvRect: n.rect });
+      G.plane(n.mat, O.cx, 1.6, O.z1 - 0.07, 0.26, 0.2, {
+        ry: Math.PI,
+        uvRect: n.rect,
+      });
     }
     {
       const sp = P.spans(WC, 'back', 1)[0];
@@ -962,12 +1255,29 @@ registerStoreType({
   },
   staff(ctx) {
     return [
-      { role: 'clerk', post: 'post', routine: ['ring', 'restock-cooler', 'sweep', 'break'] },
-      { role: 'stocker', routine: ['restock', 'restock-cooler', 'mop'], chance: 0.6 },
+      {
+        role: 'clerk',
+        post: 'post',
+        routine: ['ring', 'restock-cooler', 'sweep', 'break'],
+      },
+      {
+        role: 'stocker',
+        routine: ['restock', 'restock-cooler', 'mop'],
+        chance: 0.6,
+      },
     ];
   },
   behaviors: {
-    customers: ['browse', 'cooler', 'coffee', 'hotfood', 'lotto', 'queue', 'pay', 'leave'],
+    customers: [
+      'browse',
+      'cooler',
+      'coffee',
+      'hotfood',
+      'lotto',
+      'queue',
+      'pay',
+      'leave',
+    ],
     regulars: ['lotto'],
   },
 });

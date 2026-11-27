@@ -69,7 +69,9 @@ export function spoonbill(P, { level = 0.86 } = {}) {
     }
   }
   // tail
-  const tail = P2('M284 280 L354 294 L350 309 L332 313 L343 326 L314 331 L302 340 L268 322 Z');
+  const tail = P2(
+    'M284 280 L354 294 L350 309 L332 313 L343 326 L314 331 L302 340 L268 322 Z',
+  );
   P.raise(tail, { level: level * 0.8, margin: 3, edge: DK });
   P.fill(
     tail,
@@ -181,10 +183,16 @@ export function spoonbill(P, { level = 0.86 } = {}) {
   for (let i = 0; i < 6; i++) {
     const a = [214 + i * 16, 310 - i * 2.2],
       b = [306 + i * 4.4, 304 - i * 1.4];
-    P.liner([a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 3], b], 1.9, 1, '#a8436f', {
-      alpha: 0.75,
-      groove: -0.4,
-    });
+    P.liner(
+      [a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 3], b],
+      1.9,
+      1,
+      '#a8436f',
+      {
+        alpha: 0.75,
+        groove: -0.4,
+      },
+    );
   }
   // neck
   const neck = P2(
@@ -389,7 +397,11 @@ export function tarpon(P, { level = 0.9 } = {}) {
     [4, 222],
   ]) {
     P.liner(
-      [[70, 144], [(70 + q[0]) / 2, (144 + q[1]) / 2 + (q[1] < 144 ? 3 : -3)], q],
+      [
+        [70, 144],
+        [(70 + q[0]) / 2, (144 + q[1]) / 2 + (q[1] < 144 ? 3 : -3)],
+        q,
+      ],
       2.4,
       0.9,
       '#1c3740',
@@ -708,7 +720,10 @@ export function leaf(
   for (let i = 0; i <= n; i++) {
     const t = i / n,
       x = len * t,
-      wv = w * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.72)), 0.9) * (1 - 0.2 * t),
+      wv =
+        w *
+        Math.pow(Math.sin(Math.PI * Math.pow(t, 0.72)), 0.9) *
+        (1 - 0.2 * t),
       s = serrate && i > 1 && i < n - 1 ? (i % 2 ? 1.9 : -1.2) : 0;
     up.push([x, -(wv + s)]);
     dn.push([x, wv * 0.92 + s]);
@@ -771,7 +786,14 @@ export function leaf(
 // ---------------------------------------------------------------- hibiscus bloom, centered at the origin; r = petal reach
 export function hibiscus(
   P,
-  { r = 62, inner = '#7c0f22', mid = '#d8322c', outer = '#ff8559', level = 0.8, column = 0.5 } = {},
+  {
+    r = 62,
+    inner = '#7c0f22',
+    mid = '#d8322c',
+    outer = '#ff8559',
+    level = 0.8,
+    column = 0.5,
+  } = {},
 ) {
   const k = r / 86,
     R = P.R,
@@ -784,7 +806,11 @@ export function hibiscus(
   for (let i = 0; i < 5; i++) {
     P.save();
     P.rotate(-Math.PI / 2 + i * ((Math.PI * 2) / 5) + R.gauss() * 0.05);
-    P.raise(petal, { level: level * (0.9 + i * 0.02), margin: (2.6 / k) * 0.8, edge: DK });
+    P.raise(petal, {
+      level: level * (0.9 + i * 0.02),
+      margin: (2.6 / k) * 0.8,
+      edge: DK,
+    });
     P.fill(
       petal,
       P.rgrad(0, 0, 4, 92, [
@@ -1030,14 +1056,25 @@ export function seaTurtle(P, { level = 0.84 } = {}) {
     });
     return p;
   };
-  flip('M110 70 C84 40 50 16 14 8 C8 22 20 44 50 62 C70 74 92 82 110 84 Z', [100, 80, 20, 14]);
+  flip(
+    'M110 70 C84 40 50 16 14 8 C8 22 20 44 50 62 C70 74 92 82 110 84 Z',
+    [100, 80, 20, 14],
+  );
   flip(
     'M118 136 C100 160 80 178 58 190 C54 178 62 160 80 142 C92 132 106 128 118 128 Z',
     [112, 132, 62, 186],
   );
-  flip('M232 132 C250 150 268 160 288 164 C290 152 280 138 262 126 Z', [236, 130, 284, 160]);
-  flip('M236 78 C256 66 276 62 292 64 C290 76 276 88 256 94 Z', [238, 80, 288, 68]);
-  const head = P2('M96 92 C78 80 54 82 40 98 C36 110 44 122 60 126 C76 128 90 122 98 112 Z');
+  flip(
+    'M232 132 C250 150 268 160 288 164 C290 152 280 138 262 126 Z',
+    [236, 130, 284, 160],
+  );
+  flip(
+    'M236 78 C256 66 276 62 292 64 C290 76 276 88 256 94 Z',
+    [238, 80, 288, 68],
+  );
+  const head = P2(
+    'M96 92 C78 80 54 82 40 98 C36 110 44 122 60 126 C76 128 90 122 98 112 Z',
+  );
   P.raise(head, { level: level * 0.9, margin: 3, edge: DK });
   P.fill(
     head,
@@ -1111,7 +1148,8 @@ export function seaTurtle(P, { level = 0.84 } = {}) {
     P.carve(p, 2.4, -0.5);
     const cx = s.reduce((a, q) => a + q[0], 0) / s.length,
       cy = s.reduce((a, q) => a + q[1], 0) / s.length;
-    for (const q of s) P.liner([[cx, cy], q], 1.6, 0.6, '#d9c283', { alpha: 0.4 });
+    for (const q of s)
+      P.liner([[cx, cy], q], 1.6, 0.6, '#d9c283', { alpha: 0.4 });
   }
   P.stroke(shell, '#d7c48c', 1.6, 0.5);
 }
@@ -1233,7 +1271,10 @@ export function lobster(P, { level = 0.82 } = {}) {
 }
 
 // ---------------------------------------------------------------- coconut palm silhouette painting; trunk base at the origin, height h
-export function palmTree(P, { h = 240, lean = 0.18, level = 0.6, cls = 'back' } = {}) {
+export function palmTree(
+  P,
+  { h = 240, lean = 0.18, level = 0.6, cls = 'back' } = {},
+) {
   const DK = '#1c1a12',
     top = [h * lean, -h];
   const trunk = P.linerPath(
@@ -1345,7 +1386,12 @@ export function sailfish(P, { level = 0.86 } = {}) {
   );
   P.within(sail, () => {
     for (let i = 0; i < 30; i++) {
-      const d = P.ellipse(110 + P.R() * 180, -50 + P.R() * 86, 3 + P.R() * 3, 3 + P.R() * 3);
+      const d = P.ellipse(
+        110 + P.R() * 180,
+        -50 + P.R() * 86,
+        3 + P.R() * 3,
+        3 + P.R() * 3,
+      );
       P.fill(d, 'rgba(8,20,54,0.6)');
     }
   });
@@ -1526,7 +1572,10 @@ export function limeSlice(P, { r = 50, level = 0.74 } = {}) {
     const a0 = (i * Math.PI) / 4 + 0.07,
       a1 = ((i + 1) * Math.PI) / 4 - 0.07;
     const seg = new Path2D();
-    seg.moveTo(Math.cos((a0 + a1) / 2) * r * 0.1, Math.sin((a0 + a1) / 2) * r * 0.1);
+    seg.moveTo(
+      Math.cos((a0 + a1) / 2) * r * 0.1,
+      Math.sin((a0 + a1) / 2) * r * 0.1,
+    );
     seg.arc(0, 0, r * 0.8, a0, a1);
     seg.closePath();
     P.fill(
@@ -1645,7 +1694,10 @@ export function carvedText(
       });
     P.material(base.path, 'gold');
   } else {
-    P.fill(base.path, Array.isArray(fill) ? P.grad(0, top, 0, bot, fill) : fill);
+    P.fill(
+      base.path,
+      Array.isArray(fill) ? P.grad(0, top, 0, bot, fill) : fill,
+    );
   }
   P.raiseLetters(base.path, { level, ridge: ridge ?? cap * 0.075 });
   return base;
@@ -1688,7 +1740,12 @@ export function ribbon(
       ]),
     );
     P.bristles(t, {
-      box: [Math.min(xe - 20, xe + s * tail), y + 10, Math.max(xe + 20, xe + s * tail), y + 20 + h],
+      box: [
+        Math.min(xe - 20, xe + s * tail),
+        y + 10,
+        Math.max(xe + 20, xe + s * tail),
+        y + 20 + h,
+      ],
       n: 30,
       len: [12, 30],
       w: [2, 5],
@@ -1721,7 +1778,14 @@ export function ribbon(
     ]),
   );
   P.within(band, () => {
-    P.blob(cx - halfW * 0.55, y + h * 0.2, halfW * 0.3, h * 0.25, '#ffb7a0', 0.5);
+    P.blob(
+      cx - halfW * 0.55,
+      y + h * 0.2,
+      halfW * 0.3,
+      h * 0.25,
+      '#ffb7a0',
+      0.5,
+    );
     P.blob(cx + halfW * 0.5, y + h * 0.75, halfW * 0.4, h * 0.2, darker, 0.4);
   });
   P.bristles(band, {
@@ -1817,7 +1881,12 @@ export function dropping(P, x, y, s = 1) {
   }
   for (let i = 0; i < 5; i++)
     P.fill(
-      P.ellipse(x + R.gauss() * 16 * s, y + R.gauss() * 9 * s, 1.6 * s, 1.3 * s),
+      P.ellipse(
+        x + R.gauss() * 16 * s,
+        y + R.gauss() * 9 * s,
+        1.6 * s,
+        1.3 * s,
+      ),
       'rgba(236,234,224,0.85)',
     );
 }

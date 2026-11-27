@@ -49,8 +49,25 @@ export function build(ctx) {
     MP = mat.metalPaint();
   const gray = (k = 1) => kit.vary(kit.mul(C.deck, k), r, 0.08),
     dark = () => kit.vary(C.deckDark, r, 0.09);
-  const box = (m, sx, sy, sz, x, y, z, o = {}, rx = 0, ry = 0, rz = 0, Bt = B) =>
-    Bt.box(m, sx, sy, sz, M(x, y, z, rx, ry, rz), { bevel: 0.004, rand: r, ...o });
+  const box = (
+    m,
+    sx,
+    sy,
+    sz,
+    x,
+    y,
+    z,
+    o = {},
+    rx = 0,
+    ry = 0,
+    rz = 0,
+    Bt = B,
+  ) =>
+    Bt.box(m, sx, sy, sz, M(x, y, z, rx, ry, rz), {
+      bevel: 0.004,
+      rand: r,
+      ...o,
+    });
   const hc = (x) => +x.toFixed(4);
 
   // ================= posts, footings, beams, joists, rims =================
@@ -72,7 +89,12 @@ export function build(ctx) {
       x,
       0.05 + h / 2,
       z,
-      { grain: 1, color: kit.vary(C.post, r, 0.04), wear: [0.95, 0.55 + r() * 0.2], bevel: 0.012 },
+      {
+        grain: 1,
+        color: kit.vary(C.post, r, 0.04),
+        wear: [0.95, 0.55 + r() * 0.2],
+        bevel: 0.012,
+      },
       lean,
       (r() - 0.5) * 0.02,
       lean * 0.6,
@@ -88,7 +110,11 @@ export function build(ctx) {
   // beams along X on every Z line: 3-ply 2x12, top flush with the joist bottoms, ends cut 2 cm past the outer posts
   const W0 = P.W0,
     BZ0 = P.BZ0,
-    beamLines = [BZ0, -10.4, -7.0, -3.6, -1.6].map((z) => ({ z, x0: W0, x1: 8.5 }));
+    beamLines = [BZ0, -10.4, -7.0, -3.6, -1.6].map((z) => ({
+      z,
+      x0: W0,
+      x1: 8.5,
+    }));
   for (const L of beamLines) {
     const x0 = L.x0 - ps / 2 - 0.02,
       x1 = L.x1 + ps / 2 + 0.02,
@@ -130,7 +156,8 @@ export function build(ctx) {
   // joists along Z (on the beams), the platform outline per x
   const zSpan = () => [BZ0 - 0.08, -1.6 + 0.08];
   const jx = [];
-  for (let x = W0 - ps / 2 + 0.03; x < 8.5 + ps / 2 - 0.02; x += J.oc) jx.push(x);
+  for (let x = W0 - ps / 2 + 0.03; x < 8.5 + ps / 2 - 0.02; x += J.oc)
+    jx.push(x);
   for (const x of jx) {
     const [z0, z1] = zSpan(x);
     box(WOOD, J.t, J.d, z1 - z0 - 0.004, x, joistBot + J.d / 2, (z0 + z1) / 2, {
@@ -153,7 +180,13 @@ export function build(ctx) {
       (x0 + x1) / 2,
       joistBot + J.d / 2 + 0.005,
       (z0 + z1) / 2,
-      { grain: hz ? 0 : 2, color: gray(0.9), wear: 0.7, bevel: 0.006, shade: [0.85, 1] },
+      {
+        grain: hz ? 0 : 2,
+        color: gray(0.9),
+        wear: 0.7,
+        bevel: 0.006,
+        shade: [0.85, 1],
+      },
     );
   };
   const ex = 0.0225,
@@ -172,16 +205,26 @@ export function build(ctx) {
     for (let z = Bd.z0; z < Bd.z1 - 0.01; z += 1.22) {
       const sx = Math.min(2.44, Bd.x1 - x),
         sz = Math.min(1.22, Bd.z1 - z);
-      box(PLY, sx - 0.006, 0.019, sz - 0.006, x + sx / 2, joistTop + 0.0095 - 0.0005, z + sz / 2, {
-        color: kit.vary(0x8f7d62, r, 0.12),
-        wear: 0.8,
-        bevel: 0,
-      });
+      box(
+        PLY,
+        sx - 0.006,
+        0.019,
+        sz - 0.006,
+        x + sx / 2,
+        joistTop + 0.0095 - 0.0005,
+        z + sz / 2,
+        {
+          color: kit.vary(0x8f7d62, r, 0.12),
+          wear: 0.8,
+          bevel: 0,
+        },
+      );
     }
 
   // ================= deck boards (along X), screws =================
   const pitch = db.w + db.gap,
-    snap = (x) => jx.reduce((b, j) => (Math.abs(j - x) < Math.abs(b - x) ? j : b), jx[0]);
+    snap = (x) =>
+      jx.reduce((b, j) => (Math.abs(j - x) < Math.abs(b - x) ? j : b), jx[0]);
   const screws = [];
   const deckRow = (z, x0, x1) => {
     let x = x0;
@@ -200,7 +243,12 @@ export function build(ctx) {
         (x + xe) / 2,
         F - db.t / 2 + (r() - 0.5) * 0.002,
         z,
-        { grain: 0, color: tone, wear: fresh ? 0.1 : 0.35 + r() * 0.5, bevel: 0.005 },
+        {
+          grain: 0,
+          color: tone,
+          wear: fresh ? 0.1 : 0.35 + r() * 0.5,
+          bevel: 0.005,
+        },
         (r() - 0.5) * 0.008,
       );
       for (const j of jx)
@@ -209,8 +257,13 @@ export function build(ctx) {
       x = xe;
     }
   };
-  for (let z = BZ0 - 0.08 + pitch / 2; z < -1.6 + 0.08 - db.w / 2 + 0.01; z += pitch) {
-    if (z < -10.4 - db.w / 2 || z > -3.6 + db.w / 2) deckRow(z, RX0 + 0.02, RX1 + 0.04);
+  for (
+    let z = BZ0 - 0.08 + pitch / 2;
+    z < -1.6 + 0.08 - db.w / 2 + 0.01;
+    z += pitch
+  ) {
+    if (z < -10.4 - db.w / 2 || z > -3.6 + db.w / 2)
+      deckRow(z, RX0 + 0.02, RX1 + 0.04);
     else {
       deckRow(z, RX0 + 0.02, -6.5 - 0.17);
       deckRow(z, 6.5 + 0.17, RX1 + 0.04);
@@ -277,7 +330,18 @@ export function build(ctx) {
         0,
         ry,
       ); // top rail under the cap
-      box(WOOD, l, 0.04, 0.09, x, F + 0.1, z, { grain: 0, color: gray(0.9), wear: 0.6 }, 0, ry); // bottom rail
+      box(
+        WOOD,
+        l,
+        0.04,
+        0.09,
+        x,
+        F + 0.1,
+        z,
+        { grain: 0, color: gray(0.9), wear: 0.6 },
+        0,
+        ry,
+      ); // bottom rail
       const nb = Math.max(1, Math.floor(l / RL.oc)),
         sp = l / (nb + 1),
         bh = railY - 0.145 - (F + 0.12);
@@ -291,7 +355,12 @@ export function build(ctx) {
           bxx,
           F + 0.12 + bh / 2 + 0.001,
           bzz,
-          { grain: 1, color: gray(0.86 + r() * 0.2), wear: 0.55 + r() * 0.3, bevel: 0.005 },
+          {
+            grain: 1,
+            color: gray(0.86 + r() * 0.2),
+            wear: 0.55 + r() * 0.3,
+            bevel: 0.005,
+          },
           0,
           ry,
         );
@@ -313,7 +382,10 @@ export function build(ctx) {
         ry,
       );
     }
-    Fr.col.box((ax + bx) / 2, F + 0.55, (az + bz) / 2, len, 1.1, 0.12, { ry, tag: 'rail' });
+    Fr.col.box((ax + bx) / 2, F + 0.55, (az + bz) / 2, len, 1.1, 0.12, {
+      ry,
+      tag: 'rail',
+    });
   };
   // ================= rails: the deck wraps the whole house, tight (user review), open only at the two stair heads =================
   const e = 0.06,
@@ -351,7 +423,11 @@ export function build(ctx) {
       ry = Math.atan2(-dz, dx),
       total = n * run,
       drop = (n + 1) * rise;
-    const at = (t, y, s = 0) => [o.x + dx * t + px * s, y, o.z + dz * t + pz * s];
+    const at = (t, y, s = 0) => [
+      o.x + dx * t + px * s,
+      y,
+      o.z + dz * t + pz * s,
+    ];
     for (let i = 1; i <= n; i++) {
       const y = Y - rise * i;
       for (const k of [0, 1]) {
@@ -364,7 +440,12 @@ export function build(ctx) {
           p[0],
           p[1],
           p[2],
-          { grain: 2, color: gray(0.82 + r() * 0.26), wear: 0.5 + r() * 0.4, bevel: 0.006 },
+          {
+            grain: 2,
+            color: gray(0.82 + r() * 0.26),
+            wear: 0.5 + r() * 0.4,
+            bevel: 0.006,
+          },
           0,
           ry,
         );
@@ -374,15 +455,25 @@ export function build(ctx) {
     for (const s of [-1, 1]) {
       const a = at(-0.05, Y - 0.06, s * (o.w / 2 - 0.025)),
         b = at(total + 0.12, Y - drop + 0.12, s * (o.w / 2 - 0.025));
-      B.strut(WOOD, a, b, 0.045, 0.29, { color: gray(0.85), wear: 0.7, bevel: 0.006, rand: r });
+      B.strut(WOOD, a, b, 0.045, 0.29, {
+        color: gray(0.85),
+        wear: 0.7,
+        bevel: 0.006,
+        rand: r,
+      });
     }
     const slope = Math.atan2(drop, total + run),
       sl = Math.hypot(drop, total + run),
-      mid = at((total + run) / 2 - 0.1 * Math.sin(slope), Y - drop / 2 - 0.1 * Math.cos(slope));
+      mid = at(
+        (total + run) / 2 - 0.1 * Math.sin(slope),
+        Y - drop / 2 - 0.1 * Math.cos(slope),
+      );
     Fr.col.boxQ(
       mid,
       [sl / 2 + 0.05, 0.1, o.w / 2],
-      new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, -slope, 'YXZ')),
+      new THREE.Quaternion().setFromEuler(
+        new THREE.Euler(0, ry, -slope, 'YXZ'),
+      ),
       { tag: 'stair', surface: 'wood' },
     );
     // sloped rails: posts at the foot and the head, cap + sub rail, balusters
@@ -400,7 +491,12 @@ export function build(ctx) {
       });
       const tl = [top[0], top[1] - 0.12, top[2]],
         bl = [bot[0], bot[1] - 0.12, bot[2]];
-      B.strut(WOOD, tl, bl, 0.04, 0.09, { color: gray(0.9), wear: 0.6, bevel: 0.005, rand: r });
+      B.strut(WOOD, tl, bl, 0.04, 0.09, {
+        color: gray(0.9),
+        wear: 0.6,
+        bevel: 0.005,
+        rand: r,
+      });
       const bp = at(total + run - 0.08, 0, off);
       box(
         WOOD,
@@ -436,7 +532,9 @@ export function build(ctx) {
       Fr.col.boxQ(
         at((total + run) / 2, Y - drop / 2 + 0.55, off),
         [sl / 2, 0.55, 0.05],
-        new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, -slope, 'YXZ')),
+        new THREE.Quaternion().setFromEuler(
+          new THREE.Euler(0, ry, -slope, 'YXZ'),
+        ),
         { tag: 'rail' },
       );
     }
@@ -480,12 +578,22 @@ export function build(ctx) {
       }
     }
     for (const [zz] of [[z0], [z1]])
-      box(LW, 0.05, Math.max(yTop0, yTop1), 0.07, x, Math.max(yTop0, yTop1) / 2, zz, {
-        color: col,
-        wear: 0.5,
-      });
+      box(
+        LW,
+        0.05,
+        Math.max(yTop0, yTop1),
+        0.07,
+        x,
+        Math.max(yTop0, yTop1) / 2,
+        zz,
+        {
+          color: col,
+          wear: 0.5,
+        },
+      );
     box(LW, 0.05, 0.07, len, x, 0.07, (z0 + z1) / 2, { color: col, wear: 0.6 });
-    if (o.col) Fr.col.box(x, 0.8, (z0 + z1) / 2, 0.1, 1.6, len, { tag: 'lattice' });
+    if (o.col)
+      Fr.col.box(x, 0.8, (z0 + z1) / 2, 0.1, 1.6, len, { tag: 'lattice' });
   };
   const latticeTo = (LB, x, z0, z1, yTop0, yTop1) => {
     const LW = mat.paint({ peel: 'a', fade: 0.6, gloss: 0.93 }),
@@ -524,7 +632,10 @@ export function build(ctx) {
           { color: col, wear: 0.5, bevel: 0.003 },
         );
       }
-    LB.box(LW, 0.05, 0.07, len, M(x, 0.07, (z0 + z1) / 2), { color: col, wear: 0.6 });
+    LB.box(LW, 0.05, 0.07, len, M(x, 0.07, (z0 + z1) / 2), {
+      color: col,
+      wear: 0.6,
+    });
   };
   const sideStair = (S2, sgnX) => {
     // sgnX: -1 west side (runs +Z toward the front corner), +1 east side (runs -Z toward the bay corner)
@@ -549,18 +660,35 @@ export function build(ctx) {
     const xo = sgnX < 0 ? pd.x0 + 0.06 : pd.x1 - 0.06,
       zBack = dirZ > 0 ? pd.z0 + 0.06 : pd.z1 - 0.06;
     for (const zz of [pd.z0 + 0.06, pd.z1 - 0.06]) {
-      box(WHITE, 0.14, beamTop - 0.05, 0.14, xo, 0.05 + (beamTop - 0.05) / 2, zz, {
-        grain: 1,
-        color: kit.vary(C.post, r, 0.04),
-        wear: [0.95, 0.6],
-        bevel: 0.01,
-      });
+      box(
+        WHITE,
+        0.14,
+        beamTop - 0.05,
+        0.14,
+        xo,
+        0.05 + (beamTop - 0.05) / 2,
+        zz,
+        {
+          grain: 1,
+          color: kit.vary(C.post, r, 0.04),
+          wear: [0.95, 0.6],
+          bevel: 0.01,
+        },
+      );
       Fr.col.box(xo, 1.6, zz, 0.16, 3.2, 0.16, { tag: 'pile' });
     }
-    Fr.col.box(xc, F - 0.16, (pd.z0 + pd.z1) / 2, pd.x1 - pd.x0 + 0.1, 0.32, pd.z1 - pd.z0, {
-      tag: 'deck',
-      surface: 'wood',
-    });
+    Fr.col.box(
+      xc,
+      F - 0.16,
+      (pd.z0 + pd.z1) / 2,
+      pd.x1 - pd.x0 + 0.1,
+      0.32,
+      pd.z1 - pd.z0,
+      {
+        tag: 'deck',
+        surface: 'wood',
+      },
+    );
     railRun(xo, zBack, xo, dirZ > 0 ? pd.z1 : pd.z0, { noEnd: true });
     railRun(sgnX < 0 ? RE.x0 : RE.x1, zBack, xo, zBack, { noStart: true });
     // flight 1 (10 risers) from the pad, the landing, flight 2 (10 risers) to the ground
@@ -599,7 +727,9 @@ export function build(ctx) {
           wear: [0.95, 0.6],
           bevel: 0.01,
         });
-        Fr.col.box(x, (yL + RL.h) / 2, z, 0.14, yL + RL.h, 0.14, { tag: 'pile' });
+        Fr.col.box(x, (yL + RL.h) / 2, z, 0.14, yL + RL.h, 0.14, {
+          tag: 'pile',
+        });
       }
     Fr.col.box(xc, yL - 0.1, (la + lb) / 2, pd.x1 - pd.x0, 0.2, lb - la, {
       tag: 'deck',
@@ -612,18 +742,38 @@ export function build(ctx) {
         color: gray(0.92),
         wear: 0.6,
       });
-      box(WOOD, 0.145, 0.04, lb - la + 0.1, xr, yL + RL.h + 0.02, (la + lb) / 2, {
-        grain: 2,
-        color: gray(0.96),
-        wear: 0.65,
-      });
+      box(
+        WOOD,
+        0.145,
+        0.04,
+        lb - la + 0.1,
+        xr,
+        yL + RL.h + 0.02,
+        (la + lb) / 2,
+        {
+          grain: 2,
+          color: gray(0.96),
+          wear: 0.65,
+        },
+      );
       for (let z = la + 0.15; z < lb - 0.1; z += RL.oc)
-        box(WOOD, RL.bal, RL.h - 0.26, RL.bal, xr, yL + 0.12 + (RL.h - 0.26) / 2, z, {
-          grain: 1,
-          color: gray(0.9),
-          wear: 0.6,
-        });
-      Fr.col.box(xr, yL + 0.55, (la + lb) / 2, 0.1, 1.1, lb - la, { tag: 'rail' });
+        box(
+          WOOD,
+          RL.bal,
+          RL.h - 0.26,
+          RL.bal,
+          xr,
+          yL + 0.12 + (RL.h - 0.26) / 2,
+          z,
+          {
+            grain: 1,
+            color: gray(0.9),
+            wear: 0.6,
+          },
+        );
+      Fr.col.box(xr, yL + 0.55, (la + lb) / 2, 0.1, 1.1, lb - la, {
+        tag: 'rail',
+      });
     }
     const f2 = flight({
       x: xc,
@@ -656,12 +806,21 @@ export function build(ctx) {
       rr = (F - dY) / n,
       run2 = 0.28;
     for (let i = 1; i < n; i++)
-      box(WOOD, w, 0.035, 0.27, xc, F - rr * i - 0.018, RE.z0 - (i - 0.5) * run2, {
-        grain: 0,
-        color: gray(0.86 + r() * 0.2),
-        wear: 0.55,
-        bevel: 0.005,
-      });
+      box(
+        WOOD,
+        w,
+        0.035,
+        0.27,
+        xc,
+        F - rr * i - 0.018,
+        RE.z0 - (i - 0.5) * run2,
+        {
+          grain: 0,
+          color: gray(0.86 + r() * 0.2),
+          wear: 0.55,
+          bevel: 0.005,
+        },
+      );
     for (const sd of [-1, 1])
       B.strut(
         WOOD,
@@ -669,7 +828,13 @@ export function build(ctx) {
         [xc + sd * (w / 2 + 0.02), dY - 0.02, RE.z0 - n * run2],
         0.045,
         0.22,
-        { color: gray(0.85), wear: 0.7, bevel: 0.006, rand: r, roll: Math.PI / 2 },
+        {
+          color: gray(0.85),
+          wear: 0.7,
+          bevel: 0.006,
+          rand: r,
+          roll: Math.PI / 2,
+        },
       );
     for (const sd of [-1, 1])
       B.strut(
@@ -688,7 +853,16 @@ export function build(ctx) {
       new THREE.Quaternion().setFromEuler(new THREE.Euler(sl, 0, 0, 'YXZ')),
       { tag: 'stair', surface: 'wood' },
     );
-    Fr.flight({ x: xc, z: RE.z0, y: F, dir: [0, -1], n: n - 1, w, rise: rr, run: run2 });
+    Fr.flight({
+      x: xc,
+      z: RE.z0,
+      y: F,
+      dir: [0, -1],
+      n: n - 1,
+      w,
+      rise: rr,
+      run: run2,
+    });
   }
   // r7b: the main stair (mock-up 11): head pad off the front edge at the east corner, flight 1 (9 risers) down +X, a 1.2 m landing,
   // flight 2 (9 risers) down -Z to a small wooden step platform in front of the annex door
@@ -706,38 +880,86 @@ export function build(ctx) {
         bevel: 0.005,
       });
     for (const xx of [NP.x0 + 0.03, xc, NP.x1 - 0.03])
-      box(WOOD, J.t, J.d, pzo - RE.z1 + 0.07, xx, joistBot + J.d / 2, (RE.z1 + pzo) / 2, {
-        grain: 2,
-        color: dark(),
-        wear: 0.4,
-      });
-    box(WOOD, pw + 0.04, J.d + db.t, 0.04, xc, joistBot + (J.d + db.t) / 2, pzo + 0.04, {
-      grain: 0,
-      color: gray(0.88),
-      wear: 0.6,
-    });
+      box(
+        WOOD,
+        J.t,
+        J.d,
+        pzo - RE.z1 + 0.07,
+        xx,
+        joistBot + J.d / 2,
+        (RE.z1 + pzo) / 2,
+        {
+          grain: 2,
+          color: dark(),
+          wear: 0.4,
+        },
+      );
+    box(
+      WOOD,
+      pw + 0.04,
+      J.d + db.t,
+      0.04,
+      xc,
+      joistBot + (J.d + db.t) / 2,
+      pzo + 0.04,
+      {
+        grain: 0,
+        color: gray(0.88),
+        wear: 0.6,
+      },
+    );
     for (const xx of [NP.x0, NP.x1]) {
-      box(WHITE, 0.14, beamTop - 0.05, 0.14, xx, 0.05 + (beamTop - 0.05) / 2, pzo, {
-        grain: 1,
-        color: kit.vary(C.post, r, 0.04),
-        wear: [0.95, 0.6],
-        bevel: 0.01,
+      box(
+        WHITE,
+        0.14,
+        beamTop - 0.05,
+        0.14,
+        xx,
+        0.05 + (beamTop - 0.05) / 2,
+        pzo,
+        {
+          grain: 1,
+          color: kit.vary(C.post, r, 0.04),
+          wear: [0.95, 0.6],
+          bevel: 0.01,
+        },
+      );
+      box(CONC, 0.36, 0.12, 0.36, xx, 0.05, pzo, {
+        color: 0xb9b5aa,
+        wear: 0.8,
+        bevel: 0.015,
       });
-      box(CONC, 0.36, 0.12, 0.36, xx, 0.05, pzo, { color: 0xb9b5aa, wear: 0.8, bevel: 0.015 });
       Fr.col.box(xx, 1.6, pzo, 0.16, 3.2, 0.16, { tag: 'pile' });
     }
-    Fr.col.box(xc, F - 0.16, (RE.z1 + pzo) / 2, pw + 0.06, 0.32, pzo - RE.z1 + 0.1, {
-      tag: 'deck',
-      surface: 'wood',
-    });
+    Fr.col.box(
+      xc,
+      F - 0.16,
+      (RE.z1 + pzo) / 2,
+      pw + 0.06,
+      0.32,
+      pzo - RE.z1 + 0.1,
+      {
+        tag: 'deck',
+        surface: 'wood',
+      },
+    );
     railRun(RE.x0, pzo, NP.x1, pzo, { noStart: true }); // pad front, ends in the flight's outer newel
 
-    box(WOOD, RL.post, RL.h + 0.04, RL.post, NP.x1, F + (RL.h + 0.04) / 2 - 0.005, RE.z1 + 0.02, {
-      grain: 1,
-      color: gray(0.95),
-      wear: 0.7,
-      bevel: 0.008,
-    }); // inner newel at the deck corner
+    box(
+      WOOD,
+      RL.post,
+      RL.h + 0.04,
+      RL.post,
+      NP.x1,
+      F + (RL.h + 0.04) / 2 - 0.005,
+      RE.z1 + 0.02,
+      {
+        grain: 1,
+        color: gray(0.95),
+        wear: 0.7,
+        bevel: 0.008,
+      },
+    ); // inner newel at the deck corner
     const f1 = flight({ x: NP.x1, z: zc, y0: F, dir: [1, 0], n: 9, w });
     // landing (posts, joists, boards, rails on its open sides)
     const la = NP.x1 + f1.total + run,
@@ -766,12 +988,22 @@ export function build(ctx) {
           wear: [0.95, 0.6],
           bevel: 0.01,
         });
-        Fr.col.box(x, (yL + RL.h) / 2, z, 0.14, yL + RL.h, 0.14, { tag: 'pile' });
+        Fr.col.box(x, (yL + RL.h) / 2, z, 0.14, yL + RL.h, 0.14, {
+          tag: 'pile',
+        });
       }
-    Fr.col.box((la + lb) / 2, yL - 0.1, (lz0 + lz1) / 2, lb - la, 0.2, lz1 - lz0, {
-      tag: 'deck',
-      surface: 'wood',
-    });
+    Fr.col.box(
+      (la + lb) / 2,
+      yL - 0.1,
+      (lz0 + lz1) / 2,
+      lb - la,
+      0.2,
+      lz1 - lz0,
+      {
+        tag: 'deck',
+        surface: 'wood',
+      },
+    );
     const lrail = (ax, az, bx, bz) => {
       const len = Math.hypot(bx - ax, bz - az),
         ry = Math.atan2(-(bz - az), bx - ax),
@@ -818,7 +1050,14 @@ export function build(ctx) {
     };
     lrail(la, lz1 - 0.03, lb, lz1 - 0.03);
     lrail(la, lz0 + 0.03, lb, lz0 + 0.03);
-    const f2 = flight({ x: lb, z: (lz0 + lz1) / 2, y0: yL, dir: [1, 0], n: 9, w });
+    const f2 = flight({
+      x: lb,
+      z: (lz0 + lz1) / 2,
+      y0: yL,
+      dir: [1, 0],
+      n: 9,
+      w,
+    });
     // the step platform at its foot, in front of the annex door
     const px0 = lb + f2.total + 0.02,
       px1 = px0 + 0.62,
@@ -831,11 +1070,20 @@ export function build(ctx) {
       bevel: 0.01,
     });
     for (const sz of [-1, 1])
-      box(WOOD, px1 - px0, 0.12, 0.08, (px0 + px1) / 2, 0.05, zcc + sz * (w / 2 + 0.08), {
-        grain: 0,
-        color: dark(),
-        wear: 0.5,
-      });
+      box(
+        WOOD,
+        px1 - px0,
+        0.12,
+        0.08,
+        (px0 + px1) / 2,
+        0.05,
+        zcc + sz * (w / 2 + 0.08),
+        {
+          grain: 0,
+          color: dark(),
+          wear: 0.5,
+        },
+      );
     Fr.col.box((px0 + px1) / 2, 0.08, zcc, px1 - px0, 0.16, w + 0.3, {
       tag: 'deck',
       surface: 'wood',
@@ -859,17 +1107,30 @@ export function build(ctx) {
         zc2 = (S2.z0 + S2.z1) / 2,
         ww = S2.z1 - S2.z0 - 0.1;
       for (let i = 1; i <= n; i++)
-        box(WOOD, 0.28, 0.035, ww, RE.x1 + 0.02 + (i - 0.5) * 0.226, F - rr * i - 0.018, zc2, {
-          grain: 2,
-          color: gray(0.86 + r() * 0.2),
-          wear: 0.55,
-          bevel: 0.005,
-        });
+        box(
+          WOOD,
+          0.28,
+          0.035,
+          ww,
+          RE.x1 + 0.02 + (i - 0.5) * 0.226,
+          F - rr * i - 0.018,
+          zc2,
+          {
+            grain: 2,
+            color: gray(0.86 + r() * 0.2),
+            wear: 0.55,
+            bevel: 0.005,
+          },
+        );
       for (const sd of [-1, 1])
         B.strut(
           WOOD,
           [RE.x1, F - 0.05, zc2 + sd * (ww / 2 + 0.02)],
-          [P.annex.deckX0 + 1.15, P.annex.deckY - 0.1, zc2 + sd * (ww / 2 + 0.02)],
+          [
+            P.annex.deckX0 + 1.15,
+            P.annex.deckY - 0.1,
+            zc2 + sd * (ww / 2 + 0.02),
+          ],
           0.045,
           0.22,
           { color: gray(0.85), wear: 0.7, bevel: 0.006, rand: r },
@@ -901,17 +1162,29 @@ export function build(ctx) {
           x + s / 2,
           0.025 + (r() - 0.5) * 0.006,
           z + s / 2,
-          { color: crack ? kit.mul(t, 0.9) : t, wear: 0.7 + r() * 0.3, bevel: 0.008 },
+          {
+            color: crack ? kit.mul(t, 0.9) : t,
+            wear: 0.7 + r() * 0.3,
+            bevel: 0.008,
+          },
           (r() - 0.5) * 0.006,
           0,
           (r() - 0.5) * 0.006,
           ctx.site ? Fr.ext : B,
         );
       }
-    Fr.col.box((Pv.x0 + Pv.x1) / 2, 0.03, (Pv.z0 + Pv.z1) / 2, Pv.x1 - Pv.x0, 0.06, Pv.z1 - Pv.z0, {
-      tag: 'ground',
-      surface: 'concrete',
-    });
+    Fr.col.box(
+      (Pv.x0 + Pv.x1) / 2,
+      0.03,
+      (Pv.z0 + Pv.z1) / 2,
+      Pv.x1 - Pv.x0,
+      0.06,
+      Pv.z1 - Pv.z0,
+      {
+        tag: 'ground',
+        surface: 'concrete',
+      },
+    );
   }
 
   // ================= walls: board-and-batten =================
@@ -931,10 +1204,34 @@ export function build(ctx) {
       b: [6.5, -3.6],
       deck: true,
       ops: [
-        { id: 'W_liv_s', u: 3.0, w: 1.0, sill: 0.85, h: 1.3, kind: 'window', shutter: true },
+        {
+          id: 'W_liv_s',
+          u: 3.0,
+          w: 1.0,
+          sill: 0.85,
+          h: 1.3,
+          kind: 'window',
+          shutter: true,
+        },
         { id: 'D_front', u: 6.5, w: 0.92, sill: 0, h: 2.06, kind: 'door' },
-        { id: 'W_bath', u: 8.3, w: 0.6, sill: 1.35, h: 0.7, kind: 'window', frosted: true },
-        { id: 'W_back_s', u: 11.55, w: 1.0, sill: 0.85, h: 1.3, kind: 'window', shutter: true },
+        {
+          id: 'W_bath',
+          u: 8.3,
+          w: 0.6,
+          sill: 1.35,
+          h: 0.7,
+          kind: 'window',
+          frosted: true,
+        },
+        {
+          id: 'W_back_s',
+          u: 11.55,
+          w: 1.0,
+          sill: 0.85,
+          h: 1.3,
+          kind: 'window',
+          shutter: true,
+        },
       ],
     },
     {
@@ -943,8 +1240,24 @@ export function build(ctx) {
       b: [-6.5, -10.4],
       deck: true,
       ops: [
-        { id: 'W_back_n', u: 1.3, w: 1.0, sill: 0.85, h: 1.3, kind: 'window', shutter: true },
-        { id: 'W_kit', u: 4.4, w: 1.25, sill: 1.0, h: 1.05, kind: 'window', shutter: true },
+        {
+          id: 'W_back_n',
+          u: 1.3,
+          w: 1.0,
+          sill: 0.85,
+          h: 1.3,
+          kind: 'window',
+          shutter: true,
+        },
+        {
+          id: 'W_kit',
+          u: 4.4,
+          w: 1.25,
+          sill: 1.0,
+          h: 1.05,
+          kind: 'window',
+          shutter: true,
+        },
         { id: 'D_slide', u: 9.6, w: 1.9, sill: 0, h: 2.08, kind: 'slider' },
       ],
     },
@@ -955,7 +1268,15 @@ export function build(ctx) {
       deck: true,
       gable: true,
       ops: [
-        { id: 'W_back_e', u: 3.4, w: 1.0, sill: 0.85, h: 1.3, kind: 'window', shutter: true },
+        {
+          id: 'W_back_e',
+          u: 3.4,
+          w: 1.0,
+          sill: 0.85,
+          h: 1.3,
+          kind: 'window',
+          shutter: true,
+        },
         { id: 'V_e', u: 3.4, w: 0.5, sill: 3.05, h: 0.5, kind: 'vent' },
       ],
     },
@@ -966,8 +1287,24 @@ export function build(ctx) {
       deck: false,
       gable: true,
       ops: [
-        { id: 'W_liv_w1', u: 1.9, w: 1.0, sill: 0.85, h: 1.3, kind: 'window', shutter: true },
-        { id: 'W_liv_w2', u: 4.9, w: 1.0, sill: 0.85, h: 1.3, kind: 'window', shutter: true },
+        {
+          id: 'W_liv_w1',
+          u: 1.9,
+          w: 1.0,
+          sill: 0.85,
+          h: 1.3,
+          kind: 'window',
+          shutter: true,
+        },
+        {
+          id: 'W_liv_w2',
+          u: 4.9,
+          w: 1.0,
+          sill: 0.85,
+          h: 1.3,
+          kind: 'window',
+          shutter: true,
+        },
         { id: 'V_w', u: 3.4, w: 0.5, sill: 3.05, h: 0.5, kind: 'vent' },
       ],
     },
@@ -999,14 +1336,22 @@ export function build(ctx) {
     }));
     openings.push(...ops);
     // the core (studs + sheathing), w in [-T + 0.02, 0]: strips between opening edges, sloped top on the gables
-    const edges = [...new Set([0, L, ...ops.flatMap((o) => [o.u0, o.u1])])].sort((a, b) => a - b);
+    const edges = [
+      ...new Set([0, L, ...ops.flatMap((o) => [o.u0, o.u1])]),
+    ].sort((a, b) => a - b);
     for (let i = 0; i < edges.length - 1; i++) {
       const u0 = edges[i],
         u1 = edges[i + 1];
       if (u1 - u0 < 0.005) continue;
       const um = (u0 + u1) / 2;
-      const cuts = ops.filter((o) => o.u0 < um && o.u1 > um).map((o) => [o.y0, o.y1]);
-      for (const [y0, y1] of subtract(yBot, Math.max(topAt(u0), topAt(u1)), cuts)) {
+      const cuts = ops
+        .filter((o) => o.u0 < um && o.u1 > um)
+        .map((o) => [o.y0, o.y1]);
+      for (const [y0, y1] of subtract(
+        yBot,
+        Math.max(topAt(u0), topAt(u1)),
+        cuts,
+      )) {
         const top0 = Math.min(y1, topAt(u0)),
           top1 = Math.min(y1, topAt(u1)),
           a0 = pt(u0, -T + 0.02),
@@ -1044,7 +1389,10 @@ export function build(ctx) {
         0.004,
       ).concat([])) {
         const cutsY = ops
-          .filter((o) => o.kind !== 'vent' && o.u0 < (s0 + s1) / 2 && o.u1 > (s0 + s1) / 2)
+          .filter(
+            (o) =>
+              o.kind !== 'vent' && o.u0 < (s0 + s1) / 2 && o.u1 > (s0 + s1) / 2,
+          )
           .map((o) => [o.y0, o.y1]);
         for (const [y0, y1] of subtract(yBot, 99, cutsY)) {
           const t0 = Math.min(y1, topAt(s0)),
@@ -1086,7 +1434,10 @@ export function build(ctx) {
       const vc = ops
         .filter((o) => o.kind === 'vent' && o.u0 - 0.06 < u && o.u1 + 0.06 > u)
         .map((o) => [o.y0 - 0.06, o.y1 + 0.06]);
-      for (const [y0, y1] of subtract(yBot + 0.004, topAt(u) - 0.01, [...cutsY, ...vc])) {
+      for (const [y0, y1] of subtract(yBot + 0.004, topAt(u) - 0.01, [
+        ...cutsY,
+        ...vc,
+      ])) {
         const [x, z] = pt(u, BT + BAT.t / 2);
         box(
           TEAL,
@@ -1148,7 +1499,18 @@ export function build(ctx) {
         [o.w / 2 + 0.03, 0, 0.06, h],
       ]) {
         const [x, z] = atU(du, BT + BAT.t + 0.02);
-        box(WHITE, sx, sy, 0.04, x, yc + dy, z, { color: CW, wear: 0.4 }, 0, ry);
+        box(
+          WHITE,
+          sx,
+          sy,
+          0.04,
+          x,
+          yc + dy,
+          z,
+          { color: CW, wear: 0.4 },
+          0,
+          ry,
+        );
       }
       for (let k = 0; k < 5; k++) {
         const [x, z] = atU(0, BT + BAT.t + 0.02);
@@ -1174,13 +1536,46 @@ export function build(ctx) {
     // the cut ends of the siding boards and the wall core (they did: the inner frame shimmered)
     {
       const [x, z] = atU(0, wc);
-      box(WHITE, o.w, 0.034, dep, x, o.y1 + 0.013, z, { color: CW, wear: 0.3 }, 0, ry);
+      box(
+        WHITE,
+        o.w,
+        0.034,
+        dep,
+        x,
+        o.y1 + 0.013,
+        z,
+        { color: CW, wear: 0.3 },
+        0,
+        ry,
+      );
       if (o.kind !== 'door' && o.kind !== 'slider')
-        box(WHITE, o.w, 0.034, dep, x, o.y0 - 0.013, z, { color: CW, wear: 0.3 }, 0, ry);
+        box(
+          WHITE,
+          o.w,
+          0.034,
+          dep,
+          x,
+          o.y0 - 0.013,
+          z,
+          { color: CW, wear: 0.3 },
+          0,
+          ry,
+        );
     }
     for (const s of [-1, 1]) {
       const [x, z] = atU(s * (o.w / 2 + 0.013), wc);
-      box(WHITE, 0.034, h + 0.06, dep, x, yc, z, { color: CW, wear: 0.3 }, 0, ry);
+      box(
+        WHITE,
+        0.034,
+        h + 0.06,
+        dep,
+        x,
+        yc,
+        z,
+        { color: CW, wear: 0.3 },
+        0,
+        ry,
+      );
     }
     // casing (sits on the siding: battens are cut there), head with a drip cap, sill nose
     for (const s of [-1, 1]) {
@@ -1193,7 +1588,11 @@ export function build(ctx) {
         x,
         yc + (o.kind === 'door' || o.kind === 'slider' ? 0.03 : 0),
         z,
-        { grain: 1, color: o.kind === 'door' ? kit.vary(C.tealDeep, r, 0.05) : CW, wear: 0.55 },
+        {
+          grain: 1,
+          color: o.kind === 'door' ? kit.vary(C.tealDeep, r, 0.05) : CW,
+          wear: 0.55,
+        },
         0,
         ry,
       );
@@ -1208,7 +1607,10 @@ export function build(ctx) {
         x,
         o.y1 + 0.03 + 0.06,
         z,
-        { color: o.kind === 'door' ? kit.vary(C.tealDeep, r, 0.05) : CW, wear: 0.55 },
+        {
+          color: o.kind === 'door' ? kit.vary(C.tealDeep, r, 0.05) : CW,
+          wear: 0.55,
+        },
         0,
         ry,
       );
@@ -1271,7 +1673,18 @@ export function build(ctx) {
         }
         for (const yy of [y0 + fr / 2, y1 - fr / 2]) {
           const [x, z] = atU(0, wk);
-          box(PLAST, o.w - 2 * fr, fr, 0.04, x, yy, z, { color: 0xe9e6dc }, 0, ry);
+          box(
+            PLAST,
+            o.w - 2 * fr,
+            fr,
+            0.04,
+            x,
+            yy,
+            z,
+            { color: 0xe9e6dc },
+            0,
+            ry,
+          );
         }
         const [gx, gz] = atU(0, wk);
         box(
@@ -1326,7 +1739,18 @@ export function build(ctx) {
           }
           for (const yy of [o.y0 + 0.2, o.y1 - 0.2]) {
             const [x, z] = atU(s * (o.w / 2 + 0.03 + cas + 0.01), wsh + 0.01);
-            box(STEEL, 0.05, 0.025, 0.012, x, yy, z, { color: 0x3a3a38 }, 0, ry);
+            box(
+              STEEL,
+              0.05,
+              0.025,
+              0.012,
+              x,
+              yy,
+              z,
+              { color: 0x3a3a38 },
+              0,
+              ry,
+            );
           }
         }
     }
@@ -1348,13 +1772,24 @@ export function build(ctx) {
       t = 0.045,
       dk = kit.vary(C.door, r, 0.04),
       bx = (sx, sy, sz, x, y, z, m = DOORP, c = dk) =>
-        DB.box(m, sx, sy, sz, M(x, y, z), { color: c, wear: 0.18, bevel: 0.005 });
+        DB.box(m, sx, sy, sz, M(x, y, z), {
+          color: c,
+          wear: 0.18,
+          bevel: 0.005,
+        });
     bx(0.12, h, t, 0.06, h / 2, 0);
     bx(0.12, h, t, w - 0.06, h / 2, 0);
     bx(w - 0.24, 0.2, t, w / 2, 0.1, 0);
     bx(w - 0.24, 0.14, t, w / 2, h * 0.47, 0);
     bx(w - 0.24, 0.12, t, w / 2, h - 0.06, 0);
-    bx(w - 0.24, h * 0.47 - 0.27, t * 0.6, w / 2, (0.2 + h * 0.47 - 0.07) / 2, 0); // lower panel (recessed, thinner)
+    bx(
+      w - 0.24,
+      h * 0.47 - 0.27,
+      t * 0.6,
+      w / 2,
+      (0.2 + h * 0.47 - 0.07) / 2,
+      0,
+    ); // lower panel (recessed, thinner)
     const gy0 = h * 0.47 + 0.07,
       gy1 = h - 0.12,
       gw = w - 0.24,
@@ -1363,7 +1798,10 @@ export function build(ctx) {
       bx(0.03, gh, t * 0.8, 0.12 + (gw * k) / 3, (gy0 + gy1) / 2, 0);
       bx(gw, 0.03, t * 0.8, w / 2, gy0 + (gh * k) / 3, 0);
     }
-    DB.box(GLASS, gw, gh, 0.006, M(w / 2, (gy0 + gy1) / 2, 0), { color: 0xd8dcdc, bevel: 0 });
+    DB.box(GLASS, gw, gh, 0.006, M(w / 2, (gy0 + gy1) / 2, 0), {
+      color: 0xd8dcdc,
+      bevel: 0,
+    });
     for (const s of [1, -1]) {
       const kz = s * (t / 2 + 0.03);
       lathe(
@@ -1395,7 +1833,11 @@ export function build(ctx) {
     }
     DB.build(g);
     const cl = Fr.col.box(
-      ...[(...a) => a][0](W.pt(o.u, -T / 2)[0], o.y0 + h / 2, W.pt(o.u, -T / 2)[1]),
+      ...[(...a) => a][0](
+        W.pt(o.u, -T / 2)[0],
+        o.y0 + h / 2,
+        W.pt(o.u, -T / 2)[1],
+      ),
       o.w,
       h,
       0.08,
@@ -1468,13 +1910,24 @@ export function build(ctx) {
       const [x, z] = W.pt(o.u + du, wF + wo),
         m = (sx, sy, sz, ddu, y, mm = AL, c = aw) => {
           const [xx, zz] = W.pt(o.u + du + ddu, wF + wo);
-          Bt.box(mm, sx, sy, sz, M(xx, y, zz, 0, W.ry, 0), { color: c, bevel: 0.004 });
+          Bt.box(mm, sx, sy, sz, M(xx, y, zz, 0, W.ry, 0), {
+            color: c,
+            bevel: 0.004,
+          });
         };
       m(0.06, o.h, 0.05, -half / 2 + 0.03, o.y0 + o.h / 2);
       m(0.06, o.h, 0.05, half / 2 - 0.03, o.y0 + o.h / 2);
       m(half - 0.12, 0.1, 0.05, 0, o.y0 + 0.05);
       m(half - 0.12, 0.06, 0.05, 0, o.y1 - 0.03);
-      m(half - 0.12, o.h - 0.16, 0.008, 0, o.y0 + 0.1 + (o.h - 0.16) / 2, GLASS, 0xffffff);
+      m(
+        half - 0.12,
+        o.h - 0.16,
+        0.008,
+        0,
+        o.y0 + 0.1 + (o.h - 0.16) / 2,
+        GLASS,
+        0xffffff,
+      );
       m(0.03, 0.12, 0.03, half / 2 - 0.08, o.y0 + 1.0, PLAST, 0x55534e);
       void x;
       void z;
@@ -1483,7 +1936,9 @@ export function build(ctx) {
     leaf(mov, -half / 2, 0.03);
     {
       const [x, z] = W.pt(o.u, wF);
-      fixed.box(AL, o.w, 0.03, T - 0.01, M(x, o.y0 + 0.015, z, 0, W.ry, 0), { color: 0xc9c6bd });
+      fixed.box(AL, o.w, 0.03, T - 0.01, M(x, o.y0 + 0.015, z, 0, W.ry, 0), {
+        color: 0xc9c6bd,
+      });
     }
     fixed.build(g);
     const gm = new THREE.Group();
@@ -1531,7 +1986,9 @@ export function build(ctx) {
   for (const W of WALLS) {
     const L = W.L,
       gaps = openings
-        .filter((o) => o.wall === W && (o.kind === 'door' || o.kind === 'slider'))
+        .filter(
+          (o) => o.wall === W && (o.kind === 'door' || o.kind === 'slider'),
+        )
         .map((o) => [o.u0, o.u1]);
     for (const [u0, u1] of subtract(0, L, gaps)) {
       const [x, z] = W.pt((u0 + u1) / 2, -T / 2);
@@ -1541,7 +1998,10 @@ export function build(ctx) {
       (q) => q.wall === W && (q.kind === 'door' || q.kind === 'slider'),
     )) {
       const [x, z] = W.pt(o.u, -T / 2);
-      Fr.col.box(x, (o.y1 + yT + 0.2) / 2, z, o.w, yT + 0.2 - o.y1, T, { ry: W.ry, tag: 'wall' });
+      Fr.col.box(x, (o.y1 + yT + 0.2) / 2, z, o.w, yT + 0.2 - o.y1, T, {
+        ry: W.ry,
+        tag: 'wall',
+      });
     }
   }
   ctx.r4walls = WALLS;
@@ -1636,7 +2096,8 @@ export function build(ctx) {
       rlift: 0.35,
     }),
     FELT = mat.matte();
-  const patch = (x, v) => x > 2.0 && x < 4.4 && v > 0.9 && v < 2.6 && !(x > 3.9 && v > 2.1); // stripped area (01)
+  const patch = (x, v) =>
+    x > 2.0 && x < 4.4 && v > 0.9 && v < 2.6 && !(x > 3.9 && v > 2.1); // stripped area (01)
   {
     const exp = 0.143,
       D0 = 0.19,
@@ -1672,7 +2133,12 @@ export function build(ctx) {
           cx,
           cy,
           cz,
-          { color: tone, wear: 0.6 + r() * 0.4, bevel: 0.0025, uv: [r() * 5, r() * 5] },
+          {
+            color: tone,
+            wear: 0.6 + r() * 0.4,
+            bevel: 0.0025,
+            uv: [r() * 5, r() * 5],
+          },
           a - tilt + (loose ? 0.12 : 0),
           loose ? (r() - 0.5) * 0.2 : 0,
           0,
@@ -1682,22 +2148,63 @@ export function build(ctx) {
     // bare felt + sheathing in the stripped patch, nail heads, new bundles and the tote
     {
       const [cx, cy, cz] = sp('S', 3.2, 1.75, 0.0015);
-      box(FELT, 2.4, 0.003, 1.7, cx, cy, cz, { color: 0x2a2b2c, wear: 0.9, bevel: 0 }, a);
+      box(
+        FELT,
+        2.4,
+        0.003,
+        1.7,
+        cx,
+        cy,
+        cz,
+        { color: 0x2a2b2c, wear: 0.9, bevel: 0 },
+        a,
+      );
     }
     for (const [x, v, rot] of [
       [2.6, 1.3, 0.1],
       [3.4, 1.9, -0.2],
     ]) {
       const [cx, cy, cz] = sp('S', x, v, 0.06);
-      box(SH, 1.0, 0.11, 0.34, cx, cy, cz, { color: 0x5f6266, wear: 0.3 }, a, rot);
+      box(
+        SH,
+        1.0,
+        0.11,
+        0.34,
+        cx,
+        cy,
+        cz,
+        { color: 0x5f6266, wear: 0.3 },
+        a,
+        rot,
+      );
     }
     {
       const [cx, cy, cz] = sp('S', 4.0, 1.5, 0.12);
       const tb = kit.batch('r4tote');
       void tb;
-      box(mat.wood(), 0.5, 0.16, 0.22, cx, cy, cz, { grain: 0, color: 0xa08a6a, wear: 0.4 }, a);
+      box(
+        mat.wood(),
+        0.5,
+        0.16,
+        0.22,
+        cx,
+        cy,
+        cz,
+        { grain: 0, color: 0xa08a6a, wear: 0.4 },
+        a,
+      );
       const [hx2, hy2, hz2] = sp('S', 4.0, 1.5, 0.32);
-      box(mat.wood(), 0.5, 0.18, 0.02, hx2, hy2, hz2, { grain: 0, color: 0xa08a6a, wear: 0.4 }, a);
+      box(
+        mat.wood(),
+        0.5,
+        0.18,
+        0.02,
+        hx2,
+        hy2,
+        hz2,
+        { grain: 0, color: 0xa08a6a, wear: 0.4 },
+        a,
+      );
     }
   }
   // back slope: standing-seam metal, panels butted with a seam rib over every joint (08)
@@ -1762,7 +2269,11 @@ export function build(ctx) {
   // roof colliders (Nico walks the front slope in 01)
   for (const side of ['S', 'N']) {
     const [cx, cy, cz] = sp(side, 0, slopeLen / 2, -0.08);
-    Fr.col.box(cx, cy, cz, Lr, 0.16, slopeLen, { rx: slopeRX(side), tag: 'roof', surface: 'roof' });
+    Fr.col.box(cx, cy, cz, Lr, 0.16, slopeLen, {
+      rx: slopeRX(side),
+      tag: 'roof',
+      surface: 'roof',
+    });
   }
   // ceiling joists / collar ties are interior (part r4_70); here only the gable soffit board under the rakes
   // ================= yellow aluminum extension ladder on the front deck, leaning on the eave by the patch (01 / 02) =================
@@ -1784,15 +2295,28 @@ export function build(ctx) {
       );
       B.strut(
         YL,
-        [base[0] + s * (w / 2 - 0.05), base[1] + up.y * 0.25, base[2] + up.z * 0.25 - 0.06],
+        [
+          base[0] + s * (w / 2 - 0.05),
+          base[1] + up.y * 0.25,
+          base[2] + up.z * 0.25 - 0.06,
+        ],
         [top[0] + s * (w / 2 - 0.05), top[1] + 0.02, top[2] - 0.06],
         0.022,
         0.07,
         { color: 0xd4ab26, wear: 0.25, bevel: 0.004, rand: r },
       ); // fly section
-      box(RUB, 0.05, 0.03, 0.1, base[0] + (s * w) / 2, base[1] + 0.015, base[2], {
-        color: 0x1c1c1c,
-      });
+      box(
+        RUB,
+        0.05,
+        0.03,
+        0.1,
+        base[0] + (s * w) / 2,
+        base[1] + 0.015,
+        base[2],
+        {
+          color: 0x1c1c1c,
+        },
+      );
     }
     for (let t = 0.3; t < len - 0.2; t += 0.3) {
       const p = new THREE.Vector3(...base).addScaledVector(up, t / len);
@@ -1801,10 +2325,18 @@ export function build(ctx) {
         seg: 10,
       });
     }
-    Fr.col.box(base[0], (base[1] + top[1]) / 2, (base[2] + top[2]) / 2, w + 0.06, len, 0.1, {
-      rx: -Math.atan2(top[2] - base[2], top[1] - base[1]),
-      tag: 'prop',
-    });
+    Fr.col.box(
+      base[0],
+      (base[1] + top[1]) / 2,
+      (base[2] + top[2]) / 2,
+      w + 0.06,
+      len,
+      0.1,
+      {
+        rx: -Math.atan2(top[2] - base[2], top[1] - base[1]),
+        tag: 'prop',
+      },
+    );
   }
   // ================= satellite dish (02): on a galvanized J-mast clamped to the stair-head pad's corner post at the front corner,
   // an old offset dish looking over the drive: sun-chalked reflector with rust at the rim bolts, back bracket, feed arm with two stays,
@@ -1841,12 +2373,22 @@ export function build(ctx) {
         [-0.11, 0.02],
         [0.02, -0.11],
       ])
-        D.cyl(STEEL, 0.008, 0.008, 0.05, M(px + dx + 0.06, yy + 0.03, pz + dz - 0.04), {
-          color: 0x6f6d66,
-          seg: 6,
-        });
+        D.cyl(
+          STEEL,
+          0.008,
+          0.008,
+          0.05,
+          M(px + dx + 0.06, yy + 0.03, pz + dz - 0.04),
+          {
+            color: 0x6f6d66,
+            seg: 6,
+          },
+        );
     }
-    D.cyl(STEEL, 0.031, 0.031, 0.02, M(px, y1 + 0.01, pz), { color: 0x7d7b74, seg: 12 }); // mast cap
+    D.cyl(STEEL, 0.031, 0.031, 0.02, M(px, y1 + 0.01, pz), {
+      color: 0x7d7b74,
+      seg: 12,
+    }); // mast cap
     // the dish, in its own little frame: +Y looks out along `aim`, -Z is the low side where the feed arm leaves the rim
     const aim = new V3(-0.62, 0.52, 0.59).normalize(),
       zL = new V3(0, 1, 0).addScaledVector(aim, -aim.y).normalize(),
@@ -1864,7 +2406,10 @@ export function build(ctx) {
       const rr = (Rd * k) / 9;
       prof.push([Math.max(rr, 0.001), (rr * rr) / 1.5 - 0.036]);
     } // back skin, out to the rolled rim, front skin back in (closed)
-    prof.push([Rd + 0.012, (Rd * Rd) / 1.5 - 0.03], [Rd + 0.012, (Rd * Rd) / 1.5 - 0.012]);
+    prof.push(
+      [Rd + 0.012, (Rd * Rd) / 1.5 - 0.03],
+      [Rd + 0.012, (Rd * Rd) / 1.5 - 0.012],
+    );
     for (let k = 9; k >= 0; k--) {
       const rr = (Rd * k) / 9;
       prof.push([Math.max(rr, 0.001), (rr * rr) / 1.5 - 0.02]);
@@ -1881,8 +2426,14 @@ export function build(ctx) {
         { color: k % 3 ? 0x8a7a66 : 0x7a4e30, seg: 6 },
       );
     } // bracket bolts, a few rusted
-    Db.box(STEEL, 0.2, 0.05, 0.2, M(0, -0.06, 0), { color: 0x7f7d76, bevel: 0.008 });
-    Db.box(STEEL, 0.07, 0.16, 0.09, M(0, -0.12, 0), { color: 0x86847c, bevel: 0.008 }); // back plate + elevation bracket (reaches the mast)
+    Db.box(STEEL, 0.2, 0.05, 0.2, M(0, -0.06, 0), {
+      color: 0x7f7d76,
+      bevel: 0.008,
+    });
+    Db.box(STEEL, 0.07, 0.16, 0.09, M(0, -0.12, 0), {
+      color: 0x86847c,
+      bevel: 0.008,
+    }); // back plate + elevation bracket (reaches the mast)
     const lnb = [0, 0.5, -0.16];
     Db.strut(
       STEEL,
@@ -1901,11 +2452,21 @@ export function build(ctx) {
         0.01,
         { color: 0xb2b0a8 },
       ); // two stays
-    Db.box(PLAST, 0.075, 0.1, 0.075, M(lnb[0], lnb[1], lnb[2]), { color: 0x2b2b2b, bevel: 0.012 });
-    Db.cyl(PLAST, 0.032, 0.026, 0.07, M(lnb[0], lnb[1] - 0.07, lnb[2] + 0.02, 0.3, 0, 0), {
-      color: 0xd9d6cc,
-      seg: 12,
-    }); // LNB body + feed horn
+    Db.box(PLAST, 0.075, 0.1, 0.075, M(lnb[0], lnb[1], lnb[2]), {
+      color: 0x2b2b2b,
+      bevel: 0.012,
+    });
+    Db.cyl(
+      PLAST,
+      0.032,
+      0.026,
+      0.07,
+      M(lnb[0], lnb[1] - 0.07, lnb[2] + 0.02, 0.3, 0, 0),
+      {
+        color: 0xd9d6cc,
+        seg: 12,
+      },
+    ); // LNB body + feed horn
     Db.build(dish);
     Fr.groups.ext.add(dish);
     // r7e: the user's satellite dish download (home-tv-satellite-dish, decimated, sun-chalked), on the mast's top in place of the code dish
@@ -1963,7 +2524,10 @@ export function build(ctx) {
       M(mx, my1, mz, Math.PI, 0, 0),
       { color: 0x333331, seg: 12 },
     );
-    box(MP, 0.28, 0.42, 0.14, mx - 0.02, my0 - 0.25, mz, { color: 0x8e918c, bevel: 0.01 }); // meter base
+    box(MP, 0.28, 0.42, 0.14, mx - 0.02, my0 - 0.25, mz, {
+      color: 0x8e918c,
+      bevel: 0.01,
+    }); // meter base
     const pl = POLES[SERVICE_POLE];
     if (pl) {
       const [px, pz] = StoH(...toS(pl[0], pl[1])),
@@ -2017,7 +2581,12 @@ export function build(ctx) {
               x,
               (y0 + y1) / 2,
               z,
-              { grain: 1, color: kit.vary(C.teal, r, 0.07), wear: 0.1 + r() * 0.3, bevel: 0.003 },
+              {
+                grain: 1,
+                color: kit.vary(C.teal, r, 0.07),
+                wear: 0.1 + r() * 0.3,
+                bevel: 0.003,
+              },
               0,
               ry,
             );
@@ -2037,7 +2606,12 @@ export function build(ctx) {
               x,
               (y0 + y1) / 2,
               z,
-              { grain: 1, color: kit.vary(C.teal, r, 0.07), wear: 0.4, skip: 'nz' },
+              {
+                grain: 1,
+                color: kit.vary(C.teal, r, 0.07),
+                wear: 0.4,
+                skip: 'nz',
+              },
               0,
               ry,
             );
@@ -2059,10 +2633,16 @@ export function build(ctx) {
           ry,
         );
       } // studs + sheathing core (closed solid)
-      Fr.col.box(...[pt(L / 2, -0.04)].flatMap(([x, z]) => [x, 1.4, z]), L, 2.8, 0.18, {
-        ry,
-        tag: 'wall',
-      });
+      Fr.col.box(
+        ...[pt(L / 2, -0.04)].flatMap(([x, z]) => [x, 1.4, z]),
+        L,
+        2.8,
+        0.18,
+        {
+          ry,
+          tag: 'wall',
+        },
+      );
       return { pt, ry, L };
     };
     const win = { u: 2.15, w: 1.15, y0: 1.05, y1: 1.95 },
@@ -2082,8 +2662,22 @@ export function build(ctx) {
         };
       wm(win.w + 0.1, 0.06, 0.12, win.u, win.y0 - 0.03, 0.02);
       wm(win.w + 0.1, 0.06, 0.12, win.u, win.y1 + 0.03, 0.02);
-      wm(0.06, win.y1 - win.y0, 0.12, win.u - win.w / 2 - 0.02, (win.y0 + win.y1) / 2, 0.02);
-      wm(0.06, win.y1 - win.y0, 0.12, win.u + win.w / 2 + 0.02, (win.y0 + win.y1) / 2, 0.02);
+      wm(
+        0.06,
+        win.y1 - win.y0,
+        0.12,
+        win.u - win.w / 2 - 0.02,
+        (win.y0 + win.y1) / 2,
+        0.02,
+      );
+      wm(
+        0.06,
+        win.y1 - win.y0,
+        0.12,
+        win.u + win.w / 2 + 0.02,
+        (win.y0 + win.y1) / 2,
+        0.02,
+      );
       for (const [du, dw] of [
         [-win.w / 4, 0.0],
         [win.w / 4 - 0.12, 0.035],
@@ -2155,7 +2749,11 @@ export function build(ctx) {
           [0.001, 0.04],
         ],
         M(
-          ...[pt(door.u + door.w / 2 - 0.08, 0.06)].flatMap(([a2, b2]) => [a2, 1.0, b2]),
+          ...[pt(door.u + door.w / 2 - 0.08, 0.06)].flatMap(([a2, b2]) => [
+            a2,
+            1.0,
+            b2,
+          ]),
           Math.PI / 2,
           ry + Math.PI / 2,
           0,
@@ -2174,9 +2772,17 @@ export function build(ctx) {
         Fr.groups.ext.add(m);
       }),
     );
-    Fr.col.box((G.x0 + G.x1) / 2, hG + 0.02, (G.z0 + G.z1) / 2, G.x1 - G.x0, 0.04, G.z1 - G.z0, {
-      tag: 'ceiling',
-    });
+    Fr.col.box(
+      (G.x0 + G.x1) / 2,
+      hG + 0.02,
+      (G.z0 + G.z1) / 2,
+      G.x1 - G.x0,
+      0.04,
+      G.z1 - G.z0,
+      {
+        tag: 'ceiling',
+      },
+    );
   }
   function ryG0(ry) {
     return ry + Math.PI / 2 - Math.PI / 2;
@@ -2188,19 +2794,33 @@ export function build(ctx) {
       bz = -1.6 + 0.12,
       yTop = beamBot - 0.01,
       BBm = mat.paint({ peel: 'a', fade: 0.5, gloss: 0.6, scale: 0.5 });
-    box(BBm, 1.2, 0.8, 0.035, bxh, yTop - 0.4, bz, { color: 0xe8e5dc, wear: 0.45 });
+    box(BBm, 1.2, 0.8, 0.035, bxh, yTop - 0.4, bz, {
+      color: 0xe8e5dc,
+      wear: 0.45,
+    });
     for (const [dx, dy, sx, sy] of [
       [0, -0.1, 0.6, 0.05],
       [0, -0.33, 0.6, 0.05],
       [-0.28, -0.215, 0.05, 0.28],
       [0.28, -0.215, 0.05, 0.28],
     ])
-      box(mat.plastic(), sx, sy, 0.006, bxh + dx, yTop - 0.4 + dy + 0.05, bz + 0.021, {
-        color: 0xc4522e,
-        bevel: 0.001,
-      });
+      box(
+        mat.plastic(),
+        sx,
+        sy,
+        0.006,
+        bxh + dx,
+        yTop - 0.4 + dy + 0.05,
+        bz + 0.021,
+        {
+          color: 0xc4522e,
+          bevel: 0.001,
+        },
+      );
     for (const s of [-1, 1])
-      box(STEEL, 0.04, 0.3, 0.12, bxh + s * 0.4, yTop - 0.05, bz - 0.06, { color: 0x6c6a64 });
+      box(STEEL, 0.04, 0.3, 0.12, bxh + s * 0.4, yTop - 0.05, bz - 0.06, {
+        color: 0x6c6a64,
+      });
     const rimY = yTop - 0.4 - 0.33,
       rimZ = bz + 0.25;
     D.geo(
@@ -2216,7 +2836,11 @@ export function build(ctx) {
         pts = [
           [bxh + Math.cos(a1) * 0.22, rimY, rimZ + Math.sin(a1) * 0.22],
           [bxh + Math.cos(a2) * 0.17, rimY - 0.2, rimZ + Math.sin(a2) * 0.17],
-          [bxh + Math.cos(a1 + 1.0) * 0.13, rimY - 0.4, rimZ + Math.sin(a1 + 1.0) * 0.13],
+          [
+            bxh + Math.cos(a1 + 1.0) * 0.13,
+            rimY - 0.4,
+            rimZ + Math.sin(a1 + 1.0) * 0.13,
+          ],
         ];
       D.tube(mat.fabric('wool_boucle', { rep: 0.05 }), pts, 0.004, {
         seg: 4,
@@ -2233,10 +2857,25 @@ export function build(ctx) {
     const B = Lot.ext,
       D = Lot.detail,
       box = (m, sx, sy, sz, x, y, z, o = {}, rx = 0, ry = 0, rz = 0) =>
-        B.box(m, sx, sy, sz, M(x, y, z, rx, ry, rz), { bevel: 0.004, rand: r, ...o }),
+        B.box(m, sx, sy, sz, M(x, y, z, rx, ry, rz), {
+          bevel: 0.004,
+          rand: r,
+          ...o,
+        }),
       Fr = Lot;
     const TARP = mat.fabric('denim_fabric', { rep: 0.4 });
-    box(TARP, 2.6, 0.01, 1.3, 6.6, 0.05, 3.6, { color: 0x2f62b8, bevel: 0.003 }, 0, 0.08);
+    box(
+      TARP,
+      2.6,
+      0.01,
+      1.3,
+      6.6,
+      0.05,
+      3.6,
+      { color: 0x2f62b8, bevel: 0.003 },
+      0,
+      0.08,
+    );
     const LW = mat.wood();
     for (let k = 0; k < 4; k++)
       for (let j = 0; j < 6 - (k % 2); j++)
@@ -2248,13 +2887,29 @@ export function build(ctx) {
           6.6 + (r() - 0.5) * 0.06,
           0.08 + k * 0.042,
           3.2 + j * 0.145 + (k % 2) * 0.07,
-          { grain: 0, color: kit.vary(0xc8ab7c, r, 0.08), wear: 0.3, bevel: 0.004 },
+          {
+            grain: 0,
+            color: kit.vary(0xc8ab7c, r, 0.08),
+            wear: 0.3,
+            bevel: 0.004,
+          },
           0,
           0.08 + (r() - 0.5) * 0.03,
         );
     Fr.col.box(6.6, 0.15, 3.6, 2.5, 0.25, 1.0, { ry: 0.08, tag: 'prop' });
     const BAG = mat.fabric('waffle_pique_cotton', { rep: 0.3 });
-    box(BAG, 0.95, 0.85, 0.95, 10.4, 0.47, -15.2, { color: 0xe4e1d8, bevel: 0.12 }, 0, 0.3);
+    box(
+      BAG,
+      0.95,
+      0.85,
+      0.95,
+      10.4,
+      0.47,
+      -15.2,
+      { color: 0xe4e1d8, bevel: 0.12 },
+      0,
+      0.3,
+    );
     for (const s of [-1, 1])
       box(
         mat.plastic(),
@@ -2274,17 +2929,37 @@ export function build(ctx) {
       RVZ = -9.5,
       RVm = mat.plasticGloss();
     box(RVm, 2.35, 2.4, 6.6, RVX, 1.75, RVZ, { color: 0xe9e8e2, bevel: 0.28 });
-    box(mat.plastic(), 2.37, 0.12, 6.4, RVX, 1.55, RVZ, { color: 0x4a4f57, bevel: 0.03 });
-    for (const dz of [-1.6, 0.6, 2.2])
-      box(GLASS, 2.37, 0.5, 0.8, RVX, 2.2, RVZ + dz, { color: 0x2a3036, bevel: 0.02 });
-    for (const s of [-1, 1])
-      D.cyl(RUB, 0.36, 0.36, 0.22, M(RVX + s * 1.1, 0.36, RVZ + 0.3, 0, 0, Math.PI / 2), {
-        color: 0x1a1a1a,
-        seg: 20,
-      });
-    B.strut(mat.metalPaint(), [RVX, 0.5, RVZ + 3.3], [RVX, 0.45, RVZ + 4.6], 0.12, 0.1, {
-      color: 0x2a2a2a,
+    box(mat.plastic(), 2.37, 0.12, 6.4, RVX, 1.55, RVZ, {
+      color: 0x4a4f57,
+      bevel: 0.03,
     });
+    for (const dz of [-1.6, 0.6, 2.2])
+      box(GLASS, 2.37, 0.5, 0.8, RVX, 2.2, RVZ + dz, {
+        color: 0x2a3036,
+        bevel: 0.02,
+      });
+    for (const s of [-1, 1])
+      D.cyl(
+        RUB,
+        0.36,
+        0.36,
+        0.22,
+        M(RVX + s * 1.1, 0.36, RVZ + 0.3, 0, 0, Math.PI / 2),
+        {
+          color: 0x1a1a1a,
+          seg: 20,
+        },
+      );
+    B.strut(
+      mat.metalPaint(),
+      [RVX, 0.5, RVZ + 3.3],
+      [RVX, 0.45, RVZ + 4.6],
+      0.12,
+      0.1,
+      {
+        color: 0x2a2a2a,
+      },
+    );
     Fr.col.box(RVX, 1.5, RVZ, 2.4, 3.0, 6.8, { tag: 'vehicle' });
   }
 
@@ -2292,14 +2967,22 @@ export function build(ctx) {
   Lot.anchor('truckR4', -4.1, 0, 7.6, 0); // r7: on the straight drive   // Nico's pickup in the drive under the front eave, facing the street (01)
   Fr.anchor('carport', -0.5, 0.06, -6.5, Math.PI);
   Fr.anchor('front', 0, 0, 6.0, Math.PI);
-  ctx.anchors.spawnYard = { pos: new THREE.Vector3(-6.0, 0, 11.0), heading: Math.PI }; // user: spawn in the middle of the driveway (was beside the truck), facing the house   // r2-keys: Nico's spot in the yard by the pickup (yard frame)
+  ctx.anchors.spawnYard = {
+    pos: new THREE.Vector3(-6.0, 0, 11.0),
+    heading: Math.PI,
+  }; // user: spawn in the middle of the driveway (was beside the truck), facing the house   // r2-keys: Nico's spot in the yard by the pickup (yard frame)
   const camS = new THREE.Vector3();
   ctx.lookIn = (cx, cy, cz) => {
     const [sx, sz] = StoH(...toS(cx, cz));
     camS.set(sx, cy, sz);
     return (
       (inR(P.body, sx, sz, 1.4) && cy > F - 1.4) ||
-      (inR({ x0: P.deckS.x0, x1: P.deckE.x1, z0: P.deckN.z0, z1: P.deckS.z1 }, sx, sz, 2.0) &&
+      (inR(
+        { x0: P.deckS.x0, x1: P.deckE.x1, z0: P.deckN.z0, z1: P.deckS.z1 },
+        sx,
+        sz,
+        2.0,
+      ) &&
         cy > F - 1.0)
     );
   };

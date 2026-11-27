@@ -25,6 +25,20 @@ async function bitmap(url) {
   return createImageBitmap(await r.blob(), { colorSpaceConversion: 'none' });
 }
 
+// Uploaded once, the layers live on the GPU: the CPU copy (~190 MB for the nine 2K / 1K layers) is let go after the
+// upload (Nov 25 memory pass, the same as the vegetation impostors). Array textures are never re-uploaded: the texture
+// janitor leaves them alone (texJanitor.v2.js reuploadable) and nothing sets needsUpdate on them again.
+// ?arraykeep=1 keeps the CPU copy.
+const KEEP_CPU =
+  typeof location !== 'undefined' && /[?&]arraykeep=1\b/.test(location.search);
+function dropAfterUpload(t) {
+  if (KEEP_CPU) return;
+  t.onUpdate = () => {
+    t.image.data = null;
+    t.onUpdate = null;
+  };
+}
+
 let cached = null;
 export function loadGroundArrays(renderer) {
   if (cached) return cached;
@@ -43,14 +57,18 @@ export function loadGroundArrays(renderer) {
       return ctx.getImageData(0, 0, S, S).data;
     };
     let next = Promise.all(
-      ['col', 'h', 'nrm', 'arm'].map((s) => bitmap(`${BASE}${GROUND_TEX[0]}_${s}.jpg`)),
+      ['col', 'h', 'nrm', 'arm'].map((s) =>
+        bitmap(`${BASE}${GROUND_TEX[0]}_${s}.jpg`),
+      ),
     );
     for (let L = 0; L < N; L++) {
       // one layer at a time (decoded 2K bitmaps are big), the next layer decodes while this one is copied
       const set = await next;
       if (L + 1 < N)
         next = Promise.all(
-          ['col', 'h', 'nrm', 'arm'].map((s) => bitmap(`${BASE}${GROUND_TEX[L + 1]}_${s}.jpg`)),
+          ['col', 'h', 'nrm', 'arm'].map((s) =>
+            bitmap(`${BASE}${GROUND_TEX[L + 1]}_${s}.jpg`),
+          ),
         );
       const [bc, bh, bn, ba] = set;
       const c = px(bc, SC).slice(),
@@ -83,8 +101,11 @@ export function loadGroundArrays(renderer) {
       t.generateMipmaps = true;
       t.minFilter = THREE.LinearMipmapLinearFilter;
       t.magFilter = THREE.LinearFilter;
-      t.anisotropy = renderer ? Math.min(16, renderer.capabilities.getMaxAnisotropy()) : 8;
+      t.anisotropy = renderer
+        ? Math.min(16, renderer.capabilities.getMaxAnisotropy())
+        : 8;
       t.needsUpdate = true;
+      dropAfterUpload(t);
       return t;
     };
     return {

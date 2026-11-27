@@ -10,7 +10,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 200 }, async (b) => {
   const vs = views.length ? views : [null];
   for (const v of vs) {
     if (v) await b.eval(`window.view(${JSON.stringify(v)}, 0)`);
-    await b.eval('new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))');
+    await b.eval(
+      'new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))',
+    );
     const p = v && vs.length > 1 ? out.replace(/\.png$/, `_${v}.png`) : out;
     await b.screenshot(p);
     console.log(p, await b.eval('JSON.stringify(window.stats())'));

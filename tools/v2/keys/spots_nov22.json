@@ -1,0 +1,14 @@
+{
+  "aerial": { "eye": [-5, 75, 0], "look": [-5, 0, 0.5], "fov": 60 },
+  "canal": { "eye": [19.6, 7, -24], "look": [19.6, -1, 6], "fov": 60 },
+  "canal2": { "eye": [8, 4, 6], "look": [20, -0.5, 2], "fov": 60 },
+  "dock": { "eye": [4, 26, -21], "look": [4, 0, -20.5], "fov": 55 },
+  "dock2": { "eye": [24, 5, -30], "look": [4, 0, -19], "fov": 55 },
+  "yardveh": { "eye": [-1, 5, 23], "look": [6.5, 0, 10], "fov": 55 },
+  "fence": { "eye": [0, 5, 24], "look": [-7, 0, 12], "fov": 60 },
+  "fencetop": { "eye": [-7, 34, 14], "look": [-7, 0, 14.5], "fov": 55 },
+  "mari": { "eye": [-4.5, 1.7, 8.5], "look": [-7, 1.0, 5], "fov": 45, "eval": "const T = game.THREE; const w = NH.toWorld(new T.Vector3(-7, 0, 5)); game.characters.stage('mari', { x: w.x, z: w.z, heading: (NH.spot?.heading || 0) + 0.6  });" },
+  "canalend": { "eye": [-986.5, 3.6, 5166.7], "look": [-974.4, -0.6, 5178.8], "world": true, "fov": 60 },
+  "canalmouth": { "eye": [-1020.0, 6.0, 5131.0], "look": [-998.4, -0.4, 5154.7], "world": true, "fov": 60 },
+  "swell": { "eye": [-1003.6, 1.1, 5149.3], "look": [-1060.0, -0.6, 5093.0], "world": true, "fov": 55 }
+}

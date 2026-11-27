@@ -15,8 +15,14 @@ import * as THREE from 'three';
 
 export const SRF_U = { value: new THREE.Vector4(1, 1, 0, 0) };
 // (r3-world) `?tar=old`: the previous tar crack-sealer look (thin smooth lines), for A/B shots
-const TAR_OLD = typeof location !== 'undefined' && /[?&]tar=old\b/.test(location.search);
-export const SURF_OFF = typeof location !== 'undefined' && /[?&]surfaces=0\b/.test(location.search);
+const TAR_OLD =
+  typeof location !== 'undefined' && /[?&]tar=old\b/.test(location.search);
+// Nov 20 (lead, Marathon night shot): the crack-sealer snakes read as looping painted lines (a debug spline look), and
+// their sealant polish lit them white under headlights and the moon. Off unless ?tarsnakes=1; the joint seals stay.
+const TAR_SNAKES =
+  typeof location !== 'undefined' && /[?&]tarsnakes=1\b/.test(location.search);
+export const SURF_OFF =
+  typeof location !== 'undefined' && /[?&]surfaces=0\b/.test(location.search);
 if (typeof window !== 'undefined')
   window.__surfaces = {
     u: SRF_U,
@@ -187,7 +193,7 @@ ${
   }
   #endif
   // crack sealer snakes (world space: also in junctions), more on older pavement
-  {
+  ${TAR_SNAKES ? '' : 'if (false)'} {
     float nC = srfN(w * 0.065 + vec2(srfN(w * 0.19), srfN(w * 0.19 + 4.0)) * 1.1);
     float gC = max(fwidth(nC), 1e-6) / fwM;
 ${
@@ -276,7 +282,7 @@ ${
   roughnessFactor *= 1.0 - 0.24 * wheel - 0.12 * drip;
   roughnessFactor = mix(roughnessFactor, roughnessFactor * 0.9, 1.0 - age);
   srfLow = clamp(0.2 + srfF(w * 0.16) * 0.5 + wheel * age * 0.3 + edgeLow * 0.45 + crk * 0.2, 0.0, 1.0);
-  srfPolish = clamp(wheel * 0.9 + drip * 0.5 + tar * 0.6, 0.0, 1.0);
+  srfPolish = clamp(wheel * 0.9 + drip * 0.5 + tar * ${TAR_SNAKES ? '0.6' : '0.0'}, 0.0, 1.0); // sealant no longer polished to a white line
 }
 `;
 
@@ -384,7 +390,8 @@ const TILT_APPLY =
 function wetChunk() {
   // the global wet chunk with puddles steered to the surface's low spots and a sheen in the wheel paths
   let s = C.lights_physical_fragment;
-  const p0 = 'float puddle = uWeather.y * up * smoothstep( 0.52, 0.66, pn + 0.18 * uWeather.y );';
+  const p0 =
+    'float puddle = uWeather.y * up * smoothstep( 0.52, 0.66, pn + 0.18 * uWeather.y );';
   const r0 =
     'material.roughness = mix( material.roughness, mix( 0.24, 0.42, 1.0 - up ), sheen * 0.85 );';
   if (!s.includes(p0) || !s.includes(r0)) return null;
@@ -406,11 +413,17 @@ function resolved(name, from, to) {
 }
 
 // kind: 'asphalt' | 'paint' | 'walk'; lane: the mesh carries aSrfA / aSrfB (roadChannel.js)
-export function patchSurface(mat, kind, { lane = false, conc = null, slab = false } = {}) {
+export function patchSurface(
+  mat,
+  kind,
+  { lane = false, conc = null, slab = false } = {},
+) {
   if (!mat || SURF_OFF || mat.userData['srf_' + kind]) return mat;
   mat.userData['srf_' + kind] = true;
   const prev = mat.onBeforeCompile,
-    prevKey = mat.customProgramCacheKey ? mat.customProgramCacheKey.bind(mat) : () => '';
+    prevKey = mat.customProgramCacheKey
+      ? mat.customProgramCacheKey.bind(mat)
+      : () => '';
   mat.onBeforeCompile = (sh, r) => {
     if (prev) prev.call(mat, sh, r);
     sh.uniforms.uSrf = SRF_U;
@@ -422,18 +435,27 @@ export function patchSurface(mat, kind, { lane = false, conc = null, slab = fals
     }
     sh.vertexShader =
       VERT_DECL +
-      sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>' + VERT_BODY);
+      sh.vertexShader.replace(
+        '#include <project_vertex>',
+        '#include <project_vertex>' + VERT_BODY,
+      );
     let fs = sh.fragmentShader;
     const head = COMMON + (kind !== 'walk' ? LANE_FN : '');
     fs = fs.replace('void main() {', head + 'void main() {');
     if (kind === 'asphalt') {
       // stochastic sampling of the scan (albedo with groundWear's mip bias, roughness / AO / normal)
-      fs = fs.replace(/texture2D\( map, vMapUv, ([0-9.]+) \)/, 'srfTexB( map, vMapUv, $1 )');
+      fs = fs.replace(
+        /texture2D\( map, vMapUv, ([0-9.]+) \)/,
+        'srfTexB( map, vMapUv, $1 )',
+      );
       if (!/srfTexB\( map/.test(fs))
         fs = fs.replace(
           '#include <map_fragment>',
-          resolved('map_fragment', 'texture2D( map, vMapUv )', 'srfTexB( map, vMapUv, 0.0 )') ||
-            '#include <map_fragment>',
+          resolved(
+            'map_fragment',
+            'texture2D( map, vMapUv )',
+            'srfTexB( map, vMapUv, 0.0 )',
+          ) || '#include <map_fragment>',
         );
       const rough =
         resolved(
@@ -498,7 +520,9 @@ export function patchSurface(mat, kind, { lane = false, conc = null, slab = fals
 export function laneCopy(mat) {
   const m = mat.clone();
   m.onBeforeCompile = mat.onBeforeCompile;
-  const k = mat.customProgramCacheKey ? mat.customProgramCacheKey.bind(mat) : () => '';
+  const k = mat.customProgramCacheKey
+    ? mat.customProgramCacheKey.bind(mat)
+    : () => '';
   m.customProgramCacheKey = () => k();
   m.userData = { ...mat.userData };
   return m;
@@ -522,6 +546,8 @@ export function patchCitySurfaces(M) {
     patchSurface(M.asphalt, 'asphalt');
   }
   if (M.lines) patchSurface(M.lines, 'paint', { lane: true });
-  if (M.sidewalk) patchSurface(M.sidewalk, 'walk', { slab: !!M.sidewalk.userData.job4 });
-  for (const m of [M.panels, M.promenade]) if (m && m !== M.sidewalk) patchSurface(m, 'walk');
+  if (M.sidewalk)
+    patchSurface(M.sidewalk, 'walk', { slab: !!M.sidewalk.userData.job4 });
+  for (const m of [M.panels, M.promenade])
+    if (m && m !== M.sidewalk) patchSurface(m, 'walk');
 }

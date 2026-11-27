@@ -35,7 +35,10 @@ console.log(
       .map(([k, v]) => `${k}: ${v.n}`)
       .join(', '),
 );
-console.log('coplanar pairs within 30 m of the deck camera: ' + (j.coplanarDeck || []).length);
+console.log(
+  'coplanar pairs within 30 m of the deck camera: ' +
+    (j.coplanarDeck || []).length,
+);
 for (const h of (j.coplanarDeck || []).slice(0, 25))
   console.log(
     `- ${h.a}  x  ${h.b}  (${h.axis} plane, gap ${h.gap} mm, offset ${h.po.join(' / ') || 'none'}) at ${h.at.join(', ')}`,

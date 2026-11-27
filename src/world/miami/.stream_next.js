@@ -107,7 +107,10 @@ export function createStreamer(opts) {
     maxStep: { near: 0, mid: 0, far: 0, col: 0 },
   };
   const distRect = (x, z, x0, z0, s) =>
-    Math.hypot(Math.max(x0 - x, 0, x - (x0 + s)), Math.max(z0 - z, 0, z - (z0 + s)));
+    Math.hypot(
+      Math.max(x0 - x, 0, x - (x0 + s)),
+      Math.max(z0 - z, 0, z - (z0 + s)),
+    );
   function enqueue(kind, owner, gen, prio, done) {
     const j = { kind, owner, gen, prio, done, cancelled: false };
     jobs.push(j);
@@ -130,10 +133,16 @@ export function createStreamer(opts) {
           c.job = null;
         });
       if (c.active && !c.mid && !c.midJob)
-        c.midJob = enqueue('mid', c, buildMid(c.a, c.b, CS), dmin + 2000, (res) => {
-          c.mid = res;
-          c.midJob = null;
-        });
+        c.midJob = enqueue(
+          'mid',
+          c,
+          buildMid(c.a, c.b, CS),
+          dmin + 2000,
+          (res) => {
+            c.mid = res;
+            c.midJob = null;
+          },
+        );
       if (!c.active) {
         if (c.midJob) {
           c.midJob.cancelled = true;
@@ -150,7 +159,11 @@ export function createStreamer(opts) {
     const ctx = Math.floor((cam.x - OX) / tileSize),
       ctz = Math.floor((cam.z - OZ) / tileSize);
     for (let tx = Math.max(tx0, ctx - tr); tx <= Math.min(tx1, ctx + tr); tx++)
-      for (let tz = Math.max(tz0, ctz - tr); tz <= Math.min(tz1, ctz + tr); tz++) {
+      for (
+        let tz = Math.max(tz0, ctz - tr);
+        tz <= Math.min(tz1, ctz + tr);
+        tz++
+      ) {
         const ch = chunks.get(key(Math.floor(tx / CH), Math.floor(tz / CH)));
         if (!ch || !ch.active) continue;
         const t = tileOf(tx, tz);
@@ -172,7 +185,12 @@ export function createStreamer(opts) {
         fx = Math.floor((f.x - OX) / tileSize),
         fz = Math.floor((f.z - OZ) / tileSize);
       for (let tx = Math.max(tx0, fx - rr); tx <= Math.min(tx1, fx + rr); tx++)
-        for (let tz = Math.max(tz0, fz - rr); tz <= Math.min(tz1, fz + rr); tz++) tileOf(tx, tz);
+        for (
+          let tz = Math.max(tz0, fz - rr);
+          tz <= Math.min(tz1, fz + rr);
+          tz++
+        )
+          tileOf(tx, tz);
     }
     // ---- visibility: chunk far meshes, tile mid/near ----
     for (const c of chunks.values()) {
@@ -293,13 +311,17 @@ export function createStreamer(opts) {
   }
   function readyAround(x, z, r) {
     for (const t of tiles.values()) {
-      if (distRect(x, z, t.x0, t.z0, tileSize) < Math.min(r, colR) && !t.col) return false;
-      if (Math.hypot(t.cx - x, t.cz - z) < Math.min(r, nearR) && !t.near) return false;
+      if (distRect(x, z, t.x0, t.z0, tileSize) < Math.min(r, colR) && !t.col)
+        return false;
+      if (Math.hypot(t.cx - x, t.cz - z) < Math.min(r, nearR) && !t.near)
+        return false;
     }
     return tiles.size > 0;
   }
   function collidersReadyAt(x, z) {
-    const t = tiles.get(key(Math.floor((x - OX) / tileSize), Math.floor((z - OZ) / tileSize)));
+    const t = tiles.get(
+      key(Math.floor((x - OX) / tileSize), Math.floor((z - OZ) / tileSize)),
+    );
     return !!(t && t.col);
   }
   function onTileCollidersRemoving(fn) {

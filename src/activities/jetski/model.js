@@ -24,8 +24,12 @@ const lerpT = (tab, x) => {
 const hw = (t) =>
   t < 0.5
     ? 0.555 + 0.045 * Math.sin(((t / 0.5) * Math.PI) / 2)
-    : Math.max(0.012, 0.6 * Math.pow(Math.max(0, 1 - ((t - 0.5) / 0.5) ** 2), 0.62));
-const keel = (t) => -0.22 + 0.36 * Math.pow(Math.max(0, (t - 0.55) / 0.45), 1.8);
+    : Math.max(
+        0.012,
+        0.6 * Math.pow(Math.max(0, 1 - ((t - 0.5) / 0.5) ** 2), 0.62),
+      );
+const keel = (t) =>
+  -0.22 + 0.36 * Math.pow(Math.max(0, (t - 0.55) / 0.45), 1.8);
 const chine = (t) => -0.1 + 0.3 * Math.pow(Math.max(0, (t - 0.5) / 0.5), 1.6);
 const gun = (t) => 0.31 + 0.1 * Math.pow(t, 2.2);
 export const FLOOR_Y = 0.27;
@@ -383,7 +387,11 @@ function shared() {
       roughness: 0.45,
       metalness: 0.1,
     }),
-    rubber: new THREE.MeshStandardMaterial({ name: 'jsRubber', color: 0x101113, roughness: 0.85 }),
+    rubber: new THREE.MeshStandardMaterial({
+      name: 'jsRubber',
+      color: 0x101113,
+      roughness: 0.85,
+    }),
     steel: new THREE.MeshStandardMaterial({
       name: 'jsSteel',
       color: 0xb8bcc2,
@@ -410,8 +418,15 @@ function shared() {
       emissive: 0xfff1d0,
       emissiveIntensity: 2.2,
     }),
-    lampOff: new THREE.MeshStandardMaterial({ color: 0xd8d8d0, roughness: 0.2 }),
-    geo: { side: [hullSide(1), hullSide(-1)], transom: transom(), floor: floor() },
+    lampOff: new THREE.MeshStandardMaterial({
+      color: 0xd8d8d0,
+      roughness: 0.2,
+    }),
+    geo: {
+      side: [hullSide(1), hullSide(-1)],
+      transom: transom(),
+      floor: floor(),
+    },
   };
   // the deck body: pedestal under the seat, console + steering neck, hood sloping to the bow
   SHARED.geo.body = loft(
@@ -458,7 +473,16 @@ function shared() {
   SHARED.geo.mirror = new THREE.SphereGeometry(0.055, 12, 8);
   SHARED.geo.mirror.scale(1.3, 0.75, 0.35);
   SHARED.geo.stalk = new THREE.CylinderGeometry(0.008, 0.008, 0.16, 6);
-  SHARED.geo.visor = new THREE.CylinderGeometry(0.42, 0.4, 0.17, 20, 1, true, -0.62, 1.24);
+  SHARED.geo.visor = new THREE.CylinderGeometry(
+    0.42,
+    0.4,
+    0.17,
+    20,
+    1,
+    true,
+    -0.62,
+    1.24,
+  );
   SHARED.geo.lamp = new THREE.SphereGeometry(0.035, 10, 6);
   SHARED.geo.step = new THREE.BoxGeometry(0.5, 0.04, 0.16);
   SHARED.geo.nozzle = new THREE.CylinderGeometry(0.07, 0.085, 0.18, 14);

@@ -8,7 +8,8 @@ export const smooth = (t) => {
 };
 // 0 below lo, 1 above hi, linear between
 export const ramp = (v, lo, hi) => clamp((v - lo) / (hi - lo));
-export const num = (v, d = 0) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
+export const num = (v, d = 0) =>
+  typeof v === 'number' && Number.isFinite(v) ? v : d;
 
 // ---------------------------------------------------------------- money (integer cents inside, dollars outside)
 export const toCents = (dollars) => Math.round(num(dollars) * 100);
@@ -18,7 +19,8 @@ export function fmtMoney(dollars, { cents = 'auto' } = {}) {
   const v = num(dollars),
     neg = v < 0,
     a = Math.abs(v);
-  const showCents = cents === true || (cents === 'auto' && Math.abs(a - Math.round(a)) > 0.004);
+  const showCents =
+    cents === true || (cents === 'auto' && Math.abs(a - Math.round(a)) > 0.004);
   const s = a.toLocaleString('en-US', {
     minimumFractionDigits: showCents ? 2 : 0,
     maximumFractionDigits: showCents ? 2 : 0,
@@ -55,7 +57,8 @@ export function fnv1a(str) {
 }
 const hex8 = (n) => (n >>> 0).toString(16).padStart(8, '0');
 // Two independent 32-bit hashes plus the length: a corrupted or truncated payload cannot pass by accident.
-export const checksum = (str) => `${hex8(crc32(str))}${hex8(fnv1a(str))}:${str.length}`;
+export const checksum = (str) =>
+  `${hex8(crc32(str))}${hex8(fnv1a(str))}:${str.length}`;
 
 // Stateless deterministic hash of any mix of numbers and strings -> uint32 (for noise that must not depend on call order).
 export function hash32(...parts) {
@@ -108,7 +111,8 @@ export function makeRng(seed = 1) {
     range: (lo, hi) => lo + (hi - lo) * r.next(),
     int: (lo, hi) => Math.floor(lo + (hi - lo + 1) * r.next()),
     chance: (p) => r.next() < p,
-    pick: (arr) => arr[Math.min(arr.length - 1, Math.floor(r.next() * arr.length))],
+    pick: (arr) =>
+      arr[Math.min(arr.length - 1, Math.floor(r.next() * arr.length))],
     gauss() {
       const u = Math.max(1e-12, r.next()),
         v = r.next();
@@ -153,7 +157,11 @@ export function stableStringify(value) {
     if (Array.isArray(v))
       out =
         '[' +
-        v.map((x) => walk(x === undefined || typeof x === 'function' ? null : x)).join(',') +
+        v
+          .map((x) =>
+            walk(x === undefined || typeof x === 'function' ? null : x),
+          )
+          .join(',') +
         ']';
     else {
       const keys = Object.keys(v).sort(),
@@ -170,7 +178,8 @@ export function stableStringify(value) {
   };
   return walk(value);
 }
-export const clone = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
+export const clone = (v) =>
+  v === undefined ? undefined : JSON.parse(JSON.stringify(v));
 
 // ---------------------------------------------------------------- small event bus (used when the host has none, e.g. Node tests)
 export function makeBus() {
@@ -219,6 +228,9 @@ export const fill = (tpl, vars) =>
   );
 
 // distance helpers on plain {x, z} or [x, y, z]
-export const dist2 = (ax, az, bx, bz) => (ax - bx) * (ax - bx) + (az - bz) * (az - bz);
+export const dist2 = (ax, az, bx, bz) =>
+  (ax - bx) * (ax - bx) + (az - bz) * (az - bz);
 export const vec3arr = (p) =>
-  Array.isArray(p) ? [num(p[0]), num(p[1]), num(p[2])] : [num(p?.x), num(p?.y), num(p?.z)];
+  Array.isArray(p)
+    ? [num(p[0]), num(p[1]), num(p[2])]
+    : [num(p?.x), num(p?.y), num(p?.z)];

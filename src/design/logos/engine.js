@@ -33,7 +33,10 @@ const mctx = () => scratch || (scratch = ctx2d(makeCanvas(8, 8)));
 export function col(P, key, fallback = '#111111') {
   if (!key) return fallback;
   if (Array.isArray(key)) return key.map((k) => col(P, k, fallback));
-  if (typeof key === 'string' && (key[0] === '#' || key.startsWith('rgb') || key.startsWith('hsl')))
+  if (
+    typeof key === 'string' &&
+    (key[0] === '#' || key.startsWith('rgb') || key.startsWith('hsl'))
+  )
     return key;
   return P[key] || fallback;
 }
@@ -41,12 +44,15 @@ function fillStyle(g, P, key, x0, y0, x1, y1) {
   const c = col(P, key);
   if (Array.isArray(c)) {
     const gr = g.createLinearGradient(x0, y0, x1 ?? x0, y1 ?? y0);
-    c.forEach((cc, i) => gr.addColorStop(c.length === 1 ? 0 : i / (c.length - 1), cc));
+    c.forEach((cc, i) =>
+      gr.addColorStop(c.length === 1 ? 0 : i / (c.length - 1), cc),
+    );
     return gr;
   }
   return c;
 }
-const applyCase = (t, c) => (c === 'upper' ? t.toUpperCase() : c === 'lower' ? t.toLowerCase() : t);
+const applyCase = (t, c) =>
+  c === 'upper' ? t.toUpperCase() : c === 'lower' ? t.toLowerCase() : t;
 
 // ---- a single line of text made of parts; returns metrics in layout units for size `px`
 function lineParts(word) {
@@ -61,7 +67,10 @@ function lineParts(word) {
   const parts = word.parts
     ? word.parts.map((p) => ({ ...base, ...p }))
     : [{ ...base, text: word.text }];
-  return parts.map((p) => ({ ...p, text: applyCase(String(p.text ?? ''), p.case) }));
+  return parts.map((p) => ({
+    ...p,
+    text: applyCase(String(p.text ?? ''), p.case),
+  }));
 }
 const partFont = (p, px) =>
   cssFont(p.font, px * (p.scale || 1), {
@@ -125,12 +134,16 @@ function drawLine(g, P, word, x, baseline, px) {
   if (word.outline2) {
     g.strokeStyle = col(P, word.outline2.color, '#fff');
     g.lineWidth = (word.outline2.width || 0.12) * px;
-    pass((p, cx) => drawSpaced(g, p.text, cx, -(p.rise || 0) * px, p.tracking, true));
+    pass((p, cx) =>
+      drawSpaced(g, p.text, cx, -(p.rise || 0) * px, p.tracking, true),
+    );
   }
   if (word.outline) {
     g.strokeStyle = col(P, word.outline.color, '#000');
     g.lineWidth = (word.outline.width || 0.06) * px;
-    pass((p, cx) => drawSpaced(g, p.text, cx, -(p.rise || 0) * px, p.tracking, true));
+    pass((p, cx) =>
+      drawSpaced(g, p.text, cx, -(p.rise || 0) * px, p.tracking, true),
+    );
   }
   pass((p, cx) => {
     g.fillStyle = fillStyle(g, P, p.fill, 0, -m.asc, 0, m.desc);
@@ -162,7 +175,12 @@ function drawLine(g, P, word, x, baseline, px) {
     if (u.type === 'swoosh') {
       g.beginPath();
       g.moveTo(x - px * 0.02, y + t);
-      g.quadraticCurveTo(x + m.w * 0.55, y - t * 2.2, x + m.w * 1.02, y - t * 0.2);
+      g.quadraticCurveTo(
+        x + m.w * 0.55,
+        y - t * 2.2,
+        x + m.w * 1.02,
+        y - t * 0.2,
+      );
       g.quadraticCurveTo(x + m.w * 0.55, y - t * 0.4, x - px * 0.02, y + t);
       g.fill();
     } else if (u.type === 'wave') {
@@ -201,7 +219,17 @@ function drawLine(g, P, word, x, baseline, px) {
   return m;
 }
 // Text along a circle arc, centered on angle `mid` (radians, 0 = right, -PI/2 = top). `inside` flips for the bottom of a ring.
-export function arcText(g, text, cx, cy, r, mid, cssF, tracking = 0, bottom = false) {
+export function arcText(
+  g,
+  text,
+  cx,
+  cy,
+  r,
+  mid,
+  cssF,
+  tracking = 0,
+  bottom = false,
+) {
   g.save();
   g.font = cssF;
   g.textAlign = 'center';
@@ -488,12 +516,26 @@ function wordBlock(logo) {
   if (logo.sub && logo.sub.text)
     lines.push({
       kind: 'sub',
-      spec: { font: 'din', tracking: 0.18, case: 'upper', fill: 'ink', scale: 0.24, ...logo.sub },
+      spec: {
+        font: 'din',
+        tracking: 0.18,
+        case: 'upper',
+        fill: 'ink',
+        scale: 0.24,
+        ...logo.sub,
+      },
     });
   if (logo.over && logo.over.text)
     lines.unshift({
       kind: 'sub',
-      spec: { font: 'din', tracking: 0.18, case: 'upper', fill: 'ink', scale: 0.22, ...logo.over },
+      spec: {
+        font: 'din',
+        tracking: 0.18,
+        case: 'upper',
+        fill: 'ink',
+        scale: 0.22,
+        ...logo.over,
+      },
     });
   const align = (word && word.align) || 'center';
   const gap = (word && word.lineGap != null ? word.lineGap : 0.14) * U;
@@ -502,19 +544,29 @@ function wordBlock(logo) {
   const ms = lines.map((l) => {
     const px = U * (l.spec.scale || 1) * (l.kind === 'sub' ? 1 : 1);
     const spec =
-      l.kind === 'sub' ? { ...l.spec, scale: undefined } : { ...l.spec, scale: undefined };
+      l.kind === 'sub'
+        ? { ...l.spec, scale: undefined }
+        : { ...l.spec, scale: undefined };
     let m;
     if (spec.arch) {
       const mm = measureLine({ ...spec, skew: 0 }, px);
       const sag = Math.abs(spec.arch) * mm.w;
-      m = { w: mm.w, asc: mm.asc + sag, desc: mm.desc, h: mm.asc + sag + mm.desc, arch: true };
+      m = {
+        w: mm.w,
+        asc: mm.asc + sag,
+        desc: mm.desc,
+        h: mm.asc + sag + mm.desc,
+        arch: true,
+      };
     } else m = measureLine(spec, px);
     if (spec.underline)
       m = {
         ...m,
         desc: Math.max(
           m.desc,
-          ((spec.underline.offset ?? 0.14) + (spec.underline.width || 0.07) * 1.6) * px,
+          ((spec.underline.offset ?? 0.14) +
+            (spec.underline.width || 0.07) * 1.6) *
+            px,
         ),
         h: 0,
       };
@@ -526,7 +578,9 @@ function wordBlock(logo) {
     l.y = h + l.m.asc;
     h +=
       l.m.h +
-      (i < ms.length - 1 ? gap * (l.kind === 'sub' || ms[i + 1].kind === 'sub' ? 1.15 : 1) : 0);
+      (i < ms.length - 1
+        ? gap * (l.kind === 'sub' || ms[i + 1].kind === 'sub' ? 1.15 : 1)
+        : 0);
   });
   if (word && word.justify)
     ms.forEach((l) => {
@@ -550,7 +604,12 @@ function wordBlock(logo) {
     h,
     draw(g, P, x, y) {
       for (const l of ms) {
-        const lx = align === 'left' ? x : align === 'right' ? x + w - l.m.w : x + (w - l.m.w) / 2;
+        const lx =
+          align === 'left'
+            ? x
+            : align === 'right'
+              ? x + w - l.m.w
+              : x + (w - l.m.w) / 2;
         if (l.spec.arch) archLine(g, P, l.spec, x + w / 2, y + l.y, l.px);
         else if (l.kind === 'sub' && l.spec.rule) {
           // sub line flanked by thin rules
@@ -575,7 +634,11 @@ function buildLayout(brand, variant, P = brand.palette) {
   const hasMark = typeof logo.mark === 'function' && variant !== 'word';
   const wantWord = variant !== 'mark' && (logo.word || logo.sub);
   let lockup = logo.lockup || (hasMark ? 'horizontal' : 'wordmark');
-  if (lockup === 'custom' && typeof logo.draw === 'function' && variant === 'full') {
+  if (
+    lockup === 'custom' &&
+    typeof logo.draw === 'function' &&
+    variant === 'full'
+  ) {
     const a = logo.aspect || 2;
     return { w: U * a, h: U, draw: (g) => logo.draw(g, U * a, U, P, brand) };
   }
@@ -628,7 +691,11 @@ function buildLayout(brand, variant, P = brand.palette) {
         }
         const rt = (S * 0.49 + rIn) / 2,
           px = (S * 0.49 - rIn) * (ring.scale || 0.56);
-        const f = cssFont(ring.font || 'geoBold', px, ring.weight ? { weight: ring.weight } : {});
+        const f = cssFont(
+          ring.font || 'geoBold',
+          px,
+          ring.weight ? { weight: ring.weight } : {},
+        );
         g.fillStyle = col(P, ring.fill || 'paper');
         if (ring.top)
           arcText(
@@ -649,14 +716,23 @@ function buildLayout(brand, variant, P = brand.palette) {
             cy,
             rt,
             Math.PI / 2,
-            cssFont(ring.bottomFont || ring.font || 'geoBold', px * (ring.bottomScale || 0.8)),
+            cssFont(
+              ring.bottomFont || ring.font || 'geoBold',
+              px * (ring.bottomScale || 0.8),
+            ),
             ring.tracking ?? 0.08,
             true,
           );
         if (ring.dots !== false && ring.top && ring.bottom) {
           for (const a of [0, Math.PI]) {
             g.beginPath();
-            g.arc(cx + Math.cos(a) * rt, cy + Math.sin(a) * rt, px * 0.14, 0, Math.PI * 2);
+            g.arc(
+              cx + Math.cos(a) * rt,
+              cy + Math.sin(a) * rt,
+              px * 0.14,
+              0,
+              Math.PI * 2,
+            );
             g.fill();
           }
         }
@@ -721,7 +797,12 @@ function buildLayout(brand, variant, P = brand.palette) {
       g.translate(right ? wb.w + gap : 0, (h - ms) / 2);
       logo.mark(g, ms, P, brand);
       g.restore();
-      wb.draw(g, P, right ? 0 : ms * a + gap, (h - wb.h) / 2 + (logo.wordShift || 0) * U);
+      wb.draw(
+        g,
+        P,
+        right ? 0 : ms * a + gap,
+        (h - wb.h) / 2 + (logo.wordShift || 0) * U,
+      );
     };
   } else if (wb) {
     w = wb.w;
@@ -793,12 +874,26 @@ export function reversePalette(brand) {
 // Draw a brand's logo fitted and centered inside the box (x, y, w, h).
 // opts: { variant: 'full' | 'mark' | 'word', mono: '#fff' (single-color knockout), align: 'center' | 'left' | 'right', valign }
 export function drawLogo(g, brand, x, y, w, h, opts = {}) {
-  const L = buildLayout(brand, opts.variant || 'full', opts.palette || brand.palette);
+  const L = buildLayout(
+    brand,
+    opts.variant || 'full',
+    opts.palette || brand.palette,
+  );
   const k = Math.min(w / L.w, h / L.h);
   const dw = L.w * k,
     dh = L.h * k;
-  const ox = opts.align === 'left' ? x : opts.align === 'right' ? x + w - dw : x + (w - dw) / 2;
-  const oy = opts.valign === 'top' ? y : opts.valign === 'bottom' ? y + h - dh : y + (h - dh) / 2;
+  const ox =
+    opts.align === 'left'
+      ? x
+      : opts.align === 'right'
+        ? x + w - dw
+        : x + (w - dw) / 2;
+  const oy =
+    opts.valign === 'top'
+      ? y
+      : opts.valign === 'bottom'
+        ? y + h - dh
+        : y + (h - dh) / 2;
   if (opts.mono) {
     const pad = 4;
     const c = makeCanvas(Math.ceil(dw) + pad * 2, Math.ceil(dh) + pad * 2),
@@ -895,7 +990,15 @@ export function logoOn(g, brand, bg, x, y, w, h, opts = {}) {
     g.fillStyle = contrast(P.paper, bg) > 1.25 ? P.paper : '#ffffff';
     roundRect(g, px, py, pw, ph, ph * (opts.plateRadius ?? 0.14));
     g.fill();
-    return drawLogo(g, brand, px + 0.18 * k, py + 0.18 * k, pw - 0.36 * k, ph - 0.36 * k, opts);
+    return drawLogo(
+      g,
+      brand,
+      px + 0.18 * k,
+      py + 0.18 * k,
+      pw - 0.36 * k,
+      ph - 0.36 * k,
+      opts,
+    );
   }
   return drawLogo(g, brand, x, y, w, h, opts);
 }

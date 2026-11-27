@@ -14,7 +14,10 @@ for (let i = 0; i < a.length; i++)
     o[k] = a[i + 1] && !a[i + 1].startsWith('--') ? a[++i] : true;
   }
 const SET = o.set || 'after';
-const SPOTS = (o.spots || '200,-140;90,-420;300,-340;2400,0;-437,557;-1400,-3300;-900,5250;0,1760')
+const SPOTS = (
+  o.spots ||
+  '200,-140;90,-420;300,-340;2400,0;-437,557;-1400,-3300;-900,5250;0,1760'
+)
   .split(';')
   .map((s) => s.split(',').map(Number));
 const CHECK = `(() => { const C = game.city, G = C.roadGraph, out = { junctions: 0, tris: 0, bad: 0, worst: {} };
@@ -61,4 +64,7 @@ rep.total = {
   tris: rep.spots.reduce((s, r) => s + r.tris, 0),
 };
 console.log('TOTAL', JSON.stringify(rep.total));
-fs.writeFileSync(`docs/v2/reports/road-marks-${SET}.json`, JSON.stringify(rep, null, 1));
+fs.writeFileSync(
+  `docs/v2/reports/road-marks-${SET}.json`,
+  JSON.stringify(rep, null, 1),
+);

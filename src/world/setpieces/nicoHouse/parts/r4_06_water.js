@@ -28,8 +28,25 @@ export function build(ctx) {
     WHITE = mat.paint({ peel: 'a', fade: 0.55, gloss: 0.85 }),
     ST = mat.steel(),
     PL = mat.plastic();
-  const box = (m, sx, sy, sz, x, y, z, o = {}, rx = 0, ry = 0, rz = 0, Bt = B) =>
-    Bt.box(m, sx, sy, sz, M(x, y, z, rx, ry, rz), { bevel: 0.006, rand: r, ...o });
+  const box = (
+    m,
+    sx,
+    sy,
+    sz,
+    x,
+    y,
+    z,
+    o = {},
+    rx = 0,
+    ry = 0,
+    rz = 0,
+    Bt = B,
+  ) =>
+    Bt.box(m, sx, sy, sz, M(x, y, z, rx, ry, rz), {
+      bevel: 0.006,
+      rand: r,
+      ...o,
+    });
   const gray = (k = 1) => kit.vary(kit.mul(0x9c8f7c, k), r, 0.1); // r7: weathered gray-brown (08)
   const zw = P.wallZ,
     bed = sea - 3.2,
@@ -70,12 +87,21 @@ export function build(ctx) {
         wear: 0.7,
         bevel: 0.01,
       }); // cap
-      box(W, 0.2, lawn(xm) + 0.08 - bed, 0.2, x, (lawn(xm) + 0.08 + bed) / 2, zw - 0.2, {
-        grain: 1,
-        color: gray(0.68),
-        wear: 1,
-        bevel: 0.02,
-      });
+      box(
+        W,
+        0.2,
+        lawn(xm) + 0.08 - bed,
+        0.2,
+        x,
+        (lawn(xm) + 0.08 + bed) / 2,
+        zw - 0.2,
+        {
+          grain: 1,
+          color: gray(0.68),
+          wear: 1,
+          bevel: 0.02,
+        },
+      );
     } // king piles
     Fr.col.box(
       (P.wallX0 + P.wallX1) / 2,
@@ -89,10 +115,15 @@ export function build(ctx) {
     // dark clear water at the wall: a sandy bed so it doesn't read bottomless
     const g = new THREE.PlaneGeometry(60, 30, 1, 1);
     g.rotateX(-Math.PI / 2);
-    B.geo(mat.pbr('sand_01', { rep: 5, gain: 1.2, grunge: true }), g, M(-3, bed + 0.02, zw - 15), {
-      color: [0.55, 0.6, 0.52],
-      uvMul: [12, 6],
-    });
+    B.geo(
+      mat.pbr('sand_01', { rep: 5, gain: 1.2, grunge: true }),
+      g,
+      M(-3, bed + 0.02, zw - 15),
+      {
+        color: [0.55, 0.6, 0.52],
+        uvMul: [12, 6],
+      },
+    );
     g.dispose();
   }
   // ---------- white two-rail fence on the wall top, both sides of the dock gap (08) ----------
@@ -110,7 +141,10 @@ export function build(ctx) {
           wear: 0.45,
           bevel: 0.01,
         });
-        box(WHITE, 0.13, 0.03, 0.13, x, y0 + 0.995, fz, { color: 0xeeebe2, wear: 0.4 });
+        box(WHITE, 0.13, 0.03, 0.13, x, y0 + 0.995, fz, {
+          color: 0xeeebe2,
+          wear: 0.4,
+        });
       }
       for (let i = 0; i < n; i++) {
         const xa = x0 + ((x1 - x0) * i) / n + 0.05,
@@ -124,7 +158,9 @@ export function build(ctx) {
             wear: 0.45,
           });
       }
-      Fr.col.box((x0 + x1) / 2, lawn(0) + 0.5, fz, x1 - x0, 1.0, 0.12, { tag: 'fence' });
+      Fr.col.box((x0 + x1) / 2, lawn(0) + 0.5, fz, x1 - x0, 1.0, 0.12, {
+        tag: 'fence',
+      });
     };
     run(P.wallX0 + 0.3, gap[0]);
     run(gap[1], P.wallX1 - 0.3);
@@ -135,7 +171,8 @@ export function build(ctx) {
   if (P.canal.on) {
     const C = P.canal,
       pw = 0.235,
-      gY = (x, z) => (ctx.yardY ? ctx.yardY(...Fr.toG(x, z)) : terraceY(x, z)) + 0.06;
+      gY = (x, z) =>
+        (ctx.yardY ? ctx.yardY(...Fr.toG(x, z)) : terraceY(x, z)) + 0.06;
     // a wall from (ax, az) to (bx, bz); n = unit normal toward the water
     const wallRun = (ax, az, bx, bz, nx, nz, fence) => {
       const L = Math.hypot(bx - ax, bz - az),
@@ -207,10 +244,18 @@ export function build(ctx) {
         );
       }
       const [mx, mz] = at(L / 2, 0.12);
-      Fr.col.box(mx, (gY(mx, mz) + bed) / 2, mz, L, gY(mx, mz) - bed + 0.2, 0.3, {
-        ry,
-        tag: 'seawall',
-      });
+      Fr.col.box(
+        mx,
+        (gY(mx, mz) + bed) / 2,
+        mz,
+        L,
+        gY(mx, mz) - bed + 0.2,
+        0.3,
+        {
+          ry,
+          tag: 'seawall',
+        },
+      );
       if (fence) {
         const n = Math.max(1, Math.round(L / 2.0)),
           fo = 0.45;
@@ -225,7 +270,12 @@ export function build(ctx) {
             x,
             y0 + 0.47,
             z,
-            { grain: 1, color: kit.vary(0xe9e6dc, r, 0.03), wear: 0.45, bevel: 0.01 },
+            {
+              grain: 1,
+              color: kit.vary(0xe9e6dc, r, 0.03),
+              wear: 0.45,
+              bevel: 0.01,
+            },
             0,
             ry,
           );
@@ -248,13 +298,17 @@ export function build(ctx) {
             );
         }
         const [fx, fz] = at(L / 2, fo);
-        Fr.col.box(fx, gY(fx, fz) + 0.45, fz, L, 1.0, 0.12, { ry, tag: 'fence' });
+        Fr.col.box(fx, gY(fx, fz) + 0.45, fz, L, 1.0, 0.12, {
+          ry,
+          tag: 'fence',
+        });
       }
     };
     // r7b: where the world has no water in the canal yet (narrower than its water raster), the set piece draws the canal's water: a dark,
     // glossy teal sheet just over the ground there, from the bulkhead line to the dead end (the bay's real water starts at the wall line)
     if (C.fake) {
-      const gy = (x, z) => (ctx.opts.groundAt ? ctx.opts.groundAt(...Fr.toG(x, z)) : 0),
+      const gy = (x, z) =>
+          ctx.opts.groundAt ? ctx.opts.groundAt(...Fr.toG(x, z)) : 0,
         wy = Math.max(sea, gy((C.x0 + C.x1) / 2, (zw + C.z1) / 2)) + 0.03;
       const WM = new THREE.MeshStandardMaterial({
         color: 0x173f40,
@@ -271,9 +325,17 @@ export function build(ctx) {
       m.receiveShadow = true;
       m.name = 'r7_canal_water';
       Fr.groups.ext.add(m);
-      Fr.col.box((C.x0 + C.x1) / 2, wy - 1.0, (zw + C.z1) / 2, C.x1 - C.x0, 0.2, C.z1 - zw, {
-        tag: 'water',
-      });
+      Fr.col.box(
+        (C.x0 + C.x1) / 2,
+        wy - 1.0,
+        (zw + C.z1) / 2,
+        C.x1 - C.x0,
+        0.2,
+        C.z1 - zw,
+        {
+          tag: 'water',
+        },
+      );
     }
     wallRun(C.x0, zw, C.x0, C.z1, 1, 0, true); // house side (the fence leaves a gap at the bay end for the corner post)
     wallRun(C.x0, C.z1, C.x1, C.z1, 0, -1, true); // the dead end past the front of the house (fenced: r7b)
@@ -339,7 +401,8 @@ export function build(ctx) {
       wid = along === 'x' ? z1 - z0 : x1 - x0,
       pitch = 0.152;
     for (let t = pitch / 2; t < len - 0.03; t += pitch) {
-      const tone = r() < 0.05 ? kit.vary(0xbfa77e, r, 0.06) : gray(0.85 + r() * 0.3),
+      const tone =
+          r() < 0.05 ? kit.vary(0xbfa77e, r, 0.06) : gray(0.85 + r() * 0.3),
         sag = (r() - 0.5) * 0.006;
       if (along === 'x')
         box(
@@ -394,12 +457,19 @@ export function build(ctx) {
     const rr = 0.12 + r() * 0.03,
       h = top - bed,
       lean = (r() - 0.5) * 0.03;
-    B.cyl(W, rr * 0.92, rr, h, M(x, top - h / 2, z, lean, r() * 6, lean * 0.7), {
-      seg: 14,
-      hseg: 6,
-      color: kit.vary(0x847a6c, r, 0.12),
-      wear: 1,
-    });
+    B.cyl(
+      W,
+      rr * 0.92,
+      rr,
+      h,
+      M(x, top - h / 2, z, lean, r() * 6, lean * 0.7),
+      {
+        seg: 14,
+        hseg: 6,
+        color: kit.vary(0x847a6c, r, 0.12),
+        wear: 1,
+      },
+    );
     lathe(
       B,
       W,
@@ -440,15 +510,27 @@ export function build(ctx) {
   {
     const top = lawn(dk.gangX);
     for (let k = 1; k <= 2; k++)
-      box(WD, 1.5, 0.05, 0.3, dk.gangX, y + ((top - y) * k) / 3, zw + 0.05 - 0.3 * (3 - k), {
-        grain: 0,
-        color: gray(0.95),
-        wear: 0.6,
-      });
+      box(
+        WD,
+        1.5,
+        0.05,
+        0.3,
+        dk.gangX,
+        y + ((top - y) * k) / 3,
+        zw + 0.05 - 0.3 * (3 - k),
+        {
+          grain: 0,
+          color: gray(0.95),
+          wear: 0.6,
+        },
+      );
     Fr.col.boxQ(
       [dk.gangX, (top + y) / 2, zw - 0.35],
       [0.75, 0.08, 0.6],
-      new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.atan2(top - y, 1.2)),
+      new THREE.Quaternion().setFromAxisAngle(
+        new THREE.Vector3(1, 0, 0),
+        Math.atan2(top - y, 1.2),
+      ),
       { tag: 'stair', surface: 'wood' },
     );
   }
@@ -472,7 +554,18 @@ export function build(ctx) {
       box(ST, 0.4, 0.03, 0.06, lx, yy, lz - 0.05, { color: 0xb8b9b5 });
   }
   const cleat = (x, z, ry) => {
-    box(ST, 0.26, 0.025, 0.045, x, y + 0.07, z, { color: 0xa9a69c, bevel: 0.01 }, 0, ry);
+    box(
+      ST,
+      0.26,
+      0.025,
+      0.045,
+      x,
+      y + 0.07,
+      z,
+      { color: 0xa9a69c, bevel: 0.01 },
+      0,
+      ry,
+    );
     for (const s of [-1, 1])
       D.cyl(
         ST,
@@ -493,7 +586,11 @@ export function build(ctx) {
       const t = i / 120,
         a2 = t * 6.283 * 6,
         rr = 0.08 + t * 0.2;
-      pts.push([x + Math.cos(a2) * rr, y + 0.02 + (i % 20) * 0.0006, z + Math.sin(a2) * rr]);
+      pts.push([
+        x + Math.cos(a2) * rr,
+        y + 0.02 + (i % 20) * 0.0006,
+        z + Math.sin(a2) * rr,
+      ]);
     }
     D.tube(ROPE, pts, 0.013, { seg: 6, color: col, steps: 200 });
   };
@@ -550,7 +647,9 @@ export function build(ctx) {
     );
     const sgm = M(sx, y + 1.75, sz - 0.07);
     B.box(SIGN, 0.62, 0.31, 0.012, sgm, { bevel: 0.002 });
-    box(mat.metalPaint(), 0.64, 0.33, 0.01, sx, y + 1.75, sz - 0.055, { color: 0xdedbd2 });
+    box(mat.metalPaint(), 0.64, 0.33, 0.01, sx, y + 1.75, sz - 0.055, {
+      color: 0xdedbd2,
+    });
     for (const yy of [y + 1.65, y + 1.85])
       box(ST, 0.12, 0.02, 0.04, sx, yy, sz - 0.04, { color: 0x9a9a96 });
     Fr.col.cyl(sx, y + 2, sz, 0.08, 4, { tag: 'pole' });
@@ -559,7 +658,11 @@ export function build(ctx) {
   Fr.anchor('dockHead', (pl.x0 + pl.x1) / 2, y, pl.z0 + 0.6, Math.PI);
   // ---------- library pieces: lawn chairs, fishing gear, cooler, the boat ----------
   const lib = loadKeysModels(THREE, ['fishing_gear', 'coolers', 'skiff_cc']);
-  const boat = { x: (pl.x0 + pl.x1) / 2 + 0.3, z: pl.z0 - 1.45, h: Math.PI / 2 + 0.03 };
+  const boat = {
+    x: (pl.x0 + pl.x1) / 2 + 0.3,
+    z: pl.z0 - 1.45,
+    h: Math.PI / 2 + 0.03,
+  };
   Fr.anchor('skiff', boat.x, sea, boat.z, boat.h);
   ctx.async.push(
     lib.ready.then(() => {
@@ -580,7 +683,10 @@ export function build(ctx) {
               if (o.isMesh) {
                 o.raycast = () => {};
                 if (o.material) {
-                  o.material.roughness = Math.max(0.55, o.material.roughness ?? 0.5);
+                  o.material.roughness = Math.max(
+                    0.55,
+                    o.material.roughness ?? 0.5,
+                  );
                   o.material.envMapIntensity = 0.5;
                 }
               }

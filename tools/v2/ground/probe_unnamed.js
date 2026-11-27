@@ -56,7 +56,12 @@
       if (hy !== null && P.y - hy > 0.25) {
         fl++;
         if (ex.length < 3)
-          ex.push([+P.x.toFixed(1), +P.y.toFixed(2), +P.z.toFixed(1), +hy.toFixed(2)]);
+          ex.push([
+            +P.x.toFixed(1),
+            +P.y.toFixed(2),
+            +P.z.toFixed(1),
+            +hy.toFixed(2),
+          ]);
       }
     }
     if (!n) return;
@@ -75,7 +80,10 @@
       vis,
       mat: m && m.name,
       mtype: m && m.type,
-      map: m && m.map && (m.map.name || m.map.source?.data?.src || '').toString().slice(-60),
+      map:
+        m &&
+        m.map &&
+        (m.map.name || m.map.source?.data?.src || '').toString().slice(-60),
       count: o.count,
       n,
       fl,

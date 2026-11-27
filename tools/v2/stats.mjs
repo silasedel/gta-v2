@@ -7,9 +7,22 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../..',
+);
 const OUT = path.join(ROOT, 'docs/v2/progress/_stats.json');
-const CODE_EXT = new Set(['.js', '.mjs', '.cjs', '.ts', '.css', '.html', '.py', '.glsl', '.sh']);
+const CODE_EXT = new Set([
+  '.js',
+  '.mjs',
+  '.cjs',
+  '.ts',
+  '.css',
+  '.html',
+  '.py',
+  '.glsl',
+  '.sh',
+]);
 const CODE_DIRS = ['src', 'server', 'desktop', 'tools'];
 const SKIP = new Set([
   'node_modules',
@@ -57,7 +70,8 @@ function once() {
   for (const d of CODE_DIRS)
     walk(path.join(ROOT, d), (p, name) => {
       if (!CODE_EXT.has(path.extname(name)) || name.endsWith('.tmp')) return;
-      if (/\/(staging|snap|\.last)\//.test(p) || /_staging\.js$/.test(name)) return;
+      if (/\/(staging|snap|\.last)\//.test(p) || /_staging\.js$/.test(name))
+        return;
       const n = countLines(p);
       lines += n;
       files++;
@@ -119,16 +133,17 @@ function once() {
     topDirs: Object.entries(byDir)
       .sort((a, b) => b[1] - a[1])
       .slice(0, 14),
-    recentFiles: recent
-      .slice(0, 12)
-      .map(([t, rel, n]) => ({
-        file: rel,
-        lines: n,
-        secondsAgo: Math.round((Date.now() - t) / 1000),
-      })),
+    recentFiles: recent.slice(0, 12).map(([t, rel, n]) => ({
+      file: rel,
+      lines: n,
+      secondsAgo: Math.round((Date.now() - t) / 1000),
+    })),
     recentShots: shots
       .slice(0, 18)
-      .map(([t, rel]) => ({ file: rel, secondsAgo: Math.round((Date.now() - t) / 1000) })),
+      .map(([t, rel]) => ({
+        file: rel,
+        secondsAgo: Math.round((Date.now() - t) / 1000),
+      })),
   };
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT + '.tmp', JSON.stringify(stats));

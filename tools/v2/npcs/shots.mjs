@@ -21,5 +21,6 @@ await withBrowser({ width: o.w, height: o.h, maxSeconds: 400 }, async (b) => {
     await b.screenshot(f);
     console.log(f, await b.eval('JSON.stringify(window.stats)'));
   }
-  if (b.errors.length) console.log('ERRORS', [...new Set(b.errors)].slice(0, 20).join('\n'));
+  if (b.errors.length)
+    console.log('ERRORS', [...new Set(b.errors)].slice(0, 20).join('\n'));
 });

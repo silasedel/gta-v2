@@ -1,11 +1,15 @@
 import { loadData } from './env.mjs';
 import { buildNetwork } from '../network.js';
 globalThis.__DBG = +process.argv[2];
-globalThis.__DBGI = (process.argv[3] || '').split(',').filter(Boolean).map(Number);
+globalThis.__DBGI = (process.argv[3] || '')
+  .split(',')
+  .filter(Boolean)
+  .map(Number);
 const data = await loadData();
 const net = buildNetwork(data);
 const c = net.chains[globalThis.__DBG];
-for (const i of globalThis.__DBGI) console.log('final', i, c.y[i].toFixed(2), 'cons', c.cons[i]);
+for (const i of globalThis.__DBGI)
+  console.log('final', i, c.y[i].toFixed(2), 'cons', c.cons[i]);
 const D = globalThis.__DUMP;
 if (D) {
   const { smoothConstrained } = await import('../solve.js');

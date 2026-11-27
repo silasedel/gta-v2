@@ -96,7 +96,10 @@ export function frames(pts) {
       b = pts[Math.min(pts.length - 1, i + 1)];
     T.push(b.clone().sub(a).normalize());
   }
-  let n0 = Math.abs(T[0].y) < 0.9 ? new V3().crossVectors(T[0], UP).normalize() : new V3(1, 0, 0);
+  let n0 =
+    Math.abs(T[0].y) < 0.9
+      ? new V3().crossVectors(T[0], UP).normalize()
+      : new V3(1, 0, 0);
   for (let i = 0; i < pts.length; i++) {
     if (i > 0) {
       const ax = new V3().crossVectors(T[i - 1], T[i]);
@@ -113,7 +116,16 @@ export function frames(pts) {
 }
 
 // tube: pts (V3[]), radius(i, angle) -> r, uvFn(i, j) -> [u, v], colFn(i, j) -> rgb, windFn(i) -> [h, fl, ph]
-export function tube(gb, pts, radial, radius, uvFn, colFn, windFn, cap = false) {
+export function tube(
+  gb,
+  pts,
+  radial,
+  radius,
+  uvFn,
+  colFn,
+  windFn,
+  cap = false,
+) {
   const { N, B } = frames(pts),
     base = gb.count,
     p = new V3(),
@@ -127,7 +139,14 @@ export function tube(gb, pts, radial, radius, uvFn, colFn, windFn, cap = false) 
       n.copy(N[i]).multiplyScalar(ca).addScaledVector(B[i], sa);
       p.copy(pts[i]).addScaledVector(n, r);
       const [u, v] = uvFn(i, j);
-      gb.vert(p, n, u, v, colFn ? colFn(i, j) : [1, 1, 1], windFn ? windFn(i) : [0, 0, 0]);
+      gb.vert(
+        p,
+        n,
+        u,
+        v,
+        colFn ? colFn(i, j) : [1, 1, 1],
+        windFn ? windFn(i) : [0, 0, 0],
+      );
     }
   gb.grid(base, pts.length - 1, radial);
   if (cap) {
@@ -140,7 +159,11 @@ export function tube(gb, pts, radial, radius, uvFn, colFn, windFn, cap = false) 
         windFn ? windFn(last) : [0, 0, 0],
       );
     for (let j = 0; j < radial; j++)
-      gb.tri(base + last * (radial + 1) + j, base + last * (radial + 1) + j + 1, c);
+      gb.tri(
+        base + last * (radial + 1) + j,
+        base + last * (radial + 1) + j + 1,
+        c,
+      );
   }
 }
 
@@ -163,11 +186,24 @@ export function blob(gb, c, rx, ry, rz, uv, col, wind) {
       wind,
     );
   }
-  for (let i = 0; i < P.count; i += 3) gb.tri(base + i, base + i + 1, base + i + 2);
+  for (let i = 0; i < P.count; i += 3)
+    gb.tri(base + i, base + i + 1, base + i + 2);
 }
 
 // a camera-independent "cross card" cluster: k quads through a center, rotated, uv rect [u0,v0,u1,v1]; normals bent outward from `ctr`
-export function cards(gb, c, size, k, rot, uvr, col, wind, ctr, tilt = 0.3, rnd = Math.random) {
+export function cards(
+  gb,
+  c,
+  size,
+  k,
+  rot,
+  uvr,
+  col,
+  wind,
+  ctr,
+  tilt = 0.3,
+  rnd = Math.random,
+) {
   for (let q = 0; q < k; q++) {
     const a = rot + (q / k) * Math.PI + (rnd() - 0.5) * 0.4,
       tx = (rnd() - 0.5) * tilt * 2,

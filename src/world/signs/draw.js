@@ -22,7 +22,14 @@ export function drawShield(x, type, num, cx, cy, h) {
     p.quadraticCurveTo(-w * 0.25, -h * 0.52, 0, -h * 0.44);
     p.quadraticCurveTo(w * 0.25, -h * 0.52, w / 2, -h * 0.42);
     p.bezierCurveTo(w * 0.56, h * 0.05, w * 0.34, h * 0.36, 0, h * 0.5);
-    p.bezierCurveTo(-w * 0.34, h * 0.36, -w * 0.56, h * 0.05, -w / 2, -h * 0.42);
+    p.bezierCurveTo(
+      -w * 0.34,
+      h * 0.36,
+      -w * 0.56,
+      h * 0.05,
+      -w / 2,
+      -h * 0.42,
+    );
     p.closePath();
     x.fillStyle = WHITE;
     x.fill(p);
@@ -57,7 +64,14 @@ export function drawShield(x, type, num, cx, cy, h) {
     p.quadraticCurveTo(0, -h * 0.4, w * 0.3, -h * 0.5);
     p.quadraticCurveTo(w * 0.36, -h * 0.36, w * 0.5, -h * 0.34);
     p.bezierCurveTo(w * 0.36, -h * 0.05, w * 0.62, h * 0.3, 0, h * 0.5);
-    p.bezierCurveTo(-w * 0.62, h * 0.3, -w * 0.36, -h * 0.05, -w * 0.5, -h * 0.34);
+    p.bezierCurveTo(
+      -w * 0.62,
+      h * 0.3,
+      -w * 0.36,
+      -h * 0.05,
+      -w * 0.5,
+      -h * 0.34,
+    );
     p.closePath();
     x.fillStyle = WHITE;
     x.fill(p);
@@ -94,7 +108,9 @@ export function drawShield(x, type, num, cx, cy, h) {
         [-48, -26],
       ];
     x.beginPath();
-    F.forEach(([a, b], i) => x[i ? 'lineTo' : 'moveTo'](a * s * (wide ? 1.2 : 1), b * s));
+    F.forEach(([a, b], i) =>
+      x[i ? 'lineTo' : 'moveTo'](a * s * (wide ? 1.2 : 1), b * s),
+    );
     x.closePath();
     x.fillStyle = WHITE;
     x.fill();
@@ -120,7 +136,11 @@ export function drawShield(x, type, num, cx, cy, h) {
     x.lineWidth = h * 0.05;
     x.strokeStyle = YELLOW;
     x.stroke(p);
-    drawFHWA(x, n, 0, h * 0.1, h * 0.36, { series: 'C', align: 'center', color: YELLOW });
+    drawFHWA(x, n, 0, h * 0.1, h * 0.36, {
+      series: 'C',
+      align: 'center',
+      color: YELLOW,
+    });
   }
   x.restore();
   return w;
@@ -128,7 +148,9 @@ export function drawShield(x, type, num, cx, cy, h) {
 function arrow(x, cx, cy, s, kind, color) {
   x.save();
   x.translate(cx, cy);
-  x.rotate(kind === 'down' ? Math.PI : kind === 'upleft' ? -Math.PI / 4 : Math.PI / 4);
+  x.rotate(
+    kind === 'down' ? Math.PI : kind === 'upleft' ? -Math.PI / 4 : Math.PI / 4,
+  );
   x.fillStyle = color;
   x.beginPath();
   x.moveTo(0, -s * 0.5);
@@ -173,9 +195,15 @@ export function drawGuidePanel(p, { ppm = 150, seed = 1 } = {}) {
   if (p.routes.length || p.cardinal) rows.push('shields');
   for (const l of p.lines) rows.push(l);
   const shW =
-    p.routes.reduce((a, r) => a + sh * (String(r.num).length > 2 ? 1.22 : 1) + gap * 0.6, 0) +
-    (p.cardinal ? measureFHWA(p.cardinal, cap * 0.72, 'E') + gap : 0);
-  const textW = Math.max(shW, ...p.lines.map((l) => measureFHWA(l, cap, 'EM')), 2.2 * ppm);
+    p.routes.reduce(
+      (a, r) => a + sh * (String(r.num).length > 2 ? 1.22 : 1) + gap * 0.6,
+      0,
+    ) + (p.cardinal ? measureFHWA(p.cardinal, cap * 0.72, 'E') + gap : 0);
+  const textW = Math.max(
+    shW,
+    ...p.lines.map((l) => measureFHWA(l, cap, 'EM')),
+    2.2 * ppm,
+  );
   const bandH = p.exitOnly ? 0.62 * ppm : 0,
     arrowH = p.exitOnly ? 0 : 0.78 * ppm;
   const W = Math.ceil(textW + pad * 4),
@@ -202,10 +230,17 @@ export function drawGuidePanel(p, { ppm = 150, seed = 1 } = {}) {
     }
     if (p.cardinal) {
       const big = cap * 0.72;
-      drawFHWA(x, p.cardinal[0], sx + gap * 0.4, y + sh * 0.5 + big * 0.5, big, {
-        series: 'E',
-        color: WHITE,
-      });
+      drawFHWA(
+        x,
+        p.cardinal[0],
+        sx + gap * 0.4,
+        y + sh * 0.5 + big * 0.5,
+        big,
+        {
+          series: 'E',
+          color: WHITE,
+        },
+      );
       const w0 = measureFHWA(p.cardinal[0], big, 'E');
       drawFHWA(
         x,
@@ -220,7 +255,11 @@ export function drawGuidePanel(p, { ppm = 150, seed = 1 } = {}) {
   }
   for (const l of p.lines) {
     y += cap * 1.08;
-    drawFHWA(x, l, W / 2, y, cap, { series: 'EM', align: 'center', color: WHITE });
+    drawFHWA(x, l, W / 2, y, cap, {
+      series: 'EM',
+      align: 'center',
+      color: WHITE,
+    });
     y += cap * 0.24 + gap * 0.5;
   }
   if (p.exitOnly) {
@@ -228,8 +267,16 @@ export function drawGuidePanel(p, { ppm = 150, seed = 1 } = {}) {
     x.fillStyle = YELLOW;
     x.fill();
     const by = H - pad * 0.5 - bandH / 2 + cap * 0.3;
-    drawFHWA(x, 'EXIT', W * 0.26, by, cap * 0.6, { series: 'E', align: 'center', color: '#111' });
-    drawFHWA(x, 'ONLY', W * 0.74, by, cap * 0.6, { series: 'E', align: 'center', color: '#111' });
+    drawFHWA(x, 'EXIT', W * 0.26, by, cap * 0.6, {
+      series: 'E',
+      align: 'center',
+      color: '#111',
+    });
+    drawFHWA(x, 'ONLY', W * 0.74, by, cap * 0.6, {
+      series: 'E',
+      align: 'center',
+      color: '#111',
+    });
     arrow(x, W / 2, H - pad * 0.5 - bandH / 2, bandH * 0.86, p.arrow, '#111');
   } else arrow(x, W / 2, H - pad - arrowH * 0.5, arrowH * 0.92, p.arrow, WHITE);
   x.lineWidth = pad * 0.24;
@@ -239,7 +286,9 @@ export function drawGuidePanel(p, { ppm = 150, seed = 1 } = {}) {
   wear(x, W, H, seed);
   let tab = null;
   if (p.exit) {
-    const tw = Math.ceil(measureFHWA('EXIT ' + p.exit, cap * 0.62, 'E') + pad * 3),
+    const tw = Math.ceil(
+        measureFHWA('EXIT ' + p.exit, cap * 0.62, 'E') + pad * 3,
+      ),
       th = Math.ceil(cap * 0.62 + pad * 1.7),
       tc = makeCanvas(tw, th),
       t = tc.getContext('2d');
@@ -300,7 +349,11 @@ export function drawBlade(x, s, x0, y0, w, h) {
   drawFHWA(x, main, 0, base, big, { series, color: WHITE });
   x.restore();
   cx += wm * sc + small * 0.4;
-  if (L.suf) drawFHWA(x, L.suf, cx, base - big + small, small, { series: 'C', color: WHITE });
+  if (L.suf)
+    drawFHWA(x, L.suf, cx, base - big + small, small, {
+      series: 'C',
+      color: WHITE,
+    });
   if (s.block)
     drawFHWA(x, String(s.block), w - h * 0.22, h * 0.42, h * 0.2, {
       series: 'C',

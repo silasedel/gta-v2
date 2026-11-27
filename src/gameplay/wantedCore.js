@@ -145,12 +145,21 @@ export function createWantedCore(o) {
     const type = inc.type || 'assault';
     let sev = inc.severity ?? SEV[type] ?? 1;
     if (type === 'cop_murder' && S.level >= 3)
-      sev = Math.max(sev, HEAT_STEPS[Math.min(MAX_STARS, S.level + 1)] - S.heat); // killing officers while hot always adds a star
+      sev = Math.max(
+        sev,
+        HEAT_STEPS[Math.min(MAX_STARS, S.level + 1)] - S.heat,
+      ); // killing officers while hot always adds a star
     S.heat += sev;
     S.bounty += BOUNTY[type] || 0;
     S.lastCrimeT = now();
     S.reportedT = now();
-    S.incidents.push({ type, t: now(), pos: { ...inc.pos }, by: inc.by || 'witness', sev });
+    S.incidents.push({
+      type,
+      t: now(),
+      pos: { ...inc.pos },
+      by: inc.by || 'witness',
+      sev,
+    });
     if (S.incidents.length > 24) S.incidents.shift();
     if (sev > 0) S.charges.push(type);
     const floor = Math.min(MAX_STARS, inc.stars ?? Math.min(3, sev));
@@ -169,7 +178,13 @@ export function createWantedCore(o) {
         startSearch(inc.pos, 0.6, 'reported');
       } // fresh report: the net moves to it
     }
-    emit('wanted:report', { type, by: inc.by, level: S.level, before, pos: inc.pos });
+    emit('wanted:report', {
+      type,
+      by: inc.by,
+      level: S.level,
+      before,
+      pos: inc.pos,
+    });
     return S.level;
   }
   // The police learned where the player is. visual = a unit has eyes on (pursuit); otherwise a camera, tip or plate reader (the search area moves).
@@ -217,11 +232,21 @@ export function createWantedCore(o) {
       if (ctx.reckless) s += 0.12;
       if (ctx.masked && obs.dist < 30 && !obs.inVehicle) s += 0.12; // a mask hides the face but draws attention
       if (inArea) s += 0.04;
+      // GTA V: from two stars the police know who they are after; a unit close by with eyes on him knows him, even
+      // without a description on file (QA Nov 21: a cruiser sat beside him for 20 s and never pursued)
+      // (a cruiser within 60 m, an officer on foot within 40 m; farther away the suspicion still builds slower)
+      if (
+        S.level >= 2 &&
+        obs.kind !== 'heli' &&
+        obs.dist < (obs.kind === 'car' ? 60 : 40)
+      )
+        s = Math.max(s, 0.55);
     } else {
       if (ctx.armedVisible && obs.dist < 30) s = Math.max(s, 0.5); // open carry of a drawn gun gets you stopped even when clean
     }
     const per = obs.perception ?? 0.5;
-    const thr = S.level > 0 ? 0.4 - per * 0.14 - S.level * 0.012 : 0.62 - per * 0.1;
+    const thr =
+      S.level > 0 ? 0.4 - per * 0.14 - S.level * 0.012 : 0.62 - per * 0.1;
     if (s > thr)
       obs.susp = Math.min(
         1,
@@ -235,7 +260,12 @@ export function createWantedCore(o) {
       S.scrutiny = obs.susp;
       S.scrutinyBy = obs.kind;
     }
-    return { recognized: obs.susp >= 1, score: s, susp: obs.susp, best: m.best };
+    return {
+      recognized: obs.susp >= 1,
+      score: s,
+      susp: obs.susp,
+      best: m.best,
+    };
   }
   // An officer recognized the player while no case was active ("that's the guy from this morning"): reopen it.
   // Warrant style (user, GTA V scale): an old description only ever brings back 1-2 stars; the officer stops and questions.
@@ -290,15 +320,23 @@ export function createWantedCore(o) {
         return;
       } // they still know roughly where you went
     }
-    if (!S.search) startSearch(S.hasLastKnown ? S.lastKnown : sense.pos, 1, 'lost');
+    if (!S.search)
+      startSearch(S.hasLastKnown ? S.lastKnown : sense.pos, 1, 'lost');
     const A = S.search,
       outside = dist2(sense.pos, A.center) > A.radius;
     S.outside = outside;
     // every escape method works: leave the area (fastest), lie low out of sight, or stop matching the description
-    let rate = outside ? 1 : sense.hidden ? 0.55 : (sense.match ?? 1) < 0.22 ? 0.4 : 0;
+    let rate = outside
+      ? 1
+      : sense.hidden
+        ? 0.55
+        : (sense.match ?? 1) < 0.22
+          ? 0.4
+          : 0;
     if (outside && sense.hidden) rate = 1.25;
     S.clearRate = rate;
-    if (!outside) A.radius = Math.min(A.base * 1.35, A.radius + dt * (1 + L * 0.6)); // the net widens slowly while you are inside it
+    if (!outside)
+      A.radius = Math.min(A.base * 1.35, A.radius + dt * (1 + L * 0.6)); // the net widens slowly while you are inside it
     if (rate > 0) S.clearT += dt * rate;
     else S.clearT = Math.max(0, S.clearT - dt * 0.35);
     S.clearProgress = clamp(S.clearT / CLEAR_TIME[L], 0, 1);
@@ -358,7 +396,12 @@ export function createWantedCore(o) {
       return;
     }
     setLevel(n, 'set');
-    if (pos) sighting(pos, { visual: !!opts.visual, by: opts.by || 'officer', radiusK: 1 });
+    if (pos)
+      sighting(pos, {
+        visual: !!opts.visual,
+        by: opts.by || 'officer',
+        radiusK: 1,
+      });
   }
   return {
     S,

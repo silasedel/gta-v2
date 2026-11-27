@@ -28,11 +28,13 @@ export function createStoryState() {
   }
 
   // ---------------------------------------------------------------- flags
-  S.get = (key, fallback = undefined) => (key in S.flags ? S.flags[key] : fallback);
+  S.get = (key, fallback = undefined) =>
+    key in S.flags ? S.flags[key] : fallback;
   S.has = (key) => !!S.flags[key];
   S.set = (key, value = true) => {
     if (S.flags[key] === value) return;
-    if (value === undefined || value === null || value === false) delete S.flags[key];
+    if (value === undefined || value === null || value === false)
+      delete S.flags[key];
     else S.flags[key] = value;
     changed('flag', key);
   };
@@ -63,7 +65,9 @@ export function createStoryState() {
     if (!requires) return true;
     if (typeof requires === 'function') return !!requires(S);
     const list = Array.isArray(requires) ? requires : [requires];
-    return list.every((key) => S.has(key) || S.isUnlocked(key) || S.isDone(key));
+    return list.every(
+      (key) => S.has(key) || S.isUnlocked(key) || S.isDone(key),
+    );
   };
 
   // ---------------------------------------------------------------- persistence

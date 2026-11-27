@@ -167,7 +167,11 @@ export async function initV2(game) {
             // a painted plinth with a tip jar
             const plinth = new THREE.Mesh(
               new THREE.BoxGeometry(0.8, 0.45, 0.8),
-              new THREE.MeshStandardMaterial({ color: 0xc8b48a, roughness: 0.6, metalness: 0.4 }),
+              new THREE.MeshStandardMaterial({
+                color: 0xc8b48a,
+                roughness: 0.6,
+                metalness: 0.4,
+              }),
             );
             plinth.position.y = 0.225;
             plinth.castShadow = plinth.receiveShadow = true;
@@ -186,8 +190,14 @@ export async function initV2(game) {
             jar.position.set(0.32, 0.09, 0.6);
             root.add(jar);
           } else if (def.kind === 'drummer') {
-            const bucket = new THREE.MeshStandardMaterial({ color: 0xe8661e, roughness: 0.55 }),
-              white = new THREE.MeshStandardMaterial({ color: 0xe9e6de, roughness: 0.5 });
+            const bucket = new THREE.MeshStandardMaterial({
+                color: 0xe8661e,
+                roughness: 0.55,
+              }),
+              white = new THREE.MeshStandardMaterial({
+                color: 0xe9e6de,
+                roughness: 0.5,
+              });
             [
               [-0.35, 0.45, 0.3],
               [0.05, 0.55, 0.4],
@@ -210,7 +220,10 @@ export async function initV2(game) {
             });
             const crate = new THREE.Mesh(
               new THREE.BoxGeometry(0.45, 0.36, 0.38),
-              new THREE.MeshStandardMaterial({ color: 0x2d5ea8, roughness: 0.7 }),
+              new THREE.MeshStandardMaterial({
+                color: 0x2d5ea8,
+                roughness: 0.7,
+              }),
             );
             crate.position.set(0, 0.18, -0.25);
             root.add(crate);
@@ -219,14 +232,22 @@ export async function initV2(game) {
           } else if (def.kind === 'dancer') {
             const bb = new THREE.Mesh(
               new THREE.BoxGeometry(0.55, 0.3, 0.18),
-              new THREE.MeshStandardMaterial({ color: 0x1c1d22, roughness: 0.4, metalness: 0.3 }),
+              new THREE.MeshStandardMaterial({
+                color: 0x1c1d22,
+                roughness: 0.4,
+                metalness: 0.3,
+              }),
             );
             bb.position.set(1.0, 0.15, 0.4);
             root.add(bb);
             for (const x of [-0.14, 0.14]) {
               const sp = new THREE.Mesh(
                 new THREE.CylinderGeometry(0.08, 0.08, 0.02, 16),
-                new THREE.MeshStandardMaterial({ color: 0x55585e, metalness: 0.8, roughness: 0.3 }),
+                new THREE.MeshStandardMaterial({
+                  color: 0x55585e,
+                  metalness: 0.8,
+                  roughness: 0.3,
+                }),
               );
               sp.rotation.x = Math.PI / 2;
               sp.position.set(1.0 + x, 0.15, 0.5);
@@ -272,7 +293,9 @@ export async function initV2(game) {
           if (S.h && def.kind === 'statue') {
             S.h.root.traverse((o) => {
               if (o.isMesh && o.material) {
-                const ms = Array.isArray(o.material) ? o.material : [o.material];
+                const ms = Array.isArray(o.material)
+                  ? o.material
+                  : [o.material];
                 o.material = ms.map((m) => {
                   const n = m.clone();
                   if (n.color) n.color.setHex(0xd4b25c);
@@ -305,11 +328,18 @@ export async function initV2(game) {
           S.beat?.tick(d < 70);
           if (S.h && def.kind === 'statue') {
             S.h.speed = 0;
-            if (S.frozen && S.h.character?.mixer) S.h.character.mixer.timeScale = 0.02;
+            if (S.frozen && S.h.character?.mixer)
+              S.h.character.mixer.timeScale = 0.02;
           }
           if (S.h && d < 10) S.h.lookAt = def.kind === 'statue' ? null : P();
           if (d < 2.6 && canAct(game) && !game.player.state?.inVehicle) {
-            help(game, 'perf', `Press <b>E</b> to tip the ${def.label} $5`);
+            const rp = S.h?.root?.position;
+            help(
+              game,
+              'perf',
+              `Press <b>E</b> to tip the ${def.label} $5`,
+              rp ? { x: rp.x, y: rp.y + 1.4, z: rp.z } : undefined,
+            );
             if (game.input.pressed('KeyE')) {
               if (
                 payCash(game, 5, {
@@ -349,8 +379,15 @@ export async function initV2(game) {
     }
 
   // ---------------------------------------------------------------- fishermen
-  const rodMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1e, roughness: 0.4 }),
-    lineMat = new THREE.LineBasicMaterial({ color: 0xe8e8e8, transparent: true, opacity: 0.6 });
+  const rodMat = new THREE.MeshStandardMaterial({
+      color: 0x1a1a1e,
+      roughness: 0.4,
+    }),
+    lineMat = new THREE.LineBasicMaterial({
+      color: 0xe8e8e8,
+      transparent: true,
+      opacity: 0.6,
+    });
   if (on('fish'))
     for (const def of AMBIENT_FISHING) {
       const S = { def, root: null, men: [] };
@@ -370,7 +407,11 @@ export async function initV2(game) {
               maxR: 120,
             });
             S.geo = s
-              ? { x: s.shore.x - s.out.x * 0.6, z: s.shore.z - s.out.z * 0.6, out: s.out }
+              ? {
+                  x: s.shore.x - s.out.x * 0.6,
+                  z: s.shore.z - s.out.z * 0.6,
+                  out: s.out,
+                }
               : null;
           }
           const G = S.geo;
@@ -389,7 +430,12 @@ export async function initV2(game) {
               pid = ['p03', 'p159', 'p162'][(i + (def.seed || 0)) % 3];
             try {
               h =
-                game.npc?.spawnPosed?.({ person: pid, pose: 'idle', pos: { x, y, z }, rot }) ||
+                game.npc?.spawnPosed?.({
+                  person: pid,
+                  pose: 'idle',
+                  pos: { x, y, z },
+                  rot,
+                }) ||
                 game.npc?.spawnPosed?.({
                   place: 'fisherman',
                   pose: i % 2 ? 'idle' : 'idle_old',
@@ -404,7 +450,10 @@ export async function initV2(game) {
             if (h) {
               // rod in the right hand, tip out over the water, line hanging into it
               const hand = h.character?.getBone?.('RightHand');
-              const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.014, 2.6, 6), rodMat);
+              const rod = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.006, 0.014, 2.6, 6),
+                rodMat,
+              );
               rod.geometry.translate(0, 1.3, 0);
               if (hand) {
                 const g = new THREE.Group();
@@ -448,7 +497,11 @@ export async function initV2(game) {
           loadGLB('assets/models/keys/coolers.glb').then((m) => {
             if (!m || !S.root) return;
             const c = shadows(fit(m, { height: 0.42 }));
-            c.position.set(G.x - G.out.x * 1.3, groundY(game, G.x, G.z), G.z - G.out.z * 1.3);
+            c.position.set(
+              G.x - G.out.x * 1.3,
+              groundY(game, G.x, G.z),
+              G.z - G.out.z * 1.3,
+            );
             c.rotation.y = face + 0.5;
             S.root.add(c);
           });
@@ -556,7 +609,10 @@ export async function initV2(game) {
           qx = x + Math.sin(a) * d,
           qz = z + Math.cos(a) * d;
         if (!city.isWater(qx, qz))
-          L.push({ pos: new THREE.Vector3(qx, groundY(game, qx, qz), qz), heading: a + Math.PI });
+          L.push({
+            pos: new THREE.Vector3(qx, groundY(game, qx, qz), qz),
+            heading: a + Math.PI,
+          });
       }
     return L;
   };
@@ -602,17 +658,32 @@ export async function initV2(game) {
     const spots = lean(pp.x, pp.z, 90).filter((s) => {
       const d = Math.hypot(s.pos.x - pp.x, s.pos.z - pp.z);
       return (
-        d > 35 && !A.hobos.some((h) => Math.hypot(h.p.pos.x - s.pos.x, h.p.pos.z - s.pos.z) < 40)
+        d > 35 &&
+        !A.hobos.some(
+          (h) => Math.hypot(h.p.pos.x - s.pos.x, h.p.pos.z - s.pos.z) < 40,
+        )
       );
     });
     if (!spots.length) return;
     const s = spots[(Math.random() * spots.length) | 0];
     const style = Math.random() < 0.6 ? 'sitGround' : 'lie';
-    const p = spawnPed(s.pos, 'rough', style, s.heading + (style === 'lie' ? Math.PI / 2 : 0));
+    const p = spawnPed(
+      s.pos,
+      'rough',
+      style,
+      s.heading + (style === 'lie' ? Math.PI / 2 : 0),
+    );
     if (!p) return;
-    cardMat ||= new THREE.MeshStandardMaterial({ color: 0x9b7a52, roughness: 0.95 });
+    cardMat ||= new THREE.MeshStandardMaterial({
+      color: 0x9b7a52,
+      roughness: 0.95,
+    });
     const card = new THREE.Mesh(
-      new THREE.BoxGeometry(style === 'lie' ? 1.9 : 1.0, 0.015, style === 'lie' ? 0.8 : 1.0),
+      new THREE.BoxGeometry(
+        style === 'lie' ? 1.9 : 1.0,
+        0.015,
+        style === 'lie' ? 0.8 : 1.0,
+      ),
       cardMat,
     );
     card.position.set(p.pos.x, p.pos.y + 0.012, p.pos.z);
@@ -633,13 +704,22 @@ export async function initV2(game) {
       peds = [];
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2,
-        c = { x: s.pos.x + Math.sin(s.heading) * 1.6, z: s.pos.z + Math.cos(s.heading) * 1.6 };
+        c = {
+          x: s.pos.x + Math.sin(s.heading) * 1.6,
+          z: s.pos.z + Math.cos(s.heading) * 1.6,
+        };
       const x = c.x + Math.cos(a) * 1.15,
         z = c.z + Math.sin(a) * 1.15;
       const p = spawnPed(
         { x, z, any: i === 0 },
         'gang',
-        i === 0 ? 'talk' : i === 1 ? 'lean_wall' : i === 2 ? 'cross_arms' : 'phone',
+        i === 0
+          ? 'talk'
+          : i === 1
+            ? 'lean_wall'
+            : i === 2
+              ? 'cross_arms'
+              : 'phone',
         Math.atan2(c.x - x, c.z - z),
       );
       if (p) peds.push(p);
@@ -675,10 +755,14 @@ export async function initV2(game) {
         }
       })();
       const indoor =
-        game.player.state?.indoor || (game.metro?.mode && game.metro.mode !== 'street');
+        game.player.state?.indoor ||
+        (game.metro?.mode && game.metro.mode !== 'street');
       // retire far ones
       for (const h of A.hobos.slice())
-        if (!stillOurs(h.p) || Math.hypot(h.p.pos.x - pp.x, h.p.pos.z - pp.z) > 160) {
+        if (
+          !stillOurs(h.p) ||
+          Math.hypot(h.p.pos.x - pp.x, h.p.pos.z - pp.z) > 160
+        ) {
           freeP(h.p);
           game.scene.remove(h.card);
           A.hobos.splice(A.hobos.indexOf(h), 1);
@@ -686,14 +770,22 @@ export async function initV2(game) {
       for (const c of A.crews.slice())
         if (
           Math.hypot(c.at.x - pp.x, c.at.z - pp.z) > 200 ||
-          (c.crew.state === 'done' && Math.hypot(c.at.x - pp.x, c.at.z - pp.z) > 60)
+          (c.crew.state === 'done' &&
+            Math.hypot(c.at.x - pp.x, c.at.z - pp.z) > 60)
         ) {
           c.crew.release();
           A.crews.splice(A.crews.indexOf(c), 1);
         }
-      if (!indoor && !game.player.state?.inVehicle) {
+      // no new street encounters (and their prompts) while a story mission runs
+      if (!indoor && !game.player.state?.inVehicle && !game.story?.active) {
         if (on('hobo') && HOBO_RE.test(dist) && A.hobos.length < 3) hoboSpawn();
-        if (on('gang') && GANG_RE.test(dist) && A.crews.length < 1 && gangCd <= 0) gangSpawn();
+        if (
+          on('gang') &&
+          GANG_RE.test(dist) &&
+          A.crews.length < 1 &&
+          gangCd <= 0
+        )
+          gangSpawn();
       }
     }
     // hobos ask for change
@@ -716,9 +808,11 @@ export async function initV2(game) {
           say(
             game,
             'Hobo',
-            ['Spare some change?', 'Anything helps, brother.', 'Got a dollar? Just one?'][
-              (Math.random() * 3) | 0
-            ],
+            [
+              'Spare some change?',
+              'Anything helps, brother.',
+              'Got a dollar? Just one?',
+            ][(Math.random() * 3) | 0],
             2400,
             '#c9b38a',
           );
@@ -728,7 +822,12 @@ export async function initV2(game) {
       }
     }
     if (ask && canAct(game) && !game.player.state?.inVehicle) {
-      help(game, 'hobo', 'Press <b>E</b> to give him $5');
+      const hp = ask.p.pos;
+      help(game, 'hobo', 'Press <b>E</b> to give him $5', {
+        x: hp.x,
+        y: hp.y + 1.5,
+        z: hp.z,
+      });
       if (game.input.pressed('KeyE')) {
         ask.done = true;
         help(game, 'hobo', null);
@@ -742,16 +841,19 @@ export async function initV2(game) {
         ) {
           say(game, 'Hobo', 'Bless you, man. Bless you.', 2200, '#c9b38a');
           game.stats?.add?.('charity', 5);
-        } else say(game, 'Hobo', 'Broke too, huh? I feel you.', 2200, '#c9b38a');
+        } else
+          say(game, 'Hobo', 'Broke too, huh? I feel you.', 2200, '#c9b38a');
       }
     } else help(game, 'hobo', null);
     for (const c of A.crews) {
       for (const p of c.peds)
-        if (p.active && p.state === 'talk' && c.crew.state === 'idle') p.idleStyle = p.style0;
+        if (p.active && p.state === 'talk' && c.crew.state === 'idle')
+          p.idleStyle = p.style0;
       c.crew.tick(dt);
     }
     for (const h of A.hobos)
-      if (h.p.active && h.p.state === 'talk' && !h.asked) h.p.idleStyle = h.p.style0;
+      if (h.p.active && h.p.state === 'talk' && !h.asked)
+        h.p.idleStyle = h.p.style0;
     void sfx;
     void local;
     void canvasTex;

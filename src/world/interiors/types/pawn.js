@@ -25,12 +25,24 @@ import {
   breakerPanel,
 } from '../fixtures/backroom.js';
 import { displayCase, cagePartition } from '../fixtures/aisles.js';
-import { guitar, tv, powerTool, fillJewelry, pistol, longGunWall } from '../fixtures/specialty.js';
+import {
+  guitar,
+  tv,
+  powerTool,
+  fillJewelry,
+  pistol,
+  longGunWall,
+} from '../fixtures/specialty.js';
 
 const VARIANTS = [
   {
     key: 'classic',
-    names: ['Gold Coast Pawn', 'Cash King Pawn', 'Lucky 7 Pawn & Gold', 'Biscayne Pawn'],
+    names: [
+      'Gold Coast Pawn',
+      'Cash King Pawn',
+      'Lucky 7 Pawn & Gold',
+      'Biscayne Pawn',
+    ],
     pal: ['#c9a24a', '#16181c', '#c8102e'],
     floor: ['vct', { c: [200, 196, 186], c2: [90, 90, 96] }],
     wall: [222, 216, 200],
@@ -48,7 +60,11 @@ const VARIANTS = [
   },
   {
     key: 'jewel',
-    names: ['Diamond Row Jewelry & Loan', 'Royal Loan & Jewelry', 'Golden Palm Exchange'],
+    names: [
+      'Diamond Row Jewelry & Loan',
+      'Royal Loan & Jewelry',
+      'Golden Palm Exchange',
+    ],
     pal: ['#1b2a6b', '#c9a24a', '#ffffff'],
     floor: ['stoneTile', { c: [210, 206, 198], c2: [150, 146, 140] }],
     wall: [236, 232, 222],
@@ -56,7 +72,15 @@ const VARIANTS = [
     wear: 0.2,
   },
 ];
-const GUIT = ['#7a2a14', '#16181c', '#c8102e', '#f2f0ea', '#1b4a8a', '#d9a23a', '#2a6a3a'];
+const GUIT = [
+  '#7a2a14',
+  '#16181c',
+  '#c8102e',
+  '#f2f0ea',
+  '#1b4a8a',
+  '#d9a23a',
+  '#2a6a3a',
+];
 
 registerStoreType({
   type: 'pawn',
@@ -66,7 +90,8 @@ registerStoreType({
   variants: VARIANTS.length,
   match(sf, { kind }) {
     if (/pawn|second_hand|money_lender/.test(kind)) return 0.9;
-    if (kind === 'hardware' && hashStr('pawn' + (sf.id ?? sf.x)) % 100 < 40) return 0.7;
+    if (kind === 'hardware' && hashStr('pawn' + (sf.id ?? sf.x)) % 100 < 40)
+      return 0.7;
     return 0;
   },
   depth(sf, { room, seed }) {
@@ -136,7 +161,12 @@ registerStoreType({
     });
     P.door('stock', 'wc', { kind: 'hinged', w: 0.85 });
     P.door('stock', 'office', { kind: 'hinged', w: 0.9, staff: true });
-    P.door('stock', 'outside:back', { kind: 'hinged', w: 0.95, locked: true, sign: false });
+    P.door('stock', 'outside:back', {
+      kind: 'hinged',
+      w: 0.95,
+      locked: true,
+      sign: false,
+    });
     P.storefront({
       style: p.facade.style,
       door: { kind: 'hinged', w: Math.min(P.doorW, 1.2), x: P.doorX },
@@ -201,14 +231,21 @@ registerStoreType({
         });
       else
         G.at(at.x, at.z, at.ry, () => {
-          for (let u = -sp.len / 2 + 0.35, i = 0; u < sp.len / 2 - 0.3; u += 0.42, i++)
+          for (
+            let u = -sp.len / 2 + 0.35, i = 0;
+            u < sp.len / 2 - 0.3;
+            u += 0.42, i++
+          )
             guitar(ctx, u, 2.35, 0.02, 0, { c: GUIT[i % GUIT.length] });
         });
       P.take(sp.face, sp.a, sp.b);
     }
     cagePartition(ctx, gx - gap / 2, gx + gap / 2, lz, 2.1);
     dvr(ctx, -fl * (S.w / 2 - 0.4), 0.0, S.z0 + 0.3, 0);
-    tv(ctx, -fl * (S.w / 2 - 0.6), 2.0, S.z0 + 0.15, 0, 0.7, { on: true, key: 'news' });
+    tv(ctx, -fl * (S.w / 2 - 0.6), 2.0, S.z0 + 0.15, 0, 0.7, {
+      on: true,
+      key: 'news',
+    });
     yield;
     // ---- customer zone: guitars hung down one wall, shelves of TVs / tools / consoles down the other
     const zA = lz + 0.9,
@@ -229,8 +266,24 @@ registerStoreType({
               });
             G.boxB(M.flat('#2a2c30', { rough: 0.5 }), 0, 0, 0.25, L, 0.45, 0.5);
             for (let u = -L / 2 + 0.4; u < L / 2 - 0.3; u += 0.7) {
-              G.boxB(M.flat('#16181c', { rough: 0.6 }), u, 0.45, 0.25, 0.5, 0.42, 0.3);
-              G.box(M.surf('fabric', { c: [40, 40, 44] }), u, 0.66, 0.4, 0.42, 0.32, 0.01);
+              G.boxB(
+                M.flat('#16181c', { rough: 0.6 }),
+                u,
+                0.45,
+                0.25,
+                0.5,
+                0.42,
+                0.3,
+              );
+              G.box(
+                M.surf('fabric', { c: [40, 40, 44] }),
+                u,
+                0.66,
+                0.4,
+                0.42,
+                0.32,
+                0.01,
+              );
             }
             ctx.solid(-L / 2, 0, 0, L / 2, 0.9, 0.55, { occ: false });
             ctx.poi('browse', 0, 1.0, Math.PI, {});
@@ -238,11 +291,22 @@ registerStoreType({
         else
           G.at(at.x, at.z, at.ry, () => {
             const st = M.flat('#9aa0a6', { metal: 0.6, rough: 0.4 });
-            for (const y of [0.05, 0.75, 1.45]) G.boxB(st, 0, y, 0.25, L, 0.03, 0.5);
-            for (const u of [-L / 2 + 0.03, L / 2 - 0.03]) G.boxB(st, u, 0, 0.25, 0.04, 2.1, 0.5);
+            for (const y of [0.05, 0.75, 1.45])
+              G.boxB(st, 0, y, 0.25, L, 0.03, 0.5);
+            for (const u of [-L / 2 + 0.03, L / 2 - 0.03])
+              G.boxB(st, u, 0, 0.25, 0.04, 2.1, 0.5);
             for (let u = -L / 2 + 0.5; u < L / 2 - 0.4; u += 1.0) {
-              tv(ctx, u, 1.48, 0.25, R.jit(0.1), R.range(0.55, 0.85), { on: R.chance(0.3) });
-              tv(ctx, u + R.jit(0.1), 0.78, 0.25, R.jit(0.15), R.range(0.5, 0.7));
+              tv(ctx, u, 1.48, 0.25, R.jit(0.1), R.range(0.55, 0.85), {
+                on: R.chance(0.3),
+              });
+              tv(
+                ctx,
+                u + R.jit(0.1),
+                0.78,
+                0.25,
+                R.jit(0.15),
+                R.range(0.5, 0.7),
+              );
             }
             for (let u = -L / 2 + 0.3; u < L / 2 - 0.2; u += 0.32)
               powerTool(
@@ -266,7 +330,7 @@ registerStoreType({
         fill: (a, b, y) => fillJewelry(ctx, a, b, y, 0, 'watch'),
       });
     floorMat(ctx, doorX, S.z1 - 0.9, 1.4, 0.9, [40, 36, 32]);
-    trashCan(ctx, doorX + 1.3, S.z1 - 0.4);
+    trashCan(ctx, doorX + 1.3, S.z1 - 0.54);
     for (const [x, z] of [
       [0, lz - 0.6],
       [doorX, S.z1 - 0.7],
@@ -274,14 +338,23 @@ registerStoreType({
     ])
       cctvDome(ctx, x, ch, z);
     convexMirror(ctx, S.x1 - 0.25, ch - 0.4, lz + 0.6, -Math.PI / 4);
-    exitSign(ctx, doorX, Math.min(ch - 0.12, ctx.front.gh + 0.25), S.z1 - 0.24, Math.PI);
+    exitSign(
+      ctx,
+      doorX,
+      Math.min(ch - 0.12, ctx.front.gh + 0.25),
+      S.z1 - 0.24,
+      Math.PI,
+    );
     for (const [k, x] of [
       ['nocash', -1.2],
       ['camera', 0.2],
       ['wecard', 1.2],
     ]) {
       const nt = prints.notice(k);
-      G.plane(nt.mat, x, 2.0, S.z0 + 0.006, 0.3, 0.23, { uvRect: nt.rect, rz: R.jit(0.03) });
+      G.plane(nt.mat, x, 2.0, S.z0 + 0.006, 0.3, 0.23, {
+        uvRect: nt.rect,
+        rz: R.jit(0.03),
+      });
     }
     const zg = S.z1 - 0.075,
       gl2 = ctx.front.glazed;
@@ -293,10 +366,18 @@ registerStoreType({
       if (!b || (i && gl2.length < 2)) continue;
       const op = prints.neon(t, { color: c });
       for (const s of [1, -1])
-        G.plane(op.mat, b.x, 1.95, zg + s * 0.002, Math.min(1.1, b.w - 0.1), 0.3, {
-          ry: s > 0 ? 0 : Math.PI,
-          uvRect: op.rect,
-        });
+        G.plane(
+          op.mat,
+          b.x,
+          1.95,
+          zg + s * 0.002,
+          Math.min(1.1, b.w - 0.1),
+          0.3,
+          {
+            ry: s > 0 ? 0 : Math.PI,
+            uvRect: op.rect,
+          },
+        );
       ctx.light.glowPanel(ctx, b.x, 1.95, zg - 0.02, {
         w: 0.7,
         h: 0.3,
@@ -312,10 +393,20 @@ registerStoreType({
       }),
       sw = Math.min(P.W - 1, 6.2),
       sy = ctx.front.gh + ctx.front.fascia / 2;
-    G.box(M.flat(v.pal[1], { rough: 0.5 }), 0, sy, S.z1 + 0.06, sw + 0.12, sw / 5.2 + 0.1, 0.1);
+    G.box(
+      M.flat(v.pal[1], { rough: 0.5 }),
+      0,
+      sy,
+      S.z1 + 0.06,
+      sw + 0.12,
+      sw / 5.2 + 0.1,
+      0.1,
+    );
     G.plane(sg.mat, 0, sy, S.z1 + 0.112, sw, sw / 5.2, { uvRect: sg.rect });
     const hrs = prints.hours();
-    G.plane(hrs.mat, doorX + 0.75, 1.35, S.z1 - 0.02, 0.3, 0.36, { uvRect: hrs.rect });
+    G.plane(hrs.mat, doorX + 0.75, 1.35, S.z1 - 0.02, 0.3, 0.36, {
+      uvRect: hrs.rect,
+    });
     ctx.gridRig(S, { type: 'troffer', lamp: p.lamp, k: 8.5, sx: 2.4, sz: 2.4 });
     yield;
     // ---- back of house: racks of pawned goods (tagged boxes, TVs), safe, office
@@ -326,6 +417,12 @@ registerStoreType({
       const nn = Math.floor(sp.len / 1.6);
       for (let i = 0; i < nn; i++) {
         const at = P.onFace(sp.face, sp.a + ((i + 0.5) * sp.len) / nn, 0);
+        // keep the staff lockers' spot on this wall clear (a rack stood across the locker doors; Nov 21 review)
+        if (
+          Math.hypot(at.x - (K.x0 + 0.55), at.z - K.z0) <
+          1.45 / 2 + 0.62 / 2 + 0.1
+        )
+          continue;
         stockRack(ctx, at.x, at.z, at.ry, { l: 1.45 });
       }
     }

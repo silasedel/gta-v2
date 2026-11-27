@@ -64,9 +64,11 @@ const LADDER_W4_FACTOR = {
   markings: -3.25,
   lines: -3.25,
 };
-const LADDER_W4 = typeof location !== 'undefined' && /[?&]ladder=w4\b/.test(location.search);
+const LADDER_W4 =
+  typeof location !== 'undefined' && /[?&]ladder=w4\b/.test(location.search);
 if (LADDER_W4) {
-  for (const k of Object.keys(LADDER_W4_FACTOR)) LADDER[k][1] = LADDER_W4_FACTOR[k];
+  for (const k of Object.keys(LADDER_W4_FACTOR))
+    LADDER[k][1] = LADDER_W4_FACTOR[k];
 }
 export function ladder(mat, key) {
   if (!LADDER_ON || !mat || !mat.isMaterial) return mat;

@@ -6,14 +6,19 @@ import { defineMission } from '../runner.js';
 // house anchors in world space (src/world/setpieces/nicoHouse), with the Key Largo set-piece spot as a fallback
 function anchor(game, name) {
   const a = game.nicoHouse?.anchors?.[name];
-  if (a?.pos) return { x: a.pos.x, y: a.pos.y, z: a.pos.z, heading: a.heading || 0 };
+  if (a?.pos)
+    return { x: a.pos.x, y: a.pos.y, z: a.pos.z, heading: a.heading || 0 };
   return { x: -836, z: 5272, heading: 0.91 };
 }
 
 // the package waits on the dock boards, 3 m back toward the shore from the dock anchor (past it is the skiff)
 function packageSpot(game) {
   const d = anchor(game, 'dock');
-  return { x: d.x - Math.sin(d.heading) * 3, z: d.z - Math.cos(d.heading) * 3, heading: d.heading };
+  return {
+    x: d.x - Math.sin(d.heading) * 3,
+    z: d.z - Math.cos(d.heading) * 3,
+    heading: d.heading,
+  };
 }
 
 export default defineMission({
@@ -40,7 +45,13 @@ export default defineMission({
         return {
           id: 'test.call',
           frame: { x: dock.x, z: dock.z, heading: dock.heading },
-          actors: { stranger: { place: 'dock', at: [0, 0, 2, Math.PI], pose: 'cross_arms' } },
+          actors: {
+            stranger: {
+              place: 'dock',
+              at: [0, 0, 2, Math.PI],
+              pose: 'cross_arms',
+            },
+          },
           shots: [
             {
               dur: 3.2,
@@ -72,15 +83,22 @@ export default defineMission({
     {
       id: 'dock',
       text: 'Go to the dock.',
-      trigger: { reach: { at: (ctx) => anchor(ctx.game, 'dock'), r: 4, onFoot: true } },
+      trigger: {
+        reach: { at: (ctx) => anchor(ctx.game, 'dock'), r: 4, onFoot: true },
+      },
     },
     {
       id: 'package',
       text: 'Pick up the package.',
       checkpoint: { at: (game) => anchor(game, 'dock') },
-      enter: (ctx) => ctx.spawnProp('package', 'package_waterproof', packageSpot(ctx.game)),
+      enter: (ctx) =>
+        ctx.spawnProp('package', 'package_waterproof', packageSpot(ctx.game)),
       trigger: {
-        interact: { at: (ctx) => packageSpot(ctx.game), r: 2.5, label: 'pick up the package' },
+        interact: {
+          at: (ctx) => packageSpot(ctx.game),
+          r: 2.5,
+          label: 'pick up the package',
+        },
       },
     },
   ],

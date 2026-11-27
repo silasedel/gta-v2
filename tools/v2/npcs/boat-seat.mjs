@@ -26,7 +26,8 @@ await withBrowser({ width: 1280, height: 800, maxSeconds: 1200 }, async (b) => {
   );
   await b.sleep(14000);
   for (const key of String(o.boats || 'airboat,console,cruiser').split(',')) {
-    const r = await b.eval(`(() => { const pp = game.player.position, c = game.city; let w = null;
+    const r =
+      await b.eval(`(() => { const pp = game.player.position, c = game.city; let w = null;
       for (let r = 8; r < 120 && !w; r += 4) for (let k = 0; k < 16 && !w; k++) { const an = k / 16 * Math.PI * 2, x = pp.x + Math.sin(an) * r, z = pp.z + Math.cos(an) * r; if (c.isWater(x, z) && c.isWater(x + 6, z) && c.isWater(x - 6, z) && c.isWater(x, z + 6) && c.isWater(x, z - 6)) w = { x, z }; }
       if (!w) return 'no water'; for (const v of window.__boats || []) { try { game.vehicles.removeBoat?.(v); } catch (e) {} } window.__boats = [];
       const B = game.vehicles.spawnBoat('${key}', new (pp.constructor)(w.x, 0, w.z), 0); if (!B) return 'no boat'; window.__boats.push(B); window.__cb = B;
@@ -51,6 +52,8 @@ await withBrowser({ width: 1280, height: 800, maxSeconds: 1200 }, async (b) => {
     await b.eval('(game.cameraOverride = null, game.exitVehicle(), 1)');
     await b.sleep(1500);
   }
-  const errs = [...new Set(b.errors)].filter((e) => !/favicon|PortSolanaOcean/.test(e));
+  const errs = [...new Set(b.errors)].filter(
+    (e) => !/favicon|PortSolanaOcean/.test(e),
+  );
   console.log('errors', JSON.stringify(errs.slice(0, 10)));
 });

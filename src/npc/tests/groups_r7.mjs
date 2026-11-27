@@ -30,7 +30,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 420 }, async (b) => {
   };
   await b.goto('http://127.0.0.1:5200/?mute');
   await b.waitFor(GAME_READY, 150);
-  await b.eval(`dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter', key: 'Enter' })); 1`);
+  await b.eval(
+    `dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter', key: 'Enter' })); 1`,
+  );
   await b.waitFor(GAME_READY, 150);
   await wait(2);
   const groupsJs = `const out = []; for (const g of game.peds.groups || []) { if (!g.talk) continue; out.push({ theme: g.theme, c: [Math.round(g.center.x), Math.round(g.center.z)], m: g.members.map((p) => { const m = p.char?.personMeta || {}; return [m.name, m.years, m.look, p.state, p.idleStyle, +p.pos.y.toFixed(2)]; }) }); } return { stats: game.peds.groupStats, groups: out };`;
@@ -38,7 +40,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 420 }, async (b) => {
     ['keys', -876, 4822, 11],
     ['downtown', -2505, 555, 13],
   ]) {
-    await E(`game.timeOfDay = ${hr}; game.teleport(${x}, null, ${z}, 0.4); return 1;`);
+    await E(
+      `game.timeOfDay = ${hr}; game.teleport(${x}, null, ${z}, 0.4); return 1;`,
+    );
     await wait(25);
     // force a few groups on sidewalks 10-30 m away so we can look at them
     log(
@@ -88,7 +92,10 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 420 }, async (b) => {
     return { anchor: k, pos: [+P.x.toFixed(1), +P.y.toFixed(2), +P.z.toFixed(1)], map: game.surfaceAt(P.x, P.z), foot: game.footSurfaceAt?.(P.x, P.y, P.z), src: game.footSurface?.stats, depth: game.player.waterDepth, steps: got };`),
   );
   await shot('dock');
-  log('groupStats', await E(`return { g: game.peds.groupStats, why: game.peds.clearWhy };`));
+  log(
+    'groupStats',
+    await E(`return { g: game.peds.groupStats, why: game.peds.clearWhy };`),
+  );
   fs.writeFileSync(`${OUT}/${TAG}_report.json`, JSON.stringify(res, null, 1));
   if (b.errors.length) console.log('CONSOLE ERRORS', b.errors.slice(0, 10));
 });

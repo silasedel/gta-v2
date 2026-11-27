@@ -70,7 +70,9 @@ await withBrowser({ width: 960, height: 540, maxSeconds: 1800 }, async (b) => {
       out.runs.push({ ...r, mode, ang, ...idle, ...d });
       console.log(JSON.stringify({ ...r, mode, ang, ...idle, ...d }));
     }
-  out.errors = [...new Set(b.errors)].filter((e) => !/favicon/.test(e)).slice(0, 8);
+  out.errors = [...new Set(b.errors)]
+    .filter((e) => !/favicon/.test(e))
+    .slice(0, 8);
 });
 fs.writeFileSync(
   `docs/v2/reports/physics-push${o.off ? '-off' : ''}.json`,

@@ -19,8 +19,16 @@ const SPOTS = {
   highway: { hour: 16.5, eye: [-6300, 2.2, 12420], look: [-6352, 3.5, 12560] },
   night: { hour: 21.3, eye: [-6334, 1.75, 12446.5], look: [-6398, 3.2, 12424] },
   highway2: { hour: 10, eye: [-6346, 1.8, 12545], look: [-6318, 3.2, 12462] },
-  nicoSlider: { hour: 9.3, eye: [-6427.33, 5.58, 12418.15], look: [-6424.68, 4.88, 12419.05] },
-  nicoRail: { hour: 9.3, eye: [-6422.13, 5.68, 12407.56], look: [-6415.18, 4.4, 12408.88] },
+  nicoSlider: {
+    hour: 9.3,
+    eye: [-6427.33, 5.58, 12418.15],
+    look: [-6424.68, 4.88, 12419.05],
+  },
+  nicoRail: {
+    hour: 9.3,
+    eye: [-6422.13, 5.68, 12407.56],
+    look: [-6415.18, 4.4, 12408.88],
+  },
   townMain: { hour: 12, town: 'main' },
   townPlaza: { hour: 12, town: 'plaza' },
   townNight: { hour: 21, town: 'main' },
@@ -106,7 +114,10 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 2400 }, async (b) => {
   await pastTitle();
   for (let si = 0, tries = 0; si < shots.length; si++) {
     const id = shots[si];
-    await b.waitFor(GAME_READY + ' && typeof game.teleport === "function" && !!game.houses', 300);
+    await b.waitFor(
+      GAME_READY + ' && typeof game.teleport === "function" && !!game.houses',
+      300,
+    );
     if (tries) await pastTitle();
     const st = await b
       .eval(stage(SPOTS[id]), 200000)

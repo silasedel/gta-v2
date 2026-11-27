@@ -121,6 +121,12 @@ export async function initV2(game) {
       } catch (err) {
         // not fatal
       }
+      // the city's mid / far LOD chunks keep no CPU copy of their vertices (memory pass): rebuild them
+      try {
+        game.city?.streamer?.flushLod?.();
+      } catch (err) {
+        // not fatal
+      }
       try {
         game.post?.setSize?.(innerWidth, innerHeight);
       } catch (err) {

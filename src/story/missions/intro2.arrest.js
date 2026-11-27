@@ -61,12 +61,28 @@ function arrestCutscene(ctx) {
     frame: { x: door.x, z: door.z, heading: FACE.north },
     player: { at: [0, 0, 0.6, 0] },
     actors: {
-      officerF: { person: CAST3.officerF, at: [-3.2, 0, 5.4, Math.PI], pose: 'idle' },
-      officerM: { person: CAST3.officerM, at: [-1.2, 0, 6.2, Math.PI], pose: 'idle' },
+      officerF: {
+        person: CAST3.officerF,
+        at: [-3.2, 0, 5.4, Math.PI],
+        pose: 'idle',
+      },
+      officerM: {
+        person: CAST3.officerM,
+        at: [-1.2, 0, 6.2, Math.PI],
+        pose: 'idle',
+      },
     },
     vehicles: {
-      copA: { key: 'police1', at: (game) => P(-4.5, 15.6, -Math.PI / 2 + 0.3), temp: true },
-      copB: { key: 'police1', at: (game) => P(7, 16.4, Math.PI / 2 - 0.2), temp: true },
+      copA: {
+        key: 'police1',
+        at: (game) => P(-4.5, 15.6, -Math.PI / 2 + 0.3),
+        temp: true,
+      },
+      copB: {
+        key: 'police1',
+        at: (game) => P(7, 16.4, Math.PI / 2 - 0.2),
+        temp: true,
+      },
     },
     setup(cs) {
       for (const v of Object.values(cs.vehicles)) {
@@ -98,22 +114,24 @@ function arrestCutscene(ctx) {
         aperture: 2.2,
         handheld: 0.6,
       },
-      // 3. her face in the pink haze, lights starting to flash on it
+      // 3. her face as the last of the dye settles, lights starting to flash on it (eyes on the upper third)
       {
         dur: 3.4,
         mm: 85,
-        from: { pos: [-0.5, 1.58, 2.3], look: 'player' },
-        focus: 'player',
+        from: { pos: [-0.5, 1.6, 2.3], look: [0, 1.46, 0.6] },
+        focus: [0, 1.56, 0.6],
         aperture: 3.0,
         handheld: 0.4,
       },
       // 4. the patrol cars from low on the sidewalk, officers getting out and coming at her
+      // (aimed a little more toward her: by this time the officers are rounding her, and the old aim at the
+      // street had left them, and her, at the frame edge; story polish Nov 21)
       {
         dur: 4.4,
-        mm: 28,
-        from: { pos: [3.4, 0.6, 1.4], look: [-1.6, 1.25, 3.2] },
+        mm: 24,
+        from: { pos: [3.4, 0.6, 1.4], look: [-1.1, 1.25, 2.0] },
         to: { pos: [3.2, 0.65, 1.0] },
-        focus: [-1.4, 1.25, 3.0],
+        focus: [-1.0, 1.25, 1.6],
         aperture: 1.0,
       },
       // 5. cuffed from behind: Mari to camera, the officers at her back, lights red / blue over all three
@@ -126,14 +144,15 @@ function arrestCutscene(ctx) {
         aperture: 2.4,
         handheld: 0.3,
       },
-      // 6. from behind: the two officers either side of her, her wrists in the cuffs, the street and the lights ahead
+      // 6. three-quarter from behind on her left, above the officers' heads: her cuffed wrists, an officer either
+      // side of her, the patrol cars and their lights on the street ahead
       {
         dur: 4.6,
-        mm: 40,
-        from: { pos: [0.3, 1.72, -1.9], look: [0, 1.1, 0.5] },
-        to: { pos: [0.2, 1.68, -1.6] },
-        focus: [0, 1.1, 0.5],
-        aperture: 2.2,
+        mm: 30,
+        from: { pos: [-2.0, 2.05, -1.35], look: [0.15, 1.15, 0.45] },
+        to: { pos: [-1.8, 2.0, -1.1] },
+        focus: [0, 1.2, 0.4],
+        aperture: 1.6,
         handheld: 0.25,
       },
       // 7. pull back wide: the cafe, the dye on the sidewalk, the cars, the lights
@@ -164,8 +183,18 @@ function arrestCutscene(ctx) {
         ms: 2400,
       },
       { at: 14.2, who: OFFICER_F, text: 'Hands behind your back.', ms: 2000 },
-      { at: 16.4, who: OFFICER_F, text: 'You have the right to remain silent.', ms: 2400 },
-      { at: 19.0, who: OFFICER_M, text: 'Dye pack. They always forget the dye pack.', ms: 2600 },
+      {
+        at: 16.4,
+        who: OFFICER_F,
+        text: 'You have the right to remain silent.',
+        ms: 2400,
+      },
+      {
+        at: 19.0,
+        who: OFFICER_M,
+        text: 'Dye pack. They always forget the dye pack.',
+        ms: 2600,
+      },
       { at: 22.2, who: 'Mari', text: 'I was going to pay the rent.', ms: 2600 },
     ],
     events: [
@@ -176,7 +205,10 @@ function arrestCutscene(ctx) {
           const bag = ctx.h.bag;
           const p = bag ? bag.getWorldPosition(bag.position.clone()) : null;
           const pp = ctx.game.player.position;
-          stopDye = dyeBurst(ctx.game, p || { x: pp.x, y: pp.y + 0.9, z: pp.z });
+          stopDye = dyeBurst(
+            ctx.game,
+            p || { x: pp.x, y: pp.y + 0.9, z: pp.z },
+          );
           if (bag) stainBag(bag);
           restoreDye = dyeOnHero(ctx.game, 0.34);
         },

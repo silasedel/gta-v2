@@ -14,7 +14,9 @@ let manifest = null; // { path: hash } (paths relative to SCOPE)
 async function loadManifest(fresh) {
   if (manifest && !fresh) return manifest;
   try {
-    const r = await fetch(SCOPE + 'sw-manifest.json?v=' + VERSION, { cache: 'no-store' });
+    const r = await fetch(SCOPE + 'sw-manifest.json?v=' + VERSION, {
+      cache: 'no-store',
+    });
     if (r.ok) {
       const j = await r.json();
       manifest = j.files || {};
@@ -64,7 +66,8 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     (async () => {
       const man = await loadManifest();
-      for (const k of await caches.keys()) if (k !== CACHE && k !== META) await caches.delete(k);
+      for (const k of await caches.keys())
+        if (k !== CACHE && k !== META) await caches.delete(k);
       // drop entries whose file changed in this build or is gone
       const c = await caches.open(CACHE);
       let dropped = 0;
@@ -92,7 +95,10 @@ async function store(c, req, res, hash) {
   const h = new Headers(res.headers);
   h.set('x-sl-hash', hash);
   const body = await res.blob();
-  await c.put(req, new Response(body, { status: 200, statusText: 'OK', headers: h }));
+  await c.put(
+    req,
+    new Response(body, { status: 200, statusText: 'OK', headers: h }),
+  );
   return body;
 }
 
@@ -115,7 +121,9 @@ async function fromCacheOrNet(req, path) {
 // Range request answered from a cached full file (offline seeking); otherwise the network
 async function rangeFrom(req, path) {
   const c = await caches.open(CACHE);
-  const hit = await c.match(new Request(new URL(req.url).origin + SCOPE + path));
+  const hit = await c.match(
+    new Request(new URL(req.url).origin + SCOPE + path),
+  );
   if (!hit) return fetch(req);
   const m = /bytes=(\d*)-(\d*)/.exec(req.headers.get('range') || '');
   const blob = await hit.blob();
@@ -138,7 +146,8 @@ self.addEventListener('fetch', (e) => {
   const u = new URL(req.url);
   if (u.origin !== self.location.origin) return;
   const path = rel(req.url);
-  if (path == null || path === 'sw.js' || path.startsWith('sw-manifest.json')) return;
+  if (path == null || path === 'sw.js' || path.startsWith('sw-manifest.json'))
+    return;
   if (req.mode === 'navigate' || path === '' || path === 'index.html') {
     // network-first for the page (updates arrive), cache when offline
     e.respondWith(
@@ -152,7 +161,9 @@ self.addEventListener('fetch', (e) => {
           return res;
         } catch (x) {
           const c = await caches.open(CACHE);
-          return (await c.match(new Request(u.origin + SCOPE))) || Response.error();
+          return (
+            (await c.match(new Request(u.origin + SCOPE))) || Response.error()
+          );
         }
       })(),
     );

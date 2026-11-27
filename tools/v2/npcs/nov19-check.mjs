@@ -20,7 +20,9 @@ function faceExpr(x, z, back) {
 
 await withBrowser({ width: 1400, height: 800, maxSeconds: 290 }, async (b) => {
   if (!process.argv.includes('--nolineup')) {
-    await b.goto(`${URL}/src/npc/people/preview.html?ids=${IDS}&pose=walk&cols=7`);
+    await b.goto(
+      `${URL}/src/npc/people/preview.html?ids=${IDS}&pose=walk&cols=7`,
+    );
     await b.waitFor('window.ready === true', 60);
     await b.sleep(1500);
     await b.screenshot(`${D}/game_lineup_walk.png`);
@@ -33,7 +35,10 @@ await withBrowser({ width: 1400, height: 800, maxSeconds: 290 }, async (b) => {
 
   // the base (game.base, src/world/airport/base.js): stand near a woodland-camo guard
   await b.eval('game.teleport(-4440, undefined, 6040, -1.4); 1');
-  await b.waitFor("game.base && game.base.state === 'live' && game.base.zone", 120);
+  await b.waitFor(
+    "game.base && game.base.state === 'live' && game.base.zone",
+    120,
+  );
   const g = JSON.parse(
     await b.eval(`JSON.stringify((() => {
       const Z = game.base.zone;

@@ -36,7 +36,12 @@ const EARLY = `(() => {
   };
   tick();
 })();`;
-const out = { set: SET, url: URL0 + (o.q || ''), when: new Date().toISOString(), boots: [] };
+const out = {
+  set: SET,
+  url: URL0 + (o.q || ''),
+  when: new Date().toISOString(),
+  boots: [],
+};
 await withBrowser(
   { width: 1280, height: 720, maxSeconds: (o.mbps ? 1300 : 420) * BOOTS + 120 },
   async (b) => {
@@ -72,7 +77,10 @@ await withBrowser(
         ) {
           const f = `docs/v2/shots/r2web/loadbar_${SET}_${shots.length}.jpg`;
           try {
-            await Promise.race([b.screenshot(f, { quality: 80 }), b.sleep(8000)]);
+            await Promise.race([
+              b.screenshot(f, { quality: 80 }),
+              b.sleep(8000),
+            ]);
             shots.push(f);
           } catch (e) {
             /* */
@@ -91,7 +99,11 @@ await withBrowser(
       for (let i = 1; i < S.s.length; i++)
         st.push([S.s[i][0] - S.s[i - 1][0], S.s[i - 1][1], S.s[i - 1][2]]);
       if (S.s.length && S.ready)
-        st.push([S.ready - S.s[S.s.length - 1][0], S.s[S.s.length - 1][1], S.s[S.s.length - 1][2]]);
+        st.push([
+          S.ready - S.s[S.s.length - 1][0],
+          S.s[S.s.length - 1][1],
+          S.s[S.s.length - 1][2],
+        ]);
       const stalls = st.sort((x, y) => y[0] - x[0]).slice(0, 8);
       // main-thread blocks: the 100 ms sampler itself could not run (the page could not repaint the bar either)
       const blocks = (S.gaps || []).sort((x, y) => y[1] - x[1]).slice(0, 8);
@@ -113,7 +125,9 @@ await withBrowser(
         phases: S.phases,
         storedWeights: S.weights ? Object.keys(S.weights).length : 0,
         shots,
-        errors: [...new Set(b.errors)].filter((e) => !/favicon/.test(e)).slice(0, 20),
+        errors: [...new Set(b.errors)]
+          .filter((e) => !/favicon/.test(e))
+          .slice(0, 20),
       });
       b.errors.length = 0;
       const back = S.s.filter((x, i) => i && x[1] < S.s[i - 1][1]).length;
@@ -145,11 +159,15 @@ await withBrowser(
     }
   },
 );
-fs.writeFileSync(`docs/v2/reports/web-loadbar-${SET}.json`, JSON.stringify(out, null, 1));
+fs.writeFileSync(
+  `docs/v2/reports/web-loadbar-${SET}.json`,
+  JSON.stringify(out, null, 1),
+);
 if (o['bytes-out']) {
   const lb = out.boots[out.boots.length - 1],
     ph = {};
-  for (const [k, v] of Object.entries(lb.phaseBytes || {})) if (v > 65536) ph[k] = Math.round(v);
+  for (const [k, v] of Object.entries(lb.phaseBytes || {}))
+    if (v > 65536) ph[k] = Math.round(v);
   const total = Object.values(ph).reduce((a, c) => a + c, 0);
   fs.writeFileSync(
     o['bytes-out'],

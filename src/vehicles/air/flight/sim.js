@@ -24,6 +24,8 @@ const _tq = new THREE.Vector3(),
   _q = new THREE.Quaternion(),
   _qi = new THREE.Quaternion();
 const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
+// water surface under a float / probe: the shared swell when the world offers it (Nov 20: floatplanes ride the waves)
+const seaAt = (world, x, z) => (world.seaAt ? world.seaAt(x, z) : world.sea);
 
 export function createSim(T, pos, heading) {
   const cg = new THREE.Vector3(...T.cg);
@@ -31,7 +33,10 @@ export function createSim(T, pos, heading) {
   const S = {
     T,
     pos: pos.clone(),
-    q: new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), heading),
+    q: new THREE.Quaternion().setFromAxisAngle(
+      new THREE.Vector3(0, 1, 0),
+      heading,
+    ),
     vel: new THREE.Vector3(),
     w: new THREE.Vector3(),
     gear: (T.gear || []).map((g) => ({
@@ -54,7 +59,15 @@ export function createSim(T, pos, heading) {
       prev: new THREE.Vector3(),
       has: false,
     })),
-    ctl: { throttle: 0, pitch: 0, roll: 0, yaw: 0, brake: 0, flaps: 0, gearDown: true },
+    ctl: {
+      throttle: 0,
+      pitch: 0,
+      roll: 0,
+      yaw: 0,
+      brake: 0,
+      flaps: 0,
+      gearDown: true,
+    },
     throttle: 0,
     rpm: 0,
     engineOn: false,
@@ -89,11 +102,15 @@ export function stepSim(S, dt, world) {
   S.throttle += clamp(c.throttle - S.throttle, -dt * 0.8, dt * 0.8);
   const rpmWant =
     S.engineOn && !S.destroyed
-      ? 0.28 + 0.72 * S.throttle * (S.damage > 0.75 ? 0.55 + 0.25 * Math.sin(S.t * 7.3) : 1)
+      ? 0.28 +
+        0.72 *
+          S.throttle *
+          (S.damage > 0.75 ? 0.55 + 0.25 * Math.sin(S.t * 7.3) : 1)
       : 0;
   S.rpm += (rpmWant - S.rpm) * Math.min(1, dt * (rpmWant > S.rpm ? 1.4 : 0.8));
   S.flaps += clamp(c.flaps - S.flaps, -dt * 0.35, dt * 0.35);
-  if (T.retract) S.gearPos = clamp(S.gearPos + (c.gearDown ? dt : -dt) * 0.4, 0, 1);
+  if (T.retract)
+    S.gearPos = clamp(S.gearPos + (c.gearDown ? dt : -dt) * 0.4, 0, 1);
   const q = S.q,
     m = T.mass;
   _F.set(0, 0, 1).applyQuaternion(q);
@@ -132,7 +149,10 @@ export function stepSim(S, dt, world) {
     const liftDir = _b.copy(_U).addScaledVector(vh, -_U.dot(vh));
     const ll = liftDir.length();
     if (ll > 1e-3)
-      _force.addScaledVector(liftDir, (qd * T.S * CL * (1 - 0.6 * S.damage * S.damage)) / ll);
+      _force.addScaledVector(
+        liftDir,
+        (qd * T.S * CL * (1 - 0.6 * S.damage * S.damage)) / ll,
+      );
     const CD =
       T.CD0 +
       T.K * CL * CL +
@@ -156,11 +176,14 @@ export function stepSim(S, dt, world) {
     a1 = Math.min(1, auth),
     aSt = clamp((sp / T.vRef) ** 2, 0, 1.25),
     aS1 = Math.min(1, 0.25 + aSt);
-  let upRate = c.pitch * T.rates.pitch * a1 - T.Ka * (aoa - T.aTrim) * aSt * 0.9;
+  let upRate =
+    c.pitch * T.rates.pitch * a1 - T.Ka * (aoa - T.aTrim) * aSt * 0.9;
   const bank = Math.asin(clamp(_L.y, -1, 1));
   let rollRate =
     c.roll * T.rates.roll * a1 -
-    (Math.abs(c.roll) < 0.1 && Math.abs(bank) < 0.9 && _U.y > 0.3 ? bank * 0.35 * a1 : 0); // mild dihedral: hands off, the wings slowly come level
+    (Math.abs(c.roll) < 0.1 && Math.abs(bank) < 0.9 && _U.y > 0.3
+      ? bank * 0.35 * a1
+      : 0); // mild dihedral: hands off, the wings slowly come level
   let yawRate = c.yaw * T.rates.yaw * a1 + T.Kb * beta * aSt;
   if (stall > 0) {
     upRate -= Math.sign(aoa) * stall * 0.9;
@@ -171,7 +194,11 @@ export function stepSim(S, dt, world) {
   const wDx = -upRate,
     wDy = -yawRate,
     wDz = rollRate;
-  const k = 1 - Math.exp(-dt * 5.5 * (S.onGround || S.onWater ? a1 : aS1) * (sp > 3 ? 1 : sp / 3));
+  const k =
+    1 -
+    Math.exp(
+      -dt * 5.5 * (S.onGround || S.onWater ? a1 : aS1) * (sp > 3 ? 1 : sp / 3),
+    );
   S.w.x += (wDx - S.w.x) * k;
   S.w.y += (wDy - S.w.y) * k;
   S.w.z += (wDz - S.w.z) * k;
@@ -192,7 +219,7 @@ export function stepSim(S, dt, world) {
       const r = _a.copy(g.c).applyQuaternion(q),
         P = _d.copy(S.pos).add(r);
       const water = world.water(P.x, P.z),
-        gy = water ? world.sea : world.ground(P.x, P.z, P.y + 1.5);
+        gy = water ? seaAt(world, P.x, P.z) : world.ground(P.x, P.z, P.y + 1.5);
       const pen = gy - P.y;
       minAgl = Math.min(minAgl, -pen);
       g.contact = pen > 0;
@@ -220,17 +247,26 @@ export function stepSim(S, dt, world) {
       }
       const N = Math.max(0, T.k * pen - T.c * pv.y);
       const st = g.steer
-        ? -c.yaw * clamp(0.6 - sp / 60, 0.08, 0.6) - c.roll * clamp(0.5 - sp / 50, 0, 0.45)
+        ? -c.yaw * clamp(0.6 - sp / 60, 0.08, 0.6) -
+          c.roll * clamp(0.5 - sp / 50, 0, 0.45)
         : 0; // right = negative about up
-      const wf = _c.copy(_F).multiplyScalar(Math.cos(st)).addScaledVector(_L, Math.sin(st));
+      const wf = _c
+        .copy(_F)
+        .multiplyScalar(Math.cos(st))
+        .addScaledVector(_L, Math.sin(st));
       wf.y = 0;
       wf.normalize();
       const lat = _v.set(wf.z, 0, -wf.x);
       const vLong = pv.dot(wf),
         vLat = pv.dot(lat);
       const fLat = -clamp(vLat / 0.4, -1, 1) * 0.85 * N;
-      const fLong = -clamp(vLong / 0.3, -1, 1) * N * (0.018 + (g.brake ? c.brake * 0.65 : 0));
-      const f = new THREE.Vector3(0, N, 0).addScaledVector(wf, fLong).addScaledVector(lat, fLat);
+      const fLong =
+        -clamp(vLong / 0.3, -1, 1) *
+        N *
+        (0.018 + (g.brake ? c.brake * 0.65 : 0));
+      const f = new THREE.Vector3(0, N, 0)
+        .addScaledVector(wf, fLong)
+        .addScaledVector(lat, fLat);
       addAt(r, f);
       g.comp = pen;
     }
@@ -239,7 +275,9 @@ export function stepSim(S, dt, world) {
     const r = _a.copy(fl.c).applyQuaternion(q),
       P = _d.copy(S.pos).add(r);
     const water = world.water(P.x, P.z);
-    const gy = water ? world.sea : world.ground(P.x, P.z, P.y + 1.5);
+    const gy = water
+      ? seaAt(world, P.x, P.z)
+      : world.ground(P.x, P.z, P.y + 1.5);
     const pen = gy - P.y;
     minAgl = Math.min(minAgl, -pen);
     fl.contact = pen > 0;
@@ -264,7 +302,8 @@ export function stepSim(S, dt, world) {
       const N = Math.max(0, T.k * 0.3 * d - T.c * 0.6 * pv.y);
       const plane = clamp((Math.abs(vL) - 7) / 9, 0, 1); // on the step above ~ 7..16 m/s
       const lift = fl.step ? Math.min(vL * vL, 900) * m * 0.0012 * dd : 0;
-      const dragL = vL * (m * 0.11 + Math.abs(vL) * m * 0.012 * (1 - 0.82 * plane)) * dd;
+      const dragL =
+        vL * (m * 0.11 + Math.abs(vL) * m * 0.012 * (1 - 0.82 * plane)) * dd;
       const dragT = vT * m * 0.9 * dd;
       const f = new THREE.Vector3(0, N + lift, 0)
         .addScaledVector(fh, -dragL / 6)
@@ -274,7 +313,10 @@ export function stepSim(S, dt, world) {
       S.onGround = true;
       const N = Math.max(0, T.k * pen - T.c * pv.y);
       const f = new THREE.Vector3(0, N, 0)
-        .addScaledVector(fh, -clamp(vL / 0.4, -1, 1) * N * (0.14 + c.brake * 0.3))
+        .addScaledVector(
+          fh,
+          -clamp(vL / 0.4, -1, 1) * N * (0.14 + c.brake * 0.3),
+        )
         .addScaledVector(lat, -clamp(vT / 0.4, -1, 1) * N * 0.6);
       addAt(r, f);
     }
@@ -290,7 +332,7 @@ export function stepSim(S, dt, world) {
     const r = _a.copy(p.c).applyQuaternion(q),
       P = _d.copy(S.pos).add(r);
     const water = world.water(P.x, P.z);
-    const gy = water ? world.sea : world.ground(P.x, P.z, P.y + 2);
+    const gy = water ? seaAt(world, P.x, P.z) : world.ground(P.x, P.z, P.y + 2);
     minAgl = Math.min(minAgl, P.y - gy);
     const pv = pointVel(r, _b);
     if (P.y < gy) {
@@ -316,7 +358,10 @@ export function stepSim(S, dt, world) {
         const f = new THREE.Vector3(0, N, 0);
         if (hs > 0.01) f.addScaledVector(hv, (-0.6 * N) / hs);
         addAt(r, f);
-        const scrape = p.name === 'tail' || p.name === 'belly' ? 0 : Math.max(0, hs - 6) * 0.008; // tail / belly scrapes only hurt when slammed down
+        const scrape =
+          p.name === 'tail' || p.name === 'belly'
+            ? 0
+            : Math.max(0, hs - 6) * 0.008; // tail / belly scrapes only hurt when slammed down
         if ((-pv.y > 2.5 || scrape > 0) && S.t - S.lastHit > 0.25) {
           hit(
             S,
@@ -364,7 +409,12 @@ export function stepSim(S, dt, world) {
               Math.max(0, -vn - 3) * 0.045,
             );
             S.lastHit = S.t;
-            S.events.push({ type: 'crash', speed: -vn, point: h.point.clone(), name: p.name });
+            S.events.push({
+              type: 'crash',
+              speed: -vn,
+              point: h.point.clone(),
+              name: p.name,
+            });
           }
         }
       }
@@ -392,6 +442,19 @@ export function stepSim(S, dt, world) {
   S.w.multiplyScalar(damp);
   if (S.w.lengthSq() > 25) S.w.setLength(5);
   if (v.lengthSq() > 160000) v.setLength(400);
+  // easy flight (Nov 26, user: "make it actually turn well and be able to fly simply"): in the air, A / D turn the
+  // plane directly about the world's up axis (a tight arcade turn) and the flight path follows the nose
+  const E = S.assist;
+  if (E && !grounded && sp > 10) {
+    if (E.turn) {
+      const ang = -E.turn * E.turnRate * dt;
+      _q.setFromAxisAngle(_a.set(0, 1, 0), ang);
+      q.premultiply(_q).normalize();
+      v.applyAxisAngle(_a, ang);
+    }
+    _b.set(0, 0, 1).applyQuaternion(q).multiplyScalar(v.length());
+    v.lerp(_b, 1 - Math.exp(-dt * 2.5));
+  }
   S.pos.addScaledVector(v, dt);
   const wl = S.w.length();
   if (wl > 1e-6) {

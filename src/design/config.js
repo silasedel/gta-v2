@@ -3,7 +3,8 @@
 let base = 'assets/design/';
 try {
   const b = import.meta.env && import.meta.env.BASE_URL;
-  if (b && b !== './' && b !== '/') base = b.replace(/\/?$/, '/') + 'assets/design/';
+  if (b && b !== './' && b !== '/')
+    base = b.replace(/\/?$/, '/') + 'assets/design/';
 } catch (e) {
   /* not under Vite */
 }

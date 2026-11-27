@@ -70,7 +70,12 @@ function glyphAtlas() {
 // opts: { size (cap height-ish, m), color (THREE.Color, may be >1 for bloom), maxWidth (m), align: 'center'|'left' }
 export function textGeo(
   text,
-  { size = 0.3, color = new THREE.Color(1, 1, 1), maxWidth = Infinity, align = 'center' } = {},
+  {
+    size = 0.3,
+    color = new THREE.Color(1, 1, 1),
+    maxWidth = Infinity,
+    align = 'center',
+  } = {},
 ) {
   const { map } = glyphAtlas();
   const chars = [...String(text)].map(
@@ -132,20 +137,29 @@ const STD = new Map(),
   BASIC = new Map();
 export function stdMat(hex, rough = 0.6) {
   const k = hex + ':' + rough;
-  if (!STD.has(k)) STD.set(k, new THREE.MeshStandardMaterial({ color: hex, roughness: rough }));
+  if (!STD.has(k))
+    STD.set(
+      k,
+      new THREE.MeshStandardMaterial({ color: hex, roughness: rough }),
+    );
   return STD.get(k);
 }
 export function glowMat(color) {
   const c = color instanceof THREE.Color ? color : new THREE.Color(color);
   const k = c.r.toFixed(3) + ',' + c.g.toFixed(3) + ',' + c.b.toFixed(3);
-  if (!BASIC.has(k)) BASIC.set(k, new THREE.MeshBasicMaterial({ color: c, toneMapped: false }));
+  if (!BASIC.has(k))
+    BASIC.set(k, new THREE.MeshBasicMaterial({ color: c, toneMapped: false }));
   return BASIC.get(k);
 }
 let PANELS = null;
 export function panelMats() {
   if (PANELS) return PANELS;
   const P = (e, i) =>
-    new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: e, emissiveIntensity: i });
+    new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      emissive: e,
+      emissiveIntensity: i,
+    });
   PANELS = {
     std: P(0xfff4e0, 2.0),
     bar: P(0xffc38a, 1.0),
@@ -158,13 +172,26 @@ let FLOORS = null;
 export function floorMats(floorTex) {
   if (FLOORS) return FLOORS;
   FLOORS = {};
-  for (const st of ['tile', 'tile2', 'checker', 'wood', 'concrete', 'marble', 'dark']) {
+  for (const st of [
+    'tile',
+    'tile2',
+    'checker',
+    'wood',
+    'concrete',
+    'marble',
+    'dark',
+  ]) {
     const t = floorTex(st);
     t.repeat.set(1, 1);
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     FLOORS[st] = new THREE.MeshStandardMaterial({
       map: t,
-      roughness: st === 'marble' ? 0.15 : st === 'concrete' || st === 'dark' ? 0.6 : 0.35,
+      roughness:
+        st === 'marble'
+          ? 0.15
+          : st === 'concrete' || st === 'dark'
+            ? 0.6
+            : 0.35,
       metalness: 0.05,
     });
   }
@@ -176,7 +203,8 @@ export function floorGeo(W, D, style) {
   const g = new THREE.PlaneGeometry(W, D);
   g.rotateX(-Math.PI / 2);
   const uv = g.attributes.uv;
-  for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) * W) / tile, (uv.getY(i) * D) / tile);
+  for (let i = 0; i < uv.count; i++)
+    uv.setXY(i, (uv.getX(i) * W) / tile, (uv.getY(i) * D) / tile);
   return g;
 }
 let DANCE = null;
@@ -199,7 +227,9 @@ export function warmup(game, materials, instMats = []) {
     o.frustumCulled = false;
     o.castShadow = true;
     o.receiveShadow = true;
-    o.position.copy(cam ? cam.position : new THREE.Vector3()).addScaledVector(at, 1.5);
+    o.position
+      .copy(cam ? cam.position : new THREE.Vector3())
+      .addScaledVector(at, 1.5);
     grp.add(o);
   };
   const seen = new Set();
@@ -343,7 +373,12 @@ const WALL_DRAW = {
     for (let r = 0; r < 10; r++)
       for (let c = -1; c < 5; c++) {
         g.fillStyle = '#f7f6f2';
-        g.fillRect((c * w) / 4 + ((r % 2) * w) / 8 + 1.5, r * bh + 1.5, w / 4 - 3, bh - 3);
+        g.fillRect(
+          (c * w) / 4 + ((r % 2) * w) / 8 + 1.5,
+          r * bh + 1.5,
+          w / 4 - 3,
+          bh - 3,
+        );
       }
   },
   cubanTile: (g, w, h) => {
@@ -411,7 +446,8 @@ const WALL_DRAW = {
       g.fillStyle = `hsl(42,${45 + (i % 3) * 5}%,${55 + ((i * 3) % 8)}%)`;
       g.fillRect((i * w) / 10, 0, w / 10 - 2, h);
       g.fillStyle = 'rgba(80,50,10,0.5)';
-      for (let y = (i * 37) % 60; y < h; y += 64) g.fillRect((i * w) / 10, y, w / 10 - 2, 4);
+      for (let y = (i * 37) % 60; y < h; y += 64)
+        g.fillRect((i * w) / 10, y, w / 10 - 2, 4);
     }
   },
   shoji: (g, w, h) => {
@@ -429,7 +465,8 @@ const WALL_DRAW = {
   },
   velvetWall: (g, w, h) => {
     const gr = g.createLinearGradient(0, 0, w, 0);
-    for (let i = 0; i <= 8; i++) gr.addColorStop(i / 8, i % 2 ? '#2b1020' : '#3d1830');
+    for (let i = 0; i <= 8; i++)
+      gr.addColorStop(i / 8, i % 2 ? '#2b1020' : '#3d1830');
     g.fillStyle = gr;
     g.fillRect(0, 0, w, h);
     noise(g, w, h, 1200, 0.05, 11);
@@ -483,11 +520,26 @@ const FLOOR_EXTRA = {
       g.fillRect(0, 0, w, h);
       let s = 7;
       const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
-      const cols = ['#e76f51', '#2a9d8f', '#264653', '#e9c46a', '#8d99ae', '#ffffff'];
+      const cols = [
+        '#e76f51',
+        '#2a9d8f',
+        '#264653',
+        '#e9c46a',
+        '#8d99ae',
+        '#ffffff',
+      ];
       for (let i = 0; i < 420; i++) {
         g.fillStyle = cols[Math.floor(rnd() * cols.length)];
         g.beginPath();
-        g.ellipse(rnd() * w, rnd() * h, 1 + rnd() * 5, 1 + rnd() * 4, rnd() * 3, 0, 7);
+        g.ellipse(
+          rnd() * w,
+          rnd() * h,
+          1 + rnd() * 5,
+          1 + rnd() * 4,
+          rnd() * 3,
+          0,
+          7,
+        );
         g.fill();
       }
     },
@@ -507,7 +559,10 @@ const FLOOR_EXTRA = {
           g.beginPath();
           for (let k = 0; k < 6; k++) {
             const a = (k * Math.PI) / 3;
-            g.lineTo(cx + Math.cos(a) * (r - 1.5), cy + Math.sin(a) * (r - 1.5));
+            g.lineTo(
+              cx + Math.cos(a) * (r - 1.5),
+              cy + Math.sin(a) * (r - 1.5),
+            );
           }
           g.fill();
         }
@@ -520,7 +575,9 @@ const WALLTEX = {},
 export function wallTex(style) {
   if (!WALLTEX[style]) {
     const d = WALL_DRAW[style] || WALL_DRAW.plaster;
-    WALLTEX[style] = cv(256, 256, (g, w, h) => d(g, w, h, style === 'whitebrick'));
+    WALLTEX[style] = cv(256, 256, (g, w, h) =>
+      d(g, w, h, style === 'whitebrick'),
+    );
   }
   return WALLTEX[style];
 }
@@ -533,7 +590,8 @@ export function wallMat(style, tint = 0xffffff) {
       new THREE.MeshStandardMaterial({
         map: wallTex(style),
         color: tint,
-        roughness: style === 'subway' ? 0.25 : style === 'velvetWall' ? 0.95 : 0.85,
+        roughness:
+          style === 'subway' ? 0.25 : style === 'velvetWall' ? 0.95 : 0.85,
       }),
     );
   return WALLMAT.get(k);
@@ -546,7 +604,8 @@ export function wallGeo(len, h, style) {
   const t = wallTile(style);
   const g = new THREE.PlaneGeometry(len, h);
   const uv = g.attributes.uv;
-  for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) * len) / t, (uv.getY(i) * h) / t);
+  for (let i = 0; i < uv.count; i++)
+    uv.setXY(i, (uv.getX(i) * len) / t, (uv.getY(i) * h) / t);
   return g;
 }
 export function extraFloorMat(style) {

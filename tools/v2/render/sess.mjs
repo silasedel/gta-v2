@@ -18,7 +18,11 @@ fs.mkdirSync(DIR, { recursive: true });
 for (const f of fs.readdirSync(DIR))
   if (/^[cr]\d+\.(js|json)$/.test(f)) fs.rmSync(path.join(DIR, f));
 await withBrowser(
-  { width: +(o.w || 1600), height: +(o.h || 900), maxSeconds: +(o.max || 3600) },
+  {
+    width: +(o.w || 1600),
+    height: +(o.h || 900),
+    maxSeconds: +(o.max || 3600),
+  },
   async (b) => {
     // --livesample: sample allocations from before the page loads and keep only live objects (who retains the heap)
     if (o.livesample) {
@@ -42,11 +46,16 @@ await withBrowser(
       if (first.startsWith('//quit')) break;
       if (first.startsWith('//reload')) {
         b.errors.length = 0;
-        await b.goto('http://127.0.0.1:5200/?mute' + (first.slice(8).trim() || o.q || ''));
+        await b.goto(
+          'http://127.0.0.1:5200/?mute' + (first.slice(8).trim() || o.q || ''),
+        );
         await b.waitFor(GAME_READY, 480);
         await startGame(b);
         fs.writeFileSync(path.join(DIR, `r${n}.json`), '"reloaded"');
-        fs.writeFileSync(path.join(DIR, 'errors.txt'), [...new Set(b.errors)].join('\n'));
+        fs.writeFileSync(
+          path.join(DIR, 'errors.txt'),
+          [...new Set(b.errors)].join('\n'),
+        );
         n++;
         continue;
       }
@@ -79,7 +88,8 @@ await withBrowser(
           `${cf.functionName || '(anon)'} ${String(cf.url).split('/').slice(-2).join('/').replace(/\?.*$/, '')}:${cf.lineNumber + 1}`;
         for (const nd of p.nodes) byId.set(nd.id, nd);
         const parent = new Map();
-        for (const nd of p.nodes) for (const c of nd.children || []) parent.set(c, nd.id);
+        for (const nd of p.nodes)
+          for (const c of nd.children || []) parent.set(c, nd.id);
         const dts = p.timeDeltas;
         const cnt = new Map();
         for (let i = 0; i < p.samples.length; i++)
@@ -110,7 +120,12 @@ await withBrowser(
         fs.writeFileSync(
           path.join(DIR, `r${n}.json`),
           JSON.stringify(
-            { secs: +secs.toFixed(1), unit: 'ms per second', self: f(self), total: f(tot) },
+            {
+              secs: +secs.toFixed(1),
+              unit: 'ms per second',
+              self: f(self),
+              total: f(tot),
+            },
             null,
             1,
           ),
@@ -131,7 +146,12 @@ await withBrowser(
           tot += nd.selfSize;
           if (nd.selfSize) {
             const c = chain
-              .filter((x) => !/three\.module|chunk-|node_modules|\(root\)|\(program\)|:-1$/.test(x))
+              .filter(
+                (x) =>
+                  !/three\.module|chunk-|node_modules|\(root\)|\(program\)|:-1$/.test(
+                    x,
+                  ),
+              )
               .slice(-3)
               .join(' < ');
             const kk = k + ' <= ' + c;
@@ -151,7 +171,10 @@ await withBrowser(
             .slice(0, 40)
             .map(([k, v]) => [k, Math.round(v / 1e5) / 10]),
         };
-        fs.writeFileSync(path.join(DIR, `r${n}.json`), JSON.stringify(out, null, 1));
+        fs.writeFileSync(
+          path.join(DIR, `r${n}.json`),
+          JSON.stringify(out, null, 1),
+        );
         n++;
         continue;
       }
@@ -175,7 +198,10 @@ await withBrowser(
         path.join(DIR, `r${n}.json`),
         typeof res === 'string' ? res : JSON.stringify(res),
       );
-      fs.writeFileSync(path.join(DIR, 'errors.txt'), [...new Set(b.errors)].join('\n'));
+      fs.writeFileSync(
+        path.join(DIR, 'errors.txt'),
+        [...new Set(b.errors)].join('\n'),
+      );
       n++;
     }
   },

@@ -29,13 +29,19 @@ export function layerScan(game, o = {}) {
     pairs = {},
     samples = {};
   const name = (h) => {
-    const m = Array.isArray(h.object.material) ? h.object.material[0] : h.object.material;
-    return (m && (m.name || m.type)) + (h.object.name ? '@' + h.object.name : '');
+    const m = Array.isArray(h.object.material)
+      ? h.object.material[0]
+      : h.object.material;
+    return (
+      (m && (m.name || m.type)) + (h.object.name ? '@' + h.object.name : '')
+    );
   };
   let pts = 0;
   for (let gz = z - r; gz <= z + r; gz += step)
     for (let gx = x - r; gx <= x + r; gx += step) {
-      const gy = game.city.groundHeightAt ? game.city.groundHeightAt(gx, gz) || 0 : 0;
+      const gy = game.city.groundHeightAt
+        ? game.city.groundHeightAt(gx, gz) || 0
+        : 0;
       org.set(gx, gy + top, gz);
       rc.set(org, down);
       rc.far = top + depth;
@@ -88,7 +94,12 @@ export function layerScan(game, o = {}) {
 
 // instanced objects (plants, props) standing on a road carriageway near (x, z): counts by mesh / material / parent chain
 export function onRoad(game, o = {}) {
-  const { x = game.camera.position.x, z = game.camera.position.z, r = 40, margin = 0.25 } = o;
+  const {
+    x = game.camera.position.x,
+    z = game.camera.position.z,
+    r = 40,
+    margin = 0.25,
+  } = o;
   const G = game.city.roadGraph,
     q = {},
     out = {};
@@ -138,10 +149,15 @@ export function pick(game, nx = 0, ny = 0) {
     .filter((h) => visUp(h.object) && h.object.isMesh && !h.object.isSprite)
     .slice(0, 4)
     .map((h) => {
-      const m = Array.isArray(h.object.material) ? h.object.material[0] : h.object.material;
+      const m = Array.isArray(h.object.material)
+        ? h.object.material[0]
+        : h.object.material;
       const chain = [];
-      for (let a = h.object; a && chain.length < 5; a = a.parent) chain.push(a.name || a.type);
-      const n = h.face ? h.face.normal.clone().transformDirection(h.object.matrixWorld) : null;
+      for (let a = h.object; a && chain.length < 5; a = a.parent)
+        chain.push(a.name || a.type);
+      const n = h.face
+        ? h.face.normal.clone().transformDirection(h.object.matrixWorld)
+        : null;
       return {
         d: +h.distance.toFixed(2),
         chain,

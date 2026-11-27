@@ -1,0 +1,59 @@
+{
+  "about": "Situations the voice bank covers. Each line file (ambient.<group>.json, cop.json, shop.json, fillers.json) fills these keys. 'delivery' is the default Fish Audio S2 inline tag put in front of every line of that situation when it is generated (a file may override it per situation with its own 'delivery' map). The runtime picks a line by group + situation, never repeating a recent one.",
+  "ambient": {
+    "greet": { "delivery": "[friendly]", "what": "The player walks up or passes close. A hello in this person's way." },
+    "bye": { "delivery": "", "what": "A conversation ends. A parting line." },
+    "chat": { "delivery": "[casual]", "what": "Ambient chatter overheard: talking to themselves or to a friend, not to the player. Small life details." },
+    "bumped": { "delivery": "[annoyed]", "what": "The player shoulder-bumps them on the sidewalk." },
+    "nearmiss": { "delivery": "[shouting][startled]", "what": "A car (the player) nearly runs them over." },
+    "honked": { "delivery": "[irritated]", "what": "The player honks at them." },
+    "carjacked": { "delivery": "[shouting][panicked]", "what": "The player drags them out of their own car and takes it." },
+    "gun": { "delivery": "[scared]", "what": "The player points a gun at them." },
+    "gunfire": { "delivery": "[panicked][shouting]", "what": "Shots go off nearby. Panic, running, warning others." },
+    "crash": { "delivery": "[shocked]", "what": "They see a car crash happen in front of them." },
+    "hit": { "delivery": "[pained][angry]", "what": "The player punches or shoves them. Short pain or anger." },
+    "insulted": { "delivery": "[offended]", "what": "The player insulted them in conversation." },
+    "complimented": { "delivery": "[pleased]", "what": "The player complimented them." },
+    "area": { "delivery": "[casual]", "what": "Asked about the neighborhood. Generic local color that fits where this group lives; no real street or business names." },
+    "rain": { "delivery": "[casual]", "what": "It starts raining or is pouring. A comment." },
+    "heat": { "delivery": "[tired]", "what": "A brutally hot, humid day. A comment." },
+    "morning": { "delivery": "[sleepy]", "what": "Early morning: a mutter or a greeting." },
+    "night": { "delivery": "[calm]", "what": "Late at night: a mutter or a wary greeting." },
+    "phone": { "delivery": "[casual]", "what": "One side of a phone call they are on, overheard." },
+    "police": { "delivery": "[nervous]", "what": "Sirens or cops show up near them (the player is wanted)." },
+    "stare": { "delivery": "[uneasy]", "what": "The player keeps following or staring at them." }
+  },
+  "cop": {
+    "spotted": { "delivery": "[shouting][commanding]", "what": "The officer spots the wanted player." },
+    "freeze": { "delivery": "[shouting][commanding]", "what": "Stop / freeze / hands up commands." },
+    "chase": { "delivery": "[shouting][out of breath]", "what": "Running after the player on foot or calling the chase." },
+    "lost": { "delivery": "[frustrated]", "what": "Lost sight of the suspect." },
+    "arrest": { "delivery": "[firm]", "what": "Cuffing, reading rights, arrest procedure." },
+    "radio": { "delivery": "[radio voice][calm]", "what": "Calls into the radio: units, descriptions, codes (made-up codes are fine)." },
+    "shotat": { "delivery": "[shouting][alarmed]", "what": "The officer is being shot at." },
+    "gun": { "delivery": "[shouting][commanding]", "what": "The player aims a gun at the officer." },
+    "traffic": { "delivery": "[firm][polite]", "what": "A traffic stop: license, registration, speed." },
+    "warn": { "delivery": "[firm]", "what": "Warnings to a civilian: move along, step back, do not interfere." },
+    "greet": { "delivery": "[neutral]", "what": "The player says hi to a calm officer." },
+    "bumped": { "delivery": "[stern]", "what": "The player bumps into the officer." },
+    "insulted": { "delivery": "[stern]", "what": "The player insults the officer." },
+    "idle": { "delivery": "[casual]", "what": "Idle chatter between officers or to themselves on patrol." },
+    "down": { "delivery": "[shouting][urgent]", "what": "Officer down / backup needed." }
+  },
+  "shop": {
+    "welcome": { "delivery": "[friendly]", "what": "The player walks into the shop." },
+    "browse": { "delivery": "[casual]", "what": "The player is browsing; a helpful or impatient nudge." },
+    "ringup": { "delivery": "[friendly]", "what": "Ringing up a purchase, card or cash, bag?" },
+    "thanks": { "delivery": "[friendly]", "what": "After paying." },
+    "nomoney": { "delivery": "[unimpressed]", "what": "The player can't pay." },
+    "robbed": { "delivery": "[scared][shaky]", "what": "The player points a gun to rob the register; the clerk complies." },
+    "defiant": { "delivery": "[angry]", "what": "A clerk who does not scare easily during a robbery attempt." },
+    "afterrob": { "delivery": "[shaken]", "what": "After the robber leaves: calling for help, shaken." },
+    "closing": { "delivery": "[tired]", "what": "Closing time, the shop is about to close." },
+    "smalltalk": { "delivery": "[casual]", "what": "Counter small talk with a regular." },
+    "bye": { "delivery": "[friendly]", "what": "The player leaves." }
+  },
+  "filler": {
+    "filler": { "delivery": "", "what": "Instant thinking fillers for smart mode while the live reply is written: 'Hm.', 'Look...', 'Okay, okay.', 'Let me think.' 1 to 5 words, in this group's voice." }
+  }
+}

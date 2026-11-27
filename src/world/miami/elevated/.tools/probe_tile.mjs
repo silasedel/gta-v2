@@ -7,7 +7,8 @@ const require = createRequire(SP + 'hl/node_modules/');
 const puppeteer = require('puppeteer-core');
 const [URL0, TX, TZ] = process.argv.slice(2);
 const browser = await puppeteer.launch({
-  executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  executablePath:
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   headless: 'new',
   pipe: true,
   protocolTimeout: 0,

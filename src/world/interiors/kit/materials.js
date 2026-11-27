@@ -17,7 +17,9 @@ const NO_DIR = LFB.replace(
   '',
 );
 if (NO_DIR === LFB)
-  console.warn('[interiors] could not strip the sun from baked materials (three.js chunk changed)');
+  console.warn(
+    '[interiors] could not strip the sun from baked materials (three.js chunk changed)',
+  );
 const VERT_HEAD =
   'attribute vec3 bk0;\nattribute vec3 bk1;\nattribute vec3 bk2;\nuniform vec3 uBk;\nuniform vec3 uSky;\nvarying vec3 vBk;\n';
 
@@ -99,7 +101,8 @@ export class MatSet {
   // reflection probe captured (kit/probe.js): every material made with { probe: k } now reflects it
   setProbe(tex) {
     for (const m of this.probeMats) {
-      const same = m.envMap && tex && m.envMap.image?.height === tex.image?.height;
+      const same =
+        m.envMap && tex && m.envMap.image?.height === tex.image?.height;
       m.envMap = tex;
       m.envMapIntensity = m.userData.probeK;
       if (!same) m.needsUpdate = true;
@@ -146,9 +149,12 @@ export class MatSet {
     const hex = hexNum(color),
       key = `f:${hex}:${JSON.stringify(o)}`;
     return this._keep(key, () => {
-      const t = surfaceTextures(o.kind || (o.metal > 0.4 ? 'steel' : 'plastic'), {
-        wear: o.wear ?? 0.2,
-      });
+      const t = surfaceTextures(
+        o.kind || (o.metal > 0.4 ? 'steel' : 'plastic'),
+        {
+          wear: o.wear ?? 0.2,
+        },
+      );
       const m = new THREE.MeshStandardMaterial({
         color: hex,
         normalMap: t.normalMap,
@@ -252,10 +258,18 @@ export class MatSet {
   // instanced products: one atlas page, per-instance uv rect (iUv) and per-instance baked light
   items(tex) {
     return this._keep('it:' + tex.id, () =>
-      bakeable(new THREE.MeshStandardMaterial({ map: tex, roughness: 0.5, metalness: 0.0 }), this, {
-        instUv: true,
-        direct: 0.3,
-      }),
+      bakeable(
+        new THREE.MeshStandardMaterial({
+          map: tex,
+          roughness: 0.5,
+          metalness: 0.0,
+        }),
+        this,
+        {
+          instUv: true,
+          direct: 0.3,
+        },
+      ),
     );
   }
   // adopt a foreign material (design-system product part) so it is lit by this interior's bake
@@ -307,7 +321,8 @@ export class MatSet {
   // materials are never merged (their draw order and blending stay per material).
   mergeKey(mat) {
     if (mat.userData.glow) return 'glow';
-    if (!mat.userData.mergeable || !mat.userData.baked || mat.transparent) return null;
+    if (!mat.userData.mergeable || !mat.userData.baked || mat.transparent)
+      return null;
     const id = (t) => (t ? t.id : '-');
     return [
       's',
@@ -334,7 +349,10 @@ export class MatSet {
     return [c.r, c.g, c.b, mat.roughness, mat.metalness];
   }
   _mergedGlow() {
-    const m = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false });
+    const m = new THREE.MeshBasicMaterial({
+      vertexColors: true,
+      toneMapped: false,
+    });
     m.userData.mergeAttr = 'glw';
     m.onBeforeCompile = (sh) => {
       sh.uniforms.uGlw = this.uGlw;
@@ -369,14 +387,21 @@ export class MatSet {
   setLevels(main, accent, sky = 1) {
     this.uBk.value.set(main, accent, sky);
     const ft = performance.now() * 0.001,
-      fl = Math.sin(ft * 41) + Math.sin(ft * 13.7) + Math.sin(ft * 5.3) > 0.9 ? 0.12 : 1;
+      fl =
+        Math.sin(ft * 41) + Math.sin(ft * 13.7) + Math.sin(ft * 5.3) > 0.9
+          ? 0.12
+          : 1;
     this.uGlw.value.set(Math.max(0.02, main), Math.max(0.02, accent), fl);
     for (const g of this.glows)
       g.m.color
         .copy(g.base)
         .multiplyScalar(
           (g.flicker ? fl : 1) *
-            (g.ch === 0 ? Math.max(0.02, main) : g.ch === 1 ? Math.max(0.02, accent) : 1),
+            (g.ch === 0
+              ? Math.max(0.02, main)
+              : g.ch === 1
+                ? Math.max(0.02, accent)
+                : 1),
         );
   }
   dispose() {
@@ -397,11 +422,16 @@ const METAL_VRM = THREE.ShaderChunk.metalnessmap_fragment.replace(
   'float metalnessFactor = vRM.y;',
 );
 if (ROUGH_VRM === THREE.ShaderChunk.roughnessmap_fragment)
-  console.warn('[interiors] merged materials: roughness chunk changed (three.js update)');
+  console.warn(
+    '[interiors] merged materials: roughness chunk changed (three.js update)',
+  );
 function patchVertexRM(sh) {
   sh.vertexShader =
     'attribute vec2 rm;\nvarying vec2 vRM;\n' +
-    sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n\tvRM = rm;');
+    sh.vertexShader.replace(
+      '#include <begin_vertex>',
+      '#include <begin_vertex>\n\tvRM = rm;',
+    );
   sh.fragmentShader =
     'varying vec2 vRM;\n' +
     sh.fragmentShader

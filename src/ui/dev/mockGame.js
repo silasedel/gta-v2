@@ -9,7 +9,12 @@ import * as THREE from 'three';
 import { installMockSystems } from './mockSystems.js';
 
 export async function createMockGame(opts = {}) {
-  const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 100);
+  const camera = new THREE.PerspectiveCamera(
+    62,
+    innerWidth / innerHeight,
+    0.1,
+    100,
+  );
   const _ev = {};
   const held = new Set(),
     just = new Set();
@@ -101,7 +106,9 @@ export async function createMockGame(opts = {}) {
     let miami = null;
     if (world === 'miami' || opts.realMiami !== false) {
       try {
-        const { loadMiamiData } = await import(/* @vite-ignore */ '/src/world/miami/data.js');
+        const { loadMiamiData } = await import(
+          /* @vite-ignore */ '/src/world/miami/data.js'
+        );
         miami = await loadMiamiData(null, { bundle: false });
       } catch (e) {
         console.warn('[mockGame] real Miami data not loaded', e);

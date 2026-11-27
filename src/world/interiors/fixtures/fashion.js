@@ -7,7 +7,14 @@ import { FIXTURES } from '../lighting.js';
 import { venuePalette, venueMats } from './venue.js';
 import '../kit/venueSurfaces.js';
 
-const fab = (ctx, c) => ctx.M.surf('fabric', { c, uvw: 0.35 });
+// c: a color, or { c, c2, plaid } for striped / plaid cloth
+const fab = (ctx, c) =>
+  ctx.M.surf(
+    'fabric',
+    c && c.c
+      ? { c: c.c, c2: c.c2, plaid: c.plaid, uvw: 0.35 }
+      : { c, uvw: 0.35 },
+  );
 // one hanging garment centered on the rail at (x, y = rail, z), facing +z. Shops pass: a draped cloth grid per kind (shirt with
 // sleeves, jacket, dress, pants with the leg split), vertical folds deepening toward the hem, a slight belly, closed side edges;
 // each kind is built once and reused (world-projected fabric uvs come from the material).
@@ -15,10 +22,17 @@ const GARM = new Map();
 function garmentGeo(kind) {
   let g = GARM.get(kind);
   if (g) return g;
-  const L = kind === 'dress' ? 0.95 : kind === 'jacket' ? 0.72 : kind === 'pants' ? 0.9 : 0.66,
-    NY = 6,
-    NU = 6,
-    T = 0.012;
+  const L =
+      kind === 'dress'
+        ? 0.95
+        : kind === 'jacket'
+          ? 0.72
+          : kind === 'pants'
+            ? 0.9
+            : 0.66,
+    NY = 8,
+    NU = 8,
+    T = 0.022; // QA Nov 22: 1.2 cm read as paper cutouts; a body with volume (about 6 cm at the chest)
   const hw = (t) =>
     kind === 'dress'
       ? t < 0.06
@@ -39,16 +53,17 @@ function garmentGeo(kind) {
             : t < 0.5
               ? 0.235
               : 0.19;
-  const gap = (t, u) => kind === 'pants' && t > 0.38 && Math.abs(u) < 0.035 * (0.6 + t);
+  const gap = (t, u) =>
+    kind === 'pants' && t > 0.38 && Math.abs(u) < 0.035 * (0.6 + t);
   const pos = [],
     idx = [],
     ph = kind.length * 1.7;
   const P = (t, f, side) => {
     const w = hw(t),
       u = (f * 2 - 1) * w,
-      fold = 0.007 * Math.sin(u * 34 + ph + t * 2) * (0.3 + 0.7 * t),
+      fold = 0.012 * Math.sin(u * 30 + ph + t * 2) * (0.3 + 0.7 * t),
       belly =
-        0.01 *
+        0.022 *
         Math.cos((f * 2 - 1) * 1.45) *
         (0.4 + 0.6 * Math.sin(Math.PI * Math.min(1, t * 1.3)));
     return [
@@ -95,7 +110,10 @@ function garmentGeo(kind) {
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute(
     'uv',
-    new THREE.Float32BufferAttribute(new Array((pos.length / 3) * 2).fill(0), 2),
+    new THREE.Float32BufferAttribute(
+      new Array((pos.length / 3) * 2).fill(0),
+      2,
+    ),
   );
   g.setIndex(idx);
   g.computeVertexNormals();
@@ -110,8 +128,11 @@ function foldPiece(G, m, x, y, z, ry, sx, sz) {
     z,
     ry,
     () => {
-      G.box(m, 0, 0.016, -0.01, 0.27 * sx, 0.026, 0.22 * sz);
-      G.cyl(m, 0, 0.016, 0.1 * sz, 0.014, 0.27 * sx, { rz: Math.PI / 2, seg: 6 });
+      G.box(m, 0, 0.02, -0.01, 0.27 * sx, 0.036, 0.22 * sz);
+      G.cyl(m, 0, 0.02, 0.1 * sz, 0.019, 0.27 * sx, {
+        rz: Math.PI / 2,
+        seg: 6,
+      });
     },
     y,
   );
@@ -127,7 +148,7 @@ export function foldedStack(ctx, x, y, z, ry, c, n, o = {}) {
       ctx.G,
       k % 3 === 2 ? m2 : m,
       x + R.jit(0.008),
-      y + k * 0.032,
+      y + k * 0.042,
       z + R.jit(0.008),
       ry + R.jit(0.05),
       sx,
@@ -135,7 +156,7 @@ export function foldedStack(ctx, x, y, z, ry, c, n, o = {}) {
     );
   }
 }
-function garment(ctx, x, y, z, ry, c, kind = 'shirt') {
+export function garment(ctx, x, y, z, ry, c, kind = 'shirt') {
   const { G, M } = ctx,
     m = fab(ctx, c),
     hg = M.flat('#c9ccd1', { metal: 0.9, rough: 0.3 }),
@@ -152,7 +173,19 @@ function garment(ctx, x, y, z, ry, c, kind = 'shirt') {
       );
       G.box(hg, 0, -0.04, 0, 0.004, 0.004, sh - 0.02);
       G.add(m, garmentGeo(kind), null);
-      if (kind === 'shirt' || kind === 'jacket') G.box(m, 0, -0.065, 0, 0.03, 0.03, 0.12);
+      if (kind === 'shirt' || kind === 'jacket') {
+        G.box(m, 0, -0.065, 0, 0.05, 0.03, 0.12);
+        // sleeves hanging from the shoulders, a touch forward and out (short on shirts, long on jackets)
+        const sl = kind === 'jacket' ? 0.52 : 0.2;
+        const sz = kind === 'jacket' ? 0.255 : 0.235;
+        for (const s of [-1, 1])
+          G.cyl(m, 0.008, -0.09 - sl / 2, s * (sz + 0.012), 0.034, sl, {
+            r2: 0.05,
+            rx: -s * 0.1,
+            rz: 0.06,
+            seg: 8,
+          });
+      }
     },
     y,
   );
@@ -186,7 +219,15 @@ export function garmentRack(ctx, x, z, ry, o = {}) {
       for (let i = 0; i < n; i++) {
         if (R.chance(o.sparse ?? 0.12)) continue;
         const a = (i / n) * 6.283;
-        garment(ctx, Math.cos(a) * r, h, Math.sin(a) * r, -a, R.pick(cols), R.pick(kinds));
+        garment(
+          ctx,
+          Math.cos(a) * r,
+          h,
+          Math.sin(a) * r,
+          -a,
+          R.pick(cols),
+          R.pick(kinds),
+        );
       }
       ctx.solid(-r - 0.25, 0, -r - 0.25, r + 0.25, h, r + 0.25, { occ: false });
       ctx.shadow(0, 0, 2 * r + 0.5, 2 * r + 0.5);
@@ -198,12 +239,21 @@ export function garmentRack(ctx, x, z, ry, o = {}) {
       }
       for (let u = -L / 2 + 0.06; u < L / 2 - 0.04; u += o.pitch || 0.075) {
         if (R.chance(o.sparse ?? 0.1)) continue;
-        garment(ctx, u, h, R.jit(0.01), Math.PI / 2 + R.jit(0.08), R.pick(cols), R.pick(kinds));
+        garment(
+          ctx,
+          u,
+          h,
+          R.jit(0.01),
+          Math.PI / 2 + R.jit(0.08),
+          R.pick(cols),
+          R.pick(kinds),
+        );
       }
       ctx.solid(-L / 2, 0, -0.28, L / 2, h, 0.28, { occ: false });
       ctx.shadow(0, 0, L, 0.55);
     }
-    for (let k = 0; k < 2; k++) ctx.poi('browse', R.jit(0.3), 0.75, Math.PI, {});
+    for (let k = 0; k < 2; k++)
+      ctx.poi('browse', R.jit(0.3), 0.75, Math.PI, {});
   });
 }
 // wall bay (local z = 0 is the wall): back panel, two face-out bars with garments, a shelf of folded stacks, a lit header
@@ -216,19 +266,35 @@ export function wallBay(ctx, x, z, ry, o = {}) {
     metal =
       o.metal === 'brass'
         ? venueMats(ctx, pal).brass
-        : M.flat(o.metal === 'black' ? '#141416' : '#c9ccd1', { metal: 0.9, rough: 0.25 });
+        : M.flat(o.metal === 'black' ? '#141416' : '#c9ccd1', {
+            metal: 0.9,
+            rough: 0.25,
+          });
   G.at(x, z, ry, () => {
     G.plane(panel, 0, 1.35, 0.012, L, 2.5, { step: 0.4 });
-    G.box(M.flat(pal.dark, { rough: 0.5 }), 0, 2.66, 0.08, L + 0.04, 0.14, 0.16);
+    G.box(
+      M.flat(pal.dark, { rough: 0.5 }),
+      0,
+      2.66,
+      0.08,
+      L + 0.04,
+      0.14,
+      0.16,
+    );
     if (o.led)
-      FIXTURES.led(ctx, [-L / 2 + 0.05, 2.58, 0.14], [L / 2 - 0.05, 2.58, 0.14], {
-        color: o.led,
-        k: 1.1,
-        glow: 2.2,
-        w: 0.01,
-        d: [0, -1, 0.25],
-        every: 0.6,
-      });
+      FIXTURES.led(
+        ctx,
+        [-L / 2 + 0.05, 2.58, 0.14],
+        [L / 2 - 0.05, 2.58, 0.14],
+        {
+          color: o.led,
+          k: 1.1,
+          glow: 2.2,
+          w: 0.01,
+          d: [0, -1, 0.25],
+          every: 0.6,
+        },
+      );
     for (const [bx, by] of [
       [-L / 4, 1.85],
       [L / 4, 1.85],
@@ -324,7 +390,8 @@ export function mannequin(ctx, x, z, ry, o = {}) {
       0,
       { seg: 16, sz: 0.7 },
     );
-    for (const s of [-1, 1]) G.cyl(top, s * 0.2, 1.4, 0, 0.045, 0.32, { rz: s * 0.25, seg: 8 });
+    for (const s of [-1, 1])
+      G.cyl(top, s * 0.2, 1.4, 0, 0.045, 0.32, { rz: s * 0.25, seg: 8 });
     G.cyl(skin, 0, 1.69, 0, 0.04, 0.1, { seg: 8 });
     G.sphere(skin, 0, 1.83, 0, 0.1, { seg: 12, sy: 1.25 });
     ctx.solid(-0.22, 0, -0.22, 0.22, 1.9, 0.22, { occ: false });
@@ -350,7 +417,10 @@ export function fittingRooms(ctx, x, z, ry, o = {}) {
       const cx = -W / 2 + (i + 0.5) * 1.05;
       G.cyl(rail, cx, 2.15, 1.18, 0.01, 1.0, { rz: Math.PI / 2, seg: 6 });
       G.plane(cur, cx - 0.12, 1.1, 1.17, 0.75, 2.05, { step: 0.3 });
-      G.plane(cur, cx - 0.12, 1.1, 1.165, 0.75, 2.05, { ry: Math.PI, step: 0.3 });
+      G.plane(cur, cx - 0.12, 1.1, 1.165, 0.75, 2.05, {
+        ry: Math.PI,
+        step: 0.3,
+      });
       G.plane(
         M.flat('#cfd6dc', { metal: 0.95, rough: 0.04, probe: 1.3 }),
         cx,
@@ -413,14 +483,19 @@ export function sneakerWall(ctx, x, z, ry, o = {}) {
     for (let r = 0; r < rows; r++) {
       const y = 0.45 + r * 0.34;
       G.box(shelf, 0, y, 0.15, L - 0.06, 0.02, 0.26);
-      FIXTURES.led(ctx, [-L / 2 + 0.05, y - 0.015, 0.27], [L / 2 - 0.05, y - 0.015, 0.27], {
-        color: o.led || '#eaf6ff',
-        k: 0.45,
-        glow: 2.2,
-        w: 0.008,
-        d: [0, -1, 0.1],
-        every: 1.2,
-      });
+      FIXTURES.led(
+        ctx,
+        [-L / 2 + 0.05, y - 0.015, 0.27],
+        [L / 2 - 0.05, y - 0.015, 0.27],
+        {
+          color: o.led || '#eaf6ff',
+          k: 0.45,
+          glow: 2.2,
+          w: 0.008,
+          d: [0, -1, 0.1],
+          every: 1.2,
+        },
+      );
       for (let u = -L / 2 + 0.18; u < L / 2 - 0.12; u += 0.3) {
         if (R.chance(0.08)) continue;
         const c = R.pick(cols),

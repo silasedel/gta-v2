@@ -3,18 +3,28 @@
 // guide-sign destination is reachable down the signed branch. Writes docs/v2/shots/keys-sign/guide_check.json.
 import fs from 'node:fs';
 import { planSigns, verifyGuides } from '../plan.js';
-const rg = JSON.parse(fs.readFileSync('public/assets/miami/roadgraph.json', 'utf8')),
+const rg = JSON.parse(
+    fs.readFileSync('public/assets/miami/roadgraph.json', 'utf8'),
+  ),
   Q = 1 / (rg.q || 10);
 const nodes = [];
 for (let k = 0; k < rg.nodes.length / 2; k++)
-  nodes.push({ id: k, x: rg.nodes[2 * k] * Q, z: rg.nodes[2 * k + 1] * Q, edges: [] });
+  nodes.push({
+    id: k,
+    x: rg.nodes[2 * k] * Q,
+    z: rg.nodes[2 * k + 1] * Q,
+    edges: [],
+  });
 const edges = rg.edges.map((r, id) => {
   const n = r.p.length / 2,
     pts = [],
     cum = new Float32Array(n);
   for (let i = 0; i < n; i++) {
     pts.push([r.p[2 * i] * Q, r.p[2 * i + 1] * Q]);
-    if (i) cum[i] = cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    if (i)
+      cum[i] =
+        cum[i - 1] +
+        Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
   }
   const e = {
     id,
@@ -37,27 +47,25 @@ const edges = rg.edges.map((r, id) => {
 const G = { nodes, edges },
   plan = planSigns(G, {}),
   v = verifyGuides(G, plan);
-const sample = plan.guides
-  .slice(0, 400)
-  .map((g) => ({
-    id: g.id,
-    route: g.route,
-    at: [Math.round(g.x), Math.round(g.z)],
-    type: g.type,
-    panels: g.panels.map(
-      (p) =>
-        (p.exit ? 'EXIT ' + p.exit + ': ' : '') +
-        p.routes.map((r) => r.type + '-' + r.num).join(' ') +
-        ' ' +
-        (p.cardinal || '') +
-        ' ' +
-        p.lines.join(' / ') +
-        ' [' +
-        p.arrow +
-        (p.exitOnly ? ', EXIT ONLY' : '') +
-        ']',
-    ),
-  }));
+const sample = plan.guides.slice(0, 400).map((g) => ({
+  id: g.id,
+  route: g.route,
+  at: [Math.round(g.x), Math.round(g.z)],
+  type: g.type,
+  panels: g.panels.map(
+    (p) =>
+      (p.exit ? 'EXIT ' + p.exit + ': ' : '') +
+      p.routes.map((r) => r.type + '-' + r.num).join(' ') +
+      ' ' +
+      (p.cardinal || '') +
+      ' ' +
+      p.lines.join(' / ') +
+      ' [' +
+      p.arrow +
+      (p.exitOnly ? ', EXIT ONLY' : '') +
+      ']',
+  ),
+}));
 fs.mkdirSync('docs/v2/shots/keys-sign', { recursive: true });
 fs.writeFileSync(
   'docs/v2/shots/keys-sign/guide_check.json',
@@ -98,7 +106,11 @@ for (const n of [0, 500, 1500, 2500, 3200]) {
       Math.round(b.z),
       b.signs
         .map(
-          (s) => [s.label.pre, s.label.main, s.label.suf, s.block].join(' ') + ' <' + s.name + '>',
+          (s) =>
+            [s.label.pre, s.label.main, s.label.suf, s.block].join(' ') +
+            ' <' +
+            s.name +
+            '>',
         )
         .join('  x  '),
     );

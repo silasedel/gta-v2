@@ -53,13 +53,20 @@ export function build(ctx) {
       h = top - bot,
       rr = P.pileR * (0.94 + r() * 0.12);
     const tone = kit.vary(C.pile, r, 0.12);
-    B.box(PW, 0.2, h, 0.2, M(x, bot + h / 2, z, lean, (r() - 0.5) * 0.06, lean * 0.5), {
-      grain: 1,
-      color: kit.vary(0xc9c2b0, r, 0.05),
-      wear: [1.0, 0.84 + r() * 0.12],
-      bevel: 0.012,
-      rand: r,
-    });
+    B.box(
+      PW,
+      0.2,
+      h,
+      0.2,
+      M(x, bot + h / 2, z, lean, (r() - 0.5) * 0.06, lean * 0.5),
+      {
+        grain: 1,
+        color: kit.vary(0xc9c2b0, r, 0.05),
+        wear: [1.0, 0.84 + r() * 0.12],
+        bevel: 0.012,
+        rand: r,
+      },
+    );
     B.box(W, 0.212, 0.62, 0.212, M(x, 0.36, z, lean, 0, 0), {
       grain: 1,
       color: kit.vary(0x4c5438, r, 0.12),
@@ -76,8 +83,20 @@ export function build(ctx) {
       fs,
       fh + 0.3,
       fs,
-      M(x + (r() - 0.5) * 0.03, fh / 2 - 0.15, z + (r() - 0.5) * 0.03, 0, (r() - 0.5) * 0.12, 0),
-      { bevel: 0.025, color: kit.vary(0xcfc9ba, r, 0.08), wear: 0.8, shade: [0.72, 1] },
+      M(
+        x + (r() - 0.5) * 0.03,
+        fh / 2 - 0.15,
+        z + (r() - 0.5) * 0.03,
+        0,
+        (r() - 0.5) * 0.12,
+        0,
+      ),
+      {
+        bevel: 0.025,
+        color: kit.vary(0xcfc9ba, r, 0.08),
+        wear: 0.8,
+        shade: [0.72, 1],
+      },
     );
     col.cyl(x, 1.2, z, rr + 0.02, 2.5, { tag: 'pile' });
     col.box(x, fh / 2, z, fs, fh, fs, { tag: 'footing' });
@@ -104,14 +123,21 @@ export function build(ctx) {
       for (const xe of [...joints, L.x1]) {
         const len = xe - x;
         if (len > 0.05)
-          B.box(W, len - 0.004, gir.d, gir.t, M(x + len / 2, girBot + gir.d / 2, z), {
-            grain: 0,
-            color: dark(),
-            wear: 0.55,
-            bevel: 0.004,
-            rand: r,
-            shade: [0.8, 1],
-          });
+          B.box(
+            W,
+            len - 0.004,
+            gir.d,
+            gir.t,
+            M(x + len / 2, girBot + gir.d / 2, z),
+            {
+              grain: 0,
+              color: dark(),
+              wear: 0.55,
+              bevel: 0.004,
+              rand: r,
+              shade: [0.8, 1],
+            },
+          );
         x = xe;
       }
     }
@@ -183,14 +209,21 @@ export function build(ctx) {
         [3.95, 1],
       ]) {
         const xm = (jx[i - 1] + x) / 2;
-        if ((xm > 2.0 && bz > 4.3) || (xm > -6.4 && xm < -0.8 && bz > 2.8)) continue;
+        if ((xm > 2.0 && bz > 4.3) || (xm > -6.4 && xm < -0.8 && bz > 2.8))
+          continue;
         B.box(
           W,
           J.oc - J.t - 0.006,
           J.d - 0.02,
           J.t,
           M(xm, joistBot + J.d / 2 + 0.008, bz + ((i + k) % 2 ? 0.03 : -0.03)),
-          { grain: 0, color: kit.vary(C.deckDark, r, 0.12), wear: 0.3, bevel: 0.003, rand: r },
+          {
+            grain: 0,
+            color: kit.vary(C.deckDark, r, 0.12),
+            wear: 0.3,
+            bevel: 0.003,
+            rand: r,
+          },
         );
       }
   }
@@ -240,17 +273,28 @@ export function build(ctx) {
       for (let z = R.z0; z < R.z1 - 0.01; z += 2.44) {
         const sx = Math.min(1.22, R.x1 - x),
           sz = Math.min(2.44, R.z1 - z);
-        B.box(PLY, sx - 0.004, 0.019, sz - 0.004, M(x + sx / 2, joistTop + 0.0095, z + sz / 2), {
-          color: kit.vary(0x8f7d62, r, 0.14),
-          wear: 0.9,
-          skip: 'py',
-          rand: r,
-        });
+        B.box(
+          PLY,
+          sx - 0.004,
+          0.019,
+          sz - 0.004,
+          M(x + sx / 2, joistTop + 0.0095, z + sz / 2),
+          {
+            color: kit.vary(0x8f7d62, r, 0.14),
+            wear: 0.9,
+            skip: 'py',
+            rand: r,
+          },
+        );
       }
 
   // ---------- deck boards (east-west), screws at every joist ----------
   const pitch = db.w + db.gap,
-    snap = (x) => -8.6 + 0.045 + J.t / 2 + Math.round((x + 8.6 - 0.045 - J.t / 2) / J.oc) * J.oc;
+    snap = (x) =>
+      -8.6 +
+      0.045 +
+      J.t / 2 +
+      Math.round((x + 8.6 - 0.045 - J.t / 2) / J.oc) * J.oc;
   const deckRow = (z, x0, x1) => {
     let x = x0;
     while (x < x1 - 0.01) {
@@ -273,12 +317,24 @@ export function build(ctx) {
           (r() - 0.5) * 0.0015,
           0,
         ),
-        { grain: 0, color: tone, wear: fresh ? 0.1 : 0.35 + r() * 0.5, bevel: 0.0045, rand: r },
+        {
+          grain: 0,
+          color: tone,
+          wear: fresh ? 0.1 : 0.35 + r() * 0.5,
+          bevel: 0.0045,
+          rand: r,
+        },
       );
       for (const xj of jx)
         if (xj > x + 0.03 && xj < xe - 0.03 && r() > 0.02)
           for (const dz of [-0.04, 0.04])
-            screws.push(M(xj + (r() - 0.5) * 0.012, F + 0.0008, z + dz + (r() - 0.5) * 0.008));
+            screws.push(
+              M(
+                xj + (r() - 0.5) * 0.012,
+                F + 0.0008,
+                z + dz + (r() - 0.5) * 0.008,
+              ),
+            );
       x = xe;
     }
   };
@@ -292,11 +348,23 @@ export function build(ctx) {
     }
   }
   // platform colliders (deck and floor slab), surface tags for footsteps
-  col.box(-1.0, F - 0.16, -4.8, 15.2, 0.32, 3.2, { tag: 'deck', surface: 'wood' });
-  col.box(-7.5, F - 0.16, 1.0, 2.2, 0.32, 8.4, { tag: 'deck', surface: 'wood' });
+  col.box(-1.0, F - 0.16, -4.8, 15.2, 0.32, 3.2, {
+    tag: 'deck',
+    surface: 'wood',
+  });
+  col.box(-7.5, F - 0.16, 1.0, 2.2, 0.32, 8.4, {
+    tag: 'deck',
+    surface: 'wood',
+  });
   col.box(0.6, F - 0.16, 4.0, 2.8, 0.32, 2.4, { tag: 'deck', surface: 'wood' });
-  col.box(-2.2, F - 0.16, -0.2, 8.4, 0.32, 6.0, { tag: 'floor', surface: 'wood' });
-  col.box(4.3, F - 0.16, 0.6, 4.6, 0.32, 7.6, { tag: 'floor', surface: 'wood' });
+  col.box(-2.2, F - 0.16, -0.2, 8.4, 0.32, 6.0, {
+    tag: 'floor',
+    surface: 'wood',
+  });
+  col.box(4.3, F - 0.16, 0.6, 4.6, 0.32, 7.6, {
+    tag: 'floor',
+    surface: 'wood',
+  });
 
   // ---------- cross-bracing (2x8 X-braces bolted to the pile faces) and knee braces ----------
   const xbrace = (x0, z0, x1, z1) => {
@@ -353,7 +421,11 @@ export function build(ctx) {
   brace(-3.6, -3.2, -0.8, -3.2); // back of the middle carport bay
   const knee = (px, pz, dx, dz) => {
     // 4x4 knee brace from the pile up to the girder / joists
-    const a = [px + dx * (P.pileR - 0.01), girBot - 0.78, pz + dz * (P.pileR - 0.01)],
+    const a = [
+        px + dx * (P.pileR - 0.01),
+        girBot - 0.78,
+        pz + dz * (P.pileR - 0.01),
+      ],
       b = [px + dx * 0.86, girBot + 0.02, pz + dz * 0.86];
     B.strut(W, a, b, 0.088, 0.088, {
       color: kit.vary(kit.mul(C.pile, 1.05), r, 0.1),
@@ -397,7 +469,11 @@ export function build(ctx) {
       uz = (bz - az) / len,
       ry = Math.atan2(-uz, ux),
       n = Math.max(1, Math.round(len / 1.55));
-    const at = (t, y, o2 = 0) => [ax + ux * t - uz * o2, y, az + uz * t + ux * o2];
+    const at = (t, y, o2 = 0) => [
+      ax + ux * t - uz * o2,
+      y,
+      az + uz * t + ux * o2,
+    ];
     for (let i = 0; i <= n; i++) {
       if ((i === 0 && o.noStart) || (i === n && o.noEnd)) continue;
       const p = at((len * i) / n, 0);
@@ -406,12 +482,26 @@ export function build(ctx) {
         R.post,
         R.h + 0.06,
         R.post,
-        M(p[0], F + (R.h + 0.06) / 2 - 0.02, p[2], 0, ry + (r() - 0.5) * 0.02, (r() - 0.5) * 0.012),
+        M(
+          p[0],
+          F + (R.h + 0.06) / 2 - 0.02,
+          p[2],
+          0,
+          ry + (r() - 0.5) * 0.02,
+          (r() - 0.5) * 0.012,
+        ),
         { grain: 1, ...trim() },
       );
-      B.box(PW, R.post + 0.03, 0.02, R.post + 0.03, M(p[0], F + R.h + 0.05, p[2], 0, ry, 0), {
-        ...trim(0.6),
-      }); // little post cap
+      B.box(
+        PW,
+        R.post + 0.03,
+        0.02,
+        R.post + 0.03,
+        M(p[0], F + R.h + 0.05, p[2], 0, ry, 0),
+        {
+          ...trim(0.6),
+        },
+      ); // little post cap
     }
     for (let i = 0; i < n; i++) {
       const t0 = (len * i) / n + R.post / 2,
@@ -420,10 +510,17 @@ export function build(ctx) {
         l = t1 - t0,
         sag = (r() - 0.5) * 0.006;
       const pm = at(tm, 0);
-      B.box(PW, l, 0.089, 0.038, M(pm[0], railY - 0.065 + sag, pm[2], 0, ry, 0), {
-        grain: 0,
-        ...trim(),
-      }); // sub-rail
+      B.box(
+        PW,
+        l,
+        0.089,
+        0.038,
+        M(pm[0], railY - 0.065 + sag, pm[2], 0, ry, 0),
+        {
+          grain: 0,
+          ...trim(),
+        },
+      ); // sub-rail
       B.box(PW, l, 0.038, 0.089, M(pm[0], F + 0.105, pm[2], 0, ry, 0), {
         grain: 0,
         ...trim(0.55 + r() * 0.3),
@@ -440,9 +537,22 @@ export function build(ctx) {
           R.bal,
           h,
           R.bal,
-          M(p[0], F + 0.124 + h / 2, p[2], (r() - 0.5) * 0.02, ry, (r() - 0.5) * 0.02),
+          M(
+            p[0],
+            F + 0.124 + h / 2,
+            p[2],
+            (r() - 0.5) * 0.02,
+            ry,
+            (r() - 0.5) * 0.02,
+          ),
           swap
-            ? { grain: 1, color: kit.vary(0xc9b48a, r, 0.06), wear: 0.15, bevel: 0.003, rand: r }
+            ? {
+                grain: 1,
+                color: kit.vary(0xc9b48a, r, 0.06),
+                wear: 0.15,
+                bevel: 0.003,
+                rand: r,
+              }
             : { grain: 1, ...trim(), bevel: 0.003 },
         );
       }
@@ -452,13 +562,23 @@ export function build(ctx) {
     for (let i = 0; i < nc; i++) {
       const pm = at((len * (i + 0.5)) / nc, 0),
         l = len / nc - 0.003 + (i === 0 && o.capStart ? o.capStart : 0);
-      B.box(PW, l + (o.capExtra || 0), 0.038, 0.14, M(pm[0], railY, pm[2], 0, ry, 0), {
-        grain: 0,
-        ...trim(0.5 + r() * 0.3),
-        bevel: 0.006,
-      });
+      B.box(
+        PW,
+        l + (o.capExtra || 0),
+        0.038,
+        0.14,
+        M(pm[0], railY, pm[2], 0, ry, 0),
+        {
+          grain: 0,
+          ...trim(0.5 + r() * 0.3),
+          bevel: 0.006,
+        },
+      );
     }
-    col.box((ax + bx) / 2, F + 0.56, (az + bz) / 2, len, 1.12, 0.1, { ry, tag: 'rail' });
+    col.box((ax + bx) / 2, F + 0.56, (az + bz) / 2, len, 1.12, 0.1, {
+      ry,
+      tag: 'rail',
+    });
   };
   const e = 0.07; // rail centerline inset from the deck edge
   railRun(-8.6 + e, -6.4 + e, 4.7, -6.4 + e);
@@ -479,7 +599,16 @@ export function build(ctx) {
     TR = { grain: 0, bevel: 0.006 };
   // one straight flight. o: { x, z, y: top nosing position (center of the flight width), dir: [dx, dz] downhill, n: treads, w: width, rails: 'both'|'left'|'right' }
   const flight = (o) => {
-    (ctx.stairs ||= []).push({ x: o.x, z: o.z, y: o.y, dir: o.dir, n: o.n, w: o.w, rise, run }); // player foot IK (game.nicoHouse.stairs, world space via nicoHouse.v2.js)
+    (ctx.stairs ||= []).push({
+      x: o.x,
+      z: o.z,
+      y: o.y,
+      dir: o.dir,
+      n: o.n,
+      w: o.w,
+      rise,
+      run,
+    }); // player foot IK (game.nicoHouse.stairs, world space via nicoHouse.v2.js)
     const [dx, dz] = o.dir,
       px = -dz,
       pz = dx,
@@ -487,7 +616,11 @@ export function build(ctx) {
       ry = Math.atan2(-dz, dx),
       total = n * run,
       drop = (n + 1) * rise;
-    const at = (t, y, s = 0) => [o.x + dx * t + px * s, y, o.z + dz * t + pz * s];
+    const at = (t, y, s = 0) => [
+      o.x + dx * t + px * s,
+      y,
+      o.z + dz * t + pz * s,
+    ];
     for (let i = 1; i <= n; i++) {
       const y = o.y - rise * i;
       for (const k of [0, 1]) {
@@ -498,11 +631,21 @@ export function build(ctx) {
           0.038,
           o.w - 0.1,
           M(p[0], p[1] + (r() - 0.5) * 0.003, p[2], 0, ry, (r() - 0.5) * 0.01),
-          { grain: 2, color: gray(0.8 + r() * 0.3), wear: 0.5 + r() * 0.4, bevel: 0.006, rand: r },
+          {
+            grain: 2,
+            color: gray(0.8 + r() * 0.3),
+            wear: 0.5 + r() * 0.4,
+            bevel: 0.006,
+            rand: r,
+          },
         );
       }
       for (const s of [-1, 1]) {
-        const p = at(run * (i - 1) + 0.13, y - 0.038 - 0.035, s * (o.w / 2 - 0.075));
+        const p = at(
+          run * (i - 1) + 0.13,
+          y - 0.038 - 0.035,
+          s * (o.w / 2 - 0.075),
+        );
         B.box(W, 0.24, 0.07, 0.038, M(p[0], p[1], p[2], 0, ry, 0), {
           grain: 0,
           color: dark(),
@@ -518,14 +661,21 @@ export function build(ctx) {
       // solid 2x12 stringers
       const a = at(-0.12, o.y - 0.12, s * (o.w / 2 - 0.022)),
         b = at(total + 0.1, o.y - drop + 0.16, s * (o.w / 2 - 0.022));
-      B.strut(W, a, b, 0.045, 0.286, { color: gray(0.85), wear: 0.7, bevel: 0.005, rand: r });
+      B.strut(W, a, b, 0.045, 0.286, {
+        color: gray(0.85),
+        wear: 0.7,
+        bevel: 0.005,
+        rand: r,
+      });
     }
     // walking ramp through the tread nosings + side guards
     const mid = at(
       (total + run) / 2 - 0.1 * Math.sin(slope),
       o.y - drop / 2 - 0.1 * Math.cos(slope),
     );
-    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, -slope, 'YXZ'));
+    const q = new THREE.Quaternion().setFromEuler(
+      new THREE.Euler(0, ry, -slope, 'YXZ'),
+    );
     ctx.colliders.push({
       shape: 'box',
       p: mid,
@@ -537,14 +687,26 @@ export function build(ctx) {
     });
     // sloped rails with vertical balusters
     for (const s of [-1, 1]) {
-      if ((o.rails === 'left' && s > 0) || (o.rails === 'right' && s < 0)) continue;
+      if ((o.rails === 'left' && s > 0) || (o.rails === 'right' && s < 0))
+        continue;
       const off = s * (o.w / 2 + 0.03),
         top = at(o.t0 ?? 0.02, o.y + R.h, off),
         bot = at(total + run - 0.06, o.y - drop + R.h, off);
-      B.strut(PW, top, bot, 0.14, 0.038, { ...trim(0.5), bevel: 0.006, extra: 0.06 });
-      B.strut(PW, [top[0], top[1] - 0.07, top[2]], [bot[0], bot[1] - 0.07, bot[2]], 0.038, 0.089, {
-        ...trim(),
+      B.strut(PW, top, bot, 0.14, 0.038, {
+        ...trim(0.5),
+        bevel: 0.006,
+        extra: 0.06,
       });
+      B.strut(
+        PW,
+        [top[0], top[1] - 0.07, top[2]],
+        [bot[0], bot[1] - 0.07, bot[2]],
+        0.038,
+        0.089,
+        {
+          ...trim(),
+        },
+      );
       B.strut(
         PW,
         [top[0], top[1] - R.h + 0.19, top[2]],
@@ -559,11 +721,18 @@ export function build(ctx) {
           yy = o.y - (t / (total + run)) * drop,
           p = at(t, yy + 0.24 + (R.h - 0.36) / 2, off);
         if (r() < 0.012) continue;
-        B.box(PW, R.bal, R.h - 0.36, R.bal, M(p[0], p[1], p[2], 0, ry, (r() - 0.5) * 0.02), {
-          grain: 1,
-          ...trim(),
-          bevel: 0.003,
-        });
+        B.box(
+          PW,
+          R.bal,
+          R.h - 0.36,
+          R.bal,
+          M(p[0], p[1], p[2], 0, ry, (r() - 0.5) * 0.02),
+          {
+            grain: 1,
+            ...trim(),
+            bevel: 0.003,
+          },
+        );
       }
       const pb = at(total + run - 0.03, 0, off);
       if (o.footPost !== false) {
@@ -629,8 +798,20 @@ export function build(ctx) {
         0.14,
         M(x, top - h / 2, z),
         up
-          ? { grain: 1, color: kit.vary(C.trim, r, 0.03), wear: [0.9, 0.45], bevel: 0.008, rand: r }
-          : { grain: 1, color: kit.vary(C.pile, r, 0.1), wear: 0.7, bevel: 0.008, rand: r },
+          ? {
+              grain: 1,
+              color: kit.vary(C.trim, r, 0.03),
+              wear: [0.9, 0.45],
+              bevel: 0.008,
+              rand: r,
+            }
+          : {
+              grain: 1,
+              color: kit.vary(C.pile, r, 0.1),
+              wear: 0.7,
+              bevel: 0.008,
+              rand: r,
+            },
       );
       B.box(CONC, 0.4, 0.34, 0.4, M(x, 0.02, z, 0, r() * 0.2, 0), {
         bevel: 0.02,
@@ -644,7 +825,15 @@ export function build(ctx) {
   // west stair: flight 1 west from the deck edge, landing, flight 2 south to the yard
   const SW = P.stairW,
     Lw = SW.landing;
-  flight({ x: -8.6, z: (Lw.z0 + Lw.z1) / 2, y: F, dir: [-1, 0], n: 7, w: SW.w, footPost: false });
+  flight({
+    x: -8.6,
+    z: (Lw.z0 + Lw.z1) / 2,
+    y: F,
+    dir: [-1, 0],
+    n: 7,
+    w: SW.w,
+    footPost: false,
+  });
   landing(Lw, Lw.y, {
     posts: [
       [Lw.x0 + 0.07, Lw.z0 + 0.07, true],
@@ -653,7 +842,14 @@ export function build(ctx) {
       [Lw.x1 - 0.07, Lw.z1 - 0.07, true],
     ],
   });
-  flight({ x: (Lw.x0 + Lw.x1) / 2, z: Lw.z1, y: Lw.y, dir: [0, 1], n: 7, w: SW.w });
+  flight({
+    x: (Lw.x0 + Lw.x1) / 2,
+    z: Lw.z1,
+    y: Lw.y,
+    dir: [0, 1],
+    n: 7,
+    w: SW.w,
+  });
   // landing rails (west and north sides) + X brace under the landing
   const lr = (ax, az, bx, bz) => {
     const len = Math.hypot(bx - ax, bz - az),
@@ -665,10 +861,17 @@ export function build(ctx) {
       ...trim(0.55),
       bevel: 0.006,
     });
-    B.box(PW, len - 0.14, 0.089, 0.038, M(mx, Lw.y + R.h - 0.065, mz, 0, ry, 0), {
-      grain: 0,
-      ...trim(),
-    });
+    B.box(
+      PW,
+      len - 0.14,
+      0.089,
+      0.038,
+      M(mx, Lw.y + R.h - 0.065, mz, 0, ry, 0),
+      {
+        grain: 0,
+        ...trim(),
+      },
+    );
     B.box(PW, len - 0.14, 0.038, 0.089, M(mx, Lw.y + 0.105, mz, 0, ry, 0), {
       grain: 0,
       ...trim(0.6),
@@ -713,11 +916,18 @@ export function build(ctx) {
     { color: gray(0.8), wear: 0.7, bevel: 0.004 },
   );
   // concrete pad at the foot of the west stair
-  B.box(CONC, 1.5, 0.12, 0.9, M((Lw.x0 + Lw.x1) / 2, 0.0, Lw.z1 + 8 * run + 0.25, 0, 0.02, 0), {
-    bevel: 0.02,
-    color: 0xc9c3b4,
-    wear: 0.9,
-  });
+  B.box(
+    CONC,
+    1.5,
+    0.12,
+    0.9,
+    M((Lw.x0 + Lw.x1) / 2, 0.0, Lw.z1 + 8 * run + 0.25, 0, 0.02, 0),
+    {
+      bevel: 0.02,
+      color: 0xc9c3b4,
+      wear: 0.9,
+    },
+  );
   // bay-side stair: platform outside the deck edge, one flight running west down to the yard
   const SN = P.stairN,
     T = SN.top;
@@ -727,7 +937,14 @@ export function build(ctx) {
       [T.x0 + 0.07, T.z0 + 0.07, true],
     ],
   });
-  flight({ x: T.x0, z: (T.z0 + T.z1) / 2 - 0.03, y: F, dir: [-1, 0], n: 15, w: SN.w });
+  flight({
+    x: T.x0,
+    z: (T.z0 + T.z1) / 2 - 0.03,
+    y: F,
+    dir: [-1, 0],
+    n: 15,
+    w: SN.w,
+  });
   {
     const y0 = F; // platform rails: north and east sides
     const seg = (ax, az, bx, bz) => {
@@ -740,10 +957,17 @@ export function build(ctx) {
         ...trim(0.55),
         bevel: 0.006,
       });
-      B.box(PW, len - 0.14, 0.089, 0.038, M(mx, y0 + R.h - 0.065, mz, 0, ry, 0), {
-        grain: 0,
-        ...trim(),
-      });
+      B.box(
+        PW,
+        len - 0.14,
+        0.089,
+        0.038,
+        M(mx, y0 + R.h - 0.065, mz, 0, ry, 0),
+        {
+          grain: 0,
+          ...trim(),
+        },
+      );
       B.box(PW, len - 0.14, 0.038, 0.089, M(mx, y0 + 0.105, mz, 0, ry, 0), {
         grain: 0,
         ...trim(0.6),
@@ -756,7 +980,14 @@ export function build(ctx) {
           R.bal,
           R.h - 0.235,
           R.bal,
-          M(mx + Math.cos(ry) * t, y0 + 0.124 + (R.h - 0.235) / 2, mz - Math.sin(ry) * t, 0, ry, 0),
+          M(
+            mx + Math.cos(ry) * t,
+            y0 + 0.124 + (R.h - 0.235) / 2,
+            mz - Math.sin(ry) * t,
+            0,
+            ry,
+            0,
+          ),
           { grain: 1, ...trim(), bevel: 0.003 },
         );
       }
@@ -765,11 +996,18 @@ export function build(ctx) {
     seg(T.x0 + 0.07, T.z0 + 0.07, T.x1 - 0.07, T.z0 + 0.07);
     seg(T.x1 - 0.07, T.z0 + 0.07, T.x1 - 0.07, T.z1 - 0.02);
     for (const [x, z] of [[T.x0 + 0.5, T.z0 + 0.07]]) {
-      B.strut(W, [T.x0 + 0.07, 0.4, z], [T.x1 - 0.07, F - 0.4, z], 0.038, 0.14, {
-        color: gray(0.8),
-        wear: 0.7,
-        bevel: 0.004,
-      });
+      B.strut(
+        W,
+        [T.x0 + 0.07, 0.4, z],
+        [T.x1 - 0.07, F - 0.4, z],
+        0.038,
+        0.14,
+        {
+          color: gray(0.8),
+          wear: 0.7,
+          bevel: 0.004,
+        },
+      );
     }
   }
   B.box(
@@ -799,7 +1037,11 @@ export function build(ctx) {
     wi.name = 'nh:washers';
     ctx.groups.ext.add(bi, wi);
   }
-  const sm = new THREE.MeshStandardMaterial({ color: 0x3a3028, roughness: 0.7, metalness: 0.6 });
+  const sm = new THREE.MeshStandardMaterial({
+    color: 0x3a3028,
+    roughness: 0.7,
+    metalness: 0.6,
+  });
   const si = kit.instances(screwG, sm, screws, null, { cast: false });
   si.name = 'deckScrews';
   ctx.groups.detail.add(si);

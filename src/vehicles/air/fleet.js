@@ -23,7 +23,13 @@ export const FLEET = {
     mass: { empty: 420, max: 650, typical: 600 },
     crew: 1,
     pax: 1,
-    engine: { type: 'piston', count: 1, powerKW: 100, rotorRpm: 510, sound: 'flat4' },
+    engine: {
+      type: 'piston',
+      count: 1,
+      powerKW: 100,
+      rotorRpm: 510,
+      sound: 'flat4',
+    },
     hard: {
       rotor: [0, 1.55, 0.05],
       rotorR: 3.85,
@@ -76,7 +82,13 @@ export const FLEET = {
     mass: { empty: 1250, max: 2250, typical: 1900 },
     crew: 1,
     pax: 4,
-    engine: { type: 'turbine', count: 1, powerKW: 630, rotorRpm: 390, sound: 'turboshaft' },
+    engine: {
+      type: 'turbine',
+      count: 1,
+      powerKW: 630,
+      rotorRpm: 390,
+      sound: 'turboshaft',
+    },
     hard: {
       rotor: [0, 1.75, 0.05],
       rotorR: 5.35,
@@ -114,7 +126,14 @@ export const FLEET = {
       { name: 'cabinR', side: -1, z: 0.05, seat: 2 },
       { name: 'cabinL', side: 1, z: 0.05, seat: 4 },
     ],
-    perf: { vCruise: 64, vMax: 75, vne: 80, climb: 9, autorotVs: -9.5, autorotIas: 36 },
+    perf: {
+      vCruise: 64,
+      vMax: 75,
+      vne: 80,
+      climb: 9,
+      autorotVs: -9.5,
+      autorotIas: 36,
+    },
     price: 2400000,
   },
   heli_police: {
@@ -127,7 +146,13 @@ export const FLEET = {
     mass: { empty: 1300, max: 2400, typical: 2100 },
     crew: 2,
     pax: 2,
-    engine: { type: 'turbine', count: 1, powerKW: 600, rotorRpm: 400, sound: 'turboshaft' },
+    engine: {
+      type: 'turbine',
+      count: 1,
+      powerKW: 600,
+      rotorRpm: 400,
+      sound: 'turboshaft',
+    },
     hard: {
       rotor: [0, 1.6, 0.05],
       rotorR: 5.1,
@@ -166,7 +191,14 @@ export const FLEET = {
       { name: 'cabinR', side: -1, z: 0.0, seat: 2 },
       { name: 'cabinL', side: 1, z: 0.0, seat: 3 },
     ],
-    perf: { vCruise: 62, vMax: 72, vne: 78, climb: 9.5, autorotVs: -9.5, autorotIas: 35 },
+    perf: {
+      vCruise: 62,
+      vMax: 72,
+      vne: 78,
+      climb: 9.5,
+      autorotVs: -9.5,
+      autorotIas: 35,
+    },
     price: 3100000,
   },
   heli_twin: {
@@ -179,7 +211,13 @@ export const FLEET = {
     mass: { empty: 2700, max: 4600, typical: 4000 },
     crew: 2,
     pax: 6,
-    engine: { type: 'turbine', count: 2, powerKW: 560, rotorRpm: 350, sound: 'turboshaft_twin' },
+    engine: {
+      type: 'turbine',
+      count: 2,
+      powerKW: 560,
+      rotorRpm: 350,
+      sound: 'turboshaft_twin',
+    },
     hard: {
       rotor: [0, 1.85, 0.1],
       rotorR: 6.0,
@@ -218,7 +256,14 @@ export const FLEET = {
       { name: 'cabinR', side: -1, z: 0.0, seat: 2, slide: true },
       { name: 'cabinL', side: 1, z: 0.0, seat: 4, slide: true },
     ],
-    perf: { vCruise: 75, vMax: 86, vne: 90, climb: 11, autorotVs: -10.5, autorotIas: 40 },
+    perf: {
+      vCruise: 75,
+      vMax: 86,
+      vne: 90,
+      climb: 11,
+      autorotVs: -10.5,
+      autorotIas: 40,
+    },
     price: 9800000,
   },
   heli_rescue: {
@@ -231,7 +276,13 @@ export const FLEET = {
     mass: { empty: 3900, max: 6800, typical: 5800 },
     crew: 3,
     pax: 6,
-    engine: { type: 'turbine', count: 2, powerKW: 900, rotorRpm: 290, sound: 'turboshaft_twin' },
+    engine: {
+      type: 'turbine',
+      count: 2,
+      powerKW: 900,
+      rotorRpm: 290,
+      sound: 'turboshaft_twin',
+    },
     hard: {
       rotor: [0, 2.15, 0.1],
       rotorR: 7.3,
@@ -270,7 +321,14 @@ export const FLEET = {
       { name: 'doorL', side: 1, z: 2.5, seat: 1 },
       { name: 'cabinR', side: -1, z: 0.5, seat: 2, slide: true },
     ],
-    perf: { vCruise: 72, vMax: 84, vne: 88, climb: 9, autorotVs: -11, autorotIas: 41 },
+    perf: {
+      vCruise: 72,
+      vMax: 84,
+      vne: 88,
+      climb: 9,
+      autorotVs: -11,
+      autorotIas: 41,
+    },
     price: 0,
   },
   // ------------------------------------------------------------------ PISTON / TURBOPROP PLANES
@@ -284,8 +342,20 @@ export const FLEET = {
     mass: { empty: 770, max: 1110, typical: 1000 },
     crew: 1,
     pax: 3,
-    engine: { type: 'piston', count: 1, powerKW: 134, propRpm: 2700, sound: 'flat4' },
-    hard: { prop: [[0, 0.12, 2.52]], propD: 1.9, propBlades: 2, nose: 2.75, tail: -5.45 },
+    engine: {
+      type: 'piston',
+      count: 1,
+      powerKW: 134,
+      propRpm: 2700,
+      sound: 'flat4',
+    },
+    hard: {
+      prop: [[0, 0.12, 2.52]],
+      propD: 1.9,
+      propBlades: 2,
+      nose: 2.75,
+      tail: -5.45,
+    },
     wing: {
       layout: 'high',
       strut: true,
@@ -351,8 +421,20 @@ export const FLEET = {
     mass: { empty: 980, max: 1450, typical: 1300 },
     crew: 1,
     pax: 3,
-    engine: { type: 'piston', count: 1, powerKW: 230, propRpm: 2700, sound: 'flat6' },
-    hard: { prop: [[0, 0.05, 2.45]], propD: 1.95, propBlades: 3, nose: 2.7, tail: -5.2 },
+    engine: {
+      type: 'piston',
+      count: 1,
+      powerKW: 230,
+      propRpm: 2700,
+      sound: 'flat6',
+    },
+    hard: {
+      prop: [[0, 0.05, 2.45]],
+      propD: 1.95,
+      propBlades: 3,
+      nose: 2.7,
+      tail: -5.2,
+    },
     wing: {
       layout: 'low',
       strut: false,
@@ -415,8 +497,20 @@ export const FLEET = {
     mass: { empty: 520, max: 740, typical: 680 },
     crew: 1,
     pax: 1,
-    engine: { type: 'piston', count: 1, powerKW: 195, propRpm: 2700, sound: 'flat6_aerobatic' },
-    hard: { prop: [[0, 0.0, 1.85]], propD: 1.9, propBlades: 2, nose: 2.2, tail: -3.7 },
+    engine: {
+      type: 'piston',
+      count: 1,
+      powerKW: 195,
+      propRpm: 2700,
+      sound: 'flat6_aerobatic',
+    },
+    hard: {
+      prop: [[0, 0.0, 1.85]],
+      propD: 1.9,
+      propBlades: 2,
+      nose: 2.2,
+      tail: -3.7,
+    },
     wing: {
       layout: 'biplane',
       strut: true,
@@ -446,7 +540,13 @@ export const FLEET = {
       points: [
         { name: 'mainL', p: [0.85, -1.05, 0.55], r: 0.19, brake: true },
         { name: 'mainR', p: [-0.85, -1.05, 0.55], r: 0.19, brake: true },
-        { name: 'tail', p: [0, -0.45, -3.55], r: 0.07, steer: true, castor: true },
+        {
+          name: 'tail',
+          p: [0, -0.45, -3.55],
+          r: 0.07,
+          steer: true,
+          castor: true,
+        },
       ],
     },
     rest: { cgY: 0.93, pitchDeg: 8.3 },
@@ -478,7 +578,13 @@ export const FLEET = {
     mass: { empty: 1650, max: 2500, typical: 2200 },
     crew: 1,
     pax: 5,
-    engine: { type: 'piston', count: 2, powerKW: 230, propRpm: 2700, sound: 'flat6' },
+    engine: {
+      type: 'piston',
+      count: 2,
+      powerKW: 230,
+      propRpm: 2700,
+      sound: 'flat6',
+    },
     hard: {
       prop: [
         [1.85, -0.2, 2.05],
@@ -556,8 +662,20 @@ export const FLEET = {
     mass: { empty: 2150, max: 3600, typical: 3200 },
     crew: 1,
     pax: 7,
-    engine: { type: 'turboprop', count: 1, powerKW: 560, propRpm: 1900, sound: 'turboprop' },
-    hard: { prop: [[0, 0.15, 3.75]], propD: 2.6, propBlades: 3, nose: 4.0, tail: -7.5 },
+    engine: {
+      type: 'turboprop',
+      count: 1,
+      powerKW: 560,
+      propRpm: 1900,
+      sound: 'turboprop',
+    },
+    hard: {
+      prop: [[0, 0.15, 3.75]],
+      propD: 2.6,
+      propBlades: 3,
+      nose: 4.0,
+      tail: -7.5,
+    },
     wing: {
       layout: 'high',
       strut: true,
@@ -644,7 +762,12 @@ export const FLEET = {
     mass: { empty: 5300, max: 8200, typical: 7200 },
     crew: 2,
     pax: 6,
-    engine: { type: 'turbofan', count: 2, thrustKN: 15.6, sound: 'turbofan_small' },
+    engine: {
+      type: 'turbofan',
+      count: 2,
+      thrustKN: 15.6,
+      sound: 'turbofan_small',
+    },
     hard: {
       jets: [
         [1.25, 0.45, -3.2],
@@ -668,7 +791,15 @@ export const FLEET = {
       taper: 0.38,
       winglets: true,
     },
-    tail: { layout: 'T', hArea: 5.6, hArm: 6.6, hY: 2.4, vArea: 5.0, vArm: 6.0, vY: 1.4 },
+    tail: {
+      layout: 'T',
+      hArea: 5.6,
+      hArm: 6.6,
+      hY: 2.4,
+      vArea: 5.0,
+      vArm: 6.0,
+      vY: 1.4,
+    },
     gear: {
       type: 'tricycle',
       retract: true,
@@ -714,7 +845,13 @@ export const FLEET = {
     mass: { empty: 2100, max: 4200, typical: 3000 },
     crew: 1,
     pax: 0,
-    engine: { type: 'turboprop', count: 1, powerKW: 560, propRpm: 2000, sound: 'turboprop' },
+    engine: {
+      type: 'turboprop',
+      count: 1,
+      powerKW: 560,
+      propRpm: 2000,
+      sound: 'turboprop',
+    },
     hard: {
       prop: [[0, 0.1, 4.2]],
       propD: 2.7,
@@ -752,7 +889,13 @@ export const FLEET = {
       points: [
         { name: 'mainL', p: [1.35, -1.75, 1.3], r: 0.33, brake: true },
         { name: 'mainR', p: [-1.35, -1.75, 1.3], r: 0.33, brake: true },
-        { name: 'tail', p: [0, -0.6, -5.6], r: 0.12, steer: true, castor: true },
+        {
+          name: 'tail',
+          p: [0, -0.6, -5.6],
+          r: 0.12,
+          steer: true,
+          castor: true,
+        },
       ],
     },
     rest: { cgY: 1.5, pitchDeg: 9.5 },
@@ -781,7 +924,13 @@ export const FLEET = {
     mass: { empty: 480, max: 800, typical: 700 },
     crew: 1,
     pax: 1,
-    engine: { type: 'piston', count: 1, powerKW: 112, propRpm: 2700, sound: 'flat4' },
+    engine: {
+      type: 'piston',
+      count: 1,
+      powerKW: 112,
+      propRpm: 2700,
+      sound: 'flat4',
+    },
     hard: {
       prop: [[0, 0.0, 1.95]],
       propD: 1.85,
@@ -818,7 +967,13 @@ export const FLEET = {
       points: [
         { name: 'mainL', p: [0.95, -1.15, 0.55], r: 0.26, brake: true },
         { name: 'mainR', p: [-0.95, -1.15, 0.55], r: 0.26, brake: true },
-        { name: 'tail', p: [0, -0.3, -4.35], r: 0.08, steer: true, castor: true },
+        {
+          name: 'tail',
+          p: [0, -0.3, -4.35],
+          r: 0.08,
+          steer: true,
+          castor: true,
+        },
       ],
     },
     rest: { cgY: 0.98, pitchDeg: 9.8 },
@@ -855,10 +1010,22 @@ export const FLEET = {
       envelopeY: 2.6,
       gondola: { top: -4.7, bottom: -6.9, len: 7.5, w: 2.1, z: 1.0 },
     },
-    mass: { empty: 4300, max: 6400, typical: 6200, buoyantLift: 6000, volume: 6800 },
+    mass: {
+      empty: 4300,
+      max: 6400,
+      typical: 6200,
+      buoyantLift: 6000,
+      volume: 6800,
+    },
     crew: 2,
     pax: 6,
-    engine: { type: 'piston', count: 2, powerKW: 160, propRpm: 2500, sound: 'flat6_ducted' },
+    engine: {
+      type: 'piston',
+      count: 2,
+      powerKW: 160,
+      propRpm: 2500,
+      sound: 'flat6_ducted',
+    },
     hard: {
       prop: [
         [2.4, -5.9, -1.0],
@@ -900,11 +1067,22 @@ export const FLEET = {
     name: 'Tradewind 220',
     role: 'Single-aisle twinjet (about 180 seats)',
     category: 'airliner',
-    dims: { length: 38.2, span: 35.9, height: 12.1, fuselageD: 3.95, fuselageY: 0.3 },
+    dims: {
+      length: 38.2,
+      span: 35.9,
+      height: 12.1,
+      fuselageD: 3.95,
+      fuselageY: 0.3,
+    },
     mass: { empty: 42000, max: 78000, typical: 64000 },
     crew: 2,
     pax: 180,
-    engine: { type: 'turbofan', count: 2, thrustKN: 120, sound: 'turbofan_large' },
+    engine: {
+      type: 'turbofan',
+      count: 2,
+      thrustKN: 120,
+      sound: 'turbofan_large',
+    },
     hard: {
       jets: [
         [5.75, -1.75, 2.9],
@@ -942,8 +1120,20 @@ export const FLEET = {
       travel: 0.45,
       points: [
         { name: 'nose', p: [0, -3.35, 14.0], r: 0.38, steer: true, twin: 0.5 },
-        { name: 'mainL', p: [3.8, -3.35, -1.6], r: 0.58, brake: true, twin: 0.9 },
-        { name: 'mainR', p: [-3.8, -3.35, -1.6], r: 0.58, brake: true, twin: 0.9 },
+        {
+          name: 'mainL',
+          p: [3.8, -3.35, -1.6],
+          r: 0.58,
+          brake: true,
+          twin: 0.9,
+        },
+        {
+          name: 'mainR',
+          p: [-3.8, -3.35, -1.6],
+          r: 0.58,
+          brake: true,
+          twin: 0.9,
+        },
       ],
     },
     rest: { cgY: 3.2, pitchDeg: 0 },
@@ -973,11 +1163,22 @@ export const FLEET = {
     name: 'Transoceanic 800',
     role: 'Twin-aisle long-haul twinjet (about 330 seats); freighter variant without windows',
     category: 'airliner',
-    dims: { length: 63.7, span: 60.9, height: 17.0, fuselageD: 5.9, fuselageY: 0.4 },
+    dims: {
+      length: 63.7,
+      span: 60.9,
+      height: 17.0,
+      fuselageD: 5.9,
+      fuselageY: 0.4,
+    },
     mass: { empty: 128000, max: 250000, typical: 190000 },
     crew: 2,
     pax: 330,
-    engine: { type: 'turbofan', count: 2, thrustKN: 330, sound: 'turbofan_large' },
+    engine: {
+      type: 'turbofan',
+      count: 2,
+      thrustKN: 330,
+      sound: 'turbofan_large',
+    },
     hard: {
       jets: [
         [9.7, -2.6, 5.0],
@@ -1000,7 +1201,15 @@ export const FLEET = {
       taper: 0.2,
       rakedTips: true,
     },
-    tail: { layout: 'conventional', hArea: 72, hArm: 28.5, hY: 1.8, vArea: 45, vArm: 27, vY: 7.5 },
+    tail: {
+      layout: 'conventional',
+      hArea: 72,
+      hArm: 28.5,
+      hY: 1.8,
+      vArea: 45,
+      vArm: 27,
+      vY: 7.5,
+    },
     gear: {
       type: 'tricycle',
       retract: true,
@@ -1051,11 +1260,23 @@ export const FLEET = {
     name: 'Conch 48',
     role: 'High-wing twin turboprop regional airliner (48 seats)',
     category: 'airliner',
-    dims: { length: 22.7, span: 24.6, height: 7.6, fuselageD: 2.7, fuselageY: 0.1 },
+    dims: {
+      length: 22.7,
+      span: 24.6,
+      height: 7.6,
+      fuselageD: 2.7,
+      fuselageY: 0.1,
+    },
     mass: { empty: 12500, max: 19000, typical: 17000 },
     crew: 2,
     pax: 48,
-    engine: { type: 'turboprop', count: 2, powerKW: 1800, propRpm: 1200, sound: 'turboprop_large' },
+    engine: {
+      type: 'turboprop',
+      count: 2,
+      powerKW: 1800,
+      propRpm: 1200,
+      sound: 'turboprop_large',
+    },
     hard: {
       prop: [
         [4.05, 0.95, 3.6],
@@ -1077,15 +1298,35 @@ export const FLEET = {
       sweepDeg: 3,
       taper: 0.5,
     },
-    tail: { layout: 'T', hArea: 11.5, hArm: 11.2, hY: 6.1, vArea: 12, vArm: 10.2, vY: 3.6 },
+    tail: {
+      layout: 'T',
+      hArea: 11.5,
+      hArm: 11.2,
+      hY: 6.1,
+      vArea: 12,
+      vArm: 10.2,
+      vY: 3.6,
+    },
     gear: {
       type: 'tricycle',
       retract: true,
       travel: 0.35,
       points: [
         { name: 'nose', p: [0, -2.4, 8.2], r: 0.28, steer: true, twin: 0.4 },
-        { name: 'mainL', p: [2.05, -2.4, -0.9], r: 0.4, brake: true, twin: 0.55 },
-        { name: 'mainR', p: [-2.05, -2.4, -0.9], r: 0.4, brake: true, twin: 0.55 },
+        {
+          name: 'mainL',
+          p: [2.05, -2.4, -0.9],
+          r: 0.4,
+          brake: true,
+          twin: 0.55,
+        },
+        {
+          name: 'mainR',
+          p: [-2.05, -2.4, -0.9],
+          r: 0.4,
+          brake: true,
+          twin: 0.55,
+        },
       ],
     },
     rest: { cgY: 2.3, pitchDeg: 0 },
@@ -1123,7 +1364,11 @@ export const FLYABLE = [
   'plane_banner',
   'blimp',
 ];
-export const AIRLINERS = ['airliner_narrow', 'airliner_wide', 'airliner_regional'];
+export const AIRLINERS = [
+  'airliner_narrow',
+  'airliner_wide',
+  'airliner_regional',
+];
 export const KNOT = KT;
 export const fullName = (key) => {
   const d = FLEET[key];

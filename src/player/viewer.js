@@ -5,7 +5,10 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { preloadCharacters, createCharacter } from './characterModel.js';
 import { texturesReady } from './nico/index.js';
 import { CATALOG, SLOTS } from './wardrobe/outfit.js';
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+const renderer = new THREE.WebGLRenderer({
+  antialias: true,
+  preserveDrawingBuffer: true,
+});
 renderer.setSize(innerWidth, innerHeight);
 renderer.setPixelRatio(Math.min(2, devicePixelRatio));
 renderer.shadowMap.enabled = true;
@@ -30,7 +33,12 @@ const ground = new THREE.Mesh(
 ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 scene.add(ground);
-const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.03, 100);
+const camera = new THREE.PerspectiveCamera(
+  30,
+  innerWidth / innerHeight,
+  0.03,
+  100,
+);
 const controls = new OrbitControls(camera, renderer.domElement);
 const LIGHTS = {
   noon: [0x9fc3e6, [2, 5, 3], 3.2, 1.0],
@@ -139,7 +147,8 @@ for (const s of SLOTS) {
     CATALOG.filter((p) => p.slot === s)
       .map((p) => `<option value="${p.id}">${p.name}</option>`)
       .join('');
-  sel.onchange = () => (sel.value ? nico.outfit?.wear(sel.value) : nico.outfit?.remove(s));
+  sel.onchange = () =>
+    sel.value ? nico.outfit?.wear(sel.value) : nico.outfit?.remove(s);
   ui.appendChild(sel);
 }
 [
@@ -156,7 +165,9 @@ for (const s of SLOTS) {
   }),
 );
 Object.keys(
-  nico.face?.expressions ? Object.fromEntries(nico.face.expressions.map((e) => [e, 1])) : {},
+  nico.face?.expressions
+    ? Object.fromEntries(nico.face.expressions.map((e) => [e, 1]))
+    : {},
 ).forEach((e) => btn(e, () => nico.face.setExpression(e)));
 btn('say', () => nico.face?.say('Hey, welcome to Southline. You need a ride?'));
 setLight('studio');

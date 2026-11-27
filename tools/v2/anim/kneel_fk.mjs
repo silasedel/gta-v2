@@ -3,7 +3,9 @@
 import fs from 'node:fs';
 import * as THREE from 'three';
 import { buildProceduralClips } from '../../../src/player/proceduralClips.js';
-const buf = fs.readFileSync(new URL('../../../public/assets/characters/Xbot.glb', import.meta.url));
+const buf = fs.readFileSync(
+  new URL('../../../public/assets/characters/Xbot.glb', import.meta.url),
+);
 const jlen = buf.readUInt32LE(12);
 const J = JSON.parse(buf.slice(20, 20 + jlen).toString());
 const objs = J.nodes.map((n) => {
@@ -16,7 +18,9 @@ const objs = J.nodes.map((n) => {
   if (n.scale) o.scale.fromArray(n.scale);
   return o;
 });
-J.nodes.forEach((n, i) => (n.children || []).forEach((c) => objs[i].add(objs[c])));
+J.nodes.forEach((n, i) =>
+  (n.children || []).forEach((c) => objs[i].add(objs[c])),
+);
 const root = new THREE.Group();
 J.scenes[0].nodes.forEach((i) => root.add(objs[i]));
 const bones = {};
@@ -24,7 +28,8 @@ objs.forEach((o) => {
   if (o.isBone && !bones[o.name]) bones[o.name] = o;
 });
 const rest = {};
-for (const n in bones) rest[n] = { q: bones[n].quaternion.clone(), p: bones[n].position.clone() };
+for (const n in bones)
+  rest[n] = { q: bones[n].quaternion.clone(), p: bones[n].position.clone() };
 const rig = { root, bones, rest };
 const clips = buildProceduralClips(rig);
 const name = process.argv[2] || 'kneel',

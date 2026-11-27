@@ -25,7 +25,8 @@ const REGIONS = [
   ['Biscayne Bay', 'water', -1500, 2550, 820, 2700],
 ];
 function regionAt(x, z) {
-  for (const r of REGIONS) if (x >= r[2] && x < r[3] && z >= r[4] && z < r[5]) return r;
+  for (const r of REGIONS)
+    if (x >= r[2] && x < r[3] && z >= r[4] && z < r[5]) return r;
   return null;
 }
 
@@ -38,14 +39,17 @@ export async function createMiamiCity(game, opts = {}) {
   try {
     // static path so Vite bundles data.js into production builds (a @vite-ignore URL import 404s after build)
     const mod = await import('./data.js');
-    data = await (mod.loadMiamiData || mod.createMiamiData || mod.default)?.(game);
+    data = await (mod.loadMiamiData || mod.createMiamiData || mod.default)?.(
+      game,
+    );
   } catch (e) {
     console.info(
       '[miami] data.js not available yet, using dev OSM cache provider',
       e?.message || e,
     );
   }
-  if (data && (data.getTile || data.loadTile)) provider = createDataProvider(data);
+  if (data && (data.getTile || data.loadTile))
+    provider = createDataProvider(data);
   else {
     const { loadDevProvider } = await import('./devProvider.js');
     provider = await loadDevProvider(200);
@@ -135,7 +139,10 @@ export async function createMiamiCity(game, opts = {}) {
     }
   };
   const [bench, hydrant, trash] = await Promise.all([
-    loadParts('bench_wooden/painted_wooden_bench_1k.gltf', { scale: 1.3, autoFace: true }),
+    loadParts('bench_wooden/painted_wooden_bench_1k.gltf', {
+      scale: 1.3,
+      autoFace: true,
+    }),
     loadParts('hydrant_lo/hydrant_lo.gltf'),
     loadParts('trash_can_lo/trash_can_lo.gltf', { scale: 1.05 }),
   ]);
@@ -194,7 +201,11 @@ export async function createMiamiCity(game, opts = {}) {
   };
   const CURB_H = data?.curbHeight ?? 0.15;
   const groundAt = data?.groundHeightAt
-    ? (x, z) => Math.max(0, elevated ? data.groundHeightAt(x, z, -50) : data.groundHeightAt(x, z))
+    ? (x, z) =>
+        Math.max(
+          0,
+          elevated ? data.groundHeightAt(x, z, -50) : data.groundHeightAt(x, z),
+        )
     : () => 0; // ground under OSM bridges (ELEVATED owns every deck)
   const onSidewalk = data?.groundHeightAt
     ? (x, z) => Math.abs(data.groundHeightAt(x, z) - CURB_H) < 0.02
@@ -276,7 +287,10 @@ export async function createMiamiCity(game, opts = {}) {
     sh.vertexShader =
       'attribute vec2 aTile;\nvarying vec2 vTile;\n' +
       sh.vertexShader
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvTile = aTile;')
+        .replace(
+          '#include <begin_vertex>',
+          '#include <begin_vertex>\nvTile = aTile;',
+        )
         .replace(
           '#include <project_vertex>',
           `#include <project_vertex>
@@ -320,9 +334,18 @@ export async function createMiamiCity(game, opts = {}) {
       'position',
       new THREE.Float32BufferAttribute([0, 0, 0, 0.01, 0, 0, 0, 0.01, 0], 3),
     );
-    g.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0], 3));
-    g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 0, 1], 2));
-    g.setAttribute('color', new THREE.Float32BufferAttribute([1, 1, 1, 1, 1, 1, 1, 1, 1], 3));
+    g.setAttribute(
+      'normal',
+      new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0], 3),
+    );
+    g.setAttribute(
+      'uv',
+      new THREE.Float32BufferAttribute([0, 0, 1, 0, 0, 1], 2),
+    );
+    g.setAttribute(
+      'color',
+      new THREE.Float32BufferAttribute([1, 1, 1, 1, 1, 1, 1, 1, 1], 3),
+    );
     const warm = new THREE.Group();
     const mats = Object.values(M)
       .filter((m) => m && m.isMaterial && !m.isMeshDepthMaterial)
@@ -342,7 +365,8 @@ export async function createMiamiCity(game, opts = {}) {
       im.castShadow = im.receiveShadow = true;
       im.frustumCulled = false;
       if (m === M.frond) im.customDepthMaterial = M.frondDepth;
-      if (m === M.trunk || m === M.royalTrunk) im.customDepthMaterial = M.trunkDepth;
+      if (m === M.trunk || m === M.royalTrunk)
+        im.customDepthMaterial = M.trunkDepth;
       warm.add(im);
       const ic = new THREE.InstancedMesh(g, m, 1);
       ic.setMatrixAt(0, new THREE.Matrix4());
@@ -357,7 +381,9 @@ export async function createMiamiCity(game, opts = {}) {
     // pre-upload every city texture now (avoids 50-300 ms upload stalls the first time a tile shows a material)
     {
       const seen = new Set();
-      for (const m of mats.concat(Object.values(M).filter((x) => x && x.isMaterial)))
+      for (const m of mats.concat(
+        Object.values(M).filter((x) => x && x.isMaterial),
+      ))
         for (const k of [
           'map',
           'emissiveMap',
@@ -403,7 +429,8 @@ export async function createMiamiCity(game, opts = {}) {
   // ---- road graph (contract) ----
   const edges = data?.roadGraph?.edges || provider.edges || [];
   const nodes =
-    data?.roadGraph?.nodes || (provider.nodes || []).map((n) => ({ id: n.id, x: n.x, z: n.z }));
+    data?.roadGraph?.nodes ||
+    (provider.nodes || []).map((n) => ({ id: n.id, x: n.x, z: n.z }));
   const adj = new Map();
   for (const e of edges)
     for (const n of [e.a, e.b]) {
@@ -444,7 +471,10 @@ export async function createMiamiCity(game, opts = {}) {
                 dx = bx - ax,
                 dz = bz - az,
                 L2 = dx * dx + dz * dz || 1;
-              const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / L2)),
+              const t = Math.max(
+                  0,
+                  Math.min(1, ((x - ax) * dx + (z - az) * dz) / L2),
+                ),
                 px = ax + dx * t,
                 pz = az + dz * t,
                 d = Math.hypot(x - px, z - pz);
@@ -471,7 +501,9 @@ export async function createMiamiCity(game, opts = {}) {
     : { nodes, edges, nearestEdge, edgesAt: (id) => adj.get(id) || [] };
 
   // safety floor far below the seabed so nothing ever falls forever
-  world.createCollider(RAPIER.ColliderDesc.cuboid(20000, 1, 20000).setTranslation(0, -9, 0));
+  world.createCollider(
+    RAPIER.ColliderDesc.cuboid(20000, 1, 20000).setTranslation(0, -9, 0),
+  );
   // spawn: data.js value, else the sidewalk of the nearest real street to Ocean Drive / 9th St
   let playerSpawn,
     playerSpawnHeading = 0;
@@ -485,7 +517,11 @@ export async function createMiamiCity(game, opts = {}) {
         off = e.width / 2 + 1.5,
         rx = -r.dir.z,
         rz = r.dir.x;
-      playerSpawn = new THREE.Vector3(r.point.x + rx * off, 0.35, r.point.z + rz * off);
+      playerSpawn = new THREE.Vector3(
+        r.point.x + rx * off,
+        0.35,
+        r.point.z + rz * off,
+      );
       playerSpawnHeading = Math.atan2(r.dir.x, r.dir.z);
     } else playerSpawn = new THREE.Vector3(3440, 0.35, -110);
   }
@@ -498,7 +534,13 @@ export async function createMiamiCity(game, opts = {}) {
     roads: edges.flatMap((e) =>
       e.pts
         .slice(1)
-        .map((p, i) => ({ x1: e.pts[i][0], z1: e.pts[i][1], x2: p[0], z2: p[1], width: e.width })),
+        .map((p, i) => ({
+          x1: e.pts[i][0],
+          z1: e.pts[i][1],
+          x2: p[0],
+          z2: p[1],
+          width: e.width,
+        })),
     ),
     buildings: data?.buildings || [],
     mapLayers: data?.mapLayers || {
@@ -512,13 +554,20 @@ export async function createMiamiCity(game, opts = {}) {
     groundHeightAt: data?.groundHeightAt
       ? (x, z, y) =>
           elevH(x, z, y) ??
-          (elevated ? data.groundHeightAt(x, z, -50) : data.groundHeightAt(x, z, y)) // decks only where ELEVATED has one (raw OSM deck heights are not surfaces)
+          (elevated
+            ? data.groundHeightAt(x, z, -50)
+            : data.groundHeightAt(x, z, y)) // decks only where ELEVATED has one (raw OSM deck heights are not surfaces)
       : (x, z, y) => elevH(x, z, y) ?? 0,
-    isWater: data?.isWater ? (x, z) => data.isWater(x, z) : (x, z) => zoneAt(x, z) === 'water',
-    seabedDepthAt: data?.seabedDepthAt ? (x, z) => data.seabedDepthAt(x, z) : () => 3,
+    isWater: data?.isWater
+      ? (x, z) => data.isWater(x, z)
+      : (x, z) => zoneAt(x, z) === 'water',
+    seabedDepthAt: data?.seabedDepthAt
+      ? (x, z) => data.seabedDepthAt(x, z)
+      : () => 3,
     surfaceAt: data?.surfaceAt
       ? (x, z, y) =>
-          elevH(x, z, y) !== null && (y === undefined || Math.abs(elevH(x, z, y) - y) < 2)
+          elevH(x, z, y) !== null &&
+          (y === undefined || Math.abs(elevH(x, z, y) - y) < 2)
             ? 'asphalt'
             : data.surfaceAt(x, z, y)
       : (x, z) => {
@@ -535,7 +584,9 @@ export async function createMiamiCity(game, opts = {}) {
       ? (x, z) => data.streetNameAt(x, z)
       : (x, z) => {
           const r = nearestEdge(x, z, 40);
-          return r && r.dist < r.edge.width / 2 + 6 ? r.edge.name || null : null;
+          return r && r.dist < r.edge.width / 2 + 6
+            ? r.edge.name || null
+            : null;
         },
     randomRoadPoint(near = null, radius = 250, o) {
       if (data?.randomRoadPoint) return data.randomRoadPoint(near, radius, o);
@@ -550,7 +601,8 @@ export async function createMiamiCity(game, opts = {}) {
         if (!r) continue;
         const e = r.edge;
         if (/footway|path|service/.test(e.kind) && attempt < 30) continue;
-        if (near && Math.hypot(r.point.x - near.x, r.point.z - near.z) > radius) continue;
+        if (near && Math.hypot(r.point.x - near.x, r.point.z - near.z) > radius)
+          continue;
         const fwd = e.oneway || Math.random() < 0.5;
         let dx = r.dir.x,
           dz = r.dir.z;
@@ -562,10 +614,16 @@ export async function createMiamiCity(game, opts = {}) {
           total = (e.lanesFwd || 1) + (e.lanesBack || 0),
           lw = e.width / Math.max(1, total);
         const lane = (Math.random() * lanes) | 0;
-        const laneOffset = e.oneway ? -e.width / 2 + (lane + 0.5) * lw : (lane + 0.5) * lw;
+        const laneOffset = e.oneway
+          ? -e.width / 2 + (lane + 0.5) * lw
+          : (lane + 0.5) * lw;
         const y = e.y ? e.y[Math.min(e.y.length - 1, r.seg)] : 0;
         return {
-          position: new THREE.Vector3(r.point.x - dz * laneOffset, y, r.point.z + dx * laneOffset),
+          position: new THREE.Vector3(
+            r.point.x - dz * laneOffset,
+            y,
+            r.point.z + dx * laneOffset,
+          ),
           heading: Math.atan2(dx, dz),
           edgeId: e.id,
           laneOffset,
@@ -574,7 +632,8 @@ export async function createMiamiCity(game, opts = {}) {
       return null;
     },
     randomSidewalkPoint(near = null, radius = 250, zone = null) {
-      if (data?.randomSidewalkPoint) return data.randomSidewalkPoint(near, radius, zone);
+      if (data?.randomSidewalkPoint)
+        return data.randomSidewalkPoint(near, radius, zone);
       for (let attempt = 0; attempt < 40; attempt++) {
         const p = city.randomRoadPoint(near, radius);
         if (!p) continue;
@@ -602,7 +661,9 @@ export async function createMiamiCity(game, opts = {}) {
     benchesNear: data?.benchesNear,
     leanSpotsNear: data?.leanSpotsNear,
     storefrontsNear: (x, z, r, out = []) => {
-      const a = data?.storefrontsNear ? data.storefrontsNear(x, z, r).slice() : [];
+      const a = data?.storefrontsNear
+        ? data.storefrontsNear(x, z, r).slice()
+        : [];
       builder.synthShopsNear(x, z, r, a);
       out.length = 0;
       for (const l of a) out.push(l);
@@ -664,7 +725,12 @@ export async function createMiamiCity(game, opts = {}) {
         for (let extra = 0; extra < 3; extra++) {
           let ok = true;
           for (const tt of [0, 0.75, 1.5, 3])
-            if (!streamer.collidersReadyAt(focus[2].x + lvx * tt, focus[2].z + lvz * tt)) {
+            if (
+              !streamer.collidersReadyAt(
+                focus[2].x + lvx * tt,
+                focus[2].z + lvz * tt,
+              )
+            ) {
               ok = false;
               break;
             }
@@ -672,7 +738,12 @@ export async function createMiamiCity(game, opts = {}) {
           streamer.update(focus);
         }
       if (grassField) grassField.update(game.camera);
-      const o = streamer.nearMask(nearU.uNearMask.value, NM, focus[0].x, focus[0].z);
+      const o = streamer.nearMask(
+        nearU.uNearMask.value,
+        NM,
+        focus[0].x,
+        focus[0].z,
+      );
       nearU.uNearOrigin.value.set(o[0], o[1]);
     },
   };

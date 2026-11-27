@@ -31,7 +31,10 @@ const KIND = {
 
 // Alpha-tested, double-sided, depth-writing leaves: no sorting against the room, no flicker.
 function leafy(m) {
-  const cutout = m.transparent || m.alphaTest > 0 || /leaf|leaves|ficus|plant/i.test(m.name || '');
+  const cutout =
+    m.transparent ||
+    m.alphaTest > 0 ||
+    /leaf|leaves|ficus|plant/i.test(m.name || '');
   if (m.map && cutout) {
     m.transparent = false;
     m.alphaTest = 0.5;
@@ -60,7 +63,8 @@ export function potPlant(ctx, Fr, kind, x, y, z, o = {}) {
       if (o.tint) m.color?.multiplyScalar(o.tint);
     },
   });
-  if (!o.noCol) Fr.col.cyl(x, y + (K.h * s) / 2, z, K.r * s, K.h * s, { tag: 'pot' });
+  if (!o.noCol)
+    Fr.col.cyl(x, y + (K.h * s) / 2, z, K.r * s, K.h * s, { tag: 'pot' });
   ctx.async.push(p);
   return p;
 }

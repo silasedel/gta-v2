@@ -14,7 +14,8 @@ import { ladder } from '../ground/depthLadder.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-export const COVERS_OFF = typeof location !== 'undefined' && /[?&]covers=0\b/.test(location.search);
+export const COVERS_OFF =
+  typeof location !== 'undefined' && /[?&]covers=0\b/.test(location.search);
 const BASE = '/assets/models/roads/';
 const FILES = ['mh_sewer', 'mh_pack', 'mh_storm', 'inlet', 'valve'];
 export const COVER_TOP = 0.0636; // cover top: over the asphalt (0.05) and its decals (0.062), under the paint (0.065)
@@ -101,7 +102,10 @@ const ready = COVERS_OFF
             m.polygonOffsetUnits = -2;
             ladder(m, 'cover'); // never z-fights with the asphalt it sits in (W4: ground ladder rung over asphalt / junction / shoulder)
             if (m.metalness > 0.55) m.metalness = 0.55; // cast iron reads near-black without a street reflection probe
-            m.roughness = Math.max(m.roughness ?? 0.6, f === 'inlet' ? 0.5 : 0.55);
+            m.roughness = Math.max(
+              m.roughness ?? 0.6,
+              f === 'inlet' ? 0.5 : 0.55,
+            );
             m.userData.cover = true;
             if (f === 'inlet') m.color.setRGB(0.5, 0.44, 0.4); // rust-orange pack texture -> weathered dark cast iron (one style with the other covers)
             out[f] = {
@@ -164,7 +168,13 @@ export function placeCovers(ctx, h) {
       x = q.x + (q.nx / nl) * o,
       z = q.z + (q.nz / nl) * o;
     if (blocked(x, z)) return null;
-    const it = { x, y: COVER_TOP - P0.top, z, ry: ry ?? Math.atan2(-q.dz, q.dx), color: tint(k) };
+    const it = {
+      x,
+      y: COVER_TOP - P0.top,
+      z,
+      ry: ry ?? Math.atan2(-q.dz, q.dx),
+      color: tint(k),
+    };
     out[part].push(it);
     const AL = (globalThis.__covers ||= []);
     if (AL.length < 3000) AL.push([part, +x.toFixed(1), +z.toFixed(1)]);

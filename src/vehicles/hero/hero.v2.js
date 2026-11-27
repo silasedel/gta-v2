@@ -12,7 +12,8 @@ export async function initV2(game) {
     const v = game.vehicles;
     if (v?.registerModel)
       for (const it of m.models)
-        if (!v.models?.[it.entry.key]?.hero) v.registerModel(it.entry, it.builder);
+        if (!v.models?.[it.entry.key]?.hero)
+          v.registerModel(it.entry, it.builder);
   } catch (e) {
     console.error('[hero-cars] init failed', e);
   }

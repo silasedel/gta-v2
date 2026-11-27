@@ -3,7 +3,8 @@
   // the bare topping-out tower rising behind
   const g = __workNear(window.__siteAt[0], window.__siteAt[1], 600).filter(
     (p) =>
-      p.v === 'barricade2' && Math.hypot(p.x - window.__siteAt[0], p.z - window.__siteAt[1]) < 120,
+      p.v === 'barricade2' &&
+      Math.hypot(p.x - window.__siteAt[0], p.z - window.__siteAt[1]) < 120,
   );
   if (!g.length) return 'no gate';
   let gx = 0,

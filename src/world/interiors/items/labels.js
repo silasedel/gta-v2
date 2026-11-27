@@ -15,7 +15,9 @@ export const ICONS = {
       [-0.2, 1],
       [0.55, -0.2],
       [0.05, -0.2],
-    ].forEach(([a, b], i) => (i ? g.lineTo(x + a * r, y + b * r) : g.moveTo(x + a * r, y + b * r)));
+    ].forEach(([a, b], i) =>
+      i ? g.lineTo(x + a * r, y + b * r) : g.moveTo(x + a * r, y + b * r),
+    );
     g.fill();
   },
   drop(g, x, y, r, c) {
@@ -75,7 +77,12 @@ export const ICONS = {
     for (let i = -2; i <= 2; i++) {
       g.beginPath();
       g.moveTo(x, y - r * 0.2);
-      g.quadraticCurveTo(x + i * r * 0.3, y - r * 0.9, x + i * r * 0.42, y - r * 1.05);
+      g.quadraticCurveTo(
+        x + i * r * 0.3,
+        y - r * 0.9,
+        x + i * r * 0.42,
+        y - r * 1.05,
+      );
       g.quadraticCurveTo(x + i * r * 0.1, y - r * 0.6, x, y - r * 0.2);
       g.fill();
     }
@@ -124,9 +131,30 @@ export const ICONS = {
     g.fillStyle = css(c);
     g.beginPath();
     g.moveTo(x, y + r);
-    g.bezierCurveTo(x - r * 1.1, y + r * 0.6, x - r * 0.6, y - r * 0.3, x - r * 0.1, y - r);
-    g.bezierCurveTo(x, y - r * 0.4, x + r * 0.5, y - r * 0.5, x + r * 0.3, y - r * 0.95);
-    g.bezierCurveTo(x + r * 1.2, y - r * 0.1, x + r * 0.9, y + r * 0.8, x, y + r);
+    g.bezierCurveTo(
+      x - r * 1.1,
+      y + r * 0.6,
+      x - r * 0.6,
+      y - r * 0.3,
+      x - r * 0.1,
+      y - r,
+    );
+    g.bezierCurveTo(
+      x,
+      y - r * 0.4,
+      x + r * 0.5,
+      y - r * 0.5,
+      x + r * 0.3,
+      y - r * 0.95,
+    );
+    g.bezierCurveTo(
+      x + r * 1.2,
+      y - r * 0.1,
+      x + r * 0.9,
+      y + r * 0.8,
+      x,
+      y + r,
+    );
     g.fill();
     g.fillStyle = 'rgba(255,230,120,0.85)';
     g.beginPath();
@@ -138,7 +166,14 @@ export const ICONS = {
     g.beginPath();
     g.moveTo(x - r * 0.7, y - r * 0.5);
     g.bezierCurveTo(x + r * 0.2, y - r * 0.9, x + r, y, x + r * 0.7, y + r);
-    g.bezierCurveTo(x + r * 0.3, y + r * 0.2, x - r * 0.2, y, x - r * 0.7, y - r * 0.5);
+    g.bezierCurveTo(
+      x + r * 0.3,
+      y + r * 0.2,
+      x - r * 0.2,
+      y,
+      x - r * 0.7,
+      y - r * 0.5,
+    );
     g.fill();
     g.fillStyle = '#3f8a3a';
     g.fillRect(x - r * 0.95, y - r * 0.75, r * 0.35, r * 0.2);
@@ -223,7 +258,9 @@ export const ICONS = {
       [0.45, 0.5],
       [0, 1],
       [-0.45, 0.5],
-    ].forEach(([a, b], i) => (i ? g.lineTo(x + a * r, y + b * r) : g.moveTo(x + a * r, y + b * r)));
+    ].forEach(([a, b], i) =>
+      i ? g.lineTo(x + a * r, y + b * r) : g.moveTo(x + a * r, y + b * r),
+    );
     g.fill();
   },
   gator(g, x, y, r, c) {
@@ -295,7 +332,12 @@ export const ICONS = {
     for (let i = -1; i <= 1; i++) {
       g.beginPath();
       g.moveTo(x + i * r * 0.3, y - r * 0.65);
-      g.quadraticCurveTo(x + i * r * 0.3 + r * 0.15, y - r * 0.85, x + i * r * 0.3, y - r * 1.05);
+      g.quadraticCurveTo(
+        x + i * r * 0.3 + r * 0.15,
+        y - r * 0.85,
+        x + i * r * 0.3,
+        y - r * 1.05,
+      );
       g.stroke();
     }
   },
@@ -306,7 +348,15 @@ export const ICONS = {
 export function drawLogo(g, brand, x, y, w, h, o = {}) {
   if (brand && typeof brand.drawLogoOn === 'function' && !brand.prov) {
     try {
-      brand.drawLogoOn(g, o.bg || brand.palette?.primary || '#fff', x, y, w, h, o);
+      brand.drawLogoOn(
+        g,
+        o.bg || brand.palette?.primary || '#fff',
+        x,
+        y,
+        w,
+        h,
+        o,
+      );
       return;
     } catch (e) {
       /* fall through */
@@ -340,20 +390,38 @@ export function drawLogo(g, brand, x, y, w, h, o = {}) {
     g.lineTo(x, y + h);
     g.fill();
   } else if (shape === 'burst')
-    starburst(g, x + w / 2, y + h / 2, h * 0.5, Math.min(w * 0.5, h * 0.72), 16, P.secondary);
+    starburst(
+      g,
+      x + w / 2,
+      y + h / 2,
+      h * 0.5,
+      Math.min(w * 0.5, h * 0.72),
+      16,
+      P.secondary,
+    );
   else if (shape === 'underline') {
     g.fillStyle = css(P.accent || P.secondary);
     g.fillRect(x + w * 0.1, y + h * 0.86, w * 0.8, h * 0.08);
   }
   const inked =
-    shape === 'plain' || shape === 'underline' ? ink : brand.logo?.ink || inkOn(P.secondary);
-  const pad = shape === 'plain' ? 0 : shape === 'oval' || shape === 'burst' ? 0.18 : 0.1;
+    shape === 'plain' || shape === 'underline'
+      ? ink
+      : brand.logo?.ink || inkOn(P.secondary);
+  const pad =
+    shape === 'plain' ? 0 : shape === 'oval' || shape === 'burst' ? 0.18 : 0.1;
   const ic = brand.logo?.icon;
   let tx = x + w * pad,
     tw = w * (1 - 2 * pad);
   if (ic && ICONS[ic] && !o.wordOnly) {
     const r = h * 0.3;
-    ICONS[ic](g, tx + r, y + h / 2, r, brand.logo.iconC || P.accent || inked, P.primary);
+    ICONS[ic](
+      g,
+      tx + r,
+      y + h / 2,
+      r,
+      brand.logo.iconC || P.accent || inked,
+      P.primary,
+    );
     tx += r * 2.3;
     tw -= r * 2.3;
   }
@@ -483,7 +551,15 @@ export function paintCell(g, w, h, prod, brand) {
       g.stroke();
     }
     drawLogo(g, brand, fx, lh * 0.14, fw, lh * 0.36, { bg });
-    if (icon) ICONS[icon](g, fx + fw * 0.5, lh * 0.66, lh * 0.13, a.iconC || P.accent || ink, bg);
+    if (icon)
+      ICONS[icon](
+        g,
+        fx + fw * 0.5,
+        lh * 0.66,
+        lh * 0.13,
+        a.iconC || P.accent || ink,
+        bg,
+      );
     if (flavor)
       flavorBand(
         g,
@@ -496,18 +572,30 @@ export function paintCell(g, w, h, prod, brand) {
         a.flavorInk,
       );
     if (a.claim)
-      text(g, a.claim, fx, lh * 0.04, fw, lh * 0.08, { role: 'cond', color: ink, upper: true });
+      text(g, a.claim, fx, lh * 0.04, fw, lh * 0.08, {
+        role: 'cond',
+        color: ink,
+        upper: true,
+      });
     facts(g, w * 0.02, lh * 0.14, w * 0.17, lh * 0.72, prod);
     barcode(g, w * 0.84, lh * 0.56, w * 0.13, lh * 0.3, R.int(1, 1e9));
     text(g, prod.net || '12 FL OZ', w * 0.72, lh * 0.9, w * 0.26, lh * 0.07, {
       role: 'sans',
       color: ink,
     });
-    text(g, brand.tagline || brand.name, w * 0.74, lh * 0.2, w * 0.24, lh * 0.2, {
-      role: 'sans',
-      color: ink,
-      maxLines: 3,
-    });
+    text(
+      g,
+      brand.tagline || brand.name,
+      w * 0.74,
+      lh * 0.2,
+      w * 0.24,
+      lh * 0.2,
+      {
+        role: 'sans',
+        color: ink,
+        maxLines: 3,
+      },
+    );
   } else if (style === 'bag' || style === 'box' || style === 'card') {
     // front on the left half, back on the right half
     const fw = w * 0.5;
@@ -547,7 +635,15 @@ export function paintCell(g, w, h, prod, brand) {
         a.flavorInk,
       );
     if (a.claim) {
-      starburst(g, fw * 0.8, lh * 0.8, fw * 0.1, fw * 0.14, 12, a.claimBg || '#ffd21f');
+      starburst(
+        g,
+        fw * 0.8,
+        lh * 0.8,
+        fw * 0.1,
+        fw * 0.14,
+        12,
+        a.claimBg || '#ffd21f',
+      );
       text(g, a.claim, fw * 0.7, lh * 0.765, fw * 0.2, lh * 0.07, {
         role: 'cond',
         color: '#b01515',
@@ -578,15 +674,26 @@ export function paintCell(g, w, h, prod, brand) {
     );
     facts(g, fw * 1.08, lh * 0.4, fw * 0.5, lh * 0.5, prod);
     barcode(g, fw * 1.64, lh * 0.72, fw * 0.3, lh * 0.18, R.int(1, 1e9));
-    drawLogo(g, brand, fw * 1.62, lh * 0.44, fw * 0.32, lh * 0.12, { bg: shade(bg, -0.08) });
+    drawLogo(g, brand, fw * 1.62, lh * 0.44, fw * 0.32, lh * 0.12, {
+      bg: shade(bg, -0.08),
+    });
   } else if (style === 'bar') {
     // top face in the upper half, back in the lower half; reads along the bar
     g.fillStyle = css(bg2);
     g.fillRect(0, lh * 0.46, w, lh * 0.04);
     drawLogo(g, brand, w * 0.06, lh * 0.06, w * 0.5, lh * 0.36, { bg });
     if (flavor)
-      flavorBand(g, w * 0.6, lh * 0.12, w * 0.34, lh * 0.24, flavor, a.flavorBg || P.accent || bg2);
-    if (icon) ICONS[icon](g, w * 0.95, lh * 0.24, lh * 0.14, a.iconC || P.accent, bg);
+      flavorBand(
+        g,
+        w * 0.6,
+        lh * 0.12,
+        w * 0.34,
+        lh * 0.24,
+        flavor,
+        a.flavorBg || P.accent || bg2,
+      );
+    if (icon)
+      ICONS[icon](g, w * 0.95, lh * 0.24, lh * 0.14, a.iconC || P.accent, bg);
     g.fillStyle = css(shade(bg, -0.15));
     g.fillRect(0, lh * 0.5, w, lh * 0.5);
     barcode(g, w * 0.04, lh * 0.58, w * 0.16, lh * 0.34, R.int(1, 1e9));
@@ -605,7 +712,15 @@ export function paintCell(g, w, h, prod, brand) {
     for (let i = 0; i < 260; i++) {
       g.fillStyle = css(shade(c, R.jit(0.22)), 0.5);
       g.beginPath();
-      g.ellipse(R() * w, R() * lh, R.range(2, w * 0.06), R.range(1, lh * 0.08), R() * 3, 0, 7);
+      g.ellipse(
+        R() * w,
+        R() * lh,
+        R.range(2, w * 0.06),
+        R.range(1, lh * 0.08),
+        R() * 3,
+        0,
+        7,
+      );
       g.fill();
     }
     if (a.marks) {
@@ -631,7 +746,14 @@ export function paintCell(g, w, h, prod, brand) {
       g.fillRect(0, 0, w, lh);
       for (let i = 0; i < (a.sprinkles ? 120 : 0); i++) {
         g.fillStyle = css(
-          R.pick(['#ff4d6d', '#ffd166', '#06d6a0', '#4cc9f0', '#ffffff', '#b5179e']),
+          R.pick([
+            '#ff4d6d',
+            '#ffd166',
+            '#06d6a0',
+            '#4cc9f0',
+            '#ffffff',
+            '#b5179e',
+          ]),
         );
         g.save();
         g.translate(R() * w, R() * lh);
@@ -639,7 +761,14 @@ export function paintCell(g, w, h, prod, brand) {
         g.fillRect(0, 0, w * 0.035, lh * 0.012);
         g.restore();
       }
-      const gg = g.createRadialGradient(w * 0.4, lh * 0.35, 0, w * 0.4, lh * 0.35, w * 0.4);
+      const gg = g.createRadialGradient(
+        w * 0.4,
+        lh * 0.35,
+        0,
+        w * 0.4,
+        lh * 0.35,
+        w * 0.4,
+      );
       gg.addColorStop(0, 'rgba(255,255,255,0.4)');
       gg.addColorStop(1, 'rgba(255,255,255,0)');
       g.fillStyle = gg;
@@ -675,10 +804,30 @@ export function paintCell(g, w, h, prod, brand) {
     }
     const n = a.repeat || 1;
     for (let i = 0; i < n; i++)
-      drawLogo(g, brand, (w * (i + 0.12)) / n, lh * 0.18, (w * 0.76) / n, lh * 0.42, { bg });
+      drawLogo(
+        g,
+        brand,
+        (w * (i + 0.12)) / n,
+        lh * 0.18,
+        (w * 0.76) / n,
+        lh * 0.42,
+        { bg },
+      );
     if (flavor)
-      text(g, flavor, 0, lh * 0.64, w, lh * 0.14, { role: 'cond', color: ink, upper: true });
-    if (icon) ICONS[icon](g, w * 0.5, lh * 0.86, lh * 0.1, a.iconC || P.accent || ink, bg);
+      text(g, flavor, 0, lh * 0.64, w, lh * 0.14, {
+        role: 'cond',
+        color: ink,
+        upper: true,
+      });
+    if (icon)
+      ICONS[icon](
+        g,
+        w * 0.5,
+        lh * 0.86,
+        lh * 0.1,
+        a.iconC || P.accent || ink,
+        bg,
+      );
   }
   g.restore();
 }

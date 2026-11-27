@@ -77,7 +77,11 @@ function profile(s, aDeg, out) {
     sn = Math.sin(a),
     cs = Math.cos(a);
   out[0] = s.w * Math.sign(sn) * Math.pow(Math.abs(sn), 2 / s.e);
-  out[1] = s.y + (cs >= 0 ? s.top * Math.pow(cs, 2 / s.et) : -s.bot * Math.pow(-cs, 2 / s.eb));
+  out[1] =
+    s.y +
+    (cs >= 0
+      ? s.top * Math.pow(cs, 2 / s.et)
+      : -s.bot * Math.pow(-cs, 2 / s.eb));
   return out;
 }
 export function loft(sections, opt = {}) {
@@ -234,7 +238,8 @@ export function loft(sections, opt = {}) {
         hole = false;
       for (const r of regions) {
         if (zc < r.z0 || zc > r.z1) continue;
-        const inA = (ac > r.a0 && ac < r.a1) || (r.mirror && ac > -r.a1 && ac < -r.a0);
+        const inA =
+          (ac > r.a0 && ac < r.a1) || (r.mirror && ac > -r.a1 && ac < -r.a0);
         if (!inA) continue;
         if (r.kind === 'door') panel = r.name;
         else if (r.kind === 'hole') hole = true;
@@ -260,7 +265,11 @@ export function loft(sections, opt = {}) {
       pv(i1, j1, vb);
       const k0 = (i0 * na + j0) * 3,
         k1 = (i1 * na + j1) * 3;
-      vn.set(Nn[k0] + Nn[k1], Nn[k0 + 1] + Nn[k1 + 1], Nn[k0 + 2] + Nn[k1 + 2]).normalize();
+      vn.set(
+        Nn[k0] + Nn[k1],
+        Nn[k0 + 1] + Nn[k1 + 1],
+        Nn[k0 + 2] + Nn[k1 + 2],
+      ).normalize();
       vc.subVectors(vb, va);
       const ext = fw * 0.5;
       vd.copy(vc).normalize().multiplyScalar(ext);
@@ -288,7 +297,8 @@ export function loft(sections, opt = {}) {
         R.n.push(vn.x, vn.y, vn.z);
       }
     };
-    const G = (i, j) => (i < 0 || j < 0 || i >= nz - 1 || j >= na - 1 ? 0 : glassQ[i * na + j]);
+    const G = (i, j) =>
+      i < 0 || j < 0 || i >= nz - 1 || j >= na - 1 ? 0 : glassQ[i * na + j];
     for (let i = 0; i < nz - 1; i++)
       for (let j = 0; j < na - 1; j++) {
         if (!glassQ[i * na + j]) continue;
@@ -331,10 +341,22 @@ export function loft(sections, opt = {}) {
   for (const key in frames) {
     const g = new THREE.BufferGeometry(),
       n = frames[key].p.length / 3;
-    g.setAttribute('position', new THREE.Float32BufferAttribute(frames[key].p, 3));
-    g.setAttribute('normal', new THREE.Float32BufferAttribute(frames[key].n, 3));
-    g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(n * 2), 2));
-    g.setAttribute('uv1', new THREE.Float32BufferAttribute(new Float32Array(n * 2), 2));
+    g.setAttribute(
+      'position',
+      new THREE.Float32BufferAttribute(frames[key].p, 3),
+    );
+    g.setAttribute(
+      'normal',
+      new THREE.Float32BufferAttribute(frames[key].n, 3),
+    );
+    g.setAttribute(
+      'uv',
+      new THREE.Float32BufferAttribute(new Float32Array(n * 2), 2),
+    );
+    g.setAttribute(
+      'uv1',
+      new THREE.Float32BufferAttribute(new Float32Array(n * 2), 2),
+    );
     geos[key] = g;
   }
   // end caps (flat fans) for open ends
@@ -442,7 +464,12 @@ export function loft(sections, opt = {}) {
 }
 
 // A door (or any cut panel) hinged along one edge of its loft region. Returns { node, open(t) }.
-export function hingedPanel(L, region, mats, { hinge = 'front', angle = 80 * DEG } = {}) {
+export function hingedPanel(
+  L,
+  region,
+  mats,
+  { hinge = 'front', angle = 80 * DEG } = {},
+) {
   const g = new THREE.Group(),
     r = region;
   const a =
@@ -451,16 +478,32 @@ export function hingedPanel(L, region, mats, { hinge = 'front', angle = 80 * DEG
       : hinge === 'rear'
         ? L.at(r.z0, r.a0, new THREE.Vector3())
         : hinge === 'top'
-          ? L.at(r.z0, Math.abs(r.a0) < Math.abs(r.a1) ? r.a0 : r.a1, new THREE.Vector3())
-          : L.at(r.z0, Math.abs(r.a0) > Math.abs(r.a1) ? r.a0 : r.a1, new THREE.Vector3());
+          ? L.at(
+              r.z0,
+              Math.abs(r.a0) < Math.abs(r.a1) ? r.a0 : r.a1,
+              new THREE.Vector3(),
+            )
+          : L.at(
+              r.z0,
+              Math.abs(r.a0) > Math.abs(r.a1) ? r.a0 : r.a1,
+              new THREE.Vector3(),
+            );
   const b =
     hinge === 'front'
       ? L.at(r.z1, r.a1, new THREE.Vector3())
       : hinge === 'rear'
         ? L.at(r.z0, r.a1, new THREE.Vector3())
         : hinge === 'top'
-          ? L.at(r.z1, Math.abs(r.a0) < Math.abs(r.a1) ? r.a0 : r.a1, new THREE.Vector3())
-          : L.at(r.z1, Math.abs(r.a0) > Math.abs(r.a1) ? r.a0 : r.a1, new THREE.Vector3());
+          ? L.at(
+              r.z1,
+              Math.abs(r.a0) < Math.abs(r.a1) ? r.a0 : r.a1,
+              new THREE.Vector3(),
+            )
+          : L.at(
+              r.z1,
+              Math.abs(r.a0) > Math.abs(r.a1) ? r.a0 : r.a1,
+              new THREE.Vector3(),
+            );
   const pivot = a.clone().add(b).multiplyScalar(0.5),
     axis = b.clone().sub(a).normalize();
   for (const [suffix, mat] of [
@@ -532,16 +575,19 @@ export function liftSurface(o) {
     cranks = [],
   } = o;
   const xs = [];
-  for (let i = 0; i <= nChord; i++) xs.push(0.5 - 0.5 * Math.cos((Math.PI * i) / nChord));
+  for (let i = 0; i <= nChord; i++)
+    xs.push(0.5 - 0.5 * Math.cos((Math.PI * i) / nChord));
   for (const c of controls) xs.push(1 - c.chord);
   xs.sort((a, b) => a - b);
-  for (let i = xs.length - 1; i > 0; i--) if (xs[i] - xs[i - 1] < 0.004) xs.splice(i, 1);
+  for (let i = xs.length - 1; i > 0; i--)
+    if (xs[i] - xs[i - 1] < 0.004) xs.splice(i, 1);
   let ss = [];
   for (let i = 0; i <= nSpan; i++) ss.push(i / nSpan);
   for (const c of controls) ss.push(c.s0, c.s1);
   for (const c of cranks) ss.push(c);
   ss.sort((a, b) => a - b);
-  for (let i = ss.length - 1; i > 0; i--) if (ss[i] - ss[i - 1] < 0.003) ss.splice(i, 1);
+  for (let i = ss.length - 1; i > 0; i--)
+    if (ss[i] - ss[i - 1] < 0.003) ss.splice(i, 1);
   const tipN = tip === 'round' ? 4 : 0,
     cd = Math.cos(dihedral * DEG),
     sd = Math.sin(dihedral * DEG);
@@ -874,7 +920,10 @@ export function skinMaps(type = 'rivet') {
       w = 2 + R() * 9;
     for (const oy of [0, N, -N]) {
       const g = o.createLinearGradient(0, y + oy, 0, y + oy + len);
-      g.addColorStop(0, `rgba(110,${Math.round(K.rough * 255 + 60)},0,${0.16 * K.grime})`);
+      g.addColorStop(
+        0,
+        `rgba(110,${Math.round(K.rough * 255 + 60)},0,${0.16 * K.grime})`,
+      );
       g.addColorStop(1, 'rgba(110,160,0,0)');
       o.fillStyle = g;
       o.fillRect(x, y + oy, w, len);
@@ -910,13 +959,37 @@ export function skinMaps(type = 'rivet') {
     // panel joints: one lap joint per frame line, a butt joint every other stringer row
     for (const x of fx)
       for (const ox of [0, N]) {
-        line(h, x + ox + 0.5, 0, x + ox + 0.5, N, 2.2, `rgba(0,0,0,${K.groove})`);
+        line(
+          h,
+          x + ox + 0.5,
+          0,
+          x + ox + 0.5,
+          N,
+          2.2,
+          `rgba(0,0,0,${K.groove})`,
+        );
         line(o, x + ox + 0.5, 0, x + ox + 0.5, N, 3.5, 'rgba(70,200,0,0.55)');
       }
     for (let i = 0; i < fy.length; i += 2)
       for (const oy of [0, N]) {
-        line(h, 0, fy[i] + oy + 0.5, N, fy[i] + oy + 0.5, 2.2, `rgba(0,0,0,${K.groove})`);
-        line(o, 0, fy[i] + oy + 0.5, N, fy[i] + oy + 0.5, 3.5, 'rgba(70,200,0,0.55)');
+        line(
+          h,
+          0,
+          fy[i] + oy + 0.5,
+          N,
+          fy[i] + oy + 0.5,
+          2.2,
+          `rgba(0,0,0,${K.groove})`,
+        );
+        line(
+          o,
+          0,
+          fy[i] + oy + 0.5,
+          N,
+          fy[i] + oy + 0.5,
+          3.5,
+          'rgba(70,200,0,0.55)',
+        );
       }
   }
   if (K.rivetR) {
@@ -943,9 +1016,11 @@ export function skinMaps(type = 'rivet') {
       stepP = N / nP;
     for (const x of fx)
       for (const off of K.tape ? [0] : [-6, 6])
-        for (let k = 0; k < nP; k++) dome((x + off + N) % N, k * stepP + stepP / 2);
+        for (let k = 0; k < nP; k++)
+          dome((x + off + N) % N, k * stepP + stepP / 2);
     for (const y of fy)
-      for (let k = 0; k < nP; k++) dome(k * stepP + stepP / 2, (y + (K.groove ? 5 : 0)) % N);
+      for (let k = 0; k < nP; k++)
+        dome(k * stepP + stepP / 2, (y + (K.groove ? 5 : 0)) % N);
     if (type === 'composite' || type === 'airliner')
       for (let i = 0; i < 5; i++) {
         // access panels with fastener rings
@@ -998,11 +1073,17 @@ export function skinMaps(type = 'rivet') {
       if (K.pillow) {
         const u = (x % bw) / bw,
           v = (y % bh) / bh;
-        dx += K.pillow * 0.11 * Math.cos(Math.PI * u) * (K.rows ? Math.sin(Math.PI * v) : 1);
-        if (K.rows) dy += K.pillow * 0.11 * Math.sin(Math.PI * u) * Math.cos(Math.PI * v);
+        dx +=
+          K.pillow *
+          0.11 *
+          Math.cos(Math.PI * u) *
+          (K.rows ? Math.sin(Math.PI * v) : 1);
+        if (K.rows)
+          dy += K.pillow * 0.11 * Math.sin(Math.PI * u) * Math.cos(Math.PI * v);
       }
       if (K.weave) {
-        dx += Math.sin(x * 1.9) * 0.1 * K.weave + noise[y * N + x] * 0.12 * K.weave;
+        dx +=
+          Math.sin(x * 1.9) * 0.1 * K.weave + noise[y * N + x] * 0.12 * K.weave;
         dy += Math.sin(y * 1.9) * 0.1 * K.weave;
       }
       if (K.peel) {
@@ -1058,7 +1139,9 @@ export function detailMaps(kind = 'leather', repeat = 6) {
         for (let xx = -r | 0; xx <= r; xx++) {
           const d = Math.hypot(xx, yy) / r;
           if (d < 1)
-            hgt[((((cy + yy) | 0) + N) % N) * N + ((((cx + xx) | 0) + N) % N)] += a * (1 - d * d);
+            hgt[
+              ((((cy + yy) | 0) + N) % N) * N + ((((cx + xx) | 0) + N) % N)
+            ] += a * (1 - d * d);
         }
     }
   };
@@ -1068,12 +1151,15 @@ export function detailMaps(kind = 'leather', repeat = 6) {
   } else if (kind === 'fabric') {
     for (let i = 0; i < N * N; i++)
       hgt[i] =
-        Math.sin((i % N) * 1.57) * 0.35 + Math.sin(((i / N) | 0) * 1.57) * 0.35 + (R() - 0.5) * 0.3;
+        Math.sin((i % N) * 1.57) * 0.35 +
+        Math.sin(((i / N) | 0) * 1.57) * 0.35 +
+        (R() - 0.5) * 0.3;
   } else if (kind === 'carpet') {
     for (let i = 0; i < N * N; i++) hgt[i] = (R() - 0.5) * 1.4;
     blob(80, 6, 16, 0.3);
   } else if (kind === 'rubber') {
-    for (let i = 0; i < N * N; i++) hgt[i] = (R() - 0.5) * 0.25 + ((i % N) % 32 < 3 ? -0.8 : 0);
+    for (let i = 0; i < N * N; i++)
+      hgt[i] = (R() - 0.5) * 0.25 + ((i % N) % 32 < 3 ? -0.8 : 0);
   } else if (kind === 'brushed') {
     for (let y = 0; y < N; y++) {
       let v = 0;
@@ -1224,7 +1310,12 @@ export const MAT = {
   chrome: () =>
     cached(
       'chrome',
-      () => new THREE.MeshStandardMaterial({ color: 0xe8eaec, roughness: 0.08, metalness: 1 }),
+      () =>
+        new THREE.MeshStandardMaterial({
+          color: 0xe8eaec,
+          roughness: 0.08,
+          metalness: 1,
+        }),
     ),
   dark: () =>
     cached(
@@ -1345,16 +1436,23 @@ export class Builder {
     if (!g.attributes.uv)
       g.setAttribute(
         'uv',
-        new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2),
+        new THREE.Float32BufferAttribute(
+          new Float32Array(g.attributes.position.count * 2),
+          2,
+        ),
       );
     if (!g.attributes.uv1)
       g.setAttribute(
         'uv1',
-        new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2),
+        new THREE.Float32BufferAttribute(
+          new Float32Array(g.attributes.position.count * 2),
+          2,
+        ),
       );
     if (!g.attributes.normal) g.computeVertexNormals();
     for (const k of Object.keys(g.attributes))
-      if (!['position', 'normal', 'uv', 'uv1'].includes(k)) g.deleteAttribute(k);
+      if (!['position', 'normal', 'uv', 'uv1'].includes(k))
+        g.deleteAttribute(k);
     if (!g.index) {
       const n = g.attributes.position.count,
         idx = new Array(n);
@@ -1370,7 +1468,9 @@ export class Builder {
   mat({ p = [0, 0, 0], r = [0, 0, 0], s = 1, q = null }) {
     const e = new THREE.Euler(r[0], r[1], r[2], 'YXZ'),
       qq = q || new THREE.Quaternion().setFromEuler(e),
-      sc = Array.isArray(s) ? new THREE.Vector3(...s) : new THREE.Vector3(s, s, s);
+      sc = Array.isArray(s)
+        ? new THREE.Vector3(...s)
+        : new THREE.Vector3(s, s, s);
     return new THREE.Matrix4().compose(new THREE.Vector3(...p), qq, sc);
   }
   node(name, parent = this.root, p = null) {
@@ -1412,7 +1512,9 @@ export function tubeBetween(a, b, r = 0.02, chord = 0, seg = 10) {
   z.normalize();
   const x = new THREE.Vector3().crossVectors(y, z);
   g.applyMatrix4(
-    new THREE.Matrix4().makeBasis(x, y, z).setPosition(A.clone().add(B).multiplyScalar(0.5)),
+    new THREE.Matrix4()
+      .makeBasis(x, y, z)
+      .setPosition(A.clone().add(B).multiplyScalar(0.5)),
   );
   return g;
 }

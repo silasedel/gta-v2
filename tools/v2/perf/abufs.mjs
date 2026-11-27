@@ -29,14 +29,19 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 600 }, async (b) => {
     await b.key('Enter', false, 'Enter');
     await b.sleep(700);
   }
-  await b.eval(`__lab.spawn('sedan3', 0).then(() => { __lab.v.playerDriven = false; return 1; })`);
+  await b.eval(
+    `__lab.spawn('sedan3', 0).then(() => { __lab.v.playerDriven = false; return 1; })`,
+  );
   await b.eval(
     `(() => { const S = __lab.spot, v = __lab.v; const t = v.body.translation(); game.teleport(t.x + S.rx * 2.2, undefined, t.z + S.rz * 2.2); return 1; })()`,
   );
   await b.sleep(800);
   await b.eval('(game.enterVehicle(__lab.v), 1)');
   await b.sleep(2500);
-  const runP = b.eval(`__lab.run({ kmh: 50, sEnd: 300, maxT: ${SECS + 6} }).then(() => 1)`, 200000);
+  const runP = b.eval(
+    `__lab.run({ kmh: 50, sEnd: 300, maxT: ${SECS + 6} }).then(() => 1)`,
+    200000,
+  );
   await b.sleep(2000);
   await b.eval(`(() => { const S = window.__AB = new Map(); const names = ['Float32Array','Float64Array','Uint8Array','Uint16Array','Uint32Array','Int32Array','Int16Array','Uint8ClampedArray','ArrayBuffer'];
     window.__ABorig = {}; for (const n of names) { const O = window[n]; window.__ABorig[n] = O;

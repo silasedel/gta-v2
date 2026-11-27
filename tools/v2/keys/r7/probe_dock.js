@@ -9,7 +9,10 @@
     s = Math.sin(h),
     oz = NH.r4oz || 0,
     y0 = NH.group.position.y;
-  const W = (x, z) => [sp.x + x * c + (z + oz) * s, sp.z - x * s + (z + oz) * c];
+  const W = (x, z) => [
+    sp.x + x * c + (z + oz) * s,
+    sp.z - x * s + (z + oz) * c,
+  ];
   const out = { y0, rays: {} };
   const pts = {
     plat: [-3.7, -33],

@@ -25,7 +25,9 @@ LIMBS = {   # key: (A, B, bones whose vertices belong to it)
     'upperarm_r': ('RightArm', 'RightForeArm', ['RightArm']), 'forearm_r': ('RightForeArm', 'RightHand', ['RightForeArm']),
     'thigh_l': ('LeftUpLeg', 'LeftLeg', ['LeftUpLeg']), 'shin_l': ('LeftLeg', 'LeftFoot', ['LeftLeg']),
     'thigh_r': ('RightUpLeg', 'RightLeg', ['RightUpLeg']), 'shin_r': ('RightLeg', 'RightFoot', ['RightLeg']),
-    'hand_l': ('LeftHand', None, ['LeftHand']), 'hand_r': ('RightHand', None, ['RightHand']),
+    # a hand includes its finger bones (Nov 21: Mari's fingers got bones, and her hand capsule halved without them)
+    'hand_l': ('LeftHand', None, ['LeftHand'] + ['LeftHand%s%d' % (f, j) for f in ('Thumb', 'Index', 'Middle', 'Ring', 'Pinky') for j in (1, 2, 3)]),
+    'hand_r': ('RightHand', None, ['RightHand'] + ['RightHand%s%d' % (f, j) for f in ('Thumb', 'Index', 'Middle', 'Ring', 'Pinky') for j in (1, 2, 3)]),
     'foot_l': ('LeftFoot', 'LeftToeBase', ['LeftFoot', 'LeftToeBase']), 'foot_r': ('RightFoot', 'RightToeBase', ['RightFoot', 'RightToeBase']),
 }
 res = {'height': float(HT), 'limbs': {}}

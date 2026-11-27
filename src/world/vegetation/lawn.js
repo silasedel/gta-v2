@@ -17,7 +17,9 @@ import { GM_GLSL, gmUniforms } from '../ground/surfaceMask.js';
 const MOWN_Z =
   /beach|nightlife|park|residential|downtown|business|brickell|midtown|edgewater|arts|causeway|commercial/;
 // world_nov19b: soft rim of the lawn field window on the ground. ?nov19b=0 = old.
-const LAWN_RIM = !(typeof location !== 'undefined' && /[?&]nov19b=0\b/.test(location.search));
+const LAWN_RIM = !(
+  typeof location !== 'undefined' && /[?&]nov19b=0\b/.test(location.search)
+);
 const FN = 256,
   FSIZE = 128,
   FRES = FSIZE / FN,
@@ -104,7 +106,13 @@ function bladeTemplate() {
   return g;
 }
 
-export function createLawn({ M, root, data, lawnTester = null, game = globalThis.game }) {
+export function createLawn({
+  M,
+  root,
+  data,
+  lawnTester = null,
+  game = globalThis.game,
+}) {
   const surf = data?.surfaceAt,
     gh = data?.groundHeightAt;
   const field = new Uint8Array(FN * FN * 4),
@@ -117,7 +125,12 @@ export function createLawn({ M, root, data, lawnTester = null, game = globalThis
     uField: { value: fieldTex },
     uFieldO: { value: new THREE.Vector2(-1e5, -1e5) },
     uFieldS: { value: FSIZE },
-    uPress: { value: Array.from({ length: 16 }, () => new THREE.Vector4(1e6, 1e6, 0, 0)) },
+    uPress: {
+      value: Array.from(
+        { length: 16 },
+        () => new THREE.Vector4(1e6, 1e6, 0, 0),
+      ),
+    },
     uCamXZ: { value: new THREE.Vector2() },
   };
   const soil = soilTexture();
@@ -163,17 +176,29 @@ export function createLawn({ M, root, data, lawnTester = null, game = globalThis
   function sample(x, z, test) {
     const s = surf ? surf(x, z) : 'grass_short',
       lawn = test ? test(x, z) : null;
-    if (lawn === false || (lawn === null && s !== 'grass_short' && s !== 'grass_long')) return null;
+    if (
+      lawn === false ||
+      (lawn === null && s !== 'grass_short' && s !== 'grass_long')
+    )
+      return null;
     if (s === 'water' || s === 'asphalt') return null;
     const y = gh ? gh(x, z) : 0;
     if (!(y > -0.5 && y < 0.3)) return null;
-    const long = s === 'grass_long' && !(data?.zoneAt && MOWN_Z.test(data.zoneAt(x, z) || '')),
-      dry = Math.max(0, n2(x, z, 23) * 1.4 - 0.75) + 0.25 * Math.max(0, n2(x + 50, z, 7) - 0.6); // (greenery) city parks / verges / beach lawns are mown; long grass stays in rural / wild areas
+    const long =
+        s === 'grass_long' &&
+        !(data?.zoneAt && MOWN_Z.test(data.zoneAt(x, z) || '')),
+      dry =
+        Math.max(0, n2(x, z, 23) * 1.4 - 0.75) +
+        0.25 * Math.max(0, n2(x + 50, z, 7) - 0.6); // (greenery) city parks / verges / beach lawns are mown; long grass stays in rural / wild areas
     const path =
-      Math.abs(Math.sin((x * 0.71 + z * 0.7) * 0.045 + n2(x, z, 30) * 5.0)) < 0.035 &&
-      n2(x - 9, z + 4, 45) > 0.55; // desire paths
-    const bare = Math.max(path ? 0.9 : 0, Math.max(0, n2(x + 13, z - 7, 5) - 0.78) * 4);
-    const weed = Math.max(0, n2(x - 70, z + 21, 3.5) - 0.55) * 2.2 + (long ? 0.15 : 0);
+      Math.abs(Math.sin((x * 0.71 + z * 0.7) * 0.045 + n2(x, z, 30) * 5.0)) <
+        0.035 && n2(x - 9, z + 4, 45) > 0.55; // desire paths
+    const bare = Math.max(
+      path ? 0.9 : 0,
+      Math.max(0, n2(x + 13, z - 7, 5) - 0.78) * 4,
+    );
+    const weed =
+      Math.max(0, n2(x - 70, z + 21, 3.5) - 0.55) * 2.2 + (long ? 0.15 : 0);
     let h,
       stripe = 0;
     if (long) h = 0.22 + 0.3 * n2(x + 3, z + 3, 6);
@@ -189,7 +214,13 @@ export function createLawn({ M, root, data, lawnTester = null, game = globalThis
     }
     h *= 1 - Math.min(1, bare);
     if (lawn !== null && test) {
-      if (!test(x + 1, z) || !test(x - 1, z) || !test(x, z + 1) || !test(x, z - 1)) h *= 0.6;
+      if (
+        !test(x + 1, z) ||
+        !test(x - 1, z) ||
+        !test(x, z + 1) ||
+        !test(x, z - 1)
+      )
+        h *= 0.6;
     }
     _sm[0] = h;
     _sm[1] = Math.min(1, dry);
@@ -248,7 +279,11 @@ export function createLawn({ M, root, data, lawnTester = null, game = globalThis
         const x = job.ox + (i + 0.5) * FRES,
           z = job.oz + (j + 0.5) * FRES,
           t = testFor(x, z);
-        writeTexel(next, j * FN + i, t === null && lawnTester ? null : sample(x, z, t));
+        writeTexel(
+          next,
+          j * FN + i,
+          t === null && lawnTester ? null : sample(x, z, t),
+        );
       }
     job.row = end;
     if (job.row >= FN) {
@@ -284,10 +319,16 @@ export function createLawn({ M, root, data, lawnTester = null, game = globalThis
     const [x0, z0, x1, z1] =
       a.r != null
         ? [a.x - a.r, a.z - a.r, a.x + a.r, a.z + a.r]
-        : [Math.min(a.x0, a.x1), Math.min(a.z0, a.z1), Math.max(a.x0, a.x1), Math.max(a.z0, a.z1)];
+        : [
+            Math.min(a.x0, a.x1),
+            Math.min(a.z0, a.z1),
+            Math.max(a.x0, a.x1),
+            Math.max(a.z0, a.z1),
+          ];
     for (let x = Math.floor(x0); x <= x1; x++)
       for (let z = Math.floor(z0); z <= z1; z++) {
-        if (a.r != null && Math.hypot(x + 0.5 - a.x, z + 0.5 - a.z) > a.r + 0.5) continue;
+        if (a.r != null && Math.hypot(x + 0.5 - a.x, z + 0.5 - a.z) > a.r + 0.5)
+          continue;
         mowCells.set(x * 100003 + z, { t: days, hd, off });
       }
     refreshArea(x0 - 1, z0 - 1, x1 + 1, z1 + 1);
@@ -463,7 +504,12 @@ float gGust(vec2 p) { vec2 d = uVegWindDir; float along = dot(p, d), across = -p
       return t;
     })();
     const m = (c, r = 0.55, mt = 0) =>
-      new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: mt, map: grime });
+      new THREE.MeshStandardMaterial({
+        color: c,
+        roughness: r,
+        metalness: mt,
+        map: grime,
+      });
     const paint = m(0xc83a22, 0.4),
       dark = m(0x222222, 0.8),
       steel = m(0x8a8f94, 0.35, 0.8),
@@ -489,19 +535,56 @@ float gGust(vec2 p) { vec2 d = uVegWindDir; float along = dot(p, d), across = -p
       [-0.45, 0.65, 0.2, 0.14],
       [0.45, 0.65, 0.2, 0.14],
     ])
-      add(new THREE.CylinderGeometry(r, r, w, 16), dark, x, r, z, 0, 0, Math.PI / 2);
+      add(
+        new THREE.CylinderGeometry(r, r, w, 16),
+        dark,
+        x,
+        r,
+        z,
+        0,
+        0,
+        Math.PI / 2,
+      );
     add(new THREE.BoxGeometry(0.5, 0.1, 0.45), seatM, 0, 0.82, -0.35);
     add(new THREE.BoxGeometry(0.5, 0.45, 0.08), seatM, 0, 1.05, -0.58);
-    add(new THREE.CylinderGeometry(0.025, 0.025, 0.6, 8), steel, 0, 0.98, 0.32, -0.5);
+    add(
+      new THREE.CylinderGeometry(0.025, 0.025, 0.6, 8),
+      steel,
+      0,
+      0.98,
+      0.32,
+      -0.5,
+    );
     add(new THREE.TorusGeometry(0.16, 0.025, 6, 16), dark, 0, 1.22, 0.2, -1.1);
     add(new THREE.CylinderGeometry(0.17, 0.2, 0.55, 10), shirt, 0, 1.15, -0.38);
     add(new THREE.SphereGeometry(0.12, 12, 10), skin, 0, 1.55, -0.36);
     add(new THREE.CylinderGeometry(0.13, 0.14, 0.07, 12), cap, 0, 1.64, -0.36);
     add(new THREE.BoxGeometry(0.14, 0.02, 0.12), cap, 0, 1.62, -0.24);
     for (const s of [-1, 1]) {
-      add(new THREE.CylinderGeometry(0.05, 0.045, 0.45, 8), shirt, s * 0.2, 1.15, -0.2, -0.9);
-      add(new THREE.CylinderGeometry(0.065, 0.06, 0.45, 8), pants, s * 0.12, 0.88, -0.12, -1.4);
-      add(new THREE.CylinderGeometry(0.055, 0.05, 0.42, 8), pants, s * 0.12, 0.72, 0.12, -0.2);
+      add(
+        new THREE.CylinderGeometry(0.05, 0.045, 0.45, 8),
+        shirt,
+        s * 0.2,
+        1.15,
+        -0.2,
+        -0.9,
+      );
+      add(
+        new THREE.CylinderGeometry(0.065, 0.06, 0.45, 8),
+        pants,
+        s * 0.12,
+        0.88,
+        -0.12,
+        -1.4,
+      );
+      add(
+        new THREE.CylinderGeometry(0.055, 0.05, 0.42, 8),
+        pants,
+        s * 0.12,
+        0.72,
+        0.12,
+        -0.2,
+      );
     }
     root.add(g);
     let job = null,
@@ -521,7 +604,8 @@ float gGust(vec2 p) { vec2 d = uVegWindDir; float along = dot(p, d), across = -p
         const cx = (a.x0 + a.x1) / 2,
           cz = (a.z0 + a.z1) / 2;
         const ext = (vx, vz) =>
-          Math.abs(((a.x1 - a.x0) / 2) * vx) + Math.abs(((a.z1 - a.z0) / 2) * vz);
+          Math.abs(((a.x1 - a.x0) / 2) * vx) +
+          Math.abs(((a.z1 - a.z0) / 2) * vz);
         const L = ext(dx, dz),
           W = ext(px, pz);
         job = {
@@ -596,8 +680,15 @@ float gGust(vec2 p) { vec2 d = uVegWindDir; float along = dot(p, d), across = -p
     const vis = cam.position.y < 120;
     for (const m of meshes) m.visible = vis && built;
     for (const { lu, ring } of mats)
-      lu.uSnap.value.set(Math.floor(cx / ring.dk) * ring.dk, Math.floor(cz / ring.dk) * ring.dk);
-    if (!job && (Math.abs(cx - (ox.x + FSIZE / 2)) > 24 || Math.abs(cz - (ox.y + FSIZE / 2)) > 24))
+      lu.uSnap.value.set(
+        Math.floor(cx / ring.dk) * ring.dk,
+        Math.floor(cz / ring.dk) * ring.dk,
+      );
+    if (
+      !job &&
+      (Math.abs(cx - (ox.x + FSIZE / 2)) > 24 ||
+        Math.abs(cz - (ox.y + FSIZE / 2)) > 24)
+    )
       startJob(cx, cz);
     if (job) {
       stepJob(built ? 24 : FN);
@@ -610,10 +701,15 @@ float gGust(vec2 p) { vec2 d = uVegWindDir; float along = dot(p, d), across = -p
     if (pp) P[n++].set(pp.x, pp.z, 0.55, 1);
     const list = game?.peds?.list || [];
     for (let i = 0; i < list.length && n < 15; i++) {
-      const q = list[i]?.position || list[i]?.group?.position || list[i]?.mesh?.position;
-      if (q && Math.abs(q.x - cx) < 40 && Math.abs(q.z - cz) < 40) P[n++].set(q.x, q.z, 0.5, 1);
+      const q =
+        list[i]?.position ||
+        list[i]?.group?.position ||
+        list[i]?.mesh?.position;
+      if (q && Math.abs(q.x - cx) < 40 && Math.abs(q.z - cz) < 40)
+        P[n++].set(q.x, q.z, 0.5, 1);
     }
-    if (mower.active) P[n++].set(mower.group.position.x, mower.group.position.z, 0.9, 0.8);
+    if (mower.active)
+      P[n++].set(mower.group.position.x, mower.group.position.z, 0.9, 0.8);
     for (; n < 16; n++) P[n].set(1e6, 1e6, 0, 0);
     mower.update(dt);
     autoT += dt; // daytime schedule: every ~90 s look for an overgrown park lawn near the camera and mow it
@@ -664,7 +760,10 @@ float gGust(vec2 p) { vec2 d = uVegWindDir; float along = dot(p, d), across = -p
       return {
         drawCalls: meshes.length,
         bladeSlots: RINGS.map((r) => Math.ceil((r.R * 2) / r.dk) ** 2),
-        trianglesMax: RINGS.reduce((a, r) => a + Math.ceil((r.R * 2) / r.dk) ** 2 * 5, 0),
+        trianglesMax: RINGS.reduce(
+          (a, r) => a + Math.ceil((r.R * 2) / r.dk) ** 2 * 5,
+          0,
+        ),
         rings: RINGS,
         fieldBuilding: !!job,
       };

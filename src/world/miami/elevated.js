@@ -27,7 +27,11 @@ export function createElevated({
   const mats = {
     asph:
       M.asphalt ||
-      new THREE.MeshStandardMaterial({ color: 0x8e8e8e, roughness: 0.92, vertexColors: true }),
+      new THREE.MeshStandardMaterial({
+        color: 0x8e8e8e,
+        roughness: 0.92,
+        vertexColors: true,
+      }),
     // highways track: weathered grey cast concrete (world-space CC0 concrete detail), not the city's beige plaster trim
     conc: makeElevatedConcrete(THREE), // ground pass: world-space cast concrete from the user's Concrete 3 scan, formwork joints, grime, barrier scuff line + scuppers (ground/concreteMaterial.js); the old generic atlas detail was too faint to read
     mark:
@@ -43,10 +47,22 @@ export function createElevated({
   const toMesh = (buf, mat, name, cast) => {
     if (!buf.n) return null;
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(buf.p.slice(0, buf.n * 3), 3));
-    g.setAttribute('normal', new THREE.BufferAttribute(buf.no.slice(0, buf.n * 3), 3));
-    g.setAttribute('uv', new THREE.BufferAttribute(buf.uv.slice(0, buf.n * 2), 2));
-    g.setAttribute('color', new THREE.BufferAttribute(buf.c.slice(0, buf.n * 3), 3));
+    g.setAttribute(
+      'position',
+      new THREE.BufferAttribute(buf.p.slice(0, buf.n * 3), 3),
+    );
+    g.setAttribute(
+      'normal',
+      new THREE.BufferAttribute(buf.no.slice(0, buf.n * 3), 3),
+    );
+    g.setAttribute(
+      'uv',
+      new THREE.BufferAttribute(buf.uv.slice(0, buf.n * 2), 2),
+    );
+    g.setAttribute(
+      'color',
+      new THREE.BufferAttribute(buf.c.slice(0, buf.n * 3), 3),
+    );
     g.computeBoundingSphere();
     g.computeBoundingBox();
     const m = new THREE.Mesh(g, mat);
@@ -62,7 +78,12 @@ export function createElevated({
   function boundsOf(tx, tz, b) {
     const T = data.tileSize || 200;
     return b
-      ? { x0: b.minX ?? b.x0, x1: b.maxX ?? b.x1, z0: b.minZ ?? b.z0, z1: b.maxZ ?? b.z1 }
+      ? {
+          x0: b.minX ?? b.x0,
+          x1: b.maxX ?? b.x1,
+          z0: b.minZ ?? b.z0,
+          z1: b.maxZ ?? b.z1,
+        }
       : { x0: tx * T, x1: (tx + 1) * T, z0: tz * T, z1: (tz + 1) * T };
   }
   function* buildTileSteps(tx, tz, tileBounds, opts = {}) {
@@ -75,7 +96,13 @@ export function createElevated({
     const res = {
       group,
       colliderDescs: [],
-      lamps: g.lampsT.map((l) => ({ x: l.x, y: l.y, z: l.z, ry: l.ry, elev: true })),
+      lamps: g.lampsT.map((l) => ({
+        x: l.x,
+        y: l.y,
+        z: l.z,
+        ry: l.ry,
+        elev: true,
+      })),
     };
     if (!g.segs.length && !g.piersT.length) return res;
     yield;
@@ -126,9 +153,22 @@ export function createElevated({
     }
     if (colliders && RAPIER) {
       if (visual) yield;
-      res.colliderDescs = yield* builder.buildCollidersGen(RAPIER, B, g.segs, g.piersT, g.runsT);
+      res.colliderDescs = yield* builder.buildCollidersGen(
+        RAPIER,
+        B,
+        g.segs,
+        g.piersT,
+        g.runsT,
+      );
     }
-    if (false) res.colliderDescs = builder.buildColliders(RAPIER, B, g.segs, g.piersT, g.runsT);
+    if (false)
+      res.colliderDescs = builder.buildColliders(
+        RAPIER,
+        B,
+        g.segs,
+        g.piersT,
+        g.runsT,
+      );
     return res;
   }
   function buildTile(tx, tz, tileBounds, opts) {
@@ -143,9 +183,18 @@ export function createElevated({
       buf = builder.buildLod(B, step);
     if (!buf.n) return null;
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(buf.p.slice(0, buf.n * 3), 3));
-    g.setAttribute('normal', new THREE.BufferAttribute(buf.no.slice(0, buf.n * 3), 3));
-    g.setAttribute('color', new THREE.BufferAttribute(buf.c.slice(0, buf.n * 3), 3));
+    g.setAttribute(
+      'position',
+      new THREE.BufferAttribute(buf.p.slice(0, buf.n * 3), 3),
+    );
+    g.setAttribute(
+      'normal',
+      new THREE.BufferAttribute(buf.no.slice(0, buf.n * 3), 3),
+    );
+    g.setAttribute(
+      'color',
+      new THREE.BufferAttribute(buf.c.slice(0, buf.n * 3), 3),
+    );
     g.computeBoundingSphere();
     return g;
   }

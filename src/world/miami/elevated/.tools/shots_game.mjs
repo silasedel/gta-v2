@@ -41,14 +41,17 @@ const { loadData } = await import('./env.mjs');
 const { buildNetwork } = await import('../network.js');
 const NET = buildNetwork(await loadData());
 const infoOf = (chainName, s) => {
-  const cands = NET.chains.filter((c) => c.name === chainName).sort((a, b) => b.length - a.length);
+  const cands = NET.chains
+    .filter((c) => c.name === chainName)
+    .sort((a, b) => b.length - a.length);
   if (!cands.length) return null;
   const c = cands[0],
     F = NET.framesAt(c, Math.min(c.length - 5, s));
   return { x: F.x, y: F.y, z: F.z, tx: F.tx, tz: F.tz };
 };
 const browser = await puppeteer.launch({
-  executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  executablePath:
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   headless: 'new',
   pipe: true,
   protocolTimeout: 0,
@@ -91,9 +94,15 @@ try {
       pos.set(F.x, F.y + 0.6, F.z);
       const anchor = { x: F.x, z: F.z };
       g.city.registerAnchor(anchor, 200);
-      for (let i = 0; i < 900 && !g.city.collidersReadyAt(F.x, F.z); i++) await frame();
+      for (let i = 0; i < 900 && !g.city.collidersReadyAt(F.x, F.z); i++)
+        await frame();
       if (!window.__shotCar) {
-        window.__shotCar = g.vehicles.spawn('sedan', pos, Math.atan2(F.tx, F.tz), { snap: false });
+        window.__shotCar = g.vehicles.spawn(
+          'sedan',
+          pos,
+          Math.atan2(F.tx, F.tz),
+          { snap: false },
+        );
         g.enterVehicle(window.__shotCar);
       } else {
         const b = window.__shotCar.body;
@@ -113,7 +122,14 @@ try {
     const views = {
       a1: [x + nx * 70 - tx * 60, y + 35, z + nz * 70 - tz * 60, x, y, z],
       a2: [x - nx * 70 + tx * 60, y + 35, z - nz * 70 + tz * 60, x, y, z],
-      a3: [x + nx * 45 + tx * 40, Math.max(2, y * 0.3), z + nz * 45 + tz * 40, x, y * 0.7, z],
+      a3: [
+        x + nx * 45 + tx * 40,
+        Math.max(2, y * 0.3),
+        z + nz * 45 + tz * 40,
+        x,
+        y * 0.7,
+        z,
+      ],
       a4: [x - nx * 30 - tx * 30, 1.8, z - nz * 30 - tz * 30, x, y, z],
       deck: [
         x - tx * 12 + nx * 1.8,

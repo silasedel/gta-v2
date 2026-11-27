@@ -26,7 +26,8 @@ globalThis.fetch = async (url) => {
     status: 200,
     json: async () => JSON.parse(buf.toString('utf8')),
     text: async () => buf.toString('utf8'),
-    arrayBuffer: async () => buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength),
+    arrayBuffer: async () =>
+      buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength),
   };
 };
 const { loadMiamiData } = await import(

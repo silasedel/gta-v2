@@ -28,7 +28,10 @@ const steps = [
 let tod = null;
 for (const [t, vn, off] of SHOTS) {
   if (t !== tod) {
-    steps.push({ eval: `(() => { game.timeOfDay = ${t}; return 1; })()`, sleep: 1500 });
+    steps.push({
+      eval: `(() => { game.timeOfDay = ${t}; return 1; })()`,
+      sleep: 1500,
+    });
     tod = t;
   }
   steps.push({
@@ -44,7 +47,10 @@ steps.push({
   eval: `(() => { game.cameraOverride = null; const v = (game.vehicles.nicoCars || []).find((c) => c.typeKey === 'truck9'); window.__t9 = v; const t = v.mesh.position; game.teleport(t.x + 2.5, undefined, t.z, 0); return 1; })()`,
   sleep: 1200,
 });
-steps.push({ eval: `(() => { game.enterVehicle(window.__t9); return 1; })()`, sleep: 2500 });
+steps.push({
+  eval: `(() => { game.enterVehicle(window.__t9); return 1; })()`,
+  sleep: 2500,
+});
 steps.push({
   log: 'truckDriven',
   eval: `(() => { const v = (game.vehicles.nicoCars || []).find((c) => c.typeKey === 'truck9'); if (!v) return 'missing';

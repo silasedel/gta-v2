@@ -21,7 +21,8 @@ import {
   edgePointAt,
 } from './graph.js';
 
-const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+const now = () =>
+  typeof performance !== 'undefined' ? performance.now() : Date.now();
 
 // ------------------------------------------------------------------------------------------------ profiles
 const BASE_TURN = {
@@ -57,7 +58,13 @@ export const PROFILES = {
     metric: 'time',
     speed: 1.18,
     kind: { residential: 0.9, service: 0.85, alley: 0.8 },
-    turn: { uturn: 12, enterMinor: 3, left: 4, stop: [3, 2.5, 5], signal: [8, 5, 13, 16] },
+    turn: {
+      uturn: 12,
+      enterMinor: 3,
+      left: 4,
+      stop: [3, 2.5, 5],
+      signal: [8, 5, 13, 16],
+    },
     uTurnStart: 9,
   },
   // police / ambulance / fire with lights on: runs signals, fast, U-turns anywhere legal
@@ -84,8 +91,21 @@ export const PROFILES = {
   truck: {
     metric: 'time',
     speed: 0.85,
-    kind: { residential: 1.6, living_street: 3, service: 1.5, alley: 6, tertiary: 1.1 },
-    turn: { right: 5, sharpRight: 12, left: 8, sharpLeft: 14, uturn: 240, enterMinor: 25 },
+    kind: {
+      residential: 1.6,
+      living_street: 3,
+      service: 1.5,
+      alley: 6,
+      tertiary: 1.1,
+    },
+    turn: {
+      right: 5,
+      sharpRight: 12,
+      left: 8,
+      sharpLeft: 14,
+      uturn: 240,
+      enterMinor: 25,
+    },
     uTurnStart: 120,
   },
   bus: {
@@ -95,7 +115,13 @@ export const PROFILES = {
     turn: { right: 5, sharpRight: 12, left: 8, sharpLeft: 14, uturn: 240 },
     uTurnStart: 120,
   },
-  taxi: { metric: 'time', speed: 1.04, kind: {}, turn: { uturn: 16 }, uTurnStart: 14 },
+  taxi: {
+    metric: 'time',
+    speed: 1.04,
+    kind: {},
+    turn: { uturn: 16 },
+    uTurnStart: 14,
+  },
   // no freeways ("avoid highways" option)
   streets: {
     metric: 'time',
@@ -105,7 +131,13 @@ export const PROFILES = {
     uTurnStart: 20,
   },
   // shortest distance, turn costs ignored, legal moves only (used for comparisons)
-  shortest: { metric: 'distance', speed: 1, kind: {}, turn: {}, uTurnStart: 30 },
+  shortest: {
+    metric: 'distance',
+    speed: 1,
+    kind: {},
+    turn: {},
+    uTurnStart: 30,
+  },
 };
 
 const compiled = new Map();
@@ -149,7 +181,10 @@ export function compileProfile(p) {
       if (c === TC.STOP) cost += T.stop[side[g]];
       else if (c === TC.ALLWAY) cost += T.allway + (side[g] === 2 ? 1 : 0);
       else if (c === TC.SIGNAL)
-        cost = g === TG.UTURN ? T.uturn + T.signal[3] * 0.5 : cost * 0.5 + T.signal[side[g]];
+        cost =
+          g === TG.UTURN
+            ? T.uturn + T.signal[3] * 0.5
+            : cost * 0.5 + T.signal[side[g]];
       if (t & T_ENTER_MINOR) cost += T.enterMinor;
       if (t & T_RAMP && g !== TG.UTURN) cost += T.ramp;
       if (t & T_ACROSS) cost += T.across;
@@ -232,7 +267,19 @@ class Heap {
 /** Node-level free-flow distance tables to and from `count` far-apart landmarks. Takes ~10-20 ms per landmark on a 100k node graph. */
 export function computeLandmarks(G, count = 16) {
   const t0 = now();
-  const { nN, nA, aFrom, aTo, aTime, nOutStart, nOut, nInStart, nIn, nMain, hub } = G;
+  const {
+    nN,
+    nA,
+    aFrom,
+    aTo,
+    aTime,
+    nOutStart,
+    nOut,
+    nInStart,
+    nIn,
+    nMain,
+    hub,
+  } = G;
   if (!nN || hub < 0) return null;
   const heap = new Heap(nN);
   const dijkstra = (src, fwd) => {
@@ -365,10 +412,14 @@ export class Router {
     c = new Float32Array(nA);
     if (P.metric === 'distance') {
       for (let a = 0; a < nA; a++)
-        c[a] = km[aKind[a]] === Infinity || (block && block[a]) ? Infinity : aLen[a];
+        c[a] =
+          km[aKind[a]] === Infinity || (block && block[a]) ? Infinity : aLen[a];
     } else if (mult) {
       for (let a = 0; a < nA; a++)
-        c[a] = block && block[a] ? Infinity : aTime[a] * km[aKind[a]] * (1 + (mult[a] - 1) * tw);
+        c[a] =
+          block && block[a]
+            ? Infinity
+            : aTime[a] * km[aKind[a]] * (1 + (mult[a] - 1) * tw);
     } else for (let a = 0; a < nA; a++) c[a] = aTime[a] * km[aKind[a]];
     this.costCache.set(P.name, c);
     return c;
@@ -378,7 +429,10 @@ export class Router {
   _snap(p, need, out, avoidFreeway) {
     const G = this.G;
     if (p.edge !== undefined && p.s !== undefined) {
-      const k = typeof p.edge === 'number' && G.idsAreIdx ? p.edge : G.eId.indexOf(p.edge);
+      const k =
+        typeof p.edge === 'number' && G.idsAreIdx
+          ? p.edge
+          : G.eId.indexOf(p.edge);
       if (k < 0 || k >= G.nE) return null;
       edgePointAt(G, k, p.s, this._pt);
       out.edge = k;
@@ -418,7 +472,8 @@ export class Router {
     const flip = P.uTurnStart * ((p.speed ?? 0) > 3 ? 1 : 0.45);
     const f = G.eArcF[k],
       b = G.eArcB[k];
-    if (f >= 0) out.push(f, 1 - sn.s / L, hasH && b >= 0 && al < -0.35 ? flip : 0);
+    if (f >= 0)
+      out.push(f, 1 - sn.s / L, hasH && b >= 0 && al < -0.35 ? flip : 0);
     if (b >= 0) out.push(b, sn.s / L, hasH && al > 0.35 ? flip : 0);
     return out;
   }
@@ -437,7 +492,19 @@ export class Router {
     if (!sa || !sb) return null;
     const cost = this.costs(P),
       turnCost = P.turnCost;
-    const { tStart, tTo, tType, aTo, aEdge, nx, nz, eArcF, eArcB, eLen, viaBans } = G;
+    const {
+      tStart,
+      tTo,
+      tType,
+      aTo,
+      aEdge,
+      nx,
+      nz,
+      eArcF,
+      eArcB,
+      eLen,
+      viaBans,
+    } = G;
     const avoid = opts.avoidArcs || null;
     const g = this.g,
       pred = this.pred,
@@ -478,14 +545,18 @@ export class Router {
         const a1 = lm.from[l][tn] - lm.from[l][s0],
           a2 = lm.to[l][s0] - lm.to[l][tn];
         sc.push([
-          Math.max(a1 === a1 && a1 < Infinity ? a1 : 0, a2 === a2 && a2 < Infinity ? a2 : 0),
+          Math.max(
+            a1 === a1 && a1 < Infinity ? a1 : 0,
+            a2 === a2 && a2 < Infinity ? a2 : 0,
+          ),
           l,
         ]);
       }
       sc.sort((p, q) => q[0] - p[0]);
       nAct = Math.min(opts.landmarks ?? 5, sc.length);
       act = [];
-      for (let i = 0; i < nAct; i++) act.push(lm.from[sc[i][1]], lm.to[sc[i][1]]);
+      for (let i = 0; i < nAct; i++)
+        act.push(lm.from[sc[i][1]], lm.to[sc[i][1]]);
     }
     const h = (v) => {
       let e = Math.hypot(nx[v] - tx, nz[v] - tz) * inv;
@@ -566,7 +637,8 @@ export class Router {
       for (let t = tStart[a], te = tStart[a + 1]; t < te; t++) {
         const b = tTo[t],
           cb = cost[b];
-        if (cb === Infinity || done[b] === stamp || (avoid && avoid[b])) continue;
+        if (cb === Infinity || done[b] === stamp || (avoid && avoid[b]))
+          continue;
         if (bans && pa >= 0 && viaBanned(bans, aEdge[pa], aEdge[b])) continue;
         const base = ga + turnCost[tType[t]];
         if (b === gF) {
@@ -737,7 +809,12 @@ export class Router {
       profile: P.name,
       viaTree: true,
       snapFrom: { x: sa.x, z: sa.z, dist: sa.dist, edge: sa.edge },
-      snapTo: { x: tree.to.x, z: tree.to.z, dist: tree.to.dist, edge: goalEdge },
+      snapTo: {
+        x: tree.to.x,
+        z: tree.to.z,
+        dist: tree.to.dist,
+        edge: goalEdge,
+      },
     };
   }
 
@@ -770,7 +847,14 @@ export class Router {
             tc = turnCost[tType[t]];
             break;
           }
-        if (tc < 0) return { cost: Infinity, time: Infinity, length: len, legal: false, at: i };
+        if (tc < 0)
+          return {
+            cost: Infinity,
+            time: Infinity,
+            length: len,
+            legal: false,
+            at: i,
+          };
         c += tc;
         turns += tc;
       }

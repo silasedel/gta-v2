@@ -180,8 +180,14 @@ function makeBillboards(THREE, max, fragmentShader, blending, uniforms, up) {
   geo.index = base.index;
   geo.setAttribute('position', base.getAttribute('position'));
   geo.setAttribute('uv', base.getAttribute('uv'));
-  const posSize = new THREE.InstancedBufferAttribute(new Float32Array(max * 4), 4);
-  const params = new THREE.InstancedBufferAttribute(new Float32Array(max * 4), 4);
+  const posSize = new THREE.InstancedBufferAttribute(
+    new Float32Array(max * 4),
+    4,
+  );
+  const params = new THREE.InstancedBufferAttribute(
+    new Float32Array(max * 4),
+    4,
+  );
   posSize.setUsage(THREE.DynamicDrawUsage);
   params.setUsage(THREE.DynamicDrawUsage);
   geo.setAttribute('iPosSize', posSize);
@@ -249,8 +255,14 @@ export function createFireSystem(THREE, scene, opts = {}) {
     'position',
     new THREE.BufferAttribute(ePos, 3).setUsage(THREE.DynamicDrawUsage),
   );
-  eGeo.setAttribute('aSize', new THREE.BufferAttribute(eSize, 1).setUsage(THREE.DynamicDrawUsage));
-  eGeo.setAttribute('aGlow', new THREE.BufferAttribute(eGlow, 1).setUsage(THREE.DynamicDrawUsage));
+  eGeo.setAttribute(
+    'aSize',
+    new THREE.BufferAttribute(eSize, 1).setUsage(THREE.DynamicDrawUsage),
+  );
+  eGeo.setAttribute(
+    'aGlow',
+    new THREE.BufferAttribute(eGlow, 1).setUsage(THREE.DynamicDrawUsage),
+  );
   eGeo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e7);
   const uScale = { value: 600 };
   const eMat = new THREE.ShaderMaterial({
@@ -298,7 +310,16 @@ export function createFireSystem(THREE, scene, opts = {}) {
   let emberNext = 0;
   const balls = [];
   for (let i = 0; i < 8; i++) {
-    balls.push({ alive: false, x: 0, y: 0, z: 0, r: 1, t: 0, dur: 1, seed: Math.random() });
+    balls.push({
+      alive: false,
+      x: 0,
+      y: 0,
+      z: 0,
+      r: 1,
+      t: 0,
+      dur: 1,
+      seed: Math.random(),
+    });
   }
   let time = 0;
   const rnd = (a, b) => a + Math.random() * (b - a);
@@ -395,7 +416,12 @@ export function createFireSystem(THREE, scene, opts = {}) {
     b.dur = 1.1 + 0.3 * k;
     b.seed = Math.random();
     for (let i = 0; i < 70 * k; i++) {
-      ember(pos.x + rnd(-1, 1), pos.y + rnd(0.3, 2), pos.z + rnd(-1, 1), 3.2 * k);
+      ember(
+        pos.x + rnd(-1, 1),
+        pos.y + rnd(0.3, 2),
+        pos.z + rnd(-1, 1),
+        3.2 * k,
+      );
     }
     // the cloud left behind: thick black smoke, then a lingering column
     for (let i = 0; i < 16 * k; i++) {
@@ -435,12 +461,14 @@ export function createFireSystem(THREE, scene, opts = {}) {
         fires.delete(key);
         continue;
       }
-      const flick = 0.85 + 0.15 * Math.sin(time * 17 + f.x) * Math.sin(time * 23 + f.z);
+      const flick =
+        0.85 + 0.15 * Math.sin(time * 17 + f.x) * Math.sin(time * 23 + f.z);
       for (const tg of f.tongues) {
         if (fi >= FLAME_MAX) {
           break;
         }
-        const pulse = 0.82 + 0.18 * Math.sin(time * (3.1 + tg.seed * 2) + tg.phase);
+        const pulse =
+          0.82 + 0.18 * Math.sin(time * (3.1 + tg.seed * 2) + tg.phase);
         flames.posSize.setXYZW(
           fi,
           f.x + tg.ox + windV.x * 0.03,
@@ -448,7 +476,13 @@ export function createFireSystem(THREE, scene, opts = {}) {
           f.z + tg.oz + windV.z * 0.03,
           tg.w * (0.85 + 0.15 * f.k),
         );
-        flames.params.setXYZW(fi, tg.h * pulse * f.k, tg.seed, 0.95 * f.k * flick, 0);
+        flames.params.setXYZW(
+          fi,
+          tg.h * pulse * f.k,
+          tg.seed,
+          0.95 * f.k * flick,
+          0,
+        );
         fi++;
       }
       // smoke column and embers
@@ -499,7 +533,13 @@ export function createFireSystem(THREE, scene, opts = {}) {
       }
       const grow = 1 - Math.pow(1 - Math.min(1, a * 2.2), 3);
       const size = b.r * (0.35 + 0.8 * grow);
-      flames.posSize.setXYZW(fi, b.x, b.y - size * 0.5 + a * 2.5, b.z, size * 2);
+      flames.posSize.setXYZW(
+        fi,
+        b.x,
+        b.y - size * 0.5 + a * 2.5,
+        b.z,
+        size * 2,
+      );
       flames.params.setXYZW(fi, size * 2, b.seed, 1, 1 + a);
       fi++;
       if (camera) {
@@ -535,7 +575,13 @@ export function createFireSystem(THREE, scene, opts = {}) {
       p.z += (p.vz + windV.z * 0.8 * a) * dt;
       const s = p.s0 + (p.s1 - p.s0) * Math.sqrt(a);
       smoke.posSize.setXYZW(si, p.x, p.y, p.z, s);
-      smoke.params.setXYZW(si, s, p.seed, p.op * Math.min(1, a * 6) * (1 - a) * (1 - a), a);
+      smoke.params.setXYZW(
+        si,
+        s,
+        p.seed,
+        p.op * Math.min(1, a * 6) * (1 - a) * (1 - a),
+        a,
+      );
       si++;
     }
     smoke.geo.instanceCount = si;
@@ -554,9 +600,12 @@ export function createFireSystem(THREE, scene, opts = {}) {
         eGlow[i] = 0;
         continue;
       }
-      eVel[i * 3] += (windV.x * 0.6 - eVel[i * 3]) * dt * 0.8 + (Math.random() - 0.5) * dt * 3;
+      eVel[i * 3] +=
+        (windV.x * 0.6 - eVel[i * 3]) * dt * 0.8 +
+        (Math.random() - 0.5) * dt * 3;
       eVel[i * 3 + 2] +=
-        (windV.z * 0.6 - eVel[i * 3 + 2]) * dt * 0.8 + (Math.random() - 0.5) * dt * 3;
+        (windV.z * 0.6 - eVel[i * 3 + 2]) * dt * 0.8 +
+        (Math.random() - 0.5) * dt * 3;
       eVel[i * 3 + 1] -= dt * 0.6;
       ePos[i * 3] += eVel[i * 3] * dt;
       ePos[i * 3 + 1] += eVel[i * 3 + 1] * dt;
@@ -571,7 +620,8 @@ export function createFireSystem(THREE, scene, opts = {}) {
     if (_hd.s > 0.01 && _hd.d < 120) {
       light.position.set(_hd.x, _hd.y, _hd.z);
       light.intensity =
-        (9 + 4 * Math.sin(time * 19) * Math.sin(time * 31 + 1.3)) * Math.min(2.5, _hd.s);
+        (9 + 4 * Math.sin(time * 19) * Math.sin(time * 31 + 1.3)) *
+        Math.min(2.5, _hd.s);
     } else {
       light.intensity = 0;
     }

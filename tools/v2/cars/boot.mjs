@@ -1,7 +1,8 @@
 // Boot probe for the library fleet: node tools/v2/cars/boot.mjs [--q '&libcars=0']  -> time to READY, vehicle stage, errors
 import { withBrowser, GAME_READY } from '../browser.mjs';
 const a = process.argv.slice(2);
-const q = a[a.indexOf('--q') + 1] && a.includes('--q') ? a[a.indexOf('--q') + 1] : '';
+const q =
+  a[a.indexOf('--q') + 1] && a.includes('--q') ? a[a.indexOf('--q') + 1] : '';
 await withBrowser({ width: 1280, height: 720, maxSeconds: 1000 }, async (b) => {
   const t0 = Date.now();
   await b.goto('http://127.0.0.1:5200/?mute' + q);

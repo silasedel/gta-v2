@@ -8,12 +8,16 @@ import { withBrowser } from '../browser.mjs';
 const OUT = path.resolve('tools/v2/roads/bake_out');
 fs.mkdirSync(OUT, { recursive: true });
 const JOBS = {
-  crack1: 'Models/Road Details/Road Crack 1 - Cracked Asphalt Slab Scan/Road Crack 1.glb',
-  pothole1: 'Models/Road Details/Pothole 1 - Patched Asphalt Pothole Scan Slab/Pothole 1.glb',
-  pothole2: 'Models/Road Details/Pothole 2 - Broken Asphalt Pothole Plane/Pothole 2.glb',
+  crack1:
+    'Models/Road Details/Road Crack 1 - Cracked Asphalt Slab Scan/Road Crack 1.glb',
+  pothole1:
+    'Models/Road Details/Pothole 1 - Patched Asphalt Pothole Scan Slab/Pothole 1.glb',
+  pothole2:
+    'Models/Road Details/Pothole 2 - Broken Asphalt Pothole Plane/Pothole 2.glb',
   manhole1:
     'Models/Sewer Grates/Manhole 1 - Concentric-Ring Cover In Cracked Asphalt Slab/Manhole 1.glb',
-  manhole2: 'Models/Sewer Grates/Manhole 2 - Rusty Round Cover In Patched Asphalt/Manhole 2.glb',
+  manhole2:
+    'Models/Sewer Grates/Manhole 2 - Rusty Round Cover In Patched Asphalt/Manhole 2.glb',
 };
 const ONLY = process.argv[2] ? process.argv[2].split(',') : null;
 const EXTRA = {
@@ -50,4 +54,7 @@ await withBrowser({ width: 800, height: 800, maxSeconds: 900 }, async (b) => {
 const prev = fs.existsSync(path.join(OUT, 'meta.json'))
   ? JSON.parse(fs.readFileSync(path.join(OUT, 'meta.json'), 'utf8'))
   : {};
-fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify({ ...prev, ...meta }, null, 1));
+fs.writeFileSync(
+  path.join(OUT, 'meta.json'),
+  JSON.stringify({ ...prev, ...meta }, null, 1),
+);

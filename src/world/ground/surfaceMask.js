@@ -15,7 +15,8 @@
 // leaves the scene. Shader side: GM_GLSL (gmHard(wp) / gmNear(wp) -> vec4, wp = world xz) + gmUniforms(sh.uniforms).
 import * as THREE from 'three';
 
-const OFF = typeof location !== 'undefined' && /[?&]gmask=0\b/.test(location.search); // A/B switch (audits)
+const OFF =
+  typeof location !== 'undefined' && /[?&]gmask=0\b/.test(location.search); // A/B switch (audits)
 const CASC = [
   { span: 160, size: 1024, blur: 512, bs: 1.5, every: 0.35, move: 10 },
   { span: 640, size: 2048, blur: 1024, bs: 0.75, every: 1.6, move: 48 },
@@ -30,8 +31,12 @@ const U = {
   uGMN2: { value: null },
   uGMR2: { value: new THREE.Vector4(0, 0, 1, 0) }, // far road field (whole road graph, 2 km around the camera): cheap shoulders at distance
   // cars near the camera, every frame: [x, z, half width, half length] and [cos yaw, sin yaw, press weight, 0]
-  uGMCar: { value: Array.from({ length: 12 }, () => new THREE.Vector4(1e6, 1e6, 1, 1)) },
-  uGMCarR: { value: Array.from({ length: 12 }, () => new THREE.Vector4(1, 0, 0, 0)) },
+  uGMCar: {
+    value: Array.from({ length: 12 }, () => new THREE.Vector4(1e6, 1e6, 1, 1)),
+  },
+  uGMCarR: {
+    value: Array.from({ length: 12 }, () => new THREE.Vector4(1, 0, 0, 0)),
+  },
 };
 export const GM_UNIFORMS = U;
 export function gmUniforms(uniforms) {
@@ -111,7 +116,11 @@ export function createSurfaceMask() {
     dropped = 0; // source mesh -> proxy
   const scene = new THREE.Scene();
   scene.matrixWorldAutoUpdate = false;
-  const mats = { asphalt: maxMat(KIND.asphalt), paved: maxMat(KIND.paved), car: maxMat(KIND.car) };
+  const mats = {
+    asphalt: maxMat(KIND.asphalt),
+    paved: maxMat(KIND.paved),
+    car: maxMat(KIND.car),
+  };
   const carGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); // unit quad (drives)
   // drives: unit quads in the alpha channel (MeshBasic writes alpha = opacity; color black, max blend keeps the other channels)
   const driveMat = new THREE.MeshBasicMaterial({
@@ -285,7 +294,12 @@ export function createSurfaceMask() {
     registered++;
   }
   function addDrive(x, z, ry, w, len) {
-    if (OFF || drvList.length >= DRV_N || !Number.isFinite(x + z + ry + w + len)) return false;
+    if (
+      OFF ||
+      drvList.length >= DRV_N ||
+      !Number.isFinite(x + z + ry + w + len)
+    )
+      return false;
     _q.setFromAxisAngle(_p.set(0, 1, 0), ry);
     _m.compose(_p.set(x, 0, z), _q, _s.set(w, 1, len));
     drives.setMatrixAt(drvList.length, _m);
@@ -296,7 +310,8 @@ export function createSurfaceMask() {
     return true;
   }
   function register(mesh, kind = 'asphalt') {
-    if (OFF || !mesh || !mesh.geometry || proxies.has(mesh) || !mats[kind]) return;
+    if (OFF || !mesh || !mesh.geometry || proxies.has(mesh) || !mats[kind])
+      return;
     const p = new THREE.Mesh(mesh.geometry, mats[kind]);
     p.matrixAutoUpdate = false;
     p.matrixWorldAutoUpdate = false;
@@ -305,6 +320,7 @@ export function createSurfaceMask() {
     p.userData.t0 = performance.now();
     p.visible = false;
     proxies.set(mesh, p);
+    mesh.userData.gmProxy = true; // its geometry is drawn by the mask too: keeps its GPU copy (miami/tileBatch.js)
     scene.add(p);
     registered++;
   }
@@ -379,10 +395,12 @@ export function createSurfaceMask() {
     // through them; the yard ground sheet itself ('ground:*' material) and see-through parts are left out
     for (const r of roots)
       r.traverse((o) => {
-        if (!o.isMesh || o.isInstancedMesh || autoDone.has(o) || !o.geometry) return;
+        if (!o.isMesh || o.isInstancedMesh || autoDone.has(o) || !o.geometry)
+          return;
         autoDone.add(o);
         const m = Array.isArray(o.material) ? o.material[0] : o.material;
-        if (!m || m.transparent || /^ground:|water|glass/i.test(m.name || '')) return;
+        if (!m || m.transparent || /^ground:|water|glass/i.test(m.name || ''))
+          return;
         if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
         _bb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
         const h = _bb.max.y - _bb.min.y,
@@ -423,7 +441,8 @@ export function createSurfaceMask() {
             ((m && m.name) || '') +
             ' ' +
             ((o.parent && o.parent.name) || '');
-        if (!/plant|weed|grass|palmetto|fern|shrub|bush|flower/i.test(nm)) return;
+        if (!/plant|weed|grass|palmetto|fern|shrub|bush|flower/i.test(nm))
+          return;
         const edge = /weed|grass/i.test(nm);
         if (m) gmVeg(m, { edge });
         if (o.customDepthMaterial) gmVeg(o.customDepthMaterial, { edge });
@@ -449,7 +468,9 @@ export function createSurfaceMask() {
         o.traverse((m) => {
           if (!m.isMesh || !m.geometry || m.visible === false) return;
           if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
-          _bx.copy(m.geometry.boundingBox).applyMatrix4(_m.multiplyMatrices(_bi, m.matrixWorld));
+          _bx
+            .copy(m.geometry.boundingBox)
+            .applyMatrix4(_m.multiplyMatrices(_bi, m.matrixWorld));
           B.union(_bx);
         });
         if (!B.isEmpty()) {
@@ -502,7 +523,10 @@ export function createSurfaceMask() {
       // airborne / flipped cars press nothing; a car resting on its wheels presses fully
       let gy = null;
       try {
-        gy = game.city && game.city.groundHeightAt ? game.city.groundHeightAt(p.x, p.z, p.y) : null;
+        gy =
+          game.city && game.city.groundHeightAt
+            ? game.city.groundHeightAt(p.x, p.z, p.y)
+            : null;
       } catch (e) {
         gy = null;
       }
@@ -541,8 +565,14 @@ export function createSurfaceMask() {
       autoT = 3;
       autoVeg(game);
     }
-    const due = C.filter((c) => c.t > c.every || Math.hypot(p.x - c.cx, p.z - c.cz) > c.move);
-    if (!due.length && !(F.t > F.every || Math.hypot(p.x - F.cx, p.z - F.cz) > F.move)) return;
+    const due = C.filter(
+      (c) => c.t > c.every || Math.hypot(p.x - c.cx, p.z - c.cz) > c.move,
+    );
+    if (
+      !due.length &&
+      !(F.t > F.every || Math.hypot(p.x - F.cx, p.z - F.cz) > F.move)
+    )
+      return;
     const t0 = performance.now();
     sync(game.scene);
     const prevRT = renderer.getRenderTarget(),
@@ -559,7 +589,8 @@ export function createSurfaceMask() {
       for (const c of due) renderCascade(renderer, c, p.x, p.z);
       if (farDue) {
         if (!farBuilt) buildFar(game);
-        if (farScene.children.length) renderCascade(renderer, F, p.x, p.z, farScene);
+        if (farScene.children.length)
+          renderCascade(renderer, F, p.x, p.z, farScene);
       }
     } finally {
       renderer.setRenderTarget(prevRT);
@@ -652,7 +683,9 @@ export function gmVeg(mat, o = {}) {
   if (!mat || OFF || mat.userData.gmVeg) return mat;
   mat.userData.gmVeg = true;
   const prev = mat.onBeforeCompile,
-    prevKey = mat.customProgramCacheKey ? mat.customProgramCacheKey.bind(mat) : () => '';
+    prevKey = mat.customProgramCacheKey
+      ? mat.customProgramCacheKey.bind(mat)
+      : () => '';
   const edge = o.edge ? 1 : 0;
   mat.onBeforeCompile = (sh, r) => {
     if (prev) prev.call(mat, sh, r);
@@ -691,7 +724,8 @@ export function gmVeg(mat, o = {}) {
       #endif`,
       );
   };
-  mat.customProgramCacheKey = () => prevKey() + '|gm2' + edge + (o.noPaved ? 'p' : '');
+  mat.customProgramCacheKey = () =>
+    prevKey() + '|gm2' + edge + (o.noPaved ? 'p' : '');
   mat.needsUpdate = true;
   return mat;
 }

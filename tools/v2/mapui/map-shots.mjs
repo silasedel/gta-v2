@@ -21,14 +21,17 @@ const VIEWS = [
   ['mini_keys', '&x=-1105&z=5500'],
   ['mini_naples', '&x=-4700&z=-220'],
 ];
-await withBrowser({ width: 1600, height: 1000, maxSeconds: 1800 }, async (b) => {
-  for (const [name, q] of VIEWS) {
-    if (ONLY && !ONLY.includes(name)) continue;
-    await b.goto(BASE + q);
-    await b.waitFor('window.mapReady === true', 120);
-    await b.sleep(name.startsWith('mini') ? 9000 : 7000);
-    await b.screenshot(`${OUT}/map_${TAG}_${name}.jpg`);
-    console.log('shot', name);
-  }
-  if (b.errors.length) console.log('CONSOLE ERRORS', b.errors.slice(0, 10));
-});
+await withBrowser(
+  { width: 1600, height: 1000, maxSeconds: 1800 },
+  async (b) => {
+    for (const [name, q] of VIEWS) {
+      if (ONLY && !ONLY.includes(name)) continue;
+      await b.goto(BASE + q);
+      await b.waitFor('window.mapReady === true', 120);
+      await b.sleep(name.startsWith('mini') ? 9000 : 7000);
+      await b.screenshot(`${OUT}/map_${TAG}_${name}.jpg`);
+      console.log('shot', name);
+    }
+    if (b.errors.length) console.log('CONSOLE ERRORS', b.errors.slice(0, 10));
+  },
+);

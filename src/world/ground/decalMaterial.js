@@ -32,7 +32,9 @@ export function makeDecalMaterial(THREE, asphalt, atlas) {
   m.userData.mipBias = asphalt.userData.mipBias ?? 0.35;
   m.userData.decal = true;
   const U = {
-    uDecRep: { value: asphalt.map ? asphalt.map.repeat : new THREE.Vector2(1, 1) },
+    uDecRep: {
+      value: asphalt.map ? asphalt.map.repeat : new THREE.Vector2(1, 1),
+    },
     tDecC: { value: atlas.col },
     tDecN: { value: atlas.nrm },
     tDecA: { value: atlas.arm },

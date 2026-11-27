@@ -4,8 +4,16 @@
 //   game.on('settings:changed', ({ key, value, previous, all }) => …)
 // When core-systems' game.settingsStore exists (adopt()), keys it defines are read from and written to it, so there
 // is one value per key; everything else is stored on this device in localStorage.
-import { SCHEMA, PRESETS, PRESET_KEYS, DEFAULTS, RENDER_DISTANCE, allItems } from './schema.js';
+import {
+  SCHEMA,
+  PRESETS,
+  PRESET_KEYS,
+  DEFAULTS,
+  RENDER_DISTANCE,
+  allItems,
+} from './schema.js';
 import { emitter, store as ls, clamp } from '../core/dom.js';
+import { installNames, setNames } from '../core/names.js';
 
 const KEY = 'portsolana.v2.settings';
 
@@ -35,8 +43,18 @@ export function createSettings(game, opts = {}) {
     }
     ls.set('portsolana.v2.gfxrev', 3);
   }
+  // 60 FPS mode (Nov 22): the new default preset; stored High / Extra High / Custom move to it once (?perf60=0 = old)
+  const P60_OFF = /[?&]perf60=0\b/.test(location.search);
+  if (!P60_OFF && ls.get('portsolana.v2.gfxrev', 0) < 4) {
+    if (saved.gfxPreset !== 'low' && saved.gfxPreset !== 'medium') {
+      Object.assign(saved, PRESETS.perf60);
+      saved.gfxPreset = 'perf60';
+    }
+    ls.set('portsolana.v2.gfxrev', 4);
+  }
   const values = { ...DEFAULTS };
-  for (const [k, v] of Object.entries(saved)) if (items.has(k)) values[k] = coerce(items.get(k), v);
+  for (const [k, v] of Object.entries(saved))
+    if (items.has(k)) values[k] = coerce(items.get(k), v);
   values.fullscreen = false;
   game.settings = game.settings || {};
   let firstRun = !ls.get(KEY, null);
@@ -48,15 +66,19 @@ export function createSettings(game, opts = {}) {
       return clamp(Math.round(v / it.step) * it.step, it.min, it.max);
     }
     if (it.type === 'toggle') return !!v;
+    if (it.type === 'text')
+      return it.clean ? it.clean(v, it.default) : String(v ?? it.default);
     if (it.type === 'choice')
       return it.options.some((o) => o.value === v)
         ? v
-        : (it.options.find((o) => String(o.value) === String(v))?.value ?? it.default);
+        : (it.options.find((o) => String(o.value) === String(v))?.value ??
+            it.default);
     return v;
   }
   function persist() {
     const out = {};
-    for (const [k, it] of items) if (!it.volatile && !extKeys.has(k)) out[k] = values[k];
+    for (const [k, it] of items)
+      if (!it.volatile && !extKeys.has(k)) out[k] = values[k];
     ls.set(KEY, out);
   }
   function mirror(k) {
@@ -64,7 +86,8 @@ export function createSettings(game, opts = {}) {
       v = values[k];
     S[k] = v;
     if (k === 'minimapMode') S.northUp = v === 'north';
-    if (k === 'gfxPreset') S.quality = v === 'low' || v === 'medium' ? 'medium' : 'high';
+    if (k === 'gfxPreset')
+      S.quality = v === 'low' || v === 'medium' ? 'medium' : 'high';
     if (k === 'renderDistance') S.renderDistanceScale = RENDER_DISTANCE[v] ?? 1;
     if (k.startsWith('vol')) {
       S.audio = S.audio || {};
@@ -148,7 +171,8 @@ export function createSettings(game, opts = {}) {
       padInvertY: !!values.padInvertY,
       vibration: !!values.vibration,
     });
-    if (bindings && bindings.layout !== values.padLayout) bindings.setLayout?.(values.padLayout);
+    if (bindings && bindings.layout !== values.padLayout)
+      bindings.setLayout?.(values.padLayout);
   }
   function apply(k) {
     switch (k) {
@@ -207,9 +231,17 @@ export function createSettings(game, opts = {}) {
       case 'language':
         applyRoot();
         break;
+      case 'maleName':
+      case 'femaleName':
+        setNames({ male: values.maleName, female: values.femaleName });
+        break;
       case 'dayMinutes':
         try {
-          if (game.time && 'dayMinutes' in game.time && game.time.dayMinutes !== values.dayMinutes)
+          if (
+            game.time &&
+            'dayMinutes' in game.time &&
+            game.time.dayMinutes !== values.dayMinutes
+          )
             game.time.dayMinutes = values.dayMinutes;
         } catch (e) {
           /* */
@@ -230,7 +262,9 @@ export function createSettings(game, opts = {}) {
       }
     });
     const focus = () => {
-      const m = values.muteOnFocusLoss && (document.hidden || !document.hasFocus());
+      // Nov 22 (user filming with a recorder or this chat focused): only a hidden / minimized window mutes; a visible
+      // game keeps its sound when another window has focus.
+      const m = values.muteOnFocusLoss && document.hidden;
       if (m !== focusMuted) {
         focusMuted = m;
         applyVolume();
@@ -301,10 +335,13 @@ export function createSettings(game, opts = {}) {
       tier = 2;
     try {
       const gl =
-        game.renderer?.getContext?.() || document.createElement('canvas').getContext('webgl2');
+        game.renderer?.getContext?.() ||
+        document.createElement('canvas').getContext('webgl2');
       const dbg = gl?.getExtension('WEBGL_debug_renderer_info');
       gpu = String(
-        dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl?.getParameter(gl.RENDERER) || '',
+        dbg
+          ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)
+          : gl?.getParameter(gl.RENDERER) || '',
       );
     } catch (e) {
       /* */
@@ -313,15 +350,25 @@ export function createSettings(game, opts = {}) {
       cores = navigator.hardwareConcurrency || 4,
       mem = navigator.deviceMemory || 8;
     if (/swiftshader|llvmpipe|software|basic render/.test(g)) tier = 0;
-    else if (/apple m\d+ (max|ultra)|rtx (30[789]|40[6789]|50)|rx (69|79)|radeon pro w/.test(g))
+    else if (
+      /apple m\d+ (max|ultra)|rtx (30[789]|40[6789]|50)|rx (69|79)|radeon pro w/.test(
+        g,
+      )
+    )
       tier = 3;
-    else if (/apple m\d+ pro|apple m[2-9]|rtx|rx (6[6-8]|7[6-8])|gtx 1(07|08)|arc a7/.test(g))
+    else if (
+      /apple m\d+ pro|apple m[2-9]|rtx|rx (6[6-8]|7[6-8])|gtx 1(07|08)|arc a7/.test(
+        g,
+      )
+    )
       tier = 2.5;
     else if (/apple m1|apple gpu|gtx|rx 5|iris xe|radeon/.test(g)) tier = 2;
     else if (/intel|uhd|hd graphics|mali|adreno/.test(g)) tier = 1;
     if (cores <= 4 || mem <= 4) tier = Math.min(tier, 1.5);
     const fps = game.perf?.fps;
-    let reason = gpu ? gpu.replace(/^ANGLE \((.*)\)$/, '$1').slice(0, 80) : 'Unknown graphics chip';
+    let reason = gpu
+      ? gpu.replace(/^ANGLE \((.*)\)$/, '$1').slice(0, 80)
+      : 'Unknown graphics chip';
     if (fps && game.clock?.elapsed > 8) {
       if (fps < 35) {
         tier = Math.min(tier, tier >= 3 ? 2 : tier - 1);
@@ -331,7 +378,8 @@ export function createSettings(game, opts = {}) {
         reason += ` · ${Math.round(fps)} fps measured`;
       }
     }
-    const preset = tier >= 3 ? 'ultra' : tier >= 2 ? 'high' : tier >= 1 ? 'medium' : 'low';
+    // Nov 22: capable machines get the 60 FPS mode (the frame is CPU-bound; High / Extra High stay in the list)
+    const preset = tier >= 2 ? 'perf60' : tier >= 1 ? 'medium' : 'low';
     return { preset, gpu, reason };
   }
   function reset(tabId) {
@@ -357,7 +405,11 @@ export function createSettings(game, opts = {}) {
       const it = items.get(d.key);
       if (!it) continue;
       extKeys.add(d.key);
-      if (it.type === 'choice' && Array.isArray(d.options) && d.options.length) {
+      if (
+        it.type === 'choice' &&
+        Array.isArray(d.options) &&
+        d.options.length
+      ) {
         const known = new Map(it.options.map((o) => [String(o.value), o]));
         it.options = d.options.map(
           (o) =>
@@ -400,6 +452,8 @@ export function createSettings(game, opts = {}) {
   }
 
   for (const k of items.keys()) mirror(k);
+  // the leads' display names (game.names, src/ui/core/names.js) apply from the first frame
+  installNames(game, { male: values.maleName, female: values.femaleName });
   const api = {
     schema: SCHEMA,
     presets: PRESETS,
@@ -412,6 +466,11 @@ export function createSettings(game, opts = {}) {
     applyPreset,
     detect,
     reset,
+    /** Settings > Game > Characters: both lead names back to the defaults. */
+    resetNames() {
+      set('maleName', items.get('maleName').default);
+      set('femaleName', items.get('femaleName').default);
+    },
     adopt,
     external,
     get externalStore() {

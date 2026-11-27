@@ -1,0 +1,76 @@
+{
+ "r0b_deck": {
+  "eye": [
+   1.4,
+   4.9,
+   6.9
+  ],
+  "look": [
+   -6.5,
+   0.0,
+   23.0
+  ],
+  "tod": 11,
+  "fov": 62,
+  "ref": "docs/v2/plan/nico_house/0_front_deck_mockup.webp"
+ },
+ "r7_dock_close": {
+  "eye": [
+   5.0,
+   1.6,
+   -14.0
+  ],
+  "look": [
+   1.8,
+   0.3,
+   -24.0
+  ],
+  "tod": 11,
+  "fov": 60,
+  "ref": "docs/v2/plan/nico_house/2_back_dock.webp"
+ },
+ "r2_back": {
+  "eye": [
+   2.5,
+   1.3,
+   -47.0
+  ],
+  "look": [
+   1.0,
+   3.0,
+   -4.0
+  ],
+  "tod": 10,
+  "fov": 52,
+  "ref": "docs/v2/plan/nico_house/2_back_dock.webp"
+ },
+ "docktop": {
+  "eye": [
+   1.8,
+   30.0,
+   -20.0
+  ],
+  "look": [
+   1.8,
+   0.0,
+   -20.5
+  ],
+  "tod": 11,
+  "fov": 60
+ },
+ "r1_front": {
+  "eye": [
+   -1.5,
+   1.6,
+   34.5
+  ],
+  "look": [
+   -1.5,
+   3.4,
+   2.0
+  ],
+  "tod": 10,
+  "fov": 52,
+  "ref": "docs/v2/plan/nico_house/1_front_street.webp"
+ }
+}

@@ -56,7 +56,8 @@
           for (const k in m.uniforms) {
             const v = m.uniforms[k]?.value;
             if (v && v.isTexture) used.add(v);
-            if (Array.isArray(v)) for (const x of v) if (x && x.isTexture) used.add(x);
+            if (Array.isArray(v))
+              for (const x of v) if (x && x.isTexture) used.add(x);
           }
       };
       game.scene.traverse((o) => {
@@ -79,7 +80,8 @@
         }
         alive++;
         const L = o._listeners?.dispose || [];
-        if (!L.some((f) => /^on(Geometry|Texture)Dispose$/.test(f.name))) continue;
+        if (!L.some((f) => /^on(Geometry|Texture)Dispose$/.test(f.name)))
+          continue;
         gpu++;
         if (used.has(o)) continue;
         orphan++;

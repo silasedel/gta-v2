@@ -66,13 +66,20 @@ export function loft(
         hu: Math.max(0, cr(a.hu, b.hu, c.hu, d.hu, t)),
         hd: Math.max(0, cr(a.hd, b.hd, c.hd, d.hd, t)),
         n: hermite01(b.n, c.n, t),
-        uX: b.u !== undefined && c.u !== undefined ? b.u + (c.u - b.u) * t : undefined,
+        uX:
+          b.u !== undefined && c.u !== undefined
+            ? b.u + (c.u - b.u) * t
+            : undefined,
       });
     }
   }
   // exact end values (splines can overshoot a closing point)
   Object.assign(rings[0], { w: S[0].w, hu: S[0].hu, hd: S[0].hd });
-  Object.assign(rings[rings.length - 1], { w: S[N - 1].w, hu: S[N - 1].hu, hd: S[N - 1].hd });
+  Object.assign(rings[rings.length - 1], {
+    w: S[N - 1].w,
+    hu: S[N - 1].hu,
+    hd: S[N - 1].hd,
+  });
   const M = rings.length,
     V = new THREE.Vector3(),
     T = new THREE.Vector3(),
@@ -119,7 +126,9 @@ export function loft(
         s = Math.sin(th);
       const sx = Math.sign(s) * Math.pow(Math.abs(s), e) * r.w,
         sy = Math.sign(c) * Math.pow(Math.abs(c), e) * (c >= 0 ? r.hu : r.hd);
-      V.set(r.p[0], r.p[1], r.p[2]).addScaledVector(R, sx).addScaledVector(U, sy);
+      V.set(r.p[0], r.p[1], r.p[2])
+        .addScaledVector(R, sx)
+        .addScaledVector(U, sy);
       pos.push(V.x, V.y, V.z);
       const va = th <= Math.PI ? th / Math.PI : (2 * Math.PI - th) / Math.PI;
       uvs.push(u0 + (u1 - u0) * r.along, 1 - (v0 + (v1 - v0) * va));
@@ -175,7 +184,9 @@ export function tube(THREE, pts, radii, opts = {}) {
   return loft(
     THREE,
     pts.map((p, i) => {
-      const r = Array.isArray(radii) ? radii[Math.min(i, radii.length - 1)] : radii;
+      const r = Array.isArray(radii)
+        ? radii[Math.min(i, radii.length - 1)]
+        : radii;
       return { p, w: r, h: r };
     }),
     { around: 8, subdiv: 2, ...opts },
@@ -217,7 +228,12 @@ export function sheet(THREE, fn, nu = 8, nv = 4, uv = [0, 0, 1, 1]) {
 
 // Flat polygon from a 2D outline [[a, b], ...] placed in a plane: 'yz' (side view: a -> z, b -> y, at x = offset),
 // 'xz' (top view: a -> x, b -> z, at y = offset), 'xy' (front view). UVs = outline bounding box mapped into `uv`.
-export function flat(THREE, outline, uv = [0, 0, 1, 1], { plane = 'yz', offset = 0 } = {}) {
+export function flat(
+  THREE,
+  outline,
+  uv = [0, 0, 1, 1],
+  { plane = 'yz', offset = 0 } = {},
+) {
   const sh = new THREE.Shape(outline.map((p) => new THREE.Vector2(p[0], p[1]))),
     g = new THREE.ShapeGeometry(sh, 6);
   const P = g.attributes.position,
@@ -245,7 +261,10 @@ export function flat(THREE, outline, uv = [0, 0, 1, 1], { plane = 'yz', offset =
     else pos.set([a, b, offset], i * 3);
     const fu = (a - a0) / (a1 - a0 || 1),
       fv = (b - b0) / (b1 - b0 || 1);
-    uvs.set([uv[0] + (uv[2] - uv[0]) * fu, 1 - (uv[3] - (uv[3] - uv[1]) * fv)], i * 2);
+    uvs.set(
+      [uv[0] + (uv[2] - uv[0]) * fu, 1 - (uv[3] - (uv[3] - uv[1]) * fv)],
+      i * 2,
+    );
     along[i] = fu;
   }
   const geo = new THREE.BufferGeometry();
@@ -302,7 +321,10 @@ export function ball(
   }
   g.scale(rr[0], rr[1], rr[2]);
   g.translate(center[0], center[1], center[2]);
-  g.setAttribute('along', new THREE.BufferAttribute(new Float32Array(P.count), 1));
+  g.setAttribute(
+    'along',
+    new THREE.BufferAttribute(new Float32Array(P.count), 1),
+  );
   return g;
 }
 
@@ -318,13 +340,20 @@ export function uvRect(THREE, geo, uv) {
   if (!geo.attributes.along)
     geo.setAttribute(
       'along',
-      new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count), 1),
+      new THREE.BufferAttribute(
+        new Float32Array(geo.attributes.position.count),
+        1,
+      ),
     );
   return geo;
 }
 
 // move/rotate/scale a geometry in place. rot is Euler XYZ in radians.
-export function xform(THREE, geo, { pos = [0, 0, 0], rot = [0, 0, 0], scale = 1 } = {}) {
+export function xform(
+  THREE,
+  geo,
+  { pos = [0, 0, 0], rot = [0, 0, 0], scale = 1 } = {},
+) {
   const s = Array.isArray(scale) ? scale : [scale, scale, scale];
   const m = new THREE.Matrix4().compose(
     new THREE.Vector3(...pos),
@@ -347,7 +376,10 @@ export function mirrorX(THREE, geo) {
   const g = geo.clone();
   g.userData = {
     ...geo.userData,
-    path: geo.userData.path?.map((r) => ({ ...r, p: [-r.p[0], r.p[1], r.p[2]] })),
+    path: geo.userData.path?.map((r) => ({
+      ...r,
+      p: [-r.p[0], r.p[1], r.p[2]],
+    })),
   };
   const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) p.setX(i, -p.getX(i));
@@ -369,17 +401,35 @@ export function merge(THREE, geos) {
     const n = g.attributes.position.count;
     if (!g.attributes.normal) g.computeVertexNormals();
     if (!g.attributes.uv)
-      g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2));
+      g.setAttribute(
+        'uv',
+        new THREE.BufferAttribute(new Float32Array(n * 2), 2),
+      );
     if (!g.attributes.along || g.attributes.along.count !== n)
-      g.setAttribute('along', new THREE.BufferAttribute(new Float32Array(n), 1));
+      g.setAttribute(
+        'along',
+        new THREE.BufferAttribute(new Float32Array(n), 1),
+      );
     if (anySkin && !g.attributes.skinIndex) {
-      g.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint16Array(n * 4), 4));
+      g.setAttribute(
+        'skinIndex',
+        new THREE.BufferAttribute(new Uint16Array(n * 4), 4),
+      );
       const w = new Float32Array(n * 4);
       for (let i = 0; i < n; i++) w[i * 4] = 1;
       g.setAttribute('skinWeight', new THREE.BufferAttribute(w, 4));
     }
     for (const k of Object.keys(g.attributes))
-      if (!['position', 'normal', 'uv', 'along', 'skinIndex', 'skinWeight'].includes(k))
+      if (
+        ![
+          'position',
+          'normal',
+          'uv',
+          'along',
+          'skinIndex',
+          'skinWeight',
+        ].includes(k)
+      )
         g.deleteAttribute(k);
     if (!g.index) {
       const ix = [];
@@ -414,8 +464,11 @@ export function crest(
     rows = 2,
   } = {},
 ) {
-  const path = body.userData.path.filter((r) => r.along >= from - 1e-6 && r.along <= to + 1e-6);
-  if (path.length < 2) throw new Error('crest: range does not cover two body rings');
+  const path = body.userData.path.filter(
+    (r) => r.along >= from - 1e-6 && r.along <= to + 1e-6,
+  );
+  if (path.length < 2)
+    throw new Error('crest: range does not cover two body rings');
   const sgn = side === 'dorsal' ? 1 : -1,
     pos = [],
     uvs = [],
@@ -473,7 +526,11 @@ export function surfacePoint(body, alongV, angle, side = 1) {
   // +X side: R may point to -X depending on the path direction, so pick the sign from the actual vector
   const Rx = mix(a.R.x, b.R.x),
     sg = (Rx >= 0 ? 1 : -1) * side;
-  const R = [mix(a.R.x, b.R.x) * sg, mix(a.R.y, b.R.y) * sg, mix(a.R.z, b.R.z) * sg],
+  const R = [
+      mix(a.R.x, b.R.x) * sg,
+      mix(a.R.y, b.R.y) * sg,
+      mix(a.R.z, b.R.z) * sg,
+    ],
     U = [mix(a.U.x, b.U.x), mix(a.U.y, b.U.y), mix(a.U.z, b.U.z)];
   const p = [
     mix(a.p[0], b.p[0]) + R[0] * w * s + U[0] * h * c,

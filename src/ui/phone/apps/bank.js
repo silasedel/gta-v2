@@ -6,7 +6,11 @@
 import './bank.css';
 import { GLYPH, categoryLook } from '../icons.js';
 
-const ACC = { checking: 'Everyday Checking', savings: 'High-Yield Savings', cash: 'Cash' };
+const ACC = {
+  checking: 'Everyday Checking',
+  savings: 'High-Yield Savings',
+  cash: 'Cash',
+};
 const MOBILE_FEE = (a) => Math.max(3, Math.round(a * 0.02 * 100) / 100);
 const r2 = (v) => Math.round(v * 100) / 100;
 
@@ -26,7 +30,9 @@ export default function bankApp(os) {
     cash = () => Number(Wl()?.cash ?? game.player?.money) || 0;
   const last4 = () => B()?.card?.last4 || '0000';
   const acctNo = (k) =>
-    k === 'savings' ? String((Number(last4()) * 7 + 4410) % 10000).padStart(4, '0') : last4();
+    k === 'savings'
+      ? String((Number(last4()) * 7 + 4410) % 10000).padStart(4, '0')
+      : last4();
 
   // ---------------------------------------------------------------- ledger views
   function ledger() {
@@ -39,7 +45,12 @@ export default function bankApp(os) {
     for (let i = L.length - 1; i >= 0 && out.length < (o.limit || 400); i--) {
       const e = L[i];
       if (o.filter === 'cash' && e.account !== 'cash') continue;
-      if (o.filter && o.filter !== 'cash' && e.account === 'cash' && e.category !== 'transfer')
+      if (
+        o.filter &&
+        o.filter !== 'cash' &&
+        e.account === 'cash' &&
+        e.category !== 'transfer'
+      )
         continue;
       if (e.category === 'transfer') {
         const pair = L[i - 1];
@@ -84,7 +95,8 @@ export default function bankApp(os) {
   }
   function subtitle(e) {
     const tm = os.clock((((e.t % 1440) + 1440) % 1440) / 60);
-    if (e.merged) return `${ACC[e.from] || e.from} → ${ACC[e.to] || e.to} · ${tm}`;
+    if (e.merged)
+      return `${ACC[e.from] || e.from} → ${ACC[e.to] || e.to} · ${tm}`;
     const what =
       e.category === 'wire'
         ? e.memo && !/^Sent with|^Wire transfer$/.test(e.memo)
@@ -123,7 +135,9 @@ export default function bankApp(os) {
       rows = [];
     const flush = () => {
       if (rows.length)
-        html += `<div class="kp-sec">${esc(os.dayLabel(day))}</div>` + os.rowsHTML(rows);
+        html +=
+          `<div class="kp-sec">${esc(os.dayLabel(day))}</div>` +
+          os.rowsHTML(rows);
       rows = [];
     };
     for (const e of list) {
@@ -179,13 +193,17 @@ export default function bankApp(os) {
       const dd = s[i].day;
       try {
         const x2 = game.time.dateOfDay(dd);
-        return days > 10 ? `${x2.monthName.slice(0, 3)} ${x2.day}` : x2.weekdayName.slice(0, 3);
+        return days > 10
+          ? `${x2.monthName.slice(0, 3)} ${x2.day}`
+          : x2.weekdayName.slice(0, 3);
       } catch (e) {
         return 'D' + dd;
       }
     };
     const ticks =
-      days > 10 ? [0, Math.floor((s.length - 1) / 2), s.length - 1] : s.map((_, i) => i);
+      days > 10
+        ? [0, Math.floor((s.length - 1) / 2), s.length - 1]
+        : s.map((_, i) => i);
     return `<svg class="bk-chart" viewBox="0 0 ${Wd} ${Hd + 18}" data-series='${JSON.stringify(s.map((p) => p.v))}' data-days='${JSON.stringify(s.map((p) => p.day))}'>
       <defs><linearGradient id="bkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${Bc.b}" stop-opacity=".38"/><stop offset="1" stop-color="${Bc.b}" stop-opacity="0"/></linearGradient></defs>
       ${[0.25, 0.5, 0.75].map((f) => `<line x1="0" x2="${Wd}" y1="${(pad + 8 + f * (Hd - pad * 2 - 22)).toFixed(1)}" y2="${(pad + 8 + f * (Hd - pad * 2 - 22)).toFixed(1)}" class="bk-grid"/>`).join('')}
@@ -210,7 +228,9 @@ export default function bankApp(os) {
     svg.addEventListener('pointermove', (e) => {
       const r = svg.getBoundingClientRect(),
         fx = (e.clientX - r.left) / r.width,
-        i = Math.round(Math.max(0, Math.min(1, (fx * 345 - 6) / 333)) * (vals.length - 1));
+        i = Math.round(
+          Math.max(0, Math.min(1, (fx * 345 - 6) / 333)) * (vals.length - 1),
+        );
       const x = 6 + (i / Math.max(1, vals.length - 1)) * 333,
         y = 14 + (1 - (vals[i] - lo) / span) * 94;
       hov.style.display = '';
@@ -232,7 +252,8 @@ export default function bankApp(os) {
   // ---------------------------------------------------------------- unlock (look only: no biometrics)
   function lockOverlay(app, then) {
     const Bc = brand();
-    const el = os.h(`<div class="bk-lock" style="--a:${Bc.a};--b:${Bc.b};--c:${Bc.c}">
+    const el =
+      os.h(`<div class="bk-lock" style="--a:${Bc.a};--b:${Bc.b};--c:${Bc.c}">
       <div class="bk-lock-brand">${Bc.logo ? `<img src="${Bc.logo}" alt="">` : G.dollar}<b>${esc(Bc.short)}</b></div>
       <div class="bk-face"><svg viewBox="0 0 100 100">
         <path class="bk-fc" d="M30 8H18A10 10 0 008 18v12M70 8h12a10 10 0 0110 10v12M30 92H18A10 10 0 018 82V70M70 92h12a10 10 0 0010-10V70"/>
@@ -280,7 +301,9 @@ export default function bankApp(os) {
   }
   function switchTab(app, t) {
     if (app.tab === t && app.stack.length === 1) {
-      app.stack[0]?.querySelector('.kp-scroll')?.scrollTo({ top: 0, behavior: 'smooth' });
+      app.stack[0]
+        ?.querySelector('.kp-scroll')
+        ?.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
     app.tab = t;
@@ -307,7 +330,13 @@ export default function bankApp(os) {
   }
   function greeting() {
     const h = Number(game.time?.hour ?? game.timeOfDay ?? 12);
-    return h < 5 ? 'Up late' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+    return h < 5
+      ? 'Up late'
+      : h < 12
+        ? 'Good morning'
+        : h < 17
+          ? 'Good afternoon'
+          : 'Good evening';
   }
   const tabAct = () => ({});
 
@@ -412,7 +441,9 @@ export default function bankApp(os) {
           top.querySelector('.bk-chart-w').innerHTML = chartSVG(chartDays);
           top
             .querySelectorAll('.bk-range button')
-            .forEach((b) => b.classList.toggle('on', Number(b.dataset.d) === chartDays));
+            .forEach((b) =>
+              b.classList.toggle('on', Number(b.dataset.d) === chartDays),
+            );
           mountChart(top);
         },
       },
@@ -565,7 +596,11 @@ export default function bankApp(os) {
           ${limitRow('Wire transfers', u.wire, L.wire.daily)}
           ${(() => {
             const a = B()?.atm?.({}) || {};
-            return limitRow('ATM withdrawals', 1000 - (Number(a.withdrawLimitLeft) || 0), 1000);
+            return limitRow(
+              'ATM withdrawals',
+              1000 - (Number(a.withdrawLimitLeft) || 0),
+              1000,
+            );
           })()}
         </div>
         <div class="kp-foot">Limits reset at midnight, game time. Instant payments arrive right away; wires within minutes.</div>`,
@@ -591,7 +626,12 @@ export default function bankApp(os) {
 
   function cardPage(app) {
     const Bc = brand(),
-      c = B()?.card || { last4: '0000', frozen: false, dailyLimit: 5000, spentToday: 0 };
+      c = B()?.card || {
+        last4: '0000',
+        frozen: false,
+        dailyLimit: 5000,
+        spentToday: 0,
+      };
     const f = Math.min(1, (c.spentToday || 0) / (c.dailyLimit || 5000)),
       atm = B()?.atm?.({}) || { withdrawLimitLeft: 1000 };
     return {
@@ -610,7 +650,9 @@ export default function bankApp(os) {
             icon: G.snow,
             tile: '#4aa3ff',
             title: 'Freeze card',
-            sub: c.frozen ? 'Card payments are declined' : 'Stop card payments right away',
+            sub: c.frozen
+              ? 'Card payments are declined'
+              : 'Stop card payments right away',
             right: `<span class="kp-switch ${c.frozen ? 'on' : ''}"></span>`,
             act: 'freeze',
             chevron: false,
@@ -638,17 +680,23 @@ export default function bankApp(os) {
   // ---------------------------------------------------------------- account details
   function accountPage(app, k) {
     const Bc = brand(),
-      bal = k === 'checking' ? checking() : k === 'savings' ? savings() : cash();
+      bal =
+        k === 'checking' ? checking() : k === 'savings' ? savings() : cash();
     const list =
       k === 'cash'
         ? activity({ filter: 'cash', limit: 60 })
         : activity({ limit: 200 })
-            .filter((e) => (e.merged ? e.to === k || e.from === k : e.account === k))
+            .filter((e) =>
+              e.merged ? e.to === k || e.from === k : e.account === k,
+            )
             .slice(0, 60);
     let extra = '';
     if (k === 'checking')
       extra = os.rowsHTML([
-        { title: 'Routing number', value: `<span class="bk-mono">${esc(routing())}</span>` },
+        {
+          title: 'Routing number',
+          value: `<span class="bk-mono">${esc(routing())}</span>`,
+        },
         {
           title: 'Account number',
           value: `<span class="bk-mono bk-reveal" data-act="reveal" data-f>•••• ${acctNo('checking')}</span>`,
@@ -657,7 +705,10 @@ export default function bankApp(os) {
     if (k === 'savings') {
       const acc = Number(game.systems?.money?.raw?.interestAccrued || 0) / 100;
       extra = os.rowsHTML([
-        { title: 'Interest rate', value: `${((B()?.savingsApy || 0.042) * 100).toFixed(2)}% APY` },
+        {
+          title: 'Interest rate',
+          value: `${((B()?.savingsApy || 0.042) * 100).toFixed(2)}% APY`,
+        },
         { title: 'Interest accrued', value: $(acc), sub: 'Paid on Mondays' },
       ]);
     }
@@ -693,7 +744,8 @@ export default function bankApp(os) {
         <div class="bk-acct-btns">${k === 'cash' ? `<button class="kp-btn" data-act="dep" data-f>${G.deposit}Deposit cash</button>` : `<button class="kp-btn" data-act="xfer" data-f>${G.transfer}Transfer</button>${k === 'checking' ? `<button class="kp-btn sec" data-act="send" data-f>${G.send}Send</button>` : ''}`}</div>
         ${extra}<div class="kp-sec-h"><b>Activity</b></div>${groupedActivity(list)}`,
       acts: {
-        xfer: () => os.push(transferPage(app, k === 'savings' ? 'savings' : 'checking')),
+        xfer: () =>
+          os.push(transferPage(app, k === 'savings' ? 'savings' : 'checking')),
         send: () => sendFlow(app),
         dep: () => os.push(atmPage(app, 'deposit')),
         tx: (el) => txSheet(Number(el.dataset.i)),
@@ -713,18 +765,23 @@ export default function bankApp(os) {
     };
     return map[brand().name] || '063100277';
   };
-  const fullAcct = () => `${String((Number(last4()) * 7919) % 1e6).padStart(6, '0')}${last4()}`;
+  const fullAcct = () =>
+    `${String((Number(last4()) * 7919) % 1e6).padStart(6, '0')}${last4()}`;
 
   // ---------------------------------------------------------------- transaction detail
   function txSheet(id) {
     const e =
-      activity({ limit: 400 }).find((x) => x.id === id) || ledger().find((x) => x.id === id);
+      activity({ limit: 400 }).find((x) => x.id === id) ||
+      ledger().find((x) => x.id === id);
     if (!e) return;
     const [g, col] = e.merged
       ? [/withdraw/i.test(e.memo) ? 'withdraw' : 'deposit', '#7c8494']
       : categoryLook(e);
     const amt = e.merged ? e.display : e.amount;
-    const c = e.category === 'wire' ? os.data.contacts().find((x) => x.name === e.party) : null;
+    const c =
+      e.category === 'wire'
+        ? os.data.contacts().find((x) => x.name === e.party)
+        : null;
     os.sheet({
       title: '',
       cls: 'bk-txsheet',
@@ -740,7 +797,9 @@ export default function bankApp(os) {
             ),
           },
           { title: 'Category', value: esc(cap(e.category)) },
-          ...(e.memo && e.memo !== title(e) ? [{ title: 'Memo', value: esc(e.memo) }] : []),
+          ...(e.memo && e.memo !== title(e)
+            ? [{ title: 'Memo', value: esc(e.memo) }]
+            : []),
           ...(e.place ? [{ title: 'Where', value: esc(e.place) }] : []),
           { title: 'Method', value: esc(cap(e.method || 'bank')) },
           ...(e.account !== 'cash' || e.merged
@@ -773,10 +832,13 @@ export default function bankApp(os) {
       .filter(Boolean)
       .slice(0, 5);
     const match = (c) =>
-      !q || (c.name + ' ' + (c.role || '')).toLowerCase().includes(q.toLowerCase());
+      !q ||
+      (c.name + ' ' + (c.role || '')).toLowerCase().includes(q.toLowerCase());
     const people = all
         .filter((c) => c.kind !== 'staff' && match(c))
-        .sort((a, b) => a.name.replace(/^\W+/, '').localeCompare(b.name.replace(/^\W+/, ''))),
+        .sort((a, b) =>
+          a.name.replace(/^\W+/, '').localeCompare(b.name.replace(/^\W+/, '')),
+        ),
       staff = all.filter((c) => c.kind === 'staff' && match(c));
     const row = (c) => ({
       avatar: os.contactAvatar(c, 40),
@@ -853,7 +915,11 @@ export default function bankApp(os) {
         },
         next: () => {
           if (!valid()) return;
-          const id = os.data.addPayee({ name: nameV.trim(), routing: rtV, accountNo: acV });
+          const id = os.data.addPayee({
+            name: nameV.trim(),
+            routing: rtV,
+            accountNo: acV,
+          });
           const c = os.data.contact(id);
           if (!save) {
             os.data.S.payees = os.data.S.payees.filter((p) => p.id !== id);
@@ -867,7 +933,8 @@ export default function bankApp(os) {
           hint = el.querySelector('.bk-hint');
         el.querySelectorAll('input').forEach((inp) => {
           inp.addEventListener('input', () => {
-            if (inp.dataset.k !== 'name') inp.value = inp.value.replace(/\D/g, '');
+            if (inp.dataset.k !== 'name')
+              inp.value = inp.value.replace(/\D/g, '');
             if (inp.dataset.k === 'name') nameV = inp.value;
             if (inp.dataset.k === 'rt') rtV = inp.value;
             if (inp.dataset.k === 'ac') acV = inp.value;
@@ -877,7 +944,9 @@ export default function bankApp(os) {
                   ? 'Valid routing number'
                   : 'That routing number is not valid'
                 : '';
-            hint.className = 'bk-hint ' + (rtV.length === 9 ? (abaOk(rtV) ? 'ok' : 'bad') : '');
+            hint.className =
+              'bk-hint ' +
+              (rtV.length === 9 ? (abaOk(rtV) ? 'ok' : 'bad') : '');
             btn.disabled = !valid();
           });
           inp.addEventListener('keydown', (e) => {
@@ -892,7 +961,11 @@ export default function bankApp(os) {
     const d = [...String(r)].map(Number);
     return (
       d.length === 9 &&
-      (3 * (d[0] + d[3] + d[6]) + 7 * (d[1] + d[4] + d[7]) + (d[2] + d[5] + d[8])) % 10 === 0
+      (3 * (d[0] + d[3] + d[6]) +
+        7 * (d[1] + d[4] + d[7]) +
+        (d[2] + d[5] + d[8])) %
+        10 ===
+        0
     );
   };
 
@@ -943,7 +1016,9 @@ export default function bankApp(os) {
         ? `${$(q.available)} available`
         : bad
           ? os.wire.reasonText(q.reason) +
-            (q.reason === 'per_transfer' || q.reason === 'daily' ? ` Max ${$(q.max)}.` : '')
+            (q.reason === 'per_transfer' || q.reason === 'daily'
+              ? ` Max ${$(q.max)}.`
+              : '')
           : q.fee
             ? `+ ${$(q.fee)} wire fee · ${$(q.available - q.total)} left after`
             : `${$(q.available - q.total)} left after`;
@@ -1021,7 +1096,8 @@ export default function bankApp(os) {
         <div class="kp-btns"><button class="kp-btn" data-act="next" data-f>Review</button></div>`,
       acts: {
         sug: (el) => {
-          const i = os.app.stack[os.app.stack.length - 1].querySelector('input');
+          const i =
+            os.app.stack[os.app.stack.length - 1].querySelector('input');
           i.value = el.dataset.v;
           memo = i.value;
           os.sound('tick', 0.4);
@@ -1057,7 +1133,10 @@ export default function bankApp(os) {
         </div>
         ${os.rowsHTML([
           { title: 'Amount', value: $(q.amount) },
-          { title: q.kind === 'wire' ? 'Wire fee' : 'Fee', value: q.fee ? $(q.fee) : 'Free' },
+          {
+            title: q.kind === 'wire' ? 'Wire fee' : 'Fee',
+            value: q.fee ? $(q.fee) : 'Free',
+          },
           { title: 'Total', value: `<b>${$(q.total)}</b>`, valueCls: 'strong' },
           { title: 'Arrives', value: esc(q.arrives) },
           ...(memo ? [{ title: 'Memo', value: esc(memo) }] : []),
@@ -1066,7 +1145,10 @@ export default function bankApp(os) {
         ${!q.ok ? `<div class="bk-hookline bad">${G.alert}<span>${esc(os.wire.reasonText(q.reason))}</span></div>` : ''}
         <div class="bk-slide ${q.ok ? '' : 'disabled'}" data-hold data-f data-autofocus><i class="bk-slide-fill"></i><span class="bk-slide-t">Slide to send</span><b class="bk-knob">${G.send}</b></div>
         <div class="bk-slide-hint">Drag, or hold Enter / A</div>`,
-      mount: (el) => mountSlider(el.querySelector('.bk-slide'), () => doSend(app, c, amount, memo)),
+      mount: (el) =>
+        mountSlider(el.querySelector('.bk-slide'), () =>
+          doSend(app, c, amount, memo),
+        ),
       onShow: () => syncDepth(app),
     };
   }
@@ -1170,7 +1252,10 @@ export default function bankApp(os) {
       if (r.ok) {
         os.push(successPage(app, c, r), { sound: false });
         if (r.reply && c.kind !== 'payee')
-          setTimeout(() => os.data.addMessage(c.id, r.reply), 5200 + Math.random() * 3000);
+          setTimeout(
+            () => os.data.addMessage(c.id, r.reply),
+            5200 + Math.random() * 3000,
+          );
         if (r.effect) setTimeout(() => os.toast(r.effect, 'good'), 900);
       } else os.push(failPage(app, c, amount, r), { sound: false });
       if (app.tab && app.stack[0]) {
@@ -1194,7 +1279,8 @@ export default function bankApp(os) {
       acts: {
         receipt: () => os.push(receiptPage(app, c, r)),
         done: () => {
-          while (app.stack.length > 1) os.pop({ instant: app.stack.length > 2 });
+          while (app.stack.length > 1)
+            os.pop({ instant: app.stack.length > 2 });
         },
       },
       onBack: () => {
@@ -1229,7 +1315,8 @@ export default function bankApp(os) {
         <div class="kp-btns"><button class="kp-btn" data-act="done" data-f data-autofocus>Done</button></div>`,
       acts: {
         done: () => {
-          while (app.stack.length > 1) os.pop({ instant: app.stack.length > 2 });
+          while (app.stack.length > 1)
+            os.pop({ instant: app.stack.length > 2 });
         },
       },
       onShow: () => syncDepth(app),
@@ -1250,7 +1337,8 @@ export default function bankApp(os) {
           os.push(amountPage(app, c));
         },
         done: () => {
-          while (app.stack.length > 1) os.pop({ instant: app.stack.length > 2 });
+          while (app.stack.length > 1)
+            os.pop({ instant: app.stack.length > 2 });
         },
       },
       onShow: () => syncDepth(app),
@@ -1261,13 +1349,16 @@ export default function bankApp(os) {
   function transferPage(app, from = 'checking') {
     let m,
       el0,
-      dir = from === 'savings' ? ['savings', 'checking'] : ['checking', 'savings'];
+      dir =
+        from === 'savings' ? ['savings', 'checking'] : ['checking', 'savings'];
     const bal = (k) => (k === 'checking' ? checking() : savings());
     const paint = () => {
       el0.querySelector('.bk-x-from b').textContent = ACC[dir[0]];
-      el0.querySelector('.bk-x-from small').textContent = `${$(bal(dir[0]))} available`;
+      el0.querySelector('.bk-x-from small').textContent =
+        `${$(bal(dir[0]))} available`;
       el0.querySelector('.bk-x-to b').textContent = ACC[dir[1]];
-      el0.querySelector('.bk-x-to small').textContent = `${$(bal(dir[1]))} balance`;
+      el0.querySelector('.bk-x-to small').textContent =
+        `${$(bal(dir[1]))} balance`;
       const a = el0.querySelector('.bk-amt'),
         bad = m.v > bal(dir[0]);
       a.textContent = os.amountText(m.s);
@@ -1308,7 +1399,12 @@ export default function bankApp(os) {
             os.pop();
             refreshUnder(app);
           } else
-            os.toast(r?.reason === 'insufficient' ? 'Not enough money' : 'Transfer failed', 'bad');
+            os.toast(
+              r?.reason === 'insufficient'
+                ? 'Not enough money'
+                : 'Transfer failed',
+              'bad',
+            );
         },
       },
       onDigit: (k) => {
@@ -1355,14 +1451,19 @@ export default function bankApp(os) {
       } else {
         const fee = near ? 0 : MOBILE_FEE(v);
         if (v > cash()) bad = `You only have ${$(cash())} in cash.`;
-        else if (!near && v > 0 && v <= fee) bad = 'Amount is below the deposit fee.';
+        else if (!near && v > 0 && v <= fee)
+          bad = 'Amount is below the deposit fee.';
         info = near
           ? `${$(cash())} cash on hand · free at this ATM`
           : `${$(cash())} cash on hand · ${v > 0 ? $(fee) : '2% (min $3)'} mobile deposit fee`;
       }
       a.classList.toggle('bad', !!bad && v > 0);
-      msg.textContent = bad && (v > 0 || (!near && mode === 'withdraw')) ? bad : info;
-      msg.classList.toggle('bad', !!bad && (v > 0 || (!near && mode === 'withdraw')));
+      msg.textContent =
+        bad && (v > 0 || (!near && mode === 'withdraw')) ? bad : info;
+      msg.classList.toggle(
+        'bad',
+        !!bad && (v > 0 || (!near && mode === 'withdraw')),
+      );
       go.disabled = !(v > 0) || !!bad;
       go.textContent =
         mode === 'withdraw'
@@ -1375,7 +1476,9 @@ export default function bankApp(os) {
     const quick = () =>
       mode === 'withdraw'
         ? [20, 40, 60, 100, 200, 500]
-        : [Math.floor(cash()), 50, 100, 500].filter((v, i, a) => v > 0 && a.indexOf(v) === i);
+        : [Math.floor(cash()), 50, 100, 500].filter(
+            (v, i, a) => v > 0 && a.indexOf(v) === i,
+          );
     const N = near ? null : os.nearestAtm();
     return {
       title: 'Cash',
@@ -1411,7 +1514,8 @@ export default function bankApp(os) {
         go: () => {
           const v = m.v;
           let r;
-          if (mode === 'withdraw') r = B()?.withdraw?.(v, { atm: { place: near?.place || null } });
+          if (mode === 'withdraw')
+            r = B()?.withdraw?.(v, { atm: { place: near?.place || null } });
           else {
             r = B()?.deposit?.(
               v,
@@ -1432,7 +1536,10 @@ export default function bankApp(os) {
           }
           if (r?.ok) {
             os.sound('confirm', 0.6);
-            os.toast(mode === 'withdraw' ? `${$(v)} withdrawn` : `${$(v)} deposited`, 'good');
+            os.toast(
+              mode === 'withdraw' ? `${$(v)} withdrawn` : `${$(v)} deposited`,
+              'good',
+            );
             os.pop();
             refreshUnder(app);
           } else
@@ -1531,8 +1638,14 @@ export default function bankApp(os) {
     icon: () => {
       const Bc = brand();
       return Bc.logo
-        ? { bg: `linear-gradient(150deg, ${Bc.a} 0%, ${Bc.c} 100%)`, img: Bc.logo }
-        : { bg: `linear-gradient(150deg, ${Bc.a} 0%, ${Bc.c} 100%)`, svg: os.APP_ICONS.bank.svg };
+        ? {
+            bg: `linear-gradient(150deg, ${Bc.a} 0%, ${Bc.c} 100%)`,
+            img: Bc.logo,
+          }
+        : {
+            bg: `linear-gradient(150deg, ${Bc.a} 0%, ${Bc.c} 100%)`,
+            svg: os.APP_ICONS.bank.svg,
+          };
     },
     badge: () => {
       try {
@@ -1581,7 +1694,8 @@ export default function bankApp(os) {
       else go();
     },
     deepLink(app, opts = {}) {
-      if (opts.atm) os.push(atmPage(app, os.atmNearby() ? 'withdraw' : 'deposit'));
+      if (opts.atm)
+        os.push(atmPage(app, os.atmNearby() ? 'withdraw' : 'deposit'));
       else if (opts.fines) os.push(finesPage(app));
       else if (opts.send) {
         const c = opts.to && os.data.contact(opts.to);

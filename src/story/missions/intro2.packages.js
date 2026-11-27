@@ -1,5 +1,5 @@
-// Intro v2, storyboard panel 9 (COLLECT PACKAGES): the wrapped bales float on the turquoise water where the plane
-// dropped them; Nico runs the boat alongside each one and hauls it aboard. Then Lou on the radio: Cisco, the crew's
+// Intro v2, storyboard panel 9 (THE DROP): the bales are aboard (Nico hauled them in under the plane in
+// intro2.smuggling: following the plane and collecting are one step since Nov 25). Lou on the radio: Cisco, the crew's
 // man in the Glades, was grabbed by the Sawgrass Boys and is held at their island camp. Nico heads for the Glades.
 import { defineMission } from '../runner.js';
 import {
@@ -9,44 +9,44 @@ import {
   setHour,
   takeBoat,
   placeBoat,
-  spawnBale,
-  bobBales,
   playerVehicle,
 } from './lib/intro.js';
-
-const PICK_R = 7; // m from a bale: alongside, he hauls it in
-
-// where the bales are: the spots the drop plane left them at (story state), else spread along the drop line
-function baleSpots(ctx) {
-  const saved = ctx.story.state.get('intro2.bales');
-  if (Array.isArray(saved) && saved.length >= 6) return saved.slice(0, 6);
-  const out = [];
-  for (let i = 1; i <= 6; i++) {
-    const p = PLACES.dropLine[i];
-    out.push({ x: p.x + Math.sin(i * 2.1) * 25 - 30, z: p.z + Math.cos(i * 1.3) * 25 - 45 });
-  }
-  return out;
-}
 
 function radioCall(ctx) {
   const p = ctx.game.player.position;
   const h = ctx.game.player.heading || 0;
-  const back = [p.x - Math.sin(h) * 10, p.y + 3.6, p.z - Math.cos(h) * 10];
+  const fx = Math.sin(h);
+  const fz = Math.cos(h);
+  // the boat runs on under the call (the player is held, it coasts): the cameras ride with him. Fixed points made at
+  // the start had drifted 10 m astern by the second shot, which then filmed the empty T-top (story polish Nov 21)
+  const back = () => [p.x - fx * 10, p.y + 3.6, p.z - fz * 10];
+  // low on the water off the quarter, the boat and the bay ahead of it (a camera beside the helm only found the
+  // console and the T-top)
+  const sea = ctx.game.city?.seaLevel ?? -0.12;
+  const side = () => [
+    p.x - fx * 8 + fz * 3.2,
+    sea + 0.9,
+    p.z - fz * 8 - fx * 3.2,
+  ];
+  const head = () => [p.x + fx * 5, p.y + 1.6, p.z + fz * 5];
   return {
     id: 'intro2.packages.radio',
     letterbox: false,
     fadeIn: false,
     fadeOut: false,
     shots: [
-      { dur: 6, mm: 35, from: { pos: back, look: [p.x, p.y + 1.2, p.z] }, handheld: 0.6 },
+      {
+        dur: 6,
+        mm: 35,
+        from: { pos: back, look: () => [p.x, p.y + 1.2, p.z] },
+        handheld: 0.6,
+      },
       {
         dur: 7.5,
-        mm: 60,
-        from: {
-          pos: [p.x + Math.cos(h) * 3.2, p.y + 1.9, p.z - Math.sin(h) * 3.2],
-          look: [p.x, p.y + 1.6, p.z],
-        },
-        aperture: 1.6,
+        mm: 45,
+        from: { pos: side, look: head },
+        aperture: 0.6,
+        handheld: 0.5,
       },
     ],
     phone: { who: 'Lou', from: 0, to: 13.5 },
@@ -61,15 +61,20 @@ function radioCall(ctx) {
         at: 3.5,
         who: 'Lou',
         text: 'His last call said airboats. The Sawgrass Boys took him off his skiff.',
-        ms: 3300,
+        ms: 3700,
       },
       {
-        at: 7.0,
+        at: 7.3,
         who: 'Lou',
-        text: 'They’ve got a camp on a hammock out in the sloughs. They want what’s in your boat.',
+        text: 'They’ve got a camp out in the sloughs. They want what’s in your boat.',
         ms: 3500,
       },
-      { at: 10.8, who: 'Nico', text: 'Then they can come get it. Send me the spot.', ms: 2600 },
+      {
+        at: 11.2,
+        who: 'Nico',
+        text: 'Then they can come get it. Send me the spot.',
+        ms: 2300,
+      },
     ],
   };
 }
@@ -80,60 +85,20 @@ export default defineMission({
   giver: 'Lou',
   intro: true,
   requires: ['intro2.smuggling'],
-  start: { teleport: false, at: PLACES.dropLine[3] },
+  start: { teleport: false, at: PLACES.dropLine[PLACES.dropLine.length - 1] },
   end: { at: PLACES.gladesMouth },
   async setup(ctx) {
     await asNico(ctx.game);
     setHour(ctx.game, HOURS.marina + 0.4);
-    const spots = baleSpots(ctx);
-    ctx.data.spots = spots;
-    // a resumed save or a replay starts at the first bale, in the boat
+    // a resumed save or a replay starts at the end of the drop line, in the boat
+    const end = PLACES.dropLine[PLACES.dropLine.length - 1];
     if (!playerVehicle(ctx.game)) {
-      const a = spots[0];
-      const at = { x: a.x + 30, z: a.z + 30, heading: Math.atan2(-30, -30) };
+      const at = { x: end.x, z: end.z, heading: end.heading ?? Math.PI };
       ctx.game.teleport(at.x, null, at.z, at.heading);
       takeBoat(ctx, 'boat', at);
-    } else takeBoat(ctx, 'boat', spots[0]);
-    for (let i = 0; i < spots.length; i++) await spawnBale(ctx, i, spots[i]);
+    } else takeBoat(ctx, 'boat', end);
   },
   steps: [
-    {
-      id: 'collect',
-      text: 'Collect the bales',
-      checkpoint: {
-        at: (game) => {
-          const s = game.story?.state?.get('intro2.bales')?.[0] || PLACES.dropLine[1];
-          return { x: s.x + 30, z: s.z + 30, heading: Math.atan2(-30, -30) };
-        },
-      },
-      onTick: (ctx, dt) => bobBales(ctx, dt),
-      trigger: {
-        collect: {
-          items: (ctx) => ctx.data.spots,
-          r: PICK_R,
-          onCollect(ctx, p, got) {
-            const i = ctx.data.spots.indexOf(p);
-            const obj = ctx.h['bale' + i];
-            if (obj) {
-              obj.parent?.remove(obj);
-              ctx.h['bale' + i] = null;
-            }
-            try {
-              ctx.game.audio?.play?.('splash', { volume: 0.6 });
-            } catch (e) {
-              /* */
-            }
-            if (got === 3) ctx.say('Lou', 'Halfway. Don’t leave one for the fish.', 2400);
-          },
-        },
-      },
-      fail: { vehicleDestroyed: 'boat' },
-      // dev auto-play: hop the boat from bale to bale
-      auto(ctx) {
-        const b = ctx.data.spots.find((p, i) => ctx.h['bale' + i]);
-        if (b) placeBoat(ctx.h.boat, b);
-      },
-    },
     { id: 'radio', cutscene: radioCall },
     {
       id: 'glades',

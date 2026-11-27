@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { M4 } from '../kit/geo.js';
 import { shelfRun, pegRun } from '../items/stock.js';
 import { FIXTURES as LIGHT } from '../lighting.js';
-import { libModel } from '../kit/models.js';
+import { libModel, modelParts, modelBox } from '../kit/models.js';
 
 export const FAMILIES = {
   // maker families (provisional until design.families lands): shelf metal, upright, back panel, kick
@@ -82,7 +82,11 @@ export function* gondolaGen(ctx, x, z, ry, o = {}) {
     G.boxB(F.back, 0, 0.14, 0, l, h - 0.14, 0.03);
     G.boxB(F.kick, 0, 0, 0, l, 0.14, 2 * d + 0.06);
     G.boxB(F.edge, 0, h, 0, l + 0.04, 0.03, 0.06);
-    for (let u = -l / 2; u <= l / 2 + 0.01; u += l / Math.max(1, Math.round(l / 1.22)))
+    for (
+      let u = -l / 2;
+      u <= l / 2 + 0.01;
+      u += l / Math.max(1, Math.round(l / 1.22))
+    )
       G.boxB(F.upright, u, 0, 0, 0.035, h + 0.02, 0.07);
     for (const s of [1, -1]) {
       const plan = o.sides?.[s > 0 ? 0 : 1];
@@ -94,16 +98,37 @@ export function* gondolaGen(ctx, x, z, ry, o = {}) {
         G.box(F.edge, 0, y - 0.018, 0.015 + dd + 0.004, l - 0.01, 0.036, 0.008);
         rail(ctx, 0, y - 0.018, 0.015 + dd + 0.0085, l - 0.02);
         if (plan?.[k])
-          shelfRun(ctx, -l / 2 + 0.03, l / 2 - 0.03, y, 0.015 + dd, dd - 0.02, plan[k], {
-            zone,
-            start: k * 3,
-            shade: 0.04 * (levels - 1 - k),
-            rows: typeof o.rows === 'function' ? o.rows(k) : o.rows,
-            block: o.block,
-          });
+          shelfRun(
+            ctx,
+            -l / 2 + 0.03,
+            l / 2 - 0.03,
+            y,
+            0.015 + dd,
+            dd - 0.02,
+            plan[k],
+            {
+              zone,
+              start: k * 3,
+              shade: 0.04 * (levels - 1 - k),
+              rows: typeof o.rows === 'function' ? o.rows(k) : o.rows,
+              block: o.block,
+            },
+          );
       }
-      ctx.poi('browse', R(ctx).range(-l / 2 + 0.5, l / 2 - 0.5), d + 0.62, Math.PI, { zone });
-      ctx.poi('restock', R(ctx).range(-l / 2 + 0.5, l / 2 - 0.5), d + 0.55, Math.PI, { zone });
+      ctx.poi(
+        'browse',
+        R(ctx).range(-l / 2 + 0.5, l / 2 - 0.5),
+        d + 0.62,
+        Math.PI,
+        { zone },
+      );
+      ctx.poi(
+        'restock',
+        R(ctx).range(-l / 2 + 0.5, l / 2 - 0.5),
+        d + 0.55,
+        Math.PI,
+        { zone },
+      );
       G.pop();
       yield;
     }
@@ -122,19 +147,34 @@ export function* gondolaGen(ctx, x, z, ry, o = {}) {
       G.boxB(F.back, 0, 0.14, 0, w, h - 0.14, 0.03);
       G.boxB(F.kick, 0, 0, 0.16, w, 0.14, 0.34);
       if (plan.pegs)
-        pegRun(ctx, -w / 2 + 0.02, w / 2 - 0.02, 0.3, h - 0.02, 0.015, plan.pegs, { zone });
+        pegRun(
+          ctx,
+          -w / 2 + 0.02,
+          w / 2 - 0.02,
+          0.3,
+          h - 0.02,
+          0.015,
+          plan.pegs,
+          { zone },
+        );
       else
         for (let k = 0; k < 4; k++) {
           const y = 0.14 + (k * (h - 0.3)) / 4;
           G.box(F.shelf, 0, y - 0.012, 0.17, w, 0.024, 0.32);
           G.box(F.edge, 0, y - 0.018, 0.334, w, 0.036, 0.008);
           if (plan[k])
-            shelfRun(ctx, -w / 2 + 0.01, w / 2 - 0.01, y, 0.33, 0.3, plan[k], { zone, block: 0.4 });
+            shelfRun(ctx, -w / 2 + 0.01, w / 2 - 0.01, y, 0.33, 0.3, plan[k], {
+              zone,
+              block: 0.4,
+            });
         }
       if (plan.sign) {
         const p = plan.sign;
         G.plane(p.mat, 0, h + 0.2, 0.02, w, 0.34, { uvRect: p.rect });
-        G.plane(p.mat, 0, h + 0.2, 0.018, w, 0.34, { uvRect: p.rect, ry: Math.PI });
+        G.plane(p.mat, 0, h + 0.2, 0.018, w, 0.34, {
+          uvRect: p.rect,
+          ry: Math.PI,
+        });
       }
       ctx.solid(-w / 2, 0, 0, w / 2, h, 0.36);
       ctx.poi('browse', 0, 0.95, Math.PI, { zone });
@@ -166,7 +206,11 @@ export function* wallShelfGen(ctx, x, z, ry, o = {}) {
   try {
     G.boxB(F.back, 0, 0.14, 0.02, l, h - 0.14, 0.03);
     G.boxB(F.kick, 0, 0, d / 2 + 0.03, l, 0.14, d + 0.02);
-    for (let u = -l / 2; u <= l / 2 + 0.01; u += l / Math.max(1, Math.round(l / 1.22)))
+    for (
+      let u = -l / 2;
+      u <= l / 2 + 0.01;
+      u += l / Math.max(1, Math.round(l / 1.22))
+    )
       G.boxB(F.upright, u, 0, 0.04, 0.035, h + 0.02, 0.05);
     const top = o.pegs ? Math.min(levels, o.pegsFrom ?? 3) : levels;
     let yTop = 0;
@@ -177,14 +221,26 @@ export function* wallShelfGen(ctx, x, z, ry, o = {}) {
       G.box(F.edge, 0, y - 0.018, 0.035 + d + 0.004, l - 0.01, 0.036, 0.008);
       rail(ctx, 0, y - 0.018, 0.035 + d + 0.0085, l - 0.02);
       if (o.plan?.[k])
-        shelfRun(ctx, -l / 2 + 0.03, l / 2 - 0.03, y, 0.035 + d, d - 0.02, o.plan[k], {
-          zone,
-          start: k * 2,
-          shade: 0.05 * (top - 1 - k),
-        });
+        shelfRun(
+          ctx,
+          -l / 2 + 0.03,
+          l / 2 - 0.03,
+          y,
+          0.035 + d,
+          d - 0.02,
+          o.plan[k],
+          {
+            zone,
+            start: k * 2,
+            shade: 0.05 * (top - 1 - k),
+          },
+        );
       yield;
     }
-    if (o.pegs) pegRun(ctx, -l / 2 + 0.03, l / 2 - 0.03, yTop + 0.3, h, 0.035, o.pegs, { zone });
+    if (o.pegs)
+      pegRun(ctx, -l / 2 + 0.03, l / 2 - 0.03, yTop + 0.3, h, 0.035, o.pegs, {
+        zone,
+      });
     ctx.solid(-l / 2, 0, 0, l / 2, h, d + 0.05);
     ctx.shadow(0, d / 2, l + 0.2, d + 0.4);
     for (let u = -l / 2 + 0.7; u < l / 2 - 0.3; u += 1.5) {
@@ -236,7 +292,9 @@ export function* coolerBankGen(ctx, x, z, ry, o = {}) {
         0.004,
       ); // kick grille
     if (o.header) {
-      G.plane(o.header.mat, 0, h + 0.17, d + 0.004, l - 0.08, 0.28, { uvRect: o.header.rect });
+      G.plane(o.header.mat, 0, h + 0.17, d + 0.004, l - 0.08, 0.28, {
+        uvRect: o.header.rect,
+      });
       LIGHT.glowPanel(ctx, 0, h + 0.17, d + 0.01, {
         w: l,
         h: 0.3,
@@ -296,7 +354,14 @@ export function* coolerBankGen(ctx, x, z, ry, o = {}) {
               0.03,
             );
           });
-        host = { kind: 'coolerDoor', part: door, open: 0, want: 0, ry0: door.rotation.y, t: 0 };
+        host = {
+          kind: 'coolerDoor',
+          part: door,
+          open: 0,
+          want: 0,
+          ry0: door.rotation.y,
+          t: 0,
+        };
         out.doors.push(host);
         ctx.anim.push((dt) => {
           if (host.t > 0) {
@@ -312,21 +377,33 @@ export function* coolerBankGen(ctx, x, z, ry, o = {}) {
       }
       for (let k = 0; k < lv; k++) {
         const y = 0.2 + (k * (h - 0.32)) / lv;
-        G.box(wire, cx, y - 0.006, d / 2 - 0.02, dw - 0.07, 0.008, d - 0.16, { rx: 0.05 });
+        G.box(wire, cx, y - 0.006, d / 2 - 0.02, dw - 0.07, 0.008, d - 0.16, {
+          rx: 0.05,
+        });
         G.box(wire, cx, y + 0.012, d - 0.1, dw - 0.07, 0.03, 0.006);
         if (plan[k])
-          shelfRun(ctx, cx - dw / 2 + 0.045, cx + dw / 2 - 0.035, y, d - 0.105, 0.5, plan[k], {
-            zone,
-            host,
-            block: 0.24,
-            rows: 4,
-            tagY: 0.012,
-            start: i + k,
-            shade: 0,
-          });
+          shelfRun(
+            ctx,
+            cx - dw / 2 + 0.045,
+            cx + dw / 2 - 0.035,
+            y,
+            d - 0.105,
+            0.5,
+            plan[k],
+            {
+              zone,
+              host,
+              block: 0.24,
+              rows: 4,
+              tagY: 0.012,
+              start: i + k,
+              shade: 0,
+            },
+          );
       }
       ctx.poi('browse', cx, d + 0.7, Math.PI, { zone });
-      if (i % 2 === 0) ctx.poi('restock', cx, d + 0.6, Math.PI, { zone, cooler: true });
+      if (i % 2 === 0)
+        ctx.poi('restock', cx, d + 0.6, Math.PI, { zone, cooler: true });
       yield;
     }
     ctx.solid(-l / 2, 0, 0, l / 2, h + 0.34, d);
@@ -357,17 +434,32 @@ export function checkout(ctx, x, z, ry, o = {}) {
     G.boxB(front, 0, 0.1, d / 2 - 0.02, l, h - 0.14, 0.04);
     G.boxB(F.kick, 0, 0, d / 2 - 0.06, l, 0.1, 0.03);
     G.boxB(top, 0, h - 0.04, 0.03, l + 0.04, 0.04, d + 0.1);
-    for (const s of [-1, 1]) G.boxB(front, s * (l / 2 - 0.02), 0.1, 0, 0.04, h - 0.14, d);
+    for (const s of [-1, 1])
+      G.boxB(front, s * (l / 2 - 0.02), 0.1, 0, 0.04, h - 0.14, d);
     G.boxB(F.dark, 0, 0.45, -d / 2 + 0.2, l - 0.08, 0.02, 0.4); // clerk-side shelf
     const rx = (o.registerSide ?? 1) * (l / 2 - 0.55);
     // POS: screen on a stand, cash drawer, card reader, scanner, receipt printer
     const pm = M.flat('#17181b', { rough: 0.45 }),
-      scr = ctx.prints.screen('pos', 200, 130, (g, w, hh) => posScreen(g, w, hh, ctx.store, []));
+      scr = ctx.prints.screen('pos', 200, 130, (g, w, hh) =>
+        posScreen(g, w, hh, ctx.store, []),
+      );
     G.boxB(pm, rx, h, -0.1, 0.42, 0.11, 0.42);
-    G.box(M.flat('#0b0c0e', { rough: 0.3 }), rx, h + 0.055, 0.112, 0.36, 0.07, 0.006);
+    G.box(
+      M.flat('#0b0c0e', { rough: 0.3 }),
+      rx,
+      h + 0.055,
+      0.112,
+      0.36,
+      0.07,
+      0.006,
+    );
     G.cylB(pm, rx, h + 0.11, -0.16, 0.03, 0.16, { seg: 8 });
     G.box(pm, rx, h + 0.36, -0.14, 0.34, 0.24, 0.03, { rx: 0.25 });
-    G.plane(scr.mat, rx, h + 0.362, -0.158, 0.3, 0.2, { ry: Math.PI, rx: -0.25, uvRect: scr.rect });
+    G.plane(scr.mat, rx, h + 0.362, -0.158, 0.3, 0.2, {
+      ry: Math.PI,
+      rx: -0.25,
+      uvRect: scr.rect,
+    });
     G.cylB(pm, rx + 0.02, h + 0.11, -0.06, 0.012, 0.35, { seg: 6 });
     G.boxB(pm, rx + 0.02, h, -0.06, 0.1, 0.012, 0.1);
     G.box(pm, rx + 0.02, h + 0.46, -0.06, 0.2, 0.12, 0.02, { rx: -0.3 });
@@ -375,13 +467,33 @@ export function checkout(ctx, x, z, ry, o = {}) {
       g.fillStyle = '#06210f';
       g.fillRect(0, 0, w, hh);
     });
-    G.plane(cust.mat, rx + 0.02, h + 0.462, -0.048, 0.17, 0.095, { rx: -0.3, uvRect: cust.rect });
+    G.plane(cust.mat, rx + 0.02, h + 0.462, -0.048, 0.17, 0.095, {
+      rx: -0.3,
+      uvRect: cust.rect,
+    });
     if (!libModel(ctx, 'card_reader', rx - 0.36, 0.2, 0, h)) {
       G.boxB(pm, rx - 0.36, h, 0.2, 0.09, 0.05, 0.14, { rx: -0.5 });
-      G.box(M.glow('#7dffb0', 1.2, 2), rx - 0.36, h + 0.058, 0.2, 0.06, 0.004, 0.05, { rx: -0.5 });
+      G.box(
+        M.glow('#7dffb0', 1.2, 2),
+        rx - 0.36,
+        h + 0.058,
+        0.2,
+        0.06,
+        0.004,
+        0.05,
+        { rx: -0.5 },
+      );
     } // r7: the user's chip-and-PIN terminal G.boxB(pm, rx + 0.34, h, 0.05, 0.11, 0.1, 0.16); G.box(M.flat('#fbfaf5', { rough: 0.9 }), rx + 0.34, h + 0.115, 0.07, 0.075, 0.04, 0.002, { rx: -0.4 });
     G.boxB(pm, rx - 0.3, h, -0.18, 0.1, 0.14, 0.08);
-    G.box(M.glow('#ff3b30', 1.5, 2), rx - 0.3, h + 0.1, -0.138, 0.06, 0.012, 0.004);
+    G.box(
+      M.glow('#ff3b30', 1.5, 2),
+      rx - 0.3,
+      h + 0.1,
+      -0.138,
+      0.06,
+      0.012,
+      0.004,
+    );
     out.screen = scr;
     out.custScreen = cust;
     out.register = ctx.use(rx, h + 0.2, 0.25, {
@@ -390,9 +502,27 @@ export function checkout(ctx, x, z, ry, o = {}) {
       drawer: { cash: Math.round(ctx.R.range(60, 420)), open: 0 },
     });
     // rubber counter mat with an ad, penny tray, sanitizer
-    G.box(M.surf('rubber', { c: [24, 24, 26] }), rx - 0.02, h + 0.003, 0.22, 0.42, 0.006, 0.3);
-    G.cylB(M.flat('#7a5a3a', { rough: 0.5 }), rx + 0.28, h, 0.3, 0.05, 0.02, { seg: 12 });
-    G.cylB(M.glass({ opacity: 0.35, tint: '#bfe8ff' }), -rx * 0.2, h, 0.3, 0.03, 0.13, { seg: 10 });
+    G.box(
+      M.surf('rubber', { c: [24, 24, 26] }),
+      rx - 0.02,
+      h + 0.003,
+      0.22,
+      0.42,
+      0.006,
+      0.3,
+    );
+    G.cylB(M.flat('#7a5a3a', { rough: 0.5 }), rx + 0.28, h, 0.3, 0.05, 0.02, {
+      seg: 12,
+    });
+    G.cylB(
+      M.glass({ opacity: 0.35, tint: '#bfe8ff' }),
+      -rx * 0.2,
+      h,
+      0.3,
+      0.03,
+      0.13,
+      { seg: 10 },
+    );
     G.cylB(pm, -rx * 0.2, h + 0.13, 0.3, 0.012, 0.04, { seg: 6 });
     // impulse rack on the customer face: three angled trays of bars, gum, mints
     if (o.impulse) {
@@ -414,7 +544,9 @@ export function checkout(ctx, x, z, ry, o = {}) {
           { block: 0.2, rows: 3, zone: 'impulse', tagY: -0.004 },
         );
       }
-      ctx.solid(ix - iw / 2, 0.2, d / 2, ix + iw / 2, 0.8, d / 2 + 0.2, { occ: false });
+      ctx.solid(ix - iw / 2, 0.2, d / 2, ix + iw / 2, 0.8, d / 2 + 0.2, {
+        occ: false,
+      });
     }
     // scratch-off dispenser: clear acrylic bins with ticket rolls, on the counter
     if (o.lotto) {
@@ -425,11 +557,18 @@ export function checkout(ctx, x, z, ry, o = {}) {
         const bx = lx + (i - (nb - 1) / 2) * 0.125;
         G.boxB(ac, bx, h, -0.02, 0.118, 0.26, 0.1);
         for (let j = 0; j < 4; j++)
-          ctx.item(o.lotto[i], bx, h + 0.012 + j * 0.002, -0.02 + j * 0.012, 0, {
-            rx: -0.22,
-            zone: 'lotto',
-            row: 3 - j,
-          });
+          ctx.item(
+            o.lotto[i],
+            bx,
+            h + 0.012 + j * 0.002,
+            -0.02 + j * 0.012,
+            0,
+            {
+              rx: -0.22,
+              zone: 'lotto',
+              row: 3 - j,
+            },
+          );
       }
       const lp = ctx.prints.make(
         'lottohdr',
@@ -446,16 +585,24 @@ export function checkout(ctx, x, z, ry, o = {}) {
         },
         { global: true, lit: 1.1, ch: 1 },
       );
-      G.plane(lp.mat, lx, h + 0.31, 0.031, nb * 0.125, 0.07, { uvRect: lp.rect });
+      G.plane(lp.mat, lx, h + 0.31, 0.031, nb * 0.125, 0.07, {
+        uvRect: lp.rect,
+      });
       G.boxB(pm, lx, h + 0.26, -0.02, nb * 0.125 + 0.01, 0.09, 0.1);
-      out.lotto = ctx.use(lx, h + 0.15, 0.3, { kind: 'lotto', r: 1.5, pids: o.lotto });
+      out.lotto = ctx.use(lx, h + 0.15, 0.3, {
+        kind: 'lotto',
+        r: 1.5,
+        pids: o.lotto,
+      });
     }
     if (o.glass) {
       const bg = M.glass({ opacity: 0.2, tint: '#cfe8d8', rough: 0.08 });
       G.boxB(bg, 0, h, d / 2 - 0.05, l, 1.25, 0.03);
       G.boxB(F.steel, 0, h + 1.25, d / 2 - 0.05, l, 0.05, 0.06);
       G.boxB(F.steel, rx, h, d / 2 - 0.05, 0.5, 0.05, 0.2);
-      ctx.solid(-l / 2, h, d / 2 - 0.08, l / 2, h + 1.3, d / 2 - 0.02, { occ: false });
+      ctx.solid(-l / 2, h, d / 2 - 0.08, l / 2, h + 1.3, d / 2 - 0.02, {
+        occ: false,
+      });
     }
     {
       const st = M.flat('#b9bec3', { rough: 0.3, metal: 0.8 });
@@ -471,16 +618,43 @@ export function checkout(ctx, x, z, ry, o = {}) {
           0.46,
           0.006,
         ); // recessed dark panels in the front
-      G.boxB(M.flat('#e9e6dc', { rough: 0.8 }), -rx * 0.9, h, -0.12, 0.14, 0.2, 0.1);
-      G.box(M.flat('#d8d4c6', { rough: 0.8 }), -rx * 0.9, h + 0.2, -0.12, 0.15, 0.012, 0.11);
+      G.boxB(
+        M.flat('#e9e6dc', { rough: 0.8 }),
+        -rx * 0.9,
+        h,
+        -0.12,
+        0.14,
+        0.2,
+        0.1,
+      );
+      G.box(
+        M.flat('#d8d4c6', { rough: 0.8 }),
+        -rx * 0.9,
+        h + 0.2,
+        -0.12,
+        0.15,
+        0.012,
+        0.11,
+      );
     } // bag stack on the clerk side
     counterClutter(ctx, l, d, h, rx);
     ctx.solid(-l / 2, 0, -d / 2, l / 2, h, d / 2 + 0.05);
     ctx.shadow(0, 0, l + 0.3, d + 0.5);
-    out.clerk = ctx.poi('post', rx, -d / 2 - 0.42, 0, { role: 'clerk', register: out.register });
-    out.pay = ctx.poi('register', rx, d / 2 + 0.6, Math.PI, { use: out.register });
+    out.clerk = ctx.poi('post', rx, -d / 2 - 0.42, 0, {
+      role: 'clerk',
+      register: out.register,
+    });
+    out.pay = ctx.poi('register', rx, d / 2 + 0.6, Math.PI, {
+      use: out.register,
+    });
     for (let q = 1; q <= 4; q++)
-      ctx.poi('queue', rx - (o.registerSide ?? 1) * 0, d / 2 + 0.6 + q * 0.8, Math.PI, { n: q });
+      ctx.poi(
+        'queue',
+        rx - (o.registerSide ?? 1) * 0,
+        d / 2 + 0.6 + q * 0.8,
+        Math.PI,
+        { n: q },
+      );
   });
   return out;
 }
@@ -573,6 +747,31 @@ export function mopBucket(ctx, x, z, ry) {
   const { G, M } = ctx,
     y = M.flat('#e8b81e', { rough: 0.5 });
   G.at(x, z, ry, () => {
+    // libswap (Nov 21): the user's Bucket 1 (story/bucket_5gal.glb, 0.38 x 0.39 m) with the wooden mop standing in it;
+    // the code-built wheeled bucket only while the file is missing
+    if (libModel(ctx, 'bucket_5gal', 0, 0, 0)) {
+      G.cyl(
+        M.surf('wood', { c: [180, 150, 100], uvw: 0.3 }),
+        0.06,
+        0.8,
+        -0.08,
+        0.014,
+        1.3,
+        { rx: -0.2, rz: 0.12, seg: 6 },
+      );
+      G.boxB(
+        M.surf('fabric', { c: [200, 196, 186] }),
+        0.0,
+        0.12,
+        0.02,
+        0.22,
+        0.16,
+        0.1,
+      );
+      ctx.solid(-0.19, 0, -0.19, 0.19, 0.39, 0.19, { occ: false });
+      ctx.shadow(0, 0, 0.45, 0.45);
+      return;
+    }
     G.boxB(y, 0, 0.06, 0, 0.36, 0.3, 0.5);
     G.boxB(M.flat('#3b4a52', { rough: 0.2 }), 0, 0.33, 0.05, 0.3, 0.012, 0.36);
     G.boxB(y, 0, 0.36, -0.17, 0.3, 0.16, 0.14);
@@ -582,22 +781,60 @@ export function mopBucket(ctx, x, z, ry) {
       [-0.15, 0.2],
       [0.15, 0.2],
     ])
-      G.cyl(M.flat('#222', {}), a, 0.035, b, 0.035, 0.03, { rz: Math.PI / 2, seg: 8 });
-    G.cyl(M.surf('wood', { c: [180, 150, 100], uvw: 0.3 }), 0.05, 0.85, -0.1, 0.014, 1.4, {
-      rx: -0.22,
-      rz: 0.1,
-      seg: 6,
-    });
-    G.boxB(M.surf('fabric', { c: [200, 196, 186] }), 0.02, 0.2, 0.06, 0.26, 0.14, 0.1);
+      G.cyl(M.flat('#222', {}), a, 0.035, b, 0.035, 0.03, {
+        rz: Math.PI / 2,
+        seg: 8,
+      });
+    G.cyl(
+      M.surf('wood', { c: [180, 150, 100], uvw: 0.3 }),
+      0.05,
+      0.85,
+      -0.1,
+      0.014,
+      1.4,
+      {
+        rx: -0.22,
+        rz: 0.1,
+        seg: 6,
+      },
+    );
+    G.boxB(
+      M.surf('fabric', { c: [200, 196, 186] }),
+      0.02,
+      0.2,
+      0.06,
+      0.26,
+      0.14,
+      0.1,
+    );
     ctx.solid(-0.2, 0, -0.27, 0.2, 0.5, 0.27, { occ: false });
     ctx.shadow(0, 0, 0.5, 0.6);
   });
 }
 export function cctvDome(ctx, x, y, z) {
   const { G, M } = ctx;
-  G.cyl(M.flat('#e8e8e6', { rough: 0.5 }), x, y - 0.015, z, 0.065, 0.03, { seg: 12 });
-  G.sphere(M.flat('#0c0d10', { rough: 0.12, metal: 0.5 }), x, y - 0.03, z, 0.052, { seg: 12 });
-  G.sphere(M.glow('#ff2a2a', 2, 2), x + 0.03, y - 0.062, z + 0.03, 0.004, { seg: 5 });
+  // libswap (Nov 21): the user's ceiling dome (Security Camera 2, story/dome_camera.glb) at 0.8 = 0.15 m across, its mount
+  // flush with the ceiling; the code-built dome only while the file is missing
+  if (libModel(ctx, 'dome_camera', x, z, 0, y - 0.16, 0.8))
+    G.sphere(M.glow('#ff2a2a', 2, 2), x + 0.055, y - 0.04, z + 0.05, 0.004, {
+      seg: 5,
+    });
+  else {
+    G.cyl(M.flat('#e8e8e6', { rough: 0.5 }), x, y - 0.015, z, 0.065, 0.03, {
+      seg: 12,
+    });
+    G.sphere(
+      M.flat('#0c0d10', { rough: 0.12, metal: 0.5 }),
+      x,
+      y - 0.03,
+      z,
+      0.052,
+      { seg: 12 },
+    );
+    G.sphere(M.glow('#ff2a2a', 2, 2), x + 0.03, y - 0.062, z + 0.03, 0.004, {
+      seg: 5,
+    });
+  }
   const p = G.local(x, y - 0.05, z, new THREE.Vector3());
   const cam = { x: p.x, y: p.y, z: p.z, range: 11 };
   (ctx.cameras ||= []).push(cam);
@@ -610,14 +847,26 @@ export function convexMirror(ctx, x, y, z, ry) {
     z,
     ry,
     () => {
-      G.sphere(M.flat('#cfd6da', { rough: 0.08, metal: 1 }), 0, 0, 0.03, 0.2, { seg: 14, sz: 0.3 });
-      G.cyl(M.flat('#16171a', {}), 0, 0, 0.012, 0.21, 0.02, { rx: Math.PI / 2, seg: 16 });
-      G.cyl(M.flat('#16171a', {}), 0, 0.1, -0.06, 0.008, 0.25, { rx: 0.9, seg: 5 });
+      G.sphere(M.flat('#cfd6da', { rough: 0.08, metal: 1 }), 0, 0, 0.03, 0.2, {
+        seg: 14,
+        sz: 0.3,
+      });
+      G.cyl(M.flat('#16171a', {}), 0, 0, 0.012, 0.21, 0.02, {
+        rx: Math.PI / 2,
+        seg: 16,
+      });
+      G.cyl(M.flat('#16171a', {}), 0, 0.1, -0.06, 0.008, 0.25, {
+        rx: 0.9,
+        seg: 5,
+      });
     },
     y,
   );
 }
+// EXIT sign on a wall face (frame: wall at z = 0, facing +z, centered at height y). The user's lit sign (Nov 21 inbox,
+// story/exit_sign.glb: red letters, emissive) with its back on the wall when loaded, else the code-built green panel.
 export function exitSign(ctx, x, y, z, ry) {
+  if (modelExitSign(ctx, x, y, z, ry)) return;
   const { G, M } = ctx,
     p = ctx.prints.make(
       'exit',
@@ -641,12 +890,21 @@ export function exitSign(ctx, x, y, z, ry) {
     () => {
       G.box(M.flat('#e8e8e6', {}), 0, 0, 0, 0.32, 0.19, 0.04);
       G.plane(p.mat, 0, 0, 0.022, 0.29, 0.15, { uvRect: p.rect });
-      LIGHT.glowPanel(ctx, 0, 0, 0.03, { w: 0.3, h: 0.15, color: '#5dff9a', k: 2, ch: 1 });
+      LIGHT.glowPanel(ctx, 0, 0, 0.03, {
+        w: 0.3,
+        h: 0.15,
+        color: '#5dff9a',
+        k: 2,
+        ch: 1,
+      });
     },
     y,
   );
 }
+// wall-mounted fan (frame: on a wall face, facing +z, mount height y). The user's electric wall fan when loaded (Nov 21
+// inbox, story/wall_fan.glb, 0.62 m): its back plate on the wall, the blades turning about their own axis; else code-built.
 export function wallFan(ctx, x, y, z, ry) {
+  if (modelWallFan(ctx, x, y, z, ry)) return;
   const { G, M } = ctx,
     dk = M.flat('#1c1d20', { rough: 0.5, metal: 0.4 });
   G.at(
@@ -678,7 +936,11 @@ export function wallFan(ctx, x, y, z, ry) {
     p.z + Math.cos(G.yaw() + ry) * 0.3,
     G.yaw() + ry,
     (LG) => {
-      const bm = M.flat('#8d9196', { rough: 0.4, metal: 0.5, side: THREE.DoubleSide });
+      const bm = M.flat('#8d9196', {
+        rough: 0.4,
+        metal: 0.5,
+        side: THREE.DoubleSide,
+      });
       for (let i = 0; i < 4; i++)
         LG.box(
           bm,
@@ -699,8 +961,141 @@ export function wallFan(ctx, x, y, z, ry) {
     blades.updateMatrix();
   });
 }
+function modelExitSign(ctx, x, y, z, ry) {
+  const box = modelBox('exit_sign');
+  if (!box) return false;
+  let ok = false;
+  ctx.G.at(
+    x,
+    z,
+    ry,
+    () => {
+      if (
+        typeof location !== 'undefined' &&
+        /[?&]libtrace=1\b/.test(location.search)
+      )
+        (globalThis.__libPlaced ||= []).push({
+          n: 'exit_sign_at',
+          p: ctx.G.local(0, -1.0, 0.0, new THREE.Vector3()).toArray(),
+          yaw: ctx.G.yaw(),
+        }); // review shots: 1 m under the sign
+      ok = libModel(
+        ctx,
+        'exit_sign',
+        0,
+        -box.min.z + 0.004,
+        0,
+        -(box.min.y + box.max.y) / 2,
+      );
+      if (ok)
+        LIGHT.glowPanel(ctx, 0, 0, box.max.z - box.min.z + 0.01, {
+          w: 0.26,
+          h: 0.12,
+          color: '#ff3a2a',
+          k: 1.6,
+          ch: 1,
+        });
+    },
+    y,
+  );
+  return ok;
+}
+const _wf = { axis: null, center: null };
+// the blade disc's center and axis (normal of the blades' best-fit plane), from the blade vertices, once
+function bladeAxis(parts) {
+  if (_wf.axis) return _wf;
+  const P = [];
+  for (const p of parts) {
+    const a = p.geometry.attributes.position;
+    for (let i = 0; i < a.count; i++)
+      P.push(new THREE.Vector3().fromBufferAttribute(a, i));
+  }
+  const c = new THREE.Vector3();
+  for (const v of P) c.add(v);
+  c.divideScalar(P.length);
+  // covariance, then the smallest-variance direction by power iteration on (trace * I - C)
+  const C = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+  for (const v of P) {
+    const d = [v.x - c.x, v.y - c.y, v.z - c.z];
+    for (let i = 0; i < 3; i++)
+      for (let j = 0; j < 3; j++) C[i * 3 + j] += d[i] * d[j];
+  }
+  const tr = C[0] + C[4] + C[8];
+  let n = new THREE.Vector3(0.1, 0.2, 1);
+  for (let k = 0; k < 60; k++) {
+    const m = [n.x, n.y, n.z].map(
+      (_, i) =>
+        tr * [n.x, n.y, n.z][i] -
+        (C[i * 3] * n.x + C[i * 3 + 1] * n.y + C[i * 3 + 2] * n.z),
+    );
+    n = new THREE.Vector3(...m).normalize();
+  }
+  if (n.z < 0) n.negate();
+  _wf.axis = n;
+  _wf.center = c;
+  return _wf;
+}
+function modelWallFan(ctx, x, y, z, ry) {
+  const parts = modelParts('wall_fan'),
+    box = modelBox('wall_fan');
+  if (!parts || !box) return false;
+  const { G, M } = ctx;
+  const blades = parts.filter((p) => /blade/i.test(p.material.name)),
+    body = parts.filter((p) => !/blade/i.test(p.material.name));
+  // model origin so that its back is on the wall (z = 0) and its top is 0.17 m over the mount height
+  const oz = -box.min.z + 0.004,
+    oy = y + 0.17 - box.max.y;
+  const at = new THREE.Matrix4().makeTranslation(0, oy, oz);
+  G.at(x, z, ry, () => {
+    for (const p of body) G.add(M.adopt(p.material), p.geometry, at);
+  });
+  const { axis, center } = bladeAxis(blades);
+  // the blades' group sits at the disc center (store-local), the geometry re-centered on it
+  let p = null;
+  G.at(x, z, ry, () => {
+    p = G.local(center.x, center.y + oy, center.z + oz, new THREE.Vector3());
+  });
+  const shift = new THREE.Matrix4().makeTranslation(
+    -center.x,
+    -center.y,
+    -center.z,
+  );
+  const yaw = G.yaw() + ry;
+  if (
+    typeof location !== 'undefined' &&
+    /[?&]libtrace=1\b/.test(location.search)
+  )
+    (globalThis.__libPlaced ||= []).push({
+      n: 'wall_fan',
+      p: [p.x, p.y - 0.4, p.z],
+      yaw,
+    }); // review shots
+  const g = ctx.dyn(p.x, p.y, p.z, yaw, (LG) => {
+    for (const q of blades) LG.add(M.adopt(q.material), q.geometry, shift);
+  });
+  const qYaw = new THREE.Quaternion().setFromAxisAngle(
+      new THREE.Vector3(0, 1, 0),
+      yaw,
+    ),
+    qSpin = new THREE.Quaternion();
+  let a = 0;
+  ctx.anim.push((dt) => {
+    a += dt * 14;
+    g.quaternion.copy(qYaw).multiply(qSpin.setFromAxisAngle(axis, a));
+    g.updateMatrix();
+  });
+  return true;
+}
 export function floorMat(ctx, x, z, w, d, c) {
-  ctx.G.box(ctx.M.surf('rubber', { c: c || [34, 30, 28] }), x, ctx.FLOOR_Y + 0.006, z, w, 0.012, d);
+  ctx.G.box(
+    ctx.M.surf('rubber', { c: c || [34, 30, 28] }),
+    x,
+    ctx.FLOOR_Y + 0.006,
+    z,
+    w,
+    0.012,
+    d,
+  );
 }
 // ATM kiosk (frame: screen faces +z)
 export function atm(ctx, x, z, ry) {
@@ -732,9 +1127,18 @@ export function atm(ctx, x, z, ry) {
     G.boxB(body, 0, 1.05, -0.06, 0.5, 0.5, 0.38);
     G.box(body, 0, 1.12, 0.14, 0.5, 0.2, 0.3, { rx: -0.5 });
     G.plane(scr.mat, 0, 1.33, 0.136, 0.26, 0.2, { uvRect: scr.rect });
-    G.box(M.flat('#9aa0a6', { metal: 0.7, rough: 0.4 }), 0, 1.13, 0.2, 0.2, 0.012, 0.12, {
-      rx: -0.5,
-    });
+    G.box(
+      M.flat('#9aa0a6', { metal: 0.7, rough: 0.4 }),
+      0,
+      1.13,
+      0.2,
+      0.2,
+      0.012,
+      0.12,
+      {
+        rx: -0.5,
+      },
+    );
     G.box(M.flat('#0c0c0e', {}), 0.15, 1.3, 0.14, 0.09, 0.012, 0.01);
     G.box(M.flat('#0c0c0e', {}), 0, 0.82, 0.252, 0.26, 0.03, 0.01);
     G.box(M.glow('#35ff7a', 1.6, 2), 0.15, 1.325, 0.142, 0.05, 0.006, 0.006);
@@ -760,8 +1164,18 @@ function rail(ctx, x, y, z, l) {
       for (let i = 0; i < 40; i++) {
         s = (s * 1664525 + 1013904223) >>> 0;
         const u = (s >>> 8) % w;
-        g.fillStyle = (s & 7) === 0 ? '#ffd21f' : (s & 7) === 1 ? '#d81e2c' : 'rgba(60,50,40,0.25)';
-        g.fillRect(u, (s & 7) < 2 ? 0 : 3, (s & 7) < 2 ? 22 : 9, (s & 7) < 2 ? h : 2);
+        g.fillStyle =
+          (s & 7) === 0
+            ? '#ffd21f'
+            : (s & 7) === 1
+              ? '#d81e2c'
+              : 'rgba(60,50,40,0.25)';
+        g.fillRect(
+          u,
+          (s & 7) < 2 ? 0 : 3,
+          (s & 7) < 2 ? 22 : 9,
+          (s & 7) < 2 ? h : 2,
+        );
       }
       g.fillStyle = 'rgba(90,70,40,0.18)';
       for (let i = 0; i < 30; i++) {
@@ -780,7 +1194,9 @@ function counterClutter(ctx, l, d, h, rx) {
     pl = M.flat('#17181b', { rough: 0.5 });
   const mx = rx - sg * 0.62;
   G.lathe(
-    M.flat(R.pick(['#c8102e', '#1554c0', '#f2f0e6', '#1f7a3d']), { rough: 0.35 }),
+    M.flat(R.pick(['#c8102e', '#1554c0', '#f2f0e6', '#1f7a3d']), {
+      rough: 0.35,
+    }),
     [
       [0.034, 0],
       [0.04, 0.09],
@@ -790,14 +1206,35 @@ function counterClutter(ctx, l, d, h, rx) {
     -0.22,
     { seg: 10 },
   );
-  G.cylB(M.flat('#2a1608', { rough: 0.2 }), mx, h + 0.075, -0.22, 0.034, 0.004, { seg: 10 });
+  G.cylB(
+    M.flat('#2a1608', { rough: 0.2 }),
+    mx,
+    h + 0.075,
+    -0.22,
+    0.034,
+    0.004,
+    { seg: 10 },
+  );
   G.add(
     M.flat('#f2f0e6', { rough: 0.35 }),
     new THREE.TorusGeometry(0.024, 0.006, 5, 10),
-    new THREE.Matrix4().makeRotationY(Math.PI / 2).setPosition(mx + 0.05, h + 0.045, -0.22),
+    new THREE.Matrix4()
+      .makeRotationY(Math.PI / 2)
+      .setPosition(mx + 0.05, h + 0.045, -0.22),
   ); // mug of coffee
-  G.box(pl, mx - sg * 0.16, h + 0.006, -0.2, 0.075, 0.01, 0.15, { ry: R.jit(0.5) });
-  G.box(M.glow('#9fd0ff', 0.9, 2), mx - sg * 0.16, h + 0.0115, -0.2, 0.066, 0.001, 0.14, { ry: 0 });
+  G.box(pl, mx - sg * 0.16, h + 0.006, -0.2, 0.075, 0.01, 0.15, {
+    ry: R.jit(0.5),
+  });
+  G.box(
+    M.glow('#9fd0ff', 0.9, 2),
+    mx - sg * 0.16,
+    h + 0.0115,
+    -0.2,
+    0.066,
+    0.001,
+    0.14,
+    { ry: 0 },
+  );
   G.tube(
     M.flat('#f0f0ea', { rough: 0.5 }),
     [
@@ -823,11 +1260,27 @@ function counterClutter(ctx, l, d, h, rx) {
     rx: Math.PI / 2,
     seg: 12,
   });
-  G.box(M.glow('#ffb46a', 1.2, 2), rdx + 0.07, h + 0.09, -0.154, 0.07, 0.022, 0.002);
-  G.cyl(M.flat('#c9ccd0', { metal: 0.9 }), rdx + 0.11, h + 0.26, -0.22, 0.002, 0.3, {
-    rz: -0.3,
-    seg: 4,
-  }); // radio
+  G.box(
+    M.glow('#ffb46a', 1.2, 2),
+    rdx + 0.07,
+    h + 0.09,
+    -0.154,
+    0.07,
+    0.022,
+    0.002,
+  );
+  G.cyl(
+    M.flat('#c9ccd0', { metal: 0.9 }),
+    rdx + 0.11,
+    h + 0.26,
+    -0.22,
+    0.002,
+    0.3,
+    {
+      rz: -0.3,
+      seg: 4,
+    },
+  ); // radio
   const ph = ctx.prints.make(
     'photo' + R.int(0, 3),
     90,
@@ -850,15 +1303,31 @@ function counterClutter(ctx, l, d, h, rx) {
     },
     { global: true },
   );
-  G.box(M.flat('#5a3a22', { rough: 0.5 }), -rx * 0.2, h + 0.075, -0.27, 0.15, 0.12, 0.012, {
+  G.box(
+    M.flat('#5a3a22', { rough: 0.5 }),
+    -rx * 0.2,
+    h + 0.075,
+    -0.27,
+    0.15,
+    0.12,
+    0.012,
+    {
+      rx: -0.2,
+    },
+  );
+  G.plane(ph.mat, -rx * 0.2, h + 0.076, -0.262, 0.125, 0.095, {
     rx: -0.2,
-  });
-  G.plane(ph.mat, -rx * 0.2, h + 0.076, -0.262, 0.125, 0.095, { rx: -0.2, uvRect: ph.rect }); // family photo
+    uvRect: ph.rect,
+  }); // family photo
   // paper drift: lottery play slips, flyers, a pen, receipts, a tip cup
   const pc = ['#fbfaf2', '#ffe9a8', '#ffd1dc', '#d8f0d0', '#cfe6ff'].map((c) =>
     M.flat(c, { rough: 0.9 }),
   );
-  for (let i = 0, n = 9 + Math.round((ctx.profile.clutter ?? 0.6) * 12); i < n; i++)
+  for (
+    let i = 0, n = 9 + Math.round((ctx.profile.clutter ?? 0.6) * 12);
+    i < n;
+    i++
+  )
     G.plane(
       R.pick(pc),
       R.range(-l / 2 + 0.15, l / 2 - 0.15),
@@ -884,11 +1353,22 @@ function counterClutter(ctx, l, d, h, rx) {
     0.28,
     { seg: 10 },
   );
-  G.cylB(M.flat('#3f8a3a', {}), rx * 0.55, h + 0.004, 0.28, 0.03, 0.02, { seg: 8 });
-  // lost-and-found box and a spare case under the counter end, clerk side
-  G.boxB(M.surf('cardboard', { wear: 0.7 }), -rx * 0.75, 0, -d / 2 - 0.25, 0.4, 0.3, 0.32, {
-    ry: R.jit(0.3),
+  G.cylB(M.flat('#3f8a3a', {}), rx * 0.55, h + 0.004, 0.28, 0.03, 0.02, {
+    seg: 8,
   });
+  // lost-and-found box and a spare case under the counter end, clerk side
+  G.boxB(
+    M.surf('cardboard', { wear: 0.7 }),
+    -rx * 0.75,
+    0,
+    -d / 2 - 0.25,
+    0.4,
+    0.3,
+    0.32,
+    {
+      ry: R.jit(0.3),
+    },
+  );
   const lf = ctx.prints.make(
     'lostfound',
     150,
@@ -903,5 +1383,8 @@ function counterClutter(ctx, l, d, h, rx) {
     },
     { global: true },
   );
-  G.plane(lf.mat, -rx * 0.75, 0.18, -d / 2 - 0.085, 0.24, 0.1, { uvRect: lf.rect, rz: R.jit(0.1) });
+  G.plane(lf.mat, -rx * 0.75, 0.18, -d / 2 - 0.085, 0.24, 0.1, {
+    uvRect: lf.rect,
+    rz: R.jit(0.1),
+  });
 }

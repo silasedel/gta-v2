@@ -22,7 +22,8 @@ export function createGraphics(game, settings) {
   const q = game.quality;
   if (q && !q.__pmScaled) {
     const base = q.dpr;
-    q.dpr = () => Math.max(0.5, Math.min(2, base() * (S('resolutionScale') || 1)));
+    q.dpr = () =>
+      Math.max(0.5, Math.min(2, base() * (S('resolutionScale') || 1)));
     q.__pmScaled = true;
   }
   const refit = () => {
@@ -48,7 +49,10 @@ export function createGraphics(game, settings) {
       env = game.env;
     try {
       if (env?.sun) env.sun.castShadow = v !== 'off';
-      if (v !== 'off' && SHADOW[v]) env?.setShadowQuality?.(SHADOW[v]);
+      // the 60 FPS preset carries its own (shorter) shadow ranges at the default 'high' shadow setting
+      const own = game.quality?.current?.perf60 && v === 'high';
+      const q = own ? game.quality.current.shadow : SHADOW[v];
+      if (v !== 'off' && q) env?.setShadowQuality?.(q);
     } catch (e) {
       console.warn('[graphics] shadows', e);
     }
@@ -56,7 +60,8 @@ export function createGraphics(game, settings) {
   function applyDistance() {
     const cam = game.camera;
     if (!cam) return;
-    const far = (game.quality?.current?.far || 8000) * (DIST[S('renderDistance')] ?? 1);
+    const far =
+      (game.quality?.current?.far || 8000) * (DIST[S('renderDistance')] ?? 1);
     if (Math.abs(cam.far - far) > 1) {
       cam.far = far;
       cam.updateProjectionMatrix();
@@ -122,7 +127,8 @@ export function createGraphics(game, settings) {
     else if (key === 'uiScale') applyHudScale();
     else if (key === 'gfxPreset') {
       const v = S('gfxPreset');
-      if (v !== 'custom' && game.quality?.presets?.[v]) game.quality.set(v, { manual: true });
+      if (v !== 'custom' && game.quality?.presets?.[v])
+        game.quality.set(v, { manual: true });
     }
   });
   game.on?.('quality:changed', () => {

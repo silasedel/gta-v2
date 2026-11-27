@@ -58,7 +58,8 @@ if (mode === 'map') {
           );
         }
     }
-  for (const p of net.piers) for (const [cx, cz] of p.cols) cv.dot(X(cx), Z(cz), 2, [255, 0, 255]);
+  for (const p of net.piers)
+    for (const [cx, cz] of p.cols) cv.dot(X(cx), Z(cz), 2, [255, 0, 255]);
   for (const c of net.chains)
     if (c.x[0] > x0 && c.x[0] < x1 && c.z[0] > z0 && c.z[0] < z1)
       cv.dot(X(c.x[0]), Z(c.z[0]), 3, [0, 255, 0]);
@@ -100,10 +101,24 @@ if (mode === 'map') {
     [255, 255, 255],
     [0, 255, 255],
   ];
-  for (let i = 0; i < c.n; i++) if (c.cons[i]) cv.dot(X(c.s[i]), H - 8, 2, consCol[c.cons[i]]);
+  for (let i = 0; i < c.n; i++)
+    if (c.cons[i]) cv.dot(X(c.s[i]), H - 8, 2, consCol[c.cons[i]]);
   for (let i = 0; i < c.n - 1; i++) {
-    cv.line(X(c.s[i]), Y(c.yT[i]), X(c.s[i + 1]), Y(c.yT[i + 1]), [120, 120, 120]);
-    cv.line(X(c.s[i]), Y(c.y[i]), X(c.s[i + 1]), Y(c.y[i + 1]), [255, 255, 255], 1);
+    cv.line(
+      X(c.s[i]),
+      Y(c.yT[i]),
+      X(c.s[i + 1]),
+      Y(c.yT[i + 1]),
+      [120, 120, 120],
+    );
+    cv.line(
+      X(c.s[i]),
+      Y(c.y[i]),
+      X(c.s[i + 1]),
+      Y(c.y[i + 1]),
+      [255, 255, 255],
+      1,
+    );
     cv.px(X(c.s[i]), Y(c.type[i] * 2), [0, 200, 200]);
   }
   cv.save(OUT + (a[1] || 'prof.png'));

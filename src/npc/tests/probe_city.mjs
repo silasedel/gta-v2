@@ -16,5 +16,6 @@ await withBrowser({ maxSeconds: 230 }, async (b) => {
     o.chars = window.__chars ? { humans: __chars.humans.size, entries: __chars.humanEntries.length, keys: Object.keys(__chars) } : null;
     return JSON.stringify(o); })()`);
   console.log(out);
-  if (b.errors.length) console.log('ERRORS', [...new Set(b.errors)].slice(0, 10).join('\n'));
+  if (b.errors.length)
+    console.log('ERRORS', [...new Set(b.errors)].slice(0, 10).join('\n'));
 });

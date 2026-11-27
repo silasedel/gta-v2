@@ -45,7 +45,10 @@ await withBrowser(
     const errs = b.errors.filter((e) => !/favicon/.test(e));
     if (errs.length) {
       console.log(
-        'CONSOLE ERRORS (' + errs.length + '):\n' + [...new Set(errs)].slice(0, 20).join('\n'),
+        'CONSOLE ERRORS (' +
+          errs.length +
+          '):\n' +
+          [...new Set(errs)].slice(0, 20).join('\n'),
       );
       bad = true;
     }

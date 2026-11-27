@@ -4,9 +4,14 @@
   const px = window.__pushAt[0],
     pz = window.__pushAt[1],
     k = window.__pushK || 0;
-  const recs = D.near(px, pz, 150).filter((r) => r.cls === 'push' && r.kind === 'bin');
+  const recs = D.near(px, pz, 150).filter(
+    (r) => r.cls === 'push' && r.kind === 'bin',
+  );
   if (!recs.length) return 'no carts near';
-  recs.sort((a, b) => Math.hypot(a.px - px, a.pz - pz) - Math.hypot(b.px - px, b.pz - pz));
+  recs.sort(
+    (a, b) =>
+      Math.hypot(a.px - px, a.pz - pz) - Math.hypot(b.px - px, b.pz - pz),
+  );
   const r = recs[Math.min(k, recs.length - 1)];
   window.__rec = r;
   const e = game.city.roadGraph.nearestEdge(r.px, r.pz, {}, 40);
@@ -22,9 +27,14 @@
     sz = e.point.z - dz * 16 + oz * 1.2,
     h = Math.atan2(r.px - sx, r.pz - sz);
   const gy = game.city.groundHeightAt(sx, sz) || 0;
-  const v = game.vehicles.spawn('sedan', new game.THREE.Vector3(sx, gy + 0.5, sz), h, {
-    snap: false,
-  });
+  const v = game.vehicles.spawn(
+    'sedan',
+    new game.THREE.Vector3(sx, gy + 0.5, sz),
+    h,
+    {
+      snap: false,
+    },
+  );
   window.__car = v;
   const cx = e.point.x - ox * 7 + dx * 4,
     cz = e.point.z - oz * 7 + dz * 4;

@@ -49,7 +49,10 @@ export async function build(ctx) {
     box(x, y, z, sx, sy, sz, o = {}) {
       if (!keep(x, Math.min(y, 1), z)) return null;
       const [hx, hz] = map(x, z);
-      return Fr.col.box(hx, y + 0.05, hz, sx, sy, sz, { ...o, ry: (o.ry || 0) + TURN });
+      return Fr.col.box(hx, y + 0.05, hz, sx, sy, sz, {
+        ...o,
+        ry: (o.ry || 0) + TURN,
+      });
     },
     cyl(x, y, z, r, h, o = {}) {
       if (!keep(x, Math.min(y, 1), z)) return null;
@@ -94,7 +97,8 @@ export async function build(ctx) {
         cy += pa.getY(i);
         cz += pa.getZ(i);
       }
-      if (keep(cx / 3, cy / 3, cz / 3)) keepTri.push(ix.getX(t), ix.getX(t + 1), ix.getX(t + 2));
+      if (keep(cx / 3, cy / 3, cz / 3))
+        keepTri.push(ix.getX(t), ix.getX(t + 1), ix.getX(t + 2));
     }
     if (!keepTri.length) {
       g.remove(o);

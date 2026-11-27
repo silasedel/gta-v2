@@ -18,8 +18,17 @@ const TILE = 22; // metres per tile  -> 352 m grid around the camera
 // on the ground and made light pop on and off as the camera-snapped grid moved. Each tile now keeps the K lamps that
 // light its center most (intensity / distance^2), so a lamp that does not make the cut is too weak to leave an edge.
 const K = 16;
-const LAMP_SOFT = !(typeof location !== 'undefined' && /[?&]lampsoft=0\b/.test(location.search)); // sphere-light highlight (A/B)
+const LAMP_SOFT = !(
+  typeof location !== 'undefined' && /[?&]lampsoft=0\b/.test(location.search)
+); // sphere-light highlight (A/B)
 const KT = K / 4; // texels per tile
+// NIGHT_LIGHT (Nov 20, user: Nico a black silhouette on a lit night street): street lamps keep a little more side spill
+// (a person or a wall beside a lamp is lit, not only the ground under it), and "wide" lamps (shop-front spill, registered
+// with { wide: true }) light everything in front of them: storefront glow now reaches the sidewalk and the people on it.
+// The wide flag travels as a negative range in the lamp data texture. ?nightlight=0 = old.
+export const NIGHT_LIGHT = !(
+  typeof location !== 'undefined' && /[?&]nightlight=0\b/.test(location.search)
+);
 export const CLUSTER_R = 165;
 const POOL_FAR = 1100;
 
@@ -30,9 +39,21 @@ let dataTex = null,
 
 function makeTextures() {
   const d = new Float32Array(MAX_LIGHTS * 2 * 4);
-  dataTex = new THREE.DataTexture(d, MAX_LIGHTS, 2, THREE.RGBAFormat, THREE.FloatType);
+  dataTex = new THREE.DataTexture(
+    d,
+    MAX_LIGHTS,
+    2,
+    THREE.RGBAFormat,
+    THREE.FloatType,
+  );
   const g = new Float32Array(GRID * KT * GRID * 4).fill(-1);
-  gridTex = new THREE.DataTexture(g, GRID * KT, GRID, THREE.RGBAFormat, THREE.FloatType);
+  gridTex = new THREE.DataTexture(
+    g,
+    GRID * KT,
+    GRID,
+    THREE.RGBAFormat,
+    THREE.FloatType,
+  );
   for (const t of [dataTex, gridTex]) {
     t.magFilter = t.minFilter = THREE.NearestFilter;
     t.generateMipmaps = false;
@@ -81,15 +102,18 @@ export function patchLampChunks() {
 					vec4 psC = texelFetch( uLampData, ivec2( psI, 1 ), 0 );
 					vec3 psL = psP.xyz - psWP;
 					float psD = length( psL );
-					if ( psD >= psP.w ) continue;
+					float psRange = abs( psP.w );
+					if ( psD >= psRange ) continue;
 					vec3 psLd = psL / max( psD, 1e-4 );
 					// mostly-downward luminaire: full strength below, dim spill sideways/up
 					// look track: a tighter downward cone and less side spill, so lamps make warm pools on a dark street
 					// instead of washing the whole block (?lookoff restores the old cone)
-					float psSpot = ${LOOK_OFF ? 'mix( 0.1, 1.0, smoothstep( 0.15, 0.8, psLd.y ) )' : 'mix( 0.025, 1.0, smoothstep( 0.55, 0.93, psLd.y ) )'};
+					float psSpot = ${LOOK_OFF ? 'mix( 0.1, 1.0, smoothstep( 0.15, 0.8, psLd.y ) )' : NIGHT_LIGHT ? 'mix( 0.1, 1.0, smoothstep( 0.45, 0.93, psLd.y ) )' : 'mix( 0.025, 1.0, smoothstep( 0.55, 0.93, psLd.y ) )'};
+					// wide lamps (shop-front spill): a broad, soft lobe that lights faces and the sidewalk in front
+					if ( psP.w < 0.0 ) psSpot = mix( 0.45, 1.0, smoothstep( -0.3, 0.6, psLd.y ) );
 					directLight.direction = normalize( ( viewMatrix * vec4( psLd, 0.0 ) ).xyz );
 					// inverse-square with a soft near field (luminaire ~4 m 'size') so nearby walls/people don't blow out
-					float psWin = 1.0 - pow( psD / psP.w, 4.0 ); psWin *= psWin;
+					float psWin = 1.0 - pow( psD / psRange, 4.0 ); psWin *= psWin;
 					directLight.color = psC.rgb * ( psC.w * psWin * psSpot / ( psD * psD + ${LOOK_OFF ? '16.0' : '9.0'} ) );
 					directLight.visible = true;
 					#if defined( STANDARD ) && ${LAMP_SOFT ? 1 : 0}
@@ -148,7 +172,8 @@ export function createLampSystem(game) {
     G = new Float32Array(cap),
     B = new Float32Array(cap),
     I = new Float32Array(cap),
-    RG = new Float32Array(cap);
+    RG = new Float32Array(cap),
+    WD = new Uint8Array(cap);
   let GRP = new Int32Array(cap);
   const CELL = 50;
   const cells = new Map();
@@ -173,6 +198,7 @@ export function createLampSystem(game) {
     B = g(B);
     I = g(I);
     RG = g(RG);
+    WD = g(WD, Uint8Array);
     GRP = g(GRP, Int32Array);
   }
   const ck = (cx, cz) => (cx * 73856093) ^ (cz * 19349663);
@@ -200,18 +226,26 @@ export function createLampSystem(game) {
       const t = new THREE.Color(c);
       c = [t.r, t.g, t.b];
     }
-    if (!c) c = PALETTE[Math.floor(hash2(x, z) * PALETTE.length) % PALETTE.length];
+    if (!c)
+      c = PALETTE[Math.floor(hash2(x, z) * PALETTE.length) % PALETTE.length];
     R[n] = c[0];
     G[n] = c[1];
     B[n] = c[2];
     I[n] = l.intensity ?? 260;
     RG[n] = l.range ?? 28;
+    WD[n] = l.wide && NIGHT_LIGHT ? 1 : 0;
     GRP[n] = grp;
     n++;
   }
   const api = {
     get count() {
       return n;
+    },
+    // lamps registered as wide (shop-front spill, NIGHT_LIGHT)
+    get wideCount() {
+      let w = 0;
+      for (let i = 0; i < n; i++) w += WD[i];
+      return w;
     },
     /** add one lamp: world x,y (light height),z; opts {color, intensity, range, gy (ground y)} -> group id */
     add(x, y, z, opts = {}) {
@@ -241,6 +275,7 @@ export function createLampSystem(game) {
           B[w] = B[i];
           I[w] = I[i];
           RG[w] = RG[i];
+          WD[w] = WD[i];
           GRP[w] = GRP[i];
         }
         w++;
@@ -260,10 +295,17 @@ export function createLampSystem(game) {
   const poolMax = 20000;
   const poolGeo = new THREE.PlaneGeometry(1, 1);
   poolGeo.rotateX(-Math.PI / 2);
-  const poolCol = new THREE.InstancedBufferAttribute(new Float32Array(poolMax * 4), 4);
+  const poolCol = new THREE.InstancedBufferAttribute(
+    new Float32Array(poolMax * 4),
+    4,
+  );
   poolGeo.setAttribute('pcol', poolCol);
   const poolMat = new THREE.ShaderMaterial({
-    uniforms: { uOn: { value: 0 }, uNear: { value: CLUSTER_R - 45 }, uFar: { value: POOL_FAR } },
+    uniforms: {
+      uOn: { value: 0 },
+      uNear: { value: CLUSTER_R - 45 },
+      uFar: { value: POOL_FAR },
+    },
     vertexShader: /* glsl */ `
       attribute vec4 pcol;
       uniform float uNear, uFar;
@@ -349,7 +391,8 @@ export function createLampSystem(game) {
     c.traverse((o) => {
       if (o.userData && Array.isArray(o.userData.psLamps) && !listGroups.has(o))
         listGroups.set(o, { g: api.addMany(o.userData.psLamps), container: c });
-      if (!o.isInstancedMesh || !o.material || Array.isArray(o.material)) return;
+      if (!o.isInstancedMesh || !o.material || Array.isArray(o.material))
+        return;
       const m = o.material;
       if (
         m.emissive &&
@@ -504,11 +547,12 @@ export function createLampSystem(game) {
       const i = candI[order[k]];
       sel[k] = i;
       const dist = Math.sqrt(candD[order[k]]);
-      const fade = 1 - THREE.MathUtils.smoothstep(dist, CLUSTER_R - 45, CLUSTER_R);
+      const fade =
+        1 - THREE.MathUtils.smoothstep(dist, CLUSTER_R - 45, CLUSTER_R);
       d[k * 4] = X[i];
       d[k * 4 + 1] = Y[i];
       d[k * 4 + 2] = Z[i];
-      d[k * 4 + 3] = RG[i];
+      d[k * 4 + 3] = WD[i] ? -RG[i] : RG[i];
       const o = (MAX_LIGHTS + k) * 4;
       d[o] = R[i];
       d[o + 1] = G[i];
@@ -535,7 +579,10 @@ export function createLampSystem(game) {
           const t = tz * GRID + tx,
             base = t * K;
           // contribution at the nearest point of the tile (so a lamp right at the edge ranks as strong as it looks there)
-          const px = Math.min(Math.max(X[i], ox + tx * TILE), ox + (tx + 1) * TILE),
+          const px = Math.min(
+              Math.max(X[i], ox + tx * TILE),
+              ox + (tx + 1) * TILE,
+            ),
             pz = Math.min(Math.max(Z[i], oz + tz * TILE), oz + (tz + 1) * TILE);
           const ex = X[i] - px,
             ez = Z[i] - pz,
@@ -563,7 +610,8 @@ export function createLampSystem(game) {
         tz = (t / GRID) | 0,
         n2 = fill[t];
       for (let f = 0; f < n2; f++)
-        gd[(tz * GRID * KT + tx * KT + (f >> 2)) * 4 + (f & 3)] = tileK[t * K + f];
+        gd[(tz * GRID * KT + tx * KT + (f >> 2)) * 4 + (f & 3)] =
+          tileK[t * K + f];
     }
     dataTex.needsUpdate = true;
     gridTex.needsUpdate = true;

@@ -30,10 +30,19 @@ const SPOTS = {
     shots: [
       {
         id: 'nico_road_end',
-        eyeRoad: { end: [-6386.2, 12427.7], from: [-6312.4, 12452.9], back: 36, up: 3.2, ahead: 0 },
+        eyeRoad: {
+          end: [-6386.2, 12427.7],
+          from: [-6312.4, 12452.9],
+          back: 36,
+          up: 3.2,
+          ahead: 0,
+        },
       },
       { id: 'nico_platform', local: { eye: [-66, 7, 62], look: [-30, 0, 22] } },
-      { id: 'nico_overview', local: { eye: [30, 70, 150], look: [-15, 0, -40] } },
+      {
+        id: 'nico_overview',
+        local: { eye: [30, 70, 150], look: [-15, 0, -40] },
+      },
       { id: 'nico_shore', local: { eye: [-20, 9, -20], look: [-30, 0, -60] } },
       { id: 'nico_dock', local: { eye: [9, 3.5, -8], look: [1.8, 0, -40] } },
       { id: 'xroad', eye: [-6343, 7, 12442], look: [-6312, 0, 12453] },
@@ -57,7 +66,9 @@ const SPOTS = {
   },
   lh: {
     area: { name: 'Little Havana', x: -3639, z: 1095, r: 140 },
-    shots: [{ id: 'little_havana', eye: [-3600, 22, 1140], look: [-3650, 0, 1085] }],
+    shots: [
+      { id: 'little_havana', eye: [-3600, 22, 1140], look: [-3650, 0, 1085] },
+    ],
   },
 };
 const want = o.spots ? String(o.spots).split(',') : Object.keys(SPOTS);
@@ -97,7 +108,8 @@ await withBrowser(
           const S = SPOTS[k];
           if (!S) continue;
           await b.waitFor(
-            GAME_READY + " && typeof game.teleport === 'function' && !!game.nicoHouse",
+            GAME_READY +
+              " && typeof game.teleport === 'function' && !!game.nicoHouse",
             480,
           );
           await b.eval(
@@ -148,7 +160,10 @@ await withBrowser(
               await b.sleep(2500);
               await b.waitFor(SETTLED, 60).catch(() => {});
               await b.sleep(1500);
-              console.log('SHOT', await b.screenshot(path.join(SHOTS, `${SET}_${sh.id}.png`)));
+              console.log(
+                'SHOT',
+                await b.screenshot(path.join(SHOTS, `${SET}_${sh.id}.png`)),
+              );
             }
           await b.eval('game.cameraOverride = null; true');
           break;
@@ -158,7 +173,8 @@ await withBrowser(
         }
       }
     }
-    if (b.errors.length) out.consoleErrors = [...new Set(b.errors)].slice(0, 20);
+    if (b.errors.length)
+      out.consoleErrors = [...new Set(b.errors)].slice(0, 20);
   },
 );
 const sum = (f) => Object.values(out.spots).reduce((s, r) => s + f(r), 0);

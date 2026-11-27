@@ -16,7 +16,10 @@ const SET = o.set || 'r';
 const DIR = path.resolve('docs/v2/shots/player');
 fs.mkdirSync(DIR, { recursive: true });
 const lim = (p, ms) =>
-  Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+  Promise.race([
+    p,
+    new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms)),
+  ]);
 const rep = { set: SET, cases: {} };
 const CASES = String(o.cases || 'car,fall').split(',');
 await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
@@ -31,7 +34,10 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
   const shoot = async (name) => {
     try {
       await lim(
-        b.screenshot(path.join(DIR, `${SET}_${name}.jpg`), { format: 'jpeg', quality: 88 }),
+        b.screenshot(path.join(DIR, `${SET}_${name}.jpg`), {
+          format: 'jpeg',
+          quality: 88,
+        }),
         45000,
       );
     } catch (e) {
@@ -40,7 +46,8 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
   };
   // ---- 1) car hit on Pelican Point Ln (in front of the house)
   if (CASES.includes('car')) {
-    const carInfo = await ev(`(() => { const T = game.THREE, H = game.nicoHouse, P = game.player;
+    const carInfo =
+      await ev(`(() => { const T = game.THREE, H = game.nicoHouse, P = game.player;
     const e = game.city.roadGraph.nearestEdge(H.spot.x, H.spot.z, {}, 120); const d = e.dir, n = { x: d.z, z: -d.x }, p = e.point;
     const px = p.x + d.x * 6, pz = p.z + d.z * 6; game.teleport(px, undefined, pz, Math.atan2(n.x, n.z)); P.health = 100;
     const gy = game.city.groundHeightAt(px, pz) || 0;
@@ -173,4 +180,7 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
     console.log('ERRORS', rep.errors.join('\n'));
   }
 });
-fs.writeFileSync(`docs/v2/reports/player-rag-${SET}.json`, JSON.stringify(rep, null, 2));
+fs.writeFileSync(
+  `docs/v2/reports/player-rag-${SET}.json`,
+  JSON.stringify(rep, null, 2),
+);

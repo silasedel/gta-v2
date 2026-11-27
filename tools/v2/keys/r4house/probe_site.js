@@ -18,7 +18,12 @@
         try {
           r = game.city.roadGraph.nearestEdge(wx, wz, {}, 25);
         } catch (e) {}
-        if (r && r.edge && Math.hypot(r.point.x - wx, r.point.z - wz) < r.edge.width / 2) ch = '#';
+        if (
+          r &&
+          r.edge &&
+          Math.hypot(r.point.x - wx, r.point.z - wz) < r.edge.width / 2
+        )
+          ch = '#';
       }
       if (x === 0 && z === 0) ch = 'O';
       row += ch;
@@ -40,11 +45,21 @@
       const p = a.pos;
       const dx = p.x - sp.x,
         dz = p.z - sp.z;
-      an[k] = [+(dx * c - dz * s).toFixed(1), +(dx * s + dz * c).toFixed(1), +p.y.toFixed(2)];
+      an[k] = [
+        +(dx * c - dz * s).toFixed(1),
+        +(dx * s + dz * c).toFixed(1),
+        +p.y.toFixed(2),
+      ];
     }
   return JSON.stringify(
     {
-      spot: { x: sp.x, z: sp.z, heading: sp.heading, streetHeading: h0, yaw: sp.yaw },
+      spot: {
+        x: sp.x,
+        z: sp.z,
+        heading: sp.heading,
+        streetHeading: h0,
+        yaw: sp.yaw,
+      },
       yardY: NH.group.position.y,
       sea: game.city.seaLevel,
       stats: NH.house.stats,

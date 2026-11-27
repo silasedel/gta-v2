@@ -25,16 +25,27 @@ const rep = { set: SET, when: new Date().toISOString(), runs: {} };
 const TO = (p, ms, what) =>
   Promise.race([
     p,
-    new Promise((_, rej) => setTimeout(() => rej(new Error('timeout ' + what)), ms)),
+    new Promise((_, rej) =>
+      setTimeout(() => rej(new Error('timeout ' + what)), ms),
+    ),
   ]);
 let fails = 0;
 await withBrowser(
-  { width: +(o.w || 1920), height: +(o.h || 1080), maxSeconds: +(o.max || 1500) },
+  {
+    width: +(o.w || 1920),
+    height: +(o.h || 1080),
+    maxSeconds: +(o.max || 1500),
+  },
   async (b) => {
     for (const q of QS) {
       const tag = q ? q.replace(/[^a-z0-9]+/gi, '') : '';
-      await b.goto((o.url || 'http://127.0.0.1:5200/') + '?mute' + (o.q || '') + q);
-      await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+      await b.goto(
+        (o.url || 'http://127.0.0.1:5200/') + '?mute' + (o.q || '') + q,
+      );
+      await b.waitFor(
+        GAME_READY + " && typeof game.teleport === 'function'",
+        480,
+      );
       if (!(await startGame(b))) console.log('WARN: title did not close');
       await b.eval(
         `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; if (game.weather && game.weather.set) game.weather.set('clear', { instant: true }); return 1; })()`,
@@ -93,13 +104,24 @@ await withBrowser(
           }
         }
         R[id] = { perf: JSON.parse(perf), extra };
-        console.log(q || '-', id, perf, extra ? String(extra).slice(0, 3000) : '');
+        console.log(
+          q || '-',
+          id,
+          perf,
+          extra ? String(extra).slice(0, 3000) : '',
+        );
       }
     }
     if (b.errors.length) {
       rep.errors = [...new Set(b.errors)].slice(0, 30);
-      console.log('ERRORS', rep.errors.map((e) => String(e).slice(0, 600)).join('\n'));
+      console.log(
+        'ERRORS',
+        rep.errors.map((e) => String(e).slice(0, 600)).join('\n'),
+      );
     }
   },
 );
-fs.writeFileSync(`docs/v2/reports/stage1-${SET}.json`, JSON.stringify(rep, null, 2));
+fs.writeFileSync(
+  `docs/v2/reports/stage1-${SET}.json`,
+  JSON.stringify(rep, null, 2),
+);

@@ -34,14 +34,20 @@ const pending = new Map();
 async function connect() {
   for (let i = 0; i < 80 && !PORT; i++) {
     try {
-      PORT = Number(fs.readFileSync(path.join(prof, 'DevToolsActivePort'), 'utf8').split('\n')[0]);
+      PORT = Number(
+        fs
+          .readFileSync(path.join(prof, 'DevToolsActivePort'), 'utf8')
+          .split('\n')[0],
+      );
     } catch (e) {
       await sleep(250);
     }
   }
   for (let i = 0; i < 50; i++) {
     try {
-      const l = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
+      const l = await (
+        await fetch(`http://127.0.0.1:${PORT}/json/list`)
+      ).json();
       const pg = l.find((t) => t.type === 'page');
       if (pg) {
         ws = new WebSocket(pg.webSocketDebuggerUrl);
@@ -104,9 +110,9 @@ try {
   }
   await evalP(fs.readFileSync(path.join(here, '.drive_harness.js'), 'utf8'));
   // click to unblock any start screen
-  await evalP(`(document.querySelector('#start, #play, .start, button')?.click?.(), true)`).catch(
-    () => {},
-  );
+  await evalP(
+    `(document.querySelector('#start, #play, .start, button')?.click?.(), true)`,
+  ).catch(() => {});
 
   const routes = await evalP(
     '__drive.chains(150, 2.5).map((r, i) => ({ i, name: r.name, len: r.len, ymax: r.ymax }))',
@@ -123,7 +129,12 @@ try {
         try {
           res = await evalP(`__drive.drive(__routes[${r.i}], ${kmh}, ${rev})`);
         } catch (e) {
-          res = { route: r.name, kmh, reverse: rev, error: String(e).slice(0, 300) };
+          res = {
+            route: r.name,
+            kmh,
+            reverse: rev,
+            error: String(e).slice(0, 300),
+          };
         }
         res.secs = Math.round((Date.now() - t0) / 1000);
         out.push(res);
@@ -149,7 +160,10 @@ try {
 } catch (e) {
   console.error('FAILED', e);
 } finally {
-  fs.writeFileSync(path.join(here, `drivelog_${PLAN}.json`), JSON.stringify(out, null, 1));
+  fs.writeFileSync(
+    path.join(here, `drivelog_${PLAN}.json`),
+    JSON.stringify(out, null, 1),
+  );
   try {
     ws?.close();
   } catch (e) {

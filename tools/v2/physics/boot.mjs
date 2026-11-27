@@ -23,7 +23,9 @@ await withBrowser({ width: 960, height: 540, maxSeconds: 1800 }, async (b) => {
     ),
   );
   await startGame(b);
-  await b.eval(`(() => { game.teleport(${at[0]}, undefined, ${at[1]}); return 1; })()`);
+  await b.eval(
+    `(() => { game.teleport(${at[0]}, undefined, ${at[1]}); return 1; })()`,
+  );
   // traffic stability + frame time: flips (AI body up < 0.5), worst AI tilt, rAF frame time. --ab: carphys 1 then 2 then 1 then 2
   // in ONE session (same streaming state), each phase o.secs long
   async function measure(tag) {
@@ -42,7 +44,9 @@ await withBrowser({ width: 960, height: 540, maxSeconds: 1800 }, async (b) => {
   }
   if (o.ab) {
     for (const ph of [1, 2, 1, 2]) {
-      await b.eval(`(() => { game.physics.setCarPhysics(${ph}); return 1; })()`);
+      await b.eval(
+        `(() => { game.physics.setCarPhysics(${ph}); return 1; })()`,
+      );
       await b.sleep(3000);
       await measure('carphys' + ph);
     }
@@ -55,5 +59,9 @@ await withBrowser({ width: 960, height: 540, maxSeconds: 1800 }, async (b) => {
     return { n: L.length, by, moving, maxTiltDeg: +tilt.toFixed(1), nan: L.reduce((q, v) => q + (v.nanFixes || 0), 0), relief: game.physics?.reliefStats?.(), rocks: game.physics?.rocks?.count?.() }; })())`),
   );
   const errs = [...new Set(b.errors)].filter((e) => !/favicon/.test(e));
-  console.log('ERRORS', errs.length, JSON.stringify(errs.slice(0, 12)).slice(0, 4000));
+  console.log(
+    'ERRORS',
+    errs.length,
+    JSON.stringify(errs.slice(0, 12)).slice(0, 4000),
+  );
 });

@@ -26,7 +26,8 @@ fs.mkdirSync(DIR, { recursive: true });
 
 // eye: [bx, height above the deck floor (or the yard grade when ground: true), bz] in the house frame B
 const VIEWS = {
-  door: { eye: [-7.5, 2.6, -9.2], hdg: 141.5, pitch: -26, fov: 58, deck: true },
+  // Nov 20: just outside the walkway's outer rail (yard.data.js FRONT_DOOR_CAM)
+  door: { eye: [-7.88, 1.6, -8.2], hdg: 141, pitch: -16, fov: 60, deck: true },
   top: { eye: [-6.5, 75, -7], top: true, fov: 50, south: 17 },
   low: { eye: [-20, 1.7, 0], hdg: 0, pitch: 4, fov: 66, lookAtHouse: true },
 };
@@ -34,16 +35,40 @@ if (o.eye) VIEWS.door.eye = String(o.eye).split(',').map(Number);
 if (o.hdg) VIEWS.door.hdg = +o.hdg;
 if (o.pitch) VIEWS.door.pitch = +o.pitch;
 if (o.fov) VIEWS.door.fov = +o.fov;
-const only = o.only ? String(o.only).split(',') : ['door', 'top'];
+// --alt "eye=x,y,z;hdg=..;pitch=..;fov=..|..." adds door variants alt0, alt1, ... in the same boot (camera search)
+if (o.alt) {
+  String(o.alt)
+    .split('|')
+    .forEach((spec, i) => {
+      const v = { ...VIEWS.door, eye: [...VIEWS.door.eye] };
+      for (const kv of spec.split(';')) {
+        const [k, val] = kv.split('=');
+        v[k] = k === 'eye' ? val.split(',').map(Number) : +val;
+      }
+      VIEWS['alt' + i] = v;
+    });
+}
+// --extra file.json: { id: { eye:[bx,h,bz], hdg, pitch, fov, deck|ground } } more house-frame views (stairs, hoop, dock)
+if (o.extra) {
+  Object.assign(VIEWS, JSON.parse(fs.readFileSync(o.extra, 'utf8')));
+}
+const only = o.only
+  ? String(o.only).split(',')
+  : ['door', ...Object.keys(VIEWS).filter((k) => k.startsWith('alt'))];
 const report = { set: SET, when: new Date().toISOString(), shots: {} };
 
 await withBrowser(
-  { width: +(o.w || 1600), height: +(o.h || 1050), maxSeconds: +(o.max || 1500) },
+  {
+    width: +(o.w || 1600),
+    height: +(o.h || 1050),
+    maxSeconds: +(o.max || 600),
+  },
   async (b) => {
     await b.goto((o.url || 'http://127.0.0.1:5200/') + '?mute' + (o.q || ''));
     try {
       await b.waitFor(
-        GAME_READY + " && typeof game.teleport === 'function' && !!game.nicoHouse",
+        GAME_READY +
+          " && typeof game.teleport === 'function' && !!game.nicoHouse",
         480,
       );
     } catch (e) {
@@ -66,7 +91,10 @@ await withBrowser(
     if (o.probe) {
       const pr = await b.eval(fs.readFileSync(o.probe, 'utf8'));
       const out = path.join(DIR, `${SET}_probe.json`);
-      fs.writeFileSync(out, typeof pr === 'string' ? pr : JSON.stringify(pr, null, 1));
+      fs.writeFileSync(
+        out,
+        typeof pr === 'string' ? pr : JSON.stringify(pr, null, 1),
+      );
       console.log('probe written', out);
     }
     for (const id of only) {
@@ -84,11 +112,16 @@ await withBrowser(
           const [gx, gz] = P.BtoG(bx, bz);
           return NH.toWorld(new T.Vector3(gx, 0, gz));
         };
-        const w = toW(v.eye[0], v.eye[2]);
+        // g: true = eye / look given in the yard frame G (yard.data.js coordinates), y above the grade
+        const toWv = (p) => (v.g ? NH.toWorld(new T.Vector3(p[0], 0, p[2])) : toW(p[0], p[2]));
+        const w = toWv(v.eye);
         const baseY = v.deck ? gy + P.P4.F : gy;
         const eye = new T.Vector3(w.x, baseY + v.eye[1], w.z + (v.south || 0));
         let look;
-        if (v.top) {
+        if (v.look) {
+          const lw = toWv(v.look);
+          look = new T.Vector3(lw.x, gy + v.look[1], lw.z);
+        } else if (v.top) {
           look = new T.Vector3(eye.x, gy, eye.z - 0.001);
         } else if (v.lookAtHouse) {
           const c = toW(-1, -7);
@@ -99,7 +132,7 @@ await withBrowser(
           const dir = new T.Vector3(Math.sin(h) * Math.cos(p), Math.sin(p), -Math.cos(h) * Math.cos(p));
           look = eye.clone().add(dir);
         }
-        game.timeOfDay = 11;
+        game.timeOfDay = v.tod ?? 16.2;
         if (game.weather?.set) {
           try {
             game.weather.set('clear', { instant: true });
@@ -150,7 +183,12 @@ await withBrowser(
     }
   },
 );
-fs.writeFileSync(path.join(DIR, `${SET}_report.json`), JSON.stringify(report, null, 2));
+fs.writeFileSync(
+  path.join(DIR, `${SET}_report.json`),
+  JSON.stringify(report, null, 2),
+);
 if (only.includes('door')) {
-  execFileSync('python3', ['tools/v2/keys/frontdoor/sheet.py', SET], { stdio: 'inherit' });
+  execFileSync('python3', ['tools/v2/keys/frontdoor/sheet.py', SET], {
+    stdio: 'inherit',
+  });
 }

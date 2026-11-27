@@ -77,7 +77,9 @@ body.pm-over-pause #ps-hud .ps-pause {
 }
 .pm-logo {
   color: var(--ps-shell);
-  filter: drop-shadow(0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(
+    0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(0, 0, 0, 0.55)
+  );
   opacity: 0;
   transform: translateY(calc(18 * var(--u)));
 }
@@ -241,12 +243,14 @@ body.pm-over-pause #ps-hud .ps-pause {
   grid-template-columns: calc(40 * var(--u)) 1fr;
   grid-template-rows: auto auto;
   align-items: baseline;
-  padding: calc(7 * var(--u)) calc(16 * var(--u)) calc(7 * var(--u)) calc(14 * var(--u));
+  padding: calc(7 * var(--u)) calc(16 * var(--u)) calc(7 * var(--u))
+    calc(14 * var(--u));
   text-align: left;
   pointer-events: auto;
   overflow: hidden;
   opacity: 0;
-  animation: ps-in-left 0.6s calc(0.08s * var(--i) + 0.15s) var(--ps-ease) forwards;
+  animation: ps-in-left 0.6s calc(0.08s * var(--i) + 0.15s) var(--ps-ease)
+    forwards;
 }
 .ps-ui .pm-item::before {
   content: '';
@@ -485,7 +489,13 @@ body.pm-over-pause #ps-hud .ps-pause {
   padding: calc(28 * var(--u)) calc(30 * var(--u));
   background: rgba(6, 9, 15, 0.78);
   backdrop-filter: blur(18px) saturate(1.2);
-  clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--notch)) 0,
+    100% var(--notch),
+    100% 100%,
+    0 100%
+  );
   box-shadow: inset 0 0 0 1px var(--ps-line);
 }
 .pm-card::before {
@@ -620,7 +630,11 @@ body.pm-over-pause #ps-hud .ps-pause {
   opacity: 1;
 }
 .pm-set.from-pause {
-  background: linear-gradient(90deg, rgba(5, 8, 14, 0.15), rgba(5, 8, 14, 0.55));
+  background: linear-gradient(
+    90deg,
+    rgba(5, 8, 14, 0.15),
+    rgba(5, 8, 14, 0.55)
+  );
 }
 .pm-set-panel {
   position: absolute;
@@ -630,12 +644,22 @@ body.pm-over-pause #ps-hud .ps-pause {
   width: min(58vw, calc(860 * var(--u)));
   display: grid;
   grid-template-rows: auto 1fr auto auto;
-  background: linear-gradient(180deg, rgba(6, 9, 15, 0.82), rgba(6, 9, 15, 0.7));
+  background: linear-gradient(
+    180deg,
+    rgba(6, 9, 15, 0.82),
+    rgba(6, 9, 15, 0.7)
+  );
   backdrop-filter: blur(22px) saturate(1.25);
   box-shadow:
     inset 0 0 0 1px var(--ps-line),
     var(--ps-shadow);
-  clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--notch)) 0,
+    100% var(--notch),
+    100% 100%,
+    0 100%
+  );
   transform: translateX(calc(40 * var(--u)));
   transition: transform 0.45s var(--ps-ease);
 }
@@ -778,7 +802,11 @@ body.pm-over-pause #ps-hud .ps-pause {
 .pm-range input::-webkit-slider-runnable-track {
   height: calc(4 * var(--u));
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--ps-coral) var(--p), rgba(243, 237, 226, 0.16) var(--p));
+  background: linear-gradient(
+    90deg,
+    var(--ps-coral) var(--p),
+    rgba(243, 237, 226, 0.16) var(--p)
+  );
 }
 .pm-range input::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -1089,10 +1117,20 @@ body.pm-over-pause #ps-hud .ps-pause {
   width: min(38vw, calc(540 * var(--u)));
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, rgba(6, 9, 15, 0.8), rgba(6, 9, 15, 0.66));
+  background: linear-gradient(
+    180deg,
+    rgba(6, 9, 15, 0.8),
+    rgba(6, 9, 15, 0.66)
+  );
   backdrop-filter: blur(20px) saturate(1.2);
   box-shadow: inset 0 0 0 1px var(--ps-line);
-  clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--notch)) 0,
+    100% var(--notch),
+    100% 100%,
+    0 100%
+  );
 }
 .pm-ward-list {
   flex: 1 1 auto;
@@ -1476,7 +1514,8 @@ body.pm-intro #ps-hud {
 @keyframes pm-glow {
   0%,
   100% {
-    filter: drop-shadow(0 6px 18px rgba(20, 0, 30, 0.55)) drop-shadow(0 0 0 rgba(255, 46, 138, 0));
+    filter: drop-shadow(0 6px 18px rgba(20, 0, 30, 0.55))
+      drop-shadow(0 0 0 rgba(255, 46, 138, 0));
   }
   50% {
     filter: drop-shadow(0 6px 18px rgba(20, 0, 30, 0.55))
@@ -1515,7 +1554,7 @@ body.pm-intro #ps-hud {
   box-shadow: 0 0 12px #ff2e8a !important;
 }
 .pm-item.is-focus .pm-idx {
-  color: #ffd23f !important;
+  color: #c98bff !important;
 }
 .pm-item.is-focus .pm-lab {
   text-shadow:
@@ -1535,8 +1574,8 @@ body.pm-intro #ps-hud {
   font-size: clamp(9px, 0.75vw, 12px) !important;
 }
 .pm-place::before {
-  background: #ffd23f !important;
-  box-shadow: 0 0 10px #ffd23f !important;
+  background: #c98bff !important;
+  box-shadow: 0 0 10px #c98bff !important;
 }
 .pm-foot {
   left: calc(var(--safe-x) + 3.2vw) !important;
@@ -1546,11 +1585,11 @@ body.pm-intro #ps-hud {
 .pm-np {
   right: calc(var(--safe-x) + 4vw) !important;
   top: calc(var(--pm-bar, 8vh) + 3vh) !important;
-  border-left-color: #ffd23f !important;
+  border-left-color: #c98bff !important;
 }
 .pm-np b,
 .pm-np-ico {
-  color: #ffd23f !important;
+  color: #c98bff !important;
 }
 .pm-press {
   bottom: calc(var(--pm-bar, 8vh) + 12vh) !important;
@@ -1765,4 +1804,38 @@ body.pm-intro #ps-hud {
 .pm-adv .pm-row-l {
   color: var(--ps-shell-2);
   flex: 1 1 auto;
+}
+
+/* Settings > Game > Characters: the lead name text fields (settings and the pause menu share this row) */
+.pm-text {
+  display: inline-flex;
+  align-items: center;
+}
+.pm-text input {
+  all: unset;
+  box-sizing: border-box;
+  width: calc(240 * var(--u, 1px));
+  min-width: 180px;
+  padding: 8px 12px;
+  border: 1px solid rgba(243, 237, 226, 0.22);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.32);
+  color: #fff;
+  font: 700 15px/1.2 var(--ps-cond, sans-serif);
+  letter-spacing: 0.04em;
+  cursor: text;
+  transition:
+    border-color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+.pm-text input::placeholder {
+  color: rgba(243, 237, 226, 0.35);
+}
+.pm-row.is-focus .pm-text input,
+.pm-text input:hover {
+  border-color: rgba(243, 237, 226, 0.5);
+}
+.pm-text input:focus {
+  border-color: #f107a3;
+  box-shadow: 0 0 0 3px rgba(241, 7, 163, 0.3);
 }

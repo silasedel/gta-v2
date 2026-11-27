@@ -24,7 +24,9 @@ export default function settingsApp(os) {
             tile: '#2a6cf5',
             title: 'Appearance',
             value: esc(
-              { auto: 'Automatic', light: 'Light', dark: 'Dark' }[prefs.appearance] || 'Automatic',
+              { auto: 'Automatic', light: 'Light', dark: 'Dark' }[
+                prefs.appearance
+              ] || 'Automatic',
             ),
             act: 'appearance',
           },
@@ -32,7 +34,9 @@ export default function settingsApp(os) {
             icon: G.photo,
             tile: '#3fb0d8',
             title: 'Wallpaper',
-            value: esc(WALLS.find((w) => w[0] === prefs.wallpaper)?.[1] || 'Dusk Bay'),
+            value: esc(
+              WALLS.find((w) => w[0] === prefs.wallpaper)?.[1] || 'Dusk Bay',
+            ),
             act: 'wall',
           },
         ])}

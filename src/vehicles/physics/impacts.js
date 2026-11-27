@@ -13,8 +13,13 @@
 //   the hit lands on one, a sagging bumper from 40 km/h, a cracked windshield and a buckled hood on severe frontal hits.
 //   Tiers by effective speed (speed x hardness factor): < 15 km/h scuff only; 15-40 dents + scratches; 40-80 deeper dents,
 //   broken lights, sagging bumper; > 80 severe (buckled hood, cracked windshield, deep crumple).
+import { rayFirstHit } from './rayGrid.js';
 import * as THREE from 'three';
 import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
+import { CAR_LAYERS } from '../glb/layers.js';
+import { dentAlong } from '../damage.js';
+
+const DECAL_LIFT = 0.0015; // m off the paint (liftDecal)
 
 // mass (kg), snap / shear impulse (N s), hardness 0..1 (damage), restitution
 // m: object mass (kg), eb: energy to snap / shear / uproot it (J; 1e9 = rigid), md: debris mass carried along (kg), h: hardness (damage),
@@ -78,7 +83,8 @@ export function materialOf(kind) {
 }
 export function propClass(kind) {
   if (PROPS[kind]) return PROPS[kind];
-  for (const [re, k] of KIND_ALIAS) if (re.test(String(kind || ''))) return PROPS[k];
+  for (const [re, k] of KIND_ALIAS)
+    if (re.test(String(kind || ''))) return PROPS[k];
   return PROPS.default;
 }
 
@@ -113,7 +119,12 @@ function makeScratch() {
     x.lineWidth = 0.6 + r() * (bright ? 1.6 : 1.1);
     x.beginPath();
     x.moveTo(x0 - len / 2, y);
-    x.quadraticCurveTo(x0, y + (r() - 0.5) * 8, x0 + len / 2, y + (r() - 0.5) * 6);
+    x.quadraticCurveTo(
+      x0,
+      y + (r() - 0.5) * 8,
+      x0 + len / 2,
+      y + (r() - 0.5) * 6,
+    );
     x.stroke();
   }
   // dark rubber / debris smudges
@@ -209,13 +220,19 @@ const crackMat = () =>
 
 export function installImpacts(game) {
   const P = (game.physics ||= {});
-  if (P.impacts == null) P.impacts = !/[?&]impacts=0/.test(globalThis.location?.search || ''); // on by default (verified 17 Nov: sign 18 / 50 km/h); ?impacts=0 = the old flat slowdown
+  if (P.impacts == null)
+    P.impacts = !/[?&]impacts=0/.test(globalThis.location?.search || ''); // on by default (verified 17 Nov: sign 18 / 50 km/h); ?impacts=0 = the old flat slowdown
   const _v = new THREE.Vector3(),
     _w = new THREE.Vector3(),
     _n = new THREE.Vector3(),
     _q = new THREE.Quaternion(),
     _m = new THREE.Matrix4();
   const ray = new THREE.Raycaster();
+  // 60 fps overnight (Nov 22): the contact ray tests a cached triangle grid per body geometry (rayGrid.js) instead of
+  // every triangle of the car. ?dmggrid=0 = old.
+  const DMG_GRID =
+    typeof location === 'undefined' || !/[?&]dmggrid=0\b/.test(location.search);
+  P.rayFirstHit = rayFirstHit;
   const jolt = { t: 0, amp: 0, yaw: 0, pitch: 0 };
   P.impactLog = [];
   // material sound for a hit: volume and weight scale with the impact speed (real recordings for metal / concrete / glass, synth for
@@ -232,12 +249,25 @@ export function installImpacts(game) {
       at = { x: pos.x, y: pos.y ?? 0.6, z: pos.z };
     try {
       if (m === 'leaves')
-        a.play('impact_leaves', { position: at, volume: 0.5 + 0.5 * k, strength: k });
+        a.play('impact_leaves', {
+          position: at,
+          volume: 0.5 + 0.5 * k,
+          strength: k,
+        });
       else if (m === 'wood')
-        a.play('impact_wood', { position: at, volume: 0.6 + 0.4 * k, strength: k });
+        a.play('impact_wood', {
+          position: at,
+          volume: 0.6 + 0.4 * k,
+          strength: k,
+        });
       else if (m === 'chain')
-        a.play('impact_rattle', { position: at, volume: 0.6 + 0.4 * k, strength: k });
-      else if (m === 'glass') a.play('glass', { position: at, volume: 0.5 + 0.5 * k });
+        a.play('impact_rattle', {
+          position: at,
+          volume: 0.6 + 0.4 * k,
+          strength: k,
+        });
+      else if (m === 'glass')
+        a.play('glass', { position: at, volume: 0.5 + 0.5 * k });
       else if (m === 'concrete') {
         a.play(k > 0.55 ? 'vehicles:crash_heavy' : 'vehicles:crash_medium', {
           position: at,
@@ -304,35 +334,15 @@ export function installImpacts(game) {
     return o.geometry;
   }
   // push vertices within radius along `dir` (shell space, unit), smooth falloff, a little crumple noise; sag pulls down too
-  function dent(o, c, dir, depth, radius, sag = 0) {
-    const g = own(o),
-      pos = g.attributes.position,
-      r2 = radius * radius;
-    let touched = 0;
-    for (let i = 0; i < pos.count; i++) {
-      const x = pos.getX(i),
-        y = pos.getY(i),
-        z = pos.getZ(i),
-        dx = x - c.x,
-        dy = y - c.y,
-        dz = z - c.z,
-        d2 = dx * dx + dy * dy + dz * dz;
-      if (d2 > r2) continue;
-      const f = 1 - Math.sqrt(d2) / radius,
-        k = f * f * (3 - 2 * f),
-        n = 0.75 + 0.5 * Math.abs(Math.sin(x * 37.1 + y * 11.3 + z * 21.7));
-      const a = depth * k * n;
-      pos.setXYZ(
-        i,
-        x + dir.x * a,
-        y + dir.y * a - sag * k * (y < c.y + 0.1 ? 1 : 0.3),
-        z + dir.z * a,
-      );
-      touched++;
-    }
+  // perf (Nov 20): a shallow dent (under ~4 cm, scrapes and light knocks) keeps the old normals: computeVertexNormals over a
+  // whole car body was most of the ~110 ms crash spikes, for a shading change nobody sees at that depth
+  // Nov 21 (QA: spikes after repeated crashes): the displacement lives in damage.js dentAlong (shell frame, rest pose, capped)
+  function dent(o, c, dir, depth, radius, sag = 0, shell = null) {
+    const g = own(o);
+    const touched = dentAlong(o, c, dir, depth, radius, sag, shell);
     if (touched) {
-      pos.needsUpdate = true;
-      g.computeVertexNormals();
+      g.attributes.position.needsUpdate = true;
+      if (depth + sag > 0.04) g.computeVertexNormals();
       g.computeBoundingSphere();
     }
     return touched;
@@ -370,13 +380,41 @@ export function installImpacts(game) {
     }
     return n;
   }
+  const DECALS_PER_CAR = 8;
+  // A decal projected onto the paint lies exactly on it, so only the polygon offset separated the two; at range (and under
+  // TAA jitter) the paint showed through in flickering triangles. The decal is lifted 1.5 mm off the surface along its own
+  // normals (invisible up close, beats the depth precision out to ~60 m). ?carlayers=0 = old (on the surface).
+  function liftDecal(dg) {
+    if (!CAR_LAYERS) return;
+    const p = dg.getAttribute('position');
+    const n = dg.getAttribute('normal');
+    if (!p || !n) return;
+    for (let i = 0; i < p.count; i++) {
+      p.setXYZ(
+        i,
+        p.getX(i) + n.getX(i) * DECAL_LIFT,
+        p.getY(i) + n.getY(i) * DECAL_LIFT,
+        p.getZ(i) + n.getZ(i) * DECAL_LIFT,
+      );
+    }
+    p.needsUpdate = true;
+  }
   function decalOn(v, mesh, worldP, worldN, size, mat, spin = 0) {
     try {
       mesh.updateMatrixWorld(true);
-      _m.lookAt(worldP, _w.copy(worldP).add(worldN), new THREE.Vector3(0, 1, 0));
+      _m.lookAt(
+        worldP,
+        _w.copy(worldP).add(worldN),
+        new THREE.Vector3(0, 1, 0),
+      );
       const e = new THREE.Euler().setFromRotationMatrix(_m);
       e.z += spin;
-      const dg = new DecalGeometry(mesh, worldP, e, new THREE.Vector3(size, size * 0.6, 0.6));
+      const dg = new DecalGeometry(
+        mesh,
+        worldP,
+        e,
+        new THREE.Vector3(size, size * 0.6, 0.6),
+      );
       if (!dg.attributes.position || dg.attributes.position.count < 3) {
         dg.dispose();
         return null;
@@ -384,13 +422,26 @@ export function installImpacts(game) {
       const parent = mesh.parent;
       parent.updateMatrixWorld(true);
       dg.applyMatrix4(_m.copy(parent.matrixWorld).invert());
-      const d = new THREE.Mesh(dg, mat);
-      d.userData.r2Decal = true;
-      d.renderOrder = 3;
-      d.castShadow = false;
-      d.receiveShadow = true;
-      parent.add(d);
-      (v._r2Decals ||= []).push(d);
+      liftDecal(dg);
+      // perf (Nov 20): at most DECALS_PER_CAR decal meshes per car; past that the oldest mesh is reused (its old geometry
+      // freed), so a long scrape along a wall no longer piles up meshes and draw calls
+      const list = (v._r2Decals ||= []);
+      let d;
+      if (list.length >= DECALS_PER_CAR) {
+        d = list.shift();
+        d.geometry.dispose();
+        d.geometry = dg;
+        d.material = mat;
+        if (d.parent !== parent) parent.add(d);
+      } else {
+        d = new THREE.Mesh(dg, mat);
+        d.userData.r2Decal = true;
+        d.renderOrder = 3;
+        d.castShadow = false;
+        d.receiveShadow = true;
+        parent.add(d);
+      }
+      list.push(d);
       return d;
     } catch (e) {
       return null;
@@ -412,7 +463,8 @@ export function installImpacts(game) {
       v.car.dispose = () => {
         try {
           for (const { o: m } of bodyMeshes(v))
-            if (m.userData.ownGeo && m !== v.car.parts?.paint) m.geometry.dispose();
+            if (m.userData.ownGeo && m !== v.car.parts?.paint)
+              m.geometry.dispose();
           for (const d of v._r2Decals || []) {
             d.geometry.dispose();
             d.material.dispose();
@@ -426,11 +478,25 @@ export function installImpacts(game) {
     const kmh = o.speedKmh ?? (v.speedKmh || 0),
       hard = o.hardness ?? 0.5,
       tier = tierOf(kmh, hard);
+    // perf (Nov 20): one geometry pass per car per 0.25 s unless the new hit is harder (a scrape reported a contact every
+    // physics step: a new decal, dent and normals pass each time, ~5 MB/s of garbage while grinding along a wall)
+    {
+      const now = performance.now();
+      if (now - (v._r2DmgT || -1e9) < 250 && tier <= (v._r2DmgTier || 0))
+        return tier;
+      v._r2DmgT = now;
+      v._r2DmgTier = tier;
+    }
     // geometry work (dents, decals) only where someone can see it: the player's car or within 60 m of the player
     {
       const pp = game.player?.position,
         t0 = v.body.translation();
-      if (!v.playerDriven && pp && (t0.x - pp.x) ** 2 + (t0.z - pp.z) ** 2 > 3600) return tier;
+      if (
+        !v.playerDriven &&
+        pp &&
+        (t0.x - pp.x) ** 2 + (t0.z - pp.z) ** 2 > 3600
+      )
+        return tier;
     }
     const shell = v.car.shell;
     shell.updateMatrixWorld(true);
@@ -439,7 +505,9 @@ export function installImpacts(game) {
     const meshes = bodyMeshes(v),
       lod0 = meshes.filter((m) => m.lod === 0).map((m) => m.o);
     const t = v.body.translation();
-    const dirW = (o.dir ? _n.copy(o.dir) : _n.set(t.x - worldPoint.x, 0, t.z - worldPoint.z))
+    const dirW = (
+      o.dir ? _n.copy(o.dir) : _n.set(t.x - worldPoint.x, 0, t.z - worldPoint.z)
+    )
       .setY(0)
       .normalize();
     ray.set(_w.copy(worldPoint).addScaledVector(dirW, -0.6), dirW);
@@ -447,8 +515,13 @@ export function installImpacts(game) {
     const paint = v.car.parts?.paint || lod0[0];
     let hit = null;
     try {
-      const hs = ray.intersectObjects(lod0, false);
-      hit = hs[0] || null;
+      if (DMG_GRID) {
+        for (const m of lod0) m.updateMatrixWorld();
+        hit = rayFirstHit(lod0, ray.ray.origin, ray.ray.direction, ray.far);
+      } else {
+        const hs = ray.intersectObjects(lod0, false);
+        hit = hs[0] || null;
+      }
     } catch (e) {
       hit = null;
     }
@@ -464,8 +537,11 @@ export function installImpacts(game) {
       rear = c.z < -L / 2 + 0.9;
     const depth = [0, 0.004, 0.028, 0.065, 0.13][tier] * (0.6 + 0.6 * hard),
       radius = [0, 0.22, 0.32, 0.45, 0.62][tier] * (0.8 + 0.4 * hard);
-    const sag = tier >= 3 && (front || rear) && c.y < 0.75 ? 0.025 * (tier - 2) : 0;
-    if (tier >= 2) for (const { o: m } of meshes) dent(m, c, dirS, depth, radius, sag);
+    const sag =
+      tier >= 3 && (front || rear) && c.y < 0.75 ? 0.025 * (tier - 2) : 0;
+    if (tier >= 2)
+      for (const { o: m } of meshes)
+        dent(m, c, dirS, depth, radius, sag, shell);
     // scratches / scuff decal on the paint (always, sized by tier)
     if (paint)
       decalOn(
@@ -482,7 +558,10 @@ export function installImpacts(game) {
     if ((tier >= 3 && hard >= 0.3) || (tier === 2 && hard > 0.8))
       for (const m of lod0) lamps += smashLamp(m, c, radius * 0.8);
     for (const { o: m, lod } of meshes)
-      if (lod === 1 && ((tier >= 3 && hard >= 0.3) || (tier === 2 && hard > 0.8)))
+      if (
+        lod === 1 &&
+        ((tier >= 3 && hard >= 0.3) || (tier === 2 && hard > 0.8))
+      )
         smashLamp(m, c, radius * 0.8);
     // severe frontal: buckled hood (a crease across it, lifted toward the front) and a cracked windshield
     if (tier >= 4 && front && hard >= 0.45) {
@@ -505,7 +584,10 @@ export function installImpacts(game) {
             continue;
           const crease = Math.max(0, 1 - Math.abs(z - zc) / 0.45),
             edge = Math.max(0, (z - zc) / 0.7);
-          pos.setY(i, y + 0.07 * crease * (0.8 + 0.4 * Math.sin(x * 9)) + 0.03 * edge);
+          pos.setY(
+            i,
+            y + 0.07 * crease * (0.8 + 0.4 * Math.sin(x * 9)) + 0.03 * edge,
+          );
           n++;
         }
         if (n) {
@@ -521,7 +603,9 @@ export function installImpacts(game) {
           belt + 0.28,
           (spec.zA ?? L / 2 - 1.4) - 0.25,
         ).applyMatrix4(shell.matrixWorld);
-        const gn = new THREE.Vector3(0, 0.55, 1).normalize().transformDirection(shell.matrixWorld);
+        const gn = new THREE.Vector3(0, 0.55, 1)
+          .normalize()
+          .transformDirection(shell.matrixWorld);
         decalOn(v, glass, gp, gn, 0.9, crackMat());
       }
     }
@@ -545,7 +629,11 @@ export function installImpacts(game) {
       b = v.body,
       lv = b.linvel(),
       t = b.translation();
-    const obj = new THREE.Vector3(o.x, (o.y || 0) + Math.min(0.55, (o.top || 1) * 0.5), o.z);
+    const obj = new THREE.Vector3(
+      o.x,
+      (o.y || 0) + Math.min(0.55, (o.top || 1) * 0.5),
+      o.z,
+    );
     // contact normal: from the object toward the car center (horizontal); closing speed along it
     const n = _v.set(t.x - obj.x, 0, t.z - obj.z);
     const dl = n.length() || 1;
@@ -601,11 +689,23 @@ export function installImpacts(game) {
     try {
       const I = b.principalInertia(),
         ql = b.principalInertiaLocalFrame();
-      const R = _q.clone().multiply(new THREE.Quaternion(ql.x, ql.y, ql.z, ql.w));
+      const R = _q
+        .clone()
+        .multiply(new THREE.Quaternion(ql.x, ql.y, ql.z, ql.w));
       const M = new THREE.Matrix3().setFromMatrix4(
           new THREE.Matrix4().makeRotationFromQuaternion(R),
         ),
-        D = new THREE.Matrix3().set(1 / I.x, 0, 0, 0, 1 / I.y, 0, 0, 0, 1 / I.z);
+        D = new THREE.Matrix3().set(
+          1 / I.x,
+          0,
+          0,
+          0,
+          1 / I.y,
+          0,
+          0,
+          0,
+          1 / I.z,
+        );
       invI = M.clone().multiply(D).multiply(M.clone().transpose());
     } catch (e) {
       invI = null;
@@ -645,14 +745,19 @@ export function installImpacts(game) {
     }
     const absorbed = Math.max(0, KE - 0.5 * mEff * Math.max(0, vAfter) ** 2);
     const dv = J / mCar;
-    v.steerCur = (v.steerCur || 0) + Math.sign(loc.x || 0) * Math.min(0.12, dv * 0.05);
+    v.steerCur =
+      (v.steerCur || 0) + Math.sign(loc.x || 0) * Math.min(0.12, dv * 0.05);
     if (v.playerDriven) {
       jolt.t = 0.25;
       jolt.amp = Math.min(0.08, 0.006 + dv * 0.012);
     }
     // damage from the absorbed energy (as the equivalent impact speed of the whole car) at the contact
     const kmhEq = Math.sqrt((2 * absorbed) / mCar) * 3.6 * (broke ? 1 : 1.25);
-    const tier = damageAt(v, cpW, { speedKmh: kmhEq, hardness: C.h, dir: nW.clone() });
+    const tier = damageAt(v, cpW, {
+      speedKmh: kmhEq,
+      hardness: C.h,
+      dir: nW.clone(),
+    });
     impactSound(o.kind, vN * 3.6, obj);
     try {
       v.damage?.(Math.min(220, 2 + (absorbed / 900) * (0.4 + C.h)), null);
@@ -680,7 +785,16 @@ export function installImpacts(game) {
   // the damage and the visible break wait until the car's body really reaches the object: deferImpact(v, { x, z, r }, fn)
   const pending = [];
   function deferImpact(v, o, fn, miss) {
-    pending.push({ v, x: o.x, z: o.z, r: o.r || 0.15, fn, miss, t: 0, best: Infinity });
+    pending.push({
+      v,
+      x: o.x,
+      z: o.z,
+      r: o.r || 0.15,
+      fn,
+      miss,
+      t: 0,
+      best: Infinity,
+    });
   }
   function gapTo(v, x, z) {
     // distance from the car's body outline (box L x W) to (x, z), in the car frame

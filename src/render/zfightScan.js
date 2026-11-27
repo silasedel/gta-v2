@@ -36,7 +36,11 @@ export function makeZFightScanner(game) {
   const mat = new T.ShaderMaterial({
     vertexShader: VS,
     fragmentShader: FS,
-    uniforms: { uId: { value: new T.Vector3() }, uMap: { value: null }, uAT: { value: 0 } },
+    uniforms: {
+      uId: { value: new T.Vector3() },
+      uMap: { value: null },
+      uAT: { value: 0 },
+    },
   });
   mat.toneMapped = false;
   const idOf = new Map(),
@@ -53,12 +57,18 @@ export function makeZFightScanner(game) {
     return id;
   }
   const hooks = [];
+  // QA Nov 21: install once, restore in reverse. The scan used to install twice and restore once, which left the ID hook
+  // on every mesh for the rest of the session: the meshes' own onBeforeRender never ran again (the sky dome stopped
+  // following the camera, so the sky went black after a teleport; per-mesh road / ground uniforms froze).
   function install() {
+    if (hooks.length) return;
     scene.traverse((o) => {
       if (!(o.isMesh || o.isSkinnedMesh || o.isInstancedMesh)) return;
       const prev = o.onBeforeRender;
       o.onBeforeRender = function (r, s, c, g, m, group) {
-        const om = Array.isArray(o.material) ? o.material[group?.materialIndex ?? 0] : o.material;
+        const om = Array.isArray(o.material)
+          ? o.material[group?.materialIndex ?? 0]
+          : o.material;
         const id = idFor(o, group?.materialIndex);
         mat.uniforms.uId.value.set(
           (id & 255) / 255,
@@ -66,7 +76,9 @@ export function makeZFightScanner(game) {
           ((id >> 16) & 255) / 255,
         );
         const at =
-          om && (om.alphaTest > 0 || (om.transparent && om.map && !om.depthWrite)) && om.map
+          om &&
+          (om.alphaTest > 0 || (om.transparent && om.map && !om.depthWrite)) &&
+          om.map
             ? Math.max(om.alphaTest, 0.3)
             : 0;
         mat.uniforms.uMap.value = at ? om.map : null;
@@ -86,7 +98,9 @@ export function makeZFightScanner(game) {
     });
   }
   function uninstall() {
-    for (const [o, p] of hooks) o.onBeforeRender = p;
+    for (let i = hooks.length - 1; i >= 0; i--) {
+      hooks[i][0].onBeforeRender = hooks[i][1];
+    }
     hooks.length = 0;
   }
   let rt = null,
@@ -94,7 +108,11 @@ export function makeZFightScanner(game) {
   function renderReal(cam, w, h, less) {
     if (!rtF || rtF.width !== w || rtF.height !== h) {
       rtF?.dispose();
-      rtF = new T.WebGLRenderTarget(w, h, { type: T.FloatType, depthBuffer: true, samples: 0 });
+      rtF = new T.WebGLRenderTarget(w, h, {
+        type: T.FloatType,
+        depthBuffer: true,
+        samples: 0,
+      });
     }
     const saved = [];
     if (less)
@@ -164,14 +182,17 @@ export function makeZFightScanner(game) {
   }
   const name = (o) => {
     const p = [];
-    for (let x = o; x && x !== scene && p.length < 4; x = x.parent) if (x.name) p.push(x.name);
+    for (let x = o; x && x !== scene && p.length < 4; x = x.parent)
+      if (x.name) p.push(x.name);
     return p.join('<') || o.type;
   };
   const mname = (o, gi) => {
     const m = Array.isArray(o.material) ? o.material[gi | 0] : o.material;
     return m
       ? (m.name || m.type) +
-          (m.polygonOffset ? ` po${m.polygonOffsetFactor}/${m.polygonOffsetUnits}` : '')
+          (m.polygonOffset
+            ? ` po${m.polygonOffsetFactor}/${m.polygonOffsetUnits}`
+            : '')
       : '?';
   };
   return function scan(opts = {}) {
@@ -183,7 +204,8 @@ export function makeZFightScanner(game) {
     cam.aspect = w / h;
     cam.updateProjectionMatrix();
     cam.updateMatrixWorld(true);
-    install();
+    // the real-material renders run the meshes' own onBeforeRender (sky follows the camera); the ID hook is only for
+    // the ID renders below
     const cams = [cam];
     for (const k of opts.nears || [0.8, 0.6, 0.45, 1.15]) {
       const c = cam.clone();
@@ -193,14 +215,18 @@ export function makeZFightScanner(game) {
       cams.push(c);
     }
     const realBase = renderReal(cam, w, h, false),
-      real = [renderReal(cam, w, h, true), ...cams.slice(1).map((c) => renderReal(c, w, h, false))];
+      real = [
+        renderReal(cam, w, h, true),
+        ...cams.slice(1).map((c) => renderReal(c, w, h, false)),
+      ];
     let base,
       alts = [];
     install();
     try {
       base = renderIds(cam, w, h, T.LessEqualDepth);
       alts.push(renderIds(cam, w, h, T.LessDepth));
-      for (const c of cams.slice(1)) alts.push(renderIds(c, w, h, T.LessEqualDepth));
+      for (const c of cams.slice(1))
+        alts.push(renderIds(c, w, h, T.LessEqualDepth));
     } finally {
       uninstall();
     }
@@ -253,7 +279,10 @@ export function makeZFightScanner(game) {
         const [a, b] = k.split(':').map(Number),
           A = byId.get(a),
           B = byId.get(b);
-        const wp = (A?.o && new T.Box3().setFromObject(A.o).getCenter(new T.Vector3())) || null;
+        const wp =
+          (A?.o &&
+            new T.Box3().setFromObject(A.o).getCenter(new T.Vector3())) ||
+          null;
         return {
           px: e.n,
           scr: [
@@ -261,7 +290,12 @@ export function makeZFightScanner(game) {
             Math.round((1 - e.y / e.n / h) * 1000) / 1000,
           ],
           a: A ? name(A.o) + ' [' + mname(A.o, A.gi) + ']' : '?',
-          b: a === b ? '(same mesh)' : B ? name(B.o) + ' [' + mname(B.o, B.gi) + ']' : '?',
+          b:
+            a === b
+              ? '(same mesh)'
+              : B
+                ? name(B.o) + ' [' + mname(B.o, B.gi) + ']'
+                : '?',
           aId: A?.o.id,
           bId: B?.o.id,
           at: wp ? wp.toArray().map((v) => Math.round(v * 10) / 10) : null,

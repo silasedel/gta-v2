@@ -3,7 +3,7 @@
 <style>html,body{margin:0;height:100%;overflow:hidden;background:#000}canvas{display:block}#i{position:fixed;left:8px;top:8px;color:#fff;font:12px monospace;background:#000a;padding:6px;white-space:pre}</style></head>
 <body><div id="i">loading…</div><script type="module">
 // Standalone preview of the V2 interiors engine. A row of lots (one per variant) inside simple building shells on a street.
-// ?type=gas-convenience&n=6&t=14&store=0&view=eye|top|street&cam=x,y,z&look=x,y,z&w=11&d=13&hud=0
+// ?type=gas-convenience&n=6&t=14&store=0&view=eye|top|street&cam=x,y,z&look=x,y,z&w=11&d=13&hud=0&kind=motel (the lot's kind: lobby picks hotel / motel vs office by it)
 import * as THREE from 'three';
 import RAPIER from '@dimforge/rapier3d-compat';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -24,7 +24,7 @@ const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(
 const sun = new THREE.DirectionalLight(0xfff0d8, night ? 0.05 : 2.4); sun.position.set(-40, 80, 60); scene.add(sun, new THREE.HemisphereLight(0xcfe6ff, 0x806a50, night ? 0.06 : 0.8));
 const camera = new THREE.PerspectiveCamera(Number(q.get('fov') || 62), innerWidth / innerHeight, 0.05, 800), world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
 const sizes = [[11, 13], [9, 11], [14, 15], [8.5, 12], [10, 10], [12, 14]], lots = [];
-for (let i = 0; i < n; i++) { const [w, d] = q.get('w') ? [Number(q.get('w')), Number(q.get('d') || 12)] : sizes[i % sizes.length]; lots.push({ id: 100 + i, kind: 'convenience', storeType: type, variant: (Number(q.get('v') || 0) + i) % 64, standout: i === 0 ? q.get('standout') || undefined : undefined, x: i * 26, z: 0, y: 0, w, d, h: 4.2, facing: 0, buildingId: 500 + i, doorX: [0, 1.5, -2, 0.8, 0, -1][i % 6] * (q.get('w') ? 0 : 1), doorW: 1.9 }); }
+for (let i = 0; i < n; i++) { const [w, d] = q.get('w') ? [Number(q.get('w')), Number(q.get('d') || 12)] : sizes[i % sizes.length]; lots.push({ id: 100 + i, kind: q.get('kind') || 'convenience', storeType: type, variant: (Number(q.get('v') || 0) + i) % 64, standout: i === 0 ? q.get('standout') || undefined : undefined, x: i * 26, z: 0, y: 0, w, d, h: 4.2, facing: 0, buildingId: 500 + i, doorX: [0, 1.5, -2, 0.8, 0, -1][i % 6] * (q.get('w') ? 0 : 1), doorW: 1.9 }); }
 // street: asphalt, sidewalk, plain building shells (side, back, roof; the street wall is left open like the city's shop shells)
 const mat = (c, r = 0.9) => new THREE.MeshStandardMaterial({ color: c, roughness: r }); const add = (m, x, y, z, sx, sy, sz) => { const o = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), m); o.position.set(x, y, z); scene.add(o); return o; };
 add(mat(0x3a3a3c), n * 13, -0.06, 40, n * 26 + 120, 0.1, 60); add(mat(0x9a968e), n * 13, -0.055, 6, n * 26 + 120, 0.1, 14); // top just under the interior floor (FLOOR_Y 0.02): no z-fighting

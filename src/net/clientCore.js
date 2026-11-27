@@ -271,7 +271,10 @@ export class NetClient {
     }
     const late = this.offset - o;
     this.jitter += (late - this.jitter) * 0.05;
-    const want = Math.min(350, Math.max(BASE_DELAY, (1000 / TICK_HZ) * 1.5 + this.jitter * 2.5));
+    const want = Math.min(
+      350,
+      Math.max(BASE_DELAY, (1000 / TICK_HZ) * 1.5 + this.jitter * 2.5),
+    );
     this.interpDelay += (want - this.interpDelay) * 0.02;
     this.lastSnapAt = now;
     this.emit('snapshot', head);
@@ -299,7 +302,10 @@ export class NetClient {
     if (!this.sample(r, t, out)) {
       return false;
     }
-    const dt = r.lastT === undefined ? 0 : Math.max(0, Math.min(0.1, (t - r.lastT) / 1000));
+    const dt =
+      r.lastT === undefined
+        ? 0
+        : Math.max(0, Math.min(0.1, (t - r.lastT) / 1000));
     r.lastT = t;
     if (r.lx === undefined) {
       r.ex = 0;

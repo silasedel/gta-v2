@@ -50,7 +50,8 @@ const b = createTileBuilder({
   world,
   RAPIER,
   zoneAt: () => 'beach',
-  nodeAt: (p) => nodeIdx.get(Math.round(p[0] * 2) + ',' + Math.round(p[1] * 2)) || null,
+  nodeAt: (p) =>
+    nodeIdx.get(Math.round(p[0] * 2) + ',' + Math.round(p[1] * 2)) || null,
 });
 // same spawn rule as city.js
 let best = null,
@@ -88,7 +89,11 @@ const f = [sp, sp];
 for (let i = 0; i < 300; i++) st.update(f);
 world.step();
 const ray = (x, z) => {
-  const h = world.castRay(new RAPIER.Ray({ x, y: 200, z }, { x: 0, y: -1, z: 0 }), 400, true);
+  const h = world.castRay(
+    new RAPIER.Ray({ x, y: 200, z }, { x: 0, y: -1, z: 0 }),
+    400,
+    true,
+  );
   return h ? +(200 - h.timeOfImpact).toFixed(2) : null;
 };
 console.log(

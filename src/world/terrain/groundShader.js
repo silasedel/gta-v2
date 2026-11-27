@@ -185,10 +185,22 @@ export function recipeUniforms(keys) {
       gb = b[0] === 'grass' ? r.grade || 0 : 0;
     RA.push(new THREE.Vector4(GT[a[0]], 1 / a[1], GT[b[0]], 1 / b[1]));
     RB.push(
-      new THREE.Vector4(r.B ? r.cov : 0, 1 / (r.mf || 5), m ? GT[m[0]] : -1, m ? 1 / m[1] : 0),
+      new THREE.Vector4(
+        r.B ? r.cov : 0,
+        1 / (r.mf || 5),
+        m ? GT[m[0]] : -1,
+        m ? 1 / m[1] : 0,
+      ),
     );
     RC.push(new THREE.Vector4(ga, gb, r.lush ?? 0.5, r.wet || 0));
-    RD.push(new THREE.Vector4(m ? m[2] : 0, m ? m[3] : 0, r.rows || 0, r.shore ?? 0.4));
+    RD.push(
+      new THREE.Vector4(
+        m ? m[2] : 0,
+        m ? m[3] : 0,
+        r.rows || 0,
+        r.shore ?? 0.4,
+      ),
+    );
     TA.push(new THREE.Vector3(...a[2]));
     TB.push(new THREE.Vector3(...(b[2] || [1, 1, 1])));
   }
@@ -205,7 +217,12 @@ export function recipeUniforms(keys) {
 }
 
 // world_nov19b: seamless class borders across terrain triangles (see the blend in patchGround). ?nov19b=0 = old.
-const GSEAM = !(typeof location !== 'undefined' && /[?&]nov19b=0\b/.test(location.search));
+const LOD_SEA_CUT = !(
+  typeof location !== 'undefined' && /[?&]nov19b=0\b/.test(location.search)
+);
+const GSEAM = !(
+  typeof location !== 'undefined' && /[?&]nov19b=0\b/.test(location.search)
+);
 
 export const GROUND_GLSL_HEAD =
   CAUSTIC_GLSL +
@@ -326,6 +343,7 @@ export function patchGround(mat, lod, opts, tex, U) {
       tR4Fresh: FRESH_U.tFresh,
       uR4Rect: FRESH_U.uFreshRect,
       uR4g: FRESH_U.uR4,
+      uSbRect: FRESH_U.uSbRect,
     });
     sh.vertexShader =
       'attribute vec3 aL;\nattribute float aS;\nattribute float aLow;\nvarying vec3 vL;\nvarying vec3 vBary;\nvarying vec3 vWP;\nvarying vec3 vWN;\nvarying float vShore;\nvarying float vLow;\n' +
@@ -336,12 +354,23 @@ export function patchGround(mat, lod, opts, tex, U) {
       vWP = (modelMatrix * vec4(transformed, 1.0)).xyz; vWN = normalize(mat3(modelMatrix) * normal);`,
       );
     sh.fragmentShader =
-      'uniform sampler2D tR4Fresh; uniform vec4 uR4Rect; uniform float uR4g;\n' +
+      'uniform sampler2D tR4Fresh; uniform vec4 uR4Rect; uniform float uR4g; uniform vec4 uSbRect;\n' +
       GROUND_GLSL_HEAD.replace(/\bNC\b/g, String(U.NC)) +
       sh.fragmentShader
         .replace(
           '#include <map_fragment>',
           /* glsl */ `
+      ${
+        lod && LOD_SEA_CUT
+          ? `// world_nov19b (user: harsh edges / triangles in canals): the coarse LOD spans rivers and canals bank to bank, 0.1-0.5 m
+      // over the seabed, and showed through the water as big pale wedges where the near terrain has no triangles (open water).
+      // Inside the seabed grid around the player its under-water part is not drawn: the seabed is the bottom there.
+      if (uSbRect.w > 0.5 && vWP.y < uGSea - 0.1) {
+        vec2 sbq = abs(vWP.xz - uSbRect.xy);
+        if (max(sbq.x, sbq.y) < uSbRect.z - 6.0) discard;
+      }`
+          : ''
+      }
       vec2 wp = vWP.xz, gdx = dFdx(wp), gdy = dFdy(wp);
       float gdC = distance(cameraPosition, vWP);
       bool gWantN = gdC < 260.0;
@@ -390,8 +419,10 @@ export function patchGround(mat, lod, opts, tex, U) {
       float shG = gs.shore * (1.0 - smoothstep(9.0, 22.0, vShore));
       // r4-water: banks of inland water (ponds, canals, the Brickell Ave swamp) are not surf beaches: no swash film / foam lace /
       // caustics there; a damp dark mud band at the waterline, a dark mud bed under the water, no marsh puddles on the bank
-      float r4Fg = 0.0;
-      if (uR4g > 0.5 && uR4Rect.w > 0.5) { vec2 fu = (wp - uR4Rect.xy) * uR4Rect.z; if (fu.x > 0.0 && fu.y > 0.0 && fu.x < 1.0 && fu.y < 1.0) r4Fg = texture2D(tR4Fresh, fu).r * (1.0 - smoothstep(10.0, 22.0, vShore)); }
+      float r4Fg = 0.0, r4Sp = 0.0, r4Bed = 0.0;
+      if (uR4g > 0.5 && uR4Rect.w > 0.5) { vec2 fu = (wp - uR4Rect.xy) * uR4Rect.z; if (fu.x > 0.0 && fu.y > 0.0 && fu.x < 1.0 && fu.y < 1.0) { vec3 frs = texture2D(tR4Fresh, fu).rgb; float nearW = 1.0 - smoothstep(10.0, 22.0, vShore); r4Bed = frs.r * nearW; r4Sp = frs.b * nearW; r4Fg = max(r4Bed, r4Sp); } }
+      // Everglades nov20: spring runs (B of the fresh mask) keep the inland banks (mud band, no surf) but their bed is
+      // pale limestone sand with a film of green algae, not peat (r4Bed = the tannin share only)
       shG *= 1.0 - r4Fg;
       float sn = gN(wp * 0.7 + 3.0), sn2 = gN(wp * 2.9 - 1.0);
       float film = 0.0, wetZ = 0.0, foamS = 0.0;
@@ -423,8 +454,8 @@ export function patchGround(mat, lod, opts, tex, U) {
         if (under > 0.0) {
           float cdp = clamp(-hsea, 0.0, 3.0);
           float ca = r2Caustic(wp, uVegTime);
-          ca *= 1.0 - r4Fg;
-          alb = mix(alb * 0.8, mix(vec3(0.45, 0.42, 0.355), vec3(0.15, 0.13, 0.095), r4Fg), under * mix(0.7, 1.0, smoothstep(0.03, 0.12, cdp))) /* deeper than ~10 cm: exactly the seabed's wet sand, no lighter terrain triangles near docks */ * (1.0 + ca * 0.55 * under * smoothstep(0.02, 0.18, cdp) * (1.0 - smoothstep(1.0, 3.0, cdp)));
+          ca *= 1.0 - r4Bed;
+          alb = mix(alb * 0.8, mix(mix(vec3(0.45, 0.42, 0.355), vec3(0.3, 0.31, 0.22), r4Sp), vec3(0.15, 0.13, 0.095), r4Bed), under * mix(0.7, 1.0, smoothstep(0.03, 0.12, cdp))) /* deeper than ~10 cm: exactly the seabed's wet sand, no lighter terrain triangles near docks */ * (1.0 + ca * 0.55 * under * smoothstep(0.02, 0.18, cdp) * (1.0 - smoothstep(1.0, 3.0, cdp)));
           tRough = mix(tRough, 0.55, under);
         }
       }

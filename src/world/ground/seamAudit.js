@@ -21,7 +21,12 @@ function tools(game) {
   const QF = R.QueryFilterFlags,
     FIX = QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS;
   const ray = (x, z, top = 40) => {
-    const h = W.castRay(new R.Ray({ x, y: top, z }, { x: 0, y: -1, z: 0 }), top + 20, true, FIX);
+    const h = W.castRay(
+      new R.Ray({ x, y: top, z }, { x: 0, y: -1, z: 0 }),
+      top + 20,
+      true,
+      FIX,
+    );
     return h ? top - h.timeOfImpact : null;
   };
   // ground-ish collider height: first fixed hit below `ref + 1.6` (skips roofs, canopies, trees)
@@ -36,7 +41,9 @@ function tools(game) {
     rc.far = 4;
     const hs = rc
       .intersectObjects(roots, true)
-      .filter((q) => q.object.isMesh && !q.object.isInstancedMesh && q.object.visible);
+      .filter(
+        (q) => q.object.isMesh && !q.object.isInstancedMesh && q.object.visible,
+      );
     return hs[0] || null;
   };
   return { R, W, T, city, ray, ground, render, sea: city.seaLevel ?? -0.12 };
@@ -80,7 +87,11 @@ export function auditSpot(game, spot) {
     if ((n.edges || []).length !== 1 || !near(n.x, n.z)) continue;
     const e = rg.edges[n.edges[0]];
     if (!e || !e.pts || e.elevated) continue;
-    const atB = Math.hypot(e.pts[e.pts.length - 1][0] - n.x, e.pts[e.pts.length - 1][1] - n.z) < 1,
+    const atB =
+        Math.hypot(
+          e.pts[e.pts.length - 1][0] - n.x,
+          e.pts[e.pts.length - 1][1] - n.z,
+        ) < 1,
       p = atB ? e.pts[e.pts.length - 1] : e.pts[0],
       q = atB ? e.pts[e.pts.length - 2] : e.pts[1];
     let ox = p[0] - q[0],
@@ -192,14 +203,19 @@ export function auditSpot(game, spot) {
           h = t.ground(x, z, g);
         if (h === null || h < g - 2) {
           res.holes.n++;
-          if (res.holes.list.length < 12) res.holes.list.push([+x.toFixed(0), +z.toFixed(0)]);
+          if (res.holes.list.length < 12)
+            res.holes.list.push([+x.toFixed(0), +z.toFixed(0)]);
         }
       } else {
         const h = t.ray(x, z, t.sea + 1.2);
         if (h !== null && h > t.sea - 0.08 && h < t.sea + 0.4) {
           res.waterSolid.n++;
           if (res.waterSolid.list.length < 12)
-            res.waterSolid.list.push([+x.toFixed(0), +z.toFixed(0), +h.toFixed(2)]);
+            res.waterSolid.list.push([
+              +x.toFixed(0),
+              +z.toFixed(0),
+              +h.toFixed(2),
+            ]);
         }
       }
     }
@@ -217,7 +233,9 @@ export function islets(game, x0, z0, R = 1500) {
     out = [];
   for (let j = 0; j < W; j++)
     for (let i = 0; i < W; i++)
-      land[j * W + i] = city.isWater(x0 + (i - N) * S, z0 + (j - N) * S) ? 0 : 1;
+      land[j * W + i] = city.isWater(x0 + (i - N) * S, z0 + (j - N) * S)
+        ? 0
+        : 1;
   for (let k = 0; k < W * W; k++) {
     if (!land[k] || seen[k]) continue;
     const st = [k],
@@ -285,5 +303,10 @@ export function waterMaskScan(game, boxes) {
           if (d.isWater(x, z)) still++;
         }
       }
-  return { slivers, stillWater: still, m2: slivers * 16, ms: Math.round(performance.now() - t0) };
+  return {
+    slivers,
+    stillWater: still,
+    m2: slivers * 16,
+    ms: Math.round(performance.now() - t0),
+  };
 }

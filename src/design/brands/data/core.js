@@ -64,7 +64,13 @@ export default [
         ring(g, s / 2, s / 2, s * 0.47, s * 0.025, P.paper);
       },
       word: { text: 'EGRET', font: 'geoBold', tracking: 0.14, fill: 'ink' },
-      sub: { text: 'FUEL · MARKET', font: 'gill', tracking: 0.3, fill: 'ink', scale: 0.2 },
+      sub: {
+        text: 'FUEL · MARKET',
+        font: 'gill',
+        tracking: 0.3,
+        fill: 'ink',
+        scale: 0.2,
+      },
     },
     signStyle: {
       type: 'pylon',
@@ -130,8 +136,14 @@ export default [
         g.lineCap = 'round';
         for (const a of [-1.2, -0.75, -0.3]) {
           g.beginPath();
-          g.moveTo(s * 0.64 + Math.cos(a) * s * 0.22, s * 0.44 + Math.sin(a) * s * 0.22);
-          g.lineTo(s * 0.64 + Math.cos(a) * s * 0.3, s * 0.44 + Math.sin(a) * s * 0.3);
+          g.moveTo(
+            s * 0.64 + Math.cos(a) * s * 0.22,
+            s * 0.44 + Math.sin(a) * s * 0.22,
+          );
+          g.lineTo(
+            s * 0.64 + Math.cos(a) * s * 0.3,
+            s * 0.44 + Math.sin(a) * s * 0.3,
+          );
           g.stroke();
         }
       },
@@ -154,7 +166,15 @@ export default [
       neonAccent: 'accent',
     },
     packaging: { style: 'store-brand', bg: 'primary', band: 'secondary' },
-    appears: ['storefront', 'bag', 'cup', 'receipt', 'window-poster', 'uniform', 'coffee-cup'],
+    appears: [
+      'storefront',
+      'bag',
+      'cup',
+      'receipt',
+      'window-poster',
+      'uniform',
+      'coffee-cup',
+    ],
     tags: ['24h', 'latino', 'bodega'],
   }),
 
@@ -173,7 +193,13 @@ export default [
     story:
       'A Lyon trunk maker turned fashion house; its diamond-V canvas is the most copied pattern on the Southline flea markets.',
     founded: 1894,
-    districts: ['design-district', 'brickell', 'south-beach', 'mid-beach', 'airport'],
+    districts: [
+      'design-district',
+      'brickell',
+      'south-beach',
+      'mid-beach',
+      'airport',
+    ],
     palette: {
       primary: '#173a2c',
       secondary: '#c9a35a',
@@ -207,8 +233,19 @@ export default [
         g.stroke();
         disc(g, s * 0.5, s * 0.5, s * 0.035, P.secondary);
       },
-      word: { text: 'VAUCLÈRE', font: 'didoneLight', tracking: 0.22, fill: 'ink' },
-      sub: { text: 'LYON · 1894', font: 'gillLight', tracking: 0.42, fill: 'ink', scale: 0.17 },
+      word: {
+        text: 'VAUCLÈRE',
+        font: 'didoneLight',
+        tracking: 0.22,
+        fill: 'ink',
+      },
+      sub: {
+        text: 'LYON · 1894',
+        font: 'gillLight',
+        tracking: 0.42,
+        fill: 'ink',
+        scale: 0.17,
+      },
     },
     pattern: {
       bg: 'primary',
@@ -246,8 +283,14 @@ export default [
               for (let t = 0; t < 8; t++) {
                 const a = (t / 8) * TAU;
                 g.beginPath();
-                g.moveTo(x + Math.cos(a) * cell * 0.075, y + Math.sin(a) * cell * 0.075);
-                g.lineTo(x + Math.cos(a) * cell * 0.115, y + Math.sin(a) * cell * 0.115);
+                g.moveTo(
+                  x + Math.cos(a) * cell * 0.075,
+                  y + Math.sin(a) * cell * 0.075,
+                );
+                g.lineTo(
+                  x + Math.cos(a) * cell * 0.115,
+                  y + Math.sin(a) * cell * 0.115,
+                );
                 g.stroke();
               }
             }
@@ -261,8 +304,20 @@ export default [
       halo: '#fff1d0',
       height: 0.42,
     },
-    packaging: { style: 'luxe-foil', bg: 'primary', foil: 'secondary', ribbon: 'accent' },
-    appears: ['storefront', 'shopping-bag', 'billboard', 'airport-ad', 'handbag', 'luggage'],
+    packaging: {
+      style: 'luxe-foil',
+      bg: 'primary',
+      foil: 'secondary',
+      ribbon: 'accent',
+    },
+    appears: [
+      'storefront',
+      'shopping-bag',
+      'billboard',
+      'airport-ad',
+      'handbag',
+      'luggage',
+    ],
     tags: ['monogram', 'leather-goods', 'french'],
   }),
 
@@ -347,7 +402,13 @@ export default [
             outline2: { color: 'paper', width: 0.16 },
             shadow: { color: 'ink', dx: 0.035, dy: 0.035 },
           },
-          { text: 'VENTANITA', font: 'slab', fill: 'ink', scale: 0.42, tracking: 0.2 },
+          {
+            text: 'VENTANITA',
+            font: 'slab',
+            fill: 'ink',
+            scale: 0.42,
+            tracking: 0.2,
+          },
         ],
         lineGap: 0.02,
       },
@@ -404,7 +465,12 @@ export default [
         skew: 0.08,
         outline2: { color: 'primary', width: 0.2 },
         shadow: { color: 'ink', dx: 0.03, dy: 0.04 },
-        underline: { type: 'swoosh', color: 'accent', width: 0.08, offset: 0.12 },
+        underline: {
+          type: 'swoosh',
+          color: 'accent',
+          width: 0.08,
+          offset: 0.12,
+        },
       },
       sub: {
         text: 'CANE SUGAR COLA',
@@ -460,7 +526,8 @@ export default [
     weight: 2,
     storefront: true,
     tagline: 'Patience compounds.',
-    story: 'Old shipping money; the Brickell tower lobby still has the 1926 vault door on display.',
+    story:
+      'Old shipping money; the Brickell tower lobby still has the 1926 vault door on display.',
     founded: 1926,
     districts: ['brickell', 'downtown', 'bay-islands', 'mid-beach'],
     palette: {
@@ -619,7 +686,12 @@ export default [
       },
       container: { fill: 'primary', stroke: 'ink', inner: 'paper' },
     },
-    signStyle: { type: 'painted-wood', board: 'weathered cypress', rope: true, lit: 'gooseneck' },
+    signStyle: {
+      type: 'painted-wood',
+      board: 'weathered cypress',
+      rope: true,
+      lit: 'gooseneck',
+    },
     packaging: { style: 'craft-kraft', bg: 'paper', band: 'primary' },
     appears: [
       'can',

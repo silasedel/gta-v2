@@ -11,7 +11,9 @@ const flick = (ctx, mesh, base = 1, amp = 0.15, speed = 9) => {
   ctx.anim.push(() => {
     const t = performance.now() / 1000;
     const k =
-      base + Math.sin(t * speed + ph) * amp * 0.6 + Math.sin(t * speed * 2.3 + ph) * amp * 0.4;
+      base +
+      Math.sin(t * speed + ph) * amp * 0.6 +
+      Math.sin(t * speed * 2.3 + ph) * amp * 0.4;
     mesh.scale.set(1, k, 1);
   });
 };
@@ -68,7 +70,11 @@ export const STATIONS = {
       for (let i = 0; i < n; i++) {
         const t = ((i / n + off) % 1) * (len - 0.5) - (len - 0.5) / 2;
         const p = fr.pt(t, 0.05);
-        m4.compose(new THREE.Vector3(p.x, 1.18 + ctx.FY, p.z), q, new THREE.Vector3(1, 1, 1));
+        m4.compose(
+          new THREE.Vector3(p.x, 1.18 + ctx.FY, p.z),
+          q,
+          new THREE.Vector3(1, 1, 1),
+        );
         ims[i % 2].setMatrixAt(i >> 1, m4);
       }
       ims.forEach((im) => {
@@ -114,11 +120,33 @@ export const STATIONS = {
     const len = fr.len;
     const em = fr.pt(-len / 2 + 0.75, -0.12);
     const bx = fr.along === 'x';
-    ctx.B.box(M.chrome, em.x, 1.32, em.z, bx ? 0.75 : 0.5, 0.42, bx ? 0.5 : 0.75);
-    ctx.B.box(accent(ctx), em.x, 1.55, em.z, bx ? 0.77 : 0.52, 0.05, bx ? 0.52 : 0.77);
+    ctx.B.box(
+      M.chrome,
+      em.x,
+      1.32,
+      em.z,
+      bx ? 0.75 : 0.5,
+      0.42,
+      bx ? 0.5 : 0.75,
+    );
+    ctx.B.box(
+      accent(ctx),
+      em.x,
+      1.55,
+      em.z,
+      bx ? 0.77 : 0.52,
+      0.05,
+      bx ? 0.52 : 0.77,
+    );
     for (const k of [-0.18, 0.18]) {
       const p = fr.pt(-len / 2 + 0.75 + k, 0.1);
-      ctx.B.add(M.black, new THREE.CylinderGeometry(0.035, 0.035, 0.05, 8), p.x, 1.19, p.z);
+      ctx.B.add(
+        M.black,
+        new THREE.CylinderGeometry(0.035, 0.035, 0.05, 8),
+        p.x,
+        1.19,
+        p.z,
+      );
       ctx.B.box(M.black, p.x, 1.17, p.z, 0.04, 0.02, 0.12);
       ctx.batch.add('coffeeCup', 0, p.x, 1.05 + ctx.FY, p.z, 0, 0.7);
     }
@@ -128,10 +156,27 @@ export const STATIONS = {
     }
     const gr = fr.pt(-len / 2 + 0.18, -0.15);
     ctx.B.box(M.black, gr.x, 1.2, gr.z, 0.18, 0.3, 0.18);
-    ctx.B.add(M.glass, new THREE.ConeGeometry(0.08, 0.16, 8).rotateX(Math.PI), gr.x, 1.43, gr.z);
+    ctx.B.add(
+      M.glass,
+      new THREE.ConeGeometry(0.08, 0.16, 8).rotateX(Math.PI),
+      gr.x,
+      1.43,
+      gr.z,
+    );
     for (let k = 0; k < 6; k++) {
-      const p = fr.pt(len / 2 - 0.25 - (k % 3) * 0.28, 0.05 + Math.floor(k / 3) * 0.2 - 0.1);
-      ctx.batch.add(k % 2 ? 'pastelitos' : 'croissant', 0, p.x, 1.08 + ctx.FY, p.z, 0, 0.8);
+      const p = fr.pt(
+        len / 2 - 0.25 - (k % 3) * 0.28,
+        0.05 + Math.floor(k / 3) * 0.2 - 0.1,
+      );
+      ctx.batch.add(
+        k % 2 ? 'pastelitos' : 'croissant',
+        0,
+        p.x,
+        1.08 + ctx.FY,
+        p.z,
+        0,
+        0.8,
+      );
     }
   },
   pizzaOven(ctx, f) {
@@ -144,7 +189,15 @@ export const STATIONS = {
     ctx.B.box(brick, o.x, 0.55, o.z, 1.5, 1.1, 1.3);
     ctx.B.add(
       brick,
-      new THREE.SphereGeometry(0.75, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.75, 0.85),
+      new THREE.SphereGeometry(
+        0.75,
+        14,
+        8,
+        0,
+        Math.PI * 2,
+        0,
+        Math.PI / 2,
+      ).scale(1, 0.75, 0.85),
       o.x,
       1.1,
       o.z,
@@ -239,7 +292,13 @@ export const STATIONS = {
       fr.along === 'x' ? 0.3 : 1.4,
     );
     const co = fr.pt(0.4, -fr.dep / 2 - 0.9);
-    ctx.B.add(M.black, new THREE.CylinderGeometry(0.35, 0.35, 0.03, 16), co.x, 1.02, co.z);
+    ctx.B.add(
+      M.black,
+      new THREE.CylinderGeometry(0.35, 0.35, 0.03, 16),
+      co.x,
+      1.02,
+      co.z,
+    );
     ctx.B.box(M.steel, co.x, 0.5, co.z, 1, 1, 0.8);
     col(ctx, co.x, 0.5, co.z, 1, 1, 0.8);
     for (let k = 0; k < 2; k++) {
@@ -256,7 +315,10 @@ export const STATIONS = {
     const fr = frame(f);
     const len = fr.len;
     for (let k = 0; k < 4; k++) {
-      const p = fr.pt(-len / 2 + 0.6 + (k * (len - 1.2)) / 3, -fr.dep / 2 - 1.0);
+      const p = fr.pt(
+        -len / 2 + 0.6 + (k * (len - 1.2)) / 3,
+        -fr.dep / 2 - 1.0,
+      );
       fire(ctx, p.x, 1.05, p.z, 0.9);
     }
     for (let k = 0; k < 3; k++) {
@@ -305,7 +367,15 @@ export const STATIONS = {
       const p = fr.pt(-len / 2 + 0.6 + k * 0.7, -fr.dep / 2 - 1.0);
       ctx.B.add(
         M.black,
-        new THREE.SphereGeometry(0.22, 12, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
+        new THREE.SphereGeometry(
+          0.22,
+          12,
+          6,
+          0,
+          Math.PI * 2,
+          Math.PI / 2,
+          Math.PI / 2,
+        ),
         p.x,
         1.25,
         p.z,
@@ -314,7 +384,14 @@ export const STATIONS = {
     }
     for (let k = 0; k < 3; k++) {
       const p = fr.pt(-0.5 + k * 0.5, 0);
-      ctx.batch.add(k % 2 ? 'dumplingPlate' : 'noodleBowl', 0, p.x, 1.1 + ctx.FY, p.z, 0);
+      ctx.batch.add(
+        k % 2 ? 'dumplingPlate' : 'noodleBowl',
+        0,
+        p.x,
+        1.1 + ctx.FY,
+        p.z,
+        0,
+      );
     }
   },
   pokeBar(ctx, f) {
@@ -322,7 +399,10 @@ export const STATIONS = {
     const fr = frame(f);
     const len = fr.len;
     for (let k = 0; k < 10; k++) {
-      const p = fr.pt(-len / 2 + 0.3 + (k % 5) * 0.2, -0.05 + Math.floor(k / 5) * 0.2);
+      const p = fr.pt(
+        -len / 2 + 0.3 + (k % 5) * 0.2,
+        -0.05 + Math.floor(k / 5) * 0.2,
+      );
       ctx.batch.add('salsaBowl', k + 2, p.x, 1.06 + ctx.FY, p.z);
     }
     for (let k = 0; k < 2; k++) {
@@ -339,7 +419,10 @@ export const STATIONS = {
       ctx.batch.add('blender', k, p.x, 1.06 + ctx.FY, p.z);
     }
     for (let k = 0; k < 12; k++) {
-      const p = fr.pt(len / 2 - 0.3 - (k % 6) * 0.12, -0.05 + Math.floor(k / 6) * 0.13);
+      const p = fr.pt(
+        len / 2 - 0.3 - (k % 6) * 0.12,
+        -0.05 + Math.floor(k / 6) * 0.13,
+      );
       ctx.batch.add(
         k % 5 === 4 ? 'pineapple' : 'fruit',
         k,
@@ -362,16 +445,36 @@ export const STATIONS = {
     const len = fr.len;
     for (let k = 0; k < 4; k++) {
       const p = fr.pt(-len / 2 + 0.5 + k * 0.5, 0.05);
-      ctx.batch.add(k % 2 ? 'coupe' : 'cocktailGlass', k, p.x, 1.15 + ctx.FY, p.z);
+      ctx.batch.add(
+        k % 2 ? 'coupe' : 'cocktailGlass',
+        k,
+        p.x,
+        1.15 + ctx.FY,
+        p.z,
+      );
     }
     const gt = fr.pt(len / 2 - 0.5, -0.05);
     ctx.B.box(M.steel, gt.x, 1.17, gt.z, 0.3, 0.04, 0.15);
     for (let k = 0; k < 3; k++) {
       const p = fr.pt(len / 2 - 0.6 + k * 0.1, -0.05);
-      ctx.batch.add(k === 1 ? 'lemon' : 'fruit', 2, p.x, 1.19 + ctx.FY, p.z, 0, 0.5);
+      ctx.batch.add(
+        k === 1 ? 'lemon' : 'fruit',
+        2,
+        p.x,
+        1.19 + ctx.FY,
+        p.z,
+        0,
+        0.5,
+      );
     }
     const sh = fr.pt(len / 2 - 0.2, -0.1);
-    ctx.B.add(M.chrome, new THREE.CylinderGeometry(0.04, 0.035, 0.22, 10), sh.x, 1.26, sh.z);
+    ctx.B.add(
+      M.chrome,
+      new THREE.CylinderGeometry(0.04, 0.035, 0.22, 10),
+      sh.x,
+      1.26,
+      sh.z,
+    );
     // back-lit shelves in the venue accent colour
     const bb = fr.pt(0, -fr.dep / 2 - 1.2);
     ctx.B.box(
@@ -403,9 +506,18 @@ export const STATIONS = {
     );
     for (let k = 0; k < 6; k++) {
       const p = fr.pt(-0.38 + k * 0.15, -0.05);
-      ctx.B.add(M.chrome, new THREE.CylinderGeometry(0.012, 0.012, 0.22, 6), p.x, 1.25, p.z);
+      ctx.B.add(
+        M.chrome,
+        new THREE.CylinderGeometry(0.012, 0.012, 0.22, 6),
+        p.x,
+        1.25,
+        p.z,
+      );
       ctx.B.box(
-        stdMat([0xe63946, 0x1d3557, 0xffb703, 0x2a9d8f, 0x6a040f, 0xf1faee][k], 0.4),
+        stdMat(
+          [0xe63946, 0x1d3557, 0xffb703, 0x2a9d8f, 0x6a040f, 0xf1faee][k],
+          0.4,
+        ),
         p.x,
         1.55,
         p.z,
@@ -462,7 +574,11 @@ export const DECOR = {
       const y = ctx.H - 1.25;
       ctx.B.add(
         glowMat(
-          new THREE.Color([2.2, 2.0, 2.0][i % 3], [0.5, 1.6, 1.0][i % 3], [0.4, 1.2, 0.3][i % 3]),
+          new THREE.Color(
+            [2.2, 2.0, 2.0][i % 3],
+            [0.5, 1.6, 1.0][i % 3],
+            [0.4, 1.2, 0.3][i % 3],
+          ),
         ),
         new THREE.SphereGeometry(0.17, 10, 8).scale(1, 1.25, 1),
         x,
@@ -470,7 +586,15 @@ export const DECOR = {
         z,
       );
       ctx.B.box(mats().black, x, y + 0.24, z, 0.18, 0.03, 0.18);
-      ctx.B.box(mats().black, x, (y + ctx.H) / 2 + 0.1, z, 0.01, ctx.H - y - 0.5, 0.01);
+      ctx.B.box(
+        mats().black,
+        x,
+        (y + ctx.H) / 2 + 0.1,
+        z,
+        0.01,
+        ctx.H - y - 0.5,
+        0.01,
+      );
     }
   },
   noren(ctx) {
@@ -495,10 +619,17 @@ export const DECOR = {
   plants(ctx, n = 3) {
     for (let i = 0; i < n; i++) {
       const side = i % 2 ? 1 : -1;
-      ctx.prop('plant', '', side * (ctx.W / 2 - 0.45), ctx.D / 2 - 1.2 - i * 2.2, ctx.R() * 6, {
-        pot: ['#bc6c25', '#f1faee', '#264653'][i % 3],
-        leaf: ['#2d6a4f', '#40916c'][i % 2],
-      });
+      ctx.prop(
+        'plant',
+        '',
+        side * (ctx.W / 2 - 0.45),
+        ctx.D / 2 - 1.2 - i * 2.2,
+        ctx.R() * 6,
+        {
+          pot: ['#bc6c25', '#f1faee', '#264653'][i % 3],
+          leaf: ['#2d6a4f', '#40916c'][i % 2],
+        },
+      );
     }
   },
   ceilingFans(ctx) {
@@ -637,7 +768,13 @@ export const DECOR = {
       (ctx.R() - 0.5) * ctx.D * 0.4,
     );
     const cols = [0xff5d8f, 0xffb703, 0x2ec4b6, 0x7b2cbf, 0xe63946, 0x06d6a0];
-    ctx.B.add(stdMat(0xffb703, 0.7), new THREE.SphereGeometry(0.2, 8, 6), c.x, c.y, c.z);
+    ctx.B.add(
+      stdMat(0xffb703, 0.7),
+      new THREE.SphereGeometry(0.2, 8, 6),
+      c.x,
+      c.y,
+      c.z,
+    );
     for (let k = 0; k < 6; k++) {
       const a = (k * Math.PI) / 3;
       ctx.B.add(
@@ -657,7 +794,13 @@ export const DECOR = {
     const bulb = glowMat(new THREE.Color(2.6, 2.0, 1.2));
     for (const z of [-ctx.D / 5, ctx.D / 5]) {
       const y = ctx.H - 1.3;
-      ctx.B.add(brass, new THREE.TorusGeometry(0.42, 0.02, 5, 20).rotateX(Math.PI / 2), 0, y, z);
+      ctx.B.add(
+        brass,
+        new THREE.TorusGeometry(0.42, 0.02, 5, 20).rotateX(Math.PI / 2),
+        0,
+        y,
+        z,
+      );
       ctx.B.box(brass, 0, (y + ctx.H) / 2, z, 0.02, ctx.H - y - 0.5, 0.02);
       for (let k = 0; k < 8; k++) {
         const a = (k * Math.PI) / 4;
@@ -700,8 +843,10 @@ export const DECOR = {
   nets(ctx) {
     const rope = stdMat(0x5a4a3a, 1);
     const x = -ctx.W / 2 + 0.05;
-    for (let i = 0; i <= 12; i++) ctx.B.box(rope, x, 2.6, -1.2 + i * 0.2, 0.01, 1.2, 0.012);
-    for (let j = 0; j <= 6; j++) ctx.B.box(rope, x, 2.0 + j * 0.2, 0, 0.01, 0.012, 2.4);
+    for (let i = 0; i <= 12; i++)
+      ctx.B.box(rope, x, 2.6, -1.2 + i * 0.2, 0.01, 1.2, 0.012);
+    for (let j = 0; j <= 6; j++)
+      ctx.B.box(rope, x, 2.0 + j * 0.2, 0, 0.01, 0.012, 2.4);
   },
   buoys(ctx) {
     for (let k = 0; k < 4; k++)
@@ -746,8 +891,20 @@ export const DECOR = {
   luckyCat(ctx) {
     const x = ctx.W / 2 - 0.6,
       z = ctx.D / 2 - 1.6;
-    ctx.B.add(stdMat(0xf4f1ea, 0.4), new THREE.SphereGeometry(0.12, 8, 6), x, 1.22, z);
-    ctx.B.add(stdMat(0xf4f1ea, 0.4), new THREE.SphereGeometry(0.09, 8, 6), x, 1.38, z);
+    ctx.B.add(
+      stdMat(0xf4f1ea, 0.4),
+      new THREE.SphereGeometry(0.12, 8, 6),
+      x,
+      1.22,
+      z,
+    );
+    ctx.B.add(
+      stdMat(0xf4f1ea, 0.4),
+      new THREE.SphereGeometry(0.09, 8, 6),
+      x,
+      1.38,
+      z,
+    );
     ctx.B.box(stdMat(0xc9a227, 0.3), x + 0.1, 1.42, z, 0.04, 0.12, 0.04);
     ctx.B.box(mats().darkwood, x, 0.55, z, 0.4, 1.1, 0.4);
     col(ctx, x, 0.55, z, 0.4, 1.1, 0.4);
@@ -789,9 +946,23 @@ export const DECOR = {
       const x = -ctx.W / 2 + 1 + ((i % 3) * (ctx.W - 2)) / 2,
         z = -ctx.D / 4 + (Math.floor(i / 3) * ctx.D) / 3;
       const y = ctx.H - 1.4;
-      ctx.B.add(mats().black, new THREE.ConeGeometry(0.16, 0.2, 10, 1, true), x, y + 0.1, z);
+      ctx.B.add(
+        mats().black,
+        new THREE.ConeGeometry(0.16, 0.2, 10, 1, true),
+        x,
+        y + 0.1,
+        z,
+      );
       ctx.B.add(bulb, new THREE.SphereGeometry(0.05, 6, 4), x, y + 0.02, z);
-      ctx.B.box(mats().black, x, (y + ctx.H) / 2 + 0.05, z, 0.01, ctx.H - y - 0.6, 0.01);
+      ctx.B.box(
+        mats().black,
+        x,
+        (y + ctx.H) / 2 + 0.05,
+        z,
+        0.01,
+        ctx.H - y - 0.6,
+        0.01,
+      );
     }
   },
   thatch(ctx) {
@@ -830,8 +1001,20 @@ export const DECOR = {
       [-ctx.W / 2 + 0.4, ctx.D / 2 - 0.8],
       [ctx.W / 2 - 0.4, ctx.D / 2 - 0.8],
     ]) {
-      ctx.B.add(mats().darkwood, new THREE.CylinderGeometry(0.03, 0.04, 1.6, 6), x, 0.8, z);
-      ctx.B.add(mats().black, new THREE.CylinderGeometry(0.06, 0.05, 0.12, 6), x, 1.64, z);
+      ctx.B.add(
+        mats().darkwood,
+        new THREE.CylinderGeometry(0.03, 0.04, 1.6, 6),
+        x,
+        0.8,
+        z,
+      );
+      ctx.B.add(
+        mats().black,
+        new THREE.CylinderGeometry(0.06, 0.05, 0.12, 6),
+        x,
+        1.64,
+        z,
+      );
       fire(ctx, x, 1.68, z, 0.7);
       col(ctx, x, 0.8, z, 0.12, 1.6, 0.12);
     }
@@ -897,5 +1080,9 @@ export const DECOR = {
     /* club layout adds speaker stacks */
   },
 };
-const LASER_G = new THREE.CylinderGeometry(0.006, 0.006, 9, 4).translate(0, -4.5, 0);
+const LASER_G = new THREE.CylinderGeometry(0.006, 0.006, 9, 4).translate(
+  0,
+  -4.5,
+  0,
+);
 LASER_G.userData.shared = true;

@@ -42,16 +42,45 @@ const LAYER_DEF = [
     metal: 0.15,
     tile: 1.8,
   },
-  { key: 'planks', name: 'weathered_planks', neutral: 0.2, level: 0.5, metal: 0, tile: 1.8 },
-  { key: 'iron', name: 'metal_plate', neutral: 0.9, level: 0.3, metal: 0.85, tile: 1.0 },
-  { key: 'patina', name: 'green_metal_rust', neutral: 0.75, level: 0.75, metal: 0.2, tile: 1.6 },
+  {
+    key: 'planks',
+    name: 'weathered_planks',
+    neutral: 0.2,
+    level: 0.5,
+    metal: 0,
+    tile: 1.8,
+  },
+  {
+    key: 'iron',
+    name: 'metal_plate',
+    neutral: 0.9,
+    level: 0.3,
+    metal: 0.85,
+    tile: 1.0,
+  },
+  {
+    key: 'patina',
+    name: 'green_metal_rust',
+    neutral: 0.75,
+    level: 0.75,
+    metal: 0.2,
+    tile: 1.6,
+  },
   {
     key: 'plastic',
     synth: flatLayer({ luma: 205, grain: 8, rough: 120, bump: 5, seed: 11 }),
     metal: 0,
     tile: 1,
   },
-  { key: 'steel', cell: 1, neutral: 1, level: 0.85, metal: 1.0, rough: 0.55, tile: 0.9 },
+  {
+    key: 'steel',
+    cell: 1,
+    neutral: 1,
+    level: 0.85,
+    metal: 1.0,
+    rough: 0.55,
+    tile: 0.9,
+  },
   {
     key: 'rubber',
     synth: flatLayer({ luma: 46, grain: 14, rough: 235, bump: 16, seed: 23 }),
@@ -64,8 +93,22 @@ const LAYER_DEF = [
     metal: 0.7,
     tile: 1,
   },
-  { key: 'bark', name: 'palm_bark', neutral: 0.1, level: 0.42, metal: 0, tile: 1.3 },
-  { key: 'creosote', name: 'bark_willow', neutral: 0.5, level: 0.2, metal: 0, tile: 1.5 },
+  {
+    key: 'bark',
+    name: 'palm_bark',
+    neutral: 0.1,
+    level: 0.42,
+    metal: 0,
+    tile: 1.3,
+  },
+  {
+    key: 'creosote',
+    name: 'bark_willow',
+    neutral: 0.5,
+    level: 0.2,
+    metal: 0,
+    tile: 1.5,
+  },
 ];
 
 let arrP = null;
@@ -74,7 +117,11 @@ export function loadPropArray(renderer) {
     arrP = (async () => {
       const base = (import.meta.env?.BASE_URL ?? '/') + 'assets/city/tex/';
       const cellOf = await atlasCells(
-        [base + 'props_color.jpg', base + 'props_normal.jpg', base + 'props_rough.jpg'],
+        [
+          base + 'props_color.jpg',
+          base + 'props_normal.jpg',
+          base + 'props_rough.jpg',
+        ],
         3,
         2,
       );
@@ -99,7 +146,8 @@ export function patchPropMaterial(mat, arr, shared = {}, opts = {}) {
   const uEmis = shared.uEmis || (shared.uEmis = { value: 0 }),
     uni = opts.surf !== undefined;
   mat.userData.pbr =
-    'prop-array:' + (uni ? Object.keys(SURF).find((k) => SURF[k] === opts.surf) : 'per-vertex');
+    'prop-array:' +
+    (uni ? Object.keys(SURF).find((k) => SURF[k] === opts.surf) : 'per-vertex');
   const prev = mat.onBeforeCompile;
   if (!uni) mat.vertexColors = true;
   mat.onBeforeCompile = (sh, r) => {
@@ -108,9 +156,14 @@ export function patchPropMaterial(mat, arr, shared = {}, opts = {}) {
     sh.uniforms.uPropNrm = { value: arr.nrmAO };
     sh.uniforms.uPropEmis = uEmis;
     sh.uniforms.uPropTile = { value: arr.tiles };
-    if (uni) sh.uniforms.uPropSurf = { value: new THREE.Vector3(opts.surf, opts.emis || 0, 1) };
+    if (uni)
+      sh.uniforms.uPropSurf = {
+        value: new THREE.Vector3(opts.surf, opts.emis || 0, 1),
+      };
     sh.vertexShader =
-      (uni ? 'uniform vec3 uPropSurf;\n#define aSurf uPropSurf\n' : 'attribute vec3 aSurf;\n') +
+      (uni
+        ? 'uniform vec3 uPropSurf;\n#define aSurf uPropSurf\n'
+        : 'attribute vec3 aSurf;\n') +
       'flat out vec2 vSurf;\nout vec3 vPrP;\nout vec3 vPrN;\n' +
       sh.vertexShader
         .replace(

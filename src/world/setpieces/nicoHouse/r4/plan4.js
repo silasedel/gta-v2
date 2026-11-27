@@ -6,9 +6,12 @@
 // and car stay in that "yard" frame G); r4 parts build in S and convert with toG / qG below. Yard grade y = 0.
 //   G = R(-yaw) S, with R(a)(x, z) = (x cos a + z sin a, -x sin a + z cos a) (three.js rotation about +Y)
 // ?nh=r3 = the round-3 house (old parts) for A/B.
-export const R4 = typeof location === 'undefined' || !/[?&]nh=r3\b/.test(location.search);
+export const R4 =
+  typeof location === 'undefined' || !/[?&]nh=r3\b/.test(location.search);
 // r8 (docs/v2/plan/nico_house/r8/SPEC.md): the diagonal house, the 6 m canal, the angled dock, the new interior (parts r8_*). ?nh8=0 = r7.
-export const R8 = R4 && !(typeof location !== 'undefined' && /[?&]nh8=0\b/.test(location.search));
+export const R8 =
+  R4 &&
+  !(typeof location !== 'undefined' && /[?&]nh8=0\b/.test(location.search));
 export const STREET_H = 0.4239; // layout.json nico_house heading (nicoHouse.v2.js re-derives theta from the live layout)
 export const YAW = 0.72; // must match nicoHouse.v2.js HOUSE_YAW
 const c = Math.cos(YAW),
@@ -31,7 +34,8 @@ export const P4 = {
   // of the front to the STOP corner), 1 (front from the street), 08 and 2 (back from the water). ?nhrot=<deg> for A/B (45 = r4-r6).
   rot: {
     theta:
-      typeof location !== 'undefined' && /[?&]nhrot=(-?[\d.]+)/.exec(location.search)
+      typeof location !== 'undefined' &&
+      /[?&]nhrot=(-?[\d.]+)/.exec(location.search)
         ? (+/[?&]nhrot=(-?[\d.]+)/.exec(location.search)[1] * Math.PI) / 180
         : 0,
     cx: 0,
@@ -65,11 +69,23 @@ export const P4 = {
   rise: 0.18,
   run: 0.28,
   // stairs: west front stair (10: on the left, lattice under it), back stair to the lawn (08: top at the left, down to the right)
-  stairW: { x: -7.2, z: -1.6, w: 1.2, n: 19, pad: { x0: -9.9, x1: -8.62, z0: -8.9, z1: -7.8 } }, // west side: head pad, then down +Z to the front corner
+  stairW: {
+    x: -7.2,
+    z: -1.6,
+    w: 1.2,
+    n: 19,
+    pad: { x0: -9.9, x1: -8.62, z0: -8.9, z1: -7.8 },
+  }, // west side: head pad, then down +Z to the front corner
   stairE: { pad: { x0: 8.62, x1: 9.9, z0: -5.2, z1: -4.1 } },
   stairF: { pad: { x0: -8.62, x1: -7.4, z0: -1.5, z1: -0.2 } }, // front (hoop side), r6: head pad at the front corner, then ONE flight down +X along the front face to the hoop
   // east side: down -Z to the bay corner
-  stairN: { x: 5.2, z: -13.45, w: 1.2, n: 19, land: { x0: -5.4, x1: -4.1, z0: -13.0, z1: -11.7 } }, // r7b: the short steps from the back deck down to the lower deck, left of the slider (18)   // runs -X from the landing
+  stairN: {
+    x: 5.2,
+    z: -13.45,
+    w: 1.2,
+    n: 19,
+    land: { x0: -5.4, x1: -4.1, z0: -13.0, z1: -11.7 },
+  }, // r7b: the short steps from the back deck down to the lower deck, left of the slider (18)   // runs -X from the landing
   // r7b (user's MAIN mock-up 11, from the driveway): the main stair from a head pad at the deck's front-east corner, two flights with a
   // landing, down to a step platform in front of the ANNEX, a lower teal room east of the house with the lower back-deck level on its roof
   mainStair: {
@@ -80,8 +96,22 @@ export const P4 = {
   // house; the part outside the main deck carries the lower deck level (11)
   // r7b (18 / 19 / 17): the lower back-deck level behind the house (0.85 m under the main deck: the short steps left of the slider), on
   // around over the annex along the canal; a stair from its west end down to the lawn
-  lowerDeck: { x0: -5.0, x1: 12.06, z0: -18.1, z1: -11.76, stair: { z0: -17.9, z1: -16.7 } },
-  annex: { x0: 2.2, x1: 12.0, z0: -10.4, z1: -3.6, h: 2.4, deckY: 2.75, deckX0: 8.62 },
+  lowerDeck: {
+    x0: -5.0,
+    x1: 12.06,
+    z0: -18.1,
+    z1: -11.76,
+    stair: { z0: -17.9, z1: -16.7 },
+  },
+  annex: {
+    x0: 2.2,
+    x1: 12.0,
+    z0: -10.4,
+    z1: -3.6,
+    h: 2.4,
+    deckY: 2.75,
+    deckX0: 8.62,
+  },
   // ground-floor room under the east end (10: teal board-and-batten, white slider window, hose reel, vine)
   groundRoom: { x0: 2.2, x1: 12.0, z0: -10.4, z1: -3.6, h: 2.6 }, // r7b: = the annex footprint (pavers skip it)
   pavers: { x0: -12.6, x1: 8.6, z0: -12.6, z1: -0.3 }, // r7 (playtest item 3): the carport floor reaches out under the whole deck and both stairs
@@ -166,8 +196,14 @@ function measureSite4(waterAt) {
     inW = (x, z) => waterAt(...toG(x, z));
   // r7b: the 6 m canal is narrower than the world's water raster, so the world may still report land there; the set piece then draws
   // the canal's water itself (fake = true) and keeps people out of it with its walls and fences
-  C.on = !(typeof location !== 'undefined' && /[?&]canal=0\b/.test(location.search));
-  C.fake = !(inW(cx, wall + 6) && inW(cx, (wall + C.z1) / 2) && inW(cx, C.z1 - 2.5));
+  C.on = !(
+    typeof location !== 'undefined' && /[?&]canal=0\b/.test(location.search)
+  );
+  C.fake = !(
+    inW(cx, wall + 6) &&
+    inW(cx, (wall + C.z1) / 2) &&
+    inW(cx, C.z1 - 2.5)
+  );
   if (C.on) P4.wallX1 = C.x0; // the bay bulkhead turns into the canal's house-side wall
 }
 // r7: inside the canal's water (S frame), pad > 0 grows it
@@ -203,7 +239,12 @@ function houseBlock4(sx, sz, pad = 0) {
   const P = P4,
     [x, z] = StoH(sx, sz);
   return (
-    inR({ x0: P.W0 - 0.1, x1: 8.6, z0: P.deckN.z0, z1: P.deckS.z1 }, x, z, pad) ||
+    inR(
+      { x0: P.W0 - 0.1, x1: 8.6, z0: P.deckN.z0, z1: P.deckS.z1 },
+      x,
+      z,
+      pad,
+    ) ||
     inR({ x0: P.W0 - 0.3, x1: -2.6, z0: -1.7, z1: -0.1 }, x, z, pad) || // r7b: main stair along the front (two flights, landing, foot platform)
     inR({ x0: 2.0, x1: 12.2, z0: -10.6, z1: -3.4 }, x, z, pad) || // r7b: the annex
     inR({ x0: -9.4, x1: 12.2, z0: -18.3, z1: -11.6 }, x, z, pad)
@@ -214,7 +255,10 @@ function houseBlock4(sx, sz, pad = 0) {
 // H: S turned P4.rot.theta = pi/4 - h about (0, -7): -X = SOUTH-WEST (front: drive, front door, 1.2 m walkway), +X = NORTH-EAST (back:
 // slider, back deck, canal), +Z = SOUTH-EAST (main stair; the backboard faces +Z), -Z = NORTH-WEST (the bay, the dock). Every r8 part
 // builds in H through r4/frame.js (frame(ctx, 'house')). Body x -6.5..6.5 (ridge along X, gables at both ends), z -10.4..-3.6.
-const _rq = typeof location !== 'undefined' ? /[?&]nhrot=(-?[\d.]+)/.exec(location.search) : null;
+const _rq =
+  typeof location !== 'undefined'
+    ? /[?&]nhrot=(-?[\d.]+)/.exec(location.search)
+    : null;
 export const P8 = {
   // r8: pinned (it used to be measured from where the world's bay began; the r8 carve in tools/v2/map3/keys_detail.py uses the same value)
   oz: 4.5,
@@ -261,7 +305,16 @@ export const P8 = {
   mainStair: { zc: -2.8, w: 1.1, x0: -6.5 },
   // the annex (D, C): a lower teal room under the NE half of the house and on under the lower deck; door + window on its SW face
   // (toward the under-house passage), the lower deck on its roof
-  annex: { x0: 2.45, x1: 12.0, z0: -10.4, z1: -3.6, h: 2.4, deckY: 2.75, door: -6.2, win: -4.5 },
+  annex: {
+    x0: 2.45,
+    x1: 12.0,
+    z0: -10.4,
+    z1: -3.6,
+    h: 2.4,
+    deckY: 2.75,
+    door: -6.2,
+    win: -4.5,
+  },
   // under-house slab (C: cracked concrete pad)
   pad: { x0: -6.9, x1: 2.2, z0: -10.8, z1: -1.4 },
   // r13 (user, Nov 19 night): the hoop is mounted on the SE edge beam (z = its center line) over the under-house passage, between
@@ -291,7 +344,9 @@ export const P8 = {
   // r12 (user, Nov 19 eve, r12/dock_reference.webp): one long walkway from the wall cap at the canal-mouth end of the bay wall,
   // out along the wall angled slightly away from it, onto the +X end of a big platform parallel to the wall, 2.5 m out
   dock: { y: 0.42, w: 1.5, startX: 11.3 },
-  plat: { x0: -9.5, x1: 1.5, z0: -22.6, z1: -19.0 },
+  // Nov 20 (user: "extend the dock"): 2.5 m longer along the wall and 1.8 m further out into the bay (more pilings, the skiff
+  // moors along the new outer edge)
+  plat: { x0: -12.0, x1: 1.5, z0: -24.4, z1: -19.0 },
   colors: {
     // r9 (B / D / C): faded sea-green siding, brown board shutters, cream trim, weathered gray-tan timber posts (not whitewash)
     teal: 0x6c9686,
@@ -310,7 +365,10 @@ P8.rot.theta = _rq ? (+_rq[1] * Math.PI) / 180 : Math.PI / 4 - STREET_H;
 // builds in it through frame(ctx, 'house')); H = the site frame above (canal, bulkhead, dock: frame(ctx, 'site')).
 //   H = R(a) (B - c) + c + t, R as three.js (rotation.y = a). t moves the house 1 m off the canal so the turned gym deck clears its wall.
 // ?nhr=<deg> overrides the turn (0 = r9).
-const _hr = typeof location !== 'undefined' ? /[?&]nhr=(-?[\d.]+)/.exec(location.search) : null;
+const _hr =
+  typeof location !== 'undefined'
+    ? /[?&]nhr=(-?[\d.]+)/.exec(location.search)
+    : null;
 P8.hr = {
   // user (Nov 19 afternoon): 20 deg counterclockwise in total (was 10)
   a: ((_hr ? +_hr[1] : 20) * Math.PI) / 180,
@@ -349,11 +407,17 @@ function measureSite8(waterAt) {
   if (P4._measured) return;
   P4._measured = true;
   const C = P4.canal;
-  C.on = !(typeof location !== 'undefined' && /[?&]canal=0\b/.test(location.search));
+  C.on = !(
+    typeof location !== 'undefined' && /[?&]canal=0\b/.test(location.search)
+  );
   // the set piece draws the canal water itself unless the world really has water down the middle of the channel
   const inW = waterAt ? (x, z) => waterAt(...HtoG(x, z)) : () => false,
     cx = (C.x0 + C.x1) / 2;
-  C.fake = !(inW(cx, P4.wallZ + 6) && inW(cx, (P4.wallZ + C.z1) / 2) && inW(cx, C.z1 - 2.5));
+  C.fake = !(
+    inW(cx, P4.wallZ + 6) &&
+    inW(cx, (P4.wallZ + C.z1) / 2) &&
+    inW(cx, C.z1 - 2.5)
+  );
   P4.measured = { oz: P4.oz, theta: P4.rot.theta, canalWorld: !C.fake };
 }
 // inside the canal's water (H frame), pad > 0 grows it; S-frame callers use inCanalS
@@ -396,7 +460,12 @@ function houseBlock8(sx, sz, pad = 0) {
     [x, z] = HtoB(...StoH(sx, sz));
   return (
     inR(
-      { x0: P.walk.x0 - 0.2, x1: P.lower.x1 + 0.2, z0: P.lower.z0 - 0.2, z1: P.body.z1 + 0.3 },
+      {
+        x0: P.walk.x0 - 0.2,
+        x1: P.lower.x1 + 0.2,
+        z0: P.lower.z0 - 0.2,
+        z1: P.body.z1 + 0.3,
+      },
       x,
       z,
       pad,
@@ -409,7 +478,8 @@ function houseBlock8(sx, sz, pad = 0) {
 }
 
 export const measureSite = (w) => (R8 ? measureSite8(w) : measureSite4(w));
-export const inCanal = (sx, sz, pad = 0) => (R8 ? inCanal8(sx, sz, pad) : inCanal4(sx, sz, pad));
+export const inCanal = (sx, sz, pad = 0) =>
+  R8 ? inCanal8(sx, sz, pad) : inCanal4(sx, sz, pad);
 export const terraceY = (x, z) => (R8 ? terraceY8(x, z) : terraceY4(x, z));
 export const plantClear = (sx, sz, pad = 0) =>
   R8 ? plantClear8(sx, sz, pad) : plantClear4(sx, sz, pad);

@@ -38,7 +38,8 @@ const fetchGLB = (f) => {
   if (!_glb.has(f)) _glb.set(f, _loader.loadAsync(BASE + f));
   return _glb.get(f);
 };
-const LIB_ON = typeof location === 'undefined' || !/[?&]veglib=0\b/.test(location.search);
+const LIB_ON =
+  typeof location === 'undefined' || !/[?&]veglib=0\b/.test(location.search);
 // r3-web: on the web the big broadleaf trees are fetched after READY (flora.js), not with the module
 export const LAZY_KEEP = new Set([
   'mangrove',
@@ -48,7 +49,11 @@ export const LAZY_KEEP = new Set([
   'shade_tree',
 ]);
 export const lazyDeferred = (k) =>
-  LAZY && VEG_LIB[k] && VEG_LIB[k].cls === 'tree' && !VEG_LIB[k].hidden && !LAZY_KEEP.has(k);
+  LAZY &&
+  VEG_LIB[k] &&
+  VEG_LIB[k].cls === 'tree' &&
+  !VEG_LIB[k].hidden &&
+  !LAZY_KEEP.has(k);
 if (LIB_ON && typeof window !== 'undefined')
   for (const [k, d] of Object.entries(VEG_LIB))
     if (!d.hidden && !lazyDeferred(k)) {
@@ -140,7 +145,10 @@ function densify(g, n, E, seed, cs = 1) {
   for (let c = 1; c < n; c++) {
     const T = comps.map((cp) => {
       ax.set(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).normalize();
-      const qq = new THREE.Quaternion().setFromAxisAngle(ax, (rnd() - 0.5) * 1.2);
+      const qq = new THREE.Quaternion().setFromAxisAngle(
+        ax,
+        (rnd() - 0.5) * 1.2,
+      );
       const dx = cp.cx - E.c[0],
         dy = cp.cy - E.c[1],
         dz = cp.cz - E.c[2],
@@ -258,8 +266,11 @@ function partsOf(scene, def, E0 = null, lod = 0) {
       const m = mats[gr.materialIndex];
       if (!g0.index) continue;
       const sub = new THREE.BufferGeometry();
-      for (const k of Object.keys(g0.attributes)) sub.setAttribute(k, g0.attributes[k]);
-      sub.setIndex(Array.from(g0.index.array.slice(gr.start, gr.start + gr.count)));
+      for (const k of Object.keys(g0.attributes))
+        sub.setAttribute(k, g0.attributes[k]);
+      sub.setIndex(
+        Array.from(g0.index.array.slice(gr.start, gr.start + gr.count)),
+      );
       (byMat.get(m) || byMat.set(m, []).get(m)).push(sub);
     }
   });
@@ -316,7 +327,8 @@ function partsOf(scene, def, E0 = null, lod = 0) {
   for (const [, gs] of byMat)
     for (const g of gs) {
       const P = g.attributes.position;
-      for (let i = 0; i < P.count; i++) rMax = Math.max(rMax, Math.hypot(P.getX(i), P.getZ(i)));
+      for (let i = 0; i < P.count; i++)
+        rMax = Math.max(rMax, Math.hypot(P.getX(i), P.getZ(i)));
     }
   // round 2: the crown as an ellipsoid (4-96 % of the foliage above the crown start), from LOD0 and reused for LOD1 so both shade
   // alike. It drives crown ambient occlusion (dark inside, lit shell, darker underside) and the volumetric normals.
@@ -372,7 +384,10 @@ function partsOf(scene, def, E0 = null, lod = 0) {
       dy = (y - E.c[1]) / E.r[1],
       dz = (z - E.c[2]) / E.r[2],
       e = Math.hypot(dx, dy, dz);
-    return (AOIN + (1 - AOIN) * Math.pow(ss(0.12, 1.0, e), 0.9)) * (0.7 + 0.3 * ss(-1, 1, dy));
+    return (
+      (AOIN + (1 - AOIN) * Math.pow(ss(0.12, 1.0, e), 0.9)) *
+      (0.7 + 0.3 * ss(-1, 1, dy))
+    );
   };
   for (const [m, gs] of byMat) {
     const keep = gs.map((g) => {
@@ -392,7 +407,10 @@ function partsOf(scene, def, E0 = null, lod = 0) {
     if (!g.attributes.uv)
       g.setAttribute(
         'uv',
-        new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2),
+        new THREE.Float32BufferAttribute(
+          new Float32Array(g.attributes.position.count * 2),
+          2,
+        ),
       );
     if (!g.attributes.normal) g.computeVertexNormals();
     if (VEG_R2 && (def.dens || def.cardS) && !def.bark.test(m.name || ''))
@@ -427,7 +445,8 @@ function partsOf(scene, def, E0 = null, lod = 0) {
         W[i * 3 + 1] = 0;
         W[i * 3 + 2] = 0;
         C[i * 3] = C[i * 3 + 1] = C[i * 3 + 2] = 1;
-        if (def.cls !== 'palm' && y > yCrown * 0.85) AO[i] = Math.max(0.4, crownAO(x, y, z));
+        if (def.cls !== 'palm' && y > yCrown * 0.85)
+          AO[i] = Math.max(0.4, crownAO(x, y, z));
         continue;
       } // branches inside the crown sit in its shade
       // foliage: the crown sways as one piece from its attachment height (palms: no rubbery fronds), tips flutter; crown self-shadow inside
@@ -439,7 +458,8 @@ function partsOf(scene, def, E0 = null, lod = 0) {
         (def.cls === 'shrub' ? 0.72 : 0.62) +
         0.38 *
           Math.min(1, t * 1.6) *
-          (0.75 + 0.25 * Math.min(1, (y - yCrown) / Math.max(0.5, yTop - yCrown)));
+          (0.75 +
+            0.25 * Math.min(1, (y - yCrown) / Math.max(0.5, yTop - yCrown)));
       C[i * 3] = C[i * 3 + 1] = C[i * 3 + 2] = VEG_R2 ? 1 : sh;
       AO[i] = crownAO(x, y, z); // r2: occlusion goes to the lighting (ambient, part of the sun), not the albedo
     }
@@ -452,7 +472,11 @@ function partsOf(scene, def, E0 = null, lod = 0) {
         v = new THREE.Vector3(),
         o = new THREE.Vector3();
       for (let i = 0; i < n; i++) {
-        o.set(P.getX(i), (P.getY(i) - cy) * 0.8 + 0.25 * (yTop - yCrown), P.getZ(i)).normalize();
+        o.set(
+          P.getX(i),
+          (P.getY(i) - cy) * 0.8 + 0.25 * (yTop - yCrown),
+          P.getZ(i),
+        ).normalize();
         v.set(N.getX(i), N.getY(i), N.getZ(i));
         if (v.dot(o) < 0) v.negate();
         v.lerp(o, k).normalize();
@@ -480,7 +504,11 @@ function partsOf(scene, def, E0 = null, lod = 0) {
         if (palm)
           o.set(
             (x - crownC[0]) * 0.7,
-            Math.max(0.6, (1.2 * Math.hypot(x - crownC[0], z - crownC[1])) / Math.max(1, rMax)),
+            Math.max(
+              0.6,
+              (1.2 * Math.hypot(x - crownC[0], z - crownC[1])) /
+                Math.max(1, rMax),
+            ),
             (z - crownC[1]) * 0.7,
           ).normalize();
         else
@@ -519,7 +547,10 @@ function partsOf(scene, def, E0 = null, lod = 0) {
   // palms: all geometry below the crown), each slice following the previous one (branches ignored), radius = 75th pct distance
   let trunk = null;
   if (def.cls !== 'shrub') {
-    const top = Math.max(1.5, def.cls === 'palm' ? yCrown : Math.min(yCrown, yTop * 0.45)),
+    const top = Math.max(
+        1.5,
+        def.cls === 'palm' ? yCrown : Math.min(yCrown, yTop * 0.45),
+      ),
       V = [];
     const anyBark = [...byMat.keys()].some((m) => def.bark.test(m.name || ''));
     for (const [m, gs] of byMat)
@@ -554,13 +585,29 @@ function partsOf(scene, def, E0 = null, lod = 0) {
         }
         cx = sl.reduce((a, v) => a + v[0], 0) / sl.length;
         cz = sl.reduce((a, v) => a + v[2], 0) / sl.length;
-        const ds = sl.map((v) => Math.hypot(v[0] - cx, v[2] - cz)).sort((a, b) => a - b);
-        trunk.push([cx, y0, cz, Math.min(1.2, Math.max(0.08, ds[Math.floor(ds.length * 0.75)]))]);
+        const ds = sl
+          .map((v) => Math.hypot(v[0] - cx, v[2] - cz))
+          .sort((a, b) => a - b);
+        trunk.push([
+          cx,
+          y0,
+          cz,
+          Math.min(1.2, Math.max(0.08, ds[Math.floor(ds.length * 0.75)])),
+        ]);
       }
       if (trunk.length < 2) trunk = null;
     }
   }
-  return { parts: out, height: yTop, radius: rMax, crownY: yCrown, crownC, trunkR, E, trunk };
+  return {
+    parts: out,
+    height: yTop,
+    radius: rMax,
+    crownY: yCrown,
+    crownC,
+    trunkR,
+    E,
+    trunk,
+  };
 }
 
 // impostor texture: the bake renders the 8 views as one 4x MSAA strip (2048 x up to 1024 px). It is resolved, read back once and
@@ -608,7 +655,8 @@ function impostorMips(src, w, S, V, rh) {
           a = (2 * y * q.w + 2 * x) * 4,
           b = a + q.w * 4;
         for (let c = 0; c < 4; c++)
-          D[o + c] = (q.P[a + c] + q.P[a + 4 + c] + q.P[b + c] + q.P[b + 4 + c]) * 0.25;
+          D[o + c] =
+            (q.P[a + c] + q.P[a + 4 + c] + q.P[b + c] + q.P[b + 4 + c]) * 0.25;
       }
     lv.push({ P: D, w: W, h: H });
   }
@@ -668,7 +716,9 @@ function impostorMips(src, w, S, V, rh) {
         hist.fill(0);
         for (let y = 0; y < th; y++)
           for (let x = 0; x < tw; x++)
-            hist[Math.min(255, (q.P[((ty + y) * q.w + tx + x) * 4 + 3] * 255) | 0)]++;
+            hist[
+              Math.min(255, (q.P[((ty + y) * q.w + tx + x) * 4 + 3] * 255) | 0)
+            ]++;
         const n = tw * th;
         if (l === 0) {
           let c = 0;
@@ -682,7 +732,10 @@ function impostorMips(src, w, S, V, rh) {
             c += hist[b];
             if (c >= want) break;
           }
-          sc = Math.min(6, Math.max(0.5, 0.5 / Math.max(1 / 255, (b + 0.5) / 255)));
+          sc = Math.min(
+            6,
+            Math.max(0.5, 0.5 / Math.max(1 / 255, (b + 0.5) / 255)),
+          );
         }
       }
       for (let y = 0; y < th; y++)
@@ -705,7 +758,10 @@ function compactImpostor(renderer, imp) {
     im = imp.texture.userData.impostor,
     V = im.views,
     S = w / V;
-  const rt2 = new THREE.WebGLRenderTarget(w, h, { samples: 0, colorSpace: THREE.NoColorSpace });
+  const rt2 = new THREE.WebGLRenderTarget(w, h, {
+    samples: 0,
+    colorSpace: THREE.NoColorSpace,
+  });
   _blit ||= (() => {
     const m = new THREE.ShaderMaterial({
       uniforms: { tSrc: { value: null } },
@@ -787,7 +843,17 @@ async function loadOne(renderer, key) {
 // tiles), uvs remapped, and each part's palette gain moves from a material uniform into a vertex attribute (aVegGrade). The look
 // is the same; one draw (and one shadow draw) per family instead of one per part. Only parts whose uvs stay inside 0..1 (no
 // tiling) and that have a color map are merged; ?vegmerge=0 turns it off.
-const MERGE_ON = typeof location === 'undefined' || !/[?&]vegmerge=0\b/.test(location.search);
+// Tiled parts (30 fps floor, Nov 24): bark and frond parts whose uvs repeat the texture a few times (a fan palm has up to 14
+// of them, each its own draw: about 75 bark draws on the Keys drive) are merged too. Their tile holds the texture repeated
+// as many times as the uvs need (at most 4 x 4, and only when that fits the tile at the texture's own resolution, so no
+// detail is lost), and the uvs are remapped into it. Parts that repeat further (a trunk wrapped 40 times) stay separate.
+// ?barktile=0 = only parts inside 0..1 (old).
+const MERGE_ON =
+  typeof location === 'undefined' || !/[?&]vegmerge=0\b/.test(location.search);
+const TILE_ON =
+  typeof location === 'undefined' || !/[?&]barktile=0\b/.test(location.search);
+const TILE_MAX_REP = 4;
+const ATLAS_MAX = 4096;
 function uvRange(g) {
   const U = g.attributes.uv;
   let a = Infinity,
@@ -800,19 +866,53 @@ function uvRange(g) {
   }
   return [a, b];
 }
-function atlasLayout(parts) {
-  // tile size = the largest map; grid cols x rows; gutter 1/32 of a tile
-  const T = Math.min(
-      2048,
-      Math.max(...parts.map((p) => Math.max(p.map.image.width, p.map.image.height))),
-    ),
+// how a part's uvs cover its texture: the integer cell they start in (fu, fv) and how many repeats they span (ru, rv)
+function uvRepeat(g) {
+  const U = g.attributes.uv;
+  let u0 = Infinity;
+  let v0 = Infinity;
+  let u1 = -Infinity;
+  let v1 = -Infinity;
+  for (let i = 0; i < U.count; i++) {
+    const u = U.getX(i);
+    const v = U.getY(i);
+    if (u < u0) u0 = u;
+    if (u > u1) u1 = u;
+    if (v < v0) v0 = v;
+    if (v > v1) v1 = v;
+  }
+  const e = 0.002;
+  const fu = Math.floor(u0 + e);
+  const fv = Math.floor(v0 + e);
+  return {
+    fu,
+    fv,
+    ru: Math.max(1, Math.ceil(u1 - e) - fu),
+    rv: Math.max(1, Math.ceil(v1 - e) - fv),
+  };
+}
+function atlasLayout(parts, rep = null) {
+  // tile size = the largest map (times its repeats); grid cols x rows; gutter 1/32 of a tile
+  const need = (p) => {
+    const r = rep?.get(p) || { ru: 1, rv: 1 };
+    return Math.max(p.map.image.width * r.ru, p.map.image.height * r.rv);
+  };
+  const T = Math.min(2048, Math.max(...parts.map(need))),
     n = parts.length,
     cols = Math.ceil(Math.sqrt(n)),
     rows = Math.ceil(n / cols),
     G = Math.max(4, T >> 5);
   const tiles = {};
   parts.forEach((p, k) => {
-    tiles[p.name] = { x: (k % cols) * T, y: ((k / cols) | 0) * T };
+    const r = rep?.get(p) || { fu: 0, fv: 0, ru: 1, rv: 1 };
+    tiles[p.name] = {
+      x: (k % cols) * T,
+      y: ((k / cols) | 0) * T,
+      fu: r.fu,
+      fv: r.fv,
+      ru: r.ru,
+      rv: r.rv,
+    };
   });
   return { T, cols, rows, G, W: cols * T, H: rows * T, tiles };
 }
@@ -821,7 +921,10 @@ function atlasTex(parts, lay, key, srgb) {
   const cv =
       typeof OffscreenCanvas !== 'undefined'
         ? new OffscreenCanvas(lay.W, lay.H)
-        : Object.assign(document.createElement('canvas'), { width: lay.W, height: lay.H }),
+        : Object.assign(document.createElement('canvas'), {
+            width: lay.W,
+            height: lay.H,
+          }),
     g = cv.getContext('2d');
   g.fillStyle = key === 'normalMap' ? 'rgb(128,128,255)' : 'rgba(0,0,0,0)';
   g.fillRect(0, 0, lay.W, lay.H);
@@ -831,6 +934,11 @@ function atlasTex(parts, lay, key, srgb) {
       G = lay.G,
       S = lay.T - 2 * G;
     if (!im) continue;
+    // a tiled part: the texture repeated ru x rv times inside its tile (the image tiles seamlessly, as it did on the mesh)
+    const ru = t.ru || 1;
+    const rv = t.rv || 1;
+    const cw = S / ru;
+    const ch = S / rv;
     for (const [dx, dy] of [
       [-1, 0],
       [1, 0],
@@ -838,7 +946,15 @@ function atlasTex(parts, lay, key, srgb) {
       [0, 1],
       [0, 0],
     ])
-      g.drawImage(im, t.x + G + dx * G * 0.5, t.y + G + dy * G * 0.5, S, S);
+      for (let j = 0; j < rv; j++)
+        for (let i = 0; i < ru; i++)
+          g.drawImage(
+            im,
+            t.x + G + i * cw + dx * G * 0.5,
+            t.y + G + j * ch + dy * G * 0.5,
+            cw,
+            ch,
+          );
   } // the last draw is the real one
   const tex = new THREE.CanvasTexture(cv);
   tex.flipY = false;
@@ -863,9 +979,15 @@ function mergeParts(parts, fam, lay, maps, grade) {
       gr = grade[p.name] || [1, 1, 1, 1],
       A = new Float32Array(n * 3);
     const uv = new Float32Array(n * 2);
+    const fu = t.fu || 0;
+    const fv = t.fv || 0;
+    const ru = t.ru || 1;
+    const rv = t.rv || 1;
     for (let i = 0; i < n; i++) {
-      uv[i * 2] = (t.x + G + Math.min(1, Math.max(0, U.getX(i))) * S) / lay.W;
-      uv[i * 2 + 1] = (t.y + G + Math.min(1, Math.max(0, U.getY(i))) * S) / lay.H;
+      const u = (U.getX(i) - fu) / ru;
+      const v = (U.getY(i) - fv) / rv;
+      uv[i * 2] = (t.x + G + Math.min(1, Math.max(0, u)) * S) / lay.W;
+      uv[i * 2 + 1] = (t.y + G + Math.min(1, Math.max(0, v)) * S) / lay.H;
       A[i * 3] = gr[0];
       A[i * 3 + 1] = gr[1];
       A[i * 3 + 2] = gr[2];
@@ -890,21 +1012,64 @@ function mergeParts(parts, fam, lay, maps, grade) {
 }
 function planMerge(L0, fam, GR) {
   // which parts of a family can share an atlas (color map, no tiling, same normal-map presence, no bloom)
-  const ps = L0.parts.filter((p) => p.fam === fam && p.map?.image && !/bloom/i.test(p.name || ''));
+  // Nov 25: GPU-compressed (KTX2) maps have no pixels to draw into the canvas atlas; those parts keep their own
+  // compressed map (full resolution, a quarter of the memory of an atlas tile) and are not merged
+  const ps = L0.parts.filter(
+    (p) =>
+      p.fam === fam &&
+      p.map?.image &&
+      !p.map.isCompressedTexture &&
+      !p.normalMap?.isCompressedTexture &&
+      !/bloom/i.test(p.name || ''),
+  );
+  const rep = new Map();
   const ok = ps.filter((p) => {
     const [a, b] = uvRange(p.geometry);
-    return a > -0.002 && b < 1.002;
+    if (a > -0.002 && b < 1.002) return true;
+    if (!TILE_ON) return false;
+    // tiled: a few repeats, a repeating texture, and room for every repeat at the texture's own resolution
+    const r = uvRepeat(p.geometry);
+    const wraps =
+      p.map.wrapS === THREE.RepeatWrapping &&
+      p.map.wrapT === THREE.RepeatWrapping;
+    const fits =
+      Math.max(p.map.image.width * r.ru, p.map.image.height * r.rv) <= 2048;
+    if (!wraps || !fits || r.ru > TILE_MAX_REP || r.rv > TILE_MAX_REP)
+      return false;
+    if (p.normalMap && p.normalMap.wrapS !== THREE.RepeatWrapping) return false;
+    rep.set(p, r);
+    return true;
   });
   if (ok.length < 2) return null;
   const withN = ok.filter((p) => p.normalMap?.image),
-    use = withN.length >= ok.length / 2 ? withN : ok.filter((p) => !p.normalMap);
+    use =
+      withN.length >= ok.length / 2 ? withN : ok.filter((p) => !p.normalMap);
   if (use.length < 2) return null;
-  const lay = atlasLayout(use);
+  // keep the atlas within ATLAS_MAX: drop the tiled parts that need the biggest tiles until it fits
+  const needOf = (p) => {
+    const r = rep.get(p) || { ru: 1, rv: 1 };
+    return Math.max(p.map.image.width * r.ru, p.map.image.height * r.rv);
+  };
+  const tooBig = (list) => {
+    const T = Math.min(2048, Math.max(...list.map(needOf)));
+    return T * Math.ceil(Math.sqrt(list.length)) > ATLAS_MAX;
+  };
+  while (use.length > 2 && rep.size && tooBig(use)) {
+    const tiled = use.filter((p) => rep.has(p));
+    if (!tiled.length) break;
+    tiled.sort((a, b) => needOf(b) - needOf(a));
+    use.splice(use.indexOf(tiled[0]), 1);
+    rep.delete(tiled[0]);
+  }
+  if (use.length < 2) return null;
+  const lay = atlasLayout(use, rep);
   return {
     lay,
     maps: {
       map: atlasTex(use, lay, 'map', true),
-      normalMap: use[0].normalMap ? atlasTex(use, lay, 'normalMap', false) : null,
+      normalMap: use[0].normalMap
+        ? atlasTex(use, lay, 'normalMap', false)
+        : null,
     },
   };
 }
@@ -951,7 +1116,8 @@ async function buildOne(renderer, key, def, g0, g1) {
         const plan = planMerge(L0, fam, GR);
         if (!plan) continue; // one draw per family (r2-perf)
         L0.parts = mergeParts(L0.parts, fam, plan.lay, plan.maps, GR);
-        if (L1 !== L0) L1.parts = mergeParts(L1.parts, fam, plan.lay, plan.maps, GR);
+        if (L1 !== L0)
+          L1.parts = mergeParts(L1.parts, fam, plan.lay, plan.maps, GR);
         L0.lods = null;
         await yieldTask();
       } catch (e) {
@@ -968,7 +1134,8 @@ async function buildOne(renderer, key, def, g0, g1) {
   try {
     const bakeParts = L0.parts.map((p) => ({
       geometry: p.geometry,
-      material: vm(p.fam, p, { lean: 0, sway: 0, tint: 0, wear: 0, transl: 0 }).mat,
+      material: vm(p.fam, p, { lean: 0, sway: 0, tint: 0, wear: 0, transl: 0 })
+        .mat,
     }));
     const tb = performance.now();
     imp = bakeImpostor(
@@ -1000,7 +1167,10 @@ async function buildOne(renderer, key, def, g0, g1) {
     trunkLean: C.lean,
     lods: [L0.parts, L1.parts],
     imp,
-    tris: [L0.parts.reduce((a, p) => a + p.tris, 0), L1.parts.reduce((a, p) => a + p.tris, 0)],
+    tris: [
+      L0.parts.reduce((a, p) => a + p.tris, 0),
+      L1.parts.reduce((a, p) => a + p.tris, 0),
+    ],
     // materials for one set of LOD bands (fade vec4 per band); shared shader programs with every other library plant
     materials(f0, f1, fi, o = {}) {
       const base = {
@@ -1021,7 +1191,8 @@ async function buildOne(renderer, key, def, g0, g1) {
             fade: f,
             wear: p.fam === 'leaf' ? 0.35 : 0.25,
             jitter: p.fam === 'leaf' ? C.jitLeaf : C.jitBark,
-            barkDet: VEG_R2 && p.fam === 'bark' ? (def.cls === 'palm' ? 1 : 0.6) : 0,
+            barkDet:
+              VEG_R2 && p.fam === 'bark' ? (def.cls === 'palm' ? 1 : 0.6) : 0,
             ...base,
             bloom: /bloom/i.test(p.name || ''),
           });
@@ -1029,7 +1200,11 @@ async function buildOne(renderer, key, def, g0, g1) {
           m.mat.userData.vegCls = def.cls;
           return { geo: p.geometry, mat: m.mat, depth: m.depth, fam: p.fam };
         });
-      const out = { near: mk(L0.parts, f0), mid: f1 ? mk(L1.parts, f1) : [], imp: null };
+      const out = {
+        near: mk(L0.parts, f0),
+        mid: f1 ? mk(L1.parts, f1) : [],
+        imp: null,
+      };
       if (imp && fi) {
         const m = makeVegMaterial('imp', {
           map: imp.texture,
@@ -1070,7 +1245,10 @@ export function loadVegModels(
   ).then((list) => {
     const o = Object.fromEntries(list.filter(([, m]) => m));
     for (const [a, k] of Object.entries(LEGACY)) if (o[k] && !o[a]) o[a] = o[k];
-    (globalThis.__vegLoad ||= []).push({ n: want.length, ms: Math.round(performance.now() - t0) });
+    (globalThis.__vegLoad ||= []).push({
+      n: want.length,
+      ms: Math.round(performance.now() - t0),
+    });
     return o;
   });
 }

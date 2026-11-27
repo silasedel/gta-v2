@@ -35,13 +35,40 @@ export const A2C_R2_GLSL = `#ifdef USE_ALPHATEST
 export const RENDER_R2_DEFAULT = true; // on since Nov 17 15:00 (abl1 / ab3: 0 console errors with ?render2=1, deck frame-to-frame noise half of the old TAA, no ghost doubles, crisp moving cars)
 export const RENDER_R2_PAGE = (() => {
   const q = typeof location !== 'undefined' ? location.search : '';
-  return /[?&]render2=1\b/.test(q) ? true : /[?&]render2=0\b/.test(q) ? false : RENDER_R2_DEFAULT;
+  return /[?&]render2=1\b/.test(q)
+    ? true
+    : /[?&]render2=0\b/.test(q)
+      ? false
+      : RENDER_R2_DEFAULT;
 })();
 // Same, plus a small per-frame offset on fractional coverage only (needs uFrameN and IGN_R2_GLSL's psIgnT). Far fronds
 // whose mip-averaged alpha sits near the threshold over whole areas still get fractional coverage, which the GPU turns into
 // a fixed checkerboard at 2x MSAA; the offset changes which samples are covered each frame, so the TAA history averages
 // it to the true coverage. Solid (coverage 1) and empty texels are untouched.
-export const A2C_R2T_GLSL = A2C_R2_GLSL; // (kept for the vegetation import; the binary edge needs no per-frame offset)
+// Soft alpha edges (render track, Nov 20, user: "dotted / pixelated foliage"). The binary coverage above cut every leaf
+// edge on a hard 1080p pixel step, which the 1.6x upscale and RCAS turned into stair-steps and dots. Here the alpha test
+// threshold is jittered per pixel and per frame across the edge band (about 1.5 texel footprints of the alpha gradient):
+// each frame is still binary (no fixed MSAA checkerboard), but over the TAA history every edge pixel converges to its true
+// partial coverage, a soft anti-aliased edge. Needs uFrameN and uRenderR2. ?a2c=0 = the binary edge.
+export const A2C_SOFT = !(
+  typeof location !== 'undefined' && /[?&]a2c=0\b/.test(location.search)
+);
+const A2C_SOFT_GLSL = `#ifdef USE_ALPHATEST
+	#ifdef ALPHA_TO_COVERAGE
+	if ( uRenderR2 > 0.5 ) {
+		float psBand = clamp( fwidth( diffuseColor.a ) * 1.5, 0.02, 0.35 );
+		float psN = fract( fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) ) + 0.61803399 * uFrameN );
+		diffuseColor.a = step( alphaTest + ( psN - 0.5 ) * psBand, diffuseColor.a );
+	} else {
+		float psW = fwidth( diffuseColor.a );
+		diffuseColor.a = smoothstep( alphaTest, alphaTest + psW, diffuseColor.a );
+	}
+	if ( diffuseColor.a == 0.0 ) discard;
+	#else
+	if ( diffuseColor.a < alphaTest ) discard;
+	#endif
+#endif`;
+export const A2C_R2T_GLSL = A2C_SOFT ? A2C_SOFT_GLSL : A2C_R2_GLSL; // vegetation (has uFrameN)
 // r2-render: the third-person camera's focus (player chest, world m), set by post.js each frame. Foliage between the
 // camera and the focus, or within ~1.3 m of the camera, fades out by coverage (vegetation/materials.js).
 export const CAM_FOCUS = { value: new Float32Array([0, -1e5, 0]) };

@@ -84,7 +84,8 @@ export const MIAMI_BOUNDARY = chaikin(RAW, 2);
 
 export function boundaryFor(city) {
   if (!city) return null;
-  if (Array.isArray(city.mapBoundary) && city.mapBoundary.length > 2) return city.mapBoundary;
+  if (Array.isArray(city.mapBoundary) && city.mapBoundary.length > 2)
+    return city.mapBoundary;
   // V2: the whole traced island is playable, so there is no off-limits ring around real Miami
   if (city.mapLayers?.realRect || city.mapLayers?.cover) return null;
   const b = city.bounds,
@@ -101,7 +102,8 @@ export function pointInRing(ring, x, z) {
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
     const [xi, zi] = ring[i],
       [xj, zj] = ring[j];
-    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) inside = !inside;
+    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi)
+      inside = !inside;
   }
   return inside;
 }
@@ -117,4 +119,29 @@ export function ringBounds(ring) {
     if (z > maxZ) maxZ = z;
   }
   return { minX, maxX, minZ, maxZ };
+}
+
+// Nov 25 (user: "on the map it's an island but it's not there in real life"): a land polygon of the map data that the
+// world draws as open water (its ground raster says water everywhere inside it: Florida Bay had banana-shaped islands
+// 90-190 m long on the map over a sandbar of 20-30 m, or nothing). Up to 7 x 7 points of the polygon's box that fall
+// inside its outline are tested with the world's isWater; true when at least four were tested and none is land.
+// Polygons over 600 m are not tested (the coasts and the keys themselves).
+export function noLandInWorld(rings, bb, isWater) {
+  if (!isWater || !rings || !rings.length) return false;
+  const w = bb[2] - bb[0];
+  const h = bb[3] - bb[1];
+  if (w > 600 || h > 600) return false;
+  const N = 7;
+  let tested = 0;
+  for (let i = 0; i < N; i++) {
+    for (let j = 0; j < N; j++) {
+      const x = bb[0] + ((i + 0.5) / N) * w;
+      const z = bb[1] + ((j + 0.5) / N) * h;
+      // holes count as inside: the world can draw solid land where the map data has a lagoon
+      if (!pointInRing(rings[0], x, z)) continue;
+      tested++;
+      if (!isWater(x, z)) return false;
+    }
+  }
+  return tested >= 4;
 }

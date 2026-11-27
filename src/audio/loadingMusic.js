@@ -18,7 +18,9 @@ let buf = null,
   who = null;
 // the first loading screen runs before game.audio exists: use a private AudioContext until then (and keep using the one that started the loop)
 const getCtx = (game) =>
-  game?.audio?.ctx || own || (own = new (window.AudioContext || window.webkitAudioContext)());
+  game?.audio?.ctx ||
+  own ||
+  (own = new (window.AudioContext || window.webkitAudioContext)());
 let usedCtx = null;
 // mute button (src/ui/menu/musicMute.js, user Nov 19): not muted by default, remembered on this device
 const LS_MUTE = 'southline.menuMusicMuted';
@@ -71,7 +73,10 @@ function preload(ctx) {
       });
   return pending;
 }
-export async function start(game, { gain = 1.1, settings = null, owner = 'front' } = {}) {
+export async function start(
+  game,
+  { gain = 1.1, settings = null, owner = 'front' } = {},
+) {
   if (src) {
     who = owner;
     return;
@@ -83,7 +88,8 @@ export async function start(game, { gain = 1.1, settings = null, owner = 'front'
     return;
   }
   if (!ctx) return;
-  if (typeof location !== 'undefined' && /[?&]mute=1\b/.test(location.search)) return;
+  if (typeof location !== 'undefined' && /[?&]mute=1\b/.test(location.search))
+    return;
   try {
     if ((settings || game.settings)?.get?.('menuMusic') === false) return;
   } catch (e) {
@@ -121,7 +127,8 @@ export async function start(game, { gain = 1.1, settings = null, owner = 'front'
       } catch (e) {
         /* */
       }
-      if (ctx.state === 'running') for (const k of KEYS) window.removeEventListener(k, go, true);
+      if (ctx.state === 'running')
+        for (const k of KEYS) window.removeEventListener(k, go, true);
     };
     for (const k of KEYS) window.addEventListener(k, go, true);
   }
@@ -134,7 +141,11 @@ export function setVolume(game, settings) {
   const ctx = usedCtx;
   if (!src || !g || !ctx) return;
   try {
-    g.gain.setTargetAtTime(baseGain * vol(game, settings), ctx.currentTime, 0.08);
+    g.gain.setTargetAtTime(
+      baseGain * vol(game, settings),
+      ctx.currentTime,
+      0.08,
+    );
   } catch (e) {
     /* */
   }

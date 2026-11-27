@@ -31,24 +31,37 @@ function craneGeometry() {
     for (const sg of [-1, 1])
       b.addGeometry(BOX, m4(lx, 28, -1, 0, 0.7, dl, 0.7, sg * aSide, 0), white);
   for (const lz of [-10, 8])
-    for (const sg of [-1, 1]) b.addGeometry(BOX, m4(0, 28, lz, 0, 0.7, dl, 0.7, 0, sg * aEnd), red);
-  for (const lx of [-9, 9]) b.addGeometry(BOX, m4(lx, 0.6, -1, 0, 2.2, 1.2, 22), grey); // sill beams over the rail bogies
-  for (let z = -24; z < 54; z += 6) b.addGeometry(BOX, m4(0, 46.5, z, 0, 3.4, 0.25, 0.25), white); // boom cross-ties
+    for (const sg of [-1, 1])
+      b.addGeometry(BOX, m4(0, 28, lz, 0, 0.7, dl, 0.7, 0, sg * aEnd), red);
+  for (const lx of [-9, 9])
+    b.addGeometry(BOX, m4(lx, 0.6, -1, 0, 2.2, 1.2, 22), grey); // sill beams over the rail bogies
+  for (let z = -24; z < 54; z += 6)
+    b.addGeometry(BOX, m4(0, 46.5, z, 0, 3.4, 0.25, 0.25), white); // boom cross-ties
   for (const lx of [-9, 9])
     for (const lz of [-10, 8])
-      b.addGeometry(BOX, m4(lx, 22.5, lz, 0, 1.4, 45, 1.4), (lx + lz) % 2 ? red : white);
-  for (const lz of [-10, 8]) b.addGeometry(BOX, m4(0, 44, lz, 0, 19.4, 1.6, 1.6), red);
+      b.addGeometry(
+        BOX,
+        m4(lx, 22.5, lz, 0, 1.4, 45, 1.4),
+        (lx + lz) % 2 ? red : white,
+      );
+  for (const lz of [-10, 8])
+    b.addGeometry(BOX, m4(0, 44, lz, 0, 19.4, 1.6, 1.6), red);
   for (const lx of [-9, 9]) {
     b.addGeometry(BOX, m4(lx, 44, -1, 0, 1.6, 1.6, 19.6), red);
     b.addGeometry(BOX, m4(lx, 12, -1, 0, 1.0, 1.0, 18), white);
   }
-  for (const lx of [-1.6, 1.6]) b.addGeometry(BOX, m4(lx, 46.5, 15, 0, 0.9, 2.2, 82), white); // boom girders (z -26 .. +56)
+  for (const lx of [-1.6, 1.6])
+    b.addGeometry(BOX, m4(lx, 46.5, 15, 0, 0.9, 2.2, 82), white); // boom girders (z -26 .. +56)
   b.addGeometry(BOX, m4(0, 49.5, -6, 0, 8, 5, 10), white); // machinery house
   b.addGeometry(BOX, m4(0, 52.2, -6, 0, 8.2, 0.4, 10.2), red);
   b.addGeometry(BOX, m4(0, 45.8, 30, 0, 4.2, 3, 6), grey); // trolley
   b.addGeometry(BOX, m4(0, 38, 30, 0, 3, 1, 12.5), dark); // spreader
   for (const lx of [-3.5, 3.5])
-    b.addGeometry(BOX, m4(lx * 0.5, 55, -8, 0, 0.8, 18, 0.8, 0, lx > 0 ? -0.2 : 0.2), red); // A-frame
+    b.addGeometry(
+      BOX,
+      m4(lx * 0.5, 55, -8, 0, 0.8, 18, 0.8, 0, lx > 0 ? -0.2 : 0.2),
+      red,
+    ); // A-frame
   // forestays from the apex to the boom tip, backstays to the tail
   const apex = new THREE.Vector3(0, 63.5, -8);
   for (const [tz, ty] of [
@@ -87,7 +100,10 @@ export function buildPort({ data, M, F, root, world, RAPIER }) {
   const port = (x, z) => data.zoneAt(x, z) === 'port';
   const DIRS = [];
   for (let k = 0; k < 16; k++)
-    DIRS.push([Math.sin((k / 16) * Math.PI * 2), Math.cos((k / 16) * Math.PI * 2)]);
+    DIRS.push([
+      Math.sin((k / 16) * Math.PI * 2),
+      Math.cos((k / 16) * Math.PI * 2),
+    ]);
   const waterDir = (x, z, dist) => {
     let best = null;
     for (const [dx, dz] of DIRS) {
@@ -110,7 +126,8 @@ export function buildPort({ data, M, F, root, world, RAPIER }) {
     const [i, j] = k.split('_').map(Number),
       t = data.getTile(i, j);
     if (!t) continue;
-    for (const b of t.buildings) if (/cruise/.test(String(b.kind))) terminals.push(b);
+    for (const b of t.buildings)
+      if (/cruise/.test(String(b.kind))) terminals.push(b);
   }
   // ---- cruise ships: berth on open water beside each terminal, hull parallel to the quay ----
   const ships = [],
@@ -131,14 +148,17 @@ export function buildPort({ data, M, F, root, world, RAPIER }) {
       cz = term.cz + dz * (found.s + 26);
     let ok = true;
     for (let u = -140; u <= 140; u += 20)
-      for (const w of [-14, 14]) if (isLand(cx + ax * u + dx * w, cz + az * u + dz * w)) ok = false;
+      for (const w of [-14, 14])
+        if (isLand(cx + ax * u + dx * w, cz + az * u + dz * w)) ok = false;
     if (!ok) {
       cx += dx * 30;
       cz += dz * 30;
       ok = true;
-      for (let u = -140; u <= 140; u += 20) if (isLand(cx + ax * u, cz + az * u)) ok = false;
+      for (let u = -140; u <= 140; u += 20)
+        if (isLand(cx + ax * u, cz + az * u)) ok = false;
     }
-    if (!ok || ships.some((s2) => Math.hypot(s2.x - cx, s2.z - cz) < 200)) continue;
+    if (!ok || ships.some((s2) => Math.hypot(s2.x - cx, s2.z - cz) < 200))
+      continue;
     ships.push({ x: cx, z: cz, yaw: Math.atan2(ax, az) });
   }
   const trim = new Batch(),
@@ -147,7 +167,11 @@ export function buildPort({ data, M, F, root, world, RAPIER }) {
   for (const sh of ships) {
     const fw = [Math.sin(sh.yaw), Math.cos(sh.yaw)],
       sd = [fw[1], -fw[0]];
-    const at = (f, s2, y) => [sh.x + fw[0] * f + sd[0] * s2, y, sh.z + fw[1] * f + sd[1] * s2];
+    const at = (f, s2, y) => [
+      sh.x + fw[0] * f + sd[0] * s2,
+      y,
+      sh.z + fw[1] * f + sd[1] * s2,
+    ];
     const BOX = new THREE.BoxGeometry(1, 1, 1);
     let p = at(0, 0, 2);
     trim.addGeometry(BOX, m4(p[0], p[1], p[2], sh.yaw, 36, 14, 270), 0x1d3557);
@@ -181,20 +205,30 @@ export function buildPort({ data, M, F, root, world, RAPIER }) {
       );
       if (tier === 6) {
         const top = at(-12 - tier * 3, 0, y0 + 3.45);
-        trim.addGeometry(BOX, m4(top[0], top[1], top[2], sh.yaw, w2, 0.1, l2), 0x9fb8c0);
+        trim.addGeometry(
+          BOX,
+          m4(top[0], top[1], top[2], sh.yaw, w2, 0.1, l2),
+          0x9fb8c0,
+        );
       }
     }
     p = at(-80, 0, 40);
     trim.addGeometry(BOX, m4(p[0], p[1], p[2], sh.yaw, 10, 12, 18), 0x1d3557);
     p = at(-80, 0, 47);
-    trim.addGeometry(BOX, m4(p[0], p[1], p[2], sh.yaw, 10.2, 2, 18.2), 0xd62828);
+    trim.addGeometry(
+      BOX,
+      m4(p[0], p[1], p[2], sh.yaw, 10.2, 2, 18.2),
+      0xd62828,
+    );
     // deck lights (neon strip along the top tier) and the hull's colliders
     const strip = rectPts(0, 0, 33, 232).map(([a, b]) => [
       sh.x + sd[0] * a + fw[0] * (b - 12),
       sh.z + sd[1] * a + fw[1] * (b - 12),
     ]);
     wallStrip(neon, strip, 11.9, 12.1, 10, 10, new THREE.Color(0x9fdcff));
-    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, sh.yaw, 0));
+    const q = new THREE.Quaternion().setFromEuler(
+      new THREE.Euler(0, sh.yaw, 0),
+    );
     shipColl.push(
       world.createCollider(
         RAPIER.ColliderDesc.cuboid(18, 8, 140)
@@ -228,13 +262,25 @@ export function buildPort({ data, M, F, root, world, RAPIER }) {
       // straight quay check: land continues ±40 m along the quay
       const ax = wd[1],
         az = -wd[0];
-      if (!isLand(x + ax * 40, z + az * 40) || !isLand(x - ax * 40, z - az * 40)) continue;
-      cranes.push({ x: x - wd[0] * 6, z: z - wd[1] * 6, ry: Math.atan2(wd[0], wd[1]) });
+      if (
+        !isLand(x + ax * 40, z + az * 40) ||
+        !isLand(x - ax * 40, z - az * 40)
+      )
+        continue;
+      cranes.push({
+        x: x - wd[0] * 6,
+        z: z - wd[1] * 6,
+        ry: Math.atan2(wd[0], wd[1]),
+      });
       if (cranes.length >= 14) break scan;
     }
   if (cranes.length) {
     const cg = craneGeometry(),
-      mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.4 });
+      mat = new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: 0.5,
+        metalness: 0.4,
+      });
     if (M.propify) M.propify(mat, 'rustPaint');
     const im = new THREE.InstancedMesh(cg, mat, cranes.length),
       d = new THREE.Object3D();

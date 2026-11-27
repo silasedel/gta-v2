@@ -8,7 +8,9 @@ const waiting = new Map();
 function getWorker() {
   if (worker || workerDead) return worker;
   try {
-    worker = new Worker(new URL('./bakeWorker.js', import.meta.url), { type: 'module' });
+    worker = new Worker(new URL('./bakeWorker.js', import.meta.url), {
+      type: 'module',
+    });
     worker.onmessage = (e) => {
       const w = waiting.get(e.data.id);
       if (!w) return;
@@ -17,7 +19,10 @@ function getWorker() {
       else w.resolve([e.data.bk0, e.data.bk1, e.data.bk2]);
     };
     worker.onerror = (e) => {
-      console.warn('[interiors] bake worker failed, baking on the main thread', e.message || e);
+      console.warn(
+        '[interiors] bake worker failed, baking on the main thread',
+        e.message || e,
+      );
       workerDead = true;
       worker = null;
       for (const w of waiting.values()) w.reject(new Error('worker'));

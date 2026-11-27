@@ -10,6 +10,7 @@
 // Every footprint (shop, plaza, awning reach, lamp, bench, planter, tree crown) goes through one footprint index and is
 // rejected if it overlaps a road, water, a map building that stays, or anything already placed.
 import { buildShop, KINDS, BODY, hex, signAtlas } from './shops.js';
+import { reserved } from '../../reserve.js';
 
 // trunk-following tree colliders (src/vehicles/physics/trunks.js) are on unless ?trunks=0
 const TRUNK_COLLIDERS = !/[?&]trunks=0/.test(globalThis.location?.search || '');
@@ -70,6 +71,34 @@ const WIDTH = {
   marina: [9, 10],
 };
 const DEPTH = { motel: 9, church: 16, school: 14, hardware: 16, diner: 12 };
+// Keys strip towns (town.strip, Nov 20 Marathon pass): sun-faded Keys pastels for the stucco, and strip-plaza tenants
+const KEYS_PASTEL = [
+  '#9fd3c7',
+  '#f4b6a6',
+  '#a9c8e8',
+  '#f3d98b',
+  '#c9b6e4',
+  '#f7c9a9',
+  '#b9e0b0',
+  '#f2a7b8',
+  '#e9e4c9',
+  '#8fc1d4',
+];
+const STRIP_K = [
+  'laundry',
+  'pharmacy',
+  'bait',
+  'barber',
+  'realty',
+  'diner',
+  'icecream',
+  'seafood',
+];
+const STRIP_LOT = 24; // parking: stall row 5.5 + aisle 7 + stall row 5.5 + planted strip 6
+const STRIP_UNIT = 10.5;
+const STRIP_DEPTH = 12;
+// the gas station model's half extents (public/assets/models/buildings/gas_station.glb, bldmodels LIB.gas_station)
+const GAS = { hw: 24.2, hd: 13.0 };
 const NAME = {
   cafe: ['%T Coffee House', 'Morning Tide Cafe', 'The Driftwood Cafe'],
   pharmacy: ['%T Drug Co.', 'Harborview Pharmacy'],
@@ -209,7 +238,7 @@ export function planTown(town, env) {
   const rg = D.roadGraph,
     cx = town.x,
     cz = town.z,
-    R = Math.min(330, Math.max(180, (town.r || 600) * 0.4));
+    R = town.R || Math.min(330, Math.max(180, (town.r || 600) * 0.4));
   let s = (Math.abs(Math.round(cx * 7 + cz * 13)) * 2654435761) >>> 0 || 1;
   const r = () => {
     s ^= s << 13;
@@ -220,35 +249,47 @@ export function planTown(town, env) {
     return s / 4294967296;
   };
   // ---- main street ----
-  const score = new Map();
-  for (const e of rg.edges) {
-    if (e.elevated || e.bridge || /service|footway|path|track|motorway/.test(e.kind || ''))
-      continue;
-    let len = 0;
-    for (let i = 0; i < e.pts.length - 1; i++) {
-      const a = e.pts[i],
-        b = e.pts[i + 1],
-        mx = (a[0] + b[0]) / 2,
-        mz = (a[1] + b[1]) / 2;
-      if (Math.hypot(mx - cx, mz - cz) < R) len += Math.hypot(b[0] - a[0], b[1] - a[1]);
+  // Nov 20 (Marathon had no town): an "elevated" edge is one with a height profile, and Marathon's only street
+  // (County Road 833) carries one because it starts on a bridge ramp 500 m west of the town. When no plain street
+  // qualifies, the at-grade segments of such edges count too (the same 0.25 m deck rule as the city's
+  // groundHeightAt); towns that already had a main street keep exactly the plan they had.
+  const atGrade = (e, i) => !e.y || (e.y[i] <= 0.25 && e.y[i + 1] <= 0.25);
+  function findMain(allowRamps) {
+    const score = new Map();
+    for (const e of rg.edges) {
+      if (e.bridge || /service|footway|path|track|motorway/.test(e.kind || ''))
+        continue;
+      if (e.elevated && !allowRamps) continue;
+      let len = 0;
+      for (let i = 0; i < e.pts.length - 1; i++) {
+        if (e.elevated && !atGrade(e, i)) continue;
+        const a = e.pts[i],
+          b = e.pts[i + 1],
+          mx = (a[0] + b[0]) / 2,
+          mz = (a[1] + b[1]) / 2;
+        if (Math.hypot(mx - cx, mz - cz) < R)
+          len += Math.hypot(b[0] - a[0], b[1] - a[1]);
+      }
+      if (len < 10) continue;
+      const key = e.name || 'edge:' + e.id,
+        o = score.get(key) || { len: 0, rank: 0, edges: [] };
+      o.len += len;
+      o.rank = Math.max(o.rank, RANK[e.kind] || 1);
+      o.edges.push(e);
+      score.set(key, o);
     }
-    if (len < 10) continue;
-    const key = e.name || 'edge:' + e.id,
-      o = score.get(key) || { len: 0, rank: 0, edges: [] };
-    o.len += len;
-    o.rank = Math.max(o.rank, RANK[e.kind] || 1);
-    o.edges.push(e);
-    score.set(key, o);
-  }
-  let main = null,
-    best = 0;
-  for (const [k, o] of score) {
-    const v = o.len * (1 + o.rank * 0.6);
-    if (v > best) {
-      best = v;
-      main = { name: k, ...o };
+    let found = null,
+      best = 0;
+    for (const [k, o] of score) {
+      const v = o.len * (1 + o.rank * 0.6);
+      if (v > best) {
+        best = v;
+        found = { name: k, ...o };
+      }
     }
+    return found;
   }
+  const main = findMain(false) || findMain(true);
   if (!main) return null;
   // ---- footprint index (grid of oriented rectangles) ----
   const G = 8,
@@ -262,7 +303,10 @@ export function planTown(town, env) {
       [1, -1],
       [1, 1],
       [-1, 1],
-    ].map(([a, b]) => [q.x + c * a * q.hw + sn * b * q.hd, q.z - sn * a * q.hw + c * b * q.hd]);
+    ].map(([a, b]) => [
+      q.x + c * a * q.hw + sn * b * q.hd,
+      q.z - sn * a * q.hw + c * b * q.hd,
+    ]);
   };
   const inRect = (q, x, z, pad = 0) => {
     const dx = x - q.x,
@@ -292,11 +336,22 @@ export function planTown(town, env) {
       z1 = Math.max(z1, z);
     }
     for (let i = Math.floor(x0 / G); i <= Math.floor(x1 / G); i++)
-      for (let j = Math.floor(z0 / G); j <= Math.floor(z1 / G); j++) out.push(i * 100003 + j);
+      for (let j = Math.floor(z0 / G); j <= Math.floor(z1 / G); j++)
+        out.push(i * 100003 + j);
     return out;
   };
   const free = (q, o = {}) => {
-    for (const k of cellsOf(q)) for (const p of grid.get(k) || []) if (overlaps(q, p)) return false;
+    for (const k of cellsOf(q))
+      for (const p of grid.get(k) || []) if (overlaps(q, p)) return false;
+    // street trees stay off ground claimed through game.reserve before the town plans (the respawn hospitals and
+    // stations, police track): a palm in front of their doors
+    if (
+      q.kind === 'grate' &&
+      reserved
+        .hit({ x: q.x, z: q.z, hw: q.hw, hd: q.hd, ry: q.ry || 0 }, 0.3)
+        ?.tag?.startsWith('civic:')
+    )
+      return false;
     // sample the rectangle: no road surface (except where allowed), no water, no kept map building
     const nu = Math.max(2, Math.ceil(q.hw / 1.5)),
       nv = Math.max(2, Math.ceil(q.hd / 1.5)),
@@ -341,7 +396,8 @@ export function planTown(town, env) {
       const deg = n.edges?.length ?? 0;
       if (deg >= 3 && Math.hypot(n.x - cx, n.z - cz) < R + 20) nodes.push(n);
     }
-  const nearJunction = (x, z, pad) => nodes.some((n) => Math.hypot(n.x - x, n.z - z) < pad);
+  const nearJunction = (x, z, pad) =>
+    nodes.some((n) => Math.hypot(n.x - x, n.z - z) < pad);
   // ---- frontage walk ----
   const out = {
     name: town.name,
@@ -356,7 +412,10 @@ export function planTown(town, env) {
   };
   // the city already draws sidewalks (edge sidewalk width) and zebra crossings at junctions: use its width, draw ours only where it has none
   const cityWalk = main.edges.some((e) => (e.sidewalk || 0) > 0),
-    sideW = Math.max(2.4, Math.min(4, main.edges.find((e) => e.sidewalk > 0)?.sidewalk || 3.2));
+    sideW = Math.max(
+      2.4,
+      Math.min(4, main.edges.find((e) => e.sidewalk > 0)?.sidewalk || 3.2),
+    );
   const frontage = [];
   for (const e of main.edges) {
     const hw = (e.width || 7) / 2;
@@ -365,6 +424,7 @@ export function planTown(town, env) {
         b = e.pts[i + 1],
         L = Math.hypot(b[0] - a[0], b[1] - a[1]);
       if (L < 1) continue;
+      if (e.elevated && !atGrade(e, i)) continue;
       const tx = (b[0] - a[0]) / L,
         tz = (b[1] - a[1]) / L;
       for (let t = 0; t < L; t += 2) {
@@ -376,7 +436,9 @@ export function planTown(town, env) {
     }
   }
   if (!frontage.length) return null;
-  frontage.sort((p, q) => Math.hypot(p.x - cx, p.z - cz) - Math.hypot(q.x - cx, q.z - cz));
+  frontage.sort(
+    (p, q) => Math.hypot(p.x - cx, p.z - cz) - Math.hypot(q.x - cx, q.z - cz),
+  );
   // sidewalks (both sides, gaps at junctions) and crosswalks
   if (!cityWalk)
     for (const f of frontage)
@@ -441,6 +503,30 @@ export function planTown(town, env) {
       break;
     }
   }
+  // gas station (towns with town.gas): the user's canopy station model (48.4 x 26 m, its +Z on the street) on the
+  // outermost free frontage, placed before the shops so the row closes around it; drawn and fueled by towns.v2.js
+  if (town.gas)
+    for (const f of frontage.slice().reverse()) {
+      if (out.gas) break;
+      for (const side of [1, -1]) {
+        if (nearJunction(f.x, f.z, f.hw + 30)) continue;
+        const nx = -f.tz * side,
+          nz = f.tx * side,
+          o = f.hw + sideW + 0.6 + GAS.hd;
+        const q = {
+          x: f.x + nx * o,
+          z: f.z + nz * o,
+          ry: Math.atan2(-nx, -nz),
+          hw: GAS.hw + 0.8,
+          hd: GAS.hd + 0.6,
+          kind: 'gas',
+        };
+        if (!free(q)) continue;
+        out.gas = add(q);
+        out.gas.y = groundAt(q.x, q.z);
+        break;
+      }
+    }
   // shops: walk outward from the center on each side; program order gives the anchors first
   let pi = 0;
   const used = new Set(),
@@ -502,7 +588,11 @@ export function planTown(town, env) {
         (k2 * 3 + kind.length) % 6
       ],
     }; // mid-tone room walls (the glass shows them)
-    sh.stories = KINDS[kind].stories[(k2 + (sh.seed & 1)) % KINDS[kind].stories.length];
+    if (town.strip)
+      sh.colors.body = hex(KEYS_PASTEL[(k2 * 7 + 3) % KEYS_PASTEL.length]);
+    sh.grime = town.grime || 0;
+    sh.stories =
+      KINDS[kind].stories[(k2 + (sh.seed & 1)) % KINDS[kind].stories.length];
     sh.name = pickName(town.name, short, kind, k2);
     usedNames.add(sh.name);
     // facade by rule: working shops on the water get board and batten with a false front, the bank stone, the quarter
@@ -522,7 +612,8 @@ export function planTown(town, env) {
       fac = FACADES[(FACADES.indexOf(fac) + 1) % FACADES.length];
     sh.facade = fac;
     sh.paintedBrick = fac === 'brick' && (sh.seed & 4) !== 0 && !quarter;
-    sh.cornice = fac === 'batten' ? 'false' : CORN[(sh.seed >>> 7) % CORN.length];
+    sh.cornice =
+      fac === 'batten' ? 'false' : CORN[(sh.seed >>> 7) % CORN.length];
     if (prev && prev.cornice === sh.cornice && sh.cornice !== 'false')
       sh.cornice = CORN[(CORN.indexOf(sh.cornice) + 1) % CORN.length];
     sh.stoneBase = quarter || (fac === 'stucco' && (sh.seed & 8) !== 0);
@@ -557,6 +648,106 @@ export function planTown(town, env) {
     }
     return n;
   };
+  // strip plazas (town.strip = how many): a row of one-story units (or the user's strip diner model) set back behind a
+  // parking lot with a curb cut to the street; placed before the main-street shops, from the outer frontage inward
+  out.lots = [];
+  out.models = [];
+  out.cuts = [];
+  const stripShops = [];
+  if (town.strip)
+    for (let pi = 0; pi < town.strip; pi++) {
+      const units = pi === 1 ? 0 : pi === 2 ? 3 : 4;
+      const W = units ? units * STRIP_UNIT : 32.5;
+      const SD = units ? STRIP_DEPTH : 11.8;
+      let done = false;
+      const walk = frontage.slice().reverse();
+      for (let fi = (pi * 37) % 23; fi < walk.length && !done; fi += 3) {
+        const f = walk[fi];
+        for (const side of pi % 2 ? [-1, 1] : [1, -1]) {
+          if (nearJunction(f.x, f.z, f.hw + W / 2 + 4)) continue;
+          const nx = -f.tz * side,
+            nz = f.tx * side,
+            o0 = f.hw + sideW + 0.3,
+            ry = Math.atan2(-nx, -nz);
+          const whole = {
+            x: f.x + nx * (o0 + (STRIP_LOT + SD) / 2),
+            z: f.z + nz * (o0 + (STRIP_LOT + SD) / 2),
+            ry,
+            hw: W / 2 + 1.5,
+            hd: (STRIP_LOT + SD) / 2 + 0.6,
+            kind: 'strip',
+          };
+          if (!free(whole)) continue;
+          add(whole);
+          const lot = {
+            x: f.x + nx * (o0 + STRIP_LOT / 2),
+            z: f.z + nz * (o0 + STRIP_LOT / 2),
+            ry,
+            hw: W / 2,
+            hd: STRIP_LOT / 2,
+            nx,
+            nz,
+            tx: f.tx,
+            tz: f.tz,
+            curb: {
+              x: f.x + nx * (f.hw + sideW / 2),
+              z: f.z + nz * (f.hw + sideW / 2),
+            },
+            plaza: pi,
+          };
+          lot.y = groundAt(lot.x, lot.z);
+          out.lots.push(lot);
+          // the curb cut keeps the sidewalk free of palms, lamps and benches
+          out.cuts.push(
+            add({
+              x: lot.curb.x,
+              z: lot.curb.z,
+              ry,
+              hw: 4,
+              hd: sideW / 2 + 0.2,
+              kind: 'cut',
+            }),
+          );
+          const rx = f.x + nx * (o0 + STRIP_LOT + SD / 2),
+            rz = f.z + nz * (o0 + STRIP_LOT + SD / 2);
+          if (!units)
+            out.models.push({
+              name: 'strip_diner',
+              x: rx,
+              z: rz,
+              y: groundAt(rx, rz),
+              ry,
+            });
+          const col = KEYS_PASTEL[(pi * 2) % KEYS_PASTEL.length]; // mint, (diner), sky blue
+          for (let u = 0; u < units; u++) {
+            const t = (u - (units - 1) / 2) * STRIP_UNIT,
+              kind = STRIP_K[(pi * 3 + u) % STRIP_K.length];
+            const sh = {
+              x: rx + f.tx * t,
+              z: rz + f.tz * t,
+              ry,
+              hw: STRIP_UNIT / 2,
+              hd: SD / 2,
+              w: STRIP_UNIT - 0.2,
+              d: SD,
+              side,
+              f: { ...f, x: f.x + f.tx * t, z: f.z + f.tz * t },
+              kind,
+            };
+            if (finishShop(sh, kind, false)) {
+              sh.stories = 1;
+              sh.strip = pi;
+              sh.colors.body = hex(col);
+              sh.facade = 'stucco';
+              sh.balcony = false;
+              stripShops.push(sh);
+            }
+          }
+          done = true;
+          break;
+        }
+      }
+    }
   placeRow(
     frontage,
     seq.filter((k) => k !== 'marina' || town.coast !== false),
@@ -690,7 +881,13 @@ export function planTown(town, env) {
     };
     const sideU = (sh.seed & 2 ? 1 : -1) * (sh.w / 2 - 1.2),
       b = at(sideU, 1.3),
-      bq = { ...b, ry: Math.atan2(-nx, -nz) + Math.PI, hw: 0.85, hd: 0.35, kind: 'bench' };
+      bq = {
+        ...b,
+        ry: Math.atan2(-nx, -nz) + Math.PI,
+        hw: 0.85,
+        hd: 0.35,
+        kind: 'bench',
+      };
     if (free(bq, { roadPad: 0.6 })) {
       add(bq);
       out.furniture.push({ ...bq, y: groundAt(bq.x, bq.z) });
@@ -713,7 +910,11 @@ export function planTown(town, env) {
           tq = { ...t, ry: 0, hw: 0.8, hd: 0.8, kind: 'bistro' };
         if (free(tq, { roadPad: 0.6 })) {
           add(tq);
-          out.furniture.push({ ...tq, y: groundAt(tq.x, tq.z), color: sh.colors.awn });
+          out.furniture.push({
+            ...tq,
+            y: groundAt(tq.x, tq.z),
+            color: sh.colors.awn,
+          });
         }
       }
   }
@@ -731,7 +932,14 @@ export function planTown(town, env) {
           x = f.x + nx * (f.hw + 0.95),
           z = f.z + nz * (f.hw + 0.95);
         if (lampsXZ.some((l) => Math.hypot(l.x - x, l.z - z) < 3.6)) continue; // the lamp head stays clear of a palm crown at 3.6 m
-        const q = { x, z, ry: Math.atan2(f.tx, f.tz), hw: 0.7, hd: 0.7, kind: 'grate' };
+        const q = {
+          x,
+          z,
+          ry: Math.atan2(f.tx, f.tz),
+          hw: 0.7,
+          hd: 0.7,
+          kind: 'grate',
+        };
         if (!free(q, { roadPad: 0.15 })) continue;
         // crown clearance: no shop facade within 2.2 m of the trunk
         if (
@@ -765,6 +973,41 @@ export function planTown(town, env) {
         });
       }
   } // palms only at the curb: a broad shade crown would hang over the lanes
+  // strip towns: a wooden power line on one side of the main street, a pole every ~38 m at the back of the curb
+  out.poles = [];
+  if (town.strip) {
+    let lastS = -1e9;
+    for (const f of frontage
+      .slice()
+      .sort((a, b) => a.x * a.tx + a.z * a.tz - (b.x * b.tx + b.z * b.tz))) {
+      const sAlong = f.x * f.tx + f.z * f.tz;
+      if (sAlong - lastS < 38) continue;
+      if (nearJunction(f.x, f.z, f.hw + 8)) continue;
+      // not in front of a plaza's driveway (a pole in the sight line of the lot entrance)
+      if (
+        out.lots.some(
+          (L) => Math.hypot(L.curb.x - f.x, L.curb.z - f.z) < L.hw * 0.6 + 6,
+        )
+      )
+        continue;
+      const nx = f.tz,
+        nz = -f.tx,
+        x = f.x + nx * (f.hw + 0.55),
+        z = f.z + nz * (f.hw + 0.55);
+      const q = {
+        x,
+        z,
+        ry: Math.atan2(f.tx, f.tz),
+        hw: 0.35,
+        hd: 0.35,
+        kind: 'pole',
+      };
+      if (!free(q, { roadPad: 0.1 })) continue;
+      add(q);
+      out.poles.push({ x, z, y: groundAt(x, z), ry: q.ry, s: sAlong });
+      lastS = sAlong;
+    }
+  }
   // plaza furniture: fountain in the middle, four shade trees, benches around, cafe tables on the street side
   if (out.plaza) {
     const P = out.plaza,
@@ -810,7 +1053,12 @@ export function planTown(town, env) {
       [-4.5, 0, Math.PI / 2],
       [4.5, 0, -Math.PI / 2],
     ])
-      out.furniture.push({ ...at(u, v), ry: G.ry + a, kind: 'bench', y: out.greenY });
+      out.furniture.push({
+        ...at(u, v),
+        ry: G.ry + a,
+        kind: 'bench',
+        y: out.greenY,
+      });
   }
   out.counts = {
     shops: out.shops.length,
@@ -822,6 +1070,7 @@ export function planTown(town, env) {
     walks: out.walks.length,
     green: !!out.green,
     sides: sides.length,
+    gas: !!out.gas,
   };
   return out;
 }
@@ -846,6 +1095,10 @@ export function buildStreetscape(hk, plan, ox, oz, lod = 0) {
       tint: '#bcd2ff',
       gain: 3.4,
     }) /* r2-art: the scan is brown (r/b 2.2): tint to neutral concrete gray, L ~0.27 with the slab color */,
+    // polish (Nov 20): planter beds, tree grates and the lawn panels were flat single-color boxes (a dark brown and a
+    // flat green); now bark mulch and a real lawn scan
+    MULCH = mat.pbr('bark_brown_02', { rep: 1.4 }),
+    LAWN = mat.pbr('leafy_grass', { rep: 0.45 }),
     BULB = mat.houseBulb(),
     WATER = mat.poolWater(),
     PLAST = mat.plastic();
@@ -854,14 +1107,23 @@ export function buildStreetscape(hk, plan, ox, oz, lod = 0) {
   for (const w of plan.walks) {
     const [x, z] = P(w.x, w.z),
       y = w.y ?? 0;
-    B.box(PAV, w.w, 0.14, w.len, M(x, y + 0.05, z, 0, w.ry), { color: 0xd6d4ce, wear: 0.3 });
+    B.box(PAV, w.w, 0.14, w.len, M(x, y + 0.05, z, 0, w.ry), {
+      color: 0xd6d4ce,
+      wear: 0.3,
+    });
     if (L0)
       B.box(
         CONC,
         0.18,
         0.16,
         w.len,
-        M(x - w.nx * (w.w / 2 - 0.09), y + 0.06, z - w.nz * (w.w / 2 - 0.09), 0, w.ry),
+        M(
+          x - w.nx * (w.w / 2 - 0.09),
+          y + 0.06,
+          z - w.nz * (w.w / 2 - 0.09),
+          0,
+          w.ry,
+        ),
         { color: 0xc4beb2 },
       );
   }
@@ -877,7 +1139,13 @@ export function buildStreetscape(hk, plan, ox, oz, lod = 0) {
         0.5,
         0.012,
         3.0,
-        M(x + Math.cos(ry) * u, (c.y ?? 0) + 0.035, z - Math.sin(ry) * u, 0, ry),
+        M(
+          x + Math.cos(ry) * u,
+          (c.y ?? 0) + 0.035,
+          z - Math.sin(ry) * u,
+          0,
+          ry,
+        ),
         { color: 0xf2f2ee },
       );
     }
@@ -885,13 +1153,18 @@ export function buildStreetscape(hk, plan, ox, oz, lod = 0) {
   for (const f of plan.furniture) {
     const [x, z] = P(f.x, f.z),
       y = f.y ?? 0,
-      m = (lx, ly, lz, rx = 0, ry2 = 0) => M(x, y, z, 0, f.ry).multiply(M(lx, ly, lz, rx, ry2));
+      m = (lx, ly, lz, rx = 0, ry2 = 0) =>
+        M(x, y, z, 0, f.ry).multiply(M(lx, ly, lz, rx, ry2));
     if (f.kind === 'lamp') {
       B.cyl(MET, 0.06, 0.09, 4.6, m(0, 2.3, 0), { seg: 8, color: 0x1e3a2a });
       B.cyl(MET, 0.16, 0.2, 0.3, m(0, 0.15, 0), { seg: 8, color: 0x1e3a2a });
       if (L0) {
         B.cyl(MET, 0.18, 0.12, 0.12, m(0, 4.7, 0), { seg: 8, color: 0x1e3a2a });
-        B.cyl(BULB, 0.16, 0.2, 0.42, m(0, 4.45, 0), { seg: 8, color: 0xfff2d8, wear: 1 });
+        B.cyl(BULB, 0.16, 0.2, 0.42, m(0, 4.45, 0), {
+          seg: 8,
+          color: 0xfff2d8,
+          wear: 1,
+        });
         for (let k = 0; k < 4; k++)
           B.box(
             MET,
@@ -901,22 +1174,43 @@ export function buildStreetscape(hk, plan, ox, oz, lod = 0) {
             m(Math.cos(k * 1.57) * 0.18, 4.45, Math.sin(k * 1.57) * 0.18),
             { color: 0x1e3a2a },
           );
-      } else B.cyl(BULB, 0.18, 0.18, 0.42, m(0, 4.45, 0), { seg: 6, color: 0xfff2d8, wear: 1 });
+      } else
+        B.cyl(BULB, 0.18, 0.18, 0.42, m(0, 4.45, 0), {
+          seg: 6,
+          color: 0xfff2d8,
+          wear: 1,
+        });
       cols.push({ shape: 'cyl', p: [x, y + 2.3, z], r: 0.1, hh: 2.3 });
-      lamps.push({ pos: [x, y + 4.4, z], color: 0xffd9a8, intensity: 30, range: 12 });
+      lamps.push({
+        pos: [x, y + 4.4, z],
+        color: 0xffd9a8,
+        intensity: 30,
+        range: 12,
+      });
     } else if (f.kind === 'bench') {
       for (const lx of [-0.75, 0.75])
         B.box(MET, 0.06, 0.45, 0.5, m(lx, 0.22, 0), { color: 0x1e2a22 });
       for (let k = 0; k < 4; k++)
-        B.box(WOOD, 1.7, 0.035, 0.09, m(0, 0.45, -0.18 + k * 0.11), { color: 0x9a6a3a, wear: 0.3 });
+        B.box(WOOD, 1.7, 0.035, 0.09, m(0, 0.45, -0.18 + k * 0.11), {
+          color: 0x9a6a3a,
+          wear: 0.3,
+        });
       for (let k = 0; k < 3; k++)
         B.box(WOOD, 1.7, 0.09, 0.035, m(0, 0.62 + k * 0.12, -0.26, -0.15), {
           color: 0x9a6a3a,
           wear: 0.3,
         });
-      cols.push({ shape: 'box', p: [x, y + 0.4, z], h: [0.85, 0.4, 0.3], ry: f.ry });
+      cols.push({
+        shape: 'box',
+        p: [x, y + 0.4, z],
+        h: [0.85, 0.4, 0.3],
+        ry: f.ry,
+      });
     } else if (f.kind === 'bin') {
-      B.cyl(MET, 0.26, 0.24, 0.85, m(0, 0.43, 0), { seg: L0 ? 14 : 8, color: 0x1e3a2a });
+      B.cyl(MET, 0.26, 0.24, 0.85, m(0, 0.43, 0), {
+        seg: L0 ? 14 : 8,
+        color: 0x1e3a2a,
+      });
       if (L0)
         for (let k = 0; k < 10; k++)
           B.box(
@@ -924,7 +1218,13 @@ export function buildStreetscape(hk, plan, ox, oz, lod = 0) {
             0.03,
             0.75,
             0.02,
-            m(Math.cos(k * 0.63) * 0.265, 0.43, Math.sin(k * 0.63) * 0.265, 0, -k * 0.63),
+            m(
+              Math.cos(k * 0.63) * 0.265,
+              0.43,
+              Math.sin(k * 0.63) * 0.265,
+              0,
+              -k * 0.63,
+            ),
             { color: 0x1e3a2a },
           );
       B.cyl(MET, 0.28, 0.28, 0.05, m(0, 0.87, 0), { seg: 10, color: 0x1a2a20 });
@@ -932,11 +1232,18 @@ export function buildStreetscape(hk, plan, ox, oz, lod = 0) {
     } else if (f.kind === 'planter') {
       B.box(STU, 1.2, 0.6, 1.2, m(0, 0.3, 0), { color: 0xe8e0d0, wear: 0.3 });
       B.box(STU, 1.32, 0.06, 1.32, m(0, 0.62, 0), { color: 0xd8d0c0 });
-      B.box(mat.matte(), 1.05, 0.04, 1.05, m(0, 0.6, 0), { color: 0x3a2a1c });
-      cols.push({ shape: 'box', p: [x, y + 0.3, z], h: [0.6, 0.3, 0.6], ry: f.ry });
+      B.box(MULCH, 1.05, 0.04, 1.05, m(0, 0.6, 0), { color: 0x8a7a68 });
+      cols.push({
+        shape: 'box',
+        p: [x, y + 0.3, z],
+        h: [0.6, 0.3, 0.6],
+        ry: f.ry,
+      });
       if (L0)
         plan.trees.push({
-          kind: ['ixora', 'croton', 'hibiscus'][Math.abs(Math.round(f.x + f.z)) % 3],
+          kind: ['ixora', 'croton', 'hibiscus'][
+            Math.abs(Math.round(f.x + f.z)) % 3
+          ],
           x: f.x,
           z: f.z,
           y: y + 0.6,
@@ -947,27 +1254,43 @@ export function buildStreetscape(hk, plan, ox, oz, lod = 0) {
       B.box(MET, 1.3, 0.04, 1.3, m(0, 0.13, 0), { color: 0x2a2a28 });
       if (L0)
         for (let k = -2; k <= 2; k++) {
-          B.box(MET, 1.3, 0.05, 0.04, m(0, 0.14, k * 0.22), { color: 0x1a1a18 });
-          B.box(MET, 0.04, 0.05, 1.3, m(k * 0.22, 0.14, 0), { color: 0x1a1a18 });
+          B.box(MET, 1.3, 0.05, 0.04, m(0, 0.14, k * 0.22), {
+            color: 0x1a1a18,
+          });
+          B.box(MET, 0.04, 0.05, 1.3, m(k * 0.22, 0.14, 0), {
+            color: 0x1a1a18,
+          });
         }
-      B.box(mat.matte(), 1.2, 0.02, 1.2, m(0, 0.12, 0), { color: 0x3a2a1c });
+      B.box(MULCH, 1.2, 0.02, 1.2, m(0, 0.12, 0), { color: 0x8a7a68 });
       // physics-audit: the palm in the grate is solid along its drawn trunk (src/vehicles/physics/trunks.js);
       // this upright stand-in stood alone at the curb wherever the planting dropped the palm (an invisible post)
-      if (!TRUNK_COLLIDERS) cols.push({ shape: 'cyl', p: [x, y + 1.5, z], r: 0.3, hh: 1.5 });
+      if (!TRUNK_COLLIDERS)
+        cols.push({ shape: 'cyl', p: [x, y + 1.5, z], r: 0.3, hh: 1.5 });
     } else if (f.kind === 'bistro') {
       B.cyl(MET, 0.35, 0.35, 0.03, m(0, 0.74, 0), { seg: 14, color: 0xe8e8e4 });
       B.cyl(MET, 0.03, 0.03, 2.3, m(0, 1.15, 0), { seg: 6, color: 0xd8d8d8 });
-      B.cyl(PLAST, 0.02, 1.1, 0.35, m(0, 2.25, 0), { seg: 8, color: f.color ?? 0x2f6b5a });
+      B.cyl(PLAST, 0.02, 1.1, 0.35, m(0, 2.25, 0), {
+        seg: 8,
+        color: f.color ?? 0x2f6b5a,
+      });
       for (const a of [0.4, 2.5, 4.4]) {
         const cx2 = Math.cos(a) * 0.62,
           cz2 = Math.sin(a) * 0.62;
-        B.box(MET, 0.4, 0.03, 0.4, m(cx2, 0.45, cz2, 0, -a), { color: 0x2a2a2a });
+        B.box(MET, 0.4, 0.03, 0.4, m(cx2, 0.45, cz2, 0, -a), {
+          color: 0x2a2a2a,
+        });
         B.box(
           MET,
           0.4,
           0.4,
           0.03,
-          m(cx2 + Math.cos(a) * 0.2, 0.65, cz2 + Math.sin(a) * 0.2, 0, -a + Math.PI / 2),
+          m(
+            cx2 + Math.cos(a) * 0.2,
+            0.65,
+            cz2 + Math.sin(a) * 0.2,
+            0,
+            -a + Math.PI / 2,
+          ),
           { color: 0x2a2a2a },
         );
       }
@@ -980,10 +1303,15 @@ export function buildStreetscape(hk, plan, ox, oz, lod = 0) {
       [x, z] = P(Pz.x, Pz.z),
       y = plan.plazaY ?? 0,
       m = (lx, ly, lz) => M(x, y, z, 0, Pz.ry).multiply(M(lx, ly, lz));
-    B.box(PAV, Pz.hw * 2, 0.12, Pz.hd * 2, m(0, 0.04, 0), { color: 0xe2d6c0, wear: 0.3 });
+    B.box(PAV, Pz.hw * 2, 0.12, Pz.hd * 2, m(0, 0.04, 0), {
+      color: 0xe2d6c0,
+      wear: 0.3,
+    });
     if (L0)
       for (let u = -Pz.hw + 1; u < Pz.hw; u += 2)
-        B.box(CONC, 0.04, 0.005, Pz.hd * 2, m(u, 0.103, 0), { color: 0xb8ac98 });
+        B.box(CONC, 0.04, 0.005, Pz.hd * 2, m(u, 0.103, 0), {
+          color: 0xb8ac98,
+        });
     for (const [u, v] of [
       [-8.5, -7.5],
       [8.5, -7.5],
@@ -991,10 +1319,17 @@ export function buildStreetscape(hk, plan, ox, oz, lod = 0) {
       [8.5, 6.5],
     ]) {
       B.box(STU, 3.2, 0.25, 3.2, m(u, 0.12, v), { color: 0xe8e0d0 });
-      B.box(mat.matte(), 2.9, 0.02, 2.9, m(u, 0.24, v), { color: 0x4a6a2a });
+      B.box(LAWN, 2.9, 0.02, 2.9, m(u, 0.24, v), { color: 0x7f9a5c });
     }
-    B.cyl(STU, 3.2, 3.3, 0.55, m(0, 0.28, 0), { seg: L0 ? 32 : 12, color: 0xece4d4, wear: 0.3 });
-    B.cyl(WATER, 3.0, 3.0, 0.05, m(0, 0.48, 0), { seg: L0 ? 32 : 12, color: 0x4ab0c0 });
+    B.cyl(STU, 3.2, 3.3, 0.55, m(0, 0.28, 0), {
+      seg: L0 ? 32 : 12,
+      color: 0xece4d4,
+      wear: 0.3,
+    });
+    B.cyl(WATER, 3.0, 3.0, 0.05, m(0, 0.48, 0), {
+      seg: L0 ? 32 : 12,
+      color: 0x4ab0c0,
+    });
     B.cyl(STU, 0.35, 0.45, 1.6, m(0, 1.1, 0), { seg: 12, color: 0xece4d4 });
     B.cyl(STU, 1.3, 0.9, 0.25, m(0, 1.95, 0), { seg: 16, color: 0xece4d4 });
     B.cyl(WATER, 1.2, 1.2, 0.04, m(0, 2.06, 0), { seg: 16, color: 0x6ac0d0 });
@@ -1035,7 +1370,7 @@ export function buildStreetscape(hk, plan, ox, oz, lod = 0) {
       [x, z] = P(Gq.x, Gq.z),
       y = plan.greenY ?? 0,
       m = (lx, ly, lz) => M(x, y, z, 0, Gq.ry).multiply(M(lx, ly, lz));
-    B.box(mat.matte(), 15.6, 0.08, 15.6, m(0, 0.03, 0), { color: 0x5a8a3a });
+    B.box(LAWN, 15.6, 0.08, 15.6, m(0, 0.03, 0), { color: 0x86a062 });
     B.box(PAV, 1.6, 0.1, 15.6, m(0, 0.04, 0), { color: 0xe2d6c0 });
     B.box(PAV, 15.6, 0.1, 1.6, m(0, 0.04, 0), { color: 0xe2d6c0 });
     for (const [u, v, sx, sz] of [
@@ -1049,7 +1384,11 @@ export function buildStreetscape(hk, plan, ox, oz, lod = 0) {
       [7.6, 4.6, 0.6, 6],
     ]) {
       if (L0)
-        for (let t = -0.5; t <= 0.5; t += 1 / Math.max(1, Math.round(Math.max(sx, sz) / 1.2))) {
+        for (
+          let t = -0.5;
+          t <= 0.5;
+          t += 1 / Math.max(1, Math.round(Math.max(sx, sz) / 1.2))
+        ) {
           const lu = u + (sx > 1 ? t * sx : 0),
             lv = v + (sz > 1 ? t * sz : 0);
           plan.trees.push({

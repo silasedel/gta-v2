@@ -283,7 +283,9 @@ def detect_hand(side, a):
             if t['open'] and not t.get('seen'): t['open'] = False
             t['seen'] = False
     tracks = [t for t in tracks if t['pts'][0][0] - t['pts'][-1][0] >= 0.012]
-    if len(tracks) < 5: log('hand', S, 'found', len(tracks), 'finger tracks: heuristic joints'); return None
+    if len(tracks) < 5:
+        log('hand', S, 'found', len(tracks), 'finger tracks: mitten fallback')
+        return mitten_hand(side, a, tracks, clusters)
     # thumb = the track with the most proximal web; the four others sorted front (index) to back (pinky)
     tracks.sort(key=lambda t: t['pts'][-1][0])
     th = tracks[0]
@@ -307,6 +309,84 @@ def detect_hand(side, a):
     tp = Vector((side * (ttip[0] + 0.003), ttip[1], ttip[2]))
     fingers['Thumb'] = [cmc, w2, w2 + (tp - w2) * 0.5, tp]
     log('hand', S, 'fingers', {k: round((v[3] - v[0]).length, 3) for k, v in fingers.items()})
+    return fingers
+# Mitten fallback (Nov 21, Mari: her scan's four fingers are fused into one curled block, only the thumb is separate):
+# four finger chains laid across the block's width, front (index) to back (pinky), each followed out along the block's
+# own curl to where its band runs out (the fingertip), joints at the same fractions as tracked fingers. The thumb is the
+# separate track if there is one, else the heuristic thumb. Skin weights for these hands are soft across the bands
+# (finger_weights, MITTEN), so the block bends smoothly instead of stepping between fingers.
+MITTEN = set()
+def mitten_hand(side, a, tracks, clusters):
+    S = 'Left' if side > 0 else 'Right'
+    zl = lambda d: float(np.polyval(a['bz'], d))
+    wr, tip = a['wrist'], a['tip']
+    hl = tip - wr
+    dk = wr + 0.45 * hl  # knuckle line
+    # the block at the knuckles: the widest loop near the hand's axis (the thumb's loop is small and in front)
+    def block(d):
+        cs = [c for c in clusters(d) if c['n'] >= 6 and abs(c['z'] - zl(d)) < 0.08]
+        return max(cs, key=lambda c: c['w']) if cs else None
+    k0 = block(dk)
+    if not k0 or k0['w'] < 0.03:
+        log('hand', S, 'mitten fallback: no block at the knuckles')
+        return None
+    ys = [k0['y'] - k0['w'] / 2 + (i + 0.5) / 4 * k0['w'] for i in range(4)]
+    paths = {i: [(dk, ys[i], k0['z'])] for i in range(4)}
+    alive = [True] * 4
+    for d in np.arange(dk + 0.004, tip + 0.004, 0.004):
+        c = block(d)
+        if not c:
+            break
+        y0, y1 = c['y'] - c['w'] / 2, c['y'] + c['w'] / 2
+        for i in range(4):
+            if alive[i] and y0 - 0.004 <= ys[i] <= y1 + 0.004:
+                paths[i].append((float(d), ys[i], c['z']))
+            else:
+                alive[i] = False
+    fingers = {}
+    tips = [paths[i][-1][0] + 0.004 for i in range(4)]
+    med = float(np.median(tips))
+    for i, name in enumerate(('Index', 'Middle', 'Ring', 'Pinky')):
+        pts = paths[i]
+        mcp = dk - 0.008
+        tipd = tips[i]
+        # a band that left the block early (a dip in its outline): the finger borrows the middle band's curl out to a
+        # length in line with the others (the index ~ the ring finger, the pinky shorter)
+        short = tipd - mcp < 0.7 * (med - mcp)
+        if short:
+            tipd = mcp + (0.92 if name != 'Pinky' else 0.8) * (med - mcp)
+        L = max(0.03, tipd - mcp)
+        def at(dd, pts=pts, short=short):
+            if short and dd > pts[-1][0]:
+                ref = paths[1]
+                k = min(range(len(ref)), key=lambda j: abs(ref[j][0] - dd))
+                return pts[-1][1], ref[k][2]
+            k = min(range(len(pts)), key=lambda j: abs(pts[j][0] - dd))
+            return pts[k][1], pts[k][2]
+        chain = []
+        for f in (0.0, 0.45, 0.73, 1.0):
+            dd = mcp + f * L
+            yy, zz = at(dd)
+            chain.append(Vector((side * dd, yy, zz)))
+        fingers[name] = chain
+    # thumb: the separate track with the most proximal web, if it lies on the index side of the block
+    th = None
+    for t in sorted(tracks, key=lambda t: t['pts'][-1][0]):
+        if t['pts'][-1][1] <= k0['y']:
+            th = t
+            break
+    if th:
+        tt = th['pts']
+        ttip, tweb = tt[0], tt[-1]
+        cmc = Vector((side * (wr + 0.035), tweb[1] + 0.018, tweb[2] - 0.006))
+        w2 = Vector((side * (tweb[0] - 0.004), tweb[1], tweb[2]))
+        tp = Vector((side * (ttip[0] + 0.003), ttip[1], ttip[2]))
+        fingers['Thumb'] = [cmc, w2, w2 + (tp - w2) * 0.5, tp]
+    else:
+        base = [J[S + 'HandThumb' + str(j + 1)].copy() for j in range(3)]
+        fingers['Thumb'] = base + [base[2] + (base[2] - base[1]) * 0.8]
+    MITTEN.add(S)
+    log('hand', S, 'mitten fingers', {k: round((v[3] - v[0]).length, 3) for k, v in fingers.items()}, 'thumb track', bool(th))
     return fingers
 for side, a in ((1, armL), (-1, armR)):
     S = 'Left' if side > 0 else 'Right'
@@ -398,6 +478,55 @@ def heat(voxel, upscale):
         for ge in v.groups:
             if ge.group in gi and ge.weight > 0.01: W[gi[ge.group]] += 1
     return pr, [deform[k] for k in range(len(deform)) if W[k] == 0]
+# soft weights for a fused (mitten) hand: each vertex shares between the two nearest finger bands (Gaussian on the
+# distance to each chain, sigma 7 mm) and, along each band, between its joints as for tracked fingers. Near the knuckle
+# line it blends into the hand bone over 1.5 cm, so the palm keeps its weights.
+def mitten_weights(p, chains, G, S, hname):
+    per = []
+    for f, pts in chains.items():
+        if f == 'Thumb':
+            continue
+        bestf = None
+        for k in range(3):
+            a0, b0 = pts[k], pts[k + 1]
+            ab = b0 - a0
+            L2 = max(1e-9, ab.length_squared)
+            t = max(-0.6 if k == 0 else 0.0, min(1.0, (p - a0).dot(ab) / L2))
+            dd = (p - (a0 + ab * max(0.0, t))).length
+            if bestf is None or dd < bestf[0]:
+                bestf = (dd, k, t, ab.length)
+        per.append((bestf[0], f, bestf[1], bestf[2], bestf[3]))
+    per.sort()
+    if not per or per[0][0] > 0.03:
+        return None
+    d0 = per[0][0]
+    W = {}
+    tot = 0.0
+    for dd, f, k, t, seg in per[:2]:
+        sw = math.exp(-0.5 * ((dd - d0) / 0.007) ** 2)
+        names = ['mixamorig:' + S + 'Hand' + f + str(i + 1) for i in range(3)]
+        if any(n not in G for n in names):
+            continue
+        if k == 0 and t < 0.15:
+            u = max(0.0, min(1.0, (t * seg + 0.03) / (0.03 + 0.2 * seg)))  # knuckles: 3 cm blend (sharp tore the skin)
+            parts = {hname: 1 - u, names[0]: u}
+        else:
+            bl = 0.008
+            pos = t * seg
+            if k < 2 and pos > seg - bl:
+                u = (pos - (seg - bl)) / (2 * bl)
+                parts = {names[k]: 1 - u * 0.5, names[k + 1]: u * 0.5}
+            elif k > 0 and pos < bl:
+                u = (bl - pos) / (2 * bl)
+                parts = {names[k]: 1 - u * 0.5, names[k - 1]: u * 0.5}
+            else:
+                parts = {names[k]: 1.0}
+        for n, w in parts.items():
+            W[n] = W.get(n, 0.0) + sw * w
+        tot += sw
+    if tot <= 0:
+        return None
+    return {n: w / tot for n, w in W.items()}
 # finger weights straight on the render mesh (the voxel proxy fuses the fingers): each hand vertex past the palm goes to
 # the nearest finger chain, blended across the joints; the palm keeps its heat weights (Hand) and blends into Finger1.
 def finger_weights(o):
@@ -421,6 +550,13 @@ def finger_weights(o):
                     d = (p - (a0 + ab * max(0.0, t))).length
                     if best is None or d < best[0]: best = (d, f, k, t, ab.length)
             d, f, k, t, seg = best
+            if S in MITTEN and f != 'Thumb':
+                soft = mitten_weights(p, chains, G, S, hname)
+                if soft:
+                    gids = [g.group for g in v.groups]
+                    for gi_ in gids: o.vertex_groups[gi_].remove([v.index])
+                    for n, w in soft.items(): G[n].add([v.index], w, 'REPLACE')
+                continue
             if d > 0.022: continue
             # along-chain weights: before the MCP (t<0 on segment 0) blend from Hand into Finger1 over 1.2 cm
             names = ['mixamorig:' + S + 'Hand' + f + str(i + 1) for i in range(3)]

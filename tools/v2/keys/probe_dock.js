@@ -9,7 +9,12 @@
       for (let i = 0; i < o.count; i++) {
         o.getMatrixAt(i, m);
         p.setFromMatrixPosition(m);
-        out.sections.push([o.name.slice(0, 40), +p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2)]);
+        out.sections.push([
+          o.name.slice(0, 40),
+          +p.x.toFixed(2),
+          +p.y.toFixed(2),
+          +p.z.toFixed(2),
+        ]);
       }
     }
   });

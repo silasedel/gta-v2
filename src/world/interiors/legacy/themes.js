@@ -16,7 +16,13 @@ export const THEMES = {
     ],
     walls: ['shoji', 'woodPanel'],
     floor: ['wood', 'darkwood'],
-    palette: { accent: 0xb5332e, trim: 0x2b2b2b, fabric: 0x2a3442, top: 0xc49a6c, frame: 0x2b2018 },
+    palette: {
+      accent: 0xb5332e,
+      trim: 0x2b2b2b,
+      fabric: 0x2a3442,
+      top: 0xc49a6c,
+      frame: 0x2b2018,
+    },
     chair: 'wood',
     stool: 'wood',
     table: 'square',
@@ -37,12 +43,25 @@ export const THEMES = {
     types: ['cafe', 'restaurant'],
     label: 'Cuban Café',
     name: [
-      ['Abuela Rosa', 'La Ventanita', 'Café Tropical', 'El Cafecito', 'Mi Tierra', 'Calle Ocho'],
+      [
+        'Abuela Rosa',
+        'La Ventanita',
+        'Café Tropical',
+        'El Cafecito',
+        'Mi Tierra',
+        'Calle Ocho',
+      ],
       ['Cocina', 'Café', 'Cafetería', 'Kitchen'],
     ],
     walls: ['cubanTile', 'plaster'],
     floor: ['cubanTile', 'tile'],
-    palette: { accent: 0x2a9d8f, trim: 0xe9c46a, fabric: 0xe76f51, top: 0xf1faee, frame: 0x6d4c41 },
+    palette: {
+      accent: 0x2a9d8f,
+      trim: 0xe9c46a,
+      fabric: 0xe76f51,
+      top: 0xf1faee,
+      frame: 0x6d4c41,
+    },
     chair: 'bentwood',
     stool: 'chromeVinyl',
     table: 'round',
@@ -63,12 +82,24 @@ export const THEMES = {
     types: ['restaurant', 'fastfood'],
     label: 'Pizzeria',
     name: [
-      ['Brick & Basil', 'Nonna Lucia', 'Forno Rosso', 'Slice of Sol', 'Mozza Bay'],
+      [
+        'Brick & Basil',
+        'Nonna Lucia',
+        'Forno Rosso',
+        'Slice of Sol',
+        'Mozza Bay',
+      ],
       ['Pizzeria', 'Pizza Co.', 'Wood Fired', 'Pizza Bar'],
     ],
     walls: ['brick', 'whitebrick'],
     floor: ['checker', 'wood'],
-    palette: { accent: 0xc0392b, trim: 0x1d3557, fabric: 0xc0392b, top: 0xf4f1ea, frame: 0x1c1c22 },
+    palette: {
+      accent: 0xc0392b,
+      trim: 0x1d3557,
+      fabric: 0xc0392b,
+      top: 0xf4f1ea,
+      frame: 0x1c1c22,
+    },
     chair: 'bentwood',
     stool: 'metal',
     table: 'square',
@@ -95,7 +126,13 @@ export const THEMES = {
     ],
     walls: ['subway', 'stripe'],
     floor: ['checker', 'tile2'],
-    palette: { accent: 0xffb703, trim: 0xd62828, fabric: 0xd62828, top: 0xf1faee, frame: 0xc8ccd0 },
+    palette: {
+      accent: 0xffb703,
+      trim: 0xd62828,
+      fabric: 0xd62828,
+      top: 0xf1faee,
+      frame: 0xc8ccd0,
+    },
     chair: 'vinyl',
     stool: 'chromeVinyl',
     table: 'square',
@@ -121,7 +158,13 @@ export const THEMES = {
     ],
     walls: ['plaster', 'cubanTile'],
     floor: ['terrazzo', 'tile'],
-    palette: { accent: 0x2ec4b6, trim: 0xff5d8f, fabric: 0xffb703, top: 0x8a5a3a, frame: 0x4a2e1e },
+    palette: {
+      accent: 0x2ec4b6,
+      trim: 0xff5d8f,
+      fabric: 0xffb703,
+      top: 0x8a5a3a,
+      frame: 0x4a2e1e,
+    },
     chair: 'wood',
     stool: 'wood',
     table: 'square',
@@ -147,7 +190,13 @@ export const THEMES = {
     ],
     walls: ['woodPanel', 'damask'],
     floor: ['darkwood', 'herringbone'],
-    palette: { accent: 0x7f1d1d, trim: 0xc9a227, fabric: 0x5c1a1a, top: 0xf4f1ea, frame: 0x2b2018 },
+    palette: {
+      accent: 0x7f1d1d,
+      trim: 0xc9a227,
+      fabric: 0x5c1a1a,
+      top: 0xf4f1ea,
+      frame: 0x2b2018,
+    },
     chair: 'velvet',
     stool: 'wood',
     table: 'cloth',
@@ -168,12 +217,24 @@ export const THEMES = {
     types: ['restaurant'],
     label: 'Seafood',
     name: [
-      ['Marisco Azul', 'Salty Dog', 'Pelican Pier', 'Coral Reef', 'Fisherman Joe'],
+      [
+        'Marisco Azul',
+        'Salty Dog',
+        'Pelican Pier',
+        'Coral Reef',
+        'Fisherman Joe',
+      ],
       ['Oyster Bar', 'Seafood', 'Fish House', 'Crab Shack'],
     ],
     walls: ['woodPanel', 'plaster'],
     floor: ['wood', 'tile2'],
-    palette: { accent: 0x1d6fa3, trim: 0xf1faee, fabric: 0x1d3557, top: 0xd9c4a0, frame: 0x6d4c41 },
+    palette: {
+      accent: 0x1d6fa3,
+      trim: 0xf1faee,
+      fabric: 0x1d3557,
+      top: 0xd9c4a0,
+      frame: 0x6d4c41,
+    },
     chair: 'rattan',
     stool: 'wood',
     table: 'square',
@@ -199,7 +260,13 @@ export const THEMES = {
     ],
     walls: ['subway', 'stripe'],
     floor: ['checker'],
-    palette: { accent: 0xd62828, trim: 0x2fb7a0, fabric: 0xd62828, top: 0xf1faee, frame: 0xc8ccd0 },
+    palette: {
+      accent: 0xd62828,
+      trim: 0x2fb7a0,
+      fabric: 0xd62828,
+      top: 0xf1faee,
+      frame: 0xc8ccd0,
+    },
     chair: 'vinyl',
     stool: 'chromeVinyl',
     table: 'square',
@@ -225,7 +292,13 @@ export const THEMES = {
     ],
     walls: ['plaster', 'woodPanel'],
     floor: ['tile', 'terrazzo'],
-    palette: { accent: 0xc1121f, trim: 0xf4c430, fabric: 0x780000, top: 0x3d2c2e, frame: 0x1c1c22 },
+    palette: {
+      accent: 0xc1121f,
+      trim: 0xf4c430,
+      fabric: 0x780000,
+      top: 0x3d2c2e,
+      frame: 0x1c1c22,
+    },
     chair: 'wood',
     stool: 'metal',
     table: 'round',
@@ -251,7 +324,13 @@ export const THEMES = {
     ],
     walls: ['bamboo', 'plaster'],
     floor: ['wood', 'tile2'],
-    palette: { accent: 0x06d6a0, trim: 0x118ab2, fabric: 0x06d6a0, top: 0xd9c4a0, frame: 0x8a5a3a },
+    palette: {
+      accent: 0x06d6a0,
+      trim: 0x118ab2,
+      fabric: 0x06d6a0,
+      top: 0xd9c4a0,
+      frame: 0x8a5a3a,
+    },
     chair: 'plastic',
     stool: 'wood',
     table: 'square',
@@ -277,7 +356,13 @@ export const THEMES = {
     ],
     walls: ['plaster', 'stripe'],
     floor: ['terrazzo', 'tile2'],
-    palette: { accent: 0xff9f1c, trim: 0x8ac926, fabric: 0xff595e, top: 0xf1faee, frame: 0xf1faee },
+    palette: {
+      accent: 0xff9f1c,
+      trim: 0x8ac926,
+      fabric: 0xff595e,
+      top: 0xf1faee,
+      frame: 0xf1faee,
+    },
     chair: 'plastic',
     stool: 'wood',
     table: 'round',
@@ -303,7 +388,13 @@ export const THEMES = {
     ],
     walls: ['whitebrick', 'concrete'],
     floor: ['herringbone', 'concrete'],
-    palette: { accent: 0x5b3a29, trim: 0x1c1c22, fabric: 0x7f5539, top: 0x8a5a3a, frame: 0x1c1c22 },
+    palette: {
+      accent: 0x5b3a29,
+      trim: 0x1c1c22,
+      fabric: 0x7f5539,
+      top: 0x8a5a3a,
+      frame: 0x1c1c22,
+    },
     chair: 'metal',
     stool: 'metal',
     table: 'square',
@@ -329,7 +420,13 @@ export const THEMES = {
     ],
     walls: ['bamboo', 'woodPanel'],
     floor: ['wood', 'darkwood'],
-    palette: { accent: 0xff7f11, trim: 0x6b4226, fabric: 0x2d6a4f, top: 0x6b4226, frame: 0x3e2a14 },
+    palette: {
+      accent: 0xff7f11,
+      trim: 0x6b4226,
+      fabric: 0x2d6a4f,
+      top: 0x6b4226,
+      frame: 0x3e2a14,
+    },
     chair: 'rattan',
     stool: 'wood',
     table: 'round',
@@ -355,7 +452,13 @@ export const THEMES = {
     ],
     walls: ['velvetWall', 'damask'],
     floor: ['herringbone', 'dark'],
-    palette: { accent: 0xc9a227, trim: 0x1d1d1d, fabric: 0x0f5132, top: 0x1d1d1d, frame: 0xc9a227 },
+    palette: {
+      accent: 0xc9a227,
+      trim: 0x1d1d1d,
+      fabric: 0x0f5132,
+      top: 0x1d1d1d,
+      frame: 0xc9a227,
+    },
     chair: 'velvet',
     stool: 'metal',
     table: 'round',
@@ -381,7 +484,13 @@ export const THEMES = {
     ],
     walls: ['brick', 'woodPanel'],
     floor: ['wood', 'concrete'],
-    palette: { accent: 0x1d3557, trim: 0xe63946, fabric: 0x1d3557, top: 0x4a2e1e, frame: 0x1c1c22 },
+    palette: {
+      accent: 0x1d3557,
+      trim: 0xe63946,
+      fabric: 0x1d3557,
+      top: 0x4a2e1e,
+      frame: 0x1c1c22,
+    },
     chair: 'wood',
     stool: 'metal',
     table: 'square',
@@ -407,7 +516,13 @@ export const THEMES = {
     ],
     walls: ['whitebrick', 'plaster'],
     floor: ['herringbone', 'darkwood'],
-    palette: { accent: 0x6a040f, trim: 0x2b2018, fabric: 0x6a040f, top: 0x2b2018, frame: 0x1c1c22 },
+    palette: {
+      accent: 0x6a040f,
+      trim: 0x2b2018,
+      fabric: 0x6a040f,
+      top: 0x2b2018,
+      frame: 0x1c1c22,
+    },
     chair: 'metal',
     stool: 'wood',
     table: 'square',
@@ -433,7 +548,13 @@ export const THEMES = {
     ],
     walls: ['concrete', 'brick'],
     floor: ['dark', 'concrete'],
-    palette: { accent: 0xff006e, trim: 0x3a0ca3, fabric: 0x1d1d1f, top: 0x3d2c2e, frame: 0x1c1c22 },
+    palette: {
+      accent: 0xff006e,
+      trim: 0x3a0ca3,
+      fabric: 0x1d1d1f,
+      top: 0x3d2c2e,
+      frame: 0x1c1c22,
+    },
     chair: 'metal',
     stool: 'metal',
     table: 'square',
@@ -459,7 +580,13 @@ export const THEMES = {
     ],
     walls: ['dark', 'velvetWall'],
     floor: ['dark'],
-    palette: { accent: 0xff2bd6, trim: 0x23f0ff, fabric: 0x3b1f2b, top: 0x111111, frame: 0x23f0ff },
+    palette: {
+      accent: 0xff2bd6,
+      trim: 0x23f0ff,
+      fabric: 0x3b1f2b,
+      top: 0x111111,
+      frame: 0x23f0ff,
+    },
     chair: 'velvet',
     stool: 'metal',
     table: 'round',
@@ -485,7 +612,13 @@ export const THEMES = {
     ],
     walls: ['stripe', 'plaster'],
     floor: ['checker', 'terrazzo'],
-    palette: { accent: 0xff7ad9, trim: 0x2ec4b6, fabric: 0xff7ad9, top: 0xf1faee, frame: 0xf1faee },
+    palette: {
+      accent: 0xff7ad9,
+      trim: 0x2ec4b6,
+      fabric: 0xff7ad9,
+      top: 0xf1faee,
+      frame: 0xf1faee,
+    },
     chair: 'plastic',
     stool: 'chromeVinyl',
     table: 'round',
@@ -504,7 +637,8 @@ export const THEMES = {
   },
 };
 const BY_TYPE = {};
-for (const [k, t] of Object.entries(THEMES)) for (const ty of t.types) (BY_TYPE[ty] ||= []).push(k);
+for (const [k, t] of Object.entries(THEMES))
+  for (const ty of t.types) (BY_TYPE[ty] ||= []).push(k);
 // OSM 'cuisine'-ish hints in names/kinds
 const HINT = {
   sushi: 'sushi',
@@ -533,12 +667,16 @@ const HINT = {
 export function themeFor(type, sf, seed) {
   const list = BY_TYPE[type];
   if (!list) return null;
-  const hint = HINT[(sf.cuisine || '').toLowerCase()] || HINT[(sf.kind || '').toLowerCase()];
+  const hint =
+    HINT[(sf.cuisine || '').toLowerCase()] ||
+    HINT[(sf.kind || '').toLowerCase()];
   const r = srng(seed * 7 + 13);
   const key = hint && THEMES[hint]?.types.includes(type) ? hint : pick(r, list);
   const T = THEMES[key];
   const rr = srng(seed * 11 + 5);
-  const name = sf.name || `${pick(rr, T.name[0])} ${pick(rr, T.name[1])}`.replace(/\s+&\s+&/, ' &');
+  const name =
+    sf.name ||
+    `${pick(rr, T.name[0])} ${pick(rr, T.name[1])}`.replace(/\s+&\s+&/, ' &');
   // per-venue variation inside the theme
   const shift = (hex, k) => {
     const h = hex >>> 0;

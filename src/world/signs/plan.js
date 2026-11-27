@@ -20,7 +20,9 @@ const REAL = {
 export function routesOf(name) {
   const out = [];
   if (!name) return out;
-  for (const tok of String(REAL[name] ? name + ';' + REAL[name] : name).split(';')) {
+  for (const tok of String(REAL[name] ? name + ';' + REAL[name] : name).split(
+    ';',
+  )) {
     const m = tok.trim().match(/^(I|US|SR|CR)[ -]?([0-9A-Z]+)$/);
     if (m && !out.some((r) => r.type === m[1] && r.num === m[2]))
       out.push({ type: m[1], num: m[2] });
@@ -164,8 +166,10 @@ function follow(G, first, node, maxLen = 2600) {
   const end = G.nodes[n];
   return { road: road || e, last: e, end: { x: end.x, z: end.z }, len, via };
 }
-const cardinal = (dx, dz, ew) => (ew ? (dx > 0 ? 'EAST' : 'WEST') : dz < 0 ? 'NORTH' : 'SOUTH');
-const EW = /^(I[ -]395|I[ -]195|SR[ -]836|Dolphin|MacArthur|SR[ -]887|Port Miami|Julia|US[ -]41)/;
+const cardinal = (dx, dz, ew) =>
+  ew ? (dx > 0 ? 'EAST' : 'WEST') : dz < 0 ? 'NORTH' : 'SOUTH';
+const EW =
+  /^(I[ -]395|I[ -]195|SR[ -]836|Dolphin|MacArthur|SR[ -]887|Port Miami|Julia|US[ -]41)/;
 
 export function planSigns(G, opts = {}) {
   const { placeAt = () => null } = opts;
@@ -175,17 +179,22 @@ export function planSigns(G, opts = {}) {
   for (const node of G.nodes) {
     const es = node.edges.map((k) => G.edges[k]);
     const ins = es.filter(
-      (e) => MAJOR.has(e.kind) && e.oneway && e.b === node.id && e.a !== node.id,
+      (e) =>
+        MAJOR.has(e.kind) && e.oneway && e.b === node.id && e.a !== node.id,
     );
     if (ins.length !== 1) continue;
     const inc = ins[0],
-      outs = outsOf(G, node.id, inc).filter((e) => MAJOR.has(e.kind) && e.oneway);
+      outs = outsOf(G, node.id, inc).filter(
+        (e) => MAJOR.has(e.kind) && e.oneway,
+      );
     if (outs.length < 2 || inc.length < 25) continue;
     cand.push({ node, inc, outs });
   }
   // exit numbers run along each route (west to east, south to north), like mile-based numbering
   const routeKey = (c) =>
-    (c.inc.name || c.outs.find((o) => !isLink(o))?.name || 'ramp').split(';')[0];
+    (c.inc.name || c.outs.find((o) => !isLink(o))?.name || 'ramp').split(
+      ';',
+    )[0];
   cand.sort((p, q) =>
     routeKey(p) < routeKey(q)
       ? -1
@@ -214,7 +223,9 @@ export function planSigns(G, opts = {}) {
     });
     br.sort((p, q) => p.side - q.side); // left to right as the driver sees them
     if (!br.some((b) => b.through))
-      br.reduce((p, q) => (Math.abs(q.side) < Math.abs(p.side) ? q : p)).through = true;
+      br.reduce((p, q) =>
+        Math.abs(q.side) < Math.abs(p.side) ? q : p,
+      ).through = true;
     const nThrough = br.filter((b) => b.through).length;
     const panels = br.map((b, i) => {
       const road = b.f.road,
@@ -223,7 +234,13 @@ export function planSigns(G, opts = {}) {
         lines = [];
       const sn = shortName(road.name);
       if (sn && !(routes.length && /^(I|US|SR)-/.test(sn))) lines.push(sn);
-      if (place && place !== sn && lines.length < 2 && !/water|bay/i.test(place)) lines.push(place);
+      if (
+        place &&
+        place !== sn &&
+        lines.length < 2 &&
+        !/water|bay/i.test(place)
+      )
+        lines.push(place);
       if (!lines.length) lines.push(place || sn || 'Ramp');
       const through = b.through && nThrough === 1;
       const p = {

@@ -8,7 +8,9 @@ import * as THREE from 'three';
 
 const N = 10;
 const U = {
-  uHideA: { value: Array.from({ length: N }, () => new THREE.Vector4(1e9, 1e9, 1, 0)) },
+  uHideA: {
+    value: Array.from({ length: N }, () => new THREE.Vector4(1e9, 1e9, 1, 0)),
+  },
   uHideB: { value: Array.from({ length: N }, () => new THREE.Vector2(0, 0)) },
 };
 
@@ -16,7 +18,8 @@ export function shopRoomsMaterial(M) {
   if (M.shopRooms !== undefined) return M.shopRooms;
   M.shopRooms = null;
   const base = M.roomGlass;
-  if (!base || /[?&]shops=0\b/.test(globalThis.location?.search || '')) return null;
+  if (!base || /[?&]shops=0\b/.test(globalThis.location?.search || ''))
+    return null;
   const m = base.clone();
   m.name = 'shops:rooms';
   m.side = THREE.FrontSide;
@@ -38,6 +41,10 @@ export function shopRoomsMaterial(M) {
       );
   };
   m.customProgramCacheKey = () => 'shops:rooms|hide' + N;
+  // the clone compiles through base.onBeforeCompile, which already carries the metro street-cut patch when the base
+  // material was patched (src/world/metro/streetCut.js): patching the clone again declared uMcA / uMcB / vMcW twice
+  // ("'uMcA' : redefinition", the shader failed to link; story polish Nov 21)
+  m.userData.metroCut = true;
   M.shopRooms = m;
   return m;
 }
@@ -48,7 +55,11 @@ export function roomKind(kind) {
   if (/cloth|boutique|fashion|shoe|bag|jewel|department/.test(k)) return 3;
   if (/cafe|coffee|bakery|pastry|ice_cream|bar|pub/.test(k)) return 2;
   if (/restaurant|fast_food|diner|food/.test(k)) return 5;
-  if (/bank|office|insurance|estate|travel|lawyer|clinic|dentist|salon|hairdresser|beauty/.test(k))
+  if (
+    /bank|office|insurance|estate|travel|lawyer|clinic|dentist|salon|hairdresser|beauty/.test(
+      k,
+    )
+  )
     return 4;
   if (
     /convenience|pharmacy|chemist|liquor|alcohol|supermarket|hardware|electronics|variety|deli|greengrocer|kiosk|mobile|books|gift|toys/.test(
@@ -69,7 +80,12 @@ export function updateShopRoomHide(lists) {
     for (const s of list) {
       if (n >= N) break;
       if (!s.built || !s.built.visible || !s.center) continue;
-      A[n].set(s.center.x, s.center.z, Math.cos(s.facing || 0), Math.sin(s.facing || 0));
+      A[n].set(
+        s.center.x,
+        s.center.z,
+        Math.cos(s.facing || 0),
+        Math.sin(s.facing || 0),
+      );
       B[n].set((s.W || 6) / 2 + 0.35, (s.D || 8) / 2 + 0.9);
       n++;
     }

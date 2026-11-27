@@ -79,13 +79,19 @@ const test = o.test || 'curb',
   kmh = +(o.kmh || 20);
 const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
 world.timestep = 1 / 60;
-world.createCollider(RAPIER.ColliderDesc.cuboid(200, 0.5, 400).setTranslation(0, -0.5, 0));
+world.createCollider(
+  RAPIER.ColliderDesc.cuboid(200, 0.5, 400).setTranslation(0, -0.5, 0),
+);
 const S0 = 45;
 const game = { RAPIER, world, physics: {}, player: null };
 installRelief(game);
 if (test === 'curb' || test === 'drop')
   world.createCollider(
-    RAPIER.ColliderDesc.cuboid(1.6, 0.075, 3.5).setTranslation(0, 0.075, S0 + 3.5),
+    RAPIER.ColliderDesc.cuboid(1.6, 0.075, 3.5).setTranslation(
+      0,
+      0.075,
+      S0 + 3.5,
+    ),
   );
 if (test === 'rock') {
   // half-buried rock under the left wheels (+x = left), 12 cm proud
@@ -116,7 +122,16 @@ if (test === 'pothole')
     D: 0.065,
   });
 if (test === 'bump')
-  game.physics.addRelief({ kind: 'bump', x: 0, z: S0, ax: 0, az: 1, len: 0.9, wid: 3.4, D: 0.075 });
+  game.physics.addRelief({
+    kind: 'bump',
+    x: 0,
+    z: S0,
+    ax: 0,
+    az: 1,
+    len: 0.9,
+    wid: 3.4,
+    D: 0.075,
+  });
 // chassis like vehicles.js createVehicle
 const [restLen, stiff] = spec.susp,
   eqLen = restLen - 9.81 / (4 * stiff),
@@ -154,7 +169,9 @@ const wheels = [
   [1, -1],
   [-1, -1],
 ].map(([sx, sz]) => ({ x: (sx * spec.track) / 2, z: (sz * spec.wb) / 2 }));
-const vc = createShapeVehicle(game, body, wheels, spec, restLen, stiff, { isPlayer: () => true });
+const vc = createShapeVehicle(game, body, wheels, spec, restLen, stiff, {
+  isPlayer: () => true,
+});
 // settle, then cruise
 const rec = [];
 const target = kmh / 3.6;
@@ -162,7 +179,10 @@ let t = 0;
 const q2e = (r) => {
   const sinp = 2 * (r.w * r.x - r.z * r.y);
   const pitch = Math.asin(Math.max(-1, Math.min(1, sinp)));
-  const roll = Math.atan2(2 * (r.w * r.z + r.x * r.y), 1 - 2 * (r.x * r.x + r.z * r.z));
+  const roll = Math.atan2(
+    2 * (r.w * r.z + r.x * r.y),
+    1 - 2 * (r.x * r.x + r.z * r.z),
+  );
   return { pitch: -pitch * 57.2958, roll: roll * 57.2958 };
 };
 let pvy = 0,
@@ -181,17 +201,25 @@ for (let k = 0; k < 60 * 30; k++) {
     } else if (test === 'corner') {
       thr = Math.max(0, Math.min(1, (target - sp) * 0.9 + 0.15));
       steer = p.z > 30 ? +(o.steer || 0.12) : 0;
-    } else thr = Math.max(0, Math.min(1, (target - sp) * 0.9 + (0.15 * target) / 10));
+    } else
+      thr = Math.max(
+        0,
+        Math.min(1, (target - sp) * 0.9 + (0.15 * target) / 10),
+      );
     steer += -p.x * 0.3; // hold x = 0
   }
   for (let i = 0; i < 4; i++) {
     const front = i < 2;
     vc.setWheelSteering(i, front ? steer * 0.6 : 0);
     const drv = spec.drive === 'awd' || (spec.drive === 'fwd' ? front : !front);
-    vc.setWheelEngineForce(i, drv ? (thr * spec.engine) / (spec.drive === 'awd' ? 4 : 2) : 0);
+    vc.setWheelEngineForce(
+      i,
+      drv ? (thr * spec.engine) / (spec.drive === 'awd' ? 4 : 2) : 0,
+    );
     vc.setWheelBrake(
       i,
-      (((brake ? brake : thr ? 0 : 0.06) * m * 2.6) / 60) * (front ? 1.15 : 0.85),
+      (((brake ? brake : thr ? 0 : 0.06) * m * 2.6) / 60) *
+        (front ? 1.15 : 0.85),
     );
   }
   vc.updateVehicle(1 / 60);
@@ -271,7 +299,8 @@ console.log(
         min: +Math.min(...sm((r) => r.gy)).toFixed(3),
         max: +Math.max(...sm((r) => r.gy)).toFixed(3),
       },
-      stopS: test === 'brake' ? +(rec[rec.length - 1].s - 40).toFixed(2) : undefined,
+      stopS:
+        test === 'brake' ? +(rec[rec.length - 1].s - 40).toFixed(2) : undefined,
     },
   }),
 );
@@ -300,7 +329,9 @@ console.log(
   }),
 );
 if (o.every)
-  for (const r of rec.filter((r, i) => i % +o.every === 0 && r.s > S0 - 3 && r.s < S0 + 14))
+  for (const r of rec.filter(
+    (r, i) => i % +o.every === 0 && r.s > S0 - 3 && r.s < S0 + 14,
+  ))
     console.log(
       r.s.toFixed(2),
       r.y.toFixed(3),

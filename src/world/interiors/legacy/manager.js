@@ -4,6 +4,7 @@
 // LOD'd hard (low-LOD stock strips → full labelled products for the 3 nearest), and disposed when far.
 import * as THREE from 'three';
 import { createCharacter } from '../../../player/characterModel.js';
+import { createRagdollSystem } from '../../../npc/ragdoll.js';
 import { rng as pedRng } from '../../../player/pedStyle.js';
 import {
   ProductBatch,
@@ -13,7 +14,14 @@ import {
   GARMENT_COLORS,
   FOOD_LIST,
 } from './products.js';
-import { TYPES, chooseType, chooseName, isOpenAt, busyFactor, srng } from './types.js';
+import {
+  TYPES,
+  chooseType,
+  chooseName,
+  isOpenAt,
+  busyFactor,
+  srng,
+} from './types.js';
 import { generateLayout, buildNav } from './layout.js';
 import { createLotFitter } from './fitlots.js';
 import {
@@ -62,6 +70,8 @@ const ACTIVE_R = 80,
   CH = 3,
   PROD_R = 11;
 const MAX_DYN_PROPS = 40;
+const INT_FAST_BUILD =
+  typeof location !== 'undefined' && /[?&]intfast=1\b/.test(location.search);
 const STATION_LAYOUT = {
   sushiConveyor: ['diner'],
   oysterBar: ['diner'],
@@ -98,23 +108,34 @@ export async function createInteriors(game) {
   const VINYL = [0xd8344a, 0x2a9d8f, 0x264653, 0xe9c46a, 0x6d597a],
     TABLE = [0xf1faee, 0x3d2c2e, 0x8a5a3a, 0x1d1d1f],
     CHAIR = [0x264653, 0x8a5a3a, 0xe76f51, 0x1d1d1f, 0xf4a261];
-  const trimHex = (def) => new THREE.Color(def.trim).lerp(new THREE.Color(0xffffff), 0.15).getHex();
+  const trimHex = (def) =>
+    new THREE.Color(def.trim).lerp(new THREE.Color(0xffffff), 0.15).getHex();
   const wallHex = (def, seed) =>
-    new THREE.Color(def.wall).offsetHSL(((seed % 7) - 3) * 0.015, 0.05, -0.04).getHex();
+    new THREE.Color(def.wall)
+      .offsetHSL(((seed % 7) - 3) * 0.015, 0.05, -0.04)
+      .getHex();
   // a sign/menu board: shared backboard material + glyph text lines (title + optional item/price rows)
   function board(w, h, title, rows, color, bgHex = 0x141414) {
     const g = new THREE.Group();
     g.add(new THREE.Mesh(new THREE.PlaneGeometry(w, h), stdMat(bgHex, 0.8)));
     const col = new THREE.Color(color).multiplyScalar(1.6);
     if (!rows) {
-      const t = textMesh(title, { size: h * 0.45, color: col, maxWidth: w * 0.9 });
+      const t = textMesh(title, {
+        size: h * 0.45,
+        color: col,
+        maxWidth: w * 0.9,
+      });
       t.position.z = 0.01;
       g.add(t);
       return g;
     }
     const n = Math.min(6, rows.length),
       lh = h / (n + 2.2);
-    const t = textMesh(title, { size: lh * 0.85, color: col, maxWidth: w * 0.9 });
+    const t = textMesh(title, {
+      size: lh * 0.85,
+      color: col,
+      maxWidth: w * 0.9,
+    });
     t.position.set(0, h / 2 - lh * 0.9, 0.01);
     g.add(t);
     rows.slice(0, n).forEach(([name, price], i) => {
@@ -152,7 +173,10 @@ export async function createInteriors(game) {
     }
   };
   function addStorefront(sf, index) {
-    const key = sf.id != null ? 'id' + sf.id : `${Math.round(sf.x * 10)},${Math.round(sf.z * 10)}`;
+    const key =
+      sf.id != null
+        ? 'id' + sf.id
+        : `${Math.round(sf.x * 10)},${Math.round(sf.z * 10)}`;
     if (byKey.has(key)) return;
     try {
       if (game.interiorsV2?.claims?.(sf)) return;
@@ -165,7 +189,8 @@ export async function createInteriors(game) {
     const facing = sf.facing || 0;
     const cos = Math.cos(facing),
       sin = Math.sin(facing);
-    const seed = Math.abs(Math.round(sf.x * 13.7 + sf.z * 7.3)) + index * 31 + 7;
+    const seed =
+      Math.abs(Math.round(sf.x * 13.7 + sf.z * 7.3)) + index * 31 + 7;
     const zone = sf.zone || zoneOf(sf.x, sf.z) || 'commercial';
     const type = gunLots.has(sf) ? 'guns' : chooseType(sf, index, zone, seed);
     const def = TYPES[type];
@@ -191,7 +216,10 @@ export async function createInteriors(game) {
       FY = 0.03;
       if (!(sf.y > 0) && city.groundHeightAt) {
         try {
-          const gy = city.groundHeightAt(sf.x + sin * (D / 2 + 1.5), sf.z + cos * (D / 2 + 1.5));
+          const gy = city.groundHeightAt(
+            sf.x + sin * (D / 2 + 1.5),
+            sf.z + cos * (D / 2 + 1.5),
+          );
           if (Number.isFinite(gy) && gy > -2) baseY = gy;
         } catch (e) {
           /* */
@@ -218,7 +246,11 @@ export async function createInteriors(game) {
     const theme = themeFor(type, sf, seed);
     const baseName = chooseName(type, sf, index, seed, oldCity);
     const fixedOld =
-      oldCity && index < 16 && !/^(.+) \1$/.test(baseName) && sf.kind && !TYPES[sf.kind];
+      oldCity &&
+      index < 16 &&
+      !/^(.+) \1$/.test(baseName) &&
+      sf.kind &&
+      !TYPES[sf.kind];
     const st = theme ? STATION_LAYOUT[theme.station] || def.layouts : null;
     const s = {
       key,
@@ -253,7 +285,9 @@ export async function createInteriors(game) {
       doorOpen: 0,
       lastSeen: 0,
       center: new THREE.Vector3(cx, baseY, cz),
-      layoutKey: st ? st[seed % st.length] : def.layouts[seed % def.layouts.length],
+      layoutKey: st
+        ? st[seed % st.length]
+        : def.layouts[seed % def.layouts.length],
     };
     if (!sf.name) uniqueName(s, sf, index, seed, oldCity);
     s.menu = theme
@@ -297,7 +331,8 @@ export async function createInteriors(game) {
     const x = s.center.x,
       z = s.center.z,
       R2 = 900 * 900;
-    const clash = (n) => (nameAt.get(n) || []).some((p) => (p[0] - x) ** 2 + (p[1] - z) ** 2 < R2);
+    const clash = (n) =>
+      (nameAt.get(n) || []).some((p) => (p[0] - x) ** 2 + (p[1] - z) ** 2 < R2);
     for (let k = 1; k <= 12 && clash(s.name); k++) {
       const s2 = seed + k * 7919;
       if (s.theme) {
@@ -342,7 +377,9 @@ export async function createInteriors(game) {
       sf.zone !== 'beach' &&
       !(sf.poi && sf.kind !== 'weapons');
     const byId = shells.filter(ok).sort((a, b) => (a.id ?? 0) - (b.id ?? 0));
-    const pref = byId.filter((sf) => sf.zone === 'commercial' || sf.zone === 'residential');
+    const pref = byId.filter(
+      (sf) => sf.zone === 'commercial' || sf.zone === 'residential',
+    );
     const pool = pref.length >= 5 ? pref : byId;
     if (!pool.length) return;
     const sp = city.playerSpawn;
@@ -350,7 +387,10 @@ export async function createInteriors(game) {
     if (sp) {
       // nearest suitable lot to spawn (prefer commercial/residential if within 300 m)
       const near = (list) =>
-        list.reduce((b, sf) => (!b || d2(sf, sp.x, sp.z) < d2(b, sp.x, sp.z) ? sf : b), null);
+        list.reduce(
+          (b, sf) => (!b || d2(sf, sp.x, sp.z) < d2(b, sp.x, sp.z) ? sf : b),
+          null,
+        );
       let n = near(pool);
       if (!n || d2(n, sp.x, sp.z) > 300 * 300) {
         const n2 = near(byId);
@@ -421,7 +461,9 @@ export async function createInteriors(game) {
       .filter(
         (sf) =>
           !byKey.has(
-            sf.id != null ? 'id' + sf.id : `${Math.round(sf.x * 10)},${Math.round(sf.z * 10)}`,
+            sf.id != null
+              ? 'id' + sf.id
+              : `${Math.round(sf.x * 10)},${Math.round(sf.z * 10)}`,
           ),
       );
     if (!fresh.length) return;
@@ -429,7 +471,9 @@ export async function createInteriors(game) {
     if (shells.length) {
       try {
         const t = performance.now();
-        if (!fitter) fitter = game.__lotFitter || createLotFitter(city.mapLayers?.buildingPolys);
+        if (!fitter)
+          fitter =
+            game.__lotFitter || createLotFitter(city.mapLayers?.buildingPolys);
         fitter.fit(shells);
         ingest.fit = fitter.res;
         fitStats = { ...fitter.stats, ms: Math.round(performance.now() - t) };
@@ -484,7 +528,10 @@ export async function createInteriors(game) {
     return g;
   }
   function fixedBody(s, cols) {
-    const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), s.facing);
+    const q = new THREE.Quaternion().setFromAxisAngle(
+      new THREE.Vector3(0, 1, 0),
+      s.facing,
+    );
     const body = world.createRigidBody(
       RAPIER.RigidBodyDesc.fixed()
         .setTranslation(s.center.x, s.baseY, s.center.z)
@@ -493,7 +540,9 @@ export async function createInteriors(game) {
     for (const [x, y, z, hx, hy, hz] of cols)
       if (hx > 0.01 && hy > 0.01 && hz > 0.01)
         world.createCollider(
-          RAPIER.ColliderDesc.cuboid(hx, hy, hz).setTranslation(x, y, z).setFriction(0.6),
+          RAPIER.ColliderDesc.cuboid(hx, hy, hz)
+            .setTranslation(x, y, z)
+            .setFriction(0.6),
           body,
         );
     return body;
@@ -507,11 +556,19 @@ export async function createInteriors(game) {
       zb = -D / 2 - T / 2;
     const grp = storeGroup(s);
     scene.add(grp);
-    const stucco = new THREE.MeshStandardMaterial({ color: def.wall, roughness: 0.92 });
-    const trim = new THREE.MeshStandardMaterial({ color: def.trim, roughness: 0.6 });
+    const stucco = new THREE.MeshStandardMaterial({
+      color: def.wall,
+      roughness: 0.92,
+    });
+    const trim = new THREE.MeshStandardMaterial({
+      color: def.trim,
+      roughness: 0.6,
+    });
     const awn = new THREE.MeshStandardMaterial({
       map: stripeTex(
-        def.trim === 0x1d1d1d ? '#1d1d1d' : '#' + def.trim.toString(16).padStart(6, '0'),
+        def.trim === 0x1d1d1d
+          ? '#1d1d1d'
+          : '#' + def.trim.toString(16).padStart(6, '0'),
         '#fff8ea',
       ),
       roughness: 0.8,
@@ -519,7 +576,8 @@ export async function createInteriors(game) {
     });
     const B = new Bucket();
     const cols = [];
-    const C = (x, y, z, sx, sy, sz) => cols.push([x, y, z, sx / 2, sy / 2, sz / 2]);
+    const C = (x, y, z, sx, sy, sz) =>
+      cols.push([x, y, z, sx / 2, sy / 2, sz / 2]);
     B.box(stucco, 0, H / 2, zb, Wo, H, T);
     B.box(stucco, -W / 2 - T / 2, H / 2, 0, T, H, Do);
     B.box(stucco, W / 2 + T / 2, H / 2, 0, T, H, Do);
@@ -544,14 +602,18 @@ export async function createInteriors(game) {
     }
     for (const x of [-Wo / 2 + 0.5, Wo / 2 - 0.5])
       B.box(stucco, x, (H - 1.2) / 2, zf, 1.0, H - 1.2, T);
-    for (const x of [dl - 0.06, dr + 0.06]) B.box(M.dark, x, 1.65, zf, 0.12, 3.3, T + 0.04);
+    for (const x of [dl - 0.06, dr + 0.06])
+      B.box(M.dark, x, 1.65, zf, 0.12, 3.3, T + 0.04);
     B.box(M.dark, 0, H - 1.2, zf, Wo - 2, 0.12, T + 0.06);
     B.box(trim, 0, H + 0.15, 0, Wo + 0.4, 0.3, Do + 0.4);
     B.box(M.metal, 0, H + 0.0, 0, Wo - 0.1, 0.1, Do - 0.1);
     C(0, H - 0.05, 0, Wo, 0.3, Do);
     B.box(M.metal, -Wo * 0.25, H + 0.5, -Do * 0.2, 1.6, 0.9, 1.2);
     B.box(
-      (s.floorMatOld = new THREE.MeshStandardMaterial({ color: 0x9a948a, roughness: 0.8 })),
+      (s.floorMatOld = new THREE.MeshStandardMaterial({
+        color: 0x9a948a,
+        roughness: 0.8,
+      })),
       0,
       -0.06,
       0,
@@ -568,7 +630,8 @@ export async function createInteriors(game) {
     B.box(trim, 0, H - 1.68, zf + T / 2 + 1.68, Wo - 1, 0.2, 0.05);
     const glassB = new Bucket();
     for (const [c, w] of s.glassRects || [])
-      if (w > 1.2) glassB.box(M.glass, c, 0.5 + (H - 1.7) / 2, zf, w - 1.0, H - 1.7, 0.04);
+      if (w > 1.2)
+        glassB.box(M.glass, c, 0.5 + (H - 1.7) / 2, zf, w - 1.0, H - 1.7, 0.04);
     B.build(grp);
     glassB.build(grp, { cast: false, receive: false });
     s.ext = { grp, body: fixedBody(s, cols) };
@@ -593,7 +656,9 @@ export async function createInteriors(game) {
         ? 'box'
         : 'neon'
       : s.shop?.signStyle || 'neon';
-    const scol = new THREE.Color(s.theme?.neon || (s.shop ? s.shop.trim : def.neon));
+    const scol = new THREE.Color(
+      s.theme?.neon || (s.shop ? s.shop.trim : def.neon),
+    );
     if (!s.theme && s.shop) scol.offsetHSL(0, 0.1, 0.12);
     if (sstyle !== 'script') {
       const board = new THREE.Mesh(
@@ -640,10 +705,16 @@ export async function createInteriors(game) {
     for (const side of [-1, 1]) {
       const door = new THREE.Group();
       const half = doorW / 2;
-      const pane = new THREE.Mesh(new THREE.BoxGeometry(half, 2.5, 0.04), M.glass);
+      const pane = new THREE.Mesh(
+        new THREE.BoxGeometry(half, 2.5, 0.04),
+        M.glass,
+      );
       pane.position.y = 1.3;
       door.add(pane);
-      const f1 = new THREE.Mesh(new THREE.BoxGeometry(half, 0.07, 0.06), M.dark);
+      const f1 = new THREE.Mesh(
+        new THREE.BoxGeometry(half, 0.07, 0.06),
+        M.dark,
+      );
       f1.position.y = 0.07;
       door.add(f1);
       const f2 = f1.clone();
@@ -657,17 +728,31 @@ export async function createInteriors(game) {
       grp.add(door);
       doors.push(door);
     }
-    s.facade = { signText, signK: -1, openSign, closedSign, doors, disposables: [] };
+    s.facade = {
+      signText,
+      signK: -1,
+      openSign,
+      closedSign,
+      doors,
+      disposables: [],
+    };
     // closed-door collider on its own body so it survives interior disposal
     try {
-      const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), s.facing);
+      const q = new THREE.Quaternion().setFromAxisAngle(
+        new THREE.Vector3(0, 1, 0),
+        s.facing,
+      );
       const b = world.createRigidBody(
         RAPIER.RigidBodyDesc.fixed()
           .setTranslation(s.center.x, s.baseY, s.center.z)
           .setRotation({ x: q.x, y: q.y, z: q.z, w: q.w }),
       );
       const c = world.createCollider(
-        RAPIER.ColliderDesc.cuboid(doorW / 2, 1.3, 0.06).setTranslation(doorX, 1.3, zFront - 0.12),
+        RAPIER.ColliderDesc.cuboid(doorW / 2, 1.3, 0.06).setTranslation(
+          doorX,
+          1.3,
+          zFront - 0.12,
+        ),
         b,
       );
       c.setEnabled?.(false);
@@ -696,9 +781,14 @@ export async function createInteriors(game) {
         { x: _q.x, y: _q.y, z: _q.z, w: _q.w },
         _doorShape,
         (col) => {
-          if (skipPlayer && col.handle === game.player.collider?.handle) return true;
+          if (skipPlayer && col.handle === game.player.collider?.handle)
+            return true;
           const b = col.parent();
-          if (b && !b.isFixed() && !(skipPlayer && b.handle === game.player.body?.handle)) {
+          if (
+            b &&
+            !b.isFixed() &&
+            !(skipPlayer && b.handle === game.player.body?.handle)
+          ) {
             hit = true;
             return false;
           }
@@ -706,10 +796,8 @@ export async function createInteriors(game) {
         },
       );
     } catch (e) {
-      /* query unavailable: fall back to "occupied" when the player is close */ const l = s.toLocal(
-        game.player.position.x,
-        game.player.position.z,
-      );
+      /* query unavailable: fall back to "occupied" when the player is close */ const l =
+        s.toLocal(game.player.position.x, game.player.position.z);
       hit = Math.hypot(l.x - s.doorX, l.z - fz) < 1.2;
     }
     return hit;
@@ -738,7 +826,8 @@ export async function createInteriors(game) {
       s.facade.openSign.visible = open;
       s.facade.closedSign.visible = !open;
     }
-    if (s.built?.panelMesh) s.built.panelMesh.material = open ? s.built.panel : panelMats().off;
+    if (s.built?.panelMesh)
+      s.built.panelMesh.material = open ? s.built.panel : panelMats().off;
     void force;
   }
 
@@ -798,7 +887,10 @@ export async function createInteriors(game) {
           : stdMat(trimHex(def), 0.55),
       vinylMat: stdMat(s.theme ? s.theme.pal.fabric : VINYL[s.seed % 5], 0.45),
       tableMat: stdMat(s.theme ? s.theme.pal.top : TABLE[s.seed % 4], 0.4),
-      chairMat: stdMat(s.theme ? s.theme.pal.fabric : CHAIR[(s.seed >> 2) % 5], 0.6),
+      chairMat: stdMat(
+        s.theme ? s.theme.pal.fabric : CHAIR[(s.seed >> 2) % 5],
+        0.6,
+      ),
       colorMat: (c) => stdMat(c.getHex(), 0.7),
       ledMat: glowMat(new THREE.Color(def.neon).multiplyScalar(2.2)),
       screenMats,
@@ -853,7 +945,8 @@ export async function createInteriors(game) {
       return props.length - 1;
     };
     const chunkOf = (x, z) =>
-      Math.max(0, Math.floor((x + W / 2) / CH)) + Math.max(0, Math.floor((z + D / 2) / CH)) * 64;
+      Math.max(0, Math.floor((x + W / 2) / CH)) +
+      Math.max(0, Math.floor((z + D / 2) / CH)) * 64;
     ctx.batch.chunkOf = chunkOf;
     const lowChunks = new Map();
     ctx.lowFor = (x, z) => {
@@ -868,7 +961,11 @@ export async function createInteriors(game) {
     const plainDefs = s.menu.filter((i) => !i[3]?.smash);
     ctx.addItem = (x, z, tag) => {
       const pool =
-        tag === 'smash' && smashDefs.length ? smashDefs : plainDefs.length ? plainDefs : s.menu;
+        tag === 'smash' && smashDefs.length
+          ? smashDefs
+          : plainDefs.length
+            ? plainDefs
+            : s.menu;
       const d = pool[itemI++ % pool.length];
       items.push({
         name: d[0],
@@ -882,9 +979,13 @@ export async function createInteriors(game) {
     const pois = [];
     ctx.poi = (x, z, ry, tag) => pois.push({ x, z, ry, tag });
     // shell finish: floor, ceiling + light panels, wall paint, mat, posters, speakers, camera
-    const fstyle = s.theme ? s.theme.floorStyle : def.floor[s.seed % def.floor.length];
+    const fstyle = s.theme
+      ? s.theme.floorStyle
+      : def.floor[s.seed % def.floor.length];
     const floorMat =
-      extraFloorMat(fstyle) || floorMats(floorTex)[fstyle] || floorMats(floorTex).tile;
+      extraFloorMat(fstyle) ||
+      floorMats(floorTex)[fstyle] ||
+      floorMats(floorTex).tile;
     const wstyle = s.theme ? s.theme.wall : s.shop.wall;
     const wtint = /plaster|stripe|subway/.test(wstyle)
       ? new THREE.Color(s.theme ? s.theme.pal.accent : def.wall)
@@ -909,8 +1010,22 @@ export async function createInteriors(game) {
       for (let z = -D / 2 + 1.8; z < D / 2 - 1; z += 3.2)
         B.box(panel, x, ch - 0.03, z, 1.2, 0.03, 0.6);
     B.add(finish, wallGeo(W, ch, wstyle), 0, ch / 2, -D / 2 + 0.012);
-    B.add(finish, wallGeo(D, ch, wstyle), -W / 2 + 0.012, ch / 2, 0, Math.PI / 2);
-    B.add(finish, wallGeo(D, ch, wstyle), W / 2 - 0.012, ch / 2, 0, -Math.PI / 2);
+    B.add(
+      finish,
+      wallGeo(D, ch, wstyle),
+      -W / 2 + 0.012,
+      ch / 2,
+      0,
+      Math.PI / 2,
+    );
+    B.add(
+      finish,
+      wallGeo(D, ch, wstyle),
+      W / 2 - 0.012,
+      ch / 2,
+      0,
+      -Math.PI / 2,
+    );
     B.box(
       s.theme ? stdMat(s.theme.pal.trim, 0.5) : ctx.trimMat,
       0,
@@ -991,7 +1106,12 @@ export async function createInteriors(game) {
     // fixtures
     let stationDone = false;
     for (const f of L.fixtures) {
-      if (s.theme?.station && !stationDone && STATION_ON.has(f.k) && STATIONS[s.theme.station]) {
+      if (
+        s.theme?.station &&
+        !stationDone &&
+        STATION_ON.has(f.k) &&
+        STATIONS[s.theme.station]
+      ) {
         stationDone = true;
         try {
           STATIONS[s.theme.station](ctx, f);
@@ -1018,7 +1138,13 @@ export async function createInteriors(game) {
     ly = performance.now();
     // hanging aisle signs
     const aisleNames = {
-      grocery: ['CEREAL & BREAKFAST', 'PASTA & SAUCES', 'CANNED GOODS', 'SNACKS', 'COFFEE & TEA'],
+      grocery: [
+        'CEREAL & BREAKFAST',
+        'PASTA & SAUCES',
+        'CANNED GOODS',
+        'SNACKS',
+        'COFFEE & TEA',
+      ],
       convenience: ['SNACKS', 'GROCERY', 'CANDY'],
       bodega: ['CHIPS', 'GROCERY', 'CAFÉ'],
       pharmacy: ['PAIN RELIEF', 'COLD & FLU', 'VITAMINS', 'FIRST AID'],
@@ -1069,7 +1195,9 @@ export async function createInteriors(game) {
         const pr = props[i];
         pr.im = im;
         pr.ii = k;
-        pr.m0 = _m.compose(_v.set(pr.x, FY, pr.z), _q.setFromAxisAngle(_up, pr.ry), _s1).clone();
+        pr.m0 = _m
+          .compose(_v.set(pr.x, FY, pr.z), _q.setFromAxisAngle(_up, pr.ry), _s1)
+          .clone();
         im.setMatrixAt(k, pr.m0);
       });
       im.computeBoundingSphere();
@@ -1132,7 +1260,10 @@ export async function createInteriors(game) {
     }
     if (!pts.length)
       for (let i = 0; i < 6; i++) {
-        const q = nav.freeReachable((R() - 0.5) * W * 0.7, (R() - 0.5) * D * 0.7);
+        const q = nav.freeReachable(
+          (R() - 0.5) * W * 0.7,
+          (R() - 0.5) * D * 0.7,
+        );
         if (q) pts.push({ ...q, ry: 0 });
       }
     const pay = pts.filter((p) => p.tag === 'pay');
@@ -1183,7 +1314,8 @@ export async function createInteriors(game) {
     for (let i = 0; i < max && deadBodies.length; i++) {
       const b = deadBodies.shift();
       try {
-        if (!world.bodies?.contains || world.bodies.contains(b.handle)) world.removeRigidBody(b);
+        if (!world.bodies?.contains || world.bodies.contains(b.handle))
+          world.removeRigidBody(b);
       } catch (e) {
         console.warn('[interiors] removeRigidBody', e);
       }
@@ -1219,7 +1351,8 @@ export async function createInteriors(game) {
     if (!b) return;
     hideInterior(s);
     b.grp.traverse((o) => {
-      if ((o.isMesh || o.isInstancedMesh) && !o.geometry?.userData?.shared) o.geometry?.dispose?.();
+      if ((o.isMesh || o.isInstancedMesh) && !o.geometry?.userData?.shared)
+        o.geometry?.dispose?.();
       if (o.isInstancedMesh) o.dispose?.();
     });
     for (const d of b.disposables) if (d.isBufferGeometry) d.dispose();
@@ -1265,7 +1398,11 @@ export async function createInteriors(game) {
           .setTranslation(w.x, s.baseY + s.FY + 0.002, w.z)
           .setRotation({ x: q.x, y: q.y, z: q.z, w: q.w });
         const body = world.createRigidBody(desc);
-        for (const [shape, a, x, y, z, m] of propColliders(pr.kind, pr.style, pr.colors)) {
+        for (const [shape, a, x, y, z, m] of propColliders(
+          pr.kind,
+          pr.style,
+          pr.colors,
+        )) {
           const cd =
             shape === 'cylinder'
               ? RAPIER.ColliderDesc.cylinder(a[0], a[1])
@@ -1296,7 +1433,13 @@ export async function createInteriors(game) {
   // add a shove along the player's motion so chairs slide, stools scoot and a sprinting player knocks chairs over.
   const _pp0 = new THREE.Vector3();
   let _ppT = 0;
-  const PROP_R = { chair: 0.3, stool: 0.21, plant: 0.25, sign: 0.32, bin: 0.21 };
+  const PROP_R = {
+    chair: 0.3,
+    stool: 0.21,
+    plant: 0.25,
+    sign: 0.32,
+    bin: 0.21,
+  };
   function pushProps(s, dt) {
     const b = s.built;
     if (!b?.props || dt <= 0) return;
@@ -1317,7 +1460,9 @@ export async function createInteriors(game) {
         dz = t.z - pp.z,
         d = Math.hypot(dx, dz);
       const r =
-        (pr.kind === 'table' ? (pr.colors.w || 0.8) / 2 + 0.05 : PROP_R[pr.kind] || 0.25) + 0.36;
+        (pr.kind === 'table'
+          ? (pr.colors.w || 0.8) / 2 + 0.05
+          : PROP_R[pr.kind] || 0.25) + 0.36;
       if (d > r + 0.6) continue;
       if (pr.body.isSleeping()) pr.body.wakeUp();
       if (d > r + 0.05 || sp < 0.3 || Math.abs(t.y - pp.y) > 1.5) continue;
@@ -1329,13 +1474,26 @@ export async function createInteriors(game) {
       );
       if (app <= 0.15) continue; // the KCC stops the player at the prop, so use the intended push too
       const m = pr.body.mass();
-      const k = m * Math.min(1.4, app / 1.6) * (pr.kind === 'table' ? 9 : 7.5) * dt; // > floor friction, so props slide instead of jamming
+      const k =
+        m * Math.min(1.4, app / 1.6) * (pr.kind === 'table' ? 9 : 7.5) * dt; // > floor friction, so props slide instead of jamming
       const sprint = !!P.state?.sprint && app > 3.5 && pr.kind === 'chair';
       pr.body.applyImpulseAtPoint(
-        { x: nx * k * (sprint ? 1.6 : 1), y: 0, z: nz * k * (sprint ? 1.6 : 1) },
+        {
+          x: nx * k * (sprint ? 1.6 : 1),
+          y: 0,
+          z: nz * k * (sprint ? 1.6 : 1),
+        },
         {
           x: t.x,
-          y: t.y + (sprint ? 0.8 : pr.kind === 'table' ? 0.12 : pr.kind === 'stool' ? 0.3 : 0.36),
+          y:
+            t.y +
+            (sprint
+              ? 0.8
+              : pr.kind === 'table'
+                ? 0.12
+                : pr.kind === 'stool'
+                  ? 0.3
+                  : 0.36),
           z: t.z,
         },
         true,
@@ -1389,11 +1547,15 @@ export async function createInteriors(game) {
     cand.sort((a, c) => a.d - c.d);
     let sum = 0;
     for (const c of cand) {
-      c.want = c.verts > 0 && c.d < PROD_R && (sum === 0 || sum + c.verts <= PROD_BUDGET);
+      c.want =
+        c.verts > 0 &&
+        c.d < PROD_R &&
+        (sum === 0 || sum + c.verts <= PROD_BUDGET);
       if (c.want) sum += c.verts;
     }
     for (const c of cand)
-      if (c.mesh && !c.want && (c.d > PROD_R + 2.5 || sum > PROD_BUDGET)) dropChunk(b, c);
+      if (c.mesh && !c.want && (c.d > PROD_R + 2.5 || sum > PROD_BUDGET))
+        dropChunk(b, c);
     if (b.stepper && !b.chunks.get(b.stepKey)?.want) {
       b.stepper = null;
       b.stepKey = null;
@@ -1430,7 +1592,8 @@ export async function createInteriors(game) {
     if (fl.length) return fl.pop();
     if (charThrottle > 0) return null;
     if (charCount >= MAX_CHARS) {
-      for (const k of Object.keys(freeChars)) if (freeChars[k].length) return freeChars[k].pop();
+      for (const k of Object.keys(freeChars))
+        if (freeChars[k].length) return freeChars[k].pop();
       return null;
     }
     const [gender, outfit] = cls.split(':');
@@ -1439,8 +1602,14 @@ export async function createInteriors(game) {
     let char = null;
     try {
       char =
-        game.npc?.createPed?.({ seed, zone: outfit, outfit, gender, force: true, personality }) ||
-        null;
+        game.npc?.createPed?.({
+          seed,
+          zone: outfit,
+          outfit,
+          gender,
+          force: true,
+          personality,
+        }) || null;
     } catch (e) {
       char = null;
     }
@@ -1482,7 +1651,10 @@ export async function createInteriors(game) {
       p.body = world.createRigidBody(
         RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(0, -80, 0),
       );
-      world.createCollider(RAPIER.ColliderDesc.capsule(0.6, 0.28).setFriction(0.5), p.body);
+      world.createCollider(
+        RAPIER.ColliderDesc.capsule(0.6, 0.28).setFriction(0.5),
+        p.body,
+      );
     } catch (e) {
       /* */
     }
@@ -1504,6 +1676,7 @@ export async function createInteriors(game) {
     flair: 'chatty',
   };
   function release(p) {
+    endFall(p);
     park(p);
     p.store = null;
     p.route = [];
@@ -1539,10 +1712,16 @@ export async function createInteriors(game) {
     let outfit = 'casual';
     if (R() < (d.beach ?? (s.zone === 'beach' ? 0.6 : 0))) outfit = 'beach';
     else if (
-      R() < (d.business ?? ((s.zone === 'downtown' || s.zone === 'business') && !night ? 0.45 : 0))
+      R() <
+      (d.business ??
+        ((s.zone === 'downtown' || s.zone === 'business') && !night ? 0.45 : 0))
     )
       outfit = 'business';
-    else if (s.type === 'bar' || s.type === 'club' || (s.zone === 'nightlife' && night))
+    else if (
+      s.type === 'bar' ||
+      s.type === 'club' ||
+      (s.zone === 'nightlife' && night)
+    )
       outfit = 'nightlife';
     else if (s.type === 'sport') outfit = 'sport';
     return (female ? 'f' : 'm') + ':' + outfit;
@@ -1561,11 +1740,19 @@ export async function createInteriors(game) {
           : 0;
     if (p.body) {
       if (p.sitting) p.body.setNextKinematicTranslation({ x: 0, y: -80, z: 0 });
-      else p.body.setNextKinematicTranslation({ x: w.x, y: w.y + 0.9 + s.FY, z: w.z });
+      else
+        p.body.setNextKinematicTranslation({
+          x: w.x,
+          y: w.y + 0.9 + s.FY,
+          z: w.z,
+        });
     }
     if (p.tray) p.tray.visible = !!p.carrying;
   }
-  const outside = (s) => ({ x: s.doorX + (Math.random() - 0.5) * 1.5, z: s.D / 2 + 2.5 });
+  const outside = (s) => ({
+    x: s.doorX + (Math.random() - 0.5) * 1.5,
+    z: s.D / 2 + 2.5,
+  });
   function routeTo(s, p, tx, tz) {
     const b = s.built;
     const inside = p.z < s.D / 2 - 0.2;
@@ -1632,7 +1819,12 @@ export async function createInteriors(game) {
     p.seat = st;
     const sp = seatPose(s, st) || st;
     const back = st.prop != null ? 0.95 : 0.4;
-    routeTo(s, p, sp.x - Math.sin(sp.ry ?? 0) * back, sp.z - Math.cos(sp.ry ?? 0) * back);
+    routeTo(
+      s,
+      p,
+      sp.x - Math.sin(sp.ry ?? 0) * back,
+      sp.z - Math.cos(sp.ry ?? 0) * back,
+    );
     p.next = 'sit';
     return true;
   }
@@ -1640,7 +1832,9 @@ export async function createInteriors(game) {
     const b = s.built;
     const t = b.pay[0];
     if (!t) return null;
-    const q = b.people.filter((o) => o !== p && (o.next === 'order' || o.state === 'order')).length;
+    const q = b.people.filter(
+      (o) => o !== p && (o.next === 'order' || o.state === 'order'),
+    ).length;
     const fx = Math.sin(t.ry ?? 0),
       fz = Math.cos(t.ry ?? 0);
     return { x: t.x - fx * 0.8 * q, z: t.z - fz * 0.8 * q, ry: t.ry };
@@ -1695,6 +1889,149 @@ export async function createInteriors(game) {
     routeTo(s, p, t.x, t.z);
     p.next = 'browse';
   }
+  // ---------------------------------------------------------------- seat falls
+  // Nov 22 (user: "I knocked the chair from under these ladies ... they never fell"): a seated person whose chair or
+  // stool is knocked over, or shoved more than SEAT_SLIP from under them, drops in a ragdoll (their own small system,
+  // no breaks), cries out, lies a moment, gets up with the captured get-up (face up: LayToIdle; face down: the
+  // hands-and-knees push-up) blended from the pose they landed in, then hurries out. ?seatfall=0 = the old stand-up.
+  const SEAT_FALLS = !(
+    typeof location !== 'undefined' && /[?&]seatfall=0\b/.test(location.search)
+  );
+  const SEAT_SLIP = 0.3;
+  let fallSys = null,
+    fallFrame = -1;
+  const fallen = new Set();
+  function seatFall(s, p) {
+    if (!SEAT_FALLS || p.fallen || !p.char?.getBone) return false;
+    try {
+      fallSys ||= createRagdollSystem(game, 3);
+    } catch (e) {
+      return false;
+    }
+    const yaw = s.facing + p.heading;
+    // straight down where the seat was (onto the backside), tipping back a little: not over the moved chair
+    const bx = -Math.sin(yaw),
+      bz = -Math.cos(yaw);
+    let rd = null;
+    try {
+      p.char.root.updateMatrixWorld(true);
+      rd = fallSys.start(p.char, {
+        kind: 'seat',
+        vel: { x: bx * 0.45, y: -1.3, z: bz * 0.45 },
+        spin: (Math.random() - 0.5) * 0.8,
+        strength: 0.5,
+        lethal: false,
+        balance: false,
+        breaks: false,
+      });
+    } catch (e) {
+      console.warn('[interiors] seat fall', e);
+    }
+    if (!rd) return false;
+    p.char.__ragdoll = true;
+    p.fallen = { rd, t: 0, phase: 'rag', face: null, dur: 0, rate: 1 };
+    fallen.add(p);
+    if (p.seat) p.seat.taken = null;
+    p.seat = null;
+    p.seatAt = null;
+    p.sitting = false;
+    p.seatY = 0;
+    p.wait = 0;
+    p.idleStyle = null;
+    p.dancing = false;
+    p.route = [];
+    p.speed = 0;
+    p.next = null;
+    // a cry as they go (the shared scream bank, quieter: a startled shout, not a horror scream)
+    try {
+      const w = s.toWorld(p.x, p.z);
+      game.audio?.play?.('scream', {
+        position: { x: w.x, y: w.y + 1, z: w.z },
+        volume: 0.55,
+      });
+    } catch (e) {
+      /* no audio */
+    }
+    return true;
+  }
+  function updateFalls(dt) {
+    const f = game.clock?.elapsed ?? performance.now();
+    if (!fallSys || !fallen.size || f === fallFrame) return;
+    fallFrame = f;
+    try {
+      fallSys.update(dt);
+    } catch (e) {
+      console.warn('[interiors] seat fall update', e);
+    }
+  }
+  function endFall(p) {
+    const F = p.fallen;
+    if (!F) return;
+    if (F.rd) fallSys?.remove(F.rd);
+    if (p.char) p.char.__ragdoll = false;
+    p.fallen = null;
+    fallen.delete(p);
+  }
+  function stepFallen(s, p, dt) {
+    const F = p.fallen;
+    F.t += dt;
+    const c = p.char;
+    if (F.phase === 'rag') {
+      const rd = F.rd;
+      const ready = F.t > 1.1 && (fallSys.readyToGetUp(rd) || F.t > 2.4);
+      if (!ready) return;
+      const info = fallSys.poseInfo(rd);
+      if (!info) {
+        endFall(p);
+        return;
+      }
+      const hx = info.head.x - info.pelvis.x,
+        hz = info.head.z - info.pelvis.z;
+      const lay = c.clipDuration?.('getUpLay') > 0;
+      const face = info.faceUp ? (lay ? 'lay' : 'back') : 'prone';
+      const yaw = face === 'prone' ? Math.atan2(hx, hz) : Math.atan2(-hx, -hz);
+      const l = s.toLocal(info.pelvis.x, info.pelvis.z);
+      p.x = l.x;
+      p.z = l.z;
+      p.heading = yaw - s.facing;
+      p.bowT = 0;
+      p.reachT = 0;
+      place(s, p);
+      c.root.updateMatrixWorld(true);
+      fallSys.handoff(rd);
+      F.rd = null;
+      c.__ragdoll = false;
+      c.snapshotPose?.(0.35);
+      F.phase = 'getup';
+      F.t = 0;
+      F.face = face;
+      // the captured face-up get-up a touch slower than captured; the procedural ones quicker (~2 s)
+      F.rate = face === 'lay' ? 0.9 : face === 'back' ? 1.25 : 1.55;
+      const clip =
+        face === 'lay'
+          ? 'getUpLay'
+          : face === 'back'
+            ? 'getUpBack'
+            : 'getUpProne';
+      F.dur = (c.clipDuration?.(clip) || 2.8) / F.rate;
+    }
+    place(s, p);
+    c.update(dt, {
+      speed: 0,
+      grounded: true,
+      getUp: F.face,
+      getUpRate: F.rate,
+    });
+    if (F.t < F.dur - 0.3 / F.rate) return;
+    endFall(p);
+    // up again: out of here, quickly
+    p.flee = true;
+    p.leaving = true;
+    const b = s.built;
+    routeTo(s, p, b.nav.door.x, b.nav.door.z);
+    p.route.push({ x: s.doorX, z: s.D / 2 + 0.8 });
+    p.exit = true;
+  }
   function stepPerson(s, p, dt, night) {
     if (p.bowT > 0) p.bowT -= dt * 1.4;
     if (p.reachT > 0) p.reachT -= dt * 0.8;
@@ -1703,6 +2040,13 @@ export async function createInteriors(game) {
       p.speed = 0;
       if (p.sitting && p.seat) {
         const sp = seatPose(s, p.seat);
+        // the seat tipped over or slid out from under them: they go down (seatFall), not stand up calmly
+        if (sp && !p.seatAt) p.seatAt = { x: sp.x, z: sp.z };
+        const lost =
+          !sp ||
+          (p.seatAt &&
+            Math.hypot(sp.x - p.seatAt.x, sp.z - p.seatAt.z) > SEAT_SLIP);
+        if (lost && seatFall(s, p)) return;
         if (!sp) {
           p.wait = 0;
         } else {
@@ -1717,6 +2061,7 @@ export async function createInteriors(game) {
       p.bob = 0;
       p.dancing = false;
       p.sitting = false;
+      p.seatAt = null;
       p.seatY = 0;
       p.idleStyle = null;
       if (p.seat) {
@@ -1761,7 +2106,10 @@ export async function createInteriors(game) {
         p.heading = sp.ry;
         p.seatY = sp.y;
         p.idleStyle = 'sitBench';
-        p.wait = SERVICE(s) === 'wait' ? 10 + Math.random() * 20 : 20 + Math.random() * 45;
+        p.wait =
+          SERVICE(s) === 'wait'
+            ? 10 + Math.random() * 20
+            : 20 + Math.random() * 45;
         p.next = Math.random() < 0.5 ? 'leave-after' : null;
         if (SERVICE(s) === 'counter') p.next = 'leave-after';
         return;
@@ -1820,7 +2168,10 @@ export async function createInteriors(game) {
       routeTo(s, p, b.nav.door.x, b.nav.door.z);
       p.route.push(
         { x: s.doorX, z: s.D / 2 + 0.8 },
-        { x: s.doorX + (Math.random() < 0.5 ? -1 : 1) * (4 + Math.random() * 4), z: s.D / 2 + 7 },
+        {
+          x: s.doorX + (Math.random() < 0.5 ? -1 : 1) * (4 + Math.random() * 4),
+          z: s.D / 2 + 7,
+        },
       );
       p.exit = true;
     }
@@ -1849,7 +2200,11 @@ export async function createInteriors(game) {
     const L = b.L;
     const R = Math.random;
     if (def.behaviour === 'door')
-      return { x: s.doorX + (s.doorX > 0 ? -1.3 : 1.3), z: s.D / 2 - 1.3, ry: Math.PI };
+      return {
+        x: s.doorX + (s.doorX > 0 ? -1.3 : 1.3),
+        z: s.D / 2 - 1.3,
+        ry: Math.PI,
+      };
     if (def.behaviour === 'dj') {
       const c = L.clerks.find((c) => c.role === 'dj');
       return c || null;
@@ -1859,7 +2214,9 @@ export async function createInteriors(game) {
       return { x: t.x + (R() - 0.5), z: t.z + 0.3, ry: t.ry ?? 0 };
     }
     const c =
-      L.clerks.filter((c) => c.role !== 'dj' && c.role !== 'desk').find((c) => !used.has(c)) ||
+      L.clerks
+        .filter((c) => c.role !== 'dj' && c.role !== 'desk')
+        .find((c) => !used.has(c)) ||
       L.clerks.find((c) => !used.has(c)) ||
       L.clerks[0];
     if (c) used.add(c);
@@ -1914,8 +2271,12 @@ export async function createInteriors(game) {
           routeTo(
             s,
             c,
-            sp.x - Math.sin(sp.ry ?? 0) * 0.55 + Math.cos(sp.ry ?? 0) * 0.75 * sd,
-            sp.z - Math.cos(sp.ry ?? 0) * 0.55 - Math.sin(sp.ry ?? 0) * 0.75 * sd,
+            sp.x -
+              Math.sin(sp.ry ?? 0) * 0.55 +
+              Math.cos(sp.ry ?? 0) * 0.75 * sd,
+            sp.z -
+              Math.cos(sp.ry ?? 0) * 0.55 -
+              Math.sin(sp.ry ?? 0) * 0.75 * sd,
           );
           c.wait = 1.8;
         } else {
@@ -1940,7 +2301,9 @@ export async function createInteriors(game) {
         c.side = -(c.side || 1);
         const ax = Math.cos(c.home.ry),
           az = -Math.sin(c.home.ry);
-        c.route = [{ x: c.home.x + ax * 0.6 * c.side, z: c.home.z + az * 0.6 * c.side }];
+        c.route = [
+          { x: c.home.x + ax * 0.6 * c.side, z: c.home.z + az * 0.6 * c.side },
+        ];
         c.wait = 2.5 + R() * 2;
         return;
       }
@@ -1952,7 +2315,9 @@ export async function createInteriors(game) {
         c.wait = (c.wait || 0) - dt;
         c.speed = 0;
         c.heading = c.home.ry;
-        const near = b.people.find((p) => p.sitting && Math.hypot(p.x - c.x, p.z - c.z) < 2.2);
+        const near = b.people.find(
+          (p) => p.sitting && Math.hypot(p.x - c.x, p.z - c.z) < 2.2,
+        );
         if (near || dPl < 3) c.idleStyle = 'talk';
         if (def.personality === 'flair' && c.spinT > 0) {
           c.spinT -= dt;
@@ -1963,7 +2328,10 @@ export async function createInteriors(game) {
           const ax = Math.cos(c.home.ry),
             az = -Math.sin(c.home.ry);
           c.route = [
-            { x: c.home.x + ax * (0.5 + R()) * c.side, z: c.home.z + az * (0.5 + R()) * c.side },
+            {
+              x: c.home.x + ax * (0.5 + R()) * c.side,
+              z: c.home.z + az * (0.5 + R()) * c.side,
+            },
           ];
           c.wait = 3 + R() * 4;
           if (def.personality === 'flair' && R() < 0.4) c.spinT = 0.7;
@@ -1983,7 +2351,8 @@ export async function createInteriors(game) {
         c.z = c.home.z;
         c.speed = 0;
         c.heading = Math.atan2(pl.x - c.x, pl.z - c.z);
-        if (s.type === 'guns' && (s.robbery || s.alarmT > 0)) c.idleStyle = null;
+        if (s.type === 'guns' && (s.robbery || s.alarmT > 0))
+          c.idleStyle = null;
         return;
       }
       default: {
@@ -1997,8 +2366,10 @@ export async function createInteriors(game) {
         c.heading = c.home.ry;
         c.speed = 0;
         if (robbed) return;
-        if (def.personality === 'bored') c.idleStyle = dPl < 2.5 ? null : 'phone';
-        else if (def.personality === 'chatty' && dPl < 4.5) c.idleStyle = 'talk';
+        if (def.personality === 'bored')
+          c.idleStyle = dPl < 2.5 ? null : 'phone';
+        else if (def.personality === 'chatty' && dPl < 4.5)
+          c.idleStyle = 'talk';
         else if (def.behaviour === 'cook' || def.behaviour === 'chef') {
           c.cookT = (c.cookT || 0) - dt;
           if (c.cookT <= 0) {
@@ -2017,7 +2388,11 @@ export async function createInteriors(game) {
     const R = Math.random;
     // staff (named personas)
     const defs = s.staffDefs || [];
-    const wantStaff = s.open ? Math.min(defs.length, 4) : s.seed % 2 === 0 ? 1 : 0;
+    const wantStaff = s.open
+      ? Math.min(defs.length, 4)
+      : s.seed % 2 === 0
+        ? 1
+        : 0;
     if (!b.usedHomes) b.usedHomes = new Set();
     while (b.staff.length < wantStaff && !b.spawnedThisFrame) {
       const def = defs[b.staff.length];
@@ -2035,7 +2410,11 @@ export async function createInteriors(game) {
             ? 'nightlife'
             : 'casual';
       const pers = PERSONA_MAP[def.personality] || 'friendly';
-      const p = acquire(def.gender + ':' + outfit, s.seed + 7 + b.staff.length * 17, pers);
+      const p = acquire(
+        def.gender + ':' + outfit,
+        s.seed + 7 + b.staff.length * 17,
+        pers,
+      );
       if (!p) break;
       try {
         p.char.setPersonality?.(pers);
@@ -2070,12 +2449,22 @@ export async function createInteriors(game) {
     for (const c of b.staff) {
       staffStep(s, c, dt, night, pl);
       place(s, c);
-      c.char.update(dt, { speed: c.speed, grounded: true, idleStyle: c.idleStyle || undefined });
-      if (s.open && c.head && s.dist < 15 && c.persona?.behaviour !== 'waiter') {
+      c.char.update(dt, {
+        speed: c.speed,
+        grounded: true,
+        idleStyle: c.idleStyle || undefined,
+      });
+      if (
+        s.open &&
+        c.head &&
+        s.dist < 15 &&
+        c.persona?.behaviour !== 'waiter'
+      ) {
         let a = Math.atan2(pl.x - c.x, pl.z - c.z) - c.heading;
         a = Math.atan2(Math.sin(a), Math.cos(a));
         c.head.rotation.y +=
-          THREE.MathUtils.clamp(a, -1.0, 1.0) * (c.persona?.personality === 'nervous' ? 1.0 : 0.8);
+          THREE.MathUtils.clamp(a, -1.0, 1.0) *
+          (c.persona?.personality === 'nervous' ? 1.0 : 0.8);
       }
       if (
         c === s.clerk &&
@@ -2092,9 +2481,14 @@ export async function createInteriors(game) {
     }
     // patrons
     const area = s.W * s.D;
-    const cap = Math.min(s.def.patrons + (s.theme ? 2 : 0), Math.floor(area / 9) + 1);
+    const cap = Math.min(
+      s.def.patrons + (s.theme ? 2 : 0),
+      Math.floor(area / 9) + 1,
+    );
     const want =
-      s.open && !s.robbed && !s.robbery ? Math.round(cap * busyFactor(hour, s.def.busy)) : 0;
+      s.open && !s.robbed && !s.robbery
+        ? Math.round(cap * busyFactor(hour, s.def.busy))
+        : 0;
     const active = b.people.filter((p) => !p.gone && !p.flee).length;
     b.spawnT = (b.spawnT || 0) - dt;
     if (active < want && b.spawnT <= 0 && !b.spawnedThisFrame) {
@@ -2151,9 +2545,20 @@ export async function createInteriors(game) {
       b.spawnT = b.warm ? 3 + R() * 6 : 0;
     }
     if (active >= want) b.warm = true;
+    updateFalls(dt);
     for (let i = b.people.length - 1; i >= 0; i--) {
       const p = b.people[i];
-      if (!p.leaving && active > want + 1 && !p.flee && !p.sitting && R() < dt * 0.05)
+      if (p.fallen) {
+        stepFallen(s, p, dt);
+        continue;
+      }
+      if (
+        !p.leaving &&
+        active > want + 1 &&
+        !p.flee &&
+        !p.sitting &&
+        R() < dt * 0.05
+      )
         p.leaving = true;
       stepPerson(s, p, dt, night);
       if (p.gone) {
@@ -2181,11 +2586,13 @@ export async function createInteriors(game) {
     }
   };
   let helpShown = null;
+  let helpAnchor; // world prompt anchor of the item interact() picked
+  // re-sent every frame with its anchor (other systems clear the shared help line); null only once
   const setHelp = (t) => {
-    if (t === helpShown) return;
+    if (!t && !helpShown) return;
     helpShown = t;
     try {
-      game.hud?.help?.(t);
+      game.hud?.help?.(t, t ? helpAnchor : undefined);
     } catch (e) {
       /* */
     }
@@ -2222,7 +2629,8 @@ export async function createInteriors(game) {
     }
   };
   function startRobbery(s) {
-    if (s.robbery || s.robbed || !s.open || !s.clerk || s.type === 'club') return;
+    if (s.robbery || s.robbed || !s.open || !s.clerk || s.type === 'club')
+      return;
     const per = s.clerk.persona;
     if (per?.personality === 'tough') {
       // this owner draws on robbers
@@ -2253,7 +2661,10 @@ export async function createInteriors(game) {
       return;
     }
     s.robbery = { t: per?.personality === 'nervous' ? 1.5 : 0, paid: false };
-    notify(per ? line(per, 'rob') : 'Clerk: "Okay, okay! Don\'t hurt me!"', 2500);
+    notify(
+      per ? line(per, 'rob') : 'Clerk: "Okay, okay! Don\'t hurt me!"',
+      2500,
+    );
     try {
       game.audio?.play?.('scream', { position: s.center });
     } catch (e) {
@@ -2265,8 +2676,14 @@ export async function createInteriors(game) {
     game.on?.('punch', (e) => {
       const s = current;
       if (!s || !e?.position) return;
-      if (Math.hypot(e.position.x - s.counterPos.x, e.position.z - s.counterPos.z) < 2.4) {
-        if (s.clerk?.persona && !s.robbery) notify(line(s.clerk.persona, 'punch'), 2000);
+      if (
+        Math.hypot(
+          e.position.x - s.counterPos.x,
+          e.position.z - s.counterPos.z,
+        ) < 2.4
+      ) {
+        if (s.clerk?.persona && !s.robbery)
+          notify(line(s.clerk.persona, 'punch'), 2000);
         startRobbery(s);
       }
     });
@@ -2287,8 +2704,15 @@ export async function createInteriors(game) {
 
   function interact(s, pp, P) {
     let help = null;
+    helpAnchor = undefined;
     if (!(s.open && s.clerk)) return null;
-    if (P.aiming && P.weapon && P.weapon !== 'fist' && !s.robbery && !s.robbed) {
+    if (
+      P.aiming &&
+      P.weapon &&
+      P.weapon !== 'fist' &&
+      !s.robbery &&
+      !s.robbed
+    ) {
       const cw = s.toWorld(s.clerk.x, s.clerk.z);
       const dx = cw.x - pp.x,
         dz = cw.z - pp.z,
@@ -2298,7 +2722,10 @@ export async function createInteriors(game) {
         az = -Math.cos(yaw),
         fx = Math.sin(P.heading),
         fz = Math.cos(P.heading);
-      if (dist < 14 && Math.max(ax * dx + az * dz, fx * dx + fz * dz) / dist > 0.85)
+      if (
+        dist < 14 &&
+        Math.max(ax * dx + az * dz, fx * dx + fz * dz) / dist > 0.85
+      )
         startRobbery(s);
     }
     if (s.robbery && !s.robbery.paid)
@@ -2315,6 +2742,11 @@ export async function createInteriors(game) {
       }
     }
     if (!best) return null;
+    helpAnchor = {
+      x: best.pos.x,
+      y: Number.isFinite(best.pos.y) ? best.pos.y + 0.3 : undefined,
+      z: best.pos.z,
+    };
     help = best.action?.smash
       ? best.smashed
         ? `${best.name}: case smashed`
@@ -2326,7 +2758,8 @@ export async function createInteriors(game) {
     if (inp?.pressed?.('KeyE')) {
       if (best.action?.smash)
         notify(`${best.name}: $${best.price}. Not today? (G smashes the case)`);
-      else if (best.price === 0) notify('Card declined. Try robbing the place instead.');
+      else if (best.price === 0)
+        notify('Card declined. Try robbing the place instead.');
       else if ((P.money || 0) >= best.price) {
         P.money -= best.price;
         const a = best.action;
@@ -2412,7 +2845,9 @@ export async function createInteriors(game) {
         }
       } else {
         if (best.heal) P.health = Math.min(100, (P.health || 0) + best.heal);
-        notify(`Pocketed ${best.name}${best.heal ? '  +' + best.heal + ' health' : ''}`);
+        notify(
+          `Pocketed ${best.name}${best.heal ? '  +' + best.heal + ' health' : ''}`,
+        );
       }
     }
     return help;
@@ -2556,14 +2991,19 @@ export async function createInteriors(game) {
     ...screenMats,
   ];
   for (const t of Object.values(TYPES)) {
-    warmMats.push(stdMat(trimHex(t), 0.55), glowMat(new THREE.Color(t.neon).multiplyScalar(2.2)));
+    warmMats.push(
+      stdMat(trimHex(t), 0.55),
+      glowMat(new THREE.Color(t.neon).multiplyScalar(2.2)),
+    );
     for (let k = 0; k < 7; k++) warmMats.push(stdMat(wallHex(t, k), 0.9));
   }
   for (const h of [...VINYL]) warmMats.push(stdMat(h, 0.45));
   for (const h of TABLE) warmMats.push(stdMat(h, 0.4));
   for (const h of CHAIR) warmMats.push(stdMat(h, 0.6));
-  for (const c of GARMENT_COLORS) warmMats.push(stdMat(new THREE.Color(c).getHex(), 0.7));
-  for (const st of ['#ffffff', '#1d3557']) warmMats.push(stdMat(new THREE.Color(st).getHex(), 0.8));
+  for (const c of GARMENT_COLORS)
+    warmMats.push(stdMat(new THREE.Color(c).getHex(), 0.7));
+  for (const st of ['#ffffff', '#1d3557'])
+    warmMats.push(stdMat(new THREE.Color(st).getHex(), 0.8));
   for (const st of WALL_STYLES) warmMats.push(finishMat(st, 0xffffff));
   for (const st of FLOOR_EXTRA_STYLES) warmMats.push(extraFloorMat(st));
   for (const t of Object.values(THEMES)) {
@@ -2574,7 +3014,9 @@ export async function createInteriors(game) {
         warmMats.push(
           finishMat(
             st,
-            new THREE.Color(t.palette.accent).lerp(new THREE.Color(0xffffff), 0.72).getHex(),
+            new THREE.Color(t.palette.accent)
+              .lerp(new THREE.Color(0xffffff), 0.72)
+              .getHex(),
           ),
         );
   }
@@ -2623,9 +3065,12 @@ export async function createInteriors(game) {
     if (scanT <= 0) {
       scanT = 0.25;
       nearList = near(pp.x, pp.z, DISPOSE_R + 20);
-      for (const s of nearList) s.dist = Math.hypot(pp.x - s.center.x, pp.z - s.center.z);
+      for (const s of nearList)
+        s.dist = Math.hypot(pp.x - s.center.x, pp.z - s.center.z);
       nearList.sort((a, b) => a.dist - b.dist);
-    } else for (const s of nearList) s.dist = Math.hypot(pp.x - s.center.x, pp.z - s.center.z);
+    } else
+      for (const s of nearList)
+        s.dist = Math.hypot(pp.x - s.center.x, pp.z - s.center.z);
 
     // build / show / hide / dispose (one heavy op per frame)
     // only the MAX_ACTIVE nearest storefronts within ACTIVE_R get a live interior (dense Miami blocks have dozens)
@@ -2634,9 +3079,14 @@ export async function createInteriors(game) {
       if (s.dist >= ACTIVE_R || wanted.size >= MAX_ACTIVE) break;
       if (!s.failed) wanted.add(s);
     }
+    // Keys frame rate (Nov 26): a car going faster than ~40 km/h starts no new interior builds (each spent up to 5 ms of
+    // every frame for shops the player was passing at highway speed); built ones still show. ?intfast=1 = old.
+    const veh = P.state?.inVehicle ? P.state.vehicle?.body : null;
+    const lv = veh?.linvel?.();
+    const fast = !INT_FAST_BUILD && !!lv && Math.hypot(lv.x, lv.z) > 11;
     for (const s of wanted) {
       if (!s.built) {
-        if (!pending && hasShell(s)) {
+        if (!pending && !fast && hasShell(s)) {
           refreshShellFields(s);
           pending = { s, it: buildInteriorGen(s) };
         }
@@ -2644,19 +3094,23 @@ export async function createInteriors(game) {
     }
     const built = list.filter((s) => s.built);
     for (const s of built) {
-      if (!nearList.includes(s)) s.dist = Math.hypot(pp.x - s.center.x, pp.z - s.center.z);
+      if (!nearList.includes(s))
+        s.dist = Math.hypot(pp.x - s.center.x, pp.z - s.center.z);
       if (
         s.built.visible &&
-        (s.dist > DISPOSE_R || (!wanted.has(s) && s.dist > 25 && !s.isInside(pp)))
+        (s.dist > DISPOSE_R ||
+          (!wanted.has(s) && s.dist > 25 && !s.isInside(pp)))
       ) {
         hideInterior(s);
         s.lastSeen = performance.now();
       }
     }
-    const hidden = built.filter((s) => s.built && !s.built.visible).sort((a, b) => b.dist - a.dist);
+    const hidden = built
+      .filter((s) => s.built && !s.built.visible)
+      .sort((a, b) => b.dist - a.dist);
     while (hidden.length > CACHE) disposeInterior(hidden.shift());
 
-    if (pending) {
+    if (pending && !fast) {
       // incremental build, ~5 ms per frame
       const t = performance.now();
       try {
@@ -2700,7 +3154,8 @@ export async function createInteriors(game) {
         updatePeople(s, dt, hour, night, s.toLocal(pp.x, pp.z));
       } else {
         if (b.people.length || b.staff.length) releasePeople(s);
-        if (b.stepper || [...b.chunks.values()].some((c) => c.mesh)) dropProducts(s);
+        if (b.stepper || [...b.chunks.values()].some((c) => c.mesh))
+          dropProducts(s);
       }
       if (s.alarmT > 0) s.alarmT -= dt;
     }
@@ -2724,15 +3179,19 @@ export async function createInteriors(game) {
       const occupied = s.locked ? thin : wide; // locked doors only yield to something actually embedded in them
       let wantOpen = 0;
       if (!inVeh && dPlayer < 3 && (s.open || insideSide)) wantOpen = 1; // closed stores still let you out
-      if (!inVeh && dPlayer < 1.5) wantOpen = Math.max(wantOpen, s.open || insideSide ? 1 : 0);
+      if (!inVeh && dPlayer < 1.5)
+        wantOpen = Math.max(wantOpen, s.open || insideSide ? 1 : 0);
       if (occupied) wantOpen = 1;
       if (s.built)
-        for (const p of s.built.people) if (Math.hypot(p.x - s.doorX, p.z - fz) < 2.2) wantOpen = 1;
+        for (const p of s.built.people)
+          if (Math.hypot(p.x - s.doorX, p.z - fz) < 2.2) wantOpen = 1;
       s.doorOpen +=
-        Math.sign(wantOpen - s.doorOpen) * Math.min(Math.abs(wantOpen - s.doorOpen), dt * 2.5);
+        Math.sign(wantOpen - s.doorOpen) *
+        Math.min(Math.abs(wantOpen - s.doorOpen), dt * 2.5);
       for (const d of s.facade.doors)
         d.position.x =
-          s.doorX + d.userData.side * (s.doorW / 4 + ((s.doorOpen * s.doorW) / 2) * 0.98);
+          s.doorX +
+          d.userData.side * (s.doorW / 4 + ((s.doorOpen * s.doorW) / 2) * 0.98);
       const lock =
         !s.open &&
         s.doorOpen <= 0.001 &&
@@ -2814,7 +3273,11 @@ export async function createInteriors(game) {
     let inside = null;
     if (!P.state?.inVehicle)
       for (const s of nearList) {
-        if ((s.built || !s.shell) && s.dist < Math.max(s.W, s.D) && s.isInside(pp)) {
+        if (
+          (s.built || !s.shell) &&
+          s.dist < Math.max(s.W, s.D) &&
+          s.isInside(pp)
+        ) {
           inside = s;
           break;
         }
@@ -2872,7 +3335,10 @@ export async function createInteriors(game) {
           (a, s) =>
             a +
             (s.built
-              ? [...s.built.chunks.values()].reduce((b, c) => b + (c.mesh ? c.verts : 0), 0)
+              ? [...s.built.chunks.values()].reduce(
+                  (b, c) => b + (c.mesh ? c.verts : 0),
+                  0,
+                )
               : 0),
           0,
         ),

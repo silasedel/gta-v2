@@ -6,9 +6,19 @@
 // residential dog walkers, joggers, gardeners; benches and leaning. Reactions: look-at, step aside, shove,
 // panic (flee / cower / film), fight back, cops. Realistic ragdolls + get-up for non-lethal knockdowns.
 import * as THREE from 'three';
-import { createCharacter, humansLoaded, humansTotal } from '../player/characterModel.js';
+import { isChair } from '../world/props/dynamicProps.v2.js';
+import {
+  createCharacter,
+  humansLoaded,
+  humansTotal,
+} from '../player/characterModel.js';
 import { sitOnFurniture, standUp } from './furnitureSeat.js';
-import { makeTowel, makeBeachThings, restOnTowel, clearTowelContact } from './beachTowel.js';
+import {
+  makeTowel,
+  makeBeachThings,
+  restOnTowel,
+  clearTowelContact,
+} from './beachTowel.js';
 import { createRagdollSystem } from './ragdoll.js';
 import {
   cornerRoute,
@@ -24,7 +34,14 @@ import {
 } from './walk.js';
 import { createBuildingMask } from './bldMask.js';
 import { PERSONAS, pickPersona } from './personality.js';
-import { AGE, GROUP_THEMES, groupMate, pickTheme } from './people/groups.js';
+import {
+  AGE,
+  GROUP_THEMES,
+  famOf,
+  groupMate,
+  pickTheme,
+} from './people/groups.js';
+import { NPC20 } from './people/casting.js';
 import { createSignals } from './streetlife.js';
 import { preloadDog, createLibDog } from './dog.js';
 import { preloadLib, libSwap } from '../world/libprops.js';
@@ -47,7 +64,10 @@ const approachAngle = (a, b, k) => {
   d = Math.atan2(Math.sin(d), Math.cos(d));
   return a + d * Math.min(1, k);
 };
-const TOWEL_COLS = [0xe07f68, 0x2f8a86, 0xf0ede6, 0xe8d78a, 0x9cc1de, 0xb8a8d2, 0xe6b3b5, 0x3b6fb6];
+const TOWEL_COLS = [
+  0xe07f68, 0x2f8a86, 0xf0ede6, 0xe8d78a, 0x9cc1de, 0xb8a8d2, 0xe6b3b5,
+  0x3b6fb6,
+];
 const NONMOVING = new Set([
   'convo',
   'freeze',
@@ -182,7 +202,9 @@ export async function createPeds(game) {
   const signals = createSignals(game);
   // ---------------------------------------------------------------- road graph sidewalk navigation
   const RG =
-    city.roadGraph && city.roadGraph.edges && city.roadGraph.nearestEdge ? city.roadGraph : null;
+    city.roadGraph && city.roadGraph.edges && city.roadGraph.nearestEdge
+      ? city.roadGraph
+      : null;
   const cumCache = new WeakMap();
   function cum(edge) {
     let c = cumCache.get(edge);
@@ -190,7 +212,9 @@ export async function createPeds(game) {
       c = [0];
       const p = edge.pts;
       for (let i = 1; i < p.length; i++)
-        c.push(c[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
+        c.push(
+          c[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]),
+        );
       cumCache.set(edge, c);
     }
     return c;
@@ -221,9 +245,10 @@ export async function createPeds(game) {
     return out;
   }
   // smart-peds (Nov 19): building footprints from the map data (1 m mask), for both tiers at any distance.
-  // '?pedsmart=0' = the previous walking (audit before / after).
-  // off by default until it has been verified in game (Nov 19); ?pedsmart=1 turns it on
-  const SMART = typeof location !== 'undefined' && /[?&]pedsmart=1/.test(location.search);
+  // on by default since Nov 20 round 3 (A/B in docs/v2/reports/npcs-nov20-smart*.json); '?pedsmart=0' = off
+  const SMART = !(
+    typeof location !== 'undefined' && /[?&]pedsmart=0\b/.test(location.search)
+  );
   const bld = createBuildingMask(game);
   const inBuilding = (x, z) => SMART && bld.inside(x, z);
   // Which sides of an edge have a walkable lane: footpaths and lot lines of the graph run through the library
@@ -245,7 +270,8 @@ export async function createPeds(game) {
         let bad = 0;
         for (let i = 0; i <= n; i++) {
           edgeAt(e, (L * i) / n, _sp);
-          if (bld.inside(_sp.x - _sp.tz * sd * off, _sp.z + _sp.tx * sd * off)) bad++;
+          if (bld.inside(_sp.x - _sp.tz * sd * off, _sp.z + _sp.tx * sd * off))
+            bad++;
         }
         c[sd] = bad / (n + 1) <= 0.25 ? 1 : -1;
       }
@@ -268,7 +294,8 @@ export async function createPeds(game) {
   // is clamped in front of the first wall (two sideways rays from the road against the static world, max of both so a
   // lamp post does not pull people to the curb), refreshed every few meters. Straight-line moves (corners, crossing
   // to the other side) that would pass through a wall go via the curb instead. '?pednav=old' = the previous behavior.
-  const NAV_OLD = typeof location !== 'undefined' && /[?&]pednav=old/.test(location.search);
+  const NAV_OLD =
+    typeof location !== 'undefined' && /[?&]pednav=old/.test(location.search);
   const _rO = { x: 0, y: 0, z: 0 },
     _rD = { x: 0, y: 0, z: 0 };
   let _ray = null;
@@ -359,12 +386,15 @@ export async function createPeds(game) {
     }
     if (n.jit0 === undefined) n.jit0 = n.jit || 0;
     off += (n.jit || 0) - n.jit0 + (n.sway || 0); // sidesteps (avoidance) and the walker's own slight sway shift the lane
+    if (n.push > 0) off += n.push; // stepped out from a lane that ran on a carriageway (navStep)
     if (soft) {
       if (off > hw + 0.5) off = hw + 0.5;
       else if (off < -hw * 0.5) off = -hw * 0.5;
     } else {
       if (off > n.wMax) off = n.wMax;
-      if (off < hw + 0.3) off = hw + 0.3;
+      // (Nov 20: 0.6 m from the carriageway, was 0.3 m: the road check's graph can sit ~0.4 m off this one)
+      const curb = hw + (NPC20 ? 0.6 : 0.3);
+      if (off < curb) off = curb;
     } // never on the carriageway
     n.offNow = off;
     return off;
@@ -403,23 +433,30 @@ export async function createPeds(game) {
     }
   };
   const _ep = { x: 0, z: 0, tx: 0, tz: 1 };
+  // nearestEdge results, one reused object per caller (Nov 20 r3 pooling)
+  const _neNav = {};
+  const _neSpot = {};
   // place a ped's nav on the nearest walkable edge
   function navFromPos(ped) {
     if (!RG) return null;
     let r = null;
     try {
-      r = RG.nearestEdge(ped.pos.x, ped.pos.z);
+      r = RG.nearestEdge(ped.pos.x, ped.pos.z, _neNav);
     } catch (e) {
       r = null;
     }
     if (!r || !walkable(r.edge) || r.dist > 25) return null;
     const e = r.edge,
       L = edgeLen(e);
-    const s = Math.max(0, Math.min(L, (r.t ?? 0.5) <= 1 ? (r.t ?? 0.5) * L : r.t));
+    const s = Math.max(
+      0,
+      Math.min(L, (r.t ?? 0.5) <= 1 ? (r.t ?? 0.5) * L : r.t),
+    );
     edgeAt(e, s, _ep);
     const nx = -_ep.tz,
       nz = _ep.tx;
-    const side = (ped.pos.x - _ep.x) * nx + (ped.pos.z - _ep.z) * nz >= 0 ? 1 : -1;
+    const side =
+      (ped.pos.x - _ep.x) * nx + (ped.pos.z - _ep.z) * nz >= 0 ? 1 : -1;
     // the walker's side of this street has buildings on the lane: not a place to walk
     if (!sideOpen(e, side)) return null;
     const dir = Math.random() < 0.5 ? 1 : -1;
@@ -476,7 +513,10 @@ export async function createPeds(game) {
     const ux = -hx,
       uz = -hz;
     const sigA = (ped.pos.x - nxp) * -uz + (ped.pos.z - nzp) * ux >= 0 ? 1 : -1;
-    const offA = Math.max(0.2, Math.abs((ped.pos.x - nxp) * -uz + (ped.pos.z - nzp) * ux));
+    const offA = Math.max(
+      0.2,
+      Math.abs((ped.pos.x - nxp) * -uz + (ped.pos.z - nzp) * ux),
+    );
     // prefer going roughly straight, and toward the walker's destination when it has one
     let dxn = 0,
       dzn = 0;
@@ -487,7 +527,12 @@ export async function createPeds(game) {
     }
     const scored = cands.map((e) => {
       const fwd = e.a === node;
-      const q = edgeAt(e, fwd ? 0.5 : edgeLen(e) - 0.5, { x: 0, z: 0, tx: 0, tz: 0 });
+      const q = edgeAt(e, fwd ? 0.5 : edgeLen(e) - 0.5, {
+        x: 0,
+        z: 0,
+        tx: 0,
+        tz: 0,
+      });
       const dd = fwd ? 1 : -1;
       return {
         e,
@@ -546,7 +591,7 @@ export async function createPeds(game) {
       n.cross = null;
       n.wE = null;
       n.sbE = null;
-      n.mh = undefined;
+      n.mh = NaN;
       // patient people wait at the corner before crossing; impatient ones go straight (people.v2.js traits)
       if (
         !SMART &&
@@ -562,7 +607,8 @@ export async function createPeds(game) {
     }
     turnBack();
   }
-  const MINOR_ST = /service|driveway|track|path|footway|pedestrian|steps|cycleway|alley/;
+  const MINOR_ST =
+    /service|driveway|track|path|footway|pedestrian|steps|cycleway|alley/;
   const onRoadAt = (x, z) => {
     try {
       return !!game.placement?.onRoad?.(x, z, 0);
@@ -573,10 +619,13 @@ export async function createPeds(game) {
   // a corner route is usable when the side it joins on B is open and no sidewalk leg of it cuts through a building
   // (crossing legs run over the road; the leg from the walker's own lane to the first corner starts at the node)
   function routeOk(rt, B, fwd, minorNode) {
-    if (!SMART) return true;
+    // Nov 20 (Keys towns: 2-26 % of walking time on the road, all at corners): the carriageway check below ran only
+    // with smart peds on; corners and sidewalk legs now always stay off the road
+    if (!SMART) return !NPC20 || cornersOffRoad(rt);
     if (!sideOpen(B, rt.sigmaB * (fwd ? 1 : -1))) return false;
     // where only a driveway or service lane meets a street there is no corner to cross the street at
-    if (minorNode && rt.crossed?.some((e) => !MINOR_ST.test(e.kind || ''))) return false;
+    if (minorNode && rt.crossed?.some((e) => !MINOR_ST.test(e.kind || '')))
+      return false;
     let px = rt.pts[0].x;
     let pz = rt.pts[0].z;
     if (inBuilding(px, pz)) return false;
@@ -585,7 +634,28 @@ export async function createPeds(game) {
       if (!q.cross && !bld.segmentFree(px, pz, q.x, q.z)) return false;
       if (inBuilding(q.x, q.z)) return false;
       // corners and sidewalk legs stay off the carriageway (acute junctions put some corners in the other road)
-      if (!q.cross && (onRoadAt(q.x, q.z) || onRoadAt((px + q.x) / 2, (pz + q.z) / 2)))
+      if (
+        !q.cross &&
+        (onRoadAt(q.x, q.z) || onRoadAt((px + q.x) / 2, (pz + q.z) / 2))
+      )
+        return false;
+      px = q.x;
+      pz = q.z;
+    }
+    return true;
+  }
+  /** no corner and no sidewalk leg of a route on a carriageway (crossing legs excepted) */
+  function cornersOffRoad(rt) {
+    const P = rt.pts;
+    let px = P[0].x;
+    let pz = P[0].z;
+    if (!P[0].cross && onRoadAt(px, pz)) return false;
+    for (let i = 1; i < P.length; i++) {
+      const q = P[i];
+      if (
+        !q.cross &&
+        (onRoadAt(q.x, q.z) || onRoadAt((px + q.x) / 2, (pz + q.z) / 2))
+      )
         return false;
       px = q.x;
       pz = q.z;
@@ -601,10 +671,18 @@ export async function createPeds(game) {
     if (n.lane === undefined) n.lane = Math.random();
     if ((n.laneT = (n.laneT || 0) - dt) <= 0) {
       n.laneT = rand(7, 18);
-      n.laneG = Math.max(0, Math.min(n.laneMax ?? 1, n.lane + rand(-0.35, 0.35)));
+      n.laneG = Math.max(
+        0,
+        Math.min(n.laneMax ?? 1, n.lane + rand(-0.35, 0.35)),
+      );
     }
-    n.lane += Math.max(-dt * 0.05, Math.min(dt * 0.05, (n.laneG ?? n.lane) - n.lane));
-    n.sway = Math.sin(n.t * 0.9 + n.ph) * 0.035 + Math.sin(n.t * 0.37 + n.ph * 2) * 0.03;
+    n.lane += Math.max(
+      -dt * 0.05,
+      Math.min(dt * 0.05, (n.laneG ?? n.lane) - n.lane),
+    );
+    n.sway =
+      Math.sin(n.t * 0.9 + n.ph) * 0.035 +
+      Math.sin(n.t * 0.37 + n.ph * 2) * 0.03;
     // sidestep asked for by the avoidance (n.steer: + = toward (cos h, -sin h)); the lane's outward side is -hand there
     if (n.jit0 === undefined) n.jit0 = n.jit || 0;
     if (n.steer)
@@ -612,7 +690,10 @@ export async function createPeds(game) {
         n.jit0 - 0.7,
         Math.min(n.jit0 + 1.3, (n.jit || 0) + n.steer * -n.hand * 1.1 * dt),
       );
-    else n.jit = (n.jit || 0) + Math.max(-0.12 * dt, Math.min(0.12 * dt, n.jit0 - (n.jit || 0)));
+    else
+      n.jit =
+        (n.jit || 0) +
+        Math.max(-0.12 * dt, Math.min(0.12 * dt, n.jit0 - (n.jit || 0)));
     for (let guard = 0; guard < 6 && n.path; guard++) {
       // waypoints: rounding a corner, crossing at a junction, rejoining the lane
       const wp = n.path[n.pi];
@@ -628,7 +709,9 @@ export async function createPeds(game) {
           n.cross = null;
           break;
         }
-        n.cross = nxt.cross ? { x: nxt.x, z: nxt.z, node: n.pathNode, sig: 0 } : null;
+        n.cross = nxt.cross
+          ? { x: nxt.x, z: nxt.z, node: n.pathNode, sig: 0 }
+          : null;
         n.crossT = 0;
         continue;
       }
@@ -640,10 +723,13 @@ export async function createPeds(game) {
       }
       // eased turn toward the waypoint, straight in for the last stretch
       const hd = Math.atan2(dx, dz);
+      // (NaN, not undefined, as "no heading yet": the field stays a number and a store does not box a new heap number)
       n.mh =
-        n.mh === undefined
+        n.mh === undefined || Number.isNaN(n.mh)
           ? hd
-          : n.mh + Math.atan2(Math.sin(hd - n.mh), Math.cos(hd - n.mh)) * Math.min(1, dt * 7);
+          : n.mh +
+            Math.atan2(Math.sin(hd - n.mh), Math.cos(hd - n.mh)) *
+              Math.min(1, dt * 7);
       const step = speed * dt;
       if (d < 1.3 || step >= d) {
         const k = Math.min(1, step / d);
@@ -681,25 +767,69 @@ export async function createPeds(game) {
       }
     }
     const t = _nt;
-    const h = navTarget(ped, t);
-    const dx = t.x - ped.pos.x,
+    let h = navTarget(ped, t);
+    let dx = t.x - ped.pos.x,
       dz = t.z - ped.pos.z,
       d = Math.hypot(dx, dz);
+    // Nov 20 (Keys towns): a lane target across the street was walked to in a straight line, through the traffic.
+    // The walker keeps to the side of the street it is on instead.
+    if (d > 6 && NPC20 && lineOnRoad(ped.pos.x, ped.pos.z, t.x, t.z)) {
+      h = keepToOwnSide(ped, t);
+      dx = t.x - ped.pos.x;
+      dz = t.z - ped.pos.z;
+      d = Math.hypot(dx, dz);
+    }
+    // Nov 20 r3: the lane target itself on a carriageway (the next street's roadway where two streets run close,
+    // a junction mouth, an apron mapped as road): step the lane out from the curb, and turn back when there is no
+    // lane off the road within 3 m. Twice a second per walker; the step decays once the lane is clear again.
+    if (NPC20 && d <= 6 && (n.orT = (n.orT || 0) - dt) <= 0) {
+      n.orT = 0.5;
+      if (onRoadAt(t.x, t.z)) {
+        if ((n.push || 0) < 3) {
+          n.push = (n.push || 0) + 1;
+        } else {
+          n.dir *= -1;
+          n.push = 0;
+          n.sbE = null;
+        }
+      } else if (n.push > 0) {
+        n.push = Math.max(0, n.push - 0.25);
+      }
+    }
+    // Nov 20: near a junction the lane can run into the cross street before the corner setback: turn the corner now
+    if (NPC20 && d <= 6 && (n.rcT = (n.rcT || 0) - dt) <= 0) {
+      n.rcT = 0.4;
+      if ((n.dir > 0 ? L - n.s : n.s) < 14 && onRoadAt(t.x, t.z)) {
+        junction(ped);
+        if (n.path) {
+          const wp = n.path[0];
+          return Math.atan2(wp.x - ped.pos.x, wp.z - ped.pos.z);
+        }
+      }
+    }
     if (d > 6) {
       n.path = [{ x: t.x, z: t.z, cross: false }];
       n.pi = 0;
       n.pathT = 0;
       n.cross = null;
-      n.mh = undefined;
+      n.mh = NaN;
       // a wall in the way: step out to the curb first (the curb point of this edge at the walker's station)
       if (
         !NAV_OLD &&
-        (!lineFree(ped, t.x, t.z) || (SMART && !bld.segmentFree(ped.pos.x, ped.pos.z, t.x, t.z)))
+        (!lineFree(ped, t.x, t.z) ||
+          (SMART && !bld.segmentFree(ped.pos.x, ped.pos.z, t.x, t.z)))
       ) {
         edgeAt(n.edge, n.s, _ep);
         const hw = (n.edge.width || 8) / 2 + 0.4,
-          sd = (ped.pos.x - _ep.x) * -_ep.tz + (ped.pos.z - _ep.z) * _ep.tx >= 0 ? 1 : -1;
-        n.path.unshift({ x: _ep.x - _ep.tz * sd * hw, z: _ep.z + _ep.tx * sd * hw, cross: false });
+          sd =
+            (ped.pos.x - _ep.x) * -_ep.tz + (ped.pos.z - _ep.z) * _ep.tx >= 0
+              ? 1
+              : -1;
+        n.path.unshift({
+          x: _ep.x - _ep.tz * sd * hw,
+          z: _ep.z + _ep.tx * sd * hw,
+          cross: false,
+        });
       }
       return Math.atan2(dx, dz);
     }
@@ -709,6 +839,20 @@ export async function createPeds(game) {
     ped.pos.z += Math.cos(h) * speed * dt + dz * k;
     return h;
   }
+  /** flip the walker's lane to the side of the street it stands on (when the lane is on the other side) */
+  function keepToOwnSide(ped, t) {
+    const n = ped.nav;
+    edgeAt(n.edge, n.s, _ep);
+    const sd =
+      (ped.pos.x - _ep.x) * -_ep.tz + (ped.pos.z - _ep.z) * _ep.tx >= 0
+        ? 1
+        : -1;
+    if (sd !== n.hand * n.dir) {
+      n.hand = -n.hand;
+      n.wE = null;
+    }
+    return navTarget(ped, t);
+  }
   // r6-walk: a person without a street to follow (placed by a mission, pushed off its line) walks to the nearest
   // sidewalk and joins it; never a random straight line across roads or fields. Shore walkers stay on the sand.
   const lineOnRoad = (x0, z0, x1, z1) => {
@@ -717,7 +861,8 @@ export async function createPeds(game) {
     for (let i = 1; i <= nS; i++) {
       const k = i / nS;
       try {
-        if (game.placement?.onRoad?.(x0 + (x1 - x0) * k, z0 + (z1 - z0) * k, 0)) return true;
+        if (game.placement?.onRoad?.(x0 + (x1 - x0) * k, z0 + (z1 - z0) * k, 0))
+          return true;
       } catch (e) {
         return false;
       }
@@ -738,7 +883,10 @@ export async function createPeds(game) {
         }
       }
     }
-    if (!ped.target || Math.hypot(ped.target.x - ped.pos.x, ped.target.z - ped.pos.z) < 1.2) {
+    if (
+      !ped.target ||
+      Math.hypot(ped.target.x - ped.pos.x, ped.target.z - ped.pos.z) < 1.2
+    ) {
       let tg = shore ? shorePoint(ped.pos, 40) : sidewalkNear(ped.pos, 35);
       const strict = !shore && ped.state === 'walk';
       if (
@@ -749,12 +897,20 @@ export async function createPeds(game) {
       )
         tg = null;
       if (!tg && !strict)
-        tg = new THREE.Vector3(ped.pos.x + rand(-15, 15), ped.pos.y, ped.pos.z + rand(-15, 15)); // fleeing / chasing: anywhere
+        tg = new THREE.Vector3(
+          ped.pos.x + rand(-15, 15),
+          ped.pos.y,
+          ped.pos.z + rand(-15, 15),
+        ); // fleeing / chasing: anywhere
       ped.target = tg;
       if (!tg) {
         ped.pause = Math.max(ped.pause || 0, 3);
         ped.lostT = (ped.lostT || 0) + 3;
-        if (ped.lostT > 12 && !(ped.pinned > 0) && !inCamView(ped.pos.x, ped.pos.y, ped.pos.z))
+        if (
+          ped.lostT > 12 &&
+          !(ped.pinned > 0) &&
+          !inCamView(ped.pos.x, ped.pos.y, ped.pos.z)
+        )
           ped.despawnNow = true;
         return ped.heading;
       }
@@ -781,6 +937,16 @@ export async function createPeds(game) {
     }
     return null;
   }
+  const SHORE_PROBE = [
+    [6, 0],
+    [-6, 0],
+    [0, 6],
+    [0, -6],
+    [12, 0],
+    [-12, 0],
+    [0, 12],
+    [0, -12],
+  ];
   // sand near the water (for sunbathers / shoreline walkers)
   function sandPoint(c, r, nearWater = false) {
     for (let i = 0; i < 40; i++) {
@@ -793,16 +959,7 @@ export async function createPeds(game) {
       if (s !== 'sand') continue;
       if (nearWater) {
         let w = false;
-        for (const [ox, oz] of [
-          [6, 0],
-          [-6, 0],
-          [0, 6],
-          [0, -6],
-          [12, 0],
-          [-12, 0],
-          [0, 12],
-          [0, -12],
-        ])
+        for (const [ox, oz] of SHORE_PROBE)
           if (isWater(x + ox, z + oz)) {
             w = true;
             break;
@@ -847,6 +1004,27 @@ export async function createPeds(game) {
     }
     return null;
   }
+  // Street cafe chairs as seats (Nov 23): the upright, unmoved cafe chairs (dynProps 'chair', facing their table) near
+  // the player. A sitter's capsule is off (it would pin the chair); if the chair is knocked away they fall
+  // (dynamicProps.v2.js seatCheck). ?cafefall=0 = nobody sits on them.
+  const CAFE_SIT = !(
+    typeof location !== 'undefined' && /[?&]cafefall=0\b/.test(location.search)
+  );
+  function cafeChairs(pp) {
+    const out = [];
+    for (const rec of game.dynProps?.near(pp.x, pp.z, 120) || []) {
+      if (!isChair(rec) || rec.moved || rec.dead || rec.off) continue;
+      // a saved pose is a chair moved in an earlier visit (the ground snap also stores one, a few cm off)
+      if (rec.m && !(Math.abs(rec._dy || 0) > 0.015)) continue;
+      rec._seatSpot ||= {
+        pos: new THREE.Vector3(rec.px, rec.py, rec.pz),
+        heading: rec.ry || 0,
+        cafeChair: true,
+      };
+      out.push(rec._seatSpot);
+    }
+    return out;
+  }
   // spot lists near the player (benches / lean spots / storefronts), refreshed every few seconds
   let spotsT = 99;
   const spots = { benches: [], lean: [], fronts: [], stops: [] };
@@ -857,11 +1035,13 @@ export async function createPeds(game) {
       if (!Array.isArray(arr)) return out;
       for (const s of arr) {
         const p = getP(s);
-        if (p && Math.abs(p.x - pp.x) < r && Math.abs(p.z - pp.z) < r) out.push(s);
+        if (p && Math.abs(p.x - pp.x) < r && Math.abs(p.z - pp.z) < r)
+          out.push(s);
       }
       return out;
     };
     spots.benches = near(city.benches, 150, (s) => s.pos);
+    if (CAFE_SIT) spots.benches = spots.benches.concat(cafeChairs(pp));
     spots.lean = near(city.leanSpots, 150, (s) => s.pos);
     spots.fronts = near(city.storefronts || city.shopLots, 160, (s) => s);
     spots.stops = near(game.miamiData?.transit?.stops, 180, (s) => s);
@@ -896,7 +1076,10 @@ export async function createPeds(game) {
   const pmat = (c, r = 0.8, side = THREE.FrontSide) => {
     const k = c + ':' + r + ':' + side;
     if (!propMat.has(k))
-      propMat.set(k, new THREE.MeshStandardMaterial({ color: c, roughness: r, side }));
+      propMat.set(
+        k,
+        new THREE.MeshStandardMaterial({ color: c, roughness: r, side }),
+      );
     return propMat.get(k);
   };
   const props = new Set();
@@ -925,7 +1108,11 @@ export async function createPeds(game) {
     g.add(pole);
     const can = new THREE.Mesh(
       propGeo.canopy,
-      pmat(pick([0xe07f68, 0x2f8a86, 0xe8d78a, 0xf0ede6, 0x3b6fb6]), 0.85, THREE.DoubleSide),
+      pmat(
+        pick([0xe07f68, 0x2f8a86, 0xe8d78a, 0xf0ede6, 0x3b6fb6]),
+        0.85,
+        THREE.DoubleSide,
+      ),
     );
     can.position.y = 2.15;
     g.add(can);
@@ -952,7 +1139,10 @@ export async function createPeds(game) {
     const lib = createLibDog(scene);
     if (lib) {
       const leash = new THREE.Line(
-        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
+        new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(),
+          new THREE.Vector3(),
+        ]),
         leashMat,
       );
       leash.frustumCulled = false;
@@ -972,11 +1162,17 @@ export async function createPeds(game) {
     const m = pick(dogMat);
     const g = new THREE.Group();
     g.scale.setScalar(s);
-    const body = new THREE.Mesh(SG('CapsuleGeometry', THREE.CapsuleGeometry, 0.11, 0.38, 3, 8), m);
+    const body = new THREE.Mesh(
+      SG('CapsuleGeometry', THREE.CapsuleGeometry, 0.11, 0.38, 3, 8),
+      m,
+    );
     body.rotation.x = Math.PI / 2;
     body.position.y = 0.36;
     g.add(body);
-    const head = new THREE.Mesh(SG('SphereGeometry', THREE.SphereGeometry, 0.1, 10, 8), m);
+    const head = new THREE.Mesh(
+      SG('SphereGeometry', THREE.SphereGeometry, 0.1, 10, 8),
+      m,
+    );
     head.position.set(0, 0.5, 0.3);
     g.add(head);
     const snout = new THREE.Mesh(
@@ -987,7 +1183,10 @@ export async function createPeds(game) {
     snout.position.set(0, 0.47, 0.41);
     g.add(snout);
     for (const sx of [-1, 1]) {
-      const ear = new THREE.Mesh(SG('ConeGeometry', THREE.ConeGeometry, 0.04, 0.09, 5), m);
+      const ear = new THREE.Mesh(
+        SG('ConeGeometry', THREE.ConeGeometry, 0.04, 0.09, 5),
+        m,
+      );
       ear.position.set(sx * 0.06, 0.6, 0.28);
       g.add(ear);
     }
@@ -1020,13 +1219,24 @@ export async function createPeds(game) {
       if (o.isMesh) o.castShadow = true;
     });
     const leash = new THREE.Line(
-      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
+      new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(),
+        new THREE.Vector3(),
+      ]),
       leashMat,
     );
     leash.frustumCulled = false;
     scene.add(g);
     scene.add(leash);
-    return { g, legs, tail, leash, phase: 0, pos: new THREE.Vector3(), heading: 0 };
+    return {
+      g,
+      legs,
+      tail,
+      leash,
+      phase: 0,
+      pos: new THREE.Vector3(),
+      heading: 0,
+    };
   }
   function updateDog(ped, dt) {
     const d = ped.dog;
@@ -1048,15 +1258,21 @@ export async function createPeds(game) {
     if (d.lib) {
       // ground snap (own height, so a dog on the street beside a curb walker stands on the street) + measured gait speed
       const gy = groundAt(d.pos.x, d.pos.z, ped.pos.y);
-      d.y = d.y == null || Math.abs(gy - d.y) > 1.5 ? gy : d.y + (gy - d.y) * Math.min(1, dt * 12);
+      d.y =
+        d.y == null || Math.abs(gy - d.y) > 1.5
+          ? gy
+          : d.y + (gy - d.y) * Math.min(1, dt * 12);
       d.pos.y = d.y;
-      const gs = dt > 0 ? Math.hypot(d.pos.x - d.prev.x, d.pos.z - d.prev.z) / dt : 0;
+      const gs =
+        dt > 0 ? Math.hypot(d.pos.x - d.prev.x, d.pos.z - d.prev.z) / dt : 0;
       d.prev.copy(d.pos);
       d.lib.pose(dt, Math.min(gs, 4));
       d.g.position.copy(d.pos);
       d.g.rotation.y = d.heading;
       const hand = ped.char.getBone?.('RightHand');
-      const a = hand ? hand.getWorldPosition(_v2) : _v2.copy(ped.pos).setY(ped.pos.y + 0.9);
+      const a = hand
+        ? hand.getWorldPosition(_v2)
+        : _v2.copy(ped.pos).setY(ped.pos.y + 0.9);
       d.g.updateMatrixWorld(true);
       const b = d.lib.collar(_v3);
       const arr = d.leash.geometry.attributes.position.array;
@@ -1073,14 +1289,17 @@ export async function createPeds(game) {
     d.phase += dt * (2 + sp * 4);
     const sw = Math.min(1, sp) * 0.6;
     d.legs.forEach((l, i) => {
-      l.rotation.x = Math.sin(d.phase + (i === 0 || i === 3 ? 0 : Math.PI)) * sw;
+      l.rotation.x =
+        Math.sin(d.phase + (i === 0 || i === 3 ? 0 : Math.PI)) * sw;
     });
     d.tail.rotation.z = Math.sin(d.phase * 2) * 0.4;
     d.g.position.copy(d.pos);
     d.g.rotation.y = d.heading;
     // leash from the ped's right hand to the collar
     const hand = ped.char.getBone?.('RightHand');
-    const a = hand ? hand.getWorldPosition(_v2) : ped.pos.clone().setY(ped.pos.y + 0.9);
+    const a = hand
+      ? hand.getWorldPosition(_v2)
+      : ped.pos.clone().setY(ped.pos.y + 0.9);
     const b = _v3.copy(d.pos);
     b.x += Math.sin(d.heading) * 0.28;
     b.y += 0.48 * d.g.scale.y;
@@ -1118,7 +1337,8 @@ export async function createPeds(game) {
       const c = pool[i];
       if (c.human && activeIds.has(c.human.id)) continue;
       // the user's people carry a role: only reuse one where that role belongs (and never next to its twin)
-      if (c.personMeta && !(game.npc?.fitsPlace?.(c, want, opts.pos) ?? true)) continue;
+      if (c.personMeta && !(game.npc?.fitsPlace?.(c, want, opts.pos) ?? true))
+        continue;
       if (opts.cand && c.personMeta && !opts.cand(c.personMeta)) continue; // r7-groups: must fit the group
       if (
         c.personMeta &&
@@ -1130,7 +1350,8 @@ export async function createPeds(game) {
       if (
         c.zoneTag &&
         zoneFits(c.zoneTag, want) &&
-        (!opts.gender || c.human?.gender === (opts.gender[0] === 'f' ? 'f' : 'm'))
+        (!opts.gender ||
+          c.human?.gender === (opts.gender[0] === 'f' ? 'f' : 'm'))
       ) {
         pool.splice(i, 1);
         c.root.visible = true;
@@ -1146,7 +1367,10 @@ export async function createPeds(game) {
           const c = pool[j];
           if (c.human && activeIds.has(c.human.id)) continue;
           if (opts.cand && c.personMeta && !opts.cand(c.personMeta)) continue;
-          if (!c.personMeta || (game.npc?.fitsPlace?.(c, want, opts.pos) ?? true)) {
+          if (
+            !c.personMeta ||
+            (game.npc?.fitsPlace?.(c, want, opts.pos) ?? true)
+          ) {
             k = j;
             break;
           }
@@ -1262,7 +1486,7 @@ export async function createPeds(game) {
       if (walkGround(game, x, z, _wg) !== 'ok') return false;
       if (inBuilding(x, z)) return false;
       if (RG) {
-        const r = RG.nearestEdge(x, z);
+        const r = RG.nearestEdge(x, z, _neSpot);
         const e = r?.edge;
         if (e && Number.isFinite(r.dist)) {
           const half = (e.width || 8) / 2;
@@ -1270,7 +1494,9 @@ export async function createPeds(game) {
             return false;
           }
           if (
-            (/motorway|_link/.test(e.kind || '') || e.bridge || (e.speedKmh || 40) >= 75) &&
+            (/motorway|_link/.test(e.kind || '') ||
+              e.bridge ||
+              (e.speedKmh || 40) >= 75) &&
             r.dist < half + 6
           ) {
             return false;
@@ -1326,7 +1552,11 @@ export async function createPeds(game) {
       configurable: true,
       enumerable: false,
       get() {
-        const g = ped.char?.human?.gender || ped.identity?.gender || ped.char?.gender || null;
+        const g =
+          ped.char?.human?.gender ||
+          ped.identity?.gender ||
+          ped.char?.gender ||
+          null;
         return g ? (/^f/i.test(String(g)) ? 'f' : 'm') : undefined;
       },
     });
@@ -1340,7 +1570,11 @@ export async function createPeds(game) {
     });
     try {
       ped.body = world.createRigidBody(
-        RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(0, -200, 0),
+        RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(
+          0,
+          -200,
+          0,
+        ),
       );
       ped.collider = world.createCollider(
         RAPIER.ColliderDesc.capsule(0.6, 0.28).setFriction(0.5),
@@ -1380,6 +1614,11 @@ export async function createPeds(game) {
       if (!ped.group.members.length) endGroup(ped.group);
       ped.group = null;
     }
+    // a pooled character is someone else next time: no wounds, no broken bones (src/fx/gore.js, ragdollApi.js)
+    if (ped.char) {
+      game.gore?.clear?.(ped.char);
+      ped.char.injuries = null;
+    }
     releaseChar(ped.char);
     ped.char = null;
     ped.root = null;
@@ -1416,7 +1655,10 @@ export async function createPeds(game) {
     ped.active = true;
     ped.dead = false;
     ped.health = 100;
-    ped.state = act === 'walk' || act === 'jog' || act === 'dog' || act === 'shore' ? 'walk' : act;
+    ped.state =
+      act === 'walk' || act === 'jog' || act === 'dog' || act === 'shore'
+        ? 'walk'
+        : act;
     ped.idleStyle = null;
     ped.pending = null;
     ped.threat = null;
@@ -1426,7 +1668,9 @@ export async function createPeds(game) {
     ped.isCop = false;
     ped.foughtBack = false;
     ped.guard = false;
-    ped.personality = opts.personality || (zone === 'cop' ? 'tough' : pickPersona(zone, hourNow()));
+    ped.personality =
+      opts.personality ||
+      (zone === 'cop' ? 'tough' : pickPersona(zone, hourNow()));
     ped.P = PERSONAS[ped.personality] || PERSONAS.calm;
     ped.tough = Math.random() < ped.P.fight;
     // r6-walk: everybody has their own pace, about 1.1-1.5 m/s (office people at the brisk end, beach strollers slower)
@@ -1456,7 +1700,20 @@ export async function createPeds(game) {
     ped.lookT = 0;
     ped.argueT = 0;
     ped.char.setPersonality?.(ped.personality);
-    ped.nav = act === 'walk' || act === 'jog' || act === 'dog' ? navFromPos(ped) : null;
+    // Nov 21 pm captured walk styles (anim.js addCapturedNov21): some night-life walkers late at night are drunk;
+    // everyone else walks their own walk (characters are pooled, so the style is reset here)
+    const hDrunk = hourNow();
+    const drunk =
+      act === 'walk' &&
+      (zone === 'nightlife' || zone === 'night') &&
+      (hDrunk >= 22 || hDrunk < 4) &&
+      Math.random() < 0.12;
+    ped.char.setWalk?.(drunk ? 'walk_drunk' : null);
+    // (a captured style walks at its own pace: faster would blend it into the brisk walk)
+    if (drunk)
+      ped.walkSpeed = ped.char.clips?.walk_drunk?.userData?.speed || 0.5;
+    ped.nav =
+      act === 'walk' || act === 'jog' || act === 'dog' ? navFromPos(ped) : null;
     ped.target = null;
     ped.heading = opts.heading ?? Math.random() * Math.PI * 2;
     if (ped.nav) {
@@ -1468,7 +1725,10 @@ export async function createPeds(game) {
     ped.groundY = ped.pos.y;
     if (ped.collider) {
       ped.collider.setEnabled(!opts.noCollider);
-      ped.body.setTranslation({ x: ped.pos.x, y: ped.pos.y + 0.9, z: ped.pos.z }, true);
+      ped.body.setTranslation(
+        { x: ped.pos.x, y: ped.pos.y + 0.9, z: ped.pos.z },
+        true,
+      );
       ped.teleported = true;
     }
     if (act === 'dog') {
@@ -1528,7 +1788,8 @@ export async function createPeds(game) {
       let behind = true;
       if (cam) {
         cam.getWorldDirection(_v2);
-        behind = _v2.x * (p.x - cam.position.x) + _v2.z * (p.z - cam.position.z) < 0;
+        behind =
+          _v2.x * (p.x - cam.position.x) + _v2.z * (p.z - cam.position.z) < 0;
       }
       if (!behind && d < 45 && Math.random() < 0.85) continue;
       if (!NAV_OLD && d < 150 && inCamView(p.x, p.y || 0, p.z)) continue; // r3-people (user, item 30): never spawn in plain sight
@@ -1544,7 +1805,8 @@ export async function createPeds(game) {
       const k = Math.random();
       if (k < 0.38) {
         const c = sandPoint(pp, 140);
-        if (c) return sunbathers(c, Math.min(budget, 1 + ((Math.random() * 3) | 0)));
+        if (c)
+          return sunbathers(c, Math.min(budget, 1 + ((Math.random() * 3) | 0)));
       }
       // (no beach volleyball games: removed in stage 1 job 6)
       else if (k < 0.6 && countGroups('disc') < 2) {
@@ -1580,25 +1842,45 @@ export async function createPeds(game) {
       r < 0.55
     ) {
       const f = spots.fronts.length ? freeSpot(spots.fronts, pp) : null;
-      const c = f ? new THREE.Vector3(f.x, f.y ?? groundAt(f.x, f.z), f.z) : base;
-      return crowd(c, 'nightlife', Math.min(budget, 3 + ((Math.random() * 5) | 0)), true, f);
+      const c = f
+        ? new THREE.Vector3(f.x, f.y ?? groundAt(f.x, f.z), f.z)
+        : base;
+      return crowd(
+        c,
+        'nightlife',
+        Math.min(budget, 3 + ((Math.random() * 5) | 0)),
+        true,
+        f,
+      );
     }
     // ---- business pairs outside offices
-    if ((zone0 === 'business' || zone0 === 'downtown') && budget >= 2 && r < 0.35)
+    if (
+      (zone0 === 'business' || zone0 === 'downtown') &&
+      budget >= 2 &&
+      r < 0.35
+    )
       return crowd(base, 'business', 2 + (Math.random() < 0.3 ? 1 : 0), false);
     // ---- residential: dog walkers, joggers, gardeners
     if (zone0 === 'residential' || zone0 === 'park') {
       if (r < 0.32) return [activate(freePeds(1)[0], base, zone0, 'dog')];
       if (r < 0.5)
         return [
-          activate(freePeds(1)[0], base, zone0 === 'park' ? 'park' : 'residential', 'jog', {
-            outfit: 'sport',
-          }),
+          activate(
+            freePeds(1)[0],
+            base,
+            zone0 === 'park' ? 'park' : 'residential',
+            'jog',
+            {
+              outfit: 'sport',
+            },
+          ),
         ];
       if (r < 0.58 && !night) return [gardener(base, zone0)];
     }
     if ((zone0 === 'beach' || zone0 === 'causeway') && r < 0.35)
-      return [activate(freePeds(1)[0], base, zone0, 'jog', { outfit: 'sport' })];
+      return [
+        activate(freePeds(1)[0], base, zone0, 'jog', { outfit: 'sport' }),
+      ];
     // ---- talking groups anywhere
     if (budget >= 2 && r < 0.62)
       return crowd(base, zone0, 2 + (Math.random() < 0.35 ? 1 : 0), false);
@@ -1660,10 +1942,12 @@ export async function createPeds(game) {
         const dx = x - cx,
           dz = z - cz,
           d = Math.hypot(dx, dz) || 1e-3;
-        if (rayHit(cx, y + 1.0, cz, dx / d, dz / d, d + 0.3) < d + 0.25) return why('solid');
+        if (rayHit(cx, y + 1.0, cz, dx / d, dz / d, d + 0.3) < d + 0.25)
+          return why('solid');
         const px = -dz / d,
           pz = dx / d;
-        if (rayHit(x - px * 0.3, y + 1.0, z - pz * 0.3, px, pz, 0.6) < 0.6) return why('solid');
+        if (rayHit(x - px * 0.3, y + 1.0, z - pz * 0.3, px, pz, 0.6) < 0.6)
+          return why('solid');
       }
     } catch (e) {
       /* keep */
@@ -1673,7 +1957,11 @@ export async function createPeds(game) {
   // r7-groups: no gathering within 16 m of another one, and not where 2+ people already stand around
   function groupRoom(c) {
     for (const g of groups)
-      if (g.talk && g.members.length && Math.hypot(g.center.x - c.x, g.center.z - c.z) < 16)
+      if (
+        g.talk &&
+        g.members.length &&
+        Math.hypot(g.center.x - c.x, g.center.z - c.z) < 16
+      )
         return false;
     let n = 0;
     for (const p of list)
@@ -1685,6 +1973,17 @@ export async function createPeds(game) {
         ++n >= 2
       )
         return false;
+    // Nov 20: the far crowd's standing groups count too (a near group beside a crowd group read as one big clump of
+    // mismatched people)
+    if (NPC20)
+      for (const w of game.people?.crowd?.list || [])
+        if (
+          w.still &&
+          !w.leaving &&
+          Math.abs(w.pos.x - c.x) < 9 &&
+          Math.abs(w.pos.z - c.z) < 9
+        )
+          return false;
     return true;
   }
   const groupStats = { _fail: {} };
@@ -1697,6 +1996,38 @@ export async function createPeds(game) {
     seniors: [0, null],
     family: [0.1, 'phone'],
   };
+  /** ring radius that puts neighbors `gap` meters apart (a pair stands `gap` apart across the center) */
+  function ringRadius(n, gap) {
+    return n <= 2 ? gap / 2 : gap / (2 * Math.sin(Math.PI / n));
+  }
+  // Nov 20 (user: "varied idle and talk gestures, nods, weight shifts, occasional laughs, looking around"): each
+  // member gets a way of talking and a set of listening styles; null = the person's own idle (breathing, weight shift)
+  const LISTEN_POOL = ['listen', 'listen', null, 'look', 'cross'];
+  function castRoles(p, theme) {
+    p.talkStyle = Math.random() < 0.5 ? 'talk' : 'talk2';
+    p.listenPool = LISTEN_POOL;
+    p.laughT = 0;
+    if (theme === 'business' && Math.random() < 0.5) p.listenStyle = null;
+  }
+  /** a laugh goes round: one or two listeners (not the speaker) laugh for 2.4 s, the second a beat later */
+  function groupLaugh(G) {
+    const M = G.members;
+    const sp = M[G.spk % Math.max(1, M.length)];
+    let n = Math.random() < 0.4 ? 2 : 1;
+    for (let k = 0; k < M.length && n > 0; k++) {
+      const p = M[(k + G.spk + 1) % M.length];
+      if (p === sp || p.laughT > 0 || Math.random() < 0.3) continue;
+      // laughT counts down; the laugh shows over its last 2.4 s, so a larger start = a later laugh
+      p.laughT = 2.4 + (n === 1 ? rand(0, 0.3) : rand(0.4, 0.9));
+      n--;
+    }
+  }
+  /** a listener's next style: mostly nods and their own idle, now and then a glance around or a habit (phone, smoke) */
+  function nextListen(p) {
+    if (p.listenStyle && Math.random() < 0.3) return p.listenStyle;
+    const pool = p.listenPool || LISTEN_POOL;
+    return pool[(Math.random() * pool.length) | 0];
+  }
   function crowd(c, zone, n, dance, front) {
     const fail = (k) => {
       groupStats._fail[k] = (groupStats._fail[k] || 0) + 1;
@@ -1704,12 +2035,22 @@ export async function createPeds(game) {
     };
     if (!c || !groupRoom(c)) return fail('room');
     const night = dance || hourNow() >= 21 || hourNow() < 4;
-    const theme = pickTheme(zone, dance && night, hourNow());
+    const area = NPC20 ? game.npc?.cast?.areaAt?.(c, zone) || null : null;
+    const theme = pickTheme(zone, dance && night, hourNow(), area);
     const T = GROUP_THEMES[theme];
-    n = Math.max(T.n[0], Math.min(T.n[1], n, 5));
+    n = Math.max(T.n[0], Math.min(T.n[1], n, NPC20 ? 4 : 5));
     if (!canSpawn(n)) return fail('budget');
     // the formation: a loose ring facing in (radius by size, staggered), turned until every spot is clear
-    const rr0 = n <= 2 ? 0.62 : n === 3 ? 0.85 : n === 4 ? 1.0 : 1.15;
+    // (Nov 20: the radius gives neighbors 1.1-1.4 m apart, a natural conversation distance, for any group size)
+    const rr0 = NPC20
+      ? ringRadius(n, rand(1.1, 1.35))
+      : n <= 2
+        ? 0.62
+        : n === 3
+          ? 0.85
+          : n === 4
+            ? 1.0
+            : 1.15;
     // the real ground here (sidewalk points can come back with y = 0; downtown the sidewalk is 1-3 m up, which put the
     // clearance ball inside the ground and refused every downtown group: clearWhy.solid)
     const cy = groundAt(c.x, c.z, (Number.isFinite(c.y) ? c.y : 0) + 4);
@@ -1726,8 +2067,11 @@ export async function createPeds(game) {
       } // nudge the center off a curb / pole
       const out = [];
       for (let k = 0; k < n; k++) {
-        const a = a0 + (k / n) * Math.PI * 2 + rand(-0.22, 0.22),
-          r = rr + rand(-0.1, 0.14);
+        const a =
+            a0 +
+            (k / n) * Math.PI * 2 +
+            (NPC20 ? rand(-0.12, 0.12) : rand(-0.22, 0.22)),
+          r = rr + (NPC20 ? rand(-0.05, 0.07) : rand(-0.1, 0.14));
         const x = ccx + Math.sin(a) * r,
           z = ccz + Math.cos(a) * r;
         if (!memberClear(x, cy, z, ccx, ccz)) break;
@@ -1775,7 +2119,8 @@ export async function createPeds(game) {
         theme = g.theme;
       const cand = L0 ? (m) => groupMate(theme, L0, m, kk) : T.lead;
       const p = freePeds(1)[0];
-      const act = g.dance && theme === 'night' && Math.random() < 0.75 ? 'dance' : 'talk';
+      const act =
+        g.dance && theme === 'night' && Math.random() < 0.75 ? 'dance' : 'talk';
       if (
         !activate(p, new THREE.Vector3(x, g.center.y, z), g.zone, act, {
           heading: Math.atan2(g.center.x - x, g.center.z - z) + rand(-0.2, 0.2),
@@ -1788,7 +2133,12 @@ export async function createPeds(game) {
         return;
       }
       g.pend.length -= 2;
-      if (!g.lead) g.lead = p.char?.personMeta || { years: 32, age: 'adult', look: 'casual' };
+      if (!g.lead)
+        g.lead = p.char?.personMeta || {
+          years: 32,
+          age: 'adult',
+          look: 'casual',
+        };
       p.group = g;
       g.members.push(p);
       p.stateT = g.stay - (5 - g.pendT) + rand(0, 2.5);
@@ -1801,7 +2151,9 @@ export async function createPeds(game) {
             : Math.random() < ls[0]
               ? ls[1]
               : null; // r7: smokers smoke while they listen
-      p.idleStyle = p.act === 'dance' ? 'dance' : p.listenStyle;
+      if (NPC20) castRoles(p, theme);
+      p.idleStyle =
+        p.act === 'dance' ? 'dance' : NPC20 ? nextListen(p) : p.listenStyle;
       p.styleT = rand(1, 4);
       if (g.front && g.members.length === 1) p.spot = g.front;
     }
@@ -1816,7 +2168,8 @@ export async function createPeds(game) {
       g.pendT = 0;
       // what came together: a lone person walks on; a family without an adult (kids alone) never stays
       const kidsOnly =
-        g.theme === 'family' && !g.members.some((p) => AGE(p.char?.personMeta) === 'adult');
+        g.theme === 'family' &&
+        !g.members.some((p) => AGE(p.char?.personMeta) === 'adult');
       if (g.members.length < 2 || kidsOnly) {
         groupStats._fail['cast' + g.members.length] =
           (groupStats._fail['cast' + g.members.length] || 0) + 1;
@@ -1849,7 +2202,7 @@ export async function createPeds(game) {
         new THREE.Vector3(s.pos.x + fx * 0.12, s.pos.y, s.pos.z + fz * 0.12),
         zone,
         'bench',
-        { heading: s.heading, noCollider: false },
+        { heading: s.heading, noCollider: !!s.cafeChair },
       )
     ) {
       used.delete(s);
@@ -1870,7 +2223,10 @@ export async function createPeds(game) {
       const B = game.breakables;
       if (B?.near)
         for (const r of B.near(s.pos.x, s.pos.z, 1.6))
-          if (r.collider && Math.hypot(r.x - s.pos.x, r.z - s.pos.z) - (r.r || 0.2) < 0.55) {
+          if (
+            r.collider &&
+            Math.hypot(r.x - s.pos.x, r.z - s.pos.z) - (r.r || 0.2) < 0.55
+          ) {
             ok = false;
             break;
           }
@@ -1945,7 +2301,14 @@ export async function createPeds(game) {
         tx0 = p.pos.x + Math.sin(th) * tz,
         tz0 = p.pos.z + Math.cos(th) * tz;
       const gA = (x, z) => groundAt(x, z, p.pos.y + 1);
-      const towel = makeTowel(tx0, tz0, th, pick(TOWEL_COLS), gA, (p.id || 1) * 7 + k);
+      const towel = makeTowel(
+        tx0,
+        tz0,
+        th,
+        pick(TOWEL_COLS),
+        gA,
+        (p.id || 1) * 7 + k,
+      );
       scene.add(towel);
       p.towel = towel;
       props.add(towel);
@@ -1979,7 +2342,8 @@ export async function createPeds(game) {
       }
       let lx = dx * cs - dz * sn,
         lz = dx * sn + dz * cs;
-      if (Math.abs(lx) < 0.6 && Math.abs(lz) < 1.05) lx = (lx < 0 ? -1 : 1) * 0.6;
+      if (Math.abs(lx) < 0.6 && Math.abs(lz) < 1.05)
+        lx = (lx < 0 ? -1 : 1) * 0.6;
       const ux = tp.x + lx * cs + lz * sn,
         uz = tp.z - lx * sn + lz * cs;
       g.props.push(makeUmbrella(ux, groundAt(ux, uz, tp.y + 1), uz));
@@ -2004,10 +2368,16 @@ export async function createPeds(game) {
     const ps = freePeds(4);
     ps.forEach((p, k) => {
       const [a, b] = slots[k];
-      const pos = new THREE.Vector3(c.x + fx * a + rx * b, 0, c.z + fz * a + rz * b);
+      const pos = new THREE.Vector3(
+        c.x + fx * a + rx * b,
+        0,
+        c.z + fz * a + rz * b,
+      );
       if (
         !activate(p, pos, 'beach', 'volley', {
-          heading: Math.atan2(c.x - pos.x, c.z - pos.z) * 0 + (a < 0 ? hd : hd + Math.PI),
+          heading:
+            Math.atan2(c.x - pos.x, c.z - pos.z) * 0 +
+            (a < 0 ? hd : hd + Math.PI),
           outfit: 'beach',
         })
       )
@@ -2065,7 +2435,10 @@ export async function createPeds(game) {
       const s = k ? 1 : -1;
       const pos = new THREE.Vector3(c.x + fx * 5 * s, 0, c.z + fz * 5 * s);
       if (
-        !activate(p, pos, 'beach', 'frisbee', { heading: hd + (k ? Math.PI : 0), outfit: 'beach' })
+        !activate(p, pos, 'beach', 'frisbee', {
+          heading: hd + (k ? Math.PI : 0),
+          outfit: 'beach',
+        })
       )
         return;
       p.group = g;
@@ -2073,7 +2446,10 @@ export async function createPeds(game) {
       p.stateT = 300;
     });
     const disc = addProp(
-      new THREE.Mesh(propGeo.disc, pmat(pick([0xe07f68, 0xf2d84a, 0x2f8a86, 0xffffff]), 0.5)),
+      new THREE.Mesh(
+        propGeo.disc,
+        pmat(pick([0xe07f68, 0xf2d84a, 0x2f8a86, 0xffffff]), 0.5),
+      ),
     );
     g.props.push(disc);
     g.disc = { mesh: disc, from: 0, to: 1, t: -0.8, dur: 1.4 };
@@ -2127,7 +2503,9 @@ export async function createPeds(game) {
       game.emit?.('hit', {
         target: 'ped',
         object: ped,
-        point: info.point ? info.point.clone() : ped.pos.clone().setY(ped.pos.y + 1.1),
+        point: info.point
+          ? info.point.clone()
+          : ped.pos.clone().setY(ped.pos.y + 1.1),
         normal: dir ? dir.clone().negate() : new THREE.Vector3(0, 1, 0),
         damage,
         kind,
@@ -2143,7 +2521,14 @@ export async function createPeds(game) {
   }
   function panic(x, z, radius = 20, src = 'incident', byPlayer = true) {
     for (const o of list) {
-      if (!o.active || o.dead || o.state === 'fight' || o.state === 'cop' || o.rag) continue;
+      if (
+        !o.active ||
+        o.dead ||
+        o.state === 'fight' ||
+        o.state === 'cop' ||
+        o.rag
+      )
+        continue;
       const dx = o.pos.x - x,
         dz = o.pos.z - z;
       const d2 = dx * dx + dz * dz;
@@ -2164,10 +2549,20 @@ export async function createPeds(game) {
         /* chosen from the person's traits (people.v2.js) */
       } else if (o.act === 'swim') react = 'swimAway';
       else if (d < 7 && r < (o.P ? o.P.cower : 0.22)) react = 'cower';
-      else if (d > 6 && r < (o.P ? o.P.film : 0.3) + (o.P ? o.P.cower : 0) && o.char?.hasPhone)
+      else if (
+        d > 6 &&
+        r < (o.P ? o.P.film : 0.3) + (o.P ? o.P.cower : 0) &&
+        o.char?.hasPhone
+      )
         react = 'film';
       else react = 'flee';
-      o.pending = { react, x, z, t: 0.15 + d * 0.03 + Math.random() * 0.35, src };
+      o.pending = {
+        react,
+        x,
+        z,
+        t: 0.15 + d * 0.03 + Math.random() * 0.35,
+        src,
+      };
     }
   }
   function knockDown(ped, dir, opts = {}) {
@@ -2196,15 +2591,30 @@ export async function createPeds(game) {
       try {
         ped.root.position.copy(ped.pos);
         ped.root.updateMatrixWorld(true);
-        const part = opts.limb ? LIMB_PART[opts.limb] : null;
+        const part = opts.part || (opts.limb ? LIMB_PART[opts.limb] : null);
+        // the ragdoll keeps the momentum the person had (walking, running into the hit)
+        const carry =
+          opts.carry ||
+          (ped.speed > 0.05
+            ? {
+                x: Math.sin(ped.heading) * ped.speed,
+                y: 0,
+                z: Math.cos(ped.heading) * ped.speed,
+              }
+            : null);
         ped.rag = rag.start(ped.char, {
           vel: opts.vel || { x: 0, y: 0, z: 0 },
           spin: opts.spin || 0,
-          hit: opts.impulse ? { impulse: opts.impulse, point: opts.point || null, part } : null,
+          hit: opts.impulse
+            ? { impulse: opts.impulse, point: opts.point || null, part }
+            : null,
           kind: opts.kind,
           strength: opts.strength,
           lethal,
           balance: !!opts.balance,
+          carry,
+          breaks: opts.breaks,
+          toughness: opts.toughness,
         });
       } catch (e) {
         ped.rag = null;
@@ -2228,10 +2638,17 @@ export async function createPeds(game) {
   function damage(ped, amount = 25, dir = null, kind = 'melee', info = {}) {
     if (!ped || !ped.active || (ped.dead && ped.state === 'dead')) return;
     if (!info.npc && kind !== 'car') remember(ped, 'hurt');
-    const d = dir ? new THREE.Vector3(dir.x, 0, dir.z) : new THREE.Vector3(0, 0, 1);
+    const d = dir
+      ? new THREE.Vector3(dir.x, 0, dir.z)
+      : new THREE.Vector3(0, 0, 1);
     if (d.lengthSq() < 1e-6) d.set(0, 0, 1);
     d.normalize();
     ped.health = (ped.health ?? 100) - amount;
+    // badly hurt but standing: the captured limp from now on (reset when the character is pooled again)
+    if (ped.health > 0 && ped.health < 55 && kind !== 'car' && !ped.isCop) {
+      ped.char?.setWalk?.('walk_limp');
+      ped.walkSpeed = ped.char?.clips?.walk_limp?.userData?.speed || 0.45;
+    }
     emitHit(ped, kind, amount, d, info);
     const strength = info.strength ?? Math.min(1, amount / 100);
     const pt = info.point || ped.pos.clone().setY(ped.pos.y + 1.1);
@@ -2255,7 +2672,11 @@ export async function createPeds(game) {
     }
     if (ped.health <= 0) {
       const I =
-        kind === 'bullet' ? 9 + strength * 14 : kind === 'explosion' ? 120 : 25 + strength * 40;
+        kind === 'bullet'
+          ? 9 + strength * 14
+          : kind === 'explosion'
+            ? 120
+            : 25 + strength * 40;
       knockDown(ped, d, {
         kind,
         strength,
@@ -2271,8 +2692,9 @@ export async function createPeds(game) {
       });
       return;
     }
-    // non-lethal: heavy blows knock people down (they get back up), others stagger + flinch
-    if ((info.heavy || strength > 0.85) && kind !== 'bullet' && Math.random() < 0.6) {
+    // non-lethal: heavy blows (the third punch of a combo, a sprinting punch, any blow over 85 damage) always knock
+    // people down (they get back up), others always stagger + flinch: the same blow gets the same reaction (Nov 20)
+    if ((info.heavy || strength > 0.85) && kind !== 'bullet') {
       knockDown(ped, d, {
         kind,
         strength,
@@ -2284,6 +2706,28 @@ export async function createPeds(game) {
         impulse: new THREE.Vector3(d.x * 30, 3, d.z * 30),
       });
       ped.getUpT = rand(1.8, 3.2);
+      return;
+    }
+    // Nov 21: a blast nearby or a strong blow (not a bullet) throws the person onto their back with the captured
+    // Hit_Knockback, which ends exactly where the captured LayToIdle get-up starts (same pack): no ragdoll, no pop
+    if (
+      UAL_KNOCK &&
+      !ped.isCop &&
+      kind !== 'bullet' &&
+      (kind === 'explosion' || strength > 0.6) &&
+      ped.state !== 'gettingUp' &&
+      !(ped.knockT > 0)
+    ) {
+      ped.heading = Math.atan2(-d.x, -d.z); // facing the blow: the fall goes away from it
+      ped.knockT = 0.83;
+      ped.knock.set(d.x * 0.6, 0, d.z * 0.6);
+      ped.shoveT = 0.3;
+      ped.idleStyle = null;
+      ped.leaveGroup = true;
+      ped.state = 'gettingUp';
+      ped.getUp = null;
+      ped.getUpClock = 99; // set when the fall ends
+      panic(ped.pos.x, ped.pos.z, 20, 'hit');
       return;
     }
     ped.hitNow = true;
@@ -2331,13 +2775,20 @@ export async function createPeds(game) {
     if (!p) p = newPed();
     const zone = o.state === 'cop' ? 'cop' : o.outfit || zoneAt(pos.x, pos.z);
     if (
-      !activate(p, new THREE.Vector3(pos.x, pos.y ?? groundAt(pos.x, pos.z), pos.z), zone, 'walk', {
-        outfit: o.state === 'cop' ? 'cop' : o.outfit,
-        gender: o.gender,
-        y: pos.y,
-        force: true,
-        personality: o.personality,
-      })
+      !activate(
+        p,
+        new THREE.Vector3(pos.x, pos.y ?? groundAt(pos.x, pos.z), pos.z),
+        zone,
+        'walk',
+        {
+          outfit: o.state === 'cop' ? 'cop' : o.outfit,
+          gender: o.gender,
+          y: pos.y,
+          force: true,
+          personality: o.personality,
+          cand: o.cand, // story: only people whose index row passes (gang members, bouncers)
+        },
+      )
     )
       return null;
     const pp = playerPos();
@@ -2389,7 +2840,12 @@ export async function createPeds(game) {
       const o = e?.position;
       if (o)
         for (const p of list)
-          if (p.active && !p.dead && p.pos.distanceTo(o) < 8 && Math.random() < 0.5)
+          if (
+            p.active &&
+            !p.dead &&
+            p.pos.distanceTo(o) < 8 &&
+            Math.random() < 0.5
+          )
             p.lookUntil = (game.clock?.elapsed ?? 0) + 3;
     });
   } catch (e) {
@@ -2427,12 +2883,24 @@ export async function createPeds(game) {
     lastPunch = false;
   function targetCount() {
     const h = hourNow();
-    let base = h >= 1 && h < 5 ? 10 : h < 7 ? 18 : h < 9 ? 26 : h < 20 ? 32 : h < 23 ? 30 : 20;
+    let base =
+      h >= 1 && h < 5
+        ? 10
+        : h < 7
+          ? 18
+          : h < 9
+            ? 26
+            : h < 20
+              ? 32
+              : h < 23
+                ? 30
+                : 20;
     // people.v2.js: who would really be out here at this hour (district x hour schedules)
     try {
       const pp = playerPos();
       const dn = game.people?.densityFor?.(pp.x, pp.z);
-      if (Number.isFinite(dn)) base = Math.round(8 + 40 * dn);
+      // daily schedules (mind.js): an empty beach at 2 am is nearly empty, not 8 people
+      if (Number.isFinite(dn)) base = Math.round(4 + 44 * dn);
     } catch (e) {
       /* ignore */
     }
@@ -2441,31 +2909,247 @@ export async function createPeds(game) {
     const cap = fps >= 50 ? 40 : fps >= 38 ? 34 : 28;
     // quality preset (src/render/quality.v2.js) scales how many full characters walk around
     const qs = game.quality?.current?.pedScale ?? 1;
-    return Math.round(Math.min(base, cap) * qs);
+    // 30 fps floor (src/render/floor30.v2.js): fewer full characters on the higher floor levels
+    const fs = game.floor30?.pedScale ?? 1;
+    return Math.round(Math.min(base, cap) * qs * fs);
   }
   // ---- personal space (playtest: people clipped through each other and the player)
   // Within SEP_R of the player, people on foot keep at least SEP_MIN apart (spatial hash, 2 m cells) and stay out
   // of the player's body. Positions are nudged before the wall check, so the KCC still resolves walls afterward.
+  // cell key kept to 30 bits: a full int32 is boxed as a heap number in V8 on every Map lookup (Nov 20 r3 pooling)
+  const sepKey = (ix, iz) => ((ix * 73856093) ^ (iz * 19349663)) & 0x3fffffff;
   const SEP_R = 30;
   const SEP_MIN = 0.62;
   const SEP_PLAYER = 0.72;
   const sepCells = new Map();
   const sepList = [];
-  const SEP_SKIP = new Set(['swim', 'off', 'bench', 'sunbathe', 'convo', 'talk']);
+  // Nov 21: bench sitters stand up with the stand_up clip (anim.js) instead of popping up; '?sitclips=0' = before
+  const SIT_CLIPS = !(
+    typeof location !== 'undefined' && /[?&]sitclips=0\b/.test(location.search)
+  );
+  // QA Nov 22: seated people flee from an incident instead of cowering in the chair; '?seatflee=0' = before
+  const SEATED_FLEE = !(
+    typeof location !== 'undefined' && /[?&]seatflee=0\b/.test(location.search)
+  );
+  // '?ualhits=0' = the procedural hit flinch instead of the captured reactions
+  const UAL_HITS = !(
+    typeof location !== 'undefined' && /[?&]ualhits=0\b/.test(location.search)
+  );
+  // '?ualknock=0' = strong blows only stagger (before the captured knockback)
+  const UAL_KNOCK = !(
+    typeof location !== 'undefined' && /[?&]ualknock=0\b/.test(location.search)
+  );
+  const SEP_SKIP = new Set([
+    'swim',
+    'off',
+    'bench',
+    'sunbathe',
+    'convo',
+    'talk',
+  ]);
+  // ---- body contact (Nov 20 overnight; user: "NPCs must not sink into walls, cars, seats, benches or each other")
+  // Each near person's hands, elbows and head are checked against the static world and parked / driving cars
+  // (Rapier point projection; people and the player are kinematic and skipped) and against the torsos of the people
+  // and the player beside them. A hand or elbow inside a wall or a car, or in someone's chest, moves the whole body
+  // out (at most 6 cm a frame), so arms rest on surfaces instead of sinking in, and people who bump push apart.
+  // Seated, leaning, lying and ragdolled people are left alone (they touch their furniture on purpose).
+  // '?limbs=0' = off. game.peds.limbStats: counts for tools/v2/npcs/contact-audit.mjs.
+  const LIMBS = !(
+    typeof location !== 'undefined' && /[?&]limbs=0\b/.test(location.search)
+  );
+  const LIMB_BONES = [
+    'LeftHand',
+    'RightHand',
+    'LeftForeArm',
+    'RightForeArm',
+    'Head',
+  ];
+  const LIMB_SKIP = new Set([
+    'swim',
+    'off',
+    'bench',
+    'sunbathe',
+    'lean',
+    'sit',
+    'drive',
+    'dead',
+    'ragdoll',
+    'seat',
+  ]);
+  const LIMB_R = 0.05; // hand / elbow radius (m)
+  const TORSO_R = 0.17; // chest half-depth around the body axis (m)
+  const limbStats = {
+    frames: 0,
+    checks: 0,
+    inside: 0,
+    pedHits: 0,
+    playerHits: 0,
+    pushes: 0,
+    worst: [],
+  };
+  const _lp = new THREE.Vector3();
+  const _lq = { x: 0, y: 0, z: 0 };
+  let limbFrame = 0;
+  const limbList = [];
+  function limbBones(ped) {
+    const ch = ped.char;
+    if (!ch) return null;
+    if (ch._limbBones === undefined) {
+      const L = LIMB_BONES.map((n) => ch.getBone?.(n) || null);
+      ch._limbBones = L.every(Boolean) ? L : null;
+    }
+    return ch._limbBones;
+  }
+  /** push (x, z) onto the ped's pending contact move, keeping the largest component */
+  function addPush(ped, x, z) {
+    ped._cx = (ped._cx || 0) + x;
+    ped._cz = (ped._cz || 0) + z;
+  }
+  function limbContact(pp, inCar) {
+    if ((!LIMBS && !limbStats.on) || !world || !RAPIER) return;
+    // every other frame is enough (a limb moves a few cm per frame)
+    if ((++limbFrame & 1) === 1) return;
+    limbStats.frames++;
+    const QF = RAPIER.QueryFilterFlags;
+    const flags = QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS;
+    // everyone near the player, standing groups included (they gesture beside walls and each other)
+    limbList.length = 0;
+    for (const a of list) {
+      if (
+        !a.active ||
+        a.dead ||
+        a.rag ||
+        a.venue ||
+        LIMB_SKIP.has(a.state) ||
+        !a.root?.visible
+      )
+        continue;
+      if (Math.abs(a.pos.x - pp.x) > 40 || Math.abs(a.pos.z - pp.z) > 40)
+        continue;
+      a._cx = 0;
+      a._cz = 0;
+      limbList.push(a);
+    }
+    for (const a of limbList) {
+      const L = limbBones(a);
+      if (!L) continue;
+      for (let i = 0; i < L.length; i++) {
+        L[i].getWorldPosition(_lp);
+        limbStats.checks++;
+        // the static world and the cars
+        _lq.x = _lp.x;
+        _lq.y = _lp.y;
+        _lq.z = _lp.z;
+        let pr = null;
+        try {
+          pr = world.projectPoint(_lq, false, flags);
+        } catch (e) {
+          pr = null;
+        }
+        if (pr) {
+          const dx = pr.point.x - _lp.x;
+          const dz = pr.point.z - _lp.z;
+          const dh = Math.hypot(dx, dz);
+          const dy = Math.abs(pr.point.y - _lp.y);
+          // the head deep inside something (a walker routed through a building or a big prop): no push gets it
+          // out, so it leaves while nobody looks
+          if (i === 4 && pr.isInside && dh >= 0.35) {
+            a._deepT = (a._deepT || 0) + 1;
+            if (a._deepT > 8 && !inCamView(a.pos.x, a.pos.y, a.pos.z))
+              a.despawnNow = true;
+          } else if (i === 4) a._deepT = 0;
+          if (pr.isInside && dh > 1e-4 && dh < 0.35 && dy < 0.35) {
+            // inside: out along the shortest way to the surface, plus the limb radius
+            limbStats.inside++;
+            const k = Math.min(0.06, dh + LIMB_R) / dh;
+            addPush(a, dx * k, dz * k);
+            if (limbStats.worst.length < 30)
+              limbStats.worst.push([
+                Math.round(_lp.x),
+                Math.round(_lp.z),
+                a.state,
+                LIMB_BONES[i],
+              ]);
+          } else if (!pr.isInside && dh < LIMB_R && dh > 1e-4 && dy < LIMB_R) {
+            const k = (LIMB_R - dh) / dh;
+            addPush(a, -dx * k, -dz * k);
+          }
+        }
+        if (i === 4) continue; // the head only against the world
+        // other people's chests (the separation keeps the bodies apart; arms reach further)
+        for (const b of limbList) {
+          // groups, couples and a companion walking beside its leader touch on purpose (arm in arm, close talk)
+          if (b === a || (a.group && a.group === b.group)) continue;
+          if (
+            (a.pairId && a.pairId === b.pairId) ||
+            a.follow === b ||
+            b.follow === a
+          )
+            continue;
+          const bx = _lp.x - b.pos.x;
+          const bz = _lp.z - b.pos.z;
+          if (Math.abs(bx) > 0.5 || Math.abs(bz) > 0.5) continue;
+          if (_lp.y < b.pos.y + 0.8 || _lp.y > b.pos.y + 1.6) continue;
+          const d = Math.hypot(bx, bz);
+          if (d < TORSO_R + LIMB_R && d > 1e-4) {
+            limbStats.pedHits++;
+            const o = (TORSO_R + LIMB_R - d) * 0.5;
+            addPush(a, (bx / d) * -o, (bz / d) * -o);
+            addPush(b, (bx / d) * -o * -1, (bz / d) * -o * -1);
+          }
+        }
+        // the player's chest
+        if (!inCar) {
+          const px = _lp.x - pp.x;
+          const pz = _lp.z - pp.z;
+          const d = Math.hypot(px, pz);
+          if (
+            d < TORSO_R + LIMB_R &&
+            d > 1e-4 &&
+            _lp.y > pp.y + 0.8 &&
+            _lp.y < pp.y + 1.6
+          ) {
+            limbStats.playerHits++;
+            const o = TORSO_R + LIMB_R - d;
+            addPush(a, -(px / d) * o, -(pz / d) * o);
+          }
+        }
+      }
+    }
+    if (!LIMBS) return;
+    for (const a of limbList) {
+      const m = Math.hypot(a._cx, a._cz);
+      if (m < 1e-4) continue;
+      const k = Math.min(1, 0.06 / m);
+      a.pos.x += a._cx * k;
+      a.pos.z += a._cz * k;
+      limbStats.pushes++;
+    }
+  }
+
+  // cell arrays are reused frame to frame (Nov 20: no per-frame allocation)
+  const sepPool = [];
   function separate(pp, inCar) {
+    for (const c of sepCells.values()) {
+      c.length = 0;
+      sepPool.push(c);
+    }
     sepCells.clear();
     sepList.length = 0;
     for (const ped of list) {
       if (!ped.active || ped.dead || ped.rag || SEP_SKIP.has(ped.state)) {
         continue;
       }
-      if (Math.abs(ped.pos.x - pp.x) > SEP_R || Math.abs(ped.pos.z - pp.z) > SEP_R) {
+      if (
+        Math.abs(ped.pos.x - pp.x) > SEP_R ||
+        Math.abs(ped.pos.z - pp.z) > SEP_R
+      ) {
         continue;
       }
-      const k = (Math.floor(ped.pos.x / 2) * 73856093) ^ (Math.floor(ped.pos.z / 2) * 19349663);
+      const k = sepKey(Math.floor(ped.pos.x / 2), Math.floor(ped.pos.z / 2));
       let c = sepCells.get(k);
       if (!c) {
-        c = [];
+        c = sepPool.pop() || [];
         sepCells.set(k, c);
       }
       c.push(ped);
@@ -2480,7 +3164,7 @@ export async function createPeds(game) {
       const cz = Math.floor(a.pos.z / 2);
       for (let ix = cx - 1; ix <= cx + 1; ix++) {
         for (let iz = cz - 1; iz <= cz + 1; iz++) {
-          const c = sepCells.get((ix * 73856093) ^ (iz * 19349663));
+          const c = sepCells.get(sepKey(ix, iz));
           if (!c) {
             continue;
           }
@@ -2540,6 +3224,103 @@ export async function createPeds(game) {
       }
     }
   }
+  // ---- Nov 20 (user: "stop to chat with an acquaintance"): two walkers of the same kind who meet head-on now and
+  // then stop for a short chat (8-18 s) where they are, then each walks on their own way. Checked twice a second over
+  // the separation hash (people within 30 m of the player); at most two such chats at a time.
+  let meetT = 0;
+  function canMeet(p) {
+    return (
+      p.state === 'walk' &&
+      !p.group &&
+      !p.follow &&
+      !p.pendFollow &&
+      !p.pairId &&
+      p.act === 'walk' &&
+      p.nav &&
+      !p.nav.cross &&
+      !(p.meetCool > 0) &&
+      p.char?.personMeta &&
+      AGE(p.char.personMeta) !== 'kid'
+    );
+  }
+  function meetUp(dt) {
+    for (const p of sepList) if (p.meetCool > 0) p.meetCool -= dt;
+    meetT -= dt;
+    if (meetT > 0) return;
+    meetT = 0.5;
+    let live = 0;
+    for (const g of groups) if (g.acq) live++;
+    if (live >= 2) return;
+    for (const a of sepList) {
+      if (!canMeet(a)) continue;
+      const cx = Math.floor(a.pos.x / 2);
+      const cz = Math.floor(a.pos.z / 2);
+      for (let ix = cx - 1; ix <= cx + 1; ix++)
+        for (let iz = cz - 1; iz <= cz + 1; iz++) {
+          const c = sepCells.get(sepKey(ix, iz));
+          if (!c) continue;
+          for (const b of c) {
+            if (b.id <= a.id || !canMeet(b) || !meetFits(a, b)) continue;
+            if (startChat(a, b)) return;
+          }
+        }
+    }
+  }
+  /** head-on, 1.1-2.4 m apart, the same social type and age band, and a small chance */
+  function meetFits(a, b) {
+    const dx = b.pos.x - a.pos.x,
+      dz = b.pos.z - a.pos.z;
+    const d = Math.hypot(dx, dz);
+    if (d < 1.1 || d > 2.4) return false;
+    const ha = a.heading ?? 0,
+      hb = b.heading ?? 0;
+    if (Math.sin(ha) * Math.sin(hb) + Math.cos(ha) * Math.cos(hb) > -0.4)
+      return false;
+    if ((Math.sin(ha) * dx + Math.cos(ha) * dz) / d < 0.5) return false;
+    const ma = a.char.personMeta,
+      mb = b.char.personMeta;
+    if (famOf(ma) !== famOf(mb) || AGE(ma) !== AGE(mb)) return false;
+    if (Math.random() > 0.12) {
+      a.meetCool = b.meetCool = 6;
+      return false;
+    }
+    return true;
+  }
+  function startChat(a, b) {
+    const cx = (a.pos.x + b.pos.x) / 2,
+      cz = (a.pos.z + b.pos.z) / 2;
+    if (game.placement?.onRoad?.(cx, cz, 0.3)) return false;
+    const g = {
+      members: [a, b],
+      center: new THREE.Vector3(cx, a.pos.y, cz),
+      props: [],
+      talk: true,
+      theme: 'friends',
+      spk: Math.random() < 0.5 ? 0 : 1,
+      spkT: rand(1.5, 3.5),
+      zone: zoneAt(cx, cz),
+      dance: false,
+      pend: [],
+      pendT: 0,
+      lead: a.char.personMeta,
+      stay: rand(8, 18),
+      acq: true,
+    };
+    groups.add(g);
+    for (const p of g.members) {
+      p.group = g;
+      p.state = 'talk';
+      p.act = 'talk';
+      p.stateT = g.stay + rand(0, 1.5);
+      p.styleT = rand(0.5, 2);
+      castRoles(p, 'friends');
+      p.listenStyle = null;
+      p.idleStyle = null;
+      p.meetCool = 90;
+    }
+    groupStats.meet = (groupStats.meet || 0) + 1;
+    return true;
+  }
   // ---- r6-walk: everybody on foot in one spatial hash (near people, the crowd tier, the player) for the avoidance
   const space = createSpace(1.6);
   const playerAg = { id: -1, x: 0, z: 0, vx: 0, vz: 0, still: false, group: 0 };
@@ -2555,8 +3336,25 @@ export async function createPeds(game) {
     }
     for (const p of list) {
       const ag =
-        p._ag || (p._ag = { id: p.id, x: 0, z: 0, vx: 0, vz: 0, still: false, group: 0, ped: p });
-      if (!p.active || p.dead || p.rag || p.state === 'swim' || p.state === 'off') continue;
+        p._ag ||
+        (p._ag = {
+          id: p.id,
+          x: 0,
+          z: 0,
+          vx: 0,
+          vz: 0,
+          still: false,
+          group: 0,
+          ped: p,
+        });
+      if (
+        !p.active ||
+        p.dead ||
+        p.rag ||
+        p.state === 'swim' ||
+        p.state === 'off'
+      )
+        continue;
       const mv = p.speed > 0.05 && !NONMOVING.has(p.state);
       ag.x = p.pos.x;
       ag.z = p.pos.z;
@@ -2571,7 +3369,15 @@ export async function createPeds(game) {
       for (const w of ws) {
         const ag =
           w.ag ||
-          (w.ag = { id: 100000 + crowdAgN++, x: 0, z: 0, vx: 0, vz: 0, still: false, group: 0 });
+          (w.ag = {
+            id: 100000 + crowdAgN++,
+            x: 0,
+            z: 0,
+            vx: 0,
+            vz: 0,
+            still: false,
+            group: 0,
+          });
         const v = w.still ? 0 : (w.v ?? w.speed ?? 0);
         ag.x = w.pos.x;
         ag.z = w.pos.z;
@@ -2590,8 +3396,12 @@ export async function createPeds(game) {
       h = Ld.heading,
       os = Ld.nav ? -Ld.nav.hand : 1;
     const wide = !Ld.nav || Ld.nav.path || laneRoom(Ld.nav) > 0.7;
-    const tx = wide ? Ld.pos.x + Math.cos(h) * os * 0.74 : Ld.pos.x - Math.sin(h) * 0.9,
-      tz = wide ? Ld.pos.z - Math.sin(h) * os * 0.74 : Ld.pos.z - Math.cos(h) * 0.9;
+    const tx = wide
+        ? Ld.pos.x + Math.cos(h) * os * 0.74
+        : Ld.pos.x - Math.sin(h) * 0.9,
+      tz = wide
+        ? Ld.pos.z - Math.sin(h) * os * 0.74
+        : Ld.pos.z - Math.cos(h) * 0.9;
     const dx = tx - ped.pos.x,
       dz = tz - ped.pos.z,
       d = Math.hypot(dx, dz);
@@ -2645,6 +3455,65 @@ export async function createPeds(game) {
     b.walkSpeed = a.walkSpeed;
     return [a, b];
   }
+  // the character animation input, one object reused for every person every frame (Nov 20: was a new 18-field
+  // object literal per person per frame); character.update reads it and keeps no reference
+  // '?animpool=0' = a new object per person per frame (A/B for tools/v2/npcs/alloc-prof.mjs)
+  const ANIM_POOL = !(
+    typeof location !== 'undefined' && /[?&]animpool=0\b/.test(location.search)
+  );
+  const _anim = {
+    speed: 0,
+    grounded: true,
+    jumping: false,
+    sprint: false,
+    driving: false,
+    punch: false,
+    dead: false,
+    idleStyle: null,
+    handsUp: false,
+    guard: false,
+    lookAt: null,
+    call: false,
+    wave: false,
+    argue: false,
+    leash: false,
+    hit: false,
+    throw: false,
+    getUp: null,
+  };
+  function animInput(ped, swimming, punch, hit, thr, lookAt) {
+    const A = _anim;
+    const st = ped.state;
+    A.speed = swimming ? 0 : ped.speed;
+    A.sprint = st === 'flee';
+    A.punch = punch;
+    A.idleStyle = swimming
+      ? 'swim'
+      : ped.knockT > 0
+        ? 'knockback'
+        : ped.stumbleT > 0
+          ? 'shoved'
+          : ped.hitStyleT > 0
+            ? ped.hitStyle
+            : ped.speed < 0.4 || st === 'cower' || st === 'film'
+              ? ped.idleStyle
+              : null;
+    A.handsUp = ped.handsUp || ped.shoveT > 0.2;
+    A.guard = st === 'fight';
+    A.lookAt = lookAt;
+    A.call = ped.call && (st === 'walk' || st === 'bench' || st === 'lean');
+    A.wave = ped.waveT > 0;
+    A.argue = st === 'argue';
+    A.leash = !!ped.dog;
+    A.hit = hit;
+    A.throw = thr;
+    A.getUp = ped.getUp || null;
+    return ANIM_POOL ? A : { ...A };
+  }
+  // Rapier inputs reused every frame (Nov 20 r3 pooling; Rapier copies them)
+  const _kWant = { x: 0, y: 0, z: 0 };
+  const _kUp = { x: 0, y: 0.5, z: 0 };
+  const _kPos = { x: 0, y: 0, z: 0 };
   let frameN = 0;
   function update(dt) {
     dt = Math.min(dt, 0.1);
@@ -2668,7 +3537,10 @@ export async function createPeds(game) {
       fwdZ = Math.cos(ph);
     const pSpeed = P.state?.speed || 0;
     const inCar = !!P.state?.inVehicle;
-    const vlist = game.vehicles && Array.isArray(game.vehicles.list) ? game.vehicles.list : [];
+    const vlist =
+      game.vehicles && Array.isArray(game.vehicles.list)
+        ? game.vehicles.list
+        : [];
     const cam = game.camera?.position || pp;
     const now = game.clock?.elapsed ?? 0;
     try {
@@ -2715,7 +3587,11 @@ export async function createPeds(game) {
       }
     }
     // warm the character pool in the background: at most one new person per frame
-    if (!createdThisFrame && pool.length < 6 && activeN + pool.length < want + 4) {
+    if (
+      !createdThisFrame &&
+      pool.length < 6 &&
+      activeN + pool.length < want + 4
+    ) {
       const z = zoneAt(pp.x, pp.z);
       const c = getChar(z === 'water' ? 'beach' : z, {});
       if (c) {
@@ -2799,12 +3675,23 @@ export async function createPeds(game) {
     } catch (e) {
       // separation is cosmetic: never break the crowd
     }
+    try {
+      limbContact(pp, inCar);
+    } catch (e) {
+      // contact is cosmetic too
+    }
+    if (NPC20) meetUp(dt);
     for (const ped of list) {
       if (!ped.active) continue;
       const dpx = ped.pos.x - pp.x,
         dpz = ped.pos.z - pp.z;
       const dPlayer = Math.hypot(dpx, dpz);
       if (ped.pinned > 0) ped.pinned -= dt;
+      // grapple (src/gameplay/grapple): a person being held, or holding the player, is moved and posed by game.grapple
+      if (ped.grappleDrive) {
+        ped.grappleDrive(dt, ped);
+        continue;
+      }
       // despawn far away / on unloading tiles / long-dead
       if (
         ped.despawnNow ||
@@ -2817,7 +3704,12 @@ export async function createPeds(game) {
       }
       // nobody strolls on an elevated road deck (playtest): a walker standing well above the street-level ground is
       // removed (checked about twice a second per person, out of view first)
-      if ((frameN + ped.id) % 30 === 0 && ped.nav && !ped.dead && ped.state === 'walk') {
+      if (
+        (frameN + ped.id) % 30 === 0 &&
+        ped.nav &&
+        !ped.dead &&
+        ped.state === 'walk'
+      ) {
         try {
           const street = city.groundHeightAt?.(ped.pos.x, ped.pos.z, -50);
           if (Number.isFinite(street) && ped.pos.y - street > 2.5) {
@@ -2863,13 +3755,21 @@ export async function createPeds(game) {
               ped.collider?.setEnabled(true);
               ped.teleported = true;
               try {
-                ped.body.setTranslation({ x: ped.pos.x, y: ped.pos.y + 0.9, z: ped.pos.z }, true);
+                ped.body.setTranslation(
+                  { x: ped.pos.x, y: ped.pos.y + 0.9, z: ped.pos.z },
+                  true,
+                );
               } catch (e) {
                 /* ignore */
               }
               continue;
             }
-            if (rag.readyToGetUp(ped.rag) || ped.getUpT < -2.5) {
+            // stayDownUntil: a tackled or thrown person stays down a moment longer (game.grapple)
+            const pinnedDown = ped.stayDownUntil > now;
+            if (
+              !pinnedDown &&
+              (rag.readyToGetUp(ped.rag) || ped.getUpT < -2.5)
+            ) {
               // get up once the body has settled (cap: getUpT + 2.5 s)
               const info = rag.poseInfo(ped.rag);
               const rd0 = ped.rag;
@@ -2881,7 +3781,8 @@ export async function createPeds(game) {
                   hz = info.head.z - info.pelvis.z;
                 const face = info.faceUp ? 'back' : 'fwd';
                 // getUpBack lies with the head toward local -Z, getUpFwd with the head toward local +Z
-                ped.heading = face === 'back' ? Math.atan2(-hx, -hz) : Math.atan2(hx, hz);
+                ped.heading =
+                  face === 'back' ? Math.atan2(-hx, -hz) : Math.atan2(hx, hz);
                 ped.pos.set(
                   info.pelvis.x,
                   groundAt(info.pelvis.x, info.pelvis.z, ped.pos.y),
@@ -2897,7 +3798,10 @@ export async function createPeds(game) {
                 ped.collider?.setEnabled(true);
                 ped.teleported = true;
                 try {
-                  ped.body.setTranslation({ x: ped.pos.x, y: ped.pos.y + 0.9, z: ped.pos.z }, true);
+                  ped.body.setTranslation(
+                    { x: ped.pos.x, y: ped.pos.y + 0.9, z: ped.pos.z },
+                    true,
+                  );
                 } catch (e) {
                   /* ignore */
                 }
@@ -2913,6 +3817,14 @@ export async function createPeds(game) {
           ped.root.position.copy(ped.pos);
           ped.char.update(dt, { speed: 0, grounded: true, dead: true });
           continue;
+        }
+      }
+      // knocked back (damage): the fall clip, then the face-up get-up from where it lands
+      if (ped.knockT > 0) {
+        ped.knockT -= dt;
+        if (ped.knockT <= 0) {
+          ped.getUp = 'back';
+          ped.getUpClock = 1.7;
         }
       }
       if (ped.state === 'gettingUp') {
@@ -2938,6 +3850,15 @@ export async function createPeds(game) {
         if (ped.pending.t <= 0) {
           const pe = ped.pending;
           ped.pending = null;
+          // QA Nov 22: someone sitting (cafe chair, bench) who would cower, film, freeze or call in place got that pose
+          // right where the seat is (kneeling inside the chair): seated people get up and run instead
+          if (
+            SEATED_FLEE &&
+            ped.state === 'bench' &&
+            pe.react !== 'swimAway' &&
+            pe.react !== 'flee'
+          )
+            pe.react = 'flee';
           ped.threat = { x: pe.x, z: pe.z };
           ped.idleStyle = null;
           ped.leaveGroup = true;
@@ -2961,7 +3882,12 @@ export async function createPeds(game) {
             try {
               game.people?.say?.(ped, 'call911', {
                 force: true,
-                topic: pe.src === 'crash' ? 'crash' : pe.src === 'hit' ? 'fight' : 'shot',
+                topic:
+                  pe.src === 'crash'
+                    ? 'crash'
+                    : pe.src === 'hit'
+                      ? 'fight'
+                      : 'shot',
               });
             } catch (e) {
               /* ignore */
@@ -3075,9 +4001,14 @@ export async function createPeds(game) {
           ped.stateT -= dt;
           ped.hitCd -= dt;
           ped.guard = true;
-          ped.heading = approachAngle(ped.heading, Math.atan2(-dpx, -dpz), dt * 8);
+          ped.heading = approachAngle(
+            ped.heading,
+            Math.atan2(-dpx, -dpz),
+            dt * 8,
+          );
           lookAt = pp;
-          if (dPlayer > 1.05 && dPlayer < 14 && !inCar) targetSpeed = dPlayer > 3 ? 3.4 : 1.3;
+          if (dPlayer > 1.05 && dPlayer < 14 && !inCar)
+            targetSpeed = dPlayer > 3 ? 3.4 : 1.3;
           if (dPlayer < 1.4 && ped.hitCd <= 0 && !inCar) {
             ped.punchNow = true;
             ped.hitCd = rand(0.7, 1.1);
@@ -3096,7 +4027,11 @@ export async function createPeds(game) {
           ped.guard = wanted && dPlayer < 4;
           ped.hitCd -= dt;
           if (wanted && dPlayer < 60) {
-            ped.heading = approachAngle(ped.heading, Math.atan2(-dpx, -dpz), dt * 8);
+            ped.heading = approachAngle(
+              ped.heading,
+              Math.atan2(-dpx, -dpz),
+              dt * 8,
+            );
             lookAt = pp;
             targetSpeed = dPlayer > 6 ? 5.2 : dPlayer > 1.2 ? 2.2 : 0;
             if (dPlayer < 1.4 && ped.hitCd <= 0) {
@@ -3176,7 +4111,8 @@ export async function createPeds(game) {
           targetSpeed = ped.helper ? 3.2 : ped.walkSpeed * 1.1;
           if (
             !ped.target ||
-            Math.hypot(ped.target.x - ped.pos.x, ped.target.z - ped.pos.z) < 1.4 ||
+            Math.hypot(ped.target.x - ped.pos.x, ped.target.z - ped.pos.z) <
+              1.4 ||
             ped.stateT <= 0
           ) {
             ped.state = 'watch';
@@ -3213,12 +4149,19 @@ export async function createPeds(game) {
         case 'argue': {
           ped.argueT -= dt;
           lookAt = pp;
-          ped.heading = approachAngle(ped.heading, Math.atan2(-dpx, -dpz), dt * 6);
+          ped.heading = approachAngle(
+            ped.heading,
+            Math.atan2(-dpx, -dpz),
+            dt * 6,
+          );
           if (ped.shoveBack && dPlayer < 1.2) {
             ped.shoveBack = false;
             ped.punchNow = true;
             try {
-              game.emit?.('pedShove', { ped, dir: new THREE.Vector3(-dpx, 0, -dpz).normalize() });
+              game.emit?.('pedShove', {
+                ped,
+                dir: new THREE.Vector3(-dpx, 0, -dpz).normalize(),
+              });
             } catch (e) {
               /* ignore */
             }
@@ -3243,17 +4186,39 @@ export async function createPeds(game) {
               G.spkT -= dt;
               if (G.spkT <= 0 && M.length > 1) {
                 G.spkT = rand(2.2, 6.5);
-                G.spk = (G.spk + 1 + ((Math.random() * (M.length - 1)) | 0)) % M.length;
+                G.spk =
+                  (G.spk + 1 + ((Math.random() * (M.length - 1)) | 0)) %
+                  M.length;
+                // Nov 20: now and then the last line was funny: one or two listeners laugh, a beat apart
+                if (NPC20 && Math.random() < 0.22) groupLaugh(G);
               }
             }
             const sp = M[G.spk % Math.max(1, M.length)];
-            if (sp === ped || !sp) ped.idleStyle = 'talk';
+            if (NPC20) {
+              if (ped.laughT > 0) {
+                ped.laughT -= dt;
+                ped.idleStyle = ped.laughT < 2.4 ? 'laugh' : ped.idleStyle;
+              } else if (sp === ped || !sp)
+                ped.idleStyle = ped.talkStyle || 'talk';
+              else if (
+                ped.styleT <= 0 ||
+                ped.idleStyle === 'talk' ||
+                ped.idleStyle === 'talk2' ||
+                ped.idleStyle === 'laugh'
+              ) {
+                ped.styleT = rand(3, 8);
+                ped.idleStyle = nextListen(ped);
+              }
+            } else if (sp === ped || !sp) ped.idleStyle = 'talk';
             else if (ped.styleT <= 0) {
               ped.styleT = rand(4, 9);
-              ped.idleStyle = ped.listenStyle && Math.random() < 0.6 ? ped.listenStyle : null;
+              ped.idleStyle =
+                ped.listenStyle && Math.random() < 0.6 ? ped.listenStyle : null;
             }
-            const tx = sp && sp !== ped ? (G.center.x + sp.pos.x) * 0.5 : G.center.x,
-              tz = sp && sp !== ped ? (G.center.z + sp.pos.z) * 0.5 : G.center.z;
+            const tx =
+                sp && sp !== ped ? (G.center.x + sp.pos.x) * 0.5 : G.center.x,
+              tz =
+                sp && sp !== ped ? (G.center.z + sp.pos.z) * 0.5 : G.center.z;
             ped.heading = approachAngle(
               ped.heading,
               Math.atan2(tx - ped.pos.x, tz - ped.pos.z),
@@ -3268,7 +4233,7 @@ export async function createPeds(game) {
                 if (o === lead) continue;
                 o.stateT = Math.min(o.stateT, rand(0.2, 1.6));
               }
-              if (M.length === 2 || G.theme === 'family') {
+              if (!G.acq && (M.length === 2 || G.theme === 'family')) {
                 for (const o of M)
                   if (o !== lead && !o.follow && !lead.follow) {
                     o.pendFollow = lead;
@@ -3279,12 +4244,20 @@ export async function createPeds(game) {
           } else if (ped.group)
             ped.heading = approachAngle(
               ped.heading,
-              Math.atan2(ped.group.center.x - ped.pos.x, ped.group.center.z - ped.pos.z),
+              Math.atan2(
+                ped.group.center.x - ped.pos.x,
+                ped.group.center.z - ped.pos.z,
+              ),
               dt * 2,
             );
           if (ped.state === 'talk' && !(G && G.talk) && ped.styleT <= 0) {
             ped.styleT = rand(2.5, 6);
-            ped.idleStyle = Math.random() < 0.6 ? 'talk' : Math.random() < 0.35 ? 'phone' : null;
+            ped.idleStyle =
+              Math.random() < 0.6
+                ? 'talk'
+                : Math.random() < 0.35
+                  ? 'phone'
+                  : null;
           }
           if (ped.stateT <= 0) {
             ped.leaveGroup = true;
@@ -3313,10 +4286,31 @@ export async function createPeds(game) {
         case 'wade': {
           ped.stateT -= dt;
           // r3-people: rain -> sunbathers and waders get up and leave within a few seconds
-          if ((ped.state === 'sunbathe' || ped.state === 'wade') && ped.stateT > 6 && isRaining())
+          if (
+            (ped.state === 'sunbathe' || ped.state === 'wade') &&
+            ped.stateT > 6 &&
+            isRaining()
+          )
             ped.stateT = rand(0.5, 6);
           if (ped.state === 'wade') {
             ped.idleStyle = Math.random() < 0.002 ? 'talk' : ped.idleStyle;
+          }
+          // off a bench: the stand-up clip first (1.3 s, released from the seat solver), then walk off
+          if (
+            ped.state === 'bench' &&
+            ped.stateT <= 0 &&
+            !(ped.riseT > 0) &&
+            SIT_CLIPS
+          ) {
+            // the captured Quaternius sit-exit reads better than the hand-made stand_up (anim.js), 1.03 s
+            ped.riseT = 1.1;
+            ped.idleStyle = 'sit_exit';
+            if (ped._furn) standUp(ped);
+          }
+          if (ped.riseT > 0) {
+            ped.riseT -= dt;
+            ped.stateT = Math.min(ped.stateT, 0);
+            if (ped.riseT > 0) break;
           }
           if (ped.stateT <= 0 && ped.state !== 'volley') {
             // stand up and walk off (sit/stand transitions via style blending)
@@ -3338,7 +4332,10 @@ export async function createPeds(game) {
           if (ped.group)
             ped.heading = approachAngle(
               ped.heading,
-              Math.atan2(ped.group.center.x - ped.pos.x, ped.group.center.z - ped.pos.z),
+              Math.atan2(
+                ped.group.center.x - ped.pos.x,
+                ped.group.center.z - ped.pos.z,
+              ),
               dt * 3,
             );
           break;
@@ -3382,7 +4379,8 @@ export async function createPeds(game) {
             !ped.pinned &&
             inBuilding(ped.pos.x, ped.pos.z)
           ) {
-            if (!inCamView(ped.pos.x, ped.pos.y, ped.pos.z)) ped.despawnNow = true;
+            if (!inCamView(ped.pos.x, ped.pos.y, ped.pos.z))
+              ped.despawnNow = true;
             else {
               ped.nav = navFromPos(ped);
               ped.target = null;
@@ -3393,7 +4391,15 @@ export async function createPeds(game) {
           if (SMART && nc) {
             // smart-peds: wait at the curb for a clear road (and the walk phase at a light), then cross briskly
             if (
-              crossWait(nc, ped.pos.x, ped.pos.z, dt, signals, ped.walkSpeed, ped.P?.jaywalk || 0)
+              crossWait(
+                nc,
+                ped.pos.x,
+                ped.pos.z,
+                dt,
+                signals,
+                ped.walkSpeed,
+                ped.P?.jaywalk || 0,
+              )
             ) {
               ped.sigWaitT = 0.05;
               ped.heading = approachAngle(
@@ -3404,9 +4410,18 @@ export async function createPeds(game) {
             } else {
               ped.sigWaitT = 0;
             }
-          } else if (nc && nc.node !== undefined && ped.act !== 'jog' && (nc.sig -= dt) <= 0) {
+          } else if (
+            nc &&
+            nc.node !== undefined &&
+            ped.act !== 'jog' &&
+            (nc.sig -= dt) <= 0
+          ) {
             nc.sig = 0.5;
-            const ws = signals.walkState(nc.node, nc.x - ped.pos.x, nc.z - ped.pos.z);
+            const ws = signals.walkState(
+              nc.node,
+              nc.x - ped.pos.x,
+              nc.z - ped.pos.z,
+            );
             const bold = (ped.P?.jaywalk || 0) > 0.5 && Math.random() < 0.15;
             if (!ws || ws.walk || bold) {
               nc.node = undefined;
@@ -3431,13 +4446,16 @@ export async function createPeds(game) {
           if (ped.pause > 0) {
             ped.pause -= dt;
             targetSpeed = 0;
-            if (!ped.idleStyle && ped.pauseStyle) ped.idleStyle = ped.pauseStyle;
+            if (!ped.idleStyle && ped.pauseStyle)
+              ped.idleStyle = ped.pauseStyle;
             if (ped.pause <= 0) ped.idleStyle = null;
           } else {
             // r6-walk: the pace breathes a little along the way; brisk across a street
             targetSpeed =
               ped.walkSpeed *
-              (ped.act === 'jog' ? 1 : 1 + 0.07 * Math.sin(now * 0.23 + ped.id * 1.7)) *
+              (ped.act === 'jog'
+                ? 1
+                : 1 + 0.07 * Math.sin(now * 0.23 + ped.id * 1.7)) *
               (ped.nav?.cross && ped.act !== 'jog' ? 1.25 : 1);
             ped.idleStyle = null;
             if (
@@ -3477,7 +4495,10 @@ export async function createPeds(game) {
           if (ped.pause > 0 && ped.lookDest)
             ped.heading = approachAngle(
               ped.heading,
-              Math.atan2(ped.lookDest.x - ped.pos.x, ped.lookDest.z - ped.pos.z),
+              Math.atan2(
+                ped.lookDest.x - ped.pos.x,
+                ped.lookDest.z - ped.pos.z,
+              ),
               dt * 2.5,
             );
           else if (ped.lookDest) ped.lookDest = null;
@@ -3499,7 +4520,10 @@ export async function createPeds(game) {
               const ah =
                 (Ld.pos.x - ped.pos.x) * Math.sin(Ld.heading) +
                 (Ld.pos.z - ped.pos.z) * Math.cos(Ld.heading);
-              targetSpeed = Math.max(0, Ld.speed * (1 + Math.max(-0.3, Math.min(0.4, ah * 0.5))));
+              targetSpeed = Math.max(
+                0,
+                Ld.speed * (1 + Math.max(-0.3, Math.min(0.4, ah * 0.5))),
+              );
               ped.pause = 0;
               ped.idleStyle = Ld.speed < 0.1 ? Ld.idleStyle : null;
             }
@@ -3516,7 +4540,9 @@ export async function createPeds(game) {
               ped.speed,
             );
             const cyS =
-              ped.nav && ped.act === 'walk' ? carYield(ped, ped.nav, ped.pos.x, ped.pos.z, dt) : 0;
+              ped.nav && ped.act === 'walk'
+                ? carYield(ped, ped.nav, ped.pos.x, ped.pos.z, dt)
+                : 0;
             if (cyS) targetSpeed *= ped._cySlow;
             if (ped.nav)
               ped.nav.steer =
@@ -3569,7 +4595,8 @@ export async function createPeds(game) {
           }
           // step aside when the player walks into us; stumble when shoved by a sprinting player
           if (dPlayer < 1.15 && pSpeed > 0.6 && !inCar) {
-            const approaching = (dpx * fwdX + dpz * fwdZ) / Math.max(dPlayer, 0.01) > 0.4;
+            const approaching =
+              (dpx * fwdX + dpz * fwdZ) / Math.max(dPlayer, 0.01) > 0.4;
             const sx = fwdZ,
               sz = -fwdX;
             const sgn = dpx * sx + dpz * sz >= 0 ? 1 : -1;
@@ -3601,7 +4628,8 @@ export async function createPeds(game) {
               ped.asideT = ped.P.shove === 'shove' ? 0.25 : 0.7;
               ped.asideDir = { x: sx * sgn, z: sz * sgn };
               ped.pause = 0;
-              if (ped.P.shove === 'shove' && Math.random() < 0.3) voice(ped, 'insult');
+              if (ped.P.shove === 'shove' && Math.random() < 0.3)
+                voice(ped, 'insult');
             }
           }
           // personality look-at + greeting
@@ -3619,7 +4647,10 @@ export async function createPeds(game) {
             if (ped.P.shove === 'shove' && Math.random() < 0.5) {
               voice(ped, 'insult');
               ped.asideT = 0.6;
-              ped.asideDir = { x: dpx / Math.max(dPlayer, 0.1), z: dpz / Math.max(dPlayer, 0.1) };
+              ped.asideDir = {
+                x: dpx / Math.max(dPlayer, 0.1),
+                z: dpz / Math.max(dPlayer, 0.1),
+              };
             } else {
               ped.state = 'flee';
               ped.fleeT = rand(3, 5);
@@ -3632,7 +4663,12 @@ export async function createPeds(game) {
             ped.waveT = 1.4;
             voice(ped, 'greet');
           }
-          if (!ped.greeted && dPlayer < 3.5 && !inCar && Math.random() < ped.P.greet * dt * 2) {
+          if (
+            !ped.greeted &&
+            dPlayer < 3.5 &&
+            !inCar &&
+            Math.random() < ped.P.greet * dt * 2
+          ) {
             ped.greeted = true;
             ped.waveT = 1.4;
             voice(ped, ped.personality === 'drunk' ? 'drunk' : 'greet');
@@ -3642,6 +4678,12 @@ export async function createPeds(game) {
       if (ped.waveT > 0) ped.waveT -= dt;
       if (ped.lookUntil && now < ped.lookUntil) lookAt = lookAt || pp;
 
+      // shoved (game.grapple): the stumble clip plays out before the person runs or fights
+      if (ped.stumbleT > 0) {
+        ped.stumbleT -= dt;
+        targetSpeed = 0;
+        ped.speed = Math.min(ped.speed, 0.2);
+      }
       // ---- integrate
       const accel = ped.state === 'flee' ? 7 : 3;
       ped.speed += (targetSpeed - ped.speed) * Math.min(1, dt * accel);
@@ -3658,7 +4700,10 @@ export async function createPeds(game) {
       }
       const moving = ped.speed > 0.02 && !NONMOVING.has(ped.state);
       if (moving) {
-        if (ped.state === 'fight' || (ped.state === 'cop' && (P.wanted || 0) > 0)) {
+        if (
+          ped.state === 'fight' ||
+          (ped.state === 'cop' && (P.wanted || 0) > 0)
+        ) {
           const hd = ped.heading + (ped.detourT > 0 ? ped.detourA : 0);
           if (ped.detourT > 0) ped.detourT -= dt;
           ped.pos.x += Math.sin(hd) * ped.speed * dt;
@@ -3676,7 +4721,8 @@ export async function createPeds(game) {
                 : freeStep(ped, dt, ped.speed);
           ped.heading = approachAngle(
             ped.heading,
-            moveHeading + (ped.P.sway ? Math.sin(now * 1.3 + ped.id) * ped.P.sway : 0),
+            moveHeading +
+              (ped.P.sway ? Math.sin(now * 1.3 + ped.id) * ped.P.sway : 0),
             dt * (ped.state === 'flee' ? 9 : 4.5),
           );
         }
@@ -3686,7 +4732,8 @@ export async function createPeds(game) {
       const groundOK = collidersReady(ped.pos.x, ped.pos.z);
       let kccOk = false;
       // wall checks: every frame close to the player (no clipping where it can be seen), every third frame to 25 m
-      const kccTurn = dPlayer < 10 || (dPlayer < 25 && (frameN + ped.id) % 3 === 0);
+      const kccTurn =
+        dPlayer < 10 || (dPlayer < 25 && (frameN + ped.id) % 3 === 0);
       // r7-groups (user: "glitching up and down"): people standing still are not run through the character controller;
       // its 0.12 m snap-down plus the neighbors' and the player's capsules bumped them up and down every frame. They hold
       // the ground height (re-read now and then, eased, with a 3 cm dead band).
@@ -3696,7 +4743,12 @@ export async function createPeds(game) {
         !(ped.asideT > 0) &&
         ped.state !== 'gettingUp' &&
         !ped.knock.lengthSq();
-      if (standing && ped.state !== 'swim' && ped.state !== 'wade' && !ped.v21) {
+      if (
+        standing &&
+        ped.state !== 'swim' &&
+        ped.state !== 'wade' &&
+        !ped.v21
+      ) {
         if (ped.gy === undefined || ((frameN + ped.id) & 15) === 0)
           ped.gy = groundAt(ped.pos.x, ped.pos.z, ped.pos.y);
         const dy = ped.gy - ped.pos.y;
@@ -3715,7 +4767,10 @@ export async function createPeds(game) {
       ) {
         try {
           const base = ped.collider.translation();
-          const want = { x: ped.pos.x - base.x, y: -0.12, z: ped.pos.z - base.z };
+          const want = _kWant;
+          want.x = ped.pos.x - base.x;
+          want.y = -0.12;
+          want.z = ped.pos.z - base.z;
           const wl = Math.hypot(want.x, want.z);
           if (wl < 3) {
             kcc.computeColliderMovement(ped.collider, want);
@@ -3723,10 +4778,19 @@ export async function createPeds(game) {
             // r3-people2: blocked by a step (curb) taller than the autostep: probe from 0.5 m higher and take it if that gets further (snap-to-ground brings the walker down on the far side)
             if (moving && wl > 0.004 && Math.hypot(mv.x, mv.z) < wl * 0.35) {
               try {
-                kcc.computeColliderMovement(ped.collider, { x: want.x, y: 0.5, z: want.z });
+                _kUp.x = want.x;
+                _kUp.z = want.z;
+                kcc.computeColliderMovement(ped.collider, _kUp);
                 const m2 = kcc.computedMovement();
-                if (Math.hypot(m2.x, m2.z) > Math.hypot(mv.x, mv.z) * 2 + 0.002 && m2.y < 0.52) {
-                  kcc.computeColliderMovement(ped.collider, { x: m2.x, y: -0.5, z: m2.z });
+                if (
+                  Math.hypot(m2.x, m2.z) > Math.hypot(mv.x, mv.z) * 2 + 0.002 &&
+                  m2.y < 0.52
+                ) {
+                  kcc.computeColliderMovement(ped.collider, {
+                    x: m2.x,
+                    y: -0.5,
+                    z: m2.z,
+                  });
                   const m3 = kcc.computedMovement();
                   mv = { x: m3.x, y: m2.y + m3.y, z: m3.z };
                 }
@@ -3741,7 +4805,11 @@ export async function createPeds(game) {
               ped.stuckT = (ped.stuckT || 0) + dt;
               if (ped.stuckT > 0.7) {
                 ped.stuckT = 0;
-                if (ped.state === 'fight' || ped.state === 'cop' || ped.state === 'flee') {
+                if (
+                  ped.state === 'fight' ||
+                  ped.state === 'cop' ||
+                  ped.state === 'flee'
+                ) {
                   ped.detourT = rand(0.6, 1.1);
                   ped.detourA = (Math.random() < 0.5 ? -1 : 1) * rand(0.9, 1.4);
                 }
@@ -3768,7 +4836,9 @@ export async function createPeds(game) {
           ped.pos.y =
             seaLevel -
             0.05 +
-            (game.waves?.shaderOn ? game.waves.heightAt(ped.pos.x, ped.pos.z) : 0); // r2-water: swimmers ride the drawn swell
+            (game.waves?.shaderOn
+              ? game.waves.heightAt(ped.pos.x, ped.pos.z)
+              : 0); // r2-water: swimmers ride the drawn swell
         else {
           if (ped.gy === undefined || ((frameN + ped.id) & 3) === 0)
             ped.gy = groundAt(ped.pos.x, ped.pos.z, ped.pos.y);
@@ -3778,7 +4848,10 @@ export async function createPeds(game) {
       }
       if (ped.body && ped.collider?.isEnabled?.() !== false) {
         try {
-          ped.body.setNextKinematicTranslation({ x: ped.pos.x, y: ped.pos.y + 0.9, z: ped.pos.z });
+          _kPos.x = ped.pos.x;
+          _kPos.y = ped.pos.y + 0.9;
+          _kPos.z = ped.pos.z;
+          ped.body.setNextKinematicTranslation(_kPos);
         } catch (e) {
           /* ignore */
         }
@@ -3793,8 +4866,15 @@ export async function createPeds(game) {
       root.visible = dCam < 190;
       const punch = !!ped.punchNow;
       ped.punchNow = false;
-      const hit = !!ped.hitNow;
+      let hit = !!ped.hitNow;
       ped.hitNow = false;
+      // Nov 21: a hit plays a captured reaction (Quaternius Hit_Chest / Hit_Head) instead of the procedural flinch
+      if (hit && UAL_HITS) {
+        ped.hitStyle = Math.random() < 0.6 ? 'hit_chest' : 'hit_head';
+        ped.hitStyleT = ped.hitStyle === 'hit_chest' ? 0.34 : 0.44;
+        hit = false;
+      }
+      if (ped.hitStyleT > 0) ped.hitStyleT -= dt;
       const thr = !!ped.throwNow;
       ped.throwNow = false;
       if (!root.visible) continue;
@@ -3804,32 +4884,17 @@ export async function createPeds(game) {
       // "stubbly" at a distance); off screen: rarely
       ped.char.setLOD?.(!inView ? 30 : dCam < 60 ? 1 : 2);
       const swimming = ped.state === 'swim';
-      ped.char.update(dt, {
-        speed: swimming ? 0 : ped.speed,
-        grounded: true,
-        jumping: false,
-        sprint: ped.state === 'flee',
-        driving: false,
-        punch,
-        dead: false,
-        idleStyle: swimming
-          ? 'swim'
-          : ped.speed < 0.4 || ['cower', 'film'].includes(ped.state)
-            ? ped.idleStyle
-            : null,
-        handsUp: ped.handsUp || ped.shoveT > 0.2,
-        guard: ped.state === 'fight',
-        lookAt: dCam < 40 ? lookAt : null,
-        call: ped.call && (ped.state === 'walk' || ped.state === 'bench' || ped.state === 'lean'),
-        wave: ped.waveT > 0,
-        argue: ped.state === 'argue',
-        leash: !!ped.dog,
-        hit,
-        throw: thr,
-        getUp: ped.getUp || null,
-      });
+      ped.char.update(
+        dt,
+        animInput(ped, swimming, punch, hit, thr, dCam < 40 ? lookAt : null),
+      );
       // seated on the real bench / chair / sofa under them (src/npc/furnitureSeat.js): probed cushion, natural variants, life
-      if (ped.state === 'bench' && !(ped.speed > 0.4) && dCam < 60) {
+      if (
+        ped.state === 'bench' &&
+        !(ped.speed > 0.4) &&
+        !(ped.riseT > 0) &&
+        dCam < 60
+      ) {
         try {
           sitOnFurniture(game, ped, dt);
         } catch (e) {
@@ -3850,9 +4915,11 @@ export async function createPeds(game) {
   return {
     list,
     update,
+    limbStats,
     groundSnap: true, // physics-audit: groundAt snaps to the collider top (tools/v2/physics/phantomsPage.js reads it)
     panic,
     damage,
+    knockDown,
     spawnAt,
     _umbrella: makeUmbrella,
     _removeProp: removeProp,
@@ -3877,6 +4944,8 @@ export async function createPeds(game) {
     deeds,
     remember,
     _sunbathers: (c, n) => sunbathers(c, n),
+    _seat: (s) => seat(s, zoneAt(s.pos.x, s.pos.z)), // debug: seat someone on a bench / cafe chair spot
+    _cafeChairs: (pp) => cafeChairs(pp),
     _crowd: (c, zone, n) => crowd(c, zone, n, false),
     get count() {
       return list.filter((p) => p.active).length;

@@ -14,7 +14,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 600 }, async (b) => {
   };
   await b.goto('http://127.0.0.1:5200/?mute');
   await b.waitFor(GAME_READY, 200);
-  await b.eval(`dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter', key: 'Enter' })); 1`);
+  await b.eval(
+    `dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter', key: 'Enter' })); 1`,
+  );
   await b.waitFor(GAME_READY, 200);
   await wait(2);
   await E(
@@ -38,5 +40,6 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 600 }, async (b) => {
     await wait(1);
     await b.screenshot(`docs/v2/shots/people-groups/smoke_${t}.png`);
   }
-  if (b.errors.length) console.log('ERR', JSON.stringify(b.errors.slice(0, 3)).slice(0, 800));
+  if (b.errors.length)
+    console.log('ERR', JSON.stringify(b.errors.slice(0, 3)).slice(0, 800));
 });

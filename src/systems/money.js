@@ -1,7 +1,15 @@
 // Core systems: money that matters. Carried cash (can be lost) vs. the bank (safe), card payments, ATMs, a ledger for the
 // phone banking app, wages, loans, fines mailed to the safehouse, insurance, and the rules for death and arrest.
 // Amounts are integer cents inside and dollars at the API.
-import { clamp, num, toCents, toDollars, fmtMoney, hash32, cap } from './util.js';
+import {
+  clamp,
+  num,
+  toCents,
+  toDollars,
+  fmtMoney,
+  hash32,
+  cap,
+} from './util.js';
 import { ANCHORS, JOBS } from './economy.js';
 import { DAY } from './time.js';
 
@@ -66,7 +74,13 @@ export function createMoney(sys) {
       incomeByDay: {},
       bankBrand: null,
       insurerBrand: null,
-      card: { last4: '0000', frozen: false, frozenReason: null, spentToday: 0, spentDay: 0 },
+      card: {
+        last4: '0000',
+        frozen: false,
+        frozenReason: null,
+        spentToday: 0,
+        spentDay: 0,
+      },
       atm: { withdrawn: 0, day: 0 },
       cashDeposited: { amount: 0, day: 0 },
       loans: [],
@@ -75,7 +89,9 @@ export function createMoney(sys) {
       warrant: false,
       lifetime: { earned: 0, spent: 0, lost: 0 },
     });
-    S.card.last4 = String(1000 + (hash32('card', sys.time?.weatherSeed ?? 1) % 9000));
+    S.card.last4 = String(
+      1000 + (hash32('card', sys.time?.weatherSeed ?? 1) % 9000),
+    );
   }
 
   // ---------------------------------------------------------------- ledger
@@ -98,20 +114,24 @@ export function createMoney(sys) {
       method: info.method || (account === 'cash' ? 'cash' : 'bank'),
     };
     S.ledger.push(e);
-    if (S.ledger.length > LEDGER_KEEP) S.ledger.splice(0, S.ledger.length - LEDGER_KEEP);
+    if (S.ledger.length > LEDGER_KEEP)
+      S.ledger.splice(0, S.ledger.length - LEDGER_KEEP);
     const tot = (S.totals[e.category] ||= { in: 0, out: 0 });
     if (cents > 0) tot.in += cents;
     else tot.out -= cents;
     if (cents > 0 && !info.internal) {
       S.lifetime.earned += cents;
       S.incomeByDay[day] = (S.incomeByDay[day] || 0) + cents;
-      for (const k of Object.keys(S.incomeByDay)) if (Number(k) < day - 14) delete S.incomeByDay[k];
+      for (const k of Object.keys(S.incomeByDay))
+        if (Number(k) < day - 14) delete S.incomeByDay[k];
     }
-    if (cents < 0 && !info.internal && info.category !== 'lost') S.lifetime.spent -= cents;
+    if (cents < 0 && !info.internal && info.category !== 'lost')
+      S.lifetime.spent -= cents;
     emit('money', { account, amount: e.amount, balance: e.balance, entry: e });
     return e;
   }
-  const clockOf = (e) => (sys.time ? sys.time.clockTextOf((((e.t % DAY) + DAY) % DAY) / 60) : '');
+  const clockOf = (e) =>
+    sys.time ? sys.time.clockTextOf((((e.t % DAY) + DAY) % DAY) / 60) : '';
 
   // ---------------------------------------------------------------- wallet
   const wallet = {
@@ -132,6 +152,31 @@ export function createMoney(sys) {
     if (!d) return;
     if (d < 0) S.hot = Math.max(0, S.hot + d);
     post('cash', d, { category: d > 0 ? 'cash_in' : 'cash_out', memo });
+  };
+  // Cash moved between Nico's pockets and a stash he keeps (the floor safe, src/gameplay/stash.js): an internal
+  // transfer, so it is neither income (loan limits, lifetime earned) nor spending. Negative dollars = into the stash
+  // (never more than he carries; clean bills go in first), positive = back out (opts.hot: how much of it is crime
+  // money, so a stash never launders it). Returns { amount, hot } in dollars actually moved (amount < 0 = stored).
+  wallet.moveCash = (dollars, memo = 'Stash', opts = {}) => {
+    let c = toCents(dollars);
+    let hot = 0;
+    if (c < 0) {
+      c = -Math.min(-c, S.cash);
+      const clean = Math.max(0, S.cash - S.hot);
+      hot = Math.min(S.hot, Math.max(0, -c - clean));
+      S.hot -= hot;
+    } else if (c > 0) {
+      hot = Math.min(c, Math.max(0, toCents(opts.hot || 0)));
+      S.hot += hot;
+    }
+    if (!c) return { amount: 0, hot: 0 };
+    post('cash', c, {
+      category: 'transfer',
+      memo,
+      method: 'cash',
+      internal: true,
+    });
+    return { amount: toDollars(c), hot: toDollars(hot) };
   };
   wallet.earn = (amount, opts = {}) => {
     const c = toCents(amount);
@@ -164,8 +209,11 @@ export function createMoney(sys) {
     const accepts = opts.accepts || ['cash', 'card'];
     const want = opts.method || 'auto';
     const prefer =
-      host.settings?.payPreference === 'card' ? ['card', 'cash', 'bank'] : ['cash', 'card', 'bank'];
-    const order = want === 'auto' ? prefer.filter((m) => accepts.includes(m)) : [want];
+      host.settings?.payPreference === 'card'
+        ? ['card', 'cash', 'bank']
+        : ['cash', 'card', 'bank'];
+    const order =
+      want === 'auto' ? prefer.filter((m) => accepts.includes(m)) : [want];
     let reason = 'insufficient';
     for (const m of order) {
       if (!accepts.includes(m)) {
@@ -184,7 +232,12 @@ export function createMoney(sys) {
         reason = 'insufficient';
       }
     }
-    if (want === 'auto' && accepts.length === 1 && accepts[0] === 'cash' && S.cash < c)
+    if (
+      want === 'auto' &&
+      accepts.length === 1 &&
+      accepts[0] === 'cash' &&
+      S.cash < c
+    )
       reason = S.checking >= c ? 'cash_only' : 'insufficient';
     return { ok: false, reason };
   };
@@ -192,7 +245,11 @@ export function createMoney(sys) {
     const c = toCents(amount);
     const can = wallet.canPay(amount, opts);
     if (!can.ok) {
-      emit('payFailed', { amount: toDollars(c), reason: can.reason, to: opts.to || null });
+      emit('payFailed', {
+        amount: toDollars(c),
+        reason: can.reason,
+        to: opts.to || null,
+      });
       return { ok: false, reason: can.reason };
     }
     if (c === 0) return { ok: true, method: can.method, entry: null };
@@ -249,12 +306,17 @@ export function createMoney(sys) {
     post('cash', -c, {
       category: 'lost',
       memo:
-        cap(String(opts.reason || 'lost').replace(/_/g, ' ')) + (opts.by ? ` (${opts.by})` : ''),
+        cap(String(opts.reason || 'lost').replace(/_/g, ' ')) +
+        (opts.by ? ` (${opts.by})` : ''),
       method: 'cash',
     });
     S.lifetime.lost += c;
     sys.stats?.add('cashLost', toDollars(c));
-    emit('cashLost', { amount: toDollars(c), reason: opts.reason || 'lost', by: opts.by || null });
+    emit('cashLost', {
+      amount: toDollars(c),
+      reason: opts.reason || 'lost',
+      by: opts.by || null,
+    });
     return toDollars(c);
   };
   wallet.wage = (w = {}) => {
@@ -271,7 +333,12 @@ export function createMoney(sys) {
         from: w.employer || name,
         method,
       });
-    if (tips > 0) wallet.earn(tips, { category: 'tips', memo: `Tips: ${name}`, method: 'cash' });
+    if (tips > 0)
+      wallet.earn(tips, {
+        category: 'tips',
+        memo: `Tips: ${name}`,
+        method: 'cash',
+      });
     sys.stats?.add('jobEarnings', gross + tips);
     sys.stats?.add(`earned:${w.job || 'work'}`, gross + tips);
     emit('wage', { job: w.job, gross, tips, net: gross + tips, method });
@@ -289,7 +356,8 @@ export function createMoney(sys) {
   function pickBrand(category, seed) {
     try {
       const b =
-        host.design?.pickBrand?.(seed, { category }) || host.design?.brandsFor?.({ category })?.[0];
+        host.design?.pickBrand?.(seed, { category }) ||
+        host.design?.brandsFor?.({ category })?.[0];
       return b?.id || null;
     } catch (e) {
       return null;
@@ -343,7 +411,9 @@ export function createMoney(sys) {
     return {
       network,
       fee: network ? 0 : ATM_FEE,
-      withdrawLimitLeft: toDollars(Math.max(0, toCents(ATM_DAILY_LIMIT) - S.atm.withdrawn)),
+      withdrawLimitLeft: toDollars(
+        Math.max(0, toCents(ATM_DAILY_LIMIT) - S.atm.withdrawn),
+      ),
       bank: bank.name,
     };
   };
@@ -380,7 +450,12 @@ export function createMoney(sys) {
       method: 'atm',
     });
     if (!teller) S.atm.withdrawn += c;
-    emit('atmUsed', { kind: 'withdraw', amount: toDollars(c), fee: toDollars(fee), place });
+    emit('atmUsed', {
+      kind: 'withdraw',
+      amount: toDollars(c),
+      fee: toDollars(fee),
+      place,
+    });
     return { ok: true, fee: toDollars(fee) };
   };
   bank.deposit = (amount, opts = {}) => {
@@ -430,8 +505,16 @@ export function createMoney(sys) {
     if (!(c > 0) || !ok.includes(from) || !ok.includes(to) || from === to)
       return { ok: false, reason: 'bad_request' };
     if (S[from] < c) return { ok: false, reason: 'insufficient' };
-    post(from, -c, { category: 'transfer', memo: `Transfer to ${to}`, internal: true });
-    post(to, c, { category: 'transfer', memo: `Transfer from ${from}`, internal: true });
+    post(from, -c, {
+      category: 'transfer',
+      memo: `Transfer to ${to}`,
+      internal: true,
+    });
+    post(to, c, {
+      category: 'transfer',
+      memo: `Transfer from ${from}`,
+      internal: true,
+    });
     return { ok: true };
   };
   bank.statement = (opts = {}) => {
@@ -443,7 +526,11 @@ export function createMoney(sys) {
     return rows
       .slice(-(opts.limit || 50))
       .reverse()
-      .map((e) => ({ ...e, clock: clockOf(e), text: fmtMoney(e.amount, { cents: true }) }));
+      .map((e) => ({
+        ...e,
+        clock: clockOf(e),
+        text: fmtMoney(e.amount, { cents: true }),
+      }));
   };
   bank.totals = () => {
     const o = {};
@@ -454,7 +541,8 @@ export function createMoney(sys) {
   bank.recentIncome = (days = 7) => {
     let s = 0;
     const d = today();
-    for (const [k, v] of Object.entries(S.incomeByDay)) if (Number(k) > d - days) s += v;
+    for (const [k, v] of Object.entries(S.incomeByDay))
+      if (Number(k) > d - days) s += v;
     return toDollars(s);
   };
   bank.netWorth = () => {
@@ -490,7 +578,9 @@ export function createMoney(sys) {
     }
     r.debts = toDollars(
       S.loans.reduce((s, l) => s + l.balance, 0) +
-        S.fines.filter((f) => f.status !== 'paid').reduce((s, f) => s + f.amount, 0),
+        S.fines
+          .filter((f) => f.status !== 'paid')
+          .reduce((s, f) => s + f.amount, 0),
     );
     r.total =
       Math.round(
@@ -524,7 +614,9 @@ export function createMoney(sys) {
     const r = T.apr / 365,
       n = T.days;
     const daily =
-      amount > 0 ? Math.ceil(((amount * r) / (1 - Math.pow(1 + r, -n))) * 100) / 100 : 0;
+      amount > 0
+        ? Math.ceil(((amount * r) / (1 - Math.pow(1 + r, -n))) * 100) / 100
+        : 0;
     return {
       kind,
       principal: amount,
@@ -617,10 +709,14 @@ export function createMoney(sys) {
         });
         if (l.missed >= 3) {
           S.loans.splice(S.loans.indexOf(l), 1);
-          emit('repossessed', { loan: loans.view(l), collateral: l.collateral });
+          emit('repossessed', {
+            loan: loans.view(l),
+            collateral: l.collateral,
+          });
           sys.news?.post?.({
             kind: 'local',
-            headline: 'Repo trucks busy across the county as lenders call in bad loans',
+            headline:
+              'Repo trucks busy across the county as lenders call in bad loans',
             priority: 0,
           });
         }
@@ -643,7 +739,8 @@ export function createMoney(sys) {
     const F = ANCHORS.fines;
     let base =
       kind === 'speeding'
-        ? F.speeding_base + F.speeding_per_mph * Math.max(0, num(opts.speedOver))
+        ? F.speeding_base +
+          F.speeding_per_mph * Math.max(0, num(opts.speedOver))
         : kind === 'red_light'
           ? F.red_light
           : kind === 'parking'
@@ -693,10 +790,17 @@ export function createMoney(sys) {
     return v;
   };
   fines.list = (opts = {}) =>
-    S.fines.filter((f) => (opts.unpaid ? f.status !== 'paid' : true)).map(fines.view);
-  fines.overdue = () => S.fines.filter((f) => f.status === 'overdue').map(fines.view);
+    S.fines
+      .filter((f) => (opts.unpaid ? f.status !== 'paid' : true))
+      .map(fines.view);
+  fines.overdue = () =>
+    S.fines.filter((f) => f.status === 'overdue').map(fines.view);
   fines.owed = () =>
-    toDollars(S.fines.filter((f) => f.status !== 'paid').reduce((s, f) => s + f.amount, 0));
+    toDollars(
+      S.fines
+        .filter((f) => f.status !== 'paid')
+        .reduce((s, f) => s + f.amount, 0),
+    );
   fines.pay = (id, opts = {}) => {
     const f = S.fines.find((x) => x.id === id);
     if (!f || f.status === 'paid') return { ok: false, reason: 'no_fine' };
@@ -741,7 +845,11 @@ export function createMoney(sys) {
           data: { fineId: f.id },
           body: `Your citation is past due. A late fee was added. Amount now due: ${fmtMoney(toDollars(f.amount))}. Continued non-payment may result in a bench warrant.`,
         });
-      } else if (f.status === 'overdue' && f.notices === 1 && t >= f.dueAt + FINE_DUE_DAYS * DAY) {
+      } else if (
+        f.status === 'overdue' &&
+        f.notices === 1 &&
+        t >= f.dueAt + FINE_DUE_DAYS * DAY
+      ) {
         f.notices = 2;
         f.amount = Math.round(f.base * (1 + 2 * ANCHORS.fines.late_fee));
       }
@@ -750,7 +858,9 @@ export function createMoney(sys) {
     const owed = over.reduce((s, f) => s + f.amount, 0);
     if (
       !S.warrant &&
-      (over.some((f) => f.notices >= 2) || over.length >= 3 || owed >= toCents(1500))
+      (over.some((f) => f.notices >= 2) ||
+        over.length >= 3 ||
+        owed >= toCents(1500))
     ) {
       S.warrant = true;
       emit('warrant', {
@@ -761,13 +871,15 @@ export function createMoney(sys) {
     }
     // paid fines older than two weeks drop off the record
     for (let i = S.fines.length - 1; i >= 0; i--)
-      if (S.fines[i].status === 'paid' && t - S.fines[i].paidAt > 14 * DAY) S.fines.splice(i, 1);
+      if (S.fines[i].status === 'paid' && t - S.fines[i].paidAt > 14 * DAY)
+        S.fines.splice(i, 1);
   }
 
   // ---------------------------------------------------------------- insurance
   const insurance = {
     get brandId() {
-      if (!S.insurerBrand) S.insurerBrand = pickBrand('insurance', 'nico-insurer');
+      if (!S.insurerBrand)
+        S.insurerBrand = pickBrand('insurance', 'nico-insurer');
       return S.insurerBrand;
     },
     get name() {
@@ -786,12 +898,15 @@ export function createMoney(sys) {
     const rec = sys.garage?.get?.(vehicleId);
     if (!rec) return null;
     const claims =
-      S.policies.filter((p) => p.vehicleId === vehicleId).reduce((s, p) => s + p.claims, 0) +
-      num(rec.stats?.claims);
+      S.policies
+        .filter((p) => p.vehicleId === vehicleId)
+        .reduce((s, p) => s + p.claims, 0) + num(rec.stats?.claims);
     const classMul = { boat: 0.8, aircraft: 1.6, bike: 1.2 }[rec.kind] || 1;
     const weekly = Math.max(
       9,
-      Math.round(num(rec.value) * 0.0045 * classMul * Math.pow(1.25, claims) * 100) / 100,
+      Math.round(
+        num(rec.value) * 0.0045 * classMul * Math.pow(1.25, claims) * 100,
+      ) / 100,
     );
     return {
       kind,
@@ -808,7 +923,9 @@ export function createMoney(sys) {
     if (!q) return null;
     if (q.kind === 'vehicle') {
       if (q.hot) return null;
-      const ex = S.policies.find((p) => p.active && p.vehicleId === q.vehicleId);
+      const ex = S.policies.find(
+        (p) => p.active && p.vehicleId === q.vehicleId,
+      );
       if (ex) return insurance.view(ex);
     }
     if (q.kind === 'health') {
@@ -852,10 +969,14 @@ export function createMoney(sys) {
     claims: p.claims,
     active: p.active,
   });
-  insurance.policies = () => S.policies.filter((p) => p.active).map(insurance.view);
+  insurance.policies = () =>
+    S.policies.filter((p) => p.active).map(insurance.view);
   insurance.has = (kind, vehicleId) =>
     S.policies.some(
-      (p) => p.active && p.kind === kind && (kind !== 'vehicle' || p.vehicleId === vehicleId),
+      (p) =>
+        p.active &&
+        p.kind === kind &&
+        (kind !== 'vehicle' || p.vehicleId === vehicleId),
     );
   insurance.cancel = (policyId) => {
     const p = S.policies.find((x) => x.id === policyId);
@@ -869,7 +990,9 @@ export function createMoney(sys) {
     return true;
   };
   insurance.claim = (vehicleId) => {
-    const p = S.policies.find((x) => x.active && x.kind === 'vehicle' && x.vehicleId === vehicleId);
+    const p = S.policies.find(
+      (x) => x.active && x.kind === 'vehicle' && x.vehicleId === vehicleId,
+    );
     if (!p) return { ok: false, reason: 'not_insured' };
     const rec = sys.garage?.get?.(vehicleId);
     if (!rec) return { ok: false, reason: 'no_vehicle' };
@@ -934,7 +1057,11 @@ export function createMoney(sys) {
     if (weekday === 1 && S.interestAccrued >= 1) {
       const c = Math.floor(S.interestAccrued);
       S.interestAccrued -= c;
-      post('savings', c, { category: 'interest', memo: 'Savings interest', party: bank.name });
+      post('savings', c, {
+        category: 'interest',
+        memo: 'Savings interest',
+        party: bank.name,
+      });
     }
     loanDay();
     insuranceDay();
@@ -944,8 +1071,10 @@ export function createMoney(sys) {
   // ---------------------------------------------------------------- death and arrest
   M.onDeath = () => {
     const d = diff();
-    const lost = wallet.lose(clamp(d.cashLossOnDeath) || 0, { reason: 'death' });
-    let bill = Math.round(ANCHORS.services.hospital_bill * d.hospitalBill);
+    // GTA V rule (user, Nov 20): the hospital takes 10 % of the cash carried, at most $500 (times the difficulty's
+    // bill factor); no other cash is lost and the weapons stay
+    const lost = 0;
+    let bill = Math.round(Math.min(500, wallet.cash * 0.1) * d.hospitalBill);
     const insured = insurance.has('health');
     if (insured) bill = Math.round(bill * 0.2);
     let billed = 0,
@@ -971,19 +1100,26 @@ export function createMoney(sys) {
   };
   M.onArrest = (info = {}) => {
     const stars = clamp(
-      Math.round(num(info.stars ?? host.wanted?.level ?? host.player?.wanted, 1)),
+      Math.round(
+        num(info.stars ?? host.wanted?.level ?? host.player?.wanted, 1),
+      ),
       1,
       6,
     );
     const hot = wallet.hot;
-    const seized = hot > 0 ? wallet.lose(hot, { reason: 'arrest', by: 'seized as evidence' }) : 0;
+    const seized =
+      hot > 0
+        ? wallet.lose(hot, { reason: 'arrest', by: 'seized as evidence' })
+        : 0;
     let items = [];
     try {
       items = sys.inventory?.confiscate?.((it) => it.stolen) || [];
     } catch (e) {
       items = [];
     }
-    const bail = Math.round(ANCHORS.services.bail_per_star * stars * diff().fineMul);
+    const bail = Math.round(
+      ANCHORS.services.bail_per_star * stars * diff().fineMul,
+    );
     let paid = 0,
       mailed = 0;
     const r = wallet.pay(bail, {
@@ -995,7 +1131,11 @@ export function createMoney(sys) {
     });
     if (r.ok) paid = bail;
     else {
-      fines.issue({ kind: 'court', amount: bail, note: 'Bail and court costs' });
+      fines.issue({
+        kind: 'court',
+        amount: bail,
+        note: 'Bail and court costs',
+      });
       mailed = bail;
     }
     // overdue citations are settled at the station if the money is there
@@ -1005,7 +1145,14 @@ export function createMoney(sys) {
       if (fines.pay(f.id, { method: 'auto' }).ok) settled += amt;
     }
     sys.stats?.add('arrests', 1);
-    const res = { stars, seized, bail: paid, mailed, settled, itemsTaken: items.length };
+    const res = {
+      stars,
+      seized,
+      bail: paid,
+      mailed,
+      settled,
+      itemsTaken: items.length,
+    };
     emit('arrestCosts', res);
     return res;
   };

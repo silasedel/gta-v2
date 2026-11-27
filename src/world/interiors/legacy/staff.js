@@ -153,7 +153,11 @@ const LINES = {
     punch: ['Please, no trouble here.'],
   },
   gruff: {
-    enter: ['Yeah, yeah, come in.', '¿Qué pasa? What do you want?', 'Make it quick.'],
+    enter: [
+      'Yeah, yeah, come in.',
+      '¿Qué pasa? What do you want?',
+      'Make it quick.',
+    ],
     buy: ['Next!', "There. Don't say I never gave you nothing."],
     steal: ['Hey! I SAW that. Put it back!'],
     rob: ["You're gonna regret this…"],
@@ -192,7 +196,10 @@ const LINES = {
     punch: ['Security! Somebody!'],
   },
   tough: {
-    enter: ["Hands where I can see 'em, friend.", 'Look all you want. Touch, you buy.'],
+    enter: [
+      "Hands where I can see 'em, friend.",
+      'Look all you want. Touch, you buy.',
+    ],
     buy: ['Pleasure doing business.'],
     steal: ["Try that again and you'll leave on a stretcher."],
     rob: ['Bad idea, pal.'],
@@ -208,7 +215,8 @@ const LINES = {
 };
 export function makeStaff(s, theme, seed) {
   const r = srng(seed * 17 + 3);
-  const roles = (theme && VENUE[theme.key]) || SHOP[s.type] || [['clerk', '', 'polite', 'counter']];
+  const roles = (theme && VENUE[theme.key]) ||
+    SHOP[s.type] || [['clerk', '', 'polite', 'counter']];
   return roles.map(([role, title, personality, behaviour], i) => {
     const gender = r() < 0.5 ? 'f' : 'm';
     const first = pick(r, FIRST[gender]);

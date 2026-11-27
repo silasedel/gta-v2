@@ -12,6 +12,24 @@
 
 export const order = 950;
 
+// Nov 25 (combat first-use stalls, the swamp floatplane crash): the boot shot above never showed the muzzle flash.
+// The flash rig only appears on a held gun model, and held models are built by the weapons update, after this module,
+// so the rig (five additive cards and its light) was first drawn, and compiled, on the player's first real shot. It is
+// flashed here once with every flash texture on a holder that stays in the scene: the rig keeps its programs (the GPU
+// janitor frees materials whose meshes left the scene) until the first real shot moves it onto the gun.
+function warmMuzzleFlash(game, gfx, at) {
+  if (!gfx?.flash) {
+    return;
+  }
+  const holder = new game.THREE.Group();
+  holder.name = 'warmup-flash';
+  holder.position.copy(at);
+  game.scene.add(holder);
+  for (const kind of ['shotgun', 'rifle', 'revolver', 'pistol']) {
+    gfx.flash(holder, kind);
+  }
+}
+
 export async function initV2(game) {
   const THREE = game.THREE;
   const stats = {
@@ -43,7 +61,11 @@ export async function initV2(game) {
       const m = W.buildModel?.(k);
       const obj = m?.group || m?.root || m;
       if (obj && obj.isObject3D) {
-        obj.position.set((stats.guns % 8) * 0.8, 0, Math.floor(stats.guns / 8) * 0.8);
+        obj.position.set(
+          (stats.guns % 8) * 0.8,
+          0,
+          Math.floor(stats.guns / 8) * 0.8,
+        );
         park.add(obj);
         stats.guns++;
       }
@@ -97,6 +119,7 @@ export async function initV2(game) {
     }
     game.fireFx?.burn?.('warmup', at, 0.6);
     game.fireFx?.explode?.(at, 2);
+    warmMuzzleFlash(game, gfx, at);
     stats.effects = true;
   } catch (e) {
     note('effects', e);

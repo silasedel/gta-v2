@@ -26,19 +26,56 @@ export const PERF = {
     brakeK: 1.15,
     eng: 'v6t',
   },
-  sedan3: { t100: 6.0, vmax: 250, mass: 1700, drive: 'rwd', grip: 2.4, brakeK: 1.05 },
-  sedan4: { t100: 4.2, vmax: 233, mass: 1850, drive: 'awd', grip: 2.6, comY: 0.42, brakeK: 1.1 },
+  sedan3: {
+    t100: 6.0,
+    vmax: 250,
+    mass: 1700,
+    drive: 'rwd',
+    grip: 2.4,
+    brakeK: 1.05,
+  },
+  sedan4: {
+    t100: 4.2,
+    vmax: 233,
+    mass: 1850,
+    drive: 'awd',
+    grip: 2.6,
+    comY: 0.42,
+    brakeK: 1.1,
+  },
   sedan5: { t100: 9.2, vmax: 180, mass: 1350, drive: 'fwd' },
   sedan6: { t100: 8.0, vmax: 200, mass: 1500, drive: 'fwd' },
   sedan7: { t100: 7.4, vmax: 210, mass: 1400, drive: 'fwd' },
   sedan8: { t100: 7.4, vmax: 200, mass: 1480, drive: 'fwd' },
-  sedan9: { t100: 5.3, vmax: 250, mass: 1440, drive: 'fwd', grip: 2.6, steer: 0.6, brakeK: 1.1 },
+  sedan9: {
+    t100: 5.3,
+    vmax: 250,
+    mass: 1440,
+    drive: 'fwd',
+    grip: 2.6,
+    steer: 0.6,
+    brakeK: 1.1,
+  },
   sedan10: { t100: 8.6, vmax: 190, mass: 1300, drive: 'fwd' },
-  police1: { t100: 5.8, vmax: 240, mass: 1950, drive: 'rwd', grip: 2.45, brakeK: 1.1 }, // V8 pursuit sedan
+  police1: {
+    t100: 5.8,
+    vmax: 240,
+    mass: 1950,
+    drive: 'rwd',
+    grip: 2.45,
+    brakeK: 1.1,
+  }, // V8 pursuit sedan
   taxi1: { t100: 8.4, vmax: 190, mass: 1550, drive: 'fwd' },
   // hatches: Civic sport hatch, Prius
   hatch1: { t100: 7.0, vmax: 210, mass: 1350, drive: 'fwd', steer: 0.64 },
-  hatch2: { t100: 10.2, vmax: 180, mass: 1400, drive: 'fwd', grip: 2.1, voice: 'i3' },
+  hatch2: {
+    t100: 10.2,
+    vmax: 180,
+    mass: 1400,
+    drive: 'fwd',
+    grip: 2.1,
+    voice: 'i3',
+  },
   // muscle / classic: Mustang GT, '65 drop-top, Chevelle SS 454, '65 pony coupe
   coupe2: { t100: 4.4, vmax: 250, mass: 1750, drive: 'rwd' },
   conv1: { t100: 8.5, vmax: 190, mass: 1450, drive: 'rwd' },
@@ -102,7 +139,8 @@ export const PERF = {
     drive: 'rwd',
     grip: 3.3,
     steer: 0.56,
-    downforce: 2.4,
+    // Nov 20: 2.4 capped it at 229 km/h in the sandbox (the extra wheel load scrubs speed); 1.7 keeps the planted feel
+    downforce: 1.7,
     brakeK: 1.1,
     powerSlide: 0,
     eng: 'f6',
@@ -133,7 +171,14 @@ export const PERF = {
     brakeK: 0.92,
     eng: 'v8tt',
   },
-  suv2: { t100: 12.5, vmax: 160, mass: 2100, drive: 'awd', grip: 1.9, rollK: 1.9 },
+  suv2: {
+    t100: 12.5,
+    vmax: 160,
+    mass: 2100,
+    drive: 'awd',
+    grip: 1.9,
+    rollK: 1.9,
+  },
   suv3: {
     t100: 6.0,
     vmax: 210,
@@ -145,7 +190,14 @@ export const PERF = {
     brakeK: 0.95,
   },
   suv4: { t100: 8.5, vmax: 190, mass: 1600, drive: 'awd' },
-  suv5: { t100: 5.9, vmax: 250, mass: 2200, drive: 'awd', grip: 2.35, eng: 'v6t' },
+  suv5: {
+    t100: 5.9,
+    vmax: 250,
+    mass: 2200,
+    drive: 'awd',
+    grip: 2.35,
+    eng: 'v6t',
+  },
   suv6: { t100: 8.8, vmax: 190, mass: 1650, drive: 'fwd' },
   suv7: {
     t100: 5.2,
@@ -188,11 +240,51 @@ export const PERF = {
   },
   // utility vehicles: no t100 (they never reach 100 km/h), the drive force is the class engine in fleet.js PHYS.
   // like: Ranger Diesel Crew (3-cyl diesel, ~80 km/h), Scrambler XP 1000, ACE 900 XC, Onward 4P (48 V, 19 mph), baggage cart
-  utv1: { vmax: 80, mass: 950, drive: 'awd', grip: 2.0, comY: 0.62, antiRoll: 6, brakeK: 0.8 },
-  atv1: { vmax: 100, mass: 400, drive: 'awd', grip: 2.1, comY: 0.55, antiRoll: 6.5, brakeK: 0.9 },
-  utv2: { vmax: 95, mass: 560, drive: 'awd', grip: 2.1, comY: 0.55, antiRoll: 6.5, brakeK: 0.9 },
-  golf1: { vmax: 30, mass: 480, drive: 'rwd', grip: 1.9, comY: 0.5, antiRoll: 7, brakeK: 0.6 },
-  bagcart1: { vmax: 25, mass: 650, drive: 'rwd', grip: 1.9, comY: 0.6, antiRoll: 8, brakeK: 0.6 },
+  utv1: {
+    vmax: 80,
+    mass: 950,
+    drive: 'awd',
+    grip: 2.0,
+    comY: 0.62,
+    antiRoll: 6,
+    brakeK: 0.8,
+  },
+  atv1: {
+    vmax: 100,
+    mass: 400,
+    drive: 'awd',
+    grip: 2.1,
+    comY: 0.55,
+    antiRoll: 6.5,
+    brakeK: 0.9,
+  },
+  utv2: {
+    vmax: 95,
+    mass: 560,
+    drive: 'awd',
+    grip: 2.1,
+    comY: 0.55,
+    antiRoll: 6.5,
+    brakeK: 0.9,
+  },
+  golf1: {
+    vmax: 30,
+    mass: 480,
+    drive: 'rwd',
+    grip: 1.9,
+    comY: 0.5,
+    antiRoll: 7,
+    brakeK: 0.6,
+  },
+  bagcart1: {
+    vmax: 25,
+    mass: 650,
+    drive: 'rwd',
+    grip: 1.9,
+    comY: 0.6,
+    antiRoll: 8,
+    brakeK: 0.6,
+  },
 };
 
 // engine profiles that the fleet's real cars need beyond glb/index.js E (merged there)
@@ -279,13 +371,18 @@ export function timeTo100(F, spec, model) {
       shiftT = shiftDur;
       target = wheelRpm * G[gear - 1] * model.final;
     }
-    const slip = model.idleRpm + model.maxRpm * (spec.drive === 'rwd' && v < 6 ? 0.75 : 0.45);
+    const slip =
+      model.idleRpm +
+      model.maxRpm * (spec.drive === 'rwd' && v < 6 ? 0.75 : 0.45);
     if (v < 7) target = Math.max(target, slip * (1 - v / 9) + target * 0.3);
     target = Math.min(model.maxRpm, Math.max(model.idleRpm, target));
     if (model.engine === 'electric') target = wheelRpm * G[0] * model.final;
     rpm += (target - rpm) * Math.min(1, h * (shiftT > 0 ? 18 : 10));
     let f =
-      F * Math.max(0, 1 - Math.pow(v / vmax, 2.2)) * (v < 6 ? 1.15 : 1) * torqueCurve(model, rpm);
+      F *
+      Math.max(0, 1 - Math.pow(v / vmax, 2.2)) *
+      (v < 6 ? 1.15 : 1) *
+      torqueCurve(model, rpm);
     if (shiftT > 0) f *= 0.2;
     v += Math.max(0, f / m - RESIST) * h;
     t += h;

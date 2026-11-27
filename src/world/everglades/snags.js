@@ -1,6 +1,7 @@
 // Everglades r7: dead snags (bleached bald-cypress trunks, broken tops, a few bare limbs) and cypress knees in the
 // shallows and on the wet prairie; drowned stumps along the sloughs. Procedural (3 snag shapes + knees), instanced,
 // deterministic per 50 m cell, streamed within ~600 m (snags are tall silhouettes that read far).
+import { planeClear } from './cypress.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { snagTexture } from './textures.js';
@@ -8,7 +9,8 @@ import { hash2, vnoise } from './region.js';
 
 const CELL = 50,
   R = 600,
-  MAX = 900;
+  MAX = 900,
+  COLS = 16;
 
 function snagGeo(seed) {
   const r = (k) => hash2(seed, k, 17),
@@ -28,7 +30,8 @@ function snagGeo(seed) {
   const trunk = new THREE.LatheGeometry(prof, 9);
   {
     const uv = trunk.attributes.uv;
-    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 2, (uv.getY(i) * H) / 4);
+    for (let i = 0; i < uv.count; i++)
+      uv.setXY(i, uv.getX(i) * 2, (uv.getY(i) * H) / 4);
   }
   // buttress ribs: push the foot out in 4-5 lobes
   {
@@ -39,7 +42,11 @@ function snagGeo(seed) {
         y = p.getY(i),
         z = p.getZ(i),
         a = Math.atan2(z, x),
-        k = 1 + 0.35 * Math.max(0, Math.cos(a * lobes + r(3) * 6)) * Math.max(0, 1 - y / 1.4);
+        k =
+          1 +
+          0.35 *
+            Math.max(0, Math.cos(a * lobes + r(3) * 6)) *
+            Math.max(0, 1 - y / 1.4);
       p.setX(i, x * k);
       p.setZ(i, z * k);
     }
@@ -58,7 +65,8 @@ function snagGeo(seed) {
     c.translate(0, y, 0);
     {
       const uv = c.attributes.uv;
-      for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i), (uv.getY(i) * L) / 4 + 0.3);
+      for (let i = 0; i < uv.count; i++)
+        uv.setXY(i, uv.getX(i), (uv.getY(i) * L) / 4 + 0.3);
     }
     parts.push(c);
   }
@@ -72,7 +80,11 @@ function kneesGeo() {
   for (let k = 0; k < 6; k++) {
     const h = 0.25 + hash2(k, 3, 9) * 0.45,
       c = new THREE.ConeGeometry(0.07 + hash2(k, 5, 1) * 0.06, h, 6);
-    c.translate(Math.cos(k * 1.9) * (0.3 + k * 0.18), h / 2, Math.sin(k * 1.9) * (0.3 + k * 0.18));
+    c.translate(
+      Math.cos(k * 1.9) * (0.3 + k * 0.18),
+      h / 2,
+      Math.sin(k * 1.9) * (0.3 + k * 0.18),
+    );
     parts.push(c);
   }
   const g = mergeGeometries(parts.map((p) => p.toNonIndexed()));
@@ -159,6 +171,7 @@ export function createSnags(game, G) {
     let kn = 0;
     for (const c of cells.values())
       for (const s of c) {
+        if (!s.knee && planeClear(s)) continue;
         if (s.knee) {
           if (kn >= MAX * 2) continue;
           _q.setFromEuler(_e.set(0, s.h, 0));
@@ -188,9 +201,54 @@ export function createSnags(game, G) {
     stats.snags = cnt.reduce((a, b) => a + b, 0);
     stats.knees = kn;
   }
+  // trunk colliders near the player (Nov 25, user: "I can literally just walk through the tree"): the snags had none.
+  // A small pool of fixed cylinders moved onto the nearest snags (radius of the drawn trunk at hip height, scaled)
+  const pool = [];
+  let colT = 0;
+  function snagColliders(p) {
+    const W = game.world;
+    const RP = game.RAPIER;
+    if (!W || !RP) return;
+    if (!pool.length) {
+      for (let i = 0; i < COLS; i++) {
+        const b = W.createRigidBody(
+          RP.RigidBodyDesc.fixed().setTranslation(0, -600 - i, 0),
+        );
+        const c = W.createCollider(RP.ColliderDesc.cylinder(3, 0.45), b);
+        pool.push({ b, c });
+      }
+    }
+    const near = [];
+    for (const c of cells.values()) {
+      for (const s of c) {
+        if (s.knee || planeClear(s)) continue;
+        const d2 = (s.x - p.x) ** 2 + (s.z - p.z) ** 2;
+        if (d2 < 50 * 50) near.push([d2, s]);
+      }
+    }
+    near.sort((a, b) => a[0] - b[0]);
+    for (let i = 0; i < COLS; i++) {
+      const s = near[i]?.[1];
+      const { b, c } = pool[i];
+      if (s) {
+        c.setRadius(0.42 * s.s);
+        b.setTranslation({ x: s.x, y: s.y + 3, z: s.z }, true);
+      } else {
+        b.setTranslation({ x: 0, y: -600 - i, z: 0 }, true);
+      }
+    }
+  }
   let scanT = 0,
     dirty = false;
-  function update(dt, cam, active) {
+  function update(dt, cam, active, player) {
+    if ((colT -= dt) <= 0 && active && player) {
+      colT = 0.7;
+      try {
+        snagColliders(player);
+      } catch (e) {
+        /* physics not up yet */
+      }
+    }
     if ((scanT -= dt) > 0) return;
     scanT = 0.6;
     if (!active) {
@@ -206,7 +264,10 @@ export function createSnags(game, G) {
     let built = 0;
     for (const [k, c] of cells) {
       const [i, j] = k.split(',').map(Number);
-      if (Math.hypot((i + 0.5) * CELL - cam.x, (j + 0.5) * CELL - cam.z) > R + 120) {
+      if (
+        Math.hypot((i + 0.5) * CELL - cam.x, (j + 0.5) * CELL - cam.z) >
+        R + 120
+      ) {
         cells.delete(k);
         dirty = true;
       }
@@ -218,7 +279,10 @@ export function createSnags(game, G) {
           cj = cj0 + dj,
           k = ci + ',' + cj;
         if (cells.has(k)) continue;
-        if (Math.hypot((ci + 0.5) * CELL - cam.x, (cj + 0.5) * CELL - cam.z) > R) continue;
+        if (
+          Math.hypot((ci + 0.5) * CELL - cam.x, (cj + 0.5) * CELL - cam.z) > R
+        )
+          continue;
         cells.set(k, gen(ci, cj));
         built++;
         dirty = true;

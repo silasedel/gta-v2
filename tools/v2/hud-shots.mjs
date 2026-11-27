@@ -48,7 +48,9 @@ await withBrowser({ width: 1920, height: 1080, maxSeconds: 900 }, async (b) => {
     await b.sleep(900);
     const lvl = await b.eval('game.wanted.level');
     await b.screenshot(`${OUT}/hud_${n}.png`, { clip: CLIP });
-    const stars = await b.eval('document.querySelectorAll(".ps-corner .hc-star.on").length');
+    const stars = await b.eval(
+      'document.querySelectorAll(".ps-corner .hc-star.on").length',
+    );
     report.levels.push({ n, wanted: lvl, starsOn: stars });
     console.log(`wanted ${n}: game.wanted.level=${lvl} stars on=${stars}`);
   }
@@ -61,7 +63,9 @@ await withBrowser({ width: 1920, height: 1080, maxSeconds: 900 }, async (b) => {
   const fills = [];
   for (let i = 0; i < 8; i++) {
     fills.push(
-      await b.eval('getComputedStyle(document.querySelector(".ps-corner .hc-star.on")).fill'),
+      await b.eval(
+        'getComputedStyle(document.querySelector(".ps-corner .hc-star.on")).fill',
+      ),
     );
     await b.sleep(130);
   }
@@ -84,13 +88,25 @@ await withBrowser({ width: 1920, height: 1080, maxSeconds: 900 }, async (b) => {
 });
 
 fs.mkdirSync('docs/v2/reports', { recursive: true });
-fs.writeFileSync('docs/v2/reports/stage1-hud.json', JSON.stringify(report, null, 2));
+fs.writeFileSync(
+  'docs/v2/reports/stage1-hud.json',
+  JSON.stringify(report, null, 2),
+);
 execFileSync('python3', ['tools/v2/hud-compare.py', OUT], { stdio: 'inherit' });
 const bad = report.levels.filter((l) => l.starsOn !== l.n);
-console.log(bad.length ? `FAIL stars: ${JSON.stringify(bad)}` : 'stars 0..6: OK');
-console.log((report.flashFills || []).length >= 2 ? 'flash: OK (blinking)' : 'flash: FAIL');
 console.log(
-  report.title && !report.title.oldTitle && !report.title.calora && !report.title.clickToPlay
+  bad.length ? `FAIL stars: ${JSON.stringify(bad)}` : 'stars 0..6: OK',
+);
+console.log(
+  (report.flashFills || []).length >= 2
+    ? 'flash: OK (blinking)'
+    : 'flash: FAIL',
+);
+console.log(
+  report.title &&
+    !report.title.oldTitle &&
+    !report.title.calora &&
+    !report.title.clickToPlay
     ? 'title: OK (frontend only)'
     : 'title: FAIL',
 );

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { vegUniforms } from '../vegetation/materials.js';
 import { CAUSTIC_GLSL } from '../ground/caustics.js';
+import { FRESH_U } from '../env/freshMask.js';
 const U_T = vegUniforms.uVegTime; // shared world clock (same as the terrain caustics)
 
 // Visible sea floor around the player: a 2 m grid (240 m square) that follows the player and takes its heights from
@@ -14,7 +15,10 @@ export function createSeabed(game, city) {
   const geoms = [0, 1].map(() => {
     const g = new THREE.PlaneGeometry(SIZE, SIZE, N - 1, N - 1);
     g.rotateX(-Math.PI / 2);
-    g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(N * N * 3), 3));
+    g.setAttribute(
+      'color',
+      new THREE.BufferAttribute(new Float32Array(N * N * 3), 3),
+    );
     return g;
   });
   // world_nov19b (user: "water edges glitching back and forth"): next to the shore the seabed is laid 5 mm under the
@@ -25,7 +29,9 @@ export function createSeabed(game, city) {
     vertexColors: true,
     roughness: 0.6,
     metalness: 0,
-    polygonOffset: !(typeof location !== 'undefined' && /[?&]nov19b=0\b/.test(location.search)),
+    polygonOffset: !(
+      typeof location !== 'undefined' && /[?&]nov19b=0\b/.test(location.search)
+    ),
     polygonOffsetFactor: 1.5,
     polygonOffsetUnits: 4,
   });
@@ -96,14 +102,37 @@ float sbN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
   // r2-ground: the shelf follows the distance to land, measured on the grid itself (one water test per vertex + a chamfer
   // distance pass) instead of 48+ probes per vertex. It runs out ~40 m and deepens smoothly (0.4 m at 1.5 m out, ~1.8 m at
   // 14 m, ~4 m at 28 m), so the depth-colored shallows fade into deep water over tens of meters instead of a step at 14 m.
-  const shelfDepth = (r) => 0.08 + r * 0.025 + r * r * 0.00035;
+  // swim_nov20 (user: "waist deep far from shore"): a short, steep foreshore, a terrace and then the drop-off, like a real
+  // beach: ~0.45 m at 2 m out (the drawn bank), ~0.8 m at 5 m, ~1 m at 8 m, chest / swimming depth (1.25 m) at ~14 m,
+  // 1.6 m at 20 m, 2.8 m at 30 m, ~4.8 m at 40 m. The old profile reached swimming depth only ~30 m out.
+  const shelfDepth = (r) => {
+    const drop = Math.max(0, r - 13);
+    return 0.08 + 1.35 * (1 - Math.exp(-r / 7)) + 0.0045 * drop * drop;
+  };
+  // Map piers are land in the city's water mask, but they stand on piles over the water and the terrain draws nothing
+  // there. The seabed tucked every pier cell under that missing land (0.35 m) and shoaled the water around it, so each
+  // pier sat in a pale, flat sand plate with the polygon's straight edges (user, Nov 25, the Key Largo dock: "huge flat
+  // white planes"). Pier cells are water now (2 in the mask): the sea floor runs on under the deck at the shelf depth of
+  // the real shore. ?pierbed=0 = old.
+  const PIER_WATER = !(
+    typeof location !== 'undefined' && /[?&]pierbed=0\b/.test(location.search)
+  );
+  const PIER_BED = 5; // deep water under a pier: the distance-to-shore shelf decides the real depth
+  function maskAt(x, z) {
+    if (city.isWater && city.isWater(x, z)) return 1;
+    if (PIER_WATER && game.miamiData?.isPierAt?.(x, z)) return 2;
+    return 0;
+  }
   // W4 (Nov 19, user: "walking on top of the water" at Miami Beach): off a sand beach the bottom drops like a real surf beach
   // (0.5 m at 6 m out, 1 m at 12 m, swimming depth ~16 m out) instead of the Keys flats' 35 m of ankle-to-knee water where
   // he ran on and on over the caustics. ?beachshelf=0 = flats everywhere.
-  const BEACH = !(typeof location !== 'undefined' && /[?&]beachshelf=0\b/.test(location.search));
+  const BEACH = !(
+    typeof location !== 'undefined' &&
+    /[?&]beachshelf=0\b/.test(location.search)
+  );
   // the first ~8 m stay on the drawn terrain bank (all-water terrain vertices sit at -0.55, 0.43 m down), then 0.11 m per m
   const beachDepth = (r) =>
-    Math.max(shelfDepth(r), r < 8 ? 0.06 + r * 0.06 : 0.54 + (r - 8) * 0.11); // Keys flats: 0.2 m at 4 m out, 0.7 m at 20 m, 1.6 m at 40 m, 2.8 m at 60 m, 5.2 m at 90 m (same profile as the ocean's far estimate)
+    Math.max(shelfDepth(r), r < 8 ? 0.06 + r * 0.06 : 0.54 + (r - 8) * 0.11); // the shelf (same profile as the ocean's far estimate, ocean.js wD) or the surf slope, whichever is deeper
   // r2-ground: the seabed you see is the seabed you stand / drive on. A Rapier heightfield built from the very same grid heights
   // (column-major: rows along z, columns along x), swapped with every rebuild; city.seabed.heightAt reads the same grid.
   const W = game.world,
@@ -126,11 +155,11 @@ float sbN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
       for (let r = 0; r < N; r++)
         for (let c = 0; c < N; c++) hs[r + c * N] = pos[(r * N + c) * 3 + 1];
       col = W.createCollider(
-        R.ColliderDesc.heightfield(N - 1, N - 1, hs, { x: SIZE, y: 1, z: SIZE }).setTranslation(
-          j.cx,
-          0,
-          j.cz,
-        ),
+        R.ColliderDesc.heightfield(N - 1, N - 1, hs, {
+          x: SIZE,
+          y: 1,
+          z: SIZE,
+        }).setTranslation(j.cx, 0, j.cz),
       );
       hfData = { cx: j.cx, cz: j.cz, pos };
     } catch (e) {
@@ -154,6 +183,38 @@ float sbN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
       (y(r + 1, i) * (1 - u) + y(r + 1, i + 1) * u) * v
     );
   }
+  // Nov 20 (lead: hard stair-step edges through the clear Everglades spring water): the bottom is a mix of fields that
+  // switch with hard edges (the 8 m depth data, the swim floor's distance rings, the shelf, the terrain bank strip), and
+  // through clear water every switch reads as a terrace line. A short relaxation (4 x 3x3 average, ~4 m) over the open
+  // water vertices rounds them off; land, the tucked rim and the sea-beach shelf (bch > 0.05: the South Beach wading
+  // profile) are kept as they are. ?sbsmooth=0 = old.
+  const SMOOTH = !(
+    typeof location !== 'undefined' && /[?&]sbsmooth=0\b/.test(location.search)
+  );
+  let smTmp = null;
+  function smoothBottom(j, pos) {
+    if (!smTmp) smTmp = new Float32Array(N * N);
+    const t = smTmp;
+    for (let it = 0; it < 4; it++) {
+      for (let k = 0; k < N * N; k++) t[k] = pos[k * 3 + 1];
+      for (let y = 1; y < N - 1; y++)
+        for (let x = 1; x < N - 1; x++) {
+          const k = y * N + x;
+          if (j.fix[k]) continue;
+          let s = 0;
+          for (let dy = -1; dy <= 1; dy++)
+            for (let dx = -1; dx <= 1; dx++)
+              s += t[k + dy * N + dx] * (dx && dy ? 1 : dx || dy ? 2 : 4);
+          let v = s / 16;
+          // the terrain's under-water bank strip is drawn too: where the two bottoms crossed, their intersection read as
+          // long straight lines (the strip's 16 m triangles) through the clear water. Off the beaches the seabed now
+          // covers the strip by 3 cm, so there is one bottom (and the collider is that bottom).
+          const th = j.th[k];
+          if (th === th && v < th + 0.03) v = th + 0.03;
+          pos[k * 3 + 1] = v;
+        }
+    }
+  }
   function startBuild(cx, cz) {
     const g = geoms[1 - cur];
     job = {
@@ -165,6 +226,8 @@ float sbN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
       phase: 0,
       W: new Uint8Array(N * N),
       D: new Float32Array(N * N),
+      fix: new Uint8Array(N * N), // vertices the smoothing pass keeps (land, beach shelf, the tucked rim)
+      th: new Float32Array(N * N).fill(NaN), // the terrain's under-water strip the bottom must stay under
     };
   }
   function stepBuild(rows) {
@@ -178,7 +241,7 @@ float sbN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
       for (let r = 0; r < rows * 2 && j.row < N; r++, j.row++) {
         const z = z0 + j.row * STEP;
         for (let i = 0; i < N; i++)
-          j.W[j.row * N + i] = city.isWater && city.isWater(x0 + i * STEP, z) ? 1 : 0;
+          j.W[j.row * N + i] = maskAt(x0 + i * STEP, z);
       }
       if (j.row < N) return;
       // chamfer distance (m) from every water vertex to the nearest land vertex (grid border counts as far)
@@ -223,7 +286,8 @@ float sbN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
         const x = x0 + i * STEP,
           k = j.row * N + i;
         const water = !!j.W[k],
-          sbd = water ? city.seabedDepthAt(x, z) : 0;
+          pier = j.W[k] === 2,
+          sbd = pier ? PIER_BED : water ? city.seabedDepthAt(x, z) : 0;
         // a sea beach: the data's swim floor is ramped down near sand (minDepthAt) and it is open sea, not a canal / pond / marsh
         // weight 1 within ~37 m of the sand, fading out to the flats by ~55 m (a gentle bar, no step where the ramp ends)
         const bch =
@@ -231,7 +295,8 @@ float sbN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
           water &&
           sbd < 4.9 &&
           sbd > 0.9 &&
-          (!game.miamiData?.waterKindAt || game.miamiData.waterKindAt(x, z) === 'sea')
+          (!game.miamiData?.waterKindAt ||
+            game.miamiData.waterKindAt(x, z) === 'sea')
             ? 1 - Math.min(1, Math.max(0, (sbd - 3) / 1.9))
             : 0;
         const rr = Math.max(0, j.D[k] - 0.5),
@@ -245,14 +310,24 @@ float sbN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
         if (!Number.isFinite(y)) y = SEA - 3;
         if (water) {
           j.water++;
-          y += (noise(x * 0.35, z * 0.35) - 0.5) * 0.35 * Math.min(1, j.D[k] / 12);
+          y +=
+            (noise(x * 0.35, z * 0.35) - 0.5) * 0.35 * Math.min(1, j.D[k] / 12);
           const eb = Math.min(i, j.row, N - 1 - i, N - 1 - j.row);
           if (eb < 2) y -= 1.5;
+          j.fix[k] = eb < 2 || bch > 0.05 ? 1 : 0;
         } // the outer rim tucks down (the ocean fades its see-through out before it: uSbRect)
-        if (water && j.D[k] < (bch > 0.5 ? 8 : 12) && city.terrain && city.terrain.heightAt) {
+        if (
+          water &&
+          !pier &&
+          j.D[k] < (bch > 0.5 ? 8 : 12) &&
+          city.terrain &&
+          city.terrain.heightAt
+        ) {
           const th = city.terrain.heightAt(x, z);
+          if (th > -0.6) j.th[k] = th;
           if (th > y && th > -0.6) y = th - 0.005;
         } // off a beach only the drawn bank strip (all-water terrain reads -0.55 but is not drawn) // r2-ground: meet the terrain's under-water strip, so the collider is the drawn bottom there too
+        if (!water) j.fix[k] = 1;
         pos[k * 3] = x;
         pos[k * 3 + 1] = y;
         pos[k * 3 + 2] = z;
@@ -262,13 +337,15 @@ float sbN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
         const far = water ? Math.min(1, Math.max(0, (j.D[k] - 8) / 10)) : 0; // seagrass / rock only away from the beach
         if (n1 > 0.62 && far > 0)
           _c.lerp(GRASS, Math.min(1, (n1 - 0.62) * 4) * far); // seagrass meadows
-        else if (n1 < 0.18 && far > 0) _c.lerp(ROCK, Math.min(1, (0.18 - n1) * 5) * far); // rocky patches
+        else if (n1 < 0.18 && far > 0)
+          _c.lerp(ROCK, Math.min(1, (0.18 - n1) * 5) * far); // rocky patches
         col[k * 3] = _c.r;
         col[k * 3 + 1] = _c.g;
         col[k * 3 + 2] = _c.b;
       }
     }
     if (j.row >= N) {
+      if (SMOOTH) smoothBottom(j, pos);
       j.g.attributes.position.needsUpdate = true;
       j.g.attributes.color.needsUpdate = true;
       j.g.computeVertexNormals();
@@ -281,7 +358,13 @@ float sbN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
       job = null;
       const oc = game.env && game.env.ocean;
       if (oc && oc.uniforms && oc.uniforms.uSbRect)
-        oc.uniforms.uSbRect.value.set(j.cx, j.cz, SIZE / 2, j.water > 0 ? 1 : 0); // r2-ground: the ocean fades its see-through out at the grid rim
+        oc.uniforms.uSbRect.value.set(
+          j.cx,
+          j.cz,
+          SIZE / 2,
+          j.water > 0 ? 1 : 0,
+        ); // r2-ground: the ocean fades its see-through out at the grid rim
+      FRESH_U.uSbRect.value.set(j.cx, j.cz, SIZE / 2, j.water > 0 ? 1 : 0); // world_nov19b: the terrain LOD cut
     }
   }
   function update() {
@@ -309,7 +392,11 @@ float sbN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
             [70, -70],
             [-70, -70],
           ].some(([a, b]) => W(p.x + a, p.z + b)));
-    if (!job && nearWater && (!center || Math.hypot(cx - center.x, cz - center.z) > 40))
+    if (
+      !job &&
+      nearWater &&
+      (!center || Math.hypot(cx - center.x, cz - center.z) > 40)
+    )
       startBuild(cx, cz);
     if (job) {
       if (!center) {

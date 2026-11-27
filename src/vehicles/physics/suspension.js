@@ -26,7 +26,9 @@
 import { WEATHER_U } from '../../render/wetSurfaces.js';
 // set at boot (this module is imported by vehicles.js before any tile collider is built): palms and trees get trunk-following
 // colliders (trunks.js) instead of tilebuild's vertical cylinders. ?trunks=0 keeps the old cylinders.
-globalThis.__r2TrunkColliders ??= !/[?&]trunks=0/.test(globalThis.location?.search || '');
+globalThis.__r2TrunkColliders ??= !/[?&]trunks=0/.test(
+  globalThis.location?.search || '',
+);
 
 const G = 9.81;
 const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
@@ -77,23 +79,69 @@ function vnoise(x, z) {
 // class tuning: ride frequency scale, damping ratios (bump, rebound), droop travel, peak slip angle (tan)
 function classTune(spec) {
   const c = spec.arch || spec.cls || 'sedan';
-  const T = { fk: 1, zb: 0.27, zr: 0.48, droop: 0.12, tp: 0.12, rcF: 0.06, rcR: 0.12 };
+  const T = {
+    fk: 1,
+    zb: 0.27,
+    zr: 0.48,
+    droop: 0.12,
+    tp: 0.12,
+    rcF: 0.06,
+    rcR: 0.12,
+  };
   if (/super|hyper/.test(c))
-    Object.assign(T, { fk: 1.12, zb: 0.36, zr: 0.62, droop: 0.075, tp: 0.1, rcF: 0.05, rcR: 0.08 });
+    Object.assign(T, {
+      fk: 1.12,
+      zb: 0.36,
+      zr: 0.62,
+      droop: 0.075,
+      tp: 0.1,
+      rcF: 0.05,
+      rcR: 0.08,
+    });
   else if (/sports|sportsedan|muscle|ev/.test(c))
     Object.assign(T, { fk: 1.05, zb: 0.32, zr: 0.55, droop: 0.095, tp: 0.105 });
   else if (/classic/.test(c))
     Object.assign(T, { fk: 0.92, zb: 0.2, zr: 0.36, droop: 0.14, tp: 0.13 });
   else if (/offroad/.test(c))
-    Object.assign(T, { fk: 0.95, zb: 0.24, zr: 0.42, droop: 0.22, tp: 0.14, rcF: 0.2, rcR: 0.3 });
+    Object.assign(T, {
+      fk: 0.95,
+      zb: 0.24,
+      zr: 0.42,
+      droop: 0.22,
+      tp: 0.14,
+      rcF: 0.2,
+      rcR: 0.3,
+    });
   else if (/suv|luxsuv|pickup/.test(c))
-    Object.assign(T, { zb: 0.25, zr: 0.45, droop: 0.15, tp: 0.13, rcF: 0.12, rcR: 0.22 });
+    Object.assign(T, {
+      zb: 0.25,
+      zr: 0.45,
+      droop: 0.15,
+      tp: 0.13,
+      rcF: 0.12,
+      rcR: 0.22,
+    });
   else if (/van|box|semi|fire|bus|truck/.test(c) || spec.heavy)
-    Object.assign(T, { zb: 0.24, zr: 0.42, droop: 0.12, tp: 0.14, rcF: 0.12, rcR: 0.2 });
+    Object.assign(T, {
+      zb: 0.24,
+      zr: 0.42,
+      droop: 0.12,
+      tp: 0.14,
+      rcF: 0.12,
+      rcR: 0.2,
+    });
   return T;
 }
 
-export function createShapeVehicle(game, body, wheels, spec, restLen, stiff, opts = {}) {
+export function createShapeVehicle(
+  game,
+  body,
+  wheels,
+  spec,
+  restLen,
+  stiff,
+  opts = {},
+) {
   const { RAPIER, world } = game;
   const QF = RAPIER.QueryFilterFlags;
   const T = classTune(spec);
@@ -307,7 +355,18 @@ export function createShapeVehicle(game, body, wheels, spec, restLen, stiff, opt
     _axW = { x: 0, y: 0, z: 0 };
   const samp = [];
   for (let k = 0; k < 24; k++)
-    samp.push({ x: 0, lg: 0, hit: false, nx: 0, ny: 1, nz: 0, px: 0, py: 0, pz: 0, col: null });
+    samp.push({
+      x: 0,
+      lg: 0,
+      hit: false,
+      nx: 0,
+      ny: 1,
+      nz: 0,
+      px: 0,
+      py: 0,
+      pz: 0,
+      col: null,
+    });
   let castCount = 0;
   function rayAt(xo, yo, s0, maxT, filter, out) {
     const up = st.up;
@@ -320,7 +379,15 @@ export function createShapeVehicle(game, body, wheels, spec, restLen, stiff, opt
     let rh = null;
     castCount++;
     try {
-      rh = world.castRayAndGetNormal(ray, maxT, false, filter, undefined, undefined, body);
+      rh = world.castRayAndGetNormal(
+        ray,
+        maxT,
+        false,
+        filter,
+        undefined,
+        undefined,
+        body,
+      );
     } catch (e) {
       rh = null;
     }
@@ -349,8 +416,10 @@ export function createShapeVehicle(game, body, wheels, spec, restLen, stiff, opt
     }
     const nz0 =
       vnoise(out.px / S.wl, out.pz / S.wl) * 0.65 +
-      vnoise(out.px / (S.wl * 0.37) + 17.3, out.pz / (S.wl * 0.37) - 4.1) * 0.35;
-    out.lg = s0 + toi + dip + nz0 * S.rough * (S === SURF.asphalt ? st.roughK : 1);
+      vnoise(out.px / (S.wl * 0.37) + 17.3, out.pz / (S.wl * 0.37) - 4.1) *
+        0.35;
+    out.lg =
+      s0 + toi + dip + nz0 * S.rough * (S === SURF.asphalt ? st.roughK : 1);
     return out;
   }
   function castWheel(w, i, q, T0, filter, tier) {
@@ -649,7 +718,8 @@ export function createShapeVehicle(game, body, wheels, spec, restLen, stiff, opt
         w.steerApplied = w.steer + (ack - w.steer) * 0.7;
       }
       // ---- 1. contacts ----
-      for (let i = 0; i < ws.length; i++) castWheel(ws[i], i, q, T0, filter, tier);
+      for (let i = 0; i < ws.length; i++)
+        castWheel(ws[i], i, q, T0, filter, tier);
       // ---- 2. vertical: quarter-car per wheel, sub-stepped ----
       const NS = 4,
         h = dt / NS,
@@ -681,7 +751,8 @@ export function createShapeVehicle(game, body, wheels, spec, restLen, stiff, opt
           const sg = -w.lc + w.vh * 0; // ground along the axis, relative to the hardpoint at tick start (fixed in the world)
           const defl = sg - w.sw + w.d0 * (w.lc < Lmax + 0.5 ? 1 : 0);
           let ft = 0;
-          if (w.lc < Lmax + 0.5 && defl > 0) ft = Math.max(0, kT * defl - cT * w.vw);
+          if (w.lc < Lmax + 0.5 && defl > 0)
+            ft = Math.max(0, kT * defl - cT * w.vw);
           // suspension: preloaded coil, digressive bump / rebound damper, progressive bump stop, anti-roll bar
           let fs = w.n0 + w.k * (Lstatic - l);
           if (fs < 0) fs = 0; // the spring unseats in full droop, it never pulls
@@ -689,7 +760,8 @@ export function createShapeVehicle(game, body, wheels, spec, restLen, stiff, opt
             kn = 0.2; // compression rate (m/s), damper knee
           const cdmp = vc0 > 0 ? w.cb : w.cr,
             av0 = Math.abs(vc0);
-          fs += Math.sign(vc0) * cdmp * (av0 < kn ? av0 : kn + (av0 - kn) * 0.45);
+          fs +=
+            Math.sign(vc0) * cdmp * (av0 < kn ? av0 : kn + (av0 - kn) * 0.45);
           const xb = Lstatic - 0.55 * bump - l;
           if (xb > 0) fs += w.kBs * xb * xb;
           fs += w.kArb * ((o.l ?? l) - l);
@@ -742,16 +814,28 @@ export function createShapeVehicle(game, body, wheels, spec, restLen, stiff, opt
             npz = w.n.z - up.z * nd;
           const npl = Math.hypot(npx, npy, npz);
           if (npl > 0.02) {
-            const fe = Math.min((w.ft * npl) / Math.max(nd, 0.4), w.ft * 2.2) * dt;
+            const fe =
+              Math.min((w.ft * npl) / Math.max(nd, 0.4), w.ft * 2.2) * dt;
             const prx = w.p.x - C.x,
               pry = w.p.y - C.y,
               prz = w.p.z - C.z;
-            applyJ(V, W, invM, prx, pry, prz, (npx / npl) * fe, (npy / npl) * fe, (npz / npl) * fe);
+            applyJ(
+              V,
+              W,
+              invM,
+              prx,
+              pry,
+              prz,
+              (npx / npl) * fe,
+              (npy / npl) * fe,
+              (npz / npl) * fe,
+            );
           }
         }
       }
       // ---- 3. tire forces (sequential impulses) ----
-      const order = Math.floor(performance.now() / 16) & 1 ? [0, 1, 2, 3] : [1, 0, 3, 2];
+      const order =
+        Math.floor(performance.now() / 16) & 1 ? [0, 1, 2, 3] : [1, 0, 3, 2];
       for (const i of order) {
         const w = ws[i];
         if (!w || !w.contact) {
@@ -819,12 +903,17 @@ export function createShapeVehicle(game, body, wheels, spec, restLen, stiff, opt
         const jRigid = -vLat * mS;
         const tanA = Math.abs(vLat) / Math.max(Math.abs(vLong), 2.2);
         const sig = tanA / T.tp;
-        const curve = sig < 1 ? sig * (2 - sig) : Math.max(0.82, 1 - 0.09 * (sig - 1));
+        const curve =
+          sig < 1 ? sig * (2 - sig) : Math.max(0.82, 1 - 0.09 * (sig - 1));
         let fyCap = mu * N * curve * w.sideK * dt;
         let jy = Math.sign(jRigid) * Math.min(Math.abs(jRigid), fyCap);
         const lag = clamp((dt * (Math.abs(vLong) + 3)) / 0.45, 0.2, 1);
         jy = w.fyPrev + (jy - w.fyPrev) * lag;
-        if (Math.abs(jy) > Math.abs(jRigid) && Math.sign(jy) === Math.sign(jRigid)) jy = jRigid; // never push past zero slip
+        if (
+          Math.abs(jy) > Math.abs(jRigid) &&
+          Math.sign(jy) === Math.sign(jRigid)
+        )
+          jy = jRigid; // never push past zero slip
         // friction ellipse (drive / brake vs cornering); sliding loses ~8 %
         const ex = jx / Math.max(1e-9, Jmax),
           ey = jy / Math.max(1e-9, Jmax * Math.max(0.2, w.sideK));
@@ -833,9 +922,13 @@ export function createShapeVehicle(game, body, wheels, spec, restLen, stiff, opt
         w.lock = false;
         if (e2 > 1) {
           const kk = 0.92 / Math.sqrt(e2);
-          if (w.engine * dt > Math.abs(stopJ) * 0.5 && Math.abs(ex) > Math.abs(ey) * 0.5)
+          if (
+            w.engine * dt > Math.abs(stopJ) * 0.5 &&
+            Math.abs(ex) > Math.abs(ey) * 0.5
+          )
             w.spin = Math.min(1, Math.sqrt(e2) - 1 + 0.2);
-          if (w.brake > 0 && Math.abs(ex) > 0.6 && w.engine === 0) w.lock = Math.abs(vLong) > 1;
+          if (w.brake > 0 && Math.abs(ex) > 0.6 && w.engine === 0)
+            w.lock = Math.abs(vLong) > 1;
           jx *= kk;
           jy *= kk;
         }
@@ -850,7 +943,17 @@ export function createShapeVehicle(game, body, wheels, spec, restLen, stiff, opt
         const ix = fx * jx,
           iy = fy * jx,
           iz = fz * jx;
-        applyJ(V, W, invM, rx + up.x * lxh, ry + up.y * lxh, rz + up.z * lxh, ix, iy, iz);
+        applyJ(
+          V,
+          W,
+          invM,
+          rx + up.x * lxh,
+          ry + up.y * lxh,
+          rz + up.z * lxh,
+          ix,
+          iy,
+          iz,
+        );
         const jsx = sx * jy,
           jsy = sy * jy,
           jsz = sz * jy;
@@ -874,7 +977,9 @@ export function createShapeVehicle(game, body, wheels, spec, restLen, stiff, opt
         }
         // wheel spin (visual / audio): rolls with the ground, spins up on wheelspin, stops when locked
         const roll = vLong / r;
-        w.omega = w.lock ? w.omega * 0.6 : roll + w.spin * 14 * Math.sign(w.engine || 1);
+        w.omega = w.lock
+          ? w.omega * 0.6
+          : roll + w.spin * 14 * Math.sign(w.engine || 1);
       }
       for (const w of ws) {
         if (!w.contact) w.omega *= Math.exp(-dt * 0.4);
@@ -895,8 +1000,16 @@ export function createShapeVehicle(game, body, wheels, spec, restLen, stiff, opt
             s2 = Math.sin(sa);
           return {
             c: { x: cx, y: cy, z: cz },
-            ax: { x: lf.x * c2 - fw.x * s2, y: lf.y * c2 - fw.y * s2, z: lf.z * c2 - fw.z * s2 },
-            fw: { x: fw.x * c2 + lf.x * s2, y: fw.y * c2 + lf.y * s2, z: fw.z * c2 + lf.z * s2 },
+            ax: {
+              x: lf.x * c2 - fw.x * s2,
+              y: lf.y * c2 - fw.y * s2,
+              z: lf.z * c2 - fw.z * s2,
+            },
+            fw: {
+              x: fw.x * c2 + lf.x * s2,
+              y: fw.y * c2 + lf.y * s2,
+              z: fw.z * c2 + lf.z * s2,
+            },
             up: { ...up },
             r,
             hw: tw / 2,

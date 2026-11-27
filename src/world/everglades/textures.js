@@ -215,7 +215,9 @@ export function dirtTexture() {
       const u = x / W,
         k = (y * W + x) * 4,
         n = r();
-      const rut = Math.exp(-(((u - 0.3) / 0.06) ** 2)) + Math.exp(-(((u - 0.7) / 0.06) ** 2)),
+      const rut =
+          Math.exp(-(((u - 0.3) / 0.06) ** 2)) +
+          Math.exp(-(((u - 0.7) / 0.06) ** 2)),
         crown = Math.exp(-(((u - 0.5) / 0.08) ** 2));
       let v = 118 + n * 26 - rut * 38 + crown * 6;
       im.data[k] = v;
@@ -266,7 +268,8 @@ export function signTexture(lines, opts = {}) {
     g.font = `bold ${s}px Impact, 'Arial Black', sans-serif`;
     g.textAlign = 'center';
     g.textBaseline = 'top';
-    g.fillStyle = (opts.ink || ['#7a1e14', '#1f3a25', '#1f1f1f'])[i] || '#1f1f1f';
+    g.fillStyle =
+      (opts.ink || ['#7a1e14', '#1f3a25', '#1f1f1f'])[i] || '#1f1f1f';
     g.fillText(t, W / 2, y);
     y += s + 12;
   });

@@ -43,7 +43,8 @@ await withBrowser(
         } else if (k === 'sleep') await b.sleep(+v);
         else {
           const r = await b.eval(v);
-          if (k === 'eval') console.log('EVAL', typeof r === 'string' ? r : JSON.stringify(r));
+          if (k === 'eval')
+            console.log('EVAL', typeof r === 'string' ? r : JSON.stringify(r));
         }
       } catch (e) {
         console.log('STEP FAILED', k, e.message);

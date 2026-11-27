@@ -5,7 +5,8 @@ import { withBrowser, startGame } from '../browser.mjs';
 import fs from 'node:fs';
 const a = process.argv.slice(2),
   o = {};
-for (let i = 0; i < a.length; i++) if (a[i].startsWith('--')) o[a[i].slice(2)] = a[i + 1];
+for (let i = 0; i < a.length; i++)
+  if (a[i].startsWith('--')) o[a[i].slice(2)] = a[i + 1];
 const C = [
   ['airport', -650, 1230],
   ['havana', -655, -55],
@@ -36,7 +37,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 600 }, async (b) => {
       await b.sleep(500);
     }
     await b.sleep(2500);
-    const gy = await b.eval(`game.city.groundHeightAt(${info.px}, ${info.pz}) || 0`);
+    const gy = await b.eval(
+      `game.city.groundHeightAt(${info.px}, ${info.pz}) || 0`,
+    );
     await b.eval(
       `game.cameraOverride = (dt, cam) => { cam.position.set(${info.px}, ${gy} + 55, ${info.pz} + 0.01); cam.lookAt(${info.px}, ${gy}, ${info.pz}); return true; }`,
     );
@@ -46,5 +49,6 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 600 }, async (b) => {
     await b.eval('game.cameraOverride = null');
   }
   console.log(JSON.stringify(out, null, 1));
-  if (b.errors.length) console.log('ERRORS', [...new Set(b.errors)].slice(0, 10));
+  if (b.errors.length)
+    console.log('ERRORS', [...new Set(b.errors)].slice(0, 10));
 });

@@ -90,7 +90,9 @@ export function loft(opts) {
         vb = ring[s][k + 1];
       const part = va[3] === 'top' || vb[3] === 'top' ? 'top' : 'side';
       // position along the cross-section: 0 = bottom of side, NS = corner
-      const key = opts.classify ? opts.classify(zMid, part, va[4], vb[4], k, M) : 'paint';
+      const key = opts.classify
+        ? opts.classify(zMid, part, va[4], vb[4], k, M)
+        : 'paint';
       if (!key) continue;
       tris.push([a, b, c, key], [b, d, c, key]);
     }
@@ -111,7 +113,9 @@ export function loft(opts) {
         const a = s * M + k,
           b = s * M + k + 1;
         capTris.push(
-          flip ? [ci, b, a, opts.capKey || 'paint'] : [ci, a, b, opts.capKey || 'paint'],
+          flip
+            ? [ci, b, a, opts.capKey || 'paint']
+            : [ci, a, b, opts.capKey || 'paint'],
         );
       }
     }
@@ -177,8 +181,14 @@ export function loft(opts) {
   const out = {};
   for (const k in groups) {
     const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(groups[k].p, 3));
-    geo.setAttribute('normal', new THREE.Float32BufferAttribute(groups[k].n, 3));
+    geo.setAttribute(
+      'position',
+      new THREE.Float32BufferAttribute(groups[k].p, 3),
+    );
+    geo.setAttribute(
+      'normal',
+      new THREE.Float32BufferAttribute(groups[k].n, 3),
+    );
     geo.setAttribute('uv', new THREE.Float32BufferAttribute(groups[k].uv, 2));
     out[k] = geo;
   }

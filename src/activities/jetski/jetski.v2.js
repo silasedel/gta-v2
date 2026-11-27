@@ -28,8 +28,14 @@ import { buildJetSki, FLOOR_Y } from './model.js';
 import { straddle } from './rider.js';
 import { buildStand } from './stand.js';
 import { JETSKI_SITES, JETSKI_PLANS, DEPOSIT } from '../sites.data.js';
+import { ANCHORS } from '../../systems/economy.js';
 
 export const order = 182;
+// buying a ski outright: the economy sheet's jet ski anchor
+const BUY_PRICE = ANCHORS.boats.jet_ski.price;
+// ?jetskibuy=0 = rentals only (the menu as it was before Nov 21)
+const NO_BUY =
+  typeof location !== 'undefined' && /[?&]jetskibuy=0\b/.test(location.search);
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 // rider on the PWC (model.js frame): hips on the driver's part of the seat, hands on the grips, heels in the footwells
 const RIDER_ANCHOR = () => ({
@@ -89,7 +95,8 @@ export async function initV2(game) {
           open = false;
           break;
         }
-      if (!open || depth(def.x + dx * (wet + 9), def.z + dz * (wet + 9)) < 0.7) continue;
+      if (!open || depth(def.x + dx * (wet + 9), def.z + dz * (wet + 9)) < 0.7)
+        continue;
       if (!best || wet < best.wet) best = { wet, dx, dz };
     }
     if (!best) return null;
@@ -139,7 +146,8 @@ export async function initV2(game) {
         !c.isBone &&
         !(c.userData && c.userData.keepOnBoat)
       ) {
-        if (c.type === 'Group' && c.children.some((q) => q.isSkinnedMesh)) continue;
+        if (c.type === 'Group' && c.children.some((q) => q.isSkinnedMesh))
+          continue;
         c.visible = false;
       }
     if (v.root.parent !== b.mesh) b.mesh.add(v.root);
@@ -337,10 +345,18 @@ export async function initV2(game) {
       st.attendant.z,
     );
     S.attPos = { x: ap.x, y: gy + st.attendant.y, z: ap.z };
-    S.talkPos = local({ x: G.stand.x, z: G.stand.z, heading: G.stand.heading }, 0, 2.2);
+    S.talkPos = local(
+      { x: G.stand.x, z: G.stand.z, heading: G.stand.heading },
+      0,
+      2.2,
+    );
     spawnAttendant(S);
     // skis at the water's edge
-    S.skis = G.slots.map((sl, i) => ({ slot: sl, b: null, num: S.def.num0 + i }));
+    S.skis = G.slots.map((sl, i) => ({
+      slot: sl,
+      b: null,
+      num: S.def.num0 + i,
+    }));
     for (const k of S.skis) spawnSki(S, k);
   }
   function spawnAttendant(S) {
@@ -362,7 +378,11 @@ export async function initV2(game) {
       }, 2500);
   }
   function spawnSki(S, k) {
-    const b = B()?.spawn?.('jetski', { x: k.slot.x, z: k.slot.z }, k.slot.heading);
+    const b = B()?.spawn?.(
+      'jetski',
+      { x: k.slot.x, z: k.slot.z },
+      k.slot.heading,
+    );
     if (!b) return;
     k.b = b;
     b.rentalSite = S.def.id;
@@ -406,7 +426,8 @@ export async function initV2(game) {
   // hold an idle ski on its slot (a soft spring on the velocity, so it still bobs and bumps)
   function holdSki(k, dt) {
     const b = k.b;
-    if (!b || b.disposed || b.playerDriven || b === game.player.state?.vehicle) return;
+    if (!b || b.disposed || b.playerDriven || b === game.player.state?.vehicle)
+      return;
     const t = b.body.translation(),
       dx = k.slot.x - t.x,
       dz = k.slot.z - t.z,
@@ -426,20 +447,25 @@ export async function initV2(game) {
       true,
     );
     const yaw = new THREE.Euler().setFromQuaternion(b.mesh.quaternion, 'YXZ').y;
-    const da = Math.atan2(Math.sin(k.slot.heading - yaw), Math.cos(k.slot.heading - yaw));
+    const da = Math.atan2(
+      Math.sin(k.slot.heading - yaw),
+      Math.cos(k.slot.heading - yaw),
+    );
     const av = b.body.angvel();
     b.body.setAngvel({ x: av.x, y: av.y * 0.9 + da * 0.25, z: av.z }, true);
   }
   function tickSite(S, dt, d) {
     if (!S.geo) return;
     if (S.root?.userData.flag)
-      S.root.userData.flag.rotation.y = Math.sin(performance.now() / 700) * 0.18;
+      S.root.userData.flag.rotation.y =
+        Math.sin(performance.now() / 700) * 0.18;
     for (const k of S.skis) {
       if (k.b?.disposed) k.b = null;
       if (!k.b && d > 60 && !(R.rental?.ski === k)) spawnSki(S, k);
       if (!R.rental || R.rental.ski !== k) holdSki(k, dt);
     }
-    if (S.attendant && S.attendant.character) S.attendant.lookAt = d < 12 ? P() : null;
+    if (S.attendant && S.attendant.character)
+      S.attendant.lookAt = d < 12 ? P() : null;
     // counter prompt
     if (!onFoot()) {
       help(game, 'jetski', null);
@@ -454,7 +480,13 @@ export async function initV2(game) {
           `Your ski is <b>#${R.rental.ski.num}</b>. Bring it back here to get your ${fmt(DEPOSIT)} deposit.`,
         );
       else if (R.rental) help(game, 'jetski', 'You already have a ski out.');
-      else help(game, 'jetski', `Press <b>E</b> to rent a jet ski`);
+      // world prompt on the rental attendant
+      else
+        help(game, 'jetski', `Press <b>E</b> to rent a jet ski`, {
+          x: S.attPos.x,
+          y: S.attPos.y + 1.5,
+          z: S.attPos.z,
+        });
       if (!R.rental && canAct(game) && game.input.pressed('KeyE')) openMenu(S);
     } else help(game, 'jetski', null);
   }
@@ -463,7 +495,9 @@ export async function initV2(game) {
   function openMenu(S) {
     const panel = getPanelSafe(game);
     if (!panel) return;
-    const free = S.skis.filter((k) => k.b && !k.b.disposed && !k.b.playerDriven);
+    const free = S.skis.filter(
+      (k) => k.b && !k.b.disposed && !k.b.playerDriven,
+    );
     const cash = game.wallet?.cash ?? game.player.money ?? 0;
     say(
       game,
@@ -490,9 +524,130 @@ export async function initV2(game) {
             rent(S.def.id, i);
           },
         })),
+        ...(NO_BUY
+          ? []
+          : [
+              {
+                label: `Buy one to keep · Pico WaveRider, yours to ride anytime`,
+                price: fmt(BUY_PRICE),
+                disabled: !free.length || !game.garage?.register,
+                fn: () => {
+                  panel.hide();
+                  buy(S.def.id);
+                },
+              },
+            ]),
         { label: 'No thanks', fn: () => panel.hide() },
       ],
     );
+  }
+
+  // ---------------------------------------------------------------- buying a ski (§6: rent or buy)
+  // Same flow as the other owned vehicles: pay from the wallet (bank or card for a vehicle-sized price), then
+  // game.garage.register(vehicle, { how: 'bought', price }) puts it in the owned-vehicle registry, which the save keeps
+  // (property slice). The ski leaves the stand's line; the stand rolls out a fresh rental ski later.
+  function buy(siteId) {
+    const S = R.sites.find((s) => s.def.id === siteId);
+    const G = game.garage;
+    if (!S || !G?.register || R.rental) return false;
+    const k = S.skis
+      .filter((q) => q.b && !q.b.disposed && !q.b.playerDriven)
+      .sort(
+        (a, b) =>
+          Math.hypot(a.slot.x - P().x, a.slot.z - P().z) -
+          Math.hypot(b.slot.x - P().x, b.slot.z - P().z),
+      )[0];
+    if (!k) {
+      notify(game, 'No skis free right now.');
+      return false;
+    }
+    const paid = payCash(game, BUY_PRICE, {
+      to: S.def.brand,
+      memo: 'Jet ski (Pico WaveRider)',
+      place: S.def.name,
+      category: 'vehicle',
+      accepts: ['bank', 'card', 'cash'],
+    });
+    if (!paid) {
+      say(
+        game,
+        ATTENDANT,
+        `She's ${fmt(BUY_PRICE)}, my friend. Rent one till you've got it.`,
+        2800,
+        '#ff8a3d',
+      );
+      try {
+        game.audio?.ui?.('deny');
+      } catch (e) {
+        /* */
+      }
+      return false;
+    }
+    const b = k.b;
+    k.b = null; // off the stand's line: the slot gets a fresh rental ski
+    b.rentalSite = null;
+    b.rentalPaid = true;
+    b.external = true;
+    b.playerOwned = true;
+    const r = G.register(b, {
+      how: 'bought',
+      kind: 'jetski',
+      price: BUY_PRICE,
+      name: `Pico WaveRider #${k.num}`,
+    });
+    if (r) r.custom = { ...(r.custom || {}), skiNum: k.num, owner: null };
+    say(
+      game,
+      ATTENDANT,
+      `Number ${k.num}'s all yours. Papers are in the seat. Enjoy her!`,
+      3200,
+      '#ff8a3d',
+    );
+    notify(
+      game,
+      `You bought jet ski #${k.num} for ${fmt(BUY_PRICE)}. Press F at the ski to climb on.`,
+      4500,
+    );
+    game.stats?.add?.('jetskisBought', 1);
+    game.emit?.('vehicleBought', { vehicle: b, record: r, price: BUY_PRICE });
+    return r;
+  }
+
+  // Owned skis come back in the world where they were left (after a load) when the player comes near (the
+  // registry's own streaming is off; garage.js streams cars only).
+  let ownT = 0;
+  function ownedSkiTick(dt) {
+    if ((ownT -= dt) > 0) return;
+    ownT = 1;
+    const G = game.garage;
+    if (!G?.records || !B()?.spawn) return;
+    const p = P();
+    for (const r of G.records) {
+      if (r.kind !== 'jetski' || r.location?.kind !== 'world') continue;
+      const pos = r.location.pos;
+      if (!pos) continue;
+      const v = G.liveOf(r.id);
+      const d = Math.hypot(pos[0] - p.x, pos[2] - p.z);
+      // Not put away when far: removing a ski that was ridden broke the physics world (Nov 22 test: Rapier
+      // "recursive use" errors on every call after the put-away). One parked ski costs next to nothing.
+      if (!v && d < 140) spawnOwned(r);
+    }
+  }
+  function spawnOwned(r) {
+    const [x, y, z] = r.location.pos;
+    const wet = city.isWater(x, z);
+    const b = B().spawn(
+      'jetski',
+      { x, z },
+      r.location.heading || 0,
+      wet ? {} : { y: y + 0.1 },
+    );
+    if (!b) return;
+    b.external = true;
+    b.playerOwned = true;
+    b.rentalPaid = true;
+    game.garage.adopt(r.id, b);
+    skin(b, { num: r.custom?.skiNum ?? 1 });
   }
   function rent(siteId, i) {
     const S = R.sites.find((s) => s.def.id === siteId),
@@ -532,7 +687,15 @@ export async function initV2(game) {
       return false;
     }
     k.b.rentalPaid = true;
-    R.rental = { site: S, ski: k, plan, t: plan.seconds, late: 0, away: 0, mounted: false };
+    R.rental = {
+      site: S,
+      ski: k,
+      plan,
+      t: plan.seconds,
+      late: 0,
+      away: 0,
+      mounted: false,
+    };
     S.site.busy = true;
     R.rental.blip = blip(game, {
       x: k.slot.x,
@@ -557,8 +720,16 @@ export async function initV2(game) {
       3200,
       '#ff8a3d',
     );
-    notify(game, `Jet ski #${k.num} rented: ${plan.label}. Press F at the ski to climb on.`, 4200);
-    game.emit?.('activity:start', { id: 'jetski', site: S.def.id, plan: plan.id });
+    notify(
+      game,
+      `Jet ski #${k.num} rented: ${plan.label}. Press F at the ski to climb on.`,
+      4200,
+    );
+    game.emit?.('activity:start', {
+      id: 'jetski',
+      site: S.def.id,
+      plan: plan.id,
+    });
     return true;
   }
   function endRental(returned) {
@@ -575,7 +746,14 @@ export async function initV2(game) {
     if (returned) {
       const fee = Math.min(DEPOSIT, Math.ceil(r.late / 15) * 5),
         back = DEPOSIT - fee;
-      if (back > 0) earnCash(game, back, 'Jet ski deposit back', r.site.def.brand, 'refund');
+      if (back > 0)
+        earnCash(
+          game,
+          back,
+          'Jet ski deposit back',
+          r.site.def.brand,
+          'refund',
+        );
       say(
         game,
         ATTENDANT,
@@ -645,7 +823,11 @@ export async function initV2(game) {
         if (!r.warned) {
           r.warned = true;
           sfx(game, 'whistle', t, 0.8);
-          notify(game, `Time's up. Bring the ski back to ${r.site.def.brand}.`, 4000);
+          notify(
+            game,
+            `Time's up. Bring the ski back to ${r.site.def.brand}.`,
+            4000,
+          );
           game.waypoint = { x: r.site.geo.ret.x, z: r.site.geo.ret.z };
         }
       }
@@ -656,12 +838,21 @@ export async function initV2(game) {
           icon: 'chevron',
           iconY: 2.4,
         });
-        r.retMarker.position.set(r.site.geo.ret.x, SEA + 0.04, r.site.geo.ret.z);
+        r.retMarker.position.set(
+          r.site.geo.ret.x,
+          SEA + 0.04,
+          r.site.geo.ret.z,
+        );
         game.scene.add(r.retMarker);
       }
       if (retD > 40) r.wentOut = true;
       if (onIt && r.wentOut && retD < 9 && Math.abs(b.speedKmh || 0) < 8)
-        help(game, 'jetskiRet', 'Press <b>F</b> to hop off and hand the ski back');
+        help(
+          game,
+          'jetskiRet',
+          'Press <b>F</b> to hop off and hand the ski back',
+          { x: t.x, y: t.y + 1.0, z: t.z }, // on the ski
+        );
       else help(game, 'jetskiRet', null);
       // returned: off the ski, near the stand's water, ski within the return zone
       if (
@@ -699,9 +890,10 @@ export async function initV2(game) {
       say(
         game,
         ATTENDANT,
-        ['Hey! HEY! That is not yours!', 'Get off my ski! Somebody call the cops!'][
-          (Math.random() * 2) | 0
-        ],
+        [
+          'Hey! HEY! That is not yours!',
+          'Get off my ski! Somebody call the cops!',
+        ][(Math.random() * 2) | 0],
         2600,
         '#ff6b5a',
       );
@@ -735,6 +927,7 @@ export async function initV2(game) {
     skinAll(dt);
     rideFx(dt);
     rentalTick(dt);
+    ownedSkiTick(dt);
   });
   H.api('jetskiRentals', {
     sites: R.sites,
@@ -742,6 +935,8 @@ export async function initV2(game) {
       return R.rental;
     },
     rent,
+    buy,
+    price: BUY_PRICE,
     endRental,
     skin,
     /** test hook: geometry of a site (stand, slots, return point) */

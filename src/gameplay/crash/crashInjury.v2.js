@@ -7,11 +7,20 @@
 // Planes are harsher (no airbag, a harder stop) and a destroyed aircraft kills whoever is in it. Armor soaks 80 % first, like gunfire.
 // A short per-vehicle cooldown stops one scrape from counting twice. Notes: ?crashinjury=0 turns it off.
 export const order = 190;
-const OFF = typeof location !== 'undefined' && /[?&]crashinjury=0\b/.test(location.search);
+const OFF =
+  typeof location !== 'undefined' &&
+  /[?&]crashinjury=0\b/.test(location.search);
 const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
 
 export function injuryFraction(dv, kind = 'car') {
-  const k = kind === 'aircraft' ? 1.25 : kind === 'boat' ? 0.8 : kind === 'bike' ? 1.2 : 1;
+  const k =
+    kind === 'aircraft'
+      ? 1.25
+      : kind === 'boat'
+        ? 0.8
+        : kind === 'bike'
+          ? 1.2
+          : 1;
   const x = clamp((dv - 5) / 25, 0, 1.2);
   return clamp(Math.pow(x, 1.5) * k, 0, 1.5);
 }

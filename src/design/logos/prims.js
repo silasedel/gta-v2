@@ -26,15 +26,31 @@ export function ring(g, cx, cy, r, width, stroke) {
   }
 }
 // wedge-shaped rays around a center (path only: call g.fill()). a0/a1 limit the sweep (radians).
-export function sunRays(g, cx, cy, r0, r1, n = 12, duty = 0.5, a0 = 0, a1 = TAU) {
+export function sunRays(
+  g,
+  cx,
+  cy,
+  r0,
+  r1,
+  n = 12,
+  duty = 0.5,
+  a0 = 0,
+  a1 = TAU,
+) {
   g.beginPath();
   const step = (a1 - a0) / n;
   for (let i = 0; i < n; i++) {
     const a = a0 + i * step,
       b = a + step * duty;
     g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
-    g.lineTo(cx + Math.cos(a - step * 0.06) * r1, cy + Math.sin(a - step * 0.06) * r1);
-    g.lineTo(cx + Math.cos(b + step * 0.06) * r1, cy + Math.sin(b + step * 0.06) * r1);
+    g.lineTo(
+      cx + Math.cos(a - step * 0.06) * r1,
+      cy + Math.sin(a - step * 0.06) * r1,
+    );
+    g.lineTo(
+      cx + Math.cos(b + step * 0.06) * r1,
+      cy + Math.sin(b + step * 0.06) * r1,
+    );
     g.lineTo(cx + Math.cos(b) * r0, cy + Math.sin(b) * r0);
     g.closePath();
   }
@@ -46,7 +62,10 @@ export function spikes(g, cx, cy, r0, r1, n = 16, a0 = 0, a1 = TAU) {
   for (let i = 0; i < n; i++) {
     const a = a0 + i * step;
     g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
-    g.lineTo(cx + Math.cos(a + step / 2) * r1, cy + Math.sin(a + step / 2) * r1);
+    g.lineTo(
+      cx + Math.cos(a + step / 2) * r1,
+      cy + Math.sin(a + step / 2) * r1,
+    );
     g.lineTo(cx + Math.cos(a + step) * r0, cy + Math.sin(a + step) * r0);
     g.closePath();
   }
@@ -89,9 +108,23 @@ export function leaf(g, x0, y0, x1, y1, w, bias = 0.4) {
 export function drop(g, cx, cy, r) {
   g.beginPath();
   g.moveTo(cx, cy - r * 1.55);
-  g.bezierCurveTo(cx + r * 0.2, cy - r * 0.9, cx + r, cy - r * 0.35, cx + r, cy + r * 0.25);
+  g.bezierCurveTo(
+    cx + r * 0.2,
+    cy - r * 0.9,
+    cx + r,
+    cy - r * 0.35,
+    cx + r,
+    cy + r * 0.25,
+  );
   g.arc(cx, cy + r * 0.25, r, 0, Math.PI);
-  g.bezierCurveTo(cx - r, cy - r * 0.35, cx - r * 0.2, cy - r * 0.9, cx, cy - r * 1.55);
+  g.bezierCurveTo(
+    cx - r,
+    cy - r * 0.35,
+    cx - r * 0.2,
+    cy - r * 0.9,
+    cx,
+    cy - r * 1.55,
+  );
   g.closePath();
 }
 // a flame, point up
@@ -122,15 +155,36 @@ export function flame(g, cx, cy, r) {
     cx - r * 0.4,
     cy - r * 0.8,
   );
-  g.bezierCurveTo(cx - r * 0.1, cy - r * 0.55, cx - r * 0.05, cy - r * 1.0, cx, cy - r * 1.5);
+  g.bezierCurveTo(
+    cx - r * 0.1,
+    cy - r * 0.55,
+    cx - r * 0.05,
+    cy - r * 1.0,
+    cx,
+    cy - r * 1.5,
+  );
   g.closePath();
 }
 // a heart
 export function heart(g, cx, cy, r) {
   g.beginPath();
   g.moveTo(cx, cy + r);
-  g.bezierCurveTo(cx - r * 1.6, cy - r * 0.1, cx - r * 0.8, cy - r * 1.3, cx, cy - r * 0.45);
-  g.bezierCurveTo(cx + r * 0.8, cy - r * 1.3, cx + r * 1.6, cy - r * 0.1, cx, cy + r);
+  g.bezierCurveTo(
+    cx - r * 1.6,
+    cy - r * 0.1,
+    cx - r * 0.8,
+    cy - r * 1.3,
+    cx,
+    cy - r * 0.45,
+  );
+  g.bezierCurveTo(
+    cx + r * 0.8,
+    cy - r * 1.3,
+    cx + r * 1.6,
+    cy - r * 0.1,
+    cx,
+    cy + r,
+  );
   g.closePath();
 }
 // a lightning bolt in a box of height h centered at cx, cy
@@ -177,7 +231,8 @@ export function palm(g, bx, by, h, lean = 0.18, fronds = 7, spread = 0.52) {
       a = Math.PI * (1.08 - t * 1.16),
       L = h * spread * (0.82 + 0.18 * Math.sin(t * Math.PI));
     const ex = tx + Math.cos(a) * L,
-      ey = ty - Math.sin(a) * L * 0.55 + L * 0.34 * Math.abs(Math.cos(a)) ** 1.5;
+      ey =
+        ty - Math.sin(a) * L * 0.55 + L * 0.34 * Math.abs(Math.cos(a)) ** 1.5;
     const cx = tx + Math.cos(a) * L * 0.5,
       cy = ty - Math.sin(a) * L * 0.75 - L * 0.12;
     g.beginPath();
@@ -242,7 +297,11 @@ export function monogram(
     g.font = font(fontRole, size * 0.62, opts.font || {});
     const m2 = g.measureText('H').actualBoundingBoxAscent;
     L.forEach((ch, i) =>
-      g.fillText(ch, cx, cy - (L.length - 1) * m2 * 0.55 + i * m2 * 1.1 + m2 / 2),
+      g.fillText(
+        ch,
+        cx,
+        cy - (L.length - 1) * m2 * 0.55 + i * m2 * 1.1 + m2 / 2,
+      ),
     );
   } else if (style === 'mirror') {
     const w = g.measureText(L[0]).width;
@@ -277,7 +336,15 @@ export function laurel(g, cx, cy, r, leaves = 9, sweep = 2.3) {
       const x = cx + Math.cos(a) * r,
         y = cy + Math.sin(a) * r;
       const ta = a + s * 1.15;
-      leaf(g, x, y, x + Math.cos(ta) * r * 0.3, y + Math.sin(ta) * r * 0.3, r * 0.085, 0.5);
+      leaf(
+        g,
+        x,
+        y,
+        x + Math.cos(ta) * r * 0.3,
+        y + Math.sin(ta) * r * 0.3,
+        r * 0.085,
+        0.5,
+      );
       g.fill();
     }
 }
@@ -402,7 +469,12 @@ export function wing(g, x, y, w, h, feathers = 4) {
     g.beginPath();
     g.moveTo(x, yy);
     g.quadraticCurveTo(x + ww * 0.6, yy - h * 0.35, x + ww, yy - h * 0.1);
-    g.quadraticCurveTo(x + ww * 0.6, yy + h * 0.1, x, yy + (h / feathers) * 0.9);
+    g.quadraticCurveTo(
+      x + ww * 0.6,
+      yy + h * 0.1,
+      x,
+      yy + (h / feathers) * 0.9,
+    );
     g.closePath();
     g.fill();
   }

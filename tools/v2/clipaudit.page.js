@@ -61,7 +61,12 @@ function env(game) {
   const QF = R.QueryFilterFlags,
     FIX = QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS;
   const ray = (x, z, top) => {
-    const h = W.castRay(new R.Ray({ x, y: top, z }, { x: 0, y: -1, z: 0 }), 30, true, FIX);
+    const h = W.castRay(
+      new R.Ray({ x, y: top, z }, { x: 0, y: -1, z: 0 }),
+      30,
+      true,
+      FIX,
+    );
     return h ? top - h.timeOfImpact : null;
   };
   return { R, W, T, city, ray };
@@ -105,7 +110,8 @@ function collect(game, A) {
     if (!o.name || !o.name.startsWith('vegField_')) return;
     const kind = o.name.slice(9),
       type = game.vegetation?.types?.[kind] || 'shrub',
-      k = type === 'palm' ? 'vegPalm' : type === 'tree' ? 'vegTree' : 'vegShrub';
+      k =
+        type === 'palm' ? 'vegPalm' : type === 'tree' ? 'vegTree' : 'vegShrub';
     let owner = o.userData?.src || o.parent?.name || 'scene';
     o.traverse((im) => {
       if (!im.isInstancedMesh) return;
@@ -168,7 +174,12 @@ function buildingsIn(game, A) {
       if (!tile) continue;
       for (const b of tile.buildings || []) {
         if (!b.rings || !b.rings[0] || b.part) continue;
-        out.push({ ring: b.rings[0], h: b.h || 6, id: b.id, src: 'map building' });
+        out.push({
+          ring: b.rings[0],
+          h: b.h || 6,
+          id: b.id,
+          src: 'map building',
+        });
       }
     }
   return out;
@@ -178,7 +189,8 @@ const pip = (r, x, z) => {
   for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
     const [xi, zi] = r[i],
       [xj, zj] = r[j];
-    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c;
+    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi)
+      c = !c;
   }
   return c;
 };
@@ -348,7 +360,13 @@ export async function auditArea(game, A, opts = {}) {
     if (!it.hard || it.y > 1.5) continue; // roof props / deck lamps
     for (const b of blds) {
       const [a0, a1, c0, c1] = b.bb;
-      if (it.x < a0 - it.r || it.x > a1 + it.r || it.z < c0 - it.r || it.z > c1 + it.r) continue;
+      if (
+        it.x < a0 - it.r ||
+        it.x > a1 + it.r ||
+        it.z < c0 - it.r ||
+        it.z > c1 + it.r
+      )
+        continue;
       const inside = pip(b.ring, it.x, it.z),
         d = ringD(b.ring, it.x, it.z);
       if (inside || d < it.r - EPS) {
@@ -403,10 +421,19 @@ export async function auditArea(game, A, opts = {}) {
       }
     if (!near) continue;
     for (let i = 0; i < e.pts.length - 1; i++)
-      segs.push([e.pts[i][0], e.pts[i][1], e.pts[i + 1][0], e.pts[i + 1][1], e.width / 2, e.kind]);
+      segs.push([
+        e.pts[i][0],
+        e.pts[i][1],
+        e.pts[i + 1][0],
+        e.pts[i + 1][1],
+        e.width / 2,
+        e.kind,
+      ]);
   }
   const nodes = (rg.nodes || []).filter(
-    (n) => (n.edges || []).length >= 3 && (n.x - A.x) ** 2 + (n.z - A.z) ** 2 < (A.r + 50) ** 2,
+    (n) =>
+      (n.edges || []).length >= 3 &&
+      (n.x - A.x) ** 2 + (n.z - A.z) ** 2 < (A.r + 50) ** 2,
   );
   const el = city.elevated;
   for (const it of items) {
@@ -415,9 +442,13 @@ export async function auditArea(game, A, opts = {}) {
     for (const s of segs) {
       const d = segD(it.x, it.z, s[0], s[1], s[2], s[3]),
         gap = d - s[4];
-      if (gap < it.r - 0.05 && (!worst || gap < worst.gap)) worst = { gap, kind: s[5] };
+      if (gap < it.r - 0.05 && (!worst || gap < worst.gap))
+        worst = { gap, kind: s[5] };
     }
-    if (worst && !(it.kind === 'vegShrub' || it.kind === 'blob' || it.kind === 'flower')) {
+    if (
+      worst &&
+      !(it.kind === 'vegShrub' || it.kind === 'blob' || it.kind === 'flower')
+    ) {
       res.road.push({
         x: +it.x.toFixed(2),
         y: +it.y.toFixed(2),
@@ -530,7 +561,12 @@ function zfight(game, A) {
     return false;
   };
   game.scene.traverse((o) => {
-    if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || !o.geometry?.attributes?.position)
+    if (
+      !o.isMesh ||
+      o.isInstancedMesh ||
+      o.isSkinnedMesh ||
+      !o.geometry?.attributes?.position
+    )
       return;
     const g = o.geometry;
     if (!g.boundingBox) g.computeBoundingBox();
@@ -555,8 +591,9 @@ function zfight(game, A) {
     m = Array.isArray(m) ? m[0] : m;
     if (!m) return '0';
     return (
-      (m.polygonOffset ? m.polygonOffsetFactor + '/' + m.polygonOffsetUnits : '0') +
-      (m.transparent && !m.depthWrite ? 'T' : '')
+      (m.polygonOffset
+        ? m.polygonOffsetFactor + '/' + m.polygonOffsetUnits
+        : '0') + (m.transparent && !m.depthWrite ? 'T' : '')
     );
   };
   let tris = 0;
@@ -575,11 +612,16 @@ function zfight(game, A) {
       I = g.index,
       nT = I ? I.count / 3 : P.count / 3,
       mw = o.matrixWorld;
-    const groups = g.groups && g.groups.length && Array.isArray(o.material) ? g.groups : null;
+    const groups =
+      g.groups && g.groups.length && Array.isArray(o.material)
+        ? g.groups
+        : null;
     const matAt = (f) => {
-      if (!groups) return Array.isArray(o.material) ? o.material[0] : o.material;
+      if (!groups)
+        return Array.isArray(o.material) ? o.material[0] : o.material;
       for (const gr of groups)
-        if (f * 3 >= gr.start && f * 3 < gr.start + gr.count) return o.material[gr.materialIndex];
+        if (f * 3 >= gr.start && f * 3 < gr.start + gr.count)
+          return o.material[gr.materialIndex];
       return o.material[0];
     };
     for (let f = 0; f < nT; f++) {
@@ -597,15 +639,18 @@ function zfight(game, A) {
       n.divideScalar(L);
       if (Math.abs(n.y) < 0.97) continue; // up-facing (or down-facing double-sided) flat surfaces only
       if (n.y < 0 && va.y < 0.5) continue; // undersides at ground level are never seen
-      if (LOT && LM && LM.hidden && LM.hidden(Math.round(LOT.getX(ia)))) continue; // house lot hidden in the merged mesh (its full build shows)
+      if (LOT && LM && LM.hidden && LM.hidden(Math.round(LOT.getX(ia))))
+        continue; // house lot hidden in the merged mesh (its full build shows)
       const x0 = Math.min(va.x, vb.x, vc.x),
         x1 = Math.max(va.x, vb.x, vc.x),
         z0 = Math.min(va.z, vb.z, vc.z),
         z1 = Math.max(va.z, vb.z, vc.z);
-      if (x1 < A.x - A.r || x0 > A.x + A.r || z1 < A.z - A.r || z0 > A.z + A.r) continue;
+      if (x1 < A.x - A.r || x0 > A.x + A.r || z1 < A.z - A.r || z0 > A.z + A.r)
+        continue;
       if ((x1 - x0) * (z1 - z0) > 40000) continue; // map-scale planes (sea, land base): not a layer that can fight locally
       const m = matAt(f);
-      if (!m || m.visible === false || (m.transparent && m.opacity < 0.05)) continue;
+      if (!m || m.visible === false || (m.transparent && m.opacity < 0.05))
+        continue;
       tris++;
       const CA = g.attributes.color;
       const col = CA
@@ -621,8 +666,10 @@ function zfight(game, A) {
           const px = (gx + 0.5) * CELL,
             pz = (gz + 0.5) * CELL;
           if ((px - A.x) ** 2 + (pz - A.z) ** 2 > A.r * A.r) continue;
-          const l1 = ((vb.z - vc.z) * (px - vc.x) + (vc.x - vb.x) * (pz - vc.z)) / det,
-            l2 = ((vc.z - va.z) * (px - vc.x) + (va.x - vc.x) * (pz - vc.z)) / det,
+          const l1 =
+              ((vb.z - vc.z) * (px - vc.x) + (vc.x - vb.x) * (pz - vc.z)) / det,
+            l2 =
+              ((vc.z - va.z) * (px - vc.x) + (va.x - vc.x) * (pz - vc.z)) / det,
             l3 = 1 - l1 - l2;
           if (l1 < 1e-4 || l2 < 1e-4 || l3 < 1e-4) continue;
           const y = l1 * va.y + l2 * vb.y + l3 * vc.y,
@@ -645,8 +692,14 @@ function zfight(game, A) {
       if (c[i + 3] < 0 || !/^(markings|junction)$/.test(mk || '')) continue;
       let below = -Infinity;
       for (let j = 0; j < c.length; j += 7)
-        if (j !== i && c[j + 3] > 0 && c[j] < c[i] - 0.001 && c[j] > below) below = c[j];
-      if (below > -Infinity && c[i] - below > 0.1 && c[i] - below < 12 && floatDecal.length < 300) {
+        if (j !== i && c[j + 3] > 0 && c[j] < c[i] - 0.001 && c[j] > below)
+          below = c[j];
+      if (
+        below > -Infinity &&
+        c[i] - below > 0.1 &&
+        c[i] - below < 12 &&
+        floatDecal.length < 300
+      ) {
         const [gx, gz] = k.split(',').map(Number);
         floatDecal.push({
           x: (gx + 0.5) * CELL,
@@ -670,9 +723,17 @@ function zfight(game, A) {
         if (c[i + 1] === c[j + 1] && c[i + 2] === c[j + 2]) continue;
         raw++;
         if (c[i + 4] !== c[j + 4] && c[i + 5] !== c[j + 5]) continue; // different depth bias: resolved by polygon offset
-        if (c[i + 5] === c[j + 5] && c[i + 6] === c[j + 6] && Math.abs(c[i] - c[j]) < 0.001)
+        if (
+          c[i + 5] === c[j + 5] &&
+          c[i + 6] === c[j + 6] &&
+          Math.abs(c[i] - c[j]) < 0.001
+        )
           continue; // identical surface (same material, color, height): draws the same either way
-        if (c[i + 5] === c[j + 5] && Math.abs(c[i] - c[j]) < 1e-5 && c[i + 1] === c[j + 1]) {
+        if (
+          c[i + 5] === c[j + 5] &&
+          Math.abs(c[i] - c[j]) < 1e-5 &&
+          c[i + 1] === c[j + 1]
+        ) {
           /* exact duplicate in the same mesh and material: still a fight when colors differ */
         }
         hit = [i, j];
@@ -685,7 +746,8 @@ function zfight(game, A) {
       mB = meshes[c[j + 1]];
     const nm = (o) => {
       const a = [];
-      for (let p = o; p && p !== game.scene && a.length < 3; p = p.parent) a.push(p.name || p.type);
+      for (let p = o; p && p !== game.scene && a.length < 3; p = p.parent)
+        a.push(p.name || p.type);
       return a.join('<');
     };
     const pair = [
@@ -723,7 +785,8 @@ function barricades(game, A, E) {
   if (!gm) return out;
   const posts = [];
   game.city.root.traverse((o) => {
-    if (!o.isMesh || o.material !== gm || o.name === 'string-light-cables') return;
+    if (!o.isMesh || o.material !== gm || o.name === 'string-light-cables')
+      return;
     const P = o.geometry.attributes.position;
     if (!P) return;
     const v = new T.Vector3();
@@ -748,7 +811,8 @@ function barricades(game, A, E) {
       if (y1 - y0 > 0.6 && y1 - y0 < 0.9 && x1 - x0 < 0.2 && z1 - z0 < 0.2) {
         const x = (x0 + x1) / 2,
           z = (z0 + z1) / 2;
-        if ((x - A.x) ** 2 + (z - A.z) ** 2 < A.r * A.r) posts.push({ x, z, y0 });
+        if ((x - A.x) ** 2 + (z - A.z) ** 2 < A.r * A.r)
+          posts.push({ x, z, y0 });
       }
     }
   });
@@ -763,7 +827,10 @@ function barricades(game, A, E) {
     for (let q = 0; q < run.length; q++) {
       const a = posts[run[q]];
       for (let j = 0; j < posts.length; j++)
-        if (!used.has(j) && Math.hypot(posts[j].x - a.x, posts[j].z - a.z) < 2.6) {
+        if (
+          !used.has(j) &&
+          Math.hypot(posts[j].x - a.x, posts[j].z - a.z) < 2.6
+        ) {
           used.add(j);
           run.push(j);
         }
@@ -826,7 +893,10 @@ function barricades(game, A, E) {
   for (let i = 0; i < ends.length; i++)
     for (let j = i + 1; j < ends.length; j++) {
       if (ends[i][1] === ends[j][1]) continue;
-      const d = Math.hypot(ends[i][0].x - ends[j][0].x, ends[i][0].z - ends[j][0].z);
+      const d = Math.hypot(
+        ends[i][0].x - ends[j][0].x,
+        ends[i][0].z - ends[j][0].z,
+      );
       if (d < 12)
         out.push({
           x: +ends[i][0].x.toFixed(2),
@@ -861,7 +931,9 @@ export async function flapScan(game, A, frames = 45) {
   const roots = [
     game.city.root,
     ...game.scene.children.filter((c) =>
-      /^(dressing|houses|towns|keys|nicoHouse|setpiece|sign)/i.test(c.name || ''),
+      /^(dressing|houses|towns|keys|nicoHouse|setpiece|sign)/i.test(
+        c.name || '',
+      ),
     ),
   ];
   for (const root of roots)
@@ -885,7 +957,8 @@ export async function flapScan(game, A, frames = 45) {
   for (const [o, , lo, hi] of objs)
     if (hi - lo > 0.02) {
       const a = [];
-      for (let p = o; p && p !== game.scene && a.length < 4; p = p.parent) a.push(p.name || p.type);
+      for (let p = o; p && p !== game.scene && a.length < 4; p = p.parent)
+        a.push(p.name || p.type);
       o.getWorldPosition(v);
       out.push({
         x: +v.x.toFixed(2),

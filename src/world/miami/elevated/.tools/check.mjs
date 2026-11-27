@@ -5,7 +5,8 @@ const SP =
 const require = createRequire(SP + 'hl/node_modules/');
 const puppeteer = require('puppeteer-core');
 const browser = await puppeteer.launch({
-  executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  executablePath:
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   headless: 'new',
   pipe: true,
   userDataDir: fs.mkdtempSync(SP + 'chrome-chk-'),
@@ -35,7 +36,9 @@ await page.waitForFunction('window.game && game.city && window.__elevated', {
 });
 await new Promise((r) => setTimeout(r, 15000));
 console.log(
-  await page.evaluate(() => JSON.stringify({ dead: game.physicsDead || null, map: game.mapName })),
+  await page.evaluate(() =>
+    JSON.stringify({ dead: game.physicsDead || null, map: game.mapName }),
+  ),
 );
 console.log([...new Set(errs)].slice(0, 15).join('\n'));
 await browser.close();

@@ -18,7 +18,9 @@ await withBrowser({ width: 800, height: 450, maxSeconds: 1200 }, async (b) => {
   await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 600);
   await startGame(b);
   for (const [x, z] of PTS) {
-    await b.eval(`(() => { game.teleport(${x} + 2, undefined, ${z} + 2); return 1; })()`);
+    await b.eval(
+      `(() => { game.teleport(${x} + 2, undefined, ${z} + 2); return 1; })()`,
+    );
     await b.sleep(25000);
     console.log(
       await b.eval(`JSON.stringify((() => { const R = game.RAPIER, W = game.world; let best = null;

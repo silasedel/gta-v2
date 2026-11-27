@@ -22,7 +22,13 @@ import { rng, hashSeed } from '../model/rng.js';
 import { LAZY, afterReady } from '../../core/loadMode.js';
 import { EXTRA_ENGINES, solveEngineForce } from './perf.js';
 
-const BASE = (import.meta.env?.BASE_URL || '/') + 'assets/vehicles/cars/';
+// ?carsdir=<name> loads the fleet from assets/vehicles/<name>/ (A/B shots against an older export); default cars
+const CARS_DIR =
+  (typeof location !== 'undefined' &&
+    /[?&]carsdir=([a-z0-9_]+)/.exec(location.search)?.[1]) ||
+  'cars';
+const BASE =
+  (import.meta.env?.BASE_URL || '/') + 'assets/vehicles/' + CARS_DIR + '/';
 // engine profiles (same numbers as catalog.js E)
 const E = {
   i3: {
@@ -193,7 +199,9 @@ export async function initFleet(cat, opts = {}) {
   const { CAR_TYPES, MODELS, CLASSES, ALL_KEYS } = cat;
   let index = {};
   try {
-    index = await (await fetch(BASE + 'index.json', { cache: 'no-cache' })).json();
+    index = await (
+      await fetch(BASE + 'index.json', { cache: 'no-cache' })
+    ).json();
   } catch (e) {
     console.warn('[cars] no library index', e);
   }
@@ -228,7 +236,8 @@ export async function initFleet(cat, opts = {}) {
       rare: !!e.rare,
       library: true,
     };
-    if (spec.t100) spec.engine = solveEngineForce(spec, MODELS[e.key], spec.t100);
+    if (spec.t100)
+      spec.engine = solveEngineForce(spec, MODELS[e.key], spec.t100);
     if (!ALL_KEYS.includes(e.key)) ALL_KEYS.push(e.key);
     keys.push(e.key);
   }
@@ -302,7 +311,8 @@ export async function initFleet(cat, opts = {}) {
         !bootSet.includes(fileKey(x)) &&
         !FLEET_BY_KEY[x].service,
     );
-    if (k && bootSet.length < (opts.bootCount ?? (LAZY ? 4 : 12))) bootSet.push(fileKey(k));
+    if (k && bootSet.length < (opts.bootCount ?? (LAZY ? 4 : 12)))
+      bootSet.push(fileKey(k));
   }
   const t0 = performance.now();
   await Promise.race([
@@ -339,7 +349,8 @@ export async function initFleet(cat, opts = {}) {
     let k = pick(cls, rnd);
     if (k) return k;
     for (const c of NEAR[cls] || []) if ((k = pick(c, rnd))) return k;
-    for (const c of ['sedan', 'suv', 'compact']) if ((k = pick(c, rnd))) return k;
+    for (const c of ['sedan', 'suv', 'compact'])
+      if ((k = pick(c, rnd))) return k;
     return null;
   }
   function resolve(key, rnd = Math.random) {
@@ -347,7 +358,9 @@ export async function initFleet(cat, opts = {}) {
       return loadedIn(key) ? key : pickNear(FLEET_BY_KEY[key].cls, rnd) || key;
     const a = ALIAS[key];
     if (a) {
-      const list = (Array.isArray(a) ? a : [a]).filter((k) => CAR_TYPES[k]?.glb && loadedIn(k));
+      const list = (Array.isArray(a) ? a : [a]).filter(
+        (k) => CAR_TYPES[k]?.glb && loadedIn(k),
+      );
       if (list.length) return list[(rnd() * list.length) | 0];
     }
     const cls = CAR_TYPES[key]?.cls;
@@ -365,8 +378,8 @@ export async function initFleet(cat, opts = {}) {
     // exotics seen in district traffic roll a supercar palette (the hand-placed one keeps its factory color: placements pass it)
     if (e.lux && e.cls !== 'suv') {
       const X = [
-        0xb3121b, 0xffc21a, 0xff5a1f, 0x101214, 0xeeeeea, 0xa9aeb4, 0x1d3f8f, 0x2f8f3a, 0x5a6470,
-        0x8fbf2a,
+        0xb3121b, 0xffc21a, 0xff5a1f, 0x101214, 0xeeeeea, 0xa9aeb4, 0x1d3f8f,
+        0x2f8f3a, 0x5a6470, 0x8fbf2a,
       ];
       L.color = X[(r() * X.length) | 0];
     } else if (e.palette) L.color = t.palette[(r() * t.palette.length) | 0];
@@ -378,7 +391,12 @@ export async function initFleet(cat, opts = {}) {
     // no lower-body two-tone on library models; black roofs on a few modern cars only
     if (
       L.twoTone &&
-      (L.twoTone.y != null || t.classic || t.convertible || e.service || e.police || r() < 0.6)
+      (L.twoTone.y != null ||
+        t.classic ||
+        t.convertible ||
+        e.service ||
+        e.police ||
+        r() < 0.6)
     )
       L.twoTone = null;
     if (e.livery === 'police') L.twoTone = null;

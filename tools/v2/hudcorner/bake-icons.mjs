@@ -11,9 +11,14 @@ await withBrowser({ width: 1400, height: 900, maxSeconds: 900 }, async (b) => {
   await b.waitFor('window.bakeDone === true', 600);
   const res = JSON.parse(await b.eval('JSON.stringify(window.bake)'));
   const idxPath = `${OUT}/index.json`;
-  const idx = fs.existsSync(idxPath) ? JSON.parse(fs.readFileSync(idxPath, 'utf8')) : {};
+  const idx = fs.existsSync(idxPath)
+    ? JSON.parse(fs.readFileSync(idxPath, 'utf8'))
+    : {};
   for (const [id, r] of Object.entries(res)) {
-    fs.writeFileSync(`${OUT}/${id}.png`, Buffer.from(r.url.split(',')[1], 'base64'));
+    fs.writeFileSync(
+      `${OUT}/${id}.png`,
+      Buffer.from(r.url.split(',')[1], 'base64'),
+    );
     idx[id] = { w: Math.round(r.w), h: Math.round(r.h) };
   }
   fs.writeFileSync(idxPath, JSON.stringify(idx, null, 1));

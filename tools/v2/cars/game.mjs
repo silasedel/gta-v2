@@ -46,10 +46,17 @@ const PROBE = `(() => {
   return JSON.stringify(out);
 })()`;
 await withBrowser(
-  { width: +(o.w || 1600), height: +(o.h || 900), maxSeconds: +(o.max || 1100) },
+  {
+    width: +(o.w || 1600),
+    height: +(o.h || 900),
+    maxSeconds: +(o.max || 1100),
+  },
   async (b) => {
     await b.goto('http://127.0.0.1:5200/?mute' + (o.q || ''));
-    await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      480,
+    );
     if (!(await startGame(b))) console.log('WARN: title did not close');
     await b.eval(
       `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; if (!window.__cbCss) { window.__cbCss = document.createElement('style'); window.__cbCss.textContent = 'body > *:not(canvas) { visibility: hidden !important; }'; document.head.appendChild(window.__cbCss); } return 1; })()`,
@@ -65,7 +72,8 @@ await withBrowser(
         if (q < 3) break;
         await b.sleep(1000);
       }
-      if (s.eval) console.log(id, 'eval', await b.eval(`(() => { ${s.eval} })()`));
+      if (s.eval)
+        console.log(id, 'eval', await b.eval(`(() => { ${s.eval} })()`));
       if (s.eye)
         await b.eval(
           `(() => { const s = ${JSON.stringify(s)}; game.cameraOverride = (dt, cam) => { cam.position.fromArray(s.eye); cam.lookAt(s.look[0], s.look[1], s.look[2]); return true; }; return 1; })()`,
@@ -95,10 +103,15 @@ await withBrowser(
       );
     }
     if (b.errors.length) {
-      rep.errors = [...new Set(b.errors)].filter((e) => !/favicon/.test(e)).slice(0, 30);
+      rep.errors = [...new Set(b.errors)]
+        .filter((e) => !/favicon/.test(e))
+        .slice(0, 30);
       console.log('ERRORS', rep.errors.join('\n'));
     }
   },
 );
 fs.mkdirSync('docs/v2/reports', { recursive: true });
-fs.writeFileSync(`docs/v2/reports/cars-${SET}.json`, JSON.stringify(rep, null, 1));
+fs.writeFileSync(
+  `docs/v2/reports/cars-${SET}.json`,
+  JSON.stringify(rep, null, 1),
+);

@@ -17,8 +17,16 @@ for c in cast:
            'a2': os.path.exists(os.path.join(out, pid + '_a2.webp')), 'skirt': m.get('skirt', False)}
     cp = os.path.join(mdir, pid + '_cols.json')
     if os.path.exists(cp): row['cols'] = json.load(open(cp))
-    for k in ('look', 'gait', 'build'):   # look = look class for district casting (src/npc/people/casting.js)
+    # look = look class for district casting (src/npc/people/casting.js); jiggle = per-person { chest, glutes }
+    # override of the soft-tissue factors (src/npc/people/softFactors.js)
+    for k in ('look', 'gait', 'build', 'jiggle', 'tags'):
         if k in c: row[k] = c[k]
     people.append(row)
+# rows written by other tools (e.g. p63s, the transit guard re-skin from tools/v2/metro/guard_skin.py) are kept
+ip = os.path.join(out, 'index.json')
+if os.path.exists(ip):
+    have = set(r['id'] for r in people)
+    castIds = set(('p%02d' % c['n']) if 'n' in c else ('c%02d' % c['char']) for c in cast)
+    people += [r for r in json.load(open(ip)).get('people', []) if r['id'] not in have and r['id'] not in castIds]
 json.dump({'version': 1, 'people': people}, open(os.path.join(out, 'index.json'), 'w'), indent=1)
 print('index', len(people), 'people')

@@ -71,9 +71,14 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 900 }, async (b) => {
         await b.eval('(window.__hideCars(), 1)');
         await b.sleep(2500);
         await b.eval('(window.__hideCars(), 1)');
-        await b.screenshot(`${OUT}/markers_${which}_${name}${far ? '_far' : ''}.jpg`);
+        await b.screenshot(
+          `${OUT}/markers_${which}_${name}${far ? '_far' : ''}.jpg`,
+        );
       }
     }
   }
-  console.log('errors', b.errors.filter((e) => !/favicon/.test(e)).slice(0, 10));
+  console.log(
+    'errors',
+    b.errors.filter((e) => !/favicon/.test(e)).slice(0, 10),
+  );
 });

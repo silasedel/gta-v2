@@ -27,7 +27,8 @@ function endHeight(e, atA) {
 function check(a, b, maxRatio = 3) {
   const r = R.route(a, b, {});
   const crow = Math.hypot(a.x - b.x, a.z - b.z);
-  if (!r) return { ok: false, why: 'no route', crowKm: +(crow / 1000).toFixed(2) };
+  if (!r)
+    return { ok: false, why: 'no route', crowKm: +(crow / 1000).toFixed(2) };
   const ev = R.evaluate(r.arcs, r.startS, r.endS, undefined);
   const problems = [];
   let prev = null;
@@ -55,7 +56,10 @@ function check(a, b, maxRatio = 3) {
       for (let i = 1; i < e.pts.length; i++) {
         const p0 = e.pts[i - 1],
           p1 = e.pts[i];
-        const d = Math.hypot((p1.x ?? p1[0]) - (p0.x ?? p0[0]), (p1.z ?? p1[1]) - (p0.z ?? p0[1]));
+        const d = Math.hypot(
+          (p1.x ?? p1[0]) - (p0.x ?? p0[0]),
+          (p1.z ?? p1[1]) - (p0.z ?? p0[1]),
+        );
         if (d < 30 && Math.abs(e.y[i] - e.y[i - 1]) > 2.5) {
           problems.push({
             kind: 'wall',

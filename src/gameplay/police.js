@@ -39,6 +39,14 @@ import { createLowLevel } from './police/lowlevel.js';
 import { createComms } from './police/comms.js';
 import { createArrest } from './police/arrest.js';
 import { buildSwatGear } from './police/models.js';
+import {
+  createMilitary,
+  makeSoldierChar,
+  MILITARY_OLIVE,
+} from './police/military.js';
+import { createRespawn } from './police/respawn.js';
+import { createRagdollSystem } from '../npc/ragdoll.js';
+import { addBaton } from '../npc/dutyBelt.js';
 
 const POOL = 12;
 // Officers are individuals: each has a name, a rank and traits that change how they see, run, shoot and deal (docs/gameplay/police_tuning.md).
@@ -111,10 +119,19 @@ function styleUniform(char) {
 }
 function makeCap() {
   const g = new THREE.Group();
-  const mat = new THREE.MeshStandardMaterial({ color: 0x141c30, roughness: 0.6 });
-  const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.115, 0.08, 14), mat);
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0x141c30,
+    roughness: 0.6,
+  });
+  const crown = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.105, 0.115, 0.08, 14),
+    mat,
+  );
   crown.position.y = 0.04;
-  const top = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.105, 0.03, 14), mat);
+  const top = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.125, 0.105, 0.03, 14),
+    mat,
+  );
   top.position.y = 0.09;
   const visor = new THREE.Mesh(
     new THREE.BoxGeometry(0.16, 0.012, 0.08),
@@ -155,7 +172,8 @@ export function createPolice(game, G) {
     response = null,
     lowlevel = null,
     comms = null,
-    arrest = null;
+    arrest = null,
+    military = null;
 
   // ---------------- pool of foot cops
   function makeUnit(i) {
@@ -165,7 +183,11 @@ export function createPolice(game, G) {
         'createCharacter',
         () =>
           game.npc?.createCop?.({ seed: 7700 + i * 131 + k * 17 }) ||
-          createCharacter(game, { variant: 'ped', outfit: 'cop', seed: 7700 + i * 131 + k * 17 }),
+          createCharacter(game, {
+            variant: 'ped',
+            outfit: 'cop',
+            seed: 7700 + i * 131 + k * 17,
+          }),
         null,
       );
       if (!char || char.base !== 'female' || k === 3) break;
@@ -174,10 +196,15 @@ export function createPolice(game, G) {
     const nativeUniform = typeof char.setCopGear === 'function';
     if (nativeUniform) tryCall('copGear', () => char.setCopGear(true));
     else styleUniform(char);
+    addBaton(char); // the user's side-handle baton on the duty belt (src/npc/dutyBelt.js)
     char.root.visible = false;
     scene.add(char.root);
     const body = world.createRigidBody(
-      RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(0, -80 - i * 3, 0),
+      RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(
+        0,
+        -80 - i * 3,
+        0,
+      ),
     );
     const collider = world.createCollider(
       RAPIER.ColliderDesc.capsule(0.6, 0.28).setFriction(0.5),
@@ -199,6 +226,10 @@ export function createPolice(game, G) {
     const gunKey = 'pistol';
     const u = {
       char,
+      copChar: char,
+      milChar: null,
+      military: false,
+      rag: null,
       body,
       collider,
       kcc,
@@ -248,6 +279,7 @@ export function createPolice(game, G) {
 
   // the user's police people (src/npc/people, game.npc.createCop) replace the pool's older bodies as they load
   function upgradeCopModel(u, pos) {
+    if (u.char !== u.copChar) useChar(u, u.copChar);
     if (u.char?.human?.person || !game.npc?.createCop) return;
     const c = tryCall(
       'createCop',
@@ -263,9 +295,11 @@ export function createPolice(game, G) {
     scene.remove(old.root);
     tryCall('dispose', () => old.dispose?.());
     tryCall('copGear', () => c.setCopGear?.(true));
+    addBaton(c);
     c.root.visible = false;
     scene.add(c.root);
     u.char = c;
+    u.copChar = c;
     u.head = findBone(c.root, /Head$/i);
     u.hand = findBone(c.root, /RightHand$/i);
     u.arm = findBone(c.root, /RightArm$/i);
@@ -275,8 +309,11 @@ export function createPolice(game, G) {
   function spawnCop(pos, heading = 0, car = null, o = {}) {
     const u = units.find((x) => !x.active);
     if (!u) return null;
-    upgradeCopModel(u, pos);
-    u.swat = !!o.swat || (G.wanted?.level || 0) >= 5;
+    const soldier =
+      !!o.military && slowLog('soldier', () => dressSoldier(u, pos));
+    if (!soldier) slowLog('cop model', () => upgradeCopModel(u, pos));
+    u.military = soldier;
+    u.swat = !soldier && (!!o.swat || (G.wanted?.level || 0) >= 5);
     setSwatGear(u, u.swat);
     u.cuffing = false;
     u.taseCd = rand(0.5, 1.5);
@@ -310,34 +347,17 @@ export function createPolice(game, G) {
     const lv = G.wanted?.level || 0,
       r = Math.random();
     const nOut = car ? car.cops.length : 0;
-    u.role = u.swat
-      ? r < 0.55
-        ? 'flank'
-        : 'push'
-      : car && nOut < 2
-        ? 'cover'
-        : lv >= 3 && r < 0.5
+    u.role =
+      u.swat || u.military
+        ? r < 0.55
           ? 'flank'
-          : 'push';
-    const key = u.swat
-      ? r < 0.6
-        ? 'carbine'
-        : r < 0.85
-          ? 'rifle'
-          : 'shotgun'
-      : lv >= 4
-        ? r < 0.45
-          ? 'rifle'
-          : r < 0.75
-            ? 'carbine'
-            : 'shotgun'
-        : lv >= 3
-          ? r < 0.3
-            ? 'shotgun'
-            : r < 0.45
-              ? 'smg'
-              : 'pistol'
-          : 'pistol';
+          : 'push'
+        : car && nOut < 2
+          ? 'cover'
+          : lv >= 3 && r < 0.5
+            ? 'flank'
+            : 'push';
+    const key = pickGun(u, lv, r);
     if (u.gunKey !== key) {
       const vis = u.gun.visible;
       scene.remove(u.gun);
@@ -349,10 +369,52 @@ export function createPolice(game, G) {
     u.body.setTranslation({ x: pos.x, y: pos.y + 0.9, z: pos.z }, true);
     u.collider.setEnabled(true);
     u.char.root.visible = true;
-    u.cap.visible = !u.cap.userData.native;
+    u.cap.visible = !u.cap.userData.native && !u.military;
     u.gun.visible = true;
     u.char.root.position.copy(pos);
+    if (u.military) {
+      u.health = 150;
+      tactics.soldiers++;
+    }
     return u;
+  }
+  // armament scales with heat: soldiers carry rifles, SWAT carbines, patrol pistols until 3 stars
+  function pickGun(u, lv, r) {
+    if (u.military) return r < 0.7 ? 'rifle' : 'carbine';
+    if (u.swat) {
+      if (r < 0.6) return 'carbine';
+      return r < 0.85 ? 'rifle' : 'shotgun';
+    }
+    if (lv >= 4) {
+      if (r < 0.45) return 'rifle';
+      return r < 0.75 ? 'carbine' : 'shotgun';
+    }
+    if (lv >= 3) {
+      if (r < 0.3) return 'shotgun';
+      return r < 0.45 ? 'smg' : 'pistol';
+    }
+    return 'pistol';
+  }
+  // swap the figure a pooled unit wears (its patrol officer or its soldier); the old one is hidden, not disposed
+  function useChar(u, ch) {
+    if (!ch || u.char === ch) return;
+    u.char.root.visible = false;
+    u.char = ch;
+    if (!ch.root.parent) scene.add(ch.root);
+    u.head = findBone(ch.root, /Head$/i);
+    u.hand = findBone(ch.root, /RightHand$/i);
+    u.arm = findBone(ch.root, /RightArm$/i);
+  }
+  // a soldier of the user's military people (src/npc/people, places 'military'), made once per pooled unit
+  function dressSoldier(u, pos) {
+    if (!u.milChar) {
+      u.milChar = tryCall('soldier', () => makeSoldierChar(game, pos), null);
+      if (!u.milChar) return false;
+      u.milChar.root.visible = false;
+      scene.add(u.milChar.root);
+    }
+    useChar(u, u.milChar);
+    return true;
   }
   // SWAT: helmet on the head bone, plate carrier on the chest (models.js buildSwatGear); patrol officers keep their caps
   let gearProto = null;
@@ -361,7 +423,9 @@ export function createPolice(game, G) {
       gearProto ||= tryCall('swat gear', () => buildSwatGear(THREE), null);
       if (!gearProto) return;
       const head = u.head,
-        chest = findBone(u.char.root, /Spine2$/i) || findBone(u.char.root, /Spine1$/i);
+        chest =
+          findBone(u.char.root, /Spine2$/i) ||
+          findBone(u.char.root, /Spine1$/i);
       if (!head) return;
       const hm = gearProto.helmet.clone();
       head.add(hm);
@@ -393,6 +457,10 @@ export function createPolice(game, G) {
     }
   }
   function despawnCop(u) {
+    if (u.rag) {
+      tryCall('rag.remove', () => copRag?.remove(u.rag));
+      u.rag = null;
+    }
     u.active = false;
     u.cuffing = false;
     u.dead = false;
@@ -409,11 +477,18 @@ export function createPolice(game, G) {
   }
   function damageCop(u, amount, dir, kind = 'bullet', point = null, info = {}) {
     if (!u.active || u.dead) return;
+    // QA Nov 22: who did it. Only damage the player (his shots, blows, car, explosions) caused counts against him;
+    // callers pass info.byPlayer = false for anything else (a blast he did not set off, a police car, a train)
+    const byPlayer = !COP_BLAME || info.byPlayer !== false;
+    u.lastHit = { byPlayer, kind, t: game.clock.elapsed };
     u.health -= amount;
-    G.combatT = 0;
-    G.copAggroT = game.clock.elapsed;
+    if (byPlayer) {
+      G.combatT = 0;
+      G.copAggroT = game.clock.elapsed;
+    }
     const pt = point || _v.set(u.pos.x, u.pos.y + 1.2, u.pos.z).clone();
-    const zone = info.zone || (point && point.y - u.pos.y > 1.45 ? 'head' : 'torso');
+    const zone =
+      info.zone || (point && point.y - u.pos.y > 1.45 ? 'head' : 'torso');
     game.emit?.('hit', {
       target: 'ped',
       object: u,
@@ -421,7 +496,7 @@ export function createPolice(game, G) {
       normal: dir ? dir.clone().negate() : new THREE.Vector3(0, 1, 0),
       damage: amount,
       kind,
-      byPlayer: true,
+      byPlayer,
       zone,
       limb: info.limb,
       strength: info.strength ?? Math.min(1, amount / 100),
@@ -429,7 +504,13 @@ export function createPolice(game, G) {
     });
     u.staggerT = Math.max(
       u.staggerT || 0,
-      kind === 'bullet' ? (zone === 'leg' ? 0.6 : 0.25) : info.heavy ? 0.8 : 0.4,
+      kind === 'bullet'
+        ? zone === 'leg'
+          ? 0.6
+          : 0.25
+        : info.heavy
+          ? 0.8
+          : 0.4,
     );
     sfx(game, kind === 'bullet' ? 'bullet_hit_flesh' : 'punch_hit', u.pos, 0.8);
     if (u.health <= 0) {
@@ -438,28 +519,90 @@ export function createPolice(game, G) {
       u.health = 0;
       u.collider.setEnabled(false);
       u.gun.visible = false;
-      G.reportCrime?.('cop_murder', u.pos.clone(), u);
+      copRagdoll(u, dir, kind, info);
+      if (byPlayer) G.reportCrime?.('cop_murder', u.pos.clone(), u);
       // drop weapon + ammo
       tryCall('drop', () =>
-        G.pickups?.spawn?.(u.gunKey || 'pistol', u.pos.clone().setY(u.pos.y + 0.05), {
-          temp: true,
-          life: 45,
-          ammo: u.gunKey === 'shotgun' ? 8 : u.gunKey === 'pistol' ? 15 : 30,
-        }),
+        G.pickups?.spawn?.(
+          u.gunKey || 'pistol',
+          u.pos.clone().setY(u.pos.y + 0.05),
+          {
+            temp: true,
+            life: 45,
+            ammo: u.gunKey === 'shotgun' ? 8 : u.gunKey === 'pistol' ? 15 : 30,
+          },
+        ),
       );
-    } else {
+    } else if (byPlayer) {
       G.reportCrime?.(
         kind === 'bullet' || kind === 'explosion' ? 'cop_shot' : 'cop_assault',
         u.pos.clone(),
         u,
       );
-      if (dir) {
-        u.knock = dir
-          .clone()
-          .setY(0)
-          .multiplyScalar(kind === 'bullet' ? 0.8 : 2.2);
-      }
     }
+    if (!u.dead && dir) {
+      u.knock = dir
+        .clone()
+        .setY(0)
+        .multiplyScalar(kind === 'bullet' ? 0.8 : 2.2);
+    }
+  }
+  const COP_BLAME =
+    typeof location === 'undefined' || !/[?&]copblame=0/.test(location.search);
+
+  // dead officers fall as ragdolls (the shared active-ragdoll system of the peds, own small pool)
+  let copRag = null;
+  function copRagdoll(u, dir, kind, info = {}) {
+    if (!copRag)
+      copRag = tryCall('copRag', () => createRagdollSystem(game, 4), null);
+    if (!copRag || u.rag || !u.char?.getBone) return;
+    const d = dir ? _rd.set(dir.x, 0, dir.z) : _rd.set(0, 0, 0);
+    if (d.lengthSq() > 1e-6) d.normalize();
+    const car = kind === 'car';
+    const kmh = info.kmh || 0;
+    const v = car
+      ? Math.min(16, kmh / 3.6) * 0.8
+      : kind === 'explosion'
+        ? 5
+        : 0.6;
+    const I = car ? v * 6 : kind === 'explosion' ? 120 : 14;
+    u.char.root.position.copy(u.pos);
+    u.char.root.rotation.y = u.heading;
+    u.char.root.updateMatrixWorld(true);
+    u.rag = tryCall(
+      'rag.start',
+      () =>
+        copRag.start(u.char, {
+          vel: { x: d.x * v, y: car ? Math.min(3.2, kmh / 22) : 0, z: d.z * v },
+          spin: car ? Math.min(3, kmh / 20) : 0,
+          hit: {
+            impulse: new THREE.Vector3(d.x * I, I * 0.1, d.z * I),
+            point: new THREE.Vector3(u.pos.x, u.pos.y + 1, u.pos.z),
+          },
+          kind,
+          strength: car ? Math.min(1, kmh / 60) : 0.7,
+          lethal: true,
+        }),
+      null,
+    );
+  }
+  const _rd = new THREE.Vector3();
+  // a car hit an officer (vehicles.js hitPeds, the player's car only): knocked flat above ~30 km/h, thrown aside below
+  function carHitCop(u, v, kmh, dir) {
+    if (!u.active || u.dead) return;
+    const now = game.clock.elapsed;
+    if (u.carHitT && now - u.carHitT < 1.2) return;
+    u.carHitT = now;
+    const lethal = kmh > 30;
+    damageCop(u, lethal ? 999 : kmh * 2.2, dir, 'car', null, {
+      heavy: true,
+      kmh,
+    });
+    if (!u.dead && dir)
+      u.knock = dir
+        .clone()
+        .setY(0)
+        .multiplyScalar(3 + kmh * 0.12);
   }
 
   // ---------------- player damage
@@ -480,7 +623,9 @@ export function createPolice(game, G) {
   // ---------------- per-cop AI
   const QF = RAPIER.QueryFilterFlags;
   function copShoot(u, target, dist, from = null) {
-    if (arrest?.holdFire?.() && game.clock.elapsed - (G.lastShotT ?? -99) > 3) return; // hands up / stunned / being cuffed: nobody fires
+    if (api.nonLethal) return; // tasers and tackles only (see the per-cop AI)
+    if (arrest?.holdFire?.() && game.clock.elapsed - (G.lastShotT ?? -99) > 3)
+      return; // hands up / stunned / being cuffed: nobody fires
     const muzzle = from
       ? _a.copy(from)
       : u.gun.userData.muzzle
@@ -489,7 +634,8 @@ export function createPolice(game, G) {
     const inCar = !!P.state.inVehicle;
     const lvl = G.wanted.level;
     let p = clamp(
-      (0.48 - dist * 0.011 - (P.state.speed || 0) * 0.04 + lvl * 0.04) * (u?.aim || 1),
+      (0.48 - dist * 0.011 - (P.state.speed || 0) * 0.04 + lvl * 0.04) *
+        (u?.aim || 1),
       0.06,
       0.7,
     );
@@ -503,7 +649,10 @@ export function createPolice(game, G) {
     }
     G.tracer?.(muzzle, end);
     tryCall('fx.muzzle', () =>
-      game.fx?.muzzleFlash?.(muzzle.clone(), end.clone().sub(muzzle).normalize()),
+      game.fx?.muzzleFlash?.(
+        muzzle.clone(),
+        end.clone().sub(muzzle).normalize(),
+      ),
     );
     sfx(game, u?.gunKey || 'pistol', muzzle, 0.85);
     if (hitP) {
@@ -526,7 +675,11 @@ export function createPolice(game, G) {
     } else if (!inCar) {
       tryCall('fx.impact', () =>
         game.fx?.bulletImpact?.(
-          new THREE.Vector3(end.x, Math.max(0.02, end.y < 0.4 ? 0.02 : end.y), end.z),
+          new THREE.Vector3(
+            end.x,
+            Math.max(0.02, end.y < 0.4 ? 0.02 : end.y),
+            end.z,
+          ),
           new THREE.Vector3(0, 1, 0),
           game.surfaceAt?.(end.x, end.z),
         ),
@@ -535,15 +688,18 @@ export function createPolice(game, G) {
   }
 
   // ---- wall-aware steering for foot units (r3-people2)
-  const NAV_OLD = typeof location !== 'undefined' && /[?&]copnav=old/.test(location.search);
+  const NAV_OLD =
+    typeof location !== 'undefined' && /[?&]copnav=old/.test(location.search);
   const _cr = new RAPIER.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 1 });
-  const STATIC_ONLY = QF.EXCLUDE_DYNAMIC | (QF.EXCLUDE_KINEMATIC || 0) | QF.EXCLUDE_SENSORS;
+  const STATIC_ONLY =
+    QF.EXCLUDE_DYNAMIC | (QF.EXCLUDE_KINEMATIC || 0) | QF.EXCLUDE_SENSORS;
   function blockedDir(u, dx, dz, L) {
     try {
       for (const h of [0.45, 1.2]) {
         _cr.origin = { x: u.pos.x, y: u.pos.y + h, z: u.pos.z };
         _cr.dir = { x: dx, y: 0, z: dz };
-        if (world.castRay(_cr, L, true, STATIC_ONLY, undefined, u.collider)) return true;
+        if (world.castRay(_cr, L, true, STATIC_ONLY, undefined, u.collider))
+          return true;
       }
     } catch (e) {
       /* fall through to the raster */
@@ -551,7 +707,8 @@ export function createPolice(game, G) {
     try {
       // building footprints from the map raster (works where colliders are not built yet)
       for (let k = 1.2; k <= L; k += 1.2)
-        if (game.surfaceAt?.(u.pos.x + dx * k, u.pos.z + dz * k) === 'building') return true;
+        if (game.surfaceAt?.(u.pos.x + dx * k, u.pos.z + dz * k) === 'building')
+          return true;
     } catch (e) {
       /* ignore */
     }
@@ -562,7 +719,8 @@ export function createPolice(game, G) {
     u.steerT = (u.steerT || 0) - dt;
     // committed detour direction: keep it for a moment so the officer does not flicker at a corner
     if (u.steerT > 0 && u.steerDir) {
-      if (!blockedDir(u, u.steerDir[0], u.steerDir[1], L * 0.8)) return u.steerDir;
+      if (!blockedDir(u, u.steerDir[0], u.steerDir[1], L * 0.8))
+        return u.steerDir;
       u.steerT = 0;
     }
     u.steerCd = (u.steerCd || 0) - dt;
@@ -662,7 +820,8 @@ export function createPolice(game, G) {
         u.sideT = rand(0.8, 1.6);
         u.stuckT = 0;
         u.avoidSide = -(u.avoidSide || 1);
-        u.stuckN = (game.clock.elapsed - (u.stuckN0 || -99) > 6 ? 0 : u.stuckN || 0) + 1;
+        u.stuckN =
+          (game.clock.elapsed - (u.stuckN0 || -99) > 6 ? 0 : u.stuckN || 0) + 1;
         u.stuckN0 = game.clock.elapsed;
         if (u.stuckN >= 3 && u.mode !== 'chase') u.wander = null;
       }
@@ -681,7 +840,10 @@ export function createPolice(game, G) {
       const dx = Math.sin(u.heading),
         dz = Math.cos(u.heading);
       const lo = world.castRay(
-        new RAPIER.Ray({ x: u.pos.x, y: u.pos.y + 0.45, z: u.pos.z }, { x: dx, y: 0, z: dz }),
+        new RAPIER.Ray(
+          { x: u.pos.x, y: u.pos.y + 0.45, z: u.pos.z },
+          { x: dx, y: 0, z: dz },
+        ),
         1.1,
         true,
         QF.EXCLUDE_SENSORS,
@@ -690,7 +852,10 @@ export function createPolice(game, G) {
       );
       if (!lo) return false;
       const hi = world.castRay(
-        new RAPIER.Ray({ x: u.pos.x, y: u.pos.y + 1.45, z: u.pos.z }, { x: dx, y: 0, z: dz }),
+        new RAPIER.Ray(
+          { x: u.pos.x, y: u.pos.y + 1.45, z: u.pos.z },
+          { x: dx, y: 0, z: dz },
+        ),
         1.6,
         true,
         QF.EXCLUDE_SENSORS,
@@ -714,9 +879,70 @@ export function createPolice(game, G) {
       if (!ped.pos || ped.dead || ped.active === false || ped.isCop) continue;
       const t = ((ped.pos.x - ax) * bx + (ped.pos.z - az) * bz) / l2;
       if (t < 0.05 || t > 1.1) continue;
-      if (Math.hypot(ax + bx * t - ped.pos.x, az + bz * t - ped.pos.z) < wid) return false;
+      if (Math.hypot(ax + bx * t - ped.pos.x, az + bz * t - ped.pos.z) < wid)
+        return false;
     }
+    // QA Nov 22: a car between the officer and the suspect (a stopped civilian car, a cruiser) blocks the shot;
+    // tracers went straight through car bodies. The suspect's own car is the target, not a blocker.
+    if (CAR_BLOCKS && carInLine(u, tgt)) return false;
     return true;
+  }
+  const CAR_BLOCKS =
+    typeof location === 'undefined' || !/[?&]copcarlos=0/.test(location.search);
+  const FAST_FIRST =
+    typeof location === 'undefined' || !/[?&]copfirst=0/.test(location.search);
+  const NAV_NEAR =
+    typeof location === 'undefined' ||
+    !/[?&]copnavnear=0/.test(location.search);
+  const STOP_SHORT =
+    typeof location === 'undefined' ||
+    !/[?&]copstopshort=0/.test(location.search);
+  const _carSet = new Set();
+  let _carSetT = -1;
+  const _lf = new RAPIER.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 1 });
+  function carInLine(u, tgt) {
+    const ox = u.pos.x,
+      oy = u.pos.y + 1.35,
+      oz = u.pos.z,
+      dx = tgt.x - ox,
+      dy = tgt.y - oy,
+      dz = tgt.z - oz,
+      d = Math.hypot(dx, dy, dz);
+    if (d < 1.5) return false;
+    const own = P.state.inVehicle ? P.state.vehicle?.body : null;
+    try {
+      _lf.origin.x = ox;
+      _lf.origin.y = oy;
+      _lf.origin.z = oz;
+      _lf.dir.x = dx / d;
+      _lf.dir.y = dy / d;
+      _lf.dir.z = dz / d;
+      // cars only (traffic cars are kinematic, parked and chased ones dynamic): their body handles, once a frame
+      const now = game.clock.elapsed;
+      if (_carSetT !== now) {
+        _carSetT = now;
+        _carSet.clear();
+        for (const v of V()?.list || [])
+          if (v.body && vAlive(game, v)) _carSet.add(v.body.handle);
+      }
+      if (own) _carSet.delete(own.handle);
+      const h = world.castRay(
+        _lf,
+        d - 0.6,
+        true,
+        QF.EXCLUDE_FIXED | QF.EXCLUDE_SENSORS,
+        undefined,
+        u.collider,
+        undefined,
+        (col) => {
+          const b = col.parent();
+          return !!b && _carSet.has(b.handle);
+        },
+      );
+      return !!h;
+    } catch (e) {
+      return false;
+    }
   }
   // line of sight with one reused ray (static world only: buildings, bridges, walls; cars do not block)
   const _los = new RAPIER.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 1 });
@@ -753,7 +979,11 @@ export function createPolice(game, G) {
     const side = u === c.cops[0] ? 1 : -1,
       px = (-dz / l) * side,
       pz = (dx / l) * side;
-    return _cv.set(t.x + (dx / l) * 2.3 + px * 1.3, t.y, t.z + (dz / l) * 2.3 + pz * 1.3);
+    return _cv.set(
+      t.x + (dx / l) * 2.3 + px * 1.3,
+      t.y,
+      t.z + (dz / l) * 2.3 + pz * 1.3,
+    );
   }
   const NO_ARREST = {
     holdFire: () => false,
@@ -772,7 +1002,8 @@ export function createPolice(game, G) {
     if (u.staggerT > 0) u.staggerT -= dt;
     if (u.dead) {
       u.deadT += dt;
-      if (u.deadT > 20 || (u.deadT > 6 && distXZ(u.pos, pp) > 60)) despawnCop(u);
+      if (u.deadT > 20 || (u.deadT > 6 && distXZ(u.pos, pp) > 60))
+        despawnCop(u);
       return;
     }
     const tgt = _v.set(pp.x, pp.y + 1.3, pp.z);
@@ -800,7 +1031,11 @@ export function createPolice(game, G) {
       // stand down: walk off then vanish
       u.mode = 'leave';
       if (!u.wander)
-        u.wander = new THREE.Vector3(u.pos.x + rand(-40, 40), 0, u.pos.z + rand(-40, 40));
+        u.wander = new THREE.Vector3(
+          u.pos.x + rand(-40, 40),
+          0,
+          u.pos.z + rand(-40, 40),
+        );
       gx = u.wander.x - u.pos.x;
       gz = u.wander.z - u.pos.z;
       speed = 1.4;
@@ -815,7 +1050,9 @@ export function createPolice(game, G) {
       gz = pp.z - u.pos.z;
       const hold = A.holdFire();
       const armed = !!G.playerArmedRecently?.();
-      const lethal = !hold && (lvl >= 3 || armed); // 1-2 stars: only an armed suspect gets shot at
+      // 1-2 stars: only an armed suspect gets shot at; a story scene can take the guns away (api.nonLethal: the
+      // robbery flashback, where they tase and tackle her)
+      const lethal = !hold && !api.nonLethal && (lvl >= 3 || armed);
       // a stopped driver at low stars: walk to his door (arrest.js pulls him out)
       if (P.state.inVehicle && A.doorPoint && lvl <= 2 && !armed) {
         gx = A.doorPoint.x - u.pos.x;
@@ -829,9 +1066,20 @@ export function createPolice(game, G) {
       } else if (hold || !lethal) {
         // close in: surrendered / stunned suspects get cuffed, runners get chased and tased, fighters get hit
         const cuffable = A.surrendered || A.stunT > 0;
+        // a suspect running away is run down (police/tackle.js dives at him), not walked after
+        const runner = !cuffable && !hold && (P.state.speed || 0) > 3.2;
         speed =
-          (dist > 7 ? 6.2 : dist > 2.2 ? (cuffable || hold ? 2.4 : 3.6) : dist > 1.1 ? 1.2 : 0) *
-          (dist > 2.2 && !hold ? u.fit : 1);
+          (dist > 7
+            ? 6.2
+            : dist > 2.2
+              ? cuffable || hold
+                ? 2.4
+                : runner
+                  ? 5.8
+                  : 3.6
+              : dist > 1.1
+                ? 1.2
+                : 0) * (dist > 2.2 && !hold ? u.fit : 1);
         if (!hold && !P.state.inVehicle) A.tryTase(u, dist);
         u.punchCd -= dt;
         if (
@@ -897,13 +1145,23 @@ export function createPolice(game, G) {
             gz = pp.z - u.pos.z;
           }
         }
-        if (u.sees && dist < (u.gunKey === 'rifle' || u.gunKey === 'carbine' ? 55 : 38)) {
+        if (
+          u.sees &&
+          dist < (u.gunKey === 'rifle' || u.gunKey === 'carbine' ? 55 : 38)
+        ) {
           if (u.fireCd <= dt && !lineClear(u, tgt)) u.fireCd = 0.4; // bystander in the line of fire: hold
           u.fireCd -= dt * (speed > 3 ? 0.6 : 1); // slower, less accurate fire while running
           if (u.fireCd <= 0) {
-            const auto = u.gunKey === 'rifle' || u.gunKey === 'smg' || u.gunKey === 'carbine';
+            const auto =
+              u.gunKey === 'rifle' ||
+              u.gunKey === 'smg' ||
+              u.gunKey === 'carbine';
             u.fireCd =
-              (auto ? rand(0.25, 0.45) : u.gunKey === 'shotgun' ? rand(1.1, 1.6) : rand(0.7, 1.5)) -
+              (auto
+                ? rand(0.25, 0.45)
+                : u.gunKey === 'shotgun'
+                  ? rand(1.1, 1.6)
+                  : rand(0.7, 1.5)) -
               lvl * 0.05;
             copShoot(u, tgt, dist + (speed > 3 ? 8 : 0));
           }
@@ -937,7 +1195,11 @@ export function createPolice(game, G) {
       // search: sweep the area around the last known position (closest corners first), never straight at the hidden player
       u.mode = 'search';
       const c = W.searchCenter || W.lastSeen;
-      if (!u.wander || distXZ(u.pos, u.wander) < 3 || (u.wanderT = (u.wanderT || 0) + dt) > 25) {
+      if (
+        !u.wander ||
+        distXZ(u.pos, u.wander) < 3 ||
+        (u.wanderT = (u.wanderT || 0) + dt) > 25
+      ) {
         const r = Math.max(10, Math.min(120, (W.searchRadius || 50) * 0.6));
         const a = Math.random() * Math.PI * 2,
           rr = Math.sqrt(Math.random()) * r;
@@ -973,6 +1235,11 @@ export function createPolice(game, G) {
   function visualUnit(u, dt) {
     if (!u.active) return;
     const c = u.char;
+    if (u.rag) {
+      const pt = tryCall('rag.pelvis', () => copRag?.pelvisPos(u.rag), null);
+      if (pt) u.pos.set(pt.x, pt.y - 0.9, pt.z);
+      return;
+    }
     c.root.position.copy(u.pos);
     c.root.rotation.y = u.heading;
     const near = distXZ(u.pos, P.position) < 90;
@@ -1012,7 +1279,12 @@ export function createPolice(game, G) {
       !u.dead &&
       !tryCall(
         'cop.hold',
-        () => holdWeapon(u.gun, c.root, { aim: aimAt, dt, time: game.clock.elapsed }),
+        () =>
+          holdWeapon(u.gun, c.root, {
+            aim: aimAt,
+            dt,
+            time: game.clock.elapsed,
+          }),
         false,
       )
     ) {
@@ -1020,7 +1292,12 @@ export function createPolice(game, G) {
       u.gun.position.copy(_a);
       if (u.mode === 'chase' && G.wanted.level >= 2 && u.sees) {
         if (u.arm && distXZ(u.pos, P.position) > 2) {
-          aimArm(u.arm, u.hand, _b.set(P.position.x, P.position.y + 1.2, P.position.z), 1);
+          aimArm(
+            u.arm,
+            u.hand,
+            _b.set(P.position.x, P.position.y + 1.2, P.position.z),
+            1,
+          );
           u.hand.getWorldPosition(_a);
           u.gun.position.copy(_a);
         }
@@ -1028,7 +1305,12 @@ export function createPolice(game, G) {
         const dx = pp.x - _a.x,
           dy = pp.y + 1.2 - _a.y,
           dz = pp.z - _a.z;
-        u.gun.rotation.set(-Math.atan2(dy, Math.hypot(dx, dz)), Math.atan2(dx, dz), 0, 'YXZ');
+        u.gun.rotation.set(
+          -Math.atan2(dy, Math.hypot(dx, dz)),
+          Math.atan2(dx, dz),
+          0,
+          'YXZ',
+        );
       } else u.gun.rotation.set(1.2, u.heading, 0, 'YXZ');
     }
   }
@@ -1039,7 +1321,8 @@ export function createPolice(game, G) {
     const v = c.v;
     tryCall('setChaseTarget', () => v.setChaseTarget?.(null));
     for (const u of c.cops.slice()) {
-      if (!u.dead && (distXZ(u.pos, P.position) > 50 || G.wanted.level === 0)) despawnCop(u);
+      if (!u.dead && (distXZ(u.pos, P.position) > 50 || G.wanted.level === 0))
+        despawnCop(u);
       else u.car = null;
     }
     const i = cars.indexOf(c);
@@ -1053,7 +1336,10 @@ export function createPolice(game, G) {
   const spare = []; // spawned cars we couldn't remove: reuse them
   function placeCar(v, pos, heading) {
     try {
-      const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), heading);
+      const q = new THREE.Quaternion().setFromAxisAngle(
+        new THREE.Vector3(0, 1, 0),
+        heading,
+      );
       v.body.setTranslation(
         { x: pos.x, y: (pos.y || 0) + (v.groundOff || 0.6) + 0.1, z: pos.z },
         true,
@@ -1072,17 +1358,22 @@ export function createPolice(game, G) {
     const old = v.driverChar,
       root = old?.root || v.driver;
     if (!root || !root.parent) return;
+    const at = root.getWorldPosition?.(new THREE.Vector3());
     const ch = tryCall(
       'cop driver',
       () =>
-        game.npc?.createCop?.({
+        (v.military && makeSoldierChar(game, at)) ||
+        game.npc?.createCop?.({ seed: driverSeed++, pos: at }) ||
+        createCharacter(game, {
+          variant: 'ped',
+          outfit: 'cop',
           seed: driverSeed++,
-          pos: root.getWorldPosition?.(new THREE.Vector3()),
-        }) || createCharacter(game, { variant: 'ped', outfit: 'cop', seed: driverSeed++ }),
+        }),
       null,
     );
     if (!ch?.root) return;
     tryCall('copGear', () => ch.setCopGear?.(true));
+    addBaton(ch);
     ch.root.position.copy(root.position);
     ch.root.quaternion.copy(root.quaternion);
     ch.root.scale.copy(root.scale);
@@ -1094,9 +1385,12 @@ export function createPolice(game, G) {
     // seated on the car's measured seat anchor by the shared seat solver (src/npc/seat.js); people differ in height
     tryCall('seat cop', () => {
       const a = v.seatAnchor?.(0);
-      if (a && seatMod?.seatCharacter) seatMod.seatCharacter(ch, a, { role: 'driver', vehicle: v });
+      if (a && seatMod?.seatCharacter)
+        seatMod.seatCharacter(ch, a, { role: 'driver', vehicle: v });
     });
-    tryCall('drv pose', () => ch.update?.(0.5, { driving: true, speed: 0, grounded: true }));
+    tryCall('drv pose', () =>
+      ch.update?.(0.5, { driving: true, speed: 0, grounded: true }),
+    );
     v.driver = ch.root;
     v.driverChar = ch;
     v._gpCopDriver = true;
@@ -1106,18 +1400,31 @@ export function createPolice(game, G) {
   function spawnPoliceCar(pos, heading, ai = true, kind = null) {
     const vs = V(),
       lvl = G.wanted?.level || 0;
-    const key =
-      kind === 'swat' ? 'van' : kind || (lvl >= 3 && Math.random() < 0.4 ? 'police_suv' : 'police');
+    const mil = kind === 'military';
+    const key = mil
+      ? military?.vehicleKey() || 'police_suv'
+      : kind === 'swat'
+        ? 'van'
+        : kind || (lvl >= 3 && Math.random() < 0.4 ? 'police_suv' : 'police');
     let v = null;
     if (key === 'police' && spare.length) {
       v = spare.pop();
       if (!placeCar(v, pos, heading)) v = null;
     }
+    const opts = mil
+      ? { ai, police: false, color: MILITARY_OLIVE }
+      : { ai, police: true };
     if (!v && vs?.spawn)
-      v = tryCall('vehicles.spawn', () => vs.spawn(key, pos, heading, { ai, police: true }), null);
+      v = slowLog('spawn ' + key, () => vs.spawn(key, pos, heading, opts));
     if (!v) return null;
     v.police = true;
+    v.military = mil;
     v.owner = 'police';
+    if (mil) {
+      tactics.military++;
+      seatCopDriver(v);
+      return v;
+    }
     if (kind === 'swat') {
       v.swat = true;
       tryCall('swat paint', () => law.sense?.repaint?.(v, 0x15181c));
@@ -1132,15 +1439,36 @@ export function createPolice(game, G) {
     const W = G.wanted,
       pp = P.position;
     const known =
-      o.near || (W.seen ? pp : W.evading && W.searchCenter ? W.searchCenter : W.lastSeen);
-    const r = dispatchPoint(known, (W.level || 0) >= 3 ? cars.length % 3 : 0);
+      o.near ||
+      (W.seen ? pp : W.evading && W.searchCenter ? W.searchCenter : W.lastSeen);
+    const r =
+      o.at || dispatchPoint(known, (W.level || 0) >= 3 ? cars.length % 3 : 0);
     if (!r) return null;
-    const v = spawnPoliceCar(r.position, r.heading, true, o.swat ? 'swat' : null);
+    const kind = o.military ? 'military' : o.swat ? 'swat' : null;
+    const v = spawnPoliceCar(r.position, r.heading, true, kind);
     if (!v) return null;
-    const c = { v, deployed: false, cops: [], mine: true, t: 0, swat: !!o.swat, role: null };
+    const c = {
+      v,
+      deployed: false,
+      cops: [],
+      mine: true,
+      t: 0,
+      swat: !!o.swat,
+      military: !!o.military,
+      role: null,
+    };
     cars.push(c);
     return c;
   }
+  // the response window: for RESPOND_S after the stars go up the units drive at the suspect (see carTick)
+  const RESPOND_S = 30;
+  let respondUntil = -1;
+  game.on?.('wantedChange', (d) => {
+    if ((d?.level || 0) > (d?.before || 0)) {
+      respondUntil = game.clock.elapsed + RESPOND_S;
+      carSpawnCd = Math.min(carSpawnCd, FAST_FIRST && !cars.length ? 0.5 : 1.5);
+    }
+  });
   let carSpawnCd = 2,
     footSpawnCd = 3;
   // Police cars are dispatched from the nearest station: they appear out of sight 170-300 m away on the road route from the
@@ -1153,7 +1481,9 @@ export function createPolice(game, G) {
     // big responses: later units come from the 2nd / 3rd nearest station, so several stations send cars
     const near = k > 0 ? stations.nearest(pp, Math.min(3, k + 1)) : null;
     const stn =
-      k > 0 ? near[Math.min(k, near.length - 1)] || stations.nearest(pp) : stations.nearest(pp);
+      k > 0
+        ? near[Math.min(k, near.length - 1)] || stations.nearest(pp)
+        : stations.nearest(pp);
     law.dispatchStation = stn || null;
     const st = stn
       ? stn.road
@@ -1174,7 +1504,11 @@ export function createPolice(game, G) {
             x: pp.x,
             z: pp.z,
             sx: st.x,
-            path: tryCall('dispatchPath', () => C.findPath(pp.x, pp.z, st.x, st.z), null),
+            path: tryCall(
+              'dispatchPath',
+              () => C.findPath(pp.x, pp.z, st.x, st.z),
+              null,
+            ),
           };
         }
         const path = dispatchCache.path;
@@ -1193,21 +1527,34 @@ export function createPolice(game, G) {
       }
     }
     return (
-      C?.roadPoint(pp, 170 * ms, 280 * ms, { avoidView: true, inView: iv, tries: 24 }) ||
-      pointNear(game, pp, 160, 260, 'road', true)
+      C?.roadPoint(pp, 170 * ms, 280 * ms, {
+        avoidView: true,
+        inView: iv,
+        tries: 24,
+      }) || pointNear(game, pp, 160, 260, 'road', true)
     );
   }
   // road-graph navigation: A* to the goal, follow waypoints, go direct when close
   function navTarget(c, t, goal, dt) {
     const C = G.city;
     const dGoal = distXZ(t, goal);
-    if (
-      !C ||
-      !C.graph ||
-      dGoal < 70 ||
-      (dGoal < 120 &&
-        hasLOS(game, _a.set(t.x, t.y + 1, t.z), _b.set(goal.x, (goal.y || 0) + 1, goal.z)))
-    ) {
+    // QA Nov 22: within 70 m the car drove straight at the goal and stalled behind a block (~38 m out every time).
+    // Now it goes straight only when it can see the goal (checked every 0.4 s) or is very close; otherwise it takes
+    // the road graph to the nearest road point and the officers get out there (carTick: pathEnd).
+    c.losT = (c.losT ?? 0) - dt;
+    if (c.losT <= 0 || c.losD === undefined || Math.abs(c.losD - dGoal) > 8) {
+      c.losT = 0.4;
+      c.losD = dGoal;
+      c.losOk =
+        dGoal < 120 &&
+        hasLOS(
+          game,
+          _a.set(t.x, t.y + 1, t.z),
+          _b.set(goal.x, (goal.y || 0) + 1, goal.z),
+        );
+    }
+    c.pathEnd = false;
+    if (!C || !C.graph || (NAV_NEAR ? dGoal < 20 : dGoal < 70) || c.losOk) {
       c.path = null;
       return goal;
     }
@@ -1219,7 +1566,11 @@ export function createPolice(game, G) {
       Math.hypot(c.planGoal.x - goal.x, c.planGoal.z - goal.z) > 35
     ) {
       c.replanT = 3;
-      c.path = tryCall('findPath', () => C.findPath(t.x, t.z, goal.x, goal.z), null);
+      c.path = tryCall(
+        'findPath',
+        () => C.findPath(t.x, t.z, goal.x, goal.z),
+        null,
+      );
       c.wp = 0;
       c.planGoal = { x: goal.x, z: goal.z };
       if (c.path) {
@@ -1238,9 +1589,13 @@ export function createPolice(game, G) {
       }
     }
     if (!c.path || !c.path.length) return goal;
-    while (c.wp < c.path.length - 1 && Math.hypot(c.path[c.wp].x - t.x, c.path[c.wp].z - t.z) < 14)
+    while (
+      c.wp < c.path.length - 1 &&
+      Math.hypot(c.path[c.wp].x - t.x, c.path[c.wp].z - t.z) < 14
+    )
       c.wp++;
     (c.navPt ||= new THREE.Vector3()).set(c.path[c.wp].x, 0, c.path[c.wp].z);
+    c.pathEnd = c.wp >= c.path.length - 1;
     return c.navPt;
   }
   // ---- pursuit tactics. Roles per car (index in the pursuit): 0 tails the suspect with a lead, 1 sets up the PIT at 3+
@@ -1254,6 +1609,17 @@ export function createPolice(game, G) {
   let pitCd = 0,
     stopT = 0,
     adoptT = 0;
+  // what the pursuit actually did (the chase test reads it; cheap counters, never reset mid-chase)
+  const tactics = {
+    pit: 0,
+    cutoff: 0,
+    rollingBlock: 0,
+    boxIn: 0,
+    roadblocks: 0,
+    lkpCalls: 0,
+    military: 0,
+    soldiers: 0,
+  };
   function playerCarFrame() {
     const v = P.state.vehicle;
     if (!v?.body) return null;
@@ -1296,7 +1662,10 @@ export function createPolice(game, G) {
       ),
     );
     tryCall('pit2', () =>
-      v.body.applyImpulse({ x: -_pl.x * dir * J * 0.25, y: 0, z: -_pl.z * dir * J * 0.25 }, true),
+      v.body.applyImpulse(
+        { x: -_pl.x * dir * J * 0.25, y: 0, z: -_pl.z * dir * J * 0.25 },
+        true,
+      ),
     );
     sfx(game, 'car_crash', pt, 0.9);
     tryCall('fx', () =>
@@ -1308,9 +1677,96 @@ export function createPolice(game, G) {
     tryCall('dmg', () => pv.damage?.(25, null));
     pv.health = (pv.health ?? 1000) - 25;
     game.emit?.('police:pit', { vehicle: pv, by: v });
+    tactics.pit++;
     pitCd = 7;
     c.pitCd = 9;
     return true;
+  }
+  // cut-off: a point on the road network 60-110 m ahead of the suspect (the next junctions he is heading for). The
+  // cruiser routes there on the road graph (often a parallel street), so it arrives ahead of him instead of behind.
+  function cutoffPoint(c, pv, lv) {
+    const C = G.city;
+    if (!C?.roadAhead) return null;
+    const now = game.clock.elapsed;
+    if (!c.cutPt || now - (c.cutT || -9) > 2.5) {
+      const vl = Math.hypot(lv.x, lv.z) || 1;
+      const dir = { x: lv.x / vl, z: lv.z / vl };
+      const ahead = Math.min(110, 55 + vl * 1.6);
+      const ra = tryCall(
+        'roadAhead',
+        () => C.roadAhead(P.position, dir, ahead),
+        null,
+      );
+      if (!ra) return null;
+      (c.cutPt ||= new THREE.Vector3()).set(ra.x, P.position.y, ra.z);
+      c.cutT = now;
+    }
+    return c.cutPt;
+  }
+  // a cruiser at its cut-off spot (or a rolling block in front of him) stops dead across his path for a few seconds
+  function holdBlock(c, v, secs) {
+    if (c.blockT > 0) return;
+    c.blockT = secs;
+    c.savedAi = v.ai;
+    tryCall('setChaseTarget', () => v.setChaseTarget?.(null));
+    v.ai = null;
+    v.parked = true;
+    tryCall('setControls', () =>
+      v.setControls?.({ throttle: 0, steer: 0, brake: 1, handbrake: true }),
+    );
+  }
+  function releaseBlock(c, v) {
+    c.blockT = 0;
+    if (c.savedAi) v.ai = c.savedAi;
+    c.savedAi = null;
+    v.parked = false;
+    c.cutPt = null;
+    c.path = null;
+  }
+  // per frame for the cut-off and rolling-block cars: is the suspect coming at us? then stop across his line
+  function blockTick(c, v, t, dt) {
+    if (c.blockT > 0) {
+      c.blockT -= dt;
+      const pv = P.state.vehicle;
+      if (!pv || stopT > 1.2) {
+        // he stopped or got out: the normal deploy logic takes it from here
+        releaseBlock(c, v);
+        return false;
+      }
+      const passed =
+        !pv || (t.x - P.position.x) * _pf.x + (t.z - P.position.z) * _pf.z < -6;
+      if (c.blockT <= 0 || passed) releaseBlock(c, v);
+      return true;
+    }
+    const pv = P.state.inVehicle ? P.state.vehicle : null;
+    if (!pv || !G.wanted.seen) return false;
+    const rx = t.x - P.position.x,
+      rz = t.z - P.position.z;
+    const along = rx * _pf.x + rz * _pf.z,
+      side = Math.abs(rx * _pl.x + rz * _pl.z);
+    if (
+      c.role === 'cut' &&
+      c.cutPt &&
+      distXZ(t, c.cutPt) < 14 &&
+      along > 12 &&
+      along < 90
+    ) {
+      // in place ahead of him: block the road
+      holdBlock(c, v, 5);
+      tactics.cutoff++;
+      tryCall('radio', () =>
+        law.radio?.say('cutoff', {
+          street: G.city?.city?.streetNameAt?.(t.x, t.z),
+        }),
+      );
+      return true;
+    }
+    if (c.role === 'box' && along > 4 && along < 22 && side < 3.2) {
+      holdBlock(c, v, 2.2);
+      tactics.rollingBlock++;
+      return true;
+    }
+    return false;
   }
   function carTarget(c, i, t, lvl) {
     const W = G.wanted,
@@ -1331,6 +1787,18 @@ export function createPolice(game, G) {
       );
     }
     const lead = Math.min(1.4, distXZ(t, pp) / 40);
+    if (c.role === 'cut' && lvl >= 2 && ps > 28) {
+      const cut = cutoffPoint(c, pv, lv);
+      if (cut) return cut;
+    }
+    if (c.role === 'box' && lvl >= 4 && ps > 25) {
+      // rolling block: get in front of him in his lane, then brake (carTick) while the tail and PIT cars close behind
+      return _lead.set(
+        pp.x + _pf.x * 14 + lv.x * 0.6,
+        pp.y,
+        pp.z + _pf.z * 14 + lv.z * 0.6,
+      );
+    }
     if (c.role === 'pit' && lvl >= 3 && ps > 30) {
       const side = c.pitSide || (c.pitSide = Math.random() < 0.5 ? -1 : 1),
         L = pv.spec?.L || 4.6;
@@ -1356,21 +1824,62 @@ export function createPolice(game, G) {
       v.setControls?.({ throttle: 0, steer: 0, brake: 1, handbrake: true }),
     );
     const pp = P.position;
-    const ep = v.exitPosition ? v.exitPosition() : new THREE.Vector3(t.x + 2, 0, t.z);
-    const n = c.swat ? 4 : lvl >= 2 ? 2 : 1;
+    const ep = v.exitPosition
+      ? v.exitPosition()
+      : new THREE.Vector3(t.x + 2, 0, t.z);
+    const n = c.swat || c.military ? 4 : lvl >= 2 ? 2 : 1;
     for (let k = 0; k < n; k++) {
       const off = k < 2 ? 0 : (k - 1.5) * 1.4;
-      const p = k % 2 === 0 ? ep.clone() : new THREE.Vector3(2 * t.x - ep.x, ep.y, 2 * t.z - ep.z);
+      const p =
+        k % 2 === 0
+          ? ep.clone()
+          : new THREE.Vector3(2 * t.x - ep.x, ep.y, 2 * t.z - ep.z);
       if (off) {
         p.x += Math.sin(v.heading || 0) * off;
         p.z += Math.cos(v.heading || 0) * off;
       }
       p.y = groundAt(game, p.x, p.z, t.y + 2);
-      const u = spawnCop(p, Math.atan2(pp.x - p.x, pp.z - p.z), c, { swat: c.swat });
+      const u = spawnCop(p, Math.atan2(pp.x - p.x, pp.z - p.z), c, {
+        swat: c.swat,
+        military: c.military,
+      });
       if (u) c.cops.push(u);
     }
     sfx(game, 'door', ep, 0.7);
     if (c.swat) tryCall('radio', () => law.radio?.say('swat'));
+  }
+  // units call in from the last known position: the first car to get there in a search radios it (then the
+  // cordon and the sweep take over); one call per search
+  let lkpKey = '';
+  function lastKnownCall(c, t) {
+    const sc = G.wanted.searchCenter;
+    const key = Math.round(sc.x / 20) + ':' + Math.round(sc.z / 20);
+    if (key === lkpKey || distXZ(t, sc) > 25) return;
+    lkpKey = key;
+    tactics.lkpCalls++;
+    tryCall('radio', () => law.radio?.say('atLastKnown', { pos: sc.clone() }));
+  }
+  // pursuit roles by the car's place in the chase: 0 tails, 1 sets up the PIT (3+), 2 and 5 cut ahead (2+),
+  // 3 is the rolling block in front of him (4+), the rest tail or cut. SWAT vans tail; Humvees tail or cut.
+  function pursuitRole(c, i, lvl) {
+    if (c.swat) return 'tail';
+    if (c.military) return i % 2 ? 'cut' : 'tail';
+    if (i === 0) return 'tail';
+    if (i === 1) return 'pit';
+    if (i === 3 && lvl >= 4) return 'box';
+    return i % 2 === 0 ? 'cut' : 'tail';
+  }
+  // 4+ stars: the passenger shoots out of the window
+  function windowFire(c, t, d, lvl, dt) {
+    const W = G.wanted,
+      pp = P.position;
+    if (lvl < 4 || !W.seen || d > 35 || arrest?.holdFire()) return;
+    c.fireCd = (c.fireCd ?? 1) - dt;
+    if (c.fireCd > 0) return;
+    c.fireCd = rand(1.0, 1.8);
+    const tgt = _b.set(pp.x, pp.y + 1.1, pp.z);
+    const from = _c.set(t.x, t.y + 1.0, t.z).lerp(tgt, 1.6 / Math.max(d, 2));
+    if (los(from, tgt)) copShoot(null, tgt.clone(), d, from.clone());
   }
   function carTick(dt) {
     const W = G.wanted,
@@ -1402,20 +1911,63 @@ export function createPolice(game, G) {
             break;
           }
         if (!mine) {
-          cars.push({ v, deployed: false, cops: [], mine: false, t: 0, role: null });
+          cars.push({
+            v,
+            deployed: false,
+            cops: [],
+            mine: false,
+            t: 0,
+            role: null,
+          });
           seatCopDriver(v);
         }
       }
     }
     carSpawnCd -= dt;
+    const responding = game.clock.elapsed < respondUntil;
     if (lvl > 0 && carSpawnCd <= 0 && cars.length < CAR_TARGET[lvl]) {
-      carSpawnCd = lvl >= 6 ? 2.2 : lvl >= 5 ? 3 : lvl >= 3 ? 4.5 : 6;
-      // reinforcements head for what the police know: the player while seen, otherwise the last-known spot / search area
-      const known = W.seen ? pp : W.evading && W.searchCenter ? W.searchCenter : W.lastSeen;
-      const r = dispatchPoint(known, lvl >= 3 ? cars.length % 3 : 0);
-      if (r && (W.seen || distXZ(r.position, pp) > 140)) {
+      carSpawnCd =
+        lvl >= 6 ? 2.2 : lvl >= 5 ? 3 : lvl >= 3 ? 4.5 : responding ? 3 : 6;
+      // reinforcements head for what the police know: the player while seen or while the call is fresh (callers keep
+      // reporting where he went), otherwise the last-known spot / search area
+      const known =
+        W.seen || responding
+          ? pp
+          : W.evading && W.searchCenter
+            ? W.searchCenter
+            : W.lastSeen;
+      // a fresh call: the nearest patrol responds, out of view on a road 110-190 m away (the station route can put
+      // the first cruiser 400 m out, too far for him to ever be seen)
+      // QA Nov 22: the first car of a fresh call starts nearer (70-130 m, still out of view): at 1 star it took ~28 s
+      const first = FAST_FIRST && responding && cars.length === 0;
+      const r =
+        (responding &&
+          tryCall(
+            'respond point',
+            () =>
+              G.city?.roadPoint(pp, first ? 70 : 110, first ? 130 : 190, {
+                avoidView: true,
+                inView: (q) => inView(game, q),
+                tries: 24,
+              }),
+            null,
+          )) ||
+        dispatchPoint(known, lvl >= 3 ? cars.length % 3 : 0);
+      if (
+        r &&
+        (W.seen ||
+          distXZ(r.position, pp) > (responding ? (first ? 60 : 100) : 140))
+      ) {
         const v = spawnPoliceCar(r.position, r.heading, true);
-        if (v) cars.push({ v, deployed: false, cops: [], mine: true, t: 0, role: null });
+        if (v)
+          cars.push({
+            v,
+            deployed: false,
+            cops: [],
+            mine: true,
+            t: 0,
+            role: null,
+          });
       }
     }
     let idx = 0;
@@ -1432,8 +1984,15 @@ export function createPolice(game, G) {
       const t = v.body.translation();
       const d = distXZ(t, pp);
       if (lvl === 0) {
-        if (v.chaseTarget) tryCall('setChaseTarget', () => v.setChaseTarget?.(null));
-        if ((d > 90 && !inView(game, _a.set(t.x, t.y, t.z))) || d > 200 || c.t > 400) removeCar(c);
+        if (c.blockT > 0) releaseBlock(c, v);
+        if (v.chaseTarget)
+          tryCall('setChaseTarget', () => v.setChaseTarget?.(null));
+        if (
+          (d > 90 && !inView(game, _a.set(t.x, t.y, t.z))) ||
+          d > 200 ||
+          c.t > 400
+        )
+          removeCar(c);
         continue;
       }
       if (d > 260 * (G.city?.mapScale || 1)) {
@@ -1442,11 +2001,20 @@ export function createPolice(game, G) {
       }
       if (!c.deployed) {
         const i = idx++;
-        c.role = c.swat ? 'tail' : i === 1 ? 'pit' : i === 0 ? 'tail' : 'cut';
+        c.role = pursuitRole(c, i, lvl);
+        if (blockTick(c, v, t, dt)) {
+          windowFire(c, t, d, lvl, dt);
+          continue;
+        }
         // cops only home on the player while someone actually sees them; otherwise they drive to the last-known
         // position (grace period), then search the circle once the player is evading
         let target = carTarget(c, i, t, lvl) || W.lastSeen;
-        if (W.evading && W.searchCenter) {
+        if (W.evading && W.searchCenter && responding) {
+          // a fresh call: units converge on where the suspect is now, so they get eyes on him (GTA V: the first
+          // cruisers arrive within seconds); the search sweep starts once that window is over
+          target = pp;
+        } else if (W.evading && W.searchCenter) {
+          lastKnownCall(c, t);
           c.searchT = (c.searchT || 0) + dt;
           if (!c.searchPt || distXZ(t, c.searchPt) < 14 || c.searchT > 18) {
             const R = (W.searchRadius || 60) * 0.8,
@@ -1463,8 +2031,29 @@ export function createPolice(game, G) {
         }
         const goal = target;
         target = navTarget(c, t, goal, dt);
+        // QA Nov 22: a suspect on foot: the cruiser pulls up and stops short of him (vehicles.js chaseDrive
+        // chaseArrive); the chase drive kept 25 km/h at the target, so cruisers ran the player over
+        v.chaseArrive =
+          STOP_SHORT && onFoot
+            ? distXZ(target, pp) < 9
+              ? 10
+              : c.pathEnd
+                ? 3
+                : 0
+            : 0;
+        // parked at the road point nearest him (the end of the road route): the officers get out and go on foot
+        if (
+          NAV_NEAR &&
+          onFoot &&
+          c.pathEnd &&
+          d < 110 &&
+          distXZ(t, target) < 9 &&
+          (v.speedKmh || 0) < 8
+        )
+          c.forceDeploy = true;
         (c.tgt ||= new THREE.Vector3()).copy(target);
-        if (v.chaseTarget !== c.tgt) tryCall('setChaseTarget', () => v.setChaseTarget?.(c.tgt));
+        if (v.chaseTarget !== c.tgt)
+          tryCall('setChaseTarget', () => v.setChaseTarget?.(c.tgt));
         if (c.role === 'pit' && W.seen) tryPIT(c, v, t, lvl);
         // stuck fallback: no progress -> cops bail out on foot (if close) or the car is relocated out of view
         const dT = distXZ(t, goal);
@@ -1472,14 +2061,18 @@ export function createPolice(game, G) {
           c.bestD = dT;
           c.stuckT = 0;
         } else c.stuckT = (c.stuckT || 0) + dt;
-        if (c.stuckT > 5 && d < 75 && !W.evading && (onFoot || stopT > 1)) c.forceDeploy = true;
-        if (c.stuckT > 9) {
+        if (c.stuckT > 5 && d < 75 && !W.evading && (onFoot || stopT > 1))
+          c.forceDeploy = true;
+        if (c.stuckT > (responding ? 4 : 9)) {
           c.bestD = undefined;
           c.stuckT = 0;
-          const kc = W.seen ? pp : W.searchCenter || W.lastSeen; // relocate near what the police know, not the hidden player
+          // relocate near what the police know, not the hidden player (during a fresh call: him, a little closer)
+          const kc = W.seen || responding ? pp : W.searchCenter || W.lastSeen;
           const r =
-            G.city?.roadPoint(kc, 60, 120, { avoidView: true, inView: (q) => inView(game, q) }) ||
-            pointNear(game, kc, 60, 110, 'road', true);
+            G.city?.roadPoint(kc, responding ? 45 : 60, responding ? 95 : 120, {
+              avoidView: true,
+              inView: (q) => inView(game, q),
+            }) || pointNear(game, kc, 60, 110, 'road', true);
           if (r && placeCar(v, r.position, r.heading)) {
             c.path = null;
             tryCall('setChaseTarget', () => {
@@ -1488,32 +2081,33 @@ export function createPolice(game, G) {
             });
           }
         }
-        // 4+ stars: passenger shoots out of the window
-        if (lvl >= 4 && W.seen && d < 35 && !arrest?.holdFire()) {
-          c.fireCd = (c.fireCd ?? 1) - dt;
-          if (c.fireCd <= 0) {
-            c.fireCd = rand(1.0, 1.8);
-            const tgt = _b.set(pp.x, pp.y + 1.1, pp.z);
-            const from = _c.set(t.x, t.y + 1.0, t.z).lerp(tgt, 1.6 / Math.max(d, 2));
-            if (los(from, tgt)) copShoot(null, tgt.clone(), d, from.clone());
-          }
-        }
+        windowFire(c, t, d, lvl, dt);
         const slow = (v.speedKmh || 0) < 25;
         if (d < 40 && (v.speedKmh || 0) < 8) c.slowT = (c.slowT || 0) + dt;
         else c.slowT = 0;
         const stopped = !onFoot && stopT > 1.2;
         if (c.slowT > 1.5 && (onFoot || stopped)) c.forceDeploy = true;
         const boxed = stopped && (d < 11 || (c.slowT > 0.8 && d < 22));
+        // a story chase can have the officers get out further back (api.deployAt, m): the robbery flashback's
+        // cruisers stop down the street and the officers come on foot, a fair head start (user, Nov 22)
+        const farOut = api.deployAt > 0 && onFoot && W.seen && d < api.deployAt;
         if (
-          ((onFoot && (W.seen || d < 12 || c.slowT > 1.5) && ((d < 18 && slow) || d < 9)) ||
+          (farOut ||
+            (onFoot &&
+              (W.seen || d < 12 || c.slowT > 1.5) &&
+              ((d < 18 && slow) || d < 9)) ||
             boxed ||
             c.forceDeploy) &&
           (onFoot || stopped)
-        )
+        ) {
+          if (boxed && !onFoot) tactics.boxIn++;
+          if (c.blockT > 0) releaseBlock(c, v);
           deployCar(c, v, t, lvl);
+        }
       } else if (P.state.inVehicle && d > 45 && !stopT) {
         // cops get back in and resume the chase
-        for (const u of c.cops.slice()) if (!u.dead && distXZ(u.pos, t) < 25) despawnCop(u);
+        for (const u of c.cops.slice())
+          if (!u.dead && distXZ(u.pos, t) < 25) despawnCop(u);
         if (!c.cops.some((u) => !u.dead)) {
           c.deployed = false;
           c.cops = [];
@@ -1527,8 +2121,14 @@ export function createPolice(game, G) {
     footSpawnCd -= dt;
     let footActive = 0;
     for (const u of units) if (u.active && !u.dead) footActive++;
-    if (lvl >= 2 && footSpawnCd <= 0 && footActive < FOOT_TARGET[lvl] && onFoot) {
-      footSpawnCd = lvl >= 6 ? rand(1.8, 3) : lvl >= 5 ? rand(2.5, 4) : rand(5, 9);
+    if (
+      lvl >= 2 &&
+      footSpawnCd <= 0 &&
+      footActive < FOOT_TARGET[lvl] &&
+      onFoot
+    ) {
+      footSpawnCd =
+        lvl >= 6 ? rand(1.8, 3) : lvl >= 5 ? rand(2.5, 4) : rand(5, 9);
       // r3-gameplay: foot units never pop in from nowhere: they come out of the nearest police station (when it is within
       // running distance (under 150 m) and out of view); beyond that the police cars bring them (see carTick)
       const from = W.evading && W.searchCenter ? W.searchCenter : pp;
@@ -1536,10 +2136,14 @@ export function createPolice(game, G) {
       if (
         stn &&
         distXZ(stn, pp) < 150 &&
-        distXZ(stn, pp) > 45 &&
+        distXZ(stn, pp) > Math.max(45, api.footMinDist || 0) &&
         !inView(game, _a.set(stn.x, pp.y, stn.z))
       ) {
-        const sp = new THREE.Vector3(stn.road?.x ?? stn.x, 0, stn.road?.z ?? stn.z);
+        const sp = new THREE.Vector3(
+          stn.road?.x ?? stn.x,
+          0,
+          stn.road?.z ?? stn.z,
+        );
         sp.y = groundAt(game, sp.x, sp.z, pp.y + 3);
         spawnCop(sp, Math.atan2(pp.x - sp.x, pp.z - sp.z));
         law.dispatchStation = stn;
@@ -1572,7 +2176,10 @@ export function createPolice(game, G) {
     roughness: 0.6,
     emissive: 0x330000,
   });
-  const legMat = new THREE.MeshStandardMaterial({ color: 0x333333, roughness: 0.7 });
+  const legMat = new THREE.MeshStandardMaterial({
+    color: 0x333333,
+    roughness: 0.7,
+  });
   const barGeo = new THREE.BoxGeometry(3, 0.3, 0.08),
     legGeo = new THREE.BoxGeometry(0.08, 1, 0.5);
   preloadLib(['barricade2']); // r4-library: the user's striped barricade (Sign Set 8, street/barricade2.glb, 2.2 x 1.5 m); code barrier while missing
@@ -1596,7 +2203,10 @@ export function createPolice(game, G) {
     g.position.set(x, gy, z);
     g.rotation.y = heading;
     scene.add(g);
-    const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), heading);
+    const q = new THREE.Quaternion().setFromAxisAngle(
+      new THREE.Vector3(0, 1, 0),
+      heading,
+    );
     // light breakaway prop: ~20 kg dynamic body; cars plough through it, people can shove it
     let body = null,
       col = null;
@@ -1624,7 +2234,13 @@ export function createPolice(game, G) {
     } catch (e) {
       body = null;
     }
-    const it = { g, col, body, hit: false, offset: new THREE.Vector3(0, -hy, 0) };
+    const it = {
+      g,
+      col,
+      body,
+      hit: false,
+      offset: new THREE.Vector3(0, -hy, 0),
+    };
     barriers.push(it);
     return it;
   }
@@ -1683,7 +2299,11 @@ export function createPolice(game, G) {
       b.t += dt;
       const d = distXZ(b.center, P.position);
       const seen = inView(game, b.center);
-      if ((lvl === 0 && d > 50 && !seen) || (b.t > 60 && d > 80 && !seen) || d > 300) {
+      if (
+        (lvl === 0 && d > 50 && !seen) ||
+        (b.t > 60 && d > 80 && !seen) ||
+        d > 300
+      ) {
         for (const m of b.items) removeBarrier(m);
         tryCall('spikes off', () => response?.removeSpikes?.(b));
         for (const v of b.cars) removeCar({ v, cops: [], mine: true });
@@ -1706,7 +2326,11 @@ export function createPolice(game, G) {
     };
     const vl = Math.hypot(vel.x, vel.z) || 1;
     const dir = { x: vel.x / vl, z: vel.z / vl };
-    const ra = G.city?.roadAhead?.(P.position, dir, 85 * Math.sqrt(G.city?.mapScale || 1));
+    const ra = G.city?.roadAhead?.(
+      P.position,
+      dir,
+      85 * Math.sqrt(G.city?.mapScale || 1),
+    );
     if (!ra) return;
     const cx = ra.x,
       cz = ra.z,
@@ -1724,6 +2348,7 @@ export function createPolice(game, G) {
         new THREE.Vector3(px, gy, pz),
         carHeading + (sgn > 0 ? 0 : Math.PI),
         false,
+        lvl >= 5 && sgn > 0 && military?.available() ? 'military' : null,
       );
       if (v) {
         tryCall('setChaseTarget', () => v.setChaseTarget?.(null));
@@ -1743,6 +2368,7 @@ export function createPolice(game, G) {
       spawnCop(p, Math.atan2(P.position.x - p.x, P.position.z - p.z));
     }
     blocks.push(b);
+    tactics.roadblocks++;
     tryCall('spikes', () => response?.addSpikes?.(b, ra, gy));
     tryCall('radio', () =>
       law.radio?.say('roadblock', {
@@ -1758,15 +2384,18 @@ export function createPolice(game, G) {
     const tod = game.timeOfDay ?? 12;
     if (tod < 6.5 || tod > 19.5) k *= SIGHT.night;
     try {
-      if ((P.waterDepth || 0) > 0.4 || G.city?.isWater?.(target.x, target.z)) k *= SIGHT.water;
+      if ((P.waterDepth || 0) > 0.4 || G.city?.isWater?.(target.x, target.z))
+        k *= SIGHT.water;
     } catch (e) {
       /* ignore */
     }
     if (game.clock.elapsed - coverT > 0.5) {
       coverT = game.clock.elapsed;
       covered =
-        los(_c.set(target.x, target.y + 1, target.z), _d.set(target.x, target.y + 9, target.z)) ===
-        false;
+        los(
+          _c.set(target.x, target.y + 1, target.z),
+          _d.set(target.x, target.y + 9, target.z),
+        ) === false;
     }
     if (covered) k *= SIGHT.covered;
     return k;
@@ -1892,9 +2521,11 @@ export function createPolice(game, G) {
   function nearestDist() {
     let d = 99;
     const pp = P.position;
-    for (const u of units) if (u.active && !u.dead) d = Math.min(d, distXZ(u.pos, pp));
+    for (const u of units)
+      if (u.active && !u.dead) d = Math.min(d, distXZ(u.pos, pp));
     for (const c of cars)
-      if (vAlive(game, c.v)) d = Math.min(d, distXZ(c.v.body.translation(), pp));
+      if (vAlive(game, c.v))
+        d = Math.min(d, distXZ(c.v.body.translation(), pp));
     return d;
   }
   function witnessName() {
@@ -1918,7 +2549,15 @@ export function createPolice(game, G) {
       if (c.deployed && c.cops.length) continue;
       if (!vAlive(game, c.v)) continue;
       const t = c.v.body.translation();
-      if (canSee(_e.set(t.x, t.y + 1.2, t.z), c.v.heading, SIGHT.carRange, SIGHT.carAware, tgt))
+      if (
+        canSee(
+          _e.set(t.x, t.y + 1.2, t.z),
+          c.v.heading,
+          SIGHT.carRange,
+          SIGHT.carAware,
+          tgt,
+        )
+      )
         return true;
     }
     return false;
@@ -1942,14 +2581,31 @@ export function createPolice(game, G) {
     for (const c of cars) {
       if (!vAlive(game, c.v)) continue;
       const t = c.v.body.translation();
-      if (canSee(_a.set(t.x, t.y + 1.2, t.z), c.v.heading, SIGHT.carRange, SIGHT.carAware, tgt))
+      if (
+        canSee(
+          _a.set(t.x, t.y + 1.2, t.z),
+          c.v.heading,
+          SIGHT.carRange,
+          SIGHT.carAware,
+          tgt,
+        )
+      )
         return true;
     }
     for (const v of V()?.list || []) {
-      if (!(v.typeKey === 'police' || v.police) || v.playerDriven || !v.ai) continue;
+      if (!(v.typeKey === 'police' || v.police) || v.playerDriven || !v.ai)
+        continue;
       if (!vAlive(game, v)) continue;
       const t = v.body.translation();
-      if (canSee(_a.set(t.x, t.y + 1.2, t.z), v.heading, SIGHT.carRange, SIGHT.carAware, tgt))
+      if (
+        canSee(
+          _a.set(t.x, t.y + 1.2, t.z),
+          v.heading,
+          SIGHT.carRange,
+          SIGHT.carAware,
+          tgt,
+        )
+      )
         return true;
     }
     for (const ped of game.peds?.list || [])
@@ -1976,10 +2632,44 @@ export function createPolice(game, G) {
       }
   }
 
+  // the police's eyes for the radar while they search (GTA V draws a view cone per unit): { x, z, heading, range, kind }
+  const coneOut = [],
+    conePool = [];
+  function visionCones() {
+    coneOut.length = 0;
+    if (!G.wanted.level) return coneOut;
+    const k = visMul(P.position);
+    const put = (x, z, heading, range, kind) => {
+      const o = conePool[coneOut.length] || (conePool[coneOut.length] = {});
+      o.x = x;
+      o.z = z;
+      o.heading = heading;
+      o.range = range;
+      o.kind = kind;
+      o.half = ((SIGHT.cone / 2) * Math.PI) / 180;
+      coneOut.push(o);
+    };
+    for (const u of units)
+      if (u.active && !u.dead)
+        put(u.pos.x, u.pos.z, u.heading, SIGHT.footRange * k, 'foot');
+    for (const c of cars) {
+      if (c.deployed || !vAlive(game, c.v)) continue;
+      const t = c.v.body.translation();
+      put(t.x, t.z, c.v.heading || 0, SIGHT.carRange * k, 'car');
+    }
+    for (const h of response?.helis || []) {
+      if (h.state !== 'on') continue;
+      const q = h.spotOn && h.aim ? h.aim : h.pos;
+      put(q.x, q.z, 0, 28, 'heli');
+    }
+    return coneOut;
+  }
+
   // pointing a gun at an officer is a crime the officer sees himself (GTA: aiming at a cop brings a star)
   const _ad = new THREE.Vector3();
   function aimTick(dt) {
-    if (!P.aiming || P.state.inVehicle || !game.weapons?.isGun?.(P.weapon)) return;
+    if (!P.aiming || P.state.inVehicle || !game.weapons?.isGun?.(P.weapon))
+      return;
     const yaw = game.cameraYaw ?? 0;
     _ad.set(-Math.sin(yaw), 0, -Math.cos(yaw));
     for (const u of units) {
@@ -1994,37 +2684,70 @@ export function createPolice(game, G) {
       u.aimedAtT = (u.aimedAtT || 0) + dt;
       if (u.aimedAtT > 0.7 && !u.aimReported) {
         u.aimReported = true;
-        comms?.shout(u, 'Drop the gun! Drop it now!', { priority: 3, gap: 0.5 });
-        G.reportCrime?.('weapon_display', P.position.clone(), null, { police: true });
+        comms?.shout(u, 'Drop the gun! Drop it now!', {
+          priority: 3,
+          gap: 0.5,
+        });
+        G.reportCrime?.('weapon_display', P.position.clone(), null, {
+          police: true,
+        });
       }
     }
   }
   // cost meter (ms per frame, smoothed) for the perf check: the police must cost nothing when no unit is active
-  const perf = { ms: 0, idle: true, frames: 0 };
+  const perf = { ms: 0, idle: true, frames: 0, slow: [] };
   function busy() {
-    if (law.S.level > 0 || cars.length || blocks.length || barriers.length) return true;
+    if (law.S.level > 0 || cars.length || blocks.length || barriers.length)
+      return true;
     for (const u of units) if (u.active) return true;
-    return !!arrest?.busy || !!response?.flats?.size || !!response?.spikes?.length;
+    return (
+      !!arrest?.busy || !!response?.flats?.size || !!response?.spikes?.length
+    );
+  }
+  // a call that may build something (a car, a figure): over 50 ms it goes in perf.slow with its name
+  function slowLog(name, fn) {
+    const t = performance.now();
+    const r = tryCall(name, fn, null);
+    const ms = performance.now() - t;
+    if (ms > 50) {
+      perf.slow.push({ name, ms: Math.round(ms), level: law.S.level });
+      if (perf.slow.length > 20) perf.slow.shift();
+    }
+    return r;
+  }
+  // one step of the frame, timed: steps over 50 ms are kept in perf.slow (the chase test reports them)
+  function step(name, fn) {
+    const t = performance.now();
+    tryCall(name, fn);
+    const ms = performance.now() - t;
+    if (ms > 50) {
+      perf.slow.push({ name, ms: Math.round(ms), level: law.S.level });
+      if (perf.slow.length > 20) perf.slow.shift();
+    }
   }
   function update(dt) {
     const t0 = performance.now();
-    tryCall('law', () => law.tick(dt));
-    tryCall('radio', () => radio?.tick(dt));
-    tryCall('comms', () => comms?.tick(dt));
-    tryCall('arrest', () => arrest?.tick(dt));
+    step('law', () => law.tick(dt));
+    step('radio', () => radio?.tick(dt));
+    step('comms', () => comms?.tick(dt));
+    step('arrest', () => arrest?.tick(dt));
     perf.idle = !busy();
     if (!perf.idle) {
-      tryCall('response', () => response?.tick(dt));
-      tryCall('lowlevel', () => lowlevel?.tick(dt));
-      tryCall('police.cars', () => carTick(dt));
-      tryCall('police.roadblock', () => roadblockTick(dt));
-      tryCall('police.barriers', () => barrierTick());
-      tryCall('police.aim', () => aimTick(dt));
-      for (const u of units)
-        if (u.active) {
-          tryCall('police.unit', () => updateUnit(u, dt));
-        }
-      for (const u of units) if (u.active) visualUnit(u, dt);
+      step('response', () => response?.tick(dt));
+      step('lowlevel', () => lowlevel?.tick(dt));
+      step('military', () => military?.tick(dt));
+      step('police.cars', () => carTick(dt));
+      step('police.roadblock', () => roadblockTick(dt));
+      step('police.barriers', () => barrierTick());
+      step('police.aim', () => aimTick(dt));
+      step('police.units', () => {
+        for (const u of units)
+          if (u.active) tryCall('police.unit', () => updateUnit(u, dt));
+      });
+      if (copRag) step('copRag', () => copRag.update(dt));
+      step('police.visual', () => {
+        for (const u of units) if (u.active) visualUnit(u, dt);
+      });
     } else if (comms) comms.sirens(cars);
     perf.ms += (performance.now() - t0 - perf.ms) * 0.05;
     perf.frames++;
@@ -2036,12 +2759,18 @@ export function createPolice(game, G) {
     carSpawnCd = 4;
     footSpawnCd = 5;
     tryCall('response.reset', () => response?.reset?.());
+    tryCall('military.reset', () => military?.reset?.());
     tryCall('arrest.reset', () => arrest?.reset?.());
     tryCall('comms', () => comms?.silence());
+    tryCall('radio.clear', () => radio?.clear());
     tryCall('law.close', () => law.closeCase('processed'));
   }
-  if (!units.length) warnOnce('police', 'no foot cop units (character model failed)');
+  if (!units.length)
+    warnOnce('police', 'no foot cop units (character model failed)');
   const api = {
+    nonLethal: false,
+    deployAt: 0,
+    footMinDist: 0,
     barriers,
     makeBarrier,
     removeBarrier,
@@ -2075,6 +2804,12 @@ export function createPolice(game, G) {
     copShoot,
     dispatchUnit,
     perf,
+    tactics,
+    visionCones,
+    carHitCop,
+    get military() {
+      return military;
+    },
     get arrest() {
       return arrest;
     },
@@ -2088,17 +2823,42 @@ export function createPolice(game, G) {
   law.police = api;
   radio = tryCall('radio.create', () => createRadio(game, G, law), null);
   law.radio = radio;
-  response = tryCall('response.create', () => createResponse(game, G, law, api), null);
+  response = tryCall(
+    'response.create',
+    () => createResponse(game, G, law, api),
+    null,
+  );
   law.response = response;
-  lowlevel = tryCall('lowlevel.create', () => createLowLevel(game, G, law, api), null);
+  lowlevel = tryCall(
+    'lowlevel.create',
+    () => createLowLevel(game, G, law, api),
+    null,
+  );
   law.lowlevel = lowlevel;
   comms = tryCall('comms.create', () => createComms(game, G, law), null);
   law.comms = comms;
   arrest = tryCall(
     'arrest.create',
-    () => createArrest(game, G, law, api, comms || { shout() {}, silence() {}, sirens() {} }),
+    () =>
+      createArrest(
+        game,
+        G,
+        law,
+        api,
+        comms || { shout() {}, silence() {}, sirens() {} },
+      ),
     null,
   );
   law.arrest = arrest;
+  military = tryCall(
+    'military.create',
+    () => createMilitary(game, G, law, api),
+    null,
+  );
+  api.respawn = tryCall(
+    'respawn.create',
+    () => createRespawn(game, G, stations),
+    null,
+  );
   return api;
 }

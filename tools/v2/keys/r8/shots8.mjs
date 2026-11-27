@@ -18,17 +18,26 @@ for (let i = 0; i < a.length; i++)
 const SET = o.set || 'r8';
 const DIR = path.resolve('docs/v2/shots/nico_r8');
 fs.mkdirSync(DIR, { recursive: true });
-const SPOTS = JSON.parse(fs.readFileSync(o.spots || 'tools/v2/keys/r8/spots8.json', 'utf8'));
-const only = o.only ? String(o.only).split(',') : Object.keys(SPOTS).filter((k) => !SPOTS[k].skip);
+const SPOTS = JSON.parse(
+  fs.readFileSync(o.spots || 'tools/v2/keys/r8/spots8.json', 'utf8'),
+);
+const only = o.only
+  ? String(o.only).split(',')
+  : Object.keys(SPOTS).filter((k) => !SPOTS[k].skip);
 const rep = { set: SET, when: new Date().toISOString(), shots: {} };
 
 await withBrowser(
-  { width: +(o.w || 1600), height: +(o.h || 900), maxSeconds: +(o.max || 1300) },
+  {
+    width: +(o.w || 1600),
+    height: +(o.h || 900),
+    maxSeconds: +(o.max || 1300),
+  },
   async (b) => {
     await b.goto((o.url || 'http://127.0.0.1:5200/') + '?mute' + (o.q || ''));
     try {
       await b.waitFor(
-        GAME_READY + " && typeof game.teleport === 'function' && !!game.nicoHouse",
+        GAME_READY +
+          " && typeof game.teleport === 'function' && !!game.nicoHouse",
         +(o.boot || 420),
       );
     } catch (e) {
@@ -93,4 +102,7 @@ await withBrowser(
     }
   },
 );
-fs.writeFileSync(path.join(DIR, `${SET}_report.json`), JSON.stringify(rep, null, 2));
+fs.writeFileSync(
+  path.join(DIR, `${SET}_report.json`),
+  JSON.stringify(rep, null, 2),
+);

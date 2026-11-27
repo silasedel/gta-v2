@@ -15,7 +15,8 @@ const pip = (r, x, z) => {
       zi = r[i][1],
       xj = r[j][0],
       zj = r[j][1];
-    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c;
+    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi)
+      c = !c;
   }
   return c;
 };
@@ -49,7 +50,8 @@ export function groundClaims(setpieces = []) {
       const L = PLAN.lot;
       ring = rectRing(sp, L.x0 - 22, L.x1, L.z0, L.z1 + 22);
     } // the yard sheet drawn by parts/05_site.js
-    else if (Array.isArray(sp.lot) && sp.lot.length >= 3) ring = sp.lot.map((p) => [p[0], p[1]]);
+    else if (Array.isArray(sp.lot) && sp.lot.length >= 3)
+      ring = sp.lot.map((p) => [p[0], p[1]]);
     if (!ring) continue;
     let a = Infinity,
       b = Infinity,
@@ -72,7 +74,10 @@ export function groundClaims(setpieces = []) {
         if (pip(cl.ring, x, z)) return cl;
         if (pad > 0)
           for (let i = 0; i < cl.ring.length; i++)
-            if (segD(x, z, cl.ring[i], cl.ring[(i + 1) % cl.ring.length]) <= pad) return cl;
+            if (
+              segD(x, z, cl.ring[i], cl.ring[(i + 1) % cl.ring.length]) <= pad
+            )
+              return cl;
       }
       return null;
     },

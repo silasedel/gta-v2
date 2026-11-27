@@ -103,7 +103,8 @@ const BUILT_IN = [
       label: 'Tiredness',
       group: 'Gameplay',
       scope: 'slot',
-      description: 'Staying up too long makes Nico tired. Sleep at home or in a hotel.',
+      description:
+        'Staying up too long makes Nico tired. Sleep at home or in a hotel.',
     },
   ],
   [
@@ -127,7 +128,8 @@ const BUILT_IN = [
       label: 'Body change speed',
       group: 'Gameplay',
       scope: 'slot',
-      description: '1 is real-life speed. Higher values make overeating and exercise show sooner.',
+      description:
+        '1 is real-life speed. Higher values make overeating and exercise show sooner.',
     },
   ],
   [
@@ -141,7 +143,8 @@ const BUILT_IN = [
       label: 'Carried cash lost on death',
       group: 'Gameplay',
       scope: 'slot',
-      description: '-1 follows the difficulty. 0 keeps everything, 1 loses all carried cash.',
+      description:
+        '-1 follows the difficulty. 0 keeps everything, 1 loses all carried cash.',
     },
   ],
   [
@@ -166,10 +169,31 @@ const BUILT_IN = [
   ],
   [
     'swimAssist',
-    { default: true, type: 'bool', label: 'Auto-surface when out of breath', group: 'Assists' },
+    {
+      default: true,
+      type: 'bool',
+      label: 'Auto-surface when out of breath',
+      group: 'Assists',
+    },
   ],
-  ['gpsVoice', { default: true, type: 'bool', label: 'Spoken GPS directions', group: 'Assists' }],
-  ['clock24h', { default: false, type: 'bool', label: '24-hour clock', group: 'Interface' }],
+  [
+    'gpsVoice',
+    {
+      default: true,
+      type: 'bool',
+      label: 'Spoken GPS directions',
+      group: 'Assists',
+    },
+  ],
+  [
+    'clock24h',
+    {
+      default: false,
+      type: 'bool',
+      label: '24-hour clock',
+      group: 'Interface',
+    },
+  ],
   [
     'units',
     {
@@ -180,10 +204,18 @@ const BUILT_IN = [
       group: 'Interface',
     },
   ],
-  ['subtitles', { default: true, type: 'bool', label: 'Subtitles', group: 'Interface' }],
+  [
+    'subtitles',
+    { default: true, type: 'bool', label: 'Subtitles', group: 'Interface' },
+  ],
   [
     'showNeedsHud',
-    { default: true, type: 'bool', label: 'Show body status icons', group: 'Interface' },
+    {
+      default: true,
+      type: 'bool',
+      label: 'Show body status icons',
+      group: 'Interface',
+    },
   ],
 ];
 
@@ -212,7 +244,10 @@ export function createSettingsStore(sys) {
     return v;
   }
   function notify(key, value, previous) {
-    for (const f of [...(listeners.get(key) || []), ...(listeners.get('*') || [])]) {
+    for (const f of [
+      ...(listeners.get(key) || []),
+      ...(listeners.get('*') || []),
+    ]) {
       try {
         f(value, key, previous);
       } catch (e) {
@@ -267,7 +302,11 @@ export function createSettingsStore(sys) {
     },
     get(key) {
       const d = defs.get(key);
-      return d ? (values[key] !== undefined ? values[key] : d.default) : values[key];
+      return d
+        ? values[key] !== undefined
+          ? values[key]
+          : d.default
+        : values[key];
     },
     set(key, value) {
       const d = defs.get(key);
@@ -297,7 +336,11 @@ export function createSettingsStore(sys) {
       return o;
     },
     schema() {
-      return [...defs.entries()].map(([key, d]) => ({ key, ...d, value: S.get(key) }));
+      return [...defs.entries()].map(([key, d]) => ({
+        key,
+        ...d,
+        value: S.get(key),
+      }));
     },
     onChange(key, fn) {
       if (!listeners.has(key)) listeners.set(key, []);

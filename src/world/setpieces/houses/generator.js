@@ -7,8 +7,12 @@
 //   planHouse({ seed, w, d, style?, stilt?, base?, district?, drvU?, front?, back?, side? }) -> spec
 //   buildHouse(hk, spec, lod) -> { batch, colliders, lamps, tris }
 import { PALETTES, CURTAINS, styleWeights, pickWeighted } from './styles.js';
-const CURB_LIB = !(typeof location !== 'undefined' && /[?&]lotprops=0/.test(location.search)); // props pass: curb props drawn by lotProps
+const CURB_LIB = !(
+  typeof location !== 'undefined' && /[?&]lotprops=0/.test(location.search)
+); // props pass: curb props drawn by lotProps
 
+const SWAP_OFF =
+  typeof location !== 'undefined' && /[?&]libswap=0\b/.test(location.search); // ?libswap=0: code-built porch chairs / pots
 const PI = Math.PI;
 
 // ---------------------------------------------------------------- plan
@@ -91,7 +95,12 @@ export function planHouse(inp) {
     sp.finish = 'stucco';
     sp.stories = d * w > 110 && r() < 0.45 ? 2 : 1;
     sp.wallH = 2.9;
-    sp.roof = { type: 'hip', cover: 'barrel', pitch: 0.36 + r() * 0.08, ov: 0.45 };
+    sp.roof = {
+      type: 'hip',
+      cover: 'barrel',
+      pitch: 0.36 + r() * 0.08,
+      ov: 0.45,
+    };
     sp.window = 'arched';
     sp.grille = r() < 0.7;
     sp.porch = { kind: 'loggia', d: Math.min(front - 0.3, 2.2) };
@@ -207,6 +216,12 @@ export function* buildHouseGen(hk, sp, lod = 0) {
     s >>>= 0;
     return s / 4294967296;
   };
+  // libswap (Nov 21): porch chairs and potted palms as the user's models (lotProps 'porch', drawn while the lot is at full
+  // detail: houses.v2.js startNear / dropNear), house-local { name, x, y, z, ry, s }
+  const porchLib = [];
+  // the user's ceiling fan on porches (src/world/props/porchFans.js, drawn while the lot is at full detail), house-local
+  // { x, y (ceiling underside), z, rod, slope }
+  const porchFans = [];
   const L0 = lod === 0,
     L1 = lod <= 1,
     C = sp.colors,
@@ -272,7 +287,14 @@ export function* buildHouseGen(hk, sp, lod = 0) {
       open: [],
       p: (u, o) => [a[0] + ux * u + nx * o, a[1] + uz * u + nz * o],
       m(u, y, o, rx = 0, ry2 = 0, rz = 0) {
-        return M(a[0] + ux * u + nx * o, y, a[1] + uz * u + nz * o, rx, ry + ry2, rz);
+        return M(
+          a[0] + ux * u + nx * o,
+          y,
+          a[1] + uz * u + nz * o,
+          rx,
+          ry + ry2,
+          rz,
+        );
       },
     };
   };
@@ -287,9 +309,14 @@ export function* buildHouseGen(hk, sp, lod = 0) {
   const uF = (x) => x - x0;
 
   // ---------- openings ----------
-  const winW = { sash: 0.95, jalousie: 1.1, arched: 1.0, deco: 1.2, ribbon: 2.4 }[sp.window] || 1;
+  const winW =
+    { sash: 0.95, jalousie: 1.1, arched: 1.0, deco: 1.2, ribbon: 2.4 }[
+      sp.window
+    ] || 1;
   const winH =
-    { sash: 1.45, jalousie: 1.25, arched: 1.55, deco: 1.35, ribbon: 0.75 }[sp.window] || 1.4;
+    { sash: 1.45, jalousie: 1.25, arched: 1.55, deco: 1.35, ribbon: 0.75 }[
+      sp.window
+    ] || 1.4;
   const sill = sp.window === 'ribbon' ? 1.55 : 0.85;
   let ci = 0;
   const addWin = (Wl, u, floor, o = {}) =>
@@ -340,7 +367,13 @@ export function* buildHouseGen(hk, sp, lod = 0) {
         }
         if (garage) {
           const gu = garage === 'right' ? Lw - gW / 2 - 0.5 : gW / 2 + 0.5;
-          Wl.open.push({ kind: 'garage', u: gu, w: gW, sill: F - sp.base + 0.02, h: 2.25 });
+          Wl.open.push({
+            kind: 'garage',
+            u: gu,
+            w: gW,
+            sill: F - sp.base + 0.02,
+            h: 2.25,
+          });
           busy.push([gu - gW / 2 - 0.4, gu + gW / 2 + 0.4]);
         }
       }
@@ -354,7 +387,10 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           h: 2.08,
           glazed: true,
         });
-        busy.push([u - (sp.style === 'mcm' ? 1.5 : 0.8), u + (sp.style === 'mcm' ? 1.5 : 0.8)]);
+        busy.push([
+          u - (sp.style === 'mcm' ? 1.5 : 0.8),
+          u + (sp.style === 'mcm' ? 1.5 : 0.8),
+        ]);
       }
       if (Wl.id === 'front' && sp.stilt && fl === 0) {
         /* deck door already */
@@ -363,7 +399,12 @@ export function* buildHouseGen(hk, sp, lod = 0) {
         n = Math.max(1, Math.floor((Lw - 0.6) / (ww + (isF ? 0.7 : 1.4))));
       for (let k = 0; k < n; k++) {
         const u = (Lw / n) * (k + 0.5) + (r() - 0.5) * 0.25;
-        if (busy.some(([a, b]) => u + winW / 2 + 0.2 > a && u - winW / 2 - 0.2 < b)) continue;
+        if (
+          busy.some(
+            ([a, b]) => u + winW / 2 + 0.2 > a && u - winW / 2 - 0.2 < b,
+          )
+        )
+          continue;
         if (u - winW / 2 < 0.45 || u + winW / 2 > Lw - 0.45) continue;
         if (sp.style === 'deco' && !isF && r() < 0.35) {
           addWin(Wl, u, fl, { type: 'port', w: 0.7, h: 0.7, sill: 1.2 });
@@ -375,7 +416,11 @@ export function* buildHouseGen(hk, sp, lod = 0) {
             h: 0.6,
             sill: 1.45,
             type:
-              sp.window === 'ribbon' ? 'ribbon' : sp.window === 'jalousie' ? 'jalousie' : 'sash',
+              sp.window === 'ribbon'
+                ? 'ribbon'
+                : sp.window === 'jalousie'
+                  ? 'jalousie'
+                  : 'sash',
           });
           continue;
         }
@@ -405,37 +450,74 @@ export function* buildHouseGen(hk, sp, lod = 0) {
             color: vary(0x9a9388, 0.08),
             wear: 0.5,
           });
-        if (L0) B.cyl(CONC, 0.24, 0.26, 0.12, M(x, 0.03, z), { seg: 10, color: 0xb8b2a6 });
+        if (L0)
+          B.cyl(CONC, 0.24, 0.26, 0.12, M(x, 0.03, z), {
+            seg: 10,
+            color: 0xb8b2a6,
+          });
         cols.push({ shape: 'cyl', p: [x, F / 2, z], r: 0.16, hh: F / 2 });
       }
     // girders on each z line, joists, cross braces
     for (const z of zs)
-      box(WOOD, w + 0.3, 0.29, 0.09, 0, F - 0.32, z, { color: vary(0x8e877c), wear: 0.5 });
+      box(WOOD, w + 0.3, 0.29, 0.09, 0, F - 0.32, z, {
+        color: vary(0x8e877c),
+        wear: 0.5,
+      });
     if (L0) {
       for (let x = x0 + 0.2; x <= x1; x += 0.41)
-        box(WOOD, 0.045, 0.235, zDeck - z0 + 0.1, x, F - 0.12, (z0 + zDeck) / 2, {
-          color: vary(0x8e877c),
-          wear: 0.4,
-        });
+        box(
+          WOOD,
+          0.045,
+          0.235,
+          zDeck - z0 + 0.1,
+          x,
+          F - 0.12,
+          (z0 + zDeck) / 2,
+          {
+            color: vary(0x8e877c),
+            wear: 0.4,
+          },
+        );
       for (let i = 0; i < xs.length - 1; i++) {
         const z = zs[0],
           xa = xs[i],
           xb = xs[i + 1];
-        B.strut(WOOD, [xa, 0.25, z + 0.18], [xb, F - 0.5, z + 0.18], 0.14, 0.04, {
-          color: vary(0x8e877c),
-          wear: 0.6,
-        });
+        B.strut(
+          WOOD,
+          [xa, 0.25, z + 0.18],
+          [xb, F - 0.5, z + 0.18],
+          0.14,
+          0.04,
+          {
+            color: vary(0x8e877c),
+            wear: 0.6,
+          },
+        );
       }
       for (let j = 0; j < zs.length - 2; j++) {
         const x = xs[0];
-        B.strut(WOOD, [x - 0.18, 0.25, zs[j]], [x - 0.18, F - 0.5, zs[j + 1]], 0.14, 0.04, {
-          color: vary(0x8e877c),
-          wear: 0.6,
-        });
-        B.strut(WOOD, [x1 - 0.02, 0.25, zs[j + 1]], [x1 - 0.02, F - 0.5, zs[j]], 0.14, 0.04, {
-          color: vary(0x8e877c),
-          wear: 0.6,
-        });
+        B.strut(
+          WOOD,
+          [x - 0.18, 0.25, zs[j]],
+          [x - 0.18, F - 0.5, zs[j + 1]],
+          0.14,
+          0.04,
+          {
+            color: vary(0x8e877c),
+            wear: 0.6,
+          },
+        );
+        B.strut(
+          WOOD,
+          [x1 - 0.02, 0.25, zs[j + 1]],
+          [x1 - 0.02, F - 0.5, zs[j]],
+          0.14,
+          0.04,
+          {
+            color: vary(0x8e877c),
+            wear: 0.6,
+          },
+        );
       }
     }
     // lattice skirt along the front between piles, storage room under one end
@@ -475,21 +557,48 @@ export function* buildHouseGen(hk, sp, lod = 0) {
       if (L0)
         for (let x = sx0; x < sx1; x += 0.28)
           for (const z of [sz1])
-            box(PAINT, 0.26, F - 0.6, 0.025, x + 0.14, (F - 0.6) / 2 + 0.05, z, {
-              color: vary(C.body),
-              wear: wr(0.2),
-              grain: 1,
-            });
+            box(
+              PAINT,
+              0.26,
+              F - 0.6,
+              0.025,
+              x + 0.14,
+              (F - 0.6) / 2 + 0.05,
+              z,
+              {
+                color: vary(C.body),
+                wear: wr(0.2),
+                grain: 1,
+              },
+            );
       else
-        box(PAINT, sx1 - sx0, F - 0.6, 0.05, (sx0 + sx1) / 2, (F - 0.6) / 2 + 0.05, sz1, {
-          color: C.body,
-          wear: wr(0.2),
-        });
+        box(
+          PAINT,
+          sx1 - sx0,
+          F - 0.6,
+          0.05,
+          (sx0 + sx1) / 2,
+          (F - 0.6) / 2 + 0.05,
+          sz1,
+          {
+            color: C.body,
+            wear: wr(0.2),
+          },
+        );
       for (const x of [sx0, sx1])
-        box(PAINT, 0.04, F - 0.6, sz1 - sz0, x, (F - 0.6) / 2 + 0.05, (sz0 + sz1) / 2, {
-          color: kit.mul(C.body, 0.95),
-          wear: wr(0.2),
-        });
+        box(
+          PAINT,
+          0.04,
+          F - 0.6,
+          sz1 - sz0,
+          x,
+          (F - 0.6) / 2 + 0.05,
+          (sz0 + sz1) / 2,
+          {
+            color: kit.mul(C.body, 0.95),
+            wear: wr(0.2),
+          },
+        );
       if (L1)
         box(PAINT, 0.85, 1.95, 0.045, (sx0 + sx1) / 2, 1.0, sz1 + 0.03, {
           color: C.trim,
@@ -497,12 +606,24 @@ export function* buildHouseGen(hk, sp, lod = 0) {
         });
       col((sx0 + sx1) / 2, F / 2, (sz0 + sz1) / 2, sx1 - sx0, F, sz1 - sz0);
       if (L0)
-        box(CONC, sx1 - sx0 + 0.6, 0.08, sz1 - sz0 + 0.6, (sx0 + sx1) / 2, 0.02, (sz0 + sz1) / 2, {
-          color: 0xbab4a8,
-        });
+        box(
+          CONC,
+          sx1 - sx0 + 0.6,
+          0.08,
+          sz1 - sz0 + 0.6,
+          (sx0 + sx1) / 2,
+          0.02,
+          (sz0 + sz1) / 2,
+          {
+            color: 0xbab4a8,
+          },
+        );
     }
     // floor platform
-    box(WOOD, w + 0.12, 0.2, d + 0.12, 0, F - 0.1, 0, { color: vary(0x8a8478), wear: 0.5 });
+    box(WOOD, w + 0.12, 0.2, d + 0.12, 0, F - 0.1, 0, {
+      color: vary(0x8a8478),
+      wear: 0.5,
+    });
   } else {
     // stem wall / slab edge with a painted water table
     box(
@@ -513,7 +634,10 @@ export function* buildHouseGen(hk, sp, lod = 0) {
       0,
       (F + 0.05) / 2 - 0.05,
       0,
-      { color: sp.finish === 'stucco' ? kit.mul(C.body, 0.82) : 0xb3ada2, wear: 0.4 },
+      {
+        color: sp.finish === 'stucco' ? kit.mul(C.body, 0.82) : 0xb3ada2,
+        wear: 0.4,
+      },
     );
   }
   col(0, F + (top - F) / 2, 0, w, top - F, d);
@@ -523,15 +647,21 @@ export function* buildHouseGen(hk, sp, lod = 0) {
   // ---------- walls with openings ----------
   for (const Wl of wallList) {
     const holes = Wl.open.map((o) => ({
-      u0: o.u - o.w / 2 - (o.kind === 'window' && sp.window === 'arched' ? 0 : 0),
+      u0:
+        o.u - o.w / 2 - (o.kind === 'window' && sp.window === 'arched' ? 0 : 0),
       u1: o.u + o.w / 2,
       y0: o.sill,
-      y1: o.sill + o.h + (o.arch || (o.kind === 'window' && o.type === 'arched') ? o.w / 2 : 0),
+      y1:
+        o.sill +
+        o.h +
+        (o.arch || (o.kind === 'window' && o.type === 'arched') ? o.w / 2 : 0),
     }));
     const yb = sp.stilt ? F : F,
       yt =
         top +
-        (sp.roof.type === 'flat' || sp.roof.type === 'butterfly' ? sp.roof.parapet || 0.25 : 0);
+        (sp.roof.type === 'flat' || sp.roof.type === 'butterfly'
+          ? sp.roof.parapet || 0.25
+          : 0);
     // solid core (always), siding boards over it (near)
     solid(
       Wl,
@@ -542,8 +672,10 @@ export function* buildHouseGen(hk, sp, lod = 0) {
       sp.finish === 'stucco' ? C.body : kit.mul(C.body, 0.92),
       sp.finish === 'stucco' ? -0.004 : -0.022,
     );
-    if (L0 && sp.finish === 'lap') lap(Wl, yb + 0.05, top - 0.05, () => [0, Wl.L], holes, C.body);
-    if (L0 && sp.finish === 'vboard') vboard(Wl, yb + 0.05, () => top - 0.05, holes, C.body);
+    if (L0 && sp.finish === 'lap')
+      lap(Wl, yb + 0.05, top - 0.05, () => [0, Wl.L], holes, C.body);
+    if (L0 && sp.finish === 'vboard')
+      vboard(Wl, yb + 0.05, () => top - 0.05, holes, C.body);
     // corner boards / quoins, water table, frieze
     if (sp.finish !== 'stucco') {
       for (const u of [0.06, Wl.L - 0.06])
@@ -564,7 +696,10 @@ export function* buildHouseGen(hk, sp, lod = 0) {
         sp.finish === 'stucco' ? 0.18 : 0.14,
         0.05,
         ...wp(Wl, Wl.L / 2, yb + 0.08, 0.035),
-        { color: sp.finish === 'stucco' ? kit.mul(C.trim, 0.95) : C.trim, wear: wr(0.2) },
+        {
+          color: sp.finish === 'stucco' ? kit.mul(C.trim, 0.95) : C.trim,
+          wear: wr(0.2),
+        },
         Wl.ry,
       );
     if (L1 && sp.finish !== 'stucco')
@@ -578,7 +713,11 @@ export function* buildHouseGen(hk, sp, lod = 0) {
         Wl.ry,
       );
     // deco: horizontal speed bands, mcm stone veneer panel
-    if (sp.style === 'deco' && L1 && (Wl.id === 'front' || Wl.id === 'left' || Wl.id === 'right'))
+    if (
+      sp.style === 'deco' &&
+      L1 &&
+      (Wl.id === 'front' || Wl.id === 'left' || Wl.id === 'right')
+    )
       for (let k = 0; k < sp.bands; k++) {
         const y = top + 0.15 - 0.22 * (k + 1);
         bandAround(Wl, y, 0.07, 0.06, holes, C.trim);
@@ -628,7 +767,18 @@ export function* buildHouseGen(hk, sp, lod = 0) {
   if (sp.yard) yard();
   if (lod < 2) livedIn();
 
-  return { batch: B, colliders: cols, lamps, plants, cars, curb, drive, spec: sp };
+  return {
+    batch: B,
+    colliders: cols,
+    lamps,
+    plants,
+    cars,
+    curb,
+    porch: porchLib,
+    fans: porchFans,
+    drive,
+    spec: sp,
+  };
 
   // =================================================================== helpers
   function wp(Wl, u, y, o) {
@@ -710,7 +860,12 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           bh,
           0.022,
           ...wp(Wl, (p + q) / 2, y + bh / 2, 0.012),
-          { color: c, wear: [Math.min(1, wv + 0.15), wv], grain: 0, bevel: 0.003 },
+          {
+            color: c,
+            wear: [Math.min(1, wv + 0.15), wv],
+            grain: 0,
+            bevel: 0.003,
+          },
           Wl.ry,
           -0.07,
         );
@@ -733,7 +888,12 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           q - p,
           0.02,
           ...wp(Wl, u + ww / 2, (p + q) / 2, 0.01),
-          { color: c, wear: [Math.min(1, wv + 0.25), wv * 0.7], grain: 1, bevel: 0.003 },
+          {
+            color: c,
+            wear: [Math.min(1, wv + 0.25), wv * 0.7],
+            grain: 1,
+            bevel: 0.003,
+          },
           Wl.ry,
         );
         if (u + bw < Wl.L - 0.05)
@@ -754,7 +914,15 @@ export function* buildHouseGen(hk, sp, lod = 0) {
       .filter((hh) => y + h > hh.y0 && y < hh.y1)
       .map((hh) => [hh.u0 - 0.03, hh.u1 + 0.03]);
     for (const [p, q] of intervals(-0.03, Wl.L + 0.03, cuts))
-      box(STUCCO, q - p, h, o, ...wp(Wl, (p + q) / 2, y, o / 2), { color, wear: 0.25 }, Wl.ry);
+      box(
+        STUCCO,
+        q - p,
+        h,
+        o,
+        ...wp(Wl, (p + q) / 2, y, o / 2),
+        { color, wear: 0.25 },
+        Wl.ry,
+      );
   }
 
   // one opening: frame, glass, sashes, shutters, awnings, bars, doors
@@ -768,7 +936,11 @@ export function* buildHouseGen(hk, sp, lod = 0) {
     const B2 = (m, sx, sy, sz, u, y, oo, opt = {}, rx = 0, rz = 0) =>
       box(m, sx, sy, sz, ...wp(Wl, u, y, oo), opt, Wl.ry, rx, rz);
     const glass = (u, y, gw, gh, oo = -0.06) => {
-      B2(WIN, gw, gh, 0.012, u, y, oo, { color: o.curtain, wear: o.lit, uvS: 0 });
+      B2(WIN, gw, gh, 0.012, u, y, oo, {
+        color: o.curtain,
+        wear: o.lit,
+        uvS: 0,
+      });
     };
     if (o.kind === 'window') {
       const stucco = sp.finish === 'stucco';
@@ -776,19 +948,33 @@ export function* buildHouseGen(hk, sp, lod = 0) {
         // round porthole: ring of trim around a round glass
         const R = ow / 2,
           cy = y0 + R;
-        B.cyl(WIN, R, R, 0.012, kit.mulM(Wl.m(uc, cy, -0.06), M(0, 0, 0, PI / 2)), {
-          seg: 20,
-          color: o.curtain,
-          wear: o.lit,
-        });
+        B.cyl(
+          WIN,
+          R,
+          R,
+          0.012,
+          kit.mulM(Wl.m(uc, cy, -0.06), M(0, 0, 0, PI / 2)),
+          {
+            seg: 20,
+            color: o.curtain,
+            wear: o.lit,
+          },
+        );
         if (L1)
-          B.geo(STUCCO, new THREE.TorusGeometry(R + 0.04, 0.05, 6, 22), Wl.m(uc, cy, 0.02), {
-            color: C.trim,
-            wear: 0.2,
-          });
+          B.geo(
+            STUCCO,
+            new THREE.TorusGeometry(R + 0.04, 0.05, 6, 22),
+            Wl.m(uc, cy, 0.02),
+            {
+              color: C.trim,
+              wear: 0.2,
+            },
+          );
         if (L0)
           for (const a of [0, PI / 2])
-            B2(METAL, a ? 0.03 : ow, a ? ow : 0.03, 0.02, uc, cy, -0.04, { color: 0xe8e8e8 });
+            B2(METAL, a ? 0.03 : ow, a ? ow : 0.03, 0.02, uc, cy, -0.04, {
+              color: 0xe8e8e8,
+            });
         return;
       }
       if (lod === 2) {
@@ -807,7 +993,10 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           -T / 2,
           { color: trimC, wear: wv },
         );
-      B2(stucco ? STUCCO : PAINT, ow, 0.04, T, uc, y1 - 0.02, -T / 2, { color: trimC, wear: wv });
+      B2(stucco ? STUCCO : PAINT, ow, 0.04, T, uc, y1 - 0.02, -T / 2, {
+        color: trimC,
+        wear: wv,
+      });
       B2(
         stucco ? CONC : PAINT,
         ow + 0.22,
@@ -825,12 +1014,24 @@ export function* buildHouseGen(hk, sp, lod = 0) {
       );
       if (!stucco) {
         for (const s2 of [-1, 1])
-          B2(PAINT, 0.09, o.h + 0.06, 0.025, uc + s2 * (ow / 2 + 0.04), (y0 + y1) / 2, 0.035, {
-            color: trimC,
-            wear: wv,
-            grain: 1,
-          });
-        B2(PAINT, ow + 0.22, 0.1, 0.03, uc, y1 + 0.05, 0.035, { color: trimC, wear: wv });
+          B2(
+            PAINT,
+            0.09,
+            o.h + 0.06,
+            0.025,
+            uc + s2 * (ow / 2 + 0.04),
+            (y0 + y1) / 2,
+            0.035,
+            {
+              color: trimC,
+              wear: wv,
+              grain: 1,
+            },
+          );
+        B2(PAINT, ow + 0.22, 0.1, 0.03, uc, y1 + 0.05, 0.035, {
+          color: trimC,
+          wear: wv,
+        });
       } else if (sp.style !== 'mcm' && o.type !== 'arched') {
         // stucco: raised band surround
         for (const s2 of [-1, 1])
@@ -859,7 +1060,10 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           // two sashes, meeting rail, muntins
           B2(PAINT, gw, 0.05, 0.04, uc, yc, -0.05, { color: trimC, wear: wv });
           for (const y of [y0 + 0.05, y1 - 0.05])
-            B2(PAINT, gw, 0.05, 0.035, uc, y, -0.05, { color: trimC, wear: wv });
+            B2(PAINT, gw, 0.05, 0.035, uc, y, -0.05, {
+              color: trimC,
+              wear: wv,
+            });
           for (const s2 of [-1, 1])
             B2(PAINT, 0.045, gh, 0.035, uc + s2 * (gw / 2 - 0.02), yc, -0.05, {
               color: trimC,
@@ -870,12 +1074,17 @@ export function* buildHouseGen(hk, sp, lod = 0) {
               color: trimC,
               wear: wv,
             });
-            B2(PAINT, gw, 0.02, 0.02, uc, yc + gh / 4, -0.055, { color: trimC, wear: wv });
+            B2(PAINT, gw, 0.02, 0.02, uc, yc + gh / 4, -0.055, {
+              color: trimC,
+              wear: wv,
+            });
           }
         } else if (o.type === 'jalousie') {
           // aluminum frame with tilted glass louvers and a crank
           for (const s2 of [-1, 1])
-            B2(STEEL, 0.035, gh, 0.05, uc + s2 * (gw / 2 - 0.017), yc, -0.05, { color: 0xc4c6c4 });
+            B2(STEEL, 0.035, gh, 0.05, uc + s2 * (gw / 2 - 0.017), yc, -0.05, {
+              color: 0xc4c6c4,
+            });
           const nl = Math.floor(gh / 0.105);
           for (let k = 0; k < nl; k++)
             B2(
@@ -889,18 +1098,35 @@ export function* buildHouseGen(hk, sp, lod = 0) {
               { color: o.curtain, wear: o.lit },
               -0.55,
             );
-          B2(STEEL, 0.025, 0.08, 0.04, uc + gw / 2 - 0.12, y0 + 0.1, -0.11, { color: 0x9a9a98 });
+          B2(STEEL, 0.025, 0.08, 0.04, uc + gw / 2 - 0.12, y0 + 0.1, -0.11, {
+            color: 0x9a9a98,
+          });
         } else if (o.type === 'arched') {
           // casement pair, arched transom with radial muntins, keystone
-          B2(PAINT, 0.04, gh, 0.04, uc, yc, -0.05, { color: 0x3a2a20, wear: 0.2 });
-          B2(PAINT, gw, 0.04, 0.04, uc, y1 - 0.05, -0.05, { color: 0x3a2a20, wear: 0.2 });
+          B2(PAINT, 0.04, gh, 0.04, uc, yc, -0.05, {
+            color: 0x3a2a20,
+            wear: 0.2,
+          });
+          B2(PAINT, gw, 0.04, 0.04, uc, y1 - 0.05, -0.05, {
+            color: 0x3a2a20,
+            wear: 0.2,
+          });
         } else if (o.type === 'deco' || o.type === 'ribbon') {
           // steel casements with horizontal muntins
           const nb = o.type === 'deco' ? 3 : 1;
           for (let k = 1; k <= nb; k++)
-            B2(METAL, gw, 0.025, 0.03, uc, y0 + 0.03 + (gh * k) / (nb + 1), -0.05, {
-              color: o.type === 'deco' ? 0xf2f2ee : 0x2b2b2b,
-            });
+            B2(
+              METAL,
+              gw,
+              0.025,
+              0.03,
+              uc,
+              y0 + 0.03 + (gh * k) / (nb + 1),
+              -0.05,
+              {
+                color: o.type === 'deco' ? 0xf2f2ee : 0x2b2b2b,
+              },
+            );
           const nv = o.type === 'ribbon' ? 4 : 2;
           for (let k = 1; k < nv; k++)
             B2(METAL, 0.03, gh, 0.03, uc - gw / 2 + (gw * k) / nv, yc, -0.05, {
@@ -939,7 +1165,9 @@ export function* buildHouseGen(hk, sp, lod = 0) {
       // mid range keeps shutters, awnings and AC units as single solids (slats, struts, bars only up close)
       // shutters
       const sh =
-        o.type === 'sash' || o.type === 'arched' || o.type === 'jalousie' ? sp.shutter : 'none';
+        o.type === 'sash' || o.type === 'arched' || o.type === 'jalousie'
+          ? sp.shutter
+          : 'none';
       if (sh === 'bahama' && o.floor === 0) {
         // top-hinged, propped open on two struts
         const sw = ow + 0.16,
@@ -963,7 +1191,17 @@ export function* buildHouseGen(hk, sp, lod = 0) {
         if (!L0) B2(PEEL, sw, sh2, 0.035, uc, cy, oo, fc, ra);
         else {
           for (const s3 of [-1, 1])
-            B2(PEEL, 0.065, sh2, 0.04, uc + s3 * (sw / 2 - 0.0325), cy, oo, fc, ra);
+            B2(
+              PEEL,
+              0.065,
+              sh2,
+              0.04,
+              uc + s3 * (sw / 2 - 0.0325),
+              cy,
+              oo,
+              fc,
+              ra,
+            );
           for (const t of [0.045, sh2 - 0.045]) {
             const [yy, zz] = at(t);
             B2(PEEL, sw - 0.13, 0.09, 0.04, uc, yy, zz, fc, ra);
@@ -998,7 +1236,11 @@ export function* buildHouseGen(hk, sp, lod = 0) {
               0.008,
               { color: 0x8a8a86 },
             );
-      } else if (sh === 'louver' || sh === 'panel' || (sh === 'bahama' && o.floor > 0)) {
+      } else if (
+        sh === 'louver' ||
+        sh === 'panel' ||
+        (sh === 'bahama' && o.floor > 0)
+      ) {
         // side-hinged pair, open against the wall
         for (const s2 of [-1, 1]) {
           const cu = uc + s2 * (ow / 2 + 0.06 + ow / 4);
@@ -1010,7 +1252,16 @@ export function* buildHouseGen(hk, sp, lod = 0) {
             nk = Math.floor(o.h / 0.075);
           if (sh !== 'panel' && L0) {
             for (const s3 of [-1, 1])
-              B2(PEEL, 0.055, lh, 0.034, cu + s3 * (ow / 4 - 0.0275), yc2, 0.05, fc);
+              B2(
+                PEEL,
+                0.055,
+                lh,
+                0.034,
+                cu + s3 * (ow / 4 - 0.0275),
+                yc2,
+                0.05,
+                fc,
+              );
             for (const yy of [y0 - 0.03 + 0.045, y1 + 0.03 - 0.045])
               B2(PEEL, ow / 2 - 0.11, 0.09, 0.034, cu, yy, 0.05, fc);
             const pitch = (lh - 0.18) / nk;
@@ -1030,15 +1281,33 @@ export function* buildHouseGen(hk, sp, lod = 0) {
             B2(PEEL, ow / 2, lh, 0.03, cu, yc2, 0.05, fc);
             if (L0)
               for (const fy of [0.3, 0.72])
-                B2(PEEL, ow / 2 - 0.1, o.h * 0.36, 0.012, cu, y0 + o.h * fy, 0.069, {
-                  color: kit.mul(C.accent, 0.92),
-                  wear: wr(0.2),
-                });
+                B2(
+                  PEEL,
+                  ow / 2 - 0.1,
+                  o.h * 0.36,
+                  0.012,
+                  cu,
+                  y0 + o.h * fy,
+                  0.069,
+                  {
+                    color: kit.mul(C.accent, 0.92),
+                    wear: wr(0.2),
+                  },
+                );
           }
           if (sh !== 'panel' && L0)
-            B2(STEEL, 0.03, 0.05, 0.03, cu + s2 * (ow / 4 - 0.02), (y0 + y1) / 2, 0.08, {
-              color: 0x2a2a2a,
-            });
+            B2(
+              STEEL,
+              0.03,
+              0.05,
+              0.03,
+              cu + s2 * (ow / 4 - 0.02),
+              (y0 + y1) / 2,
+              0.08,
+              {
+                color: 0x2a2a2a,
+              },
+            );
         }
       }
       // metal awning (ranch / bungalow): striped aluminum hood on arms
@@ -1071,7 +1340,9 @@ export function* buildHouseGen(hk, sp, lod = 0) {
               { color: k % 2 ? 0xf2f0ea : vary(C.accent, 0.03) },
               0.62,
             );
-        B2(METAL, aw, 0.12, 0.012, uc, ya - dep * 0.62 - 0.03, dep - 0.02, { color: 0xf2f0ea });
+        B2(METAL, aw, 0.12, 0.012, uc, ya - dep * 0.62 - 0.03, dep - 0.02, {
+          color: 0xf2f0ea,
+        });
         if (L0)
           for (const s2 of [-1, 1])
             B.rod(
@@ -1087,11 +1358,22 @@ export function* buildHouseGen(hk, sp, lod = 0) {
         const n = Math.round(ow / 0.12),
           ga = o.type === 'arched' ? o.h + ow * 0.4 : o.h;
         for (let k = 0; k <= n; k++)
-          B2(METAL, 0.018, ga, 0.018, uc - ow / 2 + (ow * k) / n, y0 + ga / 2, 0.06, {
+          B2(
+            METAL,
+            0.018,
+            ga,
+            0.018,
+            uc - ow / 2 + (ow * k) / n,
+            y0 + ga / 2,
+            0.06,
+            {
+              color: 0x1c1c1c,
+            },
+          );
+        for (const fy of [0.08, 0.5, 0.92])
+          B2(METAL, ow + 0.04, 0.025, 0.015, uc, y0 + ga * fy, 0.06, {
             color: 0x1c1c1c,
           });
-        for (const fy of [0.08, 0.5, 0.92])
-          B2(METAL, ow + 0.04, 0.025, 0.015, uc, y0 + ga * fy, 0.06, { color: 0x1c1c1c });
         if (sp.grille)
           for (let k = 0; k < n; k += 2)
             B.geo(
@@ -1102,12 +1384,25 @@ export function* buildHouseGen(hk, sp, lod = 0) {
             );
       }
       // window AC unit in some lower sashes
-      if (sp.windowAC && o.floor === 0 && Wl.id !== 'front' && o.type === 'sash' && r() < 0.35) {
-        B2(METAL, ow - 0.12, 0.38, 0.55, uc, y0 + 0.22, 0.12, { color: 0xd8d6cc, wear: 0.4 });
+      if (
+        sp.windowAC &&
+        o.floor === 0 &&
+        Wl.id !== 'front' &&
+        o.type === 'sash' &&
+        r() < 0.35
+      ) {
+        B2(METAL, ow - 0.12, 0.38, 0.55, uc, y0 + 0.22, 0.12, {
+          color: 0xd8d6cc,
+          wear: 0.4,
+        });
         if (L0)
           for (let k = 0; k < 7; k++)
-            B2(METAL, ow - 0.25, 0.012, 0.01, uc, y0 + 0.08 + k * 0.04, 0.4, { color: 0x8a8a84 });
-        B2(METAL, ow - 0.1, 0.03, 0.4, uc, y0 + 0.02, 0.25, { color: 0x6a6a64 });
+            B2(METAL, ow - 0.25, 0.012, 0.01, uc, y0 + 0.08 + k * 0.04, 0.4, {
+              color: 0x8a8a84,
+            });
+        B2(METAL, ow - 0.1, 0.03, 0.4, uc, y0 + 0.02, 0.25, {
+          color: 0x6a6a64,
+        });
       }
       return;
     }
@@ -1117,7 +1412,10 @@ export function* buildHouseGen(hk, sp, lod = 0) {
         dh = o.h,
         yc = y0 + dh / 2,
         doorC = o.kind === 'slider' ? 0xd0d0cc : vary(C.accent, 0.04);
-      B2(PAINT, dw + 0.2, 0.1, 0.05, uc, y0 + dh + 0.05, 0.03, { color: trimC, wear: wv });
+      B2(PAINT, dw + 0.2, 0.1, 0.05, uc, y0 + dh + 0.05, 0.03, {
+        color: trimC,
+        wear: wv,
+      });
       for (const s2 of [-1, 1])
         B2(PAINT, 0.1, dh, 0.05, uc + s2 * (dw / 2 + 0.05), yc, 0.03, {
           color: trimC,
@@ -1133,25 +1431,44 @@ export function* buildHouseGen(hk, sp, lod = 0) {
         }
         return;
       }
-      B2(PAINT, dw, dh, 0.05, uc, yc, -0.06, { color: doorC, wear: wr(0.1), grain: 1 });
+      B2(PAINT, dw, dh, 0.05, uc, yc, -0.06, {
+        color: doorC,
+        wear: wr(0.1),
+        grain: 1,
+      });
       if (L0) {
-        if (o.glazed || r() < 0.4) glass(uc, y0 + dh * 0.72, dw * 0.55, dh * 0.32, -0.03);
+        if (o.glazed || r() < 0.4)
+          glass(uc, y0 + dh * 0.72, dw * 0.55, dh * 0.32, -0.03);
         else
           for (const fy of [0.27, 0.72])
             for (const s2 of [-1, 1])
-              B2(PAINT, dw * 0.34, dh * 0.34, 0.015, uc + s2 * dw * 0.22, y0 + dh * fy, -0.03, {
-                color: kit.mul(doorC, 0.93),
-                wear: wr(0.1),
-              });
+              B2(
+                PAINT,
+                dw * 0.34,
+                dh * 0.34,
+                0.015,
+                uc + s2 * dw * 0.22,
+                y0 + dh * fy,
+                -0.03,
+                {
+                  color: kit.mul(doorC, 0.93),
+                  wear: wr(0.1),
+                },
+              );
         B.cyl(
           STEEL,
           0.03,
           0.03,
           0.05,
-          kit.mulM(Wl.m(uc + dw / 2 - 0.12, y0 + 1.0, -0.01), M(0, 0, 0, PI / 2)),
+          kit.mulM(
+            Wl.m(uc + dw / 2 - 0.12, y0 + 1.0, -0.01),
+            M(0, 0, 0, PI / 2),
+          ),
           { color: 0xb89a50, seg: 8 },
         );
-        B2(CONC, dw + 0.4, 0.04, 0.35, uc, y0 + 0.01, 0.17, { color: 0xb8b2a6 }); // threshold
+        B2(CONC, dw + 0.4, 0.04, 0.35, uc, y0 + 0.01, 0.17, {
+          color: 0xb8b2a6,
+        }); // threshold
         if (Wl.id === 'front') {
           // house numbers
           const digs = String(sp.number).split('').map(Number),
@@ -1159,11 +1476,16 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           for (let k = 0; k < digs.length; k++) {
             const g = new THREE.PlaneGeometry(dW, 0.16);
             const uv = g.attributes.uv;
-            for (let i = 0; i < uv.count; i++) uv.setX(i, (digs[k] + uv.getX(i)) / 10);
+            for (let i = 0; i < uv.count; i++)
+              uv.setX(i, (digs[k] + uv.getX(i)) / 10);
             B.geo(
               mat.digits(),
               g,
-              Wl.m(uc + dw / 2 + 0.3 + (k - (digs.length - 1) / 2) * dW, y0 + 1.75, 0.02),
+              Wl.m(
+                uc + dw / 2 + 0.3 + (k - (digs.length - 1) / 2) * dW,
+                y0 + 1.75,
+                0.02,
+              ),
               { color: sp.style === 'mcm' ? 0x1a1a1a : 0xc8a050 },
             );
           }
@@ -1175,7 +1497,12 @@ export function* buildHouseGen(hk, sp, lod = 0) {
             color: 0xfff0d0,
             wear: sp.lit[0] > 0 || r() < 0.6 ? 1 : 0,
           });
-          lamps.push({ pos: wp(Wl, lu, ly, 0.3), color: 0xffcf96, intensity: 26, range: 7 });
+          lamps.push({
+            pos: wp(Wl, lu, ly, 0.3),
+            color: 0xffcf96,
+            intensity: 26,
+            range: 7,
+          });
           // doormat
           B2(matX.rubber(), 0.8, 0.012, 0.5, uc, y0 + 0.006, 0.45, {
             color: [0x5a4030, 0x2a3a4a, 0x6a2a2a][(r() * 3) | 0],
@@ -1185,21 +1512,34 @@ export function* buildHouseGen(hk, sp, lod = 0) {
       if (o.arch && L1) {
         const R = dw / 2 + 0.1;
         const ring = new THREE.RingGeometry(R, R + 0.14, 16, 1, 0, PI);
-        B.geo(STUCCO, ring, Wl.m(uc, y0 + dh, 0.04), { color: C.trim, wear: 0.2 });
+        B.geo(STUCCO, ring, Wl.m(uc, y0 + dh, 0.04), {
+          color: C.trim,
+          wear: 0.2,
+        });
         const cn = new THREE.Shape();
         cn.moveTo(-R, 0);
         cn.lineTo(-R, R);
         cn.lineTo(R, R);
         cn.lineTo(R, 0);
         cn.absarc(0, 0, R, 0, PI, false);
-        B.geo(STUCCO, new THREE.ShapeGeometry(cn, 8), Wl.m(uc, y0 + dh, -0.004), {
-          color: C.body,
-          wear: 0.3,
-          uvMul: [0.7, 0.7],
+        B.geo(
+          STUCCO,
+          new THREE.ShapeGeometry(cn, 8),
+          Wl.m(uc, y0 + dh, -0.004),
+          {
+            color: C.body,
+            wear: 0.3,
+            uvMul: [0.7, 0.7],
+          },
+        );
+        B2(PAINT, dw, 0.05, 0.05, uc, y0 + dh + 0.025, -0.06, {
+          color: kit.mul(C.accent, 0.9),
         });
-        B2(PAINT, dw, 0.05, 0.05, uc, y0 + dh + 0.025, -0.06, { color: kit.mul(C.accent, 0.9) });
         const fan = new THREE.CircleGeometry(R - 0.02, 12, 0, PI);
-        B.geo(WIN, fan, Wl.m(uc, y0 + dh, -0.07), { color: o.curtain || 0xe8dcc0, wear: 0.6 });
+        B.geo(WIN, fan, Wl.m(uc, y0 + dh, -0.07), {
+          color: o.curtain || 0xe8dcc0,
+          wear: 0.6,
+        });
       }
       return;
     }
@@ -1230,7 +1570,13 @@ export function* buildHouseGen(hk, sp, lod = 0) {
               { color: sp.style === 'med' ? 0x7a5a3c : 0xfafaf6, wear: 0.3 },
             );
         for (let j = 0; j < 4; j++)
-          glass(uc - gw / 2 + gw / 8 + (gw * j) / 4, y0 + gh * 0.85, gw / 4 - 0.2, 0.22, -0.02);
+          glass(
+            uc - gw / 2 + gw / 8 + (gw * j) / 4,
+            y0 + gh * 0.85,
+            gw / 4 - 0.2,
+            0.22,
+            -0.02,
+          );
       }
       for (const s2 of [-1, 1])
         B2(
@@ -1243,10 +1589,19 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           0.03,
           { color: C.trim, wear: wv },
         );
-      B2(sp.finish === 'stucco' ? STUCCO : PAINT, gw + 0.36, 0.14, 0.06, uc, y0 + gh + 0.07, 0.03, {
-        color: C.trim,
-        wear: wv,
-      });
+      B2(
+        sp.finish === 'stucco' ? STUCCO : PAINT,
+        gw + 0.36,
+        0.14,
+        0.06,
+        uc,
+        y0 + gh + 0.07,
+        0.03,
+        {
+          color: C.trim,
+          wear: wv,
+        },
+      );
     }
   }
 
@@ -1264,7 +1619,10 @@ export function* buildHouseGen(hk, sp, lod = 0) {
       const pY = top + (R.parapet || 0.2);
       if (R.type === 'flat' && R.ov < 0.3) {
         // parapet roof (deco): coping, roof deck below, scuppers
-        box(CONC, w - 0.2, 0.06, d - 0.2, 0, top + 0.05, 0, { color: 0x9a968e, wear: 0.6 });
+        box(CONC, w - 0.2, 0.06, d - 0.2, 0, top + 0.05, 0, {
+          color: 0x9a968e,
+          wear: 0.6,
+        });
         for (const Wl of wallList)
           box(
             STUCCO,
@@ -1350,10 +1708,19 @@ export function* buildHouseGen(hk, sp, lod = 0) {
       // mid-century: thin flat or butterfly roof with deep eaves, exposed beam ends, fascia
       const th = 0.22;
       if (R.type === 'flat') {
-        box(CONC, ex1 - ex0, th, ez1 - ez0, 0, eaveY + 0.25 + th / 2, (ez0 + ez1) / 2, {
-          color: 0xd8d4cc,
-          wear: 0.4,
-        });
+        box(
+          CONC,
+          ex1 - ex0,
+          th,
+          ez1 - ez0,
+          0,
+          eaveY + 0.25 + th / 2,
+          (ez0 + ez1) / 2,
+          {
+            color: 0xd8d4cc,
+            wear: 0.4,
+          },
+        );
         box(PAINT, ex1 - ex0 + 0.04, 0.3, 0.06, 0, eaveY + 0.35, ez1, {
           color: C.trim,
           wear: wr(),
@@ -1369,13 +1736,25 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           });
         if (L0)
           for (let x = x0 + 0.4; x < x1; x += 1.2)
-            box(WOOD, 0.1, 0.2, ez1 - ez0 + 0.25, x, eaveY + 0.12, (ez0 + ez1) / 2, {
-              color: 0x6a5240,
-              wear: 0.4,
-            });
+            box(
+              WOOD,
+              0.1,
+              0.2,
+              ez1 - ez0 + 0.25,
+              x,
+              eaveY + 0.12,
+              (ez0 + ez1) / 2,
+              {
+                color: 0x6a5240,
+                wear: 0.4,
+              },
+            );
         // clerestory band under the roof (glass strip)
         if (L1)
-          box(WIN, w - 0.4, 0.22, 0.02, 0, top + 0.13, z1 + 0.012, { color: 0xe8dcc0, wear: 0.4 });
+          box(WIN, w - 0.4, 0.22, 0.02, 0, top + 0.13, z1 + 0.012, {
+            color: 0xe8dcc0,
+            wear: 0.4,
+          });
       } else {
         const dzh = (ez1 - ez0) / 2,
           rise = 0.6;
@@ -1474,7 +1853,10 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           [ex1, ry2, zr],
         ],
       );
-      gables.push([walls.left, d / 2, (d / 2) * pitch], [walls.right, d / 2, (d / 2) * pitch]);
+      gables.push(
+        [walls.left, d / 2, (d / 2) * pitch],
+        [walls.right, d / 2, (d / 2) * pitch],
+      );
     } else if (R.type === 'gableZ') {
       const half = (ex1 - ex0) / 2,
         rise = half * pitch,
@@ -1494,7 +1876,10 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           [xr, ry2, ez0],
         ],
       );
-      gables.push([walls.front, w / 2, (w / 2) * pitch], [walls.back, w / 2, (w / 2) * pitch]);
+      gables.push(
+        [walls.front, w / 2, (w / 2) * pitch],
+        [walls.back, w / 2, (w / 2) * pitch],
+      );
     } else {
       // hip
       const Wx = ex1 - ex0,
@@ -1572,11 +1957,16 @@ export function* buildHouseGen(hk, sp, lod = 0) {
       tri.lineTo(Wl.L, 0);
       tri.lineTo(halfU, rise + 0.02);
       tri.lineTo(0, 0);
-      B.geo(WALLM, new THREE.ShapeGeometry(tri), Wl.m(0, top, sp.finish === 'stucco' ? 0 : -0.02), {
-        color: sp.finish === 'stucco' ? C.body : kit.mul(C.body, 0.92),
-        wear: wear0,
-        uvMul: [1 / 1.4, 1 / 1.4],
-      });
+      B.geo(
+        WALLM,
+        new THREE.ShapeGeometry(tri),
+        Wl.m(0, top, sp.finish === 'stucco' ? 0 : -0.02),
+        {
+          color: sp.finish === 'stucco' ? C.body : kit.mul(C.body, 0.92),
+          wear: wear0,
+          uvMul: [1 / 1.4, 1 / 1.4],
+        },
+      );
       if (L0 && sp.finish === 'lap')
         lap(
           Wl,
@@ -1593,7 +1983,8 @@ export function* buildHouseGen(hk, sp, lod = 0) {
         vboard(
           Wl,
           top,
-          (u) => top + rise * Math.max(0, Math.min(u / halfU, (Wl.L - u) / halfU)),
+          (u) =>
+            top + rise * Math.max(0, Math.min(u / halfU, (Wl.L - u) / halfU)),
           [],
           C.body,
         );
@@ -1629,20 +2020,35 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           ub = halfU;
         const a = wp(Wl, ua, top + 0.02 - ovU * ph + 0.08, ovU + 0.03),
           b = wp(Wl, ub, top + rise + 0.1, ovU + 0.03);
-        B.strut(PAINT, a, b, 0.2, 0.04, { color: C.trim, wear: wr(0.1), roll: 0 });
+        B.strut(PAINT, a, b, 0.2, 0.04, {
+          color: C.trim,
+          wear: wr(0.1),
+          roll: 0,
+        });
       }
     }
     // fascia + gutter along each eave, soffit
     for (const pl of planes) {
       const [a, b] = pl;
-      if (Math.abs(a[1] - eaveY) > 0.01 || Math.abs(b[1] - eaveY) > 0.01) continue;
+      if (Math.abs(a[1] - eaveY) > 0.01 || Math.abs(b[1] - eaveY) > 0.01)
+        continue;
       const len = Math.hypot(b[0] - a[0], b[2] - a[2]),
         ry = Math.atan2(-(b[2] - a[2]), b[0] - a[0]),
         cx = (a[0] + b[0]) / 2,
         cz = (a[2] + b[2]) / 2;
       const nx = -(b[2] - a[2]) / len,
         nz = (b[0] - a[0]) / len;
-      box(PAINT, len, 0.2, 0.035, cx, eaveY - 0.06, cz, { color: C.trim, wear: wr(0.05) }, ry);
+      box(
+        PAINT,
+        len,
+        0.2,
+        0.035,
+        cx,
+        eaveY - 0.06,
+        cz,
+        { color: C.trim, wear: wr(0.05) },
+        ry,
+      );
       if (L1)
         box(
           PAINT,
@@ -1675,11 +2081,20 @@ export function* buildHouseGen(hk, sp, lod = 0) {
         [x1 + 0.08, z1 + 0.08],
         [x0 - 0.08, z0 - 0.08],
       ]) {
-        box(METAL, 0.07, top - 0.1, 0.07, x, (top - 0.1) / 2 + 0.05, z, { color: 0xeeece6 });
-        box(METAL, 0.07, 0.07, 0.4, x, 0.08, z + (z > 0 ? 0.2 : -0.2), { color: 0xeeece6 });
+        box(METAL, 0.07, top - 0.1, 0.07, x, (top - 0.1) / 2 + 0.05, z, {
+          color: 0xeeece6,
+        });
+        box(METAL, 0.07, 0.07, 0.4, x, 0.08, z + (z > 0 ? 0.2 : -0.2), {
+          color: 0xeeece6,
+        });
       }
     }
-    cols.push({ shape: 'box', p: [0, eaveY + 0.6, 0], h: [w / 2 + 0.2, 0.6, d / 2 + 0.2], ry: 0 });
+    cols.push({
+      shape: 'box',
+      p: [0, eaveY + 0.6, 0],
+      h: [w / 2 + 0.2, 0.6, d / 2 + 0.2],
+      ry: 0,
+    });
   }
   // one pitched roof plane with its covering
   function roofPlane(pl, cover, roofC) {
@@ -1702,7 +2117,8 @@ export function* buildHouseGen(hk, sp, lod = 0) {
     const ua = p3.clone().sub(p0).dot(uAx),
       ub = p2.clone().sub(p0).dot(uAx);
     const basis = new THREE.Matrix4().makeBasis(uAx, vAx, nrm).setPosition(p0);
-    const at = (u, v, o) => new THREE.Matrix4().multiplyMatrices(basis, M(u, v, o));
+    const at = (u, v, o) =>
+      new THREE.Matrix4().multiplyMatrices(basis, M(u, v, o));
     // deck (sheathing) under the covering
     const sh = new THREE.Shape();
     sh.moveTo(0, 0);
@@ -1718,7 +2134,10 @@ export function* buildHouseGen(hk, sp, lod = 0) {
       uvMul:
         cover === 'tin'
           ? [1, 1 / Math.max(1, Hv)]
-          : [1 / (deckM.userData.uvScale || 1), 1 / (deckM.userData.uvScale || 1)],
+          : [
+              1 / (deckM.userData.uvScale || 1),
+              1 / (deckM.userData.uvScale || 1),
+            ],
     });
     const under = new THREE.ShapeGeometry(sh);
     {
@@ -1761,15 +2180,31 @@ export function* buildHouseGen(hk, sp, lod = 0) {
       }
     } else if (cover === 'barrel' && L1) {
       const st = 0.26,
-        cyl = new THREE.CylinderGeometry(0.11, 0.11, 1, L0 ? 8 : 4, 1, true, -PI / 2, PI);
+        cyl = new THREE.CylinderGeometry(
+          0.11,
+          0.11,
+          1,
+          L0 ? 8 : 4,
+          1,
+          true,
+          -PI / 2,
+          PI,
+        );
       for (let u = 0.13; u < Lu - 0.05; u += st) {
         const vm = vmax(u);
         if (vm < 0.15) continue;
         B.geo(
           STUCCO,
           cyl,
-          new THREE.Matrix4().multiplyMatrices(at(u, vm / 2, 0.01), M(0, 0, 0, 0, 0, 0, 1, vm, 1)),
-          { color: vary(roofC, 0.07), wear: 0.3 + r() * 0.3, uvMul: [0.4, vm / 1.4] },
+          new THREE.Matrix4().multiplyMatrices(
+            at(u, vm / 2, 0.01),
+            M(0, 0, 0, 0, 0, 0, 1, vm, 1),
+          ),
+          {
+            color: vary(roofC, 0.07),
+            wear: 0.3 + r() * 0.3,
+            uvMul: [0.4, vm / 1.4],
+          },
         );
         if (L0)
           for (let v = 0.38; v < vm - 0.1; v += 0.38)
@@ -1826,10 +2261,15 @@ export function* buildHouseGen(hk, sp, lod = 0) {
             wear: 0.4,
             grain: 2,
           });
-      else box(WOOD, w, 0.04, pd, 0, y - 0.02, (zA + zB) / 2, { color: 0xa49c90, wear: 0.4 });
+      else
+        box(WOOD, w, 0.04, pd, 0, y - 0.02, (zA + zB) / 2, {
+          color: 0xa49c90,
+          wear: 0.4,
+        });
       col(0, y - 0.15, (zA + zB) / 2, w, 0.3, pd);
       // r8 (user bug: mailbox through the stairs, car under them): the stair comes down on the side AWAY from the driveway
-      const stairX = (sp.stairSide ?? (sp.drvU > 0 ? -1 : 1)) < 0 ? x0 + 0.65 : x1 - 0.65; // sp.stairSide: set by the world when one side's foot would land on a road / water
+      const stairX =
+        (sp.stairSide ?? (sp.drvU > 0 ? -1 : 1)) < 0 ? x0 + 0.65 : x1 - 0.65; // sp.stairSide: set by the world when one side's foot would land on a road / water
       railing(
         [
           [x0, zB - 0.05],
@@ -1880,7 +2320,10 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           { color: 0x8a8478, wear: 0.5 },
         );
         if (L1) {
-          railLine([stairX + s2 * 0.6, y + 0.95, sz], [stairX + s2 * 0.6, 1.0, zEnd - 0.08]);
+          railLine(
+            [stairX + s2 * 0.6, y + 0.95, sz],
+            [stairX + s2 * 0.6, 1.0, zEnd - 0.08],
+          );
           box(PAINT, 0.1, 1.08, 0.1, stairX + s2 * 0.6, 0.52, zEnd - 0.08, {
             color: C.trim,
             wear: wr(0.15),
@@ -1934,7 +2377,13 @@ export function* buildHouseGen(hk, sp, lod = 0) {
         vary(C.roof, 0.04),
       );
       if (L0) porchStuff(y, z1 + 0.6, zB - 0.4);
-      ceilingFan(0, yr - 0.3, (zA + zB) / 2);
+      // the roof plane rises 0.45 m from (zB + 0.25, yr - 0.15) to (z1, yr + 0.3): the fan hangs from it on a short rod
+      {
+        const fz = (zA + zB) / 2,
+          dz = z1 - zB - 0.25,
+          yc = yr - 0.15 + ((fz - zB - 0.25) / dz) * 0.45;
+        ceilingFan(0, yr - 0.3, fz, { yc, rod: 0.18, slope: [0, 0.45 / dz] });
+      }
     } else if (
       P.kind === 'porch' ||
       P.kind === 'stoop' ||
@@ -1955,7 +2404,10 @@ export function* buildHouseGen(hk, sp, lod = 0) {
                 : 2.6;
       let pcx = sp.duplex
           ? 0
-          : Math.max(x0 + wide / 2 + 0.2, Math.min(x1 - wide / 2 - 0.2, x0 + du)),
+          : Math.max(
+              x0 + wide / 2 + 0.2,
+              Math.min(x1 - wide / 2 - 0.2, x0 + du),
+            ),
         zA = z1,
         zB = z1 + pd;
       const y = P.kind === 'porch' ? F : Math.min(F, 0.35);
@@ -1966,18 +2418,36 @@ export function* buildHouseGen(hk, sp, lod = 0) {
       });
       if (L0 && sp.style === 'deco')
         for (let k = 0; k < 40; k++)
-          box(CONC, 0.03, 0.002, 0.03, pcx + (r() - 0.5) * wide, y + 0.021, zA + r() * pd, {
-            color: [0x7a9a9a, 0xd06a6a, 0x3a3a3a][k % 3],
-          }); // terrazzo chips
+          box(
+            CONC,
+            0.03,
+            0.002,
+            0.03,
+            pcx + (r() - 0.5) * wide,
+            y + 0.021,
+            zA + r() * pd,
+            {
+              color: [0x7a9a9a, 0xd06a6a, 0x3a3a3a][k % 3],
+            },
+          ); // terrazzo chips
       col(pcx, y / 2, (zA + zB) / 2, wide, y, pd);
       const nS = Math.max(1, Math.round(y / 0.18));
       for (let i = 0; i < nS; i++) {
         const sy = y - (y / nS) * (i + 1),
           sz = zB + 0.3 * i + 0.15;
-        box(CONC, 1.5, y / nS + 0.02, 0.32, pcx + (sp.duplex ? 0 : 0), sy + y / nS / 2 - 0.01, sz, {
-          color: 0xc4beb2,
-          wear: 0.4,
-        });
+        box(
+          CONC,
+          1.5,
+          y / nS + 0.02,
+          0.32,
+          pcx + (sp.duplex ? 0 : 0),
+          sy + y / nS / 2 - 0.01,
+          sz,
+          {
+            color: 0xc4beb2,
+            wear: 0.4,
+          },
+        );
       }
       if (P.kind === 'porch') {
         // bungalow: tapered columns on brick piers, low wall / balusters, gable or shed roof
@@ -2019,7 +2489,10 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           y,
           [],
         );
-        box(PAINT, wide, 0.22, 0.12, pcx, ytop + 0.05, zB - 0.25, { color: C.trim, wear: wr(0.1) });
+        box(PAINT, wide, 0.22, 0.12, pcx, ytop + 0.05, zB - 0.25, {
+          color: C.trim,
+          wear: wr(0.1),
+        });
         roofPlane(
           [
             [pcx - wide / 2 - 0.25, ytop + 0.05, zB + 0.2],
@@ -2031,12 +2504,22 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           vary(C.roof, 0.04),
         );
         if (L0) {
-          box(PAINT, wide - 0.2, 0.02, pd - 0.2, pcx, ytop - 0.08, (zA + zB) / 2, {
-            color: 0xa9cfd6,
-          });
+          box(
+            PAINT,
+            wide - 0.2,
+            0.02,
+            pd - 0.2,
+            pcx,
+            ytop - 0.08,
+            (zA + zB) / 2,
+            {
+              color: 0xa9cfd6,
+            },
+          );
           porchStuff(y, z1 + 0.5, zB - 0.6, pcx, wide);
         }
-        ceilingFan(pcx, ytop - 0.3, (zA + zB) / 2);
+        // flush under the haint-blue porch ceiling (its underside is ytop - 0.09)
+        ceilingFan(pcx, ytop - 0.3, (zA + zB) / 2, { yc: ytop - 0.09 });
       } else if (P.kind === 'loggia') {
         // three arches on columns, barrel roof over
         const n = 3,
@@ -2044,14 +2527,32 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           sp2 = wide / n;
         for (let k = 0; k <= n; k++) {
           const x = pcx - wide / 2 + k * sp2;
-          B.cyl(STUCCO, 0.15, 0.17, yt - y - 0.6, M(x, y + (yt - y - 0.6) / 2, zB - 0.2), {
-            seg: L0 ? 12 : 6,
+          B.cyl(
+            STUCCO,
+            0.15,
+            0.17,
+            yt - y - 0.6,
+            M(x, y + (yt - y - 0.6) / 2, zB - 0.2),
+            {
+              seg: L0 ? 12 : 6,
+              color: C.trim,
+              wear: 0.3,
+            },
+          );
+          box(STUCCO, 0.42, 0.2, 0.42, x, y + 0.1, zB - 0.2, {
             color: C.trim,
             wear: 0.3,
           });
-          box(STUCCO, 0.42, 0.2, 0.42, x, y + 0.1, zB - 0.2, { color: C.trim, wear: 0.3 });
-          box(STUCCO, 0.42, 0.18, 0.42, x, yt - 0.6, zB - 0.2, { color: C.trim, wear: 0.3 });
-          cols.push({ shape: 'cyl', p: [x, (y + yt) / 2, zB - 0.2], r: 0.17, hh: (yt - y) / 2 });
+          box(STUCCO, 0.42, 0.18, 0.42, x, yt - 0.6, zB - 0.2, {
+            color: C.trim,
+            wear: 0.3,
+          });
+          cols.push({
+            shape: 'cyl',
+            p: [x, (y + yt) / 2, zB - 0.2],
+            r: 0.17,
+            hh: (yt - y) / 2,
+          });
         }
         for (let k = 0; k < n; k++) {
           const xc = pcx - wide / 2 + (k + 0.5) * sp2,
@@ -2096,9 +2597,15 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           range: 6,
         });
         if (L1) {
-          B.rod(METAL, [pcx, yt + 0.3, (zA + zB) / 2], [pcx, yt - 0.25, (zA + zB) / 2], 0.008, {
-            color: 0x1a1a1a,
-          });
+          B.rod(
+            METAL,
+            [pcx, yt + 0.3, (zA + zB) / 2],
+            [pcx, yt - 0.25, (zA + zB) / 2],
+            0.008,
+            {
+              color: 0x1a1a1a,
+            },
+          );
           B.cyl(BULB, 0.12, 0.09, 0.3, M(pcx, yt - 0.4, (zA + zB) / 2), {
             seg: 6,
             color: 0xffe8c0,
@@ -2108,15 +2615,36 @@ export function* buildHouseGen(hk, sp, lod = 0) {
       } else if (P.kind === 'canopy') {
         // mid-century: flat canopy on thin steel posts, breeze-block screen wall
         const yt = top + 0.05;
-        box(CONC, wide + 0.8, 0.12, pd + 0.4, pcx, yt + 0.25, (zA + zB) / 2 + 0.2, {
-          color: 0xe6e2da,
-          wear: 0.3,
+        box(
+          CONC,
+          wide + 0.8,
+          0.12,
+          pd + 0.4,
+          pcx,
+          yt + 0.25,
+          (zA + zB) / 2 + 0.2,
+          {
+            color: 0xe6e2da,
+            wear: 0.3,
+          },
+        );
+        box(PAINT, wide + 0.84, 0.2, 0.05, pcx, yt + 0.25, zB + 0.42, {
+          color: C.trim,
+          wear: 0.2,
         });
-        box(PAINT, wide + 0.84, 0.2, 0.05, pcx, yt + 0.25, zB + 0.42, { color: C.trim, wear: 0.2 });
         for (const x of [pcx - wide / 2, pcx + wide / 2]) {
-          box(METAL, 0.08, yt + 0.25 - y, 0.08, x, (y + yt + 0.25) / 2, zB + 0.1, {
-            color: 0x2b2b2b,
-          });
+          box(
+            METAL,
+            0.08,
+            yt + 0.25 - y,
+            0.08,
+            x,
+            (y + yt + 0.25) / 2,
+            zB + 0.1,
+            {
+              color: 0x2b2b2b,
+            },
+          );
           cols.push({
             shape: 'box',
             p: [x, (y + yt) / 2, zB + 0.1],
@@ -2137,7 +2665,12 @@ export function* buildHouseGen(hk, sp, lod = 0) {
             { color: C.trim === 0x2b2b2b ? 0xf0ede6 : C.trim, wear: 0.3 },
             (PI / 2) * 0,
           );
-          cols.push({ shape: 'box', p: [bx, y + 1, zA + pd * 0.6], h: [0.8, 1, 0.1], ry: 0 });
+          cols.push({
+            shape: 'box',
+            p: [bx, y + 1, zA + pd * 0.6],
+            h: [0.8, 1, 0.1],
+            ry: 0,
+          });
         }
         if (L0) {
           potPlant(pcx + wide / 2 - 0.4, y, zB - 0.3, 0x2b2b2b, true);
@@ -2147,18 +2680,28 @@ export function* buildHouseGen(hk, sp, lod = 0) {
         // deco eyebrow canopy / ranch stoop with roof extension on posts
         const yt = P.kind === 'eyebrow' ? F + 2.45 : top - 0.05;
         if (P.kind === 'eyebrow') {
-          box(STUCCO, wide + 0.3, 0.1, 0.8, pcx, yt, z1 + 0.4, { color: C.trim, wear: 0.3 });
+          box(STUCCO, wide + 0.3, 0.1, 0.8, pcx, yt, z1 + 0.4, {
+            color: C.trim,
+            wear: 0.3,
+          });
           box(STUCCO, wide + 0.3, 0.08, 0.06, pcx, yt + 0.09, z1 + 0.78, {
             color: C.trim,
             wear: 0.3,
           });
           if (L1)
             for (const x of [pcx - wide / 2 + 0.1, pcx + wide / 2 - 0.1])
-              box(METAL, 0.05, 0.9, 0.05, x, y + 0.45 + 0.04, zB - 0.1, { color: 0xf2f2ee });
-          if (L1) box(METAL, wide - 0.2, 0.05, 0.05, pcx, y + 0.9, zB - 0.1, { color: 0xf2f2ee });
+              box(METAL, 0.05, 0.9, 0.05, x, y + 0.45 + 0.04, zB - 0.1, {
+                color: 0xf2f2ee,
+              });
+          if (L1)
+            box(METAL, wide - 0.2, 0.05, 0.05, pcx, y + 0.9, zB - 0.1, {
+              color: 0xf2f2ee,
+            });
         } else {
           for (const x of [pcx - wide / 2 + 0.15, pcx + wide / 2 - 0.15]) {
-            box(METAL, 0.1, yt - y, 0.1, x, (y + yt) / 2, zB - 0.12, { color: 0xf2f0ea });
+            box(METAL, 0.1, yt - y, 0.1, x, (y + yt) / 2, zB - 0.12, {
+              color: 0xf2f0ea,
+            });
             if (L0)
               for (let k = 0; k < 6; k++)
                 B.geo(
@@ -2217,8 +2760,28 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           cx = (A[0] + Bq[0]) / 2,
           cz = (A[1] + Bq[1]) / 2,
           len = q - p;
-        box(PAINT, len, 0.06, 0.12, cx, y + 0.98, cz, { color: C.trim, wear: wr(0.15) }, ry);
-        box(PAINT, len, 0.05, 0.08, cx, y + 0.1, cz, { color: C.trim, wear: wr(0.2) }, ry);
+        box(
+          PAINT,
+          len,
+          0.06,
+          0.12,
+          cx,
+          y + 0.98,
+          cz,
+          { color: C.trim, wear: wr(0.15) },
+          ry,
+        );
+        box(
+          PAINT,
+          len,
+          0.05,
+          0.08,
+          cx,
+          y + 0.1,
+          cz,
+          { color: C.trim, wear: wr(0.2) },
+          ry,
+        );
         for (const t of [0, len])
           box(
             PAINT,
@@ -2256,14 +2819,33 @@ export function* buildHouseGen(hk, sp, lod = 0) {
             { color: kit.mul(C.trim, 0.85), wear: 0.3 },
             ry,
           );
-        cols.push({ shape: 'box', p: [cx, y + 0.55, cz], h: [len / 2, 0.55, 0.06], ry });
+        cols.push({
+          shape: 'box',
+          p: [cx, y + 0.55, cz],
+          h: [len / 2, 0.55, 0.06],
+          ry,
+        });
       }
     }
   }
-  function ceilingFan(x, y, z) {
+  function ceilingFan(x, y, z, o = {}) {
     if (!L0) return;
+    // the user's fan model (porchFans), mounted at the ceiling height o.yc; the code fan below is ?libswap=0
+    if (CURB_LIB && !SWAP_OFF && o.yc != null) {
+      porchFans.push({
+        x,
+        y: o.yc,
+        z,
+        rod: o.rod || 0,
+        slope: o.slope || null,
+      });
+      return;
+    }
     B.rod(STEEL, [x, y + 0.3, z], [x, y, z], 0.012, { color: 0x2a2a2a });
-    B.cyl(METAL, 0.09, 0.07, 0.12, M(x, y - 0.04, z), { color: 0x3a3028, seg: 10 });
+    B.cyl(METAL, 0.09, 0.07, 0.12, M(x, y - 0.04, z), {
+      color: 0x3a3028,
+      seg: 10,
+    });
     for (let k = 0; k < 4; k++)
       box(
         WOOD,
@@ -2279,7 +2861,10 @@ export function* buildHouseGen(hk, sp, lod = 0) {
   }
   function potPlant(x, y, z, potC, tall = false) {
     B.cyl(PLAST, 0.17, 0.12, 0.3, M(x, y + 0.15, z), { seg: 10, color: potC });
-    B.cyl(matX.matte(), 0.15, 0.15, 0.02, M(x, y + 0.29, z), { seg: 10, color: 0x3a2a1c });
+    B.cyl(matX.matte(), 0.15, 0.15, 0.02, M(x, y + 0.29, z), {
+      seg: 10,
+      color: 0x3a2a1c,
+    });
     const n = tall ? 7 : 11;
     for (let k = 0; k < n; k++) {
       const a = k * 2.4 + r(),
@@ -2323,9 +2908,48 @@ export function* buildHouseGen(hk, sp, lod = 0) {
       const x = cx - wide / 2 + 0.6 + r() * (wide - 1.2),
         z = za + r() * Math.max(0.1, zb - za);
       const t = (k + sp.seed) % 4;
+      // libswap: Wicker Chair 1 facing the street / Plant Pot 1's potted palm (street/wicker_chair.glb, palm_pot.glb), placed
+      // flush on the porch floor by lotProps; the rng draws stay the same as the code-built ones
+      if (CURB_LIB && !SWAP_OFF && t <= 2) {
+        if (t <= 1) {
+          porchLib.push({
+            name: 'wicker_chair',
+            x,
+            y,
+            z,
+            ry: (r() - 0.5) * 0.8,
+          });
+        } else {
+          r();
+          const tall = r() < 0.5;
+          porchLib.push({
+            name: 'palm_pot',
+            x,
+            y,
+            z,
+            ry: x * 3.7,
+            s: tall ? 1 : 0.72,
+          });
+        }
+        continue;
+      }
       if (t === 0 || t === 1)
-        chair(x, y, z, PI + (r() - 0.5) * 0.8, cc, sp.style === 'bungalow' || sp.style === 'keys');
-      else if (t === 2) potPlant(x, y, z, [0xb8643c, 0x2a5a8a, 0xe8e2d2][(r() * 3) | 0], r() < 0.5);
+        chair(
+          x,
+          y,
+          z,
+          PI + (r() - 0.5) * 0.8,
+          cc,
+          sp.style === 'bungalow' || sp.style === 'keys',
+        );
+      else if (t === 2)
+        potPlant(
+          x,
+          y,
+          z,
+          [0xb8643c, 0x2a5a8a, 0xe8e2d2][(r() * 3) | 0],
+          r() < 0.5,
+        );
       else {
         box(PLAST, 0.5, 0.42, 0.5, x, y + 0.21, z, { color: 0x3a3a3a });
         box(PLAST, 0.56, 0.03, 0.56, x, y + 0.43, z, { color: 0x2a2a2a });
@@ -2363,10 +2987,19 @@ export function* buildHouseGen(hk, sp, lod = 0) {
       (zA + zB) / 2,
       { color: sp.style === 'mcm' ? 0xe6e2da : 0xe8e6e0, wear: 0.4 },
     );
-    box(PAINT, 0.05, 0.22, zB - zA + 0.44, cxm + sgn * (cw / 2 + 0.1), yt + 0.02, (zA + zB) / 2, {
-      color: C.trim,
-      wear: 0.3,
-    });
+    box(
+      PAINT,
+      0.05,
+      0.22,
+      zB - zA + 0.44,
+      cxm + sgn * (cw / 2 + 0.1),
+      yt + 0.02,
+      (zA + zB) / 2,
+      {
+        color: C.trim,
+        wear: 0.3,
+      },
+    );
     if (L0)
       for (let z = zA; z < zB; z += 0.6)
         box(METAL, cw, 0.05, 0.04, cxm, yt - 0.03, z, { color: 0xd8d6d0 });
@@ -2397,18 +3030,36 @@ export function* buildHouseGen(hk, sp, lod = 0) {
       const x = sx + side * 0.75,
         z = z0 + d * 0.35,
         y = sp.stilt ? F - 0.25 : 0;
-      if (sp.stilt) box(WOOD, 1.0, 0.06, 1.0, x, y - 0.04, z, { color: 0x8a8478 });
+      if (sp.stilt)
+        box(WOOD, 1.0, 0.06, 1.0, x, y - 0.04, z, { color: 0x8a8478 });
       else box(CONC, 1.0, 0.1, 1.0, x, 0.05, z, { color: 0xb8b2a6 });
-      box(METAL, 0.78, 0.72, 0.78, x, y + 0.08 + 0.36, z, { color: 0xc8c6bc, wear: 0.4 });
+      box(METAL, 0.78, 0.72, 0.78, x, y + 0.08 + 0.36, z, {
+        color: 0xc8c6bc,
+        wear: 0.4,
+      });
       if (L0) {
-        B.cyl(METAL, 0.3, 0.3, 0.02, M(x, y + 0.81, z), { seg: 16, color: 0x2a2a2a });
+        B.cyl(METAL, 0.3, 0.3, 0.02, M(x, y + 0.81, z), {
+          seg: 16,
+          color: 0x2a2a2a,
+        });
         for (let k = 0; k < 8; k++)
-          box(METAL, 0.8, 0.012, 0.01, x, y + 0.82, z - 0.3 + k * 0.085, { color: 0x6a6a64 });
+          box(METAL, 0.8, 0.012, 0.01, x, y + 0.82, z - 0.3 + k * 0.085, {
+            color: 0x6a6a64,
+          });
         for (let k = 0; k < 14; k++)
           for (const q of [-1, 1])
-            box(METAL, 0.79, 0.012, 0.01, x, y + 0.15 + k * 0.045, z + q * 0.395, {
-              color: 0x8a8a84,
-            });
+            box(
+              METAL,
+              0.79,
+              0.012,
+              0.01,
+              x,
+              y + 0.15 + k * 0.045,
+              z + q * 0.395,
+              {
+                color: 0x8a8a84,
+              },
+            );
         B.tube(
           STEEL,
           [
@@ -2420,7 +3071,12 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           { color: 0x1a1a1a },
         );
       }
-      cols.push({ shape: 'box', p: [x, y + 0.45, z], h: [0.42, 0.45, 0.42], ry: 0 });
+      cols.push({
+        shape: 'box',
+        p: [x, y + 0.45, z],
+        h: [0.42, 0.45, 0.42],
+        ry: 0,
+      });
     }
     // electric meter and hose bib with a coiled hose
     if (L0) {
@@ -2457,7 +3113,15 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           M(hx, 0.48, hz, 0.15, Wl.ry),
           { color: 0x2f6a3a },
         );
-        box(STEEL, 0.06, 0.06, 0.15, ...wp(Wl, u + 1.2, 0.75, 0.06), { color: 0xb08a40 }, Wl.ry);
+        box(
+          STEEL,
+          0.06,
+          0.06,
+          0.15,
+          ...wp(Wl, u + 1.2, 0.75, 0.06),
+          { color: 0xb08a40 },
+          Wl.ry,
+        );
       }
     }
     // satellite dish, solar water heater, vent stacks
@@ -2474,16 +3138,45 @@ export function* buildHouseGen(hk, sp, lod = 0) {
       );
     }
     if (sp.solar && L1 && sp.roof.type !== 'flat') {
-      box(METAL, 1.2, 0.08, 2.0, x0 + 1.6, top + 0.9, z0 + 1.0, { color: 0x1a2430 }, 0, -0.35);
+      box(
+        METAL,
+        1.2,
+        0.08,
+        2.0,
+        x0 + 1.6,
+        top + 0.9,
+        z0 + 1.0,
+        { color: 0x1a2430 },
+        0,
+        -0.35,
+      );
       if (L0)
-        box(METAL, 0.5, 0.5, 1.2, x0 + 1.6, top + 1.4, z0 + 0.4, { color: 0xe8e6e0 }, PI / 2, 0);
+        box(
+          METAL,
+          0.5,
+          0.5,
+          1.2,
+          x0 + 1.6,
+          top + 1.4,
+          z0 + 0.4,
+          { color: 0xe8e6e0 },
+          PI / 2,
+          0,
+        );
     }
     if (L0 && sp.roof.type !== 'flat' && sp.roof.type !== 'butterfly')
       for (const x of [x0 + w * 0.3, x0 + w * 0.62])
-        B.cyl(STEEL, 0.04, 0.04, 0.5, M(x, top + 0.4 + d * 0.25 * sp.roof.pitch, z0 + d * 0.25), {
-          color: 0x6a6a68,
-          seg: 8,
-        });
+        B.cyl(
+          STEEL,
+          0.04,
+          0.04,
+          0.5,
+          M(x, top + 0.4 + d * 0.25 * sp.roof.pitch, z0 + d * 0.25),
+          {
+            color: 0x6a6a68,
+            seg: 8,
+          },
+        );
     // lawn flamingos
     if (L0)
       for (let k = 0; k < sp.flamingos; k++) {
@@ -2496,7 +3189,9 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           M(x, 0.55, z, 0, r() * 6, 0, 1, 0.7, 1.4),
           { color: 0xf06a9a },
         );
-        B.strut(PLAST, [x, 0.6, z + 0.12], [x, 0.85, z + 0.18], 0.04, 0.04, { color: 0xf06a9a });
+        B.strut(PLAST, [x, 0.6, z + 0.12], [x, 0.85, z + 0.18], 0.04, 0.04, {
+          color: 0xf06a9a,
+        });
       }
   }
   // ---------------------------------------------------------------- yard (map lots)
@@ -2512,7 +3207,10 @@ export function* buildHouseGen(hk, sp, lod = 0) {
         ? sp.drvU > 0
           ? x1 + 1.85
           : x0 - 1.85
-        : Math.max(-sideX + 1.7, Math.min(sideX - 1.7, sp.drvU > 0 ? x1 + 1.7 : x0 - 1.7));
+        : Math.max(
+            -sideX + 1.7,
+            Math.min(sideX - 1.7, sp.drvU > 0 ? x1 + 1.7 : x0 - 1.7),
+          );
     const zd0 = g ? z1 + 0.05 : sp.carport ? z0 + 0.6 : z1 - 1.5,
       dw = 3.0;
     // driveway: poured panels with saw-cut joints and stains (lod 0), one slab at mid range
@@ -2527,7 +3225,11 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           drive = { x: xd, z: zd0 + len / 2, w: dw + 0.6, len: len + 0.6 };
           vary(0xd6cdb8, 0.05);
         } else {
-          const SH = mat.pbr('shell_floor_01', { rep: 2.6, gain: 1.4, grunge: true });
+          const SH = mat.pbr('shell_floor_01', {
+            rep: 2.6,
+            gain: 1.4,
+            grunge: true,
+          });
           box(SH, dw + 0.4, 0.03, len + 0.2, xd, 0.012, zd0 + len / 2, {
             color: vary(0xd6cdb8, 0.05),
             wear: 0.5,
@@ -2537,10 +3239,19 @@ export function* buildHouseGen(hk, sp, lod = 0) {
         for (let k = 0; k < n; k++) {
           const za = zd0 + (len * k) / n,
             zb = zd0 + (len * (k + 1)) / n;
-          box(CONC, dw - 0.02, 0.06, zb - za - (L0 ? 0.02 : 0), xd, 0.0, (za + zb) / 2, {
-            color: vary(0xbfbfba, 0.035),
-            wear: 0.3 + r() * 0.4,
-          });
+          box(
+            CONC,
+            dw - 0.02,
+            0.06,
+            zb - za - (L0 ? 0.02 : 0),
+            xd,
+            0.0,
+            (za + zb) / 2,
+            {
+              color: vary(0xbfbfba, 0.035),
+              wear: 0.3 + r() * 0.4,
+            },
+          );
         } // neutral weathered concrete (was tan)
       if (L0)
         for (let k = 0; k < 3; k++) {
@@ -2564,10 +3275,19 @@ export function* buildHouseGen(hk, sp, lod = 0) {
         for (let k = 0; k < n2; k++) {
           const za = zw0 + ((zRoad - zw0) * k) / n2,
             zb = zw0 + ((zRoad - zw0) * (k + 1)) / n2;
-          box(matX.pavers(), 1.1, 0.05, zb - za - (L0 ? 0.04 : 0), xw, 0.0, (za + zb) / 2, {
-            color: vary(0xd8ccb4, 0.05),
-            wear: 0.3,
-          });
+          box(
+            matX.pavers(),
+            1.1,
+            0.05,
+            zb - za - (L0 ? 0.04 : 0),
+            xw,
+            0.0,
+            (za + zb) / 2,
+            {
+              color: vary(0xd8ccb4, 0.05),
+              wear: 0.3,
+            },
+          );
         }
       }
       // front fence along the lot line, gaps at the driveway and the walk (gate)
@@ -2599,7 +3319,10 @@ export function* buildHouseGen(hk, sp, lod = 0) {
             },
           });
       } else {
-        B.box(WOOD, 0.1, 1.05, 0.1, M(mx, 0.52, zRoad - 0.4), { color: 0xe8e4da, wear: 0.3 });
+        B.box(WOOD, 0.1, 1.05, 0.1, M(mx, 0.52, zRoad - 0.4), {
+          color: 0xe8e4da,
+          wear: 0.3,
+        });
         B.box(METAL, 0.22, 0.24, 0.48, M(mx, 1.12, zRoad - 0.4), {
           color: [0x2a2a2a, 0xe8e4da, 0x2a4a6a, 0x6a2a2a][(r() * 4) | 0],
           wear: 0.3,
@@ -2609,7 +3332,9 @@ export function* buildHouseGen(hk, sp, lod = 0) {
             seg: 10,
             color: 0x2a2a2a,
           });
-          B.box(METAL, 0.02, 0.12, 0.03, M(mx + 0.12, 1.25, zRoad - 0.3), { color: 0xc8302a });
+          B.box(METAL, 0.02, 0.12, 0.03, M(mx + 0.12, 1.25, zRoad - 0.3), {
+            color: 0xc8302a,
+          });
         }
       }
       if (sp.bins && L1 && !CURB_LIB)
@@ -2619,30 +3344,66 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           B.box(PLAST, 0.6, 1.0, 0.7, M(bx, 0.5, bz, 0, (r() - 0.5) * 0.3), {
             color: [0x2f5a3a, 0x3a3e44, 0x2c4f7c][k + ((r() * 2) | 0)],
           });
-          if (L0) B.box(PLAST, 0.64, 0.05, 0.74, M(bx, 1.02, bz), { color: 0x2a2a2a });
-          cols.push({ shape: 'box', p: [bx, 0.5, bz], h: [0.3, 0.5, 0.35], ry: 0 });
+          if (L0)
+            B.box(PLAST, 0.64, 0.05, 0.74, M(bx, 1.02, bz), {
+              color: 0x2a2a2a,
+            });
+          cols.push({
+            shape: 'box',
+            p: [bx, 0.5, bz],
+            h: [0.3, 0.5, 0.35],
+            ry: 0,
+          });
         }
-      if (sp.car) cars.push({ x: xd, z: Math.min(zRoad - 3.2, zd0 + 2.8 + (g ? 1 : 0)), ry: PI });
+      if (sp.car)
+        cars.push({
+          x: xd,
+          z: Math.min(zRoad - 3.2, zd0 + 2.8 + (g ? 1 : 0)),
+          ry: PI,
+        });
     }
     // pool behind the house (flush with the yard): coping, tile band, water; screen cage on some
     if (sp.pool && lod < 2) {
       const pw = Math.min(w - 2, 8),
         pd = Math.min(Y.back - 3.5, 4.2),
         pz = z0 - 2.0 - pd / 2;
-      box(CONC, pw + 2.4, 0.06, pd + 2.4, 0, 0.0, pz, { color: 0xd8d0c0, wear: 0.3 });
+      box(CONC, pw + 2.4, 0.06, pd + 2.4, 0, 0.0, pz, {
+        color: 0xd8d0c0,
+        wear: 0.3,
+      });
       for (const sgn of [-1, 1]) {
-        box(CONC, pw + 0.6, 0.08, 0.3, 0, 0.04, pz + sgn * (pd / 2 + 0.15), { color: 0xeee8dc });
-        box(CONC, 0.3, 0.08, pd, sgn * (pw / 2 + 0.15), 0.04, pz, { color: 0xeee8dc });
+        box(CONC, pw + 0.6, 0.08, 0.3, 0, 0.04, pz + sgn * (pd / 2 + 0.15), {
+          color: 0xeee8dc,
+        });
+        box(CONC, 0.3, 0.08, pd, sgn * (pw / 2 + 0.15), 0.04, pz, {
+          color: 0xeee8dc,
+        });
       }
-      box(mat.poolWater(), pw, 0.02, pd, 0, 0.035, pz, { color: 0x3ab8d0, uvS: 3 });
+      box(mat.poolWater(), pw, 0.02, pd, 0, 0.035, pz, {
+        color: 0x3ab8d0,
+        uvS: 3,
+      });
       if (L0) {
         for (const sgn of [-1, 1]) {
-          box(matX.ceramic(), pw, 0.04, 0.02, 0, 0.02, pz + sgn * (pd / 2 - 0.01), {
-            color: 0x2a5a9a,
-          });
+          box(
+            matX.ceramic(),
+            pw,
+            0.04,
+            0.02,
+            0,
+            0.02,
+            pz + sgn * (pd / 2 - 0.01),
+            {
+              color: 0x2a5a9a,
+            },
+          );
         }
-        box(STEEL, 0.04, 0.9, 0.04, pw / 2 - 0.4, 0.45, pz - pd / 2 + 0.05, { color: 0xd8d8d4 });
-        box(STEEL, 0.04, 0.9, 0.04, pw / 2 - 0.9, 0.45, pz - pd / 2 + 0.05, { color: 0xd8d8d4 });
+        box(STEEL, 0.04, 0.9, 0.04, pw / 2 - 0.4, 0.45, pz - pd / 2 + 0.05, {
+          color: 0xd8d8d4,
+        });
+        box(STEEL, 0.04, 0.9, 0.04, pw / 2 - 0.9, 0.45, pz - pd / 2 + 0.05, {
+          color: 0xd8d8d4,
+        });
         for (let k = 0; k < 2; k++)
           chair(-pw / 2 + 1 + k * 1.1, 0.06, pz + pd / 2 + 0.9, PI, 0xf2f0ea);
       }
@@ -2652,26 +3413,42 @@ export function* buildHouseGen(hk, sp, lod = 0) {
           cz0 = pz - pd / 2 - 1.3,
           ch = 3.4;
         for (const x of [cx0, (cx0 + cx1) / 2, cx1])
-          for (const z of [cz0, z0]) box(METAL, 0.08, ch, 0.08, x, ch / 2, z, { color: 0xe8e8e4 });
+          for (const z of [cz0, z0])
+            box(METAL, 0.08, ch, 0.08, x, ch / 2, z, { color: 0xe8e8e4 });
         box(METAL, cx1 - cx0, 0.08, 0.08, 0, ch, cz0, { color: 0xe8e8e4 });
         for (const x of [cx0, cx1])
-          box(METAL, 0.08, 0.08, z0 - cz0, x, ch, (cz0 + z0) / 2, { color: 0xe8e8e4 });
+          box(METAL, 0.08, 0.08, z0 - cz0, x, ch, (cz0 + z0) / 2, {
+            color: 0xe8e8e4,
+          });
         if (L0) {
           box(mat.screen(), cx1 - cx0, ch, 0.01, 0, ch / 2, cz0);
           for (const x of [cx0, cx1])
             box(mat.screen(), 0.01, ch, z0 - cz0, x, ch / 2, (cz0 + z0) / 2);
           box(mat.screen(), cx1 - cx0, 0.01, z0 - cz0, 0, ch, (cz0 + z0) / 2);
         }
-        cols.push({ shape: 'box', p: [0, ch / 2, cz0], h: [(cx1 - cx0) / 2, ch / 2, 0.05], ry: 0 });
+        cols.push({
+          shape: 'box',
+          p: [0, ch / 2, cz0],
+          h: [(cx1 - cx0) / 2, ch / 2, 0.05],
+          ry: 0,
+        });
       }
     }
     // planting (instanced by the world module): palms at the corners, shrubs along the front, a hedge on one side
     for (let k = 0; k < sp.palms; k++) {
-      const sx = (k % 2 ? 1 : -1) * (w / 2 + 0.6 + r() * Math.max(0.2, Y.side - 1)),
+      const sx =
+          (k % 2 ? 1 : -1) * (w / 2 + 0.6 + r() * Math.max(0.2, Y.side - 1)),
         sz = z1 + 0.8 + r() * Math.max(0.3, Y.gap - 2.5);
       if (Math.abs(sx - xd) < 2.2) continue;
       plants.push({
-        kind: sp.style === 'med' ? 'royal' : r() < 0.6 ? 'coconut' : r() < 0.5 ? 'queen' : 'sabal',
+        kind:
+          sp.style === 'med'
+            ? 'royal'
+            : r() < 0.6
+              ? 'coconut'
+              : r() < 0.5
+                ? 'queen'
+                : 'sabal',
         x: sx,
         z: sz,
         s: 0.75 + r() * 0.4,
@@ -2708,25 +3485,51 @@ export function* buildHouseGen(hk, sp, lod = 0) {
       if (type === 'chain') {
         const h = 1.2;
         for (let x = p; x <= q + 0.01; x += Math.min(2.4, len))
-          B.cyl(STEEL, 0.03, 0.03, h + 0.05, M(Math.min(x, q), (h + 0.05) / 2, z), {
-            seg: 6,
-            color: 0xb8bab6,
-          });
+          B.cyl(
+            STEEL,
+            0.03,
+            0.03,
+            h + 0.05,
+            M(Math.min(x, q), (h + 0.05) / 2, z),
+            {
+              seg: 6,
+              color: 0xb8bab6,
+            },
+          );
         B.rod(STEEL, [p, h, z], [q, h, z], 0.02, { color: 0xb8bab6 });
-        box(mat.chainlink(), len, h - 0.05, 0.005, cx, h / 2, z, { color: 0xc8cac6, uvS: 0.06 });
+        box(mat.chainlink(), len, h - 0.05, 0.005, cx, h / 2, z, {
+          color: 0xc8cac6,
+          uvS: 0.06,
+        });
       } // user: the fence read as bare posts + wire: the mesh fabric at every LOD
       else if (type === 'wood') {
         const h = 1.55;
         for (let x = p; x <= q + 0.01; x += Math.min(2.4, len))
-          box(WOOD, 0.1, h + 0.12, 0.1, Math.min(x, q), (h + 0.12) / 2, z + 0.06, {
-            color: vary(0x8a7a62, 0.06),
-            wear: 0.8,
-            grain: 1,
-          }); // keys: weathered board privacy fence
+          box(
+            WOOD,
+            0.1,
+            h + 0.12,
+            0.1,
+            Math.min(x, q),
+            (h + 0.12) / 2,
+            z + 0.06,
+            {
+              color: vary(0x8a7a62, 0.06),
+              wear: 0.8,
+              grain: 1,
+            },
+          ); // keys: weathered board privacy fence
         for (const y of [0.3, h - 0.25])
-          box(WOOD, len, 0.09, 0.04, cx, y, z + 0.04, { color: 0x7a6a52, wear: 0.7 });
+          box(WOOD, len, 0.09, 0.04, cx, y, z + 0.04, {
+            color: 0x7a6a52,
+            wear: 0.7,
+          });
         if (L0)
-          for (let x = p + 0.07; x < q - 0.03; x += 0.15 + (r() < 0.06 ? 0.05 : 0)) {
+          for (
+            let x = p + 0.07;
+            x < q - 0.03;
+            x += 0.15 + (r() < 0.06 ? 0.05 : 0)
+          ) {
             if (r() < 0.03) continue;
             const bh = h - 0.04 - r() * 0.08;
             box(
@@ -2746,11 +3549,15 @@ export function* buildHouseGen(hk, sp, lod = 0) {
               (r() - 0.5) * 0.03,
             );
           }
-        else box(WOOD, len, h, 0.03, cx, h / 2, z, { color: 0x857a66, wear: 0.6 });
+        else
+          box(WOOD, len, h, 0.03, cx, h / 2, z, { color: 0x857a66, wear: 0.6 });
       } else if (type === 'picket') {
         const h = 1.0;
         for (const y of [0.25, 0.8])
-          box(PAINT, len, 0.08, 0.04, cx, y, z - 0.03, { color: C.trim, wear: wr(0.2) });
+          box(PAINT, len, 0.08, 0.04, cx, y, z - 0.03, {
+            color: C.trim,
+            wear: wr(0.2),
+          });
         if (L0)
           for (let x = p + 0.05; x < q; x += 0.14)
             box(PAINT, 0.08, h, 0.02, x, h / 2, z, {
@@ -2758,26 +3565,56 @@ export function* buildHouseGen(hk, sp, lod = 0) {
               wear: wr(0.25),
               grain: 1,
             });
-        else box(PAINT, len, h, 0.03, cx, h / 2, z, { color: kit.mul(C.trim, 0.9), wear: 0.3 });
+        else
+          box(PAINT, len, h, 0.03, cx, h / 2, z, {
+            color: kit.mul(C.trim, 0.9),
+            wear: 0.3,
+          });
       } else if (type === 'iron') {
         const h = 1.25;
-        box(CONC, len, 0.3, 0.25, cx, 0.15, z, { color: kit.mul(C.trim, 0.95) });
-        for (const y of [0.42, h]) box(METAL, len, 0.03, 0.03, cx, y, z, { color: 0x1a1a1a });
+        box(CONC, len, 0.3, 0.25, cx, 0.15, z, {
+          color: kit.mul(C.trim, 0.95),
+        });
+        for (const y of [0.42, h])
+          box(METAL, len, 0.03, 0.03, cx, y, z, { color: 0x1a1a1a });
         if (L0)
           for (let x = p + 0.06; x < q; x += 0.12) {
-            box(METAL, 0.02, h - 0.3, 0.02, x, 0.3 + (h - 0.3) / 2, z, { color: 0x1a1a1a });
-            B.cyl(METAL, 0.0, 0.025, 0.07, M(x, h + 0.035, z), { seg: 4, color: 0x1a1a1a });
+            box(METAL, 0.02, h - 0.3, 0.02, x, 0.3 + (h - 0.3) / 2, z, {
+              color: 0x1a1a1a,
+            });
+            B.cyl(METAL, 0.0, 0.025, 0.07, M(x, h + 0.035, z), {
+              seg: 4,
+              color: 0x1a1a1a,
+            });
           }
-        else box(METAL, len, h - 0.3, 0.01, cx, 0.3 + (h - 0.3) / 2, z, { color: 0x2a2a2a });
+        else
+          box(METAL, len, h - 0.3, 0.01, cx, 0.3 + (h - 0.3) / 2, z, {
+            color: 0x2a2a2a,
+          });
       } else if (type === 'wall' || type === 'pipe' || type === 'breeze') {
         const h = type === 'pipe' ? 0.6 : 1.1;
-        box(type === 'breeze' ? mat.breeze() : STUCCO, len, h, 0.2, cx, h / 2, z, {
-          color: type === 'breeze' ? 0xf0ede6 : C.body,
-          wear: 0.4,
+        box(
+          type === 'breeze' ? mat.breeze() : STUCCO,
+          len,
+          h,
+          0.2,
+          cx,
+          h / 2,
+          z,
+          {
+            color: type === 'breeze' ? 0xf0ede6 : C.body,
+            wear: 0.4,
+          },
+        );
+        box(STUCCO, len + 0.05, 0.06, 0.28, cx, h + 0.03, z, {
+          color: C.trim,
+          wear: 0.3,
         });
-        box(STUCCO, len + 0.05, 0.06, 0.28, cx, h + 0.03, z, { color: C.trim, wear: 0.3 });
         for (const x of [p, q])
-          box(STUCCO, 0.38, h + 0.25, 0.38, x, (h + 0.25) / 2, z, { color: C.trim, wear: 0.3 });
+          box(STUCCO, 0.38, h + 0.25, 0.38, x, (h + 0.25) / 2, z, {
+            color: C.trim,
+            wear: 0.3,
+          });
         if (type === 'pipe') {
           box(STEEL, len, 0.04, 0.04, cx, h + 0.45, z, { color: 0xe8e8e8 });
           if (L0)
@@ -2785,7 +3622,12 @@ export function* buildHouseGen(hk, sp, lod = 0) {
               box(STEEL, 0.04, 0.45, 0.04, x, h + 0.22, z, { color: 0xe8e8e8 });
         }
       }
-      cols.push({ shape: 'box', p: [cx, 0.6, z], h: [len / 2, 0.6, 0.08], ry: 0 });
+      cols.push({
+        shape: 'box',
+        p: [cx, 0.6, z],
+        h: [len / 2, 0.6, 0.08],
+        ry: 0,
+      });
     }
   }
 
@@ -2845,7 +3687,8 @@ export function* buildHouseGen(hk, sp, lod = 0) {
     }
     // entry pots
     if (L1 && door) {
-      const y = sp.porch?.kind === 'porch' || sp.porch?.kind === 'deck' ? F : 0.05,
+      const y =
+          sp.porch?.kind === 'porch' || sp.porch?.kind === 'deck' ? F : 0.05,
         zz = sp.porch?.kind === 'deck' ? z1 + 0.5 : z1 + pd + 0.35;
       for (const s2 of [-1, 1])
         if (r() < 0.75) {
@@ -2879,7 +3722,9 @@ export function* buildHouseGen(hk, sp, lod = 0) {
       }
       if (L0)
         for (const dz of [-0.35, 0, 0.35])
-          B.rod(STEEL, [xa, 1.88, zb + dz], [xc, 1.88, zb + dz], 0.006, { color: 0xd8d8d0 });
+          B.rod(STEEL, [xa, 1.88, zb + dz], [xc, 1.88, zb + dz], 0.006, {
+            color: 0xd8d8d0,
+          });
       for (let k = 0; k < 4; k++)
         if (r() < 0.8)
           box(
@@ -2890,13 +3735,20 @@ export function* buildHouseGen(hk, sp, lod = 0) {
             xa + 0.6 + k * 1.0,
             1.5,
             zb + [-0.35, 0, 0.35][k % 3],
-            { color: [0xf2f0ea, 0x2a6a9a, 0xd84a4a, 0xf0c94a, 0x3a8a5a][(r() * 5) | 0] },
+            {
+              color: [0xf2f0ea, 0x2a6a9a, 0xd84a4a, 0xf0c94a, 0x3a8a5a][
+                (r() * 5) | 0
+              ],
+            },
           );
     }
     if (r() < 0.7) {
       const gx = -drvSide * (w / 2 - 1.2),
         gz = z0 - 1.4;
-      B.cyl(METAL, 0.28, 0.22, 0.32, M(gx, 0.95, gz), { seg: L0 ? 12 : 6, color: 0x1a1a1a });
+      B.cyl(METAL, 0.28, 0.22, 0.32, M(gx, 0.95, gz), {
+        seg: L0 ? 12 : 6,
+        color: 0x1a1a1a,
+      });
       B.geo(
         METAL,
         new THREE.SphereGeometry(0.29, L0 ? 12 : 6, 4, 0, PI * 2, 0, PI / 2),

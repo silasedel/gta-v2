@@ -103,7 +103,10 @@ export async function initV2(game) {
       if (!params.has('newgame') && !noSave && (await sys.save.hasContinue())) {
         const r = await sys.save.continue();
         if (r?.ok) {
-          game.hud?.notify?.(`Welcome back. ${sys.time.date.text}, ${sys.time.clockText()}`, 3500);
+          game.hud?.notify?.(
+            `Welcome back. ${sys.time.date.text}, ${sys.time.clockText()}`,
+            3500,
+          );
           return;
         }
       }

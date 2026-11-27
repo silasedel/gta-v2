@@ -24,7 +24,9 @@ import { loadModel } from '../../world/airport/models.js';
 const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
-const SKIN = !(typeof location !== 'undefined' && /[?&]guardskin=0\b/.test(location.search));
+const SKIN = !(
+  typeof location !== 'undefined' && /[?&]guardskin=0\b/.test(location.search)
+);
 const POOL = 6;
 const SKIN_R = 120;
 
@@ -109,7 +111,15 @@ function guardGeos(look) {
       return colored(g, S);
     })(),
     (() => {
-      const g = new THREE.SphereGeometry(0.135, 10, 6, 0, Math.PI * 2, 0, Math.PI * 0.55);
+      const g = new THREE.SphereGeometry(
+        0.135,
+        10,
+        6,
+        0,
+        Math.PI * 2,
+        0,
+        Math.PI * 0.55,
+      );
       g.translate(0, 1.67, 0);
       return colored(g, HL);
     })(),
@@ -222,7 +232,12 @@ export function createZone(game, cfg) {
   function drawGuard(g) {
     const walk = g.mode === 'walk' || g.mode === 'run',
       sw = walk ? Math.sin(g.phase) * (g.mode === 'run' ? 0.75 : 0.42) : 0;
-    E.set(g.dead ? (-Math.PI / 2) * Math.min(1, g.deadT * 2.5) : 0, g.h, 0, 'YXZ');
+    E.set(
+      g.dead ? (-Math.PI / 2) * Math.min(1, g.deadT * 2.5) : 0,
+      g.h,
+      0,
+      'YXZ',
+    );
     Qt.setFromEuler(E);
     M.compose(V.set(g.x, g.y + (g.dead ? 0.15 : 0), g.z), Qt, g.slot ? S0 : S1);
     imBody.setMatrixAt(g.i, M);
@@ -242,7 +257,11 @@ export function createZone(game, cfg) {
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
     const sp = new THREE.Sprite(
-      new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }),
+      new THREE.SpriteMaterial({
+        map: tex,
+        depthTest: false,
+        transparent: true,
+      }),
     );
     sp.scale.set(0.7, 0.7, 1);
     sp.renderOrder = 10;
@@ -328,7 +347,12 @@ export function createZone(game, cfg) {
     const mine = guards.filter((g) => g.who === k).length;
     const n = Math.min(perPerson, mine);
     for (let i = 0; i < n; i++) {
-      const slot = makeSlot(base, bodyMat, who.rifle === false ? null : rifleMat, clips);
+      const slot = makeSlot(
+        base,
+        bodyMat,
+        who.rifle === false ? null : rifleMat,
+        clips,
+      );
       slot.who = k;
       slots.push(slot);
     }
@@ -411,7 +435,8 @@ export function createZone(game, cfg) {
       act.reset();
       act.setEffectiveWeight(1);
       act.play();
-      if (prev && prev !== act) prev.crossFadeTo(act, k === 'dead' ? 0.15 : 0.3, false);
+      if (prev && prev !== act)
+        prev.crossFadeTo(act, k === 'dead' ? 0.15 : 0.3, false);
       if (k === 'walk') act.timeScale = clamp(g.speed / 1.35, 0.7, 1.3);
       slot.cur = k;
     }
@@ -442,8 +467,15 @@ export function createZone(game, cfg) {
       roughness: 0.5,
       metalness: 0.3,
     }),
-    camDark = new THREE.MeshStandardMaterial({ color: 0x1d2024, roughness: 0.4 });
-  const poleG = new THREE.CylinderGeometry(0.07, 0.09, 1, 8).translate(0, 0.5, 0),
+    camDark = new THREE.MeshStandardMaterial({
+      color: 0x1d2024,
+      roughness: 0.4,
+    });
+  const poleG = new THREE.CylinderGeometry(0.07, 0.09, 1, 8).translate(
+      0,
+      0.5,
+      0,
+    ),
     headG = new THREE.BoxGeometry(0.22, 0.2, 0.5).translate(0, 0, 0.15),
     lensG = new THREE.CylinderGeometry(0.07, 0.07, 0.06, 10)
       .rotateX(Math.PI / 2)
@@ -491,7 +523,9 @@ export function createZone(game, cfg) {
       side: THREE.DoubleSide,
     });
     const cone = new THREE.Mesh(
-      new THREE.ConeGeometry(rad, len, 20, 1, true).translate(0, -len / 2, 0).rotateX(-Math.PI / 2),
+      new THREE.ConeGeometry(rad, len, 20, 1, true)
+        .translate(0, -len / 2, 0)
+        .rotateX(-Math.PI / 2),
       coneM,
     );
     cone.renderOrder = 3;
@@ -503,7 +537,8 @@ export function createZone(game, cfg) {
     led.position.set(0.08, 0.08, 0.38);
     head.add(led);
     const pitch = Math.atan2(h - 1, range * 0.55);
-    if (cfg.camModel) loadModel(cfg.camModel).then((src) => useCamModel(src, g, head, h));
+    if (cfg.camModel)
+      loadModel(cfg.camModel).then((src) => useCamModel(src, g, head, h));
     return {
       i,
       x: c.x,
@@ -549,7 +584,10 @@ export function createZone(game, cfg) {
     if (L < 0.5) return true;
     try {
       const h = world.castRay(
-        new RAPIER.Ray({ x: ex, y: ey, z: ez }, { x: dx / L, y: dy / L, z: dz / L }),
+        new RAPIER.Ray(
+          { x: ex, y: ey, z: ez },
+          { x: dx / L, y: dy / L, z: dz / L },
+        ),
         L - 0.6,
         true,
         STATIC,
@@ -601,32 +639,60 @@ export function createZone(game, cfg) {
   const lkp = new THREE.Vector3();
   let alarm = null;
   function alert(pos, why) {
-    lkp.copy(pos || P.position);
+    // alert('reason') from a script: the reason, at the player (a string copied into lkp made the guards' heading NaN)
+    if (typeof pos === 'string') {
+      why = pos;
+      pos = null;
+    }
+    const at =
+      pos && Number.isFinite(pos.x) && Number.isFinite(pos.z)
+        ? pos
+        : P.position;
+    lkp.copy(at);
     if (!st.alert) {
       st.alert = true;
       st.alertT = 0;
       st.detections++;
       st.why = why || 'seen';
-      game.hud?.notify?.(cfg.alertText || 'Security alert: intruder spotted', 4000);
+      game.hud?.notify?.(
+        cfg.alertText || 'Security alert: intruder spotted',
+        4000,
+      );
       try {
-        game.wanted?.set?.(cfg.stars || 2, P.position.clone(), { visual: true, by: 'guard' });
+        game.wanted?.set?.(cfg.stars || 2, P.position.clone(), {
+          visual: true,
+          by: 'guard',
+        });
       } catch (e) {
         /* */
       }
       game.emit?.('stealth:alert', { zone: cfg.id, why, stars: cfg.stars });
       if (cfg.siren) alarm = siren(alarm);
-    } else if (cfg.stars2 && st.alertT > 10 && (game.wanted?.level ?? 0) < cfg.stars2) {
+    } else if (
+      cfg.stars2 &&
+      st.alertT > 10 &&
+      (game.wanted?.level ?? 0) < cfg.stars2
+    ) {
       try {
-        game.wanted?.set?.(cfg.stars2, P.position.clone(), { visual: true, by: 'guard' });
+        game.wanted?.set?.(cfg.stars2, P.position.clone(), {
+          visual: true,
+          by: 'guard',
+        });
       } catch (e) {
         /* */
       }
-      game.hud?.notify?.(cfg.escalateText || 'Military response authorized', 3500);
+      game.hud?.notify?.(
+        cfg.escalateText || 'Military response authorized',
+        3500,
+      );
     } else {
       try {
         const W = game.wanted;
         if ((W?.level ?? 0) < (cfg.stars || 2))
-          W?.set?.(cfg.stars || 2, P.position.clone(), { visual: true, by: 'guard' });
+          W?.set?.(cfg.stars || 2, P.position.clone(), {
+            visual: true,
+            by: 'guard',
+          });
       } catch (e) {
         /* */
       }
@@ -641,7 +707,9 @@ export function createZone(game, cfg) {
       const ctx =
         game.audio?.ctx ||
         game.audio?.context ||
-        (siren.ctx ||= new (window.AudioContext || window.webkitAudioContext)());
+        (siren.ctx ||= new (
+          window.AudioContext || window.webkitAudioContext
+        )());
       if (prev) {
         try {
           prev.stop();
@@ -689,10 +757,17 @@ export function createZone(game, cfg) {
 
   // guards fire -------------------------------------------------------
   const tracerGeo = new THREE.BufferGeometry();
-  tracerGeo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(6), 3));
+  tracerGeo.setAttribute(
+    'position',
+    new THREE.Float32BufferAttribute(new Float32Array(6), 3),
+  );
   const tracer = new THREE.LineSegments(
     tracerGeo,
-    new THREE.LineBasicMaterial({ color: 0xffe7a0, transparent: true, opacity: 0.9 }),
+    new THREE.LineBasicMaterial({
+      color: 0xffe7a0,
+      transparent: true,
+      opacity: 0.9,
+    }),
   );
   tracer.visible = false;
   tracer.frustumCulled = false;
@@ -729,7 +804,10 @@ export function createZone(game, cfg) {
     tracer.visible = true;
     tracerT = 0.06;
     try {
-      game.audio?.play?.('rifle', { position: { x: ex, y: ey, z: ez }, volume: 0.8 });
+      game.audio?.play?.('rifle', {
+        position: { x: ex, y: ey, z: ez },
+        volume: 0.8,
+      });
     } catch (e) {
       /* */
     }
@@ -751,7 +829,11 @@ export function createZone(game, cfg) {
       const hx = o.x + dr.x * t,
         hz = o.z + dr.z * t,
         hy = o.y + (dr.y * t) / Math.max(0.2, Math.hypot(dr.x, dr.z));
-      if (Math.hypot(hx - g.x, hz - g.z) < 0.38 && hy > g.y - 0.1 && hy < g.y + 1.85) {
+      if (
+        Math.hypot(hx - g.x, hz - g.z) < 0.38 &&
+        hy > g.y - 0.1 &&
+        hy < g.y + 1.85
+      ) {
         bt = t;
         best = { g, head: hy > g.y + 1.5 };
       }
@@ -816,7 +898,12 @@ export function createZone(game, cfg) {
       why = why || 'high speed pass';
     }
     for (const g of guards)
-      if (!g.dead && Math.hypot(g.x - p.x, g.z - p.z) < 28 && agl < 18 && sp > 6) {
+      if (
+        !g.dead &&
+        Math.hypot(g.x - p.x, g.z - p.z) < 28 &&
+        agl < 18 &&
+        sp > 6
+      ) {
         gain += 0.9;
         why = 'buzzing the guards';
         break;
@@ -828,12 +915,16 @@ export function createZone(game, cfg) {
       gain += 0.3;
       why = why || 'circling the base';
     }
-    st.air = gain ? Math.min(1.2, st.air + gain * dt) : Math.max(0, st.air - dt * 0.06);
+    st.air = gain
+      ? Math.min(1.2, st.air + gain * dt)
+      : Math.max(0, st.air - dt * 0.06);
     if (gain) st.airWhy = why;
     if (st.air >= 1 && !st.alert) {
       alert(p, 'erratic flight: ' + (st.airWhy || ''));
       game.hud?.notify?.(
-        'Tower: unidentified helicopter, ' + (st.airWhy || 'erratic flight') + '. Base on alert.',
+        'Tower: unidentified helicopter, ' +
+          (st.airWhy || 'erratic flight') +
+          '. Base on alert.',
         4000,
       );
     }
@@ -884,11 +975,23 @@ export function createZone(game, cfg) {
       // perception (staggered: each guard looks every 3rd frame)
       if ((tick + g.i) % 3 === 0) {
         const k = susp
-          ? seeK(g.x, g.y + 1.6, g.z, g.h + (g.lookA || 0), g.fov, g.range, t, 4.5)
+          ? seeK(
+              g.x,
+              g.y + 1.6,
+              g.z,
+              g.h + (g.lookA || 0),
+              g.fov,
+              g.range,
+              t,
+              4.5,
+            )
           : 0;
         const dt3 = dt * 3;
         if (k > 0) {
-          g.sus = Math.min(1, g.sus + dt3 * (0.35 + 2.4 * k * k) * (st.alert ? 3 : 1));
+          g.sus = Math.min(
+            1,
+            g.sus + dt3 * (0.35 + 2.4 * k * k) * (st.alert ? 3 : 1),
+          );
           g.tx = t.x;
           g.tz = t.z;
           g.seeing = true;
@@ -905,7 +1008,10 @@ export function createZone(game, cfg) {
           lkp.copy(t);
           st.lastSeen = game.clock?.elapsed ?? 0;
         }
-        const face = Math.atan2((g.seeing ? t.x : lkp.x) - g.x, (g.seeing ? t.z : lkp.z) - g.z);
+        const face = Math.atan2(
+          (g.seeing ? t.x : lkp.x) - g.x,
+          (g.seeing ? t.z : lkp.z) - g.z,
+        );
         g.h += wrap(face - g.h) * Math.min(1, dt * 6);
         g.lookA = 0;
         if (g.seeing && d < 75) {
@@ -959,12 +1065,15 @@ export function createZone(game, cfg) {
           dt3 = dt * 3;
         c.seeing = k > 0;
         c.sus =
-          k > 0 ? Math.min(1, c.sus + dt3 * (0.45 + 2.0 * k)) : Math.max(0, c.sus - dt3 * 0.25);
+          k > 0
+            ? Math.min(1, c.sus + dt3 * (0.45 + 2.0 * k))
+            : Math.max(0, c.sus - dt3 * 0.25);
         if (c.sus >= 1 && k > 0) alert(t, 'camera');
       }
       const red = c.sus > 0.05;
       c.coneM.color.setHex(red ? (c.sus >= 1 ? 0xff2a1a : 0xffa020) : 0xfff3c0);
-      c.coneM.opacity = (red ? 0.06 + c.sus * 0.05 : 0.05) * clamp(d / 25, 0.35, 1); // fainter when you stand in it
+      c.coneM.opacity =
+        (red ? 0.06 + c.sus * 0.05 : 0.05) * clamp(d / 25, 0.35, 1); // fainter when you stand in it
       c.led.visible = ((game.clock?.elapsed ?? 0) * 2) % 1 < 0.5;
       if (c.sus > maxSus) maxSus = c.sus;
     }

@@ -30,9 +30,13 @@ const QUICK_DEFAULT = false; // flipped on once booted with it (r2-web); ?quick=
 export function quickTitleEnabled() {
   try {
     const p = new URLSearchParams(location.search);
-    if (p.get('quick') === '0' || (!QUICK_DEFAULT && p.get('quick') !== '1')) return false;
+    if (p.get('quick') === '0' || (!QUICK_DEFAULT && p.get('quick') !== '1'))
+      return false;
     const forced = p.get('menu');
-    return forced === '1' || (forced !== '0' && !p.has('nomenu') && !navigator.webdriver);
+    return (
+      forced === '1' ||
+      (forced !== '0' && !p.has('nomenu') && !navigator.webdriver)
+    );
   } catch (e) {
     return false;
   }
@@ -56,7 +60,10 @@ async function hasSave() {
         rq.onsuccess = () => {
           const db = rq.result;
           try {
-            const t = db.transaction('kv', 'readonly').objectStore('kv').getAllKeys();
+            const t = db
+              .transaction('kv', 'readonly')
+              .objectStore('kv')
+              .getAllKeys();
             t.onsuccess = () => {
               res(t.result || []);
               db.close();
@@ -71,10 +78,12 @@ async function hasSave() {
           }
         };
       });
-      if (keys.some((k) => /^save\.[^.]+\.(manual|auto)(\.bak)?$/.test(k))) return true;
+      if (keys.some((k) => /^save\.[^.]+\.(manual|auto)(\.bak)?$/.test(k)))
+        return true;
     }
     for (let i = 0; i < localStorage.length; i++)
-      if (/^ps2:save\.[^.]+\.(manual|auto)/.test(localStorage.key(i) || '')) return true;
+      if (/^ps2:save\.[^.]+\.(manual|auto)/.test(localStorage.key(i) || ''))
+        return true;
   } catch (e) {
     /* */
   }
@@ -121,9 +130,17 @@ export function installQuickTitle() {
   };
   img.src = art;
 
-  const st = { screen: 'attract', items: [], focus: 0, chosen: null, load: null, done: false };
+  const st = {
+    screen: 'attract',
+    items: [],
+    focus: 0,
+    chosen: null,
+    load: null,
+    done: false,
+  };
   window.__quickTitle = st;
-  const pct = () => parseFloat(document.getElementById('loadpct')?.textContent || '0') || 0;
+  const pct = () =>
+    parseFloat(document.getElementById('loadpct')?.textContent || '0') || 0;
   const msg = () => document.getElementById('loadmsg')?.textContent || '';
 
   function render() {
@@ -149,15 +166,25 @@ export function installQuickTitle() {
     press.classList.add('out');
     const save = await hasSave();
     st.items = [
-      save && { id: 'continue', label: 'Continue', sub: 'Pick up where you left off' },
+      save && {
+        id: 'continue',
+        label: 'Continue',
+        sub: 'Pick up where you left off',
+      },
       {
         id: 'new',
         label: 'New Game',
-        sub: save ? 'Start over in a fresh slot. Your other saves stay.' : 'Wake up in the Keys',
+        sub: save
+          ? 'Start over in a fresh slot. Your other saves stay.'
+          : 'Wake up in the Keys',
       },
       { id: 'online', label: 'Online', sub: 'Join a friend’s session' },
       { id: 'wardrobe', label: 'Wardrobe', sub: 'Dress Nico' },
-      { id: 'settings', label: 'Settings', sub: 'Graphics, audio, controls, display' },
+      {
+        id: 'settings',
+        label: 'Settings',
+        sub: 'Graphics, audio, controls, display',
+      },
       { id: 'credits', label: 'Credits', sub: 'Who made this, and what with' },
     ].filter(Boolean);
     st.focus = 0;
@@ -198,7 +225,12 @@ export function installQuickTitle() {
     if (st.chosen) return;
     if (e.code === 'ArrowDown' || e.code === 'KeyS') setFocus(st.focus + 1);
     else if (e.code === 'ArrowUp' || e.code === 'KeyW') setFocus(st.focus - 1);
-    else if (e.code === 'Enter' || e.code === 'Space' || e.code === 'NumpadEnter') choose(st.focus);
+    else if (
+      e.code === 'Enter' ||
+      e.code === 'Space' ||
+      e.code === 'NumpadEnter'
+    )
+      choose(st.focus);
   };
   addEventListener('keydown', onKey, true);
   addEventListener('keyup', onKey, true);

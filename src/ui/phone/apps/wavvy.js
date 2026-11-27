@@ -101,12 +101,16 @@ export default function wavvyApp(os) {
           el.classList.toggle('on', !!L[id]);
           el.innerHTML = L[id] ? G.heart : G.heartLine;
           if (L[id])
-            el.animate([{ transform: 'scale(1.4)' }, { transform: 'scale(1)' }], {
-              duration: 320,
-              easing: 'cubic-bezier(.2,1.4,.4,1)',
-            });
+            el.animate(
+              [{ transform: 'scale(1.4)' }, { transform: 'scale(1)' }],
+              {
+                duration: 320,
+                easing: 'cubic-bezier(.2,1.4,.4,1)',
+              },
+            );
           const m = el.closest('.wv-post').querySelector('.wv-meta > b');
-          const n = parseInt(m.textContent.replace(/\D/g, ''), 10) + (L[id] ? 1 : -1);
+          const n =
+            parseInt(m.textContent.replace(/\D/g, ''), 10) + (L[id] ? 1 : -1);
           m.textContent = `${n.toLocaleString('en-US')} likes`;
           os.sound('tick', 0.4);
         },

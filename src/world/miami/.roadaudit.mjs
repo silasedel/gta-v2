@@ -16,7 +16,8 @@ globalThis.fetch = async (u) => {
   return {
     ok: true,
     json: async () => JSON.parse(b.toString('utf8')),
-    arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
+    arrayBuffer: async () =>
+      b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
   };
 };
 globalThis.document ??= {
@@ -88,7 +89,8 @@ const b = createTileBuilder({
   world,
   RAPIER,
   zoneAt: data.zoneAt,
-  nodeAt: (p) => nodeIdx.get(Math.round(p[0] * 2) + ',' + Math.round(p[1] * 2)) || null,
+  nodeAt: (p) =>
+    nodeIdx.get(Math.round(p[0] * 2) + ',' + Math.round(p[1] * 2)) || null,
   onSidewalk: (x, z) => Math.abs(data.groundHeightAt(x, z) - 0.15) < 0.02,
   groundAt: (x, z) => Math.max(0, data.groundHeightAt(x, z)),
   isWater: (x, z) => data.isWater(x, z),
@@ -144,7 +146,10 @@ if (MODE === 'probe') {
       60,
       true,
       (h) => {
-        hits.push([+(40 - h.timeOfImpact).toFixed(2), b.colTags.get(h.collider.handle)]);
+        hits.push([
+          +(40 - h.timeOfImpact).toFixed(2),
+          b.colTags.get(h.collider.handle),
+        ]);
         return true;
       },
     );
@@ -186,7 +191,11 @@ if (MODE === 'probe') {
           for (let i = 0, j = r0.length - 1; i < r0.length; j = i++) {
             const [xi, zi] = r0[i],
               [xj, zj] = r0[j];
-            if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c;
+            if (
+              zi > z !== zj > z &&
+              x < ((xj - xi) * (z - zi)) / (zj - zi) + xi
+            )
+              c = !c;
           }
           return c;
         })
@@ -205,7 +214,11 @@ if (MODE === 'probe') {
           for (let i = 0, j = r0.length - 1; i < r0.length; j = i++) {
             const [xi, zi] = r0[i],
               [xj, zj] = r0[j];
-            if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c;
+            if (
+              zi > z !== zj > z &&
+              x < ((xj - xi) * (z - zi)) / (zj - zi) + xi
+            )
+              c = !c;
           }
           return c;
         })
@@ -217,7 +230,8 @@ if (MODE === 'probe') {
   }
   process.exit(0);
 }
-const tagOf = (c) => b.colTags.get(c.handle) || (c.shape.type === 1 ? 'cuboid' : '?');
+const tagOf = (c) =>
+  b.colTags.get(c.handle) || (c.shape.type === 1 ? 'cuboid' : '?');
 const cnt = {},
   fails = [];
 const bump = (cat, x, z) => {
@@ -245,11 +259,19 @@ const boxHit = (cat, x, y, z, rot) => {
   return !!hitTag;
 };
 const rayY = (x, z, yTop) => {
-  const h = world.castRay(new RAPIER.Ray({ x, y: yTop, z }, { x: 0, y: -1, z: 0 }), 30, true);
+  const h = world.castRay(
+    new RAPIER.Ray({ x, y: yTop, z }, { x: 0, y: -1, z: 0 }),
+    30,
+    true,
+  );
   return h ? yTop - h.timeOfImpact : null;
 };
 const BB = provider.bounds,
-  inB = (x, z) => x > BB.minX + 25 && x < BB.maxX - 25 && z > BB.minZ + 25 && z < BB.maxZ - 25;
+  inB = (x, z) =>
+    x > BB.minX + 25 &&
+    x < BB.maxX - 25 &&
+    z > BB.minZ + 25 &&
+    z < BB.maxZ - 25;
 const DRIVE =
   /motorway|trunk|primary|secondary|tertiary|residential|unclassified|service|living_street|_link|road/;
 let nLane = 0,
@@ -270,7 +292,9 @@ function surfaceCheck(cat, S) {
     if (Math.abs(y - ye) > 0.05 && y < ye + 1.2) {
       const d = y - ye;
       bump(
-        cat + ':visMismatch' + (Math.abs(d - 0.1) < 0.03 ? '_curb' : d > 0 ? '_higher' : '_lower'),
+        cat +
+          ':visMismatch' +
+          (Math.abs(d - 0.1) < 0.03 ? '_curb' : d > 0 ? '_higher' : '_lower'),
         x,
         z,
       );
@@ -283,7 +307,8 @@ function surfaceCheck(cat, S) {
     if (prev) {
       const d = Math.hypot(x - prev[0], z - prev[1]) || 0.5,
         step = y - prev[2];
-      if (Math.abs(step) > 0.08 + Math.abs(ye - prev[3])) bump(cat + ':step', x, z);
+      if (Math.abs(step) > 0.08 + Math.abs(ye - prev[3]))
+        bump(cat + ':step', x, z);
       hist.push([x, z, y]);
       if (hist.length >= 9) {
         const h0 = hist[hist.length - 9],
@@ -293,7 +318,8 @@ function surfaceCheck(cat, S) {
           d2 = Math.hypot(h2[0] - h1[0], h2[1] - h1[1]) || 2;
         const s1 = (Math.atan2(h1[2] - h0[2], d1) * 180) / Math.PI,
           s2 = (Math.atan2(h2[2] - h1[2], d2) * 180) / Math.PI;
-        if (Math.abs(s2 - s1) / ((d1 + d2) / 2) > 6) bump(cat + ':kink', h1[0], h1[1]);
+        if (Math.abs(s2 - s1) / ((d1 + d2) / 2) > 6)
+          bump(cat + ':kink', h1[0], h1[1]);
       }
     } else hist.length = 0;
     prev = [x, z, y, ye];
@@ -334,19 +360,17 @@ for (const [tx, tz] of tileList) {
         l = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1,
         k = key(a);
       if (!ends.has(k)) ends.set(k, []);
-      ends
-        .get(k)
-        .push({
-          r,
-          dx: (c[0] - a[0]) / l,
-          dz: (c[1] - a[1]) / l,
-          y: ys ? ys[i] : 0,
-          hw,
-          lw,
-          P,
-          ys,
-          rev: i !== 0,
-        });
+      ends.get(k).push({
+        r,
+        dx: (c[0] - a[0]) / l,
+        dz: (c[1] - a[1]) / l,
+        y: ys ? ys[i] : 0,
+        hw,
+        lw,
+        P,
+        ys,
+        rev: i !== 0,
+      });
     }
     for (let k = 0; k < total; k++) {
       const o = -hw + lw * (k + 0.5),
@@ -358,18 +382,29 @@ for (const [tx, tz] of tileList) {
         if (L < 0.01) continue;
         const dx = (c[0] - a[0]) / L,
           dz = (c[1] - a[1]) / L,
-          rot = qY(Math.atan2(dx, dz), ys ? Math.atan2(ys[i + 1] - ys[i], L) : 0);
+          rot = qY(
+            Math.atan2(dx, dz),
+            ys ? Math.atan2(ys[i + 1] - ys[i], L) : 0,
+          );
         for (let s = 0; s < L; s += 0.5) {
           const x = a[0] + dx * s - dz * o,
             z = a[1] + dz * s + dx * o,
             y0p = ys ? ys[i] + (ys[i + 1] - ys[i]) * (s / L) : 0,
             own = elevated && elevated.ownsEdge(r.edgeId ?? r.id),
-            y = own ? (elevated.heightAt(x, z, y0p + 1.0) ?? y0p + 0.05) : y0p + 0.05;
+            y = own
+              ? (elevated.heightAt(x, z, y0p + 1.0) ?? y0p + 0.05)
+              : y0p + 0.05;
           if (!inT(x, z)) continue;
           S.push([x, z, y]);
           if (((s * 2) | 0) % 4 === 0) {
             nLane++;
-            boxHit(r.kind === 'service' ? 'laneSvc' : 'lane', x, y + 0.35 + 0.5, z, rot);
+            boxHit(
+              r.kind === 'service' ? 'laneSvc' : 'lane',
+              x,
+              y + 0.35 + 0.5,
+              z,
+              rot,
+            );
           }
         }
       }
@@ -393,7 +428,10 @@ for (const [tx, tz] of tileList) {
         const D = n.width / 2 + 5,
           oA = Math.max(0, Math.min(a.hw - 1.1, a.lw / 2)),
           oC = Math.max(0, Math.min(c.hw - 1.1, c.lw / 2));
-        const P0 = [n.x + a.dx * D + -tin[1] * oA, n.z + a.dz * D + tin[0] * oA],
+        const P0 = [
+            n.x + a.dx * D + -tin[1] * oA,
+            n.z + a.dz * D + tin[0] * oA,
+          ],
           P3 = [n.x + c.dx * D + -tout[1] * oC, n.z + c.dz * D + tout[0] * oC];
         const k = D * 0.7,
           P1 = [P0[0] + tin[0] * k, P0[1] + tin[1] * k],
@@ -401,8 +439,14 @@ for (const [tx, tz] of tileList) {
         const bez = (t) => {
           const u = 1 - t;
           return [
-            u * u * u * P0[0] + 3 * u * u * t * P1[0] + 3 * u * t * t * P2[0] + t * t * t * P3[0],
-            u * u * u * P0[1] + 3 * u * u * t * P1[1] + 3 * u * t * t * P2[1] + t * t * t * P3[1],
+            u * u * u * P0[0] +
+              3 * u * u * t * P1[0] +
+              3 * u * t * t * P2[0] +
+              t * t * t * P3[0],
+            u * u * u * P0[1] +
+              3 * u * u * t * P1[1] +
+              3 * u * t * t * P2[1] +
+              t * t * t * P3[1],
           ];
         };
         const legY = (e, d) => {
@@ -480,7 +524,8 @@ world.forEachCollider((c) => {
     }
   }
 });
-const sortO = (o) => Object.fromEntries(Object.entries(o).sort((a, b) => b[1] - a[1]));
+const sortO = (o) =>
+  Object.fromEntries(Object.entries(o).sort((a, b) => b[1] - a[1]));
 console.log(
   'samples lane',
   nLane,
@@ -579,6 +624,9 @@ if (MODE === 'png') {
     chunk('IDAT', zlib.deflateSync(raw)),
     chunk('IEND', Buffer.alloc(0)),
   ]);
-  fs.writeFileSync(path.join(projRoot, 'docs/showcase/city/road_audit.png'), png);
+  fs.writeFileSync(
+    path.join(projRoot, 'docs/showcase/city/road_audit.png'),
+    png,
+  );
   console.log('png', W, H);
 }

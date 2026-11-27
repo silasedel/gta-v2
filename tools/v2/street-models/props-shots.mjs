@@ -19,10 +19,17 @@ fs.mkdirSync(DIR, { recursive: true });
 const STEPS = JSON.parse(fs.readFileSync(o.steps, 'utf8'));
 const rep = { set: SET, when: new Date().toISOString(), log: {} };
 await withBrowser(
-  { width: +(o.w || 1600), height: +(o.h || 900), maxSeconds: +(o.max || 1500) },
+  {
+    width: +(o.w || 1600),
+    height: +(o.h || 900),
+    maxSeconds: +(o.max || 1500),
+  },
   async (b) => {
     await b.goto('http://127.0.0.1:5200/?mute' + (o.q || ''));
-    await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 600);
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      600,
+    );
     if (!(await startGame(b))) console.log('WARN: title did not close');
     await b.eval(
       `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; window.__spawn = game.player ? [game.player.position.x, game.player.position.z] : null; return 1; })()`,
@@ -35,7 +42,10 @@ await withBrowser(
       if (s.player !== undefined) { if (!s.eye) game.cameraOverride = null; if (s.player === null) { if (window.__spawn) game.teleport(window.__spawn[0], undefined, window.__spawn[1]); } else game.teleport(s.player[0], undefined, s.player[1], s.player[2]); }
       return 1; })()`);
       if (s.evalFile)
-        s.eval = fs.readFileSync(path.join(path.dirname(o.steps), s.evalFile), 'utf8');
+        s.eval = fs.readFileSync(
+          path.join(path.dirname(o.steps), s.evalFile),
+          'utf8',
+        );
       if (s.eval) {
         try {
           const r = await b.eval(s.eval);
@@ -44,7 +54,9 @@ await withBrowser(
             console.log(
               s.id,
               'eval',
-              typeof r === 'string' ? r.slice(0, 1500) : JSON.stringify(r).slice(0, 1500),
+              typeof r === 'string'
+                ? r.slice(0, 1500)
+                : JSON.stringify(r).slice(0, 1500),
             );
           }
         } catch (e) {
@@ -72,13 +84,18 @@ await withBrowser(
           console.log(
             s.id,
             'log',
-            typeof r === 'string' ? r.slice(0, 2500) : JSON.stringify(r).slice(0, 2500),
+            typeof r === 'string'
+              ? r.slice(0, 2500)
+              : JSON.stringify(r).slice(0, 2500),
           );
         } catch (e) {
           console.log(s.id, 'log error', e.message.slice(0, 400));
         }
       }
-      if (s.shot !== false && (s.eye || s.player !== undefined || s.shot || s.eval)) {
+      if (
+        s.shot !== false &&
+        (s.eye || s.player !== undefined || s.shot || s.eval)
+      ) {
         const f = path.join(DIR, `${SET}_${s.id}.png`);
         await b.screenshot(f);
         console.log(
@@ -96,4 +113,7 @@ await withBrowser(
   },
 );
 fs.mkdirSync('docs/v2/reports', { recursive: true });
-fs.writeFileSync(`docs/v2/reports/props-${SET}.json`, JSON.stringify(rep, null, 2));
+fs.writeFileSync(
+  `docs/v2/reports/props-${SET}.json`,
+  JSON.stringify(rep, null, 2),
+);

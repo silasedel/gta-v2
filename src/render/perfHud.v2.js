@@ -95,7 +95,8 @@ export async function initV2(game) {
     cv = document.createElement('canvas');
     cv.width = N;
     cv.height = 70;
-    cv.style.cssText = 'display:block;width:240px;height:70px;margin-bottom:4px';
+    cv.style.cssText =
+      'display:block;width:240px;height:70px;margin-bottom:4px';
     txt = document.createElement('div');
     el.append(cv, txt);
     document.body.appendChild(el);

@@ -6,7 +6,7 @@ shift
 LOG=docs/v2/shots/house_front_nov19/$S.log
 for i in 1 2 3; do
   perl -e 'alarm shift; exec @ARGV' 6000 node tools/v2/keys/frontdoor/shot.mjs --set "$S" "$@" > "$LOG" 2>&1
-  if [ -f "docs/v2/shots/house_front_nov19/${S}_door.png" ]; then
+  if [ -f "docs/v2/shots/house_front_nov19/${S}_report.json" ]; then
     break
   fi
   echo "retry $i" >> "$LOG.retries"

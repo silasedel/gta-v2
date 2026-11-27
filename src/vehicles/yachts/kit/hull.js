@@ -59,7 +59,9 @@ export function makeHull(s) {
   const tr = { rake: 0, from: 0.12, ...(s.transom || {}) };
   const Sb = sheerF(1);
   const K = (u) =>
-    u <= uFore ? -D * keelF(u) : sheerF(u) * Math.pow((u - uFore) / (1 - uFore), stemExp);
+    u <= uFore
+      ? -D * keelF(u)
+      : sheerF(u) * Math.pow((u - uFore) / (1 - uFore), stemExp);
   const S = (u) => sheerF(u);
   // section half-breadth fraction at height fraction t (0 keel .. 1 sheer)
   function sect(u, t) {
@@ -76,7 +78,10 @@ export function makeHull(s) {
   }
   const dzStem = (y) => (stemProf ? stemProf(y / Sb) : -stem.rake * (Sb - y));
   const zAt = (u, y) =>
-    z0 + u * L + smooth(stem.from, 1, u) * dzStem(y) + (1 - smooth(0, tr.from, u)) * tr.rake * y;
+    z0 +
+    u * L +
+    smooth(stem.from, 1, u) * dzStem(y) +
+    (1 - smooth(0, tr.from, u)) * tr.rake * y;
   function xAt(u, y) {
     const k = K(u),
       sh = S(u);
@@ -223,7 +228,12 @@ export function makeHull(s) {
       )
         return w.mat || 'hullGlass';
     for (const b of s.bands || [])
-      if (ym > b.y0 && ym < b.y1 && (b.z0 === undefined || (zm > b.z0 && zm < b.z1))) return b.mat;
+      if (
+        ym > b.y0 &&
+        ym < b.y1 &&
+        (b.z0 === undefined || (zm > b.z0 && zm < b.z1))
+      )
+        return b.mat;
     return 'hull';
   }
 
@@ -286,7 +296,12 @@ export function makeHull(s) {
         ya = pts[a * 3 + 1],
         yc = pts[c * 3 + 1];
       if (Math.abs(yc - ya) < 1e-5 || (xa < 1e-4 && xc < 1e-4)) continue;
-      const m = j < nb ? 'antifoul' : (ya + yc) / 2 < boot ? 'boot' : s.transomMat || 'hull';
+      const m =
+        j < nb
+          ? 'antifoul'
+          : (ya + yc) / 2 < boot
+            ? 'boot'
+            : s.transomMat || 'hull';
       ctx.quad(
         m,
         [xa, ya, pts[a * 3 + 2]],
@@ -385,7 +400,11 @@ export function makeHull(s) {
       zb = Math.min(o.z1 ?? 1e9, bowEnd(dY(L / 2), t));
     const capW = o.capW ?? 0.16,
       capH = o.capH ?? 0.035;
-    for (const sd of o.sides === 'port' ? [1] : o.sides === 'stbd' ? [-1] : [1, -1]) {
+    for (const sd of o.sides === 'port'
+      ? [1]
+      : o.sides === 'stbd'
+        ? [-1]
+        : [1, -1]) {
       const A = [],
         B = [],
         C0 = [],
@@ -427,10 +446,14 @@ export function makeHull(s) {
             yt = Math.max(ta[1], tb[1]) + capH + (o.extra ?? 0);
           const len = Math.hypot(b[0] - a[0], b[2] - a[2]),
             yaw = Math.atan2(b[0] - a[0], b[2] - a[2]);
-          ctx.solidBox([t + 0.06, yt - yb, len + 0.02], [x0 + sd * 0.03, (yb + yt) / 2, zc], {
-            rot: [0, yaw, 0],
-            tag: 'rail',
-          });
+          ctx.solidBox(
+            [t + 0.06, yt - yb, len + 0.02],
+            [x0 + sd * 0.03, (yb + yt) / 2, zc],
+            {
+              rot: [0, yaw, 0],
+              tag: 'rail',
+            },
+          );
         }
     }
     return api;

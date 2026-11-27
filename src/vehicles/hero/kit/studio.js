@@ -4,7 +4,10 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 function basic(v, r = 1, g = 1, b = 1) {
-  const m = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false });
+  const m = new THREE.MeshBasicMaterial({
+    side: THREE.DoubleSide,
+    toneMapped: false,
+  });
   m.color.setRGB(v * r, v * g, v * b);
   return m;
 }
@@ -70,11 +73,18 @@ function skyEnvScene(night) {
   s.add(
     new THREE.Mesh(
       g,
-      new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, toneMapped: false }),
+      new THREE.MeshBasicMaterial({
+        vertexColors: true,
+        side: THREE.BackSide,
+        toneMapped: false,
+      }),
     ),
   );
   if (!night) {
-    const sun = new THREE.Mesh(new THREE.SphereGeometry(2.2, 16, 8), basic(260, 1, 0.95, 0.85));
+    const sun = new THREE.Mesh(
+      new THREE.SphereGeometry(2.2, 16, 8),
+      basic(260, 1, 0.95, 0.85),
+    );
     sun.position.set(-18, 34, 22);
     s.add(sun);
     // a few soft clouds as bright blobs so reflections are not a flat gradient
@@ -100,7 +110,10 @@ function skyEnvScene(night) {
   } else {
     // street lamps and neon bars for night reflections
     const lamp = (x, y, z, v, rr, gg, bb, w = 0.6) => {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.3, w), basic(v, rr, gg, bb));
+      const m = new THREE.Mesh(
+        new THREE.BoxGeometry(w, 0.3, w),
+        basic(v, rr, gg, bb),
+      );
       m.position.set(x, y, z);
       s.add(m);
     };
@@ -116,8 +129,13 @@ function skyEnvScene(night) {
 
 export function createStudio(opts = {}) {
   const q = new URLSearchParams(location.search);
-  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-  renderer.setPixelRatio(+(q.get('dpr') || opts.dpr || Math.min(2, devicePixelRatio)));
+  const renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    preserveDrawingBuffer: true,
+  });
+  renderer.setPixelRatio(
+    +(q.get('dpr') || opts.dpr || Math.min(2, devicePixelRatio)),
+  );
   renderer.setSize(innerWidth, innerHeight);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -126,7 +144,12 @@ export function createStudio(opts = {}) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   document.body.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.03, 400);
+  const camera = new THREE.PerspectiveCamera(
+    32,
+    innerWidth / innerHeight,
+    0.03,
+    400,
+  );
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
@@ -138,7 +161,14 @@ export function createStudio(opts = {}) {
   key.shadow.bias = -0.0002;
   key.shadow.normalBias = 0.012;
   key.shadow.radius = 5;
-  Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 60 });
+  Object.assign(key.shadow.camera, {
+    left: -5,
+    right: 5,
+    top: 5,
+    bottom: -5,
+    near: 1,
+    far: 60,
+  });
   scene.add(key, key.target);
   const fill = new THREE.HemisphereLight(0xffffff, 0x202024, 0.25);
   scene.add(fill);
@@ -151,11 +181,21 @@ export function createStudio(opts = {}) {
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   scene.add(floor);
-  const st = { renderer, scene, camera, controls, key, floor, envName: null, q };
+  const st = {
+    renderer,
+    scene,
+    camera,
+    controls,
+    key,
+    floor,
+    envName: null,
+    q,
+  };
 
   st.setEnv = (name = 'studio') => {
     if (!envs[name]) {
-      const sc = name === 'studio' ? studioEnvScene() : skyEnvScene(name === 'night');
+      const sc =
+        name === 'studio' ? studioEnvScene() : skyEnvScene(name === 'night');
       envs[name] = { tex: pm.fromScene(sc, 0.012, 0.1, 200).texture };
     }
     st.envName = name;
@@ -202,7 +242,11 @@ export function createStudio(opts = {}) {
     const V =
       {
         front34: [[W * 1.55 + 1.2, H * 0.62 + 0.25, L * 0.92 + 1.4], c, 30],
-        front34low: [[W * 1.25 + 0.9, 0.42, L * 0.95 + 1.2], [0, H * 0.4, 0.2], 30],
+        front34low: [
+          [W * 1.25 + 0.9, 0.42, L * 0.95 + 1.2],
+          [0, H * 0.4, 0.2],
+          30,
+        ],
         rear34: [[-(W * 1.55 + 1.2), H * 0.7 + 0.3, -(L * 0.92 + 1.4)], c, 30],
         rear34r: [[W * 1.55 + 1.2, H * 0.7 + 0.3, -(L * 0.92 + 1.4)], c, 30],
         side: [[D * 1.25, H * 0.5, 0], [0, H * 0.48, 0], 22],
@@ -210,7 +254,11 @@ export function createStudio(opts = {}) {
         front: [[0, H * 0.5, D * 1.1], [0, H * 0.46, 0], 22],
         rear: [[0, H * 0.55, -D * 1.1], [0, H * 0.46, 0], 22],
         top: [[0.001, D * 1.5, 0], [0, 0, 0], 24],
-        high34: [[W * 1.3 + 1, H * 1.9 + 1.2, L * 0.8 + 1], [0, H * 0.3, 0], 32],
+        high34: [
+          [W * 1.3 + 1, H * 1.9 + 1.2, L * 0.8 + 1],
+          [0, H * 0.3, 0],
+          32,
+        ],
       }[name] || null;
     if (!V) return false;
     camera.position.set(V[0][0] * k, V[0][1], V[0][2] * k);

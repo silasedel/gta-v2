@@ -22,7 +22,13 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 500 }, async (b) => {
   );
   await b.sleep(900);
   await b.screenshot(`${DIR}/10_car_wall_closeup.png`);
-  await b.eval('game.cameraOverride = null; game.metro.view = "in"; game.cameraOverride = null');
+  await b.eval(
+    'game.cameraOverride = null; game.metro.view = "in"; game.cameraOverride = null',
+  );
   await b.sleep(200);
-  console.log('ERRORS', [...new Set(b.errors)].length, [...new Set(b.errors)].slice(0, 4));
+  console.log(
+    'ERRORS',
+    [...new Set(b.errors)].length,
+    [...new Set(b.errors)].slice(0, 4),
+  );
 });

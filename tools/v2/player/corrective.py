@@ -89,10 +89,70 @@ delta = np.where(valid[:, None], ORIG - Q, 0.0)
 
 shape = {}
 SMOOTH_IT = 3
+MEMBRANE_IT = 80
+OUTLIER = 0.006
+UNFOLD_IT = 150
+FOLD_DOT = 0.7  # a face turned more than 60 degrees from the plain skinned one counts as folded
+FOLD_RINGS = 4
+
+
+def delta_of(D, sel, c):
+    """rest-space deltas of the selected vertices -> world deltas in the calibration pose"""
+    I3 = np.eye(3)
+    out = np.zeros((int(sel.sum()), 3))
+    for k, i in enumerate(np.where(sel)[0]):
+        out[k] = (I3 + c['w'][i] * (c['R'] - I3)) @ D[i]
+    return out
+
+
 E = np.zeros(len(me.edges) * 2, np.int64)
 me.edges.foreach_get('vertices', E)
 E = E.reshape(-1, 2)
 DEG = np.bincount(E.ravel(), minlength=N).astype(np.float64)
+TRI = np.array([list(p.vertices)[:3] for p in me.polygons if len(p.vertices) == 3] or [[0, 0, 0]], np.int64)
+
+
+def face_normals(X):
+    n = np.cross(X[TRI[:, 1]] - X[TRI[:, 0]], X[TRI[:, 2]] - X[TRI[:, 0]])
+    return n / np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None]
+
+
+def neighbour_mean_all(X):
+    acc = np.zeros_like(X)
+    np.add.at(acc, E[:, 0], X[E[:, 1]])
+    np.add.at(acc, E[:, 1], X[E[:, 0]])
+    return acc / np.maximum(DEG, 1)[:, None]
+
+
+def unfold(D, fade, c, side):
+    """Nov 20 (user: "a hole under Mari's arms"): where the corrected arms-down skin folds over itself (a face turned
+    more than FOLD_DOT allows from the same face skinned without the shape), the posterior armpit stood out as a thin fin
+    with a dark slot under it. Those faces and two rings around them are relaxed in the arms-down pose (positions
+    averaged, the rest of the skin fixed), then turned back into rest-space deltas."""
+    sel = fade > 0
+    I3 = np.eye(3)
+    Pd = Q.copy()
+    Pd[sel] += delta_of(D, sel, c)
+    flip = (face_normals(Pd) * face_normals(Q)).sum(1) < FOLD_DOT
+    flip &= sel[TRI].all(1)
+    fold = np.zeros(N, bool)
+    fold[TRI[flip].ravel()] = True
+    for _ in range(FOLD_RINGS):
+        grow = fold.copy()
+        grow[E[fold[E[:, 0]], 1]] = True
+        grow[E[fold[E[:, 1]], 0]] = True
+        fold = grow & sel
+    if not fold.any():
+        return D
+    for _ in range(UNFOLD_IT):
+        Pd[fold] = neighbour_mean_all(Pd)[fold]
+    for i in np.where(fold)[0]:
+        Ai = I3 + c['w'][i] * (c['R'] - I3)
+        D[i] = np.linalg.solve(Ai, Pd[i] - Q[i])
+    log(side, 'folded faces', int(flip.sum()), 'relaxed verts', int(fold.sum()))
+    return D
+
+
 for side, sx in (('Left', 1), ('Right', -1)):
     c = calib[side]
     dd = np.linalg.norm(R0 - c['h'], axis=1)
@@ -126,6 +186,29 @@ for side, sx in (('Left', 1), ('Right', -1)):
     fill = (fade > 0) & ~valid
     for _ in range(SMOOTH_IT * 3):
         D[fill] = neighbour_mean(D)[fill]
+    # outliers: a vertex whose correction disagrees with its neighbours' by more than OUTLIER m got a wrong source
+    # match (a UV twin a few cm away) and would pull a fin out of the posterior armpit; it is refilled from them
+    for _ in range(3):
+        bad = (fade > 0) & (np.linalg.norm(D - neighbour_mean(D), axis=1) > OUTLIER)
+        if not bad.any():
+            break
+        fill = fill | bad
+        for _ in range(SMOOTH_IT * 4):
+            D[fill] = neighbour_mean(D)[fill]
+    log(side, 'refilled verts', int(fill.sum()))
+    # Nov 20 (user: "a hole under Mari's arms"): the hole caps between arm and body (no source position) are flat
+    # membranes made in the T-pose; with only their neighbours' mean delta they still stood out behind the arm as a
+    # thin fin with a dark gap under it. In the arms-down pose they are relaxed into the smallest surface spanned by
+    # the scan's own skin around them (positions, not deltas, averaged), then turned back into rest-space deltas.
+    if fill.any():
+        T = np.where(valid[:, None] & (fade > 0)[:, None], ORIG, Q)
+        T[fill] = Q[fill] + delta_of(D, fill, c)
+        for _ in range(MEMBRANE_IT):
+            T[fill] = neighbour_mean(T)[fill]
+        for i in np.where(fill)[0]:
+            Ai = I3 + c['w'][i] * (c['R'] - I3)
+            D[i] = np.linalg.solve(Ai, T[i] - Q[i]) * fade[i]
+        log(side, 'cap verts relaxed', int(fill.sum()))
     for _ in range(SMOOTH_IT):
         D = np.where((fade > 0)[:, None], 0.5 * D + 0.5 * neighbour_mean(D), D)
         D[fade <= 0] = 0
@@ -133,7 +216,14 @@ for side, sx in (('Left', 1), ('Right', -1)):
     big = n > 0.06
     D[big] *= (0.06 / n[big])[:, None]
     log(side, 'corrected verts', int((n > 1e-4).sum()), 'max %.3f m' % float(n.max()), 'mean %.4f' % float(n[n > 1e-4].mean()))
+    D = unfold(D, fade, c, side)
     shape[side] = D
+    # check: how far the corrected arms-down skin sticks out from its neighbours (fins, folds), region only
+    sel = fade > 0
+    Pd = Q.copy()
+    Pd[sel] += delta_of(D, sel, c)
+    lap = np.linalg.norm(Pd - neighbour_mean(Pd), axis=1)[sel]
+    log(side, 'arms-down roughness p99 %.4f max %.4f m' % (float(np.percentile(lap, 99)), float(lap.max())))
 
 # back to rest, add the shape keys (mesh local = world here; checked below)
 for b in pb:

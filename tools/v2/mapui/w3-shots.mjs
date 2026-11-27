@@ -24,7 +24,10 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 290 }, async (b) => {
   }
   if (!(await startGame(b, 200))) throw new Error('game did not start');
   await b.sleep(4000);
-  await b.waitFor('window.game && game.uiContext && game.uiContext.settings', 60);
+  await b.waitFor(
+    'window.game && game.uiContext && game.uiContext.settings',
+    60,
+  );
   if (ONLY !== 'hud') {
     // pause: always lands on Map, tab order
     await b.eval(`game.hud.setPaused(true, false), 1`);
@@ -32,13 +35,17 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 290 }, async (b) => {
     res.tabs = await b.eval(
       `[...document.querySelectorAll('.ps-tab')].map((t) => t.textContent).join(',')`,
     );
-    res.openTab1 = await b.eval(`document.querySelector('.ps-tab.on').textContent`);
+    res.openTab1 = await b.eval(
+      `document.querySelector('.ps-tab.on').textContent`,
+    );
     await b.eval(`document.querySelectorAll('.ps-tab')[3].click(), 1`);
     await b.eval(`game.hud.setPaused(false, false), 1`);
     await b.sleep(300);
     await b.eval(`game.hud.setPaused(true, false), 1`);
     await b.sleep(500);
-    res.openTab2 = await b.eval(`document.querySelector('.ps-tab.on').textContent`);
+    res.openTab2 = await b.eval(
+      `document.querySelector('.ps-tab.on').textContent`,
+    );
     await b.eval(`document.querySelectorAll('.ps-tab')[1].click(), 1`);
     await b.sleep(400);
     await b.eval(

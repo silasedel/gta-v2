@@ -114,7 +114,11 @@ export async function initV2(game) {
       }
       if (ok) return { x: o.x, z: o.z, heading: Math.atan2(-nx, -nz) }; // local +z faces the road
     }
-    return { x: px - dz * (hw + 14), z: pz + dx * (hw + 14), heading: Math.atan2(dz, -dx) };
+    return {
+      x: px - dz * (hw + 14),
+      z: pz + dx * (hw + 14),
+      heading: Math.atan2(dz, -dx),
+    };
   }
   const L = (lx, lz) => local(J.geo, lx, lz);
   let crateProto = null;
@@ -142,10 +146,22 @@ export async function initV2(game) {
       g.fillStyle = 'rgba(255,255,255,.85)';
       g.fillText(brand, 30, 90);
       g.font = '700 22px Inter, Arial';
-      g.fillText('MRLU ' + (300000 + Math.floor(Math.random() * 600000)) + ' 4', 34, 128);
+      g.fillText(
+        'MRLU ' + (300000 + Math.floor(Math.random() * 600000)) + ' 4',
+        34,
+        128,
+      );
     });
-    const m = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.75, metalness: 0.3 });
-    const end = new THREE.MeshStandardMaterial({ color, roughness: 0.7, metalness: 0.3 });
+    const m = new THREE.MeshStandardMaterial({
+      map: tex,
+      roughness: 0.75,
+      metalness: 0.3,
+    });
+    const end = new THREE.MeshStandardMaterial({
+      color,
+      roughness: 0.7,
+      metalness: 0.3,
+    });
     const box = new THREE.Mesh(new THREE.BoxGeometry(2.44, 2.59, 6.06), [
       end,
       end,
@@ -163,7 +179,10 @@ export async function initV2(game) {
       metalness: 0.9,
     });
     for (const x of [-0.85, -0.35, 0.35, 0.85]) {
-      const b = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 2.4, 6), bars);
+      const b = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.025, 0.025, 2.4, 6),
+        bars,
+      );
       b.position.set(x, 0, -3.05);
       box.add(b);
     }
@@ -183,7 +202,10 @@ export async function initV2(game) {
     const gy = (x, z) => groundY(game, x, z);
     const { world, RAPIER } = game;
     J.body = world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
-    const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), G.heading);
+    const q = new THREE.Quaternion().setFromAxisAngle(
+      new THREE.Vector3(0, 1, 0),
+      G.heading,
+    );
     const col = (lx, lz, y, hx, hy, hz, yaw = 0) => {
       const p = L(lx, lz);
       const qq = new THREE.Quaternion().setFromAxisAngle(
@@ -244,7 +266,8 @@ export async function initV2(game) {
           g.fillRect(x - r, y - r, r * 2, r * 2);
         }
         g.fillStyle = 'rgba(230,190,40,.85)';
-        for (let i = 0; i < 4; i++) g.fillRect(w * 0.62 + i * 70, h * 0.58, 10, 160);
+        for (let i = 0; i < 4; i++)
+          g.fillRect(w * 0.62 + i * 70, h * 0.58, 10, 160);
         g.fillRect(w * 0.06, h * 0.1, w * 0.88, 8);
       });
       const pad = new THREE.Mesh(
@@ -269,7 +292,10 @@ export async function initV2(game) {
     col(-9, 2, 1.3, 1.3, 1.3, 3);
     J.cabin = L(-6.6, 2.2);
     // pallet stack: wooden pallets with crates (the user's crate model)
-    const pallet = new THREE.MeshStandardMaterial({ color: 0x9c7a50, roughness: 0.9 });
+    const pallet = new THREE.MeshStandardMaterial({
+      color: 0x9c7a50,
+      roughness: 0.9,
+    });
     for (const [lx, lz] of [
       [5, -3],
       [6.4, -3],
@@ -290,7 +316,13 @@ export async function initV2(game) {
       ])
         for (let k = 0; k < 2; k++) {
           const c = crateProto.clone();
-          place(c, lx + (k ? 0.25 : -0.25), lz, (Math.random() - 0.5) * 0.2, 0.14);
+          place(
+            c,
+            lx + (k ? 0.25 : -0.25),
+            lz,
+            (Math.random() - 0.5) * 0.2,
+            0.14,
+          );
           J.crateSpots.push(c);
         }
       for (let k = 0; k < 3; k++) {
@@ -357,7 +389,13 @@ export async function initV2(game) {
         rot = G.heading + Math.PI / 2 + 0.3;
       for (const person of def.foremen || []) {
         try {
-          J.foreman = game.npc?.spawnPosed?.({ person, pos: at, rot, pose: 'cross_arms' }) || null;
+          J.foreman =
+            game.npc?.spawnPosed?.({
+              person,
+              pos: at,
+              rot,
+              pose: 'cross_arms',
+            }) || null;
         } catch (e) {
           J.foreman = null;
         }
@@ -365,8 +403,13 @@ export async function initV2(game) {
       }
       try {
         J.foreman =
-          game.npc?.spawnPosed?.({ place: 'work', pos: at, rot, pose: 'cross_arms', seed: 77 }) ||
-          null;
+          game.npc?.spawnPosed?.({
+            place: 'work',
+            pos: at,
+            rot,
+            pose: 'cross_arms',
+            seed: 77,
+          }) || null;
       } catch (e) {
         J.foreman = null;
       }
@@ -410,7 +453,12 @@ export async function initV2(game) {
       J.marker = null;
     }
     if (!at) return;
-    J.marker = createMarker(THREE, { color, radius: 1.1, icon: 'chevron', iconY: 1.6 });
+    J.marker = createMarker(THREE, {
+      color,
+      radius: 1.1,
+      icon: 'chevron',
+      iconY: 1.6,
+    });
     J.marker.position.set(at.x, groundY(game, at.x, at.z) + 0.03, at.z);
     game.scene.add(J.marker);
   }
@@ -447,7 +495,10 @@ export async function initV2(game) {
   }
   function finish() {
     const onTime = J.t < def.par,
-      gross = J.crates * def.perCrate + J.seals.length * def.perSeal + (onTime ? def.bonus : 0);
+      gross =
+        J.crates * def.perCrate +
+        J.seals.length * def.perSeal +
+        (onTime ? def.bonus : 0);
     J.state = 'idle';
     setMarker(null);
     game.hud?.setMission?.(null);
@@ -461,11 +512,14 @@ export async function initV2(game) {
         memo: 'Dock shift',
       });
       sfx(game, 'cash', P(), 0.7);
-    } else earnCash(game, gross, 'Dock shift', 'Gulfstream Stevedores', 'wages');
+    } else
+      earnCash(game, gross, 'Dock shift', 'Gulfstream Stevedores', 'wages');
     say(
       game,
       FOREMAN,
-      onTime ? 'Not bad. Not bad at all. Come back tomorrow.' : "Slow, but it's done. Here.",
+      onTime
+        ? 'Not bad. Not bad at all. Come back tomorrow.'
+        : "Slow, but it's done. Here.",
       3000,
       '#ffd25a',
     );
@@ -508,9 +562,16 @@ export async function initV2(game) {
       J.fT = 2;
       J.spawnForeman?.();
     }
-    if (J.marker) J.marker.userData.ring && (J.marker.userData.ring.rotation.z += dt);
+    if (J.marker)
+      J.marker.userData.ring && (J.marker.userData.ring.rotation.z += dt);
     if (J.foreman && d < 30) J.foreman.lookAt = P();
     const canE = canAct(game) && !game.player.state?.inVehicle;
+    // world prompt anchor: the foreman's shoulders
+    const foremanPt = () => {
+      const r = J.foreman?.root?.position;
+      if (r) return { x: r.x, y: r.y + 1.5, z: r.z };
+      return { x: J.foremanAt.x, z: J.foremanAt.z };
+    };
     const dF = Math.hypot(P().x - J.foremanAt.x, P().z - J.foremanAt.z);
     if (J.state !== 'on') {
       if (dF < 2.4 && canE) {
@@ -520,6 +581,7 @@ export async function initV2(game) {
           J.cooldown > 0
             ? `Come back in ${Math.ceil(J.cooldown)} s for another shift`
             : `Press <b>E</b> to clock in for a dock shift (about ${fmt(def.perCrate * 5 + def.perSeal * 3 + def.bonus)})`,
+          foremanPt(),
         );
         if (J.cooldown <= 0 && game.input.pressed('KeyE')) {
           help(game, 'dock', null);
@@ -554,7 +616,10 @@ export async function initV2(game) {
       const dp = Math.hypot(P().x - J.pallets.x, P().z - J.pallets.z),
         dv = Math.hypot(P().x - J.vanBack.x, P().z - J.vanBack.z);
       if (!J.carrying && dp < 2.4 && canE) {
-        help(game, 'dock', 'Press <b>E</b> to pick up a crate');
+        help(game, 'dock', 'Press <b>E</b> to pick up a crate', {
+          x: J.pallets.x,
+          z: J.pallets.z,
+        });
         if (game.input.pressed('KeyE')) {
           setCarry(true);
           sfx(game, 'cloth_move', P(), 0.6);
@@ -562,7 +627,10 @@ export async function initV2(game) {
           help(game, 'dock', null);
         }
       } else if (J.carrying && dv < 2.6 && canE) {
-        help(game, 'dock', 'Press <b>E</b> to load the crate');
+        help(game, 'dock', 'Press <b>E</b> to load the crate', {
+          x: J.vanBack.x,
+          z: J.vanBack.z,
+        });
         if (game.input.pressed('KeyE')) {
           setCarry(false);
           J.crates++;
@@ -570,8 +638,16 @@ export async function initV2(game) {
           help(game, 'dock', null);
           if (J.crates >= 5) {
             J.step = 2;
-            say(game, FOREMAN, 'Good. Now the seals: check every container door.', 3000, '#ffd25a');
-            game.hud?.setMission?.('Dock shift: check the seals on 3 containers');
+            say(
+              game,
+              FOREMAN,
+              'Good. Now the seals: check every container door.',
+              3000,
+              '#ffd25a',
+            );
+            game.hud?.setMission?.(
+              'Dock shift: check the seals on 3 containers',
+            );
             nextSeal();
           } else setMarker(J.pallets);
         }
@@ -587,13 +663,17 @@ export async function initV2(game) {
       }
       const ds = Math.hypot(P().x - sl.at.x, P().z - sl.at.z);
       if (ds < 2 && canE) {
-        const held = game.input.down ? game.input.down('KeyE') : game.input.pressed('KeyE');
+        const held = game.input.down
+          ? game.input.down('KeyE')
+          : game.input.pressed('KeyE');
         J.holdT = held ? J.holdT + dt : Math.max(0, J.holdT - dt * 2);
         const k = Math.min(1, J.holdT / 2);
         help(
           game,
           'dock',
-          `Hold <b>E</b> to check the seal &nbsp;${'▮'.repeat(Math.round(k * 10))}${'▯'.repeat(10 - Math.round(k * 10))}`,
+          'Hold <b>E</b> to check the seal',
+          // the ring around the key fills while E is held (world prompt on the container door)
+          { anchor: { x: sl.at.x, y: sl.at.y, z: sl.at.z }, hold: k },
         );
         if (k >= 1) {
           sl.done = true;
@@ -601,9 +681,11 @@ export async function initV2(game) {
           sfx(game, 'door', sl.at, 0.5);
           notify(
             game,
-            ['Seal intact.', 'Seal checked.', 'Seal number matches the manifest.'][
-              (Math.random() * 3) | 0
-            ],
+            [
+              'Seal intact.',
+              'Seal checked.',
+              'Seal number matches the manifest.',
+            ][(Math.random() * 3) | 0],
             1800,
           );
           help(game, 'dock', null);
@@ -615,7 +697,12 @@ export async function initV2(game) {
       }
     } else if (J.step === 3) {
       if (dF < 2.4 && canE) {
-        help(game, 'dock', 'Press <b>E</b> to clock out and get paid');
+        help(
+          game,
+          'dock',
+          'Press <b>E</b> to clock out and get paid',
+          foremanPt(),
+        );
         if (game.input.pressed('KeyE')) {
           help(game, 'dock', null);
           finish();

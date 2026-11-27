@@ -15,7 +15,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 600 }, async (b) => {
   };
   await b.goto('http://127.0.0.1:5200/?mute');
   await b.waitFor(GAME_READY, 150);
-  await b.eval(`dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter', key: 'Enter' })); 1`);
+  await b.eval(
+    `dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter', key: 'Enter' })); 1`,
+  );
   await b.waitFor(GAME_READY, 150);
   await wait(2);
   // downtown: natural + forced groups
@@ -64,5 +66,6 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 600 }, async (b) => {
   await wait(1.5);
   await b.screenshot(`${OUT}/r7_wheel.png`);
   await E(`game.cameraOverride = null; return 1;`);
-  if (b.errors.length) console.log('ERR', JSON.stringify(b.errors.slice(0, 5)).slice(0, 1500));
+  if (b.errors.length)
+    console.log('ERR', JSON.stringify(b.errors.slice(0, 5)).slice(0, 1500));
 });

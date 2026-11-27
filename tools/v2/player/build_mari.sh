@@ -14,42 +14,53 @@ SRC_DIR="${1:-$(ls -d "$ROOT/Models/Main Character/Main Character 3"* 2>/dev/nul
 SCR="${2:-${TMPDIR:-/tmp}/mari_build}"
 FBX="$(ls "$SRC_DIR"/*.fbx | head -1)"
 FBM="$(ls -d "$SRC_DIR"/*.fbm | head -1)"
-OUT="$ROOT/public/assets/characters/mari"
+OUT="${MARI_OUT:-$ROOT/public/assets/characters/mari}" # MARI_OUT: a staging folder instead
 mkdir -p "$SCR" "$OUT"
 cd "$SCR"
 mkdir -p "$SCR/src"
-/opt/homebrew/bin/blender -b --python-exit-code 1 --python "$ROOT/tools/v2/player/fbx_to_glb.py" -- "$FBX" \
+/opt/homebrew/bin/blender -b --disable-autoexec --python-exit-code 1 --python "$ROOT/tools/v2/player/fbx_to_glb.py" -- "$FBX" \
   "$(ls "$FBM"/*basecolor.jpg | head -1)" "$SCR/src/mari_src.glb" 2>&1 | grep -E '\[fbx2glb\]|Error|Traceback' || true
-/opt/homebrew/bin/blender -b --python-exit-code 1 --python "$ROOT/tools/v2/npcs/apose_lifeguard.py" -- \
+/opt/homebrew/bin/blender -b --disable-autoexec --python-exit-code 1 --python "$ROOT/tools/v2/npcs/apose_lifeguard.py" -- \
   --in "$SCR/src/mari_src.glb" --id mari --height "${MARI_HEIGHT:-1.69}" --mode pose --orig 1 --out "$SCR/apose" 2>&1 |
   grep -E '\[apose\] mari (bbox posed|wrote|orig)|Error|Traceback' || true
 test -s "$SCR/apose/mari_tpose.glb"
-/opt/homebrew/bin/blender -b --python-exit-code 1 --python "$ROOT/tools/v2/player/rig_nico.py" -- \
+/opt/homebrew/bin/blender -b --disable-autoexec --python-exit-code 1 --python "$ROOT/tools/v2/player/rig_nico.py" -- \
   --in "$SCR/apose/mari_tpose.glb" \
   --id mari --height "${MARI_HEIGHT:-1.69}" --out "$SCR/rig" --lods 0,24000,7000 --blend 1 2>&1 |
   grep -E '\[rig-nico\]|Error|Traceback' || true
 test -s "$SCR/rig/mari.glb"
-# arms-down corrective shapes (the scan's own shoulders when her arms hang; see corrective.py)
-/opt/homebrew/bin/blender -b "$SCR/rig/mari.blend" --python-exit-code 1 \
-  --python "$ROOT/tools/v2/player/corrective.py" -- "$SCR/apose/mari_tpose_verts.npy" \
-  "$SCR/apose/mari_tpose_orig.npy" "$SCR/rig/mari.glb" "$SCR/rig/mari.json" 2>&1 |
-  grep -E '\[corrective\]|Error|Traceback' || true
 python3 "$ROOT/tools/v2/player/textures.py" "$FBM" "$SCR/tex"
-/opt/homebrew/bin/blender -b "$SCR/rig/mari.blend" --python-exit-code 1 \
+/opt/homebrew/bin/blender -b --disable-autoexec "$SCR/rig/mari.blend" --python-exit-code 1 \
   --python "$ROOT/tools/v2/player/measure.py" -- "$SCR/fit.json" 2>&1 |
   grep -E '\[measure\]|Error|Traceback' || true
+# the baked arm-against-body shadow on her inner arms / armpits (scan stood arms down): lifted toward her arm skin
+/opt/homebrew/bin/blender -b --disable-autoexec "$SCR/rig/mari.blend" --python-exit-code 1 \
+  --python "$ROOT/tools/v2/player/underarm.py" -- "$SCR/underarm.json" 2>&1 |
+  grep -E '\[underarm\]|Error|Traceback' || true
+python3 "$ROOT/tools/v2/player/underarm_fix.py" "$SCR/underarm.json" "$SCR/tex/albedo.webp" "$SCR/tex/albedo_1k.webp"
+# the near-black baked occlusion at the back of the armpits: surrounding skin tone + own detail (armpit_paint.py)
+python3 "$ROOT/tools/v2/player/armpit_paint.py" "$SCR/apose/mari_scan.npz" "$SCR/tex/albedo.webp" "$SCR/tex/albedo_1k.webp"
+# Nov 20: bind the skin in the scan's own arms-down pose (no cut-and-cap seams, no 75-degree shoulder swing): the
+# scan mesh takes the T-pose rig's weights and pose, the nodes stay in the canonical T-pose (rebind_armsdown.py).
+# The older arms-down corrective shapes (corrective.py) are no longer needed.
+REBIND_ALBEDO="$SCR/tex/albedo.webp" /opt/homebrew/bin/blender -b --disable-autoexec "$SCR/rig/mari.blend" \
+  --python-exit-code 1 --python "$ROOT/tools/v2/player/rebind_armsdown.py" -- "$SCR/apose/mari_scan.npz" \
+  "$SCR/apose/mari_tpose_verts.npy" "$SCR/apose/mari_tpose_src.npy" "$SCR/apose/mari_tpose_uv.npy" \
+  "$SCR/rig/mari.glb" "$SCR/rig/mari.json" 24000,7000 2>&1 |
+  grep -E '\[rebind\]|Error|Traceback' || true
+# raised-arm corrective shapes (aiming / arms out): the old T-pose-bound shape where the arm is lifted; MARI_POSES =
+# aim poses captured in the game (char-closeups.mjs --only poses -> pose_<gun>.json), space separated, plus
+# hang=<pose_idle.json> for the relaxed hanging-arm corrective
+/opt/homebrew/bin/blender -b --disable-autoexec "$SCR/rig/mari.blend" --python-exit-code 1 \
+  --python "$ROOT/tools/v2/player/raised_corrective.py" -- "$SCR/rig/mari_tbind.npz" "$SCR/rig/mari.glb" \
+  "$SCR/rig/mari.json" ${MARI_POSES:-} 2>&1 | grep -E '\[raised\]|Error|Traceback' || true
 cp "$SCR/rig/mari.glb" "$OUT/mari.glb"
 python3 - "$SCR/rig/mari.json" "$OUT/mari.json" "$SCR/fit.json" <<'PY'
 import json, sys
 m = json.load(open(sys.argv[1]))
 m['fit'] = json.load(open(sys.argv[3]))
-m['src'] = 'Tripo FBX tripo_convert_6f9eb2ce (Main_Female_Character), T-pose'
+m['src'] = 'Tripo FBX tripo_convert_6f9eb2ce (Main_Female_Character), bound arms down'
 json.dump(m, open(sys.argv[2], 'w'), indent=1)
 PY
-# the baked arm-against-body shadow on her inner arms / armpits (scan stood arms down): lifted toward her arm skin
-/opt/homebrew/bin/blender -b "$SCR/rig/mari.blend" --python-exit-code 1 \
-  --python "$ROOT/tools/v2/player/underarm.py" -- "$SCR/underarm.json" 2>&1 |
-  grep -E '\[underarm\]|Error|Traceback' || true
-python3 "$ROOT/tools/v2/player/underarm_fix.py" "$SCR/underarm.json" "$SCR/tex/albedo.webp" "$SCR/tex/albedo_1k.webp"
 cp "$SCR/tex/"*.webp "$OUT/"
 ls -la "$OUT"

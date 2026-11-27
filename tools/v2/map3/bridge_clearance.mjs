@@ -24,17 +24,27 @@ const TAG = o.tag || 'now',
   AT_GRADE = 0.5;
 if (o.mapbuild || o.q)
   globalThis.location = {
-    search: '?' + [o.mapbuild ? 'mapbuild=' + o.mapbuild : '', o.q || ''].filter(Boolean).join('&'),
+    search:
+      '?' +
+      [o.mapbuild ? 'mapbuild=' + o.mapbuild : '', o.q || '']
+        .filter(Boolean)
+        .join('&'),
   };
 const { loadMiamiData } = await import('../../../src/world/miami/data.js');
-const { buildNetwork } = await import('../../../src/world/miami/elevated/network.js');
+const { buildNetwork } =
+  await import('../../../src/world/miami/elevated/network.js');
 const { P } = await import('../../../src/world/miami/elevated/params.js');
-const D = await loadMiamiData({}, { base: o.base || 'http://127.0.0.1:5200/assets/miami/' });
+const D = await loadMiamiData(
+  {},
+  { base: o.base || 'http://127.0.0.1:5200/assets/miami/' },
+);
 const net = buildNetwork(D);
 const E = D.roadGraph.edges,
   chains = net.chains;
 const terr =
-  D.hasRelief && D.terrainHeightAt ? (x, z) => Math.max(0, D.terrainHeightAt(x, z) || 0) : () => 0;
+  D.hasRelief && D.terrainHeightAt
+    ? (x, z) => Math.max(0, D.terrainHeightAt(x, z) || 0)
+    : () => 0;
 const r1 = (v) => Math.round(v * 10) / 10;
 // deck covering (x, z): lowest deck top above yMin, with its chain / sample / structure type
 const segAt = (x, z, yMin) => {
@@ -42,7 +52,13 @@ const segAt = (x, z, yMin) => {
   let best = null;
   for (const yq of [yMin + 2, yMin + 4, yMin + 6.5]) {
     const h = net.heightAt(x, z, yq, 0);
-    if (h !== null && h !== undefined && h > yMin && (best === null || h < best)) best = h;
+    if (
+      h !== null &&
+      h !== undefined &&
+      h > yMin &&
+      (best === null || h < best)
+    )
+      best = h;
   }
   return best;
 };
@@ -144,7 +160,9 @@ const chainAbove = (x, z, y) => {
 const spots = [];
 for (const f of raw.sort((p, q) => p.clear - q.clear)) {
   const key = f.under === 'road' ? 'e' + f.edge : 'c' + f.chain;
-  let s = spots.find((s) => s.key === key && Math.hypot(s.x - f.x, s.z - f.z) < 40);
+  let s = spots.find(
+    (s) => s.key === key && Math.hypot(s.x - f.x, s.z - f.z) < 40,
+  );
   if (!s) {
     s = {
       key,
@@ -221,7 +239,8 @@ const onGroundRoad = (x, z) => {
       L2 = dx * dx + dz * dz || 1;
     let u = ((x - ax) * dx + (z - az) * dz) / L2;
     u = u < 0 ? 0 : u > 1 ? 1 : u;
-    if (Math.hypot(ax + dx * u - x, az + dz * u - z) < e.width / 2 - 0.3) return e;
+    if (Math.hypot(ax + dx * u - x, az + dz * u - z) < e.width / 2 - 0.3)
+      return e;
   }
   return null;
 };
@@ -236,7 +255,15 @@ for (const c of chains)
         yb = c.y[i] + c.bank[i] * o;
       const g = onGroundRoad(x, z);
       if (g && yb - terr(x, z) < 1.2) {
-        bars.push({ cls: 'barRoad', x, z, y: yb, chain: c.id, name: c.name, on: g.name || g.kind });
+        bars.push({
+          cls: 'barRoad',
+          x,
+          z,
+          y: yb,
+          chain: c.id,
+          name: c.name,
+          on: g.name || g.kind,
+        });
         continue;
       }
       const h = net.heightAt(x, z, yb + 1.0, 0); // another deck's surface right where the barrier stands, at its level
@@ -250,14 +277,25 @@ for (const c of chains)
         // only when the deck there is not this chain's own slab (heightAt returns the nearest deck: compare with our own surface)
         const own = c.y[i] + c.bank[i] * o;
         if (Math.abs(h - own) > 0.15)
-          bars.push({ cls: 'barDeck', x, z, y: yb, deckY: h, chain: c.id, name: c.name });
+          bars.push({
+            cls: 'barDeck',
+            x,
+            z,
+            y: yb,
+            deckY: h,
+            chain: c.id,
+            name: c.name,
+          });
       }
     }
 const barSpots = [];
 for (const f of bars) {
   if (
     barSpots.some(
-      (s) => s.cls === f.cls && s.chain === f.chain && Math.hypot(s.x - f.x, s.z - f.z) < 30,
+      (s) =>
+        s.cls === f.cls &&
+        s.chain === f.chain &&
+        Math.hypot(s.x - f.x, s.z - f.z) < 30,
     )
   )
     continue;
@@ -299,7 +337,10 @@ const rep = {
   list: spots,
 };
 fs.mkdirSync('docs/v2/reports', { recursive: true });
-fs.writeFileSync(`docs/v2/reports/bridge-clearance-${TAG}.json`, JSON.stringify(rep, null, 1));
+fs.writeFileSync(
+  `docs/v2/reports/bridge-clearance-${TAG}.json`,
+  JSON.stringify(rep, null, 1),
+);
 console.log(
   `bridge clearance ${TAG} (${D.build}): ${rep.spots} spots (${rep.roadSpots} over ground roads, ${rep.deckSpots} deck over deck), ${raw.length} samples < ${NEED} m; deck audit ${JSON.stringify(audit)}; barriers on a ground road ${rep.barRoad}, on another deck ${rep.barDeck}; net ${JSON.stringify(net.stats)}`,
 );

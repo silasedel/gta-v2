@@ -48,6 +48,8 @@
     game.city.isWater?.(x, z),
     +(game.city.seabedDepthAt?.(x, z) ?? NaN).toFixed(2),
   ]);
-  out.boatsKeys = Object.keys(game).filter((k) => /boat|veg|islet|sign/i.test(k));
+  out.boatsKeys = Object.keys(game).filter((k) =>
+    /boat|veg|islet|sign/i.test(k),
+  );
   return JSON.stringify(out);
 })();

@@ -79,7 +79,8 @@ function chips(g, w, h, r, n, col, size = 6) {
 }
 function speck(g, w, h, r, n, a = 0.08) {
   for (let i = 0; i < n; i++) {
-    g.fillStyle = r() > 0.5 ? `rgba(255,255,255,${a * r()})` : `rgba(0,0,0,${a * r()})`;
+    g.fillStyle =
+      r() > 0.5 ? `rgba(255,255,255,${a * r()})` : `rgba(0,0,0,${a * r()})`;
     g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2);
   }
 }
@@ -104,8 +105,10 @@ export function paintWear(seed = 1, size = 512, heavy = 1) {
       g.globalAlpha = 0.85;
       g.beginPath();
       g.moveTo(x, y);
-      for (let k = 0; k <= 8; k++) g.lineTo(x + (l * k) / 8, y - w * (0.4 + r() * 0.6));
-      for (let k = 8; k >= 0; k--) g.lineTo(x + (l * k) / 8, y + w * (0.3 + r() * 0.7));
+      for (let k = 0; k <= 8; k++)
+        g.lineTo(x + (l * k) / 8, y - w * (0.4 + r() * 0.6));
+      for (let k = 8; k >= 0; k--)
+        g.lineTo(x + (l * k) / 8, y + w * (0.3 + r() * 0.7));
       g.fill();
       g.globalAlpha = 1;
       g.strokeStyle = 'rgba(255,255,255,.55)';
@@ -270,25 +273,41 @@ function rope(g, x, y, w, h, rad, th, r) {
             return [x + rad + d, y, 0];
           case 1: {
             const a = -1.5708 + f * 1.5708;
-            return [x + w - rad + Math.cos(a) * rad, y + rad + Math.sin(a) * rad, a + 1.5708];
+            return [
+              x + w - rad + Math.cos(a) * rad,
+              y + rad + Math.sin(a) * rad,
+              a + 1.5708,
+            ];
           }
           case 2:
             return [x + w, y + rad + d, 1.5708];
           case 3: {
             const a = f * 1.5708;
-            return [x + w - rad + Math.cos(a) * rad, y + h - rad + Math.sin(a) * rad, a + 1.5708];
+            return [
+              x + w - rad + Math.cos(a) * rad,
+              y + h - rad + Math.sin(a) * rad,
+              a + 1.5708,
+            ];
           }
           case 4:
             return [x + w - rad - d, y + h, 3.1416];
           case 5: {
             const a = 1.5708 + f * 1.5708;
-            return [x + rad + Math.cos(a) * rad, y + h - rad + Math.sin(a) * rad, a + 1.5708];
+            return [
+              x + rad + Math.cos(a) * rad,
+              y + h - rad + Math.sin(a) * rad,
+              a + 1.5708,
+            ];
           }
           case 6:
             return [x, y + h - rad - d, 4.712];
           default: {
             const a = 3.1416 + f * 1.5708;
-            return [x + rad + Math.cos(a) * rad, y + rad + Math.sin(a) * rad, a + 1.5708];
+            return [
+              x + rad + Math.cos(a) * rad,
+              y + rad + Math.sin(a) * rad,
+              a + 1.5708,
+            ];
           }
         }
       }
@@ -421,7 +440,8 @@ export function nameBoard(seed = 11) {
   for (let i = 0; i < 5; i++) {
     g.beginPath();
     const y = ey + 58 + i * 20;
-    for (let x = ex - er; x < ex + er; x += 8) g.lineTo(x, y + Math.sin(x * 0.07 + i) * 3);
+    for (let x = ex - er; x < ex + er; x += 8)
+      g.lineTo(x, y + Math.sin(x * 0.07 + i) * 3);
     g.stroke();
   }
   g.fillStyle = '#d8c79a';
@@ -516,7 +536,10 @@ export function nameBoard(seed = 11) {
   return c;
 }
 
-export function chalkboard(beers = ['Tern Key Lager', 'Marinero & Zafra'], seed = 12) {
+export function chalkboard(
+  beers = ['Tern Key Lager', 'Marinero & Zafra'],
+  seed = 12,
+) {
   const W = 768,
     H = 1088,
     [c, g] = cv(W, H),
@@ -543,7 +566,8 @@ export function chalkboard(beers = ['Tern Key Lager', 'Marinero & Zafra'], seed 
   g.strokeStyle = '#ff9c8a';
   g.lineWidth = 4;
   g.beginPath();
-  for (let x = 70; x < W - 70; x += 10) g.lineTo(x, 106 + Math.sin(x * 0.09) * 5);
+  for (let x = 70; x < W - 70; x += 10)
+    g.lineTo(x, 106 + Math.sin(x * 0.09) * 5);
   g.stroke();
   const food = [
     ['Conch fritters (6)', '8.50'],
@@ -685,7 +709,8 @@ export function banner(seed = 13) {
     g.strokeStyle = PAL.sea;
     g.lineWidth = 5;
     g.beginPath();
-    for (let i = -110; i < 110; i += 6) g.lineTo(i, 84 + Math.sin(i * 0.12) * 5);
+    for (let i = -110; i < 110; i += 6)
+      g.lineTo(i, 84 + Math.sin(i * 0.12) * 5);
     g.stroke();
     g.restore();
   }
@@ -860,7 +885,8 @@ export function flag() {
   g.moveTo(0, 0);
   let y = 0;
   while (y < H) {
-    const d = 4 + r() * 16 + (y > H * 0.62 && y < H * 0.8 ? 46 : 0) + (y < 30 ? 22 : 0);
+    const d =
+      4 + r() * 16 + (y > H * 0.62 && y < H * 0.8 ? 46 : 0) + (y < 30 ? 22 : 0);
     g.lineTo(d, y);
     y += 3 + r() * 9;
     g.lineTo(d * (0.3 + r() * 0.5), y);
@@ -878,10 +904,17 @@ export function flag() {
   g.lineWidth = 1.2;
   for (let i = 0; i < 26; i++) {
     const yy = r() * H;
-    g.strokeStyle = [PAL.sea, PAL.cream, PAL.coral][yy < H * 0.36 ? 0 : yy < H * 0.64 ? 1 : 2];
+    g.strokeStyle = [PAL.sea, PAL.cream, PAL.coral][
+      yy < H * 0.36 ? 0 : yy < H * 0.64 ? 1 : 2
+    ];
     g.beginPath();
     g.moveTo(26, yy);
-    g.quadraticCurveTo(12, yy + (r() - 0.5) * 14, r() * 8, yy + (r() - 0.5) * 22);
+    g.quadraticCurveTo(
+      12,
+      yy + (r() - 0.5) * 14,
+      r() * 8,
+      yy + (r() - 0.5) * 22,
+    );
     g.stroke();
   }
   return c;
@@ -978,11 +1011,39 @@ export function balusters(size = 512) {
     g.fillStyle = '#f2f0ea';
     g.beginPath();
     g.moveTo(x - w * 0.2, 0);
-    g.bezierCurveTo(x - w * 0.52, size * 0.25, x - w * 0.52, size * 0.42, x - w * 0.2, size * 0.5);
-    g.bezierCurveTo(x - w * 0.5, size * 0.62, x - w * 0.5, size * 0.85, x - w * 0.24, size);
+    g.bezierCurveTo(
+      x - w * 0.52,
+      size * 0.25,
+      x - w * 0.52,
+      size * 0.42,
+      x - w * 0.2,
+      size * 0.5,
+    );
+    g.bezierCurveTo(
+      x - w * 0.5,
+      size * 0.62,
+      x - w * 0.5,
+      size * 0.85,
+      x - w * 0.24,
+      size,
+    );
     g.lineTo(x + w * 0.24, size);
-    g.bezierCurveTo(x + w * 0.5, size * 0.85, x + w * 0.5, size * 0.62, x + w * 0.2, size * 0.5);
-    g.bezierCurveTo(x + w * 0.52, size * 0.42, x + w * 0.52, size * 0.25, x + w * 0.2, 0);
+    g.bezierCurveTo(
+      x + w * 0.5,
+      size * 0.85,
+      x + w * 0.5,
+      size * 0.62,
+      x + w * 0.2,
+      size * 0.5,
+    );
+    g.bezierCurveTo(
+      x + w * 0.52,
+      size * 0.42,
+      x + w * 0.52,
+      size * 0.25,
+      x + w * 0.2,
+      0,
+    );
     g.fill();
     g.globalCompositeOperation = 'destination-out';
     g.beginPath();
@@ -1041,7 +1102,10 @@ export function foliage(kind, seed = 20, size = 512) {
     for (let i = 0; i < 64; i++) {
       const x = 16 + (i * (size - 30)) / 64,
         l =
-          size * 0.47 * Math.sin(Math.min(1, (i + 6) / 30) * 1.57) * (1 - Math.max(0, i - 44) / 26);
+          size *
+          0.47 *
+          Math.sin(Math.min(1, (i + 6) / 30) * 1.57) *
+          (1 - Math.max(0, i - 44) / 26);
       for (const s of [-1, 1]) {
         const v = 70 + r() * 60;
         leaf(
@@ -1065,9 +1129,26 @@ export function foliage(kind, seed = 20, size = 512) {
       y = by + Math.sin(a) * d * 1.9,
       la = a + (r() - 0.5) * 1.4;
     if (kind === 'croton') {
-      const cs = ['#c8371d', '#e9a21b', '#3f7a2a', '#7a1f2a', '#d7c02a', '#2e5f24', '#e8612a'],
+      const cs = [
+          '#c8371d',
+          '#e9a21b',
+          '#3f7a2a',
+          '#7a1f2a',
+          '#d7c02a',
+          '#2e5f24',
+          '#e8612a',
+        ],
         col = cs[Math.floor(r() * cs.length)];
-      leaf(g, x, y, 46 + r() * 34, 11 + r() * 6, la, col, r() > 0.4 ? '#f3d23a' : '#e9532a');
+      leaf(
+        g,
+        x,
+        y,
+        46 + r() * 34,
+        11 + r() * 6,
+        la,
+        col,
+        r() > 0.4 ? '#f3d23a' : '#e9532a',
+      );
     } else if (kind === 'hibiscus') {
       const v = 40 + r() * 50;
       leaf(
@@ -1153,7 +1234,15 @@ export function tracks(seed = 30, size = 1024) {
   for (let i = 0; i < 40; i++) {
     g.fillStyle = `rgba(96,84,62,${r() * 0.1})`;
     g.beginPath();
-    g.ellipse(r() * size, r() * size, 20 + r() * 90, 14 + r() * 50, r() * 3, 0, 6.283);
+    g.ellipse(
+      r() * size,
+      r() * size,
+      20 + r() * 90,
+      14 + r() * 50,
+      r() * 3,
+      0,
+      6.283,
+    );
     g.fill();
   }
   for (let i = 0; i < 6; i++) {
@@ -1230,7 +1319,15 @@ export function shellGravel(seed = 40, size = 1024) {
   for (let i = 0; i < 60; i++) {
     g.fillStyle = `rgba(${r() > 0.5 ? '120,105,80' : '255,250,235'},${0.04 + r() * 0.07})`;
     g.beginPath();
-    g.ellipse(r() * size, r() * size, 40 + r() * 140, 30 + r() * 90, r() * 3, 0, 6.283);
+    g.ellipse(
+      r() * size,
+      r() * size,
+      40 + r() * 140,
+      30 + r() * 90,
+      r() * 3,
+      0,
+      6.283,
+    );
     g.fill();
   }
   const cs = [
@@ -1249,7 +1346,15 @@ export function shellGravel(seed = 40, size = 1024) {
     g.globalAlpha = 0.55 + r() * 0.45;
     const s = 1.5 + r() * 4.5;
     g.beginPath();
-    g.ellipse(r() * size, r() * size, s, s * (0.5 + r() * 0.5), r() * 3, 0, 6.283);
+    g.ellipse(
+      r() * size,
+      r() * size,
+      s,
+      s * (0.5 + r() * 0.5),
+      r() * 3,
+      0,
+      6.283,
+    );
     g.fill();
   }
   g.globalAlpha = 1;
@@ -1273,7 +1378,12 @@ export function tableMarks(seed = 50, missing = -1) {
     g.fillRect(0, (i * H) / 5 - 2, W, 4);
     for (let k = 0; k < 30; k++) {
       g.fillStyle = `rgba(60,48,30,${r() * 0.25})`;
-      g.fillRect(r() * W, (i * H) / 5 - 6 + r() * 12, 10 + r() * 50, 2 + r() * 4);
+      g.fillRect(
+        r() * W,
+        (i * H) / 5 - 6 + r() * 12,
+        10 + r() * 50,
+        2 + r() * 4,
+      );
     }
   }
   for (let i = 0; i < 4; i++) {
@@ -1348,8 +1458,22 @@ export function tableMarks(seed = 50, missing = -1) {
       k = 14 + r() * 8;
     g.beginPath();
     g.moveTo(x, y + k);
-    g.bezierCurveTo(x - k * 1.6, y - k * 0.4, x - k * 0.4, y - k * 1.2, x, y - k * 0.3);
-    g.bezierCurveTo(x + k * 0.4, y - k * 1.2, x + k * 1.6, y - k * 0.4, x, y + k);
+    g.bezierCurveTo(
+      x - k * 1.6,
+      y - k * 0.4,
+      x - k * 0.4,
+      y - k * 1.2,
+      x,
+      y - k * 0.3,
+    );
+    g.bezierCurveTo(
+      x + k * 0.4,
+      y - k * 1.2,
+      x + k * 1.6,
+      y - k * 0.4,
+      x,
+      y + k,
+    );
     g.stroke();
   }
   for (let i = 0; i < 6; i++) {
@@ -1372,7 +1496,13 @@ export function tableMarks(seed = 50, missing = -1) {
     g.fill();
     for (let k = 0; k < 5; k++) {
       g.beginPath();
-      g.arc(x + (r() - 0.5) * 44, y + (r() - 0.5) * 34, 1.5 + r() * 3, 0, 6.283);
+      g.arc(
+        x + (r() - 0.5) * 44,
+        y + (r() - 0.5) * 34,
+        1.5 + r() * 3,
+        0,
+        6.283,
+      );
       g.fill();
     }
     g.fillStyle = 'rgba(70,74,60,.7)';
@@ -1409,7 +1539,9 @@ export function porchWear(seed = 60) {
     g.lineJoin = 'round';
     g.filter = 'blur(14px)';
     g.beginPath();
-    pts.forEach(([x, z], i) => (i ? g.lineTo(X(x), Y(z)) : g.moveTo(X(x), Y(z))));
+    pts.forEach(([x, z], i) =>
+      i ? g.lineTo(X(x), Y(z)) : g.moveTo(X(x), Y(z)),
+    );
     g.stroke();
     g.filter = 'none';
   };

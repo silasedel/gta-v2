@@ -82,7 +82,10 @@ export function lodStats(built) {
       m = 0;
     g.traverse((o) => {
       if (o.isMesh) {
-        t += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+        t +=
+          (o.geometry.index
+            ? o.geometry.index.count
+            : o.geometry.attributes.position.count) / 3;
         m++;
       }
     });
@@ -94,7 +97,10 @@ export function lodStats(built) {
   return {
     far: a,
     mid: { tris: a.tris + b.tris, meshes: a.meshes + b.meshes },
-    full: { tris: a.tris + b.tris + c.tris, meshes: a.meshes + b.meshes + c.meshes },
+    full: {
+      tris: a.tris + b.tris + c.tris,
+      meshes: a.meshes + b.meshes + c.meshes,
+    },
   };
 }
 export { THREE };

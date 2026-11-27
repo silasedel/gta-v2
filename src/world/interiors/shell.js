@@ -2,12 +2,14 @@
 // ctx = { G (Geo), M (MatSet), plan, R (rng), profile, colliders: [], occ: [] (bake occluders) }
 // Surface specs are [surfaceName, opts] pairs (see kit/surfaces.js), e.g. ['vct', { c: [226, 222, 212], c2: [60, 110, 150] }].
 const FLOOR_Y = 0.02;
-const S = (M, spec, extra) => M.surf(spec[0], { ...(spec[1] || {}), ...(extra || {}) });
+const S = (M, spec, extra) =>
+  M.surf(spec[0], { ...(spec[1] || {}), ...(extra || {}) });
 
 export function buildShell(ctx) {
   const { G, M, plan, profile } = ctx,
     wear = profile.wear;
-  const col = (x, y, z, hx, hy, hz) => ctx.colliders.push([x, y, z, hx, hy, hz]);
+  const col = (x, y, z, hx, hy, hz) =>
+    ctx.colliders.push([x, y, z, hx, hy, hz]);
   const occ = (x0, y0, z0, x1, y1, z1) => ctx.occ.push(x0, y0, z0, x1, y1, z1);
   const trim = M.flat(profile.trim, { rough: 0.6 }),
     steel = M.surf('steel', { wear });
@@ -37,12 +39,21 @@ export function buildShell(ctx) {
             ? ['deck', { c: profile.ceil.c || [28, 28, 30] }]
             : ['paint', { c: profile.ceil.c || [232, 230, 224] }]);
     if (ct !== 'none')
-      G.plane(S(M, cs, { wear }), r.cx, ch, r.cz, r.w, r.d, { rx: Math.PI / 2, step: 0.6 }); // 'none': the store type builds its own (coffers, vaults)
+      G.plane(S(M, cs, { wear }), r.cx, ch, r.cz, r.w, r.d, {
+        rx: Math.PI / 2,
+        step: 0.6,
+      }); // 'none': the store type builds its own (coffers, vaults)
     r.ceilY = ch;
     r.ceilType = ct;
+    // the ceiling is solid for queries: the follow camera (main.js: pitch cap, sweep, head-room clamp) stays under it
+    // instead of rising through the tiles into the plenum / the sky (user, Nov 21). 8 cm slab on the ceiling's back.
+    col(r.cx, ch + 0.04, r.cz, r.w / 2, 0.04, r.d / 2);
     if (ct === 'open') {
       // exposed structure: bar joists, a spiral duct run with diffusers, conduit
-      const dark = M.flat(profile.ceil.c || [30, 30, 32], { rough: 0.8, metal: 0.3 });
+      const dark = M.flat(profile.ceil.c || [30, 30, 32], {
+        rough: 0.8,
+        metal: 0.3,
+      });
       for (let z = r.z0 + 1.2; z < r.z1 - 0.6; z += 1.8) {
         G.box(dark, r.cx, ch - 0.06, z, r.w, 0.05, 0.1);
         G.box(dark, r.cx, ch - 0.42, z, r.w, 0.05, 0.1);
@@ -53,17 +64,35 @@ export function buildShell(ctx) {
       }
       if (r.w > 3 && r.d > 4) {
         const dx = r.x0 + r.w * (ctx.R.chance(0.5) ? 0.3 : 0.7),
-          duct = M.surf('steel', { wear, tint: profile.ceil.duct || '#9aa0a6' });
-        G.cyl(duct, dx, ch - 0.72, r.cz, 0.2, r.d - 0.8, { rx: Math.PI / 2, seg: 14 });
+          duct = M.surf('steel', {
+            wear,
+            tint: profile.ceil.duct || '#9aa0a6',
+          });
+        G.cyl(duct, dx, ch - 0.72, r.cz, 0.2, r.d - 0.8, {
+          rx: Math.PI / 2,
+          seg: 14,
+        });
         for (let z = r.z0 + 1; z < r.z1 - 0.8; z += 1.2)
-          G.cyl(steel, dx, ch - 0.72, z, 0.205, 0.03, { rx: Math.PI / 2, seg: 14 });
+          G.cyl(steel, dx, ch - 0.72, z, 0.205, 0.03, {
+            rx: Math.PI / 2,
+            seg: 14,
+          });
         for (let z = r.z0 + 1.6; z < r.z1 - 1; z += 2.6) {
-          G.cyl(duct, dx + 0.22, ch - 0.74, z, 0.09, 0.14, { rz: Math.PI / 2, seg: 10 });
+          G.cyl(duct, dx + 0.22, ch - 0.74, z, 0.09, 0.14, {
+            rz: Math.PI / 2,
+            seg: 10,
+          });
           G.box(dark, dx + 0.3, ch - 0.74, z, 0.02, 0.22, 0.22);
         }
       }
-      G.cyl(steel, r.x0 + 0.5, ch - 0.1, r.cz, 0.012, r.d - 0.4, { rx: Math.PI / 2, seg: 6 });
-      G.cyl(steel, r.x0 + 0.56, ch - 0.1, r.cz, 0.012, r.d - 0.4, { rx: Math.PI / 2, seg: 6 });
+      G.cyl(steel, r.x0 + 0.5, ch - 0.1, r.cz, 0.012, r.d - 0.4, {
+        rx: Math.PI / 2,
+        seg: 6,
+      });
+      G.cyl(steel, r.x0 + 0.56, ch - 0.1, r.cz, 0.012, r.d - 0.4, {
+        rx: Math.PI / 2,
+        seg: 6,
+      });
     }
     if (r.level > 0) {
       col(r.cx, r.y0 - 0.14, r.cz, r.w / 2, 0.15, r.d / 2);
@@ -71,7 +100,14 @@ export function buildShell(ctx) {
     }
   }
   col(0, FLOOR_Y - 0.25, 0, plan.W / 2, 0.25, plan.D / 2); // ground slab (top at the finished floor)
-  col(0, plan.levels * (plan.H + 0.3) + 0.1, 0, plan.W / 2 + 0.25, 0.15, plan.D / 2 + 0.25); // lid: nothing leaves through the roof
+  col(
+    0,
+    plan.levels * (plan.H + 0.3) + 0.1,
+    0,
+    plan.W / 2 + 0.25,
+    0.15,
+    plan.D / 2 + 0.25,
+  ); // lid: nothing leaves through the roof
   // ---------------- wall finishes, per room face
   for (const r of plan.rooms) {
     const W = r.wall || profile.wall,
@@ -80,28 +116,52 @@ export function buildShell(ctx) {
     const upper = S(M, W.surf, { wear }),
       wains = W.wainscot ? S(M, W.wainscot.surf, { wear }) : null,
       wh = W.wainscot ? W.wainscot.h : 0;
-    const baseM = W.base === false ? null : M.flat(W.base || profile.trim, { rough: 0.7 }),
+    const baseM =
+        W.base === false
+          ? null
+          : M.flat(W.base || profile.trim, { rough: 0.7 }),
       band = W.band ? M.flat(W.band.c, { rough: 0.6 }) : null;
     const face = (f, a, b, y0, y1) => {
       if (b - a < 0.01 || y1 - y0 < 0.01) return;
       const p = plan.onFace(f, (a + b) / 2, 0.001);
       if (wains && y0 < base + wh - 0.01) {
         const ym = Math.min(y1, base + wh);
-        G.plane(wains, p.x, (y0 + ym) / 2, p.z, b - a, ym - y0, { ry: p.ry, step: 0.45 });
+        G.plane(wains, p.x, (y0 + ym) / 2, p.z, b - a, ym - y0, {
+          ry: p.ry,
+          step: 0.45,
+        });
         if (y1 > ym)
-          G.plane(upper, p.x, (ym + y1) / 2, p.z, b - a, y1 - ym, { ry: p.ry, step: 0.45 });
+          G.plane(upper, p.x, (ym + y1) / 2, p.z, b - a, y1 - ym, {
+            ry: p.ry,
+            step: 0.45,
+          });
         if (W.wainscot.cap !== false && y1 > ym) {
           const q = plan.onFace(f, (a + b) / 2, 0.012);
-          G.box(baseM || trim, q.x, base + wh, q.z, b - a, 0.035, 0.024, { ry: q.ry });
+          G.box(baseM || trim, q.x, base + wh, q.z, b - a, 0.035, 0.024, {
+            ry: q.ry,
+          });
         }
-      } else G.plane(upper, p.x, (y0 + y1) / 2, p.z, b - a, y1 - y0, { ry: p.ry, step: 0.45 });
+      } else
+        G.plane(upper, p.x, (y0 + y1) / 2, p.z, b - a, y1 - y0, {
+          ry: p.ry,
+          step: 0.45,
+        });
       if (baseM && y0 <= base + 0.001) {
         const q = plan.onFace(f, (a + b) / 2, 0.008);
         G.box(baseM, q.x, base + 0.05, q.z, b - a, 0.1, 0.016, { ry: q.ry });
       }
       if (band && y0 < base + W.band.y && y1 > base + W.band.y + W.band.h) {
         const q = plan.onFace(f, (a + b) / 2, 0.004);
-        G.box(band, q.x, base + W.band.y + W.band.h / 2, q.z, b - a, W.band.h, 0.006, { ry: q.ry });
+        G.box(
+          band,
+          q.x,
+          base + W.band.y + W.band.h / 2,
+          q.z,
+          b - a,
+          W.band.h,
+          0.006,
+          { ry: q.ry },
+        );
       }
     };
     for (const f of r.faces) {

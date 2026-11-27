@@ -23,7 +23,12 @@ export function createSignals(game) {
     }
     // same edge order and filter as roadnet.fromGraph + finalize, so phases match the cars
     for (const e of g.edges) {
-      if (!e.pts || e.pts.length < 2 || !nodeById.has(e.a) || !nodeById.has(e.b)) {
+      if (
+        !e.pts ||
+        e.pts.length < 2 ||
+        !nodeById.has(e.a) ||
+        !nodeById.has(e.b)
+      ) {
         continue;
       }
       if (FOOT.test(e.kind || 'road')) {
@@ -53,7 +58,12 @@ export function createSignals(game) {
     }
     const node = nodeById.get(nodeId);
     const edges = nodeEdges.get(nodeId);
-    if (!node || !edges || edges.length < 3 || !(node.signal || node.control === 'signal')) {
+    if (
+      !node ||
+      !edges ||
+      edges.length < 3 ||
+      !(node.signal || node.control === 'signal')
+    ) {
       return null;
     }
     // the edge most parallel to the crossing direction carries the traffic we walk beside
@@ -241,7 +251,9 @@ export function createGovernor(game) {
   let avg = 16.7;
   return {
     update(dt) {
-      const ms = Number.isFinite(game.perf?.frameMs) ? game.perf.frameMs : dt * 1000;
+      const ms = Number.isFinite(game.perf?.frameMs)
+        ? game.perf.frameMs
+        : dt * 1000;
       avg += (Math.min(ms, 60) - avg) * Math.min(1, dt * 2);
       if (avg > 18.2) {
         k = Math.max(0.35, k - dt * 0.25);

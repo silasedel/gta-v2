@@ -20,4 +20,8 @@ for (const p of net.piers)
       p.vL.toFixed(1),
       p.vR.toFixed(1),
     );
-console.log('heightAt', net.heightAt(x, z, null, 0), JSON.stringify(net.lastQuery));
+console.log(
+  'heightAt',
+  net.heightAt(x, z, null, 0),
+  JSON.stringify(net.lastQuery),
+);

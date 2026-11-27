@@ -96,6 +96,15 @@ bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 bm.to_mesh(me); bm.free(); me.update()
 log('clean verts', nv0, '->', len(me.vertices), 'islands', len(islands), 'sizes', [len(c) for c in islands[:6]], 'dropped', len(drop))
 P = V()
+if A.get('orig'):
+    # --orig 1 also keeps the cleaned scan itself (arms down, before any cut): vertices, faces, loop UVs. The hero build
+    # can bind the rig in this pose instead (tools/v2/player/rebind_armsdown.py: no cut-and-cap seams in the armpits)
+    _ls = np.empty(len(me.polygons), np.int64); me.polygons.foreach_get('loop_start', _ls)
+    _lt = np.empty(len(me.polygons), np.int64); me.polygons.foreach_get('loop_total', _lt)
+    _lv = np.empty(len(me.loops), np.int64); me.loops.foreach_get('vertex_index', _lv)
+    _uv = np.empty(len(me.loops) * 2); me.uv_layers[0].data.foreach_get('uv', _uv)
+    np.savez(os.path.join(OUT, PID + '_scan.npz'), verts=P.astype(np.float64), loop_start=_ls, loop_total=_lt,
+             loop_vert=_lv, loop_uv=_uv.reshape(-1, 2))
 
 # ---------------------------------------------------------------- plot helpers (numpy raster -> PNG through bpy images)
 def save_png(img, path):
@@ -665,6 +674,10 @@ for f in bm.faces:
         if not all(zone_ok[x] for x in vs): cut_faces.add(f)
     if any(DROP[x] for x in vs): cut_faces.add(f)
 log('cut faces', len(cut_faces))
+# rim of the cut (the leftover hole pass below only caps loops on it, never a garment's own open edge)
+CUT_RIM = bm.verts.layers.int.new('cutrim')
+for f in cut_faces:
+    for v in f.verts: v[CUT_RIM] = 1
 bmesh.ops.delete(bm, geom=list(cut_faces), context='FACES_ONLY')
 bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
 bm.verts.ensure_lookup_table()
@@ -784,9 +797,8 @@ def cap_loop(lp):
         except ValueError: pass
     return faces
 
-for lpi in ALL_LOOPS:
-    vmap = {v[VID]: v for v in bm.verts if v[VID] > 0}; lp = [vmap[i] for i in lpi if i in vmap]
-    if len(lp) < 3: continue
+def fill_loop(lp):
+    """cap one boundary loop (ordered rim verts) and give the cap a UV from the surrounding skin / cloth"""
     # candidate UVs: centers of the faces around the rim (inside their atlas chart, away from seam bleed)
     cand = []
     for f_ in {f_ for v in lp for f_ in v.link_faces}:
@@ -821,8 +833,44 @@ for lpi in ALL_LOOPS:
     for ff in faces:
         for l in ff.loops: l[uvl_].uv = uv0
         ff.smooth = True
+
+filled = 0
+for lpi in ALL_LOOPS:
+    vmap = {v[VID]: v for v in bm.verts if v[VID] > 0}; lp = [vmap[i] for i in lpi if i in vmap]
+    if len(lp) < 3: continue
+    fill_loop(lp)
     filled += 1
-log('capped holes', filled)
+
+# Leftover holes (Nov 20, user: "a hole under Mari's arms"): the passes above only follow boundary edges whose two
+# ends carry the same side label, so a small loop where the arm cut meets the kept shoulder skin (rim verts half arm,
+# half body) was never capped and stayed open in the armpit (Mari and c01: 4 edges, ~4 cm across). Every boundary
+# loop still open and shorter than LEFTOVER_MAX meters is capped here, whatever its labels.
+LEFTOVER_MAX = float(A.get('leftover_max', 0.4))
+def open_loops():
+    """closed chains of boundary edges, ordered, as lists of bm verts"""
+    nb = {}
+    for e in bm.edges:
+        if not e.is_boundary: continue
+        a_, b_ = e.verts; nb.setdefault(a_, []).append(b_); nb.setdefault(b_, []).append(a_)
+    used = set(); out = []
+    for s0 in list(nb):
+        if s0 in used or len(nb[s0]) != 2: continue
+        ch = [s0]; used.add(s0); cur = s0; closed = False
+        while True:
+            nx = [x for x in nb[cur] if x not in used]
+            if not nx:
+                closed = s0 in nb[cur] and len(ch) > 2; break
+            cur = nx[0]; used.add(cur); ch.append(cur)
+        if closed and all(len(nb[v]) == 2 for v in ch): out.append(ch)
+    return out
+left = 0
+for lp in open_loops():
+    per = sum((lp[i].co - lp[i - 1].co).length for i in range(len(lp)))
+    if per > LEFTOVER_MAX: continue
+    if not any(v[CUT_RIM] for v in lp): continue
+    fill_loop(lp)
+    left += 1
+log('capped holes', filled, 'leftover', left)
 bm.to_mesh(me); bm.free(); me.update()
 
 # ---------------------------------------------------------------- checks + export
@@ -835,7 +883,11 @@ if A.get('orig'):
     vid = np.zeros(len(me.vertices), np.int64)
     me.attributes['vid'].data.foreach_get('value', vid)
     O = np.full(P3.shape, np.nan, np.float32)
-    for i in np.where(vid > 0)[0]: O[i] = P[kd.find(Vector(P3[i]))[1]]
+    SRC = np.full(len(vid), -1, np.int64)
+    for i in np.where(vid > 0)[0]:
+        SRC[i] = kd.find(Vector(P3[i]))[1]
+        O[i] = P[SRC[i]]
+    np.save(os.path.join(OUT, PID + '_tpose_src.npy'), SRC)   # scan vertex index per output vertex (-1: cap)
     np.save(os.path.join(OUT, PID + '_tpose_orig.npy'), O)
     UVV = np.zeros((len(me.vertices), 2), np.float32)   # a UV per vertex: matches survive the rig's own re-pose
     for lp in me.loops: UVV[lp.vertex_index] = me.uv_layers[0].data[lp.index].uv

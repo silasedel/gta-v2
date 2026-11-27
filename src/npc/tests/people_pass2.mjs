@@ -20,7 +20,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 235 }, async (b) => {
     }
   };
   const enter = async () => {
-    await b.eval(`dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter', key: 'Enter' })); 1`);
+    await b.eval(
+      `dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter', key: 'Enter' })); 1`,
+    );
     await b.waitFor(GAME_READY, 120);
   };
   const shot = async (f) => {
@@ -34,10 +36,15 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 235 }, async (b) => {
   await b.waitFor(GAME_READY, 120);
   await enter();
   await wait(2);
-  log('boot', await E(`return { talk: !!game.people?.talk, failed: game.v2?.failed };`));
+  log(
+    'boot',
+    await E(`return { talk: !!game.people?.talk, failed: game.v2?.failed };`),
+  );
   if (!process.env.ONLY_PLACES) {
     // ---- two conversations with different voice groups
-    await E(`game.timeOfDay = 10; game.teleport(-2505, null, 555, 0.4); return 1;`);
+    await E(
+      `game.timeOfDay = 10; game.teleport(-2505, null, 555, 0.4); return 1;`,
+    );
     await wait(20);
     const used = [];
     for (const name of ['talk_a', 'talk_b']) {
@@ -54,12 +61,19 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 235 }, async (b) => {
       log(name + '_who', r);
       if (r.voice) used.push(r.voice);
       await wait(1.5);
-      log(name + '_start', await E(`return game.people.talk.start(window.__p);`));
+      log(
+        name + '_start',
+        await E(`return game.people.talk.start(window.__p);`),
+      );
       await wait(2.5);
-      await E(`game.people.talk.choose(${name === 'talk_a' ? 1 : 4}); return 1;`);
+      await E(
+        `game.people.talk.choose(${name === 'talk_a' ? 1 : 4}); return 1;`,
+      );
       await wait(2.4);
       await shot(`${OUT}/${name}_wheel.png`);
-      await E(`game.people.talk.choose(${name === 'talk_a' ? 3 : 2}); return 1;`);
+      await E(
+        `game.people.talk.choose(${name === 'talk_a' ? 3 : 2}); return 1;`,
+      );
       await wait(3.5);
       await E(`game.people.talk.end?.(); return 1;`);
       await wait(1.5);
@@ -86,7 +100,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 235 }, async (b) => {
     // the shared dev server may hot reload the page; retry
     await b.waitFor(GAME_READY + ' && window.game.people', 120);
     await enter();
-    await E(`game.timeOfDay = 12.5; game.teleport(3575, null, -60, 3.14); return 1;`);
+    await E(
+      `game.timeOfDay = 12.5; game.teleport(3575, null, -60, 3.14); return 1;`,
+    );
     await wait(18);
     const t1 = await E(
       `return game.people && game.people.crowd.count > 20 ? performance.now() : 0;`,
@@ -121,6 +137,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 235 }, async (b) => {
     log('barPeople', await E(`return game.people.barPeople();`));
     await shot(`${OUT}/keys_bar_people.png`);
   }
-  log('errors', b.errors.filter((e) => /npc|people|talk|peds/i.test(e)).slice(0, 8));
+  log(
+    'errors',
+    b.errors.filter((e) => /npc|people|talk|peds/i.test(e)).slice(0, 8),
+  );
 });
 fs.writeFileSync(`${OUT}/pass2_results.json`, JSON.stringify(res, null, 1));

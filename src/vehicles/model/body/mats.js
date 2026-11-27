@@ -7,6 +7,7 @@
 //   wheels (one InstancedMesh for the four wheels, spin applied in the vertex shader)
 import * as THREE from 'three';
 import { linkEnv } from '../envlink.js';
+import { CAR_LAYERS } from '../../glb/layers.js';
 
 // ---------------------------------------------------------------- trim
 // pattern ids (aPat): 0 none, 1 honeycomb mesh, 2 horizontal slats, 3 tire tread (uses uv), 4 vertical slats,
@@ -58,6 +59,10 @@ void applyPattern(inout vec3 col) {
   vec3 n = normalize(vObjN);
   vec2 q = planeUV(vObjPos, n);
   float fade = 1.0 - smoothstep(0.012, 0.05, fwidth(q.x) + fwidth(q.y));
+  bool grille = pt == 1 || pt == 2 || pt == 4 || pt == 5;
+#ifdef GRILLE_NYQUIST
+  if (grille) fade = grilleFade(pt, q);
+#endif
   if (fade < 0.02) { col *= 0.45; return; }
   float hole = 0.0;
   if (pt == 1) hole = hexHole(q);
@@ -104,10 +109,26 @@ void applyPattern(inout vec3 col) {
     return;
   }
   hole *= fade;
+#ifdef GRILLE_NYQUIST
+  if (grille) col *= mix(0.45, 1.0, fade);
+#endif
   col = mix(col, vec3(0.006), hole * 0.92);
   patMask = hole;
 }
 `;
+// Nov 20 (user playtest: Nico's truck grille "jagged, pixelated, broken"): the grille patterns are procedural (no texture,
+// so no mipmaps), and they only faded out once a pixel covered 1.2-5 cm, while the honeycomb repeats every 1.7 cm and the
+// square mesh every 1.4 cm: from ~4 m to ~20 m the holes were sampled below two pixels per cell and aliased into black
+// noise that crawled with TAA jitter. The fade now follows each pattern's own cell size (fully resolved at 4+ px per
+// cell, the average tone at 2 px per cell). ?carlayers=0 = old.
+const GRILLE_FADE = /* glsl */ `
+float grilleFade(int pt, vec2 q) {
+  float cell = pt == 1 ? 0.017 : pt == 5 ? 0.014 : 0.042;
+  float fw = max(fwidth(q.x), fwidth(q.y));
+  return 1.0 - smoothstep(0.25 * cell, 0.5 * cell, fw);
+}
+`;
+const TRIM_PRE = (CAR_LAYERS ? '#define GRILLE_NYQUIST\n' : '') + GRILLE_FADE;
 let _trim = null,
   _trimWorn = null;
 /** trim of every library car; trimMaterial({ worn: true }): old cars - chrome gone flat and milky, rubber chalky (shared) */
@@ -136,7 +157,10 @@ export function trimMaterial(o = {}) {
         '#include <begin_vertex>\n  vRM = aRM; vPat = aPat; vObjPos = position; vObjN = normal;',
       );
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + TRIM_FRAG)
+      .replace(
+        '#include <common>',
+        '#include <common>\n' + TRIM_PRE + TRIM_FRAG,
+      )
       .replace(
         '#include <color_fragment>',
         '#include <color_fragment>\n  applyPattern(diffuseColor.rgb);',
@@ -157,7 +181,10 @@ export function trimMaterial(o = {}) {
     if (!sh.vertexShader.includes('varying vec2 vUv;'))
       sh.vertexShader = sh.vertexShader
         .replace('#include <common>', 'varying vec2 vUv;\n#include <common>')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\n  vUv = uv;');
+        .replace(
+          '#include <begin_vertex>',
+          '#include <begin_vertex>\n  vUv = uv;',
+        );
   };
   m.customProgramCacheKey = () => 'ps-cartrim-v1';
   _trim = m;
@@ -236,6 +263,7 @@ export function wheelMaterial(finish = 'alloy') {
       .replace(
         '#include <common>',
         '#include <common>\nvarying vec2 vUv;\nvarying float vTint;\nvarying vec3 vRim;\nuniform vec2 uRimRM;\n' +
+          TRIM_PRE +
           TRIM_FRAG,
       )
       .replace(
@@ -324,8 +352,14 @@ export function glassMaterial(tint = 1, o = {}) {
   const R3 = R3CAR;
   m.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute float aWin;\nvarying float vWin;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\n  vWin = aWin;');
+      .replace(
+        '#include <common>',
+        '#include <common>\nattribute float aWin;\nvarying float vWin;',
+      )
+      .replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\n  vWin = aWin;',
+      );
     if (R3) {
       // face-forward: a quarter of some models' window triangles are wound inward (truck9, hatch1), so on a DoubleSide pane
       // their normal pointed into the cabin and they mirrored the ground = the dark polygon patches on the windshield
@@ -536,7 +570,8 @@ export function lampMaterial(sheet, opts = {}) {
     m.defines = { LAMP_LEGACY: '' };
     m.clearcoat = 0;
   } // A/B: the old flat lamp (studio ?lampv1)
-  m.customProgramCacheKey = () => 'ps-carlamp-v3' + (globalThis.__lampLegacy ? 'L' : '');
+  m.customProgramCacheKey = () =>
+    'ps-carlamp-v3' + (globalThis.__lampLegacy ? 'L' : '');
   const broken = new Set();
   const sync = () => {
     for (let i = 1; i < 15; i++) {
@@ -547,8 +582,11 @@ export function lampMaterial(sheet, opts = {}) {
     }
     // channel aliases: the amber side markers follow the blinkers; the plate lamp follows the tail lamps
     E[LAMP.amber].copy(E[LAMP.blinkL]).max(E[LAMP.blinkR]);
-    const t = lightMats.tail.emissiveIntensity;
-    E[LAMP.plate].set(1, 0.96, 0.88).multiplyScalar(t > 1.5 ? 0.25 : 0);
+    // (lights/carLights.js drives the plate lamp itself: on with the headlights, not only while braking)
+    if (!lightMats.plate?.driven) {
+      const t = lightMats.tail.emissiveIntensity;
+      E[LAMP.plate].set(1, 0.96, 0.88).multiplyScalar(t > 1.5 ? 0.25 : 0);
+    }
   };
   return { material: m, lightMats, sync, broken, uniforms };
 }

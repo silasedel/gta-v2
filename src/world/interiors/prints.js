@@ -1,13 +1,27 @@
 // Prints: everything printed or drawn inside a store. Shared art (brand posters, price tags, notices) lives in the GLOBAL atlas;
 // art that carries this store's own name, prices or hours lives in the store's local atlas (disposed with the interior).
 // Every method returns { mat, rect, w, h } -> G.plane(p.mat, x, y, z, width, height, { ry, uvRect: p.rect }).
-import { Atlas, GLOBAL, text, rrect, starburst, barcode, weather, font } from './kit/atlas.js';
+import {
+  Atlas,
+  GLOBAL,
+  text,
+  rrect,
+  starburst,
+  barcode,
+  weather,
+  font,
+} from './kit/atlas.js';
 import { css, shade, inkOn, rng, money, clockText, mixc } from './kit/util.js';
 import { getBrand, getProduct } from './items/catalog.js';
 import { drawLogo, ICONS } from './items/labels.js';
 
 const NOTICES = {
-  wecard: ['WE CARD', 'Under 21? No alcohol, no tobacco. ID required.', '#f2d21f', '#111'],
+  wecard: [
+    'WE CARD',
+    'Under 21? No alcohol, no tobacco. ID required.',
+    '#f2d21f',
+    '#111',
+  ],
   camera: [
     'SMILE',
     'You are on camera. This store is under 24-hour video surveillance.',
@@ -26,11 +40,26 @@ const NOTICES = {
     '#fff',
     '#b01515',
   ],
-  help: ['NOW HIRING', 'Nights and weekends. Ask inside for an application.', '#ffe14d', '#111'],
+  help: [
+    'NOW HIRING',
+    'Nights and weekends. Ask inside for an application.',
+    '#ffe14d',
+    '#111',
+  ],
   bills: ['SORRY', 'No bills larger than $20 after 10 PM.', '#fff', '#111'],
   wetfloor: ['CUIDADO', 'Piso mojado · Wet floor', '#ffd21f', '#111'],
-  employees: ['EMPLOYEES', 'Must wash hands before returning to work.', '#fff', '#1c4fa0'],
-  lotto: ['WINNER!', 'A $5,000 ticket was sold at this store.', '#0c8a5a', '#ffd21f'],
+  employees: [
+    'EMPLOYEES',
+    'Must wash hands before returning to work.',
+    '#fff',
+    '#1c4fa0',
+  ],
+  lotto: [
+    'WINNER!',
+    'A $5,000 ticket was sold at this store.',
+    '#0c8a5a',
+    '#ffd21f',
+  ],
   shirt: ['NO SHIRT', 'No shoes, no service.', '#fff', '#111'],
   license: [
     'CITY OF MIAMI',
@@ -55,7 +84,10 @@ export class Prints {
     this.store = store;
     this.local = new Atlas(1024, 3);
     this.local.deferQ = [];
-    /* r7: drawn by engine flushes, not inside build steps */ this.R = rng(store.seed, 'prints');
+    /* r7: drawn by engine flushes, not inside build steps */ this.R = rng(
+      store.seed,
+      'prints',
+    );
   }
   // generic: draw(g, w, h). o: { global, lit (emissive strength), alpha, decal, ch, rough }
   make(key, w, h, draw, o = {}) {
@@ -90,7 +122,11 @@ export class Prints {
         g.strokeStyle = '#8f9499';
         g.lineWidth = 3;
         g.strokeRect(3, 3, w - 6, h - 6);
-        text(g, str, 10, 12, w - 20, h - 24, { role: 'sans', color: '#e9eaec', upper: true });
+        text(g, str, 10, 12, w - 20, h - 24, {
+          role: 'sans',
+          color: '#e9eaec',
+          upper: true,
+        });
       },
       { global: true },
     ).cell;
@@ -166,19 +202,41 @@ export class Prints {
           g.lineWidth = 14;
           g.beginPath();
           g.moveTo(w / 2, h * 0.55);
-          g.lineTo(w / 2 + Math.cos(i * 0.45) * w, h * 0.55 + Math.sin(i * 0.45) * w);
+          g.lineTo(
+            w / 2 + Math.cos(i * 0.45) * w,
+            h * 0.55 + Math.sin(i * 0.45) * w,
+          );
           g.stroke();
         }
         drawLogo(g, b, w * 0.1, h * 0.06, w * 0.8, h * 0.2, { bg });
-        const ic = ICONS[p.art?.icon] ? p.art.icon : p.category === 'drink' ? 'drop' : 'star';
-        ICONS[ic](g, w * 0.5, h * 0.52, w * 0.26, p.art?.iconC || P.accent || '#fff', bg);
-        text(g, o.headline || p.art?.flavor || p.name, w * 0.06, h * 0.72, w * 0.88, h * 0.1, {
-          role: 'impact',
-          color: inkOn(bg),
-          upper: true,
-          stroke: shade(bg, -0.5),
-          strokeW: 3,
-        });
+        const ic = ICONS[p.art?.icon]
+          ? p.art.icon
+          : p.category === 'drink'
+            ? 'drop'
+            : 'star';
+        ICONS[ic](
+          g,
+          w * 0.5,
+          h * 0.52,
+          w * 0.26,
+          p.art?.iconC || P.accent || '#fff',
+          bg,
+        );
+        text(
+          g,
+          o.headline || p.art?.flavor || p.name,
+          w * 0.06,
+          h * 0.72,
+          w * 0.88,
+          h * 0.1,
+          {
+            role: 'impact',
+            color: inkOn(bg),
+            upper: true,
+            stroke: shade(bg, -0.5),
+            strokeW: 3,
+          },
+        );
         if (o.price !== false) {
           starburst(g, w * 0.78, h * 0.86, w * 0.13, w * 0.19, 14, '#ffd21f');
           text(
@@ -248,10 +306,22 @@ export class Prints {
         g.fillRect(0, 0, w, h);
         g.fillStyle = css(b.palette.primary);
         g.fillRect(0, 0, w, 5);
-        text(g, p.name, 4, 8, w - 8, 12, { role: 'cond', color: '#111', align: 'left' });
-        text(g, money(price), 4, 21, w * 0.66, 27, { role: 'block', color: '#111', align: 'left' });
+        text(g, p.name, 4, 8, w - 8, 12, {
+          role: 'cond',
+          color: '#111',
+          align: 'left',
+        });
+        text(g, money(price), 4, 21, w * 0.66, 27, {
+          role: 'block',
+          color: '#111',
+          align: 'left',
+        });
         barcode(g, w * 0.66, 26, w * 0.3, 22, p.id.length * 7919 + price * 100);
-        text(g, p.net || '', 4, 49, w - 8, 9, { role: 'light', color: '#444', align: 'left' });
+        text(g, p.net || '', 4, 49, w - 8, 9, {
+          role: 'light',
+          color: '#444',
+          align: 'left',
+        });
       },
       { global: true },
     );
@@ -267,18 +337,31 @@ export class Prints {
       (g, w, h) => {
         g.clearRect(0, 0, w, h);
         g.fillStyle = 'rgba(255,255,255,0.94)';
-        text(g, s.name, 0, 4, w, 34, { role: 'cond', color: '#fff', upper: true });
+        text(g, s.name, 0, 4, w, 34, {
+          role: 'cond',
+          color: '#fff',
+          upper: true,
+        });
         g.fillRect(10, 44, w - 20, 3);
         text(g, 'HOURS', 0, 52, w, 30, { role: 'block', color: '#fff' });
         if (h24) {
           text(g, 'OPEN', 0, 92, w, 56, { role: 'impact', color: '#fff' });
           text(g, '24 HOURS', 0, 150, w, 50, { role: 'impact', color: '#fff' });
-          text(g, '7 DAYS A WEEK', 0, 208, w, 24, { role: 'cond', color: '#fff' });
+          text(g, '7 DAYS A WEEK', 0, 208, w, 24, {
+            role: 'cond',
+            color: '#fff',
+          });
         } else {
           const rows = [
             ['MON - FRI', `${clockText(a, false)} - ${clockText(b, false)}`],
-            ['SATURDAY', `${clockText(a + (o.late ? 1 : 0), false)} - ${clockText(b, false)}`],
-            ['SUNDAY', `${clockText(a + 1, false)} - ${clockText(b - 1, false)}`],
+            [
+              'SATURDAY',
+              `${clockText(a + (o.late ? 1 : 0), false)} - ${clockText(b, false)}`,
+            ],
+            [
+              'SUNDAY',
+              `${clockText(a + 1, false)} - ${clockText(b - 1, false)}`,
+            ],
           ];
           rows.forEach((r, i) => {
             text(g, r[0], 8, 92 + i * 50, w - 16, 20, {
@@ -323,7 +406,10 @@ export class Prints {
           g.font = font(o.role || 'round', h * 0.5);
           g.textAlign = 'center';
           g.textBaseline = 'middle';
-          g.strokeStyle = css(lw < 5 ? mixc(col, [255, 255, 255], 0.55) : col, a);
+          g.strokeStyle = css(
+            lw < 5 ? mixc(col, [255, 255, 255], 0.55) : col,
+            a,
+          );
           g.lineWidth = lw * 0.55;
           g.lineJoin = 'round';
           g.strokeText(str, w / 2, h / 2 + 2, w - 60);
@@ -394,7 +480,15 @@ export class Prints {
             upper: o.upper,
           });
         else {
-          drawLogo(g, nm, w * 0.04, h * 0.1, w * (o.sub ? 0.6 : 0.92), h * 0.74, { bg: P.primary });
+          drawLogo(
+            g,
+            nm,
+            w * 0.04,
+            h * 0.1,
+            w * (o.sub ? 0.6 : 0.92),
+            h * 0.74,
+            { bg: P.primary },
+          );
           if (o.sub)
             text(g, o.sub, w * 0.66, h * 0.2, w * 0.3, h * 0.5, {
               role: 'cond',
@@ -472,7 +566,10 @@ export class Prints {
   }
   // a redrawable screen (POS, lottery terminal, CCTV, TV). Returns { ...print, redraw(draw) }
   screen(key, w, h, draw, o = {}) {
-    const p = this.make('scr:' + key, w, h, draw, { lit: o.k ?? 1.3, ch: o.ch ?? 1 });
+    const p = this.make('scr:' + key, w, h, draw, {
+      lit: o.k ?? 1.3,
+      ch: o.ch ?? 1,
+    });
     p.redraw = (d) => this.local.redraw(p.cell, d);
     return p;
   }
@@ -491,12 +588,27 @@ export function receiptCanvas(store, lines, o = {}) {
   const g = c.getContext('2d');
   g.fillStyle = '#fbfaf5';
   g.fillRect(0, 0, w, h);
-  text(g, store.name, 10, 10, w - 20, 30, { role: 'block', color: '#111', upper: true });
-  text(g, store.address || 'Southline, FL', 10, 42, w - 20, 14, { role: 'mono', color: '#333' });
-  text(g, `${o.date || 'DAY ' + (o.day || 1)}  ${clockText(o.hour ?? 12)}`, 10, 58, w - 20, 14, {
+  text(g, store.name, 10, 10, w - 20, 30, {
+    role: 'block',
+    color: '#111',
+    upper: true,
+  });
+  text(g, store.address || 'Southline, FL', 10, 42, w - 20, 14, {
     role: 'mono',
     color: '#333',
   });
+  text(
+    g,
+    `${o.date || 'DAY ' + (o.day || 1)}  ${clockText(o.hour ?? 12)}`,
+    10,
+    58,
+    w - 20,
+    14,
+    {
+      role: 'mono',
+      color: '#333',
+    },
+  );
   text(
     g,
     `CASHIER: ${(o.cashier || 'SELF').toUpperCase()}   REG 0${o.reg || 1}`,
@@ -513,11 +625,19 @@ export function receiptCanvas(store, lines, o = {}) {
   for (const l of lines) {
     const t = l.price * (l.qty || 1);
     sub += t;
-    text(g, `${l.qty > 1 ? l.qty + ' x ' : ''}${l.name}`.toUpperCase(), 10, y, w * 0.68, 16, {
-      role: 'mono',
-      color: '#111',
-      align: 'left',
-    });
+    text(
+      g,
+      `${l.qty > 1 ? l.qty + ' x ' : ''}${l.name}`.toUpperCase(),
+      10,
+      y,
+      w * 0.68,
+      16,
+      {
+        role: 'mono',
+        color: '#111',
+        align: 'left',
+      },
+    );
     text(g, t.toFixed(2), w * 0.7, y, w * 0.3 - 10, 16, {
       role: 'mono',
       color: '#111',
@@ -533,7 +653,10 @@ export function receiptCanvas(store, lines, o = {}) {
     ['SUBTOTAL', sub],
     ['SALES TAX 7%', tax],
     ['TOTAL', total, true],
-    [o.method === 'card' ? 'CARD ****' + (o.last4 || '4471') : 'CASH', o.tendered ?? total],
+    [
+      o.method === 'card' ? 'CARD ****' + (o.last4 || '4471') : 'CASH',
+      o.tendered ?? total,
+    ],
     ...(o.method === 'card' ? [] : [['CHANGE', (o.tendered ?? total) - total]]),
   ]) {
     text(g, k, 10, y, w * 0.6, big ? 22 : 16, {
@@ -552,7 +675,14 @@ export function receiptCanvas(store, lines, o = {}) {
     role: 'mono',
     color: '#111',
   });
-  barcode(g, w * 0.2, y + 30, w * 0.6, 40, Math.round(total * 100) + lines.length * 977);
+  barcode(
+    g,
+    w * 0.2,
+    y + 30,
+    w * 0.6,
+    40,
+    Math.round(total * 100) + lines.length * 977,
+  );
   return { canvas: c, sub, tax, total };
 }
 export { NOTICES };

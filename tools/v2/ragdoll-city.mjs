@@ -141,7 +141,10 @@ await withBrowser({ width: 1100, height: 700, maxSeconds: 420 }, async (b) => {
       fs.writeFileSync(`${dir}/city.json`, JSON.stringify(out, null, 1));
       break;
     } catch (e) {
-      console.log('attempt failed (page reload by another agent?)', String(e).slice(0, 160));
+      console.log(
+        'attempt failed (page reload by another agent?)',
+        String(e).slice(0, 160),
+      );
       await b.goto('http://127.0.0.1:5200/');
       await b.waitFor(GAME_READY, 240);
     }

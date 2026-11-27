@@ -1,6 +1,8 @@
 // Everglades r7: glades wildlife near the camera.
 //  - alligators (the user's Alligator 1-3 models): sunning on the banks, head to the water, or lying in the shallows with
 //    only the eyes, snout and back ridge above the tea water; one that is approached slides into the water and is gone
+//    (Nov 20: a bold one, about 2 in 5, holds its ground until you are within ~5 m, then lunges a body length at you,
+//    snaps (damage on foot if it reaches you), and only then slides off into the water)
 //  - great egrets (white) and great blue herons (slate) wading in the shallows and on the flooded prairie; they flush
 //    when approached and fly off low over the sawgrass, neck folded, legs trailing; a few more always cross the sky
 // Deterministic per 70 m cell (the same gator is on the same bank each visit), streamed within ~320 m, all instanced.
@@ -8,12 +10,14 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { loadModel, partsOf } from './models.js';
 import { hash2 } from './region.js';
+import { createHeronPools, PROCEDURAL_BIRDS } from '../wildlife/herons.js';
 
 const CELL = 70,
   R = 320,
   MAXG = 48,
   MAXB = 160,
   MAXF = 24;
+const NO_BIRDS = [];
 // per gator model: file, yaw that turns the head to +Z, extra pre-rotation (the scan stands on its tail), scale
 const GATORS = [
   { f: 'everglades/gator_a.glb', yaw: Math.PI, s: 1.0 },
@@ -21,7 +25,7 @@ const GATORS = [
   { f: 'everglades/gator_c.glb', yaw: 0, rx: -Math.PI / 2, s: 0.95 },
 ];
 
-function birdGeo(kind, flying) {
+export function birdGeo(kind, flying) {
   const parts = [],
     col = (g, c) => {
       const n = g.attributes.position.count,
@@ -33,7 +37,10 @@ function birdGeo(kind, flying) {
       }
       g.setAttribute('color', new THREE.BufferAttribute(a, 3));
       if (!g.attributes.aWing)
-        g.setAttribute('aWing', new THREE.BufferAttribute(new Float32Array(n), 1));
+        g.setAttribute(
+          'aWing',
+          new THREE.BufferAttribute(new Float32Array(n), 1),
+        );
       return g;
     };
   const egret = kind === 'egret';
@@ -75,8 +82,16 @@ function birdGeo(kind, flying) {
         [0, legH + 0.56, 0.14],
         [0, legH + 0.62, 0.2],
       ];
-  const curve = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)));
-  const neck = new THREE.TubeGeometry(curve, 10, egret ? 0.026 : 0.032, 6, false);
+  const curve = new THREE.CatmullRomCurve3(
+    pts.map((p) => new THREE.Vector3(...p)),
+  );
+  const neck = new THREE.TubeGeometry(
+    curve,
+    10,
+    egret ? 0.026 : 0.032,
+    6,
+    false,
+  );
   parts.push(col(neck, C.neck));
   const hp = pts[pts.length - 1];
   const head = new THREE.SphereGeometry(0.045, 8, 6);
@@ -142,7 +157,11 @@ export function createWildlife(game, G) {
         box.union(p.geometry.boundingBox.clone().applyMatrix4(p.matrix));
       }
       const fix = new THREE.Matrix4()
-        .makeTranslation(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2)
+        .makeTranslation(
+          -(box.min.x + box.max.x) / 2,
+          -box.min.y,
+          -(box.min.z + box.max.z) / 2,
+        )
         .multiply(new THREE.Matrix4().makeScale(spec.s, spec.s, spec.s));
       const parts = partsOf(sc, pre).map((p) => {
         const g = p.geometry.clone();
@@ -191,7 +210,10 @@ export function createWildlife(game, G) {
   flyMat.onBeforeCompile = (sh) => {
     sh.uniforms.uGlT = uT;
     sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nuniform float uGlT; attribute float aWing;')
+      .replace(
+        '#include <common>',
+        '#include <common>\nuniform float uGlT; attribute float aWing;',
+      )
       .replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
@@ -212,13 +234,24 @@ export function createWildlife(game, G) {
     m.castShadow = true;
     m.receiveShadow = true;
     m.frustumCulled = false;
+    // Nov 25 (user: "only use my birds"): the procedural egrets and herons are drawn only with ?seabirds=1
+    m.visible = PROCEDURAL_BIRDS;
     group.add(m);
   }
+  // the user's herons: the egrets' spots get the grey heron, the herons' the great blue heron; they stand and wade,
+  // and do not fly off (there is no flying model)
+  const herons = PROCEDURAL_BIRDS ? null : createHeronPools(group, MAXB);
+  herons?.ready.then(() => {
+    dirty = true;
+  });
   // r7b: wading great blue herons from the user's download (heron_blue.glb, regraded slate blue-gray); the procedural one
   // stands in until it loads
   const HERON_YAW = 0;
   let heronParts = null;
-  loadModel('everglades/heron_blue.glb').then((sc) => {
+  const heronLoad = PROCEDURAL_BIRDS
+    ? loadModel('everglades/heron_blue.glb')
+    : Promise.resolve(null);
+  heronLoad.then((sc) => {
     if (!sc) return;
     heronParts = partsOf(sc).map((p) => {
       const g = p.geometry.clone();
@@ -323,7 +356,7 @@ export function createWildlife(game, G) {
   }
   const flying = []; // { x, y, z, vx, vz, vy, t, egret, life }
   function flush(b, px, pz) {
-    if (flying.length >= MAXF * 2) return;
+    if (!PROCEDURAL_BIRDS || flying.length >= MAXF * 2) return;
     const a = Math.atan2(b.x - px, b.z - pz) + (Math.random() - 0.5) * 0.8;
     flying.push({
       x: b.x,
@@ -359,7 +392,8 @@ export function createWildlife(game, G) {
         _s.setScalar(g.s);
         _p.set(g.x, g.y, g.z);
         _m.compose(_p, _q, _s);
-        for (const im of pool.parts) _m.toArray(im.instanceMatrix.array, i * 16);
+        for (const im of pool.parts)
+          _m.toArray(im.instanceMatrix.array, i * 16);
         cnt[g.m]++;
         ng++;
       }
@@ -374,7 +408,13 @@ export function createWildlife(game, G) {
         _m.compose(_p, _q, _s);
         _m.toArray(stand[k].instanceMatrix.array, i * 16);
         if (!b.egret && heronParts)
-          for (const im of heronParts) _m.toArray(im.instanceMatrix.array, i * 16);
+          for (const im of heronParts)
+            _m.toArray(im.instanceMatrix.array, i * 16);
+        if (herons) {
+          _s.setScalar(b.s);
+          _m.compose(_p, _q, _s);
+          herons.set(b.egret ? 'grey' : 'blue', i, _m);
+        }
         sc[k]++;
       }
     }
@@ -394,12 +434,69 @@ export function createWildlife(game, G) {
         im.count = sc.heron;
         im.instanceMatrix.needsUpdate = true;
       }
+    herons?.commit({ grey: sc.egret, blue: sc.heron });
     stats.gators = ng;
     stats.birds = sc.egret + sc.heron;
   }
   let scanT = 0,
     nearT = 0;
   const moving = new Set();
+  // the lunge: a fast rush of about one body length at the player, a snap, a beat, then off into the water
+  // (the slide below takes over); the player on foot within reach at the snap takes a bite
+  const LUNGE_T = 0.42;
+  function startLunge(g, px, pz) {
+    const dx = px - g.x,
+      dz = pz - g.z,
+      l = Math.hypot(dx, dz) || 1;
+    g.h = Math.atan2(dx, dz);
+    g.ldx = dx / l;
+    g.ldz = dz / l;
+    g.lunge = 0.001;
+    g.y0 = g.y;
+    g.bit = false;
+    moving.add(g);
+    game.emit?.('wildlifeSound', {
+      name: 'gator_hiss',
+      position: { x: g.x, y: g.y, z: g.z },
+    });
+  }
+  function lungeStep(g, dt) {
+    g.lunge += dt;
+    const t = g.lunge;
+    if (t < LUNGE_T) {
+      const sp = 9 * (1 - t / LUNGE_T);
+      g.x += g.ldx * sp * dt;
+      g.z += g.ldz * sp * dt;
+      g.pitch = -0.18 * Math.sin((t / LUNGE_T) * Math.PI); // head and shoulders up off the ground
+      return;
+    }
+    if (!g.bit) {
+      g.bit = true;
+      g.pitch = 0;
+      const pp = game.player?.position,
+        P = game.player?.state;
+      const reach = pp
+        ? Math.hypot(pp.x - g.x - g.ldx * 1.6, pp.z - g.z - g.ldz * 1.6)
+        : 99;
+      if (reach < 1.6 && !P?.inVehicle) {
+        game.gameplay?.G?.damagePlayer?.(22, {
+          kind: 'animal',
+          species: 'alligator',
+        });
+        game.emit?.('animalAttack', { species: 'alligator', damage: 22 });
+      }
+    }
+    if (t > LUNGE_T + 0.9) {
+      // turn for the water and slide off
+      const tw = G.towardWater(g.x, g.z, 12) || [-g.ldx, -g.ldz];
+      g.dx = tw[0];
+      g.dz = tw[1];
+      g.h = Math.atan2(tw[0], tw[1]);
+      g.y0 = g.y;
+      g.lunge = 0;
+      g.st = 0.001;
+    }
+  }
   function update(dt, cam, active, player) {
     uT.value += dt;
     // flying birds (every frame, a handful of matrices)
@@ -414,14 +511,22 @@ export function createWildlife(game, G) {
           continue;
         }
         f.vy =
-          f.t < 2.5 ? Math.max(0.2, f.vy - dt * 0.6) : Math.max(-0.3, (f.cruise ?? 14) - f.y) * 0.3;
+          f.t < 2.5
+            ? Math.max(0.2, f.vy - dt * 0.6)
+            : Math.max(-0.3, (f.cruise ?? 14) - f.y) * 0.3;
         f.x += f.vx * dt;
         f.z += f.vz * dt;
         f.y += f.vy * dt;
         const k = f.egret ? 'egret' : 'heron',
           j = fc[k];
         if (j >= MAXF) continue;
-        _q.setFromEuler(_e.set(-f.vy * 0.06, Math.atan2(f.vx, f.vz), Math.sin(f.t * 0.7) * 0.08));
+        _q.setFromEuler(
+          _e.set(
+            -f.vy * 0.06,
+            Math.atan2(f.vx, f.vz),
+            Math.sin(f.t * 0.7) * 0.08,
+          ),
+        );
         _s.setScalar(f.egret ? 1.05 : 1.3);
         _p.set(f.x, f.y, f.z);
         _m.compose(_p, _q, _s);
@@ -437,6 +542,10 @@ export function createWildlife(game, G) {
     // sliding gators
     if (moving.size) {
       for (const g of moving) {
+        if (g.lunge > 0) {
+          lungeStep(g, dt);
+          continue;
+        }
         g.st += dt;
         const k = Math.min(1, g.st / 2.6);
         g.x += g.dx * dt * 1.6 * (1 - k * 0.5);
@@ -472,14 +581,23 @@ export function createWildlife(game, G) {
         for (let di = -1; di <= 1; di++) {
           const c = cells.get(ci + di + ',' + (cj + dj));
           if (!c) continue;
-          for (const b of c.birds)
+          // the user's herons hold their ground (no flying model); the procedural birds flush
+          for (const b of PROCEDURAL_BIRDS ? c.birds : NO_BIRDS)
             if (!b.gone && (b.x - px) ** 2 + (b.z - pz) ** 2 < 18 * 18) {
               b.gone = true;
               flush(b, px, pz);
               dirty = true;
             }
-          for (const g of c.gators)
-            if (!g.gone && !g.st && !moving.has(g) && (g.x - px) ** 2 + (g.z - pz) ** 2 < 9 * 9) {
+          for (const g of c.gators) {
+            if (g.gone || g.st || moving.has(g)) continue;
+            const d2 = (g.x - px) ** 2 + (g.z - pz) ** 2;
+            if (g.bold === undefined) g.bold = hash2(g.x, g.z, 9) < 0.4;
+            if (g.bold && d2 < 9 * 9 && d2 >= 5 * 5) continue; // holds its ground
+            if (g.bold && d2 < 5 * 5) {
+              startLunge(g, px, pz);
+              continue;
+            }
+            if (d2 < 9 * 9) {
               const tw = g.inWater
                 ? [Math.sin(g.h), Math.cos(g.h)]
                 : G.towardWater(g.x, g.z, 10) || [Math.sin(g.h), Math.cos(g.h)];
@@ -490,11 +608,12 @@ export function createWildlife(game, G) {
               g.st = 0.001;
               moving.add(g);
             }
+          }
         }
       // ambient fliers
       if ((ambT -= 0.2) <= 0) {
         ambT = 9 + Math.random() * 10;
-        if (flying.length < 6) {
+        if (PROCEDURAL_BIRDS && flying.length < 6) {
           const a = Math.random() * 6.28,
             d = 160;
           flying.push({

@@ -15,6 +15,8 @@ const CH = 64,
   R = 640,
   MAXPADS = 14000;
 
+const RIPPLES = !/[?&]glripple=0\b/.test(globalThis.location?.search || '');
+
 export function createSwampWater(game, G) {
   const SEA = G.SEA,
     Y = SEA + 0.014;
@@ -29,7 +31,7 @@ export function createSwampWater(game, G) {
   const uT = { value: 0 };
   const mat = new THREE.MeshStandardMaterial({
     name: 'gl7SwampFilm',
-    color: 0x24170a,
+    color: 0x2c2811, // Nov 22: strong black tea, amber-olive (not red) so the brown reads under the sky
     roughness: 0.05,
     metalness: 0,
     transparent: true,
@@ -37,7 +39,7 @@ export function createSwampWater(game, G) {
     vertexColors: true,
     normalMap: nmap,
     normalScale: new THREE.Vector2(0.12, 0.12),
-    envMapIntensity: 1.0,
+    envMapIntensity: 0.85, // Nov 22: trees and sky stay readable in the reflection
     polygonOffset: true,
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -2,
@@ -78,7 +80,24 @@ export function createSwampWater(game, G) {
       )
       .replace(
         '#include <normal_fragment_maps>',
-        '#include <normal_fragment_maps>\nnormal = normalize(mix(normal, normalize(vNormal), glScum));',
+        `#include <normal_fragment_maps>
+        // Nov 22 (user: "doesn't have realistic waves"): the film has no UVs, so its normal map read one texel and the
+        // surface was a flat mirror. Fine wind ripples from two drifting noise octaves (world space, the second rotated so
+        // no grid lines line up), fading out with distance so the far water stays a clean reflection. ?glripple=0 = off.
+        if (${RIPPLES ? '1.0' : '0.0'} > 0.5) {
+          float rFade = 1.0 - smoothstep(18.0, 120.0, length(vViewPosition));
+          vec2 rp = vGlW.xz;
+          vec2 rq = mat2(0.8, -0.6, 0.6, 0.8) * rp;
+          float e = 0.03;
+          vec2 d1 = vec2(uGlT * 0.42, uGlT * 0.27);
+          vec2 d2 = vec2(-uGlT * 0.31, uGlT * 0.55);
+          float h0 = glN(rp * 2.9 + d1) * 0.6 + glN(rq * 6.7 + d2) * 0.4;
+          float hx = glN((rp + vec2(e, 0.0)) * 2.9 + d1) * 0.6 + glN((rq + vec2(e * 0.8, e * 0.6)) * 6.7 + d2) * 0.4;
+          float hz = glN((rp + vec2(0.0, e)) * 2.9 + d1) * 0.6 + glN((rq + vec2(-e * 0.6, e * 0.8)) * 6.7 + d2) * 0.4;
+          vec2 gr = vec2(hx - h0, hz - h0) / e * 0.009 * rFade;
+          normal = normalize((viewMatrix * vec4(normalize(vec3(-gr.x, 1.0, -gr.y)), 0.0)).xyz);
+        }
+        normal = normalize(mix(normal, normalize(vNormal), glScum));`,
       )
       .replace(
         '#include <dithering_fragment>',
@@ -90,7 +109,9 @@ export function createSwampWater(game, G) {
           float a = mix(clearA, 0.97, fr);
           a = mix(a, 1.0, glScum);
           a *= 1.0 - smoothstep(${(R - 70).toFixed(1)}, ${(R - 10).toFixed(1)}, length(vViewPosition));
-          gl_FragColor.a = a * vColor.a; }`,
+          gl_FragColor.a = a * vColor.a;
+          // Nov 22: tea-stained water tints what it reflects too (amber-olive, not red): the sky no longer reads navy
+          gl_FragColor.rgb *= vec3(1.0, 0.92, 0.66); }`,
       );
   };
   mat.customProgramCacheKey = () => 'gl7-swamp-film';
@@ -118,7 +139,10 @@ export function createSwampWater(game, G) {
     metalness: 0,
     side: THREE.DoubleSide,
   });
-  const padTile = new THREE.InstancedBufferAttribute(new Float32Array(MAXPADS * 2), 2);
+  const padTile = new THREE.InstancedBufferAttribute(
+    new Float32Array(MAXPADS * 2),
+    2,
+  );
   padGeo.setAttribute('aTile', padTile);
   padMat.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader
@@ -237,10 +261,15 @@ export function createSwampWater(game, G) {
           cj = Math.min(n - 1, Math.round((gz - cz * CH) / CELL));
         if (!w[cj * n + ci]) continue;
         const bank = bankA[cj * n + ci],
-          cl = vnoise(gx / 17 + 3.1, gz / 17 - 8.4) * 0.7 + vnoise(gx / 6, gz / 6) * 0.3,
+          cl =
+            vnoise(gx / 17 + 3.1, gz / 17 - 8.4) * 0.7 +
+            vnoise(gx / 6, gz / 6) * 0.3,
           want = (cl + bank * 0.45 - 0.68) * 9;
         if (want <= 0 || bank < 0.08) continue;
-        const cnt = Math.min(5, Math.floor(want + hash2(i + cx * 97, j + cz * 89, 3)));
+        const cnt = Math.min(
+          5,
+          Math.floor(want + hash2(i + cx * 97, j + cz * 89, 3)),
+        );
         for (let q = 0; q < cnt; q++) {
           const x = gx + (hash2(i, j, q * 5 + cx) - 0.5) * 2.6,
             z = gz + (hash2(j, i, q * 7 + cz) - 0.5) * 2.6;
@@ -319,7 +348,10 @@ export function createSwampWater(game, G) {
       rc = Math.ceil(R / CH);
     for (const [k, v] of chunks) {
       const [x, z] = k.split(',').map(Number);
-      if (Math.hypot((x + 0.5) * CH - cam.x, (z + 0.5) * CH - cam.z) > R + 100) {
+      if (
+        Math.hypot((x + 0.5) * CH - cam.x, (z + 0.5) * CH - cam.z) >
+        R + 100
+      ) {
         if (v) {
           group.remove(v.mesh);
           stats.verts -= v.mesh.geometry.attributes.position.count;

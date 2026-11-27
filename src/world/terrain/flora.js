@@ -17,7 +17,10 @@ function rnd(seed) {
   };
 }
 const hash = (x, z, k = 0) => {
-  let h = Math.imul(((x * 13) | 0) ^ (((z * 7) | 0) << 11) ^ (k * 977), 2654435761);
+  let h = Math.imul(
+    ((x * 13) | 0) ^ (((z * 7) | 0) << 11) ^ (k * 977),
+    2654435761,
+  );
   h ^= h >>> 15;
   h = Math.imul(h, 2246822507);
   h ^= h >>> 13;
@@ -59,7 +62,10 @@ function tuft({ blades, h, spread, lean, width, base, tip, seed, fan = 0 }) {
         ox + lx * t * t,
         hh * t,
         oz + lz * t * t,
-        w * (fan ? Math.sin(Math.min(1, t * 1.6) * Math.PI) * 0.9 + 0.1 : 1 - t * 0.92),
+        w *
+          (fan
+            ? Math.sin(Math.min(1, t * 1.6) * Math.PI) * 0.9 + 0.1
+            : 1 - t * 0.92),
         t,
       ]);
     }
@@ -134,11 +140,17 @@ function crown(clusters, seed) {
         [cx, cy, cz],
       );
     }
-    card(cx, cy + R * 0.45, cz, R, -Math.PI / 2 + (r() - 0.5) * 0.4, r() * 3, R * 1.9, R * 1.9, [
+    card(
       cx,
-      cy,
+      cy + R * 0.45,
       cz,
-    ]);
+      R,
+      -Math.PI / 2 + (r() - 0.5) * 0.4,
+      r() * 3,
+      R * 1.9,
+      R * 1.9,
+      [cx, cy, cz],
+    );
   }
   const g = geomFrom(P, N, U, null);
   for (let i = 0, nn = g.attributes.normal; i < nn.count; i++) {
@@ -155,10 +167,16 @@ function trunk(segs, extra = []) {
       g = new THREE.CylinderGeometry(r1, r0, L, rs, 2, true);
     const uv = g.attributes.uv;
     for (let i = 0; i < uv.count; i++)
-      uv.setXY(i, uv.getX(i) * Math.max(1, Math.round(r0 * 8)), (uv.getY(i) * L) / 1.2);
+      uv.setXY(
+        i,
+        uv.getX(i) * Math.max(1, Math.round(r0 * 8)),
+        (uv.getY(i) * L) / 1.2,
+      );
     g.translate(0, L / 2, 0);
     const d = new THREE.Vector3(x1 - x0, y1 - y0, z1 - z0).normalize();
-    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d));
+    g.applyQuaternion(
+      new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d),
+    );
     g.translate(x0, y0, z0);
     parts.push(g.index ? g.toNonIndexed() : g);
   }
@@ -184,7 +202,11 @@ function propRoots(n, R, H, seed) {
       h0 = H * (0.6 + r() * 0.5);
     const c = new THREE.QuadraticBezierCurve3(
       new THREE.Vector3(Math.cos(a) * 0.15, h0, Math.sin(a) * 0.15),
-      new THREE.Vector3(Math.cos(a) * rr * 0.7, h0 + 0.5, Math.sin(a) * rr * 0.7),
+      new THREE.Vector3(
+        Math.cos(a) * rr * 0.7,
+        h0 + 0.5,
+        Math.sin(a) * rr * 0.7,
+      ),
       new THREE.Vector3(Math.cos(a) * rr, -0.6, Math.sin(a) * rr),
     );
     out.push(new THREE.TubeGeometry(c, 6, 0.045 + r() * 0.03, 4, false));
@@ -215,7 +237,11 @@ function fruit(clusters, n, seed) {
 
 import { buildGeometry as vegGeometry } from '../vegetation/index.js';
 import { placeTrees, csReject, CS_ON } from '../vegetation/countryside.js';
-import { loadVegModels, VEG_MODELS, lazyDeferred } from '../vegetation/models.js';
+import {
+  loadVegModels,
+  VEG_MODELS,
+  lazyDeferred,
+} from '../vegetation/models.js';
 import { LAZY, afterReady, trickle } from '../../core/loadMode.js';
 export async function createFlora(renderer, M) {
   // r3-web: on the web the big broadleaf trees (poinciana HD x3, oaks, banyans, pines ... ~45 MB) stream in after READY, one at a time;
@@ -235,7 +261,9 @@ export async function createFlora(renderer, M) {
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.needsUpdate = true;
   }
-  const barkMat = new THREE.MeshStandardMaterial(setParams(bark, { color: 0xb8aa98 }));
+  const barkMat = new THREE.MeshStandardMaterial(
+    setParams(bark, { color: 0xb8aa98 }),
+  );
   barkMat.name = 'flora-bark';
   barkMat.userData.pbr = true;
   const grassMat = new THREE.MeshStandardMaterial({
@@ -261,12 +289,19 @@ export async function createFlora(renderer, M) {
     };
   // grass blades have no texture map: their surface detail is per-vertex gradient + a fine streak normal from the blade geometry
   grassMat.userData.pbr = true;
-  const fruitMat = new THREE.MeshStandardMaterial({ color: 0xf08a1c, roughness: 0.45 });
+  const fruitMat = new THREE.MeshStandardMaterial({
+    color: 0xf08a1c,
+    roughness: 0.45,
+  });
   fruitMat.name = 'flora-fruit';
   fruitMat.userData.pbr = true;
   const leaf =
     M.leaf ||
-    new THREE.MeshStandardMaterial({ color: 0x4a7a3a, side: THREE.DoubleSide, roughness: 0.8 });
+    new THREE.MeshStandardMaterial({
+      color: 0x4a7a3a,
+      side: THREE.DoubleSide,
+      roughness: 0.8,
+    });
   const G = {
     sawgrass: tuft({
       blades: 26,
@@ -535,7 +570,16 @@ export async function createFlora(renderer, M) {
       );
     };
     const tree = (sp, x, z, y, s) =>
-      push('tree', { sp, x, y, z, ry: hash(x, z, 7) * 6.28, s, color: tint(sp, x, z), col: 1 });
+      push('tree', {
+        sp,
+        x,
+        y,
+        z,
+        ry: hash(x, z, 7) * 6.28,
+        s,
+        color: tint(sp, x, z),
+        col: 1,
+      });
     if (CS_ON) {
       // countryside streamer draws the wild plants; the tile keeps the same trees / palms for its colliders only (cs: 1 = not drawn here)
       placeTrees({ terrain, data, roadDist: q.roadDist }, x0, z0, S, (r) => {
@@ -543,7 +587,16 @@ export async function createFlora(renderer, M) {
           csReject(r.x, r.z);
           return;
         }
-        if (r.palm) push('palm', { x: r.x, y: r.y, z: r.z, ry: r.ry, s: r.s, real: 1, cs: 1 });
+        if (r.palm)
+          push('palm', {
+            x: r.x,
+            y: r.y,
+            z: r.z,
+            ry: r.ry,
+            s: r.s,
+            real: 1,
+            cs: 1,
+          });
         else
           push('tree', {
             sp: r.sp,
@@ -566,7 +619,11 @@ export async function createFlora(renderer, M) {
           const lay = terrain.layerAt(x, z),
             hr = hash(x, z, 3),
             y = terrain.heightAt(x, z);
-          if (lay === L.base || lay === L.gravel || (lay === L.lawn && !terrain.isKeys(x, z)))
+          if (
+            lay === L.base ||
+            lay === L.gravel ||
+            (lay === L.lawn && !terrain.isKeys(x, z))
+          )
             continue;
           if (q.inBuilding && q.inBuilding(x, z)) continue;
           const rd = q.roadDist ? q.roadDist(x, z) : 99;
@@ -592,23 +649,45 @@ export async function createFlora(renderer, M) {
           if (lay === L.sawgrass) {
             if (vnoise(x * 0.011 + 5, z * 0.011) > 0.74 && rd > 6) {
               if (hr < 0.22)
-                tree(hr < 0.08 ? 'cypress' : hr < 0.16 ? 'gumbo' : 'oak', x, z, y, 0.7 + hr * 2);
-              else if (hr < 0.6) push('palmetto', { x, y, z, ry: hr * 40, s: sc, color: col });
+                tree(
+                  hr < 0.08 ? 'cypress' : hr < 0.16 ? 'gumbo' : 'oak',
+                  x,
+                  z,
+                  y,
+                  0.7 + hr * 2,
+                );
+              else if (hr < 0.6)
+                push('palmetto', { x, y, z, ry: hr * 40, s: sc, color: col });
               continue;
             } // hammock / tree island
-            if (hr < 0.86) push('sawgrass', { x, y, z, ry: hr * 40, s: sc, color: col });
+            if (hr < 0.86)
+              push('sawgrass', { x, y, z, ry: hr * 40, s: sc, color: col });
           } else if (lay === L.marsh) {
-            if (hr < 0.55) push('rush', { x, y, z, ry: hr * 40, s: sc, color: col });
-            else if (hr < 0.62 && rd > 4) tree('mangrove', x, z, y, 0.7 + hr * 0.5);
+            if (hr < 0.55)
+              push('rush', { x, y, z, ry: hr * 40, s: sc, color: col });
+            else if (hr < 0.62 && rd > 4)
+              tree('mangrove', x, z, y, 0.7 + hr * 0.5);
           } else if (lay === L.forest) {
-            if (hr < 0.06 && rd > 5) tree(hr < 0.04 ? 'oak' : 'gumbo', x, z, y, 0.8 + hr * 6);
-            else if (hr < 0.32) push('palmetto', { x, y, z, ry: hr * 40, s: sc, color: col });
+            if (hr < 0.06 && rd > 5)
+              tree(hr < 0.04 ? 'oak' : 'gumbo', x, z, y, 0.8 + hr * 6);
+            else if (hr < 0.32)
+              push('palmetto', { x, y, z, ry: hr * 40, s: sc, color: col });
           } else if (lay === L.pine) {
             if (hr < 0.07 && rd > 5) tree('pine', x, z, y, 0.8 + hr * 4);
-            else if (hr < 0.4) push('palmetto', { x, y, z, ry: hr * 40, s: sc, color: col });
+            else if (hr < 0.4)
+              push('palmetto', { x, y, z, ry: hr * 40, s: sc, color: col });
           } else if (lay === L.scrub || lay === L.meadow) {
-            if (hr < 0.18) push('palmetto', { x, y, z, ry: hr * 40, s: sc * 0.9, color: col });
-            else if (hr < 0.34) push('rush', { x, y, z, ry: hr * 40, s: sc * 0.7, color: col });
+            if (hr < 0.18)
+              push('palmetto', {
+                x,
+                y,
+                z,
+                ry: hr * 40,
+                s: sc * 0.9,
+                color: col,
+              });
+            else if (hr < 0.34)
+              push('rush', { x, y, z, ry: hr * 40, s: sc * 0.7, color: col });
             else if (hr < 0.345 && rd > 6) tree('oak', x, z, y, 0.7 + hr);
           } else if (
             terrain.isKeys(x, z) &&
@@ -617,7 +696,15 @@ export async function createFlora(renderer, M) {
             if (hr < 0.035 && rd > 4) tree('seagrape', x, z, y, 0.9 + hr * 8);
             else if (hr < 0.05 && rd > 5)
               push('palm', { x, y, z, ry: hr * 60, s: 0.8 + hr * 6, real: 1 });
-            else if (hr < 0.14) push('palmetto', { x, y, z, ry: hr * 40, s: sc * 0.8, color: col });
+            else if (hr < 0.14)
+              push('palmetto', {
+                x,
+                y,
+                z,
+                ry: hr * 40,
+                s: sc * 0.8,
+                color: col,
+              });
           } else if (lay === L.sand && shore && hr < 0.25)
             push('oats', { x, y, z, ry: hr * 40, s: 0.8 + hr });
         }
@@ -626,7 +713,12 @@ export async function createFlora(renderer, M) {
     // groves: citrus in planted rows (7 m x 5 m), farmland: crop row segments on the furrow ridges (1.6 m period, matching the ground shader)
     for (let z = Math.ceil(z0 / 5) * 5; z < z0 + S; z += 5) {
       for (let x = Math.ceil(x0 / 7) * 7; x < x0 + S; x += 7) {
-        if (terrain.real(x, z) || data.isWater(x, z) || terrain.layerAt(x, z) !== L.grove) continue;
+        if (
+          terrain.real(x, z) ||
+          data.isWater(x, z) ||
+          terrain.layerAt(x, z) !== L.grove
+        )
+          continue;
         if (q.roadDist && q.roadDist(x, z) < 3) continue;
         const hr = hash(x, z, 9);
         if (hr < 0.04) continue;
@@ -634,7 +726,11 @@ export async function createFlora(renderer, M) {
       }
     }
     yield;
-    for (let x = Math.ceil((x0 - 0.4) / 1.6) * 1.6 + 0.4; x < x0 + S; x += 1.6) {
+    for (
+      let x = Math.ceil((x0 - 0.4) / 1.6) * 1.6 + 0.4;
+      x < x0 + S;
+      x += 1.6
+    ) {
       for (let z = Math.ceil(z0 / 5) * 5; z < z0 + S; z += 5) {
         if (terrain.layerAt(x, z) !== L.farm || data.isWater(x, z)) continue;
         if (vnoise(x * 0.008, z * 0.008 + 9) < 0.35) continue;
@@ -645,7 +741,9 @@ export async function createFlora(renderer, M) {
           z,
           ry: 0,
           s: 1,
-          color: new THREE.Color(1, 1, 1).multiplyScalar(0.85 + hash(x, z, 8) * 0.25),
+          color: new THREE.Color(1, 1, 1).multiplyScalar(
+            0.85 + hash(x, z, 8) * 0.25,
+          ),
         });
       }
       if ((Math.round(x) & 15) === 0) yield;
@@ -661,7 +759,8 @@ export async function createFlora(renderer, M) {
           .sort((a, b) => near(a) - near(b))
           .map((k) => async () => {
             const m = await loadVegModels(renderer, [k]);
-            for (const [kk, v] of Object.entries(m)) if (v && !models[kk]) models[kk] = v;
+            for (const [kk, v] of Object.entries(m))
+              if (v && !models[kk]) models[kk] = v;
           }),
         { gapMs: 400 },
       ).then(() => {

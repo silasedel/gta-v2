@@ -131,7 +131,14 @@ export function physOf(name, parts) {
     }
     shapes = [lo && boxOf(lo), hi && boxOf(hi)].filter(Boolean);
   } else shapes = [boxOf(b, sp.shrink || 1)];
-  r = { cls: sp.cls, mass: sp.mass || 20, friction: sp.friction, shapes, height: H, bounds: b };
+  r = {
+    cls: sp.cls,
+    mass: sp.mass || 20,
+    friction: sp.friction,
+    shapes,
+    height: H,
+    bounds: b,
+  };
   cache.set('p:' + name, r);
   return r;
 }

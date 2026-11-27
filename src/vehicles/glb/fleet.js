@@ -280,9 +280,17 @@ const ENG = {
 export const US_MIX = [
   [25, [0xf2f2ef, 0xeeeeea, 0xf5f3ec, 0xe9ebe8], ['gloss', 'gloss', 'pearl']],
   [22, [0x0e0f11, 0x15171a, 0x101214, 0x1b1c20], ['gloss', 'metallic']],
-  [19, [0x5a5f66, 0x4a4e54, 0x6b7077, 0x3d4146], ['metallic', 'metallic', 'gloss']],
+  [
+    19,
+    [0x5a5f66, 0x4a4e54, 0x6b7077, 0x3d4146],
+    ['metallic', 'metallic', 'gloss'],
+  ],
   [11, [0xa9aeb4, 0xb8bcc1, 0x9ca1a7, 0xc4c7cb], ['metallic']],
-  [9, [0x173b8f, 0x1c2f5e, 0x2a5aa8, 0x24476e, 0x5b7fa6], ['metallic', 'metallic', 'gloss']],
+  [
+    9,
+    [0x173b8f, 0x1c2f5e, 0x2a5aa8, 0x24476e, 0x5b7fa6],
+    ['metallic', 'metallic', 'gloss'],
+  ],
   [8, [0xb3121b, 0x8e1018, 0xc41f22, 0x7a1f2b], ['metallic', 'gloss']],
   [
     4,
@@ -301,7 +309,10 @@ export function pickUsPaint(r, bias = null) {
     x -= W[i];
     if (x <= 0) {
       const [, list, fin] = US_MIX[i];
-      return { color: list[(r() * list.length) | 0], finish: fin[(r() * fin.length) | 0] };
+      return {
+        color: list[(r() * list.length) | 0],
+        finish: fin[(r() * fin.length) | 0],
+      };
     }
   }
   return { color: US_MIX[0][1][0], finish: 'gloss' };
@@ -314,9 +325,18 @@ export const PAINT_BIAS = {
 };
 // sporty / luxury models lean to bolder or darker colors
 const PAL = {
-  sport: [0xb3121b, 0xff5a1f, 0xffc21a, 0x101214, 0xeeeeea, 0x1d3f8f, 0x5a6470, 0x2a8cff, 0xa9aeb4],
-  lux: [0x101214, 0x1b1c20, 0x3a3f46, 0xe7dcc4, 0xeeeeea, 0x1c2a3a, 0x5b1a22, 0xa9aeb4],
-  work: [0xf2f2f2, 0xeeeeea, 0xeeeeea, 0xa9aeb4, 0x5a5f66, 0x101214, 0x173b8f, 0xd8cdb0],
+  sport: [
+    0xb3121b, 0xff5a1f, 0xffc21a, 0x101214, 0xeeeeea, 0x1d3f8f, 0x5a6470,
+    0x2a8cff, 0xa9aeb4,
+  ],
+  lux: [
+    0x101214, 0x1b1c20, 0x3a3f46, 0xe7dcc4, 0xeeeeea, 0x1c2a3a, 0x5b1a22,
+    0xa9aeb4,
+  ],
+  work: [
+    0xf2f2f2, 0xeeeeea, 0xeeeeea, 0xa9aeb4, 0x5a5f66, 0x101214, 0x173b8f,
+    0xd8cdb0,
+  ],
 };
 
 // key, brand, name, class (traffic pool), phys, real length m, tier (1 beater .. 5 exotic), engine, year, extra
@@ -325,16 +345,31 @@ const c = (key, brand, name, cls, phys, L, tier, eng, year, o = {}) =>
   F.push({ key, brand, name, cls, phys, L, tier, eng, year, ...o });
 // sedans
 c('sedan1', 'Marlin', 'Coastline', 'sedan', 'sedan', 4.88, 2, 'i4', 2021);
-c('sedan2', 'Halcyon', 'Vesper S', 'sports', 'sportsedan', 4.67, 3.5, 'v6t', 2016, {
-  pal: 'sport',
+c(
+  'sedan2',
+  'Halcyon',
+  'Vesper S',
+  'sports',
+  'sportsedan',
+  4.67,
+  3.5,
+  'v6t',
+  2016,
+  {
+    pal: 'sport',
+  },
+);
+c('sedan3', 'Aurelia', 'Regent C', 'sedan', 'sedan', 4.75, 3.5, 'i4t', 2020, {
+  pal: 'lux',
 });
-c('sedan3', 'Aurelia', 'Regent C', 'sedan', 'sedan', 4.75, 3.5, 'i4t', 2020, { pal: 'lux' });
 c('sedan4', 'Halcyon', 'Vesper E', 'sedan', 'ev', 4.69, 3, 'ev', 2022);
 c('sedan5', 'Kestrel', 'Line', 'sedan', 'sedan', 4.64, 1.8, 'i4', 2017);
 c('sedan6', 'Osprey', 'Palmetto', 'sedan', 'sedan', 4.93, 2, 'i4t', 2019);
 c('sedan7', 'Mirabel', 'Arc', 'sedan', 'sedan', 4.7, 2, 'i4t', 2019);
 c('sedan8', 'Tarpon', 'Alisio', 'sedan', 'sedan', 4.97, 2.3, 'i4t', 2021);
-c('sedan9', 'Cayo', 'Elara N', 'sports', 'sportsedan', 4.68, 2.6, 'i4t', 2022, { pal: 'sport' });
+c('sedan9', 'Cayo', 'Elara N', 'sports', 'sportsedan', 4.68, 2.6, 'i4t', 2022, {
+  pal: 'sport',
+});
 c('sedan10', 'Cayo', 'Forta', 'sedan', 'sedan', 4.64, 1.8, 'i4', 2019);
 c('police1', 'Brava', 'Patrol PX', 'police', 'muscle', 5.1, 3, 'v8', 2020, {
   police: 'bar',
@@ -351,8 +386,21 @@ c('taxi1', 'Osprey', 'Palmetto Cab', 'taxi', 'sedan', 4.93, 2, 'i4t', 2019, {
 c('hatch1', 'Mirabel', 'Pebble 5', 'compact', 'compact', 4.46, 2, 'i4', 2020);
 c('hatch2', 'Pico', 'Eco', 'compact', 'compact', 4.54, 1.6, 'i4', 2012);
 // coupes / muscle / classic
-c('coupe2', 'Brava', 'Thunder', 'muscle', 'muscle', 4.81, 3, 'v8', 2024, { pal: 'sport' });
-c('coupe3', 'Halcyon', 'Vesper Coupe', 'sports', 'sports', 4.8, 3.5, 'v6t', 2021, { pal: 'sport' });
+c('coupe2', 'Brava', 'Thunder', 'muscle', 'muscle', 4.81, 3, 'v8', 2024, {
+  pal: 'sport',
+});
+c(
+  'coupe3',
+  'Halcyon',
+  'Vesper Coupe',
+  'sports',
+  'sports',
+  4.8,
+  3.5,
+  'v6t',
+  2021,
+  { pal: 'sport' },
+);
 c('conv1', 'Brava', 'Bayline 65', 'muscle', 'classic', 4.61, 2, 'v8', 1965, {
   convertible: true,
   classic: true,
@@ -368,10 +416,21 @@ c('ute1', 'Brava', 'Caballero SS', 'muscle', 'classic', 5.07, 2.5, 'v8', 1970, {
   classic: true,
   parkedOnly: true,
 });
-c('coupe5', 'Brava', 'Bayline Coupe', 'muscle', 'classic', 4.61, 2, 'v8', 1965, {
-  classic: true,
-  pal: 'sport',
-});
+c(
+  'coupe5',
+  'Brava',
+  'Bayline Coupe',
+  'muscle',
+  'classic',
+  4.61,
+  2,
+  'v8',
+  1965,
+  {
+    classic: true,
+    pal: 'sport',
+  },
+);
 // rare: one of each on the map (placements.js), never random traffic
 c('conv2', 'Brava', 'Mako R Spyder', 'sports', 'sports', 4.63, 4, 'v8', 2022, {
   rare: true,
@@ -406,9 +465,13 @@ c('suv7', 'Aurelia', 'Regalia X', 'suv', 'luxsuv', 5.34, 5, 'v12', 2021, {
   palette: [0x301d08],
 }); // user: only its original color (the source model's dark chocolate brown)
 // SUVs
-c('suv1', 'Aurelia', 'Bastion', 'suv', 'luxsuv', 4.87, 4.5, 'v8l', 2020, { pal: 'lux' });
+c('suv1', 'Aurelia', 'Bastion', 'suv', 'luxsuv', 4.87, 4.5, 'v8l', 2020, {
+  pal: 'lux',
+});
 c('suv2', 'Ridgeback', 'Trailcat', 'suv', 'offroad', 4.88, 2.6, 'v6', 2021);
-c('suv3', 'Aurelia', 'Empire XL', 'suv', 'luxsuv', 5.38, 4, 'v8', 2019, { pal: 'lux' });
+c('suv3', 'Aurelia', 'Empire XL', 'suv', 'luxsuv', 5.38, 4, 'v8', 2019, {
+  pal: 'lux',
+});
 c('suv4', 'Cayo', 'Sola', 'suv', 'suv', 4.6, 2, 'i4', 2020);
 c('suv5', 'Kestrel', 'Mesa', 'suv', 'suv', 4.7, 2.3, 'i4t', 2021);
 c('suv6', 'Cayo', 'Tuxa', 'suv', 'suv', 4.63, 2, 'i4', 2022);
@@ -416,7 +479,17 @@ c('suv8', 'Osprey', 'Trek', 'compact', 'compact', 4.27, 1.7, 'i3', 2018);
 c('suv9', 'Marlin', 'Ridge', 'suv', 'suv', 4.69, 2.2, 'i4t', 2023);
 c('suv10', 'Cayo', 'Sporta', 'suv', 'suv', 4.66, 2, 'i4', 2023);
 c('suv11', 'Mirabel', 'Crest', 'suv', 'suv', 4.55, 2.2, 'i4', 2019);
-c('suv12', 'Ridgeback', 'Outrider 2', 'pickup', 'offroad', 4.41, 2.6, 'v6t', 2022);
+c(
+  'suv12',
+  'Ridgeback',
+  'Outrider 2',
+  'pickup',
+  'offroad',
+  4.41,
+  2.6,
+  'v6t',
+  2022,
+);
 c('suv13', 'Kestrel', 'Mesa X', 'compact', 'suv', 4.48, 2, 'i4', 2015);
 c('suv14', 'Ridgeback', 'Trail 4', 'pickup', 'offroad', 4.82, 2, 'v6', 2008);
 c('suv15', 'Marlin', 'Grand Ridge', 'suv', 'suv', 4.95, 2.5, 'v6', 2021);
@@ -426,18 +499,41 @@ c('truck2', 'Ridgeback', '2500 HD', 'pickup', 'pickup', 6.2, 2.4, 'dsl', 2019, {
   parkedOnly: true,
 }); // its atlas mixes body, livery and windows: parked work truck only
 // Nico's own truck (user-provided model): a wide high-performance off-road pickup; never in random traffic
-c('truck9', 'Ridgeback', 'Sandhawk TR', 'pickup', 'offroad', 5.9, 3, 'v6t', 2020, {
-  parkedOnly: true,
+c(
+  'truck9',
+  'Ridgeback',
+  'Sandhawk TR',
+  'pickup',
+  'offroad',
+  5.9,
+  3,
+  'v6t',
+  2020,
+  {
+    parkedOnly: true,
+  },
+);
+c('van1', 'Corvo', 'Cargo LWB', 'van', 'van', 6.95, 2, 'dsl', 2012, {
+  pal: 'work',
 });
-c('van1', 'Corvo', 'Cargo LWB', 'van', 'van', 6.95, 2, 'dsl', 2012, { pal: 'work' });
-c('van5', 'Corvo', 'Wayfarer', 'van', 'van', 5.2, 1.2, 'v6', 1992, { pal: 'work' });
+c('van5', 'Corvo', 'Wayfarer', 'van', 'van', 5.2, 1.2, 'v6', 1992, {
+  pal: 'work',
+});
 // family minivans (user models, Nov 17): the most common US family car
 c('van6', 'Halcyon', 'Harbor 8', 'minivan', 'suv', 5.16, 2.5, 'v6', 2018);
 c('van7', 'Marlin', 'Tidewater LX', 'minivan', 'suv', 5.18, 2.6, 'v6', 2025);
-c('truck3', 'Atlas', 'Cab 14', 'truck', 'box', 6.6, 2, 'dsl', 2006, { palette: [0xf2f2f2] });
-c('truck4', 'Atlas', 'Box 26', 'truck', 'box', 7.6, 1.5, 'dslH', 1994, { palette: [0xf2f2f2] });
-c('truck7', 'Atlas', 'Box 20', 'truck', 'box', 7.0, 2, 'dsl', 2015, { palette: [0xf2f2f2] });
-c('truck5', 'Atlas', 'Long Haul', 'truck', 'semi', 7.4, 2, 'dslH', 2010, { palette: [0x9a9a9a] });
+c('truck3', 'Atlas', 'Cab 14', 'truck', 'box', 6.6, 2, 'dsl', 2006, {
+  palette: [0xf2f2f2],
+});
+c('truck4', 'Atlas', 'Box 26', 'truck', 'box', 7.6, 1.5, 'dslH', 1994, {
+  palette: [0xf2f2f2],
+});
+c('truck7', 'Atlas', 'Box 20', 'truck', 'box', 7.0, 2, 'dsl', 2015, {
+  palette: [0xf2f2f2],
+});
+c('truck5', 'Atlas', 'Long Haul', 'truck', 'semi', 7.4, 2, 'dslH', 2010, {
+  palette: [0x9a9a9a],
+});
 c('truck8', 'Atlas', 'Vault', 'truck', 'box', 6.3, 3, 'dslH', 2018, {
   armored: true,
   palette: [0x101214],
@@ -476,16 +572,38 @@ c('van4', 'Corvo', 'Medic Two', 'ambulance', 'box', 6.0, 2.5, 'dsl', 2018, {
 });
 // military (W2, Nov 19): the base's utility truck (Sketchfab "Humvee" by 8sianDude, CC BY 4.0: CREDITS.md); never in random
 // traffic or parking: the military base spawns it (game.vehicles.spawn('humvee1', pos, heading)).  Desert tan only.
-c('humvee1', 'Atlas', 'Sentinel M4', 'military', 'offroad', 4.93, 3, 'dsl', 2012, {
-  rare: true,
-  palette: [0xb19a72],
-});
+c(
+  'humvee1',
+  'Atlas',
+  'Sentinel M4',
+  'military',
+  'offroad',
+  4.93,
+  3,
+  'dsl',
+  2012,
+  {
+    rare: true,
+    palette: [0xb19a72],
+  },
+);
 // utility vehicles (user downloads, Nov 19; tools/v2/cars/utility): never in random traffic or curb parking, placed by
 // glb/spots.js (Nico's yard, the air base, MIA). Factory colors are baked in (no paint slot) except the golf cart's body.
-c('utv1', 'Ridgeback', 'Ranchhand Crew', 'utility', 'utv', 3.85, 2, 'dsl', 2018, {
-  rare: true,
-  palette: [0x4a5a3e],
-}); // crew-cab diesel side-by-side, six-up benches (four seats used), cargo bed: the base's "mule"
+c(
+  'utv1',
+  'Ridgeback',
+  'Ranchhand Crew',
+  'utility',
+  'utv',
+  3.85,
+  2,
+  'dsl',
+  2018,
+  {
+    rare: true,
+    palette: [0x4a5a3e],
+  },
+); // crew-cab diesel side-by-side, six-up benches (four seats used), cargo bed: the base's "mule"
 c('atv1', 'Ridgeback', 'Scrub 1000', 'utility', 'atv', 2.1, 2, 'i3', 2018, {
   rare: true,
   convertible: true,
@@ -569,9 +687,19 @@ export function specFor(e, man) {
   if (e.livery) spec.livery = e.livery;
   if (e.classic) spec.classic = true;
   if (P.heavy) spec.heavy = true;
-  if (e.phys === 'super' || e.phys === 'hyper' || e.phys === 'sports' || e.cls === 'muscle')
+  if (
+    e.phys === 'super' ||
+    e.phys === 'hyper' ||
+    e.phys === 'sports' ||
+    e.cls === 'muscle'
+  )
     spec.coupe = true;
-  if (e.cls === 'muscle' || e.phys === 'sports' || e.phys === 'super' || e.phys === 'hyper')
+  if (
+    e.cls === 'muscle' ||
+    e.phys === 'sports' ||
+    e.phys === 'super' ||
+    e.phys === 'hyper'
+  )
     spec.coupe = !/sedan/.test(e.phys);
   // center of mass height above the ground (m) and anti-roll stiffness (body weights per meter of left/right travel)
   spec.comY =
@@ -702,7 +830,13 @@ export function zoneMix(zone, income = 0.5, parked = false, env = {}) {
     m.sports = 0.5;
     m.taxi = parked ? 0 : 1;
   }
-  if (zone === 'keys' || env.salt || zone === 'rural' || zone === 'farm' || env.rural) {
+  if (
+    zone === 'keys' ||
+    env.salt ||
+    zone === 'rural' ||
+    zone === 'farm' ||
+    env.rural
+  ) {
     m.pickup = 26;
     m.suv += 6;
     m.taxi = 0;

@@ -2,7 +2,13 @@
 // route(fromX, fromZ, toX, toZ, { heading }) -> { pts: [[x,z],...], length } | null
 // follow(pts, x, z, state) -> { pts: remaining polyline, dist: distance to the route } (progress only moves forward)
 
-const WALK_KINDS = new Set(['footway', 'path', 'cycleway', 'pedestrian', 'steps']);
+const WALK_KINDS = new Set([
+  'footway',
+  'path',
+  'cycleway',
+  'pedestrian',
+  'steps',
+]);
 
 function polyLen(pts) {
   let l = 0;
@@ -206,7 +212,9 @@ export function createGPS(game) {
   function edgeSec(e, len) {
     const k = String(e.kind || ''),
       base = k.replace(/_link$/, '');
-    const kmh = (e.speedKmh > 0 ? e.speedKmh : KIND_KMH[k] || 35) * (KIND_FLOW[base] ?? 0.7);
+    const kmh =
+      (e.speedKmh > 0 ? e.speedKmh : KIND_KMH[k] || 35) *
+      (KIND_FLOW[base] ?? 0.7);
     const lanes = (e.lanesFwd || 0) + (e.lanesBack || 0);
     const laneF = lanes >= 4 ? 1.06 : lanes <= 1 && !e.oneway ? 0.9 : 1; // wide roads flow better, narrow two-ways worse
     return len / Math.max(3, (kmh / 3.6) * laneF);
@@ -269,7 +277,10 @@ export function createGPS(game) {
       iter = 0;
     const tryGoal = (k, st, gk) => {
       for (const gl of goalBy.get(st.end) || []) {
-        const t = gk + (gl.e ? nodeSec(st.e, st.fwd, gl.e, gl.fwd, st.end) : 0) + gl.cost;
+        const t =
+          gk +
+          (gl.e ? nodeSec(st.e, st.fwd, gl.e, gl.fwd, st.end) : 0) +
+          gl.cost;
         if (t < bestCost) {
           bestCost = t;
           best = k;
@@ -279,7 +290,13 @@ export function createGPS(game) {
     for (const s0 of starts) {
       // virtual start state at s0.node, coming off the start edge
       const k = -1 - S.size;
-      S.set(k, { e: s0.e, fwd: s0.fwd, end: s0.node, prevKey: null, virtual: true });
+      S.set(k, {
+        e: s0.e,
+        fwd: s0.fwd,
+        end: s0.node,
+        prevKey: null,
+        virtual: true,
+      });
       gScore.set(k, s0.cost);
       heap.push(k, s0.cost + hz(s0.node));
     }
@@ -304,7 +321,9 @@ export function createGPS(game) {
           continue;
         const nk = key(nb.e, nb.fwd),
           ng =
-            gk + (st.e ? nodeSec(st.e, st.fwd, nb.e, nb.fwd, st.end) : 0) + edgeSec(nb.e, nb.len);
+            gk +
+            (st.e ? nodeSec(st.e, st.fwd, nb.e, nb.fwd, st.end) : 0) +
+            edgeSec(nb.e, nb.len);
         if (ng < (gScore.get(nk) ?? Infinity)) {
           gScore.set(nk, ng);
           S.set(nk, { e: nb.e, fwd: nb.fwd, end: nb.to, prevKey: k });
@@ -321,7 +340,12 @@ export function createGPS(game) {
       cur = st.prevKey;
     }
     chain.reverse();
-    return { startNode: S.get(cur).end, endNode: S.get(best).end, chain, cost: bestCost };
+    return {
+      startNode: S.get(cur).end,
+      endNode: S.get(best).end,
+      chain,
+      cost: bestCost,
+    };
   }
   // seconds added to leaving the start edge against the direction of travel (the same price as a U-turn at a node), so a
   // recalculation while driving keeps going forward instead of turning back toward the old route
@@ -381,11 +405,13 @@ export function createGPS(game) {
     const append = (arr) => {
       for (const p of arr) {
         const l = pts[pts.length - 1];
-        if (!l || Math.abs(l[0] - p[0]) > 0.01 || Math.abs(l[1] - p[1]) > 0.01) pts.push(p);
+        if (!l || Math.abs(l[0] - p[0]) > 0.01 || Math.abs(l[1] - p[1]) > 0.01)
+          pts.push(p);
       }
     };
     append(res.startNode === es.a ? ss.toA : ss.toB);
-    for (const c of res.chain) append(c.fwd ? c.e.pts : c.e.pts.slice().reverse());
+    for (const c of res.chain)
+      append(c.fwd ? c.e.pts : c.e.pts.slice().reverse());
     append((res.endNode === eg.a ? sg.toA : sg.toB).slice().reverse());
     append([[tx, tz]]);
     return { pts, length: polyLen(pts) };
@@ -399,5 +425,12 @@ export function createGPS(game) {
     if (!pts || pts.length < 2) return pts;
     return splitAt(pts, x, z).toB;
   }
-  return { route, distTo, trimFrom, follow, polyLen, available: () => !!graph() };
+  return {
+    route,
+    distTo,
+    trimFrom,
+    follow,
+    polyLen,
+    available: () => !!graph(),
+  };
 }

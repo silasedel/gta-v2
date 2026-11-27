@@ -61,14 +61,19 @@ export async function initV2(game) {
   const B = game.business;
   const sf = game.city?.storefronts || [];
   if (!B || !sf.length) {
-    console.warn('[business] needs game.business (systems.v2.js) and storefronts');
+    console.warn(
+      '[business] needs game.business (systems.v2.js) and storefronts',
+    );
     return;
   }
   // ---------------------------------------------------------------- place the sites on real storefronts
   const sites = [];
   for (const s of SITES) {
     let f = sf.find((x) => x.id === s.prefer && s.kinds.includes(x.kind));
-    if (!f) f = sf.find((x) => s.kinds.includes(x.kind) && s.districts.includes(x.district));
+    if (!f)
+      f = sf.find(
+        (x) => s.kinds.includes(x.kind) && s.districts.includes(x.district),
+      );
     if (!f) continue;
     let dx = f.fx - f.x;
     let dz = f.fz - f.z;
@@ -93,14 +98,20 @@ export async function initV2(game) {
       seller: 'Coastline Business Brokers',
     });
     site.marker = makeMarker(game, site, 0x55e08a, { r: 0.7, h: 0.5 });
-    site.marker.userData.ring.material = site.marker.userData.ring.material.clone();
+    site.marker.userData.ring.material =
+      site.marker.userData.ring.material.clone();
   }
   const SITE = Object.fromEntries(sites.map((s) => [s.id, s]));
 
   // ---------------------------------------------------------------- events: robberies, inspections, supply runs
   const ev = { robbery: null, supply: null, log: [] };
   const logEvent = (id, text) => {
-    ev.log.unshift({ id, text, day: game.time?.day || 1, clock: game.time?.clockText?.() || '' });
+    ev.log.unshift({
+      id,
+      text,
+      day: game.time?.day || 1,
+      clock: game.time?.clockText?.() || '',
+    });
     if (ev.log.length > 20) ev.log.length = 20;
   };
   game.on?.('businessRaid', (e) => {
@@ -120,8 +131,16 @@ export async function initV2(game) {
   game.on?.('businessRaidResult', (e) => {
     const s = SITE[e.id];
     if (!s) return;
-    logEvent(e.id, e.defended ? 'Robbery fought off' : `Robbed: lost ${fmt(e.lost)}`);
-    if (!e.defended) notify(game, `${s.name} was robbed. Lost ${fmt(e.lost)} from the safe.`, 4000);
+    logEvent(
+      e.id,
+      e.defended ? 'Robbery fought off' : `Robbed: lost ${fmt(e.lost)}`,
+    );
+    if (!e.defended)
+      notify(
+        game,
+        `${s.name} was robbed. Lost ${fmt(e.lost)} from the safe.`,
+        4000,
+      );
   });
   function robberyTick(dt) {
     const r = ev.robbery;
@@ -138,7 +157,10 @@ export async function initV2(game) {
       for (let i = 0; i < r.n; i++) {
         const p = spawnKitPed(
           game,
-          { x: s.x + s.front.dx * 4 + (i - r.n / 2) * 1.4, z: s.z + s.front.dz * 4 },
+          {
+            x: s.x + s.front.dx * 4 + (i - r.n / 2) * 1.4,
+            z: s.z + s.front.dz * 4,
+          },
           ROBBER_KIT,
           900 + i,
           { tag: { robber: r.id } },
@@ -201,10 +223,17 @@ export async function initV2(game) {
         const sec = B.security(b.id);
         const roll = Math.random();
         if (roll < 0.3 * (1 - sec) && !B.raid.pending(b.id) && !ev.robbery)
-          B.raid.start(b.id, { attackers: 3 + Math.floor(Math.random() * 2), windowMinutes: 120 });
+          B.raid.start(b.id, {
+            attackers: 3 + Math.floor(Math.random() * 2),
+            windowMinutes: 120,
+          });
         else if (roll < 0.55) inspection(b);
         if ((b.stock ?? 1) < 0.35) {
-          notify(game, `${s.name} is running low on stock. Open its panel for a supply run.`, 4000);
+          notify(
+            game,
+            `${s.name} is running low on stock. Open its panel for a supply run.`,
+            4000,
+          );
           logEvent(b.id, 'Stock low');
         }
       }
@@ -213,14 +242,21 @@ export async function initV2(game) {
   );
   function inspection(b) {
     const s = SITE[b.id];
-    const tiers = Object.keys(b.upgrades).filter((k) => /^(decor|staff)_/.test(k)).length;
-    const pass = Math.random() < 0.45 + tiers * 0.13 + (b.reputation - 0.45) * 0.5;
+    const tiers = Object.keys(b.upgrades).filter((k) =>
+      /^(decor|staff)_/.test(k),
+    ).length;
+    const pass =
+      Math.random() < 0.45 + tiers * 0.13 + (b.reputation - 0.45) * 0.5;
     if (pass) {
       logEvent(b.id, 'Health and safety inspection: passed');
       notify(game, `${s.name} passed its inspection.`, 2600);
     } else {
       const fine = Math.round((b.price * 0.006) / 50) * 50 + 200;
-      game.fines?.issue?.({ kind: 'court', amount: fine, note: `${s.name}: code violations` });
+      game.fines?.issue?.({
+        kind: 'court',
+        amount: fine,
+        note: `${s.name}: code violations`,
+      });
       logEvent(b.id, `Inspection failed: ${fmt(fine)} fine (mailed)`);
       notify(
         game,
@@ -236,11 +272,15 @@ export async function initV2(game) {
     const P = game.player.position;
     const cands = sf.filter(
       (x) =>
-        (x.kind === 'supermarket' || x.kind === 'wholesale' || x.kind === 'hardware') &&
+        (x.kind === 'supermarket' ||
+          x.kind === 'wholesale' ||
+          x.kind === 'hardware') &&
         dist2(x, s) > 300 &&
         dist2(x, s) < 1600,
     );
-    const w = cands[Math.floor(Math.random() * cands.length)] || sf.find((x) => dist2(x, s) > 400);
+    const w =
+      cands[Math.floor(Math.random() * cands.length)] ||
+      sf.find((x) => dist2(x, s) > 400);
     if (!w) return;
     ev.supply = {
       id,
@@ -308,7 +348,11 @@ export async function initV2(game) {
         <div class="row"><span>Rough daily profit</span><b>${fmt(estDaily(s.type))}</b></div>
         <div class="row"><span>Your cash / bank</span><b>${fmt(game.wallet.cash)} / ${fmt(game.bank.balance)}</b></div>`;
       panel.show('biz', html, [
-        { label: 'Buy it (bank first, then cash)', price: fmt(s.price), fn: () => buy(id) },
+        {
+          label: 'Buy it (bank first, then cash)',
+          price: fmt(s.price),
+          fn: () => buy(id),
+        },
         { label: 'Leave', fn: () => panel.hide() },
       ]);
       return;
@@ -321,7 +365,11 @@ export async function initV2(game) {
       const k2 = line + '_2';
       const key = !b.upgrades[k1] ? k1 : !b.upgrades[k2] ? k2 : null;
       if (!key) {
-        ups.push({ label: `${cap(line)}: maxed`, disabled: true, fn: () => {} });
+        ups.push({
+          label: `${cap(line)}: maxed`,
+          disabled: true,
+          fn: () => {},
+        });
         continue;
       }
       const u = t.upgrades[key];
@@ -377,7 +425,9 @@ export async function initV2(game) {
         },
       },
       {
-        label: ev.supply ? 'Supply run in progress' : 'Start a supply run (restock)',
+        label: ev.supply
+          ? 'Supply run in progress'
+          : 'Start a supply run (restock)',
         disabled: !!ev.supply,
         fn: () => {
           panel.hide();
@@ -441,7 +491,10 @@ export async function initV2(game) {
     const o = game.club.open;
     if (o !== clubWas) {
       clubWas = o;
-      game.emit?.(o ? 'clubOpen' : 'clubClosed', { id: game.club.id, pos: game.club.pos });
+      game.emit?.(o ? 'clubOpen' : 'clubClosed', {
+        id: game.club.id,
+        pos: game.club.pos,
+      });
     }
   }
 
@@ -451,18 +504,25 @@ export async function initV2(game) {
     if (!(dt > 0) || game.ui?.paused) return;
     const P = game.player;
     let prompt = null;
+    let promptAt; // world prompt anchor: the business's marker
     for (const s of sites) {
       s.marker.userData.ring.rotation.z += dt * 0.8;
       s.marker.children[0].visible = dist2(P.position, s) > 4;
-      if (!canAct(game) || P.state?.inVehicle || dist2(P.position, s) > 3.2) continue;
+      if (!canAct(game) || P.state?.inVehicle || dist2(P.position, s) > 3.2)
+        continue;
       const b = B.get(s.id);
       prompt = b
         ? `${s.name} · safe ${fmt(b.safe)} · <b>E</b> manage`
         : `${s.name} for sale · ${fmt(s.price)} · <b>E</b> view`;
+      promptAt = { x: s.x, z: s.z };
       if (game.input.pressed('KeyE')) openPanel(s.id);
     }
-    help(game, 'biz', prompt);
-    if (panel.open && panel.owner === 'biz' && !sites.some((s) => dist2(P.position, s) < 6))
+    help(game, 'biz', prompt, promptAt);
+    if (
+      panel.open &&
+      panel.owner === 'biz' &&
+      !sites.some((s) => dist2(P.position, s) < 6)
+    )
       panel.hide();
     if (ev.robbery) robberyTick(dt);
     if (ev.supply) supplyTick();

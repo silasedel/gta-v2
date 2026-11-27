@@ -121,10 +121,18 @@ function placedWheel(geo, x, y, z, side) {
 }
 
 /** the rear plate quad (glbCar plateGeo) on the plate mount, as a lamp-slot plate (channel 14: the plate lamp at night) */
-function plateQuad(geo, PA) {
+function plateQuad(geo, PA, normal = null) {
   const g = geo.clone();
-  g.rotateY(Math.PI);
-  g.translate(PA[0], PA[1], PA[2] - 0.006);
+  if (normal) {
+    const o = new THREE.Object3D();
+    o.lookAt(normal[0], normal[1], normal[2]);
+    o.position.set(PA[0], PA[1], PA[2]);
+    o.updateMatrix();
+    g.applyMatrix4(o.matrix);
+  } else {
+    g.rotateY(Math.PI);
+    g.translate(PA[0], PA[1], PA[2] - 0.006);
+  }
   const n = g.getAttribute('position').count;
   const rm = new Float32Array(n * 2);
   for (let i = 0; i < n; i++) {
@@ -132,12 +140,31 @@ function plateQuad(geo, PA) {
     rm[i * 2 + 1] = 0.2;
   }
   g.setAttribute('aRM', new THREE.BufferAttribute(rm, 2));
-  g.setAttribute('aLamp', new THREE.BufferAttribute(new Float32Array(n).fill(PLATE_CHANNEL), 1));
+  g.setAttribute(
+    'aLamp',
+    new THREE.BufferAttribute(new Float32Array(n).fill(PLATE_CHANNEL), 1),
+  );
   return g;
 }
 
 /** average color (linear) of the plate region of a car's decal sheet canvas, sampled on a coarse grid */
+// perf (Nov 22, ?platecache=0 = old): getImageData on the freshly drawn (GPU) sheet canvas stalled the main thread for
+// every new car (~10-40 ms each). The average is the same for every plate of one style (only the lettering differs, a
+// few percent of the sampled pixels), so it is read once per style.
+const PLATE_CACHE = !(
+  typeof location !== 'undefined' && /[?&]platecache=0\b/.test(location.search)
+);
+const plateByStyle = new Map();
 function plateColor(sheet, region) {
+  const key =
+    PLATE_CACHE && sheet?.plateStyle != null ? sheet.plateStyle : null;
+  if (key !== null && plateByStyle.has(key))
+    return plateByStyle.get(key).clone();
+  const out = plateColorRead(sheet, region);
+  if (key !== null) plateByStyle.set(key, out.clone());
+  return out;
+}
+function plateColorRead(sheet, region) {
   const out = new THREE.Color(0.55, 0.55, 0.52);
   const cv = sheet?.texture?.image;
   const c = cv?.getContext?.('2d');
@@ -163,7 +190,12 @@ function plateColor(sheet, region) {
     }
   }
   if (!n) return out;
-  return out.setRGB(r / n / 255, g / n / 255, b / n / 255, THREE.SRGBColorSpace);
+  return out.setRGB(
+    r / n / 255,
+    g / n / 255,
+    b / n / 255,
+    THREE.SRGBColorSpace,
+  );
 }
 
 /** wheel centers at rest in the body frame: [x, z, side, rear] for every drawn wheel (virtual axle wheels left out) */
@@ -195,12 +227,20 @@ export function buildFarGeometry(M, plateGeo = null) {
   if (G.glass) {
     // windows only: the clear lamp lenses would be an opaque sheet over the lamps
     const win = G.glass.getAttribute('aWin');
-    const keep = (a, b, c) => !win || win.getX(a) + win.getX(b) + win.getX(c) > 1.5;
+    const keep = (a, b, c) =>
+      !win || win.getX(a) + win.getX(b) + win.getX(c) > 1.5;
     parts.push(farPart(G.glass, KIND.glass, keep));
   }
   if (G.lamp) parts.push(farPart(G.lamp, KIND.lamp));
-  const PA = M.man.plates?.rear;
-  if (PA && plateGeo) parts.push(farPart(plateQuad(plateGeo, PA), KIND.lamp));
+  // Nov 22: glbCar's rearPlateMount (ray-cast mount, [x, y, z, normal]) when the near car has been built
+  const PM = M._plateMount;
+  if (PM !== undefined) {
+    if (PM && plateGeo)
+      parts.push(farPart(plateQuad(plateGeo, PM, PM[3]), KIND.lamp));
+  } else {
+    const PA = M.man.plates?.rear;
+    if (PA && plateGeo) parts.push(farPart(plateQuad(plateGeo, PA), KIND.lamp));
+  }
   const wheelY = M.man.r || 0.33;
   const front = M.wheel?.[1] || M.wheel?.[0];
   const rear = M.wheelR?.[1] || M.wheelR?.[0] || front;
@@ -349,7 +389,10 @@ function farShader(sh, U) {
   f = f.replace('#include <envmap_physical_pars_fragment>', envChunk);
   f = insertAfter(f, '#include <emissivemap_fragment>', FAR_SURFACE);
   f = insertAfter(f, '#include <lights_physical_fragment>', FAR_COAT);
-  f = f.replace('#include <opaque_fragment>', FAR_GLASS + '\n#include <opaque_fragment>');
+  f = f.replace(
+    '#include <opaque_fragment>',
+    FAR_GLASS + '\n#include <opaque_fragment>',
+  );
   sh.fragmentShader = f;
 }
 
@@ -357,7 +400,14 @@ function farShader(sh, U) {
  * The far material of one car: carPaint(paintOpts) sharing `paint`'s wear uniforms, plus the car's lamp uniforms and its
  * window glass; sheet = its decal sheet (the plate color).  -> { material, uniforms, sync() }; sync() copies the live paint parameters (respray, finish changes).
  */
-export function farMaterial(paintOpts, paint, lamps, glass, sheet, plateRegion) {
+export function farMaterial(
+  paintOpts,
+  paint,
+  lamps,
+  glass,
+  sheet,
+  plateRegion,
+) {
   const m = carPaint(paintOpts);
   m.name = 'car-far';
   m.userData.wearUniforms = paint.userData.wearUniforms;

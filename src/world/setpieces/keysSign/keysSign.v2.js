@@ -34,12 +34,17 @@ function roomAt(game, p, dx, dz, width) {
     if (ne && a >= 0 && ne.dist < ne.edge.width / 2 + 0.5) return null;
   }
   for (const b of city.buildings || [])
-    if (Math.abs(b.x - cx) < b.w / 2 + 15 && Math.abs(b.z - cz) < b.d / 2 + 15) return null;
+    if (Math.abs(b.x - cx) < b.w / 2 + 15 && Math.abs(b.z - cz) < b.d / 2 + 15)
+      return null;
   return { x: cx, z: cz, heading: Math.atan2(-dx, -dz) };
 }
 function temporarySpot(game) {
   const G = game.city.roadGraph,
-    pref = [/MacArthur Causeway/, /Parrot Jungle|Watson/, /Biscayne Boulevard|Alton Road/];
+    pref = [
+      /MacArthur Causeway/,
+      /Parrot Jungle|Watson/,
+      /Biscayne Boulevard|Alton Road/,
+    ];
   for (const re of pref)
     for (const e of G.edges) {
       if (
@@ -108,7 +113,8 @@ export async function initV2(game) {
     if (r.ok) {
       const L = await r.json(),
         sp = (L.setpieces || []).find((s) => s.id === 'keys_sign');
-      if (sp) spot = { x: sp.x, z: sp.z, heading: sp.heading || 0, temporary: false };
+      if (sp)
+        spot = { x: sp.x, z: sp.z, heading: sp.heading || 0, temporary: false };
     }
   } catch (e) {
     /* not written yet */
@@ -168,7 +174,9 @@ export async function initV2(game) {
           ? RAPIER.ColliderDesc.cylinder(c.hh, c.r)
           : RAPIER.ColliderDesc.cuboid(c.hx, c.hy, c.hz);
       world.createCollider(
-        d.setTranslation(v.x, v.y, v.z).setRotation({ x: q.x, y: q.y, z: q.z, w: q.w }),
+        d
+          .setTranslation(v.x, v.y, v.z)
+          .setRotation({ x: q.x, y: q.y, z: q.z, w: q.w }),
       );
     } catch (e) {
       /* visual only */
@@ -187,7 +195,9 @@ export async function initV2(game) {
   } catch (e) {
     /* */
   }
-  const perches = ks.perches.map((p) => p.clone().applyMatrix4(ks.group.matrixWorld)),
+  const perches = ks.perches.map((p) =>
+      p.clone().applyMatrix4(ks.group.matrixWorld),
+    ),
     local = new THREE.Vector3();
   let loud = 0;
   for (const ev of ['shot', 'gunshot', 'explosion', 'horn'])
@@ -201,7 +211,11 @@ export async function initV2(game) {
     local.copy(P);
     ks.group.worldToLocal(local);
     loud = Math.max(0, loud - dt);
-    ks.update(dt, { night: game.env?.nightFactor ?? 0, playerLocal: local, loud: loud > 0 });
+    ks.update(dt, {
+      night: game.env?.nightFactor ?? 0,
+      playerLocal: local,
+      loud: loud > 0,
+    });
   });
   game.keysSign = {
     group: ks.group,
@@ -213,7 +227,11 @@ export async function initV2(game) {
     heading: spot.heading,
     scatterBirds: (why) => {
       const r = ks.scatterBirds(why);
-      if (r) game.emit('keysSign:birdsScatter', { position: ks.group.position, why });
+      if (r)
+        game.emit('keysSign:birdsScatter', {
+          position: ks.group.position,
+          why,
+        });
       return r;
     },
   };

@@ -43,7 +43,15 @@ G.pickups = {
 game.pickups = G.pickups;
 
 // ---------------- arena
-const SURF = ['concrete', 'brick', 'wood', 'metal', 'glass', 'plastic', 'stucco'];
+const SURF = [
+  'concrete',
+  'brick',
+  'wood',
+  'metal',
+  'glass',
+  'plastic',
+  'stucco',
+];
 const THICK = {
   concrete: 0.2,
   brick: 0.2,
@@ -67,9 +75,14 @@ R.addBox(-16, 0, 6, 4, 1.0, 0.4, 'concrete'); // low wall (vaultable)
 R.addBox(-16, 0, 11, 0.6, 3, 0.6, 'concrete'); // pillar
 R.addBox(-22, 0, 8, 0.4, 2.6, 6, 'brick'); // high wall with free corners
 R.addBox(-12, 0, 9, 1.4, 1.1, 0.12, 'wood'); // thin wooden crate side (penetrable cover)
-const coverCar = game.vehicles.spawn('sedan', { x: -17, y: 0, z: 1 }, Math.PI / 2, {
-  color: 0xb8442c,
-});
+const coverCar = game.vehicles.spawn(
+  'sedan',
+  { x: -17, y: 0, z: 1 },
+  Math.PI / 2,
+  {
+    color: 0xb8442c,
+  },
+);
 // traversal course
 R.addBox(34, 0, 2, 6, 1.05, 0.12, 'wood'); // fence (vault)
 R.addBox(34, 0, 6, 6, 1.9, 0.5, 'concrete'); // wall (mantle)
@@ -101,7 +114,12 @@ for (let i = 0; i < 5; i++)
         seed: 2000 + i * 53,
         outfit: i === 1 ? 'business' : i === 3 ? 'beach' : 'residential',
         job: i === 1 ? 'courier' : null,
-        carry: i === 1 ? ['uniform', 'bag', 'id', 'keys'] : i === 2 ? ['hat', 'keys'] : null,
+        carry:
+          i === 1
+            ? ['uniform', 'bag', 'id', 'keys']
+            : i === 2
+              ? ['hat', 'keys']
+              : null,
       },
     ),
   );
@@ -124,7 +142,8 @@ G.reportCrime = (type, pos) => {
 const weapons = createWeapons(game, G);
 G.weapons = weapons;
 game.gameplayUpdate = (dt) => weapons.update(dt);
-for (const k of ORDER) if (k !== 'fist') game.weapons.give(k, 400, { select: false });
+for (const k of ORDER)
+  if (k !== 'fist') game.weapons.give(k, 400, { select: false });
 game.teleport(0, 0, 0, 0);
 
 // ---------------- V2 modules (same contract as main.js)
@@ -138,7 +157,9 @@ for (const k of Object.keys(v2)) {
   try {
     const m = await v2[k]();
     if (m?.initV2)
-      mods.push(Object.assign({ name: k }, { order: m.order ?? 100, initV2: m.initV2 }));
+      mods.push(
+        Object.assign({ name: k }, { order: m.order ?? 100, initV2: m.initV2 }),
+      );
   } catch (e) {
     console.error('[range] module failed to load', k, e);
     game.v2.failed.push(k);

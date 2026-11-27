@@ -32,7 +32,8 @@ export function createDataProvider(data) {
     const hasPolys = (t.sidewalkPolys || []).length > 0;
     const roads = t.roads.map((r) => ({
       ...r,
-      furniture: (r.sidewalks || !/motorway|trunk|service/.test(r.kind)) && !r.y,
+      furniture:
+        (r.sidewalks || !/motorway|trunk|service/.test(r.kind)) && !r.y,
       sidewalks: hasPolys ? false : r.sidewalks,
     }));
     const sfBy = new Map();
@@ -84,14 +85,24 @@ export function createDataProvider(data) {
       if (!farBy.has(k)) farBy.set(k, []);
       farBy
         .get(k)
-        .push({ id: n + 1, rings: [o], h: bp.h || 6, minH: 0, area: Math.abs(a / 2), cx, cz });
+        .push({
+          id: n + 1,
+          rings: [o],
+          h: bp.h || 6,
+          minH: 0,
+          area: Math.abs(a / 2),
+          cx,
+          cz,
+        });
     });
     for (const e of rg.edges)
       if (e.elevated) {
         const m = e.pts[(e.pts.length / 2) | 0];
         const k = key(Math.floor(m[0] / TS), Math.floor(m[1] / TS));
         if (!farRoads.has(k)) farRoads.set(k, []);
-        farRoads.get(k).push({ pts: e.pts, y: Array.from(e.y), width: e.width });
+        farRoads
+          .get(k)
+          .push({ pts: e.pts, y: Array.from(e.y), width: e.width });
       }
     return {
       source: data.source || 'data.js',
@@ -104,7 +115,10 @@ export function createDataProvider(data) {
         roads: farRoads.get(key(i, j)) || [],
         areas: [],
       }),
-      landPolys: (data.mapLayers.land || []).map((p) => [p.outer, ...(p.holes || [])]),
+      landPolys: (data.mapLayers.land || []).map((p) => [
+        p.outer,
+        ...(p.holes || []),
+      ]),
       nodes: rg.nodes.map((nd) => ({
         id: nd.id,
         x: nd.x,
@@ -121,7 +135,8 @@ export function createDataProvider(data) {
 
   function convertTile(T) {
     const b = T.bounds;
-    const inT = (x, z) => x >= b.minX && x < b.maxX && z >= b.minZ && z < b.maxZ;
+    const inT = (x, z) =>
+      x >= b.minX && x < b.maxX && z >= b.minZ && z < b.maxZ;
     // ---- areas ----
     const areas = [];
     for (const p of T.land) areas.push({ kind: 'land', rings: polyRings(p) });
@@ -184,11 +199,28 @@ export function createDataProvider(data) {
             p0 = atA ? ed.pts[0] : ed.pts[ed.pts.length - 1],
             p1 = atA ? ed.pts[1] : ed.pts[ed.pts.length - 2];
           const L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) || 1;
-          dirs.push([(p1[0] - p0[0]) / L, (p1[1] - p0[1]) / L, ed.width, ed.kind, ed.name]);
+          dirs.push([
+            (p1[0] - p0[0]) / L,
+            (p1[1] - p0[1]) / L,
+            ed.width,
+            ed.kind,
+            ed.name,
+          ]);
         }
-        const signal = P.signal.some((s) => Math.hypot(s.x - n.x, s.z - n.z) < 25);
+        const signal = P.signal.some(
+          (s) => Math.hypot(s.x - n.x, s.z - n.z) < 25,
+        );
         if (n.y > 0.3) continue; // elevated junctions are part of bridge decks
-        nodes.push({ id, x: n.x, z: n.z, y: 0, degree: inc.length, width: w, dirs, signal });
+        nodes.push({
+          id,
+          x: n.x,
+          z: n.z,
+          y: 0,
+          degree: inc.length,
+          width: w,
+          dirs,
+          signal,
+        });
       }
     // ---- buildings (+ attached storefronts) ----
     const sfBy = new Map();
@@ -238,9 +270,16 @@ export function createDataProvider(data) {
       nodes,
       buildings,
       sidewalkPolys: T.sidewalks.map(polyRings),
-      piers: T.piers.map((p) => ({ kind: p.kind, y: p.y, rings: polyRings(p) })),
+      piers: T.piers.map((p) => ({
+        kind: p.kind,
+        y: p.y,
+        rings: polyRings(p),
+      })),
       paths: T.paths,
-      trees: [...P.palm.map((p) => [p.x, p.z, 'palm']), ...P.tree.map((p) => [p.x, p.z, 'tree'])],
+      trees: [
+        ...P.palm.map((p) => [p.x, p.z, 'palm']),
+        ...P.tree.map((p) => [p.x, p.z, 'tree']),
+      ],
       lamps: P.lamp,
       signals: P.signal,
       busStops: P.bus,
@@ -294,22 +333,40 @@ export function createDataProvider(data) {
     if (!farBy.has(k)) farBy.set(k, []);
     farBy
       .get(k)
-      .push({ id: n + 1, rings: [o], h: bp.h || 6, minH: 0, area: Math.abs(a / 2), cx, cz });
+      .push({
+        id: n + 1,
+        rings: [o],
+        h: bp.h || 6,
+        minH: 0,
+        area: Math.abs(a / 2),
+        cx,
+        cz,
+      });
   });
   const farRoads = new Map();
   for (const e of rg.edges)
     if (e.elevated) {
       const m = e.pts[(e.pts.length / 2) | 0];
-      const k = key(Math.floor((m[0] - TO.x) / TS), Math.floor((m[1] - TO.z) / TS));
+      const k = key(
+        Math.floor((m[0] - TO.x) / TS),
+        Math.floor((m[1] - TO.z) / TS),
+      );
       if (!farRoads.has(k)) farRoads.set(k, []);
       farRoads.get(k).push({ pts: e.pts, y: Array.from(e.y), width: e.width });
     }
   return {
     farTile(i, j) {
       const k = key(i, j);
-      return { buildings: farBy.get(k) || [], roads: farRoads.get(k) || [], areas: [] };
+      return {
+        buildings: farBy.get(k) || [],
+        roads: farRoads.get(k) || [],
+        areas: [],
+      };
     },
-    landPolys: (data.mapLayers.land || []).map((p) => [p.outer, ...(p.holes || [])]),
+    landPolys: (data.mapLayers.land || []).map((p) => [
+      p.outer,
+      ...(p.holes || []),
+    ]),
     source: data.source || 'data.js',
     bounds: data.bounds,
     tileSize: TS,

@@ -219,14 +219,16 @@ export function normalizeEntry(entry) {
     throw new Error('registerModel: entry.key (string) is required');
   const cls = entry.class || entry.cls || 'sports';
   const base =
-    CLASS_SPEC[cls] || CLASS_SPEC[cls === 'muscle' || cls === 'compact' ? 'sedan' : 'sports'];
+    CLASS_SPEC[cls] ||
+    CLASS_SPEC[cls === 'muscle' || cls === 'compact' ? 'sedan' : 'sports'];
   const s = { ...base, ...(entry.spec || {}) };
   // vmax arrives in km/h, the physics spec stores m/s
   s.vmax = (entry.spec?.vmaxKmh ?? entry.spec?.vmax ?? base.vmax) / 3.6;
   s.cls = cls;
   s.arch = entry.arch || cls;
   s.label = `${entry.brand || 'Custom'} ${entry.name || entry.key}`;
-  s.palette = entry.palette && entry.palette.length ? entry.palette.slice() : [0x101214];
+  s.palette =
+    entry.palette && entry.palette.length ? entry.palette.slice() : [0x101214];
   s.rimColor ??= 0x1d1f22;
   s.caliper ??= 0xd8261b;
   s.spokes ??= 10;
@@ -263,7 +265,9 @@ export function normalizeEntry(entry) {
 
 export function addExternalModel(entry, builder) {
   if (typeof builder !== 'function')
-    throw new Error('registerModel: builder must be a function (THREE, opts) -> parts');
+    throw new Error(
+      'registerModel: builder must be a function (THREE, opts) -> parts',
+    );
   const n = normalizeEntry(entry);
   externalModels.set(entry.key, { entry, builder, ...n });
   for (const f of modelListeners) {
@@ -369,7 +373,9 @@ export function buildExternalCar(key, color, opts = {}) {
   const given = Array.isArray(r.wheels) ? r.wheels : [];
   order.forEach(([side, front], i) => {
     const w =
-      given.find((g) => (g.side ?? Math.sign(g.x || 1)) === side && !!g.front === front) ||
+      given.find(
+        (g) => (g.side ?? Math.sign(g.x || 1)) === side && !!g.front === front,
+      ) ||
       given[i] ||
       null;
     const steer = new THREE.Group(),
@@ -404,7 +410,9 @@ export function buildExternalCar(key, color, opts = {}) {
   const lightMats = {};
   const lights = r.lights || {};
   for (const k of LIGHT_KEYS)
-    lightMats[k] = fan(lights[k] || (k === 'tailLed' ? lights.brake : null) || []);
+    lightMats[k] = fan(
+      lights[k] || (k === 'tailLed' ? lights.brake : null) || [],
+    );
   const paintMats = Array.isArray(r.paint) ? r.paint : r.paint ? [r.paint] : [];
   const glass = Array.isArray(r.glass) ? r.glass : [];
   const deform = Array.isArray(r.deformable) ? r.deformable : [];
@@ -482,7 +490,10 @@ export function createKindRegistry() {
         if (!v) continue;
         let d = maxDist * 0.999;
         try {
-          d = typeof k.distance === 'function' ? k.distance(v, pos) : distTo(v, pos);
+          d =
+            typeof k.distance === 'function'
+              ? k.distance(v, pos)
+              : distTo(v, pos);
         } catch (e) {
           /* keep default */
         }

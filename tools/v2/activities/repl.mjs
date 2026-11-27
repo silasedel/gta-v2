@@ -8,13 +8,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 const a = process.argv.slice(2),
   o = {};
-for (let i = 0; i < a.length; i++) if (a[i].startsWith('--')) o[a[i].slice(2)] = a[i + 1];
+for (let i = 0; i < a.length; i++)
+  if (a[i].startsWith('--')) o[a[i].slice(2)] = a[i + 1];
 const DIR = o.dir || process.env.ACT_REPL || '/tmp/actrepl';
 fs.mkdirSync(DIR, { recursive: true });
-for (const f of fs.readdirSync(DIR)) fs.rmSync(path.join(DIR, f), { force: true });
+for (const f of fs.readdirSync(DIR))
+  fs.rmSync(path.join(DIR, f), { force: true });
 const URL = 'http://127.0.0.1:5200/?mute' + (o.q || '');
 await withBrowser(
-  { width: +(o.w || 1280), height: +(o.h || 720), maxSeconds: +(o.seconds || 3000) },
+  {
+    width: +(o.w || 1280),
+    height: +(o.h || 720),
+    maxSeconds: +(o.seconds || 3000),
+  },
   async (b) => {
     const boot = async () => {
       await b.goto(URL);
@@ -68,8 +74,14 @@ await withBrowser(
         }
         out.errors = b.errors.slice(seen);
         seen = b.errors.length;
-        fs.writeFileSync(path.join(DIR, `res-${n}.json.tmp`), JSON.stringify(out));
-        fs.renameSync(path.join(DIR, `res-${n}.json.tmp`), path.join(DIR, `res-${n}.json`));
+        fs.writeFileSync(
+          path.join(DIR, `res-${n}.json.tmp`),
+          JSON.stringify(out),
+        );
+        fs.renameSync(
+          path.join(DIR, `res-${n}.json.tmp`),
+          path.join(DIR, `res-${n}.json`),
+        );
       }
     }
   },

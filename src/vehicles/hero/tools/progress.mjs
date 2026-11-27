@@ -3,8 +3,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
-const stateFile = path.join(root, 'src/vehicles/hero/tools/progress.state.json');
+const root = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../../../..',
+);
+const stateFile = path.join(
+  root,
+  'src/vehicles/hero/tools/progress.state.json',
+);
 const out = path.join(root, 'docs/v2/progress/hero-cars.json');
 const CARS = [
   'Green super-SUV (Vireo Colosso)',

@@ -31,6 +31,46 @@ import {
 export const MD = 1.55,
   FD = 2.35,
   FLY = 3.8;
+const SWIM_Y = 0.45;
+
+// The swim platform's steps (furnish.js swimPlatform: one flight each side at x = +-(hw - 0.5), 0.8 m wide, from the
+// transom up to about 1.7 m forward) ran up under the aft deck slab, so nobody could walk from the platform (where the
+// gangway and the swim ladder land) up to the party: the deck gets an open well over the starboard flight. (The port
+// flight stays under the deck: the aft lounge sofa stands over it.) poly: deckPoly, port aft -> fore -> starboard aft.
+function stepWell(hull, poly) {
+  const zT = hull.zStern(SWIM_Y);
+  const hw = hull.halfBeam(zT + 0.4, SWIM_Y + 0.3) * 0.94;
+  const sx = hw - 0.5;
+  const za = poly[poly.length - 1][1];
+  const edge = Math.abs(poly[poly.length - 1][0]) - 0.04;
+  const x0 = -Math.min(edge, sx + 0.45);
+  const x1 = -(sx - 0.45);
+  const zTop = zT + 1.72;
+  const notched = poly.concat([
+    [x0, za],
+    [x0, zTop],
+    [x1, zTop],
+    [x1, za],
+  ]);
+  return { poly: notched, x1, za, zTop };
+}
+
+// A stainless rail along the well's inboard edge (a dancer stands next to it, and stepping back off the deck into the
+// well dropped the player down the stairs): posts, a top rail and a collider, open at the top step.
+function wellRail(ctx, well) {
+  const x = well.x1 + 0.03;
+  const z0 = well.za + 0.05;
+  const z1 = well.zTop - 0.05;
+  const top = MD + 0.95;
+  ctx.lod(1, () => {
+    ctx.rod('ss', [x, top, z0], [x, top, z1], 0.02);
+    ctx.rod('ss', [x, MD + 0.5, z0], [x, MD + 0.5, z1], 0.012);
+    for (const z of [z0, (z0 + z1) / 2, z1]) {
+      ctx.rod('ss', [x, MD, z], [x, top, z], 0.018);
+    }
+  });
+  ctx.solidBox([0.06, 1.0, z1 - z0], [x, MD + 0.5, (z0 + z1) / 2]);
+}
 export const PARTY_YACHT = {
   id: 'midnight_tide',
   name: 'Midnight Tide',
@@ -105,13 +145,15 @@ export const PARTY_YACHT = {
       aftR: 0.15,
       foreLen: 1.6,
     });
+    const well = stepWell(hull, hull.deckPoly(MD, { inset: 0.08, z1: 2.6 }));
     deck(ctx, {
       id: 'main',
       name: 'Main deck',
       y: MD,
-      poly: hull.deckPoly(MD, { inset: 0.08, z1: 2.6 }),
+      poly: well.poly,
       margin: { w: 0.14 },
     });
+    wellRail(ctx, well);
     deck(ctx, {
       id: 'fore',
       name: 'Foredeck',
@@ -121,7 +163,11 @@ export const PARTY_YACHT = {
       margin: { w: 0.14 },
     });
     ctx.lod(1, () =>
-      hull.bulwark(ctx, { deckY: (z) => (z < 2.6 ? MD : FD), capMat: 'teakCap', z0: -9.2 }),
+      hull.bulwark(ctx, {
+        deckY: (z) => (z < 2.6 ? MD : FD),
+        capMat: 'teakCap',
+        z0: -9.2,
+      }),
     );
     hull.bowCap(ctx, { deckY: FD });
     house(ctx, {
@@ -138,7 +184,9 @@ export const PARTY_YACHT = {
       doors: [{ face: 'aft', a: 0, b: 1.0, h: 2.0 }],
     });
     // flybridge over the saloon and most of the aft deck
-    const flyPoly = fullPoly(planHalf({ zAft: -7.4, zFore: 3.3, w: 2.5, aftR: 0.5, foreLen: 1.8 }));
+    const flyPoly = fullPoly(
+      planHalf({ zAft: -7.4, zFore: 3.3, w: 2.5, aftR: 0.5, foreLen: 1.8 }),
+    );
     deck(ctx, {
       id: 'fly',
       name: 'Flybridge',
@@ -148,7 +196,12 @@ export const PARTY_YACHT = {
       margin: { w: 0.12 },
       bottom: 'gel',
     });
-    stairs(ctx, { from: [1.6, MD, -6.95], to: [1.6, FLY, -4.6], w: 0.8, rail: 'left' });
+    stairs(ctx, {
+      from: [1.6, MD, -6.95],
+      to: [1.6, FLY, -4.6],
+      w: 0.8,
+      rail: 'left',
+    });
     ctx.lod(1, () => {
       const pts = [];
       for (const [x, z] of planHalf({
@@ -167,7 +220,13 @@ export const PARTY_YACHT = {
       );
       coaming(
         ctx,
-        planHalf({ zAft: -1, zFore: 3.1, w: 2.4, aftR: 0.01, foreLen: 1.7 }).slice(1, -1),
+        planHalf({
+          zAft: -1,
+          zFore: 3.1,
+          w: 2.4,
+          aftR: 0.01,
+          foreLen: 1.7,
+        }).slice(1, -1),
         { y0: FLY, h: 0.75, cap: 'gel' },
       );
       coaming(
@@ -203,12 +262,14 @@ export const PARTY_YACHT = {
         0.08,
       );
       hardtop(ctx, {
-        poly: fullPoly(planHalf({ zAft: -4.4, zFore: 1.8, w: 2.5, aftR: 0.5, foreLen: 1.2 })),
+        poly: fullPoly(
+          planHalf({ zAft: -4.4, zFore: 1.8, w: 2.5, aftR: 0.5, foreLen: 1.2 }),
+        ),
         y: 6.1,
       });
     });
     // stern: swim platform with steps up to the aft deck (the gangway lands on it)
-    const sp = swimPlatform(ctx, hull, { y: 0.45, len: 1.4, deckY: MD });
+    const sp = swimPlatform(ctx, hull, { y: SWIM_Y, len: 1.4, deckY: MD });
     ctx.meta.swimTop = sp;
     deckCleats(ctx, hull, MD, [-8.6, -4.0], {});
     // aft deck party: bar to starboard, lounge to port aft of the flybridge stairs, DJ table against the saloon, cocktail tables
@@ -220,13 +281,18 @@ export const PARTY_YACHT = {
     table(ctx, [1.05, MD, -8.7], 0, { w: 0.5, l: 1.0, h: 0.45, set: 2 });
     ctx.at([0, MD, -3.95], 0, (c) => {
       // DJ table: decks and a mixer on a black counter
-      c.box('blackGloss', [1.7, 0.95, 0.55], [0, 0.475, 0], { solid: true, tag: 'furniture' });
+      c.box('blackGloss', [1.7, 0.95, 0.55], [0, 0.475, 0], {
+        solid: true,
+        tag: 'furniture',
+      });
       for (const x of [-0.5, 0.5]) {
         c.cyl('black', 0.17, 0.17, 0.03, [x, 0.97, -0.02], { seg: 24 });
         c.cyl('ss', 0.04, 0.04, 0.035, [x, 0.98, -0.02], { seg: 10 });
       }
       c.box('black', [0.32, 0.05, 0.36], [0, 0.97, 0]);
-      c.box('vcEmit', [0.26, 0.004, 0.06], [0, 0.997, 0.08], { color: 0x30c0ff });
+      c.box('vcEmit', [0.26, 0.004, 0.06], [0, 0.997, 0.08], {
+        color: 0x30c0ff,
+      });
     });
     ctx.spot('dj', [0, MD, -3.45], { heading: Math.PI, tags: ['party', 'dj'] });
     stereo(ctx, [0, MD + 1.1, -3.62], Math.PI, [

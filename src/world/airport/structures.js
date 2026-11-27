@@ -58,7 +58,10 @@ async function place(
       cz = ((bb.max.z + bb.min.z) / 2) * scale,
       c = Math.cos(heading),
       sn = Math.sin(heading);
-    const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), heading);
+    const q = new THREE.Quaternion().setFromAxisAngle(
+      new THREE.Vector3(0, 1, 0),
+      heading,
+    );
     try {
       world.createCollider(
         RAPIER.ColliderDesc.cuboid(hx, hy, hz)
@@ -80,14 +83,16 @@ function signTex(text, kind) {
   c.width = 512;
   c.height = 128;
   const g = c.getContext('2d');
-  g.fillStyle = kind === 'loc' ? '#121212' : kind === 'hold' ? '#c3121b' : '#f2c21b';
+  g.fillStyle =
+    kind === 'loc' ? '#121212' : kind === 'hold' ? '#c3121b' : '#f2c21b';
   g.fillRect(0, 0, 512, 128);
   if (kind === 'loc') {
     g.strokeStyle = '#f2c21b';
     g.lineWidth = 8;
     g.strokeRect(10, 10, 492, 108);
   }
-  g.fillStyle = kind === 'loc' ? '#f2c21b' : kind === 'hold' ? '#ffffff' : '#121212';
+  g.fillStyle =
+    kind === 'loc' ? '#f2c21b' : kind === 'hold' ? '#ffffff' : '#121212';
   g.font = 'bold 86px "Arial Narrow", Arial, sans-serif';
   g.textAlign = 'center';
   g.textBaseline = 'middle';
@@ -115,7 +120,14 @@ export async function buildStructures(ap, ctx) {
     );
   // ---- hangars
   for (const h of ap.hangars || [])
-    await place('buildings/' + h.model, h.x, ground(h.x, h.z), h.z, h.heading, C);
+    await place(
+      'buildings/' + h.model,
+      h.x,
+      ground(h.x, h.z),
+      h.z,
+      h.heading,
+      C,
+    );
   // ---- jet bridges
   for (const st of ap.stands || [])
     if (st.jb)
@@ -166,7 +178,10 @@ export async function buildStructures(ap, ctx) {
     const pivot = new THREE.Group();
     pivot.position.y = 6.3;
     g.add(pivot);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.03, 6, 20), poleMat);
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(0.45, 0.03, 6, 20),
+      poleMat,
+    );
     ring.rotation.y = Math.PI / 2;
     pivot.add(ring);
     const cone = new THREE.CylinderGeometry(0.18, 0.45, 3.6, 16, 6, true);
@@ -193,7 +208,13 @@ export async function buildStructures(ap, ctx) {
       RAPIER.ColliderDesc.cylinder(3.25, 0.1).setTranslation(x, y + 3.25, z),
       body,
     );
-    out.socks.push({ pivot, sock, yaw: Math.random() * 6, droop: 0.8, flap: Math.random() * 10 });
+    out.socks.push({
+      pivot,
+      sock,
+      yaw: Math.random() * 6,
+      droop: 0.8,
+      flap: Math.random() * 10,
+    });
   }
   // ---- taxiway signs: location sign (black / yellow) at every taxiway's start, holding-position sign (red) at hold bars
   const signG = new THREE.BoxGeometry(1, 1, 1);
@@ -213,7 +234,14 @@ export async function buildStructures(ap, ctx) {
       emissiveIntensity: 0.05,
       roughness: 0.6,
     });
-    const m = new THREE.Mesh(signG, [legMat, legMat, legMat, legMat, face, face]);
+    const m = new THREE.Mesh(signG, [
+      legMat,
+      legMat,
+      legMat,
+      legMat,
+      face,
+      face,
+    ]);
     m.scale.set(w, 0.9, 0.3);
     m.position.set(x, y + 0.95, z);
     m.rotation.y = heading;
@@ -221,7 +249,11 @@ export async function buildStructures(ap, ctx) {
     group.add(m);
     for (const sx of [-0.35, 0.35]) {
       const l = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.5, 0.08), legMat);
-      l.position.set(x + Math.cos(heading) * sx * w, y + 0.25, z - Math.sin(heading) * sx * w);
+      l.position.set(
+        x + Math.cos(heading) * sx * w,
+        y + 0.25,
+        z - Math.sin(heading) * sx * w,
+      );
       group.add(l);
     }
     out.props.push({ m, face, kind });
@@ -267,10 +299,17 @@ export async function buildStructures(ap, ctx) {
     for (let k = 0; k < n; k++) {
       const x = cx - hx * k * 4.6,
         z = cz - hz * k * 4.6;
-      await place('airport/baggage_cart', x, ground(x, z), z, st.heading + (rnd() - 0.5) * 0.08, {
-        ...C,
-        col: true,
-      });
+      await place(
+        'airport/baggage_cart',
+        x,
+        ground(x, z),
+        z,
+        st.heading + (rnd() - 0.5) * 0.08,
+        {
+          ...C,
+          col: true,
+        },
+      );
     }
     if (big && rnd() < 0.7) {
       const [tx, tz] = P(8, 8);
@@ -303,9 +342,11 @@ export async function buildStructures(ap, ctx) {
       const lift = Math.min(1, ws / 7.5);
       s.flap += dt * (3 + ws);
       s.pivot.rotation.set(0, s.yaw + Math.sin(s.flap) * 0.05 * lift, 0);
-      s.sock.rotation.z = -(1 - lift) * 1.25 + Math.sin(s.flap * 1.7) * 0.04 * lift;
+      s.sock.rotation.z =
+        -(1 - lift) * 1.25 + Math.sin(s.flap * 1.7) * 0.04 * lift;
     }
-    if (sockMat.emissiveIntensity !== night * 0.6) sockMat.emissiveIntensity = night * 0.6;
+    if (sockMat.emissiveIntensity !== night * 0.6)
+      sockMat.emissiveIntensity = night * 0.6;
     for (const p of out.props) p.face.emissiveIntensity = 0.05 + night * 0.9;
     if (cam)
       for (const l of out.lods) {

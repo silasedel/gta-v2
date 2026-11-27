@@ -5,7 +5,15 @@
 //   6 stars   TIDEWALL: a second helicopter, faster SWAT, a statewide bounty
 // Everything is pooled and built once; nothing runs while the wanted level is zero and no unit is left on the map.
 import * as THREE from 'three';
-import { tryCall, sfx, distXZ, rand, inView, hasLOS, groundAt } from '../util.js';
+import {
+  tryCall,
+  sfx,
+  distXZ,
+  rand,
+  inView,
+  hasLOS,
+  groundAt,
+} from '../util.js';
 import { buildPoliceHeli } from './modelsAir.js';
 import { buildSpikeStrip } from './models.js';
 
@@ -74,7 +82,11 @@ export function createResponse(game, G, law, police) {
       s.pan.positionX.value = p.x;
       s.pan.positionY.value = p.y;
       s.pan.positionZ.value = p.z;
-      s.g.gain.setTargetAtTime(h.state === 'gone' ? 0 : 0.9, ctx.currentTime, 0.4);
+      s.g.gain.setTargetAtTime(
+        h.state === 'gone' ? 0 : 0.9,
+        ctx.currentTime,
+        0.4,
+      );
     });
   }
   function stopAudio(h) {
@@ -112,7 +124,14 @@ export function createResponse(game, G, law, police) {
       spotA: 0,
       sees: false,
       name: i ? 'Skywatch 2' : 'Skywatch 1',
-      obs: { o: null, kind: 'heli', dist: 0, perception: 0.8, name: '', callTime: 1.2 },
+      obs: {
+        o: null,
+        kind: 'heli',
+        dist: 0,
+        perception: 0.8,
+        name: '',
+        callTime: 1.2,
+      },
       _susp: 0,
       lostT: 0,
     };
@@ -128,7 +147,11 @@ export function createResponse(game, G, law, police) {
       dz = stn ? stn.z - pp.z : 0,
       l = Math.hypot(dx, dz) || 1;
     const r = 320;
-    h.pos.set(pp.x + (dx / l) * r, groundAt(game, pp.x, pp.z) + HELI_ALT + 20, pp.z + (dz / l) * r);
+    h.pos.set(
+      pp.x + (dx / l) * r,
+      groundAt(game, pp.x, pp.z) + HELI_ALT + 20,
+      pp.z + (dz / l) * r,
+    );
     h.vel.set(0, 0, 0);
     h.state = 'inbound';
     h.t = 0;
@@ -136,7 +159,9 @@ export function createResponse(game, G, law, police) {
     h._susp = 0;
     h.m.group.position.copy(h.pos);
     rotorAudio(h);
-    tryCall('radio', () => law.radio?.say('spotted', { unit: h.name, kind: 'heli' }));
+    tryCall('radio', () =>
+      law.radio?.say('spotted', { unit: h.name, kind: 'heli' }),
+    );
     game.emit?.('police:heli', { on: true, name: h.name });
   }
   function retire(h) {
@@ -149,7 +174,8 @@ export function createResponse(game, G, law, police) {
   function heliTick(dt) {
     const want = wantHelis();
     let flying = 0;
-    for (const h of helis) if (h.state !== 'gone' && h.state !== 'leave') flying++;
+    for (const h of helis)
+      if (h.state !== 'gone' && h.state !== 'leave') flying++;
     if (want > flying) {
       heliDelay -= dt;
       if (heliDelay <= 0) {
@@ -186,7 +212,10 @@ export function createResponse(game, G, law, police) {
         cz = S.search.center.z;
         R = Math.min(140, S.search.radius * 0.45);
       }
-      h.orbitA += dt * (R > 0 ? (HELI_SPEED * 0.35) / Math.max(30, R) : 0) * (h.i ? -1 : 1);
+      h.orbitA +=
+        dt *
+        (R > 0 ? (HELI_SPEED * 0.35) / Math.max(30, R) : 0) *
+        (h.i ? -1 : 1);
       _v.set(
         cx + Math.sin(h.orbitA) * R,
         Math.max(gy, groundAt(game, cx, cz)) + HELI_ALT + h.i * 8,
@@ -211,7 +240,10 @@ export function createResponse(game, G, law, police) {
       g.position.copy(h.pos);
       // nose into the motion, bank into turns
       const sp = Math.hypot(h.vel.x, h.vel.z),
-        yaw = sp > 2 ? Math.atan2(h.vel.x, h.vel.z) : Math.atan2(pp.x - h.pos.x, pp.z - h.pos.z);
+        yaw =
+          sp > 2
+            ? Math.atan2(h.vel.x, h.vel.z)
+            : Math.atan2(pp.x - h.pos.x, pp.z - h.pos.z);
       let dy = yaw - g.rotation.y;
       dy = Math.atan2(Math.sin(dy), Math.cos(dy));
       g.rotation.y += dy * Math.min(1, dt * 1.5);
@@ -240,7 +272,11 @@ export function createResponse(game, G, law, police) {
           h.spotA += dt * 0.55;
           const c = S.search?.center || S.lastKnown,
             rr = Math.min(70, (S.search?.radius || 60) * 0.35);
-          _aim.set(c.x + Math.sin(h.spotA * 1.3) * rr, 0, c.z + Math.cos(h.spotA) * rr);
+          _aim.set(
+            c.x + Math.sin(h.spotA * 1.3) * rr,
+            0,
+            c.z + Math.cos(h.spotA) * rr,
+          );
           _aim.y = groundAt(game, _aim.x, _aim.z);
         }
         if (!h.spotOn) {
@@ -255,12 +291,23 @@ export function createResponse(game, G, law, police) {
         h.spotOn = false;
       }
       // marksman from four stars
-      if (S.level >= 4 && h.sees && S.seen && h.state === 'on' && !police.arrest?.holdFire?.()) {
+      if (
+        S.level >= 4 &&
+        h.sees &&
+        S.seen &&
+        h.state === 'on' &&
+        !police.arrest?.holdFire?.()
+      ) {
         h.fireCd -= dt;
         if (h.fireCd <= 0) {
           h.fireCd = rand(2.2, 3.6);
           tryCall('heli shot', () =>
-            police.copShoot?.({ aim: 0.55, gunKey: 'rifle' }, _tgt.clone(), hd * 0.5, _eye.clone()),
+            police.copShoot?.(
+              { aim: 0.55, gunKey: 'rifle' },
+              _tgt.clone(),
+              hd * 0.5,
+              _eye.clone(),
+            ),
           );
         }
       }
@@ -326,7 +373,12 @@ export function createResponse(game, G, law, police) {
   const flats = new Set();
   function blowTires(v, s) {
     if (!v.tires)
-      v.tires = [0, 1, 2, 3].map(() => ({ wear: 0, pressure: 1, flat: false, blown: false }));
+      v.tires = [0, 1, 2, 3].map(() => ({
+        wear: 0,
+        pressure: 1,
+        flat: false,
+        blown: false,
+      }));
     let n = 0;
     for (let i = 0; i < 4; i++)
       if (!v.tires[i].blown && Math.random() < (i < 2 ? 0.9 : 0.7)) {
@@ -341,7 +393,8 @@ export function createResponse(game, G, law, police) {
     flats.add(v);
     sfx(game, 'backfire', v.body.translation(), 1);
     sfx(game, 'glass', v.body.translation(), 0.4);
-    if (v.playerDriven) law.notify?.('Tires blown! The car will not get far.', 2600);
+    if (v.playerDriven)
+      law.notify?.('Tires blown! The car will not get far.', 2600);
     void s;
   }
   const _imp = { x: 0, y: 0, z: 0 };
@@ -396,7 +449,10 @@ export function createResponse(game, G, law, police) {
       if (sp > 6 && Math.random() < dt * 14) {
         const t = v.body.translation();
         tryCall('sparks', () =>
-          game.fx?.sparks?.(new THREE.Vector3(t.x, t.y - 0.3, t.z), new THREE.Vector3(0, 1, 0)),
+          game.fx?.sparks?.(
+            new THREE.Vector3(t.x, t.y - 0.3, t.z),
+            new THREE.Vector3(0, 1, 0),
+          ),
         );
       }
     }

@@ -14,7 +14,12 @@ function attrKey(g) {
   return (
     Object.keys(g.attributes)
       .sort()
-      .map((k) => k + g.attributes[k].itemSize + (g.attributes[k].normalized ? 'n' : ''))
+      .map(
+        (k) =>
+          k +
+          g.attributes[k].itemSize +
+          (g.attributes[k].normalized ? 'n' : ''),
+      )
       .join(',') +
     (g.index ? 'I' : 'N') +
     (g.morphAttributes && Object.keys(g.morphAttributes).length ? 'M' : '')
@@ -80,7 +85,17 @@ export function staticBatch(root, opts = {}) {
     for (const c of b.items) {
       const g = c.geometry.clone();
       for (const k of Object.keys(g.attributes))
-        if (!['position', 'normal', 'uv', 'uv1', 'uv2', 'color', 'tangent'].includes(k))
+        if (
+          ![
+            'position',
+            'normal',
+            'uv',
+            'uv1',
+            'uv2',
+            'color',
+            'tangent',
+          ].includes(k)
+        )
           g.deleteAttribute(k);
       m.multiplyMatrices(inv, c.matrixWorld);
       g.applyMatrix4(m);
@@ -117,7 +132,11 @@ export function staticBatch(root, opts = {}) {
   const prune = (o) => {
     for (const c of [...o.children]) {
       prune(c);
-      if ((c.isGroup || c.type === 'Object3D') && c.children.length === 0 && !c.userData.keep)
+      if (
+        (c.isGroup || c.type === 'Object3D') &&
+        c.children.length === 0 &&
+        !c.userData.keep
+      )
         o.remove(c);
     }
   };

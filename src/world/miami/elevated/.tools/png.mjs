@@ -16,7 +16,8 @@ export class Canvas {
   }
   dot(x, y, r, c) {
     for (let i = -r; i <= r; i++)
-      for (let j = -r; j <= r; j++) if (i * i + j * j <= r * r) this.px(x + i, y + j, c);
+      for (let j = -r; j <= r; j++)
+        if (i * i + j * j <= r * r) this.px(x + i, y + j, c);
   }
   line(x0, y0, x1, y1, c, r = 0) {
     const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0)));

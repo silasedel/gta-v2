@@ -1,0 +1,143 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Jiggle demo</title>
+<style>html,body{margin:0;overflow:hidden;background:#000}</style></head><body>
+<script type="module">
+// Secondary-motion demo stage (tools/v2/player/jiggle-demo.mjs): the user's people on the game rig, stepped at a
+// fixed timestep by the capture script (window.step(dt)), each one scripted through walk, run, jump and a hit.
+// jiggle_demo.html?ids=p30,p96[&jiggle=0]
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { loadPerson, personMaterial, hiRes } from './lib.js';
+import { createNpc } from '../arch/character.js';
+import { npcJiggleStats } from './jiggle.js';
+import { measureSoft, clothingFactors, softFactors } from './softFactors.js';
+
+const q = new URLSearchParams(location.search);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xa9c3d6);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.45;
+scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x8a7a66, 0.7));
+const sun = new THREE.DirectionalLight(0xfff1dc, 2.6);
+sun.position.set(4, 7, 5);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 6, bottom: -2, near: 0.5, far: 40 });
+scene.add(sun);
+scene.add(sun.target);
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(400, 400),
+  new THREE.MeshStandardMaterial({ color: 0x8d877d, roughness: 0.9 }),
+);
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.05, 300);
+const game = { THREE, scene, camera, renderer, clock: { elapsed: 0 } };
+
+const ids = (q.get('ids') || 'p30,p96').split(',');
+const bases = await Promise.all(ids.map((id) => loadPerson(id)));
+await Promise.all(bases.map((b) => hiRes(b, 1)));
+const people = bases.map((base, i) => {
+  const c = createNpc(game, { base, seed: 11 + i * 31, vary: 0, personMaterial, tint: 0, scale: 1 });
+  c.root.position.set(0, 0, i * 1.05);
+  c.root.rotation.y = Math.PI / 2; // facing +X (walking direction)
+  scene.add(c.root);
+  return { c, anim: { speed: 0, grounded: true }, y: 0, vy: 0 };
+});
+
+// scripted moves: window.act(kind) for everyone at once ('idle', 'walk', 'run', 'jump', 'hit')
+let mode = 'idle';
+window.act = (kind) => {
+  mode = kind;
+  for (const p of people) {
+    if (kind === 'jump') {
+      p.vy = 3.6;
+      p.anim.jumping = true;
+    }
+    if (kind === 'hit') p.anim.hit = true;
+    if (kind === 'drop') {
+      // stepped off a 0.5 m ledge: falls from rest
+      p.y = 0.5;
+      p.vy = 0;
+      p.anim.jumping = true;
+    }
+  }
+  return true;
+};
+const SPEED = { idle: 0, walk: 1.35, run: 3.4, drop: 0.6 };
+let speed = 0;
+// camera: side or three-quarter, full body, following the group at a game-camera distance
+window.view = 'side';
+window.step = (dt) => {
+  game.clock.elapsed += dt;
+  const want = SPEED[mode] ?? speed;
+  speed += (want - speed) * Math.min(1, dt * 4);
+  for (const p of people) {
+    p.c.root.position.x += speed * dt;
+    if (p.vy || p.y > 0) {
+      p.vy -= 9.8 * dt;
+      p.y = Math.max(0, p.y + p.vy * dt);
+      if (p.y === 0 && p.vy < 0) {
+        p.vy = 0;
+        p.anim.jumping = false;
+      }
+    }
+    p.c.root.position.y = p.y;
+    p.anim.speed = speed;
+    p.anim.grounded = p.y === 0;
+    p.c.update(dt, p.anim);
+    p.anim.hit = false;
+  }
+  const mid = people[0].c.root.position.x;
+  const zc = (people.length - 1) * 0.525;
+  if (window.view === 'side') camera.position.set(mid, 1.25, zc + 6.2);
+  else if (window.view === 'front') camera.position.set(mid + 4.2, 1.3, zc + 0.6);
+  else if (window.view === 'back') camera.position.set(mid - 4.2, 1.3, zc + 0.6);
+  else camera.position.set(mid + 3.6, 1.55, zc + 5.0);
+  camera.lookAt(mid, 0.95, zc);
+  sun.position.set(mid + 4, 7, 5);
+  sun.target.position.set(mid, 0, zc);
+  renderer.render(scene, camera);
+  return true;
+};
+window.frame = (w = 640, label = '') => {
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = Math.round((w * renderer.domElement.height) / renderer.domElement.width);
+  const g = c.getContext('2d');
+  g.drawImage(renderer.domElement, 0, 0, c.width, c.height);
+  if (label) {
+    g.font = Math.round(w / 45) + 'px sans-serif';
+    g.fillStyle = 'rgba(0,0,0,.55)';
+    g.fillRect(16, 16, g.measureText(label).width + 20, w / 45 + 16);
+    g.fillStyle = '#fff';
+    g.fillText(label, 26, 16 + w / 45 + 4);
+  }
+  return c.toDataURL('image/jpeg', 0.9);
+};
+window.jig = () => npcJiggleStats();
+// per-woman factors as the game computes them (size measured on the full-detail body at rest)
+window.factors = () =>
+  bases.map((b) => {
+    const m = Object.values(b.meshes).find((x) => x.isSkinnedMesh && /LOD0_body/.test(x.name));
+    m.updateWorldMatrix(true, false);
+    const pos = m.geometry.attributes.position;
+    const P = new Float32Array(pos.count * 3);
+    const v = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
+      P.set([v.x, v.y, v.z], i * 3);
+    }
+    const size = measureSoft(P, pos.count);
+    const cloth = clothingFactors(b.meta);
+    return { id: b.id, size, cloth, f: cloth && softFactors(cloth, size) };
+  });
+for (let i = 0; i < 30; i++) window.step(1 / 30);
+window.ready = true;
+</script></body></html>

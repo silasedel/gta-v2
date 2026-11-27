@@ -11,12 +11,18 @@
 import * as THREE from 'three';
 
 const BASE = '/assets/models/street/var/';
-const OFF = typeof location !== 'undefined' && /[?&]propvar=0/.test(location.search);
+const OFF =
+  typeof location !== 'undefined' && /[?&]propvar=0/.test(location.search);
 
 export function isVariantMaterial(m) {
   return !!(m && m.userData && m.userData.varN);
 }
-export function variantColor(layer, bright = 1, fade = 0, out = new THREE.Color()) {
+export function variantColor(
+  layer,
+  bright = 1,
+  fade = 0,
+  out = new THREE.Color(),
+) {
   return out.setRGB(layer, bright, fade, THREE.LinearSRGBColorSpace);
 }
 
@@ -30,7 +36,10 @@ async function loadArray(url, size, n) {
   const cv =
     typeof OffscreenCanvas !== 'undefined'
       ? new OffscreenCanvas(size, H)
-      : Object.assign(document.createElement('canvas'), { width: size, height: H });
+      : Object.assign(document.createElement('canvas'), {
+          width: size,
+          height: H,
+        });
   const cx = cv.getContext('2d', { willReadFrequently: true });
   cx.drawImage(bmp, 0, 0, size, H);
   bmp.close?.();
@@ -92,7 +101,12 @@ function patch(m, tex, n) {
 }
 
 export async function loadVariants(parts) {
-  if (OFF || typeof fetch === 'undefined' || typeof createImageBitmap === 'undefined') return {};
+  if (
+    OFF ||
+    typeof fetch === 'undefined' ||
+    typeof createImageBitmap === 'undefined'
+  )
+    return {};
   let man = null;
   try {
     man = await (await fetch(BASE + 'variants.json')).json();
@@ -106,7 +120,9 @@ export async function loadVariants(parts) {
       const part = v.glb.replace(/\.glb$/, ''),
         P = parts[part];
       if (!P) return;
-      const q = P.find((p) => p.material && p.material.name === v.mat && p.material.map);
+      const q = P.find(
+        (p) => p.material && p.material.name === v.mat && p.material.map,
+      );
       if (!q) return;
       try {
         const tex = await loadArray(BASE + set + '.jpg', v.size, v.n);

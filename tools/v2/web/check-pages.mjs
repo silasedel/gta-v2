@@ -15,7 +15,10 @@ for (let i = 0; i < a.length; i++)
     const k = a[i].slice(2);
     o[k] = a[i + 1] && !a[i + 1].startsWith('--') ? a[++i] : true;
   }
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+const ROOT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../../..',
+);
 const DIR = path.resolve(ROOT, o.dir || '../pages-gta6');
 const PORT = +(o.port || 5207);
 const SET = o.set || 'pages-check';
@@ -64,9 +67,13 @@ for (let i = 0; i < 100 && !srvOut.includes('pages-serve:'); i++)
 let fail = 0;
 // 1. MIME types of one file per format (the Pages types; real Pages comes from the same mime-db list)
 for (const [ext, want] of Object.entries(MIME_WANT)) {
-  const f = spawnSync('find', [DIR, '-name', '*.' + ext, '-type', 'f', '-print', '-quit'], {
-    encoding: 'utf8',
-  }).stdout.trim();
+  const f = spawnSync(
+    'find',
+    [DIR, '-name', '*.' + ext, '-type', 'f', '-print', '-quit'],
+    {
+      encoding: 'utf8',
+    },
+  ).stdout.trim();
   if (!f) {
     console.log(`  mime .${ext}: no file in the build`);
     continue;
@@ -78,7 +85,9 @@ for (const [ext, want] of Object.entries(MIME_WANT)) {
   const got = r.headers.get('content-type') || '';
   const ok = r.status === 200 && got.startsWith(want);
   if (!ok) fail++;
-  console.log(`  mime .${ext}: ${r.status} ${got} ${ok ? 'ok' : 'WANT ' + want}`);
+  console.log(
+    `  mime .${ext}: ${r.status} ${got} ${ok ? 'ok' : 'WANT ' + want}`,
+  );
 }
 // 2. boot like a player
 const args = [
@@ -101,9 +110,14 @@ try {
   /* none */
 }
 const rep = JSON.parse(
-  fs.readFileSync(path.join(ROOT, `docs/v2/reports/web-boot-${SET}.json`), 'utf8'),
+  fs.readFileSync(
+    path.join(ROOT, `docs/v2/reports/web-boot-${SET}.json`),
+    'utf8',
+  ),
 );
-const errs = rep.visits.flatMap((v) => v.consoleErrors.map((e) => v.label + ': ' + e));
+const errs = rep.visits.flatMap((v) =>
+  v.consoleErrors.map((e) => v.label + ': ' + e),
+);
 console.log(
   `\nserver 404s: ${misses.length} (case mismatches: ${misses.filter((m) => m.why === 'case').length})`,
 );

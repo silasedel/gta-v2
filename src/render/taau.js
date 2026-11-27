@@ -122,7 +122,10 @@ export function createTaau(THREE) {
     minFilter: THREE.LinearFilter,
     magFilter: THREE.LinearFilter,
   };
-  const hist = [new THREE.WebGLRenderTarget(4, 4, opts), new THREE.WebGLRenderTarget(4, 4, opts)];
+  const hist = [
+    new THREE.WebGLRenderTarget(4, 4, opts),
+    new THREE.WebGLRenderTarget(4, 4, opts),
+  ];
   let flip = 0,
     reset = true;
   return {

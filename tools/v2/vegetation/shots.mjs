@@ -22,13 +22,21 @@ const CAMS = {},
   SET = o.set || 'v',
   rep = { set: SET, when: new Date().toISOString(), runs: {} };
 await withBrowser(
-  { width: +(o.w || 1600), height: +(o.h || 900), maxSeconds: +(o.max || 1500) },
+  {
+    width: +(o.w || 1600),
+    height: +(o.h || 900),
+    maxSeconds: +(o.max || 1500),
+  },
   async (b) => {
     for (const [tag, q] of [['', o.q || ''], ...(o.ab ? [['B', o.ab]] : [])]) {
       await b.goto('http://127.0.0.1:5200/?mute' + q);
       const T0 = Date.now(),
-        lg = (m) => console.log(`[${Math.round((Date.now() - T0) / 1000)}s] ${m}`);
-      await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+        lg = (m) =>
+          console.log(`[${Math.round((Date.now() - T0) / 1000)}s] ${m}`);
+      await b.waitFor(
+        GAME_READY + " && typeof game.teleport === 'function'",
+        480,
+      );
       lg('ready');
       await startGame(b);
       lg('started');
@@ -55,7 +63,9 @@ await withBrowser(
           console.log(
             id,
             'eval',
-            JSON.stringify(await b.eval(s.eval).catch((e) => String(e).slice(0, 300))),
+            JSON.stringify(
+              await b.eval(s.eval).catch((e) => String(e).slice(0, 300)),
+            ),
           );
         lg(id + ' teleported');
         let it = 0;
@@ -89,7 +99,9 @@ await withBrowser(
         await b.screenshot(f);
         if (o.audit) {
           const au = await b
-            .eval(`JSON.stringify(game.vegetation?.audit?.(${s.at[0]}, ${s.at[1]}, 220) || null)`)
+            .eval(
+              `JSON.stringify(game.vegetation?.audit?.(${s.at[0]}, ${s.at[1]}, 220) || null)`,
+            )
             .catch((e) => String(e));
           perf.audit = au;
           console.log(tag || 'A', id, 'audit', au);

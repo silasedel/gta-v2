@@ -28,9 +28,14 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 238 }, async (b) => {
   };
   await b.goto('http://127.0.0.1:5200/?mute');
   await b.waitFor(GAME_READY, 170);
-  await b.eval(`dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter', key: 'Enter' })); 1`);
+  await b.eval(
+    `dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter', key: 'Enter' })); 1`,
+  );
   await wait(2);
-  log('boot', await E(`return { life: !!game.people?.life, failed: game.v2?.failed };`));
+  log(
+    'boot',
+    await E(`return { life: !!game.people?.life, failed: game.v2?.failed };`),
+  );
   const frames = `const ts = []; let last = performance.now(); await new Promise((res) => { const f = () => { const t = performance.now(); ts.push(t - last); last = t; if (ts.length < 300) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); });
     const s = ts.slice(5).sort((a, b) => a - b); const avg = s.reduce((a, b) => a + b, 0) / s.length; const p99 = s[Math.floor(s.length * 0.99)];
     return { fps: +(1000 / avg).toFixed(1), low1: +(1000 / p99).toFixed(1), worstMs: +s[s.length - 1].toFixed(1), over33: s.filter((x) => x > 33).length };`;
@@ -38,7 +43,8 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 238 }, async (b) => {
     for (let k = 0; k < 3; k++) {
       try {
         await b.waitFor(
-          GAME_READY + ' && window.game && game.people && game.people.life && game.peds',
+          GAME_READY +
+            ' && window.game && game.people && game.people.life && game.peds',
           90,
         );
         return;

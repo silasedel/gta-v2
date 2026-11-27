@@ -17,7 +17,12 @@ import {
 } from './catalog.js';
 import { carPaint } from './model/materials.js';
 import { wheelStyleIds } from './model/wheels.js';
-import { plateMaterial, accessoryMesh, dashItemsMesh, STICKER_COUNT } from './model/extras.js';
+import {
+  plateMaterial,
+  accessoryMesh,
+  dashItemsMesh,
+  STICKER_COUNT,
+} from './model/extras.js';
 import { buildBodyGeo, MODELSENGINE } from './model/body/body.js';
 import {
   trimMaterial,
@@ -26,10 +31,23 @@ import {
   lampMaterial,
   SHEET,
 } from './model/body/mats.js';
-import { wheelGeometry, wheelMat, wheelSet, syncWheelSet } from './model/body/wheel.js';
+import {
+  wheelGeometry,
+  wheelMat,
+  wheelSet,
+  syncWheelSet,
+} from './model/body/wheel.js';
 import { dentMesh } from './damage.js';
 import { getBrand, logoCanvas } from '../design/index.js';
-export { CAR_TYPES, MODELS, CLASSES, ALL_KEYS, rollVariant, rollLook, lookSignature };
+export {
+  CAR_TYPES,
+  MODELS,
+  CLASSES,
+  ALL_KEYS,
+  rollVariant,
+  rollLook,
+  lookSignature,
+};
 
 for (const k in MODELS) MODELSENGINE.set(k, MODELS[k].engine);
 export function brokenGlassMat() {
@@ -57,7 +75,11 @@ function badgeArt(brandName) {
     if (brand) {
       let src = null;
       try {
-        src = logoCanvas(brand, 128, { pad: 0.06, variant: 'mark', mono: '#dfe3e7' });
+        src = logoCanvas(brand, 128, {
+          pad: 0.06,
+          variant: 'mark',
+          mono: '#dfe3e7',
+        });
       } catch (e) {
         src = null;
       }
@@ -144,7 +166,12 @@ function decalSheet(look, info) {
     c.drawImage(l, ...SHEET.letter);
   }
   c.fillStyle = '#ffffff';
-  c.fillRect(SHEET.white[0] - 4, SHEET.white[1] - 4, SHEET.white[2] + 8, SHEET.white[3] + 8);
+  c.fillRect(
+    SHEET.white[0] - 4,
+    SHEET.white[1] - 4,
+    SHEET.white[2] + 8,
+    SHEET.white[3] + 8,
+  );
   const tx = new THREE.CanvasTexture(cv);
   tx.colorSpace = THREE.SRGBColorSpace;
   tx.anisotropy = 4;
@@ -341,7 +368,12 @@ export function buildCar(typeKey, lookOrColor, opts = {}) {
   root.add(shell);
   // paint: clear coat with flake, wear, two-tone (lower split or roof + pillars)
   const wear = { dirt: 0, rust: 0, fade: 0, seed: 0, ...(look.wear || {}) };
-  const shape = { dirtTop: t.belt + 0.05, halfL: t.L / 2, halfWb: t.wb / 2, r: t.r };
+  const shape = {
+    dirtTop: t.belt + 0.05,
+    halfL: t.L / 2,
+    halfWb: t.wb / 2,
+    r: t.r,
+  };
   const finish = look.finish || (t.taxi || t.heavy ? 'gloss' : 'metallic');
   let patch = null;
   if (wear.patch) {
@@ -383,11 +415,24 @@ export function buildCar(typeKey, lookOrColor, opts = {}) {
   }
   const tt =
     look.twoTone && look.twoTone.y != null
-      ? { color: look.twoTone.color, y: t.yb + (t.belt - t.yb) * look.twoTone.y }
+      ? {
+          color: look.twoTone.color,
+          y: t.yb + (t.belt - t.yb) * look.twoTone.y,
+        }
       : null;
-  const roofColor = t.police === 'bar' && !t.box ? 0xf2f2f2 : (look.twoTone?.roof ?? null);
-  const roofTone = roofColor != null ? { color: roofColor, y: t.belt + 0.07 } : null;
-  const paint = carPaint({ color: look.color, finish, wear, shape, twoTone: tt, patch, roofTone });
+  const roofColor =
+    t.police === 'bar' && !t.box ? 0xf2f2f2 : (look.twoTone?.roof ?? null);
+  const roofTone =
+    roofColor != null ? { color: roofColor, y: t.belt + 0.07 } : null;
+  const paint = carPaint({
+    color: look.color,
+    finish,
+    wear,
+    shape,
+    twoTone: tt,
+    patch,
+    roofTone,
+  });
   const paintMats = [paint];
   const glass = glassMaterial(look.tint ?? 1);
   const trim = trimMaterial();
@@ -405,7 +450,11 @@ export function buildCar(typeKey, lookOrColor, opts = {}) {
   }
   // wheels
   const wl = look.wheel || {};
-  let style = wheelStyleIds.includes(wl.style) ? wl.style : t.heavy ? 'truck8' : 'star5';
+  let style = wheelStyleIds.includes(wl.style)
+    ? wl.style
+    : t.heavy
+      ? 'truck8'
+      : 'star5';
   const hubcapMissing = (look.missing || []).length && style === 'hubcap';
   if (hubcapMissing) style = 'steel';
   const tireKind = t.offroad
@@ -416,8 +465,16 @@ export function buildCar(typeKey, lookOrColor, opts = {}) {
         ? 'sport'
         : 'road';
   const caliper =
-    t.cls === 'super' || t.cls === 'sports' || kit === 'sport' ? (t.caliper ?? 0xd8261b) : null;
-  const wg = wheelGeometry({ r: t.r, tw: t.tw, style, tire: tireKind, caliper });
+    t.cls === 'super' || t.cls === 'sports' || kit === 'sport'
+      ? (t.caliper ?? 0xd8261b)
+      : null;
+  const wg = wheelGeometry({
+    r: t.r,
+    tw: t.tw,
+    style,
+    tire: tireKind,
+    caliper,
+  });
   const rimFinish = hubcapMissing
     ? 'steel'
     : wl.finish === 'chrome'
@@ -506,7 +563,12 @@ export function buildCar(typeKey, lookOrColor, opts = {}) {
   }
   // pre-existing dents (real vertex deformation; clones the paint geometry for this car only)
   for (const d of look.dents || [])
-    dentMesh(paint0, { x: d.x, y: d.y, z: d.z, cy: t.belt * 0.7 }, d.depth, d.radius);
+    dentMesh(
+      paint0,
+      { x: d.x, y: d.y, z: d.z, cy: t.belt * 0.7 },
+      d.depth,
+      d.radius,
+    );
   // accessories and dash clutter (only on cars that roll them; shared vertex-color material)
   if (look.accessories?.length) {
     const am = accessoryMesh(look.accessories, t, A, typeKey);
@@ -533,7 +595,11 @@ export function buildCar(typeKey, lookOrColor, opts = {}) {
       let mx = 0;
       for (let i = 0; i < a.length; i += 3) {
         const y = a[i + 1];
-        if (Math.abs(a[i + 2] - wz) < t.r * 0.55 && y > D.wcy && y < D.wcy + D.Ra + 0.2)
+        if (
+          Math.abs(a[i + 2] - wz) < t.r * 0.55 &&
+          y > D.wcy &&
+          y < D.wcy + D.Ra + 0.2
+        )
           mx = Math.max(mx, Math.abs(a[i]));
       }
       if (mx > 0.3) wheelX[k] = mx - t.tw / 2 - 0.025;
@@ -544,7 +610,13 @@ export function buildCar(typeKey, lookOrColor, opts = {}) {
     for (let i = 0; i < a.length; i += 3) {
       const dz = a[i + 2] - wz,
         y = a[i + 1];
-      if (dz < 0 || dz >= t.r * 1.2 || y < D.wcy - 0.05 || y > D.wcy + D.Ra + 0.1) continue;
+      if (
+        dz < 0 ||
+        dz >= t.r * 1.2 ||
+        y < D.wcy - 0.05 ||
+        y > D.wcy + D.Ra + 0.1
+      )
+        continue;
       const b = Math.min(23, ((dz / (t.r * 1.2)) * 24) | 0);
       bins[b] = Math.max(bins[b], Math.abs(a[i]));
     }
@@ -571,7 +643,8 @@ export function buildCar(typeKey, lookOrColor, opts = {}) {
     const steer = new THREE.Group(),
       spin = new THREE.Group();
     steer.add(spin);
-    const x = side * Math.min(t.W / 2 - t.tw / 2 - 0.03, front ? wheelX.F : wheelX.R),
+    const x =
+        side * Math.min(t.W / 2 - t.tw / 2 - 0.03, front ? wheelX.F : wheelX.R),
       z = front ? t.wb / 2 : -t.wb / 2;
     steer.position.set(x, restY, z);
     root.add(steer);
@@ -648,12 +721,19 @@ export function buildCar(typeKey, lookOrColor, opts = {}) {
 
 // ---------------------------------------------------------------- GPU residency (unchanged contract)
 const residency = new Map();
-const gpuStats = { acquires: 0, releases: 0, evictions: 0, geosFreed: 0, ownFreed: 0 };
+const gpuStats = {
+  acquires: 0,
+  releases: 0,
+  evictions: 0,
+  geosFreed: 0,
+  ownFreed: 0,
+};
 function bodyGeos(key, kit) {
   const out = [];
   for (const l of [0, 1, 2]) {
     const r = buildBodyGeo(CAR_TYPES[key], key, kit, l);
-    for (const k of ['paint', 'trim', 'glass', 'lamp']) if (r[k]) out.push(r[k]);
+    for (const k of ['paint', 'trim', 'glass', 'lamp'])
+      if (r[k]) out.push(r[k]);
   }
   return out;
 }
@@ -690,7 +770,8 @@ export function evictIdleModels(idleMs = 30000, max = 2) {
   const now = performance.now();
   let n = 0;
   for (const e of residency.values()) {
-    if (e.refs || !e.resident || !e.idleSince || now - e.idleSince < idleMs) continue;
+    if (e.refs || !e.resident || !e.idleSince || now - e.idleSince < idleMs)
+      continue;
     for (const g of e.geos) g.dispose();
     e.resident = false;
     gpuStats.evictions++;

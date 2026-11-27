@@ -127,7 +127,8 @@ export function createGladesWater(game, opts = {}) {
         if (e) {
           const d = e[0] - e[1];
           y = e[0];
-          a = ss(-0.01, 0.09, d) * (0.42 + 0.4 * e[2] + 0.12 * ss(0.05, 0.2, d));
+          a =
+            ss(-0.01, 0.09, d) * (0.42 + 0.4 * e[2] + 0.12 * ss(0.05, 0.2, d));
           if (a > 0.01) any = true;
         } // r7b: gentler edge ramp (no hard dark outlines)
         else {
@@ -156,7 +157,10 @@ export function createGladesWater(game, opts = {}) {
           b = a + 1,
           c = a + n,
           d = c + 1;
-        if (col[a * 4 + 3] + col[b * 4 + 3] + col[c * 4 + 3] + col[d * 4 + 3] > 0.02)
+        if (
+          col[a * 4 + 3] + col[b * 4 + 3] + col[c * 4 + 3] + col[d * 4 + 3] >
+          0.02
+        )
           idx.push(a, c, b, b, c, d);
       }
     const g = new THREE.BufferGeometry();

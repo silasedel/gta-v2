@@ -1,21 +1,22 @@
 // Intro v2, step 3a (storyboard panel 5, PAYDAY LOAN ROBBERY), the flashback Mari tells the counselor: dusk on 21st St,
-// Miami Beach. Cutscene: she comes out of Cafe Colada and looks across at Sunshine Payday Loans. Playable: walk in,
-// aim the gun at the cashier behind the glass, threaten him, take the bag he pushes through the tray, break free when a
-// customer grabs her (mash Space), run out as the police pull up. Then intro2.escape.
+// Miami Beach. Cutscene: she comes out of Cafe Colada and looks across at MoneyShift Payday Loans. Playable: walk in,
+// aim the gun at the cashier behind the glass: he puts his hands up and passes the cash through the deal tray, stack by
+// stack, while she keeps him covered; E takes each stack (lib/robberyCash.js). Then a customer grabs her (mash Space),
+// she runs out as the police pull up. Then intro2.escape.
 // The shop interior is the V2 store type 'payday' (src/world/interiors/types/payday.js), streamed in and out like every
 // interior; the cafe is types/robberyCafe.js. Shared bits: ./lib/intro2Robbery.js.
 import { defineMission } from '../runner.js';
 import { pill } from '../../activities/common.js';
 import { findStore, storePoint, SHOP_LOT, FACE } from '../sets/robberyBlock.js';
 import {
-  makeCashBag,
-  disposeObject,
   poseBones,
   BEAR_HUG,
   HANDS_UP,
   holdInHand,
 } from '../sets/robberyFx.js';
+import { createHandover, aimingAt, STACKS } from './lib/robberyCash.js';
 import { loadMissionProp } from '../props.js';
+import { castActor } from './lib/intro2Prison.js';
 import {
   CAST3,
   CASHIER,
@@ -24,7 +25,6 @@ import {
   dressBlock,
   arm,
   giveBag,
-  alarm,
   policeCar,
   stepActor,
   spot,
@@ -76,10 +76,11 @@ function cafeCutscene(ctx) {
       {
         dur: 5.0,
         mm: 40,
-        from: { pos: [0.5, 1.68, -0.25], look: [sign.x, 2.0, sign.z] },
+        // (world points: a frame-local array here aimed the camera along the cafe's own glass)
+        from: { pos: [0.5, 1.68, -0.25], look: { x: sign.x, z: sign.z } },
         to: { pos: [0.42, 1.66, 0.05] },
-        focus: [sign.x, 2.0, sign.z],
-        aperture: 1.2,
+        focus: { x: sign.x, z: sign.z },
+        aperture: 1.6,
       },
       // close: the decision
       {
@@ -107,16 +108,26 @@ function cafeCutscene(ctx) {
       {
         at: 10.4,
         who: 'Mari',
-        text: 'Sunshine Payday Loans. Three hundred percent interest.',
+        text: 'MoneyShift. Three hundred percent interest.',
         ms: 3000,
       },
-      { at: 13.6, who: 'Mari', text: 'They rob people every day over there.', ms: 2400 },
+      {
+        at: 13.6,
+        who: 'Mari',
+        text: 'They rob people every day over there.',
+        ms: 2400,
+      },
       { at: 16.0, who: 'Mari', text: 'Fair’s fair.', ms: 2000 },
     ],
     // her cafecito in her right hand while she makes up her mind; she drops it in the bin at the end
     setup() {
       if (ctx.data.cup)
-        ctx.data.dropCup = holdInHand(ctx.game, ctx.data.cup, [0.02, -0.07, 0.05], [0, 0, 1.4]);
+        ctx.data.dropCup = holdInHand(
+          ctx.game,
+          ctx.data.cup,
+          [0.02, -0.07, 0.05],
+          [0, 0, 1.4],
+        );
     },
     onEnd() {
       ctx.data.dropCup?.();
@@ -160,19 +171,27 @@ function sirensCutscene(ctx) {
 }
 
 // ---------------------------------------------------------------- playable bits
-// aiming at the cashier: right mouse held and the crosshair within ~10 degrees of him
-function aimingAt(ctx, actor) {
-  const P0 = ctx.game.player;
-  const r = actor?.root;
-  if (!P0.aiming || !r) return false;
-  const dx = r.position.x - P0.position.x;
-  const dz = r.position.z - P0.position.z;
-  const d = Math.sqrt(dx * dx + dz * dz);
-  if (d > 9) return false;
-  const yaw = ctx.game.cameraYaw ?? P0.heading;
-  const ax = -Math.sin(yaw);
-  const az = -Math.cos(yaw);
-  return (ax * dx + az * dz) / d > 0.96;
+// dev auto-play: hold the scripted aim and turn the camera (and so the crosshair) onto a point
+function aimAt(ctx, p) {
+  const { game } = ctx;
+  const P0 = game.player;
+  game.combatInput = game.combatInput || {
+    aim: null,
+    fire: null,
+    fireOnce: false,
+  };
+  if (!ctx.data.autoAim) {
+    // a quit or fail before the grab must not leave the aim held
+    const ci = game.combatInput;
+    ctx.track(ci, () => {
+      if (ci.aim === true) ci.aim = null;
+    });
+  }
+  game.combatInput.aim = true;
+  ctx.data.autoAim = true;
+  game.cameraYaw =
+    Math.atan2(p.x - P0.position.x, p.z - P0.position.z) + Math.PI;
+  game.cameraPitch = 0.05;
 }
 
 // the customer's grab: mash Space (pad A) to break free. Progress fills with every press and drains on its own.
@@ -187,7 +206,12 @@ function grabStep() {
       ctx.data.qte = 0.15;
       ctx.data.grabT = 0;
       ctx.data.prevScript = P0.script;
-      P0.script = { lock: true, fixed() {}, anim: { speed: 0, grounded: true }, grabbed: true };
+      P0.script = {
+        lock: true,
+        fixed() {},
+        anim: { speed: 0, grounded: true },
+        grabbed: true,
+      };
       ctx.say(CUSTOMER, 'Oh no you don’t! Somebody call 911!', 2600);
       if (cust?.root) {
         // he steps in behind her and wraps his arms round her
@@ -199,6 +223,8 @@ function grabStep() {
         );
         cust.root.rotation.y = h;
         cust.speed = 0;
+        ctx.data.custHands?.();
+        ctx.data.custHands = null;
         cust.setPose?.('idle');
         ctx.data.hug = poseBones(ctx.game, cust.root, BEAR_HUG);
         ctx.track(ctx.data.hug, () => ctx.data.hug());
@@ -206,6 +232,7 @@ function grabStep() {
       // a quit / fail in the middle of the grab: no prompt left on screen, the player not held
       ctx.track(P0, () => {
         pill('story-qte', null);
+        qtePrompt(ctx.game, null);
         removeEventListener('keydown', ctx.data.onKey);
         if (P0.script?.grabbed) P0.script = null;
       });
@@ -224,15 +251,33 @@ function grabStep() {
         '<span style="display:inline-block;width:120px;height:9px;margin-left:10px;border-radius:5px;' +
         'background:rgba(255,255,255,.18);vertical-align:middle;overflow:hidden">' +
         `<span style="display:block;height:100%;width:${pct}%;background:#ff5a4a"></span></span>`;
-      pill('story-qte', `Mash <b>[Space]</b> to break free${bar}`, true);
+      // world prompt on Mari with the mash ring (src/ui/worldPrompt.js); the pill only without that layer
+      if (!qtePrompt(ctx.game, Math.min(1, ctx.data.qte)))
+        pill('story-qte', `Mash <b>[Space]</b> to break free${bar}`, true);
       // the shake: he drags her a little side to side
       const cust = ctx.h.customer;
-      if (cust?.root) cust.root.rotation.y += Math.sin(ctx.data.grabT * 9) * 0.004;
+      if (cust?.root)
+        cust.root.rotation.y += Math.sin(ctx.data.grabT * 9) * 0.004;
     },
     until: (ctx) => ctx.data.qte >= 1,
+    // dev auto-play (tools/v2/story/intro2_play.mjs): mash Space the way a player would, a burst of presses per call
+    auto(ctx) {
+      for (let k = 0; k < 6; k++) {
+        dispatchEvent(
+          new KeyboardEvent('keydown', { code: 'Space', key: ' ' }),
+        );
+        dispatchEvent(new KeyboardEvent('keyup', { code: 'Space', key: ' ' }));
+      }
+    },
     exit(ctx) {
       removeEventListener('keydown', ctx.data.onKey);
+      // the auto-play's held aim (see the aim step) ends with the grab
+      if (ctx.data.autoAim) {
+        ctx.game.combatInput.aim = null;
+        ctx.data.autoAim = false;
+      }
       pill('story-qte', null);
+      qtePrompt(ctx.game, null);
       ctx.data.hug?.();
       const P0 = ctx.game.player;
       if (P0.script?.grabbed) P0.script = null;
@@ -243,21 +288,46 @@ function grabStep() {
         const h = P0.heading;
         cust.root.position.x -= Math.sin(h) * 1.1;
         cust.root.position.z -= Math.cos(h) * 1.1;
-        cust.setPose?.('sitGround');
+        // he scrambles back to the teller window and cowers there, out of the doorway (the 'out' step walks him)
+        ctx.data.custFlee = shopPoint(ctx, 'window2');
       }
     },
   };
 }
 
+// the break-free QTE as a world prompt on the player: Space with a ring that fills (null clears)
+function qtePrompt(game, k) {
+  if (!game.prompts) return false;
+  game.prompts.set(
+    'storyQte',
+    k == null
+      ? null
+      : {
+          // at her shoulders: the default knee-high player anchor put it on the subtitle line (QA Nov 22)
+          at: () => {
+            const P = game.player.position;
+            return { x: P.x, y: P.y + 1.55, z: P.z };
+          },
+          rows: [{ key: 'Space', label: 'Mash to break free', hold: k }],
+          priority: 15,
+          offset: [34, -24],
+          occlude: false,
+        },
+  );
+  return true;
+}
+
 export default defineMission({
   id: 'intro2.robbery',
-  title: 'Sunshine Payday Loans',
+  title: 'Payday',
   giver: 'Mari',
   intro: true,
   start: { marker: false, teleport: true, at: () => spot('cafeDoor') },
   end: { at: () => spot('shopDoorOut') },
   fail: {
     leftArea: { at: () => spot('street'), r: 140, text: 'You left the block.' },
+    caught: { into: 'intro2.arrest' },
+    died: false,
   },
   async setup(ctx) {
     await flashbackSetup(ctx, { people: [CAST3.cashier, CAST3.customer] });
@@ -273,24 +343,34 @@ export default defineMission({
     { id: 'cafe', cutscene: cafeCutscene },
     {
       id: 'enter',
-      text: 'Go into Sunshine Payday Loans.',
+      text: 'Go into MoneyShift.',
       enter(ctx) {
+        // out of the cafe with the pistol already in her hand (user, Nov 22: "have the gun perfectly in her hands the
+        // whole time"); it goes away when the cash goes in the bag
+        arm(ctx, true);
         // TODO(intro2): p200 is the user's cashier (Models/_Incoming_nov19_intro 009b7435); if it is missing the cast
         // falls back to a street stand-in.
-        ctx.spawnActor('cashier', {
-          person: CAST3.cashier,
-          at: shopPoint(ctx, 'teller'),
-          pose: 'idle',
-        });
-        const w2 = shopPoint(ctx, 'window2');
-        ctx.spawnActor('customer', { person: CAST3.customer, at: w2, pose: 'idle' });
+        castActor(
+          ctx,
+          'cashier',
+          CAST3.cashier,
+          shopPoint(ctx, 'teller'),
+          'idle',
+        );
+        castActor(
+          ctx,
+          'customer',
+          CAST3.customer,
+          shopPoint(ctx, 'window2'),
+          'idle',
+        );
       },
       trigger: (ctx) => ctx.dist(shopPoint(ctx, 'lobby')) < 1.8,
       waypoint: (ctx) => shopPoint(ctx, 'lobby'),
     },
     {
       id: 'aim',
-      text: 'Aim your gun at the cashier.',
+      text: 'Aim at the cashier.',
       checkpoint: { at: () => spot('shopDoorOut') },
       enter(ctx) {
         arm(ctx, true);
@@ -298,69 +378,105 @@ export default defineMission({
         ctx.say(CASHIER, 'Evening. Cashing a check?', 2200);
         // a retry from here: the cast is gone with the cleanup
         if (!ctx.h.cashier) {
-          ctx.spawnActor('cashier', {
-            person: CAST3.cashier,
-            at: shopPoint(ctx, 'teller'),
-            pose: 'idle',
-          });
+          castActor(
+            ctx,
+            'cashier',
+            CAST3.cashier,
+            shopPoint(ctx, 'teller'),
+            'idle',
+          );
         }
         if (!ctx.h.customer) {
-          ctx.spawnActor('customer', {
-            person: CAST3.customer,
-            at: shopPoint(ctx, 'window2'),
-            pose: 'idle',
-          });
+          castActor(
+            ctx,
+            'customer',
+            CAST3.customer,
+            shopPoint(ctx, 'window2'),
+            'idle',
+          );
         }
       },
       trigger: (ctx) => aimingAt(ctx, ctx.h.cashier),
       waypoint: 'cashier',
+      // dev auto-play: hold the aim (scripted right mouse) with the camera turned onto the cashier
+      auto(ctx) {
+        const c = ctx.h.cashier?.root;
+        if (!c) return;
+        aimAt(ctx, c.position);
+      },
       exit(ctx) {
         ctx.help(null);
+        // his hands go up at once; the hand-over (next step) takes them over
         const stop = poseBones(ctx.game, ctx.h.cashier?.root, HANDS_UP);
+        ctx.data.handsUp = stop;
         ctx.track(stop, () => stop());
-        ctx.h.customer?.setPose?.('cower');
+        // the customer drops to one knee with his hands up, face to the room (the crouched 'cower' clip read as
+        // a dark lump on the floor, story polish Nov 21)
+        const cust = ctx.h.customer;
+        if (cust?.root) {
+          // turned toward her, so his face reads from behind her shoulder
+          const pp = ctx.game.player.position;
+          const r = cust.root.position;
+          cust.root.rotation.y = Math.atan2(pp.x - r.x, pp.z - r.z);
+          cust.setPose?.('kneel');
+          // hands up, chest and chin lifted so his face reads (the kneel clip looks at the floor)
+          ctx.data.custHands = poseBones(ctx.game, cust.root, {
+            ...HANDS_UP,
+            Head: [-0.6, 0, 0],
+            Spine2: [-0.2, 0, 0],
+          });
+          ctx.track(ctx.data.custHands, () => ctx.data.custHands?.());
+        }
         ctx.say(CASHIER, 'Whoa, whoa! Easy! Easy!', 2000);
       },
     },
     {
-      id: 'threaten',
-      text: 'Threaten the cashier.',
-      trigger: {
-        interact: { at: (ctx) => shopPoint(ctx, 'tray'), r: 2.6, label: 'threaten the cashier' },
-      },
-      exit(ctx) {
-        ctx.say('Mari', 'Everything in the drawer. In a bag, through the tray. Now!', 3000);
-      },
-    },
-    {
-      id: 'fill',
-      text: 'Keep him covered.',
+      // keep him covered; he passes the stacks through the tray, E takes each one (lib/robberyCash.js)
+      id: 'take',
+      text: `Grab the cash (0/${STACKS})`,
       waypoint: false,
       async enter(ctx) {
-        await ctx.wait(3.1);
-        ctx.say(CASHIER, 'Okay! It’s all there, it’s all there. Please.', 2600);
+        ctx.say(
+          'Mari',
+          'Everything in the drawer. Through the tray. Slow. Now!',
+          3000,
+        );
+        ctx.data.handsUp?.();
+        ctx.data.handsUp = null;
+        ctx.data.handover = await createHandover(ctx, {
+          onGrab(n, of) {
+            ctx.objective(`Grab the cash (${n}/${of})`);
+            if (n === 2)
+              ctx.say(CASHIER, 'Okay! Okay! It’s all there, please.', 2400);
+          },
+          // each said once (Nov 25, user: "the lines keep getting spammed by her and the guy": every dip of the aim
+          // played the pair again)
+          onHesitate() {
+            if (ctx.data.saidHesitate) return;
+            ctx.data.saidHesitate = true;
+            ctx.say(CASHIER, 'You… you’re not gonna shoot me.', 2200);
+          },
+          onResume() {
+            if (!ctx.data.saidHesitate || ctx.data.saidResume) return;
+            ctx.data.saidResume = true;
+            ctx.say('Mari', 'Try me. Keep it coming.', 1800);
+          },
+        });
       },
-      trigger: { wait: 2.2 },
+      onTick(ctx, dt) {
+        ctx.data.handover?.tick(dt);
+      },
+      until: (ctx) => !!ctx.data.handover?.done,
+      // dev auto-play: keep the aim on him and take each stack as it lands
+      auto(ctx) {
+        const c = ctx.h.cashier?.root;
+        if (c) aimAt(ctx, c.position);
+        ctx.data.handover?.autoGrab();
+      },
       exit(ctx) {
-        // the bag lands in the deal tray
-        const bag = makeCashBag();
-        const at = shopPoint(ctx, 'tray', 0.98);
-        bag.position.set(at.x, at.y, at.z);
-        bag.rotation.y = at.heading + 1.3;
-        ctx.game.scene.add(bag);
-        ctx.h.trayBag = bag;
-        ctx.track(bag, () => disposeObject(bag));
-      },
-    },
-    {
-      id: 'take',
-      text: 'Take the money.',
-      trigger: {
-        interact: { at: (ctx) => shopPoint(ctx, 'tray'), r: 2.4, label: 'take the money' },
-      },
-      exit(ctx) {
-        disposeObject(ctx.h.trayBag);
-        ctx.h.trayBag = null;
+        ctx.help(null);
+        // the gun goes away, the cash goes in the bag (pistol and bag never share her right hand)
+        arm(ctx, false);
         giveBag(ctx);
       },
     },
@@ -369,12 +485,30 @@ export default defineMission({
       id: 'out',
       text: 'Get out before the police come!',
       async enter(ctx) {
-        alarm(ctx);
+        // no live police yet (Nov 25, user: "I immediately got shot"): the units only take over on the roofs
+        // (intro2.escape); here the cruisers pull up in the cutscene at the door
         ctx.say(CASHIER, 'Help! She’s got the money!', 2200);
         await policeCar(ctx, 'cop1', -6, 12.2, Math.PI / 2 - 0.25);
         await policeCar(ctx, 'cop2', 15, 13.8, -Math.PI / 2);
       },
-      trigger: { reach: { at: (ctx) => shopPoint(ctx, 'outside'), r: 2.4, onFoot: true } },
+      onTick(ctx, dt) {
+        const cust = ctx.h.customer;
+        const to = ctx.data.custFlee;
+        if (!cust?.root || !to) return;
+        if (stepActor(cust, to, 2.6, dt)) {
+          ctx.data.custFlee = null;
+          // down on one knee, hands up, turned to the room
+          const pp = ctx.game.player.position;
+          const r = cust.root.position;
+          cust.root.rotation.y = Math.atan2(pp.x - r.x, pp.z - r.z);
+          cust.setPose?.('kneel');
+          const stop = poseBones(ctx.game, cust.root, HANDS_UP);
+          ctx.track(stop, () => stop());
+        }
+      },
+      trigger: {
+        reach: { at: (ctx) => shopPoint(ctx, 'outside'), r: 2.4, onFoot: true },
+      },
     },
     { id: 'police', cutscene: sirensCutscene },
   ],

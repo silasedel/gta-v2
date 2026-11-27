@@ -60,17 +60,20 @@ function* tileHeight(k, N) {
         const fx = (u * cx) % 1,
           fy = (v * cy) % 1;
         const a = Math.exp(
-          -((fx - 0.27 - (fy - 0.5) * 0.35) ** 2) / 0.018 - (fy - 0.5) ** 2 / 0.12,
+          -((fx - 0.27 - (fy - 0.5) * 0.35) ** 2) / 0.018 -
+            (fy - 0.5) ** 2 / 0.12,
         );
         const b = Math.exp(
-          -((fx - 0.73 + (fy - 0.5) * 0.35) ** 2) / 0.018 - (fy - 0.5) ** 2 / 0.12,
+          -((fx - 0.73 + (fy - 0.5) * 0.35) ** 2) / 0.018 -
+            (fy - 0.5) ** 2 / 0.12,
         );
         val = a + b + noise2[y * N + x] * 0.15;
       } else if (k === 1) {
         // rib: vertical wales with knit loops
         const fx = (u * 10) % 1;
         const w = Math.sin(fx * Math.PI) ** 1.5;
-        const lp = 0.5 + 0.5 * Math.cos(v * 40 * Math.PI * 2 + (fx > 0.5 ? Math.PI : 0));
+        const lp =
+          0.5 + 0.5 * Math.cos(v * 40 * Math.PI * 2 + (fx > 0.5 ? Math.PI : 0));
         val = w * (0.75 + 0.25 * lp) + noise2[y * N + x] * 0.1;
       } else if (k === 2) {
         // plain weave with slubs
@@ -92,7 +95,8 @@ function* tileHeight(k, N) {
         const d = ((u + v) * p) % 1;
         const sub = ((u - v) * p * 3) % 1;
         val =
-          Math.sin(d * Math.PI) ** 1.2 * (0.85 + 0.15 * Math.sin(sub * Math.PI)) +
+          Math.sin(d * Math.PI) ** 1.2 *
+            (0.85 + 0.15 * Math.sin(sub * Math.PI)) +
           noise2[y * N + x] * 0.12 +
           noise[y * N + x] * 0.12;
       } else if (k === 4) {
@@ -100,7 +104,10 @@ function* tileHeight(k, N) {
         const p = 14;
         const fx = (u * p) % 1,
           fy = (v * p * 1.15 + (Math.floor(u * p) % 2) * 0.5) % 1;
-        val = 1 - Math.min(1, Math.hypot(fx - 0.5, fy - 0.5) * 2.2) + noise2[y * N + x] * 0.1;
+        val =
+          1 -
+          Math.min(1, Math.hypot(fx - 0.5, fy - 0.5) * 2.2) +
+          noise2[y * N + x] * 0.1;
       } else if (k === 5) {
         // skin: pores and fine cross wrinkles
         val =
@@ -117,7 +124,10 @@ function* tileHeight(k, N) {
         const fx = (u * p) % 1,
           fy = (v * p) % 1;
         val =
-          Math.max(Math.exp(-((fx - 0.5) ** 2) / 0.004), Math.exp(-((fy - 0.5) ** 2) / 0.004)) *
+          Math.max(
+            Math.exp(-((fx - 0.5) ** 2) / 0.004),
+            Math.exp(-((fy - 0.5) ** 2) / 0.004),
+          ) *
             0.6 +
           noise2[y * N + x] * 0.3 +
           Math.sin(u * 96 * Math.PI) * 0.06;
@@ -163,7 +173,10 @@ function valueNoise(N, cells, rnd) {
         ty = fy - y0;
       const s = (a) => a * a * (3 - 2 * a);
       const i = (xx, yy) =>
-        g[(((yy % cells) + cells) % cells) * cells + (((xx % cells) + cells) % cells)];
+        g[
+          (((yy % cells) + cells) % cells) * cells +
+            (((xx % cells) + cells) % cells)
+        ];
       out[y * N + x] =
         (i(x0, y0) * (1 - s(tx)) + i(x0 + 1, y0) * s(tx)) * (1 - s(ty)) +
         (i(x0, y0 + 1) * (1 - s(tx)) + i(x0 + 1, y0 + 1) * s(tx)) * s(ty);
@@ -304,7 +317,9 @@ export function makeBodyMaterial(base) {
     uFab: { value: fabricTexture() },
     uSkinTint: { value: new THREE.Color(1, 1, 1) },
     uHairTint: { value: new THREE.Color(1, 1, 1) },
-    uSlot: { value: [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector4(0, 1, 0, 0)) },
+    uSlot: {
+      value: [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector4(0, 1, 0, 0)),
+    },
     uMicroK: { value: 0.6 },
   };
   m.userData.u = U;
@@ -411,7 +426,10 @@ export function makeHairMaterial(tex, color) {
     let f = sh.fragmentShader;
     sh.uniforms.uRenderR2 = RENDER_R2; // r2-render: capped A2C edge (no fixed checkerboard on far hair)
     f = f
-      .replace('#include <common>', '#include <common>\nuniform float uRenderR2;\n' + HAIR_HEAD)
+      .replace(
+        '#include <common>',
+        '#include <common>\nuniform float uRenderR2;\n' + HAIR_HEAD,
+      )
       .replace('#include <alphatest_fragment>', A2C_R2_GLSL);
     f = f.replace(
       '#include <lights_physical_pars_fragment>',

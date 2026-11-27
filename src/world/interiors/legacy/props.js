@@ -9,7 +9,11 @@ let MAT = null;
 export function propMat() {
   return (
     MAT ||
-    (MAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0.08 }))
+    (MAT = new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.55,
+      metalness: 0.08,
+    }))
   );
 }
 
@@ -18,7 +22,9 @@ function part(g, color, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) {
   for (const k of Object.keys(n.attributes))
     if (!['position', 'normal'].includes(k)) n.deleteAttribute(k);
   n.applyMatrix4(
-    new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx, ry, rz)).setPosition(x, y, z),
+    new THREE.Matrix4()
+      .makeRotationFromEuler(new THREE.Euler(rx, ry, rz))
+      .setPosition(x, y, z),
   );
   const c = new THREE.Color(color);
   const a = new Float32Array(n.attributes.position.count * 3);
@@ -39,7 +45,15 @@ const legs4 = (ps, c, hx, hz, h, r = 0.018, round = true) => {
     [-1, 1],
     [1, 1],
   ])
-    ps.push(part(round ? cyl(r, r, h, 6) : box(r * 2, h, r * 2), c, u * hx, h / 2, v * hz));
+    ps.push(
+      part(
+        round ? cyl(r, r, h, 6) : box(r * 2, h, r * 2),
+        c,
+        u * hx,
+        h / 2,
+        v * hz,
+      ),
+    );
 };
 
 // ---- geometry builders: origin on the floor, seated person faces +Z (chair back toward -Z) ----
@@ -51,7 +65,16 @@ const BUILD = {
       legs4(ps, frame, 0.17, 0.17, 0.45, 0.014);
       ps.push(part(cyl(0.21, 0.21, 0.03, 16), seat, 0, 0.46, 0));
       ps.push(
-        part(new THREE.TorusGeometry(0.17, 0.014, 5, 14, Math.PI), frame, 0, 0.62, -0.19, 0, 0, 0),
+        part(
+          new THREE.TorusGeometry(0.17, 0.014, 5, 14, Math.PI),
+          frame,
+          0,
+          0.62,
+          -0.19,
+          0,
+          0,
+          0,
+        ),
       );
       ps.push(part(cyl(0.012, 0.012, 0.42, 5), frame, -0.17, 0.66, -0.19));
       ps.push(part(cyl(0.012, 0.012, 0.42, 5), frame, 0.17, 0.66, -0.19));
@@ -83,7 +106,8 @@ const BUILD = {
     } else {
       legs4(ps, frame, 0.18, 0.18, 0.45, 0.02, false);
       ps.push(part(box(0.44, 0.04, 0.42), seat, 0, 0.47, 0));
-      for (const x of [-0.17, 0, 0.17]) ps.push(part(box(0.05, 0.4, 0.03), back, x, 0.7, -0.2));
+      for (const x of [-0.17, 0, 0.17])
+        ps.push(part(box(0.05, 0.4, 0.03), back, x, 0.7, -0.2));
       ps.push(part(box(0.44, 0.06, 0.03), back, 0, 0.88, -0.2));
     }
     return ps;
@@ -95,16 +119,36 @@ const BUILD = {
     if (style === 'wood') {
       legs4(ps, frame, 0.14, 0.14, h, 0.018);
       ps.push(part(cyl(0.19, 0.19, 0.05, 14), seat, 0, h, 0));
-      ps.push(part(new THREE.TorusGeometry(0.15, 0.01, 4, 12), frame, 0, h * 0.35, 0, Math.PI / 2));
+      ps.push(
+        part(
+          new THREE.TorusGeometry(0.15, 0.01, 4, 12),
+          frame,
+          0,
+          h * 0.35,
+          0,
+          Math.PI / 2,
+        ),
+      );
     } else if (style === 'metal') {
       legs4(ps, frame, 0.13, 0.13, h, 0.012, false);
       ps.push(part(cyl(0.18, 0.18, 0.03, 14), seat, 0, h, 0));
       ps.push(part(box(0.3, 0.012, 0.012), frame, 0, h * 0.35, 0.13));
     } else {
-      ps.push(part(cyl(0.035, 0.035, h - 0.05, 6), frame, 0, (h - 0.05) / 2, 0));
+      ps.push(
+        part(cyl(0.035, 0.035, h - 0.05, 6), frame, 0, (h - 0.05) / 2, 0),
+      );
       ps.push(part(cyl(0.2, 0.22, 0.03, 12), frame, 0, 0.015, 0));
       ps.push(part(cyl(0.2, 0.19, 0.09, 14), seat, 0, h, 0));
-      ps.push(part(new THREE.TorusGeometry(0.15, 0.012, 4, 12), frame, 0, h * 0.4, 0, Math.PI / 2));
+      ps.push(
+        part(
+          new THREE.TorusGeometry(0.15, 0.012, 4, 12),
+          frame,
+          0,
+          h * 0.4,
+          0,
+          Math.PI / 2,
+        ),
+      );
     }
     return ps;
   },
@@ -120,12 +164,22 @@ const BUILD = {
       ps.push(part(cyl(0.24, 0.26, 0.03, 12), frame, 0, 0.015, 0));
     } else if (style === 'cloth') {
       ps.push(part(box(w, 0.04, d), cloth, 0, h, 0));
-      ps.push(part(box(w + 0.02, h - 0.1, d + 0.02), cloth, 0, (h - 0.1) / 2 + 0.08, 0));
+      ps.push(
+        part(
+          box(w + 0.02, h - 0.1, d + 0.02),
+          cloth,
+          0,
+          (h - 0.1) / 2 + 0.08,
+          0,
+        ),
+      );
     } else if (style === 'picnic') {
       ps.push(part(box(w, 0.05, d), top, 0, h, 0));
       for (const s of [-1, 1]) {
         ps.push(part(box(w, 0.04, 0.26), top, 0, 0.45, s * (d / 2 + 0.32)));
-        ps.push(part(box(0.05, 0.45, d + 0.9), frame, s * (w / 2 - 0.15), 0.225, 0));
+        ps.push(
+          part(box(0.05, 0.45, d + 0.9), frame, s * (w / 2 - 0.15), 0.225, 0),
+        );
       }
     } else {
       ps.push(part(box(w, 0.04, d), top, 0, h, 0));
@@ -134,7 +188,9 @@ const BUILD = {
     return ps;
   },
   plant(style, c) {
-    const ps = [part(cyl(0.22, 0.17, 0.45, 10), c.pot || '#bc6c25', 0, 0.225, 0)];
+    const ps = [
+      part(cyl(0.22, 0.17, 0.45, 10), c.pot || '#bc6c25', 0, 0.225, 0),
+    ];
     for (let i = 0; i < 7; i++) {
       const a = i * 0.9;
       ps.push(
@@ -155,7 +211,16 @@ const BUILD = {
   sign(style, c) {
     const ps = [];
     for (const s of [-1, 1])
-      ps.push(part(box(0.6, 0.95, 0.03), c.board || '#1f2a24', 0, 0.48, s * 0.16, s * 0.17));
+      ps.push(
+        part(
+          box(0.6, 0.95, 0.03),
+          c.board || '#1f2a24',
+          0,
+          0.48,
+          s * 0.16,
+          s * 0.17,
+        ),
+      );
     ps.push(part(box(0.62, 0.04, 0.05), c.frame || '#8a5a3a', 0, 0.97, 0));
     return ps;
   },

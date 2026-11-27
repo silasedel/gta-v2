@@ -63,7 +63,11 @@ export const approachAngle = (a, b, k) => a + wrapAngle(b - a) * Math.min(1, k);
 // pack an sRGB hex color into one float (exact below 2^24) for instanced attributes
 export const packHex = (hex) => hex & 0xffffff;
 export function hexToRgb01(hex) {
-  return [((hex >> 16) & 255) / 255, ((hex >> 8) & 255) / 255, (hex & 255) / 255];
+  return [
+    ((hex >> 16) & 255) / 255,
+    ((hex >> 8) & 255) / 255,
+    (hex & 255) / 255,
+  ];
 }
 export function rgb01ToHex(r, g, b) {
   return (
@@ -75,7 +79,11 @@ export function rgb01ToHex(r, g, b) {
 export function mixHex(a, b, t) {
   const A = hexToRgb01(a),
     B = hexToRgb01(b);
-  return rgb01ToHex(lerp(A[0], B[0], t), lerp(A[1], B[1], t), lerp(A[2], B[2], t));
+  return rgb01ToHex(
+    lerp(A[0], B[0], t),
+    lerp(A[1], B[1], t),
+    lerp(A[2], B[2], t),
+  );
 }
 export function hslHex(h, s, l) {
   h = ((h % 360) + 360) % 360;

@@ -2,7 +2,9 @@
 // (meters; facing +Z, character-left +X). Prints the ops to paste into src/player/proceduralClips.js (kneel).
 import fs from 'node:fs';
 import * as THREE from 'three';
-const buf = fs.readFileSync(new URL('../../../public/assets/characters/Xbot.glb', import.meta.url));
+const buf = fs.readFileSync(
+  new URL('../../../public/assets/characters/Xbot.glb', import.meta.url),
+);
 const jlen = buf.readUInt32LE(12);
 const J = JSON.parse(buf.slice(20, 20 + jlen).toString());
 const joints = new Set(J.skins[0].joints);
@@ -14,7 +16,9 @@ const objs = J.nodes.map((n, i) => {
   if (n.scale) o.scale.fromArray(n.scale);
   return o;
 });
-J.nodes.forEach((n, i) => (n.children || []).forEach((c) => objs[i].add(objs[c])));
+J.nodes.forEach((n, i) =>
+  (n.children || []).forEach((c) => objs[i].add(objs[c])),
+);
 const root = new THREE.Group();
 J.scenes[0].nodes.forEach((i) => root.add(objs[i]));
 const B = {};
@@ -65,7 +69,8 @@ function solve(bones, targets, iters = 400) {
       const p = P(n);
       c += w * (typeof t === 'function' ? t(p) : p.distanceToSquared(t));
     }
-    for (const b of bones) for (let k = 0; k < 3; k++) c += 1e-7 * (pose[b][k] - init[b][k]) ** 2;
+    for (const b of bones)
+      for (let k = 0; k < 3; k++) c += 1e-7 * (pose[b][k] - init[b][k]) ** 2;
     return c;
   };
   let step = 8,

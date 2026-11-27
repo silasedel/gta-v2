@@ -35,8 +35,16 @@ const STEPS = {
   face: { orbit: 'face' },
   feet: { orbit: 'feet' },
   walk: { move: { key: 'KeyW', secs: 2.5 }, orbit: 'side', follow: true },
-  run: { move: { key: 'KeyW', shift: true, secs: 1.4 }, orbit: 'side', follow: true },
-  sprint: { move: { key: 'KeyW', shift: true, secs: 3.2 }, orbit: 'side', follow: true },
+  run: {
+    move: { key: 'KeyW', shift: true, secs: 1.4 },
+    orbit: 'side',
+    follow: true,
+  },
+  sprint: {
+    move: { key: 'KeyW', shift: true, secs: 3.2 },
+    orbit: 'side',
+    follow: true,
+  },
   jump: { move: { key: 'Space', secs: 0.5 }, orbit: 'side' },
   land: { move: { key: 'Space', secs: 0.86 }, orbit: 'side' },
   hitzones: {
@@ -64,7 +72,8 @@ const STEPS = {
   aim: {
     orbit: 'side',
     eval: 'game.weapons.give("pistol", 60); game.weapons.select?.("pistol"); game.combatInput.aim = true; const P = game.player; game.combat = game.combat || {}; (game.combat).aimTarget = new game.THREE.Vector3(P.position.x + Math.sin(P.heading) * 10, P.position.y + 1.45, P.position.z + Math.cos(P.heading) * 10);',
-    after: 'game.combatInput.aim = null; if (game.combat) game.combat.aimTarget = null;',
+    after:
+      'game.combatInput.aim = null; if (game.combat) game.combat.aimTarget = null;',
   },
   aim_q: {
     orbit: 'q34',
@@ -137,7 +146,14 @@ const STEPS = {
         setTimeout(() => key('KeyW', true), 1200); setTimeout(() => { key('Space', true); }, 1200 + 420); setTimeout(() => key('Space', false), 1200 + 520); setTimeout(() => key('KeyW', false), 1200 + 1500); }`,
     after: '',
   },
-  vault_mid: { orbit: 'front', noOrbit: true, reset: false, wait: 260, eval: '', after: '' },
+  vault_mid: {
+    orbit: 'front',
+    noOrbit: true,
+    reset: false,
+    wait: 260,
+    eval: '',
+    after: '',
+  },
   vault_end: {
     orbit: 'front',
     noOrbit: true,
@@ -158,7 +174,14 @@ const STEPS = {
       key('ShiftLeft', true); key('KeyW', true); setTimeout(() => { key('KeyW', false); key('KeyS', true); }, 1500); setTimeout(() => { key('KeyS', false); key('ShiftLeft', false); }, 3200);`,
     after: '',
   },
-  pivot_end: { orbit: 'side', noOrbit: true, reset: false, wait: 1500, eval: '', after: '' },
+  pivot_end: {
+    orbit: 'side',
+    noOrbit: true,
+    reset: false,
+    wait: 1500,
+    eval: '',
+    after: '',
+  },
   // the real game camera (no override): a parked car between the camera and Nico, and under the stilt house beams
   cam_car: {
     orbit: 'front',
@@ -223,7 +246,9 @@ export async function shotsIn(b, o2 = o, rep2 = rep) {
   const lim = (p, ms, what) =>
     Promise.race([
       p,
-      new Promise((_, rej) => setTimeout(() => rej(new Error('timeout ' + what)), ms)),
+      new Promise((_, rej) =>
+        setTimeout(() => rej(new Error('timeout ' + what)), ms),
+      ),
     ]);
   const b0 = b;
   b = {
@@ -306,17 +331,28 @@ export async function shotsIn(b, o2 = o, rep2 = rep) {
   }
 }
 
-const isMain = import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+const isMain =
+  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
 if (isMain) {
   await withBrowser(
-    { width: +(o.w || 1600), height: +(o.h || 900), maxSeconds: +(o.max || 600) },
+    {
+      width: +(o.w || 1600),
+      height: +(o.h || 900),
+      maxSeconds: +(o.max || 600),
+    },
     async (b) => {
       await b.goto((o.url || 'http://127.0.0.1:5200/') + '?mute' + (o.q || ''));
-      await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+      await b.waitFor(
+        GAME_READY + " && typeof game.teleport === 'function'",
+        480,
+      );
       if (!(await startGame(b))) console.log('WARN: title did not close');
       await shotsIn(b, o, rep);
     },
   );
   fs.mkdirSync('docs/v2/reports', { recursive: true });
-  fs.writeFileSync(`docs/v2/reports/player-${SET}.json`, JSON.stringify(rep, null, 2));
+  fs.writeFileSync(
+    `docs/v2/reports/player-${SET}.json`,
+    JSON.stringify(rep, null, 2),
+  );
 }

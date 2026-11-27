@@ -12,5 +12,7 @@ const fail = (e) => {
   const p = document.getElementById('loadpct');
   if (p) p.textContent = '100%';
 };
-import('./gltfDecoders.js').catch((e) => console.warn('[boot] model decoders', e));
+import('./gltfDecoders.js').catch((e) =>
+  console.warn('[boot] model decoders', e),
+);
 import('../main.js').catch(fail);

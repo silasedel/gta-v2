@@ -17,7 +17,8 @@ export function createInput(canvas) {
     },
   };
   addEventListener('keydown', (e) => {
-    if (['Space', 'ArrowUp', 'ArrowDown', 'Tab'].includes(e.code)) e.preventDefault();
+    if (['Space', 'ArrowUp', 'ArrowDown', 'Tab'].includes(e.code))
+      e.preventDefault();
     if (!held.has(e.code)) justPressed.add(e.code);
     held.add(e.code);
   });

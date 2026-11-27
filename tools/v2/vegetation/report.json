@@ -6288,5 +6288,196 @@
   },
   "kb0": 291,
   "kb1": 22
+ },
+ "tropical_leaf": {
+  "key": "tropical_leaf",
+  "src": "Models/Plants/Tropical Plant 1 - Tropical Plant/source/trop_ leav 5.fbx",
+  "tris_src": 144,
+  "tris0": 144,
+  "tris1": 144,
+  "leaf0": [
+   144,
+   144
+  ],
+  "bark0": [
+   0,
+   0
+  ],
+  "leaf1": [
+   144,
+   144
+  ],
+  "bark1": [
+   0,
+   0
+  ],
+  "height": 1.3,
+  "radius": 2.061,
+  "crownFrom": 0.024,
+  "bottom": 0.0,
+  "mats": [
+   "leaf_0"
+  ],
+  "grades": {
+   "trop_leav_5.png:leaf": {
+    "before": [
+     72.1,
+     0.543,
+     0.472
+    ],
+    "after": [
+     91.2,
+     0.509,
+     0.382
+    ],
+    "target": [
+     96,
+     0.5,
+     0.36
+    ]
+   }
+  },
+  "kb0": 65,
+  "kb1": 5
+ },
+ "bougainvillea_hd": {
+  "key": "bougainvillea_hd",
+  "src": "Models/Plants/Flower 2 - Flowering White Shrub/Flower 2.blend",
+  "tris_src": 194223,
+  "tris0": 26645,
+  "tris1": 6362,
+  "leaf0": [
+   183070,
+   25146
+  ],
+  "bark0": [
+   11153,
+   1499
+  ],
+  "leaf1": [
+   25146,
+   6062
+  ],
+  "bark1": [
+   1499,
+   300
+  ],
+  "height": 2.126,
+  "radius": 0.96,
+  "crownFrom": 0.108,
+  "bottom": 0.001,
+  "mats": [
+   "bark_0",
+   "leaf_1",
+   "leaf_2"
+  ],
+  "grades": {
+   "Bark 01 LargeF Mat A:bark": {
+    "before": [
+     28.1,
+     0.331,
+     0.278
+    ],
+    "after": [
+     29.1,
+     0.261,
+     0.357
+    ],
+    "target": [
+     30,
+     0.2,
+     0.42
+    ]
+   },
+   "Leaf Green LargeF Mat A:leaf": {
+    "before": [
+     98.6,
+     0.589,
+     0.422
+    ],
+    "after": [
+     86.9,
+     0.518,
+     0.42
+    ],
+    "target": [
+     84,
+     0.5,
+     0.42
+    ]
+   }
+  },
+  "kb0": 1042,
+  "kb1": 199
+ },
+ "hibiscus_shrub": {
+  "key": "hibiscus_shrub",
+  "src": "Models/Plants/Flower 2 - Flowering White Shrub/Flower 2.blend",
+  "tris_src": 194223,
+  "tris0": 26292,
+  "tris1": 6767,
+  "leaf0": [
+   183070,
+   24793
+  ],
+  "bark0": [
+   11153,
+   1499
+  ],
+  "leaf1": [
+   24793,
+   6467
+  ],
+  "bark1": [
+   1499,
+   300
+  ],
+  "height": 1.706,
+  "radius": 0.785,
+  "crownFrom": 0.112,
+  "bottom": 0.0,
+  "mats": [
+   "bark_0",
+   "leaf_1",
+   "leaf_2"
+  ],
+  "grades": {
+   "Bark 01 LargeF Mat A:bark": {
+    "before": [
+     28.1,
+     0.331,
+     0.278
+    ],
+    "after": [
+     29.1,
+     0.261,
+     0.357
+    ],
+    "target": [
+     30,
+     0.2,
+     0.42
+    ]
+   },
+   "Leaf Green LargeF Mat A:leaf": {
+    "before": [
+     98.6,
+     0.589,
+     0.422
+    ],
+    "after": [
+     86.9,
+     0.518,
+     0.42
+    ],
+    "target": [
+     84,
+     0.5,
+     0.42
+    ]
+   }
+  },
+  "kb0": 1031,
+  "kb1": 209
  }
 }

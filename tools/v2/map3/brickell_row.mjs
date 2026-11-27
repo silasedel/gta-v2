@@ -66,6 +66,15 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 280 }, async (b) => {
   await b.eval(`(game.cameraOverride = null, 1)`);
   rep.errors = [...new Set(b.errors)].slice(0, 10);
 });
-fs.writeFileSync(`docs/v2/reports/brickell-row-${TAG}.json`, JSON.stringify(rep, null, 1));
-console.log(JSON.stringify({ row: rep.row, frame: rep.frame, errors: rep.errors }, null, 1));
+fs.writeFileSync(
+  `docs/v2/reports/brickell-row-${TAG}.json`,
+  JSON.stringify(rep, null, 1),
+);
+console.log(
+  JSON.stringify(
+    { row: rep.row, frame: rep.frame, errors: rep.errors },
+    null,
+    1,
+  ),
+);
 process.exit(0);

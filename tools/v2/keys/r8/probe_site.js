@@ -31,7 +31,11 @@
     let row = '';
     for (let x = -40; x <= 40; x += 2) {
       const [wx, wz] = HtoW(x, z);
-      row += C.isWater(wx, wz) ? '~' : C.groundHeightAt(wx, wz) - out.yGround > -0.3 ? '#' : '.';
+      row += C.isWater(wx, wz)
+        ? '~'
+        : C.groundHeightAt(wx, wz) - out.yGround > -0.3
+          ? '#'
+          : '.';
     }
     out.grid.push(z.toString().padStart(4) + ' ' + row);
   }

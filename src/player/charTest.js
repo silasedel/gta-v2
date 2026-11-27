@@ -26,7 +26,12 @@ const ground = new THREE.Mesh(
 ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 scene.add(ground);
-const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.05, 200);
+const camera = new THREE.PerspectiveCamera(
+  40,
+  innerWidth / innerHeight,
+  0.05,
+  200,
+);
 camera.position.set(0, 1.6, 4.5);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.set(0, 1, 0);
@@ -92,10 +97,16 @@ window.ragTest = async (i = 1, vx = 0, vz = 6) => {
   const { createRagdollSystem } = await import('../npc/ragdoll.js');
   if (!window.__rw) {
     window.__rw = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
-    window.__rw.createCollider(RAPIER.ColliderDesc.cuboid(50, 0.1, 50).setTranslation(0, -0.1, 0));
+    window.__rw.createCollider(
+      RAPIER.ColliderDesc.cuboid(50, 0.1, 50).setTranslation(0, -0.1, 0),
+    );
   }
-  window.__rs = window.__rs || createRagdollSystem({ world: window.__rw, RAPIER }, 6);
-  return !!window.__rs.start(chars[i], { vel: { x: vx, y: 1.0, z: vz }, spin: 2 });
+  window.__rs =
+    window.__rs || createRagdollSystem({ world: window.__rw, RAPIER }, 6);
+  return !!window.__rs.start(chars[i], {
+    vel: { x: vx, y: 1.0, z: vz },
+    spin: 2,
+  });
 };
 window.ragStep = (n = 60) => {
   for (let k = 0; k < n; k++) {

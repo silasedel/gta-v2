@@ -50,7 +50,12 @@ import { MODEL_IDS as MI } from '../items/modelProducts.js';
 const VARIANTS = [
   {
     key: 'chain',
-    names: ['FreshWay Market', 'Bayside Foods', 'Harbor Market', 'Sunrise Grocers'],
+    names: [
+      'FreshWay Market',
+      'Bayside Foods',
+      'Harbor Market',
+      'Sunrise Grocers',
+    ],
     pal: ['#1f7a3d', '#ffffff', '#f2b01e'],
     fam: 'white',
     floor: ['vct', { c: [228, 228, 222], c2: [150, 160, 150] }],
@@ -63,7 +68,12 @@ const VARIANTS = [
   },
   {
     key: 'mercado',
-    names: ['Mercado La Fe', 'Supermercado El Bohío', 'Mercado Caribe', 'La Bodeguita Market'],
+    names: [
+      'Mercado La Fe',
+      'Supermercado El Bohío',
+      'Mercado Caribe',
+      'La Bodeguita Market',
+    ],
     pal: ['#d81e2c', '#ffd21f', '#1f7a3d'],
     fam: 'almond',
     floor: ['ceramic', { c: [214, 200, 170] }],
@@ -77,7 +87,12 @@ const VARIANTS = [
   },
   {
     key: 'discount',
-    names: ['Save-A-Lot Plus', 'Penny Pantry', 'Value Basket', 'Budget Box Foods'],
+    names: [
+      'Save-A-Lot Plus',
+      'Penny Pantry',
+      'Value Basket',
+      'Budget Box Foods',
+    ],
     pal: ['#1554c0', '#ffd21f', '#e23b3b'],
     fam: 'gray',
     floor: ['concrete', { c: [160, 158, 152] }],
@@ -91,7 +106,12 @@ const VARIANTS = [
   },
   {
     key: 'organic',
-    names: ['Green Coast Market', 'Mango Tree Organics', 'Wild Palm Grocer', 'Coastal Harvest'],
+    names: [
+      'Green Coast Market',
+      'Mango Tree Organics',
+      'Wild Palm Grocer',
+      'Coastal Harvest',
+    ],
     pal: ['#3f6b3a', '#f1e9d6', '#c9772b'],
     fam: 'wood',
     floor: ['wood', { c: [150, 112, 76] }],
@@ -140,7 +160,12 @@ const AISLES = [
       D.canned.slice(0, 4),
       D.canned.slice(4),
       D.canned,
-      ['abuela-beans', 'abuela-soup', 'sopa-ya-chicken', 'sopa-ya-shrimp'].concat(MI.canned),
+      [
+        'abuela-beans',
+        'abuela-soup',
+        'sopa-ya-chicken',
+        'sopa-ya-shrimp',
+      ].concat(MI.canned),
       D.canned.slice(2, 6).concat(['mp-powder']),
     ],
   ],
@@ -166,14 +191,27 @@ const AISLES = [
   ],
   [
     ['Health', 'Beauty', 'Pharmacy'],
-    [D.beauty.slice(1), D.health.slice(0, 3), D.health.slice(3), D.beauty, D.health],
+    [
+      D.beauty.slice(1),
+      D.health.slice(0, 3),
+      D.health.slice(3),
+      D.beauty,
+      D.health,
+    ],
   ],
   [
     ['Pet Food', 'Baking', 'Oil'],
-    [D.pet, D.baking.slice(0, 3), D.sauce.slice(6), D.baking, D.cookies.slice(3)],
+    [
+      D.pet,
+      D.baking.slice(0, 3),
+      D.sauce.slice(6),
+      D.baking,
+      D.cookies.slice(3),
+    ],
   ],
 ];
-const pickV = (sf, base) => (/mercado|latin/.test(sf?.name || '') ? 1 : base.variant);
+const pickV = (sf, base) =>
+  /mercado|latin/.test(sf?.name || '') ? 1 : base.variant;
 
 registerStoreType({
   type: 'grocery',
@@ -200,7 +238,12 @@ registerStoreType({
     return {
       v,
       name: R.pick(v.names),
-      tier: v.key === 'organic' ? 'luxury' : v.key === 'discount' ? 'budget' : 'mid',
+      tier:
+        v.key === 'organic'
+          ? 'luxury'
+          : v.key === 'discount'
+            ? 'budget'
+            : 'mid',
       wear: clamp(v.wear + R.jit(0.1), 0, 1),
       accent: v.pal[0],
       secondary: v.pal[2],
@@ -209,10 +252,16 @@ registerStoreType({
       flip: R.chance(0.5),
       bounce: 0.5,
       stock: R.range(0.8, 0.97),
-      floor: [v.floor[0], { ...v.floor[1], probe: v.floor[0] === 'concrete' ? 0.3 : 0.55 }],
+      floor: [
+        v.floor[0],
+        { ...v.floor[1], probe: v.floor[0] === 'concrete' ? 0.3 : 0.55 },
+      ],
       ceil: v.ceil,
       wall: {
-        surf: ['paint', { c: v.key === 'organic' ? [226, 220, 206] : [236, 234, 226] }],
+        surf: [
+          'paint',
+          { c: v.key === 'organic' ? [226, 220, 206] : [236, 234, 226] },
+        ],
         wainscot: v.wain ? { h: 1.1, surf: v.wain } : null,
         base: '#3a3d42',
         band: { y: 2.6, h: 0.18, c: v.sign },
@@ -267,11 +316,27 @@ registerStoreType({
         },
         ceil: { type: 'gyp' },
       });
-    P.door('sales', 'stock', { kind: 'swing', w: 1.6, at: p.flip ? 0.75 : 0.25, staff: true });
+    P.door('sales', 'stock', {
+      kind: 'swing',
+      w: 1.6,
+      at: p.flip ? 0.75 : 0.25,
+      staff: true,
+    });
     P.door('sales', 'wcA', { kind: 'hinged', w: 0.9 });
     P.door('sales', 'wcB', { kind: 'hinged', w: 0.9 });
-    P.door('stock', 'office', { kind: 'hinged', w: 0.9, vision: 'slot', staff: true });
-    P.door('stock', 'outside:back', { kind: 'hinged', w: 1.0, at: 0.5, locked: true, sign: false });
+    P.door('stock', 'office', {
+      kind: 'hinged',
+      w: 0.9,
+      vision: 'slot',
+      staff: true,
+    });
+    P.door('stock', 'outside:back', {
+      kind: 'hinged',
+      w: 1.0,
+      at: 0.5,
+      locked: true,
+      sign: false,
+    });
     P.storefront({
       style: p.facade.style,
       door: { kind: 'auto', w: P.doorW, x: P.doorX },
@@ -450,7 +515,14 @@ registerStoreType({
             D.paper.slice(0, 1),
           ],
         });
-        bigSign('HOUSEHOLD', at.x + sp.face.nx * 0.02, 2.75, at.z + sp.face.nz * 0.02, at.ry, 2.2);
+        bigSign(
+          'HOUSEHOLD',
+          at.x + sp.face.nx * 0.02,
+          2.75,
+          at.z + sp.face.nz * 0.02,
+          at.ry,
+          2.2,
+        );
         yield;
       }
       if (b - split > 1.5) {
@@ -461,13 +533,26 @@ registerStoreType({
           const wood = M.surf('wood', { c: [120, 84, 52], wear: 0.4 });
           G.boxB(wood, 0, 0, 0.45, l, 0.7, 0.9);
           G.boxB(M.flat('#1a1b1e', {}), 0, 0, 0.45, l - 0.1, 0.1, 0.86);
-          G.boxB(M.surf('fabric', { c: [40, 110, 50] }), 0, 1.75, 0.2, l, 0.3, 0.4);
-          ctx.light.led(ctx, [-l / 2 + 0.1, 1.73, 0.4], [l / 2 - 0.1, 1.73, 0.4], {
-            color: '#fff1d6',
-            k: 1.4,
-            every: 0.8,
-            d: [0, -0.8, 0.6],
-          });
+          G.boxB(
+            M.surf('fabric', { c: [40, 110, 50] }),
+            0,
+            1.75,
+            0.2,
+            l,
+            0.3,
+            0.4,
+          );
+          ctx.light.led(
+            ctx,
+            [-l / 2 + 0.1, 1.73, 0.4],
+            [l / 2 - 0.1, 1.73, 0.4],
+            {
+              color: '#fff1d6',
+              k: 1.4,
+              every: 0.8,
+              d: [0, -0.8, 0.6],
+            },
+          );
           const pids = D.produce;
           let k = 0;
           for (let u = -l / 2 + 0.3; u < l / 2 - 0.25; u += 0.5, k++) {
@@ -492,7 +577,14 @@ registerStoreType({
           ctx.shadow(0, 0.45, l + 0.2, 1.1);
           ctx.poi('browse', 0, 1.5, Math.PI, { zone: 'produce' });
         });
-        bigSign('PRODUCE', at.x + sp.face.nx * 0.02, 2.75, at.z + sp.face.nz * 0.02, at.ry, 2.2);
+        bigSign(
+          'PRODUCE',
+          at.x + sp.face.nx * 0.02,
+          2.75,
+          at.z + sp.face.nz * 0.02,
+          at.ry,
+          2.2,
+        );
         yield;
       }
     }
@@ -541,14 +633,29 @@ registerStoreType({
           return {
             sides: [A, B],
             ends: [
-              [SODA2L, CHIPS.slice(0, 2), CHIPS.slice(2), ['nutty-peanuts', 'gummi-gator']],
+              [
+                SODA2L,
+                CHIPS.slice(0, 2),
+                CHIPS.slice(2),
+                ['nutty-peanuts', 'gummi-gator'],
+              ],
               {
-                pegs: ['gatorbite-original', 'gatorbite-teriyaki', 'gummi-gator', 'nutty-peanuts'],
+                pegs: [
+                  'gatorbite-original',
+                  'gatorbite-teriyaki',
+                  'gummi-gator',
+                  'nutty-peanuts',
+                ],
                 sign: sg,
               },
             ].map((e, j) =>
               j === 0 && R.chance(0.4)
-                ? [D.pasta, D.sauce.slice(0, 3), D.cookies, D.cereal.slice(0, 2)]
+                ? [
+                    D.pasta,
+                    D.sauce.slice(0, 3),
+                    D.cookies,
+                    D.cereal.slice(0, 2),
+                  ]
                 : e,
             ),
           };
@@ -559,26 +666,38 @@ registerStoreType({
     // ---- front zone: checkout lanes away from the door, produce tables by the entrance, carts, baskets, magazines, ATM
     const doorX = P.doorX,
       cside = doorX > 0 ? -1 : 1,
-      lanes = Math.max(1, Math.min(4, Math.floor((S.w / 2 - 0.6 + Math.abs(doorX) * 0.5) / 2.1))),
+      lanes = Math.max(
+        1,
+        Math.min(4, Math.floor((S.w / 2 - 0.6 + Math.abs(doorX) * 0.5) / 2.1)),
+      ),
       lz = S.z1 - front / 2 - 0.2;
     for (let i = 0; i < lanes; i++) {
       const lx = cside * (S.w / 2 - 1.2 - i * 2.1);
       if (Math.abs(lx - doorX) < 1.9) break;
-      const co = checkoutLane(ctx, lx, lz, cside > 0 ? -Math.PI / 2 : Math.PI / 2, {
-        num: i + 1,
-        l: 2.7,
-        top: ['laminate', { c: [70, 72, 76] }],
-        front: ['laminate', { c: v.pal[0] === '#ffffff' ? [60, 60, 64] : hexRgb(v.pal[0]) }],
-        impulse: [
-          'nubo-milk',
-          'nubo-caramel',
-          'chicle-pop',
-          'polar-mints',
-          'nubo-almond',
-          'chispa-lighter',
-        ],
-        poleC: v.sign,
-      });
+      const co = checkoutLane(
+        ctx,
+        lx,
+        lz,
+        cside > 0 ? -Math.PI / 2 : Math.PI / 2,
+        {
+          num: i + 1,
+          l: 2.7,
+          top: ['laminate', { c: [70, 72, 76] }],
+          front: [
+            'laminate',
+            { c: v.pal[0] === '#ffffff' ? [60, 60, 64] : hexRgb(v.pal[0]) },
+          ],
+          impulse: [
+            'nubo-milk',
+            'nubo-caramel',
+            'chicle-pop',
+            'polar-mints',
+            'nubo-almond',
+            'chispa-lighter',
+          ],
+          poleC: v.sign,
+        },
+      );
       if (i === 0) {
         ctx.store.counterLocal = { x: lx, z: lz };
       }
@@ -600,14 +719,21 @@ registerStoreType({
     cartCorral(ctx, doorX + cside * 1.6, S.z1 - 0.95, Math.PI, 4);
     basketStack(ctx, doorX - cside * 1.3, S.z1 - 0.55, { c: v.pal[0] });
     floorMat(ctx, doorX, S.z1 - 1.3, 1.9, 1.4, [40, 36, 32]);
-    if (R.chance(0.6)) atm(ctx, -cside * (S.w / 2 - 0.4), S.z1 - 1.6, (cside * Math.PI) / 2);
-    trashCan(ctx, doorX - cside * 1.9, S.z1 - 0.4);
+    if (R.chance(0.6))
+      atm(ctx, -cside * (S.w / 2 - 0.46), S.z1 - 1.6, (cside * Math.PI) / 2); // back flush on the wall
+    trashCan(ctx, doorX - cside * 1.9, S.z1 - 0.54);
     if (v.pallets || R.chance(0.4)) {
-      pallet(ctx, (xs[0] + xs[xs.length - 1]) / 2 + R.jit(1), zb + 1.1, R.jit(0.2), {
-        layers: 0,
-        pid: R.pick(['cayo-12', 'lobo-12']),
-        wrap: false,
-      });
+      pallet(
+        ctx,
+        (xs[0] + xs[xs.length - 1]) / 2 + R.jit(1),
+        zb + 1.1,
+        R.jit(0.2),
+        {
+          layers: 0,
+          pid: R.pick(['cayo-12', 'lobo-12']),
+          wrap: false,
+        },
+      );
     }
     if (R.chance(0.5))
       chestFreezer(ctx, -cside * 1.2 + doorX * 0.2, zb + 1.2, 0, {
@@ -627,10 +753,17 @@ registerStoreType({
       lamp: p.lamp,
     });
     S.lit = true;
-    for (const z of [S.z0 + 1.5, S.cz, S.z1 - 2]) cctvDome(ctx, R.range(S.x0 + 1, S.x1 - 1), ch, z);
+    for (const z of [S.z0 + 1.5, S.cz, S.z1 - 2])
+      cctvDome(ctx, R.range(S.x0 + 1, S.x1 - 1), ch, z);
     convexMirror(ctx, S.x0 + 0.25, ch - 0.4, S.z0 + 0.95, Math.PI / 4);
     convexMirror(ctx, S.x1 - 0.25, ch - 0.4, S.z0 + 0.95, -Math.PI / 4);
-    exitSign(ctx, doorX, Math.min(ch - 0.12, ctx.front.gh + 0.25), S.z1 - 0.24, Math.PI);
+    exitSign(
+      ctx,
+      doorX,
+      Math.min(ch - 0.12, ctx.front.gh + 0.25),
+      S.z1 - 0.24,
+      Math.PI,
+    );
     const zg = S.z1 - 0.075;
     for (const b of ctx.front.glazed) {
       if (R.chance(0.45)) continue;
@@ -653,15 +786,27 @@ registerStoreType({
     const sg = prints.storeSign({
         style: v.painted ? 'painted' : 'box',
         sub:
-          v.key === 'mercado' ? 'CARNICERÍA · FRUTAS · BODEGA' : 'FRESH FOOD · PHARMACY · BAKERY',
+          v.key === 'mercado'
+            ? 'CARNICERÍA · FRUTAS · BODEGA'
+            : 'FRESH FOOD · PHARMACY · BAKERY',
         font: v.key === 'organic' ? 'serif' : 'block',
       }),
       sw = Math.min(P.W - 1, 8),
       sy = ctx.front.gh + ctx.front.fascia / 2;
-    G.box(M.flat(v.pal[0], { rough: 0.5 }), 0, sy, S.z1 + 0.06, sw + 0.12, sw / 5.2 + 0.1, 0.1);
+    G.box(
+      M.flat(v.pal[0], { rough: 0.5 }),
+      0,
+      sy,
+      S.z1 + 0.06,
+      sw + 0.12,
+      sw / 5.2 + 0.1,
+      0.1,
+    );
     G.plane(sg.mat, 0, sy, S.z1 + 0.112, sw, sw / 5.2, { uvRect: sg.rect });
     const hrs = prints.hours();
-    G.plane(hrs.mat, doorX + P.doorW / 2 + 0.3, 1.35, S.z1 - 0.02, 0.3, 0.36, { uvRect: hrs.rect });
+    G.plane(hrs.mat, doorX + P.doorW / 2 + 0.3, 1.35, S.z1 - 0.02, 0.3, 0.36, {
+      uvRect: hrs.rect,
+    });
     yield;
     // ---- back of house
     const K = P.get('stock'),
@@ -670,14 +815,29 @@ registerStoreType({
       const n = Math.floor(sp.len / 1.6);
       for (let i = 0; i < n; i++) {
         const at = P.onFace(sp.face, sp.a + ((i + 0.5) * sp.len) / n, 0);
+        // the staff lockers (below, against the same wall at K.x1 - 0.55) keep their spot: no rack in front of them
+        // (the library shelf stood across the locker doors; Nov 21 review)
+        const lockerGap = Math.hypot(at.x - (K.x1 - 0.55), at.z - K.z0);
+        if (lockerGap < 1.45 / 2 + 0.93 / 2 + 0.1) continue;
         stockRack(ctx, at.x, at.z, at.ry, { l: 1.45, h: 2.4 });
       }
     }
-    pallet(ctx, K.cx + R.jit(0.6), K.z1 - 1.0, R.jit(0.3), { layers: R.int(2, 4) });
+    // a pallet (1.2 x 1.0, turned a little) keeps 0.75 m from the side walls: in narrow stock rooms the second one
+    // stood 15 cm through the partition (tools/v2/interiors/prop_audit.mjs)
+    const palX = (x) => clamp(x, K.x0 + 0.75, K.x1 - 0.75);
+    pallet(ctx, palX(K.cx + R.jit(0.6)), K.z1 - 1.0, R.jit(0.3), {
+      layers: R.int(2, 4),
+    });
     if (K.w > 4)
-      pallet(ctx, K.cx + (K.w / 4) * (R.chance(0.5) ? 1 : -1), K.z1 - 1.0, R.jit(0.3), {
-        layers: R.int(1, 3),
-      });
+      pallet(
+        ctx,
+        palX(K.cx + (K.w / 4) * (R.chance(0.5) ? 1 : -1)),
+        K.z1 - 1.0,
+        R.jit(0.3),
+        {
+          layers: R.int(1, 3),
+        },
+      );
     handTruck(ctx, K.x0 + 0.6, K.z1 - 0.5, R() * 3);
     mopBucket(ctx, K.x1 - 0.5, K.z1 - 0.45, R() * 3);
     lockers(ctx, K.x1 - 0.55, K.z0 + 0.02, 0, 3);
@@ -714,7 +874,9 @@ registerStoreType({
       { role: 'stocker', routine: ['restock', 'face', 'mop'] },
     ];
   },
-  behaviors: { customers: ['cart', 'browse', 'cooler', 'produce', 'queue', 'pay', 'leave'] },
+  behaviors: {
+    customers: ['cart', 'browse', 'cooler', 'produce', 'queue', 'pay', 'leave'],
+  },
 });
 function hexRgb(h) {
   const n = parseInt(h.slice(1), 16);

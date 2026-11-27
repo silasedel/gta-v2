@@ -13,4 +13,11 @@ for (const k of data.tileKeys) {
   worst = Math.max(worst, performance.now() - a);
   if (g) tri += g.attributes.position.count / 3;
 }
-console.log('lod tris', tri, 'ms', (performance.now() - t).toFixed(0), 'worst', worst.toFixed(1));
+console.log(
+  'lod tris',
+  tri,
+  'ms',
+  (performance.now() - t).toFixed(0),
+  'worst',
+  worst.toFixed(1),
+);

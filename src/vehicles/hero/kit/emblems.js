@@ -1,6 +1,7 @@
 // Marque emblems and lettering, drawn in code (all invented for Southline).
 import * as THREE from 'three';
 import { canvasTex } from './geo.js';
+import { plateMaterial } from '../../model/extras.js';
 
 const cache = new Map();
 function chromeGrad(c, y0, y1) {
@@ -104,7 +105,9 @@ export function wordTex(
   if (!cache.has(k)) {
     const m = document.createElement('canvas').getContext('2d');
     m.font = font;
-    const wd = Math.ceil(m.measureText(text).width + spacing * text.length + 24),
+    const wd = Math.ceil(
+        m.measureText(text).width + spacing * text.length + 24,
+      ),
       h = 128;
     const tex = canvasTex(wd, h, (c) => {
       c.font = font;
@@ -141,36 +144,16 @@ export function decalMat(tex, opts = {}) {
     );
   return decalMats.get(k);
 }
-/** Southline "Southline" license plate texture with a seeded number. */
+/** Florida license plate texture (the same art as every other car: model/extras.js plateMaterial) with a seeded number. */
 export function plateTex(seed = 1) {
   let s = seed >>> 0 || 1;
   const r = () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296;
-  const A = 'ABCDEFGHJKLMNPRSTUVWXYZ',
+  const A = 'BCDFGHJKLMNPRSTVWXYZ',
     l = () => A[(r() * A.length) | 0],
     d = () => (r() * 10) | 0;
   const code = `${l()}${l()}${l()} ${d()}${l()}${d()}`;
-  const tex = canvasTex(512, 256, (c) => {
-    const g = c.createLinearGradient(0, 0, 0, 256);
-    g.addColorStop(0, '#fdf8ee');
-    g.addColorStop(1, '#f1dcb6');
-    c.fillStyle = g;
-    c.fillRect(0, 0, 512, 256);
-    c.strokeStyle = '#1b3f73';
-    c.lineWidth = 10;
-    c.strokeRect(9, 9, 494, 238);
-    c.fillStyle = '#e0602a';
-    c.beginPath();
-    c.arc(256, 62, 30, Math.PI, 0);
-    c.fill();
-    c.fillStyle = '#1b3f73';
-    c.font = 'bold 40px Arial';
-    c.textAlign = 'center';
-    c.fillText('SOUTHLINE', 256, 58);
-    c.fillStyle = '#122a4c';
-    c.font = 'bold 104px "Courier New", monospace';
-    c.fillText(code, 256, 180);
-    c.font = '24px Arial';
-    c.fillText('SUNSHINE COAST', 256, 228);
-  });
+  const mat = plateMaterial({ text: code, style: 0 });
+  const tex = mat.map;
+  mat.dispose();
   return { tex, code };
 }

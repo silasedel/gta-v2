@@ -24,10 +24,17 @@ const DIR = 'docs/v2/shots/people/r2seat';
 fs.mkdirSync(DIR, { recursive: true });
 const rep = { set: SET, cars: {} };
 await withBrowser(
-  { width: +(o.w || 1280), height: +(o.h || 800), maxSeconds: +(o.max || 1500) },
+  {
+    width: +(o.w || 1280),
+    height: +(o.h || 800),
+    maxSeconds: +(o.max || 1500),
+  },
   async (b) => {
     await b.goto('http://127.0.0.1:5200/?mute' + (o.q || ''));
-    await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      480,
+    );
     if (!(await startGame(b))) console.log('WARN: title did not close');
     await b.eval(
       `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; game.timeOfDay = ${o.tod || 12}; game.teleport(${AT[0]}, undefined, ${AT[1]}, 0); return 1; })()`,
@@ -102,7 +109,9 @@ await withBrowser(
         await b.screenshot(`${DIR}/${SET}_${key}_${vn}.png`);
       }
       if (o.nico) {
-        await b.eval(`(() => { game.cameraOverride = null; game.exitVehicle(); return 1; })()`);
+        await b.eval(
+          `(() => { game.cameraOverride = null; game.exitVehicle(); return 1; })()`,
+        );
         await b.sleep(500);
       }
     }
@@ -133,8 +142,13 @@ await withBrowser(
       `JSON.stringify((window.__seated || []).filter((c) => c._seat?.warned).length)`,
     );
     await b.eval('(game.cameraOverride = null, 1)');
-    rep.errors = [...new Set(b.errors)].filter((e) => !/favicon/.test(e)).slice(0, 30);
+    rep.errors = [...new Set(b.errors)]
+      .filter((e) => !/favicon/.test(e))
+      .slice(0, 30);
     console.log('errors', JSON.stringify(rep.errors));
   },
 );
-fs.writeFileSync(`docs/v2/reports/r2-people-${SET}.json`, JSON.stringify(rep, null, 1));
+fs.writeFileSync(
+  `docs/v2/reports/r2-people-${SET}.json`,
+  JSON.stringify(rep, null, 1),
+);

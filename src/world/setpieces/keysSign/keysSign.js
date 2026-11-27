@@ -17,10 +17,16 @@ import {
 
 export const KEYS_SIGN = { width: 6.4, height: 3.6, bottom: 2.05, yaw: -0.27 };
 const BASE =
-  (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.BASE_URL) || '/';
+  (typeof import.meta !== 'undefined' &&
+    import.meta.env &&
+    import.meta.env.BASE_URL) ||
+  '/';
 
 // Baked art (public/assets/signs). Falls back to painting in code if the files are missing.
-export async function loadKeysSignTextures(THREE, { base = BASE, anisotropy = 16 } = {}) {
+export async function loadKeysSignTextures(
+  THREE,
+  { base = BASE, anisotropy = 16 } = {},
+) {
   const L = new THREE.TextureLoader();
   const tex = async (file, srgb) => {
     const t = await L.loadAsync(base + 'assets/signs/' + file);
@@ -29,7 +35,9 @@ export async function loadKeysSignTextures(THREE, { base = BASE, anisotropy = 16
     return t;
   };
   const side = async (name) => {
-    const meta = await (await fetch(base + 'assets/signs/' + name + '.json')).json();
+    const meta = await (
+      await fetch(base + 'assets/signs/' + name + '.json')
+    ).json();
     const [color, normal, orm] = await Promise.all([
       tex(name + '_color.jpg', true),
       tex(name + '_normal.jpg'),
@@ -38,7 +46,10 @@ export async function loadKeysSignTextures(THREE, { base = BASE, anisotropy = 16
     return { color, normal, orm, outline: meta.outline };
   };
   try {
-    const [front, back] = await Promise.all([side('keys_welcome'), side('keys_back')]);
+    const [front, back] = await Promise.all([
+      side('keys_welcome'),
+      side('keys_back'),
+    ]);
     return { front, back };
   } catch (e) {
     console.warn('[keys-sign] baked art missing, painting in code', e);
@@ -117,7 +128,11 @@ const tn = (u, v, f, s, oct = 4) => {
     d = fbm((u - 1) * f, (v - 1) * f, oct, s);
   return lerp(lerp(a, b, u), lerp(c, d, u), v);
 };
-const mixc = (A, B, t) => [lerp(A[0], B[0], t), lerp(A[1], B[1], t), lerp(A[2], B[2], t)];
+const mixc = (A, B, t) => [
+  lerp(A[0], B[0], t),
+  lerp(A[1], B[1], t),
+  lerp(A[2], B[2], t),
+];
 function materials(THREE) {
   const C = (h) => hexRgb(h);
   const timber = surface(
@@ -147,7 +162,12 @@ function materials(THREE) {
         t = clamp(0.3 + n * 0.6 + (sp - 0.5) * 0.14),
         c = mixc(C('#8f8b80'), C('#d3cfc2'), t),
         k = (1 - st * 0.45) * (1 - pit * 0.25);
-      return [c[0] * k, c[1] * k, c[2] * k * 0.97, n * 0.4 + sp * 0.15 - pit * 0.6];
+      return [
+        c[0] * k,
+        c[1] * k,
+        c[2] * k * 0.97,
+        n * 0.4 + sp * 0.15 - pit * 0.6,
+      ];
     },
     { repeat: [0.5, 0.5], strength: 2, rough: 0.88 },
   );
@@ -184,7 +204,10 @@ function materials(THREE) {
     'palmbark',
     256,
     (u, v) => {
-      const ring = Math.pow(Math.abs(Math.sin(v * 3.1416 * 22 + tn(u, v, 4, 61) * 2.4)), 5),
+      const ring = Math.pow(
+          Math.abs(Math.sin(v * 3.1416 * 22 + tn(u, v, 4, 61) * 2.4)),
+          5,
+        ),
         n = tn(u * 3, v, 8, 63),
         t = clamp(0.25 + n * 0.6 - ring * 0.35),
         c = mixc(C('#5d5142'), C('#b3a58c'), t);
@@ -222,13 +245,36 @@ function materials(THREE) {
     },
     { repeat: [2, 6], strength: 3, rough: 0.93 },
   );
-  const paintEdge = new THREE.MeshStandardMaterial({ color: 0x1a3440, roughness: 0.7 });
-  const dark = new THREE.MeshStandardMaterial({ color: 0x1b1c1e, roughness: 0.6, metalness: 0.3 });
-  const coconut = new THREE.MeshStandardMaterial({ color: 0x6f5a2e, roughness: 0.8 });
-  const cone = new THREE.MeshStandardMaterial({ color: 0xd96a2a, roughness: 0.75 });
-  const white = new THREE.MeshStandardMaterial({ color: 0xe9e6dc, roughness: 0.7 });
-  const can = new THREE.MeshStandardMaterial({ color: 0xb9bcc0, roughness: 0.35, metalness: 0.9 });
-  const insul = new THREE.MeshStandardMaterial({ color: 0x8a5a44, roughness: 0.3 });
+  const paintEdge = new THREE.MeshStandardMaterial({
+    color: 0x1a3440,
+    roughness: 0.7,
+  });
+  const dark = new THREE.MeshStandardMaterial({
+    color: 0x1b1c1e,
+    roughness: 0.6,
+    metalness: 0.3,
+  });
+  const coconut = new THREE.MeshStandardMaterial({
+    color: 0x6f5a2e,
+    roughness: 0.8,
+  });
+  const cone = new THREE.MeshStandardMaterial({
+    color: 0xd96a2a,
+    roughness: 0.75,
+  });
+  const white = new THREE.MeshStandardMaterial({
+    color: 0xe9e6dc,
+    roughness: 0.7,
+  });
+  const can = new THREE.MeshStandardMaterial({
+    color: 0xb9bcc0,
+    roughness: 0.35,
+    metalness: 0.9,
+  });
+  const insul = new THREE.MeshStandardMaterial({
+    color: 0x8a5a44,
+    roughness: 0.3,
+  });
   return {
     timber,
     concrete,
@@ -264,7 +310,8 @@ function plantTextures(THREE) {
     for (let i = 0; i < 64; i++) {
       const t = i / 63,
         px = 14 + t * 486,
-        L = (70 * Math.sin(Math.PI * Math.pow(t, 0.6)) + 8) * (0.85 + R() * 0.3);
+        L =
+          (70 * Math.sin(Math.PI * Math.pow(t, 0.6)) + 8) * (0.85 + R() * 0.3);
       for (const s of [-1, 1]) {
         const g = (70 + R() * 70) | 0;
         x.strokeStyle = `rgb(${(g * 0.5) | 0},${g + 40},${(g * 0.42) | 0})`;
@@ -272,7 +319,12 @@ function plantTextures(THREE) {
         x.lineCap = 'round';
         x.beginPath();
         x.moveTo(px, 80);
-        x.quadraticCurveTo(px + 16, 80 + s * L * 0.5, px + 30 + R() * 10, 80 + s * L);
+        x.quadraticCurveTo(
+          px + 16,
+          80 + s * L * 0.5,
+          px + 30 + R() * 10,
+          80 + s * L,
+        );
         x.stroke();
         x.strokeStyle = 'rgba(20,50,20,0.5)';
         x.lineWidth = 1;
@@ -309,7 +361,10 @@ function plantTextures(THREE) {
       for (let v = -2; v <= 2; v++) {
         x.beginPath();
         x.moveTo(cx - Math.cos(a) * r * 0.8, cy - Math.sin(a) * r * 0.8);
-        x.lineTo(cx + Math.cos(a + v * 0.5) * r * 0.85, cy + Math.sin(a + v * 0.5) * r * 0.85);
+        x.lineTo(
+          cx + Math.cos(a + v * 0.5) * r * 0.85,
+          cy + Math.sin(a + v * 0.5) * r * 0.85,
+        );
         x.stroke();
       }
     }
@@ -375,7 +430,11 @@ export function buildKeysSign(THREE, opts = {}) {
     sz = sx,
     parent = null,
   ) => {
-    m4.compose(v3(x, y, z), q.setFromEuler(e.set(rx, ry, rz, 'YXZ')), v3(sx, sy, sz));
+    m4.compose(
+      v3(x, y, z),
+      q.setFromEuler(e.set(rx, ry, rz, 'YXZ')),
+      v3(sx, sy, sz),
+    );
     const g = geo.index ? geo.toNonIndexed() : geo.clone();
     g.applyMatrix4(m4);
     if (parent) g.applyMatrix4(parent);
@@ -399,7 +458,10 @@ export function buildKeysSign(THREE, opts = {}) {
   if (textures) {
     const ol = textures.front.outline,
       shape = new THREE.Shape(
-        ol.map(([u, v]) => new THREE.Vector2((u - 0.5) * S.width, (1 - v) * S.height)),
+        ol.map(
+          ([u, v]) =>
+            new THREE.Vector2((u - 0.5) * S.width, (1 - v) * S.height),
+        ),
       );
     const fg = new THREE.ShapeGeometry(shape, 4),
       uv = fg.attributes.uv,
@@ -475,7 +537,11 @@ export function buildKeysSign(THREE, opts = {}) {
     eg.computeVertexNormals();
     const edge = new THREE.Mesh(
       eg,
-      new THREE.MeshStandardMaterial({ color: 0x23404a, roughness: 0.8, side: THREE.DoubleSide }),
+      new THREE.MeshStandardMaterial({
+        color: 0x23404a,
+        roughness: 0.8,
+        side: THREE.DoubleSide,
+      }),
     );
     edge.position.set(0, S.bottom, 0.2);
     edge.castShadow = true;
@@ -485,14 +551,111 @@ export function buildKeysSign(THREE, opts = {}) {
   const postX = [-1.75, 1.75],
     postH = S.bottom + S.height - 0.25;
   for (const px of postX) {
-    put('timber', box(0.26, postH, 0.26), px, postH / 2, 0, 0, 0, 0, 1, 1, 1, signM);
-    put('timber', box(0.3, 0.06, 0.3), px, postH + 0.03, 0, 0, 0, 0, 1, 1, 1, signM); // weather cap
-    put('concrete', cyl(0.42, 0.46, 0.34, 18), px, 0.17, 0, 0, 0, 0, 1, 1, 1, signM);
-    put('timber', box(0.14, 2.6, 0.14), px, 1.05, -0.95, 0.72, 0, 0, 1, 1, 1, signM); // raking brace to the back
-    put('concrete', box(0.5, 0.2, 0.5), px, 0.1, -1.85, 0, 0, 0, 1, 1, 1, signM);
-    for (const by of [0.6, 1.5, S.bottom + 0.5, S.bottom + 1.8, S.bottom + 3.0]) {
-      put('galv', cyl(0.028, 0.028, 0.02, 8), px, by, 0.135, Math.PI / 2, 0, 0, 1, 1, 1, signM);
-      put('galv', cyl(0.045, 0.045, 0.006, 8), px, by, 0.132, Math.PI / 2, 0, 0, 1, 1, 1, signM);
+    put(
+      'timber',
+      box(0.26, postH, 0.26),
+      px,
+      postH / 2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      signM,
+    );
+    put(
+      'timber',
+      box(0.3, 0.06, 0.3),
+      px,
+      postH + 0.03,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      signM,
+    ); // weather cap
+    put(
+      'concrete',
+      cyl(0.42, 0.46, 0.34, 18),
+      px,
+      0.17,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      signM,
+    );
+    put(
+      'timber',
+      box(0.14, 2.6, 0.14),
+      px,
+      1.05,
+      -0.95,
+      0.72,
+      0,
+      0,
+      1,
+      1,
+      1,
+      signM,
+    ); // raking brace to the back
+    put(
+      'concrete',
+      box(0.5, 0.2, 0.5),
+      px,
+      0.1,
+      -1.85,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      signM,
+    );
+    for (const by of [
+      0.6,
+      1.5,
+      S.bottom + 0.5,
+      S.bottom + 1.8,
+      S.bottom + 3.0,
+    ]) {
+      put(
+        'galv',
+        cyl(0.028, 0.028, 0.02, 8),
+        px,
+        by,
+        0.135,
+        Math.PI / 2,
+        0,
+        0,
+        1,
+        1,
+        1,
+        signM,
+      );
+      put(
+        'galv',
+        cyl(0.045, 0.045, 0.006, 8),
+        px,
+        by,
+        0.132,
+        Math.PI / 2,
+        0,
+        0,
+        1,
+        1,
+        1,
+        signM,
+      );
     }
     const w = new THREE.Vector3(px, 0, 0).applyMatrix4(signM);
     colliders.push({
@@ -509,7 +672,20 @@ export function buildKeysSign(THREE, opts = {}) {
   for (const sy of [S.bottom + 0.35, S.bottom + 1.75, S.bottom + 3.05]) {
     put('timber', box(4.6, 0.19, 0.045), 0, sy, 0.152, 0, 0, 0, 1, 1, 1, signM);
     for (const px of postX)
-      put('galv', box(0.32, 0.26, 0.012), px, sy, 0.13, 0, 0, 0, 1, 1, 1, signM);
+      put(
+        'galv',
+        box(0.32, 0.26, 0.012),
+        px,
+        sy,
+        0.13,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        signM,
+      );
   }
   {
     const w = new THREE.Vector3(0, 0, 0.2).applyMatrix4(signM);
@@ -529,11 +705,76 @@ export function buildKeysSign(THREE, opts = {}) {
     lenses = [];
   for (const lx of [-1.75, 1.75]) {
     const top = postH + 0.06;
-    put('galv', cyl(0.03, 0.03, 0.75, 8), lx, top + 0.36, 0, 0, 0, 0, 1, 1, 1, signM);
-    put('galv', cyl(0.028, 0.028, 1.5, 8), lx, top + 0.72, 0.72, Math.PI / 2, 0, 0, 1, 1, 1, signM);
-    put('dark', box(0.42, 0.13, 0.3), lx, top + 0.66, 1.5, -1.05, 0, 0, 1, 1, 1, signM);
-    put('dark', box(0.46, 0.02, 0.36), lx, top + 0.78, 1.46, -1.05, 0, 0, 1, 1, 1, signM); // visor
-    put('galv', cyl(0.012, 0.012, postH, 6), lx + 0.1, postH / 2, -0.14, 0, 0, 0, 1, 1, 1, signM); // conduit
+    put(
+      'galv',
+      cyl(0.03, 0.03, 0.75, 8),
+      lx,
+      top + 0.36,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      signM,
+    );
+    put(
+      'galv',
+      cyl(0.028, 0.028, 1.5, 8),
+      lx,
+      top + 0.72,
+      0.72,
+      Math.PI / 2,
+      0,
+      0,
+      1,
+      1,
+      1,
+      signM,
+    );
+    put(
+      'dark',
+      box(0.42, 0.13, 0.3),
+      lx,
+      top + 0.66,
+      1.5,
+      -1.05,
+      0,
+      0,
+      1,
+      1,
+      1,
+      signM,
+    );
+    put(
+      'dark',
+      box(0.46, 0.02, 0.36),
+      lx,
+      top + 0.78,
+      1.46,
+      -1.05,
+      0,
+      0,
+      1,
+      1,
+      1,
+      signM,
+    ); // visor
+    put(
+      'galv',
+      cyl(0.012, 0.012, postH, 6),
+      lx + 0.1,
+      postH / 2,
+      -0.14,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      signM,
+    ); // conduit
     const lens = new THREE.Mesh(
       new THREE.PlaneGeometry(0.36, 0.22),
       new THREE.MeshStandardMaterial({
@@ -549,11 +790,28 @@ export function buildKeysSign(THREE, opts = {}) {
     sign.add(lens);
     lenses.push(lens);
     const lp = new THREE.Vector3(lx, top + 0.58, 1.42).applyMatrix4(signM),
-      lt = new THREE.Vector3(lx * 0.55, S.bottom + S.height * 0.45, 0.2).applyMatrix4(signM);
+      lt = new THREE.Vector3(
+        lx * 0.55,
+        S.bottom + S.height * 0.45,
+        0.2,
+      ).applyMatrix4(signM);
     lights.push({ position: lp, target: lt, color: 0xffe6b8, intensity: 1 });
   }
   put('galv', box(0.3, 0.4, 0.14), -1.75, 1.5, -0.22, 0, 0, 0, 1, 1, 1, signM); // switch / photocell box
-  put('dark', cyl(0.035, 0.035, 0.07, 8), -1.75, 1.74, -0.22, 0, 0, 0, 1, 1, 1, signM);
+  put(
+    'dark',
+    cyl(0.035, 0.035, 0.07, 8),
+    -1.75,
+    1.74,
+    -0.22,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    signM,
+  );
 
   // ------------------------------------------------ planted bed: coral rock ring, mulch, sea grape, palms, weeds
   const bedRX = 5.2,
@@ -666,7 +924,13 @@ export function buildKeysSign(THREE, opts = {}) {
     const pts = [];
     for (let i = 0; i <= 8; i++) {
       const t = i / 8;
-      pts.push(v3(x + Math.cos(la) * lean * t * t, h * t, z + Math.sin(la) * lean * t * t));
+      pts.push(
+        v3(
+          x + Math.cos(la) * lean * t * t,
+          h * t,
+          z + Math.sin(la) * lean * t * t,
+        ),
+      );
     }
     const curve = new THREE.CatmullRomCurve3(pts),
       tg = new THREE.TubeGeometry(curve, 16, 0.17, 9, false);
@@ -710,11 +974,34 @@ export function buildKeysSign(THREE, opts = {}) {
           cz = Math.sin(a) * d,
           sx = -Math.sin(a),
           sz = Math.cos(a);
-        P.push(cx - sx * wv, y - dr, cz - sz * wv, cx, y, cz, cx + sx * wv, y - dr, cz + sz * wv);
+        P.push(
+          cx - sx * wv,
+          y - dr,
+          cz - sz * wv,
+          cx,
+          y,
+          cz,
+          cx + sx * wv,
+          y - dr,
+          cz + sz * wv,
+        );
         U.push(t, 0, t, 0.5, t, 1);
         if (s < seg) {
           const o = s * 3;
-          I.push(o, o + 3, o + 1, o + 1, o + 3, o + 4, o + 1, o + 4, o + 2, o + 2, o + 4, o + 5);
+          I.push(
+            o,
+            o + 3,
+            o + 1,
+            o + 1,
+            o + 3,
+            o + 4,
+            o + 1,
+            o + 4,
+            o + 2,
+            o + 2,
+            o + 4,
+            o + 5,
+          );
         }
       }
       const g = new THREE.BufferGeometry();
@@ -729,7 +1016,10 @@ export function buildKeysSign(THREE, opts = {}) {
     crown.add(fm);
     for (let i = 0; i < 5; i++) {
       const a = R() * 6.3;
-      const c = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), M.coconut);
+      const c = new THREE.Mesh(
+        new THREE.SphereGeometry(0.13, 10, 8),
+        M.coconut,
+      );
       c.position.set(Math.cos(a) * 0.24, -0.22 - R() * 0.1, Math.sin(a) * 0.24);
       c.scale.y = 1.15;
       crown.add(c);
@@ -749,9 +1039,11 @@ export function buildKeysSign(THREE, opts = {}) {
   ];
   const weed = (x, z, s) => {
     const ry = R() * 3;
-    for (const t of tuft) put('grass', t, x, 0.02, z, 0, ry, 0, s * (0.8 + R() * 0.5), s, s);
+    for (const t of tuft)
+      put('grass', t, x, 0.02, z, 0, ry, 0, s * (0.8 + R() * 0.5), s, s);
   };
-  for (let i = 0; i < 46; i++) weed(-3.95 + R.gauss() * 0.14, -11 + R() * 26, 0.3 + R() * 0.45);
+  for (let i = 0; i < 46; i++)
+    weed(-3.95 + R.gauss() * 0.14, -11 + R() * 26, 0.3 + R() * 0.45);
   for (let i = 0; i < 40; i++) {
     const a = R() * 6.3;
     weed(
@@ -760,7 +1052,8 @@ export function buildKeysSign(THREE, opts = {}) {
       0.3 + R() * 0.5,
     );
   }
-  for (let i = 0; i < 26; i++) weed(-2.5 + R() * 6, -0.6 + R.gauss() * 0.8, 0.45 + R() * 0.6);
+  for (let i = 0; i < 26; i++)
+    weed(-2.5 + R() * 6, -0.6 + R.gauss() * 0.8, 0.45 + R() * 0.6);
 
   // ------------------------------------------------ road edge: jersey barrier run, then W-beam guardrail
   {
@@ -777,7 +1070,10 @@ export function buildKeysSign(THREE, opts = {}) {
     ];
     s.moveTo(pr[0][0], pr[0][1]);
     for (const p of pr.slice(1)) s.lineTo(p[0], p[1]);
-    const seg = new THREE.ExtrudeGeometry(s, { depth: 3.62, bevelEnabled: false });
+    const seg = new THREE.ExtrudeGeometry(s, {
+      depth: 3.62,
+      bevelEnabled: false,
+    });
     for (let i = 0; i < 6; i++) {
       const z = -9.5 + i * 3.66,
         yaw = R.gauss() * 0.006;
@@ -795,7 +1091,10 @@ export function buildKeysSign(THREE, opts = {}) {
       });
     }
     // sloped end section facing traffic
-    const end = new THREE.ExtrudeGeometry(s, { depth: 2.4, bevelEnabled: false });
+    const end = new THREE.ExtrudeGeometry(s, {
+      depth: 2.4,
+      bevelEnabled: false,
+    });
     {
       const p = end.attributes.position;
       for (let i = 0; i < p.count; i++) {
@@ -844,7 +1143,16 @@ export function buildKeysSign(THREE, opts = {}) {
       put('galv', box(0.1, 0.9, 0.14), -4.38, 0.42, z);
       put('timber', box(0.14, 0.34, 0.18), -4.44, 0.6, z);
     }
-    colliders.push({ type: 'box', x: -4.45, y: 0.4, z: -17.1, hx: 0.12, hy: 0.4, hz: 7.5, ry: 0 });
+    colliders.push({
+      type: 'box',
+      x: -4.45,
+      y: 0.4,
+      z: -17.1,
+      hx: 0.12,
+      hy: 0.4,
+      hz: 7.5,
+      ry: 0,
+    });
   }
   // ------------------------------------------------ utility poles with crossarms, transformer, sagging conductors
   const poleZ = [-64, -32, 0, 32, 64],
@@ -866,12 +1174,45 @@ export function buildKeysSign(THREE, opts = {}) {
       lz = R.gauss() * 0.02;
     put('pole', cyl(0.115, 0.165, poleH, 10), poleX, poleH / 2, pz, lz, 0, lx);
     put('pole', box(2.5, 0.11, 0.13), poleX, poleH - 0.7, pz + 0.14);
-    put('galv', box(0.04, 0.9, 0.012), poleX - 0.45, poleH - 1.05, pz + 0.2, 0, 0, 0.9);
-    put('galv', box(0.04, 0.9, 0.012), poleX + 0.45, poleH - 1.05, pz + 0.2, 0, 0, -0.9);
+    put(
+      'galv',
+      box(0.04, 0.9, 0.012),
+      poleX - 0.45,
+      poleH - 1.05,
+      pz + 0.2,
+      0,
+      0,
+      0.9,
+    );
+    put(
+      'galv',
+      box(0.04, 0.9, 0.012),
+      poleX + 0.45,
+      poleH - 1.05,
+      pz + 0.2,
+      0,
+      0,
+      -0.9,
+    );
     for (const a of att.slice(0, 3)) {
-      put('insul', cyl(0.045, 0.06, 0.15, 8), poleX + a[0], poleH - 0.6, pz + 0.14);
+      put(
+        'insul',
+        cyl(0.045, 0.06, 0.15, 8),
+        poleX + a[0],
+        poleH - 0.6,
+        pz + 0.14,
+      );
     }
-    put('insul', cyl(0.04, 0.04, 0.1, 8), poleX + 0.12, poleH - 2.0, pz, 0, 0, Math.PI / 2);
+    put(
+      'insul',
+      cyl(0.04, 0.04, 0.1, 8),
+      poleX + 0.12,
+      poleH - 2.0,
+      pz,
+      0,
+      0,
+      Math.PI / 2,
+    );
     if (i === 2) {
       put('galv', cyl(0.27, 0.27, 0.78, 14), poleX - 0.42, poleH - 2.9, pz);
       put('galv', cyl(0.28, 0.28, 0.03, 14), poleX - 0.42, poleH - 2.5, pz);
@@ -880,7 +1221,16 @@ export function buildKeysSign(THREE, opts = {}) {
     }
     if (i === 1 || i === 3) {
       // street light arm
-      put('galv', cyl(0.03, 0.03, 2.2, 8), poleX - 1.1, poleH - 3.2, pz, 0, 0, Math.PI / 2 - 0.22);
+      put(
+        'galv',
+        cyl(0.03, 0.03, 2.2, 8),
+        poleX - 1.1,
+        poleH - 3.2,
+        pz,
+        0,
+        0,
+        Math.PI / 2 - 0.22,
+      );
       put('dark', box(0.55, 0.11, 0.24), poleX - 2.25, poleH - 2.98, pz);
     }
     colliders.push({ type: 'cyl', x: poleX, y: 2, z: pz, r: 0.17, hh: 2 });
@@ -902,7 +1252,9 @@ export function buildKeysSign(THREE, opts = {}) {
             pz + (z1 - pz) * t1 + 0.14,
           );
           if (k < 4 && (i === 1 || i === 2) && s > 1 && s < n - 2 && R() < 0.3)
-            perches.push(v3(poleX + a[0], y0 + 0.012, pz + (z1 - pz) * t0 + 0.14));
+            perches.push(
+              v3(poleX + a[0], y0 + 0.012, pz + (z1 - pz) * t0 + 0.14),
+            );
         }
       });
   });
@@ -910,7 +1262,10 @@ export function buildKeysSign(THREE, opts = {}) {
   {
     const wg = new THREE.BufferGeometry();
     wg.setAttribute('position', new THREE.Float32BufferAttribute(wirePts, 3));
-    const wires = new THREE.LineSegments(wg, new THREE.LineBasicMaterial({ color: 0x15171a }));
+    const wires = new THREE.LineSegments(
+      wg,
+      new THREE.LineBasicMaterial({ color: 0x15171a }),
+    );
     wires.name = 'wires';
     group.add(wires);
   }
@@ -928,7 +1283,10 @@ export function buildKeysSign(THREE, opts = {}) {
     String(mile)
       .split('')
       .forEach((dch, i) =>
-        drawFHWA(x, dch, 64, 200 + i * 128, 96, { series: 'D', align: 'center' }),
+        drawFHWA(x, dch, 64, 200 + i * 128, 96, {
+          series: 'D',
+          align: 'center',
+        }),
       );
     const g = x.createLinearGradient(0, 0, 0, 512);
     g.addColorStop(0, 'rgba(60,50,30,0)');
@@ -947,13 +1305,72 @@ export function buildKeysSign(THREE, opts = {}) {
     group.add(mm);
     put('galv', box(0.3, 1.2, 0.004), -3.75, 1.75, 16.195, 0, 0.06, 0);
     put('galv', box(0.07, 2.35, 0.03), -3.75, 1.17, 16.17, 0, 0.06, 0.012);
-    colliders.push({ type: 'cyl', x: -3.75, y: 0.8, z: 16.17, r: 0.05, hh: 0.8, bend: true });
+    colliders.push({
+      type: 'cyl',
+      x: -3.75,
+      y: 0.8,
+      z: 16.17,
+      r: 0.05,
+      hh: 0.8,
+      bend: true,
+    });
   }
-  put('can', cyl(0.033, 0.033, 0.12, 10), -3.7, 0.035, 4.2, Math.PI / 2, 0.7, 0);
-  put('can', cyl(0.033, 0.03, 0.1, 10), -3.2, 0.035, -2.6, Math.PI / 2, 2.1, 0, 1, 0.8, 1);
-  put('white', cyl(0.045, 0.032, 0.11, 10), -3.4, 0.045, 6.6, Math.PI / 2, 1.2, 0);
-  put('white', new THREE.IcosahedronGeometry(0.16, 1), 2.9, 0.42, 1.55, 0.3, 0.5, 0, 1.2, 0.5, 0.8);
-  put('cone', new THREE.ConeGeometry(0.16, 0.62, 12, 1, true), -3.3, 0.16, 11.2, 1.45, 0.6, 0);
+  put(
+    'can',
+    cyl(0.033, 0.033, 0.12, 10),
+    -3.7,
+    0.035,
+    4.2,
+    Math.PI / 2,
+    0.7,
+    0,
+  );
+  put(
+    'can',
+    cyl(0.033, 0.03, 0.1, 10),
+    -3.2,
+    0.035,
+    -2.6,
+    Math.PI / 2,
+    2.1,
+    0,
+    1,
+    0.8,
+    1,
+  );
+  put(
+    'white',
+    cyl(0.045, 0.032, 0.11, 10),
+    -3.4,
+    0.045,
+    6.6,
+    Math.PI / 2,
+    1.2,
+    0,
+  );
+  put(
+    'white',
+    new THREE.IcosahedronGeometry(0.16, 1),
+    2.9,
+    0.42,
+    1.55,
+    0.3,
+    0.5,
+    0,
+    1.2,
+    0.5,
+    0.8,
+  );
+  put(
+    'cone',
+    new THREE.ConeGeometry(0.16, 0.62, 12, 1, true),
+    -3.3,
+    0.16,
+    11.2,
+    1.45,
+    0.6,
+    0,
+  );
   put('dark', box(0.36, 0.03, 0.36), -3.38, 0.18, 10.93, 1.45, 0.6, 0);
   put('can', cyl(0.19, 0.19, 0.03, 20), -3.98, 0.2, 1.4, 0, 0, 1.25);
   put('dark', cyl(0.07, 0.07, 0.034, 10), -3.98, 0.2, 1.4, 0, 0, 1.25);
@@ -1103,18 +1520,31 @@ export function buildKeysSign(THREE, opts = {}) {
     tl.translate(0, -0.02, -0.13);
     return mergeGeometries([b, h, bk, tl].map((g) => g.toNonIndexed()));
   })();
-  const birdMat = new THREE.MeshStandardMaterial({ color: 0x2a2622, roughness: 0.8 }),
+  const birdMat = new THREE.MeshStandardMaterial({
+      color: 0x2a2622,
+      roughness: 0.8,
+    }),
     wingGeo = new THREE.PlaneGeometry(0.2, 0.09);
   wingGeo.translate(0.1, 0, 0);
   wingGeo.rotateX(-Math.PI / 2);
-  const birds = perches.slice(0, 11).map((p, i) => {
+  // Nov 25 (user: "remove all birds that are your models, only use mine"): no procedural birds on the wires unless
+  // ?seabirds=1 (the user's bird models are standing herons, which do not perch on wires)
+  const wireBirds =
+    typeof location !== 'undefined' && /[?&]seabirds=1\b/.test(location.search)
+      ? 11
+      : 0;
+  const birds = perches.slice(0, wireBirds).map((p, i) => {
     const g = new THREE.Group(),
       body = new THREE.Mesh(birdGeo, birdMat);
     body.position.y = 0.06;
     g.add(body);
     const wl = new THREE.Mesh(
         wingGeo,
-        new THREE.MeshStandardMaterial({ color: 0x2f2a26, roughness: 0.8, side: THREE.DoubleSide }),
+        new THREE.MeshStandardMaterial({
+          color: 0x2f2a26,
+          roughness: 0.8,
+          side: THREE.DoubleSide,
+        }),
       ),
       wr = wl.clone();
     wr.scale.x = -1;
@@ -1159,14 +1589,18 @@ export function buildKeysSign(THREE, opts = {}) {
     glowMat.opacity = 0.16 * night;
     for (const h of halos) h.material.opacity = 0.75 * night;
     crowns.forEach((c, i) => {
-      c.rotation.z = Math.sin(clock * 0.7 + i * 2) * 0.025 * (1 + (ctx.wind || 0));
+      c.rotation.z =
+        Math.sin(clock * 0.7 + i * 2) * 0.025 * (1 + (ctx.wind || 0));
       c.rotation.x = Math.cos(clock * 0.53 + i) * 0.02;
     });
     if (ctx.playerLocal && scatterT <= 0) {
       for (const b of birds) {
         if (
-          b.home.distanceToSquared(ctx.playerLocal) < 16 * 16 * (ctx.loud ? 9 : 1) &&
-          (ctx.loud || ctx.playerLocal.y > 4 || b.home.distanceToSquared(ctx.playerLocal) < 121)
+          b.home.distanceToSquared(ctx.playerLocal) <
+            16 * 16 * (ctx.loud ? 9 : 1) &&
+          (ctx.loud ||
+            ctx.playerLocal.y > 4 ||
+            b.home.distanceToSquared(ctx.playerLocal) < 121)
         ) {
           scatterBirds('player');
           break;
@@ -1176,7 +1610,8 @@ export function buildKeysSign(THREE, opts = {}) {
     if (scatterT > 0) scatterT -= dt;
     for (const b of birds) {
       if (b.state === 0) {
-        b.g.position.y = b.home.y + Math.max(0, Math.sin(clock * 0.9 + b.ph) - 0.985) * 1.2;
+        b.g.position.y =
+          b.home.y + Math.max(0, Math.sin(clock * 0.9 + b.ph) - 0.985) * 1.2;
         b.g.rotation.x = Math.sin(clock * 1.7 + b.ph) * 0.06;
         continue;
       }
@@ -1197,7 +1632,10 @@ export function buildKeysSign(THREE, opts = {}) {
         b.home.y + (3 + b.r * 0.35) * k + Math.sin(b.t * 1.3) * 0.5 * k,
         b.home.z + Math.sin(a) * b.r * 1.6 * k,
       );
-      b.g.rotation.y = Math.atan2(tmp.x - b.g.position.x, tmp.z - b.g.position.z);
+      b.g.rotation.y = Math.atan2(
+        tmp.x - b.g.position.x,
+        tmp.z - b.g.position.z,
+      );
       b.g.position.copy(tmp);
       if (scatterT <= 0) {
         b.state = 0;
@@ -1214,5 +1652,16 @@ export function buildKeysSign(THREE, opts = {}) {
       }
     });
   }
-  return { group, colliders, lights, perches, birds, update, scatterBirds, dispose, sign, size: S };
+  return {
+    group,
+    colliders,
+    lights,
+    perches,
+    birds,
+    update,
+    scatterBirds,
+    dispose,
+    sign,
+    size: S,
+  };
 }

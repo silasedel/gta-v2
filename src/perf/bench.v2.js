@@ -9,17 +9,43 @@
 export const order = 990;
 
 const Q =
-  typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams();
+  typeof location !== 'undefined'
+    ? new URLSearchParams(location.search)
+    : new URLSearchParams();
 
 const ROUTE = [
   { id: 'spawn', kind: 'stand', secs: 12, tod: 11 },
   { id: 'walk', kind: 'walk', secs: 12, tod: 11 },
   { id: 'keys', kind: 'drive', at: [-836, 5272], secs: 35, tod: 12, speed: 27 },
-  { id: 'downtown', kind: 'drive', at: [407, -110], secs: 35, tod: 15, speed: 22 },
+  {
+    id: 'downtown',
+    kind: 'drive',
+    at: [407, -110],
+    secs: 35,
+    tod: 15,
+    speed: 22,
+  },
   { id: 'beach', kind: 'walk', at: [2745, -660], secs: 15, tod: 13 }, // on the sand (2332, -660 is the district center, inside a store)
   { id: 'night', kind: 'drive', at: [407, -110], secs: 30, tod: 22, speed: 22 },
   { id: 'house', kind: 'walk', house: true, secs: 15, tod: 16 }, // Nico's house and dock (the story start)
 ];
+// ?benchroute=full (60 fps pass, Nov 21): the segments the user plays most, at the user's resolution in the Mac app
+const FULL = [
+  { id: 'downtown', kind: 'drive', at: [407, -110], secs: 30, tod: 15, speed: 22 },
+  { id: 'night', kind: 'drive', at: [407, -110], secs: 25, tod: 22, speed: 22 },
+  { id: 'brickell', kind: 'drive', at: [0, 1760], secs: 25, tod: 14, speed: 20 },
+  { id: 'keys', kind: 'drive', at: [-836, 5272], secs: 30, tod: 12, speed: 27 },
+  { id: 'glades', kind: 'airboat', at: [-2300, -1000], secs: 30, tod: 11 },
+  { id: 'chase', kind: 'drive', at: [407, -110], secs: 25, tod: 16, speed: 24, wanted: 3 },
+  { id: 'interior', kind: 'walk', interior: true, secs: 15, tod: 14 },
+];
+if (Q.get('benchroute') === 'full') ROUTE.splice(0, ROUTE.length, ...FULL);
+// ?benchonly=downtown,chase: only these segments (quick A/B runs)
+if (Q.get('benchonly')) {
+  const only = Q.get('benchonly').split(',');
+  const keep = ROUTE.filter((r) => only.includes(r.id));
+  ROUTE.splice(0, ROUTE.length, ...keep);
+}
 
 function pct(sorted, p) {
   if (!sorted.length) return 0;
@@ -55,14 +81,25 @@ export function initV2(game) {
   const label = Q.get('bench');
   if (!label) return;
   const scale = +(Q.get('benchsecs') || 1);
-  const B = (game.bench = { label, seg: null, segs: [], frames: [], worst: [], done: false });
+  const B = (game.bench = {
+    label,
+    seg: null,
+    segs: [],
+    frames: [],
+    worst: [],
+    done: false,
+  });
   const keys = new Set();
   const key = (code, down) => {
     if (down === keys.has(code)) return;
     if (down) keys.add(code);
     else keys.delete(code);
     dispatchEvent(
-      new KeyboardEvent(down ? 'keydown' : 'keyup', { code, key: code, bubbles: true }),
+      new KeyboardEvent(down ? 'keydown' : 'keyup', {
+        code,
+        key: code,
+        bubbles: true,
+      }),
     );
   };
   const releaseAll = () => {
@@ -128,6 +165,7 @@ export function initV2(game) {
     S.tris += ri.triangles;
     S.n++;
     if (ri.calls > S.maxCalls) S.maxCalls = ri.calls;
+    S.floorSum += game.floor30?.level ?? 0;
     if (game.gpuFrameMs != null) {
       S.gpu += game.gpuFrameMs;
       S.gpuN++;
@@ -156,7 +194,13 @@ export function initV2(game) {
   function buildRoute(x, z, len) {
     const G = game.city?.roadGraph || game.city?.data?.roadGraph;
     if (!G?.nearestEdge) return null;
-    const rank = { trunk: 5, primary: 4, secondary: 3, tertiary: 2, residential: 1 };
+    const rank = {
+      trunk: 5,
+      primary: 4,
+      secondary: 3,
+      tertiary: 2,
+      residential: 1,
+    };
     const adj = new Map(); // node id -> edges (the runtime graph has no per-node lists)
     for (const f of G.edges) {
       for (const nid of [f.a, f.b]) {
@@ -205,7 +249,10 @@ export function initV2(game) {
         const ex = fp[1][0] - fp[0][0],
           ez = fp[1][1] - fp[0][1],
           el = Math.sqrt(ex * ex + ez * ez) || 1;
-        const sc = ((dx * ex + dz * ez) / (dl * el)) * 2 + (rank[f.kind] || 0) * 0.35 + rnd() * 0.6;
+        const sc =
+          ((dx * ex + dz * ez) / (dl * el)) * 2 +
+          (rank[f.kind] || 0) * 0.35 +
+          rnd() * 0.6;
         if (!best || sc > best[0]) best = [sc, f];
       }
       if (!best) break;
@@ -214,7 +261,10 @@ export function initV2(game) {
     const cum = [0];
     for (let i = 1; i < pts.length; i++)
       cum.push(
-        cum[i - 1] + Math.sqrt((pts[i][0] - pts[i - 1][0]) ** 2 + (pts[i][2] - pts[i - 1][2]) ** 2),
+        cum[i - 1] +
+          Math.sqrt(
+            (pts[i][0] - pts[i - 1][0]) ** 2 + (pts[i][2] - pts[i - 1][2]) ** 2,
+          ),
       );
     return { pts, cum };
   }
@@ -239,9 +289,15 @@ export function initV2(game) {
     const v = drive.v;
     if (!v?.body?.isValid?.()) return;
     const s = drive.s;
+    // QA Nov 21: the kinematic car rams traffic and curbs with unlimited force, so the crash rules burned it out and
+    // killed the driver within seconds (the segment then measured the WASTED screen and a hospital lot, not a drive)
+    v.health = 1e9;
+    guardDriver();
     at(drive.R, s, _p);
     const gy = game.groundHeightAt ? game.groundHeightAt(_p.x, _p.z) : null;
-    const y = (Number.isFinite(gy) ? gy : _p.y) + 0.9;
+    // on a bridge or causeway the ground is the water / land under the deck: the road's own height wins (the Keys
+    // segment drove under the Overseas decks)
+    const y = (Number.isFinite(gy) ? Math.max(gy, _p.y) : _p.y) + 0.9;
     const half = _p.h / 2;
     // kinematic while the route drives it: a dynamic body teleported every sub-step into curbs and traffic made the solver
     // resolve deep penetrations (a cost a real drive never has); it still pushes traffic and streams like a real car
@@ -256,17 +312,45 @@ export function initV2(game) {
     }
     if (drive.kin === true) {
       v.body.setNextKinematicTranslation({ x: _p.x, y, z: _p.z });
-      v.body.setNextKinematicRotation({ x: 0, y: Math.sin(half), z: 0, w: Math.cos(half) });
+      v.body.setNextKinematicRotation({
+        x: 0,
+        y: Math.sin(half),
+        z: 0,
+        w: Math.cos(half),
+      });
       return;
     }
     v.body.setTranslation({ x: _p.x, y, z: _p.z }, true);
-    v.body.setRotation({ x: 0, y: Math.sin(half), z: 0, w: Math.cos(half) }, true);
+    v.body.setRotation(
+      { x: 0, y: Math.sin(half), z: 0, w: Math.cos(half) },
+      true,
+    );
     v.body.setLinvel(
-      { x: Math.sin(_p.h) * drive.speed, y: 0, z: Math.cos(_p.h) * drive.speed },
+      {
+        x: Math.sin(_p.h) * drive.speed,
+        y: 0,
+        z: Math.cos(_p.h) * drive.speed,
+      },
       true,
     );
     v.body.setAngvel({ x: 0, y: 0, z: 0 }, true);
   });
+  // no crash injury while the bench drives: the kinematic car's impacts reach crashInjury.v2.js as 'crash' events
+  // (131 damage per hit, lethal in seconds), and that damage lands after the physics step, so restoring the health in
+  // this hook was too late for the death check. The bench car's own crash events are dropped instead.
+  function guardDriver() {
+    if (!game.emit || game.emit.benchSafe) {
+      if (game.player && game.player.health < 100) game.player.health = 100;
+      return;
+    }
+    const emit0 = game.emit;
+    const safe = function (name, e) {
+      if (drive && name === 'crash' && e?.vehicle === drive.v) return undefined;
+      return emit0.apply(this, arguments);
+    };
+    safe.benchSafe = true;
+    game.emit = safe;
+  }
   function endDrive() {
     try {
       if (drive.kin === true) {
@@ -317,6 +401,7 @@ export function initV2(game) {
       tris: 0,
       n: 0,
       maxCalls: 0,
+      floorSum: 0,
       gpu: 0,
       gpuN: 0,
       gc: 0,
@@ -342,6 +427,10 @@ export function initV2(game) {
       programsLive: progs.length,
       programIdMax: maxId,
       textures: game.renderer.info.memory.textures,
+      texOnGpu: game.texJanitor?.onGpu ?? null,
+      heapMB: performance.memory
+        ? Math.round(performance.memory.usedJSHeapSize / 1048576)
+        : null,
       geometries: game.renderer.info.memory.geometries,
       secs: +((performance.now() - S.t0) / 1000).toFixed(1),
       ...sum,
@@ -350,6 +439,7 @@ export function initV2(game) {
       cpuP99: ws.p99,
       calls: Math.round(S.calls / Math.max(1, S.n)),
       maxCalls: S.maxCalls,
+      floorAvg: +(S.floorSum / Math.max(1, S.n)).toFixed(2),
       tris: Math.round(S.tris / Math.max(1, S.n)),
       gpuMs: S.gpuN ? +(S.gpu / S.gpuN).toFixed(2) : null,
       gc: S.gc,
@@ -369,13 +459,85 @@ export function initV2(game) {
     closeSeg(S);
   }
 
+  // ---- airboat: an NPC pilot drives a boat down the glades waterway, chase camera like the user's ride
+  let boat = null;
+  async function startAirboat() {
+    const G = game.everglades?.region;
+    if (!G || !game.boatSystem?.spawn) return false;
+    let best = null;
+    for (let r = 0; r <= 700 && !best; r += 25)
+      for (let a = 0; a < 24; a++) {
+        const an = (a / 24) * Math.PI * 2,
+          x = -2300 + Math.cos(an) * r,
+          z = -1000 + Math.sin(an) * r;
+        if (!G.isWater(x, z)) continue;
+        for (let k = 0; k < 8; k++) {
+          const h = (k / 8) * Math.PI;
+          let run = 0;
+          for (let d = 10; d <= 200; d += 10) {
+            if (G.isWater(x + Math.sin(h) * d, z + Math.cos(h) * d)) run++;
+            else break;
+          }
+          if (run >= 18 && (!best || run > best.run)) best = { x, z, h, run };
+        }
+        if (best) break;
+      }
+    if (!best) return false;
+    const { createPilot } = await import('../vehicles/boats/airboatPilot.js');
+    const b = game.boatSystem.spawn('airboat', { x: best.x, z: best.z }, best.h);
+    if (!b) return false;
+    const pilot = createPilot(b, { isWater: G.isWater, cruise: 13 });
+    const tick = (dt) => pilot.update(dt);
+    game.updaters.push(tick);
+    const T = game.THREE,
+      fwd = new T.Vector3();
+    game.cameraOverride = (dt, cam) => {
+      const tr = b.body.translation();
+      b.mesh.getWorldDirection(fwd);
+      fwd.y = 0;
+      fwd.normalize();
+      cam.position.set(tr.x - fwd.x * 8.5, tr.y + 3.1, tr.z - fwd.z * 8.5);
+      cam.lookAt(tr.x + fwd.x * 30, 1.5, tr.z + fwd.z * 30);
+      return true;
+    };
+    game.player.script = {
+      lock: true,
+      fixed() {
+        const tr = b.body.translation();
+        game.movePlayerTo(tr.x, tr.y + 30, tr.z);
+      },
+    };
+    boat = { b, tick };
+    await sleep(6000); // the ride gets going and the banks stream in (not measured)
+    return true;
+  }
+  function stopAirboat() {
+    const i = game.updaters.indexOf(boat.tick);
+    if (i >= 0) game.updaters.splice(i, 1);
+    game.cameraOverride = null;
+    game.player.script = null;
+    boat = null;
+  }
+
   async function run() {
     // start: wait for the game, skip the title
     while (!game.ready) await sleep(250);
     const tReady = performance.now();
     for (let i = 0; game.ui?.title && i < 60; i++) {
-      dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter', key: 'Enter', bubbles: true }));
-      dispatchEvent(new KeyboardEvent('keyup', { code: 'Enter', key: 'Enter', bubbles: true }));
+      dispatchEvent(
+        new KeyboardEvent('keydown', {
+          code: 'Enter',
+          key: 'Enter',
+          bubbles: true,
+        }),
+      );
+      dispatchEvent(
+        new KeyboardEvent('keyup', {
+          code: 'Enter',
+          key: 'Enter',
+          bubbles: true,
+        }),
+      );
       await sleep(1000);
     }
     if (!game.city?.streamer)
@@ -383,7 +545,8 @@ export function initV2(game) {
         '[bench] the Miami city did not load (old fallback city): this run does not measure the game',
       );
     const preset = Q.get('benchpreset');
-    if (preset && game.quality?.presets?.[preset]) game.quality.set(preset, { manual: false });
+    if (preset && game.quality?.presets?.[preset])
+      game.quality.set(preset, { manual: false });
     game.timeExternal = true;
     const spawn = {
       x: game.player.position.x,
@@ -417,7 +580,12 @@ export function initV2(game) {
         if (route) {
           at(route, 0, _p);
           const v = game.vehicles.spawn
-            ? game.vehicles.spawn('sedan', { x: _p.x, y: _p.y + 1, z: _p.z }, _p.h, { snap: false })
+            ? game.vehicles.spawn(
+                'sedan',
+                { x: _p.x, y: _p.y + 1, z: _p.z },
+                _p.h,
+                { snap: false },
+              )
             : null;
           if (v) {
             game.enterVehicle(v);
@@ -439,6 +607,29 @@ export function initV2(game) {
           }
         }
       }
+      if (R.interior) {
+        const L = (game.interiors?.list || [])
+          .filter((st) => st.center)
+          .sort(
+            (a, b) =>
+              Math.hypot(a.center.x - 407, a.center.z + 110) -
+              Math.hypot(b.center.x - 407, b.center.z + 110),
+          );
+        const st = L[0];
+        if (!st) continue;
+        game.teleport(st.center.x, undefined, st.center.z, 0);
+        await settleAfterTeleport(R.id);
+      }
+      if (R.kind === 'airboat') {
+        if (!(await startAirboat())) continue;
+      }
+      if (R.wanted && game.wanted?.set) {
+        try {
+          game.wanted.set(R.wanted, game.player.position, { visual: true });
+        } catch (e) {
+          /* */
+        }
+      }
       const S = newSeg(R.id, false);
       const t0 = performance.now();
       if (R.kind === 'walk') {
@@ -455,6 +646,14 @@ export function initV2(game) {
       }
       releaseAll();
       closeSeg(S);
+      if (R.wanted) {
+        try {
+          game.wanted.clear('bench');
+        } catch (e) {
+          /* */
+        }
+      }
+      if (boat) stopAirboat();
     }
     if (drive) endDrive();
     game.teleport(spawn.x, undefined, spawn.z, spawn.h);
@@ -494,7 +693,9 @@ export function initV2(game) {
       gate: { ...gate, pass: gate.p99 < 16.7 && gate.over33 === 0 },
       gcCount,
       gcMB: Math.round(gcMB),
-      heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null,
+      heapMB: performance.memory
+        ? Math.round(performance.memory.usedJSHeapSize / 1048576)
+        : null,
       segments: B.segs,
       worst,
       worstSettle: B.worst
@@ -514,8 +715,24 @@ export function initV2(game) {
             }
           : null;
       })(),
+      // background uploads (render/precompile.v2.js) and the GPU fence gate (perf/gpuFence.v2.js)
+      precompile: game.precompile?.stats || null,
+      gpuFence: game.gpuFence?.stats || null,
+      texGate: game.texGate || null,
+      progPoll: game.progPoll?.stats || null,
+      // ?slowgl=1: WebGL calls that blocked the main thread over 8 ms, by JS stack (perf/slowGl.v2.js)
+      slowGl: game.slowGl ? { ...game.slowGl.stats, top: game.slowGl.top(25) } : null,
+      abTrace: game.abTrace ? { ...game.abTrace.stats, top: game.abTrace.top(25) } : null,
+      // Rapier steps over 25 ms (src/perf/physicsGuard.v2.js)
+      stepSpikes: game.sceneQueryGuard?.spikes || null,
+      stepSlept: game.sceneQueryGuard?.slept ?? null,
+      stepMaxMs: game.sceneQueryGuard?.stepMax ?? null,
       // anonymous updaters show as upd:anon#<i> / minified names: their first source characters, to find the owner
-      updaters: game.updaters.map((u, i) => [i, u.name || '', String(u).slice(0, 140)]),
+      updaters: game.updaters.map((u, i) => [
+        i,
+        u.name || '',
+        String(u).slice(0, 140),
+      ]),
       tookSecs: Math.round((performance.now() - tReady) / 1000),
     };
     window.__benchReport = JSON.stringify(rep);
@@ -539,7 +756,10 @@ export function initV2(game) {
 
   run().catch((e) => {
     console.warn('[bench] failed', e);
-    window.__benchReport = JSON.stringify({ label, error: String((e && e.stack) || e) });
+    window.__benchReport = JSON.stringify({
+      label,
+      error: String((e && e.stack) || e),
+    });
     window.__benchDone = true;
   });
 }

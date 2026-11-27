@@ -37,7 +37,10 @@ export function installOverlay(game) {
     let m = mats.get(hex);
     if (m) return m;
     m = new THREE.ShaderMaterial({
-      uniforms: { color: { value: new THREE.Color(hex) }, opacity: { value: 0.9 } },
+      uniforms: {
+        color: { value: new THREE.Color(hex) },
+        opacity: { value: 0.9 },
+      },
       vertexShader:
         'void main(){ vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); p.z -= 0.0012 * p.w; gl_Position = p; }',
       fragmentShader:
@@ -128,8 +131,23 @@ export function installOverlay(game) {
         const a0 = (i / 16) * Math.PI * 2,
           a1 = ((i + 1) / 16) * Math.PI * 2;
         if (ax)
-          out.push(Math.cos(a0) * r, Math.sin(a0) * r, 0, Math.cos(a1) * r, Math.sin(a1) * r, 0);
-        else out.push(0, Math.sin(a0) * r, Math.cos(a0) * r, 0, Math.sin(a1) * r, Math.cos(a1) * r);
+          out.push(
+            Math.cos(a0) * r,
+            Math.sin(a0) * r,
+            0,
+            Math.cos(a1) * r,
+            Math.sin(a1) * r,
+            0,
+          );
+        else
+          out.push(
+            0,
+            Math.sin(a0) * r,
+            Math.cos(a0) * r,
+            0,
+            Math.sin(a1) * r,
+            Math.cos(a1) * r,
+          );
       }
   }
   function capsuleSegs(r, hh, out) {
@@ -211,7 +229,9 @@ export function installOverlay(game) {
   function xfOf(c) {
     const t = c.translation(),
       r = c.rotation();
-    return _m.compose(_p.set(t.x, t.y, t.z), _q.set(r.x, r.y, r.z, r.w), _one).clone();
+    return _m
+      .compose(_p.set(t.x, t.y, t.z), _q.set(r.x, r.y, r.z, r.w), _one)
+      .clone();
   }
   function categoryOf(c, cars) {
     if (c.isSensor()) return 'sensor';
@@ -271,7 +291,9 @@ export function installOverlay(game) {
           triSegs(V, I, xf, state.center, (state.radius + 4) ** 2, G, W);
           if (G.length) grp.add(lines(G, CAT.ground));
           if (W.length) grp.add(lines(W, CAT.wall));
-          return grp.children.length ? { grp, moving: false, cat: 'mesh', c, type } : null;
+          return grp.children.length
+            ? { grp, moving: false, cat: 'mesh', c, type }
+            : null;
         }
         if (I) triSegs(V, I, null, new THREE.Vector3(), 1e12, loc, loc);
         else {
@@ -319,7 +341,8 @@ export function installOverlay(game) {
         for (let i = 0; i <= nr; i++)
           for (let j = 0; j <= nc; j++) {
             const a = at(i, j);
-            if ((a.x - state.center.x) ** 2 + (a.z - state.center.z) ** 2 > R2) continue;
+            if ((a.x - state.center.x) ** 2 + (a.z - state.center.z) ** 2 > R2)
+              continue;
             if (j < nc) {
               const b = at(i, j + 1);
               G.push(a.x, a.y, a.z, b.x, b.y, b.z);
@@ -330,7 +353,9 @@ export function installOverlay(game) {
             }
           }
         if (G.length) grp.add(lines(G, CAT.ground));
-        return grp.children.length ? { grp, moving: false, cat: 'mesh', c, type } : null;
+        return grp.children.length
+          ? { grp, moving: false, cat: 'mesh', c, type }
+          : null;
       }
       default:
         return null;
@@ -384,7 +409,10 @@ export function installOverlay(game) {
     const focus = game.player?.position || cam.position;
     state.center.set(focus.x, focus.y || 0, focus.z);
     state.t -= dt;
-    if (state.t <= 0 || state.center.distanceTo(state.lastBuildC) > state.radius * 0.3) {
+    if (
+      state.t <= 0 ||
+      state.center.distanceTo(state.lastBuildC) > state.radius * 0.3
+    ) {
       state.t = 1.5;
       rebuild();
     }
@@ -413,7 +441,11 @@ export function installOverlay(game) {
         const dbg = v.vc?.debugWheels?.();
         if (!dbg) continue;
         const t = v.body.translation();
-        if ((t.x - state.center.x) ** 2 + (t.z - state.center.z) ** 2 > state.radius ** 2) continue;
+        if (
+          (t.x - state.center.x) ** 2 + (t.z - state.center.z) ** 2 >
+          state.radius ** 2
+        )
+          continue;
         for (const w of dbg) {
           // tire outline: circle in the wheel plane at the solved wheel center, plus the contact normal
           const n = 16;
@@ -423,19 +455,38 @@ export function installOverlay(game) {
             for (const sx of [-1, 1]) {
               const o = sx * w.hw;
               W.push(
-                w.c.x + w.ax.x * o + (w.fw.x * Math.cos(a0) + w.up.x * Math.sin(a0)) * w.r,
-                w.c.y + w.ax.y * o + (w.fw.y * Math.cos(a0) + w.up.y * Math.sin(a0)) * w.r,
-                w.c.z + w.ax.z * o + (w.fw.z * Math.cos(a0) + w.up.z * Math.sin(a0)) * w.r,
-                w.c.x + w.ax.x * o + (w.fw.x * Math.cos(a1) + w.up.x * Math.sin(a1)) * w.r,
-                w.c.y + w.ax.y * o + (w.fw.y * Math.cos(a1) + w.up.y * Math.sin(a1)) * w.r,
-                w.c.z + w.ax.z * o + (w.fw.z * Math.cos(a1) + w.up.z * Math.sin(a1)) * w.r,
+                w.c.x +
+                  w.ax.x * o +
+                  (w.fw.x * Math.cos(a0) + w.up.x * Math.sin(a0)) * w.r,
+                w.c.y +
+                  w.ax.y * o +
+                  (w.fw.y * Math.cos(a0) + w.up.y * Math.sin(a0)) * w.r,
+                w.c.z +
+                  w.ax.z * o +
+                  (w.fw.z * Math.cos(a0) + w.up.z * Math.sin(a0)) * w.r,
+                w.c.x +
+                  w.ax.x * o +
+                  (w.fw.x * Math.cos(a1) + w.up.x * Math.sin(a1)) * w.r,
+                w.c.y +
+                  w.ax.y * o +
+                  (w.fw.y * Math.cos(a1) + w.up.y * Math.sin(a1)) * w.r,
+                w.c.z +
+                  w.ax.z * o +
+                  (w.fw.z * Math.cos(a1) + w.up.z * Math.sin(a1)) * w.r,
               );
             }
           }
           if (w.contact) {
             const p = w.p,
               nn = w.n;
-            W.push(p.x, p.y, p.z, p.x + nn.x * 0.5, p.y + nn.y * 0.5, p.z + nn.z * 0.5);
+            W.push(
+              p.x,
+              p.y,
+              p.z,
+              p.x + nn.x * 0.5,
+              p.y + nn.y * 0.5,
+              p.z + nn.z * 0.5,
+            );
           }
         }
       }

@@ -53,7 +53,8 @@
   animation: hc-star-gain 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both;
 }
 .ps-corner .hc-star-ol polygon.gain {
-  animation: hc-star-ol-gain 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both;
+  animation: hc-star-ol-gain 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s)
+    both;
 }
 .ps-corner .hc-star.lose {
   animation: hc-star-lose 0.7s cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0s) both;

@@ -38,7 +38,9 @@ export function scallopAwning(ctx, o) {
     const x = -aw / 2 + u * aw,
       rib = (u * ribs) % 1,
       s =
-        sag * Math.sin(Math.PI * t) * (0.5 - 0.5 * Math.cos(2 * Math.PI * rib)) +
+        sag *
+          Math.sin(Math.PI * t) *
+          (0.5 - 0.5 * Math.cos(2 * Math.PI * rib)) +
         0.012 * Math.sin(u * 37.0) * t;
     return [ax + x, ay - drop * t - s, zl + 0.03 + out * t - s * 0.25];
   };
@@ -106,7 +108,10 @@ export function scallopAwning(ctx, o) {
       'position',
       new THREE.Float32BufferAttribute([...a, ...b, ...c, ...a, ...c, ...d], 3),
     );
-    cg.setAttribute('normal', new THREE.Float32BufferAttribute(Array(6).fill([s, 0, 0]).flat(), 3));
+    cg.setAttribute(
+      'normal',
+      new THREE.Float32BufferAttribute(Array(6).fill([s, 0, 0]).flat(), 3),
+    );
     cg.setAttribute(
       'uv',
       new THREE.Float32BufferAttribute(
@@ -130,7 +135,10 @@ export function scallopAwning(ctx, o) {
   const pm = o.rail || M.flat('#2a2c30', { rough: 0.45, metal: 0.7 }),
     len = Math.hypot(out, drop),
     ang = Math.atan2(drop, out);
-  G.cyl(pm, ax, ay - drop - 0.02, zl + 0.03 + out - 0.02, 0.016, aw, { rz: Math.PI / 2, seg: 8 });
+  G.cyl(pm, ax, ay - drop - 0.02, zl + 0.03 + out - 0.02, 0.016, aw, {
+    rz: Math.PI / 2,
+    seg: 8,
+  });
   G.cyl(pm, ax, ay - 0.03, zl + 0.05, 0.02, aw, { rz: Math.PI / 2, seg: 8 });
   for (let k = 0; k <= ribs; k++) {
     const x = ax - aw / 2 + (k * aw) / ribs;
@@ -141,10 +149,18 @@ export function scallopAwning(ctx, o) {
   }
   for (const s of [-1, 1]) {
     const x = ax + s * (aw / 2 - 0.05);
-    G.cyl(pm, x, ay - drop - 0.375, zl + 0.03 + out * 0.475, 0.012, Math.hypot(out * 0.95, 0.75), {
-      rx: Math.atan2(out * 0.95, 0.75),
-      seg: 6,
-    });
+    G.cyl(
+      pm,
+      x,
+      ay - drop - 0.375,
+      zl + 0.03 + out * 0.475,
+      0.012,
+      Math.hypot(out * 0.95, 0.75),
+      {
+        rx: Math.atan2(out * 0.95, 0.75),
+        seg: 6,
+      },
+    );
   }
 }
 
@@ -171,7 +187,49 @@ const PROMOS = {
     ['LIVE', 'MUSIC', 'FRI + SAT'],
     ['GAME', 'NIGHT', 'ON 6 SCREENS'],
   ],
+  // QA Nov 22: every type below fell back to the boutique's clothing posters ("2 FOR 1 TEES + TANKS" in a liquor store)
+  liquor: [
+    ['ICE COLD', 'BEER', '2 FOR $12'],
+    ['WINE', 'SALE', '20% OFF 6+'],
+    ['WE CARRY', 'LOTTO', 'PLAY HERE'],
+  ],
+  grocery: [
+    ['FRESH', 'PRODUCE', 'DAILY'],
+    ['WEEKLY', 'SPECIALS', 'INSIDE'],
+    ['WE ACCEPT', 'EBT', 'SNAP'],
+  ],
+  pawn: [
+    ['WE BUY', 'GOLD', 'TOP DOLLAR'],
+    ['CASH', 'LOANS', 'ON THE SPOT'],
+    ['TOOLS', 'GUITARS', 'ELECTRONICS'],
+  ],
+  gunshop: [
+    ['NEW', 'ARRIVALS', 'IN STOCK'],
+    ['RANGE', 'OPEN', '7 DAYS'],
+    ['AMMO', 'SALE', 'THIS WEEK'],
+  ],
+  barber: [
+    ['WALK-INS', 'WELCOME', 'NO WAIT'],
+    ['FADES', '$25', 'BEARD TRIM $10'],
+    ['KIDS CUTS', '$15', 'UNDER 12'],
+  ],
+  shoes: [
+    ['NEW', 'DROPS', 'IN STORE'],
+    ['BUY ONE', '50% OFF', 'SECOND PAIR'],
+    ['SNEAKER', 'SALE', 'UP TO 30% OFF'],
+  ],
+  payday: [
+    ['CASH', 'IN MINUTES', 'NO CREDIT CHECK'],
+    ['CHECKS', 'CASHED', 'ALL KINDS'],
+    ['GET UP TO', '$1000', 'TODAY'],
+  ],
+  fastfood: [
+    ['NEW', 'DOUBLE GATOR', 'ONLY $5.99'],
+    ['COMBO', 'DEAL', 'FRIES + DRINK'],
+    ['DRIVE THRU', 'OPEN', 'LATE'],
+  ],
   lobby: [],
+  police: [],
   'gas-convenience': [],
   nightclub: [],
 };
@@ -206,7 +264,14 @@ export function dressFront(ctx, def) {
       const x = s * (W / 2 - pier / 2);
       G.box(pierM, x, gh / 2, zl + 0.1, pier + 0.06, gh, 0.14);
       G.box(pierM, x, 0.22, zl + 0.13, pier + 0.12, 0.44, 0.2);
-      ctx.colliders.push([x, gh / 2, zl + 0.1, (pier + 0.06) / 2, gh / 2, 0.07]);
+      ctx.colliders.push([
+        x,
+        gh / 2,
+        zl + 0.1,
+        (pier + 0.06) / 2,
+        gh / 2,
+        0.07,
+      ]);
     }
   if (fasM) {
     G.box(fasM, 0, gh + fas / 2, zl + 0.055, W - 0.02, fas, 0.04); // sign band face (the fascia box sits inside its own bake occluder and reads black)
@@ -217,8 +282,14 @@ export function dressFront(ctx, def) {
   if (frM)
     for (const b of front.glazed || [])
       G.box(frM, b.x, b.y0 - 0.01, zl + 0.02, b.w + 0.08, 0.035, 0.16); // sill under each bay
-  // ---- brand sign on the fascia (types that paint their own sign skip this)
-  if (!NO_SIGN.has(def.type) && fas > 0.42 && prints) {
+  // ---- brand sign on the fascia (types that paint their own sign skip this; so does a strip-mall host, whose fascia
+  // carries the signs: src/world/stripmall, sf.hostSigns)
+  if (
+    !NO_SIGN.has(def.type) &&
+    !ctx.store?.sf?.hostSigns &&
+    fas > 0.42 &&
+    prints
+  ) {
     const lo = ctx.store?.sf?.shellAwning ? gh + 0.36 : gh + 0.1,
       sw = Math.min(W - 2 * pier - 0.4, 5.6),
       sh = Math.min((H - 0.12 - lo) * 0.88, sw / 3.2),
@@ -252,8 +323,44 @@ export function dressFront(ctx, def) {
       G.plane(sg.mat, 0, sy, zl + 0.1, sw, sh, { uvRect: sg.rect });
       G.plane(sg.mat, 0, sy - 0.006, zl + 0.094, sw, sh, { uvRect: sg.rect });
     } else {
-      G.box(M.flat(accent, { rough: 0.7 }), 0, sy, zl + 0.09, sw + 0.16, sh + 0.12, 0.03);
+      G.box(
+        M.flat(accent, { rough: 0.7 }),
+        0,
+        sy,
+        zl + 0.09,
+        sw + 0.16,
+        sh + 0.12,
+        0.03,
+      );
       G.plane(sg.mat, 0, sy, zl + 0.107, sw, sh, { uvRect: sg.rect });
+      // polish r4 (Nov 20): the painted sign stayed black at night under its gooseneck lamps; an additive copy of the face
+      // brightens with the hour (off by day). ?signnight=0 = old.
+      if (
+        sg.mat.map &&
+        !/[?&]signnight=0\b/.test(globalThis.location?.search || '')
+      ) {
+        const ov = new THREE.MeshBasicMaterial({
+          map: sg.mat.map,
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          toneMapped: false,
+          color: 0x000000,
+        });
+        ov.onBeforeRender = () => {
+          const h = globalThis.game?.timeOfDay ?? 12,
+            n =
+              h >= 19.2 || h < 5.4
+                ? 1
+                : h > 17.8
+                  ? (h - 17.8) / 1.4
+                  : h < 6.6
+                    ? (6.6 - h) / 1.2
+                    : 0;
+          ov.color.setRGB(0.55 * n, 0.49 * n, 0.39 * n);
+        };
+        G.plane(ov, 0, sy, zl + 0.111, sw, sh, { uvRect: sg.rect });
+      }
     }
     if (style !== 'box')
       for (const s of [-1, 1]) {
@@ -269,8 +376,19 @@ export function dressFront(ctx, def) {
           0.012,
           { segs: 8 },
         );
-        G.cyl(lm, lx, gh + fas - 0.0, zl + 0.44, 0.09, 0.07, { r2: 0.03, seg: 10 });
-        G.box(M.glow('#ffe2b0', 2.2, 1), lx, gh + fas - 0.04, zl + 0.44, 0.1, 0.004, 0.1);
+        G.cyl(lm, lx, gh + fas - 0.0, zl + 0.44, 0.09, 0.07, {
+          r2: 0.03,
+          seg: 10,
+        });
+        G.box(
+          M.glow('#ffe2b0', 2.2, 1),
+          lx,
+          gh + fas - 0.04,
+          zl + 0.44,
+          0.1,
+          0.004,
+          0.1,
+        );
         if (ctx.light?.glowPanel)
           ctx.light.glowPanel(ctx, lx, gh + fas - 0.1, zl + 0.4, {
             w: 0.5,
@@ -302,10 +420,17 @@ export function dressFront(ctx, def) {
               .toUpperCase()
               .split(/\s+/)
               .slice(0, 3);
-            const fs = Math.min(46, 260 / Math.max(...words.map((s) => s.length), 4));
+            const fs = Math.min(
+              46,
+              260 / Math.max(...words.map((s) => s.length), 4),
+            );
             g.font = `700 ${fs}px "Avenir Next Condensed", "Arial Narrow", sans-serif`;
             words.forEach((wd, i) =>
-              g.fillText(wd, w / 2, h / 2 + (i - (words.length - 1) / 2) * fs * 1.1),
+              g.fillText(
+                wd,
+                w / 2,
+                h / 2 + (i - (words.length - 1) / 2) * fs * 1.1,
+              ),
             );
           },
           { lit: 0.6 },
@@ -314,8 +439,19 @@ export function dressFront(ctx, def) {
       G.box(bm, bx, by + 0.36, zl + 0.45, 0.03, 0.03, 0.8);
       G.box(bm, bx, by + 0.2, zl + 0.08, 0.06, 0.4, 0.06);
       for (const s of [1, -1])
-        G.plane(bl.mat, bx, by, zl + 0.5, 0.55, 0.55, { ry: (s * Math.PI) / 2, uvRect: bl.rect });
-      G.box(M.flat(accent, { rough: 0.6 }), bx, by, zl + 0.5, 0.025, 0.57, 0.57);
+        G.plane(bl.mat, bx, by, zl + 0.5, 0.55, 0.55, {
+          ry: (s * Math.PI) / 2,
+          uvRect: bl.rect,
+        });
+      G.box(
+        M.flat(accent, { rough: 0.6 }),
+        bx,
+        by,
+        zl + 0.5,
+        0.025,
+        0.57,
+        0.57,
+      );
     }
   }
   // ---- the glass: name lettering on one bay, posters / promos, OPEN neon, small stickers near the door
@@ -328,7 +464,9 @@ export function dressFront(ctx, def) {
   bays.forEach((b, i) => {
     if (b.w < 0.6) return;
     const back = (x, y, w, h) =>
-      G.plane(M.flat('#f2efe6', { rough: 0.9 }), x, y, zg - 0.002, w, h, { ry: Math.PI });
+      G.plane(M.flat('#f2efe6', { rough: 0.9 }), x, y, zg - 0.002, w, h, {
+        ry: Math.PI,
+      });
     if (i === 0 && prints && def.type !== 'gas-convenience') {
       // gold / white lettering across the widest far bay
       const lt = prints.make(
@@ -352,12 +490,26 @@ export function dressFront(ctx, def) {
         { alpha: true, lit: 0.05 },
       );
       const lw = Math.min(b.w - 0.12, 1.9);
-      G.plane(lt.mat, b.x, Math.min(b.y1 - 0.35, 1.75), zl - 0.055, lw, lw / 4, {
-        uvRect: lt.rect,
-      });
+      G.plane(
+        lt.mat,
+        b.x,
+        Math.min(b.y1 - 0.35, 1.75),
+        zl - 0.055,
+        lw,
+        lw / 4,
+        {
+          uvRect: lt.rect,
+        },
+      );
       return;
     }
-    if (used < 2 && promos.length && prints && (i % 2 === 1 || b.w > 1.4) && R.chance(0.8)) {
+    if (
+      used < 2 &&
+      promos.length &&
+      prints &&
+      (i % 2 === 1 || b.w > 1.4) &&
+      R.chance(0.8)
+    ) {
       used++;
       const pr = R.pick(promos),
         q = prints.promo(pr[0], pr[1], pr[2], {
@@ -374,8 +526,12 @@ export function dressFront(ctx, def) {
     if (i === bays.length - 1 && prints) {
       // nearest bay to the door: OPEN neon + payment stickers
       if (!p.noOpenSign) {
-        const on = prints.neon('OPEN', { color: R.pick(['#ff3b5c', '#35c6f4', '#ff3b5c']) });
-        G.plane(on.mat, b.x, Math.min(b.y1 - 0.4, 1.7), zg - 0.05, 0.62, 0.26, { uvRect: on.rect });
+        const on = prints.neon('OPEN', {
+          color: R.pick(['#ff3b5c', '#35c6f4', '#ff3b5c']),
+        });
+        G.plane(on.mat, b.x, Math.min(b.y1 - 0.4, 1.7), zg - 0.05, 0.62, 0.26, {
+          uvRect: on.rect,
+        });
         if (ctx.light?.glowPanel)
           ctx.light.glowPanel(ctx, b.x, Math.min(b.y1 - 0.4, 1.7), zg - 0.07, {
             w: 0.55,
@@ -404,7 +560,9 @@ export function dressFront(ctx, def) {
           },
           { global: true },
         );
-        G.plane(s.mat, sx, 1.05 + k * 0.1, zl - 0.054, 0.12, 0.08, { uvRect: s.rect });
+        G.plane(s.mat, sx, 1.05 + k * 0.1, zl - 0.054, 0.12, 0.08, {
+          uvRect: s.rect,
+        });
       });
     }
   });
@@ -419,10 +577,14 @@ export function dressFront(ctx, def) {
     const x0 = -W / 2 + pier,
       x1 = W / 2 - pier,
       sw = x1 - x0,
-      hm = M.flat(wear > 0.5 ? '#8a8b86' : '#5e6166', { rough: 0.55, metal: 0.6 });
+      hm = M.flat(wear > 0.5 ? '#8a8b86' : '#5e6166', {
+        rough: 0.55,
+        metal: 0.6,
+      });
     G.box(hm, 0, gh + 0.14, zl + 0.2, sw + 0.06, 0.32, 0.3);
     G.box(hm, 0, gh - 0.04, zl + 0.2, sw + 0.06, 0.04, 0.28);
-    for (const s of [x0 + 0.04, x1 - 0.04]) G.box(hm, s, gh / 2, zl + 0.08, 0.07, gh, 0.08);
+    for (const s of [x0 + 0.04, x1 - 0.04])
+      G.box(hm, s, gh / 2, zl + 0.08, 0.07, gh, 0.08);
     const tex =
       prints &&
       prints.make(
@@ -445,7 +607,13 @@ export function dressFront(ctx, def) {
           }
           if (wear > 0.35 || r() < 0.4)
             for (let k = 0; k < 2 + ((r() * 3) | 0); k++) {
-              g.strokeStyle = ['#e03070', '#30c0f0', '#f0e030', '#111', '#40e070'][(r() * 5) | 0];
+              g.strokeStyle = [
+                '#e03070',
+                '#30c0f0',
+                '#f0e030',
+                '#111',
+                '#40e070',
+              ][(r() * 5) | 0];
               g.lineWidth = 3 + r() * 5;
               g.lineCap = 'round';
               g.beginPath();
@@ -473,7 +641,9 @@ export function dressFront(ctx, def) {
         : tex?.rect;
     if (smat) {
       const sh = ctx.dyn(0, 0, 0, 0, (LG) => {
-        LG.plane(smat, 0, gh / 2, zl + 0.085, sw - 0.04, gh - 0.04, { uvRect: srect });
+        LG.plane(smat, 0, gh / 2, zl + 0.085, sw - 0.04, gh - 0.04, {
+          uvRect: srect,
+        });
         LG.box(hm, 0, 0.03, zl + 0.085, sw - 0.04, 0.06, 0.05);
       });
       sh.visible = false;

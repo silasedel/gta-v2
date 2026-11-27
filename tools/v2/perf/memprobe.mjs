@@ -82,7 +82,10 @@ function footprints() {
   if (!prof) {
     return out;
   }
-  const ps = execSync('ps -axo pid,command', { encoding: 'utf8', maxBuffer: 32e6 });
+  const ps = execSync('ps -axo pid,command', {
+    encoding: 'utf8',
+    maxBuffer: 32e6,
+  });
   for (const line of ps.split('\n')) {
     if (!line.includes(prof)) {
       continue;
@@ -93,9 +96,12 @@ function footprints() {
     }
     const pid = +line.trim().split(/\s+/)[0];
     try {
-      const vm = execSync(`vmmap --summary ${pid} 2>/dev/null | grep -E 'Physical footprint:'`, {
-        encoding: 'utf8',
-      });
+      const vm = execSync(
+        `vmmap --summary ${pid} 2>/dev/null | grep -E 'Physical footprint:'`,
+        {
+          encoding: 'utf8',
+        },
+      );
       const f = vm.match(/Physical footprint:\s+([\d.]+)([GMK])/);
       if (f) {
         const scale = f[2] === 'G' ? 1024 : f[2] === 'K' ? 1 / 1024 : 1;
@@ -195,7 +201,12 @@ const CENSUS = `(() => {
   });
 })()`;
 
-const rep = { set: SET, q: o.q || '', when: new Date().toISOString(), samples: [] };
+const rep = {
+  set: SET,
+  q: o.q || '',
+  when: new Date().toISOString(),
+  samples: [],
+};
 
 await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
   await b.goto(BASE + '/?mute' + (o.q || ''));
@@ -206,7 +217,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
   if (o.track) {
     console.log(
       'tracker',
-      await b.eval(fs.readFileSync(new URL('./r3-leak.track.js', import.meta.url), 'utf8')),
+      await b.eval(
+        fs.readFileSync(new URL('./r3-leak.track.js', import.meta.url), 'utf8'),
+      ),
     );
   }
   const sample = async (label) => {
@@ -238,7 +251,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
     }
   }
   if (!o.noprof) {
-    await b.eval(`(game.teleport(${STOPS[0][1]}, undefined, ${STOPS[0][2]}), 1)`);
+    await b.eval(
+      `(game.teleport(${STOPS[0][1]}, undefined, ${STOPS[0][2]}), 1)`,
+    );
     await b.sleep(4000);
     await b.send('Profiler.enable');
     await b.send('Profiler.start');
@@ -282,12 +297,18 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
   }
   if (o.track) {
     await b.send('HeapProfiler.collectGarbage');
-    const c = JSON.parse(await b.eval('JSON.stringify(window.__trk.census())', 120000));
+    const c = JSON.parse(
+      await b.eval('JSON.stringify(window.__trk.census())', 120000),
+    );
     rep.orphans = c;
     console.log('orphans', c.orphan, 'of', c.gpu, 'on the GPU');
-    for (const [k, n] of c.top.slice(0, 30)) console.log(String(n).padStart(6), k);
+    for (const [k, n] of c.top.slice(0, 30))
+      console.log(String(n).padStart(6), k);
   }
   rep.errors = [...new Set(b.errors)].slice(0, 20);
 });
-fs.writeFileSync(`docs/v2/reports/memprobe-${SET}.json`, JSON.stringify(rep, null, 1));
+fs.writeFileSync(
+  `docs/v2/reports/memprobe-${SET}.json`,
+  JSON.stringify(rep, null, 1),
+);
 console.log('wrote docs/v2/reports/memprobe-' + SET + '.json');

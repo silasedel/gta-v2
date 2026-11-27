@@ -12,7 +12,7 @@ import {
   vegTrunkPoint,
 } from './materials.js';
 import { createCountryside, CS_ON } from './countryside.js';
-import { createVegField } from './field.js';
+import { beginFieldFrame, createVegField, setFieldLodScale } from './field.js';
 import { PALM_SPECIES } from './palms.js';
 import { inMapBuilding } from '../ground/occupancy.js';
 import { VEG_LIB, GROUPS, groupOf } from './species.js';
@@ -71,7 +71,13 @@ const SHRUB_H = {
 export async function initV2(game) {
   // clearance: no plant inside a road (edge width + margin), on / under / over a bridge, deck or ramp footprint, on a sidewalk,
   // pier or building footprint. Used by every field() (dressing, set pieces) and the countryside streamer.
-  const clearStats = { checked: 0, fieldDropped: 0, road: 0, deck: 0, surface: 0 },
+  const clearStats = {
+      checked: 0,
+      fieldDropped: 0,
+      road: 0,
+      deck: 0,
+      surface: 0,
+    },
     _ne = {};
   const BAD_SURF = /^(asphalt|sidewalk|building|pier|wood|tile|pavers)$/;
   function clearAt(x, z, r = 1.2, wetOk = false) {
@@ -126,7 +132,11 @@ export async function initV2(game) {
         return false;
       }
     }
-    if (r >= 1 && !/[?&]clipfix=0/.test(location.search) && inMapBuilding(game, x, z, 0.7)) {
+    if (
+      r >= 1 &&
+      !/[?&]clipfix=0/.test(location.search) &&
+      inMapBuilding(game, x, z, 0.7)
+    ) {
       clearStats.building = (clearStats.building || 0) + 1;
       return false;
     } // clipping sweep: no trunk through a building wall
@@ -192,7 +202,10 @@ export async function initV2(game) {
     for (const d of [60, 140, 240]) {
       let n = 0;
       for (let a = 0; a < 8; a++)
-        if (C.isWater(cx + Math.cos(a * 0.785) * d, cz + Math.sin(a * 0.785) * d)) n++;
+        if (
+          C.isWater(cx + Math.cos(a * 0.785) * d, cz + Math.sin(a * 0.785) * d)
+        )
+          n++;
       if (n >= (d < 100 ? 1 : 2)) {
         v = true;
         break;
@@ -202,10 +215,15 @@ export async function initV2(game) {
     return v;
   }
   function palmFitG(grp, x, z) {
-    if (game.city?.terrain?.isKeys?.(x, z)) return grp === 'royal' ? 'coconut' : grp;
+    if (game.city?.terrain?.isKeys?.(x, z))
+      return grp === 'royal' ? 'coconut' : grp;
     if (grp === 'royal') {
       const e = game.city?.roadGraph?.nearestEdge?.(x, z, {}, 30);
-      if (e && e.dist - e.edge.width / 2 < 9 && /trunk|primary|secondary/.test(e.edge.kind || ''))
+      if (
+        e &&
+        e.dist - e.edge.width / 2 < 9 &&
+        /trunk|primary|secondary/.test(e.edge.kind || '')
+      )
         return 'royal';
       return coastal(x, z) ? 'coconut' : 'sabal';
     }
@@ -247,7 +265,11 @@ export async function initV2(game) {
     if (!hit) return false;
     const col = hit.collider,
       sh = col?.shape?.type;
-    if (sh === R.ShapeType.Cylinder || sh === R.ShapeType.Capsule || sh === R.ShapeType.Ball)
+    if (
+      sh === R.ShapeType.Cylinder ||
+      sh === R.ShapeType.Capsule ||
+      sh === R.ShapeType.Ball
+    )
       return false;
     const base = C?.isWater?.(x, z) ? Math.max(g, C.seaLevel ?? -0.12) : g; // a water plane collider (if any) is not a dock
     const hy = g + 6 - (hit.timeOfImpact ?? hit.toi ?? 6);
@@ -257,9 +279,23 @@ export async function initV2(game) {
     const c = game.camera?.position;
     return !c || (c.x - x) ** 2 + (c.z - z) ** 2 < d * d;
   };
-  function blockedAt(x, z, r = 0) {
+  // block kinds (Nov 21): treesOnly: true keeps trees and shrubs out but lets ground cover grow (the `areas` test skips
+  // it); a wedge { x, z, r, dir, half } (dir: heading, sin / cos convention; half: half angle) keeps a sightline clear
+  function blockedAt(x, z, r = 0, cover = false) {
     for (const b of blocks) {
       if (!b) continue;
+      if (cover && b.treesOnly) continue;
+      if (b.half !== undefined) {
+        const dx = x - b.x,
+          dz = z - b.z,
+          d = Math.hypot(dx, dz);
+        if (d > b.r + r) continue;
+        let da = Math.atan2(dx, dz) - b.dir;
+        da = Math.atan2(Math.sin(da), Math.cos(da));
+        if (d < r + 1 || Math.abs(da) < b.half + (d > 0 ? Math.atan(r / d) : 0))
+          return true;
+        continue;
+      }
       if (
         b.r !== undefined
           ? (b.x - x) ** 2 + (b.z - z) ** 2 < (b.r + r) ** 2
@@ -298,11 +334,18 @@ export async function initV2(game) {
       if (grp !== 'mangrove' && C?.isWater?.(it.x + dx, it.z + dz)) continue;
       g = Math.min(g, gh(it.x + dx, it.z + dz));
     } // land plants: a water sample beside the trunk is not its ground
-    if (it.y !== undefined && it.y !== null && Math.abs(it.y - g) > 0.6 && grp !== 'mangrove')
+    if (
+      it.y !== undefined &&
+      it.y !== null &&
+      Math.abs(it.y - g) > 0.6 &&
+      grp !== 'mangrove'
+    )
       return it; // deliberate height (planter, deck, roof garden)
     const sink =
       grp === 'mangrove'
-        ? 0.25 + 0.55 * s /* (r3-world) prop roots end 0.6-0.8 m above the model origin */
+        ? 0.25 +
+          0.55 *
+            s /* (r3-world) prop roots end 0.6-0.8 m above the model origin */
         : md.cls === 'shrub'
           ? 0.05 * s
           : Math.min(
@@ -323,6 +366,7 @@ export async function initV2(game) {
     collars = null,
     yards = null;
   game.vegetation = {
+    setFieldLodScale, // 30 fps floor (src/render/floor30.v2.js): merged fields hand over to the impostor sooner
     // r3-web: the deferred tree models arrived (flora.js): rebuild the countryside once so it draws them instead of the stand-ins
     refreshCountryside() {
       if (!cs) return;
@@ -351,12 +395,17 @@ export async function initV2(game) {
       let leanV = null;
       if (Array.isArray(o.lean)) {
         leanV = o.lean;
-        o.lean = Math.min(0.4, Math.hypot(leanV[0], leanV[1]) / Math.max(1, o.height || 8));
+        o.lean = Math.min(
+          0.4,
+          Math.hypot(leanV[0], leanV[1]) / Math.max(1, o.height || 8),
+        );
       }
       const p = build(k, o),
         g = p.group;
       if (leanV && Math.hypot(leanV[0], leanV[1]) > 0.05) {
-        const bb = new THREE.Box3().setFromObject(g.children[g.children.length - 1]),
+        const bb = new THREE.Box3().setFromObject(
+            g.children[g.children.length - 1],
+          ),
           c = bb.getCenter(new THREE.Vector3());
         if (Math.hypot(c.x, c.z) > 0.05) {
           const w = new THREE.Group();
@@ -378,13 +427,17 @@ export async function initV2(game) {
       // shared placement rule (src/world/placement.v2.js): no plant in a carriageway, from any placer (user: things in roads)
       if (game.placement && Array.isArray(items) && !opts.allowRoad) {
         const n0 = items.length;
-        items = items.filter((it) => !it || !game.placement.onRoad(it.x, it.z, 0.3 * (it.s || 1)));
+        items = items.filter(
+          (it) => !it || !game.placement.onRoad(it.x, it.z, 0.3 * (it.s || 1)),
+        );
         if (items.length !== n0)
-          (game.placementStats ||= { plantsDropped: 0 }).plantsDropped += n0 - items.length;
+          (game.placementStats ||= { plantsDropped: 0 }).plantsDropped +=
+            n0 - items.length;
       }
       // vegetation track: every kind with a library-model group (species.js GROUPS) draws the user's models, split per item over
       // the group's models; items are grounded (lowest ground under the footprint, base sunk a little, mangroves into the mud)
-      const grp = !opts.model && !opts.noModel && groupOf(ALIAS_G[kind] || kind),
+      const grp =
+          !opts.model && !opts.noModel && groupOf(ALIAS_G[kind] || kind),
         lib = game.city?.flora?.models || {};
       if (
         (grp === 'royal' || grp === 'coconut' || grp === 'coconut_bent') &&
@@ -396,7 +449,9 @@ export async function initV2(game) {
         for (const it of items) (by[palmFitG(grp, it.x, it.z)] ||= []).push(it);
         const ks = Object.keys(by);
         if (ks.length > 1 || ks[0] !== grp) {
-          const subs = ks.map((g) => game.vegetation.field(g, by[g], { ...opts, noFit: true }));
+          const subs = ks.map((g) =>
+            game.vegetation.field(g, by[g], { ...opts, noFit: true }),
+          );
           return {
             group: subs[0]?.group || new THREE.Group(),
             subs,
@@ -420,12 +475,16 @@ export async function initV2(game) {
         if (!opts.noClear) {
           const n0 = items.length,
             r = lib[keys[0]].cls === 'shrub' ? 0.6 : 1.2;
-          items = items.filter((it) => clearAt(it.x, it.z, r, grp === 'mangrove'));
+          items = items.filter((it) =>
+            clearAt(it.x, it.z, r, grp === 'mangrove'),
+          );
           clearStats.fieldDropped += n0 - items.length;
         }
         const per = keys.map(() => []);
         for (const it of items) {
-          const h = Math.abs(Math.sin(it.x * 12.9898 + it.z * 78.233) * 43758.5453) % 1,
+          const h =
+              Math.abs(Math.sin(it.x * 12.9898 + it.z * 78.233) * 43758.5453) %
+              1,
             k =
               it.model && keys.includes(it.model)
                 ? keys.indexOf(it.model)
@@ -466,7 +525,11 @@ export async function initV2(game) {
       if (!opts.noClear) {
         const n0 = items.length;
         items = items.filter((it) =>
-          clearAt(it.x, it.z, KIND_TYPE[ALIAS[kind] || kind] === 'shrub' ? 0.6 : 1.2),
+          clearAt(
+            it.x,
+            it.z,
+            KIND_TYPE[ALIAS[kind] || kind] === 'shrub' ? 0.6 : 1.2,
+          ),
         );
         clearStats.fieldDropped += n0 - items.length;
       }
@@ -482,12 +545,26 @@ export async function initV2(game) {
           dispose() {},
         };
       }
-      const f = createVegField(game.renderer, opts.model ? kind : ALIAS[kind] || kind, items, opts);
+      // library-model fields share their draws with every other field of the same model (field.js VEG_MERGE)
+      const f = createVegField(
+        game.renderer,
+        opts.model ? kind : ALIAS[kind] || kind,
+        items,
+        { ...opts, mergeRoot: game.scene },
+      );
       (opts.parent || game.scene).add(f.group);
       fields.push(f);
-      if (opts.model ? opts.model.cls === 'shrub' : KIND_TYPE[ALIAS[kind] || kind] === 'shrub') {
+      if (
+        opts.model
+          ? opts.model.cls === 'shrub'
+          : KIND_TYPE[ALIAS[kind] || kind] === 'shrub'
+      ) {
         const rr = opts.model?.radius;
-        shrubAdd(f, items, Number.isFinite(rr) ? Math.max(0.4, Math.min(2.5, rr * 0.8)) : 0.9);
+        shrubAdd(
+          f,
+          items,
+          Number.isFinite(rr) ? Math.max(0.4, Math.min(2.5, rr * 0.8)) : 0.9,
+        );
       }
       f.remove = () => {
         const i = fields.indexOf(f);
@@ -514,7 +591,11 @@ export async function initV2(game) {
       if (!o.keepY && !o.onRoad) {
         const e = game.city?.roadGraph?.nearestEdge?.(x, z, {}, 20);
         if (e && e.dist < e.edge.width / 2 + 0.2) {
-          (game.vegetation.placeSkipped ||= []).push([kind, +x.toFixed(1), +z.toFixed(1)]);
+          (game.vegetation.placeSkipped ||= []).push([
+            kind,
+            +x.toFixed(1),
+            +z.toFixed(1),
+          ]);
           return { key, item: null, skipped: 'road', remove() {} };
         }
       } // never in a road lane (onRoad: true to force)
@@ -528,12 +609,14 @@ export async function initV2(game) {
         noRoad: !!(o.onRoad && o.keepY),
       }; /* noRoad: a hand-placed plant in the road polygon on purpose (median palms): the ground pass keeps it */ /* per-model base scale (the HD poincianas / hibiscus are drawn larger than the old stand-ins) */
       (
-        placed.get(key) || placed.set(key, { items: [], field: null, grp: grp || direct }).get(key)
+        placed.get(key) ||
+        placed.set(key, { items: [], field: null, grp: grp || direct }).get(key)
       ).items.push(it);
       placedDirty.add(key);
       if (!lib[key])
         loadVegModels(game.renderer, [key]).then((m) => {
-          if (game.city?.flora?.models && m[key]) game.city.flora.models[key] = m[key];
+          if (game.city?.flora?.models && m[key])
+            game.city.flora.models[key] = m[key];
           placedDirty.add(key);
         });
       return {
@@ -551,6 +634,7 @@ export async function initV2(game) {
       };
     },
     // no plant may grow here (docks, piers, decks, set-piece pads): block(x, z, r) or block({ x0, z0, x1, z1 }); returns an id for unblock(id)
+    // (also { x, z, r, treesOnly } and the wedge { x, z, r, dir, half, treesOnly }, see blockedAt)
     block(x, z, r = 2) {
       const b = typeof x === 'object' ? { ...x } : { x, z, r };
       blocks.push(b);
@@ -569,7 +653,14 @@ export async function initV2(game) {
       const C = game.city,
         cs = this.countryside,
         T = C?.terrain,
-        out = { trees: 0, floating: 0, onRoad: 0, solid: 0, crowded: 0, ex: [] };
+        out = {
+          trees: 0,
+          floating: 0,
+          onRoad: 0,
+          solid: 0,
+          crowded: 0,
+          ex: [],
+        };
       if (!cs || !T) return out;
       const list = cs.treesNear(x, z, r),
         G = C.roadGraph,
@@ -586,21 +677,33 @@ export async function initV2(game) {
         if (t.y > g + 0.03) {
           out.floating++;
           if (out.ex.length < 12)
-            out.ex.push(['float', t.kind, +t.x.toFixed(1), +t.z.toFixed(1), +(t.y - g).toFixed(2)]);
+            out.ex.push([
+              'float',
+              t.kind,
+              +t.x.toFixed(1),
+              +t.z.toFixed(1),
+              +(t.y - g).toFixed(2),
+            ]);
         }
         const e = G?.nearestEdge?.(t.x, t.z, ne, 20);
         if (e && e.dist < e.edge.width / 2 + 0.3) {
           out.onRoad++;
-          if (out.ex.length < 12) out.ex.push(['road', t.kind, +t.x.toFixed(1), +t.z.toFixed(1)]);
+          if (out.ex.length < 12)
+            out.ex.push(['road', t.kind, +t.x.toFixed(1), +t.z.toFixed(1)]);
         }
         if (solidAt(t.x, t.z)) {
           out.solid++;
-          if (out.ex.length < 12) out.ex.push(['solid', t.kind, +t.x.toFixed(1), +t.z.toFixed(1)]);
+          if (out.ex.length < 12)
+            out.ex.push(['solid', t.kind, +t.x.toFixed(1), +t.z.toFixed(1)]);
         }
       }
       for (let i = 0; i < list.length; i++)
         for (let j = i + 1; j < list.length; j++)
-          if ((list[i].x - list[j].x) ** 2 + (list[i].z - list[j].z) ** 2 < 1.44) out.crowded++;
+          if (
+            (list[i].x - list[j].x) ** 2 + (list[i].z - list[j].z) ** 2 <
+            1.44
+          )
+            out.crowded++;
       return out;
     },
     // (r2-veg) floating / sinking audit over EVERY drawn library plant (countryside, street / tile palms, set pieces, place()): the
@@ -694,7 +797,9 @@ export async function initV2(game) {
       });
       out.worst.sort((a, b) => b.d - a.d);
       out.worst = out.worst.slice(0, 12);
-      out.list.sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z));
+      out.list.sort(
+        (a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z),
+      );
       return out;
     },
     // (r2-veg, for r2-physics trunk colliders) every drawn library tree / palm within r: its trunk axis in world space as 2-4 straight
@@ -726,7 +831,8 @@ export async function initV2(game) {
           mw.multiplyMatrices(o.matrixWorld, m);
           v.setFromMatrixPosition(mw);
           if ((v.x - x) ** 2 + (v.z - z) ** 2 > r * r) continue;
-          const key = ud.vegKey + ':' + Math.round(v.x * 10) + ',' + Math.round(v.z * 10);
+          const key =
+            ud.vegKey + ':' + Math.round(v.x * 10) + ',' + Math.round(v.z * 10);
           if (seen.has(key)) continue;
           seen.add(key);
           const bx =
@@ -743,10 +849,18 @@ export async function initV2(game) {
             sc = Math.hypot(mw.elements[0], mw.elements[1], mw.elements[2]);
           if (sc < 1e-3) continue; // dropped by the ground pass (vegGround.v2.js)
           // W4: no trunk point wider than 1.35x the base (a rubber fig's foliage read as a 1.1 m trunk: a 0.7 m ball of collider in its leaves)
-          const rCap = 1.35 * Math.max(md.trunk[0]?.[3] || 0, md.trunk[1]?.[3] || 0) || 9;
+          const rCap =
+            1.35 * Math.max(md.trunk[0]?.[3] || 0, md.trunk[1]?.[3] || 0) || 9;
           const pts = md.trunk.map(([px, py, pz, pr0]) => {
             const pr = Math.min(pr0, rCap);
-            const q = vegTrunkPoint(px, py, pz, vh, md.trunkShape, md.trunkLean);
+            const q = vegTrunkPoint(
+              px,
+              py,
+              pz,
+              vh,
+              md.trunkShape,
+              md.trunkLean,
+            );
             const w = new THREE.Vector3(q[0], q[1], q[2]).applyMatrix4(mw);
             return [w.x, w.y, w.z, pr * sc];
           });
@@ -768,7 +882,8 @@ export async function initV2(game) {
       });
       return out;
     },
-    rocksNear: (x, z, r, minS) => (cs?.rocksNear ? cs.rocksNear(x, z, r, minS) : []), // ground-cover rocks for r2-physics colliders
+    rocksNear: (x, z, r, minS) =>
+      cs?.rocksNear ? cs.rocksNear(x, z, r, minS) : [], // ground-cover rocks for r2-physics colliders
     groups: GROUPS,
     library: VEG_LIB,
     stats() {
@@ -783,13 +898,23 @@ export async function initV2(game) {
   function placedItems(P, md) {
     const out = [];
     for (const it of P.items) {
-      const onRoad = !it.noRoad && game.placement?.onRoad?.(it.x, it.z, 0.3 * (it.s || 1));
+      const onRoad =
+        !it.noRoad && game.placement?.onRoad?.(it.x, it.z, 0.3 * (it.s || 1));
       if (onRoad) continue;
       out.push(it.keepY && it.y !== undefined ? it : grounded(it, md, P.grp));
     }
     return out;
   }
-  game.updaters.push((dt) => {
+  // ?vehprof=1 (60 fps overnight, Nov 22): this updater's sections as 'veg:*' keys in game.perf.PT (bench report)
+  const GPROF =
+    typeof location !== 'undefined' && /[?&]vehprof=1\b/.test(location.search);
+  const gt = (k, t0) => {
+    const PT = GPROF && game.perf?.PT;
+    if (PT) PT[k] = (PT[k] || 0) + performance.now() - t0;
+    return GPROF ? performance.now() : 0;
+  };
+  game.updaters.push(function vegetationTick(dt) {
+    let _gt = GPROF ? performance.now() : 0;
     try {
       t += dt || 0;
       const cur = vegUniforms.uVegTime.value;
@@ -797,7 +922,9 @@ export async function initV2(game) {
         /* test hook: hold the wind clock (dolly pop test) */
       } else if (cur === lastSeen)
         updateVegetation(t, game.scene, null, game.wind); // nobody else advanced the wind clock this frame
-      else (updateVegetation(cur, game.scene, null, game.wind), (vegUniforms.uVegTime.value = cur));
+      else
+        (updateVegetation(cur, game.scene, null, game.wind),
+          (vegUniforms.uVegTime.value = cur));
       lastSeen = vegUniforms.uVegTime.value;
       if (placedDirty.size && game.city?.flora?.models)
         for (const key of [...placedDirty]) {
@@ -808,11 +935,15 @@ export async function initV2(game) {
           placedDirty.delete(key);
           if (P.field) P.field.remove();
           P.field = P.items.length
-            ? game.vegetation.field(PROXY[md.cls] || 'liveoak', placedItems(P, md), {
-                model: md,
-                noClear: true,
-                allowRoad: true,
-              })
+            ? game.vegetation.field(
+                PROXY[md.cls] || 'liveoak',
+                placedItems(P, md),
+                {
+                  model: md,
+                  noClear: true,
+                  allowRoad: true,
+                },
+              )
             : null;
         }
       if (
@@ -821,7 +952,9 @@ export async function initV2(game) {
         game.city?.flora?.models &&
         game.camera &&
         !/[?&]nicostreet=0\b/.test(location.search) &&
-        game.nicoHouse.toWorld(new THREE.Vector3()).distanceTo(game.camera.position) < 300 &&
+        game.nicoHouse
+          .toWorld(new THREE.Vector3())
+          .distanceTo(game.camera.position) < 300 &&
         (nsWait += dt || 0) > 3
       ) {
         nicoStreet = 1;
@@ -832,7 +965,11 @@ export async function initV2(game) {
         } catch (e) {
           console.warn('[vegetation] nico street', e);
         }
-      } else if (nicoStreet && nicoStreet.pending?.length && (nsWait += dt || 0) > 2) {
+      } else if (
+        nicoStreet &&
+        nicoStreet.pending?.length &&
+        (nsWait += dt || 0) > 2
+      ) {
         nsWait = 0;
         try {
           plantNicoStreet(game, nicoStreet);
@@ -840,16 +977,22 @@ export async function initV2(game) {
           nicoStreet.pending = [];
         }
       } // retry the spots still streaming in // (r2-veg) the mock-up street around Nico's lot
+      _gt = gt('veg:wind+placed', _gt);
       if (game.camera) {
         setVegCamera(game.camera);
+        beginFieldFrame();
         for (const f of fields) f.update(game.camera);
       }
+      _gt = gt('veg:fields', _gt);
       if (collars === null && game.city?.terrain) {
-        collars = createCollars(game, (x, z) => game.vegetation.groundAt(x, z)) || 0;
+        collars =
+          createCollars(game, (x, z) => game.vegetation.groundAt(x, z)) || 0;
         game.vegetation.collars = collars;
       }
       if (collars) collars.update(dt, game.camera);
-      if (yards === null && game.city?.terrain && cs) yards = createLotPlanting(game) || 0;
+      _gt = gt('veg:collars', _gt);
+      if (yards === null && game.city?.terrain && cs)
+        yards = createLotPlanting(game) || 0;
       if (yards) {
         yards.update(dt, game.camera);
         game.vegetation.yards = yards;
@@ -877,10 +1020,16 @@ export async function initV2(game) {
                   const r = D.nearestEdge(x, z, nd, 40);
                   let g = r ? r.dist - r.edge.width / 2 : 99;
                   if (g < 14 && MD?.getTile) {
-                    const t = MD.getTile(Math.floor(x / TS), Math.floor(z / TS));
+                    const t = MD.getTile(
+                      Math.floor(x / TS),
+                      Math.floor(z / TS),
+                    );
                     for (const n of t?.nodes || [])
                       if (n.degree >= 3 && n.width)
-                        g = Math.min(g, Math.hypot(n.x - x, n.z - z) - n.width / 2 - 2);
+                        g = Math.min(
+                          g,
+                          Math.hypot(n.x - x, n.z - z) - n.width / 2 - 2,
+                        );
                   }
                   return g;
                 }
@@ -889,15 +1038,20 @@ export async function initV2(game) {
             renderer: game.renderer,
             scene: game.scene,
             models: C.flora.models || {},
-            blocked: (x, z, r) => blockedAt(x, z, r) || (nearCam(x, z, 260) && solidAt(x, z)),
-            areas: (x, z, r) => blocks.length > 0 && blockedAt(x, z, r),
+            blocked: (x, z, r) =>
+              blockedAt(x, z, r) || (nearCam(x, z, 260) && solidAt(x, z)),
+            areas: (x, z, r) => blocks.length > 0 && blockedAt(x, z, r, true),
             solidRev: () => game.world?.colliders?.len?.() ?? 0,
             terrain: C.terrain,
             data: {
               isWater: (x, z) => C.isWater(x, z),
               groundAt: (x, z) => game.vegetation.groundAt(x, z),
               zoneAt: C.zoneAt,
-              getTile: game.miamiData?.getTile ? (i, j) => game.miamiData.getTile(i, j) : null,
+              getTile: game.miamiData?.getTile
+                ? (i, j) => game.miamiData.getTile(i, j)
+                : null,
+              // Nov 25: no plants on paved ground (countryside.js onPaved)
+              surfaceAt: (x, z) => C.surfaceAt?.(x, z),
             },
             roadDist,
             deckAt:
@@ -918,7 +1072,9 @@ export async function initV2(game) {
           console.warn('[vegetation] countryside unavailable', e);
         }
       }
+      _gt = gt('veg:yards', _gt);
       if (cs && game.camera) cs.update(game.camera);
+      _gt = gt('veg:countryside', _gt);
     } catch (e) {
       /* never take the frame down */
     }

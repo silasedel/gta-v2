@@ -35,7 +35,9 @@ export function canvasTex(key, w, h, draw, o = {}) {
   draw(g, w, h);
   t = new THREE.CanvasTexture(c);
   if (o.srgb !== false) t.colorSpace = THREE.SRGBColorSpace;
-  t.wrapS = t.wrapT = o.clamp ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping;
+  t.wrapS = t.wrapT = o.clamp
+    ? THREE.ClampToEdgeWrapping
+    : THREE.RepeatWrapping;
   t.anisotropy = 8;
   if (o.repeat) t.repeat.set(o.repeat[0], o.repeat[1]);
   texCache.set(key, t);
@@ -118,7 +120,11 @@ export function pbr(key, color, o = {}) {
         scuffs: o.scuffs,
         size: o.size,
       }),
-    roughnessMap: roughTex(key, 1, { a: 0.25, seed: (o.seed || 1) + 5, scuffs: o.scuffs ?? 10 }),
+    roughnessMap: roughTex(key, 1, {
+      a: 0.25,
+      seed: (o.seed || 1) + 5,
+      scuffs: o.scuffs ?? 10,
+    }),
     roughness: rough,
     metalness: o.metal ?? 0,
     bumpMap: roughTex(key, 1, { a: 0.25, seed: (o.seed || 1) + 5 }),
@@ -174,7 +180,8 @@ export function mesh(g, m, x = 0, y = 0, z = 0, o = {}) {
   me.receiveShadow = true;
   return me;
 }
-export const box = (w, h, d) => geo(`b${w},${h},${d}`, () => new THREE.BoxGeometry(w, h, d));
+export const box = (w, h, d) =>
+  geo(`b${w},${h},${d}`, () => new THREE.BoxGeometry(w, h, d));
 export const cyl = (rt, rb, h, seg = 14, open = false) =>
   geo(
     `c${rt},${rb},${h},${seg},${open}`,

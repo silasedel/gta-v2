@@ -8,7 +8,17 @@ for (const b of tile.buildings) {
   let mx = 1e9;
   for (const [px, pz] of ring) mx = Math.min(mx, Math.hypot(px - x, pz - z));
   if (mx < r)
-    console.log('building', b.kind, b.style, 'h', b.h, 'minH', b.minH, 'dist', mx.toFixed(1));
+    console.log(
+      'building',
+      b.kind,
+      b.style,
+      'h',
+      b.h,
+      'minH',
+      b.minH,
+      'dist',
+      mx.toFixed(1),
+    );
 }
 for (const p of tile.piers || []) console.log('pier', p.y);
 console.log(

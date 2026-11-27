@@ -18,7 +18,9 @@ import { inMapBuilding } from '../../ground/occupancy.js';
 import { ladder } from '../../ground/depthLadder.js';
 
 export const order = 72;
-const OFF = typeof location !== 'undefined' && /[?&]brickellrow=0\b/.test(location.search);
+const OFF =
+  typeof location !== 'undefined' &&
+  /[?&]brickellrow=0\b/.test(location.search);
 const CENTER = { x: 110, z: 1640 },
   REACH = 260,
   NAME = /^Brickell Ave/;
@@ -78,7 +80,12 @@ function pavingTex() {
         }
         for (let p = 0; p < 30; p++) {
           g.fillStyle = hash(p, k * 9) > 0.5 ? '#9c8f7b' : '#efe8da';
-          g.fillRect(x0 + hash(p, k) * 1.2 * px, y0 + hash(k, p) * 0.6 * px, 2, 1.5);
+          g.fillRect(
+            x0 + hash(p, k) * 1.2 * px,
+            y0 + hash(k, p) * 0.6 * px,
+            2,
+            1.5,
+          );
         }
         g.globalAlpha = 1;
       }
@@ -123,7 +130,8 @@ function lobbyTex() {
         g.fillRect(x - 40, 0, 80, H * 0.5);
       }
       g.fillStyle = 'rgba(20,14,10,0.7)';
-      for (let i = 0; i < 5; i++) g.fillRect((0.08 + i * 0.2) * W, H * 0.45, W * 0.05, H * 0.55);
+      for (let i = 0; i < 5; i++)
+        g.fillRect((0.08 + i * 0.2) * W, H * 0.45, W * 0.05, H * 0.55);
     },
     { repeat: false },
   );
@@ -212,7 +220,9 @@ export async function initV2(game) {
     YA = new THREE.Vector3(0, 1, 0);
   const box = (list, x, y, z, w, h, d, ry, color) => {
     const g = new THREE.BoxGeometry(w, h, d);
-    g.applyMatrix4(M4.compose(V.set(x, y + h / 2, z), Q.setFromAxisAngle(YA, ry), S));
+    g.applyMatrix4(
+      M4.compose(V.set(x, y + h / 2, z), Q.setFromAxisAngle(YA, ry), S),
+    );
     add(list, g, color);
   };
   const cyl = (list, x, y, z, r0, r1, h, color, seg = 10) => {
@@ -239,7 +249,11 @@ export async function initV2(game) {
       // median: a strip of quads along the centerline, curbs at the sides
       const step = 2,
         pts = [];
-      for (let s = s0; s <= s1 + 1e-3; s += Math.min(step, s1 - s + 1e-3 || step)) {
+      for (
+        let s = s0;
+        s <= s1 + 1e-3;
+        s += Math.min(step, s1 - s + 1e-3 || step)
+      ) {
         const q = G.pointAt(e, Math.min(s, s1), {});
         pts.push({ x: q.x, z: q.z, dx: q.dx, dz: q.dz, y: gy(q.x, q.z), s });
         if (s >= s1) break;
@@ -265,7 +279,10 @@ export async function initV2(game) {
           const g = new THREE.BufferGeometry();
           g.setAttribute(
             'position',
-            new THREE.Float32BufferAttribute([...p0, ...p1, ...p2, ...p0, ...p2, ...p3], 3),
+            new THREE.Float32BufferAttribute(
+              [...p0, ...p1, ...p2, ...p0, ...p2, ...p3],
+              3,
+            ),
           );
           g.computeVertexNormals();
           add(props, g, CURB);
@@ -278,15 +295,34 @@ export async function initV2(game) {
         const mx = (a.x + b.x) / 2,
           mz = (a.z + b.z) / 2,
           L = Math.hypot(b.x - a.x, b.z - a.z);
-        colBox(mx, (a.y + b.y) / 2, mz, MED_HW, MED_H / 2, L / 2, Math.atan2(a.dx, a.dz));
+        colBox(
+          mx,
+          (a.y + b.y) / 2,
+          mz,
+          MED_HW,
+          MED_H / 2,
+          L / 2,
+          Math.atan2(a.dx, a.dz),
+        );
       }
       // nose caps at both ends
       for (const [p, sg] of [
         [pts[0], -1],
         [pts[pts.length - 1], 1],
       ]) {
-        const g = new THREE.CylinderGeometry(MED_HW, MED_HW, MED_H, 12, 1, false, 0, Math.PI);
-        g.rotateY(Math.atan2(p.dx, p.dz) + (sg > 0 ? -Math.PI / 2 : Math.PI / 2));
+        const g = new THREE.CylinderGeometry(
+          MED_HW,
+          MED_HW,
+          MED_H,
+          12,
+          1,
+          false,
+          0,
+          Math.PI,
+        );
+        g.rotateY(
+          Math.atan2(p.dx, p.dz) + (sg > 0 ? -Math.PI / 2 : Math.PI / 2),
+        );
         g.translate(p.x, p.y + MED_H / 2, p.z);
         add(props, g, CURB);
       }
@@ -294,12 +330,28 @@ export async function initV2(game) {
         const g = new THREE.BufferGeometry();
         g.setAttribute(
           'position',
-          new THREE.Float32BufferAttribute([...iL, ...iR, ...jR, ...iL, ...jR, ...jL], 3),
+          new THREE.Float32BufferAttribute(
+            [...iL, ...iR, ...jR, ...iL, ...jR, ...jL],
+            3,
+          ),
         );
         g.setAttribute(
           'uv',
           new THREE.Float32BufferAttribute(
-            [0, sa / 2, 0.4, sa / 2, 0.4, sb / 2, 0, sa / 2, 0.4, sb / 2, 0, sb / 2],
+            [
+              0,
+              sa / 2,
+              0.4,
+              sa / 2,
+              0.4,
+              sb / 2,
+              0,
+              sa / 2,
+              0.4,
+              sb / 2,
+              0,
+              sb / 2,
+            ],
             2,
           ),
         );
@@ -330,7 +382,9 @@ export async function initV2(game) {
 
   // ---------------- glass lobby fronts on the storefronts of this stretch ----------------
   const SF = (game.miamiData?.storefronts || []).filter(
-    (s) => NAME.test(s.street || '') && Math.hypot(s.x - CENTER.x, s.z - CENTER.z) < REACH + 40,
+    (s) =>
+      NAME.test(s.street || '') &&
+      Math.hypot(s.x - CENTER.x, s.z - CENTER.z) < REACH + 40,
   );
   const fronts = [];
   for (const s of SF) {
@@ -363,7 +417,17 @@ export async function initV2(game) {
         BRONZE,
       );
     }
-    box(props, fx + nx * 0.04, y0, fz + nz * 0.04, w + 0.1, 0.12, 0.12, s.facing, BRONZE);
+    box(
+      props,
+      fx + nx * 0.04,
+      y0,
+      fz + nz * 0.04,
+      w + 0.1,
+      0.12,
+      0.12,
+      s.facing,
+      BRONZE,
+    );
     box(
       props,
       fx + nx * 0.04,
@@ -375,11 +439,36 @@ export async function initV2(game) {
       s.facing,
       BRONZE,
     );
-    box(props, fx + nx * 0.85, y0 + H + 0.02, fz + nz * 0.85, w + 0.6, 0.14, 1.7, s.facing, DARK);
-    box(props, fx + nx * 1.7, y0 + H, fz + nz * 1.7, w + 0.6, 0.2, 0.05, s.facing, BRONZE);
+    box(
+      props,
+      fx + nx * 0.85,
+      y0 + H + 0.02,
+      fz + nz * 0.85,
+      w + 0.6,
+      0.14,
+      1.7,
+      s.facing,
+      DARK,
+    );
+    box(
+      props,
+      fx + nx * 1.7,
+      y0 + H,
+      fz + nz * 1.7,
+      w + 0.6,
+      0.2,
+      0.05,
+      s.facing,
+      BRONZE,
+    );
     for (let k = 0; k < Math.max(2, Math.round(w / 3)); k++) {
       const o = -w / 2 + ((k + 0.5) * w) / Math.max(2, Math.round(w / 3));
-      glowP.push([fx + tx * o + nx * 1.1, y0 + 0.012, fz + tz * o + nz * 1.1, 1.6]);
+      glowP.push([
+        fx + tx * o + nx * 1.1,
+        y0 + 0.012,
+        fz + tz * o + nz * 1.1,
+        1.6,
+      ]);
     }
   }
   // two valet stands at the lobbies nearest the middle of the stretch, at the curb in front
@@ -387,9 +476,12 @@ export async function initV2(game) {
     .slice()
     .sort(
       (a, b) =>
-        Math.hypot(a.x - CENTER.x, a.z - CENTER.z) - Math.hypot(b.x - CENTER.x, b.z - CENTER.z),
+        Math.hypot(a.x - CENTER.x, a.z - CENTER.z) -
+        Math.hypot(b.x - CENTER.x, b.z - CENTER.z),
     )
-    .filter((f, i, A) => A.slice(0, i).every((g) => Math.hypot(g.x - f.x, g.z - f.z) > 40))
+    .filter((f, i, A) =>
+      A.slice(0, i).every((g) => Math.hypot(g.x - f.x, g.z - f.z) > 40),
+    )
     .slice(0, 2);
   const valets = [];
   for (const f of vf) {
@@ -453,12 +545,23 @@ export async function initV2(game) {
     if (!W || !RP) return null;
     downRay ||= new RP.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 });
     downRay.origin = { x, y: 1.5, z };
-    const flags = RP.QueryFilterFlags.EXCLUDE_DYNAMIC | RP.QueryFilterFlags.EXCLUDE_SENSORS;
+    const flags =
+      RP.QueryFilterFlags.EXCLUDE_DYNAMIC | RP.QueryFilterFlags.EXCLUDE_SENSORS;
     const solid = (c) =>
-      c.shape?.type !== RP.ShapeType.Capsule && c.shape?.type !== RP.ShapeType.Cylinder;
+      c.shape?.type !== RP.ShapeType.Capsule &&
+      c.shape?.type !== RP.ShapeType.Cylinder;
     let hit = null;
     try {
-      hit = W.castRay(downRay, 2, true, flags, undefined, undefined, undefined, solid);
+      hit = W.castRay(
+        downRay,
+        2,
+        true,
+        flags,
+        undefined,
+        undefined,
+        undefined,
+        solid,
+      );
     } catch (e) {
       return null;
     }
@@ -476,7 +579,9 @@ export async function initV2(game) {
       const q = G.pointAt(e, s, {});
       const nx = -q.dz * sd;
       const nz = q.dx * sd;
-      const ok = LAT.map((o) => slabHeight(q.x + nx * (hw + o), q.z + nz * (hw + o)));
+      const ok = LAT.map((o) =>
+        slabHeight(q.x + nx * (hw + o), q.z + nz * (hw + o)),
+      );
       rows.push({ q, nx, nz, s, ok, hw });
     }
     return rows;
@@ -496,8 +601,22 @@ export async function initV2(game) {
     const pos = sd < 0 ? [A0, B0, B1, A0, B1, A1] : [A0, A1, B1, A0, B1, B0];
     const uvs =
       sd < 0
-        ? [uv(a, k), uv(b, k), uv(b, k + 1), uv(a, k), uv(b, k + 1), uv(a, k + 1)]
-        : [uv(a, k), uv(a, k + 1), uv(b, k + 1), uv(a, k), uv(b, k + 1), uv(b, k)];
+        ? [
+            uv(a, k),
+            uv(b, k),
+            uv(b, k + 1),
+            uv(a, k),
+            uv(b, k + 1),
+            uv(a, k + 1),
+          ]
+        : [
+            uv(a, k),
+            uv(a, k + 1),
+            uv(b, k + 1),
+            uv(a, k),
+            uv(b, k + 1),
+            uv(b, k),
+          ];
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos.flat(), 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs.flat(), 2));
@@ -550,11 +669,18 @@ export async function initV2(game) {
   });
   propMat.name = 'brickell-props';
   const pavMat = ladder(
-    new THREE.MeshStandardMaterial({ map: pavingTex(), color: 0xd6d0c6, roughness: 0.42 }),
+    new THREE.MeshStandardMaterial({
+      map: pavingTex(),
+      color: 0xd6d0c6,
+      roughness: 0.42,
+    }),
     'paving2',
   );
   pavMat.name = 'brickell-paving';
-  const covMat = new THREE.MeshStandardMaterial({ map: groundCoverTex(), roughness: 0.95 });
+  const covMat = new THREE.MeshStandardMaterial({
+    map: groundCoverTex(),
+    roughness: 0.95,
+  });
   covMat.name = 'brickell-median';
   const lob = lobbyTex();
   const glassMat = new THREE.MeshStandardMaterial({
@@ -694,7 +820,8 @@ export async function initV2(game) {
           s: p.s,
           ry: p.ry,
         });
-        if (!r?.item) (game.brickellRow.palmSkips ||= []).push(r?.skipped || '?');
+        if (!r?.item)
+          (game.brickellRow.palmSkips ||= []).push(r?.skipped || '?');
       } catch (e) {
         game.brickellRow.palmErr = String(e);
       }
@@ -724,10 +851,19 @@ export async function initV2(game) {
       if (m) m.visible = true;
     }
     const cam = game.camera?.position;
-    if (cam) root.visible = Math.hypot(cam.x - CENTER.x, cam.z - CENTER.z) < 700 + REACH;
+    if (cam)
+      root.visible =
+        Math.hypot(cam.x - CENTER.x, cam.z - CENTER.z) < 700 + REACH;
     if (!root.visible) return;
     const h = game.timeOfDay ?? 12,
-      n = h > 19.6 || h < 5.8 ? 1 : h > 18.4 ? (h - 18.4) / 1.2 : h < 7 ? (7 - h) / 1.2 : 0;
+      n =
+        h > 19.6 || h < 5.8
+          ? 1
+          : h > 18.4
+            ? (h - 18.4) / 1.2
+            : h < 7
+              ? (7 - h) / 1.2
+              : 0;
     uNight.value = n;
     if (glow) glow.visible = n > 0.01;
     glassMat.emissiveIntensity = 0.05 + 0.85 * n;

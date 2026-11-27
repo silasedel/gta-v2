@@ -83,7 +83,12 @@ export const CATALOG = [
     patternName: 'tropical',
     noun: 'shirt',
     price: 0,
-    mat: { print: P('lagoon'), repeatM: 0.6, roughness: 0.78, weaveScale: 2600 },
+    mat: {
+      print: P('lagoon'),
+      repeatM: 0.6,
+      roughness: 0.78,
+      weaveScale: 2600,
+    },
     buttons: 0xf1ead8,
   },
   {
@@ -371,7 +376,13 @@ export const CATALOG = [
     colorName: 'white',
     noun: 'sneakers',
     price: 0,
-    mat: { color: 0xf1f0ec, roughness: 0.6, weave: 0.4, fold: 0.15, flutter: 0 },
+    mat: {
+      color: 0xf1f0ec,
+      roughness: 0.6,
+      weave: 0.4,
+      fold: 0.15,
+      flutter: 0,
+    },
     sole: 0xe6e2d6,
   },
   {
@@ -382,7 +393,13 @@ export const CATALOG = [
     colorName: 'black',
     noun: 'sneakers',
     price: 70,
-    mat: { color: 0x18181a, roughness: 0.55, weave: 0.4, fold: 0.15, flutter: 0 },
+    mat: {
+      color: 0x18181a,
+      roughness: 0.55,
+      weave: 0.4,
+      fold: 0.15,
+      flutter: 0,
+    },
   },
   {
     id: 'sneakers_red',
@@ -392,7 +409,13 @@ export const CATALOG = [
     colorName: 'red',
     noun: 'sneakers',
     price: 95,
-    mat: { color: 0xc22a22, roughness: 0.5, weave: 0.8, fold: 0.15, flutter: 0 },
+    mat: {
+      color: 0xc22a22,
+      roughness: 0.5,
+      weave: 0.8,
+      fold: 0.15,
+      flutter: 0,
+    },
   },
   {
     id: 'boots_tan',
@@ -402,7 +425,14 @@ export const CATALOG = [
     colorName: 'tan',
     noun: 'work shoes',
     price: 120,
-    mat: { color: 0x9a6b3c, roughness: 0.7, weave: 0, fold: 0.3, flutter: 0, sheen: 0.1 },
+    mat: {
+      color: 0x9a6b3c,
+      roughness: 0.7,
+      weave: 0,
+      fold: 0.3,
+      flutter: 0,
+      sheen: 0.1,
+    },
   },
   {
     id: 'shoes_dress_black',
@@ -412,7 +442,97 @@ export const CATALOG = [
     colorName: 'black',
     noun: 'dress shoes',
     price: 180,
-    mat: { color: 0x0e0e10, roughness: 0.22, weave: 0, fold: 0.1, flutter: 0, sheen: 0 },
+    mat: {
+      color: 0x0e0e10,
+      roughness: 0.22,
+      weave: 0,
+      fold: 0.1,
+      flutter: 0,
+      sheen: 0,
+    },
+  },
+  // shoe store stock (interiors/types/shoes.js; made-up models, no real brands)
+  {
+    id: 'sneakers_teal_court',
+    slot: 'shoes',
+    cut: 'sneakers',
+    name: 'Teal court sneakers',
+    colorName: 'teal',
+    noun: 'sneakers',
+    price: 85,
+    mat: {
+      color: 0x1f6f78,
+      roughness: 0.55,
+      weave: 0.3,
+      fold: 0.15,
+      flutter: 0,
+    },
+  },
+  {
+    id: 'sneakers_navy_canvas',
+    slot: 'shoes',
+    cut: 'sneakers',
+    name: 'Navy canvas sneakers',
+    colorName: 'navy',
+    noun: 'sneakers',
+    price: 55,
+    mat: {
+      color: 0x22304f,
+      roughness: 0.75,
+      weave: 0.9,
+      fold: 0.15,
+      flutter: 0,
+    },
+  },
+  {
+    id: 'sneakers_coral_runner',
+    slot: 'shoes',
+    cut: 'sneakers',
+    name: 'Coral runners',
+    colorName: 'coral',
+    noun: 'sneakers',
+    price: 110,
+    mat: {
+      color: 0xe07f68,
+      roughness: 0.5,
+      weave: 0.8,
+      fold: 0.15,
+      flutter: 0,
+    },
+  },
+  {
+    id: 'sneakers_gray_suede',
+    slot: 'shoes',
+    cut: 'sneakers',
+    name: 'Gray suede sneakers',
+    colorName: 'gray',
+    noun: 'sneakers',
+    price: 130,
+    mat: {
+      color: 0x8a8d93,
+      roughness: 0.85,
+      weave: 0,
+      fold: 0.2,
+      flutter: 0,
+      sheen: 0.3,
+    },
+  },
+  {
+    id: 'boots_olive_trail',
+    slot: 'shoes',
+    cut: 'sneakers',
+    name: 'Olive trail shoes',
+    colorName: 'olive',
+    noun: 'trail shoes',
+    price: 140,
+    mat: {
+      color: 0x5d6b3f,
+      roughness: 0.7,
+      weave: 0.2,
+      fold: 0.25,
+      flutter: 0,
+    },
+    sole: 0x2a2a26,
   },
   // ---- watch and chain (built in code)
   {
@@ -423,7 +543,13 @@ export const CATALOG = [
     noun: 'watch',
     price: 0,
     build: 'watch',
-    opt: { caseC: 0x55585e, dial: 0x1c1f22, band: 0x34373b, metalBand: false, digital: true },
+    opt: {
+      caseC: 0x55585e,
+      dial: 0x1c1f22,
+      band: 0x34373b,
+      metalBand: false,
+      digital: true,
+    },
   }, // ref_54: gunmetal digital, dark strap
   {
     id: 'watch_gold',
@@ -488,7 +614,14 @@ export function preloadWardrobe() {
     });
     const covers = {};
     await Promise.all(
-      ['camp_shirt', 'camp_shirt_open', 'tee', 'shorts', 'cargo_pants', 'sneakers'].map(
+      [
+        'camp_shirt',
+        'camp_shirt_open',
+        'tee',
+        'shorts',
+        'cargo_pants',
+        'sneakers',
+      ].map(
         (n) =>
           new Promise((res) => {
             const im = new Image();
@@ -521,17 +654,25 @@ function buildWatch(o) {
   });
   const band = new THREE.Mesh(
     new THREE.TorusGeometry(0.0315, 0.0042, 10, 40),
-    o.metalBand ? metal : new THREE.MeshStandardMaterial({ color: o.band, roughness: 0.7 }),
+    o.metalBand
+      ? metal
+      : new THREE.MeshStandardMaterial({ color: o.band, roughness: 0.7 }),
   );
   band.scale.set(1, 0.84, 2.6);
   g.add(band);
-  const cs = new THREE.Mesh(new THREE.CylinderGeometry(0.0205, 0.0215, 0.011, 36), metal);
+  const cs = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.0205, 0.0215, 0.011, 36),
+    metal,
+  );
   cs.rotation.x = Math.PI / 2;
   cs.position.z = 0;
   cs.position.y = 0.0285;
   cs.rotation.set(0, 0, 0);
   g.add(cs);
-  const bezel = new THREE.Mesh(new THREE.TorusGeometry(0.0195, 0.0022, 8, 36), metal);
+  const bezel = new THREE.Mesh(
+    new THREE.TorusGeometry(0.0195, 0.0022, 8, 36),
+    metal,
+  );
   bezel.rotation.x = Math.PI / 2;
   bezel.position.y = 0.034;
   g.add(bezel);
@@ -612,7 +753,10 @@ function buildWatch(o) {
   dial.rotation.x = -Math.PI / 2;
   dial.position.y = 0.0343;
   g.add(dial);
-  const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.005, 12), metal);
+  const crown = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.003, 0.003, 0.005, 12),
+    metal,
+  );
   crown.rotation.z = Math.PI / 2;
   crown.position.set(0.0225, 0.0285, 0);
   g.add(crown);
@@ -676,26 +820,37 @@ export function createOutfit({ character, model, bone, skin, meta, game }) {
     if (gw && typeof gw.x === 'number' && typeof gw.z === 'number')
       return out
         .set(gw.x, 0, gw.z)
-        .multiplyScalar(1 + (gw.gust || 0) * Math.max(0, Math.sin(t * 0.9) * Math.sin(t * 2.3)));
+        .multiplyScalar(
+          1 +
+            (gw.gust || 0) * Math.max(0, Math.sin(t * 0.9) * Math.sin(t * 2.3)),
+        );
     if (gw && typeof gw.speed === 'number') {
       const a = typeof gw.angle === 'number' ? gw.angle : 0;
       const d = gw.dir || gw.direction;
-      if (d && typeof d.x === 'number') out.set(d.x, 0, d.z ?? d.y ?? 0).normalize();
+      if (d && typeof d.x === 'number')
+        out.set(d.x, 0, d.z ?? d.y ?? 0).normalize();
       else out.set(Math.sin(a), 0, Math.cos(a));
-      const g = 1 + (gw.gust || 0) * Math.max(0, Math.sin(t * 0.9) * Math.sin(t * 2.3)) * 1.5;
+      const g =
+        1 +
+        (gw.gust || 0) *
+          Math.max(0, Math.sin(t * 0.9) * Math.sin(t * 2.3)) *
+          1.5;
       return out.multiplyScalar(gw.speed * g);
     }
     const a = 0.6 + Math.sin(t * 0.05) * 0.8;
     return out
       .set(Math.sin(a), 0, Math.cos(a))
-      .multiplyScalar(1.6 + 1.2 * Math.max(0, Math.sin(t * 0.7) * Math.sin(t * 1.9)));
+      .multiplyScalar(
+        1.6 + 1.2 * Math.max(0, Math.sin(t * 0.7) * Math.sin(t * 1.9)),
+      );
   }
   const worn = {}; // slot -> { piece, objects: [Object3D] }
   let bodyW = { fat: 0, thin: 0, muscle: 0 };
   const skinned = () => {
     let s = null;
     model.traverse((o) => {
-      if (!s && o.isSkinnedMesh && /LOD1/.test(o.name + (o.parent?.name || ''))) s = o;
+      if (!s && o.isSkinnedMesh && /LOD1/.test(o.name + (o.parent?.name || '')))
+        s = o;
     });
     return s;
   };
@@ -739,7 +894,10 @@ export function createOutfit({ character, model, bone, skin, meta, game }) {
     );
     const m = new THREE.SkinnedMesh(src.geometry, material);
     m.name = 'garment_' + name;
-    m.bind(new THREE.Skeleton(bones, src.skeleton.boneInverses), src.bindMatrix);
+    m.bind(
+      new THREE.Skeleton(bones, src.skeleton.boneInverses),
+      src.bindMatrix,
+    );
     m.morphTargetDictionary = src.morphTargetDictionary;
     m.morphTargetInfluences = (src.morphTargetInfluences || []).map(() => 0);
     m.castShadow = true;
@@ -838,16 +996,24 @@ export function createOutfit({ character, model, bone, skin, meta, game }) {
           h.getWorldPosition(_a);
           bone('LeftForeArm').getWorldPosition(_b);
           const dir = _v.subVectors(_a, _b).normalize();
-          w.position.copy(fr.worldToLocal(_a.clone().addScaledVector(dir, -0.028)));
-          const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
+          w.position.copy(
+            fr.worldToLocal(_a.clone().addScaledVector(dir, -0.028)),
+          );
+          const q = new THREE.Quaternion().setFromUnitVectors(
+            new THREE.Vector3(0, 0, 1),
+            dir,
+          );
           const up = new THREE.Vector3(0, 1, 0).applyQuaternion(q);
           const wantUp = new THREE.Vector3(0, 0.35, -1).normalize();
           wantUp.addScaledVector(dir, -wantUp.dot(dir)).normalize(); // dial on the back of the wrist
           const tw = new THREE.Quaternion().setFromUnitVectors(up, wantUp);
           q.premultiply(tw);
-          w.quaternion.copy(fr.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q));
+          w.quaternion.copy(
+            fr.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q),
+          );
           w.scale.setScalar(
-            (1 / fr.getWorldScale(new THREE.Vector3()).x) * model.getWorldScale(_v).x,
+            (1 / fr.getWorldScale(new THREE.Vector3()).x) *
+              model.getWorldScale(_v).x,
           );
           fr.add(w);
           objects.push(w);
@@ -860,7 +1026,10 @@ export function createOutfit({ character, model, bone, skin, meta, game }) {
           const c0 = nk.getWorldPosition(new THREE.Vector3());
           const pts = [];
           const fwd = model.getWorldDirection(new THREE.Vector3()),
-            right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), fwd);
+            right = new THREE.Vector3().crossVectors(
+              new THREE.Vector3(0, 1, 0),
+              fwd,
+            );
           for (let i = 0; i <= 40; i++) {
             const a = (i / 40) * Math.PI * 2;
             const s = Math.sin(a),
@@ -874,7 +1043,9 @@ export function createOutfit({ character, model, bone, skin, meta, game }) {
                 .add(
                   new THREE.Vector3(
                     0,
-                    -0.045 - drop * drop * 0.085 + (1 - drop) * 0.03 * (c < 0 ? 1 : 0),
+                    -0.045 -
+                      drop * drop * 0.085 +
+                      (1 - drop) * 0.03 * (c < 0 ? 1 : 0),
                     0,
                   ),
                 ),
@@ -882,8 +1053,18 @@ export function createOutfit({ character, model, bone, skin, meta, game }) {
           }
           const local = pts.map((q) => sp.worldToLocal(q));
           const ch = new THREE.Mesh(
-            new THREE.TubeGeometry(new THREE.CatmullRomCurve3(local, true), 160, p.opt.r, 6, true),
-            new THREE.MeshStandardMaterial({ color: p.opt.color, metalness: 1, roughness: 0.28 }),
+            new THREE.TubeGeometry(
+              new THREE.CatmullRomCurve3(local, true),
+              160,
+              p.opt.r,
+              6,
+              true,
+            ),
+            new THREE.MeshStandardMaterial({
+              color: p.opt.color,
+              metalness: 1,
+              roughness: 0.28,
+            }),
           );
           ch.castShadow = false;
           sp.add(ch);
@@ -955,7 +1136,8 @@ export function createOutfit({ character, model, bone, skin, meta, game }) {
             [p.colorName, p.patternName, p.noun].filter(Boolean).join(' ') +
               (u ? ' over a ' + [u.colorName, u.noun].join(' ') : ''),
           );
-        else if (s === 'top') parts.push(u ? [u.colorName, u.noun].join(' ') : 'shirtless');
+        else if (s === 'top')
+          parts.push(u ? [u.colorName, u.noun].join(' ') : 'shirtless');
         else if (s === 'shoes') parts.push('barefoot');
       }
       return parts.join(', ');
@@ -966,7 +1148,8 @@ export function createOutfit({ character, model, bone, skin, meta, game }) {
     },
     setBody(w) {
       bodyW = w;
-      for (const s in worn) for (const o of worn[s].objects) if (o.isSkinnedMesh) applyBody(o);
+      for (const s in worn)
+        for (const o of worn[s].objects) if (o.isSkinnedMesh) applyBody(o);
     },
     refreshCover() {
       refreshCover();
@@ -998,7 +1181,11 @@ export function createOutfit({ character, model, bone, skin, meta, game }) {
       }
       if (cloth && /^camp_shirt/.test(worn.top?.piece?.cut || '')) {
         try {
-          cloth.update(dt, sim.tread, wet.value * (wetLine.value > 0.9 ? 1 : 0.4));
+          cloth.update(
+            dt,
+            sim.tread,
+            wet.value * (wetLine.value > 0.9 ? 1 : 0.4),
+          );
         } catch (e) {
           cloth = null;
         }
@@ -1024,7 +1211,8 @@ export function createOutfit({ character, model, bone, skin, meta, game }) {
       sim.x.addScaledVector(sim.v, h).clampLength(0, 0.035);
       // walking / running: the hem only settles a few millimeters with each footfall
       const sp = anim?.speed || 0;
-      const bob = Math.sin(time.value * (5.5 + sp * 1.2)) * Math.min(0.0015, sp * 0.0004);
+      const bob =
+        Math.sin(time.value * (5.5 + sp * 1.2)) * Math.min(0.0015, sp * 0.0004);
       swing.value.set(sim.x.x, sim.x.y + bob, sim.x.z);
       wind.value.copy(_rel).multiplyScalar(0.12).clampLength(0, 1.2);
     },

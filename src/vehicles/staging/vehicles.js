@@ -28,11 +28,17 @@ import {
   randomLane,
 } from './roadnet.js';
 import { createCharacter } from '../../player/characterModel.js';
-import { createSkids, createScreech, createSmoke, createShards, playImpact } from './skids.js';
+import {
+  createSkids,
+  createScreech,
+  createSmoke,
+  createShards,
+  playImpact,
+} from './skids.js';
 
 const PALETTE = [
-  0xff6a2b, 0x1fb5b0, 0x173b8f, 0xeeeeea, 0x101214, 0xa9aeb4, 0xb3121b, 0x7c2fbf, 0x2f6d3a,
-  0xf0b62a, 0x5a6470, 0xd9447a, 0x0e5e7a, 0xe7dcc4,
+  0xff6a2b, 0x1fb5b0, 0x173b8f, 0xeeeeea, 0x101214, 0xa9aeb4, 0xb3121b,
+  0x7c2fbf, 0x2f6d3a, 0xf0b62a, 0x5a6470, 0xd9447a, 0x0e5e7a, 0xe7dcc4,
 ];
 const UP = new THREE.Vector3(0, 1, 0);
 const DRIVER_Y = 0;
@@ -52,10 +58,13 @@ export async function createVehicles(game) {
 
   // ------------------------------------------------------------ road network (city.roadGraph or legacy grid)
   const net = buildRoadNet(city);
-  const groundY = (x, z, y) => (y != null ? y : (city?.groundHeightAt?.(x, z) ?? 0));
+  const groundY = (x, z, y) =>
+    y != null ? y : (city?.groundHeightAt?.(x, z) ?? 0);
   const isNear = (p, R) =>
     list.some(
-      (v) => v.body && distXZ(v.body.translation(), p) < Math.max(R, (v.spec.L + 5) / 2 + 1.2),
+      (v) =>
+        v.body &&
+        distXZ(v.body.translation(), p) < Math.max(R, (v.spec.L + 5) / 2 + 1.2),
     );
   // footprint test: inflated chassis box vs every existing collider (buildings, props, kerbs above 0.3 m, other cars)
   const _fq = new THREE.Quaternion();
@@ -66,7 +75,10 @@ export async function createVehicles(game) {
         if (v.body === ignoreBody) continue;
         const t = v.body.translation();
         const need = (spec.L + v.spec.L) / 2 + 0.8;
-        if (distXZ(t, pos) < need && Math.abs(t.y - v.groundOff - (pos.y || 0)) < 3) {
+        if (
+          distXZ(t, pos) < need &&
+          Math.abs(t.y - v.groundOff - (pos.y || 0)) < 3
+        ) {
           // lateral separation along our heading's right axis
           const dx = t.x - pos.x,
             dz = t.z - pos.z;
@@ -90,10 +102,14 @@ export async function createVehicles(game) {
         ignoreBody || undefined,
       );
       if (hit) return false;
-      if (city?.collidersReadyAt && !city.collidersReadyAt(pos.x, pos.z)) return false;
+      if (city?.collidersReadyAt && !city.collidersReadyAt(pos.x, pos.z))
+        return false;
       // the ground (streamed static colliders) must exist under the spot
       const gh = world.castRay(
-        new RAPIER.Ray({ x: pos.x, y: (pos.y || 0) + 2.5, z: pos.z }, { x: 0, y: -1, z: 0 }),
+        new RAPIER.Ray(
+          { x: pos.x, y: (pos.y || 0) + 2.5, z: pos.z },
+          { x: 0, y: -1, z: 0 },
+        ),
         6,
         true,
         QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS,
@@ -111,7 +127,11 @@ export async function createVehicles(game) {
     for (let i = 0; i < tries; i++) {
       const info = randomLane(net, nearPos, minD, maxD, trafficEdge, 4);
       if (!info) continue;
-      const pos = new THREE.Vector3(info.x, groundY(info.x, info.z, info.y), info.z);
+      const pos = new THREE.Vector3(
+        info.x,
+        groundY(info.x, info.z, info.y),
+        info.z,
+      );
       if (notInView && inView(pos)) continue;
       if (isNear(pos, 10)) continue;
       if (!spotFree(pos, info.heading, spec || CAR_TYPES.sedan)) continue;
@@ -121,8 +141,15 @@ export async function createVehicles(game) {
     }
     return null;
   }
-  const PARK_KINDS = /residential|living|unclassified|tertiary|secondary|street|service/;
-  function parkedSpot(near, minD, maxD, notInView = false, spec = CAR_TYPES.suv) {
+  const PARK_KINDS =
+    /residential|living|unclassified|tertiary|secondary|street|service/;
+  function parkedSpot(
+    near,
+    minD,
+    maxD,
+    notInView = false,
+    spec = CAR_TYPES.suv,
+  ) {
     for (let i = 0; i < 60; i++) {
       const info = randomLane(net, near, minD, maxD, null, 3);
       if (!info) continue;
@@ -151,8 +178,9 @@ export async function createVehicles(game) {
     _pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
     _frus.setFromProjectionMatrix(_pm);
     return (
-      _frus.intersectsSphere(new THREE.Sphere(new THREE.Vector3(p.x, 1, p.z), 4)) &&
-      cam.position.distanceTo(p) < 260
+      _frus.intersectsSphere(
+        new THREE.Sphere(new THREE.Vector3(p.x, 1, p.z), 4),
+      ) && cam.position.distanceTo(p) < 260
     );
   }
 
@@ -170,7 +198,11 @@ export async function createVehicles(game) {
   const smoke = createSmoke(scene);
   const shards = createShards(scene);
   const exhaust = createSmoke(scene, 80, { color: 0x9a9894, scale: 0.3 });
-  const fire = createSmoke(scene, 160, { color: 0xff7a1a, additive: true, fire: true });
+  const fire = createSmoke(scene, 160, {
+    color: 0xff7a1a,
+    additive: true,
+    fire: true,
+  });
   const fireLight = new THREE.PointLight(0xff7a2a, 0, 18, 1.5);
   scene.add(fireLight);
   let impactCooldown = 0;
@@ -181,9 +213,19 @@ export async function createVehicles(game) {
     cv.width = 64;
     cv.height = 64;
     const c = cv.getContext('2d');
-    const g = c.createRadialGradient(32, red ? 32 : 24, 0, 32, red ? 32 : 28, red ? 30 : 28);
+    const g = c.createRadialGradient(
+      32,
+      red ? 32 : 24,
+      0,
+      32,
+      red ? 32 : 28,
+      red ? 30 : 28,
+    );
     g.addColorStop(0, red ? 'rgba(255,40,20,0.9)' : 'rgba(255,240,215,1)');
-    g.addColorStop(0.5, red ? 'rgba(255,20,10,0.25)' : 'rgba(255,225,190,0.35)');
+    g.addColorStop(
+      0.5,
+      red ? 'rgba(255,20,10,0.25)' : 'rgba(255,225,190,0.35)',
+    );
     g.addColorStop(1, 'rgba(0,0,0,0)');
     c.fillStyle = g;
     c.fillRect(0, 0, 64, 64);
@@ -338,7 +380,11 @@ export async function createVehicles(game) {
       .setCanSleep(true)
       .setAdditionalMassProperties(
         mass,
-        { x: 0, y: spec.comHigh ? 0.05 : spec.wedge ? -0.24 : -0.18, z: spec.wedge ? -0.15 : 0.05 },
+        {
+          x: 0,
+          y: spec.comHigh ? 0.05 : spec.wedge ? -0.24 : -0.18,
+          z: spec.wedge ? -0.15 : 0.05,
+        },
         {
           x: (mass / 12) * (H * H + L * L) * 1.15,
           y: (mass / 12) * (W * W + L * L) * 1.15,
@@ -366,7 +412,11 @@ export async function createVehicles(game) {
       (spec.zA - spec.zD) / 2 - rr,
       rr,
     )
-      .setTranslation(0, (spec.roofY + spec.belt) / 2 - groundOff, (spec.zA + spec.zD) / 2)
+      .setTranslation(
+        0,
+        (spec.roofY + spec.belt) / 2 - groundOff,
+        (spec.zA + spec.zD) / 2,
+      )
       .setDensity(0)
       .setFriction(0.3)
       .setRestitution(0.05);
@@ -382,7 +432,10 @@ export async function createVehicles(game) {
         }
         const hd = RAPIER.ColliderDesc.convexHull(pts);
         if (hd)
-          col1 = world.createCollider(hd.setDensity(0).setFriction(0.6).setRestitution(0.15), body);
+          col1 = world.createCollider(
+            hd.setDensity(0).setFriction(0.6).setRestitution(0.15),
+            body,
+          );
       }
     } catch (e) {
       col1 = null;
@@ -472,9 +525,15 @@ export async function createVehicles(game) {
         const t = body.translation(),
           r = body.rotation();
         _q.set(r.x, r.y, r.z, r.w);
-        const p = new THREE.Vector3(spec.W / 2 + 1.05, 0, 0.35).applyQuaternion(_q);
+        const p = new THREE.Vector3(spec.W / 2 + 1.05, 0, 0.35).applyQuaternion(
+          _q,
+        );
         p.y = 0;
-        return new THREE.Vector3(t.x + p.x, Math.max(0, t.y - groundOff), t.z + p.z);
+        return new THREE.Vector3(
+          t.x + p.x,
+          Math.max(0, t.y - groundOff),
+          t.z + p.z,
+        );
       },
       seatPosition() {
         const r = body.rotation();
@@ -657,8 +716,16 @@ export async function createVehicles(game) {
     v.glassBroken = true;
     for (const g of v.car.slots?.glass || []) g.material = brokenGlassMat();
     const t = v.body.translation();
-    shards.burst({ x: t.x, y: t.y + 0.5, z: t.z }, null, 50, Math.max(0, t.y - v.groundOff));
-    game.audio?.play?.('glass', { position: new THREE.Vector3(t.x, t.y, t.z), volume: 0.8 });
+    shards.burst(
+      { x: t.x, y: t.y + 0.5, z: t.z },
+      null,
+      50,
+      Math.max(0, t.y - v.groundOff),
+    );
+    game.audio?.play?.('glass', {
+      position: new THREE.Vector3(t.x, t.y, t.z),
+      volume: 0.8,
+    });
   }
   function disableVehicle(v) {
     v.disabled = true;
@@ -674,7 +741,10 @@ export async function createVehicles(game) {
     burnt.metalness = 0.2;
     burnt.roughness = 0.8;
     burnt.clearcoat = 0.1;
-    for (const mm of [...(v.car.slots?.paint || []), ...(v.car.slots?.roof || [])])
+    for (const mm of [
+      ...(v.car.slots?.paint || []),
+      ...(v.car.slots?.roof || []),
+    ])
       mm.material = burnt;
     breakGlass(v);
     v.body.applyImpulse({ x: 0, y: v.spec.mass * 5, z: 0 }, true);
@@ -694,10 +764,14 @@ export async function createVehicles(game) {
     if (v.ghost) {
       v.body.setBodyType(RAPIER.RigidBodyType.Dynamic, true);
       v.ghost = false;
-      if (!v.vc) v.vc = makeController(v.body, v.car.wheels, v.spec, v.restLen, v.stiff);
+      if (!v.vc)
+        v.vc = makeController(v.body, v.car.wheels, v.spec, v.restLen, v.stiff);
     }
     const q = new THREE.Quaternion().setFromAxisAngle(UP, heading);
-    v.body.setTranslation({ x: pos.x, y: (pos.y || 0) + v.groundOff + 0.08, z: pos.z }, true);
+    v.body.setTranslation(
+      { x: pos.x, y: (pos.y || 0) + v.groundOff + 0.08, z: pos.z },
+      true,
+    );
     v.body.setRotation({ x: q.x, y: q.y, z: q.z, w: q.w }, true);
     v.body.setLinvel({ x: 0, y: 0, z: 0 }, true);
     v.body.setAngvel({ x: 0, y: 0, z: 0 }, true);
@@ -716,7 +790,11 @@ export async function createVehicles(game) {
   }
   function flipReset(v) {
     const t = v.body.translation();
-    placeVehicle(v, { x: t.x, y: Math.max(0, t.y - v.groundOff) + 0.6, z: t.z }, v.heading);
+    placeVehicle(
+      v,
+      { x: t.x, y: Math.max(0, t.y - v.groundOff) + 0.6, z: t.z },
+      v.heading,
+    );
   }
 
   // ------------------------------------------------------------ physics per tick
@@ -740,7 +818,10 @@ export async function createVehicles(game) {
     const m = v.model,
       G = m.gears,
       r = v.spec.r;
-    const thr = v.disabled || !v.engineOn ? 0 : Math.abs(c.throttle || 0) * (brake > 0.3 ? 0 : 1);
+    const thr =
+      v.disabled || !v.engineOn
+        ? 0
+        : Math.abs(c.throttle || 0) * (brake > 0.3 ? 0 : 1);
     if (v.shiftT > 0) v.shiftT -= dt;
     let gear = v.gear;
     if (v.reversing || (speed < -0.5 && c.throttle < 0)) gear = -1;
@@ -757,7 +838,8 @@ export async function createVehicles(game) {
         gear++;
         v.shiftT = 0.22;
       } else if (
-        (rpm < m.maxRpm * 0.28 || (thr > 0.95 && rpm < m.maxRpm * 0.5 && gear > 2)) &&
+        (rpm < m.maxRpm * 0.28 ||
+          (thr > 0.95 && rpm < m.maxRpm * 0.5 && gear > 2)) &&
         gear > 1
       ) {
         gear--;
@@ -767,7 +849,10 @@ export async function createVehicles(game) {
     }
     // clutch slip / burnout at low speed
     const slipRpm =
-      m.idleRpm + thr * m.maxRpm * (v.spec.drive === 'rwd' && Math.abs(speed) < 6 ? 0.75 : 0.45);
+      m.idleRpm +
+      thr *
+        m.maxRpm *
+        (v.spec.drive === 'rwd' && Math.abs(speed) < 6 ? 0.75 : 0.45);
     if (Math.abs(speed) < 7 && gear >= 1)
       rpm = Math.max(rpm, slipRpm * (1 - Math.abs(speed) / 9) + rpm * 0.3);
     rpm = clamp(Math.max(rpm, m.idleRpm), m.idleRpm, m.maxRpm);
@@ -777,7 +862,9 @@ export async function createVehicles(game) {
     v.rpm += (rpm - v.rpm) * Math.min(1, dt * (v.shiftT > 0 ? 18 : 10));
     v.throttle = thr;
     v.load = clamp(
-      thr * (v.shiftT > 0 ? 0.25 : 1) * (0.5 + 0.5 * clamp(Math.abs(engine) / v.spec.engine, 0, 1)),
+      thr *
+        (v.shiftT > 0 ? 0.25 : 1) *
+        (0.5 + 0.5 * clamp(Math.abs(engine) / v.spec.engine, 0, 1)),
       0,
       1,
     );
@@ -790,7 +877,8 @@ export async function createVehicles(game) {
   function waterTick(v, dt) {
     const body = v.body,
       t = body.translation();
-    const below = t.y < SEA + 0.3 && (city?.isWater ? city.isWater(t.x, t.z) : t.y < SEA);
+    const below =
+      t.y < SEA + 0.3 && (city?.isWater ? city.isWater(t.x, t.z) : t.y < SEA);
     const roofY = t.y - v.groundOff + v.spec.roofY;
     v.submerged = v.inWater ? clamp((SEA - roofY) / 0.3, 0, 1) : 0;
     if (!below) return;
@@ -800,7 +888,10 @@ export async function createVehicles(game) {
       v.floodT = 0;
       const lv = body.linvel(),
         sp = Math.hypot(lv.x, lv.y, lv.z);
-      game.fx?.splash?.(new THREE.Vector3(t.x, SEA, t.z), clamp(sp / 15, 0.3, 3));
+      game.fx?.splash?.(
+        new THREE.Vector3(t.x, SEA, t.z),
+        clamp(sp / 15, 0.3, 3),
+      );
       game.audio?.play?.('splash', {
         position: new THREE.Vector3(t.x, SEA, t.z),
         volume: clamp(sp / 20, 0.3, 1),
@@ -841,13 +932,20 @@ export async function createVehicles(game) {
       return;
     }
     // never drive onto ground whose colliders are not streamed in (would fall through the world)
-    if (!v.playerDriven && city?.collidersReadyAt && (v.edgeT = (v.edgeT || 0) - dt) <= 0) {
+    if (
+      !v.playerDriven &&
+      city?.collidersReadyAt &&
+      (v.edgeT = (v.edgeT || 0) - dt) <= 0
+    ) {
       v.edgeT = 0.2;
       const t0 = v.body.translation(),
         lv = v.body.linvel();
       const ax = t0.x + clamp(lv.x * 0.6, -12, 12),
         az = t0.z + clamp(lv.z * 0.6, -12, 12);
-      if (!city.collidersReadyAt(t0.x, t0.z) || !city.collidersReadyAt(ax, az)) {
+      if (
+        !city.collidersReadyAt(t0.x, t0.z) ||
+        !city.collidersReadyAt(ax, az)
+      ) {
         freeze(v);
         v.speed = 0;
         return;
@@ -858,11 +956,22 @@ export async function createVehicles(game) {
     if (!Number.isFinite(tt.x) || !Number.isFinite(tt.y) || tt.y < -30) {
       // fell out of the world / NaN: never teleport onto the player; freeze at the last good spot or drop it
       if (v.playerDriven && v.lastGood) {
-        placeVehicle(v, { x: v.lastGood.x, y: v.lastGoodY ?? 0, z: v.lastGood.z }, v.heading || 0);
+        placeVehicle(
+          v,
+          { x: v.lastGood.x, y: v.lastGoodY ?? 0, z: v.lastGood.z },
+          v.heading || 0,
+        );
         return;
       }
-      if (v.lastGood && groundReady(v.lastGood.x, v.lastGoodY ?? 0, v.lastGood.z))
-        placeVehicle(v, { x: v.lastGood.x, y: v.lastGoodY ?? 0, z: v.lastGood.z }, 0);
+      if (
+        v.lastGood &&
+        groundReady(v.lastGood.x, v.lastGoodY ?? 0, v.lastGood.z)
+      )
+        placeVehicle(
+          v,
+          { x: v.lastGood.x, y: v.lastGoodY ?? 0, z: v.lastGood.z },
+          0,
+        );
       else if (v.external) freeze(v);
       else removeVehicle(v);
       return;
@@ -904,7 +1013,10 @@ export async function createVehicles(game) {
       const maxUp = v.guardT > 0 ? 2.5 : 6;
       if (lv.y > maxUp || Math.abs(av.x) > 2 || Math.abs(av.z) > 2) {
         body.setLinvel({ x: lv.x, y: Math.min(lv.y, maxUp), z: lv.z }, true);
-        body.setAngvel({ x: clamp(av.x, -1.5, 1.5), y: av.y, z: clamp(av.z, -1.5, 1.5) }, true);
+        body.setAngvel(
+          { x: clamp(av.x, -1.5, 1.5), y: av.y, z: clamp(av.z, -1.5, 1.5) },
+          true,
+        );
         v.spikeCount = (v.spikeCount || 0) + 1;
       }
     }
@@ -919,7 +1031,12 @@ export async function createVehicles(game) {
     const vc = v.vc;
     if (v.ai && !v.playerDriven) aiDrive(v, dt);
     waterTick(v, dt);
-    const c = v.disabled || v.flooded ? DEAD_CTRL : v.playerDriven || v.ai ? v.ctrl : PARK_CTRL;
+    const c =
+      v.disabled || v.flooded
+        ? DEAD_CTRL
+        : v.playerDriven || v.ai
+          ? v.ctrl
+          : PARK_CTRL;
     const speed = vc.currentVehicleSpeed();
     const aspd = Math.abs(speed);
     // CCD only when it matters (fast or player-driven) - it is costly with a dense city
@@ -979,19 +1096,28 @@ export async function createVehicles(game) {
       vc.setWheelSteering(
         i,
         fin(
-          (front ? v.steerCur : 0) + (v.wheelDmg[i] ? 0.035 * v.wheelDmg[i] * (i % 2 ? -1 : 1) : 0),
+          (front ? v.steerCur : 0) +
+            (v.wheelDmg[i] ? 0.035 * v.wheelDmg[i] * (i % 2 ? -1 : 1) : 0),
           0,
           1,
         ),
       );
       const driven = drive === 'awd' || (drive === 'fwd' ? front : !front);
-      vc.setWheelEngineForce(i, fin(driven ? engine / nDrive : 0, 0, spec.engine * 2));
+      vc.setWheelEngineForce(
+        i,
+        fin(driven ? engine / nDrive : 0, 0, spec.engine * 2),
+      );
       let b = brakeImpulse * (front ? 1.15 : 0.85);
-      let slip = spec.grip * (front ? 1 : spec.rearGrip || 1) * (1 - 0.45 * (v.wheelDmg[i] || 0)),
+      let slip =
+          spec.grip *
+          (front ? 1 : spec.rearGrip || 1) *
+          (1 - 0.45 * (v.wheelDmg[i] || 0)),
         side = 1.0;
       if (!front && spec.powerSlide && engine > 0 && v.shiftT <= 0) {
         const k =
-          spec.powerSlide * clamp(c.throttle, 0, 1) * clamp(Math.abs(c.steer) * 1.5 + 0.3, 0, 1);
+          spec.powerSlide *
+          clamp(c.throttle, 0, 1) *
+          clamp(Math.abs(c.steer) * 1.5 + 0.3, 0, 1);
         side = 1 - k;
         slip *= 1 - 0.9 * k;
       }
@@ -1025,8 +1151,16 @@ export async function createVehicles(game) {
     let grounded = 0;
     for (let i = 0; i < 4; i++) if (vc.wheelIsInContact(i)) grounded++;
     if (grounded >= 2) {
-      const df = spec.mass * 9.81 * 0.35 * (spec.downforce || 1) * Math.min(4, (aspd / 30) ** 2);
-      body.applyImpulse({ x: -_up.x * df * dt, y: -_up.y * df * dt, z: -_up.z * df * dt }, true);
+      const df =
+        spec.mass *
+        9.81 *
+        0.35 *
+        (spec.downforce || 1) *
+        Math.min(4, (aspd / 30) ** 2);
+      body.applyImpulse(
+        { x: -_up.x * df * dt, y: -_up.y * df * dt, z: -_up.z * df * dt },
+        true,
+      );
     }
     if (_up.y < 0.64) {
       _v.copy(_up).cross(UP);
@@ -1052,7 +1186,10 @@ export async function createVehicles(game) {
       const av = body.angvel();
       const cap = 2.2;
       if (Math.abs(av.y) > cap)
-        body.setAngvel({ x: av.x, y: av.y - (av.y - Math.sign(av.y) * cap) * 0.15, z: av.z }, true);
+        body.setAngvel(
+          { x: av.x, y: av.y - (av.y - Math.sign(av.y) * cap) * 0.15, z: av.z },
+          true,
+        );
     }
     v.speed = speed;
   }
@@ -1098,7 +1235,10 @@ export async function createVehicles(game) {
       edge: e,
       dir,
       d: dir > 0 ? best.pr.s : e.len - best.pr.s,
-      lane: Math.max(0, Math.min(n - 1, Math.round(Math.abs(best.pr.lat) / e.laneW - 0.5))),
+      lane: Math.max(
+        0,
+        Math.min(n - 1, Math.round(Math.abs(best.pr.lat) / e.laneW - 0.5)),
+      ),
     });
     return true;
   }
@@ -1139,7 +1279,8 @@ export async function createVehicles(game) {
       }
     }
     const n = driveLaneMax(pick.edge, pick.dir) + 1;
-    const lane = pick.ang < -0.45 ? n - 1 : pick.ang > 0.45 ? 0 : Math.min(ai.lane, n - 1);
+    const lane =
+      pick.ang < -0.45 ? n - 1 : pick.ang > 0.45 ? 0 : Math.min(ai.lane, n - 1);
     ai.next = { edge: pick.edge, dir: pick.dir, lane, ang: pick.ang };
   }
   const _lp1 = {},
@@ -1189,7 +1330,12 @@ export async function createVehicles(game) {
       return;
     }
     // progress along the current edge
-    const pr = project(ai.edge, t.x, t.z, ai.dir > 0 ? ai.d : ai.edge.len - ai.d);
+    const pr = project(
+      ai.edge,
+      t.x,
+      t.z,
+      ai.dir > 0 ? ai.d : ai.edge.len - ai.d,
+    );
     ai.d = ai.dir > 0 ? pr.s : ai.edge.len - pr.s;
     if (pr.dist > 14) {
       ai.edge = null;
@@ -1230,18 +1376,30 @@ export async function createVehicles(game) {
     v.ctrl.steer = clamp(steerAng / maxSteer, -1, 1);
 
     // target speed: speed limit, curves, junction turns
-    const limit = Math.min(v.spec.vmax * 0.85, ((ai.edge.speedKmh || 40) / 3.6) * ai.cruiseK);
-    let desired = fleeing ? Math.min(v.spec.vmax * 0.8, limit * 1.6 + 6) : limit;
+    const limit = Math.min(
+      v.spec.vmax * 0.85,
+      ((ai.edge.speedKmh || 40) / 3.6) * ai.cruiseK,
+    );
+    let desired = fleeing
+      ? Math.min(v.spec.vmax * 0.8, limit * 1.6 + 6)
+      : limit;
     const distToNode = ai.edge.len - ai.d;
     if (ai.next && distToNode < 40) {
       const a = Math.abs(ai.next.ang);
-      const vTurn = a > 2.4 ? 3 : a > 1.1 ? 5 : a > 0.6 ? 8 : a > 0.3 ? 12 : desired;
-      desired = Math.min(desired, lerp(vTurn, desired, clamp((distToNode - 6) / 30, 0, 1)));
+      const vTurn =
+        a > 2.4 ? 3 : a > 1.1 ? 5 : a > 0.6 ? 8 : a > 0.3 ? 12 : desired;
+      desired = Math.min(
+        desired,
+        lerp(vTurn, desired, clamp((distToNode - 6) / 30, 0, 1)),
+      );
     }
     // curvature ahead on the polyline (roundabouts, ramps, bends)
     routePoint(ai, Math.min(30, 8 + spd * 1.2), _lp2);
     const curve = Math.abs(
-      Math.atan2(_lp1.fx * _lp2.fz - _lp1.fz * _lp2.fx, _lp1.fx * _lp2.fx + _lp1.fz * _lp2.fz),
+      Math.atan2(
+        _lp1.fx * _lp2.fz - _lp1.fz * _lp2.fx,
+        _lp1.fx * _lp2.fx + _lp1.fz * _lp2.fz,
+      ),
     );
     if (curve > 0.25) desired = Math.min(desired, Math.max(5, 17 - curve * 12));
     if (Math.abs(steerAng) > 0.25) desired = Math.min(desired, 7);
@@ -1295,7 +1453,11 @@ export async function createVehicles(game) {
         if (a > 0 && a < 15 && lat < 1.8) {
           block = Math.min(block, a - v.spec.L / 2);
           if (a < 11 && v.speed > 4)
-            v.ctrl.steer = clamp(v.ctrl.steer - Math.sign(latS || 1) * 0.45, -1, 1);
+            v.ctrl.steer = clamp(
+              v.ctrl.steer - Math.sign(latS || 1) * 0.45,
+              -1,
+              1,
+            );
         }
       }
     }
@@ -1303,7 +1465,8 @@ export async function createVehicles(game) {
     const node = net.nodes.get(endNodeOf(ai));
     if (node && node.edges.length >= 3 && distToNode < 45 && !fleeing) {
       let clear = 4;
-      for (const e of node.edges) if (e !== ai.edge) clear = Math.max(clear, e.width / 2 + 1.5);
+      for (const e of node.edges)
+        if (e !== ai.edge) clear = Math.max(clear, e.width / 2 + 1.5);
       const stopAt = distToNode - clear - v.spec.L / 2; // distance from our nose to the stop line
       const sig = signalState(net, node.id, ai.edge);
       let mustStop = false;
@@ -1316,7 +1479,11 @@ export async function createVehicles(game) {
           if (o === v) continue;
           const ot = o.body.translation();
           const dn = Math.hypot(ot.x - node.x, ot.z - node.z);
-          if (dn < clear + 3 && Math.abs(o.speed) > 1.5 && (!o.ai || o.ai.edge !== ai.edge)) {
+          if (
+            dn < clear + 3 &&
+            Math.abs(o.speed) > 1.5 &&
+            (!o.ai || o.ai.edge !== ai.edge)
+          ) {
             mustStop = true;
             break;
           }
@@ -1335,7 +1502,15 @@ export async function createVehicles(game) {
     ray.dir = { x: _f.x, y: 0, z: _f.z };
     if ((tickN + v.id) % 3 === 0) {
       // only keep plain numbers between ticks (a stored hit would reference a collider that may be gone)
-      const hit = world.castRay(ray, 12, true, QF.EXCLUDE_SENSORS, undefined, undefined, body);
+      const hit = world.castRay(
+        ray,
+        12,
+        true,
+        QF.EXCLUDE_SENSORS,
+        undefined,
+        undefined,
+        body,
+      );
       if (hit) {
         const pb = hit.collider.parent();
         ai.rayToi = hit.timeOfImpact ?? hit.toi;
@@ -1347,7 +1522,8 @@ export async function createVehicles(game) {
         if (ai.rayToi < 4) block = Math.min(block, ai.rayToi);
       } else block = Math.min(block, ai.rayToi);
     }
-    if (block < 99) desired = Math.min(desired, Math.max(0, (block - 2.5) * 0.9));
+    if (block < 99)
+      desired = Math.min(desired, Math.max(0, (block - 2.5) * 0.9));
 
     const err = desired - v.speed;
     if (desired < 0.3) {
@@ -1367,7 +1543,8 @@ export async function createVehicles(game) {
       if (ai.honkT > 1.6) {
         ai.honkT = -4 - Math.random() * 3;
         const hp = new THREE.Vector3(t.x, t.y, t.z);
-        if (game.audio?.play) game.audio.play('horn', { position: hp, volume: 0.6 });
+        if (game.audio?.play)
+          game.audio.play('horn', { position: hp, volume: 0.6 });
         else if (pp && distXZ(t, pp) < 40) horn(v);
       }
     } else if (ai.honkT > 0) ai.honkT = 0;
@@ -1422,7 +1599,8 @@ export async function createVehicles(game) {
         rf = rayFree(v, t, rxv, rzv, len);
       steerAng += (lf >= rf ? 1 : -1) * (1 - c / len) * 1.2;
     }
-    const maxSteer = v.spec.steer * lerp(1, 0.3, clamp(Math.abs(spd) / 42, 0, 1));
+    const maxSteer =
+      v.spec.steer * lerp(1, 0.3, clamp(Math.abs(spd) / 42, 0, 1));
     let desired = dist > 35 ? 34 : Math.max(7, dist * 0.8);
     if (c < 10 && spd > 14) desired = Math.min(desired, 12);
     if (Math.abs(steerAng) > 0.9 && spd > 14) desired = Math.min(desired, 14);
@@ -1458,7 +1636,8 @@ export async function createVehicles(game) {
   let respawnCount = 0;
   function respawnAI(v) {
     respawnCount++;
-    const pp = game.player?.position || city?.playerSpawn || new THREE.Vector3();
+    const pp =
+      game.player?.position || city?.playerSpawn || new THREE.Vector3();
     const info =
       randomLanePos(pp, 80, PHYS_R - 20, true, 40, v.spec) ||
       randomLanePos(pp, 45, PHYS_R - 20, false, 40, v.spec);
@@ -1473,7 +1652,9 @@ export async function createVehicles(game) {
   {
     const t0 = performance.now();
     const keys = ALL_KEYS.slice();
-    const sportKeys = keys.filter((k) => ['sports', 'super', 'muscle'].includes(CAR_TYPES[k].cls));
+    const sportKeys = keys.filter((k) =>
+      ['sports', 'super', 'muscle'].includes(CAR_TYPES[k].cls),
+    );
     for (const [k, kit] of [
       ...keys.map((k) => [k, 'base']),
       ...sportKeys.map((k) => [k, 'sport']),
@@ -1544,15 +1725,23 @@ export async function createVehicles(game) {
   const zoneAt = (p) => city?.zoneAt?.(p.x, p.z) || 'commercial';
   const RICH = new Set(['beach', 'nightlife', 'downtown', 'business']);
   function parkedTypeFor(pos) {
-    if (RICH.has(zoneAt(pos)) && Math.random() < 0.2) return randomModel(EXOTIC_MIX);
+    if (RICH.has(zoneAt(pos)) && Math.random() < 0.2)
+      return randomModel(EXOTIC_MIX);
     let k = randomModel(PARKED_MIX);
-    if (CAR_TYPES[k].police && CAR_TYPES[k].police !== 'hidden' && Math.random() < 0.7) k = 'sedan';
+    if (
+      CAR_TYPES[k].police &&
+      CAR_TYPES[k].police !== 'hidden' &&
+      Math.random() < 0.7
+    )
+      k = 'sedan';
     return k;
   }
   function trafficTypeFor() {
     let k = randomModel(TRAFFIC_MIX);
-    if ((k === 'firetruck' || k === 'ambulance') && Math.random() < 0.6) k = 'atlas_box';
-    if (CAR_TYPES[k].cls === 'super' && Math.random() < 0.5) k = fromClass('sports');
+    if ((k === 'firetruck' || k === 'ambulance') && Math.random() < 0.6)
+      k = 'atlas_box';
+    if (CAR_TYPES[k].cls === 'super' && Math.random() < 0.5)
+      k = fromClass('sports');
     return k;
   }
   // a hero sports car right next to the player spawn + special spawns close by so they are found quickly
@@ -1573,9 +1762,17 @@ export async function createVehicles(game) {
       const [type, color, name, r0] = entry;
       let sp = null;
       for (let k = 0; k < 8 && !sp; k++)
-        sp = parkedSpot(spawn, type === 'sports' ? 0 : 6, r0 + k * 14, false, CAR_TYPES[type]);
+        sp = parkedSpot(
+          spawn,
+          type === 'sports' ? 0 : 6,
+          r0 + k * 14,
+          false,
+          CAR_TYPES[type],
+        );
       if (sp) {
-        specials.add(createVehicle(type, color, sp.pos, sp.heading, name ? { name } : {}));
+        specials.add(
+          createVehicle(type, color, sp.pos, sp.heading, name ? { name } : {}),
+        );
         pendingSpecials.splice(pendingSpecials.indexOf(entry), 1);
       }
     }
@@ -1585,14 +1782,18 @@ export async function createVehicles(game) {
     const s = parkedSpot(spawn, 10, 170 + k * 8);
     if (s) {
       const type = parkedTypeFor(s.pos);
-      createVehicle(type, colorFor(type), s.pos, s.heading, { locked: Math.random() < 0.4 });
+      createVehicle(type, colorFor(type), s.pos, s.heading, {
+        locked: Math.random() < 0.4,
+      });
     }
   }
   for (let k = 0; k < 60 && list.filter((v) => v.ai).length < 12; k++) {
     const info = randomLanePos(spawn, 25, 260 + k * 10, false);
     if (!info) continue;
     const type = trafficTypeFor();
-    const v = createVehicle(type, colorFor(type), info.pos, info.heading, { ai: true });
+    const v = createVehicle(type, colorFor(type), info.pos, info.heading, {
+      ai: true,
+    });
     aiAssign(v, info);
   }
 
@@ -1641,7 +1842,8 @@ export async function createVehicles(game) {
         if (v.frozen && d < PHYS_R) {
           thaw(v, true);
           toGhost(v);
-        } else if (!v.ghost && !v.frozen && d > SIM_R + 10 && v.ai.edge) toGhost(v);
+        } else if (!v.ghost && !v.frozen && d > SIM_R + 10 && v.ai.edge)
+          toGhost(v);
         else if (v.ghost && d < SIM_R - 10) fromGhost(v);
       } else {
         if (v.ghost) fromGhost(v, true);
@@ -1709,11 +1911,17 @@ export async function createVehicles(game) {
       return;
     }
     // speed: limit, junction slow-down, keep distance to the car ahead (cheap scan)
-    let desired = Math.min(v.spec.vmax * 0.8, ((ai.edge.speedKmh || 40) / 3.6) * ai.cruiseK);
+    let desired = Math.min(
+      v.spec.vmax * 0.8,
+      ((ai.edge.speedKmh || 40) / 3.6) * ai.cruiseK,
+    );
     const distToNode = ai.edge.len - ai.d;
     if (!ai.next && !ai.deadEnd) chooseNext(v);
     if (ai.next && distToNode < 30 && Math.abs(ai.next.ang) > 0.45)
-      desired = Math.min(desired, lerp(6, desired, clamp((distToNode - 5) / 25, 0, 1)));
+      desired = Math.min(
+        desired,
+        lerp(6, desired, clamp((distToNode - 5) / 25, 0, 1)),
+      );
     if ((tickN + v.id) % 6 === 0) {
       const t = v.body.translation();
       const fx = Math.sin(v.ghostHeading || 0),
@@ -1728,12 +1936,15 @@ export async function createVehicles(game) {
         if (dx * dx + dz * dz > 625) continue;
         const a = dx * fx + dz * fz,
           lat = Math.abs(dx * fz - dz * fx);
-        if (a > 0 && lat < 2) block = Math.min(block, a - (o.spec.L + v.spec.L) / 2);
+        if (a > 0 && lat < 2)
+          block = Math.min(block, a - (o.spec.L + v.spec.L) / 2);
       }
       ai.ghostBlock = block;
     }
-    if (ai.ghostBlock < 99) desired = Math.min(desired, Math.max(0, (ai.ghostBlock - 3) * 0.9));
-    const sp = (v.ghostSpeed = v.ghostSpeed + clamp(desired - v.ghostSpeed, -6 * dt, 3 * dt));
+    if (ai.ghostBlock < 99)
+      desired = Math.min(desired, Math.max(0, (ai.ghostBlock - 3) * 0.9));
+    const sp = (v.ghostSpeed =
+      v.ghostSpeed + clamp(desired - v.ghostSpeed, -6 * dt, 3 * dt));
     ai.d += sp * dt;
     if (ai.d > ai.edge.len) {
       if (ai.next) {
@@ -1762,7 +1973,8 @@ export async function createVehicles(game) {
     let dh = h - (v.ghostHeading ?? h);
     dh = Math.atan2(Math.sin(dh), Math.cos(dh));
     v.ghostHeading = (v.ghostHeading ?? h) + dh * Math.min(1, dt * 6);
-    const gy = _gp.y != null ? _gp.y : (city?.groundHeightAt?.(_gp.x, _gp.z) ?? 0);
+    const gy =
+      _gp.y != null ? _gp.y : (city?.groundHeightAt?.(_gp.x, _gp.z) ?? 0);
     _gTr.x = _gp.x;
     _gTr.y = gy + v.groundOff;
     _gTr.z = _gp.z;
@@ -1816,7 +2028,8 @@ export async function createVehicles(game) {
     } catch (e) {
       /* ignore */
     }
-    if (!v.vc) v.vc = makeController(v.body, v.car.wheels, v.spec, v.restLen, v.stiff);
+    if (!v.vc)
+      v.vc = makeController(v.body, v.car.wheels, v.spec, v.restLen, v.stiff);
     v.bodySway = null;
   }
   // the CITY tells us before it drops a tile's colliders: freeze everything standing on it
@@ -1825,7 +2038,12 @@ export async function createVehicles(game) {
     for (const v of list) {
       if (v.playerDriven || v.frozen) continue;
       const t = v.body.translation();
-      if (t.x > b.minX - pad && t.x < b.maxX + pad && t.z > b.minZ - pad && t.z < b.maxZ + pad)
+      if (
+        t.x > b.minX - pad &&
+        t.x < b.maxX + pad &&
+        t.z > b.minZ - pad &&
+        t.z < b.maxZ + pad
+      )
         freeze(v);
     }
   });
@@ -1837,7 +2055,8 @@ export async function createVehicles(game) {
     const pp = game.player?.position;
     if (!pp) return;
     physicsRange(pp);
-    if (pendingSpecials.length && (game.clock?.elapsed ?? 0) < 90) trySpecials();
+    if (pendingSpecials.length && (game.clock?.elapsed ?? 0) < 90)
+      trySpecials();
     const h = game.timeOfDay ?? 12;
     const tf =
       h < 5
@@ -1851,7 +2070,8 @@ export async function createVehicles(game) {
               : 1;
     const target = clamp(Math.round(11 * (DENS[zoneAt(pp)] ?? 1) * tf), 4, 16);
     const ais = list.filter(
-      (v) => v.ai && !v.chaseTarget && !v.playerDriven && !v.disabled && !v.external,
+      (v) =>
+        v.ai && !v.chaseTarget && !v.playerDriven && !v.disabled && !v.external,
     );
     // recycle far / stuck traffic
     let moved = 0;
@@ -1873,7 +2093,9 @@ export async function createVehicles(game) {
       const info = randomLanePos(pp, 80, PHYS_R - 20, true);
       if (info) {
         const type = trafficTypeFor();
-        const v = createVehicle(type, colorFor(type), info.pos, info.heading, { ai: true });
+        const v = createVehicle(type, colorFor(type), info.pos, info.heading, {
+          ai: true,
+        });
         aiAssign(v, info);
       }
     }
@@ -1881,9 +2103,13 @@ export async function createVehicles(game) {
     const parked = list.filter(
       (v) => !v.ai && !v.playerDriven && !v.everDriven && !specials.has(v),
     );
-    const nearParked = parked.filter((v) => distXZ(v.body.translation(), pp) < PHYS_R).length;
+    const nearParked = parked.filter(
+      (v) => distXZ(v.body.translation(), pp) < PHYS_R,
+    ).length;
     if (nearParked < 10) {
-      const farP = parked.find((v) => distXZ(v.body.translation(), pp) > PHYS_R + 60);
+      const farP = parked.find(
+        (v) => distXZ(v.body.translation(), pp) > PHYS_R + 60,
+      );
       const sp = parkedSpot(pp, 50, PHYS_R - 20, true);
       if (sp) {
         if (farP) {
@@ -1891,7 +2117,9 @@ export async function createVehicles(game) {
           farP.locked = Math.random() < 0.4;
         } else if (parked.length < 18) {
           const type = parkedTypeFor(sp.pos);
-          createVehicle(type, colorFor(type), sp.pos, sp.heading, { locked: Math.random() < 0.4 });
+          createVehicle(type, colorFor(type), sp.pos, sp.heading, {
+            locked: Math.random() < 0.4,
+          });
         }
       }
     }
@@ -1993,19 +2221,24 @@ export async function createVehicles(game) {
           pitchV: 0,
         });
         _q.set(r.x, r.y, r.z, r.w).invert();
-        _v.set((lv.x - bs.pv.x) / dt, (lv.y - bs.pv.y) / dt, (lv.z - bs.pv.z) / dt).applyQuaternion(
-          _q,
-        ); // world accel -> local
+        _v.set(
+          (lv.x - bs.pv.x) / dt,
+          (lv.y - bs.pv.y) / dt,
+          (lv.z - bs.pv.z) / dt,
+        ).applyQuaternion(_q); // world accel -> local
         bs.pv.set(lv.x, lv.y, lv.z);
         {
-          const dv = Math.hypot(_v.x, _v.z, Math.min(0, _v.y + 9.81) * 0.5) * dt; // horizontal-ish velocity change this frame (m/s)
+          const dv =
+            Math.hypot(_v.x, _v.z, Math.min(0, _v.y + 9.81) * 0.5) * dt; // horizontal-ish velocity change this frame (m/s)
           if (v.ghost || v.frozen) v.hitCd = 0.6; // kinematic/frozen tiers: no impact damage from tier switches
           if (dv > 3.2 && (v.hitCd || 0) <= 0) {
             v.hitCd = 0.25;
             // impact point: opposite of the acceleration direction, projected to the body box
             _lp.set(-_v.x, 0, -_v.z).normalize();
-            const sx = Math.abs(_lp.x) > 1e-3 ? v.spec.W / 2 / Math.abs(_lp.x) : 1e9;
-            const sz = Math.abs(_lp.z) > 1e-3 ? v.spec.L / 2 / Math.abs(_lp.z) : 1e9;
+            const sx =
+              Math.abs(_lp.x) > 1e-3 ? v.spec.W / 2 / Math.abs(_lp.x) : 1e9;
+            const sz =
+              Math.abs(_lp.z) > 1e-3 ? v.spec.L / 2 / Math.abs(_lp.z) : 1e9;
             _lp.multiplyScalar(Math.min(sx, sz));
             _lp.y = v.spec.belt * 0.6 - v.groundOff;
             applyDamage(v, 2.2 * Math.pow(dv - 3, 1.75) + 4, _lp.clone());
@@ -2014,7 +2247,11 @@ export async function createVehicles(game) {
                 .clone()
                 .applyQuaternion(_q.set(r.x, r.y, r.z, r.w))
                 .add(_v2.set(t.x, t.y, t.z));
-              game.emit?.('crash', { vehicle: v, impulse: dv * v.spec.mass, point: wp });
+              game.emit?.('crash', {
+                vehicle: v,
+                impulse: dv * v.spec.mass,
+                point: wp,
+              });
               game.fx?.sparks?.(wp, _v2.set(0, 1, 0));
               if (v.playerDriven && impactCooldown <= 0) {
                 if (game.audio?.play)
@@ -2036,15 +2273,20 @@ export async function createVehicles(game) {
             // scraping along a wall / another car: sparks at the contact side
             v.scrapeCd = 0.06;
             _lp.set(-_v.x, 0, -_v.z).normalize();
-            const sx = Math.abs(_lp.x) > 1e-3 ? v.spec.W / 2 / Math.abs(_lp.x) : 1e9;
-            const sz = Math.abs(_lp.z) > 1e-3 ? v.spec.L / 2 / Math.abs(_lp.z) : 1e9;
+            const sx =
+              Math.abs(_lp.x) > 1e-3 ? v.spec.W / 2 / Math.abs(_lp.x) : 1e9;
+            const sz =
+              Math.abs(_lp.z) > 1e-3 ? v.spec.L / 2 / Math.abs(_lp.z) : 1e9;
             _lp.multiplyScalar(Math.min(sx, sz));
             _lp.y = v.spec.yb + 0.25 - v.groundOff;
             const wp = _lp
               .clone()
               .applyQuaternion(_q.set(r.x, r.y, r.z, r.w))
               .add(_v2.set(t.x, t.y, t.z));
-            game.fx?.sparks?.(wp, _lp.clone().applyQuaternion(_q).negate().normalize());
+            game.fx?.sparks?.(
+              wp,
+              _lp.clone().applyQuaternion(_q).negate().normalize(),
+            );
           }
           v.scrapeCd = (v.scrapeCd || 0) - dt;
           v.hitCd = (v.hitCd || 0) - dt;
@@ -2053,7 +2295,11 @@ export async function createVehicles(game) {
         bs.ax += (clamp(_v.x, -30, 30) - bs.ax) * k;
         bs.az += (clamp(_v.z, -30, 30) - bs.az) * k;
         const rollK = v.spec.rollK || 1;
-        const tRoll = clamp(bs.ax * 0.0065 * rollK, -0.075 * rollK, 0.075 * rollK);
+        const tRoll = clamp(
+          bs.ax * 0.0065 * rollK,
+          -0.075 * rollK,
+          0.075 * rollK,
+        );
         const tPitch = clamp(-bs.az * 0.0042, -0.05, 0.05);
         bs.rollV += ((tRoll - bs.roll) * 70 - bs.rollV * 11) * dt;
         bs.pitchV += ((tPitch - bs.pitch) * 60 - bs.pitchV * 10) * dt;
@@ -2074,11 +2320,17 @@ export async function createVehicles(game) {
       if (v.car.steeringWheel) v.car.steeringWheel.rotation.z = -v.steerCur * 7;
       // lights
       const lm = v.car.lightMats;
-      lm.head.emissiveIntensity = v.lightsOn ? 7 : v.ai || v.playerDriven ? 0.9 : 0.05;
-      const alive = (v.ai || v.playerDriven) && !v.disabled && (!v.flooded || v.lightsOn);
+      lm.head.emissiveIntensity = v.lightsOn
+        ? 7
+        : v.ai || v.playerDriven
+          ? 0.9
+          : 0.05;
+      const alive =
+        (v.ai || v.playerDriven) && !v.disabled && (!v.flooded || v.lightsOn);
       if (v.flooded && !v.lightsOn) lm.head.emissiveIntensity = 0;
       if (lm.drl) lm.drl.emissiveIntensity = v.headBroken ? 0 : alive ? 6 : 0;
-      if (lm.lens) lm.lens.emissiveIntensity = v.headBroken ? 0 : v.lightsOn ? 12 : 0;
+      if (lm.lens)
+        lm.lens.emissiveIntensity = v.headBroken ? 0 : v.lightsOn ? 12 : 0;
       if (lm.tailLed)
         lm.tailLed.emissiveIntensity = v.disabled
           ? 0
@@ -2099,21 +2351,32 @@ export async function createVehicles(game) {
       // exhaust backfire pops when lifting off at high revs (player car)
       if (v.playerDriven && !v.disabled) {
         const thr = v.ctrl.throttle;
-        const perf = ['sports', 'super', 'muscle'].includes(v.spec.cls) || v.spec.police === 'bar';
-        if (perf && (v.prevThr || 0) > 0.8 && thr < 0.2 && v.speed > 12) v.popT = 0.45;
-        if (perf && v.shiftT > 0.18 && Math.random() < 0.3) v.popT = Math.max(v.popT || 0, 0.12);
+        const perf =
+          ['sports', 'super', 'muscle'].includes(v.spec.cls) ||
+          v.spec.police === 'bar';
+        if (perf && (v.prevThr || 0) > 0.8 && thr < 0.2 && v.speed > 12)
+          v.popT = 0.45;
+        if (perf && v.shiftT > 0.18 && Math.random() < 0.3)
+          v.popT = Math.max(v.popT || 0, 0.12);
         v.prevThr = thr;
         if (v.popT > 0) {
           v.popT -= dt;
           if (Math.random() < 0.5) {
             const ex = v.spec.W / 2 - 0.45;
             for (const sx of v.spec.coupe ? [1, -1] : [1]) {
-              _spotPos.set(sx * ex, v.spec.yb + 0.1 - v.groundOff, -v.spec.L / 2 - 0.12);
+              _spotPos.set(
+                sx * ex,
+                v.spec.yb + 0.1 - v.groundOff,
+                -v.spec.L / 2 - 0.12,
+              );
               v.mesh.localToWorld(_spotPos);
               fire.emit(_spotPos, 0, 0, 1);
             }
             if (Math.random() < 0.25)
-              game.audio?.play?.('backfire', { position: _spotPos.clone(), volume: 0.4 });
+              game.audio?.play?.('backfire', {
+                position: _spotPos.clone(),
+                volume: 0.4,
+              });
           }
         }
       }
@@ -2123,21 +2386,34 @@ export async function createVehicles(game) {
       let bl = 0,
         br = 0;
       const blinkOn = (et * 1.6) % 1 < 0.5 ? 1 : 0;
-      if (v.ai && !v.playerDriven && v.ai.next && v.ai.edge && Math.abs(v.ai.next.ang) > 0.45) {
+      if (
+        v.ai &&
+        !v.playerDriven &&
+        v.ai.next &&
+        v.ai.edge &&
+        Math.abs(v.ai.next.ang) > 0.45
+      ) {
         if (v.ai.edge.len - v.ai.d < 40) {
           if (v.ai.next.ang > 0) bl = blinkOn;
           else br = blinkOn;
         }
-      } else if (v.playerDriven && Math.abs(v.ctrl.steer) > 0.5 && Math.abs(v.speed) < 8) {
+      } else if (
+        v.playerDriven &&
+        Math.abs(v.ctrl.steer) > 0.5 &&
+        Math.abs(v.speed) < 8
+      ) {
         if (v.ctrl.steer > 0) bl = blinkOn;
         else br = blinkOn;
       }
       lm.blinkL.emissiveIntensity = bl * 6;
       lm.blinkR.emissiveIntensity = br * 6;
       v.car.pool.visible = v.lightsOn && !v.headBroken;
-      v.car.tailPool.visible = v.lightsOn || (v.braking && (v.ai || v.playerDriven) && night);
+      v.car.tailPool.visible =
+        v.lightsOn || (v.braking && (v.ai || v.playerDriven) && night);
       v.sirenActive =
-        v.police && !v.disabled && (!!v.sirenOn || (!v.playerDriven && !!v.ai && !!v.chaseTarget));
+        v.police &&
+        !v.disabled &&
+        (!!v.sirenOn || (!v.playerDriven && !!v.ai && !!v.chaseTarget));
       if (v.sirenActive && pp) {
         const d = distXZ(t, pp);
         if (d < sirenBestD) {
@@ -2149,9 +2425,12 @@ export async function createVehicles(game) {
         const ph = (et * 2.6) % 1;
         const strobe = (x) => (x < 0.1 || (x > 0.18 && x < 0.28) ? 1 : 0);
         lm.red.emissiveIntensity = v.sirenActive ? 10 * strobe(ph) + 0.2 : 0.15;
-        lm.blue.emissiveIntensity = v.sirenActive ? 10 * strobe((ph + 0.5) % 1) + 0.2 : 0.15;
+        lm.blue.emissiveIntensity = v.sirenActive
+          ? 10 * strobe((ph + 0.5) % 1) + 0.2
+          : 0.15;
       }
-      if (v.spec.taxi || v.spec.busLivery) lm.sign.emissiveIntensity = night ? 2.5 : 0.8;
+      if (v.spec.taxi || v.spec.busLivery)
+        lm.sign.emissiveIntensity = night ? 2.5 : 0.8;
       // skid marks
       let skidAmt = 0;
       if (vc && pp && distXZ(t, pp) < 140 && !v.body.isSleeping()) {
@@ -2167,7 +2446,13 @@ export async function createVehicles(game) {
           let s = Math.max(0, (lat - 2.6) / 4);
           if (drv && v.braking && aspd > 9) s = Math.max(s, front ? 0.35 : 0.3);
           if (drv && c.handbrake && aspd > 4 && !front) s = Math.max(s, 0.6);
-          if (drv && c.throttle > 0.9 && aspd < 8 && v.spec.drive === 'rwd' && !front)
+          if (
+            drv &&
+            c.throttle > 0.9 &&
+            aspd < 8 &&
+            v.spec.drive === 'rwd' &&
+            !front
+          )
             s = Math.max(s, 0.55);
           const key = v.name + i;
           if (s > 0.05 && vc.wheelIsInContact(i)) {
@@ -2178,7 +2463,8 @@ export async function createVehicles(game) {
                 (v.smokeAcc || 0) + dt * (s > 0.3 ? 40 * Math.min(1.5, s) : 0));
               if (sm >= 1) {
                 v.smokeAcc = 0;
-                if (game.fx?.tireSmoke) game.fx.tireSmoke(new THREE.Vector3(cp.x, cp.y, cp.z));
+                if (game.fx?.tireSmoke)
+                  game.fx.tireSmoke(new THREE.Vector3(cp.x, cp.y, cp.z));
                 else smoke.emit(cp, lv.x, lv.z, s);
               }
             }
@@ -2208,11 +2494,21 @@ export async function createVehicles(game) {
         } else {
           const near = pp ? distXZ(t, pp) < 70 : true;
           v.driver.visible = near;
-          if (near) v.driverChar.update?.(dt, { driving: true, speed: 0, grounded: true });
+          if (near)
+            v.driverChar.update?.(dt, {
+              driving: true,
+              speed: 0,
+              grounded: true,
+            });
         }
       }
       // burning wreck
-      if (v.disabled && (v.burnT = (v.burnT ?? 25) - dt) > 0 && pp && distXZ(t, pp) < 150) {
+      if (
+        v.disabled &&
+        (v.burnT = (v.burnT ?? 25) - dt) > 0 &&
+        pp &&
+        distXZ(t, pp) < 150
+      ) {
         v.fireAcc = (v.fireAcc || 0) + dt * 45;
         while (v.fireAcc >= 1) {
           v.fireAcc -= 1;
@@ -2234,10 +2530,19 @@ export async function createVehicles(game) {
       if (!v.disabled && (v.playerDriven || v.ai) && pp && distXZ(t, pp) < 35) {
         v.exAcc =
           (v.exAcc || 0) +
-          dt * (Math.abs(v.speed) < 2 ? 2.5 + v.throttle * 10 : v.throttle > 0.8 ? 3 : 0);
+          dt *
+            (Math.abs(v.speed) < 2
+              ? 2.5 + v.throttle * 10
+              : v.throttle > 0.8
+                ? 3
+                : 0);
         if (v.exAcc >= 1) {
           v.exAcc = 0;
-          _spotPos.set(v.spec.W / 2 - 0.45, v.spec.yb + 0.1 - v.groundOff, -v.spec.L / 2 - 0.15);
+          _spotPos.set(
+            v.spec.W / 2 - 0.45,
+            v.spec.yb + 0.1 - v.groundOff,
+            -v.spec.L / 2 - 0.15,
+          );
           v.mesh.localToWorld(_spotPos);
           exhaust.emit(_spotPos, 0, 0, 0.2);
         }
@@ -2288,7 +2593,11 @@ export async function createVehicles(game) {
     shards.update(dt);
     exhaust.update(dt);
     if (fireBest) {
-      _spotPos.set(0, fireBest.spec.belt - fireBest.groundOff + 0.6, fireBest.spec.L / 2 - 1);
+      _spotPos.set(
+        0,
+        fireBest.spec.belt - fireBest.groundOff + 0.6,
+        fireBest.spec.L / 2 - 1,
+      );
       fireBest.mesh.localToWorld(_spotPos);
       fireLight.position.copy(_spotPos);
       fireLight.intensity = 25 + Math.sin(et * 23) * 6 + Math.sin(et * 37) * 5;
@@ -2342,7 +2651,11 @@ export async function createVehicles(game) {
       ped._carHitT = now;
       const lv = v.body.linvel();
       const kmh = Math.abs(v.speed) * 3.6;
-      const dir = new THREE.Vector3(lv.x, 0.35 * Math.hypot(lv.x, lv.z), lv.z).normalize();
+      const dir = new THREE.Vector3(
+        lv.x,
+        0.35 * Math.hypot(lv.x, lv.z),
+        lv.z,
+      ).normalize();
       game.peds.damage?.(ped, kmh * 1.5, dir, 'car');
       const point = new THREE.Vector3(pp.x, (pp.y ?? 0) + 1, pp.z);
       game.emit?.('hit', {
@@ -2371,7 +2684,10 @@ export async function createVehicles(game) {
       const v = e?.vehicle;
       if (!v || !v.locked || v.breakingIn) return;
       v.breakingIn = true;
-      game.audio?.play?.('glass', { position: v.mesh.position.clone(), volume: 0.9 });
+      game.audio?.play?.('glass', {
+        position: v.mesh.position.clone(),
+        volume: 0.9,
+      });
       breakGlass(v);
       game.emit?.('crime', {
         type: 'vehicle_theft',
@@ -2383,7 +2699,11 @@ export async function createVehicles(game) {
         v.locked = false;
         v.breakingIn = false;
         const pp = game.player?.position;
-        if (pp && !game.player.state?.inVehicle && distXZ(v.body.translation(), pp) < 6)
+        if (
+          pp &&
+          !game.player.state?.inVehicle &&
+          distXZ(v.body.translation(), pp) < 6
+        )
           game.enterVehicle?.(v);
       }, 1200);
       return false;
@@ -2393,7 +2713,8 @@ export async function createVehicles(game) {
       if (!o) return;
       for (const v of list) {
         if (!v.ai || v.chaseTarget || v.playerDriven) continue;
-        if (distXZ(v.body.translation(), o) < 70) v.ai.fleeT = 10 + Math.random() * 5;
+        if (distXZ(v.body.translation(), o) < 70)
+          v.ai.fleeT = 10 + Math.random() * 5;
       }
     });
   }
@@ -2479,7 +2800,8 @@ export async function createVehicles(game) {
       if (best && bd > best.e.width / 2 - 1) {
         const e = best.e,
           sd = sampleEdge(e, best.pr.s, {});
-        let dir = Math.sin(heading) * sd.dx + Math.cos(heading) * sd.dz >= 0 ? 1 : -1;
+        let dir =
+          Math.sin(heading) * sd.dx + Math.cos(heading) * sd.dz >= 0 ? 1 : -1;
         if (laneCount(e, dir) <= 0) dir = -dir;
         const lp = lanePointAt(
           e,
@@ -2513,7 +2835,11 @@ export async function createVehicles(game) {
     for (const v of list) {
       if (v.disabled) continue;
       const t = v.body.translation();
-      const d = Math.hypot(t.x - pos.x, t.y - v.groundOff - (pos.y || 0), t.z - pos.z);
+      const d = Math.hypot(
+        t.x - pos.x,
+        t.y - v.groundOff - (pos.y || 0),
+        t.z - pos.z,
+      );
       if (d < bd) {
         bd = d;
         best = v;
@@ -2556,20 +2882,33 @@ export async function createVehicles(game) {
       show(v.car.tailPool);
     }
     const ranges = [];
-    for (const o of [skids.mesh, smoke.points, fire.points, exhaust.points, shards.points]) {
+    for (const o of [
+      skids.mesh,
+      smoke.points,
+      fire.points,
+      exhaust.points,
+      shards.points,
+    ]) {
       if (o?.geometry) {
         ranges.push([o.geometry, o.geometry.drawRange.count]);
         o.geometry.setDrawRange(0, Infinity);
       }
     }
     // also the broken-glass material (used when windows shatter)
-    const probe = new THREE.Mesh(new THREE.PlaneGeometry(0.01, 0.01), brokenGlassMat());
+    const probe = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.01, 0.01),
+      brokenGlassMat(),
+    );
     probe.position.copy(cam.position);
     scene.add(probe);
     try {
       r.compile(scene, cam);
       scene.traverse((o) => {
-        const mats = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+        const mats = o.material
+          ? Array.isArray(o.material)
+            ? o.material
+            : [o.material]
+          : [];
         for (const m of mats)
           for (const k of ['map', 'emissiveMap', 'normalMap', 'roughnessMap'])
             if (m[k]?.isTexture) r.initTexture(m[k]);
@@ -2595,7 +2934,10 @@ export async function createVehicles(game) {
     if (!c) return b;
     const ct = c.body.translation(),
       bt = b.body.translation();
-    return Math.hypot(ct.x - pos.x, ct.z - pos.z) <= Math.hypot(bt.x - pos.x, bt.z - pos.z) ? c : b;
+    return Math.hypot(ct.x - pos.x, ct.z - pos.z) <=
+      Math.hypot(bt.x - pos.x, bt.z - pos.z)
+      ? c
+      : b;
   }
   const updateAll = (dt) => {
     update(dt);

@@ -4,8 +4,10 @@
 // the fan's own sound layer (blade-pass buzz + air roar on top of the engine voice the audio system already plays).
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-const URL_ = (import.meta.env?.BASE_URL || '/') + 'assets/vehicles/boats/airboat.glb';
+const URL_ =
+  (import.meta.env?.BASE_URL || '/') + 'assets/vehicles/boats/airboat.glb';
 // physics / gameplay spec (boats.js BOAT_TYPES shape). Local frame: +z bow, y = 0 at the design waterline.
 export const AIRBOAT_SPEC = {
   brand: 'Sawtooth',
@@ -75,10 +77,19 @@ function prepare(root) {
       m.color?.multiplyScalar(0.9);
       m.onBeforeCompile = (sh) => {
         sh.vertexShader = sh.vertexShader
-          .replace('#include <common>', '#include <common>\nvarying float vAbY;')
-          .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAbY = position.y;');
+          .replace(
+            '#include <common>',
+            '#include <common>\nvarying float vAbY;',
+          )
+          .replace(
+            '#include <begin_vertex>',
+            '#include <begin_vertex>\nvAbY = position.y;',
+          );
         sh.fragmentShader = sh.fragmentShader
-          .replace('#include <common>', '#include <common>\nvarying float vAbY;')
+          .replace(
+            '#include <common>',
+            '#include <common>\nvarying float vAbY;',
+          )
           .replace(
             '#include <map_fragment>',
             '#include <map_fragment>\n{ float wl = 1.0 - smoothstep(0.08, 0.26, vAbY); diffuseColor.rgb *= mix(vec3(1.0), vec3(0.58, 0.55, 0.45), wl * 0.85); }',
@@ -121,12 +132,150 @@ function propDisc(radius) {
   return d;
 }
 
+// Nov 22 (user: "there should be a cage on the fan"): the model's wire guard was an alpha-tested texture that vanished at
+// game distances. Real airboat guard instead: round stainless wire basket around the prop. Bow side (driver): a shallow
+// dome of concentric rings and radial spokes; a two-ring rim band joined by longitudinal bars; aft side: a sparser flat
+// grid in front of the rudders. Built in the prop's frame (disc in local XY, +z = bow), ~R = blade tip + 7 cm.
+// ?wirecage=0 = old (the alpha-tested texture cage).
+const WIRE_CAGE = !/[?&]wirecage=0\b/.test(globalThis.location?.search || '');
+const cageGeos = new Map();
+let cageMat = null;
+function cageGeometry(R) {
+  const key = R.toFixed(3);
+  if (cageGeos.has(key)) return cageGeos.get(key);
+  const parts = [];
+  const zFront = 0.1;
+  const zBack = -0.13;
+  const dome = 0.16;
+  const domeZ = (r) => zFront + dome * (1 - (r / R) * (r / R));
+  const ring = (r, z, tube) => {
+    const g = new THREE.TorusGeometry(
+      r,
+      tube,
+      5,
+      Math.max(24, Math.round(r * 72)),
+    );
+    g.translate(0, 0, z);
+    parts.push(g);
+  };
+  const tube = (pts, rad) => {
+    const curve = new THREE.CatmullRomCurve3(pts);
+    parts.push(new THREE.TubeGeometry(curve, pts.length * 2, rad, 5, false));
+  };
+  // rim band
+  ring(R, zFront, 0.012);
+  ring(R, zBack, 0.012);
+  const bars = 16;
+  for (let i = 0; i < bars; i++) {
+    const a = (i / bars) * Math.PI * 2;
+    const x = Math.cos(a) * R;
+    const y = Math.sin(a) * R;
+    tube(
+      [new THREE.Vector3(x, y, zBack), new THREE.Vector3(x, y, zFront)],
+      0.008,
+    );
+  }
+  // bow-side dome: rings + spokes following the dome
+  for (const f of [0.14, 0.3, 0.46, 0.62, 0.78, 0.92])
+    ring(R * f, domeZ(R * f), 0.007);
+  const spokes = 24;
+  for (let i = 0; i < spokes; i++) {
+    const a = (i / spokes) * Math.PI * 2;
+    const r0 = i % 2 ? R * 0.3 : R * 0.14;
+    const pts = [];
+    for (let k = 0; k <= 5; k++) {
+      const r = r0 + ((R - r0) * k) / 5;
+      pts.push(new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r, domeZ(r)));
+    }
+    tube(pts, 0.006);
+  }
+  // center hub plate of the dome
+  {
+    const g = new THREE.CylinderGeometry(R * 0.14, R * 0.14, 0.012, 20);
+    g.rotateX(Math.PI / 2);
+    g.translate(0, 0, domeZ(0) - 0.002);
+    parts.push(g);
+  }
+  // aft grid: flat rings and straight spokes
+  for (const f of [0.38, 0.66, 0.9]) ring(R * f, zBack, 0.006);
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2 + 0.13;
+    tube(
+      [
+        new THREE.Vector3(Math.cos(a) * R * 0.2, Math.sin(a) * R * 0.2, zBack),
+        new THREE.Vector3(Math.cos(a) * R, Math.sin(a) * R, zBack),
+      ],
+      0.006,
+    );
+  }
+  for (const g of parts) {
+    for (const k of Object.keys(g.attributes)) {
+      if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
+    }
+  }
+  const merged = mergeGeometries(parts.map((g) => g.toNonIndexed()));
+  for (const g of parts) g.dispose();
+  cageGeos.set(key, merged);
+  return merged;
+}
+function wireCage(prop) {
+  // blade tip radius in the prop's own frame
+  let R = 0;
+  const v = new THREE.Vector3();
+  prop.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(prop.matrixWorld).invert();
+  prop.traverse((o) => {
+    if (!o.isMesh || o.name === 'propDisc') return;
+    const p = o.geometry.attributes.position;
+    const m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld);
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i).applyMatrix4(m);
+      R = Math.max(R, Math.hypot(v.x, v.y));
+    }
+  });
+  if (!(R > 0.3 && R < 2)) R = 0.85;
+  cageMat ||= new THREE.MeshStandardMaterial({
+    name: 'airboatWireCage',
+    color: 0xc4c7cb,
+    metalness: 0.85,
+    roughness: 0.34,
+    envMapIntensity: 0.9,
+  });
+  const mesh = new THREE.Mesh(cageGeometry(R + 0.07), cageMat);
+  mesh.name = 'wireCage';
+  mesh.castShadow = true;
+  mesh.receiveShadow = false;
+  // the prop's pose without its spin: same parent, position and rest rotation
+  mesh.position.copy(prop.position);
+  mesh.quaternion.copy(prop.quaternion);
+  mesh.scale.copy(prop.scale);
+  return mesh;
+}
+
+const HULL_MASK = !/[?&]hullmask=0\b/.test(globalThis.location?.search || '');
+let maskMat = null;
+function hullMaskMat() {
+  maskMat ||= new THREE.MeshBasicMaterial({
+    name: 'airboatHullMask',
+    colorWrite: false,
+    depthWrite: true,
+    transparent: true,
+    side: THREE.DoubleSide,
+  });
+  return maskMat;
+}
+
 // a drivable airboat's visual: returns { root, parts, update(b, dt) , dispose() }
 export function buildAirboatVisual(src, spec = AIRBOAT_SPEC) {
   const root = src.clone(true);
   const parts = {};
   root.traverse((o) => {
-    if (o.name === 'airprop' || o.name === 'rudderL' || o.name === 'rudderR' || o.name === 'hull')
+    if (
+      o.name === 'airprop' ||
+      o.name === 'rudderL' ||
+      o.name === 'rudderR' ||
+      o.name === 'hull'
+    )
       parts[o.name] = o;
   });
   // blades get their own material copy so they can fade under the blur disc
@@ -148,10 +297,54 @@ export function buildAirboatVisual(src, spec = AIRBOAT_SPEC) {
     parts.airprop.add(disc);
     parts.disc = disc;
   }
+  if (WIRE_CAGE && parts.airprop?.parent) {
+    root.traverse((o) => {
+      if (o.isMesh && o.material?.name === 'cage') o.visible = false;
+    });
+    parts.cage = wireCage(parts.airprop);
+    parts.airprop.parent.add(parts.cage);
+  }
   const holder = new THREE.Group();
   holder.name = 'airboatVisual';
   root.position.y = -spec.draft; // model keel at y = 0 -> boat frame keel at -draft
   holder.add(root);
+  // Nov 22 (user: "the water partially went through the boat"): the flat-bottom floor sits a few cm under the waterline,
+  // so the transparent water passes (ocean -6/-5, swamp film -3, glades sheet -4) drew over it. A depth-only lid across the
+  // hull opening, a little above the waterline, is drawn first among the transparents: water inside the hull fails the
+  // depth test, everything opaque (floor, seats, the driver) is already drawn. ?hullmask=0 = off.
+  if (HULL_MASK && parts.hull) {
+    // the hull's footprint at the lid height (the bow rakes up, the stern platform overhangs): vertices within 6 cm of it
+    holder.updateMatrixWorld(true);
+    const bb = new THREE.Box3();
+    const v = new THREE.Vector3();
+    const LID_Y = 0.04;
+    parts.hull.traverse((o) => {
+      if (!o.isMesh || !o.visible) return;
+      const p = o.geometry.attributes.position;
+      for (let i = 0; i < p.count; i++) {
+        v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld);
+        if (Math.abs(v.y - LID_Y) < 0.06) bb.expandByPoint(v);
+      }
+    });
+    if (Number.isFinite(bb.min.x)) {
+      const lw = (bb.max.x - bb.min.x) * 0.92;
+      const ll = (bb.max.z - bb.min.z) * 0.92;
+      const lidGeo = new THREE.PlaneGeometry(lw, ll);
+      lidGeo.rotateX(-Math.PI / 2);
+      const lid = new THREE.Mesh(lidGeo, hullMaskMat());
+      lid.name = 'hullWaterMask';
+      lid.position.set(
+        (bb.min.x + bb.max.x) / 2,
+        LID_Y,
+        (bb.min.z + bb.max.z) / 2,
+      );
+      lid.renderOrder = -20;
+      lid.castShadow = false;
+      lid.receiveShadow = false;
+      holder.add(lid);
+      parts.lid = lid;
+    }
+  }
   let spin = 0;
   return {
     root: holder,
@@ -176,8 +369,12 @@ export function buildAirboatVisual(src, spec = AIRBOAT_SPEC) {
         }
       const st = b.steerF || 0,
         rud = -st * 0.55;
-      if (P.rudderL) P.rudderL.rotation.y += (rud - P.rudderL.rotation.y) * Math.min(1, dt * 10);
-      if (P.rudderR) P.rudderR.rotation.y += (rud - P.rudderR.rotation.y) * Math.min(1, dt * 10);
+      if (P.rudderL)
+        P.rudderL.rotation.y +=
+          (rud - P.rudderL.rotation.y) * Math.min(1, dt * 10);
+      if (P.rudderR)
+        P.rudderR.rotation.y +=
+          (rud - P.rudderR.rotation.y) * Math.min(1, dt * 10);
     },
     dispose() {
       if (parts.disc) {
@@ -185,6 +382,7 @@ export function buildAirboatVisual(src, spec = AIRBOAT_SPEC) {
         parts.disc.material.dispose();
       }
       for (const m of parts.bladeMats || []) m.dispose();
+      parts.lid?.geometry.dispose();
     },
   };
 }
@@ -256,16 +454,33 @@ export function createFanVoice(game) {
       bp.frequency.setTargetAtTime(500 + prpm * 0.6, t, 0.1);
       nf.frequency.setTargetAtTime(300 + prpm * 0.35, t, 0.1);
       const on = b.engineOn ? 1 : 0,
-        lvl = on * (0.18 + 0.82 * Math.min(1, prpm / 1600)) * (0.55 + 0.45 * thr);
+        lvl =
+          on * (0.18 + 0.82 * Math.min(1, prpm / 1600)) * (0.55 + 0.45 * thr);
       sg.gain.setTargetAtTime(lvl * 0.16, t, 0.1);
       ng.gain.setTargetAtTime(lvl * 0.5, t, 0.1);
       amg.gain.setTargetAtTime(lvl * 0.35, t, 0.1);
-      out.gain.setTargetAtTime(muted ? 0 : vol * (isPlayer ? 0.55 : 1.0), t, 0.15);
+      out.gain.setTargetAtTime(
+        muted ? 0 : vol * (isPlayer ? 0.55 : 1.0),
+        t,
+        0.15,
+      );
       const p = b.mesh.position;
       if (isPlayer) {
-        pan.positionX.setTargetAtTime(ctx.listener.positionX?.value ?? p.x, t, 0.05);
-        pan.positionY.setTargetAtTime((ctx.listener.positionY?.value ?? p.y) + 1, t, 0.05);
-        pan.positionZ.setTargetAtTime(ctx.listener.positionZ?.value ?? p.z, t, 0.05);
+        pan.positionX.setTargetAtTime(
+          ctx.listener.positionX?.value ?? p.x,
+          t,
+          0.05,
+        );
+        pan.positionY.setTargetAtTime(
+          (ctx.listener.positionY?.value ?? p.y) + 1,
+          t,
+          0.05,
+        );
+        pan.positionZ.setTargetAtTime(
+          ctx.listener.positionZ?.value ?? p.z,
+          t,
+          0.05,
+        );
       } else {
         pan.positionX.setTargetAtTime(p.x, t, 0.05);
         pan.positionY.setTargetAtTime(p.y + 1.2, t, 0.05);

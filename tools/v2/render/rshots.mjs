@@ -65,7 +65,10 @@ await withBrowser(
   { width: +(o.w || 1600), height: +(o.h || 900), maxSeconds: +(o.max || 700) },
   async (b) => {
     await b.goto('http://127.0.0.1:5200/?mute' + (o.q || ''));
-    await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      480,
+    );
     await startGame(b);
     await b.eval(`(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; game.timeOfDay = ${+(o.hour || 11)}; game.lookAEInstant = true;
     const st = document.createElement('style'); st.textContent = '#ps-hud,#hud,#minimap,#radar,.ps-toast,[class*=toast],[class*=notif]{display:none!important}'; document.head.appendChild(st);
@@ -141,7 +144,10 @@ await withBrowser(
         await b.sleep(3500);
         console.log(
           'SHOT',
-          await b.screenshot(`${D}/rs_${TAG}_${v}.jpg`, { format: 'jpeg', quality: 85 }),
+          await b.screenshot(`${D}/rs_${TAG}_${v}.jpg`, {
+            format: 'jpeg',
+            quality: 85,
+          }),
         );
         continue;
       }
@@ -152,10 +158,14 @@ await withBrowser(
       await b.sleep(3500);
       console.log(
         'SHOT',
-        await b.screenshot(`${D}/rs_${TAG}_${v}.jpg`, { format: 'jpeg', quality: 85 }),
+        await b.screenshot(`${D}/rs_${TAG}_${v}.jpg`, {
+          format: 'jpeg',
+          quality: 85,
+        }),
       );
     }
     if (o.after) console.log('AFTER', await b.eval(o.after));
-    if (b.errors.length) console.log('ERRORS', [...new Set(b.errors)].slice(0, 10).join('\n'));
+    if (b.errors.length)
+      console.log('ERRORS', [...new Set(b.errors)].slice(0, 10).join('\n'));
   },
 );

@@ -8,7 +8,13 @@
 // other key (WASD...) still reaches the game, so Nico can walk while the phone is up. The mouse cursor is freed while
 // the phone is up (setting) so apps can be clicked and scrolled.
 import './phone.css';
-import { APP_ICONS, GLYPH, signalBars, batteryIcon, wifiIcon } from './icons.js';
+import {
+  APP_ICONS,
+  GLYPH,
+  signalBars,
+  batteryIcon,
+  wifiIcon,
+} from './icons.js';
 import { createPhoneData } from './data.js';
 import { createWire, fmt$ } from './wire.js';
 import bankApp from './apps/bank.js';
@@ -42,7 +48,10 @@ const DEFAULT_PREFS = {
 const esc = (s) =>
   String(s ?? '').replace(
     /[&<>"']/g,
-    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+    (c) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[
+        c
+      ],
   );
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 let gameRef = null;
@@ -83,7 +92,8 @@ export function createPhone(game, hooks = {}) {
     t.innerHTML = String(html).trim();
     return t.content.firstElementChild;
   };
-  const wrap = h(`<div class="kp-wrap" aria-hidden="true"><div class="kp-device">
+  const wrap =
+    h(`<div class="kp-wrap" aria-hidden="true"><div class="kp-device">
       <i class="kp-btn-hw kp-hw-a"></i><i class="kp-btn-hw kp-hw-b"></i><i class="kp-btn-hw kp-hw-c"></i><i class="kp-btn-hw kp-hw-d"></i>
       <div class="kp-screen" data-theme="dark" data-input="mouse">
         <div class="kp-wall"></div>
@@ -121,7 +131,11 @@ export function createPhone(game, hooks = {}) {
   function layout() {
     const vh = innerHeight || 900,
       vw = innerWidth || 1600;
-    K = clamp(Math.min((vh * 0.68) / (H + BEZEL * 2), (vw * 0.32) / (W + BEZEL * 2)), 0.42, 1);
+    K = clamp(
+      Math.min((vh * 0.68) / (H + BEZEL * 2), (vw * 0.32) / (W + BEZEL * 2)),
+      0.42,
+      1,
+    );
     device.style.zoom = K.toFixed(4);
     wrap.style.setProperty('--kp-k', K.toFixed(4));
   }
@@ -164,7 +178,8 @@ export function createPhone(game, hooks = {}) {
     get app() {
       return st.app;
     },
-    money: (v, o = {}) => (o.sign && v > 0 ? '+' : '') + fmt$(v, o.cents !== false),
+    money: (v, o = {}) =>
+      (o.sign && v > 0 ? '+' : '') + fmt$(v, o.cents !== false),
     savePrefs: () => {
       savePrefs();
       applyTheme();
@@ -377,7 +392,9 @@ export function createPhone(game, hooks = {}) {
   function rowsHTML(rows, o = {}) {
     return `<div class="kp-group ${o.cls || ''}">${rows
       .map(
-        (r) => `<div class="kp-row ${r.cls || ''}" ${r.act ? `data-act="${r.act}" data-f` : ''} ${
+        (
+          r,
+        ) => `<div class="kp-row ${r.cls || ''}" ${r.act ? `data-act="${r.act}" data-f` : ''} ${
           r.data
             ? Object.entries(r.data)
                 .map(([k, v]) => `data-${k}="${esc(v)}"`)
@@ -422,7 +439,11 @@ export function createPhone(game, hooks = {}) {
   function amountText(s) {
     if (!s) return '$0';
     const [i, d] = String(s).split('.');
-    return '$' + Number(i || 0).toLocaleString('en-US') + (d !== undefined ? '.' + d : '');
+    return (
+      '$' +
+      Number(i || 0).toLocaleString('en-US') +
+      (d !== undefined ? '.' + d : '')
+    );
   }
 
   // ---------------------------------------------------------------- home screen
@@ -470,7 +491,10 @@ export function createPhone(game, hooks = {}) {
       </div></div>`;
     dock.innerHTML = DOCK.map((id) => iconHTML(id, { label: false })).join('');
     dotsEl.innerHTML = [0, 1]
-      .map((i) => `<i class="${i === st.page ? 'on' : ''}" data-act="__page" data-p="${i}"></i>`)
+      .map(
+        (i) =>
+          `<i class="${i === st.page ? 'on' : ''}" data-act="__page" data-p="${i}"></i>`,
+      )
       .join('');
     track.style.transform = `translateX(${-st.page * W}px)`;
     for (const w of track.querySelectorAll('canvas[data-draw]')) {
@@ -490,7 +514,9 @@ export function createPhone(game, hooks = {}) {
     if (p === st.page && !o.force) return;
     st.page = p;
     track.style.transform = `translateX(${-p * W}px)`;
-    dotsEl.querySelectorAll('i').forEach((d, i) => d.classList.toggle('on', i === p));
+    dotsEl
+      .querySelectorAll('i')
+      .forEach((d, i) => d.classList.toggle('on', i === p));
     if (!o.silent) sound('tick', 0.6);
   }
   homeEl._acts = { __page: (el) => setPage(Number(el.dataset.p)) };
@@ -500,7 +526,12 @@ export function createPhone(game, hooks = {}) {
     const s = screen.getBoundingClientRect(),
       r = el.getBoundingClientRect(),
       k = s.width / W || 1;
-    return { x: (r.left - s.left) / k, y: (r.top - s.top) / k, w: r.width / k, h: r.height / k };
+    return {
+      x: (r.left - s.left) / k,
+      y: (r.top - s.top) / k,
+      w: r.width / k,
+      h: r.height / k,
+    };
   }
   function openApp(id, opts = {}) {
     const def = APPS[id];
@@ -512,7 +543,9 @@ export function createPhone(game, hooks = {}) {
     }
     if (st.app) closeApp({ instant: true });
     closeSheet(true);
-    const el = h(`<div class="kp-app" data-app="${id}"><div class="kp-stack"></div></div>`);
+    const el = h(
+      `<div class="kp-app" data-app="${id}"><div class="kp-stack"></div></div>`,
+    );
     appsEl.appendChild(el);
     const app = {
       id,
@@ -550,20 +583,31 @@ export function createPhone(game, hooks = {}) {
             opacity: 0.35,
           },
           { opacity: 1, offset: 0.25 },
-          { transform: 'translate(0,0) scale(1,1)', borderRadius: '55px', opacity: 1 },
+          {
+            transform: 'translate(0,0) scale(1,1)',
+            borderRadius: '55px',
+            opacity: 1,
+          },
         ],
         { duration: 460, easing: 'cubic-bezier(.2,.92,.24,1)' },
       );
-      app.stackEl.animate([{ opacity: 0 }, { opacity: 0, offset: 0.18 }, { opacity: 1 }], {
-        duration: 400,
-        easing: 'ease-out',
-      });
+      app.stackEl.animate(
+        [{ opacity: 0 }, { opacity: 0, offset: 0.18 }, { opacity: 1 }],
+        {
+          duration: 400,
+          easing: 'ease-out',
+        },
+      );
       homeEl.animate(
         [
           { transform: 'scale(1)', filter: 'blur(0px)' },
           { transform: 'scale(.9)', filter: 'blur(6px)' },
         ],
-        { duration: 460, easing: 'cubic-bezier(.2,.92,.24,1)', fill: 'forwards' },
+        {
+          duration: 460,
+          easing: 'cubic-bezier(.2,.92,.24,1)',
+          fill: 'forwards',
+        },
       ).onfinish = function () {
         this.cancel();
       };
@@ -607,13 +651,19 @@ export function createPhone(game, hooks = {}) {
     );
     if (o.instant || reduced()) el.remove();
     else {
-      const r = icon ? localRect(icon) : { x: W / 2 - 30, y: H / 2 - 30, w: 60, h: 60 },
+      const r = icon
+          ? localRect(icon)
+          : { x: W / 2 - 30, y: H / 2 - 30, w: 60, h: 60 },
         sx = r.w / W,
         sy = r.h / H;
       el.style.pointerEvents = 'none';
       const a = el.animate(
         [
-          { transform: 'translate(0,0) scale(1,1)', borderRadius: '55px', opacity: 1 },
+          {
+            transform: 'translate(0,0) scale(1,1)',
+            borderRadius: '55px',
+            opacity: 1,
+          },
           { opacity: 1, offset: 0.7 },
           {
             transform: `translate(${r.x}px,${r.y}px) scale(${sx},${sy})`,
@@ -621,7 +671,11 @@ export function createPhone(game, hooks = {}) {
             opacity: 0,
           },
         ],
-        { duration: 380, easing: 'cubic-bezier(.3,.8,.25,1)', fill: 'forwards' },
+        {
+          duration: 380,
+          easing: 'cubic-bezier(.3,.8,.25,1)',
+          fill: 'forwards',
+        },
       );
       a.onfinish = () => el.remove();
       homeEl.animate(
@@ -663,7 +717,8 @@ export function createPhone(game, hooks = {}) {
     if (sc)
       sc.addEventListener(
         'scroll',
-        () => el.classList.toggle('scrolled', sc.scrollTop > (spec.large ? 34 : 4)),
+        () =>
+          el.classList.toggle('scrolled', sc.scrollTop > (spec.large ? 34 : 4)),
         { passive: true },
       );
     try {
@@ -684,7 +739,10 @@ export function createPhone(game, hooks = {}) {
       el.animate(
         [
           { transform: 'translateX(100%)', boxShadow: '0 0 0 rgba(0,0,0,0)' },
-          { transform: 'translateX(0)', boxShadow: '-10px 0 30px rgba(0,0,0,.18)' },
+          {
+            transform: 'translateX(0)',
+            boxShadow: '-10px 0 30px rgba(0,0,0,.18)',
+          },
         ],
         { duration: 380, easing: 'cubic-bezier(.2,.9,.25,1)' },
       );
@@ -693,7 +751,11 @@ export function createPhone(game, hooks = {}) {
           { transform: 'translateX(0)', filter: 'brightness(1)' },
           { transform: 'translateX(-28%)', filter: 'brightness(.82)' },
         ],
-        { duration: 380, easing: 'cubic-bezier(.2,.9,.25,1)', fill: 'forwards' },
+        {
+          duration: 380,
+          easing: 'cubic-bezier(.2,.9,.25,1)',
+          fill: 'forwards',
+        },
       );
       prev.classList.add('under');
     } else if (prev) prev.classList.add('under');
@@ -720,11 +782,14 @@ export function createPhone(game, hooks = {}) {
     prev.classList.remove('under');
     prev.getAnimations().forEach((a) => a.cancel());
     if (!o.instant && !reduced()) {
-      el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(100%)' }], {
-        duration: 320,
-        easing: 'cubic-bezier(.3,.8,.25,1)',
-        fill: 'forwards',
-      }).onfinish = () => el.remove();
+      el.animate(
+        [{ transform: 'translateX(0)' }, { transform: 'translateX(100%)' }],
+        {
+          duration: 320,
+          easing: 'cubic-bezier(.3,.8,.25,1)',
+          fill: 'forwards',
+        },
+      ).onfinish = () => el.remove();
       prev.animate(
         [
           { transform: 'translateX(-28%)', filter: 'brightness(.82)' },
@@ -792,9 +857,12 @@ export function createPhone(game, hooks = {}) {
         [{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }],
         { duration: 420, easing: 'cubic-bezier(.2,.95,.25,1)' },
       );
-      el.querySelector('.kp-sheet-dim').animate([{ opacity: 0 }, { opacity: 1 }], {
-        duration: 300,
-      });
+      el.querySelector('.kp-sheet-dim').animate(
+        [{ opacity: 0 }, { opacity: 1 }],
+        {
+          duration: 300,
+        },
+      );
     }
     sound('whoosh', 0.3);
     refocus();
@@ -819,8 +887,10 @@ export function createPhone(game, hooks = {}) {
       );
       el
         .querySelector('.kp-sheet-dim')
-        .animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }).onfinish =
-        () => el.remove();
+        .animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: 300,
+          fill: 'forwards',
+        }).onfinish = () => el.remove();
     }
     refocus();
     return true;
@@ -866,11 +936,14 @@ export function createPhone(game, hooks = {}) {
     sound('notify', 0.8);
     setTimeout(() => {
       if (!b.isConnected) return;
-      b.animate([{ opacity: 1 }, { transform: 'translateY(-120%)', opacity: 0 }], {
-        duration: 320,
-        easing: 'ease-in',
-        fill: 'forwards',
-      }).onfinish = () => b.remove();
+      b.animate(
+        [{ opacity: 1 }, { transform: 'translateY(-120%)', opacity: 0 }],
+        {
+          duration: 320,
+          easing: 'ease-in',
+          fill: 'forwards',
+        },
+      ).onfinish = () => b.remove();
     }, n.ms || 4600);
     if (
       !st.open &&
@@ -954,7 +1027,9 @@ export function createPhone(game, hooks = {}) {
   }
   function updateStatusColor() {
     const top = st.app?.sheet ? null : st.app?.stack?.[st.app.stack.length - 1];
-    const s = !st.app ? 'light' : top?.dataset?.status || (st.theme === 'dark' ? 'light' : 'dark');
+    const s = !st.app
+      ? 'light'
+      : top?.dataset?.status || (st.theme === 'dark' ? 'light' : 'dark');
     screen.dataset.status = s;
   }
 
@@ -976,11 +1051,20 @@ export function createPhone(game, hooks = {}) {
     );
     if (layer === homeEl) {
       const pg = track.querySelector(`[data-p="${st.page}"]`);
-      list = list.filter((e) => !e.closest('.kp-hpage') || e.closest('.kp-hpage') === pg);
+      list = list.filter(
+        (e) => !e.closest('.kp-hpage') || e.closest('.kp-hpage') === pg,
+      );
     }
     // persistent app chrome (a tab bar) is reachable from an app's root page
-    if (st.app && !st.app.sheet && st.app.stack.length === 1 && layer === st.app.stack[0])
-      for (const p of st.app.el.querySelectorAll(':scope > .kp-persist [data-f]'))
+    if (
+      st.app &&
+      !st.app.sheet &&
+      st.app.stack.length === 1 &&
+      layer === st.app.stack[0]
+    )
+      for (const p of st.app.el.querySelectorAll(
+        ':scope > .kp-persist [data-f]',
+      ))
         if (visible(p)) list.push(p);
     return list;
   }
@@ -1012,7 +1096,9 @@ export function createPhone(game, hooks = {}) {
       setFocus(
         pref && list.includes(pref)
           ? pref
-          : list.find((e) => !e.classList.contains('kp-nav-back')) || list[0] || null,
+          : list.find((e) => !e.classList.contains('kp-nav-back')) ||
+              list[0] ||
+              null,
         { silent: true, instant: true },
       );
     });
@@ -1047,11 +1133,13 @@ export function createPhone(game, hooks = {}) {
         main = dy;
         side = Math.abs(dx);
       } else if (dir === 'left') {
-        if (dx > -4 || Math.abs(dy) > Math.max(a.height, b.height) * 0.75) continue;
+        if (dx > -4 || Math.abs(dy) > Math.max(a.height, b.height) * 0.75)
+          continue;
         main = -dx;
         side = Math.abs(dy);
       } else {
-        if (dx < 4 || Math.abs(dy) > Math.max(a.height, b.height) * 0.75) continue;
+        if (dx < 4 || Math.abs(dy) > Math.max(a.height, b.height) * 0.75)
+          continue;
         main = dx;
         side = Math.abs(dy);
       }
@@ -1083,10 +1171,17 @@ export function createPhone(game, hooks = {}) {
     const B = game.bindings;
     if (
       B &&
-      (B.held?.('Enter') || B.held?.('NumpadEnter') || B.held?.('Space') || B.padHeld?.('A'))
+      (B.held?.('Enter') ||
+        B.held?.('NumpadEnter') ||
+        B.held?.('Space') ||
+        B.padHeld?.('A'))
     )
       return true;
-    return localHeld.has('Enter') || localHeld.has('NumpadEnter') || localHeld.has('Space');
+    return (
+      localHeld.has('Enter') ||
+      localHeld.has('NumpadEnter') ||
+      localHeld.has('Space')
+    );
   }
   addEventListener('keydown', (e) => localHeld.add(e.code), true);
   addEventListener('keyup', (e) => localHeld.delete(e.code), true);
@@ -1193,7 +1288,13 @@ export function createPhone(game, hooks = {}) {
   screen.addEventListener('pointerdown', () => setInput('mouse'), true);
   screen.addEventListener('click', (e) => {
     const a = e.target.closest('[data-act]');
-    if (!a || !screen.contains(a) || a.disabled || a.classList.contains('disabled')) return;
+    if (
+      !a ||
+      !screen.contains(a) ||
+      a.disabled ||
+      a.classList.contains('disabled')
+    )
+      return;
     const act = a.dataset.act;
     if (act === '__back') {
       back();
@@ -1214,7 +1315,9 @@ export function createPhone(game, hooks = {}) {
     }
     let holder = a.closest('.kp-sheet-wrap, .kp-page, .kp-home');
     while (holder && !holder._acts?.[act])
-      holder = holder.parentElement?.closest('.kp-sheet-wrap, .kp-page, .kp-home');
+      holder = holder.parentElement?.closest(
+        '.kp-sheet-wrap, .kp-page, .kp-home',
+      );
     const fn = holder?._acts?.[act];
     if (fn) {
       if (a.hasAttribute('data-f')) setFocus(a, { silent: true });
@@ -1236,7 +1339,8 @@ export function createPhone(game, hooks = {}) {
       y = (e.clientY - s.top) / k;
     const g = { x0: e.clientX, y0: e.clientY, k, kind: null, id: e.pointerId };
     if (st.app && y > H - 34) g.kind = 'home';
-    else if (st.app && x < 22 && st.app.stack.length > 1 && !st.app.sheet) g.kind = 'edge';
+    else if (st.app && x < 22 && st.app.stack.length > 1 && !st.app.sheet)
+      g.kind = 'edge';
     else if (!st.app && e.target.closest('.kp-hpages')) g.kind = 'pages';
     if (!g.kind) return;
     homeDrag.on = true;
@@ -1365,7 +1469,8 @@ export function createPhone(game, hooks = {}) {
         console.error('[phone] page tick', e);
       }
     }
-    if (st.open || wrap.classList.contains('peek')) raf = requestAnimationFrame(loop);
+    if (st.open || wrap.classList.contains('peek'))
+      raf = requestAnimationFrame(loop);
   }
 
   // ---------------------------------------------------------------- game events -> messages and banners
@@ -1422,21 +1527,36 @@ export function createPhone(game, hooks = {}) {
   });
   on('wage', (d) => {
     if (d.method === 'deposit' && d.gross > 0)
-      data.addMessage('bank', `Direct deposit ${fmt$(d.gross)} received.`, { kind: 'alert' });
+      data.addMessage('bank', `Direct deposit ${fmt$(d.gross)} received.`, {
+        kind: 'alert',
+      });
   });
   on('money', (d) => {
     const e = d.entry;
     if (!e) return;
-    if (e.account === 'checking' && e.balance < 50 && e.amount < 0 && !e._phoneLow) {
+    if (
+      e.account === 'checking' &&
+      e.balance < 50 &&
+      e.amount < 0 &&
+      !e._phoneLow
+    ) {
       e._phoneLow = true;
-      data.addMessage('bank', `Low balance: Everyday Checking is at ${fmt$(e.balance)}.`, {
-        kind: 'alert',
-      });
+      data.addMessage(
+        'bank',
+        `Low balance: Everyday Checking is at ${fmt$(e.balance)}.`,
+        {
+          kind: 'alert',
+        },
+      );
     }
     if (e.account === 'checking' && e.category === 'business' && e.amount > 0)
-      data.addMessage('bank', `Deposit ${fmt$(e.amount)} from ${e.party || 'your business'}.`, {
-        kind: 'alert',
-      });
+      data.addMessage(
+        'bank',
+        `Deposit ${fmt$(e.amount)} from ${e.party || 'your business'}.`,
+        {
+          kind: 'alert',
+        },
+      );
     for (const a of st.apps.values()) a.def.onMoney?.(a, d);
     if (!st.app && st.open) renderHomeSoon();
   });
@@ -1473,8 +1593,15 @@ export function createPhone(game, hooks = {}) {
     if (!p) return null;
     try {
       for (const pr of game.gameplay?.G?.props?.props || [])
-        if (pr.type === 'atm' && pr.pos && Math.hypot(pr.pos.x - p.x, pr.pos.z - p.z) < 4.5)
-          return { kind: 'street', place: game.city?.streetNameAt?.(p.x, p.z) || 'Street ATM' };
+        if (
+          pr.type === 'atm' &&
+          pr.pos &&
+          Math.hypot(pr.pos.x - p.x, pr.pos.z - p.z) < 4.5
+        )
+          return {
+            kind: 'street',
+            place: game.city?.streetNameAt?.(p.x, p.z) || 'Street ATM',
+          };
     } catch (e) {
       /* */
     }
@@ -1486,8 +1613,13 @@ export function createPhone(game, hooks = {}) {
     )
       return { kind: 'store', place: a.place || 'Store ATM' };
     try {
-      const n = game.nav?.places?.nearest?.('atm', { x: p.x, z: p.z }, { limit: 1 })?.[0];
-      if (n && Math.hypot(n.x - p.x, n.z - p.z) < 16) return { kind: 'branch', place: n.name };
+      const n = game.nav?.places?.nearest?.(
+        'atm',
+        { x: p.x, z: p.z },
+        { limit: 1 },
+      )?.[0];
+      if (n && Math.hypot(n.x - p.x, n.z - p.z) < 16)
+        return { kind: 'branch', place: n.name };
     } catch (e) {
       /* */
     }
@@ -1501,13 +1633,18 @@ export function createPhone(game, hooks = {}) {
       for (const pr of game.gameplay?.G?.props?.props || [])
         if (pr.type === 'atm' && pr.pos) {
           const d = Math.hypot(pr.pos.x - p.x, pr.pos.z - p.z);
-          if (!best || d < best.d) best = { x: pr.pos.x, z: pr.pos.z, d, name: 'Street ATM' };
+          if (!best || d < best.d)
+            best = { x: pr.pos.x, z: pr.pos.z, d, name: 'Street ATM' };
         }
     } catch (e) {
       /* */
     }
     try {
-      const n = game.nav?.places?.nearest?.('atm', { x: p.x, z: p.z }, { limit: 1 })?.[0];
+      const n = game.nav?.places?.nearest?.(
+        'atm',
+        { x: p.x, z: p.z },
+        { limit: 1 },
+      )?.[0];
       if (n) {
         const d = Math.hypot(n.x - p.x, n.z - p.z);
         if (!best || d < best.d) best = { x: n.x, z: n.z, d, name: n.name };

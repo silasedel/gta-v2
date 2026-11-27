@@ -19,18 +19,44 @@ const SET = o.set || 'after';
 const OUT = path.resolve('docs/v2/shots/city-look');
 const VIEWS = [
   // id, label, x, z, optional street-name regex (snapped to the nearest matching drivable edge)
-  { id: 'sb', label: 'South Beach (Ocean Drive)', x: 3478, z: -77, re: 'Ocean Dr' },
-  { id: 'dt', label: 'Downtown (Flagler / Biscayne)', x: -2420, z: 520, re: 'Flagler' },
+  {
+    id: 'sb',
+    label: 'South Beach (Ocean Drive)',
+    x: 3478,
+    z: -77,
+    re: 'Ocean Dr',
+  },
+  {
+    id: 'dt',
+    label: 'Downtown (Flagler / Biscayne)',
+    x: -2420,
+    z: 520,
+    re: 'Flagler',
+  },
   { id: 'br', label: 'Brickell Avenue', x: -2676, z: 1647, re: 'Brickell Ave' },
   { id: 'port', label: 'PortMiami', x: -300, z: 480, re: 'Port' },
   { id: 'cw', label: 'MacArthur Causeway', x: 500, z: -110, re: 'MacArthur' },
-  { id: 'isl', label: 'Residential island (Venetian / Di Lido)', x: 942, z: -1305, re: '' },
+  {
+    id: 'isl',
+    label: 'Residential island (Venetian / Di Lido)',
+    x: 942,
+    z: -1305,
+    re: '',
+  },
   { id: 'col', label: 'Collins Avenue', x: 3330, z: -700, re: 'Collins' },
   { id: 'lh', label: 'Calle Ocho (SW 8th St)', x: -3300, z: 1380, re: '8th' },
   { id: 'wyn', label: 'Wynwood', x: -3050, z: -2400, re: '' },
-  { id: 'oh', label: 'Overseas Highway (rural Keys)', x: -7005, z: 6529, re: 'Overseas' },
+  {
+    id: 'oh',
+    label: 'Overseas Highway (rural Keys)',
+    x: -7005,
+    z: 6529,
+    re: 'Overseas',
+  },
 ];
-const want = o.views ? String(o.views).split(',') : VIEWS.slice(0, 6).map((v) => v.id);
+const want = o.views
+  ? String(o.views).split(',')
+  : VIEWS.slice(0, 6).map((v) => v.id);
 const hours = o.hours ? String(o.hours).split(',').map(Number) : [14, 21.5];
 const angles = o.angles ? String(o.angles).split(',') : ['street', 'aerial'];
 const posesFile = path.join(OUT, 'views.json');
@@ -42,10 +68,18 @@ try {
 }
 fs.mkdirSync(path.join(OUT, SET), { recursive: true });
 const load = execSync('uptime').toString().trim();
-const metrics = { set: SET, when: new Date().toISOString(), uptime: load, views: {} };
+const metrics = {
+  set: SET,
+  when: new Date().toISOString(),
+  uptime: load,
+  views: {},
+};
 const metricsFile = path.join(OUT, `metrics_${SET}.json`);
 try {
-  Object.assign(metrics.views, JSON.parse(fs.readFileSync(metricsFile, 'utf8')).views);
+  Object.assign(
+    metrics.views,
+    JSON.parse(fs.readFileSync(metricsFile, 'utf8')).views,
+  );
 } catch (e) {
   /* */
 }
@@ -128,14 +162,15 @@ await withBrowser(
               await b.screenshot(file);
               shot = true;
             } catch (e) {
-              const r = await b.send('Page.captureScreenshot', { format: 'png' });
+              const r = await b.send('Page.captureScreenshot', {
+                format: 'png',
+              });
               console.log(
                 '  screenshot retry',
                 tag,
-                JSON.stringify(r.error || r.result?.exceptionDetails || Object.keys(r)).slice(
-                  0,
-                  200,
-                ),
+                JSON.stringify(
+                  r.error || r.result?.exceptionDetails || Object.keys(r),
+                ).slice(0, 200),
               );
               await b.sleep(1500);
             }

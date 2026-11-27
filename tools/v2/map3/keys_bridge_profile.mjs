@@ -11,8 +11,12 @@ for (let i = 0; i < a.length; i++)
   }
 if (o.q) globalThis.location = { search: '?' + o.q };
 const { loadMiamiData } = await import('../../../src/world/miami/data.js');
-const { buildNetwork } = await import('../../../src/world/miami/elevated/network.js');
-const D = await loadMiamiData({}, { base: o.base || 'http://127.0.0.1:5200/assets/miami/' });
+const { buildNetwork } =
+  await import('../../../src/world/miami/elevated/network.js');
+const D = await loadMiamiData(
+  {},
+  { base: o.base || 'http://127.0.0.1:5200/assets/miami/' },
+);
 const net = buildNetwork(D);
 const SEA = -0.12,
   out = [];
@@ -30,7 +34,11 @@ for (const c of net.chains) {
       wMin = Math.min(wMin, c.y[i] - SEA);
       wMax = Math.max(wMax, c.y[i] - SEA);
     } else run = 0;
-    if (i) g = Math.max(g, Math.abs(c.y[i] - c.y[i - 1]) / Math.max(0.1, c.s[i] - c.s[i - 1]));
+    if (i)
+      g = Math.max(
+        g,
+        Math.abs(c.y[i] - c.y[i - 1]) / Math.max(0.1, c.s[i] - c.s[i - 1]),
+      );
   }
   out.push({
     id: c.id,
@@ -48,7 +56,8 @@ if (o.prof)
   for (const c of net.chains)
     if (c.kst) {
       let l = '';
-      for (let i = 0; i < c.n; i += 20) l += (c.water[i] ? '~' : '_') + c.y[i].toFixed(1) + ' ';
+      for (let i = 0; i < c.n; i += 20)
+        l += (c.water[i] ? '~' : '_') + c.y[i].toFixed(1) + ' ';
       console.log(c.id, l);
     }
 process.exit(0);

@@ -24,7 +24,8 @@ export const products = CATALOG;
 export const productErrors = [];
 const byId = new Map(products.map((p) => [p.id, p]));
 for (const p of products)
-  if (!getBrand(p.brand)) productErrors.push(`${p.id}: unknown brand ${p.brand}`);
+  if (!getBrand(p.brand))
+    productErrors.push(`${p.id}: unknown brand ${p.brand}`);
 export const getProduct = (id) => byId.get(id) || null;
 const asList = (v) => (v == null ? null : Array.isArray(v) ? v : [v]);
 export function productsFor(q = {}) {
@@ -92,7 +93,10 @@ function nutritionPanel(g, p, x, y, w, h, ink = '#111', paper = '#fff') {
   ];
   rows.forEach((r, i) => {
     const yy = y + px * (2.3 + i * 1.15);
-    g.font = font(i === 0 ? 'groteskBlack' : 'textNarrowBold', px * (i === 0 ? 1.05 : 0.85));
+    g.font = font(
+      i === 0 ? 'groteskBlack' : 'textNarrowBold',
+      px * (i === 0 ? 1.05 : 0.85),
+    );
     g.textAlign = 'left';
     g.fillText(r[0], x + w * 0.04, yy);
     g.textAlign = 'right';
@@ -188,7 +192,8 @@ function drawFront(g, p, b, x, y, w, h) {
       s,
       {
         ...P,
-        primary: fam === 'luxe' ? P.secondary : fg === P.paper ? P.paper : flavor,
+        primary:
+          fam === 'luxe' ? P.secondary : fg === P.paper ? P.paper : flavor,
         secondary: fam === 'luxe' ? P.secondary : P.secondary,
         accent: flavor,
       },
@@ -201,17 +206,29 @@ function drawFront(g, p, b, x, y, w, h) {
     mo.variant ||
     p.variant ||
     p.name.replace(
-      new RegExp('^' + b.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*', 'i'),
+      new RegExp(
+        '^' + b.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*',
+        'i',
+      ),
       '',
     )
   ).toUpperCase();
-  const bandBg = fam === 'bold' || fam === 'loud' ? flavor : fam === 'craft' ? P.primary : bg;
+  const bandBg =
+    fam === 'bold' || fam === 'loud'
+      ? flavor
+      : fam === 'craft'
+        ? P.primary
+        : bg;
   g.fillStyle = fam === 'luxe' ? P.secondary : inkOn(bandBg, '#ffffff', P.ink);
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   const f = (px) =>
     font(
-      fam === 'luxe' ? 'gillLight' : b.fonts.text === 'text' ? 'condHeavy' : b.fonts.text,
+      fam === 'luxe'
+        ? 'gillLight'
+        : b.fonts.text === 'text'
+          ? 'condHeavy'
+          : b.fonts.text,
       px,
       fam === 'luxe' ? {} : { weight: 800 },
     );
@@ -265,7 +282,8 @@ function drawBack(g, p, b, x, y, w, h) {
   wrapText(g, (b.story || '') + ' ' + (b.tagline || ''), w * 0.84)
     .slice(0, 5)
     .forEach((ln, i) => g.fillText(ln, w * 0.08, h * (0.17 + i * 0.034)));
-  if (p.nutrition) nutritionPanel(g, p, w * 0.08, h * 0.37, w * 0.5, h * 0.4, '#111', '#fff');
+  if (p.nutrition)
+    nutritionPanel(g, p, w * 0.08, h * 0.37, w * 0.5, h * 0.4, '#111', '#fff');
   barcode(g, w * 0.62, h * 0.62, w * 0.3, h * 0.15, p.id);
   g.fillStyle = fg;
   g.font = font('textNarrow', h * 0.022);
@@ -304,7 +322,13 @@ export function labelCanvas(id, size = 512, kind) {
   labelCache.set(key, c);
   return c;
 }
-const LABEL_KIND = { can: 'wrap', bottle: 'wrap', cup: 'wrap', jar: 'wrap', tube: 'wrap' };
+const LABEL_KIND = {
+  can: 'wrap',
+  bottle: 'wrap',
+  cup: 'wrap',
+  jar: 'wrap',
+  tube: 'wrap',
+};
 
 // ---------------------------------------------------------------- model kit
 const cache = new Map();
@@ -388,7 +412,11 @@ function faceBox(THREE, p, w, h, d, size, sideColor) {
     new THREE.MeshStandardMaterial({
       map: tex(
         THREE,
-        labelCanvas({ ...p, modelOpts: { ...p.modelOpts, aspect: h / w } }, size, kind),
+        labelCanvas(
+          { ...p, modelOpts: { ...p.modelOpts, aspect: h / w } },
+          size,
+          kind,
+        ),
       ),
       roughness: 0.5,
       bumpMap: grain(THREE),
@@ -580,7 +608,12 @@ const BUILDERS = {
       g.add(
         mesh(
           THREE,
-          new THREE.CylinderGeometry(nr * 1.18, nr * 1.18, o.cap === 'cork' ? 0.022 : 0.012, 20),
+          new THREE.CylinderGeometry(
+            nr * 1.18,
+            nr * 1.18,
+            o.cap === 'cork' ? 0.022 : 0.012,
+            20,
+          ),
           M(
             THREE,
             o.capColor || b.palette.secondary,
@@ -618,7 +651,11 @@ const BUILDERS = {
         Math.sqrt(Math.max(0, 1 - x * x)) *
         Math.pow(Math.max(0, 1 - Math.pow(Math.abs(y), 3)), 0.6);
       const crimp = Math.abs(y) > 0.9 ? 0.04 : 1;
-      pos.setZ(i, pos.getZ(i) * Math.max(0.04, puff) * crimp + Math.sin(x * 9 + y * 7) * 0.0012);
+      pos.setZ(
+        i,
+        pos.getZ(i) * Math.max(0.04, puff) * crimp +
+          Math.sin(x * 9 + y * 7) * 0.0012,
+      );
     }
     geo.computeVertexNormals();
     const b = getBrand(p.brand);
@@ -626,22 +663,54 @@ const BUILDERS = {
       new THREE.MeshStandardMaterial({
         map: tex(
           THREE,
-          labelCanvas({ ...p, modelOpts: { ...p.modelOpts, aspect: h / w } }, o.labelSize, kind),
+          labelCanvas(
+            { ...p, modelOpts: { ...p.modelOpts, aspect: h / w } },
+            o.labelSize,
+            kind,
+          ),
         ),
         roughness: 0.32,
         metalness: 0.25,
       });
     const side = M(THREE, b.palette.primary, 0.3, 0.3);
-    return mesh(THREE, geo, [side, side, side, side, mk('front'), mk('back')], 0, h / 2, 0);
+    return mesh(
+      THREE,
+      geo,
+      [side, side, side, side, mk('front'), mk('back')],
+      0,
+      h / 2,
+      0,
+    );
   },
   box(THREE, p, o) {
-    return faceBox(THREE, p, o.w || 0.19, o.h || 0.27, o.d || 0.06, o.labelSize);
+    return faceBox(
+      THREE,
+      p,
+      o.w || 0.19,
+      o.h || 0.27,
+      o.d || 0.06,
+      o.labelSize,
+    );
   },
   pack(THREE, p, o) {
-    return faceBox(THREE, p, o.w || 0.056, o.h || 0.088, o.d || 0.023, o.labelSize);
+    return faceBox(
+      THREE,
+      p,
+      o.w || 0.056,
+      o.h || 0.088,
+      o.d || 0.023,
+      o.labelSize,
+    );
   },
   bar(THREE, p, o) {
-    const m = faceBox(THREE, p, o.w || 0.15, o.h || 0.045, o.d || 0.014, o.labelSize);
+    const m = faceBox(
+      THREE,
+      p,
+      o.w || 0.15,
+      o.h || 0.045,
+      o.d || 0.014,
+      o.labelSize,
+    );
     return m;
   },
   ticket(THREE, p, o) {
@@ -659,7 +728,11 @@ const BUILDERS = {
     fitText(g, p.name.toUpperCase(), 230, 40, (px) => font('impact', px));
     g.fillText(p.name.toUpperCase(), 128, 112);
     g.font = font('condHeavy', 24);
-    g.fillText('WIN UP TO $' + (o.top || 5000).toLocaleString('en-US'), 128, 146);
+    g.fillText(
+      'WIN UP TO $' + (o.top || 5000).toLocaleString('en-US'),
+      128,
+      146,
+    );
     const r = rng(p.id);
     for (let i = 0; i < 6; i++) {
       g.fillStyle = '#b9bcc0';
@@ -668,7 +741,11 @@ const BUILDERS = {
       g.fill();
       g.fillStyle = '#8d9096';
       g.font = font('mono', 18);
-      g.fillText(r() < 0.3 ? '$$$' : '???', 54 + (i % 3) * 74, 216 + Math.floor(i / 3) * 78);
+      g.fillText(
+        r() < 0.3 ? '$$$' : '???',
+        54 + (i % 3) * 74,
+        216 + Math.floor(i / 3) * 78,
+      );
     }
     g.fillStyle = '#fff';
     g.font = font('textNarrowBold', 20);
@@ -869,12 +946,23 @@ const BUILDERS = {
     if (o.mustard !== false) {
       const pts = [];
       for (let i = 0; i <= 14; i++)
-        pts.push(new THREE.Vector3(-0.062 + i * 0.0088, 0.0462, (i % 2 ? 1 : -1) * 0.005));
+        pts.push(
+          new THREE.Vector3(
+            -0.062 + i * 0.0088,
+            0.0462,
+            (i % 2 ? 1 : -1) * 0.005,
+          ),
+        );
       g.add(
         biteable(
           mesh(
             THREE,
-            new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 0.0021, 6),
+            new THREE.TubeGeometry(
+              new THREE.CatmullRomCurve3(pts),
+              60,
+              0.0021,
+              6,
+            ),
             M(THREE, o.sauce || 0xf2c200, 0.35),
           ),
           o.sauce || 0xf2c200,
@@ -975,7 +1063,10 @@ const BUILDERS = {
               (Math.hypot(ps.getX(i), ps.getZ(i)) / R),
         );
       geo.computeVertexNormals();
-      add([mesh(THREE, geo, M(THREE, 0x5fa83a, 0.6), 0, y + 0.003, 0), 0x8fce5a]);
+      add([
+        mesh(THREE, geo, M(THREE, 0x5fa83a, 0.6), 0, y + 0.003, 0),
+        0x8fce5a,
+      ]);
       y += 0.006;
       add([
         mesh(
@@ -1091,7 +1182,14 @@ const BUILDERS = {
     const g = new THREE.Group();
     g.add(
       biteable(
-        mesh(THREE, geo, M(THREE, 0xd9a441, 0.38, 0, { bump: 2.5 }), 0, 0.006, 0),
+        mesh(
+          THREE,
+          geo,
+          M(THREE, 0xd9a441, 0.38, 0, { bump: 2.5 }),
+          0,
+          0.006,
+          0,
+        ),
         o.filling || 0xb5173a,
       ),
     );
@@ -1134,7 +1232,9 @@ const BUILDERS = {
           mesh(
             THREE,
             new THREE.BoxGeometry(L * k, h, W * k, 24, 1, 6),
-            M(THREE, c, i === 0 || i === layers.length - 1 ? 0.6 : 0.5, 0, { bump: 2 }),
+            M(THREE, c, i === 0 || i === layers.length - 1 ? 0.6 : 0.5, 0, {
+              bump: 2,
+            }),
             0,
             y + h / 2,
             0,
@@ -1161,7 +1261,10 @@ const BUILDERS = {
     geo.rotateX(-Math.PI / 2);
     const g = new THREE.Group();
     g.add(
-      biteable(mesh(THREE, geo, M(THREE, 0xf2c14e, 0.5, 0, { bump: 2 }), 0, 0.006, 0), 0xf6e7c4),
+      biteable(
+        mesh(THREE, geo, M(THREE, 0xf2c14e, 0.5, 0, { bump: 2 }), 0, 0.006, 0),
+        0xf6e7c4,
+      ),
     );
     const cr = biteable(
       mesh(
@@ -1293,9 +1396,15 @@ const BUILDERS = {
         bevelSegments: 3,
         curveSegments: 8,
       }),
-      M(THREE, o.color || '#1c1c1e', o.plastic ? 0.6 : 0.22, o.plastic ? 0 : 0.85, {
-        bump: o.plastic ? 1 : 0.1,
-      }),
+      M(
+        THREE,
+        o.color || '#1c1c1e',
+        o.plastic ? 0.6 : 0.22,
+        o.plastic ? 0 : 0.85,
+        {
+          bump: o.plastic ? 1 : 0.1,
+        },
+      ),
       0,
       h / 2,
       -d / 2 + 0.001,
@@ -1444,7 +1553,11 @@ const BUILDERS = {
       return geo;
     };
     g.add(
-      mesh(THREE, ex(ss, W + 0.006, 0.004), M(THREE, o.sole || '#f4f1e8', 0.8, 0, { bump: 0.6 })),
+      mesh(
+        THREE,
+        ex(ss, W + 0.006, 0.004),
+        M(THREE, o.sole || '#f4f1e8', 0.8, 0, { bump: 0.6 }),
+      ),
     );
     const up = new THREE.Shape();
     const top = o.high ? 0.135 : 0.1;
@@ -1455,20 +1568,38 @@ const BUILDERS = {
     up.quadraticCurveTo(0.2, 0.07, L * 0.86, 0.052);
     up.quadraticCurveTo(L * 0.985, 0.046, L * 0.98, 0.03);
     up.closePath();
-    g.add(mesh(THREE, ex(up, W - 0.006, 0.014), M(THREE, col, 0.7, 0, { bump: 0.5 })));
+    g.add(
+      mesh(
+        THREE,
+        ex(up, W - 0.006, 0.014),
+        M(THREE, col, 0.7, 0, { bump: 0.5 }),
+      ),
+    );
     const toe = new THREE.Shape();
     toe.moveTo(L * 0.7, 0.03);
     toe.quadraticCurveTo(L * 0.8, 0.062, L * 0.9, 0.05);
     toe.quadraticCurveTo(L * 0.99, 0.045, L * 0.98, 0.03);
     toe.closePath();
-    g.add(mesh(THREE, ex(toe, W - 0.002, 0.012), M(THREE, acc, 0.6, 0, { bump: 0.5 })));
+    g.add(
+      mesh(
+        THREE,
+        ex(toe, W - 0.002, 0.012),
+        M(THREE, acc, 0.6, 0, { bump: 0.5 }),
+      ),
+    );
     const heel = new THREE.Shape();
     heel.moveTo(0.008, 0.03);
     heel.quadraticCurveTo(-0.004, 0.06, 0.01, top - 0.012);
     heel.lineTo(0.05, top - 0.02);
     heel.lineTo(0.06, 0.03);
     heel.closePath();
-    g.add(mesh(THREE, ex(heel, W - 0.003, 0.012), M(THREE, acc, 0.6, 0, { bump: 0.5 })));
+    g.add(
+      mesh(
+        THREE,
+        ex(heel, W - 0.003, 0.012),
+        M(THREE, acc, 0.6, 0, { bump: 0.5 }),
+      ),
+    );
     for (let i = 0; i < 5; i++) {
       const lace = mesh(
         THREE,
@@ -1565,7 +1696,11 @@ export function productParts(THREE, id, opts = {}) {
   const out = [];
   g.traverse((o) => {
     if (o.isMesh)
-      out.push({ geometry: o.geometry, material: o.material, matrix: o.matrixWorld.clone() });
+      out.push({
+        geometry: o.geometry,
+        material: o.material,
+        matrix: o.matrixWorld.clone(),
+      });
   });
   return out;
 }
@@ -1583,6 +1718,7 @@ export function disposeProduct(id) {
       });
       cache.delete(k);
     }
-  for (const k of [...labelCache.keys()]) if (k.startsWith(id + '|')) labelCache.delete(k);
+  for (const k of [...labelCache.keys()])
+    if (k.startsWith(id + '|')) labelCache.delete(k);
 }
 export const builderNames = Object.keys(BUILDERS);

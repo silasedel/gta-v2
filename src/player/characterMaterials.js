@@ -7,7 +7,8 @@ function bbox(geometry) {
   return geometry.boundingBox;
 }
 
-const VERT_DECL = 'varying vec3 vBindPos;\nvarying vec3 vBindN;\nvarying vec4 vLimb;\n';
+const VERT_DECL =
+  'varying vec3 vBindPos;\nvarying vec3 vBindN;\nvarying vec4 vLimb;\n';
 // vLimb = (upper arm, forearm+hand, thigh, shin+foot) skin weights -> sleeve / trouser-length masks
 function injectVertex(shader) {
   shader.vertexShader =
@@ -57,7 +58,12 @@ export function limbIndices(skeleton) {
   };
 }
 const skinLin = (tone) =>
-  new THREE.Color().setRGB(0.8 * tone[0], 0.63 * tone[1], 0.55 * tone[2], THREE.SRGBColorSpace);
+  new THREE.Color().setRGB(
+    0.8 * tone[0],
+    0.63 * tone[1],
+    0.55 * tone[2],
+    THREE.SRGBColorSpace,
+  );
 
 // Top: outer shirt/jacket + inner layer, optional short sleeves / tank (arms painted as skin), pleats
 export function makeTopMaterial(src, geometry, o, limbs) {
@@ -81,8 +87,12 @@ export function makeTopMaterial(src, geometry, o, limbs) {
     uStripe: { value: o.stripe || 0 },
     uCuff: { value: o.cuff ? 1 : 0 },
     uSkinC: { value: skinLin(o.skin || [1, 1, 1]) },
-    uArmIdx: { value: limbs ? limbs.arm : new THREE.Vector4(-10, -10, -10, -10) },
-    uLegIdx: { value: limbs ? limbs.leg : new THREE.Vector4(-10, -10, -10, -10) },
+    uArmIdx: {
+      value: limbs ? limbs.arm : new THREE.Vector4(-10, -10, -10, -10),
+    },
+    uLegIdx: {
+      value: limbs ? limbs.leg : new THREE.Vector4(-10, -10, -10, -10),
+    },
   };
   m.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, m.userData.uniforms);
@@ -165,8 +175,12 @@ export function makeRecolorMaterial(src, geometry, o, limbs) {
     uShorts: { value: o.shorts || 0 },
     uSandal: { value: o.sandal || 0 },
     uSkinC: { value: skinLin(o.skin || [1, 1, 1]) },
-    uArmIdx: { value: limbs ? limbs.arm : new THREE.Vector4(-10, -10, -10, -10) },
-    uLegIdx: { value: limbs ? limbs.leg : new THREE.Vector4(-10, -10, -10, -10) },
+    uArmIdx: {
+      value: limbs ? limbs.arm : new THREE.Vector4(-10, -10, -10, -10),
+    },
+    uLegIdx: {
+      value: limbs ? limbs.leg : new THREE.Vector4(-10, -10, -10, -10),
+    },
   };
   m.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, m.userData.uniforms);
@@ -294,7 +308,14 @@ export function makeMichelleVariantMap(srcMap, vi) {
     [42, 52, 66],
     [220, 220, 220],
   ];
-  const HAIRC = [null, null, [90, 58, 35], [160, 124, 76], [60, 38, 25], [120, 70, 40]];
+  const HAIRC = [
+    null,
+    null,
+    [90, 58, 35],
+    [160, 124, 76],
+    [60, 38, 25],
+    [120, 70, 40],
+  ];
   const tgt = PANTS[Math.floor(rr() * PANTS.length)],
     top = TOPS[Math.floor(rr() * TOPS.length)];
   const skinK = [1, 1.3, 1.55, 0.78, 1.15, 1.75][Math.floor(rr() * 6)];
@@ -306,13 +327,26 @@ export function makeMichelleVariantMap(srcMap, vi) {
     const mx = Math.max(r, gg, b),
       mn = Math.min(r, gg, b);
     const sat = mx ? (mx - mn) / mx : 0;
-    if (sat > 0.45 && mx > 120 && r > b * 1.6 && gg > b * 1.4 && gg > r * 0.62) {
+    if (
+      sat > 0.45 &&
+      mx > 120 &&
+      r > b * 1.6 &&
+      gg > b * 1.4 &&
+      gg > r * 0.62
+    ) {
       // yellow trousers
       const v = mx / 235;
       p[i] = Math.min(255, tgt[0] * v);
       p[i + 1] = Math.min(255, tgt[1] * v);
       p[i + 2] = Math.min(255, tgt[2] * v);
-    } else if (r > gg && gg > b && sat > 0.22 && sat < 0.72 && mx < 215 && mx > 40) {
+    } else if (
+      r > gg &&
+      gg > b &&
+      sat > 0.22 &&
+      sat < 0.72 &&
+      mx < 215 &&
+      mx > 40
+    ) {
       // skin
       p[i] = Math.min(255, r * skinK);
       p[i + 1] = Math.min(255, gg * skinK * (skinK > 1 ? 0.97 : 1));

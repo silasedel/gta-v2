@@ -28,7 +28,10 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 1500 }, async (b) => {
   await b.eval(`(() => { game.hud.setPaused(true); return 1; })()`);
   await b.sleep(5000);
   await b.screenshot(`${OUT}/spawn_${TAG}_pause.jpg`);
-  console.log('warnings', b.logs.filter((l) => /\\[miami\\]/.test(l)).slice(0, 5));
+  console.log(
+    'warnings',
+    b.logs.filter((l) => /\\[miami\\]/.test(l)).slice(0, 5),
+  );
   console.log(
     'errors',
     b.errors

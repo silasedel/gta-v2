@@ -39,7 +39,12 @@ import { mixHex } from './nightclub.js';
 const VARIANTS = [
   {
     key: 'cuban',
-    names: ['Fonda Marisol', 'La Palma Criolla', 'Casa Ceiba', 'El Rincón de Tula'],
+    names: [
+      'Fonda Marisol',
+      'La Palma Criolla',
+      'Casa Ceiba',
+      'El Rincón de Tula',
+    ],
     floor: ['cubanTile', {}],
     ceil: { type: 'gyp', c: [236, 228, 210] },
     wall: {
@@ -70,7 +75,12 @@ const VARIANTS = [
   },
   {
     key: 'trattoria',
-    names: ['Osteria del Ponte', 'Trattoria Nonna Pia', 'Vicolo Verde', 'La Lanterna'],
+    names: [
+      'Osteria del Ponte',
+      'Trattoria Nonna Pia',
+      'Vicolo Verde',
+      'La Lanterna',
+    ],
     floor: ['wood', { c: [120, 80, 50] }],
     ceil: { type: 'gyp', c: [60, 40, 30] },
     wall: { surf: ['brick', { c: [150, 84, 60] }], base: '#2a1a10' },
@@ -96,7 +106,12 @@ const VARIANTS = [
   },
   {
     key: 'steak',
-    names: ['Embers & Oak', 'The Iron Fork', 'Prime Ledger', 'Cattle Baron Room'],
+    names: [
+      'Embers & Oak',
+      'The Iron Fork',
+      'Prime Ledger',
+      'Cattle Baron Room',
+    ],
     floor: ['carpet', { c: [70, 26, 24] }],
     ceil: { type: 'gyp', c: [30, 22, 18] },
     wall: { surf: ['walnut', { c: [60, 38, 24] }], base: '#140c08' },
@@ -122,7 +137,12 @@ const VARIANTS = [
   },
   {
     key: 'seafood',
-    names: ['Pelican Pier Fish House', 'Mangrove Fish Co.', 'Stone Crab Corner', 'The Salt Line'],
+    names: [
+      'Pelican Pier Fish House',
+      'Mangrove Fish Co.',
+      'Stone Crab Corner',
+      'The Salt Line',
+    ],
     floor: ['wood', { c: [190, 170, 140] }],
     ceil: { type: 'gyp', c: [230, 236, 236] },
     wall: { surf: ['woodPanel', { c: [226, 232, 230] }], base: '#2a4a6a' },
@@ -148,7 +168,12 @@ const VARIANTS = [
   },
   {
     key: 'noodle',
-    names: ['Red Lantern Noodle House', 'Jade Harbor', 'Golden Wok Room', 'Lucky Koi Kitchen'],
+    names: [
+      'Red Lantern Noodle House',
+      'Jade Harbor',
+      'Golden Wok Room',
+      'Lucky Koi Kitchen',
+    ],
     floor: ['stoneTile', { c: [40, 34, 32], c2: [90, 70, 64] }],
     ceil: { type: 'gyp', c: [26, 16, 14] },
     wall: {
@@ -228,7 +253,9 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
       return Math.min(room, 13 + (seed % 6));
     }, // r7: dining room + kitchen at real depth
     profile(base, { R, sf }) {
-      const v = /fast_food|food_court/.test(sf?.kind || '') ? VARIANTS[5] : VARIANTS[base.variant],
+      const v = /fast_food|food_court/.test(sf?.kind || '')
+          ? VARIANTS[5]
+          : VARIANTS[base.variant],
         pal = venuePalette({ ...v.pal });
       return {
         venueWear: true,
@@ -284,10 +311,26 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
         },
         ceil: { type: 'gyp' },
       });
-      P.door('dining', 'kitchen', { kind: 'swing', w: 1.0, at: p.flip ? 0.85 : 0.15, staff: true });
-      P.door('dining', 'kitchen', { kind: 'pass', w: 1.6, at: 0.55, sill: 1.05, h: 0.75 });
+      P.door('dining', 'kitchen', {
+        kind: 'swing',
+        w: 1.0,
+        at: p.flip ? 0.85 : 0.15,
+        staff: true,
+      });
+      P.door('dining', 'kitchen', {
+        kind: 'pass',
+        w: 1.6,
+        at: 0.55,
+        sill: 1.05,
+        h: 0.75,
+      });
       P.door('dining', 'wc', { kind: 'hinged', w: 0.85 });
-      P.door('kitchen', 'outside:back', { kind: 'hinged', w: 0.95, locked: true, sign: false });
+      P.door('kitchen', 'outside:back', {
+        kind: 'hinged',
+        w: 0.95,
+        locked: true,
+        sign: false,
+      });
       P.storefront({
         style: p.facade.style,
         door: { kind: 'double', w: P.doorW, x: P.doorX },
@@ -339,16 +382,38 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
         G.at(wx0, S.z0 + 0.5 + Lc / 2, ryW0, () => {
           G.boxB(M.surf('steel', { wear: 0.2 }), 0, 0, 0.3, Lc, 0.9, 0.6);
           ctx.solid(-Lc / 2, 0, 0, Lc / 2, 0.9, 0.6);
-          espressoMachine(ctx, -Lc / 2 + 0.6, 0.92, 0.3, 0, { accent: '#b01e24', groups: 1 });
+          espressoMachine(ctx, -Lc / 2 + 0.6, 0.92, 0.3, 0, {
+            accent: '#b01e24',
+            groups: 1,
+          });
           pastryCase(ctx, Lc / 2 - 0.7, 0.92, 0.3, 0, { w: 0.9 });
         });
-        menuBoard(ctx, wx0 - bs * 0.01, 2.2, S.z0 + 0.5 + Lc / 2, ryW0, Math.min(Lc, 2.6), 0.75, {
-          style: 'letter',
-          lines: [
-            ['Burgers', ['Classic 8.95', 'Bayou smash 10.50', 'Mushroom swiss 10.95']],
-            ['Diner', ['Two eggs any style 7.50', 'Cuban sandwich 9.75', 'Shake 5.95']],
-          ],
-        });
+        menuBoard(
+          ctx,
+          wx0 - bs * 0.01,
+          2.2,
+          S.z0 + 0.5 + Lc / 2,
+          ryW0,
+          Math.min(Lc, 2.6),
+          0.75,
+          {
+            style: 'letter',
+            lines: [
+              [
+                'Burgers',
+                ['Classic 8.95', 'Bayou smash 10.50', 'Mushroom swiss 10.95'],
+              ],
+              [
+                'Diner',
+                [
+                  'Two eggs any style 7.50',
+                  'Cuban sandwich 9.75',
+                  'Shake 5.95',
+                ],
+              ],
+            ],
+          },
+        );
       } else if (Lb > 1.5) {
         banquette(ctx, ox, (z0 + z1) / 2, ryO, {
           pal,
@@ -404,19 +469,33 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
       // ---- host stand by the door, counter with coffee + pastries (cuban), wine shelves (trattoria)
       const dX = P.doorX;
       if (!v.diner)
-        hostBar(ctx, clamp(dX + bs * 1.35, -W / 2 + 0.8, W / 2 - 0.8), S.z1 - 0.75, 0, {
-          l: 0.9,
-          h: 1.1,
-          pal,
-          dj: false,
-          glowC: v.light === 'dim' ? '#ffb070' : '#ffe6c0',
-          k: 0.45,
-        });
+        hostBar(
+          ctx,
+          clamp(dX + bs * 1.35, -W / 2 + 0.8, W / 2 - 0.8),
+          S.z1 - 0.75,
+          0,
+          {
+            l: 0.9,
+            h: 1.1,
+            pal,
+            dj: false,
+            glowC: v.light === 'dim' ? '#ffb070' : '#ffe6c0',
+            k: 0.45,
+          },
+        );
       const wx = (bs * W) / 2,
         ryW = bs < 0 ? Math.PI / 2 : -Math.PI / 2;
       if (v.counter && !v.diner) {
         G.at(wx + -bs * 0.0, S.z0 + 1.6, ryW, () => {
-          G.boxB(M.surf('woodPanel', { c: pal.wood }), 0, 0, 0.35, 2.2, 1.0, 0.6);
+          G.boxB(
+            M.surf('woodPanel', { c: pal.wood }),
+            0,
+            0,
+            0.35,
+            2.2,
+            1.0,
+            0.6,
+          );
           G.box(venueMats(ctx, pal).marble, 0, 1.02, 0.35, 2.3, 0.04, 0.66);
           ctx.solid(-1.1, 0, 0.05, 1.1, 1.0, 0.65);
         });
@@ -424,14 +503,23 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
           espressoMachine(ctx, -0.55, 1.04, 0.35, 0, { accent: '#b8322a' });
           pastryCase(ctx, 0.5, 1.04, 0.35, 0, { w: 1.0 });
         });
-        menuBoard(ctx, wx - bs * 0.01, 2.35, S.z0 + 1.6, ryW, 1.6, 0.8, { light: true });
+        menuBoard(ctx, wx - bs * 0.01, 2.35, S.z0 + 1.6, ryW, 1.6, 0.8, {
+          light: true,
+        });
       }
       if (v.wine) {
         const B = new BottleField(ctx);
         for (const y of [1.45, 1.9, 2.35]) {
-          wallShelf(ctx, wx - bs * 0.01, y, S.z0 + 1.2, ryW, 1.6, { c: pal.wood, bare: true });
+          wallShelf(ctx, wx - bs * 0.01, y, S.z0 + 1.2, ryW, 1.6, {
+            c: pal.wood,
+            bare: true,
+          });
           G.at(wx - bs * 0.01, S.z0 + 1.2, ryW, () =>
-            B.row(-0.75, 0.75, y + 0.015, 0.12, { fams: ['wine'], glow: 0.15, gap: 0.01 }),
+            B.row(-0.75, 0.75, y + 0.015, 0.12, {
+              fams: ['wine'],
+              glow: 0.15,
+              gap: 0.01,
+            }),
           );
         }
         B.build();
@@ -440,7 +528,10 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
       // ---- lighting and decor per identity
       if (v.fans)
         for (let z = S.z0 + 1.6; z < S.z1 - 0.8; z += 2.6)
-          ceilingFan(ctx, (midL + midR) / 2, ch, z, { c: pal.wood, metalC: '#c8c0b0' });
+          ceilingFan(ctx, (midL + midR) / 2, ch, z, {
+            c: pal.wood,
+            metalC: '#c8c0b0',
+          });
       if (v.pendants)
         for (let i = 0; i < nx; i++)
           for (let j = 0; j < nz; j++) {
@@ -473,7 +564,15 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
             const lan = M.flat('#c8201a', { rough: 0.9 });
             G.sphere(lan, tx, 1.9 + 0.12, tz, 0.215, { seg: 14, sy: 0.85 });
             for (const dy of [-0.16, 0.16])
-              G.cyl(M.flat('#1a1210', { rough: 0.6 }), tx, 2.02 + dy, tz, 0.11, 0.025, { seg: 12 });
+              G.cyl(
+                M.flat('#1a1210', { rough: 0.6 }),
+                tx,
+                2.02 + dy,
+                tz,
+                0.11,
+                0.025,
+                { seg: 12 },
+              );
             for (let k = 0; k < 6; k++)
               G.cyl(
                 M.flat('#7a1410', { rough: 0.8 }),
@@ -487,16 +586,27 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
           }
       if (v.light === 'dim' || v.key === 'steak') {
         for (let z = S.z0 + 1.1; z < S.z1 - 0.5; z += 1.6)
-          venueSconce(ctx, ox - bs * 0.004, 1.85, z, ryO, { pal, color: '#ffc070', k: 1.2, ch: 0 });
+          venueSconce(ctx, ox - bs * 0.004, 1.85, z, ryO, {
+            pal,
+            color: '#ffc070',
+            k: 1.2,
+            ch: 0,
+          });
       }
       if (!v.pendants && !v.lanterns)
         for (let i = 0; i <= nx; i++)
           for (let z = S.z0 + 1.2; z < S.z1 - 0.6; z += 2.0)
-            FIXTURES.can(ctx, midL + (i * (midR - midL)) / Math.max(1, nx), ch, z, {
-              lamp: v.lamp,
-              k: v.light === 'bright' ? 3.6 : 2.2,
-              cone: 0.6,
-            });
+            FIXTURES.can(
+              ctx,
+              midL + (i * (midR - midL)) / Math.max(1, nx),
+              ch,
+              z,
+              {
+                lamp: v.lamp,
+                k: v.light === 'bright' ? 3.6 : 2.2,
+                cone: 0.6,
+              },
+            );
       if (v.diner)
         for (let z = S.z0 + 1.0; z < S.z1 - 0.5; z += 1.8)
           FIXTURES.pendant(ctx, ox + bs * 0.95, ch, z, {
@@ -519,14 +629,27 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
           ],
           { aspect: 1.25 },
         );
-        artFrame(ctx, ox - bs * 0.004, 2.15, z0 + ((k + 0.5) * Lb) / 2, ryO, 0.6, 0.75, {
-          page: art,
-          frame: v.key === 'seafood' ? 'black' : 'gold',
-        });
+        artFrame(
+          ctx,
+          ox - bs * 0.004,
+          2.15,
+          z0 + ((k + 0.5) * Lb) / 2,
+          ryO,
+          0.6,
+          0.75,
+          {
+            page: art,
+            frame: v.key === 'seafood' ? 'black' : 'gold',
+          },
+        );
       }
       if (v.icon !== null)
         neonSign(ctx, 0, ch - 0.55, S.z0 + 0.03, 0, {
-          lines: [p.name.length > 18 ? p.name.split(' ').slice(0, 2).join(' ') : p.name],
+          lines: [
+            p.name.length > 18
+              ? p.name.split(' ').slice(0, 2).join(' ')
+              : p.name,
+          ],
           icon: v.icon || undefined,
           font: v.font,
           color: pal.accent,
@@ -544,11 +667,35 @@ if (!/[?&]noart\b/.test(globalThis.location?.search || ''))
           pot: 'stone',
         });
       // ---- kitchen: line along the back wall, pass dressing
-      G.boxB(M.surf('steel', { wear: 0.4 }), K.cx, 0, K.z0 + 0.4, K.w - 0.4, 0.9, 0.7);
-      G.box(M.flat('#202022', { rough: 0.6 }), K.cx, 2.0, K.z0 + 0.45, K.w - 0.3, 0.5, 0.8);
+      G.boxB(
+        M.surf('steel', { wear: 0.4 }),
+        K.cx,
+        0,
+        K.z0 + 0.4,
+        K.w - 0.4,
+        0.9,
+        0.7,
+      );
+      G.box(
+        M.flat('#202022', { rough: 0.6 }),
+        K.cx,
+        2.0,
+        K.z0 + 0.45,
+        K.w - 0.3,
+        0.5,
+        0.8,
+      );
       ctx.solid(K.x0 + 0.2, 0, K.z0, K.x1 - 0.2, 0.9, K.z0 + 0.75);
       const pass = P.doors.find((d) => d.kind === 'pass');
-      if (pass?.op) kitchenPass(ctx, pass.x, 1.05, pass.z, 0, Math.min(1.5, pass.op.b - pass.op.a));
+      if (pass?.op)
+        kitchenPass(
+          ctx,
+          pass.x,
+          1.05,
+          pass.z,
+          0,
+          Math.min(1.5, pass.op.b - pass.op.a),
+        );
       ctx.probe = {
         box: { x0: S.x0, x1: S.x1, z0: S.z0, z1: S.z1, y0: 0, y1: ch },
         at: { x: 0, y: 1.4, z: (S.z0 + S.z1) / 2 },

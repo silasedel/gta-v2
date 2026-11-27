@@ -13,7 +13,17 @@ function mulberry(seed) {
   };
 }
 
-function ridgeGeometry({ radius, depth, a0, a1, segs, rows, hMin, hMax, seed }) {
+function ridgeGeometry({
+  radius,
+  depth,
+  a0,
+  a1,
+  segs,
+  rows,
+  hMin,
+  hMax,
+  seed,
+}) {
   const rnd = mulberry(seed);
   const ph = Array.from({ length: 6 }, () => rnd() * 100);
   const height = (a, r) => {
@@ -27,7 +37,10 @@ function ridgeGeometry({ radius, depth, a0, a1, segs, rows, hMin, hMax, seed }) 
     h = Math.pow(Math.max(h, 0), 1.6);
     const edge = Math.min(1, (a - a0) / 0.25, (a1 - a) / 0.25); // taper ends
     const rr = Math.sin(Math.PI * r); // ridge profile across depth
-    return (hMin + (hMax - hMin) * h) * Math.max(edge, 0.05) * (0.25 + 0.75 * rr) - 30 * (1 - rr);
+    return (
+      (hMin + (hMax - hMin) * h) * Math.max(edge, 0.05) * (0.25 + 0.75 * rr) -
+      30 * (1 - rr)
+    );
   };
   const pos = [];
   for (let j = 0; j <= rows; j++) {
@@ -87,8 +100,14 @@ function windowTexture() {
 export function createDistant(scene) {
   const group = new THREE.Group();
   group.name = 'distant-scenery';
-  const mtnMat = new THREE.MeshLambertMaterial({ color: 0x3a4a3c, flatShading: true });
-  const farMat = new THREE.MeshLambertMaterial({ color: 0x4a5866, flatShading: true });
+  const mtnMat = new THREE.MeshLambertMaterial({
+    color: 0x3a4a3c,
+    flatShading: true,
+  });
+  const farMat = new THREE.MeshLambertMaterial({
+    color: 0x4a5866,
+    flatShading: true,
+  });
   // angles: 0 = +X (ocean). Ridges span west half (PI/2 .. 3PI/2) with some wrap toward north/south coast
   const near = new THREE.Mesh(
     ridgeGeometry({

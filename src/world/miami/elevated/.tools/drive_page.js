@@ -13,7 +13,9 @@
     const c = net.chains[cid],
       F = {},
       pts = [];
-    const mid = net.laneOffsets(c, c.n >> 1).filter((l) => (dir > 0 ? l.fwd : !l.fwd));
+    const mid = net
+      .laneOffsets(c, c.n >> 1)
+      .filter((l) => (dir > 0 ? l.fwd : !l.fwd));
     if (!mid.length) return null;
     const ln =
       laneSel === 'right'
@@ -55,7 +57,10 @@
         h2 = Math.atan2(c[0] - b[0], c[2] - b[2]);
       let d = h2 - h1;
       d = Math.atan2(Math.sin(d), Math.cos(d));
-      k = Math.max(k, Math.abs(d) / (Math.hypot(c[0] - b[0], c[2] - b[2]) || 1));
+      k = Math.max(
+        k,
+        Math.abs(d) / (Math.hypot(c[0] - b[0], c[2] - b[2]) || 1),
+      );
     }
     return k;
   }
@@ -85,7 +90,11 @@
     ap.idx = best;
     const Ld = Math.max(6, sp * 0.6);
     let k = best;
-    while (k < pts.length - 1 && Math.hypot(pts[k][0] - t.x, pts[k][2] - t.z) < Ld) k++;
+    while (
+      k < pts.length - 1 &&
+      Math.hypot(pts[k][0] - t.x, pts[k][2] - t.z) < Ld
+    )
+      k++;
     const tgt = pts[k],
       hd = car.heading,
       ax = tgt[0] - t.x,
@@ -107,7 +116,11 @@
       const off = t.y - hq - car.groundOff;
       ap.ema = ap.ema === undefined ? off : ap.ema + (off - ap.ema) * 0.15;
       if (ap.onDeck && sp > 3 && Math.abs(off - ap.ema) > 0.05)
-        ap.bumps.push([+t.x.toFixed(1), +t.z.toFixed(1), +(off - ap.ema).toFixed(3)]);
+        ap.bumps.push([
+          +t.x.toFixed(1),
+          +t.z.toFixed(1),
+          +(off - ap.ema).toFixed(3),
+        ]);
     }
   }
   function hook(dt) {
@@ -125,7 +138,8 @@
     window.__dprog = { stage: 'place' };
     const anchor = { x, z };
     g.city.registerAnchor(anchor, 160);
-    for (let i = 0; i < 600 && !g.city.collidersReadyAt(x, z); i++) await frame();
+    for (let i = 0; i < 600 && !g.city.collidersReadyAt(x, z); i++)
+      await frame();
     for (let i = 0; i < 30; i++) await frame();
     const pos = g.player.position.clone();
     pos.set(x, y + 0.1, z);
@@ -149,7 +163,12 @@
         car.setControls = (c) =>
           orig(
             run
-              ? { throttle: ctl.throttle, steer: ctl.steer, brake: ctl.brake, handbrake: false }
+              ? {
+                  throttle: ctl.throttle,
+                  steer: ctl.steer,
+                  brake: ctl.brake,
+                  handbrake: false,
+                }
               : c,
           );
       }
@@ -195,13 +214,16 @@
     let nfr = 0,
       ema = null,
       idx = 3,
-      tEnd = performance.now() + Math.max(60000, (R.len / (kmh / 3.6)) * 1000 * 4 + 30000),
+      tEnd =
+        performance.now() +
+        Math.max(60000, (R.len / (kmh / 3.6)) * 1000 * 4 + 30000),
       lastProg = performance.now(),
       prevOff = null,
       prevSpeed = 0;
     const world = g.world,
       chassis = [];
-    for (let k = 0; k < body.numColliders(); k++) chassis.push(body.collider(k));
+    for (let k = 0; k < body.numColliders(); k++)
+      chassis.push(body.collider(k));
     run = R;
     ap = { pts, idx: 3, kmh, wb, spec, bumps: res.bumps, onDeck: 0 };
     window.__dprog = { cid, kmh, t0: performance.now(), stage: 'run' };
@@ -296,62 +318,71 @@
           near = [];
         try {
           const q = body.rotation();
-          world.intersectionsWithShape(t, q, new R.Cuboid(1.6, 1.0, 3.2), (o) => {
-            let par = null,
-              ty = null,
-              grp = null,
-              tr = null;
-            try {
-              par = o.parent();
-              ty = par ? par.bodyType() : 'none';
-            } catch (e) {}
-            try {
-              grp = o.collisionGroups();
-            } catch (e) {}
-            try {
-              const u = o.translation();
-              tr = [+u.x.toFixed(1), +u.y.toFixed(1), +u.z.toFixed(1)];
-            } catch (e) {}
-            if (par === body) return true;
-            let nv = null,
-              bb = null;
-            try {
-              if (o.shapeType() === 6) {
-                const v = o.shape.vertices,
-                  ix = o.shape.indices;
-                nv = v.length / 3;
-                let mn = [1e9, 1e9, 1e9],
-                  mx = [-1e9, -1e9, -1e9],
-                  nt = 0;
-                for (let k = 0; k < ix.length; k += 3) {
-                  let cx = 0,
-                    cy = 0,
-                    cz = 0;
-                  for (let m = 0; m < 3; m++) {
-                    cx += v[ix[k + m] * 3] / 3;
-                    cy += v[ix[k + m] * 3 + 1] / 3;
-                    cz += v[ix[k + m] * 3 + 2] / 3;
+          world.intersectionsWithShape(
+            t,
+            q,
+            new R.Cuboid(1.6, 1.0, 3.2),
+            (o) => {
+              let par = null,
+                ty = null,
+                grp = null,
+                tr = null;
+              try {
+                par = o.parent();
+                ty = par ? par.bodyType() : 'none';
+              } catch (e) {}
+              try {
+                grp = o.collisionGroups();
+              } catch (e) {}
+              try {
+                const u = o.translation();
+                tr = [+u.x.toFixed(1), +u.y.toFixed(1), +u.z.toFixed(1)];
+              } catch (e) {}
+              if (par === body) return true;
+              let nv = null,
+                bb = null;
+              try {
+                if (o.shapeType() === 6) {
+                  const v = o.shape.vertices,
+                    ix = o.shape.indices;
+                  nv = v.length / 3;
+                  let mn = [1e9, 1e9, 1e9],
+                    mx = [-1e9, -1e9, -1e9],
+                    nt = 0;
+                  for (let k = 0; k < ix.length; k += 3) {
+                    let cx = 0,
+                      cy = 0,
+                      cz = 0;
+                    for (let m = 0; m < 3; m++) {
+                      cx += v[ix[k + m] * 3] / 3;
+                      cy += v[ix[k + m] * 3 + 1] / 3;
+                      cz += v[ix[k + m] * 3 + 2] / 3;
+                    }
+                    if (
+                      Math.abs(cx - t.x) < 3.5 &&
+                      Math.abs(cz - t.z) < 3.5 &&
+                      Math.abs(cy - t.y) < 1.5
+                    ) {
+                      nt++;
+                      for (let m = 0; m < 3; m++)
+                        for (let d = 0; d < 3; d++) {
+                          const u = v[ix[k + m] * 3 + d];
+                          mn[d] = Math.min(mn[d], u);
+                          mx[d] = Math.max(mx[d], u);
+                        }
+                    }
                   }
-                  if (
-                    Math.abs(cx - t.x) < 3.5 &&
-                    Math.abs(cz - t.z) < 3.5 &&
-                    Math.abs(cy - t.y) < 1.5
-                  ) {
-                    nt++;
-                    for (let m = 0; m < 3; m++)
-                      for (let d = 0; d < 3; d++) {
-                        const u = v[ix[k + m] * 3 + d];
-                        mn[d] = Math.min(mn[d], u);
-                        mx[d] = Math.max(mx[d], u);
-                      }
-                  }
+                  bb = [
+                    nt,
+                    mn.map((u) => +u.toFixed(2)),
+                    mx.map((u) => +u.toFixed(2)),
+                  ];
                 }
-                bb = [nt, mn.map((u) => +u.toFixed(2)), mx.map((u) => +u.toFixed(2))];
-              }
-            } catch (e) {}
-            near.push([o.shapeType(), ty, grp, tr, nv, bb, o.handle]);
-            return true;
-          });
+              } catch (e) {}
+              near.push([o.shapeType(), ty, grp, tr, nv, bb, o.handle]);
+              return true;
+            },
+          );
         } catch (e) {
           near.push(String(e).slice(0, 100));
         }
@@ -364,11 +395,15 @@
           lv: [lv2.x, lv2.y, lv2.z].map((u) => +u.toFixed(2)),
           av: [av.x, av.y, av.z].map((u) => +u.toFixed(2)),
           ctl: { ...ctl },
-          wheels: car.vc ? [0, 1, 2, 3].map((w) => car.vc.wheelIsInContact(w)) : null,
+          wheels: car.vc
+            ? [0, 1, 2, 3].map((w) => car.vc.wheelIsInContact(w))
+            : null,
           near,
           src: (() => {
             try {
-              return JSON.parse(JSON.stringify(g.city.colliderSourceAt(t.x, t.z, 4))).slice(0, 8);
+              return JSON.parse(
+                JSON.stringify(g.city.colliderSourceAt(t.x, t.z, 4)),
+              ).slice(0, 8);
             } catch (e) {
               return String(e).slice(0, 80);
             }
@@ -394,7 +429,13 @@
             cs.push([o.shapeType?.(), fx]);
           }
         }
-        res.hits.push(['decel', +t.x.toFixed(1), +t.z.toFixed(1), +t.y.toFixed(2), cs]);
+        res.hits.push([
+          'decel',
+          +t.x.toFixed(1),
+          +t.z.toFixed(1),
+          +t.y.toFixed(2),
+          cs,
+        ]);
       }
       prevSpeed = sp;
       {

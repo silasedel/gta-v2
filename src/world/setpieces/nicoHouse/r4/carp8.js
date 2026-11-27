@@ -9,8 +9,25 @@ export function carpentry(ctx, Fr, Bt, r) {
   const C = ctx.colors8,
     RL = ctx.rail8,
     WOOD = mat.wood();
-  const box = (m, sx, sy, sz, x, y, z, o = {}, rx = 0, ry = 0, rz = 0, Bb = B) =>
-    Bb.box(m, sx, sy, sz, M(x, y, z, rx, ry, rz), { bevel: 0.004, rand: r, ...o });
+  const box = (
+    m,
+    sx,
+    sy,
+    sz,
+    x,
+    y,
+    z,
+    o = {},
+    rx = 0,
+    ry = 0,
+    rz = 0,
+    Bb = B,
+  ) =>
+    Bb.box(m, sx, sy, sz, M(x, y, z, rx, ry, rz), {
+      bevel: 0.004,
+      rand: r,
+      ...o,
+    });
   const gray = (k = 1) => kit.vary(kit.mul(C.deck, k), r, 0.08);
   const F = ctx.F8,
     rise = F / 20,
@@ -46,8 +63,30 @@ export function carpentry(ctx, Fr, Bt, r) {
         t1 = (len * (i + 1)) / n - RL.post / 2 - 0.002,
         l = t1 - t0,
         [x, z] = at((t0 + t1) / 2);
-      box(WOOD, l, 0.09, 0.04, x, top - 0.1, z, { grain: 0, color: gray(0.92), wear: 0.6 }, 0, ry);
-      box(WOOD, l, 0.04, 0.09, x, y0 + 0.1, z, { grain: 0, color: gray(0.9), wear: 0.6 }, 0, ry);
+      box(
+        WOOD,
+        l,
+        0.09,
+        0.04,
+        x,
+        top - 0.1,
+        z,
+        { grain: 0, color: gray(0.92), wear: 0.6 },
+        0,
+        ry,
+      );
+      box(
+        WOOD,
+        l,
+        0.04,
+        0.09,
+        x,
+        y0 + 0.1,
+        z,
+        { grain: 0, color: gray(0.9), wear: 0.6 },
+        0,
+        ry,
+      );
       const nb = Math.max(1, Math.floor(l / RL.oc)),
         sp = l / (nb + 1),
         bh = top - 0.145 - (y0 + 0.12);
@@ -61,7 +100,12 @@ export function carpentry(ctx, Fr, Bt, r) {
           bxx,
           y0 + 0.12 + bh / 2 + 0.001,
           bzz,
-          { grain: 1, color: gray(0.86 + r() * 0.2), wear: 0.55 + r() * 0.3, bevel: 0.005 },
+          {
+            grain: 1,
+            color: gray(0.86 + r() * 0.2),
+            wear: 0.55 + r() * 0.3,
+            bevel: 0.005,
+          },
           0,
           ry,
         );
@@ -83,7 +127,10 @@ export function carpentry(ctx, Fr, Bt, r) {
         ry,
       );
     }
-    Fr.col.box((ax + bx) / 2, y0 + 0.6, (az + bz) / 2, len, 1.2, 0.12, { ry, tag: 'rail' });
+    Fr.col.box((ax + bx) / 2, y0 + 0.6, (az + bz) / 2, len, 1.2, 0.12, {
+      ry,
+      tag: 'rail',
+    });
   };
   // flight: n treads going down along dir from the head edge (x, z at the nosing line of the head, y0 = the head's surface); risers of
   // `rr`, treads of `rn`; closed 2x12 stringers both sides; a newel at the head (o.headNewels) and at the foot of each side, the
@@ -118,7 +165,12 @@ export function carpentry(ctx, Fr, Bt, r) {
           p[0],
           p[1],
           p[2],
-          { grain: 2, color: gray(0.82 + r() * 0.26), wear: 0.5 + r() * 0.4, bevel: 0.006 },
+          {
+            grain: 2,
+            color: gray(0.82 + r() * 0.26),
+            wear: 0.5 + r() * 0.4,
+            bevel: 0.006,
+          },
           0,
           ry,
         );
@@ -214,7 +266,10 @@ export function carpentry(ctx, Fr, Bt, r) {
         );
         return p;
       };
-      if (o.headNewels === true || (Array.isArray(o.headNewels) && o.headNewels.includes(sd)))
+      if (
+        o.headNewels === true ||
+        (Array.isArray(o.headNewels) && o.headNewels.includes(sd))
+      )
         newel(tHead, o.headBase ?? Y - 0.3, Y + 1.02 - (o.headBase ?? Y - 0.3));
       const fb = o.footBase ?? yFoot;
       newel(tFoot, fb, yFoot + 1.02 - fb);
@@ -222,10 +277,20 @@ export function carpentry(ctx, Fr, Bt, r) {
         tb = tFoot - 0.06;
       const c0 = at(ta, railTop(ta) + 0.02, s),
         c1 = at(tb, railTop(tb) + 0.02, s);
-      B.strut(WOOD, c0, c1, 0.14, 0.04, { color: gray(0.96), wear: 0.6, bevel: 0.007, rand: r });
+      B.strut(WOOD, c0, c1, 0.14, 0.04, {
+        color: gray(0.96),
+        wear: 0.6,
+        bevel: 0.007,
+        rand: r,
+      });
       const s0 = at(ta, railTop(ta) - 0.06, s),
         s1 = at(tb, railTop(tb) - 0.06, s);
-      B.strut(WOOD, s0, s1, 0.045, 0.085, { color: gray(0.9), wear: 0.6, bevel: 0.005, rand: r });
+      B.strut(WOOD, s0, s1, 0.045, 0.085, {
+        color: gray(0.9),
+        wear: 0.6,
+        bevel: 0.005,
+        rand: r,
+      });
       for (let t = ta + 0.09; t < tb - 0.05; t += 0.135) {
         const yb = Y + 0.04 - t * slope,
           yt = railTop(t) - 0.1;
@@ -329,7 +394,9 @@ export function carpentry(ctx, Fr, Bt, r) {
       Fr.col.boxQ(
         [x + (dx * len) / 2, yc, z + (dz * len) / 2],
         [Math.hypot(len, yB - yA) / 2, Hc / 2, 0.04],
-        new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, tilt, 'YXZ')),
+        new THREE.Quaternion().setFromEuler(
+          new THREE.Euler(0, ry, tilt, 'YXZ'),
+        ),
         { tag: 'lattice' },
       );
     }

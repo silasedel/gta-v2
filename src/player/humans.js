@@ -143,12 +143,18 @@ export function makeGarmentMat(kind, color, pattern = 0, color2 = 0xffffff) {
     name: 'garment_' + kind,
     side: THREE.FrontSide,
   });
-  m.userData.g = { pat: { value: pattern }, c2: { value: new THREE.Color(color2) } };
+  m.userData.g = {
+    pat: { value: pattern },
+    c2: { value: new THREE.Color(color2) },
+  };
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uPat = m.userData.g.pat;
     sh.uniforms.uC2 = m.userData.g.c2;
     sh.vertexShader = sh.vertexShader
-      .replace('#include <uv_pars_vertex>', '#include <uv_pars_vertex>\nvarying vec2 vGUv;')
+      .replace(
+        '#include <uv_pars_vertex>',
+        '#include <uv_pars_vertex>\nvarying vec2 vGUv;',
+      )
       .replace('#include <uv_vertex>', '#include <uv_vertex>\n vGUv = uv;');
     sh.fragmentShader =
       'uniform float uPat; uniform vec3 uC2; varying vec2 vGUv;\n' +

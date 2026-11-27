@@ -60,9 +60,18 @@ export function createAirFx(scene) {
     a0 = new Float32Array(N),
     shade = new Float32Array(N);
   const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage));
-  geo.setAttribute('aCol', new THREE.BufferAttribute(col, 4).setUsage(THREE.DynamicDrawUsage));
-  geo.setAttribute('aSize', new THREE.BufferAttribute(size, 1).setUsage(THREE.DynamicDrawUsage));
+  geo.setAttribute(
+    'position',
+    new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage),
+  );
+  geo.setAttribute(
+    'aCol',
+    new THREE.BufferAttribute(col, 4).setUsage(THREE.DynamicDrawUsage),
+  );
+  geo.setAttribute(
+    'aSize',
+    new THREE.BufferAttribute(size, 1).setUsage(THREE.DynamicDrawUsage),
+  );
   geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e7);
   const pts = new THREE.Points(
     geo,
@@ -108,8 +117,14 @@ export function createAirFx(scene) {
       idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
     }
     g.setIndex(idx);
-    g.setAttribute('position', new THREE.BufferAttribute(P, 3).setUsage(THREE.DynamicDrawUsage));
-    g.setAttribute('aA', new THREE.BufferAttribute(A, 1).setUsage(THREE.DynamicDrawUsage));
+    g.setAttribute(
+      'position',
+      new THREE.BufferAttribute(P, 3).setUsage(THREE.DynamicDrawUsage),
+    );
+    g.setAttribute(
+      'aA',
+      new THREE.BufferAttribute(A, 1).setUsage(THREE.DynamicDrawUsage),
+    );
     g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e7);
     const mat = new THREE.ShaderMaterial({
       transparent: true,
@@ -117,7 +132,8 @@ export function createAirFx(scene) {
       side: THREE.DoubleSide,
       vertexShader:
         'attribute float aA; varying float vA; void main() { vA = aA; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-      fragmentShader: 'varying float vA; void main() { gl_FragColor = vec4(0.97, 0.98, 1.0, vA); }',
+      fragmentShader:
+        'varying float vA; void main() { gl_FragColor = vec4(0.97, 0.98, 1.0, vA); }',
     });
     const mesh = new THREE.Mesh(g, mat);
     mesh.frustumCulled = false;
@@ -125,7 +141,8 @@ export function createAirFx(scene) {
     mesh.name = 'air-trail';
     scene.add(mesh);
     const T = { mesh, P, A, pts: [], acc: 0 };
-    for (let i = 0; i < TRAIL_N; i++) T.pts.push({ x: 0, y: 0, z: 0, t: -99, s: 0 });
+    for (let i = 0; i < TRAIL_N; i++)
+      T.pts.push({ x: 0, y: 0, z: 0, t: -99, s: 0 });
     T.n = 0;
     trails.push(T);
     return T;
@@ -154,7 +171,11 @@ export function createAirFx(scene) {
       const ageS = t - a.t;
       _dir.set(c0.x - b.x, c0.y - b.y, c0.z - b.z);
       if (_dir.lengthSq() < 1e-6) _dir.set(0, 0, 1);
-      _toCam.set(cam.position.x - a.x, cam.position.y - a.y, cam.position.z - a.z);
+      _toCam.set(
+        cam.position.x - a.x,
+        cam.position.y - a.y,
+        cam.position.z - a.z,
+      );
       _side.crossVectors(_dir, _toCam);
       const sl = _side.length() || 1;
       const w = 0.07 + Math.min(ageS, 3) * 0.16;
@@ -214,7 +235,16 @@ export function createAirFx(scene) {
             1.2 + Math.random() * 3.2 * strength,
             -vel.z * 0.25 + (Math.random() - 0.5) * 2.5,
           );
-          emit(1, p, _v, 0.9 + Math.random() * 0.6, 0.3, 1.4 + strength * 1.6, 0.55, 0.96);
+          emit(
+            1,
+            p,
+            _v,
+            0.9 + Math.random() * 0.6,
+            0.3,
+            1.4 + strength * 1.6,
+            0.55,
+            0.96,
+          );
         }
         n -= 1;
       }

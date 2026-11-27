@@ -9,7 +9,12 @@ import fs from 'node:fs';
 import { withBrowser, GAME_READY } from './browser.mjs';
 import { startServer } from '../../server/server.js';
 import { NetClient } from '../../src/net/clientCore.js';
-import { SEAT_NONE, F_IN_VEHICLE, F_GROUNDED, weaponIndex } from '../../src/net/protocol.js';
+import {
+  SEAT_NONE,
+  F_IN_VEHICLE,
+  F_GROUNDED,
+  weaponIndex,
+} from '../../src/net/protocol.js';
 
 const OUT = process.argv.includes('--out')
   ? process.argv[process.argv.indexOf('--out') + 1]
@@ -32,12 +37,21 @@ async function freePort(from = 5320) {
 }
 
 const port = await freePort();
-const srv = startServer({ port, host: '127.0.0.1', log: (m) => console.log(m) });
+const srv = startServer({
+  port,
+  host: '127.0.0.1',
+  log: (m) => console.log(m),
+});
 const link = { lag: 100, jitter: 30, loss: 0.02 };
 const bots = [];
 for (let i = 0; i < 2; i++) {
   const c = new NetClient({ url: `ws://127.0.0.1:${port}`, link });
-  await c.connect({ name: i ? 'Marisol' : 'Dex', room: 'BEACH', outfit: [], body: {} });
+  await c.connect({
+    name: i ? 'Marisol' : 'Dex',
+    room: 'BEACH',
+    outfit: [],
+    body: {},
+  });
   bots.push(c);
 }
 let anchor = null;
@@ -113,21 +127,23 @@ const sendTimer = setInterval(() => {
 
 const report = {};
 try {
-  await withBrowser({ width: 1280, height: 720, maxSeconds: 300 }, async (b) => {
-    const url = `http://127.0.0.1:5200/?mute&mp=ws://127.0.0.1:${port}&room=BEACH&name=Nico&mpLag=100&mpJitter=30&mpLoss=2`;
-    await b.goto(url);
-    await b.waitFor(GAME_READY + ' && game.net', 200);
-    await b.eval(
-      `document.getElementById('title')?.remove(); game.ui.title = false; game.timeOfDay = 10; 1`,
-    );
-    const p = await b.eval(
-      `({ x: game.player.position.x, y: game.player.position.y, z: game.player.position.z, yaw: game.cameraYaw })`,
-    );
-    anchor = p;
-    report.anchor = p;
-    await sleep(6000);
-    // per-frame avatar motion inside the page for 4 s
-    const motion = await b.eval(`new Promise((res) => {
+  await withBrowser(
+    { width: 1280, height: 720, maxSeconds: 300 },
+    async (b) => {
+      const url = `http://127.0.0.1:5200/?mute&mp=ws://127.0.0.1:${port}&room=BEACH&name=Nico&mpLag=100&mpJitter=30&mpLoss=2`;
+      await b.goto(url);
+      await b.waitFor(GAME_READY + ' && game.net', 200);
+      await b.eval(
+        `document.getElementById('title')?.remove(); game.ui.title = false; game.timeOfDay = 10; 1`,
+      );
+      const p = await b.eval(
+        `({ x: game.player.position.x, y: game.player.position.y, z: game.player.position.z, yaw: game.cameraYaw })`,
+      );
+      anchor = p;
+      report.anchor = p;
+      await sleep(6000);
+      // per-frame avatar motion inside the page for 4 s
+      const motion = await b.eval(`new Promise((res) => {
       const out = {};
       let last = performance.now();
       const t0 = last;
@@ -169,25 +185,28 @@ try {
       };
       requestAnimationFrame(step);
     })`);
-    report.motion = motion;
-    for (let i = 0; i < 4; i++) {
-      await b.screenshot(`${OUT}/ingame_${i}.png`);
-      await sleep(700);
-    }
-    report.page = await b.eval(
-      `({ stats: game.net.stats(), fps: game.perf?.fps, tod: game.timeOfDay, weather: game.weather })`,
-    );
-    // what the bots see of the browser player
-    const me = srv.rooms.get('BEACH').players.find((x) => x && x.name === 'Nico');
-    const r = bots[0].remotes.get(me.id);
-    const v = {};
-    bots[0].sample(r, bots[0].advance(0), v);
-    report.botSeesBrowser = {
-      server: [me.st.x, me.st.z].map((x) => +x.toFixed(2)),
-      bot: [v.x, v.z].map((x) => +x.toFixed(2)),
-    };
-    report.errors = [...new Set(b.errors)].slice(0, 15);
-  });
+      report.motion = motion;
+      for (let i = 0; i < 4; i++) {
+        await b.screenshot(`${OUT}/ingame_${i}.png`);
+        await sleep(700);
+      }
+      report.page = await b.eval(
+        `({ stats: game.net.stats(), fps: game.perf?.fps, tod: game.timeOfDay, weather: game.weather })`,
+      );
+      // what the bots see of the browser player
+      const me = srv.rooms
+        .get('BEACH')
+        .players.find((x) => x && x.name === 'Nico');
+      const r = bots[0].remotes.get(me.id);
+      const v = {};
+      bots[0].sample(r, bots[0].advance(0), v);
+      report.botSeesBrowser = {
+        server: [me.st.x, me.st.z].map((x) => +x.toFixed(2)),
+        bot: [v.x, v.z].map((x) => +x.toFixed(2)),
+      };
+      report.errors = [...new Set(b.errors)].slice(0, 15);
+    },
+  );
 } finally {
   clearInterval(sendTimer);
   for (const c of bots) {

@@ -6,7 +6,14 @@ import { CELL, BARK, barkU } from './textures.js';
 import { branch, cluster, groundCard, cellRect } from './plantkit.js';
 
 const V3 = THREE.Vector3;
-export const TREE_KINDS = ['liveoak', 'gumbo', 'slashpine', 'cypress', 'mangrove', 'poinciana'];
+export const TREE_KINDS = [
+  'liveoak',
+  'gumbo',
+  'slashpine',
+  'cypress',
+  'mangrove',
+  'poinciana',
+];
 
 // hanging Spanish moss: vertical strips under a limb point
 function moss(gb, R, p, len) {
@@ -25,7 +32,14 @@ function moss(gb, R, p, len) {
       [1, 1, 1],
       [p.y, 0.1, a],
     );
-    gb.leaf.vert(p.clone().addScaledVector(ax, w / 2), n, uvr[2], uvr[3], [1, 1, 1], [p.y, 0.1, a]);
+    gb.leaf.vert(
+      p.clone().addScaledVector(ax, w / 2),
+      n,
+      uvr[2],
+      uvr[3],
+      [1, 1, 1],
+      [p.y, 0.1, a],
+    );
     gb.leaf.vert(
       p
         .clone()
@@ -291,7 +305,17 @@ export function buildTree(opts = {}) {
       barkRep: 1.4,
       flare: 0.25,
     };
-    const top = branch(gb, R, new V3(), new V3(lean, 1, lean * 0.5), H, 0.3 * sz, 0, P, lod);
+    const top = branch(
+      gb,
+      R,
+      new V3(),
+      new V3(lean, 1, lean * 0.5),
+      H,
+      0.3 * sz,
+      0,
+      P,
+      lod,
+    );
     // branches only in the upper third, short, upturned, with needle tufts at the tips
     const nb = lod ? 8 : 14 + ((R() * 6) | 0);
     for (let k = 0; k < nb; k++) {
@@ -380,7 +404,9 @@ export function buildTree(opts = {}) {
       cluster(
         gb,
         R,
-        ctop.clone().add(new V3((R() - 0.5) * 0.8, -k * 0.7, (R() - 0.5) * 0.8)),
+        ctop
+          .clone()
+          .add(new V3((R() - 0.5) * 0.8, -k * 0.7, (R() - 0.5) * 0.8)),
         1.4,
         CELL.cypress,
         ctr,
@@ -394,7 +420,10 @@ export function buildTree(opts = {}) {
     for (let k = 0; k < nb; k++) {
       const t = 0.4 + 0.58 * (k / nb),
         a = k * 2.4 + R(),
-        len = (flatTop ? 3.2 - t * 1.2 : 3.4 * (1 - t) + 0.8) * (0.7 + R() * 0.5) * sz;
+        len =
+          (flatTop ? 3.2 - t * 1.2 : 3.4 * (1 - t) + 0.8) *
+          (0.7 + R() * 0.5) *
+          sz;
       branch(
         gb,
         R,
@@ -554,7 +583,11 @@ export function buildTree(opts = {}) {
           p = new V3(Math.cos(a) * r, tH + base.y - 0.3, Math.sin(a) * r); // drop roots
         tube(
           gb.bark,
-          [p, p.clone().add(new V3(0.05, -p.y * 0.5, 0.03)), new V3(p.x + 0.1, -0.1, p.z)],
+          [
+            p,
+            p.clone().add(new V3(0.05, -p.y * 0.5, 0.03)),
+            new V3(p.x + 0.1, -0.1, p.z),
+          ],
           4,
           () => 0.028 * sz,
           (i, j) => [barkU(BARK.tree, j / 4), i * 0.5],

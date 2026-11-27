@@ -150,10 +150,18 @@ export function buildJunction(G, n, opts = {}) {
     });
     for (const f of fr) {
       if (f.s >= sMax) break;
-      out.push({ s: f.s, x: f.x + f.nx * side * off, z: f.z + f.nz * side * off });
+      out.push({
+        s: f.s,
+        x: f.x + f.nx * side * off,
+        z: f.z + f.nz * side * off,
+      });
     }
     const q = sampleFrame(fr, sMax);
-    out.push({ s: sMax, x: q.x + q.nx * side * off, z: q.z + q.nz * side * off });
+    out.push({
+      s: sMax,
+      x: q.x + q.nx * side * off,
+      z: q.z + q.nz * side * off,
+    });
     return out;
   };
   const at = (L, s, side, off) => {
@@ -219,7 +227,10 @@ export function buildJunction(G, n, opts = {}) {
     let R = cornerRadius(a, b),
       hit = null;
     for (let k = 0; k < 5 && R > 0.8; k++, R *= 0.6) {
-      const m = meet(edgeLine(a, 1, a.hw + R, maxA), edgeLine(b, -1, b.hw + R, maxB));
+      const m = meet(
+        edgeLine(a, 1, a.hw + R, maxA),
+        edgeLine(b, -1, b.hw + R, maxB),
+      );
       if (m) {
         hit = m;
         break;
@@ -234,7 +245,14 @@ export function buildJunction(G, n, opts = {}) {
       if (sharp && sharp.sa >= 0 && sharp.sb >= 0) {
         a.tB = Math.max(a.tB, sharp.sa);
         b.tA = Math.max(b.tA, sharp.sb);
-        corners.push({ i, j, kind: 'gore', arc: [[sharp.x, sharp.z]], sa: sharp.sa, sb: sharp.sb });
+        corners.push({
+          i,
+          j,
+          kind: 'gore',
+          arc: [[sharp.x, sharp.z]],
+          sa: sharp.sa,
+          sb: sharp.sb,
+        });
       } else {
         a.tB = Math.max(a.tB, maxA);
         b.tA = Math.max(b.tA, maxB);
@@ -263,7 +281,8 @@ export function buildJunction(G, n, opts = {}) {
             dxb = Tb[0] - tb[0],
             dzb = Tb[1] - tb[1],
             den = cross(dxa, dza, dxb, dzb);
-          if (Math.abs(den) < 1e-9) return [(Ta[0] + Tb[0]) / 2, (Ta[1] + Tb[1]) / 2];
+          if (Math.abs(den) < 1e-9)
+            return [(Ta[0] + Tb[0]) / 2, (Ta[1] + Tb[1]) / 2];
           const t = cross(Tb[0] - Ta[0], Tb[1] - Ta[1], dxb, dzb) / den;
           return [Ta[0] + dxa * t, Ta[1] + dza * t];
         })();
@@ -317,7 +336,8 @@ export function buildJunction(G, n, opts = {}) {
     for (const p of along(L, 1, L.D + lap, c.sa)) poly.push(p);
     if (c.kind === 'line' || c.kind === 'reflex') poly.push(at(L, 0, 1, L.hw));
     for (const p of c.arc) poly.push(p);
-    if (c.kind === 'line' || c.kind === 'reflex') poly.push(at(nx, 0, -1, nx.hw));
+    if (c.kind === 'line' || c.kind === 'reflex')
+      poly.push(at(nx, 0, -1, nx.hw));
     for (const p of along(nx, -1, c.sb, nx.D + lap)) poly.push(p);
   }
   // drop near-duplicate points (degenerate triangles break the triangulator)
@@ -328,7 +348,10 @@ export function buildJunction(G, n, opts = {}) {
   }
   if (
     out.length > 2 &&
-    Math.hypot(out[0][0] - out[out.length - 1][0], out[0][1] - out[out.length - 1][1]) < 0.02
+    Math.hypot(
+      out[0][0] - out[out.length - 1][0],
+      out[0][1] - out[out.length - 1][1],
+    ) < 0.02
   )
     out.pop();
   return { node: n, legs, corners, poly: out };
@@ -464,7 +487,8 @@ export function subtractConvex(piece, C, bb) {
       ex = b[0] - a[0],
       ez = b[1] - a[1];
     const outside = clipHalf(rem, a[0], a[1], ex, ez, -1, 2);
-    if (outside && Math.abs(area2(outside.p)) > 1e-4) out.push(refineCut(outside, a, ex, ez));
+    if (outside && Math.abs(area2(outside.p)) > 1e-4)
+      out.push(refineCut(outside, a, ex, ez));
     rem = clipHalf(rem, a[0], a[1], ex, ez, 1, false);
   }
   return out;

@@ -35,12 +35,18 @@ async function fetchSidecar(url) {
       if (!buf || buf.byteLength < 8) return null;
       const dv = new DataView(buf);
       if (
-        String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3)) !==
-        'SLOD'
+        String.fromCharCode(
+          dv.getUint8(0),
+          dv.getUint8(1),
+          dv.getUint8(2),
+          dv.getUint8(3),
+        ) !== 'SLOD'
       )
         return null;
       const jl = dv.getUint32(4, true);
-      const meta = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 8, jl)));
+      const meta = JSON.parse(
+        new TextDecoder().decode(new Uint8Array(buf, 8, jl)),
+      );
       return { meta, bin: buf.slice(8 + jl) };
     })
     .catch(() => null);
@@ -65,15 +71,23 @@ export async function loadLodChain(url, gltf) {
     const prim = byKey.get(a.meshes + ':' + (a.primitives ?? 0));
     if (!prim || !prim.levels.length) return;
     const pos = o.geometry.attributes.position;
-    if (!pos || pos.count !== prim.nv || posHash(pos.array, pos.count) !== prim.h) {
+    if (
+      !pos ||
+      pos.count !== prim.nv ||
+      posHash(pos.array, pos.count) !== prim.h
+    ) {
       rejected++;
       return;
     }
     const list = [{ geometry: o.geometry, err: 0 }];
     for (const l of prim.levels) {
-      const arr = l.w === 2 ? new Uint16Array(sc.bin, l.o, l.n) : new Uint32Array(sc.bin, l.o, l.n);
+      const arr =
+        l.w === 2
+          ? new Uint16Array(sc.bin, l.o, l.n)
+          : new Uint32Array(sc.bin, l.o, l.n);
       const g = new THREE.BufferGeometry();
-      for (const k in o.geometry.attributes) g.setAttribute(k, o.geometry.attributes[k]);
+      for (const k in o.geometry.attributes)
+        g.setAttribute(k, o.geometry.attributes[k]);
       g.morphAttributes = o.geometry.morphAttributes;
       g.setIndex(new THREE.BufferAttribute(arr, 1));
       g.boundingBox = o.geometry.boundingBox;
@@ -94,11 +108,19 @@ export async function loadLodChain(url, gltf) {
 }
 
 // distance (m) beyond which a level with geometric error err (model units) x world scale stays under errPx pixels
-export function switchDistance(err, scale = 1, { errPx = 1, pxPerRad = 1000, bias = 1 } = {}) {
+export function switchDistance(
+  err,
+  scale = 1,
+  { errPx = 1, pxPerRad = 1000, bias = 1 } = {},
+) {
   return (err * scale * pxPerRad) / Math.max(0.1, errPx * bias);
 }
 
-export function makeScreenLod(mesh, chain, { errPx = 1, pxPerRad = 1000, hysteresis = 0.1 } = {}) {
+export function makeScreenLod(
+  mesh,
+  chain,
+  { errPx = 1, pxPerRad = 1000, hysteresis = 0.1 } = {},
+) {
   const lv = chain?.levelsFor(mesh);
   if (!lv || lv.length < 2) return null;
   const s = mesh.getWorldScale(new THREE.Vector3());
@@ -112,7 +134,11 @@ export function makeScreenLod(mesh, chain, { errPx = 1, pxPerRad = 1000, hystere
       m.receiveShadow = mesh.receiveShadow;
       m.name = mesh.name + ':L' + i;
     }
-    lod.addLevel(m, i === 0 ? 0 : switchDistance(l.err, scale, { errPx, pxPerRad }), hysteresis);
+    lod.addLevel(
+      m,
+      i === 0 ? 0 : switchDistance(l.err, scale, { errPx, pxPerRad }),
+      hysteresis,
+    );
   });
   return lod;
 }

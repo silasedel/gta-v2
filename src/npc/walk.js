@@ -20,9 +20,12 @@ export function laneBase(e, lane) {
     sw = e.sidewalk || 0;
   if (SOFT_PATH.test(e.kind || ''))
     return Math.max(0, lane - 0.5) * Math.max(0.3, (e.width || 2) - 0.8); // on the path itself
-  return sw > 0.5 ? hw + 0.45 + lane * Math.max(0.3, sw - 0.9) : hw + 0.5 + lane * 1.0; // sidewalk, or the road edge
+  return sw > 0.5
+    ? hw + 0.45 + lane * Math.max(0.3, sw - 0.9)
+    : hw + 0.5 + lane * 1.0; // sidewalk, or the road edge
 }
-export const crossable = (e) => !NO_CROSS.test(e.kind || '') && (e.speedKmh || 40) < 75;
+export const crossable = (e) =>
+  !NO_CROSS.test(e.kind || '') && (e.speedKmh || 40) < 75;
 
 // unit direction of an edge leaving a node (from the polyline's first / last segment)
 function outDir(e, node, o) {
@@ -55,7 +58,16 @@ function outDir(e, node, o) {
  * Returns { pts: [{ x, z, cross }], sigmaB, sB (m along B from the node where the walker joins B's sidewalk), crossings }
  * or null when B cannot be reached without crossing a road that must not be crossed.
  */
-export function cornerRoute(node, A, sigmaA, offA, B, all, lane, wantOther = false) {
+export function cornerRoute(
+  node,
+  A,
+  sigmaA,
+  offA,
+  B,
+  all,
+  lane,
+  wantOther = false,
+) {
   const m = all.length;
   if (m < 2) return null;
   const dirs = all.map((e) => {
@@ -98,7 +110,10 @@ export function cornerRoute(node, A, sigmaA, offA, B, all, lane, wantOther = fal
       rz = n2z * d2.off - n1z * d1.off;
     let a = (rx * d2.uz - rz * d2.ux) / den;
     a = Math.max(-16, Math.min(16, a));
-    return { x: N.x + n1x * d1.off + d1.ux * a, z: N.z + n1z * d1.off + d1.uz * a };
+    return {
+      x: N.x + n1x * d1.off + d1.ux * a,
+      z: N.z + n1z * d1.off + d1.uz * a,
+    };
   };
   const ci = sigmaA > 0 ? ia : ia - 1;
   const opts = [];
@@ -131,7 +146,8 @@ export function cornerRoute(node, A, sigmaA, offA, B, all, lane, wantOther = fal
   let ch = opts[0];
   if (wantOther) {
     const o = opts.find(
-      (p) => p.sigmaB !== ch.sigmaB && p.crossings <= Math.max(1, ch.crossings + 1),
+      (p) =>
+        p.sigmaB !== ch.sigmaB && p.crossings <= Math.max(1, ch.crossings + 1),
     );
     if (o) ch = o;
   }
@@ -158,7 +174,10 @@ export function cornerSetback(node, A, all) {
     const o = outDir(e, node, {});
     const sin = Math.abs(a.ux * o.uz - a.uz * o.ux);
     if (sin < 0.3) continue; // the same street continuing: no corner to round
-    sb = Math.max(sb, (SOFT_PATH.test(e.kind || '') ? 0.6 : hwOf(e) + 0.6) / Math.max(sin, 0.5));
+    sb = Math.max(
+      sb,
+      (SOFT_PATH.test(e.kind || '') ? 0.6 : hwOf(e) + 0.6) / Math.max(sin, 0.5),
+    );
   }
   return Math.min(sb, 16);
 }
@@ -170,24 +189,36 @@ export function cornerSetback(node, A, all) {
  * would put the walker inside somebody }. Nothing is moved here.
  */
 export function createSpace(cell = 1.6) {
+  // cells live across frames (Nov 20 r3 pooling): clear() starts a new generation instead of emptying the Map, so a
+  // frame re-fills the same cell arrays without rebuilding the Map's table; a cell from an older generation counts as
+  // empty. The Map is really cleared only when it has collected many stale cells.
   const cells = new Map();
-  const pool = [];
-  let used = 0;
-  const key = (x, z) => (Math.floor(x / cell) * 73856093) ^ (Math.floor(z / cell) * 19349663);
+  let gen = 1;
+  // cell hash kept to 30 bits (Nov 20 r3): a full int32 key is not a small integer in V8, so every Map lookup with it
+  // boxed a new heap number (25 lookups per walker per frame)
+  const hk = (ix, iz) => ((ix * 73856093) ^ (iz * 19349663)) & 0x3fffffff;
+  const key = (x, z) => hk(Math.floor(x / cell), Math.floor(z / cell));
+  /** the live cell at a hash (null when empty or left over from an earlier frame) */
+  const cellAt = (k) => {
+    const c = cells.get(k);
+    return c && c.gen === gen ? c : null;
+  };
   const out = { side: 0, slow: 1, block: false, n: 0 };
   return {
     clear() {
-      cells.clear();
-      used = 0;
+      gen++;
+      if (cells.size > 6000) cells.clear();
     },
     add(a) {
       const k = key(a.x, a.z);
       let c = cells.get(k);
       if (!c) {
-        c = pool[used] || (pool[used] = []);
-        used++;
-        c.length = 0;
+        c = [];
+        c.gen = gen;
         cells.set(k, c);
+      } else if (c.gen !== gen) {
+        c.length = 0;
+        c.gen = gen;
       }
       c.push(a);
     },
@@ -204,7 +235,7 @@ export function createSpace(cell = 1.6) {
         mvz = fz * v;
       for (let ix = cx - 2; ix <= cx + 2; ix++)
         for (let iz = cz - 2; iz <= cz + 2; iz++) {
-          const c = cells.get((ix * 73856093) ^ (iz * 19349663));
+          const c = cellAt(hk(ix, iz));
           if (!c) continue;
           for (let q = 0; q < c.length; q++) {
             const b = c[q];
@@ -226,7 +257,8 @@ export function createSpace(cell = 1.6) {
               pz = dz - rvz * t,
               dm = Math.hypot(px, pz);
             if (dm < R + 0.25 && ahead > -0.25) {
-              const u = (1 - t / look) * (1 - Math.min(1, dm / (R + 0.25)) * 0.5);
+              const u =
+                (1 - t / look) * (1 - Math.min(1, dm / (R + 0.25)) * 0.5);
               // step away from the side they will pass on; dead ahead: keep right
               const pr = px * fz - pz * fx;
               out.side += (Math.abs(pr) < 0.06 ? -1 : pr > 0 ? -1 : 1) * u;
@@ -236,13 +268,17 @@ export function createSpace(cell = 1.6) {
             if (ahead > 0 && ahead < 1.5 && Math.abs(right) < R) {
               const closing = (rvx * dx + rvz * dz) / d;
               if (closing > -0.05)
-                out.slow = Math.min(out.slow, Math.max(0, (ahead - (R + 0.12)) / 0.75));
+                out.slow = Math.min(
+                  out.slow,
+                  Math.max(0, (ahead - (R + 0.12)) / 0.75),
+                );
             }
             // would the next quarter second put me inside them? (only when moving toward them)
             if (v > 0.01) {
               const nx = dx - fx * 0.3,
                 nz = dz - fz * 0.3;
-              if (nx * nx + nz * nz < R * R && nx * nx + nz * nz < d2) out.block = true;
+              if (nx * nx + nz * nz < R * R && nx * nx + nz * nz < d2)
+                out.block = true;
             }
           }
         }
@@ -257,22 +293,24 @@ export function createSpace(cell = 1.6) {
         cz = Math.floor(z / cell);
       for (let ix = cx - 1; ix <= cx + 1; ix++)
         for (let iz = cz - 1; iz <= cz + 1; iz++) {
-          const c = cells.get((ix * 73856093) ^ (iz * 19349663));
+          const c = cellAt(hk(ix, iz));
           if (!c) continue;
-          for (const b of c) if ((b.x - x) ** 2 + (b.z - z) ** 2 < r * r) return true;
+          for (const b of c)
+            if ((b.x - x) ** 2 + (b.z - z) ** 2 < r * r) return true;
         }
       return false;
     },
     /** overlapping pairs (closer than r, not in one group, at least one of them walking) */
     overlaps(r = 0.5) {
       let n = 0;
-      for (const c of cells.values())
+      for (const c of cells.values()) {
+        if (c.gen !== gen) continue;
         for (const a of c) {
           const cx = Math.floor(a.x / cell),
             cz = Math.floor(a.z / cell);
           for (let ix = cx - 1; ix <= cx + 1; ix++)
             for (let iz = cz - 1; iz <= cz + 1; iz++) {
-              const c2 = cells.get((ix * 73856093) ^ (iz * 19349663));
+              const c2 = cellAt(hk(ix, iz));
               if (!c2) continue;
               for (const b of c2) {
                 if (
@@ -286,6 +324,7 @@ export function createSpace(cell = 1.6) {
               }
             }
         }
+      }
       return n;
     },
   };
@@ -297,7 +336,8 @@ const PAVED = /concrete|pavers|tile|sand|wood|pier|sidewalk|gravel/;
  * What a walker stands on: 'road' (a carriageway), 'field' (open ground away from any path, sand and paved plazas
  * excepted) or 'ok'. game.placement.onRoad is the one shared carriageway rule (src/world/placement.v2.js).
  */
-export function walkGround(game, x, z, _o = {}) {
+const _wgOut = {}; // nearestEdge result, reused (Nov 20 r3: a new {} per call before)
+export function walkGround(game, x, z, _o = _wgOut) {
   try {
     if (game.placement?.onRoad?.(x, z, 0)) return 'road';
   } catch (e) {
@@ -307,7 +347,8 @@ export function walkGround(game, x, z, _o = {}) {
   const RG = city?.roadGraph;
   try {
     const r = RG?.nearestEdge?.(x, z, _o, 40);
-    if (r && r.edge && r.dist <= hwOf(r.edge) + (r.edge.sidewalk || 0) + 4) return 'ok';
+    if (r && r.edge && r.dist <= hwOf(r.edge) + (r.edge.sidewalk || 0) + 4)
+      return 'ok';
     const zn = city.zoneAt?.(x, z);
     if (zn === 'beach') return 'ok';
     const s = String(city.surfaceAt?.(x, z) || '');
@@ -357,7 +398,15 @@ export function obstacleSteer(game, a, x, y, z, fx, fz, dt) {
         s = 0.5,
         rx = fz,
         rz = -fx; // right = (cos h, -sin h)
-      const dr = oProbe(game, x, y + 1.0, z, fx * c + rx * s, fz * c + rz * s, FAR),
+      const dr = oProbe(
+          game,
+          x,
+          y + 1.0,
+          z,
+          fx * c + rx * s,
+          fz * c + rz * s,
+          FAR,
+        ),
         dl = oProbe(game, x, y + 1.0, z, fx * c - rx * s, fz * c - rz * s, FAR);
       if (dr > 1.6 || dl > 1.6) {
         a._obsSide = dr >= dl ? 1 : -1;
@@ -414,7 +463,13 @@ export function updateCarList(game, cx, cz, dt) {
 export function carYield(a, n, x, z, dt) {
   a._cyHold = (a._cyHold || 0) - dt;
   const e = n?.edge;
-  if (!e || (e.sidewalk || 0) > 0.5 || SOFT_PATH.test(e.kind || '') || n.path || n.cross) {
+  if (
+    !e ||
+    (e.sidewalk || 0) > 0.5 ||
+    SOFT_PATH.test(e.kind || '') ||
+    n.path ||
+    n.cross
+  ) {
     a._cySlow = 1;
     return 0;
   }
@@ -467,7 +522,12 @@ export function crossingClear(x0, z0, x1, z1, speed = 1.6, margin = 2.5) {
     const vAlong = CARS.vx[k] * ux + CARS.vz[k] * uz;
     const vLat = CARS.vx[k] * uz - CARS.vz[k] * ux;
     // on the crosswalk now
-    if (Math.abs(lat) < CROSS_PAD && along > -CROSS_PAD && along < L + CROSS_PAD) return false;
+    if (
+      Math.abs(lat) < CROSS_PAD &&
+      along > -CROSS_PAD &&
+      along < L + CROSS_PAD
+    )
+      return false;
     // coming toward the line: where along it will the car cross, and when?
     if (lat * vLat >= 0 || Math.abs(vLat) < 0.5) continue;
     const t = -lat / vLat;
@@ -492,7 +552,10 @@ export function crossWait(nc, x, z, dt, signals, speed, jaywalk = 0) {
   if (nc.wait < 0.6) return true;
   let ws = null;
   try {
-    ws = nc.node !== undefined && signals ? signals.walkState(nc.node, nc.x - x, nc.z - z) : null;
+    ws =
+      nc.node !== undefined && signals
+        ? signals.walkState(nc.node, nc.x - x, nc.z - z)
+        : null;
   } catch (e) {
     ws = null;
   }
@@ -500,7 +563,11 @@ export function crossWait(nc, x, z, dt, signals, speed, jaywalk = 0) {
   const margin = nc.wait > 20 ? 0.5 : 2.5;
   const clear = crossingClear(x, z, nc.x, nc.z, speed * 1.25, margin);
   if (ws) {
-    if (clear && (ws.walk || (jaywalk > 0.75 && nc.wait > 5 && Math.random() < 0.02))) nc.go = true;
+    if (
+      clear &&
+      (ws.walk || (jaywalk > 0.75 && nc.wait > 5 && Math.random() < 0.02))
+    )
+      nc.go = true;
   } else if (clear) {
     nc.go = true;
   }

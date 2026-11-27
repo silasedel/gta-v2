@@ -23,15 +23,22 @@ fs.mkdirSync('docs/v2/reports', { recursive: true });
 const SPOTS =
   o.spots === 'none'
     ? {}
-    : JSON.parse(fs.readFileSync(o.spots || 'tools/v2/ground/spots.json', 'utf8'));
-const only = o.only ? String(o.only).split(',') : Object.keys(SPOTS).filter((k) => !SPOTS[k].skip);
+    : JSON.parse(
+        fs.readFileSync(o.spots || 'tools/v2/ground/spots.json', 'utf8'),
+      );
+const only = o.only
+  ? String(o.only).split(',')
+  : Object.keys(SPOTS).filter((k) => !SPOTS[k].skip);
 const rep = { set: SET, when: new Date().toISOString(), shots: {} };
 
 await withBrowser(
   { width: +(o.w || 1600), height: +(o.h || 900), maxSeconds: +(o.max || 900) },
   async (b) => {
     await b.goto((o.url || 'http://127.0.0.1:5200/') + '?mute' + (o.q || ''));
-    await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 600);
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      600,
+    );
     if (!(await startGame(b))) console.log('WARN: title did not close');
     await b.eval(
       `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; const st = document.createElement('style'); st.textContent = 'body * { visibility: hidden !important; } canvas.g-shot { visibility: visible !important; }'; document.head.appendChild(st); game.renderer.domElement.classList.add('g-shot'); return 1; })()`,
@@ -44,7 +51,9 @@ await withBrowser(
       );
       console.log(
         'PROBE',
-        typeof pr === 'string' ? pr.slice(0, 3000) : JSON.stringify(pr).slice(0, 3000),
+        typeof pr === 'string'
+          ? pr.slice(0, 3000)
+          : JSON.stringify(pr).slice(0, 3000),
       );
     }
     for (const id of only) {
@@ -86,11 +95,13 @@ await withBrowser(
         );
         await b.sleep(1500);
         await b.key('KeyW', true, 'w');
-        if (s.car.turn) await b.key('Key' + s.car.turn.toUpperCase(), true, s.car.turn);
+        if (s.car.turn)
+          await b.key('Key' + s.car.turn.toUpperCase(), true, s.car.turn);
         await b.sleep(s.car.drive[1] * 1000);
         if (s.car.stop !== false) {
           await b.key('KeyW', false, 'w');
-          if (s.car.turn) await b.key('Key' + s.car.turn.toUpperCase(), false, s.car.turn);
+          if (s.car.turn)
+            await b.key('Key' + s.car.turn.toUpperCase(), false, s.car.turn);
         }
       }
       await b.sleep(1200);
@@ -105,10 +116,13 @@ await withBrowser(
       }
       if (s.car && s.car.drive && s.car.stop === false) {
         await b.key('KeyW', false, 'w');
-        if (s.car.turn) await b.key('Key' + s.car.turn.toUpperCase(), false, s.car.turn);
+        if (s.car.turn)
+          await b.key('Key' + s.car.turn.toUpperCase(), false, s.car.turn);
       }
       if (s.car && s.car.drive)
-        await b.eval('(() => { try { game.exitVehicle?.(); } catch (e) {} return 1; })()');
+        await b.eval(
+          '(() => { try { game.exitVehicle?.(); } catch (e) {} return 1; })()',
+        );
       if (s.pick) {
         // raycast the listed screen pixels [[x, y] in the shot's pixel frame] and name what they hit
         const pk =
@@ -131,7 +145,9 @@ await withBrowser(
       );
       console.log(
         'AFTER',
-        typeof pr === 'string' ? pr.slice(0, 3000) : JSON.stringify(pr).slice(0, 3000),
+        typeof pr === 'string'
+          ? pr.slice(0, 3000)
+          : JSON.stringify(pr).slice(0, 3000),
       );
     }
     if (b.errors.length) {
@@ -140,4 +156,7 @@ await withBrowser(
     }
   },
 );
-fs.writeFileSync(`docs/v2/reports/ground-${SET}.json`, JSON.stringify(rep, null, 2));
+fs.writeFileSync(
+  `docs/v2/reports/ground-${SET}.json`,
+  JSON.stringify(rep, null, 2),
+);

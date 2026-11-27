@@ -19,7 +19,16 @@ import {
 } from './lib.js';
 import { createNpc, LOD_CFG, SHADOW_PROXY } from '../arch/character.js';
 import { FAR_IN_USE } from './farCrowd.js';
-import { areaType, lookOf, lookWeight, isPublicZone, DISTRICT_AREA, NEUTRAL } from './casting.js';
+import {
+  areaType,
+  lookOf,
+  lookWeight,
+  isPublicZone,
+  DISTRICT_AREA,
+  NEUTRAL,
+  NPC20,
+  rollLook,
+} from './casting.js';
 
 export const NEAR_DUP = 320; // m: the same person never twice inside this radius (= the crowd despawn radius: no twins on screen)
 const CAP = 48; // people loaded at once (crowd textures ~8 MB each; close-up sets stream separately)
@@ -48,7 +57,8 @@ export function placesFor(zone, act, ctx = {}) {
   const keys = ctx.keys,
     rough = ctx.rough,
     night = ctx.night;
-  if (zone === 'cop' || zone === 'police') return ctx.swat ? ['police_swat', 'police'] : ['police'];
+  if (zone === 'cop' || zone === 'police')
+    return ctx.swat ? ['police_swat', 'police'] : ['police'];
   if (
     act === 'sunbathe' ||
     act === 'swim' ||
@@ -58,7 +68,8 @@ export function placesFor(zone, act, ctx = {}) {
   )
     return ['beach', 'swim'];
   if (act === 'jog') return ['sport'];
-  if (act === 'dog') return keys ? ['keys', 'residential'] : ['residential', 'street'];
+  if (act === 'dog')
+    return keys ? ['keys', 'residential'] : ['residential', 'street'];
   // r3-people (user, Nov 17 PM item 8: "the cast must fit the district"): the district beats the generic street zone
   // for the public street zones (venue / job roles below stay as they are)
   const d = ctx.district || '';
@@ -68,31 +79,53 @@ export function placesFor(zone, act, ctx = {}) {
       zone || 'residential',
     )
   ) {
-    if (/^(Brickell|Downtown|Brickell Hammock)$/.test(d) && !/beach|water/.test(zone))
-      return night ? ['business', 'nightlife', 'tourist'] : ['business', 'business', 'shop_guest'];
-    if (/^(South Beach|South of Fifth|Collins Park|Mid-Beach|Miami Beach)$/.test(d))
+    if (
+      /^(Brickell|Downtown|Brickell Hammock)$/.test(d) &&
+      !/beach|water/.test(zone)
+    )
+      return night
+        ? ['business', 'nightlife', 'tourist']
+        : ['business', 'business', 'shop_guest'];
+    if (
+      /^(South Beach|South of Fifth|Collins Park|Mid-Beach|Miami Beach)$/.test(
+        d,
+      )
+    )
       return night
         ? ['nightlife', 'tourist', 'beach_walk']
         : zone === 'residential'
           ? ['tourist', 'residential', 'beach_walk']
           : ['tourist', 'beach_walk', 'beach'];
     if (d === 'Dodge Island Port') return ['work', 'port', 'industrial'];
-    if (/^(Wynwood|Design District|Midtown|Arts & Entertainment District)$/.test(d))
+    if (
+      /^(Wynwood|Design District|Midtown|Arts & Entertainment District)$/.test(
+        d,
+      )
+    )
       return night
         ? ['nightlife', 'street', 'tourist']
         : ['street', 'tourist', 'shop_guest', 'business'];
-    if (/^(Coconut Grove|Key Biscayne|The Roads|Bayshore)$/.test(d) && zone === 'residential')
+    if (
+      /^(Coconut Grove|Key Biscayne|The Roads|Bayshore)$/.test(d) &&
+      zone === 'residential'
+    )
       return ['residential', 'sport', 'street'];
   }
   switch (zone) {
     case 'beach':
     case 'water':
-      return night ? ['beach_walk', 'tourist', 'nightlife'] : ['beach_walk', 'beach', 'tourist'];
+      return night
+        ? ['beach_walk', 'tourist', 'nightlife']
+        : ['beach_walk', 'beach', 'tourist'];
     case 'business':
     case 'downtown':
-      return night ? ['business', 'nightlife', 'street'] : ['business', 'business', 'street'];
+      return night
+        ? ['business', 'nightlife', 'street']
+        : ['business', 'business', 'street'];
     case 'commercial':
-      return keys ? ['keys', 'tourist', 'street'] : ['street', 'tourist', 'shop_guest', 'business'];
+      return keys
+        ? ['keys', 'tourist', 'street']
+        : ['street', 'tourist', 'shop_guest', 'business'];
     case 'nightlife':
     case 'night':
     case 'club':
@@ -227,9 +260,25 @@ export async function createCast(game) {
     const z = zone || zoneAt(pos.x, pos.z);
     let area = areaType(d, z, pos);
     if (!DISTRICT_AREA[d] && pos.z > 4300 && area !== 'rural') area = 'keys'; // the island chain south of the mainland
-    return { area, zone: z, act: act || null, night: hour() > 20 || hour() < 5 };
+    return {
+      area,
+      zone: z,
+      act: act || null,
+      night: hour() > 20 || hour() < 5,
+    };
   };
   const wOf = (p, lc) => (lc ? lookWeight(lookOf(p), lc) : 1);
+  // Nov 20: an outsider (a look class with a share of 3 % or less here, e.g. business people in the Keys) may be any
+  // person of that class from their own home places, not only the few whose places list this area (always p44)
+  const OUTSIDER_HOME = { business: 'business', evening: 'nightlife' };
+  const outsider = (p, lc) => {
+    if (!NPC20 || !lc) return false;
+    const look = lookOf(p);
+    const home = OUTSIDER_HOME[look];
+    if (!home || !p.places.includes(home)) return false;
+    const w = wOf(p, lc);
+    return w > 0 && w <= 0.03;
+  };
   const neutral = (p) => lookOf(p) === NEUTRAL && p.age !== 'kid';
   // people of the index that fit both the places and the area (how deep the proper pool is)
   const poolSize = (places, lc) => {
@@ -283,7 +332,9 @@ export async function createCast(game) {
     );
   }
   const idle = (f) =>
-    globalThis.requestIdleCallback ? requestIdleCallback(f, { timeout: 500 }) : setTimeout(f, 60);
+    globalThis.requestIdleCallback
+      ? requestIdleCallback(f, { timeout: 500 })
+      : setTimeout(f, 60);
   function pump() {
     while (inflight < 2 && queue.length) {
       const id = queue.shift();
@@ -331,19 +382,50 @@ export async function createCast(game) {
       (b) =>
         !inUse.has(b.id) &&
         !queued.has(b.id) &&
-        !(byId.get(b.id)?.places || []).some((x) => x === 'police' || x === 'police_swat'),
+        // the story's cast for the parts coming up (src/story/storyLoad.js)
+        !game.peopleKeep?.has(b.id) &&
+        !(byId.get(b.id)?.places || []).some(
+          (x) => x === 'police' || x === 'police_swat',
+        ),
     ).sort((a, b) => (lastUse.get(a.id) || 0) - (lastUse.get(b.id) || 0));
-    for (let i = 0; i < cands.length && loadedPeople().length > CAP; i++) unloadPerson(cands[i].id);
+    for (let i = 0; i < cands.length && loadedPeople().length > CAP; i++)
+      unloadPerson(cands[i].id);
   }
 
   // ---------------------------------------------------------------- picking
   const _p = new THREE.Vector3(),
     _wp = new THREE.Vector3();
   // world position of a person (people seated in cars live in the car shell's space)
-  const at = (c) => (c.inCar && c.root.parent ? c.root.getWorldPosition(_wp) : c.root.position);
+  const at = (c) =>
+    c.inCar && c.root.parent ? c.root.getWorldPosition(_wp) : c.root.position;
   // user (Nov 17): every NPC must be one of the user's people, repeats are fine: when every fitting person already has a
   // copy close by, a repeat is allowed beyond REPEAT_MIN meters (never two copies of one person side by side)
   const REPEAT_MIN = 45;
+  // Nov 20 class roll (pickStrict): per look class its weight and its best-scoring loaded person
+  const CL = { looks: [], w: [], best: [], score: [], n: 0 };
+  function resetClasses() {
+    CL.n = 0;
+    return CL;
+  }
+  function classOf(C, look, w, b, s) {
+    let i = C.looks.indexOf(look);
+    if (i < 0 || i >= C.n) {
+      i = C.n++;
+      C.looks[i] = look;
+      C.w[i] = w;
+      C.best[i] = b;
+      C.score[i] = s;
+      return;
+    }
+    if (s > C.score[i]) {
+      C.best[i] = b;
+      C.score[i] = s;
+    }
+  }
+  function pickClass(C) {
+    const i = rollLook(C.looks, C.w, C.n);
+    return i >= 0 ? C.best[i] : null;
+  }
   function pick(places, pos, opts = {}) {
     const b0 = pickStrict(places, pos, opts, NEAR_DUP);
     return b0 || pickStrict(places, pos, opts, REPEAT_MIN);
@@ -355,14 +437,19 @@ export async function createCast(game) {
     let best = null,
       bs = -1;
     const t = now();
+    // Nov 20: on public ground the look class is rolled first (its share at this spot), then the best person of it
+    const byClass = NPC20 && lc ? resetClasses() : null;
     for (const b of loadedPeople()) {
       const p = byId.get(b.id);
-      if (!p || !(cand ? cand(p) : has(p, places))) continue;
+      if (!p || !(cand ? cand(p) : has(p, places) || outsider(p, lc))) continue;
       if (g && p.g !== g) continue;
       if (opts.exclude?.has(b.id)) continue;
       const lw = wOf(p, lc);
       if (!(lw > 0)) continue; // r6-casting: this look class does not belong in this area
-      let s = (1 / (1 + rank(p, places) * 0.6)) * (0.55 + Math.random() * 0.45) * (0.3 + 0.7 * lw);
+      let s =
+        (1 / (1 + rank(p, places) * 0.6)) *
+        (0.55 + Math.random() * 0.45) *
+        (0.3 + 0.7 * lw);
       let near = 1e9,
         n = 0;
       for (const c of live) {
@@ -378,11 +465,16 @@ export async function createCast(game) {
       if (n) s *= 0.25 / n; // far away twin: only when nothing else fits
       const lu = lastUse.get(b.id);
       if (lu && t - lu < 90) s *= 0.5 + (0.5 * (t - lu)) / 90; // strangers are rarely seen again
+      if (byClass) {
+        classOf(byClass, lookOf(p), lw, b, s);
+        continue;
+      }
       if (s > bs) {
         bs = s;
         best = b;
       }
     }
+    if (byClass) best = pickClass(byClass);
     // ask for more people of these places (so the next spawn has fresh faces)
     if (cand) {
       const L = people.filter((p) => cand(p) && wOf(p, lc) > 0);
@@ -453,9 +545,17 @@ export async function createCast(game) {
     const lc = isPublicZone(zone) ? lookCtx(pos, zone, opts.act) : null;
     // r7-groups (peds.js): opts.cand narrows the pick to people who fit a group (age band, look family), always within places
     const gc = opts.cand || null;
-    let b = pick(places, pos, { ...opts, lc, cand: gc ? (p) => has(p, places) && gc(p) : null });
+    let b = pick(places, pos, {
+      ...opts,
+      lc,
+      cand: gc ? (p) => has(p, places) && gc(p) : null,
+    });
     if (!b && lc && !opts.act && poolSize(places, lc) < 4)
-      b = pick(places, pos, { ...opts, lc, cand: gc ? (p) => neutral(p) && gc(p) : neutral });
+      b = pick(places, pos, {
+        ...opts,
+        lc,
+        cand: gc ? (p) => neutral(p) && gc(p) : neutral,
+      });
     // a person the game needs right now (a mission victim, a shop owner): the best loaded civilian when none of this
     // place is in yet (never police / lifeguards; never a twin within 60 m)
     // r7 (activities agent: "gang / rough / security requests return tourists"): a job / venue role is never filled by an
@@ -464,14 +564,19 @@ export async function createCast(game) {
     if (!b && opts.force && !isPublicZone(zone)) {
       b = anyCivilianOf(pos, opts, (p) => has(p, places));
       if (!b && /^(gang|rough|hobo|homeless)$/.test(zone))
-        b = anyCivilianOf(pos, opts, (p) => lookOf(p) === 'gang' || lookOf(p) === 'street');
+        b = anyCivilianOf(
+          pos,
+          opts,
+          (p) => lookOf(p) === 'gang' || lookOf(p) === 'street',
+        );
       if (!b) {
         wantPlaces(places, 8, true, null);
         pump();
       }
       return b ? make(b, opts) : null;
     }
-    if (!b && opts.force) b = anyCivilian(pos, { ...opts, lc: lc || lookCtx(pos, 'casual') });
+    if (!b && opts.force)
+      b = anyCivilian(pos, { ...opts, lc: lc || lookCtx(pos, 'casual') });
     return b ? make(b, opts) : null;
   }
   /** police model hook: a uniformed officer (SWAT armor at 4+ stars), or null */
@@ -504,7 +609,11 @@ export async function createCast(game) {
       return (
         anyCivilianOf(pos, opts, (p) => wOf(p, lc) > 0) ||
         anyCivilianOf(pos, opts, neutral) ||
-        anyCivilianOf(pos, opts, (p) => lookOf(p) !== 'gang' && lookOf(p) !== 'uniform') ||
+        anyCivilianOf(
+          pos,
+          opts,
+          (p) => lookOf(p) !== 'gang' && lookOf(p) !== 'uniform',
+        ) ||
         anyCivilianOf(pos, opts, null)
       );
     return anyCivilianOf(pos, opts, null);
@@ -515,7 +624,8 @@ export async function createCast(game) {
     const g = opts.gender ? (String(opts.gender)[0] === 'f' ? 'f' : 'm') : null;
     for (const x of loadedPeople()) {
       const p = byId.get(x.id);
-      if (!p || NO_CAR(p) || p.age === 'kid' || opts.exclude?.has?.(x.id)) continue; // mission / event stand-ins are never kids
+      if (!p || NO_CAR(p) || p.age === 'kid' || opts.exclude?.has?.(x.id))
+        continue; // mission / event stand-ins are never kids
       if (ok && !ok(p)) continue;
       let near = 1e9;
       for (const c of live)
@@ -525,7 +635,8 @@ export async function createCast(game) {
               ? 0
               : Math.min(near, Math.hypot(at(c).x - pos.x, at(c).z - pos.z));
       if (near < 60) continue;
-      const s = Math.min(near, 400) + Math.random() * 50 + (g && p.g === g ? 500 : 0);
+      const s =
+        Math.min(near, 400) + Math.random() * 50 + (g && p.g === g ? 500 : 0);
       if (s > bs) {
         bs = s;
         best = x;
@@ -537,15 +648,21 @@ export async function createCast(game) {
    *  while none is loaded. Seated people are only seen through glass, so a far twin is allowed before an empty car. */
   const NO_CAR = (p) =>
     p.places.some(
-      (x) => x === 'police' || x === 'police_swat' || x === 'lifeguard' || x === 'swim',
+      (x) =>
+        x === 'police' ||
+        x === 'police_swat' ||
+        x === 'lifeguard' ||
+        x === 'swim',
     );
   function createDriver(opts = {}) {
     const pos = opts.pos || game.player?.position;
     const ctx = ctxAt(pos);
     const zone = zoneAt(pos?.x || 0, pos?.z || 0);
-    const pl = placesFor(zone === 'beach' || zone === 'water' ? 'casual' : zone, null, ctx).filter(
-      (x) => x !== 'swim' && x !== 'beach',
-    );
+    const pl = placesFor(
+      zone === 'beach' || zone === 'water' ? 'casual' : zone,
+      null,
+      ctx,
+    ).filter((x) => x !== 'swim' && x !== 'beach');
     const places =
       opts.role === 'passenger'
         ? pl.concat(['tourist', 'street'])
@@ -556,11 +673,15 @@ export async function createCast(game) {
       if (
         (p.height || 1.75) > maxH ||
         NO_CAR(p) ||
-        (opts.role !== 'passenger' && (p.age === 'kid' || p.age === 'teen' || (p.years || 30) < 17))
+        (opts.role !== 'passenger' &&
+          (p.age === 'kid' || p.age === 'teen' || (p.years || 30) < 17))
       )
         ex.add(p.id); // kids ride, never drive
     // r6-casting: drivers belong to the area too (no suit at the wheel in the Keys, no fisherman downtown)
-    const lc = lookCtx(pos, zone === 'beach' || zone === 'water' ? 'casual' : zone);
+    const lc = lookCtx(
+      pos,
+      zone === 'beach' || zone === 'water' ? 'casual' : zone,
+    );
     let b = pick(places, pos, { ...opts, exclude: ex, lc });
     if (!b) {
       // relaxed: any loaded civilian whose look fits the area, a twin only when 60 m away or more
@@ -606,11 +727,13 @@ export async function createCast(game) {
     const p = c.personMeta;
     if (!p) return true;
     if (zone === 'cop') return p.places.includes('police');
-    if (p.places.includes('police') || p.places.includes('police_swat')) return false;
+    if (p.places.includes('police') || p.places.includes('police_swat'))
+      return false;
     const places = placesFor(zone, null, ctxAt(pos));
     const lc = isPublicZone(zone) ? lookCtx(pos, zone) : null;
     if (lc && !(wOf(p, lc) > 0)) return false; // r6-casting: never reused in an area its look does not belong to
-    if (!has(p, places) && !(lc && neutral(p) && poolSize(places, lc) < 4)) return false;
+    if (!has(p, places) && !(lc && neutral(p) && poolSize(places, lc) < 4))
+      return false;
     if (pos)
       for (const o of live)
         if (
@@ -649,6 +772,9 @@ export async function createCast(game) {
     // (each upgrade uploads a 2K / 4K texture: several at once on walking into a shop cost 150-700 ms frames)
     near.sort((x, y) => x[0] - y[0]);
     for (const [, id] of near.slice(0, 2)) lv.set(id, 2);
+    // a cutscene's cast keeps full detail for the whole scene (src/story/ready.js pins it under the black), so a
+    // close-up never swaps textures on screen
+    for (const id of game.peopleHiPin || []) if (lv.has(id)) lv.set(id, 2);
     let up = 0;
     for (const [id, l] of lv) {
       const cur = hiOn.get(id);
@@ -671,7 +797,9 @@ export async function createCast(game) {
 
   // ---------------------------------------------------------------- shadow proxies: shadow cameras also see the shadow-only layer
   // (full-detail people cast their shadow with LOD1; '?pshadow=0' turns it off for A/B)
-  if (!(typeof location !== 'undefined' && /[?&]pshadow=0/.test(location.search))) {
+  if (!(
+    typeof location !== 'undefined' && /[?&]pshadow=0/.test(location.search)
+  )) {
     let lt = 0;
     // (only with the split sun: shadow casters are tested against the main camera's layers, which the split renderer
     // sets to the dynamic layer for the per-frame map; without it a layer-only proxy would never cast, so LOD0 casts itself)
@@ -705,7 +833,11 @@ export async function createCast(game) {
   };
   function addPost(kind, places, x, z, heading, pose) {
     // r6-casting: dock people follow the area (fishermen in waders in the Keys / the country, captains at city marinas)
-    const b = pick(places, { x, z }, kind === 'dock' ? { lc: lookCtx({ x, z }, 'casual') } : {});
+    const b = pick(
+      places,
+      { x, z },
+      kind === 'dock' ? { lc: lookCtx({ x, z }, 'casual') } : {},
+    );
     if (!b) return false;
     const c = make(b, { pose });
     if (!c) return false;
@@ -721,7 +853,12 @@ export async function createCast(game) {
     for (const zc of [b0, b0 - 170, b0 + 170])
       for (const dx of [1, -1])
         for (let x = pp.x - 200; x < pp.x + 200; x += 2) {
-          if (isWater(x, zc) || !isWater(x + dx * 6, zc) || zoneAt(x, zc) !== 'beach') continue;
+          if (
+            isWater(x, zc) ||
+            !isWater(x + dx * 6, zc) ||
+            zoneAt(x, zc) !== 'beach'
+          )
+            continue;
           const hx = x - dx * 28;
           if (isWater(hx, zc)) continue;
           const d = Math.hypot(hx - pp.x, zc - pp.z);
@@ -750,7 +887,8 @@ export async function createCast(game) {
         speed: 0,
         grounded: true,
         lookAt:
-          game.player?.position && p.c.root.position.distanceTo(game.player.position) < 7
+          game.player?.position &&
+          p.c.root.position.distanceTo(game.player.position) < 7
             ? game.player.position
             : null,
       });
@@ -784,7 +922,10 @@ export async function createCast(game) {
       const s = hut || nav.sandPoint?.(pp, 120, true);
       if (
         s &&
-        !posts.some((p) => p.kind === 'lifeguard' && Math.hypot(p.x - s.x, p.z - s.z) < 150) &&
+        !posts.some(
+          (p) =>
+            p.kind === 'lifeguard' && Math.hypot(p.x - s.x, p.z - s.z) < 150,
+        ) &&
         Math.hypot(s.x - pp.x, s.z - pp.z) > 25
       ) {
         const w = hut ? { a: hut.a } : waterDir(s.x, s.z);
@@ -816,7 +957,10 @@ export async function createCast(game) {
             const a = (k / 12) * Math.PI * 2;
             const x = m.x + Math.sin(a) * r,
               z = m.z + Math.cos(a) * r;
-            if (!isWater(x, z) && !isWater(x + Math.sin(a) * 1.2, z + Math.cos(a) * 1.2)) {
+            if (
+              !isWater(x, z) &&
+              !isWater(x + Math.sin(a) * 1.2, z + Math.cos(a) * 1.2)
+            ) {
               spot = { x, z, a: a + Math.PI };
               break;
             }
@@ -859,15 +1003,27 @@ export async function createCast(game) {
         true,
       );
     if (z === 'beach') wantPlaces(['beach', 'swim'], 6);
-    if (game.wanted?.level) wantPlaces(ctx.swat ? ['police_swat', 'police'] : ['police'], 4);
+    if (game.wanted?.level)
+      wantPlaces(ctx.swat ? ['police_swat', 'police'] : ['police'], 4);
     pump();
   });
   {
     const pp = game.player?.position;
     const ctx = ctxAt(pp);
     wantPlaces(['police', 'police_swat'], 10);
-    if (pp) wantPlaces(placesFor(zoneAt(pp.x, pp.z), null, ctx), 12, false, lookCtx(pp));
-    wantPlaces(['street', 'residential'], 6, false, pp ? lookCtx(pp, 'casual') : null);
+    if (pp)
+      wantPlaces(
+        placesFor(zoneAt(pp.x, pp.z), null, ctx),
+        12,
+        false,
+        lookCtx(pp),
+      );
+    wantPlaces(
+      ['street', 'residential'],
+      6,
+      false,
+      pp ? lookCtx(pp, 'casual') : null,
+    );
     pump();
   }
 
@@ -882,7 +1038,9 @@ export async function createCast(game) {
       places.join(',') +
       '|' +
       (lc
-        ? lc.area + (lc.night ? 'n' : 'd') + (lc.zone === 'beach' || lc.zone === 'water' ? 's' : '')
+        ? lc.area +
+          (lc.night ? 'n' : 'd') +
+          (lc.zone === 'beach' || lc.zone === 'water' ? 's' : '')
         : '');
     let L = farPool.get(key);
     if (!L) {
@@ -891,10 +1049,11 @@ export async function createCast(game) {
         !p.places.includes('police') &&
         !p.places.includes('police_swat') &&
         wOf(p, lc) > 0;
-      L = people.filter((p) => civ(p) && has(p, places));
+      L = people.filter((p) => civ(p) && (has(p, places) || outsider(p, lc)));
       if (lc && !act && L.length < 4) {
         const S = new Set(L);
-        for (const p of people) if (civ(p) && neutral(p) && !S.has(p)) L.push(p);
+        for (const p of people)
+          if (civ(p) && neutral(p) && !S.has(p)) L.push(p);
       }
       farPool.set(key, L);
     }
@@ -913,10 +1072,33 @@ export async function createCast(game) {
         return null;
       }
     } // nobody new loaded yet: the caller skips this spawn
+    // Nov 20: roll the look class by its share here, then a person of that class (first places weigh more)
+    if (NPC20 && lc) {
+      const C = resetClasses();
+      for (const p of L) classOf(C, lookOf(p), wOf(p, lc), p, 0);
+      const i = rollLook(C.looks, C.w, C.n);
+      if (i >= 0) {
+        const look = C.looks[i];
+        let pk = null,
+          ps = -1;
+        for (const p of L) {
+          if (lookOf(p) !== look) continue;
+          const s = Math.random() / (1 + Math.min(rank(p, places), 4) * 0.5);
+          if (s > ps) {
+            ps = s;
+            pk = p;
+          }
+        }
+        if (pk) return pk;
+      }
+    }
     // first places weigh more
     for (let t = 0; t < 6; t++) {
       const p = L[(Math.random() * L.length) | 0];
-      if (Math.random() < (0.3 + 0.7 * wOf(p, lc)) / (1 + Math.min(rank(p, places), 4) * 0.5))
+      if (
+        Math.random() <
+        (0.3 + 0.7 * wOf(p, lc)) / (1 + Math.min(rank(p, places), 4) * 0.5)
+      )
         return p;
     }
     return L[(Math.random() * L.length) | 0];

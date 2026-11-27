@@ -60,7 +60,11 @@ export function curbLine(batch, P, N, o = {}) {
   const vAt = [];
   let acc = 0;
   for (let i = 0; i < prof.length; i++) {
-    if (i) acc += Math.hypot(prof[i][0] - prof[i - 1][0], prof[i][1] - prof[i - 1][1]);
+    if (i)
+      acc += Math.hypot(
+        prof[i][0] - prof[i - 1][0],
+        prof[i][1] - prof[i - 1][1],
+      );
     vAt.push(acc * 2.5);
   }
   const gi = gut > 0 ? 2 : 0;
@@ -129,7 +133,9 @@ export function curbChains(batch, edges, nOut, o = {}) {
   const order = edges
     .map((_, i) => i)
     .sort(
-      (a, b) => (hasPrev.has(key(edges[a][0])) ? 1 : 0) - (hasPrev.has(key(edges[b][0])) ? 1 : 0),
+      (a, b) =>
+        (hasPrev.has(key(edges[a][0])) ? 1 : 0) -
+        (hasPrev.has(key(edges[b][0])) ? 1 : 0),
     ); // chain heads first
   for (const i0 of order) {
     if (used.has(i0)) continue;
@@ -158,7 +164,8 @@ export function curbChains(batch, edges, nOut, o = {}) {
     }
     if (
       P.length > 2 &&
-      Math.hypot(P[0][0] - P[P.length - 1][0], P[0][1] - P[P.length - 1][1]) < 0.01
+      Math.hypot(P[0][0] - P[P.length - 1][0], P[0][1] - P[P.length - 1][1]) <
+        0.01
     ) {
       const a = N[0],
         b = N[N.length - 1],

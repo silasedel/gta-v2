@@ -1,10 +1,15 @@
 // POLICE track: how a chase ends without a body bag. Surrender (H on foot: hands up), the one-star compliance window
 // ("Police! Stop right there!"), the taser at one and two stars, cuffing on foot, pulling a stopped driver out of the car,
-// and the booking scene after the arrest (mugshot against the height board, time served, release at the precinct).
+// and the booking scene after the arrest (mugshot against the height board, a night in the holding cell, release at
+// the precinct with the fee and the weapons taken).
+// Officers also tackle a suspect who runs from them on foot (tackle.js, from one star up).
 // The arrest itself (fee, weapons confiscated, respawn at the station, the DETAINED card) stays in gameplay.js G.bust.
 import * as THREE from 'three';
 import { tryCall, sfx, distXZ, rand, pick, hasLOS } from '../util.js';
 import { raiseHands } from '../gunHold.js';
+import { buildHoldingCell } from './holdingCell.js';
+import { installWalkInJail } from './walkInJail.js';
+import { createTackle } from './tackle.js';
 
 const SHOUT = {
   stop: [
@@ -24,7 +29,12 @@ const SHOUT = {
     'Shut the engine off! Hands out the window!',
     'Step out of the vehicle! Now!',
   ],
-  running: ["He's running!", 'Suspect is fleeing on foot!', 'Stop running!', 'We got a runner!'],
+  running: [
+    "He's running!",
+    'Suspect is fleeing on foot!',
+    'Stop running!',
+    'We got a runner!',
+  ],
   driving: ["He's taking off!", 'Vehicle is fleeing!'],
   taser: ['Taser! Taser!', 'Stop or I tase you!', 'Taser, taser, taser!'],
   cuff: [
@@ -33,7 +43,11 @@ const SHOUT = {
     "Don't resist. You're done.",
     "Stop moving. You're under arrest.",
   ],
-  surrender: ['Keep those hands up!', "Don't move! Stay right there!", 'Hands up, nice and slow!'],
+  surrender: [
+    'Keep those hands up!',
+    "Don't move! Stay right there!",
+    'Hands up, nice and slow!',
+  ],
   holdFire: ["Hold your fire! He's giving up!", 'Hold fire, hold fire!'],
 };
 const WINDOW = 6.5; // s the one-star stop lasts before running away counts as evading
@@ -41,6 +55,12 @@ const CUFF_T = 1.6; // s of cuffing
 const TASE_R = [2.2, 8.5]; // taser range (m)
 
 export function createArrest(game, G, law, police, comms) {
+  // TODO 21: the walk-in jail at the Miami precincts (walkInJail.js; ?walkjail=0 = the cell shot only)
+  try {
+    installWalkInJail(game);
+  } catch (e) {
+    console.warn('[arrest] walk-in jail', e);
+  }
   const P = game.player,
     S = law.S,
     units = police.units;
@@ -93,7 +113,14 @@ export function createArrest(game, G, law, police, comms) {
   function setSurrender(on) {
     if (on === A.surrendered) return;
     if (on) {
-      if (P.state.inVehicle || P.swimming || G.dead || G.busted || (P.script && !ours())) return;
+      if (
+        P.state.inVehicle ||
+        P.swimming ||
+        G.dead ||
+        G.busted ||
+        (P.script && !ours())
+      )
+        return;
       A.surrendered = true;
       holster();
       P.script = handsUp;
@@ -102,7 +129,9 @@ export function createArrest(game, G, law, police, comms) {
         comms.shout(
           u,
           pick(
-            S.level >= 3 && now() - (G.lastShotT ?? -99) < 30 ? SHOUT.holdFire : SHOUT.surrender,
+            S.level >= 3 && now() - (G.lastShotT ?? -99) < 30
+              ? SHOUT.holdFire
+              : SHOUT.surrender,
           ),
           { priority: 2 },
         );
@@ -133,18 +162,28 @@ export function createArrest(game, G, law, police, comms) {
   function resisting() {
     const armed = !!G.playerArmedRecently?.();
     return (
-      (P.state.sprint && (P.state.speed || 0) > 4) || now() - (G.copAggroT ?? -99) < 4 || armed
+      (P.state.sprint && (P.state.speed || 0) > 4) ||
+      now() - (G.copAggroT ?? -99) < 4 ||
+      armed
     );
   }
-  const holdFire = () => A.surrendered || A.stunT > 0 || !!A.cuff || (A.window && !A.window.failed);
+  const holdFire = () =>
+    A.surrendered || A.stunT > 0 || !!A.cuff || (A.window && !A.window.failed);
   A.holdFire = holdFire;
 
   // ------------------------------------------------------------------ taser: two prongs on thin wires, a crackle, the suspect goes down
   const wireGeo = new THREE.BufferGeometry();
-  wireGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3));
+  wireGeo.setAttribute(
+    'position',
+    new THREE.BufferAttribute(new Float32Array(12), 3),
+  );
   const wire = new THREE.LineSegments(
     wireGeo,
-    new THREE.LineBasicMaterial({ color: 0xd8dde4, transparent: true, opacity: 0.85 }),
+    new THREE.LineBasicMaterial({
+      color: 0xd8dde4,
+      transparent: true,
+      opacity: 0.85,
+    }),
   );
   wire.frustumCulled = false;
   wire.visible = false;
@@ -193,7 +232,8 @@ export function createArrest(game, G, law, police, comms) {
       G.busted
     )
       return false;
-    if (dist < TASE_R[0] || dist > TASE_R[1] || !u.sees || (u.taseCd || 0) > 0) return false;
+    if (dist < TASE_R[0] || dist > TASE_R[1] || !u.sees || (u.taseCd || 0) > 0)
+      return false;
     if (A.window && !A.window.failed) return false; // they asked first
     if (A.surrendered) return false;
     u.taseCd = rand(3.5, 5.5);
@@ -203,7 +243,8 @@ export function createArrest(game, G, law, police, comms) {
     wire.visible = true;
     crackle(P.position);
     const hit =
-      Math.random() < (dist < 5 ? 0.8 : 0.55) && !(P.state.speed > 6 && Math.random() < 0.4);
+      Math.random() < (dist < 5 ? 0.8 : 0.55) &&
+      !(P.state.speed > 6 && Math.random() < 0.4);
     if (!hit) return true;
     A.stunT = 2.9;
     holster();
@@ -216,7 +257,9 @@ export function createArrest(game, G, law, police, comms) {
       ),
     );
     game.emit?.('police:tased', { by: u.name });
-    tryCall('playerHit', () => game.emit?.('playerHit', { damage: 0, from: u, kind: 'taser' }));
+    tryCall('playerHit', () =>
+      game.emit?.('playerHit', { damage: 0, from: u, kind: 'taser' }),
+    );
     return true;
   }
   A.tryTase = tryTase;
@@ -261,10 +304,19 @@ export function createArrest(game, G, law, police, comms) {
       const u = nearestUnit(32, true);
       const carNear =
         !u &&
-        police.cars.some((c) => !c.deployed && distXZ(c.v.body.translation(), P.position) < 30);
+        police.cars.some(
+          (c) => !c.deployed && distXZ(c.v.body.translation(), P.position) < 30,
+        );
       if (u || carNear) {
         const inCar = !!P.state.inVehicle;
-        A.window = { t: 0, x: P.position.x, z: P.position.z, unit: u, failed: false, inCar };
+        A.window = {
+          t: 0,
+          x: P.position.x,
+          z: P.position.z,
+          unit: u,
+          failed: false,
+          inCar,
+        };
         A.windowDone = true;
         comms.shout(u, pick(inCar ? SHOUT.car : SHOUT.stop), {
           priority: 3,
@@ -281,11 +333,18 @@ export function createArrest(game, G, law, police, comms) {
       comms.shout(w.unit, pick(SHOUT.ground), { priority: 2, gap: 1.5 });
     }
     const moved = Math.hypot(P.position.x - w.x, P.position.z - w.z);
-    const fleeingCar = P.state.inVehicle && (P.state.vehicle?.speedKmh || 0) > 28;
-    if (!A.surrendered && (moved > 16 || fleeingCar || (w.t > WINDOW && moved > 6))) {
+    const fleeingCar =
+      P.state.inVehicle && (P.state.vehicle?.speedKmh || 0) > 28;
+    if (
+      !A.surrendered &&
+      (moved > 16 || fleeingCar || (w.t > WINDOW && moved > 6))
+    ) {
       w.failed = true;
       const u = nearestUnit(60);
-      comms.shout(u, pick(fleeingCar ? SHOUT.driving : SHOUT.running), { priority: 3, gap: 0.5 });
+      comms.shout(u, pick(fleeingCar ? SHOUT.driving : SHOUT.running), {
+        priority: 3,
+        gap: 0.5,
+      });
       // running from a lawful stop is its own offence: the officer saw it, so it is known at once
       tryCall('evading', () =>
         game.emit?.('crime', {
@@ -300,11 +359,12 @@ export function createArrest(game, G, law, police, comms) {
   }
 
   // ------------------------------------------------------------------ cuffing and pulling a driver out
-  function startCuff(u, t0 = 0) {
+  // keepScript: the suspect is already down (a tackle): leave his ragdoll / get-up alone
+  function startCuff(u, t0 = 0, keepScript = false) {
     if (A.cuff || G.busted || G.dead) return;
     A.cuff = { u, t: t0 };
     if (A.surrendered) A.surrendered = false;
-    if (P.script !== stunned) P.script = handsUp;
+    if (!keepScript && P.script !== stunned) P.script = handsUp;
     comms.shout(u, pick(SHOUT.cuff), { priority: 3, gap: 0.5 });
     sfx(game, 'reload', P.position, 0.6);
   }
@@ -346,12 +406,19 @@ export function createArrest(game, G, law, police, comms) {
     if (!P.state.inVehicle && !A.cuff) {
       const still = (P.state.speed || 0) < 1.2 && !P.state.sprint;
       A.stillT = still ? A.stillT + dt : 0;
+      // a suspect who just broke free of a tackle is still getting up: that is not giving up
+      const graced = now() < (A.tackleGraceUntil ?? -99);
       const compliant =
-        A.surrendered || A.stunT > 0 || (lvl <= 2 && !resisting() && A.stillT > 1.2);
+        A.surrendered ||
+        A.stunT > 0 ||
+        (lvl <= 2 && !resisting() && A.stillT > 1.2 && !graced);
       if (compliant) {
         for (const u of units) {
           if (!u.active || u.dead || u.staggerT > 0) continue;
-          if (distXZ(u.pos, P.position) < 1.7 && Math.abs(u.pos.y - P.position.y) < 1.5) {
+          if (
+            distXZ(u.pos, P.position) < 1.7 &&
+            Math.abs(u.pos.y - P.position.y) < 1.5
+          ) {
             startCuff(u);
             break;
           }
@@ -378,6 +445,7 @@ export function createArrest(game, G, law, police, comms) {
           A.pull.t += dt;
           if (A.pull.t > 2.4) {
             A.pull = null;
+            A.pulledFrom = v; // impounded if the arrest goes through (gameplay.js bust)
             tryCall('exit', () => game.exitVehicle?.());
             sfx(game, 'door', door, 0.8);
             if (!P.state.inVehicle) startCuff(near, 0.3);
@@ -408,6 +476,8 @@ body.pl-jail-on .pl-radio,body.pl-jail-on .pl-subs{display:none}
 .pl-jail .pl-card.on{opacity:1}
 .pl-jail .pl-card h1{margin:0 0 .3em;font:900 clamp(30px,3.6vw,64px)/1 system-ui;letter-spacing:.14em;color:#fff}
 .pl-jail .pl-card .pl-ch{font:600 clamp(13px,1.1vw,19px)/1.6 system-ui;color:#c8ced8;letter-spacing:.06em;text-transform:uppercase}
+.pl-jail .pl-cap{position:absolute;left:5vw;bottom:8vh;opacity:0;transition:opacity .8s ease;font:700 clamp(12px,1vw,17px)/1.5 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#d6dbe4;text-shadow:0 2px 6px rgba(0,0,0,.8)}
+.pl-jail .pl-cap.on{opacity:1}
 .pl-jail .pl-card .pl-ts{margin-top:.8em;font:700 clamp(15px,1.4vw,24px)/1.4 system-ui;color:#e9edf3}
 `;
   let jailEl = null;
@@ -419,7 +489,7 @@ body.pl-jail-on .pl-radio,body.pl-jail-on .pl-subs{display:none}
     jailEl = document.createElement('div');
     jailEl.className = 'pl-jail';
     jailEl.innerHTML =
-      '<div class="pl-black"></div><div class="pl-flash"></div><div class="pl-plac"><h3>SOUTHLINE POLICE DEPARTMENT</h3><div class="pl-name"></div><small class="pl-meta"></small></div><div class="pl-card"><h1>TIME SERVED</h1><div class="pl-ch"></div><div class="pl-ts"></div></div>';
+      '<div class="pl-black"></div><div class="pl-flash"></div><div class="pl-plac"><h3>SOUTHLINE POLICE DEPARTMENT</h3><div class="pl-name"></div><small class="pl-meta"></small></div><div class="pl-cap"></div><div class="pl-card"><h1>RELEASED</h1><div class="pl-ch"></div><div class="pl-ts"></div></div>';
     document.body.appendChild(jailEl);
     return jailEl;
   }
@@ -445,7 +515,8 @@ body.pl-jail-on .pl-radio,body.pl-jail-on .pl-subs{display:none}
       if (y < 0 || y > 1024) continue;
       const major = inch % 6 === 0;
       g.fillRect(0, y - (major ? 3 : 1.5), major ? 512 : 120, major ? 6 : 3);
-      if (major) g.fillText(`${Math.floor(inch / 12)}'${inch % 12}"`, 14, y - 10);
+      if (major)
+        g.fillText(`${Math.floor(inch / 12)}'${inch % 12}"`, 14, y - 10);
     }
     g.fillStyle = 'rgba(20,22,26,.85)';
     g.font = '900 40px Arial';
@@ -463,8 +534,14 @@ body.pl-jail-on .pl-radio,body.pl-jail-on .pl-subs{display:none}
       bestD = -1;
     for (let k = 0; k < 8; k++) {
       const a = (k * Math.PI) / 4,
-        b = new THREE.Vector3(p.x + Math.sin(a) * 3.2, p.y + 1.6, p.z + Math.cos(a) * 3.2);
-      const free = hasLOS(game, new THREE.Vector3(p.x, p.y + 1.6, p.z), b) ? 3.2 : 0;
+        b = new THREE.Vector3(
+          p.x + Math.sin(a) * 3.2,
+          p.y + 1.6,
+          p.z + Math.cos(a) * 3.2,
+        );
+      const free = hasLOS(game, new THREE.Vector3(p.x, p.y + 1.6, p.z), b)
+        ? 3.2
+        : 0;
       if (free > bestD) {
         bestD = free;
         bestA = a;
@@ -484,7 +561,11 @@ body.pl-jail-on .pl-radio,body.pl-jail-on .pl-subs{display:none}
       const board = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), mat);
       const back = new THREE.Mesh(
         new THREE.PlaneGeometry(3.2, 3.0),
-        new THREE.MeshStandardMaterial({ color: 0x8c9196, roughness: 0.9, emissive: 0x2a2c2e }),
+        new THREE.MeshStandardMaterial({
+          color: 0x8c9196,
+          roughness: 0.9,
+          emissive: 0x2a2c2e,
+        }),
       );
       const key = new THREE.PointLight(0xfff4e8, 0, 6, 2);
       set = { board, back, key, group: new THREE.Group() };
@@ -513,10 +594,15 @@ body.pl-jail-on .pl-radio,body.pl-jail-on .pl-subs{display:none}
       document.body.classList.toggle('pl-jail-on', on);
     });
   }
-  const fmtCharge = (c) => (law.crimeName ? law.crimeName(c) : String(c).replace(/_/g, ' '));
+  const fmtCharge = (c) =>
+    law.crimeName ? law.crimeName(c) : String(c).replace(/_/g, ' ');
   function startJail(info) {
     jailDom();
-    A.jail = { t: 0, info: info || A.jailInfo || { charges: [], peak: 1 }, stage: 0 };
+    A.jail = {
+      t: 0,
+      info: info || A.jailInfo || { charges: [], peak: 1 },
+      stage: 0,
+    };
     A.jailInfo = null;
     A.cuff = null;
     A.surrendered = false;
@@ -536,14 +622,26 @@ body.pl-jail-on .pl-radio,body.pl-jail-on .pl-subs{display:none}
     if (J.stage === 1 && J.t > 3.6 && !G.busted) {
       J.stage = 2;
       const s = buildSet();
+      J.set = s;
+      J.spot = s.pos;
+      J.spotHeading = null;
+      prepareCell(J, s.pos);
+      // TODO 21: near a Miami precinct the night is played in its real cell block (walkInJail.js)
+      tryCall('walk-in jail', () => game.walkInJail?.prepare?.(J));
       hudHidden(true);
       P.heading = s.heading;
       J.script = {
         lock: true,
         jail: true,
         fixed() {
-          tryCall('move', () => game.movePlayerTo?.(s.pos.x, s.pos.y, s.pos.z));
-          P.heading = J.profile ? s.heading + Math.PI / 2 : s.heading;
+          tryCall('move', () =>
+            game.movePlayerTo?.(J.spot.x, J.spot.y, J.spot.z),
+          );
+          // placed, not falling: the move from the cell (140 m up) back to the street must never count as a fall
+          P.state.grounded = true;
+          P.velocity?.set?.(0, 0, 0);
+          if (J.spotHeading !== null) P.heading = J.spotHeading;
+          else P.heading = J.profile ? s.heading + Math.PI / 2 : s.heading;
         },
         anim: { speed: 0, grounded: true },
       };
@@ -557,7 +655,8 @@ body.pl-jail-on .pl-radio,body.pl-jail-on .pl-subs{display:none}
         }
         return true;
       };
-      const no = 'SL-' + String(((Date.now() / 1000) | 0) % 1000000).padStart(6, '0');
+      const no =
+        'SL-' + String(((Date.now() / 1000) | 0) % 1000000).padStart(6, '0');
       const h = Math.floor(game.timeOfDay ?? 12),
         m = Math.floor(((game.timeOfDay ?? 12) % 1) * 60);
       q('.pl-name').textContent = (P.name || 'NICO').toUpperCase() + '  ' + no;
@@ -593,26 +692,59 @@ body.pl-jail-on .pl-radio,body.pl-jail-on .pl-subs{display:none}
       black.style.opacity = '1';
       q('.pl-plac').classList.remove('on');
     }
-    if (J.stage === 7 && J.t > 9.1) {
-      J.stage = 8;
-      const hours = Math.min(24, 3 + 2 * Math.max(1, J.info.peak || 1));
-      const before = game.timeOfDay ?? 12,
-        after = before + hours;
-      game.timeOfDay = after % 24;
-      if (after >= 24) game.day = (game.day ?? 0) + 1;
-      tryCall('env', () => game.env?.regenerateEnvMap?.());
-      game.emit?.('timeSkip', { minutes: hours * 60, reason: 'jail' });
-      const ch = [...new Set(J.info.charges || [])]
-        .filter((c) => c !== 'warrant')
-        .slice(0, 5)
-        .map(fmtCharge);
-      q('.pl-card .pl-ch').textContent = ch.length ? ch.join('  ·  ') : 'Outstanding warrant';
-      q('.pl-card .pl-ts').textContent = `${hours} hours in holding. Weapons confiscated.`;
-      q('.pl-card').classList.add('on');
-      removeSet();
+    // TODO 21 (walkInJail.js): the precinct's own cell block takes the night when it is there; held under the black
+    // while the precinct builds (at most until 18 s), else the old cell shot
+    const walk = game.walkInJail;
+    if (J.stage === 7 && J.t > 9.1 && walk?.state?.J === J) {
+      if (walk.ready(J)) {
+        J.stage = 'walk';
+        removeSet();
+        leaveCell(J);
+        q('.pl-plac').classList.remove('on');
+        if (game.cameraOverride === J.cam) game.cameraOverride = null;
+        resetFov();
+        if (P.script === J.script) P.script = null;
+        hudHidden(false);
+        walk.take(J, { sleep: walkSleep, escape: walkEscape });
+        black.style.opacity = '0';
+      } else if (J.t < 18) return;
+      else walk.cancel();
     }
-    if (J.stage === 8 && J.t > 12.6) {
+    // the cell (built under the black since the booking began); without it the night is the card only
+    if (
+      J.stage === 7 &&
+      J.t > 9.1 &&
+      (J.cellReady || J.cellFailed || J.t > 13)
+    ) {
+      J.stage = 8;
+      J.t8 = J.t;
+      removeSet();
+      if (J.cellReady) enterCell(J);
+      else J.t8 = J.t - 5;
+    }
+    // Space / Enter skips the rest of the night
+    if (J.stage === 8 && J.t - J.t8 > 1.2 && skipPressed()) J.t8 = J.t - 4.6;
+    if (J.stage === 8 && J.t - J.t8 > 4.6) {
       J.stage = 9;
+      J.t9 = J.t;
+      black.style.opacity = '1';
+      q('.pl-cap').classList.remove('on');
+    }
+    if (J.stage === 9 && J.t - J.t9 > 0.8) {
+      J.stage = 10;
+      J.t10 = J.t;
+      leaveCell(J);
+      morning(J);
+      releaseShot(J);
+    }
+    if (J.stage === 10 && J.t - J.t10 > 0.7 && !J.cardOn) {
+      J.cardOn = true;
+      black.style.opacity = '0';
+      q('.pl-card').classList.add('on');
+    }
+    if (J.stage === 10 && J.t - J.t10 > 5.2) {
+      J.stage = 11;
+      J.t11 = J.t;
       q('.pl-card').classList.remove('on');
       if (game.cameraOverride === J.cam) game.cameraOverride = null;
       tryCall('fov', () => {
@@ -624,12 +756,188 @@ body.pl-jail-on .pl-radio,body.pl-jail-on .pl-subs{display:none}
       });
       if (P.script === J.script) P.script = null;
       hudHidden(false);
-      black.style.opacity = '0';
     }
-    if (J.stage === 9 && J.t > 13.4) {
+    // [loading-hush hook] each black of the night (the move to the precinct, the cell built, the morning) loads under
+    // it: the world sound goes down with the black and comes back with the picture (src/audio/loadingHush.js); the
+    // night's music is on the score bus and plays on
+    const dark = black.style.opacity === '1' && J.stage < 11;
+    if (dark !== !!J.hushed) {
+      J.hushed = dark;
+      const hush = game.audio?.loadingHush;
+      if (dark) hush?.hold('jail');
+      else hush?.release('jail', { fadeIn: 0.6, grace: 0 });
+    }
+    if (J.stage === 11 && J.t - J.t11 > 0.8) {
       A.jail = null;
-      game.emit?.('police:released', {});
+      game.emit?.('police:released', { fee: J.fee, hours: J.hours });
     }
+  }
+  // the walk-in jail's two endings: a night on the bunk (on to the morning release), or out (no bail, three stars)
+  function walkSleep(J) {
+    P.script = J.script;
+    hudHidden(true);
+    q('.pl-black').style.opacity = '1';
+    J.stage = 9;
+    J.t9 = J.t;
+  }
+  function walkEscape(J) {
+    if (A.jail !== J) return;
+    hudHidden(false);
+    q('.pl-black').style.opacity = '0';
+    const fee = G.bustFee || 0;
+    if (fee > 0)
+      tryCall('bail back', () =>
+        game.wallet?.earn?.(fee, {
+          category: 'police',
+          memo: 'bail never paid',
+        }),
+      );
+    A.jail = null;
+    game.emit?.('police:escaped', { fee });
+  }
+  function resetFov() {
+    tryCall('fov', () => {
+      const c = game.camera;
+      if (c) {
+        c.fov = game.settings?.fov || 60;
+        c.updateProjectionMatrix();
+      }
+    });
+  }
+  function skipPressed() {
+    const i = game.input;
+    return !!(i?.pressed?.('Space') || i?.pressed?.('Enter'));
+  }
+  // build the holding cell over the precinct while the mugshots run (its textures load under the black)
+  function prepareCell(J, at) {
+    const cell = tryCall(
+      'holding cell',
+      () => buildHoldingCell(game, at),
+      null,
+    );
+    if (!cell) {
+      J.cellFailed = true;
+      return;
+    }
+    J.cell = cell;
+    cell
+      .ready(3500)
+      .then(() => {
+        J.cellReady = true;
+      })
+      .catch(() => {
+        J.cellFailed = true;
+      });
+  }
+  // the night: the clock jumps to late evening (or stays, when it already is night), Nico sits on the bunk, a slow
+  // push in on him through the bars
+  function enterCell(J) {
+    const c = J.cell;
+    const h = game.timeOfDay ?? 12;
+    J.arrestHour = h;
+    J.cellHour = h >= 21 || h < 5 ? (h + 0.4) % 24 : 23.6;
+    game.timeOfDay = J.cellHour;
+    tryCall('env', () => game.env?.regenerateEnvMap?.());
+    c.enter();
+    J.spot = c.seat;
+    J.spotHeading = c.seatHeading;
+    J.script.anim = { speed: 0, grounded: true, idleStyle: 'sitBench' };
+    tryCall('move', () => game.movePlayerTo?.(c.seat.x, c.seat.y, c.seat.z));
+    const from = c.cam.clone();
+    const to = c.cam.clone().lerp(c.look, 0.22);
+    let k = 0;
+    game.cameraOverride = J.cam = (cdt, cam) => {
+      k = Math.min(1, k + cdt / 4.6);
+      cam.position.lerpVectors(from, to, k * k * (3 - 2 * k));
+      cam.lookAt(c.look);
+      if (cam.fov !== 38) {
+        cam.fov = 38;
+        cam.updateProjectionMatrix();
+      }
+      return true;
+    };
+    const hh = String(Math.floor(J.cellHour)).padStart(2, '0');
+    const mm = String(Math.floor((J.cellHour % 1) * 60)).padStart(2, '0');
+    const where = (J.info.station || 'Central Precinct').toUpperCase();
+    q('.pl-cap').textContent = `HOLDING CELL 4   ${hh}:${mm}   ${where}`;
+    q('.pl-cap').classList.add('on');
+    q('.pl-black').style.opacity = '0';
+    sfx(game, 'door', c.seat, 0.6);
+  }
+  function leaveCell(J) {
+    if (!J.cell) return;
+    tryCall('cell leave', () => J.cell.leave());
+    const cell = J.cell;
+    J.cell = null;
+    // after the camera has moved off it (the set frees its GPU side a few seconds later)
+    tryCall('cell hide', () => cell.hide());
+    setTimeout(() => tryCall('cell dispose', () => cell.dispose()), 6000);
+  }
+  // seven in the morning: the hours skipped are the night in the cell
+  function morning(J) {
+    const from = J.arrestHour ?? game.timeOfDay ?? 12;
+    const hours = (7 - from + 24) % 24 || 24;
+    if ((J.cellHour ?? from) >= 7) game.day = (game.day ?? 0) + 1;
+    game.timeOfDay = 7;
+    J.hours = Math.round(hours);
+    tryCall('env', () => game.env?.regenerateEnvMap?.());
+    game.emit?.('timeSkip', {
+      minutes: Math.round(hours * 60),
+      reason: 'jail',
+    });
+  }
+  // release: out of the precinct door in the morning; the card says what it cost
+  // release: out of the precinct door in the morning, facing out (the respawn spot, police/respawn.js), a wide shot
+  // from the street with the station behind him; the card says what it cost
+  function releaseShot(J) {
+    const s = J.set;
+    const h = Number.isFinite(G.lastRespawn?.heading)
+      ? G.lastRespawn.heading
+      : s.heading + Math.PI;
+    J.spot = s.pos;
+    J.spotHeading = h;
+    J.profile = false;
+    J.script.anim = { speed: 0, grounded: true };
+    tryCall('move', () => game.movePlayerTo?.(s.pos.x, s.pos.y, s.pos.z));
+    const fx = Math.sin(h);
+    const fz = Math.cos(h);
+    const cam = new THREE.Vector3(
+      s.pos.x + fx * 6.5 + fz * 2.2,
+      s.pos.y + 2.1,
+      s.pos.z + fz * 6.5 - fx * 2.2,
+    );
+    const look = new THREE.Vector3(
+      s.pos.x - fx * 2,
+      s.pos.y + 1.8,
+      s.pos.z - fz * 2,
+    );
+    game.cameraOverride = J.cam = (cdt, c) => {
+      c.position.copy(cam);
+      c.lookAt(look);
+      if (c.fov !== 50) {
+        c.fov = 50;
+        c.updateProjectionMatrix();
+      }
+      return true;
+    };
+    game.cameraYaw = h + Math.PI;
+    J.fee = G.bustFee || 0;
+    const ch = [...new Set(J.info.charges || [])]
+      .filter((c) => c !== 'warrant')
+      .slice(0, 5)
+      .map(fmtCharge);
+    q('.pl-card .pl-ch').textContent = ch.length
+      ? ch.join('  ·  ')
+      : 'Outstanding warrant';
+    const bail = J.fee.toLocaleString('en-US');
+    const car = G.impounded;
+    const carLine = !car
+      ? ''
+      : car.owned
+        ? `  ${car.name} impounded: $${(car.fee || 0).toLocaleString('en-US')} at the PD impound lot.`
+        : '  The car went back to its owner.';
+    q('.pl-card .pl-ts').textContent =
+      `A night in holding.  Bail $${bail} paid.  Weapons confiscated.${carLine}`;
   }
   game.on?.('arrest', () => startJail());
   game.on?.('playerDied', () => {
@@ -648,9 +956,15 @@ body.pl-jail-on .pl-radio,body.pl-jail-on .pl-subs{display:none}
     if (A.jail) return;
     for (const u of units) if (u.taseCd > 0) u.taseCd -= dt;
     // surrender key: on foot only; pressing again, or the case closing without an officer near, drops the hands
-    if (!P.state.inVehicle && !A.cuff && A.stunT <= 0 && game.input?.pressed?.('KeyH'))
+    if (
+      !P.state.inVehicle &&
+      !A.cuff &&
+      A.stunT <= 0 &&
+      game.input?.pressed?.('KeyH')
+    )
       setSurrender(!A.surrendered);
-    if (A.surrendered && (P.state.inVehicle || P.script !== handsUp)) A.surrendered = false;
+    if (A.surrendered && (P.state.inVehicle || P.script !== handsUp))
+      A.surrendered = false;
     if (A.stunT > 0) {
       A.stunT -= dt;
       if (A.stunT <= 0 && !A.cuff) {
@@ -659,9 +973,11 @@ body.pl-jail-on .pl-radio,body.pl-jail-on .pl-subs{display:none}
     }
     windowTick(dt);
     arrestTick(dt);
+    tryCall('tackle', () => tackle.tick(dt));
     cuffTick(dt);
     // hands up: the walk cycle's own overlay only flails while running, so pose the arms here (after the animation)
-    const up = (A.surrendered || (A.cuff && P.script === handsUp)) && !P.state.inVehicle;
+    const up =
+      (A.surrendered || (A.cuff && P.script === handsUp)) && !P.state.inVehicle;
     A.upK = Math.max(0, Math.min(1, (A.upK || 0) + (up ? dt * 4 : -dt * 5)));
     if (A.upK > 0)
       tryCall('hands up', () =>
@@ -677,9 +993,12 @@ body.pl-jail-on .pl-radio,body.pl-jail-on .pl-subs{display:none}
       nearestUnit(40)
     )
       law.help = 'Press <b>H</b> to put your hands up';
-    else if (A.surrendered && S.level > 0) law.help = 'Hands up. Press <b>H</b> to lower them';
+    else if (A.surrendered && S.level > 0)
+      law.help = 'Hands up. Press <b>H</b> to lower them';
   }
   function reset() {
+    tryCall('tackle.reset', () => tackle.reset());
+    A.pulledFrom = null;
     A.cuff = null;
     A.window = null;
     A.windowDone = false;
@@ -687,13 +1006,20 @@ body.pl-jail-on .pl-radio,body.pl-jail-on .pl-subs{display:none}
     A.stunT = 0;
     if (A.surrendered) setSurrender(false);
   }
-  return Object.assign(A, {
-    tick,
-    tryTase,
-    startJail,
-    reset,
-    get busy() {
-      return !!(A.cuff || A.jail || A.stunT > 0);
-    },
+  // officers tackling a runner (tackle.js); a pinned suspect is cuffed where he lies
+  const tackle = createTackle(game, G, {
+    S,
+    units,
+    comms,
+    A,
+    cuff: (u) => startCuff(u, 0, true),
   });
+  A.tackle = tackle;
+
+  Object.assign(A, { tick, tryTase, startJail, reset });
+  // a live getter (Object.assign used to copy its value once, so busy was always false)
+  Object.defineProperty(A, 'busy', {
+    get: () => !!(A.cuff || A.jail || A.stunT > 0),
+  });
+  return A;
 }

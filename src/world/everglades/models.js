@@ -56,12 +56,17 @@ export function partsOf(scene, pre = null) {
     const m = o.matrixWorld.clone();
     if (pre) m.premultiply(pre);
     const ms = Array.isArray(o.material) ? o.material : [o.material];
-    if (ms.length === 1) out.push({ geometry: o.geometry, material: ms[0], matrix: m });
+    if (ms.length === 1)
+      out.push({ geometry: o.geometry, material: ms[0], matrix: m });
     else
       for (const gr of o.geometry.groups) {
         const g = o.geometry.clone();
         g.clearGroups();
-        g.setIndex(Array.from(o.geometry.index.array.slice(gr.start, gr.start + gr.count)));
+        g.setIndex(
+          Array.from(
+            o.geometry.index.array.slice(gr.start, gr.start + gr.count),
+          ),
+        );
         out.push({ geometry: g, material: ms[gr.materialIndex], matrix: m });
       }
   });

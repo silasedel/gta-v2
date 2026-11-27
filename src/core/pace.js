@@ -13,7 +13,8 @@ let last = performance.now();
 let beat = performance.now();
 (function hb() {
   beat = performance.now();
-  if (typeof window === 'undefined' || !(window.game && window.game.ready)) setTimeout(hb, 4);
+  if (typeof window === 'undefined' || !(window.game && window.game.ready))
+    setTimeout(hb, 4);
 })();
 const since = () => performance.now() - Math.max(last, beat);
 
@@ -87,7 +88,12 @@ export async function initTexturesSliced(renderer, textures, budgetMs = 12) {
 // wait until every program the renderer has created is linked, polling a few per slice (never a blocking query on a
 // program that is still compiling). Gives up after maxMs (the first draw then waits as it did before).
 // r2-web: counters for the loading bar (src/core/loadProgress.js): compile units submitted / done, programs linked / created
-export const compileProgress = { units: 0, unitsDone: 0, programs: 0, linked: 0 };
+export const compileProgress = {
+  units: 0,
+  unitsDone: 0,
+  programs: 0,
+  linked: 0,
+};
 export async function programsReady(renderer, maxMs = 20000) {
   const t0 = performance.now();
   const gl = renderer.getContext();
@@ -114,7 +120,10 @@ export async function programsReady(renderer, maxMs = 20000) {
 // variant of every shader. Compile against a small HDR target instead (the variant the game actually draws with).
 let compileRT = null;
 export function compileTarget(THREE) {
-  if (!compileRT) compileRT = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
+  if (!compileRT)
+    compileRT = new THREE.WebGLRenderTarget(4, 4, {
+      type: THREE.HalfFloatType,
+    });
   return compileRT;
 }
 // The scene's onBeforeRender hooks fix the light set before every render (src/render/perfGuards.v2.js keeps exactly
@@ -150,7 +159,14 @@ function units(o, out) {
   if (o.material) out.push({ __self: o });
   for (const c of o.children) units(c, out);
 }
-export async function compileSliced(renderer, THREE, objects, camera, scene, budgetMs = 12) {
+export async function compileSliced(
+  renderer,
+  THREE,
+  objects,
+  camera,
+  scene,
+  budgetMs = 12,
+) {
   const list = [];
   for (const o of objects) if (o) units(o, list);
   compileProgress.units = list.length;

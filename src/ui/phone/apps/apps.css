@@ -1283,7 +1283,11 @@
   font: 700 22px var(--kp-display);
   font-style: normal;
   color: #fff;
-  background: linear-gradient(160deg, hsl(var(--h) 60% 62%), hsl(calc(var(--h) + 40) 55% 45%));
+  background: linear-gradient(
+    160deg,
+    hsl(var(--h) 60% 62%),
+    hsl(calc(var(--h) + 40) 55% 45%)
+  );
   box-shadow:
     0 0 0 2.5px var(--bg),
     0 0 0 4.5px #ff5fb8;
@@ -1479,7 +1483,11 @@
 }
 .st-wprev[data-wall='dusk'] {
   background:
-    radial-gradient(70% 38% at 78% 30%, rgba(255, 214, 140, 0.95), transparent 70%),
+    radial-gradient(
+      70% 38% at 78% 30%,
+      rgba(255, 214, 140, 0.95),
+      transparent 70%
+    ),
     linear-gradient(
       172deg,
       #1d1747 0%,
@@ -1492,12 +1500,27 @@
 }
 .st-wprev[data-wall='lagoon'] {
   background:
-    radial-gradient(70% 40% at 25% 22%, rgba(140, 240, 225, 0.7), transparent 70%),
-    linear-gradient(168deg, #062b44 0%, #075f73 38%, #19a29b 66%, #8fd6c0 86%, #f1dcae 100%);
+    radial-gradient(
+      70% 40% at 25% 22%,
+      rgba(140, 240, 225, 0.7),
+      transparent 70%
+    ),
+    linear-gradient(
+      168deg,
+      #062b44 0%,
+      #075f73 38%,
+      #19a29b 66%,
+      #8fd6c0 86%,
+      #f1dcae 100%
+    );
 }
 .st-wprev[data-wall='midnight'] {
   background:
-    radial-gradient(60% 34% at 70% 24%, rgba(120, 90, 255, 0.55), transparent 70%),
+    radial-gradient(
+      60% 34% at 70% 24%,
+      rgba(120, 90, 255, 0.55),
+      transparent 70%
+    ),
     linear-gradient(170deg, #04050b 0%, #0f1433 46%, #24164a 74%, #3a1a4a 100%);
 }
 .st-vol {

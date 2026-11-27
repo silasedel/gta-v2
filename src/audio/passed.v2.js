@@ -40,15 +40,28 @@ export async function initV2(game) {
   .ps-passed.on .t{transform:scale(1);filter:none}
   .ps-passed .s{position:relative;margin-top:10px;font:700 26px/1.2 var(--ps-sans);color:#fff;letter-spacing:.08em;text-shadow:0 2px 8px rgba(0,0,0,.7);opacity:0;transform:translateY(8px);transition:opacity .4s .35s,transform .4s .35s}
   .ps-passed.on .s{opacity:1;transform:none}
-  .ps-passed .s b{color:#7dffb0}`;
+  .ps-passed .s b{color:#7dffb0}
+  .ps-passed .img{position:absolute;left:0;top:50%;width:100vw;height:auto;transform:translateY(-50%) scaleY(.6);opacity:0;display:none}
+  .ps-passed.img-on .img{display:block}
+  .ps-passed.img-on.on .img{opacity:1;transform:translateY(-50%);transition:opacity .3s,transform .35s cubic-bezier(.2,1.3,.4,1)}
+  .ps-passed.img-on .band,.ps-passed.img-on .t{display:none}
+  .ps-passed.img-on .s{margin-top:calc(100vw / 3 * .42)}`;
   document.head.appendChild(css);
   const el = document.createElement('div');
   el.className = 'ps-passed';
-  el.innerHTML = '<div class="band"></div><div class="t"></div><div class="s"></div>';
+  // user (Nov 20): "Mission Passed" uses the user's own banner image (public/assets/ui/screens/mission_passed.png,
+  // with its transparency), edge to edge across the screen at its own height; other titles keep the text card
+  el.innerHTML =
+    `<img class="img" alt="" src="${BASE}assets/ui/screens/mission_passed.png">` +
+    '<div class="band"></div><div class="t"></div><div class="s"></div>';
   document.body.appendChild(el);
   let hideT = 0;
 
   function card(title, sub) {
+    el.classList.toggle(
+      'img-on',
+      /^mission passed$/i.test(String(title).trim()),
+    );
     el.querySelector('.t').textContent = title;
     el.querySelector('.s').innerHTML = sub || '';
     el.classList.remove('on');
@@ -88,7 +101,8 @@ export async function initV2(game) {
         s.onended = () => {
           const v = A.busVolumes || {};
           for (const k of ['radio', 'music'])
-            if (Math.abs((v[k] ?? 0) - ducked[k]) < 1e-3) A.setBusVolume?.(k, keep[k]);
+            if (Math.abs((v[k] ?? 0) - ducked[k]) < 1e-3)
+              A.setBusVolume?.(k, keep[k]);
         };
         s.start();
         game.emit?.('passedStinger', {});
@@ -118,7 +132,8 @@ export async function initV2(game) {
   warm();
 
   game.on?.('jobEnd', (d) => {
-    if (d?.ok) play({ title: 'Job Passed', sub: d.pay ? `<b>+${fmt(d.pay)}</b>` : '' });
+    if (d?.ok)
+      play({ title: 'Job Passed', sub: d.pay ? `<b>+${fmt(d.pay)}</b>` : '' });
   });
   game.on?.('activityEnd', (d) => {
     if (d?.success) play({ title: 'Passed' });
@@ -127,6 +142,9 @@ export async function initV2(game) {
     if (d?.won) play({ title: 'Turf Taken', sub: 'The corner is yours' });
   });
   game.on?.('businessBought', (d) =>
-    play({ title: 'Business Acquired', sub: d?.price ? `<b>-${fmt(d.price)}</b>` : '' }),
+    play({
+      title: 'Business Acquired',
+      sub: d?.price ? `<b>-${fmt(d.price)}</b>` : '',
+    }),
   );
 }

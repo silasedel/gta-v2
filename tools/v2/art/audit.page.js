@@ -11,7 +11,8 @@
 (() => {
   const T = game.THREE;
   if (game.lookRM === undefined) game.lookRM = true; // r2-look debug mode 2 (lookV.w = 2: roughness, metalness) is in look3.js since 13:10 Nov 17
-  const s2l = (c) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+  const s2l = (c) =>
+    c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
   const cv = document.createElement('canvas');
   cv.width = cv.height = 64;
   const cx = cv.getContext('2d', { willReadFrequently: true });
@@ -92,7 +93,8 @@
     return info;
   }
   const S =
-    window.__ART || (window.__ART = { mats: new Map(), views: [], idOf: new Map(), byId: [] });
+    window.__ART ||
+    (window.__ART = { mats: new Map(), views: [], idOf: new Map(), byId: [] });
   window.__artReset = () => {
     S.mats.clear();
     S.views.length = 0;
@@ -112,7 +114,8 @@
             )
             .slice(0, 3)
         : [];
-      if (p.name || u.length) a.push((p.name || '') + (u.length ? '{' + u.join(',') + '}' : ''));
+      if (p.name || u.length)
+        a.push((p.name || '') + (u.length ? '{' + u.join(',') + '}' : ''));
     }
     return a.join(' < ');
   };
@@ -136,13 +139,19 @@
       im = m.clone();
       im.uniforms = Object.assign({}, m.uniforms, {
         uArtIdC: {
-          value: new T.Vector3((id & 255) / 255, ((id >> 8) & 255) / 255, ((id >> 16) & 255) / 255),
+          value: new T.Vector3(
+            (id & 255) / 255,
+            ((id >> 8) & 255) / 255,
+            ((id >> 16) & 255) / 255,
+          ),
         },
       });
       const fs = m.fragmentShader,
         k = fs.lastIndexOf('}');
       im.fragmentShader =
-        'uniform vec3 uArtIdC;\n' + fs.slice(0, k) + '\n gl_FragColor = vec4(uArtIdC, 1.0);\n}';
+        'uniform vec3 uArtIdC;\n' +
+        fs.slice(0, k) +
+        '\n gl_FragColor = vec4(uArtIdC, 1.0);\n}';
       im.transparent = false;
       im.blending = T.NormalBlending;
       im.depthWrite = true;
@@ -153,8 +162,15 @@
     }
     const cut =
       m.map &&
-      (m.alphaTest > 0 || m.alphaToCoverage || m.alphaHash || (m.transparent && m.opacity > 0.05));
-    im = new T.MeshBasicMaterial({ fog: false, side: m.side ?? T.FrontSide, toneMapped: false });
+      (m.alphaTest > 0 ||
+        m.alphaToCoverage ||
+        m.alphaHash ||
+        (m.transparent && m.opacity > 0.05));
+    im = new T.MeshBasicMaterial({
+      fog: false,
+      side: m.side ?? T.FrontSide,
+      toneMapped: false,
+    });
     im.color.setRGB(
       (id & 255) / 255,
       ((id >> 8) & 255) / 255,
@@ -180,7 +196,8 @@
     idMats.set(m, im);
     return im;
   }
-  const skip = (o) => !o.isMesh || o.isSprite || o.isLine || o.isPoints || o.userData?.artSkip;
+  const skip = (o) =>
+    !o.isMesh || o.isSprite || o.isLine || o.isPoints || o.userData?.artSkip;
   window.__artCover = async (tag, scale = 0.5) => {
     const r = game.renderer,
       cam = game.camera,
@@ -217,7 +234,9 @@
           break;
         }
       if (any) break;
-      await new Promise((res) => requestAnimationFrame(() => setTimeout(res, 60)));
+      await new Promise((res) =>
+        requestAnimationFrame(() => setTimeout(res, 60)),
+      );
     }
     // optional on-screen roughness / metalness (r2-look debug mode lookV.w = 2, advertised by game.lookRM): the shaded values after
     // every map and shader patch (the static estimate misses remaps such as the kit's wood or the prop arrays)
@@ -298,7 +317,9 @@
           break;
         }
       if (any) break;
-      await new Promise((res) => requestAnimationFrame(() => setTimeout(res, 60)));
+      await new Promise((res) =>
+        requestAnimationFrame(() => setTimeout(res, 60)),
+      );
     }
     r.shadowMap.autoUpdate = sa;
     rt.dispose();
@@ -332,7 +353,8 @@
       if (!e) continue;
       e.cover[tag] = (e.cover[tag] || 0) + c / N;
       const a = acc.get(id);
-      if (a && a[3] > 4) e.scr[tag] = [a[0] / a[3], a[1] / a[3], a[2] / a[3], a[3]];
+      if (a && a[3] > 4)
+        e.scr[tag] = [a[0] / a[3], a[1] / a[3], a[2] / a[3], a[3]];
       if (a && a[6] > 4) {
         e.rm = e.rm || {};
         e.rm[tag] = [a[4] / a[6], a[5] / a[6]];
@@ -343,7 +365,9 @@
       sky: sky / N,
       w,
       h,
-      cam: [cam.position.x, cam.position.y, cam.position.z].map((v) => +v.toFixed(1)),
+      cam: [cam.position.x, cam.position.y, cam.position.z].map(
+        (v) => +v.toFixed(1),
+      ),
     });
     return { tag, mats: cnt.size, sky: +(sky / N).toFixed(3), calls, tries };
   };
@@ -445,7 +469,9 @@
       }
       const col = m.color ? [m.color.r, m.color.g, m.color.b] : [1, 1, 1];
       const tm = mi && mi.lin ? (mi.srgb ? mi.lin : mi.raw) : [1, 1, 1];
-      const est = [0, 1, 2].map((i) => col[i] * tm[i] * (vc ? vc[i] : 1) * (ic ? ic[i] : 1));
+      const est = [0, 1, 2].map(
+        (i) => col[i] * tm[i] * (vc ? vc[i] : 1) * (ic ? ic[i] : 1),
+      );
       // on-screen albedo (coverage-weighted over views), when the albedo branch produced it
       let scr = null,
         sw = 0;
@@ -456,9 +482,18 @@
         sw += c;
       }
       if (scr && sw) scr = scr.map((v) => v / sw);
-      const lit = m.isMeshStandardMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial;
-      const rough = m.roughness !== undefined ? m.roughness * (ri && ri.raw ? ri.raw[1] : 1) : null;
-      const metal = m.metalness !== undefined ? m.metalness * (me && me.raw ? me.raw[2] : 1) : null;
+      const lit =
+        m.isMeshStandardMaterial ||
+        m.isMeshLambertMaterial ||
+        m.isMeshPhongMaterial;
+      const rough =
+        m.roughness !== undefined
+          ? m.roughness * (ri && ri.raw ? ri.raw[1] : 1)
+          : null;
+      const metal =
+        m.metalness !== undefined
+          ? m.metalness * (me && me.raw ? me.raw[2] : 1)
+          : null;
       let tx = null;
       if (mi && mi.w) {
         const ds = objs
@@ -479,7 +514,8 @@
           /\.glb|gltf/i.test(chain(o0))
         ),
         custom:
-          !!(m.onBeforeCompile && m.onBeforeCompile.toString().length > 30) || m.isShaderMaterial,
+          !!(m.onBeforeCompile && m.onBeforeCompile.toString().length > 30) ||
+          m.isShaderMaterial,
         color: col.map((v) => +v.toFixed(3)),
         vc: vc && vc.map((v) => +v.toFixed(3)),
         ic: ic && ic.map((v) => +v.toFixed(3)),
@@ -500,7 +536,9 @@
                 m0 += v[1] * c;
                 wsum += c;
               }
-              return wsum ? [+(r0 / wsum).toFixed(3), +(m0 / wsum).toFixed(3)] : null;
+              return wsum
+                ? [+(r0 / wsum).toFixed(3), +(m0 / wsum).toFixed(3)]
+                : null;
             })()
           : null,
         rough: rough === null ? null : +rough.toFixed(3),
@@ -517,7 +555,9 @@
         bump: m.bumpMap ? +(m.bumpScale ?? 1).toFixed(3) : null,
         shaderPBR: !!(
           m.onBeforeCompile &&
-          /roughnessFactor\s*=|metalnessFactor\s*=/.test(m.onBeforeCompile.toString())
+          /roughnessFactor\s*=|metalnessFactor\s*=/.test(
+            m.onBeforeCompile.toString(),
+          )
         ),
         calCls: m.userData?.artCal?.cls || null,
         noColor: m.colorWrite === false || (m.opacity === 0 && m.transparent),
@@ -530,7 +570,8 @@
         ccR: m.clearcoatRoughness ?? null,
         emissive: m.emissive
           ? +(
-              Math.max(m.emissive.r, m.emissive.g, m.emissive.b) * (m.emissiveIntensity ?? 1)
+              Math.max(m.emissive.r, m.emissive.g, m.emissive.b) *
+              (m.emissiveIntensity ?? 1)
             ).toFixed(3)
           : 0,
         emMap: !!m.emissiveMap,
@@ -539,7 +580,9 @@
         side: m.side,
         opacity: m.opacity,
         texel: tx && +tx.toFixed(1),
-        cover: Object.fromEntries(Object.entries(e.cover).map(([k, v]) => [k, +v.toFixed(5)])),
+        cover: Object.fromEntries(
+          Object.entries(e.cover).map(([k, v]) => [k, +v.toFixed(5)]),
+        ),
       });
     }
     return out;

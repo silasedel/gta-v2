@@ -59,7 +59,10 @@ export function loadModels() {
       Object.keys(mods).map((p) =>
         mods[p]()
           .then((m) => {
-            for (const d of [...(m.MODELS || []), ...(m.default ? [m.default] : [])])
+            for (const d of [
+              ...(m.MODELS || []),
+              ...(m.default ? [m.default] : []),
+            ])
               if (d && d.key) MODELS[d.key] = d;
           })
           .catch((e) => {
@@ -71,7 +74,8 @@ export function loadModels() {
   );
 }
 export const modelKeys = () => Object.keys(MODELS);
-export const byCategory = (cat) => Object.values(MODELS).filter((d) => d.category === cat);
+export const byCategory = (cat) =>
+  Object.values(MODELS).filter((d) => d.category === cat);
 
 // Assemble one boat. Returns { root, id, def, opt, mats, anchors, parts, H, hullPts, floats, tris, dispose() }.
 export function buildBoat(key, seed = 1, opts = {}) {
@@ -87,7 +91,11 @@ export function* buildBoatSteps(key, seed = 1, opts = {}, sliceMs = Infinity) {
   if (!def) throw new Error('unknown boat model ' + key);
   const id = makeIdentity(def, seed, opts.identity || {});
   const r = rng((seed * 2654435761) >>> 0);
-  const opt = Object.assign({}, def.roll ? def.roll(r, id) : {}, opts.opt || {});
+  const opt = Object.assign(
+    {},
+    def.roll ? def.roll(r, id) : {},
+    opts.opt || {},
+  );
   id.capacity = def.capacity || Math.round((def.dims.L * def.dims.B) / 2.2);
   const dec = paintDecals(id, {
     hp: opt.hp,
@@ -118,14 +126,19 @@ export function* buildBoatSteps(key, seed = 1, opts = {}, sliceMs = Infinity) {
     clearGlass: !!opt.clearGlass,
     hullMetal: !!(def.hullMetal || opt.hullMetal),
   });
-  if (id.sailColor != null && mats.sail) mats.sail.color.setHex(opt.sailColor ?? id.sailColor);
+  if (id.sailColor != null && mats.sail)
+    mats.sail.color.setHex(opt.sailColor ?? id.sailColor);
   yield;
   const root = K.toObject3D(mats, opts.shadows !== false);
   root.userData.boat = { key, seed };
   const dims = def.dims;
   const hullPts =
     out.hullPts ||
-    (H ? H.colliderPoints(Math.max(0.95, Math.min(1.6, (dims.height || 1) * 0.5))) : boxPts(dims));
+    (H
+      ? H.colliderPoints(
+          Math.max(0.95, Math.min(1.6, (dims.height || 1) * 0.5)),
+        )
+      : boxPts(dims));
   const floats = out.floats || (H ? H.floatPoints() : boxFloats(dims));
   return {
     root,
@@ -153,7 +166,8 @@ function boxPts(d) {
     hl = d.L / 2,
     pts = [];
   for (const x of [hw, -hw])
-    for (const y of [1, -d.draft]) for (const z of [hl, -hl]) pts.push(x * (z > 0 ? 0.5 : 1), y, z);
+    for (const y of [1, -d.draft])
+      for (const z of [hl, -hl]) pts.push(x * (z > 0 ? 0.5 : 1), y, z);
   return new Float32Array(pts);
 }
 function boxFloats(d) {

@@ -4,6 +4,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GradeShader } from './gradeShader.js';
@@ -17,7 +18,26 @@ import {
 import { WEATHER_U } from './wetSurfaces.js';
 import { LOOK_OFF } from '../world/env/fogChunks.js';
 import { LOOK_U, LOOK_V, LOOK_W, LOOK3_DEFAULT } from './look3.js';
+// NIGHT_GRADE (render track, Nov 20, user: "night is too crushed, silhouettes too heavy"): at night the grade's black
+// point no longer crushes, a small lift keeps the shadow floor readable, auto exposure may open up further (+0.8 stop
+// instead of +0.6) and the sky fill drops less (55 % instead of 35 %). Street lamps and shop light do the rest
+// (env/lamps.js NIGHT_LIGHT). ?nightgrade=0 = old.
+// RCAS_SOFT (render track, Nov 20): gentler FSR sharpening, see the fsr block. ?rcassoft=0 = old
+const RCAS_SOFT = !(
+  typeof location !== 'undefined' && /[?&]rcassoft=0\b/.test(location.search)
+);
+const NIGHT_GRADE = !(
+  typeof location !== 'undefined' && /[?&]nightgrade=0\b/.test(location.search)
+);
+// GRADE_NOV21 (lighting, Nov 21, user: "good and cinematic"): a conservative time-of-day trim on top of the grade
+// and cine.js, uniforms only (no frame cost): golden hour / sunrise a touch warmer in the highlights and richer, midday
+// a little more saturated with shade not going inky, blue hour and night navy in the shadows while lamp-lit highlights
+// stay warm. ?grade=old = without it.
+const GRADE_NOV21 = !(
+  typeof location !== 'undefined' && /[?&]grade=old\b/.test(location.search)
+);
 import { SunRaysPass } from './sunRays.js';
+import { FsrPass } from './fsr.js';
 import { applyCine } from './cine.js';
 
 // Pipeline (HDR linear until OutputPass, display-referred after):
@@ -32,7 +52,8 @@ import { applyCine } from './cine.js';
   const m = /[?&]aniso=(\d+)/.exec(q);
   const on = RENDER_R2_PAGE;
   const n = m ? +m[1] : on ? 8 : 0;
-  if (n > 0 && THREE.Texture.DEFAULT_ANISOTROPY < n) THREE.Texture.DEFAULT_ANISOTROPY = n;
+  if (n > 0 && THREE.Texture.DEFAULT_ANISOTROPY < n)
+    THREE.Texture.DEFAULT_ANISOTROPY = n;
 }
 export function createPost(game) {
   const { renderer, scene, camera } = game;
@@ -43,7 +64,9 @@ export function createPost(game) {
   // the quality preset may pick a ratio between "at least 1920x1080 internal" and native (game.quality.dpr())
   const targetPR = () => {
     const q = game.quality?.dpr?.();
-    return Number.isFinite(q) && q > 0 ? q : Math.min(window.devicePixelRatio || 1, 2);
+    return Number.isFinite(q) && q > 0
+      ? q
+      : Math.min(window.devicePixelRatio || 1, 2);
   };
   renderer.setPixelRatio(NATIVE_PR);
   renderer.setSize(window.innerWidth, window.innerHeight, false);
@@ -59,7 +82,11 @@ export function createPost(game) {
   });
   // scene depth as a texture (cloned to both composer buffers): the contact-AO pass reads it, no extra scene render
   try {
-    target.depthTexture = new THREE.DepthTexture(W * pr, H * pr, THREE.UnsignedIntType);
+    target.depthTexture = new THREE.DepthTexture(
+      W * pr,
+      H * pr,
+      THREE.UnsignedIntType,
+    );
     target.depthTexture.format = THREE.DepthFormat;
   } catch (e) {
     console.warn('[post] no depth texture', e);
@@ -86,7 +113,13 @@ export function createPost(game) {
   let sceneDepth = null;
   // MSAA (per preset, look.msaa): only the scene pass renders multisampled, into its own target, and is resolved once
   // into the composer buffer. (MSAA on the composer buffers made every full-screen pass pay a resolve.)
-  const msaaRT = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 });
+  const SCENE_RT = !(
+    typeof location !== 'undefined' && /[?&]scenert=0\b/.test(location.search)
+  );
+  const msaaRT = new THREE.WebGLRenderTarget(4, 4, {
+    type: THREE.HalfFloatType,
+    samples: 4,
+  });
   try {
     msaaRT.depthTexture = new THREE.DepthTexture(4, 4, THREE.UnsignedIntType);
     msaaRT.depthTexture.format = THREE.DepthFormat;
@@ -119,7 +152,10 @@ export function createPost(game) {
     };
     const scenePass = (r, wb, rb, dt, mask) => {
       const n = LOOK_OFF ? 0 : (game.quality?.current?.look?.msaa ?? 0);
-      if (n > 0 && msaaRT.depthTexture) {
+      // without MSAA the scene still renders into its own target (one copy into the composer buffer): drawn straight
+      // into the composer buffer, the Everglades rendered black from the 60 FPS mode's "no MSAA" on (QA Nov 22, bisected to
+      // f102a95ed; the water's depth / colour blit out of the target it is drawing into). ?scenert=0 = draw direct.
+      if ((n > 0 || SCENE_RT) && msaaRT.depthTexture) {
         if (msaaRT.samples !== n) {
           msaaRT.samples = n;
           msaaRT.dispose();
@@ -159,7 +195,10 @@ export function createPost(game) {
     });
     const gtaoSetSize = gtao.setSize.bind(gtao);
     gtao.setSize = (w, h) =>
-      gtaoSetSize(Math.max(1, Math.floor(w / 2)), Math.max(1, Math.floor(h / 2)));
+      gtaoSetSize(
+        Math.max(1, Math.floor(w / 2)),
+        Math.max(1, Math.floor(h / 2)),
+      );
     gtao.enabled = false;
     // GTAO's G-buffer pass calls renderer.render(): skip the (already rendered) shadow map there
     const gtaoRender = gtao.render.bind(gtao);
@@ -187,6 +226,7 @@ export function createPost(game) {
   // rotation (every 4x4 block holds all 16 rotations, shifted by a golden-ratio step per frame) and pass 2 averages the
   // 4x4 block with a depth-aware weight: smooth in a single frame, TAA only removes what is left.
   let ao = null;
+  const AO_HALF = !/[?&]aohalf=0\b/.test(location.search);
   try {
     if (!target.depthTexture) throw new Error('depth texture unavailable');
     const aoRT = new THREE.WebGLRenderTarget(4, 4, {
@@ -354,15 +394,28 @@ export function createPost(game) {
         uTexel: { value: new THREE.Vector2(1, 1) },
         uShare: { value: 0 },
         uBlur: { value: 1 },
+        // half-res AO (Nov 20): the pixel's own full-res depth is the reference of the depth-aware blur
+        tDepthR: { value: null },
+        uProjInvR: { value: new THREE.Matrix4() },
+        uHalf: { value: 0 },
       },
       vertexShader:
         'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
       fragmentShader: /* glsl */ `
         uniform sampler2D tDiffuse; uniform sampler2D tAO; uniform vec2 uTexel; uniform float uShare, uBlur;
+        uniform sampler2D tDepthR; uniform mat4 uProjInvR; uniform float uHalf;
         varying vec2 vUv;
         void main() {
           vec4 c = texture2D( tDiffuse, vUv );
           vec2 a0 = texture2D( tAO, vUv ).xy;
+          if ( uHalf > 0.5 ) {
+            // the AO is drawn at half resolution: this pixel's own depth decides which neighbours belong to its surface,
+            // so the AO of a background texel never bleeds onto a foreground edge
+            float d = texture2D( tDepthR, vUv ).x;
+            if ( d >= 0.99995 ) { gl_FragColor = c; return; }
+            vec4 v = uProjInvR * vec4( vUv * 2.0 - 1.0, d * 2.0 - 1.0, 1.0 );
+            a0.y = -v.z / v.w;
+          }
           if ( a0.y > 5e4 ) { gl_FragColor = c; return; }
           // 4x4 block (offsets -2..+1): covers all 16 kernel rotations; depth-aware so AO never bleeds across silhouettes
           float sw = 0.0, sa = 0.0, tol = 1.0 / ( 0.04 * a0.y + 0.02 );
@@ -384,18 +437,24 @@ export function createPost(game) {
     });
     ao.material.depthTest = false;
     ao.material.depthWrite = false;
-    ao.uniforms = new Proxy(ao.uniforms, { get: (t, k) => t[k] ?? aoMat.uniforms[k] }); // old callers tune uRadius / uIntensity / uFar here
+    ao.uniforms = new Proxy(ao.uniforms, {
+      get: (t, k) => t[k] ?? aoMat.uniforms[k],
+    }); // old callers tune uRadius / uIntensity / uFar here
     const aoRender = ao.render.bind(ao);
     ao.render = (r, wb, rb, dt, mask) => {
       const U = aoMat.uniforms;
-      if (aoRT.width !== rb.width || aoRT.height !== rb.height) aoRT.setSize(rb.width, rb.height);
+      // perf (Nov 20): the AO is drawn at half resolution (a quarter of the pixels); ?aohalf=0 = full resolution
+      const aw = AO_HALF ? Math.ceil(rb.width / 2) : rb.width,
+        ah = AO_HALF ? Math.ceil(rb.height / 2) : rb.height;
+      if (aoRT.width !== aw || aoRT.height !== ah) aoRT.setSize(aw, ah);
       U.tDepth.value = sceneDepth || rb.depthTexture;
       U.uProjInv.value.copy(camera.projectionMatrixInverse);
       U.uProjY.value = camera.projectionMatrix.elements[5];
       U.uAspect.value = W / H;
-      U.uRes.value.set(rb.width, rb.height);
+      U.uRes.value.set(aw, ah);
       U.uLook3.value = game.look3 && game.look3Parts?.ao !== false ? 1 : 0;
-      U.uIntensity.value = game.look3 && game.lookR2 !== false ? (game.lookAOR2 ?? 1.4) : 1.5; // r2-look: contact AO (user: shade went muddy at 1.9; AO darkens contact, not whole shade areas)
+      U.uIntensity.value =
+        game.look3 && game.lookR2 !== false ? (game.lookAOR2 ?? 1.4) : 1.5; // r2-look: contact AO (user: shade went muddy at 1.9; AO darkens contact, not whole shade areas)
       {
         // ground cloud shadows (look3 + round 2, by day, fading out with overcast where the whole sky already dims the sun)
         const env = game.env,
@@ -438,7 +497,10 @@ export function createPost(game) {
       r.setRenderTarget(aoRT);
       r.render(aoScene, aoCam);
       ao.material.uniforms.tAO.value = aoRT.texture;
-      ao.material.uniforms.uTexel.value.set(1 / rb.width, 1 / rb.height);
+      ao.material.uniforms.uTexel.value.set(1 / aw, 1 / ah);
+      ao.material.uniforms.uHalf.value = AO_HALF ? 1 : 0;
+      ao.material.uniforms.tDepthR.value = U.tDepth.value;
+      ao.material.uniforms.uProjInvR.value.copy(camera.projectionMatrixInverse);
       const r2 = game.lookR2 !== false;
       U.uR2.value = r2 ? 1 : 0;
       ao.material.uniforms.uBlur.value = r2 ? 1 : 0;
@@ -476,6 +538,8 @@ export function createPost(game) {
         uSunCol: { value: new THREE.Color() },
         uK: { value: 0 },
         uFrameN: FRAME_NOISE,
+        tShaft: { value: null },
+        uHalf: { value: 0 },
       },
       vertexShader:
         'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
@@ -483,14 +547,15 @@ export function createPost(game) {
         #include <packing>
         uniform sampler2D tDiffuse; uniform sampler2D tDepth; uniform mat4 uProjInv, uViewInv, uNearM, uFarM;
         uniform sampler2D tNear; uniform sampler2D tFar; uniform vec3 uSunDir; uniform vec3 uSunCol; uniform float uK, uFrameN;
+        uniform sampler2D tShaft; uniform float uHalf;
         varying vec2 vUv;
         float lit( sampler2D m, mat4 M, vec3 w, out bool inside ) {
           vec4 sc = M * vec4( w, 1.0 ); sc.xyz /= sc.w;
           inside = all( greaterThan( sc.xy, vec2( 0.01 ) ) ) && all( lessThan( sc.xy, vec2( 0.99 ) ) ) && sc.z < 1.0;
           return step( sc.z - 0.0008, unpackRGBAToDepth( texture2D( m, sc.xy ) ) );
         }
-        void main() {
-          vec4 c = texture2D( tDiffuse, vUv );
+        // the in-scatter along this pixel's view ray (sun-lit share x phase x length)
+        float shaft() {
           float d = texture2D( tDepth, vUv ).x;
           vec4 v = uProjInv * vec4( vUv * 2.0 - 1.0, d * 2.0 - 1.0, 1.0 ); vec3 P = v.xyz / v.w;
           float L = min( length( P ), 90.0 );
@@ -507,10 +572,40 @@ export function createPost(game) {
             acc += inN ? ln : lit( tFar, uFarM, w, inF );
           }
           acc /= float( N );
-          c.rgb += uSunCol * ( acc * ph * uK * L );
+          return acc * ph * L;
+        }
+        void main() {
+        #ifdef SHAFT_MARCH
+          gl_FragColor = vec4( shaft(), 0.0, 0.0, 1.0 );
+        #else
+          vec4 c = texture2D( tDiffuse, vUv );
+          float s = uHalf > 0.5 ? texture2D( tShaft, vUv ).r : shaft();
+          c.rgb += uSunCol * ( s * uK );
           gl_FragColor = c;
+        #endif
         }`,
     });
+    // perf (Nov 20): the ray march runs at half resolution into its own target (a soft haze: no visible loss); the pass
+    // then only adds it. ?shafthalf=0 = full resolution march in the pass itself.
+    const SHAFT_HALF = !/[?&]shafthalf=0\b/.test(location.search);
+    const shaftRT = new THREE.WebGLRenderTarget(4, 4, {
+      type: THREE.HalfFloatType,
+      format: THREE.RedFormat,
+      depthBuffer: false,
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+    });
+    const marchMat = new THREE.ShaderMaterial({
+      name: 'SouthlineSunShaftsMarch',
+      uniforms: shafts.uniforms,
+      defines: { SHAFT_MARCH: 1 },
+      vertexShader:
+        'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4( position.xy, 0.0, 1.0 ); }',
+      fragmentShader: shafts.material.fragmentShader,
+      depthTest: false,
+      depthWrite: false,
+    });
+    const marchQuad = new FullScreenQuad(marchMat);
     shafts.material.depthTest = false;
     shafts.material.depthWrite = false;
     const shRender = shafts.render.bind(shafts);
@@ -526,6 +621,18 @@ export function createPost(game) {
       U.uFarM.value.copy(env.sun.shadow.matrix);
       U.uSunDir.value.copy(env.sunDir);
       U.uSunCol.value.copy(env.sun.color).multiplyScalar(env.sun.intensity);
+      U.uHalf.value = SHAFT_HALF ? 1 : 0;
+      if (SHAFT_HALF) {
+        const sw = Math.ceil(rb.width / 2),
+          sh = Math.ceil(rb.height / 2);
+        if (shaftRT.width !== sw || shaftRT.height !== sh)
+          shaftRT.setSize(sw, sh);
+        const prev = r.getRenderTarget();
+        r.setRenderTarget(shaftRT);
+        marchQuad.render(r);
+        r.setRenderTarget(prev);
+        U.tShaft.value = shaftRT.texture;
+      }
       shRender(r, wb, rb, dt, mask);
     };
     shafts.enabled = false;
@@ -1022,7 +1129,12 @@ export function createPost(game) {
     velMat.onBeforeRender = (r, s, c, g, obj, group) => {
       let e = prevM.get(obj);
       if (!e) {
-        e = { cur: obj.matrixWorld.clone(), prev: obj.matrixWorld.clone(), f: velFrame, pf: -9 };
+        e = {
+          cur: obj.matrixWorld.clone(),
+          prev: obj.matrixWorld.clone(),
+          f: velFrame,
+          pf: -9,
+        };
         prevM.set(obj, e);
       }
       if (e.f !== velFrame) {
@@ -1031,12 +1143,16 @@ export function createPost(game) {
         e.cur.copy(obj.matrixWorld);
         e.f = velFrame;
       }
-      velMat.uniforms.uPrevModel.value.copy(e.pf >= 0 ? e.prev : obj.matrixWorld); // last drawn = previous (its root was still in between)
+      velMat.uniforms.uPrevModel.value.copy(
+        e.pf >= 0 ? e.prev : obj.matrixWorld,
+      ); // last drawn = previous (its root was still in between)
       const om = Array.isArray(obj.material)
         ? obj.material[group?.materialIndex ?? 0]
         : obj.material;
       velMat.uniforms.uSkip.value =
-        !om || om.transparent || om.visible === false || om.colorWrite === false ? 1 : 0; // glass: what is seen through it is not the car
+        !om || om.transparent || om.visible === false || om.colorWrite === false
+          ? 1
+          : 0; // glass: what is seen through it is not the car
       velMat.uniformsNeedUpdate = true;
     };
     // proxy scene: the dynamic top-level children (re-listed twice a second), drawn without reparenting them
@@ -1053,7 +1169,11 @@ export function createPost(game) {
       const out = [];
       const push = (c, depth) => {
         if (!c.visible) return;
-        if (depth < 2 && c.children.length > 6 && !c.children.some((k) => k.isMesh)) {
+        if (
+          depth < 2 &&
+          c.children.length > 6 &&
+          !c.children.some((k) => k.isMesh)
+        ) {
           for (const k of c.children) push(k, depth + 1);
           return;
         }
@@ -1189,7 +1309,10 @@ export function createPost(game) {
         // r2-render: this frame's view (game code moved the camera after the last render; without this the reprojection
         // used the view of one frame earlier, so every camera move smeared the history by one frame of motion)
         if (game.renderR2 || game.renderVPFix) camera.updateMatrixWorld();
-        curVP.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+        curVP.multiplyMatrices(
+          camera.projectionMatrix,
+          camera.matrixWorldInverse,
+        );
         const e = camera.projectionMatrix.elements;
         e[8] += taa.jx;
         e[9] += taa.jy;
@@ -1212,7 +1335,10 @@ export function createPost(game) {
           try {
             return render3(r, writeBuffer, readBuffer);
           } catch (e) {
-            console.warn('[post] renderR2 TAA failed, back to the old resolve', e);
+            console.warn(
+              '[post] renderR2 TAA failed, back to the old resolve',
+              e,
+            );
             game.renderR2 = false;
             r3Was = false;
             reset = true;
@@ -1272,9 +1398,13 @@ export function createPost(game) {
       U.uFilter.value = game.renderTaaFilter === false ? 0 : 1;
       // jitter in pixels: pixel c sampled the unjittered position c - j, so tap (i, j) sits at (i, j) - j from c's center... the
       // shader adds jo to the offset, so pass -j
-      U.uJitPx.value.set((-taa.jx * readBuffer.width) / 2, (-taa.jy * readBuffer.height) / 2);
+      U.uJitPx.value.set(
+        (-taa.jx * readBuffer.width) / 2,
+        (-taa.jy * readBuffer.height) / 2,
+      );
       U.uCross.value =
-        (game.renderTaaCross ?? (game.quality?.name === 'medium' || game.quality?.name === 'low'))
+        (game.renderTaaCross ??
+        (game.quality?.name === 'medium' || game.quality?.name === 'low'))
           ? 1
           : 0; // r2-render: 0.5 let wind-moved leaves (no motion vectors) keep a smudged history (r2-veg: shrubs as blurry balls)
       U.uReset.value = reset ? 1 : 0;
@@ -1378,7 +1508,8 @@ export function createPost(game) {
       // exposure then lunged toward each new reading. Now time based: at most every 0.3 s, at least every 24th frame.
       const nowS = performance.now() / 1000;
       aePoll();
-      if (!game.look3 || game.look3Parts?.ae === false || !ae.ok || ae.pending) return;
+      if (!game.look3 || game.look3Parts?.ae === false || !ae.ok || ae.pending)
+        return;
       ae.frame++;
       if (ae.frame < 24 && nowS - ae.t < 0.3) return;
       ae.frame = 0;
@@ -1421,14 +1552,17 @@ export function createPost(game) {
       console.warn('[post] auto exposure off', e);
     }
   }
-  const AE_THREE = typeof location !== 'undefined' && /[?&]aeread=three\b/.test(location.search);
+  const AE_THREE =
+    typeof location !== 'undefined' &&
+    /[?&]aeread=three\b/.test(location.search);
   // perf track (Nov 19): auto exposure entirely on the GPU. Any CPU readback (getBufferSubData, even after its fence signaled)
   // is a synchronous round trip to the GPU process: 25-45 ms a second of main-thread stalls in the in-app benchmark, a
   // dropped frame at every reading. Now the 32x18 log-luminance image feeds a 1x1 state target (comp, vel, smoothed log,
   // valid) updated every frame by the same smoothing / dead zone / spring as the CPU version below, and the output pass
   // multiplies the HDR picture by 2^comp before tone mapping. ?aeread=cpu = the fenced readback, ?aeread=three = oldest.
   const AE_GPU = !(
-    typeof location !== 'undefined' && /[?&]aeread=(cpu|three)\b/.test(location.search)
+    typeof location !== 'undefined' &&
+    /[?&]aeread=(cpu|three)\b/.test(location.search)
   );
   const aeU = {
     tLum: { value: lumRT.texture },
@@ -1459,7 +1593,8 @@ export function createPost(game) {
     aeInit = false;
   const aeMat = new THREE.ShaderMaterial({
     uniforms: aeU,
-    vertexShader: 'void main() { gl_Position = vec4( position.xy, 0.0, 1.0 ); }',
+    vertexShader:
+      'void main() { gl_Position = vec4( position.xy, 0.0, 1.0 ); }',
     fragmentShader: /* glsl */ `
       uniform sampler2D tLum; uniform sampler2D tPrev;
       uniform float uH, uOn, uLo, uHi, uRef, uStrength, uInstant, uSnap, uUp, uDown;
@@ -1522,7 +1657,9 @@ export function createPost(game) {
   function aeDone() {
     let s = 0;
     for (let i = 0; i < lumW.length; i++)
-      s += lumW[i] * (((lumBuf[i * 4] * 256 + lumBuf[i * 4 + 1]) / 65535) * 16 - 12);
+      s +=
+        lumW[i] *
+        (((lumBuf[i * 4] * 256 + lumBuf[i * 4 + 1]) / 65535) * 16 - 12);
     ae.avgLog = s;
     ae.pending = false;
   }
@@ -1572,7 +1709,10 @@ export function createPost(game) {
     output.uniforms.tAE = { value: null };
     output.uniforms.uAEMix = { value: 0 };
     output.material.fragmentShader = output.material.fragmentShader
-      .replace('void main() {', 'uniform sampler2D tAE; uniform float uAEMix;\nvoid main() {')
+      .replace(
+        'void main() {',
+        'uniform sampler2D tAE; uniform float uAEMix;\nvoid main() {',
+      )
       .replace(
         'gl_FragColor = texture2D( tDiffuse, vUv );',
         'gl_FragColor = texture2D( tDiffuse, vUv ); gl_FragColor.rgb *= mix( 1.0, exp2( texture2D( tAE, vec2( 0.5 ) ).r ), uAEMix );',
@@ -1581,7 +1721,8 @@ export function createPost(game) {
     const outRender = output.render.bind(output);
     output.render = (r, wb, rb, dt, mask) => {
       output.uniforms.tAE.value = aeStateRT[aeFlip].texture;
-      output.uniforms.uAEMix.value = aeInit && renderPass.scene === scene ? 1 : 0;
+      output.uniforms.uAEMix.value =
+        aeInit && renderPass.scene === scene ? 1 : 0;
       outRender(r, wb, rb, dt, mask);
     };
   }
@@ -1592,6 +1733,14 @@ export function createPost(game) {
 
   const grade = new ShaderPass(GradeShader);
   composer.addPass(grade);
+  // Nov 19 (user: "resolution still really high while a gazillion times more efficient"): the internal picture is
+  // brought to the canvas by an FSR 1-style EASU upscale + RCAS sharpen (src/render/fsr.js) instead of the grade pass's
+  // bilinear stretch. On while the internal scale is below the canvas; ?fsr=0 = old bilinear upscale.
+  const fsr = /[?&]fsr=0\b/.test(location.search) ? null : new FsrPass();
+  if (fsr) {
+    fsr.enabled = false;
+    composer.addPass(fsr);
+  }
 
   const gu = grade.uniforms;
   // r2-look: matched grade LUT (loaded once; until it arrives the grade runs without it)
@@ -1611,7 +1760,15 @@ export function createPost(game) {
   );
   // ShaderPass clones uniforms: arrays -> use vectors for safety
   gu.uRes.value = new THREE.Vector2(W * pr, H * pr);
-  for (const k of ['uLift', 'uGamma', 'uGain', 'uShadowTint', 'uHighTint', 'uSunColor', 'uRaysCol'])
+  for (const k of [
+    'uLift',
+    'uGamma',
+    'uGain',
+    'uShadowTint',
+    'uHighTint',
+    'uSunColor',
+    'uRaysCol',
+  ])
     gu[k].value = new THREE.Vector3().fromArray(gu[k].value);
   gu.uSunPos.value = new THREE.Vector2(0.5, 0.5);
 
@@ -1631,7 +1788,10 @@ export function createPost(game) {
   const lookB = { hemi: 0, sun: 0, env: 0 };
   const lookW = { hemi: -1, sun: -1, env: -1 };
   const lookCB = { sky: new THREE.Color(), gnd: new THREE.Color() };
-  const lookCW = { sky: new THREE.Color(-1, -1, -1), gnd: new THREE.Color(-1, -1, -1) };
+  const lookCW = {
+    sky: new THREE.Color(-1, -1, -1),
+    gnd: new THREE.Color(-1, -1, -1),
+  };
 
   // internal render scale (VFX_NOTES #4): only the composer targets shrink; the canvas stays at the quality DPR and
   // the last pass (grade) upscales to it. Driven by frame time with hysteresis (see governor).
@@ -1640,10 +1800,17 @@ export function createPost(game) {
   // hard floor (user requirement): the internal picture never has fewer pixels than 1920x1080
   function scaleFloor() {
     if (game.dynres?.active) return game.dynres.floor ?? 0.5; // r2-perf dynamic resolution (src/render/dynres.v2.js, off by default): its own per-preset floor
-    const full = Math.max(1, W * H) * renderer.getPixelRatio() * renderer.getPixelRatio();
+    const full =
+      Math.max(1, W * H) * renderer.getPixelRatio() * renderer.getPixelRatio();
     const minPx =
-      (!/[?&]res2k=0/.test(location.search) && game.quality?.current?.look?.minPx) || 1920 * 1080; // r6: High / Extra High hold 2560x1440 (quality.v2.js minPx)
-    return Math.min(1, Math.sqrt(minPx / full), Math.sqrt((game.quality?.current?.look?.maxPx || 2560 * 1440) / full));
+      (!/[?&]res2k=0/.test(location.search) &&
+        game.quality?.current?.look?.minPx) ||
+      1920 * 1080; // r6: High / Extra High hold 2560x1440 (quality.v2.js minPx)
+    return Math.min(
+      1,
+      Math.sqrt(minPx / full),
+      Math.sqrt((game.quality?.current?.look?.maxPx || 2560 * 1440) / full),
+    );
   }
   function setSize(w, h) {
     W = Math.max(1, w);
@@ -1691,6 +1858,8 @@ export function createPost(game) {
     if (ms <= 0 || ms > 1000) {
       return; // hidden tab: ignore
     }
+    // throttled on purpose in the background (perfGuards evenPacing): not a slow frame
+    if (game.framePacing?.background) return;
     // Nov 19: frames slower than 120 ms used to be ignored as hitches, so at 5 fps the scaler never reacted at all;
     // they now count (clamped), and a run of very slow frames drops the scale fast (emergency below)
     const slowMs = Math.min(ms, 120);
@@ -1703,15 +1872,30 @@ export function createPost(game) {
       const lk = LOOK_OFF ? null : game.quality?.current?.look;
       // Nov 19: the internal picture is capped by pixel count (look.maxPx, about 1440p on High) whatever the display, and
       // when frames stay slow (under ~25 fps for 2 s) the floor may drop to a 1280x720-class picture until it recovers
-      const fullPx = Math.max(1, W * H) * renderer.getPixelRatio() * renderer.getPixelRatio();
-      const capScale = Math.min(1, Math.sqrt((lk?.maxPx || 2560 * 1440) / fullPx));
-      const panicFloor = Math.min(1, Math.sqrt((1920 * 1080) / fullPx)); // user: never below 1080p
+      const fullPx =
+        Math.max(1, W * H) *
+        renderer.getPixelRatio() *
+        renderer.getPixelRatio();
+      const capScale = Math.min(
+        1,
+        Math.sqrt((lk?.maxPx || 2560 * 1440) / fullPx),
+      );
+      // user: never below 1080p; the 30 fps floor (src/render/floor30.v2.js) may allow ~900p at its last level only
+      const panicPx = game.floor30?.panicPx || 1920 * 1080;
+      const panicFloor = Math.min(1, Math.sqrt(panicPx / fullPx));
       // Nov 19b (user: "pixelated"): only a GPU-bound slow frame counts. A CPU-bound game (the usual case) gained nothing
       // from the 720p-class floor and just looked blurry and grainy.
       const gpuSlow = perf.frameMs > 40 && perf.cpuMs < perf.frameMs - 6;
-      emergencyT = gpuSlow ? emergencyT + ms / 1000 : Math.max(0, emergencyT - ms / 1000);
+      emergencyT = gpuSlow
+        ? emergencyT + ms / 1000
+        : Math.max(0, emergencyT - ms / 1000);
       const floorNow = emergencyT > 2 ? panicFloor : scaleFloor();
-      const rsMin = Math.min(capScale, Math.max(lk?.scaleMin ?? 1, floorNow));
+      // the 30 fps floor's last level lets the emergency floor go under the preset's scaleMin (still >= 1600x900)
+      const lkMin =
+        game.floor30?.panicPx && emergencyT > 2
+          ? Math.min(lk?.scaleMin ?? 1, floorNow)
+          : (lk?.scaleMin ?? 1);
+      const rsMin = Math.min(capScale, Math.max(lkMin, floorNow));
       const rsMax = Math.min(capScale, Math.max(lk?.scaleMax ?? 1, rsMin));
       let want = Math.min(rsMax, Math.max(rsMin, renderScale));
       // r2-perf dynamic resolution: while active it owns the scale (target frame time per preset); try/catch -> old governor
@@ -1776,7 +1960,11 @@ export function createPost(game) {
     const h = Math.max(1, window.innerHeight);
     const cur = new THREE.Vector2();
     renderer.getSize(cur);
-    if (cur.x === w && cur.y === h && Math.abs(renderer.getPixelRatio() - targetPR()) < 0.01) {
+    if (
+      cur.x === w &&
+      cur.y === h &&
+      Math.abs(renderer.getPixelRatio() - targetPR()) < 0.01
+    ) {
       return;
     }
     renderer.setPixelRatio(targetPR());
@@ -1786,7 +1974,9 @@ export function createPost(game) {
     setSize(w, h);
   }
   window.addEventListener('resize', fitWindow);
-  document.addEventListener('fullscreenchange', () => requestAnimationFrame(fitWindow));
+  document.addEventListener('fullscreenchange', () =>
+    requestAnimationFrame(fitWindow),
+  );
   fitWindow();
   try {
     const ro = new ResizeObserver(() => fitWindow());
@@ -1818,6 +2008,7 @@ export function createPost(game) {
     ssr,
     shafts,
     sunRays,
+    fsr,
     get renderScale() {
       return renderScale;
     },
@@ -1937,31 +2128,43 @@ export function createPost(game) {
           : L0;
         // r2-look / r2-art: open shade read navy; the sky fill is pulled further toward neutral in round 2
         const skyDesat =
-          game.look3 && game.lookR2 !== false ? (game.lookSkyDesat ?? 0.5) : L.skyDesat;
+          game.look3 && game.lookR2 !== false
+            ? (game.lookSkyDesat ?? 0.5)
+            : L.skyDesat;
         // r2-look (lead / outside critique at the mock-up camera: "brighter and harsher, less natural shading"): softer sun,
         // more sky fill. Round 2 keeps the shade deep through the cast-shadow terms (shadows.js), not through a weak sky.
         const LR =
           game.look3 && game.lookR2 !== false
-            ? game.lookR2L || (game.lookR2L = { hemiDay: 1.2, envDay: 0.5, sunDay: 1.22 })
+            ? game.lookR2L ||
+              (game.lookR2L = { hemiDay: 1.2, envDay: 0.5, sunDay: 1.22 })
             : L;
         // full effect only with the sun well up: at golden hour backlit foliage needs its sky fill (black trees otherwise)
         const sunUp = THREE.MathUtils.smoothstep(env.sunDir?.y ?? 1, 0.12, 0.4);
         const dl = day * sunUp * (1 - (env.indoor || 0));
         // rescale only values environment.js wrote this frame (if it skipped a frame, e.g. paused, nothing compounds)
         if (env.hemi) {
-          if (env.hemi.intensity !== lookW.hemi) lookB.hemi = env.hemi.intensity;
-          env.hemi.intensity = lookW.hemi = lookB.hemi * (1 + (LR.hemiDay - 1) * dl);
+          if (env.hemi.intensity !== lookW.hemi)
+            lookB.hemi = env.hemi.intensity;
+          env.hemi.intensity = lookW.hemi =
+            lookB.hemi * (1 + (LR.hemiDay - 1) * dl);
         }
         if (env.sun) {
           if (env.sun.intensity !== lookW.sun) lookB.sun = env.sun.intensity;
-          env.sun.intensity = lookW.sun = lookB.sun * (1 + (LR.sunDay - 1) * dl);
+          env.sun.intensity = lookW.sun =
+            lookB.sun * (1 + (LR.sunDay - 1) * dl);
         }
         if ('environmentIntensity' in scene) {
-          if (scene.environmentIntensity !== lookW.env) lookB.env = scene.environmentIntensity;
+          if (scene.environmentIntensity !== lookW.env)
+            lookB.env = scene.environmentIntensity;
           // at night the sky env map is mostly a blurred moon: it put round hotspots in glass and lifted the street,
           // so it drops to 35% (night should be dark, lit by lamps and windows)
           scene.environmentIntensity = lookW.env =
-            lookB.env * (1 + (LR.envDay - 1) * dl) * (1 - 0.65 * night * (L.nightEnv ?? 1));
+            lookB.env *
+            (1 + (LR.envDay - 1) * dl) *
+            (1 -
+              (game.nightGrade !== false && NIGHT_GRADE ? 0.45 : 0.65) *
+                night *
+                (L.nightEnv ?? 1));
         }
         // neutral shade (navy-concrete fix): shaded faces were lit only by a saturated blue sky. By day the hemisphere
         // sky colour is pulled toward its own gray and the ground colour gets a warm sun bounce (sun x dry ground
@@ -1976,7 +2179,10 @@ export function createPost(game) {
           const hg = env.hemi.groundColor;
           if (!hc.equals(lookCW.sky)) lookCB.sky.copy(hc);
           if (!hg.equals(lookCW.gnd)) lookCB.gnd.copy(hg);
-          const lum = lookCB.sky.r * 0.2126 + lookCB.sky.g * 0.7152 + lookCB.sky.b * 0.0722;
+          const lum =
+            lookCB.sky.r * 0.2126 +
+            lookCB.sky.g * 0.7152 +
+            lookCB.sky.b * 0.0722;
           const k = skyDesat * dn;
           hc.setRGB(
             lookCB.sky.r + (lum * 1.02 - lookCB.sky.r) * k,
@@ -1994,7 +2200,9 @@ export function createPost(game) {
           lookCW.gnd.copy(hg);
         }
       }
-      const golden0 = day * (1 - THREE.MathUtils.smoothstep(env?.sunDir?.y ?? 0.3, 0.05, 0.3));
+      const golden0 =
+        day *
+        (1 - THREE.MathUtils.smoothstep(env?.sunDir?.y ?? 0.3, 0.05, 0.3));
       // bloom: highlights only by day, a little more at sunset (sun glow), generous at night (neon)
       // interiors (club, bars) glow like night by day too: the bloom night term follows max(night, indoor)
       const bloomNight = Math.max(night, env?.indoor || 0);
@@ -2035,7 +2243,14 @@ export function createPost(game) {
       {
         const A =
           game.lookAE ||
-          (game.lookAE = { ref: -2.0, strength: 0.55, min: -0.3, max: 1.1, up: 0.9, down: 1.8 });
+          (game.lookAE = {
+            ref: -2.0,
+            strength: 0.55,
+            min: -0.3,
+            max: 1.1,
+            up: 0.9,
+            down: 1.8,
+          });
         let want = 0;
         // render track (Nov 18): the scene reading is smoothed (0.6 s), the exposure has a dead zone (hysteresis: changes
         // under 0.06 stop are ignored) and follows with a critically damped spring capped at 0.7 stop/s, so it never jumps
@@ -2044,26 +2259,35 @@ export function createPost(game) {
           ae.smLog =
             ae.smLog === null
               ? ae.avgLog
-              : ae.smLog + (ae.avgLog - ae.smLog) * (1 - Math.exp(-Math.min(dt, 0.1) / 0.6));
+              : ae.smLog +
+                (ae.avgLog - ae.smLog) *
+                  (1 - Math.exp(-Math.min(dt, 0.1) / 0.6));
         if (game.look3 && ae.avgLog !== null && !env?.underwater) {
           const r2a = game.lookR2 !== false;
           want = THREE.MathUtils.clamp(
             (A.ref - ae.smLog) * A.strength,
             r2a ? Math.max(A.min, -0.1) : A.min,
             A.max *
-              (1 - 0.45 * night) *
               (1 -
-                (r2a ? 0.5 : 0.65) * THREE.MathUtils.smoothstep(env?.sunDir?.y ?? 0, 0.15, 0.45)),
+                (game.nightGrade !== false && NIGHT_GRADE ? 0.3 : 0.45) *
+                  night) *
+              (1 -
+                (r2a ? 0.5 : 0.65) *
+                  THREE.MathUtils.smoothstep(env?.sunDir?.y ?? 0, 0.15, 0.45)),
           );
         } // nights stay night; at high sun shaded streets open at most ~0.4 stop (downtown noon washed out at +0.9)
         const AE_OLD = game.lookAESnap === true; // A/B: game.lookAESnap = true restores the old exponential chase
         if (AE_OLD) {
           const rate = want > ae.comp ? A.up : A.down;
-          ae.comp += (want - ae.comp) * (1 - Math.exp(-Math.min(dt, 0.1) * rate));
+          ae.comp +=
+            (want - ae.comp) * (1 - Math.exp(-Math.min(dt, 0.1) * rate));
         } else {
           const err = want - ae.comp,
             dead = 0.06;
-          const goal = Math.abs(err) <= dead ? ae.comp : want - Math.sign(err) * dead * 0.5;
+          const goal =
+            Math.abs(err) <= dead
+              ? ae.comp
+              : want - Math.sign(err) * dead * 0.5;
           const st = want > ae.comp ? 1.1 : 0.75,
             w = 2 / st,
             h = Math.min(dt, 0.1),
@@ -2087,12 +2311,17 @@ export function createPost(game) {
         if (AE_GPU) {
           // same limits as above, evaluated on the GPU against its own smoothed reading
           const r2a = game.lookR2 !== false;
-          aeU.uOn.value = game.look3 && !env?.underwater && game.look3Parts?.ae !== false ? 1 : 0;
+          aeU.uOn.value =
+            game.look3 && !env?.underwater && game.look3Parts?.ae !== false
+              ? 1
+              : 0;
           aeU.uLo.value = r2a ? Math.max(A.min, -0.1) : A.min;
           aeU.uHi.value =
             A.max *
             (1 - 0.45 * night) *
-            (1 - (r2a ? 0.5 : 0.65) * THREE.MathUtils.smoothstep(env?.sunDir?.y ?? 0, 0.15, 0.45));
+            (1 -
+              (r2a ? 0.5 : 0.65) *
+                THREE.MathUtils.smoothstep(env?.sunDir?.y ?? 0, 0.15, 0.45));
           aeU.uRef.value = A.ref;
           aeU.uStrength.value = A.strength;
           aeU.uUp.value = A.up;
@@ -2113,11 +2342,14 @@ export function createPost(game) {
       const low = 1 - THREE.MathUtils.smoothstep(env?.sunDir?.y ?? 1, 0.1, 0.5);
       gu.uRays.value =
         sunOn > 0
-          ? Math.min(1, sunOn * 1.5) * (LOOK_OFF ? 0.3 + 0.25 * low : 0.12 + 0.13 * low)
+          ? Math.min(1, sunOn * 1.5) *
+            (LOOK_OFF ? 0.3 + 0.25 * low : 0.12 + 0.13 * low)
           : 0; // look track: shafts halved (user: glare too strong and hazy)
 
       // grade: warmer, punchier at golden hour; cooler & bluer at night
-      const golden = day * (1 - THREE.MathUtils.smoothstep(env?.sunDir?.y ?? 0.3, 0.05, 0.35));
+      const golden =
+        day *
+        (1 - THREE.MathUtils.smoothstep(env?.sunDir?.y ?? 0.3, 0.05, 0.35));
       if (LOOK_OFF) {
         gu.uHighTint.value.set(
           0.025 + 0.03 * golden - 0.02 * night,
@@ -2151,13 +2383,21 @@ export function createPost(game) {
         // sunset cast: the pink-violet sunset lighting tinted everything; cut it by about 30% with a white-balance shift
         // toward green and less golden-hour saturation (game.look.sunsetFix: 1 = on, 0 = old look)
         // twilight weight (the pink cast lives where dayFactor is already small, so golden alone missed it)
-        const twi = (1 - night) * (1 - THREE.MathUtils.smoothstep(env?.sunDir?.y ?? 1, 0.05, 0.35));
+        const twi =
+          (1 - night) *
+          (1 - THREE.MathUtils.smoothstep(env?.sunDir?.y ?? 1, 0.05, 0.35));
         const gc =
           twi *
           (game.look?.sunsetFix ?? 1) *
-          (1 - 0.5 * Math.max(game.weather?.fog ?? 0, (game.weather?.cloud ?? 0) > 0.85 ? 0.7 : 0)); // stage 1: no green cast in fog / under overcast
+          (1 -
+            0.5 *
+              Math.max(
+                game.weather?.fog ?? 0,
+                (game.weather?.cloud ?? 0) > 0.85 ? 0.7 : 0,
+              )); // stage 1: no green cast in fog / under overcast
         gu.uGain.value.set(1.03 - 0.03 * gc, 1.0 + 0.09 * gc, 0.96 - 0.02 * gc);
-        gu.uSat.value = (1.1 + 0.1 * golden - 0.16 * gc) * (1 - 0.92 * (game.deathFade || 0));
+        gu.uSat.value =
+          (1.1 + 0.1 * golden - 0.16 * gc) * (1 - 0.92 * (game.deathFade || 0));
         gu.uToe.value = 0.012 * dayOnly + 0.008 * golden;
         gu.uContrast.value = 0.37 + 0.08 * dayOnly;
         gu.uSharp.value = game.quality?.current?.look?.sharpen ?? 0.6;
@@ -2165,9 +2405,16 @@ export function createPost(game) {
           // look3 grade: the contrast now comes from the light (sun vs shade), so the display S-curve and saturation
           // relax (sat 1.1 -> 0.97 by day: neon reds and orange sand), a soft warm-humid highlight roll and a firmer toe
           const G =
-            game.look3G || (game.look3G = { sat: 0.93, satGold: 1.02, contrast: 0.3, toe: 0.012 });
+            game.look3G ||
+            (game.look3G = {
+              sat: 0.93,
+              satGold: 1.02,
+              contrast: 0.3,
+              toe: 0.012,
+            });
           gu.uSat.value =
-            (G.sat + (G.satGold - G.sat) * golden - 0.05 * gc) * (1 - 0.92 * (game.deathFade || 0));
+            (G.sat + (G.satGold - G.sat) * golden - 0.05 * gc) *
+            (1 - 0.92 * (game.deathFade || 0));
           // the old green white-balance shift countered a pink sky; the look3 sky is gold, so only a trace of it stays
           // r2-look: by day the white balance stays near neutral (1.03 / 0.96 turned sand and white paint cream-yellow); golden hour keeps its warmth
           const r2d = game.lookR2 !== false ? dayOnly : 0; // r2-look in-session A/B: game.lookR2 = false
@@ -2179,6 +2426,16 @@ export function createPost(game) {
           gu.uContrast.value = G.contrast + 0.06 * dayOnly;
           gu.uShadowTint.value.y *= 1 - 0.8 * r2d; // r2-look / r2-art: shade neutral-to-slightly-cool by day, not teal
           gu.uToe.value = G.toe * (0.6 + 0.4 * day); // (r2-look: the lifted toe read as a gray cast at the deck; back to the overnight toe)
+          // NIGHT_GRADE: no black-point crush at night (night pixels sit at 1-2 % linear, so the toe ate them whole) and
+          // a small neutral lift, so people and dark streets keep form instead of reading as flat black shapes
+          if (game.nightGrade !== false && NIGHT_GRADE) {
+            gu.uToe.value *= 1 - night;
+            gu.uLift.value.set(
+              0.006 * night,
+              0.004 + 0.006 * night,
+              0.012 + 0.003 * night,
+            );
+          } else gu.uLift.value.set(0, 0.004, 0.012);
           gu.uHighTint.value.set(
             0.024 - 0.005 * r2d + 0.03 * golden - 0.02 * night,
             0.013 - 0.005 * r2d - 0.006 * golden - 0.006 * night,
@@ -2187,12 +2444,17 @@ export function createPost(game) {
         }
       }
       gu.uChromaKnee.value =
-        !LOOK_OFF && game.look3 && game.lookR2 !== false ? (game.lookChromaKnee ?? 1) : 0; // r2-look: photographic roll-off of the most saturated greens / magentas
+        !LOOK_OFF && game.look3 && game.lookR2 !== false
+          ? (game.lookChromaKnee ?? 1)
+          : 0; // r2-look: photographic roll-off of the most saturated greens / magentas
       gu.uLutMix.value =
         !LOOK_OFF && game.look3 && game.lookR2 !== false && gu.tLut.value
-          ? (game.lookLut ?? 1) * (0.35 + 0.65 * day) * (1 - 0.92 * (game.deathFade || 0))
+          ? (game.lookLut ?? 1) *
+            (0.35 + 0.65 * day) *
+            (1 - 0.92 * (game.deathFade || 0))
           : 0; // r2-look matched grade (built from a day frame: weaker at night) (A/B: game.lookLut = 0)
-      if (gu._vigBase === undefined) gu._vigBase = LOOK_OFF ? gu.uVignette.value : 0.27;
+      if (gu._vigBase === undefined)
+        gu._vigBase = LOOK_OFF ? gu.uVignette.value : 0.27;
       gu.uVignette.value =
         gu._vigBase +
         Math.max(0, 0.35 + 0.55 * (game.deathFade || 0) - gu._vigBase) *
@@ -2207,6 +2469,25 @@ export function createPost(game) {
         sunPos: gu.uSunPos.value,
         exposure: renderer.toneMappingExposure,
       });
+      if (GRADE_NOV21 && !LOOK_OFF && game.gradeNov21 !== false) {
+        const sy = env?.sunDir?.y ?? 0.5;
+        const gold = day * (1 - THREE.MathUtils.smoothstep(sy, 0.04, 0.3)); // sun low: sunrise and golden hour
+        const mid = day * THREE.MathUtils.smoothstep(sy, 0.45, 0.75); // high sun
+        const blue = (1 - day) * (1 - night) + 0.7 * night; // blue hour, then night
+        const dead = 1 - (game.deathFade || 0);
+        gu.uHighTint.value.x += (0.01 * gold + 0.006 * night) * dead;
+        gu.uHighTint.value.z -= (0.008 * gold + 0.004 * night) * dead;
+        gu.uShadowTint.value.x -= 0.003 * blue * dead;
+        gu.uShadowTint.value.z += 0.008 * blue * dead;
+        gu.uSat.value *= 1 + (0.03 * gold + 0.035 * mid) * dead;
+        if (game.look3) {
+          // (the lift is re-set every frame only on the look3 path)
+          const lv = gu.uLift.value;
+          lv.x += 0.003 * mid;
+          lv.y += 0.003 * mid;
+          lv.z += 0.003 * mid;
+        }
+      }
       // look track: cap HDR before bloom (believable sparkle, not a glare disc on wet sand or water at low sun)
       sanitize.uniforms.uMax.value = LOOK_OFF ? 48.0 : 10.0;
       gu.uTime.value = time;
@@ -2223,11 +2504,16 @@ export function createPost(game) {
       if (!game.cameraOverride && !LOOK_OFF) {
         let gy = 0;
         try {
-          gy = game.city?.groundHeightAt?.(camera.position.x, camera.position.z) ?? 0;
+          gy =
+            game.city?.groundHeightAt?.(camera.position.x, camera.position.z) ??
+            0;
         } catch (e) {
           gy = 0;
         }
-        const wantNear = Math.min(1.2, Math.max(0.25, (camera.position.y - gy) * 0.012));
+        const wantNear = Math.min(
+          1.2,
+          Math.max(0.25, (camera.position.y - gy) * 0.012),
+        );
         if (Math.abs(camera.near - wantNear) > 0.03) {
           camera.near = wantNear;
           camera.updateProjectionMatrix();
@@ -2264,11 +2550,13 @@ export function createPost(game) {
         };
         // look3: Khronos PBR Neutral (hue- and saturation-true, deep skies; ACES pushed reds to neon and skies to cyan)
         const want =
-          TM[game.look3 ? game.lookTM || 'neutral' : 'aces'] ?? THREE.ACESFilmicToneMapping;
+          TM[game.look3 ? game.lookTM || 'neutral' : 'aces'] ??
+          THREE.ACESFilmicToneMapping;
         if (renderer.toneMapping !== want) renderer.toneMapping = want;
       }
       advanceFrameNoise();
-      RENDER_R2.value = game.renderR2 && taaOn && game.renderDither !== false ? 1 : 0; // r2-render: golden-ratio stepped dithers (only where TAA resolves them)
+      RENDER_R2.value =
+        game.renderR2 && taaOn && game.renderDither !== false ? 1 : 0; // r2-render: golden-ratio stepped dithers (only where TAA resolves them)
       {
         // r2-render: camera focus for the foliage proximity fade (third-person only: no fade in cutscenes / free cameras)
         const P = game.player?.position,
@@ -2282,13 +2570,18 @@ export function createPost(game) {
       // look pass 3 (game.look3, runtime A/B): soft shadows + per-frame noise index for the shadow / AO kernels
       if (game.look3 === undefined) game.look3 = LOOK3_DEFAULT && !LOOK_OFF;
       LOOK_U[0] = FRAME_NOISE.value;
-      const L3P = game.look3Parts || (game.look3Parts = { pcss: true, ao: true, ae: true }); // per-part switches (perf A/B)
+      const L3P =
+        game.look3Parts ||
+        (game.look3Parts = { pcss: true, ao: true, ae: true }); // per-part switches (perf A/B)
       LOOK_U[1] = game.look3 && L3P.pcss ? (game.lookR2 !== false ? 2 : 1) : 0; // r2-look in-session A/B: game.lookR2 = false
-      if (LOOK_U[1] === 2 && game.renderR2 && game.renderShadowBil !== false) LOOK_U[1] = 3; // r2-render: bilinear narrow-penumbra filter (look3.js)
+      if (LOOK_U[1] === 2 && game.renderR2 && game.renderShadowBil !== false)
+        LOOK_U[1] = 3; // r2-render: bilinear narrow-penumbra filter (look3.js)
       // r2-look shaded ambient (shadows.js): share of sky / bounce light lost in a cast shadow, by day, outdoors (game.lookShadeAmb)
       LOOK_W[0] =
         game.look3 && game.lookR2 !== false
-          ? (game.lookShadeAmb ?? 0.25) * (game.env?.dayFactor ?? 1) * (1 - (game.env?.indoor || 0))
+          ? (game.lookShadeAmb ?? 0.25) *
+            (game.env?.dayFactor ?? 1) *
+            (1 - (game.env?.indoor || 0))
           : 0;
       {
         // bounce into cast shadows: sun irradiance on the ground x surrounding albedo (~0.2) x the share of the view it fills
@@ -2309,17 +2602,35 @@ export function createPost(game) {
       {
         // aerial perspective (clear weather): humid Florida air, a touch more by day than the old cap, thick at golden hour
         const sy = game.env?.sunDir?.y ?? 0.5;
-        const gold = (game.env?.dayFactor ?? 1) * (1 - THREE.MathUtils.smoothstep(sy, 0.04, 0.3));
+        const gold =
+          (game.env?.dayFactor ?? 1) *
+          (1 - THREE.MathUtils.smoothstep(sy, 0.04, 0.3));
         const H =
-          game.lookHaze || (game.lookHaze = { day: 0.00026, golden: 0.00046, night: 0.00021 });
+          game.lookHaze ||
+          (game.lookHaze = { day: 0.00026, golden: 0.00046, night: 0.00021 });
         const hz = game.lookR2 !== false ? (game.lookHazeR2 ?? 1.3) : 1; // r2-look: humid, slightly hazy distance (mock-up)
         LOOK_V[0] = game.look3
           ? THREE.MathUtils.lerp(
-              THREE.MathUtils.lerp(H.night, H.day * hz, game.env?.dayFactor ?? 1),
+              THREE.MathUtils.lerp(
+                H.night,
+                H.day * hz,
+                game.env?.dayFactor ?? 1,
+              ),
               H.golden,
               gold,
             )
           : 0;
+      }
+      if (fsr) {
+        // FSR when the internal picture is smaller than the canvas; RCAS takes over the grade's unsharp mask
+        fsr.enabled = renderScale < 0.97 && !game.fsrOff; // game.fsrOff = true: bilinear (A/B)
+        if (fsr.enabled) {
+          const sh = gu.uSharp.value;
+          // RCAS_SOFT: about half the RCAS strength (0.68 -> 1.13 stops). Run after a 1.6x EASU upscale, the full
+          // strength drew hard halos on hair, foliage and fabric prints: the "oil painting" / dotted look (user, Nov 20)
+          fsr.sharpness = Math.max(0.1, 0.9 - sh) + (RCAS_SOFT ? 0.45 : 0);
+          gu.uSharp.value = 0;
+        }
       }
       try {
         composer.render(dt);

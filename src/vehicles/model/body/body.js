@@ -38,12 +38,21 @@ const norm = (a) => {
   const l = len(a) || 1;
   return [a[0] / l, a[1] / l, a[2] / l];
 };
-const mixv = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+const mixv = (a, b, t) => [
+  lerp(a[0], b[0], t),
+  lerp(a[1], b[1], t),
+  lerp(a[2], b[2], t),
+];
 export const SEAT_CH = 15;
 
 // ---------------------------------------------------------------- materials (per-quad classes)
-const M = (part, o = {}) => ({ part, ...o, key: part + '|' + JSON.stringify(o) });
-const T = (c, rough, metal, pat = 0) => M('trim', { c, rm: [rough, metal], pat });
+const M = (part, o = {}) => ({
+  part,
+  ...o,
+  key: part + '|' + JSON.stringify(o),
+});
+const T = (c, rough, metal, pat = 0) =>
+  M('trim', { c, rm: [rough, metal], pat });
 export const MAT = {
   paint: M('paint'),
   black: T([0.03, 0.031, 0.033], 0.6, 0),
@@ -82,15 +91,41 @@ export const MAT = {
   lens: M('glass', { win: 0 }),
   // lamp sheet (per-car material)
   head: M('lamp', { lamp: LAMP.head, c: [0.86, 0.88, 0.9], rm: [0.12, 0.9] }),
-  lensProj: M('lamp', { lamp: LAMP.lens, c: [0.06, 0.07, 0.09], rm: [0.04, 0.3] }),
+  lensProj: M('lamp', {
+    lamp: LAMP.lens,
+    c: [0.06, 0.07, 0.09],
+    rm: [0.04, 0.3],
+  }),
   drl: M('lamp', { lamp: LAMP.drl, c: [0.82, 0.85, 0.9], rm: [0.25, 0] }),
   fog: M('lamp', { lamp: LAMP.fog, c: [0.75, 0.78, 0.8], rm: [0.1, 0.8] }),
   tail: M('lamp', { lamp: LAMP.tail, c: [0.36, 0.02, 0.02], rm: [0.18, 0] }),
-  tailLed: M('lamp', { lamp: LAMP.tailLed, c: [0.62, 0.04, 0.03], rm: [0.25, 0] }),
-  tailDark: M('lamp', { lamp: LAMP.tail, c: [0.12, 0.012, 0.012], rm: [0.15, 0] }),
-  reverse: M('lamp', { lamp: LAMP.reverse, c: [0.8, 0.8, 0.82], rm: [0.15, 0.3] }),
-  blinkL: M('lamp', { lamp: LAMP.blinkL, c: [0.72, 0.36, 0.04], rm: [0.2, 0], mirror: 'blinkR' }),
-  blinkR: M('lamp', { lamp: LAMP.blinkR, c: [0.72, 0.36, 0.04], rm: [0.2, 0], mirror: 'blinkL' }),
+  tailLed: M('lamp', {
+    lamp: LAMP.tailLed,
+    c: [0.62, 0.04, 0.03],
+    rm: [0.25, 0],
+  }),
+  tailDark: M('lamp', {
+    lamp: LAMP.tail,
+    c: [0.12, 0.012, 0.012],
+    rm: [0.15, 0],
+  }),
+  reverse: M('lamp', {
+    lamp: LAMP.reverse,
+    c: [0.8, 0.8, 0.82],
+    rm: [0.15, 0.3],
+  }),
+  blinkL: M('lamp', {
+    lamp: LAMP.blinkL,
+    c: [0.72, 0.36, 0.04],
+    rm: [0.2, 0],
+    mirror: 'blinkR',
+  }),
+  blinkR: M('lamp', {
+    lamp: LAMP.blinkR,
+    c: [0.72, 0.36, 0.04],
+    rm: [0.2, 0],
+    mirror: 'blinkL',
+  }),
   amber: M('lamp', { lamp: LAMP.amber, c: [0.7, 0.34, 0.03], rm: [0.2, 0] }),
   red: M('lamp', { lamp: LAMP.red, c: [0.5, 0.02, 0.02], rm: [0.2, 0] }),
   blue: M('lamp', { lamp: LAMP.blue, c: [0.03, 0.06, 0.5], rm: [0.2, 0] }),
@@ -122,7 +157,12 @@ class Buf {
 }
 class GB {
   constructor() {
-    this.B = { paint: new Buf(), trim: new Buf(), glass: new Buf(), lamp: new Buf() };
+    this.B = {
+      paint: new Buf(),
+      trim: new Buf(),
+      glass: new Buf(),
+      lamp: new Buf(),
+    };
   }
   v(m, p, n, uv) {
     const B = this.B[m.part],
@@ -179,7 +219,10 @@ class GB {
             c = P[j + 1][i],
             d = P[j + 1][i1];
           const gn = cross(sub(d, a), sub(c, b));
-          const nn = add(add(N[j][i], N[j][i1]), add(N[j + 1][i], N[j + 1][i1]));
+          const nn = add(
+            add(N[j][i], N[j][i1]),
+            add(N[j + 1][i], N[j + 1][i1]),
+          );
           let flip = dot(gn, nn) < 0;
           if (mir) flip = !flip;
           const A = vid(m, j, i),
@@ -257,10 +300,14 @@ class GB {
         g.setAttribute('aRM', new THREE.Float32BufferAttribute(B.rm, 2));
         g.setAttribute('uv', new THREE.Float32BufferAttribute(B.uv, 2));
       }
-      if (k === 'trim') g.setAttribute('aPat', new THREE.Float32BufferAttribute(B.pat, 1));
-      if (k === 'lamp') g.setAttribute('aLamp', new THREE.Float32BufferAttribute(B.lamp, 1));
-      if (k === 'glass') g.setAttribute('aWin', new THREE.Float32BufferAttribute(B.win, 1));
-      if (k === 'paint') g.setAttribute('uv', new THREE.Float32BufferAttribute(B.uv, 2));
+      if (k === 'trim')
+        g.setAttribute('aPat', new THREE.Float32BufferAttribute(B.pat, 1));
+      if (k === 'lamp')
+        g.setAttribute('aLamp', new THREE.Float32BufferAttribute(B.lamp, 1));
+      if (k === 'glass')
+        g.setAttribute('aWin', new THREE.Float32BufferAttribute(B.win, 1));
+      if (k === 'paint')
+        g.setAttribute('uv', new THREE.Float32BufferAttribute(B.uv, 2));
       const n = B.pos.length / 3;
       g.setIndex(
         n > 65535
@@ -303,7 +350,8 @@ function gridNormals(P, wrap, hint) {
     N.push(row);
   }
   if (hint && score < 0)
-    for (const row of N) for (let i = 0; i < row.length; i++) row[i] = mul(row[i], -1);
+    for (const row of N)
+      for (let i = 0; i < row.length; i++) row[i] = mul(row[i], -1);
   return N;
 }
 
@@ -788,7 +836,8 @@ export function design(t) {
       break;
   }
   if (t.lux && fam !== 'lux') D.chromeTrim = true;
-  if (t.bigGrille && fam === 'sedan') set({ grille: 'slatsChrome', grilleW: 0.5, grilleH: 0.22 });
+  if (t.bigGrille && fam === 'sedan')
+    set({ grille: 'slatsChrome', grilleW: 0.5, grilleH: 0.22 });
   if (t.wedge && fam !== 'super') D.lamp = 'blade';
   if (fam === 'roadster' || t.convertible) D.conv = true;
   if (t.police || t.taxi) D.chromeTrim = false;
@@ -834,7 +883,9 @@ export function design(t) {
 
 // ---------------------------------------------------------------- shape functions
 function Xside(D, z) {
-  return D.Xm - D.taperF * sstep(D.zAg, D.zcF, z) - D.taperR * sstep(D.zDg, D.zcR, z);
+  return (
+    D.Xm - D.taperF * sstep(D.zAg, D.zcF, z) - D.taperR * sstep(D.zDg, D.zcR, z)
+  );
 }
 // shoulder (top ring) height along z
 function ysh(D, z) {
@@ -862,7 +913,10 @@ function Hlid(D, x, z) {
     u = clamp(Math.abs(x) / X, 0, 1.2);
   let y = ysh(D, z) + crownAt(D, z) * (1 - u * u);
   if (D.hoodRidge && z > D.zA)
-    y += D.hoodRidge * Math.exp(-Math.pow((u - 0.42) / 0.12, 2)) * sstep(D.zA, D.zA + 0.3, z);
+    y +=
+      D.hoodRidge *
+      Math.exp(-Math.pow((u - 0.42) / 0.12, 2)) *
+      sstep(D.zA, D.zA + 0.3, z);
   return y;
 }
 function roofTop(D, z) {
@@ -885,7 +939,9 @@ function ringEnd(D, front, e) {
     s = Math.sin(th);
   return [
     X * Math.pow(Math.max(0, c), 2 / p),
-    front ? zc + a * Math.pow(Math.max(0, s), 2 / p) : zc - a * Math.pow(Math.max(0, s), 2 / p),
+    front
+      ? zc + a * Math.pow(Math.max(0, s), 2 / p)
+      : zc - a * Math.pow(Math.max(0, s), 2 / p),
   ];
 }
 function roofEnd(D, front, e, byX) {
@@ -981,7 +1037,11 @@ function buildRing(D, Q) {
     z1 = D.zcF,
     must = [],
     soft = [];
-  for (let z = z0; z <= z1 + 1e-6; z += (z1 - z0) / Math.max(1, Math.ceil((z1 - z0) / Q.dz)))
+  for (
+    let z = z0;
+    z <= z1 + 1e-6;
+    z += (z1 - z0) / Math.max(1, Math.ceil((z1 - z0) / Q.dz))
+  )
     soft.push(z);
   for (const zw of [D.wzF, D.wzR]) {
     for (let k = 0; k <= Q.nArch; k++) {
@@ -1103,7 +1163,11 @@ function panesOf(D) {
     }
     P.push([zA - 1.0, zA]);
   } else if (f === 'pickup') P.push([zBp + bw, zA], [zD + 0.1, zBp - bw]);
-  else P.push([zBp + bw, zA], [zD + (f === 'hatch' || f === 'citycar' ? 0.2 : 0.15), zBp - bw]);
+  else
+    P.push(
+      [zBp + bw, zA],
+      [zD + (f === 'hatch' || f === 'citycar' ? 0.2 : 0.15), zBp - bw],
+    );
   return (D.panes = P.filter((p) => p[1] - p[0] > 0.12));
 }
 
@@ -1112,7 +1176,10 @@ function wallProfile(D, rp) {
   const w = sstep(0.15, 0.92, Math.abs(rp.nz));
   const S = profSide(D, rp.z, rp.y8),
     E = profEnd(D, rp.nz > 0, rp.y8);
-  return S.map((s, k) => ({ d: lerp(s.d, E[k].d, w), y: lerp(s.y, E[k].y, w) }));
+  return S.map((s, k) => ({
+    d: lerp(s.d, E[k].d, w),
+    y: lerp(s.y, E[k].y, w),
+  }));
 }
 function wallPoint(rp, d, y) {
   return [rp.x + rp.nx * d, y, rp.z + rp.nz * d];
@@ -1130,9 +1197,12 @@ function flareAt(D, z, y) {
   let f = 0;
   for (const zw of [D.wzF, D.wzR]) {
     const r = Math.hypot(z - zw, y - D.wcy) - D.Ra;
-    if (r > -0.01 && r < D.flareW) f = Math.max(f, Math.pow(1 - Math.max(0, r) / D.flareW, 2));
+    if (r > -0.01 && r < D.flareW)
+      f = Math.max(f, Math.pow(1 - Math.max(0, r) / D.flareW, 2));
   }
-  return f * D.flare * (y > D.wcy - 0.05 ? 1 : sstep(D.wcy - 0.25, D.wcy - 0.05, y));
+  return (
+    f * D.flare * (y > D.wcy - 0.05 ? 1 : sstep(D.wcy - 0.25, D.wcy - 0.05, y))
+  );
 }
 // interpolated ring point at fractional index
 function ringAt(R, f) {
@@ -1232,7 +1302,10 @@ function fasciaPatch(gb, D, R, front, C, mat, o = {}) {
         const ca = Math.abs(a - 0.5) * 2,
           cb = Math.abs(b - 0.5) * 2,
           k =
-            Math.max(0, Math.pow(Math.pow(ca, 6) + Math.pow(cb, 6), 1 / 6) - 1 + o.round) / o.round;
+            Math.max(
+              0,
+              Math.pow(Math.pow(ca, 6) + Math.pow(cb, 6), 1 / 6) - 1 + o.round,
+            ) / o.round;
         if (k > 0 && ca > 1 - o.round && cb > 1 - o.round) {
           const sc = (C[0][0] + C[1][0] + C[2][0] + C[3][0]) / 4,
             yc = (C[0][1] + C[1][1] + C[2][1] + C[3][1]) / 4;
@@ -1241,7 +1314,9 @@ function fasciaPatch(gb, D, R, front, C, mat, o = {}) {
         }
       }
       const w = wallAtS(D, R, front, s, y);
-      const bulge = o.bulge ? o.bulge * Math.sin(Math.PI * a) * Math.sin(Math.PI * b) : 0;
+      const bulge = o.bulge
+        ? o.bulge * Math.sin(Math.PI * a) * Math.sin(Math.PI * b)
+        : 0;
       rp.push(add(w.p, mul(w.n, off + bulge)));
       rn.push(w.n);
     }
@@ -1335,13 +1410,24 @@ function ring(gb, center, n, r0, r1, mat, segs = 16, depth = 0) {
 const G = {
   box: (sx, sy, sz) => new THREE.BoxGeometry(sx, sy, sz),
   rbox: (sx, sy, sz, r, seg = 2) =>
-    new RoundedBoxGeometry(sx, sy, sz, seg, Math.min(r, sx / 2.05, sy / 2.05, sz / 2.05)),
-  cyl: (r0, r1, h, seg = 12, open = false) => new THREE.CylinderGeometry(r0, r1, h, seg, 1, open),
+    new RoundedBoxGeometry(
+      sx,
+      sy,
+      sz,
+      seg,
+      Math.min(r, sx / 2.05, sy / 2.05, sz / 2.05),
+    ),
+  cyl: (r0, r1, h, seg = 12, open = false) =>
+    new THREE.CylinderGeometry(r0, r1, h, seg, 1, open),
   sph: (r, ws = 10, hs = 8) => new THREE.SphereGeometry(r, ws, hs),
 };
 const place = (g, x, y, z, rx = 0, ry = 0, rz = 0) => {
   if (rx || ry || rz)
-    g.applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx, ry, rz, 'YXZ')));
+    g.applyMatrix4(
+      new THREE.Matrix4().makeRotationFromEuler(
+        new THREE.Euler(rx, ry, rz, 'YXZ'),
+      ),
+    );
   g.translate(x, y, z);
   return g;
 };
@@ -1385,7 +1471,9 @@ export function buildBodyGeo(t, key, kit = 'base', lod = 0) {
         const a = pr[kk],
           b = pr[kk + 1],
           tt = clamp((yc - a.y) / Math.max(1e-5, b.y - a.y), 0, 1);
-        Pcut[j].push(wallPoint(rp, lerp(a.d, b.d, tt) + flareAt(D, rp.z, yc), yc));
+        Pcut[j].push(
+          wallPoint(rp, lerp(a.d, b.d, tt) + flareAt(D, rp.z, yc), yc),
+        );
       } else Pcut[j].push(p);
     });
   }
@@ -1424,12 +1512,18 @@ export function buildBodyGeo(t, key, kit = 'base', lod = 0) {
         )
           return MAT.cladding;
         if (
-          (D.fam === 'pickup' || D.fam === 'van' || D.fam === 'box' || D.fam === 'offroad') &&
+          (D.fam === 'pickup' ||
+            D.fam === 'van' ||
+            D.fam === 'box' ||
+            D.fam === 'offroad') &&
           k < 4 &&
           Math.abs(rp.nz) > 0.5
         )
           return D.chromeTrim && D.fam === 'pickup' ? MAT.chrome : MAT.black;
-        if (k === 1) return sillMat === MAT.paint && D.fam !== 'super' ? MAT.paint : sillMat;
+        if (k === 1)
+          return sillMat === MAT.paint && D.fam !== 'super'
+            ? MAT.paint
+            : sillMat;
         return MAT.paint;
       },
       { wrapU: true },
@@ -1458,7 +1552,8 @@ export function buildBodyGeo(t, key, kit = 'base', lod = 0) {
       P.push(pr);
       N.push(nr);
     }
-    if (P.length > 1) gb.grid(P, N, typeof mat === 'function' ? mat : () => mat, o);
+    if (P.length > 1)
+      gb.grid(P, N, typeof mat === 'function' ? mat : () => mat, o);
     return P;
   };
   if (!D.wrapF)
@@ -1542,7 +1637,9 @@ export function buildBodyGeo(t, key, kit = 'base', lod = 0) {
     tG = Q.tG;
   const baseLoop = [],
     roofLoop = [];
-  const cab = R.filter((r) => r.zone === 'S' && r.z >= D.zDg - 1e-6 && r.z <= D.zAg + 1e-6);
+  const cab = R.filter(
+    (r) => r.zone === 'S' && r.z >= D.zDg - 1e-6 && r.z <= D.zAg + 1e-6,
+  );
   // base-z -> roof-z map
   const rS0 = D.rcR,
     rS1 = D.rcF;
@@ -1551,7 +1648,11 @@ export function buildBodyGeo(t, key, kit = 'base', lod = 0) {
     [D.zAg, rS1],
   ];
   const zBpB = clamp(D.bPillar, D.zDg + 0.5, D.zAg - 0.5);
-  if (!['coupe', 'muscle', 'super', 'roadster', 'box', 'bus', 'van'].includes(D.fam))
+  if (
+    !['coupe', 'muscle', 'super', 'roadster', 'box', 'bus', 'van'].includes(
+      D.fam,
+    )
+  )
     ctrl.push([zBpB, clamp(zBpB - 0.06, rS0 + 0.1, rS1 - 0.1)]);
   ctrl.sort((a, b) => a[0] - b[0]);
   const mapZ = (z) => {
@@ -1628,20 +1729,25 @@ export function buildBodyGeo(t, key, kit = 'base', lod = 0) {
         const r = gLoopR[i].p,
           bp = b.p;
         let p = mixv(bp, r, tt);
-        if (conv && tt === tG.filter((t0) => t0 <= tTop + 1e-6).slice(-1)[0]) p = mixv(bp, r, tTop);
+        if (conv && tt === tG.filter((t0) => t0 <= tTop + 1e-6).slice(-1)[0])
+          p = mixv(bp, r, tTop);
         // bulge outward along the horizontal outward direction
         const out = norm([
           lerp(bp[0], r[0], 0.5),
           0,
-          b.seg === 'S' ? 0 : (b.seg === 'F' ? 1 : -1) * (Math.abs(bp[0]) < 0.05 ? 1 : 0.6),
+          b.seg === 'S'
+            ? 0
+            : (b.seg === 'F' ? 1 : -1) * (Math.abs(bp[0]) < 0.05 ? 1 : 0.6),
         ]);
-        const bow = (b.seg === 'S' ? D.glassBow : D.glassBow * 1.4) * 4 * tt * (1 - tt);
+        const bow =
+          (b.seg === 'S' ? D.glassBow : D.glassBow * 1.4) * 4 * tt * (1 - tt);
         return add(p, mul(out, bow));
       }),
     );
   // classify greenhouse quads
   const panes = panesOf(D);
-  const paneAt = (z) => panes.findIndex((p) => z >= p[0] - 1e-4 && z <= p[1] + 1e-4);
+  const paneAt = (z) =>
+    panes.findIndex((p) => z >= p[0] - 1e-4 && z <= p[1] + 1e-4);
   const frameW = 0.035;
   const pillarMat = (which) =>
     which === 'paint' ? MAT.paint : which === 'gloss' ? MAT.gloss : MAT.black;
@@ -1693,7 +1799,8 @@ export function buildBodyGeo(t, key, kit = 'base', lod = 0) {
               : MAT.gloss
             : MAT.paint;
       if (em < 0.085 - 1e-6 && Q.detail > 1) return MAT.gloss; // frit band
-      if ((t.van && !t.windows && !front) || (t.box && !front)) return MAT.paint;
+      if ((t.van && !t.windows && !front) || (t.box && !front))
+        return MAT.paint;
       return MAT.win;
     }
     const zm = (a.z + b.z) / 2,
@@ -1706,7 +1813,8 @@ export function buildBodyGeo(t, key, kit = 'base', lod = 0) {
       return behind ? pillarMat(D.pillarC) : pillarMat(D.pillarB);
     }
     const p = panes[pi];
-    if (tm < 0.06 || tm > 0.86) return D.chromeTrim && tm > 0.86 ? MAT.chrome : MAT.gloss;
+    if (tm < 0.06 || tm > 0.86)
+      return D.chromeTrim && tm > 0.86 ? MAT.chrome : MAT.gloss;
     if (zm < p[0] + frameW || zm > p[1] - frameW) return MAT.gloss;
     return MAT.win;
   };
@@ -1715,7 +1823,9 @@ export function buildBodyGeo(t, key, kit = 'base', lod = 0) {
     const bandEdges = [
       0,
       ...[0.06, 0.88].map((v) =>
-        tG.indexOf(tG.reduce((m, x) => (Math.abs(x - v) < Math.abs(m - v) ? x : m), 0)),
+        tG.indexOf(
+          tG.reduce((m, x) => (Math.abs(x - v) < Math.abs(m - v) ? x : m), 0),
+        ),
       ),
       GP.length - 1,
     ]
@@ -1776,7 +1886,12 @@ export function buildBodyGeo(t, key, kit = 'base', lod = 0) {
       P.push(pr);
       N.push(nr);
     }
-    gb.grid(P, N, () => (t.police === 'bar' && false ? MAT.paint : MAT.paint), {});
+    gb.grid(
+      P,
+      N,
+      () => (t.police === 'bar' && false ? MAT.paint : MAT.paint),
+      {},
+    );
     // headliner just under the roof skin
     if (Q.detail > 0)
       gb.grid(
@@ -1838,7 +1953,14 @@ export function buildBodyGeo(t, key, kit = 'base', lod = 0) {
         z1 = zs[k + 1],
         arch = k === 1 || k === 3,
         xx = arch ? xin : x0;
-      gb.quad(MAT.under, [xx, y, z0], [-xx, y, z0], [-xx, y, z1], [xx, y, z1], [0, -1, 0]);
+      gb.quad(
+        MAT.under,
+        [xx, y, z0],
+        [-xx, y, z0],
+        [-xx, y, z1],
+        [xx, y, z1],
+        [0, -1, 0],
+      );
     }
   }
 
@@ -1952,9 +2074,11 @@ function plateY(D, t) {
 function hullPoints(D, R, rows, Praw, roofLoop, t) {
   const out = [],
     minY = Math.max(D.yb + 0.06, 0.28);
-  const take = [rows.indexOf(2), rows.indexOf(4), rows.indexOf(rows[rows.length - 1])].filter(
-    (j) => j >= 0,
-  );
+  const take = [
+    rows.indexOf(2),
+    rows.indexOf(4),
+    rows.indexOf(rows[rows.length - 1]),
+  ].filter((j) => j >= 0);
   const n = Praw[0].length,
     step = Math.max(1, Math.floor(n / 28));
   for (const j of take)
@@ -1963,7 +2087,8 @@ function hullPoints(D, R, rows, Praw, roofLoop, t) {
       out.push(p[0], Math.max(minY, p[1]), p[2]);
     }
   if (!D.conv)
-    for (const q of roofLoop) for (const s of [1, -1]) out.push(s * q.p[0], q.p[1], q.p[2]);
+    for (const q of roofLoop)
+      for (const s of [1, -1]) out.push(s * q.p[0], q.p[1], q.p[2]);
   if (t.box)
     for (const sx of [1, -1])
       for (const z of [D.zr + 0.05, t.box.front])
@@ -2058,10 +2183,20 @@ function addFront(gb, D, R, t, Q, o) {
   const nu = det > 1 ? 10 : det ? 5 : 2,
     nv = det > 1 ? 4 : 2;
   if (det === 0) {
-    fasciaPatch(gb, D, R, true, C, MAT.head, { nu: 3, nv: 1, off: 0.006, mirror: true });
+    fasciaPatch(gb, D, R, true, C, MAT.head, {
+      nu: 3,
+      nv: 1,
+      off: 0.006,
+      mirror: true,
+    });
   } else {
     // housing (dark), inner reflector, projectors, DRL light guide, amber, clear lens, bezel
-    fasciaPatch(gb, D, R, true, C, MAT.housing, { nu, nv, off: 0.004, mirror: true });
+    fasciaPatch(gb, D, R, true, C, MAT.housing, {
+      nu,
+      nv,
+      off: 0.004,
+      mirror: true,
+    });
     const sub4 = (a0, a1, b0, b1) =>
       [0, 1, 2, 3].map((k) => {
         const a = [a0, a1, a1, a0][k],
@@ -2074,14 +2209,30 @@ function addFront(gb, D, R, t, Q, o) {
     if (D.lamp === 'rect' || D.lamp === 'quad' || D.lamp === 'round') {
       const cells = D.lamp === 'quad' ? 2 : 1;
       for (let c = 0; c < cells; c++) {
-        const q = sub4(0.06 + c * 0.5, (c + 1) / cells - 0.06 + (cells === 1 ? -0.0 : 0), 0.1, 0.9);
-        fasciaPatch(gb, D, R, true, q, D.era === 0 ? MAT.reflector : MAT.darkChrome, {
-          nu: 6,
-          nv: 3,
-          off: 0.007,
-          mirror: true,
-        });
-        const ctr = q.reduce((m, p) => [m[0] + p[0] / 4, m[1] + p[1] / 4], [0, 0]);
+        const q = sub4(
+          0.06 + c * 0.5,
+          (c + 1) / cells - 0.06 + (cells === 1 ? -0.0 : 0),
+          0.1,
+          0.9,
+        );
+        fasciaPatch(
+          gb,
+          D,
+          R,
+          true,
+          q,
+          D.era === 0 ? MAT.reflector : MAT.darkChrome,
+          {
+            nu: 6,
+            nv: 3,
+            off: 0.007,
+            mirror: true,
+          },
+        );
+        const ctr = q.reduce(
+          (m, p) => [m[0] + p[0] / 4, m[1] + p[1] / 4],
+          [0, 0],
+        );
         if (det > 1)
           for (const sgn of [1, -1]) {
             const w = wallAtS(D, R, true, sgn * ctr[0], ctr[1]);
@@ -2113,14 +2264,23 @@ function addFront(gb, D, R, t, Q, o) {
         });
     } else {
       // modern: projector pair + DRL light guide along the top + amber at the outer end
-      fasciaPatch(gb, D, R, true, sub4(0.03, 0.84, 0.12, 0.78), MAT.darkChrome, {
-        nu: 8,
-        nv: 3,
-        off: 0.0062,
-        mirror: true,
-      });
+      fasciaPatch(
+        gb,
+        D,
+        R,
+        true,
+        sub4(0.03, 0.84, 0.12, 0.78),
+        MAT.darkChrome,
+        {
+          nu: 8,
+          nv: 3,
+          off: 0.0062,
+          mirror: true,
+        },
+      );
       if (det > 1) {
-        const hAt = (a) => lerp(C[3][1], C[2][1], a) - lerp(C[0][1], C[1][1], a);
+        const hAt = (a) =>
+          lerp(C[3][1], C[2][1], a) - lerp(C[0][1], C[1][1], a);
         for (const a of D.lamp === 'blade' ? [0.42, 0.62] : [0.3, 0.56]) {
           const b = 0.42,
             s = lerp(lerp(C[0][0], C[1][0], a), lerp(C[3][0], C[2][0], a), b),
@@ -2128,15 +2288,36 @@ function addFront(gb, D, R, t, Q, o) {
           const pr = clamp(hAt(a) * 0.33, 0.014, 0.036);
           for (const sgn of [1, -1]) {
             const w = wallAtS(D, R, true, sgn * s, y);
-            ring(gb, add(w.p, mul(w.n, 0.0085)), w.n, pr * 0.7, pr * 1.18, MAT.chrome, 18, 0.006);
-            disc(gb, add(w.p, mul(w.n, 0.0092)), w.n, pr * 0.7, MAT.lensProj, 18);
+            ring(
+              gb,
+              add(w.p, mul(w.n, 0.0085)),
+              w.n,
+              pr * 0.7,
+              pr * 1.18,
+              MAT.chrome,
+              18,
+              0.006,
+            );
+            disc(
+              gb,
+              add(w.p, mul(w.n, 0.0092)),
+              w.n,
+              pr * 0.7,
+              MAT.lensProj,
+              18,
+            );
             disc(gb, add(w.p, mul(w.n, 0.0094)), w.n, pr * 0.28, MAT.head, 10);
           }
         }
       }
       // DRL: a thin bright light guide following the top edge and turning down at the inner end (signature)
       const drlQ = sub4(0.02, 0.98, 0.8, 0.94);
-      fasciaPatch(gb, D, R, true, drlQ, MAT.drl, { nu: 10, nv: 1, off: 0.0095, mirror: true });
+      fasciaPatch(gb, D, R, true, drlQ, MAT.drl, {
+        nu: 10,
+        nv: 1,
+        off: 0.0095,
+        mirror: true,
+      });
       if (det > 1 && D.lamp !== 'blade')
         fasciaPatch(gb, D, R, true, sub4(0.02, 0.07, 0.2, 0.8), MAT.drl, {
           nu: 1,
@@ -2152,14 +2333,28 @@ function addFront(gb, D, R, t, Q, o) {
       });
     }
     // clear lens cover + bezel skirt
-    fasciaPatch(gb, D, R, true, C, MAT.lens, { nu, nv, off: 0.0145, mirror: true, bulge: 0.003 });
-    if (det > 1) patchSkirt(gb, D, R, true, C, MAT.housing, 0.0, 0.0145, { nu, nv, mirror: true });
+    fasciaPatch(gb, D, R, true, C, MAT.lens, {
+      nu,
+      nv,
+      off: 0.0145,
+      mirror: true,
+      bulge: 0.003,
+    });
+    if (det > 1)
+      patchSkirt(gb, D, R, true, C, MAT.housing, 0.0, 0.0145, {
+        nu,
+        nv,
+        mirror: true,
+      });
   }
 
   // grille + intakes (centered: s from -w to +w across the tip)
   const gW = Math.min(hwF * (D.grilleW / 0.42) * 0.48, C[0][0] - 0.035);
   const gTop = D.grille === 'none' ? 0 : Math.min(yTop - 0.02, C[3][1] + 0.0);
-  const gBot = gTop - (D.grilleH + (fam === 'pickup' || fam === 'suv' || fam === 'box' ? 0.08 : 0));
+  const gBot =
+    gTop -
+    (D.grilleH +
+      (fam === 'pickup' || fam === 'suv' || fam === 'box' ? 0.08 : 0));
   const gridMat =
     {
       hex: MAT.grilleHex,
@@ -2170,7 +2365,9 @@ function addFront(gb, D, R, t, Q, o) {
       vslats: MAT.vslatChrome,
     }[D.grille] || MAT.grilleHex;
   const frameMat =
-    D.chromeTrim || D.grille === 'hexChrome' || D.grille === 'slatsChrome' ? MAT.chrome : MAT.gloss;
+    D.chromeTrim || D.grille === 'hexChrome' || D.grille === 'slatsChrome'
+      ? MAT.chrome
+      : MAT.gloss;
   if (D.grille !== 'none' && !(ev && det > 0 && fam !== 'pickup')) {
     const GC = [
       [-gW, gBot],
@@ -2217,7 +2414,11 @@ function addFront(gb, D, R, t, Q, o) {
   // lower intake (bumper) and fogs
   if (D.intake && det >= 0) {
     const iy0 = D.ybF + Math.min(0.08, h * 0.1),
-      iy1 = iy0 + (D.intake === 'super' ? Math.min(0.2, h * 0.5) : Math.min(0.13, h * 0.2));
+      iy1 =
+        iy0 +
+        (D.intake === 'super'
+          ? Math.min(0.2, h * 0.5)
+          : Math.min(0.13, h * 0.2));
     const iw = D.intake === 'super' ? hwF * 0.62 : hwF * 0.5;
     if (fam !== 'bus')
       fasciaPatch(
@@ -2260,9 +2461,18 @@ function addFront(gb, D, R, t, Q, o) {
           [sc + 0.02, iy1 + 0.06],
           [hwF * 0.68, iy1 + 0.04],
         ];
-        fasciaPatch(gb, D, R, true, q, MAT.grilleHex, { nu: 8, nv: 3, off: 0.003, mirror: true });
+        fasciaPatch(gb, D, R, true, q, MAT.grilleHex, {
+          nu: 8,
+          nv: 3,
+          off: 0.003,
+          mirror: true,
+        });
         if (det > 1)
-          patchSkirt(gb, D, R, true, q, MAT.gloss, 0.0, 0.01, { nu: 8, nv: 3, mirror: true });
+          patchSkirt(gb, D, R, true, q, MAT.gloss, 0.0, 0.01, {
+            nu: 8,
+            nv: 3,
+            mirror: true,
+          });
       }
     if (det > 1 && D.era >= 1 && fam !== 'super' && fam !== 'bus') {
       const fy = (iy0 + iy1) / 2,
@@ -2293,13 +2503,19 @@ function addFront(gb, D, R, t, Q, o) {
   // 80s / chrome bumpers and truck bumpers: a bar across the front
   if (
     det > 0 &&
-    (D.era === 0 || D.t.chromeBumpers || fam === 'pickup' || fam === 'offroad' || fam === 'box')
+    (D.era === 0 ||
+      D.t.chromeBumpers ||
+      fam === 'pickup' ||
+      fam === 'offroad' ||
+      fam === 'box')
   ) {
     const by0 = D.ybF + Math.min(0.1, h * 0.14),
       by1 = by0 + Math.min(0.15, h * 0.22);
     const bw = sc + 0.12,
       mat =
-        D.t.chromeBumpers || (D.chromeTrim && D.era === 0) || (fam === 'pickup' && D.chromeTrim)
+        D.t.chromeBumpers ||
+        (D.chromeTrim && D.era === 0) ||
+        (fam === 'pickup' && D.chromeTrim)
           ? MAT.chrome
           : MAT.black;
     fasciaPatch(
@@ -2337,7 +2553,10 @@ function addFront(gb, D, R, t, Q, o) {
   }
   // badge
   if (det > 1 && !t.bus) {
-    const by = D.grille === 'none' || ev ? yTop - 0.04 : (gTop + gBot) / 2 + (gTop - gBot) * 0.1,
+    const by =
+        D.grille === 'none' || ev
+          ? yTop - 0.04
+          : (gTop + gBot) / 2 + (gTop - gBot) * 0.1,
       w = wallAtS(D, R, true, 0.0001, by);
     const s = 0.04,
       n = w.n,
@@ -2469,9 +2688,20 @@ function addRear(gb, D, R, t, Q, o) {
       ];
     });
   const mirror = D.tail !== 'bar';
-  if (det === 0) fasciaPatch(gb, D, R, false, C, MAT.tail, { nu: 3, nv: 1, off: 0.006, mirror });
+  if (det === 0)
+    fasciaPatch(gb, D, R, false, C, MAT.tail, {
+      nu: 3,
+      nv: 1,
+      off: 0.006,
+      mirror,
+    });
   else {
-    fasciaPatch(gb, D, R, false, C, MAT.tailDark, { nu: 10, nv: 3, off: 0.005, mirror });
+    fasciaPatch(gb, D, R, false, C, MAT.tailDark, {
+      nu: 10,
+      nv: 3,
+      off: 0.005,
+      mirror,
+    });
     if (D.tail === 'vertical') {
       fasciaPatch(gb, D, R, false, sub4(0.08, 0.92, 0.55, 0.95), MAT.tail, {
         nu: 3,
@@ -2506,7 +2736,9 @@ function addRear(gb, D, R, t, Q, o) {
           D,
           R,
           false,
-          D.era === 0 ? sub4(0.2, 0.96, 0.4, 0.6) : sub4(0.24, 0.97, 0.58, 0.72),
+          D.era === 0
+            ? sub4(0.2, 0.96, 0.4, 0.6)
+            : sub4(0.24, 0.97, 0.58, 0.72),
           MAT.tailLed,
           { nu: 10, nv: 1, off: 0.0105, mirror },
         );
@@ -2531,16 +2763,34 @@ function addRear(gb, D, R, t, Q, o) {
       });
       if (det > 1 && D.era === 0)
         for (const a of [0.43, 0.7])
-          fasciaPatch(gb, D, R, false, sub4(a, a + 0.012, 0.08, 0.92), MAT.housing, {
-            nu: 1,
-            nv: 2,
-            off: 0.0115,
-            mirror,
-          });
+          fasciaPatch(
+            gb,
+            D,
+            R,
+            false,
+            sub4(a, a + 0.012, 0.08, 0.92),
+            MAT.housing,
+            {
+              nu: 1,
+              nv: 2,
+              off: 0.0115,
+              mirror,
+            },
+          );
     }
-    fasciaPatch(gb, D, R, false, C, MAT.lens, { nu: 10, nv: 3, off: 0.0135, mirror, bulge: 0.002 });
+    fasciaPatch(gb, D, R, false, C, MAT.lens, {
+      nu: 10,
+      nv: 3,
+      off: 0.0135,
+      mirror,
+      bulge: 0.002,
+    });
     if (det > 1)
-      patchSkirt(gb, D, R, false, C, MAT.housing, 0.0, 0.0135, { nu: 10, nv: 3, mirror });
+      patchSkirt(gb, D, R, false, C, MAT.housing, 0.0, 0.0135, {
+        nu: 10,
+        nv: 3,
+        mirror,
+      });
     // third brake light on the roof spoiler / rear glass top
   }
   // plate recess + plate + plate lamp, badge, lettering
@@ -2558,9 +2808,17 @@ function addRear(gb, D, R, t, Q, o) {
     const recess = det > 1 && !t.bed && fam !== 'bus' && fam !== 'box';
     if (recess) {
       // [ref_57] plate set into a pocket: paint walls stand 2 cm proud of the pocket floor, with a lip on top
-      patchSkirt(gb, D, R, false, RC, MAT.paint, 0.0015, 0.02, { nu: 6, nv: 2 });
+      patchSkirt(gb, D, R, false, RC, MAT.paint, 0.0015, 0.02, {
+        nu: 6,
+        nv: 2,
+      });
       const L = 0.03,
-        E = (a, b) => fasciaPatch(gb, D, R, false, a, MAT.paint, { nu: 4, nv: 1, off: 0.02 });
+        E = (a, b) =>
+          fasciaPatch(gb, D, R, false, a, MAT.paint, {
+            nu: 4,
+            nv: 1,
+            off: 0.02,
+          });
       E([
         [RC[3][0] - L, RC[3][1]],
         [RC[2][0] + L, RC[2][1]],
@@ -2642,7 +2900,8 @@ function addRear(gb, D, R, t, Q, o) {
   // rear bumper: diffuser / lower black, reflectors, exhaust
   if (det > 0) {
     const dy0 = D.ybR,
-      dy1 = D.ybR + Math.min(fam === 'super' || o.sporty ? 0.17 : 0.1, h * 0.25),
+      dy1 =
+        D.ybR + Math.min(fam === 'super' || o.sporty ? 0.17 : 0.1, h * 0.25),
       dw = hwR * 0.86;
     if (fam !== 'bus')
       fasciaPatch(
@@ -2748,7 +3007,10 @@ function addRear(gb, D, R, t, Q, o) {
       const by0 = D.ybR + 0.08,
         by1 = by0 + Math.min(0.15, h * 0.24),
         bw = sc + 0.1,
-        mat = D.t.chromeBumpers || (fam === 'pickup' && D.chromeTrim) ? MAT.chrome : MAT.black;
+        mat =
+          D.t.chromeBumpers || (fam === 'pickup' && D.chromeTrim)
+            ? MAT.chrome
+            : MAT.black;
       fasciaPatch(
         gb,
         D,
@@ -2812,7 +3074,14 @@ function addRear(gb, D, R, t, Q, o) {
             16,
             0.004,
           );
-          disc(gb, [w.p[0], ey, w.p[2] - 0.035], [0, 0, -1], er * 0.82, MAT.exhaustIn, 14);
+          disc(
+            gb,
+            [w.p[0], ey, w.p[2] - 0.035],
+            [0, 0, -1],
+            er * 0.82,
+            MAT.exhaustIn,
+            14,
+          );
         }
     }
   }
@@ -2850,8 +3119,10 @@ function addSides(gb, D, R, t, Q, o) {
     cuts.push(front);
     if (panes.length >= 2 && D.fam !== 'van') {
       cuts.push(panes[0][0] - 0.03);
-      if (D.fam !== 'pickup' || true) cuts.push(Math.max(D.wzR + D.Ra + 0.05, panes[1][0] - 0.02));
-    } else if (panes.length === 1) cuts.push(Math.max(D.wzR + D.Ra + 0.05, panes[0][0] - 0.02));
+      if (D.fam !== 'pickup' || true)
+        cuts.push(Math.max(D.wzR + D.Ra + 0.05, panes[1][0] - 0.02));
+    } else if (panes.length === 1)
+      cuts.push(Math.max(D.wzR + D.Ra + 0.05, panes[0][0] - 0.02));
     if (D.fam === 'van') cuts.push(panes[0][0] - 0.03, panes[0][0] - 1.15);
     if (t.bed) cuts.push(D.zDg - 0.05);
   }
@@ -2950,12 +3221,17 @@ function addSides(gb, D, R, t, Q, o) {
     const p = body.attributes.position;
     for (let i = 0; i < p.count; i++) {
       const u = p.getX(i) / hs[0] + 0.5; // 0 inner .. 1 outer
-      p.setY(i, p.getY(i) * (0.72 + 0.28 * Math.min(1, u * 1.6)) + (1 - u) * 0.012);
+      p.setY(
+        i,
+        p.getY(i) * (0.72 + 0.28 * Math.min(1, u * 1.6)) + (1 - u) * 0.012,
+      );
       if (p.getZ(i) > 0) p.setZ(i, p.getZ(i) * (0.8 + 0.4 * u));
     }
     body.computeVertexNormals();
     place(body, x, ym, z, 0, 0.06, 0);
-    gb.geo(body, D.era === 0 || big || D.t.police ? MAT.black : MAT.paint, { mirror: true });
+    gb.geo(body, D.era === 0 || big || D.t.police ? MAT.black : MAT.paint, {
+      mirror: true,
+    });
     if (det > 0) {
       const sail = G.rbox(0.09, 0.05, 0.13, 0.015, 1);
       place(sail, rp.x + 0.035, rp.y8 + 0.03, z - 0.01);
@@ -3094,14 +3370,25 @@ function addCabin(gb, D, R, t, Q, o) {
     gb.geo(b, MAT.seat);
     if (w < 0.8 && det > 1) {
       const hr = G.rbox(0.24, 0.17, 0.09, 0.04, 1);
-      place(hr, x, Math.min(seatY + backH + 0.12, D.roofY - 0.16), z - 0.35, -0.16);
+      place(
+        hr,
+        x,
+        Math.min(seatY + backH + 0.12, D.roofY - 0.16),
+        z - 0.35,
+        -0.16,
+      );
       gb.geo(hr, MAT.seatDark);
     }
   };
   seat(0.38, front, 0.5);
   seat(-0.38, front, 0.5);
   const rearZ = Math.max(front - 0.95, zD + 0.5);
-  if (!t.coupe && !D.conv && rearZ < front - 0.6 && !['box', 'van'].includes(D.fam))
+  if (
+    !t.coupe &&
+    !D.conv &&
+    rearZ < front - 0.6 &&
+    !['box', 'van'].includes(D.fam)
+  )
     seat(0, rearZ, 2 * x0 - 0.14);
   if (D.fam === 'bus')
     for (let z = front - 1.2; z > zD + 0.6; z -= 0.85)
@@ -3131,7 +3418,13 @@ function addBox(gb, D, t, Q) {
     y0 = D.belt - 0.04,
     y1 = t.box.top;
   const mat = t.fire ? MAT.boxRed : MAT.box;
-  const g = G.rbox(D.hw * 2 + 0.06, y1 - y0, bz1 - bz0, 0.05, Q.detail > 1 ? 2 : 1);
+  const g = G.rbox(
+    D.hw * 2 + 0.06,
+    y1 - y0,
+    bz1 - bz0,
+    0.05,
+    Q.detail > 1 ? 2 : 1,
+  );
   place(g, 0, (y0 + y1) / 2, (bz0 + bz1) / 2);
   gb.geo(g, mat);
   if (Q.detail > 0) {

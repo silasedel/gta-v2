@@ -8,7 +8,11 @@ const REPLIES = {
     'Call me tonight, ok?',
     'Your tío says hi. Bring the cooler.',
   ],
-  fixer: ["Don't make me wait, sunshine.", 'Keep your head down.', 'Good. Stay reachable.'],
+  fixer: [
+    "Don't make me wait, sunshine.",
+    'Keep your head down.',
+    'Good. Stay reachable.',
+  ],
   garage: ['Bring it by after six.', "Yeah yeah. I'm under a car."],
   friend: ['Ha. Sounds good.', 'For sure. Hit me up later.', 'Bet.'],
   client: ['Noted.', 'We will be in touch.'],
@@ -21,7 +25,11 @@ export default function messagesApp(os) {
     const th = data
       .threadList()
       .filter(
-        (t) => !q || (t.contact.name + ' ' + t.last.text).toLowerCase().includes(q.toLowerCase()),
+        (t) =>
+          !q ||
+          (t.contact.name + ' ' + t.last.text)
+            .toLowerCase()
+            .includes(q.toLowerCase()),
       );
     return {
       title: 'Messages',
@@ -33,7 +41,9 @@ export default function messagesApp(os) {
           th.length
             ? `<div class="ms-list">${th
                 .map(
-                  (t) => `<div class="ms-th" data-act="open" data-id="${esc(t.id)}" data-f>
+                  (
+                    t,
+                  ) => `<div class="ms-th" data-act="open" data-id="${esc(t.id)}" data-f>
             <i class="ms-dot ${t.unread ? 'on' : ''}"></i>${os.contactAvatar(t.contact, 52)}
             <span class="ms-th-t"><span class="ms-th-top"><b>${esc(t.contact.name)}</b><small>${esc(os.when(t.last.t))}</small><span class="kp-chev">${G.chevron}</span></span>
             <span class="ms-th-p">${t.last.from === 'me' ? 'You: ' : ''}${esc(t.last.kind === 'money' ? `Sent ${t.last.text}` : t.last.text)}</span></span></div>`,
@@ -67,7 +77,9 @@ export default function messagesApp(os) {
     };
   }
   function composeSheet(app) {
-    const cs = data.contacts().filter((c) => c.kind !== 'payee' && c.kind !== 'hush');
+    const cs = data
+      .contacts()
+      .filter((c) => c.kind !== 'payee' && c.kind !== 'hush');
     os.sheet({
       title: 'New message',
       body: os.rowsHTML(
@@ -106,7 +118,10 @@ export default function messagesApp(os) {
         out.push(
           `<div class="ms-b them">${esc(m.text)}<button class="ms-link" data-act="fines" data-f>${G.ticket}Pay in ${esc(os.brand().short)}</button></div>`,
         );
-      else out.push(`<div class="ms-b ${m.from === 'me' ? 'me' : 'them'}">${esc(m.text)}</div>`);
+      else
+        out.push(
+          `<div class="ms-b ${m.from === 'me' ? 'me' : 'them'}">${esc(m.text)}</div>`,
+        );
     }
     const last = msgs[msgs.length - 1];
     if (last?.from === 'me' && last.kind !== 'money')
@@ -115,9 +130,13 @@ export default function messagesApp(os) {
   }
   function threadPage(app, id) {
     const c = data.contact(id) || { id, name: id, initials: '?', hue: 200 };
-    const canReply = !['bank', 'city', 'hush'].includes(id) && c.kind !== 'payee';
+    const canReply =
+      !['bank', 'city', 'hush'].includes(id) && c.kind !== 'payee';
     const canPay =
-      c.kind && !['service', 'payee'].includes(c.kind) && id !== 'bank' && id !== 'city';
+      c.kind &&
+      !['service', 'payee'].includes(c.kind) &&
+      id !== 'bank' &&
+      id !== 'city';
     const quick = ['On my way', "Can't talk now", 'Thanks!', 'Call you later'];
     return {
       titleHTML: `<span class="ms-navt">${os.contactAvatar(c, 30)}<b>${esc(c.name)}</b></span>`,
@@ -143,7 +162,8 @@ export default function messagesApp(os) {
           setTimeout(
             () => {
               const t = top();
-              if (t?.dataset.thread === id) t.querySelector('.ms-typing').hidden = true;
+              if (t?.dataset.thread === id)
+                t.querySelector('.ms-typing').hidden = true;
               data.addMessage(id, txt);
             },
             3200 + Math.random() * 1500,
@@ -176,7 +196,11 @@ export default function messagesApp(os) {
   }
   function scrollEnd(el, instant) {
     const sc = el.querySelector('.kp-scroll');
-    if (sc) sc.scrollTo({ top: sc.scrollHeight, behavior: instant ? 'auto' : 'smooth' });
+    if (sc)
+      sc.scrollTo({
+        top: sc.scrollHeight,
+        behavior: instant ? 'auto' : 'smooth',
+      });
   }
 
   return {

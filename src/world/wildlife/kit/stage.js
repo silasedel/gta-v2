@@ -76,7 +76,10 @@ export async function createStage({
   ground = null,
   size = 60,
 } = {}) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  const renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    preserveDrawingBuffer: true,
+  });
   renderer.setPixelRatio(1);
   renderer.setSize(width, height);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -137,14 +140,20 @@ export async function createStage({
   sc.far = 160;
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.02;
-  scene.add(sun, sun.target, new THREE.HemisphereLight(hor, 0x4a4030, under ? 0.5 : 0.55));
+  scene.add(
+    sun,
+    sun.target,
+    new THREE.HemisphereLight(hor, 0x4a4030, under ? 0.5 : 0.55),
+  );
 
   // fake terrain
   const hN = (x, z) => T.fbm(x * 0.08 + 40, z * 0.08 + 40, 3, 5);
   const groundY =
     mode === 'shore'
       ? (x, z) =>
-          (x < 4 ? 0.25 + Math.max(0, -x) * 0.01 : Math.max(-6, 0.25 - (x - 4) * 0.16)) +
+          (x < 4
+            ? 0.25 + Math.max(0, -x) * 0.01
+            : Math.max(-6, 0.25 - (x - 4) * 0.16)) +
           (hN(x, z) - 0.5) * 0.08
       : mode === 'marsh'
         ? (x, z) => (hN(x, z) - 0.5) * 1.6 - 0.1
@@ -152,7 +161,8 @@ export async function createStage({
           ? (x, z) => -9 + (hN(x * 0.6, z * 0.6) - 0.5) * 2.2
           : () => 0;
   const isWater = (x, z) => groundY(x, z) < SEA;
-  const onRoad = mode === 'land' ? (x, z) => Math.abs(z - 6) < 3.5 : () => false;
+  const onRoad =
+    mode === 'land' ? (x, z) => Math.abs(z - 6) < 3.5 : () => false;
   const gKind =
     ground ||
     (mode === 'shore' || under
@@ -171,7 +181,10 @@ export async function createStage({
     geo.computeVertexNormals();
     const gt = groundTextures(gKind);
     for (const t of Object.values(gt)) t.repeat.set(size / 1.2, size / 1.2);
-    const g = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ ...gt, roughness: 1 }));
+    const g = new THREE.Mesh(
+      geo,
+      new THREE.MeshStandardMaterial({ ...gt, roughness: 1 }),
+    );
     g.receiveShadow = true;
     scene.add(g);
     if (mode === 'land') {
@@ -198,7 +211,9 @@ export async function createStage({
     caustic = null,
     causticTex = null;
   if (SEA > -40) {
-    const nt = new THREE.CanvasTexture(T.normalFromHeight(T.noiseTile(256, 6, 4, 9), 3, true));
+    const nt = new THREE.CanvasTexture(
+      T.normalFromHeight(T.noiseTile(256, 6, 4, 9), 3, true),
+    );
     nt.wrapS = nt.wrapT = THREE.RepeatWrapping;
     nt.repeat.set(size / 3, size / 3);
     water = new THREE.Mesh(
@@ -288,7 +303,8 @@ export async function createStage({
     isWater,
     groundY,
     waterDepth: (x, z) => Math.max(0, SEA - groundY(x, z)),
-    surface: (x, z) => (isWater(x, z) ? 'water' : onRoad(x, z) ? 'asphalt' : gKind || 'grass'),
+    surface: (x, z) =>
+      isWater(x, z) ? 'water' : onRoad(x, z) ? 'asphalt' : gKind || 'grass',
     zone: () => (mode === 'shore' ? 'beach' : 'park'),
     onRoad,
     player,
@@ -298,7 +314,8 @@ export async function createStage({
       let best = null,
         bd = max;
       for (const t of world.threats) {
-        const d = Math.hypot(t.pos.x - pos.x, t.pos.z - pos.z) - (t.radius || 0);
+        const d =
+          Math.hypot(t.pos.x - pos.x, t.pos.z - pos.z) - (t.radius || 0);
         if (d < bd) {
           bd = d;
           best = t;
@@ -392,7 +409,11 @@ export async function createStage({
       const y0 = groundY(x, z);
       const m = new THREE.Mesh(
         new THREE.CylinderGeometry(0.14, 0.16, h + 2, 10),
-        new THREE.MeshStandardMaterial({ ...groundTextures('mud'), color: 0x9a8a78, roughness: 1 }),
+        new THREE.MeshStandardMaterial({
+          ...groundTextures('mud'),
+          color: 0x9a8a78,
+          roughness: 1,
+        }),
       );
       m.position.set(x, Math.max(y0, SEA) + h / 2 - 1, z);
       m.castShadow = true;
@@ -401,12 +422,18 @@ export async function createStage({
     },
     wire(ax, az, bx, bz, h = 6, n = 10) {
       const g = new THREE.Group(),
-        mat = new THREE.MeshStandardMaterial({ color: 0x40362c, roughness: 0.9 });
+        mat = new THREE.MeshStandardMaterial({
+          color: 0x40362c,
+          roughness: 0.9,
+        });
       for (const [x, z] of [
         [ax, az],
         [bx, bz],
       ]) {
-        const p = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.15, h + 0.6, 8), mat);
+        const p = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.12, 0.15, h + 0.6, 8),
+          mat,
+        );
         p.position.set(x, (h + 0.6) / 2, z);
         p.castShadow = true;
         g.add(p);
@@ -429,7 +456,12 @@ export async function createStage({
         ),
       );
       scene.add(g);
-      return { a: new THREE.Vector3(ax, h, az), b: new THREE.Vector3(bx, h, bz), sag: 0.45, n };
+      return {
+        a: new THREE.Vector3(ax, h, az),
+        b: new THREE.Vector3(bx, h, bz),
+        sag: 0.45,
+        n,
+      };
     },
     // stucco wall facing +Z (for anoles and geckos): returns a site fragment { x, y, z, normal, w, h }
     wall(x = 0, z = -2, w = 6, h = 3) {

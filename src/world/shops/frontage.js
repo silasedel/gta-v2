@@ -44,7 +44,11 @@ export function shopAprons(list, B, env) {
     let uL = -hw,
       uR = hw; // close the grass gap to a neighboring shop on the same frontage (one continuous paved front)
     for (const g of list) {
-      if (g === f || !g || Math.abs((((g.facing || 0) - fc + 9.42478) % 6.28319) - 3.14159) > 0.12)
+      if (
+        g === f ||
+        !g ||
+        Math.abs((((g.facing || 0) - fc + 9.42478) % 6.28319) - 3.14159) > 0.12
+      )
         continue;
       const gx = (g.fx ?? g.x) - fx,
         gz = (g.fz ?? g.z) - fz,
@@ -88,7 +92,8 @@ export function shopAprons(list, B, env) {
     const clear = (u) => {
       for (const d of [0.5, ext * 0.5, ext]) {
         const p = at(u, d);
-        if (roadDist(p[0], p[1]) < 0.35 || (isWater && isWater(p[0], p[1]))) return false;
+        if (roadDist(p[0], p[1]) < 0.35 || (isWater && isWater(p[0], p[1])))
+          return false;
       }
       return true;
     }; // the joined strip never runs onto a side street
@@ -198,6 +203,7 @@ function box(batch, a, b, c, d, y0, y1, col) {
       [A, C, Bq],
       [A, D, C],
     ])
-      for (const v of tri) batch.vert(v[0], v[1], v[2], nx, 0, nz, v[0] * 0.4, v[1] * 0.4, col);
+      for (const v of tri)
+        batch.vert(v[0], v[1], v[2], nx, 0, nz, v[0] * 0.4, v[1] * 0.4, col);
   }
 }

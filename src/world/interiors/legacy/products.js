@@ -21,14 +21,41 @@ function rng(seed) {
 }
 
 const BRANDS = {
-  chips: ['CRUNCHWAVE', 'SOL CHIPS', 'PLANTAÑA', 'REEF RIPPLES', 'KETTLE KEY', 'TIKI CRISP'],
-  soda: ['SOL FIZZ', 'BRISA COLA', 'MANGO MOJO', 'LIME LAGOON', 'GUAVA POP', 'ROOT REEF'],
+  chips: [
+    'CRUNCHWAVE',
+    'SOL CHIPS',
+    'PLANTAÑA',
+    'REEF RIPPLES',
+    'KETTLE KEY',
+    'TIKI CRISP',
+  ],
+  soda: [
+    'SOL FIZZ',
+    'BRISA COLA',
+    'MANGO MOJO',
+    'LIME LAGOON',
+    'GUAVA POP',
+    'ROOT REEF',
+  ],
   energy: ['VOLTUP', 'RIPTIDE', 'HURRICANE', 'NEON RUSH'],
   cereal: ["PALMETTO O'S", 'COCO LOOPS', 'SUNNY FLAKES', 'MANGO CRUNCH'],
-  candy: ['CARAMEL KEY', 'CHOCO DUNE', 'TAFFY TIDE', 'NUTTY GULL', 'MINT BREEZE'],
+  candy: [
+    'CARAMEL KEY',
+    'CHOCO DUNE',
+    'TAFFY TIDE',
+    'NUTTY GULL',
+    'MINT BREEZE',
+  ],
   bread: ['SUNRISE', "ABUELA'S", 'CUBANO LOAF'],
   water: ['TIDEPOOL', 'SPRINGWELL', 'AGUA CLARA'],
-  mag: ['SOUTHLINE LIFE', 'GEAR HEAD', 'SURF LINE', 'GLOSS', 'BEAT', 'TECH NOW'],
+  mag: [
+    'SOUTHLINE LIFE',
+    'GEAR HEAD',
+    'SURF LINE',
+    'GLOSS',
+    'BEAT',
+    'TECH NOW',
+  ],
   liquor: [
     'REEF RUM',
     'SOUTHLINE GOLD',
@@ -73,7 +100,8 @@ function makeAtlas() {
   let next = 0;
   const alloc = (key, draw) => {
     if (cells.has(key)) return cells.get(key);
-    if (next >= CELLS * CELLS) return cells.get('white') || cells.values().next().value;
+    if (next >= CELLS * CELLS)
+      return cells.get('white') || cells.values().next().value;
     const i = next++;
     const cx = (i % CELLS) * CPX,
       cy = Math.floor(i / CELLS) * CPX;
@@ -147,7 +175,8 @@ function makeAtlas() {
         gg.fillStyle = hsl(hue + 0.4, 0.8, 0.7);
         gg.beginPath();
         gg.moveTo(0, s * 0.7);
-        for (let x = 0; x <= s; x += 8) gg.lineTo(x, s * 0.7 + Math.sin(x / 12) * 8);
+        for (let x = 0; x <= s; x += 8)
+          gg.lineTo(x, s * 0.7 + Math.sin(x / 12) * 8);
         gg.lineTo(s, s);
         gg.lineTo(0, s);
         gg.fill();
@@ -159,12 +188,19 @@ function makeAtlas() {
         for (let k = 0; k < 14; k++) {
           gg.fillStyle = hsl(r() * 0.15, 0.9, 0.55);
           gg.beginPath();
-          gg.arc(s * (0.25 + r() * 0.5), s * (0.62 + r() * 0.08), 5, 0, Math.PI * 2);
+          gg.arc(
+            s * (0.25 + r() * 0.5),
+            s * (0.62 + r() * 0.08),
+            5,
+            0,
+            Math.PI * 2,
+          );
           gg.fill();
         }
       } else if (art === 'stripe') {
         for (let k = 0; k < 5; k++) {
-          gg.fillStyle = k % 2 ? hsl(hue + 0.5, 0.7, 0.6) : 'rgba(255,255,255,0.7)';
+          gg.fillStyle =
+            k % 2 ? hsl(hue + 0.5, 0.7, 0.6) : 'rgba(255,255,255,0.7)';
           gg.fillRect(0, s * (0.55 + k * 0.06), s, s * 0.03);
         }
       } else if (art === 'bolt') {
@@ -194,7 +230,8 @@ function makeAtlas() {
       gg.fillStyle = 'rgba(255,255,255,0.9)';
       gg.fillRect(s * 0.06, s * 0.88, s * 0.22, s * 0.08); // barcode-ish
       gg.fillStyle = '#000';
-      for (let k = 0; k < 10; k++) gg.fillRect(s * 0.07 + k * 2.5, s * 0.89, 1, s * 0.06);
+      for (let k = 0; k < 10; k++)
+        gg.fillRect(s * 0.07 + k * 2.5, s * 0.89, 1, s * 0.06);
     });
   const textCell = (key, t, bg, fg) =>
     alloc(key, (gg, s) => {
@@ -285,7 +322,9 @@ const TPL = new Map();
 function part(geo, cell, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) {
   const g = mapUV(clean(geo), cell);
   g.applyMatrix4(
-    new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx, ry, rz)).setPosition(x, y, z),
+    new THREE.Matrix4()
+      .makeRotationFromEuler(new THREE.Euler(rx, ry, rz))
+      .setPosition(x, y, z),
   );
   return g;
 }
@@ -316,7 +355,8 @@ function bagGeo(w, h, d, seed) {
   for (let i = 0; i < p.count; i++) {
     const y = p.getY(i) / (h / 2);
     const x = p.getX(i) / (w / 2);
-    const puff = Math.max(0.05, 1 - Math.pow(Math.abs(y), 3)) * (1 - 0.25 * x * x);
+    const puff =
+      Math.max(0.05, 1 - Math.pow(Math.abs(y), 3)) * (1 - 0.25 * x * x);
     p.setZ(i, p.getZ(i) * puff * (0.9 + r() * 0.2));
     if (Math.abs(y) > 0.85) p.setY(i, p.getY(i) + (r() - 0.5) * 0.01);
     p.setX(i, p.getX(i) * (1 + (r() - 0.5) * 0.04));
@@ -363,7 +403,13 @@ function lbottle(r, h, neck, labelCell, glassKey = 'glassG', capKey = 'gold') {
   const gl = A().cells.get(glassKey) || A().cells.get('glass');
   return mergeParts([
     ...lcyl(r, hb, 7, labelCell, 0, gl, true),
-    part(new THREE.CylinderGeometry(r * 0.34, r, hs, 7, 1, true), gl, 0, hb + hs / 2, 0),
+    part(
+      new THREE.CylinderGeometry(r * 0.34, r, hs, 7, 1, true),
+      gl,
+      0,
+      hb + hs / 2,
+      0,
+    ),
     part(
       new THREE.CylinderGeometry(r * 0.32, r * 0.32, hn, 5, 1, true),
       gl,
@@ -412,7 +458,8 @@ const BUILDERS = {
       0.15,
       0,
     ),
-  can: (i) => mergeParts(lcyl(0.033, 0.12, 8, A().label('soda', i, { art: 'stripe' }))),
+  can: (i) =>
+    mergeParts(lcyl(0.033, 0.12, 8, A().label('soda', i, { art: 'stripe' }))),
   sixpack: (i) => {
     const ps = [
       part(
@@ -437,7 +484,14 @@ const BUILDERS = {
     return mergeParts(ps);
   },
   energy: (i) =>
-    mergeParts(lcyl(0.028, 0.165, 8, A().label('energy', i, { art: 'bolt', dark: true }))),
+    mergeParts(
+      lcyl(
+        0.028,
+        0.165,
+        8,
+        A().label('energy', i, { art: 'bolt', dark: true }),
+      ),
+    ),
   cereal: (i) =>
     part(
       new THREE.BoxGeometry(0.2, 0.3, 0.07),
@@ -484,7 +538,15 @@ const BUILDERS = {
   },
   crate: (i) => {
     const fruit = ['orange', 'apple', 'lime', 'banana'][i % 4];
-    const ps = [part(new THREE.BoxGeometry(0.5, 0.18, 0.36), A().cells.get('wood'), 0, 0.09, 0)];
+    const ps = [
+      part(
+        new THREE.BoxGeometry(0.5, 0.18, 0.36),
+        A().cells.get('wood'),
+        0,
+        0.09,
+        0,
+      ),
+    ];
     const r = rng(i + 9);
     for (let k = 0; k < 12; k++)
       ps.push(
@@ -536,7 +598,13 @@ const BUILDERS = {
         0.045,
         0,
       ),
-      part(new THREE.CylinderGeometry(0.014, 0.014, 0.03, 8), A().cells.get('gold'), 0, 0.105, 0),
+      part(
+        new THREE.CylinderGeometry(0.014, 0.014, 0.03, 8),
+        A().cells.get('gold'),
+        0,
+        0.105,
+        0,
+      ),
     ]),
   palette: (i) =>
     part(
@@ -548,7 +616,13 @@ const BUILDERS = {
     ),
   lipstick: (i) =>
     mergeParts([
-      part(new THREE.CylinderGeometry(0.011, 0.011, 0.05, 6), A().cells.get('gold'), 0, 0.025, 0),
+      part(
+        new THREE.CylinderGeometry(0.011, 0.011, 0.05, 6),
+        A().cells.get('gold'),
+        0,
+        0.025,
+        0,
+      ),
       part(
         new THREE.CylinderGeometry(0.008, 0.009, 0.02, 6),
         A().cells.get(['red', 'apple'][i % 2]),
@@ -559,8 +633,20 @@ const BUILDERS = {
     ]),
   sunglasses: (i) =>
     mergeParts([
-      part(new THREE.BoxGeometry(0.055, 0.035, 0.008), A().cells.get('black'), -0.032, 0, 0),
-      part(new THREE.BoxGeometry(0.055, 0.035, 0.008), A().cells.get('black'), 0.032, 0, 0),
+      part(
+        new THREE.BoxGeometry(0.055, 0.035, 0.008),
+        A().cells.get('black'),
+        -0.032,
+        0,
+        0,
+      ),
+      part(
+        new THREE.BoxGeometry(0.055, 0.035, 0.008),
+        A().cells.get('black'),
+        0.032,
+        0,
+        0,
+      ),
       part(
         new THREE.BoxGeometry(0.14, 0.008, 0.008),
         A().cells.get(i % 2 ? 'gold' : 'black'),
@@ -584,7 +670,10 @@ const BUILDERS = {
   pills: (i) =>
     part(
       new THREE.BoxGeometry(0.1, 0.13, 0.04),
-      A().label('pharm', i, { art: 'stripe', sub: ['200MG', 'NIGHT', 'DAY', 'KIDS'][i % 4] }),
+      A().label('pharm', i, {
+        art: 'stripe',
+        sub: ['200MG', 'NIGHT', 'DAY', 'KIDS'][i % 4],
+      }),
       0,
       0.065,
       0,
@@ -600,7 +689,13 @@ const BUILDERS = {
         A().cells.get('orange'),
         true,
       ),
-      part(new THREE.CylinderGeometry(0.032, 0.032, 0.02, 7), A().cells.get('white'), 0, 0.09, 0),
+      part(
+        new THREE.CylinderGeometry(0.032, 0.032, 0.02, 7),
+        A().cells.get('white'),
+        0,
+        0.09,
+        0,
+      ),
     ]),
   jug: (i) =>
     mergeParts([
@@ -611,7 +706,13 @@ const BUILDERS = {
         0.11,
         0,
       ),
-      part(new THREE.CylinderGeometry(0.02, 0.02, 0.04, 8), A().cells.get('black'), 0.05, 0.24, 0),
+      part(
+        new THREE.CylinderGeometry(0.02, 0.02, 0.04, 8),
+        A().cells.get('black'),
+        0.05,
+        0.24,
+        0,
+      ),
     ]),
   battery: (i) =>
     mergeParts([
@@ -622,7 +723,13 @@ const BUILDERS = {
         0.095,
         0,
       ),
-      part(new THREE.CylinderGeometry(0.015, 0.015, 0.03, 8), A().cells.get('red'), 0.08, 0.2, 0),
+      part(
+        new THREE.CylinderGeometry(0.015, 0.015, 0.03, 8),
+        A().cells.get('red'),
+        0.08,
+        0.2,
+        0,
+      ),
       part(
         new THREE.CylinderGeometry(0.015, 0.015, 0.03, 8),
         A().cells.get('black'),
@@ -631,10 +738,23 @@ const BUILDERS = {
         0,
       ),
     ]),
-  tire: () => part(new THREE.TorusGeometry(0.26, 0.09, 8, 16), A().cells.get('rubber'), 0, 0.35, 0),
+  tire: () =>
+    part(
+      new THREE.TorusGeometry(0.26, 0.09, 8, 16),
+      A().cells.get('rubber'),
+      0,
+      0.35,
+      0,
+    ),
   pistol: () =>
     mergeParts([
-      part(new THREE.BoxGeometry(0.2, 0.035, 0.03), A().cells.get('gunmetal'), 0, 0.12, 0),
+      part(
+        new THREE.BoxGeometry(0.2, 0.035, 0.03),
+        A().cells.get('gunmetal'),
+        0,
+        0.12,
+        0,
+      ),
       part(
         new THREE.BoxGeometry(0.035, 0.1, 0.028),
         A().cells.get('black'),
@@ -648,7 +768,13 @@ const BUILDERS = {
     ]),
   rifle: (i) =>
     mergeParts([
-      part(new THREE.BoxGeometry(0.035, 0.75, 0.04), A().cells.get('gunmetal'), 0, 0.5, 0),
+      part(
+        new THREE.BoxGeometry(0.035, 0.75, 0.04),
+        A().cells.get('gunmetal'),
+        0,
+        0.5,
+        0,
+      ),
       part(
         new THREE.BoxGeometry(0.05, 0.28, 0.06),
         A().cells.get(i % 2 ? 'wood' : 'black'),
@@ -656,7 +782,13 @@ const BUILDERS = {
         0.14,
         0,
       ),
-      part(new THREE.BoxGeometry(0.03, 0.08, 0.1), A().cells.get('black'), 0, 0.5, 0.04),
+      part(
+        new THREE.BoxGeometry(0.03, 0.08, 0.1),
+        A().cells.get('black'),
+        0,
+        0.5,
+        0.04,
+      ),
     ]),
   ammo: (i) =>
     part(
@@ -672,9 +804,27 @@ const BUILDERS = {
     ),
   vest: () =>
     mergeParts([
-      part(new THREE.BoxGeometry(0.42, 0.5, 0.08), A().cells.get('olive'), 0, 0.25, 0),
-      part(new THREE.BoxGeometry(0.12, 0.12, 0.04), A().cells.get('black'), -0.1, 0.3, 0.05),
-      part(new THREE.BoxGeometry(0.12, 0.12, 0.04), A().cells.get('black'), 0.1, 0.3, 0.05),
+      part(
+        new THREE.BoxGeometry(0.42, 0.5, 0.08),
+        A().cells.get('olive'),
+        0,
+        0.25,
+        0,
+      ),
+      part(
+        new THREE.BoxGeometry(0.12, 0.12, 0.04),
+        A().cells.get('black'),
+        -0.1,
+        0.3,
+        0.05,
+      ),
+      part(
+        new THREE.BoxGeometry(0.12, 0.12, 0.04),
+        A().cells.get('black'),
+        0.1,
+        0.3,
+        0.05,
+      ),
     ]),
   ring: (i) =>
     part(
@@ -695,7 +845,13 @@ const BUILDERS = {
     ),
   watch: (i) =>
     mergeParts([
-      part(new THREE.TorusGeometry(0.03, 0.008, 4, 8), A().cells.get('black'), 0, 0.03, 0),
+      part(
+        new THREE.TorusGeometry(0.03, 0.008, 4, 8),
+        A().cells.get('black'),
+        0,
+        0.03,
+        0,
+      ),
       part(
         new THREE.CylinderGeometry(0.02, 0.02, 0.012, 12),
         A().cells.get(i % 2 ? 'gold' : 'silver'),
@@ -723,7 +879,13 @@ const BUILDERS = {
     return mergeParts(ps);
   },
   shoebox: (i) =>
-    part(new THREE.BoxGeometry(0.32, 0.12, 0.2), A().label('shoe', i, { art: 'wave' }), 0, 0.06, 0),
+    part(
+      new THREE.BoxGeometry(0.32, 0.12, 0.2),
+      A().label('shoe', i, { art: 'wave' }),
+      0,
+      0.06,
+      0,
+    ),
   guitar: (i) =>
     mergeParts([
       part(
@@ -742,7 +904,13 @@ const BUILDERS = {
         0,
         Math.PI / 2,
       ),
-      part(new THREE.BoxGeometry(0.05, 0.5, 0.025), A().cells.get('black'), 0, 0.8, 0),
+      part(
+        new THREE.BoxGeometry(0.05, 0.5, 0.025),
+        A().cells.get('black'),
+        0,
+        0.8,
+        0,
+      ),
     ]),
   bottlecleaner: (i) =>
     lbottle(
@@ -754,7 +922,8 @@ const BUILDERS = {
       'navy',
     ),
 };
-const C = (k) => A().cells.get(k) || A().solid(k, k.startsWith('#') ? k : '#888888');
+const C = (k) =>
+  A().cells.get(k) || A().solid(k, k.startsWith('#') ? k : '#888888');
 const COLOR_FAMILIES = [
   '#1d3557',
   '#e63946',
@@ -788,7 +957,10 @@ Object.assign(BUILDERS, {
         0.038,
         0.11,
         8,
-        A().label('soup', i, { art: 'bowl', sub: ['BLACK BEAN', 'CHICKEN', 'TOMATO'][i % 3] }),
+        A().label('soup', i, {
+          art: 'bowl',
+          sub: ['BLACK BEAN', 'CHICKEN', 'TOMATO'][i % 3],
+        }),
       ),
     ),
   sauce: (i) =>
@@ -807,7 +979,10 @@ Object.assign(BUILDERS, {
     mergeParts([
       part(
         new THREE.BoxGeometry(0.11, 0.22, 0.11),
-        A().label('dairy', i, { art: 'wave', sub: ['WHOLE', '2%', 'OAT', 'SKIM'][i % 4] }),
+        A().label('dairy', i, {
+          art: 'wave',
+          sub: ['WHOLE', '2%', 'OAT', 'SKIM'][i % 4],
+        }),
         0,
         0.11,
         0,
@@ -874,7 +1049,14 @@ Object.assign(BUILDERS, {
       'red',
     ),
   wineLying: (i) => {
-    const g = lbottle(0.037, 0.31, 0.42, A().label('wine', i, { dark: true }), 'glassG', 'red');
+    const g = lbottle(
+      0.037,
+      0.31,
+      0.42,
+      A().label('wine', i, { dark: true }),
+      'glassG',
+      'red',
+    );
     g.rotateX(Math.PI / 2);
     g.translate(0, 0.04, -0.15);
     return g;
@@ -882,7 +1064,11 @@ Object.assign(BUILDERS, {
   console: (i) =>
     part(
       new THREE.BoxGeometry(0.36, 0.1, 0.28),
-      A().label('console', i, { art: 'bolt', dark: true, sub: ['PRO', 'SLIM', 'X'][i % 3] }),
+      A().label('console', i, {
+        art: 'bolt',
+        dark: true,
+        sub: ['PRO', 'SLIM', 'X'][i % 3],
+      }),
       0,
       0.05,
       0,
@@ -898,7 +1084,10 @@ Object.assign(BUILDERS, {
   phonebox: (i) =>
     part(
       new THREE.BoxGeometry(0.09, 0.17, 0.05),
-      A().label('tech', i + 2, { art: 'circle', sub: ['X PHONE', 'MINI', 'MAX'][i % 3] }),
+      A().label('tech', i + 2, {
+        art: 'circle',
+        sub: ['X PHONE', 'MINI', 'MAX'][i % 3],
+      }),
       0,
       0.085,
       0,
@@ -973,7 +1162,14 @@ Object.assign(BUILDERS, {
   },
   donut: (i) =>
     mergeParts([
-      part(new THREE.TorusGeometry(0.045, 0.022, 5, 8), C('tan'), 0, 0.022, 0, Math.PI / 2),
+      part(
+        new THREE.TorusGeometry(0.045, 0.022, 5, 8),
+        C('tan'),
+        0,
+        0.022,
+        0,
+        Math.PI / 2,
+      ),
       part(
         new THREE.TorusGeometry(0.045, 0.018, 3, 8),
         C(['#ff99c8', '#5c3317', '#f1faee', '#e9c46a'][i % 4]),
@@ -993,7 +1189,17 @@ Object.assign(BUILDERS, {
       part(new THREE.BoxGeometry(0.24, 0.12, 0.17), C('silver'), 0, 0.06, 0),
       part(
         new THREE.BoxGeometry(0.22, 0.02, 0.15),
-        C(['#ff99c8', '#5c3317', '#f1faee', '#a7c957', '#ffb703', '#e63946', '#c8b6ff'][i % 7]),
+        C(
+          [
+            '#ff99c8',
+            '#5c3317',
+            '#f1faee',
+            '#a7c957',
+            '#ffb703',
+            '#e63946',
+            '#c8b6ff',
+          ][i % 7],
+        ),
         0,
         0.125,
         0,
@@ -1003,7 +1209,10 @@ Object.assign(BUILDERS, {
     mergeParts([
       part(
         new THREE.BoxGeometry(0.17, 0.26, 0.11),
-        A().label('soap', i, { art: 'wave', sub: ['FRESH', 'COLOR', 'SPORT'][i % 3] }),
+        A().label('soap', i, {
+          art: 'wave',
+          sub: ['FRESH', 'COLOR', 'SPORT'][i % 3],
+        }),
         0,
         0.13,
         0,
@@ -1030,12 +1239,30 @@ Object.assign(BUILDERS, {
         -0.3,
       ),
       part(new THREE.SphereGeometry(0.018, 5, 3), C('#ff7eb6'), 0.05, 0.25, 0),
-      part(new THREE.CylinderGeometry(0.004, 0.004, 0.08, 3), C('black'), 0, 0.04, 0),
+      part(
+        new THREE.CylinderGeometry(0.004, 0.004, 0.08, 3),
+        C('black'),
+        0,
+        0.04,
+        0,
+      ),
     ]),
   snowglobe: (i) =>
     mergeParts([
-      part(new THREE.CylinderGeometry(0.05, 0.055, 0.035, 8), C('wood'), 0, 0.0175, 0),
-      part(new THREE.SphereGeometry(0.05, 8, 6), C(['#bde0fe', '#caffbf'][i % 2]), 0, 0.08, 0),
+      part(
+        new THREE.CylinderGeometry(0.05, 0.055, 0.035, 8),
+        C('wood'),
+        0,
+        0.0175,
+        0,
+      ),
+      part(
+        new THREE.SphereGeometry(0.05, 8, 6),
+        C(['#bde0fe', '#caffbf'][i % 2]),
+        0,
+        0.08,
+        0,
+      ),
     ]),
   postcard: (i) =>
     part(
@@ -1048,7 +1275,10 @@ Object.assign(BUILDERS, {
   tee: (i) =>
     part(
       new THREE.BoxGeometry(0.42, 0.55, 0.012),
-      A().label('souvenir', i + 4, { art: ['wave', 'circle'][i % 2], sub: 'EST. 1896' }),
+      A().label('souvenir', i + 4, {
+        art: ['wave', 'circle'][i % 2],
+        sub: 'EST. 1896',
+      }),
       0,
       -0.3,
       0,
@@ -1062,13 +1292,25 @@ Object.assign(BUILDERS, {
         -0.4,
         0,
       ),
-      part(new THREE.TorusGeometry(0.035, 0.004, 3, 6, Math.PI), C('silver'), 0, 0.0, 0),
+      part(
+        new THREE.TorusGeometry(0.035, 0.004, 3, 6, Math.PI),
+        C('silver'),
+        0,
+        0.0,
+        0,
+      ),
     ]),
   dress: (i) => {
     const g = new THREE.CylinderGeometry(0.08, 0.26, 0.95, 7, 1, true);
     return mergeParts([
       part(g, C(COLOR_FAMILIES[i % COLOR_FAMILIES.length]), 0, -0.52, 0),
-      part(new THREE.TorusGeometry(0.035, 0.004, 3, 6, Math.PI), C('silver'), 0, 0.0, 0),
+      part(
+        new THREE.TorusGeometry(0.035, 0.004, 3, 6, Math.PI),
+        C('silver'),
+        0,
+        0.0,
+        0,
+      ),
     ]);
   },
   shoe: (i) =>
@@ -1115,10 +1357,24 @@ Object.assign(BUILDERS, {
         0.09,
         0,
       ),
-      part(new THREE.TorusGeometry(0.08, 0.008, 3, 8, Math.PI), C('#5c3317'), 0, 0.18, 0),
+      part(
+        new THREE.TorusGeometry(0.08, 0.008, 3, 8, Math.PI),
+        C('#5c3317'),
+        0,
+        0.18,
+        0,
+      ),
     ]),
   produce: (i) => {
-    const fruit = ['orange', 'apple', 'lime', 'banana', '#6a994e', '#9d0208', '#ffb703'][i % 7];
+    const fruit = [
+      'orange',
+      'apple',
+      'lime',
+      'banana',
+      '#6a994e',
+      '#9d0208',
+      '#ffb703',
+    ][i % 7];
     const r = rng(i * 7 + 1);
     const ps = [];
     for (let k = 0; k < 16; k++)
@@ -1153,7 +1409,10 @@ Object.assign(BUILDERS, {
   snack: (i) =>
     part(
       bagGeo(0.15, 0.2, 0.06, i + 51),
-      A().label('snack', i, { art: 'circle', sub: ['TRAIL MIX', 'PEANUTS', 'GRANOLA'][i % 3] }),
+      A().label('snack', i, {
+        art: 'circle',
+        sub: ['TRAIL MIX', 'PEANUTS', 'GRANOLA'][i % 3],
+      }),
       0,
       0.1,
       0,
@@ -1179,7 +1438,10 @@ Object.assign(BUILDERS, {
       0.04,
       0.3 + (i % 4) * 0.03,
       0.35,
-      A().label('liquor', i, { art: ['stripe', 'circle', 'wave'][i % 3], dark: i % 2 === 0 }),
+      A().label('liquor', i, {
+        art: ['stripe', 'circle', 'wave'][i % 3],
+        dark: i % 2 === 0,
+      }),
       ['glassA', 'glassG', 'glass'][i % 3],
     ),
   glassware: () => {
@@ -1197,10 +1459,17 @@ Object.assign(BUILDERS, {
         );
     return mergeParts(ps);
   },
-  cash: () => part(new THREE.BoxGeometry(0.16, 0.02, 0.07), C('#7cb342'), 0, 0.01, 0),
+  cash: () =>
+    part(new THREE.BoxGeometry(0.16, 0.02, 0.07), C('#7cb342'), 0, 0.01, 0),
   plate: (i) =>
     mergeParts([
-      part(new THREE.CylinderGeometry(0.13, 0.11, 0.015, 10), C('white'), 0, 0.008, 0),
+      part(
+        new THREE.CylinderGeometry(0.13, 0.11, 0.015, 10),
+        C('white'),
+        0,
+        0.008,
+        0,
+      ),
       part(
         new THREE.SphereGeometry(0.06, 6, 3, 0, Math.PI * 2, 0, Math.PI / 2),
         C(['#bc6c25', '#6a994e', '#e9c46a'][i % 3]),
@@ -1209,8 +1478,16 @@ Object.assign(BUILDERS, {
         0,
       ),
     ]),
-  mug: () => part(new THREE.CylinderGeometry(0.04, 0.036, 0.09, 8), C('white'), 0, 0.045, 0),
-  napkin: () => part(new THREE.BoxGeometry(0.1, 0.09, 0.07), C('silver'), 0, 0.045, 0),
+  mug: () =>
+    part(
+      new THREE.CylinderGeometry(0.04, 0.036, 0.09, 8),
+      C('white'),
+      0,
+      0.045,
+      0,
+    ),
+  napkin: () =>
+    part(new THREE.BoxGeometry(0.1, 0.09, 0.07), C('silver'), 0, 0.045, 0),
   menu: (i) =>
     part(
       new THREE.BoxGeometry(0.2, 0.004, 0.3),
@@ -1298,12 +1575,14 @@ export class ProductBatch {
   }
   chunkVerts() {
     const m = new Map();
-    for (const [g, , k] of this.parts) m.set(k, (m.get(k) || 0) + g.attributes.position.count);
+    for (const [g, , k] of this.parts)
+      m.set(k, (m.get(k) || 0) + g.attributes.position.count);
     return m;
   }
   // Incremental build: call step() each frame until it returns a mesh (spreads CPU cost).
   stepper(material, vertsPerStep = 40000, key) {
-    const parts = key === undefined ? this.parts : this.parts.filter((p) => p[2] === key);
+    const parts =
+      key === undefined ? this.parts : this.parts.filter((p) => p[2] === key);
     let n = 0;
     for (const [g] of parts) n += g.attributes.position.count;
     const pos = new Float32Array(n * 3),
@@ -1462,7 +1741,16 @@ function itemWidth(kind) {
     }[kind] || 0.12
   );
 }
-export function stockShelf(batch, mix, x, z0, z1, levels, r, depthOffset = 0.25) {
+export function stockShelf(
+  batch,
+  mix,
+  x,
+  z0,
+  z1,
+  levels,
+  r,
+  depthOffset = 0.25,
+) {
   levels.forEach((y, li) => {
     for (const side of [-1, 1]) {
       const [kind, nv] = mix[Math.floor(r() * mix.length)];
@@ -1505,13 +1793,22 @@ export function atlasCellPlane(cellKey, w, h) {
   return g;
 }
 export function labelPlaneGeo(cat, i, opts, w, h) {
-  const g = mapUV(clean(new THREE.PlaneGeometry(w, h)), getAtlas().label(cat, i, opts || {}));
+  const g = mapUV(
+    clean(new THREE.PlaneGeometry(w, h)),
+    getAtlas().label(cat, i, opts || {}),
+  );
   return g;
 }
 
 // ---------- food & drink (venue tables, counters, stations). Origin on the table surface. ----------
 const plateG = (r = 0.13) =>
-  part(new THREE.CylinderGeometry(r, r * 0.85, 0.015, 14), C('white'), 0, 0.008, 0);
+  part(
+    new THREE.CylinderGeometry(r, r * 0.85, 0.015, 14),
+    C('white'),
+    0,
+    0.008,
+    0,
+  );
 const lathe = (pts, seg = 10) =>
   new THREE.LatheGeometry(
     pts.map(([x, y]) => new THREE.Vector2(x, y)),
@@ -1520,13 +1817,39 @@ const lathe = (pts, seg = 10) =>
 const glassCyl = (rt, rb, h, col = 'glass') =>
   part(new THREE.CylinderGeometry(rt, rb, h, 10, 1, true), C(col), 0, h / 2, 0);
 const nigiri = (x, z, fish, ry = 0) => [
-  part(new THREE.BoxGeometry(0.06, 0.025, 0.03), C('#f7f3ea'), x, 0.028, z, 0, ry),
+  part(
+    new THREE.BoxGeometry(0.06, 0.025, 0.03),
+    C('#f7f3ea'),
+    x,
+    0.028,
+    z,
+    0,
+    ry,
+  ),
   part(new THREE.BoxGeometry(0.07, 0.01, 0.034), C(fish), x, 0.045, z, 0, ry),
 ];
 const maki = (x, z) => [
-  part(new THREE.CylinderGeometry(0.018, 0.018, 0.025, 8), C('#16241b'), x, 0.028, z),
-  part(new THREE.CylinderGeometry(0.013, 0.013, 0.026, 8), C('#f7f3ea'), x, 0.029, z),
-  part(new THREE.CylinderGeometry(0.005, 0.005, 0.027, 5), C('#ff7f50'), x, 0.03, z),
+  part(
+    new THREE.CylinderGeometry(0.018, 0.018, 0.025, 8),
+    C('#16241b'),
+    x,
+    0.028,
+    z,
+  ),
+  part(
+    new THREE.CylinderGeometry(0.013, 0.013, 0.026, 8),
+    C('#f7f3ea'),
+    x,
+    0.029,
+    z,
+  ),
+  part(
+    new THREE.CylinderGeometry(0.005, 0.005, 0.027, 5),
+    C('#ff7f50'),
+    x,
+    0.03,
+    z,
+  ),
 ];
 export const FOOD_KINDS = {
   sushiPlate: (i) =>
@@ -1555,14 +1878,44 @@ export const FOOD_KINDS = {
     ]),
   teacup: () =>
     mergeParts([
-      part(new THREE.CylinderGeometry(0.03, 0.026, 0.055, 10), C('#e9e4da'), 0, 0.028, 0),
-      part(new THREE.CircleGeometry(0.028, 10).rotateX(-Math.PI / 2), C('#7a9a3a'), 0, 0.05, 0),
+      part(
+        new THREE.CylinderGeometry(0.03, 0.026, 0.055, 10),
+        C('#e9e4da'),
+        0,
+        0.028,
+        0,
+      ),
+      part(
+        new THREE.CircleGeometry(0.028, 10).rotateX(-Math.PI / 2),
+        C('#7a9a3a'),
+        0,
+        0.05,
+        0,
+      ),
     ]),
   coffeeCup: () =>
     mergeParts([
-      part(new THREE.CylinderGeometry(0.06, 0.05, 0.008, 12), C('white'), 0, 0.004, 0),
-      part(new THREE.CylinderGeometry(0.035, 0.028, 0.05, 10), C('white'), 0, 0.033, 0),
-      part(new THREE.CircleGeometry(0.033, 10).rotateX(-Math.PI / 2), C('#6f4e37'), 0, 0.055, 0),
+      part(
+        new THREE.CylinderGeometry(0.06, 0.05, 0.008, 12),
+        C('white'),
+        0,
+        0.004,
+        0,
+      ),
+      part(
+        new THREE.CylinderGeometry(0.035, 0.028, 0.05, 10),
+        C('white'),
+        0,
+        0.033,
+        0,
+      ),
+      part(
+        new THREE.CircleGeometry(0.033, 10).rotateX(-Math.PI / 2),
+        C('#6f4e37'),
+        0,
+        0.055,
+        0,
+      ),
       part(
         new THREE.TorusGeometry(0.014, 0.004, 4, 8, Math.PI),
         C('white'),
@@ -1593,14 +1946,50 @@ export const FOOD_KINDS = {
   cubanSandwich: () =>
     mergeParts([
       plateG(0.13),
-      part(new THREE.BoxGeometry(0.2, 0.025, 0.08), C('#d4a373'), 0, 0.025, 0, 0, 0.5),
-      part(new THREE.BoxGeometry(0.19, 0.012, 0.075), C('#f4a261'), 0, 0.043, 0, 0, 0.5),
-      part(new THREE.BoxGeometry(0.2, 0.02, 0.08), C('#d4a373'), 0, 0.058, 0, 0, 0.5),
+      part(
+        new THREE.BoxGeometry(0.2, 0.025, 0.08),
+        C('#d4a373'),
+        0,
+        0.025,
+        0,
+        0,
+        0.5,
+      ),
+      part(
+        new THREE.BoxGeometry(0.19, 0.012, 0.075),
+        C('#f4a261'),
+        0,
+        0.043,
+        0,
+        0,
+        0.5,
+      ),
+      part(
+        new THREE.BoxGeometry(0.2, 0.02, 0.08),
+        C('#d4a373'),
+        0,
+        0.058,
+        0,
+        0,
+        0.5,
+      ),
     ]),
   pizza: (i) => {
     const ps = [
-      part(new THREE.CylinderGeometry(0.17, 0.17, 0.01, 18), C('#c8ccd0'), 0, 0.005, 0),
-      part(new THREE.CylinderGeometry(0.15, 0.15, 0.014, 18), C('#e9c46a'), 0, 0.016, 0),
+      part(
+        new THREE.CylinderGeometry(0.17, 0.17, 0.01, 18),
+        C('#c8ccd0'),
+        0,
+        0.005,
+        0,
+      ),
+      part(
+        new THREE.CylinderGeometry(0.15, 0.15, 0.014, 18),
+        C('#e9c46a'),
+        0,
+        0.016,
+        0,
+      ),
       part(
         new THREE.CylinderGeometry(0.135, 0.135, 0.004, 18),
         C(i % 2 ? '#f4d58d' : '#d62828'),
@@ -1634,14 +2023,41 @@ export const FOOD_KINDS = {
         0.058,
         0,
       ),
-      part(new THREE.CylinderGeometry(0.003, 0.003, 0.2, 4), C('red'), 0.012, 0.12, 0, 0, 0, 0.15),
+      part(
+        new THREE.CylinderGeometry(0.003, 0.003, 0.2, 4),
+        C('red'),
+        0.012,
+        0.12,
+        0,
+        0,
+        0,
+        0.15,
+      ),
     ]),
   burgerPlate: () =>
     mergeParts([
       plateG(0.14),
-      part(new THREE.CylinderGeometry(0.055, 0.058, 0.025, 12), C('#d4a373'), -0.03, 0.022, 0),
-      part(new THREE.CylinderGeometry(0.058, 0.058, 0.018, 12), C('#5c3317'), -0.03, 0.043, 0),
-      part(new THREE.CylinderGeometry(0.06, 0.06, 0.004, 12), C('#ffd166'), -0.03, 0.054, 0),
+      part(
+        new THREE.CylinderGeometry(0.055, 0.058, 0.025, 12),
+        C('#d4a373'),
+        -0.03,
+        0.022,
+        0,
+      ),
+      part(
+        new THREE.CylinderGeometry(0.058, 0.058, 0.018, 12),
+        C('#5c3317'),
+        -0.03,
+        0.043,
+        0,
+      ),
+      part(
+        new THREE.CylinderGeometry(0.06, 0.06, 0.004, 12),
+        C('#ffd166'),
+        -0.03,
+        0.054,
+        0,
+      ),
       part(
         new THREE.SphereGeometry(0.056, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2),
         C('#d4a373'),
@@ -1662,11 +2078,22 @@ export const FOOD_KINDS = {
       ),
     ]),
   tacoPlate: () => {
-    const ps = [part(new THREE.BoxGeometry(0.26, 0.012, 0.14), C('#e63946'), 0, 0.006, 0)];
+    const ps = [
+      part(new THREE.BoxGeometry(0.26, 0.012, 0.14), C('#e63946'), 0, 0.006, 0),
+    ];
     for (let k = -1; k <= 1; k++) {
       ps.push(
         part(
-          new THREE.CylinderGeometry(0.045, 0.045, 0.07, 10, 1, true, 0, Math.PI),
+          new THREE.CylinderGeometry(
+            0.045,
+            0.045,
+            0.07,
+            10,
+            1,
+            true,
+            0,
+            Math.PI,
+          ),
           C('#f4d58d'),
           k * 0.075,
           0.04,
@@ -1691,7 +2118,15 @@ export const FOOD_KINDS = {
   limeBowl: () =>
     mergeParts([
       part(
-        new THREE.SphereGeometry(0.05, 10, 5, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
+        new THREE.SphereGeometry(
+          0.05,
+          10,
+          5,
+          0,
+          Math.PI * 2,
+          Math.PI / 2,
+          Math.PI / 2,
+        ),
         C('#264653'),
         0,
         0.05,
@@ -1702,9 +2137,29 @@ export const FOOD_KINDS = {
   steakPlate: () =>
     mergeParts([
       plateG(0.15),
-      part(new THREE.BoxGeometry(0.13, 0.03, 0.09), C('#5c2a1a'), -0.02, 0.03, 0, 0, 0.3),
-      part(new THREE.SphereGeometry(0.035, 8, 6), C('#e9c46a'), 0.07, 0.03, 0.03),
-      part(new THREE.BoxGeometry(0.05, 0.02, 0.05), C('#2d6a4f'), 0.07, 0.02, -0.04),
+      part(
+        new THREE.BoxGeometry(0.13, 0.03, 0.09),
+        C('#5c2a1a'),
+        -0.02,
+        0.03,
+        0,
+        0,
+        0.3,
+      ),
+      part(
+        new THREE.SphereGeometry(0.035, 8, 6),
+        C('#e9c46a'),
+        0.07,
+        0.03,
+        0.03,
+      ),
+      part(
+        new THREE.BoxGeometry(0.05, 0.02, 0.05),
+        C('#2d6a4f'),
+        0.07,
+        0.02,
+        -0.04,
+      ),
     ]),
   wineGlass: (i) =>
     mergeParts([
@@ -1728,7 +2183,15 @@ export const FOOD_KINDS = {
         0,
       ),
       part(
-        new THREE.SphereGeometry(0.031, 10, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
+        new THREE.SphereGeometry(
+          0.031,
+          10,
+          6,
+          0,
+          Math.PI * 2,
+          Math.PI / 2,
+          Math.PI / 2,
+        ),
         C(i % 2 ? '#6a040f' : '#f4d58d'),
         0,
         0.15,
@@ -1752,10 +2215,24 @@ export const FOOD_KINDS = {
         0.025,
         0,
       ),
-      part(new THREE.BoxGeometry(0.03, 0.01, 0.02), C('#ffd166'), -0.07, 0.03, 0.05),
+      part(
+        new THREE.BoxGeometry(0.03, 0.01, 0.02),
+        C('#ffd166'),
+        -0.07,
+        0.03,
+        0.05,
+      ),
     ]),
   oysterPlate: () => {
-    const ps = [part(new THREE.CylinderGeometry(0.16, 0.16, 0.03, 16), C('#e5f4ff'), 0, 0.015, 0)];
+    const ps = [
+      part(
+        new THREE.CylinderGeometry(0.16, 0.16, 0.03, 16),
+        C('#e5f4ff'),
+        0,
+        0.015,
+        0,
+      ),
+    ];
     for (let k = 0; k < 6; k++) {
       const a = (k * Math.PI) / 3;
       ps.push(
@@ -1777,7 +2254,9 @@ export const FOOD_KINDS = {
         ),
       );
     }
-    ps.push(part(new THREE.SphereGeometry(0.02, 6, 4), C('banana'), 0, 0.04, 0));
+    ps.push(
+      part(new THREE.SphereGeometry(0.02, 6, 4), C('banana'), 0, 0.04, 0),
+    );
     return mergeParts(ps);
   },
   pancakePlate: () =>
@@ -1797,19 +2276,53 @@ export const FOOD_KINDS = {
   noodleBowl: () =>
     mergeParts([
       part(
-        new THREE.SphereGeometry(0.075, 12, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
+        new THREE.SphereGeometry(
+          0.075,
+          12,
+          6,
+          0,
+          Math.PI * 2,
+          Math.PI / 2,
+          Math.PI / 2,
+        ),
         C('#c1121f'),
         0,
         0.075,
         0,
       ),
-      part(new THREE.CircleGeometry(0.07, 12).rotateX(-Math.PI / 2), C('#e9c46a'), 0, 0.065, 0),
-      part(new THREE.BoxGeometry(0.004, 0.004, 0.22), C('#8a5a3a'), 0.03, 0.09, 0, 0.2),
-      part(new THREE.BoxGeometry(0.004, 0.004, 0.22), C('#8a5a3a'), 0.04, 0.09, 0, 0.2),
+      part(
+        new THREE.CircleGeometry(0.07, 12).rotateX(-Math.PI / 2),
+        C('#e9c46a'),
+        0,
+        0.065,
+        0,
+      ),
+      part(
+        new THREE.BoxGeometry(0.004, 0.004, 0.22),
+        C('#8a5a3a'),
+        0.03,
+        0.09,
+        0,
+        0.2,
+      ),
+      part(
+        new THREE.BoxGeometry(0.004, 0.004, 0.22),
+        C('#8a5a3a'),
+        0.04,
+        0.09,
+        0,
+        0.2,
+      ),
     ]),
   dumplingPlate: () => {
     const ps = [
-      part(new THREE.CylinderGeometry(0.11, 0.11, 0.05, 14, 1, true), C('#c8a97e'), 0, 0.025, 0),
+      part(
+        new THREE.CylinderGeometry(0.11, 0.11, 0.05, 14, 1, true),
+        C('#c8a97e'),
+        0,
+        0.025,
+        0,
+      ),
     ];
     for (let k = 0; k < 6; k++)
       ps.push(
@@ -1826,7 +2339,15 @@ export const FOOD_KINDS = {
   pokeBowl: () => {
     const ps = [
       part(
-        new THREE.SphereGeometry(0.085, 12, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
+        new THREE.SphereGeometry(
+          0.085,
+          12,
+          6,
+          0,
+          Math.PI * 2,
+          Math.PI / 2,
+          Math.PI / 2,
+        ),
         C('#f4f1de'),
         0,
         0.085,
@@ -1859,18 +2380,38 @@ export const FOOD_KINDS = {
         0.075,
         0,
       ),
-      part(new THREE.CylinderGeometry(0.004, 0.004, 0.08, 4), C('white'), 0.01, 0.18, 0),
+      part(
+        new THREE.CylinderGeometry(0.004, 0.004, 0.08, 4),
+        C('white'),
+        0.01,
+        0.18,
+        0,
+      ),
     ]),
   acaiBowl: () =>
     mergeParts([
       part(
-        new THREE.SphereGeometry(0.075, 12, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
+        new THREE.SphereGeometry(
+          0.075,
+          12,
+          6,
+          0,
+          Math.PI * 2,
+          Math.PI / 2,
+          Math.PI / 2,
+        ),
         C('#8d6e63'),
         0,
         0.075,
         0,
       ),
-      part(new THREE.CircleGeometry(0.07, 12).rotateX(-Math.PI / 2), C('#4a1942'), 0, 0.066, 0),
+      part(
+        new THREE.CircleGeometry(0.07, 12).rotateX(-Math.PI / 2),
+        C('#4a1942'),
+        0,
+        0.066,
+        0,
+      ),
       ...[0, 1, 2, 3].map((k) =>
         part(
           new THREE.SphereGeometry(0.012, 6, 4),
@@ -1902,7 +2443,13 @@ export const FOOD_KINDS = {
         0.07,
         0,
       ),
-      part(new THREE.BoxGeometry(0.06, 0.02, 0.012), C('#1d1d1f'), 0, 0.09, 0.038),
+      part(
+        new THREE.BoxGeometry(0.06, 0.02, 0.012),
+        C('#1d1d1f'),
+        0,
+        0.09,
+        0.038,
+      ),
       part(new THREE.ConeGeometry(0.03, 0.04, 3), C('#ff595e'), 0.01, 0.16, 0),
     ]),
   cocktailGlass: (i) =>
@@ -1962,7 +2509,13 @@ export const FOOD_KINDS = {
         0,
         0,
       ),
-      part(new THREE.ConeGeometry(0.052, 0.05, 10).rotateX(Math.PI), C('#f4f1de'), 0, 0.125, 0),
+      part(
+        new THREE.ConeGeometry(0.052, 0.05, 10).rotateX(Math.PI),
+        C('#f4f1de'),
+        0,
+        0.125,
+        0,
+      ),
       part(new THREE.SphereGeometry(0.008, 5, 4), C('lime'), 0.01, 0.125, 0),
     ]),
   beerPint: (i) =>
@@ -1975,7 +2528,13 @@ export const FOOD_KINDS = {
         0.065,
         0,
       ),
-      part(new THREE.CylinderGeometry(0.039, 0.037, 0.025, 10), C('#fffaf0'), 0, 0.142, 0),
+      part(
+        new THREE.CylinderGeometry(0.039, 0.037, 0.025, 10),
+        C('#fffaf0'),
+        0,
+        0.142,
+        0,
+      ),
     ]),
   wingsPlate: () => {
     const ps = [plateG(0.14)];
@@ -1991,14 +2550,34 @@ export const FOOD_KINDS = {
           k,
         ),
       );
-    ps.push(part(new THREE.CylinderGeometry(0.025, 0.02, 0.03, 8), C('#f4f1de'), 0.09, 0.02, 0.06));
+    ps.push(
+      part(
+        new THREE.CylinderGeometry(0.025, 0.02, 0.03, 8),
+        C('#f4f1de'),
+        0.09,
+        0.02,
+        0.06,
+      ),
+    );
     return mergeParts(ps);
   },
   cheeseBoard: () =>
     mergeParts([
       part(new THREE.BoxGeometry(0.3, 0.02, 0.18), C('wood'), 0, 0.01, 0),
-      part(new THREE.BoxGeometry(0.06, 0.04, 0.05), C('#f4d58d'), -0.08, 0.04, 0),
-      part(new THREE.CylinderGeometry(0.035, 0.035, 0.03, 10), C('#fff3e0'), 0.02, 0.035, 0.03),
+      part(
+        new THREE.BoxGeometry(0.06, 0.04, 0.05),
+        C('#f4d58d'),
+        -0.08,
+        0.04,
+        0,
+      ),
+      part(
+        new THREE.CylinderGeometry(0.035, 0.035, 0.03, 10),
+        C('#fff3e0'),
+        0.02,
+        0.035,
+        0.03,
+      ),
       ...[0, 1, 2, 3].map((k) =>
         part(
           new THREE.SphereGeometry(0.012, 6, 4),
@@ -2012,19 +2591,55 @@ export const FOOD_KINDS = {
   shotGlass: () =>
     mergeParts([
       glassCyl(0.022, 0.018, 0.06),
-      part(new THREE.CylinderGeometry(0.02, 0.017, 0.045, 8), C('#f4a261'), 0, 0.025, 0),
+      part(
+        new THREE.CylinderGeometry(0.02, 0.017, 0.045, 8),
+        C('#f4a261'),
+        0,
+        0.025,
+        0,
+      ),
     ]),
   bottleService: () =>
     mergeParts([
-      part(new THREE.CylinderGeometry(0.11, 0.09, 0.14, 12, 1, true), C('silver'), 0, 0.07, 0),
-      part(new THREE.CylinderGeometry(0.1, 0.1, 0.02, 12), C('#e5f4ff'), 0, 0.12, 0),
-      part(new THREE.CylinderGeometry(0.035, 0.035, 0.22, 8), C('#1d1d1f'), 0, 0.2, 0),
-      part(new THREE.CylinderGeometry(0.012, 0.035, 0.06, 8), C('#1d1d1f'), 0, 0.34, 0),
+      part(
+        new THREE.CylinderGeometry(0.11, 0.09, 0.14, 12, 1, true),
+        C('silver'),
+        0,
+        0.07,
+        0,
+      ),
+      part(
+        new THREE.CylinderGeometry(0.1, 0.1, 0.02, 12),
+        C('#e5f4ff'),
+        0,
+        0.12,
+        0,
+      ),
+      part(
+        new THREE.CylinderGeometry(0.035, 0.035, 0.22, 8),
+        C('#1d1d1f'),
+        0,
+        0.2,
+        0,
+      ),
+      part(
+        new THREE.CylinderGeometry(0.012, 0.035, 0.06, 8),
+        C('#1d1d1f'),
+        0,
+        0.34,
+        0,
+      ),
       part(new THREE.SphereGeometry(0.02, 6, 4), C('#ffd166'), 0, 0.37, 0),
     ]),
   coneCup: (i) =>
     mergeParts([
-      part(new THREE.ConeGeometry(0.03, 0.11, 8).rotateX(Math.PI), C('#e0a458'), 0, 0.055, 0),
+      part(
+        new THREE.ConeGeometry(0.03, 0.11, 8).rotateX(Math.PI),
+        C('#e0a458'),
+        0,
+        0.055,
+        0,
+      ),
       part(
         new THREE.SphereGeometry(0.034, 10, 6),
         C(['#ff99c8', '#f1faee', '#a7c957', '#ffb703'][i % 4]),
@@ -2035,7 +2650,13 @@ export const FOOD_KINDS = {
     ]),
   // station items
   doughBall: () =>
-    part(new THREE.SphereGeometry(0.06, 10, 6).scale(1, 0.6, 1), C('#f4ead5'), 0, 0.035, 0),
+    part(
+      new THREE.SphereGeometry(0.06, 10, 6).scale(1, 0.6, 1),
+      C('#f4ead5'),
+      0,
+      0.035,
+      0,
+    ),
   patty: (i) =>
     part(
       new THREE.CylinderGeometry(0.055, 0.055, 0.02, 10),
@@ -2066,7 +2687,13 @@ export const FOOD_KINDS = {
     ),
   salsaBowl: (i) =>
     mergeParts([
-      part(new THREE.CylinderGeometry(0.07, 0.055, 0.05, 12, 1, true), C('silver'), 0, 0.025, 0),
+      part(
+        new THREE.CylinderGeometry(0.07, 0.055, 0.05, 12, 1, true),
+        C('silver'),
+        0,
+        0.025,
+        0,
+      ),
       part(
         new THREE.CircleGeometry(0.066, 12).rotateX(-Math.PI / 2),
         C(['#d62828', '#2d6a4f', '#f4f1de', '#ffd166', '#7f5539'][i % 5]),
@@ -2085,7 +2712,13 @@ export const FOOD_KINDS = {
       Math.PI / 2,
     ),
   lemon: () =>
-    part(new THREE.SphereGeometry(0.025, 7, 5).scale(1.2, 1, 1), C('banana'), 0, 0.02, 0),
+    part(
+      new THREE.SphereGeometry(0.025, 7, 5).scale(1.2, 1, 1),
+      C('banana'),
+      0,
+      0.02,
+      0,
+    ),
   fruit: (i) =>
     part(
       new THREE.SphereGeometry(0.045, 8, 6),
@@ -2096,13 +2729,25 @@ export const FOOD_KINDS = {
     ),
   pineapple: () =>
     mergeParts([
-      part(new THREE.SphereGeometry(0.07, 8, 6).scale(1, 1.4, 1), C('#c8a13a'), 0, 0.1, 0),
+      part(
+        new THREE.SphereGeometry(0.07, 8, 6).scale(1, 1.4, 1),
+        C('#c8a13a'),
+        0,
+        0.1,
+        0,
+      ),
       part(new THREE.ConeGeometry(0.05, 0.12, 6), C('#2d6a4f'), 0, 0.24, 0),
     ]),
   blender: (i) =>
     mergeParts([
       part(new THREE.BoxGeometry(0.16, 0.12, 0.16), C('#1d1d1f'), 0, 0.06, 0),
-      part(new THREE.CylinderGeometry(0.07, 0.05, 0.22, 8, 1, true), C('glass'), 0, 0.23, 0),
+      part(
+        new THREE.CylinderGeometry(0.07, 0.05, 0.22, 8, 1, true),
+        C('glass'),
+        0,
+        0.23,
+        0,
+      ),
       part(
         new THREE.CylinderGeometry(0.06, 0.045, 0.12, 8),
         C(['#8ac926', '#ff9f1c', '#c77dff'][i % 3]),
@@ -2150,8 +2795,20 @@ export const FOOD_KINDS = {
         0,
         0,
       ),
-      part(new THREE.CylinderGeometry(0.09, 0.09, 0.03, 10), C('black'), 0, 0.22, 0),
-      part(new THREE.CylinderGeometry(0.09, 0.09, 0.03, 10), C('black'), 0, -0.22, 0),
+      part(
+        new THREE.CylinderGeometry(0.09, 0.09, 0.03, 10),
+        C('black'),
+        0,
+        0.22,
+        0,
+      ),
+      part(
+        new THREE.CylinderGeometry(0.09, 0.09, 0.03, 10),
+        C('black'),
+        0,
+        -0.22,
+        0,
+      ),
     ]),
 };
 Object.assign(BUILDERS, FOOD_KINDS);

@@ -6,7 +6,8 @@
 import { AF, edgesNear, str } from './graph.js';
 import { cardinal, roadLabel, shortName } from './maneuvers.js';
 
-const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+const now = () =>
+  typeof performance !== 'undefined' ? performance.now() : Date.now();
 export const BOAT_PROFILES = {
   boat: { cruise: 13, airDraft: 2.6, draft: 0.6 }, // center console / speedboat
   jetski: { cruise: 15, airDraft: 1.6, draft: 0.3 },
@@ -122,7 +123,10 @@ export async function buildWaterGrid(o, slice = null) {
               const c = j * nx + i;
               if (!shore[c]) continue;
               // clearance under the girders; a movable span is stored as open (it lifts), flagged through the bridge edge
-              const cl = Math.max(0, Math.min(250, Math.round((y - sea - 1.3) * 10)));
+              const cl = Math.max(
+                0,
+                Math.min(250, Math.round((y - sea - 1.3) * 10)),
+              );
               if (cl < clear[c]) {
                 if (clear[c] === 255) nBridge++;
                 clear[c] = cl;
@@ -144,11 +148,17 @@ export async function buildWaterGrid(o, slice = null) {
     clear,
     bridge,
     lift,
-    stats: { cells: N, water: nWater, bridgeCells: nBridge, buildMs: Math.round(now() - t0) },
+    stats: {
+      cells: N,
+      water: nWater,
+      bridgeCells: nBridge,
+      buildMs: Math.round(now() - t0),
+    },
   };
 }
 function hasY(G, k) {
-  for (let p = G.ePtsOff[k]; p < G.ePtsOff[k + 1]; p++) if (G.ptsY[p] > 1.5) return true;
+  for (let p = G.ePtsOff[k]; p < G.ePtsOff[k + 1]; p++)
+    if (G.ptsY[p] > 1.5) return true;
   return false;
 }
 
@@ -250,7 +260,8 @@ export function boatRoute(grid, from, to, opts = {}) {
   const stamp = ++grid._stamp;
   const minDepth = Math.round((P.draft + 0.25) * 10),
     air = Math.round(P.airDraft * 10);
-  const ok = (c) => shore[c] > 0 && depth[c] >= minDepth && (clear[c] >= air || lift[c] === 1);
+  const ok = (c) =>
+    shore[c] > 0 && depth[c] >= minDepth && (clear[c] >= air || lift[c] === 1);
   const snapCell = (p) => {
     const ci = Math.floor((p.x - minX) / cell),
       cj = Math.floor((p.z - minZ) / cell);
@@ -258,11 +269,17 @@ export function boatRoute(grid, from, to, opts = {}) {
       bd = Infinity;
     for (let r = 0; r < 80 && (best < 0 || r <= Math.sqrt(bd) / cell + 1); r++)
       for (let j = cj - r; j <= cj + r; j++)
-        for (let i = ci - r; i <= ci + r; i += j === cj - r || j === cj + r ? 1 : 2 * r || 1) {
+        for (
+          let i = ci - r;
+          i <= ci + r;
+          i += j === cj - r || j === cj + r ? 1 : 2 * r || 1
+        ) {
           if (i < 0 || j < 0 || i >= nx || j >= nz) continue;
           const c = j * nx + i;
           if (!ok(c)) continue;
-          const d = (minX + (i + 0.5) * cell - p.x) ** 2 + (minZ + (j + 0.5) * cell - p.z) ** 2;
+          const d =
+            (minX + (i + 0.5) * cell - p.x) ** 2 +
+            (minZ + (j + 0.5) * cell - p.z) ** 2;
           if (d < bd) {
             bd = d;
             best = c;
@@ -323,7 +340,8 @@ export function boatRoute(grid, from, to, opts = {}) {
       const v = j * nx + i;
       if (done[v] === stamp || !ok(v)) continue;
       if (q >= 4 && (!ok(cj * nx + i) || !ok(j * nx + ci))) continue; // no cutting corners around land
-      let w = (q >= 4 ? 1.4142 : 1) * cell * (pace[shore[c]] + pace[shore[v]]) * 0.5;
+      let w =
+        (q >= 4 ? 1.4142 : 1) * cell * (pace[shore[c]] + pace[shore[v]]) * 0.5;
       if (depth[v] >= 80) w *= 0.92; // marked deep channel
       if (clear[v] < air) w += 25; // waiting for a drawbridge
       const nv = gc + w;
@@ -401,8 +419,14 @@ export function assembleBoat(grid, G, raw, opts = {}) {
         continue;
       }
       const cut = Math.min(0.25, 40 / l);
-      qx.push(px[i] + (px[i + 1] - px[i]) * cut, px[i] + (px[i + 1] - px[i]) * (1 - cut));
-      qz.push(pz[i] + (pz[i + 1] - pz[i]) * cut, pz[i] + (pz[i + 1] - pz[i]) * (1 - cut));
+      qx.push(
+        px[i] + (px[i + 1] - px[i]) * cut,
+        px[i] + (px[i + 1] - px[i]) * (1 - cut),
+      );
+      qz.push(
+        pz[i] + (pz[i + 1] - pz[i]) * cut,
+        pz[i] + (pz[i + 1] - pz[i]) * (1 - cut),
+      );
     }
     qx.push(px[px.length - 1]);
     qz.push(pz[pz.length - 1]);
@@ -422,7 +446,8 @@ export function assembleBoat(grid, G, raw, opts = {}) {
   const paceAt = (x, z) => {
     const i = Math.floor((x - minX) / cell),
       j = Math.floor((z - minZ) / cell);
-    const d = i >= 0 && j >= 0 && i < nx && j < grid.nz ? shore[j * nx + i] : 12;
+    const d =
+      i >= 0 && j >= 0 && i < nx && j < grid.nz ? shore[j * nx + i] : 12;
     const v =
       d <= 1
         ? Math.min(P.cruise, 3.2)
@@ -442,7 +467,9 @@ export function assembleBoat(grid, G, raw, opts = {}) {
     if (i) {
       const l = Math.hypot(px[i] - px[i - 1], pz[i] - pz[i - 1]);
       cum[i] = cum[i - 1] + l;
-      arcT[i] = arcT[i - 1] + l * (paceAt(px[i], pz[i]) + paceAt(px[i - 1], pz[i - 1])) * 0.5;
+      arcT[i] =
+        arcT[i - 1] +
+        l * (paceAt(px[i], pz[i]) + paceAt(px[i - 1], pz[i - 1])) * 0.5;
     }
     arcD[i] = cum[i];
     if (px[i] < minBX) minBX = px[i];
@@ -452,7 +479,10 @@ export function assembleBoat(grid, G, raw, opts = {}) {
   }
   // call-outs: bridges passed under and named waters entered
   const mans = [];
-  const h0 = Math.atan2(px[Math.min(n - 1, 2)] - px[0], pz[Math.min(n - 1, 2)] - pz[0]);
+  const h0 = Math.atan2(
+    px[Math.min(n - 1, 2)] - px[0],
+    pz[Math.min(n - 1, 2)] - pz[0],
+  );
   const WATER_NAME =
     /\b(Bay|Ocean|River|Cut|Channel|Canal|Lake|Sound|Harbor|Inlet|Lagoon|Creek|Marina|Pass|Strait|Gulf|Basin|Waterway|Cove|Bight|Reef|Flats)\b/;
   const rawName = opts.nameAt || (() => null);
@@ -484,7 +514,10 @@ export function assembleBoat(grid, G, raw, opts = {}) {
     const bk = c >= 0 && c < bridge.length ? bridge[c] : -1;
     if (bk >= 0 && G) {
       const nm = str(G, G.eName[bk]) || str(G, G.eRef[bk]);
-      if ((nm !== lastBridge || cum[i] - lastBridgeAt > 400) && cum[i] - lastBridgeAt > 60) {
+      if (
+        (nm !== lastBridge || cum[i] - lastBridgeAt > 400) &&
+        cum[i] - lastBridgeAt > 60
+      ) {
         const low = clear[c] < air;
         mans.push({
           type: 'bridge',
@@ -541,7 +574,11 @@ export function assembleBoat(grid, G, raw, opts = {}) {
       while (a > Math.PI) a -= 2 * Math.PI;
       while (a < -Math.PI) a += 2 * Math.PI;
       const last = mans[mans.length - 1];
-      if (Math.abs(a) > 0.5 && cum[i] - last.at > 250 && cum[i + 1] - cum[i] > 60)
+      if (
+        Math.abs(a) > 0.5 &&
+        cum[i] - last.at > 250 &&
+        cum[i + 1] - cum[i] > 60
+      )
         mans.push({
           type: 'turn',
           modifier: a > 0 ? 'left' : 'right',
@@ -573,7 +610,8 @@ export function assembleBoat(grid, G, raw, opts = {}) {
   });
   for (let i = 0; i < mans.length; i++) {
     mans[i].index = i;
-    mans[i].length = (i + 1 < mans.length ? mans[i + 1].at : cum[n - 1]) - mans[i].at;
+    mans[i].length =
+      (i + 1 < mans.length ? mans[i + 1].at : cum[n - 1]) - mans[i].at;
     mans[i].time = arcT[Math.min(n - 1, mans[i].arcIndex)];
   }
   return {

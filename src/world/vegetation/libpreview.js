@@ -43,7 +43,9 @@ ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 scene.add(ground);
 const camera = new THREE.PerspectiveCamera(num('fov', 40), 1, 0.05, 3000);
-const keys = (q.get('keys') || Object.keys(VEG_MODELS).join(',')).split(',').filter(Boolean),
+const keys = (q.get('keys') || Object.keys(VEG_MODELS).join(','))
+    .split(',')
+    .filter(Boolean),
   view = q.get('view') || 'whole',
   N = num('n', view === 'row' ? 5 : 1),
   lod = num('lod', 0);
@@ -73,7 +75,11 @@ for (const k of keys) {
       im.setMatrixAt(
         i,
         new THREE.Matrix4().compose(
-          new THREE.Vector3((i - (N - 1) / 2) * gap + 1000 * tiles.length, 0, 0.37 * i),
+          new THREE.Vector3(
+            (i - (N - 1) / 2) * gap + 1000 * tiles.length,
+            0,
+            0.37 * i,
+          ),
           new THREE.Quaternion().setFromAxisAngle(
             new THREE.Vector3(0, 1, 0),
             num('rot', 0.6) + i * 0.9,

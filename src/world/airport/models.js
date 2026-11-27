@@ -5,7 +5,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { calibrate } from '../art/calibrate.js';
 
 const BASE =
-  ((typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/') + 'assets/models/';
+  ((typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/') +
+  'assets/models/';
 const loader = new GLTFLoader();
 const cache = new Map();
 export function loadModel(path) {
@@ -28,20 +29,28 @@ export function loadModel(path) {
                 m.opacity = Math.min(m.opacity, 0.4);
                 m.depthWrite = false;
                 m.roughness = 0.06;
-              } else if (/floor/i.test(m.name || '') && path.includes('terminal_hall')) {
+              } else if (
+                /floor/i.test(m.name || '') &&
+                path.includes('terminal_hall')
+              ) {
                 m.color.set(0xc8c0b2);
                 m.roughness = 0.3;
                 m.metalness = 0;
                 m.map = null;
               } // the hall's black slab -> polished terrazzo
-              if (path.endsWith('control_tower') || path.endsWith('control_tower_lod1')) {
+              if (
+                path.endsWith('control_tower') ||
+                path.endsWith('control_tower_lod1')
+              ) {
                 m.color.multiplyScalar(2.4);
                 m.userData.artCal = { cls: 'tower-lift' };
               } // the source atlas is near black: light concrete / glass
               try {
                 calibrate(m, {
                   hint: path,
-                  fallback: path.startsWith('buildings/') ? 'building' : 'generic',
+                  fallback: path.startsWith('buildings/')
+                    ? 'building'
+                    : 'generic',
                 });
               } catch (e) {
                 /* */
@@ -79,7 +88,9 @@ export function loadCollision(path) {
               v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld);
               V.push(v.x, v.y, v.z);
             }
-            if (geo.index) for (let i = 0; i < geo.index.count; i++) I.push(b + geo.index.getX(i));
+            if (geo.index)
+              for (let i = 0; i < geo.index.count; i++)
+                I.push(b + geo.index.getX(i));
             else for (let i = 0; i < p.count; i++) I.push(b + i);
           });
           return { vertices: new Float32Array(V), indices: new Uint32Array(I) };
@@ -89,7 +100,17 @@ export function loadCollision(path) {
   return colCache.get(path);
 }
 // place a fixed trimesh collider for a model instance (x, y, z, heading) on one shared fixed body
-export function addTrimesh(world, RAPIER, body, col, x, y, z, heading, scale = 1) {
+export function addTrimesh(
+  world,
+  RAPIER,
+  body,
+  col,
+  x,
+  y,
+  z,
+  heading,
+  scale = 1,
+) {
   if (!col || !col.indices.length) return null;
   const c = Math.cos(heading),
     s = Math.sin(heading),
@@ -104,7 +125,10 @@ export function addTrimesh(world, RAPIER, body, col, x, y, z, heading, scale = 1
     out[i + 2] = z - lx * s + lz * c;
   }
   try {
-    return world.createCollider(RAPIER.ColliderDesc.trimesh(out, col.indices), body);
+    return world.createCollider(
+      RAPIER.ColliderDesc.trimesh(out, col.indices),
+      body,
+    );
   } catch (e) {
     console.warn('[airport] trimesh', e);
     return null;

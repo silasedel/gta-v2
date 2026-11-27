@@ -22,7 +22,8 @@ const SPEEDS = String(o.speeds || '20,50,90')
 const OUT = 'docs/v2/shots/r2-physics/hits';
 fs.mkdirSync(OUT, { recursive: true });
 const report = { key: KEY, phys: PHYS, runs: {} };
-const save = () => fs.writeFileSync('docs/v2/reports/physics-hits.json', JSON.stringify(report));
+const save = () =>
+  fs.writeFileSync('docs/v2/reports/physics-hits.json', JSON.stringify(report));
 await withBrowser({ width: 1280, height: 720, maxSeconds: 2400 }, async (b) => {
   await b.goto(`http://127.0.0.1:5200/?mute&carphys=${PHYS}&impacts=1`);
   await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 600);
@@ -31,7 +32,10 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 2400 }, async (b) => {
     `(() => { game.timeExternal = true; game.timeOfDay = 11.5; if (game.vehicles.trafficDebug) game.vehicles.trafficDebug.target = 0; game.physics.impacts = true; return 1; })()`,
   );
   await b.eval(fs.readFileSync('tools/v2/physics/labPage.js', 'utf8'));
-  console.log('spot', await b.eval(`JSON.stringify(__lab.findSpot(${at[0]}, ${at[1]}))`));
+  console.log(
+    'spot',
+    await b.eval(`JSON.stringify(__lab.findSpot(${at[0]}, ${at[1]}))`),
+  );
   await b.eval(
     `(() => { const S = __lab.spot; game.teleport(S.x0 + S.fx * 40 + S.rx * 7, undefined, S.z0 + S.fz * 40 + S.rz * 7); return 1; })()`,
   );
@@ -56,17 +60,24 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 2400 }, async (b) => {
       200000,
     );
     let k = 0;
-    const marks = [-6.5, -4.6, -3.6, -2.9, -2.2, -1.2, 0.5, 3].map((d) => SG + d);
+    const marks = [-6.5, -4.6, -3.6, -2.9, -2.2, -1.2, 0.5, 3].map(
+      (d) => SG + d,
+    );
     for (const m of marks) {
       for (let w = 0; w < 400; w++) {
-        const s = await b.eval('(__lab.rec[__lab.rec.length - 1] || { s: 0 }).s');
+        const s = await b.eval(
+          '(__lab.rec[__lab.rec.length - 1] || { s: 0 }).s',
+        );
         if (s >= m - (kmh / 3.6) * 0.12 || (await b.eval('__lab.done'))) break;
         await b.sleep(15);
       }
       if (await b.eval('__lab.done')) break;
-      await b.screenshot(`${OUT}/sign${kmh}_chase_${String(k++).padStart(2, '0')}.jpg`, {
-        quality: 90,
-      });
+      await b.screenshot(
+        `${OUT}/sign${kmh}_chase_${String(k++).padStart(2, '0')}.jpg`,
+        {
+          quality: 90,
+        },
+      );
     }
     const res = JSON.parse(await runP);
     const rec = JSON.parse(
@@ -82,7 +93,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 2400 }, async (b) => {
     rec.forEach((r, i) => {
       r.yaw = yaw[i];
     });
-    const log = JSON.parse(await b.eval('JSON.stringify(game.physics.impactLog)'));
+    const log = JSON.parse(
+      await b.eval('JSON.stringify(game.physics.impactLog)'),
+    );
     // the hit = the biggest one-tick speed drop near the sign; speed 3 ticks before vs 4 ticks after (coasting decel is tiny there)
     let bi = 0,
       bd = 0;
@@ -119,8 +132,11 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 2400 }, async (b) => {
     await b.sleep(1200);
     await b.screenshot(`${OUT}/sign${kmh}_damage_b.jpg`, { quality: 90 });
   }
-  report.errors = [...new Set(b.errors)].filter((e) => !/favicon/.test(e)).slice(0, 12);
+  report.errors = [...new Set(b.errors)]
+    .filter((e) => !/favicon/.test(e))
+    .slice(0, 12);
   save();
-  if (report.errors.length) console.log('ERRORS', JSON.stringify(report.errors).slice(0, 3000));
+  if (report.errors.length)
+    console.log('ERRORS', JSON.stringify(report.errors).slice(0, 3000));
 });
 console.log('saved');

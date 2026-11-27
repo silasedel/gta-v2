@@ -25,9 +25,17 @@ export function build(ctx) {
   // ---------- materials ----------
   const WD = imat.pbr('wood_cabinet_worn_long', { rep: 0.8, gain: 3.1 }),
     IP = imat.paint({ peel: 'a', fade: 0.1 });
-  const COT = imat.pbr('cotton_jersey', { rep: 0.35, side: THREE.DoubleSide, gain: 1.5 }),
+  const COT = imat.pbr('cotton_jersey', {
+      rep: 0.35,
+      side: THREE.DoubleSide,
+      gain: 1.5,
+    }),
     COMF = COT;
-  const TER = imat.pbr('terry_cloth', { rep: 0.3, side: THREE.DoubleSide, gain: 1.5 }),
+  const TER = imat.pbr('terry_cloth', {
+      rep: 0.3,
+      side: THREE.DoubleSide,
+      gain: 1.5,
+    }),
     DEN = imat.pbr('denim_fabric', { rep: 0.3, gain: 1.5 }),
     RUG = imat.pbr('tatami_mat', { rep: 0.5, gain: 1.5 });
   const PL = imat.plastic(),
@@ -83,7 +91,11 @@ export function build(ctx) {
       ...o,
     });
   const cy = (bt, m, rt, rb, h, x, y, z, c, o = {}) =>
-    bt.cyl(m, rt, rb, h, M(x, y, z, o.rx || 0, o.ry || 0, o.rz || 0), { color: c, seg: 12, ...o });
+    bt.cyl(m, rt, rb, h, M(x, y, z, o.rx || 0, o.ry || 0, o.rz || 0), {
+      color: c,
+      seg: 12,
+      ...o,
+    });
   const add = (bt, m, g, m4, c, uw = 1, vh = 1, o = {}) =>
     bt.geo(m, g, m4, {
       color: c,
@@ -110,13 +122,18 @@ export function build(ctx) {
       return i < nb ? -e : e;
     };
     for (let i = 0; i < p.count; i++) {
-      const v = [remap(p.getX(i), h[0]), remap(p.getY(i), h[1]), remap(p.getZ(i), h[2])],
+      const v = [
+          remap(p.getX(i), h[0]),
+          remap(p.getY(i), h[1]),
+          remap(p.getZ(i), h[2]),
+        ],
         c = v.map((a, k) => Math.max(-(h[k] - rr), Math.min(h[k] - rr, a)));
       let d = [v[0] - c[0], v[1] - c[1], v[2] - c[2]];
       const l = Math.hypot(d[0], d[1], d[2]) || 1;
       d = [d[0] / l, d[1] / l, d[2] / l];
       let q = [c[0] + d[0] * rr, c[1] + d[1] * rr, c[2] + d[2] * rr];
-      const ax = Math.abs(nr.getX(i)) > 0.5 ? 0 : Math.abs(nr.getY(i)) > 0.5 ? 1 : 2;
+      const ax =
+        Math.abs(nr.getX(i)) > 0.5 ? 0 : Math.abs(nr.getY(i)) > 0.5 ? 1 : 2;
       uv.setXY(i, q[(ax + 1) % 3], q[(ax + 2) % 3]);
       if (o.def) q = o.def(q, d) || q;
       p.setXYZ(i, q[0], q[1], q[2]);
@@ -149,7 +166,11 @@ export function build(ctx) {
             1 +
             (vn(d[0] * 2.2 + s, d[1] * 2.2 + d[2] * 1.7 + s) - 0.5) * 2 * a +
             (vn(d[0] * 6 + s, d[2] * 6 - d[1] * 5) - 0.5) * a * 0.5;
-          return [d[0] * rx * k, Math.max(o.flat ?? -9, d[1] * ry * k), d[2] * rz * k];
+          return [
+            d[0] * rx * k,
+            Math.max(o.flat ?? -9, d[1] * ry * k),
+            d[2] * rz * k,
+          ];
         },
         o.ws ?? 14,
         o.hs ?? 9,
@@ -184,18 +205,22 @@ export function build(ctx) {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-    if (hasCol) g.setAttribute('color', new THREE.Float32BufferAttribute(cl, 3));
+    if (hasCol)
+      g.setAttribute('color', new THREE.Float32BufferAttribute(cl, 3));
     g.setIndex(idx);
     g.computeVertexNormals();
     return g;
   };
   const surf = (bt, m, nu, nv, fn, c, hasCol) =>
-    add(bt, m, surfG(nu, nv, fn, hasCol), null, c, 1, 1, { keepColor: !!hasCol });
+    add(bt, m, surfG(nu, nv, fn, hasCol), null, c, 1, 1, {
+      keepColor: !!hasCol,
+    });
   const outward = (g) => {
     const p = g.attributes.position,
       n = g.attributes.normal;
     let s = 0;
-    for (let i = 0; i < p.count; i++) s += p.getX(i) * n.getX(i) + p.getZ(i) * n.getZ(i);
+    for (let i = 0; i < p.count; i++)
+      s += p.getX(i) * n.getX(i) + p.getZ(i) * n.getZ(i);
     if (s < 0) {
       const ix = g.index.array;
       for (let i = 0; i < ix.length; i += 3) {
@@ -203,7 +228,8 @@ export function build(ctx) {
         ix[i] = ix[i + 1];
         ix[i + 1] = t;
       }
-      for (let i = 0; i < n.count; i++) n.setXYZ(i, -n.getX(i), -n.getY(i), -n.getZ(i));
+      for (let i = 0; i < n.count; i++)
+        n.setXYZ(i, -n.getX(i), -n.getY(i), -n.getZ(i));
     }
     return g;
   };
@@ -240,7 +266,11 @@ export function build(ctx) {
       12,
       (u, v) => {
         const a = u * 6.2832,
-          rad = R * (0.7 + 0.5 * vn(Math.cos(a) * 1.4 + seed, Math.sin(a) * 1.4 + seed)) * v,
+          rad =
+            R *
+            (0.7 +
+              0.5 * vn(Math.cos(a) * 1.4 + seed, Math.sin(a) * 1.4 + seed)) *
+            v,
           px = x + Math.cos(a) * rad,
           pz = z + Math.sin(a) * rad;
         return [
@@ -435,7 +465,8 @@ export function build(ctx) {
           g.lineTo(i * s * 0.16 - s * 0.3, s * 0.5);
           g.stroke();
         }
-        for (let i = -2; i <= 2; i++) leafRaw(0, -s * 0.5, s * 0.5, '#4fa56a', i * 0.38);
+        for (let i = -2; i <= 2; i++)
+          leafRaw(0, -s * 0.5, s * 0.5, '#4fa56a', i * 0.38);
         g.restore();
       };
       const leafRaw = (x, y, s, c, rot) => {
@@ -458,8 +489,17 @@ export function build(ctx) {
             const x = q() * w,
               y = q() * h,
               s = 22 + q() * 22;
-            if (i % 3) leaf(x, y, s * 1.2, i % 2 ? '#2f9a6a' : '#a7d58c', q() * 6.3);
-            else flower(x, y, s, i % 2 ? '#f0694a' : '#f7a0b0', '#ffd76a', q() * 6.3);
+            if (i % 3)
+              leaf(x, y, s * 1.2, i % 2 ? '#2f9a6a' : '#a7d58c', q() * 6.3);
+            else
+              flower(
+                x,
+                y,
+                s,
+                i % 2 ? '#f0694a' : '#f7a0b0',
+                '#ffd76a',
+                q() * 6.3,
+              );
           }
         } else if (kind === 'B') {
           g.fillStyle = '#efe0b8';
@@ -471,7 +511,13 @@ export function build(ctx) {
             g.fill();
           }
           for (let i = 0; i < 44; i++)
-            frond(q() * w, q() * h, 36 + q() * 30, i % 3 ? '#1f5a44' : '#3d8a5c', q() * 6.3);
+            frond(
+              q() * w,
+              q() * h,
+              36 + q() * 30,
+              i % 3 ? '#1f5a44' : '#3d8a5c',
+              q() * 6.3,
+            );
         } else {
           g.fillStyle = '#1b2848';
           g.fillRect(0, 0, w, h);
@@ -479,7 +525,8 @@ export function build(ctx) {
             const x = q() * w,
               y = q() * h;
             if (i % 3 === 0) pine(x, y, 30 + q() * 14, (q() - 0.5) * 1.2);
-            else if (i % 3 === 1) flower(x, y, 14 + q() * 8, '#f2efe6', '#f0c24a', q() * 6.3);
+            else if (i % 3 === 1)
+              flower(x, y, 14 + q() * 8, '#f2efe6', '#f0c24a', q() * 6.3);
             else leaf(x, y, 26 + q() * 14, '#2e7d74', q() * 6.3);
           }
         }
@@ -493,7 +540,11 @@ export function build(ctx) {
         g.beginPath();
         g.arc(w * 0.7, h * 0.56, h * 0.11, 0, 6.3);
         g.fill();
-        g.fillStyle = grad(0, h * 0.58, 0, h, ['#c9806a', '#3e6d80', '#1d4458']);
+        g.fillStyle = grad(0, h * 0.58, 0, h, [
+          '#c9806a',
+          '#3e6d80',
+          '#1d4458',
+        ]);
         g.fillRect(0, h * 0.58, w, h * 0.42);
         for (let i = 0; i < 40; i++) {
           g.fillStyle = `rgba(255,220,170,${0.1 + q() * 0.25})`;
@@ -522,7 +573,8 @@ export function build(ctx) {
         g.fillStyle = '#22282c';
         g.fillRect(w * 0.12, h * 0.6, w * 0.035, h * 0.13);
         g.fillStyle = '#3a2c22';
-        for (const px of [0.82, 0.93]) g.fillRect(w * px, h * 0.45, w * 0.03, h * 0.5);
+        for (const px of [0.82, 0.93])
+          g.fillRect(w * px, h * 0.45, w * 0.03, h * 0.5);
         g.fillRect(w * 0.78, h * 0.62, w * 0.22, h * 0.03);
       };
       reg('band', (w, h, q) => {
@@ -533,7 +585,8 @@ export function build(ctx) {
         g.arc(256, 250, 172, 0, 6.3);
         g.fill();
         g.fillStyle = '#131c27';
-        for (let i = 0; i < 7; i++) g.fillRect(60, 262 + i * 24, 400, 4 + i * 2.6);
+        for (let i = 0; i < 7; i++)
+          g.fillRect(60, 262 + i * 24, 400, 4 + i * 2.6);
         g.strokeStyle = '#131c27';
         g.lineWidth = 16;
         g.lineCap = 'round';
@@ -549,15 +602,36 @@ export function build(ctx) {
         g.beginPath();
         g.arc(256, 276, 86, 0.15, PI - 0.15);
         g.stroke();
-        T('SALT RASH', 256, 478, 118, '#f3ead4', { ff: IMP, wt: 400, max: 470 });
+        T('SALT RASH', 256, 478, 118, '#f3ead4', {
+          ff: IMP,
+          wt: 400,
+          max: 470,
+        });
         T('LOW TIDE TOUR', 256, 552, 34, '#f47a35', { ff: IMP, wt: 400 });
-        T('FRI NOV 20  ·  THE RUSTY CLEAT  ·  SOUTHLINE', 256, 598, 16, '#d8d2c0');
+        T(
+          'FRI NOV 20  ·  THE RUSTY CLEAT  ·  SOUTHLINE',
+          256,
+          598,
+          16,
+          '#d8d2c0',
+        );
         T('with THE BILGE RATS  +  DJ MANATEE', 256, 622, 15, '#9fb0b8');
-        T('ALL AGES  ·  $8 AT THE DOOR  ·  DOORS 8 PM', 256, 648, 13, '#9fb0b8');
+        T(
+          'ALL AGES  ·  $8 AT THE DOOR  ·  DOORS 8 PM',
+          256,
+          648,
+          13,
+          '#9fb0b8',
+        );
         age(w, h, q, 1.4);
       });
       reg('surf', (w, h, q) => {
-        g.fillStyle = grad(0, 0, 0, h, ['#f9d27a', '#f2975a', '#e0665a', '#1a6f80']);
+        g.fillStyle = grad(0, 0, 0, h, [
+          '#f9d27a',
+          '#f2975a',
+          '#e0665a',
+          '#1a6f80',
+        ]);
         g.fillRect(0, 0, w, h);
         g.fillStyle = '#fff1bd';
         g.beginPath();
@@ -620,7 +694,13 @@ export function build(ctx) {
         T('SWELL', 256, 70, 104, '#fbf6e6', { ff: IMP, wt: 400 });
         T('SEASON', 256, 150, 62, '#12323c', { ff: IMP, wt: 400 });
         T('REEF BREAK CLASSIC', 256, 600, 30, '#fbf6e6', { ff: IMP, wt: 400 });
-        T('12TH ANNUAL  ·  SOUTHLINE SHOALS  ·  BRING WAX', 256, 640, 14, '#cfe6e2');
+        T(
+          '12TH ANNUAL  ·  SOUTHLINE SHOALS  ·  BRING WAX',
+          256,
+          640,
+          14,
+          '#cfe6e2',
+        );
         age(w, h, q);
       });
       reg('keys', (w, h, q) => {
@@ -674,7 +754,8 @@ export function build(ctx) {
         g.moveTo(96, 530);
         g.quadraticCurveTo(150, 360, 128, 200);
         g.stroke();
-        for (let i = 0; i < 8; i++) frond(128, 200, 100, '#17352a', -2.9 + i * 0.72);
+        for (let i = 0; i < 8; i++)
+          frond(128, 200, 100, '#17352a', -2.9 + i * 0.72);
         g.fillStyle = '#16304a';
         g.beginPath();
         g.moveTo(330, 330);
@@ -696,7 +777,10 @@ export function build(ctx) {
         g.strokeStyle = '#16304a';
         g.lineWidth = 3;
         g.strokeRect(26, 26, w - 52, h - 150);
-        T('Gateway to the Keys', 256, 74, 36, '#fff4d2', { ff: SER, wt: 'italic 700' });
+        T('Gateway to the Keys', 256, 74, 36, '#fff4d2', {
+          ff: SER,
+          wt: 'italic 700',
+        });
         T('SOUTHLINE', 256, 590, 60, '#16304a', { ff: SER, max: 440 });
         T('FISHING  ·  DIVING  ·  SUNSETS', 256, 640, 17, '#b5523a');
         age(w, h, q, 1.5);
@@ -735,7 +819,9 @@ export function build(ctx) {
         g.beginPath();
         g.ellipse(16 + 5 * 32 + 16, 236 + 2 * 28 + 14, 15, 12, 0.2, 0, 6.3);
         g.stroke();
-        T('rent!!', 16 + 5 * 32 + 16, 236 + 3 * 28 + 6, 11, '#c0392b', { ff: HAND });
+        T('rent!!', 16 + 5 * 32 + 16, 236 + 3 * 28 + 6, 11, '#c0392b', {
+          ff: HAND,
+        });
         g.fillStyle = '#333';
         g.beginPath();
         g.arc(128, 7, 4, 0, 6.3);
@@ -746,7 +832,8 @@ export function build(ctx) {
         g.fillRect(0, 0, w, h);
         T('KEYS COUNTY ELECTRIC CO-OP', 128, 26, 13, '#234');
         g.fillStyle = '#9aa';
-        for (let i = 0; i < 12; i++) g.fillRect(20, 60 + i * 17, 120 + q() * 90, 3);
+        for (let i = 0; i < 12; i++)
+          g.fillRect(20, 60 + i * 17, 120 + q() * 90, 3);
         T('AMOUNT DUE   $184.37', 128, 284, 15, '#222');
         g.save();
         g.translate(150, 170);
@@ -786,7 +873,11 @@ export function build(ctx) {
           'new prop??  $$$',
         ];
         L.forEach((s, i) =>
-          T(s, 42, 44 + i * 30, 15, '#1f2a44', { ff: HAND, al: 'left', rot: (q() - 0.5) * 0.03 }),
+          T(s, 42, 44 + i * 30, 15, '#1f2a44', {
+            ff: HAND,
+            al: 'left',
+            rot: (q() - 0.5) * 0.03,
+          }),
         );
         T('$ 212', 250, 190, 22, '#1f2a44', { ff: HAND });
         T('- 450', 250, 214, 22, '#b03030', { ff: HAND });
@@ -853,7 +944,8 @@ export function build(ctx) {
             g.beginPath();
             for (let i = 0; i <= 24; i++) {
               const a = (i / 24) * 6.2832,
-                k = 0.75 + 0.4 * vn(Math.cos(a) * 1.5 + s, Math.sin(a) * 1.5 + s);
+                k =
+                  0.75 + 0.4 * vn(Math.cos(a) * 1.5 + s, Math.sin(a) * 1.5 + s);
               g.lineTo(cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k);
             }
             g.closePath();
@@ -953,7 +1045,8 @@ export function build(ctx) {
         paper(690, 96, 90, 150, -0.12, '#f6f4ee', (pw, ph) => {
           T('FUEL DOCK', 0, -60, 10, '#333');
           g.fillStyle = '#777';
-          for (let i = 0; i < 7; i++) g.fillRect(-34, -44 + i * 12, 30 + q() * 34, 2.5);
+          for (let i = 0; i < 7; i++)
+            g.fillRect(-34, -44 + i * 12, 30 + q() * 34, 2.5);
           T('41.06', 12, 54, 13, '#222');
         });
         paper(110, 420, 130, 124, -0.06, '#f4e36a', () => {
@@ -1046,7 +1139,8 @@ export function build(ctx) {
         T('DECK SHOE', 95, 44, 15, '#222');
         T('MENS  11', 95, 68, 20, '#222');
         g.fillStyle = '#222';
-        for (let i = 0; i < 30; i++) g.fillRect(34 + i * 4, 84, 1 + (q() > 0.5 ? 1.5 : 0), 16);
+        for (let i = 0; i < 30; i++)
+          g.fillRect(34 + i * 4, 84, 1 + (q() > 0.5 ? 1.5 : 0), 16);
         g.fillStyle = '#b5523a';
         g.fillRect(186, 22, 50, 84);
       });
@@ -1094,11 +1188,16 @@ export function build(ctx) {
         g.arc(128, 150, 84, PI, 0);
         g.fill();
         for (let i = 0; i < 5; i++) {
-          g.fillStyle = ['#1f6f78', '#2a8794', '#1f6f78', '#195e6e', '#124452'][i];
+          g.fillStyle = ['#1f6f78', '#2a8794', '#1f6f78', '#195e6e', '#124452'][
+            i
+          ];
           g.fillRect(0, 150 + i * 22, w, 22);
         }
         T('THE BILGE RATS', 128, 34, 24, '#1b2848', { ff: IMP, wt: 400 });
-        T('songs for a slow leak', 128, 240, 13, '#f3efe2', { ff: SER, wt: 'italic 400' });
+        T('songs for a slow leak', 128, 240, 13, '#f3efe2', {
+          ff: SER,
+          wt: 'italic 400',
+        });
         age(w, h, q);
       });
     },
@@ -1106,7 +1205,10 @@ export function build(ctx) {
   );
   const artOpt = (k) => {
     const q = REG[k];
-    return { uvMul: [q[2] / AW, q[3] / AH], uvOff: [q[0] / AW, 1 - (q[1] + q[3]) / AH] };
+    return {
+      uvMul: [q[2] / AW, q[3] / AH],
+      uvOff: [q[0] / AW, 1 - (q[1] + q[3]) / AH],
+    };
   };
   const art = (bt, k, g, m4) => bt.geo(ART, g, m4, artOpt(k));
   const regUV = (g, k, fn) => {
@@ -1116,7 +1218,11 @@ export function build(ctx) {
       cl = (v) => Math.max(0.02, Math.min(0.98, v));
     for (let i = 0; i < p.count; i++) {
       const st = fn(p.getX(i), p.getY(i), p.getZ(i));
-      uv.setXY(i, (q[0] + cl(st[0]) * q[2]) / AW, 1 - (q[1] + (1 - cl(st[1])) * q[3]) / AH);
+      uv.setXY(
+        i,
+        (q[0] + cl(st[0]) * q[2]) / AW,
+        1 - (q[1] + (1 - cl(st[1])) * q[3]) / AH,
+      );
     }
     return g;
   };
@@ -1138,7 +1244,12 @@ export function build(ctx) {
     g.computeVertexNormals();
     return g;
   };
-  const WALL = { n: [0, 0, 1, 0], s: [0, 0, -1, PI], w: [1, 0, 0, PI / 2], e: [-1, 0, 0, -PI / 2] }; // wall -> inward normal and ry
+  const WALL = {
+    n: [0, 0, 1, 0],
+    s: [0, 0, -1, PI],
+    w: [1, 0, 0, PI / 2],
+    e: [-1, 0, 0, -PI / 2],
+  }; // wall -> inward normal and ry
   const wallM = (wall, a, y, off = 0) => {
     const q = WALL[wall];
     return wall === 'n'
@@ -1164,21 +1275,40 @@ export function build(ctx) {
           0.045,
           0.018,
           0.0015,
-          mm(m4, M(sx * (w / 2 - 0.012), sy * (h / 2 - 0.006), 0.004, 0, 0, sx * sy * 0.7)),
+          mm(
+            m4,
+            M(
+              sx * (w / 2 - 0.012),
+              sy * (h / 2 - 0.006),
+              0.004,
+              0,
+              0,
+              sx * sy * 0.7,
+            ),
+          ),
           { color: V(0xd9d2b8) },
         );
   };
   const framed = (k, wall, a, y, w, h, c, tilt = 0) => {
     const m4 = mm(wallM(wall, a, y, 0), M(0, 0, 0, 0, 0, tilt)),
       fw = 0.022;
-    I.box(PAPER, w + fw, h + fw, 0.008, mm(m4, M(0, 0, 0.004)), { color: 0xe8e4d8 });
+    I.box(PAPER, w + fw, h + fw, 0.008, mm(m4, M(0, 0, 0.004)), {
+      color: 0xe8e4d8,
+    });
     art(I, k, new THREE.PlaneGeometry(w, h), mm(m4, M(0, 0, 0.0095)));
     for (const s of [-1, 1]) {
-      I.box(WD, w + fw * 2, fw, 0.02, mm(m4, M(0, s * (h / 2 + fw / 2), 0.01)), {
-        color: V(c),
-        bevel: 0.004,
-        rand: r,
-      });
+      I.box(
+        WD,
+        w + fw * 2,
+        fw,
+        0.02,
+        mm(m4, M(0, s * (h / 2 + fw / 2), 0.01)),
+        {
+          color: V(c),
+          bevel: 0.004,
+          rand: r,
+        },
+      );
       I.box(WD, fw, h, 0.02, mm(m4, M(s * (w / 2 + fw / 2), 0, 0.01)), {
         color: V(c),
         bevel: 0.004,
@@ -1198,7 +1328,9 @@ export function build(ctx) {
     const m4 = wallM('e', 3.62, F + 1.86, 0.002);
     art(I, 'flag', sheetG(0.6, 0.3, 0.02, 9), m4);
     for (const s of [-1, 1])
-      I.box(STL, 0.012, 0.012, 0.006, mm(m4, M(s * 0.285, 0.135, 0.006)), { color: 0x8a8a86 });
+      I.box(STL, 0.012, 0.012, 0.006, mm(m4, M(s * 0.285, 0.135, 0.006)), {
+        color: 0x8a8a86,
+      });
   }
   // corkboard over the desk
   {
@@ -1208,11 +1340,18 @@ export function build(ctx) {
     I.box(PAPER, w, h, 0.012, mm(m4, M(0, 0, 0.006)), { color: 0x8a6a40 });
     art(I, 'cork', new THREE.PlaneGeometry(w, h), mm(m4, M(0, 0, 0.0125)));
     for (const s of [-1, 1]) {
-      I.box(WD, w + 0.05, 0.026, 0.022, mm(m4, M(0, s * (h / 2 + 0.012), 0.011)), {
-        color: V(0x8a6f4c),
-        rand: r,
-        bevel: 0.004,
-      });
+      I.box(
+        WD,
+        w + 0.05,
+        0.026,
+        0.022,
+        mm(m4, M(0, s * (h / 2 + 0.012), 0.011)),
+        {
+          color: V(0x8a6f4c),
+          rand: r,
+          bevel: 0.004,
+        },
+      );
       I.box(WD, 0.026, h, 0.022, mm(m4, M(s * (w / 2 + 0.012), 0, 0.011)), {
         color: V(0x8a6f4c),
         rand: r,
@@ -1239,8 +1378,8 @@ export function build(ctx) {
   // ---------- rug ----------
   {
     const cs = [
-      0xb5523a, 0xe6dcc0, 0x2f6f78, 0xe6dcc0, 0xc79a3c, 0x2f6f78, 0xe6dcc0, 0xb5523a, 0x3a4a5a,
-      0xe6dcc0, 0xb5523a,
+      0xb5523a, 0xe6dcc0, 0x2f6f78, 0xe6dcc0, 0xc79a3c, 0x2f6f78, 0xe6dcc0,
+      0xb5523a, 0x3a4a5a, 0xe6dcc0, 0xb5523a,
     ];
     cs.forEach((c, i) =>
       I.box(
@@ -1249,7 +1388,13 @@ export function build(ctx) {
         0.009,
         1.05,
         mm(M(3.5, F + 0.0045, 2.0, 0, 0.06, 0), M(-0.74 + i * 0.148, 0, 0)),
-        { color: V(kit.mul(c, 0.8), 0.07), bevel: 0.003, grain: 2, rand: r, skip: 'ny' },
+        {
+          color: V(kit.mul(c, 0.8), 0.07),
+          bevel: 0.003,
+          grain: 2,
+          rand: r,
+          skip: 'ny',
+        },
       ),
     );
     for (let i = 0; i < 30; i++)
@@ -1281,24 +1426,62 @@ export function build(ctx) {
     [6.412, BZ0 + 0.035],
     [6.412, BZ1 - 0.035],
   ])
-    bx(I, WD, 0.07, x > 6 ? 1.04 : 0.36, 0.07, x, F + (x > 6 ? 0.52 : 0.18), z, V(BEDC), {
-      grain: 1,
-      bevel: 0.01,
-    });
+    bx(
+      I,
+      WD,
+      0.07,
+      x > 6 ? 1.04 : 0.36,
+      0.07,
+      x,
+      F + (x > 6 ? 0.52 : 0.18),
+      z,
+      V(BEDC),
+      {
+        grain: 1,
+        bevel: 0.01,
+      },
+    );
   for (const z of [BZ0 + 0.014, BZ1 - 0.014])
     bx(I, WD, 2.0, 0.15, 0.026, 5.39, F + 0.27, z, V(BEDC), { bevel: 0.006 });
-  bx(I, WD, 0.026, 0.15, 1.46, BX0 + 0.016, F + 0.27, BZC, V(BEDC), { bevel: 0.006 });
+  bx(I, WD, 0.026, 0.15, 1.46, BX0 + 0.016, F + 0.27, BZC, V(BEDC), {
+    bevel: 0.006,
+  });
   bx(I, WD, 0.045, 0.09, 1.45, 6.412, F + 0.99, BZC, V(BEDC), { bevel: 0.012 });
   bx(I, WD, 0.03, 0.07, 1.45, 6.412, F + 0.6, BZC, V(BEDC), { bevel: 0.006 });
   for (let i = 0; i < 9; i++)
-    bx(I, WD, 0.018, 0.33, 0.085, 6.415, F + 0.79, BZ0 + 0.14 + i * 0.1525, V(BEDC, 0.09), {
-      grain: 1,
-      bevel: 0.005,
-    });
+    bx(
+      I,
+      WD,
+      0.018,
+      0.33,
+      0.085,
+      6.415,
+      F + 0.79,
+      BZ0 + 0.14 + i * 0.1525,
+      V(BEDC, 0.09),
+      {
+        grain: 1,
+        bevel: 0.005,
+      },
+    );
   rbox(I, COT, 2.0, 0.17, 1.5, 0.03, M(5.385, F + 0.355, BZC), V(0xb9b3a2)); // box spring
-  rbox(I, COT, 2.02, 0.22, 1.52, 0.06, M(5.375, F + 0.55, BZC), 0xd6d8d2, { nb: 3, ni: 2 }); // mattress
+  rbox(I, COT, 2.02, 0.22, 1.52, 0.06, M(5.375, F + 0.55, BZC), 0xd6d8d2, {
+    nb: 3,
+    ni: 2,
+  }); // mattress
   for (let i = 0; i < 4; i++)
-    bx(I, COT, 1.96, 0.004, 0.012, 5.375, F + 0.5 + i * 0.03, BZ0 - 0.001, 0x9aa3ab, { bevel: 0 }); // ticking stripes on the mattress edge
+    bx(
+      I,
+      COT,
+      1.96,
+      0.004,
+      0.012,
+      5.375,
+      F + 0.5 + i * 0.03,
+      BZ0 - 0.001,
+      0x9aa3ab,
+      { bevel: 0 },
+    ); // ticking stripes on the mattress edge
   // fitted sheet with wrinkles radiating from where he slept
   surf(
     I,
@@ -1313,7 +1496,9 @@ export function build(ctx) {
         d = Math.hypot(x - 5.5, (z - 1.95) * 1.2);
       const w =
         ridge(vn(x * 5 + 2, z * 9)) * 0.011 +
-        ridge(vn(d * 9, Math.atan2(z - 1.95, x - 5.5) * 3.2)) * 0.012 * sm(0.9, 0.1, d) +
+        ridge(vn(d * 9, Math.atan2(z - 1.95, x - 5.5) * 3.2)) *
+          0.012 *
+          sm(0.9, 0.1, d) +
         vn(x * 17, z * 15) * 0.004;
       return [x, MT - 0.02 * (1 - k) + 0.003 + w * k, z, x, z];
     },
@@ -1333,12 +1518,21 @@ export function build(ctx) {
             x = sg(dx) * Math.pow(Math.abs(dx), 0.55) * 0.34,
             z = sg(dz) * Math.pow(Math.abs(dz), 0.55) * 0.235;
           let y = sg(dy) * Math.pow(Math.abs(dy), 0.72) * 0.085;
-          if (dy > 0) y -= dent * 0.085 * Math.exp(-((x - 0.03) * (x - 0.03) + z * z) / 0.022) * dy;
+          if (dy > 0)
+            y -=
+              dent *
+              0.085 *
+              Math.exp(-((x - 0.03) * (x - 0.03) + z * z) / 0.022) *
+              dy;
           else y *= 0.5;
           y +=
             (vn(x * 13 + seed, z * 13) - 0.5) * 0.016 * Math.abs(dy) +
             ridge(vn(x * 6 + seed, z * 22)) * 0.006 * Math.abs(dy);
-          return [x * (1 + 0.05 * Math.abs(dz)), y, z * (1 + 0.06 * Math.abs(dx))];
+          return [
+            x * (1 + 0.05 * Math.abs(dz)),
+            y,
+            z * (1 + 0.06 * Math.abs(dx)),
+          ];
         },
         30,
         20,
@@ -1375,14 +1569,22 @@ export function build(ctx) {
           z0 = zN + s * Wc,
           xT = 5.28 + 0.52 * s + 0.07 * Math.sin(s * 8) - 0.25 * sm(0.75, 1, s),
           x0 =
-            eF - 0.4 + (Math.min(t, 0.95) / 0.95) * (xT - (eF - 0.4)) - Math.max(0, t - 0.95) * 2.4;
-        const roll = Math.exp(-Math.pow((t - 0.93) / 0.045, 2)) * 0.12 * (t > 0.95 ? 0.35 : 1),
+            eF -
+            0.4 +
+            (Math.min(t, 0.95) / 0.95) * (xT - (eF - 0.4)) -
+            Math.max(0, t - 0.95) * 2.4;
+        const roll =
+            Math.exp(-Math.pow((t - 0.93) / 0.045, 2)) *
+            0.12 *
+            (t > 0.95 ? 0.35 : 1),
           f =
             0.075 * ridge(vn(x0 * 2.3 + 3, z0 * 3.4)) +
             0.04 * ridge(vn(x0 * 5.1, z0 * 6.3 + 7)) +
             0.02 * vn(x0 * 9, z0 * 10) +
-            0.05 * Math.exp(-Math.pow((x0 - 4.95 - 0.45 * (z0 - 2.3)) / 0.09, 2)) +
-            0.035 * Math.exp(-Math.pow((z0 - 2.75 + 0.3 * (x0 - 5)) / 0.07, 2)) +
+            0.05 *
+              Math.exp(-Math.pow((x0 - 4.95 - 0.45 * (z0 - 2.3)) / 0.09, 2)) +
+            0.035 *
+              Math.exp(-Math.pow((z0 - 2.75 + 0.3 * (x0 - 5)) / 0.07, 2)) +
             roll;
         const dS = z0 - eS,
           dN = eN - z0,
@@ -1406,7 +1608,12 @@ export function build(ctx) {
           drop = Math.min(drop, q[1]);
         }
         const hang = Math.min(1, -drop / 0.16),
-          pl = Math.sin((dS > 0 || dN > 0 ? x0 : z0) * 16 + vn(x0 * 3, z0 * 3) * 6) * 0.03 * hang;
+          pl =
+            Math.sin(
+              (dS > 0 || dN > 0 ? x0 : z0) * 16 + vn(x0 * 3, z0 * 3) * 6,
+            ) *
+            0.03 *
+            hang;
         let y = top + 0.014 + f * (1 - hang) + drop;
         if (dS > 0) z += pl + 0.02 * hang;
         if (dN > 0) z -= pl + 0.02 * hang;
@@ -1445,7 +1652,9 @@ export function build(ctx) {
   bx(I, PL, 0.62, 0.02, 0.42, 5.0, F + 0.175, 1.82, 0x2e4a5e, { bevel: 0.006 });
   const shoe = (bt, x, z, ry, c, sole = 0xe8e4d8) => {
     const m4 = M(x, F, z, 0, ry, 0);
-    bt.geo(RUB, rboxG(0.1, 0.03, 0.29, 0.014), mm(m4, M(0, 0.015, 0)), { color: kit.rgb(sole) });
+    bt.geo(RUB, rboxG(0.1, 0.03, 0.29, 0.014), mm(m4, M(0, 0.015, 0)), {
+      color: kit.rgb(sole),
+    });
     add(
       bt,
       COT,
@@ -1492,15 +1701,29 @@ export function build(ctx) {
     NC = 0x7b5a3c;
   for (const sx of [-1, 1])
     for (const sz of [-1, 1])
-      bx(I, WD, 0.04, NH - 0.02, 0.04, NX + sx * 0.2, F + (NH - 0.02) / 2, NZ + sz * 0.21, V(NC), {
-        grain: 1,
-        bevel: 0.006,
-      });
+      bx(
+        I,
+        WD,
+        0.04,
+        NH - 0.02,
+        0.04,
+        NX + sx * 0.2,
+        F + (NH - 0.02) / 2,
+        NZ + sz * 0.21,
+        V(NC),
+        {
+          grain: 1,
+          bevel: 0.006,
+        },
+      );
   bx(I, WD, 0.48, 0.024, 0.5, NX, F + NH - 0.012, NZ, V(NC), { bevel: 0.006 });
   bx(I, WD, 0.42, 0.016, 0.44, NX, F + 0.16, NZ, V(NC));
-  for (const sz of [-1, 1]) bx(I, WD, 0.4, 0.16, 0.016, NX, F + NH - 0.105, NZ + sz * 0.222, V(NC));
+  for (const sz of [-1, 1])
+    bx(I, WD, 0.4, 0.16, 0.016, NX, F + NH - 0.105, NZ + sz * 0.222, V(NC));
   bx(I, WD, 0.016, 0.16, 0.42, NX + 0.214, F + NH - 0.105, NZ, V(NC));
-  bx(I, WD, 0.018, 0.14, 0.4, NX - 0.222, F + NH - 0.105, NZ, V(NC, 0.1), { bevel: 0.005 });
+  bx(I, WD, 0.018, 0.14, 0.4, NX - 0.222, F + NH - 0.105, NZ, V(NC, 0.1), {
+    bevel: 0.005,
+  });
   cy(I, STL, 0.013, 0.016, 0.018, NX - 0.238, F + NH - 0.105, NZ, 0x9a8f78, {
     rz: PI / 2,
     seg: 10,
@@ -1559,7 +1782,10 @@ export function build(ctx) {
   // alarm clock (game time on a red LED display)
   const CK = M(6.07, NT + 0.03, 1.36, 0, -0.62, 0);
   rbox(I, PL, 0.12, 0.06, 0.065, 0.012, CK, 0x1a1a1c);
-  I.box(PL, 0.05, 0.008, 0.02, mm(CK, M(0, 0.032, 0)), { color: 0x38383c, bevel: 0.002 });
+  I.box(PL, 0.05, 0.008, 0.02, mm(CK, M(0, 0.032, 0)), {
+    color: 0x38383c,
+    bevel: 0.002,
+  });
   const clockTex = kit.canvasTex(
     128,
     48,
@@ -1611,9 +1837,24 @@ export function build(ctx) {
   }
   // glass of water, phone on its charger, coins, paperback
   cy(I, PLG, 0.032, 0.027, 0.11, 6.02, NT + 0.055, 1.12, 0xbfd6dc, { seg: 14 });
-  rbox(I, PLG, 0.072, 0.009, 0.148, 0.004, M(6.1, NT + 0.0045, 1.2, 0, 0.5, 0), 0x16181c);
-  bx(I, PAPER, 0.11, 0.022, 0.175, 6.3, NT + 0.011, 1.32, 0xa8442f, { ry: -0.2, bevel: 0.002 });
-  bx(I, PAPER, 0.104, 0.018, 0.17, 6.3, NT + 0.012, 1.321, 0xe9e2cc, { ry: -0.2, bevel: 0 });
+  rbox(
+    I,
+    PLG,
+    0.072,
+    0.009,
+    0.148,
+    0.004,
+    M(6.1, NT + 0.0045, 1.2, 0, 0.5, 0),
+    0x16181c,
+  );
+  bx(I, PAPER, 0.11, 0.022, 0.175, 6.3, NT + 0.011, 1.32, 0xa8442f, {
+    ry: -0.2,
+    bevel: 0.002,
+  });
+  bx(I, PAPER, 0.104, 0.018, 0.17, 6.3, NT + 0.012, 1.321, 0xe9e2cc, {
+    ry: -0.2,
+    bevel: 0,
+  });
   for (let i = 0; i < 6; i++)
     cy(
       I,
@@ -1627,8 +1868,13 @@ export function build(ctx) {
       i % 3 ? 0xb9b4a6 : 0xb08a4a,
       { seg: 10 },
     );
-  bx(I, PLG, 0.07, 0.115, 0.006, X1 - 0.003, F + 0.36, 0.84, 0xe6e1d2, { ry: PI / 2 });
-  bx(I, PLG, 0.03, 0.03, 0.04, X1 - 0.022, F + 0.375, 0.84, 0xf1eee6, { ry: PI / 2, bevel: 0.006 });
+  bx(I, PLG, 0.07, 0.115, 0.006, X1 - 0.003, F + 0.36, 0.84, 0xe6e1d2, {
+    ry: PI / 2,
+  });
+  bx(I, PLG, 0.03, 0.03, 0.04, X1 - 0.022, F + 0.375, 0.84, 0xf1eee6, {
+    ry: PI / 2,
+    bevel: 0.006,
+  });
   I.tube(
     PL,
     [
@@ -1655,12 +1901,34 @@ export function build(ctx) {
     DXC = DX0 + DW / 2,
     DZC = DZ + DD / 2;
   for (const s of [-1, 1])
-    bx(I, WD, 0.02, DH - 0.03, DD, DXC + s * (DW / 2 - 0.01), F + (DH - 0.03) / 2, DZC, V(DC), {
-      grain: 1,
-    });
-  bx(I, WD, DW + 0.03, 0.026, DD + 0.025, DXC, F + DH - 0.013, DZC + 0.006, V(DC), {
-    bevel: 0.007,
-  });
+    bx(
+      I,
+      WD,
+      0.02,
+      DH - 0.03,
+      DD,
+      DXC + s * (DW / 2 - 0.01),
+      F + (DH - 0.03) / 2,
+      DZC,
+      V(DC),
+      {
+        grain: 1,
+      },
+    );
+  bx(
+    I,
+    WD,
+    DW + 0.03,
+    0.026,
+    DD + 0.025,
+    DXC,
+    F + DH - 0.013,
+    DZC + 0.006,
+    V(DC),
+    {
+      bevel: 0.007,
+    },
+  );
   bx(
     I,
     WD,
@@ -1673,13 +1941,44 @@ export function build(ctx) {
     V(kit.mul(DC, 0.7)),
   );
   bx(I, WD, DW - 0.04, 0.018, DD - 0.02, DXC, F + 0.081, DZC, V(DC));
-  bx(I, WD, DW - 0.06, 0.07, 0.018, DXC, F + 0.035, DZ + DD - 0.05, V(kit.mul(DC, 0.8)));
-  bx(I, WD, 0.02, DH - 0.12, DD - 0.012, DXC, F + 0.09 + (DH - 0.12) / 2, DZC, V(DC), { grain: 1 });
+  bx(
+    I,
+    WD,
+    DW - 0.06,
+    0.07,
+    0.018,
+    DXC,
+    F + 0.035,
+    DZ + DD - 0.05,
+    V(kit.mul(DC, 0.8)),
+  );
+  bx(
+    I,
+    WD,
+    0.02,
+    DH - 0.12,
+    DD - 0.012,
+    DXC,
+    F + 0.09 + (DH - 0.12) / 2,
+    DZC,
+    V(DC),
+    { grain: 1 },
+  );
   const rowH = 0.2467,
     rowY = (k) => 0.09 + rowH * (2 - k + 0.5),
     colX = [DX0 + 0.305, DX0 + 0.895];
   for (const k of [1, 2])
-    bx(I, WD, DW - 0.04, 0.012, DD - 0.012, DXC, F + 0.09 + rowH * k, DZC, V(DC));
+    bx(
+      I,
+      WD,
+      DW - 0.04,
+      0.012,
+      DD - 0.012,
+      DXC,
+      F + 0.09 + rowH * k,
+      DZC,
+      V(DC),
+    );
   const drawers = [];
   for (let c = 0; c < 2; c++)
     for (let k = 0; k < 3; k++) {
@@ -1728,8 +2027,26 @@ export function build(ctx) {
             0.2,
             0.2,
           );
-        rbox(bt, PAPER, 0.16, 0.05, 0.13, 0.015, mat4(0.16, 0.03, -0.33), 0x2f6f8f);
-        rbox(bt, PAPER, 0.16, 0.04, 0.13, 0.015, mat4(0.16, 0.075, -0.33, 0, 0.1, 0), 0x8a8f96);
+        rbox(
+          bt,
+          PAPER,
+          0.16,
+          0.05,
+          0.13,
+          0.015,
+          mat4(0.16, 0.03, -0.33),
+          0x2f6f8f,
+        );
+        rbox(
+          bt,
+          PAPER,
+          0.16,
+          0.04,
+          0.13,
+          0.015,
+          mat4(0.16, 0.075, -0.33, 0, 0.1, 0),
+          0x8a8f96,
+        );
         add(
           bt,
           PAPER,
@@ -1749,7 +2066,16 @@ export function build(ctx) {
         );
       } // a sock hanging out of the top drawer
       if (id === 3) {
-        rbox(bt, PAPER, 0.235, 0.012, 0.115, 0.004, mat4(-0.1, 0.012, -0.12, 0, 0.18, 0), 0xc9a968);
+        rbox(
+          bt,
+          PAPER,
+          0.235,
+          0.012,
+          0.115,
+          0.004,
+          mat4(-0.1, 0.012, -0.12, 0, 0.18, 0),
+          0xc9a968,
+        );
         for (let i = 0; i < 4; i++)
           bx(
             bt,
@@ -1763,12 +2089,16 @@ export function build(ctx) {
             V(0x6f9a6a, 0.08),
             { ry: 0.18 + i * 0.07, bevel: 0 },
           );
-        bx(bt, PAPER, 0.1, 0.05, 0.1, 0.15, fy + 0.026, -0.12, 0x1c1c22, { bevel: 0.006 });
+        bx(bt, PAPER, 0.1, 0.05, 0.1, 0.15, fy + 0.026, -0.12, 0x1c1c22, {
+          bevel: 0.006,
+        });
         bx(bt, PAPER, 0.1, 0.012, 0.1, 0.15, fy + 0.1, -0.175, 0x1c1c22, {
           rx: -1.2,
           bevel: 0.004,
         });
-        bx(bt, PAPER, 0.086, 0.01, 0.086, 0.15, fy + 0.05, -0.12, 0xd8d2c0, { bevel: 0.004 });
+        bx(bt, PAPER, 0.086, 0.01, 0.086, 0.15, fy + 0.05, -0.12, 0xd8d2c0, {
+          bevel: 0.004,
+        });
         add(
           bt,
           PAPER,
@@ -1778,7 +2108,9 @@ export function build(ctx) {
           0.15,
           0.04,
         );
-        cy(bt, PAPER, 0.019, 0.019, 0.008, 0.15, fy + 0.066, -0.12, 0xe9e6da, { seg: 12 });
+        cy(bt, PAPER, 0.019, 0.019, 0.008, 0.15, fy + 0.066, -0.12, 0xe9e6da, {
+          seg: 12,
+        });
         for (let i = 0; i < 9; i++)
           cy(
             bt,
@@ -1792,7 +2124,16 @@ export function build(ctx) {
             i % 3 ? 0xa8a59a : 0xa07a3a,
             { seg: 8 },
           );
-        rbox(bt, PAPER, 0.09, 0.012, 0.022, 0.005, mat4(0.02, 0.008, -0.3, 0, 0.6, 0), 0x7a2e2a);
+        rbox(
+          bt,
+          PAPER,
+          0.09,
+          0.012,
+          0.022,
+          0.005,
+          mat4(0.02, 0.008, -0.3, 0, 0.6, 0),
+          0x7a2e2a,
+        );
         bx(bt, PAPER, 0.13, 0.03, 0.05, 0.14, fy + 0.016, -0.32, 0x22262c, {
           ry: -0.3,
           bevel: 0.01,
@@ -1873,7 +2214,9 @@ export function build(ctx) {
           0.3,
           0.07,
         );
-        cy(bt, PAPER, 0.02, 0.02, 0.006, 0.15, fy + 0.02, -0.35, 0xa8a59a, { seg: 8 });
+        cy(bt, PAPER, 0.02, 0.02, 0.006, 0.15, fy + 0.02, -0.35, 0xa8a59a, {
+          seg: 8,
+        });
       }
       if (id === 2) {
         for (let i = 0; i < 3; i++)
@@ -1887,7 +2230,16 @@ export function build(ctx) {
             mat4(-0.12, 0.024 + i * 0.046, -0.2, 0, (r() - 0.5) * 0.06, 0),
             V([0x2e4468, 0x3a5278, 0x1f2c44][i], 0.06),
           );
-        rbox(bt, PAPER, 0.22, 0.09, 0.3, 0.035, mat4(0.14, 0.046, -0.2, 0, 0.05, 0), 0x55595e);
+        rbox(
+          bt,
+          PAPER,
+          0.22,
+          0.09,
+          0.3,
+          0.035,
+          mat4(0.14, 0.046, -0.2, 0, 0.05, 0),
+          0x55595e,
+        );
       }
       if (id === 5) {
         bt.tube(
@@ -1905,7 +2257,16 @@ export function build(ctx) {
           ry: 0.3,
           seg: 10,
         });
-        rbox(bt, PAPER, 0.07, 0.014, 0.13, 0.006, mat4(0.18, 0.008, -0.14, 0, -0.4, 0), 0x2a2d33);
+        rbox(
+          bt,
+          PAPER,
+          0.07,
+          0.014,
+          0.13,
+          0.006,
+          mat4(0.18, 0.008, -0.14, 0, -0.4, 0),
+          0x2a2d33,
+        );
         for (let i = 0; i < 4; i++)
           cy(
             bt,
@@ -1927,11 +2288,27 @@ export function build(ctx) {
           ry: -0.2,
           bevel: 0.003,
         });
-        rbox(bt, PAPER, 0.05, 0.03, 0.05, 0.008, mat4(-0.19, 0.016, -0.3), 0xe8e4d8);
+        rbox(
+          bt,
+          PAPER,
+          0.05,
+          0.03,
+          0.05,
+          0.008,
+          mat4(-0.19, 0.016, -0.3),
+          0xe8e4d8,
+        );
       }
       bt.build(g);
       ctx.groups.dyn.add(g);
-      drawers.push({ g, c, k, a: 0, rest: id === 0 ? 0.05 : id === 4 ? 0.015 : 0, z0: DZ + DD });
+      drawers.push({
+        g,
+        c,
+        k,
+        a: 0,
+        rest: id === 0 ? 0.05 : id === 4 ? 0.015 : 0,
+        z0: DZ + DD,
+      });
     }
   for (const d of drawers) d.g.position.z = d.z0 + d.rest;
   const colState = [0, 0],
@@ -1942,7 +2319,10 @@ export function build(ctx) {
       kind: 'drawer',
       radius: 1.15,
       pos: [colX[c], F + 0.6, DZ + DD + 0.12],
-      label: () => (colState[c] < 3 ? `Open ${rowName[colState[c]]} drawer` : 'Close drawer'),
+      label: () =>
+        colState[c] < 3
+          ? `Open ${rowName[colState[c]]} drawer`
+          : 'Close drawer',
       use: () => {
         colState[c] = (colState[c] + 1) % 4;
         return colState[c];
@@ -1970,7 +2350,14 @@ export function build(ctx) {
       0.035,
       0.3,
       0.014,
-      M(4.02 + (r() - 0.5) * 0.02, DT + 0.018 + i * 0.035, 0.3, 0, 0.12 + (r() - 0.5) * 0.1, 0),
+      M(
+        4.02 + (r() - 0.5) * 0.02,
+        DT + 0.018 + i * 0.035,
+        0.3,
+        0,
+        0.12 + (r() - 0.5) * 0.1,
+        0,
+      ),
       V([0xd8d2c4, 0x2c5a6a, 0xb04a3a][i]),
     );
   {
@@ -1984,7 +2371,16 @@ export function build(ctx) {
       0.5,
       0.15,
     );
-    rbox(I, COT, 0.15, 0.008, 0.1, 0.004, mm(m4, M(0, 0.006, 0.12, 0.12)), 0x1f3a52);
+    rbox(
+      I,
+      COT,
+      0.15,
+      0.008,
+      0.1,
+      0.004,
+      mm(m4, M(0, 0.006, 0.12, 0.12)),
+      0x1f3a52,
+    );
   }
   lathe(
     I,
@@ -2026,10 +2422,22 @@ export function build(ctx) {
     0.0018,
     { color: 0xb0aa98, seg: 4 },
   );
-  bx(I, STL, 0.05, 0.002, 0.012, 4.33, DT + 0.002, 0.46, 0xb9b09a, { ry: 0.8, bevel: 0 });
+  bx(I, STL, 0.05, 0.002, 0.012, 4.33, DT + 0.002, 0.46, 0xb9b09a, {
+    ry: 0.8,
+    bevel: 0,
+  });
   cy(I, PL, 0.027, 0.027, 0.11, 4.62, DT + 0.055, 0.2, 0x2a4f7a, { seg: 12 });
   cy(I, PL, 0.028, 0.028, 0.03, 4.62, DT + 0.125, 0.2, 0xe6e1d2, { seg: 12 });
-  rbox(I, PLG, 0.05, 0.085, 0.028, 0.008, M(4.72, DT + 0.043, 0.18, 0, 0.3, 0), 0x8a5a2a);
+  rbox(
+    I,
+    PLG,
+    0.05,
+    0.085,
+    0.028,
+    0.008,
+    M(4.72, DT + 0.043, 0.18, 0, 0.3, 0),
+    0x8a5a2a,
+  );
   cy(I, STL, 0.012, 0.012, 0.022, 4.72, DT + 0.096, 0.18, 0xb9b4a6, { seg: 8 });
   for (const s of [-1, 1]) {
     I.geo(
@@ -2077,18 +2485,41 @@ export function build(ctx) {
     0.3,
     0.2,
   );
-  rbox(I, PL, 0.2, 0.11, 0.07, 0.014, M(4.82, DT + 0.056, 0.12, 0, -0.08, 0), 0x3a3d42);
+  rbox(
+    I,
+    PL,
+    0.2,
+    0.11,
+    0.07,
+    0.014,
+    M(4.82, DT + 0.056, 0.12, 0, -0.08, 0),
+    0x3a3d42,
+  );
   cy(I, PL, 0.036, 0.036, 0.006, 4.775, DT + 0.056, 0.157, 0x1a1a1c, {
     rx: PI / 2,
     ry: -0.08,
     seg: 14,
   });
-  cy(I, STL, 0.003, 0.002, 0.22, 4.9, DT + 0.2, 0.1, 0xb9b4a6, { rz: -0.3, seg: 5 });
+  cy(I, STL, 0.003, 0.002, 0.22, 4.9, DT + 0.2, 0.1, 0xb9b4a6, {
+    rz: -0.3,
+    seg: 5,
+  });
   for (let i = 0; i < 2; i++)
-    cy(I, PLG, 0.009, 0.009, 0.008, 4.85 + i * 0.03, DT + 0.09, 0.158, 0xc9c4b4, {
-      rx: PI / 2,
-      seg: 8,
-    });
+    cy(
+      I,
+      PLG,
+      0.009,
+      0.009,
+      0.008,
+      4.85 + i * 0.03,
+      DT + 0.09,
+      0.158,
+      0xc9c4b4,
+      {
+        rx: PI / 2,
+        seg: 8,
+      },
+    );
 
   // ---------- wardrobe (louvered doors, hanging shirts) ----------
   const WZ0 = 3.02,
@@ -2099,23 +2530,58 @@ export function build(ctx) {
     WC = 0x86b3ad,
     wp = (w = 0.22) => ({ wear: w + r() * 0.14, bevel: 0.005 });
   for (const z of [WZ0 + 0.011, WZ1 - 0.011])
-    bx(I, IP, 0.6, WH - 0.06, 0.022, WXC, F + 0.06 + (WH - 0.06) / 2, z, V(WC), {
-      grain: 1,
-      ...wp(),
-    });
+    bx(
+      I,
+      IP,
+      0.6,
+      WH - 0.06,
+      0.022,
+      WXC,
+      F + 0.06 + (WH - 0.06) / 2,
+      z,
+      V(WC),
+      {
+        grain: 1,
+        ...wp(),
+      },
+    );
   bx(I, IP, 0.64, 0.03, 1.24, WXC + 0.005, F + WH - 0.015, WZC, V(WC), wp(0.3));
   bx(I, IP, 0.035, 0.055, 1.26, 2.685, F + WH - 0.05, WZC, V(WC), wp(0.3));
-  bx(I, IP, 0.008, WH - 0.1, 1.17, 2.07, F + 1.0, WZC, V(kit.mul(WC, 0.8)), wp(0.1));
+  bx(
+    I,
+    IP,
+    0.008,
+    WH - 0.1,
+    1.17,
+    2.07,
+    F + 1.0,
+    WZC,
+    V(kit.mul(WC, 0.8)),
+    wp(0.1),
+  );
   bx(I, IP, 0.58, 0.02, 1.156, WXC, F + 0.26, WZC, V(WC), wp(0.1));
   bx(I, IP, 0.02, 0.17, 1.156, 2.668, F + 0.166, WZC, V(WC), wp(0.3));
-  bx(I, IP, 0.56, 0.06, 1.2, 2.36, F + 0.03, WZC, V(kit.mul(WC, 0.85)), wp(0.4));
+  bx(
+    I,
+    IP,
+    0.56,
+    0.06,
+    1.2,
+    2.36,
+    F + 0.03,
+    WZC,
+    V(kit.mul(WC, 0.85)),
+    wp(0.4),
+  );
   bx(I, IP, 0.56, 0.018, 1.156, 2.36, F + 1.66, WZC, V(WC), wp(0.1));
   for (const s of [-1, 1])
     cy(I, WD, 0.017, 0.013, 0.024, 2.69, F + 0.166, WZC + s * 0.3, 0x5a4330, {
       rz: -PI / 2,
       seg: 10,
     });
-  I.rod(STL, [WXC, F + 1.58, WZ0 + 0.02], [WXC, F + 1.58, WZ1 - 0.02], 0.012, { color: 0xa9a59a });
+  I.rod(STL, [WXC, F + 1.58, WZ0 + 0.02], [WXC, F + 1.58, WZ1 - 0.02], 0.012, {
+    color: 0xa9a59a,
+  });
   // hanging clothes
   const garb = [
     ['tropA', 0.74, 0.05],
@@ -2139,7 +2605,9 @@ export function build(ctx) {
         ni: 3,
         def: (q) => {
           const sh =
-            Math.pow(Math.abs(q[0]) / (dp / 2), 1.7) * 0.085 * sm(0, len / 2, q[1] + len * 0.15);
+            Math.pow(Math.abs(q[0]) / (dp / 2), 1.7) *
+            0.085 *
+            sm(0, len / 2, q[1] + len * 0.15);
           return [
             q[0] * (1 - 0.1 * sm(-len / 2, len / 2, q[1])),
             q[1] - sh,
@@ -2185,7 +2653,14 @@ export function build(ctx) {
       0.05,
       0.27,
       0.02,
-      M(WXC - 0.02, F + 1.695 + i * 0.05, 3.25 + (r() - 0.5) * 0.02, 0, (r() - 0.5) * 0.1, 0),
+      M(
+        WXC - 0.02,
+        F + 1.695 + i * 0.05,
+        3.25 + (r() - 0.5) * 0.02,
+        0,
+        (r() - 0.5) * 0.1,
+        0,
+      ),
       V([0x4a6488, 0x2c3a54, 0x6f87a6][i]),
     );
   add(
@@ -2213,7 +2688,12 @@ export function build(ctx) {
       color: V(kit.mul(c, 0.85)),
       bevel: 0.003,
     });
-    art(I, 'shoe', new THREE.PlaneGeometry(0.16, 0.08), mm(m4, M(0.1012, -0.005, 0, 0, PI / 2, 0)));
+    art(
+      I,
+      'shoe',
+      new THREE.PlaneGeometry(0.16, 0.08),
+      mm(m4, M(0.1012, -0.005, 0, 0, PI / 2, 0)),
+    );
   };
   shoebox(2.53, F + 0.328, 3.2, 0.04, 0xc9b38a);
   shoebox(2.53, F + 0.445, 3.21, -0.08, 0x3a4a5a);
@@ -2224,11 +2704,17 @@ export function build(ctx) {
     [3.66, 1.7],
   ]) {
     const m4 = M(2.45, F + 0.27, z, 0, ry, 0);
-    I.geo(RUB, rboxG(0.11, 0.03, 0.3, 0.012), mm(m4, M(0, 0.015, 0)), { color: kit.rgb(0x2a241c) });
+    I.geo(RUB, rboxG(0.11, 0.03, 0.3, 0.012), mm(m4, M(0, 0.015, 0)), {
+      color: kit.rgb(0x2a241c),
+    });
     add(
       I,
       COT,
-      blobG((d) => [d[0] * 0.052, Math.max(-0.1, d[1]) * 0.06 + 0.01, d[2] * 0.145], 10, 7),
+      blobG(
+        (d) => [d[0] * 0.052, Math.max(-0.1, d[1]) * 0.06 + 0.01, d[2] * 0.145],
+        10,
+        7,
+      ),
       mm(m4, M(0, 0.05, 0)),
       0x6a4a2c,
       0.3,
@@ -2255,25 +2741,49 @@ export function build(ctx) {
       Hd = 1.64,
       c = V(WC, 0.03);
     for (const z of [0.0275, DWd - 0.0275])
-      bx(bt, IP, 0.022, Hd, 0.055, 0, Hd / 2, s * z, c, { grain: 1, ...wp(0.28) });
+      bx(bt, IP, 0.022, Hd, 0.055, 0, Hd / 2, s * z, c, {
+        grain: 1,
+        ...wp(0.28),
+      });
     for (const y of [0.0375, 0.82, Hd - 0.0375])
-      bx(bt, IP, 0.022, 0.075, DWd - 0.11, 0, y, (s * DWd) / 2, c, { grain: 2, ...wp(0.28) });
+      bx(bt, IP, 0.022, 0.075, DWd - 0.11, 0, y, (s * DWd) / 2, c, {
+        grain: 2,
+        ...wp(0.28),
+      });
     for (const [y0, y1] of [
       [0.085, 0.775],
       [0.865, Hd - 0.085],
     ])
       for (let y = y0 + 0.012; y < y1; y += 0.029)
-        bt.box(IP, 0.036, 0.006, DWd - 0.108, M(0, y, (s * DWd) / 2, 0, 0, -0.62), {
-          color: kit.mul(c, 0.94 + r() * 0.08),
-          wear: 0.15 + r() * 0.2,
-          grain: 2,
-          rand: r,
-        });
-    cy(bt, IP, 0.016, 0.012, 0.024, 0.022, 0.86, s * (DWd - 0.03), kit.mul(c, 0.5), {
-      rz: -PI / 2,
-      seg: 10,
-      wear: 0.5,
-    });
+        bt.box(
+          IP,
+          0.036,
+          0.006,
+          DWd - 0.108,
+          M(0, y, (s * DWd) / 2, 0, 0, -0.62),
+          {
+            color: kit.mul(c, 0.94 + r() * 0.08),
+            wear: 0.15 + r() * 0.2,
+            grain: 2,
+            rand: r,
+          },
+        );
+    cy(
+      bt,
+      IP,
+      0.016,
+      0.012,
+      0.024,
+      0.022,
+      0.86,
+      s * (DWd - 0.03),
+      kit.mul(c, 0.5),
+      {
+        rz: -PI / 2,
+        seg: 10,
+        wear: 0.5,
+      },
+    );
     bt.build(g);
     ctx.groups.dyn.add(g);
     wdoors.push({ g, s, max: s > 0 ? 1.58 : 1.42 });
@@ -2284,7 +2794,8 @@ export function build(ctx) {
     kind: 'wardrobe',
     radius: 1.5,
     pos: [2.85, F + 1.1, WZC],
-    label: () => (ward.open ? 'Close wardrobe' : 'Open wardrobe (change clothes)'),
+    label: () =>
+      ward.open ? 'Close wardrobe' : 'Open wardrobe (change clothes)',
     use: (env) => {
       ward.open = !ward.open;
       if (ward.open) env?.emit?.('wardrobe:open', { source: 'nico_house' });
@@ -2299,10 +2810,19 @@ export function build(ctx) {
     for (const d of wdoors) d.g.rotation.y = d.s * d.max * ward.a;
   });
   col.box(WXC, F + WH / 2, WZC, 0.63, WH, 1.2, { tag: 'furniture' });
-  ctx.anchors.wardrobe = { pos: new THREE.Vector3(3.5, F, WZC), heading: -PI / 2 };
+  ctx.anchors.wardrobe = {
+    pos: new THREE.Vector3(3.5, F, WZC),
+    heading: -PI / 2,
+  };
   // on top of the wardrobe: a cardboard box and a rolled sleeping bag
-  bx(I, PAPER, 0.42, 0.26, 0.5, 2.36, F + WH + 0.13, 3.38, V(0xa98a5c), { ry: 0.06, bevel: 0.004 });
-  bx(I, PAPER, 0.05, 0.002, 0.5, 2.36, F + WH + 0.261, 3.38, 0xc9b88a, { ry: 0.06, bevel: 0 });
+  bx(I, PAPER, 0.42, 0.26, 0.5, 2.36, F + WH + 0.13, 3.38, V(0xa98a5c), {
+    ry: 0.06,
+    bevel: 0.004,
+  });
+  bx(I, PAPER, 0.05, 0.002, 0.5, 2.36, F + WH + 0.261, 3.38, 0xc9b88a, {
+    ry: 0.06,
+    bevel: 0,
+  });
   add(
     I,
     COT,
@@ -2318,22 +2838,47 @@ export function build(ctx) {
     KZ = 2.435,
     KT = F + 0.75,
     KC = 0x9a7d58;
-  bx(I, WD, 0.56, 0.028, 1.08, KX, KT - 0.014, KZ, V(KC), { bevel: 0.006, grain: 2 });
+  bx(I, WD, 0.56, 0.028, 1.08, KX, KT - 0.014, KZ, V(KC), {
+    bevel: 0.006,
+    grain: 2,
+  });
   for (const sx of [-1, 1])
     for (const sz of [-1, 1])
-      bx(I, WD, 0.05, 0.722, 0.05, KX + sx * 0.235, F + 0.361, KZ + sz * 0.5, V(KC), {
-        grain: 1,
-        bevel: 0.006,
-      });
+      bx(
+        I,
+        WD,
+        0.05,
+        0.722,
+        0.05,
+        KX + sx * 0.235,
+        F + 0.361,
+        KZ + sz * 0.5,
+        V(KC),
+        {
+          grain: 1,
+          bevel: 0.006,
+        },
+      );
   for (const sx of [-1, 1])
-    bx(I, WD, 0.018, 0.09, 0.95, KX + sx * 0.24, KT - 0.075, KZ, V(KC), { grain: 2 });
-  for (const sz of [-1, 1]) bx(I, WD, 0.43, 0.09, 0.018, KX, KT - 0.075, KZ + sz * 0.505, V(KC));
+    bx(I, WD, 0.018, 0.09, 0.95, KX + sx * 0.24, KT - 0.075, KZ, V(KC), {
+      grain: 2,
+    });
+  for (const sz of [-1, 1])
+    bx(I, WD, 0.43, 0.09, 0.018, KX, KT - 0.075, KZ + sz * 0.505, V(KC));
   col.box(KX, F + 0.38, KZ, 0.56, 0.77, 1.08, { tag: 'furniture' });
   // spiral notebook, open, with a pen
   {
     const m4 = M(2.36, KT, 2.72, 0, PI / 2 + 0.08, 0);
-    I.box(PAPER, 0.3, 0.008, 0.205, mm(m4, M(0, 0.004, 0)), { color: 0xe9e3cf, bevel: 0.002 });
-    art(I, 'journal', new THREE.PlaneGeometry(0.296, 0.2), mm(m4, M(0, 0.0086, 0, -PI / 2, 0, 0)));
+    I.box(PAPER, 0.3, 0.008, 0.205, mm(m4, M(0, 0.004, 0)), {
+      color: 0xe9e3cf,
+      bevel: 0.002,
+    });
+    art(
+      I,
+      'journal',
+      new THREE.PlaneGeometry(0.296, 0.2),
+      mm(m4, M(0, 0.0086, 0, -PI / 2, 0, 0)),
+    );
     for (let i = 0; i < 16; i++)
       add(
         I,
@@ -2430,13 +2975,28 @@ export function build(ctx) {
       color: kit.rgb(0x9a9a98),
       bevel: 0.002,
     });
-    I.cyl(PL, 0.008, 0.008, 0.022, mm(m4, M(-0.03, 0.04, 0.022, 0, 0, PI / 2)), {
-      color: kit.rgb(0x15171a),
-      seg: 8,
-    });
+    I.cyl(
+      PL,
+      0.008,
+      0.008,
+      0.022,
+      mm(m4, M(-0.03, 0.04, 0.022, 0, 0, PI / 2)),
+      {
+        color: kit.rgb(0x15171a),
+        seg: 8,
+      },
+    );
   }
-  cy(I, STL, 0.003, 0.003, 0.11, 2.2, KT + 0.004, 2.36, 0xb9b6ac, { rx: PI / 2, ry: 0.7, seg: 5 });
-  cy(I, PL, 0.011, 0.009, 0.08, 2.17, KT + 0.011, 2.44, 0xd9a23a, { rx: PI / 2, ry: 0.7, seg: 8 });
+  cy(I, STL, 0.003, 0.003, 0.11, 2.2, KT + 0.004, 2.36, 0xb9b6ac, {
+    rx: PI / 2,
+    ry: 0.7,
+    seg: 5,
+  });
+  cy(I, PL, 0.011, 0.009, 0.08, 2.17, KT + 0.011, 2.44, 0xd9a23a, {
+    rx: PI / 2,
+    ry: 0.7,
+    seg: 8,
+  });
   cy(I, PL, 0.035, 0.035, 0.03, 2.5, KT + 0.015, 2.15, 0x3a8a5a, { seg: 14 });
   cy(I, PL, 0.043, 0.043, 0.003, 2.5, KT + 0.0015, 2.15, 0x1a1a1c, { seg: 14 });
   cy(I, PL, 0.043, 0.043, 0.003, 2.5, KT + 0.03, 2.15, 0x1a1a1c, { seg: 14 });
@@ -2446,7 +3006,14 @@ export function build(ctx) {
       0.215,
       0.0016,
       0.28,
-      M(2.24 + i * 0.012, KT + 0.001 + i * 0.0018, 2.83 + i * 0.008, 0, 0.2 + i * 0.13, 0),
+      M(
+        2.24 + i * 0.012,
+        KT + 0.001 + i * 0.0018,
+        2.83 + i * 0.008,
+        0,
+        0.2 + i * 0.13,
+        0,
+      ),
       { color: V(0xe9e5d8, 0.03) },
     );
   art(
@@ -2455,7 +3022,9 @@ export function build(ctx) {
     new THREE.PlaneGeometry(0.2, 0.25),
     M(2.264, KT + 0.0066, 2.846, -PI / 2, 0, 0.46 - PI / 2),
   );
-  cy(I, STL, 0.027, 0.027, 0.125, 2.15, KT + 0.0625, 2.6, 0x2a9a8a, { seg: 14 });
+  cy(I, STL, 0.027, 0.027, 0.125, 2.15, KT + 0.0625, 2.6, 0x2a9a8a, {
+    seg: 14,
+  });
   cy(I, STL, 0.024, 0.024, 0.004, 2.15, KT + 0.127, 2.6, 0xc9c6bc, { seg: 12 });
   // chair with a towel over the back
   {
@@ -2478,7 +3047,8 @@ export function build(ctx) {
         );
     bx(I, WD, 0.42, 0.022, 0.42, CXc, F + 0.45, CZc, V(c0), { bevel: 0.008 });
     for (const y of [0.2, 0.32])
-      for (const sz of [-1, 1]) bx(I, WD, 0.36, 0.02, 0.018, CXc, F + y, CZc + sz * 0.185, V(c0));
+      for (const sz of [-1, 1])
+        bx(I, WD, 0.36, 0.02, 0.018, CXc, F + y, CZc + sz * 0.185, V(c0));
     for (const y of [0.62, 0.84])
       bx(I, WD, 0.016, 0.07, 0.36, CXc + 0.2, F + y, CZc, V(c0), { grain: 2 });
     surf(
@@ -2535,8 +3105,24 @@ export function build(ctx) {
     ]) {
       const off = sg * (s[n] / 2 - 0.006);
       for (let i = 0; i < 5; i++) {
-        bar(n, a, b, off, -s[b] / 2 + 0.01 + (i * (s[b] - 0.02)) / 4, s[a], i % 4 ? 0.012 : 0.022);
-        bar(n, b, a, off, -s[a] / 2 + 0.01 + (i * (s[a] - 0.02)) / 4, s[b], i % 4 ? 0.012 : 0.022);
+        bar(
+          n,
+          a,
+          b,
+          off,
+          -s[b] / 2 + 0.01 + (i * (s[b] - 0.02)) / 4,
+          s[a],
+          i % 4 ? 0.012 : 0.022,
+        );
+        bar(
+          n,
+          b,
+          a,
+          off,
+          -s[a] / 2 + 0.01 + (i * (s[a] - 0.02)) / 4,
+          s[b],
+          i % 4 ? 0.012 : 0.022,
+        );
       }
     }
   };
@@ -2545,13 +3131,20 @@ export function build(ctx) {
     crC = [0xa8382e, 0x2a4f7a, 0x1c1c1e, 0x2f6f4a, 0xc9682a, 0x2a4f7a];
   for (let i = 0; i < 3; i++)
     for (let j = 0; j < 2; j++)
-      crate(CRX + i * 0.333, F + 0.14 + j * 0.281, CRZ, V(crC[i + j * 3], 0.08));
+      crate(
+        CRX + i * 0.333,
+        F + 0.14 + j * 0.281,
+        CRZ,
+        V(crC[i + j * 3], 0.08),
+      );
   {
     const cz = CRZ - 0.02,
       y0 = F + 0.014,
       y1 = F + 0.295;
     // paperbacks (one block with drawn spines + a few leaning ones)
-    I.box(PAPER, 0.2, 0.19, 0.13, M(CRX - 0.04, y0 + 0.095, cz + 0.03), { color: 0xd8d0b8 });
+    I.box(PAPER, 0.2, 0.19, 0.13, M(CRX - 0.04, y0 + 0.095, cz + 0.03), {
+      color: 0xd8d0b8,
+    });
     art(
       I,
       'spines',
@@ -2591,25 +3184,74 @@ export function build(ctx) {
       new THREE.PlaneGeometry(0.25, 0.25),
       M(CRX + 0.333, y1 + 0.127, cz - 0.108, 0, PI, 0),
     );
-    I.box(PAPER, 0.25, 0.25, 0.004, M(CRX + 0.333, y1 + 0.127, cz - 0.105, 0.0, 0, 0), {
-      color: 0xd8cfb8,
-    });
+    I.box(
+      PAPER,
+      0.25,
+      0.25,
+      0.004,
+      M(CRX + 0.333, y1 + 0.127, cz - 0.105, 0.0, 0, 0),
+      {
+        color: 0xd8cfb8,
+      },
+    );
     // tackle box, spray can, dive light
-    rbox(I, PL, 0.27, 0.14, 0.17, 0.015, M(CRX + 0.333, y0 + 0.07, cz), 0x3a6a4a);
-    bx(I, PL, 0.275, 0.012, 0.175, CRX + 0.333, y0 + 0.1, cz, 0x2a2a2c, { bevel: 0.004 });
-    bx(I, PL, 0.1, 0.014, 0.02, CRX + 0.333, y0 + 0.15, cz, 0x1a1a1c, { bevel: 0.005 });
-    for (const s of [-1, 1])
-      bx(I, STL, 0.025, 0.03, 0.006, CRX + 0.333 + s * 0.08, y0 + 0.095, cz - 0.087, 0xb9b6ac, {
-        bevel: 0.002,
-      });
-    // folded hoodie, sneakers
-    rbox(I, COT, 0.27, 0.11, 0.27, 0.04, M(CRX + 0.666, y0 + 0.055, cz + 0.01), 0x8a8f96, {
-      nb: 2,
-      ni: 2,
-      def: (q) => [q[0], q[1] + 0.01 * Math.sin(q[0] * 20) * (q[1] > 0 ? 1 : 0), q[2]],
+    rbox(
+      I,
+      PL,
+      0.27,
+      0.14,
+      0.17,
+      0.015,
+      M(CRX + 0.333, y0 + 0.07, cz),
+      0x3a6a4a,
+    );
+    bx(I, PL, 0.275, 0.012, 0.175, CRX + 0.333, y0 + 0.1, cz, 0x2a2a2c, {
+      bevel: 0.004,
     });
-    cy(I, PL, 0.03, 0.03, 0.17, CRX + 0.72, y0 + 0.2, cz + 0.02, 0x2a4f7a, { seg: 12 });
-    cy(I, PL, 0.012, 0.012, 0.03, CRX + 0.72, y0 + 0.3, cz + 0.02, 0xc0392b, { seg: 8 });
+    bx(I, PL, 0.1, 0.014, 0.02, CRX + 0.333, y0 + 0.15, cz, 0x1a1a1c, {
+      bevel: 0.005,
+    });
+    for (const s of [-1, 1])
+      bx(
+        I,
+        STL,
+        0.025,
+        0.03,
+        0.006,
+        CRX + 0.333 + s * 0.08,
+        y0 + 0.095,
+        cz - 0.087,
+        0xb9b6ac,
+        {
+          bevel: 0.002,
+        },
+      );
+    // folded hoodie, sneakers
+    rbox(
+      I,
+      COT,
+      0.27,
+      0.11,
+      0.27,
+      0.04,
+      M(CRX + 0.666, y0 + 0.055, cz + 0.01),
+      0x8a8f96,
+      {
+        nb: 2,
+        ni: 2,
+        def: (q) => [
+          q[0],
+          q[1] + 0.01 * Math.sin(q[0] * 20) * (q[1] > 0 ? 1 : 0),
+          q[2],
+        ],
+      },
+    );
+    cy(I, PL, 0.03, 0.03, 0.17, CRX + 0.72, y0 + 0.2, cz + 0.02, 0x2a4f7a, {
+      seg: 12,
+    });
+    cy(I, PL, 0.012, 0.012, 0.03, CRX + 0.72, y0 + 0.3, cz + 0.02, 0xc0392b, {
+      seg: 8,
+    });
     const sh2 = (x, ry) => {
       const m4 = M(x, y1, cz - 0.01, 0, ry, 0);
       I.geo(RUB, rboxG(0.1, 0.03, 0.28, 0.014), mm(m4, M(0, 0.015, 0)), {
@@ -2621,7 +3263,8 @@ export function build(ctx) {
         blobG(
           (d) => [
             d[0] * 0.048,
-            Math.max(-0.2, d[1]) * 0.055 * (1 + 0.5 * Math.max(0, d[2])) + 0.015,
+            Math.max(-0.2, d[1]) * 0.055 * (1 + 0.5 * Math.max(0, d[2])) +
+              0.015,
             d[2] * 0.135,
           ],
           10,
@@ -2648,7 +3291,11 @@ export function build(ctx) {
     add(
       I,
       COT,
-      blobG((d) => [d[0] * 0.1, Math.max(-0.3, d[1]) * 0.06, d[2] * 0.09], 10, 7),
+      blobG(
+        (d) => [d[0] * 0.1, Math.max(-0.3, d[1]) * 0.06, d[2] * 0.09],
+        10,
+        7,
+      ),
       M(CRX + 0.7, y1 + 0.03, cz + 0.08),
       0x2c5a6a,
       0.3,
@@ -2662,9 +3309,15 @@ export function build(ctx) {
     BFY = F + 0.562 + 0.265,
     fanC = 0xe2ddcf;
   for (const s of [-1, 1]) {
-    bx(I, PL, 0.53, 0.03, 0.12, BFX, BFY + s * 0.25, BFZ, fanC, { bevel: 0.01 });
-    bx(I, PL, 0.03, 0.47, 0.12, BFX + s * 0.25, BFY, BFZ, fanC, { bevel: 0.01 });
-    bx(I, PL, 0.06, 0.012, 0.15, BFX + s * 0.2, BFY - 0.262, BFZ, 0x2a2a2c, { bevel: 0.004 });
+    bx(I, PL, 0.53, 0.03, 0.12, BFX, BFY + s * 0.25, BFZ, fanC, {
+      bevel: 0.01,
+    });
+    bx(I, PL, 0.03, 0.47, 0.12, BFX + s * 0.25, BFY, BFZ, fanC, {
+      bevel: 0.01,
+    });
+    bx(I, PL, 0.06, 0.012, 0.15, BFX + s * 0.2, BFY - 0.262, BFZ, 0x2a2a2c, {
+      bevel: 0.004,
+    });
   }
   for (const dz of [-0.052, 0.052]) {
     for (let i = 0; i < 18; i++) {
@@ -2674,7 +3327,14 @@ export function build(ctx) {
         0.2,
         0.004,
         0.004,
-        M(BFX + Math.cos(a) * 0.135, BFY + Math.sin(a) * 0.135, BFZ + dz, 0, 0, a),
+        M(
+          BFX + Math.cos(a) * 0.135,
+          BFY + Math.sin(a) * 0.135,
+          BFZ + dz,
+          0,
+          0,
+          a,
+        ),
         { color: kit.rgb(0xc9c6bc) },
       );
     }
@@ -2688,9 +3348,14 @@ export function build(ctx) {
         1,
         0.02,
       );
-    cy(I, PL, 0.045, 0.045, 0.006, BFX, BFY, BFZ + dz * 1.05, 0xd8d3c5, { rx: PI / 2, seg: 16 });
+    cy(I, PL, 0.045, 0.045, 0.006, BFX, BFY, BFZ + dz * 1.05, 0xd8d3c5, {
+      rx: PI / 2,
+      seg: 16,
+    });
   }
-  cy(I, PL, 0.016, 0.016, 0.018, BFX + 0.2, BFY + 0.272, BFZ, 0x2a2a2c, { seg: 10 });
+  cy(I, PL, 0.016, 0.016, 0.018, BFX + 0.2, BFY + 0.272, BFZ, 0x2a2a2c, {
+    seg: 10,
+  });
   I.tube(
     PL,
     [
@@ -2704,7 +3369,9 @@ export function build(ctx) {
     { color: 0xd8d3c5, seg: 5 },
   );
   bx(I, PLG, 0.07, 0.115, 0.006, 5.22, F + 0.3, Z1 - 0.003, 0xe6e1d2);
-  bx(I, PLG, 0.028, 0.028, 0.02, 5.22, F + 0.28, Z1 - 0.014, 0xd8d3c5, { bevel: 0.005 });
+  bx(I, PLG, 0.028, 0.028, 0.02, 5.22, F + 0.28, Z1 - 0.014, 0xd8d3c5, {
+    bevel: 0.005,
+  });
   const bfan = new THREE.Group();
   bfan.name = 'boxfan_blades';
   bfan.position.set(BFX, BFY, BFZ);
@@ -2715,13 +3382,20 @@ export function build(ctx) {
       bt.geo(
         PL,
         rboxG(0.2, 0.004, 0.1, 0.002, {
-          def: (q) => [q[0], q[1] + q[2] * 0.3 * (0.5 + q[0] * 2), q[2] * (0.75 + q[0] * 2.2)],
+          def: (q) => [
+            q[0],
+            q[1] + q[2] * 0.3 * (0.5 + q[0] * 2),
+            q[2] * (0.75 + q[0] * 2.2),
+          ],
         }),
         mm(M(0, 0, 0, PI / 2, 0, 0), M(0, 0, 0, 0, a, 0), M(0.125, 0, 0)),
         { color: kit.rgb(0x9fb4c0) },
       );
     }
-    bt.cyl(PL, 0.04, 0.04, 0.05, M(0, 0, 0, PI / 2, 0, 0), { color: kit.rgb(0x8fa4b0), seg: 12 });
+    bt.cyl(PL, 0.04, 0.04, 0.05, M(0, 0, 0, PI / 2, 0, 0), {
+      color: kit.rgb(0x8fa4b0),
+      seg: 12,
+    });
     bt.build(bfan);
     ctx.groups.dyn.add(bfan);
   }
@@ -2795,9 +3469,16 @@ export function build(ctx) {
       grain: 1,
     });
     for (let i = 0; i < 12; i++)
-      I.box(STL, 0.05, 0.0015, 0.002, mm(G0, M(0, 0.44 + i * 0.037 * (1 - i * 0.02), 0.1065)), {
-        color: kit.rgb(0xc9c6bc),
-      });
+      I.box(
+        STL,
+        0.05,
+        0.0015,
+        0.002,
+        mm(G0, M(0, 0.44 + i * 0.037 * (1 - i * 0.02), 0.1065)),
+        {
+          color: kit.rgb(0xc9c6bc),
+        },
+      );
     I.box(WD, 0.075, 0.16, 0.016, mm(G0, M(0, 0.965, 0.078, -0.2, 0, 0)), {
       color: kit.rgb(0x6a4424),
       bevel: 0.006,
@@ -2805,15 +3486,30 @@ export function build(ctx) {
     });
     for (let i = 0; i < 6; i++) {
       const x = -0.02 + i * 0.008;
-      I.geo(STL, new THREE.CylinderGeometry(0.0007, 0.0007, 0.75, 3), mm(G0, M(x, 0.515, 0.1085)), {
-        color: kit.rgb(0xd8d4c4),
-      });
+      I.geo(
+        STL,
+        new THREE.CylinderGeometry(0.0007, 0.0007, 0.75, 3),
+        mm(G0, M(x, 0.515, 0.1085)),
+        {
+          color: kit.rgb(0xd8d4c4),
+        },
+      );
       I.cyl(
         STL,
         0.006,
         0.006,
         0.02,
-        mm(G0, M((i < 3 ? -1 : 1) * 0.046, 0.92 + (i % 3) * 0.04, 0.07, 0, 0, PI / 2)),
+        mm(
+          G0,
+          M(
+            (i < 3 ? -1 : 1) * 0.046,
+            0.92 + (i % 3) * 0.04,
+            0.07,
+            0,
+            0,
+            PI / 2,
+          ),
+        ),
         { color: kit.rgb(0xb9b6ac), seg: 6 },
       );
     }
@@ -2830,7 +3526,8 @@ export function build(ctx) {
             e = 0.6;
           return [
             sg(d[0]) * Math.pow(Math.abs(d[0]), e) * 0.36,
-            Math.max(-0.55, d[1]) * 0.17 * (1 + 0.15 * vn(d[0] * 3, d[2] * 3)) + 0.09,
+            Math.max(-0.55, d[1]) * 0.17 * (1 + 0.15 * vn(d[0] * 3, d[2] * 3)) +
+              0.09,
             sg(d[2]) * Math.pow(Math.abs(d[2]), e) * 0.19,
           ];
         },
@@ -2919,7 +3616,14 @@ export function build(ctx) {
         0.035,
         0.09,
         0.012,
-        M(5.45 + i * 0.1, F + 0.02, 3.56 + Math.sin(i * 1.3) * 0.03, 0, 0.3 + i * 0.15, 0),
+        M(
+          5.45 + i * 0.1,
+          F + 0.02,
+          3.56 + Math.sin(i * 1.3) * 0.03,
+          0,
+          0.3 + i * 0.15,
+          0,
+        ),
         0x55585c,
       );
     I.tube(
@@ -2996,7 +3700,10 @@ export function build(ctx) {
       0.1,
       0.02,
     );
-    cy(I, STL, 0.003, 0.003, 0.03, 5.78, F + 1.945, Z1 - 0.014, 0x8a8a86, { rx: PI / 2, seg: 5 });
+    cy(I, STL, 0.003, 0.003, 0.03, 5.78, F + 1.945, Z1 - 0.014, 0x8a8a86, {
+      rx: PI / 2,
+      seg: 5,
+    });
   }
 
   // ---------- laundry: overflowing basket, clothes on the floor ----------
@@ -3030,7 +3737,9 @@ export function build(ctx) {
         1.5,
         0.04,
       );
-    const lc = [0x8f9aa0, 0xd8d2c4, 0x2c5a6a, 0xb04a3a, 0x33404f, 0xd9b23a, 0x6f9a6a];
+    const lc = [
+      0x8f9aa0, 0xd8d2c4, 0x2c5a6a, 0xb04a3a, 0x33404f, 0xd9b23a, 0x6f9a6a,
+    ];
     for (let i = 0; i < 7; i++) {
       const a = i * 2.3;
       blob(
@@ -3060,7 +3769,10 @@ export function build(ctx) {
         const d = v * 0.5,
           w = (u - 0.5) * 0.13;
         return [
-          LX - 0.2 - (d < 0.1 ? d : 0.1 + (d - 0.1) * 0.25) - 0.01 * Math.sin(u * 6),
+          LX -
+            0.2 -
+            (d < 0.1 ? d : 0.1 + (d - 0.1) * 0.25) -
+            0.01 * Math.sin(u * 6),
           F + 0.6 - (d < 0.1 ? d * d * 2 : 0.02 + (d - 0.1) * 0.95),
           LZ + 0.05 + w + 0.015 * Math.sin(d * 20),
           d,
@@ -3184,7 +3896,9 @@ export function build(ctx) {
     range: 8,
     on: false,
   });
-  bx(I, PLG, 0.072, 0.118, 0.007, 3.68, F + 1.2, Z0 + 0.0035, 0xe9e4d6, { bevel: 0.003 });
+  bx(I, PLG, 0.072, 0.118, 0.007, 3.68, F + 1.2, Z0 + 0.0035, 0xe9e4d6, {
+    bevel: 0.003,
+  });
   bx(I, PLG, 0.011, 0.024, 0.014, 3.68, F + 1.205, Z0 + 0.009, 0xf4f1e8, {
     rx: 0.35,
     bevel: 0.003,

@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { FRAME_NOISE, RENDER_R2, IGN_R2_GLSL } from '../render/frameNoise.js';
 import { hexToRgb01 } from './rand.js';
+import { createBlobShadowMaterial } from '../render/blobShadow.js';
 
 export const POSE = {
   stand: 0,
@@ -38,7 +39,14 @@ export const POSE = {
   lieFront: 27,
   argue: 28,
   fish: 29,
+  // Nov 20 conversation poses (the far people tier, src/npc/people/farCrowd.js, plays them; the mannequin body here
+  // shows its nearest own pose: OWN_POSE)
+  talk2: 30,
+  listen: 31,
+  laugh: 32,
+  look: 33,
 };
+const OWN_POSE = { 30: 6, 31: 0, 32: 6, 33: 0 };
 const REF_H = 1.75;
 // joints of the reference body (meters, T-shirt mannequin 1.75 m tall, facing +Z, left side is +X)
 const J = {
@@ -69,14 +77,24 @@ function buildBody() {
     return pos.length / 3 - 1;
   };
   // tapered tube along Y from y0 (top) to y1 (bottom) centered at (cx, cz), elliptical section rx/rz per ring
-  function tube(part, region, rings, radial, lenOf, piece = 0, capTop = true, capBot = true) {
+  function tube(
+    part,
+    region,
+    rings,
+    radial,
+    lenOf,
+    piece = 0,
+    capTop = true,
+    capBot = true,
+  ) {
     const base = pos.length / 3;
     for (let i = 0; i < rings.length; i++) {
       const [cx, y, cz, rx, rz] = rings[i];
       const prev = rings[Math.max(0, i - 1)],
         next = rings[Math.min(rings.length - 1, i + 1)];
       const slope =
-        ((next[3] + next[4] - (prev[3] + prev[4])) * 0.5) / (next[1] - prev[1] || -1e-3);
+        ((next[3] + next[4] - (prev[3] + prev[4])) * 0.5) /
+        (next[1] - prev[1] || -1e-3);
       for (let k = 0; k < radial; k++) {
         const a = (k / radial) * Math.PI * 2,
           c = Math.cos(a),
@@ -186,7 +204,11 @@ function buildBody() {
     ];
     for (const n of F) {
       const u = [n[1], n[2], n[0]],
-        w = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]];
+        w = [
+          n[1] * u[2] - n[2] * u[1],
+          n[2] * u[0] - n[0] * u[2],
+          n[0] * u[1] - n[1] * u[0],
+        ];
       const q = [];
       for (const [a, b] of [
         [-1, -1],
@@ -264,9 +286,51 @@ function buildBody() {
   ellipsoid(2, 0, 0, J.headY, 0.012, 0.084, 0.115, 0.1, 9, 6, 0);
   box(2, 0, 0, J.headY - 0.012, 0.108, 0.026, 0.04, 0.03, 0); // nose
   // hair pieces (piece = 10 + style): 1 short, 2 bob, 3 long, 4 ponytail / bun, 5 afro, 6 receding
-  ellipsoid(2, 4, 0, J.headY + 0.012, -0.004, 0.088, 0.112, 0.105, 10, 5, 11, 0, Math.PI * 0.55);
-  ellipsoid(2, 4, 0, J.headY - 0.005, -0.012, 0.1, 0.125, 0.112, 10, 6, 12, 0, Math.PI * 0.74);
-  ellipsoid(2, 4, 0, J.headY + 0.01, -0.006, 0.09, 0.114, 0.106, 10, 5, 13, 0, Math.PI * 0.56);
+  ellipsoid(
+    2,
+    4,
+    0,
+    J.headY + 0.012,
+    -0.004,
+    0.088,
+    0.112,
+    0.105,
+    10,
+    5,
+    11,
+    0,
+    Math.PI * 0.55,
+  );
+  ellipsoid(
+    2,
+    4,
+    0,
+    J.headY - 0.005,
+    -0.012,
+    0.1,
+    0.125,
+    0.112,
+    10,
+    6,
+    12,
+    0,
+    Math.PI * 0.74,
+  );
+  ellipsoid(
+    2,
+    4,
+    0,
+    J.headY + 0.01,
+    -0.006,
+    0.09,
+    0.114,
+    0.106,
+    10,
+    5,
+    13,
+    0,
+    Math.PI * 0.56,
+  );
   tube(
     2,
     4,
@@ -281,7 +345,21 @@ function buildBody() {
     true,
     true,
   );
-  ellipsoid(2, 4, 0, J.headY + 0.012, -0.004, 0.088, 0.112, 0.104, 10, 5, 14, 0, Math.PI * 0.55);
+  ellipsoid(
+    2,
+    4,
+    0,
+    J.headY + 0.012,
+    -0.004,
+    0.088,
+    0.112,
+    0.104,
+    10,
+    5,
+    14,
+    0,
+    Math.PI * 0.55,
+  );
   ellipsoid(2, 4, 0, J.headY + 0.05, -0.13, 0.045, 0.045, 0.05, 7, 5, 14);
   tube(
     2,
@@ -296,7 +374,21 @@ function buildBody() {
     true,
     true,
   );
-  ellipsoid(2, 4, 0, J.headY + 0.035, -0.008, 0.125, 0.13, 0.13, 10, 6, 15, 0, Math.PI * 0.68);
+  ellipsoid(
+    2,
+    4,
+    0,
+    J.headY + 0.035,
+    -0.008,
+    0.125,
+    0.13,
+    0.13,
+    10,
+    6,
+    15,
+    0,
+    Math.PI * 0.68,
+  );
   ellipsoid(
     2,
     4,
@@ -313,9 +405,37 @@ function buildBody() {
     Math.PI * 0.6,
   );
   // hats (piece = 20 + hat): 1 cap, 2 wide brim, 3 hard hat, 4 beanie / wrap
-  ellipsoid(2, 5, 0, J.headY + 0.03, 0, 0.094, 0.1, 0.108, 10, 4, 21, 0, Math.PI * 0.5);
+  ellipsoid(
+    2,
+    5,
+    0,
+    J.headY + 0.03,
+    0,
+    0.094,
+    0.1,
+    0.108,
+    10,
+    4,
+    21,
+    0,
+    Math.PI * 0.5,
+  );
   box(2, 5, 0, J.headY + 0.034, 0.14, 0.15, 0.012, 0.1, 21);
-  ellipsoid(2, 5, 0, J.headY + 0.04, 0, 0.092, 0.095, 0.104, 10, 4, 22, 0, Math.PI * 0.5);
+  ellipsoid(
+    2,
+    5,
+    0,
+    J.headY + 0.04,
+    0,
+    0.092,
+    0.095,
+    0.104,
+    10,
+    4,
+    22,
+    0,
+    Math.PI * 0.5,
+  );
   tube(
     2,
     5,
@@ -329,7 +449,21 @@ function buildBody() {
     false,
     true,
   );
-  ellipsoid(2, 5, 0, J.headY + 0.035, 0, 0.105, 0.105, 0.118, 10, 4, 23, 0, Math.PI * 0.5);
+  ellipsoid(
+    2,
+    5,
+    0,
+    J.headY + 0.035,
+    0,
+    0.105,
+    0.105,
+    0.118,
+    10,
+    4,
+    23,
+    0,
+    Math.PI * 0.5,
+  );
   tube(
     2,
     5,
@@ -343,7 +477,21 @@ function buildBody() {
     false,
     true,
   );
-  ellipsoid(2, 5, 0, J.headY + 0.02, -0.004, 0.092, 0.118, 0.108, 10, 5, 24, 0, Math.PI * 0.52);
+  ellipsoid(
+    2,
+    5,
+    0,
+    J.headY + 0.02,
+    -0.004,
+    0.092,
+    0.118,
+    0.108,
+    10,
+    5,
+    24,
+    0,
+    Math.PI * 0.52,
+  );
   // arms: region 6 = sleeve-or-skin by len (0 shoulder .. 1 wrist); hands always skin
   for (const s of [1, -1]) {
     const up = s > 0 ? 3 : 5,
@@ -412,7 +560,21 @@ function buildBody() {
       true,
       false,
     );
-    ellipsoid(sh, 3, x, 0.03, 0.05, 0.05, 0.055, 0.135, 7, 4, 0, 0, Math.PI * 0.62);
+    ellipsoid(
+      sh,
+      3,
+      x,
+      0.03,
+      0.05,
+      0.05,
+      0.055,
+      0.135,
+      7,
+      4,
+      0,
+      0,
+      Math.PI * 0.62,
+    );
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -598,7 +760,10 @@ export function createCrowd(game, opts = {}) {
   ig.attributes.aInfo = geo.attributes.aInfo;
   ig.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6);
   const mk = (n, size) => {
-    const a = new THREE.InstancedBufferAttribute(new Float32Array(n * size), size);
+    const a = new THREE.InstancedBufferAttribute(
+      new Float32Array(n * size),
+      size,
+    );
     a.setUsage(THREE.DynamicDrawUsage);
     return a;
   };
@@ -639,17 +804,27 @@ export function createCrowd(game, opts = {}) {
     else
       sh.vertexShader = sh.vertexShader
         .replace('#include <begin_vertex>', '')
-        .replace('vec3 transformed = npcP;', 'npcPose();\nvec3 transformed = npcP;');
+        .replace(
+          'vec3 transformed = npcP;',
+          'npcPose();\nvec3 transformed = npcP;',
+        );
     if (!depthOnly)
       sh.fragmentShader = sh.fragmentShader
         .replace('#include <common>', '#include <common>\n' + FRAG_PARS)
-        .replace('#include <color_fragment>', '#include <color_fragment>\n' + FRAG_COLOR)
+        .replace(
+          '#include <color_fragment>',
+          '#include <color_fragment>\n' + FRAG_COLOR,
+        )
         .replace(
           '#include <clipping_planes_fragment>',
           '#include <clipping_planes_fragment>\n' + FRAG_DITHER,
         );
   };
-  const mat = new THREE.MeshStandardMaterial({ roughness: 0.82, metalness: 0, name: 'npcCrowd' });
+  const mat = new THREE.MeshStandardMaterial({
+    roughness: 0.82,
+    metalness: 0,
+    name: 'npcCrowd',
+  });
   mat.onBeforeCompile = (sh) => hook(sh, false);
   mat.customProgramCacheKey = () => 'npcCrowd2';
   const mesh = new THREE.InstancedMesh(ig, mat, MAX);
@@ -659,7 +834,9 @@ export function createCrowd(game, opts = {}) {
   mesh.receiveShadow = true;
   mesh.count = 0;
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-  const depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+  const depth = new THREE.MeshDepthMaterial({
+    depthPacking: THREE.RGBADepthPacking,
+  });
   depth.onBeforeCompile = (sh) => hook(sh, true);
   depth.customProgramCacheKey = () => 'npcCrowdDepth1';
   mesh.customDepthMaterial = depth;
@@ -668,27 +845,8 @@ export function createCrowd(game, opts = {}) {
   // soft contact shadows (one more draw call)
   const sg = new THREE.PlaneGeometry(1, 1);
   sg.rotateX(-Math.PI / 2);
-  const smat = new THREE.MeshBasicMaterial({
-    color: 0x000000,
-    transparent: true,
-    depthWrite: false,
-    opacity: 1,
-    polygonOffset: true,
-    polygonOffsetFactor: -2,
-    polygonOffsetUnits: -2,
-    name: 'npcCrowdBlob',
-  });
-  smat.onBeforeCompile = (sh) => {
-    sh.vertexShader =
-      'varying vec2 vBlobUv;\n' +
-      sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vBlobUv = uv;');
-    sh.fragmentShader =
-      'varying vec2 vBlobUv;\n' +
-      sh.fragmentShader.replace(
-        '#include <color_fragment>',
-        '#include <color_fragment>\n float bd = length(vBlobUv - 0.5) * 2.0; diffuseColor.a = 0.34 * (1.0 - smoothstep(0.25, 1.0, bd));',
-      );
-  };
+  // sun-cast capsule shadow (src/render/blobShadow.js; ?sunblob=0 = the round blob)
+  const smat = createBlobShadowMaterial(game, { name: 'npcCrowdBlob' });
   const blobs = new THREE.InstancedMesh(sg, smat, MAX);
   blobs.name = 'npc-crowd-blobs';
   blobs.frustumCulled = false;
@@ -711,7 +869,9 @@ export function createCrowd(game, opts = {}) {
     // [r,g,b] 0..1 sRGB or hex
     if (typeof rgb === 'number') return rgb & 0xffffff;
     return (
-      (Math.round(rgb[0] * 255) << 16) | (Math.round(rgb[1] * 255) << 8) | Math.round(rgb[2] * 255)
+      (Math.round(rgb[0] * 255) << 16) |
+      (Math.round(rgb[1] * 255) << 8) |
+      Math.round(rgb[2] * 255)
     );
   };
   const api = {
@@ -753,16 +913,35 @@ export function createCrowd(game, opts = {}) {
     setLook(i, L) {
       aColA.setXYZ(i, pack(L.skin), pack(L.top), pack(L.bottom));
       aColB.setXYZ(i, pack(L.hair), pack(L.shoes), pack(L.hat ?? 0x222222));
-      aShape.setXYZW(i, L.girth ?? 1, L.shoulders ?? 1, L.hips ?? 1, L.bust ?? 0);
-      aFlags.setXYZW(i, L.sleeve ?? 0.35, L.leg ?? 1, L.hairStyle ?? 1, L.hatKind ?? 0);
+      aShape.setXYZW(
+        i,
+        L.girth ?? 1,
+        L.shoulders ?? 1,
+        L.hips ?? 1,
+        L.bust ?? 0,
+      );
+      aFlags.setXYZW(
+        i,
+        L.sleeve ?? 0.35,
+        L.leg ?? 1,
+        L.hairStyle ?? 1,
+        L.hatKind ?? 0,
+      );
       dirty.look = true;
     },
     // phase(t) = t * cadence + offset. Pass phase = null to keep the running cycle (speed changes, walk <-> run).
     setPose(i, id, cadence = 1, phase = null, amp = 1) {
+      id = OWN_POSE[id] ?? id;
       const oi = aPose.getX(i),
         oc = aPose.getY(i),
         oo = aPose.getZ(i);
-      if (oi === id && oc === cadence && aPose.getW(i) === amp && phase === null) return;
+      if (
+        oi === id &&
+        oc === cadence &&
+        aPose.getW(i) === amp &&
+        phase === null
+      )
+        return;
       const t = uTime.value;
       const cur = phase === null ? t * oc + oo : phase;
       aPose.setXYZW(i, id, cadence, (cur % 6283.185307) - t * cadence, amp);
@@ -776,13 +955,18 @@ export function createCrowd(game, opts = {}) {
       _m.compose(
         _p.set(x, y + 0.03, z),
         _q,
-        _s.set(0.95 * blobScale, 1, 0.95 * blobScale * (blobScale > 1.2 ? 1.6 : 1)),
+        _s.set(
+          0.95 * blobScale,
+          1,
+          0.95 * blobScale * (blobScale > 1.2 ? 1.6 : 1),
+        ),
       );
       blobs.setMatrixAt(i, _m);
       dirty.mat = true;
     },
     update(dt) {
       uTime.value += dt;
+      smat.userData.updateSun?.();
       if (dirty.mat) {
         mesh.instanceMatrix.needsUpdate = true;
         blobs.instanceMatrix.needsUpdate = true;

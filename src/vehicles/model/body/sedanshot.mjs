@@ -29,10 +29,16 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 360 }, async (b) => {
   await b.sleep(12000);
   console.log('S', await b.eval(STAGE(false)));
   await b.sleep(1500);
-  console.log('SHOT', await b.screenshot(`${prefix}_brakes_off.jpg`, { quality: 88 }));
+  console.log(
+    'SHOT',
+    await b.screenshot(`${prefix}_brakes_off.jpg`, { quality: 88 }),
+  );
   console.log('S', await b.eval(STAGE(true)));
   await b.sleep(1500);
-  console.log('SHOT', await b.screenshot(`${prefix}_brakes_on.jpg`, { quality: 88 }));
+  console.log(
+    'SHOT',
+    await b.screenshot(`${prefix}_brakes_on.jpg`, { quality: 88 }),
+  );
   if (b.errors.length)
     console.log(
       'ERRORS',

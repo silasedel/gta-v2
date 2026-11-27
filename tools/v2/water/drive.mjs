@@ -15,7 +15,9 @@ for (let i = 0; i < a.length; i++)
     o[k] = a[i + 1] && !a[i + 1].startsWith('--') ? a[++i] : true;
   }
 const SCENES =
-  o.scene === 'all' || !o.scene ? ['airboat', 'speedboat', 'beach'] : String(o.scene).split(',');
+  o.scene === 'all' || !o.scene
+    ? ['airboat', 'speedboat', 'beach']
+    : String(o.scene).split(',');
 const TAG = o.tag || 'after',
   Q = o.q ?? 'boatphys=2&glades=1',
   SECS = +(o.secs || 8);
@@ -58,7 +60,10 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
     const shot = async () =>
       (R.shots = [
         ...(R.shots || []),
-        await b.screenshot(`${OUT}/${sc}_${TAG}_${n++}.jpg`, { format: 'jpeg', quality: 90 }),
+        await b.screenshot(`${OUT}/${sc}_${TAG}_${n++}.jpg`, {
+          format: 'jpeg',
+          quality: 90,
+        }),
       ]);
     if (sc === 'airboat') {
       const spot =
@@ -140,7 +145,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
             ),
           });
         }
-        await b.eval('(() => { game.gladesWater.group.visible = true; return 1; })()');
+        await b.eval(
+          '(() => { game.gladesWater.group.visible = true; return 1; })()',
+        );
         R.abGlades = ab;
       }
     } else if (sc === 'speedboat' || sc === 'beach') {
@@ -174,7 +181,11 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
       await b.eval('(() => { game.enterVehicle(window.__boat); return 1; })()');
       await b.sleep(1800);
       R.entered = await b.eval('game.player.state.vehicle === window.__boat');
-      await chase(sc === 'speedboat' ? 14 : 12, 3.6, sc === 'speedboat' ? 3 : 7);
+      await chase(
+        sc === 'speedboat' ? 14 : 12,
+        3.6,
+        sc === 'speedboat' ? 3 : 7,
+      );
       await b.key('KeyW', true);
       const N = sc === 'speedboat' ? SECS * 2 : 22;
       for (let i = 0; i < N; i++) {
@@ -203,8 +214,12 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
           await b.sleep(3000);
           ab.push({
             mode,
-            msPerStep: await b.eval('+(window.__bf.ms / Math.max(1, window.__bf.n)).toFixed(3)'),
-            boats: await b.eval('game.vehicles.boats.filter((x) => !x.frozen).length'),
+            msPerStep: await b.eval(
+              '+(window.__bf.ms / Math.max(1, window.__bf.n)).toFixed(3)',
+            ),
+            boats: await b.eval(
+              'game.vehicles.boats.filter((x) => !x.frozen).length',
+            ),
           });
         }
         await b.eval(
@@ -224,7 +239,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
     }
     {
       const f = R.samples.map((x) => x.fps).filter(Boolean);
-      R.fps = f.length ? +(f.reduce((a2, x) => a2 + x, 0) / f.length).toFixed(1) : null;
+      R.fps = f.length
+        ? +(f.reduce((a2, x) => a2 + x, 0) / f.length).toFixed(1)
+        : null;
       R.maxKmh = Math.max(0, ...R.samples.map((x) => x.kmh || 0));
     }
     if (sc === 'stand') {
@@ -321,7 +338,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
       }
       await b.key('KeyW', false);
       await shot();
-      await b.eval('(() => { game.exitVehicle(); game.cameraOverride = null; return 1; })()');
+      await b.eval(
+        '(() => { game.exitVehicle(); game.cameraOverride = null; return 1; })()',
+      );
       await b.sleep(1000);
       await b.eval(
         '(() => { try { game.vehicles.remove(window.__car); } catch (e) {} return 1; })()',
@@ -369,10 +388,17 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
       '(() => { game.cameraOverride = null; try { if (window.__boat && !game.player.state.inVehicle) game.vehicles.removeBoat(window.__boat); } catch (e) {} window.__boat = null; return 1; })()',
     );
   }
-  const fps = JSON.parse(await b.eval('JSON.stringify(window.__wr.fps.filter((f) => f))'));
-  rep.fpsAvg = fps.length ? +(fps.reduce((s, f) => s + f, 0) / fps.length).toFixed(1) : null;
+  const fps = JSON.parse(
+    await b.eval('JSON.stringify(window.__wr.fps.filter((f) => f))'),
+  );
+  rep.fpsAvg = fps.length
+    ? +(fps.reduce((s, f) => s + f, 0) / fps.length).toFixed(1)
+    : null;
   rep.errors = [...new Set(b.errors)].slice(0, 20);
 });
 fs.mkdirSync('docs/v2/reports', { recursive: true });
-fs.writeFileSync(`docs/v2/reports/water-drive-${TAG}.json`, JSON.stringify(rep, null, 1));
+fs.writeFileSync(
+  `docs/v2/reports/water-drive-${TAG}.json`,
+  JSON.stringify(rep, null, 1),
+);
 console.log(JSON.stringify(rep).slice(0, 6000));

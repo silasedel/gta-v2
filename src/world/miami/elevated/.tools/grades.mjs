@@ -24,4 +24,9 @@ console.log('bad grade samples', bad.length);
 const byC = {};
 for (const b of bad) (byC[b[0]] ||= []).push(b);
 for (const [k, l] of Object.entries(byC))
-  console.log(k, l.length, JSON.stringify(l[0]), JSON.stringify(l[l.length - 1]));
+  console.log(
+    k,
+    l.length,
+    JSON.stringify(l[0]),
+    JSON.stringify(l[l.length - 1]),
+  );

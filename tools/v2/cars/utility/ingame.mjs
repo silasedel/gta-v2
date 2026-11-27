@@ -17,8 +17,20 @@ const STOPS = [
     drive: 'bagcart1',
     shoot: ['bagcart1', 'golf1'],
   },
-  { id: 'nico', house: [0, 12], keys: ['atv1', 'utv2'], drive: 'atv1', shoot: ['atv1', 'utv2'] },
-  { id: 'base', at: [-4522, 6012], keys: ['utv1'], drive: 'utv1', shoot: ['utv1'] },
+  {
+    id: 'nico',
+    house: [0, 12],
+    keys: ['atv1', 'utv2'],
+    drive: 'atv1',
+    shoot: ['atv1', 'utv2'],
+  },
+  {
+    id: 'base',
+    at: [-4522, 6012],
+    keys: ['utv1'],
+    drive: 'utv1',
+    shoot: ['utv1'],
+  },
 ];
 
 // per spot vehicle: key, position, wheel bottom vs the ground under it (m), up vector y, frozen / sleeping

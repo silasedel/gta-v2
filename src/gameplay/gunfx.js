@@ -202,7 +202,10 @@ function decalAtlas() {
         rays.push([a, r]);
         g.beginPath();
         g.moveTo(Math.cos(a) * 10, Math.sin(a) * 10);
-        g.lineTo(Math.cos(a + rnd(-0.05, 0.05)) * r * 0.6, Math.sin(a) * r * 0.6);
+        g.lineTo(
+          Math.cos(a + rnd(-0.05, 0.05)) * r * 0.6,
+          Math.sin(a) * r * 0.6,
+        );
         g.lineTo(Math.cos(a) * r, Math.sin(a) * r);
         g.stroke();
       }
@@ -213,7 +216,10 @@ function decalAtlas() {
           if (r0 < rr || r1 < rr || Math.random() < 0.3) continue;
           g.beginPath();
           g.moveTo(Math.cos(a0) * rr, Math.sin(a0) * rr);
-          g.lineTo(Math.cos(a1) * (rr + rnd(-6, 6)), Math.sin(a1) * (rr + rnd(-6, 6)));
+          g.lineTo(
+            Math.cos(a1) * (rr + rnd(-6, 6)),
+            Math.sin(a1) * (rr + rnd(-6, 6)),
+          );
           g.stroke();
         }
       blob(24, 'rgba(240,248,252,0.9)');
@@ -285,7 +291,15 @@ function decalAtlas() {
           d = rnd(0, 36),
           r = rnd(18, 46);
         g.beginPath();
-        g.ellipse(Math.cos(a) * d, Math.sin(a) * d, r, r * rnd(0.55, 1), a, 0, 6.3);
+        g.ellipse(
+          Math.cos(a) * d,
+          Math.sin(a) * d,
+          r,
+          r * rnd(0.55, 1),
+          a,
+          0,
+          6.3,
+        );
         g.fill();
       }
       for (let i = 0; i < 46; i++) {
@@ -293,7 +307,15 @@ function decalAtlas() {
           d = rnd(40, 122);
         g.fillStyle = `rgba(${rnd(90, 130)},6,10,0.9)`;
         g.beginPath();
-        g.ellipse(Math.cos(a) * d, Math.sin(a) * d, rnd(1.5, 7), rnd(1.5, 4), a, 0, 6.3);
+        g.ellipse(
+          Math.cos(a) * d,
+          Math.sin(a) * d,
+          rnd(1.5, 7),
+          rnd(1.5, 4),
+          a,
+          0,
+          6.3,
+        );
         g.fill();
       }
     });
@@ -319,28 +341,142 @@ function decalAtlas() {
 
 const FLASH = {
   pistol: { front: 0.16, side: 0.18, tex: 'star5', light: 2.5, smoke: 1 },
-  revolver: { front: 0.26, side: 0.24, tex: 'star6', light: 4, gap: true, smoke: 2 },
+  revolver: {
+    front: 0.26,
+    side: 0.24,
+    tex: 'star6',
+    light: 4,
+    gap: true,
+    smoke: 2,
+  },
   rifle: { front: 0.22, side: 0.34, tex: 'star3', light: 3.2, smoke: 1 },
   shotgun: { front: 0.34, side: 0.42, tex: 'soft', light: 5, smoke: 3 },
   suppressed: { front: 0.04, side: 0.05, tex: 'soft', light: 0.25, smoke: 2 },
 };
 // what an impact throws out, per material: [chips, chipColor, dust, dustColor, sparks, size]
 const IMPACT = {
-  concrete: { chips: 7, col: 0xb9b5aa, dust: 5, dcol: 0xcfcabc, sparks: 1, size: 0.11 },
-  asphalt: { chips: 6, col: 0x3a3b3d, dust: 4, dcol: 0x6a6a6c, sparks: 1, size: 0.1 },
-  brick: { chips: 7, col: 0x9a5a44, dust: 5, dcol: 0xb98a78, sparks: 0, size: 0.11 },
-  stucco: { chips: 6, col: 0xd8cdb8, dust: 6, dcol: 0xe2d9c8, sparks: 0, size: 0.12 },
-  tile: { chips: 7, col: 0xe6e2d8, dust: 3, dcol: 0xdedbd2, sparks: 1, size: 0.1 },
-  metal: { chips: 2, col: 0x9da2a8, dust: 1, dcol: 0x8a8a8a, sparks: 9, size: 0.07 },
-  vehicle: { chips: 2, col: 0x8a8f96, dust: 1, dcol: 0x777777, sparks: 7, size: 0.07 },
-  wood: { chips: 8, col: 0xc9a06a, dust: 3, dcol: 0xb89a70, sparks: 0, size: 0.11, splinter: true },
-  drywall: { chips: 5, col: 0xe8e4da, dust: 6, dcol: 0xeeeae0, sparks: 0, size: 0.1 },
-  glass: { chips: 9, col: 0xd8f0f6, dust: 1, dcol: 0xe8f4f8, sparks: 0, size: 0.13, glass: true },
-  plastic: { chips: 4, col: 0xc9482f, dust: 1, dcol: 0x999999, sparks: 0, size: 0.07 },
-  rubber: { chips: 2, col: 0x151515, dust: 1, dcol: 0x333333, sparks: 0, size: 0.06 },
-  sand: { chips: 0, col: 0xd9c79a, dust: 9, dcol: 0xdccba0, sparks: 0, size: 0.14 },
-  dirt: { chips: 3, col: 0x5e4a33, dust: 7, dcol: 0x7a644a, sparks: 0, size: 0.13 },
-  grass: { chips: 4, col: 0x4c7430, dust: 5, dcol: 0x7a6a4a, sparks: 0, size: 0.12 },
+  concrete: {
+    chips: 7,
+    col: 0xb9b5aa,
+    dust: 5,
+    dcol: 0xcfcabc,
+    sparks: 1,
+    size: 0.11,
+  },
+  asphalt: {
+    chips: 6,
+    col: 0x3a3b3d,
+    dust: 4,
+    dcol: 0x6a6a6c,
+    sparks: 1,
+    size: 0.1,
+  },
+  brick: {
+    chips: 7,
+    col: 0x9a5a44,
+    dust: 5,
+    dcol: 0xb98a78,
+    sparks: 0,
+    size: 0.11,
+  },
+  stucco: {
+    chips: 6,
+    col: 0xd8cdb8,
+    dust: 6,
+    dcol: 0xe2d9c8,
+    sparks: 0,
+    size: 0.12,
+  },
+  tile: {
+    chips: 7,
+    col: 0xe6e2d8,
+    dust: 3,
+    dcol: 0xdedbd2,
+    sparks: 1,
+    size: 0.1,
+  },
+  metal: {
+    chips: 2,
+    col: 0x9da2a8,
+    dust: 1,
+    dcol: 0x8a8a8a,
+    sparks: 9,
+    size: 0.07,
+  },
+  vehicle: {
+    chips: 2,
+    col: 0x8a8f96,
+    dust: 1,
+    dcol: 0x777777,
+    sparks: 7,
+    size: 0.07,
+  },
+  wood: {
+    chips: 8,
+    col: 0xc9a06a,
+    dust: 3,
+    dcol: 0xb89a70,
+    sparks: 0,
+    size: 0.11,
+    splinter: true,
+  },
+  drywall: {
+    chips: 5,
+    col: 0xe8e4da,
+    dust: 6,
+    dcol: 0xeeeae0,
+    sparks: 0,
+    size: 0.1,
+  },
+  glass: {
+    chips: 9,
+    col: 0xd8f0f6,
+    dust: 1,
+    dcol: 0xe8f4f8,
+    sparks: 0,
+    size: 0.13,
+    glass: true,
+  },
+  plastic: {
+    chips: 4,
+    col: 0xc9482f,
+    dust: 1,
+    dcol: 0x999999,
+    sparks: 0,
+    size: 0.07,
+  },
+  rubber: {
+    chips: 2,
+    col: 0x151515,
+    dust: 1,
+    dcol: 0x333333,
+    sparks: 0,
+    size: 0.06,
+  },
+  sand: {
+    chips: 0,
+    col: 0xd9c79a,
+    dust: 9,
+    dcol: 0xdccba0,
+    sparks: 0,
+    size: 0.14,
+  },
+  dirt: {
+    chips: 3,
+    col: 0x5e4a33,
+    dust: 7,
+    dcol: 0x7a644a,
+    sparks: 0,
+    size: 0.13,
+  },
+  grass: {
+    chips: 4,
+    col: 0x4c7430,
+    dust: 5,
+    dcol: 0x7a6a4a,
+    sparks: 0,
+    size: 0.12,
+  },
   foliage: { chips: 4, col: 0x4c8a34, dust: 0, dcol: 0, sparks: 0, size: 0 },
   cloth: { chips: 0, col: 0, dust: 1, dcol: 0xbbbbbb, sparks: 0, size: 0 },
 };
@@ -382,10 +518,16 @@ export function createGunFX(game) {
     _c = new THREE.Color();
   const UP = new THREE.Vector3(0, 1, 0),
     ZV = new THREE.Vector3(0, 0, 1);
-  const QX90 = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2);
+  const QX90 = new THREE.Quaternion().setFromAxisAngle(
+    new THREE.Vector3(1, 0, 0),
+    Math.PI / 2,
+  );
   const dayLight = () => {
     const tod = game.timeOfDay ?? 12;
-    return Math.max(0.16, Math.min(1, Math.sin(((tod - 5.5) / 13) * Math.PI) * 1.4));
+    return Math.max(
+      0.16,
+      Math.min(1, Math.sin(((tod - 5.5) / 13) * Math.PI) * 1.4),
+    );
   };
 
   // ---------------- muzzle flash rig (re-parented onto whichever gun fires)
@@ -460,10 +602,20 @@ export function createGunFX(game) {
       'position',
       new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage),
     );
-    geo.setAttribute('aColor', new THREE.BufferAttribute(col, 4).setUsage(THREE.DynamicDrawUsage));
-    geo.setAttribute('aMisc', new THREE.BufferAttribute(misc, 2).setUsage(THREE.DynamicDrawUsage)); // size (m), atlas cell
+    geo.setAttribute(
+      'aColor',
+      new THREE.BufferAttribute(col, 4).setUsage(THREE.DynamicDrawUsage),
+    );
+    geo.setAttribute(
+      'aMisc',
+      new THREE.BufferAttribute(misc, 2).setUsage(THREE.DynamicDrawUsage),
+    ); // size (m), atlas cell
     const mat = new THREE.ShaderMaterial({
-      uniforms: { uScale: { value: 600 }, uMap: { value: atlas }, uLight: { value: 1 } },
+      uniforms: {
+        uScale: { value: 600 },
+        uMap: { value: atlas },
+        uLight: { value: 1 },
+      },
       transparent: true,
       depthWrite: false,
       blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
@@ -576,7 +728,10 @@ export function createGunFX(game) {
   const CH_N = 420;
   const chipGeo = new THREE.TetrahedronGeometry(1, 0);
   chipGeo.scale(1, 0.55, 0.8);
-  const chipMat = new THREE.MeshStandardMaterial({ roughness: 0.8, metalness: 0.05 });
+  const chipMat = new THREE.MeshStandardMaterial({
+    roughness: 0.8,
+    metalness: 0.05,
+  });
   const chips = new THREE.InstancedMesh(chipGeo, chipMat, CH_N);
   chips.frustumCulled = false;
   chips.castShadow = true;
@@ -649,7 +804,10 @@ export function createGunFX(game) {
         it.q.multiply(_q);
       } else if (it.life > 1) continue;
       const k = it.life < 1 ? it.life : 1;
-      chips.setMatrixAt(i, _m.compose(it.p, it.q, _v.copy(it.s).multiplyScalar(k)));
+      chips.setMatrixAt(
+        i,
+        _m.compose(it.p, it.q, _v.copy(it.s).multiplyScalar(k)),
+      );
     }
     if (n || chipsDirty) chips.instanceMatrix.needsUpdate = true;
     chipsDirty = n > 0;
@@ -696,12 +854,20 @@ export function createGunFX(game) {
   }
   let decNext = 0;
   function decal(kind, point, normal, size = 0.12, life = 60) {
+    // blood goes through game.gore (src/fx/gore.js): its own splat look, the Blood and gore setting, the decal cap
+    if (kind === 'blood' && game.gore) {
+      game.gore.splat(point, normal, size * 1.3, 'spatter');
+      return;
+    }
     const cell = DECAL_CELL[kind];
     if (cell == null) return;
     const i = decNext;
     decNext = (decNext + 1) % DC_N;
     const it = decItems[i];
-    const n = normal && normal.lengthSq() > 0.01 ? _v.copy(normal).normalize() : _v.set(0, 1, 0);
+    const n =
+      normal && normal.lengthSq() > 0.01
+        ? _v.copy(normal).normalize()
+        : _v.set(0, 1, 0);
     it.alive = true;
     it.p.copy(point).addScaledVector(n, 0.012 + (i % 7) * 0.0006);
     it.q.setFromUnitVectors(ZV, n);
@@ -826,9 +992,11 @@ export function createGunFX(game) {
       _bz.crossVectors(_bx, _by);
       const L = head - tail,
         wd = it.w * (1 + _v.distanceTo(cam) * 0.02);
-      _m.makeBasis(_bx.clone().multiplyScalar(L), _by.clone().multiplyScalar(wd), _bz).setPosition(
-        _v,
-      );
+      _m.makeBasis(
+        _bx.clone().multiplyScalar(L),
+        _by.clone().multiplyScalar(wd),
+        _bz,
+      ).setPosition(_v);
       tracerMesh.setMatrixAt(i, _m);
     }
     if (n || tickTracers.had) tracerMesh.instanceMatrix.needsUpdate = true;
@@ -837,7 +1005,11 @@ export function createGunFX(game) {
   }
 
   // ---------------- casings: land, bounce (with ring), then roll and settle; magazines dropped on reload
-  const brass = new THREE.MeshStandardMaterial({ color: 0xc9a14f, metalness: 1, roughness: 0.28 });
+  const brass = new THREE.MeshStandardMaterial({
+    color: 0xc9a14f,
+    metalness: 1,
+    roughness: 0.28,
+  });
   const lathe = (pts) =>
     new THREE.LatheGeometry(
       pts.map(([r, y]) => new THREE.Vector2(r, y)),
@@ -898,7 +1070,11 @@ export function createGunFX(game) {
     },
     shell: {
       geo: shellGeo,
-      mat: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45, metalness: 0.35 }),
+      mat: new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: 0.45,
+        metalness: 0.35,
+      }),
       n: 28,
       r: 0.0105,
       len: 0.066,
@@ -935,8 +1111,14 @@ export function createGunFX(game) {
     it.life = 22;
     it.bounces = 0;
     it.state = 0;
-    it.q.setFromEuler(_e.set(Math.random() * 6, Math.random() * 6, Math.random() * 6));
-    it.w.set((Math.random() - 0.5) * 40, (Math.random() - 0.5) * 30, (Math.random() - 0.5) * 40);
+    it.q.setFromEuler(
+      _e.set(Math.random() * 6, Math.random() * 6, Math.random() * 6),
+    );
+    it.w.set(
+      (Math.random() - 0.5) * 40,
+      (Math.random() - 0.5) * 30,
+      (Math.random() - 0.5) * 40,
+    );
     it.floor = groundAt(game, pos.x, pos.z, pos.y + 0.3);
     if (!(it.floor > -100)) it.floor = pos.y - 1.4;
     it.surface = null;
@@ -963,21 +1145,30 @@ export function createGunFX(game) {
           it.p.addScaledVector(it.v, dt);
           if (it.p.y < it.floor + c.r) {
             it.p.y = it.floor + c.r;
-            const soft = (it.surface ??= game.surfaceAt?.(it.p.x, it.p.z) || 'concrete'),
+            const soft = (it.surface ??=
+                game.surfaceAt?.(it.p.x, it.p.z) || 'concrete'),
               dead =
                 soft === 'sand' ||
                 soft === 'grass_short' ||
                 soft === 'grass_long' ||
                 soft === 'dirt' ||
                 soft === 'water';
-            if (soft === 'water' && it.floor < (game.city?.seaLevel ?? -0.12) - 0.3) {
+            if (
+              soft === 'water' &&
+              it.floor < (game.city?.seaLevel ?? -0.12) - 0.3
+            ) {
               it.alive = false;
               c.mesh.setMatrixAt(i, _m.makeScale(0, 0, 0));
               continue;
             }
             if (it.v.y < -0.5 && !dead && it.bounces < 3) {
               if (it.p.distanceToSquared(game.camera.position) < 500)
-                sfx(game, k === 'shell' ? 'shell_drop' : 'casing', it.p, 0.4 / (1 + it.bounces));
+                sfx(
+                  game,
+                  k === 'shell' ? 'shell_drop' : 'casing',
+                  it.p,
+                  0.4 / (1 + it.bounces),
+                );
               it.v.y = -it.v.y * rnd(0.3, 0.45);
               it.v.x = it.v.x * 0.6 + rnd(-0.25, 0.25);
               it.v.z = it.v.z * 0.6 + rnd(-0.25, 0.25);
@@ -987,10 +1178,12 @@ export function createGunFX(game) {
               // lay it on its side and let it roll
               it.state = dead ? 2 : 1;
               it.v.y = 0;
-              const yaw = Math.atan2(it.v.x, it.v.z) + Math.PI / 2 + rnd(-0.5, 0.5);
+              const yaw =
+                Math.atan2(it.v.x, it.v.z) + Math.PI / 2 + rnd(-0.5, 0.5);
               it.yaw = yaw;
               it.roll = 0;
-              it.rv = Math.min(0.9, Math.hypot(it.v.x, it.v.z)) * (dead ? 0 : 1);
+              it.rv =
+                Math.min(0.9, Math.hypot(it.v.x, it.v.z)) * (dead ? 0 : 1);
               it.rdx = Math.sin(yaw + Math.PI / 2);
               it.rdz = Math.cos(yaw + Math.PI / 2);
             }
@@ -1090,7 +1283,10 @@ export function createGunFX(game) {
     if (mat === 'water') return waterSplash(p, 0.5 + pw * 0.5);
     if (mat === 'flesh') return blood(p, i.dir, 0.6 + pw * 0.4);
     if (!I) return;
-    const floor = n.y > 0.5 ? p.y : groundAt(game, p.x + n.x * 0.3, p.z + n.z * 0.3, p.y + 0.2);
+    const floor =
+      n.y > 0.5
+        ? p.y
+        : groundAt(game, p.x + n.x * 0.3, p.z + n.z * 0.3, p.y + 0.2);
     if (M.decal && !i.dynamic)
       decal(
         M.decal,
@@ -1160,6 +1356,10 @@ export function createGunFX(game) {
         });
   }
   function blood(p, dir, amount = 1) {
+    if (game.gore) {
+      game.gore.spray(p, dir, amount);
+      return;
+    }
     const d = dir || UP;
     for (let k = 0; k < 6 * amount; k++)
       emit(0, p, {
@@ -1339,7 +1539,10 @@ export function createGunFX(game) {
     boomLight.position.set(pos.x, pos.y + 1.2, pos.z);
     boomLight.intensity = 900 * k;
     boomT = 0.3;
-    if (pos.y < (game.city?.seaLevel ?? -0.12) + 0.6 && game.surfaceAt?.(pos.x, pos.z) === 'water')
+    if (
+      pos.y < (game.city?.seaLevel ?? -0.12) + 0.6 &&
+      game.surfaceAt?.(pos.x, pos.z) === 'water'
+    )
       waterSplash(pos, 3.5);
   }
   // one frame of fire at a point (call every frame while it burns): flames + embers + smoke
@@ -1348,7 +1551,11 @@ export function createGunFX(game) {
     for (let i = 0; i < n; i++)
       emit(
         1,
-        _v.set(pos.x + rnd(-0.3, 0.3) * size, pos.y + rnd(0, 0.25), pos.z + rnd(-0.3, 0.3) * size),
+        _v.set(
+          pos.x + rnd(-0.3, 0.3) * size,
+          pos.y + rnd(0, 0.25),
+          pos.z + rnd(-0.3, 0.3) * size,
+        ),
         {
           vx: rnd(-0.3, 0.3),
           vy: rnd(1.2, 2.8) * Math.sqrt(size),
@@ -1366,7 +1573,11 @@ export function createGunFX(game) {
     if (Math.random() < dt * 22 * size)
       emit(
         0,
-        _v.set(pos.x + rnd(-0.3, 0.3) * size, pos.y + 0.9 * size, pos.z + rnd(-0.3, 0.3) * size),
+        _v.set(
+          pos.x + rnd(-0.3, 0.3) * size,
+          pos.y + 0.9 * size,
+          pos.z + rnd(-0.3, 0.3) * size,
+        ),
         {
           vx: rnd(-0.3, 0.3),
           vy: rnd(1.4, 2.6),

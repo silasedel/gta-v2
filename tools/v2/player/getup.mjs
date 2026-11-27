@@ -18,7 +18,10 @@ fs.mkdirSync(DIR, { recursive: true });
 const CASES = String(o.cases || 'fall,shove').split(',');
 const N = +(o.frames || 16);
 const lim = (p, ms) =>
-  Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+  Promise.race([
+    p,
+    new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms)),
+  ]);
 const rep = { set: SET, cases: {} };
 await withBrowser({ width: 960, height: 540, maxSeconds: 280 }, async (b) => {
   const ev = (e) => lim(b.eval(e), 60000);
@@ -58,7 +61,10 @@ await withBrowser({ width: 960, height: 540, maxSeconds: 280 }, async (b) => {
           `JSON.stringify({ ph: game.playerRagdoll?.phase || 'none', t: +game.clock.elapsed.toFixed(2) })`,
         ),
       );
-      const f = path.join(DIR, `${SET}_${cs}_${String(frames.length).padStart(2, '0')}.jpg`);
+      const f = path.join(
+        DIR,
+        `${SET}_${cs}_${String(frames.length).padStart(2, '0')}.jpg`,
+      );
       try {
         await lim(b.screenshot(f, { format: 'jpeg', quality: 80 }), 30000);
         frames.push(st);

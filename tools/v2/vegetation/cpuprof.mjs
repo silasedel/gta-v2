@@ -41,7 +41,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
   }
   const tot = [...self.values()].reduce((x, y) => x + y, 0);
   console.log('total ms', Math.round(tot));
-  for (const [k, v] of [...self.entries()].sort((x, y) => y[1] - x[1]).slice(0, 30))
+  for (const [k, v] of [...self.entries()]
+    .sort((x, y) => y[1] - x[1])
+    .slice(0, 30))
     console.log(v.toFixed(0).padStart(7), k.slice(0, 150));
   const fr = await b
     .eval(

@@ -35,15 +35,25 @@ const SPOTS = o.spots
         return [id, +x, +z];
       })
   : SPOTS0;
-const rep = { set: SET, q: o.q || '', when: new Date().toISOString(), spots: [] };
-await withBrowser({ width: 1280, height: 720, maxSeconds: +(o.max || 800) }, async (b) => {
-  await b.goto('http://127.0.0.1:5200/?mute' + (o.q || ''));
-  await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
-  if (!(await startGame(b))) console.log('WARN: title did not close');
-  await b.eval(
-    `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; game.timeOfDay = 12; window.__sp = [game.player.position.x, game.player.position.z]; return 1; })()`,
-  );
-  await b.eval(`(() => { window.__tele = async (x, z) => {
+const rep = {
+  set: SET,
+  q: o.q || '',
+  when: new Date().toISOString(),
+  spots: [],
+};
+await withBrowser(
+  { width: 1280, height: 720, maxSeconds: +(o.max || 800) },
+  async (b) => {
+    await b.goto('http://127.0.0.1:5200/?mute' + (o.q || ''));
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      480,
+    );
+    if (!(await startGame(b))) console.log('WARN: title did not close');
+    await b.eval(
+      `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; game.timeOfDay = 12; window.__sp = [game.player.position.x, game.player.position.z]; return 1; })()`,
+    );
+    await b.eval(`(() => { window.__tele = async (x, z) => {
       const G = game, st = G.city.streamer, T = G.THREE, R = G.RAPIER, W = G.world, P = G.player;
       G.teleport(x, undefined, z);
       const t0 = performance.now(); let ok = false;
@@ -73,31 +83,38 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: +(o.max || 800) }, asy
       const gy = G.city.groundHeightAt?.(P.position.x, P.position.z) ?? 0; const fell = P.position.y < gy - 2;
       return { hold: G.lastTeleportHold || null, fellDuring, minDy: +minDy.toFixed(2), ready: ok, waited, noNear, noCol, tilesMissingFromMap, farDrawnWithin70: farNear, heightMismatch: bad, gridPts: n, badPts, fell, py: +P.position.y.toFixed(1), gy: +gy.toFixed(1), miss: miss.slice(0, 6), pending: st.pending() };
     }; return 1; })()`);
-  for (let r = 0; r < +(o.rounds || 2); r++)
-    for (const [id, x, z] of SPOTS) {
-      await b.eval('(game.lastTeleportHold = null, 1)');
-      const res = JSON.parse(
-        await b.eval(
-          `window.__tele(${x ?? 'window.__sp[0]'}, ${z ?? 'window.__sp[1]'}).then(JSON.stringify)`,
-          60000,
-        ),
-      );
-      rep.spots.push({ id, round: r, ...res });
-      console.log(id.padEnd(9), JSON.stringify(res));
-    }
-  rep.badNames = JSON.parse(
-    await b.eval(
-      'JSON.stringify(Object.entries(window.__badNames || {}).sort((a, b) => b[1] - a[1]).slice(0, 30))',
-    ),
-  );
-  console.log('drawn-above-physics by object:');
-  for (const r of rep.badNames) console.log('   ', JSON.stringify(r));
-  rep.errors = [...new Set(b.errors)].filter((e) => !/favicon/.test(e)).slice(0, 10);
-  if (rep.errors.length) console.log('ERRORS', rep.errors.map((e) => e.slice(0, 200)).join('\n'));
-});
+    for (let r = 0; r < +(o.rounds || 2); r++)
+      for (const [id, x, z] of SPOTS) {
+        await b.eval('(game.lastTeleportHold = null, 1)');
+        const res = JSON.parse(
+          await b.eval(
+            `window.__tele(${x ?? 'window.__sp[0]'}, ${z ?? 'window.__sp[1]'}).then(JSON.stringify)`,
+            60000,
+          ),
+        );
+        rep.spots.push({ id, round: r, ...res });
+        console.log(id.padEnd(9), JSON.stringify(res));
+      }
+    rep.badNames = JSON.parse(
+      await b.eval(
+        'JSON.stringify(Object.entries(window.__badNames || {}).sort((a, b) => b[1] - a[1]).slice(0, 30))',
+      ),
+    );
+    console.log('drawn-above-physics by object:');
+    for (const r of rep.badNames) console.log('   ', JSON.stringify(r));
+    rep.errors = [...new Set(b.errors)]
+      .filter((e) => !/favicon/.test(e))
+      .slice(0, 10);
+    if (rep.errors.length)
+      console.log('ERRORS', rep.errors.map((e) => e.slice(0, 200)).join('\n'));
+  },
+);
 const S = rep.spots,
   sum = (k) =>
-    S.reduce((s2, x) => s2 + (typeof x[k] === 'boolean' ? (x[k] ? 1 : 0) : x[k] || 0), 0);
+    S.reduce(
+      (s2, x) => s2 + (typeof x[k] === 'boolean' ? (x[k] ? 1 : 0) : x[k] || 0),
+      0,
+    );
 rep.summary = {
   fellDuring: sum('fellDuring'),
   spots: S.length,
@@ -111,4 +128,7 @@ rep.summary = {
   avgWaitMs: Math.round(sum('waited') / Math.max(1, S.length)),
 };
 console.log('SUMMARY', JSON.stringify(rep.summary));
-fs.writeFileSync(`docs/v2/reports/r2-perf-${SET}.json`, JSON.stringify(rep, null, 1));
+fs.writeFileSync(
+  `docs/v2/reports/r2-perf-${SET}.json`,
+  JSON.stringify(rep, null, 1),
+);

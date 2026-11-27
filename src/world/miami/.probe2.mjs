@@ -16,7 +16,8 @@ globalThis.fetch = async (u) => {
   return {
     ok: true,
     json: async () => JSON.parse(b.toString('utf8')),
-    arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
+    arrayBuffer: async () =>
+      b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
   };
 };
 globalThis.document ??= {
@@ -76,7 +77,8 @@ const b = createTileBuilder({
   world,
   RAPIER,
   zoneAt: data.zoneAt,
-  nodeAt: (p) => nodeIdx.get(Math.round(p[0] * 2) + ',' + Math.round(p[1] * 2)) || null,
+  nodeAt: (p) =>
+    nodeIdx.get(Math.round(p[0] * 2) + ',' + Math.round(p[1] * 2)) || null,
   onSidewalk: (x, z) => Math.abs(data.groundHeightAt(x, z) - 0.15) < 0.02,
   groundAt: (x, z) => Math.max(0, data.groundHeightAt(x, z)),
   isWater: (x, z) => data.isWater(x, z),
@@ -108,7 +110,9 @@ for (const [tx, tz] of [
       Array.from(r.y)
         .map((v) => +v.toFixed(1))
         .join('/'),
-      pr.ys ? 'E ' + pr.ys[0].toFixed(2) + '..' + pr.ys[pr.ys.length - 1].toFixed(2) : 'ground',
+      pr.ys
+        ? 'E ' + pr.ys[0].toFixed(2) + '..' + pr.ys[pr.ys.length - 1].toFixed(2)
+        : 'ground',
     );
   }
 }

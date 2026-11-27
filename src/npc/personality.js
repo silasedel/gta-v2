@@ -212,7 +212,14 @@ export function pickPersona(zone, hour, rnd = Math.random) {
         : { friendly: 3, calm: 3, flirty: 2, busy: 1, rude: 1 };
       break;
     case 'beach':
-      w = { calm: 4, friendly: 4, flirty: 2, drunk: night ? 2 : 0.3, rude: 1, nervous: 0.5 };
+      w = {
+        calm: 4,
+        friendly: 4,
+        flirty: 2,
+        drunk: night ? 2 : 0.3,
+        rude: 1,
+        nervous: 0.5,
+      };
       break;
     case 'port':
     case 'industrial':

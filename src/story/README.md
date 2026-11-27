@@ -13,6 +13,7 @@ sting). The intro plot is in `docs/v2/plan/STORY_INTRO_SCRIPT.md`.
 | `markers.js`    | available-mission markers (lettered blip + ground ring) and the objective waypoint                                                                                         |
 | `ui.js`         | title banner, Mission Failed screen (Retry / Quit), subtitles, skip prompt, phone-call card                                                                                |
 | `props.js`      | `loadMissionProp(id)`: crates, `package_waterproof`, scuba gear, shipwreck, flares, `zip_tie`, rope, phone, briefcase, cash (`public/assets/models/mission/manifest.json`) |
+| `freeRoam.js`   | free roam gate, autosave policy, safehouses, the `loadout` slice, Continue, the next-story HUD card                                                                                                       |
 | `intro.js`      | the intro v2 mission ids (Mari, then Nico: 14), in play order                                                                                                                                 |
 | `missions/*.js` | one file per mission, registered automatically (files starting with `_` load only with `?storytest=1`)                                                                     |
 
@@ -90,6 +91,7 @@ Each step may have:
 - `trigger`: what finishes the step (below). A step with no trigger ends as soon as `enter` / `cutscene` are done.
 - `waypoint`: where the blip, GPS route and ground ring go. Default: the trigger's spot. `false` = none. A handle name
   (`'van'`) or a function follows a moving target.
+- `ringRadius`: the ground ring's radius (default 2.2 m, 1.2 m for interact / talk); smaller for a spot between walls.
 - `fail`: rules for this step, merged over the mission's `fail`.
 - `checkpoint`: `true` or `{ at, restore(ctx) }`. Reaching this step makes it the Retry point. `at` is where the player
   respawns; `restore` rebuilds what earlier steps made (the car he was driving), since a retry clears everything.
@@ -161,6 +163,16 @@ checkpoints with `restore`, and `auto(ctx)` step hooks for the end-to-end test (
 - **Skip** (`game.story.skipMission(id)`): exactly what a pass applies, without playing it, then the player goes to
   `end.at`. A finished mission is never skipped (or paid) twice.
 
+## Big moments (`moments.js`, Nov 21)
+
+Arriving somewhere never plays a cutscene (the arrival intros show a HUD name card). Only a few surprise beats are
+filmed, short and skippable: `playMoment(game, def, { cue, keepCue, once })` plays a cutscene definition with one of the
+score's moment cues (`yacht`, `loud`, `success` -> `game.score.MOMENTS`). In use: the yacht party join
+(`src/activities/yacht/yachtParty.v2.js`), a mission fail that is not a death or an arrest (`failBeat`, from the
+runner; `failBeat: false` on a mission turns it off), the casino job going loud and its getaway (`story3.casino`),
+Mari onto the rooftops (`intro2.escape`). `clearShot(game, look, pos)` pulls a camera in front of a wall between it and
+its subject. A cutscene with `fadeIn: false` still lifts a black it inherits (a mission that opens on it).
+
 ## Cutscenes
 
 ```js
@@ -184,6 +196,9 @@ await game.story.playCutscene({
   onEnd(cs, { skipped }) {},
 });
 ```
+
+A line stays on screen at least its reading time (15 characters a second, `readableMs` in cutscene.js) or until the next
+line replaces it: keep the gap to the next line at least `text.length / 15` seconds.
 
 Shot options: `dur`, `mm` / `fov` (`mm1` / `fov1` zoom), `from`, `to`, `ease` (`slider`, `inOut`, `out`, `in`, `linear`
 or a function), `focus`, `aperture`, `handheld` (0..1), `cut: 'dissolve'`.
@@ -214,9 +229,34 @@ get the real person instead of a stand-in from the street crowd. People ready fo
   checkpoint (`state.resume`), else the next intro mission starts (`game.story.stage()`).
 - Free Roam: `game.story.skipIntro()`: every intro mission skipped (their flags, money, items), `intro.done`, unlock
   `freeRoam`, at Nico's house.
-- Restart Story: `game.story.restartStory()`: every save slot erased, a new game at the house.
+- Continue (main menu, first item): loads the newest autosave or manual save exactly as it was
+  (`game.story.continueSave()`, `latestAutosave()`); greyed out when there is none. Never the exit snapshot.
+- Restart Story: `game.story.restartStory()`: every save slot erased, a new game at the house, and dev mode off.
 - Events: `mission:start`, `mission:step`, `mission:pass`, `mission:fail`, `mission:quit`, `mission:skip`,
-  `cutscene:start`, `cutscene:end`.
+  `cutscene:start`, `cutscene:end`, `story:freeRoam`, `story:restart`, `autosave:deferred`.
+
+## Free roam and autosave (`freeRoam.js`, Nov 21)
+
+- **Gate:** `game.story.roamLocked()` is true while the intro chain is being played (an intro mission running or
+  done, intro not finished). The pause map shows a "map opens" veil, the K job board refuses and activity sites do not
+  build. A game with no story progress at all (tests, a dev boot) is never locked. Unlocking (`intro2.home` passed, or
+  Free Roam) shows the "Free roam unlocked" card and routes the GPS once to the next story mission.
+- **Next story card:** above the minimap in free roam: the next mission's giver letter, title and distance
+  (`game.story.nextMarker()`: the story2 chain in order, else the nearest marker).
+- **Autosave policy:** every `game.save.save` goes through `freeRoam.js`. An autosave (mission passed, safehouse, the
+  3-minute timer in `src/systems/save.js`) is refused mid-mission, in a cutscene, while wanted, dead, busted or down
+  (`game.story.unsafeToSave()` names why) and written as soon as it is safe. The timer only runs in free roam.
+  **Dev mode:** while `game.dev.on`, nothing is saved at all (no autosave, manual save or exit snapshot), so saves only
+  ever hold real, non-dev state.
+- **Safehouses** (`game.story.safehouses()`): Nico's house, Mari's place above the dive shop, every property you own or
+  rent. Coming within 24 m autosaves there (once a minute per house).
+- **Saved state:** story (`story`), cash and bank (`money`), weapons, ammo, clips and attachments of the active
+  character (`loadout`, new), the other character (`characters`), owned and garaged cars (`property`), position
+  (`player`: always a safe spot, since saves only happen there), clock and weather (`core`), stats (`stats`).
+- **Desktop app:** save records are mirrored to `<userData>/saves/*.sav` (`desktop/app/saves.cjs`, preload
+  `window.southlineSaves`, `withDesktopFiles` in `src/systems/storage.js`); a reset browser profile gets them back.
+- Test: `tools/v2/story/freeroam_save.mjs` (menu, Free Roam, a mission passed while wanted, dev mode, safehouse,
+  reload, Continue, state compared).
 
 ## Testing
 

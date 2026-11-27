@@ -11,7 +11,8 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 1800 }, async (b) => {
   if (!(await startGame(b, 300))) throw new Error('game did not start');
   await b.sleep(5000);
   const ev = (s) => b.eval(s);
-  const shot = (n, clip) => b.screenshot(`${OUT}/${n}.jpg`, clip ? { clip } : {});
+  const shot = (n, clip) =>
+    b.screenshot(`${OUT}/${n}.jpg`, clip ? { clip } : {});
   const log = (...a) => console.log(...a);
   await ev(
     `(() => { localStorage.removeItem('southline.dev'); localStorage.removeItem('southline.dev.policeLock'); game.dev.setOn(false); game.timeExternal = true; game.timeOfDay = 13; return 1; })()`,
@@ -19,7 +20,9 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 1800 }, async (b) => {
   // code panel
   await ev(`(() => { game.hud.setPaused(true); return 1; })()`);
   await b.sleep(900);
-  await ev(`(() => { document.querySelector('.ps-dev-codes').click(); return 1; })()`);
+  await ev(
+    `(() => { document.querySelector('.ps-dev-codes').click(); return 1; })()`,
+  );
   await b.sleep(400);
   for (const d of '1234') {
     await b.key('Digit' + d, true, d);
@@ -53,7 +56,9 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 1800 }, async (b) => {
   await b.sleep(300);
   log(
     'panel closed:',
-    !(await ev("document.querySelector('.ps-dev-panel').classList.contains('open')")),
+    !(await ev(
+      "document.querySelector('.ps-dev-panel').classList.contains('open')",
+    )),
     'still paused =',
     await ev('game.ui.paused'),
   );
@@ -78,7 +83,8 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 1800 }, async (b) => {
   await b.key('KeyT', false, 't');
   await b.sleep(700);
   await shot('06_mid_teleport_veil');
-  for (let i = 0; i < 300 && (await ev('game.dev.busy')); i++) await b.sleep(200);
+  for (let i = 0; i < 300 && (await ev('game.dev.busy')); i++)
+    await b.sleep(200);
   await b.sleep(2500);
   log(
     'on foot after landing',
@@ -88,7 +94,9 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 1800 }, async (b) => {
   );
   await shot('07_after_landing_foot');
   // police lock
-  await ev(`(() => { document.querySelector('.ps-dev-lock').click(); return 1; })()`);
+  await ev(
+    `(() => { document.querySelector('.ps-dev-lock').click(); return 1; })()`,
+  );
   await b.sleep(300);
   await ev(
     `(() => { try { game.wanted.set(3, game.player.position, { visual: true }); } catch (e) {} try { game.emit('crime', { type: 'assault', position: game.player.position.clone(), witnessed: true }); } catch (e) {} return 1; })()`,
@@ -96,9 +104,16 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 1800 }, async (b) => {
   await b.sleep(1200);
   log(
     'police lock',
-    await ev(`JSON.stringify({ lock: game.dev.policeLock, level: game.wanted.level })`),
+    await ev(
+      `JSON.stringify({ lock: game.dev.policeLock, level: game.wanted.level })`,
+    ),
   );
-  await shot('08_police_lock_corner', { x: 1180, y: 0, width: 420, height: 300 });
+  await shot('08_police_lock_corner', {
+    x: 1180,
+    y: 0,
+    width: 420,
+    height: 300,
+  });
   await ev(
     `(() => { game.dev.setPoliceLock(false, true); game.wanted.set(2, game.player.position, { visual: true }); return 1; })()`,
   );
@@ -108,7 +123,12 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 1800 }, async (b) => {
     `(() => { game.wanted.clear('test'); game.dev.setPoliceLock(true, true); return 1; })()`,
   );
   await b.sleep(500);
-  await shot('09_police_lock_on_corner', { x: 1180, y: 0, width: 420, height: 300 });
+  await shot('09_police_lock_on_corner', {
+    x: 1180,
+    y: 0,
+    width: 420,
+    height: 300,
+  });
   // teleport in a car: spawn, enter, teleport to Florida City
   const ok = await ev(
     `(() => { const P = game.player, h = P.heading || 0; const v = game.vehicles.spawn('sedan', P.position.clone(), h, {}); if (!v) return 'no car'; game.enterVehicle(v); return 'ok'; })()`,
@@ -117,7 +137,8 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 1800 }, async (b) => {
   log('car', ok, 'in vehicle =', await ev('!!game.player.state.inVehicle'));
   await ev(`(() => { game.dev.teleportTo(-330, 3520); return 1; })()`);
   await b.sleep(600);
-  for (let i = 0; i < 300 && (await ev('game.dev.busy')); i++) await b.sleep(200);
+  for (let i = 0; i < 300 && (await ev('game.dev.busy')); i++)
+    await b.sleep(200);
   await b.sleep(3000);
   log(
     'car after landing',
@@ -127,7 +148,9 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 1800 }, async (b) => {
   );
   await shot('10_after_landing_car');
   // QA-009/010/011: landing spots that fell through before (glades, Keys beach) and deep water; out of the car first
-  await ev(`(() => { try { game.exitVehicle?.(); } catch (e) {} return 1; })()`);
+  await ev(
+    `(() => { try { game.exitVehicle?.(); } catch (e) {} return 1; })()`,
+  );
   await b.sleep(1500);
   if (await ev('!!game.player.state.inVehicle')) {
     await b.key('KeyF', true, 'f');
@@ -141,7 +164,8 @@ await withBrowser({ width: 1600, height: 900, maxSeconds: 1800 }, async (b) => {
   ]) {
     await ev(`(() => { game.dev.teleportTo(${x}, ${z}); return 1; })()`);
     await b.sleep(500);
-    for (let i = 0; i < 300 && (await ev('game.dev.busy')); i++) await b.sleep(200);
+    for (let i = 0; i < 300 && (await ev('game.dev.busy')); i++)
+      await b.sleep(200);
     const lt = await ev('JSON.stringify(game.dev.lastTeleport)');
     const ys = [];
     for (let i = 0; i < 6; i++) {

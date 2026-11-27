@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import './audio/audioGate.js'; // first: tracks every AudioContext / media element (hidden window and hang = silence)
+import './render/texJanitor.v2.js'; // early: sees every texture from boot on (GPU copies of unused textures are freed)
 import './render/specularAA.js'; // stage 1: must patch ShaderChunk before any material compiles
 import './render/wetSurfaces.js'; // stage 1 weather: wet surfaces / puddles (ShaderChunk patch, same rule)
 import './ui/menu/splash.js'; // [main-menu hook] key-art boot screen
@@ -6,7 +8,11 @@ import RAPIER from '@dimforge/rapier3d-compat';
 import { createInput } from './core/input.js';
 import { createEnvironment } from './world/environment.js';
 import { createCity } from './world/city.js';
-import { preloadCharacters, createCharacter } from './player/characterModel.js';
+import {
+  preloadCharacters,
+  createCharacter,
+  PLAYER_CRAWL,
+} from './player/characterModel.js';
 import { createVehicles } from './vehicles/vehicles.js';
 import { createPeds } from './npc/peds.js';
 import { createHUD } from './ui/hud.js';
@@ -16,7 +22,11 @@ import * as loadingMusic from './audio/loadingMusic.js';
 const DAY_MINUTES = 48; // stage 1: a full in-game day lasts 48 real minutes, as in GTA V (fixed, not a setting)
 import { createInteriors } from './world/interiors.js';
 import { createGameplay } from './gameplay/gameplay.js';
-import { createSurfaceAt, seaLevel, SEA_X } from './player/controller/surface.js';
+import {
+  createSurfaceAt,
+  seaLevel,
+  SEA_X,
+} from './player/controller/surface.js';
 import { PLAYER_CAPSULE, PLAYER_CENTER } from './player/controller/capsule.js';
 import { createPlayerSeat } from './player/seat.js';
 import {
@@ -28,6 +38,8 @@ import {
   compileProgress,
 } from './core/pace.js';
 import { createLoadProgress } from './core/loadProgress.js';
+import { initKTX2 } from './web/gltfDecoders.js';
+import { installRapierSafety } from './physics/rapierSafe.js';
 
 // Loading bar with a live percentage (r2-web): weighted by how long each boot phase really takes, with real counters
 // inside long phases and a phase label under the bar (src/core/loadProgress.js). Never goes backward. If the progress
@@ -55,7 +67,8 @@ function loadTick() {
   if (v == null) {
     const next = LOAD_STEPS.find((x) => x > s.target) ?? 100,
       ceil = s.target >= 100 ? 100 : next - 0.5;
-    if (s.shown < s.target) s.shown += Math.max(0.6, (s.target - s.shown) * 0.25);
+    if (s.shown < s.target)
+      s.shown += Math.max(0.6, (s.target - s.shown) * 0.25);
     else if (s.shown < ceil) s.shown += (ceil - s.shown) * 0.012;
     v = Math.min(s.shown, s.target >= 100 ? 100 : ceil);
   }
@@ -150,9 +163,15 @@ async function safe(name, fn, fallback) {
 }
 
 // Nov 19 (user: the chase camera pumps closer / farther): smooth driving camera; ?smoothcam=0 = old
-const SMOOTHCAM = !(typeof location !== 'undefined' && /[?&]smoothcam=0\b/.test(location.search));
-const FIXSTEP = !(typeof location !== 'undefined' && /[?&]fixstep=0\b/.test(location.search)); // Nov 19: fixed-step physics + interpolated player car while driving
-const PHYS_CAP = !(typeof location !== 'undefined' && /[?&]physcap=0\b/.test(location.search)); // r2-perf: physics sub-step cap, on (A/B: ?physcap=0 or game.physCap = false; spawn step 14.6 -> 9.0 ms, frame 99.9 -> 89.5 ms in-session)
+const SMOOTHCAM = !(
+  typeof location !== 'undefined' && /[?&]smoothcam=0\b/.test(location.search)
+);
+const FIXSTEP = !(
+  typeof location !== 'undefined' && /[?&]fixstep=0\b/.test(location.search)
+); // Nov 19: fixed-step physics + interpolated player car while driving
+const PHYS_CAP = !(
+  typeof location !== 'undefined' && /[?&]physcap=0\b/.test(location.search)
+); // r2-perf: physics sub-step cap, on (A/B: ?physcap=0 or game.physCap = false; spawn step 14.6 -> 9.0 ms, frame 99.9 -> 89.5 ms in-session)
 
 async function boot() {
   loadMsg('INITIALIZING PHYSICS', 5);
@@ -172,10 +191,19 @@ async function boot() {
   renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  // GPU-compressed model textures (KTX2): every GLTFLoader gets the shared loader (src/web/gltfDecoders.js)
+  initKTX2(renderer);
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.25, 8000);
+  const camera = new THREE.PerspectiveCamera(
+    62,
+    innerWidth / innerHeight,
+    0.25,
+    8000,
+  );
   const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
+  // Nov 23 (QA #14, ?physq=0 = old): guards against the Rapier panic that poisoned the world ("recursive use of an object")
+  const physqStats = installRapierSafety(RAPIER);
   // ?rapierguard=1 (debug): log the FIRST exception thrown by any World / Collider / RigidBody call with its JS stack,
   // so a panic swallowed by a try/catch somewhere (later calls then only say "recursive use of an object") can be traced
   if (/[?&]rapierguard=1\b/.test(location.search)) {
@@ -184,7 +212,8 @@ async function boot() {
       const wrap = (proto, tag) => {
         for (const k of Object.getOwnPropertyNames(proto)) {
           const d = Object.getOwnPropertyDescriptor(proto, k);
-          if (!d || typeof d.value !== 'function' || k === 'constructor') continue;
+          if (!d || typeof d.value !== 'function' || k === 'constructor')
+            continue;
           const f = d.value;
           proto[k] = function (...a) {
             try {
@@ -217,6 +246,7 @@ async function boot() {
   const game = {
     THREE,
     RAPIER,
+    physq: physqStats || null,
     renderer,
     scene,
     camera,
@@ -278,7 +308,8 @@ async function boot() {
     loadMsg('LOADING MIAMI', 32);
     city = await safe(
       'miami',
-      async () => (await miamiMods['./world/miami/city.js']()).createMiamiCity(game),
+      async () =>
+        (await miamiMods['./world/miami/city.js']()).createMiamiCity(game),
       null,
     );
   }
@@ -338,10 +369,18 @@ async function boot() {
     const m = await import('./npc/arch/materials.js');
     if (m.prewarmMicroAtlas) await m.prewarmMicroAtlas(breathe);
   });
-  game.peds = await safe('peds', () => createPeds(game), { list: [], update() {} });
+  game.peds = await safe('peds', () => createPeds(game), {
+    list: [],
+    update() {},
+  });
   loadMsg('OPENING STORES', 86);
-  game.interiors = await safe('interiors', () => createInteriors(game), { list: [], update() {} });
-  game.gameplay = await safe('gameplay', () => createGameplay(game), { update() {} });
+  game.interiors = await safe('interiors', () => createInteriors(game), {
+    list: [],
+    update() {},
+  });
+  game.gameplay = await safe('gameplay', () => createGameplay(game), {
+    update() {},
+  });
   loadMsg('FINAL TOUCHES', 90);
   game.hud = await safe('hud', () => createHUD(game), {
     update() {},
@@ -397,22 +436,38 @@ async function boot() {
   P.swimming = false;
   P.waterDepth = 0;
   const QF = RAPIER.QueryFilterFlags;
-  const STATIC_ONLY = QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS;
+  const STATIC_ONLY =
+    QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS;
+  // Sealed spaces (Southline metro, Nov 20): while a module sets game.playerColliderFilter = (collider) => bool, the
+  // player's controller and ground rays only see the colliders it accepts (the metro hides the street ground over its
+  // stairwells and the safety floor under its tunnels), and the street-ground / water helpers stand down.
+  const sealedFilter = () => game.playerColliderFilter || undefined;
   // physics-audit (Nov 19, user: "submerged and stuck in the sand going up a hill"): once the capsule has slipped
   // more than ~0.45 m under a terrain trimesh, the per-frame de-penetration below no longer reaches it and the
   // ground is a ceiling from underneath. When the city says the ground here is well above the feet and a static
   // surface agrees with it, lift the capsule onto that surface (only if it fits there). Returns the new center y.
-  const unstuckRay = new RAPIER.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 });
+  const unstuckRay = new RAPIER.Ray(
+    { x: 0, y: 0, z: 0 },
+    { x: 0, y: -1, z: 0 },
+  );
   const unstuckShape = new RAPIER.Capsule(CAP_HALF, CAP_R);
   const unstuckRot = { x: 0, y: 0, z: 0, w: 1 };
   function liftOutOfGround(x, cy, z) {
+    if (game.playerColliderFilter) return cy;
     const feet = cy - CENTER;
     const gha = game.city?.groundHeightAt?.(x, z, feet);
     if (!Number.isFinite(gha) || gha - feet < 0.3 || gha - feet > 4) return cy;
     unstuckRay.origin.x = x;
     unstuckRay.origin.y = gha + 1.5;
     unstuckRay.origin.z = z;
-    const hit = world.castRayAndGetNormal(unstuckRay, 3, true, STATIC_ONLY, undefined, pCol);
+    const hit = world.castRayAndGetNormal(
+      unstuckRay,
+      3,
+      true,
+      STATIC_ONLY,
+      undefined,
+      pCol,
+    );
     if (!hit || hit.normal.y < 0.5) return cy;
     const top = gha + 1.5 - hit.timeOfImpact;
     if (Math.abs(top - gha) > 0.35 || top - feet < 0.3) return cy;
@@ -434,16 +489,28 @@ async function boot() {
   });
 
   function camForward() {
-    return new THREE.Vector3(-Math.sin(game.cameraYaw), 0, -Math.cos(game.cameraYaw));
+    return new THREE.Vector3(
+      -Math.sin(game.cameraYaw),
+      0,
+      -Math.cos(game.cameraYaw),
+    );
   }
-  const hardBlocked = () => !!(game.ui.busted || game.ui.arrested || game.ui.dead);
+  const hardBlocked = () =>
+    !!(game.ui.busted || game.ui.arrested || game.ui.dead);
   const wrapA = (a) => Math.atan2(Math.sin(a), Math.cos(a));
   const clamp01 = (x) => Math.min(1, Math.max(0, x));
 
   // water depth under the capsule (sea only)
   function probeWater(t) {
+    if (game.playerColliderFilter) {
+      L.depth = 0;
+      L.groundY = t.y - CENTER;
+      return;
+    }
     const c = game.city;
-    let water = c?.isWater ? c.isWater(t.x, t.z) : t.x > SEA_X - 2 && Math.abs(t.z) <= 520;
+    let water = c?.isWater
+      ? c.isWater(t.x, t.z)
+      : t.x > SEA_X - 2 && Math.abs(t.z) <= 520;
     // r2-water (QA-011): under a pier / dock deck the cell is not "water" in the map, but the player is in the water below it
     let underDeck = false;
     if (!water && c?.groundHeightAt) {
@@ -482,6 +549,26 @@ async function boot() {
         ? seabed
         : t.y - 8;
     L.depth = Math.max(0, seaLevel(game) - L.groundY);
+    // debug / tests (tools/v2/water): what the depth came from
+    const wd =
+      P.waterDbg || (P.waterDbg = { groundY: 0, hit: null, seabed: null });
+    wd.groundY = L.groundY;
+    wd.hit = hit ? t.y - hit.timeOfImpact : null;
+    wd.seabed = seabed;
+  }
+
+  // Polish Nov 21 (swim test at the South Beach shelf): a teleport into the water puts the player on the map ground,
+  // which lies under the drawn seabed's heightfield collider. He then swam beneath the bottom the whole way in and,
+  // where swimming stops in the shallows, fell away under the beach. Feet more than 15 cm under the drawn seabed: put
+  // him on top of it. ?seabedlift=0 = old
+  const SEABED_LIFT = !/[?&]seabedlift=0\b/.test(location.search);
+  function liftOntoSeabed(t) {
+    if (!SEABED_LIFT || !(L.depth > 0) || game.playerColliderFilter) return;
+    const sb = game.city?.seabed?.heightAt?.(t.x, t.z);
+    if (!Number.isFinite(sb) || t.y - CENTER > sb - 0.15) return;
+    t.y = sb + CENTER + 0.05;
+    pBody.setTranslation({ x: t.x, y: t.y, z: t.z }, true);
+    vy = 0;
   }
 
   function playerFixed(dt) {
@@ -518,8 +605,12 @@ async function boot() {
         game.ui.paused ||
         (game.ui.phoneOpen && game.uiSettings?.get?.('phoneWalk') === false) ||
         hardBlocked(); // phone up: walk and drive on unless the setting is off (r2-phone)
-    const f = (!blocked && inp.down('KeyW') ? 1 : 0) - (!blocked && inp.down('KeyS') ? 1 : 0);
-    const r = (!blocked && inp.down('KeyD') ? 1 : 0) - (!blocked && inp.down('KeyA') ? 1 : 0);
+    const f =
+      (!blocked && inp.down('KeyW') ? 1 : 0) -
+      (!blocked && inp.down('KeyS') ? 1 : 0);
+    const r =
+      (!blocked && inp.down('KeyD') ? 1 : 0) -
+      (!blocked && inp.down('KeyA') ? 1 : 0);
     const fwd = camForward();
     const right = new THREE.Vector3(-fwd.z, 0, fwd.x);
     moveDir.set(0, 0, 0).addScaledVector(fwd, f).addScaledVector(right, r);
@@ -527,12 +618,16 @@ async function boot() {
     if (hasInput) moveDir.normalize();
     const t0 = pBody.translation();
     probeWater(t0);
+    liftOntoSeabed(t0);
     const SEA = seaLevel(game);
     // swim state with hysteresis
     if (!L.swimming && L.depth > 1.25) {
       L.swimming = true;
       if (L.enterSplashT <= 0) {
-        audio.play?.('splash', { position: { x: t0.x, y: SEA, z: t0.z }, volume: 0.6 });
+        audio.play?.('splash', {
+          position: { x: t0.x, y: SEA, z: t0.z },
+          volume: 0.6,
+        });
         L.enterSplashT = 1;
       }
     } else if (L.swimming && L.depth < 1.0) L.swimming = false;
@@ -550,7 +645,10 @@ async function boot() {
         e = k * k * (3 - 2 * k);
       const mx = m.fx + (m.tx - m.fx) * e,
         mz = m.fz + (m.tz - m.fz) * e;
-      const my = m.fy + (m.ty - m.fy) * Math.min(1, e * 1.7) + Math.sin(Math.PI * e) * 0.2;
+      const my =
+        m.fy +
+        (m.ty - m.fy) * Math.min(1, e * 1.7) +
+        Math.sin(Math.PI * e) * 0.2;
       pBody.setNextKinematicTranslation({ x: mx, y: my, z: mz });
       P.position.set(mx, my - CENTER, mz);
       st.speed = 0;
@@ -568,7 +666,12 @@ async function boot() {
       return;
     }
     L.mantleCheck = (L.mantleCheck || 0) - dt;
-    if ((swim || L.depth > 0.45) && hasInput && !blocked && L.mantleCheck <= 0) {
+    if (
+      (swim || L.depth > 0.45) &&
+      hasInput &&
+      !blocked &&
+      L.mantleCheck <= 0
+    ) {
       L.mantleCheck = 0.12;
       const dx = moveDir.x,
         dz = moveDir.z;
@@ -618,7 +721,10 @@ async function boot() {
             };
             P.heading = Math.atan2(dx, dz);
             try {
-              audio.play?.('splash', { position: { x: t0.x, y: SEA, z: t0.z }, volume: 0.35 });
+              audio.play?.('splash', {
+                position: { x: t0.x, y: SEA, z: t0.z },
+                volume: 0.35,
+              });
             } catch (e) {}
             return;
           }
@@ -636,6 +742,16 @@ async function boot() {
     else if (L.winded && stam > 25) L.winded = false;
     st.sprint = wantSprint && !L.winded;
     const walk = !sprintKey || inp.down('AltLeft') || inp.down('ControlLeft');
+    // crouch / sneak (C, Ctrl or pad B, toggle in the settings): the captured crouch walk (Nov 21 pm animation round);
+    // watchers hear and see less of him (src/story/missions/lib/schoolWatch.js, campCrew.js read P.state.crouch)
+    st.crouch =
+      !swim &&
+      !blocked &&
+      st.grounded !== false &&
+      !P.state.inVehicle &&
+      !st.sprint &&
+      (L.wadeK || 0) < 0.3 &&
+      (inp.down('KeyC') || inp.down('ControlLeft'));
     let target = hasInput
       ? swim
         ? sprintKey
@@ -655,36 +771,51 @@ async function boot() {
         if (bd > 0.4) st.sprint = false;
       }
     }
+    // wading: slower with depth, and the water pushes back (slow to speed up, quick to stop: src/fx/water.v2.js)
+    L.wadeK = 0;
     if (!swim && L.depth > 0.08) {
-      // wading
       const w = clamp01((L.depth - 0.4) / 0.8);
       target *= 0.9 - 0.45 * w;
       if (w > 0.3) st.sprint = false;
+      L.wadeK = clamp01((L.depth - 0.15) / 0.9);
     }
     // heading: turn-in-place for big changes at low speed, plant-and-pivot at speed (momentum)
     let dAng = 0;
     if (hasInput) dAng = wrapA(Math.atan2(moveDir.x, moveDir.z) - P.heading);
     const big = Math.abs(dAng) > 1.9;
-    if (hasInput && big && moveSpeed < 2.2 && st.grounded && !swim) L.turnInPlace = true;
-    if (L.turnInPlace && (!hasInput || Math.abs(dAng) < 0.45)) L.turnInPlace = false;
+    if (hasInput && big && moveSpeed < 2.2 && st.grounded && !swim)
+      L.turnInPlace = true;
+    if (L.turnInPlace && (!hasInput || Math.abs(dAng) < 0.45))
+      L.turnInPlace = false;
     let turnRate = swim ? 3.2 : st.sprint ? 6.5 : 10,
       maxTurn = swim ? 2 : st.sprint ? 5 : 9; // rad/s cap
     if (L.turnInPlace) {
       turnRate = 12;
       maxTurn = 10;
       target = Math.min(target, 0.5);
-    } else if (hasInput && !swim && st.grounded && (L.pivot || (big && moveSpeed > 4.6))) {
+    } else if (
+      hasInput &&
+      !swim &&
+      st.grounded &&
+      (L.pivot || (big && moveSpeed > 4.6))
+    ) {
       // momentum: plant and brake before reversing at speed, then pivot
       L.pivot = moveSpeed > 2.0 && Math.abs(dAng) > 1.2;
       target = Math.min(target, 0.8);
       maxTurn = 1.6;
     } else L.pivot = false;
     if (hasInput && punchTimer <= 0) {
-      const da = Math.max(-maxTurn * dt, Math.min(maxTurn * dt, dAng * Math.min(1, dt * turnRate)));
+      const da = Math.max(
+        -maxTurn * dt,
+        Math.min(maxTurn * dt, dAng * Math.min(1, dt * turnRate)),
+      );
       P.heading = wrapA(P.heading + da);
     }
+    if (st.crouch) target = Math.min(target, 1.5);
+    // a broken leg (src/npc/ragdollApi.js): no running, a slow limp until it heals
+    if (P.injury?.legL || P.injury?.legR) target = Math.min(target, 1.9);
     // speed: exponential ease capped by accel/decel limits (smooth start and stop)
-    const accel = swim ? 3 : st.grounded ? 9 : 2;
+    const accel = swim ? 3 : st.grounded ? 9 * (1 - 0.6 * L.wadeK) : 2;
     const decel = swim
       ? 2.5
       : !st.grounded
@@ -695,7 +826,8 @@ async function boot() {
             ? 9
             : 16;
     const dv =
-      (target - moveSpeed) * (1 - Math.exp(-dt * 7)) + Math.sign(target - moveSpeed) * 0.02;
+      (target - moveSpeed) * (1 - Math.exp(-dt * 7)) +
+      Math.sign(target - moveSpeed) * 0.02;
     moveSpeed += Math.max(-decel * dt, Math.min(accel * dt, dv));
     if (Math.abs(target - moveSpeed) < 0.03) moveSpeed = target;
     const hx = Math.sin(P.heading),
@@ -713,7 +845,10 @@ async function boot() {
         upIn = !blocked && inp.down('Space');
       const maxDive = Math.max(0, SEA - L.groundY - 1.6); // swim right down to just above the sea floor
       // camera-directed swimming: looking down while swimming forward dives, looking up rises
-      const pitchDown = Math.max(-1, Math.min(1, (game.cameraPitch - 0.3) / 0.6)); // + = camera looking down
+      const pitchDown = Math.max(
+        -1,
+        Math.min(1, (game.cameraPitch - 0.3) / 0.6),
+      ); // + = camera looking down
       const fwdIn = !blocked && inp.down('KeyW') ? 1 : 0;
       let dv = diveIn ? 1.8 : upIn ? -2.6 : 0;
       if (!diveIn && !upIn && fwdIn)
@@ -745,7 +880,10 @@ async function boot() {
         /* flat */
       }
       const targetY =
-        Math.max(L.groundY + 0.4, surf - 1.25 - L.dive + (L.dive > 0.05 ? 0 : bob)) + CENTER;
+        Math.max(
+          L.groundY + 0.4,
+          surf - 1.25 - L.dive + (L.dive > 0.05 ? 0 : bob),
+        ) + CENTER;
       const wantVy = Math.max(-3, Math.min(2, (targetY - t0.y) * 3));
       vy += (wantVy - vy) * Math.min(1, dt * 4);
       st.jumping = false;
@@ -763,8 +901,18 @@ async function boot() {
       if (L.depth > 0.3 && t0.y - CENTER < SEA) vy *= Math.exp(-dt * 6); // water drag when falling in
     }
     vy = Math.max(vy, -40);
-    const desired = { x: (dirX / dl) * sp * dt, y: vy * dt, z: (dirZ / dl) * sp * dt };
-    kcc.computeColliderMovement(pCol, desired, QF.EXCLUDE_SENSORS);
+    const desired = {
+      x: (dirX / dl) * sp * dt,
+      y: vy * dt,
+      z: (dirZ / dl) * sp * dt,
+    };
+    kcc.computeColliderMovement(
+      pCol,
+      desired,
+      QF.EXCLUDE_SENSORS,
+      undefined,
+      sealedFilter(),
+    );
     const mv = kcc.computedMovement();
     const nx = t0.x + mv.x,
       nz = t0.z + mv.z;
@@ -780,6 +928,8 @@ async function boot() {
         STATIC_ONLY,
         undefined,
         pCol,
+        undefined,
+        sealedFilter(),
       );
       if (gh) {
         const groundTop = ny + 0.5 - gh.timeOfImpact;
@@ -807,7 +957,10 @@ async function boot() {
     if (!st.grounded) L.airVy = Math.min(L.airVy, vy);
     if (L.airVy < -3 && L.depth > 0.25 && ny - CENTER <= SEA + 0.05) {
       const s = Math.min(1, -L.airVy / 10);
-      audio.play?.('splash', { position: { x: nx, y: SEA, z: nz }, volume: 0.4 + s * 0.6 });
+      audio.play?.('splash', {
+        position: { x: nx, y: SEA, z: nz },
+        volume: 0.4 + s * 0.6,
+      });
       L.airVy = 0;
       L.enterSplashT = 1;
     }
@@ -821,7 +974,11 @@ async function boot() {
       for (let i = 0; i < n; i++) {
         const c = kcc.computedCollision(i);
         const nn = c && c.normal1;
-        if (nn && Math.abs(nn.y) < 0.6 && nn.x * moveDir.x + nn.z * moveDir.z < -0.45) {
+        if (
+          nn &&
+          Math.abs(nn.y) < 0.6 &&
+          nn.x * moveDir.x + nn.z * moveDir.z < -0.45
+        ) {
           wall = true;
           break;
         }
@@ -829,11 +986,12 @@ async function boot() {
     }
     if (hasInput && wall && actual < sp * 0.4) L.blockT += dt;
     else L.blockT = Math.max(0, L.blockT - dt * 2);
-    if (L.blockT > 0.15) moveSpeed += (Math.max(actual, 1.0) - moveSpeed) * Math.min(1, dt * 10);
+    if (L.blockT > 0.15)
+      moveSpeed += (Math.max(actual, 1.0) - moveSpeed) * Math.min(1, dt * 10);
     L.speedF += (actual - L.speedF) * Math.min(1, dt * 10);
     st.speed = L.speedF;
     P.position.set(nx, ny - CENTER, nz);
-    if (P.position.y < -20) {
+    if (P.position.y < -20 && !game.playerColliderFilter) {
       const s = game.city.playerSpawn;
       pBody.setTranslation({ x: s.x, y: s.y + CENTER + 1, z: s.z }, true);
       vy = 0;
@@ -872,7 +1030,15 @@ async function boot() {
   const _dq = new THREE.Quaternion(),
     _dv = new THREE.Vector3();
   function atDriverDoor(v) {
-    if (!v || v.isBoat || v.isAircraft || v.isBike || v.kind === 'aircraft' || !v.body || !v.spec)
+    if (
+      !v ||
+      v.isBoat ||
+      v.isAircraft ||
+      v.isBike ||
+      v.kind === 'aircraft' ||
+      !v.body ||
+      !v.spec
+    )
       return true;
     try {
       const t = v.body.translation(),
@@ -881,9 +1047,32 @@ async function boot() {
       _dv.set(P.position.x - t.x, 0, P.position.z - t.z).applyQuaternion(_dq);
       const W = v.spec.W || 1.9,
         L = v.spec.L || 4.6;
-      return _dv.x > W / 2 - 0.35 && _dv.x < W / 2 + 1.7 && _dv.z > -L * 0.3 && _dv.z < L * 0.42;
+      return (
+        _dv.x > W / 2 - 0.35 &&
+        _dv.x < W / 2 + 1.7 &&
+        _dv.z > -L * 0.3 &&
+        _dv.z < L * 0.42
+      );
     } catch (e) {
       return true;
+    }
+  }
+  // world prompt anchor (Nov 21): the driver's door handle, or the middle of a boat / bike / aircraft
+  const _doorPt = new THREE.Vector3();
+  function driverDoorPoint(v) {
+    try {
+      const t = v.body.translation(),
+        r = v.body.rotation();
+      if (!v.spec || v.isBoat || v.isBike || v.isAircraft)
+        return _doorPt.set(t.x, t.y + 0.6, t.z);
+      const W = v.spec.W || 1.9,
+        L = v.spec.L || 4.6;
+      _doorPt
+        .set(W / 2 + 0.04, 0.25, L * 0.04)
+        .applyQuaternion(_dq.set(r.x, r.y, r.z, r.w));
+      return _doorPt.set(t.x + _doorPt.x, t.y + _doorPt.y, t.z + _doorPt.z);
+    } catch (e) {
+      return v.position;
     }
   }
   function safeExitSpot(v) {
@@ -911,7 +1100,10 @@ async function boot() {
       cands.push(new THREE.Vector3(t.x, t.y, t.z).addScaledVector(fwd, d));
     }
     for (const c of cands) {
-      const gy = Math.max(groundY(c.x, c.z, t.y), (game.city?.seaLevel ?? -0.12) - 3);
+      const gy = Math.max(
+        groundY(c.x, c.z, t.y),
+        (game.city?.seaLevel ?? -0.12) - 3,
+      );
       if (spotFree(c.x, gy, c.z)) return new THREE.Vector3(c.x, gy, c.z);
     }
     return new THREE.Vector3(t.x, t.y + 2.2, t.z); // last resort: on the roof
@@ -924,14 +1116,20 @@ async function boot() {
   }
   game.fixedHooks.push(() => {
     const v = guard.v;
-    if (!v || v.alive === false || v.disposed || game.clock.elapsed > guard.until) {
+    if (
+      !v ||
+      v.alive === false ||
+      v.disposed ||
+      game.clock.elapsed > guard.until
+    ) {
       if (v && (v.alive === false || v.disposed)) guard.v = null;
       return;
     }
     try {
       const lv = v.body.linvel(),
         av = v.body.angvel();
-      if (lv.y > 2.5) v.body.setLinvel({ x: lv.x, y: Math.min(lv.y, 0.5), z: lv.z }, true);
+      if (lv.y > 2.5)
+        v.body.setLinvel({ x: lv.x, y: Math.min(lv.y, 0.5), z: lv.z }, true);
       const am = Math.hypot(av.x, av.y, av.z);
       if (am > 2.0) {
         const k = 2.0 / am;
@@ -955,7 +1153,8 @@ async function boot() {
     }
     const kin = [];
     world.forEachRigidBody((b) => {
-      if (b.isKinematic() && !carBodies.has(b.handle) && !b.userData?.vehicle) kin.push(b);
+      if (b.isKinematic() && !carBodies.has(b.handle) && !b.userData?.vehicle)
+        kin.push(b);
     });
     for (const v of game.vehicles?.list || []) {
       try {
@@ -1001,13 +1200,18 @@ async function boot() {
       carPrev.set(v, { x: t.x, z: t.z, t: game.clock.elapsed });
       const dx = P.position.x - t.x,
         dz = P.position.z - t.z;
-      if (dx * dx + dz * dz > 9 || Math.abs(P.position.y + 0.9 - t.y) > 2) continue;
+      if (dx * dx + dz * dz > 9 || Math.abs(P.position.y + 0.9 - t.y) > 2)
+        continue;
       if (P.position.y > t.y + 0.3) continue; // standing / landing on top of it (hood, roof, bed)
       const lv = v.body.linvel();
       let sp = Math.hypot(lv.x, lv.z);
       if (!Number.isFinite(sp) || sp < 4) continue; // frozen/disabled cars can report NaN velocity
       if (pt && game.clock.elapsed - pt.t > 1e-3)
-        sp = Math.min(sp, Math.hypot(t.x - pt.x, t.z - pt.z) / (game.clock.elapsed - pt.t) + 0.5);
+        sp = Math.min(
+          sp,
+          Math.hypot(t.x - pt.x, t.z - pt.z) / (game.clock.elapsed - pt.t) +
+            0.5,
+        );
       // relative to the player, and toward him (a car he walks into, or one sliding away, is not a hit)
       const rvx = lv.x - P.velocity.x,
         rvz = lv.z - P.velocity.z,
@@ -1051,7 +1255,8 @@ async function boot() {
   game.fixedHooks.push(function parkedCarNudgeCap() {
     if (P.state.inVehicle) return;
     for (const v of game.vehicles?.list || []) {
-      if (!v?.body || v.ai || v.playerDriven || v.frozen || v.disposed) continue;
+      if (!v?.body || v.ai || v.playerDriven || v.frozen || v.disposed)
+        continue;
       let t;
       try {
         t = v.body.translation();
@@ -1076,10 +1281,16 @@ async function boot() {
       pCol,
       { x: knock.x * dt, y: vy * dt, z: knock.z * dt },
       RAPIER.QueryFilterFlags.EXCLUDE_SENSORS,
+      undefined,
+      sealedFilter(),
     );
     const mv = kcc.computedMovement(),
       t = pBody.translation();
-    pBody.setNextKinematicTranslation({ x: t.x + mv.x, y: t.y + mv.y, z: t.z + mv.z });
+    pBody.setNextKinematicTranslation({
+      x: t.x + mv.x,
+      y: t.y + mv.y,
+      z: t.z + mv.z,
+    });
     knock.multiplyScalar(Math.exp(-dt * 4));
   });
 
@@ -1092,7 +1303,8 @@ async function boot() {
     v.playerDriven = true;
     pCol.setEnabled(false);
     armGuard(v);
-    if (character && !playerSeat.enter(character, v)) character.setVisible(false); // seen in the driver's seat (src/player/seat.js)
+    if (character && !playerSeat.enter(character, v))
+      character.setVisible(false); // seen in the driver's seat (src/player/seat.js)
     // (the HUD's car name card already names the car; the old notify showed the fleet's debug name, e.g. "... #22")
   }
   game.enterVehicle = (v) => enterVehicle(v);
@@ -1113,7 +1325,10 @@ async function boot() {
     v.setControls?.({ throttle: 0, steer: 0, brake: 1, handbrake: true });
     armGuard(v);
     const spot = safeExitSpot(v);
-    pBody.setTranslation({ x: spot.x, y: spot.y + CENTER + 0.05, z: spot.z }, true);
+    pBody.setTranslation(
+      { x: spot.x, y: spot.y + CENTER + 0.05, z: spot.z },
+      true,
+    );
     P.position.set(spot.x, spot.y, spot.z);
     pCol.setEnabled(true);
     st.inVehicle = false;
@@ -1192,6 +1407,13 @@ async function boot() {
     camInit = false,
     colDist = 4.2,
     camDriving = null;
+  // set by game.teleport: the next camera update snaps to its normal distance (it used to ease out from wherever it was,
+  // e.g. from inside the hero's hair after a mission start against a wall)
+  let camSnap = false;
+  // the hero hidden by the camera itself (closer to her head than HERO_NEAR m), shown again once it pulls back
+  let heroHiddenByCam = false; // the hidden root, or false
+  const HERO_NEAR = 0.72;
+  const _headP = new THREE.Vector3();
   const raydir = new THREE.Vector3();
   const camSphere = new RAPIER.Ball(0.24);
   const camVeh = new Set();
@@ -1200,6 +1422,24 @@ async function boot() {
     return !!b && camVeh.has(b.handle);
   };
   const pivS = new THREE.Vector3();
+  // Moving platforms (Southline metro cars, Nov 20): carry the player by the platform's motion this physics step. Called
+  // from a fixed hook that runs before the player's own; moves the body, the drawn position, the smoothed camera pivot
+  // and turns the heading / camera with the platform's yaw, so riding a car has no lag, slide or jitter.
+  game.carryPlayer = (dx, dy, dz, dyaw = 0) => {
+    const t = pBody.translation();
+    pBody.setTranslation({ x: t.x + dx, y: t.y + dy, z: t.z + dz }, true);
+    P.position.x += dx;
+    P.position.y += dy;
+    P.position.z += dz;
+    pivS.x += dx;
+    pivS.y += dy;
+    pivS.z += dz;
+    if (L.visY !== null && Number.isFinite(L.visY)) L.visY += dy;
+    if (dyaw) {
+      P.heading += dyaw;
+      game.cameraYaw += dyaw;
+    }
+  };
   const camRay = new THREE.Raycaster();
   const _upV = new THREE.Vector3(0, 1, 0);
   const _occList = [];
@@ -1207,7 +1447,11 @@ async function boot() {
   const _occBox = new THREE.Box3();
   function camOccluders() {
     _occList.length = 0;
-    const cands = [game.nicoHouse?.group, game.keysBar?.group, ...(game.cameraOccluders || [])];
+    const cands = [
+      game.nicoHouse?.group,
+      game.keysBar?.group,
+      ...(game.cameraOccluders || []),
+    ];
     for (const g of cands) {
       if (!g || !g.visible || !g.parent) continue;
       if (!g.userData.psOccSphere) {
@@ -1215,7 +1459,8 @@ async function boot() {
         g.userData.psOccSphere = _occBox.getBoundingSphere(new THREE.Sphere());
       }
       _occSphere.copy(g.userData.psOccSphere);
-      if (_occSphere.center.distanceTo(P.position) < _occSphere.radius + 12) _occList.push(g);
+      if (_occSphere.center.distanceTo(P.position) < _occSphere.radius + 12)
+        _occList.push(g);
     }
     return _occList;
   }
@@ -1226,14 +1471,27 @@ async function boot() {
     if (!Number.isFinite(L.bobPhase)) L.bobPhase = 0;
     if (!Number.isFinite(L.animSpeed)) L.animSpeed = 0;
     if (!Number.isFinite(moveSpeed)) moveSpeed = 0;
-    if (!(Number.isFinite(pivS.x) && Number.isFinite(pivS.y) && Number.isFinite(pivS.z)))
+    if (!(
+      Number.isFinite(pivS.x) &&
+      Number.isFinite(pivS.y) &&
+      Number.isFinite(pivS.z)
+    ))
       pivS.set(P.position.x, P.position.y + 1.55, P.position.z);
     const inp = game.input,
       sens = 0.0022 * (game.settings.mouseSens || 1);
-    if (!game.ui.paused && !game.ui.phoneOpen && !game.ui.weaponWheel && !hardBlocked()) {
+    if (
+      !game.ui.paused &&
+      !game.ui.phoneOpen &&
+      !game.ui.weaponWheel &&
+      !hardBlocked()
+    ) {
       if (inp.mouseDX || inp.mouseDY) lastMouseTime = game.clock.elapsed;
       game.cameraYaw -= inp.mouseDX * sens;
-      game.cameraPitch = THREE.MathUtils.clamp(game.cameraPitch + inp.mouseDY * sens, -0.6, 1.2);
+      game.cameraPitch = THREE.MathUtils.clamp(
+        game.cameraPitch + inp.mouseDY * sens,
+        -0.6,
+        1.2,
+      );
     }
     // swimming: no straight-down view (from above it only shows the water plane, from below the sea floor)
     if (P.swimming && !P.state.inVehicle) {
@@ -1256,7 +1514,9 @@ async function boot() {
       L.camKmh += (kmh - L.camKmh) * (1 - Math.exp(-dt * 2));
       // user: a little closer to the car (was 5.7 for every car); scales with car length
       wantDist =
-        2.6 + 0.5 * (st.vehicle.spec?.L || 4.6) + Math.min((smoothCam ? L.camKmh : kmh) / 80, 1.6);
+        2.6 +
+        0.5 * (st.vehicle.spec?.L || 4.6) +
+        Math.min((smoothCam ? L.camKmh : kmh) / 80, 1.6);
       // auto-follow behind car
       if (game.clock.elapsed - lastMouseTime > 1.2 && kmh > 8) {
         const want = P.heading + Math.PI;
@@ -1269,7 +1529,8 @@ async function boot() {
       const swim = P.swimming;
       // walk/run bob driven by stride phase; gentle float bob when swimming
       const spd = L.speedF;
-      L.bobPhase += ((dt * spd) / (st.sprint ? 1.45 : spd > 3 ? 1.15 : 0.75)) * Math.PI;
+      L.bobPhase +=
+        ((dt * spd) / (st.sprint ? 1.45 : spd > 3 ? 1.15 : 0.75)) * Math.PI;
       const amp = swim ? 0 : st.grounded ? Math.min(0.045, spd * 0.0065) : 0;
       const bobY = swim
         ? Math.sin(game.clock.elapsed * 1.7) * 0.07
@@ -1278,8 +1539,9 @@ async function boot() {
       // pivot height from the smoothed visual ground (curbs / stair treads / autostep never jolt the camera)
       const baseY = swim
         ? seaLevel(game) + 0.35 - (L.dive || 0)
-        : (L.visY !== null && Number.isFinite(L.visY) && st.grounded ? L.visY : P.position.y) +
-          1.55;
+        : (L.visY !== null && Number.isFinite(L.visY) && st.grounded
+            ? L.visY
+            : P.position.y) + 1.55;
       pivot = tmp.set(
         P.position.x + Math.cos(game.cameraYaw) * sway,
         baseY + bobY,
@@ -1289,10 +1551,21 @@ async function boot() {
       wantDist = (swim ? 3.8 : st.sprint ? 3.4 : 2.85) * zoom; // stage 1: GTA 6 over-the-shoulder distance
       sideOff = 0.55 + (zoom < 1 ? (1 - zoom) * 0.9 : 0);
       // slight lag on sprint (body pulls ahead of the camera), tight otherwise
-      if (camDriving !== false || pivS.distanceToSquared(pivot) > 9) pivS.copy(pivot);
+      if (camDriving !== false || pivS.distanceToSquared(pivot) > 9)
+        pivS.copy(pivot);
       else {
         const kh =
-          1 - Math.exp(-dt * ((game.cameraZoom || 1) < 0.95 ? 25 : st.sprint ? 8 : swim ? 6 : 18));
+          1 -
+          Math.exp(
+            -dt *
+              ((game.cameraZoom || 1) < 0.95
+                ? 25
+                : st.sprint
+                  ? 8
+                  : swim
+                    ? 6
+                    : 18),
+          );
         const kv = 1 - Math.exp(-dt * (st.grounded ? 7 : 14)); // vertical follows softer than horizontal (steps, stairs, landings)
         pivS.x += (pivot.x - pivS.x) * kh;
         pivS.z += (pivot.z - pivS.z) * kh;
@@ -1325,7 +1598,10 @@ async function boot() {
               .intersectObject(g, true)
               .find(
                 (x) =>
-                  x.object.visible && !x.object.isSprite && !x.object.isPoints && !x.object.isLine,
+                  x.object.visible &&
+                  !x.object.isSprite &&
+                  !x.object.isPoints &&
+                  !x.object.isLine,
               );
             if (h && (ceil === null || h.distance < ceil)) ceil = h.distance;
           }
@@ -1336,14 +1612,25 @@ async function boot() {
       const cap =
         ceil === null
           ? 1.4
-          : Math.asin(THREE.MathUtils.clamp((ceil - 0.32) / Math.max(0.8, camDist), -0.5, 1));
+          : Math.asin(
+              THREE.MathUtils.clamp(
+                (ceil - 0.32) / Math.max(0.8, camDist),
+                -0.5,
+                1,
+              ),
+            );
       L.pitchCap =
         (L.pitchCap ?? 1.4) +
-        (cap - (L.pitchCap ?? 1.4)) * Math.min(1, dt * (cap < (L.pitchCap ?? 1.4) ? 10 : 3));
+        (cap - (L.pitchCap ?? 1.4)) *
+          Math.min(1, dt * (cap < (L.pitchCap ?? 1.4) ? 10 : 3));
       camPitch = Math.min(camPitch, L.pitchCap);
     } else L.pitchCap = 1.4;
     const cy = Math.cos(camPitch);
-    raydir.set(Math.sin(game.cameraYaw) * cy, Math.sin(camPitch), Math.cos(game.cameraYaw) * cy);
+    raydir.set(
+      Math.sin(game.cameraYaw) * cy,
+      Math.sin(camPitch),
+      Math.cos(game.cameraYaw) * cy,
+    );
     const rightX = Math.cos(game.cameraYaw),
       rightZ = -Math.sin(game.cameraYaw);
     // over-the-shoulder offset: a wall / pile / car right beside the shoulder shortens it (smoothly), so the camera
@@ -1361,7 +1648,8 @@ async function boot() {
           false,
           STATIC_ONLY,
         );
-        if (sh && Number.isFinite(sh.time_of_impact)) room = Math.max(0, sh.time_of_impact - 0.05);
+        if (sh && Number.isFinite(sh.time_of_impact))
+          room = Math.max(0, sh.time_of_impact - 0.05);
       } catch (e) {
         /* keep */
       }
@@ -1371,15 +1659,34 @@ async function boot() {
           Math.min(1, dt * (room < (L.sideRoom ?? sideOff) ? 12 : 3));
       sideOff = Math.min(sideOff, L.sideRoom);
     }
-    const piv = new THREE.Vector3(pivot.x + rightX * sideOff, pivot.y, pivot.z + rightZ * sideOff);
-    camDist += (wantDist - camDist) * Math.min(1, dt * 3);
+    const piv = new THREE.Vector3(
+      pivot.x + rightX * sideOff,
+      pivot.y,
+      pivot.z + rightZ * sideOff,
+    );
+    if (camSnap) camDist = wantDist;
+    else camDist += (wantDist - camDist) * Math.min(1, dt * 3);
     // camera collision: static world + vehicles (peds and the player never snap the camera)
     // Sweep a small sphere (≈ the near plane's half-width) instead of a thin ray, so the camera can't slip
     // past the edges of poles, posts, signs and wall corners and show their insides.
-    let hit = world.castRay(new RAPIER.Ray(piv, raydir), camDist + 0.3, true, STATIC_ONLY);
+    let hit = world.castRay(
+      new RAPIER.Ray(piv, raydir),
+      camDist + 0.3,
+      true,
+      STATIC_ONLY,
+    );
     if (hit) hit = { timeOfImpact: hit.timeOfImpact, static: true };
     try {
-      const sh = world.castShape(piv, IDQ, raydir, camSphere, 0, camDist + 0.3, false, STATIC_ONLY);
+      const sh = world.castShape(
+        piv,
+        IDQ,
+        raydir,
+        camSphere,
+        0,
+        camDist + 0.3,
+        false,
+        STATIC_ONLY,
+      );
       if (
         sh &&
         Number.isFinite(sh.time_of_impact) &&
@@ -1399,7 +1706,8 @@ async function boot() {
         for (const v of game.vehicles?.list || []) {
           if (!v?.body || v === st.vehicle || v.disposed) continue;
           const t = v.body.translation();
-          if ((t.x - piv.x) ** 2 + (t.z - piv.z) ** 2 < reach) camVeh.add(v.body.handle);
+          if ((t.x - piv.x) ** 2 + (t.z - piv.z) ** 2 < reach)
+            camVeh.add(v.body.handle);
         }
         if (camVeh.size) {
           const sv = world.castShape(
@@ -1439,9 +1747,15 @@ async function boot() {
           for (const g of occ) {
             const hits = camRay.intersectObject(g, true);
             for (const h of hits) {
-              if (!h.object.visible || h.object.isSprite || h.object.isPoints || h.object.isLine)
+              if (
+                !h.object.visible ||
+                h.object.isSprite ||
+                h.object.isPoints ||
+                h.object.isLine
+              )
                 continue;
-              if (!hit || h.distance < hit.timeOfImpact) hit = { timeOfImpact: h.distance };
+              if (!hit || h.distance < hit.timeOfImpact)
+                hit = { timeOfImpact: h.distance };
               break;
             }
           }
@@ -1460,7 +1774,11 @@ async function boot() {
           pl = Math.hypot(px, pz) || 1;
         let blocked = 0;
         for (const sd of [-0.55, 0.55]) {
-          const o = { x: piv.x + (px / pl) * sd, y: piv.y, z: piv.z + (pz / pl) * sd };
+          const o = {
+            x: piv.x + (px / pl) * sd,
+            y: piv.y,
+            z: piv.z + (pz / pl) * sd,
+          };
           const h2 = world.castRay(
             new RAPIER.Ray(o, raydir),
             hit.timeOfImpact + 0.6,
@@ -1474,14 +1792,19 @@ async function boot() {
         /* keep */
       }
     }
-    const wantD = hit ? Math.max(0.6, hit.timeOfImpact - 0.3) : camDist;
+    // on foot the camera may come all the way in to the shoulder (Nov 20 combat pass: with Nico's back to a wall or a
+    // fence the old 0.6 m floor parked the lens inside the wall in 1 frame of 4); the car keeps the 0.6 m floor
+    const minD = driving ? 0.6 : 0.12;
+    const wantD = hit ? Math.max(minD, hit.timeOfImpact - 0.3) : camDist;
     L.camClearT = hit ? 0 : (L.camClearT || 0) + dt;
     game.__camDbg = { camDist, wantD, colDist, hit: !!hit }; // r2-physics: camera pumping check (tools/v2/physics/camcheck.mjs)
     if (driving && smoothCam) {
       // Nov 19 (smooth chase camera): no snaps while driving. The distance eases in quickly when a wall really blocks the
       // view and back out slowly once the path has stayed clear for 0.4 s, both frame-rate independent.
-      if (wantD < colDist) colDist += (wantD - colDist) * (1 - Math.exp(-dt * 8));
-      else if (L.camClearT > 0.4) colDist += (wantD - colDist) * (1 - Math.exp(-dt * 1.5));
+      if (wantD < colDist)
+        colDist += (wantD - colDist) * (1 - Math.exp(-dt * 8));
+      else if (L.camClearT > 0.4)
+        colDist += (wantD - colDist) * (1 - Math.exp(-dt * 1.5));
     } else if (wantD < colDist - 0.12)
       colDist =
         wantD < colDist - 1.2 || !driving
@@ -1489,22 +1812,38 @@ async function boot() {
           : colDist + (wantD - colDist) * Math.min(1, dt * 14);
     else if (wantD > colDist + 0.05 && (L.camClearT > 0.3 || !driving))
       colDist += (wantD - colDist) * Math.min(1, dt * (driving ? 1.2 : 2.5));
+    if (camSnap) {
+      colDist = wantD;
+      camSnap = false;
+    }
     const target = piv.clone().addScaledVector(raydir, colDist);
     const cw = game.city?.isWater?.(target.x, target.z);
-    const under = P.headUnderwater || (driving && (st.vehicle?.submerged || 0) > 0.3);
-    const minY = cw
-      ? under
-        ? (game.city.groundHeightAt?.(target.x, target.z) ?? -30) + 0.4
-        : seaLevel(game) + 0.3
-      : 0.3;
+    const under =
+      P.headUnderwater || (driving && (st.vehicle?.submerged || 0) > 0.3);
+    // (sealed spaces such as the metro lie below the street and the sea: no floor clamp there)
+    const minY = game.playerColliderFilter
+      ? -Infinity
+      : cw
+        ? under
+          ? (game.city.groundHeightAt?.(target.x, target.z) ?? -30) + 0.4
+          : seaLevel(game) + 0.3
+        : 0.3;
     if (target.y < minY) target.y = minY;
     // W5 (Nov 19): the ceiling above the CAMERA can be lower than above Nico's head (vaulted ceilings slope down toward the
     // walls, beams, soffits): keep ~0.36 m under it so the near plane (0.25 m) never pokes through into the attic / sky
     if (!driving && !P.swimming)
       try {
-        const up = world.castRay(new RAPIER.Ray(target, _upV), 0.45, true, STATIC_ONLY);
+        const up = world.castRay(
+          new RAPIER.Ray(target, _upV),
+          0.45,
+          true,
+          STATIC_ONLY,
+        );
         if (up && up.timeOfImpact < 0.36)
-          target.y = Math.max(pivot.y - 0.5, target.y - (0.36 - up.timeOfImpact));
+          target.y = Math.max(
+            pivot.y - 0.5,
+            target.y - (0.36 - up.timeOfImpact),
+          );
       } catch (e) {
         /* keep */
       }
@@ -1514,12 +1853,14 @@ async function boot() {
     if (cw && !driving && P.swimming) {
       const sea = seaLevel(game);
       if (under) {
-        const floor = (game.city.groundHeightAt?.(target.x, target.z) ?? -30) + 0.4;
+        const floor =
+          (game.city.groundHeightAt?.(target.x, target.z) ?? -30) + 0.4;
         target.y = Math.max(floor, Math.min(target.y, sea - 0.4));
       } else if (target.y < sea + 0.45) target.y = sea + 0.45;
     }
     // NaN guard: one bad value (e.g. a NaN pivot or ray) must never poison the camera permanently
-    const finite = (v) => Number.isFinite(v.x) && Number.isFinite(v.y) && Number.isFinite(v.z);
+    const finite = (v) =>
+      Number.isFinite(v.x) && Number.isFinite(v.y) && Number.isFinite(v.z);
     if (!Number.isFinite(camDist)) camDist = wantDist;
     if (!Number.isFinite(colDist)) colDist = camDist;
     if (!finite(target)) {
@@ -1546,10 +1887,30 @@ async function boot() {
       if (hit) camPos.copy(target);
     } else camPos.copy(target);
     camera.position.copy(camPos);
+    // a camera squeezed against a wall right behind the hero would look through her head and hair: hide the hero
+    // while the camera is that close (on foot, outside cutscenes), as GTA does
+    {
+      const hc = game.playerCharacter;
+      const scripted = !!P.script?.cutscene || !!game.cameraOverride;
+      _headP.set(P.position.x, P.position.y + 1.55, P.position.z);
+      const tooNear =
+        !driving && !scripted && camPos.distanceTo(_headP) < HERO_NEAR;
+      // (the root that was hidden is remembered: a character switch meanwhile must not leave the other one invisible)
+      if (heroHiddenByCam && (!tooNear || heroHiddenByCam !== hc?.root)) {
+        heroHiddenByCam.visible = true;
+        heroHiddenByCam = false;
+      }
+      if (hc?.root && tooNear && !heroHiddenByCam && hc.root.visible) {
+        hc.root.visible = false;
+        heroHiddenByCam = hc.root;
+      }
+    }
     camLook.copy(piv).addScaledVector(raydir, -10);
     camera.lookAt(camLook);
     const kmh = driving ? st.vehicle.speedKmh || 0 : 0;
-    const aimZ = !driving ? Math.max(0.3, Math.min(1, game.cameraZoom || 1)) : 1;
+    const aimZ = !driving
+      ? Math.max(0.3, Math.min(1, game.cameraZoom || 1))
+      : 1;
     const fov =
       (game.settings.fov || 62) * (0.75 + 0.25 * aimZ) +
       (driving ? Math.min(kmh / 12, 12) : st.sprint && aimZ > 0.95 ? 4 : 0);
@@ -1579,6 +1940,7 @@ async function boot() {
   // `export const order` (default 100). Modules register their own game.updaters / fixedHooks / events.
   game.teleport = (x, y, z, heading) => {
     if (P.state.inVehicle) exitVehicle();
+    camSnap = true;
     const gy = y ?? game.city.groundHeightAt?.(x, z) ?? 0;
     pBody.setTranslation({ x, y: gy + CENTER + 0.1, z }, true);
     P.position.set(x, gy, z);
@@ -1612,7 +1974,11 @@ async function boot() {
   function teleHoldStep() {
     const H = teleHold,
       c = game.city;
-    pBody.setNextKinematicTranslation({ x: H.x, y: H.y + CENTER + 0.1, z: H.z });
+    pBody.setNextKinematicTranslation({
+      x: H.x,
+      y: H.y + CENTER + 0.1,
+      z: H.z,
+    });
     P.position.set(H.x, H.y, H.z);
     const ready = !c?.collidersReadyAt || c.collidersReadyAt(H.x, H.z);
     let hit = null;
@@ -1660,7 +2026,10 @@ async function boot() {
     pBody.setNextKinematicTranslation({ x, y: y + CENTER, z });
     P.position.set(x, y, z);
   };
-  Object.defineProperty(game, 'playerCharacter', { get: () => character, configurable: true });
+  Object.defineProperty(game, 'playerCharacter', {
+    get: () => character,
+    configurable: true,
+  });
   // Swap the player's visual model (CHARACTER track): pass an object with { root, update(dt, anim), setVisible(b) }.
   game.setPlayerCharacter = (c) => {
     if (!c || c === character) return;
@@ -1711,7 +2080,10 @@ async function boot() {
       fp = CP.programs ? CP.linked / CP.programs : 0;
     return fu < 1
       ? { f: 0.6 * fu, label: `Compiling shaders ${CP.unitsDone}/${CP.units}` }
-      : { f: 0.6 + 0.4 * fp, label: `Linking shaders ${CP.linked}/${CP.programs}` };
+      : {
+          f: 0.6 + 0.4 * fp,
+          label: `Linking shaders ${CP.linked}/${CP.programs}`,
+        };
   };
   lpBegin('shaders');
   try {
@@ -1826,7 +2198,9 @@ async function boot() {
   } catch (e) {
     /* */
   } // the boot loop fades as the first loading screen goes (the title theme takes over)
-  game.hud.notify?.('Welcome to Southline. Click to play.', 4000);
+  game.hud.notify?.('Welcome to Southline. Click to play.', 4000, {
+    focusHint: true, // hud.js: dropped once the game has focus
+  });
 
   // ---- F3 performance overlay ----
   const perfEl = document.createElement('div');
@@ -1871,11 +2245,17 @@ async function boot() {
   // diagnostics for freeze reports: GPU context loss and physics halts are recorded in game.perf
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault();
-    (game.perf.events ||= []).push({ t: game.clock.elapsed, ev: 'contextlost' });
+    (game.perf.events ||= []).push({
+      t: game.clock.elapsed,
+      ev: 'contextlost',
+    });
     console.error('[gpu] WebGL context lost');
   });
   canvas.addEventListener('webglcontextrestored', () => {
-    (game.perf.events ||= []).push({ t: game.clock.elapsed, ev: 'contextrestored' });
+    (game.perf.events ||= []).push({
+      t: game.clock.elapsed,
+      ev: 'contextrestored',
+    });
   });
   // ---- breath / drowning ----
   P.breath = 100;
@@ -1895,7 +2275,9 @@ async function boot() {
   game.updaters.push(function breathTick(dt) {
     const st = P.state,
       v = st.vehicle;
-    const under = st.inVehicle ? (v?.submerged || 0) >= 0.8 : !!P.headUnderwater;
+    const under = st.inVehicle
+      ? (v?.submerged || 0) >= 0.8
+      : !!P.headUnderwater;
     if (under)
       P.breath = Math.max(0, P.breath - dt * (100 / 30)); // ~30 s of air
     else P.breath = Math.min(100, P.breath + dt * 35);
@@ -1912,11 +2294,20 @@ async function boot() {
         });
       }
     }
-    if (st.inVehicle && (v?.submerged || 0) > 0.5 && P.breath < 70 && !game.ui.dead)
-      game.hud?.help?.('Car is flooding! Press <b>F</b> to get out and swim up');
+    if (
+      st.inVehicle &&
+      (v?.submerged || 0) > 0.5 &&
+      P.breath < 70 &&
+      !game.ui.dead
+    )
+      game.hud?.help?.(
+        'Car is flooding! Press <b>F</b> to get out and swim up',
+        'player', // Nico's own action: beside him
+      );
     const show = under || P.breath < 99.5;
     breathEl.style.opacity = show ? '1' : '0';
-    breathEl.style.visibility = show || breathEl._fade > 0 ? 'visible' : 'hidden';
+    breathEl.style.visibility =
+      show || breathEl._fade > 0 ? 'visible' : 'hidden';
     breathEl._fade = show ? 0.45 : Math.max(0, (breathEl._fade || 0) - dt); // r2-water (QA-051): fully hidden at 100 % above water
     breathFill.style.width = P.breath.toFixed(1) + '%';
     breathFill.style.background =
@@ -1943,7 +2334,14 @@ async function boot() {
         unstuck.wheelT = 0;
       }
     } else unstuck.wheelT = 0;
-    if (st.inVehicle || game.ui.dead || P.swimming || !pCol.isEnabled()) {
+    // sealed spaces (the metro) are below the street on purpose: no "fell below ground" pop-up, no overlap pushes
+    if (
+      st.inVehicle ||
+      game.ui.dead ||
+      P.swimming ||
+      !pCol.isEnabled() ||
+      game.playerColliderFilter
+    ) {
       unstuck.t = 0;
       return;
     }
@@ -1962,7 +2360,11 @@ async function boot() {
         P.position.set(t.x, gh, t.z);
         vy = 0;
         knock.set(0, 0, 0);
-        console.warn('[player] fell below ground, restored at', t.x.toFixed(1), t.z.toFixed(1));
+        console.warn(
+          '[player] fell below ground, restored at',
+          t.x.toFixed(1),
+          t.z.toFixed(1),
+        );
         unstuck.t = 0;
         return;
       }
@@ -2032,14 +2434,19 @@ async function boot() {
     PT[k] = (PT[k] || 0) + performance.now() - t;
   };
   const spikes = [];
-  game.perf = Object.assign(game.perf || {}, { spikes, longTasks: [] });
+  // PT: this frame's per-system ms (systems may add their own sub-keys, e.g. vehicles.js 'veh:*' under ?vehprof=1)
+  game.perf = Object.assign(game.perf || {}, { spikes, longTasks: [], PT });
   try {
     new PerformanceObserver((l) => {
       for (const e of l.getEntries()) {
         game.perf.longTasks.push({
           t: +(e.startTime / 1000).toFixed(1),
           ms: Math.round(e.duration),
-          src: e.attribution?.[0]?.containerSrc || e.attribution?.[0]?.name || e.name || '',
+          src:
+            e.attribution?.[0]?.containerSrc ||
+            e.attribution?.[0]?.name ||
+            e.name ||
+            '',
         });
         if (game.perf.longTasks.length > 60) game.perf.longTasks.shift();
       }
@@ -2099,10 +2506,18 @@ async function boot() {
           eBoat = b;
         }
       }
-      if (!game.ui.phoneOpen && !P.script?.lock && enterKey && enterCooldown <= 0) {
+      if (
+        !game.ui.phoneOpen &&
+        !P.script?.lock &&
+        enterKey &&
+        enterCooldown <= 0
+      ) {
         enterCooldown = 0.6;
         if (P.state.inVehicle) {
-          if ((P.state.vehicle.speedKmh || 0) < 25 || (P.state.vehicle.submerged || 0) > 0.3)
+          if (
+            (P.state.vehicle.speedKmh || 0) < 25 ||
+            (P.state.vehicle.submerged || 0) > 0.3
+          )
             exitVehicle();
         } else {
           let v = eBoat || game.vehicles.nearest?.(P.position, 4.0);
@@ -2121,18 +2536,32 @@ async function boot() {
       ) {
         P.state.punch = true;
         punchTimer = 0.45;
-        game.emit('punch', { position: P.position.clone(), heading: P.heading });
+        game.emit('punch', {
+          position: P.position.clone(),
+          heading: P.heading,
+        });
       }
       if (P.state.inVehicle) vehicleControl();
       // boat boarding (VEHICLES): show the character climbing over the side / hopping onto the deck while the scripted move runs
       {
         const bb = game.vehicles?.boatBoarding;
-        if (character && bb?.active && bb.position) {
+        // only while he is still in the world: once the seat has parented him to the hull, bb.position / heading
+        // (world values) would place and turn him wrong in the boat's frame
+        if (
+          character &&
+          bb?.active &&
+          bb.position &&
+          character.root.parent === game.scene
+        ) {
           character.setVisible(true);
           L.boardShown = true;
           character.root.rotation.order = 'YXZ';
           character.root.rotation.x = 0;
-          character.root.position.set(bb.position.x, bb.position.y, bb.position.z);
+          character.root.position.set(
+            bb.position.x,
+            bb.position.y,
+            bb.position.z,
+          );
           character.root.rotation.y = bb.heading ?? P.heading;
           try {
             character.update(dt, {
@@ -2151,7 +2580,8 @@ async function boot() {
           }
         } else if (L.boardShown) {
           L.boardShown = false;
-          if (character && P.state.inVehicle && !playerSeat.seated) character.setVisible(false);
+          if (character && P.state.inVehicle && !playerSeat.seated)
+            character.setVisible(false);
         } // seated at the helm by src/player/seat.js
       }
       // help prompt
@@ -2161,9 +2591,10 @@ async function boot() {
         game.hud.help?.(
           v
             ? v.isBoat
-              ? 'Press <b>F</b> to board boat'
-              : 'Press <b>F</b> to enter vehicle'
+              ? 'Press <b>F</b> to board'
+              : 'Press <b>F</b> to enter'
             : null,
+          v ? () => driverDoorPoint(v) : undefined,
         );
       } else game.hud.help?.(null);
       // physics (sub-step to keep ≤1/60)
@@ -2191,8 +2622,12 @@ async function boot() {
         // world past it) moved in surges. The fixed step now follows the smoothed frame time (1/60 .. 1/40 s, re-chosen only on
         // a clear change), so MAXS steps cover real time down to 20 fps at the same physics cost.
         L.frameEma =
-          (L.frameEma || 1 / 60) + (Math.min(0.1, simDt) - (L.frameEma || 1 / 60)) * 0.05;
-        const want = Math.min(1 / 40, Math.max(1 / 60, (L.frameEma / MAXS) * 1.05));
+          (L.frameEma || 1 / 60) +
+          (Math.min(0.1, simDt) - (L.frameEma || 1 / 60)) * 0.05;
+        const want = Math.min(
+          1 / 40,
+          Math.max(1 / 60, (L.frameEma / MAXS) * 1.05),
+        );
         if (!L.fixH || Math.abs(want - L.fixH) / L.fixH > 0.15) L.fixH = want;
         const H = L.fixH;
         if (!L.fixOn) {
@@ -2255,7 +2690,7 @@ async function boot() {
                 break;
               }
             }
-            tm('fixed:' + (f.name || 'anon'), t1);
+            tm(f.__tmK || (f.__tmK = 'fixed:' + (f.name || 'anon')), t1);
           }
           if (game.physicsDead) break;
           const tS = performance.now();
@@ -2309,14 +2744,22 @@ async function boot() {
               undefined,
               undefined,
               pCol,
+              undefined,
+              sealedFilter(),
             );
             if (gh) fy = t.y - gh.timeOfImpact;
           }
           // smooth small step-ups/downs (curbs, autostep, sand<->slope seam) — snap when airborne or big jumps
-          if (L.visY === null || !P.state.grounded || Math.abs(fy - L.visY) > 0.6) L.visY = fy;
+          if (
+            L.visY === null ||
+            !P.state.grounded ||
+            Math.abs(fy - L.visY) > 0.6
+          )
+            L.visY = fy;
           else L.visY += (fy - L.visY) * Math.min(1, dt * 16);
           const SEA = seaLevel(game);
-          L.swimBlend += ((P.swimming ? 1 : 0) - L.swimBlend) * Math.min(1, dt * 4);
+          L.swimBlend +=
+            ((P.swimming ? 1 : 0) - L.swimBlend) * Math.min(1, dt * 4);
           const sb = L.swimBlend;
           const hx = Math.sin(P.heading),
             hz = Math.cos(P.heading);
@@ -2326,14 +2769,19 @@ async function boot() {
           const back = Math.sin(L.tilt) * 0.8;
           const rootY =
             L.visY * (1 - sb) +
-            (SEA - 0.05 - (L.dive || 0) + Math.sin(game.clock.elapsed * 1.7) * 0.04) * sb; // clip root sits at the water surface
+            (SEA -
+              (PLAYER_CRAWL ? 0.0 : 0.05) - // the crawl rides 5 cm higher: head out of the water (polish Nov 21)
+              (L.dive || 0) +
+              Math.sin(game.clock.elapsed * 1.7) * 0.04) *
+              sb; // clip root sits at the water surface
           character.root.rotation.order = 'YXZ';
           character.root.position.set(t.x - hx * back, rootY, t.z - hz * back);
           character.root.rotation.x = L.tilt;
           P.position.y = fy;
           character.root.rotation.y = P.heading;
           // anim speed: intended speed unless genuinely blocked, low-passed (no flicker from autostep/curbs)
-          const intended = L.blockT > 0.15 ? L.speedF : Math.min(moveSpeed, L.speedF + 1.2);
+          const intended =
+            L.blockT > 0.15 ? L.speedF : Math.min(moveSpeed, L.speedF + 1.2);
           L.animSpeed += (intended - L.animSpeed) * Math.min(1, dt * 8);
           const swim = P.swimming;
           const aSpeed = swim ? 1.2 + L.animSpeed * 0.9 : L.animSpeed;
@@ -2349,7 +2797,16 @@ async function boot() {
             character.update(simDt, {
               speed: swim ? 0 : aSpeed,
               groundSpeed: swim ? undefined : L.speedF,
-              idleStyle: swim ? 'swim' : undefined,
+              // swimming: treading water when still, the breaststroke under water (captured takes, Nov 21 pm)
+              idleStyle: swim
+                ? (L.dive || 0) > 0.3
+                  ? 'swimUnder'
+                  : L.speedF < 0.35
+                    ? 'swimTread'
+                    : 'swim'
+                : undefined,
+              crouch: !!P.state.crouch,
+              limp: !!(P.injury?.legL || P.injury?.legR),
               grounded: P.state.grounded || swim,
               jumping: P.state.jumping,
               sprint: P.state.sprint,
@@ -2367,8 +2824,15 @@ async function boot() {
               L.rippleT = 0.3;
             } // fx module spawns ripples/splashes for the player itself
           }
-          const stride = swim ? 1.7 : P.state.sprint ? 1.45 : L.speedF > 3 ? 1.15 : 0.75;
-          if ((P.state.grounded || swim) && L.speedF > 0.4) L.strideAcc += L.speedF * dt;
+          const stride = swim
+            ? 1.7
+            : P.state.sprint
+              ? 1.45
+              : L.speedF > 3
+                ? 1.15
+                : 0.75;
+          if ((P.state.grounded || swim) && L.speedF > 0.4)
+            L.strideAcc += L.speedF * dt;
           else L.strideAcc = Math.min(L.strideAcc, stride * 0.5);
           if (L.strideAcc >= stride) {
             L.strideAcc -= stride;
@@ -2402,7 +2866,12 @@ async function boot() {
         } catch (e) {
           console.error(e);
         }
-        tm('upd:' + (u.name || 'anon#' + game.updaters.indexOf(u)), t1);
+        // the label is made once per updater (it was a new string and an indexOf per updater per frame)
+        tm(
+          u.__tmK ||
+            (u.__tmK = 'upd:' + (u.name || 'anon#' + game.updaters.indexOf(u))),
+          t1,
+        );
       }
       {
         const t1 = performance.now();
@@ -2464,7 +2933,8 @@ async function boot() {
     {
       const t1 = performance.now();
       try {
-        if (!(game.cameraOverride && game.cameraOverride(dt, camera) === true)) updateCamera(dt);
+        if (!(game.cameraOverride && game.cameraOverride(dt, camera) === true))
+          updateCamera(dt);
       } catch (e) {
         console.error('[camera]', e);
       }
@@ -2479,7 +2949,11 @@ async function boot() {
         const px = P.position.x,
           py = P.position.y,
           pz = P.position.z;
-        camera.position.set(px + Math.sin(yaw) * dist, py + hgt, pz + Math.cos(yaw) * dist);
+        camera.position.set(
+          px + Math.sin(yaw) * dist,
+          py + hgt,
+          pz + Math.cos(yaw) * dist,
+        );
         camera.lookAt(px, py + 0.6, pz);
         camera.fov += (48 - camera.fov) * Math.min(1, dt * 1.5);
         camera.updateProjectionMatrix();

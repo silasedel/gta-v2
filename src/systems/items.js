@@ -94,7 +94,10 @@ const PERISH_BY_TAG = [
     /hot|grill|fried|pizza|burger|hot-?dog|taco|sandwich|empanada|croqueta|prepared|deli|rotisserie/,
     8,
   ],
-  [/coffee|cafecito|latte|cortadito|smoothie|shake|fresh-juice|batido|fountain/, 5],
+  [
+    /coffee|cafecito|latte|cortadito|smoothie|shake|fresh-juice|batido|fountain/,
+    5,
+  ],
   [/dairy|milk|yogurt|cream|egg/, 10],
   [/pastry|donut|bakery|bread|pastelito|churro/, 36],
   [/fruit|produce|vegetable|coconut|salad/, 48],
@@ -120,9 +123,13 @@ function sizeClass(p) {
 
 // Normalize a design-system product (or a hand-written definition) into the shape documented in README.md.
 export function normalizeDef(p) {
-  if (!p || typeof p.id !== 'string' || !p.id) throw new Error('item definition needs an id');
+  if (!p || typeof p.id !== 'string' || !p.id)
+    throw new Error('item definition needs an id');
   const tags = Array.isArray(p.tags) ? p.tags.map(String) : [];
-  const tagText = [p.id, p.sub, p.model, p.shelf, ...tags].filter(Boolean).join(' ').toLowerCase();
+  const tagText = [p.id, p.sub, p.model, p.shelf, ...tags]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
   const n = p.nutrition || {};
   const nutrition = {
     kcal: num(n.kcal),
@@ -156,20 +163,32 @@ export function normalizeDef(p) {
                 : 'clothing'
             : 'misc';
   }
-  const drinkable = category === 'drink' || category === 'alcohol' || (hasSips && !hasBites);
+  const drinkable =
+    category === 'drink' || category === 'alcohol' || (hasSips && !hasBites);
   // water in a drink: what is left of its volume after sugar and alcohol (design sizes are real-world)
   if (drinkable && !nutrition.waterMl) {
     const vol =
       p.volumeMl ??
       (p.size && typeof p.size === 'object'
-        ? num(p.size.w, 0.066) * num(p.size.d, 0.066) * num(p.size.h, 0.12) * 0.62 * 1e6
+        ? num(p.size.w, 0.066) *
+          num(p.size.d, 0.066) *
+          num(p.size.h, 0.12) *
+          0.62 *
+          1e6
         : num(p.sips, 6) * 45);
-    nutrition.waterMl = clamp(Math.round(vol - nutrition.alcoholG / 0.789), 20, 1500);
+    nutrition.waterMl = clamp(
+      Math.round(vol - nutrition.alcoholG / 0.789),
+      20,
+      1500,
+    );
   }
   let use = p.use !== undefined ? p.use : null;
   if (use === null) {
     if (category === 'medicine') use = 'medicine';
-    else if (category === 'ticket' && /scratch|lottery/.test(tagText + ' ' + (p.category || '')))
+    else if (
+      category === 'ticket' &&
+      /scratch|lottery/.test(tagText + ' ' + (p.category || ''))
+    )
       use = 'scratch';
     else if (drinkable) use = 'drink';
     else if (category === 'food' || hasBites) use = 'eat';
@@ -181,13 +200,17 @@ export function normalizeDef(p) {
       : use === 'drink'
         ? num(p.sips) || num(p.portions)
         : num(p.portions);
-  if (!portions && use === 'eat') portions = clamp(Math.round(nutrition.kcal / 70), 1, 12);
-  if (!portions && use === 'drink') portions = clamp(Math.round(nutrition.waterMl / 45), 1, 14);
+  if (!portions && use === 'eat')
+    portions = clamp(Math.round(nutrition.kcal / 70), 1, 12);
+  if (!portions && use === 'drink')
+    portions = clamp(Math.round(nutrition.waterMl / 45), 1, 14);
   if (!portions && use === 'medicine') portions = 1;
   let quality = p.quality || null;
   if (!quality) {
     if (p.junk === true) quality = 'junk';
-    else if (/fresh|fruit|salad|produce|grilled-fish|coconut|smoothie/.test(tagText))
+    else if (
+      /fresh|fruit|salad|produce|grilled-fish|coconut|smoothie/.test(tagText)
+    )
       quality = 'fresh';
     else if (
       /meal|plate|entree|dinner|combo|sandwich|bowl/.test(tagText) ||
@@ -196,7 +219,8 @@ export function normalizeDef(p) {
       quality = 'meal';
     else quality = 'snack';
   }
-  let perishHours = p.perishHours !== undefined ? p.perishHours : (p.shelfLifeHours ?? null);
+  let perishHours =
+    p.perishHours !== undefined ? p.perishHours : (p.shelfLifeHours ?? null);
   if (
     perishHours === null &&
     (use === 'eat' || use === 'drink') &&
@@ -221,7 +245,8 @@ export function normalizeDef(p) {
   const size = sizeClass(p);
   const explicit = {};
   for (const e of Array.isArray(p.effects) ? p.effects : [])
-    if (e && e.type) explicit[e.type] = { amount: num(e.amount), seconds: num(e.seconds) };
+    if (e && e.type)
+      explicit[e.type] = { amount: num(e.amount), seconds: num(e.seconds) };
   return {
     id: p.id,
     name: p.name || p.id,
@@ -239,7 +264,8 @@ export function normalizeDef(p) {
     quality,
     perishHours,
     leftover: p.leftover || null,
-    hand: p.hand || (p.hold === 'two-hands' || size >= SIZE.HUGE ? 'two' : 'one'),
+    hand:
+      p.hand || (p.hold === 'two-hands' || size >= SIZE.HUGE ? 'two' : 'one'),
     hold: p.hold || null,
     throwable: p.throwable !== false,
     tags,
@@ -304,7 +330,9 @@ export function createItems(sys) {
     return typeof filter === 'function'
       ? out.filter(filter)
       : filter
-        ? out.filter((d) => Object.entries(filter).every(([k, v]) => d[k] === v))
+        ? out.filter((d) =>
+            Object.entries(filter).every(([k, v]) => d[k] === v),
+          )
         : out;
   };
   I.invalidate = (id) => {
@@ -332,7 +360,9 @@ export function createItems(sys) {
   I.spoilAt = (item, now = sys.time?.now ?? 0) => {
     const s = item?.state?.spoilAt;
     if (s === undefined || s === null) return Infinity;
-    return item.state.cooledAt !== undefined ? s + (now - item.state.cooledAt) * 0.75 : s;
+    return item.state.cooledAt !== undefined
+      ? s + (now - item.state.cooledAt) * 0.75
+      : s;
   };
   I.isSpoiled = (item, now = sys.time?.now ?? 0) => now >= I.spoilAt(item, now);
   I.freshness = (item, now = sys.time?.now ?? 0) => {
@@ -342,7 +372,12 @@ export function createItems(sys) {
     return clamp((end - now) / (def.perishHours * 60));
   };
   I.setCooled = (item, cooled, now = sys.time?.now ?? 0) => {
-    if (!item?.state || item.state.spoilAt === undefined || item.state.spoilAt === null) return;
+    if (
+      !item?.state ||
+      item.state.spoilAt === undefined ||
+      item.state.spoilAt === null
+    )
+      return;
     if (cooled && item.state.cooledAt === undefined) item.state.cooledAt = now;
     else if (!cooled && item.state.cooledAt !== undefined) {
       item.state.spoilAt += (now - item.state.cooledAt) * 0.75;
@@ -351,19 +386,24 @@ export function createItems(sys) {
   };
   // Two instances can share a stack only when they are indistinguishable.
   I.canStack = (a, b) => {
-    if (!a || !b || a.id !== b.id || a.stolen !== b.stolen || a.meta || b.meta) return false;
+    if (!a || !b || a.id !== b.id || a.stolen !== b.stolen || a.meta || b.meta)
+      return false;
     const sa = a.state || {},
       sb = b.state || {};
-    if ((sa.used || 0) !== 0 || (sb.used || 0) !== 0 || sa.open || sb.open) return false;
-    if ((sa.cooledAt === undefined) !== (sb.cooledAt === undefined)) return false;
+    if ((sa.used || 0) !== 0 || (sb.used || 0) !== 0 || sa.open || sb.open)
+      return false;
+    if ((sa.cooledAt === undefined) !== (sb.cooledAt === undefined))
+      return false;
     const pa = sa.spoilAt ?? null,
       pb = sb.spoilAt ?? null;
     if ((pa === null) !== (pb === null)) return false;
     if (pa !== null && Math.abs(pa - pb) > 30) return false; // made within half an hour of each other
     for (const k of Object.keys(sa))
-      if (!['used', 'bornAt', 'spoilAt', 'cooledAt', 'open'].includes(k)) return false;
+      if (!['used', 'bornAt', 'spoilAt', 'cooledAt', 'open'].includes(k))
+        return false;
     for (const k of Object.keys(sb))
-      if (!['used', 'bornAt', 'spoilAt', 'cooledAt', 'open'].includes(k)) return false;
+      if (!['used', 'bornAt', 'spoilAt', 'cooledAt', 'open'].includes(k))
+        return false;
     return true;
   };
   I.units = (item) => {
@@ -373,7 +413,9 @@ export function createItems(sys) {
   I.weight = (item) => {
     const d = I.def(item?.id);
     if (!d) return 0;
-    const left = d.portions ? 1 - 0.85 * clamp((item.state?.used || 0) / d.portions) : 1;
+    const left = d.portions
+      ? 1 - 0.85 * clamp((item.state?.used || 0) / d.portions)
+      : 1;
     return d.weight * (item.qty || 1) * left;
   };
   I.label = (item) => {
@@ -407,12 +449,18 @@ export function createItems(sys) {
     const kind =
       d.tier === 'luxury'
         ? 'luxury'
-        : d.soldAt?.some((s) => /supermarket|convenience|fuel|pharmacy|discount/.test(s)) &&
+        : d.soldAt?.some((s) =>
+              /supermarket|convenience|fuel|pharmacy|discount/.test(s),
+            ) &&
             (d.category === 'food' || d.category === 'drink')
           ? 'grocery'
           : KIND[d.category] || 'retail';
     return sys.economy
-      ? sys.economy.price(d.price, { district: opts.district, kind, mul: opts.mul })
+      ? sys.economy.price(d.price, {
+          district: opts.district,
+          kind,
+          mul: opts.mul,
+        })
       : d.price;
   };
   // What a pawn shop or fence pays. Stolen goods only sell to a fence, for less.
@@ -420,7 +468,9 @@ export function createItems(sys) {
     const d = I.def(item?.id);
     if (!d) return 0;
     if (item.stolen && !fence) return 0;
-    const used = d.portions ? 1 - clamp((item.state?.used || 0) / d.portions) : 1;
+    const used = d.portions
+      ? 1 - clamp((item.state?.used || 0) / d.portions)
+      : 1;
     const consumable = d.use === 'eat' || d.use === 'drink';
     const rate = consumable ? 0 : fence ? 0.22 : 0.4;
     return Math.round(d.price * rate * used * (item.qty || 1) * 100) / 100;

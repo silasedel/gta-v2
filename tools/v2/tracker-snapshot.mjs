@@ -6,7 +6,10 @@ import path from 'node:path';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../..',
+);
 const P = (f) => path.join(ROOT, f);
 const J = (f) => {
   try {
@@ -32,7 +35,19 @@ for (const s of (stats.recentShots || [])
     const out = path.join(tmp, shots.length + '.jpg');
     execFileSync(
       'sips',
-      ['-s', 'format', 'jpeg', '-s', 'formatOptions', '70', '-Z', '800', P(s.file), '--out', out],
+      [
+        '-s',
+        'format',
+        'jpeg',
+        '-s',
+        'formatOptions',
+        '70',
+        '-Z',
+        '800',
+        P(s.file),
+        '--out',
+        out,
+      ],
       { stdio: 'ignore' },
     );
     shots.push({
@@ -44,7 +59,14 @@ for (const s of (stats.recentShots || [])
   }
 }
 fs.rmSync(tmp, { recursive: true, force: true });
-const snap = { plan, agents, stats, tracks, shots, at: new Date().toISOString() };
+const snap = {
+  plan,
+  agents,
+  stats,
+  tracks,
+  shots,
+  at: new Date().toISOString(),
+};
 const html = fs
   .readFileSync(P('docs/v2/tracker.html'), 'utf8')
   .replace(

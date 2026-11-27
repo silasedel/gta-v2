@@ -45,7 +45,11 @@ function boardPath(d = 0) {
   return p;
 }
 
-export function paintKeysWelcome({ width = 4096, seed = 113, weather = 1 } = {}) {
+export function paintKeysWelcome({
+  width = 4096,
+  seed = 113,
+  weather = 1,
+} = {}) {
   const P = createPainter({ width, designW: DW, designH: DH, seed });
   const c = P.c,
     R = P.R;
@@ -175,12 +179,23 @@ export function paintKeysWelcome({ width = 4096, seed = 113, weather = 1 } = {})
   ]) {
     const pts = [[x0, HORIZON + 1]];
     for (let x = x0; x <= x1; x += 9)
-      pts.push([x, HORIZON - hh * Math.sin(((x - x0) / (x1 - x0)) * Math.PI) * (0.75 + R() * 0.4)]);
+      pts.push([
+        x,
+        HORIZON -
+          hh * Math.sin(((x - x0) / (x1 - x0)) * Math.PI) * (0.75 + R() * 0.4),
+      ]);
     pts.push([x1, HORIZON + 1]);
     const isl = P.poly(pts);
     P.fill(isl, '#2d6b5a');
     P.within(isl, () => {
-      P.blob((x0 + x1) / 2, HORIZON - hh, (x1 - x0) / 2, hh * 0.7, '#6fa56b', 0.55);
+      P.blob(
+        (x0 + x1) / 2,
+        HORIZON - hh,
+        (x1 - x0) / 2,
+        hh * 0.7,
+        '#6fa56b',
+        0.55,
+      );
     });
     P.carveFill(isl, 0.25);
     c.fillStyle = 'rgba(20,70,70,0.35)';
@@ -216,7 +231,10 @@ export function paintKeysWelcome({ width = 4096, seed = 113, weather = 1 } = {})
       const pts = [];
       for (let s = 0; s <= 6; s++) {
         const t = s / 6;
-        pts.push([x + lam * t, y + amp * Math.sin(Math.PI * t) + R.gauss() * 0.3]);
+        pts.push([
+          x + lam * t,
+          y + amp * Math.sin(Math.PI * t) + R.gauss() * 0.3,
+        ]);
       }
       const w = 1.3 + 0.14 * k;
       P.liner(
@@ -226,11 +244,17 @@ export function paintKeysWelcome({ width = 4096, seed = 113, weather = 1 } = {})
         '#083f55',
         { alpha: 0.32, taper: 0.3, groove: -0.16 },
       );
-      P.liner(pts, w * 1.4, w, k < 5 ? '#ffe9b0' : R() < 0.5 ? '#9be5d8' : '#c7f3ea', {
-        alpha: 0.4 + 0.012 * k,
-        taper: 0.35,
-        groove: 0.2,
-      });
+      P.liner(
+        pts,
+        w * 1.4,
+        w,
+        k < 5 ? '#ffe9b0' : R() < 0.5 ? '#9be5d8' : '#c7f3ea',
+        {
+          alpha: 0.4 + 0.012 * k,
+          taper: 0.35,
+          groove: 0.2,
+        },
+      );
     }
   }
   // glitter path under the sun
@@ -467,7 +491,12 @@ export function paintKeysWelcome({ width = 4096, seed = 113, weather = 1 } = {})
       [219, 566],
     ])
       for (let i = 0; i < 3; i++) {
-        const e = P.ellipse(ox + lx * s, oy + ly * s + 2, 22 + i * 15, 5 + i * 3.4);
+        const e = P.ellipse(
+          ox + lx * s,
+          oy + ly * s + 2,
+          22 + i * 15,
+          5 + i * 3.4,
+        );
         P.stroke(e, i ? '#bfeee4' : '#f4fffb', 2.6 - i * 0.6, 0.75 - i * 0.2);
         P.carve(e, 2, 0.25);
       }

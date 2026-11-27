@@ -5,7 +5,8 @@ import * as THREE from 'three';
 import { note } from './prof.js';
 import { css, inkOn } from './util.js';
 
-const NODEFER = typeof location !== 'undefined' && /[?&]nodefer=1\b/.test(location.search); // r7: ?nodefer=1 = cells drawn at once (A/B)
+const NODEFER =
+  typeof location !== 'undefined' && /[?&]nodefer=1\b/.test(location.search); // r7: ?nodefer=1 = cells drawn at once (A/B)
 export class Atlas {
   constructor(size = 2048, pad = 4) {
     this.size = size;
@@ -71,12 +72,23 @@ export class Atlas {
       g.drawImage(p.c, x, y, w, 1, x, y - P, w, P);
       g.drawImage(p.c, x, y + h - 1, w, 1, x, y + h, w, P);
       g.drawImage(p.c, x, y - P, 1, h + 2 * P, x - P, y - P, P, h + 2 * P);
-      g.drawImage(p.c, x + w - 1, y - P, 1, h + 2 * P, x + w, y - P, P, h + 2 * P);
+      g.drawImage(
+        p.c,
+        x + w - 1,
+        y - P,
+        1,
+        h + 2 * P,
+        x + w,
+        y - P,
+        P,
+        h + 2 * P,
+      );
       p.dirty = true;
       note('cell:' + String(key).slice(0, 24), performance.now() - tc);
     };
     let dj = null;
-    if (this.deferQ && !this.direct && !NODEFER) this.deferQ.push((dj = { job, p, cl: null }));
+    if (this.deferQ && !this.direct && !NODEFER)
+      this.deferQ.push((dj = { job, p, cl: null }));
     else {
       job();
       p.tex.needsUpdate = true;
@@ -119,7 +131,8 @@ export class Atlas {
       const i = q.findIndex((j) => j.cl === cl);
       if (i >= 0) q.splice(i, 1);
     }
-    /* the redraw replaces its pending first draw */ const p = this.pages[cl.page],
+    /* the redraw replaces its pending first draw */ const p =
+        this.pages[cl.page],
       [x, y, w, h] = cl.px,
       g = p.g;
     g.save();
@@ -151,7 +164,8 @@ export const FONTS = {
   light: '400 PX "Helvetica Neue", Helvetica, Arial, sans-serif',
   serif: '700 PX Georgia, "Times New Roman", serif',
   slab: '700 PX Rockwell, "Courier New", Georgia, serif',
-  script: 'italic 700 PX "Brush Script MT", "Snell Roundhand", "Segoe Script", cursive',
+  script:
+    'italic 700 PX "Brush Script MT", "Snell Roundhand", "Segoe Script", cursive',
   mono: '600 PX "Courier New", Menlo, monospace',
   round: '700 PX "Arial Rounded MT Bold", "Trebuchet MS", Verdana, sans-serif',
   impact: '400 PX Impact, "Arial Narrow Bold", "Arial Black", sans-serif',
@@ -175,8 +189,11 @@ export function text(g, str, x, y, w, h, o = {}) {
       const words = str.split(/\s+/);
       lines = [''];
       for (const wd of words) {
-        const t = lines[lines.length - 1] ? lines[lines.length - 1] + ' ' + wd : wd;
-        if (g.measureText(t).width > w && lines[lines.length - 1]) lines.push(wd);
+        const t = lines[lines.length - 1]
+          ? lines[lines.length - 1] + ' ' + wd
+          : wd;
+        if (g.measureText(t).width > w && lines[lines.length - 1])
+          lines.push(wd);
         else lines[lines.length - 1] = t;
       }
     }
@@ -196,7 +213,12 @@ export function text(g, str, x, y, w, h, o = {}) {
   }
   const lh = px * 1.08,
     y0 = y + h / 2 - ((lines.length - 1) * lh) / 2,
-    ax = g.textAlign === 'center' ? x + w / 2 : g.textAlign === 'right' ? x + w : x;
+    ax =
+      g.textAlign === 'center'
+        ? x + w / 2
+        : g.textAlign === 'right'
+          ? x + w
+          : x;
   lines.forEach((l, i) => {
     if (o.stroke) {
       g.lineJoin = 'round';

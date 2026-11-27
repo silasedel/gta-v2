@@ -111,7 +111,8 @@ export function initHydrantSpray(game) {
       const fade = s.t > LIFE - 6 ? Math.max(0, (LIFE - s.t) / 6) : 1;
       s.col.material.uniforms.uT.value = s.t;
       s.col.material.uniforms.uA.value = fade;
-      s.col.scale.y = s.h * (0.3 + 0.7 * fade) * (0.96 + Math.sin(s.t * 9) * 0.04);
+      s.col.scale.y =
+        s.h * (0.3 + 0.7 * fade) * (0.96 + Math.sin(s.t * 9) * 0.04);
       const P = s.pos,
         V = s.vel;
       for (let i = 0; i < DROPS; i++) {

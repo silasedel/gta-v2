@@ -34,7 +34,8 @@ function mats() {
       }
     }
     g.fillStyle = 'rgba(230,220,200,.12)';
-    for (let k = 0; k < 40; k++) g.fillRect(Math.random() * w, Math.random() * h, 60, 30); // sun bleach
+    for (let k = 0; k < 40; k++)
+      g.fillRect(Math.random() * w, Math.random() * h, 60, 30); // sun bleach
   });
   planks.wrapS = planks.wrapT = THREE.RepeatWrapping;
   const counter = canvasTex(512, 256, (g, w, h) => {
@@ -85,14 +86,26 @@ function mats() {
     }
   });
   MATS = {
-    planks: new THREE.MeshStandardMaterial({ name: 'jsStandPlanks', map: planks, roughness: 0.9 }),
-    post: new THREE.MeshStandardMaterial({ name: 'jsStandPost', color: 0x6f5640, roughness: 0.9 }),
+    planks: new THREE.MeshStandardMaterial({
+      name: 'jsStandPlanks',
+      map: planks,
+      roughness: 0.9,
+    }),
+    post: new THREE.MeshStandardMaterial({
+      name: 'jsStandPost',
+      color: 0x6f5640,
+      roughness: 0.9,
+    }),
     counter: new THREE.MeshStandardMaterial({
       name: 'jsStandCounter',
       map: counter,
       roughness: 0.8,
     }),
-    top: new THREE.MeshStandardMaterial({ name: 'jsStandTop', color: 0xe9e4d6, roughness: 0.55 }),
+    top: new THREE.MeshStandardMaterial({
+      name: 'jsStandTop',
+      color: 0xe9e4d6,
+      roughness: 0.55,
+    }),
     canvas: new THREE.MeshStandardMaterial({
       name: 'jsStandCanvas',
       map: canvas,
@@ -107,8 +120,16 @@ function mats() {
       alphaTest: 0.5,
       side: THREE.DoubleSide,
     }),
-    vest: new THREE.MeshStandardMaterial({ name: 'jsVest', color: 0xff6a1a, roughness: 0.7 }),
-    strap: new THREE.MeshStandardMaterial({ name: 'jsStrap', color: 0x15171b, roughness: 0.8 }),
+    vest: new THREE.MeshStandardMaterial({
+      name: 'jsVest',
+      color: 0xff6a1a,
+      roughness: 0.7,
+    }),
+    strap: new THREE.MeshStandardMaterial({
+      name: 'jsStrap',
+      color: 0x15171b,
+      roughness: 0.8,
+    }),
     steel: new THREE.MeshStandardMaterial({
       name: 'jsRack',
       color: 0xc9ccd0,
@@ -199,7 +220,10 @@ export function buildStand(o = {}) {
     return m;
   };
   const cyl = (r, h, mat, x, y, z) => {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.05, h, 10), mat);
+    const m = new THREE.Mesh(
+      new THREE.CylinderGeometry(r, r * 1.05, h, 10),
+      mat,
+    );
     m.position.set(x, y, z);
     m.castShadow = m.receiveShadow = true;
     group.add(m);
@@ -209,7 +233,8 @@ export function buildStand(o = {}) {
   const deck = box(4.4, 0.12, 3.2, M.planks, 0, DECK_Y - 0.06, 0);
   {
     const uv = deck.geometry.attributes.uv;
-    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 2.2, uv.getY(i) * 1.6);
+    for (let i = 0; i < uv.count; i++)
+      uv.setXY(i, uv.getX(i) * 2.2, uv.getY(i) * 1.6);
   }
   group.userData.surface = 'wood';
   for (const x of [-2.05, 0, 2.05])
@@ -249,7 +274,8 @@ export function buildStand(o = {}) {
   roof.rotation.x = 0.07;
   {
     const uv = roof.geometry.attributes.uv;
-    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 1.5, uv.getY(i));
+    for (let i = 0; i < uv.count; i++)
+      uv.setXY(i, uv.getX(i) * 1.5, uv.getY(i));
   }
   const vg = new THREE.PlaneGeometry(4.7, 0.3);
   for (const [x, z, ry, len] of [
@@ -258,7 +284,10 @@ export function buildStand(o = {}) {
     [2.36, 0, Math.PI / 2, 3.5],
     [-2.36, 0, -Math.PI / 2, 3.5],
   ]) {
-    const v = new THREE.Mesh(len === 4.7 ? vg : new THREE.PlaneGeometry(3.5, 0.3), M.valance);
+    const v = new THREE.Mesh(
+      len === 4.7 ? vg : new THREE.PlaneGeometry(3.5, 0.3),
+      M.valance,
+    );
     v.position.set(x, DECK_Y + 2.47 + (z > 0 ? 0.12 : z < 0 ? -0.12 : 0), z);
     v.rotation.y = ry;
     group.add(v);
@@ -359,6 +388,11 @@ export function buildStand(o = {}) {
     u.rotation.y = 2.9;
     group.add(u);
   });
-  return { group, colliders, deckY: DECK_Y, attendant: { x: 0.4, y: DECK_Y, z: 0.55 } };
+  return {
+    group,
+    colliders,
+    deckY: DECK_Y,
+    attendant: { x: 0.4, y: DECK_Y, z: 0.55 },
+  };
 }
 export const standMats = () => mats();

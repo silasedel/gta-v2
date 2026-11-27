@@ -14,7 +14,8 @@ export async function createInteriors(game, opts = {}) {
   let v2 = null,
     legacy = null;
   try {
-    game.__lotFitter = game.__lotFitter || createLotFitter(game.city?.mapLayers?.buildingPolys);
+    game.__lotFitter =
+      game.__lotFitter || createLotFitter(game.city?.mapLayers?.buildingPolys);
     v2 = createEngine(game, { fitter: game.__lotFitter, ...opts });
     game.interiorsV2 = v2;
     v2.hooks.interact = createInteraction(game, v2);
@@ -52,7 +53,10 @@ export async function createInteriors(game, opts = {}) {
       }
     }, // shops pass: painted shop rooms step aside for shown interiors
     stats(reset) {
-      return { ...(legacy?.stats?.(reset) || {}), v2: v2?.stats(reset) || null };
+      return {
+        ...(legacy?.stats?.(reset) || {}),
+        v2: v2?.stats(reset) || null,
+      };
     },
     get fitStats() {
       return legacy?.fitStats || null;
@@ -60,7 +64,12 @@ export async function createInteriors(game, opts = {}) {
     // dev check: clerk-vs-furniture overlaps and narrow clerk lanes, over every v1 shop type x layout x room size and every built interior (0 / 0 expected)
     auditClerks() {
       const a = v2?.auditClerks?.() || { built: [], overlaps: 0, narrow: 0 },
-        l = legacy?.auditClerks?.() || { built: [], overlaps: 0, narrow: 0, layouts: null };
+        l = legacy?.auditClerks?.() || {
+          built: [],
+          overlaps: 0,
+          narrow: 0,
+          layouts: null,
+        };
       return {
         overlaps: a.overlaps + l.overlaps,
         narrow: a.narrow + l.narrow,

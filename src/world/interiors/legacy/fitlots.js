@@ -32,7 +32,13 @@ function samples(r, inset = 0.3) {
     hd = Math.max(0.05, r.hd - inset);
   for (let i = 0; i < SAMPLES; i++)
     for (let j = 0; j < SAMPLES; j++)
-      out.push(toWorld(r, -hw + (2 * hw * i) / (SAMPLES - 1), -hd + (2 * hd * j) / (SAMPLES - 1)));
+      out.push(
+        toWorld(
+          r,
+          -hw + (2 * hw * i) / (SAMPLES - 1),
+          -hd + (2 * hd * j) / (SAMPLES - 1),
+        ),
+      );
   return out;
 }
 // exact oriented-rectangle overlap (separating axis), rects shrunk by eps so touching edges don't count
@@ -83,7 +89,8 @@ function pointInPoly(poly, x, z) {
       zi = poly[i][1],
       xj = poly[j][0],
       zj = poly[j][1];
-    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) inside = !inside;
+    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi)
+      inside = !inside;
   }
   return inside;
 }
@@ -130,7 +137,14 @@ export function createLotFitter(buildingPolys = []) {
   const polysAt = (x, z) =>
     bg
       .at(x, z)
-      .filter((p) => x >= p.x0 && x <= p.x1 && z >= p.z0 && z <= p.z1 && pointInPoly(p.o, x, z));
+      .filter(
+        (p) =>
+          x >= p.x0 &&
+          x <= p.x1 &&
+          z >= p.z0 &&
+          z <= p.z1 &&
+          pointInPoly(p.o, x, z),
+      );
   const lg = grid(20);
   const accepted = [];
   const rects = new Map();
@@ -152,7 +166,8 @@ export function createLotFitter(buildingPolys = []) {
     const r0 = rectOf(sf.x, sf.z, sf.w, sf.d, facing);
     const hostVotes = new Map();
     for (const [x, z] of samples(r0, 0.4))
-      for (const p of polysAt(x, z)) hostVotes.set(p, (hostVotes.get(p) || 0) + 1);
+      for (const p of polysAt(x, z))
+        hostVotes.set(p, (hostVotes.get(p) || 0) + 1);
     let host = null,
       best = 0;
     for (const [p, v] of hostVotes)
@@ -223,7 +238,10 @@ export function createLotFitter(buildingPolys = []) {
     if (!fresh.length) return res;
     stats.total += fresh.length;
     stats.batches++;
-    fresh.sort((a, b) => !!b.poi - !!a.poi || b.w * b.d - a.w * a.d || (a.id ?? 0) - (b.id ?? 0));
+    fresh.sort(
+      (a, b) =>
+        !!b.poi - !!a.poi || b.w * b.d - a.w * a.d || (a.id ?? 0) - (b.id ?? 0),
+    );
     for (const sf of fresh) fitOne(sf);
     return res;
   }
@@ -274,7 +292,8 @@ export function createLotFitter(buildingPolys = []) {
     for (const [px, pz] of samples(strip, 0)) {
       if (!r.host || !pointInPoly(r.host.o, px, pz)) return false;
       if (polysAt(px, pz).some((p) => p !== r.host)) return false;
-      if (lg.at(px, pz).some((a) => a !== r && inRect(a, px, pz, -0.1))) return false;
+      if (lg.at(px, pz).some((a) => a !== r && inRect(a, px, pz, -0.1)))
+        return false;
       if (
         raw
           .at(px, pz)
@@ -322,7 +341,16 @@ export function createLotFitter(buildingPolys = []) {
     stats.grown = (stats.grown || 0) + 1;
     return v;
   }
-  return { fit, res, stats, overlapsAfter, get: (sf) => res.get(sf), addRaw, room, grow };
+  return {
+    fit,
+    res,
+    stats,
+    overlapsAfter,
+    get: (sf) => res.get(sf),
+    addRaw,
+    room,
+    grow,
+  };
 }
 
 export function fitLots(lots, buildingPolys = []) {
@@ -331,7 +359,9 @@ export function fitLots(lots, buildingPolys = []) {
   let before = 0;
   {
     const rg = grid(20);
-    const rects = lots.map((sf) => rectOf(sf.x, sf.z, sf.w, sf.d, sf.facing || 0));
+    const rects = lots.map((sf) =>
+      rectOf(sf.x, sf.z, sf.w, sf.d, sf.facing || 0),
+    );
     rects.forEach((r, i) => {
       const R = Math.hypot(r.hw, r.hd);
       rg.add(i, r.x - R, r.z - R, r.x + R, r.z + R);
@@ -349,6 +379,10 @@ export function fitLots(lots, buildingPolys = []) {
     before = seen.size;
   }
   const res = F.fit(lots);
-  res.stats = { ...F.stats, overlapPairsBefore: before, overlapPairsAfter: F.overlapsAfter() };
+  res.stats = {
+    ...F.stats,
+    overlapPairsBefore: before,
+    overlapPairsAfter: F.overlapsAfter(),
+  };
   return res;
 }

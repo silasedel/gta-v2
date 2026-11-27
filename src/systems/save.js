@@ -30,12 +30,16 @@ export function decodeRecord(text) {
   } catch (e) {
     throw new Error('record is not valid JSON');
   }
-  if (!env || env.format !== SAVE_FORMAT) throw new Error('not a Southline save');
+  if (!env || env.format !== SAVE_FORMAT)
+    throw new Error('not a Southline save');
   if (typeof env.payload !== 'string' || typeof env.checksum !== 'string')
     throw new Error('record is incomplete');
-  if (checksum(env.payload) !== env.checksum) throw new Error('checksum mismatch');
+  if (checksum(env.payload) !== env.checksum)
+    throw new Error('checksum mismatch');
   if (!(env.v <= SAVE_FORMAT_VERSION))
-    throw new Error(`save format ${env.v} is newer than this build (${SAVE_FORMAT_VERSION})`);
+    throw new Error(
+      `save format ${env.v} is newer than this build (${SAVE_FORMAT_VERSION})`,
+    );
   let body;
   try {
     body = JSON.parse(env.payload);
@@ -47,7 +51,12 @@ export function decodeRecord(text) {
     if (!m) throw new Error(`no migration from save format ${v}`);
     body = m(body);
   }
-  if (!body || typeof body !== 'object' || typeof body.slices !== 'object' || !body.slices)
+  if (
+    !body ||
+    typeof body !== 'object' ||
+    typeof body.slices !== 'object' ||
+    !body.slices
+  )
     throw new Error('record has no slices');
   return body;
 }
@@ -96,13 +105,15 @@ export function createSave(sys) {
   };
 
   const keyOf = (slot, kind) => `save.${slot}.${kind}`;
-  const sorted = () => [...reg.values()].sort((a, b) => a.order - b.order || a.seq - b.seq);
+  const sorted = () =>
+    [...reg.values()].sort((a, b) => a.order - b.order || a.seq - b.seq);
   const queue = (fn) => {
     const p = chain.then(fn, fn);
     chain = p.catch(() => {});
     return p;
   };
-  const storage = async () => sys.storage || (sys.storage = await sys.openStorage());
+  const storage = async () =>
+    sys.storage || (sys.storage = await sys.openStorage());
 
   function buildMeta() {
     let m = {};
@@ -111,15 +122,25 @@ export function createSave(sys) {
     } catch (e) {
       console.error('[save] meta provider failed', e);
     }
-    return { ...m, playtime: Math.round(S.playtime), version: sys.appVersion || '' };
+    return {
+      ...m,
+      playtime: Math.round(S.playtime),
+      version: sys.appVersion || '',
+    };
   }
 
   // ---------------------------------------------------------------- registry
   S.register = (key, def) => {
     if (typeof key !== 'string' || !key)
       throw new Error('save.register: key must be a non-empty string');
-    if (!def || typeof def.save !== 'function' || typeof def.load !== 'function')
-      throw new Error(`save.register('${key}'): save() and load() are required`);
+    if (
+      !def ||
+      typeof def.save !== 'function' ||
+      typeof def.load !== 'function'
+    )
+      throw new Error(
+        `save.register('${key}'): save() and load() are required`,
+      );
     const r = {
       key,
       version: Number.isInteger(def.version) ? def.version : 1,
@@ -131,7 +152,11 @@ export function createSave(sys) {
     };
     reg.set(key, r);
     if (S.loaded)
-      applySlice(r, pending[key], lastInfo || { slot: S.slot, isNewGame: S.isNewGame, savedAt: 0 });
+      applySlice(
+        r,
+        pending[key],
+        lastInfo || { slot: S.slot, isNewGame: S.isNewGame, savedAt: 0 },
+      );
     return r;
   };
   S.unregister = (key) => reg.delete(key);
@@ -176,9 +201,15 @@ export function createSave(sys) {
       try {
         const data = r.save();
         if (data === undefined) continue;
-        slices[r.key] = { v: r.version, data: JSON.parse(stableStringify(data)) };
+        slices[r.key] = {
+          v: r.version,
+          data: JSON.parse(stableStringify(data)),
+        };
       } catch (e) {
-        console.error(`[save] save '${r.key}' failed; keeping its previous data`, e);
+        console.error(
+          `[save] save '${r.key}' failed; keeping its previous data`,
+          e,
+        );
       }
     }
     pending = slices;
@@ -219,7 +250,11 @@ export function createSave(sys) {
     const bak = await st.get(keyOf(slot, kind) + '.bak');
     if (bak) {
       try {
-        return { body: decodeRecord(bak), recovered: true, reason: reason || 'record missing' };
+        return {
+          body: decodeRecord(bak),
+          recovered: true,
+          reason: reason || 'record missing',
+        };
       } catch (e) {
         reason = (reason ? reason + '; ' : '') + 'backup: ' + e.message;
       }
@@ -331,7 +366,8 @@ export function createSave(sys) {
     S.createdAt = body ? body.createdAt || sys.realNow() : sys.realNow();
     lastInfo = { slot, isNewGame, savedAt: body ? body.savedAt : 0, kind };
     let failed = 0;
-    for (const r of sorted()) if (!applySlice(r, pending[r.key], lastInfo)) failed++;
+    for (const r of sorted())
+      if (!applySlice(r, pending[r.key], lastInfo)) failed++;
     autoT = 0;
     return failed;
   }
@@ -340,9 +376,13 @@ export function createSave(sys) {
     queue(async () => {
       S.busy = true;
       try {
-        const rec = kind ? { ...(await readRecord(slot, kind)), kind } : await newest(slot);
-        if (!rec || !rec.body) return { ok: false, reason: rec?.reason || 'no_save' };
-        if (rec.recovered) emit('saveRecovered', { slot, kind: rec.kind, reason: rec.reason });
+        const rec = kind
+          ? { ...(await readRecord(slot, kind)), kind }
+          : await newest(slot);
+        if (!rec || !rec.body)
+          return { ok: false, reason: rec?.reason || 'no_save' };
+        if (rec.recovered)
+          emit('saveRecovered', { slot, kind: rec.kind, reason: rec.reason });
         const failed = applyBody(rec.body, slot, rec.kind, false);
         try {
           const st = await storage();
@@ -360,7 +400,13 @@ export function createSave(sys) {
           recovered: !!rec.recovered,
           failedSlices: failed,
         });
-        return { ok: true, slot, kind: rec.kind, meta: rec.body.meta, recovered: !!rec.recovered };
+        return {
+          ok: true,
+          slot,
+          kind: rec.kind,
+          meta: rec.body.meta,
+          recovered: !!rec.recovered,
+        };
       } catch (e) {
         console.error('[save] load failed', e);
         return { ok: false, reason: e?.message || String(e) };
@@ -402,7 +448,11 @@ export function createSave(sys) {
         for (const kind of KINDS) {
           const r = await readRecord(slot, kind);
           if (r.body) {
-            records[kind] = { ...r.body.meta, savedAt: r.body.savedAt, recovered: !!r.recovered };
+            records[kind] = {
+              ...r.body.meta,
+              savedAt: r.body.savedAt,
+              recovered: !!r.recovered,
+            };
             if (!latest || r.body.savedAt > latest.savedAt)
               latest = { ...r.body.meta, savedAt: r.body.savedAt, kind };
           } else if (r.corrupt) {
@@ -454,7 +504,8 @@ export function createSave(sys) {
       let slot = opts.slot;
       if (!slot) {
         const used = new Set(await slotIds());
-        for (let i = 1; i <= MAX_SLOTS && !slot; i++) if (!used.has('slot' + i)) slot = 'slot' + i;
+        for (let i = 1; i <= MAX_SLOTS && !slot; i++)
+          if (!used.has('slot' + i)) slot = 'slot' + i;
         if (!slot) return { ok: false, reason: 'no_free_slot' };
       }
       applyBody(null, slot, null, true);
@@ -487,7 +538,8 @@ export function createSave(sys) {
   // ---------------------------------------------------------------- export / import
   S.exportFile = async (slot, opts = {}) => {
     let body;
-    if ((!slot || slot === S.slot) && S.loaded) body = await queue(() => collect('manual'));
+    if ((!slot || slot === S.slot) && S.loaded)
+      body = await queue(() => collect('manual'));
     else {
       const n = await queue(() => newest(slot));
       body = n?.body;
@@ -497,7 +549,11 @@ export function createSave(sys) {
     const day = body.meta?.day ? `_Day${body.meta.day}` : '';
     const filename = `PortSolana_${body.slot || slot || 'save'}${day}.pssave`;
     const out = { ok: true, filename, text };
-    if (opts.download && typeof document !== 'undefined' && typeof Blob !== 'undefined') {
+    if (
+      opts.download &&
+      typeof document !== 'undefined' &&
+      typeof Blob !== 'undefined'
+    ) {
       try {
         const blob = new Blob([text], { type: 'application/json' });
         out.blob = blob;
@@ -529,7 +585,8 @@ export function createSave(sys) {
       let slot = opts.slot;
       if (!slot) {
         const used = new Set(await slotIds());
-        for (let i = 1; i <= MAX_SLOTS && !slot; i++) if (!used.has('slot' + i)) slot = 'slot' + i;
+        for (let i = 1; i <= MAX_SLOTS && !slot; i++)
+          if (!used.has('slot' + i)) slot = 'slot' + i;
         if (!slot) return { ok: false, reason: 'no_free_slot' };
       }
       body.slot = slot;
@@ -553,7 +610,11 @@ export function createSave(sys) {
   };
   Object.defineProperty(S, 'inhibited', { get: () => inhibitors.size > 0 });
   S.canAutosave = () =>
-    S.enabled && S.loaded && !S.busy && inhibitors.size === 0 && !sys.unsafeToSave?.();
+    S.enabled &&
+    S.loaded &&
+    !S.busy &&
+    inhibitors.size === 0 &&
+    !sys.unsafeToSave?.();
   // real seconds; called every frame by the host
   S.update = (realDt) => {
     if (!S.loaded) return;
@@ -571,6 +632,12 @@ export function createSave(sys) {
     autoT = Math.max(autoT, S.autosaveMinutes * 60 - delaySeconds);
   };
 
-  S._debug = { readRecord, writeRecord, keyOf, collect, pending: () => pending };
+  S._debug = {
+    readRecord,
+    writeRecord,
+    keyOf,
+    collect,
+    pending: () => pending,
+  };
   return S;
 }

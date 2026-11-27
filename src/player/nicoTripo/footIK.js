@@ -6,6 +6,12 @@ import * as THREE from 'three';
 import { createStairs } from './stairs.js';
 
 const UP = new THREE.Vector3(0, 1, 0);
+// ?footclear=0 (or globalThis.__footClear = false): the Nov 20 feet, no obstacle clearance and ground read from
+// inside solids (A/B)
+const CLEAR_ON = !(
+  typeof location !== 'undefined' && /[?&]footclear=0\b/.test(location.search)
+);
+const clearOn = () => CLEAR_ON && globalThis.__footClear !== false;
 const _h = new THREE.Vector3(),
   _k = new THREE.Vector3(),
   _a = new THREE.Vector3(),
@@ -59,6 +65,7 @@ export function createFootIK({ game, model, bone, root, mesh = null }) {
       flat: [0, 0],
       stair: [false, false],
       slide: [0, 0],
+      clear: [0, 0],
       pelvis: 0,
       active: false,
     },
@@ -75,12 +82,15 @@ export function createFootIK({ game, model, bone, root, mesh = null }) {
       for (let i = 0; i < pos.count; i++) {
         const y = pos.getY(i),
           x = pos.getX(i);
-        if (y < minY + 0.012 && (k === 0 ? x > 0.02 : x < -0.02)) cand.push([pos.getZ(i), i]);
+        if (y < minY + 0.012 && (k === 0 ? x > 0.02 : x < -0.02))
+          cand.push([pos.getZ(i), i]);
       }
       cand.sort((p, q) => p[0] - q[0]);
       const n = Math.min(16, cand.length);
       for (let j = 0; j < n; j++)
-        l.marks.push(cand[Math.floor((j * (cand.length - 1)) / Math.max(1, n - 1))][1]);
+        l.marks.push(
+          cand[Math.floor((j * (cand.length - 1)) / Math.max(1, n - 1))][1],
+        );
     }
   }
   const _m = new THREE.Vector3();
@@ -122,15 +132,99 @@ export function createFootIK({ game, model, bone, root, mesh = null }) {
         undefined,
         game.player?.collider,
       );
+      // a ray that starts inside a solid (the foot reached under a counter or into furniture taller than 0.55 m)
+      // hits at 0: that is not ground. Nov 21: it read the inside of the robbery counter as a floor 0.55 m up and lifted
+      // her foot onto the counter's edge, the knee into its face
       if (!hit) return null;
+      if (hit.timeOfImpact < 0.005 && clearOn()) return null;
       const gy = y + 0.55 - hit.timeOfImpact;
       // stair ramps run through the tread nosings: stand on the tread itself
       const tr = stairs.treadAt(x, z, gy);
-      if (tr !== null && tr <= gy + 0.02 && tr > gy - 0.3) return { y: tr, n: UP, stair: true };
+      if (tr !== null && tr <= gy + 0.02 && tr > gy - 0.3)
+        return { y: tr, n: UP, stair: true };
       return { y: gy, n: hit.normal };
     } catch (e) {
       return null;
     }
+  }
+  // Obstacle clearance (Nov 21, user: "whenever I'm walking to the counter, her legs are glitching into the edge"):
+  // the capsule stops the body 0.28 m from a wall, but a walking stride puts the toe ~0.4 m ahead of the hips and the
+  // swing knee comes forward too. Each frame a short horizontal ray goes from the capsule's center line toward the
+  // front of each shoe (and the knee) at their own heights; whatever reaches past the first static collider plus a
+  // margin is the overlap, and the foot is pulled back by it (smoothed: fast in, slow out). Returns the pull (m).
+  const CLEAR_MARGIN = 0.03;
+  let clearDt = 0;
+  const _o = new THREE.Vector3(),
+    _d = new THREE.Vector3(),
+    _tp = new THREE.Vector3();
+  function overlapAt(cx, cz, p, margin = CLEAR_MARGIN) {
+    const R = game?.RAPIER,
+      W = game?.world;
+    if (!R || !W) return 0;
+    _d.set(p.x - cx, 0, p.z - cz);
+    const reach = _d.length();
+    if (reach < 0.12) return 0;
+    _d.multiplyScalar(1 / reach);
+    // one frame of look-ahead: the capsule moves after this pass, so a body walking in would reach the face next frame
+    const v = game.player?.velocity;
+    const ahead = v ? Math.max(0, v.x * _d.x + v.z * _d.z) * clearDt : 0;
+    margin += Math.min(0.1, ahead);
+    const QF = R.QueryFilterFlags;
+    try {
+      const hit = W.castRay(
+        new R.Ray({ x: cx, y: p.y, z: cz }, { x: _d.x, y: 0, z: _d.z }),
+        reach + margin,
+        true,
+        QF.EXCLUDE_DYNAMIC | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_SENSORS,
+        undefined,
+        game.player?.collider,
+      );
+      return hit ? Math.max(0, reach + margin - hit.timeOfImpact) : 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+  function clearance(l, dt) {
+    clearDt = dt;
+    root.getWorldPosition(_o);
+    // the front of the shoe: the sole marker furthest along the body's facing, a little above the sole
+    let best = -Infinity;
+    if (l.mp?.length) {
+      for (const q of l.mp) {
+        const d = (q.x - _o.x) * _f.x + (q.z - _o.z) * _f.z;
+        if (d > best) {
+          best = d;
+          _tp.copy(q);
+        }
+      }
+    } else l.toe ? l.toe.getWorldPosition(_tp) : l.ft.getWorldPosition(_tp);
+    // probed no lower than 0.3 m above the feet: curbs and stair risers are the ground pass's job (a toe-height ray
+    // would shorten every step up a stair); counters, walls and furniture faces stand taller than that
+    _tp.y = Math.max(_tp.y + 0.04, _o.y + 0.3);
+    let pull = overlapAt(_o.x, _o.z, _tp);
+    let dx = _d.x;
+    let dz = _d.z;
+    l.lo.getWorldPosition(_k);
+    // the leg swings back from the hip, so the knee moves only (hip-knee / hip-ankle) of the ankle's pull: scale up
+    l.up.getWorldPosition(_h);
+    l.ft.getWorldPosition(_a);
+    const lever = _a.distanceTo(_h) / Math.max(0.1, _k.distanceTo(_h));
+    // the kneecap's skin sits ~5 cm in front of the joint
+    const kp = overlapAt(_o.x, _o.z, _k, CLEAR_MARGIN + 0.05) * lever;
+    if (kp > pull) {
+      pull = kp;
+      dx = _d.x;
+      dz = _d.z;
+    }
+    l.clear ||= { k: 0, x: 0, z: 0 };
+    const c = l.clear;
+    if (pull > 0) {
+      c.x = dx;
+      c.z = dz;
+    }
+    const want = Math.min(0.3, pull);
+    c.k += (want - c.k) * Math.min(1, dt * (want > c.k ? 30 : 6));
+    return c.k;
   }
   // two-bone IK: put the ankle of leg l at world point T (knee bends in its current plane)
   function solve(l, T, fwd) {
@@ -139,11 +233,17 @@ export function createFootIK({ game, model, bone, root, mesh = null }) {
     l.ft.getWorldPosition(_a);
     const a = _k.distanceTo(_h),
       b = _a.distanceTo(_k);
-    const c = THREE.MathUtils.clamp(T.distanceTo(_h), Math.abs(a - b) + 1e-3, a + b - 1e-3); // (T may be _t: never write into it)
+    const c = THREE.MathUtils.clamp(
+      T.distanceTo(_h),
+      Math.abs(a - b) + 1e-3,
+      a + b - 1e-3,
+    ); // (T may be _t: never write into it)
     _u.subVectors(_h, _k).normalize();
     _w.subVectors(_a, _k).normalize();
     const theta = Math.acos(THREE.MathUtils.clamp(_u.dot(_w), -1, 1));
-    const want = Math.acos(THREE.MathUtils.clamp((a * a + b * b - c * c) / (2 * a * b), -1, 1));
+    const want = Math.acos(
+      THREE.MathUtils.clamp((a * a + b * b - c * c) / (2 * a * b), -1, 1),
+    );
     _n.crossVectors(_u, _w);
     if (_n.lengthSq() < 1e-3) _n.crossVectors(fwd, UP);
     _n.normalize(); // near-straight leg: its bend plane is noise; knee goes forward
@@ -152,7 +252,10 @@ export function createFootIK({ game, model, bone, root, mesh = null }) {
     l.ft.getWorldPosition(_a);
     rotateWorld(
       l.up,
-      _q.setFromUnitVectors(_u.subVectors(_a, _h).normalize(), _w.subVectors(T, _h).normalize()),
+      _q.setFromUnitVectors(
+        _u.subVectors(_a, _h).normalize(),
+        _w.subVectors(T, _h).normalize(),
+      ),
     );
   }
   return {
@@ -204,13 +307,21 @@ export function createFootIK({ game, model, bone, root, mesh = null }) {
         st.landT += dt;
         const k = st.landT / 0.42;
         dip =
-          k >= 1 ? 0 : -0.11 * st.land * Math.sin(Math.PI * Math.min(1, k * 1.15)) * (1 - k * 0.3);
+          k >= 1
+            ? 0
+            : -0.11 *
+              st.land *
+              Math.sin(Math.PI * Math.min(1, k * 1.15)) *
+              (1 - k * 0.3);
         if (k >= 1) st.land = 0;
       }
       model.position.y = 0;
       model.updateMatrixWorld(true);
       const rootY = root.getWorldPosition(_t).y;
-      _f.set(0, 0, 1).applyQuaternion(root.getWorldQuaternion(_qf)).setY(0).normalize();
+      _f.set(0, 0, 1)
+        .applyQuaternion(root.getWorldQuaternion(_qf))
+        .setY(0)
+        .normalize();
       // 1) ground under each sole, the animation's own lift, and the shift each foot needs (relative to the animation)
       for (const l of legs) {
         const so = sole(l);
@@ -240,7 +351,10 @@ export function createFootIK({ game, model, bone, root, mesh = null }) {
           dzs.length = 0;
           if (l.prevPreOk)
             for (let k = 0; k < l.pre.length; k++) {
-              if (l.pre[k].y - rootY < 0.012 && l.prevPre[k].y - (l.prevRootY ?? rootY) < 0.012) {
+              if (
+                l.pre[k].y - rootY < 0.012 &&
+                l.prevPre[k].y - (l.prevRootY ?? rootY) < 0.012
+              ) {
                 dxs.push(l.pre[k].x - l.prevPre[k].x);
                 dzs.push(l.pre[k].z - l.prevPre[k].z);
                 n++;
@@ -274,17 +388,31 @@ export function createFootIK({ game, model, bone, root, mesh = null }) {
         const fq = l.ft.getWorldQuaternion(new THREE.Quaternion());
         l.ft.getWorldPosition(_a);
         const raise = (l.shift - st.pelvis) * st.w - dip;
+        const back = clearOn() ? clearance(l, dt) * st.w : 0;
         const cx = (l.corr?.x || 0) * st.w,
           cz = (l.corr?.z || 0) * st.w;
-        if (Math.abs(raise) > 0.002 || cx * cx + cz * cz > 1e-6) {
+        st.stats.clear[i] = back;
+        if (Math.abs(raise) > 0.002 || cx * cx + cz * cz > 1e-6 || back) {
           _t.copy(_a);
           _t.y += raise;
           _t.x += cx;
           _t.z += cz;
+          if (back) {
+            // the whole leg swings back from the hip (same reach, same knee bend): pulling only the ankle in would
+            // fold the knee further forward into the obstacle
+            l.up.getWorldPosition(_h);
+            const reach = _t.distanceTo(_h);
+            _t.x -= l.clear.x * back;
+            _t.z -= l.clear.z * back;
+            _t.sub(_h).setLength(reach).add(_h);
+          }
           solve(l, _t, _f);
         }
         setWorldQuat(l.ft, fq); // the foot keeps its animated orientation...
-        const tilt = Math.min(0.45, Math.acos(THREE.MathUtils.clamp(l.n.y, -1, 1)));
+        const tilt = Math.min(
+          0.45,
+          Math.acos(THREE.MathUtils.clamp(l.n.y, -1, 1)),
+        );
         if (tilt > 0.01 && l.plant > 0.05) {
           // ...then lies flat on the slope / ramp when planted
           _n.crossVectors(UP, l.n).normalize();
@@ -310,7 +438,8 @@ export function createFootIK({ game, model, bone, root, mesh = null }) {
               sl.push(Math.hypot(q.x - pq.x, q.z - pq.z) / dt);
           }
         sl.sort((x, y) => x - y);
-        st.stats.slide[i] = sl.length >= 3 ? sl[Math.floor(sl.length / 2)] : null;
+        st.stats.slide[i] =
+          sl.length >= 3 ? sl[Math.floor(sl.length / 2)] : null;
         l.prevM ||= l.mp.map(() => new THREE.Vector3());
         for (let k = 0; k < l.mp.length; k++) l.prevM[k].copy(l.mp[k]);
         l.prevGy = l.gy;

@@ -113,7 +113,9 @@ export function preloadNico() {
     makeMouthMaterial('teeth', { value: 0 });
     makeMouthMaterial('tongue', { value: 0 });
     tex('head_hair.webp');
-    await preloadWardrobe().catch((e) => console.warn('[nico] wardrobe preload failed', e));
+    await preloadWardrobe().catch((e) =>
+      console.warn('[nico] wardrobe preload failed', e),
+    );
     return { gltf, meta };
   })();
   return ASSETS;
@@ -236,7 +238,8 @@ export function decorateNico(character, { game, model, assets, opts = {} }) {
       }
     }
   }
-  const bone = (n) => model.getObjectByName(n) || model.getObjectByName('mixamorig' + n);
+  const bone = (n) =>
+    model.getObjectByName(n) || model.getObjectByName('mixamorig' + n);
   const face = createFace({ model, meta, faceMeshes, eyes, bone, mouth, skin });
   const outfit = createOutfit({ character, model, bone, skin, meta, game });
   // LOD0 is the hero mesh at the follow camera: its body primitive keeps only triangles that are not fully under the
@@ -265,7 +268,10 @@ export function decorateNico(character, { game, model, assets, opts = {} }) {
         if (!(cov[src[t]] && cov[src[t + 1]] && cov[src[t + 2]]))
           keep.push(src[t], src[t + 1], src[t + 2]);
       g.setIndex(
-        new THREE.BufferAttribute(n > 65535 ? new Uint32Array(keep) : new Uint16Array(keep), 1),
+        new THREE.BufferAttribute(
+          n > 65535 ? new Uint32Array(keep) : new Uint16Array(keep),
+          1,
+        ),
       );
     }
   };
@@ -319,7 +325,10 @@ export function decorateNico(character, { game, model, assets, opts = {} }) {
   applyBody();
 
   // ---- arms: IK reach / hold
-  const ik = { right: createArmIK(model, bone, 'Right'), left: createArmIK(model, bone, 'Left') };
+  const ik = {
+    right: createArmIK(model, bone, 'Right'),
+    left: createArmIK(model, bone, 'Left'),
+  };
   const baseUpdate = character.update;
   let lodT = 0;
   const camP = new THREE.Vector3();
@@ -366,7 +375,8 @@ export function decorateNico(character, { game, model, assets, opts = {} }) {
     // line reached; everything below it is wet. Out of the water it dries over about 1.5 minutes (faster in the sun).
     const feetY = game?.player?.position?.y ?? character.root.position.y;
     const depth = THREE.MathUtils.clamp(-0.12 - feetY, 0, 2);
-    const inWater = anim.swimming || anim.underwater || anim.wading || depth > 0.05;
+    const inWater =
+      anim.swimming || anim.underwater || anim.wading || depth > 0.05;
     const line =
       anim.swimming || anim.underwater
         ? 2.2
@@ -380,10 +390,14 @@ export function decorateNico(character, { game, model, assets, opts = {} }) {
     const sun = env.sunElevation ?? 0.6;
     s.wetness +=
       (wetTarget - s.wetness) *
-      Math.min(1, dt * (wetTarget > s.wetness ? 1.6 : 0.022 + 0.02 * Math.max(0, sun)));
+      Math.min(
+        1,
+        dt * (wetTarget > s.wetness ? 1.6 : 0.022 + 0.02 * Math.max(0, sun)),
+      );
     if (s.wetness < 0.02 && !inWater) s.wetLine = 0;
     s.sweat +=
-      ((anim.sprint ? 1 : 0) * 0.9 - s.sweat) * Math.min(1, dt * (anim.sprint ? 0.05 : 0.02));
+      ((anim.sprint ? 1 : 0) * 0.9 - s.sweat) *
+      Math.min(1, dt * (anim.sprint ? 0.05 : 0.02));
     skin.uWet.value = s.wetness;
     skin.uSweat.value = Math.max(s.sweat, s.wetness * 0.5);
     skin.uBurn.value = s.sunburn;
@@ -395,7 +409,9 @@ export function decorateNico(character, { game, model, assets, opts = {} }) {
     if (opts.meshLOD === undefined && game?.camera && (lodT -= dt) <= 0) {
       lodT = 0.25;
       const d =
-        game.camera.getWorldPosition(camP).distanceTo(character.root.getWorldPosition(_v)) *
+        game.camera
+          .getWorldPosition(camP)
+          .distanceTo(character.root.getWorldPosition(_v)) *
         (game.camera.fov
           ? Math.tan(THREE.MathUtils.degToRad(game.camera.fov) / 2) /
             Math.tan(THREE.MathUtils.degToRad(25))

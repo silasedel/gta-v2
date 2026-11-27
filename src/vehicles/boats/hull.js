@@ -67,11 +67,17 @@ export function makeHull(h) {
     });
   const halfBeam = (u) => {
     if (u <= P.maxU)
-      return hw * lerp(P.transomW, 1, Math.sin((Math.PI / 2) * clamp(u / P.maxU, 0, 1)));
+      return (
+        hw *
+        lerp(P.transomW, 1, Math.sin((Math.PI / 2) * clamp(u / P.maxU, 0, 1)))
+      );
     if (u <= P.foreU) return hw;
     const s = clamp((u - P.foreU) / (1 - P.foreU), 0, 1);
     return (
-      hw * (P.bowW + (1 - P.bowW) * Math.pow(Math.max(0, 1 - Math.pow(s, P.bowPow)), 1 / P.bowQ))
+      hw *
+      (P.bowW +
+        (1 - P.bowW) *
+          Math.pow(Math.max(0, 1 - Math.pow(s, P.bowPow)), 1 / P.bowQ))
     );
   };
   const keelY = (u) => {
@@ -81,21 +87,29 @@ export function makeHull(h) {
       top = sheerY(1) * P.stemTop;
     return lerp(base, top, Math.pow(t, P.stemPow));
   };
-  const chineHB = (u) => halfBeam(u) * lerp(P.chineW, P.chineWFwd, smooth(0.3, 1, u));
+  const chineHB = (u) =>
+    halfBeam(u) * lerp(P.chineW, P.chineWFwd, smooth(0.3, 1, u));
   const chineY = (u) => {
     const yk = keelY(u),
       ys = sheerY(u);
-    const dead = (P.type === 'flat' ? Math.min(P.deadrise, 6) : P.deadrise) * D2R;
-    const aft = -P.draft * (1 - P.rocker * smooth(0.4, P.stemU, u)) + Math.tan(dead) * chineHB(u);
+    const dead =
+      (P.type === 'flat' ? Math.min(P.deadrise, 6) : P.deadrise) * D2R;
+    const aft =
+      -P.draft * (1 - P.rocker * smooth(0.4, P.stemU, u)) +
+      Math.tan(dead) * chineHB(u);
     const bow = sheerY(1) * P.chineBow;
     const y = lerp(aft, bow, Math.pow(smooth(P.chineRiseU, 1, u), 1.5));
     return clamp(y, yk + 0.012, ys - 0.04);
   };
   // half section (port side) from keel to sheer: [[x, y], ...]; fixed point count for every station
-  const NB = P.type === 'round' ? 0 : P.nb + (P.type === 'vee' ? P.strakes * 2 : 0),
+  const NB =
+      P.type === 'round' ? 0 : P.nb + (P.type === 'vee' ? P.strakes * 2 : 0),
     NT = P.nt;
   const idxChine = P.type === 'round' ? -1 : NB; // index of the chine point in the half section
-  const HALF = P.type === 'round' ? P.nb + P.nt + 1 : NB + (P.chineFlat > 0 ? 1 : 0) + NT + 1;
+  const HALF =
+    P.type === 'round'
+      ? P.nb + P.nt + 1
+      : NB + (P.chineFlat > 0 ? 1 : 0) + NT + 1;
   function halfSection(u) {
     const hb = halfBeam(u),
       yk = keelY(u),
@@ -122,7 +136,9 @@ export function makeHull(h) {
     let k = 1;
     const bottomAt = (t) => [
       hc * t,
-      yk + (yc - yk) * t - Math.sin(Math.PI * t) * 0.012 * (P.type === 'flat' ? 0 : 1),
+      yk +
+        (yc - yk) * t -
+        Math.sin(Math.PI * t) * 0.012 * (P.type === 'flat' ? 0 : 1),
     ];
     if (P.type === 'vee' && P.strakes > 0) {
       const marks = [];
@@ -153,7 +169,9 @@ export function makeHull(h) {
     let x0 = hc,
       y0 = yc;
     if (P.chineFlat > 0) {
-      const cf = Math.min(P.chineFlat, Math.max(0, hb - hc) * 0.6) * (1 - smooth(0.7, 1, u));
+      const cf =
+        Math.min(P.chineFlat, Math.max(0, hb - hc) * 0.6) *
+        (1 - smooth(0.7, 1, u));
       x0 = hc + cf;
       y0 = yc + cf * 0.12;
       out.push([x0, y0]);
@@ -163,7 +181,10 @@ export function makeHull(h) {
       fp = lerp(fpA, fpF, smooth(0.25, 0.8, u));
     for (let i = 1; i <= NT; i++) {
       const t = i / NT;
-      out.push([x0 + (hb - x0) * Math.pow(t, fp) - tum * smooth(0.35, 1, t), y0 + (ys - y0) * t]);
+      out.push([
+        x0 + (hb - x0) * Math.pow(t, fp) - tum * smooth(0.35, 1, t),
+        y0 + (ys - y0) * t,
+      ]);
     }
     return out;
   }
@@ -194,7 +215,11 @@ export function makeHull(h) {
   const rakeZ = (u, y) => {
     if (!P.transomRake || u > 0.1) return 0;
     const s = st[0];
-    return P.transomRake * clamp((s.ys - y) / Math.max(0.05, s.ys - s.yk), 0, 1) * (1 - u / 0.1);
+    return (
+      P.transomRake *
+      clamp((s.ys - y) / Math.max(0.05, s.ys - s.yk), 0, 1) *
+      (1 - u / 0.1)
+    );
   };
   // half beam of the outer skin at height y (interpolating the section)
   function half(u, y) {
@@ -254,7 +279,8 @@ export function makeHull(h) {
         }
         K.loft(bucket, slot, rings, {
           crease: cr,
-          uv: (ri, pi, p) => H.liveryUV(side * Math.max(1e-4, Math.abs(p[0])), p[1], p[2]),
+          uv: (ri, pi, p) =>
+            H.liveryUV(side * Math.max(1e-4, Math.abs(p[0])), p[1], p[2]),
         });
       }
       // transom (o.notch = { w, y }: an outboard cutout in the top center, lowered to height y)
@@ -280,7 +306,9 @@ export function makeHull(h) {
             [-hw2 + 0.03, notch.y + 0.03],
             [-hw2, s0.ys],
           ];
-        const sh = new THREE.Shape(pts.map((p) => new THREE.Vector2(-p[0], p[1]))),
+        const sh = new THREE.Shape(
+            pts.map((p) => new THREE.Vector2(-p[0], p[1])),
+          ),
           g = new THREE.ShapeGeometry(sh),
           gp = g.attributes.position,
           uvs = [];
@@ -332,7 +360,10 @@ export function makeHull(h) {
       for (let i = 0; i <= n; i++) {
         const u = lerp(u0, u1, i / n),
           yy = yF(u);
-        let w = (o.fromSheer ? halfBeam(u) : half(u, Math.min(yy, sheerY(u) - 0.01))) - inset;
+        let w =
+          (o.fromSheer
+            ? halfBeam(u)
+            : half(u, Math.min(yy, sheerY(u) - 0.01))) - inset;
         if (o.maxHalf != null) w = Math.min(w, o.maxHalf);
         w = Math.max(0.001, w);
         const xi = o.minHalf || 0;
@@ -406,7 +437,11 @@ export function makeHull(h) {
         n = Math.max(2, Math.ceil((u1 - u0) * N * 1.2)),
         yB = typeof yBot === 'function' ? yBot : () => yBot;
       const yT =
-        o.yTop == null ? (u) => sheerY(u) : typeof o.yTop === 'function' ? o.yTop : () => o.yTop;
+        o.yTop == null
+          ? (u) => sheerY(u)
+          : typeof o.yTop === 'function'
+            ? o.yTop
+            : () => o.yTop;
       for (const side of [1, -1]) {
         const rings = [];
         for (let i = 0; i <= n; i++) {
@@ -415,7 +450,9 @@ export function makeHull(h) {
             yb = Math.min(yB(u), yt - 0.01),
             z = zOf(u);
           const xt = Math.max(0.001, half(u, yt - 0.005) - inset),
-            xb = o.vertical ? xt : Math.max(0.001, Math.min(xt, half(u, yb) - inset));
+            xb = o.vertical
+              ? xt
+              : Math.max(0.001, Math.min(xt, half(u, yb) - inset));
           const xm = o.vertical
             ? xt
             : Math.max(0.001, Math.min(xt, half(u, (yt + yb) / 2) - inset));
@@ -451,14 +488,21 @@ export function makeHull(h) {
             y = sheerY(u),
             z = zOf(u),
             xo = hb + over,
-            xi = Math.max(0, hb - (typeof width === 'function' ? width(u) : width));
+            xi = Math.max(
+              0,
+              hb - (typeof width === 'function' ? width(u) : width),
+            );
           const r = [
             [xo, y - 0.015, z],
             [xo, y + rise, z],
             [xi, y + rise, z],
             [xi, y + rise - lip, z],
           ];
-          rings.push(side > 0 ? r.map((p) => p) : r.map((p) => [-p[0], p[1], p[2]]).reverse());
+          rings.push(
+            side > 0
+              ? r.map((p) => p)
+              : r.map((p) => [-p[0], p[1], p[2]]).reverse(),
+          );
         }
         K.loft(bucket, slot, rings, { crease: [1, 2] });
       }
@@ -486,9 +530,17 @@ export function makeHull(h) {
         const a = pts.map((p) => [-p[0], p[1], p[2]]).reverse();
         a.pop();
         all.length = 0;
-        all.push(...a, [0, sheerY(1) - drop, zOf(1) + r * 0.6], ...pts.slice(1));
+        all.push(
+          ...a,
+          [0, sheerY(1) - drop, zOf(1) + r * 0.6],
+          ...pts.slice(1),
+        );
       }
-      K.tube(bucket, slot, all, r, { seg: 6, tension: 0.5, steps: all.length * 2 });
+      K.tube(bucket, slot, all, r, {
+        seg: 6,
+        tension: 0.5,
+        steps: all.length * 2,
+      });
       if (o.transom !== false && u0 <= 0)
         K.rod(
           bucket,
@@ -505,7 +557,11 @@ export function makeHull(h) {
           p[1],
           p[2] + (Math.abs(p[0]) < 0.01 ? r * 0.75 : 0),
         ]);
-        K.tube('metal', S.steel, ins, r * 0.42, { seg: 5, tension: 0.5, steps: all.length * 2 });
+        K.tube('metal', S.steel, ins, r * 0.42, {
+          seg: 5,
+          tension: 0.5,
+          steps: all.length * 2,
+        });
       }
       return H;
     },
@@ -555,7 +611,8 @@ export function makeHull(h) {
       const out = [];
       for (const u of [0.1, 0.42, 0.72]) {
         const w = halfBeam(u) * 0.72;
-        for (const sx of [1, -1]) out.push(new THREE.Vector3(sx * w, -P.draft * 0.55, zOf(u)));
+        for (const sx of [1, -1])
+          out.push(new THREE.Vector3(sx * w, -P.draft * 0.55, zOf(u)));
       }
       out.push(
         new THREE.Vector3(0, -P.draft * 0.4, zOf(0.93)),

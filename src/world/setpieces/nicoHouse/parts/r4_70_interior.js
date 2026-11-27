@@ -31,7 +31,11 @@ export function build(ctx) {
     PI = Math.PI;
   const { hexa, subtract, lathe } = makeGeo(THREE, kit);
   const box = (m, sx, sy, sz, x, y, z, o = {}, rx = 0, ry = 0, rz = 0) =>
-    I.box(m, sx, sy, sz, M(x, y, z, rx, ry, rz), { bevel: 0.004, rand: r, ...o });
+    I.box(m, sx, sy, sz, M(x, y, z, rx, ry, rz), {
+      bevel: 0.004,
+      rand: r,
+      ...o,
+    });
   const OLIVE = im.pbr('white_planks_clean', { rep: 1.2 }),
     OLIVE0 = im.paint({ peel: 'b', fade: 0.12, gloss: 0.7, scale: 0.7 }),
     WHITEP = im.paint({ peel: 'a', fade: 0.08, gloss: 0.6, scale: 0.6 });
@@ -87,8 +91,12 @@ export function build(ctx) {
       const inK = (xx) => zm > KT.z0 && zm < KT.z1 && xx > KT.x0 && xx < KT.x1,
         inB = (xx) => zm > BA.z0 && zm < BA.z1 && xx > BA.x0 && xx < BA.x1;
       for (const [a, b] of subtract(x, xe, [
-        [KT.x0, KT.x1].map((v, i) => (zm > KT.z0 && zm < KT.z1 ? v : i ? -1e3 : -1e3 - 1)),
-        [BA.x0, BA.x1].map((v, i) => (zm > BA.z0 && zm < BA.z1 ? v : i ? -1e3 : -1e3 - 1)),
+        [KT.x0, KT.x1].map((v, i) =>
+          zm > KT.z0 && zm < KT.z1 ? v : i ? -1e3 : -1e3 - 1,
+        ),
+        [BA.x0, BA.x1].map((v, i) =>
+          zm > BA.z0 && zm < BA.z1 ? v : i ? -1e3 : -1e3 - 1,
+        ),
       ]))
         box(FLOOR, b - a - 0.003, 0.02, 0.138, (a + b) / 2, F + 0.01, zm, {
           grain: 0,
@@ -124,7 +132,9 @@ export function build(ctx) {
   );
   // ================= wall lining: dark olive vertical boards on the inside of the exterior walls, cut at the openings =================
   for (const W of ctx.r4walls || []) {
-    const ops = (ctx.r4openings || []).filter((o) => o.wall === W && o.kind !== 'vent'),
+    const ops = (ctx.r4openings || []).filter(
+        (o) => o.wall === W && o.kind !== 'vent',
+      ),
       L = W.L;
     const top = (u) => (W.gable ? ceilY(W.pt(u, 0)[1]) + 0.05 : yT + 0.12);
     const nB = Math.ceil((L - 2 * T) / 0.15);
@@ -168,7 +178,9 @@ export function build(ctx) {
         }
       const um = (u0 + u1) / 2;
       for (const o of ops.filter((q) => q.u0 - 0.03 < um && q.u1 + 0.03 > um))
-        for (const [y0, y1] of subtract(F + 0.02, top(um), [[o.y0 - 0.03, o.y1 + 0.03]])) {
+        for (const [y0, y1] of subtract(F + 0.02, top(um), [
+          [o.y0 - 0.03, o.y1 + 0.03],
+        ])) {
           const a0 = W.pt(u0 + 0.001, -T),
             b1 = W.pt(u1 - 0.001, -T + 0.018),
             cx = (a0[0] + b1[0]) / 2,
@@ -194,7 +206,18 @@ export function build(ctx) {
       ops.filter((o) => o.sill < 0.1).map((o) => [o.u0 - 0.05, o.u1 + 0.05]),
     )) {
       const [x, z] = W.pt((u0 + u1) / 2, -T - 0.012);
-      box(WHITEP, u1 - u0, 0.1, 0.018, x, F + 0.07, z, { color: 0x6b6440, wear: 0.3 }, 0, W.ry);
+      box(
+        WHITEP,
+        u1 - u0,
+        0.1,
+        0.018,
+        x,
+        F + 0.07,
+        z,
+        { color: 0x6b6440, wear: 0.3 },
+        0,
+        W.ry,
+      );
     }
     for (const o of ops.filter((q) => q.kind === 'window')) {
       const [x, z] = W.pt(o.u, -T - 0.046);
@@ -301,7 +324,12 @@ export function build(ctx) {
           (xa + xb) / 2,
           yc,
           zc,
-          { grain: 2, color: kit.vary(0xd3ccb8, r, 0.05), wear: 0.1, bevel: 0.002 },
+          {
+            grain: 2,
+            color: kit.vary(0xd3ccb8, r, 0.05),
+            wear: 0.1,
+            bevel: 0.002,
+          },
           side * a,
         );
       }
@@ -314,12 +342,21 @@ export function build(ctx) {
         wear: 0.3,
         bevel: 0.008,
       }); // tie beams across the room
-    box(BEAM, x1 - x0, 0.26, 0.14, (x0 + x1) / 2, ceilY(P.ridgeZ) - 0.12, P.ridgeZ, {
-      grain: 0,
-      color: 0x46372a,
-      wear: 0.3,
-      bevel: 0.008,
-    }); // ridge beam
+    box(
+      BEAM,
+      x1 - x0,
+      0.26,
+      0.14,
+      (x0 + x1) / 2,
+      ceilY(P.ridgeZ) - 0.12,
+      P.ridgeZ,
+      {
+        grain: 0,
+        color: 0x46372a,
+        wear: 0.3,
+        bevel: 0.008,
+      },
+    ); // ridge beam
     for (const z of [z0 + 0.06, z1 - 0.06])
       box(BEAM, x1 - x0, 0.14, 0.1, (x0 + x1) / 2, yT + 0.08, z, {
         grain: 0,
@@ -351,7 +388,10 @@ export function build(ctx) {
         0,
         ry,
       );
-      Fr.col.box(ax + ux * um, F + h / 2, az + uz * um, u1 - u0, h, 0.12, { ry, tag: 'wall' });
+      Fr.col.box(ax + ux * um, F + h / 2, az + uz * um, u1 - u0, h, 0.12, {
+        ry,
+        tag: 'wall',
+      });
     }
     for (const d of doors) {
       box(
@@ -471,14 +511,32 @@ export function build(ctx) {
     const d = 0.6,
       zc = zBack + (face * d) / 2,
       n = Math.max(1, Math.round((xb - xa) / 0.5));
-    box(GREEN, xb - xa, 0.84, d - 0.03, (xa + xb) / 2, F + 0.02 + 0.42, zc - face * 0.015, {
-      color: kit.mul(green(), 0.8),
-      wear: 0.2,
-    });
-    box(GREEN, xb - xa - 0.02, 0.1, 0.02, (xa + xb) / 2, F + 0.07, zBack + face * (d - 0.08), {
-      color: 0x2a2a24,
-      wear: 0.1,
-    }); // toe kick shadow
+    box(
+      GREEN,
+      xb - xa,
+      0.84,
+      d - 0.03,
+      (xa + xb) / 2,
+      F + 0.02 + 0.42,
+      zc - face * 0.015,
+      {
+        color: kit.mul(green(), 0.8),
+        wear: 0.2,
+      },
+    );
+    box(
+      GREEN,
+      xb - xa - 0.02,
+      0.1,
+      0.02,
+      (xa + xb) / 2,
+      F + 0.07,
+      zBack + face * (d - 0.08),
+      {
+        color: 0x2a2a24,
+        wear: 0.1,
+      },
+    ); // toe kick shadow
     for (let i = 0; i < n; i++) {
       const xm = xa + ((xb - xa) * (i + 0.5)) / n,
         w = (xb - xa) / n - 0.012;
@@ -498,7 +556,12 @@ export function build(ctx) {
           wear: 0.25,
         });
       }
-      knob(xm + w * 0.35, F + 0.55, zBack + face * (d + 0.016), face > 0 ? 0 : PI);
+      knob(
+        xm + w * 0.35,
+        F + 0.55,
+        zBack + face * (d + 0.016),
+        face > 0 ? 0 : PI,
+      );
     }
     box(
       LAM,
@@ -510,14 +573,18 @@ export function build(ctx) {
       zBack + face * (d / 2 + 0.01),
       { color: 0xffffff, bevel: 0.006 },
     );
-    Fr.col.box((xa + xb) / 2, F + 0.45, zc, xb - xa, 0.9, d, { tag: 'furniture' });
+    Fr.col.box((xa + xb) / 2, F + 0.45, zc, xb - xa, 0.9, d, {
+      tag: 'furniture',
+    });
   };
   const sinkX = 6.5 - 4.4; // under the kitchen window
   baseRun(KT.x0 + 0.05, 3.0, z0, 1, { sinkAt: sinkX });
   // sink basin (steel, real thickness) + faucet
   {
     box(STEEL, 0.6, 0.02, 0.42, sinkX, F + 0.9, z0 + 0.33, { color: 0xb8b8b2 });
-    box(im.matte(), 0.54, 0.02, 0.36, sinkX, F + 0.75, z0 + 0.33, { color: 0x6a6a66 });
+    box(im.matte(), 0.54, 0.02, 0.36, sinkX, F + 0.75, z0 + 0.33, {
+      color: 0x6a6a66,
+    });
     I.tube(
       CHROME,
       [
@@ -534,7 +601,10 @@ export function build(ctx) {
   const stoveX = 3.4;
   {
     const HD = im.metalPaint();
-    box(HD, 0.76, 0.16, 0.5, stoveX, F + 1.62, z0 + 0.25, { color: 0xdedbd2, bevel: 0.01 });
+    box(HD, 0.76, 0.16, 0.5, stoveX, F + 1.62, z0 + 0.25, {
+      color: 0xdedbd2,
+      bevel: 0.01,
+    });
     hexa(
       I,
       HD,
@@ -550,8 +620,12 @@ export function build(ctx) {
       ],
       { color: 0xdedbd2 },
     );
-    box(HD, 0.3, yT - F - 2.1, 0.22, stoveX, (F + 2.1 + yT) / 2, z0 + 0.11, { color: 0xdedbd2 });
-    Fr.col.box(stoveX, F + 0.45, z0 + 0.33, 0.76, 0.9, 0.66, { tag: 'furniture' });
+    box(HD, 0.3, yT - F - 2.1, 0.22, stoveX, (F + 2.1 + yT) / 2, z0 + 0.11, {
+      color: 0xdedbd2,
+    });
+    Fr.col.box(stoveX, F + 0.45, z0 + 0.33, 0.76, 0.9, 0.66, {
+      tag: 'furniture',
+    });
   }
   // green uppers along the back wall (left of the window and between window and hood)
   for (const [xa, xb] of [
@@ -570,7 +644,12 @@ export function build(ctx) {
         color: green(),
         wear: 0.25,
       });
-      knob(xm + (i % 2 ? -1 : 1) * (((xb - xa) / n) * 0.35), F + 1.62, z0 + 0.344, 0);
+      knob(
+        xm + (i % 2 ? -1 : 1) * (((xb - xa) / n) * 0.35),
+        F + 1.62,
+        z0 + 0.344,
+        0,
+      );
     }
   }
   // old white fridge (top freezer), against the back room wall, facing west into the kitchen (07)
@@ -585,24 +664,58 @@ export function build(ctx) {
       FB = kit.batch('r7fridgeCode'),
       FG = new THREE.Group();
     const box = (m, sx, sy, sz, x, y, z, o = {}, rx = 0, ry = 0, rz = 0) =>
-      FB.box(m, sx, sy, sz, M(x, y, z, rx, ry, rz), { bevel: 0.004, rand: r, ...o });
-    box(FR, Dd, H, Wd, fx, F + 0.02 + H / 2, fz, { color: kit.mul(fc, 0.96), bevel: 0.035 });
-    box(FR, 0.04, H * 0.3 - 0.02, Wd - 0.03, fx - Dd / 2 - 0.02, F + H - H * 0.15 + 0.01, fz, {
-      color: fc,
-      bevel: 0.015,
+      FB.box(m, sx, sy, sz, M(x, y, z, rx, ry, rz), {
+        bevel: 0.004,
+        rand: r,
+        ...o,
+      });
+    box(FR, Dd, H, Wd, fx, F + 0.02 + H / 2, fz, {
+      color: kit.mul(fc, 0.96),
+      bevel: 0.035,
     });
-    box(FR, 0.04, H * 0.68 - 0.02, Wd - 0.03, fx - Dd / 2 - 0.02, F + 0.03 + H * 0.34, fz, {
-      color: fc,
-      bevel: 0.015,
-    });
+    box(
+      FR,
+      0.04,
+      H * 0.3 - 0.02,
+      Wd - 0.03,
+      fx - Dd / 2 - 0.02,
+      F + H - H * 0.15 + 0.01,
+      fz,
+      {
+        color: fc,
+        bevel: 0.015,
+      },
+    );
+    box(
+      FR,
+      0.04,
+      H * 0.68 - 0.02,
+      Wd - 0.03,
+      fx - Dd / 2 - 0.02,
+      F + 0.03 + H * 0.34,
+      fz,
+      {
+        color: fc,
+        bevel: 0.015,
+      },
+    );
     for (const [y0, y1] of [
       [F + H * 0.75, F + H * 0.95],
       [F + H * 0.42, F + H * 0.66],
     ])
-      box(CHROME, 0.04, y1 - y0, 0.03, fx - Dd / 2 - 0.06, (y0 + y1) / 2, fz + Wd / 2 - 0.08, {
-        color: 0xbab6ac,
-        bevel: 0.01,
-      });
+      box(
+        CHROME,
+        0.04,
+        y1 - y0,
+        0.03,
+        fx - Dd / 2 - 0.06,
+        (y0 + y1) / 2,
+        fz + Wd / 2 - 0.08,
+        {
+          color: 0xbab6ac,
+          bevel: 0.01,
+        },
+      );
     const MAG = im.plastic();
     for (let k = 0; k < 9; k++) {
       const yy = F + 0.9 + r() * 0.75,
@@ -622,7 +735,10 @@ export function build(ctx) {
           0,
           (r() - 0.5) * 0.2,
         );
-      box(MAG, 0.012, 0.03, 0.04, fx - Dd / 2 - 0.05, yy + 0.05, zz, { color: c, bevel: 0.004 });
+      box(MAG, 0.012, 0.03, 0.04, fx - Dd / 2 - 0.05, yy + 0.05, zz, {
+        color: c,
+        bevel: 0.004,
+      });
     }
     FB.build(FG);
     Fr.groups.int.add(FG);
@@ -657,19 +773,36 @@ export function build(ctx) {
       color: kit.mul(green(), 0.85),
       wear: 0.25,
     });
-    box(LAM, 0.9, 0.035, penZ1 - penZ0 + 0.05, penX - 0.12, F + 0.9, (penZ0 + penZ1) / 2, {
-      color: 0xffffff,
-      bevel: 0.006,
-    });
+    box(
+      LAM,
+      0.9,
+      0.035,
+      penZ1 - penZ0 + 0.05,
+      penX - 0.12,
+      F + 0.9,
+      (penZ0 + penZ1) / 2,
+      {
+        color: 0xffffff,
+        bevel: 0.006,
+      },
+    );
     for (let z = penZ0 + 0.3; z < penZ1 - 0.2; z += 0.55) {
-      box(GREEN, 0.02, 0.6, 0.5, penX + 0.31, F + 0.42, z, { color: green(), wear: 0.25 });
+      box(GREEN, 0.02, 0.6, 0.5, penX + 0.31, F + 0.42, z, {
+        color: green(),
+        wear: 0.25,
+      });
       knob(penX + 0.325, F + 0.62, z + 0.18, PI / 2);
     }
-    Fr.col.box(penX, F + 0.45, (penZ0 + penZ1) / 2, 0.6, 0.9, penZ1 - penZ0, { tag: 'furniture' });
+    Fr.col.box(penX, F + 0.45, (penZ0 + penZ1) / 2, 0.6, 0.9, penZ1 - penZ0, {
+      tag: 'furniture',
+    });
     const STO = im.wood({ dark: true });
     for (const z of [penZ0 + 0.6, penZ0 + 1.35]) {
       const sx = penX - 0.75;
-      box(STO, 0.36, 0.04, 0.36, sx, F + 0.7, z, { color: 0x2e241c, bevel: 0.01 });
+      box(STO, 0.36, 0.04, 0.36, sx, F + 0.7, z, {
+        color: 0x2e241c,
+        bevel: 0.01,
+      });
       for (const [dx, dz] of [
         [-0.15, -0.15],
         [0.15, -0.15],
@@ -686,8 +819,12 @@ export function build(ctx) {
         );
       for (const y of [F + 0.25])
         for (const s of [-1, 1]) {
-          box(STO, 0.32, 0.025, 0.025, sx, y, z + s * 0.16, { color: 0x2e241c });
-          box(STO, 0.025, 0.025, 0.32, sx + s * 0.16, y + 0.05, z, { color: 0x2e241c });
+          box(STO, 0.32, 0.025, 0.025, sx, y, z + s * 0.16, {
+            color: 0x2e241c,
+          });
+          box(STO, 0.025, 0.025, 0.32, sx + s * 0.16, y + 0.05, z, {
+            color: 0x2e241c,
+          });
         }
       Fr.col.box(sx, F + 0.35, z, 0.4, 0.7, 0.4, { tag: 'furniture' });
     }
@@ -696,8 +833,14 @@ export function build(ctx) {
       ap = (x, z) => [x, z];
     {
       const [x, z] = ap(penX - 0.1, penZ0 + 0.25);
-      box(PLAST, 0.2, 0.32, 0.24, x, cy + 0.16, z, { color: 0x1d1d1d, bevel: 0.02 });
-      box(CHROME, 0.21, 0.05, 0.25, x, cy + 0.34, z, { color: 0xa8a6a0, bevel: 0.01 });
+      box(PLAST, 0.2, 0.32, 0.24, x, cy + 0.16, z, {
+        color: 0x1d1d1d,
+        bevel: 0.02,
+      });
+      box(CHROME, 0.21, 0.05, 0.25, x, cy + 0.34, z, {
+        color: 0xa8a6a0,
+        bevel: 0.01,
+      });
       lathe(
         I,
         im.glass(),
@@ -714,7 +857,10 @@ export function build(ctx) {
     }
     {
       const [x, z] = ap(penX - 0.15, penZ0 + 0.75);
-      box(PLAST, 0.17, 0.12, 0.17, x, cy + 0.06, z, { color: 0x2a2a2a, bevel: 0.02 });
+      box(PLAST, 0.17, 0.12, 0.17, x, cy + 0.06, z, {
+        color: 0x2a2a2a,
+        bevel: 0.02,
+      });
       lathe(
         I,
         im.glass(),
@@ -795,10 +941,17 @@ export function build(ctx) {
         M(x, y, z),
         { color: 0xeeebe2, seg: 32 },
       );
-      I.cyl(STEEL, 0.004, 0.004, ceilY(z) - y - 0.3, M(x, (ceilY(z) + y + 0.3) / 2, z), {
-        color: 0x333333,
-        seg: 6,
-      });
+      I.cyl(
+        STEEL,
+        0.004,
+        0.004,
+        ceilY(z) - y - 0.3,
+        M(x, (ceilY(z) + y + 0.3) / 2, z),
+        {
+          color: 0x333333,
+          seg: 6,
+        },
+      );
       I.geo(
         im.emissive(0xfff0d0, 1.6, 'r4bulb'),
         new THREE.SphereGeometry(0.05, 12, 8),
@@ -841,10 +994,17 @@ export function build(ctx) {
         M(px, py, pz),
         { seg: 32 },
       );
-      I.cyl(STEEL, 0.005, 0.005, ceilY(pz) - py - 0.42, M(px, (ceilY(pz) + py + 0.42) / 2, pz), {
-        color: 0x2a2a2a,
-        seg: 6,
-      });
+      I.cyl(
+        STEEL,
+        0.005,
+        0.005,
+        ceilY(pz) - py - 0.42,
+        M(px, (ceilY(pz) + py + 0.42) / 2, pz),
+        {
+          color: 0x2a2a2a,
+          seg: 6,
+        },
+      );
       I.geo(
         im.emissive(0xfff0d0, 1.6, 'r4bulb'),
         new THREE.SphereGeometry(0.06, 12, 8),
@@ -862,10 +1022,17 @@ export function build(ctx) {
         FG = new THREE.Group();
       FG.position.set(fx, fy, fz);
       FG.name = 'r7_fan';
-      I.cyl(STEEL, 0.012, 0.012, ceilY(fz) - fy, M(fx, (ceilY(fz) + fy) / 2, fz), {
-        color: 0x1c1b1a,
-        seg: 8,
-      });
+      I.cyl(
+        STEEL,
+        0.012,
+        0.012,
+        ceilY(fz) - fy,
+        M(fx, (ceilY(fz) + fy) / 2, fz),
+        {
+          color: 0x1c1b1a,
+          seg: 8,
+        },
+      );
       lathe(
         FB,
         im.metalPaint ? im.metalPaint() : STEEL,
@@ -955,7 +1122,8 @@ export function build(ctx) {
       wear: 0.4,
       bevel: 0.012,
     });
-    for (const dz of [-0.2, 0.2]) knob(tx - TW / 2 - 0.05, baseY - 0.08, tz + dz, -PI / 2);
+    for (const dz of [-0.2, 0.2])
+      knob(tx - TW / 2 - 0.05, baseY - 0.08, tz + dz, -PI / 2);
     lathe(
       I,
       WDK,
@@ -1048,9 +1216,18 @@ export function build(ctx) {
     );
     MESH.userData.uvScale = 0.25;
     for (const s of [-1, 1])
-      box(MESH, TW - 0.03, 0.006, TL / 2 - 0.03, tx, yt + 0.006, tz + (s * TL) / 4, {
-        bevel: 0.001,
-      });
+      box(
+        MESH,
+        TW - 0.03,
+        0.006,
+        TL / 2 - 0.03,
+        tx,
+        yt + 0.006,
+        tz + (s * TL) / 4,
+        {
+          bevel: 0.001,
+        },
+      );
     // inside: bark substrate, driftwood, flat rock, ferns, half-log hide, turquoise water tub
     const BARK = im.art(
       'r4bark',
@@ -1089,18 +1266,49 @@ export function build(ctx) {
       { color: 0x9a9a94 },
     );
     {
-      const g = new THREE.CylinderGeometry(0.08, 0.08, 0.26, 16, 1, true, 0, PI);
-      I.geo(im.pbr('bark_brown_02', { rep: 0.3 }), g, M(tx + 0.1, sub, tz + 0.28, 0, 0, PI / 2), {
-        color: 0xa89275,
-      });
+      const g = new THREE.CylinderGeometry(
+        0.08,
+        0.08,
+        0.26,
+        16,
+        1,
+        true,
+        0,
+        PI,
+      );
+      I.geo(
+        im.pbr('bark_brown_02', { rep: 0.3 }),
+        g,
+        M(tx + 0.1, sub, tz + 0.28, 0, 0, PI / 2),
+        {
+          color: 0xa89275,
+        },
+      );
       g.dispose();
-      const g2 = new THREE.CylinderGeometry(0.068, 0.068, 0.262, 16, 1, true, 0, PI);
-      I.geo(im.pbr('bark_brown_02', { rep: 0.3 }), g2, M(tx + 0.1, sub, tz + 0.28, 0, 0, PI / 2), {
-        color: 0x5a4532,
-      });
+      const g2 = new THREE.CylinderGeometry(
+        0.068,
+        0.068,
+        0.262,
+        16,
+        1,
+        true,
+        0,
+        PI,
+      );
+      I.geo(
+        im.pbr('bark_brown_02', { rep: 0.3 }),
+        g2,
+        M(tx + 0.1, sub, tz + 0.28, 0, 0, PI / 2),
+        {
+          color: 0x5a4532,
+        },
+      );
       g2.dispose();
     }
-    box(GLOSS, 0.2, 0.08, 0.15, tx + 0.08, sub + 0.04, tz - 0.3, { color: 0x1fb4b0, bevel: 0.012 });
+    box(GLOSS, 0.2, 0.08, 0.15, tx + 0.08, sub + 0.04, tz - 0.3, {
+      color: 0x1fb4b0,
+      bevel: 0.012,
+    });
     box(GLOSS, 0.21, 0.012, 0.16, tx + 0.08, sub + 0.085, tz - 0.3, {
       color: 0x22c2bd,
       bevel: 0.004,
@@ -1109,10 +1317,18 @@ export function build(ctx) {
       const a = r() * 6.28,
         base = [tx - 0.17 + (k % 2) * 0.3, sub, tz + (k < 11 ? -0.4 : 0.38)],
         l = 0.12 + r() * 0.1,
-        tip = [base[0] + Math.cos(a) * l * 0.7, sub + l, base[2] + Math.sin(a) * l * 0.5];
+        tip = [
+          base[0] + Math.cos(a) * l * 0.7,
+          sub + l,
+          base[2] + Math.sin(a) * l * 0.5,
+        ];
       I.tube(
         im.matte(),
-        [base, [(base[0] + tip[0]) / 2, sub + l * 0.8, (base[2] + tip[2]) / 2], tip],
+        [
+          base,
+          [(base[0] + tip[0]) / 2, sub + l * 0.8, (base[2] + tip[2]) / 2],
+          tip,
+        ],
         0.006,
         { seg: 4, color: 0x3f7a2c, steps: 6 },
       );
@@ -1150,7 +1366,10 @@ export function build(ctx) {
         pts.push(
           new THREE.Vector3(
             tx + Math.cos(a) * rr * 0.9 + (t > 0.85 ? (t - 0.85) * 0.6 : 0),
-            sub + 0.022 + (t < 0.08 ? (0.08 - t) * 0.6 : 0) + (t > 0.55 && t < 0.7 ? 0.03 : 0),
+            sub +
+              0.022 +
+              (t < 0.08 ? (0.08 - t) * 0.6 : 0) +
+              (t > 0.55 && t < 0.7 ? 0.03 : 0),
             tz + 0.05 + Math.sin(a) * rr * 1.4,
           ),
         );
@@ -1210,7 +1429,15 @@ export function build(ctx) {
             g.beginPath();
             for (let k = 0; k < 4; k++) {
               const a = k * 1.57;
-              g.ellipse(x + Math.cos(a) * 4, y + Math.sin(a) * 4, 4, 2.5, a, 0, 6.3);
+              g.ellipse(
+                x + Math.cos(a) * 4,
+                y + Math.sin(a) * 4,
+                4,
+                2.5,
+                a,
+                0,
+                6.3,
+              );
             }
             g.fill();
           }
@@ -1236,9 +1463,13 @@ export function build(ctx) {
         color: 0x3c8a3a,
         bevel: 0.006,
       });
-      box(PLAST, 0.02, 0.05, 0.015, tx + 0.1, yt + 0.24, tz + 0.27, { color: 0x3c8a3a });
+      box(PLAST, 0.02, 0.05, 0.015, tx + 0.1, yt + 0.24, tz + 0.27, {
+        color: 0x3c8a3a,
+      });
     }
-    Fr.col.box(tx, F + 0.6, tz, TW + 0.12, 1.25, TL + 0.12, { tag: 'furniture' });
+    Fr.col.box(tx, F + 0.6, tz, TW + 0.12, 1.25, TL + 0.12, {
+      tag: 'furniture',
+    });
     Fr.interact({
       id: 'terrarium',
       kind: 'look',
@@ -1264,7 +1495,11 @@ export function build(ctx) {
     FrO.groups.int.add(LG);
     const I = LI,
       box = (m, sx, sy, sz, x, y, z, o = {}, rx = 0, ry = 0, rz = 0) =>
-        LI.box(m, sx, sy, sz, M(x, y, z, rx, ry, rz), { bevel: 0.004, rand: r, ...o });
+        LI.box(m, sx, sy, sz, M(x, y, z, rx, ry, rz), {
+          bevel: 0.004,
+          rand: r,
+          ...o,
+        });
     const Fr = {
       col: {
         box: (x, y, z, sx, sy, sz, o = {}) => {
@@ -1336,7 +1571,11 @@ export function build(ctx) {
     {
       const I = SB,
         box = (m, sx2, sy, sz, x, y, z, o = {}, rx = 0, ry = 0, rz = 0) =>
-          SB.box(m, sx2, sy, sz, M(x, y, z, rx, ry, rz), { bevel: 0.004, rand: r, ...o });
+          SB.box(m, sx2, sy, sz, M(x, y, z, rx, ry, rz), {
+            bevel: 0.004,
+            rand: r,
+            ...o,
+          });
       for (const dz of [-SL / 2, SL / 2]) {
         I.tube(
           CANE,
@@ -1382,7 +1621,10 @@ export function build(ctx) {
         0.022,
         { seg: 8, color: cane, steps: 6 },
       );
-      box(CANE, 0.75, 0.04, SL - 0.06, sx + 0.03, F + 0.34, szc, { color: cane, bevel: 0.01 });
+      box(CANE, 0.75, 0.04, SL - 0.06, sx + 0.03, F + 0.34, szc, {
+        color: cane,
+        bevel: 0.01,
+      });
       // r7d (15): a THREE-seat rattan sofa: three seat and three back cushions in the palm-leaf print, rolled cane arms, a striped pillow
       for (const dz of [-SL / 3, 0, SL / 3]) {
         box(CUSH, 0.7, 0.14, SL / 3 - 0.025, sx + 0.05, F + 0.43, szc + dz, {
@@ -1469,7 +1711,10 @@ export function build(ctx) {
       );
     }
     Fr.col.box(sx, F + 0.42, szc, 0.85, 0.84, SL, { tag: 'furniture' });
-    ctx.anchors.sofa = { pos: Fr.v(sx + 0.1, F, szc), heading: PI / 2 - 0.72 + FrO.th };
+    ctx.anchors.sofa = {
+      pos: Fr.v(sx + 0.1, F, szc),
+      heading: PI / 2 - 0.72 + FrO.th,
+    };
     // r7 (user, Nov 18 eve): THE coffee table is the user's downloaded model (Models/_Inbox/coffee-table.zip -> assets/models/keys/
     // coffee_table.glb by tools/v2/keys/r7/convert_coffee_table.py): X / Z as shipped (1.2 x 0.5 m), height cut to 55 % (0.31 m), long
     // side along the sofa as in 06; the ashtray on its top. The code-built table stays as the fallback if the model fails to load.
@@ -1542,7 +1787,10 @@ export function build(ctx) {
     };
     ctx.async.push(
       new GLTFLoader()
-        .loadAsync((import.meta.env?.BASE_URL ?? '/') + 'assets/models/keys/coffee_table.glb')
+        .loadAsync(
+          (import.meta.env?.BASE_URL ?? '/') +
+            'assets/models/keys/coffee_table.glb',
+        )
         .then((g) => {
           const t = g.scene;
           t.name = 'r7_coffee_table';
@@ -1553,7 +1801,9 @@ export function build(ctx) {
             n.castShadow = false;
             n.receiveShadow = true;
             n.raycast = () => {};
-            const m = kit.setIndirect ? kit.setIndirect(n.material.clone()) : n.material;
+            const m = kit.setIndirect
+              ? kit.setIndirect(n.material.clone())
+              : n.material;
             m.envMapIntensity = 0.35;
             m.roughness = Math.max(0.55, m.roughness ?? 0.7);
             n.material = m;
@@ -1573,14 +1823,18 @@ export function build(ctx) {
     // r7b (mock-up 15): the user's TV table (ps2-soviet-tv-table -> keys/tv_table.glb, 0.49 m high) and 46" flat screen (keys/tv_46.glb) on it
     const GLB = (f) =>
       new GLTFLoader()
-        .loadAsync((import.meta.env?.BASE_URL ?? '/') + 'assets/models/keys/' + f)
+        .loadAsync(
+          (import.meta.env?.BASE_URL ?? '/') + 'assets/models/keys/' + f,
+        )
         .then((g) => {
           g.scene.traverse((n) => {
             if (!n.isMesh) return;
             n.raycast = () => {};
             n.receiveShadow = true;
             n.castShadow = false;
-            const m = kit.setIndirect ? kit.setIndirect(n.material.clone()) : n.material;
+            const m = kit.setIndirect
+              ? kit.setIndirect(n.material.clone())
+              : n.material;
             m.envMapIntensity = 0.35;
             n.material = m;
           });
@@ -1661,8 +1915,14 @@ export function build(ctx) {
         0.022,
         { seg: 8, color: cane, steps: 6 },
       );
-      box(CANE, 0.75, 0.04, AL - 0.06, ax + 0.03, F + 0.34, az, { color: cane, bevel: 0.01 });
-      box(CUSH, 0.7, 0.13, AL - 0.08, ax + 0.05, F + 0.43, az, { color: 0xffffff, bevel: 0.045 });
+      box(CANE, 0.75, 0.04, AL - 0.06, ax + 0.03, F + 0.34, az, {
+        color: cane,
+        bevel: 0.01,
+      });
+      box(CUSH, 0.7, 0.13, AL - 0.08, ax + 0.05, F + 0.43, az, {
+        color: 0xffffff,
+        bevel: 0.045,
+      });
       box(
         CUSH,
         0.16,
@@ -1706,7 +1966,9 @@ export function build(ctx) {
           0.02,
           { color: 0x9a7650 },
         );
-      Fr.col.box(stx, top / 2 + F / 2, stz, 0.42, top - F, 0.42, { tag: 'furniture' });
+      Fr.col.box(stx, top / 2 + F / 2, stz, 0.42, top - F, 0.42, {
+        tag: 'furniture',
+      });
       ctx.async.push(
         GLB('lamp_base.glb')
           .then((b) => {
@@ -1784,16 +2046,32 @@ export function build(ctx) {
           color: 0x9c7850,
           wear: 0.4,
         });
-        I.cyl(im.metalPaint(), 0.012, 0.012, 0.03, M(cx + dx, F + 0.6, cz + 0.21, PI / 2, 0, 0), {
-          color: 0x2a2a2a,
-          seg: 8,
-        });
+        I.cyl(
+          im.metalPaint(),
+          0.012,
+          0.012,
+          0.03,
+          M(cx + dx, F + 0.6, cz + 0.21, PI / 2, 0, 0),
+          {
+            color: 0x2a2a2a,
+            seg: 8,
+          },
+        );
       }
-      box(CW2, 1.44, 0.03, 0.38, cx, F + 0.12, cz, { grain: 0, color: 0x8f6c45 });
+      box(CW2, 1.44, 0.03, 0.38, cx, F + 0.12, cz, {
+        grain: 0,
+        color: 0x8f6c45,
+      });
       for (const dx of [-0.75, 0.75])
-        box(CW2, 0.05, 0.78, 0.42, cx + dx, F + 0.39, cz, { grain: 1, color: 0x8a6842 });
+        box(CW2, 0.05, 0.78, 0.42, cx + dx, F + 0.39, cz, {
+          grain: 1,
+          color: 0x8a6842,
+        });
       for (const dx of [-0.45, 0.05, 0.5])
-        box(BSK, 0.4, 0.26, 0.32, cx + dx, F + 0.27, cz, { color: 0xb89a66, bevel: 0.03 });
+        box(BSK, 0.4, 0.26, 0.32, cx + dx, F + 0.27, cz, {
+          color: 0xb89a66,
+          bevel: 0.03,
+        });
       for (let k = 0; k < 5; k++)
         box(im.matte(), 0.04, 0.22, 0.16, cx - 0.5 + k * 0.045, F + 0.92, cz, {
           color: [0x8a2f2a, 0x2f4a6a, 0xd8cfb4, 0x3f6a45, 0x6a5a3a][k],
@@ -1854,7 +2132,11 @@ export function build(ctx) {
         I.strut(
           im.plastic(),
           [cx - 1.05, F + 0.26, cz + 0.05],
-          [cx - 1.05 + Math.cos(a) * 0.3, F + 0.75 + (k % 3) * 0.15, cz + 0.05 + Math.sin(a) * 0.3],
+          [
+            cx - 1.05 + Math.cos(a) * 0.3,
+            F + 0.75 + (k % 3) * 0.15,
+            cz + 0.05 + Math.sin(a) * 0.3,
+          ],
           0.08,
           0.006,
           { color: 0x3f7a34 },
@@ -1894,15 +2176,42 @@ export function build(ctx) {
     }
     // clutter in the corner (06): fishing rod leaning, cardboard boxes, a framed picture leaning on the wall
     const CB = im.matte();
-    box(CB, 0.45, 0.32, 0.4, x0 + 0.3, F + 0.16, -9.75, { color: 0xa07f56, bevel: 0.01 });
-    box(CB, 0.4, 0.26, 0.35, x0 + 0.32, F + 0.45, -9.8, { color: 0xb18d61, bevel: 0.01 }, 0, 0.2);
-    I.rod(im.plasticGloss(), [x0 + 0.12, F + 0.02, -9.2], [x0 + 0.05, F + 2.2, -9.35], 0.008, {
-      color: 0x1f1f1f,
+    box(CB, 0.45, 0.32, 0.4, x0 + 0.3, F + 0.16, -9.75, {
+      color: 0xa07f56,
+      bevel: 0.01,
     });
-    I.cyl(CHROME, 0.03, 0.03, 0.05, M(x0 + 0.11, F + 0.5, -9.22, 0, 0, PI / 2), {
-      color: 0x9c9c98,
-      seg: 12,
-    });
+    box(
+      CB,
+      0.4,
+      0.26,
+      0.35,
+      x0 + 0.32,
+      F + 0.45,
+      -9.8,
+      { color: 0xb18d61, bevel: 0.01 },
+      0,
+      0.2,
+    );
+    I.rod(
+      im.plasticGloss(),
+      [x0 + 0.12, F + 0.02, -9.2],
+      [x0 + 0.05, F + 2.2, -9.35],
+      0.008,
+      {
+        color: 0x1f1f1f,
+      },
+    );
+    I.cyl(
+      CHROME,
+      0.03,
+      0.03,
+      0.05,
+      M(x0 + 0.11, F + 0.5, -9.22, 0, 0, PI / 2),
+      {
+        color: 0x9c9c98,
+        seg: 12,
+      },
+    );
     box(
       im.wood({ dark: true }),
       0.04,
@@ -1933,7 +2242,11 @@ export function build(ctx) {
       cols = [0x8a5a2c, 0xc79a52, 0x3f6e6a, 0xb5432e, 0xe8dcc0];
     for (let x = -0.62; x <= 0.62; x += 0.045)
       for (let y = F + 2.02; y > F + 0.12; y -= 0.042)
-        xs.push([x + Math.sin(y * 9 + x * 40) * 0.004, y, -5.6 + Math.sin(x * 30) * 0.01]);
+        xs.push([
+          x + Math.sin(y * 9 + x * 40) * 0.004,
+          y,
+          -5.6 + Math.sin(x * 30) * 0.01,
+        ]);
     const bm = new THREE.InstancedMesh(bg, BEAD, xs.length),
       col = new THREE.Color();
     xs.forEach((p, k) => {
@@ -1943,7 +2256,10 @@ export function build(ctx) {
     bm.name = 'r7_bead_curtain';
     bm.raycast = () => {};
     Fr.groups.int.add(bm);
-    box(im.wood(), 1.4, 0.05, 0.06, 0, F + 2.06, -5.6, { grain: 0, color: 0x6a4a2e }); // the curtain rod
+    box(im.wood(), 1.4, 0.05, 0.06, 0, F + 2.06, -5.6, {
+      grain: 0,
+      color: 0x6a4a2e,
+    }); // the curtain rod
     const POT = im.paint({ peel: 'a', fade: 0.1, gloss: 0.6, scale: 0.5 }),
       LEAF = im.plastic();
     const plant = (x, z, s2, flowers) => {
@@ -1965,7 +2281,11 @@ export function build(ctx) {
         I.strut(
           LEAF,
           [x, F + 0.22 * s2, z],
-          [x + Math.cos(a2) * l * 0.5, F + 0.22 * s2 + l, z + Math.sin(a2) * l * 0.5],
+          [
+            x + Math.cos(a2) * l * 0.5,
+            F + 0.22 * s2 + l,
+            z + Math.sin(a2) * l * 0.5,
+          ],
           0.07 * s2,
           0.005,
           { color: kit.vary(0x3f7a34, r, 0.15) },
@@ -1976,7 +2296,11 @@ export function build(ctx) {
           I.geo(
             im.plastic(),
             new THREE.SphereGeometry(0.03, 8, 6),
-            M(x + Math.cos(k) * 0.08, F + 0.55 * s2 + k * 0.035, z + Math.sin(k) * 0.08),
+            M(
+              x + Math.cos(k) * 0.08,
+              F + 0.55 * s2 + k * 0.035,
+              z + Math.sin(k) * 0.08,
+            ),
             { color: 0xd97cc0 },
           );
     };
@@ -2005,7 +2329,10 @@ export function build(ctx) {
       { rough: 0.8 },
     );
     box(im.wood(), 0.03, 0.5, 0.66, -0.68, F + 1.5, -4.6, { color: 0x6a4a2e });
-    box(ART, 0.006, 0.42, 0.58, -0.66, F + 1.5, -4.6, { color: 0xffffff, bevel: 0 });
+    box(ART, 0.006, 0.42, 0.58, -0.66, F + 1.5, -4.6, {
+      color: 0xffffff,
+      bevel: 0,
+    });
     const RUG = im.art(
       'r7rug',
       256,
@@ -2014,7 +2341,8 @@ export function build(ctx) {
         g.fillStyle = '#a88c5e';
         g.fillRect(0, 0, w, h);
         for (let y = 0; y < h; y += 6) {
-          g.fillStyle = (y / 6) % 4 < 2 ? 'rgba(80,60,35,0.35)' : 'rgba(220,200,150,0.25)';
+          g.fillStyle =
+            (y / 6) % 4 < 2 ? 'rgba(80,60,35,0.35)' : 'rgba(220,200,150,0.25)';
           g.fillRect(0, y, w, 3);
         }
         g.strokeStyle = '#6a5030';
@@ -2023,10 +2351,19 @@ export function build(ctx) {
       },
       { rough: 0.98 },
     );
-    box(RUG, 1.7, 0.008, 1.1, (KT.x0 + KT.x1) / 2, F + 0.026, (KT.z0 + KT.z1) / 2 + 0.2, {
-      color: 0xffffff,
-      bevel: 0.002,
-    });
+    box(
+      RUG,
+      1.7,
+      0.008,
+      1.1,
+      (KT.x0 + KT.x1) / 2,
+      F + 0.026,
+      (KT.z0 + KT.z1) / 2 + 0.2,
+      {
+        color: 0xffffff,
+        bevel: 0.002,
+      },
+    );
   }
   // ================= back room under renovation (07): stud walls, drywall, tape, fan, curtains, mattress =================
   {
@@ -2039,7 +2376,12 @@ export function build(ctx) {
     // r7f (MAIN mock-up 16): the back room is finished now: a pale gray-green wall along x = 4.1 with a wide wood-framed opening and two
     // sliding glass-and-wood doors (one pushed open) into Nico's bedroom (bed, sisal rug, wicker chest, bamboo blind)
     {
-      const WALLP = im.paint({ peel: 'a', fade: 0.05, gloss: 0.85, scale: 0.5 }),
+      const WALLP = im.paint({
+          peel: 'a',
+          fade: 0.05,
+          gloss: 0.85,
+          scale: 0.5,
+        }),
         PG = 0xc6cdbf,
         FRW = im.wood(),
         fw = 0x7a5636,
@@ -2048,7 +2390,10 @@ export function build(ctx) {
         [z0, open[0]],
         [open[1], z1],
       ])
-        box(WALLP, 0.1, hW, b - a, xw, F + hW / 2, (a + b) / 2, { color: PG, wear: 0.15 });
+        box(WALLP, 0.1, hW, b - a, xw, F + hW / 2, (a + b) / 2, {
+          color: PG,
+          wear: 0.15,
+        });
       box(
         WALLP,
         0.1,
@@ -2060,16 +2405,32 @@ export function build(ctx) {
         { color: PG, wear: 0.15 },
       );
       for (const zz of [open[0] - 0.05, open[1] + 0.05])
-        box(FRW, 0.16, 2.2, 0.1, xw, F + 1.1, zz, { grain: 1, color: fw, wear: 0.4 });
-      box(FRW, 0.16, 0.12, open[1] - open[0] + 0.2, xw, F + 2.19, (open[0] + open[1]) / 2, {
-        grain: 2,
-        color: fw,
-        wear: 0.4,
-      });
+        box(FRW, 0.16, 2.2, 0.1, xw, F + 1.1, zz, {
+          grain: 1,
+          color: fw,
+          wear: 0.4,
+        });
+      box(
+        FRW,
+        0.16,
+        0.12,
+        open[1] - open[0] + 0.2,
+        xw,
+        F + 2.19,
+        (open[0] + open[1]) / 2,
+        {
+          grain: 2,
+          color: fw,
+          wear: 0.4,
+        },
+      );
       const door = (zc, dx) => {
         const dw = (open[1] - open[0]) / 2 + 0.04;
         for (const dz of [-dw / 2 + 0.04, dw / 2 - 0.04])
-          box(FRW, 0.04, 2.1, 0.08, xw + dx, F + 1.07, zc + dz, { grain: 1, color: 0x8c6743 });
+          box(FRW, 0.04, 2.1, 0.08, xw + dx, F + 1.07, zc + dz, {
+            grain: 1,
+            color: 0x8c6743,
+          });
         for (const yy of [F + 0.06, F + 0.95, F + 2.08])
           box(FRW, 0.04, yy === F + 0.95 ? 0.06 : 0.1, dw, xw + dx, yy, zc, {
             grain: 2,
@@ -2079,16 +2440,29 @@ export function build(ctx) {
           [F + 0.11, F + 0.92],
           [F + 0.98, F + 2.03],
         ])
-          box(im.glass({ tint: 1 }), 0.006, y1 - y0, dw - 0.14, xw + dx, (y0 + y1) / 2, zc, {
-            color: 0xffffff,
-            bevel: 0,
-          });
+          box(
+            im.glass({ tint: 1 }),
+            0.006,
+            y1 - y0,
+            dw - 0.14,
+            xw + dx,
+            (y0 + y1) / 2,
+            zc,
+            {
+              color: 0xffffff,
+              bevel: 0,
+            },
+          );
       };
       door(open[0] + (open[1] - open[0]) * 0.25, -0.07);
       door(open[0] + (open[1] - open[0]) * 0.25 + 0.05, 0.07); // both leaves stacked to one side: the opening half open
     }
-    Fr.col.box(xw, F + 1.3, (z0 + open[0]) / 2, 0.12, 2.6, open[0] - z0, { tag: 'wall' });
-    Fr.col.box(xw, F + 1.3, (open[1] + z1) / 2, 0.12, 2.6, z1 - open[1], { tag: 'wall' });
+    Fr.col.box(xw, F + 1.3, (z0 + open[0]) / 2, 0.12, 2.6, open[0] - z0, {
+      tag: 'wall',
+    });
+    Fr.col.box(xw, F + 1.3, (open[1] + z1) / 2, 0.12, 2.6, z1 - open[1], {
+      tag: 'wall',
+    });
     // (r7f: the renovation tape is gone with the stud wall)
     // standing fan (pedestal, cage, blades)
     {
@@ -2108,7 +2482,10 @@ export function build(ctx) {
         M(fx, F, fz),
         { color: 0x1c1c1c, seg: 24 },
       );
-      I.cyl(BL, 0.015, 0.015, 1.15, M(fx, F + 0.6, fz), { color: 0x1c1c1c, seg: 10 });
+      I.cyl(BL, 0.015, 0.015, 1.15, M(fx, F + 0.6, fz), {
+        color: 0x1c1c1c,
+        seg: 10,
+      });
       const hy = F + 1.25;
       for (let k = 0; k < 16; k++) {
         const a = (k / 16) * PI;
@@ -2125,7 +2502,10 @@ export function build(ctx) {
         M(fx - 0.06, hy, fz, 0, PI / 2 + 0.6, 0),
         { color: 0x222222 },
       );
-      box(BL, 0.12, 0.12, 0.14, fx + 0.02, hy, fz, { color: 0x1c1c1c, bevel: 0.03 });
+      box(BL, 0.12, 0.12, 0.14, fx + 0.02, hy, fz, {
+        color: 0x1c1c1c,
+        bevel: 0.03,
+      });
     }
     // Nico's mattress on a low pallet platform, sheets and a pillow (sleep), crate nightstand with the journal (save)
     {
@@ -2154,7 +2534,10 @@ export function build(ctx) {
             g.fillRect(0, 0, w, h);
             for (let y = 0; y < h; y += 4)
               for (let x = 0; x < w; x += 8) {
-                g.fillStyle = ((x + y) / 4) % 2 ? 'rgba(90,70,40,0.25)' : 'rgba(230,210,160,0.2)';
+                g.fillStyle =
+                  ((x + y) / 4) % 2
+                    ? 'rgba(90,70,40,0.25)'
+                    : 'rgba(230,210,160,0.2)';
                 g.fillRect(x + ((y / 4) % 2) * 4, y, 6, 3);
               }
           },
@@ -2167,14 +2550,31 @@ export function build(ctx) {
       }
       {
         const WK = im.pbr('tatami_mat', { rep: 0.25 });
-        box(WK, 0.85, 0.45, 0.42, bx - 0.05, F + 0.23, bz + 1.35, { color: 0x9c7a4c, bevel: 0.04 });
-        box(WK, 0.88, 0.05, 0.45, bx - 0.05, F + 0.47, bz + 1.35, { color: 0x8a6a40, bevel: 0.02 });
-        Fr.col.box(bx - 0.05, F + 0.25, bz + 1.35, 0.88, 0.5, 0.45, { tag: 'furniture' });
+        box(WK, 0.85, 0.45, 0.42, bx - 0.05, F + 0.23, bz + 1.35, {
+          color: 0x9c7a4c,
+          bevel: 0.04,
+        });
+        box(WK, 0.88, 0.05, 0.45, bx - 0.05, F + 0.47, bz + 1.35, {
+          color: 0x8a6a40,
+          bevel: 0.02,
+        });
+        Fr.col.box(bx - 0.05, F + 0.25, bz + 1.35, 0.88, 0.5, 0.45, {
+          tag: 'furniture',
+        });
       }
-      box(im.fabric('waffle_pique_cotton', { rep: 0.3 }), 1.4, 0.2, 1.95, bx, F + 0.32, bz, {
-        color: 0xe7e2d6,
-        bevel: 0.06,
-      });
+      box(
+        im.fabric('waffle_pique_cotton', { rep: 0.3 }),
+        1.4,
+        0.2,
+        1.95,
+        bx,
+        F + 0.32,
+        bz,
+        {
+          color: 0xe7e2d6,
+          bevel: 0.06,
+        },
+      );
       box(
         im.fabric('cotton_jersey', { rep: 0.3 }),
         1.42,
@@ -2204,7 +2604,11 @@ export function build(ctx) {
         radius: 1.6,
         pos: [bx, F + 0.6, bz],
         use: (env) => {
-          env?.emit?.('sleep', { hours: 8, anchor: 'bed', source: 'nico_house' });
+          env?.emit?.('sleep', {
+            hours: 8,
+            anchor: 'bed',
+            source: 'nico_house',
+          });
           return true;
         },
       });
@@ -2212,7 +2616,11 @@ export function build(ctx) {
       Fr.anchor('spawn', bx - 1.2, F, bz - 1.5, PI / 2);
       const cx = bx - 0.95,
         cz = bz - 0.85;
-      box(im.wood(), 0.45, 0.4, 0.35, cx, F + 0.22, cz, { grain: 0, color: 0xa58b62, wear: 0.5 });
+      box(im.wood(), 0.45, 0.4, 0.35, cx, F + 0.22, cz, {
+        grain: 0,
+        color: 0xa58b62,
+        wear: 0.5,
+      });
       box(
         im.fabric('fabric_leather_01', { rep: 0.2 }),
         0.15,
@@ -2272,7 +2680,10 @@ export function build(ctx) {
           F + 1.18,
           rz,
           {
-            color: [0xe8e3d4, 0x6b7f5a, 0x30485e, 0xb4523a, 0xd9c9a3, 0x4a4a4a, 0x7a9cb0][k],
+            color: [
+              0xe8e3d4, 0x6b7f5a, 0x30485e, 0xb4523a, 0xd9c9a3, 0x4a4a4a,
+              0x7a9cb0,
+            ][k],
             bevel: 0.02,
           },
           0,
@@ -2352,7 +2763,11 @@ export function build(ctx) {
       }
     }
     // the user's yellow step ladder in the room (07 renovation)
-    const lib = loadKeysModels(THREE, ['step_ladder', 'stove_white', 'bath_set']);
+    const lib = loadKeysModels(THREE, [
+      'step_ladder',
+      'stove_white',
+      'bath_set',
+    ]);
     ctx.async.push(
       lib.ready.then(() => {
         const L = lib.instancer('r4int');
@@ -2370,7 +2785,11 @@ export function build(ctx) {
         }
         for (const n of lib.names('bath_set'))
           if (/klozet/.test(n))
-            L.add('bath_set', n, M(BA.x1 - 0.45, F + 0.02, BA.z0 + 0.45, 0, PI, 0));
+            L.add(
+              'bath_set',
+              n,
+              M(BA.x1 - 0.45, F + 0.02, BA.z0 + 0.45, 0, PI, 0),
+            );
         const out = L.build(Fr.groups.int, { cast: false });
         for (const m of out) m.raycast = () => {};
       }),
@@ -2378,7 +2797,9 @@ export function build(ctx) {
   }
   // interior sun shafts: soft dusty light cones from the back windows (cheap additive cards are avoided: a faint volumetric
   // box per window with view-angle fade would be a card; here only the warm fill lights near the windows)
-  for (const o of (ctx.r4openings || []).filter((q) => q.kind === 'window' && !q.frosted)) {
+  for (const o of (ctx.r4openings || []).filter(
+    (q) => q.kind === 'window' && !q.frosted,
+  )) {
     const [x, z] = o.wall.pt(o.u, -T - 0.8);
     Fr.light({
       id: 'r4_win_' + o.id,

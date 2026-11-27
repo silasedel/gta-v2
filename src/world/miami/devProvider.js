@@ -75,7 +75,12 @@ export async function loadDevProvider(tileSize = 200) {
     }
     return t;
   };
-  const bounds = { minX: Infinity, maxX: -Infinity, minZ: Infinity, maxZ: -Infinity };
+  const bounds = {
+    minX: Infinity,
+    maxX: -Infinity,
+    minZ: Infinity,
+    maxZ: -Infinity,
+  };
   // ---- roads: graph nodes by rounded coordinate, edges per way ----
   const nodeMap = new Map(),
     nodes = [],
@@ -94,11 +99,14 @@ export async function loadDevProvider(tileSize = 200) {
     const tg = e.tags || {},
       cls = tg.highway;
     if (!DRIVE[cls] || !e.geometry || e.geometry.length < 2) continue;
-    if (tg.area === 'yes' || (tg.access === 'private' && cls === 'service')) continue;
+    if (tg.area === 'yes' || (tg.access === 'private' && cls === 'service'))
+      continue;
     const pts = e.geometry.map((g) => proj(g.lon, g.lat));
     const lanes = +tg.lanes || 0,
       oneway =
-        tg.oneway === 'yes' || cls === 'motorway' || (/_link$/.test(cls) && tg.oneway !== 'no');
+        tg.oneway === 'yes' ||
+        cls === 'motorway' ||
+        (/_link$/.test(cls) && tg.oneway !== 'no');
     const [lw, defL] = DRIVE[cls];
     const total = lanes || (oneway ? defL : defL * 2);
     const lanesFwd = oneway ? total : Math.ceil(total / 2),
@@ -114,7 +122,8 @@ export async function loadDevProvider(tileSize = 200) {
     let y = null;
     if (bridge) {
       // simple deck profile: rises from the abutments to a crown (no elevation data in raw OSM)
-      const H = Math.max(3, Math.min(22, len * 0.05)) * Math.max(1, layer * 0.8);
+      const H =
+        Math.max(3, Math.min(22, len * 0.05)) * Math.max(1, layer * 0.8);
       let acc = 0;
       y = pts.map((p, i) => {
         if (i) acc += Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]);
@@ -157,7 +166,12 @@ export async function loadDevProvider(tileSize = 200) {
         mz = (pts[i][1] + pts[i - 1][1]) / 2,
         t = tileAt(mx, mz);
       if (t !== curT) {
-        cur = { ...edge, pts: [pts[i - 1]], y: y ? [y[i - 1]] : null, edgeId: edge.id };
+        cur = {
+          ...edge,
+          pts: [pts[i - 1]],
+          y: y ? [y[i - 1]] : null,
+          edgeId: edge.id,
+        };
         t.roads.push(cur);
         curT = t;
       }
@@ -174,7 +188,13 @@ export async function loadDevProvider(tileSize = 200) {
       const p = e.a === n.id ? e.pts[1] : e.pts[e.pts.length - 2],
         q = e.a === n.id ? e.pts[0] : e.pts[e.pts.length - 1];
       const L = Math.hypot(p[0] - q[0], p[1] - q[1]) || 1;
-      dirs.push([(p[0] - q[0]) / L, (p[1] - q[1]) / L, e.width, e.kind, e.name]);
+      dirs.push([
+        (p[0] - q[0]) / L,
+        (p[1] - q[1]) / L,
+        e.width,
+        e.kind,
+        e.name,
+      ]);
     }
     const y = n.edges.some((e) => e.bridge) ? null : 0;
     if (y === null) continue;
@@ -184,7 +204,9 @@ export async function loadDevProvider(tileSize = 200) {
       z: n.z,
       y: 0,
       degree: n.deg,
-      signal: n.deg >= 4 && n.edges.some((e) => /primary|secondary|tertiary/.test(e.kind)),
+      signal:
+        n.deg >= 4 &&
+        n.edges.some((e) => /primary|secondary|tertiary/.test(e.kind)),
       width: w,
       dirs,
     });
@@ -206,10 +228,16 @@ export async function loadDevProvider(tileSize = 200) {
     }
     if (!rings.length || rings[0].length < 4) continue;
     const r0 = rings[0];
-    if (r0[0][0] === r0[r0.length - 1][0] && r0[0][1] === r0[r0.length - 1][1]) r0.pop();
+    if (r0[0][0] === r0[r0.length - 1][0] && r0[0][1] === r0[r0.length - 1][1])
+      r0.pop();
     for (let i = 1; i < rings.length; i++) {
       const r = rings[i];
-      if (r.length && r[0][0] === r[r.length - 1][0] && r[0][1] === r[r.length - 1][1]) r.pop();
+      if (
+        r.length &&
+        r[0][0] === r[r.length - 1][0] &&
+        r[0][1] === r[r.length - 1][1]
+      )
+        r.pop();
     }
     let cx = 0,
       cz = 0;
@@ -229,8 +257,12 @@ export async function loadDevProvider(tileSize = 200) {
     const levels = +tg['building:levels'] || 0;
     let h = parseFloat(tg.height) || (levels ? levels * 3.3 + 1 : 0);
     if (!h) h = area > 3000 ? 14 : area > 800 ? 10 : area > 200 ? 7.5 : 5.5;
-    const minH = parseFloat(tg.min_height) || (+tg['building:min_level'] || 0) * 3.3;
-    const kind = tg.building === 'yes' ? tg.amenity || tg.shop || tg.tourism || 'yes' : tg.building;
+    const minH =
+      parseFloat(tg.min_height) || (+tg['building:min_level'] || 0) * 3.3;
+    const kind =
+      tg.building === 'yes'
+        ? tg.amenity || tg.shop || tg.tourism || 'yes'
+        : tg.building;
     tileAt(cx, cz).buildings.push({
       id: e.id,
       rings,

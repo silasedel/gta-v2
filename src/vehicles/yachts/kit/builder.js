@@ -48,7 +48,8 @@ export function curve(keys) {
   if (n === 1) return () => ys[0];
   const d = [],
     m = new Array(n);
-  for (let i = 0; i < n - 1; i++) d[i] = (ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i] || 1e-9);
+  for (let i = 0; i < n - 1; i++)
+    d[i] = (ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i] || 1e-9);
   m[0] = d[0];
   m[n - 1] = d[n - 2];
   for (let i = 1; i < n - 1; i++)
@@ -237,7 +238,8 @@ export class Builder {
       uv.set(g.attributes.uv.array.subarray(0, count * 2));
     } else {
       // UVs are taken in the geometry's own frame, plus a per-object offset so repeated parts do not show the same grain
-      const j = o.uvJitter === false ? 0 : (this.stats.prims * 0.6180339887) % 1;
+      const j =
+        o.uvJitter === false ? 0 : (this.stats.prims * 0.6180339887) % 1;
       uv = worldUV(pos, nor, count, o.uvScale ?? 1, j * 3.1, j * 1.7);
     }
     _m2.copy(this.M);
@@ -304,16 +306,27 @@ export class Builder {
   }
   /** Box centered at pos. size [sx, sy, sz]. o: { rot:[rx,ry,rz], color, solid, tag } */
   box(mat, size, pos, o = {}) {
-    return this._prim(mat ? new THREE.BoxGeometry(size[0], size[1], size[2]) : null, mat, pos, o, {
-      type: 'box',
-      h: [size[0] / 2, size[1] / 2, size[2] / 2],
-    });
+    return this._prim(
+      mat ? new THREE.BoxGeometry(size[0], size[1], size[2]) : null,
+      mat,
+      pos,
+      o,
+      {
+        type: 'box',
+        h: [size[0] / 2, size[1] / 2, size[2] / 2],
+      },
+    );
   }
   /** Rounded box (cushions, soft furniture, molded parts). o.r = corner radius, o.seg = smoothness (default 3). */
   rbox(mat, size, pos, o = {}) {
-    const r = Math.min(o.r ?? 0.04, Math.min(size[0], size[1], size[2]) / 2 - 1e-3);
+    const r = Math.min(
+      o.r ?? 0.04,
+      Math.min(size[0], size[1], size[2]) / 2 - 1e-3,
+    );
     return this._prim(
-      mat ? new RoundedBoxGeometry(size[0], size[1], size[2], o.seg ?? 3, r) : null,
+      mat
+        ? new RoundedBoxGeometry(size[0], size[1], size[2], o.seg ?? 3, r)
+        : null,
       mat,
       pos,
       o,
@@ -334,7 +347,11 @@ export class Builder {
           o.arc?.[1] ?? Math.PI * 2,
         )
       : null;
-    return this._prim(g, mat, pos, o, { type: 'cyl', hh: h / 2, r: Math.max(rTop, rBot) });
+    return this._prim(g, mat, pos, o, {
+      type: 'cyl',
+      hh: h / 2,
+      r: Math.max(rTop, rBot),
+    });
   }
   cone(mat, r, h, pos, o = {}) {
     return this.cyl(mat, 0, r, h, pos, o);
@@ -356,7 +373,13 @@ export class Builder {
   }
   torus(mat, R, r, pos, o = {}) {
     return this._prim(
-      new THREE.TorusGeometry(R, r, o.segR ?? 8, o.seg ?? 24, o.arc ?? Math.PI * 2),
+      new THREE.TorusGeometry(
+        R,
+        r,
+        o.segR ?? 8,
+        o.seg ?? 24,
+        o.arc ?? Math.PI * 2,
+      ),
       mat,
       pos,
       o,
@@ -370,12 +393,29 @@ export class Builder {
       d = _v.copy(B).sub(A),
       len = d.length();
     if (len < 1e-5) return this;
-    const g = new THREE.CylinderGeometry(o.r2 ?? r, r, len, o.seg ?? 8, 1, o.open ?? true);
+    const g = new THREE.CylinderGeometry(
+      o.r2 ?? r,
+      r,
+      len,
+      o.seg ?? 8,
+      1,
+      o.open ?? true,
+    );
     _q.setFromUnitVectors(_v2.set(0, 1, 0), d.clone().normalize());
-    const lm = new THREE.Matrix4().compose(A.clone().add(B).multiplyScalar(0.5), _q, _one);
+    const lm = new THREE.Matrix4().compose(
+      A.clone().add(B).multiplyScalar(0.5),
+      _q,
+      _one,
+    );
     this.add(g, mat, { ...o, m: lm });
     if (o.solid)
-      this.collide({ type: 'cyl', hh: len / 2, r: Math.max(r, o.solidR ?? r), m: lm, tag: o.tag });
+      this.collide({
+        type: 'cyl',
+        hh: len / 2,
+        r: Math.max(r, o.solidR ?? r),
+        m: lm,
+        tag: o.tag,
+      });
     return this;
   }
   /** Smooth tube through points (bent rails, hoses, bimini frames). o: { r, seg, closed, tension } */
@@ -383,9 +423,20 @@ export class Builder {
     const P = pts.map(V3);
     if (P.length < 2) return this;
     if (P.length === 2) return this.rod(mat, P[0], P[1], r, o);
-    const c = new THREE.CatmullRomCurve3(P, !!o.closed, 'catmullrom', o.tension ?? 0.25);
+    const c = new THREE.CatmullRomCurve3(
+      P,
+      !!o.closed,
+      'catmullrom',
+      o.tension ?? 0.25,
+    );
     return this.add(
-      new THREE.TubeGeometry(c, o.div ?? Math.max(8, P.length * 6), r, o.seg ?? 8, !!o.closed),
+      new THREE.TubeGeometry(
+        c,
+        o.div ?? Math.max(8, P.length * 6),
+        r,
+        o.seg ?? 8,
+        !!o.closed,
+      ),
       mat,
       o,
     );
@@ -421,7 +472,9 @@ export class Builder {
       [0, 1],
     ];
     g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs.flat(), 2));
-    g.setIndex(o.double ? [0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2] : [0, 1, 2, 0, 2, 3]);
+    g.setIndex(
+      o.double ? [0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2] : [0, 1, 2, 0, 2, 3],
+    );
     g.computeVertexNormals();
     return this.add(g, mat, { ...o, uv: o.uvs ? 'keep' : o.uv });
   }
@@ -499,7 +552,9 @@ export class Builder {
       a0 = a1;
       a1 = t;
     }
-    const area = THREE.ShapeUtils.area(poly.map((p) => new THREE.Vector2(p[0], p[1])));
+    const area = THREE.ShapeUtils.area(
+      poly.map((p) => new THREE.Vector2(p[0], p[1])),
+    );
     const contour = (area < 0 ? poly.slice().reverse() : poly).map(
       (p) => new THREE.Vector2(p[0], p[1]),
     );
@@ -518,7 +573,11 @@ export class Builder {
           : (p, q, a) => [p, q, a];
     // for 'y' and 'x' the user-facing order is (x, z) and (z, y): swap so the mapping above stays right-handed
     const PQ =
-      axis === 'y' ? (v) => [v.y, v.x] : axis === 'x' ? (v) => [v.x, v.y] : (v) => [v.x, v.y];
+      axis === 'y'
+        ? (v) => [v.y, v.x]
+        : axis === 'x'
+          ? (v) => [v.x, v.y]
+          : (v) => [v.x, v.y];
     const flipCaps = axis === 'y' || axis === 'x';
     const mk = (posArr, idxArr) => {
       const g = new THREE.BufferGeometry();
@@ -571,7 +630,12 @@ export class Builder {
         const [pa, qa] = PQ(a),
           [pb, qb] = PQ(b);
         const k = pp.length / 3;
-        pp.push(...map(pa, qa, a0), ...map(pb, qb, a0), ...map(pb, qb, a1), ...map(pa, qa, a1));
+        pp.push(
+          ...map(pa, qa, a0),
+          ...map(pb, qb, a0),
+          ...map(pb, qb, a1),
+          ...map(pa, qa, a1),
+        );
         if (flipCaps) ii.push(k, k + 2, k + 1, k, k + 3, k + 2);
         else ii.push(k, k + 1, k + 2, k, k + 2, k + 3);
       }
@@ -702,7 +766,12 @@ export class Builder {
   }
   /** Link two nav nodes. o: { type: 'walk' | 'stairs' | 'ladder' | 'door', door: id } */
   link(a, b, o = {}) {
-    this.root.nav.links.push({ a, b, type: o.type || 'walk', door: o.door || null });
+    this.root.nav.links.push({
+      a,
+      b,
+      type: o.type || 'walk',
+      door: o.door || null,
+    });
     return this;
   }
   /** Chain of links through node ids. */
@@ -724,7 +793,9 @@ export class Builder {
       heading: this.H(o.heading || 0),
       node: o.node || null,
       tags: o.tags || [],
-      seatH: o.seatH ?? (type === 'seat' || type === 'dine' || type === 'bar' ? 0.45 : 0),
+      seatH:
+        o.seatH ??
+        (type === 'seat' || type === 'dine' || type === 'bar' ? 0.45 : 0),
       id: o.id || `${type}${this.root.spots.length}`,
       data: o.data || null,
     };
@@ -785,7 +856,9 @@ export class Builder {
       color: o.color ?? 0xfff1d6,
       intensity: o.intensity ?? 1,
       range: o.range ?? 6,
-      dir: o.dir ? V3(o.dir).clone().transformDirection(this.M).toArray() : null,
+      dir: o.dir
+        ? V3(o.dir).clone().transformDirection(this.M).toArray()
+        : null,
       angle: o.angle ?? 0.9,
       real: o.real !== false,
       zone: this._zone,
@@ -794,7 +867,8 @@ export class Builder {
     const size = o.size ?? 0.035;
     if (size > 0) {
       const key = 'emit:' + group + ':' + (L.color >>> 0).toString(16);
-      if (o.shape === 'bar') this.box(key, [o.len ?? 0.4, size * 0.5, size], pos, { rot: o.rot });
+      if (o.shape === 'bar')
+        this.box(key, [o.len ?? 0.4, size * 0.5, size], pos, { rot: o.rot });
       else this.cyl(key, size, size, size * 0.5, pos, { seg: 10, rot: o.rot });
     }
     return L;
@@ -834,7 +908,9 @@ export class Builder {
     // gameplay data registered from inside the part must land in yacht space
     _e.set(0, heading || 0, 0);
     _q.setFromEuler(_e);
-    const world = this.M.clone().multiply(new THREE.Matrix4().compose(V3(pos), _q, _one));
+    const world = this.M.clone().multiply(
+      new THREE.Matrix4().compose(V3(pos), _q, _one),
+    );
     sub.M = world.clone();
     sub.Gi = world.clone().invert(); // gameplay data lands in yacht space, geometry stays in the part's own frame
     fn(sub);
@@ -870,7 +946,8 @@ export class Builder {
       nor = new Float32Array(b.verts * 3),
       uv = new Float32Array(b.verts * 2);
     const col = b.hasColor ? new Float32Array(b.verts * 3).fill(1) : null;
-    const idx = b.verts > 65535 ? new Uint32Array(b.inds) : new Uint16Array(b.inds);
+    const idx =
+      b.verts > 65535 ? new Uint32Array(b.inds) : new Uint16Array(b.inds);
     let vo = 0,
       io = 0;
     for (const c of b.chunks) {

@@ -20,16 +20,46 @@ export const DAY = 'day'; // ttl marker: lasts until the end of the game day
 export const FACTS = {
   face: { group: 'you', ttl: DAY, weight: 0.46, name: 'Face identified' },
   'outfit.top': { group: 'you', ttl: 480, weight: 0.17, name: 'Top described' },
-  'outfit.bottom': { group: 'you', ttl: 480, weight: 0.1, name: 'Legwear described' },
-  'outfit.shoes': { group: 'you', ttl: 420, weight: 0.05, name: 'Shoes described' },
-  'outfit.head': { group: 'you', ttl: 360, weight: 0.07, name: 'Headwear described' },
-  'outfit.extra': { group: 'you', ttl: 360, weight: 0.04, name: 'Accessory described' },
+  'outfit.bottom': {
+    group: 'you',
+    ttl: 480,
+    weight: 0.1,
+    name: 'Legwear described',
+  },
+  'outfit.shoes': {
+    group: 'you',
+    ttl: 420,
+    weight: 0.05,
+    name: 'Shoes described',
+  },
+  'outfit.head': {
+    group: 'you',
+    ttl: 360,
+    weight: 0.07,
+    name: 'Headwear described',
+  },
+  'outfit.extra': {
+    group: 'you',
+    ttl: 360,
+    weight: 0.04,
+    name: 'Accessory described',
+  },
   weapon: { group: 'you', ttl: 300, weight: 0.15, name: 'Weapon described' },
   traces: { group: 'you', ttl: 900, weight: 0.13, name: 'Seen at the crime' },
-  companions: { group: 'you', ttl: 300, weight: 0.05, name: 'Companions described' },
+  companions: {
+    group: 'you',
+    ttl: 300,
+    weight: 0.05,
+    name: 'Companions described',
+  },
   vehicle: { group: 'ride', ttl: 420, weight: 0.3, name: 'Vehicle described' },
   plate: { group: 'ride', ttl: 1200, weight: 0.58, name: 'Plate read' },
-  direction: { group: 'ride', ttl: 28, weight: 0.0, name: 'Direction of travel' },
+  direction: {
+    group: 'ride',
+    ttl: 28,
+    weight: 0.0,
+    name: 'Direction of travel',
+  },
   home: { group: 'place', ttl: DAY, weight: 0.0, name: 'Safehouse known' },
 };
 export const FACT_ORDER = [
@@ -155,7 +185,9 @@ const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
 function sameGarment(a, b) {
   if (!a || !b) return false;
   if (a.id != null && b.id != null) return a.id === b.id;
-  return String(a.label || '').toLowerCase() === String(b.label || '').toLowerCase();
+  return (
+    String(a.label || '').toLowerCase() === String(b.label || '').toLowerCase()
+  );
 }
 export function plateKnownCount(v) {
   return v?.mask
@@ -280,11 +312,14 @@ export function createEvidence(opts = {}) {
     return upsert(src, key, value, conf, o);
   }
   function upsert(src, key, value, conf, o = {}) {
-    const ceil = (SOURCE_CONF[src.type] || SOURCE_CONF.witness)[family(key)] ?? 0.5;
+    const ceil =
+      (SOURCE_CONF[src.type] || SOURCE_CONF.witness)[family(key)] ?? 0.5;
     const c =
       clamp01(conf) *
       ceil *
-      (src.type === 'witness' || src.type === 'tip' ? clamp01(0.35 + src.reliability * 0.65) : 1);
+      (src.type === 'witness' || src.type === 'tip'
+        ? clamp01(0.35 + src.reliability * 0.65)
+        : 1);
     if (c <= 0.01) return null;
     const t = now();
     let f = facts.get(key);
@@ -321,7 +356,8 @@ export function createEvidence(opts = {}) {
           f.sources.clear();
           changed = true;
         } else return f;
-      } else if (value && typeof value === 'object') f.value = { ...f.value, ...value };
+      } else if (value && typeof value === 'object')
+        f.value = { ...f.value, ...value };
       f.ttl = Math.max(f.ttl, ttlOf(key, o.ttl));
     }
     const prev = f.sources.get(src.id);
@@ -333,27 +369,52 @@ export function createEvidence(opts = {}) {
     f.conf = confOf(f, t);
     if (fresh) {
       f.valid = true;
-      emit({ kind: 'gained', key, label: src.label, source: src.id, value: f.value });
+      emit({
+        kind: 'gained',
+        key,
+        label: src.label,
+        source: src.id,
+        value: f.value,
+      });
     } else if (changed) {
       f.valid = true;
       f.changedAt = t;
       f.change = 'updated';
-      emit({ kind: 'updated', key, label: src.label, source: src.id, value: f.value });
+      emit({
+        kind: 'updated',
+        key,
+        label: src.label,
+        source: src.id,
+        value: f.value,
+      });
     } else if (wasInvalid && o.revalidate) {
       f.valid = true;
       f.changedAt = t;
       f.change = 'restored';
-      emit({ kind: 'restored', key, label: src.label, source: src.id, value: f.value });
+      emit({
+        kind: 'restored',
+        key,
+        label: src.label,
+        source: src.id,
+        value: f.value,
+      });
     } else if (!prev || f.conf > before + 0.08) {
       f.changedAt = t;
       f.change = 'corroborated';
-      emit({ kind: 'corroborated', key, label: src.label, source: src.id, value: f.value });
+      emit({
+        kind: 'corroborated',
+        key,
+        label: src.label,
+        source: src.id,
+        value: f.value,
+      });
     }
     return f;
   }
   function sameValue(key, a, b) {
     if (key.startsWith('outfit.')) return sameGarment(a, b);
-    if (key === 'vehicle') return a.uid === b.uid && (a.color || '') === (b.color || '');
+    if (key === 'vehicle')
+      return a.uid === b.uid && (a.color || '') === (b.color || '');
     if (key === 'plate') return a.text === b.text;
     if (key === 'weapon') return a.cls === b.cls;
     if (key === 'face' || key === 'home') return true;
@@ -379,7 +440,10 @@ export function createEvidence(opts = {}) {
     }
     let c = 1 - miss;
     if (f.key === 'plate')
-      c *= 0.35 + 0.65 * (plateKnownCount(f.value) / Math.max(1, plateMaskLen(f.value.text)));
+      c *=
+        0.35 +
+        0.65 *
+          (plateKnownCount(f.value) / Math.max(1, plateMaskLen(f.value.text)));
     return clamp01(c);
   }
 
@@ -403,7 +467,8 @@ export function createEvidence(opts = {}) {
     src.state = 'retracted';
     emit({
       kind: 'retracted',
-      key: src.type === 'camera' || src.type === 'alpr' ? 'cameras' : 'witnesses',
+      key:
+        src.type === 'camera' || src.type === 'alpr' ? 'cameras' : 'witnesses',
       source: id,
       label: src.label,
       reason,
@@ -423,7 +488,8 @@ export function createEvidence(opts = {}) {
     src.eta = 0;
     emit({
       kind: 'source',
-      key: src.type === 'camera' || src.type === 'alpr' ? 'cameras' : 'witnesses',
+      key:
+        src.type === 'camera' || src.type === 'alpr' ? 'cameras' : 'witnesses',
       source: src.id,
       label: src.label,
       delivered: true,
@@ -443,7 +509,8 @@ export function createEvidence(opts = {}) {
     const f = facts.get(key);
     if (!f) return;
     facts.delete(key);
-    if (f.valid || kind === 'retracted') emit({ kind, key, value: f.value, reason });
+    if (f.valid || kind === 'retracted')
+      emit({ kind, key, value: f.value, reason });
   }
 
   // ------------------------------------------------------------------ reality
@@ -452,10 +519,15 @@ export function createEvidence(opts = {}) {
   function validNow(f, R) {
     if (!R) return true;
     const k = f.key;
-    if (k.startsWith('outfit.')) return sameGarment(f.value, (R.garments || {})[k.slice(7)]);
+    if (k.startsWith('outfit.'))
+      return sameGarment(f.value, (R.garments || {})[k.slice(7)]);
     if (k === 'vehicle') {
       const v = R.vehicle || (R.lastVehicleDist < 60 ? R.lastVehicle : null);
-      return !!v && v.uid === f.value.uid && (v.color || '') === (f.value.color || '');
+      return (
+        !!v &&
+        v.uid === f.value.uid &&
+        (v.color || '') === (f.value.color || '')
+      );
     }
     if (k === 'plate') {
       const v = R.vehicle || (R.lastVehicleDist < 60 ? R.lastVehicle : null);
@@ -526,12 +598,22 @@ export function createEvidence(opts = {}) {
           f.valid = false;
           f.changedAt = t;
           f.change = 'cleared';
-          emit({ kind: 'cleared', key, value: f.value, reason: clearReason(f, R) });
+          emit({
+            kind: 'cleared',
+            key,
+            value: f.value,
+            reason: clearReason(f, R),
+          });
         } else if (!f.valid && v) {
           f.valid = true;
           f.changedAt = t;
           f.change = 'restored';
-          emit({ kind: 'restored', key, value: f.value, reason: 'matches again' });
+          emit({
+            kind: 'restored',
+            key,
+            value: f.value,
+            reason: 'matches again',
+          });
         }
         const conc = key === 'face' ? !!R.masked : false;
         if (conc !== f.concealed) {
@@ -562,7 +644,9 @@ export function createEvidence(opts = {}) {
       if (fam === 'face') {
         if (kind === 'heli' || kind === 'alpr') return 0;
         const r = inVeh ? 9 : kind === 'car' ? 14 : 22;
-        return dist < r ? (ctx.night ? 0.7 : 1) * (1 - (R?.faceCover || 0) * 0.55) : 0;
+        return dist < r
+          ? (ctx.night ? 0.7 : 1) * (1 - (R?.faceCover || 0) * 0.55)
+          : 0;
       }
       if (fam === 'outfit') {
         if (kind === 'alpr') return 0;
@@ -570,13 +654,19 @@ export function createEvidence(opts = {}) {
         const k = inVeh ? 0.25 : 1;
         return dist < r ? k * (kind === 'heli' ? 0.6 : 1) : 0;
       }
-      if (fam === 'weapon') return R?.weaponVisible && !inVeh && dist < 45 ? 1 : 0;
+      if (fam === 'weapon')
+        return R?.weaponVisible && !inVeh && dist < 45 ? 1 : 0;
       if (fam === 'traces')
-        return !inVeh && dist < 18 && kind !== 'heli' && kind !== 'alpr' ? 1 : 0;
+        return !inVeh && dist < 18 && kind !== 'heli' && kind !== 'alpr'
+          ? 1
+          : 0;
       if (fam === 'companions') return dist < 40 ? 0.8 : 0;
       if (fam === 'vehicle') return inVeh && dist < 110 ? 1 : 0;
       if (fam === 'plate')
-        return inVeh && (kind === 'alpr' ? dist < 45 : kind === 'heli' ? 0 : dist < 30) ? 1 : 0;
+        return inVeh &&
+          (kind === 'alpr' ? dist < 45 : kind === 'heli' ? 0 : dist < 30)
+          ? 1
+          : 0;
       return 0;
     };
     let miss = 1,
@@ -646,7 +736,13 @@ export function createEvidence(opts = {}) {
       if (!f) continue;
       (f.valid ? live : outdated).push(factView(f, t));
     }
-    const src = { cameras: [], witnesses: [], officers: [], pending: [], recent: [] };
+    const src = {
+      cameras: [],
+      witnesses: [],
+      officers: [],
+      pending: [],
+      recent: [],
+    };
     for (const [, s] of sources) {
       const v = {
         id: s.id,
@@ -726,13 +822,15 @@ export function createEvidence(opts = {}) {
       if (!keep.includes(key)) {
         const f = facts.get(key);
         facts.delete(key);
-        if (f.valid) emit({ kind: 'cleared', key, value: f.value, reason: 'case closed' });
+        if (f.valid)
+          emit({ kind: 'cleared', key, value: f.value, reason: 'case closed' });
       }
     for (const [id, s] of sources)
       if (s.state === 'pending') {
         s.state = 'averted';
         s.queue.length = 0;
-      } else if (s.state === 'live' && ![...s.keys].some((k) => facts.has(k))) sources.delete(id);
+      } else if (s.state === 'live' && ![...s.keys].some((k) => facts.has(k)))
+        sources.delete(id);
   }
   function reset() {
     facts.clear();

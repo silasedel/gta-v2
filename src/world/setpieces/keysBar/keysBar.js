@@ -5,6 +5,7 @@
 // Colliders: { type: 'box', x, y, z, hx, hy, hz, ry } | { type: 'cyl', x, y, z, hh, r } in local coordinates.
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import * as ART from './art.js';
+import { loadFan, fanObject, FAN_SWAP_OFF } from '../../props/ceilingFan.js';
 import { makeSandMaterial } from '../../ground/sandMaterial.js';
 export const KEYS_BAR = ART.BAR;
 
@@ -33,7 +34,11 @@ export function buildKeysBar(THREE, opts = {}) {
     UP = new V3(0, 1, 0);
   const findBrand = (id, name) => {
     try {
-      return design?.getBrand?.(id) || design?.brands?.find?.((b) => b.name === name) || null;
+      return (
+        design?.getBrand?.(id) ||
+        design?.brands?.find?.((b) => b.name === name) ||
+        null
+      );
     } catch (e) {
       return null;
     }
@@ -95,7 +100,10 @@ export function buildKeysBar(THREE, opts = {}) {
       normalMap: ltex('corrugated_iron_nrm'),
       normalScale: new THREE.Vector2(0.25, 0.25),
     }),
-    metal: cmat(ART.noise('#b9b9b9', 3), 0.3, { roughness: 0.38, metalness: 0.85 }),
+    metal: cmat(ART.noise('#b9b9b9', 3), 0.3, {
+      roughness: 0.38,
+      metalness: 0.85,
+    }),
     plastic: cmat(ART.noise('#d8d8d8', 4, 128, 0.06), 0.3, { roughness: 0.55 }),
     rubber: cmat(ART.noise('#555', 6, 128, 0.2), 0.2, { roughness: 0.95 }),
     glass: cmat(ART.noise('#ffffff', 8, 64, 0.03), 0.3, {
@@ -149,17 +157,28 @@ export function buildKeysBar(THREE, opts = {}) {
       emissiveIntensity: 0.6,
       roughness: 0.4,
     }),
-    lattice: cmat(ART.lattice(), 0.45, { alphaTest: 0.5, side: THREE.DoubleSide }),
-    balus: cmat(ART.balusters(), 1, { alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.7 }),
+    lattice: cmat(ART.lattice(), 0.45, {
+      alphaTest: 0.5,
+      side: THREE.DoubleSide,
+    }),
+    balus: cmat(ART.balusters(), 1, {
+      alphaTest: 0.5,
+      side: THREE.DoubleSide,
+      roughness: 0.7,
+    }),
   };
   M.gravel.userData.tile = 2.6;
   nightMats.push([M.bulb, 0.25, 3.2], [M.glow, 0.5, 2.2]);
   for (const k of ['croton', 'hibiscus', 'grape', 'frond', 'grass'])
-    M['f_' + k] = cmat(ART.foliage(k === 'grass' ? 'blade' : k, 20 + k.length), 1, {
-      alphaTest: 0.42,
-      side: THREE.DoubleSide,
-      roughness: 0.8,
-    });
+    M['f_' + k] = cmat(
+      ART.foliage(k === 'grass' ? 'blade' : k, 20 + k.length),
+      1,
+      {
+        alphaTest: 0.42,
+        side: THREE.DoubleSide,
+        roughness: 0.8,
+      },
+    );
   for (const k in M) M[k].name = 'keysBar:' + k;
 
   // ---- batching: everything is merged per material, with per-piece vertex color ----
@@ -175,7 +194,8 @@ export function buildKeysBar(THREE, opts = {}) {
   function add(mat, g, x = 0, y = 0, z = 0, o = {}) {
     if (!g.index) g.setIndex([...Array(g.attributes.position.count).keys()]);
     for (const k of Object.keys(g.attributes))
-      if (k !== 'position' && k !== 'normal' && k !== 'uv') g.deleteAttribute(k);
+      if (k !== 'position' && k !== 'normal' && k !== 'uv')
+        g.deleteAttribute(k);
     _e.set(o.rx || 0, o.ry || 0, o.rz || 0, 'YXZ');
     if (o.q) _q.copy(o.q);
     else _q.setFromEuler(_e);
@@ -240,7 +260,8 @@ export function buildKeysBar(THREE, opts = {}) {
   };
   function scaleUV(g, su, sv, ou = R(), ov = R()) {
     const uv = g.attributes.uv;
-    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * su + ou, uv.getY(i) * sv + ov);
+    for (let i = 0; i < uv.count; i++)
+      uv.setXY(i, uv.getX(i) * su + ou, uv.getY(i) * sv + ov);
     return g;
   }
   function box(mat, w, h, d, x, y, z, o) {
@@ -260,7 +281,11 @@ export function buildKeysBar(THREE, opts = {}) {
     for (let f = 0; f < 6; f++)
       for (let i = 0; i < 4; i++) {
         const k = f * 4 + i;
-        uv.setXY(k, (uv.getX(k) * D[f][0]) / t + ou, (uv.getY(k) * D[f][1]) / t + ov);
+        uv.setXY(
+          k,
+          (uv.getX(k) * D[f][0]) / t + ou,
+          (uv.getY(k) * D[f][1]) / t + ov,
+        );
       }
     add(mat, g, x, y, z, o);
   }
@@ -276,15 +301,29 @@ export function buildKeysBar(THREE, opts = {}) {
     const q = new THREE.Quaternion().setFromUnitVectors(UP, d.normalize());
     const g = new THREE.CylinderGeometry(r, r, l, seg, 1);
     scaleUV(g, (6.283 * r) / tileOf(mat), l / tileOf(mat));
-    add(mat, g, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2, { q, c });
+    add(mat, g, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2, {
+      q,
+      c,
+    });
   }
   function sph(mat, r, x, y, z, o = {}) {
-    add(mat, scaleUV(new THREE.SphereGeometry(r, o.ws || 10, o.hs || 7), 2, 1), x, y, z, o);
+    add(
+      mat,
+      scaleUV(new THREE.SphereGeometry(r, o.ws || 10, o.hs || 7), 2, 1),
+      x,
+      y,
+      z,
+      o,
+    );
   }
   function tor(mat, RR, r, x, y, z, o = {}) {
     add(
       mat,
-      scaleUV(new THREE.TorusGeometry(RR, r, o.rs || 6, o.ts || 16, o.arc || 6.2832), 4, 1),
+      scaleUV(
+        new THREE.TorusGeometry(RR, r, o.rs || 6, o.ts || 16, o.arc || 6.2832),
+        4,
+        1,
+      ),
       x,
       y,
       z,
@@ -382,7 +421,8 @@ export function buildKeysBar(THREE, opts = {}) {
     g.scale(19, 1, 15.5);
     const uv = g.attributes.uv,
       p = g.attributes.position;
-    for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / 2.6, p.getZ(i) / 2.6);
+    for (let i = 0; i < p.count; i++)
+      uv.setXY(i, p.getX(i) / 2.6, p.getZ(i) / 2.6);
     add(M.gravel, g, 0, 0.04, 3.2, { c: 0xffffff });
     const t = art(ART.tracks(), 30, 22, 2, 0.06, 6, {
       rx: -Math.PI / 2,
@@ -399,7 +439,9 @@ export function buildKeysBar(THREE, opts = {}) {
   for (let x = -4.3; x <= 7.4; x += 2.34)
     for (const z of [-7.05, -4.0, -0.95, 2.05]) {
       if (x < 4.6 || z < 2.2) {
-        box(M.block, 0.42, FL - 0.14, 0.42, x, (FL - 0.14) / 2, z, { c: jit(0xd9d4c8) });
+        box(M.block, 0.42, FL - 0.14, 0.42, x, (FL - 0.14) / 2, z, {
+          c: jit(0xd9d4c8),
+        });
       }
     }
   box(M.wood, 12.0, 0.2, 0.07, 1.5, FL - 0.14, 2.22, { c: 0x9a8c78 });
@@ -407,7 +449,13 @@ export function buildKeysBar(THREE, opts = {}) {
   box(M.wood, 0.07, 0.2, 3.0, -4.47, FL - 0.14, 0.75, { c: 0x9a8c78 });
   const skirt = (x0, z0, x1, z1) => {
     const l = Math.hypot(x1 - x0, z1 - z0),
-      g = scaleUV(new THREE.PlaneGeometry(l, 0.42), l / 0.45, 0.42 / 0.45, 0, 0);
+      g = scaleUV(
+        new THREE.PlaneGeometry(l, 0.42),
+        l / 0.45,
+        0.42 / 0.45,
+        0,
+        0,
+      );
     add(M.lattice, g, (x0 + x1) / 2, 0.25, (z0 + z1) / 2, {
       ry: Math.atan2(-(z1 - z0), x1 - x0),
       c: 0xe9e2d2,
@@ -425,7 +473,15 @@ export function buildKeysBar(THREE, opts = {}) {
     box(M.wood, 2.98, 0.04, 0.14, 6.0, FL - 0.02, z, { c: jit(DECK, 0.1) });
   for (let z = -7.18; z < -0.78; z += 0.146)
     box(M.varnish, 8.9, 0.04, 0.14, 0, FL - 0.02, z, { c: jit(0xa07a52, 0.1) });
-  col({ type: 'box', x: 1.5, y: FL / 2, z: -2.5, hx: 6.0, hy: FL / 2, hz: 4.75 });
+  col({
+    type: 'box',
+    x: 1.5,
+    y: FL / 2,
+    z: -2.5,
+    hx: 6.0,
+    hy: FL / 2,
+    hz: 4.75,
+  });
 
   // ================= walls: individual lap boards with openings =================
   // siding weathers unevenly: rain splash and mildew on the bottom courses, soot and damp under the eaves, the odd grayed board
@@ -434,11 +490,16 @@ export function buildKeysBar(THREE, opts = {}) {
   const sidingC = (up, down) => {
     const c = jit(CREAM, 0.04);
     c.lerp(DIRT, Math.max(0, 0.5 - up * 0.8) + (R() < 0.08 ? 0.25 : 0));
-    c.lerp(MILDEW, Math.max(0, 0.22 - down * 0.5) * R() + Math.max(0, 0.3 - up) * 0.3 * R());
+    c.lerp(
+      MILDEW,
+      Math.max(0, 0.22 - down * 0.5) * R() + Math.max(0, 0.3 - up) * 0.3 * R(),
+    );
     return c;
   };
   function lapWall(len, y0, y1, ops = [], gable = null) {
-    const ys = [...new Set([y0, y1, ...ops.flatMap((o) => [o.y0, o.y1])])].sort((a, b) => a - b);
+    const ys = [...new Set([y0, y1, ...ops.flatMap((o) => [o.y0, o.y1])])].sort(
+      (a, b) => a - b,
+    );
     const spans = (ya, yb) => {
       let iv = [[-len / 2, len / 2]];
       for (const o of ops)
@@ -455,9 +516,18 @@ export function buildKeysBar(THREE, opts = {}) {
     };
     for (let i = 0; i < ys.length - 1; i++)
       for (const [a, b] of spans(ys[i], ys[i + 1]))
-        box(M.paint, b - a, ys[i + 1] - ys[i], 0.09, (a + b) / 2, (ys[i] + ys[i + 1]) / 2, -0.045, {
-          c: MINT,
-        });
+        box(
+          M.paint,
+          b - a,
+          ys[i + 1] - ys[i],
+          0.09,
+          (a + b) / 2,
+          (ys[i] + ys[i + 1]) / 2,
+          -0.045,
+          {
+            c: MINT,
+          },
+        );
     const bh = 0.15;
     for (let y = y0; y < y1 - 0.01; y += bh)
       for (const [a, b] of spans(y, y + bh))
@@ -469,7 +539,11 @@ export function buildKeysBar(THREE, opts = {}) {
           (a + b) / 2,
           y + bh / 2 + (R() - 0.5) * 0.004,
           0.022,
-          { rx: -0.11 + (R() - 0.5) * 0.03, rz: (R() - 0.5) * 0.0025, c: sidingC(y - y0, y1 - y) },
+          {
+            rx: -0.11 + (R() - 0.5) * 0.03,
+            rz: (R() - 0.5) * 0.0025,
+            c: sidingC(y - y0, y1 - y),
+          },
         );
     if (gable) {
       quad(
@@ -483,27 +557,50 @@ export function buildKeysBar(THREE, opts = {}) {
       for (let y = y1; y < gable - 0.05; y += bh) {
         const hw = (gable - y - bh) / PITCH;
         if (hw > 0.08)
-          box(R() < 0.16 ? M.paintWorn : M.paint, hw * 2, bh + 0.025, 0.02, 0, y + bh / 2, 0.022, {
-            rx: -0.11 + (R() - 0.5) * 0.03,
-            c: sidingC(3, gable - y),
-          });
+          box(
+            R() < 0.16 ? M.paintWorn : M.paint,
+            hw * 2,
+            bh + 0.025,
+            0.02,
+            0,
+            y + bh / 2,
+            0.022,
+            {
+              rx: -0.11 + (R() - 0.5) * 0.03,
+              c: sidingC(3, gable - y),
+            },
+          );
       }
     }
     box(M.paint, len + 0.1, 0.2, 0.035, 0, y0 + 0.02, 0.03, { c: CORAL });
     box(M.paint, len + 0.1, 0.16, 0.035, 0, y1 - 0.08, 0.035, { c: CORAL });
     for (const s of [-1, 1])
-      box(M.paint, 0.12, y1 - y0, 0.05, s * (len / 2 - 0.03), (y0 + y1) / 2, 0.04, { c: CORAL });
+      box(
+        M.paint,
+        0.12,
+        y1 - y0,
+        0.05,
+        s * (len / 2 - 0.03),
+        (y0 + y1) / 2,
+        0.04,
+        { c: CORAL },
+      );
   }
   function shutter(u, y0, y1, w, open = true) {
     at(u, 0, 0.06, 0, () => {
       const h = y1 - y0;
       for (const s of [-1, 1])
-        box(M.paint, 0.05, h, 0.035, s * (w / 2 - 0.025), (y0 + y1) / 2, 0, { c: SEA });
+        box(M.paint, 0.05, h, 0.035, s * (w / 2 - 0.025), (y0 + y1) / 2, 0, {
+          c: SEA,
+        });
       for (const y of [y0 + 0.03, (y0 + y1) / 2, y1 - 0.03])
         box(M.paint, w, 0.06, 0.035, 0, y, 0, { c: SEA });
       for (let y = y0 + 0.1; y < y1 - 0.08; y += 0.075)
         if (Math.abs(y - (y0 + y1) / 2) > 0.05)
-          box(M.paint, w - 0.1, 0.012, 0.06, 0, y, 0, { rx: 0.7, c: jit(SEA, 0.08) });
+          box(M.paint, w - 0.1, 0.012, 0.06, 0, y, 0, {
+            rx: 0.7,
+            c: jit(SEA, 0.08),
+          });
       if (open)
         for (const y of [y0 + 0.15, y1 - 0.15])
           box(M.metal, 0.1, 0.03, 0.012, 0, y, 0.022, { c: 0x222222 });
@@ -519,7 +616,9 @@ export function buildKeysBar(THREE, opts = {}) {
     if (glass) {
       box(M.pane, w, y1 - y0, 0.008, cx, (y0 + y1) / 2, -0.03, {});
       box(M.paint, w, 0.04, 0.035, cx, (y0 + y1) / 2, -0.03, { c: 0xf4f1e8 });
-      box(M.paint, 0.035, y1 - y0, 0.035, cx, (y0 + y1) / 2, -0.03, { c: 0xf4f1e8 });
+      box(M.paint, 0.035, y1 - y0, 0.035, cx, (y0 + y1) / 2, -0.03, {
+        c: 0xf4f1e8,
+      });
     }
   }
   const W0 = FL + 0.95,
@@ -540,7 +639,14 @@ export function buildKeysBar(THREE, opts = {}) {
     box(M.varnish, 3.85, 0.12, 0.04, -2.1, FL + 1.02, 0.38, { c: 0x8d5f35 });
     for (let u = -3.85; u < -0.3; u += 0.118)
       box(M.paint, 0.11, 0.9, 0.02, u, FL + 0.55, 0.045, { c: jit(SEA, 0.06) });
-    tube(M.metal, [-3.8, FL + 0.2, 0.3], [-0.4, FL + 0.2, 0.3], 0.022, 0xd8a94a, 8);
+    tube(
+      M.metal,
+      [-3.8, FL + 0.2, 0.3],
+      [-0.4, FL + 0.2, 0.3],
+      0.022,
+      0xd8a94a,
+      8,
+    );
     for (const u of [-3.7, -2.1, -0.5]) {
       tube(M.metal, [u, FL + 0.2, 0.3], [u, FL + 0.2, 0.06], 0.012, 0xd8a94a);
     }
@@ -567,7 +673,10 @@ export function buildKeysBar(THREE, opts = {}) {
     }
     for (const [i, u] of [-3.4, -2.55, -1.7, -0.85].entries()) {
       at(u, FL, 0.72, R() * 3, () => {
-        cyl(M.plastic, 0.17, 0.17, 0.06, 0, 0.75, 0, { c: i % 2 ? CORAL : SEA, seg: 14 });
+        cyl(M.plastic, 0.17, 0.17, 0.06, 0, 0.75, 0, {
+          c: i % 2 ? CORAL : SEA,
+          seg: 14,
+        });
         cyl(M.metal, 0.175, 0.175, 0.02, 0, 0.71, 0, { c: 0xcccccc, seg: 14 });
         for (let k = 0; k < 4; k++) {
           const a = k * 1.5708 + 0.78;
@@ -592,45 +701,90 @@ export function buildKeysBar(THREE, opts = {}) {
     }
     // tap tower, glasses, bar clutter
     cyl(M.metal, 0.035, 0.045, 0.32, -2.3, FL + 1.28, -0.3, { c: 0xd8a94a });
-    tube(M.metal, [-2.62, FL + 1.44, -0.3], [-1.98, FL + 1.44, -0.3], 0.035, 0xd8a94a, 8);
+    tube(
+      M.metal,
+      [-2.62, FL + 1.44, -0.3],
+      [-1.98, FL + 1.44, -0.3],
+      0.035,
+      0xd8a94a,
+      8,
+    );
     box(M.metal, 0.7, 0.015, 0.2, -2.3, FL + 1.128, -0.16, { c: 0x999999 });
     [0x1d5873, 0xe2664c, 0xf2b441, 0x2b2b2b].forEach((c, i) => {
       const u = -2.56 + i * 0.175;
-      cyl(M.metal, 0.012, 0.012, 0.1, u, FL + 1.4, -0.22, { rx: 0.5, c: 0xcccccc });
+      cyl(M.metal, 0.012, 0.012, 0.1, u, FL + 1.4, -0.22, {
+        rx: 0.5,
+        c: 0xcccccc,
+      });
       cyl(M.plastic, 0.022, 0.014, 0.17, u, FL + 1.56, -0.25, { rx: -0.25, c });
     });
     for (let i = 0; i < 7; i++) {
       const u = -3.6 + R() * 3.1,
         z = -0.3 + R() * 0.5;
-      cyl(M.glass, 0.036, 0.028, 0.14, u, FL + 1.19, z, { c: 0xffffff, seg: 10, open: true });
+      cyl(M.glass, 0.036, 0.028, 0.14, u, FL + 1.19, z, {
+        c: 0xffffff,
+        seg: 10,
+        open: true,
+      });
       {
         const lv = R() < 0.45 ? 0 : 0.015 + R() * 0.1;
         if (lv) {
-          cyl(M.liquid, 0.027 + lv * 0.05, 0.026, lv, u, FL + 1.125 + lv / 2, z, {
-            c: 0xd89a1c,
+          cyl(
+            M.liquid,
+            0.027 + lv * 0.05,
+            0.026,
+            lv,
+            u,
+            FL + 1.125 + lv / 2,
+            z,
+            {
+              c: 0xd89a1c,
+              seg: 8,
+            },
+          );
+          if (R() < 0.6)
+            cyl(
+              M.paint,
+              0.027 + lv * 0.05,
+              0.027 + lv * 0.05,
+              0.008,
+              u,
+              FL + 1.129 + lv,
+              z,
+              {
+                c: 0xfff6e0,
+                seg: 8,
+              },
+            );
+        } else
+          cyl(M.paint, 0.024, 0.024, 0.003, u, FL + 1.126, z, {
+            c: 0xf2e6c8,
             seg: 8,
           });
-          if (R() < 0.6)
-            cyl(M.paint, 0.027 + lv * 0.05, 0.027 + lv * 0.05, 0.008, u, FL + 1.129 + lv, z, {
-              c: 0xfff6e0,
-              seg: 8,
-            });
-        } else cyl(M.paint, 0.024, 0.024, 0.003, u, FL + 1.126, z, { c: 0xf2e6c8, seg: 8 });
       }
-      cyl(M.paint, 0.05, 0.05, 0.004, u, FL + 1.122, z, { c: 0xe8dcc0, seg: 10 });
+      cyl(M.paint, 0.05, 0.05, 0.004, u, FL + 1.122, z, {
+        c: 0xe8dcc0,
+        seg: 10,
+      });
     }
     box(M.metal, 0.13, 0.16, 0.1, -0.7, FL + 1.2, -0.28, { c: 0xbdbdbd });
     box(M.paint, 0.11, 0.1, 0.085, -0.7, FL + 1.22, -0.28, { c: 0xffffff });
-    cyl(M.glass, 0.06, 0.05, 0.16, -1.25, FL + 1.2, -0.38, { c: 0xffffff, open: true });
+    cyl(M.glass, 0.06, 0.05, 0.16, -1.25, FL + 1.2, -0.38, {
+      c: 0xffffff,
+      open: true,
+    });
     cyl(M.paint, 0.045, 0.045, 0.07, -1.25, FL + 1.16, -0.38, { c: 0x4a8a4a });
     cyl(M.metal, 0.05, 0.06, 0.045, -3.55, FL + 1.14, 0.2, { c: 0xd8a94a });
     cyl(M.plastic, 0.07, 0.05, 0.05, -1.5, FL + 1.145, 0.12, { c: 0x8a5a2a });
     // door frame, screen door standing open, chalkboard frame
-    for (const s of [1.14, 2.26]) box(M.paint, 0.1, 2.2, 0.08, s, FL + 1.1, 0.03, { c: CORAL });
+    for (const s of [1.14, 2.26])
+      box(M.paint, 0.1, 2.2, 0.08, s, FL + 1.1, 0.03, { c: CORAL });
     box(M.paint, 1.24, 0.11, 0.08, 1.7, FL + 2.16, 0.03, { c: CORAL });
     at(2.22, FL, 0.08, 1.25, () => {
-      for (const s of [-0.03, -0.93]) box(M.paint, 0.07, 2.02, 0.03, s, 1.03, 0, { c: SEA });
-      for (const y of [0.06, 0.95, 2.0]) box(M.paint, 0.96, 0.09, 0.03, -0.48, y, 0, { c: SEA });
+      for (const s of [-0.03, -0.93])
+        box(M.paint, 0.07, 2.02, 0.03, s, 1.03, 0, { c: SEA });
+      for (const y of [0.06, 0.95, 2.0])
+        box(M.paint, 0.96, 0.09, 0.03, -0.48, y, 0, { c: SEA });
       box(M.screen, 0.84, 1.9, 0.004, -0.48, 1.03, 0, { c: 0x888888 });
       tube(M.paint, [-0.06, 0.1, 0.02], [-0.9, 0.9, 0.02], 0.012, SEA, 4);
       cyl(M.metal, 0.012, 0.012, 0.12, -0.86, 1.05, 0.03, { c: 0xd8a94a });
@@ -649,23 +803,75 @@ export function buildKeysBar(THREE, opts = {}) {
       });
     // neon: beer brand above the door, OPEN in the window
     box(M.metal, 0.9, 0.46, 0.05, 1.7, FL + 2.55, 0.06, { c: 0x1a1a1a });
-    art(ART.neon('Cold Beer', '#ff5a3c', brandBeer), 0.84, 0.42, 1.7, FL + 2.55, 0.09, {
-      name: 'neon_beer',
-      emissive: [0.9, 2.6],
-      rough: 0.3,
-    });
-    art(ART.neon('OPEN', '#37e0c8', null, 'cold beer'), 0.62, 0.31, 3.3, W0 + 0.5, -0.06, {
-      name: 'neon_open',
-      emissive: [0.9, 2.6],
-      rough: 0.3,
-    });
-    lights.push(
-      { pos: world(1.7, FL + 2.5, 0.5), color: 0xff6a4a, range: 5, intensity: 30, kind: 'neon' },
-      { pos: world(3.3, W0 + 0.5, 0.4), color: 0x37e0c8, range: 4, intensity: 18, kind: 'neon' },
+    art(
+      ART.neon('Cold Beer', '#ff5a3c', brandBeer),
+      0.84,
+      0.42,
+      1.7,
+      FL + 2.55,
+      0.09,
+      {
+        name: 'neon_beer',
+        emissive: [0.9, 2.6],
+        rough: 0.3,
+      },
     );
-    col({ type: 'box', x: -1.65, y: FL + 1.55, z: -0.8, hx: 2.85, hy: 1.55, hz: 0.07 });
-    col({ type: 'box', x: 3.35, y: FL + 1.55, z: -0.8, hx: 1.15, hy: 1.55, hz: 0.07 });
-    col({ type: 'box', x: -2.1, y: FL + 0.55, z: -0.6, hx: 1.95, hy: 0.55, hz: 0.5 });
+    art(
+      ART.neon('OPEN', '#37e0c8', null, 'cold beer'),
+      0.62,
+      0.31,
+      3.3,
+      W0 + 0.5,
+      -0.06,
+      {
+        name: 'neon_open',
+        emissive: [0.9, 2.6],
+        rough: 0.3,
+      },
+    );
+    lights.push(
+      {
+        pos: world(1.7, FL + 2.5, 0.5),
+        color: 0xff6a4a,
+        range: 5,
+        intensity: 30,
+        kind: 'neon',
+      },
+      {
+        pos: world(3.3, W0 + 0.5, 0.4),
+        color: 0x37e0c8,
+        range: 4,
+        intensity: 18,
+        kind: 'neon',
+      },
+    );
+    col({
+      type: 'box',
+      x: -1.65,
+      y: FL + 1.55,
+      z: -0.8,
+      hx: 2.85,
+      hy: 1.55,
+      hz: 0.07,
+    });
+    col({
+      type: 'box',
+      x: 3.35,
+      y: FL + 1.55,
+      z: -0.8,
+      hx: 1.15,
+      hy: 1.55,
+      hz: 0.07,
+    });
+    col({
+      type: 'box',
+      x: -2.1,
+      y: FL + 0.55,
+      z: -0.6,
+      hx: 1.95,
+      hy: 0.55,
+      hz: 0.5,
+    });
   });
   // right wall (u = -(z + 4)), faces the side porch
   at(4.5, 0, ZC, Math.PI / 2, () => {
@@ -677,11 +883,19 @@ export function buildKeysBar(THREE, opts = {}) {
     shutter(1.55, W0, W1, 0.5, false);
     shutter(2.05, W0, W1, 0.5, false);
     box(M.metal, 1.0, 0.5, 0.05, 0.1, FL + 1.95, 0.06, { c: 0x1a1a1a });
-    art(ART.neon('Rum Runners', '#ffd23a', brandRum), 0.94, 0.47, 0.1, FL + 1.95, 0.09, {
-      name: 'neon_rum',
-      emissive: [0.9, 2.6],
-      rough: 0.3,
-    });
+    art(
+      ART.neon('Rum Runners', '#ffd23a', brandRum),
+      0.94,
+      0.47,
+      0.1,
+      FL + 1.95,
+      0.09,
+      {
+        name: 'neon_rum',
+        emissive: [0.9, 2.6],
+        rough: 0.3,
+      },
+    );
     lights.push({
       pos: world(0.1, FL + 1.9, 0.5),
       color: 0xffd23a,
@@ -690,10 +904,27 @@ export function buildKeysBar(THREE, opts = {}) {
       kind: 'neon',
     });
     box(M.metal, 0.22, 0.3, 0.12, 2.9, FL + 1.5, 0.08, { c: 0x8a8f92 });
-    cyl(M.glass, 0.07, 0.07, 0.06, 2.9, FL + 1.56, 0.15, { rx: 1.5708, c: 0xffffff });
-    tube(M.metal, [2.9, FL + 1.65, 0.07], [2.9, WT - 0.2, 0.07], 0.018, 0x8a8f92); // electric meter and conduit
+    cyl(M.glass, 0.07, 0.07, 0.06, 2.9, FL + 1.56, 0.15, {
+      rx: 1.5708,
+      c: 0xffffff,
+    });
+    tube(
+      M.metal,
+      [2.9, FL + 1.65, 0.07],
+      [2.9, WT - 0.2, 0.07],
+      0.018,
+      0x8a8f92,
+    ); // electric meter and conduit
     box(M.paint, 0.5, 0.5, 0.03, 0, FL + 3.9, 0.05, { rz: 0.785, c: SEA });
-    col({ type: 'box', x: 4.45, y: FL + 1.55, z: ZC, hx: 0.07, hy: 1.55, hz: 3.25 });
+    col({
+      type: 'box',
+      x: 4.45,
+      y: FL + 1.55,
+      z: ZC,
+      hx: 0.07,
+      hy: 1.55,
+      hz: 3.25,
+    });
   });
   // left wall (u = z + 4)
   at(-4.5, 0, ZC, -Math.PI / 2, () => {
@@ -709,29 +940,57 @@ export function buildKeysBar(THREE, opts = {}) {
     at(2.75, FL + 0.35, 0.16, 0, () => {
       box(M.metal, 0.06, 0.5, 0.04, 0, 0.1, -0.1, { c: 0x3a3a3a });
       for (const s of [-0.09, 0.09])
-        cyl(M.metal, 0.2, 0.2, 0.012, s, 0.1, 0.06, { rz: 1.5708, c: 0x35506a, seg: 16 });
-      for (let i = 0; i < 6; i++)
-        tor(M.rubber, 0.13 + (i % 2) * 0.022, 0.016, -0.065 + i * 0.026, 0.1, 0.06, {
-          ry: 1.5708,
-          c: 0x3f8a4a,
+        cyl(M.metal, 0.2, 0.2, 0.012, s, 0.1, 0.06, {
+          rz: 1.5708,
+          c: 0x35506a,
+          seg: 16,
         });
+      for (let i = 0; i < 6; i++)
+        tor(
+          M.rubber,
+          0.13 + (i % 2) * 0.022,
+          0.016,
+          -0.065 + i * 0.026,
+          0.1,
+          0.06,
+          {
+            ry: 1.5708,
+            c: 0x3f8a4a,
+          },
+        );
       tube(M.rubber, [0.05, 0, 0.1], [0.3, -0.9, 0.3], 0.016, 0x3f8a4a);
       tube(M.rubber, [0.3, -0.9, 0.3], [1.3, -0.92, 0.6], 0.016, 0x3f8a4a);
       cyl(M.metal, 0.02, 0.02, 0.1, -0.5, -0.2, 0, { rx: 1.5708, c: 0xb08d3a });
     });
-    col({ type: 'box', x: -4.45, y: FL + 1.55, z: ZC, hx: 0.07, hy: 1.55, hz: 3.25 });
+    col({
+      type: 'box',
+      x: -4.45,
+      y: FL + 1.55,
+      z: ZC,
+      hx: 0.07,
+      hy: 1.55,
+      hz: 3.25,
+    });
   });
   // back wall (u = -x): kitchen door, AC unit, propane, kegs
   at(0, 0, -7.25, Math.PI, () => {
     lapWall(9, FL, WT, []);
-    for (const s of [-0.56, 0.46]) box(M.paint, 0.1, 2.1, 0.06, s, FL + 1.05, 0.04, { c: CORAL });
+    for (const s of [-0.56, 0.46])
+      box(M.paint, 0.1, 2.1, 0.06, s, FL + 1.05, 0.04, { c: CORAL });
     box(M.paint, 0.92, 2.0, 0.04, -0.05, FL + 1.0, 0.035, { c: SEA });
-    cyl(M.metal, 0.025, 0.025, 0.05, 0.28, FL + 1.0, 0.08, { rx: 1.5708, c: 0xd8a94a });
+    cyl(M.metal, 0.025, 0.025, 0.05, 0.28, FL + 1.0, 0.08, {
+      rx: 1.5708,
+      c: 0xd8a94a,
+    });
     for (let i = 0; i < 3; i++)
-      box(M.wood, 1.2, 0.04, 0.3, -0.05, FL - 0.02 - i * 0.2, 0.2 + i * 0.3, { c: DECK });
+      box(M.wood, 1.2, 0.04, 0.3, -0.05, FL - 0.02 - i * 0.2, 0.2 + i * 0.3, {
+        c: DECK,
+      });
     box(M.rust, 0.9, 0.7, 0.4, -2.6, FL + 1.6, 0.22, { c: 0xcfd3d0 });
     for (let i = 0; i < 9; i++)
-      box(M.metal, 0.8, 0.012, 0.03, -2.6, FL + 1.32 + i * 0.07, 0.43, { c: 0x777777 });
+      box(M.metal, 0.8, 0.012, 0.03, -2.6, FL + 1.32 + i * 0.07, 0.43, {
+        c: 0x777777,
+      });
     for (const u of [2.2, 2.75]) {
       cyl(M.rust, 0.19, 0.19, 1.0, u, 0.55, 0.4, { c: 0xe8e8e2, seg: 14 });
       sph(M.rust, 0.19, u, 1.05, 0.4, { c: 0xe8e8e2 });
@@ -747,7 +1006,15 @@ export function buildKeysBar(THREE, opts = {}) {
       for (const k of [0.16, 0.42])
         tor(M.metal, 0.2, 0.012, u, y + k, z, { rx: 1.5708, c: 0x9a9da0 });
     }
-    col({ type: 'box', x: 0, y: FL + 1.55, z: -7.2, hx: 4.5, hy: 1.55, hz: 0.07 });
+    col({
+      type: 'box',
+      x: 0,
+      y: FL + 1.55,
+      z: -7.2,
+      hx: 4.5,
+      hy: 1.55,
+      hz: 0.07,
+    });
     anchors.staff.push({
       id: 'cook_break',
       pos: world(-1.2, 0, 1.3),
@@ -760,11 +1027,27 @@ export function buildKeysBar(THREE, opts = {}) {
   // ================= interior: bar room behind the serving window =================
   box(M.paint, 8.9, 3.1, 0.1, 0, FL + 1.55, -4.3, { c: MINT });
   box(M.paint, 8.9, 0.05, 3.5, 0, WT - 0.1, -2.5, { c: 0xf4f1e8 });
-  col({ type: 'box', x: 0, y: FL + 1.55, z: -4.3, hx: 4.45, hy: 1.55, hz: 0.06 });
+  col({
+    type: 'box',
+    x: 0,
+    y: FL + 1.55,
+    z: -4.3,
+    hx: 4.45,
+    hy: 1.55,
+    hz: 0.06,
+  });
   box(M.varnish, 4.6, 0.92, 0.5, -1.9, FL + 0.46, -3.98, { c: 0x8d5f35 });
   box(M.varnish, 4.7, 0.05, 0.56, -1.9, FL + 0.945, -3.96, { c: 0xb07a45 });
   box(M.metal, 4.3, 1.15, 0.02, -1.9, FL + 1.75, -4.24, { c: 0xdfe8ea });
-  col({ type: 'box', x: -1.9, y: FL + 0.5, z: -3.98, hx: 2.3, hy: 0.5, hz: 0.27 });
+  col({
+    type: 'box',
+    x: -1.9,
+    y: FL + 0.5,
+    z: -3.98,
+    hx: 2.3,
+    hy: 0.5,
+    hz: 0.27,
+  });
   const bottleProfile = [
     [0, 0],
     [0.03, 0],
@@ -775,8 +1058,19 @@ export function buildKeysBar(THREE, opts = {}) {
     [0.014, 0.24],
     [0, 0.24],
   ].map(([x, y]) => new THREE.Vector2(x, y));
-  function bottle(x, y, z, s = 1, glass = 0x7a4a1a, lab = 0xf1e6cc, wide = 1, fill = null) {
-    const f = fill ?? (R() < 0.6 ? 0 : R() < 0.65 ? 0.08 + R() * 0.4 : 0.55 + R() * 0.4);
+  function bottle(
+    x,
+    y,
+    z,
+    s = 1,
+    glass = 0x7a4a1a,
+    lab = 0xf1e6cc,
+    wide = 1,
+    fill = null,
+  ) {
+    const f =
+      fill ??
+      (R() < 0.6 ? 0 : R() < 0.65 ? 0.08 + R() * 0.4 : 0.55 + R() * 0.4);
     if (f > 0.02)
       cyl(
         M.liquid,
@@ -802,18 +1096,37 @@ export function buildKeysBar(THREE, opts = {}) {
       s: [s * wide, s, s * wide],
       c: glass,
     });
-    cyl(M.paint, 0.032 * s * wide, 0.032 * s * wide, 0.05 * s, x, y + 0.075 * s, z, {
-      c: lab,
-      seg: 8,
-      open: true,
-      ry: R() * 6,
+    cyl(
+      M.paint,
+      0.032 * s * wide,
+      0.032 * s * wide,
+      0.05 * s,
+      x,
+      y + 0.075 * s,
+      z,
+      {
+        c: lab,
+        seg: 8,
+        open: true,
+        ry: R() * 6,
+      },
+    );
+    cyl(M.metal, 0.014 * s, 0.014 * s, 0.012 * s, x, y + 0.243 * s, z, {
+      c: 0xd8a94a,
+      seg: 6,
     });
-    cyl(M.metal, 0.014 * s, 0.014 * s, 0.012 * s, x, y + 0.243 * s, z, { c: 0xd8a94a, seg: 6 });
   }
-  const GLASS = [0x7a4a1a, 0x2f6a3a, 0xffffff, 0x9a5a1a, 0x1d4a6a, 0x3a2a1a, 0xc8d8a0],
-    LAB = [0xf1e6cc, 0xe2664c, 0x1d5873, 0xf2b441, 0xffffff, 0x8c1c13, 0x0077b6, 0x2b1a12];
+  const GLASS = [
+      0x7a4a1a, 0x2f6a3a, 0xffffff, 0x9a5a1a, 0x1d4a6a, 0x3a2a1a, 0xc8d8a0,
+    ],
+    LAB = [
+      0xf1e6cc, 0xe2664c, 0x1d5873, 0xf2b441, 0xffffff, 0x8c1c13, 0x0077b6,
+      0x2b1a12,
+    ];
   for (const [k, sy] of [1.28, 1.63, 1.98].entries()) {
-    box(M.varnish, 4.3, 0.03, 0.2, -1.9, FL + sy - 0.015, -4.13, { c: 0x9a6a3c });
+    box(M.varnish, 4.3, 0.03, 0.2, -1.9, FL + sy - 0.015, -4.13, {
+      c: 0x9a6a3c,
+    });
     for (let x = -3.95; x < 0.15; x += 0.1 + R() * 0.05) {
       if (R() < 0.12) continue;
       bottle(
@@ -829,7 +1142,9 @@ export function buildKeysBar(THREE, opts = {}) {
     }
     if (k < 2)
       for (const x of [-4.0, -2.6, -1.2, 0.2])
-        box(M.metal, 0.02, 0.1, 0.16, x, FL + sy - 0.07, -4.15, { c: 0x333333 });
+        box(M.metal, 0.02, 0.1, 0.16, x, FL + sy - 0.07, -4.15, {
+          c: 0x333333,
+        });
   }
   box(M.metal, 0.4, 0.3, 0.36, -3.5, FL + 1.12, -3.95, { c: 0x2a2a2a });
   box(M.glow, 0.26, 0.1, 0.01, -3.5, FL + 1.2, -3.76, { c: 0x9ad8c8 });
@@ -868,16 +1183,33 @@ export function buildKeysBar(THREE, opts = {}) {
             0.93,
           );
         else
-          cyl(M.metal, 0.033, 0.033, 0.122, -0.46 + i * 0.083, 0.367 + s * 0.38, 0.2, {
-            c,
-            seg: 8,
-          });
+          cyl(
+            M.metal,
+            0.033,
+            0.033,
+            0.122,
+            -0.46 + i * 0.083,
+            0.367 + s * 0.38,
+            0.2,
+            {
+              c,
+              seg: 8,
+            },
+          );
       }
     }
-    art(ART.label(brandBeer, 'ICE COLD', P.navy, P.cream), 1.0, 0.22, 0, 1.83, 0.3, {
-      name: 'cooler_header',
-      emissive: [0.5, 1.6],
-    });
+    art(
+      ART.label(brandBeer, 'ICE COLD', P.navy, P.cream),
+      1.0,
+      0.22,
+      0,
+      1.83,
+      0.3,
+      {
+        name: 'cooler_header',
+        emissive: [0.5, 1.6],
+      },
+    );
   });
   col({ type: 'box', x: 1.45, y: FL + 1, z: -3.94, hx: 0.58, hy: 1, hz: 0.33 });
   lights.push({
@@ -888,8 +1220,19 @@ export function buildKeysBar(THREE, opts = {}) {
     kind: 'cooler',
   });
   for (const x of [-3.3, -2.1, -0.9]) {
-    tube(M.rubber, [x, WT - 0.12, -1.25], [x, FL + 2.5, -1.25], 0.006, 0x222222, 4);
-    cyl(M.metal, 0.03, 0.15, 0.14, x, FL + 2.45, -1.25, { c: 0x1d5873, open: true, seg: 14 });
+    tube(
+      M.rubber,
+      [x, WT - 0.12, -1.25],
+      [x, FL + 2.5, -1.25],
+      0.006,
+      0x222222,
+      4,
+    );
+    cyl(M.metal, 0.03, 0.15, 0.14, x, FL + 2.45, -1.25, {
+      c: 0x1d5873,
+      open: true,
+      seg: 14,
+    });
     sph(M.bulb, 0.04, x, FL + 2.4, -1.25);
     lights.push({
       pos: [x, FL + 2.3, -1.25],
@@ -977,7 +1320,14 @@ export function buildKeysBar(THREE, opts = {}) {
         jit(0xa9adb0, 0.08),
         4,
       );
-  tube(M.metal, [-RX - 0.03, RIDGE + 0.1, ZC], [RX + 0.03, RIDGE + 0.1, ZC], 0.07, 0x9ea2a5, 8);
+  tube(
+    M.metal,
+    [-RX - 0.03, RIDGE + 0.1, ZC],
+    [RX + 0.03, RIDGE + 0.1, ZC],
+    0.07,
+    0x9ea2a5,
+    8,
+  );
   for (const s of [-1, 1]) {
     for (const e of [-1, 1]) {
       box(
@@ -1027,11 +1377,32 @@ export function buildKeysBar(THREE, opts = {}) {
       4,
     );
   }
-  tube(M.metal, [4.5, PH + 0.03, -0.75], [7.9, PL + 0.03, 2.65], 0.05, 0x9ea2a5, 8);
+  tube(
+    M.metal,
+    [4.5, PH + 0.03, -0.75],
+    [7.9, PL + 0.03, 2.65],
+    0.05,
+    0x9ea2a5,
+    8,
+  );
   for (let x = -4.6; x <= 4.4; x += 0.75)
-    tube(M.paint, [x, PH - 0.16, -0.7], [x, PL - 0.14, 2.6], 0.045, 0xf4f1e8, 4);
+    tube(
+      M.paint,
+      [x, PH - 0.16, -0.7],
+      [x, PL - 0.14, 2.6],
+      0.045,
+      0xf4f1e8,
+      4,
+    );
   for (let z = -7.4; z <= -0.9; z += 0.75)
-    tube(M.paint, [4.55, PH - 0.16, z], [7.85, PL - 0.14, z], 0.045, 0xf4f1e8, 4);
+    tube(
+      M.paint,
+      [4.55, PH - 0.16, z],
+      [7.85, PL - 0.14, z],
+      0.045,
+      0xf4f1e8,
+      4,
+    );
   box(M.paint, 12.9, 0.14, 0.035, 1.475, PL - 0.06, 2.66, { c: CORAL });
   box(M.paint, 0.035, 0.14, 10.4, 7.91, PL - 0.06, -2.52, { c: CORAL });
   // cupola with louvers, pyramid tin cap and a heron weathervane
@@ -1040,14 +1411,25 @@ export function buildKeysBar(THREE, opts = {}) {
     for (let k = 0; k < 4; k++)
       at(0, 0, 0, k * 1.5708, () => {
         for (let i = 0; i < 5; i++)
-          box(M.paint, 0.7, 0.015, 0.09, 0, 0.3 + i * 0.09, 0.54, { rx: 0.7, c: SEA });
+          box(M.paint, 0.7, 0.015, 0.09, 0, 0.3 + i * 0.09, 0.54, {
+            rx: 0.7,
+            c: SEA,
+          });
         box(M.paint, 0.86, 0.06, 0.03, 0, 0.75, 0.535, { c: CORAL });
         box(M.paint, 0.86, 0.06, 0.03, 0, 0.23, 0.535, { c: CORAL });
-        for (const s of [-1, 1]) box(M.paint, 0.08, 0.6, 0.03, s * 0.41, 0.49, 0.535, { c: CORAL });
+        for (const s of [-1, 1])
+          box(M.paint, 0.08, 0.6, 0.03, s * 0.41, 0.49, 0.535, { c: CORAL });
       });
-    add(M.tin, scaleUV(new THREE.CylinderGeometry(0, 0.95, 0.6, 4, 1), 1, 0.3), 0, 1.07, 0, {
-      ry: 0.785,
-    });
+    add(
+      M.tin,
+      scaleUV(new THREE.CylinderGeometry(0, 0.95, 0.6, 4, 1), 1, 0.3),
+      0,
+      1.07,
+      0,
+      {
+        ry: 0.785,
+      },
+    );
     sph(M.metal, 0.06, 0, 1.4, 0, { c: 0xb08d3a });
     tube(M.metal, [0, 1.35, 0], [0, 2.0, 0], 0.012, 0x333333);
     tube(M.metal, [-0.35, 1.75, 0], [0.35, 1.75, 0], 0.008, 0x333333);
@@ -1105,7 +1487,13 @@ export function buildKeysBar(THREE, opts = {}) {
       for (const z of [-0.012, 0.012])
         add(
           M.balus,
-          scaleUV(new THREE.PlaneGeometry(l, 0.72), Math.round(l / 0.52), 1, 0, 0),
+          scaleUV(
+            new THREE.PlaneGeometry(l, 0.72),
+            Math.round(l / 0.52),
+            1,
+            0,
+            0,
+          ),
           0,
           0.52,
           z,
@@ -1124,7 +1512,8 @@ export function buildKeysBar(THREE, opts = {}) {
     });
   }
   for (let i = 0; i < frontPosts.length - 1; i++)
-    if (i !== 2) rail(frontPosts[i] + 0.09, 2.15, frontPosts[i + 1] - 0.09, 2.15);
+    if (i !== 2)
+      rail(frontPosts[i] + 0.09, 2.15, frontPosts[i + 1] - 0.09, 2.15);
   for (let i = 0; i < sidePosts.length - 1; i++)
     rail(7.4, sidePosts[i] - 0.09, 7.4, sidePosts[i + 1] + 0.09);
   rail(7.4, 2.06, 7.4, -0.11);
@@ -1134,7 +1523,9 @@ export function buildKeysBar(THREE, opts = {}) {
     const y = FL - (i + 1) * 0.15,
       z = 2.25 + 0.16 + i * 0.3;
     for (const dz of [-0.075, 0.075])
-      box(M.wood, 2.3, 0.04, 0.145, 1.5, y - 0.02, z + dz, { c: jit(DECK, 0.1) });
+      box(M.wood, 2.3, 0.04, 0.145, 1.5, y - 0.02, z + dz, {
+        c: jit(DECK, 0.1),
+      });
     col({ type: 'box', x: 1.5, y: y / 2, z, hx: 1.15, hy: y / 2, hz: 0.15 });
   }
   for (const s of [0.36, 2.64]) {
@@ -1143,20 +1534,41 @@ export function buildKeysBar(THREE, opts = {}) {
     tube(M.paint, [s, 0, 3.2], [s, 1.05, 3.2], 0.05, 0xf4f1e8, 4);
   }
   function fan(x, y, z) {
+    lights.push({
+      pos: [x, y - 0.25, z],
+      color: 0xffc98a,
+      range: 7,
+      intensity: 34,
+      kind: 'fan',
+    });
+    // the user's palm-leaf ceiling fan (src/world/props/ceilingFan.js), flush under the 3.07 m ceiling;
+    // ?libswap=0 = the old code fan
+    if (!FAN_SWAP_OFF) {
+      loadFan(0, 'tropical').then((P) => {
+        const f =
+          P && fanObject(x, y + 0.35, z, { yFloor: FL, kind: 'tropical' });
+        if (!f) return;
+        group.add(f);
+        spinners.push([f.userData.blades, 1.5 + R() * 0.6]);
+      });
+      return;
+    }
     tube(M.metal, [x, y + 0.35, z], [x, y, z], 0.014, 0x3a3a3a);
     cyl(M.metal, 0.1, 0.12, 0.14, x, y, z, { c: 0x3a3a3a });
     sph(M.bulb, 0.06, x, y - 0.12, z);
     const rotor = capture(() => {
       for (let k = 0; k < 4; k++)
         at(0, 0, 0, k * 1.5708, () => {
-          box(M.varnish, 0.55, 0.012, 0.14, 0.42, 0, 0, { rx: 0.2, c: 0x8d5f35 });
+          box(M.varnish, 0.55, 0.012, 0.14, 0.42, 0, 0, {
+            rx: 0.2,
+            c: 0x8d5f35,
+          });
           box(M.metal, 0.16, 0.01, 0.04, 0.14, 0, 0, { c: 0xb08d3a });
         });
     });
     rotor.position.set(x, y - 0.03, z);
     group.add(rotor);
     spinners.push([rotor, 3 + R() * 2]);
-    lights.push({ pos: [x, y - 0.25, z], color: 0xffc98a, range: 7, intensity: 34, kind: 'fan' });
   }
   fan(-2.1, 2.72, 0.85);
   fan(3.9, 2.72, 0.85);
@@ -1167,14 +1579,25 @@ export function buildKeysBar(THREE, opts = {}) {
       y = PL - 0.5 - (i % 3) * 0.09,
       c1 = [0xe2664c, 0xf2b441, 0x1d5873, 0xffffff, 0x3f8a4a][i % 5],
       c2 = [0xffffff, 0x1d5873, 0xf2b441, 0xe2664c][i % 4];
-    tube(M.rubber, [x, PL - 0.28, 2.22], [x, y + 0.14, 2.22], 0.005, 0xcbbf9f, 4);
+    tube(
+      M.rubber,
+      [x, PL - 0.28, 2.22],
+      [x, y + 0.14, 2.22],
+      0.005,
+      0xcbbf9f,
+      4,
+    );
     cyl(M.paint, 0.06, 0.07, 0.1, x, y + 0.08, 2.22, { c: c1, seg: 10 });
     cyl(M.paint, 0.07, 0.07, 0.07, x, y, 2.22, { c: c2, seg: 10 });
     cyl(M.paint, 0.07, 0.035, 0.12, x, y - 0.09, 2.22, { c: c1, seg: 10 });
     cyl(M.wood, 0.012, 0.012, 0.16, x, y - 0.2, 2.22, { c: 0x9a8c78, seg: 5 });
   }
   at(5.9, FL, 0.2, 0, () => {
-    art(ART.rug(), 2.0, 1.4, 0, 0.012, 0.4, { rx: -Math.PI / 2, name: 'rug', rough: 1 });
+    art(ART.rug(), 2.0, 1.4, 0, 0.012, 0.4, {
+      rx: -Math.PI / 2,
+      name: 'rug',
+      rough: 1,
+    });
     box(M.rubber, 0.55, 0.5, 0.28, -0.6, 0.25, -0.2, { c: 0x2a2a2a });
     box(M.plastic, 0.5, 0.36, 0.01, -0.6, 0.27, -0.055, { c: 0xb8a070 });
     box(M.metal, 0.5, 0.05, 0.02, -0.6, 0.47, -0.05, { c: 0xcccccc });
@@ -1240,17 +1663,34 @@ export function buildKeysBar(THREE, opts = {}) {
   at(-1.0, 0, 2.5, 0, () => {
     const by = 3.72;
     box(M.paint, 6.6, 1.5, 0.06, 0, by, 0, { c: 0x143a52 });
-    art(ART.nameBoard(), 6.4, 1.4, 0, by, 0.034, { name: 'name_board', rough: 0.8, cast: false });
+    art(ART.nameBoard(), 6.4, 1.4, 0, by, 0.034, {
+      name: 'name_board',
+      rough: 0.8,
+      cast: false,
+    });
     for (const y of [by + 0.76, by - 0.76])
       box(M.paint, 6.74, 0.09, 0.11, 0, y, 0.01, { c: CORAL });
-    for (const s of [-1, 1]) box(M.paint, 0.09, 1.6, 0.11, s * 3.33, by, 0.01, { c: CORAL });
+    for (const s of [-1, 1])
+      box(M.paint, 0.09, 1.6, 0.11, s * 3.33, by, 0.01, { c: CORAL });
     for (const u of [-2.6, -0.9, 0.9, 2.6]) {
       box(M.wood, 0.09, 1.5, 0.05, u, by, -0.055, { c: 0x9a8c78 });
       tube(M.wood, [u, by - 0.75, -0.04], [u, 2.92, -0.04], 0.05, 0x9a8c78, 4);
-      tube(M.rust, [u, by + 0.6, -0.08], [u, porchY(1.6) + 0.02, -1.65], 0.022, 0x9a9a9a);
+      tube(
+        M.rust,
+        [u, by + 0.6, -0.08],
+        [u, porchY(1.6) + 0.02, -1.65],
+        0.022,
+        0x9a9a9a,
+      );
     }
     for (const u of [-2.2, 0, 2.2]) {
-      tube(M.metal, [u, by + 0.7, -0.06], [u, by + 1.05, -0.06], 0.016, 0x2a2a2a);
+      tube(
+        M.metal,
+        [u, by + 0.7, -0.06],
+        [u, by + 1.05, -0.06],
+        0.016,
+        0x2a2a2a,
+      );
       tube(M.metal, [u, by + 1.05, -0.06], [u, by + 1.2, 0.2], 0.016, 0x2a2a2a);
       tube(M.metal, [u, by + 1.2, 0.2], [u, by + 1.12, 0.5], 0.016, 0x2a2a2a);
       cyl(M.metal, 0.035, 0.15, 0.15, u, by + 1.06, 0.52, {
@@ -1287,19 +1727,40 @@ export function buildKeysBar(THREE, opts = {}) {
     at(x, y, z, ry, () => {
       box(M.plastic, 0.24, 0.012, 0.17, 0, 0.006, 0, { c: 0xc8281e });
       for (const s of [-1, 1]) {
-        box(M.plastic, 0.24, 0.055, 0.01, 0, 0.03, s * 0.085, { rx: s * 0.25, c: 0xc8281e });
-        box(M.plastic, 0.01, 0.055, 0.17, s * 0.12, 0.03, 0, { rz: -s * 0.25, c: 0xc8281e });
+        box(M.plastic, 0.24, 0.055, 0.01, 0, 0.03, s * 0.085, {
+          rx: s * 0.25,
+          c: 0xc8281e,
+        });
+        box(M.plastic, 0.01, 0.055, 0.17, s * 0.12, 0.03, 0, {
+          rz: -s * 0.25,
+          c: 0xc8281e,
+        });
       }
       box(M.paint, 0.21, 0.004, 0.2, 0, 0.02, 0, { ry: 0.3, c: 0xfbf7ee });
       for (let i = 0; i < 5; i++)
-        sph(M.rubber, 0.026, -0.06 + i * 0.03 + R() * 0.02, 0.045, (R() - 0.5) * 0.08, {
-          c: 0xc88a3a,
-          s: [1, 0.8, 1],
-          ws: 6,
-          hs: 5,
-        });
-      sph(M.plastic, 0.02, 0.08, 0.04, 0.03, { c: 0x8fd04a, s: [1.3, 0.6, 0.8], ws: 6, hs: 4 });
-      cyl(M.plastic, 0.022, 0.018, 0.03, 0.07, 0.035, -0.04, { c: 0xfff6d8, seg: 8 });
+        sph(
+          M.rubber,
+          0.026,
+          -0.06 + i * 0.03 + R() * 0.02,
+          0.045,
+          (R() - 0.5) * 0.08,
+          {
+            c: 0xc88a3a,
+            s: [1, 0.8, 1],
+            ws: 6,
+            hs: 5,
+          },
+        );
+      sph(M.plastic, 0.02, 0.08, 0.04, 0.03, {
+        c: 0x8fd04a,
+        s: [1.3, 0.6, 0.8],
+        ws: 6,
+        hs: 4,
+      });
+      cyl(M.plastic, 0.022, 0.018, 0.03, 0.07, 0.035, -0.04, {
+        c: 0xfff6d8,
+        seg: 8,
+      });
     });
   }
   function picnic(x, z, ry, k) {
@@ -1331,15 +1792,28 @@ export function buildKeysBar(THREE, opts = {}) {
         const pz = -0.3 + i * 0.15;
         if (k % 5 === 1 && i === 3) {
           for (const sx of [-0.64, 0.72])
-            cyl(M.metal, 0.004, 0.004, 0.03, sx, 0.745, pz, { rz: 0.3, c: 0x7a4a2a, seg: 5 });
+            cyl(M.metal, 0.004, 0.004, 0.03, sx, 0.745, pz, {
+              rz: 0.3,
+              c: 0x7a4a2a,
+              seg: 5,
+            });
           continue;
         } // a board is gone; bent nails remain
         if (k % 5 === 3 && i === 1) {
           board(1.04, -0.405, 0.75, pz, C[i % 2]);
-          board(0.79, 0.53, 0.742, pz + 0.006, C[i % 2], { ry: 0.035, rz: -0.02 });
+          board(0.79, 0.53, 0.742, pz + 0.006, C[i % 2], {
+            ry: 0.035,
+            rz: -0.02,
+          });
           continue;
         } // cracked right through, the short end sagging
-        board(1.85 - (R() < 0.35 ? R() * 0.05 : 0), (R() - 0.5) * 0.02, 0.75, pz, C[i % 2]);
+        board(
+          1.85 - (R() < 0.35 ? R() * 0.05 : 0),
+          (R() - 0.5) * 0.02,
+          0.75,
+          pz,
+          C[i % 2],
+        );
       }
       for (const s of [-1, 1])
         for (const d of [0.62, 0.77]) {
@@ -1370,8 +1844,14 @@ export function buildKeysBar(THREE, opts = {}) {
             4,
           );
           if (prop) {
-            box(M.block, 0.2, 0.06, 0.1, sx, 0.03, s * 0.66, { ry: 0.3, c: 0xb86a4a });
-            box(M.wood, 0.14, 0.025, 0.09, sx + 0.01, 0.073, s * 0.66, { ry: -0.2, c: 0xc9b089 });
+            box(M.block, 0.2, 0.06, 0.1, sx, 0.03, s * 0.66, {
+              ry: 0.3,
+              c: 0xb86a4a,
+            });
+            box(M.wood, 0.14, 0.025, 0.09, sx + 0.01, 0.073, s * 0.66, {
+              ry: -0.2,
+              c: 0xc9b089,
+            });
           }
         }
         box(M.wood, 0.04, 0.09, 0.72, sx + 0.04, 0.685, 0, { c: LEG });
@@ -1391,21 +1871,40 @@ export function buildKeysBar(THREE, opts = {}) {
           }
       }
       if (k % 5 === 0) {
-        box(M.wood, 0.03, 0.42, 0.1, -0.725, 0.37, -0.455, { rx: 0.619, c: 0xcdb88e });
+        box(M.wood, 0.03, 0.42, 0.1, -0.725, 0.37, -0.455, {
+          rx: 0.619,
+          c: 0xcdb88e,
+        });
         for (const t of [0.25, 0.75])
-          tor(M.rubber, 0.062, 0.008, -0.7, 0.2 + t * 0.34, -0.577 + t * 0.245, {
-            rx: 1.5708 - 0.619,
-            c: 0xcbbf9f,
-            ts: 8,
-            rs: 4,
-          });
+          tor(
+            M.rubber,
+            0.062,
+            0.008,
+            -0.7,
+            0.2 + t * 0.34,
+            -0.577 + t * 0.245,
+            {
+              rx: 1.5708 - 0.619,
+              c: 0xcbbf9f,
+              ts: 8,
+              rs: 4,
+            },
+          );
       } // a split leg splinted with a scrap and lashed
-      const marks = art(ART.tableMarks(50 + k, k % 5 === 1 ? 3 : -1), 1.85, 0.75, 0, 0.7745, 0, {
-        rx: -Math.PI / 2,
-        transparent: true,
-        name: 'table_marks',
-        rough: 0.85,
-      });
+      const marks = art(
+        ART.tableMarks(50 + k, k % 5 === 1 ? 3 : -1),
+        1.85,
+        0.75,
+        0,
+        0.7745,
+        0,
+        {
+          rx: -Math.PI / 2,
+          transparent: true,
+          name: 'table_marks',
+          rough: 0.85,
+        },
+      );
       marks.material.depthWrite = false;
       marks.material.polygonOffset = true;
       marks.material.polygonOffsetFactor = -3;
@@ -1415,11 +1914,18 @@ export function buildKeysBar(THREE, opts = {}) {
         const bx = (R() - 0.5) * 1.5,
           bz = (k % 5 === 1 ? -0.2 : 0) + (R() - 0.5) * 0.4;
         if ((i === 0 && k % 2 === 0) || R() < 0.1)
-          add(M.glass, new THREE.LatheGeometry(bottleProfile, 8), bx, 0.803, bz, {
-            rz: 1.5708,
-            ry: R() * 6,
-            c: 0x7a4a1a,
-          });
+          add(
+            M.glass,
+            new THREE.LatheGeometry(bottleProfile, 8),
+            bx,
+            0.803,
+            bz,
+            {
+              rz: 1.5708,
+              ry: R() * 6,
+              c: 0x7a4a1a,
+            },
+          );
         else
           bottle(
             bx,
@@ -1432,9 +1938,18 @@ export function buildKeysBar(THREE, opts = {}) {
       }
       basket(-0.45 + R() * 0.2, 0.772, -0.14, R() * 3);
       if (k % 2) basket(0.4, 0.772, -0.15, R() * 3);
-      box(M.metal, 0.11, 0.13, 0.08, 0.1, 0.837, -0.25, { c: 0xbdbdbd, ry: R() });
-      cyl(M.plastic, 0.025, 0.03, 0.15, 0.2, 0.847, -0.1, { c: 0xc8281e, seg: 8 });
-      cyl(M.plastic, 0.025, 0.03, 0.15, 0.27, 0.847, -0.28, { c: 0xe8c020, seg: 8 });
+      box(M.metal, 0.11, 0.13, 0.08, 0.1, 0.837, -0.25, {
+        c: 0xbdbdbd,
+        ry: R(),
+      });
+      cyl(M.plastic, 0.025, 0.03, 0.15, 0.2, 0.847, -0.1, {
+        c: 0xc8281e,
+        seg: 8,
+      });
+      cyl(M.plastic, 0.025, 0.03, 0.15, 0.27, 0.847, -0.28, {
+        c: 0xe8c020,
+        seg: 8,
+      });
       for (let i = 0; i < 2 + (k % 2); i++) {
         const cx = -0.7 + R() * 1.4,
           cz = -0.3 + R() * 0.25,
@@ -1449,7 +1964,11 @@ export function buildKeysBar(THREE, opts = {}) {
           });
           continue;
         }
-        cyl(M.glass, 0.04, 0.03, 0.11, cx, 0.827, cz, { c: 0xffffff, seg: 10, open: true });
+        cyl(M.glass, 0.04, 0.03, 0.11, cx, 0.827, cz, {
+          c: 0xffffff,
+          seg: 10,
+          open: true,
+        });
         if (lv)
           cyl(M.liquid, 0.03 + lv * 0.08, 0.029, lv, cx, 0.776 + lv / 2, cz, {
             c: 0xd89a1c,
@@ -1462,9 +1981,12 @@ export function buildKeysBar(THREE, opts = {}) {
             id: `table${k}_${i}${s > 0 ? 'a' : 'b'}`,
             pos: world(sx, 0.46, s * 0.7),
             heading: ry + (s > 0 ? Math.PI : 0),
-            pose: ['sit_bench_drink', 'sit_bench_talk', 'sit_bench_eat', 'sit_bench_slump'][
-              (k + i + (s > 0 ? 1 : 0)) % 4
-            ],
+            pose: [
+              'sit_bench_drink',
+              'sit_bench_talk',
+              'sit_bench_eat',
+              'sit_bench_slump',
+            ][(k + i + (s > 0 ? 1 : 0)) % 4],
             seat: true,
             optional: (k + i) % 2 === 1,
           });
@@ -1480,23 +2002,39 @@ export function buildKeysBar(THREE, opts = {}) {
   ].forEach(([x, z, ry], k) => picnic(x, z, ry, k));
   // trash barrel (painted drum)
   at(-5.7, 0.04, 3.9, 0, () => {
-    cyl(M.rust, 0.29, 0.29, 0.88, 0, 0.44, 0, { c: 0x4aa0a8, seg: 18, open: true });
+    cyl(M.rust, 0.29, 0.29, 0.88, 0, 0.44, 0, {
+      c: 0x4aa0a8,
+      seg: 18,
+      open: true,
+    });
     for (const y of [0.02, 0.3, 0.6, 0.87])
       tor(M.rust, 0.29, 0.014, 0, y, 0, { rx: 1.5708, c: 0x3a8088, ts: 18 });
     cyl(M.rubber, 0.275, 0.275, 0.02, 0, 0.8, 0, { c: 0x111111, seg: 18 });
     for (let i = 0; i < 5; i++)
-      cyl(M.metal, 0.033, 0.033, 0.12, (R() - 0.5) * 0.3, 0.83, (R() - 0.5) * 0.3, {
-        rz: 1.2,
-        ry: R() * 6,
-        c: [0x1d5873, 0xe2664c, 0xdddddd][i % 3],
-        seg: 8,
-      });
+      cyl(
+        M.metal,
+        0.033,
+        0.033,
+        0.12,
+        (R() - 0.5) * 0.3,
+        0.83,
+        (R() - 0.5) * 0.3,
+        {
+          rz: 1.2,
+          ry: R() * 6,
+          c: [0x1d5873, 0xe2664c, 0xdddddd][i % 3],
+          seg: 8,
+        },
+      );
   });
   col({ type: 'cyl', x: -5.7, y: 0.45, z: 3.9, hh: 0.45, r: 0.3 });
   // sandwich board, mailbox, banner between posts
   at(3.6, 0.04, 13.0, 0.25, () => {
     for (const s of [-1, 1]) {
-      box(M.wood, 0.72, 1.1, 0.03, 0, 0.52, s * 0.19, { rx: -s * 0.35, c: 0x7a6a55 });
+      box(M.wood, 0.72, 1.1, 0.03, 0, 0.52, s * 0.19, {
+        rx: -s * 0.35,
+        c: 0x7a6a55,
+      });
       art(ART.sandwich(14 + s), 0.64, 0.96, 0, 0.55, s * 0.212, {
         rx: -0.35,
         ry: s > 0 ? 0 : Math.PI,
@@ -1505,13 +2043,26 @@ export function buildKeysBar(THREE, opts = {}) {
     }
     tube(M.metal, [0.3, 0.5, -0.17], [0.3, 0.5, 0.17], 0.006, 0x555555);
   });
-  col({ type: 'box', x: 3.6, y: 0.5, z: 13.0, hx: 0.38, hy: 0.5, hz: 0.4, ry: 0.25 });
+  col({
+    type: 'box',
+    x: 3.6,
+    y: 0.5,
+    z: 13.0,
+    hx: 0.38,
+    hy: 0.5,
+    hz: 0.4,
+    ry: 0.25,
+  });
   at(-13.5, 0.04, 14.6, 0.1, () => {
     tube(M.wood, [0, 0, 0], [0, 1.05, 0], 0.06, 0x9a8c78, 4);
     box(M.wood, 0.5, 0.04, 0.2, 0.1, 1.05, 0, { c: 0x9a8c78 });
     add(
       M.metal,
-      scaleUV(new THREE.CylinderGeometry(0.1, 0.1, 0.48, 12, 1, false, 0, Math.PI), 2, 2),
+      scaleUV(
+        new THREE.CylinderGeometry(0.1, 0.1, 0.48, 12, 1, false, 0, Math.PI),
+        2,
+        2,
+      ),
       0.1,
       1.17,
       0,
@@ -1530,7 +2081,14 @@ export function buildKeysBar(THREE, opts = {}) {
     for (const s of [-1, 1]) {
       tube(M.wood, [s * 2.3, 0, 0], [s * 2.3, 2.5, 0], 0.07, 0x9a8c78, 6);
       for (const y of [2.32, 1.08])
-        tube(M.rubber, [s * 2.3, y + 0.04, 0], [s * 2.02, y, 0], 0.006, 0xe8e0c8, 4);
+        tube(
+          M.rubber,
+          [s * 2.3, y + 0.04, 0],
+          [s * 2.02, y, 0],
+          0.006,
+          0xe8e0c8,
+          4,
+        );
       col({
         type: 'cyl',
         x: world(s * 2.3, 0, 0)[0],
@@ -1596,9 +2154,18 @@ export function buildKeysBar(THREE, opts = {}) {
       tube(M.metal, [0.3, 1.06, -0.32], [0.36, 1.04, 0], 0.012, 0xcccccc);
       tube(M.metal, [0.3, 1.06, 0.32], [0.36, 1.04, 0], 0.012, 0xcccccc);
       for (const s of [-1, 1])
-        tube(M.rubber, [0.26, 1.065, s * 0.36], [0.3, 1.06, s * 0.27], 0.017, c2);
+        tube(
+          M.rubber,
+          [0.26, 1.065, s * 0.36],
+          [0.3, 1.06, s * 0.27],
+          0.017,
+          c2,
+        );
       sph(M.rubber, 0.12, -0.22, 0.9, 0, { s: [1.25, 0.4, 0.85], c: c2 });
-      cyl(M.metal, 0.09, 0.09, 0.012, 0, 0.3, 0.05, { rx: 1.5708, c: 0xcccccc });
+      cyl(M.metal, 0.09, 0.09, 0.012, 0, 0.3, 0.05, {
+        rx: 1.5708,
+        c: 0xcccccc,
+      });
       tube(M.metal, [0, 0.3, 0.06], [0.12, 0.2, 0.09], 0.008, 0x888888);
       box(M.rubber, 0.09, 0.02, 0.06, 0.13, 0.2, 0.12, { c: 0x222222 });
       box(M.metal, 0.5, 0.05, 0.012, -0.27, 0.38, 0.045, { rz: -0.06, c: c1 });
@@ -1608,11 +2175,25 @@ export function buildKeysBar(THREE, opts = {}) {
         [0.82, 0.15],
         [0.82, -0.15],
       ])
-        tube(M.metal, [bx, 0.82, bz], [bx, 1.02, bz * 1.15], 0.004, 0x8a6a3a, 4);
+        tube(
+          M.metal,
+          [bx, 0.82, bz],
+          [bx, 1.02, bz * 1.15],
+          0.004,
+          0x8a6a3a,
+          4,
+        );
       box(M.wood, 0.24, 0.012, 0.3, 0.71, 0.82, 0, { c: 0x8a6a3a });
       for (const y of [0.9, 1.0])
         for (const s of [-1, 1]) {
-          tube(M.wood, [0.59, y, s * 0.16], [0.83, y, s * 0.16], 0.006, 0xb89a5a, 4);
+          tube(
+            M.wood,
+            [0.59, y, s * 0.16],
+            [0.83, y, s * 0.16],
+            0.006,
+            0xb89a5a,
+            4,
+          );
           tube(
             M.wood,
             [0.59 + (s + 1) * 0.12, y, -0.16],
@@ -1636,17 +2217,38 @@ export function buildKeysBar(THREE, opts = {}) {
     cruiser(-0.6, 0.35, 1.5708 + 0.06, 0x7fc8b4, 0x6a4a2a);
     cruiser(0.2, 0.3, 1.5708 - 0.05, CORAL, 0xf1e6cc);
   });
-  col({ type: 'box', x: 11.0, y: 0.5, z: 4.8, hx: 1.1, hy: 0.5, hz: 0.95, ry: 0.25 });
+  col({
+    type: 'box',
+    x: 11.0,
+    y: 0.5,
+    z: 4.8,
+    hx: 1.1,
+    hy: 0.5,
+    hz: 0.95,
+    ry: 0.25,
+  });
   // golf cart parked beside the side porch
   at(12.6, 0.04, -2.6, 1.4, () => {
     for (const wx of [-0.8, 0.8])
       for (const s of [-1, 1]) {
-        tor(M.rubber, 0.16, 0.085, wx, 0.24, s * 0.52, { ts: 18, rs: 8, c: 0x222222 });
-        cyl(M.metal, 0.11, 0.11, 0.1, wx, 0.24, s * 0.52, { rx: 1.5708, c: 0xf1e6cc, seg: 12 });
+        tor(M.rubber, 0.16, 0.085, wx, 0.24, s * 0.52, {
+          ts: 18,
+          rs: 8,
+          c: 0x222222,
+        });
+        cyl(M.metal, 0.11, 0.11, 0.1, wx, 0.24, s * 0.52, {
+          rx: 1.5708,
+          c: 0xf1e6cc,
+          seg: 12,
+        });
       }
     box(M.rubber, 2.25, 0.12, 1.08, 0, 0.36, 0, { c: 0x1e1e1e });
     box(M.plastic, 0.62, 0.42, 1.12, 0.82, 0.62, 0, { c: CORAL });
-    cyl(M.plastic, 0.21, 0.21, 1.12, 1.13, 0.6, 0, { rx: 1.5708, c: CORAL, seg: 14 });
+    cyl(M.plastic, 0.21, 0.21, 1.12, 1.13, 0.6, 0, {
+      rx: 1.5708,
+      c: CORAL,
+      seg: 14,
+    });
     box(M.rubber, 0.08, 0.3, 1.0, 0.5, 0.78, 0, { c: 0x222222 });
     for (const s of [-1, 1]) {
       sph(M.glow, 0.07, 1.3, 0.62, s * 0.36, { s: [0.5, 1, 1] });
@@ -1661,13 +2263,24 @@ export function buildKeysBar(THREE, opts = {}) {
     box(M.plastic, 0.52, 0.05, 0.36, -0.84, 1.03, -0.25, { c: 0x1d5873 });
     box(M.wood, 0.4, 0.22, 0.34, -0.84, 0.84, 0.28, { c: 0xb4a68e });
     for (let i = 0; i < 9; i++)
-      sph(M.plastic, 0.035, -0.96 + (i % 3) * 0.12, 0.97, 0.18 + Math.floor(i / 3) * 0.1, {
-        c: 0x8fd04a,
-        ws: 6,
-        hs: 5,
-      });
+      sph(
+        M.plastic,
+        0.035,
+        -0.96 + (i % 3) * 0.12,
+        0.97,
+        0.18 + Math.floor(i / 3) * 0.1,
+        {
+          c: 0x8fd04a,
+          ws: 6,
+          hs: 5,
+        },
+      );
     tube(M.metal, [0.55, 0.8, 0.27], [0.36, 1.06, 0.27], 0.016, 0x222222);
-    tor(M.rubber, 0.15, 0.016, 0.34, 1.08, 0.27, { ry: 1.5708, rx: 0.6, c: 0x222222 });
+    tor(M.rubber, 0.15, 0.016, 0.34, 1.08, 0.27, {
+      ry: 1.5708,
+      rx: 0.6,
+      c: 0x222222,
+    });
     for (const [px, pz] of [
       [1.0, 0.52],
       [1.0, -0.52],
@@ -1677,14 +2290,38 @@ export function buildKeysBar(THREE, opts = {}) {
       tube(M.metal, [px, 0.5, pz], [px * 0.92, 1.84, pz], 0.02, 0x222222);
     box(M.plastic, 2.05, 0.05, 1.22, 0, 1.86, 0, { c: 0xf1e6cc });
     box(M.plastic, 2.0, 0.035, 1.17, 0, 1.895, 0, { c: 0xe2664c });
-    quad(M.pane, [1.0, 1.8, 0.5], [1.0, 1.8, -0.5], [1.06, 0.95, -0.5], [1.06, 0.95, 0.5], {});
+    quad(
+      M.pane,
+      [1.0, 1.8, 0.5],
+      [1.0, 1.8, -0.5],
+      [1.06, 0.95, -0.5],
+      [1.06, 0.95, 0.5],
+      {},
+    );
     for (const s of [1, -1])
-      art(ART.label(null, "LOLA'S", P.cream, P.coralDark), 0.5, 0.25, 0.82, 0.62, s * 0.565, {
-        ry: s > 0 ? 0 : Math.PI,
-        name: 'cart_decal',
-      });
+      art(
+        ART.label(null, "LOLA'S", P.cream, P.coralDark),
+        0.5,
+        0.25,
+        0.82,
+        0.62,
+        s * 0.565,
+        {
+          ry: s > 0 ? 0 : Math.PI,
+          name: 'cart_decal',
+        },
+      );
   });
-  col({ type: 'box', x: 12.6, y: 0.95, z: -2.6, hx: 1.2, hy: 0.95, hz: 0.62, ry: 1.4 });
+  col({
+    type: 'box',
+    x: 12.6,
+    y: 0.95,
+    z: -2.6,
+    hx: 1.2,
+    hy: 0.95,
+    hz: 0.62,
+    ry: 1.4,
+  });
   anchors.parking.push(
     { pos: [14.5, 0, 6], heading: Math.PI, kind: 'car' },
     { pos: [17, 0, 6], heading: Math.PI, kind: 'car' },
@@ -1702,11 +2339,16 @@ export function buildKeysBar(THREE, opts = {}) {
         ];
       tube(M.rubber, prev, p, 0.006, 0x1a1a1a, 4);
       if (i < n) {
-        cyl(M.rubber, 0.012, 0.012, 0.035, p[0], p[1] - 0.02, p[2], { c: 0x1a1a1a, seg: 6 });
+        cyl(M.rubber, 0.012, 0.012, 0.035, p[0], p[1] - 0.02, p[2], {
+          c: 0x1a1a1a,
+          seg: 6,
+        });
         const dead = R() < 0.09;
         if (R() > 0.03)
           sph(dead ? M.plastic : M.bulb, 0.032, p[0], p[1] - 0.065, p[2], {
-            c: dead ? 0x6e6a60 : [0xffffff, 0xffd9a0, 0xffb0a0, 0xa8e8d8][i % 4],
+            c: dead
+              ? 0x6e6a60
+              : [0xffffff, 0xffd9a0, 0xffb0a0, 0xa8e8d8][i % 4],
             ws: 8,
             hs: 6,
           });
@@ -1727,9 +2369,27 @@ export function buildKeysBar(THREE, opts = {}) {
   strand([7.9, PL, 2.7], poleB, 0.7, 20);
   strand(poleA, poleB, 1.3, 46);
   lights.push(
-    { pos: [-6, 3.0, 7.5], color: 0xffc98a, range: 12, intensity: 40, kind: 'string' },
-    { pos: [5, 3.0, 9], color: 0xffc98a, range: 12, intensity: 40, kind: 'string' },
-    { pos: [1.5, 2.6, 3.4], color: 0xffc98a, range: 9, intensity: 30, kind: 'string' },
+    {
+      pos: [-6, 3.0, 7.5],
+      color: 0xffc98a,
+      range: 12,
+      intensity: 40,
+      kind: 'string',
+    },
+    {
+      pos: [5, 3.0, 9],
+      color: 0xffc98a,
+      range: 12,
+      intensity: 40,
+      kind: 'string',
+    },
+    {
+      pos: [1.5, 2.6, 3.4],
+      color: 0xffc98a,
+      range: 9,
+      intensity: 30,
+      kind: 'string',
+    },
   );
 
   // ================= planting: coral-rock borders, palms, crotons, hibiscus, sea grape =================
@@ -1740,7 +2400,8 @@ export function buildKeysBar(THREE, opts = {}) {
       const X = p.getX(i),
         Y = p.getY(i),
         Z = p.getZ(i),
-        h = Math.sin(X * 12.9898 + Y * 78.233 + Z * 37.719 + s * 9) * 43758.5453,
+        h =
+          Math.sin(X * 12.9898 + Y * 78.233 + Z * 37.719 + s * 9) * 43758.5453,
         k = 0.78 + (h - Math.floor(h)) * 0.42;
       p.setXYZ(i, X * k, Y * k, Z * k);
     }
@@ -1798,11 +2459,18 @@ export function buildKeysBar(THREE, opts = {}) {
         p.setZ(k, p.getZ(k) + (p.getY(k) / h) * (R() * 0.2 + 0.1) * h);
         nr.setXYZ(k, 0, 1, 0.2);
       }
-      add(M['f_' + kind], g, x + (R() - 0.5) * r * 0.7, 0.04, z + (R() - 0.5) * r * 0.7, {
-        ry: (i / n) * 6.283 + R(),
-        s: [0.8 + R() * 0.4, 0.8 + R() * 0.4, 1],
-        c: jit(0xffffff, 0.12),
-      });
+      add(
+        M['f_' + kind],
+        g,
+        x + (R() - 0.5) * r * 0.7,
+        0.04,
+        z + (R() - 0.5) * r * 0.7,
+        {
+          ry: (i / n) * 6.283 + R(),
+          s: [0.8 + R() * 0.4, 0.8 + R() * 0.4, 1],
+          c: jit(0xffffff, 0.12),
+        },
+      );
     }
   }
   function palm(x, z, h, lx, lz, seed) {
@@ -1816,7 +2484,13 @@ export function buildKeysBar(THREE, opts = {}) {
         new V3(x + lx * 0.55, h * 0.7, z + lz * 0.55),
         new V3(x + lx, h, z + lz),
       ],
-      g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 12, 0.16, 9, false);
+      g = new THREE.TubeGeometry(
+        new THREE.CatmullRomCurve3(pts),
+        12,
+        0.16,
+        9,
+        false,
+      );
     scaleUV(g, h / 1.0, 1, 0, 0);
     add(M.bark, g, 0, 0, 0, { c: 0xd8cfc0 });
     cyl(M.bark, 0.17, 0.27, 0.5, x, 0.25, z, { c: 0xcfc6b6 });
@@ -1831,7 +2505,12 @@ export function buildKeysBar(THREE, opts = {}) {
       for (let k = 0; k < p.count; k++) {
         const t = (p.getX(k) + L / 2) / L,
           zz = p.getZ(k);
-        p.setXYZ(k, t * L, -t * t * L * 0.34 - Math.abs(p.getY(k)) * 0.35, p.getY(k));
+        p.setXYZ(
+          k,
+          t * L,
+          -t * t * L * 0.34 - Math.abs(p.getY(k)) * 0.35,
+          p.getY(k),
+        );
         nr.setXYZ(k, 0, 1, 0);
       }
       add(M.f_frond, f, cx, h - 0.05, cz, {
@@ -1841,9 +2520,16 @@ export function buildKeysBar(THREE, opts = {}) {
       });
     }
     for (let i = 0; i < 5; i++)
-      sph(M.rubber, 0.11, cx + Math.cos(i * 1.3) * 0.2, h - 0.28, cz + Math.sin(i * 1.3) * 0.2, {
-        c: i % 2 ? 0x5a7a2a : 0x7a5a2a,
-      });
+      sph(
+        M.rubber,
+        0.11,
+        cx + Math.cos(i * 1.3) * 0.2,
+        h - 0.28,
+        cz + Math.sin(i * 1.3) * 0.2,
+        {
+          c: i % 2 ? 0x5a7a2a : 0x7a5a2a,
+        },
+      );
     col({ type: 'cyl', x, y: 1.5, z, hh: 1.5, r: 0.2 });
   }
   // beds along the porch front
@@ -1869,7 +2555,11 @@ export function buildKeysBar(THREE, opts = {}) {
     bush(k, x, z, r, h, 10);
   // island bed with a palm on the left of the yard, palms and sea grape around the edges
   for (let a = 0; a < 6.283; a += 0.3)
-    rock(-13.2 + Math.cos(a) * 1.9 + (R() - 0.5) * 0.1, 1.6 + Math.sin(a) * 1.5, 0.2 + R() * 0.15);
+    rock(
+      -13.2 + Math.cos(a) * 1.9 + (R() - 0.5) * 0.1,
+      1.6 + Math.sin(a) * 1.5,
+      0.2 + R() * 0.15,
+    );
   palm(-13.2, 1.6, 7.6, 1.1, 0.5, 1);
   bush('croton', -12.3, 2.2, 0.6, 1.0);
   bush('hibiscus', -14.0, 2.0, 0.7, 1.2);
@@ -1899,7 +2589,8 @@ export function buildKeysBar(THREE, opts = {}) {
     bush('grass', x, z, 0.5, 0.35 + R() * 0.3, 4);
     if (i % 4 === 0) rock(x + 0.5, z + 0.3, 0.14 + R() * 0.2);
   }
-  for (let i = 0; i < 26; i++) rock(-16 + R() * 32, -5 + R() * 18, 0.05 + R() * 0.05); // loose shells and stones in the gravel
+  for (let i = 0; i < 26; i++)
+    rock(-16 + R() * 32, -5 + R() * 18, 0.05 + R() * 0.05); // loose shells and stones in the gravel
 
   // overflowing trash: the bag bulges over the rim, cups and cans heaped on top, a tied bag and a greasy box beside the drum
   at(-5.7, 0.04, 3.9, 0, () => {
@@ -1937,7 +2628,11 @@ export function buildKeysBar(THREE, opts = {}) {
     bottle(0.12, 0.93, -0.08, 1, 0x7a4a1a, 0x1d5873, 1, 0);
     sph(M.rubber, 0.26, 0.5, 0.2, 0.25, { s: [1, 0.8, 0.9], c: 0x18181a });
     cyl(M.rubber, 0.02, 0.07, 0.1, 0.5, 0.43, 0.25, { c: 0x18181a, seg: 6 });
-    box(M.wood, 0.42, 0.04, 0.42, -0.45, 0.03, 0.4, { ry: 0.5, rz: 0.03, c: 0xc9b089 });
+    box(M.wood, 0.42, 0.04, 0.42, -0.45, 0.03, 0.4, {
+      ry: 0.5,
+      rz: 0.03,
+      c: 0xc9b089,
+    });
   });
   // litter that collects where people sit: bottle caps, butts, crushed cans, napkins, a dropped cup
   for (const [tx, tz] of [
@@ -2037,20 +2732,43 @@ export function buildKeysBar(THREE, opts = {}) {
     [0.2, 3.4],
     [2.9, 3.6],
   ]) {
-    bush('grass', x + (R() - 0.5) * 0.5, z + (R() - 0.5) * 0.5, 0.4, 0.28 + R() * 0.25, 4);
+    bush(
+      'grass',
+      x + (R() - 0.5) * 0.5,
+      z + (R() - 0.5) * 0.5,
+      0.4,
+      0.28 + R() * 0.25,
+      4,
+    );
     if (R() < 0.5)
-      bush('grass', x + (R() - 0.5) * 1.4, z + (R() - 0.5) * 1.4, 0.3, 0.2 + R() * 0.15, 3);
+      bush(
+        'grass',
+        x + (R() - 0.5) * 1.4,
+        z + (R() - 0.5) * 1.4,
+        0.3,
+        0.2 + R() * 0.15,
+        3,
+      );
   }
   function gull(x, y, z, ry) {
     at(x, y, z, ry, () => {
       sph(M.plastic, 0.1, 0, 0.17, 0, { s: [0.8, 0.75, 1.7], c: 0xf6f6f2 });
       sph(M.plastic, 0.1, 0, 0.2, -0.03, { s: [0.84, 0.55, 1.5], c: 0x9aa2a8 });
       sph(M.plastic, 0.052, 0, 0.29, 0.15, { c: 0xf6f6f2 });
-      cyl(M.plastic, 0.004, 0.016, 0.07, 0, 0.28, 0.22, { rx: 1.5708, c: 0xe8b020, seg: 6 });
+      cyl(M.plastic, 0.004, 0.016, 0.07, 0, 0.28, 0.22, {
+        rx: 1.5708,
+        c: 0xe8b020,
+        seg: 6,
+      });
       box(M.plastic, 0.07, 0.012, 0.1, 0, 0.2, -0.2, { c: 0x2a2a2a });
-      for (const s of [-0.03, 0.03]) tube(M.plastic, [s, 0.1, 0], [s, 0, 0.01], 0.006, 0xe89a30, 4);
+      for (const s of [-0.03, 0.03])
+        tube(M.plastic, [s, 0.1, 0], [s, 0, 0.01], 0.006, 0xe89a30, 4);
       for (const s of [-1, 1])
-        sph(M.rubber, 0.008, s * 0.035, 0.305, 0.18, { c: 0x111111, ws: 5, hs: 4 });
+        sph(M.rubber, 0.008, s * 0.035, 0.305, 0.18, {
+          c: 0x111111,
+          ws: 5,
+          hs: 4,
+        });
     });
   }
   if (opts.gulls !== false) {
@@ -2088,8 +2806,19 @@ export function buildKeysBar(THREE, opts = {}) {
   );
   anchors.patrons.push(
     { id: 'chat0', pos: [0.6, 0.04, 4.6], heading: 1.4, pose: 'stand_talk' },
-    { id: 'chat1', pos: [1.7, 0.04, 4.9], heading: -1.6, pose: 'stand_laugh_drink' },
-    { id: 'steps_sit', pos: [2.3, 0.3, 2.9], heading: 0, pose: 'sit_step', seat: true },
+    {
+      id: 'chat1',
+      pos: [1.7, 0.04, 4.9],
+      heading: -1.6,
+      pose: 'stand_laugh_drink',
+    },
+    {
+      id: 'steps_sit',
+      pos: [2.3, 0.3, 2.9],
+      heading: 0,
+      pose: 'sit_step',
+      seat: true,
+    },
   );
 
   flush(group);
@@ -2118,7 +2847,10 @@ export function buildKeysBar(THREE, opts = {}) {
                 : 0);
     for (const [m, d, n] of nightMats)
       m.emissiveIntensity =
-        d + (n - d) * night * (m.name ? 1 : 0.92 + 0.08 * Math.sin(time * 37 + d * 9));
+        d +
+        (n - d) *
+          night *
+          (m.name ? 1 : 0.92 + 0.08 * Math.sin(time * 37 + d * 9));
     for (const [r, sp] of spinners) r.rotation.y += sp * dt;
     const p = flagGeo.attributes.position,
       w = ctx.wind ?? 1,
@@ -2144,7 +2876,12 @@ export function buildKeysBar(THREE, opts = {}) {
           k *
           (0.4 + gust),
       );
-      p.setY(i, y - k * k * (0.08 + (1.3 - gust) * 0.2) + Math.sin(time * 2.2 + x * 3) * 0.02 * k);
+      p.setY(
+        i,
+        y -
+          k * k * (0.08 + (1.3 - gust) * 0.2) +
+          Math.sin(time * 2.2 + x * 3) * 0.02 * k,
+      );
       p.setX(i, x + k * k * (1.3 - gust) * 0.12);
     }
     p.needsUpdate = true;
@@ -2158,7 +2895,9 @@ export function buildKeysBar(THREE, opts = {}) {
       if (o.isMesh) {
         meshes++;
         tris +=
-          (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+          (o.geometry.index
+            ? o.geometry.index.count
+            : o.geometry.attributes.position.count) / 3;
       }
     });
     return {
@@ -2214,9 +2953,13 @@ export function buildKeysBar(THREE, opts = {}) {
         ],
       ];
     const pos = [];
-    for (const [a, b2, c, d] of quads) pos.push(...a, ...b2, ...c, ...a, ...c, ...d);
+    for (const [a, b2, c, d] of quads)
+      pos.push(...a, ...b2, ...c, ...a, ...c, ...d);
     const parts = [
-      new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)),
+      new THREE.BufferGeometry().setAttribute(
+        'position',
+        new THREE.Float32BufferAttribute(pos, 3),
+      ),
     ];
     for (const c of colliders) {
       const g =

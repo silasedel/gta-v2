@@ -13,7 +13,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const BASE =
   ((typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/') +
   'assets/models/street/';
-export const LIB_OFF = typeof location !== 'undefined' && /[?&]libprops=0/.test(location.search);
+export const LIB_OFF =
+  typeof location !== 'undefined' && /[?&]libprops=0/.test(location.search);
 const cache = new Map(),
   pending = new Map();
 let gl = null;
@@ -46,7 +47,11 @@ export function preloadLib(names) {
           return true;
         })
         .catch((e) => {
-          console.warn('[libprops] model missing, code-built kept:', n, e?.message);
+          console.warn(
+            '[libprops] model missing, code-built kept:',
+            n,
+            e?.message,
+          );
           return false;
         });
       pending.set(n, p);
@@ -55,7 +60,8 @@ export function preloadLib(names) {
   );
 }
 export const libGet = (n) => cache.get(n) || null;
-export const libLoaded = (n) => pending.get(n) || preloadLib([n]).then((a) => a[0]);
+export const libLoaded = (n) =>
+  pending.get(n) || preloadLib([n]).then((a) => a[0]);
 
 export function libClone(n, { shadow = true, receive = true } = {}) {
   const t = cache.get(n);
@@ -76,7 +82,8 @@ export function libSwap(group, n, { scale = 1, y = 0, ry = 0, onSwap } = {}) {
   const put = () => {
     const c = libClone(n);
     if (!c) return false;
-    for (const ch of [...group.children]) if (!ch.userData.keepOnSwap) group.remove(ch);
+    for (const ch of [...group.children])
+      if (!ch.userData.keepOnSwap) group.remove(ch);
     c.scale.setScalar(scale);
     c.position.y = y;
     c.rotation.y = ry;

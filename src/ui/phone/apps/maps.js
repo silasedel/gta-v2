@@ -33,7 +33,10 @@ export default function mapsApp(os) {
     } catch (e) {
       /* */
     }
-    return { district: d ? String(d) : 'Southline', street: s ? String(s) : null };
+    return {
+      district: d ? String(d) : 'Southline',
+      street: s ? String(s) : null,
+    };
   };
   function draw(canvas, radius) {
     if (!canvas || !hooks.drawMap) return false;
@@ -137,7 +140,8 @@ export default function mapsApp(os) {
         i.addEventListener('keydown', (e) => {
           if (e.key === 'Enter') {
             i.blur();
-            if (i.value.trim()) resultsSheet(app, `"${i.value.trim()}"`, search(i.value.trim()));
+            if (i.value.trim())
+              resultsSheet(app, `"${i.value.trim()}"`, search(i.value.trim()));
           }
         });
         requestAnimationFrame(() => paint(app));
@@ -169,7 +173,11 @@ export default function mapsApp(os) {
       body: resultRows(list),
       acts: {
         go: (el) => {
-          os.setWaypoint(Number(el.dataset.x), Number(el.dataset.z), el.dataset.n);
+          os.setWaypoint(
+            Number(el.dataset.x),
+            Number(el.dataset.z),
+            el.dataset.n,
+          );
           os.closeSheet();
           setTimeout(() => os.replaceTop(mapPage(app)), 320);
         },

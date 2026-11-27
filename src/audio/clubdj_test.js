@@ -26,7 +26,9 @@ async function run() {
   const dj0 = createClubDJ(probe);
   await dj0.ready;
   if (!dj0.available) throw new Error('no club library');
-  const idx = await (await fetch('/assets/audio/music/club_licensed/index.json')).json();
+  const idx = await (
+    await fetch('/assets/audio/music/club_licensed/index.json')
+  ).json();
   const A = idx.tracks.find((t) => t.id === q.get('a'));
   const B = idx.tracks.find((t) => t.id === q.get('b'));
   const beat = A.period;
@@ -53,7 +55,14 @@ async function run() {
       if (a >= 0.999) clip++;
     }
   }
-  window.result = { a: A.id, b: B.id, plan: info, peakDb: 20 * Math.log10(pk + 1e-9), clip, dur };
+  window.result = {
+    a: A.id,
+    b: B.id,
+    plan: info,
+    peakDb: 20 * Math.log10(pk + 1e-9),
+    clip,
+    dur,
+  };
   window.wav = toB64(buf);
   window.ready = true;
 }

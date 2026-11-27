@@ -8,8 +8,18 @@
 // local fallback here so the system works alone.
 import * as THREE from 'three';
 import { rand, clamp, sfx, tryCall, hasLOS, distXZ, warnOnce } from './util.js';
-import { colorName, vehicleLabel, compassOf, crimeName, weaponWord } from './evidenceWords.js';
-import { buildTrafficCamera, buildRecorder, buildWitnessMarker } from './police/models.js';
+import {
+  colorName,
+  vehicleLabel,
+  compassOf,
+  crimeName,
+  weaponWord,
+} from './evidenceWords.js';
+import {
+  buildTrafficCamera,
+  buildRecorder,
+  buildWitnessMarker,
+} from './police/models.js';
 import { fixedSignal } from '../vehicles/roadnet.js';
 
 const hash = (n) => {
@@ -20,7 +30,8 @@ const hash = (n) => {
 };
 const strHash = (s) => {
   let h = 2166136261;
-  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  for (let i = 0; i < s.length; i++)
+    h = Math.imul(h ^ s.charCodeAt(i), 16777619);
   return h >>> 0;
 };
 const LETTERS = 'ABCDEFGHJKLMNPRSTUVWXYZ';
@@ -44,6 +55,12 @@ export function createSense(game, G, law) {
   const localOutfit = {
     top: { id: 'nico_tropic_teal', label: 'teal tropical shirt' },
     bottom: { id: 'jeans_blue', label: 'blue jeans' },
+    shoes: { id: 'sneakers_white', label: 'white sneakers' },
+  };
+  // Mari (src/player/mari): white tank top, denim cutoffs, white sneakers
+  const MARI_OUTFIT = {
+    top: { id: 'mari_tank_white', label: 'white tank top' },
+    bottom: { id: 'mari_cutoffs', label: 'denim shorts' },
     shoes: { id: 'sneakers_white', label: 'white sneakers' },
   };
   const SLOT = {
@@ -85,7 +102,8 @@ export function createSense(game, G, law) {
   };
   function garmentOf(it) {
     if (it == null || it === false) return null;
-    if (typeof it === 'string') return it ? { id: it.toLowerCase(), label: it } : null;
+    if (typeof it === 'string')
+      return it ? { id: it.toLowerCase(), label: it } : null;
     const label =
       it.label ||
       it.description ||
@@ -129,7 +147,8 @@ export function createSense(game, G, law) {
       }
       if (slot === 'head') {
         out.hat = true;
-        if (/mask|balaclava|bandana over|helmet with visor/.test(g.label)) out.masked = true;
+        if (/mask|balaclava|bandana over|helmet with visor/.test(g.label))
+          out.masked = true;
       }
       out.garments[slot] = g;
     };
@@ -140,10 +159,17 @@ export function createSense(game, G, law) {
         : Array.isArray(d.items)
           ? d.items
           : null;
-    if (list) for (const it of list) put(it?.slot || it?.category || it?.type || it?.kind, it);
+    if (list)
+      for (const it of list)
+        put(it?.slot || it?.category || it?.type || it?.kind, it);
     else
-      for (const k of Object.keys(d.garments && typeof d.garments === 'object' ? d.garments : d))
-        put(k, (d.garments && typeof d.garments === 'object' ? d.garments : d)[k]);
+      for (const k of Object.keys(
+        d.garments && typeof d.garments === 'object' ? d.garments : d,
+      ))
+        put(
+          k,
+          (d.garments && typeof d.garments === 'object' ? d.garments : d)[k],
+        );
     if (typeof d === 'object' && !Array.isArray(d)) {
       if (d.masked != null) out.masked = !!d.masked;
       if (d.hat != null) out.hat = !!d.hat;
@@ -160,8 +186,25 @@ export function createSense(game, G, law) {
     if (outfitCache && t - outfitT < 1.5) return outfitCache;
     outfitT = t;
     let o = null;
+    // Mari's outfit is baked into her model (no wardrobe): the wardrobe still describes Nico's clothes, so the radio
+    // read out "male, teal tropical shirt" during her robbery chase
+    if (game.characters?.active?.id === 'mari') {
+      outfitCache = {
+        garments: { ...MARI_OUTFIT },
+        masked: false,
+        hat: false,
+        glasses: false,
+        uniform: null,
+        sex: 'female',
+      };
+      return outfitCache;
+    }
     if (game.wardrobe?.describe)
-      o = tryCall('wardrobe.describe', () => normalizeOutfit(game.wardrobe.describe()), null);
+      o = tryCall(
+        'wardrobe.describe',
+        () => normalizeOutfit(game.wardrobe.describe()),
+        null,
+      );
     if (!o) {
       o = {
         garments: { ...localOutfit },
@@ -175,7 +218,8 @@ export function createSense(game, G, law) {
       delete o.garments.eyes;
       delete o.garments.uniform;
       if (localOutfit.mask) o.garments.extra = localOutfit.mask;
-      else if (localOutfit.eyes && !o.garments.extra) o.garments.extra = localOutfit.eyes;
+      else if (localOutfit.eyes && !o.garments.extra)
+        o.garments.extra = localOutfit.eyes;
     }
     outfitCache = o;
     return o;
@@ -247,7 +291,11 @@ export function createSense(game, G, law) {
     const hx = paintHex(v);
     const color =
       v.identity?.colorName ||
-      (typeof hx === 'string' && !/^#/.test(hx) ? hx : hx != null ? colorName(hx) : '');
+      (typeof hx === 'string' && !/^#/.test(hx)
+        ? hx
+        : hx != null
+          ? colorName(hx)
+          : '');
     const info = {
       uid: String(v.uid ?? v.id ?? v.name),
       cls,
@@ -274,7 +322,8 @@ export function createSense(game, G, law) {
   function changePlates(v) {
     if (!v) return null;
     const p = makePlate(hash((Math.random() * 1e9) | 0));
-    if (v.plate && typeof v.plate === 'object' && 'text' in v.plate) v.plate.text = p;
+    if (v.plate && typeof v.plate === 'object' && 'text' in v.plate)
+      v.plate.text = p;
     else if (typeof v.setPlate === 'function') v.setPlate(p);
     else plates.set(v, p);
     if (typeof v.plate === 'string') v.plate = p;
@@ -362,12 +411,14 @@ export function createSense(game, G, law) {
       (d.object?.dead || (d.damage || 0) > 30)
     )
       addTrace('blood');
-    else if (close && d.kind === 'bullet' && distXZ(p, P.position) < 2.2) addTrace('blood');
+    else if (close && d.kind === 'bullet' && distXZ(p, P.position) < 2.2)
+      addTrace('blood');
   });
   game.on?.('explosion', (d) => {
     if (d?.position && distXZ(d.position, P.position) < 9) addTrace('soot');
   });
-  for (const n of ['shower', 'needs:shower', 'player:showered']) game.on?.(n, () => shower());
+  for (const n of ['shower', 'needs:shower', 'player:showered'])
+    game.on?.(n, () => shower());
 
   // ---- the snapshot
   let lastVehicle = null,
@@ -393,7 +444,8 @@ export function createSense(game, G, law) {
     // refreshed 5 times a second (or at once when the vehicle or weapon changes): it is read every frame by the law tick
     const t = now(),
       vNow = P.state.inVehicle ? P.state.vehicle : null;
-    if (t - realT < 0.2 && vNow === realVeh && P.weapon === realWeapon) return R;
+    if (t - realT < 0.2 && vNow === realVeh && P.weapon === realWeapon)
+      return R;
     realT = t;
     realVeh = vNow;
     realWeapon = P.weapon;
@@ -415,7 +467,8 @@ export function createSense(game, G, law) {
       lastVehicle = v;
     }
     R.vehicle = v ? vehicleInfo(v) : null;
-    if (lastVehicle && (lastVehicle.disposed || lastVehicle.alive === false)) lastVehicle = null;
+    if (lastVehicle && (lastVehicle.disposed || lastVehicle.alive === false))
+      lastVehicle = null;
     lastVehicleInfo = lastVehicle
       ? v === lastVehicle
         ? R.vehicle
@@ -424,7 +477,11 @@ export function createSense(game, G, law) {
     R.lastVehicle = lastVehicleInfo;
     R.lastVehicleDist =
       lastVehicle && !v
-        ? tryCall('lvd', () => distXZ(lastVehicle.body.translation(), P.position), 1e9)
+        ? tryCall(
+            'lvd',
+            () => distXZ(lastVehicle.body.translation(), P.position),
+            1e9,
+          )
         : 0;
     R.companions =
       tryCall(
@@ -440,7 +497,12 @@ export function createSense(game, G, law) {
     return R;
   }
   const hiddenNow = () =>
-    !!(P.state.indoor || P.headUnderwater || P.hiding || game.interiors?.current);
+    !!(
+      P.state.indoor ||
+      P.headUnderwater ||
+      P.hiding ||
+      game.interiors?.current
+    );
 
   // ================================================================== observations
   // what an observer at `dist` with a clear view can make out right now -> evidence facts from `src`
@@ -474,7 +536,13 @@ export function createSense(game, G, law) {
             );
         }
         for (const id of R0.traces)
-          if (d < 20) ev.observe(src, 'traces', { id, label: traces.get(id)?.label || id }, k);
+          if (d < 20)
+            ev.observe(
+              src,
+              'traces',
+              { id, label: traces.get(id)?.label || id },
+              k,
+            );
       }
       if (R0.weaponVisible && d < 45)
         ev.observe(
@@ -495,7 +563,10 @@ export function createSense(game, G, law) {
         'companions',
         {
           n: R0.companions,
-          label: R0.companions > 1 ? `with ${R0.companions} others` : 'with one other person',
+          label:
+            R0.companions > 1
+              ? `with ${R0.companions} others`
+              : 'with one other person',
         },
         k,
       );
@@ -504,7 +575,13 @@ export function createSense(game, G, law) {
       ev.observe(
         src,
         'vehicle',
-        { uid: vi.uid, cls: vi.cls, color: vi.color, model: vi.model, label: vi.label },
+        {
+          uid: vi.uid,
+          cls: vi.cls,
+          color: vi.color,
+          model: vi.model,
+          label: vi.label,
+        },
         k,
       );
       if (vi.plate && !air) {
@@ -546,8 +623,11 @@ export function createSense(game, G, law) {
     const dx = still ? Math.sin(P.heading) : vel.x / sp,
       dz = still ? Math.cos(P.heading) : vel.z / sp;
     const street =
-      tryCall('street', () => G.city?.city?.streetNameAt?.(P.position.x, P.position.z), null) ||
-      null;
+      tryCall(
+        'street',
+        () => G.city?.city?.streetNameAt?.(P.position.x, P.position.z),
+        null,
+      ) || null;
     const v = P.state.inVehicle ? P.state.vehicle : null;
     return {
       compass: compassOf(dx, dz),
@@ -586,7 +666,8 @@ export function createSense(game, G, law) {
       ext: !!c.ext,
     };
     cams.set(id, cam);
-    if (cam.recorder && recorders.has(cam.recorder)) recorders.get(cam.recorder).cams.add(id);
+    if (cam.recorder && recorders.has(cam.recorder))
+      recorders.get(cam.recorder).cams.add(id);
     return cam;
   }
   function registerRecorder(r) {
@@ -613,7 +694,9 @@ export function createSense(game, G, law) {
     if (!rec || rec.destroyed) return false;
     rec.destroyed = true;
     tryCall('rec model', () => rec.model?.setDestroyed?.(true));
-    tryCall('fx', () => game.fx?.sparks?.(rec.pos.clone(), new THREE.Vector3(0, 1, 0)));
+    tryCall('fx', () =>
+      game.fx?.sparks?.(rec.pos.clone(), new THREE.Vector3(0, 1, 0)),
+    );
     sfx(game, 'glass', rec.pos, 0.7);
     let averted = 0;
     for (const cid of rec.cams) {
@@ -623,7 +706,9 @@ export function createSense(game, G, law) {
     }
     game.emit?.('evidence:recorderDestroyed', { id, name: rec.name, averted });
     law.notify?.(
-      averted ? `Recorder destroyed. The footage is gone.` : `Recorder destroyed.`,
+      averted
+        ? `Recorder destroyed. The footage is gone.`
+        : `Recorder destroyed.`,
       2600,
     );
     return true;
@@ -633,12 +718,15 @@ export function createSense(game, G, law) {
     if (!d) return;
     S.extCameras = true;
     const op = d.op || d.kind || d.type;
-    if (op === 'camera' || op === 'register') registerCamera({ ...d, ext: true });
+    if (op === 'camera' || op === 'register')
+      registerCamera({ ...d, ext: true });
     else if (op === 'recorder') registerRecorder({ ...d, ext: true });
     else if (op === 'destroy' || op === 'recorderDestroyed')
       destroyRecorder(d.recorderId || d.id, d.how);
     else if (op === 'record' || op === 'seen')
-      cameraSees(cams.get(d.id) || registerCamera({ ...d, ext: true }), null, { force: true });
+      cameraSees(cams.get(d.id) || registerCamera({ ...d, ext: true }), null, {
+        force: true,
+      });
     else if (op === 'unregister') {
       cams.delete(d.id);
       recorders.delete(d.id);
@@ -647,7 +735,13 @@ export function createSense(game, G, law) {
   // fallback store security for the legacy interiors: one camera over the counter and a recorder on the back counter
   const storeSec = new WeakMap();
   function ensureStoreSecurity(shop) {
-    if (!shop || S.extCameras || storeSec.has(shop) || !shop.counterPos || shop.type === 'club')
+    if (
+      !shop ||
+      S.extCameras ||
+      storeSec.has(shop) ||
+      !shop.counterPos ||
+      shop.type === 'club'
+    )
       return storeSec.get(shop) || null;
     const cp = shop.counterPos,
       key = shop.key || shop.name;
@@ -696,7 +790,11 @@ export function createSense(game, G, law) {
     let src = ev.source(id);
     if (!src || (src.state !== 'pending' && src.state !== 'live')) {
       const pull =
-        cam.uploads === 'remote' ? rand(6, 9) : cam.kind === 'traffic' ? 0 : rand(22, 32);
+        cam.uploads === 'remote'
+          ? rand(6, 9)
+          : cam.kind === 'traffic'
+            ? 0
+            : rand(22, 32);
       src = ev.addSource({
         id,
         type: cam.kind === 'traffic' ? 'alpr' : 'camera',
@@ -707,7 +805,8 @@ export function createSense(game, G, law) {
         pendingKind: 'footage',
         meta: { cam: cam.id },
       });
-      if (src.state === 'pending' && !(incident?.reported || o.reported)) ev.setHold(id, true); // nobody is looking for footage yet
+      if (src.state === 'pending' && !(incident?.reported || o.reported))
+        ev.setHold(id, true); // nobody is looking for footage yet
       if (incident) incident.cams.push(id);
     }
     observe(src, {
@@ -722,7 +821,11 @@ export function createSense(game, G, law) {
     const out = [];
     for (const [, c] of cams) {
       if (!c.alive || c.kind === 'traffic') continue;
-      if (distXZ(c.pos, pos) > c.range || Math.abs(c.pos.y - 2.5 - (y ?? pos.y ?? 0)) > 4) continue;
+      if (
+        distXZ(c.pos, pos) > c.range ||
+        Math.abs(c.pos.y - 2.5 - (y ?? pos.y ?? 0)) > 4
+      )
+        continue;
       out.push(c);
     }
     return out;
@@ -751,13 +854,16 @@ export function createSense(game, G, law) {
   const DCELL = 500,
     CAM_SPACING = 1300;
   const nodeEdges = (n, edges) =>
-    (n.edges || []).map((k) => (typeof k === 'number' ? edges[k] : k)).filter(Boolean);
+    (n.edges || [])
+      .map((k) => (typeof k === 'number' ? edges[k] : k))
+      .filter(Boolean);
   function densityAt(x, z) {
     const cx = Math.floor(x / DCELL),
       cz = Math.floor(z / DCELL);
     let d = 0;
     for (let i = -1; i <= 1; i++)
-      for (let j = -1; j <= 1; j++) d += TC.dens.get(cx + i + ',' + (cz + j)) || 0;
+      for (let j = -1; j <= 1; j++)
+        d += TC.dens.get(cx + i + ',' + (cz + j)) || 0;
     return d;
   }
   function trafficCamBuildStep(budget = 1500) {
@@ -786,7 +892,10 @@ export function createSense(game, G, law) {
           vals.push(densityAt((a + 0.5) * DCELL, (b + 0.5) * DCELL));
         }
         vals.sort((a, b) => a - b);
-        TC.densMin = Math.max(40, vals[Math.floor(vals.length * 0.75)] || Infinity);
+        TC.densMin = Math.max(
+          40,
+          vals[Math.floor(vals.length * 0.75)] || Infinity,
+        );
         TC.pass = 1;
         TC.cursor = 0;
       }
@@ -823,7 +932,8 @@ export function createSense(game, G, law) {
       if (name.length < 2) continue; // two different named roads actually cross here
       if (densityAt(n.x, n.z) < TC.densMin) continue; // dense urban core only: no cameras in suburbs, rural areas or the Keys
       if (hash(n.id | 0) % 100 > 45) continue; // not every qualifying crossing has one
-      if (TC.list.some((c) => Math.hypot(c.x - n.x, c.z - n.z) < CAM_SPACING)) continue;
+      if (TC.list.some((c) => Math.hypot(c.x - n.x, c.z - n.z) < CAM_SPACING))
+        continue;
       const cx = Math.floor(n.x / TC.cell),
         cz = Math.floor(n.z / TC.cell),
         key = cx + ',' + cz;
@@ -861,7 +971,9 @@ export function createSense(game, G, law) {
     if (end >= nodes.length) {
       TC.built = true;
       game.trafficCams = TC.list;
-      console.info(`[traffic cams] ${TC.list.length} placed (density >= ${TC.densMin})`);
+      console.info(
+        `[traffic cams] ${TC.list.length} placed (density >= ${TC.densMin})`,
+      );
     }
   }
   const _tcOut = [];
@@ -916,7 +1028,8 @@ export function createSense(game, G, law) {
       const kmh = v.speedKmh || 0,
         wanted = core.S.level > 0;
       const over = kmh - (c.limit + 22);
-      const red = c.signal && !!tryCall('signal', () => ranRed(v, c, kmh), false);
+      const red =
+        c.signal && !!tryCall('signal', () => ranRed(v, c, kmh), false);
       if ((over > 0 || red) && c.cd <= 0) {
         c.cd = 40;
         flash(c);
@@ -942,7 +1055,10 @@ export function createSense(game, G, law) {
         core.escalate(0.5, 'camera');
         if (!core.S.seen) core.sighting(pp, { by: 'camera', radiusK: 0.45 });
         law.radio?.say('camera', { name: c.name });
-        game.emit?.('evidence:cameraHit', { camera: c.name, pos: { x: c.x, z: c.z } });
+        game.emit?.('evidence:cameraHit', {
+          camera: c.name,
+          pos: { x: c.x, z: c.z },
+        });
       }
     }
   }
@@ -997,7 +1113,9 @@ export function createSense(game, G, law) {
     const owned = isOwned(v),
       vi = vehicleInfo(v);
     const amount =
-      type === 'red_light' ? 160 : Math.round((90 + Math.max(0, kmh - c.limit - 22) * 6) / 5) * 5;
+      type === 'red_light'
+        ? 160
+        : Math.round((90 + Math.max(0, kmh - c.limit - 22) * 6) / 5) * 5;
     const tk = {
       id: 'T' + (S.tickets.length + 1001),
       type,
@@ -1072,7 +1190,12 @@ export function createSense(game, G, law) {
       bd = 1e9;
     for (const inc of S.incidents) {
       if (!inc.byPlayer || t - inc.t > CALL_MATCH_T) continue;
-      if (what === 'crash' && inc.type !== 'hit_pedestrian' && inc.type !== 'murder') continue; // a crash is only a crime if someone got hurt
+      if (
+        what === 'crash' &&
+        inc.type !== 'hit_pedestrian' &&
+        inc.type !== 'murder'
+      )
+        continue; // a crash is only a crime if someone got hurt
       const dd = distXZ(inc.pos, pos);
       if (dd < CALL_MATCH_R && dd < bd) {
         bd = dd;
@@ -1085,7 +1208,11 @@ export function createSense(game, G, law) {
     if (!d) return;
     const pos = d.where || d.position || P.position,
       id =
-        'witness:' + (d.id ?? d.witnessId ?? d.ped?.id ?? Math.random().toString(36).slice(2, 8));
+        'witness:' +
+        (d.id ??
+          d.witnessId ??
+          d.ped?.id ??
+          Math.random().toString(36).slice(2, 8));
     const what = String(d.what || d.type || '');
     const inc = playerIncidentNear(pos, what);
     if (!inc) {
@@ -1110,11 +1237,18 @@ export function createSense(game, G, law) {
     });
     const desc = d.description;
     if (desc && typeof desc === 'object') {
-      const o = normalizeOutfit(desc.outfit || desc.garments || desc) || { garments: {} };
+      const o = normalizeOutfit(desc.outfit || desc.garments || desc) || {
+        garments: {},
+      };
       for (const slot of Object.keys(o.garments))
         ev.observe(src, 'outfit.' + slot, o.garments[slot], 1);
       if (desc.face)
-        ev.observe(src, 'face', { label: 'face' }, typeof desc.face === 'number' ? desc.face : 0.8);
+        ev.observe(
+          src,
+          'face',
+          { label: 'face' },
+          typeof desc.face === 'number' ? desc.face : 0.8,
+        );
       if (desc.weapon)
         ev.observe(
           src,
@@ -1131,7 +1265,12 @@ export function createSense(game, G, law) {
         const k = desc;
         const save = P.state.inVehicle;
         if (save || lastVehicleInfo)
-          observe(src, { dist: desc.plate ? 6 : 14, kind: 'witness', k: 0.9, direction: false });
+          observe(src, {
+            dist: desc.plate ? 6 : 14,
+            kind: 'witness',
+            k: 0.9,
+            direction: false,
+          });
         void k;
       }
       if (desc.direction) observeDirection(src, 0.9);
@@ -1187,10 +1326,18 @@ export function createSense(game, G, law) {
         !ped.pos
       )
         continue;
-      if (S.witnesses.some((w) => w.ped === ped && w.state !== 'done')) continue;
+      if (S.witnesses.some((w) => w.ped === ped && w.state !== 'done'))
+        continue;
       const d = distXZ(ped.pos, pos);
       if (d > 32) continue;
-      if (!hasLOS(game, new THREE.Vector3(ped.pos.x, ped.pos.y + 1.6, ped.pos.z), tgt)) continue;
+      if (
+        !hasLOS(
+          game,
+          new THREE.Vector3(ped.pos.x, ped.pos.y + 1.6, ped.pos.z),
+          tgt,
+        )
+      )
+        continue;
       out.push({ ped, d });
     }
     out.sort((a, b) => a.d - b.d);
@@ -1200,11 +1347,13 @@ export function createSense(game, G, law) {
   function addWitness(inc, who, o = {}) {
     const ped = who.ped || null,
       seed = strHash(String(ped?.id ?? o.name ?? inc.id));
-    const reliability = o.reliability ?? clamp(0.35 + ((seed % 100) / 100) * 0.6, 0.3, 0.95);
+    const reliability =
+      o.reliability ?? clamp(0.35 + ((seed % 100) / 100) * 0.6, 0.3, 0.95);
     const courage = ((seed >>> 8) % 100) / 100,
       greed = ((seed >>> 16) % 100) / 100;
     const hasPhone =
-      o.hasPhone ?? (ped ? ped.char?.hasPhone !== false && (seed >>> 4) % 10 > 1 : true);
+      o.hasPhone ??
+      (ped ? ped.char?.hasPhone !== false && (seed >>> 4) % 10 > 1 : true);
     const callT = o.callT ?? (hasPhone ? rand(5, 8) : rand(13, 20)); // no phone: they have to run and find one
     const name = o.name || (ped ? pedName(ped) : 'A witness');
     const id = 'witness:' + (ped?.id ?? seed) + ':' + inc.id;
@@ -1242,13 +1391,19 @@ export function createSense(game, G, law) {
       },
     });
     // what they noticed, captured now (a witness reports what they saw at the time)
-    observe(w.src, { dist: w.d, kind: 'witness', k: reliability, direction: false });
+    observe(w.src, {
+      dist: w.d,
+      kind: 'witness',
+      k: reliability,
+      direction: false,
+    });
     tryCall('wit marker', () => {
       w.marker = buildWitnessMarker(THREE);
       game.scene.add(w.marker.sprite);
     });
     // they run from the scene first (a few seconds, braver people less), then stop and dial; no phone: they keep running to find one
-    w.runT = hasPhone && !o.clerk ? clamp(callT * (0.55 - courage * 0.3), 1.2, 4) : 0;
+    w.runT =
+      hasPhone && !o.clerk ? clamp(callT * (0.55 - courage * 0.3), 1.2, 4) : 0;
     if (ped) {
       ped.state = 'flee';
       ped.stateT = callT + 1;
@@ -1278,10 +1433,12 @@ export function createSense(game, G, law) {
     }
   }
   let witnessHelp = null;
+  let witnessAt = null; // world prompt anchor: the witness's shoulders
   function witnessTick(dt) {
     const pp = P.position,
       t = now();
     witnessHelp = null;
+    witnessAt = null;
     for (let i = S.witnesses.length - 1; i >= 0; i--) {
       const w = S.witnesses[i],
         ped = w.ped,
@@ -1295,7 +1452,13 @@ export function createSense(game, G, law) {
         // an intimidated witness with nerve calls once you are gone
         if (w.recallT > 0) {
           w.recallT -= dt;
-          if (w.recallT <= 0 && ped && !ped.dead && ped.active !== false && distXZ(wp, pp) > 35) {
+          if (
+            w.recallT <= 0 &&
+            ped &&
+            !ped.dead &&
+            ped.active !== false &&
+            distXZ(wp, pp) > 35
+          ) {
             const nw = addWitness(
               w.inc,
               { ped, d: w.d },
@@ -1339,14 +1502,18 @@ export function createSense(game, G, law) {
           w.lastSeen = directionNow();
       }
       // intimidation: hold a gun on them
-      const gun = !!game.weapons?.isGun?.(P.weapon) || P.weapon === 'bat' || P.weapon === 'knife';
+      const gun =
+        !!game.weapons?.isGun?.(P.weapon) ||
+        P.weapon === 'bat' ||
+        P.weapon === 'knife';
       if (wp && gun && !P.state.inVehicle && d < (P.aiming ? 16 : 3.2)) {
         const yaw = game.cameraYaw ?? 0,
           ax = -Math.sin(yaw),
           az = -Math.cos(yaw),
           dx = (wp.x - pp.x) / (d || 1),
           dz = (wp.z - pp.z) / (d || 1);
-        if ((P.aiming && ax * dx + az * dz > 0.965) || (!P.aiming && d < 3.2)) w.aimT += dt;
+        if ((P.aiming && ax * dx + az * dz > 0.965) || (!P.aiming && d < 3.2))
+          w.aimT += dt;
         else w.aimT = Math.max(0, w.aimT - dt * 2);
         if (w.aimT > (w.clerk ? 0.9 : 0.5) + w.courage * 0.5) {
           dropWitness(w, 'intimidated');
@@ -1366,9 +1533,13 @@ export function createSense(game, G, law) {
       // bribe: stand next to them
       if (wp && d < 2.4 && !P.state.inVehicle && !gun) {
         witnessHelp = `Press <b>B</b> to pay ${w.name} $${w.bribe} to hang up`;
+        witnessAt = { x: wp.x, y: (wp.y ?? P.position.y - 1) + 1.5, z: wp.z };
         if (game.input?.pressed?.('KeyB')) {
           if (w.reliability > 0.86 && w.greed < 0.5) {
-            law.notify?.(`${w.name}: "Keep your money. I saw what you did."`, 2600);
+            law.notify?.(
+              `${w.name}: "Keep your money. I saw what you did."`,
+              2600,
+            );
             src.eta = Math.min(src.eta, 1.5);
             w.bribe = 0;
           } else if (law.money.pay(w.bribe, 'bribe')) {
@@ -1399,7 +1570,11 @@ export function createSense(game, G, law) {
         }
       }
       if (w.marker && wp) {
-        w.marker.sprite.position.set(wp.x, wp.y + 2.3 + Math.sin(t * 5) * 0.04, wp.z);
+        w.marker.sprite.position.set(
+          wp.x,
+          wp.y + 2.3 + Math.sin(t * 5) * 0.04,
+          wp.z,
+        );
         w.marker.set(
           1 - src.eta / Math.max(0.1, src.total),
           w.hasPhone && !(w.runT > 0) ? 'call' : 'run',
@@ -1473,7 +1648,11 @@ export function createSense(game, G, law) {
       ? new THREE.Vector3(d.position.x, d.position.y || 0, d.position.z)
       : P.position.clone();
     const victim = d.victim || null;
-    if (victim && victim._gpCriminal && (type === 'assault' || type === 'murder')) {
+    if (
+      victim &&
+      victim._gpCriminal &&
+      (type === 'assault' || type === 'murder')
+    ) {
       victim._gpHitByPlayer = true;
       return null;
     } // stopping a criminal is not a crime
@@ -1487,7 +1666,11 @@ export function createSense(game, G, law) {
       const h = lastCarHit,
         fresh = h && now() - h.t < 0.25;
       const down =
-        fresh && (h.ped?.dead || h.ped?.rag || h.ped?.state === 'down' || h.ped?.state === 'dead');
+        fresh &&
+        (h.ped?.dead ||
+          h.ped?.rag ||
+          h.ped?.state === 'down' ||
+          h.ped?.state === 'dead');
       if (fresh && h.damage < 30 && !down) {
         S.stats.bumps = (S.stats.bumps || 0) + 1;
         return null;
@@ -1529,7 +1712,11 @@ export function createSense(game, G, law) {
         reliability: 1,
       });
       if (nearPlayer && (law.police?.anySees?.() || copVictim))
-        observe(src, { dist: law.police?.nearestDist?.() ?? 15, kind: 'officer', k: 1 });
+        observe(src, {
+          dist: law.police?.nearestDist?.() ?? 15,
+          kind: 'officer',
+          k: 1,
+        });
       incidentReported(inc, 'officer', src);
       return { inc, seenBy };
     }
@@ -1559,7 +1746,10 @@ export function createSense(game, G, law) {
         !inc.wits.some((w) => w.clerk)
       ) {
         const c = shop.clerk,
-          cw = c && shop.toWorld ? tryCall('clerk pos', () => shop.toWorld(c.x, c.z), null) : null;
+          cw =
+            c && shop.toWorld
+              ? tryCall('clerk pos', () => shop.toWorld(c.x, c.z), null)
+              : null;
         const clerkName = c?.persona?.name
           ? `${c.persona.name}, clerk at ${shop.name}`
           : `The clerk at ${shop.name}`;
@@ -1568,7 +1758,11 @@ export function createSense(game, G, law) {
           {
             ped: null,
             pos: cw
-              ? new THREE.Vector3(cw.x, shop.counterPos?.y || P.position.y, cw.z)
+              ? new THREE.Vector3(
+                  cw.x,
+                  shop.counterPos?.y || P.position.y,
+                  cw.z,
+                )
               : shop.counterPos,
             d: 3,
           },
@@ -1592,7 +1786,11 @@ export function createSense(game, G, law) {
         !inc.wits.some((w) => w.ped === lastCarHit.ped)
       ) {
         // the person you hit is the first witness: once back on their feet they call it in
-        addWitness(inc, { ped: lastCarHit.ped, d: 3 }, { callT: rand(8, 12), reliability: 0.7 });
+        addWitness(
+          inc,
+          { ped: lastCarHit.ped, d: 3 },
+          { callT: rand(8, 12), reliability: 0.7 },
+        );
         seenBy.witnesses++;
       } else if (
         d.witnessed === true &&
@@ -1610,14 +1808,18 @@ export function createSense(game, G, law) {
         seenBy.witnesses++;
       }
       if (!S.extWitness) {
-        const room = Math.max(0, 3 - inc.wits.filter((w) => w.state !== 'done').length);
+        const room = Math.max(
+          0,
+          3 - inc.wits.filter((w) => w.state !== 'done').length,
+        );
         for (const c of findWitnesses(pos, victim, room)) {
           addWitness(inc, c);
           seenBy.witnesses++;
         }
       }
     }
-    if (!seenBy.witnesses && !seenBy.alarm && !inc.wits.length) finishSilent(inc, seenBy);
+    if (!seenBy.witnesses && !seenBy.alarm && !inc.wits.length)
+      finishSilent(inc, seenBy);
     else if (seenBy.witnesses)
       law.notify?.(
         seenBy.witnesses > 1
@@ -1637,6 +1839,7 @@ export function createSense(game, G, law) {
 
   // ================================================================== recorder interaction (shoot it, hit it, or press X next to it)
   let recHelp = null;
+  let recAt = null; // world prompt anchor: the recorder box
   const _ro = new THREE.Vector3(),
     _rd = new THREE.Vector3();
   game.on?.('shot', (d) => {
@@ -1653,19 +1856,28 @@ export function createSense(game, G, law) {
   game.on?.('punch', (d) => {
     const p = d?.position || P.position;
     for (const [id, r] of recorders)
-      if (!r.destroyed && distXZ(r.pos, p) < 1.5 && Math.abs(r.pos.y - (p.y + 1)) < 1.6)
+      if (
+        !r.destroyed &&
+        distXZ(r.pos, p) < 1.5 &&
+        Math.abs(r.pos.y - (p.y + 1)) < 1.6
+      )
         destroyRecorder(id, 'smashed');
   });
   function recorderTick() {
     recHelp = null;
+    recAt = null;
     const shop = game.interiors?.current;
     if (shop) ensureStoreSecurity(shop);
     if (P.state.inVehicle) return;
     for (const [id, r] of recorders) {
       r.model?.update?.(game.clock.dt, now());
       if (r.destroyed) continue;
-      if (distXZ(r.pos, P.position) < 1.7 && Math.abs(r.pos.y - (P.position.y + 1)) < 1.8) {
+      if (
+        distXZ(r.pos, P.position) < 1.7 &&
+        Math.abs(r.pos.y - (P.position.y + 1)) < 1.8
+      ) {
         recHelp = 'Press <b>X</b> to smash the camera recorder';
+        recAt = { x: r.pos.x, y: r.pos.y + 0.2, z: r.pos.z };
         if (game.input?.pressed?.('KeyX')) destroyRecorder(id, 'smashed');
       }
     }
@@ -1698,6 +1910,7 @@ export function createSense(game, G, law) {
       }
   }
   const help = () => witnessHelp || recHelp;
+  const helpAt = () => (witnessHelp ? witnessAt : recHelp ? recAt : null);
 
   return {
     S,
@@ -1735,6 +1948,7 @@ export function createSense(game, G, law) {
     findWitnesses,
     tick,
     help,
+    helpAt,
     payTicket,
     issueTicket,
     get tickets() {

@@ -54,7 +54,12 @@ function installNet() {
     window.fetch = function (input, init) {
       const p = of.call(this, input, init);
       try {
-        track(kindOf(typeof input === 'string' ? input : input?.url || String(input)), p);
+        track(
+          kindOf(
+            typeof input === 'string' ? input : input?.url || String(input),
+          ),
+          p,
+        );
       } catch (e) {
         /* counting only */
       }
@@ -64,7 +69,10 @@ function installNet() {
     /* no fetch counting */
   }
   try {
-    const d = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+    const d = Object.getOwnPropertyDescriptor(
+      HTMLImageElement.prototype,
+      'src',
+    );
     if (d?.set) {
       Object.defineProperty(HTMLImageElement.prototype, 'src', {
         configurable: true,
@@ -72,7 +80,9 @@ function installNet() {
         set(v) {
           try {
             const k =
-              typeof v === 'string' && !v.startsWith('data:') && !v.startsWith('blob:')
+              typeof v === 'string' &&
+              !v.startsWith('data:') &&
+              !v.startsWith('blob:')
                 ? kindOf(v)
                 : null;
             if (k)
@@ -103,7 +113,10 @@ function installNet() {
         NET.bytes += b;
         NET.wire += e.transferSize || 0;
         if (!NET.t0 || e.startTime < NET.t0) NET.t0 = Math.max(1, e.startTime);
-        NET.tLast = Math.max(NET.tLast, e.responseEnd || e.startTime + e.duration);
+        NET.tLast = Math.max(
+          NET.tLast,
+          e.responseEnd || e.startTime + e.duration,
+        );
       }
     }).observe({ type: 'resource', buffered: true });
   } catch (e) {
@@ -131,8 +144,11 @@ function loadBytes() {
     /* */
   }
   try {
-    if (typeof fetch === 'undefined' || /[?&]lpnet=0\b/.test(location.search)) return;
-    fetch(new URL('boot-bytes.json', document.baseURI).href, { cache: 'no-cache' })
+    if (typeof fetch === 'undefined' || /[?&]lpnet=0\b/.test(location.search))
+      return;
+    fetch(new URL('boot-bytes.json', document.baseURI).href, {
+      cache: 'no-cache',
+    })
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j?.phases) return;
@@ -164,7 +180,8 @@ function loadWeights() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (s && typeof s === 'object')
-      for (const [k, v] of Object.entries(s)) if (Number.isFinite(v) && v >= 0) w[k] = v;
+      for (const [k, v] of Object.entries(s))
+        if (Number.isFinite(v) && v >= 0) w[k] = v;
   } catch (e) {
     /* defaults */
   }
@@ -263,7 +280,8 @@ export function createLoadProgress() {
       s2 += wOf(k);
       seen.add(k);
     }
-    if (NETON) for (const k of Object.keys(BYTES.phases)) if (!seen.has(k)) s2 += wOf(k);
+    if (NETON)
+      for (const k of Object.keys(BYTES.phases)) if (!seen.has(k)) s2 += wOf(k);
     return Math.max(s2, st.doneW + (st.cur ? wOf(st.cur.name) : 0) + 1);
   };
 
@@ -336,7 +354,9 @@ export function createLoadProgress() {
         got = NET.bytes - st.curB0;
       // the download is the first part of the phase: bytes fill the phase up to its download share, time does the rest
       const fBytes =
-        pb > 65536 ? Math.min(0.97, got / pb) * (dlOf(st.cur.name) / Math.max(1, curW)) : 0;
+        pb > 65536
+          ? Math.min(0.97, got / pb) * (dlOf(st.cur.name) / Math.max(1, curW))
+          : 0;
       const net = netInPhase();
       if (st.probe) {
         try {
@@ -369,7 +389,11 @@ export function createLoadProgress() {
       const prev = JSON.parse(localStorage.getItem(KEY) || 'null') || {};
       const next = {};
       for (const [k, d] of Object.entries(st.durations)) {
-        const p = Number.isFinite(prev[k]) ? prev[k] : Number.isFinite(W[k]) ? W[k] : UNKNOWN_MS;
+        const p = Number.isFinite(prev[k])
+          ? prev[k]
+          : Number.isFinite(W[k])
+            ? W[k]
+            : UNKNOWN_MS;
         next[k] = Math.round(p + 0.35 * (d - p));
       }
       localStorage.setItem(KEY, JSON.stringify(next));
@@ -377,10 +401,14 @@ export function createLoadProgress() {
       /* private mode: defaults next time */
     }
     try {
-      if (NET.wire > 2e6) localStorage.setItem(KEY_BW, String(Math.round(bw()))); // only a real download says anything about the line
+      if (NET.wire > 2e6)
+        localStorage.setItem(KEY_BW, String(Math.round(bw()))); // only a real download says anything about the line
       const tot = Object.values(st.phaseBytes).reduce((a, b) => a + b, 0);
       if (tot > 1e6)
-        localStorage.setItem(KEY_BYTES, JSON.stringify({ total: tot, phases: st.phaseBytes }));
+        localStorage.setItem(
+          KEY_BYTES,
+          JSON.stringify({ total: tot, phases: st.phaseBytes }),
+        );
     } catch (e) {
       /* */
     }
@@ -422,7 +450,12 @@ export function createLoadProgress() {
       const v = value();
       const last = st.samples[st.samples.length - 1];
       const lab = st.label || '';
-      if (!last || v - last[1] >= 0.2 || lab !== last[2] || now() - last[0] > 1000)
+      if (
+        !last ||
+        v - last[1] >= 0.2 ||
+        lab !== last[2] ||
+        now() - last[0] > 1000
+      )
         st.samples.push([Math.round(now()), +v.toFixed(2), lab]);
       return v;
     },

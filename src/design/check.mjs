@@ -127,28 +127,38 @@ for (const b of brands) {
   ids.add(b.id);
   if (!CATEGORIES[b.category]) fail.push(`${b.id}: bad category ${b.category}`);
   for (const w of BANNED)
-    if (new RegExp('(^|[^a-z])' + w.replace(/[-/]/g, '.') + '([^a-z]|$)').test(n))
+    if (
+      new RegExp('(^|[^a-z])' + w.replace(/[-/]/g, '.') + '([^a-z]|$)').test(n)
+    )
       fail.push(`${b.id}: banned name "${w}"`);
   for (const w of REAL)
     if (new RegExp('(^|[^a-z])' + w + '([^a-z]|$)').test(n))
       fail.push(`${b.id}: real brand word "${w}"`);
   if (
     !b.logo ||
-    (!b.logo.word && typeof b.logo.mark !== 'function' && typeof b.logo.draw !== 'function')
+    (!b.logo.word &&
+      typeof b.logo.mark !== 'function' &&
+      typeof b.logo.draw !== 'function')
   )
     fail.push(`${b.id}: no logo`);
   if (b.logo.markSpec && !MARKS[b.logo.markSpec[0]])
     fail.push(`${b.id}: unknown mark ${b.logo.markSpec[0]}`);
   if (!b.tagline || !b.story) fail.push(`${b.id}: missing tagline or story`);
 }
-const src = fs.readFileSync(new URL('./products/index.js', import.meta.url), 'utf8');
-const builders = new Set([...src.matchAll(/^\s{2}([a-z]+)\(THREE, p/gm)].map((m) => m[1]));
+const src = fs.readFileSync(
+  new URL('./products/index.js', import.meta.url),
+  'utf8',
+);
+const builders = new Set(
+  [...src.matchAll(/^\s{2}([a-z]+)\(THREE, p/gm)].map((m) => m[1]),
+);
 const pids = new Set();
 for (const p of CATALOG) {
   if (pids.has(p.id)) fail.push(`duplicate product id: ${p.id}`);
   pids.add(p.id);
   if (!ids.has(p.brand)) fail.push(`${p.id}: unknown brand ${p.brand}`);
-  if (!builders.has(p.model)) fail.push(`${p.id}: no model builder "${p.model}"`);
+  if (!builders.has(p.model))
+    fail.push(`${p.id}: no model builder "${p.model}"`);
   if (!(p.price > 0)) fail.push(`${p.id}: no price`);
   if (p.category === 'food' && !(p.nutrition && p.nutrition.kcal))
     fail.push(`${p.id}: food without calories`);

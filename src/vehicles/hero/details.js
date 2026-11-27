@@ -53,7 +53,10 @@ export function buildDetails(def, pk, hm, M, mats, lights, seed = 1) {
     for (let i = 0; i < n; i++) {
       const [x, z] = lerp2(a, e, (i + 0.5) / n),
         y = hm.top(x, z) - 0.034;
-      add('housing2', cyl(0.031, 0.036, 0.06, 20, 'z'), { p: [x, y, z - 0.012], r: [-0.3, 0, 0] });
+      add('housing2', cyl(0.031, 0.036, 0.06, 20, 'z'), {
+        p: [x, y, z - 0.012],
+        r: [-0.3, 0, 0],
+      });
       add(
         'chrome',
         lathe(
@@ -71,9 +74,15 @@ export function buildDetails(def, pk, hm, M, mats, lights, seed = 1) {
       );
       lit(
         'lens',
-        new THREE.SphereGeometry(0.0225, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(
+        new THREE.SphereGeometry(
+          0.0225,
+          16,
+          10,
+          0,
+          Math.PI * 2,
+          0,
           Math.PI / 2,
-        ),
+        ).rotateX(Math.PI / 2),
         { p: [x, y + 0.005, z + 0.012], r: [-0.3, 0, 0] },
       );
       lit('head', new THREE.CircleGeometry(0.012, 12), {
@@ -92,7 +101,13 @@ export function buildDetails(def, pk, hm, M, mats, lights, seed = 1) {
         if (y === y) pts.push({ p: [x, y - 0.016, z] });
       }
       if (pts.length < 2) continue;
-      lit('drl', sweep(pts, sect.rrect(0.012, 0.007, 0.003, 2), { up: [0, 1, 0], caps: true }));
+      lit(
+        'drl',
+        sweep(pts, sect.rrect(0.012, 0.007, 0.003, 2), {
+          up: [0, 1, 0],
+          caps: true,
+        }),
+      );
     }
     if (d.head.blink) {
       const [x, z] = d.head.blink;
@@ -119,7 +134,13 @@ export function buildDetails(def, pk, hm, M, mats, lights, seed = 1) {
         y = ym + (i / 12) * (d.tail.rise || 0.012);
       bar.push({ p: [x, y + 0.006, zAt(x, y)] });
     }
-    lit('tail', sweep(bar, sect.rrect(0.006, 0.008, 0.002, 2), { up: [0, 1, 0], caps: true }));
+    lit(
+      'tail',
+      sweep(bar, sect.rrect(0.006, 0.008, 0.002, 2), {
+        up: [0, 1, 0],
+        caps: true,
+      }),
+    );
     const nCell = d.tail.cells || 9;
     for (let i = 0; i < nCell; i++) {
       const x = x0 + 0.03 + (x1 - x0 - 0.13) * (i / (nCell - 1)),
@@ -136,7 +157,13 @@ export function buildDetails(def, pk, hm, M, mats, lights, seed = 1) {
       lit(
         k,
         rbox(0.05, 0.016, 0.01, 0.003),
-        { p: [sgn * (x1 - 0.03), ym - 0.006 + (d.tail.rise || 0.012), zAt(x1 - 0.03, ym) + 0.004] },
+        {
+          p: [
+            sgn * (x1 - 0.03),
+            ym - 0.006 + (d.tail.rise || 0.012),
+            zAt(x1 - 0.03, ym) + 0.004,
+          ],
+        },
         false,
       );
     lit('reverse', rbox(0.05, 0.012, 0.008, 0.003), {
@@ -146,7 +173,9 @@ export function buildDetails(def, pk, hm, M, mats, lights, seed = 1) {
   // ---- side markers
   if (d.marker) {
     const [z, y] = d.marker;
-    lit('amber', rbox(0.006, 0.014, 0.09, 0.003), { p: [hm.side(z, y) + 0.0015, y, z] });
+    lit('amber', rbox(0.006, 0.014, 0.09, 0.003), {
+      p: [hm.side(z, y) + 0.0015, y, z],
+    });
   }
   // ---- exhaust tips: double-wall, burnt titanium, dark bore
   for (const e of d.exhaust || []) {
@@ -243,7 +272,9 @@ export function buildDetails(def, pk, hm, M, mats, lights, seed = 1) {
       uvBox(
         new THREE.ShapeGeometry(
           new THREE.Shape(
-            sect.superellipse(0.09, 0.05, 2.8, 20).map((p) => new THREE.Vector2(p[0], p[1])),
+            sect
+              .superellipse(0.09, 0.05, 2.8, 20)
+              .map((p) => new THREE.Vector2(p[0], p[1])),
           ),
         ).rotateY(Math.PI),
       ),
@@ -274,7 +305,9 @@ export function buildDetails(def, pk, hm, M, mats, lights, seed = 1) {
     const [z, y] = d.handle,
       x = hm.side(z, y);
     add('shadowD', rbox(0.004, 0.022, 0.13, 0.002), { p: [x + 0.0005, y, z] });
-    add('paintD', rbox(0.007, 0.012, 0.11, 0.003), { p: [x + 0.002, y + 0.004, z] });
+    add('paintD', rbox(0.007, 0.012, 0.11, 0.003), {
+      p: [x + 0.002, y + 0.004, z],
+    });
   }
   const out = b.merged();
   const mm = {
@@ -321,16 +354,33 @@ export function buildDetails(def, pk, hm, M, mats, lights, seed = 1) {
   }
   if (d.badgeR) {
     const [y, s] = d.badgeR;
-    decal(emblemTex(pk.brand), s, s, [0, y, hm.rear(0, y) - 0.003], [0, Math.PI, 0]);
+    decal(
+      emblemTex(pk.brand),
+      s,
+      s,
+      [0, y, hm.rear(0, y) - 0.003],
+      [0, Math.PI, 0],
+    );
   }
   if (d.wordR) {
     const [y, h, x = 0] = d.wordR,
       wt = wordTex(pk.badge);
-    decal(wt.tex, h * wt.aspect, h, [x, y, hm.rear(Math.abs(x), y) - 0.003], [0, Math.PI, 0]);
+    decal(
+      wt.tex,
+      h * wt.aspect,
+      h,
+      [x, y, hm.rear(Math.abs(x), y) - 0.003],
+      [0, Math.PI, 0],
+    );
   }
   if (d.wordSide) {
     const [z, y, h] = d.wordSide,
-      wt = wordTex(pk.brand.toUpperCase(), null, '700 80px Arial, sans-serif', 16);
+      wt = wordTex(
+        pk.brand.toUpperCase(),
+        null,
+        '700 80px Arial, sans-serif',
+        16,
+      );
     for (const s of [1, -1])
       decal(
         wt.tex,
@@ -352,7 +402,11 @@ export function buildDetails(def, pk, hm, M, mats, lights, seed = 1) {
     g.add(pm);
     const face = new THREE.Mesh(
       new THREE.PlaneGeometry(0.3, 0.15),
-      new THREE.MeshStandardMaterial({ map: pt.tex, roughness: 0.4, metalness: 0.2 }),
+      new THREE.MeshStandardMaterial({
+        map: pt.tex,
+        roughness: 0.4,
+        metalness: 0.2,
+      }),
     );
     face.position.set(0, y, z);
     face.rotation.y = Math.PI;
@@ -371,7 +425,9 @@ export function buildCabin(pk, M) {
   const lea = 'lea',
     alc = 'alc';
   // floor tub, sills, tunnel, bulkhead, dash
-  b.add('carpet', rbox(c.sillX * 2, 0.02, 1.7, 0.005), { p: [0, c.floorY - 0.01, 0.2] });
+  b.add('carpet', rbox(c.sillX * 2, 0.02, 1.7, 0.005), {
+    p: [0, c.floorY - 0.01, 0.2],
+  });
   b.add(
     'carbonI',
     rbox(c.doorInnerX - c.sillX + 0.06, c.sillTopY - c.floorY, 1.3, 0.03),
@@ -384,7 +440,9 @@ export function buildCabin(pk, M) {
   b.add('piano', rbox(c.tunnelHalfW * 1.5, 0.012, 0.42, 0.005), {
     p: [0, c.tunnelTopY + 0.004, 0.16],
   });
-  b.add('aluI', cyl(0.028, 0.03, 0.018, 20, 'y'), { p: [0, c.tunnelTopY + 0.018, 0.02] });
+  b.add('aluI', cyl(0.028, 0.03, 0.018, 20, 'y'), {
+    p: [0, c.tunnelTopY + 0.018, 0.02],
+  });
   const bz = c.bulkheadZ || [c.rearSeatBackZ, c.rearSeatBackZ - 0.1],
     by = c.bulkheadY || [c.floorY, c.roofInnerY - 0.1];
   b.add(alc, rbox(c.doorInnerX * 2, by[1] - c.floorY, 0.06, 0.02), {
@@ -408,7 +466,9 @@ export function buildCabin(pk, M) {
     p: [0, c.dashTopY - 0.2, c.dashFaceZ + 0.07],
   });
   const s = pk.steering;
-  b.add(alc, rbox(0.34, 0.09, 0.2, 0.035), { p: [s.x, c.dashTopY + 0.005, c.dashFaceZ + 0.12] }); // binnacle hood
+  b.add(alc, rbox(0.34, 0.09, 0.2, 0.035), {
+    p: [s.x, c.dashTopY + 0.005, c.dashFaceZ + 0.12],
+  }); // binnacle hood
   b.add('screenI', rbox(0.26, 0.085, 0.008, 0.003), {
     p: [s.x, c.dashTopY - 0.045, c.dashFaceZ + 0.045],
     r: [-0.25, 0, 0],
@@ -425,7 +485,13 @@ export function buildCabin(pk, M) {
   b.add(
     lea,
     rbox(0.05, (c.beltY[0] + c.beltY[1]) / 2 - c.sillTopY - 0.02, 1.15, 0.02),
-    { p: [c.doorInnerX + 0.03, ((c.beltY[0] + c.beltY[1]) / 2 + c.sillTopY) / 2, 0.12] },
+    {
+      p: [
+        c.doorInnerX + 0.03,
+        ((c.beltY[0] + c.beltY[1]) / 2 + c.sillTopY) / 2,
+        0.12,
+      ],
+    },
     true,
   );
   // seats: cushion with bolsters, wrap-around back with shoulder wings and integrated headrest, carbon shell
@@ -494,9 +560,17 @@ export function buildCabin(pk, M) {
         { up: [0, 0, 1], smoothPath: 7, caps: true },
       ),
     );
-  seat.add('stitchI', rbox(0.006, 0.5, 0.004, 0.001), { p: [0.07, 0.25, -0.128] }, true);
+  seat.add(
+    'stitchI',
+    rbox(0.006, 0.5, 0.004, 0.001),
+    { p: [0.07, 0.25, -0.128] },
+    true,
+  );
   for (const st of pk.seats)
-    b.addBucket(seat, { p: [st.x, st.y, st.z], r: [-(st.recline - 0.2) * 0.9, 0, 0] });
+    b.addBucket(seat, {
+      p: [st.x, st.y, st.z],
+      r: [-(st.recline - 0.2) * 0.9, 0, 0],
+    });
   const out = b.merged(),
     t = c.trim;
   const mm = {
@@ -525,7 +599,10 @@ export function buildCabin(pk, M) {
     if (s.flatBottom) y = Math.max(y, -R * 0.78);
     rim.push({ p: [Math.cos(a) * R, y, 0] });
   }
-  wb.add('alc', sweep(rim, sect.ellipse(0.016, 0.019, 10), { up: [0, 0, 1], caps: false }));
+  wb.add(
+    'alc',
+    sweep(rim, sect.ellipse(0.016, 0.019, 10), { up: [0, 0, 1], caps: false }),
+  );
   wb.add('piano', rbox(0.15, 0.1, 0.05, 0.03), { p: [0, -0.01, -0.03] });
   for (const a of [0.12, Math.PI - 0.12, -Math.PI / 2])
     wb.add('aluI', rbox(R * 0.72, 0.026, 0.012, 0.005), {
@@ -536,7 +613,10 @@ export function buildCabin(pk, M) {
   const wo = wb.merged();
   mm.accent = M.coated(t.accent, 'satin');
   for (const k in wo) sw.add(new THREE.Mesh(wo[k], mm[k]));
-  const em = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 0.05), decalMat(emblemTex(pk.brand)));
+  const em = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.05, 0.05),
+    decalMat(emblemTex(pk.brand)),
+  );
   em.position.set(0, -0.01, -0.004);
   sw.add(em);
   sw.position.set(s.x, s.y, s.z);

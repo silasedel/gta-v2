@@ -6,10 +6,23 @@
 // asks for help (they come and follow you) or sends them off again.
 
 export const STORY_CONTACTS = [
-  { id: 'vale', name: 'Vale', role: 'Boss', place: 'Key Largo marina', kind: 'story', fav: true },
+  {
+    id: 'vale',
+    name: 'Vale',
+    role: 'Boss',
+    place: 'Key Largo marina',
+    kind: 'story',
+    fav: true,
+  },
   { id: 'dex', name: 'Dex', role: 'Crew', place: 'Key Largo', kind: 'story' },
   { id: 'lou', name: 'Lou', role: 'Crew', place: 'Key Largo', kind: 'story' },
-  { id: 'cisco', name: 'Cisco', role: 'Pilot', place: 'The Glades', kind: 'story' },
+  {
+    id: 'cisco',
+    name: 'Cisco',
+    role: 'Pilot',
+    place: 'The Glades',
+    kind: 'story',
+  },
 ];
 
 // conversations per contact; one is picked per call (in turn). `me` is replaced with the player's name.
@@ -17,11 +30,17 @@ const CALLS = {
   vale: [
     [
       { who: 'me', text: 'Vale. Anything for me?' },
-      { who: 'Vale', text: 'When there is, you will know. Keep your phone on.' },
+      {
+        who: 'Vale',
+        text: 'When there is, you will know. Keep your phone on.',
+      },
     ],
     [
       { who: 'me', text: 'Just checking in.' },
-      { who: 'Vale', text: 'Do not check in. Work comes to you, not the other way around.' },
+      {
+        who: 'Vale',
+        text: 'Do not check in. Work comes to you, not the other way around.',
+      },
       { who: 'Vale', text: 'Stay close to the water.' },
     ],
   ],
@@ -29,10 +48,16 @@ const CALLS = {
     [
       { who: 'Dex', text: 'Yo. You good?' },
       { who: 'me', text: 'Good. You?' },
-      { who: 'Dex', text: 'Fixing the outboard again. Lou says hi. Lou does not say hi.' },
+      {
+        who: 'Dex',
+        text: 'Fixing the outboard again. Lou says hi. Lou does not say hi.',
+      },
     ],
     [
-      { who: 'Dex', text: 'If this is about the boat, it was like that when I got it.' },
+      {
+        who: 'Dex',
+        text: 'If this is about the boat, it was like that when I got it.',
+      },
       { who: 'me', text: 'Sure it was.' },
     ],
   ],
@@ -43,7 +68,10 @@ const CALLS = {
       { who: 'Lou', text: 'I picked up. Bye.' },
     ],
     [
-      { who: 'Lou', text: 'Dex owes me forty bucks. Tell him I know where he sleeps.' },
+      {
+        who: 'Lou',
+        text: 'Dex owes me forty bucks. Tell him I know where he sleeps.',
+      },
       { who: 'me', text: 'On the boat.' },
       { who: 'Lou', text: 'Exactly.' },
     ],
@@ -52,7 +80,10 @@ const CALLS = {
     [
       { who: 'Cisco', text: 'Signal is bad out here. Make it quick.' },
       { who: 'me', text: 'How is the plane?' },
-      { who: 'Cisco', text: 'She flies. Mostly. Call me when you need a ride.' },
+      {
+        who: 'Cisco',
+        text: 'She flies. Mostly. Call me when you need a ride.',
+      },
     ],
     [
       { who: 'Cisco', text: 'Mosquitoes are the size of my hand today.' },
@@ -89,7 +120,10 @@ export function callScript(game, id) {
   count[id] = n + 1;
   const me = C?.active?.name || 'Nico';
   return {
-    lines: sets[n % sets.length].map((l) => ({ who: l.who === 'me' ? me : l.who, text: l.text })),
+    lines: sets[n % sets.length].map((l) => ({
+      who: l.who === 'me' ? me : l.who,
+      text: l.text,
+    })),
   };
 }
 

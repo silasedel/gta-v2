@@ -123,7 +123,9 @@ export function build(ctx) {
     [0.42, 0.5, 0.44],
   ]; // sheets salvaged from other roofs: oxide red, blue-gray, tan, green
   for (const pl of planes) {
-    const ps = pl.poly.map((v) => (v[0] - pl.o[0]) * pl.a[0] + (v[1] - pl.o[1]) * pl.a[1]),
+    const ps = pl.poly.map(
+        (v) => (v[0] - pl.o[0]) * pl.a[0] + (v[1] - pl.o[1]) * pl.a[1],
+      ),
       pMin = Math.min(...ps),
       pMax = Math.max(...ps);
     const k = 1 / Math.hypot(1, pl.pitch),
@@ -150,7 +152,8 @@ export function build(ctx) {
                 ? kit.vary(PATCH[Math.floor(r() * 4)], r, 0.08)
                 : kit.vary([0.8, 0.8, 0.78], r, 0.1),
           uOff = r() * 9,
-          lift = LIFT + (li === 0 && nLong > 1 ? 0.006 : 0) + (sheetI % 2) * 0.0025;
+          lift =
+            LIFT + (li === 0 && nLong > 1 ? 0.006 : 0) + (sheetI % 2) * 0.0025;
         const cols = Math.max(2, Math.round(((pb - pa) / WAVE) * sub)),
           pp = [],
           nn = [],
@@ -220,7 +223,9 @@ export function build(ctx) {
             by = pp[i2 + 1] - pp[i0 + 1],
             bz = pp[i2 + 2] - pp[i0 + 2];
           if (
-            (ay * bz - az * by) * N[0] + (az * bx - ax * bz) * N[1] + (ax * by - ay * bx) * N[2] <
+            (ay * bz - az * by) * N[0] +
+              (az * bx - ax * bz) * N[1] +
+              (ax * by - ay * bx) * N[2] <
             0
           ) {
             const ix = g.index.array;
@@ -238,7 +243,11 @@ export function build(ctx) {
   }
   {
     const g = new THREE.CylinderGeometry(0.0085, 0.011, 0.007, 6),
-      m = new THREE.MeshStandardMaterial({ color: 0x4a3a30, roughness: 0.75, metalness: 0.5 });
+      m = new THREE.MeshStandardMaterial({
+        color: 0x4a3a30,
+        roughness: 0.75,
+        metalness: 0.5,
+      });
     const im = kit.instances(g, m, screws, null, { cast: false });
     im.name = 'roofScrews';
     ctx.groups.detail.add(im);
@@ -256,14 +265,33 @@ export function build(ctx) {
       g.setAttribute(
         'position',
         new THREE.Float32BufferAttribute(
-          [rB.x, y, z0, rB.x, y, z1, rB.x + dx, y - dy, z1, rB.x + dx, y - dy, z0],
+          [
+            rB.x,
+            y,
+            z0,
+            rB.x,
+            y,
+            z1,
+            rB.x + dx,
+            y - dy,
+            z1,
+            rB.x + dx,
+            y - dy,
+            z0,
+          ],
           3,
         ),
       );
-      g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 2, 0, 2, 0.4, 0, 0.4], 2));
+      g.setAttribute(
+        'uv',
+        new THREE.Float32BufferAttribute([0, 0, 2, 0, 2, 0.4, 0, 0.4], 2),
+      );
       g.setIndex(s > 0 ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]);
       g.computeVertexNormals();
-      B.geo(TIN, g, null, { color: kit.vary([0.8, 0.8, 0.78], r, 0.08), wear: 0.5 + r() * 0.4 });
+      B.geo(TIN, g, null, {
+        color: kit.vary([0.8, 0.8, 0.78], r, 0.08),
+        wear: 0.5 + r() * 0.4,
+      });
       g.dispose();
     }
   // ---------- eaves: exposed rafter tails and eave boards; rakes; porch ceiling boards ----------
@@ -280,17 +308,29 @@ export function build(ctx) {
       k = 1 / Math.hypot(1, pl.pitch),
       rot = () => (isX ? [pl.d[1] * ang, 0, 0] : [0, 0, -pl.d[0] * ang]);
     for (let p = pA0 + 0.12; p < pB0 - 0.05; p += 0.61) {
-      const v = pos3(pl, p, (sWall + sEdge) / 2 - 0.03 + (o.tail || 0) / 2, -0.085),
+      const v = pos3(
+          pl,
+          p,
+          (sWall + sEdge) / 2 - 0.03 + (o.tail || 0) / 2,
+          -0.085,
+        ),
         l = (sEdge - sWall) / k + 0.1 + (o.tail || 0),
         rt = rot();
-      B.box(W, isX ? 0.045 : l, 0.14, isX ? l : 0.045, M(v[0], v[1], v[2], rt[0], 0, rt[2]), {
-        grain: isX ? 2 : 0,
-        color: kit.vary(0x8f8676, r, 0.12),
-        wear: 0.8,
-        bevel: 0.006,
-        rand: r,
-        shade: [0.8, 1],
-      });
+      B.box(
+        W,
+        isX ? 0.045 : l,
+        0.14,
+        isX ? l : 0.045,
+        M(v[0], v[1], v[2], rt[0], 0, rt[2]),
+        {
+          grain: isX ? 2 : 0,
+          color: kit.vary(0x8f8676, r, 0.12),
+          wear: 0.8,
+          bevel: 0.006,
+          rand: r,
+          shade: [0.8, 1],
+        },
+      );
     }
     const nb = Math.max(3, Math.round((sEdge - sWall) / k / 0.15));
     for (let q = 0; q < nb; q++) {
@@ -363,7 +403,12 @@ export function build(ctx) {
       );
   } // fascia on the high edge
   for (let q = 0; q < 4; q++) {
-    const v = pos3(PL.A_south, P.A.x0 - ((P.A.x0 - S.x0) * (q + 0.5)) / 4, sLen / 2, -0.008);
+    const v = pos3(
+      PL.A_south,
+      P.A.x0 - ((P.A.x0 - S.x0) * (q + 0.5)) / 4,
+      sLen / 2,
+      -0.008,
+    );
     B.box(
       PAINT,
       (P.A.x0 - S.x0) / 4 - 0.008,
@@ -429,9 +474,15 @@ export function build(ctx) {
       ];
     for (let i = 0; i < pts.length - 1; i++) {
       const { m, len: l } = kit.span(pts[i], pts[i + 1]);
-      B.box(GUT, 0.075, l + 0.03, 0.055, m, { color: gutC(), bevel: 0.008, grain: 1 });
+      B.box(GUT, 0.075, l + 0.03, 0.055, m, {
+        color: gutC(),
+        bevel: 0.008,
+        grain: 1,
+      });
     }
     for (const yy of [1.2, 2.6, 4.2])
-      B.box(STEEL, 0.095, 0.02, 0.07, M(P.A.x0 - 0.075, yy, P.A.z1 + 0.09), { color: 0x8d8f8a });
+      B.box(STEEL, 0.095, 0.02, 0.07, M(P.A.x0 - 0.075, yy, P.A.z1 + 0.09), {
+        color: 0x8d8f8a,
+      });
   }
 }

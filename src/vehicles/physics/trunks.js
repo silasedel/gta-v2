@@ -62,7 +62,10 @@ export function installTrunks(game) {
               w: Math.cos(ang / 2),
             }
           : { x: 0, y: 0, z: 0, w: 1 };
-      const cd = RAPIER.ColliderDesc.capsule(Math.max(0.01, L / 2 - rad * 0.5), rad)
+      const cd = RAPIER.ColliderDesc.capsule(
+        Math.max(0.01, L / 2 - rad * 0.5),
+        rad,
+      )
         .setTranslation((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)
         .setRotation(q)
         .setFriction(0.8);
@@ -130,7 +133,8 @@ export function installTrunks(game) {
           // rounding edge used to add a second, upright stand-in capsule beside the drawn leaning trunk.
           const near = new Map();
           for (const e of list) {
-            const ck = Math.floor(e.segs[0][0]) + ':' + Math.floor(e.segs[0][2]);
+            const ck =
+              Math.floor(e.segs[0][0]) + ':' + Math.floor(e.segs[0][2]);
             if (!near.has(ck)) near.set(ck, []);
             near.get(ck).push(e.segs[0]);
           }
@@ -164,6 +168,9 @@ export function installTrunks(game) {
                         ? 0.6
                         : 0.27) * sc;
             const h = (tr.palm ? 4.5 : /seagrape/.test(k) ? 1.4 : 2.6) * sc;
+            // a shrub-sized plant (sea grape bushes) is walked through, not stepped on (Nov 25, user: "glitching
+            // over pieces of grass"): only plants taller than a person get a trunk
+            if (h < 1.8) continue;
             const e = {
               key: 'cs:' + gk,
               kind: k,

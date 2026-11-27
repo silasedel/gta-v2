@@ -11,10 +11,12 @@ import { createHouseKit } from './materials.js';
 import { planHouse, buildHouse, buildHouseGen } from './generator.js';
 import { lots } from './lots.js';
 import { lotProps } from '../../props/lotProps.v2.js';
+import { porchFans } from '../../props/porchFans.js';
 import { occupancy } from '../../ground/occupancy.js';
 import { surfaceMask } from '../../ground/surfaceMask.js';
 // clipping sweep: yard palms / trees never inside a map building footprint or through a pole / another trunk (shared index)
-const CLIP_OFF = typeof location !== 'undefined' && /[?&]clipfix=0/.test(location.search);
+const CLIP_OFF =
+  typeof location !== 'undefined' && /[?&]clipfix=0/.test(location.search);
 const TALLV = {
   coconut: [0.3, 9, 2.6],
   sabal: [0.3, 8, 2.4],
@@ -37,7 +39,9 @@ export async function initV2(game) {
   const { scene, world, RAPIER } = game;
   game.lots = lots;
   if (!lots.enabled) return;
-  const hk = createHouseKit(THREE, { shareTex: game.nicoHouse?.house?.kit?.tex });
+  const hk = createHouseKit(THREE, {
+    shareTex: game.nicoHouse?.house?.kit?.tex,
+  });
   // crushed-shell drives go into the terrain's drive mask (ragged blended edge) instead of a hard-edged slab
   let GM = null;
   try {
@@ -51,7 +55,15 @@ export async function initV2(game) {
     if (!dv || !GM || drivesDone.has(L.lotKey)) return;
     const c = Math.cos(L.ry),
       s = Math.sin(L.ry);
-    if (GM.addDrive(L.x + c * dv.x + s * dv.z, L.z - s * dv.x + c * dv.z, L.ry, dv.w, dv.len))
+    if (
+      GM.addDrive(
+        L.x + c * dv.x + s * dv.z,
+        L.z - s * dv.x + c * dv.z,
+        L.ry,
+        dv.w,
+        dv.len,
+      )
+    )
       drivesDone.add(L.lotKey);
   }
   const root = new THREE.Group();
@@ -88,7 +100,8 @@ export async function initV2(game) {
   // ---------- lot ids (1..4095, recycled) for the hide mask ----------
   const freeIds = [];
   let nextId = 1;
-  const takeId = () => freeIds.pop() ?? (nextId < hk.lotMask.size ? nextId++ : 0);
+  const takeId = () =>
+    freeIds.pop() ?? (nextId < hk.lotMask.size ? nextId++ : 0);
   const dropId = (id) => {
     if (id > 0) {
       hk.lotMask.set(id, false);
@@ -217,6 +230,8 @@ export async function initV2(game) {
       plants: res.plants || [],
       cars: res.cars || [],
       curb: res.curb || [],
+      porch: res.porch || [],
+      fans: res.fans || [],
       drive: res.drive || null,
       bytes,
     };
@@ -297,7 +312,8 @@ export async function initV2(game) {
           nv = Math.max(1, Math.ceil((2 * hz - 2 * rr) / (rr * 1.5)) + 1);
         for (let i = 0; i < nu; i++)
           for (let j = 0; j < nv; j++) {
-            const u = nu > 1 ? -hx + rr + ((2 * hx - 2 * rr) * i) / (nu - 1) : 0,
+            const u =
+                nu > 1 ? -hx + rr + ((2 * hx - 2 * rr) * i) / (nu - 1) : 0,
               v = nv > 1 ? -hz + rr + ((2 * hz - 2 * rr) * j) / (nv - 1) : 0;
             occupancy.add({
               x: wx + ca2 * u + sa2 * v,
@@ -319,7 +335,8 @@ export async function initV2(game) {
   // r8: a deck stair comes down on the side away from the driveway, unless its foot would land on a road or in water there
   function stairSide(L) {
     const sp = L.sp;
-    if (!sp.stilt || sp.porch?.kind !== 'deck' || sp.stairSide !== undefined) return;
+    if (!sp.stilt || sp.porch?.kind !== 'deck' || sp.stairSide !== undefined)
+      return;
     const PL = game.placement,
       c = Math.cos(L.ry),
       s = Math.sin(L.ry),
@@ -334,7 +351,9 @@ export async function initV2(game) {
           if (
             PL?.onRoad?.(x, z, 0.3) ||
             PL?.inWater?.(x, z) ||
-            /asphalt|concrete|parking|water/.test(String(D?.surfaceAt?.(x, z) || ''))
+            /asphalt|concrete|parking|water/.test(
+              String(D?.surfaceAt?.(x, z) || ''),
+            )
           )
             return true;
         }
@@ -346,6 +365,8 @@ export async function initV2(game) {
   function* mergeClusterGen(cl, lod) {
     const entries = [];
     for (const L of cl.lots) {
+      // removed while it was still being built (teleport / fast drive): stop, never register its props afterwards
+      if (cl.dead) return null;
       if (!okLot(L)) {
         L.bad = true;
         continue;
@@ -394,7 +415,14 @@ export async function initV2(game) {
       entries.push({ L, b: res.batch.b });
       yield;
     }
-    return mergeBuckets(entries, cl.ox, cl.oz, cl.key + ':' + lod, true, lod === 1);
+    return mergeBuckets(
+      entries,
+      cl.ox,
+      cl.oz,
+      cl.key + ':' + lod,
+      true,
+      lod === 1,
+    );
   }
 
   // ---------- jobs: spread over frames (about 3 ms a frame) ----------
@@ -407,7 +435,10 @@ export async function initV2(game) {
       const ts = performance.now();
       try {
         r = j.next();
-        stats.maxStepMs = Math.max(stats.maxStepMs || 0, performance.now() - ts);
+        stats.maxStepMs = Math.max(
+          stats.maxStepMs || 0,
+          performance.now() - ts,
+        );
       } catch (e) {
         console.error('[houses] job failed', e);
         r = { done: true };
@@ -464,9 +495,15 @@ export async function initV2(game) {
     const job = (function* () {
       const t0 = performance.now();
       cl.mid = yield* mergeClusterGen(cl, 1);
-      cl.far = yield* mergeClusterGen(cl, 2);
+      cl.far = cl.dead ? null : yield* mergeClusterGen(cl, 2);
       if (cl.dead) {
-        for (const g of [cl.mid, cl.far]) g.traverse((o) => o.geometry?.dispose());
+        for (const g of [cl.mid, cl.far])
+          g?.traverse((o) => o.geometry?.dispose());
+        // leak fix (Nov 20): the build registered curb props (mailbox / carts: fixed physics bodies) and occupancy after
+        // removeCluster had already cleaned up, so they stayed for good (368 bodies left behind at Homestead after one
+        // teleport away)
+        occupancy.removeOwner('houses:' + cl.key);
+        for (const L of cl.lots) lotProps.remove('house:' + L.lotKey);
         return;
       }
       root.add(cl.mid, cl.far);
@@ -496,7 +533,11 @@ export async function initV2(game) {
                 for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
                   const [xi, zi] = ring[i],
                     [xj, zj] = ring[j];
-                  if (zi > pz !== zj > pz && px < ((xj - xi) * (pz - zi)) / (zj - zi) + xi) c = !c;
+                  if (
+                    zi > pz !== zj > pz &&
+                    px < ((xj - xi) * (pz - zi)) / (zj - zi) + xi
+                  )
+                    c = !c;
                 }
                 if (c) return true;
               }
@@ -509,9 +550,15 @@ export async function initV2(game) {
                 y: it.y || 0,
                 h: T[1] * sc,
                 gap: 0.1,
-                crown: { r: T[2] * sc * 0.8, y0: (it.y || 0) + T[1] * sc * 0.55 },
+                crown: {
+                  r: T[2] * sc * 0.8,
+                  y0: (it.y || 0) + T[1] * sc * 0.55,
+                },
               };
-            if (inBld(it.x, it.z, T[0] * sc + 0.3) || occupancy.blocked(it.x, it.z, T[0] * sc, o))
+            if (
+              inBld(it.x, it.z, T[0] * sc + 0.3) ||
+              occupancy.blocked(it.x, it.z, T[0] * sc, o)
+            )
               return false;
             occupancy.add({
               x: it.x,
@@ -533,7 +580,11 @@ export async function initV2(game) {
           yield;
           try {
             cl.fields.push(
-              game.vegetation.field(kind, items, { variants: 2, seed: 7, parent: root }),
+              game.vegetation.field(kind, items, {
+                variants: 2,
+                seed: 7,
+                parent: root,
+              }),
             );
           } catch (e) {
             console.warn('[houses] plants', kind, e);
@@ -614,6 +665,40 @@ export async function initV2(game) {
         L.nearData = r.value.batch.b;
         L.nearLamps = r.value.lamps;
         nearDirty = true;
+        // libswap (Nov 21): porch chairs / potted palms (the user's models) while the lot is at full detail
+        // the user's ceiling fan on the porch (src/world/props/porchFans.js), same life as the porch chairs
+        if (r.value.fans?.length) {
+          const c = Math.cos(L.ry),
+            s = Math.sin(L.ry);
+          porchFans(game).add(
+            'fans:' + L.lotKey,
+            r.value.fans.map((q) => ({
+              x: L.x + c * q.x + s * q.z,
+              y: L.y + q.y,
+              z: L.z - s * q.x + c * q.z,
+              ry: L.ry,
+              rod: q.rod,
+              slope: q.slope,
+            })),
+          );
+        }
+        if (r.value.porch?.length) {
+          const c = Math.cos(L.ry),
+            s = Math.sin(L.ry);
+          lotProps.add(
+            'porch:' + L.lotKey,
+            r.value.porch.map((q) => ({
+              kind: 'porch',
+              name: q.name,
+              x: L.x + c * q.x + s * q.z,
+              y: L.y + q.y,
+              z: L.z - s * q.x + c * q.z,
+              ry: L.ry + q.ry,
+              s: q.s,
+              seed: (L.sp.seed || 1) + q.x * 17,
+            })),
+          );
+        }
         // QA-035 (r2-physics): the generator seeds its RNG with the LOD, so the LOD 1 colliders sat up to ~1 m off the full-detail
         // roof / porch; up close the colliders come from this LOD 0 build (what the player sees and touches)
         if (r.value.colliders?.length) {
@@ -628,22 +713,36 @@ export async function initV2(game) {
           const cr = r.value.cars[0],
             c = Math.cos(L.ry),
             s = Math.sin(L.ry);
-          const T = ['sedan', 'compact', 'suv', 'pickup', 'van', 'sedan', 'suv'][
-            (L.sp.seed >>> 3) % 7
-          ];
+          const T = [
+            'sedan',
+            'compact',
+            'suv',
+            'pickup',
+            'van',
+            'sedan',
+            'suv',
+          ][(L.sp.seed >>> 3) % 7];
           let px = L.x + c * cr.x + s * cr.z,
             pz = L.z - s * cr.x + c * cr.z;
           const PL = game.placement;
           // r8: the drive must be clear (no pole, stairs, bins, shrubs); else nudge along the drive, else no car
           const q = PL?.clearSpot
-            ? PL.clearSpot(px, pz, L.ry + cr.ry, 4.9, 2.0, 2.5, { y: L.y, cars: true })
+            ? PL.clearSpot(px, pz, L.ry + cr.ry, 4.9, 2.0, 2.5, {
+                y: L.y,
+                cars: true,
+              })
             : [px, pz];
           if (q) {
             [px, pz] = q;
             try {
-              L.car = game.vehicles.spawn(T, new THREE.Vector3(px, L.y + 0.6, pz), L.ry + cr.ry, {
-                snap: false,
-              });
+              L.car = game.vehicles.spawn(
+                T,
+                new THREE.Vector3(px, L.y + 0.6, pz),
+                L.ry + cr.ry,
+                {
+                  snap: false,
+                },
+              );
             } catch (e) {
               L.car = null;
             }
@@ -654,6 +753,8 @@ export async function initV2(game) {
   }
   function dropNear(L) {
     L.wantNear = false;
+    lotProps.remove('porch:' + L.lotKey);
+    porchFans(game).remove('fans:' + L.lotKey);
     if (!L.nearData) return;
     L.nearData = null;
     nearDirty = true;
@@ -663,7 +764,11 @@ export async function initV2(game) {
         car = L.car;
       L.car = null;
       try {
-        if (V?.list?.includes(car) && game.player?.state?.vehicle !== car && !car.driver?.isPlayer)
+        if (
+          V?.list?.includes(car) &&
+          game.player?.state?.vehicle !== car &&
+          !car.driver?.isPlayer
+        )
           V.remove(car);
       } catch (e) {
         /* */
@@ -688,7 +793,14 @@ export async function initV2(game) {
         }
     const old = nearGroup;
     nearGroup = entries.length
-      ? yield* mergeBucketsGen(entries, entries[0].L.x, entries[0].L.z, 'near', false, true)
+      ? yield* mergeBucketsGen(
+          entries,
+          entries[0].L.x,
+          entries[0].L.z,
+          'near',
+          false,
+          true,
+        )
       : null;
     merging = false;
     if (nearGroup) root.add(nearGroup);
@@ -717,8 +829,15 @@ export async function initV2(game) {
           c.shape === 'cyl'
             ? RAPIER.ColliderDesc.cylinder(c.hh, c.r)
             : RAPIER.ColliderDesc.cuboid(c.h[0], c.h[1], c.h[2]);
-        const q = new THREE.Quaternion().setFromEuler(qe.set(c.rx || 0, c.ry || 0, 0, 'YXZ'));
-        d.setTranslation(c.p[0], c.p[1], c.p[2]).setRotation({ x: q.x, y: q.y, z: q.z, w: q.w });
+        const q = new THREE.Quaternion().setFromEuler(
+          qe.set(c.rx || 0, c.ry || 0, 0, 'YXZ'),
+        );
+        d.setTranslation(c.p[0], c.p[1], c.p[2]).setRotation({
+          x: q.x,
+          y: q.y,
+          z: q.z,
+          w: q.w,
+        });
         world.createCollider(d, body);
       } catch (e) {
         /* skip a bad descriptor */
@@ -809,11 +928,18 @@ export async function initV2(game) {
           ]) {
             const u = uu * (h.w || 9),
               v = vv * (h.d || 9),
-              e = RG.nearestEdge(l.x + c0 * u + s0 * v, l.z - s0 * u + c0 * v, {}, 20);
+              e = RG.nearestEdge(
+                l.x + c0 * u + s0 * v,
+                l.z - s0 * u + c0 * v,
+                {},
+                20,
+              );
             if (
               e &&
               e.edge &&
-              !/service|track|path|driveway|footway|dirt/.test(String(e.edge.kind || '')) &&
+              !/service|track|path|driveway|footway|dirt/.test(
+                String(e.edge.kind || ''),
+              ) &&
               e.dist < (e.edge.width || 6) / 2 - 0.2
             ) {
               bad = true;
@@ -861,7 +987,8 @@ export async function initV2(game) {
         zi = r[i][1],
         xj = r[j][0],
         zj = r[j][1];
-      if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c;
+      if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi)
+        c = !c;
     }
     return c;
   };
@@ -982,10 +1109,42 @@ export async function initV2(game) {
       fz2 = c,
       rx2 = c,
       rz2 = -s; // lot +Z (street) and +X in world
-    const gapF = freeRun(x + (fx2 * d) / 2, z + (fz2 * d) / 2, fx2, fz2, others, b, 16);
-    const back = freeRun(x - (fx2 * d) / 2, z - (fz2 * d) / 2, -fx2, -fz2, others, b, 14);
-    const sideL = freeRun(x - (rx2 * w) / 2, z - (rz2 * w) / 2, -rx2, -rz2, others, b, 8),
-      sideR = freeRun(x + (rx2 * w) / 2, z + (rz2 * w) / 2, rx2, rz2, others, b, 8);
+    const gapF = freeRun(
+      x + (fx2 * d) / 2,
+      z + (fz2 * d) / 2,
+      fx2,
+      fz2,
+      others,
+      b,
+      16,
+    );
+    const back = freeRun(
+      x - (fx2 * d) / 2,
+      z - (fz2 * d) / 2,
+      -fx2,
+      -fz2,
+      others,
+      b,
+      14,
+    );
+    const sideL = freeRun(
+        x - (rx2 * w) / 2,
+        z - (rz2 * w) / 2,
+        -rx2,
+        -rz2,
+        others,
+        b,
+        8,
+      ),
+      sideR = freeRun(
+        x + (rx2 * w) / 2,
+        z + (rz2 * w) / 2,
+        rx2,
+        rz2,
+        others,
+        b,
+        8,
+      );
     const front = Math.max(0.8, Math.min(3, gapF - 1.5));
     const sp = planHouse({
       seed: (b.id * 2654435761) >>> 0,
@@ -997,7 +1156,11 @@ export async function initV2(game) {
       front,
       tall: (b.h || 0) > 6.2,
       drvU: (sideR >= sideL ? 1 : -1) * (w / 2 + 2),
-      yard: { gap: gapF, back: back * 0.5, side: Math.min(sideL, sideR) * 0.5 + 0.3 },
+      yard: {
+        gap: gapF,
+        back: back * 0.5,
+        side: Math.min(sideL, sideR) * 0.5 + 0.3,
+      },
     });
     if ((b.h || 0) <= 6.2 && sp.stories > 1) sp.stories = 1;
     const lotKey = 'map:' + b.id;
@@ -1029,9 +1192,16 @@ export async function initV2(game) {
       const tdx = t.cx - px,
         tdz = t.cz - pz,
         d = Math.sqrt(tdx * tdx + tdz * tdz);
-      if (!has && t.near && d < MAP_R && !tilePending.includes(t) && !lots.townPending(t.cx, t.cz))
+      if (
+        !has &&
+        t.near &&
+        d < MAP_R &&
+        !tilePending.includes(t) &&
+        !lots.townPending(t.cx, t.cz)
+      )
         tilePending.push(t);
-      if (clusters.has(k) && (!t.near || d > MAP_R + 120)) removeCluster(clusters.get(k));
+      if (clusters.has(k) && (!t.near || d > MAP_R + 120))
+        removeCluster(clusters.get(k));
     }
     // memory leak (Nov 19): the loop above only sees tiles the streamer still holds. Once the streamer dropped a far
     // tile, its cluster (meshes, plant fields, lots, colliders) was never removed: houses piled up as the player drove.
@@ -1042,7 +1212,8 @@ export async function initV2(game) {
     }
     if (TS && tilePending.length) {
       tilePending.sort(
-        (a, b) => Math.hypot(a.cx - px, a.cz - pz) - Math.hypot(b.cx - px, b.cz - pz),
+        (a, b) =>
+          Math.hypot(a.cx - px, a.cz - pz) - Math.hypot(b.cx - px, b.cz - pz),
       );
       const t = tilePending.shift(),
         tile = D.getTile(t.tx, t.tz);
@@ -1062,7 +1233,8 @@ export async function initV2(game) {
         }
         cx /= r.length;
         cz /= r.length;
-        for (const l of lots.near(cx, cz, 1.5, _nearOut)) if (l.source === 'street') return true;
+        for (const l of lots.near(cx, cz, 1.5, _nearOut))
+          if (l.source === 'street') return true;
         return false;
       };
       const list = [];
@@ -1074,7 +1246,9 @@ export async function initV2(game) {
             lots.reserved.length &&
             b.rings[0]
               .concat([[b.cx, b.cz]])
-              .some(([x, z]) => Number.isFinite(x) && lots.reservedAt(x, z, 1.5))
+              .some(
+                ([x, z]) => Number.isFinite(x) && lots.reservedAt(x, z, 1.5),
+              )
           )
         ) {
           const L0 = lotFromBuilding(b, tile.buildings);
@@ -1096,7 +1270,13 @@ export async function initV2(game) {
     try {
       const h = game.timeOfDay ?? 12;
       hk.uNight.value =
-        h >= 19.2 || h < 5.4 ? 1 : h > 17.8 ? (h - 17.8) / 1.4 : h < 6.6 ? (6.6 - h) / 1.2 : 0;
+        h >= 19.2 || h < 5.4
+          ? 1
+          : h > 17.8
+            ? (h - 17.8) / 1.4
+            : h < 6.6
+              ? (6.6 - h) / 1.2
+              : 0;
       cam.copy(game.camera.position);
       const P = game.player?.position || cam;
       if ((scanT -= dt) <= 0) {

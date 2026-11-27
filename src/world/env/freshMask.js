@@ -12,4 +12,7 @@ export const FRESH_U = {
   tFresh: { value: null },
   uFreshRect: { value: new THREE.Vector4(0, 0, 1, 0) },
   uR4: { value: R4WATER ? 1 : 0 },
+  // world_nov19b: the seabed grid around the player (center x, z, half size, on), set by miami/seabed.js. The coarse terrain
+  // LOD hides its under-water parts inside it (groundShader.js), so the seabed is the only bottom drawn there.
+  uSbRect: { value: new THREE.Vector4(0, 0, 1, 0) },
 };

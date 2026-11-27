@@ -30,7 +30,9 @@ for (const c of net.chains) {
     if (g > maxG) maxG = g;
   }
   for (let i = 1; i < c.n - 1; i++) {
-    const k = Math.abs(c.y[i + 1] - 2 * c.y[i] + c.y[i - 1]) / ((c.s[i + 1] - c.s[i - 1]) / 2) ** 2;
+    const k =
+      Math.abs(c.y[i + 1] - 2 * c.y[i] + c.y[i - 1]) /
+      ((c.s[i + 1] - c.s[i - 1]) / 2) ** 2;
     if (k > maxK) maxK = k;
   }
   for (let i = 0; i < c.n; i++) if (!c.vis[i]) hid++;

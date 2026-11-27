@@ -73,4 +73,7 @@ await withBrowser({ width: 960, height: 540, maxSeconds: 600 }, async (b) => {
     }),
   );
 });
-fs.writeFileSync('docs/v2/reports/qa-r2-intropin.json', JSON.stringify(out, null, 1));
+fs.writeFileSync(
+  'docs/v2/reports/qa-r2-intropin.json',
+  JSON.stringify(out, null, 1),
+);

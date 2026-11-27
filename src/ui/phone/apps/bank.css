@@ -1008,7 +1008,8 @@
   border-radius: 2px;
   background: var(--green);
   opacity: 0;
-  animation: bk-burst 0.9s calc(0.18s + var(--d)) cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+  animation: bk-burst 0.9s calc(0.18s + var(--d)) cubic-bezier(0.2, 0.7, 0.3, 1)
+    forwards;
 }
 .bk-burst i:nth-child(3n) {
   background: var(--tint);
@@ -1081,7 +1082,12 @@
   right: 0;
   bottom: 0;
   height: 9px;
-  background: radial-gradient(circle at 7px 9px, var(--bg) 6px, transparent 6.5px) repeat-x;
+  background: radial-gradient(
+      circle at 7px 9px,
+      var(--bg) 6px,
+      transparent 6.5px
+    )
+    repeat-x;
   background-size: 14px 9px;
 }
 .bk-p-h {

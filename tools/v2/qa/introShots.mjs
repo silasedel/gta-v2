@@ -52,7 +52,11 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 900 }, async (b) => {
     const free = await b.eval('!game.player.script');
     fs.writeFileSync(
       `${OUT}/${id}.json`,
-      JSON.stringify({ id, free, frames: n, log, errors: b.errors.slice(-10) }, null, 1),
+      JSON.stringify(
+        { id, free, frames: n, log, errors: b.errors.slice(-10) },
+        null,
+        1,
+      ),
     );
     console.log(id, 'frames', n, 'free', free, 'errors', b.errors.length);
   }

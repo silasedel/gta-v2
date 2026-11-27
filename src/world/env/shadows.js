@@ -23,7 +23,9 @@ export function patchShadowChunks() {
   const line =
     'directLight.color *= ( directLight.visible && receiveShadow ) ? getShadow( directionalShadowMap[ i ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowIntensity, directionalLightShadow.shadowBias, directionalLightShadow.shadowRadius, vDirectionalShadowCoord[ i ] ) : 1.0;\n\t\t#endif';
   if (!src.includes(line)) {
-    console.warn('[shadows] directional shadow line not found; split shadows disabled');
+    console.warn(
+      '[shadows] directional shadow line not found; split shadows disabled',
+    );
     return false;
   }
   // Edge fade (playtest-fixes): near the border of a shadow map the shadow fades out smoothly instead of
@@ -36,7 +38,8 @@ float psShadowEdge( vec4 sc ) {
 }
 #endif
 `;
-  if (!C.shadowmap_pars_fragment.includes('psShadowEdge')) C.shadowmap_pars_fragment += edgeFn;
+  if (!C.shadowmap_pars_fragment.includes('psShadowEdge'))
+    C.shadowmap_pars_fragment += edgeFn;
   const fadedLine = line.replace(
     'getShadow( directionalShadowMap[ i ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowIntensity, directionalLightShadow.shadowBias, directionalLightShadow.shadowRadius, vDirectionalShadowCoord[ i ] ) : 1.0;',
     'mix( getShadow( directionalShadowMap[ i ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowIntensity, directionalLightShadow.shadowBias, directionalLightShadow.shadowRadius, vDirectionalShadowCoord[ i ] ), 1.0, psShadowEdge( vDirectionalShadowCoord[ i ] ) ) : 1.0;',
@@ -65,7 +68,8 @@ float psStaticShadow( sampler2D farMap, DirectionalLightShadow farS, vec4 farC )
 #endif
 #endif
 `;
-  if (!C.shadowmap_pars_fragment.includes('psStaticShadow')) C.shadowmap_pars_fragment += nearFn;
+  if (!C.shadowmap_pars_fragment.includes('psStaticShadow'))
+    C.shadowmap_pars_fragment += nearFn;
   C.lights_fragment_begin = src.replace(
     line,
     `#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX == 0 ) && ( NUM_DIR_LIGHT_SHADOWS > 2 )
@@ -108,7 +112,8 @@ float psStaticShadow( sampler2D farMap, DirectionalLightShadow farS, vec4 farC )
       // bounce, while the same back standing in a building's shadow did: the form-shadow side read near-black against
       // the bright sunlit ground. Form shadow and cast shadow now get the same bounce. ?formbounce=0 = old.
       const FORM_BOUNCE = !(
-        typeof location !== 'undefined' && /[?&]formbounce=0\b/.test(location.search)
+        typeof location !== 'undefined' &&
+        /[?&]formbounce=0\b/.test(location.search)
       );
       if (!C.lights_pars_begin.includes('PS_SUNVIS'))
         C.lights_pars_begin =
@@ -155,12 +160,17 @@ float psStaticShadow( sampler2D farMap, DirectionalLightShadow farS, vec4 farC )
 // fragment is non-zero (also skips point/spot lights beyond their range or outside their cone). A zero-color light adds
 // exactly nothing, so the picture is unchanged. ?nolightguard turns this off (A/B tests).
 export function guardLightLoops() {
-  if (typeof location !== 'undefined' && /[?&]nolightguard\b/.test(location.search)) return false;
+  if (
+    typeof location !== 'undefined' &&
+    /[?&]nolightguard\b/.test(location.search)
+  )
+    return false;
   const C = THREE.ShaderChunk;
   let s = C.lights_fragment_begin;
   const RE =
     'RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );';
-  const IF = '\n\t\tif ( any( notEqual( directLight.color, vec3( 0.0 ) ) ) ) {\n';
+  const IF =
+    '\n\t\tif ( any( notEqual( directLight.color, vec3( 0.0 ) ) ) ) {\n';
   let ok = 0;
   for (const [sec, info] of [
     [
@@ -203,14 +213,85 @@ export function guardLightLoops() {
   return ok;
 }
 
+// Dynamic map traversal (overnight 60 fps, Nov 22, Agent R). The per-frame dynamic map draws only layer-7 casters (cars,
+// people: 12-17 draws), but three.js still walked the whole visible scene for it every frame (about 5,000 objects at the
+// Keys: the city, countryside, houses and set pieces), testing each object's layers. Top-level children verified to
+// hold no layer-7 object at all are now hidden for that one shadow render, so the walk skips them. A root is verified by
+// a full traversal (hidden parts included), one root per frame round-robin, and drops out of the skip set the moment its
+// direct child count changes (a car or a person added to a container) until it is verified again. Nothing is drawn
+// differently: a skipped root has no object that could pass the layer test. ?dynskip=0 = old (game.__psSplit.dynSkip).
+const DYN_SKIP = !(
+  typeof location !== 'undefined' && /[?&]dynskip=0\b/.test(location.search)
+);
+const DYN_MASK = 1 << LAYER_DYNAMIC;
+const dynSkip = { on: true, roots: 0, hidden: 0, checks: 0 };
+const skipInfo = new WeakMap(); // top-level child -> { n: direct child count when verified, ok: no layer-7 object }
+let skipList = [];
+const hiddenNow = [];
+let scanAt = 0;
+let skipScene = null;
+
+function hasDynamic(root) {
+  let found = false;
+  root.traverse((o) => {
+    if (!found && o.layers.mask & DYN_MASK) found = true;
+  });
+  return found;
+}
+
+// one verification per frame (round-robin over the scene's top-level children)
+function scanOne() {
+  const ch = skipScene?.children;
+  if (!ch || !ch.length) return;
+  if (scanAt >= ch.length) scanAt = 0;
+  const c = ch[scanAt++];
+  dynSkip.checks++;
+  const ok = !(c.layers.mask & DYN_MASK) && !hasDynamic(c);
+  skipInfo.set(c, { n: c.children.length, ok });
+  const idx = skipList.indexOf(c);
+  if (ok && idx < 0) skipList.push(c);
+  if (!ok && idx >= 0) skipList.splice(idx, 1);
+}
+
+function hideStaticRoots() {
+  for (let i = skipList.length - 1; i >= 0; i--) {
+    const c = skipList[i];
+    const inf = skipInfo.get(c);
+    if (c.parent !== skipScene || !inf || inf.n !== c.children.length) {
+      skipList.splice(i, 1); // changed since it was verified: walked again until re-verified
+      skipInfo.delete(c);
+      continue;
+    }
+    if (c.visible) {
+      c.visible = false;
+      hiddenNow.push(c);
+    }
+  }
+  dynSkip.roots = skipList.length;
+  dynSkip.hidden = hiddenNow.length;
+  return hiddenNow.length;
+}
+
+function showStaticRoots() {
+  for (const c of hiddenNow) c.visible = true;
+  hiddenNow.length = 0;
+}
+
 export function createSplitShadows(game, sun, dyn, near = null) {
   const { renderer, scene } = game;
   const sm = renderer.shadowMap;
   const origRender = sm.render.bind(sm);
+  skipScene = scene;
+  skipList = [];
   // render each shadow-casting light with its own caster layer
   sm.render = (lights, sc, camera) => {
-    if (!lights || lights.length < 2 || !camera?.layers) return origRender(lights, sc, camera);
-    if (sm.enabled === false || (sm.autoUpdate === false && sm.needsUpdate === false)) return;
+    if (!lights || lights.length < 2 || !camera?.layers)
+      return origRender(lights, sc, camera);
+    if (
+      sm.enabled === false ||
+      (sm.autoUpdate === false && sm.needsUpdate === false)
+    )
+      return;
     const mask = camera.layers.mask,
       nu = sm.needsUpdate;
     try {
@@ -218,7 +299,15 @@ export function createSplitShadows(game, sun, dyn, near = null) {
         const lm = l.userData?.casterMask;
         camera.layers.mask = lm ?? mask;
         sm.needsUpdate = nu; // per-light shadow.autoUpdate / needsUpdate still decide inside
-        origRender([l], sc, camera);
+        const skip =
+          l === dyn && DYN_SKIP && dynSkip.on && sc === scene
+            ? hideStaticRoots()
+            : 0;
+        try {
+          origRender([l], sc, camera);
+        } finally {
+          if (skip) showStaticRoots();
+        }
       }
     } finally {
       camera.layers.mask = mask;
@@ -255,7 +344,11 @@ export function createSplitShadows(game, sun, dyn, near = null) {
   function tagTree(c, kind) {
     let added = false;
     c.traverse((o) => {
-      if (!(o.isMesh || o.isSkinnedMesh || o.isInstancedMesh) || meshSeen.has(o)) return;
+      if (
+        !(o.isMesh || o.isSkinnedMesh || o.isInstancedMesh) ||
+        meshSeen.has(o)
+      )
+        return;
       meshSeen.add(o);
       added = true;
       o.layers.enable(kind === 'dynamic' ? LAYER_DYNAMIC : LAYER_STATIC);
@@ -309,6 +402,7 @@ export function createSplitShadows(game, sun, dyn, near = null) {
   }
 
   return {
+    dynSkip,
     debug: () => ({ tagT, queue: queue.length, staticDirty }),
     tagNow: () => {
       discover();
@@ -325,7 +419,8 @@ export function createSplitShadows(game, sun, dyn, near = null) {
       // pace or the player moves fast; only a scene of walkers keeps the half rate (2 cm of lag, invisible; measured cost of
       // the full rate at the Keys spawn: +0.7 ms CPU, GPU inside the noise). game.dynShadowHalfRate: true = always half
       // (old behavior), false = always full.
-      const hr = game.dynShadowHalfRate ?? (game.lookR2 === false ? true : 'auto'); // game.lookR2 = false: the overnight half rate (A/B)
+      const hr =
+        game.dynShadowHalfRate ?? (game.lookR2 === false ? true : 'auto'); // game.lookR2 = false: the overnight half rate (A/B)
       let half = hr === true;
       if (hr === 'auto') {
         this._ft = (this._ft || 0) - dt;
@@ -347,7 +442,9 @@ export function createSplitShadows(game, sun, dyn, near = null) {
             }
           if (!fast && f && this._pp)
             fast = Math.hypot(f.x - this._pp.x, f.z - this._pp.z) > 4.5 * 0.25; // player sprinting / ragdoll flight
-          if (f) (((this._pp || (this._pp = { x: 0, z: 0 })).x = f.x), (this._pp.z = f.z));
+          if (f)
+            (((this._pp || (this._pp = { x: 0, z: 0 })).x = f.x),
+              (this._pp.z = f.z));
           this._fast = fast;
         }
         half = !this._fast;
@@ -360,6 +457,7 @@ export function createSplitShadows(game, sun, dyn, near = null) {
         this._f = 0;
       }
       this.dynHalf = half;
+      if (DYN_SKIP && dynSkip.on) scanOne();
       tagT -= dt;
       try {
         if (tagT <= 0) {

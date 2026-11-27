@@ -66,7 +66,12 @@ const _t = new THREE.Vector3(),
 
 // scalpGeo: head-mesh triangles inside the hair mask (positions, normals, uv, skinIndex, skinWeight in bind space);
 // mask: 512x512 RGBA pixels of head_hair.webp (r = hair, g = length); state: { uHairLen, uHairC, uComb }
-export function buildHairCards(scalpGeo, mask, state, { count = 2200, seed = 3 } = {}) {
+export function buildHairCards(
+  scalpGeo,
+  mask,
+  state,
+  { count = 2200, seed = 3 } = {},
+) {
   const pos = scalpGeo.attributes.position,
     nrm = scalpGeo.attributes.normal,
     uv = scalpGeo.attributes.uv;
@@ -216,7 +221,10 @@ export function buildHairCards(scalpGeo, mask, state, { count = 2200, seed = 3 }
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uRenderR2 = RENDER_R2;
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform float uRenderR2;')
+      .replace(
+        '#include <common>',
+        '#include <common>\nuniform float uRenderR2;',
+      )
       .replace('#include <alphatest_fragment>', A2C_R2_GLSL);
   };
   m.customProgramCacheKey = () => 'nicoHairCardsR2';

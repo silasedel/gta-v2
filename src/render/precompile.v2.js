@@ -37,7 +37,8 @@ const stats = { queued: 0, compiled: 0, ms: 0, errors: 0 };
 let gameRef = null;
 const done = new WeakSet();
 
-const OFF = typeof location !== 'undefined' && /[?&]noprecompile\b/.test(location.search); // A/B tests
+const OFF =
+  typeof location !== 'undefined' && /[?&]noprecompile\b/.test(location.search); // A/B tests
 function enqueue(x) {
   if (x && !OFF) {
     pending.push(x);
@@ -50,7 +51,17 @@ function enqueue(x) {
 if (!GLTFLoader.prototype.__psPrecompile) {
   GLTFLoader.prototype.__psPrecompile = true;
   const parse0 = GLTFLoader.prototype.parse;
+  const parsed = new Map(); // diagnostics (Nov 22): the same file parsed again = decoded and uploaded again
   GLTFLoader.prototype.parse = function (data, path, onLoad, onError) {
+    const key = path + '|' + (data?.byteLength ?? data?.length ?? 0);
+    const n = (parsed.get(key) || 0) + 1;
+    parsed.set(key, n);
+    stats.parses = (stats.parses || 0) + 1;
+    if (n > 1) {
+      stats.reparses = (stats.reparses || 0) + 1;
+      stats.reparseMB =
+        (stats.reparseMB || 0) + (data?.byteLength || 0) / 1048576;
+    }
     return parse0.call(
       this,
       data,
@@ -85,7 +96,8 @@ if (!THREE.Object3D.prototype.__psAddHook) {
   const add0 = THREE.Object3D.prototype.add;
   THREE.Object3D.prototype.add = function (...objs) {
     if (gameRef && gameRef.ready && !OFF)
-      for (const o of objs) if (o && o.isObject3D && added.length < 4000) added.push(o);
+      for (const o of objs)
+        if (o && o.isObject3D && added.length < 4000) added.push(o);
     return add0.apply(this, objs);
   };
 }
@@ -117,6 +129,12 @@ function nearViewer(c, g) {
 function inScene(o, scene) {
   for (let p = o; p; p = p.parent) if (p === scene) return true;
   return false;
+}
+// Nov 22 (agent S): readiness from the off-frame poller (perf/shaderGate.v2.js game.progPoll) when it exists:
+// program.isReady() is a synchronous GPU-process round trip (tens of ms inside a busy frame)
+function progReady(p) {
+  const poll = gameRef?.progPoll;
+  return poll ? poll.ok(p) : p.isReady();
 }
 function beforeFrame() {
   const g = gameRef;
@@ -154,7 +172,9 @@ function beforeFrame() {
       } catch (e) {
         continue;
       }
-      const progs = r.info.programs.slice(n0).filter((p) => p.isReady && !p.isReady());
+      const progs = r.info.programs
+        .slice(n0)
+        .filter((p) => p.isReady && !p.isReady());
       if (!progs.length) continue;
       // never held back near the camera or the player (lead: a prop or car popping in next to you looks worse than a
       // one-time hitch): those draw this frame and wait for their shader as before
@@ -177,7 +197,10 @@ function beforeFrame() {
   } else if (added.length) added.length = 0;
   for (let i = waiting.length - 1; i >= 0; i--) {
     const w = waiting[i];
-    if (performance.now() - w.t > MAX_WAIT || w.progs.every((p) => p.isReady())) {
+    if (
+      performance.now() - w.t > MAX_WAIT ||
+      w.progs.every((p) => progReady(p))
+    ) {
       for (const c of w.hidden) c.layers.enable(0);
       waiting.splice(i, 1);
     }
@@ -190,12 +213,21 @@ const dummyGeo = (() => {
     'position',
     new THREE.Float32BufferAttribute([0, 0, 0, 0.01, 0, 0, 0, 0.01, 0], 3),
   );
-  g.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0], 3));
+  g.setAttribute(
+    'normal',
+    new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0], 3),
+  );
   g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 0, 1], 2));
-  g.setAttribute('color', new THREE.Float32BufferAttribute([1, 1, 1, 1, 1, 1, 1, 1, 1], 3));
+  g.setAttribute(
+    'color',
+    new THREE.Float32BufferAttribute([1, 1, 1, 1, 1, 1, 1, 1, 1], 3),
+  );
   return g;
 })();
 const I = new THREE.Matrix4();
+const INST_VARIANTS =
+  typeof location !== 'undefined' &&
+  /[?&]precompileinst=1\b/.test(location.search);
 
 // Work is split into small batches (at most ~4 materials = 12 programs) and a new batch starts only when the GPU has
 // linked the previous one, so the GPU process is never flooded with compiles (that stalls frames too).
@@ -242,12 +274,18 @@ function expand(item) {
 function compileBatch() {
   const game = gameRef,
     r = game.renderer;
-  if (lastProgs.some((p) => p.isReady && !p.isReady())) return; // GPU still linking the last batch
+  if (lastProgs.some((p) => p.isReady && !progReady(p))) return; // GPU still linking the last batch
   const n0 = r.info.programs.length;
   const root = new THREE.Group();
+  // crash pass (Nov 21): only the variant the model is loaded as. The two speculative instanced variants per material
+  // (plain instanced, instanced with colors) tripled the program count (most were never drawn) and every program is
+  // several Metal pipelines in the GPU process (~0.5 s of compiler time each): the compile storms and GPU memory of the
+  // robbery run. A variant that is really drawn is now compiled in the background by the shader gate
+  // (perf/shaderGate.v2.js) or held back by show-when-ready above. ?precompileinst=1 = old (all three).
   for (let i = 0; i < 4 && matQ.length; i++) {
     const m = matQ.shift();
     root.add(new THREE.Mesh(dummyGeo, m));
+    if (!INST_VARIANTS) continue;
     const a = new THREE.InstancedMesh(dummyGeo, m, 1);
     a.setMatrixAt(0, I);
     root.add(a);
@@ -256,10 +294,11 @@ function compileBatch() {
     b.setColorAt(0, new THREE.Color(1, 1, 1));
     root.add(b);
   }
-  if (root.children.length) compileForGame(r, THREE, root, game.camera, game.scene);
+  if (root.children.length)
+    compileForGame(r, THREE, root, game.camera, game.scene);
   for (const c of root.children) if (c.isInstancedMesh) c.dispose();
   lastProgs = r.info.programs.slice(n0);
-  stats.compiled += root.children.length / 3;
+  stats.compiled += root.children.length / (INST_VARIANTS ? 3 : 1);
 }
 
 export async function initV2(game) {
@@ -296,9 +335,14 @@ export async function initV2(game) {
     } catch (e) {
       /* no kit */
     }
-    for (const kit of [game.houses?.kit, game.nicoHouse?.house?.kit, game.nicoHouse?.kit]) {
+    for (const kit of [
+      game.houses?.kit,
+      game.nicoHouse?.house?.kit,
+      game.nicoHouse?.kit,
+    ]) {
       try {
-        if (kit?.materials?.values) for (const m of kit.materials.values()) add(m);
+        if (kit?.materials?.values)
+          for (const m of kit.materials.values()) add(m);
       } catch (e) {
         /* */
       }
@@ -308,22 +352,47 @@ export async function initV2(game) {
   scanRegistries();
   setInterval(scanRegistries, 10000);
   // worker: one queued item per ~120 ms, only when the frame has time (never inside a frame)
+  // Nov 22 (agent S): a texture is uploaded only once the GPU has finished the last frame (perf/gpuFence.v2.js), so its
+  // transfer-buffer chunks do not wait behind a whole frame and its swap (60-190 ms main-thread stalls in the trace).
+  // After 1.5 s of a busy GPU it goes anyway (as before).
+  let texWait = 0;
+  const uploadOne = () => {
+    const t0 = performance.now();
+    const t = texQ.shift();
+    try {
+      if (t.image && (t.image.width || t.image.data)) {
+        game.renderer.initTexture(t);
+        stats.textures = (stats.textures || 0) + 1;
+      }
+    } catch (e) {
+      /* drawn later instead */
+    }
+    stats.ms += performance.now() - t0;
+  };
+  // textures: their own loop, polling the fence every 8 ms while the GPU is busy
+  const texTick = () => {
+    if (!game.renderer || !game.camera || !texQ.length) {
+      setTimeout(texTick, texQ.length ? 60 : 200);
+      return;
+    }
+    if (
+      game.gpuFence &&
+      !game.gpuFence.ready() &&
+      (texWait ||= performance.now()) > performance.now() - 1500
+    ) {
+      stats.texDeferred = (stats.texDeferred || 0) + 1;
+      setTimeout(texTick, 8);
+      return;
+    }
+    texWait = 0;
+    uploadOne();
+    setTimeout(texTick, 60);
+  };
+  const GATED = !!game.gpuFence && !/[?&]gpufence=0\b/.test(location.search);
   const tick = () => {
     setTimeout(tick, pending.length || texQ.length || matQ.length ? 60 : 400);
     if (!game.renderer || !game.camera) return;
-    if (texQ.length) {
-      const t0 = performance.now();
-      const t = texQ.shift();
-      try {
-        if (t.image && (t.image.width || t.image.data)) {
-          game.renderer.initTexture(t);
-          stats.textures = (stats.textures || 0) + 1;
-        }
-      } catch (e) {
-        /* drawn later instead */
-      }
-      stats.ms += performance.now() - t0;
-    }
+    if (texQ.length && !GATED) uploadOne();
     if (!pending.length && !matQ.length) return;
     const t0 = performance.now();
     try {
@@ -334,5 +403,6 @@ export async function initV2(game) {
     }
     stats.ms += performance.now() - t0;
   };
+  if (GATED) setTimeout(texTick, 400);
   setTimeout(tick, 400);
 }

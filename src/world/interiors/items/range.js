@@ -77,8 +77,13 @@ registerForm('fruit', {
   px: 48,
   build(F, p) {
     const r = p.r || 0.04;
-    F.sphere(r, 0, r * (p.sy || 0.9), 0, (u, v) => uvL(u, v), 9, [1, p.sy || 0.9, 1]);
-    if (p.stem !== false) F.cyl(0.003, 0.002, 0.012, 0, r * (p.sy || 0.9) * 2 + 0.004, 0, 0, 4);
+    F.sphere(r, 0, r * (p.sy || 0.9), 0, (u, v) => uvL(u, v), 9, [
+      1,
+      p.sy || 0.9,
+      1,
+    ]);
+    if (p.stem !== false)
+      F.cyl(0.003, 0.002, 0.012, 0, r * (p.sy || 0.9) * 2 + 0.004, 0, 0, 4);
     return F.done({ hold: 'hand', food: true });
   },
 });
@@ -97,7 +102,10 @@ registerForm('pump', {
         [r * 0.5, h * 0.95],
         [r * 0.3, h],
       ],
-      (u, y) => (y > h * 0.1 && y < h * 0.82 ? uvL(u, ((y - h * 0.1) / (h * 0.72)) * 0.8) : uvS(1)),
+      (u, y) =>
+        y > h * 0.1 && y < h * 0.82
+          ? uvL(u, ((y - h * 0.1) / (h * 0.72)) * 0.8)
+          : uvS(1),
       12,
     );
     F.cyl(0.008, 0.008, 0.04, 0, h + 0.02, 0, 0, 6);
@@ -116,7 +124,8 @@ registerForm('hardcase', {
     F.geo(
       new THREE.BoxGeometry(w, h, d),
       new THREE.Matrix4().makeTranslation(0, h / 2, 0),
-      (u, v, pos, n) => (n.y > 0.5 ? uvL(pos.x / w + 0.5, 0.5 - pos.z / d) : uvS(1)),
+      (u, v, pos, n) =>
+        n.y > 0.5 ? uvL(pos.x / w + 0.5, 0.5 - pos.z / d) : uvS(1),
     );
     F.box(0.1, 0.02, 0.025, 0, h * 0.6, d / 2 + 0.012, 3);
     return F.done({ hold: 'hand' });
@@ -330,7 +339,10 @@ registerBrands([
     shape: 'plain',
     on: '#ffffff',
   }),
-  B('farmfresh', 'Fresh', '#3a9a3a', '#ffffff', '#ffffff', { font: 'round', shape: 'plain' }),
+  B('farmfresh', 'Fresh', '#3a9a3a', '#ffffff', '#ffffff', {
+    font: 'round',
+    shape: 'plain',
+  }),
 ]);
 
 // ---------------------------------------------------------------- products
@@ -373,7 +385,14 @@ const add = (dept, id, name, brand, form, params, price, art, x = {}) => {
     'box',
     BOXL,
     4.49 + (i % 3),
-    { style: 'box', bg, bg2, icon: ic, iconC: bg2, flavor: n.split(' ').slice(1).join(' ') },
+    {
+      style: 'box',
+      bg,
+      bg2,
+      icon: ic,
+      iconC: bg2,
+      flavor: n.split(' ').slice(1).join(' '),
+    },
     { category: 'food' },
   ),
 );
@@ -394,7 +413,14 @@ const add = (dept, id, name, brand, form, params, price, art, x = {}) => {
     'box',
     BOXM,
     3.29 + (i % 2),
-    { style: 'box', bg, bg2, icon: 'chip', iconC: bg2, flavor: n.split(' ').slice(-1)[0] },
+    {
+      style: 'box',
+      bg,
+      bg2,
+      icon: 'chip',
+      iconC: bg2,
+      flavor: n.split(' ').slice(-1)[0],
+    },
     { category: 'food' },
   ),
 );
@@ -539,7 +565,12 @@ const add = (dept, id, name, brand, form, params, price, art, x = {}) => {
     'jug',
     { w: 0.17, h: 0.29 },
     11.99,
-    { style: 'plain', bg: ['#35c6f4', '#f4f4f4', '#ff8a1f'][i], bg2: '#1554c0', flavor: f },
+    {
+      style: 'plain',
+      bg: ['#35c6f4', '#f4f4f4', '#ff8a1f'][i],
+      bg2: '#1554c0',
+      flavor: f,
+    },
     {
       category: 'household',
       swatch: ['#1554c0', ['#35c6f4', '#f4f4f4', '#ff8a1f'][i], '#fff', '#ccc'],
@@ -555,10 +586,20 @@ const add = (dept, id, name, brand, form, params, price, art, x = {}) => {
     'bottle',
     { r: 0.04, h: 0.27, l0: 0.25, l1: 0.75 },
     4.29,
-    { style: 'wrap', bg: ['#f7e93c', '#b89adf', '#ffffff'][i], bg2: '#1fa3a3', flavor: f },
+    {
+      style: 'wrap',
+      bg: ['#f7e93c', '#b89adf', '#ffffff'][i],
+      bg2: '#1fa3a3',
+      flavor: f,
+    },
     {
       category: 'household',
-      swatch: ['#ffffff', ['#f7e93c', '#b89adf', '#e9f6fb'][i], '#1fa3a3', '#ccc'],
+      swatch: [
+        '#ffffff',
+        ['#f7e93c', '#b89adf', '#e9f6fb'][i],
+        '#1fa3a3',
+        '#ccc',
+      ],
     },
   ),
 );
@@ -578,7 +619,10 @@ const add = (dept, id, name, brand, form, params, price, art, x = {}) => {
       ink: '#3a1a6a',
       flavor: f,
     },
-    { category: 'household', swatch: ['#ffffff', '#f4f4f0', '#7a3fb0', '#ccc'] },
+    {
+      category: 'household',
+      swatch: ['#ffffff', '#f4f4f0', '#7a3fb0', '#ccc'],
+    },
   ),
 );
 // pet food (big bags) and cans
@@ -689,7 +733,13 @@ add(
   'box',
   { w: 0.3, h: 0.07, d: 0.11 },
   4.29,
-  { style: 'box', bg: '#f1e9d6', bg2: '#3a9a3a', flavor: '12 Large', burst: false },
+  {
+    style: 'box',
+    bg: '#f1e9d6',
+    bg2: '#3a9a3a',
+    flavor: '12 Large',
+    burst: false,
+  },
   { category: 'food' },
 );
 // frozen (boxes in the freezer doors)
@@ -707,7 +757,11 @@ add(
     f,
     ['nonna', 'nonna', 'kettle', 'cocobay', 'cocobay', 'verde'][i],
     i > 2 && i < 5 ? 'tub' : 'box',
-    i > 2 && i < 5 ? { r: 0.07, h: 0.13 } : i < 2 ? { w: 0.27, h: 0.27, d: 0.05 } : BOXM,
+    i > 2 && i < 5
+      ? { r: 0.07, h: 0.13 }
+      : i < 2
+        ? { w: 0.27, h: 0.27, d: 0.05 }
+        : BOXM,
     5.99,
     {
       style: i > 2 && i < 5 ? 'wrap' : 'box',
@@ -766,7 +820,10 @@ SP.forEach(([b, n, liq, nk], i) =>
     b,
     'spirit',
     {
-      r: [0.041, 0.041, 0.038, 0.038, 0.043, 0.043, 0.04, 0.04, 0.039, 0.04, 0.042, 0.041][i],
+      r: [
+        0.041, 0.041, 0.038, 0.038, 0.043, 0.043, 0.04, 0.04, 0.039, 0.04,
+        0.042, 0.041,
+      ][i],
       h: 0.29,
       neck: nk,
     },
@@ -809,7 +866,12 @@ SP.slice(0, 8).forEach(([b, n, liq], i) =>
     { r: 0.014, h: 0.1, neck: 0.3, seg: 8 },
     2.49,
     { style: 'wrap', flavor: 'Mini', burst: false },
-    { category: 'drink', age: 21, shelf: 'counter', swatch: ['#16181c', liq, '#ffffff', '#ccc'] },
+    {
+      category: 'drink',
+      age: 21,
+      shelf: 'counter',
+      swatch: ['#16181c', liq, '#ffffff', '#ccc'],
+    },
   ),
 );
 [
@@ -852,7 +914,11 @@ SP.slice(0, 8).forEach(([b, n, liq], i) =>
     { r: 0.036, h: 0.3 },
     3.49,
     { style: 'wrap', flavor: i ? 'Lager' : 'Malt Liquor' },
-    { category: 'drink', age: 21, swatch: ['#c9a24a', glass, '#ffffff', '#ccc'] },
+    {
+      category: 'drink',
+      age: 21,
+      swatch: ['#c9a24a', glass, '#ffffff', '#ccc'],
+    },
   ),
 );
 // gun counter gear: ammo boxes, targets, cleaning kits, cases, ear muffs (boxes); no firearms as shelf items
@@ -966,17 +1032,31 @@ add(
     'mags',
     'mag-' + i,
     f,
-    ['sunmill', 'palmetto', 'softa', 'redhawk', 'hurricane', 'kingfish', 'marisol', 'brightwave'][
-      i
-    ],
+    [
+      'sunmill',
+      'palmetto',
+      'softa',
+      'redhawk',
+      'hurricane',
+      'kingfish',
+      'marisol',
+      'brightwave',
+    ][i],
     'flat',
     { w: 0.21, h: 0.275, t: 0.006 },
     5.99,
     {
       style: 'card',
-      bg: ['#c8102e', '#1fa3a3', '#ff5fa2', '#ff8a1f', '#16181c', '#1554c0', '#16181c', '#35c6f4'][
-        i
-      ],
+      bg: [
+        '#c8102e',
+        '#1fa3a3',
+        '#ff5fa2',
+        '#ff8a1f',
+        '#16181c',
+        '#1554c0',
+        '#16181c',
+        '#35c6f4',
+      ][i],
       bg2: '#ffffff',
       flavor: f,
       burst: true,

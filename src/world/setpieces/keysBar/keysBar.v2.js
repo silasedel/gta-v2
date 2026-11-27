@@ -82,7 +82,10 @@ function clear(game, sp) {
     const ne = G?.nearestEdge?.(x, z, null, 30);
     if (ne && ne.dist < (ne.edge?.width || 7) / 2 + 1.5) return false;
     for (const b of B)
-      if (Math.abs(b.x - x) < (b.w || 10) / 2 + 1.5 && Math.abs(b.z - z) < (b.d || 10) / 2 + 1.5)
+      if (
+        Math.abs(b.x - x) < (b.w || 10) / 2 + 1.5 &&
+        Math.abs(b.z - z) < (b.d || 10) / 2 + 1.5
+      )
         return false;
   }
   return true;
@@ -92,7 +95,8 @@ function settle(game, sp) {
     if (!game.city?.roadGraph?.nearestEdge || clear(game, sp)) return sp;
     const tries = [];
     for (let dx = -18; dx <= 18; dx += 2)
-      for (let dz = -10; dz <= 6; dz += 2) tries.push([Math.abs(dx) + Math.abs(dz) * 1.2, dx, dz]);
+      for (let dz = -10; dz <= 6; dz += 2)
+        tries.push([Math.abs(dx) + Math.abs(dz) * 1.2, dx, dz]);
     tries.sort((a, b) => a[0] - b[0]);
     for (const [, dx, dz] of tries) {
       const [x, z] = toWorld(sp, dx, dz),
@@ -161,8 +165,13 @@ export async function initV2(game) {
     );
     return;
   }
-  if (spot.wanted || (spot.from === 'layout' && game.city?.isWater?.(spot.x, spot.z))) {
-    console.info('[keys-bar] no clear land beside the highway in the loaded world yet; not placed');
+  if (
+    spot.wanted ||
+    (spot.from === 'layout' && game.city?.isWater?.(spot.x, spot.z))
+  ) {
+    console.info(
+      '[keys-bar] no clear land beside the highway in the loaded world yet; not placed',
+    );
     game.keysBarLayoutSpot = spot;
     return;
   }
@@ -181,7 +190,8 @@ export async function initV2(game) {
   const { world, RAPIER } = game,
     q = new THREE.Quaternion(),
     v = new THREE.Vector3(),
-    W = (p) => v.set(p[0], p[1], p[2]).applyMatrix4(bar.group.matrixWorld).toArray();
+    W = (p) =>
+      v.set(p[0], p[1], p[2]).applyMatrix4(bar.group.matrixWorld).toArray();
   let made = 0;
   try {
     game.sand?.addArea?.({
@@ -207,7 +217,9 @@ export async function initV2(game) {
           ? RAPIER.ColliderDesc.cylinder(c.hh, c.r)
           : RAPIER.ColliderDesc.cuboid(c.hx, c.hy, c.hz);
       world.createCollider(
-        d.setTranslation(v.x, v.y, v.z).setRotation({ x: q.x, y: q.y, z: q.z, w: q.w }),
+        d
+          .setTranslation(v.x, v.y, v.z)
+          .setRotation({ x: q.x, y: q.y, z: q.z, w: q.w }),
       );
       made++;
     } catch (e) {
@@ -247,17 +259,26 @@ export async function initV2(game) {
     const P = game.player?.position;
     if (!P || P.distanceToSquared(bar.group.position) > 400 * 400) return;
     // first time the player comes near: a few locals at the standing spots (the NPC system fills the seated anchors later)
-    if (!peopled && P.distanceToSquared(bar.group.position) < 160 * 160 && game.peds?.spawnAt) {
+    if (
+      !peopled &&
+      P.distanceToSquared(bar.group.position) < 160 * 160 &&
+      game.peds?.spawnAt
+    ) {
       peopled = true;
-      for (const a of anchors.patrons.filter((a) => /^(dance|chat|rail[01])/.test(a.id))) {
+      for (const a of anchors.patrons.filter((a) =>
+        /^(dance|chat|rail[01])/.test(a.id),
+      )) {
         try {
-          const p = game.peds.spawnAt(new THREE.Vector3(a.pos[0], a.pos[1], a.pos[2]), {
-            heading: a.heading,
-            anchor: a,
-            pose: a.pose,
-            idle: true,
-            venue: 'keys_bar',
-          });
+          const p = game.peds.spawnAt(
+            new THREE.Vector3(a.pos[0], a.pos[1], a.pos[2]),
+            {
+              heading: a.heading,
+              anchor: a,
+              pose: a.pose,
+              idle: true,
+              venue: 'keys_bar',
+            },
+          );
           if (p) people.push(p);
         } catch (e) {
           /* the ped system decides */
@@ -299,5 +320,9 @@ export async function initV2(game) {
     stats: bar.stats,
     brandsUsed: bar.brandsUsed,
   };
-  game.emit?.('keysBar:ready', { position: bar.group.position, heading: spot.heading, anchors });
+  game.emit?.('keysBar:ready', {
+    position: bar.group.position,
+    heading: spot.heading,
+    anchors,
+  });
 }

@@ -12,12 +12,30 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { carPaint, R3PAINT } from '../model/materials.js';
-import { trimMaterial, glassMaterial, lampMaterial, SHEET, R3CAR } from '../model/body/mats.js';
+import {
+  trimMaterial,
+  glassMaterial,
+  lampMaterial,
+  SHEET,
+  R3CAR,
+} from '../model/body/mats.js';
 import { wheelMat } from '../model/body/wheel.js';
 import { plateMaterial } from '../model/extras.js';
 import { FAR_LOD_M, buildFarGeometry, farMaterial } from './farLod.js';
+// cars past this range draw nothing (times 2.2 for heavy vehicles); ?carcull=0 = draw the far mesh at any range
+const CAR_CULL_M =
+  typeof location !== 'undefined' && /[?&]carcull=0\b/.test(location.search)
+    ? 0
+    : 900;
+import { dedupeLayers, CAR_LAYERS } from './layers.js';
 
-const BASE = (import.meta.env?.BASE_URL || '/') + 'assets/vehicles/cars/';
+// ?carsdir=<name> loads the fleet from assets/vehicles/<name>/ (A/B shots against an older export); default cars
+const CARS_DIR =
+  (typeof location !== 'undefined' &&
+    /[?&]carsdir=([a-z0-9_]+)/.exec(location.search)?.[1]) ||
+  'cars';
+const BASE =
+  (import.meta.env?.BASE_URL || '/') + 'assets/vehicles/' + CARS_DIR + '/';
 let _loader = null;
 function loader() {
   if (_loader) return _loader;
@@ -34,7 +52,9 @@ export const glbStats = { loaded: 0, failed: 0, ms: 0, bytes: 0 };
 
 // ------------------------------------------------------------------ attribute conversion (once per model)
 function unpackRM(a) {
-  return a >= 0.5 ? [Math.min(1, (a - 0.5) / 0.49), 1] : [Math.min(1, a / 0.49), 0];
+  return a >= 0.5
+    ? [Math.min(1, (a - 0.5) / 0.49), 1]
+    : [Math.min(1, a / 0.49), 0];
 }
 function col4(g) {
   const c = g.getAttribute('color');
@@ -82,7 +102,8 @@ function calibrate(rgb, rm, i) {
     lo = 0.55;
     hi = 0.8;
     ro = Math.min(0.5, Math.max(0.08, ro));
-  } else if (L < 0.06) ro = ro < 0.25 ? 0.22 : Math.max(0.5, Math.min(0.95, ro));
+  } else if (L < 0.06)
+    ro = ro < 0.25 ? 0.22 : Math.max(0.5, Math.min(0.95, ro));
   else ro = Math.min(0.95, Math.max(0.32, ro));
   if (L > hi) {
     const k = hi / L;
@@ -129,7 +150,8 @@ function cabinTest(P) {
   const [xLo, xHi] = mk(ny * nz),
     [zLo, zHi] = mk(nx * ny),
     [yLo, yHi] = mk(nx * nz);
-  const cell = (v, o0, n) => Math.min(n - 1, Math.max(0, Math.round((v - o0) / C)));
+  const cell = (v, o0, n) =>
+    Math.min(n - 1, Math.max(0, Math.round((v - o0) / C)));
   const add = (x, y, z) => {
     const i = cell(x, o.x, nx),
       j = cell(y, o.y, ny),
@@ -178,7 +200,11 @@ function cabinTest(P) {
           const a = u / n,
             b = v / n,
             c = 1 - a - b;
-          add(ax * a + bx * b + dx * c, ay * a + by * b + dy * c, az * a + bz * b + dz * c);
+          add(
+            ax * a + bx * b + dx * c,
+            ay * a + by * b + dy * c,
+            az * a + bz * b + dz * c,
+          );
         }
     }
   }
@@ -256,7 +282,8 @@ function interiorGeo(g, color, own) {
 // car = white cabin) and the paint shader's clear coat.  Paint triangles enclosed by the shell on all axes (cabinTest: inside in
 // x and z, under the roof or glass) move to the trim slot as charcoal leather / plastic before the slots are prepared.
 // ?cabsplit=0 = old.
-const NO_CABSPLIT = typeof location !== 'undefined' && /[?&]cabsplit=0\b/.test(location.search);
+const NO_CABSPLIT =
+  typeof location !== 'undefined' && /[?&]cabsplit=0\b/.test(location.search);
 // A/B: ?farlod=0 (or globalThis.__noFarLod = true at runtime) keeps the per-slot LOD1 out to the culling distance
 if (typeof location !== 'undefined' && /[?&]farlod=0\b/.test(location.search)) {
   globalThis.__noFarLod = true;
@@ -307,7 +334,10 @@ function cabinPaintToTrim(P, inCab) {
         for (let k = 0; k < n; k++) dst[i * n + k] = src[order[i] * n + k];
       o.setAttribute(name, new THREE.BufferAttribute(dst, n, A.normalized));
     }
-    const idx = order.length > 65535 ? new Uint32Array(list.length) : new Uint16Array(list.length);
+    const idx =
+      order.length > 65535
+        ? new Uint32Array(list.length)
+        : new Uint16Array(list.length);
     for (let i = 0; i < list.length; i++) idx[i] = remap[list[i]];
     o.setIndex(new THREE.BufferAttribute(idx, 1));
     o.userData = { ...g.userData };
@@ -432,7 +462,9 @@ function singlePane(g, w) {
     cz = (z0 + z1) / 2; // cabin center (low: windshields lean over it)
   const C = 0.04,
     K = (x, y, z) =>
-      ((Math.floor(x / C) + 512) * 1024 + Math.floor(y / C) + 512) * 1024 + Math.floor(z / C) + 512;
+      ((Math.floor(x / C) + 512) * 1024 + Math.floor(y / C) + 512) * 1024 +
+      Math.floor(z / C) +
+      512;
   const grid = new Map();
   for (let t = 0; t < nt; t++)
     if (win[t]) {
@@ -459,11 +491,17 @@ function singlePane(g, w) {
     for (let dx = -1; dx <= 1 && !inner; dx++)
       for (let dy = -1; dy <= 1 && !inner; dy++)
         for (let dz = -1; dz <= 1 && !inner; dz++) {
-          const l = grid.get(((gx + dx + 512) * 1024 + gy + dy + 512) * 1024 + gz + dz + 512);
+          const l = grid.get(
+            ((gx + dx + 512) * 1024 + gy + dy + 512) * 1024 + gz + dz + 512,
+          );
           if (!l) continue;
           for (const u of l) {
             if (u === t || drop[u]) continue;
-            if (Math.abs(nx * nor[u * 3] + ny * nor[u * 3 + 1] + nz * nor[u * 3 + 2]) < 0.94)
+            if (
+              Math.abs(
+                nx * nor[u * 3] + ny * nor[u * 3 + 1] + nz * nor[u * 3 + 2],
+              ) < 0.94
+            )
               continue;
             const qx = cen[u * 3] - px,
               qy = cen[u * 3 + 1] - py,
@@ -473,7 +511,11 @@ function singlePane(g, w) {
             const lat = Math.hypot(qx - d * nx, qy - d * ny, qz - d * nz);
             if (lat > 0.035) continue;
             if (
-              Math.hypot(cen[u * 3] - cx, cen[u * 3 + 1] - cy, cen[u * 3 + 2] - cz) >
+              Math.hypot(
+                cen[u * 3] - cx,
+                cen[u * 3 + 1] - cy,
+                cen[u * 3 + 2] - cz,
+              ) >
               r0 + 0.0015
             ) {
               inner = true;
@@ -488,7 +530,8 @@ function singlePane(g, w) {
   }
   if (!nd) return;
   const keep = [];
-  for (let t = 0; t < nt; t++) if (!drop[t]) keep.push(vi(t, 0), vi(t, 1), vi(t, 2));
+  for (let t = 0; t < nt; t++)
+    if (!drop[t]) keep.push(vi(t, 0), vi(t, 1), vi(t, 2));
   g.setIndex(keep);
   g.userData.paneDropped = nd;
 }
@@ -508,13 +551,29 @@ function prepLamp(g, inCab = null) {
   const uv = g.getAttribute('uv'),
     uvs = new Float32Array(n * 2);
   const [px, py, pw, ph] = SHEET.plate;
+  // Nov 22 (user: Florida plates on every car): the model's own plate faces (plate channel 14) become a blank dark
+  // bracket. Florida has no front plate, and the rear plate is one real plate mesh on the mount (buildGlbCar), so the
+  // source plates (mirrored on some trucks, front plates on sedan2 / suv7 / suv9 / truck10 / van5 / police1) never show.
+  // Their bounds are kept: a car without a measured rear mount gets its plate where the source plate was.
+  const pos = g.getAttribute('position'),
+    plateBox = { front: null, rear: null };
+  const bracket = !globalThis.__plateLegacy;
   for (let i = 0; i < n; i++) {
     ch[i] = Math.round(a[i] * 16);
     rm[i * 2] = 0.22;
     rm[i * 2 + 1] = 0;
     const u = uv ? uv.getX(i) : -1,
       v = uv ? uv.getY(i) : -1;
-    if (ch[i] === 14 && u > -0.5) {
+    if (ch[i] === 14 && bracket) {
+      const side = pos.getZ(i) > 0 ? 'front' : 'rear';
+      const b = (plateBox[side] ||= new THREE.Box3());
+      b.expandByPoint(new THREE.Vector3().fromBufferAttribute(pos, i));
+      ch[i] = 0;
+      rgb[i * 3] = rgb[i * 3 + 1] = rgb[i * 3 + 2] = 0.035;
+      rm[i * 2] = 0.6;
+      uvs[i * 2] = WHITE_UV[0];
+      uvs[i * 2 + 1] = WHITE_UV[1];
+    } else if (ch[i] === 14 && u > -0.5) {
       // plate: 0..1 over the plate -> the plate region of the decal sheet
       uvs[i * 2] = (px + u * pw) / SHEET.w;
       uvs[i * 2 + 1] = 1 - (py + (1 - v) * ph) / SHEET.h;
@@ -529,6 +588,7 @@ function prepLamp(g, inCab = null) {
   g.setAttribute('aLamp', new THREE.BufferAttribute(ch, 1));
   g.setAttribute('aRM', new THREE.BufferAttribute(rm, 2));
   g.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+  g.userData.plateBox = plateBox;
   return g;
 }
 function prepPaint(g, level = 0) {
@@ -565,7 +625,9 @@ function paintNormals(g, creaseDeg) {
     O = 65536; // 0.25 mm grid, +-16 m (key < 2^51: exact)
   for (let i = 0; i < nv; i++) {
     const k =
-      ((Math.round(pa[i * 3] * Q) + O) * 131072 + (Math.round(pa[i * 3 + 1] * Q) + O)) * 131072 +
+      ((Math.round(pa[i * 3] * Q) + O) * 131072 +
+        (Math.round(pa[i * 3 + 1] * Q) + O)) *
+        131072 +
       (Math.round(pa[i * 3 + 2] * Q) + O);
     let id = map.get(k);
     if (id === undefined) {
@@ -687,12 +749,21 @@ function paintNormals(g, creaseDeg) {
     }
   }
   const out = new THREE.BufferGeometry();
-  out.setAttribute('position', new THREE.BufferAttribute(pos.slice(0, nOut * 3), 3));
-  out.setAttribute('normal', new THREE.BufferAttribute(nor.slice(0, nOut * 3), 3));
+  out.setAttribute(
+    'position',
+    new THREE.BufferAttribute(pos.slice(0, nOut * 3), 3),
+  );
+  out.setAttribute(
+    'normal',
+    new THREE.BufferAttribute(nor.slice(0, nOut * 3), 3),
+  );
   const idx = nOut > 65535 ? new Uint32Array(nc) : new Uint16Array(nc);
   for (let c = 0; c < nc; c++) idx[c] = outOf[c];
   out.setIndex(new THREE.BufferAttribute(idx, 1));
-  out.userData = { ...g.userData, paintNormals: { welded: nw, verts: nOut, crease: creaseDeg } };
+  out.userData = {
+    ...g.userData,
+    paintNormals: { welded: nw, verts: nOut, crease: creaseDeg },
+  };
   g.dispose();
   return out;
 }
@@ -700,7 +771,10 @@ function prepWheel(g, fix) {
   prepTrim(g);
   const n = g.getAttribute('position').count;
   g.setAttribute('aTint', new THREE.BufferAttribute(new Float32Array(n), 1));
-  g.setAttribute('aFix', new THREE.BufferAttribute(new Float32Array(n).fill(fix ? 1 : 0), 1));
+  g.setAttribute(
+    'aFix',
+    new THREE.BufferAttribute(new Float32Array(n).fill(fix ? 1 : 0), 1),
+  );
   if (!g.getAttribute('uv'))
     g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2));
   g.deleteAttribute('aPat');
@@ -717,7 +791,13 @@ function whitewall(g, R, tw, band) {
   for (let i = 0; i < p.count; i++) {
     const rr = Math.hypot(p.getY(i), p.getZ(i)) / R,
       L = 0.2126 * c.getX(i) + 0.7152 * c.getY(i) + 0.0722 * c.getZ(i);
-    if (rr > b0 && rr < b1 && L < 0.08 && rm.getY(i) < 0.5 && Math.abs(p.getX(i)) > tw * 0.28) {
+    if (
+      rr > b0 &&
+      rr < b1 &&
+      L < 0.08 &&
+      rm.getY(i) < 0.5 &&
+      Math.abs(p.getX(i)) > tw * 0.28
+    ) {
       c.setXYZ(i, 0.5, 0.48, 0.43);
       rm.setX(i, 0.85);
     }
@@ -736,7 +816,8 @@ function wheelBead(g, r) {
       if (
         rr > 0.45 * r &&
         rr < bead &&
-        0.2126 * col.getX(i) + 0.7152 * col.getY(i) + 0.0722 * col.getZ(i) < 0.09
+        0.2126 * col.getX(i) + 0.7152 * col.getY(i) + 0.0722 * col.getZ(i) <
+          0.09
       )
         bead = rr;
     }
@@ -749,7 +830,8 @@ function radialPart(g, keep) {
     tri = [];
   for (let i = 0; i < p.count; i += 3) {
     let ok = true;
-    for (let j = 0; j < 3 && ok; j++) ok = keep(Math.hypot(p.getY(i + j), p.getZ(i + j)));
+    for (let j = 0; j < 3 && ok; j++)
+      ok = keep(Math.hypot(p.getY(i + j), p.getZ(i + j)));
     if (ok) tri.push(i);
   }
   const out = new THREE.BufferGeometry();
@@ -757,7 +839,10 @@ function radialPart(g, keep) {
     const a = n.getAttribute(k),
       arr = new Float32Array(tri.length * 3 * a.itemSize);
     tri.forEach((t, m) =>
-      arr.set(a.array.subarray(t * a.itemSize, (t + 3) * a.itemSize), m * 3 * a.itemSize),
+      arr.set(
+        a.array.subarray(t * a.itemSize, (t + 3) * a.itemSize),
+        m * 3 * a.itemSize,
+      ),
     );
     out.setAttribute(k, new THREE.BufferAttribute(arr, a.itemSize));
   }
@@ -831,14 +916,22 @@ function addCarcass(g, r) {
       if (
         rr > 0.45 * r &&
         rr < bead &&
-        0.2126 * col.getX(i) + 0.7152 * col.getY(i) + 0.0722 * col.getZ(i) < 0.09
+        0.2126 * col.getX(i) + 0.7152 * col.getY(i) + 0.0722 * col.getZ(i) <
+          0.09
       )
         bead = rr;
     }
   bead = Math.min(r * 0.84, bead + 0.012);
   const xc = (x0 + x1) / 2,
     hw = (x1 - x0) * 0.36; // rings well inside the sidewall: lugs and lettering stay in front
-  const drum = new THREE.CylinderGeometry(r * 0.87, r * 0.87, hw * 2, 40, 1, true);
+  const drum = new THREE.CylinderGeometry(
+    r * 0.87,
+    r * 0.87,
+    hw * 2,
+    40,
+    1,
+    true,
+  );
   drum.rotateZ(Math.PI / 2);
   drum.translate(xc, 0, 0);
   const ringA = new THREE.RingGeometry(bead, r * 0.87, 40, 1);
@@ -864,17 +957,22 @@ function addCarcass(g, r) {
       }
     c.setAttribute(k, new THREE.BufferAttribute(arr, src.itemSize));
   }
-  for (const k of Object.keys(c.attributes)) if (!g.getAttribute(k)) c.deleteAttribute(k);
+  for (const k of Object.keys(c.attributes))
+    if (!g.getAttribute(k)) c.deleteAttribute(k);
   return mergeSafe([g, c]) || g;
 }
 function mergeSafe(list) {
   let gs = list.filter(Boolean);
   if (!gs.length) return null;
   if (gs.length === 1) return gs[0];
-  if (!gs.every((g) => g.index)) gs = gs.map((g) => (g.index ? g.toNonIndexed() : g));
-  const keys = Object.keys(gs[0].attributes).filter((k) => gs.every((g) => g.getAttribute(k)));
+  if (!gs.every((g) => g.index))
+    gs = gs.map((g) => (g.index ? g.toNonIndexed() : g));
+  const keys = Object.keys(gs[0].attributes).filter((k) =>
+    gs.every((g) => g.getAttribute(k)),
+  );
   for (const g of gs)
-    for (const k of Object.keys(g.attributes)) if (!keys.includes(k)) g.deleteAttribute(k);
+    for (const k of Object.keys(g.attributes))
+      if (!keys.includes(k)) g.deleteAttribute(k);
   return mergeGeometries(gs, false);
 }
 
@@ -903,7 +1001,8 @@ function hullPoints(h0, belt = 1, floor = 0.24) {
     let best = -1,
       bv = -1e9;
     for (let i = 0; i < n; i++) {
-      const v = h[i * 3] * d[0] + h[i * 3 + 1] * d[1] * 1.0 + h[i * 3 + 2] * d[2];
+      const v =
+        h[i * 3] * d[0] + h[i * 3 + 1] * d[1] * 1.0 + h[i * 3 + 2] * d[2];
       if (v > bv) {
         bv = v;
         best = i;
@@ -922,6 +1021,39 @@ function hullPoints(h0, belt = 1, floor = 0.24) {
 }
 // r3 close-ups (user: "weird looking tires"): sedan1's source wheel is a torn rim (a jagged spoke triangle in a black disc),
 // hatch1's is a flat gray disc with a hub (no spokes).  Both borrow a clean alloy, scaled to their tire.  ?r3car=0: own wheels.
+// coplanar duplicate layers inside the double-sided slots (trim, lamp, window glass, textured parts): the hidden one of
+// each pair is dropped (layers.js). LOD0 / LOD1 only (the far LOD is built from LOD1). ?carlayers=0 = keep all.
+export const layerStats = {};
+globalThis.__carLayerStats = layerStats; // dev / test readout
+globalThis.__carGlbStats = glbStats; // (load time / bytes of the library models)
+// (one macrotask per slot: 20-90 ms of work per model level, split so streaming never blocks a frame for long)
+async function layerCleanup(P, key, level) {
+  const st = (layerStats[key] ||= { dropped: [0, 0], ms: 0, maxSliceMs: 0 });
+  const box = new THREE.Box3();
+  for (const k of ['paint', 'trim']) {
+    if (!P[k]) continue;
+    P[k].computeBoundingBox();
+    box.union(P[k].boundingBox);
+  }
+  const c = box.isEmpty()
+    ? [0, 0.7, 0]
+    : box.getCenter(new THREE.Vector3()).toArray();
+  let n = 0;
+  for (const k of Object.keys(P)) {
+    if (k === 'paint') continue;
+    await new Promise((r) => setTimeout(r, 0));
+    const t0 = performance.now();
+    try {
+      n += dedupeLayers(P[k], c);
+    } catch (e) {
+      console.warn('[cars] layers', key, k, e);
+    }
+    const ms = performance.now() - t0;
+    st.ms += ms;
+    st.maxSliceMs = Math.max(st.maxSliceMs, ms);
+  }
+  st.dropped[level] = n;
+}
 const R3_WHEEL_DONOR = { sedan1: 'sedan5', hatch1: 'suv6' };
 /** load (once) and convert a model; resolves to the model record or null */
 export function loadCarModel(key) {
@@ -937,7 +1069,8 @@ export function loadCarModel(key) {
     gltf.scene.traverse((o) => {
       if (!o.isMesh) return;
       let n = o;
-      while (n && !/^(body[012]|wheel[01]|wheelR[01]|caliper0)$/.test(n.name)) n = n.parent;
+      while (n && !/^(body[012]|wheel[01]|wheelR[01]|caliper0)$/.test(n.name))
+        n = n.parent;
       if (!n) return;
       const slot =
         String(o.material?.name || '')
@@ -945,15 +1078,19 @@ export function loadCarModel(key) {
           .replace(/\.\d+$/, '') || 'trim';
       const g = o.geometry.clone();
       g.applyMatrix4(o.matrixWorld);
-      if (/^T_/.test(slot)) texMats[slot] ||= texturedMaterial(o.material, man.cfg?.matte);
-      (parts[n.name] ||= {})[slot] = mergeSafe([(parts[n.name] || {})[slot], g]);
+      if (/^T_/.test(slot))
+        texMats[slot] ||= texturedMaterial(o.material, man.cfg?.matte);
+      (parts[n.name] ||= {})[slot] = mergeSafe([
+        (parts[n.name] || {})[slot],
+        g,
+      ]);
     });
     const lv = [];
     for (const l of [0, 1, 2]) {
       // (r3 paint: a macrotask between levels, the paint normal rebuild is ~5-20 ms per level)
       if (R3PAINT && l < 2) await new Promise((r) => setTimeout(r, 0));
       lv.push(
-        (() => {
+        await (async () => {
           const P = parts['body' + l] || {};
           let inCab = null;
           if (R3CAR && l < 2) {
@@ -970,6 +1107,8 @@ export function loadCarModel(key) {
               console.warn('[cars] cabin split', key, e);
             }
           }
+          // (models converted with the layers baked in, manifest layersBaked, skip the load-time pass)
+          if (l < 2 && !man.layersBaked) await layerCleanup(P, key, l);
           const tex = Object.keys(P)
             .filter((k) => /^T_/.test(k))
             .map((k) => ({ geo: prepTrim(P[k]), mat: texMats[k] }));
@@ -1003,7 +1142,10 @@ export function loadCarModel(key) {
         w1 = w0;
       }
     }
-    let wheel = [mergeSafe([addCarcass(w0, man.r), cal]), addCarcass(w1, man.r)];
+    let wheel = [
+      mergeSafe([addCarcass(w0, man.r), cal]),
+      addCarcass(w1, man.r),
+    ];
     if ((man.tris?.wheel0 || 0) >= 8000) wheel[1] = wheel[0]; // knobby off-road tread: no decimated lugs at mid range
     const wDonor = man.wheelDonor || (R3CAR ? R3_WHEEL_DONOR[key] : null);
     if (wDonor && wDonor !== key) {
@@ -1041,7 +1183,11 @@ export function loadCarModel(key) {
         for (let i = 0; i < a.count; i++) {
           const y = a.getY(i),
             z = a.getZ(i);
-          if (y > s_.yb + 0.25 && y < s_.belt - 0.08 && Math.abs(z) < wb / 2 - r * 1.2)
+          if (
+            y > s_.yb + 0.25 &&
+            y < s_.belt - 0.08 &&
+            Math.abs(z) < wb / 2 - r * 1.2
+          )
             sideX = Math.max(sideX, Math.abs(a.getX(i)));
         }
     }
@@ -1089,11 +1235,17 @@ function decalSheet(look) {
   pm.map.dispose();
   pm.dispose();
   c.fillStyle = '#ffffff';
-  c.fillRect(SHEET.white[0] - 4, SHEET.white[1] - 4, SHEET.white[2] + 8, SHEET.white[3] + 8);
+  c.fillRect(
+    SHEET.white[0] - 4,
+    SHEET.white[1] - 4,
+    SHEET.white[2] + 8,
+    SHEET.white[3] + 8,
+  );
   const tx = new THREE.CanvasTexture(cv);
   tx.colorSpace = THREE.SRGBColorSpace;
   tx.anisotropy = 4;
-  return { texture: tx };
+  // farLod.js reads the plate's average color once per plate style
+  return { texture: tx, plateStyle: look.plate ? (look.plate.style ?? 0) : 0 };
 }
 
 // a US plate (30.5 x 15.2 cm) mapped onto the plate region of the per-car decal sheet
@@ -1104,8 +1256,106 @@ function plateGeo() {
     uv = g.getAttribute('uv'),
     [px, py, pw, ph] = SHEET.plate;
   for (let i = 0; i < uv.count; i++)
-    uv.setXY(i, (px + uv.getX(i) * pw) / SHEET.w, 1 - (py + (1 - uv.getY(i)) * ph) / SHEET.h);
+    uv.setXY(
+      i,
+      (px + uv.getX(i) * pw) / SHEET.w,
+      1 - (py + (1 - uv.getY(i)) * ph) / SHEET.h,
+    );
   return (_plateGeo = g);
+}
+// Nov 22 (user: Florida plates on every car): rear plate height (m) for library cars whose converter found no rear plate
+// mount (read off the plates_audit rear shots: the plate recess, or the bumper / tailgate center); [x, y] off center
+// (+x = the car's left). null = no plate (off-road ATV, the airport baggage cart). Everything else uses the model's own
+// plate faces or the manifest mount.
+const REAR_PLATE_Y = {
+  atv1: null,
+  bagcart1: null,
+  conv1: 0.42,
+  coupe4: 0.58,
+  coupe5: 0.45,
+  hatch1: 0.45,
+  hatch2: 0.75,
+  humvee1: 1.1,
+  police1: 0.585,
+  sedan1: 0.74,
+  sedan6: 0.83,
+  suv1: 0.6,
+  suv5: 0.83,
+  truck2: 0.72,
+  suv2: [0.6, 0.6], // the converter's mount is the spare tire
+  truck3: 0.95,
+  truck4: 0.95,
+  truck5: 0.85,
+  truck6: 0.6,
+  truck11: 0.8,
+  van1: 0.6,
+  van3: 0.7,
+  van4: [0.84, 0.62], // the ambulance's back doors stand open: the left door
+  van7: 0.82,
+};
+const _plateRay = new THREE.Raycaster(),
+  _plateHitMat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
+/**
+ * Rear plate mount in the car frame: [x, y, z, normal]. The height comes from the manifest mount, the model's own plate
+ * faces or REAR_PLATE_Y; z and the facing come from a ray cast at the body from behind, so the plate sits 6 mm off the
+ * first surface there (some converter mounts lay inside the bumper: super3, suv3, suv12, van6, coupe3). Cached per model.
+ */
+function rearPlateMount(M, key, level0) {
+  if (M._plateMount !== undefined) return M._plateMount;
+  const man = M.man;
+  let x = 0,
+    y = null;
+  const fixed = REAR_PLATE_Y[key];
+  const lampBox = M.lv?.[0]?.lamp?.userData?.plateBox?.rear;
+  if (fixed === null) return (M._plateMount = null);
+  // the model's own rear plate (a plate-sized patch) is where the maker put it: it wins over the converter's guess
+  // (sedan4 / sedan2: trunk plate above the bumper mount; truck10: beside the tow boom)
+  const lw = lampBox ? lampBox.max.x - lampBox.min.x : 0,
+    lh = lampBox ? lampBox.max.y - lampBox.min.y : 0;
+  const ownPlate = lw > 0.2 && lw < 0.65 && lh > 0.07 && lh < 0.4;
+  if (Array.isArray(fixed)) [x, y] = fixed;
+  else if (fixed !== undefined) y = fixed;
+  else if (ownPlate) {
+    x = (lampBox.min.x + lampBox.max.x) / 2;
+    y = (lampBox.min.y + lampBox.max.y) / 2;
+  } else if (man.plates?.rear) [x, y] = man.plates.rear;
+  if (y == null) return (M._plateMount = null);
+  if (globalThis.__plateLegacy) {
+    const PA = man.plates?.rear;
+    return (M._plateMount = PA
+      ? [PA[0], PA[1], PA[2] - 0.006, [0, 0, -1]]
+      : null);
+  }
+  const hitMeshes = [];
+  for (const m of level0.children)
+    if (m.isMesh && !m.isInstancedMesh && m.geometry)
+      hitMeshes.push(new THREE.Mesh(m.geometry, _plateHitMat));
+  const back = (man.dims?.L || 5) / 2 + 2;
+  _plateRay.set(new THREE.Vector3(x, y, -back), new THREE.Vector3(0, 0, 1));
+  _plateRay.far = back + 1;
+  const hit = _plateRay.intersectObjects(hitMeshes, false)[0];
+  let z = man.plates?.rear?.[2] ?? lampBox?.min.z;
+  let nrm = new THREE.Vector3(0, 0, -1);
+  if (hit) {
+    z = hit.point.z;
+    if (hit.face) {
+      const fn = hit.face.normal.clone();
+      if (fn.z > 0) fn.negate();
+      // keep the plate upright-ish: sloped trunk lids tilt it at most ~25 degrees, never sideways
+      fn.x = 0;
+      fn.normalize();
+      if (fn.z < -0.9) nrm = fn;
+      else nrm.set(0, Math.sign(fn.y || 1) * 0.42, -0.9).normalize();
+    }
+  }
+  if (z == null) return (M._plateMount = null);
+  const off = 0.006;
+  return (M._plateMount = [
+    x + nrm.x * off,
+    y + nrm.y * off,
+    z + nrm.z * off,
+    [nrm.x, nrm.y, nrm.z],
+  ]);
 }
 // shared contact shadow (same look as carModel2)
 let _contactMat = null;
@@ -1142,6 +1392,13 @@ function contactMat() {
   return _contactMat;
 }
 
+// Nov 20: a BLEND source texture (truck5's T_0 sheet) was drawn opaque with its alpha ignored. Blended sources are now
+// cutouts (alpha test 0.5, alpha to coverage under MSAA: soft edges without sorting). (truck5's white jagged fender shapes
+// are not this: they are chrome parts in the lamp slot, a converter issue.) ?carlayers=0 = old.
+function cutoutAlpha(src) {
+  if (src.alphaTest) return src.alphaTest;
+  return CAR_LAYERS && src.transparent && src.map ? 0.5 : 0;
+}
 // textured parts of low-poly models (box trucks, vans): the source texture, roughness / metal from the vertex alpha
 // matte (cars.json cfg.matte, e.g. the military truck's CARC paint): the source metal maps read as chrome; flat paint instead
 function texturedMaterial(src, matte = false) {
@@ -1154,7 +1411,8 @@ function texturedMaterial(src, matte = false) {
     envMapIntensity: 1.1,
     vertexColors: false,
     side: src.side ?? THREE.FrontSide,
-    alphaTest: src.alphaTest || 0,
+    alphaTest: cutoutAlpha(src),
+    alphaToCoverage: cutoutAlpha(src) > 0 && CAR_LAYERS,
     transparent: false,
   });
   if (m.map) {
@@ -1163,8 +1421,14 @@ function texturedMaterial(src, matte = false) {
   }
   m.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute vec2 aRM;\nvarying vec2 vRM;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\n  vRM = aRM;');
+      .replace(
+        '#include <common>',
+        '#include <common>\nattribute vec2 aRM;\nvarying vec2 vRM;',
+      )
+      .replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\n  vRM = aRM;',
+      );
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', '#include <common>\nvarying vec2 vRM;')
       .replace(
@@ -1237,7 +1501,11 @@ function taxiAssets() {
     polygonOffsetFactor: -4,
     depthWrite: false,
   });
-  return (_taxi = { signMat, doorMat, signGeo: new THREE.BoxGeometry(0.86, 0.26, 0.3) });
+  return (_taxi = {
+    signMat,
+    doorMat,
+    signGeo: new THREE.BoxGeometry(0.86, 0.26, 0.3),
+  });
 }
 function addTaxi(levels, t, M, lightMats) {
   const A = taxiAssets();
@@ -1249,11 +1517,17 @@ function addTaxi(levels, t, M, lightMats) {
   levels[0].add(sign);
   levels[1].add(sign2);
   sign.onBeforeRender = () => {
-    A.signMat.emissiveIntensity = Math.max(0.35, lightMats.sign?.emissiveIntensity ?? 0.4);
+    A.signMat.emissiveIntensity = Math.max(
+      0.35,
+      lightMats.sign?.emissiveIntensity ?? 0.4,
+    );
   };
   const ln = Math.min(t.wb - 2 * (t.r + 0.2), 2.4),
     h = ln / 4.2,
-    y = Math.min(t.belt - h / 2 - 0.08, t.yb + 0.25 + h / 2 + (t.belt - t.yb) * 0.25);
+    y = Math.min(
+      t.belt - h / 2 - 0.08,
+      t.yb + 0.25 + h / 2 + (t.belt - t.yb) * 0.25,
+    );
   for (const sd of [1, -1]) {
     const p = new THREE.Mesh(new THREE.PlaneGeometry(ln, h), A.doorMat);
     p.rotation.y = (sd * Math.PI) / 2;
@@ -1309,15 +1583,21 @@ function serviceMat(kind) {
 }
 function addServiceLivery(levels, t, M) {
   const sh = M.man.shape,
-    half = Math.max(M.sideX, (sh.bodyW || t.W) / 2, M.man.dims.W / 2 - 0.2) + 0.015;
+    half =
+      Math.max(M.sideX, (sh.bodyW || t.W) / 2, M.man.dims.W / 2 - 0.2) + 0.015;
   const rear = sh.rear ?? -t.L / 2,
     ln = Math.abs(rear) * 1.25,
     h = ln / 4;
   const y =
-      t.livery === 'ambulance' ? t.belt + (t.roofY - t.belt) * 0.45 : t.yb + (t.belt - t.yb) * 0.75,
+      t.livery === 'ambulance'
+        ? t.belt + (t.roofY - t.belt) * 0.45
+        : t.yb + (t.belt - t.yb) * 0.75,
     z = rear * 0.45;
   for (const sd of [1, -1]) {
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(ln, h), serviceMat(t.livery));
+    const p = new THREE.Mesh(
+      new THREE.PlaneGeometry(ln, h),
+      serviceMat(t.livery),
+    );
     p.rotation.y = (sd * Math.PI) / 2;
     p.position.set(sd * half, y, z);
     p.renderOrder = 3;
@@ -1337,7 +1617,10 @@ const _m = new THREE.Matrix4(),
 function wheelInstances(geo, n, L) {
   const im = new THREE.InstancedMesh(geo, wheelMaterial(), n);
   im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-  im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3);
+  im.instanceColor = new THREE.InstancedBufferAttribute(
+    new Float32Array(n * 3),
+    3,
+  );
   im.instanceColor.setUsage(THREE.DynamicDrawUsage);
   im.castShadow = true;
   im.frustumCulled = true;
@@ -1375,14 +1658,32 @@ export function buildGlbCar(key, look, t, info) {
     shell = new THREE.Group();
   root.add(shell);
   const wear = { dirt: 0, rust: 0, fade: 0, seed: 0, ...(look.wear || {}) };
-  const shape = { dirtTop: t.belt + 0.05, halfL: t.L / 2, halfWb: t.wb / 2, r: t.r };
-  const finish = look.finish || (t.classic ? 'solid' : t.taxi || t.heavy ? 'gloss' : 'metallic');
+  const shape = {
+    dirtTop: t.belt + 0.05,
+    halfL: t.L / 2,
+    halfWb: t.wb / 2,
+    r: t.r,
+  };
+  const finish =
+    look.finish ||
+    (t.classic ? 'solid' : t.taxi || t.heavy ? 'gloss' : 'metallic');
   const tt =
     look.twoTone && look.twoTone.y != null
-      ? { color: look.twoTone.color, y: t.yb + (t.belt - t.yb) * look.twoTone.y }
+      ? {
+          color: look.twoTone.color,
+          y: t.yb + (t.belt - t.yb) * look.twoTone.y,
+        }
       : null;
-  const roofColor = t.livery === 'police' ? 0xf2f2f2 : (look.twoTone?.roof ?? null);
-  const roofTone = roofColor != null ? { color: roofColor, y: t.belt + 0.07 } : null;
+  const roofColor =
+    t.livery === 'police' ? 0xf2f2f2 : (look.twoTone?.roof ?? null);
+  // Nov 21 (lead: a teal band across sedan10's trunk lid): the roof color started 7 cm over the belt, below the deck lid of
+  // high-tail sedans; it now covers the roof and the upper pillars only (the top 33 cm of the car)
+  const roofToneY = Math.max(
+    t.belt + 0.07,
+    (man.shape?.roofY ?? t.roofY) - 0.33,
+  );
+  const roofTone =
+    roofColor != null ? { color: roofColor, y: roofToneY } : null;
   // racing stripe (Nico's pickup, mock-up): one paint-shader box over the hood (windshield base -> where the hood drops to the
   // grille) and one over the cab roof.  Paint faces only: glass, lamps, grille and trim are other slots and never get it.
   const st = look.stripe;
@@ -1402,14 +1703,26 @@ export function buildGlbCar(key, look, t, info) {
       satin: st.satin ?? true,
     };
     if (st.roofW)
-      ((patch.min2 = [-st.roofW / 2, S.roofY ?? t.roofY - 0.2, S.roof?.[0] ?? t.zC - 0.1]),
-        (patch.max2 = [st.roofW / 2, t.roofY + 0.3, S.roof?.[1] ?? t.zB + 0.3]));
+      ((patch.min2 = [
+        -st.roofW / 2,
+        S.roofY ?? t.roofY - 0.2,
+        S.roof?.[0] ?? t.zC - 0.1,
+      ]),
+        (patch.max2 = [
+          st.roofW / 2,
+          t.roofY + 0.3,
+          S.roof?.[1] ?? t.zB + 0.3,
+        ]));
     if (st.line) patch.line = st.line; // { color, w }: lighter pinstripe edge around the stripe panels
     // side band (Nico's yellow truck, mock-up docs/v2/plan/nico_car): the second box is a flank stripe instead of the roof
     // half: full width in x (both flanks), a y band above the wheel arches and under the hood line, nose to tail
     if (st.side) {
       const sd = st.side;
-      patch.min2 = [-t.Wm, sd.y[0], sd.z?.[0] ?? (man.shape?.rear ?? -t.L / 2) + 0.12];
+      patch.min2 = [
+        -t.Wm,
+        sd.y[0],
+        sd.z?.[0] ?? (man.shape?.rear ?? -t.L / 2) + 0.12,
+      ];
       patch.max2 = [t.Wm, sd.y[1], sd.z?.[1] ?? front - 0.22];
     }
   }
@@ -1440,7 +1753,9 @@ export function buildGlbCar(key, look, t, info) {
   const paint = carPaint(paintOpts);
   paint.name = 'car-paint';
   // an old, sun-baked parked car (look.old, e.g. Nico's classic): flat milky chrome, chalky rubber, dusty hazy glass
-  const glass = look.old ? glassMaterial(0, { dusty: true }) : glassMaterial(look.tint ?? 1);
+  const glass = look.old
+    ? glassMaterial(0, { dusty: true })
+    : glassMaterial(look.tint ?? 1);
   glass.name ||= 'car-glass';
   const trim = trimMaterial({ worn: !!look.old });
   trim.name ||= 'car-trim';
@@ -1498,7 +1813,13 @@ export function buildGlbCar(key, look, t, info) {
       const n = new THREE.Object3D();
       n.position.z = W4[i].pos[2] - w.z;
       w.steer.add(n);
-      return { node: n, spin: w.spin, side: w.side, front: w.front, virtual: !!W4[i].virtual };
+      return {
+        node: n,
+        spin: w.spin,
+        side: w.side,
+        front: w.front,
+        virtual: !!W4[i].virtual,
+      };
     })
     .filter((v) => !v.virtual);
   const visR = [];
@@ -1508,7 +1829,12 @@ export function buildGlbCar(key, look, t, info) {
     const n = new THREE.Object3D();
     n.position.set(e.side * Math.abs(e.pos[0]) - host.x, 0, zg - host.z);
     host.steer.add(n);
-    (M.wheelR ? visR : vis).push({ node: n, spin: host.spin, side: e.side, front: false });
+    (M.wheelR ? visR : vis).push({
+      node: n,
+      spin: host.spin,
+      side: e.side,
+      front: false,
+    });
   }
   const front = vis.filter((w) => w.front),
     rear = vis.filter((w) => !w.front);
@@ -1525,7 +1851,9 @@ export function buildGlbCar(key, look, t, info) {
     }
     if (G.trim) {
       const m = new THREE.Mesh(
-        level < 2 && look.interior != null ? interiorGeo(G.trim, look.interior, ownGeos) : G.trim,
+        level < 2 && look.interior != null
+          ? interiorGeo(G.trim, look.interior, ownGeos)
+          : G.trim,
         trim,
       );
       m.castShadow = level < 2;
@@ -1569,7 +1897,7 @@ export function buildGlbCar(key, look, t, info) {
   shell.add(lod);
   // rear license plate on the measured plate mount (Florida needs no front plate; the front recess stays a dark bracket)
   let plateMat = null;
-  const PA = man.plates?.rear;
+  const PA = rearPlateMount(M, key, levels[0]);
   if (PA) {
     plateMat = new THREE.MeshStandardMaterial({
       map: sheet.texture,
@@ -1579,21 +1907,45 @@ export function buildGlbCar(key, look, t, info) {
       polygonOffset: true,
       polygonOffsetFactor: -3,
       polygonOffsetUnits: -3,
+      // the plate lamp (lights/carLights.js drives lightMats.plate: on with the headlights) lights the plate itself
+      emissive: 0xfff4e0,
+      emissiveMap: sheet.texture,
+      emissiveIntensity: 0,
     });
     const g = plateGeo(),
       pm0 = new THREE.Mesh(g, plateMat);
-    pm0.position.set(PA[0], PA[1], PA[2] - 0.006);
-    pm0.rotation.y = Math.PI;
+    pm0.position.set(PA[0], PA[1], PA[2]);
+    pm0.lookAt(PA[0] + PA[3][0], PA[1] + PA[3][1], PA[2] + PA[3][2]);
+    pm0.onBeforeRender = () => {
+      plateMat.emissiveIntensity = lightMats.plate?.emissiveIntensity || 0;
+    };
     levels[0].add(pm0);
-    levels[1].add(pm0.clone());
+    const pm1 = pm0.clone();
+    pm1.onBeforeRender = pm0.onBeforeRender;
+    levels[1].add(pm1);
   }
   // children of LOD1 so far: the slot meshes, wheel sets and plate (the far mesh stands in for them); anything added later
   // (taxi sign, service lettering, livery decals from service/livery.js) is mirrored onto the far level
   const lod1Base = new Set(levels[1].children);
   if (t.taxi) addTaxi(levels, t, M, lightMats);
-  if (t.livery === 'ambulance' || t.livery === 'fire') addServiceLivery(levels, t, M);
-  const far = buildFarLevel(M, paintOpts, paint, lamps, glass, sheet, levels[1], lod1Base);
+  if (t.livery === 'ambulance' || t.livery === 'fire')
+    addServiceLivery(levels, t, M);
+  const far = buildFarLevel(
+    M,
+    paintOpts,
+    paint,
+    lamps,
+    glass,
+    sheet,
+    levels[1],
+    lod1Base,
+  );
   if (far) lod.addLevel(far.level, FAR_LOD_M * big, 0.1);
+  // perf (Nov 21, Everglades frame time): the far mesh was drawn at any range: a glades river view drew 26 car meshes
+  // 6.3-6.5 km away (0.6 M triangles, one of 229k). Past CAR_CULL_M a car is ~3 px: nothing is drawn (an empty level).
+  const cullLvl = new THREE.Object3D();
+  cullLvl.name = 'car-culled';
+  if (far && CAR_CULL_M) lod.addLevel(cullLvl, CAR_CULL_M * big, 0.05);
   const contact = new THREE.Mesh(CONTACT_GEO, contactMat());
   contact.scale.set(t.W + 0.25, t.L + 0.35, 1);
   contact.rotation.x = -Math.PI / 2;
@@ -1601,7 +1953,10 @@ export function buildGlbCar(key, look, t, info) {
   contact.renderOrder = 1;
   contact.userData.contactShadow = true;
   shell.add(contact);
-  const mud = Math.min(0.9, (look.wear?.dirt ?? 0) * 1.6 + (look.wear?.rust ?? 0) * 0.3); // per-car tire dust / mud
+  const mud = Math.min(
+    0.9,
+    (look.wear?.dirt ?? 0) * 1.6 + (look.wear?.rust ?? 0) * 0.3,
+  ); // per-car tire dust / mud
   // visual wheel cap under the fender: r + arch gap + 1.5 cm (Rapier ray-cast); car.wheelCapExtra lets another suspension
   // (r2-physics carphys 2: + 4.5 cm, the tire tucks into the well liner at full bump) raise it
   const capBase = t.r + (t.archGap ?? Math.max(0.04, man.archGap ?? 0.06));
@@ -1613,13 +1968,20 @@ export function buildGlbCar(key, look, t, info) {
       levels[1].visible = true;
     }
     const maxY = capBase + (car.wheelCapExtra ?? 0.015);
-    const isFar = !!far && far.level.visible;
-    if (isFar !== car.isFar) {
-      car.isFar = isFar;
-      if (isFar) far.enter(vis[0]?.node, maxY);
+    const farVis = !!far && far.level.visible;
+    // culled counts as far for vehicles.js (no per-frame wheel / driver work)
+    const isFar = farVis || (!!cullLvl.parent && cullLvl.visible);
+    if (farVis !== car.__farVis) {
+      car.__farVis = farVis;
+      if (farVis) far.enter(vis[0]?.node, maxY);
     }
-    if (isFar) far.mat.sync();
-    else for (const [im, list] of sets) if (im.parent.visible) syncWheels(im, list, maxY, mud);
+    car.isFar = isFar;
+    if (farVis) far.mat.sync();
+    else if (isFar) {
+      /* culled: nothing to sync */
+    } else
+      for (const [im, list] of sets)
+        if (im.parent.visible) syncWheels(im, list, maxY, mud);
     lamps.sync();
   };
   lamps.sync();
@@ -1653,7 +2015,13 @@ export function buildGlbCar(key, look, t, info) {
     wheelSets: sets.map((s) => s[0]),
     // hip points (H-point) per seat, driver first; measured per model (man.seats), the old spec estimate only as a fallback
     seats: man.seats?.length
-      ? man.seats.map((q) => ({ x: q.hip[0], y: q.hip[1], z: q.hip[2], yaw: q.yaw || 0, id: q.id }))
+      ? man.seats.map((q) => ({
+          x: q.hip[0],
+          y: q.hip[1],
+          z: q.hip[2],
+          yaw: q.yaw || 0,
+          id: q.id,
+        }))
       : [
           { x: 0.38, y: t.belt - 0.25, z: seatZ },
           { x: -0.38, y: t.belt - 0.25, z: seatZ },
@@ -1684,10 +2052,20 @@ export function buildGlbCar(key, look, t, info) {
  * The far LOD level of one car (farLod.js): one merged mesh with the car's far material, plus copies of LOD1's own-material
  * extras (textured slots, taxi sign, liveries).  -> { level, mat, enter(wheelNode, maxY) } or null (model without paint).
  */
-function buildFarLevel(M, paintOpts, paint, lamps, glass, sheet, lod1, lod1Base) {
+function buildFarLevel(
+  M,
+  paintOpts,
+  paint,
+  lamps,
+  glass,
+  sheet,
+  lod1,
+  lod1Base,
+) {
   let built;
   try {
-    built = M.far === undefined ? (M.far = buildFarGeometry(M, plateGeo())) : M.far;
+    built =
+      M.far === undefined ? (M.far = buildFarGeometry(M, plateGeo())) : M.far;
   } catch (e) {
     console.warn('[cars] far LOD', M.key, e);
     built = M.far = null;

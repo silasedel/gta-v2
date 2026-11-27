@@ -14,7 +14,9 @@ const ENTER_S = 0.55;
 // walking takes over. Door side blocked (the exit spot is on the other side): he first slides across to the passenger seat.
 // Input is locked meanwhile (main.js: game.player.script), the camera glides from the car to the exit spot.
 // ?r4exit=0 = the old instant exit (seated pose blended out on the spot).
-const R4EXIT = !(typeof location !== 'undefined' && /[?&]r4exit=0/.test(location.search));
+const R4EXIT = !(
+  typeof location !== 'undefined' && /[?&]r4exit=0/.test(location.search)
+);
 const EX = { across: 0.42, swing: 0.26, rise: 0.4, riseTall: 0.46, step: 0.24 };
 const ss = THREE.MathUtils.smoothstep,
   lerp = THREE.MathUtils.lerp;
@@ -31,6 +33,17 @@ const ARM_BONES = [
 const _v = new THREE.Vector3(),
   _q = new THREE.Quaternion(),
   _e = new THREE.Euler();
+// Nov 25 (user: "Nico's head pokes through the roof" of the center console's T-top): the helm probes hit the boat's
+// invisible water mask (boats/hullmask.js 'hullWaterMask', a lid at the gunwale that keeps the sea out of the
+// cockpit; it draws no color), took it for the deck and stood him 48 cm over the cockpit sole. Probes skip parts that
+// draw nothing.
+function hiddenPart(o) {
+  const m = o.material;
+  return (
+    o.name === 'hullWaterMask' ||
+    (m && !Array.isArray(m) && m.colorWrite === false)
+  );
+}
 export function createPlayerSeat(game) {
   let cur = null;
   const anchorOf = (v) => {
@@ -54,6 +67,7 @@ export function createPlayerSeat(game) {
       root.updateWorldMatrix(true, true);
       root.traverse((o) => {
         if (!o.isMesh || o.visible === false || o.isSkinnedMesh) return;
+        if (hiddenPart(o)) return;
         const mn = (o.material?.name || '') + ' ' + (o.name || '');
         if (/cage|prop|decal|glass/i.test(mn)) return;
         let p = o,
@@ -123,16 +137,21 @@ export function createPlayerSeat(game) {
         wheel: null,
         hip: V3(0, sy + 0.1, sz),
         heel: V3(0, Math.max(dk, sy - 0.55), sz + 0.62),
-        grips: [{ side: 'Left', p: V3(0.3, sy + 0.32, sz + 0.4) }],
+        grips: [{ side: 'Left', p: V3(0.3, sy + 0.32, sz + 0.34) }],
       };
     }
     const wh = v.visual?.parts?.wheel;
-    if (!wh) return null;
     root.updateWorldMatrix(true, true);
+    if (!wh) return t.console && t.L ? benchHelmAnchor(t, root) : null;
     const w = root.worldToLocal(wh.getWorldPosition(new THREE.Vector3()));
     const meshes = [];
     root.traverse((o) => {
-      if (o.isMesh && o.visible !== false && !o.isSkinnedMesh) {
+      if (
+        o.isMesh &&
+        o.visible !== false &&
+        !o.isSkinnedMesh &&
+        !hiddenPart(o)
+      ) {
         let p = o,
           person = false;
         while (p) {
@@ -170,9 +189,17 @@ export function createPlayerSeat(game) {
     };
     const deck = down(w.x, w.y + 0.2, w.z - 0.3) ?? w.y - 1.0;
     const chair = down(w.x, w.y + 0.2, w.z - 0.62);
+    // hands on the rim at ten-to-two: the rim's center is the middle of the wheel part's bounds (the part's origin is
+    // its mount on the helm pod, ~15-25 cm lower: the hands hung by the hips, Nov 20 seat fit)
+    const rimW = wh
+      ? new THREE.Box3().setFromObject(wh).getCenter(new THREE.Vector3())
+      : null;
+    const rim =
+      rimW && Number.isFinite(rimW.x) ? root.worldToLocal(rimW) : w.clone();
+    // ten-to-two on a raked wheel: the upper rim, a little aft of the hub
     const grips = [
-      { side: 'Left', p: V3(w.x + 0.15, w.y + 0.05, w.z - 0.04) },
-      { side: 'Right', p: V3(w.x - 0.15, w.y + 0.05, w.z - 0.04) },
+      { side: 'Left', p: V3(rim.x + 0.13, rim.y + 0.12, rim.z - 0.05) },
+      { side: 'Right', p: V3(rim.x - 0.13, rim.y + 0.12, rim.z - 0.05) },
     ];
     if (chair !== null && chair - deck > 0.35 && chair - deck < 0.68) {
       // helm chair: seated (a leaning post is taller: stand)
@@ -194,21 +221,147 @@ export function createPlayerSeat(game) {
     // post's bolster on these boats is taller than his hips (no sitting on it), so he stands with his seat against
     // its front edge, feet under him on the deck, hands on the wheel.
     const postZ = leaningPostFront(down, w, deck);
-    const hipZ = postZ === null ? w.z - 0.42 : Math.min(w.z - 0.24, postZ + 0.13);
+    const hipZ =
+      postZ === null ? w.z - 0.42 : Math.min(w.z - 0.24, postZ + 0.13);
+    // Nov 21 seat check: the console boats' wheel hub sits only ~0.63 m over the deck (measured: deck 0.12, hub
+    // 0.75; there is no raised step at the helm), so standing straight his palms hung 15-18 cm short of the rim. At a
+    // low helm he stands as people do at a center console: torso upright (at most 8 deg forward), soft knees (up to
+    // 12 cm), arms reaching down to the rim.
+    // standing: hands nearer the top of the rim (eleven and one o'clock), the highest part he can reach
+    const standGrips = [
+      { side: 'Left', p: V3(rim.x + 0.09, rim.y + 0.15, rim.z - 0.06) },
+      { side: 'Right', p: V3(rim.x - 0.09, rim.y + 0.15, rim.z - 0.06) },
+    ];
+    const low = Math.max(0, 0.98 - (standGrips[0].p.y - deck));
     return {
       id: 'driver',
       i: 0,
       yaw: 0,
       open: true,
       standing: true,
-      recline: 3,
+      crouch: Math.min(0.12, low * 0.6),
+      recline: 3 - Math.min(11, low * 55),
       doorX: 1.5,
       roofY: NaN,
       wheel: null,
       hip: V3(w.x, deck + 0.95, hipZ),
       heel: V3(w.x, deck, hipZ + 0.06),
+      grips: standGrips,
+    };
+  }
+
+  // v1 hulls without a modeled wheel (the police Patrol 29, boats.js buildBoatMesh): a 1 m console box at -0.08 L
+  // and a helm bench (seat top 0.575 m over the deck, 0.6 m deep) centered 1 m behind it. Seated on the bench, hands
+  // on the top of the console's back face (the wheel's place).
+  function benchHelmAnchor(t, root) {
+    const midZ = -t.L * 0.08;
+    const M = meshesOf(root);
+    // Nov 21 (lead: "he stands on a flat dark slab with a blue box"): the rays started at 3 m and stopped on the
+    // T-top, so the deck was the T-top's roof and he stood on it beside the light bar. Start them under the T-top,
+    // just above the gunwale.
+    const top = (t.sheer || 0.85) + 0.9;
+    const deck = castDown(root, M, 0, top, midZ - 0.55, top + 1);
+    const bench = castDown(root, M, 0.2, top, midZ - 1.0, top + 1);
+    if (deck === null) return null;
+    const seatY =
+      bench !== null && bench - deck > 0.3 && bench - deck < 0.8
+        ? bench
+        : deck + 0.575;
+    const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+    return {
+      id: 'driver',
+      i: 0,
+      yaw: 0,
+      open: true,
+      recline: 8,
+      doorX: 1.5,
+      roofY: NaN,
+      wheel: null,
+      hip: V3(0.2, seatY + 0.1, midZ - 0.88),
+      heel: V3(0.2, deck, midZ - 0.5),
+      grips: [
+        { side: 'Left', p: V3(0.35, deck + 0.95, midZ - 0.44) },
+        { side: 'Right', p: V3(0.05, deck + 0.95, midZ - 0.44) },
+      ],
+    };
+  }
+
+  // Aircraft and helicopters (Nov 20 seat fit, user: "on every single thing you can sit in, actually sit there"): the
+  // pilot seat from the airframe's own seat point (air.v2.js / heli.v2.js seatPosition, world -> the model's frame),
+  // the cushion and the cockpit floor probed on the model's meshes, the canopy found by the shared seat probe (glass
+  // counts as roof). Hands: a fighter or helicopter pilot holds the center stick / cyclic with the right hand and the
+  // throttle / collective with the left; airplanes and jets with a yoke hold it with both hands.
+  function aircraftAnchor(v) {
+    const root = v.mesh;
+    if (!root || typeof v.seatPosition !== 'function') return null;
+    root.updateWorldMatrix(true, true);
+    const s = root.worldToLocal(v.seatPosition().clone());
+    const M = meshesOf(root);
+    let cush = castDown(root, M, s.x, s.y + 0.45, s.z + 0.06, 1.0);
+    if (cush === null || cush < s.y - 0.42) cush = s.y - 0.1;
+    const hipY = cush + 0.1;
+    let floor = castDown(root, M, s.x, hipY, s.z + 0.62, 1.2);
+    if (floor === null || floor > hipY - 0.18) floor = hipY - 0.42;
+    const fighter = !!(v.T?.military || v.heli || v.spec?.heli);
+    const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+    const grips = fighter
+      ? [
+          { side: 'Right', p: V3(s.x - 0.02, hipY + 0.2, s.z + 0.42) },
+          { side: 'Left', p: V3(s.x + 0.26, hipY + 0.16, s.z + 0.16) },
+        ]
+      : [
+          { side: 'Left', p: V3(s.x + 0.16, hipY + 0.4, s.z + 0.5) },
+          { side: 'Right', p: V3(s.x - 0.16, hipY + 0.4, s.z + 0.5) },
+        ];
+    return {
+      id: 'pilot',
+      i: 0,
+      yaw: 0,
+      recline: fighter && !v.heli ? 18 : 12,
+      doorX: Math.abs(s.x) + 0.55,
+      roofY: NaN,
+      wheel: null,
+      hip: V3(s.x, hipY, s.z),
+      heel: V3(s.x, floor, s.z + 0.62),
       grips,
     };
+  }
+  function meshesOf(root) {
+    const out = [];
+    root.traverse((o) => {
+      if (!o.isMesh || o.visible === false || o.isSkinnedMesh) return;
+      if (hiddenPart(o)) return;
+      for (let p = o; p; p = p.parent) {
+        if (p.name && /^(npc-|character-)/.test(p.name)) return;
+      }
+      out.push(o);
+    });
+    return out;
+  }
+  function castDown(root, meshes, x, y, z, far) {
+    const o = root.localToWorld(new THREE.Vector3(x, y, z));
+    const d = root
+      .localToWorld(new THREE.Vector3(x, y - 1, z))
+      .sub(o)
+      .normalize();
+    _rc.set(o, d);
+    _rc.far = far;
+    const sides = [];
+    for (const m of meshes) {
+      const mt = m.material;
+      if (mt && !Array.isArray(mt) && mt.side !== THREE.DoubleSide) {
+        sides.push([mt, mt.side]);
+        mt.side = THREE.DoubleSide;
+      }
+    }
+    try {
+      const h = _rc
+        .intersectObjects(meshes, false)
+        .find((i) => !i.object.material?.transparent);
+      return h ? root.worldToLocal(h.point.clone()).y : null;
+    } finally {
+      for (const [mt, sd] of sides) mt.side = sd;
+    }
   }
 
   // z (boat frame) of the leaning post's front face behind the wheel, or null: the first surface well above the deck
@@ -228,18 +381,23 @@ export function createPlayerSeat(game) {
     get seated() {
       return !!cur;
     },
-    enter(ch, v) {
+    enter(ch, v, opts = {}) {
       try {
         const spec = v?.spec,
-          boat = !!(v?.isBoat || v?.boat || spec?.boat);
-        const shell = boat ? v?.mesh : v?.car?.shell;
-        if (!ch?.root || !spec || !shell || v.air || spec.bike) return false;
-        // boats: the boarding move (climb / hop, boats.js + main.js) plays first; the seat takes over when it ends
-        if (boat && game.vehicles?.boatBoarding?.active) {
-          cur = { pending: { ch, v } };
+          boat = !!(v?.isBoat || v?.boat || spec?.boat),
+          air = !!(v?.air || v?.heli || spec?.heli);
+        const shell = boat || air ? v?.mesh : v?.car?.shell;
+        if (!ch?.root || !spec || !shell || spec.bike) return false;
+        // boats: the boarding move (climb / hop, boats.js + main.js) plays first; the seat takes over when it ends.
+        // Nov 21 (user: "hes sometimes ... turned weird"): boats.js only starts the boarding on its next physics step
+        // (it sees playerDriven flip), so right after F it is not active yet. Seating him at once let main.js's boarding
+        // pose write the boat's WORLD heading into his root while it was already parented to the hull: he stood turned
+        // by the boat's heading at every helm, hands off the wheel. Always wait for the boarding to run and end.
+        if (boat && !opts.afterBoarding) {
+          cur = { pending: { ch, v }, wait: 0, sawBoarding: false };
           return true;
         }
-        const a = boat ? boatAnchor(v) : anchorOf(v);
+        const a = boat ? boatAnchor(v) : air ? aircraftAnchor(v) : anchorOf(v);
         if (!a) return false;
         // where he stands now (beside the door), in the car's frame: the start of the slide into the seat
         let from = null;
@@ -248,7 +406,10 @@ export function createPlayerSeat(game) {
           const p = ch.root.getWorldPosition(new THREE.Vector3());
           const lp = shell.worldToLocal(p.clone());
           ch.root.getWorldQuaternion(_q);
-          const sq = shell.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(_q);
+          const sq = shell
+            .getWorldQuaternion(new THREE.Quaternion())
+            .invert()
+            .multiply(_q);
           _e.setFromQuaternion(sq, 'YXZ');
           if (lp.length() < 6) from = { p: lp, yaw: _e.y };
         }
@@ -256,12 +417,24 @@ export function createPlayerSeat(game) {
         shell.add(ch.root);
         ch.setVisible?.(true);
         ch.root.visible = true;
-        if (!seatCharacter(ch, a, { role: 'driver', vehicle: v, probe: !boat })) {
+        if (
+          !seatCharacter(ch, a, { role: 'driver', vehicle: v, probe: !boat })
+        ) {
           shell.remove(ch.root);
           return false;
         }
-        if (boat && ch._seat) ch._seat.chin = Math.max(ch._seat.chin || 0, BOAT_CHIN);
-        cur = { v, ch, t: from ? 0 : ENTER_S, from, to: ch.root.position.clone(), yaw: a.yaw || 0 };
+        if (boat && ch._seat)
+          ch._seat.chin = Math.max(ch._seat.chin || 0, BOAT_CHIN);
+        // on the swell he keeps his body near upright in the world instead of tilting with the hull
+        if (boat && ch._seat) ch._seat.worldUpright = 0.8;
+        cur = {
+          v,
+          ch,
+          t: from ? 0 : ENTER_S,
+          from,
+          to: ch.root.position.clone(),
+          yaw: a.yaw || 0,
+        };
         if (from) this.update(0);
         return true;
       } catch (e) {
@@ -282,14 +455,36 @@ export function createPlayerSeat(game) {
         return;
       }
       if (cur.pending) {
-        if (!game.vehicles?.boatBoarding?.active) {
-          const { ch, v } = cur.pending;
+        const active = !!game.vehicles?.boatBoarding?.active;
+        cur.wait += dt;
+        if (active) cur.sawBoarding = true;
+        // seat him once the boarding move has run and ended (or never started within half a second)
+        if (!active && (cur.sawBoarding || cur.wait > 0.5)) {
+          const pend = cur;
+          const { ch, v } = pend.pending;
           cur = null;
-          if (!this.enter(ch, v)) ch.setVisible?.(false);
+          if (!this.enter(ch, v, { afterBoarding: true })) {
+            // a boat spawned and boarded in the same frame (a mission's fresh start) has no hull meshes to find the
+            // helm on yet: keep trying for a few seconds instead of hiding him for the whole ride (QA Nov 22: nobody
+            // at the helm on a fresh start of intro2.packages)
+            if (pend.wait < 8 && v?.mesh?.parent !== undefined && !cur) {
+              pend.retry = (pend.retry || 0) + dt;
+              cur = pend;
+            } else ch.setVisible?.(false);
+          }
         }
         return;
       }
       try {
+        // cockpit camera (aircraft view 3): the camera sits at the pilot's eyes, so the pilot is not drawn
+        if (cur.v?.air || cur.v?.heli)
+          cur.ch.root.visible = cur.v.camMode !== 2;
+        // seated (the slide in is over): his root faces along the seat, whatever else wrote it this frame (the seat
+        // solver places the hips but never turns the root)
+        if (!cur.from || cur.t >= ENTER_S) {
+          const r = cur.ch.root.rotation;
+          if (r.x !== 0 || r.y !== cur.yaw || r.z !== 0) r.set(0, cur.yaw, 0);
+        }
         if (cur.ch._seat)
           cur.ch._seat.w = cur.from
             ? THREE.MathUtils.smoothstep(Math.min(1, cur.t / ENTER_S), 0.15, 1)
@@ -297,7 +492,11 @@ export function createPlayerSeat(game) {
         cur.ch.update(dt, { driving: true, speed: 0, grounded: true });
         if (cur.t < ENTER_S && cur.from) {
           cur.t += dt;
-          const k = THREE.MathUtils.smoothstep(Math.min(1, cur.t / ENTER_S), 0, 1);
+          const k = THREE.MathUtils.smoothstep(
+            Math.min(1, cur.t / ENTER_S),
+            0,
+            1,
+          );
           const seat = cur.ch.root.position.clone(); // the solver's seat spot this frame
           // swing in: sideways first (through the door), then down into the seat
           const ks = THREE.MathUtils.smoothstep(k, 0, 0.75),
@@ -340,7 +539,15 @@ export function createPlayerSeat(game) {
         ch = cur.ch,
         S = ch._seat,
         A0 = S.anchor;
-      if (v?.isBoat || v?.boat || v?.spec?.boat || v?.spec?.bike || v?.air) return why('boat/bike');
+      if (
+        v?.isBoat ||
+        v?.boat ||
+        v?.spec?.boat ||
+        v?.spec?.bike ||
+        v?.air ||
+        v?.heli
+      )
+        return why('boat/bike');
       const shell = ch.root.parent;
       if (!shell || !A0?.hip) return why('no shell');
       try {
@@ -418,6 +625,10 @@ export function createPlayerSeat(game) {
         S.sink = 0;
         S.extraRecline = 0;
         S.reachLean = 0;
+        // the seat fit's corrections belong to the seated pose: the exit drives the hips itself
+        S.backSlide = 0;
+        S.reclineCut = 0;
+        S.probe = null;
         S.open = true;
         S.fixRecline = recline0;
         S.w = 1;
@@ -472,7 +683,11 @@ export function createPlayerSeat(game) {
             const k = ss(T / ex.dAcross, 0, 1);
             hip = new THREE.Vector3().lerpVectors(hip0, hipM, k);
             hip.y += Math.sin(k * Math.PI) * 0.07;
-            heel = new THREE.Vector3().lerpVectors(heel0, heelM, ss(T / ex.dAcross, 0.15, 1));
+            heel = new THREE.Vector3().lerpVectors(
+              heel0,
+              heelM,
+              ss(T / ex.dAcross, 0.15, 1),
+            );
             heel.y += Math.sin(k * Math.PI) * 0.06;
             recline = lerp(ex.recline0, 4, Math.sin(k * Math.PI));
           }
@@ -483,18 +698,32 @@ export function createPlayerSeat(game) {
         // swing: seated where he sat (the head stays under the roof), turned ~80 degrees toward the door, feet out on the
         // ground beside the sill; then (rise, first 40 %) he leans out and slides onto the sill, his head out of the door
         // opening under the roof rail; then he stands up over his feet
-        const hip1 = new THREE.Vector3(hip0.x + sg * 0.05, hip0.y + 0.01, hip0.z - 0.03);
-        const hipS = new THREE.Vector3(sg * (dX + 0.06), hip0.y + 0.03, hip0.z - 0.03);
+        const hip1 = new THREE.Vector3(
+          hip0.x + sg * 0.05,
+          hip0.y + 0.01,
+          hip0.z - 0.03,
+        );
+        const hipS = new THREE.Vector3(
+          sg * (dX + 0.06),
+          hip0.y + 0.03,
+          hip0.z - 0.03,
+        );
         const heelOut = new THREE.Vector3(sg * (dX + 0.36), gy, hip0.z + 0.06);
         const yaw1 = (sg * 80 * Math.PI) / 180;
         // standing beside the door: hips out over the feet at standing height
         const hStand = ex.legLen * 0.9 + 0.075 * ex.scale;
-        const hip2 = new THREE.Vector3(sg * (dX + 0.32), gy + hStand, hip0.z - 0.02);
+        const hip2 = new THREE.Vector3(
+          sg * (dX + 0.32),
+          gy + hStand,
+          hip0.z - 0.02,
+        );
         const heel2 = new THREE.Vector3(sg * (dX + 0.4), gy, hip0.z + 0.02);
         let yaw2 = ex.yawOut;
         if (yaw2 === undefined) {
           // final facing in the car's frame (from the world heading)
-          const sq = cur.ch.root.parent.getWorldQuaternion(new THREE.Quaternion());
+          const sq = cur.ch.root.parent.getWorldQuaternion(
+            new THREE.Quaternion(),
+          );
           const e = new THREE.Euler().setFromQuaternion(sq, 'YXZ');
           let y = ex.heading - e.y;
           y = Math.atan2(Math.sin(y), Math.cos(y));
@@ -538,10 +767,15 @@ export function createPlayerSeat(game) {
         Aw.yaw = yaw;
         S.fixRecline = recline;
         S.chin =
-          ex.chin0 * Math.max(0, 1 - Math.max(0, T - ex.dAcross - ex.dSwing) / (ex.dRise * 0.5));
+          ex.chin0 *
+          Math.max(
+            0,
+            1 - Math.max(0, T - ex.dAcross - ex.dSwing) / (ex.dRise * 0.5),
+          );
         ch.root.rotation.set(0, yaw, 0);
         S.lastQs = null;
-        if (base === 'drive') ch.update(dt, { driving: true, speed: 0, grounded: true });
+        if (base === 'drive')
+          ch.update(dt, { driving: true, speed: 0, grounded: true });
         else {
           ch.update(dt, { driving: false, speed: 0, grounded: true });
           S.lastQs = null;
@@ -591,7 +825,8 @@ export function createPlayerSeat(game) {
       let dy = ex.heading - ex.yawW0;
       dy = Math.atan2(Math.sin(dy), Math.cos(dy));
       root.rotation.set(0, ex.yawW0 + dy * kk, 0);
-      const sp = ex.stepV * Math.sin(Math.PI * Math.min(1, k * 0.9 + 0.1)) * 1.3;
+      const sp =
+        ex.stepV * Math.sin(Math.PI * Math.min(1, k * 0.9 + 0.1)) * 1.3;
       ch.update(dt, {
         speed: Math.max(0.5, sp),
         groundSpeed: Math.max(0.5, sp),
@@ -636,6 +871,7 @@ export function createPlayerSeat(game) {
         return;
       }
       try {
+        cur.ch.root.visible = true;
         cur.ch.snapshotPose?.(0.14);
         unseatCharacter(cur.ch);
         game.scene.add(cur.ch.root);

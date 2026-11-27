@@ -16,15 +16,23 @@ import { buildGeometry } from './index.js';
 import { makeVegMaterial, VEG_R2 } from './materials.js';
 import { bakeImpostor } from './field.js';
 import { lots as houseLots } from '../setpieces/houses/lots.js';
-import { grassCardMap, clumpCard, stripCard, bladeCards } from './grasscards.js';
+import {
+  grassCardMap,
+  clumpCard,
+  stripCard,
+  bladeCards,
+} from './grasscards.js';
 import { gmVeg } from '../ground/surfaceMask.js';
+import { PERF60_VEG } from '../../render/perf60.js';
 import { meshGround, triAt, MESH_GND } from './ground.js';
 
 // ground pass: close-up grass from the user's photographed grass cards (?gcards=0: the procedural blade tufts)
-const GCARDS = typeof location === 'undefined' || !/[?&]gcards=0\b/.test(location.search);
+const GCARDS =
+  typeof location === 'undefined' || !/[?&]gcards=0\b/.test(location.search);
 
 const V3 = THREE.Vector3;
-export const CS_ON = typeof location === 'undefined' || !/[?&]veg2=0\b/.test(location.search);
+export const CS_ON =
+  typeof location === 'undefined' || !/[?&]veg2=0\b/.test(location.search);
 
 // ---------------- deterministic noise / hashing ----------------
 const hh = (i, j, k = 0) => {
@@ -54,15 +62,24 @@ function vn(x, z) {
 }
 // (r2-veg) the Keys weed-patch mask (0..1), shared with r2-ground's grass layer so both cluster in the same places
 export const weedPatch = (x, z) =>
-  sstep(0.5, 0.74, vn(x / 5.5 + 3.3, z / 5.5 - 1.1) * 0.75 + vn(x / 1.8 + 7.1, z / 1.8) * 0.25);
+  sstep(
+    0.5,
+    0.74,
+    vn(x / 5.5 + 3.3, z / 5.5 - 1.1) * 0.75 + vn(x / 1.8 + 7.1, z / 1.8) * 0.25,
+  );
 const sstep = (a, b, x) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
 };
 const groveN = (x, z) =>
-  sstep(0.3, 0.72, vn(x / 95 + 3.1, z / 95 - 7.7) * 0.62 + vn(x / 27, z / 27 + 5.3) * 0.38); // groves + clearings
+  sstep(
+    0.3,
+    0.72,
+    vn(x / 95 + 3.1, z / 95 - 7.7) * 0.62 + vn(x / 27, z / 27 + 5.3) * 0.38,
+  ); // groves + clearings
 const patchN = (x, z, k) =>
-  vn(x / 14 + k * 17.1, z / 14 - k * 3.7) * 0.7 + vn(x / 4.5 + k, z / 4.5) * 0.3;
+  vn(x / 14 + k * 17.1, z / 14 - k * 3.7) * 0.7 +
+  vn(x / 4.5 + k, z / 4.5) * 0.3;
 
 // ---------------- biomes ----------------
 // tree: max acceptance on the 8 m candidate grid inside groves; shrub: on the 3 m grid; grass: on the 1.1 m grid
@@ -413,7 +430,12 @@ const TREE_KINDS = {
     sp: 'oak',
     s: [0.85, 1.15],
   },
-  buttonwood: { models: ['oak_pale_a', 'oak_gnarled'], fb: 'liveoak', sp: 'oak', s: [0.7, 0.95] },
+  buttonwood: {
+    models: ['oak_pale_a', 'oak_gnarled'],
+    fb: 'liveoak',
+    sp: 'oak',
+    s: [0.7, 0.95],
+  },
   oakflat: { models: ['oak_flat'], fb: 'liveoak', sp: 'oak', s: [0.85, 1.15] }, // Oak Tree 2 (flat-card oak): rural roadside rows
   gumbo: {
     models: ['shade_tree', 'oak_pale_b', 'oak_pale_a'],
@@ -427,8 +449,19 @@ const TREE_KINDS = {
     sp: 'pine',
     s: [0.85, 1.15],
   },
-  cypress: { models: ['cypress_a', 'cypress_b'], fb: 'cypress', sp: 'cypress', s: [0.7, 1.1] }, // library pines regraded to bald-cypress green
-  mangrove: { models: ['mangrove'], w: [1], fb: 'mangrove', sp: 'mangrove', s: [0.7, 1.25] }, // + Mangrove Tree 2 with its stilt roots kept (bark budget 36k) // stilt-root red mangrove (shader variation per trunk)
+  cypress: {
+    models: ['cypress_a', 'cypress_b'],
+    fb: 'cypress',
+    sp: 'cypress',
+    s: [0.7, 1.1],
+  }, // library pines regraded to bald-cypress green
+  mangrove: {
+    models: ['mangrove'],
+    w: [1],
+    fb: 'mangrove',
+    sp: 'mangrove',
+    s: [0.7, 1.25],
+  }, // + Mangrove Tree 2 with its stilt roots kept (bark budget 36k) // stilt-root red mangrove (shader variation per trunk)
   sabal: {
     models: ['sabal_palm', 'weathered_b', 'weathered_a'],
     w: [5, 0.6, 0.4],
@@ -461,7 +494,13 @@ const TREE_KINDS = {
     palm: 1,
     s: [0.85, 1.2],
   },
-  banyan: { models: ['banyan', 'banyan_b'], fb: 'liveoak', sp: 'oak', s: [0.85, 1.1], wide: 1 },
+  banyan: {
+    models: ['banyan', 'banyan_b'],
+    fb: 'liveoak',
+    sp: 'oak',
+    s: [0.85, 1.1],
+    wide: 1,
+  },
   royal: { models: ['royal_palm'], fb: 'royal', palm: 1, s: [0.88, 1.12] },
   rubber: { models: ['rubber_fig'], fb: 'gumbo', sp: 'oak', s: [0.9, 1.35] },
   queen: {
@@ -478,7 +517,8 @@ const TREE_KINDS = {
     s: [0.8, 1.2],
   }, // Palm Tree 10: Washingtonia (Mexican fan palm)
 };
-for (const K of Object.values(TREE_KINDS)) if (K.models) K.seeds = K.models.map(() => [1, 1]);
+for (const K of Object.values(TREE_KINDS))
+  if (K.models) K.seeds = K.models.map(() => [1, 1]);
 const SHRUB_KINDS = {
   seagrape: {
     models: ['green_shrub', 'tropical_leaf'],
@@ -522,16 +562,33 @@ const SHRUB_KINDS = {
     ],
   },
   geranium: { models: ['geranium'], custom: 'fern', seeds: [[1, 1]] },
-  hedge: { models: ['green_shrub', 'tropical_leaf'], kind: 'hedge', seeds: [[3, 0.8]] },
+  hedge: {
+    models: ['green_shrub', 'tropical_leaf'],
+    kind: 'hedge',
+    seeds: [[3, 0.8]],
+  },
   oleander: { models: ['oleander'], kind: 'hibiscus', seeds: [[3, 1]] },
   agave: { models: ['agave'], kind: 'croton', seeds: [[1, 1]] },
   redgrass: { models: ['red_grass'], kind: 'croton', seeds: [[1, 1]] },
-  tuft: { models: ['grass_tuft_a', 'grass_tuft_b'], custom: 'fern', seeds: [[1, 1]] },
+  tuft: {
+    models: ['grass_tuft_a', 'grass_tuft_b'],
+    custom: 'fern',
+    seeds: [[1, 1]],
+  },
   moss: { models: ['moss_clump'], custom: 'fern', seeds: [[1, 1]] },
-  fanSmall: { models: ['fanpalm_med1', 'fanpalm_med2'], kind: 'sawpalmetto', seeds: [[1, 1]] },
-  reeds: { models: ['cattail', 'reed_a', 'reed_b'], kind: 'sawgrass', seeds: [[1, 1]] },
+  fanSmall: {
+    models: ['fanpalm_med1', 'fanpalm_med2'],
+    kind: 'sawpalmetto',
+    seeds: [[1, 1]],
+  },
+  reeds: {
+    models: ['cattail', 'reed_a', 'reed_b'],
+    kind: 'sawgrass',
+    seeds: [[1, 1]],
+  },
 };
-for (const K of Object.values(SHRUB_KINDS)) if (K.models) K.seeds = K.models.map(() => [1, 1]);
+for (const K of Object.values(SHRUB_KINDS))
+  if (K.models) K.seeds = K.models.map(() => [1, 1]);
 
 const RUNWAYS = [
   [
@@ -543,6 +600,11 @@ const RUNWAYS = [
     [-825, 1683],
   ],
 ]; // Miami International centerlines (tools/v2/map3/out/world/layout.json airport.runways)
+// Nov 25 (user: "glitching over pieces of grass that are weirdly in the paved area"): no plant, tuft or ground cover
+// is drawn on the map's paved surface (sidewalks, lots and drives read 'concrete', roads 'asphalt'): pushItem's
+// onPaved. ?vegpaved=1 = old.
+const VEG_ON_PAVED =
+  typeof location !== 'undefined' && /[?&]vegpaved=1\b/.test(location.search);
 function biomeOf(ctx, x, z) {
   const { terrain: T, data: D } = ctx;
   if (T.real(x, z) || D.isWater(x, z)) return 0;
@@ -553,7 +615,10 @@ function biomeOf(ctx, x, z) {
     for (const [[ax, az], [bx, bz]] of RUNWAYS) {
       const dx = bx - ax,
         dz = bz - az,
-        t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
+        t = Math.max(
+          0,
+          Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)),
+        );
       if (Math.hypot(ax + dx * t - x, az + dz * t - z) < 320) return 0;
     }
     const rd = ctx.roadDist ? ctx.roadDist(x, z) : 99;
@@ -584,7 +649,10 @@ function biomeOf(ctx, x, z) {
   )
     return 0;
   const shore =
-    D.isWater(x + 7, z) || D.isWater(x - 7, z) || D.isWater(x, z + 7) || D.isWater(x, z - 7);
+    D.isWater(x + 7, z) ||
+    D.isWater(x - 7, z) ||
+    D.isWater(x, z + 7) ||
+    D.isWater(x, z - 7);
   if (
     shore &&
     (z > 0 || keys) &&
@@ -614,7 +682,9 @@ function biomeOf(ctx, x, z) {
         ? BIDX.keys
         : 0;
   if (lay === L.scrub || lay === L.meadow)
-    return D.zoneAt && D.zoneAt(x, z) === 'wilderness' ? BIDX.glade : BIDX.rural;
+    return D.zoneAt && D.zoneAt(x, z) === 'wilderness'
+      ? BIDX.glade
+      : BIDX.rural;
   if (lay === L.lawn) {
     const zn = (D.zoneAt && D.zoneAt(x, z)) || '';
     return /beach|nightlife/.test(zn)
@@ -639,7 +709,8 @@ function coastal(ctx, x, z) {
   for (const d of [60, 140, 240]) {
     let n = 0;
     for (let a = 0; a < 8; a++)
-      if (D.isWater(cx + Math.cos(a * 0.785) * d, cz + Math.sin(a * 0.785) * d)) n++;
+      if (D.isWater(cx + Math.cos(a * 0.785) * d, cz + Math.sin(a * 0.785) * d))
+        n++;
     if (n >= (d < 100 ? 1 : 2)) {
       v = true;
       break;
@@ -652,7 +723,8 @@ function coastal(ctx, x, z) {
 function palmFit(ctx, name, x, z, rd, r) {
   if (
     name === 'royal' &&
-    (rd > 16 || /residential/.test((ctx.data.zoneAt && ctx.data.zoneAt(x, z)) || ''))
+    (rd > 16 ||
+      /residential/.test((ctx.data.zoneAt && ctx.data.zoneAt(x, z)) || ''))
   )
     name = coastal(ctx, x, z) ? 'coconut' : 'sabal'; // residential streets are not avenues
   if (
@@ -739,9 +811,13 @@ export function placeTrees(ctx, x0, z0, S, emit) {
       if (!b) {
         // shallows along wild / Keys shores: red mangroves stand IN the water, roots in the mud (clumps along the shoreline, never offshore)
         const D = ctx.data;
-        if (!D.isWater(x, z) || (ctx.terrain.real && ctx.terrain.real(x, z))) continue;
+        if (!D.isWater(x, z) || (ctx.terrain.real && ctx.terrain.real(x, z)))
+          continue;
         const keys = ctx.terrain.isKeys(x, z);
-        if (!keys && !(z > 0 && D.zoneAt && /wilderness|rural/.test(D.zoneAt(x, z) || '')))
+        if (
+          !keys &&
+          !(z > 0 && D.zoneAt && /wilderness|rural/.test(D.zoneAt(x, z) || ''))
+        )
           continue; /* mangroves: salt water only (Keys, the Everglades coast and Florida Bay), not the freshwater lakes north of the city */
         let land = 0;
         for (const [dx, dz] of [
@@ -757,6 +833,7 @@ export function placeTrees(ctx, x0, z0, S, emit) {
           if (!D.isWater(x + dx, z + dz)) land++; // only the shallow fringe right at the shore (deeper water: the roots would hang in the water)
         if (!land || vn(x / 41 + 2.7, z / 41 - 1.3) < 0.36 || p > 0.8) continue;
         if (MG_SHORE && !mangroveShore(D, x, z)) continue;
+        if (MG_LANDMASS && !mangroveLandmass(D, x, z)) continue;
         b = BIDX.mangrove;
         wet = true;
       }
@@ -775,15 +852,29 @@ export function placeTrees(ctx, x0, z0, S, emit) {
         if (rdQ < 4.5 || rdQ > 15) continue;
       }
       const rd0 = rdQ ?? (ctx.roadDist ? ctx.roadDist(x, z) : 99),
-        name = palmFit(ctx, pick(B.trees, hh(i, j, 5)), x, z, rd0, hh(i, j, 26)),
+        name = palmFit(
+          ctx,
+          pick(B.trees, hh(i, j, 5)),
+          x,
+          z,
+          rd0,
+          hh(i, j, 26),
+        ),
         K = TREE_KINDS[name];
       const rd = rd0;
       if (
-        rd < (rdQ !== null ? (K.palm ? 4.5 : 9) : (K.palm ? 4 : K.wide ? 13 : 9) + hh(i, j, 6) * 5)
+        rd <
+        (rdQ !== null
+          ? K.palm
+            ? 4.5
+            : 9
+          : (K.palm ? 4 : K.wide ? 13 : 9) + hh(i, j, 6) * 5)
       )
         continue; // broadleaf crowns (~8 m) must not hang over the lanes
-      if (inLot(x, z) || (ctx.blocked && ctx.blocked(x, z, K.palm ? 1.5 : 2.5))) continue; // docks, piers, set-piece pads
-      if (junctionGap(ctx.data, x, z) < (K.palm ? 3 : K.wide ? 12 : 8)) continue; // junction mouths: curb returns reach past the leg edges
+      if (inLot(x, z) || (ctx.blocked && ctx.blocked(x, z, K.palm ? 1.5 : 2.5)))
+        continue; // docks, piers, set-piece pads
+      if (junctionGap(ctx.data, x, z) < (K.palm ? 3 : K.wide ? 12 : 8))
+        continue; // junction mouths: curb returns reach past the leg edges
       if (
         ctx.deckAt &&
         (ctx.deckAt(x, z) ||
@@ -793,7 +884,19 @@ export function placeTrees(ctx, x0, z0, S, emit) {
           ctx.deckAt(x, z - 4))
       )
         continue; // bridges, ramps, embankments
-      const v = K.w ? pickIdx(K.w, hh(i, j, 7)) : (hh(i, j, 7) * K.seeds.length) | 0,
+      // Nov 20 (lead: tree specks on the horizon off the Marathon bridge): a sandbar a few meters wide, drawn barely above
+      // the sea, carried palms and oaks that read as trees standing on open water. Trees need land around them: open
+      // water 15 m out in 6+ of 8 directions means a speck or a spit, not ground a tree grows on. ?mgland=0 = old.
+      if (
+        MG_LANDMASS &&
+        !wet &&
+        ctx.data?.isWater &&
+        waterAround(ctx.data, x, z, 15) >= 6
+      )
+        continue;
+      const v = K.w
+          ? pickIdx(K.w, hh(i, j, 7))
+          : (hh(i, j, 7) * K.seeds.length) | 0,
         s = K.s[0] + (K.s[1] - K.s[0]) * hh(i, j, 8);
       // grounding: lowest ground under the trunk footprint (slopes, shore banks): the base never hangs in the air
       const fr = name === 'mangrove' ? 1.6 : K.palm ? 0.3 : K.wide ? 0.6 : 0.35,
@@ -810,6 +913,17 @@ export function placeTrees(ctx, x0, z0, S, emit) {
         [-fr * 0.7, -fr * 0.7],
       ])
         y = Math.min(y, H(x + dx, z + dz)); // (r2-veg) the rendered triangles, lowest point of the footprint decides
+      // Nov 20: a tidal flat drawn within ~25 cm of the sea (the Marathon sandbars) is no ground for palms and oaks: from
+      // across the water they stood on the water line. Keys only (the Everglades hammocks stay); mangroves keep their own rules.
+      if (
+        MG_LANDMASS &&
+        !wet &&
+        name !== 'mangrove' &&
+        y < SEA_Y + 0.25 &&
+        (z > 4150 || ctx.terrain.isKeys?.(x, z)) &&
+        waterAround(ctx.data, x, z, 25) >= 3
+      )
+        continue;
       emit({
         name,
         v,
@@ -832,8 +946,23 @@ export function placeTrees(ctx, x0, z0, S, emit) {
             x2 = x + Math.cos(a2) * d2,
             z2 = z + Math.sin(a2) * d2;
           if (ctx.blocked && ctx.blocked(x2, z2, 2)) continue;
-          if (!ctx.data.isWater(x2, z2) && (ctx.roadDist ? ctx.roadDist(x2, z2) : 99) < 6) continue;
-          if (MG_SHORE && ctx.data.isWater(x2, z2) && !mangroveShore(ctx.data, x2, z2)) continue;
+          if (
+            !ctx.data.isWater(x2, z2) &&
+            (ctx.roadDist ? ctx.roadDist(x2, z2) : 99) < 6
+          )
+            continue;
+          if (
+            MG_SHORE &&
+            ctx.data.isWater(x2, z2) &&
+            !mangroveShore(ctx.data, x2, z2)
+          )
+            continue;
+          if (
+            MG_LANDMASS &&
+            ctx.data.isWater(x2, z2) &&
+            !mangroveLandmass(ctx.data, x2, z2)
+          )
+            continue;
           emit({
             name,
             v: pickIdx(K.w || [1], hh(i, j, 25 + k)),
@@ -863,14 +992,47 @@ export function placeTrees(ctx, x0, z0, S, emit) {
 // so some stood in open water. The ground pass (vegGround.v2.js) drops a mangrove in water with no land within 8 m, but only
 // within 170 m of the camera: out there they stayed as impostors standing on the open bay (roots on the water surface, no
 // shore behind them) and vanished as the player came close. The same shore test now decides at placement, near and far alike.
-const MG_SHORE = !(typeof location !== 'undefined' && /[?&]nov19b=0\b/.test(location.search));
+const MG_SHORE = !(
+  typeof location !== 'undefined' && /[?&]nov19b=0\b/.test(location.search)
+);
 function mangroveShore(D, x, z) {
   for (let a = 0; a < 8; a++) {
     for (const d of [3, 6, 8]) {
-      if (!D.isWater(x + Math.cos(a * 0.785) * d, z + Math.sin(a * 0.785) * d)) return true;
+      if (!D.isWater(x + Math.cos(a * 0.785) * d, z + Math.sin(a * 0.785) * d))
+        return true;
     }
   }
   return false;
+}
+// Nov 20 (user: floating mangroves on the horizon from the Keys shore near Nico's house): the shore test above also
+// passed beside a speck of map land a few meters across, out in Florida Bay (~400 m off Pelican Point), whose ground
+// is drawn under the water. Those clumps stood in open water with nothing behind them and read as trees floating on
+// the horizon. Wet mangroves now need a real land mass: land 20-30 m away in at least two directions.
+const SEA_Y = -0.12;
+const MG_LANDMASS = !(
+  typeof location !== 'undefined' && /[?&]mgland=0\b/.test(location.search)
+);
+function mangroveLandmass(D, x, z) {
+  let n = 0;
+  for (let a = 0; a < 8; a++) {
+    const c = Math.cos(a * 0.785);
+    const sn = Math.sin(a * 0.785);
+    if (
+      !D.isWater(x + c * 20, z + sn * 20) ||
+      !D.isWater(x + c * 30, z + sn * 30)
+    )
+      n++;
+    if (n >= 2) return true;
+  }
+  return false;
+}
+function waterAround(D, x, z, r) {
+  let n = 0;
+  for (let a = 0; a < 8; a++) {
+    if (D.isWater(x + Math.cos(a * 0.785) * r, z + Math.sin(a * 0.785) * r))
+      n++;
+  }
+  return n;
 }
 function junctionGap(D, x, z) {
   // distance outside the nearest junction disc (node width / 2 + 2 m of curb return); the same test in both the tile collider pass and the streamer
@@ -878,12 +1040,16 @@ function junctionGap(D, x, z) {
   const t = D.getTile(Math.floor(x / 200), Math.floor(z / 200));
   let g = 99;
   for (const n of (t && t.nodes) || [])
-    if (n.degree >= 3 && n.width) g = Math.min(g, Math.hypot(n.x - x, n.z - z) - n.width / 2 - 2);
+    if (n.degree >= 3 && n.width)
+      g = Math.min(g, Math.hypot(n.x - x, n.z - z) - n.width / 2 - 2);
   return g;
 }
 const inLot = (x, z) => {
   try {
-    return !!(houseLots.enabled && (houseLots.at(x, z) || houseLots.reservedAt(x, z, 2)));
+    return !!(
+      houseLots.enabled &&
+      (houseLots.at(x, z) || houseLots.reservedAt(x, z, 2))
+    );
   } catch (e) {
     return false;
   }
@@ -897,7 +1063,10 @@ const lotInset = (l, x, z) => {
     dz = z - l.z,
     u = dx * c - dz * s,
     v = dx * s + dz * c;
-  return Math.min(l.w / 2 - Math.abs(u), v < 0 ? l.d / 2 + v : l.d / 2 + (l.roadGap || 0) - v);
+  return Math.min(
+    l.w / 2 - Math.abs(u),
+    v < 0 ? l.d / 2 + v : l.d / 2 + (l.roadGap || 0) - v,
+  );
 };
 const inLotCore = (x, z) => {
   try {
@@ -969,7 +1138,14 @@ function lotTrees(ctx, x0, z0, S, emit, seen = null) {
     return;
   }
   for (const l of list) {
-    if (l.x < x0 || l.x >= x0 + S || l.z < z0 || l.z >= z0 + S || !(l.w > 7 && l.d > 7)) continue; // each lot planted once, by the cell holding its center
+    if (
+      l.x < x0 ||
+      l.x >= x0 + S ||
+      l.z < z0 ||
+      l.z >= z0 + S ||
+      !(l.w > 7 && l.d > 7)
+    )
+      continue; // each lot planted once, by the cell holding its center
     if (seen) {
       if (seen.has(l.id)) continue;
       seen.add(l.id);
@@ -992,7 +1168,8 @@ function lotTrees(ctx, x0, z0, S, emit, seen = null) {
       [0.5, -1],
     ].entries()) {
       // corners, side yards, back line
-      if (hh(id, k, 201) > (keys ? 0.85 : 0.62) || n >= (keys ? 7 : 4)) continue; // (r2-veg) Keys yards: overgrown corners and side yards
+      if (hh(id, k, 201) > (keys ? 0.85 : 0.62) || n >= (keys ? 7 : 4))
+        continue; // (r2-veg) Keys yards: overgrown corners and side yards
       const lu = u * (l.w / 2 - 1.3),
         lv = v <= -1 ? -(l.d / 2 - 1.3) : v * l.d,
         x = l.x + c * lu + sn * lv,
@@ -1004,7 +1181,14 @@ function lotTrees(ctx, x0, z0, S, emit, seen = null) {
         (houseLots.reservedAt && houseLots.reservedAt(x, z, 1.2))
       )
         continue;
-      const name = palmFit(ctx, pick(L, hh(id, k, 202)), x, z, 99, hh(id, k, 206)),
+      const name = palmFit(
+          ctx,
+          pick(L, hh(id, k, 202)),
+          x,
+          z,
+          99,
+          hh(id, k, 206),
+        ),
         K = TREE_KINDS[name];
       if (!K) continue;
       const H = ctx.data?.groundAt || meshGround(ctx.terrain);
@@ -1018,7 +1202,9 @@ function lotTrees(ctx, x0, z0, S, emit, seen = null) {
         y = Math.min(y, H(x + dx, z + dz));
       emit({
         name,
-        v: K.w ? pickIdx(K.w, hh(id, k, 203)) : (hh(id, k, 203) * K.seeds.length) | 0,
+        v: K.w
+          ? pickIdx(K.w, hh(id, k, 203))
+          : (hh(id, k, 203) * K.seeds.length) | 0,
         x,
         z,
         y,
@@ -1066,7 +1252,11 @@ function grassTuft(seed, o) {
         y = h * t * (1 - 0.3 * lean * t * t),
         c = new V3(base.x + ca * out, base.y + y, base.z + sa * out),
         nn = new V3(ca * 0.35, 1, sa * 0.35).normalize();
-      const col = [g * (0.3 + 0.36 * t), g * (0.48 + 0.34 * t), g * (0.26 + 0.3 * t) * o.tipB]; // dark green at the root, lighter tips
+      const col = [
+        g * (0.3 + 0.36 * t),
+        g * (0.48 + 0.34 * t),
+        g * (0.26 + 0.3 * t) * o.tipB,
+      ]; // dark green at the root, lighter tips
       for (const sg of [-1, 1])
         gb.leaf.vert(
           c.clone().addScaledVector(side, (sg * w) / 2),
@@ -1115,10 +1305,22 @@ function bladeTuft(seed, o) {
         .addScaledVector(out, lean * h * 0.62);
     const c = (a) => [a[0] * g, a[1] * g, a[2] * g],
       b = gb.count;
-    gb.vert(p0.clone().addScaledVector(side, -w), nn, 0, 0, c(base), [0, 0, az]);
+    gb.vert(p0.clone().addScaledVector(side, -w), nn, 0, 0, c(base), [
+      0,
+      0,
+      az,
+    ]);
     gb.vert(p0.clone().addScaledVector(side, w), nn, 0, 0, c(base), [0, 0, az]);
-    gb.vert(p1.clone().addScaledVector(side, w * 0.7), nn, 0, 0, c(mid), [h * 0.55, 0.5, az]);
-    gb.vert(p1.clone().addScaledVector(side, -w * 0.7), nn, 0, 0, c(mid), [h * 0.55, 0.5, az]);
+    gb.vert(p1.clone().addScaledVector(side, w * 0.7), nn, 0, 0, c(mid), [
+      h * 0.55,
+      0.5,
+      az,
+    ]);
+    gb.vert(p1.clone().addScaledVector(side, -w * 0.7), nn, 0, 0, c(mid), [
+      h * 0.55,
+      0.5,
+      az,
+    ]);
     gb.vert(p2, nn, 0, 0, c(tip), [h, 1, az]);
     gb.quad(b, b + 1, b + 2, b + 3);
     gb.tri(b + 3, b + 2, b + 4);
@@ -1145,7 +1347,12 @@ function fernClump(seed) {
       0.7,
     );
   }
-  return { bark: gb.bark.build(), leaf: gb.leaf.build(), height: 0.8, tris: gb.leaf.tris };
+  return {
+    bark: gb.bark.build(),
+    leaf: gb.leaf.build(),
+    height: 0.8,
+    tris: gb.leaf.tris,
+  };
 }
 function flowerClump(seed, petal, center) {
   // daisies / tickseed: thin stems, a few leaves, flat petal discs facing up
@@ -1162,7 +1369,9 @@ function flowerClump(seed, petal, center) {
       tz = bz + (R() - 0.5) * 0.06;
     const top = new V3(tx, h, tz),
       b = gb.count,
-      sd = new V3(Math.cos(a + 1.57), 0, Math.sin(a + 1.57)).multiplyScalar(0.006);
+      sd = new V3(Math.cos(a + 1.57), 0, Math.sin(a + 1.57)).multiplyScalar(
+        0.006,
+      );
     gb.vert(new V3(bx, -0.02, bz).add(sd), UP, 0, 0, stemC, [0, 0, a]);
     gb.vert(new V3(bx, -0.02, bz).sub(sd), UP, 0, 0, stemC, [0, 0, a]);
     gb.vert(top.clone().sub(sd), UP, 0, 0, stemC, [h, 0.6, a]);
@@ -1173,7 +1382,11 @@ function flowerClump(seed, petal, center) {
       np = 7,
       c0 = gb.count,
       pc = petal.map((v) => v * (0.9 + R() * 0.15));
-    gb.vert(top.clone().addScaledVector(tilt, 0.008), tilt, 0, 0, center, [h, 0.8, a]);
+    gb.vert(top.clone().addScaledVector(tilt, 0.008), tilt, 0, 0, center, [
+      h,
+      0.8,
+      a,
+    ]);
     for (let q = 0; q <= np * 2; q++) {
       const an = (q / (np * 2)) * 6.2832,
         rad = q % 2 ? rr * 0.55 : rr,
@@ -1200,6 +1413,9 @@ function litterPatch(seed) {
     );
   return { leaf: gb.leaf.build(), tris: gb.leaf.tris };
 }
+const ROCK_OLD =
+  typeof location !== 'undefined' && /[?&]rockfix=0\b/.test(location.search);
+const DENT = [];
 function rock(seed, col) {
   // limestone / coral rock: displaced, flattened icosphere, smooth normals, sunk into the ground
   const R = rng(seed);
@@ -1215,21 +1431,52 @@ function rock(seed, col) {
     ph = R() * 10;
   for (let i = 0; i < P.count; i++) {
     v.fromBufferAttribute(P, i);
+    // polish r4 (Nov 20, user: generic shapes): pitted limestone, not a smooth pale egg. Solution pits (sharp dents),
+    // a flattened, weathered top and a lumpier outline; same vertex count. ?rockfix=0 = old.
+    const pit = ROCK_OLD
+      ? 0
+      : Math.max(0, vn(v.x * 3.3 + ph * 3, v.z * 3.3 + v.y * 2.1) - 0.62) *
+        0.75;
     const n =
       1 +
       0.18 * Math.sin(v.x * 3.1 + ph) * Math.cos(v.z * 2.7 - ph) +
       0.08 * Math.sin(v.y * 7 + v.x * 5) +
-      (v.y > 0.55 ? -0.25 * (v.y - 0.55) : 0);
+      (ROCK_OLD ? 0 : 0.07 * Math.sin(v.x * 9.3 - v.z * 6.1 + ph * 2)) -
+      pit +
+      (v.y > 0.55 ? -(ROCK_OLD ? 0.25 : 0.4) * (v.y - 0.55) : 0);
     P.setXYZ(i, v.x * sx * n, Math.max(-0.35, v.y) * sy * n, v.z * sz * n);
+    if (!ROCK_OLD) DENT.push(pit);
   }
   g.computeVertexNormals();
   const C = [],
     W = [];
   for (let i = 0; i < P.count; i++) {
-    const t = 0.85 + 0.25 * vn(P.getX(i) * 4 + ph, P.getZ(i) * 4) - (P.getY(i) < 0 ? 0.15 : 0);
-    C.push(col[0] * t, col[1] * t, col[2] * t);
+    let t =
+      0.85 +
+      0.25 * vn(P.getX(i) * 4 + ph, P.getZ(i) * 4) -
+      (P.getY(i) < 0 ? 0.15 : 0);
+    let r = col[0],
+      gg = col[1],
+      b = col[2];
+    if (!ROCK_OLD) {
+      // dark weathered pits, gray-green lichen patches, damp darker foot; a little cooler and darker overall
+      const lich =
+        Math.max(
+          0,
+          vn(P.getX(i) * 2.2 - ph, P.getZ(i) * 2.2 + P.getY(i)) - 0.55,
+        ) * 1.6;
+      t *=
+        0.46 *
+        (1 - Math.min(0.55, DENT[i] * 3.2)) *
+        (P.getY(i) < 0.08 ? 0.78 : 1);
+      r = r * (1 - lich * 0.45) * 0.97;
+      gg = gg * (1 - lich * 0.3);
+      b = b * (1 - lich * 0.5) * 1.02;
+    }
+    C.push(r * t, gg * t, b * t);
     W.push(0, 0, 0);
   }
+  DENT.length = 0;
   g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
   g.setAttribute('aWind', new THREE.Float32BufferAttribute(W, 3));
   g.computeBoundingSphere();
@@ -1259,20 +1506,114 @@ const MBAND = {
     [120, 145, 380, 440],
   ],
 };
+// 60 FPS mode (src/render/perf60.js, read once at load; ?p60veg=0 = High's bands): the LOD1 mesh hands over to the
+// impostor sooner and impostors end at 1 km instead of 1.3 km (shrubs 330 m instead of 440 m). The full-detail bands
+// near the camera are unchanged. Fewer instances per frame, and the countryside re-bucket walks about 40 % fewer cells.
+if (PERF60_VEG) {
+  BAND.tree[2] = [60, 76, 880, 1000];
+  BAND.shrub[2] = [34, 48, 280, 330];
+  MBAND.tree[1] = [48, 62, 110, 130];
+  MBAND.tree[2] = [110, 130, 880, 1000];
+  MBAND.shrub[1] = [40, 55, 90, 110];
+  MBAND.shrub[2] = [90, 110, 280, 330];
+}
+const NO_MID =
+  PERF60_VEG &&
+  !(
+    typeof location !== 'undefined' && /[?&]p60nomid=0\b/.test(location.search)
+  );
+const NO_MID_BANDS = NO_MID
+  ? {
+      tree: [[0, 0, 70, 88], null, [70, 88, 880, 1000]],
+      shrub: [[0, 0, 50, 64], null, [50, 64, 280, 330]],
+    }
+  : {};
 // world_nov19b: re-plant a cell in one step when its terrain changes (no blink). ?nov19b=0 = old.
-const REGEN_IN_PLACE = !(typeof location !== 'undefined' && /[?&]nov19b=0\b/.test(location.search));
+const REGEN_IN_PLACE = !(
+  typeof location !== 'undefined' && /[?&]nov19b=0\b/.test(location.search)
+);
+// ?veglod=0: the 30 fps floor never scales the tree / shrub LOD distances (setLodScale below)
+const VEG_LOD_OFF =
+  typeof location !== 'undefined' && /[?&]veglod=0\b/.test(location.search);
+// ground-cover classes that are view-culled per plant in the near cells (?gcview=0 = old)
+const GC_VIEW =
+  typeof location === 'undefined' || !/[?&]gcview=0\b/.test(location.search);
+const GROUND_CLS = new Set(['gc', 'gcn', 'gch', 'peb']);
 const CELLS = 64,
   HALF = CELLS * 0.7072,
   MARGIN = 11,
-  R_TREE = 1320,
-  R_SHRUB = 440,
+  R_TREE = PERF60_VEG ? 1000 : 1320,
+  R_SHRUB = PERF60_VEG ? 330 : 440,
   R_GC = 54,
   GRID = 4;
+
+// Slot bounds (overnight 60 fps, Nov 22, Agent R). Every slot was frustumCulled = false, so each sun shadow map drew every
+// countryside slot that held anything, even when all its instances were hundreds of meters outside that map: at the
+// Keys the near static map (+-40 m) drew about 190 countryside slots per re-render. After a re-bucket the slot now gets a
+// bounding sphere around all its instances (each instance's sphere is its base plus the model's full reach from the
+// base, times its scale, so any lean, sway, bend, droop or a tree knocked flat stays inside), and is frustum-culled like
+// any mesh. The main view is unchanged (a slot that has anything in view still draws whole); a shadow map skips slots
+// that cannot reach it. ?vegbounds=0 = old.
+const VEG_BOUNDS = !(
+  typeof location !== 'undefined' && /[?&]vegbounds=0\b/.test(location.search)
+);
+function slotBounds(slot) {
+  const im = slot.im;
+  const g = slot.geo;
+  if (!g.boundingSphere) g.computeBoundingSphere();
+  const reach =
+    (g.boundingSphere.radius + g.boundingSphere.center.length()) * 1.25 + 0.5;
+  const A = im.instanceMatrix.array;
+  let x0 = Infinity,
+    y0 = Infinity,
+    z0 = Infinity,
+    x1 = -Infinity,
+    y1 = -Infinity,
+    z1 = -Infinity,
+    smax = 0;
+  for (let i = 0; i < slot.n; i++) {
+    const o = i * 16;
+    const s2 = Math.max(
+      A[o] * A[o] + A[o + 1] * A[o + 1] + A[o + 2] * A[o + 2],
+      A[o + 4] * A[o + 4] + A[o + 5] * A[o + 5] + A[o + 6] * A[o + 6],
+      A[o + 8] * A[o + 8] + A[o + 9] * A[o + 9] + A[o + 10] * A[o + 10],
+    );
+    if (s2 > smax) smax = s2;
+    const x = A[o + 12],
+      y = A[o + 13],
+      z = A[o + 14];
+    if (x < x0) x0 = x;
+    if (x > x1) x1 = x;
+    if (y < y0) y0 = y;
+    if (y > y1) y1 = y;
+    if (z < z0) z0 = z;
+    if (z > z1) z1 = z;
+  }
+  const bs = im.boundingSphere || (im.boundingSphere = new THREE.Sphere());
+  bs.center.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  bs.radius =
+    Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2 + reach * Math.sqrt(smax);
+  if (!Number.isFinite(bs.radius)) {
+    im.frustumCulled = false;
+    return;
+  }
+  im.frustumCulled = true;
+}
 
 class Slot {
   // one InstancedMesh whose content is rebuilt from the cells on every re-bucket
   constructor(parent, geo, mat, depth, cast, colored) {
-    Object.assign(this, { parent, geo, mat, depth, cast, colored, cap: 0, n: 0, im: null });
+    Object.assign(this, {
+      parent,
+      geo,
+      mat,
+      depth,
+      cast,
+      colored,
+      cap: 0,
+      n: 0,
+      im: null,
+    });
     this.grow(64);
   }
   grow(cap) {
@@ -1285,16 +1626,24 @@ class Slot {
     im.count = 0;
     im.visible = false;
     if (this.colored) {
-      im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(cap * 3).fill(1), 3);
+      im.instanceColor = new THREE.InstancedBufferAttribute(
+        new Float32Array(cap * 3).fill(1),
+        3,
+      );
       im.instanceColor.setUsage(THREE.DynamicDrawUsage);
     }
     if (this.im) {
-      im.instanceMatrix.array.set(this.im.instanceMatrix.array.subarray(0, this.n * 16));
+      im.instanceMatrix.array.set(
+        this.im.instanceMatrix.array.subarray(0, this.n * 16),
+      );
       if (this.colored)
-        im.instanceColor.array.set(this.im.instanceColor.array.subarray(0, this.n * 3));
+        im.instanceColor.array.set(
+          this.im.instanceColor.array.subarray(0, this.n * 3),
+        );
       this.parent.remove(this.im);
       this.im.dispose();
     }
+    im.name = this.name || '';
     this.parent.add(im);
     this.im = im;
     this.cap = cap;
@@ -1308,9 +1657,15 @@ class Slot {
   }
   bulk(m, c, n) {
     this.room(n);
-    this.im.instanceMatrix.array.set(n * 16 === m.length ? m : m.subarray(0, n * 16), this.n * 16);
+    this.im.instanceMatrix.array.set(
+      n * 16 === m.length ? m : m.subarray(0, n * 16),
+      this.n * 16,
+    );
     if (this.colored)
-      this.im.instanceColor.array.set(n * 3 === c.length ? c : c.subarray(0, n * 3), this.n * 3);
+      this.im.instanceColor.array.set(
+        n * 3 === c.length ? c : c.subarray(0, n * 3),
+        this.n * 3,
+      );
     this.n += n;
   }
   one(m, c, i) {
@@ -1331,6 +1686,7 @@ class Slot {
     const im = this.im;
     im.count = this.n;
     im.visible = this.n > 0;
+    if (VEG_BOUNDS && this.n) slotBounds(this);
     if (this.n) {
       im.instanceMatrix.clearUpdateRanges();
       im.instanceMatrix.addUpdateRange(0, this.n * 16);
@@ -1368,9 +1724,19 @@ export function createCountryside({
     makeVegMaterial(fam, { fade: band, lean: 0.006, sway: 0.0035, ...o });
   const MAT = {};
   for (const cls of ['tree', 'shrub'])
-    MAT[cls] = [{ bark: vegMat('bark', BAND[cls][0]), leaf: vegMat('leaf', BAND[cls][0]) }];
+    MAT[cls] = [
+      {
+        bark: vegMat('bark', BAND[cls][0]),
+        leaf: vegMat('leaf', BAND[cls][0]),
+      },
+    ];
   MAT.gc = {
-    leaf: vegMat('leaf', BAND.gc[0], { lean: 0.02, sway: 0.03, wear: 0.35, transl: 0.7 }),
+    leaf: vegMat('leaf', BAND.gc[0], {
+      lean: 0.02,
+      sway: 0.03,
+      wear: 0.35,
+      transl: 0.7,
+    }),
     plain: vegMat('plain', BAND.gc[0], { lean: 0.02, sway: 0.03, wear: 0 }),
     rock: vegMat('plain', BAND.gc[0], { lean: 0, sway: 0, wear: 0, tint: 0.6 }),
     peb: vegMat('plain', BAND.peb[0], { lean: 0, sway: 0, wear: 0, tint: 0.6 }),
@@ -1379,7 +1745,15 @@ export function createCountryside({
   };
   if (GCARDS) {
     const map = grassCardMap(renderer),
-      co = { map, lean: 0.03, sway: 0.035, wear: 0.12, transl: 0.65, alphaTest: 0.38, tint: 0.8 };
+      co = {
+        map,
+        lean: 0.03,
+        sway: 0.035,
+        wear: 0.12,
+        transl: 0.65,
+        alphaTest: 0.38,
+        tint: 0.8,
+      };
     MAT.gc.card = vegMat('leaf', BAND.gc[0], co);
     MAT.gc.cardFill = vegMat('leaf', BAND.gcn[0], co);
     MAT.gc.cardHalf = vegMat('leaf', BAND.gch[0], co);
@@ -1389,7 +1763,10 @@ export function createCountryside({
       gmVeg(x, { edge: k !== 'rock', noPaved: k === 'rock' || k === 'peb' });
   for (const k of ['bark', 'leaf'])
     for (const x of [MAT.shrub[0][k].mat, MAT.shrub[0][k].depth]) gmVeg(x); // ground pass: nothing grows on hard surfaces or under cars (ground/surfaceMask.js)
-  const bakeM = { bark: makeVegMaterial('bark'), leaf: makeVegMaterial('leaf') };
+  const bakeM = {
+    bark: makeVegMaterial('bark'),
+    leaf: makeVegMaterial('leaf'),
+  };
   // ---- prototypes ----
   const protos = [],
     protoOf = {};
@@ -1398,7 +1775,7 @@ export function createCountryside({
       idx = protos.length;
     if (g0.model) {
       // library model: own materials per part, impostor baked at load (models.js)
-      const bands = MBAND[cls] || BAND[cls],
+      const bands = NO_MID_BANDS[cls] || MBAND[cls] || BAND[cls],
         L = g0.model.materials(bands[0], bands[1], bands[2]); // library model: own LOD1 mesh in the mid band (same tree, thinned)
       if (cls === 'shrub')
         for (const q of [...(L.near || []), ...(L.mid || [])]) {
@@ -1408,20 +1785,40 @@ export function createCountryside({
       P.lods.push({
         band: bands[0],
         slots: L.near.map(
-          (q) => new Slot(group, q.geo, q.mat, q.depth, true, colored && q.fam === 'leaf'),
+          (q) =>
+            new Slot(
+              group,
+              q.geo,
+              q.mat,
+              q.depth,
+              true,
+              colored && q.fam === 'leaf',
+            ),
         ),
       });
-      if (L.mid.length)
+      // 60 FPS mode (?p60nomid=0 = keep it): library plants skip their LOD1 band (full mesh to 70-88 m, then the
+      // impostor): one draw per model part less, more triangles for the GPU (which has headroom)
+      if (L.mid.length && !NO_MID)
         P.lods.push({
           band: bands[1],
           slots: L.mid.map(
-            (q) => new Slot(group, q.geo, q.mat, q.depth, true, colored && q.fam === 'leaf'),
+            (q) =>
+              new Slot(
+                group,
+                q.geo,
+                q.mat,
+                q.depth,
+                true,
+                colored && q.fam === 'leaf',
+              ),
           ),
         });
       if (L.imp)
         P.lods.push({
           band: bands[2],
-          slots: [new Slot(group, L.imp.geo, L.imp.mat, L.imp.depth, false, colored)],
+          slots: [
+            new Slot(group, L.imp.geo, L.imp.mat, L.imp.depth, false, colored),
+          ],
         });
       P.tris = [g0.model.tris[0], g0.model.tris[1], 4];
       P.model = g0.model;
@@ -1431,14 +1828,26 @@ export function createCountryside({
       const mk = (g, M, cast) => {
         const s = [];
         if (g.bark && g.bark.index && g.bark.index.count)
-          s.push(new Slot(group, g.bark, M.bark.mat, M.bark.depth, cast, false));
+          s.push(
+            new Slot(group, g.bark, M.bark.mat, M.bark.depth, cast, false),
+          );
         if (g.leaf && g.leaf.index.count)
-          s.push(new Slot(group, g.leaf, M.leaf.mat, M.leaf.depth, cast, colored));
+          s.push(
+            new Slot(group, g.leaf, M.leaf.mat, M.leaf.depth, cast, colored),
+          );
         return s;
       };
       P.lods.push({ band: bands[0], slots: mk(g0, M0, true) });
       try {
-        const im = bakeImpostor(renderer, 'cs_' + key, 1, g0, bakeM.bark.mat, bakeM.leaf.mat, 256),
+        const im = bakeImpostor(
+            renderer,
+            'cs_' + key,
+            1,
+            g0,
+            bakeM.bark.mat,
+            bakeM.leaf.mat,
+            256,
+          ),
           m = makeVegMaterial('imp', {
             map: im.texture,
             fade: bands[2],
@@ -1482,9 +1891,25 @@ export function createCountryside({
                   : MAT.gc.leaf;
       P.lods.push({
         band,
-        slots: [new Slot(group, g0.plain || g0.leaf, M.mat, M.depth, key.startsWith('rock'), true)],
+        slots: [
+          new Slot(
+            group,
+            g0.plain || g0.leaf,
+            M.mat,
+            M.depth,
+            key.startsWith('rock'),
+            true,
+          ),
+        ],
       });
     }
+    // names for perf census (cs:<class>:<key>:L<lod>)
+    P.lods.forEach((L, li) =>
+      L.slots.forEach((sl) => {
+        sl.name = `cs:${cls}:${key}:L${li}`;
+        if (sl.im) sl.im.name = sl.name;
+      }),
+    );
     protos.push(P);
     (protoOf[key.replace(/#\d+$/, '')] ||= []).push(idx);
     return idx;
@@ -1503,10 +1928,20 @@ export function createCountryside({
         cls = K.shrubLike ? 'shrub' : 'tree';
       if (K.models) {
         const md = models && models[K.models[v]];
-        addProto(cls, name + '#' + v, md ? { model: md } : fbGeo(K.fb, v), null);
+        addProto(
+          cls,
+          name + '#' + v,
+          md ? { model: md } : fbGeo(K.fb, v),
+          null,
+        );
         return;
       }
-      addProto(cls, name + '#' + v, buildGeometry(K.kind, { ...o, lod: 0 }), null);
+      addProto(
+        cls,
+        name + '#' + v,
+        buildGeometry(K.kind, { ...o, lod: 0 }),
+        null,
+      );
     });
   for (const [name, K] of Object.entries(SHRUB_KINDS))
     K.seeds.forEach(([seed, size], v) => {
@@ -1525,12 +1960,22 @@ export function createCountryside({
     fillG: [1, 2, 3, 4].map((s) =>
       bladeTuft(s * 13, { n: 13, h: 0.4, w: 0.008, lean: 0.55, r: 0.3 }),
     ), // dense near layer (<26 m)
-    short: [1, 2].map((s) => bladeTuft(s * 17, { n: 22, h: 0.2, w: 0.006, lean: 0.6, r: 0.3 })),
-    flat: [1, 2, 3].map((s) => bladeTuft(s * 19, { n: 16, h: 0.15, w: 0.007, lean: 1.5, r: 0.34 })), // matted down (walked / driven on)
+    short: [1, 2].map((s) =>
+      bladeTuft(s * 17, { n: 22, h: 0.2, w: 0.006, lean: 0.6, r: 0.3 }),
+    ),
+    flat: [1, 2, 3].map((s) =>
+      bladeTuft(s * 19, { n: 16, h: 0.15, w: 0.007, lean: 1.5, r: 0.34 }),
+    ), // matted down (walked / driven on)
     litter: [1, 2].map((s) => litterPatch(s * 53)),
-    tall: [1, 2].map((s) => bladeTuft(s * 23, { n: 22, h: 0.95, w: 0.009, lean: 0.4, r: 0.22 })),
-    daisy: [1, 2].map((s) => flowerClump(s * 31, [0.92, 0.92, 0.88], [0.95, 0.7, 0.08])),
-    tick: [1, 2].map((s) => flowerClump(s * 37, [0.98, 0.78, 0.06], [0.45, 0.25, 0.05])),
+    tall: [1, 2].map((s) =>
+      bladeTuft(s * 23, { n: 22, h: 0.95, w: 0.009, lean: 0.4, r: 0.22 }),
+    ),
+    daisy: [1, 2].map((s) =>
+      flowerClump(s * 31, [0.92, 0.92, 0.88], [0.95, 0.7, 0.08]),
+    ),
+    tick: [1, 2].map((s) =>
+      flowerClump(s * 37, [0.98, 0.78, 0.06], [0.45, 0.25, 0.05]),
+    ),
     rock: [1, 2, 3].map((s) => rock(s * 41, [0.4, 0.385, 0.35])), // ground pass: weathered pale limestone / coral rock (x material tint 0.6 = ~0.24 linear albedo; the old 0.13 rendered as black splats)
     peb: [1, 2].map((s) => rock(s * 47, [0.42, 0.4, 0.36])),
   };
@@ -1542,14 +1987,18 @@ export function createCountryside({
       stripCard(33, { h: 0.36, w: 0.8 }),
       stripCard(44, { h: 0.32, w: 0.75 }),
     ];
-    GC.fillG = [1, 2, 3, 4].map((s) => stripCard(s * 13 + 1, { h: 0.3, w: 0.7, n: 3 }));
+    GC.fillG = [1, 2, 3, 4].map((s) =>
+      stripCard(s * 13 + 1, { h: 0.3, w: 0.7, n: 3 }),
+    );
     GC.tall = [1, 2].map((s) =>
       bladeCards(s * 23, { n: 22, h: 0.85, w: 0.022, lean: 0.75, r: 0.26 }),
     );
   }
   for (const [k, list] of Object.entries(GC))
     if (k !== 'fillG')
-      list.forEach((g, v) => addProto(k === 'peb' ? 'peb' : 'gc', k + '#' + v, g, null));
+      list.forEach((g, v) =>
+        addProto(k === 'peb' ? 'peb' : 'gc', k + '#' + v, g, null),
+      );
   GC.fillG.forEach((g, v) => addProto('gcn', 'fill#' + v, g, null));
   GC.grass.forEach((g, v) => addProto('gch', 'half#' + v, g, null)); // near fill: a second, denser grass layer that only lives within ~30 m
 
@@ -1584,7 +2033,13 @@ export function createCountryside({
     _p = new V3(),
     _s = new V3(),
     _n = new V3();
+  // a plant (not a rock, pebble or leaf litter) on the map's paved surface: sidewalks, lots, drives, roads (Nov 25)
+  const onPaved = (pi, x, z) =>
+    !VEG_ON_PAVED &&
+    !/^(rock|peb)|litter/.test(protos[pi].key) &&
+    /^(asphalt|concrete)$/.test(data.surfaceAt?.(x, z) || '');
   function pushItem(c, pi, x, y, z, ry, s, n, col, sy = s, noBlock = false) {
+    if (onPaved(pi, x, z)) return;
     if (!noBlock) {
       const cl = protos[pi].cls;
       if (
@@ -1598,6 +2053,13 @@ export function createCountryside({
     if (!L) {
       L = { m: [], c: [], cls: protos[pi].cls };
       c.lists.set(pi, L);
+    } else if (!Array.isArray(L.m)) {
+      // Nov 20: a later level (shrubs after trees, lot hedges) can add to a list a sealed level already packed into typed
+      // arrays. push() threw there, update() stopped before rebucket, and the whole countryside stopped redrawing
+      // (trees kept their trunk colliders with nothing drawn: the phantom buttonwood / gumbo trees in Key Largo).
+      const n = L.n ?? L.m.length / 16;
+      L.m = Array.from(L.m.subarray(0, n * 16));
+      L.c = Array.from(L.c.subarray(0, n * 3));
     }
     _q.setFromAxisAngle(UP, ry);
     if (n) {
@@ -1666,7 +2128,12 @@ export function createCountryside({
       let L = c.lists.get(pi);
       const k = A.m.length / 16;
       if (!L) {
-        L = { m: new Float32Array(A.m), c: new Float32Array(A.c), cls: protos[pi].cls, n: k };
+        L = {
+          m: new Float32Array(A.m),
+          c: new Float32Array(A.c),
+          cls: protos[pi].cls,
+          n: k,
+        };
         c.lists.set(pi, L);
         continue;
       }
@@ -1714,8 +2181,15 @@ export function createCountryside({
         if (hh(id, li, 301) < (keys ? 0.05 : 0.3)) continue; // some lines stay bare
         const a0 = su ? -hd + 0.9 : -hw + 0.9,
           a1 = su ? hd * 0.3 : hw - 0.9;
-        for (let t = a0, k = 0; t < a1; t += 1.4 + hh(id, li * 97 + k, 302) * 0.9, k++) {
-          if (vn(t / 6.5 + (id % 89), li * 3.7 + (id % 13)) < (keys ? 0.26 : 0.4)) continue; // runs and gaps (Keys: long overgrown runs)
+        for (
+          let t = a0, k = 0;
+          t < a1;
+          t += 1.4 + hh(id, li * 97 + k, 302) * 0.9, k++
+        ) {
+          if (
+            vn(t / 6.5 + (id % 89), li * 3.7 + (id % 13)) < (keys ? 0.26 : 0.4)
+          )
+            continue; // runs and gaps (Keys: long overgrown runs)
           const ins = 0.7 + hh(id, li * 97 + k, 303) * 0.4,
             lu = su ? su * (hw - ins) : t,
             lv = su ? t : -(hd - ins),
@@ -1733,7 +2207,9 @@ export function createCountryside({
             name = tall ? 'seagrapeT' : pick(LH, hh(id, li * 97 + k, 305)),
             lst = protoOf[name];
           if (!lst) continue;
-          const s = tall ? 0.55 + r * 1.4 : 0.95 + hh(id, li * 97 + k, 306) * 0.45;
+          const s = tall
+            ? 0.55 + r * 1.4
+            : 0.95 + hh(id, li * 97 + k, 306) * 0.45;
           put(
             lst[(hh(id, li * 97 + k, 307) * lst.length) | 0],
             x,
@@ -1754,10 +2230,13 @@ export function createCountryside({
       trunks = [];
     for (const [pi, L] of c.lists)
       if (TREE_KINDS[protos[pi].key.split('#')[0]])
-        for (let k = 0; k < L.n; k++) trunks.push([L.m[k * 16 + 12], L.m[k * 16 + 14]]);
+        for (let k = 0; k < L.n; k++)
+          trunks.push([L.m[k * 16 + 12], L.m[k * 16 + 14]]);
     lotHedges(
       c,
-      houseLots.near ? houseLots.near(c.cx, c.cz, CELLS * 0.75 + 24, []).slice() : [],
+      houseLots.near
+        ? houseLots.near(c.cx, c.cz, CELLS * 0.75 + 24, []).slice()
+        : [],
       trunks,
       (pi, x, y, z, ry, sc, col, sy) => {
         if (BLOCKED && BLOCKED(x, z, 0.3)) return;
@@ -1776,7 +2255,12 @@ export function createCountryside({
       let L = c.lists.get(pi);
       const k = A.m.length / 16;
       if (!L) {
-        L = { m: new Float32Array(A.m), c: new Float32Array(A.c), cls: protos[pi].cls, n: k };
+        L = {
+          m: new Float32Array(A.m),
+          c: new Float32Array(A.c),
+          cls: protos[pi].cls,
+          n: k,
+        };
         c.lists.set(pi, L);
         continue;
       }
@@ -1886,9 +2370,11 @@ export function createCountryside({
   const normalAt = (G, x, z, c, out) => {
     const e = 1.5,
       hx =
-        bil(G, G.H, Math.min(c.x0 + CELLS, x + e), z, c) - bil(G, G.H, Math.max(c.x0, x - e), z, c),
+        bil(G, G.H, Math.min(c.x0 + CELLS, x + e), z, c) -
+        bil(G, G.H, Math.max(c.x0, x - e), z, c),
       hz =
-        bil(G, G.H, x, Math.min(c.z0 + CELLS, z + e), c) - bil(G, G.H, x, Math.max(c.z0, z - e), c);
+        bil(G, G.H, x, Math.min(c.z0 + CELLS, z + e), c) -
+        bil(G, G.H, x, Math.max(c.z0, z - e), c);
     return out.set(-hx / (2 * e), 1, -hz / (2 * e)).normalize();
   };
   const WET8 = [
@@ -1915,13 +2401,17 @@ export function createCountryside({
     const nearLot = (x, z) =>
       lotsHere.some((l) =>
         l._bb
-          ? x > l._bb[0] - 18 && x < l._bb[1] + 18 && z > l._bb[2] - 18 && z < l._bb[3] + 18
+          ? x > l._bb[0] - 18 &&
+            x < l._bb[1] + 18 &&
+            z > l._bb[2] - 18 &&
+            z < l._bb[3] + 18
           : Math.hypot(l.x - x, l.z - z) < 30,
       );
     const trunks = [];
     for (const [pi, L] of c.lists)
       if (TREE_KINDS[protos[pi].key.split('#')[0]])
-        for (let k = 0; k < L.n; k++) trunks.push([L.m[k * 16 + 12], L.m[k * 16 + 14]]);
+        for (let k = 0; k < L.n; k++)
+          trunks.push([L.m[k * 16 + 12], L.m[k * 16 + 14]]);
     for (let j = Math.ceil(c.z0 / ST); j * ST < c.z0 + CELLS; j++)
       for (let i = Math.ceil(c.x0 / ST); i * ST < c.x0 + CELLS; i++) {
         const p = hh(i, j, 21);
@@ -1935,7 +2425,9 @@ export function createCountryside({
           yk = B.yard && rd > 2.6 && rd < 10 && nearLot(x, z) ? 2.4 : 1; // yard frontage: flowering shrubs / hedges along the street, only by a house (not along empty highway verges)
         const edge =
           B.reed &&
-          p < B.reed * (0.3 + 0.9 * sstep(0.3, 0.6, vn(x / 13 - 1.7, z / 13 + 3.1))) &&
+          p <
+            B.reed *
+              (0.3 + 0.9 * sstep(0.3, 0.6, vn(x / 13 - 1.7, z / 13 + 3.1))) &&
           WET8.some(([dx, dz]) =>
             data.isWater(x + dx, z + dz),
           ); /* (r2-veg) reed / cattail bands on canal banks and mangrove shores, in clumps */
@@ -1945,16 +2437,25 @@ export function createCountryside({
             p >
               B.shrub *
                 yk *
-                (B.clump ? 0.45 + 1.3 * sstep(0.42, 0.66, vn(x / 19 + 4.4, z / 19 - 2.2)) : 1) *
+                (B.clump
+                  ? 0.45 +
+                    1.3 * sstep(0.42, 0.66, vn(x / 19 + 4.4, z / 19 - 2.2))
+                  : 1) *
                 (0.25 +
-                  0.75 * sstep(0.35, 0.7, patchN(x / 3, z / 3, 2)) * (0.6 + 0.6 * groveN(x, z))))
+                  0.75 *
+                    sstep(0.35, 0.7, patchN(x / 3, z / 3, 2)) *
+                    (0.6 + 0.6 * groveN(x, z))))
         )
           continue;
         if (rd < 2.2 + hh(i, j, 24) * 2.5) continue;
-        if (trunks.some((t) => (t[0] - x) ** 2 + (t[1] - z) ** 2 < 6.5)) continue; // never on a trunk
+        if (trunks.some((t) => (t[0] - x) ** 2 + (t[1] - z) ** 2 < 6.5))
+          continue; // never on a trunk
         const name = edge
             ? 'reeds'
-            : pick(yk > 1 && hh(i, j, 30) < 0.7 ? B.yard : B.shrubs, hh(i, j, 25)),
+            : pick(
+                yk > 1 && hh(i, j, 30) < 0.7 ? B.yard : B.shrubs,
+                hh(i, j, 25),
+              ),
           list = protoOf[name],
           pi = list[(hh(i, j, 26) * list.length) | 0],
           s = 0.7 + hh(i, j, 27) * 0.6;
@@ -1985,7 +2486,8 @@ export function createCountryside({
         const tx = L.m[k * 16 + 12],
           tz = L.m[k * 16 + 14],
           ts = Math.hypot(L.m[k * 16], L.m[k * 16 + 1], L.m[k * 16 + 2]);
-        if (tx < c.x0 || tz < c.z0 || tx >= c.x0 + CELLS || tz >= c.z0 + CELLS) continue;
+        if (tx < c.x0 || tz < c.z0 || tx >= c.x0 + CELLS || tz >= c.z0 + CELLS)
+          continue;
         const b = biomeAtG(G, tx, tz, c);
         if (!b) continue;
         const B = BIOMES[BKEYS[b - 1]],
@@ -1998,7 +2500,8 @@ export function createCountryside({
             d = base * ts + 0.2 + hh(i, j, 70 + q) * 1.1,
             x = tx + Math.cos(a) * d,
             z = tz + Math.sin(a) * d;
-          if (bil(G, G.RD, x, z, c) < 1.8 || biomeAtG(G, x, z, c) !== b) continue;
+          if (bil(G, G.RD, x, z, c) < 1.8 || biomeAtG(G, x, z, c) !== b)
+            continue;
           const nm = B.base ? pick(B.base, hh(i, j, 78 + q)) : 'tuft',
             lst = protoOf[nm];
           if (!lst) continue;
@@ -2024,7 +2527,8 @@ export function createCountryside({
             d = base * ts + 1.4 + hh(i, j, 126 + q) * 2.8,
             x = tx + Math.cos(a) * d,
             z = tz + Math.sin(a) * d;
-          if (bil(G, G.RD, x, z, c) < 2.6 || biomeAtG(G, x, z, c) !== b) continue;
+          if (bil(G, G.RD, x, z, c) < 2.6 || biomeAtG(G, x, z, c) !== b)
+            continue;
           const nm = pick(B.under, hh(i, j, 132 + q)),
             lst = protoOf[nm];
           if (!lst) continue;
@@ -2068,7 +2572,18 @@ export function createCountryside({
             const pi = protoOf.peb[((p * 50) | 0) % 2],
               s = 0.04 + hh(i, j, 35) * 0.09,
               g = 0.8 + hh(i, j, 36) * 0.35;
-            pushItem(c, pi, x, y - s * 0.3, z, ry, s, _n, [g, g * 0.97, g * 0.92], s * 0.8);
+            pushItem(
+              c,
+              pi,
+              x,
+              y - s * 0.3,
+              z,
+              ry,
+              s,
+              _n,
+              [g, g * 0.97, g * 0.92],
+              s * 0.8,
+            );
           }
           if (p > 0.8 && rd > 1.0)
             pushItem(
@@ -2089,12 +2604,17 @@ export function createCountryside({
         let dense =
             B.grass *
             verge *
-            (B.matted ? 0.15 + 0.85 * sstep(0.35, 0.8, pat) : 0.35 + 0.9 * sstep(0.25, 0.7, pat)),
+            (B.matted
+              ? 0.15 + 0.85 * sstep(0.35, 0.8, pat)
+              : 0.35 + 0.9 * sstep(0.25, 0.7, pat)),
           cl = 1;
         if (VEG_R2 && B.matted) {
           // (r2-veg, lead: "polka-dot weeds") trodden Keys sand: weeds in patches of 5-30 tufts with soft edges, more along the street edge, almost none in between
           cl = weedPatch(x, z);
-          const edge = rd < 4.5 ? 0.35 * (1 - sstep(2.5, 4.5, rd)) * sstep(0.3, 0.6, pat) : 0;
+          const edge =
+            rd < 4.5
+              ? 0.35 * (1 - sstep(2.5, 4.5, rd)) * sstep(0.3, 0.6, pat)
+              : 0;
           dense = B.grass * Math.min(1, cl * 1.2 + edge);
           cl = Math.max(cl, edge * 2);
         }
@@ -2131,7 +2651,17 @@ export function createCountryside({
         }
         if (B.rock && r2 > 1 - B.rock * (rd < 6 ? 0.5 : 1)) {
           const s = 0.15 + Math.pow(hh(i, j, 40), 2.5) * 0.7;
-          pushItem(c, protoOf.rock[((r2 * 300) | 0) % 3], x, y - s * 0.18, z, ry, s, _n, col);
+          pushItem(
+            c,
+            protoOf.rock[((r2 * 300) | 0) % 3],
+            x,
+            y - s * 0.18,
+            z,
+            ry,
+            s,
+            _n,
+            col,
+          );
           continue;
         }
         if (p > dense) {
@@ -2161,7 +2691,8 @@ export function createCountryside({
             _n,
             [B.hue[0], B.hue[1], B.hue[2] * 0.95],
           );
-        const dry = sstep(0.5, 0.85, patchN(x, z, 7)) * B.dry + (rd < 4 ? 0.1 : 0),
+        const dry =
+            sstep(0.5, 0.85, patchN(x, z, 7)) * B.dry + (rd < 4 ? 0.1 : 0),
           v = 0.85 + hh(i, j, 41) * 0.3;
         const gcol = [
           B.hue[0] * v * (1 + dry * 0.55),
@@ -2169,7 +2700,11 @@ export function createCountryside({
           B.hue[2] * v * (1 - dry * 0.45),
         ];
         const tall = B.tall && patchN(x, z, 9) < B.tall,
-          kind0 = tall ? 'tall' : (rd < 5 && pat < 0.45) || pat < 0.3 ? 'short' : 'grass',
+          kind0 = tall
+            ? 'tall'
+            : (rd < 5 && pat < 0.45) || pat < 0.3
+              ? 'short'
+              : 'grass',
           kind =
             B.matted && !tall
               ? hh(i, j, 48) < 0.7
@@ -2186,7 +2721,9 @@ export function createCountryside({
           y - 0.02,
           z,
           ry,
-          VEG_R2 && B.matted ? 0.5 + 0.55 * cl + hh(i, j, 42) * 0.45 : 0.75 + hh(i, j, 42) * 0.55,
+          VEG_R2 && B.matted
+            ? 0.5 + 0.55 * cl + hh(i, j, 42) * 0.45
+            : 0.75 + hh(i, j, 42) * 0.55,
           _n,
           gcol,
         ); /* patch centers taller, the rim small */
@@ -2201,14 +2738,24 @@ export function createCountryside({
     const c = cells.get(cellKey(Math.floor(x / CELLS), Math.floor(z / CELLS)));
     if (c && c.lv.t) {
       for (const [pi] of c.lists)
-        if (protos[pi].cls === 'tree' || TREE_KINDS[protos[pi].key.split('#')[0]])
+        if (
+          protos[pi].cls === 'tree' ||
+          TREE_KINDS[protos[pi].key.split('#')[0]]
+        )
           c.lists.delete(pi);
       c.lv.t = 0;
       dirty = true;
     }
   }
   // ---- streaming work: nearest missing level first, within a frame budget ----
-  const st = { gen: 0, genMs: 0, maxMs: 0, rebucket: 0, rebucketMs: 0, lastRebucketMs: 0 };
+  const st = {
+    gen: 0,
+    genMs: 0,
+    maxMs: 0,
+    rebucket: 0,
+    rebucketMs: 0,
+    lastRebucketMs: 0,
+  };
   // perf (Nov 18): the scan below (task arrays for every cell in range, a hypot per cell, every frame) was 177 MB of garbage in a
   // 90 s probe. With nothing pending, it now runs only when the camera enters another cell or every 0.4 s.
   let wcx = 1e9,
@@ -2221,7 +2768,14 @@ export function createCountryside({
       ccx = Math.floor(cam.position.x / CELLS),
       ccz = Math.floor(cam.position.z / CELLS),
       N = Math.ceil(R_TREE / CELLS) + 1;
-    if (!wLast && ccx === wcx && ccz === wcz && t1 - wT < 400 && syncR === Infinity) return 0;
+    if (
+      !wLast &&
+      ccx === wcx &&
+      ccz === wcz &&
+      t1 - wT < 400 &&
+      syncR === Infinity
+    )
+      return 0;
     wcx = ccx;
     wcz = ccz;
     wT = t1;
@@ -2235,11 +2789,18 @@ export function createCountryside({
           d = Math.sqrt(ex * ex + ez * ez) - HALF;
         if (d > R_TREE) continue;
         const c = cells.get(cellKey(ccx + di, ccz + dj));
-        if (d < R_GC + MARGIN && !(c && c.lv.g)) tasks.push([d - 399, 'g', ccx + di, ccz + dj, d]);
+        if (d < R_GC + MARGIN && !(c && c.lv.g))
+          tasks.push([d - 399, 'g', ccx + di, ccz + dj, d]);
         if (d < R_SHRUB + MARGIN && !(c && c.lv.s))
           tasks.push([d - 149, 's', ccx + di, ccz + dj, d]);
         if (!(c && c.lv.t))
-          tasks.push([d - (d < R_SHRUB + MARGIN ? 400 : 0), 't', ccx + di, ccz + dj, d]); // trees before the shrubs / ground cover of a cell (spacing)
+          tasks.push([
+            d - (d < R_SHRUB + MARGIN ? 400 : 0),
+            't',
+            ccx + di,
+            ccz + dj,
+            d,
+          ]); // trees before the shrubs / ground cover of a cell (spacing)
       }
     tasks.sort((a, b) => a[0] - b[0]);
     for (const [, lv, ci, cj, dd] of tasks) {
@@ -2273,7 +2834,10 @@ export function createCountryside({
       }
       if (c.lv.s && d > R_SHRUB + 80) {
         for (const [pi] of c.lists)
-          if (protos[pi].cls === 'shrub' && !TREE_KINDS[protos[pi].key.split('#')[0]])
+          if (
+            protos[pi].cls === 'shrub' &&
+            !TREE_KINDS[protos[pi].key.split('#')[0]]
+          )
             c.lists.delete(pi);
         c.lv.s = 0;
         c.grid = c.lv.g ? c.grid : null;
@@ -2298,7 +2862,8 @@ export function createCountryside({
     cam.updateMatrixWorld();
     pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
     frus.setFromProjectionMatrix(pm);
-    for (const P of protos) for (const L of P.lods) for (const s of L.slots) s.n = 0;
+    for (const P of protos)
+      for (const L of P.lods) for (const s of L.slots) s.n = 0;
     for (const c of cells.values()) {
       const ax = c.cx - px,
         ay = c.cy - py,
@@ -2313,11 +2878,16 @@ export function createCountryside({
       for (const [pi, L] of c.lists) {
         if (!L.n) continue;
         const P = protos[pi];
+        // perf (Nov 21, Everglades frame time): ground cover in the near cells (never frustum-tested above) was drawn
+        // all around the camera: the glades' tall grass alone was ~1.2 M triangles, two thirds of it behind the camera.
+        // Per plant, a sphere test against the view with a margin that grows with distance (the bucket is rebuilt after
+        // a ~6 degree turn or 5 m). Ground cover casts no shadows, so nothing behind the camera can show.
+        const viewCull = GC_VIEW && dc <= 100 && GROUND_CLS.has(P.cls);
         for (const lod of P.lods) {
           const lo = lod.band[1] > 0 ? lod.band[0] - MARGIN : -1,
             hi = lod.band[3] + MARGIN;
           if (dc + HALF + 15 < lo || dc - HALF - 15 > hi) continue;
-          if (dc - HALF - 15 >= lo && dc + HALF + 15 <= hi) {
+          if (!viewCull && dc - HALF - 15 >= lo && dc + HALF + 15 <= hi) {
             for (const s of lod.slots) s.bulk(L.m, L.c, L.n);
             continue;
           }
@@ -2328,12 +2898,19 @@ export function createCountryside({
               dy = m[o + 13] - py,
               dz = m[o + 14] - pz,
               d = Math.sqrt(dx * dx + dy * dy + dz * dz);
-            if (d >= lo && d <= hi) for (const s of lod.slots) s.one(m, L.c, i);
+            if (d < lo || d > hi) continue;
+            if (viewCull && d > 4) {
+              sph.center.set(m[o + 12], m[o + 13] + 0.4, m[o + 14]);
+              sph.radius = 1.2 + d * 0.13;
+              if (!frus.intersectsSphere(sph)) continue;
+            }
+            for (const s of lod.slots) s.one(m, L.c, i);
           }
         }
       }
     }
-    for (const P of protos) for (const L of P.lods) for (const s of L.slots) s.end();
+    for (const P of protos)
+      for (const L of P.lods) for (const s of L.slots) s.end();
     const ms = performance.now() - ts;
     st.rebucket++;
     st.rebucketMs += ms;
@@ -2358,7 +2935,11 @@ export function createCountryside({
     hsT = now;
     let moved = 0;
     for (const c of cells.values()) {
-      if (!c.lv.t || !c.hs || Math.hypot(c.cx - cam.position.x, c.cz - cam.position.z) > 260)
+      if (
+        !c.lv.t ||
+        !c.hs ||
+        Math.hypot(c.cx - cam.position.x, c.cz - cam.position.z) > 260
+      )
         continue;
       const h = hSig(c);
       if (h.some((v, i) => Math.abs(v - c.hs[i]) > 0.02)) {
@@ -2427,17 +3008,26 @@ export function createCountryside({
     frame++;
     // houses planned after a cell was generated: regenerate nearby plant levels so nothing grows under / inside a new house
     // (filter in place, at most once a second: the other plants stay exactly where they are)
-    const nl = houseLots.list ? houseLots.list.size + houseLots.reserved.length : 0,
+    const nl = houseLots.list
+        ? houseLots.list.size + houseLots.reserved.length
+        : 0,
       now = performance.now();
     if (nl !== lotsSeen && now - lotsT > 1000) {
       lotsSeen = nl;
       lotsT = now;
       for (const c of cells.values()) {
-        if (Math.hypot(c.cx - cam.position.x, c.cz - cam.position.z) > 800) continue;
+        if (Math.hypot(c.cx - cam.position.x, c.cz - cam.position.z) > 800)
+          continue;
         c.grid = null;
-        if (c.lv.t && Math.hypot(c.cx - cam.position.x, c.cz - cam.position.z) < 450)
+        if (
+          c.lv.t &&
+          Math.hypot(c.cx - cam.position.x, c.cz - cam.position.z) < 450
+        )
           addLotTrees(c);
-        if (c.lv.s && Math.hypot(c.cx - cam.position.x, c.cz - cam.position.z) < 450)
+        if (
+          c.lv.s &&
+          Math.hypot(c.cx - cam.position.x, c.cz - cam.position.z) < 450
+        )
           addLotHedges(c);
         for (const L of c.lists.values()) {
           const tr = L.cls === 'tree';
@@ -2470,7 +3060,8 @@ export function createCountryside({
         solidSeen = rv;
         solidT = now;
         for (const c of cells.values()) {
-          if (Math.hypot(c.cx - cam.position.x, c.cz - cam.position.z) > 200) continue;
+          if (Math.hypot(c.cx - cam.position.x, c.cz - cam.position.z) > 200)
+            continue;
           for (const [pi, L] of c.lists) {
             const P = protos[pi];
             if (P.cls !== 'tree') continue;
@@ -2478,7 +3069,11 @@ export function createCountryside({
             for (let i = 0; i < L.n; i++) {
               if (
                 BLOCKED &&
-                BLOCKED(L.m[i * 16 + 12], L.m[i * 16 + 14], P.cls === 'tree' ? 1.2 : 0.3)
+                BLOCKED(
+                  L.m[i * 16 + 12],
+                  L.m[i * 16 + 14],
+                  P.cls === 'tree' ? 1.2 : 0.3,
+                )
               )
                 continue;
               if (w !== i) {
@@ -2504,7 +3099,9 @@ export function createCountryside({
     const jump = cam.position.distanceTo(lastPos) > 300;
     // after a teleport / at start: fill the surroundings synchronously so the first frame is complete
     const pending =
-      jump || force ? work(cam, 1500, 360) : work(cam, (st.pending || 0) > 150 ? 6 : 2.5); // (vegetation) a jump fills the near 360 m at once (max 1.5 s), the rest streams in over the next frames
+      jump || force
+        ? work(cam, 1500, 360)
+        : work(cam, (st.pending || 0) > 150 ? 6 : 2.5); // (vegetation) a jump fills the near 360 m at once (max 1.5 s), the rest streams in over the next frames
     cam.getWorldDirection(dir);
     if (
       dirty ||
@@ -2533,7 +3130,10 @@ export function createCountryside({
             draws++;
             inst += s.n;
             const t =
-              s.n * (s.geo.index ? s.geo.index.count / 3 : s.geo.attributes.position.count / 3);
+              s.n *
+              (s.geo.index
+                ? s.geo.index.count / 3
+                : s.geo.attributes.position.count / 3);
             tris += t;
             byCls[P.cls + l] = (byCls[P.cls + l] || 0) + s.n;
             byTris[P.cls + l] = Math.round((byTris[P.cls + l] || 0) + t);
@@ -2558,7 +3158,8 @@ export function createCountryside({
   }
   function dispose() {
     group.removeFromParent();
-    for (const P of protos) for (const L of P.lods) for (const s of L.slots) s.im.dispose();
+    for (const P of protos)
+      for (const L of P.lods) for (const s of L.slots) s.im.dispose();
     cells.clear();
     if (active === api) active = null;
   }
@@ -2574,7 +3175,12 @@ export function createCountryside({
           const d = (L.m[i * 16 + 12] - x) ** 2 + (L.m[i * 16 + 14] - z) ** 2;
           if (d < bd) {
             bd = d;
-            best = { kind: k, x: L.m[i * 16 + 12], y: L.m[i * 16 + 13], z: L.m[i * 16 + 14] };
+            best = {
+              kind: k,
+              x: L.m[i * 16 + 12],
+              y: L.m[i * 16 + 13],
+              z: L.m[i * 16 + 14],
+            };
           }
         }
       }
@@ -2583,7 +3189,8 @@ export function createCountryside({
   function treesNear(x, z, r) {
     const out = [];
     for (const c of cells.values()) {
-      if (Math.abs(c.cx - x) > r + CELLS || Math.abs(c.cz - z) > r + CELLS) continue;
+      if (Math.abs(c.cx - x) > r + CELLS || Math.abs(c.cz - z) > r + CELLS)
+        continue;
       for (const [pi, L] of c.lists) {
         const k = protos[pi].key.split('#')[0];
         if (!TREE_KINDS[k]) continue;
@@ -2616,7 +3223,12 @@ export function createCountryside({
       z0 = b.r !== undefined ? b.z - b.r : b.z0,
       z1 = b.r !== undefined ? b.z + b.r : b.z1;
     for (const c of cells.values())
-      if (c.x0 < x1 + 4 && c.x0 + CELLS > x0 - 4 && c.z0 < z1 + 4 && c.z0 + CELLS > z0 - 4) {
+      if (
+        c.x0 < x1 + 4 &&
+        c.x0 + CELLS > x0 - 4 &&
+        c.z0 < z1 + 4 &&
+        c.z0 + CELLS > z0 - 4
+      ) {
         c.lists.clear();
         c.lv.t = c.lv.s = c.lv.g = 0;
         c.grid = null;
@@ -2627,7 +3239,8 @@ export function createCountryside({
   function rocksNear(x, z, r, minS = 0.2) {
     const out = [];
     for (const c of cells.values()) {
-      if (Math.abs(c.cx - x) > r + CELLS || Math.abs(c.cz - z) > r + CELLS) continue;
+      if (Math.abs(c.cx - x) > r + CELLS || Math.abs(c.cz - z) > r + CELLS)
+        continue;
       for (const [pi, L] of c.lists) {
         const P = protos[pi];
         if (!P.key.startsWith('rock')) continue;
@@ -2654,6 +3267,33 @@ export function createCountryside({
     }
     return out;
   }
+  // LOD distance scale (30 fps floor, Nov 24; src/render/floor30.v2.js). k > 1 hands trees and shrubs from the full mesh
+  // to the lighter level (mid mesh, then the baked impostor) k times sooner; the far end of the impostor band (where a
+  // plant disappears) stays. Both the re-bucket bands and the materials' dithered cross-fades move together, so the
+  // swap stays a fade. Ground cover keeps its bands. k = 1 is the normal look exactly. ?veglod=0 = never scaled.
+  let lodScale = 1;
+  function setLodScale(k) {
+    if (VEG_LOD_OFF) k = 1;
+    k = Math.max(1, Math.min(2, +k || 1));
+    if (Math.abs(k - lodScale) < 0.01) return;
+    lodScale = k;
+    for (const P of protos) {
+      if (P.cls !== 'tree' && P.cls !== 'shrub') continue;
+      const n = P.lods.length;
+      if (n < 2) continue;
+      P.lods.forEach((L, li) => {
+        L.band0 ||= L.band.slice();
+        const b = L.band0;
+        const last = li === n - 1;
+        L.band = last ? [b[0] / k, b[1] / k, b[2], b[3]] : b.map((v) => v / k);
+        for (const s of L.slots) {
+          const u = s.mat.userData.veg?.u;
+          if (u?.uFade) u.uFade.value.set(...L.band);
+        }
+      });
+    }
+    dirty = true;
+  }
   const api = {
     group,
     update,
@@ -2661,6 +3301,10 @@ export function createCountryside({
     dispose,
     reject,
     rejectArea,
+    setLodScale,
+    get lodScale() {
+      return lodScale;
+    },
     protos,
     nearestTree,
     treesNear,
@@ -2669,8 +3313,8 @@ export function createCountryside({
     touch() {
       dirty = true;
     },
-    /* vegGround.v2.js: ground-truth pass edits the sealed lists in place */ biomeAt: (x, z) =>
-      BKEYS[biomeOf(ctx, x, z) - 1] || null,
+    /* vegGround.v2.js: ground-truth pass edits the sealed lists in place */ biomeAt:
+      (x, z) => BKEYS[biomeOf(ctx, x, z) - 1] || null,
   };
   active = api;
   return api;

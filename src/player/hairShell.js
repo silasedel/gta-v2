@@ -28,7 +28,9 @@ export function addHairShell(headMesh) {
       dz = z - cz;
     const fwd = dz / Math.max(Math.hypot(dx, dz), 1e-4);
     const hl =
-      top - (0.098 + (0.066 - 0.098) * sstep(0.25, 0.92, fwd)) - 0.075 * sstep(-0.15, -0.85, fwd);
+      top -
+      (0.098 + (0.066 - 0.098) * sstep(0.25, 0.92, fwd)) -
+      0.075 * sstep(-0.15, -0.85, fwd);
     if (y > hl + 0.003) keep[i] = 1;
     const th =
       0.002 +

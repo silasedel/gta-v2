@@ -4,12 +4,13 @@
 //   barCounter backBar stool banquette sofa armchair cocktailTable candleLantern stanchions pottedPalm venueSconce pillar
 //   flutedWall hostBar cofferedCeiling entryPortal speakerStack djBooth glassware pendantCluster artFrame wallPanels
 import * as THREE from 'three';
+import { looseSeat } from '../looseSeats.js';
 import { FIXTURES, addLight, lampC } from '../lighting.js';
 import { lin, clamp } from '../kit/util.js';
 import { BottleField } from '../kit/bottles.js';
 import { hazeCone, flame } from '../kit/fx.js';
 import '../kit/venueSurfaces.js';
-import { libModel } from '../kit/models.js';
+import { libModel, modelBox } from '../kit/models.js';
 
 const DS = THREE.DoubleSide;
 export function venuePalette(o = {}) {
@@ -37,7 +38,11 @@ export function venuePalette(o = {}) {
 export function venueMats(ctx, pal) {
   const M = ctx.M;
   return {
-    marble: M.surf('marble', { c: pal.marble[0], c2: pal.marble[1], probe: 0.9 }),
+    marble: M.surf('marble', {
+      c: pal.marble[0],
+      c2: pal.marble[1],
+      probe: 0.9,
+    }),
     walnut: M.surf('walnut', { c: pal.wood, probe: 0.25 }),
     velvet: M.surf('velvet', { c: pal.velvet }),
     tufted: M.surf('tufted', { c: pal.velvet }),
@@ -68,32 +73,55 @@ export function barCounter(ctx, x, z, ry, o = {}) {
     G.plane(front, 0, 0.12 + (H - 0.17) / 2, 0.245, L, H - 0.17, { step: 0.1 });
     G.boxB(V.black, 0, 0, 0.15, L - 0.02, 0.12, 0.2);
     for (const sx of [-1, 1])
-      G.plane(front, (sx * L) / 2, 0.12 + (H - 0.17) / 2, 0.06, 0.38, H - 0.17, {
-        ry: (sx * Math.PI) / 2,
-        step: 0.1,
-      });
+      G.plane(
+        front,
+        (sx * L) / 2,
+        0.12 + (H - 0.17) / 2,
+        0.06,
+        0.38,
+        H - 0.17,
+        {
+          ry: (sx * Math.PI) / 2,
+          step: 0.1,
+        },
+      );
     // marble top with a bullnose and a dark drip edge
     G.box(V.marble, 0, H - 0.025, 0.04, L + 0.12, 0.05, 0.66);
-    G.cyl(V.marble, 0, H - 0.025, 0.37, 0.026, L + 0.12, { rz: Math.PI / 2, seg: 10 });
+    G.cyl(V.marble, 0, H - 0.025, 0.37, 0.026, L + 0.12, {
+      rz: Math.PI / 2,
+      seg: 10,
+    });
     for (const sx of [-1, 1])
-      G.sphere(V.marble, sx * (L / 2 + 0.06), H - 0.025, 0.37, 0.026, { seg: 8 });
+      G.sphere(V.marble, sx * (L / 2 + 0.06), H - 0.025, 0.37, 0.026, {
+        seg: 8,
+      });
     // under-glow: LED in the kick (down and out onto the floor) + LED under the top lip washing the fluted front
-    FIXTURES.led(ctx, [-L / 2 + 0.05, 0.115, 0.255], [L / 2 - 0.05, 0.115, 0.255], {
-      color: under,
-      k: o.kUnder ?? 2.2,
-      glow: 3.2,
-      w: 0.014,
-      d: [0, -0.55, 0.84],
-      every: 0.6,
-    });
-    FIXTURES.led(ctx, [-L / 2 + 0.05, H - 0.07, 0.3], [L / 2 - 0.05, H - 0.07, 0.3], {
-      color: under,
-      k: o.kTop ?? 2.6,
-      glow: 3.0,
-      w: 0.012,
-      d: [0, -0.97, 0.25],
-      every: 0.6,
-    });
+    FIXTURES.led(
+      ctx,
+      [-L / 2 + 0.05, 0.115, 0.255],
+      [L / 2 - 0.05, 0.115, 0.255],
+      {
+        color: under,
+        k: o.kUnder ?? 2.2,
+        glow: 3.2,
+        w: 0.014,
+        d: [0, -0.55, 0.84],
+        every: 0.6,
+      },
+    );
+    FIXTURES.led(
+      ctx,
+      [-L / 2 + 0.05, H - 0.07, 0.3],
+      [L / 2 - 0.05, H - 0.07, 0.3],
+      {
+        color: under,
+        k: o.kTop ?? 2.6,
+        glow: 3.0,
+        w: 0.012,
+        d: [0, -0.97, 0.25],
+        every: 0.6,
+      },
+    );
     // brass foot rail on brackets
     G.cyl(V.brass, 0, 0.2, 0.36, 0.024, L - 0.1, { rz: Math.PI / 2, seg: 12 });
     for (let u = -L / 2 + 0.3; u <= L / 2 - 0.2; u += 1.1)
@@ -101,7 +129,15 @@ export function barCounter(ctx, x, z, ry, o = {}) {
     // bartender side: stainless underbar, speed rail with bottles, ice well, glass racks, workboard lights
     G.boxB(V.steel, 0, 0, -0.27, L - 0.1, 0.86, 0.3);
     G.box(V.steel, 0, 0.88, -0.24, L - 0.1, 0.03, 0.36);
-    G.box(M.flat('#cfd6dc', { rough: 0.2, metal: 0.4 }), -L * 0.18, 0.86, -0.24, 0.6, 0.02, 0.28); // ice well
+    G.box(
+      M.flat('#cfd6dc', { rough: 0.2, metal: 0.4 }),
+      -L * 0.18,
+      0.86,
+      -0.24,
+      0.6,
+      0.02,
+      0.28,
+    ); // ice well
     G.box(V.steel, 0, 0.6, -0.46, L - 0.3, 0.012, 0.1);
     if (o.bottles)
       o.bottles.row(-L / 2 + 0.25, L / 2 - 0.25, 0.6, -0.46, {
@@ -110,25 +146,44 @@ export function barCounter(ctx, x, z, ry, o = {}) {
         sparse: 0.2,
       });
     for (let u = -L / 2 + 0.6; u < L / 2 - 0.4; u += 1.3) {
-      G.box(M.flat('#2a2d33', { rough: 0.7 }), u + 0.6, 0.93, -0.26, 0.5, 0.06, 0.32);
+      G.box(
+        M.flat('#2a2d33', { rough: 0.7 }),
+        u + 0.6,
+        0.93,
+        -0.26,
+        0.5,
+        0.06,
+        0.32,
+      );
       for (let i = 0; i < 4; i++)
         for (let j = 0; j < 2; j++)
           glassware(ctx, u + 0.42 + i * 0.12, 0.96, -0.33 + j * 0.13, 'rocks');
     }
-    FIXTURES.led(ctx, [-L / 2 + 0.1, H - 0.1, -0.05], [L / 2 - 0.1, H - 0.1, -0.05], {
-      color: pal.warm,
-      k: 0.6,
-      glow: 1.6,
-      w: 0.01,
-      d: [0, -1, -0.3],
-      every: 1.2,
-    });
+    FIXTURES.led(
+      ctx,
+      [-L / 2 + 0.1, H - 0.1, -0.05],
+      [L / 2 - 0.1, H - 0.1, -0.05],
+      {
+        color: pal.warm,
+        k: 0.6,
+        glow: 1.6,
+        w: 0.01,
+        d: [0, -1, -0.3],
+        every: 1.2,
+      },
+    );
     // a few things on the top
     const R = ctx.R;
     for (let u = -L / 2 + 0.5; u < L / 2 - 0.3; u += R.range(0.7, 1.2)) {
       const k = R();
       if (k < 0.45)
-        glassware(ctx, u, H, 0.15 + R.jit(0.08), R.pick(['coupe', 'highball', 'rocks', 'martini']));
+        glassware(
+          ctx,
+          u,
+          H,
+          0.15 + R.jit(0.08),
+          R.pick(['coupe', 'highball', 'rocks', 'martini']),
+        );
       else if (k < 0.6) {
         G.cylB(V.black, u, H, 0.12, 0.05, 0.1, { seg: 10 });
       }
@@ -161,20 +216,34 @@ export function backBar(ctx, x, z, ry, o = {}) {
     G.box(V.marble, 0, 0.965, 0.3, L + 0.02, 0.04, 0.6);
     for (let u = -L / 2 + 0.45; u < L / 2 - 0.3; u += 0.9) {
       G.box(V.brass, u + 0.2, 0.62, 0.565, 0.012, 0.18, 0.012);
-      G.box(M.flat('#1a110c', { rough: 0.6 }), u, 0.5, 0.562, 0.004, 0.8, 0.004);
+      G.box(
+        M.flat('#1a110c', { rough: 0.6 }),
+        u,
+        0.5,
+        0.562,
+        0.004,
+        0.8,
+        0.004,
+      );
     }
     // tall unit: smoked-mirror back, walnut cheeks, brass uprights, glass shelves with a lit front edge, soffit with downlights
     const y0 = 1.0,
       y1 = top - 0.32;
     G.plane(V.mirror, 0, (y0 + y1) / 2, 0.012, L, y1 - y0, { step: 0.3 });
-    for (const sx of [-1, 1]) G.boxB(V.walnut, sx * (L / 2 - 0.04), y0, 0.18, 0.08, top - y0, 0.36);
+    for (const sx of [-1, 1])
+      G.boxB(V.walnut, sx * (L / 2 - 0.04), y0, 0.18, 0.08, top - y0, 0.36);
     const bays = Math.max(1, Math.round(L / 1.15)),
       bw = L / bays;
-    for (let i = 1; i < bays; i++) G.boxB(V.brass, -L / 2 + i * bw, y0, 0.16, 0.035, y1 - y0, 0.3);
+    for (let i = 1; i < bays; i++)
+      G.boxB(V.brass, -L / 2 + i * bw, y0, 0.16, 0.035, y1 - y0, 0.3);
     G.boxB(V.walnut, 0, y1, 0.2, L, top - y1, 0.42);
     G.box(V.brass, 0, y1 + 0.01, 0.415, L, 0.02, 0.01);
     for (let i = 0; i < bays; i++)
-      FIXTURES.can(ctx, -L / 2 + (i + 0.5) * bw, y1, 0.22, { lamp: 'warm', k: 2.2, cone: 0.7 });
+      FIXTURES.can(ctx, -L / 2 + (i + 0.5) * bw, y1, 0.22, {
+        lamp: 'warm',
+        k: 2.2,
+        cone: 0.7,
+      });
     const glassShelf = M.glass({ tint: '#e8f4f8', opacity: 0.35 }),
       edge = M.glow(pal.shelf || '#ffc27a', 1.7, 1);
     for (let k = 0; k < n; k++) {
@@ -223,9 +292,13 @@ export function stool(ctx, x, z, ry, o = {}) {
     pal = o.pal || venuePalette(),
     V = venueMats(ctx, pal),
     h = o.h || 0.76,
-    seat = o.seat === 'velvet' ? V.velvet : M.surf('leather', { c: o.seatC || [30, 20, 28] }),
+    seat =
+      o.seat === 'velvet'
+        ? V.velvet
+        : M.surf('leather', { c: o.seatC || [30, 20, 28] }),
     frame = o.frame === 'chrome' ? V.chrome : V.black;
-  G.at(x, z, ry, () => {
+  // Nov 22: a loose part with its own light dynamic body (looseSeats.js); the old way when that is off
+  const body = (G) => {
     G.cylB(frame, 0, 0, 0, 0.21, 0.02, { seg: 20 });
     G.cylB(frame, 0, 0.02, 0, 0.06, 0.03, { seg: 14, r2: 0.03 });
     G.cylB(V.chrome, 0, 0.05, 0, 0.026, h - 0.12, { seg: 10 });
@@ -250,9 +323,18 @@ export function stool(ctx, x, z, ry, o = {}) {
     G.add(
       seat,
       new THREE.TorusGeometry(0.19, 0.03, 8, 24),
-      new THREE.Matrix4().makeRotationX(Math.PI / 2).setPosition(0, h + 0.005, 0),
+      new THREE.Matrix4()
+        .makeRotationX(Math.PI / 2)
+        .setPosition(0, h + 0.005, 0),
     );
     G.cyl(seat, 0, h + 0.03, 0, 0.19, 0.012, { seg: 22 });
+  };
+  if (
+    looseSeat(ctx, x, z, ry, body, { hx: 0.18, hy: h / 2, hz: 0.18, mass: 7 })
+  )
+    return;
+  G.at(x, z, ry, () => {
+    body(G);
     ctx.solid(-0.18, 0, -0.18, 0.18, h, 0.18, { occ: false });
     ctx.shadow(0, 0, 0.42, 0.42);
   });
@@ -270,17 +352,25 @@ export function banquette(ctx, x, z, ry, o = {}) {
   G.at(x, z, ry, () => {
     G.boxB(V.black, 0, 0, 0.3, L, 0.12, 0.52);
     if (o.led !== false)
-      FIXTURES.led(ctx, [-L / 2 + 0.05, 0.03, 0.565], [L / 2 - 0.05, 0.03, 0.565], {
-        color: o.ledC || pal.accent,
-        k: 0.7,
-        glow: 2.4,
-        w: 0.01,
-        d: [0, -0.6, 0.8],
-        every: 0.9,
-      });
+      FIXTURES.led(
+        ctx,
+        [-L / 2 + 0.05, 0.03, 0.565],
+        [L / 2 - 0.05, 0.03, 0.565],
+        {
+          color: o.ledC || pal.accent,
+          k: 0.7,
+          glow: 2.4,
+          w: 0.01,
+          d: [0, -0.6, 0.8],
+          every: 0.9,
+        },
+      );
     // seat cushion with a rolled front edge
     G.box(V.velvet, 0, sh - 0.08, 0.3 + 0.02, L, 0.16, sd - 0.06);
-    G.cyl(V.velvet, 0, sh - 0.08, sd - 0.005, 0.08, L, { rz: Math.PI / 2, seg: 12 });
+    G.cyl(V.velvet, 0, sh - 0.08, sd - 0.005, 0.08, L, {
+      rz: Math.PI / 2,
+      seg: 12,
+    });
     // tufted back, slightly reclined, with a top roll, made of plane facets (bakes smoothly)
     G.push(
       new THREE.Matrix4()
@@ -292,14 +382,19 @@ export function banquette(ctx, x, z, ry, o = {}) {
     G.cyl(V.velvet, 0, bh - sh, 0.02, 0.07, L, { rz: Math.PI / 2, seg: 12 });
     G.pop();
     if (o.wash)
-      FIXTURES.led(ctx, [-L / 2 + 0.1, bh + 0.02, 0.06], [L / 2 - 0.1, bh + 0.02, 0.06], {
-        color: o.wash,
-        k: o.washK ?? 1.1,
-        glow: 2.2,
-        w: 0.01,
-        d: [0, 1, -0.25],
-        every: 0.7,
-      }); // wall wash above the back
+      FIXTURES.led(
+        ctx,
+        [-L / 2 + 0.1, bh + 0.02, 0.06],
+        [L / 2 - 0.1, bh + 0.02, 0.06],
+        {
+          color: o.wash,
+          k: o.washK ?? 1.1,
+          glow: 2.2,
+          w: 0.01,
+          d: [0, 1, -0.25],
+          every: 0.7,
+        },
+      ); // wall wash above the back
     for (const sx of [-1, 1])
       if (o.ends !== false) {
         G.boxB(V.velvet, sx * (L / 2 - 0.06), 0, 0.32, 0.12, 0.66, sd + 0.02);
@@ -311,11 +406,13 @@ export function banquette(ctx, x, z, ry, o = {}) {
     ctx.solid(-L / 2, 0, 0, L / 2, sh, sd, { occ: false });
     ctx.solid(-L / 2, 0, 0, L / 2, bh, 0.22, { occ: false });
     ctx.shadow(0, 0.35, L, 0.6);
-    for (let u = -L / 2 + 0.4; u < L / 2 - 0.2; u += 0.7) ctx.poi('sit', u, 0.45, 0, { seatY: sh });
+    for (let u = -L / 2 + 0.4; u < L / 2 - 0.2; u += 0.7)
+      ctx.poi('sit', u, 0.45, 0, { seatY: sh });
   });
 }
 
-// ---------------------------------------------------------------- lounge sofa / armchair (freestanding, back at local -z). o: { w, pal, seats }
+// ---------------------------------------------------------------- lounge sofa / armchair (freestanding, back at local -z). o: { w, pal, seats, model }
+// o.model: a library sofa drawn instead (loaded in kit/models.js), scaled to the width w; same collider and seats
 export function sofa(ctx, x, z, ry, o = {}) {
   const { G } = ctx,
     pal = o.pal || venuePalette(),
@@ -323,29 +420,69 @@ export function sofa(ctx, x, z, ry, o = {}) {
     W = o.w || 1.9,
     D = 0.85,
     sh = 0.42;
+  if (o.model && modelSofa(ctx, x, z, ry, W, sh, o.model)) return;
   G.at(x, z, ry, () => {
     for (const sx of [-1, 1])
       for (const sz of [-1, 1])
-        G.cylB(V.brass, sx * (W / 2 - 0.08), 0, sz * (D / 2 - 0.08), 0.018, 0.1, {
-          seg: 8,
-          r2: 0.012,
-        });
+        G.cylB(
+          V.brass,
+          sx * (W / 2 - 0.08),
+          0,
+          sz * (D / 2 - 0.08),
+          0.018,
+          0.1,
+          {
+            seg: 8,
+            r2: 0.012,
+          },
+        );
     G.boxB(V.velvet, 0, 0.1, 0, W, sh - 0.14, D);
     G.box(V.velvet, 0, sh - 0.02, 0.06, W - 0.3, 0.1, D - 0.2);
-    G.plane(V.tufted, 0, sh + 0.3, -D / 2 + 0.19, W - 0.3, 0.55, { step: 0.2, rx: -0.1 });
+    G.plane(V.tufted, 0, sh + 0.3, -D / 2 + 0.19, W - 0.3, 0.55, {
+      step: 0.2,
+      rx: -0.1,
+    });
     G.box(V.velvet, 0, sh + 0.25, -D / 2 + 0.1, W, 0.55, 0.18);
     for (const sx of [-1, 1]) {
       G.boxB(V.velvet, sx * (W / 2 - 0.08), 0.1, 0, 0.16, 0.42, D);
-      G.cyl(V.velvet, sx * (W / 2 - 0.08), 0.52, 0, 0.09, D, { rx: Math.PI / 2, seg: 12 });
+      G.cyl(V.velvet, sx * (W / 2 - 0.08), 0.52, 0, 0.09, D, {
+        rx: Math.PI / 2,
+        seg: 12,
+      });
     }
     ctx.solid(-W / 2, 0, -D / 2, W / 2, sh + 0.35, D / 2, { occ: false });
     ctx.shadow(0, 0, W, D);
-    const seats = Math.max(1, Math.round((W - 0.3) / 0.6));
+    // QA Nov 22: 0.6 m apart, two seated adults' knees ran through each other; 0.78 m per seat
+    const seats = Math.max(1, Math.floor((W - 0.2) / 0.78));
     for (let i = 0; i < seats; i++)
-      ctx.poi('sit', (i - (seats - 1) / 2) * 0.6, 0.12, 0, { seatY: sh });
+      ctx.poi('sit', (i - (seats - 1) / 2) * 0.78, 0.12, 0, { seatY: sh });
   });
 }
-export const armchair = (ctx, x, z, ry, o = {}) => sofa(ctx, x, z, ry, { ...o, w: o.w || 0.95 });
+// a library sofa (front +Z, base at y = 0) scaled uniformly to width W, its back where the code sofa's back is
+function modelSofa(ctx, x, z, ry, W, sh, name) {
+  const box = modelBox(name);
+  if (!box) return false;
+  const k = W / (box.max.x - box.min.x),
+    d = (box.max.z - box.min.z) * k,
+    h = (box.max.y - box.min.y) * k;
+  let ok = false;
+  ctx.G.at(x, z, ry, () => {
+    ok = libModel(ctx, name, 0, -0.425 - box.min.z * k, 0, -box.min.y * k, k);
+    if (!ok) return;
+    ctx.solid(-W / 2, 0, -0.425, W / 2, Math.min(h, sh + 0.35), d - 0.425, {
+      occ: false,
+    });
+    ctx.shadow(0, d / 2 - 0.425, W, d);
+    const seats = Math.max(1, Math.floor((W - 0.2) / 0.78));
+    for (let i = 0; i < seats; i++)
+      ctx.poi('sit', (i - (seats - 1) / 2) * 0.78, d / 2 - 0.425 + 0.1, 0, {
+        seatY: sh + 0.03,
+      });
+  });
+  return ok;
+}
+export const armchair = (ctx, x, z, ry, o = {}) =>
+  sofa(ctx, x, z, ry, { ...o, w: o.w || 0.95 });
 
 // ---------------------------------------------------------------- tables
 export function cocktailTable(ctx, x, z, o = {}) {
@@ -365,7 +502,8 @@ export function cocktailTable(ctx, x, z, o = {}) {
   );
   ctx.solid(x - r, 0, z - r, x + r, h, z + r, { occ: false });
   ctx.shadow(x, z, r * 2, r * 2);
-  if (o.lantern !== false) candleLantern(ctx, x + (o.lx ?? 0.05), h, z + (o.lz ?? -0.05), { pal });
+  if (o.lantern !== false)
+    candleLantern(ctx, x + (o.lx ?? 0.05), h, z + (o.lz ?? -0.05), { pal });
   const R = ctx.R;
   if (o.drinks !== false)
     for (let i = 0; i < (o.drinks ?? R.int(1, 3)); i++) {
@@ -393,7 +531,10 @@ export function cocktailTable(ctx, x, z, o = {}) {
       { seg: 16 },
     );
     if (o.bottles)
-      o.bottles.add(x - r * 0.4, h + 0.08, z + r * 0.3, 0, { shape: 'wine', glow: 0.1 });
+      o.bottles.add(x - r * 0.4, h + 0.08, z + r * 0.3, 0, {
+        shape: 'wine',
+        glow: 0.1,
+      });
   }
 }
 // candle in a glass lantern (warm glow, flickering flame, baked light)
@@ -404,11 +545,21 @@ export function candleLantern(ctx, x, y, z, o = {}) {
     r = o.r || 0.042,
     h = o.h || 0.13;
   G.cylB(V.brass, x, y, z, r + 0.006, 0.012, { seg: 14 });
-  G.cylB(M.flat('#f2e6cf', { rough: 0.8 }), x, y + 0.012, z, r * 0.62, 0.05, { seg: 12 });
-  G.cylB(M.glow(o.glassC || '#ffb070', o.glassK ?? 0.75, 1), x, y + 0.012, z, r, h, {
-    seg: 16,
-    open: true,
+  G.cylB(M.flat('#f2e6cf', { rough: 0.8 }), x, y + 0.012, z, r * 0.62, 0.05, {
+    seg: 12,
   });
+  G.cylB(
+    M.glow(o.glassC || '#ffb070', o.glassK ?? 0.75, 1),
+    x,
+    y + 0.012,
+    z,
+    r,
+    h,
+    {
+      seg: 16,
+      open: true,
+    },
+  );
   G.cylB(V.brass, x, y + h + 0.012, z, r + 0.004, 0.008, { seg: 14 });
   flame(ctx, x, y + 0.062, z, { k: o.k ?? 0.28 });
 }
@@ -417,15 +568,29 @@ export function glassware(ctx, x, y, z, kind = 'rocks', o = {}) {
   const { G, M } = ctx,
     gl = M.glass({ tint: '#eef6fa', opacity: 0.22, rough: 0.02 }),
     drink =
-      o.drink || ctx.R.pick(['#c8741e', '#e8c28a', '#d0204a', '#f2f0d8', '#7ad0e8', '#ffb43a']),
+      o.drink ||
+      ctx.R.pick([
+        '#c8741e',
+        '#e8c28a',
+        '#d0204a',
+        '#f2f0d8',
+        '#7ad0e8',
+        '#ffb43a',
+      ]),
     dm = M.glow(drink, 0.35, 1);
   if (kind === 'rocks') {
     G.cylB(gl, x, y, z, 0.038, 0.085, { seg: 12 });
-    if (o.full !== false) G.cylB(dm, x, y + 0.006, z, 0.033, 0.045, { seg: 10 });
+    if (o.full !== false)
+      G.cylB(dm, x, y + 0.006, z, 0.033, 0.045, { seg: 10 });
   } else if (kind === 'highball') {
     G.cylB(gl, x, y, z, 0.032, 0.14, { seg: 12 });
     if (o.full !== false) G.cylB(dm, x, y + 0.006, z, 0.028, 0.1, { seg: 10 });
-  } else if (kind === 'coupe' || kind === 'martini' || kind === 'flute' || kind === 'wine') {
+  } else if (
+    kind === 'coupe' ||
+    kind === 'martini' ||
+    kind === 'flute' ||
+    kind === 'wine'
+  ) {
     const bowl =
       kind === 'coupe'
         ? [
@@ -516,7 +681,11 @@ export function stanchions(ctx, pts, o = {}) {
       P = [];
     for (let k = 0; k <= n; k++) {
       const t = k / n;
-      P.push([ax + (bx - ax) * t, y - sag * 4 * t * (1 - t), az + (bz - az) * t]);
+      P.push([
+        ax + (bx - ax) * t,
+        y - sag * 4 * t * (1 - t),
+        az + (bz - az) * t,
+      ]);
     }
     G.tube(rope, P, 0.016, { segs: 20, seg: 7 });
     ctx.solid(
@@ -589,7 +758,11 @@ function frondGeo(len, w, arch, droop, twist) {
       const v = j / 2,
         side = (v - 0.5) * 2,
         fold = Math.abs(side) * 0.18 * ww;
-      pos.push(xx, y + fold * (1 - t * 0.5) + side * twist * t, side * ww * 0.5);
+      pos.push(
+        xx,
+        y + fold * (1 - t * 0.5) + side * twist * t,
+        side * ww * 0.5,
+      );
       uv.push(t, v);
     }
   }
@@ -628,7 +801,9 @@ export function pottedPalm(ctx, x, z, o = {}) {
     pr = o.potR || 0.26,
     ph = o.potH || 0.62,
     H = o.h || 2.1;
-  const lib = !o.code && libModel(ctx, 'plant_palm', x, z, R() * 6.28, 0, (o.h || 2.1) / 2.3); // the user's palm in its pot; the uplight below stays
+  const lib =
+    !o.code &&
+    libModel(ctx, 'plant_palm', x, z, R() * 6.28, 0, (o.h || 2.1) / 2.3); // the user's palm in its pot; the uplight below stays
   if (!lib) {
     const pot =
       o.pot === 'brass'
@@ -692,7 +867,9 @@ export function pottedPalm(ctx, x, z, o = {}) {
   // uplight in the pot rim: colored spot up through the fronds (and onto the wall behind)
   const lc = o.light || pal.accent;
   if (lc) {
-    G.cyl(M.glow(lc, 2.6, 1), x + pr * 0.55, ph - 0.03, z, 0.035, 0.01, { seg: 10 });
+    G.cyl(M.glow(lc, 2.6, 1), x + pr * 0.55, ph - 0.03, z, 0.035, 0.01, {
+      seg: 10,
+    });
     const c = lin(lc),
       k = o.k ?? 3.2;
     addLight(ctx, {
@@ -775,7 +952,10 @@ export function pillar(ctx, x, z, o = {}) {
     [1, 0, Math.PI / 2],
     [-1, 0, -Math.PI / 2],
   ])
-    G.plane(fin, x + (sx * w) / 2, h / 2, z + (sz * w) / 2, w, h, { ry, step: 0.35 });
+    G.plane(fin, x + (sx * w) / 2, h / 2, z + (sz * w) / 2, w, h, {
+      ry,
+      step: 0.35,
+    });
   G.boxB(V.brass, x, 0, z, w + 0.02, 0.12, w + 0.02);
   G.boxB(V.matte, x, 0.12, z, w + 0.01, 0.01, w + 0.01);
   if (o.led)
@@ -853,7 +1033,15 @@ export function flutedWall(ctx, x0, x1, y0, y1, z, o = {}) {
     0.06,
     0.16,
   );
-  G.box(M.flat(pal.dark, { rough: 0.5 }), (x0 + x1) / 2, y1 + 0.03, z + 0.06, w + 0.06, 0.06, 0.12);
+  G.box(
+    M.flat(pal.dark, { rough: 0.5 }),
+    (x0 + x1) / 2,
+    y1 + 0.03,
+    z + 0.06,
+    w + 0.06,
+    0.06,
+    0.12,
+  );
   const n = Math.max(2, Math.round(w / (o.every || 0.85)));
   for (let i = 0; i < n; i++) {
     const xx = x0 + ((i + 0.5) * w) / n;
@@ -871,14 +1059,19 @@ export function flutedWall(ctx, x0, x1, y0, y1, z, o = {}) {
     });
   }
   if (o.top !== false)
-    FIXTURES.led(ctx, [x0 + 0.05, y1 - 0.02, z + 0.1], [x1 - 0.05, y1 - 0.02, z + 0.1], {
-      color: lc,
-      k: 0.6,
-      glow: 2.2,
-      w: 0.01,
-      d: [0, -1, 0.1],
-      every: 1.1,
-    });
+    FIXTURES.led(
+      ctx,
+      [x0 + 0.05, y1 - 0.02, z + 0.1],
+      [x1 - 0.05, y1 - 0.02, z + 0.1],
+      {
+        color: lc,
+        k: 0.6,
+        glow: 2.2,
+        w: 0.01,
+        d: [0, -1, 0.1],
+        every: 1.1,
+      },
+    );
 }
 
 // ---------------------------------------------------------------- host / DJ stand with a glowing frosted-glass front (front +z). o: { l, h, pal, dj }
@@ -895,7 +1088,15 @@ export function hostBar(ctx, x, z, ry, o = {}) {
     G.boxB(V.matte, 0, 0, -0.02, L, H - 0.06, D - 0.1);
     const frost = frostGlow(ctx, gc, o.k ?? 0.9),
       fr = { uvRect: frost.userData.frostRect };
-    G.plane(frost, 0, (0.08 + H - 0.06) / 2, D / 2 - 0.02, L - 0.04, H - 0.14, fr);
+    G.plane(
+      frost,
+      0,
+      (0.08 + H - 0.06) / 2,
+      D / 2 - 0.02,
+      L - 0.04,
+      H - 0.14,
+      fr,
+    );
     if (!INT_ART_OFF)
       G.plane(
         M.glass({ tint: '#ffffff', opacity: 0.08, rough: 0.05, env: 1.6 }),
@@ -906,10 +1107,18 @@ export function hostBar(ctx, x, z, ry, o = {}) {
         H - 0.14,
       ); // r2-art: the glass face in front of the backlit reeds: a real sheen / reflection layer
     for (const sx of [-1, 1])
-      G.plane(frost, sx * (L / 2 - 0.005), (0.08 + H - 0.06) / 2, 0, D - 0.06, H - 0.14, {
-        ry: (sx * Math.PI) / 2,
-        ...fr,
-      });
+      G.plane(
+        frost,
+        sx * (L / 2 - 0.005),
+        (0.08 + H - 0.06) / 2,
+        0,
+        D - 0.06,
+        H - 0.14,
+        {
+          ry: (sx * Math.PI) / 2,
+          ...fr,
+        },
+      );
     const mul = Math.round(L / 0.42);
     for (let i = 0; i <= mul; i++)
       G.box(
@@ -973,13 +1182,31 @@ export function hostBar(ctx, x, z, ry, o = {}) {
         0.012,
         0.24,
       );
-      G.box(M.glow('#c6e6ff', 0.9, 1), L / 2 - 0.35, H + 0.12, -0.21, 0.32, 0.2, 0.004, {
-        rx: 0.25,
-      });
+      G.box(
+        M.glow('#c6e6ff', 0.9, 1),
+        L / 2 - 0.35,
+        H + 0.12,
+        -0.21,
+        0.32,
+        0.2,
+        0.004,
+        {
+          rx: 0.25,
+        },
+      );
     } else {
-      G.box(M.flat('#0c0c0e', { rough: 0.3 }), L * 0.25, H + 0.05, -0.05, 0.3, 0.2, 0.012, {
-        rx: -0.2,
-      });
+      G.box(
+        M.flat('#0c0c0e', { rough: 0.3 }),
+        L * 0.25,
+        H + 0.05,
+        -0.05,
+        0.3,
+        0.2,
+        0.012,
+        {
+          rx: -0.2,
+        },
+      );
       candleLantern(ctx, -L * 0.3, H, 0.05, { pal });
     }
     ctx.solid(-L / 2, 0, -D / 2, L / 2, H, D / 2);
@@ -989,7 +1216,8 @@ export function hostBar(ctx, x, z, ry, o = {}) {
 }
 
 // frosted glass panel glow: brighter at the bottom (the lamps sit in the base), soft vertical banding
-const INT_ART_OFF = typeof location !== 'undefined' && /[?&]intart=0\b/.test(location.search);
+const INT_ART_OFF =
+  typeof location !== 'undefined' && /[?&]intart=0\b/.test(location.search);
 // r2-art: reeded (fluted) backlit glass: 8 px rounded flutes with a bright core and darker valleys, frosted grain, lamps in the base
 function frostGlow(ctx, color, k) {
   if (!INT_ART_OFF) {
@@ -1025,7 +1253,11 @@ function frostGlow(ctx, color, k) {
         toneMapped: false,
       });
       m.userData.frostRect = p2.rect;
-      M2.glows.push({ m, base: new THREE.Color(color).multiplyScalar(k), ch: 1 });
+      M2.glows.push({
+        m,
+        base: new THREE.Color(color).multiplyScalar(k),
+        ch: 1,
+      });
       return m;
     });
   }
@@ -1067,15 +1299,26 @@ export function cofferedCeiling(ctx, room, o = {}) {
     cove = o.cove || pal.accent,
     cc = lin(cove),
     ck = o.coveK ?? 1.25;
-  const recess = M.surf('plaster', { c: o.recessC || [52, 34, 58], rough: 0.9 }),
+  const recess = M.surf('plaster', {
+      c: o.recessC || [52, 34, 58],
+      rough: 0.9,
+    }),
     beam = M.surf('plaster', { c: o.beamC || [30, 22, 34] }),
-    inner = { x0: room.x0 + edge, x1: room.x1 - edge, z0: room.z0 + edge, z1: room.z1 - edge };
+    inner = {
+      x0: room.x0 + edge,
+      x1: room.x1 - edge,
+      z0: room.z0 + edge,
+      z1: room.z1 - edge,
+    };
   const nx = Math.max(1, Math.round((inner.x1 - inner.x0) / (o.size || 2.3))),
     nz = Math.max(1, Math.round((inner.z1 - inner.z0) / (o.size || 2.3))),
     cw = (inner.x1 - inner.x0) / nx,
     cd = (inner.z1 - inner.z0) / nz,
     yb = top - drop;
-  G.plane(recess, room.cx, top, room.cz, room.w, room.d, { rx: Math.PI / 2, step: 0.22 });
+  G.plane(recess, room.cx, top, room.cz, room.w, room.d, {
+    rx: Math.PI / 2,
+    step: 0.22,
+  });
   // perimeter soffit (bottom + inner faces), beam grid (bottom + sides tessellated so the cove gradient bakes)
   const sof = (x0, x1, z0, z1) => {
     G.plane(beam, (x0 + x1) / 2, yb, (z0 + z1) / 2, x1 - x0, z1 - z0, {
@@ -1088,24 +1331,37 @@ export function cofferedCeiling(ctx, room, o = {}) {
   sof(room.x0, room.x1, inner.z1, room.z1);
   sof(room.x0, inner.x0, inner.z0, inner.z1);
   sof(inner.x1, room.x1, inner.z0, inner.z1);
-  const side = (x, z, w, ry) => G.plane(beam, x, yb + drop / 2, z, w, drop, { ry, step: 0.12 });
+  const side = (x, z, w, ry) =>
+    G.plane(beam, x, yb + drop / 2, z, w, drop, { ry, step: 0.12 });
   side(room.cx, inner.z0, inner.x1 - inner.x0, 0);
   side(room.cx, inner.z1, inner.x1 - inner.x0, Math.PI);
   side(inner.x0, room.cz, inner.z1 - inner.z0, Math.PI / 2);
   side(inner.x1, room.cz, inner.z1 - inner.z0, -Math.PI / 2);
   for (let i = 1; i < nx; i++) {
     const x = inner.x0 + i * cw;
-    G.plane(beam, x, yb, room.cz, bw, inner.z1 - inner.z0, { rx: Math.PI / 2, step: 0.3 });
+    G.plane(beam, x, yb, room.cz, bw, inner.z1 - inner.z0, {
+      rx: Math.PI / 2,
+      step: 0.3,
+    });
     for (const s of [-1, 1])
       side(x + (s * bw) / 2, room.cz, inner.z1 - inner.z0, (s * Math.PI) / 2);
-    ctx.solid(x - bw / 2, yb, inner.z0, x + bw / 2, top, inner.z1, { soft: true, occ: true });
+    ctx.solid(x - bw / 2, yb, inner.z0, x + bw / 2, top, inner.z1, {
+      soft: true,
+      occ: true,
+    });
   }
   for (let j = 1; j < nz; j++) {
     const z = inner.z0 + j * cd;
-    G.plane(beam, room.cx, yb, z, inner.x1 - inner.x0, bw, { rx: Math.PI / 2, step: 0.3 });
+    G.plane(beam, room.cx, yb, z, inner.x1 - inner.x0, bw, {
+      rx: Math.PI / 2,
+      step: 0.3,
+    });
     for (const s of [-1, 1])
       side(room.cx, z + (s * bw) / 2, inner.x1 - inner.x0, s > 0 ? 0 : Math.PI);
-    ctx.solid(inner.x0, yb, z - bw / 2, inner.x1, top, z + bw / 2, { soft: true, occ: true });
+    ctx.solid(inner.x0, yb, z - bw / 2, inner.x1, top, z + bw / 2, {
+      soft: true,
+      occ: true,
+    });
   }
   // coves: a lit strip on top of each coffer edge, lighting up into the recess (accent circuit)
   const coffers = [],
@@ -1169,7 +1425,11 @@ export function cofferedCeiling(ctx, room, o = {}) {
               y + 0.02,
               a[2] + (b[2] - a[2]) * t + d[2] * 0.04,
             ],
-            c: [(cc[0] * ck * len) / n, (cc[1] * ck * len) / n, (cc[2] * ck * len) / n],
+            c: [
+              (cc[0] * ck * len) / n,
+              (cc[1] * ck * len) / n,
+              (cc[2] * ck * len) / n,
+            ],
             ch: 1,
             type: 'area',
             d,
@@ -1193,8 +1453,17 @@ export function cofferedCeiling(ctx, room, o = {}) {
     for (let j = 0; j <= nz; j++) {
       if ((i === 0 || i === nx) && (j === 0 || j === nz)) continue;
       const x =
-          i === 0 ? room.x0 + edge * 0.5 : i === nx ? room.x1 - edge * 0.5 : inner.x0 + i * cw,
-        z = j === 0 ? room.z0 + edge * 0.5 : j === nz ? room.z1 - edge * 0.5 : inner.z0 + j * cd;
+          i === 0
+            ? room.x0 + edge * 0.5
+            : i === nx
+              ? room.x1 - edge * 0.5
+              : inner.x0 + i * cw,
+        z =
+          j === 0
+            ? room.z0 + edge * 0.5
+            : j === nz
+              ? room.z1 - edge * 0.5
+              : inner.z0 + j * cd;
       if (o.skipCan?.(x, z)) continue;
       add(x, z);
     }
@@ -1206,7 +1475,14 @@ export function cofferedCeiling(ctx, room, o = {}) {
     h: c.z1 - c.z0,
     rx: Math.PI / 2,
   }));
-  surfaces.push({ x: room.cx, y: yb - 0.004, z: room.cz, w: room.w, h: room.d, rx: Math.PI / 2 });
+  surfaces.push({
+    x: room.cx,
+    y: yb - 0.004,
+    z: room.cz,
+    w: room.w,
+    h: room.d,
+    rx: Math.PI / 2,
+  });
   return { coffers, drop, yb, cans, surfaces };
 }
 
@@ -1221,19 +1497,41 @@ export function entryPortal(ctx, x, zf, w, o = {}) {
     fin = M.flat(o.c || '#0c0b0e', { rough: 0.35, probe: 0.3 });
   for (const sx of [-1, 1]) {
     G.boxB(fin, x + sx * (w / 2 + t / 2), 0, zf - d / 2, t, h, d);
-    ctx.solid(x + sx * (w / 2 + t / 2) - t / 2, 0, zf - d, x + sx * (w / 2 + t / 2) + t / 2, h, zf);
-    G.boxB(V.brass, x + sx * (w / 2 + t / 2), 0, zf - d / 2, t + 0.01, 0.1, d + 0.01);
+    ctx.solid(
+      x + sx * (w / 2 + t / 2) - t / 2,
+      0,
+      zf - d,
+      x + sx * (w / 2 + t / 2) + t / 2,
+      h,
+      zf,
+    );
+    G.boxB(
+      V.brass,
+      x + sx * (w / 2 + t / 2),
+      0,
+      zf - d / 2,
+      t + 0.01,
+      0.1,
+      d + 0.01,
+    );
   }
   G.box(fin, x, h + 0.15, zf - d / 2, w + 2 * t, 0.3, d);
-  ctx.solid(x - w / 2 - t, h, zf - d, x + w / 2 + t, h + 0.3, zf, { occ: true });
-  FIXTURES.led(ctx, [x - w / 2, h - 0.004, zf - d + 0.06], [x + w / 2, h - 0.004, zf - d + 0.06], {
-    color: o.led || pal.accent,
-    k: 0.8,
-    glow: 3,
-    w: 0.012,
-    d: [0, -1, 0],
-    every: 0.8,
+  ctx.solid(x - w / 2 - t, h, zf - d, x + w / 2 + t, h + 0.3, zf, {
+    occ: true,
   });
+  FIXTURES.led(
+    ctx,
+    [x - w / 2, h - 0.004, zf - d + 0.06],
+    [x + w / 2, h - 0.004, zf - d + 0.06],
+    {
+      color: o.led || pal.accent,
+      k: 0.8,
+      glow: 3,
+      w: 0.012,
+      d: [0, -1, 0],
+      every: 0.8,
+    },
+  );
 }
 
 // ---------------------------------------------------------------- speaker stack (pro-audio cabinets) and a pendant cluster
@@ -1246,7 +1544,10 @@ export function speakerStack(ctx, x, z, ry, o = {}) {
     G.boxB(cab, 0, 0, 0, 0.62, h, 0.55);
     G.plane(grille, 0, h / 2, 0.276, 0.56, h - 0.08, { step: 0.4 });
     for (const y of [h * 0.28, h * 0.72])
-      G.cyl(M.flat('#0a0a0b', { rough: 0.5 }), 0, y, 0.28, 0.2, 0.01, { rx: Math.PI / 2, seg: 20 });
+      G.cyl(M.flat('#0a0a0b', { rough: 0.5 }), 0, y, 0.28, 0.2, 0.01, {
+        rx: Math.PI / 2,
+        seg: 20,
+      });
     ctx.solid(-0.31, 0, -0.275, 0.31, h, 0.275);
     ctx.shadow(0, 0, 0.7, 0.6);
   });
@@ -1283,7 +1584,15 @@ export function artFrame(ctx, x, y, z, ry, w, h, o = {}) {
       G.box(frame, 0, 0, 0.015, w + 0.06, h + 0.06, 0.03);
       const art = o.page ? o.page : null;
       if (art) G.plane(art.mat, 0, 0, 0.032, w, h, { uvRect: art.rect });
-      else G.plane(M.flat('#2b2230', { metal: 0.95, rough: 0.05, probe: 1.4 }), 0, 0, 0.032, w, h);
+      else
+        G.plane(
+          M.flat('#2b2230', { metal: 0.95, rough: 0.05, probe: 1.4 }),
+          0,
+          0,
+          0.032,
+          w,
+          h,
+        );
     },
     y,
   );
@@ -1305,13 +1614,25 @@ export function artPrint(ctx, seed, colors, o = {}) {
       g.fillRect(0, 0, w, h);
       g.fillStyle = colors[2];
       g.beginPath();
-      g.arc(w * (0.3 + r() * 0.4), h * (0.3 + r() * 0.2), w * (0.18 + r() * 0.12), 0, 7);
+      g.arc(
+        w * (0.3 + r() * 0.4),
+        h * (0.3 + r() * 0.2),
+        w * (0.18 + r() * 0.12),
+        0,
+        7,
+      );
       g.fill();
       g.strokeStyle = colors[3] || '#fff';
       g.lineWidth = 3;
       for (let i = 0; i < 4; i++) {
         g.beginPath();
-        g.arc(w / 2, h * 1.1, w * (0.4 + i * 0.12), Math.PI * 1.1, Math.PI * 1.9);
+        g.arc(
+          w / 2,
+          h * 1.1,
+          w * (0.4 + i * 0.12),
+          Math.PI * 1.1,
+          Math.PI * 1.9,
+        );
         g.stroke();
       }
       g.fillStyle = 'rgba(0,0,0,0.75)';
@@ -1331,7 +1652,10 @@ export function artPrint(ctx, seed, colors, o = {}) {
           w * 0.61 + Math.cos(a) * w * 0.28,
           h * 0.45 + Math.sin(a) * w * 0.1 + 18,
         );
-        g.lineTo(w * 0.61 + Math.cos(a) * w * 0.26, h * 0.45 + Math.sin(a) * w * 0.1 + 22);
+        g.lineTo(
+          w * 0.61 + Math.cos(a) * w * 0.26,
+          h * 0.45 + Math.sin(a) * w * 0.1 + 22,
+        );
         g.quadraticCurveTo(
           w * 0.61 + Math.cos(a) * w * 0.12,
           h * 0.45 + Math.sin(a) * w * 0.1 - 2,

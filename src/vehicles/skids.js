@@ -10,8 +10,14 @@ export function createSkids(scene, max = 1600) {
     idx.set([a, a + 2, a + 1, a + 1, a + 2, a + 3], i * 6);
   }
   const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage));
-  geo.setAttribute('alpha', new THREE.BufferAttribute(alpha, 1).setUsage(THREE.DynamicDrawUsage));
+  geo.setAttribute(
+    'position',
+    new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage),
+  );
+  geo.setAttribute(
+    'alpha',
+    new THREE.BufferAttribute(alpha, 1).setUsage(THREE.DynamicDrawUsage),
+  );
   geo.setIndex(new THREE.BufferAttribute(idx, 1));
   geo.setDrawRange(0, 0);
   const mat = new THREE.ShaderMaterial({
@@ -64,7 +70,14 @@ export function createSkids(scene, max = 1600) {
         dirty = true;
       }
     }
-    last.set(key, { x: p.x, y, z: p.z, L, R, a: Math.min(0.5, strength * 0.7) });
+    last.set(key, {
+      x: p.x,
+      y,
+      z: p.z,
+      L,
+      R,
+      a: Math.min(0.5, strength * 0.7),
+    });
   }
   function end(key) {
     last.delete(key);
@@ -122,7 +135,11 @@ export function createScreech() {
       if (!ensure()) return;
       if (ctx.state === 'suspended') ctx.resume();
       const t = ctx.currentTime;
-      g.gain.setTargetAtTime(Math.min(0.09, intensity * 0.09), t, intensity > 0 ? 0.04 : 0.12);
+      g.gain.setTargetAtTime(
+        Math.min(0.09, intensity * 0.09),
+        t,
+        intensity > 0 ? 0.04 : 0.12,
+      );
       f.frequency.setTargetAtTime(1100 + Math.min(900, speed * 25), t, 0.1);
     },
   };
@@ -137,14 +154,26 @@ export function createSmoke(scene, max = 220, opts = {}) {
     life = new Float32Array(max),
     maxLife = new Float32Array(max);
   const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage));
-  geo.setAttribute('size', new THREE.BufferAttribute(size, 1).setUsage(THREE.DynamicDrawUsage));
-  geo.setAttribute('alpha', new THREE.BufferAttribute(alpha, 1).setUsage(THREE.DynamicDrawUsage));
+  geo.setAttribute(
+    'position',
+    new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage),
+  );
+  geo.setAttribute(
+    'size',
+    new THREE.BufferAttribute(size, 1).setUsage(THREE.DynamicDrawUsage),
+  );
+  geo.setAttribute(
+    'alpha',
+    new THREE.BufferAttribute(alpha, 1).setUsage(THREE.DynamicDrawUsage),
+  );
   const mat = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
     blending: opts.additive ? THREE.AdditiveBlending : THREE.NormalBlending,
-    uniforms: { color: { value: new THREE.Color(opts.color ?? 0xd8d4cf) }, scale: { value: 500 } },
+    uniforms: {
+      color: { value: new THREE.Color(opts.color ?? 0xd8d4cf) },
+      scale: { value: 500 },
+    },
     vertexShader: `attribute float size; attribute float alpha; varying float vA;
       void main(){ vA = alpha; vec4 mv = modelViewMatrix * vec4(position,1.0); gl_Position = projectionMatrix * mv; gl_PointSize = size * 500.0 / max(0.5, -mv.z); }`,
     fragmentShader: `uniform vec3 color; varying float vA;
@@ -165,7 +194,9 @@ export function createSmoke(scene, max = 220, opts = {}) {
     vel[i * 3] = vx * 0.15 + (Math.random() - 0.5) * 0.8;
     vel[i * 3 + 1] = 0.5 + Math.random() * 0.6;
     vel[i * 3 + 2] = vz * 0.15 + (Math.random() - 0.5) * 0.8;
-    maxLife[i] = life[i] = opts.fire ? 0.45 + Math.random() * 0.35 : 1.0 + Math.random() * 0.9;
+    maxLife[i] = life[i] = opts.fire
+      ? 0.45 + Math.random() * 0.35
+      : 1.0 + Math.random() * 0.9;
     if (opts.fire) {
       vel[i * 3 + 1] = 1.6 + Math.random() * 1.4;
     }
@@ -190,7 +221,9 @@ export function createSmoke(scene, max = 220, opts = {}) {
       pos[i * 3 + 2] += vel[i * 3 + 2] * dt;
       vel[i * 3] *= 0.97;
       vel[i * 3 + 2] *= 0.97;
-      size[i] = opts.fire ? 0.9 * (1 - t) + 0.2 : (0.8 + t * 3.6) * (opts.scale || 1);
+      size[i] = opts.fire
+        ? 0.9 * (1 - t) + 0.2
+        : (0.8 + t * 3.6) * (opts.scale || 1);
       alpha[i] = opts.fire
         ? Math.max(0, (1 - t) * 0.9)
         : opts.scale
@@ -250,9 +283,18 @@ export function createShards(scene, max = 300) {
     life = new Float32Array(max),
     floorY = new Float32Array(max);
   const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage));
-  geo.setAttribute('size', new THREE.BufferAttribute(size, 1).setUsage(THREE.DynamicDrawUsage));
-  geo.setAttribute('alpha', new THREE.BufferAttribute(alpha, 1).setUsage(THREE.DynamicDrawUsage));
+  geo.setAttribute(
+    'position',
+    new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage),
+  );
+  geo.setAttribute(
+    'size',
+    new THREE.BufferAttribute(size, 1).setUsage(THREE.DynamicDrawUsage),
+  );
+  geo.setAttribute(
+    'alpha',
+    new THREE.BufferAttribute(alpha, 1).setUsage(THREE.DynamicDrawUsage),
+  );
   const mat = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
@@ -303,7 +345,9 @@ export function createShards(scene, max = 300) {
         vel[i * 3] *= 0.5;
         vel[i * 3 + 2] *= 0.5;
       }
-      alpha[i] = Math.min(1, life[i]) * (0.5 + 0.5 * Math.abs(Math.sin(life[i] * 13 + i))); // glint
+      alpha[i] =
+        Math.min(1, life[i]) *
+        (0.5 + 0.5 * Math.abs(Math.sin(life[i] * 13 + i))); // glint
     }
     geo.attributes.position.needsUpdate = true;
     geo.attributes.alpha.needsUpdate = true;

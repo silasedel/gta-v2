@@ -6,7 +6,15 @@
 export const LANE_MIN = 0.9,
   LANE = 1.0,
   CLERK_R = 0.24;
-export const STAFF_TAGS = new Set(['post', 'counter', 'bartend', 'host', 'dj', 'serve', 'door']);
+export const STAFF_TAGS = new Set([
+  'post',
+  'counter',
+  'bartend',
+  'host',
+  'dj',
+  'serve',
+  'door',
+]);
 
 // circle (x, z, r) against one box, only where the box crosses the body band y0..y1 (floor mats and high signs do not count)
 export function boxHit(x, z, b, r, y0, y1) {

@@ -7,6 +7,8 @@ import { getProduct } from './items/catalog.js';
 import { receiptCanvas } from './prints.js';
 import { posScreen } from './fixtures/retail.js';
 import { money } from './kit/util.js';
+import { createRobbery } from './robbery.js';
+import { openCounter, counterLabel } from './counters.js';
 
 const _a = new THREE.Vector3(),
   _b = new THREE.Vector3(),
@@ -35,10 +37,18 @@ export function reachIK(upper, lower, hand, target, w) {
   const a0 = ang(_a, _c, _b),
     b0 = ang(_b, _a, _c),
     a1 = Math.acos(
-      THREE.MathUtils.clamp((lcb * lcb - lab * lab - lat * lat) / (-2 * lab * lat), -1, 1),
+      THREE.MathUtils.clamp(
+        (lcb * lcb - lab * lab - lat * lat) / (-2 * lab * lat),
+        -1,
+        1,
+      ),
     ),
     b1 = Math.acos(
-      THREE.MathUtils.clamp((lat * lat - lab * lab - lcb * lcb) / (-2 * lab * lcb), -1, 1),
+      THREE.MathUtils.clamp(
+        (lat * lat - lab * lab - lcb * lcb) / (-2 * lab * lcb),
+        -1,
+        1,
+      ),
     );
   const axis = _t.copy(_c).sub(_a).cross(_ax.copy(_b).sub(_a));
   if (axis.lengthSq() < 1e-8) axis.set(0, 0, 1);
@@ -55,12 +65,35 @@ export function reachIK(upper, lower, hand, target, w) {
   hand.getWorldPosition(_c);
   rot(
     upper,
-    _q2.setFromUnitVectors(_t.copy(_c).sub(_a).normalize(), _ax.copy(target).sub(_a).normalize()),
+    _q2.setFromUnitVectors(
+      _t.copy(_c).sub(_a).normalize(),
+      _ax.copy(target).sub(_a).normalize(),
+    ),
   );
+}
+
+// Entry framing (user, Nov 21, payday loans: "the camera was literally facing the wrong direction... facing into the
+// wall"): a player who comes in through the street door (walked in backwards, or put there by a teleport, a checkpoint
+// or a cutscene's end) with the camera still looking out at the street gets the camera turned to look into the room.
+// Store-local +z points at the street; the camera looks along (-sin yaw, -cos yaw) in the world.
+function faceIntoRoom(game, s) {
+  const P = game.player;
+  if (!P || P.state?.inVehicle || P.script || game.story?.cutscenes?.active)
+    return;
+  if (game.cameraYaw == null || !s.toLocal || !Number.isFinite(s.D)) return;
+  const l = s.toLocal(P.position.x, P.position.z, {});
+  // only right inside the storefront (the lot front is at z = D / 2), not at a back or side door
+  if (l.z < s.D / 2 - 2.2) return;
+  const wy = game.cameraYaw + Math.PI - s.facing;
+  const lookOut = Math.cos(wy);
+  if (lookOut < 0.25) return;
+  game.cameraYaw = s.facing;
 }
 
 export function createInteraction(game, engine) {
   const carry = []; // { pid, mesh, store, concealed, slot }
+  const robbery = createRobbery(game, engine);
+  engine.robbery = robbery;
   let grab = null,
     helpShown = null,
     held = null;
@@ -71,14 +104,22 @@ export function createInteraction(game, engine) {
       /* */
     }
   };
-  const help = (t) => {
-    if (t === helpShown) return;
+  // at: the world prompt's anchor (the shelf item, the till, the switch)
+  const help = (t, at) => {
+    // a line is re-sent every frame (with its anchor); null only once, so other systems' prompts survive
+    if (!t && !helpShown) return;
     helpShown = t;
     try {
-      game.hud?.help?.(t);
+      game.hud?.help?.(t, at);
     } catch (e) {
       /* */
     }
+  };
+  // a store-local point (x, y over the floor, z) -> world anchor
+  const storePt = (s, x, y, z) => {
+    const w = s.toWorld(x, z, new THREE.Vector3());
+    w.y = s.baseY + y;
+    return w;
   };
   const bone = (n) => {
     try {
@@ -88,20 +129,51 @@ export function createInteraction(game, engine) {
     }
   };
   const unpaid = (s) => carry.filter((c) => c.store === s && !c.paid);
+  // Who saw the player walk out with unpaid goods. The store can already be torn down when left() fires (the player is
+  // out of the door, s.built is null): the cameras are the list cached while it was built, the staff are the live
+  // venue people (venuePeople.js, engine.hooks.people) plus any baked staff of the build.
+  const STAFF_ROLES = new Set([
+    'clerk',
+    'barista',
+    'server',
+    'host',
+    'bartender',
+  ]);
   const seen = (s, pp) => {
     const b = s.built,
       l = s.toLocal(pp.x, pp.z, {});
-    const clerk =
-      (b.people || []).find(
+    if (b?.ctx?.cameras) s._theftCams = b.ctx.cameras;
+    let clerk =
+      (b?.people || []).find(
         (p) =>
           p.staff &&
           !p.hidden &&
           Math.hypot(p.x - l.x, p.z - l.z) < 12 &&
-          Math.sin(p.heading) * (l.x - p.x) + Math.cos(p.heading) * (l.z - p.z) > 0,
+          Math.sin(p.heading) * (l.x - p.x) +
+            Math.cos(p.heading) * (l.z - p.z) >
+            0,
       ) || null;
+    if (!clerk) {
+      // live staff, in world space: within 12 m and the player in front of them (or right beside them)
+      const L = engine.hooks?.people?.live?.get?.(s);
+      for (const e of L?.peds || []) {
+        const p = e.p;
+        if (!STAFF_ROLES.has(e.role) || !p?.active || p.dead) continue;
+        const dx = pp.x - p.pos.x,
+          dz = pp.z - p.pos.z,
+          d = Math.hypot(dx, dz);
+        if (d > 12) continue;
+        const h = p.heading ?? 0;
+        if (d > 2 && Math.sin(h) * dx + Math.cos(h) * dz <= 0) continue;
+        clerk = { ped: p, name: p.identity?.first || null };
+        break;
+      }
+    }
     const cam =
       s.state.dvr !== false &&
-      (b.ctx.cameras || []).some((c) => Math.hypot(c.x - l.x, c.z - l.z) < c.range);
+      (b?.ctx?.cameras || s._theftCams || []).some(
+        (c) => Math.hypot(c.x - l.x, c.z - l.z) < c.range,
+      );
     return { clerk, cam };
   };
   function attach(mesh) {
@@ -130,7 +202,12 @@ export function createInteraction(game, engine) {
       `${p.category === 'drink' ? 'Drank' : 'Ate'} ${p.name}${p.nutrition?.kcal != null ? ' · ' + p.nutrition.kcal + ' kcal' : ''}`,
     );
     try {
-      game.emit?.('consume', { productId: c.pid, product: p, stolen: !c.paid, store: c.store });
+      game.emit?.('consume', {
+        productId: c.pid,
+        product: p,
+        stolen: !c.paid,
+        store: c.store,
+      });
     } catch (e) {
       /* */
     }
@@ -146,18 +223,27 @@ export function createInteraction(game, engine) {
   function pay(s, method) {
     const items = unpaid(s).filter((c) => !c.concealed);
     if (!items.length) {
-      notify(unpaid(s).length ? 'Clerk: "Anything else?"' : 'Nothing to pay for');
+      notify(
+        unpaid(s).length ? 'Clerk: "Anything else?"' : 'Nothing to pay for',
+      );
       return;
     }
     const P = game.player,
-      lines = items.map((c) => ({ name: getProduct(c.pid).name, qty: 1, price: s.priceOf(c.pid) })),
+      lines = items.map((c) => ({
+        name: getProduct(c.pid).name,
+        qty: 1,
+        price: s.priceOf(c.pid),
+      })),
       rc = receiptCanvas(s, lines, {
         hour: game.timeOfDay,
         method,
         day: game.day,
-        cashier: (s.built.people.find((p) => p.staff)?.name || s.profile.owner).split(' ')[0],
+        cashier: (
+          s.built?.people?.find((p) => p.staff)?.name || s.profile.owner
+        ).split(' ')[0],
       });
-    const wallet = method === 'card' ? (P.bank ?? P.money ?? 0) : (P.money ?? 0);
+    const wallet =
+      method === 'card' ? (P.bank ?? P.money ?? 0) : (P.money ?? 0);
     if (wallet < rc.total) {
       notify(method === 'card' ? 'Card declined' : 'Not enough cash');
       return;
@@ -181,7 +267,9 @@ export function createInteraction(game, engine) {
     try {
       const reg = s.built.uses.find((u) => u.kind === 'register');
       reg.lastReceipt = rc;
-      s.built.ctx && s.built.uses.find((u) => u.kind === 'register') && (s.lastReceipt = rc);
+      s.built.ctx &&
+        s.built.uses.find((u) => u.kind === 'register') &&
+        (s.lastReceipt = rc);
       const scr = s.built.prints.local.cells.get('scr:pos');
       if (scr)
         s.built.prints.local.redraw(scr, (g, w, h) =>
@@ -234,7 +322,7 @@ export function createInteraction(game, engine) {
         value,
       });
       if (w.clerk)
-        game.emit?.('evidence', {
+        game.emit?.('shop-evidence', {
           kind: 'witness',
           source: 'clerk',
           store: s.key,
@@ -244,7 +332,7 @@ export function createInteraction(game, engine) {
           value,
         });
       if (w.cam)
-        game.emit?.('evidence', {
+        game.emit?.('shop-evidence', {
           kind: 'camera',
           source: 'cctv',
           store: s.key,
@@ -254,6 +342,28 @@ export function createInteraction(game, engine) {
           recorder: s.key,
           value,
         });
+    } catch (e) {
+      /* */
+    }
+    // the reaction: a clerk who saw it turns to the door and shouts; with only the camera on it, the door alarm rings
+    if (w.clerk?.ped) {
+      const p = w.clerk.ped;
+      p.heading = Math.atan2(P.position.x - p.pos.x, P.position.z - p.pos.z);
+      p.lookAt = P.position;
+    }
+    if (witnessed && !w.clerk) {
+      try {
+        robbery.ringAlarm?.(s);
+      } catch (e) {
+        /* */
+      }
+    }
+    try {
+      game.emit?.('shoplift:noticed', {
+        store: s.key,
+        by: w.clerk ? 'clerk' : w.cam ? 'camera' : null,
+        value,
+      });
     } catch (e) {
       /* */
     }
@@ -277,13 +387,14 @@ export function createInteraction(game, engine) {
     if (u.kind === 'dvr') {
       if (s.state.dvr === false) return notify('The recorder is already dead');
       s.state.dvr = false;
-      notify('Recorder destroyed: no camera evidence from this store', 3200);
       try {
         game.emit?.('evidence-destroyed', { kind: 'camera', store: s.key });
+        robbery.recorderSmashed(s);
         game.audio?.play?.('glass', { position: s.center });
       } catch (e) {
         /* */
       }
+      notify('Recorder destroyed: no camera evidence from this store', 3200);
       return;
     }
     if (u.kind === 'pour' && u.gives) {
@@ -311,7 +422,10 @@ export function createInteraction(game, engine) {
                   ? p.price
                   : 0;
       P.money += win;
-      notify(win ? `${p.name}: you won ${money(win)}!` : `${p.name}: not a winner`, 3200);
+      notify(
+        win ? `${p.name}: you won ${money(win)}!` : `${p.name}: not a winner`,
+        3200,
+      );
       try {
         game.emit?.('lottery', { productId: pid, win, store: s });
       } catch (e) {
@@ -343,14 +457,17 @@ export function createInteraction(game, engine) {
       console.error(e);
     }
   }
-  function update(dt, s) {
+  function update(dt, s, hour) {
     const P = game.player,
       inp = game.input;
     if (!P) return;
     // finish a running grab: reach (0..0.35 s) -> grip -> lift (to 0.8 s); IK runs after the character animation
     if (grab) {
       grab.t += dt;
-      const k = grab.t < 0.35 ? grab.t / 0.35 : Math.max(0, 1 - (grab.t - 0.42) / 0.38),
+      const k =
+          grab.t < 0.35
+            ? grab.t / 0.35
+            : Math.max(0, 1 - (grab.t - 0.42) / 0.38),
         w = k * k * (3 - 2 * k);
       reachIK(
         bone('RightArm'),
@@ -381,6 +498,25 @@ export function createInteraction(game, engine) {
       }
       return;
     }
+    if (game.ui?.shopOpen) {
+      help(null);
+      return;
+    }
+    // a robbery owns the prompt while it runs (robbery.js)
+    let robHelp = null;
+    try {
+      robHelp = robbery.update(dt, s, hour);
+    } catch (e) {
+      console.error('[interiors] robbery', e);
+    }
+    const robbing =
+      robbery.active &&
+      robbery.active.s === s &&
+      robbery.active.phase !== 'after';
+    if (robbing || robHelp) {
+      help(robHelp, robbery.promptAt || undefined);
+      return;
+    }
     if (!s || !s.built?.visible) {
       help(null);
       return;
@@ -397,12 +533,18 @@ export function createInteraction(game, engine) {
       cur = carry[carry.length - 1],
       near = b.uses
         .filter((u) => Math.hypot(u.x - l.x, u.z - l.z) < u.r)
-        .sort((p, q) => Math.hypot(p.x - l.x, p.z - l.z) - Math.hypot(q.x - l.x, q.z - l.z))[0];
+        .sort(
+          (p, q) =>
+            Math.hypot(p.x - l.x, p.z - l.z) - Math.hypot(q.x - l.x, q.z - l.z),
+        )[0];
     const mine = unpaid(s),
       open = mine.filter((c) => !c.concealed);
     let h = '';
+    const counter =
+      near?.kind === 'register' && !open.length && s.counter && s.open;
     if (near?.kind === 'register' && open.length)
       h = `E  Pay cash ${money(open.reduce((a, c) => a + s.priceOf(c.pid), 0) * 1.07)}   ·   R  Pay by card`;
+    else if (counter) h = `E  ${counterLabel(s)}`;
     else if (near && near.kind !== 'register')
       h = `E  ${near.label || { switch: 'Light switch', dvr: s.state.dvr === false ? 'Recorder (destroyed)' : 'Smash the camera recorder', lotto: 'Buy a scratch-off', atm: 'Use ATM', safe: 'Safe', pour: 'Pour' }[near.kind] || 'Use'}`;
     else if (slot) {
@@ -411,15 +553,24 @@ export function createInteraction(game, engine) {
     }
     if (cur && cur.store === s && !cur.paid && !cur.concealed)
       h += `${h ? '   ·   ' : ''}G  Pocket   ·   F  ${getProduct(cur.pid).category === 'drink' ? 'Drink' : getProduct(cur.pid).category === 'food' ? 'Eat' : 'Use'}   ·   X  Put back`;
-    help(h || null);
+    // the prompt sits on what E acts on: the till / switch / recorder, else the item on the shelf
+    let at;
+    if (near) at = storePt(s, near.x, (near.y ?? 1) + 0.2, near.z);
+    else if (slot) at = storePt(s, slot.x, slot.y + 0.12, slot.z);
+    help(h || null, at);
     if (inp?.pressed?.('KeyE')) {
       if (near?.kind === 'register' && open.length) pay(s, 'cash');
+      else if (counter) openCounter(game, s);
       else if (near && near.kind !== 'register') useThing(s, near);
       else if (slot) {
         const w = s.toWorld(slot.x, slot.z, new THREE.Vector3());
         w.y = s.baseY + slot.y + 0.06;
         P.heading = Math.atan2(w.x - pp.x, w.z - pp.z);
-        const script = { lock: true, fixed() {}, anim: { speed: 0, grounded: true } };
+        const script = {
+          lock: true,
+          fixed() {},
+          anim: { speed: 0, grounded: true },
+        };
         P.script = script;
         if (slot.host) {
           slot.host.want = 1;
@@ -434,7 +585,8 @@ export function createInteraction(game, engine) {
           script,
         };
       }
-    } else if (inp?.pressed?.('KeyR') && near?.kind === 'register') pay(s, 'card');
+    } else if (inp?.pressed?.('KeyR') && near?.kind === 'register')
+      pay(s, 'card');
     else if (cur && cur.store === s && !cur.paid) {
       if (inp?.pressed?.('KeyG') && !cur.concealed) {
         cur.concealed = true;
@@ -447,7 +599,11 @@ export function createInteraction(game, engine) {
         if (w.clerk) {
           s.suspicion = (s.suspicion || 0) + 1;
           try {
-            game.emit?.('suspicion', { store: s, by: w.clerk, reason: 'concealed' });
+            game.emit?.('suspicion', {
+              store: s,
+              by: w.clerk,
+              reason: 'concealed',
+            });
           } catch (e) {
             /* */
           }
@@ -465,17 +621,24 @@ export function createInteraction(game, engine) {
     update,
     carry,
     entered(s) {
+      faceIntoRoom(game, s);
       if (s.state.banned) notify(`${s.name}: "You are not welcome here."`);
       else notify(`${s.name}${s.open ? '' : ' (closed)'}`, 2200);
     },
     left(s) {
       const u = unpaid(s);
-      if (u.length) theft(s, u, u.every((c) => c.concealed) ? 'concealed' : 'in plain sight');
+      if (u.length)
+        theft(
+          s,
+          u,
+          u.every((c) => c.concealed) ? 'concealed' : 'in plain sight',
+        );
       for (const c of carry.filter((x) => x.store === s && x.paid && !x.mesh))
         carry.splice(carry.indexOf(c), 1);
     },
     forget() {},
     pay,
     unpaid,
+    robbery, // tests: the door alarm state (robbery.alarmOn)
   };
 }

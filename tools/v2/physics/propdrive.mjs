@@ -13,8 +13,14 @@ const KMH = +(o.kmh || 40);
 const KINDS0 = [
   ['signPost', { kind: 'signPost', hx: 0.05, hy: 1.15, hz: 0.05 }],
   ['bush', { kind: 'bush', hx: 0.6, hy: 0.5, hz: 0.6, color: 0x3f6b33 }],
-  ['fence', { kind: 'fence', hx: 1.2, hy: 0.55, hz: 0.05, color: 0xd8d4c8, lat: 0 }],
-  ['hydrant', { kind: 'hydrant', hx: 0.15, hy: 0.4, hz: 0.15, color: 0xc0281c }],
+  [
+    'fence',
+    { kind: 'fence', hx: 1.2, hy: 0.55, hz: 0.05, color: 0xd8d4c8, lat: 0 },
+  ],
+  [
+    'hydrant',
+    { kind: 'hydrant', hx: 0.15, hy: 0.4, hz: 0.15, color: 0xc0281c },
+  ],
   ['wall', null],
 ];
 // --energy: the energy-model checks (center / offset hydrant, picket fence slow vs fast, thick fence slow)
@@ -22,13 +28,27 @@ const KINDS = o.energy
   ? [
       [
         'hydrant_center_30',
-        { kind: 'hydrant', hx: 0.15, hy: 0.4, hz: 0.15, color: 0xc0281c, lat: 0 },
+        {
+          kind: 'hydrant',
+          hx: 0.15,
+          hy: 0.4,
+          hz: 0.15,
+          color: 0xc0281c,
+          lat: 0,
+        },
         30,
         55,
       ],
       [
         'hydrant_offset06_30',
-        { kind: 'hydrant', hx: 0.15, hy: 0.4, hz: 0.15, color: 0xc0281c, lat: 0.6 },
+        {
+          kind: 'hydrant',
+          hx: 0.15,
+          hy: 0.4,
+          hz: 0.15,
+          color: 0xc0281c,
+          lat: 0.6,
+        },
         30,
         55,
       ],
@@ -46,7 +66,14 @@ const KINDS = o.energy
       ],
       [
         'thickfence_15',
-        { kind: 'fenceThick', hx: 1.2, hy: 0.9, hz: 0.08, color: 0x8a6a48, lat: 0 },
+        {
+          kind: 'fenceThick',
+          hx: 1.2,
+          hy: 0.9,
+          hz: 0.08,
+          color: 0x8a6a48,
+          lat: 0,
+        },
         15,
         55,
       ],
@@ -99,8 +126,12 @@ await withBrowser({ width: 960, height: 540, maxSeconds: 1800 }, async (b) => {
     }
     const kb = rec[Math.max(0, bi - 3)]?.kmh ?? 0,
       ka = rec[Math.min(rec.length - 1, bi + 4)]?.kmh ?? 0;
-    const snd = JSON.parse(await b.eval('JSON.stringify(game.physics.soundLog || [])')),
-      en = JSON.parse(await b.eval('JSON.stringify(game.physics.energyLog || [])'));
+    const snd = JSON.parse(
+        await b.eval('JSON.stringify(game.physics.soundLog || [])'),
+      ),
+      en = JSON.parse(
+        await b.eval('JSON.stringify(game.physics.energyLog || [])'),
+      );
     const ys = rec.slice(bi, bi + 60).map((r) => r.yaw),
       kEnd = rec[rec.length - 1]?.kmh;
     out.runs[name] = {
@@ -116,8 +147,11 @@ await withBrowser({ width: 960, height: 540, maxSeconds: 1800 }, async (b) => {
     };
     console.log(name, JSON.stringify(out.runs[name]));
   }
-  out.errors = [...new Set(b.errors)].filter((e) => !/favicon/.test(e)).slice(0, 10);
-  if (out.errors.length) console.log('ERRORS', JSON.stringify(out.errors).slice(0, 1500));
+  out.errors = [...new Set(b.errors)]
+    .filter((e) => !/favicon/.test(e))
+    .slice(0, 10);
+  if (out.errors.length)
+    console.log('ERRORS', JSON.stringify(out.errors).slice(0, 1500));
 });
 fs.writeFileSync(
   o.energy

@@ -25,13 +25,21 @@ const COL = {
   girder: [0.24, 0.234, 0.215],
   pier: [0.3, 0.292, 0.27],
   cap: [0.29, 0.282, 0.26],
-  /* ground pass: undersides / piers read as concrete, not near-black */ white: [0.95, 0.95, 0.93],
+  /* ground pass: undersides / piers read as concrete, not near-black */ white:
+    [0.95, 0.95, 0.93],
   yellow: [0.95, 0.76, 0.19],
   gore: [0.93, 0.93, 0.9],
 };
 
-const KDECK = [1.9, 1.87, 1.78],
-  KDECK_LOD = [0.56, 0.55, 0.53]; // r5-bridge Keys deck tints (full detail / LOD)
+// Keys deck tints (full detail / LOD). Nov 20 (lead review: "make the overpass a real road"): the r5 pale-concrete slab
+// (1.9x the asphalt scan) washed out the lane paint, so the decks read as a blank white ribbon. The Keys decks are now
+// sun-bleached asphalt (a little lighter than the city viaducts) with the white / yellow lines showing; the parapets,
+// fascia and piers keep the pale Florida bridge concrete. ?keysdeck=pale = the r5 slab.
+const KDECK_PALE =
+  typeof location !== 'undefined' &&
+  /[?&]keysdeck=pale\b/.test(location.search);
+const KDECK = KDECK_PALE ? [1.9, 1.87, 1.78] : [1.18, 1.16, 1.12],
+  KDECK_LOD = KDECK_PALE ? [0.56, 0.55, 0.53] : [0.38, 0.375, 0.37];
 // W4 (Nov 19: Keys bridges "too low and plain"): Keys parapets / fascia / piers in pale Florida bridge concrete (the generic palette is
 // weathered grey ~0.3-0.4, which read as a dark slab over the turquoise water), a galvanized top rail on the parapet, pile caps at the
 // waterline. ?keysbridge=0 = generic look.
@@ -48,12 +56,18 @@ const KCOL = {
   rail: [0.62, 0.64, 0.66],
   post: [0.5, 0.52, 0.54],
 };
-const R3C = !(typeof location !== 'undefined' && /[?&]r3concrete=0\b/.test(location.search)); // r3-concrete A/B: 0 = old flat retaining wall
+const R3C = !(
+  typeof location !== 'undefined' && /[?&]r3concrete=0\b/.test(location.search)
+); // r3-concrete A/B: 0 = old flat retaining wall
 // r4-shoreland (user: barrier walls "look like cheap 2D layers"): the barrier was one sloped plane over an 8 cm reveal. Now the real
 // New Jersey safety shape: 7.6 cm vertical lip, 55 deg lower face to 33 cm, 84 deg upper face, rounded knee and top edges with
 // smooth normals; the collider hull follows the same knee / top. ?r4barrier=0 = old profile.
-const R4B = !(typeof location !== 'undefined' && /[?&]r4barrier=0\b/.test(location.search));
-const R4S = !(typeof location !== 'undefined' && /[?&]r4slab=0\b/.test(location.search)); // r4-shoreland: low ramp-foot deck edges become fill slopes
+const R4B = !(
+  typeof location !== 'undefined' && /[?&]r4barrier=0\b/.test(location.search)
+);
+const R4S = !(
+  typeof location !== 'undefined' && /[?&]r4slab=0\b/.test(location.search)
+); // r4-shoreland: low ramp-foot deck edges become fill slopes
 // jersey key heights / runs above the toe for a barrier of height H (lateral runs from the toe toward the outer face)
 const jerseyK = (H) => {
   const lip = Math.min(0.076, H * 0.1),
@@ -79,7 +93,8 @@ export function createBuilder(net) {
   };
   for (const c of chains)
     for (let i = 0; i < c.n - 1; i++) {
-      if (!(c.vis[i] && c.vis[i + 1]) || c.s[i + 1] <= c.s0 || c.s[i] >= c.s1) continue;
+      if (!(c.vis[i] && c.vis[i + 1]) || c.s[i + 1] <= c.s0 || c.s[i] >= c.s1)
+        continue;
       const pad = 1.0; // walls / barrier tops stay within the deck footprint
       addBox(
         Math.min(c.lx[i], c.rx[i], c.lx[i + 1], c.rx[i + 1]) - pad,
@@ -103,7 +118,12 @@ export function createBuilder(net) {
           continue;
         }
         let j = i + 1;
-        while (j < c.n - 1 && bar[j + 1] && segOn(c, j) && c.s[j + 1] - c.s[i] <= 14) {
+        while (
+          j < c.n - 1 &&
+          bar[j + 1] &&
+          segOn(c, j) &&
+          c.s[j + 1] - c.s[i] <= 14
+        ) {
           // sagitta check on the outer barrier line (plan + height)
           const a = edgePt(c, i, side),
             b = edgePt(c, j + 1, side);
@@ -112,7 +132,10 @@ export function createBuilder(net) {
             const m = edgePt(c, k, side),
               t = (c.s[k] - c.s[i]) / (c.s[j + 1] - c.s[i]);
             if (
-              Math.hypot(a[0] + (b[0] - a[0]) * t - m[0], a[2] + (b[2] - a[2]) * t - m[2]) > 0.02 ||
+              Math.hypot(
+                a[0] + (b[0] - a[0]) * t - m[0],
+                a[2] + (b[2] - a[2]) * t - m[2],
+              ) > 0.02 ||
               Math.abs(a[1] + (b[1] - a[1]) * t - m[1]) > 0.02
             ) {
               ok = false;
@@ -134,7 +157,11 @@ export function createBuilder(net) {
   }
   function edgePt(c, i, side) {
     const o = side < 0 ? c.vL[i] : c.vR[i];
-    return [c.x[i] - c.tz[i] * o, c.y[i] + P.ROAD_Y + c.bank[i] * o, c.z[i] + c.tx[i] * o];
+    return [
+      c.x[i] - c.tz[i] * o,
+      c.y[i] + P.ROAD_Y + c.bank[i] * o,
+      c.z[i] + c.tx[i] * o,
+    ];
   }
 
   // ---- vertex helpers
@@ -210,7 +237,8 @@ export function createBuilder(net) {
       yt = yb + (kp ? 0.86 * hScale : par ? P.PAR_H : P.BAR_H * hScale);
     const type = c.type[i];
     const yEdge = surf(c, i, oE);
-    const bottom = type === 2 ? yEdge - 0.85 : Math.min(yEdge - 0.3, c.gY[i] - 0.3);
+    const bottom =
+      type === 2 ? yEdge - 0.85 : Math.min(yEdge - 0.3, c.gY[i] - 0.3);
     out[0] = oT;
     out[1] = yb;
     out[2] = oT + s * 0.04;
@@ -235,7 +263,8 @@ export function createBuilder(net) {
     PB10 = new Float64Array(10);
   // ---- r4-shoreland: jersey cross-section from a barrier profile (toe, knee, top-inner, top-outer, bottom-outer)
   const isJersey = (p) => R4B && Math.abs(p[4] - p[0]) > 0.1; // a parapet has its top-inner right above the toe
-  const jRound = (p) => (isJersey(p) ? Math.min(0.025, (p[5] - p[1]) * 0.05) : 0); // radius of the rounded top edges
+  const jRound = (p) =>
+    isJersey(p) ? Math.min(0.025, (p[5] - p[1]) * 0.05) : 0; // radius of the rounded top edges
   // profile points [u lateral from the toe toward the outer face, h above the toe, soft (smooth normal)]
   function jerseyPts(p) {
     const H = p[5] - p[1],
@@ -310,7 +339,9 @@ export function createBuilder(net) {
       P1 = jerseyPts(pb),
       N0 = jerseyNormals(P0).map((q) => q.slice()),
       N1 = jerseyNormals(P1).map((q) => q.slice());
-    const tone = panelTone(Math.floor((F0.s + F1.s) / 12) + c.id * 5 + (side > 0 ? 2 : 0));
+    const tone = panelTone(
+      Math.floor((F0.s + F1.s) / 12) + c.id * 5 + (side > 0 ? 2 : 0),
+    );
     const V = (v, F, p, q, nrm, col) => {
       const o = p[0] + side * q[0],
         y = p[1] + q[1],
@@ -349,7 +380,13 @@ export function createBuilder(net) {
     const bar = side < 0 ? c.barL : c.barR;
     let k = 0;
     for (; k < 3; k++) {
-      if (i - k - 1 < 0 || !bar[i - k - 1] || i + k + 1 >= c.n || !bar[i + k + 1]) break;
+      if (
+        i - k - 1 < 0 ||
+        !bar[i - k - 1] ||
+        i + k + 1 >= c.n ||
+        !bar[i + k + 1]
+      )
+        break;
     }
     if (k >= 2) return 1;
     // only taper where the deck is low (ramp feet); elsewhere the end is a gore / joint and keeps full height
@@ -379,7 +416,9 @@ export function createBuilder(net) {
       y = prof[7] - P.BAR_H;
     for (let di = -1; di <= 1; di++)
       for (let dj = -1; dj <= 1; dj++) {
-        const l = barPts.get((Math.floor(x / BCELL) + di) * 100003 + Math.floor(z / BCELL) + dj);
+        const l = barPts.get(
+          (Math.floor(x / BCELL) + di) * 100003 + Math.floor(z / BCELL) + dj,
+        );
         if (!l) continue;
         for (let q = 0; q < l.length; q += 4) {
           if (l[q] === c.id) continue;
@@ -411,7 +450,21 @@ export function createBuilder(net) {
     const W = (F, o, y) => [F.x - F.tz * o, y, F.z + F.tx * o];
     const hx = side * -F0.tz,
       hz = side * F0.tx;
-    const face = (oa0, ya0, oa1, ya1, ob0, yb0, ob1, yb1, col, nx, ny, nz, uvS = 0.25) => {
+    const face = (
+      oa0,
+      ya0,
+      oa1,
+      ya1,
+      ob0,
+      yb0,
+      ob1,
+      yb1,
+      col,
+      nx,
+      ny,
+      nz,
+      uvS = 0.25,
+    ) => {
       const A0 = W(F0, oa0, ya0),
         A1 = W(F0, oa1, ya1),
         B1 = W(F1, ob1, yb1),
@@ -475,7 +528,20 @@ export function createBuilder(net) {
         hz,
       );
     } else {
-      face(oE0, cT0, oE0 + s * CP, cT0, oE1, cT1, oE1 + s * CP, cT1, COL.coping, 0, 1, 0); // coping top
+      face(
+        oE0,
+        cT0,
+        oE0 + s * CP,
+        cT0,
+        oE1,
+        cT1,
+        oE1 + s * CP,
+        cT1,
+        COL.coping,
+        0,
+        1,
+        0,
+      ); // coping top
       face(
         oE0 + s * CP,
         cT0,
@@ -505,15 +571,34 @@ export function createBuilder(net) {
       -1,
       0,
     ); // drip groove
-    face(oE0 + s * CP, cB0, oE0, cB0, oE1 + s * CP, cB1, oE1, cB1, COL.drip, 0, -1, 0); // coping underside
+    face(
+      oE0 + s * CP,
+      cB0,
+      oE0,
+      cB0,
+      oE1 + s * CP,
+      cB1,
+      oE1,
+      cB1,
+      COL.drip,
+      0,
+      -1,
+      0,
+    ); // coping underside
     // wall face (2 % batter toward the base), tone per 3 m panel at the segment middle
     const ft0 = g0 + 0.25,
       ft1 = g1 + 0.25,
       bt0 = s * 0.02 * Math.max(0, cB0 - ft0),
       bt1 = s * 0.02 * Math.max(0, cB1 - ft1);
-    const tone = panelTone(Math.floor((F0.s + F1.s) / 2 / 3.0) + c.id * 7 + (side > 0 ? 3 : 0)),
+    const tone = panelTone(
+        Math.floor((F0.s + F1.s) / 2 / 3.0) + c.id * 7 + (side > 0 ? 3 : 0),
+      ),
       lw = R3C ? 1.45 : 1,
-      wc = [COL.wall[0] * tone * lw, COL.wall[1] * tone * lw, COL.wall[2] * tone * lw];
+      wc = [
+        COL.wall[0] * tone * lw,
+        COL.wall[1] * tone * lw,
+        COL.wall[2] * tone * lw,
+      ];
     if (R3C) {
       // wall in two bands: panel concrete above, splash / soil darkening that fades up from the footing (vertex-colour gradient = AO + rain spray at the base)
       const hb = Math.min(1.4, (cB0 - ft0) * 0.5),
@@ -541,18 +626,28 @@ export function createBuilder(net) {
       setV(vc, ...C1, 0, 0, 0, F1.s * uvS, ft1 * uvS, wd);
       setV(vd, ...B1, 0, 0, 0, F1.s * uvS, m1 * uvS, wc);
       quad(buf, va, vb, vc, vd, hx, 0, hz, B);
-    } else face(oE0, cB0, oE0 + bt0, ft0, oE1, cB1, oE1 + bt1, ft1, wc, hx, 0, hz);
+    } else
+      face(oE0, cB0, oE0 + bt0, ft0, oE1, cB1, oE1 + bt1, ft1, wc, hx, 0, hz);
     // panel joints: vertical every 3 m (by global arc length), horizontal every 1.5 m above the footing
     const jw = 0.035,
       out = s * 0.012;
     for (let sj = Math.ceil(F0.s / 3.0) * 3.0; sj < F1.s; sj += 3.0) {
       const f = (sj - F0.s) / Math.max(1e-6, F1.s - F0.s),
-        Fm = { x: F0.x + (F1.x - F0.x) * f, z: F0.z + (F1.z - F0.z) * f, tx: F0.tx, tz: F0.tz },
+        Fm = {
+          x: F0.x + (F1.x - F0.x) * f,
+          z: F0.z + (F1.z - F0.z) * f,
+          tx: F0.tx,
+          tz: F0.tz,
+        },
         oe = oE0 + (oE1 - oE0) * f;
       const yc = cB0 + (cB1 - cB0) * f,
         yf = ft0 + (ft1 - ft0) * f,
         bt = bt0 + (bt1 - bt0) * f;
-      const P0 = (ds, o, y) => [Fm.x + Fm.tx * ds - Fm.tz * o, y, Fm.z + Fm.tz * ds + Fm.tx * o];
+      const P0 = (ds, o, y) => [
+        Fm.x + Fm.tx * ds - Fm.tz * o,
+        y,
+        Fm.z + Fm.tz * ds + Fm.tx * o,
+      ];
       const A0 = P0(-jw, oe + out, yc),
         A1 = P0(jw, oe + out, yc),
         B1 = P0(jw, oe + bt + out, yf),
@@ -571,7 +666,20 @@ export function createBuilder(net) {
         u1 = (h1 - ft1) / Math.max(1e-6, cB1 - ft1),
         o0 = oE0 + bt0 * (1 - u0) + out,
         o1 = oE1 + bt1 * (1 - u1) + out;
-      face(o0, h0 + jw, o0, h0 - jw, o1, h1 + jw, o1, h1 - jw, COL.drip, hx, 0, hz);
+      face(
+        o0,
+        h0 + jw,
+        o0,
+        h0 - jw,
+        o1,
+        h1 + jw,
+        o1,
+        h1 - jw,
+        COL.drip,
+        hx,
+        0,
+        hz,
+      );
     }
     // footing strip
     const FW = 0.3;
@@ -612,7 +720,8 @@ export function createBuilder(net) {
         top1 = g1 + 0.32,
         lo0 = g0 - 0.12,
         lo1 = g1 - 0.12;
-      const E = (F, o, y, u) => setV([], ...W(F, o, y), 0, 0, 0, u, 300, [0.5, 0.5, 0.5]);
+      const E = (F, o, y, u) =>
+        setV([], ...W(F, o, y), 0, 0, 0, u, 300, [0.5, 0.5, 0.5]);
       // 2 slope bands: steep near the wall, long toe under the terrain
       const mid0 = g0 + 0.1,
         mid1 = g1 + 0.1;
@@ -676,7 +785,11 @@ export function createBuilder(net) {
         s: lerp(c.s[i], c.s[j], tb),
       };
       const full = ta === 0 && tb === 1;
-      const W = (F, o, dy) => [F.x - F.tz * o, F.y + P.ROAD_Y + F.b * o + dy, F.z + F.tx * o];
+      const W = (F, o, dy) => [
+        F.x - F.tz * o,
+        F.y + P.ROAD_Y + F.b * o + dy,
+        F.z + F.tx * o,
+      ];
       // deck top (uses the exact corner arrays when untrimmed so it matches heightAt / colliders bit for bit)
       {
         const L0 = full ? [c.lx[i], c.ly[i], c.lz[i]] : W(P0, P0.vL, 0),
@@ -723,7 +836,12 @@ export function createBuilder(net) {
           const jer = isJersey(pa) && isJersey(pb);
           if (jer) jerseyFaces(conc, c, side, F0, F1, pa, pb, B); // r4: lip, lower / upper faces, rounded top
           for (let k = jer ? 3 : 0; k < 4; k++) {
-            if (k === 3 && wallSeg && retainingWall(conc, c, side, F0, F1, pa, pb, B)) continue;
+            if (
+              k === 3 &&
+              wallSeg &&
+              retainingWall(conc, c, side, F0, F1, pa, pb, B)
+            )
+              continue;
             const o0a = pa[k * 2],
               y0a = pa[k * 2 + 1] - (k === 3 ? jRound(pa) : 0),
               o1a = pa[k * 2 + 2],
@@ -738,8 +856,12 @@ export function createBuilder(net) {
             const col = cols[k],
               vS = k === 3 ? 0.25 : 0.5;
             // weathering: road grime darkens the lower barrier (tyre spray), each 6 m cast section has its own tone
-            const tone = panelTone(Math.floor((F0.s + F1.s) / 12) + c.id * 5 + (side > 0 ? 2 : 0));
-            const g0 = (y, yb) => tone * (0.7 + 0.3 * Math.min(1, Math.max(0, (y - yb) / P.BAR_H))),
+            const tone = panelTone(
+              Math.floor((F0.s + F1.s) / 12) + c.id * 5 + (side > 0 ? 2 : 0),
+            );
+            const g0 = (y, yb) =>
+                tone *
+                (0.7 + 0.3 * Math.min(1, Math.max(0, (y - yb) / P.BAR_H))),
               gc = (y, yb) => {
                 const f = k === 3 ? tone : g0(y, yb);
                 return [col[0] * f, col[1] * f, col[2] * f];
@@ -801,7 +923,8 @@ export function createBuilder(net) {
             [i, i > 0 && bar[i - 1], F0, pa, -1],
             [j, j < c.n - 1 && bar[j + 1], F1, pb, 1],
           ]) {
-            if (has && !((at === i && ta > 0) || (at === j && tb < 1))) continue;
+            if (has && !((at === i && ta > 0) || (at === j && tb < 1)))
+              continue;
             if (barrierContinues(c, at, side, prof)) continue; // another deck's barrier carries on right here: no nose / cap (no overlapping ends)
             // crash cushion (impact attenuator) ahead of a barrier nose that faces oncoming traffic on an elevated deck
             if (
@@ -821,7 +944,11 @@ export function createBuilder(net) {
             } // r4: cap follows the jersey section
             else
               for (let k = 0; k < 5; k++)
-                pts.push([F.x - F.tz * prof[k * 2], prof[k * 2 + 1], F.z + F.tx * prof[k * 2]]);
+                pts.push([
+                  F.x - F.tz * prof[k * 2],
+                  prof[k * 2 + 1],
+                  F.z + F.tx * prof[k * 2],
+                ]);
             pts.push([F.x - F.tz * prof[0], prof[9], F.z + F.tx * prof[0]]);
             const hx = F.tx * dir,
               hz = F.tz * dir;
@@ -833,7 +960,10 @@ export function createBuilder(net) {
               quadTri(conc, va, vb, vc, hx, 0, hz, B);
             }
           }
-        } else if (elev && !(side < 0 ? c.joinL[i] && c.joinL[j] : c.joinR[i] && c.joinR[j])) {
+        } else if (
+          elev &&
+          !(side < 0 ? c.joinL[i] && c.joinL[j] : c.joinR[i] && c.joinR[j])
+        ) {
           // no barrier but raised (ramp foot / gap edge): plain slab edge down to the ground or soffit
           const oa = side < 0 ? P0.vL : P0.vR,
             ob = side < 0 ? P1.vL : P1.vR;
@@ -846,13 +976,31 @@ export function createBuilder(net) {
           // graded fill: the edge gets a soil / turf slope (the r3-concrete berm shader branch, uv.y = 300) down into the terrain.
           const gA = c.gY[i],
             gB = c.gY[j];
-          if (R4S && !open && !c.water[i] && !c.water[j] && ya - gA < 0.6 && yb - gB < 0.6) {
+          if (
+            R4S &&
+            !open &&
+            !c.water[i] &&
+            !c.water[j] &&
+            ya - gA < 0.6 &&
+            yb - gB < 0.6
+          ) {
             if (Math.max(ya - gA, yb - gB) > 0.02) {
               const ra = 0.5 + Math.max(0, ya - gA) * 3.2,
                 rb = 0.5 + Math.max(0, yb - gB) * 3.2,
                 s = side;
               const E = (F, o, y, u) =>
-                setV([], F.x - F.tz * o, y, F.z + F.tx * o, 0, 0, 0, u, 300, [0.5, 0.5, 0.5]);
+                setV(
+                  [],
+                  F.x - F.tz * o,
+                  y,
+                  F.z + F.tx * o,
+                  0,
+                  0,
+                  0,
+                  u,
+                  300,
+                  [0.5, 0.5, 0.5],
+                );
               const ma = Math.max(gA - 0.12, ya - 0.6),
                 mb = Math.max(gB - 0.12, yb - 0.6);
               quad(
@@ -869,10 +1017,54 @@ export function createBuilder(net) {
             }
             continue;
           }
-          setV(va, P0.x - P0.tz * oa, ya, P0.z + P0.tx * oa, 0, 0, 0, P0.s / 4, ya / 4, COL.wall);
-          setV(vb, P0.x - P0.tz * oa, ba, P0.z + P0.tx * oa, 0, 0, 0, P0.s / 4, ba / 4, COL.wall);
-          setV(vc, P1.x - P1.tz * ob, bb, P1.z + P1.tx * ob, 0, 0, 0, P1.s / 4, bb / 4, COL.wall);
-          setV(vd, P1.x - P1.tz * ob, yb, P1.z + P1.tx * ob, 0, 0, 0, P1.s / 4, yb / 4, COL.wall);
+          setV(
+            va,
+            P0.x - P0.tz * oa,
+            ya,
+            P0.z + P0.tx * oa,
+            0,
+            0,
+            0,
+            P0.s / 4,
+            ya / 4,
+            COL.wall,
+          );
+          setV(
+            vb,
+            P0.x - P0.tz * oa,
+            ba,
+            P0.z + P0.tx * oa,
+            0,
+            0,
+            0,
+            P0.s / 4,
+            ba / 4,
+            COL.wall,
+          );
+          setV(
+            vc,
+            P1.x - P1.tz * ob,
+            bb,
+            P1.z + P1.tx * ob,
+            0,
+            0,
+            0,
+            P1.s / 4,
+            bb / 4,
+            COL.wall,
+          );
+          setV(
+            vd,
+            P1.x - P1.tz * ob,
+            yb,
+            P1.z + P1.tx * ob,
+            0,
+            0,
+            0,
+            P1.s / 4,
+            yb / 4,
+            COL.wall,
+          );
           quad(conc, va, vb, vc, vd, side * -P0.tz, 0, side * P0.tx, B);
         }
       }
@@ -881,7 +1073,11 @@ export function createBuilder(net) {
         const KC = c.kst ? KCOL : COL;
         const yA = (o) => P0.y + P.ROAD_Y + P0.b * o,
           yB = (o) => P1.y + P.ROAD_Y + P1.b * o;
-        const slab = (F, o, yf) => [F.x - F.tz * o, yf(o) - 0.85, F.z + F.tx * o];
+        const slab = (F, o, yf) => [
+          F.x - F.tz * o,
+          yf(o) - 0.85,
+          F.z + F.tx * o,
+        ];
         const a0 = slab(P0, P0.vL, yA),
           b0 = slab(P0, P0.vR, yA),
           b1 = slab(P1, P1.vR, yB),
@@ -906,7 +1102,11 @@ export function createBuilder(net) {
               ob0 = lerp(P1.vL + 0.8, P1.vR - 0.8, f) + d0,
               ob1 = lerp(P1.vL + 0.8, P1.vR - 0.8, f) + d1;
             if (!isSide) {
-              const q = (F, o, yf) => [F.x - F.tz * o, yf(o) - P.DECK_D, F.z + F.tx * o];
+              const q = (F, o, yf) => [
+                F.x - F.tz * o,
+                yf(o) - P.DECK_D,
+                F.z + F.tx * o,
+              ];
               const A0 = q(P0, oa0, yA),
                 A1 = q(P0, oa1, yA),
                 B1 = q(P1, ob1, yB),
@@ -917,8 +1117,16 @@ export function createBuilder(net) {
               setV(vd, ...B0, 0, 0, 0, 0, 0, KC.girder);
               quad(conc, va, vb, vc, vd, 0, -1, 0, B);
             } else {
-              const tp = (F, o, yf) => [F.x - F.tz * o, yf(o) - 0.85, F.z + F.tx * o],
-                bt = (F, o, yf) => [F.x - F.tz * o, yf(o) - P.DECK_D, F.z + F.tx * o];
+              const tp = (F, o, yf) => [
+                  F.x - F.tz * o,
+                  yf(o) - 0.85,
+                  F.z + F.tx * o,
+                ],
+                bt = (F, o, yf) => [
+                  F.x - F.tz * o,
+                  yf(o) - P.DECK_D,
+                  F.z + F.tx * o,
+                ];
               const A0 = tp(P0, oa0, yA),
                 A1 = bt(P0, oa0, yA),
                 B1 = bt(P1, ob0, yB),
@@ -945,7 +1153,11 @@ export function createBuilder(net) {
           kb = lerp(ia, ib, tb),
           qa = lerp(oa, ob, ta),
           qb = lerp(oa, ob, tb);
-        const Wp = (F, o, dy) => [F.x - F.tz * o, F.y + P.ROAD_Y + F.b * o + dy, F.z + F.tx * o];
+        const Wp = (F, o, dy) => [
+          F.x - F.tz * o,
+          F.y + P.ROAD_Y + F.b * o + dy,
+          F.z + F.tx * o,
+        ];
         const A0 = Wp(P0, ka, P.CURB_H),
           A1 = Wp(P0, qa, P.CURB_H),
           B1 = Wp(P1, qb, P.CURB_H),
@@ -981,10 +1193,54 @@ export function createBuilder(net) {
       const yL = surf(c, k, c.vL[k]),
         yR = surf(c, k, c.vR[k]),
         g = c.gY[k] - 0.3;
-      setV(va, px(c, k, c.vL[k]), yL - 0.85, pz(c, k, c.vL[k]), 0, 0, 0, 0, 0, COL.wall);
-      setV(vb, px(c, k, c.vR[k]), yR - 0.85, pz(c, k, c.vR[k]), 0, 0, 0, 1, 0, COL.wall);
-      setV(vc, px(c, k, c.vR[k]), g, pz(c, k, c.vR[k]), 0, 0, 0, 1, 1, COL.wall);
-      setV(vd, px(c, k, c.vL[k]), g, pz(c, k, c.vL[k]), 0, 0, 0, 0, 1, COL.wall);
+      setV(
+        va,
+        px(c, k, c.vL[k]),
+        yL - 0.85,
+        pz(c, k, c.vL[k]),
+        0,
+        0,
+        0,
+        0,
+        0,
+        COL.wall,
+      );
+      setV(
+        vb,
+        px(c, k, c.vR[k]),
+        yR - 0.85,
+        pz(c, k, c.vR[k]),
+        0,
+        0,
+        0,
+        1,
+        0,
+        COL.wall,
+      );
+      setV(
+        vc,
+        px(c, k, c.vR[k]),
+        g,
+        pz(c, k, c.vR[k]),
+        0,
+        0,
+        0,
+        1,
+        1,
+        COL.wall,
+      );
+      setV(
+        vd,
+        px(c, k, c.vL[k]),
+        g,
+        pz(c, k, c.vL[k]),
+        0,
+        0,
+        0,
+        0,
+        1,
+        COL.wall,
+      );
       quad(conc, va, vb, vc, vd, -dir * c.tx[k], 0, -dir * c.tz[k], B);
     }
     // piers: round columns + cap beam
@@ -1025,11 +1281,35 @@ export function createBuilder(net) {
       ];
       const faces = [
         [P(s0, -hw, H), P(s1, -hw, H), P(s1, hw, H), P(s0, hw, H), 0, 1, 0],
-        [P(s0, -hw, 0), P(s1, -hw, 0), P(s1, -hw, H), P(s0, -hw, H), F.tz, 0, -F.tx],
-        [P(s0, hw, 0), P(s1, hw, 0), P(s1, hw, H), P(s0, hw, H), -F.tz, 0, F.tx],
+        [
+          P(s0, -hw, 0),
+          P(s1, -hw, 0),
+          P(s1, -hw, H),
+          P(s0, -hw, H),
+          F.tz,
+          0,
+          -F.tx,
+        ],
+        [
+          P(s0, hw, 0),
+          P(s1, hw, 0),
+          P(s1, hw, H),
+          P(s0, hw, H),
+          -F.tz,
+          0,
+          F.tx,
+        ],
       ];
       if (k === segs - 1)
-        faces.push([P(s1, -hw, 0), P(s1, hw, 0), P(s1, hw, H), P(s1, -hw, H), -F.tx, 0, -F.tz]);
+        faces.push([
+          P(s1, -hw, 0),
+          P(s1, hw, 0),
+          P(s1, hw, H),
+          P(s1, -hw, H),
+          -F.tx,
+          0,
+          -F.tz,
+        ]);
       for (const [a, b2, c2, d, hx, hy, hz] of faces) {
         setV(va, ...a, 0, 0, 0, 0, 0, col);
         setV(vb, ...b2, 0, 0, 0, 0, 0, col);
@@ -1077,7 +1357,11 @@ export function createBuilder(net) {
       lf = c.lanesF[i],
       lb = c.lanesB[i],
       tot = Math.max(1, lf + lb);
-    if (c.y[i] < -1 || (c.type[i] === 0 && c.type[j] === 0 && c.kind === 'service')) return;
+    if (
+      c.y[i] < -1 ||
+      (c.type[i] === 0 && c.type[j] === 0 && c.kind === 'service')
+    )
+      return;
     const oneway = lb === 0 || lf === 0;
     // per end: carriageway half width, visible deck edges and the usable band between the barrier toes (+ a 0.3 m paint margin)
     const end = (k, F) => {
@@ -1089,7 +1373,10 @@ export function createBuilder(net) {
     const A = end(i, P0),
       Bn = end(j, P1);
     const lines = []; // [offsetA, offsetB, halfWidth, colour, dashed]
-    const edgeCol = oneway && tot >= 2 && /motorway|trunk/.test(c.kind) ? COL.yellow : COL.white;
+    const edgeCol =
+      oneway && tot >= 2 && /motorway|trunk/.test(c.kind)
+        ? COL.yellow
+        : COL.white;
     // edge lines: on the carriageway edge, pulled in to stay a shoulder off a barrier that squeezes the deck
     lines.push([
       Math.max(-A.hw + 0.15, A.lo + 0.08),
@@ -1220,7 +1507,14 @@ export function createBuilder(net) {
       oB = (pb[4] + pb[6]) / 2,
       RY = 0.42;
     const at = (F, o, y) => [F.x - F.tz * o, y, F.z + F.tx * o];
-    tubeAlong(buf, at(F0, oA, pa[5] + RY), at(F1, oB, pb[5] + RY), 0.04, KCOL.rail, B);
+    tubeAlong(
+      buf,
+      at(F0, oA, pa[5] + RY),
+      at(F1, oB, pb[5] + RY),
+      0.04,
+      KCOL.rail,
+      B,
+    );
     const L = F1.s - F0.s;
     if (!(L > 0.01)) return;
     for (let m = Math.ceil(F0.s / 3) * 3; m < F1.s; m += 3) {
@@ -1254,7 +1548,9 @@ export function createBuilder(net) {
       }
     }
   }
-  const KFOOT = !(typeof location !== 'undefined' && /[?&]kfoot=0\b/.test(location.search));
+  const KFOOT = !(
+    typeof location !== 'undefined' && /[?&]kfoot=0\b/.test(location.search)
+  );
   function keysFooting(buf, p, B) {
     if (!p.cols.length) return;
     let g = Infinity,
@@ -1271,7 +1567,8 @@ export function createBuilder(net) {
     const nx = -p.tz,
       nz = p.tx;
     let ha = 0;
-    for (const q of p.cols) ha = Math.max(ha, Math.abs((q[0] - cx) * nx + (q[1] - cz) * nz));
+    for (const q of p.cols)
+      ha = Math.max(ha, Math.abs((q[0] - cx) * nx + (q[1] - cz) * nz));
     ha += p.rect[0] + 0.55;
     const hl = p.rect[1] + 0.55,
       y0 = g - 0.5,
@@ -1294,7 +1591,12 @@ export function createBuilder(net) {
       setV(_rd, ...D, 0, 0, 0, a0 / 3, y1 / 3, col);
       quad(buf, _ra, _rb, _rc, _rd, hx, 0, hz, B);
     }
-    const T = [Cn(-ha, -hl, y1), Cn(ha, -hl, y1), Cn(ha, hl, y1), Cn(-ha, hl, y1)];
+    const T = [
+      Cn(-ha, -hl, y1),
+      Cn(ha, -hl, y1),
+      Cn(ha, hl, y1),
+      Cn(-ha, hl, y1),
+    ];
     setV(_ra, ...T[0], 0, 0, 0, 0, 0, col);
     setV(_rb, ...T[1], 0, 0, 0, 1, 0, col);
     setV(_rc, ...T[2], 0, 0, 0, 1, 1, col);
@@ -1313,7 +1615,11 @@ export function createBuilder(net) {
     // cap beam (box oriented with the deck)
     const nx = -p.tz,
       nz = p.tx;
-    const corner = (o, ds, y) => [p.x + nx * o + p.tx * ds, y, p.z + nz * o + p.tz * ds];
+    const corner = (o, ds, y) => [
+      p.x + nx * o + p.tx * ds,
+      y,
+      p.z + nz * o + p.tz * ds,
+    ];
     const faces = [
       // [corners..., hint]
       [
@@ -1411,15 +1717,63 @@ export function createBuilder(net) {
           s0 = Math.sin(a0),
           c1 = Math.cos(a1),
           s1 = Math.sin(a1);
-        setV(va, cx + c0 * r, y0, cz + s0 * r, c0, 0, s0, (k / SEG) * 3, y0 / 3, PC.pier);
-        setV(vb, cx + c1 * r, y0, cz + s1 * r, c1, 0, s1, ((k + 1) / SEG) * 3, y0 / 3, PC.pier);
-        setV(vc, cx + c1 * r, y1, cz + s1 * r, c1, 0, s1, ((k + 1) / SEG) * 3, y1 / 3, PC.pier);
-        setV(vd, cx + c0 * r, y1, cz + s0 * r, c0, 0, s0, (k / SEG) * 3, y1 / 3, PC.pier);
+        setV(
+          va,
+          cx + c0 * r,
+          y0,
+          cz + s0 * r,
+          c0,
+          0,
+          s0,
+          (k / SEG) * 3,
+          y0 / 3,
+          PC.pier,
+        );
+        setV(
+          vb,
+          cx + c1 * r,
+          y0,
+          cz + s1 * r,
+          c1,
+          0,
+          s1,
+          ((k + 1) / SEG) * 3,
+          y0 / 3,
+          PC.pier,
+        );
+        setV(
+          vc,
+          cx + c1 * r,
+          y1,
+          cz + s1 * r,
+          c1,
+          0,
+          s1,
+          ((k + 1) / SEG) * 3,
+          y1 / 3,
+          PC.pier,
+        );
+        setV(
+          vd,
+          cx + c0 * r,
+          y1,
+          cz + s0 * r,
+          c0,
+          0,
+          s0,
+          (k / SEG) * 3,
+          y1 / 3,
+          PC.pier,
+        );
         // smooth normals: emit directly (outward winding)
         const tri = (A, Bv, C) => {
           triClip(buf, A, Bv, C, B);
         };
-        if ((vb[0] - va[0]) * (vc[2] - va[2]) - (vb[2] - va[2]) * (vc[0] - va[0]) >= 0) {
+        if (
+          (vb[0] - va[0]) * (vc[2] - va[2]) -
+            (vb[2] - va[2]) * (vc[0] - va[0]) >=
+          0
+        ) {
           tri(va, vc, vb);
           tri(va, vd, vc);
         } else {
@@ -1438,7 +1792,12 @@ export function createBuilder(net) {
     return r.value;
   }
   function* buildCollidersGen(RAPIER, B, segs, piersT, runsT, out = []) {
-    const Bc = { x0: B.x0 - 0.05, x1: B.x1 + 0.05, z0: B.z0 - 0.05, z1: B.z1 + 0.05 };
+    const Bc = {
+      x0: B.x0 - 0.05,
+      x1: B.x1 + 0.05,
+      z0: B.z0 - 0.05,
+      z1: B.z1 + 0.05,
+    };
     let pb = new PosBuf(1024),
       nSegDone = 0;
     const flushMesh = () => {
@@ -1446,7 +1805,9 @@ export function createBuilder(net) {
       const vtx = pb.p.subarray(0, pb.n * 3),
         idx = new Uint32Array(pb.n);
       for (let k = 0; k < pb.n; k++) idx[k] = k;
-      const flags = RAPIER.TriMeshFlags ? RAPIER.TriMeshFlags.FIX_INTERNAL_EDGES : undefined;
+      const flags = RAPIER.TriMeshFlags
+        ? RAPIER.TriMeshFlags.FIX_INTERNAL_EDGES
+        : undefined;
       out.push({
         desc:
           flags !== undefined
@@ -1543,7 +1904,13 @@ export function createBuilder(net) {
       if (++nh % 40 === 0) yield;
       const pts = [];
       for (const k of [r.i0, r.i1]) {
-        const pr = barrierProfile(r.c, k, r.side, barScale(r.c, k, r.side), new Float64Array(10)),
+        const pr = barrierProfile(
+            r.c,
+            k,
+            r.side,
+            barScale(r.c, k, r.side),
+            new Float64Array(10),
+          ),
           c = r.c;
         for (let m = 0; m < 5; m++)
           pts.push(px(c, k, pr[m * 2]), pr[m * 2 + 1], pz(c, k, pr[m * 2]));
@@ -1557,7 +1924,13 @@ export function createBuilder(net) {
           k = r.i0,
           bar = r.side < 0 ? c.barL : c.barR;
         if ((k === 0 || !bar[k - 1]) && c.lanesB[k] === 0 && c.y[k] >= 1.6) {
-          const pr = barrierProfile(c, k, r.side, barScale(c, k, r.side), new Float64Array(10)),
+          const pr = barrierProfile(
+              c,
+              k,
+              r.side,
+              barScale(c, k, r.side),
+              new Float64Array(10),
+            ),
             o = (pr[0] + pr[6]) / 2;
           if (!cushionClear(c, k, o)) continue;
           const ry = Math.atan2(c.tx[k], c.tz[k]);
@@ -1566,7 +1939,12 @@ export function createBuilder(net) {
           out.push({
             desc: RAPIER.ColliderDesc.cuboid(0.27, 0.425, 1.3)
               .setTranslation(cx, pr[1] + 0.425, cz)
-              .setRotation({ x: 0, y: Math.sin(ry / 2), z: 0, w: Math.cos(ry / 2) }),
+              .setRotation({
+                x: 0,
+                y: Math.sin(ry / 2),
+                z: 0,
+                w: Math.cos(ry / 2),
+              }),
             kind: 'cushion',
           });
         }
@@ -1584,7 +1962,11 @@ export function createBuilder(net) {
       const q = { x: 0, y: Math.sin(ry / 2), z: 0, w: Math.cos(ry / 2) };
       out.push({
         desc: RAPIER.ColliderDesc.cuboid((o1 - o0) / 2, capH / 2, 0.85)
-          .setTranslation(p.x - p.tz * om, (capTop + capBot) / 2, p.z + p.tx * om)
+          .setTranslation(
+            p.x - p.tz * om,
+            (capTop + capBot) / 2,
+            p.z + p.tx * om,
+          )
           .setRotation(q),
         kind: 'pierCap',
       });
@@ -1593,7 +1975,11 @@ export function createBuilder(net) {
           y1 = capBot + 0.05;
         out.push({
           desc: (p.rect
-            ? RAPIER.ColliderDesc.cuboid(p.rect[0], (y1 - y0) / 2, p.rect[1]).setRotation(q)
+            ? RAPIER.ColliderDesc.cuboid(
+                p.rect[0],
+                (y1 - y0) / 2,
+                p.rect[1],
+              ).setRotation(q)
             : RAPIER.ColliderDesc.cylinder((y1 - y0) / 2, p.r)
           ).setTranslation(cx, (y0 + y1) / 2, cz),
           kind: 'pier',
@@ -1616,15 +2002,26 @@ export function createBuilder(net) {
           seen.add(it);
           if (it.t === 0) segs.push(it);
           else if (it.t === 1) {
-            if (it.p.x >= B.x0 && it.p.x < B.x1 && it.p.z >= B.z0 && it.p.z < B.z1)
+            if (
+              it.p.x >= B.x0 &&
+              it.p.x < B.x1 &&
+              it.p.z >= B.z0 &&
+              it.p.z < B.z1
+            )
               piersT.push(it.p);
           } else if (it.t === 2) {
-            if (it.l.x >= B.x0 && it.l.x < B.x1 && it.l.z >= B.z0 && it.l.z < B.z1)
+            if (
+              it.l.x >= B.x0 &&
+              it.l.x < B.x1 &&
+              it.l.z >= B.z0 &&
+              it.l.z < B.z1
+            )
               lampsT.push(it.l);
           } else if (it.t === 3) {
             const r = it.r,
               m = edgePt(r.c, (r.i0 + r.i1) >> 1, r.side);
-            if (m[0] >= B.x0 && m[0] < B.x1 && m[2] >= B.z0 && m[2] < B.z1) runsT.push(r);
+            if (m[0] >= B.x0 && m[0] < B.x1 && m[2] >= B.z0 && m[2] < B.z1)
+              runsT.push(r);
           }
         }
       }
@@ -1766,14 +2163,66 @@ export function createBuilder(net) {
           [r, r, -r, r, 0, 1],
           [-r, r, -r, -r, -1, 0],
         ]) {
-          setV(va, cx + dx0, gy, cz + dz0, 0, 0, 0, 0, 0, (p.rect ? KCOL : COL).pier);
-          setV(vb, cx + dx1, gy, cz + dz1, 0, 0, 0, 0, 0, (p.rect ? KCOL : COL).pier);
-          setV(vc, cx + dx1, y1, cz + dz1, 0, 0, 0, 0, 0, (p.rect ? KCOL : COL).pier);
-          setV(vd, cx + dx0, y1, cz + dz0, 0, 0, 0, 0, 0, (p.rect ? KCOL : COL).pier);
+          setV(
+            va,
+            cx + dx0,
+            gy,
+            cz + dz0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            (p.rect ? KCOL : COL).pier,
+          );
+          setV(
+            vb,
+            cx + dx1,
+            gy,
+            cz + dz1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            (p.rect ? KCOL : COL).pier,
+          );
+          setV(
+            vc,
+            cx + dx1,
+            y1,
+            cz + dz1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            (p.rect ? KCOL : COL).pier,
+          );
+          setV(
+            vd,
+            cx + dx0,
+            y1,
+            cz + dz0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            (p.rect ? KCOL : COL).pier,
+          );
           quad(buf, va, vb, vc, vd, hx, 0, hz, B);
         }
       }
     return buf;
   }
-  return { gather, buildVisual, buildColliders, buildCollidersGen, buildLod, runs, COL };
+  return {
+    gather,
+    buildVisual,
+    buildColliders,
+    buildCollidersGen,
+    buildLod,
+    runs,
+    COL,
+  };
 }

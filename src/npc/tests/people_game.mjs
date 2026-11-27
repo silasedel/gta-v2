@@ -26,7 +26,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 235 }, async (b) => {
   await b.goto('http://127.0.0.1:5200/?mute');
   await b.waitFor(GAME_READY, 120);
   const enter = async () => {
-    await b.eval(`dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter', key: 'Enter' })); 1`);
+    await b.eval(
+      `dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter', key: 'Enter' })); 1`,
+    );
     await b.waitFor(GAME_READY, 120);
   };
   await enter();
@@ -58,7 +60,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 235 }, async (b) => {
     ),
   );
   // ---- busy sidewalk downtown, morning rush
-  await E(`game.timeOfDay = 8.5; game.teleport(-2505, null, 555, 0.4); return 1;`);
+  await E(
+    `game.timeOfDay = 8.5; game.teleport(-2505, null, 555, 0.4); return 1;`,
+  );
   await wait(22);
   log(
     'rush',
@@ -103,7 +107,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 235 }, async (b) => {
     // ---- schedule sample: Downtown at four hours (pure sample + live counts)
     const sched = [];
     for (const h of [4, 8.5, 13, 1]) {
-      await E(`game.timeOfDay = ${h}; game.teleport(-2505, null, 555, 0.4); return 1;`);
+      await E(
+        `game.timeOfDay = ${h}; game.teleport(-2505, null, 555, 0.4); return 1;`,
+      );
       await wait(7);
       sched.push(
         await E(
@@ -114,7 +120,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 235 }, async (b) => {
     log('schedule', sched);
   }
   // ---- beach at noon
-  await E(`game.timeOfDay = 12.5; game.teleport(3575, null, -60, 3.14); return 1;`);
+  await E(
+    `game.timeOfDay = 12.5; game.teleport(3575, null, -60, 3.14); return 1;`,
+  );
   await wait(16);
   log(
     'beach',
@@ -140,7 +148,9 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 235 }, async (b) => {
   let k = 0;
   while ((Date.now() - t0) / 1000 < SOAK) {
     const [x, z, h] = spots[k++ % spots.length];
-    await E(`game.timeOfDay = ${h}; game.teleport(${x}, null, ${z}, ${k}); return 1;`);
+    await E(
+      `game.timeOfDay = ${h}; game.teleport(${x}, null, ${z}, ${k}); return 1;`,
+    );
     await wait(9);
   }
   log('audit', await E(`return game.people.audit();`));
@@ -148,4 +158,7 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 235 }, async (b) => {
   console.log('sigs', res.sigs.length);
   log('errors', b.errors.slice(0, 12));
 });
-fs.writeFileSync(`${OUT}/people_game_results_${Date.now()}.json`, JSON.stringify(res, null, 1));
+fs.writeFileSync(
+  `${OUT}/people_game_results_${Date.now()}.json`,
+  JSON.stringify(res, null, 1),
+);

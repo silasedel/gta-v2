@@ -18,7 +18,10 @@ const POINTS = {
 const out = { when: new Date().toISOString(), materials: {}, facades: null };
 await withBrowser({ width: 1280, height: 720, maxSeconds: 235 }, async (b) => {
   await b.goto('http://127.0.0.1:5200/?mute');
-  await b.waitFor(GAME_READY + ' && game.teleport && game.city.auditMaterials', 150);
+  await b.waitFor(
+    GAME_READY + ' && game.teleport && game.city.auditMaterials',
+    150,
+  );
   out.facades = await b.eval('game.city.auditFacades()');
   for (const [name, [x, z]] of Object.entries(POINTS)) {
     await b.eval(`game.teleport(${x}, null, ${z}, 0)`);
@@ -32,10 +35,15 @@ await withBrowser({ width: 1280, height: 720, maxSeconds: 235 }, async (b) => {
     out.materials[name] = await b.eval('game.city.auditMaterials()');
     console.log(name, JSON.stringify(out.materials[name]));
   }
-  out.errors = [...new Set(b.errors)].filter((e) => !/favicon/.test(e)).slice(0, 20);
+  out.errors = [...new Set(b.errors)]
+    .filter((e) => !/favicon/.test(e))
+    .slice(0, 20);
 });
 console.log('facades', JSON.stringify(out.facades));
 fs.mkdirSync('docs/v2/reports', { recursive: true });
-fs.writeFileSync('docs/v2/reports/city-look-audit.json', JSON.stringify(out, null, 1));
+fs.writeFileSync(
+  'docs/v2/reports/city-look-audit.json',
+  JSON.stringify(out, null, 1),
+);
 const flat = Object.values(out.materials).reduce((s, m) => s + m.flat, 0);
 process.exit(flat || out.facades.sameSignature ? 1 : 0);

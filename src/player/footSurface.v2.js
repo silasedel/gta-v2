@@ -36,7 +36,9 @@ export async function initV2(game) {
   const R = game.RAPIER,
     W = game.world;
   const QF = R?.QueryFilterFlags;
-  const FLAGS = QF ? QF.EXCLUDE_SENSORS | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_DYNAMIC : 0;
+  const FLAGS = QF
+    ? QF.EXCLUDE_SENSORS | QF.EXCLUDE_KINEMATIC | QF.EXCLUDE_DYNAMIC
+    : 0;
   const ray = R ? new R.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 }) : null;
   const stats = { tagged: 0, scans: 0, last: null, src: null };
 
@@ -63,7 +65,8 @@ export async function initV2(game) {
     stats.tagged = tagged.length;
   }
   function tagCollider(col, surface) {
-    if (col != null) colliderTags.set(typeof col === 'number' ? col : col.handle, surface);
+    if (col != null)
+      colliderTags.set(typeof col === 'number' ? col : col.handle, surface);
   }
 
   // incremental scan: an explicit stack walks the scene graph a few hundred nodes a frame, then starts over
@@ -99,7 +102,12 @@ export async function initV2(game) {
     for (let i = 0; i < tagged.length; i++) {
       const t = tagged[i],
         b = t.box;
-      if (x < b.min.x - 0.15 || x > b.max.x + 0.15 || z < b.min.z - 0.15 || z > b.max.z + 0.15)
+      if (
+        x < b.min.x - 0.15 ||
+        x > b.max.x + 0.15 ||
+        z < b.min.z - 0.15 ||
+        z > b.max.z + 0.15
+      )
         continue;
       if (!t.obj.parent) continue; // removed from the scene
       const d = Math.abs(b.max.y - y); // the feet stand near the top of the structure
@@ -119,12 +127,21 @@ export async function initV2(game) {
     ray.origin.z = z;
     let hit = null;
     try {
-      hit = W.castRay(ray, 2.4, true, FLAGS, undefined, game.player?.collider || undefined);
+      hit = W.castRay(
+        ray,
+        2.4,
+        true,
+        FLAGS,
+        undefined,
+        game.player?.collider || undefined,
+      );
     } catch (e) {
       hit = null;
     }
     if (!hit) return null;
-    const ct = colliderTags.size ? colliderTags.get(hit.collider?.handle) : undefined;
+    const ct = colliderTags.size
+      ? colliderTags.get(hit.collider?.handle)
+      : undefined;
     return { y: y + 0.9 - hit.timeOfImpact, tag: ct || null };
   }
 
@@ -150,7 +167,9 @@ export async function initV2(game) {
     const sea = seaLevel(game);
     const P = game.player;
     const nearPlayer =
-      P?.position && Math.abs(P.position.x - x) < 1.5 && Math.abs(P.position.z - z) < 1.5;
+      P?.position &&
+      Math.abs(P.position.x - x) < 1.5 &&
+      Math.abs(P.position.z - z) < 1.5;
     // in the water: the floor (or the feet) under the sea line over a water cell, or the player's own probe
     let mapWater = false;
     try {
@@ -172,7 +191,9 @@ export async function initV2(game) {
     } catch (e) {
       g = null;
     }
-    const raised = (mapWater && floorY > sea + 0.05) || (Number.isFinite(g) && floorY > g + 0.18);
+    const raised =
+      (mapWater && floorY > sea + 0.05) ||
+      (Number.isFinite(g) && floorY > g + 0.18);
     if (raised) {
       stats.src = 'raised';
       if (base0 === 'water' || SOFT.has(base0)) return (stats.last = 'wood');

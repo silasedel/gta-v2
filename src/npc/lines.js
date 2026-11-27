@@ -52,7 +52,8 @@ const BANK = {
       "Hey, put that away, please.|Whoa, nobody needs that today.|Ay Dios mío, is that real?|Please, I don't want trouble.|Okay, I'm just going to walk away.",
     crash:
       "Is everybody okay in there?|Oh no, somebody call for help!|Don't move, you might be hurt!|Ay, that was bad. You alright?|I'll stay with you till help comes.",
-    gunfire: 'Get down, everybody down!|Oh my God, run!|Was that a gun? Run!|Kids, inside, now!',
+    gunfire:
+      'Get down, everybody down!|Oh my God, run!|Was that a gun? Run!|Kids, inside, now!',
     rain: 'Here it comes again, typical.|Five minutes of rain, then sauna.|Forgot my umbrella, of course.',
     heat: "It's like walking through soup today.|I need a cafecito with ice.|This heat is no joke, drink water.",
     carPraise:
@@ -72,7 +73,8 @@ const BANK = {
       "Bondye! Put that away!|No, no, I don't want problems.|Mezanmi, he has a gun!|Okay, I'm going, I'm going.|Please, I have family.",
     crash:
       "Mezanmi! Somebody help!|Don't move him, wait!|Call 911, quick quick!|Bondye, you okay in there?|I saw it, I saw everything.",
-    gunfire: 'Bondye! Everybody run!|Kouri! Kouri!|Get down! Down!|Lord have mercy, shooting!',
+    gunfire:
+      'Bondye! Everybody run!|Kouri! Kouri!|Get down! Down!|Lord have mercy, shooting!',
     rain: "Lapli again! Every day.|The rain comes, the street floods.|Run, run, it's coming down!",
     heat: 'Cho! The sun is angry today.|Even the iguanas are hiding.|I need shade, cheri.',
     carPraise:
@@ -113,7 +115,8 @@ const BANK = {
       "Guarda eso, muchacho!|Ay Virgen, a pistol!|I saw worse in my time. Put it away.|Ay, ay, I'm going home.|Muchacho, que tu madre te vea!",
     crash:
       'Ay Dios mío! Llamen a alguien!|I told you, everybody drives crazy here!|No lo muevan, wait for the ambulance!|Ave María Purísima!|I saw it, the other one ran the light!',
-    gunfire: 'Ay, tiros! Everybody inside!|Al piso, al piso!|Virgen santísima!|Corran, muchachos!',
+    gunfire:
+      'Ay, tiros! Everybody inside!|Al piso, al piso!|Virgen santísima!|Corran, muchachos!',
     rain: 'Aguacero! Like in Havana.|Ya viene el agua, vámonos.|My knee told me this morning.',
     heat: 'Qué calor, my God.|This is not heat, this is punishment.|A guarapo frío right now, ay.',
     carPraise:
@@ -133,7 +136,8 @@ const BANK = {
       "Oh, you're tough now?|Put it down and say that.|I'm not scared of you.|Big man with a gun, huh?|Walk away, I'm warning you.",
     crash:
       "Learn to drive, clown!|That's what you get speeding.|Someone call it in, I'm busy.|Unbelievable. Every day here.|Ha, nice parking.",
-    gunfire: "Everybody down, now!|Who's shooting?!|Get behind the car!|Move, move!",
+    gunfire:
+      "Everybody down, now!|Who's shooting?!|Get behind the car!|Move, move!",
     rain: "Great. Just great.|Rain again. Figures.|Get off the sidewalk, it's pouring.",
     heat: "Hot as hell out here.|Don't talk to me in this heat.|This humidity is killing me.",
     carPraise:
@@ -153,7 +157,8 @@ const BANK = {
       "Oh no, oh no, oh no.|Please don't shoot!|I didn't see anything!|I just want to go home.|Somebody help, he has a gun!",
     crash:
       "Oh my God, is he dead?|I can't look, I can't look.|Somebody do something!|I'm shaking, I'm shaking.|Should I call? I should call.",
-    gunfire: "No no no no!|Help! Somebody help!|I don't want to die!|Hide, hide!",
+    gunfire:
+      "No no no no!|Help! Somebody help!|I don't want to die!|Hide, hide!",
     rain: 'Is that thunder? I hate thunder.|My phone is going to get wet.|I knew I should have stayed home.',
     heat: "I think I'm getting heatstroke.|Is it normal to sweat this much?|I need to sit down somewhere.",
     carPraise:
@@ -193,7 +198,8 @@ const BANK = {
       "I'm calling the police right now.|This is unacceptable.|Security! Somebody!|Don't point that at me.|I'm leaving. Now.",
     crash:
       "I'm calling it in.|Typical. Nobody can drive here.|I saw the whole thing, I'll be a witness.|Are you insured?|Get that off the road.",
-    gunfire: 'Everyone inside the building!|Call 911, now!|Get away from the windows!|Go, go, go!',
+    gunfire:
+      'Everyone inside the building!|Call 911, now!|Get away from the windows!|Go, go, go!',
     rain: "Perfect. Before my meeting.|My shoes are ruined.|Where's a rideshare when you need one.",
     heat: "This heat is unprofessional.|I'm sweating through my shirt.|Air conditioning, please.",
     carPraise:
@@ -213,7 +219,8 @@ const BANK = {
       "Whoa, I'm not filming, I swear.|That's not a vibe.|Okay, deal's off, deal's off!|Nope, nope, bye!|Babe, put it away, people are looking.",
     crash:
       "Wait, I'm going live.|This is going viral.|Oh no, is he okay? Wait, hold on, recording.|Insane! Did you get that?|Somebody call someone!",
-    gunfire: "Nope! I'm out!|Run, run, run!|Get down, babe!|Oh my God, that was real!",
+    gunfire:
+      "Nope! I'm out!|Run, run, run!|Get down, babe!|Oh my God, that was real!",
     rain: 'My hair! No, no, no!|Rain ruins the lighting.|Ugh, not the outfit!',
     heat: "Glowing, not sweating.|Perfect tan weather.|Golden hour can't come fast enough.",
     carPraise:
@@ -274,5 +281,7 @@ export function pickLine(person, situation, ctx = {}) {
   recent.push(best);
   recentSet.add(best);
   if (recent.length > RECENT) recentSet.delete(recent.shift());
-  return best.replace(/\{name\}/g, person.first || '').replace(/\{car\}/g, ctx.car || 'car');
+  return best
+    .replace(/\{name\}/g, person.first || '')
+    .replace(/\{car\}/g, ctx.car || 'car');
 }

@@ -25,7 +25,12 @@ async function main() {
   const sun = new THREE.DirectionalLight(0xffffff, 2);
   sun.position.set(2, 4, 3);
   scene.add(sun);
-  const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.01, 100);
+  const camera = new THREE.PerspectiveCamera(
+    35,
+    innerWidth / innerHeight,
+    0.01,
+    100,
+  );
   camera.position.set(0, 1.1, 2.4);
   camera.lookAt(0, 0.15, 0);
 

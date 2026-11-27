@@ -5,19 +5,30 @@
 // Pure data (no THREE / RAPIER), deterministic.
 import { P, rankOf } from './params.js';
 import { smoothConstrained, boxSmooth } from './solve.js';
-import { resolveOverrides, applyPlans, applyTargets, applyProfile } from './overrides.js';
-const CLIP_OFF = typeof location !== 'undefined' && /[?&]clipfix=0/.test(location.search); // clipping-sweep before/after switch (audit only)
+import {
+  resolveOverrides,
+  applyPlans,
+  applyTargets,
+  applyProfile,
+} from './overrides.js';
+const CLIP_OFF =
+  typeof location !== 'undefined' && /[?&]clipfix=0/.test(location.search); // clipping-sweep before/after switch (audit only)
 
 const DEG = Math.PI / 180;
 // r5-bridge (user's Keys bridge render): over-water decks of the Overseas Highway in the Keys (z > 3900) get the Florida Keys look:
 // plain slab with low solid parapets (no jersey / lamps), bents every ~28 m of 3-4 slender rectangular columns under a cap beam.
 // ?keysbridge=0 = the generic viaduct look.
 const WCLEAR = !(
-    typeof location !== 'undefined' && /[?&](wclear|mapfix)=0\b/.test(location.search)
+    typeof location !== 'undefined' &&
+    /[?&](wclear|mapfix)=0\b/.test(location.search)
   ),
   WATER_Y = 1.8; // deck top over open water (sea level -0.12)
-const KEYSB = !(typeof location !== 'undefined' && /[?&]keysbridge=0\b/.test(location.search));
-const KARC = KEYSB && !(typeof location !== 'undefined' && /[?&]karc=0\b/.test(location.search)),
+const KEYSB = !(
+  typeof location !== 'undefined' && /[?&]keysbridge=0\b/.test(location.search)
+);
+const KARC =
+    KEYSB &&
+    !(typeof location !== 'undefined' && /[?&]karc=0\b/.test(location.search)),
   KARC_TOP = 7.6; // W4: Keys bridge crest, deck top over the sea: the soffit (deck - 1.25 m) clears the water by ~6.3 m (20 ft) at the peak
 
 // uniform grid of item ids (cell -> int list)
@@ -40,7 +51,11 @@ class Grid {
       }
   }
   at(x, z) {
-    return this.m.get(this.k(Math.floor(x / this.cell), Math.floor(z / this.cell))) || null;
+    return (
+      this.m.get(
+        this.k(Math.floor(x / this.cell), Math.floor(z / this.cell)),
+      ) || null
+    );
   }
 }
 
@@ -54,7 +69,8 @@ export function buildNetwork(data, opts = {}) {
 }
 export function* buildNetworkSteps(data, opts = {}) {
   let yieldN = 0;
-  const now = () => (typeof performance !== 'undefined' ? performance : Date).now(),
+  const now = () =>
+      (typeof performance !== 'undefined' ? performance : Date).now(),
     T0 = now(),
     phase = {};
   let tP = T0;
@@ -84,7 +100,9 @@ export function* buildNetworkSteps(data, opts = {}) {
     for (let i = 0; i < e.y.length; i++) if (e.y[i] > m) m = e.y[i];
     return m;
   };
-  for (const e of E) if (e.elevated && e.pts.length >= 2 && ymaxOf(e) >= P.MIN_OWN_Y) own[e.id] = 1;
+  for (const e of E)
+    if (e.elevated && e.pts.length >= 2 && ymaxOf(e) >= P.MIN_OWN_Y)
+      own[e.id] = 1;
   // map audit (user: a road lies flat on the water): a drivable street whose centre line runs >= 12 m over open water without a
   // bridge tag in the data is taken over as a low bridge (water clearance bound + ramps at both ends) instead of a ribbon on the sea
   const wetOwn = new Uint8Array(E.length);
@@ -154,7 +172,8 @@ export function* buildNetworkSteps(data, opts = {}) {
               st.push(k);
             }
       }
-      if (mx < 1.0 && !comp.some((id) => wetOwn[id])) for (const id of comp) own[id] = 0;
+      if (mx < 1.0 && !comp.some((id) => wetOwn[id]))
+        for (const id of comp) own[id] = 0;
     }
   }
   const nodeOwnEnds = new Map(); // node -> [{e, atA}]
@@ -241,9 +260,11 @@ export function* buildNetworkSteps(data, opts = {}) {
   for (const e of E) {
     if (!own[e.id] || chainOfEdge[e.id] >= 0) continue; // chain starts: unpaired ends
     for (const atA of [true, false])
-      if (!pairOf.has(keyEnd(e, atA)) && chainOfEdge[e.id] < 0) rawChains.push(walk(e, atA));
+      if (!pairOf.has(keyEnd(e, atA)) && chainOfEdge[e.id] < 0)
+        rawChains.push(walk(e, atA));
   }
-  for (const e of E) if (own[e.id] && chainOfEdge[e.id] < 0) rawChains.push(walk(e, true)); // loops
+  for (const e of E)
+    if (own[e.id] && chainOfEdge[e.id] < 0) rawChains.push(walk(e, true)); // loops
   // chain direction: follow traffic when oneway pieces disagree with the walk
   for (const list of rawChains) {
     if ((++yieldN & 7) === 0) yield; // boot pacing
@@ -302,7 +323,9 @@ export function* buildNetworkSteps(data, opts = {}) {
         SW.push(
           P.BRIDGE_SIDEWALKS &&
             e.bridge &&
-            /^(primary|secondary|tertiary|residential|unclassified|living_street)$/.test(e.kind)
+            /^(primary|secondary|tertiary|residential|unclassified|living_street)$/.test(
+              e.kind,
+            )
             ? 1.6
             : 0,
         );
@@ -340,7 +363,10 @@ export function* buildNetworkSteps(data, opts = {}) {
       n,
       nodeA: first.rev ? first.e.b : first.e.a,
       nodeB: last.rev ? last.e.a : last.e.b,
-      kind: list.reduce((a, it) => (rankOf(it.e.kind) > rankOf(a) ? it.e.kind : a), list[0].e.kind),
+      kind: list.reduce(
+        (a, it) => (rankOf(it.e.kind) > rankOf(a) ? it.e.kind : a),
+        list[0].e.kind,
+      ),
       name: list.find((it) => it.e.name)?.e.name || null,
       x,
       z,
@@ -374,7 +400,8 @@ export function* buildNetworkSteps(data, opts = {}) {
     c.tx = new Float64Array(n);
     c.tz = new Float64Array(n);
     c.kap = new Float64Array(n);
-    for (let i = 1; i < n; i++) c.s[i] = c.s[i - 1] + Math.hypot(x[i] - x[i - 1], z[i] - z[i - 1]);
+    for (let i = 1; i < n; i++)
+      c.s[i] = c.s[i - 1] + Math.hypot(x[i] - x[i - 1], z[i] - z[i - 1]);
     for (let i = 0; i < n; i++) {
       const a = Math.max(0, i - 1),
         b = Math.min(n - 1, i + 1);
@@ -388,7 +415,8 @@ export function* buildNetworkSteps(data, opts = {}) {
       const a = Math.max(0, i - 1),
         b = Math.min(n - 1, i + 1),
         ds = c.s[b] - c.s[a] || 1;
-      c.kap[i] = ((c.tx[b] - c.tx[a]) * -c.tz[i] + (c.tz[b] - c.tz[a]) * c.tx[i]) / ds;
+      c.kap[i] =
+        ((c.tx[b] - c.tx[a]) * -c.tz[i] + (c.tz[b] - c.tz[a]) * c.tx[i]) / ds;
     }
     c.kap = boxSmooth(c.kap, 3, 2);
     c.length = c.s[n - 1];
@@ -397,7 +425,8 @@ export function* buildNetworkSteps(data, opts = {}) {
     // sidewalk where the smoothed width is real (>= 1.2 m), else a shoulder + jersey barrier
     for (let i = 0; i < n; i++) {
       if (c.sw[i] < 1.2) c.sw[i] = 0;
-      c.HL[i] = c.hw[i] + (c.sw[i] ? c.sw[i] + P.PAR_W : P.SHOULDER + P.BAR_BASE);
+      c.HL[i] =
+        c.hw[i] + (c.sw[i] ? c.sw[i] + P.PAR_W : P.SHOULDER + P.BAR_BASE);
       c.HR[i] = c.HL[i];
     }
   }
@@ -561,11 +590,14 @@ export function* buildNetworkSteps(data, opts = {}) {
               tb = (HkR - a) / b;
             t1 = Math.min(ta, tb);
             t2 = Math.max(ta, tb);
-            if (t2 > -c.HL[i] - P.GAP_JOIN && t1 < c.HR[i] + P.GAP_JOIN) near = true;
+            if (t2 > -c.HL[i] - P.GAP_JOIN && t1 < c.HR[i] + P.GAP_JOIN)
+              near = true;
           }
-          const over = h.d < Math.max(HkL, HkR) + Math.max(c.HL[i], c.HR[i]) + 0.6;
+          const over =
+            h.d < Math.max(HkL, HkR) + Math.max(c.HL[i], c.HR[i]) + 0.6;
           // real footprint overlap: parallel -> lateral intervals overlap; crossing -> distance test
-          const ovl = par && Math.abs(b) > 0.5 ? t2 > -c.HL[i] && t1 < c.HR[i] : over;
+          const ovl =
+            par && Math.abs(b) > 0.5 ? t2 > -c.HL[i] && t1 < c.HR[i] : over;
           if (!near && !over) continue;
           out.push({
             k: h.k,
@@ -612,7 +644,13 @@ export function* buildNetworkSteps(data, opts = {}) {
     ]) {
       const ground = nodeIsGround(node),
         deg = N[node].edges.length;
-      const kind = ground ? (deg >= 3 ? 'junction' : 'street') : deg === 1 ? 'dead' : 'deck';
+      const kind = ground
+        ? deg >= 3
+          ? 'junction'
+          : 'street'
+        : deg === 1
+          ? 'dead'
+          : 'deck';
       if (end === 0) c.endA = kind;
       else c.endB = kind;
       if (kind === 'junction') {
@@ -633,7 +671,8 @@ export function* buildNetworkSteps(data, opts = {}) {
   }
   function sharesNodeNear(c, k, x, z, R) {
     for (const nd of c.nodeSet)
-      if (k.nodeSet.has(nd) && Math.hypot(N[nd].x - x, N[nd].z - z) < R) return true;
+      if (k.nodeSet.has(nd) && Math.hypot(N[nd].x - x, N[nd].z - z) < R)
+        return true;
     return false;
   }
   // bridge clearance (user, Nov 19: "a bridge goes over the road a few feet above, blocking it"): deck junctions. A node in the
@@ -642,9 +681,12 @@ export function* buildNetworkSteps(data, opts = {}) {
   // T / X junction kept its own data height and met the first 1.3-3 m above / below it: a slab hanging over the other road.
   // Every interior joint node another chain shares now carries the height of whichever deck solved first (tools/v2/map3/
   // bridge_clearance.mjs finds them). ?deckjoin=0 = old
-  const DECKJOIN = !(typeof location !== 'undefined' && /[?&]deckjoin=0\b/.test(location.search));
+  const DECKJOIN = !(
+    typeof location !== 'undefined' && /[?&]deckjoin=0\b/.test(location.search)
+  );
   const nodeUse = new Map();
-  for (const c of chains) for (const nd of c.nodeSet) nodeUse.set(nd, (nodeUse.get(nd) || 0) + 1);
+  for (const c of chains)
+    for (const nd of c.nodeSet) nodeUse.set(nd, (nodeUse.get(nd) || 0) + 1);
   for (const c of chains) {
     c.joints = [];
     if (!DECKJOIN) continue;
@@ -716,7 +758,10 @@ export function* buildNetworkSteps(data, opts = {}) {
       blo = new Float64Array(n).fill(-Infinity),
       bhi = new Float64Array(n).fill(Infinity);
     for (let i = 0; i < n; i++)
-      bt[i] = c.yT[i] < 0.4 ? 0 : -Math.max(-P.BANK_MAX, Math.min(P.BANK_MAX, P.BANK_K * c.kap[i]));
+      bt[i] =
+        c.yT[i] < 0.4
+          ? 0
+          : -Math.max(-P.BANK_MAX, Math.min(P.BANK_MAX, P.BANK_K * c.kap[i]));
     // --- profile constraints
     const cons = (c.cons = new Uint8Array(n)); // diagnostics: 1 end-ground, 2 eq-ground road, 3 eq-deck, 4 lo, 5 hi, 6 node, 7 gap fill
     const loSrc = new Array(n).fill(null),
@@ -731,7 +776,8 @@ export function* buildNetworkSteps(data, opts = {}) {
       [0, c.nodeA, c.endA, c.trimA],
       [1, c.nodeB, c.endB, c.trimB],
     ]) {
-      const zone = kind === 'junction' ? tr + 3.0 + 6 : kind === 'street' ? 6 : 0;
+      const zone =
+        kind === 'junction' ? tr + 3.0 + 6 : kind === 'street' ? 6 : 0;
       for (let q = 0; q < n; q++) {
         const i = end === 0 ? q : n - 1 - q,
           s = end === 0 ? c.s[i] : c.length - c.s[i];
@@ -766,7 +812,8 @@ export function* buildNetworkSteps(data, opts = {}) {
         [0, c.nodeA, c.endA],
         [1, c.nodeB, c.endB],
       ])
-        if (kind === 'deck' && nodeByChain.has(node)) pinned.push([end === 0 ? 0 : n - 1, node]);
+        if (kind === 'deck' && nodeByChain.has(node))
+          pinned.push([end === 0 ? 0 : n - 1, node]);
     if (pinned.length) {
       // how high this deck can climb at <= 8 % from its at-grade ends (junction / street pins)
       const reach = new Float64Array(n).fill(Infinity);
@@ -790,7 +837,11 @@ export function* buildNetworkSteps(data, opts = {}) {
         if (src && src[0] !== c.id && y > reach[i] + 0.1) {
           const ck = chains[src[0]],
             lim = Math.max(0, reach[i]);
-          for (let q = Math.max(0, src[1] - 2); q <= Math.min(ck.n - 1, src[1] + 2); q++)
+          for (
+            let q = Math.max(0, src[1] - 2);
+            q <= Math.min(ck.n - 1, src[1] + 2);
+            q++
+          )
             ck.extraHi[q] = Math.min(ck.extraHi[q], lim);
         }
       }
@@ -853,22 +904,34 @@ export function* buildNetworkSteps(data, opts = {}) {
           }
         }
         // narrow gap to a level neighbour: fill it (one wider slab) when the independent solutions already agree
-        if (pass >= 1 && higher && r.near && !r.ovl && (r.k < 0 || solved[r.k])) {
+        if (
+          pass >= 1 &&
+          higher &&
+          r.near &&
+          !r.ovl &&
+          (r.k < 0 || solved[r.k])
+        ) {
           const yk =
             r.k < 0
               ? 0
-              : atSample(chains[r.k].y, r.j, r.u) + atSample(chains[r.k].bank, r.j, r.u) * r.a;
+              : atSample(chains[r.k].y, r.j, r.u) +
+                atSample(chains[r.k].bank, r.j, r.u) * r.a;
           gapC.push([
             i,
             yk,
-            r.k < 0 ? 0 : atSample(chains[r.k].bank, r.j, r.u) * (r.b >= 0 ? 1 : -1),
+            r.k < 0
+              ? 0
+              : atSample(chains[r.k].bank, r.j, r.u) * (r.b >= 0 ? 1 : -1),
           ]);
           continue;
         }
         if (!r.ovl) continue;
         if (r.k < 0) {
           if (c.yT[i] > 3.5) {
-            lo[i] = Math.max(lo[i], P.CLEAR + P.DECK_D + 0.15 + Math.abs(bt[i]) * c.HR[i]);
+            lo[i] = Math.max(
+              lo[i],
+              P.CLEAR + P.DECK_D + 0.15 + Math.abs(bt[i]) * c.HR[i],
+            );
             cons[i] = 4;
           } else if (r.d < E[r.e].width / 2 + 0.3) {
             eq[i] = 0;
@@ -886,7 +949,9 @@ export function* buildNetworkSteps(data, opts = {}) {
             P.CLEAR +
             P.DECK_D +
             0.1 +
-            0.5 * (Math.abs(bt[i]) * c.HR[i] + Math.abs(atSample(ck.bank, r.j, r.u)) * ck.HR[r.j]);
+            0.5 *
+              (Math.abs(bt[i]) * c.HR[i] +
+                Math.abs(atSample(ck.bank, r.j, r.u)) * ck.HR[r.j]);
         if (Math.abs(c.yT[i] - ytk) < 3.0) {
           // same level per the data: a junction area or a deck-level crossing -> coplanar there
           continue;
@@ -950,7 +1015,11 @@ export function* buildNetworkSteps(data, opts = {}) {
         const r = loSrc[i],
           ck = chains[r.k],
           lim = Math.max(0, hi[i] - loNeed[i]);
-        for (let q = Math.max(0, r.j - 1); q <= Math.min(ck.n - 1, r.j + 2); q++)
+        for (
+          let q = Math.max(0, r.j - 1);
+          q <= Math.min(ck.n - 1, r.j + 2);
+          q++
+        )
           ck.extraHi[q] = Math.min(ck.extraHi[q], lim);
       }
     // map audit (user: a stretch of the overpass lies flat on the water, the bridge dips underwater): over open water a deck keeps
@@ -1062,7 +1131,8 @@ export function* buildNetworkSteps(data, opts = {}) {
         eqCapLo[i] = Math.max(eqCapLo[i], eqCapLo[i + 1] - 0.15 * ds);
       }
       const bad = new Uint8Array(n);
-      for (let i = 0; i < n; i++) if (hi[i] < lo[i] - 1e-6 && !(hi0[i] < lo0[i])) bad[i] = 1;
+      for (let i = 0; i < n; i++)
+        if (hi[i] < lo[i] - 1e-6 && !(hi0[i] < lo0[i])) bad[i] = 1;
       for (let i = 0; i < n; i++)
         if (bad[i])
           for (let q = Math.max(0, i - 6); q <= Math.min(n - 1, i + 6); q++)
@@ -1073,12 +1143,14 @@ export function* buildNetworkSteps(data, opts = {}) {
     }
     // banking: smooth transitions, pinned where joined / at grade
     c.bank = smoothConstrained(bt, bw, beq, blo, bhi, 2000);
-    if (pass === 3) for (let i = 0; i < n; i++) if (hi[i] < lo[i]) stats.infeasible++;
+    if (pass === 3)
+      for (let i = 0; i < n; i++) if (hi[i] < lo[i]) stats.infeasible++;
     // infeasible: a deck above wins over a deck below (never push a deck up into the one above it)
     const nearHiDeck = new Uint8Array(n);
     for (let i = 0; i < n; i++)
       if (cons[i] === 5)
-        for (let q = Math.max(0, i - 12); q <= Math.min(n - 1, i + 12); q++) nearHiDeck[q] = 1;
+        for (let q = Math.max(0, i - 12); q <= Math.min(n - 1, i + 12); q++)
+          nearHiDeck[q] = 1;
     for (let i = 0; i < n; i++) {
       if (hi[i] < lo[i]) {
         if (nearHiDeck[i]) lo[i] = hi[i];
@@ -1122,9 +1194,20 @@ export function* buildNetworkSteps(data, opts = {}) {
           cons[i] = 7;
           any = true;
         }
-      if (any) c.y = smoothConstrained(yt, w, eq, lo, hi, P.SMOOTH_LAMBDA, 24, P.TENSION);
+      if (any)
+        c.y = smoothConstrained(
+          yt,
+          w,
+          eq,
+          lo,
+          hi,
+          P.SMOOTH_LAMBDA,
+          24,
+          P.TENSION,
+        );
     }
-    for (let i = 0; i < n; i++) if (c.y[i] < 0 && Number.isNaN(eq[i])) c.y[i] = 0;
+    for (let i = 0; i < n; i++)
+      if (c.y[i] < 0 && Number.isNaN(eq[i])) c.y[i] = 0;
     // clipping sweep: on hills (fictional land) a deck is never buried in the terrain: where the data profile dips under the
     // ground the deck rides on the ground instead (the terrain collider used to sit on top of the buried deck: flat stretches,
     // then a 1-2 m step where the deck came out again). Water samples keep their profile.
@@ -1164,7 +1247,13 @@ export function* buildNetworkSteps(data, opts = {}) {
       want = new Float64Array(n).fill(Infinity);
     for (let i = 0; i < n; i++)
       for (const r of c.rel[i]) {
-        if (r.same || !r.near || Math.abs(r.dyT) >= P.JOIN_DY || Math.abs(r.b) < 0.5) continue;
+        if (
+          r.same ||
+          !r.near ||
+          Math.abs(r.dyT) >= P.JOIN_DY ||
+          Math.abs(r.b) < 0.5
+        )
+          continue;
         const tc = -r.a / r.b,
           D = Math.abs(tc),
           Hk = (r.t2 - r.t1) / 2,
@@ -1176,7 +1265,8 @@ export function* buildNetworkSteps(data, opts = {}) {
     const mm = new Float64Array(n);
     for (let i = 0; i < n; i++) {
       let m = Infinity;
-      for (let k = Math.max(0, i - 6); k <= Math.min(n - 1, i + 6); k++) m = Math.min(m, want[k]);
+      for (let k = Math.max(0, i - 6); k <= Math.min(n - 1, i + 6); k++)
+        m = Math.min(m, want[k]);
       mm[i] = m;
     }
     const capH = new Float64Array(n);
@@ -1204,8 +1294,10 @@ export function* buildNetworkSteps(data, opts = {}) {
     const n = c.n,
       H = Float64Array.from(c.HL),
       T = 0.04;
-    for (let i = 1; i < n; i++) H[i] = Math.min(H[i], H[i - 1] + T * (c.s[i] - c.s[i - 1]));
-    for (let i = n - 2; i >= 0; i--) H[i] = Math.min(H[i], H[i + 1] + T * (c.s[i + 1] - c.s[i]));
+    for (let i = 1; i < n; i++)
+      H[i] = Math.min(H[i], H[i - 1] + T * (c.s[i] - c.s[i - 1]));
+    for (let i = n - 2; i >= 0; i--)
+      H[i] = Math.min(H[i], H[i + 1] + T * (c.s[i + 1] - c.s[i]));
     for (let i = 0; i < n; i++)
       if (H[i] < c.HL[i] - 1e-6) {
         const d = c.HL[i] - H[i],
@@ -1242,7 +1334,9 @@ export function* buildNetworkSteps(data, opts = {}) {
         }
         const dy = c.y[i] - yk;
         r.dy = dy;
-        r.joined = r.near && Math.abs(dy) < (r.ovl ? (r.prio > c.prio ? 0.25 : 0.6) : 0.04);
+        r.joined =
+          r.near &&
+          Math.abs(dy) < (r.ovl ? (r.prio > c.prio ? 0.25 : 0.6) : 0.04);
         r.clip =
           !r.joined &&
           r.near &&
@@ -1353,10 +1447,12 @@ export function* buildNetworkSteps(data, opts = {}) {
     const wNear = new Uint8Array(n);
     for (let i = 0; i < n; i++)
       if (c.water[i])
-        for (let k = Math.max(0, i - 4); k <= Math.min(n - 1, i + 4); k++) wNear[k] = 1;
+        for (let k = Math.max(0, i - 4); k <= Math.min(n - 1, i + 4); k++)
+          wNear[k] = 1;
     for (let i = 0; i < n; i++) {
       const y = c.y[i];
-      c.type[i] = wNear[i] && y > 0.6 ? 2 : y < P.GRADE_Y ? 0 : y < P.OPEN_MIN ? 1 : 2;
+      c.type[i] =
+        wNear[i] && y > 0.6 ? 2 : y < P.GRADE_Y ? 0 : y < P.OPEN_MIN ? 1 : 2;
     }
     // something passes underneath (a street or a lower deck): never a solid embankment there, open span instead
     for (let i = 0; i < n; i++) {
@@ -1379,7 +1475,13 @@ export function* buildNetworkSteps(data, opts = {}) {
       }
       let j = i;
       while (j < n && c.type[j] === 1) j++;
-      if (i > 0 && j < n && c.type[i - 1] === 2 && c.type[j] === 2 && c.s[j - 1] - c.s[i] < 12)
+      if (
+        i > 0 &&
+        j < n &&
+        c.type[i - 1] === 2 &&
+        c.type[j] === 2 &&
+        c.s[j - 1] - c.s[i] < 12
+      )
         for (let k = i; k < j; k++) c.type[k] = 2;
       i = j;
     }
@@ -1387,7 +1489,9 @@ export function* buildNetworkSteps(data, opts = {}) {
       // clipping sweep: a jersey barrier only where the deck stands clear of the ground beside it (> 0.6 m drop); the low
       // feet of ramps over a street at grade got barrier lumps standing on the ground road
       const elevated =
-        c.type[i] > 0 && c.vis[i] && (CLIP_OFF || c.water[i] || c.y[i] - c.gY[i] > 0.6);
+        c.type[i] > 0 &&
+        c.vis[i] &&
+        (CLIP_OFF || c.water[i] || c.y[i] - c.gY[i] > 0.6);
       c.barL[i] = elevated && !c.joinL[i] ? 1 : 0;
       c.barR[i] = elevated && !c.joinR[i] ? 1 : 0;
     }
@@ -1429,7 +1533,8 @@ export function* buildNetworkSteps(data, opts = {}) {
         const len = c.s[Math.min(n - 1, j)] - c.s[i],
           before = i > 0 && jn[i - 1],
           after = j < n && jn[j];
-        if (len < 8 && (before || after || !CLIP_OFF)) for (let k = i; k < j; k++) bar[k] = 0; // clipping sweep: no orphan barrier stubs
+        if (len < 8 && (before || after || !CLIP_OFF))
+          for (let k = i; k < j; k++) bar[k] = 0; // clipping sweep: no orphan barrier stubs
         i = j;
       }
     }
@@ -1580,11 +1685,23 @@ export function* buildNetworkSteps(data, opts = {}) {
             if (W < 3) continue;
             const yTop = pp.y + P.ROAD_Y,
               soffit = yTop + pp.bank * ((pp.vL + pp.vR) / 2) - P.DECK_D;
-            const nCol = c.kst ? (W < 9.5 ? 2 : W < 17 ? 3 : 4) : W < 9.5 ? 1 : W < 17 ? 2 : 3,
+            const nCol = c.kst
+                ? W < 9.5
+                  ? 2
+                  : W < 17
+                    ? 3
+                    : 4
+                : W < 9.5
+                  ? 1
+                  : W < 17
+                    ? 2
+                    : 3,
               cols = [];
             for (let m = 0; m < nCol; m++)
               cols.push(
-                c.kst ? pp.vL + 1.4 + ((W - 2.8) * m) / (nCol - 1) : pp.vL + (W * (m + 0.5)) / nCol,
+                c.kst
+                  ? pp.vL + 1.4 + ((W - 2.8) * m) / (nCol - 1)
+                  : pp.vL + (W * (m + 0.5)) / nCol,
               );
             let ok = true;
             const colPts = [];
@@ -1592,7 +1709,10 @@ export function* buildNetworkSteps(data, opts = {}) {
               const cx = pp.x - pp.tz * o,
                 cz = pp.z + pp.tx * o,
                 g = groundY(cx, cz);
-              if (soffit - 1.2 - g < 1.5 || occupied(cx, cz, 1.2, soffit - 0.5, c)) {
+              if (
+                soffit - 1.2 - g < 1.5 ||
+                occupied(cx, cz, 1.2, soffit - 0.5, c)
+              ) {
                 ok = false;
                 break;
               }
@@ -1604,7 +1724,9 @@ export function* buildNetworkSteps(data, opts = {}) {
                 for (const dl of [-0.85, 0.85]) {
                   const qx = pp.x - pp.tz * o + pp.tx * dl,
                     qz = pp.z + pp.tx * o + pp.tz * dl;
-                  if (deckBetween(qx, qz, capBot - P.CLEAR - 0.1, soffit + 0.5, c)) {
+                  if (
+                    deckBetween(qx, qz, capBot - P.CLEAR - 0.1, soffit + 0.5, c)
+                  ) {
                     ok = false;
                     break;
                   }
@@ -1626,11 +1748,13 @@ export function* buildNetworkSteps(data, opts = {}) {
               r: soffit - colPts[0][2] > 14 ? 0.85 : 0.7,
               ...(c.kst ? { rect: [0.42, 0.32], r: 0.5 } : {}),
             });
-            if (pk++ % 2 === 1 && q > 0 && q < nsp) joints.push({ chain: c.id, s });
+            if (pk++ % 2 === 1 && q > 0 && q < nsp)
+              joints.push({ chain: c.id, s });
             placed = true;
             break;
           }
-          if (!placed && q > 0 && q < nsp && pk % 2 === 1) joints.push({ chain: c.id, s: sNom });
+          if (!placed && q > 0 && q < nsp && pk % 2 === 1)
+            joints.push({ chain: c.id, s: sNom });
         }
       }
       i = j;
@@ -1639,9 +1763,18 @@ export function* buildNetworkSteps(data, opts = {}) {
     for (const side of c.kst ? [] : [-1, 1]) {
       // r5-bridge: no lamps on the Keys bridges (the render has utility poles, not lamps)
       const bar = side < 0 ? c.barL : c.barR;
-      for (let s = side > 0 ? 14 : 14 + P.LAMP_SP / 2; s < c.length - 8; s += P.LAMP_SP) {
+      for (
+        let s = side > 0 ? 14 : 14 + P.LAMP_SP / 2;
+        s < c.length - 8;
+        s += P.LAMP_SP
+      ) {
         const k = Math.min(n - 1, Math.round(sampleIndexF(c, s)));
-        if (!bar[Math.max(0, k - 2)] || !bar[k] || !bar[Math.min(n - 1, k + 2)] || c.y[k] < 1.5)
+        if (
+          !bar[Math.max(0, k - 2)] ||
+          !bar[k] ||
+          !bar[Math.min(n - 1, k + 2)] ||
+          c.y[k] < 1.5
+        )
           continue;
         const pp = framesAt(c, s),
           o = side < 0 ? pp.vL + P.BAR_TOP / 2 : pp.vR - P.BAR_TOP / 2;
@@ -1656,7 +1789,11 @@ export function* buildNetworkSteps(data, opts = {}) {
         const ax = -side * -pp.tz,
           az = -side * pp.tx;
         let clear = true;
-        for (let q = Math.max(0, k - 4); q <= Math.min(n - 1, k + 4) && clear; q++) {
+        for (
+          let q = Math.max(0, k - 4);
+          q <= Math.min(n - 1, k + 4) && clear;
+          q++
+        ) {
           if (!bar[q]) {
             clear = false;
             break;
@@ -1665,7 +1802,10 @@ export function* buildNetworkSteps(data, opts = {}) {
             if (r.k < 0) continue;
             const ck = chains[r.k],
               lk = r.a + o * r.b;
-            if (Math.abs(lk) < atSample(ck.hw, r.j, r.u) + 1.0 && Math.abs(r.dy ?? 0) < 3) {
+            if (
+              Math.abs(lk) < atSample(ck.hw, r.j, r.u) + 1.0 &&
+              Math.abs(r.dy ?? 0) < 3
+            ) {
               clear = false;
               break;
             }
@@ -1679,7 +1819,15 @@ export function* buildNetworkSteps(data, opts = {}) {
               clear = false;
               break;
             }
-        if (clear) lamps.push({ chain: c.id, s, x: lx, y: yb, z: lz, ry: Math.atan2(ax, az) });
+        if (clear)
+          lamps.push({
+            chain: c.id,
+            s,
+            x: lx,
+            y: yb,
+            z: lz,
+            ry: Math.atan2(ax, az),
+          });
       }
     }
   }
@@ -1713,7 +1861,8 @@ export function* buildNetworkSteps(data, opts = {}) {
     c.s0 = c.trimA;
     c.s1 = c.length - c.trimB; // drawn arc-length range
     for (let i = 0; i < n - 1; i++) {
-      if (!c.vis[i] || !c.vis[i + 1] || c.s[i + 1] <= c.s0 || c.s[i] >= c.s1) continue;
+      if (!c.vis[i] || !c.vis[i + 1] || c.s[i + 1] <= c.s0 || c.s[i] >= c.s1)
+        continue;
       const x0 = Math.min(c.lx[i], c.rx[i], c.lx[i + 1], c.rx[i + 1]),
         x1 = Math.max(c.lx[i], c.rx[i], c.lx[i + 1], c.rx[i + 1]);
       const z0 = Math.min(c.lz[i], c.rz[i], c.lz[i + 1], c.rz[i + 1]),
@@ -1723,7 +1872,8 @@ export function* buildNetworkSteps(data, opts = {}) {
   }
   // ground junctions sitting under a low deck / embankment
   const blockedNodes = new Set();
-  for (const [nid, ends] of nodeOwnEnds) if (!nodeIsGround(nid)) blockedNodes.add(nid);
+  for (const [nid, ends] of nodeOwnEnds)
+    if (!nodeIsGround(nid)) blockedNodes.add(nid);
   for (const nd of N) {
     if (blockedNodes.has(nd.id) || nd.edges.length < 3) continue;
     const R = nodeWidth(nd.id) / 2 + 3;
@@ -1897,7 +2047,8 @@ export function* buildNetworkSteps(data, opts = {}) {
       tot = Math.max(1, lf + lb),
       lw = (2 * hw) / tot,
       out = [];
-    for (let k = 0; k < tot; k++) out.push({ o: -hw + lw * (k + 0.5), fwd: k >= lb });
+    for (let k = 0; k < tot; k++)
+      out.push({ o: -hw + lw * (k + 0.5), fwd: k >= lb });
     return out;
   }
 

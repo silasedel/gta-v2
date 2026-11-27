@@ -25,17 +25,27 @@ const only = o.only ? String(o.only).split(',') : Object.keys(PLACES);
 const fixed = o.cams ? JSON.parse(fs.readFileSync(o.cams, 'utf8')) : {};
 const pairs = [];
 await withBrowser(
-  { width: +(o.w || 1280), height: +(o.h || 720), maxSeconds: +(o.max || 1500) },
+  {
+    width: +(o.w || 1280),
+    height: +(o.h || 720),
+    maxSeconds: +(o.max || 1500),
+  },
   async (b) => {
     await b.goto('http://127.0.0.1:5200/?mute' + (o.q || ''));
-    await b.waitFor(GAME_READY + " && typeof game.teleport === 'function'", 480);
+    await b.waitFor(
+      GAME_READY + " && typeof game.teleport === 'function'",
+      480,
+    );
     if (!(await startGame(b))) console.log('WARN: title did not close');
-    await b.eval(fs.readFileSync(new URL('./audit.page.js', import.meta.url), 'utf8'));
+    await b.eval(
+      fs.readFileSync(new URL('./audit.page.js', import.meta.url), 'utf8'),
+    );
     await b.eval(
       `(() => { const t = document.getElementById('title'); if (t) t.style.display = 'none'; game.timeExternal = true; game.weather?.hold?.(true); game.weather?.set?.('clear', { instant: true }); game.lookAEInstant = true; if (game.intros?.places) game.intros.places.length = 0; const st = document.createElement('style'); st.textContent = '#ps-hud,#hud,#minimap,#radar,.ps-toast,[class*=toast],[class*=notif]{display:none!important}'; document.head.appendChild(st); game.timeOfDay = ${+(o.hour || 11)}; return 1; })()`,
     );
     const jobs = [];
-    for (const [n, c] of Object.entries(fixed)) jobs.push({ place: n, p: c.p, cams: { [n]: c } });
+    for (const [n, c] of Object.entries(fixed))
+      jobs.push({ place: n, p: c.p, cams: { [n]: c } });
     for (const id of only)
       if (PLACES[id])
         jobs.push({
@@ -120,11 +130,20 @@ await withBrowser(
       }
     }
     if (b.errors.length)
-      console.log('CONSOLE ERRORS\n' + [...new Set(b.errors)].slice(0, 20).join('\n'));
+      console.log(
+        'CONSOLE ERRORS\n' + [...new Set(b.errors)].slice(0, 20).join('\n'),
+      );
   },
 );
 for (const [cn, fa, fb] of pairs) {
   const out = path.join(DIR, `sheet_${SET}_${cn}.jpg`);
-  execFileSync('python3', ['-I', path.resolve('tools/v2/art/pair.py'), fa, fb, out, cn]);
+  execFileSync('python3', [
+    '-I',
+    path.resolve('tools/v2/art/pair.py'),
+    fa,
+    fb,
+    out,
+    cn,
+  ]);
   console.log('sheet', path.relative(process.cwd(), out));
 }

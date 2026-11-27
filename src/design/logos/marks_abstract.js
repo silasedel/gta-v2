@@ -2,7 +2,9 @@
 import { def, F, FE, S, O, OS, EL, RR, rep, clipTo, TAU } from './marks.js';
 
 def('pinwheel', (g, c, o) => {
-  rep(g, o.n || 6, 50, 50, (i) => F(g, i % 2 ? c.b : c.a, 'M50 50 V5 A45 45 0 0 1 82 18 Z'));
+  rep(g, o.n || 6, 50, 50, (i) =>
+    F(g, i % 2 ? c.b : c.a, 'M50 50 V5 A45 45 0 0 1 82 18 Z'),
+  );
 });
 def('petals', (g, c, o) => {
   rep(g, o.n || 6, 50, 50, (i) => EL(g, i % 2 ? c.b : c.a, 50, 26, 11, 24));
@@ -34,7 +36,11 @@ def('hexes', (g, c) => {
   h(70, 62, c.c);
 });
 def('hex', (g, c) => {
-  FE(g, c.a, 'M50 4 L90 27 V73 L50 96 L10 73 V27 Z M50 26 L29 38 V62 L50 74 L71 62 V38 Z');
+  FE(
+    g,
+    c.a,
+    'M50 4 L90 27 V73 L50 96 L10 73 V27 Z M50 26 L29 38 V62 L50 74 L71 62 V38 Z',
+  );
 });
 def('tri', (g, c) => {
   F(g, c.a, 'M50 6 L96 90 H4 Z');
@@ -61,10 +67,13 @@ def('halfdisc', (g, c) => {
   F(g, c.b, 'M10 54 H90 A40 40 0 0 1 10 54 Z');
 });
 def('arcs', (g, c) => {
-  for (let i = 0; i < 4; i++) OS(g, i % 2 ? c.b : c.a, 8, 10, 90, 20 + i * 20, -Math.PI / 2, 0);
+  for (let i = 0; i < 4; i++)
+    OS(g, i % 2 ? c.b : c.a, 8, 10, 90, 20 + i * 20, -Math.PI / 2, 0);
 });
 def('rainbow', (g, c) => {
-  [c.a, c.b, c.c].forEach((col, i) => OS(g, col, 10, 50, 78, 42 - i * 13, Math.PI, TAU));
+  [c.a, c.b, c.c].forEach((col, i) =>
+    OS(g, col, 10, 50, 78, 42 - i * 13, Math.PI, TAU),
+  );
 });
 def('spiral', (g, c) => {
   let d = 'M50 50';
@@ -106,12 +115,26 @@ def('checker', (g, c) => {
   for (let y = 0; y < 3; y++)
     for (let x = 0; x < 3; x++)
       if ((x + y) % 2 === 0)
-        RR(g, x === 1 && y === 1 ? c.b : c.a, 8 + x * 29, 8 + y * 29, 26, 26, 3);
+        RR(
+          g,
+          x === 1 && y === 1 ? c.b : c.a,
+          8 + x * 29,
+          8 + y * 29,
+          26,
+          26,
+          3,
+        );
 });
 def('dots', (g, c) => {
   for (let y = 0; y < 3; y++)
     for (let x = 0; x < 3; x++)
-      O(g, (x + y) % 2 ? c.b : c.a, 20 + x * 30, 20 + y * 30, 6 + ((x * 2 + y) % 3) * 3);
+      O(
+        g,
+        (x + y) % 2 ? c.b : c.a,
+        20 + x * 30,
+        20 + y * 30,
+        6 + ((x * 2 + y) % 3) * 3,
+      );
 });
 def('target', (g, c) => {
   OS(g, c.a, 9, 50, 50, 40);
@@ -164,8 +187,18 @@ def('fan', (g, c) => {
   O(g, c.c, 50, 88, 8);
 });
 def('ziggurat', (g, c) => {
-  F(g, c.a, 'M42 6 H58 V22 H70 V40 H82 V60 H94 V94 H6 V60 H18 V40 H30 V22 H42 Z');
-  S(g, c.paper, 2.4, 'M50 10 V94 M38 28 V94 M62 28 V94 M26 46 V94 M74 46 V94', 'butt');
+  F(
+    g,
+    c.a,
+    'M42 6 H58 V22 H70 V40 H82 V60 H94 V94 H6 V60 H18 V40 H30 V22 H42 Z',
+  );
+  S(
+    g,
+    c.paper,
+    2.4,
+    'M50 10 V94 M38 28 V94 M62 28 V94 M26 46 V94 M74 46 V94',
+    'butt',
+  );
 });
 def('decosun', (g, c) => {
   for (let i = 0; i < 9; i++) {
@@ -188,7 +221,9 @@ def('swoop', (g, c) => {
   F(g, c.b, 'M40 86 C54 58 76 46 94 48 C78 56 66 70 60 90 Z');
 });
 def('knot', (g, c) => {
-  rep(g, 3, 50, 54, () => OS(g, c.a, 7, 50, 34, 22, Math.PI * 0.75, Math.PI * 2.25));
+  rep(g, 3, 50, 54, () =>
+    OS(g, c.a, 7, 50, 34, 22, Math.PI * 0.75, Math.PI * 2.25),
+  );
 });
 def('infinitybar', (g, c) => {
   RR(g, c.a, 8, 20, 84, 16, 8);
@@ -223,6 +258,8 @@ def('plusdots', (g, c) => {
     O(g, c.b, x, y, 8);
 });
 def('rays', (g, c) => {
-  rep(g, 16, 50, 50, (i) => S(g, i % 2 ? c.b : c.a, 5, i % 2 ? 'M50 22 V10' : 'M50 28 V4', 'butt'));
+  rep(g, 16, 50, 50, (i) =>
+    S(g, i % 2 ? c.b : c.a, 5, i % 2 ? 'M50 22 V10' : 'M50 28 V4', 'butt'),
+  );
   O(g, c.a, 50, 50, 12);
 });
