@@ -27,11 +27,6 @@ import {
 import * as loadingMusic from '../../audio/loadingMusic.js';
 import { mountMusicMute } from './musicMute.js';
 import creditsText from '../../../CREDITS.md?raw';
-import {
-  SHOWCASE,
-  prepareShowcase,
-  runShowcase,
-} from '../../story/showcase.js';
 
 export const order = 950;
 
@@ -389,11 +384,6 @@ function startTitle(game, ctx, cin, fe, params) {
         label: 'Free Roam',
         sub: 'Spawn at Nico’s house with the whole map open',
       },
-      {
-        id: 'showcase',
-        label: 'Showcase',
-        sub: 'Jump straight into the five best parts (nothing is saved)',
-      },
       hasSave && {
         id: 'restart',
         label: 'Restart Story',
@@ -554,10 +544,6 @@ function startTitle(game, ctx, cin, fe, params) {
         ctx.sfx('open');
         openRestartConfirm();
         break;
-      case 'showcase':
-        ctx.sfx('open');
-        openShowcase();
-        break;
       case 'multiplayer':
       case 'online':
         ctx.sfx('open');
@@ -656,36 +642,6 @@ function startTitle(game, ctx, cin, fe, params) {
       }
     });
   }
-  // Showcase: the five parts of the showcase video, in its order (src/story/showcase.js); a throwaway game, no saves
-  function openShowcase() {
-    const rows = SHOWCASE.map(
-      (s, i) =>
-        `<button class="ps-btn ghost pm-show-row" data-nav data-show="${esc(s.key)}">
-          <b>${i + 1}. ${esc(s.label)}</b><small>${esc(s.sub)}</small></button>`,
-    ).join('');
-    const h = openSub(
-      `
-      <div class="pm-card pm-showcase">
-        <div class="pm-card-h"><span class="pm-kicker">${icon('star')} Showcase</span>
-        <h2>Jump in</h2>
-        <p>Each one starts a fresh game straight at that part. Nothing is saved until you restart the game, so your
-        story save stays as it is.</p></div>
-        <div class="pm-show-list">${rows}</div>
-        <div class="pm-card-act"><button class="ps-btn ghost" data-nav data-act="back">Back</button></div>
-      </div>`,
-      'pm-sub-showcase',
-    );
-    h.root.addEventListener('click', (e) => {
-      const key = e.target.closest('[data-show]')?.dataset.show;
-      if (key) {
-        h.close();
-        ctx.sfx('start');
-        play('showcase', { showcase: key });
-        return;
-      }
-      if (e.target.closest('[data-act=back]')) h.close();
-    });
-  }
   function openCredits() {
     const html = mdLite(creditsText);
     const h = openSub(
@@ -757,11 +713,9 @@ function startTitle(game, ctx, cin, fe, params) {
 
   // ---------------------------------------------------------------- into the game
   let playing = false;
-  let showcaseKey = null;
   async function play(kind, o = {}) {
     if (playing) return;
     playing = true;
-    showcaseKey = kind === 'showcase' ? o.showcase : null;
     fe.screen = 'loading';
     scope?.pop();
     root.classList.add('leaving');
@@ -791,13 +745,12 @@ function startTitle(game, ctx, cin, fe, params) {
     const story = game.story;
     // Continue goes into the intro only when its save sits between two intro parts
     const intoIntro =
-      (kind === 'showcase' && showcaseKey === 'intro') ||
-      (INTRO_ON &&
-        !!story &&
-        (kind === 'continue'
-          ? !!(story.state?.resume || story.roamLocked?.())
-          : (kind === 'play' || kind === 'restart') &&
-            !!(story.state?.resume || story.nextIntro?.())));
+      INTRO_ON &&
+      !!story &&
+      (kind === 'continue'
+        ? !!(story.state?.resume || story.roamLocked?.())
+        : (kind === 'play' || kind === 'restart') &&
+          !!(story.state?.resume || story.nextIntro?.()));
     // the story loading screen (src/story/storyLoad.js): the intro loads behind the screen, and the screen stays up
     // until the first part has set up under it (no long black before the first shot)
     if (intoIntro && STORY_LOAD) {
@@ -904,10 +857,6 @@ function startTitle(game, ctx, cin, fe, params) {
   //   restart   every save erased, a new game at the house
   async function startStory(kind) {
     const story = game.story;
-    if (kind === 'showcase') {
-      await prepareShowcase(game, showcaseKey);
-      return;
-    }
     // Continue: the newest autosave (or manual save), exactly where it was taken
     if (kind === 'continue') {
       const r = story?.continueSave
@@ -957,12 +906,6 @@ function startTitle(game, ctx, cin, fe, params) {
   async function afterReveal(kind) {
     const story = game.story;
     if (!story) return;
-    if (kind === 'showcase') {
-      // no autosave: a showcase run never writes (src/story/showcase.js)
-      if (showcaseKey === 'intro') await story.beginPlay();
-      else await runShowcase(game, showcaseKey);
-      return;
-    }
     if (kind === 'continue') {
       // a save taken between two intro parts goes on with the next one; free roam just carries on
       if (story.state?.resume || story.roamLocked?.()) await story.beginPlay();
@@ -1055,7 +998,6 @@ function createLoading(game, ctx, kind, from = 2) {
     continue: 'Loading your autosave',
     freeroam: 'Heading to Nico’s house',
     restart: 'Starting the story over',
-    showcase: 'Loading the showcase',
   };
   ls.set(from, label[kind] || 'Loading');
   return {

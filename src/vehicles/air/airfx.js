@@ -41,16 +41,34 @@ export function makePropDisc(radius) {
   return m;
 }
 
-const PVS = `attribute float aSize; attribute vec4 aCol; varying vec4 vCol;
-void main() { vCol = aCol; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = aSize * (520.0 / max(1.0, -mv.z)); gl_Position = projectionMatrix * mv; }`;
-const PFS = `varying vec4 vCol; void main() { vec2 d = gl_PointCoord - 0.5; float r = dot(d, d) * 4.0; if (r > 1.0) discard; float a = vCol.a * (1.0 - r) * (1.0 - r); gl_FragColor = vec4(vCol.rgb, a); }`;
+// soft particles with a per-particle noise pattern (puffy, broken edges instead of round discs) and a top-lit shade
+const PVS = `attribute float aSize; attribute vec4 aCol; attribute float aSeed; varying vec4 vCol; varying float vSeed;
+void main() { vCol = aCol; vSeed = aSeed; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = aSize * (520.0 / max(1.0, -mv.z)); gl_Position = projectionMatrix * mv; }`;
+const PFS = `uniform vec3 uLight; varying vec4 vCol; varying float vSeed;
+float h21(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
+float vn(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }
+void main() {
+  vec2 d = gl_PointCoord - 0.5;
+  float r = dot(d, d) * 4.0;
+  if (r > 1.0) discard;
+  vec2 q = gl_PointCoord * 3.2 + vec2(vSeed * 17.0, vSeed * 31.0);
+  float n = vn(q) * 0.6 + vn(q * 2.3) * 0.4;
+  float a = vCol.a * smoothstep(1.0, 0.15, r + (n - 0.5) * 0.55) * (0.55 + 0.7 * n);
+  float lit = mix(1.12, 0.78, gl_PointCoord.y);
+  gl_FragColor = vec4(vCol.rgb * lit * uLight, a);
+}`;
 
 export function createAirFx(scene) {
   // ---- particles (exhaust smoke + spray)
-  const N = 1400;
+  const N = 2600;
   const pos = new Float32Array(N * 3),
     col = new Float32Array(N * 4),
-    size = new Float32Array(N);
+    size = new Float32Array(N),
+    seed = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    seed[i] = Math.random();
+  }
   const vel = new Float32Array(N * 3),
     life = new Float32Array(N),
     age = new Float32Array(N),
@@ -72,12 +90,14 @@ export function createAirFx(scene) {
     'aSize',
     new THREE.BufferAttribute(size, 1).setUsage(THREE.DynamicDrawUsage),
   );
+  geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
   geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e7);
   const pts = new THREE.Points(
     geo,
     new THREE.ShaderMaterial({
       vertexShader: PVS,
       fragmentShader: PFS,
+      uniforms: { uLight: { value: new THREE.Color(1, 1, 1) } },
       transparent: true,
       depthWrite: false,
     }),
@@ -200,6 +220,10 @@ export function createAirFx(scene) {
     _v = new THREE.Vector3(),
     _w = new THREE.Vector3();
   const api = {
+    // scene light on the particles (ambient sky + some sun), so smoke and dust are not lit like lamps at dusk
+    setLight(r, g, b) {
+      pts.material.uniforms.uLight.value.setRGB(r, g, b);
+    },
     emitSmoke(p, baseVel, damage, rpm, dt) {
       // faint gray exhaust always, dark and dense when damaged; rate per second
       const rate = (6 + rpm * 10) * (1 + damage * 5);
@@ -249,6 +273,67 @@ export function createAirFx(scene) {
         n -= 1;
       }
     },
+    // jet exhaust (Nov 27): a thin heat haze at dry thrust, a darker puff while the engine spools up, nothing extra in
+    // afterburner (the flame shows it). p = nozzle exit, dir = exhaust direction (unit), level / ab 0..1
+    emitJetExhaust(p, dir, baseVel, level, ab, spool, dt) {
+      // a steady haze of exhaust coming off the plume, thicker in afterburner and while spooling up
+      const rate = 6 + level * 14 + ab * 16 + spool * 40;
+      let n = rate * dt;
+      while (n > 0) {
+        if (Math.random() < n) {
+          const push = 18 + level * 40;
+          _v.set(
+            baseVel.x * 0.6 + dir.x * push + (Math.random() - 0.5) * 1.5,
+            baseVel.y * 0.6 + dir.y * push + 0.3 + Math.random() * 0.6,
+            baseVel.z * 0.6 + dir.z * push + (Math.random() - 0.5) * 1.5,
+          );
+          emit(
+            0,
+            p,
+            _v,
+            0.9 + Math.random() * 0.8,
+            0.6,
+            3.5 + level * 3,
+            0.05 + spool * 0.25,
+            spool > 0.2 ? 0.32 : 0.6,
+          );
+        }
+        n -= 1;
+      }
+    },
+    // jet blast on the ground (Nov 27): dust thrown out where the exhaust hits the surface, more and wider with power.
+    // p = the ground point, dir = exhaust direction flattened (unit), strength 0..1, shade by surface
+    emitBlastDust(p, dir, strength, shade, dt) {
+      let n = strength * 140 * dt;
+      while (n > 0) {
+        if (Math.random() < n) {
+          // pushed back along the blast, then billowing out to the sides and up
+          const along = 2 + Math.random() * 9 * strength;
+          const side = (Math.random() - 0.5) * (6 + 18 * strength);
+          _v.set(
+            dir.x * along - dir.z * side,
+            1 + Math.random() * 3.2 * strength,
+            dir.z * along + dir.x * side,
+          );
+          _w.set(
+            p.x + (Math.random() - 0.5) * 3,
+            p.y + 0.4,
+            p.z + (Math.random() - 0.5) * 3,
+          );
+          emit(
+            2,
+            _w,
+            _v,
+            2.2 + Math.random() * 2.6,
+            2 + Math.random() * 1.5,
+            7 + strength * 10 + Math.random() * 5,
+            0.2 + 0.35 * strength,
+            shade * (0.85 + Math.random() * 0.3),
+          );
+        }
+        n -= 1;
+      }
+    },
     trail() {
       return makeTrail();
     },
@@ -282,7 +367,12 @@ export function createAirFx(scene) {
         age[i] += dt;
         const k = age[i] / life[i];
         if (kind[i] === 1) vel[i * 3 + 1] -= 9.8 * dt;
-        else {
+        else if (kind[i] === 2) {
+          // ground dust: thrown out fast, drags to a stop, rolls up slowly
+          vel[i * 3] *= 1 - dt * 1.8;
+          vel[i * 3 + 1] = vel[i * 3 + 1] * (1 - dt * 1.5) + dt * 0.35;
+          vel[i * 3 + 2] *= 1 - dt * 1.8;
+        } else {
           vel[i * 3] *= 1 - dt * 1.2;
           vel[i * 3 + 1] = vel[i * 3 + 1] * (1 - dt * 1.2) + dt * 0.5;
           vel[i * 3 + 2] *= 1 - dt * 1.2;
@@ -292,9 +382,16 @@ export function createAirFx(scene) {
         pos[i * 3 + 2] += vel[i * 3 + 2] * dt;
         size[i] = s0[i] + (s1[i] - s0[i]) * Math.sqrt(k);
         const sh = shade[i];
-        col[i * 4] = sh;
-        col[i * 4 + 1] = sh;
-        col[i * 4 + 2] = sh * (kind[i] === 1 ? 1.02 : 1.0);
+        if (kind[i] === 2) {
+          // sand / concrete dust: warm gray-tan
+          col[i * 4] = sh;
+          col[i * 4 + 1] = sh * 0.9;
+          col[i * 4 + 2] = sh * 0.76;
+        } else {
+          col[i * 4] = sh;
+          col[i * 4 + 1] = sh;
+          col[i * 4 + 2] = sh * (kind[i] === 1 ? 1.02 : 1.0);
+        }
         col[i * 4 + 3] = a0[i] * (1 - k) * Math.min(1, k * 8);
       }
       geo.attributes.position.needsUpdate = true;

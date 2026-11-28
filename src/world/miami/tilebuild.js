@@ -16163,18 +16163,13 @@ export function createTileBuilder(ctx) {
         g.setAttribute(name, new THREE.BufferAttribute(out, k));
       }
       if (b.fx) {
-        // facade batch: the four per-vertex facade vec4s (layer, bays, window type, glass ...) as one interleaved buffer
-        const fx = new Float32Array((b.p.length / 3) * 16);
-        for (let i0 = 0; i0 < b.fx.length; i0 += 120000) {
-          const i1 = Math.min(b.fx.length, i0 + 120000);
-          for (let i = i0; i < i1; i++) fx[i] = b.fx[i];
-          yield;
-        }
-        const ib = new THREE.InterleavedBuffer(fx, 16);
-        g.setAttribute('aFa', new THREE.InterleavedBufferAttribute(ib, 4, 0));
-        g.setAttribute('aFb', new THREE.InterleavedBufferAttribute(ib, 4, 4));
-        g.setAttribute('aFc', new THREE.InterleavedBufferAttribute(ib, 4, 8));
-        g.setAttribute('aFd', new THREE.InterleavedBufferAttribute(ib, 4, 12));
+        // facade batch: the four per-vertex facade vec4s (layer, bays, window type, glass ...) as one interleaved buffer,
+        // made by the batch's own attach(). Nov 27 fix: src/render/perfGuards.v2.js keeps the facade data in a pooled
+        // Float32Array (b._fxa), not in b.fx, and patches attach() to read it. Reading b.fx here found it empty, so every
+        // mid / far chunk facade got all-zero facade attributes (no windows, zero bay size, wall layer 0) and drew as a
+        // blank tan / white slab past ~350 m.
+        b.attach(g);
+        yield;
       }
       const n = g.attributes.position.count,
         at = new Float32Array(n * 2);

@@ -10,6 +10,8 @@
 // Physics: src/vehicles/air/flight/sim.js (pure JS, kinematic Rapier body so cars and people collide with the plane,
 // static-collider probes for crashes). VFX: src/vehicles/air/airfx.js. Fence: src/world/airport/fence.js.
 import * as THREE from 'three';
+import { createJetFlames } from './afterburner.js';
+import { NOZZLES } from './nozzles.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { AIR_TYPES } from './types.js';
 import { createSim, stepSim, attitude } from './flight/sim.js';
@@ -223,6 +225,15 @@ export async function initV2(game) {
     const model = src.clone(true);
     model.position.set(-cg.x, (T.gearH || 0) - cg.y, -cg.z);
     mesh.add(model);
+    // fighters: nozzle flames in the model's frame (afterburner.js), with the nozzles for smoke and blast dust
+    const nozzles = NOZZLES[T.glb] || null;
+    if (nozzles) {
+      const flames = createJetFlames(nozzles);
+      model.add(flames.group);
+      mesh.userData.flames = flames;
+      mesh.userData.nozzles = nozzles;
+      mesh.userData.model = model;
+    }
     let gearVis = null;
     if (T.gearH) {
       gearVis = makeGearVisual(T);
@@ -388,8 +399,14 @@ export async function initV2(game) {
   function syncMesh(A, dt) {
     const S = A.S,
       T = A.T;
-    A.mesh.position.copy(S.pos);
-    A.mesh.quaternion.copy(S.q);
+    const a = game.physInterp;
+    if (A.playerDriven && a != null && A.pPos) {
+      A.mesh.position.lerpVectors(A.pPos, S.pos, a);
+      A.mesh.quaternion.copy(A.pQ).slerp(S.q, a);
+    } else {
+      A.mesh.position.copy(S.pos);
+      A.mesh.quaternion.copy(S.q);
+    }
     if (!A.active && S.onWater !== true && A.home?.water)
       A.mesh.position.y +=
         Math.sin(game.clock.elapsed * 1.3 + A.mesh.id) * 0.04;
@@ -857,6 +874,13 @@ export async function initV2(game) {
         S.ctl.pitch = S.ctl.roll = S.ctl.yaw = 0;
       }
       S.engineOn = A.playerDriven || !!A.ap;
+      // the state before this step: syncMesh draws between it and the new one (game.physInterp, main.js)
+      if (!A.pPos) {
+        A.pPos = new THREE.Vector3();
+        A.pQ = new THREE.Quaternion();
+      }
+      A.pPos.copy(S.pos);
+      A.pQ.copy(S.q);
       wq.sea = sea();
       stepSim(S, h / 2, wq);
       stepSim(S, h / 2, wq);
@@ -980,8 +1004,13 @@ export async function initV2(game) {
         T = A.T,
         sp = S.vel.length();
       if (cam && A.mesh.position.distanceTo(cam.position) > 1500) continue;
-      // exhaust (always faint; dark and thick when damaged), fire smoke when destroyed
-      for (const e of T.exhaust) {
+      const flames = A.mesh.userData.flames;
+      if (flames) {
+        jetEffects(A, flames, dt, t);
+      }
+      // exhaust (always faint; dark and thick when damaged), fire smoke when destroyed; jets only when damaged (their
+      // running exhaust comes from the nozzles in jetEffects)
+      for (const e of flames && S.damage <= 0.3 ? [] : T.exhaust) {
         _p.set(e[0] - T.cg[0], e[1] - T.cg[1], e[2] - T.cg[2])
           .applyQuaternion(S.q)
           .add(S.pos);
@@ -1014,8 +1043,71 @@ export async function initV2(game) {
         }
       }
     }
+    const env = game.env;
+    if (env?.sun && env?.hemi) {
+      const sn = env.sun;
+      const hm = env.hemi;
+      fx.setLight(
+        hm.color.r * hm.intensity * 1.2 + sn.color.r * sn.intensity * 0.18,
+        hm.color.g * hm.intensity * 1.2 + sn.color.g * sn.intensity * 0.18,
+        hm.color.b * hm.intensity * 1.2 + sn.color.b * sn.intensity * 0.18,
+      );
+    }
     if (cam) fx.update(dt, cam, t);
     hudUpdate(driving);
+  }
+
+  // ---------------------------------------------------------------- jet engine effects (Nov 27)
+  // Flames by thrust (afterburner.js), exhaust haze from each nozzle, and blast dust where the exhaust meets the
+  // ground: behind the nozzles, only when low, stronger and wider with more power.
+  const _nz = new THREE.Vector3(),
+    _nd = new THREE.Vector3(),
+    _ng = new THREE.Vector3();
+  function jetEffects(A, flames, dt, t) {
+    const S = A.S;
+    const on = S.engineOn && !S.destroyed;
+    const thr = on ? clamp(S.ctl.throttle, 0, 1) : 0;
+    flames.update(thr, dt, t);
+    if (!on) {
+      return;
+    }
+    const level = flames.level;
+    const ab = flames.ab;
+    const spool = clamp((thr - level) * 2.5, 0, 1);
+    const model = A.mesh.userData.model;
+    model.updateWorldMatrix(true, false);
+    // exhaust direction: the model's -Z in the world
+    _nd.set(0, 0, -1).transformDirection(model.matrixWorld);
+    for (const nz of A.mesh.userData.nozzles) {
+      _nz.set(nz.p[0], nz.p[1], nz.p[2] - 0.3).applyMatrix4(model.matrixWorld);
+      fx.emitJetExhaust(_nz, _nd, S.vel, level, ab, spool, dt);
+      // blast dust: where the exhaust axis reaches the ground, 3 to 30 m behind, only within ~25 m of the ground
+      const power = level * level * (0.6 + 0.4 * ab);
+      if (power < 0.08) {
+        continue;
+      }
+      const d = 3 + Math.random() * 26 * Math.min(1, power + 0.2);
+      _ng.copy(_nz).addScaledVector(_nd, d);
+      const water = city.isWater?.(_ng.x, _ng.z);
+      const gy = water ? sea() : city.groundHeightAt(_ng.x, _ng.z, _ng.y);
+      const h = _ng.y - gy;
+      if (h > 25) {
+        continue;
+      }
+      const near = clamp(1 - h / 25, 0, 1);
+      const strength = clamp(power * near * near, 0, 1);
+      _ng.y = gy;
+      if (water) {
+        fx.emitSpray(_ng, S.vel, strength * 0.8, dt);
+        continue;
+      }
+      const flatX = _nd.x;
+      const flatZ = _nd.z;
+      const L = Math.hypot(flatX, flatZ) || 1;
+      _nd.set(flatX / L, _nd.y, flatZ / L);
+      fx.emitBlastDust(_ng, _nd, strength, 0.62, dt);
+      _nd.set(0, 0, -1).transformDirection(model.matrixWorld);
+    }
   }
 
   // ---------------------------------------------------------------- enter / exit, theft, camera
@@ -1062,8 +1154,15 @@ export async function initV2(game) {
     orbitPitch = 0,
     lastMouse = 0,
     baseFov = null;
+  const setNear = (cam, n) => {
+    if (Math.abs(cam.near - n) > 0.05) {
+      cam.near = n;
+      cam.updateProjectionMatrix();
+    }
+  };
   const restoreFov = () => {
     const cam = game.camera;
+    if (cam) setNear(cam, 0.25);
     if (cam && baseFov) {
       cam.fov = baseFov;
       cam.updateProjectionMatrix();
@@ -1080,8 +1179,11 @@ export async function initV2(game) {
     const S = A.S,
       T = A.T;
     if (baseFov === null) baseFov = cam.fov;
-    _f.set(0, 0, 1).applyQuaternion(S.q);
-    _u.set(0, 1, 0).applyQuaternion(S.q);
+    // follow the drawn pose (between sim steps, syncMesh), not the raw sim state
+    const P = A.mesh.position;
+    const Q = A.mesh.quaternion;
+    _f.set(0, 0, 1).applyQuaternion(Q);
+    _u.set(0, 1, 0).applyQuaternion(Q);
     // up: mostly the world's up in normal flight (horizon stays calm), the plane's own up in loops / inverted
     const wUp =
       clamp(1 - (Math.abs(_f.y) - 0.55) / 0.35, 0, 1) * (_u.y > 0.15 ? 1 : 0);
@@ -1112,6 +1214,7 @@ export async function initV2(game) {
     const mode = A.camMode;
     if (mode === 2) {
       // cockpit
+      setNear(cam, 0.25);
       const seat = A.seatPosition();
       cam.position
         .copy(seat)
@@ -1134,19 +1237,31 @@ export async function initV2(game) {
         .multiplyScalar(-dist)
         .applyAxisAngle(camUp, orbitYaw);
       const side = _t.crossVectors(camUp, back).normalize();
-      back.applyAxisAngle(side, -orbitPitch * 0.8);
-      const want = _w.copy(S.pos).add(back).addScaledVector(camUp, hgt);
+      // rest angle a little above the plane (user, Nov 27: the view sat right behind it and dropped back down after
+      // looking over the top); the mouse orbit adds to it
+      const restPitch = 0.17;
+      back.applyAxisAngle(side, -(orbitPitch + restPitch) * 0.8);
+      const want = _w.copy(P).add(back).addScaledVector(camUp, hgt);
       const gy = city.isWater?.(want.x, want.z)
         ? sea()
         : city.groundHeightAt(want.x, want.z, want.y);
       if (want.y < gy + 1.2) want.y = gy + 1.2;
-      if (!camInit) camPos.copy(want);
+      // rigid follow above taxi speed: a position lag swung with the frame time at jet speed (the camera surged in and out);
+      // the turn smoothing above (camFwd / camUp) still eases the view
+      if (!camInit || sp > 12) camPos.copy(want);
       else camPos.lerp(want, 1 - Math.exp(-dt * 9));
       cam.position.copy(camPos);
+      // Nov 27 (jet B-roll: ground layers flickered): post.js grows the near plane with height only for gameplay
+      // cameras, and this one is a camera override, so it stayed 0.25 m all flight. Depth precision at range scales
+      // with the near plane; the jet itself is ~15 m away, so a few meters are safe.
+      setNear(
+        cam,
+        clamp((camPos.y - gy) * 0.03, 0.25, Math.min(4, dist * 0.25)),
+      );
       cam.up.copy(camUp);
       cam.lookAt(
         _p
-          .copy(S.pos)
+          .copy(P)
           .addScaledVector(camFwd, T.chase.dist * 0.35)
           .addScaledVector(camUp, hgt * 0.32),
       );

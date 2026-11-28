@@ -2615,8 +2615,12 @@ async function boot() {
         P.state.vehicle?.body &&
         !P.state.vehicle.isBoat &&
         !P.state.vehicle.isAircraft;
+      // Nov 27 (jet B-roll: the camera surged in and out at speed): a flown aircraft gets the same fixed steps; air.v2.js
+      // draws it between its last two sim states with game.physInterp (0..1), so the chase camera sees smooth motion
+      const fixAir =
+        FIXSTEP && P.state.inVehicle && !!P.state.vehicle?.isAircraft;
       let steps, h;
-      if (fixCar) {
+      if (fixCar || fixAir) {
         // Nov 19 (jitter probe tools/v2/physics/jitter.mjs: the drawn car speed swung ~36 % frame to frame at 20 fps): with at
         // most MAXS steps of 1/60 s, frames slower than 33 ms threw sim time away, unevenly frame to frame, so the car (and the
         // world past it) moved in surges. The fixed step now follows the smoothed frame time (1/60 .. 1/40 s, re-chosen only on
@@ -2643,8 +2647,12 @@ async function boot() {
         }
         L.physAcc -= steps * H;
         h = H;
+        game.physInterp = fixAir
+          ? Math.min(1, Math.max(0, L.physAcc / H))
+          : null;
       } else {
         L.fixOn = false;
+        game.physInterp = null;
         steps = PCAP
           ? Math.min(MAXS, Math.max(1, Math.ceil(simDt / (1 / 60))))
           : Math.max(1, Math.ceil(simDt / (1 / 60)));
